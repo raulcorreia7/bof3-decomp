@@ -93,18 +93,18 @@ MATCH static void func_801F2EA8(void) {
     } else {
         for (x = D_801F4218[COORD_INT(SELF(Actor)->pos.x)].x0; x < D_801F4218[COORD_INT(SELF(Actor)->pos.x)].x_end; x++) {
             for (y = D_801F4218[COORD_INT(SELF(Actor)->pos.x)].y0; y < D_801F4218[COORD_INT(SELF(Actor)->pos.x)].y_end; y++) {
-                shade                                                                                                               = D_801F4228[flag][n++];
-                value                                                                                                               = (shade << 24) | (shade << 16) | (shade << 8) | shade;
+                shade                                                                                          = D_801F4228[flag][n++];
+                value                                                                                          = (shade << 24) | (shade << 16) | (shade << 8) | shade;
                 /* FAKE: integer cell address; cells[y * width + x] folds both terms into one shift. */
-                ((AreaCellCorners*)((MAP_BUNDLE_BASE + AREA_MAP_BUNDLE_SIZE) + (y * AREA_MAP_BUNDLE->width << 2) + (x << 2)))->word = value;
+                ((AreaCellCorners*)((u8*)AREA_MAP_CELLS + (y * AREA_MAP_BUNDLE->width << 2) + (x << 2)))->word = value;
             }
         }
     }
     for (x = D_801F4218[COORD_INT(SELF(Actor)->pos.x)].x0; x < D_801F4218[COORD_INT(SELF(Actor)->pos.x)].x_end; x++) {
         for (y = D_801F4218[COORD_INT(SELF(Actor)->pos.x)].y0; y < D_801F4218[COORD_INT(SELF(Actor)->pos.x)].y_end; y++) {
-            height                                                                                                    = Area_HeightSample(TO_COORD(x), TO_COORD(y));
-            value                                                                                                     = (-(COORD_INT(SELF(Actor)->pos.z) * 2) - height) / 32;
-            ((AreaMapBundleBytes*)MAP_BUNDLE_BASE)->bytes[g_AreaMapHeightOffset * 4 + x + y * AREA_MAP_BUNDLE->width] = value;
+            height                                                                     = Area_HeightSample(TO_COORD(x), TO_COORD(y));
+            value                                                                      = (-(COORD_INT(SELF(Actor)->pos.z) * 2) - height) / 32;
+            AREA_MAP_BYTES[g_AreaMapHeightOffset * 4 + x + y * AREA_MAP_BUNDLE->width] = value;
         }
     }
 }
@@ -306,7 +306,7 @@ MATCH static bool Area_IsMemberNearBoxes(void) {
         for (j = 0; j < 4; j++) {
             delta_x = abs(x - D_801F492C[j].x);
             delta_y = abs(y - D_801F492C[j].y);
-            if (delta_x < D_801F492C[j].reach_x && delta_y < D_801F492C[j].reach_y) {
+            if (delta_x < D_801F492C[j].w && delta_y < D_801F492C[j].h) {
                 return true;
             }
         }

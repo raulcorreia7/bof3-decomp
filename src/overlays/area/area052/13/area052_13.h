@@ -32,16 +32,7 @@ ASSERT_OFFSET(AreaEffectRow, active, 0x15);
 ASSERT_SIZE(AreaEffectRow, 0x18);
 
 /* A rectangle of world cells that a scene event step tests the party against. */
-typedef struct AreaTriggerRect {
-    u8 x;
-    u8 y;
-    u8 w;
-    u8 h;
-} AreaTriggerRect;
-
-ASSERT_SIZE(AreaTriggerRect, 4);
-
-extern AreaTriggerRect D_801F510C[2];
+extern AreaCellRect D_801F510C[2];
 
 /* A cell and facing that starts a scene event at the given step and toggles the scene flag. */
 typedef struct AreaFlagTrigger {

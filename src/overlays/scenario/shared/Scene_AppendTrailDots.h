@@ -14,9 +14,9 @@
     u16       n;                                                                                                                                \
                                                                                                                                                 \
     Camera_SetMatrix(&matrix);                                                                                                                  \
-    pos[0] = ((Actor*)SELF(Actor)->unk_4C)->pos.x.fixed;                                                                                        \
-    pos[1] = ((Actor*)SELF(Actor)->unk_4C)->pos.y.fixed;                                                                                        \
-    pos[2] = ((Actor*)SELF(Actor)->unk_4C)->pos.z.fixed;                                                                                        \
+    pos[0] = ((Actor*)SELF(Actor)->sprite_section)->pos.x.fixed;                                                                                \
+    pos[1] = ((Actor*)SELF(Actor)->sprite_section)->pos.y.fixed;                                                                                \
+    pos[2] = ((Actor*)SELF(Actor)->sprite_section)->pos.z.fixed;                                                                                \
     Camera_ProjectPoint(pos, &screen);                                                                                                          \
     for (row = (D_801D393C[D_801D40AC].h >> 1) * SELF(Actor)->timer; row < (D_801D393C[D_801D40AC].h >> 1) * (SELF(Actor)->timer + 1); row++) { \
         for (col = 0; col < D_801D393C[D_801D40AC].w; col++) {                                                                                  \

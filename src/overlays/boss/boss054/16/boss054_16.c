@@ -55,7 +55,7 @@ MATCH static void Boss_EndBattle(void) {
 
 /* func_800C19C4 */
 MATCH static void Boss_RunBarrageEffect(void) {
-    Boss054ModeHandlers handlers;
+    ModeHandlers10 handlers;
 
     handlers = D_800C1804;
     handlers.modes[SELF(PartyMember)->header.mode]();
@@ -150,7 +150,7 @@ MATCH void Boss_RunDropProjectile(void) {
 
 /* func_800C1D7C */
 MATCH static void Boss_StepDropProjectile(void) {
-    Boss054StepHandlers handlers;
+    StepHandlers3 handlers;
 
     handlers = D_800C182C;
     handlers.steps[SELF(PartyMember)->header.step]();
@@ -172,15 +172,15 @@ MATCH static void Boss_InitDropProjectile(void) {
     }
     SELF(PartyMember)->vars[5] = -16;
     COORD_INT(SELF(PartyMember)->pos.z) += 0x800;
-    SELF(PartyMember)->vars[2]          = 0;
-    SELF(PartyMember)->tint.bytes.rgb.r = 0;
-    SELF(PartyMember)->tint.bytes.rgb.g = 0;
-    SELF(PartyMember)->tint.bytes.rgb.b = 0;
-    SELF(PartyMember)->tint.bytes.flags = 0;
-    SELF(PartyMember)->unk_24           = 0;
-    SELF(PartyMember)->unk_48           = 0;
-    SELF(PartyMember)->unk_2A           = 0;
-    SELF(PartyMember)->unk_29           = 2;
+    SELF(PartyMember)->vars[2]        = 0;
+    SELF(PartyMember)->tint.rgb.r     = 0;
+    SELF(PartyMember)->tint.rgb.g     = 0;
+    SELF(PartyMember)->tint.rgb.b     = 0;
+    SELF(PartyMember)->tint.rgb.flags = 0;
+    SELF(PartyMember)->active_flags   = 0;
+    SELF(PartyMember)->scale_flag     = 0;
+    SELF(PartyMember)->mirror         = 0;
+    SELF(PartyMember)->draw_layer     = 2;
     Script_Select(3);
     SELF(PartyMember)->header.step++;
 }

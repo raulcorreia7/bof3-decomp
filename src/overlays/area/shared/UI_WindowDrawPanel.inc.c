@@ -28,7 +28,7 @@ MATCH static void UI_WindowDrawPanel(s16 x, s16 y, s16 width, s16 height, u8 mod
 
     prim = (POLY_FT4*)g_GfxPrimCursor;
     SetPolyFT4(prim);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     setXY4(prim, x, y, x + 2, y, x, y + height, x + 2, y + height);
     setUV4(prim, 0, 0, 2, 0, 0, height, 2, height);
     setRGB0(prim, color, color, color);
@@ -45,7 +45,7 @@ MATCH static void UI_WindowDrawPanel(s16 x, s16 y, s16 width, s16 height, u8 mod
 
     prim = (POLY_FT4*)g_GfxPrimCursor;
     SetPolyFT4(prim);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     setXY4(prim, x + 2, y, (s16)(x + 2) + half, y, x + 2, y + height, (s16)(x + 2) + half, y + height);
     setUV4(prim, 0, 0, half, 0, 0, height, half, height);
     setRGB0(prim, color, color, color);
@@ -55,7 +55,7 @@ MATCH static void UI_WindowDrawPanel(s16 x, s16 y, s16 width, s16 height, u8 mod
 
     prim = (POLY_FT4*)g_GfxPrimCursor;
     SetPolyFT4(prim);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     setXY4(prim, x + half + 2, y, x + half + (s16)(half + odd + 2), y, x + half + 2, y + height, x + half + (s16)(half + odd + 2), y + height);
     setUV4(prim, 0, 0, half + odd, 0, 0, height, half + odd, height);
     setRGB0(prim, color, color, color);
@@ -65,7 +65,7 @@ MATCH static void UI_WindowDrawPanel(s16 x, s16 y, s16 width, s16 height, u8 mod
 
     prim = (POLY_FT4*)g_GfxPrimCursor;
     SetPolyFT4(prim);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     setXY4(prim, x + width - 2, y, x + width, y, x + width - 2, y + height, x + width, y + height);
     setUV4(prim, 0, 0, 2, 0, 0, height, 2, height);
     setRGB0(prim, color, color, color);
@@ -85,8 +85,7 @@ MATCH static void UI_WindowDrawPanel(s16 x, s16 y, s16 width, s16 height, u8 mod
     g_GfxPrimCursor   = (u8*)(texture_window + 1);
     texture_window->x = 0;
     texture_window->y = 0;
-    texture_window->w = 256;
-    texture_window->h = 256;
+    setWH(texture_window, 256, 256);
     SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, getTPage(TPAGE_DEPTH_4BIT, abr, FONT_TPAGE_X, FONT_TPAGE_Y), texture_window);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(DR_MODE));
     UI_WindowDrawFrame(x + 2, y + 2, width - 5, height - 5, mode);

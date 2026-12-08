@@ -45,10 +45,10 @@ MATCH void func_80167910(void) {
         return;
     }
     setVector(&pos, (s16)((g_Game.base_x.fixed >> 9) - AREA_CELL_ORIGIN), (s16)((g_Game.base_y.fixed >> 9) - AREA_CELL_ORIGIN), (s16)(-(D_801462AA + 0x80) / 2));
-    SELF(Actor)->unk_60   = RotTransPers(&pos, (long*)&sxy, &p, &flag);
-    SELF(Actor)->screen_x = sxy.vx;
-    SELF(Actor)->screen_y = sxy.vy;
-    poly                  = GFX_CURSOR(POLY_FT4);
+    SELF(Actor)->screen_depth = RotTransPers(&pos, (long*)&sxy, &p, &flag);
+    SELF(Actor)->screen_x     = sxy.vx;
+    SELF(Actor)->screen_y     = sxy.vy;
+    poly                      = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(poly);
     sy       = SELF(Actor)->screen_x;
     poly->x0 = sy - 6;
@@ -65,7 +65,7 @@ MATCH void func_80167910(void) {
     poly->v1 = 155;
     poly->v0 = poly->v1 + 12;
     poly->v2 = poly->v0;
-    setRGB0(poly, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
+    PSX_SET_NEUTRAL_RGB(poly);
     poly->y1    = poly->y0;
     poly->y2    = poly->y0 + 24;
     poly->y3    = poly->y2;
@@ -111,7 +111,7 @@ MATCH void func_80167910(void) {
         setPolyG3(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
         RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &p, &sxy2);
-        setRGB0(prim, 0x80, 0x80, 0x80);
+        PSX_SET_NEUTRAL_RGB(prim);
         setRGB1(prim, 0, 0, 0);
         setRGB2(prim, 0, 0, 0);
         if (!(SELF(Actor)->param.value & 0x1)) {

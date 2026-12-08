@@ -53,24 +53,24 @@ MATCH void Actor_SpawnFromDefRow(u8* script) {
     SELF(Actor)->args[0]          = 0;
     SELF(Actor)->voice_flags.raw  = (u8)SELF(Actor)->range_54.table[2];
 
-    actors[*counter].unk_88        = 0;
+    actors[*counter].best_dist_sq  = 0;
     actors[*counter].walk_dest_y   = 0;
     g_Actors[*counter].walk_dest_x = 0;
     /* FAKE: forces the counter re-read after the word member store. */
     FAKE_BARRIER();
-    g_Actors[*counter].unk_77 = script[0xA];
-    g_Actors[*counter].unk_78 = script[6];
-    g_Actors[*counter].unk_7C = script[0xD] | (script[0xC] << 8);
+    g_Actors[*counter].script_index = script[0xA];
+    g_Actors[*counter].move_mode    = script[6];
+    g_Actors[*counter].message_id   = script[0xD] | (script[0xC] << 8);
     /* FAKE: forces the counter re-read after the halfword member store. */
     FAKE_BARRIER();
     g_Actors[*counter].action_index = 0x7F;
 
     Actor_SetOptionFlags(script + 8);
 
-    SELF(Actor)->tint.steps.delta.r = -0x80;
-    SELF(Actor)->tint.steps.delta.b = -0x80;
-    SELF(Actor)->tint.steps.delta.g = -0x80;
-    SELF(Actor)->tint.bytes.flags   = 2;
+    SELF(Actor)->tint.delta.r   = -0x80;
+    SELF(Actor)->tint.delta.b   = -0x80;
+    SELF(Actor)->tint.delta.g   = -0x80;
+    SELF(Actor)->tint.rgb.flags = 2;
 
     if (D_80146900[*counter][0] == 0) {
         Area_CellSetCode(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y), 0x10);

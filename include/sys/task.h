@@ -39,18 +39,27 @@ typedef union ActorTint {
     s32 raw;
 
     struct {
+        u8 flags;
+        u8 r;
+        u8 g;
+        u8 b;
+    } rgb;
+
+    struct {
+        s8 flags;
+        s8 r;
+        s8 g;
+        s8 b;
+    } delta;
+
+    struct {
         u8    flags;
-        RGBU8 rgb; /* 0x5D */
-    } bytes;
+        RGBU8 color;
+    } packed;
 
     struct {
-        s8    flags;
-        RGBS8 delta; /* 0x5D */
-    } steps;
-
-    struct {
-        u16 unk_5C;
-        u16 unk_5E;
+        u16 phase_angle;
+        u16 burst_timer;
     } halves;
 } ActorTint;
 

@@ -45,10 +45,10 @@ MATCH void func_801F2C48(void) {
     } while (i < 32);
 
     g_GameFlags |= GAME_FLAG_SCRIPT_ACTIVE;
-    SELF(Actor)->screen_x         = 0;
-    SELF(Actor)->screen_y         = 2560;
-    SELF(Actor)->sort_key         = 0;
-    SELF(Actor)->tint.bytes.rgb.r = 0;
+    SELF(Actor)->screen_x   = 0;
+    SELF(Actor)->screen_y   = 2560;
+    SELF(Actor)->sort_key   = 0;
+    SELF(Actor)->tint.rgb.r = 0;
     SELF(Actor)->header.mode++;
     if (SYS_TestFlag(g_SceneFlags, 0x25) != 0) {
         SND_SeqStop(0, 0);
@@ -101,7 +101,7 @@ MATCH static void Area_LighthouseTraceAim(void) {
     u8 i;
 
     if ((COORD_INT(SELF(Actor)->pos.x) == 8) && ((s16)SELF(Actor)->screen_x == 0x20)) {
-        SELF(Actor)->tint.steps.delta.r = -0x80;
+        SELF(Actor)->tint.delta.r = -0x80;
     }
     /* FAKE: Area_LighthouseDrawPanel reads two arguments; the shared area prototype gives none. */
     Area_LighthouseDrawPanel(130, 10);
@@ -227,15 +227,15 @@ MATCH static void Area_LighthouseDrawPanel(s16 x, s16 y) {
         func_801F30E8(x + step, y + 4, x + step, y + 0x44);
     }
     D_801F6B6C = 0x80;
-    tint       = SELF(Actor)->tint.bytes.rgb.r;
+    tint       = SELF(Actor)->tint.rgb.r;
     D_801F6B74 = tint;
     D_801F6B70 = tint;
     func_801F30E8(x + 4, y + 0x24, x + 0xA, y + 0x24);
     func_801F30E8(x + 0x3E, y + 0x24, x + 0x44, y + 0x24);
     func_801F30E8(x + 0x21, y + 0xC, x + 0x27, y + 0xC);
     func_801F30E8(x + 0x21, y + 0x3C, x + 0x27, y + 0x3C);
-    if (SELF(Actor)->tint.bytes.rgb.r != 0) {
-        SELF(Actor)->tint.bytes.rgb.r -= 0x10;
+    if (SELF(Actor)->tint.rgb.r != 0) {
+        SELF(Actor)->tint.rgb.r -= 0x10;
     }
 }
 
@@ -572,7 +572,7 @@ MATCH static void Area_LighthouseDrawTrail(void) {
     u8        i;
     u8        shade;
 
-    tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 960, 0);
+    tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y);
     GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_UI, tpage & HALF_MASK);
     Camera_SetMatrix(&matrix);
     Camera_ProjectPoint(&AREA_LIGHTHOUSE_TRAIL->slots->edges[0].vx, &first);
@@ -803,13 +803,13 @@ MATCH static void Area_LighthousePaletteFadeOut(void) {
 
 /* func_801F529C */
 MATCH static void Area_PaletteCopyRow(s32 src_x, s32 src_y, s32 dest_x, s32 dest_y) {
-    u32  base;
+    uptr base;
     s32* src;
     s32* dest;
     s32  i;
     s32  word;
 
-    base = 0x80037800;
+    base = (uptr)MEM_PTR(u8, AREA_PALETTE_WORK);
     i    = 0;
     dest = (s32*)((dest_x << 9) + ((dest_y << 5) + base));
     src  = (s32*)((src_x << 9) + ((src_y << 5) + base));

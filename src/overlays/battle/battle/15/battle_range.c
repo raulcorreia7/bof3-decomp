@@ -212,13 +212,13 @@ MATCH void Battle_MoveRangeToward(BattleRange* target, s32 step) {
     work   = SELF(BattleRange);
     vec[0] = (s32)(target->range_x - work->range_x) >> 9;
     vec[1] = (target->range_y - work->range_y) >> 9;
-    vec[2] = ((s16)target->unk3E - (s16)work->unk3E) >> 1;
+    vec[2] = ((s16)target->z_span - (s16)work->z_span) >> 1;
     VectorNormalS((VECTOR*)vec, (SVECTOR*)out);
     amount = (s16)step;
     store  = SELF(BattleRange);
     store->range_x += (out[0] * amount) >> 3;
     store->range_y += (out[1] * amount) >> 3;
-    store->unk3E += (out[2] * amount) >> 11;
+    store->z_span += (out[2] * amount) >> 11;
 }
 
 /* func_800AF3A0 */
@@ -231,7 +231,7 @@ MATCH void Battle_StepRangeToward(VECTOR pos, s16 step) {
     work   = SELF(BattleRange);
     vec[0] = ((s32)work->range_x >> 9) - AREA_CELL_ORIGIN;
     vec[1] = (work->range_y >> 9) - AREA_CELL_ORIGIN;
-    vec[2] = ((s16)work->unk3E) >> 1;
+    vec[2] = ((s16)work->z_span) >> 1;
     pos.vx -= vec[0];
     pos.vy -= vec[1];
     pos.vz -= vec[2];
@@ -240,7 +240,7 @@ MATCH void Battle_StepRangeToward(VECTOR pos, s16 step) {
     store = SELF(BattleRange);
     store->range_x += ((normal.vx * step) >> 3);
     store->range_y += ((normal.vy * step) >> 3);
-    store->unk3E += ((normal.vz * step) >> 11);
+    store->z_span += ((normal.vz * step) >> 11);
 }
 
 /* func_800AF4A0 */
@@ -279,7 +279,7 @@ MATCH s32 Battle_IsInRangeDepth(BattleRange* target, u32 extent) {
     u32          second;
 
     work       = SELF(BattleRange);
-    span       = (work->unk3E + (extent >> 9)) - target->unk3E;
+    span       = (work->z_span + (extent >> 9)) - target->z_span;
     half_value = extent >> 1;
     first      = work->range_x + half_value - target->range_x;
     second     = work->range_y + half_value - target->range_y;
@@ -314,7 +314,7 @@ MATCH static u32 Battle_IsPointInRangeDepth(u32 axis_34_bound, u32 axis_38_bound
     u32          second;
 
     work       = SELF(BattleRange);
-    span       = (work->unk3E + (extent >> 9)) - (packed_span >> 16);
+    span       = (work->z_span + (extent >> 9)) - (packed_span >> 16);
     half_value = extent >> 1;
     first      = work->range_x + half_value - axis_34_bound;
     second     = work->range_y + half_value - axis_38_bound;
@@ -352,12 +352,12 @@ MATCH void Battle_ProjectRange(void) {
     vec.vx = ((s32)work->range_x >> 9) - AREA_CELL_ORIGIN;
     prim   = GFX_CURSOR(TILE_1);
     vec.vy = (work->range_y >> 9) - AREA_CELL_ORIGIN;
-    vec.vz = -((s16)work->unk3E / 2);
+    vec.vz = -((s16)work->z_span / 2);
     SetTile1(prim);
     RotTransPers(&vec, (long*)&prim->x0, &flags[0], &flags[1]);
-    store         = SELF(BattleRange);
-    store->unk_2E = prim->x0;
-    store->unk_30 = prim->y0;
+    store           = SELF(BattleRange);
+    store->screen_x = prim->x0;
+    store->screen_y = prim->y0;
 }
 
 /* func_800AF814 */
@@ -395,7 +395,7 @@ MATCH void Battle_SetCellPaletteStp(PartyMember* member) {
     u32           dividend;
     u32           divisor;
     u32           i;
-    u32           clut;
+    u8*           clut;
 
     index     = record->palette_type;
     dividend  = record->saved_byte;
@@ -408,7 +408,7 @@ MATCH void Battle_SetCellPaletteStp(PartyMember* member) {
         base = quotient + 0x10;
     }
     for (i = 1; i < (s_BattleCellRowCount[record->palette_type] << 4); i++) {
-        clut = (u32)g_GraphicsPaletteDest + ((base & BYTE_MASK) << 9);
+        clut = (u8*)g_GraphicsPaletteDest + ((base & BYTE_MASK) << 9);
         *(u16*)(clut + ((product & BYTE_MASK) + i) * 2) |= PSX_COLOR_STP_BIT;
     }
     g_GfxPalettePending = 1;
@@ -424,7 +424,7 @@ MATCH static void Battle_ClearCellPaletteStp(PaletteOwner* record) {
     u32 dividend;
     u32 divisor;
     u32 i;
-    u32 clut;
+    u8* clut;
 
     index     = record->palette_type;
     dividend  = record->saved_byte;
@@ -437,7 +437,7 @@ MATCH static void Battle_ClearCellPaletteStp(PaletteOwner* record) {
         base = quotient + 0x10;
     }
     for (i = 1; i < (s_BattleCellRowCount[record->palette_type] << 4); i++) {
-        clut = (u32)g_GraphicsPaletteDest + ((base & BYTE_MASK) << 9);
+        clut = (u8*)g_GraphicsPaletteDest + ((base & BYTE_MASK) << 9);
         *(u16*)(clut + ((product & BYTE_MASK) + i) * 2) &= 0x7FFF;
     }
     g_GfxPalettePending = 1;
@@ -486,7 +486,7 @@ MATCH u32 Battle_CopyCellPalette(PaletteOwner* record) {
     u32 dividend;
     u32 divisor;
     u32 i;
-    u32 clut;
+    u8* clut;
 
     index     = record->palette_type;
     dividend  = record->saved_byte;
@@ -499,7 +499,7 @@ MATCH u32 Battle_CopyCellPalette(PaletteOwner* record) {
         base = quotient + 0x10;
     }
     for (i = 0; i < (s_BattleCellRowCount[record->palette_type] << 4); i++) {
-        clut                                          = (u32)g_GraphicsPaletteDest + ((base & BYTE_MASK) << 9);
+        clut                                          = (u8*)g_GraphicsPaletteDest + ((base & BYTE_MASK) << 9);
         g_AreaPaletteCopy[AREA_PALETTE_BMAGIC_ROW][i] = *(u16*)(clut + ((product & BYTE_MASK) + i) * 2);
     }
     g_GfxPalettePending = 1;

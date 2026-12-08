@@ -26,13 +26,13 @@ MATCH void AreaAction_RollFade(void) {
             case 6:
                 Actor_SpawnSceneActor(1);
                 Party_AddZenny(1, 0);
-                Actor_SpawnToss(((s32)(-(((s32)GAME_WORK_AREA_PTR - (s32)g_Actors) * 0xD79435E5)) >> 3));
+                Actor_SpawnToss((Actor*)GAME_WORK_AREA_PTR - g_Actors);
                 SELF(Actor)->vars[1] = AREA_ACTION_FADE_STEP_SMALL_FIND;
                 break;
             case 7:
                 Actor_SpawnSceneActor(1);
                 Party_AddZenny(10, 0);
-                Actor_SpawnToss(((s32)(-(((s32)GAME_WORK_AREA_PTR - (s32)g_Actors) * 0xD79435E5)) >> 3));
+                Actor_SpawnToss((Actor*)GAME_WORK_AREA_PTR - g_Actors);
                 SELF(Actor)->vars[1] = AREA_ACTION_FADE_STEP_LARGE_FIND;
                 break;
             default:
@@ -48,9 +48,9 @@ MATCH void AreaAction_RollFade(void) {
         }
         SELF(Actor)->vars[1] = AREA_ACTION_FADE_STEP_NONE;
     }
-    value                  = -0x50;
-    work                   = SELF(Actor);
-    work->tint.bytes.rgb.g = value;
-    work->tint.bytes.rgb.b = value;
-    work->tint.bytes.rgb.r = value;
+    value            = -0x50;
+    work             = SELF(Actor);
+    work->tint.rgb.g = value;
+    work->tint.rgb.b = value;
+    work->tint.rgb.r = value;
 }

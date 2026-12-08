@@ -504,8 +504,8 @@ MATCH s32 Scene_BandSpawn(s32 x, s32 y, s32 unk_06, s32 unk_07, u8 link) {
         g_SpawnedActors[slot].type         = 0x9E;
         g_SpawnedActors[slot].pos.y.fixed  = y;
         g_SpawnedActors[slot].pos.z.fixed  = TO_COORD(Area_HeightSample(g_SpawnedActors[slot].pos.x.fixed, y)) + TO_COORD(512);
-        g_SpawnedActors[slot].unk_06       = unk_06;
-        g_SpawnedActors[slot].unk_07       = unk_07;
+        g_SpawnedActors[slot].area_slot    = unk_06;
+        g_SpawnedActors[slot].owner_slot   = unk_07;
         g_SpawnedActors[slot].link         = link;
         return 1;
     }
@@ -543,7 +543,7 @@ MATCH static void Scene_TalkReiRoom(void* entity) {
     Game_SetScriptActive();
     SYS_SetFlag(g_SceneFlags, 13);
     Scene_SetupParty(11);
-    actor->unk_7E = actor->unk_7E + 1;
+    actor->script_cursor = actor->script_cursor + 1;
 }
 
 /* func_801FDEB4 */
@@ -554,7 +554,7 @@ MATCH static void Scene_TalkGarrRoom(void* entity) {
     Game_SetScriptActive();
     SYS_SetFlag(g_SceneFlags, 14);
     Scene_SetupParty(12);
-    actor->unk_7E = actor->unk_7E + 1;
+    actor->script_cursor = actor->script_cursor + 1;
 }
 
 /* func_801FDF04 */
@@ -564,7 +564,7 @@ MATCH static void Scene_TalkNinaRoom(void* entity) {
     actor = entity;
     Game_SetScriptActive();
     SYS_SetFlag(g_SceneFlags, 12);
-    actor->unk_7E = actor->unk_7E + 1;
+    actor->script_cursor = actor->script_cursor + 1;
 }
 
 /* func_801FDF4C */
@@ -575,7 +575,7 @@ MATCH static void Scene_TalkMomoRoom(void* entity) {
     Game_SetScriptActive();
     SYS_SetFlag(g_SceneFlags, 16);
     Scene_SetupParty(14);
-    actor->unk_7E = actor->unk_7E + 1;
+    actor->script_cursor = actor->script_cursor + 1;
 }
 
 /* func_801FDF9C */
@@ -586,7 +586,7 @@ MATCH static void Scene_TalkPecoRoom(void* entity) {
     Game_SetScriptActive();
     SYS_SetFlag(g_SceneFlags, 15);
     Scene_SetupParty(13);
-    actor->unk_7E = actor->unk_7E + 1;
+    actor->script_cursor = actor->script_cursor + 1;
 }
 
 /* func_801FDFEC */
@@ -595,7 +595,7 @@ MATCH static void Scene_AdvanceActorScript(void* entity) {
 
     actor = entity;
     Game_SetScriptActive();
-    actor->unk_7E = actor->unk_7E + 1;
+    actor->script_cursor = actor->script_cursor + 1;
 }
 
 /* func_801FE024 */

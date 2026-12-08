@@ -19,7 +19,7 @@ MATCH static void Battle_ChoicePanelOpen(void) {
     panel->group        = 0;
     panel->group_first  = 0;
     panel->group_cursor = 0;
-    panel->unk_09       = 0;
+    panel->flags        = 0;
     panel->message_id   = 0;
     panel->pos.vy       = 0x3F;
     panel += 3;
@@ -233,8 +233,8 @@ MATCH void func_800A8C60(void) {
 MATCH static void func_800A8CC8(void) {
     Script_Select((SELF(PartyMember)->facing + 0x50) & BYTE_MASK);
     func_801DEE4C();
-    SELF(PartyMember)->unk_29    = 3;
-    SELF(PartyMember)->arg.count = 8;
+    SELF(PartyMember)->draw_layer = 3;
+    SELF(PartyMember)->arg.count  = 8;
     SELF(PartyMember)->header.mode++;
 }
 
@@ -262,17 +262,17 @@ MATCH static void Battle_AfterimageStart(void) {
 
     work = SELF(PartyMember);
     work->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
-    work                   = SELF(PartyMember);
-    work->tint.bytes.flags = 3u;
-    work                   = SELF(PartyMember);
-    work->tint.bytes.rgb.r = -(work->param.timer * 16);
-    work                   = SELF(PartyMember);
-    work->tint.bytes.rgb.b = -(work->param.timer * 16);
-    work                   = SELF(PartyMember);
-    work->tint.bytes.rgb.g = -(work->param.timer * 16);
-    work                   = SELF(PartyMember);
-    work->arg.count        = 8u;
-    work                   = SELF(PartyMember);
+    work                 = SELF(PartyMember);
+    work->tint.rgb.flags = 3u;
+    work                 = SELF(PartyMember);
+    work->tint.rgb.r     = -(work->param.timer * 16);
+    work                 = SELF(PartyMember);
+    work->tint.rgb.b     = -(work->param.timer * 16);
+    work                 = SELF(PartyMember);
+    work->tint.rgb.g     = -(work->param.timer * 16);
+    work                 = SELF(PartyMember);
+    work->arg.count      = 8u;
+    work                 = SELF(PartyMember);
     work->header.mode++;
     Script_AnimStepOnce();
 }

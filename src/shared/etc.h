@@ -17,7 +17,6 @@
 #include "scenario/effect.h"
 #include "scenario/runtime.h"
 #include "common/facing.h"
-#include <abs.h>
 #include <strings.h>
 
 extern s8            D_801448EA[1];

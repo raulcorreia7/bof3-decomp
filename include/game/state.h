@@ -70,7 +70,7 @@ typedef struct BattleTurn {
     u8                target_flags;
     u8                counter;
     u8                choice; /* the menu choice stored with the command */
-    u8                unk_0B;
+    u8                saved_script_record;
     BattlerFlags      damage_flags; /* BattlerDamageFlags */
     BattlerFlags      action_flags; /* BattlerActionFlags */
 } BattleTurn;
@@ -112,11 +112,11 @@ typedef struct FieldMode {
     u8           pad_02[2];
     PanelCounter counter; /* 0x04 panel step counter */
     u8           pad_05;
-    u8           type;    /* 0x06 record type */
-    u8           wait;    /* 0x07 shared wait countdown */
-    u16          value;   /* 0x08 copied into the record's 0x7C */
-    u16          unk_122; /* 0x0A lowered by 2 per step; @source: write:func_801F3B9C@0x801F3B9C */
-    u32          index;   /* 0x0C slot index passed to the selector */
+    u8           type;          /* 0x06 record type */
+    u8           wait;          /* 0x07 shared wait countdown */
+    u16          value;         /* 0x08 copied into the record's 0x7C */
+    u16          slide_counter; /* 0x0A lowered by 2 per step (func_801F3B9C) */
+    u32          index;         /* 0x0C slot index passed to the selector */
     u8           pad_10[2];
     PanelCounter step; /* 0x12 */
     PanelCounter mode; /* 0x13 panel mode */
@@ -166,32 +166,32 @@ typedef struct PartyMember {
     u8                  timer;  /* +0x0A frame counter */
     BattlerParam        param;
     s32                 vars[6]; /* +0x0C the cells of the routine that owns the task; each routine uses them for its own purpose */
-    u8                  unk_24;
-    u8                  unk_25;
-    u8                  unk_26;
-    u8                  unk_27;
-    u8                  unk_28;
-    s8                  unk_29;   /* +0x29 the byte both overlays read */
-    s8                  unk_2A;   /* +0x2A the byte both overlays read */
-    s8                  unk_2B;   /* +0x2B the byte both overlays read */
-    ScreenCoord         unk_2C;   /* +0x2C the halfword both overlays read */
-    ScreenCoord         screen_x; /* +0x2E the field overlays read it signed */
-    ScreenCoord         screen_y; /* +0x30 the field overlays read it signed */
-    u16                 depth;    /* +0x32 depth halfword; func_800AB910 calls it off_z */
+    u8                  active_flags;
+    u8                  sheet_page;
+    u8                  sheet_row;
+    u8                  clut_select;
+    u8                  palette_8bit;
+    s8                  draw_layer;     /* +0x29 the byte both overlays read */
+    s8                  mirror;         /* +0x2A the byte both overlays read */
+    s8                  rotation;       /* +0x2B the byte both overlays read */
+    ScreenCoord         script_section; /* +0x2C the halfword both overlays read */
+    ScreenCoord         screen_x;       /* +0x2E the field overlays read it signed */
+    ScreenCoord         screen_y;       /* +0x30 the field overlays read it signed */
+    u16                 depth;          /* +0x32 depth halfword; func_800AB910 calls it off_z */
     WorldPos            pos;
-    SpriteScale         scale;  /* +0x40 16.16, 0x10000 at setup */
-    u8                  unk_48; /* +0x48 battle/battle/03's cell; battle/battle/15 leaves it padded */
-    u8                  unk_49;
-    u8                  unk_4A;
-    u8                  unk_4B;
-    struct PartyMember* unk_4C; /* +0x4C a linked battle task; magic078 hands its phase to it through param */
-    s32                 unk_50;
-    s32                 unk_54;
-    u16                 unk_58;
-    u16                 unk_5A;
+    SpriteScale         scale;             /* +0x40 16.16, 0x10000 at setup */
+    u8                  scale_flag;        /* +0x48 battle/battle/03's cell; battle/battle/15 leaves it padded */
+    u8                  script_step_count; /* +0x49 */
+    u8                  anim_delay;        /* +0x4A */
+    u8                  script_record;     /* +0x4B */
+    struct PartyMember* linked;            /* +0x4C a linked battle task; magic078 hands its phase to it through param */
+    u8*                 script;            /* +0x50 */
+    s8*                 range_54;          /* +0x54 */
+    u16                 script_pc;         /* +0x58 */
+    u16                 frame_cells;       /* +0x5A */
     ActorTint           tint;
-    s32                 unk_60; /* +0x60 the cell Area_AddGridActor stores the rotation in; bmagic effects read its low halfword */
-    s32                 unk_64; /* +0x64 the offset magic109 sweeps between -0x7F and 0x80 in steps of 8 */
+    s32                 rotation_angle; /* +0x60 the cell Area_AddGridActor stores the rotation in; bmagic effects read its low halfword */
+    s32                 unk_64;         /* +0x64 the offset magic109 sweeps between -0x7F and 0x80 in steps of 8 */
     u8                  pad_68[8];
     u8                  speed;
     u8                  pad_71[3];
@@ -206,15 +206,15 @@ typedef struct PartyMember {
 
     /* +0x12C battle clears all eight cells when the battler falls; the field names two of them */
     union {
-        u8         unk_12C[8];
+        u8         stat_multipliers[8];
         FieldEntry field;
     } status;
 
-    u16 unk_134;
+    u16 saved_script_pc;
     u8  charge_counter;
     u8  status_counter;
     u8  focus_counter; /* +0x138 the Focus counter, 0..2; Battle_CalcDamage spends it as a power bonus */
-    u8  unk_139;
+    u8  meditation_counter;
     u8  unk_13A[2];
     u8  character_index; /* +0x13C the Character slot this battler was built from */
     u8  palette_fade;    /* the palette fade index; @source: write:func_801AAB00@0x801AAB00 */
@@ -227,12 +227,12 @@ ASSERT_OFFSET(PartyMember, arg, 0x09);
 ASSERT_OFFSET(PartyMember, timer, 0x0A);
 ASSERT_OFFSET(PartyMember, param, 0x0B);
 ASSERT_OFFSET(PartyMember, vars, 0x0C);
-ASSERT_OFFSET(PartyMember, unk_29, 0x29);
-ASSERT_OFFSET(PartyMember, unk_2C, 0x2C);
+ASSERT_OFFSET(PartyMember, draw_layer, 0x29);
+ASSERT_OFFSET(PartyMember, script_section, 0x2C);
 ASSERT_OFFSET(PartyMember, depth, 0x32);
 ASSERT_OFFSET(PartyMember, pos, 0x34);
 ASSERT_OFFSET(PartyMember, tint, 0x5C);
-ASSERT_OFFSET(PartyMember, unk_60, 0x60);
+ASSERT_OFFSET(PartyMember, rotation_angle, 0x60);
 ASSERT_OFFSET(PartyMember, speed, 0x70);
 ASSERT_OFFSET(PartyMember, chr, 0x74);
 ASSERT_OFFSET(PartyMember, u, 0x118);

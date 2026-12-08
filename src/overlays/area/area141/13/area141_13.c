@@ -16,8 +16,8 @@ MATCH void Area_RyuDreamTilesPlace(void) {
     u32  value;
 
     SELF(Actor)->timer = 0;
-    for (row = D_801F47D4[COORD_INT(SELF(Actor)->pos.x)].y0; row <= D_801F47D4[COORD_INT(SELF(Actor)->pos.x)].y1; row++) {
-        for (col = D_801F47D4[COORD_INT(SELF(Actor)->pos.x)].x0; col <= D_801F47D4[COORD_INT(SELF(Actor)->pos.x)].x1; col++) {
+    for (row = D_801F47D4[COORD_INT(SELF(Actor)->pos.x)].y0; row <= D_801F47D4[COORD_INT(SELF(Actor)->pos.x)].y_end; row++) {
+        for (col = D_801F47D4[COORD_INT(SELF(Actor)->pos.x)].x0; col <= D_801F47D4[COORD_INT(SELF(Actor)->pos.x)].x_end; col++) {
             entry  = &AREA_MAP_TILES[AREA_MAP_GRID_ROW(row)[col]];
             value  = *entry;
             *entry = value & CELL_UPLOAD_MASK;
@@ -71,8 +71,8 @@ MATCH void Area_RyuDreamTilesFade(void) {
 
     SELF(Actor)->timer += 1;
     fade = SELF(Actor)->timer <= CELL_FADE_MAX ? SELF(Actor)->timer : CELL_FADE_MAX;
-    for (row = D_801F47D4[COORD_INT(SELF(Actor)->pos.x)].y0; row <= D_801F47D4[COORD_INT(SELF(Actor)->pos.x)].y1; row++) {
-        for (col = D_801F47D4[COORD_INT(SELF(Actor)->pos.x)].x0; col <= D_801F47D4[COORD_INT(SELF(Actor)->pos.x)].x1; col++) {
+    for (row = D_801F47D4[COORD_INT(SELF(Actor)->pos.x)].y0; row <= D_801F47D4[COORD_INT(SELF(Actor)->pos.x)].y_end; row++) {
+        for (col = D_801F47D4[COORD_INT(SELF(Actor)->pos.x)].x0; col <= D_801F47D4[COORD_INT(SELF(Actor)->pos.x)].x_end; col++) {
             entry  = &AREA_MAP_TILES[AREA_MAP_GRID_ROW(row)[col]];
             value  = *entry;
             *entry = (value & CELL_UPLOAD_MASK) | (fade << CELL_FADE_SHIFT);
@@ -133,11 +133,11 @@ MATCH static void Area_RyuDreamShadeOff(void) {
     Actor* actor;
 
     SELF(Actor)->header.flags &= ~ACTOR_FLAG_SEMI_TRANSPARENT;
-    actor                   = SELF(Actor);
-    actor->tint.bytes.rgb.b = 0;
-    actor->tint.bytes.rgb.g = 0;
-    actor->tint.bytes.rgb.r = 0;
-    actor->tint.bytes.flags = 0;
+    actor                 = SELF(Actor);
+    actor->tint.rgb.b     = 0;
+    actor->tint.rgb.g     = 0;
+    actor->tint.rgb.r     = 0;
+    actor->tint.rgb.flags = 0;
     GFX_PaletteFreeFadeTarget(g_Self);
 }
 
@@ -150,7 +150,7 @@ MATCH static void Area_WalkToColumn69(void) {
         g_ScriptState->steps   = ABS(scale);
         SELF(Actor)->direction = 7;
         if (g_Self == &g_ScrollActor) {
-            Area_SetFacingOffsetX(g_ScrollActor.direction);
+            Area_SetFacingOffsetX(g_ScrollActor.base.direction);
         } else {
             Area_MoveActorRoute(g_ScriptState, SELF(Actor)->direction);
         }
@@ -169,11 +169,11 @@ MATCH void func_801F36CC(void) {
     task = SELF(Actor);
     task->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
     /* FAKE: retail reloads the work pointer between the flag update and the tint stores. */
-    task                          = SELF(Actor);
-    task->tint.steps.delta.b      = -60;
-    task->tint.steps.delta.g      = -60;
-    task->tint.steps.delta.r      = -60;
-    SELF(Actor)->tint.bytes.flags = 1;
+    task                        = SELF(Actor);
+    task->tint.delta.b          = -60;
+    task->tint.delta.g          = -60;
+    task->tint.delta.r          = -60;
+    SELF(Actor)->tint.rgb.flags = 1;
     func_801F3740();
     SELF(Actor)->vars[1] = 1;
 }
@@ -188,19 +188,19 @@ MATCH void func_801F3740(void) {
     spad = SELF(Actor);
     spad->pos.x.fixed += spad->vel.x;
     spad->pos.y.fixed += spad->vel.y;
-    tune_a = spad->tint.steps.delta.r;
+    tune_a = spad->tint.delta.r;
     if (tune_a != -0x80) {
-        spad->tint.steps.delta.r = (tune_a - 2);
+        spad->tint.delta.r = (tune_a - 2);
     }
     spad2  = SELF(Actor);
-    tune_b = spad2->tint.steps.delta.g;
+    tune_b = spad2->tint.delta.g;
     if (tune_b != -0x80) {
-        spad2->tint.steps.delta.g = (tune_b - 2);
-        spad2                     = SELF(Actor);
+        spad2->tint.delta.g = (tune_b - 2);
+        spad2               = SELF(Actor);
     }
-    tune_c = spad2->tint.steps.delta.b;
+    tune_c = spad2->tint.delta.b;
     if (tune_c != -0x80) {
-        spad2->tint.steps.delta.b = (tune_c - 2);
+        spad2->tint.delta.b = (tune_c - 2);
     }
     if ((SELF(Actor)->tint.raw & ~0xFF) == 0x80808000) {
         SELF(Actor)->header.flags |= ACTOR_FLAG_HIDDEN;
@@ -222,11 +222,11 @@ MATCH void Area_RyuDreamShadeUpStart(void) {
 
     SELF(Actor)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
     SELF(Actor)->header.flags &= ~ACTOR_FLAG_HIDDEN;
-    SELF(Actor)->tint.bytes.flags = 1;
-    work                          = SELF(Actor);
-    work->tint.steps.delta.b      = -0x80;
-    work->tint.steps.delta.g      = -0x80;
-    work->tint.steps.delta.r      = -0x80;
+    SELF(Actor)->tint.rgb.flags = 1;
+    work                        = SELF(Actor);
+    work->tint.delta.b          = -0x80;
+    work->tint.delta.g          = -0x80;
+    work->tint.delta.r          = -0x80;
     func_801F390C();
     SELF(Actor)->vars[1] = 1;
 }

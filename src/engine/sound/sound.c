@@ -4,7 +4,7 @@ static void SND_SeqInstallFuncs(void);
 
 /* func_8015CD00 */
 MATCH void SND_Init(void) {
-    unsigned long* voice;
+    u32* voice;
 
     SsInit();
     SsSetTableSize((s8*)D_80148A50, 2, 4);
@@ -717,111 +717,93 @@ MATCH void func_80161454(u32 index) {
 /* Lays out the seven sound banks of one layout row (0x1C bytes: header size, sequence size and SPU address per bank): the banks follow one another from the sound heap base. */
 /* func_80161808 */
 MATCH void SND_SetBankLayout(u32 layout) {
-    s32 off;
-    /* FAKE: pin keeps the accumulator in v1. */
-    FAKE_REG(s32, v, "v1");
-    /* FAKE: pin keeps the width in a0. */
-    FAKE_REG(s32, w, "a0");
-    u8* layer2;
-    s32 size;
-    /* FAKE: pin keeps the end offset in t0. */
-    FAKE_REG(s32, end, "t0");
-    /* FAKE: pin keeps the next index in a2. */
-    FAKE_REG(s32, next, "a2");
-    /* FAKE: pin keeps the last index in a3. */
-    FAKE_REG(s32, last, "a3");
+    u32 row;
+    u32 header0;
+    u32 seq0;
+    u32 header1;
+    u32 seq1;
+    u32 header2;
+    u32 seq2;
+    u32 header3;
+    u32 seq3;
+    u32 seq4;
+    u32 header5;
+    u32 seq5;
+    u32 header6;
+    u32 seq6;
+    u32 spu6;
 
-    s32 heap_base             = 0x8011A000;
-    off                       = (layout & BYTE_MASK) * (SND_BANK_COUNT * sizeof(u32));
-    g_EmiBanks[0].vab_id      = 0;
-    v                         = FIELD(s32, g_SndBankHeaderSize, off);
-    layer2                    = D_8014871C;
-    g_SndBank0Header          = heap_base;
-    ((u32*)g_EmiBankLinks)[0] = heap_base;
-    v += heap_base;
-    g_EmiBank0SequenceBuffer[0] = v;
-    w                           = FIELD(s32, g_SndBankSPUAddress, off);
-    g_EmiBank0SERecords         = g_SndBankSE;
-    g_SndBank0Sequence          = v;
-    g_EmiBank1VABId             = 1;
-    g_EmiBanks[0].spu_address   = w;
-    size                        = FIELD(s32, g_SndBankSequenceSize, off);
-    w                           = FIELD(s32, g_SndBankHeaderSize, off + 4);
-    v += size;
-    w                        = v + w;
-    g_SndBank1Header         = v;
-    g_EmiBank1SequenceBuffer = w;
-    g_EmiBank1VABHeader      = v;
-    v                        = FIELD(s32, g_SndBankSPUAddress, off + 4);
-    g_EmiBank1SERecords      = layer2;
-    g_SndBank1Sequence       = w;
-    g_EmiBank2VABId          = 2;
-    g_EmiBank1SPUAddress     = v;
-    size                     = FIELD(s32, g_SndBankSequenceSize, off + 4);
-    v                        = FIELD(s32, g_SndBankHeaderSize, off + 8);
-    w += size;
-    v                        = w + v;
-    g_SndBank2Header         = w;
-    g_EmiBank2SequenceBuffer = v;
-    g_EmiBank2VABHeader      = w;
-    w                        = FIELD(s32, g_SndBankSPUAddress, off + 8);
-    g_EmiBank2SERecords      = D_80148798;
-    g_SndBank2Sequence       = v;
-    g_EmiBank3VABId          = 3;
-    g_EmiBank2SPUAddress     = w;
-    size                     = FIELD(s32, g_SndBankSequenceSize, off + 8);
-    w                        = FIELD(s32, g_SndBankHeaderSize, off + 12);
-    v += size;
-    w = v + w;
-    /* FAKE: the block steers regalloc. */
-    do {
-        g_SndBank3Header         = v;
-        g_SndBank3Sequence       = w;
-        g_EmiBank3SequenceBuffer = w;
-        g_EmiBank3VABHeader      = v;
-        v                        = FIELD(s32, g_SndBankSPUAddress, off + 12);
-        g_EmiBank3SERecords      = D_80148814;
-        g_EmiBank4VABId          = 4;
-        g_EmiBank3SPUAddress     = v;
-        size                     = FIELD(s32, g_SndBankSequenceSize, off + 12);
-        end                      = FIELD(s32, g_SndBankHeaderSize, off + 16);
-        w += size;
-        end                      = w + end;
-        g_EmiBank4SequenceBuffer = end;
-        g_EmiBank4VABHeader      = w;
-        v                        = FIELD(s32, g_SndBankSPUAddress, off + 16);
-        g_EmiBank4SERecords      = D_80148890;
-        g_EmiBank5VABId          = 5;
-        g_EmiBank4SPUAddress     = v;
-        next                     = FIELD(s32, g_SndBankSequenceSize, off + 16);
-        last                     = FIELD(s32, g_SndBankHeaderSize, off + 20);
-        next                     = end + next;
-        last                     = next + last;
-        g_EmiBank5SequenceBuffer = last;
-        g_EmiBank5VABHeader      = next;
-        v                        = FIELD(s32, g_SndBankSPUAddress, off + 20);
-        g_EmiBank5SERecords      = D_8014890C;
-        g_EmiBank6VABId          = 6;
-        g_EmiBank5SPUAddress     = v;
-        size                     = FIELD(s32, g_SndBankSequenceSize, off + 20);
-        v                        = FIELD(s32, g_SndBankHeaderSize, off + 24);
-        {
-            s32 bank_base = last + size;
-            size          = bank_base;
-        }
-        v                        = size + v;
-        g_EmiBank6SequenceBuffer = v;
-        g_EmiBank6VABHeader      = size;
-        off                      = FIELD(s32, g_SndBankSPUAddress, off + 24);
-        g_SndBank4Header         = w;
-        g_SndBank4Sequence       = end;
-        g_SndBank5Header         = next;
-        g_SndBank5Sequence       = last;
-    } while (0);
-    g_SndBank6Header     = size;
-    g_SndBank6Sequence   = v;
-    g_EmiBank6SPUAddress = off;
-    g_EmiBank6SERecords  = D_80148988;
+    row                           = layout & BYTE_MASK;
+    header0                       = (uptr)MEM_PTR(u8, PSX_ARENA_SND_HEAP);
+    g_EmiBanks[0].vab_id          = 0;
+    seq0                          = header0 + g_SndBankHeaderSize[row][0];
+    g_SndBankHeaders[0]           = header0;
+    g_EmiBanks[0].vab_header      = header0;
+    g_EmiBanks[0].sequence_buffer = seq0;
+    g_EmiBanks[0].spu_address     = g_SndBankSPUAddress[row][0];
+    g_EmiBanks[0].se_records      = (uptr)g_SndBankSE[0];
+    g_SndBankSequences[0]         = seq0;
+
+    g_EmiBanks[1].vab_id          = 1;
+    header1                       = seq0 + g_SndBankSequenceSize[row][0];
+    seq1                          = header1 + g_SndBankHeaderSize[row][1];
+    g_SndBankHeaders[1]           = header1;
+    g_EmiBanks[1].sequence_buffer = seq1;
+    g_EmiBanks[1].vab_header      = header1;
+    g_EmiBanks[1].spu_address     = g_SndBankSPUAddress[row][1];
+    g_EmiBanks[1].se_records      = (uptr)D_8014871C;
+    g_SndBankSequences[1]         = seq1;
+
+    g_EmiBanks[2].vab_id          = 2;
+    header2                       = seq1 + g_SndBankSequenceSize[row][1];
+    seq2                          = header2 + g_SndBankHeaderSize[row][2];
+    g_SndBankHeaders[2]           = header2;
+    g_EmiBanks[2].sequence_buffer = seq2;
+    g_EmiBanks[2].vab_header      = header2;
+    g_EmiBanks[2].spu_address     = g_SndBankSPUAddress[row][2];
+    g_EmiBanks[2].se_records      = (uptr)D_80148798;
+    g_SndBankSequences[2]         = seq2;
+
+    g_EmiBanks[3].vab_id          = 3;
+    header3                       = seq2 + g_SndBankSequenceSize[row][2];
+    seq3                          = header3 + g_SndBankHeaderSize[row][3];
+    g_SndBankHeaders[3]           = header3;
+    g_SndBankSequences[3]         = seq3;
+    g_EmiBanks[3].sequence_buffer = seq3;
+    g_EmiBanks[3].vab_header      = header3;
+    g_EmiBanks[3].spu_address     = g_SndBankSPUAddress[row][3];
+    g_EmiBanks[3].se_records      = (uptr)D_80148814;
+
+    g_EmiBanks[4].vab_id = 4;
+    seq3 += g_SndBankSequenceSize[row][3];
+    seq4                          = seq3 + g_SndBankHeaderSize[row][4];
+    g_EmiBanks[4].sequence_buffer = seq4;
+    g_EmiBanks[4].vab_header      = seq3;
+    g_EmiBanks[4].spu_address     = g_SndBankSPUAddress[row][4];
+    g_EmiBanks[4].se_records      = (uptr)D_80148890;
+
+    g_EmiBanks[5].vab_id          = 5;
+    header5                       = seq4 + g_SndBankSequenceSize[row][4];
+    seq5                          = header5 + g_SndBankHeaderSize[row][5];
+    g_EmiBanks[5].sequence_buffer = seq5;
+    g_EmiBanks[5].vab_header      = header5;
+    g_EmiBanks[5].spu_address     = g_SndBankSPUAddress[row][5];
+    g_EmiBanks[5].se_records      = (uptr)D_8014890C;
+
+    g_EmiBanks[6].vab_id          = 6;
+    header6                       = seq5 + g_SndBankSequenceSize[row][5];
+    seq6                          = header6 + g_SndBankHeaderSize[row][6];
+    g_EmiBanks[6].sequence_buffer = seq6;
+    g_EmiBanks[6].vab_header      = header6;
+    spu6                          = g_SndBankSPUAddress[row][6];
+    g_SndBank4Header              = seq3;
+    g_SndBank4Sequence            = seq4;
+    g_SndBank5Header              = header5;
+    g_SndBank5Sequence            = seq5;
+    g_SndBank6Header              = header6;
+    g_SndBank6Sequence            = seq6;
+    g_EmiBanks[6].spu_address     = spu6;
+    g_EmiBanks[6].se_records      = (uptr)D_80148988;
 }
 
 /* Waits for the overlay loader, then starts the selection cue of the requested selection unless it is already the active one. */

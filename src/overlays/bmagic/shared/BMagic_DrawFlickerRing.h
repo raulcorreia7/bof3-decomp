@@ -11,7 +11,7 @@
     for (i = 0; i < 8; i++) {                                                                                                                                                         \
         prim = (POLY_G3*)g_GfxPrimCursor;                                                                                                                                             \
         SetPolyG3(prim);                                                                                                                                                              \
-        SetSemiTrans(prim, 1);                                                                                                                                                        \
+        PSX_SET_SEMI_TRANSPARENT(prim);                                                                                                                                               \
         setXY3(prim, SELF(PartyMember)->screen_x.value, SELF(PartyMember)->screen_y.value, SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.halves[0]), \
                SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.halves[0]),                                                                             \
                SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin((i + 1) << 9), g_ScratchPad.cells.halves[0]),                                                                       \

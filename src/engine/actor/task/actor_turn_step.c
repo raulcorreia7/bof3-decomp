@@ -87,7 +87,7 @@ MATCH void Actor_LeaderExamineStart(void) {
                 entry              = list[sel->key.raw & 0xFFF];
                 g_CurrentActor     = &rec;
                 Area_RunSetupRecords(entry);
-                result = rec.unk_7C;
+                result = rec.message_id;
                 if (result != 0xFFFF) {
                     UI_MessageStartArea(result & 0xFFF);
                 }

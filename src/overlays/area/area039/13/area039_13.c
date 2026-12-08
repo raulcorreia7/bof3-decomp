@@ -9,7 +9,7 @@ MATCH static void Area_RunSubStep(void) {
 MATCH void func_801F2C48(void) {
     SELF(Actor)->counter = 0x40;
     SELF(Actor)->vars[1] = 1;
-    g_CurrentActor->unk_7E -= 2;
+    g_CurrentActor->script_cursor -= 2;
 }
 
 MATCH void func_801F2C88(void) {
@@ -20,7 +20,7 @@ MATCH void func_801F2C88(void) {
         actor->pos.x.fixed += D_801F4C18[actor->counter & 0xF] << 11;
         actor->pos.y.fixed -= D_801F4C18[actor->counter & 0xF] << 11;
         actor->counter -= 1;
-        g_CurrentActor->unk_7E -= 2;
+        g_CurrentActor->script_cursor -= 2;
     } else {
         actor->vars[1] = 0;
     }
@@ -39,7 +39,7 @@ MATCH static void func_801F2D54(void) {
         g_SpawnedActors[slot].type         = 0x36;
         g_SpawnedActors[slot].layer        = 0;
     } else {
-        g_CurrentActor->unk_7E -= 2;
+        g_CurrentActor->script_cursor -= 2;
     }
 }
 

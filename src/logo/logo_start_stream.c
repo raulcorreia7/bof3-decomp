@@ -1,18 +1,18 @@
 #include "logo/logo.h"
 
 /* func_801CE930 */
-MATCH s32 Logo_StartStream(u_long disc_lba) {
-    u_long* vlc_data;
-    u_long* frame;
-    s32     failures;
-    s32     mode;
+MATCH s32 Logo_StartStream(u32 disc_lba) {
+    u32* vlc_data;
+    u32* frame;
+    s32  failures;
+    s32  mode;
     D_801EB458 = 0;
     D_801EB46C = 0;
     D_801EB464 = 0;
     DecDCTReset(0);
     DecDCToutCallback(Logo_DecodeSlice);
     mode = CdlModeStream | CdlModeSpeed | CdlModeRT | CdlModeSF;
-    StSetRing((u_long*)D_801EB448, 15);
+    StSetRing((u32*)D_801EB448, 15);
     StSetStream(1, 1, 0x0FFFFFFF, 0, 0);
     D_801EB474 = 1;
     D_801EB475 = 1;
@@ -32,7 +32,7 @@ MATCH s32 Logo_StartStream(u_long disc_lba) {
     do {
     } while (StGetNext(&vlc_data, &frame) != 0);
     D_801EB468 = frame[2];
-    DecDCTvlc(vlc_data, ((u_long**)&D_801EB44C)[D_801EB458]);
+    DecDCTvlc(vlc_data, ((u32**)&D_801EB44C)[D_801EB458]);
     StFreeRing(vlc_data);
     return 0;
 }

@@ -329,7 +329,7 @@ MATCH void Battle_PlayActionSound(void) {
          * stops fold from distributing (battler - 3) * 0x118, so the index is
          * subtracted before the multiply as in retail; found by trying rewrites; pure-C
          * best 94.55% (slot local), plain spelling 67.27%. */
-        SND_SEPlay(D_800B50EC[row][ENEMY_COMBATANT(battler).unk_F1]);
+        SND_SEPlay(D_800B50EC[row][ENEMY_COMBATANT(battler).hit_sound_id]);
     }
 }
 
@@ -355,7 +355,7 @@ MATCH void Battle_StartHitEffect(void) {
         if (((BattleTurn*)D_80146390)->damage_flags.value & 2) {
             g_BattleEffects[slot].detail.sound = 7;
         } else {
-            g_BattleEffects[slot].detail.sound = ENEMY_COMBATANT(target).unk_F1;
+            g_BattleEffects[slot].detail.sound = ENEMY_COMBATANT(target).hit_sound_id;
         }
     }
     work = SELF(PartyMember);
@@ -370,7 +370,7 @@ MATCH void Battle_StartHitEffect(void) {
         g_BattleEffects[slot].screen_x = work->screen_x.value + g_BattleCurrentEnemy->panel_offset_x;
         g_BattleEffects[slot].screen_y = work->screen_y.value + g_BattleCurrentEnemy->panel_offset_y;
         g_BattleEffects[slot].depth    = work->depth;
-        g_BattleEffects[slot].facing   = ENEMY_COMBATANT(work->slot).unk_08;
+        g_BattleEffects[slot].facing   = ENEMY_COMBATANT(work->slot).facing;
     }
 }
 

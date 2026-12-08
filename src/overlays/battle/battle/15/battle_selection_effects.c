@@ -177,13 +177,13 @@ MATCH static void func_800AE6C8(void) {
     u16          total;
     BattleRange* work;
 
-    work            = SELF(BattleRange);
-    counter         = work->unk_09[0] + 1;
-    value           = work->unk_10 + 2;
-    total           = work->unk_30 + value;
-    work->unk_09[0] = counter;
-    work->unk_10    = value;
-    work->unk_30    = total;
+    work           = SELF(BattleRange);
+    counter        = work->timer + 1;
+    value          = work->vy + 2;
+    total          = work->screen_y + value;
+    work->timer    = counter;
+    work->vy       = value;
+    work->screen_y = total;
     if (counter == 16) {
         SELF(PartyMember)->header.mode++;
     }
@@ -305,7 +305,7 @@ MATCH void func_800AE9C4(u8 texture_index) {
     setUV4(prim, ((Vec2U16*)&g_BattlePanelUV[tex_offset])->x, ((Vec2U16*)&g_BattlePanelUV[tex_offset])->y, ((Vec2U16*)&g_BattlePanelUV[tex_offset])->x + BATTLE_PANEL_WIDTH,
            ((Vec2U16*)&g_BattlePanelUV[tex_offset])->y, ((Vec2U16*)&g_BattlePanelUV[tex_offset])->x, SELF(BattlePanelGeometry)->height + ((Vec2U16*)&g_BattlePanelUV[tex_offset])->y,
            ((Vec2U16*)&g_BattlePanelUV[tex_offset])->x + BATTLE_PANEL_WIDTH, SELF(BattlePanelGeometry)->height + ((Vec2U16*)&g_BattlePanelUV[tex_offset])->y);
-    setRGB0(prim, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
+    PSX_SET_NEUTRAL_RGB(prim);
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(POLY_FT4));
 }
 

@@ -46,7 +46,7 @@ MATCH static void BMagic_IdentifyDrawResistances(s32 x, s32 y) {
                 break;
         }
         setRGB0(prim, g_ScratchPad.cells.words[1], g_ScratchPad.cells.words[1], g_ScratchPad.cells.words[1]);
-        prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x3C0, 0x100);
+        prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, 0x100);
         prim->clut  = GetClut(0, 0x1E0);
         setUVWH(prim, g_BMagicIdentifyResistanceCells[i].x, g_BMagicIdentifyResistanceCells[i].y, 12, 12);
         GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(POLY_FT4));

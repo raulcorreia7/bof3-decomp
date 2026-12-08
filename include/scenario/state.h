@@ -33,11 +33,11 @@ typedef struct ScenarioState {
     s8  scenario_id;
     u8  flags_01;
     u8  mode;
-    u8  unk_03;
+    u8  staged_actor_slot;
     s8  step;
     u8  sub_step;
     u16 timer;
-    u16 unk_08;
+    u16 last_encounter_steps;
     u8  pad_0A[6]; /* the copy is 0x10 bytes; these six bytes have no reader */
 } ScenarioState;
 

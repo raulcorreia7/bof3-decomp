@@ -158,9 +158,7 @@ MATCH void Area_MyriaStationWorkersFallEffectDraw(void) {
         quad[0].vx                = left;
         g_ScratchPadVectors[0].vy = top;
         g_ScratchPadVectors[0].vz = z;
-        quad[1].vx                = x + size + x_high;
-        quad[1].vy                = top;
-        quad[1].vz                = z;
+        setVector(&quad[1], x + size + x_high, top, z);
         setVector(&quad[2], left, y + size + y_high, z);
         quad[3].vx = x + size + x_high;
         quad[3].vz = z;

@@ -145,8 +145,7 @@ MATCH static u8 BMagic_UtmostAttackDrawStreaks(void) {
     u8                   drawn;
 
     drawn = 0;
-    GFX_SET_DRAW_MODE(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x2C0, 0x100) & HALF_MASK);
-    GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(DR_MODE));
+    GFX_ADD_LAYER_DRAW_MODE(BMAGIC_LAYER_OVER_BATTLERS, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x2C0, 0x100) & HALF_MASK);
     func_801AFE18();
     for (record = D_801EF2A8, i = 0; i < 128; record++, i++) {
         if (record->active != 0) {

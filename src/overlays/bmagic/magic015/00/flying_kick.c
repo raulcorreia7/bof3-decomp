@@ -47,9 +47,9 @@ MATCH static void BMagic_ChargeInit(void) {
     g_BattleEffects[index & BYTE_MASK].target.party = owner;
     SELF(PartyMember)->param.timer++;
     g_BattleEffectBattler->header.flags |= PARTY_MEMBER_FLAG_HANDLER_BUSY;
-    SELF(PartyMember)->unk_27 = Battle_CopyCellPalette(g_BattleEffectBattler);
-    SELF(PartyMember)->unk_28 = g_BattleEffectBattler->unk_28;
-    SELF(PartyMember)->unk_24 = g_BattleEffectBattler->unk_24;
+    SELF(PartyMember)->clut_select  = Battle_CopyCellPalette(g_BattleEffectBattler);
+    SELF(PartyMember)->palette_8bit = g_BattleEffectBattler->palette_8bit;
+    SELF(PartyMember)->active_flags = g_BattleEffectBattler->active_flags;
     Battle_SetCellPaletteStp(SELF(PartyMember));
 }
 
@@ -81,9 +81,9 @@ MATCH static void BMagic_ChargeCopyBattler(void) {
 
     SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
     WorldPos_Copy(&SELF(PartyMember)->pos, &g_BattleEffectBattler->pos);
-    SELF(PartyMember)->unk_27 = Battle_CopyCellPalette(g_BattleEffectBattler);
-    SELF(PartyMember)->unk_28 = g_BattleEffectBattler->unk_28;
-    SELF(PartyMember)->unk_24 = g_BattleEffectBattler->unk_24;
+    SELF(PartyMember)->clut_select  = Battle_CopyCellPalette(g_BattleEffectBattler);
+    SELF(PartyMember)->palette_8bit = g_BattleEffectBattler->palette_8bit;
+    SELF(PartyMember)->active_flags = g_BattleEffectBattler->active_flags;
     Battle_SetCellPaletteStp(SELF(PartyMember));
     Battle_ClearCellPaletteEntry(SELF(PartyMember));
     Battle_SelectActiveBattlerScript(8, 2);
@@ -145,9 +145,9 @@ MATCH static void BMagic_FlyingKickInit(void) {
     g_BattleEffects[index & BYTE_MASK].effect_type  = BMAGIC_EFFECT_CHARGE_FLYING_KICK;
     g_BattleEffects[index & BYTE_MASK].arg.count    = 0;
     g_BattleEffects[index & BYTE_MASK].target.party = work;
-    SELF(PartyMember)->unk_27                       = Battle_CopyCellPalette(g_BattleEffectBattler);
-    SELF(PartyMember)->unk_28                       = g_BattleEffectBattler->unk_28;
-    SELF(PartyMember)->unk_24                       = g_BattleEffectBattler->unk_24;
+    SELF(PartyMember)->clut_select                  = Battle_CopyCellPalette(g_BattleEffectBattler);
+    SELF(PartyMember)->palette_8bit                 = g_BattleEffectBattler->palette_8bit;
+    SELF(PartyMember)->active_flags                 = g_BattleEffectBattler->active_flags;
     Battle_SetCellPaletteStp(SELF(PartyMember));
     Battle_ClearCellPaletteEntry(SELF(PartyMember));
     g_BattleEffectBattler->header.flags |= PARTY_MEMBER_FLAG_HANDLER_BUSY;
@@ -192,8 +192,8 @@ MATCH static void BMagic_ChargeLeadStart(void) {
     } else {
         SELF(PartyMember)->header.step += 2;
     }
-    SELF(PartyMember)->unk_27      = g_BattleEffectBattler->unk_27;
-    SELF(PartyMember)->unk_2B      = 1;
+    SELF(PartyMember)->clut_select = g_BattleEffectBattler->clut_select;
+    SELF(PartyMember)->rotation    = 1;
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
     SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
     SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
@@ -254,10 +254,10 @@ MATCH static void BMagic_ChargeLeadReturn(void) {
 /* func_801EFD7C */
 MATCH static void BMagic_ChargeLeadWaitTrail(void) {
     if (g_BattleEffectBattler->param.timer == 1) {
-        SELF(PartyMember)->scale.x   = COORD_ONE;
-        SELF(PartyMember)->scale.y   = COORD_ONE;
-        SELF(PartyMember)->unk_48    = 2;
-        SELF(PartyMember)->arg.count = 8;
+        SELF(PartyMember)->scale.x    = COORD_ONE;
+        SELF(PartyMember)->scale.y    = COORD_ONE;
+        SELF(PartyMember)->scale_flag = 2;
+        SELF(PartyMember)->arg.count  = 8;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -319,12 +319,12 @@ MATCH static void BMagic_ChargeTrailStart(void) {
     SELF(PartyMember)->arg.count = timer;
     if (timer == 0) {
         SELF(PartyMember)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
-        SELF(PartyMember)->tint.bytes.flags = 1;
-        SELF(PartyMember)->tint.bytes.rgb.r = (u8) - ((SELF(PartyMember)->param.timer + 1) * 0x14);
-        SELF(PartyMember)->tint.bytes.rgb.g = (u8) - ((SELF(PartyMember)->param.timer + 1) * 0x14);
-        SELF(PartyMember)->tint.bytes.rgb.b = (u8) - ((SELF(PartyMember)->param.timer + 1) * 0x14);
-        SELF(PartyMember)->unk_2B           = 0;
-        SELF(PartyMember)->unk_27           = g_BattleEffectBattler->unk_27;
+        SELF(PartyMember)->tint.rgb.flags = 1;
+        SELF(PartyMember)->tint.rgb.r     = (u8) - ((SELF(PartyMember)->param.timer + 1) * 0x14);
+        SELF(PartyMember)->tint.rgb.g     = (u8) - ((SELF(PartyMember)->param.timer + 1) * 0x14);
+        SELF(PartyMember)->tint.rgb.b     = (u8) - ((SELF(PartyMember)->param.timer + 1) * 0x14);
+        SELF(PartyMember)->rotation       = 0;
+        SELF(PartyMember)->clut_select    = g_BattleEffectBattler->clut_select;
         if (g_Battle.active_battler < BATTLE_PARTY_CHARACTERS_COUNT) {
             SELF(PartyMember)->header.step += 1;
         } else {
@@ -411,23 +411,23 @@ MATCH static void BMagic_ChargeImageStart(void) {
     timer                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = timer;
     if (timer == 0) {
-        SELF(PartyMember)->unk_27 = g_BattleEffectBattler->unk_27;
-        SELF(PartyMember)->unk_2B = SELF(PartyMember)->param.timer == 0;
+        SELF(PartyMember)->clut_select = g_BattleEffectBattler->clut_select;
+        SELF(PartyMember)->rotation    = SELF(PartyMember)->param.timer == 0;
         if (SELF(PartyMember)->param.timer != 0) {
             SELF(PartyMember)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
-            SELF(PartyMember)->tint.bytes.flags = 1;
-            task                                = SELF(PartyMember);
-            tint                                = -0x40;
-            task->tint.bytes.rgb.b              = tint;
-            task->tint.bytes.rgb.g              = tint;
-            task->tint.bytes.rgb.r              = tint;
+            SELF(PartyMember)->tint.rgb.flags = 1;
+            task                              = SELF(PartyMember);
+            tint                              = -0x40;
+            task->tint.rgb.b                  = tint;
+            task->tint.rgb.g                  = tint;
+            task->tint.rgb.r                  = tint;
         }
         task                         = SELF(PartyMember);
         task->vars[2]                = 0x80;
         task->vars[5]                = -2;
         task->scale.x                = 0x10000;
         task->scale.y                = 0x10000;
-        task->unk_48                 = 2;
+        task->scale_flag             = 2;
         SELF(PartyMember)->arg.count = 0x10;
         SELF(PartyMember)->header.step += 1;
     }
@@ -472,16 +472,16 @@ MATCH static void BMagic_ChargeImageStrike(void) {
         task->scale.x = 0x8000;
         task->scale.y = 0x18000;
         if (task->param.timer != 0) {
-            task->tint.bytes.rgb.r              = -((task->param.timer * 0x10) + 0x30);
-            SELF(PartyMember)->tint.bytes.rgb.g = -((SELF(PartyMember)->param.timer * 0x10) + 0x40);
-            SELF(PartyMember)->tint.bytes.rgb.b = -((SELF(PartyMember)->param.timer * 0x10) + 0x40);
+            task->tint.rgb.r              = -((task->param.timer * 0x10) + 0x30);
+            SELF(PartyMember)->tint.rgb.g = -((SELF(PartyMember)->param.timer * 0x10) + 0x40);
+            SELF(PartyMember)->tint.rgb.b = -((SELF(PartyMember)->param.timer * 0x10) + 0x40);
         } else {
             SELF(PartyMember)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
-            SELF(PartyMember)->tint.bytes.flags = 1;
-            SELF(PartyMember)->tint.bytes.rgb.r = 0x30;
-            tint                                = -0x40;
-            SELF(PartyMember)->tint.bytes.rgb.g = tint;
-            SELF(PartyMember)->tint.bytes.rgb.b = tint;
+            SELF(PartyMember)->tint.rgb.flags = 1;
+            SELF(PartyMember)->tint.rgb.r     = 0x30;
+            tint                              = -0x40;
+            SELF(PartyMember)->tint.rgb.g     = tint;
+            SELF(PartyMember)->tint.rgb.b     = tint;
         }
         SELF(PartyMember)->header.step += 1;
     }
@@ -500,13 +500,13 @@ MATCH static void BMagic_ChargeImageFall(void) {
     work->arg.count        = countdown;
     COORD_INT(work->pos.z) = (u16)COORD_INT(work->pos.z) - 0xC0;
     if (countdown == 0x14) {
-        member          = SELF(PartyMember);
-        member->unk_48  = 0;
-        flag            = SELF(PartyMember);
-        member->vars[2] = 0x48;
-        member->vars[5] = -8;
-        member->scale.x = COORD_ONE;
-        member->scale.y = COORD_ONE;
+        member             = SELF(PartyMember);
+        member->scale_flag = 0;
+        flag               = SELF(PartyMember);
+        member->vars[2]    = 0x48;
+        member->vars[5]    = -8;
+        member->scale.x    = COORD_ONE;
+        member->scale.y    = COORD_ONE;
         if (flag->param.timer == 0) {
             Battle_MarkDamaged(g_Battle.target_selector);
             if (g_Battle.active_battler < BATTLE_PARTY_CHARACTERS_COUNT) {
@@ -523,16 +523,16 @@ MATCH static void BMagic_ChargeImageRejoin(void) {
     s32 speed;
 
     if (SELF(PartyMember)->param.timer != 0) {
-        if ((s8)SELF(PartyMember)->tint.bytes.rgb.r != -0x80) {
-            SELF(PartyMember)->tint.bytes.rgb.r -= D_801F1640[SELF(PartyMember)->param.timer - 1][0];
-            SELF(PartyMember)->tint.bytes.rgb.g -= D_801F1640[SELF(PartyMember)->param.timer - 1][1];
-            SELF(PartyMember)->tint.bytes.rgb.b -= D_801F1640[SELF(PartyMember)->param.timer - 1][1];
+        if ((s8)SELF(PartyMember)->tint.rgb.r != -0x80) {
+            SELF(PartyMember)->tint.rgb.r -= D_801F1640[SELF(PartyMember)->param.timer - 1][0];
+            SELF(PartyMember)->tint.rgb.g -= D_801F1640[SELF(PartyMember)->param.timer - 1][1];
+            SELF(PartyMember)->tint.rgb.b -= D_801F1640[SELF(PartyMember)->param.timer - 1][1];
         }
     } else {
-        if ((s8)SELF(PartyMember)->tint.bytes.rgb.r != 0) {
-            SELF(PartyMember)->tint.bytes.rgb.r -= 3;
-            SELF(PartyMember)->tint.bytes.rgb.g += 4;
-            SELF(PartyMember)->tint.bytes.rgb.b += 4;
+        if ((s8)SELF(PartyMember)->tint.rgb.r != 0) {
+            SELF(PartyMember)->tint.rgb.r -= 3;
+            SELF(PartyMember)->tint.rgb.g += 4;
+            SELF(PartyMember)->tint.rgb.b += 4;
         }
     }
     if (SELF(PartyMember)->arg.count != 16) {
@@ -548,10 +548,10 @@ MATCH static void BMagic_ChargeImageRejoin(void) {
             g_BattleEffectBattler->param.timer--;
             Effect_Reset();
         } else {
-            SELF(PartyMember)->tint.bytes.rgb.r = 0;
-            SELF(PartyMember)->tint.bytes.rgb.g = 0;
-            SELF(PartyMember)->tint.bytes.rgb.b = 0;
-            SELF(PartyMember)->pos.z.fixed      = g_Battle.selected_actor->pos.z.fixed;
+            SELF(PartyMember)->tint.rgb.r  = 0;
+            SELF(PartyMember)->tint.rgb.g  = 0;
+            SELF(PartyMember)->tint.rgb.b  = 0;
+            SELF(PartyMember)->pos.z.fixed = g_Battle.selected_actor->pos.z.fixed;
             SELF(PartyMember)->header.step++;
         }
     }
@@ -594,11 +594,11 @@ MATCH static void BMagic_FlyingKickImageUpdate(void) {
 
 /* func_801F0D48 */
 MATCH static void BMagic_FlyingKickImageStart(void) {
-    SELF(PartyMember)->vars[2]   = 0x80;
-    SELF(PartyMember)->vars[5]   = -0x10;
-    SELF(PartyMember)->unk_27    = g_BattleEffectBattler->unk_27;
-    SELF(PartyMember)->arg.count = 0x14;
-    SELF(PartyMember)->timer     = 7;
+    SELF(PartyMember)->vars[2]     = 0x80;
+    SELF(PartyMember)->vars[5]     = -0x10;
+    SELF(PartyMember)->clut_select = g_BattleEffectBattler->clut_select;
+    SELF(PartyMember)->arg.count   = 0x14;
+    SELF(PartyMember)->timer       = 7;
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -663,11 +663,11 @@ MATCH static void BMagic_FlyingKickImageFall(void) {
     }
     if ((SELF(PartyMember)->vars[2] < 0) && (SELF(PartyMember)->pos.z.fixed < g_Battle.selected_actor->pos.z.fixed)) {
         SELF(PartyMember)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
-        SELF(PartyMember)->tint.bytes.flags = 1;
-        SELF(PartyMember)->tint.bytes.rgb.r = 0;
-        SELF(PartyMember)->tint.bytes.rgb.g = 0;
-        SELF(PartyMember)->tint.bytes.rgb.b = 0;
-        SELF(PartyMember)->pos.z.fixed      = g_Battle.selected_actor->pos.z.fixed;
+        SELF(PartyMember)->tint.rgb.flags = 1;
+        SELF(PartyMember)->tint.rgb.r     = 0;
+        SELF(PartyMember)->tint.rgb.g     = 0;
+        SELF(PartyMember)->tint.rgb.b     = 0;
+        SELF(PartyMember)->pos.z.fixed    = g_Battle.selected_actor->pos.z.fixed;
         SELF(PartyMember)->header.step++;
     }
 }
@@ -681,10 +681,10 @@ MATCH static void BMagic_FlyingKickImageRejoin(void) {
 
 /* func_801F1180 */
 MATCH static void BMagic_FlyingKickImageFade(void) {
-    SELF(PartyMember)->tint.bytes.rgb.r += 0x10;
-    SELF(PartyMember)->tint.bytes.rgb.g += 0x10;
-    SELF(PartyMember)->tint.bytes.rgb.b += 0x10;
-    if ((s8)SELF(PartyMember)->tint.bytes.rgb.r == -0x40) {
+    SELF(PartyMember)->tint.rgb.r += 0x10;
+    SELF(PartyMember)->tint.rgb.g += 0x10;
+    SELF(PartyMember)->tint.rgb.b += 0x10;
+    if ((s8)SELF(PartyMember)->tint.rgb.r == -0x40) {
         g_BattleEffectBattler->param.timer -= 1;
         SELF(PartyMember)->header.step += 1;
     }
@@ -753,7 +753,7 @@ MATCH static void BMagic_DrawShadow(void) {
         g_ScratchPadVectors[1].vz = 0;
         g_ScratchPadVectors[0].vz = 0;
         RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
-        setRGB0(prim, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
+        PSX_SET_NEUTRAL_RGB(prim);
         setRGB1(prim, 1, 1, 1);
         setRGB2(prim, 1, 1, 1);
         GFX_AddPrim(BMAGIC_LAYER_BEHIND_BATTLERS, sizeof(POLY_G3));

@@ -104,7 +104,7 @@ MATCH static void Actor_DrawValueDigits(s16 x, s16 y, u8 unused, u8 palette) {
             g_UITextFormatBuffer[index & BYTE_MASK] = ch - '0';
             sprt                                    = GFX_CURSOR(SPRT);
             setClut(sprt, palette * 16, STAGE_PALETTE_Y);
-            setRGB0(sprt, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
+            PSX_SET_NEUTRAL_RGB(sprt);
             setXY0(sprt, x, y);
             setUV0(sprt, g_UITextFormatBuffer[index & BYTE_MASK] * 8 - 80, 208);
             setWH(sprt, 8, 8);

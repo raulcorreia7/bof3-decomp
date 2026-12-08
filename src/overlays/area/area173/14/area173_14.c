@@ -548,7 +548,7 @@ MATCH void func_801F4ADC(void) {
         g_SpawnedActors[actor_index].header.flags = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[actor_index].type         = 0x9D;
         g_SpawnedActors[actor_index].screen_x     = 0xC;
-        g_SpawnedActors[actor_index].unk_06       = 0;
+        g_SpawnedActors[actor_index].area_slot    = 0;
         g_SpawnedActors[actor_index].screen_y     = 0xA5;
         g_SpawnedActors[actor_index].link         = g_CurrentActor - g_Actors;
     }
@@ -562,7 +562,7 @@ MATCH void func_801F4BB0(void) {
         g_SpawnedActors[actor_index].header.flags = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[actor_index].type         = 0x9D;
         g_SpawnedActors[actor_index].screen_x     = 0xC;
-        g_SpawnedActors[actor_index].unk_06       = 1;
+        g_SpawnedActors[actor_index].area_slot    = 1;
         g_SpawnedActors[actor_index].screen_y     = 0xA5;
         g_SpawnedActors[actor_index].link         = g_CurrentActor - g_Actors;
     }

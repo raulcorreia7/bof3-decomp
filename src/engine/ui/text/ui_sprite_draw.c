@@ -31,7 +31,7 @@ MATCH void UI_SpriteDraw(s16 x, s16 y, u8 sprite_id, u8 flags) {
         setClut(sprt, 128, STAGE_PALETTE_Y + 2);
     }
 
-    setRGB0(sprt, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
+    PSX_SET_NEUTRAL_RGB(sprt);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT));
 }
 

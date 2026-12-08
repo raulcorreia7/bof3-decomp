@@ -10,25 +10,10 @@ extern u8       D_801F43B8[];
 extern Callback D_801F43C0[];
 extern Callback D_801F43D0[];
 
-/* The image descriptor at the head of D_801F43B8: the rectangular area the
- * overlay stores, its x/y signed and its size unsigned. */
-typedef union AreaScreenRect {
-    RECT rect;
-
-    struct {
-        s16 x;
-        s16 y;
-        u16 w;
-        u16 h;
-    } box;
-} AreaScreenRect;
-
-ASSERT_SIZE(AreaScreenRect, 0x8);
-
 /* The captured image is 80 x 72 pixels (0x2D00 bytes of work memory). */
 #define AREA_GAIST_PIXELS  80 * 72
 #define AREA_GAIST_SPARKS  AREA_WORK_AS(AreaEffect)
-#define AREA120_IMAGE_RECT ((AreaScreenRect*)D_801F43B8)
+#define AREA120_IMAGE_RECT ((RectU16*)D_801F43B8)
 
 extern u8       D_801F43E4;
 extern Callback D_801F43E8[];

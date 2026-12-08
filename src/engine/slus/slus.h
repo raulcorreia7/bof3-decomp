@@ -20,12 +20,12 @@
 /* Constants. */
 
 /* Fixed retail addresses the units dereference. */
-#define SCENE_TABLE_BASE           0x800E3800u          /* scene table: a u32 count, then AreaActorDef entries */
+#define SCENE_TABLE_BASE           PSX_ARENA_SCENES     /* scene table: a u32 count, then AreaActorDef entries */
 #define RESOURCE_TABLE_BASE        0x8001A000u          /* resource id table. @source: read:UI_MessageGetText@0x801502D0 */
 #define RESOURCE_ID_GROUP_WORD(id) (((id) >> 12) & 0xC) /* byte offset of the group base word: id bits 14 and 15 times 4 */
 #define RESOURCE_ID_INDEX(id)      ((id) & 0x3FFF)      /* index into the group's u16 offset table */
-#define SLUS_LOAD_ADDRESS          0x80010000u          /* the main executable's link address */
-#define AREA_CODE_BASE             0x800F5000u          /* the area code base (AreaHandlerRecord.code_base) */
+#define SLUS_LOAD_ADDRESS          PSX_ARENA_TEXT       /* the main executable's link address */
+#define AREA_CODE_BASE             PSX_ARENA_AREA_CODE  /* the area code base (AreaHandlerRecord.code_base) */
 #define SND_BANK_COUNT             7                    /* sound banks per layout row */
 #define SND_LAYOUT_COUNT           3                    /* layout rows of the bank tables */
 #define SND_XA_STREAM_COUNT        3                    /* XA streams, each with a slot and a cue table */
@@ -57,10 +57,10 @@
     } while (0)
 
 /* Force the word's top byte to the bundle tag and run its bundle-list entry. */
-#define SLUS_RETAG_BUNDLE_AND_RUN(bundle_tag)                                                         \
-    word    = (*record & 0x00FFFFFF) | (bundle_tag);                                                  \
-    *record = word;                                                                                   \
-    func_801576FC((u8*)MAP_BUNDLE_BASE + g_AreaMapBundle.object_list_28 * 4 + (word & HALF_MASK) * 4)
+#define SLUS_RETAG_BUNDLE_AND_RUN(bundle_tag)                                                   \
+    word    = (*record & 0x00FFFFFF) | (bundle_tag);                                            \
+    *record = word;                                                                             \
+    func_801576FC(AREA_MAP_BYTES + g_AreaMapBundle.object_list_28 * 4 + (word & HALF_MASK) * 4)
 
 /* One alias arm of a record reader: the tone table and the record table of the bank `alias`. */
 #define SLUS_SE_ALIAS_ARM(alias, tones, se_records)                  \
@@ -218,53 +218,11 @@ typedef struct SoundVoice {
 
 ASSERT_SIZE(SoundVoice, 0xac);
 
-typedef struct MenuPanelFuncs {
-    Callback handlers[9];
-} MenuPanelFuncs;
-
-ASSERT_SIZE(MenuPanelFuncs, 0x24);
-
 typedef struct EmiRingSteps {
     u32 steps[6];
 } EmiRingSteps;
 
 ASSERT_SIZE(EmiRingSteps, 0x18);
-
-typedef struct UIMessageStateStepHandlers {
-    Callback steps[8];
-} UIMessageStateStepHandlers;
-
-ASSERT_SIZE(UIMessageStateStepHandlers, 0x20);
-
-typedef struct UIMessageScrollStepHandlers {
-    Callback steps[6];
-} UIMessageScrollStepHandlers;
-
-ASSERT_SIZE(UIMessageScrollStepHandlers, 0x18);
-
-typedef struct UIMessageChoiceModeHandlers {
-    Callback modes[6];
-} UIMessageChoiceModeHandlers;
-
-ASSERT_SIZE(UIMessageChoiceModeHandlers, 0x18);
-
-typedef struct UIMessageStepHandlers {
-    Callback steps[16];
-} UIMessageStepHandlers;
-
-ASSERT_SIZE(UIMessageStepHandlers, 0x40);
-
-typedef struct UIMessagePanelModeHandlers {
-    Callback modes[3];
-} UIMessagePanelModeHandlers;
-
-ASSERT_SIZE(UIMessagePanelModeHandlers, 0x0C);
-
-typedef struct UIMessagePanelStepHandlers {
-    Callback steps[5];
-} UIMessagePanelStepHandlers;
-
-ASSERT_SIZE(UIMessagePanelStepHandlers, 0x14);
 
 typedef void (*BundleOpcodeCallback)(void* record);
 typedef void (*CellDrawCallback)(u8* record, s32 cell_x, s32 cell_y);
@@ -599,428 +557,428 @@ extern u8                    g_UIMessageChoiceStep;
 /* D_801490AC */
 extern u32                   g_UIMessageScript;
 
-extern u8                                D_801490B8[]; /* base form: UI_TextDrawGlyph takes its address and reads [0] */
-extern s8                                D_801490BA[];
-extern u8                                D_801490BB[];
+extern u8                         D_801490B8[]; /* base form: UI_TextDrawGlyph takes its address and reads [0] */
+extern s8                         D_801490BA[];
+extern u8                         D_801490BB[];
 /* D_801490BC */
-extern MenuState                         g_UIMessageWindow;
-extern s16                               D_801490C8; /* cue counter; reads sign at the < 9 test and zero-extends elsewhere */
-extern s16                               D_801490CA;
+extern MenuState                  g_UIMessageWindow;
+extern s16                        D_801490C8; /* cue counter; reads sign at the < 9 test and zero-extends elsewhere */
+extern s16                        D_801490CA;
 /* D_801490CE */
-extern u8                                g_UIPanelPlacement;
-extern s32                               D_801490D7;
-extern s32                               D_801492FC;
-extern s32                               D_80149300;
-extern s32                               D_80149304;
-extern u16                               D_80149336;
+extern u8                         g_UIPanelPlacement;
+extern s32                        D_801490D7;
+extern s32                        D_801492FC;
+extern s32                        D_80149300;
+extern s32                        D_80149304;
+extern u16                        D_80149336;
 /* D_8014933D */
-extern u8                                g_AreaCellPacketCount;
+extern u8                         g_AreaCellPacketCount;
 /* D_80149340 */
-extern u8                                D_80149341;
-extern const char                        g_ExceptionHexFormat[];
-extern const u32                         g_UIModeLocals[];
+extern u8                         D_80149341;
+extern const char                 g_ExceptionHexFormat[];
+extern const u32                  g_UIModeLocals[];
 /* D_80149A5C */
-extern const UIMessageStateStepHandlers  g_UIMessageStateStepHandlers;
-extern const UIMessageStateStepHandlers  g_UIMessageChoiceStateStepHandlers;
-extern const UIMessageScrollStepHandlers g_UIMessageScrollStateStepHandlers;
+extern const StepHandlers8        g_UIMessageStateStepHandlers;
+extern const StepHandlers8        g_UIMessageChoiceStateStepHandlers;
+extern const StepHandlers6        g_UIMessageScrollStateStepHandlers;
 /* D_80149AB4 */
-extern const UIMessageChoiceModeHandlers g_UIMessageChoiceModeHandlers;
+extern const ModeHandlers6        g_UIMessageChoiceModeHandlers;
 /* The 16-entry handler table (code addresses 0x80152370..0x801526C8, the step handlers that follow UI_MessageDispatchStep): the shared step byte's indices at and above 0x80 dispatch through it. */
 /* D_80149ACC */
-extern const UIMessageStepHandlers       g_UIMessageStepHandlers;
+extern const StepHandlers16       g_UIMessageStepHandlers;
 /* D_80149B30 */
-extern const UIMessagePanelModeHandlers  g_UIMessagePanelModeHandlers;
+extern const ModeHandlers3        g_UIMessagePanelModeHandlers;
 /* D_80149B3C */
-extern const UIMessagePanelStepHandlers  g_UIMessageWindowStepHandlers;
+extern const StepHandlers5        g_UIMessageWindowStepHandlers;
 /* D_80149B50 */
-extern const UIMessagePanelStepHandlers  g_UIMessageChoiceStepHandlers;
+extern const StepHandlers5        g_UIMessageChoiceStepHandlers;
 /* D_80149B64 */
-extern const UIMessagePanelStepHandlers  g_UIMessagePresetStepHandlers;
-extern const VECTOR                      D_80149BF0;
-extern const Callback                    g_CDStateHandlers[CD_STATE_COUNT];
-extern const EmiRingSteps                g_EmiRingSteps;
-extern const char                        D_80149F9C[];
-extern const char                        D_80149FAC[];
-extern const u32                         D_8014AAB8[4];
-extern u8                                D_8016432C;
+extern const StepHandlers5        g_UIMessagePresetStepHandlers;
+extern const VECTOR               D_80149BF0;
+extern const Callback             g_CDStateHandlers[CD_STATE_COUNT];
+extern const EmiRingSteps         g_EmiRingSteps;
+extern const char                 D_80149F9C[];
+extern const char                 D_80149FAC[];
+extern const u32                  D_8014AAB8[4];
+extern u8                         D_8016432C;
 /* D_8017F44C */
-extern const char                        D_8017F44C[];
-extern const void* const                 g_ExceptionNames[];
+extern const char                 D_8017F44C[];
+extern const void* const          g_ExceptionNames[];
 /* Retail data D_80170000-D_8017FFFF (one declaration each). */
-extern const u16                         s_DefaultInputMasks[10];
-extern const u8                          D_8017F5B4[4];
-extern const MessageChoiceMotion         D_8017F5B8[26];
+extern const u16                  s_DefaultInputMasks[10];
+extern const u8                   D_8017F5B4[4];
+extern const MessageChoiceMotion  D_8017F5B8[26];
 /* D_8017F628 */
-extern const u16                         g_AnswerMessages[32];
+extern const u16                  g_AnswerMessages[32];
 /* D_8017F668 */
-extern const CellDrawCallback            g_AreaCellDrawHandlers[77];
-extern const s16                         D_8017F7A8[54];
-extern const s16                         D_8017F814[54];
-extern const u16                         D_8017F880[10];
+extern const CellDrawCallback     g_AreaCellDrawHandlers[77];
+extern const s16                  D_8017F7A8[54];
+extern const s16                  D_8017F814[54];
+extern const u16                  D_8017F880[10];
 /* D_8017F8E0 */
-extern const u32                         g_AreaCellSideParts[4];
+extern const u32                  g_AreaCellSideParts[4];
 /* D_8017F8F0 */
-extern const BundleOpcodeCallback        g_BundleOpcodes[7];
-extern u8                                D_8017F91C;
-extern u8                                D_8017F91D;
-extern const u16                         D_8017F92C[2];
-extern const u16                         D_8017F930[10];
-extern const u16                         D_8017F944[7][2];
-extern u16                               D_8017F946;
-extern const WindowTextRow               D_8017F960[3];
-extern PanelRowWindow                    D_8017F962[];
-extern s16                               D_8017F964;
-extern const u16                         D_8017F972;
-extern const EncounterZone               g_AreaEncounterZones[MAP_ZONE_COUNT];
+extern const BundleOpcodeCallback g_BundleOpcodes[7];
+extern u8                         D_8017F91C;
+extern u8                         D_8017F91D;
+extern const u16                  D_8017F92C[2];
+extern const u16                  D_8017F930[10];
+extern const u16                  D_8017F944[7][2];
+extern u16                        D_8017F946;
+extern const WindowTextRow        D_8017F960[3];
+extern PanelRowWindow             D_8017F962[];
+extern s16                        D_8017F964;
+extern const u16                  D_8017F972;
+extern const EncounterZone        g_AreaEncounterZones[MAP_ZONE_COUNT];
 /* D_80181164 */
-extern const EncounterZone* const        g_EncounterZones[MAP_ZONE_LIST_COUNT];
+extern const EncounterZone* const g_EncounterZones[MAP_ZONE_LIST_COUNT];
 /* D_80181484 */
-extern const SceneFlagPair               g_SceneFlagPairs[SCENE_FLAG_COUNT];
-extern const ScriptEntry* const          D_80181C7C[11];
-extern const BGMTrack                    g_BGMTracks[BGM_TRACK_COUNT];
-extern u8                                D_80182174;
-extern u8                                D_80182175;
-extern u8                                D_80182176;
-extern u8                                D_80182177;
+extern const SceneFlagPair        g_SceneFlagPairs[SCENE_FLAG_COUNT];
+extern const ScriptEntry* const   D_80181C7C[11];
+extern const BGMTrack             g_BGMTracks[BGM_TRACK_COUNT];
+extern u8                         D_80182174;
+extern u8                         D_80182175;
+extern u8                         D_80182176;
+extern u8                         D_80182177;
 /* D_801821D0 */
-extern s32                               g_ActorMovementHandlers;
+extern s32                        g_ActorMovementHandlers;
 /* Program 3 therefore reads 0, and programs 4-7 read the first tone-table halfwords (0, 32, 64, 96), so the slot is not `512 * program`. */
-extern u16                               g_VABProgramOffsets[4];
-extern u16                               g_VABToneOffsets[80];
-extern u16                               g_SndVolumeLevels[80];
-extern s8                                D_8018232A;
+extern u16                        g_VABProgramOffsets[4];
+extern u16                        g_VABToneOffsets[80];
+extern u16                        g_SndVolumeLevels[80];
+extern s8                         D_8018232A;
 /* D_80182348 */
-extern u32                               g_SndBankSPUAddress[SND_LAYOUT_COUNT][SND_BANK_COUNT];
+extern u32                        g_SndBankSPUAddress[SND_LAYOUT_COUNT][SND_BANK_COUNT];
 /* D_8018239C */
-extern u32                               g_SndBankHeaderSize[SND_LAYOUT_COUNT][SND_BANK_COUNT];
+extern u32                        g_SndBankHeaderSize[SND_LAYOUT_COUNT][SND_BANK_COUNT];
 /* D_801823F0 */
-extern u32                               g_SndBankSequenceSize[SND_LAYOUT_COUNT][SND_BANK_COUNT];
-extern DiscLba                           g_EmiSlotLbas[EMI_SLOT_COUNT + 1];
+extern u32                        g_SndBankSequenceSize[SND_LAYOUT_COUNT][SND_BANK_COUNT];
+extern DiscLba                    g_EmiSlotLbas[EMI_SLOT_COUNT + 1];
 /* D_80183230 */
-extern u32                               g_SndXAStreamSlots[SND_XA_STREAM_COUNT];
+extern u32                        g_SndXAStreamSlots[SND_XA_STREAM_COUNT];
 /* D_8018323C */
-extern u32                               g_SndXACues[SND_XA_STREAM_COUNT];
-extern u32                               g_EmiEntryTypes[11];
+extern u32                        g_SndXACues[SND_XA_STREAM_COUNT];
+extern u32                        g_EmiEntryTypes[11];
 /* D_80183274 */
-extern Callback                          g_SndXAStateHandlers[SND_XA_STATE_COUNT];
-extern u32                               D_80183A1C[17];
-extern u32                               D_80183A60[4];
-extern u16                               D_80183A70[];
+extern Callback                   g_SndXAStateHandlers[SND_XA_STATE_COUNT];
+extern u32                        D_80183A1C[17];
+extern u32                        D_80183A60[4];
+extern u16                        D_80183A70[];
 /* D_8018B2B8 */
-extern u32                               g_SysStartupReturn; /* start of the BSS stup2 clears */
+extern u32                        g_SysStartupReturn; /* start of the BSS stup2 clears */
 /* The four layers of the SE being played, one 0x28-byte block each: the bank readers fill them and SND_SEPlay keys each on with SsUtKeyOnV. The VAB id of every layer is g_SndSEVABId, in block 0. */
 /* D_8018B308 */
-extern s16                               g_SndSELayer0Program;
+extern s16                        g_SndSELayer0Program;
 /* D_8018B30C */
-extern s16                               g_SndSEVABId;
+extern s16                        g_SndSEVABId;
 /* D_8018B310 */
-extern s16                               g_SndSELayer0Tone;
+extern s16                        g_SndSELayer0Tone;
 /* D_8018B314 */
-extern s16                               g_SndSELayer0Note;
+extern s16                        g_SndSELayer0Note;
 /* D_8018B318 */
-extern s16                               g_SndSELayer0SPUVoice;
+extern s16                        g_SndSELayer0SPUVoice;
 /* D_8018B31C */
-extern s16                               g_SndSELayer0KeyedVoice;
+extern s16                        g_SndSELayer0KeyedVoice;
 /* D_8018B320 */
-extern s16                               g_SndSELayer0Fine;
+extern s16                        g_SndSELayer0Fine;
 /* D_8018B324 */
-extern s16                               g_SndSELayer0VolumeL;
+extern s16                        g_SndSELayer0VolumeL;
 /* D_8018B328 */
-extern s16                               g_SndSELayer0VolumeR;
+extern s16                        g_SndSELayer0VolumeR;
 /* D_8018B32C */
-extern s16                               g_SndSELayer0Pan;
+extern s16                        g_SndSELayer0Pan;
 /* D_8018B330 */
-extern s16                               g_SndSELayer1Program;
+extern s16                        g_SndSELayer1Program;
 /* D_8018B338 */
-extern s16                               g_SndSELayer1Tone;
+extern s16                        g_SndSELayer1Tone;
 /* D_8018B33C */
-extern s16                               g_SndSELayer1Note;
+extern s16                        g_SndSELayer1Note;
 /* D_8018B340 */
-extern s16                               g_SndSELayer1SPUVoice;
+extern s16                        g_SndSELayer1SPUVoice;
 /* D_8018B344 */
-extern s16                               g_SndSELayer1KeyedVoice;
+extern s16                        g_SndSELayer1KeyedVoice;
 /* D_8018B348 */
-extern s16                               g_SndSELayer1Fine;
+extern s16                        g_SndSELayer1Fine;
 /* D_8018B34C */
-extern s16                               g_SndSELayer1VolumeL;
+extern s16                        g_SndSELayer1VolumeL;
 /* D_8018B350 */
-extern s16                               g_SndSELayer1VolumeR;
+extern s16                        g_SndSELayer1VolumeR;
 /* D_8018B354 */
-extern s16                               g_SndSELayer1Pan;
+extern s16                        g_SndSELayer1Pan;
 /* D_8018B358 */
-extern s16                               g_SndSELayer2Program;
+extern s16                        g_SndSELayer2Program;
 /* D_8018B360 */
-extern s16                               g_SndSELayer2Tone;
+extern s16                        g_SndSELayer2Tone;
 /* D_8018B364 */
-extern s16                               g_SndSELayer2Note;
+extern s16                        g_SndSELayer2Note;
 /* D_8018B368 */
-extern s16                               g_SndSELayer2SPUVoice;
+extern s16                        g_SndSELayer2SPUVoice;
 /* D_8018B36C */
-extern s16                               g_SndSELayer2KeyedVoice;
+extern s16                        g_SndSELayer2KeyedVoice;
 /* D_8018B370 */
-extern s16                               g_SndSELayer2Fine;
+extern s16                        g_SndSELayer2Fine;
 /* D_8018B374 */
-extern s16                               g_SndSELayer2VolumeL;
+extern s16                        g_SndSELayer2VolumeL;
 /* D_8018B378 */
-extern s16                               g_SndSELayer2VolumeR;
+extern s16                        g_SndSELayer2VolumeR;
 /* D_8018B37C */
-extern s16                               g_SndSELayer2Pan;
+extern s16                        g_SndSELayer2Pan;
 /* D_8018B380 */
-extern s16                               g_SndSELayer3Program;
+extern s16                        g_SndSELayer3Program;
 /* D_8018B388 */
-extern s16                               g_SndSELayer3Tone;
+extern s16                        g_SndSELayer3Tone;
 /* D_8018B38C */
-extern s16                               g_SndSELayer3Note;
+extern s16                        g_SndSELayer3Note;
 /* D_8018B390 */
-extern s16                               g_SndSELayer3SPUVoice;
+extern s16                        g_SndSELayer3SPUVoice;
 /* D_8018B394 */
-extern s16                               g_SndSELayer3KeyedVoice;
+extern s16                        g_SndSELayer3KeyedVoice;
 /* D_8018B398 */
-extern s16                               g_SndSELayer3Fine;
+extern s16                        g_SndSELayer3Fine;
 /* D_8018B39C */
-extern s16                               g_SndSELayer3VolumeL;
+extern s16                        g_SndSELayer3VolumeL;
 /* D_8018B3A0 */
-extern s16                               g_SndSELayer3VolumeR;
+extern s16                        g_SndSELayer3VolumeR;
 /* D_8018B3A4 */
-extern s16                               g_SndSELayer3Pan;
+extern s16                        g_SndSELayer3Pan;
 /* D_8018B3D8 */
-extern s16                               g_SndSEVolumeL;
+extern s16                        g_SndSEVolumeL;
 /* D_8018B3DC */
-extern s16                               g_SndSEVolumeR;
+extern s16                        g_SndSEVolumeR;
 /* D_8018B3E0 */
-extern s16                               g_SndSEAliasBank;
+extern s16                        g_SndSEAliasBank;
 /* D_8018B3E4 */
-extern s16                               g_SndSELayers;
+extern s16                        g_SndSELayers;
 /* D_8018B3E8 */
-extern s16                               g_SndSERetrigger;
+extern s16                        g_SndSERetrigger;
 /* D_8018B3EC */
-extern s16                               g_SndSELastRetrigger;
+extern s16                        g_SndSELastRetrigger;
 /* D_8018B3F0 */
-extern s16                               g_SndSELastVoice;
+extern s16                        g_SndSELastVoice;
 /* D_8018B3F4 */
-extern s16                               g_SndSEUseVolume;
+extern s16                        g_SndSEUseVolume;
 /* D_8018B404 */
-extern u16                               g_SndSERecord;
+extern u16                        g_SndSERecord;
 /* D_8018B408 */
-extern u16                               g_SndSEBank;
-extern u16                               D_8018B40C;
-extern s32                               D_8018B410;
-extern s32                               D_8018B414;
-extern u16                               D_8018B418;
-extern u16                               D_8018B41A;
+extern u16                        g_SndSEBank;
+extern u16                        D_8018B40C;
+extern s32                        D_8018B410;
+extern s32                        D_8018B414;
+extern u16                        D_8018B418;
+extern u16                        D_8018B41A;
 /* D_8018B450 */
-extern SpuVoiceAttr                      g_SndReservedVoiceAttr;
+extern SpuVoiceAttr               g_SndReservedVoiceAttr;
 /* D_8018B490 */
-extern CdlLOC                            g_EmiSectorPosition;
+extern CdlLOC                     g_EmiSectorPosition;
 /* D_8018B4A0 */
-extern u8                                g_EmiVRAMType;
+extern u8                         g_EmiVRAMType;
 /* D_8018B4A4 */
-extern u8                                g_EmiVRAMRow;
+extern u8                         g_EmiVRAMRow;
 /* D_8018B4A8 */
-extern u8                                g_EmiVRAMEntryCount;
+extern u8                         g_EmiVRAMEntryCount;
 /* D_8018B4AC */
-extern u8                                g_EmiVRAMStep;
-extern u32                               D_8018B4B0;
+extern u8                         g_EmiVRAMStep;
+extern u32                        D_8018B4B0;
 extern void (*D_8018E7D4)(s16 voice);
 extern void (*D_8018E988)(s16 voice);
-extern s8                   D_8018E98C;
-extern u32                  D_80190C60; /* end of the BSS stup2 clears */
-extern u8                   D_801C839C[];
-extern u8                   D_801C839D[];
+extern s8                      D_8018E98C;
+extern u32                     D_80190C60; /* end of the BSS stup2 clears */
+extern u8                      D_801C839C[];
+extern u8                      D_801C839D[];
 /* D_801C83D8 */
-extern ActorModeCallback    g_ActorModeHandlers[];
-extern u8*                  g_ItemCategoryIds[];
-extern u8*                  g_ItemCategoryCounts[];
+extern ActorModeCallback       g_ActorModeHandlers[];
+extern u8*                     g_ItemCategoryIds[];
+extern u8*                     g_ItemCategoryCounts[];
 /* Ability elements and flags share a 16-bit mask in this image. */
-extern u16                  D_801CA71C;
+extern u16                     D_801CA71C;
 /* Not volatile: 37 matched SLUS readers keep the pointer in a register across a block (func_8015AD00 at +0xBC), and a volatile cell adds a reload there. */
-extern u8                   D_801EFEFC;
-extern u8                   D_801F016C;
-extern u8                   D_801F0488;
-extern u8                   D_801F0778;
-extern u8                   D_801F2C18;
-extern u8                   D_801F2C3C;
-extern u8                   D_801F2C64;
-extern u8                   D_801F2C94;
-extern u8                   D_801F2C9C;
-extern u8                   D_801F2CA4;
-extern u8                   D_801F2CB0;
-extern u8                   D_801F2CD0;
-extern u8                   D_801F2D10;
-extern u8                   D_801F2D20;
-extern u8                   D_801F2DCC;
-extern u8                   D_801F2DD4;
-extern u8                   D_801F2DD8;
-extern u8                   D_801F2DE0;
-extern u8                   D_801F2E0C;
-extern u8                   D_801F2E24;
-extern u8                   D_801F2E54;
-extern u8                   D_801F2EC4;
-extern u8                   D_801F2EC8;
-extern u8                   D_801F2F78;
-extern u8                   D_801F2F7C;
-extern u8                   D_801F2FA0;
-extern u8                   D_801F2FFC;
-extern u8                   D_801F3048;
-extern u8                   D_801F3058;
-extern u8                   D_801F30AC;
-extern u8                   D_801F30B0;
-extern u8                   D_801F30C0;
-extern u8                   D_801F30E8;
-extern u8                   D_801F30FC;
-extern u8                   D_801F3130;
-extern u8                   D_801F318C;
-extern u8                   D_801F3210;
-extern u8                   D_801F3224;
-extern u8                   D_801F323C;
-extern u8                   D_801F32C0;
-extern u8                   D_801F3340;
-extern u8                   D_801F3370;
-extern u8                   D_801F33B8;
-extern u8                   D_801F342C;
-extern u8                   D_801F3444;
-extern u8                   D_801F3474;
-extern u8                   D_801F34A4;
-extern u8                   D_801F34D8;
-extern u8                   D_801F34DC;
-extern u8                   D_801F34F0;
-extern u8                   D_801F3508;
-extern u8                   D_801F3524;
-extern u8                   D_801F3528;
-extern u8                   D_801F3538;
-extern u8                   D_801F35B0;
-extern u8                   D_801F35E0;
-extern u8                   D_801F35E8;
-extern u8                   D_801F35F8;
-extern u8                   D_801F3608;
-extern u8                   D_801F3670;
-extern u8                   D_801F367C;
-extern u8                   D_801F36C4;
-extern u8                   D_801F36D4;
-extern u8                   D_801F376C;
-extern u8                   D_801F3784;
-extern u8                   D_801F379C;
-extern u8                   D_801F37AC;
-extern u8                   D_801F37B4;
-extern u8                   D_801F37B8;
-extern u8                   D_801F37C0;
-extern u8                   D_801F37C8;
-extern u8                   D_801F37E0;
-extern u8                   D_801F37F0;
-extern u8                   D_801F3830;
-extern u8                   D_801F3854;
-extern u8                   D_801F38FC;
-extern u8                   D_801F3910;
-extern u8                   D_801F3988;
-extern u8                   D_801F398C;
-extern u8                   D_801F39B8;
-extern u8                   D_801F3A44;
-extern u8                   D_801F3A84;
-extern u8                   D_801F3A8C;
-extern u8                   D_801F3A90;
-extern u8                   D_801F3AA0;
-extern u8                   D_801F3ABC;
-extern u8                   D_801F3B08;
-extern u8                   D_801F3B1C;
-extern u8                   D_801F3B34;
-extern u8                   D_801F3B38;
-extern u8                   D_801F3B58;
-extern u8                   D_801F3B60;
-extern u8                   D_801F3BB0;
-extern u8                   D_801F3BB4;
-extern u8                   D_801F3C30;
-extern u8                   D_801F3C48;
-extern u8                   D_801F3CA8;
-extern u8                   D_801F3CB8;
-extern u8                   D_801F3D48;
-extern u8                   D_801F3DA8;
-extern u8                   D_801F3DAC;
-extern u8                   D_801F3DBC;
-extern u8                   D_801F3DCC;
-extern u8                   D_801F3E58;
-extern u8                   D_801F3E64;
-extern u8                   D_801F3EAC;
-extern u8                   D_801F3F70;
-extern u8                   D_801F3FC8;
-extern u8                   D_801F3FF8;
-extern u8                   D_801F40AC;
-extern u8                   D_801F40EC;
-extern u8                   D_801F4140;
-extern u8                   D_801F4144;
-extern u8                   D_801F416C;
-extern u8                   D_801F418C;
-extern u8                   D_801F41D0;
-extern u8                   D_801F4298;
-extern u8                   D_801F42B0;
-extern u8                   D_801F42C4;
-extern u8                   D_801F4300;
-extern u8                   D_801F43B4;
-extern u8                   D_801F4450;
-extern u8                   D_801F453C;
-extern u8                   D_801F45A0;
-extern u8                   D_801F480C;
-extern u8                   D_801F48B8;
-extern u8                   D_801F48BC;
-extern u8                   D_801F491C;
-extern u8                   D_801F4944;
-extern u8                   D_801F49E8;
-extern u8                   D_801F4A28;
-extern u8                   D_801F4A44;
-extern u8                   D_801F4A68;
-extern u8                   D_801F4AB8;
-extern u8                   D_801F4BCC;
-extern u8                   D_801F4C2C;
-extern u8                   D_801F4C98;
-extern u8                   D_801F4CB4;
-extern u8                   D_801F4D20;
-extern u8                   D_801F4D50;
-extern u8                   D_801F4D88;
-extern u8                   D_801F4E4C;
-extern u8                   D_801F4E60;
-extern u8                   D_801F4EF0;
-extern u8                   D_801F4F18;
-extern u8                   D_801F4F50;
-extern u8                   D_801F4F80;
-extern u8                   D_801F5014;
-extern u8                   D_801F50A4;
-extern u8                   D_801F50B8;
-extern u8                   D_801F5178;
-extern u8                   D_801F52B8;
-extern u8                   D_801F52F4;
-extern u8                   D_801F52F8;
-extern u8                   D_801F531C;
-extern u8                   D_801F5340;
-extern u8                   D_801F53AC;
-extern u8                   D_801F548C;
-extern u8                   D_801F5594;
-extern u8                   D_801F5634;
-extern u8                   D_801F5680;
-extern u8                   D_801F576C;
-extern u8                   D_801F58D0;
-extern u8                   D_801F599C;
-extern u8                   D_801F5ABC;
-extern u8                   D_801F5B84;
-extern u8                   D_801F5C50;
-extern u8                   D_801F5C90;
-extern u8                   D_801F5D20;
-extern u8                   D_801F604C;
-extern u8                   D_801F60F4;
-extern u8                   D_801F62A8;
-extern u8                   D_801F62AC;
-extern u8                   D_801F6328;
-extern u8                   D_801F6374;
-extern u8                   D_801F63B4;
-extern u8                   D_801F6474;
-extern u8                   D_801F64CC;
-extern u8                   D_801F6668;
-extern u8                   D_801F672C;
-extern u8                   D_801F6770;
-extern u8                   D_801F6848;
-extern u8                   D_801F6870;
-extern u8                   D_801F6A20;
-extern u8                   D_801F6A68;
-extern u8                   D_801F6AD0;
-extern const MenuPanelFuncs g_UIPanels;
+extern u8                      D_801EFEFC;
+extern u8                      D_801F016C;
+extern u8                      D_801F0488;
+extern u8                      D_801F0778;
+extern u8                      D_801F2C18;
+extern u8                      D_801F2C3C;
+extern u8                      D_801F2C64;
+extern u8                      D_801F2C94;
+extern u8                      D_801F2C9C;
+extern u8                      D_801F2CA4;
+extern u8                      D_801F2CB0;
+extern u8                      D_801F2CD0;
+extern u8                      D_801F2D10;
+extern u8                      D_801F2D20;
+extern u8                      D_801F2DCC;
+extern u8                      D_801F2DD4;
+extern u8                      D_801F2DD8;
+extern u8                      D_801F2DE0;
+extern u8                      D_801F2E0C;
+extern u8                      D_801F2E24;
+extern u8                      D_801F2E54;
+extern u8                      D_801F2EC4;
+extern u8                      D_801F2EC8;
+extern u8                      D_801F2F78;
+extern u8                      D_801F2F7C;
+extern u8                      D_801F2FA0;
+extern u8                      D_801F2FFC;
+extern u8                      D_801F3048;
+extern u8                      D_801F3058;
+extern u8                      D_801F30AC;
+extern u8                      D_801F30B0;
+extern u8                      D_801F30C0;
+extern u8                      D_801F30E8;
+extern u8                      D_801F30FC;
+extern u8                      D_801F3130;
+extern u8                      D_801F318C;
+extern u8                      D_801F3210;
+extern u8                      D_801F3224;
+extern u8                      D_801F323C;
+extern u8                      D_801F32C0;
+extern u8                      D_801F3340;
+extern u8                      D_801F3370;
+extern u8                      D_801F33B8;
+extern u8                      D_801F342C;
+extern u8                      D_801F3444;
+extern u8                      D_801F3474;
+extern u8                      D_801F34A4;
+extern u8                      D_801F34D8;
+extern u8                      D_801F34DC;
+extern u8                      D_801F34F0;
+extern u8                      D_801F3508;
+extern u8                      D_801F3524;
+extern u8                      D_801F3528;
+extern u8                      D_801F3538;
+extern u8                      D_801F35B0;
+extern u8                      D_801F35E0;
+extern u8                      D_801F35E8;
+extern u8                      D_801F35F8;
+extern u8                      D_801F3608;
+extern u8                      D_801F3670;
+extern u8                      D_801F367C;
+extern u8                      D_801F36C4;
+extern u8                      D_801F36D4;
+extern u8                      D_801F376C;
+extern u8                      D_801F3784;
+extern u8                      D_801F379C;
+extern u8                      D_801F37AC;
+extern u8                      D_801F37B4;
+extern u8                      D_801F37B8;
+extern u8                      D_801F37C0;
+extern u8                      D_801F37C8;
+extern u8                      D_801F37E0;
+extern u8                      D_801F37F0;
+extern u8                      D_801F3830;
+extern u8                      D_801F3854;
+extern u8                      D_801F38FC;
+extern u8                      D_801F3910;
+extern u8                      D_801F3988;
+extern u8                      D_801F398C;
+extern u8                      D_801F39B8;
+extern u8                      D_801F3A44;
+extern u8                      D_801F3A84;
+extern u8                      D_801F3A8C;
+extern u8                      D_801F3A90;
+extern u8                      D_801F3AA0;
+extern u8                      D_801F3ABC;
+extern u8                      D_801F3B08;
+extern u8                      D_801F3B1C;
+extern u8                      D_801F3B34;
+extern u8                      D_801F3B38;
+extern u8                      D_801F3B58;
+extern u8                      D_801F3B60;
+extern u8                      D_801F3BB0;
+extern u8                      D_801F3BB4;
+extern u8                      D_801F3C30;
+extern u8                      D_801F3C48;
+extern u8                      D_801F3CA8;
+extern u8                      D_801F3CB8;
+extern u8                      D_801F3D48;
+extern u8                      D_801F3DA8;
+extern u8                      D_801F3DAC;
+extern u8                      D_801F3DBC;
+extern u8                      D_801F3DCC;
+extern u8                      D_801F3E58;
+extern u8                      D_801F3E64;
+extern u8                      D_801F3EAC;
+extern u8                      D_801F3F70;
+extern u8                      D_801F3FC8;
+extern u8                      D_801F3FF8;
+extern u8                      D_801F40AC;
+extern u8                      D_801F40EC;
+extern u8                      D_801F4140;
+extern u8                      D_801F4144;
+extern u8                      D_801F416C;
+extern u8                      D_801F418C;
+extern u8                      D_801F41D0;
+extern u8                      D_801F4298;
+extern u8                      D_801F42B0;
+extern u8                      D_801F42C4;
+extern u8                      D_801F4300;
+extern u8                      D_801F43B4;
+extern u8                      D_801F4450;
+extern u8                      D_801F453C;
+extern u8                      D_801F45A0;
+extern u8                      D_801F480C;
+extern u8                      D_801F48B8;
+extern u8                      D_801F48BC;
+extern u8                      D_801F491C;
+extern u8                      D_801F4944;
+extern u8                      D_801F49E8;
+extern u8                      D_801F4A28;
+extern u8                      D_801F4A44;
+extern u8                      D_801F4A68;
+extern u8                      D_801F4AB8;
+extern u8                      D_801F4BCC;
+extern u8                      D_801F4C2C;
+extern u8                      D_801F4C98;
+extern u8                      D_801F4CB4;
+extern u8                      D_801F4D20;
+extern u8                      D_801F4D50;
+extern u8                      D_801F4D88;
+extern u8                      D_801F4E4C;
+extern u8                      D_801F4E60;
+extern u8                      D_801F4EF0;
+extern u8                      D_801F4F18;
+extern u8                      D_801F4F50;
+extern u8                      D_801F4F80;
+extern u8                      D_801F5014;
+extern u8                      D_801F50A4;
+extern u8                      D_801F50B8;
+extern u8                      D_801F5178;
+extern u8                      D_801F52B8;
+extern u8                      D_801F52F4;
+extern u8                      D_801F52F8;
+extern u8                      D_801F531C;
+extern u8                      D_801F5340;
+extern u8                      D_801F53AC;
+extern u8                      D_801F548C;
+extern u8                      D_801F5594;
+extern u8                      D_801F5634;
+extern u8                      D_801F5680;
+extern u8                      D_801F576C;
+extern u8                      D_801F58D0;
+extern u8                      D_801F599C;
+extern u8                      D_801F5ABC;
+extern u8                      D_801F5B84;
+extern u8                      D_801F5C50;
+extern u8                      D_801F5C90;
+extern u8                      D_801F5D20;
+extern u8                      D_801F604C;
+extern u8                      D_801F60F4;
+extern u8                      D_801F62A8;
+extern u8                      D_801F62AC;
+extern u8                      D_801F6328;
+extern u8                      D_801F6374;
+extern u8                      D_801F63B4;
+extern u8                      D_801F6474;
+extern u8                      D_801F64CC;
+extern u8                      D_801F6668;
+extern u8                      D_801F672C;
+extern u8                      D_801F6770;
+extern u8                      D_801F6848;
+extern u8                      D_801F6870;
+extern u8                      D_801F6A20;
+extern u8                      D_801F6A68;
+extern u8                      D_801F6AD0;
+extern const CallbackHandlers9 g_UIPanels;
 
 /* Retail function prototypes (one declaration each). */
 s8                                Area_FindOverlappingActor(void);

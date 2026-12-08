@@ -33,7 +33,7 @@
             g_ScratchPadVectors[1].vy = g_ScratchPadVectors[0].vx = -(u16)depth;                                                                                                                      \
             g_ScratchPadVectors[3].vx = g_ScratchPadVectors[2].vy = (u16)depth;                                                                                                                       \
             SetPolyFT4(prim);                                                                                                                                                                         \
-            SetSemiTrans(prim, 1);                                                                                                                                                                    \
+            PSX_SET_SEMI_TRANSPARENT(prim);                                                                                                                                                           \
             prim->tpage = getTPage(0, 1, 704, 256);                                                                                                                                                   \
             prim->u0    = 224;                                                                                                                                                                        \
             prim->u1    = 254;                                                                                                                                                                        \
@@ -46,7 +46,7 @@
             prim->v3    = prim->v2;                                                                                                                                                                   \
             RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, \
                           &depth, &flag);                                                                                                                                                             \
-            setRGB0(prim, 128, 128, 128);                                                                                                                                                             \
+            PSX_SET_NEUTRAL_RGB(prim);                                                                                                                                                                \
             Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(POLY_FT4));                                                                                                \
             PopMatrix();                                                                                                                                                                              \
         }                                                                                                                                                                                             \

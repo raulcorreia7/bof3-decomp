@@ -93,7 +93,7 @@ MATCH void Menu_DrawWindowFrame(s16 x, s16 y, u8 width, u8 height) {
     setUV0(sprite, 0, 0);
     setWH(sprite, (width - 4) * 8, 8);
     setClut(sprite, 176, STAGE_PALETTE_Y + 1);
-    setRGB0(sprite, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
+    PSX_SET_NEUTRAL_RGB(sprite);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT));
 
     window.x = 152;
@@ -108,7 +108,7 @@ MATCH void Menu_DrawWindowFrame(s16 x, s16 y, u8 width, u8 height) {
     setUV0(sprite, 0, 0);
     setWH(sprite, (width - 4) * 8, 8);
     setClut(sprite, 176, STAGE_PALETTE_Y + 1);
-    setRGB0(sprite, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
+    PSX_SET_NEUTRAL_RGB(sprite);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT));
 
     window.x = 176;
@@ -123,7 +123,7 @@ MATCH void Menu_DrawWindowFrame(s16 x, s16 y, u8 width, u8 height) {
     setUV0(sprite, 0, 0);
     setWH(sprite, 8, (height - 4) * 8);
     setClut(sprite, 176, STAGE_PALETTE_Y + 1);
-    setRGB0(sprite, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
+    PSX_SET_NEUTRAL_RGB(sprite);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT));
 
     window.x = 176;
@@ -138,7 +138,7 @@ MATCH void Menu_DrawWindowFrame(s16 x, s16 y, u8 width, u8 height) {
     setUV0(sprite, 0, 0);
     setWH(sprite, 8, (height - 4) * 8);
     setClut(sprite, 176, STAGE_PALETTE_Y + 1);
-    setRGB0(sprite, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
+    PSX_SET_NEUTRAL_RGB(sprite);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT));
 
     window.x = 112;
@@ -153,7 +153,7 @@ MATCH void Menu_DrawWindowFrame(s16 x, s16 y, u8 width, u8 height) {
     setUV0(sprite, 0, 0);
     setWH(sprite, (width - 2) * 8, (height - 2) * 8);
     setClut(sprite, 176, STAGE_PALETTE_Y + 1);
-    setRGB0(sprite, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
+    PSX_SET_NEUTRAL_RGB(sprite);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT));
 
     window.y = 0;

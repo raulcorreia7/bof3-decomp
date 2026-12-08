@@ -608,11 +608,11 @@ MATCH void func_801D2308(void* record) {
     PanelQuadPrim* quad;
 
     /* Swaps the record into the task cell; record keeps the caller's task. */
-    record = (void*)((s32)record ^ (s32)g_Self);
-    g_Self = (void*)((s32)g_Self ^ (s32)record);
+    record = (void*)((uptr)record ^ (uptr)g_Self);
+    g_Self = (void*)((uptr)g_Self ^ (uptr)record);
     /* FAKE: the block's weight ranks the caller's task over the first corner address (s8); pure C best 284 rows. */
     do {
-        record = (void*)((s32)record ^ (s32)g_Self);
+        record = (void*)((uptr)record ^ (uptr)g_Self);
     } while (0);
     PushMatrix();
     count = SELF(Actor)->range_54.table[0];
@@ -669,12 +669,12 @@ MATCH void func_801D2308(void* record) {
                 quad->ft4.y3 += 40;
             }
 
-            setRGB0(&quad->ft4, SELF(Actor)->tint.bytes.rgb.r, SELF(Actor)->tint.bytes.rgb.g, SELF(Actor)->tint.bytes.rgb.b);
+            setRGB0(&quad->ft4, SELF(Actor)->tint.rgb.r, SELF(Actor)->tint.rgb.g, SELF(Actor)->tint.rgb.b);
             if ((SELF(Actor)->range_54.table[3] & 0x80) != 0) {
                 VectorNormalS(&normal, g_ScratchPadVectors);
-                color.r  = SELF(Actor)->tint.bytes.rgb.r;
-                color.g  = SELF(Actor)->tint.bytes.rgb.g;
-                color.b  = SELF(Actor)->tint.bytes.rgb.b;
+                color.r  = SELF(Actor)->tint.rgb.r;
+                color.g  = SELF(Actor)->tint.rgb.g;
+                color.b  = SELF(Actor)->tint.rgb.b;
                 color.cd = quad->ft4.code;
                 NormalColorCol(g_ScratchPadVectors, &color, (CVECTOR*)&quad->ft4.r0);
             }

@@ -13,7 +13,7 @@ MATCH void Actor_SelectSprite(u32 record_index) {
     u8     level;
 
     work   = SELF(Actor);
-    header = (u8*)work->unk_4C;
+    header = (u8*)work->sprite_section;
     base0  = header + ((s32*)header)[0];
     base8  = header + ((s32*)header)[2];
     entry  = header + ((s32*)header)[3] + (record_index & BYTE_MASK) * 3;

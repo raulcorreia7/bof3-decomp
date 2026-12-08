@@ -22,9 +22,9 @@ MATCH u8* Menu_DrawGlyphAt(s16 x, s16 y, u8 color, u8* cursor, u8 glyph_left, u8
             cursor += 1;
             setXYWH(poly, x, y, glyph_right - glyph_left, 12);
             setUVWH(poly, glyph_left + ((*cursor + 0x64) % 21) * 12, ((*cursor + 0x64) / 21) * 12, glyph_right - glyph_left, 12);
-            setRGB0(poly, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
+            PSX_SET_NEUTRAL_RGB(poly);
             poly->clut  = GetClut((color & 0xF) * 16, STAGE_PALETTE_Y);
-            poly->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 960, 0);
+            poly->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y);
             GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_FT4));
             return cursor + 1;
         case 18:
@@ -32,9 +32,9 @@ MATCH u8* Menu_DrawGlyphAt(s16 x, s16 y, u8 color, u8* cursor, u8 glyph_left, u8
             cursor += 1;
             setXYWH(poly, x, y, glyph_right - glyph_left, 12);
             setUVWH(poly, glyph_left + GLYPH_COL(*cursor) * 12, GLYPH_ROW(*cursor) * 12, glyph_right - glyph_left, 12);
-            setRGB0(poly, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
+            PSX_SET_NEUTRAL_RGB(poly);
             poly->clut  = GetClut((color & 0xF) * 16, STAGE_PALETTE_Y);
-            poly->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 960, 256);
+            poly->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, 256);
             GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_FT4));
             return cursor + 1;
         default:
@@ -44,9 +44,9 @@ MATCH u8* Menu_DrawGlyphAt(s16 x, s16 y, u8 color, u8* cursor, u8 glyph_left, u8
             } else {
                 setUVWH(poly, glyph_left + ((*cursor + 0x23) % 21) * 12, ((*cursor + 0x23) / 21) * 12, glyph_right - glyph_left, 12);
             }
-            setRGB0(poly, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
+            PSX_SET_NEUTRAL_RGB(poly);
             poly->clut  = GetClut((color & 0xF) * 16, STAGE_PALETTE_Y);
-            poly->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 960, 0);
+            poly->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y);
             GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_FT4));
             return cursor + 1;
     }
@@ -54,5 +54,5 @@ MATCH u8* Menu_DrawGlyphAt(s16 x, s16 y, u8 color, u8* cursor, u8 glyph_left, u8
 
 /* func_801E3E34 */
 MATCH static void Menu_SetGlyphPage(u16 line_index) {
-    GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 960, line_index));
+    GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, line_index));
 }

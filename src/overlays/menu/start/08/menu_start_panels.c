@@ -195,7 +195,7 @@ MATCH static void Menu_DrawCampIcons(void) {
         }
     }
     current = g_UIPanelCurrent->v.pick.cursor;
-    grow    = g_UIPanelCurrent->u.icons.grow;
+    grow    = g_UIPanelCurrent->u.icons_grow;
     UI_IconDrawCell(s_CampMenuPanelIds[(u8)current], ((u16)g_UIPanelCurrent->pos.vx + current * 0x10 - grow) & HALF_MASK, ((u16)g_UIPanelCurrent->pos.vy - grow) & HALF_MASK,
                     (grow * 2 + 0x10) & BYTE_MASK, (grow * 2 + 0x10) & BYTE_MASK, (g_UIPanelCurrent->v.pick.cursor == 6 && g_UIPanelCurrent->v.pick.disabled) ? 0x40 : 0x80);
     g_UIPanelCurrent->v.pick.prev = g_UIPanelCurrent->v.pick.cursor;
@@ -401,7 +401,7 @@ MATCH void Menu_CursorFramePanel(void) {
     MenuPanelTask* panel;
 
     panel = g_UIPanelCurrent;
-    Menu_DrawCursorFrame(panel->pos.vx, panel->pos.vy, g_MenuStartCursorFrames[panel->v.frame.size].w, g_MenuStartCursorFrames[panel->v.frame.size].h, panel->v.frame.color, 6);
+    Menu_DrawCursorFrame(panel->pos.vx, panel->pos.vy, g_MenuStartCursorFrames[panel->v.frame.size].x, g_MenuStartCursorFrames[panel->v.frame.size].y, panel->v.frame.color, 6);
 }
 
 /* Panel handler table and draw helpers owned by this overlay. */

@@ -124,22 +124,22 @@ MATCH static void BMagic_MainCannonShellAim(void) {
             SELF(PartyMember)->vars[1] = ((g_BattleEnemyBattlers[g_Battle.active_battler - 3].screen_y - SELF(PartyMember)->screen_y.signed_value) << 4) / 8;
         }
     }
-    SELF(PartyMember)->vars[3]          = SELF(PartyMember)->screen_x.signed_value << 4;
-    SELF(PartyMember)->vars[4]          = SELF(PartyMember)->screen_y.signed_value << 4;
-    SELF(PartyMember)->unk_25           = 30;
-    SELF(PartyMember)->unk_26           = 0;
-    SELF(PartyMember)->unk_48           = 1;
-    SELF(PartyMember)->unk_27           = 0xA0;
-    SELF(PartyMember)->unk_28           = 0;
-    SELF(PartyMember)->unk_24           = 0x84;
-    SELF(PartyMember)->tint.bytes.rgb.r = 0;
-    SELF(PartyMember)->tint.bytes.rgb.g = 0;
-    SELF(PartyMember)->tint.bytes.rgb.b = 0;
-    SELF(PartyMember)->tint.bytes.flags = 0;
-    SELF(PartyMember)->unk_2A           = 0;
-    SELF(PartyMember)->unk_29           = 3;
-    SELF(PartyMember)->unk_2C.value     = 0;
-    SELF(PartyMember)->unk_2B           = 0;
+    SELF(PartyMember)->vars[3]              = SELF(PartyMember)->screen_x.signed_value << 4;
+    SELF(PartyMember)->vars[4]              = SELF(PartyMember)->screen_y.signed_value << 4;
+    SELF(PartyMember)->sheet_page           = 30;
+    SELF(PartyMember)->sheet_row            = 0;
+    SELF(PartyMember)->scale_flag           = 1;
+    SELF(PartyMember)->clut_select          = 0xA0;
+    SELF(PartyMember)->palette_8bit         = 0;
+    SELF(PartyMember)->active_flags         = 0x84;
+    SELF(PartyMember)->tint.rgb.r           = 0;
+    SELF(PartyMember)->tint.rgb.g           = 0;
+    SELF(PartyMember)->tint.rgb.b           = 0;
+    SELF(PartyMember)->tint.rgb.flags       = 0;
+    SELF(PartyMember)->mirror               = 0;
+    SELF(PartyMember)->draw_layer           = 3;
+    SELF(PartyMember)->script_section.value = 0;
+    SELF(PartyMember)->rotation             = 0;
     Script_Select((g_Battle.target_selector - 3) & 1);
     SELF(PartyMember)->arg.count = 3;
     SELF(PartyMember)->header.step += 1;
@@ -200,16 +200,16 @@ MATCH static void BMagic_MainCannonBlastUpdate(void) {
 /* func_801EF5D0 */
 MATCH static void BMagic_MainCannonBlastStart(void) {
     PartyMember* work;
-    SELF(PartyMember)->unk_29 = 0;
-    SELF(PartyMember)->unk_25 = 0x1D;
-    SELF(PartyMember)->unk_26 = 0;
-    SELF(PartyMember)->unk_24 = 0x84;
-    SELF(PartyMember)->unk_27 = 0xB4;
-    SELF(PartyMember)->unk_28 = 0;
-    work                      = SELF(PartyMember);
-    work->unk_2B              = 0;
-    work->unk_2C.value        = 0;
-    SELF(PartyMember)->unk_2A = 0;
+    SELF(PartyMember)->draw_layer   = 0;
+    SELF(PartyMember)->sheet_page   = 0x1D;
+    SELF(PartyMember)->sheet_row    = 0;
+    SELF(PartyMember)->active_flags = 0x84;
+    SELF(PartyMember)->clut_select  = 0xB4;
+    SELF(PartyMember)->palette_8bit = 0;
+    work                            = SELF(PartyMember);
+    work->rotation                  = 0;
+    work->script_section.value      = 0;
+    SELF(PartyMember)->mirror       = 0;
     Script_Select(5);
     SND_SEPlay((SELF(PartyMember)->timer & 0x1) | 0x100);
     SELF(PartyMember)->header.step += 1;

@@ -65,21 +65,28 @@
  * engine uploads wholesale when `g_GfxPalettePending` is set (`@0x8014E22C`, 32 rows of
  * 0x200 bytes; `@0x8014E284` does the copy). `include/gfx/prim.h` names
  * the working copy. */
-#define AREA_PALETTE_ARENA               0x80033800u /* offset 0 in the arena */
-#define AREA_PALETTE_ARENA_33A00         0x80033A00u /* +0x200, 512 B; panel colors at +8 */
-#define AREA_PALETTE_ARENA_33C00         0x80033C00u /* +0x400, 512 B, BMAGIC/BATTLE */
-#define AREA_PALETTE_ARENA_33E00         0x80033E00u /* +0x600, 1024-6144 B, 200 archives */
+#define AREA_PALETTE_ARENA               PSX_ARENA_PALETTE            /* offset 0 in the arena */
+#define AREA_PALETTE_ARENA_33A00         (PSX_ARENA_PALETTE + 0x200u) /* +0x200, 512 B; panel colors at +8 */
+#define AREA_PALETTE_ARENA_33C00         (PSX_ARENA_PALETTE + 0x400u) /* +0x400, 512 B, BMAGIC/BATTLE */
+#define AREA_PALETTE_ARENA_33E00         (PSX_ARENA_PALETTE + 0x600u) /* +0x600, 1024-6144 B, 200 archives */
 /* The working copy of the palette banks (g_GraphicsPaletteDest): palette animations and fades write it, and the pending
  * flag g_GfxPalettePending asks the next frame to upload it. */
-#define AREA_PALETTE_WORK                0x80037800u
+#define AREA_PALETTE_WORK                PSX_ARENA_PALETTE_WORK
 /* The script tables g_Scripts alternates between: the field's, the battle's and the battle magic's. */
-#define AREA_SCRIPT_TABLE                0x800D3800u
-#define BATTLE_SCRIPT_TABLE              0x800F0800u
-#define BMAGIC_SCRIPT_TABLE              0x800C3800u
+#define AREA_SCRIPT_TABLE                PSX_ARENA_AREA_SCRIPTS
+#define BATTLE_SCRIPT_TABLE              PSX_ARENA_BATTLE_SCRIPTS
+#define BMAGIC_SCRIPT_TABLE              PSX_ARENA_BMAGIC_SCRIPTS
 #define AREA_PALETTE_UNIT                0x40u  /* one CLUT entry */
 #define AREA_PALETTE_ROW                 0x200u /* one upload row (32 rows) */
 #define AREA_PALETTE_COLORS              256    /* colour words of one upload row */
 #define AREA_PALETTE_ROWS                32u    /* rows of one palette bank */
+
+/* One 0x200-byte palette upload row: sixteen 16-color 4-bit CLUTs (8 words each). */
+typedef struct AreaPaletteRow {
+    s32 cluts[16][8];
+} AreaPaletteRow;
+
+ASSERT_SIZE(AreaPaletteRow, AREA_PALETTE_ROW);
 
 /* The palette bank rows the BMAGIC and BATTLE families own: 26 is the BATL_OVR bank, 2 the BMAGIC/BATTLE slice at AREA_PALETTE_ARENA_33C00. */
 #define AREA_PALETTE_BATL_OVR_ROW        26
@@ -106,12 +113,12 @@ ASSERT_SIZE(PaletteBank, AREA_PALETTE_ROWS* AREA_PALETTE_ROW);
  * a cell's centre is half a cell past its corner. */
 #define AREA_CELL_ORIGIN           0x4000
 #define AREA_CELL_HALF             0x40
-#define AREA_CELL_GRID_ROWS        56          /* rows of the cell grids: g_AreaCellGrid and g_AreaCells */
-#define AREA_CELL_GRID_COLS        28          /* columns of the cell grids */
-#define MAP_BUNDLE_BASE            0x80104000u /* the map bundle */
+#define AREA_CELL_GRID_ROWS        56                   /* rows of the cell grids: g_AreaCellGrid and g_AreaCells */
+#define AREA_CELL_GRID_COLS        28                   /* columns of the cell grids */
+#define MAP_BUNDLE_BASE            PSX_ARENA_MAP_BUNDLE /* the map bundle */
 
 /* The area program's work memory (AreaWorkPointers.work). */
-#define AREA_WORK                  0x800E4800u
+#define AREA_WORK                  PSX_ARENA_AREA_WORK
 
 /* The work memory read as one layout: each task names the table it lays there for its effect. */
 #define AREA_WORK_AS(Type)         MEM_PTR(Type, AREA_WORK)
@@ -185,6 +192,10 @@ extern AreaMapBundle g_AreaMapBundle;
 
 /* The bundle at its load address; a section address built from it adds the base last, a local copy adds it first. */
 #define AREA_MAP_BUNDLE          MEM_PTR(AreaMapBundle, MAP_BUNDLE_BASE)
+/* The bundle bytes at its load address, routed through PSX_ADDR. */
+#define AREA_MAP_BYTES           MEM_PTR(u8, MAP_BUNDLE_BASE)
+/* The per-cell corner heights immediately following the 0x30-byte AreaMapBundle header. */
+#define AREA_MAP_CELLS           MEM_PTR(AreaCellCorners, MAP_BUNDLE_BASE + AREA_MAP_BUNDLE_SIZE)
 /* The bundle section `offset` 4-byte words past its start. */
 #define AREA_MAP_SECTION(offset) (MEM_PTR(u32, MAP_BUNDLE_BASE) + (offset))
 /* The cell grid: one u16 tile-descriptor index per cell, 0 for an empty cell. */
@@ -423,7 +434,7 @@ typedef struct AreaSpawnSlot {
     u8       active;     /* 0x00 - 0 marks a free slot */
     u8       unk_01;     /* 0x01 */
     u8       life;       /* 0x02 - frames left; counts down and frees the slot at 0 */
-    u8       unk_03;     /* 0x03 */
+    u8       shade;      /* 0x03 - RGB shade level for the glow disc */
     WorldPos pos;        /* 0x04 */
     u8       unk_10[4];  /* 0x10 */
     u16      radius;     /* 0x14 - disc radius, shrinks every frame */
@@ -477,6 +488,55 @@ ASSERT_OFFSET(AreaMap, tile_origin_y, 0x06);
 ASSERT_OFFSET(AreaMap, grid_column, 0x08);
 ASSERT_OFFSET(AreaMap, grid_row, 0x0A);
 ASSERT_SIZE(AreaMap, 0x0C);
+
+/* The camera orbit work block. */
+typedef struct CameraOrbitWork {
+    MATRIX      matrix;      /* 0x00 - D_801481B8 */
+    CameraAngle angle;       /* 0x20 - D_801481D8 */
+    CameraAngle bias;        /* 0x28 - g_AreaCameraBias */
+    Vec3S32     origin;      /* 0x30 - D_801481E8 */
+    s32         step_frames; /* 0x3C - g_CameraAngleStepFrames */
+    Vec3S32     offset;      /* 0x40 - D_801481F8 */
+    s32         pad_4C;      /* 0x4C */
+} CameraOrbitWork;
+
+ASSERT_OFFSET(CameraOrbitWork, angle, 0x20);
+ASSERT_OFFSET(CameraOrbitWork, bias, 0x28);
+ASSERT_OFFSET(CameraOrbitWork, origin, 0x30);
+ASSERT_OFFSET(CameraOrbitWork, step_frames, 0x3C);
+ASSERT_OFFSET(CameraOrbitWork, offset, 0x40);
+ASSERT_SIZE(CameraOrbitWork, 0x50);
+
+/* The area camera and draw state block, immediately after g_AreaMap. */
+typedef struct AreaCameraDrawState {
+    s16 offset_x;              /* 0x00 - g_AreaCameraOffsetX */
+    s16 offset_y;              /* 0x02 - g_AreaCameraOffsetY */
+    s16 offset_z;              /* 0x04 - g_AreaCameraOffsetZ */
+    s16 speed;                 /* 0x06 - g_AreaCameraSpeed */
+    s16 height_delta;          /* 0x08 - g_AreaCameraHeightDelta */
+    u8  moving;                /* 0x0A - g_AreaCameraMoving */
+    u8  refresh_count;         /* 0x0B - g_AreaCameraRefreshCount */
+    u16 prim_free_index;       /* 0x0C - g_AreaCellPrimFreeIndex */
+    u16 pad_0E;                /* 0x0E - D_80149336 */
+    s16 tile_remainder_y;      /* 0x10 - g_AreaTileRemainderY */
+    u8  pad_12;                /* 0x12 */
+    u8  scene_mode;            /* 0x13 - g_AreaSceneMode */
+    u8  pad_14;                /* 0x14 */
+    u8  cell_packet_count;     /* 0x15 - g_AreaCellPacketCount */
+    u8  draw_mode;             /* 0x16 - g_AreaDrawMode */
+    u8  pad_17;                /* 0x17 */
+    u8  height_offset_enabled; /* 0x18 - g_AreaHeightOffsetEnabled */
+    u8  pad_19;                /* 0x19 */
+} AreaCameraDrawState;
+
+ASSERT_OFFSET(AreaCameraDrawState, speed, 0x06);
+ASSERT_OFFSET(AreaCameraDrawState, moving, 0x0A);
+ASSERT_OFFSET(AreaCameraDrawState, prim_free_index, 0x0C);
+ASSERT_OFFSET(AreaCameraDrawState, tile_remainder_y, 0x10);
+ASSERT_OFFSET(AreaCameraDrawState, scene_mode, 0x13);
+ASSERT_OFFSET(AreaCameraDrawState, draw_mode, 0x16);
+ASSERT_OFFSET(AreaCameraDrawState, height_offset_enabled, 0x18);
+ASSERT_SIZE(AreaCameraDrawState, 0x1A);
 
 #define AREA_CELL_TYPE_MASK 0xF0
 

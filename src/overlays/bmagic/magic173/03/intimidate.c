@@ -367,19 +367,19 @@ MATCH static void BMagic_IntimidateImpactUpdate(void) {
 
 /* func_801F0540 */
 MATCH static void BMagic_IntimidateImpactPlace(void) {
-    SELF(PartyMember)->unk_25           = 0x1D;
-    SELF(PartyMember)->unk_26           = 0;
-    SELF(PartyMember)->unk_27           = 0xA0;
-    SELF(PartyMember)->unk_28           = 0;
-    SELF(PartyMember)->unk_24           = 4;
-    SELF(PartyMember)->tint.bytes.rgb.r = 0;
-    SELF(PartyMember)->tint.bytes.rgb.g = 0;
-    SELF(PartyMember)->tint.bytes.rgb.b = 0;
-    SELF(PartyMember)->tint.bytes.flags = 0;
-    SELF(PartyMember)->unk_2A           = 0;
-    SELF(PartyMember)->unk_29           = 3;
-    SELF(PartyMember)->unk_2C.value     = 0;
-    SELF(PartyMember)->unk_2B           = 1;
+    SELF(PartyMember)->sheet_page           = 0x1D;
+    SELF(PartyMember)->sheet_row            = 0;
+    SELF(PartyMember)->clut_select          = 0xA0;
+    SELF(PartyMember)->palette_8bit         = 0;
+    SELF(PartyMember)->active_flags         = 4;
+    SELF(PartyMember)->tint.rgb.r           = 0;
+    SELF(PartyMember)->tint.rgb.g           = 0;
+    SELF(PartyMember)->tint.rgb.b           = 0;
+    SELF(PartyMember)->tint.rgb.flags       = 0;
+    SELF(PartyMember)->mirror               = 0;
+    SELF(PartyMember)->draw_layer           = 3;
+    SELF(PartyMember)->script_section.value = 0;
+    SELF(PartyMember)->rotation             = 1;
     Script_Select(0U);
     SELF(PartyMember)->arg.count = 0;
     SELF(PartyMember)->header.step += 1;

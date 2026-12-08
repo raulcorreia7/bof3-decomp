@@ -95,7 +95,7 @@ MATCH static void Area_AnswerPickScript_801F2DE4(void) {
 MATCH static void func_801F2E68(void) {
     SELF(Actor)->counter = 0x40;
     SELF(Actor)->vars[1] = 1;
-    g_Game.current->u.field.unk_122 -= 2;
+    g_Game.current->u.field.slide_counter -= 2;
 }
 
 MATCH static void func_801F2EA8(void) {
@@ -106,7 +106,7 @@ MATCH static void func_801F2EA8(void) {
         work->pos.x.fixed += D_801F4C84[work->counter & 0xF] << 11;
         work->pos.y.fixed -= D_801F4C84[work->counter & 0xF] << 11;
         work->counter -= 1;
-        g_GameState->u.field.unk_122 -= 2;
+        g_GameState->u.field.slide_counter -= 2;
     } else {
         work->vars[1] = 0;
     }

@@ -476,23 +476,23 @@ MATCH static void BMagic_NotingActorPlace(void) {
     if (SELF(PartyMember)->pick.vars != 0) {
         SELF(PartyMember)->pos.z.fixed += 0x02000000;
     }
-    SELF(PartyMember)->unk_25 = 0x1D;
-    SELF(PartyMember)->unk_26 = 0;
-    SELF(PartyMember)->unk_27 = 0xA0;
-    SELF(PartyMember)->unk_28 = 0;
+    SELF(PartyMember)->sheet_page   = 0x1D;
+    SELF(PartyMember)->sheet_row    = 0;
+    SELF(PartyMember)->clut_select  = 0xA0;
+    SELF(PartyMember)->palette_8bit = 0;
     SELF(PartyMember)->header.flags |= 0x20;
-    tint                                = -0x40;
-    SELF(PartyMember)->tint.bytes.rgb.r = tint;
-    SELF(PartyMember)->tint.bytes.rgb.g = tint;
-    SELF(PartyMember)->tint.bytes.rgb.b = tint;
-    SELF(PartyMember)->tint.bytes.flags = 1;
-    SELF(PartyMember)->unk_2A           = SELF(PartyMember)->pick.vars;
-    SELF(PartyMember)->unk_29           = 4;
-    SELF(PartyMember)->unk_24           = 4;
-    task                                = SELF(PartyMember);
-    task->unk_2B                        = 1;
-    task->unk_2C.value                  = 0;
-    SELF(PartyMember)->arg.count        = 0;
+    tint                              = -0x40;
+    SELF(PartyMember)->tint.rgb.r     = tint;
+    SELF(PartyMember)->tint.rgb.g     = tint;
+    SELF(PartyMember)->tint.rgb.b     = tint;
+    SELF(PartyMember)->tint.rgb.flags = 1;
+    SELF(PartyMember)->mirror         = SELF(PartyMember)->pick.vars;
+    SELF(PartyMember)->draw_layer     = 4;
+    SELF(PartyMember)->active_flags   = 4;
+    task                              = SELF(PartyMember);
+    task->rotation                    = 1;
+    task->script_section.value        = 0;
+    SELF(PartyMember)->arg.count      = 0;
     SELF(PartyMember)->header.step += 1;
     if (SELF(PartyMember)->param.timer == 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x00));
@@ -512,7 +512,7 @@ MATCH static void BMagic_NotingActorPlay(void) {
             Effect_Reset();
             return;
         }
-        SELF(PartyMember)->unk_2A = (SELF(PartyMember)->unk_2A + 0x1) & 1;
+        SELF(PartyMember)->mirror = (SELF(PartyMember)->mirror + 0x1) & 1;
         Script_Select(SELF(PartyMember)->param.timer);
         Area_AddGridActor();
         if (SELF(PartyMember)->param.timer == 0) {

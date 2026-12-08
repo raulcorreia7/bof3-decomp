@@ -261,6 +261,7 @@ g_EmiBank6SERecords = { addr = 0x801467FC, alias = true, type = "u8*", source = 
 g_EmiBank6SequenceBuffer = { addr = 0x80146800, alias = true, type = "s32", source = "The sequence buffer address of sound bank 6's record in g_EmiBanks." }
 g_EmiBank6VABId = { addr = 0x80146804, alias = true, type = "u16", source = "The VAB id of sound bank 6's record in g_EmiBanks." }
 g_EmiSectorCursor = { addr = 0x80146808, source = "Current sector of the EMI stream." }
+g_SndXA = { addr = 0x8014680C, type = "SndXAState", alias = true, source = "The contiguous XA streaming state block (0x8014680C..0x8014683F) covering g_SndXAStartSector through g_SndCDMix." }
 g_SndXAStartSector = { addr = 0x8014680C, type = "s32", source = "The disc sector where the current XA stream starts." }
 g_SndXAEndSector = { addr = 0x80146810, type = "s32", source = "The disc sector where the current XA stream ends; the stream pauses once it is reached." }
 g_SndXACurrentSector = { addr = 0x80146814, type = "s32", source = "The disc sector the XA stream last reported reading." }
@@ -285,6 +286,7 @@ g_ScriptVarsWord = { addr = 0x80146864, type = "u32", alias = true, source = "Th
 g_SceneFlags = { addr = 0x8014686C, type = "u32", source = "Flags of the current scenario." }
 g_ScenarioState = { addr = 0x80146870, source = "The scene state." }
 g_CurrentActor = { addr = 0x80146884, type = "Actor", source = "The current actor." }
+g_ActorPool = { addr = 0x80146888, type = "ActorPool", alias = true, source = "The 34 contiguous resident actors (g_Actors[30] followed immediately by g_PartyActors[4])." }
 g_Actors = { addr = 0x80146888, size = 0x1170, source = "The field actors." }
 D_80146904 = { addr = 0x80146904, size = 0x11D0, alias = true, source = "The Actor.unk_7C halfword (byte 0x7C) seen as a column of g_Actors" }
 g_ActorWalkDestX = { addr = 0x80146908, size = 0x4, alias = true, source = "x of the destination Area_StepActorWalk walks the actor to; the Actor.walk_dest_x word (byte 0x80) seen as a column of g_Actors" }

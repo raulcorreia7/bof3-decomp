@@ -11,9 +11,9 @@ MATCH static void Area_DesertCampTintStart(void) {
     Actor* work;
 
     work                     = SELF(Actor);
-    work->tint.bytes.rgb.b   = 0;
-    work->tint.bytes.rgb.g   = 0;
-    work->tint.bytes.rgb.r   = 0;
+    work->tint.rgb.b         = 0;
+    work->tint.rgb.g         = 0;
+    work->tint.rgb.r         = 0;
     SELF(Actor)->timer       = 60;
     SELF(Actor)->header.mode = 1;
 }
@@ -24,9 +24,9 @@ MATCH static void Area_DesertCampTintBrighten(void) {
 
     ACTOR_COUNT_DOWN(SELF(Actor), mode, timer);
     if (mode & BYTE_MASK) {
-        SELF(Actor)->tint.bytes.rgb.r += 1;
-        SELF(Actor)->tint.bytes.rgb.g += 1;
-        SELF(Actor)->tint.bytes.rgb.b += 1;
+        SELF(Actor)->tint.rgb.r += 1;
+        SELF(Actor)->tint.rgb.g += 1;
+        SELF(Actor)->tint.rgb.b += 1;
     } else {
         MESSAGE_START_WAIT(MSG_AREA191_RAKDA_SACRIFICE);
         SELF(Actor)->header.mode = 2;
@@ -115,7 +115,7 @@ MATCH static void func_801F3130(void) {
     work = g_CurrentActor;
     work->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
     work = g_CurrentActor;
-    work->unk_7E++;
+    work->script_cursor++;
     g_ScenarioState.step     = 2;
     g_ScenarioState.sub_step = 0x19;
 }
@@ -126,15 +126,15 @@ MATCH static void Area_RunSubStep(void) {
 }
 
 MATCH void func_801F31E4(void) {
-    SELF(Actor)->scale_flag       = 2;
-    SELF(Actor)->scale.x          = 65536;
-    SELF(Actor)->scale.y          = 65536;
-    SELF(Actor)->counter          = 0xFF;
-    SELF(Actor)->voice_flags.raw  = 1;
-    SELF(Actor)->tint.bytes.rgb.r = 0x50;
-    SELF(Actor)->tint.bytes.rgb.g = 0x3C;
-    SELF(Actor)->tint.bytes.rgb.b = 0;
-    SELF(Actor)->vars[1]          = 1;
+    SELF(Actor)->scale_flag      = 2;
+    SELF(Actor)->scale.x         = 65536;
+    SELF(Actor)->scale.y         = 65536;
+    SELF(Actor)->counter         = 0xFF;
+    SELF(Actor)->voice_flags.raw = 1;
+    SELF(Actor)->tint.rgb.r      = 0x50;
+    SELF(Actor)->tint.rgb.g      = 0x3C;
+    SELF(Actor)->tint.rgb.b      = 0;
+    SELF(Actor)->vars[1]         = 1;
     g_ScriptState->cursor -= 2;
 }
 

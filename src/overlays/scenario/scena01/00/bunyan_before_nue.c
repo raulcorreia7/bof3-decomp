@@ -115,7 +115,7 @@ MATCH static void Scene_RunBunyanRaid(void) {
         case 19:
             g_GameState = &g_Game.members[0];
             SELF_SET(&g_Game.members[0]);
-            if (g_Game.members[0].unk_58 == 0xC && g_Game.members[0].unk_4A == 1) {
+            if (g_Game.members[0].script_pc == 0xC && g_Game.members[0].anim_delay == 1) {
                 Script_Select(5);
                 g_ScenarioState.sub_step = 0x12;
             }

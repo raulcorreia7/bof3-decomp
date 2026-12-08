@@ -193,7 +193,7 @@ MATCH void Battle_RunEnemyEvents(void) {
                     BATTLE_UPDATE_ENEMY_EVENT(Battle_OtherEventsTriggered(i, enemy_slot));
                     break;
                 case 39:
-                    BATTLE_UPDATE_ENEMY_EVENT(g_Battle.unk_F4[3] == 1);
+                    BATTLE_UPDATE_ENEMY_EVENT(g_Battle.enemy_event_selector == 1);
                     break;
             }
         }

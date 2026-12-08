@@ -51,7 +51,7 @@ MATCH static void Area_TrialWaitReady(void) {
     previous                  = SELF(Actor);
     WORLD00_AREA008_STATE_PTR = (volatile Actor*)&g_BattlePartyBattlers[1];
     SELF_SET(&g_BattlePartyBattlers[1]);
-    if (g_Game.members[1].unk_58 == 4 && g_Game.members[1].unk_4A == 1) {
+    if (g_Game.members[1].script_pc == 4 && g_Game.members[1].anim_delay == 1) {
         g_AreaTrialDelay      = g_AreaCueDelays[RANDOM_MASK(7)];
         g_Self                = previous;
         previous->header.mode = 3;
@@ -145,7 +145,7 @@ MATCH static void Area_TrialWaitSwing(void) {
     previous                  = SELF(Actor);
     WORLD00_AREA008_STATE_PTR = (volatile Actor*)&g_BattlePartyBattlers[1];
     SELF_SET(&g_BattlePartyBattlers[1]);
-    if (g_Game.members[1].unk_58 == 8 && g_Game.members[1].unk_4A == 1) {
+    if (g_Game.members[1].script_pc == 8 && g_Game.members[1].anim_delay == 1) {
         Script_Select(1);
         g_AreaTrialDelay      = g_AreaCooldownDelays[RANDOM_MASK(3)];
         g_Self                = previous;
@@ -248,7 +248,7 @@ MATCH static void Area_TargetStrike(void) {
         }
         Script_Select(2);
         s->header.mode = 7;
-    } else if (e->script_pc == 8 && e->unk_4A == 1) {
+    } else if (e->script_pc == 8 && e->anim_delay == 1) {
         Script_Select(4);
         s->header.mode = 4;
     }
@@ -267,7 +267,7 @@ MATCH static void Area_TargetWaitMiss(void) {
     SELF_SET(e);
     if ((g_ScriptVars[3] & 0x80u) != 0u) {
         s->header.mode = 0x0E;
-    } else if ((e->script_pc == 2) && (e->unk_4A == 1)) {
+    } else if ((e->script_pc == 2) && (e->anim_delay == 1)) {
         s->header.mode = 5;
     }
     g_Self = s;
@@ -294,7 +294,7 @@ MATCH static void Area_TargetWaitSplit(void) {
     SELF_SET(e);
     if ((g_ScriptVars[3] & 0x80u) != 0u) {
         s->header.mode = 0x0E;
-    } else if ((e->script_pc == 8) && (e->unk_4A == 1)) {
+    } else if ((e->script_pc == 8) && (e->anim_delay == 1)) {
         s->header.mode = 8;
     }
     g_Self = s;
@@ -321,7 +321,7 @@ MATCH static void Area_TargetRecoil(void) {
     SELF_SET(e);
     if ((g_ScriptVars[3] & 0x80u) != 0u) {
         s->header.mode = 0x0E;
-    } else if ((e->script_pc == 8) && (e->unk_4A == 1)) {
+    } else if ((e->script_pc == 8) && (e->anim_delay == 1)) {
         Script_Select(4);
         s->header.mode = 0x0B;
     }
@@ -340,7 +340,7 @@ MATCH static void Area_TargetWaitRecoil(void) {
     SELF_SET(e);
     if ((g_ScriptVars[3] & 0x80u) != 0u) {
         s->header.mode = 0x0E;
-    } else if ((e->script_pc == 2) && (e->unk_4A == 1)) {
+    } else if ((e->script_pc == 2) && (e->anim_delay == 1)) {
         s->header.mode = 12;
     }
     g_Self = s;
@@ -381,9 +381,9 @@ MATCH static void Area_TargetEnd(void) {
  * seconds/hundredths. The work row's tint bytes hold it (0x5D and 0x5E). */
 /* func_801F3AA8 */
 MATCH static void Area_TimerStart(void) {
-    SELF(Actor)->tint.steps.delta.r = 0;
-    SELF(Actor)->tint.steps.delta.g = 30;
-    SELF(Actor)->header.mode        = SELF(Actor)->header.mode + 1;
+    SELF(Actor)->tint.delta.r = 0;
+    SELF(Actor)->tint.delta.g = 30;
+    SELF(Actor)->header.mode  = SELF(Actor)->header.mode + 1;
 }
 
 /* func_801F3AE8 */
@@ -391,15 +391,15 @@ MATCH static void Area_TimerTick(void) {
     Area_TimerDrawTime();
     Area_TimerDrawCount();
 
-    SELF(Actor)->tint.steps.delta.r = (SELF(Actor)->tint.steps.delta.r - 1);
-    if (SELF(Actor)->tint.steps.delta.r < 0) {
-        SELF(Actor)->tint.steps.delta.r = 0x1D;
-        SELF(Actor)->tint.steps.delta.g = (SELF(Actor)->tint.steps.delta.g - 1);
+    SELF(Actor)->tint.delta.r = (SELF(Actor)->tint.delta.r - 1);
+    if (SELF(Actor)->tint.delta.r < 0) {
+        SELF(Actor)->tint.delta.r = 0x1D;
+        SELF(Actor)->tint.delta.g = (SELF(Actor)->tint.delta.g - 1);
     }
-    if (SELF(Actor)->tint.steps.delta.g < 0) {
-        SELF(Actor)->tint.steps.delta.r = 0;
-        SELF(Actor)->tint.steps.delta.g = 0;
-        SELF(Actor)->header.mode        = (SELF(Actor)->header.mode + 1);
+    if (SELF(Actor)->tint.delta.g < 0) {
+        SELF(Actor)->tint.delta.r = 0;
+        SELF(Actor)->tint.delta.g = 0;
+        SELF(Actor)->header.mode  = (SELF(Actor)->header.mode + 1);
     }
 }
 
@@ -430,7 +430,7 @@ MATCH static void Area_TimerDrawTime(void) {
 
     scratch = (Actor*)WORLD00_AREA008_SCRATCH_PTR;
     buf     = (char*)g_UITextFormatBuffer;
-    TEXT_Format(buf, WORLD00_AREA008_D_801F2C04, scratch->tint.steps.delta.g, (scratch->tint.steps.delta.r * 100) / 30);
+    TEXT_Format(buf, WORLD00_AREA008_D_801F2C04, scratch->tint.delta.g, (scratch->tint.delta.r * 100) / 30);
 
     UI_TextDrawASCII(0x86, 0x3B, UI_TEXT_NORMAL, buf);
 

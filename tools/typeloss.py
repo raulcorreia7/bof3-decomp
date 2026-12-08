@@ -31,7 +31,9 @@ PROTO = re.compile(
 EXTERN = re.compile(
     r"^\s*extern\s+([^;()]+?)[\s\*]+\**([A-Za-z_]\w*)\s*(\[[^\]]*\])?\s*;", re.M
 )
-WEAK = frozenset("s32 u32 int void u16 s16 u8 s8 char unsigned signed".split())
+WEAK = frozenset(
+    "s32 u32 int void u16 s16 u8 s8 char short long unsigned signed u_char u_short u_long".split()
+)
 NEUTRAL = WEAK | {"const", "volatile", "struct"}
 
 

@@ -123,7 +123,7 @@ MATCH void UI_IconDraw(s32 sprite_x, s32 sprite_y, s32 icon_id, s32 dimmed) {
     sprite = GFX_CURSOR(SPRT_8);
     SetSprt8(sprite);
     if ((dimmed & BYTE_MASK) == 0) {
-        setRGB0(sprite, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
+        PSX_SET_NEUTRAL_RGB(sprite);
     } else {
         setRGB0(sprite, 64, 64, 64);
     }

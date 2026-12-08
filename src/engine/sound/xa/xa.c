@@ -47,7 +47,7 @@ MATCH static void SND_XAResolveStream(s32 stream_id) {
     u8*  buffer_ptr;
     /* FAKE: extra stays in a1. */
     FAKE_REG(s32, extra, "a1");
-    /* FAKE: filter_file pointer stays in a2. */
+    /* FAKE: filter_file base pointer stays in a2. */
     FAKE_REG(volatile u8*, filter_file, "a2");
 
     buffer_ptr      = buffer;
@@ -68,36 +68,21 @@ MATCH static void SND_XAResolveStream(s32 stream_id) {
             entry += 1;
         } while (index < limit);
     }
-#ifdef AVOID_UB
-    /* Retail addresses g_SndXAStartSector (-0x28), g_SndXACurrentSector (-0x20) and g_SndXAFilterChannel (+1) through &g_SndXAFilterFile. */
-    g_SndXAFilterFile  = 1;
-    base               = g_EmiSlotLbas[g_SndXAStreamSlots[stream_id >> 12]];
-    g_SndXAEndSector   = base;
-    g_SndXAStartSector = base;
-    extra              = g_SndXAFilterChannel;
-    bound              = base + (((*entry & 0x7FFF) * scale) + extra);
-    g_SndXAStartSector = bound;
-    second_offset      = (((entry[1] & 0x7FFF) * scale) + extra);
-    base -= 0x96;
-    g_SndXACurrentSector = bound;
-    g_SndXAEndSector     = base + second_offset;
-#else
-    filter_file  = &g_SndXAFilterFile;
+    filter_file  = (volatile u8*)&g_SndXA + DECOMP_OFFSETOF(SndXAState, filter_file);
     *filter_file = 1;
     /* FAKE: force the filter_file base back into a2. */
     FAKE_CLOBBER("a2");
-    base                        = g_EmiSlotLbas[g_SndXAStreamSlots[stream_id >> 12]];
-    g_SndXAEndSector            = base;
-    *(s32*)(filter_file - 0x28) = base;
-    extra                       = filter_file[1];
-    bound                       = base + (((*entry & 0x7FFF) * scale) + extra);
+    base                                                                                           = g_EmiSlotLbas[g_SndXAStreamSlots[stream_id >> 12]];
+    g_SndXAEndSector                                                                               = base;
+    ((volatile SndXAState*)(filter_file - DECOMP_OFFSETOF(SndXAState, filter_file)))->start_sector = base;
+    extra                                                                                          = ((volatile SndXAState*)(filter_file - DECOMP_OFFSETOF(SndXAState, filter_file)))->filter_channel;
+    bound                                                                                          = base + (((*entry & 0x7FFF) * scale) + extra);
     FAKE_USE(bound); /* FAKE: preserves the retail register allocation. */
-    *(s32*)(filter_file - 0x28) = bound;
-    second_offset               = (((entry[1] & 0x7FFF) * scale) + extra);
+    ((volatile SndXAState*)(filter_file - DECOMP_OFFSETOF(SndXAState, filter_file)))->start_sector = bound;
+    second_offset                                                                                  = (((entry[1] & 0x7FFF) * scale) + extra);
     base -= 0x96;
-    *(s32*)(filter_file - 0x20) = bound;
-    g_SndXAEndSector            = base + second_offset;
-#endif
+    ((volatile SndXAState*)(filter_file - DECOMP_OFFSETOF(SndXAState, filter_file)))->current_sector = bound;
+    g_SndXAEndSector                                                                                 = base + second_offset;
 }
 
 /* CD sync callback: keeps the drive result bytes and flags the command complete, else failed. */

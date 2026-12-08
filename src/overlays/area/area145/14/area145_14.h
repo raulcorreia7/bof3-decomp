@@ -17,9 +17,9 @@ extern s8 D_80181B00[][2];
 
 /* The state handler tables the dispatchers index. */
 /* D_801F5434 */
-extern Callback  g_AreaModeHandlers[];
-extern CellBlock D_801F543C[4];
-extern Callback  D_801F544C[];
+extern Callback     g_AreaModeHandlers[];
+extern AreaCellSpan D_801F543C[4];
+extern Callback     D_801F544C[];
 
 /* The selected win entry and the cue wrappers that act on it. */
 

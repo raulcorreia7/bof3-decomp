@@ -44,10 +44,10 @@ MATCH static void Boss_DropCharredBody(void) {
     if (!(timer & BYTE_MASK)) {
         Area_SceneSelectRecord(0x5F);
         if (g_Battle.encounter == BATTLE_ENC_ENGINEER_FOREMAN) {
-            SELF(PartyMember)->unk_2A = 0;
+            SELF(PartyMember)->mirror = 0;
             SELF(PartyMember)->pos.y.fixed += TO_COORD(1) + COORD_HALF;
         } else {
-            SELF(PartyMember)->unk_2A = 1;
+            SELF(PartyMember)->mirror = 1;
             SELF(PartyMember)->pos.x.fixed += TO_COORD(1) + COORD_HALF;
         }
         COORD_INT(SELF(PartyMember)->pos.z) = Area_HeightSample(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed);
@@ -120,20 +120,20 @@ MATCH static void Boss_EndMinerEngineerBattle(void) {
     Battle_CopyActorEntry(0, (PartyMember*)g_BattleEnemyBattlers, 1);
     SELF_SET(func_800AC754(0));
     Area_SceneSelectRecord(0x5F);
-    SELF(PartyMember)->unk_48 = 0;
-    SELF(PartyMember)->unk_2A = 1;
+    SELF(PartyMember)->scale_flag = 0;
+    SELF(PartyMember)->mirror     = 1;
     Script_Select(1);
-    SELF(PartyMember)->unk_58 = g_BattleEnemyBattlers[0].unk_58;
-    SELF(PartyMember)->unk_5A = g_BattleEnemyBattlers[0].unk_5A;
+    SELF(PartyMember)->script_pc   = g_BattleEnemyBattlers[0].script_pc;
+    SELF(PartyMember)->frame_cells = g_BattleEnemyBattlers[0].frame_cells;
     Battle_ShowActorEntry(1);
     Battle_CopyActorEntry(1, (PartyMember*)&g_BattleEnemyBattlers[1], 1);
     SELF_SET(func_800AC754(1));
     Area_SceneSelectRecord(0x5F);
-    SELF(PartyMember)->unk_48 = 0;
-    SELF(PartyMember)->unk_2A = 1;
+    SELF(PartyMember)->scale_flag = 0;
+    SELF(PartyMember)->mirror     = 1;
     Script_Select(1);
-    SELF(PartyMember)->unk_58 = g_BattleEnemyBattlers[1].unk_58;
-    SELF(PartyMember)->unk_5A = g_BattleEnemyBattlers[1].unk_5A;
+    SELF(PartyMember)->script_pc   = g_BattleEnemyBattlers[1].script_pc;
+    SELF(PartyMember)->frame_cells = g_BattleEnemyBattlers[1].frame_cells;
 }
 
 /* D_800C2788 */

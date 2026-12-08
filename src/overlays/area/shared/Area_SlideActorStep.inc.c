@@ -7,7 +7,7 @@
         work->pos.x.fixed += (OFFSETS)[work->counter & 0xF] << 11; \
         work->pos.y.fixed -= (OFFSETS)[work->counter & 0xF] << 11; \
         work->counter -= 1;                                        \
-        g_GameState->u.field.unk_122 -= 2;                         \
+        g_GameState->u.field.slide_counter -= 2;                   \
     } else {                                                       \
         work->vars[1] = 0;                                         \
     }

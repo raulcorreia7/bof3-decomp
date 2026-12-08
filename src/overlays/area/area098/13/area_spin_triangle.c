@@ -66,16 +66,16 @@ MATCH static void Area_DeisSpawnType37(void) {
     if (SELF(Actor)->param.actor_slot == GAME_NONE) {
         return;
     }
-    g_SpawnedActors[SELF(Actor)->param.actor_slot].header.flags = ACTOR_FLAG_IN_USE;
-    g_SpawnedActors[SELF(Actor)->param.actor_slot].type         = 0x37;
-    g_SpawnedActors[SELF(Actor)->param.actor_slot].pos.x.fixed  = SELF(Actor)->pos.x.fixed;
-    g_SpawnedActors[SELF(Actor)->param.actor_slot].pos.y.fixed  = SELF(Actor)->pos.y.fixed;
-    g_SpawnedActors[SELF(Actor)->param.actor_slot].pos.z.fixed  = SELF(Actor)->pos.z.fixed;
-    g_SpawnedActors[SELF(Actor)->param.actor_slot].unk_2C       = 0x11D;
-    g_SpawnedActors[SELF(Actor)->param.actor_slot].unk_06       = 0;
-    g_SpawnedActors[SELF(Actor)->param.actor_slot].unk_07       = 0;
-    g_SpawnedActors[SELF(Actor)->param.actor_slot].unk_29       = 2;
-    g_SpawnedActors[SELF(Actor)->param.actor_slot].layer        = 1;
+    g_SpawnedActors[SELF(Actor)->param.actor_slot].header.flags   = ACTOR_FLAG_IN_USE;
+    g_SpawnedActors[SELF(Actor)->param.actor_slot].type           = 0x37;
+    g_SpawnedActors[SELF(Actor)->param.actor_slot].pos.x.fixed    = SELF(Actor)->pos.x.fixed;
+    g_SpawnedActors[SELF(Actor)->param.actor_slot].pos.y.fixed    = SELF(Actor)->pos.y.fixed;
+    g_SpawnedActors[SELF(Actor)->param.actor_slot].pos.z.fixed    = SELF(Actor)->pos.z.fixed;
+    g_SpawnedActors[SELF(Actor)->param.actor_slot].script_section = 0x11D;
+    g_SpawnedActors[SELF(Actor)->param.actor_slot].area_slot      = 0;
+    g_SpawnedActors[SELF(Actor)->param.actor_slot].owner_slot     = 0;
+    g_SpawnedActors[SELF(Actor)->param.actor_slot].draw_layer     = 2;
+    g_SpawnedActors[SELF(Actor)->param.actor_slot].layer          = 1;
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));
 }
 
@@ -119,17 +119,17 @@ MATCH static s32 func_801F5EBC(void) {
     FAKE_REG(s32, base, "v1");
 
     Game_SetScriptActive();
-    record1              = g_ScriptWorkRecord;
-    request              = 4;
-    record1->header.mode = request;
-    record2              = g_ScriptWorkRecord;
-    base                 = (s32)g_Actors;
-    record2->unk_77      = 0;
+    record1               = g_ScriptWorkRecord;
+    request               = 4;
+    record1->header.mode  = request;
+    record2               = g_ScriptWorkRecord;
+    base                  = (s32)g_Actors;
+    record2->script_index = 0;
     /* FAKE: a block boundary keeps the g_Actors row materialized before the unk_77
      * store. */
     FAKE_ORDER_FENCE();
-    record         = g_ScriptWorkRecord;
-    record->unk_7E = 0;
+    record                = g_ScriptWorkRecord;
+    record->script_cursor = 0;
     AREA_WRITE_SCRIPT_RECORD_INDEX(record, base, part, step);
     step                             = 9;
     g_SaveData.scene_event.mode      = request;

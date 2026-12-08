@@ -109,21 +109,21 @@ MATCH static void BMagic_MightyChopBladeStart(void) {
         SELF(PartyMember)->vars[0] = 0;
         SELF(PartyMember)->vars[1] = SELF(PartyMember)->param.timer << 0xF;
         Effect_RotatePosition(SELF(PartyMember));
-        SELF(PartyMember)->pos.x.fixed  = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->vars[0];
-        SELF(PartyMember)->pos.y.fixed  = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->vars[1];
-        SELF(PartyMember)->pos.z.fixed  = g_BattleEffectBattler->pos.z.fixed;
-        SELF(PartyMember)->scale.x      = 0x8000;
-        SELF(PartyMember)->scale.y      = 0x8000;
-        SELF(PartyMember)->unk_48       = 2;
-        SELF(PartyMember)->unk_25       = 0x1D;
-        SELF(PartyMember)->unk_26       = 0;
-        SELF(PartyMember)->unk_27       = 0xA0;
-        SELF(PartyMember)->unk_28       = 0;
-        SELF(PartyMember)->unk_2A       = SELF(PartyMember)->facing & 0x1;
-        SELF(PartyMember)->unk_29       = 3;
-        SELF(PartyMember)->unk_24       = 4;
-        SELF(PartyMember)->unk_2C.value = 0;
-        SELF(PartyMember)->unk_2B       = 0;
+        SELF(PartyMember)->pos.x.fixed          = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->vars[0];
+        SELF(PartyMember)->pos.y.fixed          = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->vars[1];
+        SELF(PartyMember)->pos.z.fixed          = g_BattleEffectBattler->pos.z.fixed;
+        SELF(PartyMember)->scale.x              = 0x8000;
+        SELF(PartyMember)->scale.y              = 0x8000;
+        SELF(PartyMember)->scale_flag           = 2;
+        SELF(PartyMember)->sheet_page           = 0x1D;
+        SELF(PartyMember)->sheet_row            = 0;
+        SELF(PartyMember)->clut_select          = 0xA0;
+        SELF(PartyMember)->palette_8bit         = 0;
+        SELF(PartyMember)->mirror               = SELF(PartyMember)->facing & 0x1;
+        SELF(PartyMember)->draw_layer           = 3;
+        SELF(PartyMember)->active_flags         = 4;
+        SELF(PartyMember)->script_section.value = 0;
+        SELF(PartyMember)->rotation             = 0;
         Script_Select(0U);
         Script_AnimStepLoop();
         SELF(PartyMember)->arg.count = 0;
@@ -163,7 +163,7 @@ MATCH static void BMagic_MightyChopBladeShrink(void) {
 /* func_801EF454 */
 MATCH static void BMagic_MightyChopBladeFade(void) {
     SELF(PartyMember)->scale.y -= 0x1000;
-    if ((s8)SELF(PartyMember)->tint.bytes.rgb.b == -0x80) {
+    if ((s8)SELF(PartyMember)->tint.rgb.b == -0x80) {
         g_BattleEffectBattler->param.timer -= 1;
         Effect_Reset();
     }

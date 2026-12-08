@@ -3,12 +3,12 @@
 static void Logo_InitDisplay(void);
 
 /* func_801CE760 */
-MATCH void Logo_Init(s32 work_base, u_long disc_lba) { /* func_801CE760 */
+MATCH void Logo_Init(s32 work_base, u32 disc_lba) { /* func_801CE760 */
     volatile u8 scratch[48];
 
     (void)scratch;
     D_801EB448 = work_base + 0x2D00;
-    D_801EB444 = (u_long*)work_base;
+    D_801EB444 = (u32*)work_base;
     D_801EB454 = 0;
     D_801EB44C = work_base + 0xA500;
     D_801EB450 = work_base + 0x10480;

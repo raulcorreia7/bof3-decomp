@@ -34,9 +34,9 @@ MATCH static void Scene_DarkenInit(void) {
 MATCH static void Scene_DarkenFade(void) {
     SELF(Actor)->timer -= 1;
     if (SELF(Actor)->timer != 0) {
-        SELF(Actor)->tint.bytes.rgb.r += 7;
-        SELF(Actor)->tint.bytes.rgb.g += 7;
-        SELF(Actor)->tint.bytes.rgb.b += 7;
+        SELF(Actor)->tint.rgb.r += 7;
+        SELF(Actor)->tint.rgb.g += 7;
+        SELF(Actor)->tint.rgb.b += 7;
     } else {
         SELF(Actor)->header.mode = 2;
     }
@@ -93,9 +93,9 @@ MATCH static void Scene_MonologueInit(void) {
     Actor* work;
 
     work                     = SELF(Actor);
-    work->tint.bytes.rgb.b   = 0;
-    work->tint.bytes.rgb.g   = 0;
-    work->tint.bytes.rgb.r   = 0;
+    work->tint.rgb.b         = 0;
+    work->tint.rgb.g         = 0;
+    work->tint.rgb.r         = 0;
     SELF(Actor)->param.value = 0x33;
     MESSAGE_START_WAIT(SELF(Actor)->param.value);
     SELF(Actor)->header.mode = 1;
@@ -115,9 +115,9 @@ MATCH static void Scene_MonologueWait(void) {
 MATCH void Scene_MonologueFade(void) {
     SELF(Actor)->timer -= 1;
     if (SELF(Actor)->timer != 0) {
-        SELF(Actor)->tint.bytes.rgb.r += 2;
-        SELF(Actor)->tint.bytes.rgb.g += 2;
-        SELF(Actor)->tint.bytes.rgb.b += 2;
+        SELF(Actor)->tint.rgb.r += 2;
+        SELF(Actor)->tint.rgb.g += 2;
+        SELF(Actor)->tint.rgb.b += 2;
     } else {
         SELF(Actor)->timer       = 30;
         SELF(Actor)->header.mode = 3;
@@ -137,9 +137,9 @@ MATCH void Scene_MonologueNext(void) {
         work       = SELF(Actor);
         message_id = work->param.value;
         if ((u8)message_id == 0x37) {
-            work->tint.steps.delta.b = -1;
-            work->tint.steps.delta.g = -1;
-            work->tint.steps.delta.r = -1;
+            work->tint.delta.b       = -1;
+            work->tint.delta.g       = -1;
+            work->tint.delta.r       = -1;
             SELF(Actor)->header.mode = 4;
             g_ScriptVars[0] += 1;
         } else {
@@ -176,7 +176,7 @@ MATCH static void Scene_MonologueDrawPair(void) {
     actor->draw_layer = 2;
     Area_AddGridActor();
     SELF_SET(g_Game.members);
-    g_Game.members[0].unk_29 = 2;
+    g_Game.members[0].draw_layer = 2;
     Area_AddGridActor();
     g_Self = work;
 }
@@ -247,12 +247,12 @@ MATCH static void Scene_SpiritMerge(void) {
 /* func_801F7A1C */
 MATCH static void Scene_SpiritFlash(void) {
     if (SELF(Actor)->timer != 0) {
-        g_Actors[SELF(Actor)->vars[0]].tint.bytes.rgb.r += 8;
-        g_Actors[SELF(Actor)->vars[0]].tint.bytes.rgb.g += 8;
-        g_Actors[SELF(Actor)->vars[0]].tint.bytes.rgb.b += 8;
-        g_Actors[SELF(Actor)->vars[1]].tint.bytes.rgb.r += 8;
-        g_Actors[SELF(Actor)->vars[1]].tint.bytes.rgb.g += 8;
-        g_Actors[SELF(Actor)->vars[1]].tint.bytes.rgb.b += 8;
+        g_Actors[SELF(Actor)->vars[0]].tint.rgb.r += 8;
+        g_Actors[SELF(Actor)->vars[0]].tint.rgb.g += 8;
+        g_Actors[SELF(Actor)->vars[0]].tint.rgb.b += 8;
+        g_Actors[SELF(Actor)->vars[1]].tint.rgb.r += 8;
+        g_Actors[SELF(Actor)->vars[1]].tint.rgb.g += 8;
+        g_Actors[SELF(Actor)->vars[1]].tint.rgb.b += 8;
         SELF(Actor)->timer--;
     } else {
         g_ScriptVars[0]++;

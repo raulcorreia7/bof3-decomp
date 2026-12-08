@@ -111,9 +111,9 @@ MATCH s32 Actor_PickFacingByLeaderDistance(Actor* entity, u8 route_step) {
     }
     best = 0xFF;
     if ((route_step & BYTE_MASK) == 0u) {
-        entity->unk_88 = 0x01000000u;
+        entity->best_dist_sq = 0x01000000u;
     } else {
-        entity->unk_88 = 0u;
+        entity->best_dist_sq = 0u;
     }
     for (i = 0; i < 4; i++) {
         if ((Actor_IsAheadBlocked(entity) & BYTE_MASK) == 0) {
@@ -132,13 +132,13 @@ MATCH s32 Actor_PickFacingByLeaderDistance(Actor* entity, u8 route_step) {
             dy   = ABS(dy);
             dist = (dx + dy);
             if ((route_step & BYTE_MASK) != 0u) {
-                if (entity->unk_88 < dist) {
-                    entity->unk_88 = dist;
-                    best           = SELF(Actor)->direction;
+                if (entity->best_dist_sq < dist) {
+                    entity->best_dist_sq = dist;
+                    best                 = SELF(Actor)->direction;
                 }
-            } else if (dist < entity->unk_88) {
-                entity->unk_88 = dist;
-                best           = SELF(Actor)->direction;
+            } else if (dist < entity->best_dist_sq) {
+                entity->best_dist_sq = dist;
+                best                 = SELF(Actor)->direction;
             }
         }
         SELF(Actor)->direction = (SELF(Actor)->direction + 2) & 0x7;

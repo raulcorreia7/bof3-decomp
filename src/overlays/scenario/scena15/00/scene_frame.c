@@ -205,16 +205,16 @@ MATCH static void Scene_DarkenStart(void) {
         do {
             battler = &g_Game.members[i & BYTE_MASK];
             SELF_SET(battler);
-            battler->unk_29 = 3;
+            battler->draw_layer = 3;
             Area_AddGridActor();
             i += 1;
         } while ((u32)(i & BYTE_MASK) < g_PartySize);
     }
     g_Self                   = work;
     tint                     = -0x80;
-    work->tint.bytes.rgb.b   = tint;
-    work->tint.bytes.rgb.g   = tint;
-    work->tint.bytes.rgb.r   = tint;
+    work->tint.rgb.b         = tint;
+    work->tint.rgb.g         = tint;
+    work->tint.rgb.r         = tint;
     SELF(Actor)->header.mode = 1;
 }
 
@@ -229,10 +229,10 @@ MATCH static void Scene_TintFadeOutStep(void) {
     u8*    counter;
 
     work = SELF(Actor);
-    if (work->tint.steps.delta.r != 0) {
-        work->tint.steps.delta.r -= 2;
-        SELF(Actor)->tint.bytes.rgb.g -= 2;
-        SELF(Actor)->tint.bytes.rgb.b -= 2;
+    if (work->tint.delta.r != 0) {
+        work->tint.delta.r -= 2;
+        SELF(Actor)->tint.rgb.g -= 2;
+        SELF(Actor)->tint.rgb.b -= 2;
     } else {
         counter           = &g_ScenarioState.sub_step;
         *counter          = *counter + 1;
@@ -281,9 +281,9 @@ MATCH static void Scene_GlowStart(void) {
         task->pos.x.fixed        = px;
         task->pos.y.fixed        = g_Actors[index].pos.y.fixed;
         pz                       = g_Actors[index].pos.z.fixed;
-        task->tint.bytes.rgb.b   = 0;
-        task->tint.bytes.rgb.g   = 0;
-        task->tint.bytes.rgb.r   = 0;
+        task->tint.rgb.b         = 0;
+        task->tint.rgb.g         = 0;
+        task->tint.rgb.r         = 0;
         task->pos.z.fixed        = pz;
     }
 
@@ -332,8 +332,8 @@ MATCH static void Scene_GlowFollow(void) {
     } else {
         Scene_GlowProject(&pos);
         SELF(Actor)->timer += 8;
-        SELF(Actor)->tint.steps.delta.r = rsin(SELF(Actor)->timer << 4) >> 7;
-        SELF(Actor)->tint.steps.delta.g = rcos(SELF(Actor)->timer << 4) >> 7;
+        SELF(Actor)->tint.delta.r = rsin(SELF(Actor)->timer << 4) >> 7;
+        SELF(Actor)->tint.delta.g = rcos(SELF(Actor)->timer << 4) >> 7;
         Scene_GlowDrawBright(pos.x, pos.y);
     }
 }
@@ -343,11 +343,11 @@ MATCH static void Scene_GlowFadeIn(void) {
     Vec2U16 pos;
 
     Scene_GlowProject(&pos);
-    if (SELF(Actor)->tint.steps.delta.r < 0x70) {
-        SELF(Actor)->tint.steps.delta.r += 2;
+    if (SELF(Actor)->tint.delta.r < 0x70) {
+        SELF(Actor)->tint.delta.r += 2;
     }
-    if (SELF(Actor)->tint.steps.delta.g < 0x30) {
-        SELF(Actor)->tint.steps.delta.g += 1;
+    if (SELF(Actor)->tint.delta.g < 0x30) {
+        SELF(Actor)->tint.delta.g += 1;
     }
     Scene_GlowDraw(pos.x, pos.y);
     if (g_GameStateIndex == 3 || g_GameStateIndex == 1) {
@@ -365,11 +365,11 @@ MATCH static void Scene_GlowFadeOut(void) {
     Vec2U16 pos;
 
     Scene_GlowProject(&pos);
-    if (SELF(Actor)->tint.steps.delta.r != 0) {
-        SELF(Actor)->tint.steps.delta.r -= 2;
+    if (SELF(Actor)->tint.delta.r != 0) {
+        SELF(Actor)->tint.delta.r -= 2;
     }
-    if (SELF(Actor)->tint.steps.delta.g != 0) {
-        SELF(Actor)->tint.steps.delta.g -= 1;
+    if (SELF(Actor)->tint.delta.g != 0) {
+        SELF(Actor)->tint.delta.g -= 1;
     }
     Scene_GlowDraw(pos.x, pos.y);
     if ((SELF(Actor)->tint.raw & 0xFFFF00) == 0) {
@@ -385,8 +385,8 @@ MATCH static void Scene_GlowDrawBright(s16 x, s16 y) {
     u8        green;
 
     prim  = GFX_CURSOR(POLY_GT4);
-    red   = SELF(Actor)->tint.bytes.rgb.r + 0x20;
-    green = SELF(Actor)->tint.bytes.rgb.g + 0x20;
+    red   = SELF(Actor)->tint.rgb.r + 0x20;
+    green = SELF(Actor)->tint.rgb.g + 0x20;
     SetPolyGT4(prim);
     SCENA15_SPRITE_GEOMETRY(prim, x, y);
     setRGB0(prim, 0x90, 0x90, 0x90);
@@ -404,8 +404,8 @@ MATCH static void Scene_GlowDraw(s16 x, s16 y) {
     u8        green;
 
     prim  = GFX_CURSOR(POLY_GT4);
-    red   = SELF(Actor)->tint.bytes.rgb.r;
-    green = SELF(Actor)->tint.bytes.rgb.g;
+    red   = SELF(Actor)->tint.rgb.r;
+    green = SELF(Actor)->tint.rgb.g;
     SetPolyGT4(prim);
     SCENA15_SPRITE_GEOMETRY(prim, x, y);
     setRGB0(prim, red, red, red);
@@ -426,7 +426,7 @@ MATCH static void Scene_GlowProject(Vec2U16* out) {
     g_Actors[slot].screen_x = SELF(Actor)->screen_x;
     g_Actors[slot].screen_y = SELF(Actor)->screen_y;
     setVector(&vec, (SELF(Actor)->pos.x.fixed >> 9) - AREA_CELL_ORIGIN, (SELF(Actor)->pos.y.fixed >> 9) - AREA_CELL_ORIGIN, -COORD_INT(SELF(Actor)->pos.z) / 2);
-    SELF(Actor)->unk_60 = RotTransPers(&vec, (long*)out, &depth, &flag);
+    SELF(Actor)->screen_depth = RotTransPers(&vec, (long*)out, &depth, &flag);
     out->x -= 12;
     out->y -= 37;
 }
@@ -437,15 +437,15 @@ MATCH static void Scene_UpdateActorMode_801F8488(void) {
 }
 
 /* The statements of Scene_PartySetup and Scene_MyriaDarkenStart, byte-identical twins: set +0x29 of every party battler row to 3, clear the three tint bytes of the current work and move it to step 1. */
-#define SCENA15_PARTY_SETUP()           \
-    work = g_Self;                      \
-    for (i = 0; i < g_PartySize; i++) { \
-        g_Game.members[i].unk_29 = 3;   \
-    }                                   \
-    g_Self                   = work;    \
-    work->tint.bytes.rgb.b   = 0;       \
-    work->tint.bytes.rgb.g   = 0;       \
-    work->tint.bytes.rgb.r   = 0;       \
+#define SCENA15_PARTY_SETUP()             \
+    work = g_Self;                        \
+    for (i = 0; i < g_PartySize; i++) {   \
+        g_Game.members[i].draw_layer = 3; \
+    }                                     \
+    g_Self                   = work;      \
+    work->tint.rgb.b         = 0;         \
+    work->tint.rgb.g         = 0;         \
+    work->tint.rgb.r         = 0;         \
     SELF(Actor)->header.mode = 1
 
 /* func_801F84CC */
@@ -462,10 +462,10 @@ MATCH static void Scene_TintFadeInStep(void) {
     u8*    counter;
 
     work = SELF(Actor);
-    if (work->tint.steps.delta.r < 0x7C) {
-        work->tint.steps.delta.r += 4;
-        SELF(Actor)->tint.bytes.rgb.g += 4;
-        SELF(Actor)->tint.bytes.rgb.b += 4;
+    if (work->tint.delta.r < 0x7C) {
+        work->tint.delta.r += 4;
+        SELF(Actor)->tint.rgb.g += 4;
+        SELF(Actor)->tint.rgb.b += 4;
     } else {
         counter           = g_ScriptVars;
         *counter          = *counter + 1;
@@ -485,13 +485,13 @@ MATCH static void Scene_DarkenPartyRun(void) {
 MATCH static void Scene_DarkenPartyEnd(void) {
     u8 i;
 
-    if (SELF(Actor)->tint.steps.delta.r != 0) {
-        SELF(Actor)->tint.steps.delta.r -= 2;
-        SELF(Actor)->tint.bytes.rgb.g -= 2;
-        SELF(Actor)->tint.bytes.rgb.b -= 2;
+    if (SELF(Actor)->tint.delta.r != 0) {
+        SELF(Actor)->tint.delta.r -= 2;
+        SELF(Actor)->tint.rgb.g -= 2;
+        SELF(Actor)->tint.rgb.b -= 2;
     } else {
         for (i = 0; i < g_PartySize; i++) {
-            g_Game.members[i].unk_29 = g_AreaDrawMode;
+            g_Game.members[i].draw_layer = g_AreaDrawMode;
         }
         Actor_Clear();
         return;
@@ -508,13 +508,13 @@ MATCH static void Scene_TintPartyExceptRyu(void) {
     u8           i;
 
     actor = SELF(Actor);
-    shade = -((s8)actor->tint.bytes.rgb.r / 2); /* kept: retail sign-extends the u8 load (lbu, sll, sra); steps emits lb. */
+    shade = -((s8)actor->tint.rgb.r / 2); /* kept: retail sign-extends the u8 load (lbu, sll, sra); steps emits lb. */
     for (i = 0; i < g_PartySize; i++) {
         if (g_Game.members[i].chr.character_id != CHAR_ID_RYU_ADULT) {
-            member                             = &g_Game.members[i];
-            member->tint.bytes.rgb.b           = shade;
-            member->tint.bytes.rgb.g           = shade;
-            g_Game.members[i].tint.bytes.rgb.r = shade;
+            member                       = &g_Game.members[i];
+            member->tint.rgb.b           = shade;
+            member->tint.rgb.g           = shade;
+            g_Game.members[i].tint.rgb.r = shade;
         }
     }
     SELF_SET(actor);
@@ -539,14 +539,14 @@ MATCH static void Scene_MyriaDarkenGrow(void) {
     u8*    counter;
 
     work = SELF(Actor);
-    if (work->tint.bytes.rgb.r < 0xF8) {
-        work->tint.bytes.rgb.r += 8;
-        SELF(Actor)->tint.bytes.rgb.g += 8;
-        SELF(Actor)->tint.bytes.rgb.b += 8;
+    if (work->tint.rgb.r < 0xF8) {
+        work->tint.rgb.r += 8;
+        SELF(Actor)->tint.rgb.g += 8;
+        SELF(Actor)->tint.rgb.b += 8;
     } else {
-        work->tint.steps.delta.b = -1;
-        work->tint.steps.delta.g = -1;
-        work->tint.steps.delta.r = -1;
+        work->tint.delta.b       = -1;
+        work->tint.delta.g       = -1;
+        work->tint.delta.r       = -1;
         counter                  = &g_ScenarioState.sub_step;
         *counter                 = *counter + 1;
         SELF(Actor)->header.mode = 2;
@@ -1008,11 +1008,11 @@ MATCH void Scene_ModeEnterArea(void) {
         g_AreaCameraRefreshCount = 2;
     }
     if (g_GameAreaId == AREA_ID_CAER_XHAN_LIFT_RIDE && SYS_TestFlag(g_SceneFlags, 0x16)) {
-        g_PartyActors[0].unk_77 = 2;
-        g_AreaSceneMode         = 2;
-        g_AreaCameraOffsetZ     = 0xD00;
-        g_PartyActors[0].unk_7E = 0;
-        g_SceneShakeActive      = 0;
+        g_PartyActors[0].script_index  = 2;
+        g_AreaSceneMode                = 2;
+        g_AreaCameraOffsetZ            = 0xD00;
+        g_PartyActors[0].script_cursor = 0;
+        g_SceneShakeActive             = 0;
         D_80147A8C += TO_COORD(12);
         Scene_SpawnActor(0x31, g_AreaCameraAngle.vx, g_AreaCameraAngle.vy, g_AreaCameraAngle.vz, 0xFF, 0);
     }

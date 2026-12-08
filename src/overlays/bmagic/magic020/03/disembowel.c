@@ -51,9 +51,9 @@ MATCH static void BMagic_DisembowelStart(void) {
     g_BattleEffects[index & BYTE_MASK].header.mode  = 0;
     g_BattleEffects[index & BYTE_MASK].header.step  = 0;
     g_BattleEffects[index & BYTE_MASK].effect_type  = 46;
-    SELF(PartyMember)->unk_27                       = Battle_CopyCellPalette(g_BattleEffectBattler);
-    SELF(PartyMember)->unk_28                       = g_BattleEffectBattler->unk_28;
-    SELF(PartyMember)->unk_24                       = g_BattleEffectBattler->unk_24;
+    SELF(PartyMember)->clut_select                  = Battle_CopyCellPalette(g_BattleEffectBattler);
+    SELF(PartyMember)->palette_8bit                 = g_BattleEffectBattler->palette_8bit;
+    SELF(PartyMember)->active_flags                 = g_BattleEffectBattler->active_flags;
     Battle_SetCellPaletteStp(SELF(PartyMember));
     if (g_Battle.active_battler < BATTLE_PARTY_CHARACTERS_COUNT) {
         Battle_PlayActiveBattlerSE(2, 0);
@@ -137,14 +137,14 @@ MATCH static void BMagic_DisembowelLeadStart(void) {
     PartyMember* work;
     s32          z;
 
-    SELF(PartyMember)->unk_27 = g_BattleEffectBattler->unk_27;
-    SELF(PartyMember)->unk_2B = 1;
-    work                      = SELF(PartyMember);
-    work->pos.x.fixed         = g_BattleEffectBattler->pos.x.fixed;
-    work->pos.y.fixed         = g_BattleEffectBattler->pos.y.fixed;
-    z                         = g_BattleEffectBattler->pos.z.fixed;
-    work->arg.count           = 0x10;
-    work->pos.z.fixed         = z;
+    SELF(PartyMember)->clut_select = g_BattleEffectBattler->clut_select;
+    SELF(PartyMember)->rotation    = 1;
+    work                           = SELF(PartyMember);
+    work->pos.x.fixed              = g_BattleEffectBattler->pos.x.fixed;
+    work->pos.y.fixed              = g_BattleEffectBattler->pos.y.fixed;
+    z                              = g_BattleEffectBattler->pos.z.fixed;
+    work->arg.count                = 0x10;
+    work->pos.z.fixed              = z;
     SELF(PartyMember)->header.step++;
 }
 
@@ -191,11 +191,11 @@ MATCH static void BMagic_DisembowelLeadDim(void) {
         s8 tone;
 
         SELF(PartyMember)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
-        SELF(PartyMember)->tint.bytes.flags = 1;
-        tone                                = -0x40;
-        SELF(PartyMember)->tint.bytes.rgb.r = tone;
-        SELF(PartyMember)->tint.bytes.rgb.g = tone;
-        SELF(PartyMember)->tint.bytes.rgb.b = tone;
+        SELF(PartyMember)->tint.rgb.flags = 1;
+        tone                              = -0x40;
+        SELF(PartyMember)->tint.rgb.r     = tone;
+        SELF(PartyMember)->tint.rgb.g     = tone;
+        SELF(PartyMember)->tint.rgb.b     = tone;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -205,10 +205,10 @@ MATCH static void BMagic_DisembowelLeadFade(void) {
     PartyMember* work;
     PartyMember* source;
 
-    SELF(PartyMember)->tint.bytes.rgb.r -= 8;
-    SELF(PartyMember)->tint.bytes.rgb.g -= 8;
-    SELF(PartyMember)->tint.bytes.rgb.b -= 8;
-    if ((s8)SELF(PartyMember)->tint.bytes.rgb.r == -128) {
+    SELF(PartyMember)->tint.rgb.r -= 8;
+    SELF(PartyMember)->tint.rgb.g -= 8;
+    SELF(PartyMember)->tint.rgb.b -= 8;
+    if ((s8)SELF(PartyMember)->tint.rgb.r == -128) {
         work   = SELF(PartyMember);
         source = g_BattleEffectBattler;
         WorldPos_Copy(&work->pos, &source->pos);
@@ -218,10 +218,10 @@ MATCH static void BMagic_DisembowelLeadFade(void) {
 
 /* func_801EF7D0 */
 MATCH static void BMagic_DisembowelLeadBrighten(void) {
-    SELF(PartyMember)->tint.bytes.rgb.r += 0x10;
-    SELF(PartyMember)->tint.bytes.rgb.g += 0x10;
-    SELF(PartyMember)->tint.bytes.rgb.b += 0x10;
-    if ((s8)SELF(PartyMember)->tint.bytes.rgb.r == 0) {
+    SELF(PartyMember)->tint.rgb.r += 0x10;
+    SELF(PartyMember)->tint.rgb.g += 0x10;
+    SELF(PartyMember)->tint.rgb.b += 0x10;
+    if ((s8)SELF(PartyMember)->tint.rgb.r == 0) {
         g_BattleEffectBattler->param.timer = 0xFF;
         SELF(PartyMember)->header.step += 1;
     }
@@ -253,14 +253,14 @@ MATCH static void BMagic_DisembowelShadowStart(void) {
     SELF(PartyMember)->arg.count = count;
     if (!(count & BYTE_MASK)) {
         SELF(PartyMember)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
-        SELF(PartyMember)->tint.bytes.flags = 1;
-        SELF(PartyMember)->tint.bytes.rgb.r = -((SELF(PartyMember)->param.timer + 1) * 20);
-        SELF(PartyMember)->tint.bytes.rgb.g = -((SELF(PartyMember)->param.timer + 1) * 20);
-        SELF(PartyMember)->tint.bytes.rgb.b = -((SELF(PartyMember)->param.timer + 1) * 20);
-        SELF(PartyMember)->unk_2B           = 0;
-        SELF(PartyMember)->unk_27           = g_BattleEffectBattler->unk_27;
-        work                                = SELF(PartyMember);
-        source                              = g_BattleEffectBattler;
+        SELF(PartyMember)->tint.rgb.flags = 1;
+        SELF(PartyMember)->tint.rgb.r     = -((SELF(PartyMember)->param.timer + 1) * 20);
+        SELF(PartyMember)->tint.rgb.g     = -((SELF(PartyMember)->param.timer + 1) * 20);
+        SELF(PartyMember)->tint.rgb.b     = -((SELF(PartyMember)->param.timer + 1) * 20);
+        SELF(PartyMember)->rotation       = 0;
+        SELF(PartyMember)->clut_select    = g_BattleEffectBattler->clut_select;
+        work                              = SELF(PartyMember);
+        source                            = g_BattleEffectBattler;
         WorldPos_Copy(&work->pos, &source->pos);
         work->header.step += 1;
     }
@@ -304,19 +304,19 @@ MATCH static void BMagic_DisembowelSlashStart(void) {
         SELF(PartyMember)->pos.y.fixed = actor->pos.y.fixed;
         SELF(PartyMember)->pos.z.fixed = actor->pos.z.fixed;
         Battle_ProjectRange();
-        SELF(PartyMember)->unk_29 = 0;
-        SELF(PartyMember)->unk_25 = 0x1D;
-        SELF(PartyMember)->unk_26 = 0;
-        SELF(PartyMember)->unk_24 = 0x84;
-        work                      = SELF(PartyMember);
-        work->unk_2B              = 0;
-        work->unk_2C.value        = 0;
-        SELF(PartyMember)->unk_28 = 0;
-        SELF(PartyMember)->unk_27 = g_BMagicDisembowelSlashSheets[SELF(PartyMember)->param.timer] + 0xB0;
+        SELF(PartyMember)->draw_layer   = 0;
+        SELF(PartyMember)->sheet_page   = 0x1D;
+        SELF(PartyMember)->sheet_row    = 0;
+        SELF(PartyMember)->active_flags = 0x84;
+        work                            = SELF(PartyMember);
+        work->rotation                  = 0;
+        work->script_section.value      = 0;
+        SELF(PartyMember)->palette_8bit = 0;
+        SELF(PartyMember)->clut_select  = g_BMagicDisembowelSlashSheets[SELF(PartyMember)->param.timer] + 0xB0;
         if (SELF(PartyMember)->facing == FACING_UP || SELF(PartyMember)->facing == FACING_UP_RIGHT) {
-            SELF(PartyMember)->unk_2A = 1;
+            SELF(PartyMember)->mirror = 1;
         } else {
-            SELF(PartyMember)->unk_2A = 0;
+            SELF(PartyMember)->mirror = 0;
         }
         Script_Select(SELF(PartyMember)->param.timer);
         SELF(PartyMember)->header.step += 1;

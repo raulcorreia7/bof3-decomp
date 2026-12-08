@@ -155,7 +155,7 @@ MATCH static void Area_BlockRoomLiftStart(void) {
     COORD_INT(SELF(Actor)->pos.x) = D_801F47F4[i].x;
     COORD_INT(SELF(Actor)->pos.y) = D_801F47F4[i].y;
     SELF(Actor)->direction        = D_801F47F4[i].facing;
-    SELF(Actor)->param.value      = D_801F47F4[i].param;
+    SELF(Actor)->param.value      = D_801F47F4[i].step;
     if (SELF(Actor)->direction == FACING_UP_LEFT) {
         COORD_INT(SELF(Actor)->pos.z) = 0;
         SELF(Actor)->header.step++;
@@ -415,9 +415,9 @@ MATCH void func_801F40C0(void) {
             active = 1;
             Game_ClearScriptActive();
             Scene_SetupParty(0);
-            flags                    = g_GameFlags;
-            g_Game.members[0].unk_48 = active;
-            g_GameFlags              = flags | 0x1270;
+            flags                        = g_GameFlags;
+            g_Game.members[0].scale_flag = active;
+            g_GameFlags                  = flags | 0x1270;
             SYS_SetFlag(g_SaveData.scene_event_flags, 102);
             g_SaveData.scene_event.step = active;
             break;
@@ -431,12 +431,12 @@ MATCH void func_801F40C0(void) {
             break;
         case 2:
             if (g_GameStateIndex == GAME_REQUEST_IDLE) {
-                held                                            = &g_PadStates[0].held;
-                input                                           = *held;
-                low_buttons                                     = input & 0x0FFF;
-                ((Area140InputSnapshot*)&g_ScratchPad)->buttons = input;
-                button_index                                    = input >> 12;
-                *held                                           = low_buttons;
+                held                         = &g_PadStates[0].held;
+                input                        = *held;
+                low_buttons                  = input & (~INPUT_DIRECTIONAL & HALF_MASK);
+                g_ScratchPad.cells.halves[0] = input;
+                button_index                 = input >> 12;
+                *held                        = low_buttons;
                 low_buttons |= D_801F4A6C[8 + button_index] << 12;
                 *held = low_buttons;
             }
@@ -456,9 +456,9 @@ MATCH void func_801F40C0(void) {
             break;
         case 7:
             Game_ClearScriptActive();
-            flags                    = g_GameFlags;
-            g_Game.members[0].unk_48 = 0;
-            g_GameFlags              = flags & 0xED8F;
+            flags                        = g_GameFlags;
+            g_Game.members[0].scale_flag = 0;
+            g_GameFlags                  = flags & 0xED8F;
             SYS_ClearFlag(g_SaveData.scene_event_flags, 102);
             Area_EncounterRollThreshold(0);
             g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
@@ -588,7 +588,7 @@ Callback D_801F47C4[6] = {Area_BlockRoomGateStart, Area_BlockRoomGateWaitNear, f
 /* D_801F47DC */
 Callback g_AreaBlockRoomLiftStepHandlers[6] = {Area_BlockRoomLiftStart, Area_BlockRoomLiftWaitFlag, Area_BlockRoomLiftRaise, func_801F35B0, Area_BlockRoomLiftWaitFlagBack, Area_BlockRoomLiftLower};
 
-AreaStart D_801F47F4[3] = {{72, 29, 1, 95}, {78, 29, 1, 94}, {88, 10, 0, 98}};
+SceneTrigger D_801F47F4[3] = {{72, 29, 1, 95}, {78, 29, 1, 94}, {88, 10, 0, 98}};
 
 s8 D_801F4800[3][4][3] = {{{0, 0, 0}, {1, 0, 0}, {0, 1, 0}, {1, 1, 0}}, {{1, 1, 0}, {1, 0, 0}, {1, 1, 1}, {1, 0, 1}}, {{0, 1, 0}, {1, 1, 0}, {0, 1, 1}, {1, 1, 1}}};
 

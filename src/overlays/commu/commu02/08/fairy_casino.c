@@ -620,7 +620,7 @@ MATCH static void FairyCasino_DrawCard(s32 x, s32 y, s32 icon) {
     SetSprt(sprite);
     setXY0(sprite, x, y);
     setWH(sprite, 32, 40);
-    setRGB0(sprite, 0x80, 0x80, 0x80);
+    PSX_SET_NEUTRAL_RGB(sprite);
     index = icon;
     if (index == GAME_NONE) {
         setUV0(sprite, 0, 0);
@@ -650,7 +650,7 @@ MATCH void FairyCasino_DrawCellUnderline(s16 x, s16 y) {
     prim->x1 = x + 8;
     prim->y0 = y;
     prim->y1 = y;
-    setRGB0(prim, 0x80, 0x80, 0x80);
+    PSX_SET_NEUTRAL_RGB(prim);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(LINE_F2));
 }
 
@@ -664,7 +664,7 @@ MATCH static void FairyCasino_DrawFramePiece(s32 x, s32 y, s32 index) {
     index = (u8)index * 4;
     setXY0(sprt, x, y);
     setWH(sprt, D_801DAC60[index + 2], D_801DAC60[index + 3]);
-    setRGB0(sprt, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
+    PSX_SET_NEUTRAL_RGB(sprt);
     setUV0(sprt, D_801DAC60[index], D_801DAC60[index + 1]);
     sprt->clut = getClut(112, 482);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT));
@@ -2443,7 +2443,7 @@ MATCH static void Fairy_DrawCellSprite(s32 x_in, s32 y_in, s32 index) {
     setUV0(sprt, D_801DAE88[slot][0], D_801DAE88[slot][1]);
     setWH(sprt, D_801DAE88[slot][2], D_801DAE88[slot][3]);
     sprt->clut = getClut(D_801DAE88[slot][4], D_801DAE88[slot][5] + 0x1E0);
-    setRGB0(sprt, 0x80, 0x80, 0x80);
+    PSX_SET_NEUTRAL_RGB(sprt);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT));
 }
 

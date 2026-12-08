@@ -4,12 +4,12 @@ MATCH void Effect_ShakeScreen(void) {
     {
         PartyMember* work;
 
-        work                   = SELF(PartyMember);
-        work->tint.bytes.rgb.r = -(work->param.timer * 16);
-        work                   = SELF(PartyMember);
-        work->tint.bytes.rgb.b = -(work->param.timer * 16);
-        work                   = SELF(PartyMember);
-        work->tint.bytes.rgb.g = -(work->param.timer * 16);
+        work             = SELF(PartyMember);
+        work->tint.rgb.r = -(work->param.timer * 16);
+        work             = SELF(PartyMember);
+        work->tint.rgb.b = -(work->param.timer * 16);
+        work             = SELF(PartyMember);
+        work->tint.rgb.g = -(work->param.timer * 16);
     }
     Script_AnimStepOnce();
     {

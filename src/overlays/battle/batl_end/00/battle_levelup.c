@@ -203,7 +203,7 @@ MATCH static void Battle_DrawResultWindow(s16 x, s16 y, s16 width, s16 height) {
     setXY0(tile, x, y + 2);
     setWH(tile, width, height);
     setRGB0(tile, PSX_COLOR_R(WINDOW_STYLE_COLOR) * 8, (WINDOW_STYLE_COLOR >> 2) & 0xF8, (WINDOW_STYLE_COLOR >> 7) & 0xF8);
-    SetSemiTrans(tile, 1);
+    PSX_SET_SEMI_TRANSPARENT(tile);
     GFX_AddPrim(GFX_LAYER_UI, 0x10);
     color = WINDOW_STYLE_COLOR;
     r     = (color & 0x1F) << 3;

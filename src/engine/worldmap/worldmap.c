@@ -100,22 +100,22 @@ MATCH void Actor_ScreenSpriteStart(void) {
 
     if (SELF(Actor)->vars[3] == 3) {
         SELF(Actor)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
-        work                     = SELF(Actor);
-        work->tint.bytes.flags   = 1;
-        work                     = SELF(Actor);
-        work->tint.steps.delta.b = -8;
-        work->tint.steps.delta.g = -8;
-        work->tint.steps.delta.r = -8;
-        work                     = SELF(Actor);
-        work->timer              = 20;
+        work                 = SELF(Actor);
+        work->tint.rgb.flags = 1;
+        work                 = SELF(Actor);
+        work->tint.delta.b   = -8;
+        work->tint.delta.g   = -8;
+        work->tint.delta.r   = -8;
+        work                 = SELF(Actor);
+        work->timer          = 20;
     } else {
-        SELF(Actor)->tint.bytes.flags = 0;
-        ptr                           = SELF(Actor);
-        ptr->tint.bytes.rgb.b         = 0;
-        ptr->tint.bytes.rgb.g         = 0;
-        ptr->tint.bytes.rgb.r         = 0;
-        work                          = SELF(Actor);
-        work->timer                   = 16;
+        SELF(Actor)->tint.rgb.flags = 0;
+        ptr                         = SELF(Actor);
+        ptr->tint.rgb.b             = 0;
+        ptr->tint.rgb.g             = 0;
+        ptr->tint.rgb.r             = 0;
+        work                        = SELF(Actor);
+        work->timer                 = 16;
     }
 
     ((void (*)(u8, Actor*))Script_Select)(s_ActorScreenSpriteScripts[SELF(Actor)->vars[3]], other);
@@ -178,9 +178,9 @@ MATCH void Actor_ScreenSpriteFade(void) {
         SELF(Actor)->header.mode++;
         return;
     }
-    SELF(Actor)->tint.bytes.rgb.r -= 6;
-    SELF(Actor)->tint.bytes.rgb.g -= 6;
-    SELF(Actor)->tint.bytes.rgb.b -= 6;
+    SELF(Actor)->tint.rgb.r -= 6;
+    SELF(Actor)->tint.rgb.g -= 6;
+    SELF(Actor)->tint.rgb.b -= 6;
     Script_AnimStepLoop();
     actor = SELF(Actor);
     if (actor->vars[2] == 6) {
@@ -200,10 +200,10 @@ MATCH void Actor_ScreenSpriteFade(void) {
 MATCH void Actor_ScreenSpriteEnd(void) {
     Actor* work;
 
-    work                   = SELF(Actor);
-    work->tint.bytes.rgb.b = 0;
-    work->tint.bytes.rgb.g = 0;
-    work->tint.bytes.rgb.r = 0;
+    work             = SELF(Actor);
+    work->tint.rgb.b = 0;
+    work->tint.rgb.g = 0;
+    work->tint.rgb.r = 0;
     Actor_Clear();
 }
 

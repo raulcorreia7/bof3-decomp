@@ -40,7 +40,7 @@ MATCH static void BMagic_DoomBreathBrighten(void) {
     g_PaletteFades[SELF(PartyMember)->timer].offset.g++;
     g_PaletteFades[SELF(PartyMember)->timer].offset.b++;
     if (++SELF(PartyMember)->arg.count == 16) {
-        g_BattleActiveActor->unk_29 = 2;
+        g_BattleActiveActor->draw_layer = 2;
         SELF(PartyMember)->header.mode++;
     }
 }
@@ -64,7 +64,7 @@ MATCH static void BMagic_DoomBreathFade(void) {
 /* func_801EF0A4 */
 MATCH static void BMagic_DoomBreathEnd(void) {
     if (SELF(PartyMember)->param.timer == 0xFF) {
-        g_BattleActiveActor->unk_29 = 4;
+        g_BattleActiveActor->draw_layer = 4;
         Battle_MarkDamaged(g_Battle.target_selector);
         g_Battle.flags |= BATTLE_STATE_EFFECT_PLAYING;
         Effect_Reset();

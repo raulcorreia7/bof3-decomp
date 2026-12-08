@@ -8,5 +8,5 @@ MATCH static void Area_DrawHUDValue(s16 x, s16 y) {
     }
     ((void (*)(s16, s16, u32))Area_DrawHUDSprite)(x, y, 4);
     ((void (*)(s16, s16, u32))Area_DrawHUDSprite)(x + 0x80, y, 5);
-    UI_TextDraw(x + 4, y + 4, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, (u8*)((u16)(*(u16*)((u8*)&D_80010008 - 4)) + 0x80010000u));
+    UI_TextDraw(x + 4, y + 4, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, (u8*)AREA_MESSAGE_TABLE + (u16)(*(u16*)((u8*)&D_80010008 - 4)));
 }

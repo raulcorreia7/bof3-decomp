@@ -34,29 +34,29 @@ MATCH void Party_MemberLoadSprite(s32 character_id, s32 party_slot) {
 found:
     GFX_PaletteFreeFadeTarget(SELF(void));
 
-    first                         = SELF(Actor);
-    masked                        = index & BYTE_MASK;
-    first->script_section         = masked;
-    value                         = MEM(s32, 0x8003B800u + masked * 4);
-    first->active_flags           = 1;
-    next                          = SELF(u8) + 0x27u;
-    first->unk_4C                 = value + (s32)MEM_PTR(s32, 0x8003B800u);
-    next[0]                       = (party_slot + 0x78);
-    slot                          = party_slot & BYTE_MASK;
-    SELF(Actor)->palette_8bit     = PALETTE_TYPE_CELLS_2;
-    SELF(Actor)->sheet_page       = 5;
-    SELF(Actor)->sheet_row        = (slot * 0x50);
-    SELF(Actor)->rotation         = D_80181B1C[key];
-    work                          = SELF(Actor);
-    work->draw_layer              = g_AreaDrawMode;
-    value                         = work->voice_flags.raw & ~0xFF;
-    work->voice_flags.raw         = value;
-    next_5d                       = SELF(Actor);
-    LOW(work->voice_flags.raw)    = value | (work->rotation != 0);
-    next_5d->tint.bytes.rgb.r     = 0;
-    SELF(Actor)->tint.bytes.rgb.g = 0;
-    SELF(Actor)->tint.bytes.rgb.b = 0;
-    SELF(Actor)->tint.bytes.flags = 0;
+    first                       = SELF(Actor);
+    masked                      = index & BYTE_MASK;
+    first->script_section       = masked;
+    value                       = MEM_PTR(s32, CHARACTER_SPRITES_BASE)[masked];
+    first->active_flags         = 1;
+    next                        = SELF(u8) + 0x27u;
+    first->sprite_section       = MEM_PTR(u8, CHARACTER_SPRITES_BASE) + value;
+    next[0]                     = (party_slot + 0x78);
+    slot                        = party_slot & BYTE_MASK;
+    SELF(Actor)->palette_8bit   = PALETTE_TYPE_CELLS_2;
+    SELF(Actor)->sheet_page     = 5;
+    SELF(Actor)->sheet_row      = (slot * 0x50);
+    SELF(Actor)->rotation       = D_80181B1C[key];
+    work                        = SELF(Actor);
+    work->draw_layer            = g_AreaDrawMode;
+    value                       = work->voice_flags.raw & ~0xFF;
+    work->voice_flags.raw       = value;
+    next_5d                     = SELF(Actor);
+    LOW(work->voice_flags.raw)  = value | (work->rotation != 0);
+    next_5d->tint.rgb.r         = 0;
+    SELF(Actor)->tint.rgb.g     = 0;
+    SELF(Actor)->tint.rgb.b     = 0;
+    SELF(Actor)->tint.rgb.flags = 0;
     GFX_PaletteLoad((slot * 0x40) + GAME_PALETTE_STAGE, 0);
 }
 

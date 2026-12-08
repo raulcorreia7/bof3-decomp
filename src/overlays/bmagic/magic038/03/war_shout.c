@@ -120,29 +120,29 @@ MATCH static void BMagic_WarShoutMoteAppear(void) {
     timer                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = timer;
     if (timer == 0) {
-        SELF(PartyMember)->vars[0]     = 0;
-        SELF(PartyMember)->vars[2]     = 0;
-        g_ScratchPad.cells.words[0]    = (SELF(PartyMember)->vars[0] & 0x7F) << 5;
-        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + FIXED_MUL(rsin(g_ScratchPad.cells.words[0]), 0x40000);
-        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + FIXED_MUL(rcos(g_ScratchPad.cells.words[0]), 0x40000);
-        g_ScratchPad.cells.words[0]    = (SELF(PartyMember)->vars[2] & 0x3F) << 6;
-        SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + FIXED_MUL(rsin(g_ScratchPad.cells.words[0]), 0x800000);
-        SELF(PartyMember)->unk_25      = 29;
-        SELF(PartyMember)->unk_26      = 0;
-        SELF(PartyMember)->unk_27      = 32;
-        SELF(PartyMember)->unk_28      = 0;
-        SELF(PartyMember)->unk_24      = 0;
+        SELF(PartyMember)->vars[0]      = 0;
+        SELF(PartyMember)->vars[2]      = 0;
+        g_ScratchPad.cells.words[0]     = (SELF(PartyMember)->vars[0] & 0x7F) << 5;
+        SELF(PartyMember)->pos.x.fixed  = g_BattleEffectBattler->pos.x.fixed + FIXED_MUL(rsin(g_ScratchPad.cells.words[0]), 0x40000);
+        SELF(PartyMember)->pos.y.fixed  = g_BattleEffectBattler->pos.y.fixed + FIXED_MUL(rcos(g_ScratchPad.cells.words[0]), 0x40000);
+        g_ScratchPad.cells.words[0]     = (SELF(PartyMember)->vars[2] & 0x3F) << 6;
+        SELF(PartyMember)->pos.z.fixed  = g_BattleEffectBattler->pos.z.fixed + FIXED_MUL(rsin(g_ScratchPad.cells.words[0]), 0x800000);
+        SELF(PartyMember)->sheet_page   = 29;
+        SELF(PartyMember)->sheet_row    = 0;
+        SELF(PartyMember)->clut_select  = 32;
+        SELF(PartyMember)->palette_8bit = 0;
+        SELF(PartyMember)->active_flags = 0;
         SELF(PartyMember)->header.flags |= 0x20;
-        SELF(PartyMember)->tint.bytes.flags = 1;
-        tint                                = -0x80;
-        SELF(PartyMember)->tint.bytes.rgb.r = tint;
-        SELF(PartyMember)->tint.bytes.rgb.g = tint;
-        SELF(PartyMember)->tint.bytes.rgb.b = tint;
-        SELF(PartyMember)->unk_2A           = 0;
-        SELF(PartyMember)->unk_29           = 4;
-        work                                = SELF(PartyMember);
-        work->unk_2B                        = 0;
-        work->unk_2C.value                  = 0;
+        SELF(PartyMember)->tint.rgb.flags = 1;
+        tint                              = -0x80;
+        SELF(PartyMember)->tint.rgb.r     = tint;
+        SELF(PartyMember)->tint.rgb.g     = tint;
+        SELF(PartyMember)->tint.rgb.b     = tint;
+        SELF(PartyMember)->mirror         = 0;
+        SELF(PartyMember)->draw_layer     = 4;
+        work                              = SELF(PartyMember);
+        work->rotation                    = 0;
+        work->script_section.value        = 0;
         Script_Select(D_801EF9C0[SELF(PartyMember)->param.timer]);
         SELF(PartyMember)->header.step += 1;
     }
@@ -153,9 +153,9 @@ MATCH static void BMagic_WarShoutMoteRise(void) {
     PartyMember* member;
 
     Script_AnimStepLoop();
-    SELF(PartyMember)->tint.bytes.rgb.r += 4;
-    SELF(PartyMember)->tint.bytes.rgb.g += 4;
-    SELF(PartyMember)->tint.bytes.rgb.b += 4;
+    SELF(PartyMember)->tint.rgb.r += 4;
+    SELF(PartyMember)->tint.rgb.g += 4;
+    SELF(PartyMember)->tint.rgb.b += 4;
     member                         = SELF(PartyMember);
     g_ScratchPad.cells.words[0]    = (++member->vars[0] & 0x7F) << 5;
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + FIXED_MUL(rsin(g_ScratchPad.cells.words[0]), 0x20000);
@@ -164,12 +164,12 @@ MATCH static void BMagic_WarShoutMoteRise(void) {
     g_ScratchPad.cells.words[0]    = (++member->vars[2] & 0x3F) << 6;
     g_ScratchPad.cells.words[1]    = 0x800;
     SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + rsin(g_ScratchPad.cells.words[0]) * g_ScratchPad.cells.words[1];
-    if ((s8)SELF(PartyMember)->tint.bytes.rgb.r == -0x40) {
+    if ((s8)SELF(PartyMember)->tint.rgb.r == -0x40) {
         SELF(PartyMember)->header.flags &= 0xDF;
-        SELF(PartyMember)->tint.bytes.flags = 0;
-        SELF(PartyMember)->tint.bytes.rgb.r = 0;
-        SELF(PartyMember)->tint.bytes.rgb.g = 0;
-        SELF(PartyMember)->tint.bytes.rgb.b = 0;
+        SELF(PartyMember)->tint.rgb.flags = 0;
+        SELF(PartyMember)->tint.rgb.r     = 0;
+        SELF(PartyMember)->tint.rgb.g     = 0;
+        SELF(PartyMember)->tint.rgb.b     = 0;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -191,11 +191,11 @@ MATCH static void BMagic_WarShoutMoteCircle(void) {
     SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + rsin(g_ScratchPad.cells.words[0]) * g_ScratchPad.cells.words[1];
     if (SELF(PartyMember)->vars[0] == 0x100) {
         SELF(PartyMember)->header.flags |= 0x20;
-        SELF(PartyMember)->tint.bytes.flags = 1;
-        tint                                = -0x40;
-        SELF(PartyMember)->tint.bytes.rgb.r = tint;
-        SELF(PartyMember)->tint.bytes.rgb.g = tint;
-        SELF(PartyMember)->tint.bytes.rgb.b = tint;
+        SELF(PartyMember)->tint.rgb.flags = 1;
+        tint                              = -0x40;
+        SELF(PartyMember)->tint.rgb.r     = tint;
+        SELF(PartyMember)->tint.rgb.g     = tint;
+        SELF(PartyMember)->tint.rgb.b     = tint;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -205,19 +205,19 @@ MATCH static void BMagic_WarShoutMoteFade(void) {
     PartyMember* member;
     s8           tint = -0x80;
 
-    SELF(PartyMember)->tint.bytes.rgb.r -= 4;
-    SELF(PartyMember)->tint.bytes.rgb.g -= 4;
-    SELF(PartyMember)->tint.bytes.rgb.b -= 4;
+    SELF(PartyMember)->tint.rgb.r -= 4;
+    SELF(PartyMember)->tint.rgb.g -= 4;
+    SELF(PartyMember)->tint.rgb.b -= 4;
     Script_AnimStepLoop();
-    member                              = SELF(PartyMember);
-    g_ScratchPad.cells.words[0]         = (++member->vars[0] & 0x7F) << 5;
-    SELF(PartyMember)->pos.x.fixed      = g_BattleEffectBattler->pos.x.fixed + FIXED_MUL(rsin(g_ScratchPad.cells.words[0]), 0x20000);
-    SELF(PartyMember)->pos.y.fixed      = g_BattleEffectBattler->pos.y.fixed + FIXED_MUL(rcos(g_ScratchPad.cells.words[0]), 0x20000);
-    member                              = SELF(PartyMember);
-    g_ScratchPad.cells.words[0]         = (++member->vars[2] & 0x3F) << 6;
-    g_ScratchPad.cells.words[1]         = 0x800;
-    SELF(PartyMember)->pos.z.fixed      = g_BattleEffectBattler->pos.z.fixed + rsin(g_ScratchPad.cells.words[0]) * g_ScratchPad.cells.words[1];
-    SELF(PartyMember)->tint.bytes.rgb.r = tint;
+    member                         = SELF(PartyMember);
+    g_ScratchPad.cells.words[0]    = (++member->vars[0] & 0x7F) << 5;
+    SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + FIXED_MUL(rsin(g_ScratchPad.cells.words[0]), 0x20000);
+    SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + FIXED_MUL(rcos(g_ScratchPad.cells.words[0]), 0x20000);
+    member                         = SELF(PartyMember);
+    g_ScratchPad.cells.words[0]    = (++member->vars[2] & 0x3F) << 6;
+    g_ScratchPad.cells.words[1]    = 0x800;
+    SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + rsin(g_ScratchPad.cells.words[0]) * g_ScratchPad.cells.words[1];
+    SELF(PartyMember)->tint.rgb.r  = tint;
     SELF(PartyMember)->header.step += 1;
 }
 

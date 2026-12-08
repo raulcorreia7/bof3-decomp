@@ -4,11 +4,11 @@ Game source reads like 1997 C: no conditional compilation, no platform or compil
 1997 compiler on a PS1 and a modern compiler on any host lives in three headers. Each macro there has a matching form
 (token-identical to the plain code, so bytes cannot move) and a portable form a port defines before the include.
 
-| Seam     | Header                  | Vocabulary                                                                                                                                                                                                                                     |
-| -------- | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Memory   | `include/psx/mem.h`     | hook `PSX_ADDR(a)` (default `a`); `MEM`, `MEM_PTR`, `KERNEL_RAM`, `SP`, `SP_PTR`, `SP_REF`, `HW_REF` take a PS1 absolute address through it; `FIELD`, `FIELD_PTR` are plain pointer arithmetic on a pointer the program holds and never use it |
-| Types    | `include/types.h`       | `s8`..`u64`, `f32`, `f64`, `bool`, `DECOMP_STATIC_ASSERT`; `s32` and `u32` are `long` where `long` is 32 bits (PS1, i686) and `int` elsewhere                                                                                                  |
-| Compiler | `include/match/match.h` | `TARGET_PSX`, `USE_ASM`, `FAKE_*` helpers, `FAKE_NO_PROTO`, `PACKED`, `INCLUDE_ASM`                                                                                                                                                            |
+| Seam     | Header                  | Vocabulary                                                                                                                                    |
+| -------- | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Memory   | `include/psx/mem.h`     | hook `PSX_ADDR(a)` (default `a`); `MEM`, `MEM_PTR`, `KERNEL_RAM`, `SP`, `SP_PTR`, `SP_REF`, `HW_REF` take a PS1 absolute address through it   |
+| Types    | `include/types.h`       | `s8`..`u64`, `f32`, `f64`, `bool`, `DECOMP_STATIC_ASSERT`; `s32` and `u32` are `long` where `long` is 32 bits (PS1, i686) and `int` elsewhere |
+| Compiler | `include/match/match.h` | `TARGET_PSX`, `USE_ASM`, `FAKE_*` helpers, `FAKE_NO_PROTO`, `PACKED`, `INCLUDE_ASM`                                                           |
 
 `s32` and `u32` follow the SDK, which declares its 32-bit values as `long`, so `long*` and `s32*` are one type on the PS1 and on a 32-bit host.
 They are per architecture so a 64-bit build still gets a 32-bit `s32` (as `int`); GCC 2.7.2 emits identical code for `int` and `long`.

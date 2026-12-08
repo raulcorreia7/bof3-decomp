@@ -8,11 +8,11 @@ MATCH void CD_OnPause(void) {
         return;
     }
     g_EmiStream.cd_state = CD_STATE_IDLE_END;
-    if (g_EmiStream.unk_3B & 0x1) {
+    if (g_EmiStream.pause_flags & 0x1) {
         g_EmiStream.cd_state = CD_STATE_SET_SPEED;
         return;
     }
-    if (g_EmiStream.unk_3B & 0x2) {
+    if (g_EmiStream.pause_flags & 0x2) {
         CdReadyCallback(NULL);
         g_EmiStream.state = 2;
     }

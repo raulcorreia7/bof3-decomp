@@ -117,7 +117,6 @@ The only spellings that carry a literal address or offset; each is a seam to rep
 or member once the evidence exists.
 
 - `MEM(type, addr)`, `MEM_PTR`: a fixed RAM address with no symbol yet.
-- `FIELD(type, base, off)`: one access at an offset of a base whose type is not proven.
 - `HW_REF(type, addr)`: a hardware register (`include/psx/hw.h` names them).
 - `SP*`: the scratchpad (`include/sys/scratchpad.h`).
 - `FAKE_VOLATILE(type, x)`: a volatile access the hardware or a shared buffer needs; not a fake helper.

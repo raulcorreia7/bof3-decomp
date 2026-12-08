@@ -141,9 +141,9 @@ MATCH u8 Script_OpsRunControl(ScriptState* sub, ScriptStream target, u8 value) {
                 target_entry_ea = target_bytes + state->cursor;
                 GFX_PaletteAllocFade((u8*)spad_work_ea, target_entry_ea[1], target_entry_ea[2], target_entry_ea[3], target_entry_ea[4]);
             } else {
-                spad_work_ea->tint.bytes.rgb.r = SCRIPT_ARG8(target_bytes, state, 1);
-                SELF(Actor)->tint.bytes.rgb.g  = SCRIPT_ARG8(target_bytes, state, 2);
-                SELF(Actor)->tint.bytes.rgb.b  = SCRIPT_ARG8(target_bytes, state, 3);
+                spad_work_ea->tint.rgb.r = SCRIPT_ARG8(target_bytes, state, 1);
+                SELF(Actor)->tint.rgb.g  = SCRIPT_ARG8(target_bytes, state, 2);
+                SELF(Actor)->tint.rgb.b  = SCRIPT_ARG8(target_bytes, state, 3);
             }
             next_cursor = state->cursor + 4;
         block_28:

@@ -201,7 +201,7 @@ MATCH void func_801F3558(void) {
         Area_CellSetCode(2, 34, 0xC0);
         Area_CellSetCode(3, 33, 0);
         Area_CellSetCode(3, 34, 0);
-        g_CurrentActor->unk_7E += 1;
+        g_CurrentActor->script_cursor += 1;
     }
 
     if (g_Game.members[0].chr.character_id == CHAR_ID_RYU_ADULT) {
@@ -217,7 +217,7 @@ MATCH void func_801F3650(void) {
         g_SpawnedActors[index].header.flags = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[index].type         = 0x92;
         g_SpawnedActors[index].screen_y     = -30;
-        g_SpawnedActors[index].unk_29       = 6;
+        g_SpawnedActors[index].draw_layer   = 6;
         g_SpawnedActors[index].screen_x     = 0;
         g_SpawnedActors[index].link         = g_CurrentActor - g_Actors;
     }

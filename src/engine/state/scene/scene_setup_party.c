@@ -33,7 +33,7 @@ MATCH s32 Scene_SetupParty(u32 scene) {
             if (ids[i] != 0x80) {
                 for (j = 0; j < g_PartySize; j++) {
                     if (g_Game.members[j].chr.character_id == ids[i]) {
-                        SP_VALUES[i] = (u8)g_Game.members[j].unk_2C.value;
+                        SP_VALUES[i] = (u8)g_Game.members[j].script_section.value;
                         SP_SLOTS[i]  = j;
                         SP_TAKEN[j]  = 0xFF;
                         break;
@@ -44,7 +44,7 @@ MATCH s32 Scene_SetupParty(u32 scene) {
             } else {
                 for (j = 0; j < g_PartySize; j++) {
                     if (SP_TAKEN[j] != GAME_NONE) {
-                        SP_VALUES[i] = (u8)g_Game.members[j].unk_2C.value;
+                        SP_VALUES[i] = (u8)g_Game.members[j].script_section.value;
                         SP_SLOTS[i]  = j;
                         SP_TAKEN[j]  = 0xFF;
                         break;
@@ -90,7 +90,7 @@ MATCH static void Scene_PlacePartyMembers(s32 count, u8* ids) {
         SELF_SET(&g_Game.members[i]);
         ((u8*)g_Game.members)[i * BATTLE_PARTY_STRIDE] &= 0xDF;
         ACTOR_CLEAR_TINT();
-        SELF(Actor)->tint.bytes.flags = 2;
+        SELF(Actor)->tint.rgb.flags = 2;
         Party_BattlersClearState(i & BYTE_MASK);
         SELF(Actor)->header.mode        = 2;
         SELF(Actor)->option_flags       = 0;

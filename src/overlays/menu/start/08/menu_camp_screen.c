@@ -112,7 +112,7 @@ MATCH static void Menu_DrawIconSprite(s32 x, s32 y, s32 icon, s32 palette) {
     setXY0(sprite, x, y);
     setUV0(sprite, *(u16*)((u8*)D_801ED1FC + geom), *(u16*)((u8*)D_801ED1FE + geom));
     setWH(sprite, *(u16*)((u8*)D_801ED200 + geom), *(u16*)((u8*)D_801ED202 + geom));
-    sprite->clut = (*(u16*)((u8*)D_801ED204 + geom) << 6);
+    sprite->clut = getClut(0, *(u16*)((u8*)D_801ED204 + geom));
     GFX_AddPrim((u8)palette, sizeof(SPRT));
 }
 
@@ -165,7 +165,7 @@ MATCH void Menu_ClearSaveSlots(void) {
                 offset = i * 24;
                 if ((&D_8018E9A1)[offset] - '0' == j) {
                     SAVE_AccessFile(1, &g_SaveCardDirectory[offset], 1, 0x1C, 0xEA0);
-                    *slot                  = MEM(SaveSlotRow, 0x800C26A0);
+                    *slot                  = MEM(SaveSlotRow, PSX_ARENA_SAVE_SLOT_ROW);
                     slot->bytes.card_index = i;
                 }
                 i++;

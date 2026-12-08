@@ -84,7 +84,7 @@ typedef struct MenuChoicePanel {
     u8   state;        /* 0x03: the panel's step; non-zero while it opens or closes */
     Pos2 pos;          /* 0x04 */
     u8   type;         /* 0x08: the panel's type, the first argument of Item_PassesTest */
-    u8   unk_09;       /* 0x09 */
+    u8   flags;        /* 0x09: mirrors MenuListPanel.flags (tab bits and frame countdown) */
     u8   group;        /* 0x0A: the group the cursor walks */
     u8   group_first;  /* 0x0B: the group's first entry, the page start */
     u8   group_cursor; /* 0x0C: the cursor's entry */
@@ -153,10 +153,10 @@ typedef struct MenuListPanel {
     u8             type;     /* 0x08 the ability list passes it to Char_CanUseAbility: 1 outside battle, 2 in battle */
     u8             flags;    /* 0x09 bit 0 and bit 1 pick the cursor; the high nibble counts the frame down */
     MenuListParams source;   /* 0x0A */
-    u8             unk_0C;   /* 0x0C a row the drawer draws an icon for */
+    u8             cursor;   /* 0x0C a row the drawer draws an icon for */
     u8             selected; /* 0x0D the selected row; the drawer shades it 2 */
     u8             pad_0E[2];
-    s16            unk_10; /* 0x10 tested against zero for the extra frame marks */
+    s16            tabs; /* 0x10 tested against zero for the extra frame marks */
     u8             pad_12[0xE];
     u8*            names; /* 0x20 the name table: a row count, then 2-byte rows */
 } MenuListPanel;
@@ -165,9 +165,9 @@ ASSERT_OFFSET(MenuListPanel, pos, 0x04);
 ASSERT_OFFSET(MenuListPanel, type, 0x08);
 ASSERT_OFFSET(MenuListPanel, flags, 0x09);
 ASSERT_OFFSET(MenuListPanel, source, 0x0A);
-ASSERT_OFFSET(MenuListPanel, unk_0C, 0x0C);
+ASSERT_OFFSET(MenuListPanel, cursor, 0x0C);
 ASSERT_OFFSET(MenuListPanel, selected, 0x0D);
-ASSERT_OFFSET(MenuListPanel, unk_10, 0x10);
+ASSERT_OFFSET(MenuListPanel, tabs, 0x10);
 ASSERT_OFFSET(MenuListPanel, names, 0x20);
 ASSERT_SIZE(MenuListPanel, 0x24);
 
@@ -202,12 +202,6 @@ typedef struct MenuPanelList {
 } MenuPanelList;
 
 ASSERT_SIZE(MenuPanelList, 0x4);
-
-typedef struct MenuPanelIcons {
-    u16 grow; /* 0x00 pixels the selected icon is grown by, up to 3 */
-} MenuPanelIcons;
-
-ASSERT_SIZE(MenuPanelIcons, 0x2);
 
 typedef struct MenuPanelBattle {
     u16 cursor;    /* 0x00 */
@@ -552,12 +546,12 @@ typedef struct MenuPanelTask {
 
     /* The cells 0x10..0x1F mean different things to each panel mode; each user reads the view that names what the mode keeps there. */
     union {
-        MenuPanelGrow    grow;    /* the window-grow animation (slus) */
-        MenuPanelMessage message; /* the header bar that shows a message */
-        MenuPanelList    list;    /* the list windows: tab marks and scroll */
-        MenuPanelIcons   icons;   /* the camp menu icon row */
-        MenuPanelBattle  battle;  /* the battle panels: cursor, first row and the HP/AP bars */
-        MenuPanelRaw     addr;    /* cells whose purpose is not read yet, by address */
+        MenuPanelGrow    grow;       /* the window-grow animation (slus) */
+        MenuPanelMessage message;    /* the header bar that shows a message */
+        MenuPanelList    list;       /* the list windows: tab marks and scroll */
+        u16              icons_grow; /* the camp menu icon row: pixels the selected icon is grown by, up to 3 */
+        MenuPanelBattle  battle;     /* the battle panels: cursor, first row and the HP/AP bars */
+        MenuPanelRaw     addr;       /* cells whose purpose is not read yet, by address */
     } u;
 
     u8* item_table; /* 0x20: the panel's item-table base */

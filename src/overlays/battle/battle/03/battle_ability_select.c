@@ -16,7 +16,7 @@ MATCH void Battle_SelectAbility(void) {
         u16* battle_half;
 
         battle_half  = (u16*)&g_Battle.action_id;
-        *battle_half = g_Battle.action->unk_02;
+        *battle_half = g_Battle.action->ability_id;
         if (func_800A9A84() & BYTE_MASK) {
             Battle_CancelTurn(g_Battle.active_battler);
             BATTLE_ACTIVE_PARTY.header.mode = 2;
@@ -191,7 +191,7 @@ MATCH static u8 Battle_PickTarget(void) {
 /* func_801D39BC */
 MATCH void Battle_TurnAbilityStart(void) {
     if (EMI_IsReady() != 0) {
-        Battle_StartActionEffect(g_Battle.action->unk_02, g_BattleActiveActor);
+        Battle_StartActionEffect(g_Battle.action->ability_id, g_BattleActiveActor);
         g_Battle.phase.mode     = BATTLE_MODE_TURNS;
         g_Battle.phase.step     = 2;
         g_Battle.phase.sub_step = 0;
@@ -211,7 +211,7 @@ MATCH void Battle_RunTurnActionItem(void) {
 MATCH void Battle_TurnItemName(void) {
     u16 packed;
 
-    g_Battle.action_id = g_Battle.action->unk_02;
+    g_Battle.action_id = g_Battle.action->ability_id;
     if ((func_800A9B44() & BYTE_MASK) != 0) {
         Battle_RestoreQueuedItem(g_Battle.active_battler);
         Battle_CancelTurn(g_Battle.active_battler);
@@ -222,7 +222,7 @@ MATCH void Battle_TurnItemName(void) {
         g_Battle.phase.sub_step         = 0;
         return;
     }
-    packed = g_Battle.action->unk_02;
+    packed = g_Battle.action->ability_id;
     SYS_CopyString((u8*)&D_80149298, Item_GetRecord(packed >> 8, packed & BYTE_MASK), 12);
     Battle_QueueEvent(1, 1, 0, 30, (u8*)&D_80149298);
     g_Battle.selection   = 0;
@@ -234,7 +234,7 @@ MATCH void Battle_TurnItemName(void) {
 MATCH void Battle_TurnItemLoad(void) {
     g_BattleActiveActor->header.mode = 0xC;
     Battle_SetSlotPending(g_Battle.active_battler);
-    func_800AE2D4(g_Battle.action->unk_02);
+    func_800AE2D4(g_Battle.action->ability_id);
     g_Battle.ui_step += 1;
 }
 
@@ -244,7 +244,7 @@ MATCH void Battle_TurnItemLoad(void) {
 /* func_801D3C1C */
 MATCH void Battle_TurnItemStart(void) {
     if (EMI_IsReady() != 0) {
-        Battle_AllocActionEffect(g_Battle.action->unk_02, g_BattleActiveActor);
+        Battle_AllocActionEffect(g_Battle.action->ability_id, g_BattleActiveActor);
         g_Battle.phase.mode     = BATTLE_MODE_TURNS;
         g_Battle.phase.step     = 2;
         g_Battle.phase.sub_step = 0;
@@ -278,8 +278,8 @@ MATCH void Battle_TurnEffectPlay(void) {
         if (((ENEMY_COMBATANT(i).turn.damage_flags.value & BATTLER_DAMAGE_TAKEN) != 0) && (ENEMY_COMBATANT(i).header.mode != 6)) {
             ENEMY_COMBATANT(i).header.mode = 6;
             ENEMY_COMBATANT(i).header.step = 0;
-            ENEMY_COMBATANT(i).unk_03      = 0;
-            ENEMY_COMBATANT(i).unk_04      = 0;
+            ENEMY_COMBATANT(i).sub_step    = 0;
+            ENEMY_COMBATANT(i).pick        = 0;
             Battle_SetSlotPending(i);
         }
     }
@@ -305,7 +305,7 @@ MATCH void Battle_TurnEffectKeyOff(void) {
         goto check_entry;
     }
     if (LOBU(g_Battle.action_type) == BATTLE_ACTION_ITEM) {
-        selection   = g_Battle.action->unk_02;
+        selection   = g_Battle.action->ability_id;
         entry_index = g_BattleItemSelectionRows[selection >> 8][selection & BYTE_MASK];
     check_entry:
         if (g_BattleSelections[entry_index].id != 0xFFFFu) {

@@ -87,17 +87,17 @@ MATCH static void BMagic_OvumChildStart(void) {
     s32          cue;
     u8           timer;
 
-    SELF(PartyMember)->unk_29 = 0;
-    SELF(PartyMember)->unk_25 = 0x1D;
-    SELF(PartyMember)->unk_26 = 0;
-    SELF(PartyMember)->unk_24 = 0x84;
-    SELF(PartyMember)->unk_27 = 0xB4;
-    SELF(PartyMember)->unk_28 = 0;
-    work                      = SELF(PartyMember);
-    work->unk_2B              = 0;
-    work->unk_2C.value        = 0;
-    SELF(PartyMember)->unk_2A = 0;
-    timer                     = SELF(PartyMember)->arg.count;
+    SELF(PartyMember)->draw_layer   = 0;
+    SELF(PartyMember)->sheet_page   = 0x1D;
+    SELF(PartyMember)->sheet_row    = 0;
+    SELF(PartyMember)->active_flags = 0x84;
+    SELF(PartyMember)->clut_select  = 0xB4;
+    SELF(PartyMember)->palette_8bit = 0;
+    work                            = SELF(PartyMember);
+    work->rotation                  = 0;
+    work->script_section.value      = 0;
+    SELF(PartyMember)->mirror       = 0;
+    timer                           = SELF(PartyMember)->arg.count;
     if (timer != 0) {
         cue = 0x100;
         if (timer & 0x1) {

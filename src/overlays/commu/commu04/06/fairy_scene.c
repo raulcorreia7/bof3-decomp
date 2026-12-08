@@ -131,12 +131,12 @@ MATCH static void Fairy_PickCopyItem(void) {
                 return;
             }
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 5));
-            selection                                      = &g_SaveData.scene_event.selection;
-            g_SaveData.fairy_jobs[*selection].record_state = item_entry;
-            g_SaveData.fairy_jobs[*selection].unk_03       = g_Commu04ItemPanel.group;
-            g_UIPanelTasks[0].state                        = 1;
-            g_UIPanelTasks[1].active                       = 0;
-            D_801F294D                                     = 4;
+            selection                                         = &g_SaveData.scene_event.selection;
+            g_SaveData.fairy_jobs[*selection].record_state    = item_entry;
+            g_SaveData.fairy_jobs[*selection].copy_slot_state = g_Commu04ItemPanel.group;
+            g_UIPanelTasks[0].state                           = 1;
+            g_UIPanelTasks[1].active                          = 0;
+            D_801F294D                                        = 4;
         }
         item_entry = g_ItemCategoryIds[g_Commu04ItemPanel.group][g_Commu04ItemPanel.group_cursor];
         if (item_entry != 0) {
@@ -176,7 +176,7 @@ MATCH static void Fairy_ConfirmCopyItem(void) {
 
     UI_PanelResetTasks();
     /* kept: retail indexes g_FairyJobs by the selection at every use; a FairyJob local shrinks the image by 0x50 bytes. */
-    switch (g_SaveData.fairy_jobs[g_SaveData.scene_event.selection].unk_03 & 0xF) {
+    switch (g_SaveData.fairy_jobs[g_SaveData.scene_event.selection].copy_slot_state & 0xF) {
         case ITEM_CATEGORY_ITEM:
             flags = g_Items[g_SaveData.fairy_jobs[g_SaveData.scene_event.selection].record_state].flags;
             break;
@@ -196,7 +196,7 @@ MATCH static void Fairy_ConfirmCopyItem(void) {
         UI_MessageStartArea(MSG_AREA175_COPY_CANNOT_HELP);
         D_801F294D = 6;
     } else {
-        record = Item_GetRecord(g_SaveData.fairy_jobs[g_SaveData.scene_event.selection].unk_03, g_SaveData.fairy_jobs[g_SaveData.scene_event.selection].record_state);
+        record = Item_GetRecord(g_SaveData.fairy_jobs[g_SaveData.scene_event.selection].copy_slot_state, g_SaveData.fairy_jobs[g_SaveData.scene_event.selection].record_state);
         for (i = 0; i < ITEM_NAME_LENGTH; i++) {
             g_TextVariables[0][i] = record[i];
         }
@@ -216,8 +216,8 @@ MATCH static void Fairy_StartCopyJob(void) {
 
     if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
         selection = &g_SaveData.scene_event.selection;
-        Item_Remove(g_SaveData.fairy_jobs[*selection].unk_03, g_SaveData.fairy_jobs[*selection].record_state, 1, 0);
-        g_SaveData.fairy_jobs[*selection].unk_03 |= 0x10;
+        Item_Remove(g_SaveData.fairy_jobs[*selection].copy_slot_state, g_SaveData.fairy_jobs[*selection].record_state, 1, 0);
+        g_SaveData.fairy_jobs[*selection].copy_slot_state |= 0x10;
         step      = D_801F294C;
         job_index = *selection;
         step += 1;

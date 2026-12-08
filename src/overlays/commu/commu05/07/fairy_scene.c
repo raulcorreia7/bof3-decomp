@@ -97,7 +97,7 @@ MATCH void Fairy_DrawReportIcon(s16 x, s16 y, u8 row) {
     setUV0(sprite, row * 12 - 0x38, 0xF0);
     setWH(sprite, 0xC, 0xC);
     sprite->clut = getClut(144, 481);
-    setRGB0(sprite, 0x80, 0x80, 0x80);
+    PSX_SET_NEUTRAL_RGB(sprite);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT));
 }
 

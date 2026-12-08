@@ -95,7 +95,7 @@ DEFAULT_NAME = re.compile(
     r"^(?:(?:func|D|jtbl|jpt|s_gap|L)_[0-9A-Fa-f]{8}\w*|unk\w*|pad\w*|field_\w*|_+\w*)$"
 )
 WEAK_WORDS = frozenset(
-    "u8 s8 u16 s16 u32 s32 u64 s64 int char short long unsigned signed void const volatile".split()
+    "u8 s8 u16 s16 u32 s32 u64 s64 u_char u_short u_long int char short long unsigned signed void const volatile".split()
 )
 KEPT_REMOVED = re.compile(r"^Kept-Removed:\s*(\S+)", re.M)
 REASONED = re.compile(r"^(?:Kept-Removed|Removed):\s*(\S+)[ \t]*(.*)$", re.M)

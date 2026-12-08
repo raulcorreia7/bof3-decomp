@@ -34,8 +34,8 @@ MATCH void func_801F2D44(void) {
     for (i = 0; i < 4; i++) {
         SELF(Actor)->vel.x   = (D_801F543C[i].x0 << 16) | 0x8000;
         SELF(Actor)->vel.y   = (D_801F543C[i].y0 << 16) | 0x8000;
-        SELF(Actor)->args[0] = (D_801F543C[i].x1 << 16) | 0x8000;
-        SELF(Actor)->args[1] = (D_801F543C[i].y1 << 16) | 0x8000;
+        SELF(Actor)->args[0] = (D_801F543C[i].x_end << 16) | 0x8000;
+        SELF(Actor)->args[1] = (D_801F543C[i].y_end << 16) | 0x8000;
         func_801F2F30(&SELF(Actor)->vel.x, &SELF(Actor)->args[0]);
     }
     D_801F544C[SELF(Actor)->header.step]();
@@ -119,7 +119,7 @@ MATCH static void func_801F2F30(s32* first, s32* second) {
         Camera_ProjectPoint(&vertex.vx, &screen);
         prim->x1 = screen.vx;
         prim->y1 = screen.vy;
-        setRGB0(prim, 0x80, 0x80, 0x80);
+        PSX_SET_NEUTRAL_RGB(prim);
         GFX_AddPrim(GFX_LAYER_UI, sizeof(LINE_F2));
         func_801F311C(prim->x0, prim->y0, prim->x1, prim->y1);
         i++;
@@ -771,8 +771,8 @@ MATCH static u8 Area_ColonySpawnTrail(s32 x1, s32 y1, s32 x2, s32 y2) {
         g_SpawnedActors[g_ScratchPad.cells.bytes[0]].counter_18 = x2;
         g_SpawnedActors[g_ScratchPad.cells.bytes[0]].counter_1C = y2;
         slot                                                    = g_ScratchPad.cells.bytes[0];
-        g_SpawnedActors[slot].unk_20                            = 0x500000;
-        g_SpawnedActors[slot].unk_14                            = 0x500000;
+        g_SpawnedActors[slot].gravity                           = 0x500000;
+        g_SpawnedActors[slot].vz                                = 0x500000;
         return 0;
     }
     return 1;

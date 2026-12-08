@@ -7,16 +7,16 @@ MATCH void Scene_Start(u8 scenario_index) {
     u16            none_sel;
     u8             ready_phase;
 
-    none_sel           = 0xFFFFu;
-    state              = &g_ScenarioState;
-    state->scenario_id = scenario_index;
-    state->mode        = 0u;
-    state->unk_03      = 0u;
-    state->step        = 0u;
-    state->timer       = 0u;
-    state->sub_step    = 0u;
-    state->flags_01    = 0u;
-    state->unk_08      = 0u;
+    none_sel                    = 0xFFFFu;
+    state                       = &g_ScenarioState;
+    state->scenario_id          = scenario_index;
+    state->mode                 = 0u;
+    state->staged_actor_slot    = 0u;
+    state->step                 = 0u;
+    state->timer                = 0u;
+    state->sub_step             = 0u;
+    state->flags_01             = 0u;
+    state->last_encounter_steps = 0u;
 
     *(u32*)g_SaveData.scene_flag_rows[(s8)scenario_index] = 0u;
     g_SceneFlags                                          = (u32*)g_SaveData.scene_flag_rows[state->scenario_id];

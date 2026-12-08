@@ -92,14 +92,12 @@ MATCH static void Title_DrawChoicePanels(u8 selected, u8 alpha) { /* func_801D12
     Title_SetPrimAlpha(prim, alpha);
 
     tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 832, 256);
-    GFX_SET_DRAW_MODE(tpage);
-    GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(DR_MODE));
+    GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT_FRONT, tpage);
     prim = Title_BuildGlyphPrim(12, 200, 8, 2, selected);
     Title_SetPrimAlpha(prim, alpha);
 
     tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 832, 256);
-    GFX_SET_DRAW_MODE(tpage);
-    GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(DR_MODE));
+    GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT_FRONT, tpage);
     prim = Title_BuildGlyphPrim(12, 212, 19, 2, selected);
     Title_SetPrimAlpha(prim, alpha);
     prim = Title_BuildGlyphPrim(172, 212, 9, 2, selected);
@@ -129,8 +127,7 @@ MATCH static void Title_DrawLabelPair(s16 x, s16 y, u8 selected, u8 alpha) { /* 
 
     if (selected != 0u) {
         tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_SUB, 576, 256);
-        GFX_SET_DRAW_MODE(tpage);
-        GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(DR_MODE));
+        GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT_FRONT, tpage);
         prim = Title_BuildGlyphPrim(x, y, 15, 2, 1);
         Title_SetPrimAlpha(prim, alpha);
         prim = Title_BuildGlyphPrim((s16)(x + 224), y, 16, 2, 1);
@@ -138,8 +135,7 @@ MATCH static void Title_DrawLabelPair(s16 x, s16 y, u8 selected, u8 alpha) { /* 
     }
 
     tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 576, 256);
-    GFX_SET_DRAW_MODE(tpage);
-    GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(DR_MODE));
+    GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT_FRONT, tpage);
     prim = Title_BuildGlyphPrim(x, y, 4, 2, selected);
     Title_SetPrimAlpha(prim, alpha);
     prim = Title_BuildGlyphPrim((s16)(x + 224), y, 5, 2, selected);
@@ -155,8 +151,7 @@ MATCH static void Title_DrawIconPair(s16 x, s16 y, u8 selected, u8 alpha) { /* f
     s32 tpage;
 
     tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 704, 256);
-    GFX_SET_DRAW_MODE(tpage);
-    GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(DR_MODE));
+    GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT_FRONT, tpage);
     prim = Title_BuildGlyphPrim(x, y, 2, 2, selected);
     Title_SetPrimAlpha(prim, alpha);
     prim = Title_BuildGlyphPrim((s16)(x + 240), (s16)(y + 112), 3, 2, selected);
@@ -182,7 +177,7 @@ MATCH static u8* Title_BuildGlyphPrim(s32 x, s32 y, s32 glyph, s32 palette, u8 f
     setXY0(sprite, x, y);
     setUV0(sprite, *(u16*)(((u8*)D_801D1C6C + geom)), *(u16*)(((u8*)&D_801D1C6E + geom)));
     setWH(sprite, *(u16*)(((u8*)&D_801D1C70 + geom)), *(u16*)(((u8*)&D_801D1C72 + geom)));
-    sprite->clut = (*(u16*)(((u8*)&D_801D1C74 + geom)) << 6);
+    sprite->clut = getClut(0, *(u16*)(((u8*)&D_801D1C74 + geom)));
     GFX_AddPrim((u8)palette, sizeof(SPRT));
     return prim;
 }

@@ -72,7 +72,7 @@ MATCH void func_801F2D20(void) {
     setVector(&projection, ((origin[0] + SELF(Actor)->pos.x.fixed) >> 9) - AREA_CELL_ORIGIN, ((origin[1] + SELF(Actor)->pos.y.fixed) >> 9) - AREA_CELL_ORIGIN,
               -(origin[2] + COORD_INT(SELF(Actor)->pos.z)) / 2);
 
-    work->unk_60 = RotTransPers(&projection, (long*)&poly->x3, &depth, &flag);
+    work->screen_depth = RotTransPers(&projection, (long*)&poly->x3, &depth, &flag);
 
     left     = poly->x3;
     poly->y0 = 0;
@@ -99,14 +99,14 @@ MATCH void func_801F2D20(void) {
 
     SetShadeTex(poly, 0);
 
-    if (SELF(Actor)->unk_60 >= 0x221) {
-        setRGB0(poly, 128, 128, 128);
+    if (SELF(Actor)->screen_depth >= 0x221) {
+        PSX_SET_NEUTRAL_RGB(poly);
         SetSemiTrans(poly, 0);
         Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0, sizeof(POLY_FT4));
-    } else if (SELF(Actor)->unk_60 >= 0x1E1) {
-        shade = ((SELF(Actor)->unk_60 & BYTE_MASK) - 0x1E0) << 1;
+    } else if (SELF(Actor)->screen_depth >= 0x1E1) {
+        shade = ((SELF(Actor)->screen_depth & BYTE_MASK) - 0x1E0) << 1;
         setRGB0(poly, shade, shade, shade);
-        SetSemiTrans(poly, 1);
+        PSX_SET_SEMI_TRANSPARENT(poly);
         Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0, sizeof(POLY_FT4));
     }
     func_801F3004(0, 0, 256, 256);
@@ -165,18 +165,18 @@ MATCH void Area_BlackShipMarkersDraw(void) {
     tpage = GetTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 0x140, 0);
     GFX_AddDitheredDrawMode(GFX_LAYER_EFFECT, tpage);
     Area_BlackShipMarkersPlace(0);
-    jitter                        = (g_FrameCount & 0xF) << 20;
-    SELF(Actor)->tint.bytes.rgb.r = 0;
-    height                        = SELF(Actor)->pos.z.fixed - jitter;
+    jitter                  = (g_FrameCount & 0xF) << 20;
+    SELF(Actor)->tint.rgb.r = 0;
+    height                  = SELF(Actor)->pos.z.fixed - jitter;
     while (SELF(Actor)->vel.z < height) {
         Area_BlackShipMarkersDrawCross(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, height, 1);
-        SELF(Actor)->tint.bytes.rgb.r += 0x2A;
-        if (SELF(Actor)->tint.bytes.rgb.r > 0x80) {
-            SELF(Actor)->tint.steps.delta.r = -0x80;
+        SELF(Actor)->tint.rgb.r += 0x2A;
+        if (SELF(Actor)->tint.rgb.r > 0x80) {
+            SELF(Actor)->tint.delta.r = -0x80;
         }
         height -= TO_COORD(256);
     }
-    SELF(Actor)->tint.steps.delta.r = -1;
+    SELF(Actor)->tint.delta.r = -1;
     Area_BlackShipMarkersDrawCross(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, SELF(Actor)->vel.z, 0);
     if (g_ScriptVars[3] == 0xE) {
         SELF(Actor)->header.mode = 1;
@@ -215,7 +215,7 @@ MATCH static void Area_BlackShipMarkersDrawCross(s32 x, s32 y, s32 z, s32 semitr
     pos[1] = y;
     pos[2] = z;
     Camera_ProjectPoint(pos, (DVECTOR*)&p->x1);
-    setRGB0(p, SELF(Actor)->tint.bytes.rgb.r, 0, 0);
+    setRGB0(p, SELF(Actor)->tint.rgb.r, 0, 0);
     SetSemiTrans(p, semitrans & BYTE_MASK);
     GFX_AddPrim(GFX_LAYER_EFFECT, 0x10);
 
@@ -229,7 +229,7 @@ MATCH static void Area_BlackShipMarkersDrawCross(s32 x, s32 y, s32 z, s32 semitr
     pos[1] = y - 0x4000;
     pos[2] = z;
     Camera_ProjectPoint(pos, (DVECTOR*)&p->x1);
-    setRGB0(p, SELF(Actor)->tint.bytes.rgb.r, 0, 0);
+    setRGB0(p, SELF(Actor)->tint.rgb.r, 0, 0);
     GFX_AddPrim(GFX_LAYER_EFFECT, 0x10);
     SetSemiTrans(p, semitrans & BYTE_MASK);
 }
@@ -358,7 +358,7 @@ MATCH static void Area_BlackShipPanelDrawPiece(s32 texture, s32 cell) {
     setXY4(prim, D_801F6230[(u8)cell].x, D_801F6230[(u8)cell].y, D_801F6230[(u8)cell].x + D_801F6230[(u8)cell].w, D_801F6230[(u8)cell].y, D_801F6230[(u8)cell].x,
            D_801F6230[(u8)cell].y + D_801F6230[(u8)cell].h, D_801F6230[(u8)cell].x + D_801F6230[(u8)cell].w, D_801F6230[(u8)cell].y + D_801F6230[(u8)cell].h);
     setUVWH(prim, D_801F6248[(u8)texture][0], D_801F6248[(u8)texture][1], D_801F6248[(u8)texture][2], D_801F6248[(u8)texture][3]);
-    setRGB0(prim, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
+    PSX_SET_NEUTRAL_RGB(prim);
     prim->clut  = GetClut(0, 0x1E8);
     prim->tpage = GetTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 0x240, 0x100);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_FT4));
@@ -484,7 +484,7 @@ MATCH static void Area_ShowPlatformActivated(void) {
     g_UIMessageState.request         = MSG_AREA135_PLATFORM_ACTIVATED;
     g_SaveData.scene_event.selection = g_UIMessageChoice + 1;
     sprintf((char*)g_TextVariables[0], D_801F2C04, g_SaveData.scene_event.selection & BYTE_MASK);
-    g_PartyActors[3].unk_77 = g_UIMessageChoice + 4;
+    g_PartyActors[3].script_index = g_UIMessageChoice + 4;
 }
 
 /* func_801F3F90 */
@@ -509,7 +509,7 @@ MATCH static void Area_BlackShipAnswerChoice(void) {
     if (g_SceneActorSlot != GAME_NONE) {
         g_SpawnedActors[g_SceneActorSlot].header.flags = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[g_SceneActorSlot].type         = 0x66;
-        g_SpawnedActors[g_SceneActorSlot].unk_06       = answer;
+        g_SpawnedActors[g_SceneActorSlot].area_slot    = answer;
     }
     g_UIMessageState.request = MESSAGE_NONE;
 }
@@ -1077,7 +1077,7 @@ MATCH void func_801F529C(void) {
                     FAKE_BARRIER();
                     g_Actors[*selection].args[1] = 5;
                     FAKE_BARRIER();
-                    g_Actors[*selection].unk_7E += 3;
+                    g_Actors[*selection].script_cursor += 3;
                     g_SaveData.scene_event.step = 28;
                 } else {
                     Area_BlackShipOpenMessage(143);
@@ -1100,7 +1100,7 @@ MATCH void func_801F529C(void) {
                 selection                        = &g_SaveData.scene_event.selection;
                 g_Actors[*selection].header.mode = 4;
                 g_Actors[*selection].active_flags &= ~0x20;
-                g_Actors[*selection].unk_7E += 1;
+                g_Actors[*selection].script_cursor += 1;
                 *flags &= ~0x10;
                 Area_BlackShipOpenMessage(143);
                 g_SaveData.scene_event.step = 30;

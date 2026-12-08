@@ -111,7 +111,7 @@ MATCH static void BMagic_RingBandFade(void) {
         Area_CellAddPrim(x, y, 2, sizeof(DR_MODE));                                                                                                                                               \
         prim = (POLY_GT4*)g_GfxPrimCursor;                                                                                                                                                        \
         SetPolyGT4(prim);                                                                                                                                                                         \
-        SetSemiTrans(prim, 1);                                                                                                                                                                    \
+        PSX_SET_SEMI_TRANSPARENT(prim);                                                                                                                                                           \
         setTPage(prim, TPAGE_DEPTH_4BIT, (ABR), 832, 256);                                                                                                                                        \
         setClut(prim, 0, 506);                                                                                                                                                                    \
         setUV4(prim, i * 4, SELF(PartyMember)->param.timer * 4 + 32, i * 4 + 4, SELF(PartyMember)->param.timer * 4 + 32, i * 4, SELF(PartyMember)->param.timer * 4 + 48, i * 4 + 4,               \

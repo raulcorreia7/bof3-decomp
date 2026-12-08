@@ -83,40 +83,40 @@ typedef enum ActorType {
 } ActorType;
 
 typedef struct SpawnedActor {
-    TaskHeader header;       /* 0x00 */
-    u8         unk_03;       /* 0x03 */
-    u8         unk_04;       /* 0x04 */
-    u8         type;         /* 0x05 actor type: 0x0F/0x10/0x1E/0x32/0x69; handler index; accessory count */
-    u8         unk_06;       /* 0x06 area id in area030; slot index in game00 */
-    u8         unk_07;       /* 0x07 */
-    u8         unk_08;       /* 0x08 */
-    u8         layer;        /* 0x09 layer: 0x20/0x40/0x60/0x90/0xFF */
-    u8         unk_0A;       /* 0x0A */
-    u8         link;         /* 0x0B index of the linked slot */
-    s32        vx;           /* 0x0C x velocity the spawned record starts with */
-    s32        selection;    /* 0x10 frontend selection */
-    s32        unk_14;       /* 0x14 */
-    s32        counter_18;   /* 0x18 */
-    s32        counter_1C;   /* 0x1C */
-    s32        unk_20;       /* 0x20 - seeded with 0x500000 */
-    u8         unk_24;       /* 0x24 */
-    u8         pad_25[2];    /* 0x25-0x26 */
-    u8         unk_27;       /* 0x27 */
-    u8         unk_28;       /* 0x28 */
-    u8         unk_29;       /* 0x29 cleared when the slot is rebuilt */
-    u8         pad_2A[2];    /* 0x2A-0x2B */
-    u16        unk_2C;       /* 0x2C */
-    s16        screen_x;     /* 0x2E HUD banner and marker screen x */
-    s16        screen_y;     /* 0x30 HUD banner and marker screen y */
-    u8         pad_32[2];    /* 0x32-0x33 */
-    Coord3     pos;          /* 0x34 world position */
-    u8         pad_40[0x0A]; /* 0x40-0x49 */
-    u8         unk_4A;       /* 0x4A */
-    u8         pad_4B[0x11]; /* 0x4B-0x5B */
-    ActorTint  tint;         /* 0x5C */
-    u8         pad_60[4];    /* 0x60-0x63 */
-    Angle3     camera_angle; /* 0x64 */
-    u8         pad_70[4];    /* 0x70-0x73 */
+    TaskHeader header;         /* 0x00 */
+    u8         sub_step;       /* 0x03 */
+    u8         slot_index;     /* 0x04 */
+    u8         type;           /* 0x05 actor type: 0x0F/0x10/0x1E/0x32/0x69; handler index; accessory count */
+    u8         area_slot;      /* 0x06 area id in area030; slot index in game00 */
+    u8         owner_slot;     /* 0x07 */
+    u8         direction;      /* 0x08 */
+    u8         layer;          /* 0x09 layer: 0x20/0x40/0x60/0x90/0xFF */
+    u8         counter;        /* 0x0A */
+    u8         link;           /* 0x0B index of the linked slot */
+    s32        vx;             /* 0x0C x velocity the spawned record starts with */
+    s32        selection;      /* 0x10 frontend selection */
+    s32        vz;             /* 0x14 */
+    s32        counter_18;     /* 0x18 */
+    s32        counter_1C;     /* 0x1C */
+    s32        gravity;        /* 0x20 - seeded with 0x500000 */
+    u8         active_flags;   /* 0x24 */
+    u8         pad_25[2];      /* 0x25-0x26 */
+    u8         clut_select;    /* 0x27 */
+    u8         palette_8bit;   /* 0x28 */
+    u8         draw_layer;     /* 0x29 cleared when the slot is rebuilt */
+    u8         pad_2A[2];      /* 0x2A-0x2B */
+    u16        script_section; /* 0x2C */
+    s16        screen_x;       /* 0x2E HUD banner and marker screen x */
+    s16        screen_y;       /* 0x30 HUD banner and marker screen y */
+    u8         pad_32[2];      /* 0x32-0x33 */
+    Coord3     pos;            /* 0x34 world position */
+    u8         pad_40[0x0A];   /* 0x40-0x49 */
+    u8         anim_delay;     /* 0x4A */
+    u8         pad_4B[0x11];   /* 0x4B-0x5B */
+    ActorTint  tint;           /* 0x5C */
+    u8         pad_60[4];      /* 0x60-0x63 */
+    Angle3     camera_angle;   /* 0x64 */
+    u8         pad_70[4];      /* 0x70-0x73 */
 } SpawnedActor;
 
 ASSERT_OFFSET(SpawnedActor, header, 0x00);
@@ -124,8 +124,8 @@ ASSERT_OFFSET(SpawnedActor, type, 0x05);
 ASSERT_OFFSET(SpawnedActor, layer, 0x09);
 ASSERT_OFFSET(SpawnedActor, vx, 0x0C);
 ASSERT_OFFSET(SpawnedActor, selection, 0x10);
-ASSERT_OFFSET(SpawnedActor, unk_20, 0x20);
-ASSERT_OFFSET(SpawnedActor, unk_2C, 0x2C);
+ASSERT_OFFSET(SpawnedActor, gravity, 0x20);
+ASSERT_OFFSET(SpawnedActor, script_section, 0x2C);
 ASSERT_OFFSET(SpawnedActor, pos, 0x34);
 ASSERT_OFFSET(SpawnedActor, tint, 0x5C);
 ASSERT_OFFSET(SpawnedActor, camera_angle, 0x64);

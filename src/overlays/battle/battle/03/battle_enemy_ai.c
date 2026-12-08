@@ -26,9 +26,9 @@ MATCH void Battle_UpdateEnemies(void) {
                 if (enemy->header.mode != BATTLE_ENEMY_MODE_INIT) {
                     enemy->script_handler(BOSS_SCRIPT_TICK);
                 }
-                D_801EB298[g_BattleCurrentEnemy->unk_F0]();
+                D_801EB298[g_BattleCurrentEnemy->voice_bank_offset]();
             } else {
-                g_BattleUpdateEnemiesHandlers[enemy->unk_F0]();
+                g_BattleUpdateEnemiesHandlers[enemy->voice_bank_offset]();
             }
         }
     }
@@ -59,9 +59,9 @@ MATCH void Battle_RequestEnemyScript(u32 script_index) {
             s32 index = script_index & BYTE_MASK;
             Script_Request(ENEMY_SCRIPT_PTR(index)[0] & 0x7F);
             if (ENEMY_SCRIPT_PTR(index)[0] & 0x80u) {
-                SELF(PartyMember)->unk_2A = 1u;
+                SELF(PartyMember)->mirror = 1u;
             } else {
-                SELF(PartyMember)->unk_2A = 0u;
+                SELF(PartyMember)->mirror = 0u;
             }
             break;
         }
@@ -69,9 +69,9 @@ MATCH void Battle_RequestEnemyScript(u32 script_index) {
             s32 index = script_index & BYTE_MASK;
             Script_Request(ENEMY_SCRIPT_PTR(index)[0] & 0x7F);
             if (ENEMY_SCRIPT_PTR(index)[0] & 0x80u) {
-                SELF(PartyMember)->unk_2A = 0u;
+                SELF(PartyMember)->mirror = 0u;
             } else {
-                SELF(PartyMember)->unk_2A = 1u;
+                SELF(PartyMember)->mirror = 1u;
             }
             break;
         }
@@ -79,9 +79,9 @@ MATCH void Battle_RequestEnemyScript(u32 script_index) {
             s32 index = script_index & BYTE_MASK;
             Script_Request(ENEMY_SCRIPT_PTR(index)[1] & 0x7F);
             if (ENEMY_SCRIPT_PTR(index)[1] & 0x80u) {
-                SELF(PartyMember)->unk_2A = 1u;
+                SELF(PartyMember)->mirror = 1u;
             } else {
-                SELF(PartyMember)->unk_2A = 0u;
+                SELF(PartyMember)->mirror = 0u;
             }
             break;
         }
@@ -90,9 +90,9 @@ MATCH void Battle_RequestEnemyScript(u32 script_index) {
             Script_Request(ENEMY_SCRIPT_PTR(index)[1] & 0x7F);
             if (ENEMY_SCRIPT_PTR(index)[1] & 0x80u) {
                 /* FAKE: non-volatile store fills merged-tail delay slot. */
-                SELF(PartyMember)->unk_2A = 0u;
+                SELF(PartyMember)->mirror = 0u;
             } else {
-                SELF(PartyMember)->unk_2A = 1u;
+                SELF(PartyMember)->mirror = 1u;
             }
             break;
         }
@@ -433,9 +433,9 @@ MATCH void Battle_DispatchEnemyMode(void) {
 
 /* func_801E320C */
 MATCH void Battle_EnemyModeInit(void) {
-    *(u32*)((u32)g_BattleCurrentEnemy + 0xECu) = (g_BattleEnemies - 0x60);
-    g_Battle.choose_ending_hook                = Battle_RunDesertDefeat;
-    g_Battle.end_hook                          = Battle_EndDesertDefeat;
+    g_BattleCurrentEnemy->script = g_BattleEnemies - 0x60;
+    g_Battle.choose_ending_hook  = Battle_RunDesertDefeat;
+    g_Battle.end_hook            = Battle_EndDesertDefeat;
     Battle_RequestEnemyScript(0);
     SELF(PartyMember)->header.flags |= ACTOR_FLAG_HIDDEN;
     Battle_StartStatusFade(g_BattleCurrentEnemy->status);
@@ -462,7 +462,7 @@ MATCH void Battle_EnemyStartAppear(void) {
     SELF(PartyMember)->header.flags &= ~ACTOR_FLAG_HIDDEN;
     Battle_RequestEnemyScript(0);
     member               = SELF(PartyMember);
-    member->unk_48       = 2u;
+    member->scale_flag   = 2u;
     member               = SELF(PartyMember);
     member->vars[3]      = 0x666u;
     member->scale.y      = 0u;
@@ -485,7 +485,7 @@ MATCH void Battle_EnemyGrowIn(void) {
         member->scale.y += member->vars[0];
         member->vars[0] += member->vars[3];
     } else {
-        member->unk_48                  = 0;
+        member->scale_flag              = 0;
         SELF(PartyMember)->header.mode  = BATTLE_ENEMY_MODE_IDLE;
         SELF(PartyMember)->header.step  = 0;
         SELF(PartyMember)->sub.sub_step = 0;
@@ -646,7 +646,7 @@ MATCH void Battle_EnemyModeStartAction(void) {
     u8 type;
 
     Battle_RequestEnemyScript(2);
-    type                        = *(u8*)(((u32)g_BattleCurrentEnemy + 0xE0u));
+    type                        = g_BattleCurrentEnemy->type;
     SELF(PartyMember)->arg.vars = ENCOUNTER_ENEMIES[type].script_args[2];
     SELF(PartyMember)->header.mode += 1;
     SELF(PartyMember)->header.step = 0;
@@ -732,7 +732,7 @@ MATCH void Battle_EnemyDamageStart(void) {
     /* Plain pointer stores, not field stores: retail keeps each one ahead
      * of the next g_Battle.target_record reload. */
     *(s16*)((u8*)self + 0xF8)                = 0;
-    *(s16*)((u32)g_Battle.target_record + 6) = 0;
+    *(s16*)((u8*)g_Battle.target_record + 6) = 0;
     *((u8*)g_Battle.target_record + 8)       = 0;
     g_BattleCalcStats[0]                     = g_BattleCurrentEnemy->stats;
     switch (LOBU(g_Battle.action_type)) {
@@ -958,7 +958,7 @@ MATCH void Battle_EnemyStartDefeatEffect(void) {
 
     scratch_slots      = SP_PTR(PartyMember*, 0u);
     work               = scratch_slots[0x11];
-    work->unk_48       = 2;
+    work->scale_flag   = 2;
     work               = scratch_slots[0x11];
     work->scale.y      = 0x10000u;
     work->scale.x      = 0x10000u;
@@ -992,7 +992,7 @@ MATCH void Battle_EnemyFlashDefeat(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));
     global = (u8*)(PARTY_STATE_PTR);
     if (global[0x62EAu] != 0u) {
-        Battle_PlayEnemySE(*(u16*)((*(u32*)(((u32)g_BattleCurrentEnemy + 0xE8u)) + 6u)));
+        Battle_PlayEnemySE(g_BattleCurrentEnemy->sound_ids[3]);
     }
     GFX_PaletteFreeFadeTarget(SELF(void));
     GFX_PaletteAllocFade(SELF(void), 255, 255, 255, 0);
@@ -1076,7 +1076,7 @@ MATCH void Battle_EnemyStartCast(void) {
     if (EMI_IsReady() != 0) {
         if (((EnemyBattler*)g_BattleCurrentEnemy)->turn.command.type == BATTLE_COMMAND_ABILITY) {
             if (BATTLE_IS_SCRIPTED()) {
-                if (!(Battle_PlayVoiceLine((((EnemyBattler*)g_BattleCurrentEnemy)->unk_F0 + 0x20) & BYTE_MASK, g_Battle.last_action) & BYTE_MASK)) {
+                if (!(Battle_PlayVoiceLine((((EnemyBattler*)g_BattleCurrentEnemy)->voice_bank_offset + 0x20) & BYTE_MASK, g_Battle.last_action) & BYTE_MASK)) {
                     SELF(PartyMember)->arg.vars = 0x1EU;
                 } else {
                     /* Shared zero store: blocked ability or non-4 state. */
@@ -1204,12 +1204,12 @@ MATCH void Battle_EnemyStartEscape(void) {
     SELF(PartyMember)->timer = 8;
     Battle_RequestEnemyScript(0);
     GFX_PaletteAllocFade(SELF(void), -4, -4, -4, 1);
-    work                                = SELF(PartyMember);
-    work->header.flags                  = work->header.flags | ACTOR_FLAG_SEMI_TRANSPARENT;
-    SELF(PartyMember)->tint.bytes.flags = 2;
-    SELF(PartyMember)->tint.bytes.rgb.r = 0;
-    SELF(PartyMember)->tint.bytes.rgb.g = 0;
-    SELF(PartyMember)->tint.bytes.rgb.b = 0;
+    work                              = SELF(PartyMember);
+    work->header.flags                = work->header.flags | ACTOR_FLAG_SEMI_TRANSPARENT;
+    SELF(PartyMember)->tint.rgb.flags = 2;
+    SELF(PartyMember)->tint.rgb.r     = 0;
+    SELF(PartyMember)->tint.rgb.g     = 0;
+    SELF(PartyMember)->tint.rgb.b     = 0;
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
     Battle_IsEnemyBlocked();
     work              = SELF(PartyMember);
@@ -1230,9 +1230,9 @@ MATCH void func_801E50C0(void) {
             countdown   = work->timer - 1;
             work->timer = countdown;
             if (countdown != 0) {
-                SELF(PartyMember)->tint.bytes.rgb.r -= 0x10;
-                SELF(PartyMember)->tint.bytes.rgb.g -= 0x10;
-                SELF(PartyMember)->tint.bytes.rgb.b -= 0x10;
+                SELF(PartyMember)->tint.rgb.r -= 0x10;
+                SELF(PartyMember)->tint.rgb.g -= 0x10;
+                SELF(PartyMember)->tint.rgb.b -= 0x10;
 
                 {
                     PartyMember* motion_work;

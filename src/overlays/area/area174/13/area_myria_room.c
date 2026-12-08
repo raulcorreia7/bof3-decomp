@@ -31,7 +31,7 @@ MATCH static void Area_MyriaRoomSpawnEffect9DVariant0(void) {
     if (actor_slot != GAME_NONE) {
         g_SpawnedActors[actor_slot].header.flags = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[actor_slot].type         = 0x9D;
-        g_SpawnedActors[actor_slot].unk_06       = 0;
+        g_SpawnedActors[actor_slot].area_slot    = 0;
         g_SpawnedActors[actor_slot].screen_y     = 0xA5;
         link                                     = (s32)(-(((s32)g_CurrentActor - (s32)g_Actors) * ACTOR_LINK_MULTIPLIER)) >> 3;
         g_SpawnedActors[actor_slot].link         = link;
@@ -49,7 +49,7 @@ MATCH static void Area_MyriaRoomSpawnEffect9DVariant1(void) {
     if (actor_slot != GAME_NONE) {
         g_SpawnedActors[actor_slot].header.flags = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[actor_slot].type         = 0x9D;
-        g_SpawnedActors[actor_slot].unk_06       = 1;
+        g_SpawnedActors[actor_slot].area_slot    = 1;
         g_SpawnedActors[actor_slot].screen_y     = 0xA5;
         link                                     = (s32)(-(((s32)g_CurrentActor - (s32)g_Actors) * ACTOR_LINK_MULTIPLIER)) >> 3;
         g_SpawnedActors[actor_slot].link         = link;
@@ -73,31 +73,31 @@ MATCH static void Area_MyriaRoomSinkAndBrighten(void) {
 
     work = SELF(Actor);
     COORD_INT(work->pos.z) -= 0x14;
-    tint_a = work->tint.steps.delta.r;
+    tint_a = work->tint.delta.r;
     if (tint_a < -0x40) {
-        work->tint.steps.delta.r = tint_a + 2;
+        work->tint.delta.r = tint_a + 2;
     }
     scratch = SELF(Actor);
-    tint_b  = scratch->tint.steps.delta.g;
+    tint_b  = scratch->tint.delta.g;
     if (tint_b < -0x40) {
-        scratch->tint.steps.delta.g = tint_b + 2;
-        scratch                     = SELF(Actor);
+        scratch->tint.delta.g = tint_b + 2;
+        scratch               = SELF(Actor);
     }
-    tint_c = scratch->tint.steps.delta.b;
+    tint_c = scratch->tint.delta.b;
     if (tint_c < -0x40) {
-        scratch->tint.steps.delta.b = tint_c + 2;
+        scratch->tint.delta.b = tint_c + 2;
     }
     if (COORD_INT(SELF(Actor)->pos.z) == 0xA00) {
         SELF(Actor)->header.flags &= ~ACTOR_FLAG_SEMI_TRANSPARENT;
-        SELF(Actor)->tint.bytes.flags = 0;
+        SELF(Actor)->tint.rgb.flags = 0;
         {
-            Actor* task            = SELF(Actor);
-            task->tint.bytes.rgb.b = 0;
-            task->tint.bytes.rgb.g = 0;
-            task->tint.bytes.rgb.r = 0;
+            Actor* task      = SELF(Actor);
+            task->tint.rgb.b = 0;
+            task->tint.rgb.g = 0;
+            task->tint.rgb.r = 0;
         }
     } else {
-        g_CurrentActor->unk_7E -= 2;
+        g_CurrentActor->script_cursor -= 2;
     }
 }
 
@@ -127,7 +127,7 @@ MATCH static void Area_MyriaRoomStepByScript(void) {
         work->pos.x.fixed += D_801F6754[work->counter & 0xF] << 11;
         work->pos.y.fixed -= D_801F6754[work->counter & 0xF] << 11;
         work->counter--;
-        g_GameState->u.field.unk_122 -= 2;
+        g_GameState->u.field.slide_counter -= 2;
     } else {
         other = SELF(Actor);
         other->pos.x.fixed &= ~0x7FFF;
@@ -207,10 +207,10 @@ MATCH static void Area_MyriaRoomFadeTintUp(void) {
         g_PaletteFades[g_CurrentActor->fade_slot].offset.b += 2;
     } else {
         SELF(Actor)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
-        SELF(Actor)->tint.bytes.flags = 1;
-        work                          = SELF(Actor);
-        work->tint.steps.delta.r = work->tint.steps.delta.g = work->tint.steps.delta.b = -0x40;
-        SELF(Actor)->vars[1]                                                           = 1;
+        SELF(Actor)->tint.rgb.flags = 1;
+        work                        = SELF(Actor);
+        work->tint.delta.r = work->tint.delta.g = work->tint.delta.b = -0x40;
+        SELF(Actor)->vars[1]                                         = 1;
     }
     g_ScriptState->cursor -= 2;
 }
@@ -221,11 +221,11 @@ MATCH static void func_801F4C68(void) {
 
     work = SELF(Actor);
     COORD_INT(work->pos.z) += 8;
-    shade = work->tint.steps.delta.r;
+    shade = work->tint.delta.r;
     if (shade != -0x80) {
-        work->tint.steps.delta.r = shade - 4;
-        SELF(Actor)->tint.bytes.rgb.g -= 4;
-        SELF(Actor)->tint.bytes.rgb.b -= 4;
+        work->tint.delta.r = shade - 4;
+        SELF(Actor)->tint.rgb.g -= 4;
+        SELF(Actor)->tint.rgb.b -= 4;
         g_ScriptState->cursor -= 2;
     } else {
         work->header.flags |= ACTOR_FLAG_HIDDEN;

@@ -35,5 +35,5 @@ MATCH void Area_SetEntityCallback(void* selector) {
         g_CurrentActor->callback_index = ((AreaEntityCallbackRecord*)selector)->value_lo;
         return;
     }
-    g_CurrentActor->unk_7C = (((AreaEntityCallbackRecord*)selector)->value_lo | (((AreaEntityCallbackRecord*)selector)->value_hi << 8));
+    g_CurrentActor->message_id = (((AreaEntityCallbackRecord*)selector)->value_lo | (((AreaEntityCallbackRecord*)selector)->value_hi << 8));
 }

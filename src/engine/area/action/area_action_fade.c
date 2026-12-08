@@ -36,7 +36,7 @@ MATCH void AreaAction_Fade(void) {
     s8     count;
 
     work  = SELF(Actor);
-    count = work->tint.steps.delta.r;
+    count = work->tint.delta.r;
     if (count == 0) {
         if ((work->option_flags & ACTOR_OPT_ROUTE_LOCKED) == 0) {
             Script_DispatchSelector(work->direction);
@@ -47,10 +47,10 @@ MATCH void AreaAction_Fade(void) {
         area          = SELF(Actor);
         area->vars[1] = AREA_ACTION_FADE_STEP_ROLL;
     } else {
-        work->tint.steps.delta.r = (count + 0x10);
-        work                     = SELF(Actor);
-        work->tint.bytes.rgb.b   = (work->tint.bytes.rgb.b + 0x10);
-        work                     = SELF(Actor);
-        work->tint.bytes.rgb.g   = (work->tint.bytes.rgb.g + 0x10);
+        work->tint.delta.r = (count + 0x10);
+        work               = SELF(Actor);
+        work->tint.rgb.b   = (work->tint.rgb.b + 0x10);
+        work               = SELF(Actor);
+        work->tint.rgb.g   = (work->tint.rgb.g + 0x10);
     }
 }

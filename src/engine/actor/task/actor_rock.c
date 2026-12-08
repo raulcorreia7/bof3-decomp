@@ -695,7 +695,7 @@ MATCH void Actor_ProjectileTrailStart(void) {
     SELF(Actor)->palette_8bit   = PALETTE_TYPE_CELLS_2;
     SELF(Actor)->sheet_page     = 0x1D;
     SELF(Actor)->sheet_row      = 0;
-    SELF(Actor)->unk_4C         = record->unk_4C;
+    SELF(Actor)->sprite_section = record->sprite_section;
     SELF(Actor)->rotation       = 1;
     SELF(Actor)->draw_layer     = record->draw_layer;
     SELF(Actor)->scale_flag     = 0;
@@ -707,13 +707,13 @@ MATCH void Actor_ProjectileTrailStart(void) {
         work->pos.x.fixed      = record->pos.x.fixed;
         work->pos.y.fixed      = record->pos.y.fixed;
         counter                = COORD_INT(record->pos.z);
-        work->tint.bytes.rgb.r = 0;
+        work->tint.rgb.r       = 0;
         next                   = SELF(Actor);
         COORD_INT(work->pos.z) = counter;
-        next->tint.bytes.rgb.g = 0;
+        next->tint.rgb.g       = 0;
     }
-    SELF(Actor)->tint.bytes.rgb.b = 0;
-    SELF(Actor)->tint.bytes.flags = 0;
+    SELF(Actor)->tint.rgb.b     = 0;
+    SELF(Actor)->tint.rgb.flags = 0;
     Script_Select(0x4E);
     SELF(Actor)->header.mode = 2;
 }

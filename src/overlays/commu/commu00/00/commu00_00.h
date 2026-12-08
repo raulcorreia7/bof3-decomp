@@ -304,4 +304,21 @@ void Fairy_EndCommu05Load(void);
 
 s32  Fairy_CountFairies(void);
 void Fairy_RollType8Labels(void);
+
+/* View of SaveData starting at battle_count (+0x754), matching the register base
+ * Fairy_ProgressType11Rooms keeps for battle_count, fairy_culture (+0xCEC), and the first room timer (+0xED4). */
+typedef struct FairyBattleSaveWindow {
+    /* 0x000 */ u32 battle_count;
+    /* 0x004 */ u8  pad_004[0x594];
+    /* 0x598 */ u8  fairy_culture;
+    /* 0x599 */ u8  pad_599[0x1E7];
+    /* 0x780 */ u32 first_room_timer;
+} FairyBattleSaveWindow;
+
+ASSERT_OFFSET(FairyBattleSaveWindow, battle_count, 0x000);
+ASSERT_OFFSET(FairyBattleSaveWindow, fairy_culture, 0x598);
+ASSERT_OFFSET(FairyBattleSaveWindow, first_room_timer, 0x780);
+ASSERT_SIZE(FairyBattleSaveWindow, 0x784);
+DECOMP_STATIC_ASSERT(FairyBattleSaveWindow_layout, DECOMP_OFFSETOF(SaveData, fairy_culture) - DECOMP_OFFSETOF(SaveData, battle_count) == DECOMP_OFFSETOF(FairyBattleSaveWindow, fairy_culture));
+
 #endif

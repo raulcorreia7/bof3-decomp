@@ -125,7 +125,7 @@ MATCH void Fairy_StartJobs(void) {
                 label = ((variant & BYTE_MASK) + 0xB6);
             }
 
-            g_Actors[task].unk_7C = label;
+            g_Actors[task].message_id = label;
             Fairy_SetupJobActor(record, task);
             task++;
         } else if (type == FAIRY_JOB_BUILD) {
@@ -140,7 +140,7 @@ MATCH void Fairy_StartJobs(void) {
                 label = ((variant & BYTE_MASK) + 0xBC);
             }
 
-            g_Actors[task].unk_7C = label;
+            g_Actors[task].message_id = label;
             Fairy_SetupJobActor(record, task);
             task++;
         }
@@ -174,12 +174,12 @@ MATCH static void Fairy_SetupJobActor(u8 source_index, u8 task_index) {
     SELF(Actor)->vars[3] = 1;
 
     if (D_801F2568[task_index][2] != 0) {
-        SELF(Actor)->header.mode    = 0;
-        g_Actors[task_index].unk_78 = 2;
-        SELF(Actor)->header.step    = 1;
+        SELF(Actor)->header.mode       = 0;
+        g_Actors[task_index].move_mode = 2;
+        SELF(Actor)->header.step       = 1;
     } else {
-        SELF(Actor)->header.mode    = 6;
-        g_Actors[task_index].unk_78 = 0;
+        SELF(Actor)->header.mode       = 6;
+        g_Actors[task_index].move_mode = 0;
         ACTOR_CLEAR_STEP();
     }
 
@@ -202,12 +202,12 @@ MATCH static void Fairy_SpawnWorker(u8 source_index, u8 task_index) {
     s32 record_index;
     u8  index;
     s16 distance;
-    record_index                = g_SaveData.fairy_jobs[source_index].type - 1;
-    index                       = record_index;
-    g_Self                      = &g_Actors[task_index];
-    SELF(Actor)->vars[2]        = source_index;
-    SELF(Actor)->header.mode    = 6;
-    g_Actors[task_index].unk_78 = 0;
+    record_index                   = g_SaveData.fairy_jobs[source_index].type - 1;
+    index                          = record_index;
+    g_Self                         = &g_Actors[task_index];
+    SELF(Actor)->vars[2]           = source_index;
+    SELF(Actor)->header.mode       = 6;
+    g_Actors[task_index].move_mode = 0;
     ACTOR_CLEAR_STEP();
     /* Each pair is written value half first, then the zero half the caller
      * reads back as one 32-bit coordinate word. */

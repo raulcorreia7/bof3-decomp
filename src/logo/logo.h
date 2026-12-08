@@ -15,10 +15,10 @@
 /* Data, in address order. */
 extern u16          D_801D7544[2];            /* the word DecDCTvlcSize swaps */
 extern u32          g_LogoStreamOffsets[884]; /* ascending sector offsets of the logo movie, no reader in C */
-extern u_long       D_801D8BB0;               /* CAPCOM30.STR base LBA used by the LOGO.EXE scheduler */
+extern u32          D_801D8BB0;               /* CAPCOM30.STR base LBA used by the LOGO.EXE scheduler */
 extern u32          jtbl_801EB430;            /* start of the BSS __SN_ENTRY_POINT clears */
 extern u8           D_801EB440;
-extern u_long*      D_801EB444;
+extern u32*         D_801EB444;
 extern s32          D_801EB448;
 extern s32          D_801EB44C;
 extern s32          D_801EB450;
@@ -41,9 +41,9 @@ extern s32          D_801EB678;
 extern u32          D_801ECEC0; /* end of the BSS __SN_ENTRY_POINT clears */
 
 /* Functions, in address order. */
-void Logo_Init(s32 work_base, u_long disc_lba);
+void Logo_Init(s32 work_base, u32 disc_lba);
 void Logo_FlipDisplay(void);
-s32  Logo_StartStream(u_long disc_lba);
+s32  Logo_StartStream(u32 disc_lba);
 void Logo_DecodeSlice(void);
 void Logo_FadeInAudio(void);
 void Logo_Main(void);

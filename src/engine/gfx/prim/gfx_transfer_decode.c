@@ -27,7 +27,7 @@ MATCH void GFX_UpdateTransferQueue(void) {
             } else if (type == 2) {
                 GFX_DecodeLzss((u32*)(record + 2), rect);
             } else {
-                LoadImage(&rect, (u_long*)(record + 2));
+                LoadImage(&rect, (u32*)(record + 2));
             }
             i++;
         } while ((u8)i < g_GfxTransferCount);
@@ -62,7 +62,7 @@ MATCH void GFX_ExpandRGB555(u32* pixels, RECT rect) {
         dest += 6;
         remaining -= 6;
     }
-    LoadImage(&rect, (u_long*)g_GfxUploadCursor);
+    LoadImage(&rect, (u32*)g_GfxUploadCursor);
     if (count & 0x3) {
         count += 4 - count % 4;
     }
@@ -130,7 +130,7 @@ MATCH void GFX_DecodeLzss(u32* packed, RECT rect) {
             }
         }
     }
-    LoadImage(&rect, (u_long*)g_GfxUploadCursor);
+    LoadImage(&rect, (u32*)g_GfxUploadCursor);
     if (count & 0x3) {
         count += 4 - count % 4;
     }

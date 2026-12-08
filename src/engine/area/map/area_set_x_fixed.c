@@ -34,7 +34,7 @@ MATCH void Area_SetXFixed(Actor* entity) {
                     } else {
                         state = 0xFF;
                     }
-                    entity->unk_95 = state;
+                    entity->selector_context = state;
                 }
             }
         }

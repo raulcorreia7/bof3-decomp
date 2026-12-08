@@ -39,7 +39,7 @@ MATCH static void Scene_ExtendBurstArm(void) {
     quad  = &actor->vel.x;
     Scene_ArmBuildQuad((Scena03Quad*)quad);
     Scene_ArmDraw(quad);
-    actor->tint.halves.unk_5E += 1;
+    actor->tint.halves.burst_timer += 1;
     frames_left        = SELF(Actor)->timer - 1;
     SELF(Actor)->timer = frames_left;
     if (!(frames_left & BYTE_MASK)) {
@@ -94,7 +94,7 @@ MATCH static void Scene_SpinBurstArm(void) {
     Scene_ArmBuildQuad((Scena03Quad*)pos);
     Scene_ArmDraw(pos);
     work->frame_cells -= 8;
-    work->tint.halves.unk_5C -= 0x40;
+    work->tint.halves.phase_angle -= 0x40;
     remaining          = SELF(Actor)->timer - 1;
     SELF(Actor)->timer = remaining;
     if (!(remaining & BYTE_MASK)) {
@@ -147,20 +147,20 @@ MATCH static void Scene_BurstSpawn(void) {
     for (i = 0; i < 5; i++) {
         slot = Actor_FindFreeSpawned();
         if (slot != GAME_NONE) {
-            spawned                    = &g_SpawnedActors[slot];
-            effects[i]                 = spawned;
-            spawned->header.flags      = ACTOR_FLAG_IN_USE;
-            spawned->unk_06            = 0;
-            spawned->type              = 0x21;
-            actor                      = SELF(Actor);
-            spawned->vx                = actor->pos.x.fixed;
-            spawned->selection         = actor->pos.y.fixed;
-            spawned->unk_14            = actor->pos.z.fixed;
-            record                     = (Actor*)spawned;
-            record->script_pc          = 6;
-            record->frame_cells        = 0;
-            record->tint.halves.unk_5C = i * 819;
-            record->tint.halves.unk_5E = 0;
+            spawned                         = &g_SpawnedActors[slot];
+            effects[i]                      = spawned;
+            spawned->header.flags           = ACTOR_FLAG_IN_USE;
+            spawned->area_slot              = 0;
+            spawned->type                   = 0x21;
+            actor                           = SELF(Actor);
+            spawned->vx                     = actor->pos.x.fixed;
+            spawned->selection              = actor->pos.y.fixed;
+            spawned->vz                     = actor->pos.z.fixed;
+            record                          = (Actor*)spawned;
+            record->script_pc               = 6;
+            record->frame_cells             = 0;
+            record->tint.halves.phase_angle = i * 819;
+            record->tint.halves.burst_timer = 0;
         }
     }
     SELF(Actor)->header.mode += 1;
@@ -173,7 +173,7 @@ MATCH static void Scene_BurstWait(void) {
 
     effects = (SpawnedActor**)&SELF(Actor)->vel.x;
     for (i = 0; i < 5; i++) {
-        if (effects[i]->unk_06 == 0) {
+        if (effects[i]->area_slot == 0) {
             return;
         }
     }

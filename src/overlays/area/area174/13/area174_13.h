@@ -37,8 +37,8 @@ extern s8          D_801F6754[];
     if (SELF(Actor)->param.actor_slot != GAME_NONE) {                                    \
         g_SpawnedActors[SELF(Actor)->param.actor_slot].header.flags      = 1;            \
         g_SpawnedActors[SELF(Actor)->param.actor_slot].type              = (actor_type); \
-        g_SpawnedActors[SELF(Actor)->param.actor_slot].unk_06            = 1;            \
-        g_SpawnedActors[SELF(Actor)->param.actor_slot].unk_07            = 0;            \
+        g_SpawnedActors[SELF(Actor)->param.actor_slot].area_slot         = 1;            \
+        g_SpawnedActors[SELF(Actor)->param.actor_slot].owner_slot        = 0;            \
         g_SpawnedActors[SELF(Actor)->param.actor_slot].link              = 1;            \
         *(s32*)&g_SpawnedActors[SELF(Actor)->param.actor_slot].pad_4B[1] = (s32)g_Self;  \
     } else {                                                                             \

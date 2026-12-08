@@ -188,7 +188,7 @@ MATCH void BMagic_SuperComboEndAttack(void) {
 /* func_801EF268 */
 MATCH void BMagic_SuperComboEnd(void) {
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 2));
-    g_Battle.unk_F4[2] = SELF(PartyMember)->timer;
+    g_Battle.super_combo_hits = SELF(PartyMember)->timer;
     Battle_MarkDamaged(g_BattleTargetSelector);
     g_BattleState = g_Battle.flags | BATTLE_STATE_EFFECT_PLAYING;
     Effect_Reset();
@@ -345,10 +345,10 @@ MATCH static void BMagic_SuperComboAfterimageStart(void) {
         SELF(PartyMember)->scale.y = z;
         Effect_RotatePosition(SELF(PartyMember));
         SELF(PartyMember)->header.flags |= 0x20;
-        SELF(PartyMember)->tint.bytes.flags = 3;
-        SELF(PartyMember)->tint.bytes.rgb.r = -(SELF(PartyMember)->param.timer << 4);
-        SELF(PartyMember)->tint.bytes.rgb.b = -(SELF(PartyMember)->param.timer << 4);
-        SELF(PartyMember)->tint.bytes.rgb.g = -(SELF(PartyMember)->param.timer << 4);
+        SELF(PartyMember)->tint.rgb.flags = 3;
+        SELF(PartyMember)->tint.rgb.r     = -(SELF(PartyMember)->param.timer << 4);
+        SELF(PartyMember)->tint.rgb.b     = -(SELF(PartyMember)->param.timer << 4);
+        SELF(PartyMember)->tint.rgb.g     = -(SELF(PartyMember)->param.timer << 4);
         GFX_PaletteAllocFade(g_Self, g_BMagicSuperComboAfterimageTints[SELF(PartyMember)->param.timer].r, g_BMagicSuperComboAfterimageTints[SELF(PartyMember)->param.timer].g,
                              g_BMagicSuperComboAfterimageTints[SELF(PartyMember)->param.timer].b, 1);
         SELF(PartyMember)->header.step += 1;
@@ -414,19 +414,19 @@ MATCH static void BMagic_SuperComboHitImageStart(void) {
         SELF(PartyMember)->pos.y.fixed = actor->pos.y.fixed;
         SELF(PartyMember)->pos.z.fixed = actor->pos.z.fixed;
         Battle_ProjectRange();
-        SELF(PartyMember)->unk_29 = 0;
-        SELF(PartyMember)->unk_25 = 0x1D;
-        SELF(PartyMember)->unk_26 = 0;
-        SELF(PartyMember)->unk_24 = 0x84;
-        work                      = SELF(PartyMember);
-        work->unk_2B              = 0;
-        work->unk_2C.value        = 0;
-        SELF(PartyMember)->unk_28 = 0;
-        SELF(PartyMember)->unk_27 = D_801F0B04[SELF(PartyMember)->param.timer] + 0xB0;
+        SELF(PartyMember)->draw_layer   = 0;
+        SELF(PartyMember)->sheet_page   = 0x1D;
+        SELF(PartyMember)->sheet_row    = 0;
+        SELF(PartyMember)->active_flags = 0x84;
+        work                            = SELF(PartyMember);
+        work->rotation                  = 0;
+        work->script_section.value      = 0;
+        SELF(PartyMember)->palette_8bit = 0;
+        SELF(PartyMember)->clut_select  = D_801F0B04[SELF(PartyMember)->param.timer] + 0xB0;
         if (SELF(PartyMember)->pick.vars & 1) {
-            SELF(PartyMember)->unk_2A = 1;
+            SELF(PartyMember)->mirror = 1;
         } else {
-            SELF(PartyMember)->unk_2A = 0;
+            SELF(PartyMember)->mirror = 0;
         }
         Script_Select(SELF(PartyMember)->param.timer);
         SELF(PartyMember)->header.step += 1;
@@ -530,7 +530,7 @@ MATCH static void BMagic_SuperComboDrawLabel(s32 label_index) {
             setXYWH(prim, x, y, 12, 12);
             prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y);
             prim->clut  = GetClut(0, 0x1E0);
-            setRGB0(prim, 0x80, 0x80, 0x80);
+            PSX_SET_NEUTRAL_RGB(prim);
             u = (glyph % 21) * 12;
             v = (glyph / 21) * 12;
             setUV4(prim, u, v + 36, u + 12, v + 36, u, v + 48, u + 12, v + 48);
@@ -561,7 +561,7 @@ MATCH static void BMagic_SuperComboDrawButton(s32 button) {
     prim->clut  = GetClut(g_BMagicSuperComboButtonCluts[(u8)button], 0x1E0);
     u           = ((u8)button + 15) * 12;
     setUV4(prim, u, 0x30, u + 12, 0x30, u, 0x3C, u + 12, 0x3C);
-    setRGB0(prim, 0x80, 0x80, 0x80);
+    PSX_SET_NEUTRAL_RGB(prim);
     GFX_AddPrim(BMAGIC_LAYER_FOREGROUND, sizeof(POLY_FT4));
 }
 
@@ -590,7 +590,7 @@ MATCH static void BMagic_SuperComboDrawHitCount(s32 hits) {
     prim->clut  = GetClut(0, 0x1E0);
     u           = ones * 12;
     setUV4(prim, u + 72, 24, u + 84, 24, u + 72, 36, u + 84, 36);
-    setRGB0(prim, 0x80, 0x80, 0x80);
+    PSX_SET_NEUTRAL_RGB(prim);
     GFX_AddPrim(BMAGIC_LAYER_FOREGROUND, sizeof(POLY_FT4));
     left = x - 78;
     if (tens != 0) {
@@ -601,7 +601,7 @@ MATCH static void BMagic_SuperComboDrawHitCount(s32 hits) {
         prim->clut  = GetClut(0, 0x1E0);
         u           = tens * 12;
         setUV4(prim, u + 72, 24, u + 84, 24, u + 72, 36, u + 84, 36);
-        setRGB0(prim, 0x80, 0x80, 0x80);
+        PSX_SET_NEUTRAL_RGB(prim);
         GFX_AddPrim(BMAGIC_LAYER_FOREGROUND, sizeof(POLY_FT4));
     }
 }

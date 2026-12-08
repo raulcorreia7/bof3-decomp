@@ -15,5 +15,5 @@ MATCH void Area_HopStart(void) {
     work->vel.z              = 0x4200;
     SELF(Actor)->counter     = 0xE;
     SELF(Actor)->vars[1]     = 1;
-    g_Game.current->u.field.unk_122 -= 2;
+    g_Game.current->u.field.slide_counter -= 2;
 }

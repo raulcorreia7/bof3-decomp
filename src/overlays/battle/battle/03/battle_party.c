@@ -102,7 +102,7 @@ MATCH void Battle_PartyModeInit(void) {
     volatile PartyMember* tail;
 
     member                              = SELF(PartyMember);
-    member->unk_29                      = 4;
+    member->draw_layer                  = 4;
     out                                 = SELF(PartyMember);
     member->vars[0]                     = 0;
     member->vars[1]                     = 0;
@@ -111,10 +111,10 @@ MATCH void Battle_PartyModeInit(void) {
     member->vars[4]                     = 0;
     member->vars[5]                     = 0;
     out->facing                         = g_Battle.scroll_dir;
-    SELF(PartyMember)->unk_48           = 0;
+    SELF(PartyMember)->scale_flag       = 0;
     tail                                = SELF(PartyMember);
     COORD_INT(SELF(PartyMember)->pos.z) = Area_HeightSample(tail->pos.x.fixed, tail->pos.y.fixed);
-    SELF(PartyMember)->unk_2B           = 0;
+    SELF(PartyMember)->rotation         = 0;
     SELF(PartyMember)->header.mode      = 2;
     SELF(PartyMember)->header.step      = 0;
     SELF(PartyMember)->sub.sub_step     = 0;
@@ -140,7 +140,7 @@ MATCH static void Battle_PartyPickAnimScript(void) {
             if (HAS_STATUS(*g_Game.current, STATUS_KO)) {
                 Script_Switch(SELF(PartyMember)->facing + 0x1C, MEM_PTR(u8, BATTLE_SCRIPT_TABLE), 0x1800);
             } else {
-                Script_Switch(SELF(PartyMember)->unk_4B, MEM_PTR(u8, BATTLE_SCRIPT_TABLE), 0x1800);
+                Script_Switch(SELF(PartyMember)->script_record, MEM_PTR(u8, BATTLE_SCRIPT_TABLE), 0x1800);
             }
             return;
         }
@@ -255,24 +255,24 @@ MATCH void Battle_PartyRunIdle(void) {
     {
         PartyMember* work = SELF(PartyMember);
 
-        work->tint.bytes.rgb.b = 0;
-        work->tint.bytes.rgb.g = 0;
-        work->tint.bytes.rgb.r = 0;
+        work->tint.rgb.b = 0;
+        work->tint.rgb.g = 0;
+        work->tint.rgb.r = 0;
     }
     if ((g_Battle.phase.mode == BATTLE_MODE_COMMANDS) && (g_Battle.phase.step >= 2U)) {
         PartyMember* work;
 
         if (g_Game.current->chr.character_id != g_Game.members[g_Battle.member_index].chr.character_id) {
-            offset                 = -0x1E;
-            work                   = SELF(PartyMember);
-            work->tint.bytes.rgb.b = offset;
+            offset           = -0x1E;
+            work             = SELF(PartyMember);
+            work->tint.rgb.b = offset;
         } else {
-            offset                 = 0x78;
-            work                   = SELF(PartyMember);
-            work->tint.bytes.rgb.b = offset;
+            offset           = 0x78;
+            work             = SELF(PartyMember);
+            work->tint.rgb.b = offset;
         }
-        work->tint.bytes.rgb.g = offset;
-        work->tint.bytes.rgb.r = offset;
+        work->tint.rgb.g = offset;
+        work->tint.rgb.r = offset;
     }
     if (g_Battle.phase.mode != BATTLE_MODE_RESULT) {
         PartyMember* battler = g_Game.current;
@@ -464,12 +464,12 @@ MATCH void func_801DFC20(void) {
     volatile PartyMember* work;
     PartyMember*          scratch_work;
 
-    g_Game.current->u.turn.unk_0B  = SELF(PartyMember)->unk_4B;
-    scratch_work                   = SELF(PartyMember);
-    work                           = g_Game.current;
-    work->unk_134                  = scratch_work->unk_58;
-    scratch_work->pick.variant     = 0;
-    SELF(PartyMember)->header.step = 1;
+    g_Game.current->u.turn.saved_script_record = SELF(PartyMember)->script_record;
+    scratch_work                               = SELF(PartyMember);
+    work                                       = g_Game.current;
+    work->saved_script_pc                      = scratch_work->script_pc;
+    scratch_work->pick.variant                 = 0;
+    SELF(PartyMember)->header.step             = 1;
 }
 
 /* func_801DFC70 */
@@ -509,7 +509,7 @@ MATCH void Battle_PartyDamageStart(void) {
     /* Plain pointer stores, not field stores: retail keeps each one ahead
      * of the next g_Battle.target_record reload. */
     *(s16*)((u8*)self + 0x11C)               = 0;
-    *(s16*)((u32)g_Battle.target_record + 6) = 0;
+    *(s16*)((u8*)g_Battle.target_record + 6) = 0;
     *((u8*)g_Battle.target_record + 8)       = 0;
     g_BattleCalcStats[0]                     = g_Game.current->chr.stats;
     stats_work                               = g_Game.current;
@@ -801,16 +801,16 @@ MATCH void Battle_PartyKnockoutStart(void) {
     } else {
         g_Battle.living_party_count -= 1;
         for (i = 0; (u8)i < 8; i++) {
-            g_Game.current->status.unk_12C[(u8)i] = 0;
+            g_Game.current->status.stat_multipliers[(u8)i] = 0;
         }
         w2                 = g_Game.current;
         w2->u.turn.counter = 0;
         w2->u.turn.action_flags.value &= ~(BATTLER_ACTION_ALWAYS_HITS | BATTLER_ACTION_DAMAGE_HALVED | BATTLER_ACTION_HOLY_RESIST_ZERO | BATTLER_ACTION_SELECTION_BONUS |
                                            BATTLER_ACTION_FIRE_RESIST_ZERO | BATTLER_ACTION_CHARGING | BATTLER_ACTION_SELECTED);
-        g_GameState->charge_counter    = 0;
-        g_Game.current->status_counter = 0;
-        g_Game.current->focus_counter  = 0;
-        g_Game.current->unk_139        = 0;
+        g_GameState->charge_counter        = 0;
+        g_Game.current->status_counter     = 0;
+        g_Game.current->focus_counter      = 0;
+        g_Game.current->meditation_counter = 0;
         Battle_RescaleStats(SELF(PartyMember)->slot);
         if ((Battle_IsPartyDefeated() & BYTE_MASK) || (g_Battle.living_party_count == 0)) {
             g_Battle.outcome.result |= BATTLE_RESULT_DEFEAT;

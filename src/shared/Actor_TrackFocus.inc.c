@@ -17,7 +17,7 @@ MATCH void Actor_TrackFocus(void) {
     g_ScratchPad.vectors[0].vz = (s16)((-COORD_INT(g_Game.members[0].pos.z)) / 2);
     result                     = RotTransPers(vertex, (long*)screen, &depth, &flag);
     work                       = SELF(Actor);
-    work->unk_60               = result;
+    work->screen_depth         = result;
     work->screen_x             = screen[0];
     other                      = g_ScratchPad.screen[1];
     work->timer                = 0;

@@ -312,7 +312,7 @@ MATCH static void Area_PressSwitch18(void) {
         SYS_SetFlag(g_SaveData.scene_event_flags, 18U);
         Area_EventBegin();
         if (SYS_TestFlag(g_SaveData.scene_event_flags, 11) == 0) {
-            g_CurrentActor->unk_7E += 1;
+            g_CurrentActor->script_cursor += 1;
         }
     }
 }
@@ -324,7 +324,7 @@ MATCH static void Area_PressSwitch19(void) {
         SYS_SetFlag(g_SaveData.scene_event_flags, 19U);
         Area_EventBegin();
         if (SYS_TestFlag(g_SaveData.scene_event_flags, 11) == 0) {
-            g_CurrentActor->unk_7E += 1;
+            g_CurrentActor->script_cursor += 1;
         }
     }
 }
@@ -336,7 +336,7 @@ MATCH static void Area_PressSwitch20(void) {
         SYS_SetFlag(g_SaveData.scene_event_flags, 20U);
         Area_EventBegin();
         if (SYS_TestFlag(g_SaveData.scene_event_flags, 11) == 0) {
-            g_CurrentActor->unk_7E += 1;
+            g_CurrentActor->script_cursor += 1;
         }
     }
 }
@@ -348,7 +348,7 @@ MATCH static void Area_PressSwitch21(void) {
         SYS_SetFlag(g_SaveData.scene_event_flags, 21U);
         Area_EventBegin();
         if (SYS_TestFlag(g_SaveData.scene_event_flags, 11) == 0) {
-            g_CurrentActor->unk_7E += 1;
+            g_CurrentActor->script_cursor += 1;
         }
     }
 }
@@ -552,7 +552,7 @@ MATCH static void func_801F5088(void) {
         if (slot != GAME_NONE) {
             g_SpawnedActors[slot].header.flags                      = ACTOR_FLAG_IN_USE;
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type       = 0x28;
-            g_SpawnedActors[g_ScratchPad.cells.bytes[0]].unk_06     = 2;
+            g_SpawnedActors[g_ScratchPad.cells.bytes[0]].area_slot  = 2;
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].vx         = 0x418000;
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].selection  = 0x108000;
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].counter_18 = 0x4D8000;

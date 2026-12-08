@@ -23,10 +23,10 @@ MATCH void func_800B0118(void) {
     BattleRange* work;
     u8           table_index;
 
-    work         = SELF(BattleRange);
-    table_index  = D_800B6D00[g_Battle.dragon_form];
-    work->unk_0C = D_800B6C90[table_index].values[work->unk_08 & 0x3][0];
-    work->unk_10 = D_800B6C90[table_index].values[work->unk_08 & 0x3][1];
+    work        = SELF(BattleRange);
+    table_index = D_800B6D00[g_Battle.dragon_form];
+    work->vx    = D_800B6C90[table_index].values[work->facing & 0x3][0];
+    work->vy    = D_800B6C90[table_index].values[work->facing & 0x3][1];
 }
 
 /* func_800B0180 */
@@ -568,7 +568,7 @@ MATCH static void Battle_DrawAbilityIcon(s16 x, s16 y, u8 ability_type) {
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 832, 256) & HALF_MASK);
     sprt = GFX_CURSOR(SPRT);
     setClut(sprt, s_BattleAbilityIcon[ability_type] * 16, STAGE_PALETTE_Y + 26);
-    setRGB0(sprt, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
+    PSX_SET_NEUTRAL_RGB(sprt);
     setXY0(sprt, x, y);
     setUV0(sprt, (s_BattleAbilityIcon[ability_type] % 6) * 40, (s_BattleAbilityIcon[ability_type] / 6) * 24);
     setWH(sprt, 40, 24);

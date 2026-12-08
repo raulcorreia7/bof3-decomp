@@ -139,7 +139,7 @@ MATCH static u8 Area_StartSceneTrigger(u8 x, u8 y) {
 }
 
 MATCH static void func_801F4230(Actor* actor) {
-    switch (actor->unk_7C) {
+    switch (actor->message_id) {
         case 0xC000:
             Area_CellSetRun(&D_801F4D94, 0);
             Area_CellSetRun(&D_801F4D94 + 5, 0);

@@ -30,7 +30,7 @@ MATCH void Battle_DrawSmallNumber(s32 x, u32 y, s32 clut_index, s32 text_value) 
             packet                      = GFX_CURSOR(SPRT);
             clut                        = GetClut((clut_index & BYTE_MASK) << 4, STAGE_PALETTE_Y);
             packet->clut                = clut;
-            setRGB0(packet, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
+            PSX_SET_NEUTRAL_RGB(packet);
             setXY0(packet, x, y);
             digit      = g_UITextFormatBuffer[index];
             packet->v0 = 216;
@@ -60,7 +60,7 @@ MATCH void Battle_DrawNumber(s16 x, s16 y, u8 palette, u16 value) {
             g_UITextFormatBuffer[i] -= '0';
             prim = GFX_CURSOR(SPRT);
             setClut(prim, palette * 16, STAGE_PALETTE_Y);
-            setRGB0(prim, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
+            PSX_SET_NEUTRAL_RGB(prim);
             setXY0(prim, x, y);
             setUV0(prim, (g_UITextFormatBuffer[i] * 8) - 80, 208);
             setWH(prim, 8, 8);
@@ -81,7 +81,7 @@ MATCH void Battle_DrawDamageLabel(s32 x, s32 y, s32 palette, s32 label) {
     packet       = GFX_CURSOR(SPRT);
     clut         = GetClut((palette & BYTE_MASK) << 4, STAGE_PALETTE_Y);
     packet->clut = clut;
-    setRGB0(packet, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
+    PSX_SET_NEUTRAL_RGB(packet);
     setUV0(packet, ((label & BYTE_MASK) * 24 + 104), 208);
     setXY0(packet, x, y);
     setWH(packet, 24, 8);
@@ -193,7 +193,7 @@ MATCH void Battle_DrawGaugeBar(s32 x, s32 y, s32 width, s32 cap_width, u8 varian
     } else {
         poly->clut = GetClut(0xB0, STAGE_PALETTE_Y);
     }
-    setRGB0(poly, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
+    PSX_SET_NEUTRAL_RGB(poly);
     setXYWH(poly, x, y, width & BYTE_MASK, 7);
     if (flag == 0) {
         setUVWH(poly, 0x90, 0xD8, 7, 7);
@@ -206,7 +206,7 @@ MATCH void Battle_DrawGaugeBar(s32 x, s32 y, s32 width, s32 cap_width, u8 varian
     SetPolyFT4(poly);
     poly->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y);
     poly->clut  = GetClut(0xB0, STAGE_PALETTE_Y);
-    setRGB0(poly, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
+    PSX_SET_NEUTRAL_RGB(poly);
     setXYWH(poly, x + (width & BYTE_MASK), y, (u8)cap_width, 7);
     setUVWH(poly, 0x98, 0xD8, 7, 7);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_FT4));
@@ -226,7 +226,7 @@ MATCH void Battle_DrawStatLabel(s32 x, s32 y, s32 label) {
     sprite    = GFX_CURSOR(SPRT);
     setWH(sprite, 16, 8);
     sprite->clut = STAGE_PALETTE_CLUT;
-    setRGB0(sprite, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
+    PSX_SET_NEUTRAL_RGB(sprite);
     sprite->v0 = 216;
     sprite->u0 = texture_u;
     setXY0(sprite, x, y);
@@ -258,7 +258,7 @@ MATCH static void Battle_DrawTileSprite(s32 origin_x, s32 origin_y, s32 tile_off
     /* FAKE: retail reads g_WindowStyle as s8. */
     setClut(prim, (((LOB(g_SaveData.window_style)) * 2) + palette_index) * 16, STAGE_PALETTE_Y + 1);
     start_x = x;
-    setRGB0(prim, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
+    PSX_SET_NEUTRAL_RGB(prim);
     start_y = y;
     x += 4;
     y += 4;
@@ -288,8 +288,8 @@ MATCH static void Battle_DrawGlyph(s16 x, s16 y, u8 u, u8 v, u8 clut_x) {
     clut &= 0x3F;
     sprite = GFX_CURSOR(SPRT);
     setWH(sprite, 8, 8);
-    sprite->clut = 0x7800 | clut;
-    setRGB0(sprite, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
+    sprite->clut = STAGE_PALETTE_CLUT | clut;
+    PSX_SET_NEUTRAL_RGB(sprite);
     sprite->v0 = v;
     sprite->u0 = u;
     setXY0(sprite, x, y);

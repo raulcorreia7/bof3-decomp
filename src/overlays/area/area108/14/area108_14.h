@@ -5,6 +5,7 @@
  * and its data. Only this image includes the file. */
 
 #include "overlays/area/worlds/world02.h"
+#include "scenario/effect.h"
 #include "shared/AreaSprite.h"
 
 /* The vertex rows and the per-row transform state the stage animates. */
@@ -59,7 +60,7 @@ ASSERT_SIZE(AreaPosEntry, 0x04);
 /* Place the actor on the row of `table` that the current stage number selects. */
 #define AREA_PLACE_ACTOR(table)                                          \
     do {                                                                 \
-        u32 i = (u8)(g_PartyActors[1].unk_77 - 1);                       \
+        u32 i = (u8)(g_PartyActors[1].script_index - 1);                 \
                                                                          \
         COORD_INT(SELF(Actor)->pos.x)  = (table)[i].x;                   \
         COORD_FRAC(SELF(Actor)->pos.x) = ((table)[i].x_half != 0) << 15; \
@@ -86,27 +87,12 @@ extern AreaPosEntry D_801F637C[];
 
 extern AreaPosEntry D_801F63A0[];
 
-/* One row of the sample track the stage event steps: the twelve samples and the three weights
- * that add to them. */
-typedef struct SceneSampleTrack {
-    u8  unk_00[2];
-    u16 sample[12];
-    s16 weight[3];
-    u8  unk_20[8];
-} SceneSampleTrack;
-
-ASSERT_OFFSET(SceneSampleTrack, sample, 0x02);
-ASSERT_OFFSET(SceneSampleTrack, weight, 0x1A);
-ASSERT_SIZE(SceneSampleTrack, 0x28); /* the same 0x28 row as scena00's SceneSample */
-
-/* The staged actor rows: the event scrolls to row 1 and tints row 0. */
-
 /* The sample rows the event fades: the row count, the event flag byte and the rows. */
 typedef struct SceneSampleSet {
-    s8                count;
-    u8                unk_01[2];
-    u8                flags;
-    SceneSampleTrack* tracks;
+    s8           count;
+    u8           unk_01[2];
+    u8           flags;
+    SceneSample* tracks;
 } SceneSampleSet;
 
 ASSERT_OFFSET(SceneSampleSet, flags, 0x03);
@@ -115,20 +101,10 @@ ASSERT_SIZE(SceneSampleSet, 0x8);
 
 extern SceneSampleSet D_801F6298;
 
-/* The four trigger cells the stage event matches: the cell, the facing and the scene flag to toggle. */
-typedef struct Area108Trigger {
-    u8 x;
-    u8 y;
-    u8 facing;
-    u8 flag;
-} Area108Trigger;
-
-ASSERT_SIZE(Area108Trigger, 0x04);
-
 /* The trigger cell count the stage event walks. */
 #define AREA108_TRIGGER_COUNT 4
 
-extern Area108Trigger D_801F63CC[];
+extern SceneTrigger D_801F63CC[];
 
 void func_801F36E8(void);
 void Area_FadeActorInit(void);

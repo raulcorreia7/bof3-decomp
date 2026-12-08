@@ -52,10 +52,10 @@
 
 /* Clear the actor's three tint bytes: the row draws untinted. A bare statement
  * macro: use it as a whole statement, never under an unbraced `if`. */
-#define ACTOR_CLEAR_TINT()             \
-    SELF(Actor)->tint.bytes.rgb.r = 0; \
-    SELF(Actor)->tint.bytes.rgb.g = 0; \
-    SELF(Actor)->tint.bytes.rgb.b = 0
+#define ACTOR_CLEAR_TINT()       \
+    SELF(Actor)->tint.rgb.r = 0; \
+    SELF(Actor)->tint.rgb.g = 0; \
+    SELF(Actor)->tint.rgb.b = 0
 
 /* `flags` bits. Bit 0 marks a row the update walks; bit 1 skips queuing the row's palette pair; bit 3 marks selection
  * voices queued on the row (@source: write:SND_SEQueueSelection@0x8015D71C, read:Area_AddActor@0x8014D4E0); bit 4 takes
@@ -105,7 +105,7 @@ typedef enum ActorMode {
     ACTOR_MODE_ATTACH,         /* follows the position of another actor */
     ACTOR_MODE_FADE_WHITE,     /* runs the fade to white */
     ACTOR_MODE_FADE_BLACK,     /* runs the fade to black */
-    ACTOR_MODE_TURN,           /* turns toward unk_79 one facing at a time */
+    ACTOR_MODE_TURN,           /* turns toward target_direction one facing at a time */
     ACTOR_MODE_COUNT
 } ActorMode;
 
@@ -213,11 +213,11 @@ typedef struct Actor {
     WorldPos        pos;               /* 0x34; z integer is ground height */
     SpriteScale     scale;             /* 0x40 16.16; 0x10000 is full size */
     u8              scale_flag;        /* 0x48 - nonzero draws the sprite scaled: Area_DrawObjectSprite adds draw mode bit 4 and clips by scale; commu00 calls it the reset flag */
-    u8              unk_49;            /* 0x49 */
-    u8              unk_4A;            /* 0x4A - sprite animation: ticks left in the step; fishing prompt rows hold
+    u8              script_step_count; /* 0x49 */
+    u8              anim_delay;        /* 0x4A - sprite animation: ticks left in the step; fishing prompt rows hold
                                 *        the prompt column here */
     u8              script_record;     /* 0x4B - the script-table record index */
-    s32             unk_4C;            /* 0x4C */
+    void*           sprite_section;    /* 0x4C - pointer to sprite/palette section or linked actor */
     u8*             script;            /* 0x50 - sprite animation: the step list, (delay, frame) byte pairs
                                 *        (Script_Seek, Script_AnimStageStep); the fishing record keeps its item
                                 *        pointer here */
@@ -226,23 +226,23 @@ typedef struct Actor {
     u16             frame_cells;       /* 0x5A - sprite animation: offset of the current frame's cells in the table at
                                 *        range_54 (Area_DrawObjectSprite) */
     ActorTint       tint;              /* 0x5C */
-    s32             unk_60;            /* 0x60 */
+    s32             screen_depth;      /* 0x60 - RotTransPers depth / focus track result */
     Angle3          angle;             /* 0x64 */
     ActorVoiceFlags voice_flags;       /* 0x70 - see ActorVoiceFlags */
     u8              interaction_flags; /* 0x74 - ActorInteractionFlags */
     u8              timer_75;          /* 0x75 */
     u8              pad_76;            /* 0x76 */
-    u8              unk_77;            /* 0x77 */
-    u8              unk_78;            /* 0x78 - commu00 names this variant_state, area008 its
+    u8              script_index;      /* 0x77 */
+    u8              move_mode;         /* 0x78 - commu00 names this variant_state, area008 its
                                 *        state_78 */
-    u8              unk_79;            /* 0x79 */
+    u8              target_direction;  /* 0x79 */
     u8              callback_index;    /* 0x7A - index of the scenario callback table; 0xFF is none */
     u8              move_timer;        /* 0x7B - walk-burst frames left (actor_wander); counts down, at 0 the next move is picked */
-    u16             unk_7C;            /* 0x7C - 16-bit signal; commu00 calls it the label id */
-    u16             unk_7E;            /* 0x7E */
+    u16             message_id;        /* 0x7C - 16-bit signal; commu00 calls it the label id */
+    u16             script_cursor;     /* 0x7E */
     s32             walk_dest_x;       /* 0x80 - x the walk ends at */
     s32             walk_dest_y;       /* 0x84 - y the walk ends at */
-    u32             unk_88;            /* 0x88 */
+    u32             best_dist_sq;      /* 0x88 */
     ActorTail       ext;               /* 0x8C - see ActorTail */
     u16             roll_90;           /* 0x90 */
     u8              fish_row;          /* 0x92 - the pond row a fish swims in, 0-3; the
@@ -250,7 +250,7 @@ typedef struct Actor {
                                 *        (area030/04 func_801DE5EC, func_801E03F8) */
     u8              fade_slot;         /* 0x93 - the palette fade slot GFX_PaletteAllocFade returned for the actor's script tint and fade ops */
     u8              action_index;      /* 0x94 - bits 0-6: row of the area action table the actor runs, 0x7F none; bit 7: the action ran once */
-    u8              unk_95;            /* 0x95 */
+    u8              selector_context;  /* 0x95 */
     u8              pad_96[0x02];      /* 0x96-0x97 */
 } Actor;
 
@@ -267,64 +267,72 @@ ASSERT_OFFSET(Actor, tint, 0x5C);
 ASSERT_OFFSET(Actor, angle, 0x64);
 ASSERT_OFFSET(Actor, voice_flags, 0x70);
 ASSERT_OFFSET(Actor, interaction_flags, 0x74);
-ASSERT_OFFSET(Actor, unk_77, 0x77);
+ASSERT_OFFSET(Actor, script_index, 0x77);
 ASSERT_OFFSET(Actor, callback_index, 0x7A);
-ASSERT_OFFSET(Actor, unk_7C, 0x7C);
+ASSERT_OFFSET(Actor, message_id, 0x7C);
 ASSERT_OFFSET(Actor, walk_dest_x, 0x80);
 ASSERT_OFFSET(Actor, walk_dest_y, 0x84);
-ASSERT_OFFSET(Actor, unk_88, 0x88);
+ASSERT_OFFSET(Actor, best_dist_sq, 0x88);
 ASSERT_OFFSET(Actor, ext, 0x8C);
 ASSERT_OFFSET(Actor, fish_row, 0x92);
 ASSERT_SIZE(Actor, ACTOR_SIZE);
 
+/* The shared 0x74-byte actor prefix used by Actor and ScrollActor. */
+typedef struct ActorBase {
+    TaskHeader      header;            /* 0x00 */
+    u8              vars[4];           /* 0x03 */
+    u8              option_flags;      /* 0x07 */
+    u8              direction;         /* 0x08 */
+    u8              timer;             /* 0x09 */
+    u8              counter;           /* 0x0A */
+    ActorRole       param;             /* 0x0B */
+    Vec3S32         vel;               /* 0x0C */
+    s32             args[2];           /* 0x18 */
+    s32             gravity;           /* 0x20 */
+    u8              active_flags;      /* 0x24 */
+    u8              sheet_page;        /* 0x25 */
+    u8              sheet_row;         /* 0x26 */
+    u8              clut_select;       /* 0x27 */
+    u8              palette_8bit;      /* 0x28 */
+    u8              draw_layer;        /* 0x29 */
+    u8              mirror;            /* 0x2A */
+    u8              rotation;          /* 0x2B */
+    u16             script_section;    /* 0x2C */
+    u16             screen_x;          /* 0x2E */
+    s16             screen_y;          /* 0x30 */
+    s16             sort_key;          /* 0x32 */
+    WorldPos        pos;               /* 0x34 */
+    SpriteScale     scale;             /* 0x40 */
+    u8              scale_flag;        /* 0x48 */
+    u8              script_step_count; /* 0x49 */
+    u8              anim_delay;        /* 0x4A */
+    u8              script_record;     /* 0x4B */
+    void*           sprite_section;    /* 0x4C */
+    u8*             script;            /* 0x50 */
+    ActorRange      range_54;          /* 0x54 */
+    u16             script_pc;         /* 0x58 */
+    u16             frame_cells;       /* 0x5A */
+    ActorTint       tint;              /* 0x5C */
+    s32             screen_depth;      /* 0x60 */
+    Angle3          angle;             /* 0x64 */
+    ActorVoiceFlags voice_flags;       /* 0x70 */
+} ActorBase;
+
+ASSERT_OFFSET(ActorBase, direction, 0x08);
+ASSERT_OFFSET(ActorBase, vel, 0x0C);
+ASSERT_OFFSET(ActorBase, pos, 0x34);
+ASSERT_OFFSET(ActorBase, tint, 0x5C);
+ASSERT_OFFSET(ActorBase, voice_flags, 0x70);
+ASSERT_SIZE(ActorBase, 0x74);
+
 /* The scroll script's 0x80-byte actor record (D_80143F48, ends flush before g_SpawnedActors):
- * the shared 0x74-byte Actor prefix plus an embedded ScriptState at +0x74, without Actor's 0x80..0x97 walk tail. */
+ * the shared 0x74-byte ActorBase prefix plus an embedded ScriptState at +0x74, without Actor's 0x80..0x97 walk tail. */
 typedef struct ScrollActor {
-    TaskHeader      header;         /* 0x00 */
-    u8              vars[4];        /* 0x03 */
-    u8              option_flags;   /* 0x07 */
-    u8              direction;      /* 0x08 */
-    u8              timer;          /* 0x09 */
-    u8              counter;        /* 0x0A */
-    ActorRole       param;          /* 0x0B */
-    Vec3S32         vel;            /* 0x0C */
-    s32             args[2];        /* 0x18 */
-    s32             gravity;        /* 0x20 */
-    u8              active_flags;   /* 0x24 */
-    u8              sheet_page;     /* 0x25 */
-    u8              sheet_row;      /* 0x26 */
-    u8              clut_select;    /* 0x27 */
-    u8              palette_8bit;   /* 0x28 */
-    u8              draw_layer;     /* 0x29 */
-    u8              mirror;         /* 0x2A */
-    u8              rotation;       /* 0x2B */
-    u16             script_section; /* 0x2C */
-    u16             screen_x;       /* 0x2E */
-    s16             screen_y;       /* 0x30 */
-    s16             sort_key;       /* 0x32 */
-    WorldPos        pos;            /* 0x34 - aliases g_PartyPos */
-    SpriteScale     scale;          /* 0x40 */
-    u8              scale_flag;     /* 0x48 */
-    u8              unk_49;         /* 0x49 */
-    u8              unk_4A;         /* 0x4A */
-    u8              script_record;  /* 0x4B */
-    s32             unk_4C;         /* 0x4C */
-    u8*             script;         /* 0x50 */
-    ActorRange      range_54;       /* 0x54 */
-    u16             script_pc;      /* 0x58 */
-    u16             frame_cells;    /* 0x5A */
-    ActorTint       tint;           /* 0x5C */
-    s32             unk_60;         /* 0x60 */
-    Angle3          angle;          /* 0x64 */
-    ActorVoiceFlags voice_flags;    /* 0x70 */
-    ScriptState     script_state;   /* 0x74 */
+    ActorBase   base;         /* 0x00; base.pos aliases g_PartyPos */
+    ScriptState script_state; /* 0x74 */
 } ScrollActor;
 
-ASSERT_OFFSET(ScrollActor, direction, 0x08);
-ASSERT_OFFSET(ScrollActor, vel, 0x0C);
-ASSERT_OFFSET(ScrollActor, pos, 0x34);
-ASSERT_OFFSET(ScrollActor, tint, 0x5C);
-ASSERT_OFFSET(ScrollActor, voice_flags, 0x70);
+ASSERT_OFFSET(ScrollActor, base, 0x00);
 ASSERT_OFFSET(ScrollActor, script_state, 0x74);
 ASSERT_SIZE(ScrollActor, 0x80);
 
@@ -355,6 +363,21 @@ extern Actor  g_Actors[ACTOR_COUNT];
 #define PARTY_ACTOR_COUNT 4
 /* D_80147A58 */
 extern Actor g_PartyActors[PARTY_ACTOR_COUNT];
+
+/* The 34 contiguous actors in resident RAM (g_Actors[30] followed immediately by g_PartyActors[4]). */
+typedef union ActorPool {
+    Actor all[ACTOR_COUNT + PARTY_ACTOR_COUNT];
+
+    struct {
+        Actor area[ACTOR_COUNT];
+        Actor party[PARTY_ACTOR_COUNT];
+    } split;
+} ActorPool;
+
+ASSERT_SIZE(ActorPool, (ACTOR_COUNT + PARTY_ACTOR_COUNT) * ACTOR_SIZE);
+
+/* D_80146888 */
+extern ActorPool g_ActorPool;
 
 /* D_80147CB8 */
 extern ActorTurnRamp g_ActorTurnRamps[ACTOR_TURN_RAMP_COUNT];

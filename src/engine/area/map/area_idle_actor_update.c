@@ -106,7 +106,7 @@ MATCH u8 func_801BC760(void) {
                 g_GameState->status.field.flags.unsigned_value &= 0xFE;
                 g_GameState->status.field.flags.unsigned_value |= g_Game.members[0].status.field.flags.unsigned_value & 1;
                 COORD_INT(SELF(Actor)->pos.z) = Area_HeightRead(cell_x, cell_y);
-                SELF(Actor)->draw_layer       = g_Game.members[0].unk_29;
+                SELF(Actor)->draw_layer       = g_Game.members[0].draw_layer;
                 SELF(Actor)->header.mode      = 2;
                 SELF(Actor)->header.step      = 2;
                 return 0xFF;
@@ -344,7 +344,7 @@ MATCH void func_801BD5A4(void) {
             if (SELF(Actor)->param.value != GAME_NONE) {
                 g_SpawnedActors[SELF(Actor)->param.actor_slot].header.flags = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[SELF(Actor)->param.actor_slot].type         = 6;
-                g_SpawnedActors[SELF(Actor)->param.actor_slot].unk_06       = 1;
+                g_SpawnedActors[SELF(Actor)->param.actor_slot].area_slot    = 1;
                 tail                                                        = SELF(Actor);
                 ids                                                         = (u8*)g_Game.current;
                 g_SpawnedActors[tail->param.actor_slot].vx                  = 0;

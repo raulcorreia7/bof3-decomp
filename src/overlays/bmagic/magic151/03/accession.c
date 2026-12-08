@@ -133,8 +133,8 @@ MATCH static void BMagic_AccessionSoloShow(void) {
         saved  = SELF(PartyMember);
         g_Self = &g_Game.members[g_Battle.active_battler];
         GFX_PaletteFreeFadeTarget(g_Self);
-        s_BattleBattlerTemplates[g_Battle.active_battler].unk_27 = g_Game.members[g_Battle.active_battler].unk_27;
-        GFX_PaletteLoad((SELF(PartyMember)->slot << 6) + BATTLE_ACTION_BLOCK_TABLE, g_Battle.unk_D6[3]);
+        s_BattleBattlerTemplates[g_Battle.active_battler].clut_select = g_Game.members[g_Battle.active_battler].clut_select;
+        GFX_PaletteLoad((SELF(PartyMember)->slot << 6) + BATTLE_ACTION_BLOCK_TABLE, g_Battle.dragon_palette);
         Battle_StartStatusFade(g_Game.members[g_Battle.active_battler].chr.status);
         GFX_PaletteUploadRows();
         Script_Request((SELF(PartyMember)->facing + 4) & BYTE_MASK);
@@ -203,7 +203,7 @@ MATCH static void BMagic_AccessionMerge(void) {
             GFX_PaletteFreeFadeTarget(&g_Game.members[i]);
             s_BattleBattlerTemplates[i].u.turn.command.type       = BATTLE_COMMAND_EXAMINE;
             s_BattleBattlerTemplates[i].u.turn.damage_flags.value = 0;
-            s_BattleBattlerTemplates[i].unk_27                    = g_Game.members[i].unk_27;
+            s_BattleBattlerTemplates[i].clut_select               = g_Game.members[i].clut_select;
             func_801DDFEC(i);
             func_801DD14C(i);
         }
@@ -228,7 +228,7 @@ MATCH static void BMagic_AccessionMerge(void) {
         if (g_Game.members[i].header.flags & 1) {
             UI_PanelOpenTask(i + 0xD, 3);
             D_80148332[i + 0xD].mode_00 = 5;
-            D_80148332[i + 0xD].unk_01  = 0;
+            D_80148332[i + 0xD].state   = 0;
             index                       = g_Game.members[i].facing * 2 + g_Game.members[i].chr.character_id * 8;
             panel_x                     = g_Game.members[i].screen_x.value + D_801EB0B0[index];
             panel_x                     = D_801EAEA4[(g_Battle.scroll_dir & 0xFE) ^ 0x2] + panel_x;
@@ -237,8 +237,8 @@ MATCH static void BMagic_AccessionMerge(void) {
             panel_y                     = g_Game.members[i].screen_y.value + D_801EB0B1[index] + 0xC;
             D_80148332[i + 0xD].y_04    = panel_y;
             D_80148332[i + 0xD].battler = i;
-            D_80148332[i + 0xD].unk_06  = 0;
-            D_80148332[i + 0xD].unk_07  = 0;
+            D_80148332[i + 0xD].w       = 0;
+            D_80148332[i + 0xD].h       = 0;
         }
     }
     D_80148332[1].x_02    = 0x70;
@@ -249,7 +249,7 @@ MATCH static void BMagic_AccessionMerge(void) {
     func_801DE190(SELF(PartyMember)->slot);
     SELF(PartyMember)->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
     Party_MemberLoadSprite(D_80181B34[g_SaveData.emi_loaded_character_index][0], 0);
-    GFX_PaletteLoad(GAME_PALETTE_STAGE + SELF(PartyMember)->slot * 0x40, g_Battle.unk_D6[3]);
+    GFX_PaletteLoad(GAME_PALETTE_STAGE + SELF(PartyMember)->slot * 0x40, g_Battle.dragon_palette);
     Battle_StartStatusFade(g_Game.members[g_Battle.active_battler].chr.status);
     GFX_PaletteUploadRows();
     Script_Request((u8)(SELF(PartyMember)->facing + 4));
@@ -389,17 +389,17 @@ MATCH void BMagic_AccessionDomeStart(void) {
     PartyMember* actor = g_BattleEffectBattler;
     s32          z;
 
-    work->pos.x.fixed                   = actor->pos.x.fixed;
-    work->pos.y.fixed                   = actor->pos.y.fixed;
-    z                                   = actor->pos.z.fixed;
-    work->tint.bytes.rgb.r              = 0x10;
-    work->pos.z.fixed                   = z;
-    SELF(PartyMember)->tint.bytes.rgb.g = 0x10;
-    SELF(PartyMember)->tint.bytes.rgb.b = 0x24;
-    SELF(PartyMember)->pick.variant     = 0;
-    SELF(PartyMember)->param.timer      = 0;
-    SELF(PartyMember)->arg.count        = 0;
-    SELF(PartyMember)->timer            = 30;
+    work->pos.x.fixed               = actor->pos.x.fixed;
+    work->pos.y.fixed               = actor->pos.y.fixed;
+    z                               = actor->pos.z.fixed;
+    work->tint.rgb.r                = 0x10;
+    work->pos.z.fixed               = z;
+    SELF(PartyMember)->tint.rgb.g   = 0x10;
+    SELF(PartyMember)->tint.rgb.b   = 0x24;
+    SELF(PartyMember)->pick.variant = 0;
+    SELF(PartyMember)->param.timer  = 0;
+    SELF(PartyMember)->arg.count    = 0;
+    SELF(PartyMember)->timer        = 30;
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -438,8 +438,8 @@ MATCH void BMagic_AccessionDomeSpawnRays(void) {
 MATCH void BMagic_AccessionDomeDim(void) {
     u8 count;
 
-    count                               = SELF(PartyMember)->tint.bytes.rgb.r - 1;
-    SELF(PartyMember)->tint.bytes.rgb.r = count;
+    count                         = SELF(PartyMember)->tint.rgb.r - 1;
+    SELF(PartyMember)->tint.rgb.r = count;
     if ((s8)count == 8) {
         SELF(PartyMember)->header.step += 1;
     }
@@ -450,12 +450,12 @@ MATCH void BMagic_AccessionDomeEnd(void) {
     s8 count;
     u8 count_next;
 
-    count = SELF(PartyMember)->tint.bytes.rgb.r;
+    count = SELF(PartyMember)->tint.rgb.r;
     if (count != 0) {
-        SELF(PartyMember)->tint.bytes.rgb.r = count - 1;
+        SELF(PartyMember)->tint.rgb.r = count - 1;
     }
-    count_next                          = SELF(PartyMember)->tint.bytes.rgb.g - 1;
-    SELF(PartyMember)->tint.bytes.rgb.g = count_next;
+    count_next                    = SELF(PartyMember)->tint.rgb.g - 1;
+    SELF(PartyMember)->tint.rgb.g = count_next;
     if ((count_next << 0x18) == 0) {
         g_BattleEffectBattler->param.timer -= 1;
         Effect_Reset();
@@ -476,7 +476,7 @@ MATCH static void BMagic_AccessionDrawDome(void) {
     u8       ring;
     u8       i;
 
-    g_ScratchPad.cells.halves[5] = (s8)SELF(PartyMember)->tint.bytes.rgb.r * 15;
+    g_ScratchPad.cells.halves[5] = (s8)SELF(PartyMember)->tint.rgb.r * 15;
     g_ScratchPad.cells.halves[0] = SELF(PartyMember)->arg.count * 16;
     g_ScratchPad.cells.halves[1] = FIXED_MUL(rsin(ANGLE_90), g_ScratchPad.cells.halves[0]);
     g_ScratchPad.cells.halves[3] = FIXED_MUL(rcos(ANGLE_90), g_ScratchPad.cells.halves[0]);
@@ -529,13 +529,13 @@ MATCH static void BMagic_AccessionDrawFlare(void) {
     s32      y;
     u8       i;
 
-    g_ScratchPad.cells.halves[5] = (s8)SELF(PartyMember)->tint.bytes.rgb.g * 12;
-    g_ScratchPad.cells.halves[6] = (s8)SELF(PartyMember)->tint.bytes.rgb.g * 8;
+    g_ScratchPad.cells.halves[5] = (s8)SELF(PartyMember)->tint.rgb.g * 12;
+    g_ScratchPad.cells.halves[6] = (s8)SELF(PartyMember)->tint.rgb.g * 8;
     g_ScratchPad.cells.halves[0] = SELF(PartyMember)->arg.count * 16;
     g_ScratchPad.cells.halves[2] = FIXED_MUL(rsin(ANGLE_90), g_ScratchPad.cells.halves[0]);
     g_ScratchPad.cells.halves[4] = FIXED_MUL(rcos(ANGLE_90), g_ScratchPad.cells.halves[0]);
     g_ScratchPad.cells.halves[0] = SELF(PartyMember)->arg.count * 18;
-    g_ScratchPad.cells.halves[7] = ((s8)SELF(PartyMember)->tint.bytes.rgb.b + RANDOM_MASK(3)) * 32;
+    g_ScratchPad.cells.halves[7] = ((s8)SELF(PartyMember)->tint.rgb.b + RANDOM_MASK(3)) * 32;
     g_ScratchPad.cells.halves[1] = FIXED_MUL(rsin(g_ScratchPad.cells.halves[7]), g_ScratchPad.cells.halves[0]);
     g_ScratchPad.cells.halves[3] = FIXED_MUL(rcos(g_ScratchPad.cells.halves[7]), g_ScratchPad.cells.halves[0]);
     g_ScratchPadVectors[1].vx    = FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[1]);
@@ -600,7 +600,7 @@ MATCH void BMagic_AccessionRayStart(void) {
     SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
     value                          = RANDOM_MASK(0x1F);
     member                         = SELF(PartyMember);
-    member->tint.bytes.rgb.r       = 0x10;
+    member->tint.rgb.r             = 0x10;
     member->vars[0]                = value;
     SELF(PartyMember)->param.timer = 0;
     SELF(PartyMember)->arg.count   = 0;
@@ -625,9 +625,9 @@ MATCH void BMagic_AccessionRayFade(void) {
     PartyMember* work;
     s8           timer;
 
-    work                   = SELF(PartyMember);
-    timer                  = work->tint.bytes.rgb.r - 2;
-    work->tint.bytes.rgb.r = timer;
+    work             = SELF(PartyMember);
+    timer            = work->tint.rgb.r - 2;
+    work->tint.rgb.r = timer;
     if (timer == 0) {
         work              = g_BattleEffectBattler;
         work->param.timer = work->param.timer - 1;
@@ -645,7 +645,7 @@ MATCH static void BMagic_AccessionDrawRay(u8 azimuth, u8 polar) {
     s32      y;
     u8       i;
 
-    g_ScratchPad.cells.halves[5] = (s8)SELF(PartyMember)->tint.bytes.rgb.r * 12;
+    g_ScratchPad.cells.halves[5] = (s8)SELF(PartyMember)->tint.rgb.r * 12;
     g_ScratchPad.cells.halves[0] = 0x200;
     g_ScratchPad.cells.halves[1] = FIXED_MUL(rsin(polar << 4), g_ScratchPad.cells.halves[0]);
     setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(azimuth << 4), g_ScratchPad.cells.halves[1]), FIXED_MUL(rcos(azimuth << 4), g_ScratchPad.cells.halves[1]),

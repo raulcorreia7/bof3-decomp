@@ -180,8 +180,8 @@ MATCH void Scene_TeepoMyriaFightsRun(void) {
             }
             for (i = 0; i < ACTOR_COUNT; i++) {
                 if (func_801ACE9C(g_Actors[i].script_section) == 0x308) {
-                    g_Actors[i].unk_77 = 0x24;
-                    g_Actors[i].unk_7E = 0;
+                    g_Actors[i].script_index  = 0x24;
+                    g_Actors[i].script_cursor = 0;
                     break;
                 }
             }
@@ -240,7 +240,7 @@ MATCH static void Scene_FadeToGrayscale(u32 mode) {
     u8   row;
     u16  col;
     u16* row_base;
-    u32  palette;
+    uptr palette;
     u16  color;
     u16  red;
     u16  green;
@@ -249,7 +249,7 @@ MATCH static void Scene_FadeToGrayscale(u32 mode) {
     u16  flag;
 
     row     = 0;
-    palette = (u32)g_AreaPaletteCopy;
+    palette = (uptr)g_AreaPaletteCopy;
     do {
         if (row != 11) {
             col      = 0;

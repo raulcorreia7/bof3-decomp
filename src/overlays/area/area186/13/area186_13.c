@@ -84,14 +84,14 @@ MATCH static void func_801F2E58(s32 state) {
     g_AreaCameraAngle.vy = 0;
     mode                 = 1;
     if ((u8)state == 0) {
-        g_PartyActors[0].pos.x.fixed = TO_COORD(4) + COORD_HALF;
-        g_AreaFocus.y.fixed          = TO_COORD(10);
-        g_PartyActors[0].unk_77      = 1;
-        mode                         = 0;
+        g_PartyActors[0].pos.x.fixed  = TO_COORD(4) + COORD_HALF;
+        g_AreaFocus.y.fixed           = TO_COORD(10);
+        g_PartyActors[0].script_index = 1;
+        mode                          = 0;
     } else {
-        g_PartyActors[0].pos.x.fixed = TO_COORD(4) + COORD_HALF;
-        g_AreaFocus.y.fixed          = TO_COORD(100);
-        g_PartyActors[0].unk_77      = 2;
+        g_PartyActors[0].pos.x.fixed  = TO_COORD(4) + COORD_HALF;
+        g_AreaFocus.y.fixed           = TO_COORD(100);
+        g_PartyActors[0].script_index = 2;
     }
     Area_ScrollStartRoute(mode);
     g_SaveData.scene_event_timer = 0x96;

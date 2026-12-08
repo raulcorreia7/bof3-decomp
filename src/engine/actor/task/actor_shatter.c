@@ -258,7 +258,7 @@ MATCH void Actor_DebrisBurstStart(void) {
             g_SpawnedActors[index].header.flags = ACTOR_FLAG_IN_USE;
             g_SpawnedActors[index].type         = 0x34;
             g_SpawnedActors[index].header.step  = 2;
-            g_SpawnedActors[index].unk_06       = i;
+            g_SpawnedActors[index].area_slot    = i;
             work                                = SELF(Actor);
             g_SpawnedActors[index].pos.x.fixed  = work->pos.x.fixed;
             g_SpawnedActors[index].pos.y.fixed  = work->pos.y.fixed;
@@ -398,18 +398,18 @@ MATCH void Actor_DebrisHopStart(void) {
     Actor* flags;
 
     Area_SceneSelectRecord(0x18);
-    SELF(Actor)->active_flags       = 0;
-    SELF(Actor)->mirror             = 0;
-    work                            = SELF(Actor);
-    work->rotation                  = (work->rotation + 1);
-    SELF(Actor)->scale_flag         = 0;
-    state                           = SELF(Actor);
-    state->tint.steps.delta.r       = 0;
-    other                           = SELF(Actor);
-    state->vel.z                    = 64;
-    state->gravity                  = -8;
-    other->tint.steps.delta.g       = 0;
-    SELF(Actor)->tint.steps.delta.b = 0;
+    SELF(Actor)->active_flags = 0;
+    SELF(Actor)->mirror       = 0;
+    work                      = SELF(Actor);
+    work->rotation            = (work->rotation + 1);
+    SELF(Actor)->scale_flag   = 0;
+    state                     = SELF(Actor);
+    state->tint.delta.r       = 0;
+    other                     = SELF(Actor);
+    state->vel.z              = 64;
+    state->gravity            = -8;
+    other->tint.delta.g       = 0;
+    SELF(Actor)->tint.delta.b = 0;
     Script_Select(8);
     flags              = SELF(Actor);
     flags->header.step = (flags->header.step + 1);
@@ -549,14 +549,14 @@ MATCH void Actor_DebrisFallStart(void) {
     SELF(Actor)->rotation     = (SELF(Actor)->rotation + 1);
     SELF(Actor)->scale_flag   = 0;
 
-    work                    = SELF(Actor);
-    work->tint.bytes.rgb.r  = 0;
-    other                   = SELF(Actor);
-    work->vel.z             = 0;
-    work->gravity           = -8;
-    other->tint.bytes.rgb.g = 0;
+    work              = SELF(Actor);
+    work->tint.rgb.r  = 0;
+    other             = SELF(Actor);
+    work->vel.z       = 0;
+    work->gravity     = -8;
+    other->tint.rgb.g = 0;
 
-    SELF(Actor)->tint.bytes.rgb.b = 0;
+    SELF(Actor)->tint.rgb.b = 0;
     Script_Select(9);
 
     SELF(Actor)->header.step = (SELF(Actor)->header.step + 1);
@@ -603,14 +603,14 @@ MATCH void Actor_DebrisDriftStart(void) {
     SELF(Actor)->rotation     = (SELF(Actor)->rotation + 1);
     SELF(Actor)->scale_flag   = 1;
 
-    work                          = SELF(Actor);
-    work->tint.bytes.rgb.r        = 0;
-    other                         = SELF(Actor);
-    work->vel.y                   = -0x2000;
-    work->vel.x                   = 0;
-    work->vel.z                   = 64;
-    other->tint.bytes.rgb.g       = 0;
-    SELF(Actor)->tint.bytes.rgb.b = 0;
+    work                    = SELF(Actor);
+    work->tint.rgb.r        = 0;
+    other                   = SELF(Actor);
+    work->vel.y             = -0x2000;
+    work->vel.x             = 0;
+    work->vel.z             = 64;
+    other->tint.rgb.g       = 0;
+    SELF(Actor)->tint.rgb.b = 0;
     Script_Select(0);
     SELF(Actor)->header.step = (SELF(Actor)->header.step + 1);
 }

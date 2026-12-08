@@ -219,7 +219,7 @@ MATCH static void BMagic_SilenceDrawColumn(s32 phase) {
         }
         setRGB0(prim, g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2]);
         setRGB1(prim, g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2]);
-        prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x3C0, 0x100);
+        prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, 0x100);
         prim->clut  = GetClut(0, 0x1FA);
         setUV4(prim, 0, (i * 8 + SELF(PartyMember)->pick.variant * 2) & 0x1F, 8, (i * 8 + SELF(PartyMember)->pick.variant * 2) & 0x1F, 0, ((i * 8 + SELF(PartyMember)->pick.variant * 2) & 0x1F) + 8, 8,
                ((i * 8 + SELF(PartyMember)->pick.variant * 2) & 0x1F) + 8);

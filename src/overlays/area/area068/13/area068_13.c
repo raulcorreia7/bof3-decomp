@@ -455,7 +455,7 @@ MATCH static void Area_RunSubStep(void) {
 MATCH void func_801F3B5C(void) {
     SELF(Actor)->counter = 0x10;
     SELF(Actor)->vars[1] = 1;
-    g_Game.current->u.field.unk_122 -= 2;
+    g_Game.current->u.field.slide_counter -= 2;
 }
 
 /* Shared code, placed here for link order. */
@@ -473,7 +473,7 @@ MATCH static void Area_UpdateSubStep_801F3C2C(void) {
 MATCH static void func_801F3C70(void) {
     SELF(Actor)->counter = 0x10;
     SELF(Actor)->vars[1] = 1;
-    g_Game.current->u.field.unk_122 -= 2;
+    g_Game.current->u.field.slide_counter -= 2;
 }
 
 /* Shared code, placed here for link order. */
@@ -536,14 +536,14 @@ MATCH static s32 func_801F3F48(void) {
     FAKE_REG(s32, base, "v1");
 
     Game_SetScriptActive();
-    record1              = g_ScriptWorkRecord;
-    request              = 4;
-    record1->header.mode = request;
-    record2              = g_ScriptWorkRecord;
-    record2->unk_77      = 5;
-    record               = g_ScriptWorkRecord;
-    base                 = (s32)g_Actors;
-    record->unk_7E       = 0;
+    record1               = g_ScriptWorkRecord;
+    request               = 4;
+    record1->header.mode  = request;
+    record2               = g_ScriptWorkRecord;
+    record2->script_index = 5;
+    record                = g_ScriptWorkRecord;
+    base                  = (s32)g_Actors;
+    record->script_cursor = 0;
     AREA_WRITE_SCRIPT_RECORD_INDEX(record, base, part, step);
     step                             = 3;
     g_SaveData.scene_event.mode      = request;

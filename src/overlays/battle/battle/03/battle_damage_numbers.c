@@ -5,9 +5,9 @@ static void Battle_DrawRollingDigits(u8 palette);
 
 /* func_801E5CA4 */
 MATCH void Battle_UpdateDamageNumber(void) {
-    BattleDamageNumberStepHandlers handlers;
-    BattleEffect*                  slot;
-    BattleEffect*                  work;
+    StepHandlers5 handlers;
+    BattleEffect* slot;
+    BattleEffect* work;
 
     handlers = g_BattleDamageNumberStepHandlers;
     handlers.steps[D_801EC2E0->header.mode]();
@@ -62,11 +62,11 @@ MATCH void Battle_StartDamageNumber(void) {
         u32 x_index;
         u32 y_index;
 
-        x_index                = (source->facing * 2) + (source->unk_2C.value * 8);
+        x_index                = (source->facing * 2) + (source->script_section.value * 8);
         x_offset               = g_BattlePanelOffsets[x_index];
         COORD_INT(slot->pos.x) = source->screen_x.value + (s8)x_offset;
         source                 = slot->target.party;
-        y_index                = (source->facing * 2) + (source->unk_2C.value * 8);
+        y_index                = (source->facing * 2) + (source->script_section.value * 8);
         offset                 = (g_BattlePanelOffsets + 1)[y_index];
     } else {
         type                   = source->slot - BATTLE_PARTY_CHARACTERS_COUNT;

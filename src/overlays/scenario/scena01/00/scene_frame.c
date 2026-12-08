@@ -231,8 +231,7 @@ MATCH static void Scene_DrawSunsetGlow(void) {
     s32      tpage;
 
     tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256);
-    GFX_SET_DRAW_MODE(tpage);
-    GFX_AddPrim(GFX_LAYER_EFFECT, sizeof(DR_MODE));
+    GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT, tpage);
     prim = GFX_CURSOR(POLY_F4);
     SetPolyF4(prim);
     PSX_SET_SEMI_TRANSPARENT(prim);

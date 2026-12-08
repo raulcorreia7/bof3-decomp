@@ -58,9 +58,9 @@ MATCH static void BMagic_SacrificeInit(void) {
     *g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW]    = 0;
     g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW][16] = 0;
     g_GfxPalettePending                              = 1;
-    SELF(PartyMember)->unk_27                        = Battle_CopyCellPalette(g_BattleEffectBattler);
-    SELF(PartyMember)->unk_28                        = g_BattleEffectBattler->unk_28;
-    SELF(PartyMember)->unk_24                        = g_BattleEffectBattler->unk_24;
+    SELF(PartyMember)->clut_select                   = Battle_CopyCellPalette(g_BattleEffectBattler);
+    SELF(PartyMember)->palette_8bit                  = g_BattleEffectBattler->palette_8bit;
+    SELF(PartyMember)->active_flags                  = g_BattleEffectBattler->active_flags;
     Battle_SetCellPaletteStp(SELF(PartyMember));
     g_BattleEffectBattler->header.flags |= PARTY_MEMBER_FLAG_HANDLER_BUSY;
 }
@@ -278,7 +278,7 @@ MATCH static void BMagic_SacrificeCloneUpdate(void) {
 
 /* func_801EFFE8 */
 MATCH static void BMagic_SacrificeCloneStart(void) {
-    SELF(PartyMember)->unk_27 = g_BattleEffectBattler->unk_27;
+    SELF(PartyMember)->clut_select = g_BattleEffectBattler->clut_select;
     SELF(PartyMember)->header.step++;
 }
 
@@ -290,10 +290,10 @@ MATCH static void BMagic_SacrificeCloneHide(void) {
     PartyMember* work;
     PartyMember* source;
 
-    SELF(PartyMember)->tint.bytes.rgb.r -= 16;
-    SELF(PartyMember)->tint.bytes.rgb.g -= 16;
-    SELF(PartyMember)->tint.bytes.rgb.b -= 16;
-    if ((s8)SELF(PartyMember)->tint.bytes.rgb.r == -128) {
+    SELF(PartyMember)->tint.rgb.r -= 16;
+    SELF(PartyMember)->tint.rgb.g -= 16;
+    SELF(PartyMember)->tint.rgb.b -= 16;
+    if ((s8)SELF(PartyMember)->tint.rgb.r == -128) {
         work   = SELF(PartyMember);
         source = g_BattleEffectBattler;
         WorldPos_Copy(&work->pos, &source->pos);
@@ -303,13 +303,13 @@ MATCH static void BMagic_SacrificeCloneHide(void) {
 
 /* func_801F0178 */
 MATCH static void BMagic_SacrificeCloneShow(void) {
-    SELF(PartyMember)->tint.bytes.rgb.r += 0x10;
-    SELF(PartyMember)->tint.bytes.rgb.g += 0x10;
-    SELF(PartyMember)->tint.bytes.rgb.b += 0x10;
-    if ((s8)SELF(PartyMember)->tint.bytes.rgb.r == 0) {
+    SELF(PartyMember)->tint.rgb.r += 0x10;
+    SELF(PartyMember)->tint.rgb.g += 0x10;
+    SELF(PartyMember)->tint.rgb.b += 0x10;
+    if ((s8)SELF(PartyMember)->tint.rgb.r == 0) {
         SELF(PartyMember)->header.flags &= ~ACTOR_FLAG_SEMI_TRANSPARENT;
-        SELF(PartyMember)->tint.bytes.flags = 0;
-        SELF(PartyMember)->arg.count        = 8;
+        SELF(PartyMember)->tint.rgb.flags = 0;
+        SELF(PartyMember)->arg.count      = 8;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -362,10 +362,10 @@ MATCH static void BMagic_SacrificeCloneHold(void) {
     SELF(PartyMember)->arg.count = count;
     if (!(count & BYTE_MASK)) {
         SELF(PartyMember)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
-        SELF(PartyMember)->tint.bytes.flags = 1;
-        SELF(PartyMember)->tint.bytes.rgb.r = 0;
-        SELF(PartyMember)->tint.bytes.rgb.g = 0;
-        SELF(PartyMember)->tint.bytes.rgb.b = 0;
+        SELF(PartyMember)->tint.rgb.flags = 1;
+        SELF(PartyMember)->tint.rgb.r     = 0;
+        SELF(PartyMember)->tint.rgb.g     = 0;
+        SELF(PartyMember)->tint.rgb.b     = 0;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -376,10 +376,10 @@ MATCH static void BMagic_SacrificeCloneVanish(void) {
     PartyMember* work;
 
     Script_AnimStepLoop();
-    SELF(PartyMember)->tint.bytes.rgb.r -= 0x10;
-    SELF(PartyMember)->tint.bytes.rgb.g -= 0x10;
-    SELF(PartyMember)->tint.bytes.rgb.b -= 0x10;
-    if ((s8)SELF(PartyMember)->tint.bytes.rgb.r == -0x80) {
+    SELF(PartyMember)->tint.rgb.r -= 0x10;
+    SELF(PartyMember)->tint.rgb.g -= 0x10;
+    SELF(PartyMember)->tint.rgb.b -= 0x10;
+    if ((s8)SELF(PartyMember)->tint.rgb.r == -0x80) {
         work              = SELF(PartyMember);
         work->pos.x.fixed = g_BattleActiveActor->pos.x.fixed;
         /* FAKE: retail re-reads the party cell for the next copy. */
@@ -404,10 +404,10 @@ MATCH static void BMagic_SacrificeCloneVanish(void) {
 /* func_801F0658 */
 MATCH static void BMagic_SacrificeCloneReturn(void) {
     if (g_BattleEffectBattler->param.timer == 1) {
-        SELF(PartyMember)->tint.bytes.rgb.r += 0x10;
-        SELF(PartyMember)->tint.bytes.rgb.g += 0x10;
-        SELF(PartyMember)->tint.bytes.rgb.b += 0x10;
-        if ((s8)SELF(PartyMember)->tint.bytes.rgb.r == 0) {
+        SELF(PartyMember)->tint.rgb.r += 0x10;
+        SELF(PartyMember)->tint.rgb.g += 0x10;
+        SELF(PartyMember)->tint.rgb.b += 0x10;
+        if ((s8)SELF(PartyMember)->tint.rgb.r == 0) {
             g_BattleEffectBattler->param.timer -= 1;
             SELF(PartyMember)->header.step += 1;
         }

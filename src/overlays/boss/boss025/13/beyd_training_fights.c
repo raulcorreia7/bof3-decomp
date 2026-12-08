@@ -32,8 +32,8 @@ MATCH static void Boss_InitEnemyScript(void) {
     Script_AnimStepLoop();
     if (g_Battle.encounter == BATTLE_ENC_BEYD_TRAINING_2) {
         Battle_LoadEnemyBattler(0, Battle_FindEnemySlotById(89));
-        g_BattleCurrentEnemy->unk_7F = 1;
-        g_BattleCurrentEnemy->unk_F0 = 30;
+        g_BattleCurrentEnemy->identified        = 1;
+        g_BattleCurrentEnemy->voice_bank_offset = 30;
 
         enemy               = g_BattleCurrentEnemy;
         v                   = g_SaveData.characters[CHAR_ID_RYU_ADULT].stats.max_hp;
@@ -58,7 +58,7 @@ MATCH static void Boss_InitEnemyScript(void) {
 /* func_800C19C0 */
 MATCH static void Boss_StartDeath(void) {
     Script_Request(0xFU);
-    SELF(PartyMember)->unk_2A = 0;
+    SELF(PartyMember)->mirror = 0;
     Script_AnimStepOnce();
     Battle_DefeatEnemy();
     SELF(PartyMember)->header.flags &= ~ACTOR_FLAG_HIDDEN;
@@ -120,7 +120,7 @@ MATCH static void Boss_InitBeydDuelScript(void) {
     Script_AnimStepLoop();
     SELF(PartyMember)->facing = FACING_UP;
 
-    g_BattleCurrentEnemy->unk_7F = 1;
+    g_BattleCurrentEnemy->identified = 1;
 
     enemy               = g_BattleCurrentEnemy;
     v                   = g_SaveData.characters[CHAR_ID_RYU_ADULT].stats.max_hp;
@@ -145,7 +145,7 @@ MATCH static void Boss_RunBeydDuelHitStep(void) {
 /* func_800C1CB0 */
 MATCH static void Boss_StartBeydDuelDeath(void) {
     Script_Request(0xF);
-    SELF(PartyMember)->unk_2A = 0;
+    SELF(PartyMember)->mirror = 0;
     Script_AnimStepOnce();
     Battle_DefeatEnemy();
     SELF(PartyMember)->header.flags &= ~ACTOR_FLAG_HIDDEN;
@@ -246,7 +246,7 @@ MATCH static void Boss_RunZigHitStep(void) {
 /* func_800C2074 */
 MATCH static void Boss_StartZigDeath(void) {
     Script_Request(0xD);
-    SELF(PartyMember)->unk_2A = 0;
+    SELF(PartyMember)->mirror = 0;
     Script_AnimStepOnce();
     Battle_DefeatEnemy();
     SELF(PartyMember)->header.flags &= ~ACTOR_FLAG_HIDDEN;

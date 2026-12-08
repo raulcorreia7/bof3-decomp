@@ -838,48 +838,48 @@ Callback            g_MenuStartPanelModeHandlers[MENU_START_MODE_COUNT] = {
     Menu_ExperiencePanel, Menu_ExperienceNextPanel, Menu_MessagePanel,      Menu_CursorFramePanel, Menu_FormationPanel,   Menu_InventoryPanel, Menu_CommandsPanel,
     UI_CursorDrawPanel,   Menu_SortPanel,           Menu_EquipComparePanel, Menu_AbilitiesPanel,   Menu_EquipChoicePanel, Menu_PartyListPanel, Menu_GenePanel};
 /* D_801ED384 */
-Callback        g_MenuStartCharacterStepHandlers[MENU_START_PANEL0_STATE_COUNT]  = {Menu_PanelIdle,
-                                                                                    Menu_CharacterPanelSlideRight,
-                                                                                    Menu_CharacterPanelSlideEdge,
-                                                                                    Menu_CharacterPanelSlideLeft,
-                                                                                    Menu_CharacterPanelSlideRight2,
-                                                                                    Menu_CharacterPanelSlideUp,
-                                                                                    Menu_CharacterPanelAdvanceY,
-                                                                                    Menu_CharacterPanelSlideOut,
-                                                                                    Menu_CharacterPanelClamp,
-                                                                                    Menu_CharacterPanelSlideOutRight,
-                                                                                    Menu_CharacterPanelSlideLeft2};
+Callback      g_MenuStartCharacterStepHandlers[MENU_START_PANEL0_STATE_COUNT]  = {Menu_PanelIdle,
+                                                                                  Menu_CharacterPanelSlideRight,
+                                                                                  Menu_CharacterPanelSlideEdge,
+                                                                                  Menu_CharacterPanelSlideLeft,
+                                                                                  Menu_CharacterPanelSlideRight2,
+                                                                                  Menu_CharacterPanelSlideUp,
+                                                                                  Menu_CharacterPanelAdvanceY,
+                                                                                  Menu_CharacterPanelSlideOut,
+                                                                                  Menu_CharacterPanelClamp,
+                                                                                  Menu_CharacterPanelSlideOutRight,
+                                                                                  Menu_CharacterPanelSlideLeft2};
 /* D_801ED3B0 */
-Callback        g_MenuStartZennyStepHandlers[MENU_START_PANEL1_STATE_COUNT]      = {Menu_PanelIdle, Menu_ZennyPanelSlideOut, Menu_ZennyPanelSlideLeft};
+Callback      g_MenuStartZennyStepHandlers[MENU_START_PANEL1_STATE_COUNT]      = {Menu_PanelIdle, Menu_ZennyPanelSlideOut, Menu_ZennyPanelSlideLeft};
 /* D_801ED3BC */
-Callback        g_MenuStartPlayTimeStepHandlers[MENU_START_PANEL2_STATE_COUNT]   = {Menu_PanelIdle, Menu_PlayTimePanelSlideOut, Menu_PlayTimePanelClamp};
+Callback      g_MenuStartPlayTimeStepHandlers[MENU_START_PANEL2_STATE_COUNT]   = {Menu_PanelIdle, Menu_PlayTimePanelSlideOut, Menu_PlayTimePanelClamp};
 /* D_801ED3C8 */
-Callback        g_MenuStartCampIconsStepHandlers[MENU_START_PANEL3_STATE_COUNT]  = {Menu_PanelIdle, Menu_CampIconsPanelSlideOut, Menu_CampIconsPanelSlideDown};
+Callback      g_MenuStartCampIconsStepHandlers[MENU_START_PANEL3_STATE_COUNT]  = {Menu_PanelIdle, Menu_CampIconsPanelSlideOut, Menu_CampIconsPanelSlideDown};
 /* D_801ED3D4 */
-Callback        g_MenuStartTitleStepHandlers[MENU_START_PANEL4_STATE_COUNT]      = {Menu_PanelIdle, Menu_TitlePanelSlideOut, Menu_TitlePanelSlideIn};
+Callback      g_MenuStartTitleStepHandlers[MENU_START_PANEL4_STATE_COUNT]      = {Menu_PanelIdle, Menu_TitlePanelSlideOut, Menu_TitlePanelSlideIn};
 /* D_801ED3E0 */
-Callback        g_MenuStartStatsStepHandlers[MENU_START_PANEL5_STATE_COUNT]      = {Menu_PanelIdle,          Menu_StatsPanelSlideOut,  Menu_StatsPanelSlideToCard, Menu_StatsPanelSlideUp,
-                                                                                    Menu_StatsPanelAdvanceY, Menu_StatsPanelSlideLeft, Menu_StatsPanelSlideRight};
+Callback      g_MenuStartStatsStepHandlers[MENU_START_PANEL5_STATE_COUNT]      = {Menu_PanelIdle,          Menu_StatsPanelSlideOut,  Menu_StatsPanelSlideToCard, Menu_StatsPanelSlideUp,
+                                                                                  Menu_StatsPanelAdvanceY, Menu_StatsPanelSlideLeft, Menu_StatsPanelSlideRight};
 /* D_801ED3FC */
-Callback        g_MenuStartEquipmentStepHandlers[MENU_START_PANEL6_STATE_COUNT]  = {Menu_PanelIdle, Menu_EquipmentPanelSlideOut, Menu_EquipmentPanelSlideLeft};
+Callback      g_MenuStartEquipmentStepHandlers[MENU_START_PANEL6_STATE_COUNT]  = {Menu_PanelIdle, Menu_EquipmentPanelSlideOut, Menu_EquipmentPanelSlideLeft};
 /* D_801ED408 */
-Callback        g_MenuExperienceStepHandlers[MENU_START_PANEL7_STATE_COUNT]      = {Menu_PanelIdle, Menu_ExperiencePanelSlideLeft, Menu_ExperiencePanelSlideRight};
+Callback      g_MenuExperienceStepHandlers[MENU_START_PANEL7_STATE_COUNT]      = {Menu_PanelIdle, Menu_ExperiencePanelSlideLeft, Menu_ExperiencePanelSlideRight};
 /* D_801ED414 */
-Callback        g_MenuExperienceNextStepHandlers[MENU_START_PANEL8_STATE_COUNT]  = {Menu_PanelIdle, Menu_ExperienceNextPanelSlideOut, Menu_ExperienceNextPanelSlideRight};
+Callback      g_MenuExperienceNextStepHandlers[MENU_START_PANEL8_STATE_COUNT]  = {Menu_PanelIdle, Menu_ExperienceNextPanelSlideOut, Menu_ExperienceNextPanelSlideRight};
 /* D_801ED420 */
-Callback        g_MenuStartMessageStepHandlers[MENU_START_PANEL9_STATE_COUNT]    = {Menu_PanelIdle, Menu_MessagePanelSlideOut, Menu_MessagePanelSlideIn};
+Callback      g_MenuStartMessageStepHandlers[MENU_START_PANEL9_STATE_COUNT]    = {Menu_PanelIdle, Menu_MessagePanelSlideOut, Menu_MessagePanelSlideIn};
 /* The width and height of the frame the cursor-frame panel draws, by its frame type (panel task byte 0x0A). */
 /* D_801ED42C */
-CursorFrameSize g_MenuStartCursorFrames[4]                                       = {{0x0110, 0x34}, {0x80, 0x34}, {0x44, 0x34}, {0x80, 0x30}};
+Vec2U16       g_MenuStartCursorFrames[4]                                       = {{0x0110, 0x34}, {0x80, 0x34}, {0x44, 0x34}, {0x80, 0x30}};
 /* D_801ED43C */
-Callback        g_MenuFormationPanelStepHandlers[MENU_START_PANEL11_STATE_COUNT] = {Menu_PanelIdle, Menu_FormationPanelSlideOut, Menu_FormationPanelSlideIn};
+Callback      g_MenuFormationPanelStepHandlers[MENU_START_PANEL11_STATE_COUNT] = {Menu_PanelIdle, Menu_FormationPanelSlideOut, Menu_FormationPanelSlideIn};
 /* D_801ED448 */
-Callback        g_MenuStartInventoryStepHandlers[MENU_START_PANEL12_STATE_COUNT] = {Menu_PanelIdle, Menu_InventoryPanelSlideOut, Menu_InventoryPanelSlideRight, Menu_InventoryPanelSlideOutRight,
-                                                                                    UI_PanelSlideLeft};
+Callback      g_MenuStartInventoryStepHandlers[MENU_START_PANEL12_STATE_COUNT] = {Menu_PanelIdle, Menu_InventoryPanelSlideOut, Menu_InventoryPanelSlideRight, Menu_InventoryPanelSlideOutRight,
+                                                                                  UI_PanelSlideLeft};
 /* D_801ED45C */
-Callback        g_MenuStartCommandsStepHandlers[MENU_START_PANEL13_STATE_COUNT]  = {Menu_PanelIdle, Menu_CommandsPanelSlideOut, Menu_AdvancePanelY};
+Callback      g_MenuStartCommandsStepHandlers[MENU_START_PANEL13_STATE_COUNT]  = {Menu_PanelIdle, Menu_CommandsPanelSlideOut, Menu_AdvancePanelY};
 /* D_801ED468 */
-SpriteRunPart   g_MenuSortWindowHeader[12]                                       = {
+SpriteRunPart g_MenuSortWindowHeader[12]                                       = {
     {0, 0, 11}, {1, 0, 12}, {4, 0, 1}, {5, 0, 1}, {6, 0, 1}, {7, 0, 1}, {8, 0, 1}, {9, 0, 1}, {10, 0, 9}, {12, 0, 10}, {13, 0, 3}, {0, 0, SPRITE_RUN_END},
 };
 /* D_801ED48C */

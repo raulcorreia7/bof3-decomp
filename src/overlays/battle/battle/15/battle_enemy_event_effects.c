@@ -69,7 +69,7 @@ MATCH void Battle_ApplyEnemyEvent(EnemyBattler* work_arg, BattleEventPacket* eve
             }
             break;
         case BATTLE_EVENT_EFFECT_BATTLE_FLAG:
-            g_Battle.unk_F4[3] = event->selector;
+            g_Battle.enemy_event_selector = event->selector;
             break;
     }
     work->choice_ai = event->choice_ai;

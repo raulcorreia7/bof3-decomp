@@ -40,7 +40,7 @@ MATCH void Actor_FacingCheckMove(void) {
     if (AREA_MAP_GRID_ROW(COORD_INT(work->pos.y))[COORD_INT(work->pos.x)] != 0) {
         if (Actor_FacingCheckHit()) {
             Actor_CopyLeaderSprite();
-            SELF(Actor)->clut_select = g_Game.members[0].unk_27;
+            SELF(Actor)->clut_select = g_Game.members[0].clut_select;
             Script_Select(0x4A);
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 14));
             SELF(Actor)->header.mode++;
@@ -78,11 +78,11 @@ MATCH void Actor_CopyLeaderSprite(void) {
     Actor* next;
 
     SELF(Actor)->active_flags   = 1;
-    SELF(Actor)->script_section = g_Game.members[0].unk_2C.value;
+    SELF(Actor)->script_section = g_Game.members[0].script_section.value;
     SELF(Actor)->palette_8bit   = PALETTE_TYPE_CELLS_2;
-    SELF(Actor)->unk_4C         = g_Game.members[0].unk_4C;
+    SELF(Actor)->sprite_section = g_Game.members[0].linked;
     SELF(Actor)->rotation       = 1;
-    SELF(Actor)->draw_layer     = g_Game.members[0].unk_29;
+    SELF(Actor)->draw_layer     = g_Game.members[0].draw_layer;
     /* The work pointer cell is re-read once per store; the second read is kept in its own local so both reads stay in the original load-then-store order. */
     work                        = SELF(Actor);
     work->sheet_page            = 0x1D;
@@ -90,8 +90,8 @@ MATCH void Actor_CopyLeaderSprite(void) {
     work->voice_flags.raw       = 0;
     next->sheet_row             = 0;
     ACTOR_CLEAR_TINT();
-    SELF(Actor)->tint.bytes.flags = 0;
-    SELF(Actor)->scale_flag       = 0;
+    SELF(Actor)->tint.rgb.flags = 0;
+    SELF(Actor)->scale_flag     = 0;
 }
 
 /* func_8019EEE4 */

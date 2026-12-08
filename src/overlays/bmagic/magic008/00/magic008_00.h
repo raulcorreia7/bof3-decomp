@@ -102,7 +102,7 @@ extern u16                                     D_80145A54[];
                     D_80145A54[count]    = 0;                                                                       \
                     (&D_80145A7C)[count] = 0;                                                                       \
                 } else {                                                                                            \
-                    SELF(PartyMember)->unk_4B = 0xFF;                                                               \
+                    SELF(PartyMember)->script_record = 0xFF;                                                        \
                     Battle_RequestScriptForEnemy(g_Battle.active_battler, 2);                                       \
                 }                                                                                                   \
                 SELF(PartyMember)->arg.count = func_800AFF98();                                                     \
@@ -117,7 +117,7 @@ extern u16                                     D_80145A54[];
                     D_80145A54[count]    = 0;                                                                       \
                     (&D_80145A7C)[count] = 0;                                                                       \
                 } else {                                                                                            \
-                    SELF(PartyMember)->unk_4B = 0xFF;                                                               \
+                    SELF(PartyMember)->script_record = 0xFF;                                                        \
                     Battle_RequestScriptForEnemy(g_Battle.active_battler, 2);                                       \
                 }                                                                                                   \
                 SELF(PartyMember)->arg.count = func_800AFF98();                                                     \

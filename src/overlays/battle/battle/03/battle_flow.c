@@ -39,7 +39,7 @@ MATCH static void Battle_Update(void) {
 
 /* func_801D112C */
 MATCH static void Battle_DispatchMode(void) {
-    BattleModeHandlers handlers;
+    ModeHandlers6 handlers;
 
     handlers = g_BattleModeHandlers;
     if (BATTLE_IS_SCRIPTED()) {
@@ -103,7 +103,7 @@ MATCH static void Battle_Reset(void) {
     g_Battle.influence_target     = 0;
     g_Battle.influence_battler    = 0;
     g_Battle.action_lock          = 0;
-    g_Battle.unk_F4[3]            = 0;
+    g_Battle.enemy_event_selector = 0;
     g_Battle.selection_latch      = 0;
     g_Battle.dragon_form          = 0;
     g_AreaCameraHeightDelta       = 0;
@@ -125,9 +125,9 @@ MATCH static void Battle_Reset(void) {
             g_Game.members[slot].charge_counter                     = 0;
             g_Game.members[slot].status_counter                     = 0;
             g_Game.members[slot].focus_counter                      = 0;
-            g_Game.members[slot].unk_139                            = 0;
+            g_Game.members[slot].meditation_counter                 = 0;
             for (index = 0; index < 8; index++) {
-                g_Game.members[slot].status.unk_12C[index] = 0;
+                g_Game.members[slot].status.stat_multipliers[index] = 0;
             }
         }
     }
@@ -174,7 +174,7 @@ MATCH static void Battle_Reset(void) {
  */
 /* func_801D17C4 */
 MATCH static void Battle_DispatchEntrance(void) {
-    BattleEntranceStepHandlers handlers;
+    StepHandlers4 handlers;
 
     handlers = g_BattleEntrances;
     handlers.steps[g_Battle.phase.sub_step]();
@@ -199,7 +199,7 @@ MATCH void Battle_OpenPanels(void) {
     slot                     = UI_PanelOpenTask(0x14, 3) & BYTE_MASK;
     D_80148332[slot].mode_00 = 7;
     D_80148332[slot].x_02    = 0x14;
-    D_80148332[slot].unk_01  = 0;
+    D_80148332[slot].state   = 0;
     D_80148332[slot].y_04    = -0x16;
     group                    = &g_Battle.outcome.surprise;
     if (*group == 1) {
@@ -212,7 +212,7 @@ MATCH void Battle_OpenPanels(void) {
         if (ACTOR_IN_USE(g_Game.members[battler])) {
             UI_PanelOpenTask((battler + MENU_PANEL_BATTLER_FIRST) & BYTE_MASK, 3);
             D_80148332[MENU_PANEL_BATTLER_FIRST + battler].mode_00 = 5;
-            D_80148332[MENU_PANEL_BATTLER_FIRST + battler].unk_01  = 0;
+            D_80148332[MENU_PANEL_BATTLER_FIRST + battler].state   = 0;
             first                                                  = g_Game.members[battler].facing;
             index                                                  = first * CHAR_ID_GARR + g_Game.members[battler].chr.character_id * 8;
             panel_x                                                = g_Game.members[battler].screen_x.value + g_BattlePanelOffsets[index];
@@ -222,8 +222,8 @@ MATCH void Battle_OpenPanels(void) {
             index                                                  = g_Game.members[battler].facing * CHAR_ID_GARR + g_Game.members[battler].chr.character_id * 8;
             panel_y                                                = g_Game.members[battler].screen_y.value + (g_BattlePanelOffsets + 1)[index] + 0xC;
             D_80148332[MENU_PANEL_BATTLER_FIRST + battler].battler = battler;
-            D_80148332[MENU_PANEL_BATTLER_FIRST + battler].unk_06  = 0;
-            D_80148332[MENU_PANEL_BATTLER_FIRST + battler].unk_07  = 0;
+            D_80148332[MENU_PANEL_BATTLER_FIRST + battler].w       = 0;
+            D_80148332[MENU_PANEL_BATTLER_FIRST + battler].h       = 0;
             D_80148332[MENU_PANEL_BATTLER_FIRST + battler].y_04    = panel_y;
         }
     }

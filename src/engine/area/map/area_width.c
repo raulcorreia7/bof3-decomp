@@ -16,9 +16,9 @@ MATCH u32 Area_GetWidth(s32 map_column, s32 map_row) {
     tile   = index;
     offset = tile >> 1;
     if ((tile & 0x1) != 0) {
-        return MEM_PTR(u8, 0x80032000u)[offset] & 0xF;
+        return MEM_PTR(u8, PSX_ARENA_AREA_HEIGHT)[offset] & 0xF;
     }
-    return (MEM_PTR(u8, 0x80032000u)[offset] >> 4) & 0xF;
+    return (MEM_PTR(u8, PSX_ARENA_AREA_HEIGHT)[offset] >> 4) & 0xF;
 }
 
 /* Callee entry writes one word through out and returns the incoming pointer (caller ignores the result). */

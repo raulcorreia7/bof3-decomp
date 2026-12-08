@@ -130,7 +130,7 @@ MATCH void Game_LeaderSwitchGather(void) {
                 Party_BattlersClearState(i & BYTE_MASK);
                 SELF(PartyMember)->header.mode = 3;
                 Actor_SetSemiTransparent();
-                SELF(PartyMember)->tint.bytes.flags = 1;
+                SELF(PartyMember)->tint.rgb.flags = 1;
             }
         next:
             count = g_PartySize;
@@ -166,10 +166,10 @@ MATCH void Game_LeaderSwitchSpinDarken(void) {
         g_Self = work;
         awake  = 3;
         limit  = -(frames << 5);
-        if (work->header.mode == awake && limit < (s8)work->tint.bytes.rgb.r) {
-            work->tint.bytes.rgb.r        = limit;
-            SELF(Actor)->tint.bytes.rgb.g = SELF(Actor)->tint.bytes.rgb.r;
-            SELF(Actor)->tint.bytes.rgb.b = SELF(Actor)->tint.bytes.rgb.r;
+        if (work->header.mode == awake && limit < (s8)work->tint.rgb.r) {
+            work->tint.rgb.r        = limit;
+            SELF(Actor)->tint.rgb.g = SELF(Actor)->tint.rgb.r;
+            SELF(Actor)->tint.rgb.b = SELF(Actor)->tint.rgb.r;
         }
     }
     SELF_SET(g_Game.members);
@@ -209,7 +209,7 @@ MATCH void Game_LeaderSwitchPlaceMembers(void) {
             Party_MemberLoadSprite(member->chr.character_id, i & BYTE_MASK);
             g_GameState->status.field.flags.unsigned_value = saved;
             if (g_GameState->status.field.flags.unsigned_value & 1) {
-                SELF(PartyMember)->unk_29 = 4;
+                SELF(PartyMember)->draw_layer = 4;
             }
             /* FAKE: the loop weight on the record copy puts g_GameState in v0 ahead of the character id. */
             do {
@@ -222,8 +222,8 @@ MATCH void Game_LeaderSwitchPlaceMembers(void) {
             if (i != 0) {
                 Actor_SetSemiTransparent();
                 SELF(PartyMember)->header.flags &= 0xBF;
-                SELF(PartyMember)->tint.bytes.flags = 1;
-                SELF(PartyMember)->facing           = g_Game.members[0].facing ^ 4;
+                SELF(PartyMember)->tint.rgb.flags = 1;
+                SELF(PartyMember)->facing         = g_Game.members[0].facing ^ 4;
             }
             if (!(g_Game.members[0].status.field.flags.unsigned_value & 1)) {
                 if (i != 0) {
@@ -286,9 +286,9 @@ MATCH void Game_LeaderSwitchSpinRestore(void) {
         do {
             SELF_SET(&g_Game.members[i]);
             if (SELF(Actor)->header.mode == 3) {
-                SELF(Actor)->tint.bytes.rgb.r = -(level << 5);
-                SELF(Actor)->tint.bytes.rgb.g = SELF(Actor)->tint.bytes.rgb.r;
-                SELF(Actor)->tint.bytes.rgb.b = SELF(Actor)->tint.bytes.rgb.r;
+                SELF(Actor)->tint.rgb.r = -(level << 5);
+                SELF(Actor)->tint.rgb.g = SELF(Actor)->tint.rgb.r;
+                SELF(Actor)->tint.rgb.b = SELF(Actor)->tint.rgb.r;
             }
             i++;
         } while (i < g_PartySize);
@@ -302,8 +302,8 @@ MATCH void Game_LeaderSwitchSpinRestore(void) {
                 GFX_PaletteLoad(GAME_PALETTE_STAGE + (SELF(Actor)->vars[2] << 6), 0);
                 SELF(Actor)->header.flags &= ~ACTOR_FLAG_SEMI_TRANSPARENT;
                 ACTOR_CLEAR_TINT();
-                SELF(Actor)->tint.bytes.flags = 0;
-                SELF(Actor)->timer            = 0;
+                SELF(Actor)->tint.rgb.flags = 0;
+                SELF(Actor)->timer          = 0;
                 Actor_ClearVelocity();
                 SELF(Actor)->args[0] = 0;
                 SELF(Actor)->args[1] = 0;

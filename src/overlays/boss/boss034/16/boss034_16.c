@@ -71,7 +71,7 @@ MATCH void Boss_StartSpinEffect(void) {
     SELF(PartyMember)->vars[5]               = 0;
     SELF(PartyMember)->screen_y.signed_value = 80;
     SELF(PartyMember)->timer                 = 1;
-    SELF(PartyMember)->unk_24 |= 0x88;
+    SELF(PartyMember)->active_flags |= 0x88;
     SND_SEPlay(EMI_SE_ID(SND_BANK_ENEMY, 2));
     Boss_DrawSpinningSprite(SELF(PartyMember)->arg.count);
     SELF(PartyMember)->sub.sub_step++;
@@ -101,9 +101,9 @@ MATCH void Boss_StepSpinEffect(void) {
 /* func_800C1C44 */
 MATCH static void Boss_StartHumanForm(void) {
     Area_SceneSelectRecord(0x1C1);
-    SELF(PartyMember)->unk_2A = 1;
+    SELF(PartyMember)->mirror = 1;
     Script_Select(8U);
-    SELF(PartyMember)->unk_24 &= 0x77;
+    SELF(PartyMember)->active_flags &= 0x77;
     Script_AnimStepLoop();
     EMI_ArchiveLoad(EMI_SLOT_BATL_RET);
     SELF(PartyMember)->sub.sub_step += 1;
@@ -194,11 +194,11 @@ MATCH static u8 Boss_RunMikbaEvent(u32 mode) {
             break;
         case BOSS_EVENT_ACTION_START:
             if (!(g_Battle.boss_flags & BOSS034_FLAG_WERETIGER_GRANTED) && (g_Battle.boss_flags & BOSS034_FLAG_FIRST_TURN_INSERTED) && (g_Battle.active_battler == D_800C2778)) {
-                g_Battle.action_type     = BATTLE_ACTION_ABILITY;
-                g_Battle.action->type    = BATTLE_ACTION_ABILITY;
-                g_Battle.action->unk_02  = ABILITY_WERETIGER;
-                g_Battle.action_id       = ABILITY_WERETIGER;
-                g_Battle.target_selector = D_800C2778;
+                g_Battle.action_type        = BATTLE_ACTION_ABILITY;
+                g_Battle.action->type       = BATTLE_ACTION_ABILITY;
+                g_Battle.action->ability_id = ABILITY_WERETIGER;
+                g_Battle.action_id          = ABILITY_WERETIGER;
+                g_Battle.target_selector    = D_800C2778;
                 g_Battle.boss_flags |= BOSS034_FLAG_WERETIGER_GRANTED;
                 Char_AbilityAdd(ABILITY_WERETIGER, CHAR_ID_REI, 0, 0);
                 Char_AbilityAdd(ABILITY_WERETIGER, D_800C2778, 0, 1);
@@ -241,9 +241,9 @@ MATCH static void Boss_EndMikbaBattle(void) {
     SELF_SET(func_800AC754(0));
     Area_SceneSelectRecord(0x1C1);
     Script_Select(8);
-    SELF(PartyMember)->unk_2A = 1;
-    SELF(PartyMember)->unk_58 = g_BattleEnemyBattlers[0].unk_58;
-    SELF(PartyMember)->unk_5A = g_BattleEnemyBattlers[0].unk_5A;
+    SELF(PartyMember)->mirror      = 1;
+    SELF(PartyMember)->script_pc   = g_BattleEnemyBattlers[0].script_pc;
+    SELF(PartyMember)->frame_cells = g_BattleEnemyBattlers[0].frame_cells;
 }
 
 /* func_800C2340 */
@@ -288,7 +288,7 @@ MATCH static void Boss_DrawSpinningSprite(s32 angle) {
 
     poly        = GFX_CURSOR(POLY_FT4);
     poly->tpage = GetTPage(TPAGE_DEPTH_15BIT, TPAGE_ABR_HALF, 832, 256);
-    setRGB0(poly, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
+    PSX_SET_NEUTRAL_RGB(poly);
 
     vec.vx = -(SELF(PartyMember)->vars[0] / 2);
     vec.vy = -(SELF(PartyMember)->vars[1] / 2);

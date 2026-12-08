@@ -270,22 +270,22 @@ MATCH static void BMagic_WhelpBreathActorStart(void) {
 
     SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
     WorldPos_Copy(&SELF(PartyMember)->pos, &g_BattleEffectBattler->pos);
-    SELF(PartyMember)->unk_25 = 29;
-    SELF(PartyMember)->unk_26 = 0;
-    SELF(PartyMember)->unk_27 = 0xA1;
-    SELF(PartyMember)->unk_28 = 0;
-    SELF(PartyMember)->unk_2A = g_BattleEffectBattler->facing & 1;
-    SELF(PartyMember)->unk_29 = 3;
-    SELF(PartyMember)->unk_24 = 4;
-    work                      = SELF(PartyMember);
-    work->unk_2B              = 0;
-    work->unk_2C.value        = 0;
+    SELF(PartyMember)->sheet_page   = 29;
+    SELF(PartyMember)->sheet_row    = 0;
+    SELF(PartyMember)->clut_select  = 0xA1;
+    SELF(PartyMember)->palette_8bit = 0;
+    SELF(PartyMember)->mirror       = g_BattleEffectBattler->facing & 1;
+    SELF(PartyMember)->draw_layer   = 3;
+    SELF(PartyMember)->active_flags = 4;
+    work                            = SELF(PartyMember);
+    work->rotation                  = 0;
+    work->script_section.value      = 0;
     switch (SELF(PartyMember)->param.timer) {
         case BMAGIC_WHELP_BREATH_ACTOR_PLAY:
             SELF(PartyMember)->header.step += 1;
             if (SELF(PartyMember)->facing & 2) {
-                SELF(PartyMember)->unk_29 = 4;
-                SELF(PartyMember)->unk_2A = ~SELF(PartyMember)->facing & 1;
+                SELF(PartyMember)->draw_layer = 4;
+                SELF(PartyMember)->mirror     = ~SELF(PartyMember)->facing & 1;
                 Script_Select(3);
             } else {
                 Script_Select(0);
@@ -425,7 +425,7 @@ MATCH static void BMagic_WhelpBreathDrawPuffRows(void) {
             SELF(PartyMember)->pos.x.fixed = g_BattleEnemyBattlers[i].pos.x.fixed + SELF(PartyMember)->vars[0];
             SELF(PartyMember)->pos.y.fixed = g_BattleEnemyBattlers[i].pos.y.fixed + SELF(PartyMember)->vars[1];
             SELF(PartyMember)->pos.z.fixed = g_BattleEnemyBattlers[i].pos.z.fixed + g_BMagicWhelpBreathPuffOffsets[j].z;
-            SELF(PartyMember)->facing      = g_BattleEnemyBattlers[i].unk_08;
+            SELF(PartyMember)->facing      = g_BattleEnemyBattlers[i].facing;
             BMagic_WhelpBreathSetEnemyMatrix();
             BMagic_WhelpBreathDrawPuffs();
             PopMatrix();
@@ -515,7 +515,7 @@ MATCH static void BMagic_WhelpBreathDrawShade(void) {
             continue;
         }
         work                                = SELF(PartyMember);
-        work->facing                        = g_BattleEnemyBattlers[i].unk_08;
+        work->facing                        = g_BattleEnemyBattlers[i].facing;
         SELF(PartyMember)->pos.x.fixed      = g_BattleEnemyBattlers[i].pos.x.fixed;
         SELF(PartyMember)->pos.y.fixed      = g_BattleEnemyBattlers[i].pos.y.fixed;
         COORD_INT(SELF(PartyMember)->pos.z) = (u16)COORD_INT(g_BattleEnemyBattlers[i].pos.z);

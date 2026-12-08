@@ -31,9 +31,9 @@ MATCH void Party_BattlersSwapRows(s32 slot_a, s32 slot_b, s32 skip_state) {
         val_b                                                        = g_Game.members[(u8)slot_a].facing;
         g_Game.members[(u8)slot_a].facing                            = g_Game.members[(u8)slot_b].facing;
         g_Game.members[(u8)slot_b].facing                            = val_b;
-        val_b                                                        = g_Game.members[(u8)slot_a].unk_29;
-        g_Game.members[(u8)slot_a].unk_29                            = g_Game.members[(u8)slot_b].unk_29;
-        g_Game.members[(u8)slot_b].unk_29                            = val_b;
+        val_b                                                        = g_Game.members[(u8)slot_a].draw_layer;
+        g_Game.members[(u8)slot_a].draw_layer                        = g_Game.members[(u8)slot_b].draw_layer;
+        g_Game.members[(u8)slot_b].draw_layer                        = val_b;
         val_b                                                        = g_Game.members[(u8)slot_a].status.field.flags.unsigned_value;
         g_Game.members[(u8)slot_a].status.field.flags.unsigned_value = g_Game.members[(u8)slot_b].status.field.flags.unsigned_value;
         g_Game.members[(u8)slot_b].status.field.flags.unsigned_value = val_b;
@@ -62,8 +62,8 @@ MATCH void Party_BattlersSwapRows(s32 slot_a, s32 slot_b, s32 skip_state) {
     val_b                                            = g_Game.members[(u8)slot_a].u.turn.command.target;
     g_Game.members[(u8)slot_a].u.turn.command.target = g_Game.members[(u8)slot_b].u.turn.command.target;
     g_Game.members[(u8)slot_b].u.turn.command.target = val_b;
-    g_Game.members[(u8)slot_a].unk_4B                = 0xFF;
-    g_Game.members[(u8)slot_b].unk_4B                = 0xFF;
+    g_Game.members[(u8)slot_a].script_record         = 0xFF;
+    g_Game.members[(u8)slot_b].script_record         = 0xFF;
 }
 
 /* The retail passes the roll in $a0 and the callee discards it, so the value is caller context and not part of the shared no-argument prototype. */
@@ -97,7 +97,7 @@ MATCH void func_801BEBB0(void) {
                 if (id != GAME_NONE) {
                     g_SpawnedActors[id].header.flags = one;
                     g_SpawnedActors[id].type         = 6;
-                    g_SpawnedActors[id].unk_06       = one;
+                    g_SpawnedActors[id].area_slot    = one;
                     g_SpawnedActors[id].screen_x     = *(u16*)(((u8*)&g_Game.members[0].screen_x) + offset);
                     g_SpawnedActors[id].screen_y     = *(u16*)(((u8*)&g_Game.members[0].screen_x) + offset + 2);
                     g_SpawnedActors[id].vx           = s_BattleStartOffsets[cell[0]][0];

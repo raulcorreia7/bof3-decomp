@@ -307,7 +307,7 @@ MATCH s32 Battle_AnyDamagePending(void) {
 MATCH s32 Battle_CanUseAbilityOnTarget(void) {
     u32 id;
 
-    id = g_Battle.action->unk_02;
+    id = g_Battle.action->ability_id;
     if (g_Abilities[id].targeting_flags & ABILITY_TARGET_FLAG_ALL) {
         return 0;
     }
@@ -340,7 +340,7 @@ MATCH s32 Battle_CanUseItemOnTarget(void) {
     u16 packed;
     u32 value;
 
-    packed = g_Battle.action->unk_02;
+    packed = g_Battle.action->ability_id;
     value  = packed;
     if ((Item_GetFlags(value >> 8, packed & BYTE_MASK) & ITEM_STORY_ITEM) != 0) {
         return 0;

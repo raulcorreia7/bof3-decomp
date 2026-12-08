@@ -161,7 +161,7 @@ MATCH void Scene_RunCageEscape(void) {
         case 9:
             if (WINDOW_EFFECT_IDLE()) {
                 g_AreaDrawFlags = 0;
-                flags           = &g_Game.members[0].unk_24;
+                flags           = &g_Game.members[0].active_flags;
                 g_Game.flags &= ~(GAME_FLAG_SCROLL_LOCK | GAME_FLAG_MENU_LOCK);
                 *flags &= 0xDF;
                 Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_BEFORE_NUE, TO_COORD(87), TO_COORD(4), FACING_LEFT);

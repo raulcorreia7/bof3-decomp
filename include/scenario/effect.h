@@ -33,4 +33,17 @@ ASSERT_OFFSET(PartyState, menu_flags, PARTY_FLAGS - PARTY_STATE_BASE);
 ASSERT_OFFSET(PartyState, field_order, PARTY_FIELD_ORDER_BASE - PARTY_STATE_BASE);
 ASSERT_OFFSET(PartyState, battle_order, PARTY_BATTLE_ORDER_BASE - PARTY_STATE_BASE);
 
+/* One 0x28-byte sample track row shared by scenario and stage fade/shatter effects
+ * (scena00 Scene_StepShatterSamples, area108 Area_ZombieDragonPlaceEvent): twelve sample offsets and three weights. */
+typedef struct SceneSample {
+    u8  pad_00[2];
+    s16 sample[12];
+    s16 weight[3];
+    u8  pad_20[8];
+} SceneSample;
+
+ASSERT_OFFSET(SceneSample, sample, 0x02);
+ASSERT_OFFSET(SceneSample, weight, 0x1A);
+ASSERT_SIZE(SceneSample, 0x28);
+
 #endif

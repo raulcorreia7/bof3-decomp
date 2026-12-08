@@ -65,13 +65,13 @@ MATCH static void BMagic_DrawRingTriangles(void) {
     y                            = SELF(PartyMember)->screen_y.value;
     g_ScratchPad.cells.halves[0] = 8;
     g_ScratchPad.cells.halves[3] = SELF(PartyMember)->arg.count * 12;
-    g_ScratchPad.cells.halves[4] = (s8)SELF(PartyMember)->tint.bytes.rgb.r * SELF(PartyMember)->arg.count;
-    g_ScratchPad.cells.halves[5] = (s8)SELF(PartyMember)->tint.bytes.rgb.g * SELF(PartyMember)->arg.count;
-    g_ScratchPad.cells.halves[6] = (s8)SELF(PartyMember)->tint.bytes.rgb.b * SELF(PartyMember)->arg.count;
+    g_ScratchPad.cells.halves[4] = (s8)SELF(PartyMember)->tint.rgb.r * SELF(PartyMember)->arg.count;
+    g_ScratchPad.cells.halves[5] = (s8)SELF(PartyMember)->tint.rgb.g * SELF(PartyMember)->arg.count;
+    g_ScratchPad.cells.halves[6] = (s8)SELF(PartyMember)->tint.rgb.b * SELF(PartyMember)->arg.count;
     for (i = 0; i < 8; i++) {
         prim = (POLY_G3*)g_GfxPrimCursor;
         SetPolyG3(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         setXY3(prim, x, y, x + FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.halves[0]), y + FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.halves[0]),
                x + FIXED_MUL(rsin((i + 1) << 9), g_ScratchPad.cells.halves[0]), y + FIXED_MUL(rcos((i + 1) << 9), g_ScratchPad.cells.halves[0]));
         setRGB0(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);
@@ -93,13 +93,13 @@ MATCH static void BMagic_DrawRingQuads(void) {
     y                            = SELF(PartyMember)->screen_y.value;
     g_ScratchPad.cells.halves[0] = 8;
     g_ScratchPad.cells.halves[1] = 20;
-    g_ScratchPad.cells.halves[4] = (s8)SELF(PartyMember)->tint.bytes.rgb.r * SELF(PartyMember)->arg.count;
-    g_ScratchPad.cells.halves[5] = (s8)SELF(PartyMember)->tint.bytes.rgb.g * SELF(PartyMember)->arg.count;
-    g_ScratchPad.cells.halves[6] = (s8)SELF(PartyMember)->tint.bytes.rgb.b * SELF(PartyMember)->arg.count;
+    g_ScratchPad.cells.halves[4] = (s8)SELF(PartyMember)->tint.rgb.r * SELF(PartyMember)->arg.count;
+    g_ScratchPad.cells.halves[5] = (s8)SELF(PartyMember)->tint.rgb.g * SELF(PartyMember)->arg.count;
+    g_ScratchPad.cells.halves[6] = (s8)SELF(PartyMember)->tint.rgb.b * SELF(PartyMember)->arg.count;
     for (i = 0; i < 8; i++) {
         prim = (POLY_G4*)g_GfxPrimCursor;
         SetPolyG4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         setXY0(prim, x + FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.halves[1]), y + FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.halves[1]));
         prim->x2 = x + FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.halves[0]);
         prim->y2 = y + FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.halves[0]);

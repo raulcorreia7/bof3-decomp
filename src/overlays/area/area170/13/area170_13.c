@@ -16,12 +16,12 @@ MATCH static void Area_HeShellsDialUpdate(void) {
 /* func_801F2D3C */
 MATCH void Area_HeShellsDialStart(void) {
     SELF(Actor)->header.mode++;
-    SELF(Actor)->screen_x = 5;
-    SELF(Actor)->unk_4C   = (s32)&D_801F5990[SELF(Actor)->vars[3]];
+    SELF(Actor)->screen_x       = 5;
+    SELF(Actor)->sprite_section = &D_801F5990[SELF(Actor)->vars[3]];
 }
 
 static inline u8* Area_HeShellsDialCell(Actor* actor) {
-    return (u8*)actor->unk_4C;
+    return (u8*)actor->sprite_section;
 }
 
 /* func_801F2D80 */

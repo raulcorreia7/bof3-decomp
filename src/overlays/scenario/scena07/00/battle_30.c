@@ -15,7 +15,7 @@ MATCH static void Scene_RunGisshanBattle(void) {
             if ((slot & BYTE_MASK) != GAME_NONE) {
                 g_SpawnedActors[slot].header.flags                      = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[g_Game.members[0].param.vars].type      = 6;
-                g_SpawnedActors[g_Game.members[0].param.vars].unk_06    = 1;
+                g_SpawnedActors[g_Game.members[0].param.vars].area_slot = 1;
                 g_SpawnedActors[g_Game.members[0].param.vars].vx        = 0;
                 g_SpawnedActors[g_Game.members[0].param.vars].selection = D_80181B28[g_Game.members[0].chr.character_id];
                 g_SpawnedActors[g_Game.members[0].param.vars].screen_x  = g_Game.members[0].screen_x.value;

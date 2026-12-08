@@ -241,7 +241,7 @@ MATCH void func_801F4B58(void) {
                 g_SpawnedActors[slot].screen_y     = 100;
                 /* FAKE: barrier keeps the message byte load after the slot stores. */
                 FAKE_ORDER_FENCE();
-                g_SpawnedActors[slot].unk_06 = LOBU(g_UIMessageState.request) - 0xB;
+                g_SpawnedActors[slot].area_slot = LOBU(g_UIMessageState.request) - 0xB;
             }
             g_SaveData.scene_event_timer = 0;
             g_SaveData.scene_event.step  = 0x29;
@@ -335,12 +335,12 @@ MATCH void func_801F4B58(void) {
             break;
         case 60:
             Game_ClearScriptActive();
-            g_Game.members[1].u.field.unk_122++;
+            g_Game.members[1].u.field.slide_counter++;
             g_SaveData.scene_event.mode = 0;
             g_SaveData.scene_event.step = 0;
             /* FAKE: block boundary keeps the second counter below the mode stores. */
             do {
-                g_Game.members[2].u.field.unk_122++;
+                g_Game.members[2].u.field.slide_counter++;
                 g_GameFlags &= 0xEFEF;
             } while (0);
             break;

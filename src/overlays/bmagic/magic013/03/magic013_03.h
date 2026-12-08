@@ -36,7 +36,7 @@ u8 Battle_TryStatChange(s32 stat_index, u32 battler_index);
     for (i = 1; i <= 16; i++) {                                                                                                                                                                   \
         prim = (POLY_G4*)g_GfxPrimCursor;                                                                                                                                                         \
         SetPolyG4(prim);                                                                                                                                                                          \
-        SetSemiTrans(prim, 1);                                                                                                                                                                    \
+        PSX_SET_SEMI_TRANSPARENT(prim);                                                                                                                                                           \
         WAVE_HEIGHT               = FIXED_MUL(rsin(i << 7), 64);                                                                                                                                  \
         WAVE_ANGLE                = ((g_BMagicSnapWaveAngles[SELF(PartyMember)->facing] + i) & 0x1F) << 7;                                                                                        \
         g_ScratchPadVectors[0].vx = g_ScratchPadVectors[3].vx;                                                                                                                                    \

@@ -345,7 +345,7 @@ MATCH void func_800A0C68(void) {
     /* FAKE: pin the divided increment to retail v0. */
     FAKE_REG(s32, value, "v0");
 
-    p     = (u8*)&g_Battle.unk_F4[2];
+    p     = (u8*)&g_Battle.super_combo_hits;
     i     = 0;
     total = 0;
     if (*p != 0) {
@@ -509,10 +509,10 @@ MATCH void Battle_CastFocus(void) {
     } else {
         ENEMY_COMBATANT(slot).turn.action_flags.value |= BATTLER_ACTION_POWER_BOOST;
         enemy_index = *p - 3u;
-        count       = g_BattleEnemyBattlers[enemy_index].unk_114;
+        count       = g_BattleEnemyBattlers[enemy_index].focus_counter;
         if (count < 2u) {
-            next                                       = count + 1;
-            g_BattleEnemyBattlers[enemy_index].unk_114 = next;
+            next                                             = count + 1;
+            g_BattleEnemyBattlers[enemy_index].focus_counter = next;
         }
     }
 }
@@ -532,16 +532,16 @@ MATCH void Battle_CastMeditation(void) {
     if ((battler = LOBU(*active_battler)) < 3U) {
         g_Game.members[battler].u.turn.action_flags.value |= BATTLER_ACTION_MEDITATION;
         player_index = *active_battler;
-        counter      = g_Game.members[player_index].unk_139;
+        counter      = g_Game.members[player_index].meditation_counter;
         if (counter < 2U) {
-            g_Game.members[player_index].unk_139 = counter + 1;
+            g_Game.members[player_index].meditation_counter = counter + 1;
         }
     } else {
         ENEMY_COMBATANT(battler).turn.action_flags.value |= BATTLER_ACTION_MEDITATION;
         enemy_index = *active_battler - 3;
-        counter     = g_BattleEnemyBattlers[enemy_index].unk_115;
+        counter     = g_BattleEnemyBattlers[enemy_index].meditation_counter;
         if (counter < 2U) {
-            g_BattleEnemyBattlers[enemy_index].unk_115 = counter + 1;
+            g_BattleEnemyBattlers[enemy_index].meditation_counter = counter + 1;
         }
     }
 }
@@ -761,7 +761,7 @@ MATCH void Battle_CastBerserk(void) {
         g_Game.members[*battler_index_cell].charge_counter = 0;
     } else {
         ENEMY_COMBATANT(battler_index).turn.action_flags.value |= BATTLER_ACTION_CHARGING;
-        ENEMY_COMBATANT(*battler_index_cell).unk_112 = 0;
+        ENEMY_COMBATANT(*battler_index_cell).berserk_counter = 0;
     }
     Battle_RescaleStats(g_Battle.target);
 }

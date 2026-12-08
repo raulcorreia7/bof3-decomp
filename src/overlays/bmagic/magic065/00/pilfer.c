@@ -72,7 +72,7 @@ MATCH static void BMagic_PilferStart(void) {
         if (item != 0) {
             if (Item_Add(item >> 8, item & BYTE_MASK, 1, 0)) {
                 SELF(PartyMember)->timer                      = 0x38;
-                SELF(PartyMember)->unk_2C.value               = item;
+                SELF(PartyMember)->script_section.value       = item;
                 D_801EB6C8[g_Battle.target_selector - 3].rate = 0;
                 D_801EB6C8[g_Battle.target_selector - 3].item = 0;
             } else {
@@ -111,7 +111,7 @@ MATCH static void BMagic_PilferReport(void) {
 
     if (D_801EC2E4 == 0) {
         if (SELF(PartyMember)->timer == 56) {
-            item = SELF(PartyMember)->unk_2C.value;
+            item = SELF(PartyMember)->script_section.value;
             BMagic_SetTextItemName(item & BYTE_MASK, item >> 8);
         }
         func_801DE8C0(1, 0x1E, UI_MessageGetText(SELF(PartyMember)->timer));

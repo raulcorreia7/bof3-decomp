@@ -18,17 +18,17 @@ MATCH void Battle_ApplyQueuedHit(void) {
             if (g_Game.members[g_Battle.active_battler].u.turn.action_flags.value & BATTLER_ACTION_MEDITATION) {
                 {
                     volatile u16* p = &D_801EC312;
-                    *p              = *p * (g_Game.members[g_Battle.active_battler].unk_139 + 1);
+                    *p              = *p * (g_Game.members[g_Battle.active_battler].meditation_counter + 1);
                 }
-                g_Game.members[g_Battle.active_battler].unk_139 = 0;
+                g_Game.members[g_Battle.active_battler].meditation_counter = 0;
                 g_Game.members[g_Battle.active_battler].u.turn.action_flags.value &= ~BATTLER_ACTION_MEDITATION;
             }
         } else if (ENEMY_COMBATANT(g_Battle.active_battler).turn.action_flags.value & BATTLER_ACTION_MEDITATION) {
             {
                 volatile u16* p = &D_801EC312;
-                *p              = *p * (ENEMY_COMBATANT(g_Battle.active_battler).unk_115 + 1);
+                *p              = *p * (ENEMY_COMBATANT(g_Battle.active_battler).meditation_counter + 1);
             }
-            ENEMY_COMBATANT(g_Battle.active_battler).unk_115 = 0;
+            ENEMY_COMBATANT(g_Battle.active_battler).meditation_counter = 0;
             ENEMY_COMBATANT(g_Battle.active_battler).turn.action_flags.value &= ~BATTLER_ACTION_MEDITATION;
         }
     }
@@ -36,7 +36,7 @@ MATCH void Battle_ApplyQueuedHit(void) {
     if (g_Battle.action_type == BATTLE_ACTION_ABILITY) {
         effect = g_BattleAbilityEffectIds[(u16)g_Battle.action_id];
     } else {
-        action_word = g_Battle.action->unk_02;
+        action_word = g_Battle.action->ability_id;
         effect      = g_BattleCategoryEffectIds[action_word >> 8][(u8)action_word];
     }
     g_BattleItemEffects[effect]();
@@ -395,20 +395,20 @@ MATCH static void Battle_DrainHP(void) {
         } else {
             g_Battle.target_record->hp_change = ENEMY_COMBATANT(g_Battle.target).hp / 5;
         }
-        g_Battle.action->unk_08 = 1;
+        g_Battle.action->drain_flags = 1;
         if (g_Battle.active_battler < 3) {
             if (g_Game.members[g_Battle.active_battler].chr.stats.max_hp < g_Game.members[g_Battle.active_battler].chr.hp + g_Battle.target_record->hp_change) {
-                g_Battle.action->unk_08 |= 4;
+                g_Battle.action->drain_flags |= 4;
             }
             gained = Char_AddPoints(&g_Game.members[g_Battle.active_battler].chr.hp, g_Game.members[g_Battle.active_battler].chr.stats.max_hp, g_Battle.target_record->hp_change);
         } else {
             if (ENEMY_COMBATANT(g_Battle.active_battler).stats.max_hp < ENEMY_COMBATANT(g_Battle.active_battler).hp + g_Battle.target_record->hp_change) {
-                g_Battle.action->unk_08 |= 4;
+                g_Battle.action->drain_flags |= 4;
             }
             gained = Char_AddPoints(&ENEMY_COMBATANT(g_Battle.active_battler).hp, ENEMY_COMBATANT(g_Battle.active_battler).stats.max_hp, g_Battle.target_record->hp_change);
         }
         Battle_QueueAction(-gained, g_BattleActiveBattler_nv);
-        g_Battle.action->unk_08 = 0;
+        g_Battle.action->drain_flags = 0;
         return;
     }
     g_Battle.target_record->target_flags = 1;
@@ -431,21 +431,21 @@ MATCH void Battle_DrainAP(void) {
         } else {
             g_Battle.target_record->ap_change = ENEMY_COMBATANT(g_Battle.target).ap / 5;
         }
-        g_Battle.action->unk_08              = 2;
+        g_Battle.action->drain_flags         = 2;
         g_Battle.target_record->target_flags = 2;
         if (g_Battle.active_battler < 3) {
             if (g_Game.members[g_Battle.active_battler].chr.stats.max_ap < g_Game.members[g_Battle.active_battler].chr.ap + g_Battle.target_record->ap_change) {
-                g_Battle.action->unk_08 |= 8;
+                g_Battle.action->drain_flags |= 8;
             }
             gained = Char_AddPoints(&g_Game.members[g_Battle.active_battler].chr.ap, g_Game.members[g_Battle.active_battler].chr.stats.max_ap, g_Battle.target_record->ap_change);
         } else {
             if (ENEMY_COMBATANT(g_Battle.active_battler).stats.max_ap < ENEMY_COMBATANT(g_Battle.active_battler).ap + g_Battle.target_record->ap_change) {
-                g_Battle.action->unk_08 |= 8;
+                g_Battle.action->drain_flags |= 8;
             }
             gained = Char_AddPoints(&ENEMY_COMBATANT(g_Battle.active_battler).ap, ENEMY_COMBATANT(g_Battle.active_battler).stats.max_ap, g_Battle.target_record->ap_change);
         }
         Battle_QueueActionEffect(-gained, g_BattleActiveBattler_nv);
-        g_Battle.action->unk_08 = 0;
+        g_Battle.action->drain_flags = 0;
         return;
     }
     g_Battle.target_record->target_flags = 2;

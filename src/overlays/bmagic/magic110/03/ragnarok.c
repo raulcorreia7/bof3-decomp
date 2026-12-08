@@ -172,31 +172,31 @@ MATCH static void BMagic_RagnarokSpriteInit(void) {
     PartyMember* work;
     PartyMember* next;
 
-    work                      = SELF(PartyMember);
-    work->screen_x.value      = 0xA0;
-    work->unk_25              = 0x1D;
-    next                      = SELF(PartyMember);
-    work->screen_y.value      = 0x12C;
-    next->unk_26              = 0;
-    SELF(PartyMember)->unk_27 = 0x1A;
-    SELF(PartyMember)->unk_28 = 1;
-    SELF(PartyMember)->unk_24 = 0x80;
+    work                            = SELF(PartyMember);
+    work->screen_x.value            = 0xA0;
+    work->sheet_page                = 0x1D;
+    next                            = SELF(PartyMember);
+    work->screen_y.value            = 0x12C;
+    next->sheet_row                 = 0;
+    SELF(PartyMember)->clut_select  = 0x1A;
+    SELF(PartyMember)->palette_8bit = 1;
+    SELF(PartyMember)->active_flags = 0x80;
     {
         PartyMember* task;
 
-        task          = SELF(PartyMember);
-        task->unk_48  = 2;
-        task->scale.x = 0x30000;
-        task->scale.y = 0xC000;
+        task             = SELF(PartyMember);
+        task->scale_flag = 2;
+        task->scale.x    = 0x30000;
+        task->scale.y    = 0xC000;
     }
-    SELF(PartyMember)->tint.bytes.rgb.r = 0;
-    SELF(PartyMember)->tint.bytes.rgb.g = 0;
-    SELF(PartyMember)->tint.bytes.rgb.b = 0;
-    SELF(PartyMember)->tint.bytes.flags = 0;
-    SELF(PartyMember)->unk_2A           = 0;
-    SELF(PartyMember)->unk_29           = 2;
-    SELF(PartyMember)->unk_2C.value     = 0;
-    SELF(PartyMember)->unk_2B           = 1;
+    SELF(PartyMember)->tint.rgb.r           = 0;
+    SELF(PartyMember)->tint.rgb.g           = 0;
+    SELF(PartyMember)->tint.rgb.b           = 0;
+    SELF(PartyMember)->tint.rgb.flags       = 0;
+    SELF(PartyMember)->mirror               = 0;
+    SELF(PartyMember)->draw_layer           = 2;
+    SELF(PartyMember)->script_section.value = 0;
+    SELF(PartyMember)->rotation             = 1;
     Script_Select(0);
     SELF(PartyMember)->header.step += 1;
 }

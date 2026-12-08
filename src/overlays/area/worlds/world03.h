@@ -40,19 +40,6 @@ ASSERT_SIZE(AreaQuadSprite, 0x28);
 
 #define AREA_QUAD_SPRITES AREA_WORK_AS(AreaQuadSprite)
 
-/* A box of map cells: the first and last column and row, all included. */
-typedef struct CellBlock {
-    u8 x0;
-    u8 y0;
-    u8 x1;
-    u8 y1;
-} CellBlock;
-
-ASSERT_OFFSET(CellBlock, y0, 0x01);
-ASSERT_OFFSET(CellBlock, x1, 0x02);
-ASSERT_OFFSET(CellBlock, y1, 0x03);
-ASSERT_SIZE(CellBlock, 0x04);
-
 /* The global state byte the area update gates on. */
 
 /* The scenario state byte the request writes. */

@@ -4,7 +4,7 @@
 /* Switches the stack to the top of the scratchpad, runs the three front-end frame steps, clears the gameui bytes g_AreaDrawActorCount and g_AreaGridActorCount, then restores the interrupted stack pointer. */
 /* func_8014BA54 */
 MATCH void Area_SceneDraw(void) {
-    unsigned long stack;
+    u32 stack;
 
     stack = GetSp();
     SetSp(SCRATCH_PAD + SCRATCH_PAD_SIZE);

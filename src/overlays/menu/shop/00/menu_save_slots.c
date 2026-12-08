@@ -45,16 +45,9 @@ MATCH void Shop_RestoreParty(s32 reset_slots) {
     }
 }
 
-/* The pad masks the save keeps at SaveData+0xCBC. */
-typedef struct SaveInputMasks {
-    u16 mask[9];
-} SaveInputMasks;
-
-#define SAVE_INPUT_MASKS (*(SaveInputMasks*)&g_SaveData.unk_CBC[0])
-
 /* The resident save image: the bytes that end where the battle-magic script table starts. */
-#define SAVE_IMAGE_SIZE  0x1E00
-#define SAVE_IMAGE_ADDR  (BMAGIC_SCRIPT_TABLE - SAVE_IMAGE_SIZE)
+#define SAVE_IMAGE_SIZE 0x1E00
+#define SAVE_IMAGE_ADDR (BMAGIC_SCRIPT_TABLE - SAVE_IMAGE_SIZE)
 
 /* Fills the save summary and the saved party position, then copies the save data into the save image and sums it. */
 /* func_801D69E0 */
@@ -80,8 +73,8 @@ MATCH void SAVE_BuildSlotImage(void) {
     g_SaveData.entry_y        = (u32)g_Game.members[0].pos.y.fixed;
     g_SaveData.area_id        = g_GameArea.area_id;
     g_SaveData.entry_facing   = g_Game.members[0].facing;
-    for (i = 0; i < ARRAY_COUNT(SAVE_INPUT_MASKS.mask); i++) {
-        SAVE_INPUT_MASKS.mask[i] = g_InputMasks[i];
+    for (i = 0; i < ARRAY_COUNT(g_SaveData.input_masks); i++) {
+        g_SaveData.input_masks[i] = g_InputMasks[i];
     }
     work    = &g_SaveData;
     summary = &work->summary;
@@ -232,7 +225,7 @@ MATCH void Menu_ClearSaveSlots(void) {
                 offset = i * 24;
                 if ((&D_8018E9A1)[offset] - '0' == j) {
                     SAVE_AccessFile(1, &g_SaveCardDirectory[offset], 1, 0x1C, 0xEA0);
-                    *slot                  = MEM(SaveSlotRow, 0x800C26A0);
+                    *slot                  = MEM(SaveSlotRow, PSX_ARENA_SAVE_SLOT_ROW);
                     slot->bytes.card_index = i;
                 }
                 i++;

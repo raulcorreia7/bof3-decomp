@@ -308,7 +308,7 @@ MATCH static s32 Area_EncounterPick(void) {
 
     limit  = (RANDOM_MASK(0xF)) + 1;
     sum    = 0;
-    base   = MEM_PTR(u8, 0x800E4000u);
+    base   = MEM_PTR(u8, ENCOUNTER_TABLE_BASE);
     index  = 0;
     masked = limit & BYTE_MASK;
 loop:

@@ -27,7 +27,7 @@ MATCH void Boss_InitBalioScript(void) {
     }
     Area_SceneSelectRecord(0xEE);
     Script_Select(0U);
-    SELF(PartyMember)->unk_2A = 1;
+    SELF(PartyMember)->mirror = 1;
 }
 
 /* func_800C18FC */
@@ -93,7 +93,7 @@ MATCH static void Boss_InitSunderScript(void) {
     }
     Area_SceneSelectRecord(0xEF);
     Script_Select(0U);
-    SELF(PartyMember)->unk_2A = 1;
+    SELF(PartyMember)->mirror = 1;
 }
 
 /* func_800C1B14 */
@@ -179,7 +179,7 @@ MATCH static void Boss_RunNinaFleeStep(void) {
 /* func_800C1D9C */
 MATCH static void Boss_StartNinaFlee(void) {
     Area_SceneSelectRecord(0xF9);
-    SELF(PartyMember)->unk_24 &= 0xFE;
+    SELF(PartyMember)->active_flags &= 0xFE;
     Script_Select(2);
     SELF(PartyMember)->header.step++;
 }
@@ -230,8 +230,8 @@ MATCH static void Boss_RevealNinaSprite(void) {
     func_801DE560(2, 0, 0, 45, UI_MessageGetText(0x25U));
     g_BossNinaEscapeTurns = 0;
     Party_MemberLoadSprite(CHAR_ID_NINA_YOUNG, 1);
-    SELF(PartyMember)->unk_29    = 4;
-    g_BattleCurrentEnemy->script = g_BossNinaRevealedScripts;
+    SELF(PartyMember)->draw_layer = 4;
+    g_BattleCurrentEnemy->script  = g_BossNinaRevealedScripts;
     Script_Select((SELF(PartyMember)->facing + 4) & BYTE_MASK);
     flags = &g_Battle.boss_flags;
     *flags |= 0x40;
@@ -306,8 +306,8 @@ MATCH static u8 Boss_RunRescueEvent(u32 mode) {
             SELF_SET(&D_801EB860);
             g_BattleCurrentEnemy = (EnemyBattler*)&D_801EB860;
             Party_MemberLoadSprite(1, 1);
-            g_BattleCurrentEnemy->script = g_BossNinaRevealedScripts;
-            SELF(PartyMember)->unk_29    = 4;
+            g_BattleCurrentEnemy->script  = g_BossNinaRevealedScripts;
+            SELF(PartyMember)->draw_layer = 4;
             Script_Select((SELF(PartyMember)->facing + 4) & BYTE_MASK);
             *flags |= 0x40;
             break;
@@ -329,8 +329,8 @@ MATCH static void Boss_ChooseRescueEnding(void) {
         if (g_Battle.boss_flags & 0x40) {
             g_Self = &D_801EB860;
             Area_SceneSelectRecord(0xF9);
-            SELF(PartyMember)->unk_24 &= 0xFE;
-            SELF(PartyMember)->unk_2A = 1;
+            SELF(PartyMember)->active_flags &= 0xFE;
+            SELF(PartyMember)->mirror = 1;
             Script_Select(1U);
         }
         *g_ScriptVars = 0x50;
@@ -347,26 +347,26 @@ MATCH static void Boss_EndRescueBattle(void) {
             Battle_ShowActorEntry(2);
             SELF_SET(func_800AC754(2));
             Area_SceneSelectRecord(0xF9);
-            SELF(PartyMember)->unk_24 &= 0xFE;
+            SELF(PartyMember)->active_flags &= 0xFE;
             if (g_Battle.boss_flags & 0x40) {
                 Script_Select(1);
             } else {
                 Script_Begin(5, 4);
             }
-            SELF(PartyMember)->unk_2A = 1;
+            SELF(PartyMember)->mirror = 1;
         }
         Battle_ShowActorEntry(1);
         SELF_SET(func_800AC754(1));
         Area_SceneSelectRecord(0xEF);
         Script_Select(0);
-        SELF(PartyMember)->unk_58 = g_BattleEnemyBattlers[1].unk_58;
-        SELF(PartyMember)->unk_5A = g_BattleEnemyBattlers[1].unk_5A;
+        SELF(PartyMember)->script_pc   = g_BattleEnemyBattlers[1].script_pc;
+        SELF(PartyMember)->frame_cells = g_BattleEnemyBattlers[1].frame_cells;
         Battle_ShowActorEntry(0);
         SELF_SET(func_800AC754(0));
         Area_SceneSelectRecord(0xEE);
         Script_Select(0);
-        SELF(PartyMember)->unk_58 = g_BattleEnemyBattlers[0].unk_58;
-        SELF(PartyMember)->unk_5A = g_BattleEnemyBattlers[0].unk_5A;
+        SELF(PartyMember)->script_pc   = g_BattleEnemyBattlers[0].script_pc;
+        SELF(PartyMember)->frame_cells = g_BattleEnemyBattlers[0].frame_cells;
     }
     Scene_RunScenario(1);
     g_Game.members[1].header.flags |= 0x40;

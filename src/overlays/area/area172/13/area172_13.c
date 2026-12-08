@@ -46,10 +46,10 @@ MATCH static void func_801F2C84(void) {
     work = SELF(Actor);
     step = work->timer;
     if (step != 0) {
-        shade                  = ~(step * 255 / 90);
-        work->tint.bytes.rgb.b = shade;
-        work->tint.bytes.rgb.g = shade;
-        work->tint.bytes.rgb.r = shade;
+        shade            = ~(step * 255 / 90);
+        work->tint.rgb.b = shade;
+        work->tint.rgb.g = shade;
+        work->tint.rgb.r = shade;
     } else {
         work->header.mode = 2;
     }
@@ -64,10 +64,10 @@ MATCH static void Area_TeepoFlashHold(void) {
 }
 
 MATCH static void func_801F2D48(void) {
-    Actor* work              = SELF(Actor);
-    work->tint.steps.delta.b = -1;
-    work->tint.steps.delta.g = -1;
-    work->tint.steps.delta.r = -1;
+    Actor* work        = SELF(Actor);
+    work->tint.delta.b = -1;
+    work->tint.delta.g = -1;
+    work->tint.delta.r = -1;
     Area_TeepoDrawScreenTint(1);
     SELF(Actor)->timer       = 4;
     SELF(Actor)->header.mode = 4;
@@ -161,9 +161,9 @@ MATCH static void Area_TeepoRingWaitCue(void) {
             value++;
         } while ((i & BYTE_MASK) < 0x20U);
         PopMatrix();
-        SELF(Actor)->vars[3]          = 0;
-        SELF(Actor)->tint.bytes.rgb.r = 8;
-        SELF(Actor)->timer            = 120;
+        SELF(Actor)->vars[3]    = 0;
+        SELF(Actor)->tint.rgb.r = 8;
+        SELF(Actor)->timer      = 120;
         SELF(Actor)->header.mode += 1;
     }
 }
@@ -179,12 +179,12 @@ MATCH static void Area_TeepoRingBurst(void) {
     Area_TeepoDrawRing(&SELF(Actor)->pos.x, (s16)SELF(Actor)->screen_x, 7);
     Area_TeepoDrawDebris();
     Area_UpdateSpawnSlots();
-    if (SELF(Actor)->tint.steps.delta.r < 64) {
-        SELF(Actor)->tint.steps.delta.r++;
+    if (SELF(Actor)->tint.delta.r < 64) {
+        SELF(Actor)->tint.delta.r++;
     }
     spin = AREA_BURST_WORK->spins;
     for (i = 0; i < 32; i++) {
-        spin->fade = (s8)SELF(Actor)->tint.bytes.rgb.r >> 1;
+        spin->fade = (s8)SELF(Actor)->tint.rgb.r >> 1;
         spin++;
     }
     if (--SELF(Actor)->timer == 0) {
@@ -544,16 +544,16 @@ MATCH static void func_801F440C(void) {
 
     SELF(Actor)->header.flags &= ~ACTOR_FLAG_HIDDEN;
     SELF(Actor)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
-    SELF(Actor)->tint.bytes.flags   = 1;
-    SELF(Actor)->tint.steps.delta.r = -0x80;
-    SELF(Actor)->tint.steps.delta.g = -0x80;
-    SELF(Actor)->tint.steps.delta.b = -0x80;
-    actor                           = SELF(Actor);
-    actor->vars[1]                  = 1;
-    actor->vel.x                    = 0;
-    actor->vel.y                    = 0;
-    actor->vel.z                    = 0;
-    actor->gravity                  = -8;
+    SELF(Actor)->tint.rgb.flags = 1;
+    SELF(Actor)->tint.delta.r   = -0x80;
+    SELF(Actor)->tint.delta.g   = -0x80;
+    SELF(Actor)->tint.delta.b   = -0x80;
+    actor                       = SELF(Actor);
+    actor->vars[1]              = 1;
+    actor->vel.x                = 0;
+    actor->vel.y                = 0;
+    actor->vel.z                = 0;
+    actor->gravity              = -8;
     g_ScriptState->cursor -= 2;
 }
 
@@ -568,10 +568,10 @@ MATCH static void Area_TeepoFightFallStep(void) {
     height = ((s32 (*)(s32, s32))Area_HeightRead)(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
     if (COORD_INT(SELF(Actor)->pos.z) < height) {
         SELF(Actor)->header.flags &= ~ACTOR_FLAG_SEMI_TRANSPARENT;
-        SELF(Actor)->tint.bytes.flags = 0;
-        SELF(Actor)->tint.bytes.rgb.r = 0;
-        SELF(Actor)->tint.bytes.rgb.g = 0;
-        SELF(Actor)->tint.bytes.rgb.b = 0;
+        SELF(Actor)->tint.rgb.flags   = 0;
+        SELF(Actor)->tint.rgb.r       = 0;
+        SELF(Actor)->tint.rgb.g       = 0;
+        SELF(Actor)->tint.rgb.b       = 0;
         COORD_INT(SELF(Actor)->pos.z) = height;
         SELF(Actor)->vel.z            = 0;
         SELF(Actor)->gravity          = 0;
@@ -584,10 +584,10 @@ MATCH static void Area_TeepoFightFallStep(void) {
     g_PaletteFades[g_GameState->palette_fade].offset.r -= 2;
     g_PaletteFades[g_GameState->palette_fade].offset.g -= 2;
     g_PaletteFades[g_GameState->palette_fade].offset.b -= 2;
-    if (SELF(Actor)->tint.steps.delta.r != 0x40) {
-        SELF(Actor)->tint.steps.delta.r += 4;
-        SELF(Actor)->tint.bytes.rgb.g += 4;
-        SELF(Actor)->tint.bytes.rgb.b += 4;
+    if (SELF(Actor)->tint.delta.r != 0x40) {
+        SELF(Actor)->tint.delta.r += 4;
+        SELF(Actor)->tint.rgb.g += 4;
+        SELF(Actor)->tint.rgb.b += 4;
     }
     g_PartyPos.z.fixed = SELF(Actor)->pos.z.fixed;
     Area_ScrollAdvance(COORD_INT(SELF(Actor)->pos.z));
@@ -604,11 +604,11 @@ MATCH static void Area_TeepoSlideStart(void) {
 
     SELF(Actor)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
     SELF(Actor)->header.flags &= ~ACTOR_FLAG_HIDDEN;
-    SELF(Actor)->tint.steps.flags = 1;
+    SELF(Actor)->tint.delta.flags = 1;
     work                          = SELF(Actor);
-    work->tint.steps.delta.b      = -0x80;
-    work->tint.steps.delta.g      = -0x80;
-    work->tint.steps.delta.r      = -0x80;
+    work->tint.delta.b            = -0x80;
+    work->tint.delta.g            = -0x80;
+    work->tint.delta.r            = -0x80;
     func_801F47F0();
     SELF(Actor)->vars[1] = 1;
 }
@@ -630,7 +630,7 @@ MATCH static void Area_TeepoDrift(void) {
         work->pos.x.fixed += D_801F6780[work->counter & 0xF] << 11;
         work->pos.y.fixed -= D_801F6780[work->counter & 0xF] << 11;
         work->counter--;
-        g_GameState->u.field.unk_122 -= 2;
+        g_GameState->u.field.slide_counter -= 2;
     } else {
         other = SELF(Actor);
         other->pos.x.fixed &= ~0x7FFF;
@@ -646,7 +646,7 @@ MATCH static void Area_TeepoFightSpawnEffect92(void) {
     if (actor_index != GAME_NONE) {
         g_SpawnedActors[actor_index].header.flags = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[actor_index].type         = 0x92;
-        g_SpawnedActors[actor_index].unk_29       = 4;
+        g_SpawnedActors[actor_index].draw_layer   = 4;
         g_SpawnedActors[actor_index].screen_x     = 0;
         g_SpawnedActors[actor_index].screen_y     = 0;
         g_SpawnedActors[actor_index].link         = g_CurrentActor - g_Actors;
@@ -657,22 +657,22 @@ MATCH static void Area_TeepoFightSpawnEffect92(void) {
 MATCH static void Area_TeepoFightTintOn(void) {
     Actor* work;
     SELF(Actor)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
-    SELF(Actor)->tint.bytes.flags = 1;
-    work                          = SELF(Actor);
-    work->tint.steps.delta.b      = -0x40;
-    work->tint.steps.delta.g      = -0x40;
-    work->tint.steps.delta.r      = -0x40;
+    SELF(Actor)->tint.rgb.flags = 1;
+    work                        = SELF(Actor);
+    work->tint.delta.b          = -0x40;
+    work->tint.delta.g          = -0x40;
+    work->tint.delta.r          = -0x40;
 }
 
 /* func_801F4AF4 */
 MATCH static void Area_TeepoFightTintOff(void) {
     Actor* work;
     SELF(Actor)->header.flags &= ~ACTOR_FLAG_SEMI_TRANSPARENT;
-    SELF(Actor)->tint.bytes.flags = 0;
-    work                          = SELF(Actor);
-    work->tint.bytes.rgb.b        = 0;
-    work->tint.bytes.rgb.g        = 0;
-    work->tint.bytes.rgb.r        = 0;
+    SELF(Actor)->tint.rgb.flags = 0;
+    work                        = SELF(Actor);
+    work->tint.rgb.b            = 0;
+    work->tint.rgb.g            = 0;
+    work->tint.rgb.r            = 0;
 }
 
 MATCH static void func_801F4B3C(void) {
@@ -789,7 +789,7 @@ MATCH static void Area_TeepoFightDrawPanel(s16 x, s16 y) {
     setUVWH(prim, 0, 0, 0x40, 0x20);
     prim->clut  = GetClut(0, 0x1EB);
     prim->tpage = GetTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 0x300, 0x100);
-    setRGB0(prim, 0x80, 0x80, 0x80);
+    PSX_SET_NEUTRAL_RGB(prim);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_FT4));
 }
 

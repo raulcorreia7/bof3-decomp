@@ -13,7 +13,7 @@ MATCH void Battle_LoadEncounterEnemies(void) {
     s32 count;
 
     g_Battle.enemy_count = 0;
-    entries              = MEM_PTR(u8, 0x800E4000u + D_801CD78E[g_Battle.encounter * 4u] * 9u);
+    entries              = MEM_PTR(u8, PSX_ARENA_ENCOUNTER) + D_801CD78E[g_Battle.encounter * 4u] * 9u;
     slot                 = 0;
     count                = 0;
 
@@ -41,20 +41,20 @@ MATCH static void Battle_AddEnemy(s32 encounter_index, s32 enemy_slot, s32 enemy
         *(BattleWorkImage*)enemy = *(BattleWorkImage*)source;
         SELF_SET(&g_BattleEnemyBattlers[(u8)enemy_slot]);
         SELF(EnemyBattler)->header.mode = BATTLE_ENEMY_MODE_INIT;
-        SELF(EnemyBattler)->header.step = SELF(EnemyBattler)->unk_03 = SELF(EnemyBattler)->unk_04 = 0;
-        SELF(EnemyBattler)->unk_29                                                                = 4;
+        SELF(EnemyBattler)->header.step = SELF(EnemyBattler)->sub_step = SELF(EnemyBattler)->pick = 0;
+        SELF(EnemyBattler)->draw_layer                                                            = 4;
         SELF(EnemyBattler)->slot                                                                  = enemy_slot + 3;
-        SELF(EnemyBattler)->unk_18 = SELF(EnemyBattler)->unk_1C = SELF(EnemyBattler)->unk_20 = SELF(EnemyBattler)->unk_0C = SELF(EnemyBattler)->unk_10 = SELF(EnemyBattler)->unk_14 =
-            SELF(EnemyBattler)->tint.bytes.rgb.r = SELF(EnemyBattler)->tint.bytes.rgb.g = SELF(EnemyBattler)->tint.bytes.rgb.b = 0;
-        SELF(EnemyBattler)->tint.bytes.flags                                                                                   = 0;
-        SELF(EnemyBattler)->unk_06                                                                                             = 0;
-        SELF(EnemyBattler)->unk_07                                                                                             = 0;
-        SELF(EnemyBattler)->unk_2B                                                                                             = 0;
-        SELF(EnemyBattler)->unk_08                                                                                             = g_Battle.scroll_dir ^ 2;
-        SELF(EnemyBattler)->unk_48                                                                                             = 0;
+        SELF(EnemyBattler)->args[0] = SELF(EnemyBattler)->args[1] = SELF(EnemyBattler)->gravity = SELF(EnemyBattler)->vx = SELF(EnemyBattler)->vy = SELF(EnemyBattler)->vz =
+            SELF(EnemyBattler)->tint.rgb.r = SELF(EnemyBattler)->tint.rgb.g = SELF(EnemyBattler)->tint.rgb.b = 0;
+        SELF(EnemyBattler)->tint.rgb.flags                                                                   = 0;
+        SELF(EnemyBattler)->unk_06                                                                           = 0;
+        SELF(EnemyBattler)->unk_07                                                                           = 0;
+        SELF(EnemyBattler)->rotation                                                                         = 0;
+        SELF(EnemyBattler)->facing                                                                           = g_Battle.scroll_dir ^ 2;
+        SELF(EnemyBattler)->scale_flag                                                                       = 0;
         Battle_LoadEnemyBattler(enemy_slot, enemy_id);
         Battle_SetEnemyPanelOffset((u8)enemy_slot, (u8)enemy_id);
-        g_BattleEnemyBattlers[(u8)enemy_slot].unk_7F = 0;
+        g_BattleEnemyBattlers[(u8)enemy_slot].identified = 0;
         *source |= 0x40;
         g_Battle.enemy_count++;
     }
@@ -102,15 +102,15 @@ MATCH void Battle_LoadEnemyBattler(u8 slot, u8 enemy_index) {
     g_BattleEnemyBattlers[slot].base.resistances[RES_INDEX_DEATH]            = ENCOUNTER_ENEMIES[enemy_index].resistances[RES_INDEX_DEATH];
     g_BattleEnemyBattlers[slot].stats                                        = g_BattleEnemyBattlers[slot].base;
 
-    g_BattleEnemyBattlers[slot].unk_F0                  = ENCOUNTER_ENEMIES[enemy_index].script_args[0];
-    g_BattleEnemyBattlers[slot].unk_F1                  = ENCOUNTER_ENEMIES[enemy_index].script_args[1];
+    g_BattleEnemyBattlers[slot].voice_bank_offset       = ENCOUNTER_ENEMIES[enemy_index].script_args[0];
+    g_BattleEnemyBattlers[slot].hit_sound_id            = ENCOUNTER_ENEMIES[enemy_index].script_args[1];
     g_BattleEnemyBattlers[slot].type                    = enemy_index;
     g_BattleEnemyBattlers[slot].turn.counter            = 0;
     g_BattleEnemyBattlers[slot].turn.damage_flags.value = g_BattleEnemyBattlers[slot].turn.action_flags.value = 0;
-    g_BattleEnemyBattlers[slot].unk_112                                                                       = 0;
+    g_BattleEnemyBattlers[slot].berserk_counter                                                               = 0;
     g_BattleEnemyBattlers[slot].unk_113                                                                       = 0;
-    g_BattleEnemyBattlers[slot].unk_114                                                                       = 0;
-    g_BattleEnemyBattlers[slot].unk_115                                                                       = 0;
+    g_BattleEnemyBattlers[slot].focus_counter                                                                 = 0;
+    g_BattleEnemyBattlers[slot].meditation_counter                                                            = 0;
     for (i = 0; i < ENEMY_STAT_MULTIPLIER_COUNT; i++) {
         g_BattleEnemyBattlers[slot].stat_multipliers[i] = 0;
     }
@@ -176,11 +176,11 @@ MATCH void Battle_CopyActorEntry(s32 entry_id, PartyMember* source_record, s32 m
     dest = Battle_FindActorEntry(entry_id & BYTE_MASK);
     switch (mode & BYTE_MASK) {
         case 0:
-            dest->unk_4B = source_record->unk_4B;
-            dest->unk_50 = source_record->unk_50;
-            dest->unk_54 = source_record->unk_54;
-            dest->unk_58 = source_record->unk_58;
-            dest->unk_5A = source_record->unk_5A;
+            dest->script_record = source_record->script_record;
+            dest->script        = source_record->script;
+            dest->range_54      = source_record->range_54;
+            dest->script_pc     = source_record->script_pc;
+            dest->frame_cells   = source_record->frame_cells;
             dest->fade.vars |= 0x20;
             break;
         case 1:
@@ -344,8 +344,8 @@ MATCH void Battle_ClearEnemyBattlers(void) {
         g_BattleEnemyBattlers[i].header.flags = 0;
         g_BattleEnemyBattlers[i].header.mode  = BATTLE_ENEMY_MODE_INIT;
         g_BattleEnemyBattlers[i].header.step  = 0;
-        g_BattleEnemyBattlers[i].unk_03       = 0;
-        g_BattleEnemyBattlers[i].unk_04       = 0;
+        g_BattleEnemyBattlers[i].sub_step     = 0;
+        g_BattleEnemyBattlers[i].pick         = 0;
     }
 }
 

@@ -257,7 +257,7 @@ MATCH void UI_TextDrawGlyphString(s16 x, s16 y, u32 clut, const u8* text) {
             Y += 8;
         } else if ((cc != ' ') && (cc != '\0')) {
             sprite->clut = color;
-            setRGB0(sprite, 0x80, 0x80, 0x80);
+            PSX_SET_NEUTRAL_RGB(sprite);
             ca = *p;
             t1 = (ca) - ' ';
             if (t1 < 0) {

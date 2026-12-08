@@ -127,7 +127,7 @@ MATCH static void BMagic_IdentifyRoll(void) {
     identified = BMagic_IdentifyIsTargetMarked();
     if (identified != 0) {
         SELF(PartyMember)->pick.vars = 1;
-    } else if (value != 0 && ENEMY_COMBATANT(g_Battle.target_selector).unk_7F != 0) {
+    } else if (value != 0 && ENEMY_COMBATANT(g_Battle.target_selector).identified != 0) {
         BMagic_IdentifyMarkTarget();
         SELF(PartyMember)->pick.vars = 1;
     } else {
@@ -179,7 +179,7 @@ MATCH static void BMagic_IdentifyDrawEnemyStats(void) {
     u8 slot;
 
     slot = g_Battle.target_selector - BATTLE_PARTY_CHARACTERS_COUNT;
-    if (g_BattleEnemyBattlers[slot].unk_7F != 0) {
+    if (g_BattleEnemyBattlers[slot].identified != 0) {
         BMagic_IdentifyDrawName(g_BattleEnemyBattlers[slot].name, 112, 48);
         BMagic_IdentifyDrawNumber(g_BattleEnemyBattlers[slot].exp, 112, 100);
         BMagic_IdentifyDrawText(g_BMagicIdentifyExpText, 176, 100);
@@ -246,7 +246,7 @@ MATCH static void BMagic_IdentifyDrawText(u8* text, s32 x, s32 y) {
         SetPolyFT4(prim);
         x1 = x + 8;
         setXY4(prim, x, y, x1, y, x, y1, x1, y1);
-        setRGB0(prim, 0x80, 0x80, 0x80);
+        PSX_SET_NEUTRAL_RGB(prim);
         setTPage(prim, TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y);
         setClut(prim, 0, 0x1E0);
         code = *text - 0x30;
@@ -271,7 +271,7 @@ MATCH static void BMagic_IdentifyDrawCaption(u8* text, s32 x, s32 y) {
         prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
         setXYWH(prim, x, y, 8, 8);
-        setRGB0(prim, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
+        PSX_SET_NEUTRAL_RGB(prim);
         setTPage(prim, TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y);
         setClut(prim, 0, 0x1E0);
         setUV4(prim, (*text - 0x40) * 8, 8, (*text - 0x40) * 8 + 8, 8, (*text - 0x40) * 8, 16, (*text - 0x40) * 8 + 8, 16);
@@ -306,7 +306,7 @@ MATCH static void BMagic_IdentifyDrawName(u8* text, s32 x, s32 y) {
         SetPolyFT4(prim);
         x1 = x + 8;
         setXY4(prim, x, y, x1, y, x, y1, x1, y1);
-        setRGB0(prim, 0x80, 0x80, 0x80);
+        PSX_SET_NEUTRAL_RGB(prim);
         setTPage(prim, TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y);
         setClut(prim, 0, 0x1E0);
         code = *text - 0x30;
@@ -340,7 +340,7 @@ MATCH static void BMagic_IdentifyDrawNumber(s32 value, s32 x, s32 y) {
         prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
         setXYWH(prim, x, y, 12, 12);
-        setRGB0(prim, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
+        PSX_SET_NEUTRAL_RGB(prim);
         setTPage(prim, TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y);
         setClut(prim, 0, 0x1E0);
         digit = (value & HALF_MASK) / (scale & HALF_MASK);

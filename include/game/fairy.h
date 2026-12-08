@@ -67,7 +67,7 @@ typedef struct FairyJob {
     u8  active;
     u8  type;
     u8  record_state;
-    u8  unk_03;
+    u8  copy_slot_state;
     u32 progress_anchor;
 } FairyJob;
 
@@ -79,5 +79,32 @@ ASSERT_SIZE(FairyJob, FAIRY_JOB_STRIDE);
 
 /* D_801455C8 */
 extern FairyJob g_FairyJobs[FAIRY_JOB_COUNT];
+
+/* One queued fairy village update: its room type and the fairy it names. */
+typedef struct FairyVillageUpdate {
+    u8 type;
+    u8 fairy;
+} FairyVillageUpdate;
+
+ASSERT_SIZE(FairyVillageUpdate, 0x2);
+
+/* The fairy-village scratch block (flush before g_Game). */
+typedef struct FairyVillageWork {
+    u8                 roster_slots[0x14];  /* 0x00 - D_80145E30 */
+    u8                 roster_count;        /* 0x14 - D_80145E44 */
+    u8                 pad_15[3];           /* 0x15 */
+    u8                 active_list[0x14];   /* 0x18 - D_80145E48 */
+    u8                 pending_queue_count; /* 0x2C - g_FairyVillagePendingQueueCount */
+    u8                 update_count;        /* 0x2D - g_FairyVillageUpdateCount */
+    u8                 pad_2E[2];           /* 0x2E */
+    FairyVillageUpdate updates[24];         /* 0x30 - D_80145E60 */
+} FairyVillageWork;
+
+ASSERT_OFFSET(FairyVillageWork, roster_count, 0x14);
+ASSERT_OFFSET(FairyVillageWork, active_list, 0x18);
+ASSERT_OFFSET(FairyVillageWork, pending_queue_count, 0x2C);
+ASSERT_OFFSET(FairyVillageWork, update_count, 0x2D);
+ASSERT_OFFSET(FairyVillageWork, updates, 0x30);
+ASSERT_SIZE(FairyVillageWork, 0x60);
 
 #endif

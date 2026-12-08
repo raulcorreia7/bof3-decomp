@@ -339,11 +339,11 @@ MATCH static void BMagic_ThunderBreathSparkUpdate(void) {
 
 /* func_801F028C */
 MATCH static void BMagic_ThunderBreathSparkStart(void) {
-    SELF(PartyMember)->tint.bytes.rgb.r = 8;
-    SELF(PartyMember)->tint.bytes.rgb.g = 6;
-    SELF(PartyMember)->tint.bytes.rgb.b = 15;
-    SELF(PartyMember)->arg.count        = 0;
-    SELF(PartyMember)->timer            = 2;
+    SELF(PartyMember)->tint.rgb.r = 8;
+    SELF(PartyMember)->tint.rgb.g = 6;
+    SELF(PartyMember)->tint.rgb.b = 15;
+    SELF(PartyMember)->arg.count  = 0;
+    SELF(PartyMember)->timer      = 2;
     SELF(PartyMember)->header.step++;
 }
 
@@ -387,12 +387,12 @@ MATCH static void BMagic_ThunderBreathSparkDrawFan(void) {
     u8       centre;
     u8       i;
 
-    red    = SELF(PartyMember)->arg.count * (s8)SELF(PartyMember)->tint.bytes.rgb.r;
-    green  = SELF(PartyMember)->arg.count * (s8)SELF(PartyMember)->tint.bytes.rgb.g;
+    red    = SELF(PartyMember)->arg.count * (s8)SELF(PartyMember)->tint.rgb.r;
+    green  = SELF(PartyMember)->arg.count * (s8)SELF(PartyMember)->tint.rgb.g;
     i      = 0;
     centre = SELF(PartyMember)->arg.count * 15;
     radius = SELF(PartyMember)->timer * 2;
-    blue   = SELF(PartyMember)->arg.count * (s8)SELF(PartyMember)->tint.bytes.rgb.b;
+    blue   = SELF(PartyMember)->arg.count * (s8)SELF(PartyMember)->tint.rgb.b;
     do {
         poly = GFX_CURSOR(POLY_G3);
         SetPolyG3(poly);
@@ -418,12 +418,12 @@ MATCH static void BMagic_ThunderBreathSparkDrawRing(void) {
     u8       blue;
     u8       i;
 
-    red   = SELF(PartyMember)->arg.count * (s8)SELF(PartyMember)->tint.bytes.rgb.r;
-    green = SELF(PartyMember)->arg.count * (s8)SELF(PartyMember)->tint.bytes.rgb.g;
+    red   = SELF(PartyMember)->arg.count * (s8)SELF(PartyMember)->tint.rgb.r;
+    green = SELF(PartyMember)->arg.count * (s8)SELF(PartyMember)->tint.rgb.g;
     i     = 0;
     outer = SELF(PartyMember)->timer * 3;
     inner = SELF(PartyMember)->timer * 2;
-    blue  = SELF(PartyMember)->arg.count * (s8)SELF(PartyMember)->tint.bytes.rgb.b;
+    blue  = SELF(PartyMember)->arg.count * (s8)SELF(PartyMember)->tint.rgb.b;
     do {
         poly = GFX_CURSOR(POLY_G4);
         SetPolyG4(poly);

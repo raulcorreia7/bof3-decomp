@@ -87,7 +87,7 @@ MATCH void Scene_CafeRun(void) {
             if (SELF(Actor)->param.actor_slot != GAME_NONE) {
                 g_SpawnedActors[SELF(Actor)->param.actor_slot].header.flags = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[SELF(Actor)->param.actor_slot].type         = 6;
-                g_SpawnedActors[SELF(Actor)->param.actor_slot].unk_06       = 3;
+                g_SpawnedActors[SELF(Actor)->param.actor_slot].area_slot    = 3;
                 g_SpawnedActors[SELF(Actor)->param.actor_slot].vx           = 0;
                 g_SpawnedActors[SELF(Actor)->param.actor_slot].selection    = 0x3A;
                 work                                                        = SELF(PartyMember);

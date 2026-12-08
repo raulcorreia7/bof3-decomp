@@ -120,7 +120,7 @@ MATCH static void Menu_DrawConfigRow(s32 raw_x, s32 raw_y, s32 raw_option_index,
     line->x1 = line_x;
     setXY0(line, line_x, (s16)(y + 1) - (select_step & BYTE_MASK));
     line->y1 = (s16)(y + (select_step & BYTE_MASK) + 9);
-    setRGB0(line, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
+    PSX_SET_NEUTRAL_RGB(line);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(LINE_F2));
 }
 
@@ -205,7 +205,7 @@ MATCH static void Menu_DrawButtonConfigRow(s32 x, s32 y, s32 row_index) {
     line->x1 = x + 63;
     setXY0(line, x + 63, y + 1);
     line->y1 = y + 14;
-    setRGB0(line, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
+    PSX_SET_NEUTRAL_RGB(line);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(LINE_F2));
 }
 

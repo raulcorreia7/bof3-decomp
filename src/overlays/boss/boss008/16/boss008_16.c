@@ -58,7 +58,7 @@ MATCH static void Boss_FlashDissolveTint(void) {
     u32 color;
 
     if (SELF(PartyMember)->arg.count == SELF(PartyMember)->timer) {
-        index = g_BattleCurrentEnemy->unk_F0 - 8;
+        index = g_BattleCurrentEnemy->voice_bank_offset - 8;
         b0    = g_BossDissolveColors[index].r >> 3;
         b1    = g_BossDissolveColors[index].g >> 3;
         b2    = g_BossDissolveColors[index].b >> 3;
@@ -81,10 +81,10 @@ MATCH static void Boss_ExpandGlowRing(void) {
     Boss_DrawGlowRing(SELF(PartyMember)->arg.count);
     work = SELF(PartyMember);
     if (work->arg.count == 0x30) {
-        work->unk_48  = 2;
-        spad          = SELF(PartyMember);
-        spad->scale.x = COORD_ONE;
-        spad->scale.y = COORD_ONE;
+        work->scale_flag = 2;
+        spad             = SELF(PartyMember);
+        spad->scale.x    = COORD_ONE;
+        spad->scale.y    = COORD_ONE;
         SND_SEPlay(EMI_SE_ID(SND_BANK_ENEMY, 2));
         SELF(PartyMember)->pick.vars++;
     } else {
@@ -101,7 +101,7 @@ MATCH static void Boss_ShrinkDefeatBody(void) {
     Boss_DrawGlowRing(SELF(PartyMember)->arg.count);
     value3 = SELF(PartyMember)->arg.count;
     if (value3 == 0) {
-        SELF(PartyMember)->unk_48 = 0;
+        SELF(PartyMember)->scale_flag = 0;
         Area_SceneSelectRecord(0x83);
         Script_Select(0U);
         Battle_DefeatEnemy();
@@ -280,7 +280,7 @@ MATCH static void Boss_ChooseKassenEnding(void) {
 /* func_800C2114 */
 MATCH static void Boss_EndKassenBattle(void) {
     BOSS008_END_BATTLE_BEGIN(1);
-    SELF(PartyMember)->unk_2A = 1;
+    SELF(PartyMember)->mirror = 1;
     BOSS008_END_BATTLE_END();
 }
 
@@ -307,7 +307,7 @@ MATCH static void Boss_ChooseGaltelEnding(void) {
 /* func_800C2210 */
 MATCH static void Boss_EndGaltelBattle(void) {
     BOSS008_END_BATTLE_BEGIN(2);
-    SELF(PartyMember)->unk_2A = 1;
+    SELF(PartyMember)->mirror = 1;
     BOSS008_END_BATTLE_END();
 }
 
@@ -355,18 +355,20 @@ MATCH static void Boss_DrawGlowRing(u8 phase) {
         i++;
     } while (i < ARRAY_COUNT(ring));
 
-    GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 0x3C0, 0));
+    GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
     i = 0;
     do {
         prim = GFX_CURSOR(POLY_G3);
         SetPolyG3(prim);
         setRGB0(prim, 0xFF, 0xFF, 0xFF);
-        setRGB1(prim, g_BossDissolveColors[g_BattleCurrentEnemy->unk_F0 - 8].r, g_BossDissolveColors[g_BattleCurrentEnemy->unk_F0 - 8].g, g_BossDissolveColors[g_BattleCurrentEnemy->unk_F0 - 8].b);
-        setRGB2(prim, g_BossDissolveColors[g_BattleCurrentEnemy->unk_F0 - 8].r, g_BossDissolveColors[g_BattleCurrentEnemy->unk_F0 - 8].g, g_BossDissolveColors[g_BattleCurrentEnemy->unk_F0 - 8].b);
+        setRGB1(prim, g_BossDissolveColors[g_BattleCurrentEnemy->voice_bank_offset - 8].r, g_BossDissolveColors[g_BattleCurrentEnemy->voice_bank_offset - 8].g,
+                g_BossDissolveColors[g_BattleCurrentEnemy->voice_bank_offset - 8].b);
+        setRGB2(prim, g_BossDissolveColors[g_BattleCurrentEnemy->voice_bank_offset - 8].r, g_BossDissolveColors[g_BattleCurrentEnemy->voice_bank_offset - 8].g,
+                g_BossDissolveColors[g_BattleCurrentEnemy->voice_bank_offset - 8].b);
         enemy = SELF(EnemyBattler);
         next  = (i + 1) & 0x1F;
         setXY3(prim, enemy->screen_x, enemy->screen_y, enemy->screen_x + ring[i][0], enemy->screen_y + ring[i][1], enemy->screen_x + ring[next][0], enemy->screen_y + ring[next][1]);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         GFX_AddPrim(GFX_LAYER_EFFECT, sizeof(POLY_G3));
         i++;
     } while (i < ARRAY_COUNT(ring));

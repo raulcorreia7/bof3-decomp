@@ -237,11 +237,11 @@ MATCH void func_801C329C(void) {
             if (slot != GAME_NONE) {
                 g_SpawnedActors[slot].header.flags     = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[slot].type             = 0x41;
-                g_SpawnedActors[slot].unk_08           = SELF(Actor)->direction;
+                g_SpawnedActors[slot].direction        = SELF(Actor)->direction;
                 COORD_INT(g_SpawnedActors[slot].pos.x) = SELF(Actor)->screen_x;
                 value30                                = SELF(Actor)->screen_y;
-                g_SpawnedActors[slot].unk_27           = 0;
-                g_SpawnedActors[slot].unk_06           = 1;
+                g_SpawnedActors[slot].clut_select      = 0;
+                g_SpawnedActors[slot].area_slot        = 1;
                 record                                 = g_SpawnedActors;
                 actor                                  = SELF(Actor);
                 COORD_INT(record[slot].pos.y)          = value30;

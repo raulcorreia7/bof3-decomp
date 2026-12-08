@@ -6,57 +6,40 @@
 
 #include "overlays/area/worlds/world03.h"
 
-typedef struct Area140InputSnapshot {
-    u16 buttons;
-} Area140InputSnapshot;
-
-ASSERT_SIZE(Area140InputSnapshot, 0x02);
-
 /* The scratchpad work pointer; the dispatch entry bytes select a handler. */
 /* The shared flag word the release path clears a bit of. */
 /* The request selector and the bytes the cancel path sets. */
+
+/* The x step of each facing in the resident facing table, and the y step as the
+ * second byte. */
+extern u8 D_80181B00[][2];
 
 /* The state handler tables the dispatchers index. */
 extern Callback D_801F47C4[];
 /* D_801F47DC */
 extern Callback g_AreaBlockRoomLiftStepHandlers[];
 
+/* Start cell, facing and initial parameter byte (step) for each block-room actor. */
+extern SceneTrigger D_801F47F4[];
+
 /* The overlay step the timer enters. */
 
 /* The four corner offsets (x, y, z) of each quad shape, biased by 0x80 in x and y. */
-extern s8       D_801F4800[][4][3];
+extern s8  D_801F4800[][4][3];
 /* The six quads of each facing: cell x and y step, shape and tile column. */
-extern u8       D_801F4824[][6][4];
+extern u8  D_801F4824[][6][4];
 /* The base height of each facing's quads. */
-extern u16      D_801F4854[];
+extern u16 D_801F4854[];
 /* The tile row of each quad shape. */
-extern u8       D_801F4858[];
+extern u8  D_801F4858[];
+
+/* The script index and the mirror flag of each facing pair, read by func_801F3E30. */
+extern u8       D_801F4A6C[];
+extern u8       D_801F4A6D[];
 /* D_801F4AC4 */
 extern Callback g_AreaBlockRoomCountdownModeHandlers[];
 
 /* Draws the six semi-transparent quads of a facing around the task, lowered by height. */
-
-/* A start cell and the way the actor faces from it. */
-typedef struct AreaStart {
-    u8 x;
-    u8 y;
-    u8 facing;
-    u8 param;
-} AreaStart;
-
-ASSERT_SIZE(AreaStart, 0x4);
-
-/* The party proximity check's row count. */
-
-/* The x step of each facing in the resident facing table, and the y step as the
- * second byte. */
-extern u8 D_80181B00[][2];
-
-extern AreaStart D_801F47F4[];
-
-/* The script index and the mirror flag of each facing pair, read by func_801F3E30. */
-extern u8 D_801F4A6C[];
-extern u8 D_801F4A6D[];
 
 /* A cell and facing that sets a scene flag, recolours the cell and may spawn its effect or wait for the party. */
 typedef struct Area140Trigger {

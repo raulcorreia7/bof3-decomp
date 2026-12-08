@@ -33,16 +33,16 @@ MATCH static void BMagic_MeteorStrikeFragmentLaunch(void) {
     s32  phase;
 
     if (--SELF(PartyMember)->arg.count == 0) {
-        angle_cell                          = &g_ScratchPad.cells.halves[2];
-        phase                               = (SELF(PartyMember)->param.timer - 2) & 0xF;
-        *angle_cell                         = phase << 8;
-        SELF(PartyMember)->pos.x.fixed      = g_BattleEffectBattler->pos.x.fixed + rsin((s16)(phase << 8)) * 24;
-        SELF(PartyMember)->pos.y.fixed      = g_BattleEffectBattler->pos.y.fixed + rcos(*angle_cell) * 24;
-        SELF(PartyMember)->pos.z.fixed      = g_BattleEffectBattler->pos.z.fixed;
-        SELF(PartyMember)->vars[2]          = s_BMagicMeteorStrikeFragmentRiseSpeeds[SELF(PartyMember)->param.timer & 0x3];
-        SELF(PartyMember)->vars[5]          = -(SELF(PartyMember)->vars[2] / 16);
-        SELF(PartyMember)->tint.bytes.rgb.g = 16;
-        SELF(PartyMember)->arg.count        = 32;
+        angle_cell                     = &g_ScratchPad.cells.halves[2];
+        phase                          = (SELF(PartyMember)->param.timer - 2) & 0xF;
+        *angle_cell                    = phase << 8;
+        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + rsin((s16)(phase << 8)) * 24;
+        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + rcos(*angle_cell) * 24;
+        SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
+        SELF(PartyMember)->vars[2]     = s_BMagicMeteorStrikeFragmentRiseSpeeds[SELF(PartyMember)->param.timer & 0x3];
+        SELF(PartyMember)->vars[5]     = -(SELF(PartyMember)->vars[2] / 16);
+        SELF(PartyMember)->tint.rgb.g  = 16;
+        SELF(PartyMember)->arg.count   = 32;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -86,9 +86,9 @@ MATCH static void BMagic_MeteorStrikeFragmentFall(void) {
     SELF(PartyMember)->pos.y.fixed += rcos(*angle_cell);
     SELF(PartyMember)->pos.z.fixed += SELF(PartyMember)->vars[2];
     SELF(PartyMember)->vars[2] += SELF(PartyMember)->vars[5];
-    timer = SELF(PartyMember)->tint.bytes.rgb.g;
+    timer = SELF(PartyMember)->tint.rgb.g;
     if (timer != 0) {
-        SELF(PartyMember)->tint.bytes.rgb.g = timer - 1;
+        SELF(PartyMember)->tint.rgb.g = timer - 1;
     }
     if (--SELF(PartyMember)->arg.count == 0) {
         g_BattleEffectBattler->param.timer -= 1;
@@ -102,7 +102,7 @@ MATCH static void BMagic_MeteorStrikeDrawFragment(void) {
 
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256), NULL);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
-    g_ScratchPad.cells.halves[5] = (s8)SELF(PartyMember)->tint.bytes.rgb.g * 6;
+    g_ScratchPad.cells.halves[5] = (s8)SELF(PartyMember)->tint.rgb.g * 6;
     g_ScratchPad.cells.halves[0] = SELF(PartyMember)->timer;
     prim                         = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
@@ -114,7 +114,7 @@ MATCH static void BMagic_MeteorStrikeDrawFragment(void) {
     prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 832, 256);
     prim->clut  = GetClut(0, 482);
     setUVWH(prim, 0, 128, 32, 32);
-    setRGB0(prim, SELF(PartyMember)->tint.bytes.rgb.r + g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[5]);
+    setRGB0(prim, SELF(PartyMember)->tint.rgb.r + g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[5]);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_FT4));
 }
 

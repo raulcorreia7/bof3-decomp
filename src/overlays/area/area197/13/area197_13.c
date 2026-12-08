@@ -324,9 +324,7 @@ MATCH static void Area_ChimeraDrawFloor(s32 shade, s32 rise) {
             if ((row + col) & 1) {
                 continue;
             }
-            SPAD(0u)->vectors[0].vx = (col - 0x80) << 7;
-            SPAD(0u)->vectors[0].vy = ((row - 0x80) << 7) - rise * 2;
-            SPAD(0u)->vectors[0].vz = ((row - 0x80) << 4) + 0x90;
+            setVector(&SPAD(0u)->vectors[0], (col - 0x80) << 7, ((row - 0x80) << 7) - rise * 2, ((row - 0x80) << 4) + 0x90);
             RotTransPers(g_ScratchPadVectors, (long*)g_ScratchPad.screen, &depth, &flag);
             prim = GFX_CURSOR(POLY_FT4);
             size = abs(3 - ((g_FrameCount / 3 + (row + col)) & 7)) + 0x18;
@@ -393,7 +391,7 @@ MATCH static void Area_ShowPartyMessage6(void) {
 MATCH void func_801F3F80(void) {
     SELF(Actor)->counter = 4;
     SELF(Actor)->vars[1] = 1;
-    g_CurrentActor->unk_7E -= 2;
+    g_CurrentActor->script_cursor -= 2;
 }
 
 MATCH static void func_801F3FC0(void) {
@@ -401,7 +399,7 @@ MATCH static void func_801F3FC0(void) {
         SELF(Actor)->pos.x.fixed += D_801F4A88[SELF(Actor)->counter & 0xF] << 11;
         SELF(Actor)->pos.y.fixed -= D_801F4A88[SELF(Actor)->counter & 0xF] << 11;
         SELF(Actor)->counter -= 1;
-        g_CurrentActor->unk_7E -= 2;
+        g_CurrentActor->script_cursor -= 2;
     } else {
         SELF(Actor)->vars[1] = 0;
     }
@@ -415,7 +413,7 @@ MATCH static void func_801F4050(void) {
         g_SpawnedActors[actor_index].header.flags = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[actor_index].type         = 0x92;
         g_SpawnedActors[actor_index].screen_y     = -0x1E;
-        g_SpawnedActors[actor_index].unk_29       = 6;
+        g_SpawnedActors[actor_index].draw_layer   = 6;
         g_SpawnedActors[actor_index].screen_x     = 0;
         g_SpawnedActors[actor_index].link         = g_CurrentActor - g_Actors;
     }

@@ -107,7 +107,7 @@ MATCH void Battle_PlayEffectSE(u32 effect_index) {
     effect_index &= BYTE_MASK;
     base = D_801EAFD0;
     addr = base + effect_index * 6u;
-    SND_SEPlay(*(u16*)((g_Game.current->unk_2C.value * 2u + addr)));
+    SND_SEPlay(*(u16*)((g_Game.current->script_section.value * 2u + addr)));
 }
 
 /* Byte-displacement views over the per-battler local records (stride 0x140,

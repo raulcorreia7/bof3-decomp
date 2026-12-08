@@ -944,26 +944,20 @@ MATCH static void Scene_BuildSphereMesh(void) {
     u16      next;
     s32      dot;
 
-    vertex     = SCENE_SPHERE_WORK->vertices;
-    vertex->vx = 0;
-    vertex->vy = 0;
-    vertex->vz = 0x1000;
+    vertex = SCENE_SPHERE_WORK->vertices;
+    setVector(vertex, 0, 0, 0x1000);
     vertex++;
     angle = 0;
     for (ring = 0; ring < 15; ring++) {
         angle += 0x80;
         for (phase = 0, col = 0; col < 32; phase += 0x80, col++) {
-            vertex->vx = FIXED_MUL(rsin((u16)angle), rcos(phase));
-            vertex->vy = FIXED_MUL(rsin((u16)angle), rsin(phase));
-            vertex->vz = rcos((u16)angle);
+            setVector(vertex, FIXED_MUL(rsin((u16)angle), rcos(phase)), FIXED_MUL(rsin((u16)angle), rsin(phase)), rcos((u16)angle));
             vertex++;
         }
     }
     angle -= 0x80;
-    quad       = &SCENE_SPHERE_WORK->quads[0][0];
-    vertex->vx = 0;
-    vertex->vy = 0;
-    vertex->vz = -0x1000;
+    quad = &SCENE_SPHERE_WORK->quads[0][0];
+    setVector(vertex, 0, 0, -0x1000);
     for (col = 0; col < 32; col++) {
         if (col + 1 < 32) {
             next = col + 1;

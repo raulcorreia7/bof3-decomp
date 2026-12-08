@@ -1,6 +1,6 @@
 #include "engine/slus/slus.h"
 
-const UIMessageStateStepHandlers g_UIMessageStateStepHandlers = {{
+const StepHandlers8 g_UIMessageStateStepHandlers = {{
     UI_MessageRunScript,
     UI_MessageTickChoiceTimer,
     UI_MessageUpdateEnd,
@@ -11,7 +11,7 @@ const UIMessageStateStepHandlers g_UIMessageStateStepHandlers = {{
     UI_MessageUpdateBoxEnd,
 }};
 
-const UIMessageStateStepHandlers g_UIMessageChoiceStateStepHandlers = {{
+const StepHandlers8 g_UIMessageChoiceStateStepHandlers = {{
     UI_MessageWaitInput,
     UI_MessageOpenChoice,
     UI_MessageWaitChoiceReady,
@@ -22,7 +22,7 @@ const UIMessageStateStepHandlers g_UIMessageChoiceStateStepHandlers = {{
     UI_MessageEndAfterChoice,
 }};
 
-const UIMessageScrollStepHandlers g_UIMessageScrollStateStepHandlers = {{
+const StepHandlers6 g_UIMessageScrollStateStepHandlers = {{
     UI_MessageClosePanel,
     UI_MessageWaitChoiceOpen,
     UI_MessageScrollChoice,
@@ -31,7 +31,7 @@ const UIMessageScrollStepHandlers g_UIMessageScrollStateStepHandlers = {{
     func_8015102C,
 }};
 
-const UIMessageChoiceModeHandlers g_UIMessageChoiceModeHandlers = {{
+const ModeHandlers6 g_UIMessageChoiceModeHandlers = {{
     UI_MessageChoiceIdle,
     UI_MessageUpdateChoice,
     UI_MessageChoiceRampUpdate,
@@ -40,7 +40,7 @@ const UIMessageChoiceModeHandlers g_UIMessageChoiceModeHandlers = {{
     UI_MessageChoiceShiftUpdate,
 }};
 
-const UIMessageStepHandlers g_UIMessageStepHandlers = {{
+const StepHandlers16 g_UIMessageStepHandlers = {{
     UI_MessageAnswerSet0,
     UI_MessageAnswerSet1,
     UI_MessageAnswerSet2,
@@ -59,7 +59,7 @@ const UIMessageStepHandlers g_UIMessageStepHandlers = {{
     UI_MessageAnswerSet15,
 }};
 
-const MenuPanelFuncs g_UIPanels = {{
+const CallbackHandlers9 g_UIPanels = {{
     UI_MessageUpdatePanel,
     (Callback)0x801D2F9Cu,
     (Callback)0x80199558u,
@@ -72,13 +72,13 @@ const MenuPanelFuncs g_UIPanels = {{
 }};
 
 /* D_80149B30 */
-const UIMessagePanelModeHandlers g_UIMessagePanelModeHandlers  = {{
+const ModeHandlers3 g_UIMessagePanelModeHandlers  = {{
     UI_MessageUpdateWindow,
     UI_MessageUpdateChoicePanel,
     UI_MessageUpdatePresetPanel,
 }};
 /* D_80149B3C */
-const UIMessagePanelStepHandlers g_UIMessageWindowStepHandlers = {{
+const StepHandlers5 g_UIMessageWindowStepHandlers = {{
     UI_MessageOpenPanel,
     UI_MessageGrowPanel,
     UI_MessageDrawPanel,
@@ -86,7 +86,7 @@ const UIMessagePanelStepHandlers g_UIMessageWindowStepHandlers = {{
     UI_PanelClose,
 }};
 /* D_80149B50 */
-const UIMessagePanelStepHandlers g_UIMessageChoiceStepHandlers = {{
+const StepHandlers5 g_UIMessageChoiceStepHandlers = {{
     UI_MessageOpenChoicePanel,
     UI_MessageGrowPanel,
     UI_MessageDrawChoicePanel,
@@ -94,7 +94,7 @@ const UIMessagePanelStepHandlers g_UIMessageChoiceStepHandlers = {{
     UI_MessageReleasePanel,
 }};
 /* D_80149B64 */
-const UIMessagePanelStepHandlers g_UIMessagePresetStepHandlers = {{
+const StepHandlers5 g_UIMessagePresetStepHandlers = {{
     UI_MessageOpenPresetPanel,
     UI_MessageGrowPanel,
     UI_MessageDrawPresetPanel,

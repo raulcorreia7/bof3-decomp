@@ -7,6 +7,9 @@
 
 #include "msg/message_ids.h"
 
+#define MSG_000 0
+#define MSG_081 81
+#define MSG_082 82
 #define MSG_083 83
 #define MSG_084 84
 

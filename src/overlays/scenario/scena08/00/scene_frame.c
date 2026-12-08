@@ -475,16 +475,14 @@ MATCH static void Scene_CaptureRippleVRAM(s32 x, s32 y) {
     rect.x  = x - 64;
     frame_y = g_GfxBufferIndex * SCREEN_HEIGHT - 64;
     rect.y  = y + frame_y;
-    rect.w  = width;
-    rect.h  = height;
+    setWH(&rect, width, height);
     SetDrawMove(GFX_CURSOR(DR_MOVE), &rect, 832, 256);
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(DR_MOVE));
 
     rect.x  = x;
     frame_y = g_GfxBufferIndex * SCREEN_HEIGHT - 64;
     rect.y  = y + frame_y;
-    rect.w  = width;
-    rect.h  = height;
+    setWH(&rect, width, height);
     SetDrawMove(GFX_CURSOR(DR_MOVE), &rect, 832, 384);
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(DR_MOVE));
 }
@@ -780,7 +778,7 @@ MATCH static void Scene_DrawMineVignette(void) {
     s32      angle;
     u8       i;
 
-    GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_UI, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 960, 256) & HALF_MASK);
+    GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_UI, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, FONT_TPAGE_X, 256) & HALF_MASK);
     inner.vx = 240;
     inner.vy = SCREEN_HALF_HEIGHT;
     outer.vx = 400;
@@ -1008,7 +1006,7 @@ MATCH static void Scene_DrawShadowDisc(WorldPos* pos, s32 unused, s16 jitter, s3
     s32      depth;
     s32      root;
 
-    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 0x3C0, 0x100) & HALF_MASK, NULL);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, 0x100) & HALF_MASK, NULL);
     {
         Coord cell_x = {pos->x.fixed};
         Coord cell_y = {pos->y.fixed};
@@ -1047,8 +1045,7 @@ MATCH static void Scene_DrawSlashLine(WorldPos* pos, s32* vx) {
     DVECTOR  xy;
     MATRIX   camera;
 
-    GFX_SET_DRAW_MODE(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 960, 256));
-    GFX_AddPrim(GFX_LAYER_UI, sizeof(DR_MODE));
+    GFX_ADD_DRAW_MODE(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, 256));
     prim = GFX_CURSOR(LINE_G2);
     SetLineG2(prim);
     PSX_SET_SEMI_TRANSPARENT(prim);
@@ -1109,8 +1106,8 @@ MATCH void Scene_ModeEnterArea(void) {
             Area_ScrollAdvance(Area_HeightSample(g_AreaScrollTargetX = TO_COORD_HALF(81), g_AreaScrollTargetY = TO_COORD_HALF(30)));
             Area_InitMapRenderer();
             g_Actors[0].header.mode  = 4;
-            g_Actors[0].unk_77       = 13;
-            g_Actors[1].unk_77       = 14;
+            g_Actors[0].script_index = 13;
+            g_Actors[1].script_index = 14;
             g_Actors[1].header.mode  = 4;
             g_ScenarioState.step     = 4;
             g_ScenarioState.sub_step = 10;
@@ -1379,9 +1376,9 @@ MATCH static void Scene_EnterDaunaMine(void) {
     step = &g_ScenarioState.sub_step;
     switch (*step) {
         case 0:
-            g_PartyActors[0].unk_77 = 3;
-            g_PartyActors[0].unk_7E = 0;
-            *step                   = 1;
+            g_PartyActors[0].script_index  = 3;
+            g_PartyActors[0].script_cursor = 0;
+            *step                          = 1;
             break;
         case 1:
             if (g_ScriptVars[3] == 0x12) {

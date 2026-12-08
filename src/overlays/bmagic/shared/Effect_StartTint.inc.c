@@ -7,10 +7,10 @@ MATCH void Effect_StartTint(void) {
     SELF(PartyMember)->arg.count = count;
     if (!(count & BYTE_MASK)) {
         SELF(PartyMember)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
-        SELF(PartyMember)->tint.bytes.flags = 1;
-        SELF(PartyMember)->tint.bytes.rgb.r = 0;
-        SELF(PartyMember)->tint.bytes.rgb.g = 0;
-        SELF(PartyMember)->tint.bytes.rgb.b = 0;
+        SELF(PartyMember)->tint.rgb.flags = 1;
+        SELF(PartyMember)->tint.rgb.r     = 0;
+        SELF(PartyMember)->tint.rgb.g     = 0;
+        SELF(PartyMember)->tint.rgb.b     = 0;
         SELF(PartyMember)->header.step += 1;
     }
 }

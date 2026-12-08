@@ -30,13 +30,13 @@ MATCH void Party_FollowerStart(void) {
     work2 = SELF(Actor);
     ret   = Area_HeightRead(work2->pos.x.fixed, work2->pos.y.fixed);
 
-    actor                         = SELF(Actor);
-    actor->tint.bytes.rgb.r       = 0;
-    ptr                           = SELF(Actor);
-    COORD_INT(actor->pos.z)       = ret;
-    ptr->tint.bytes.rgb.g         = 0;
-    SELF(Actor)->tint.bytes.rgb.b = 0;
-    SELF(Actor)->tint.bytes.flags = 2;
+    actor                       = SELF(Actor);
+    actor->tint.rgb.r           = 0;
+    ptr                         = SELF(Actor);
+    COORD_INT(actor->pos.z)     = ret;
+    ptr->tint.rgb.g             = 0;
+    SELF(Actor)->tint.rgb.b     = 0;
+    SELF(Actor)->tint.rgb.flags = 2;
 
     g_Game.current->u.field.counter.value = 3;
     g_Game.current->u.field.mode.value    = 0;

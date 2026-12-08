@@ -55,10 +55,10 @@ MATCH static void func_801F2DE8(void) {
     for (x = D_801F364C[COORD_INT(SELF(Actor)->pos.x)].x0; x < D_801F364C[COORD_INT(SELF(Actor)->pos.x)].x_end; x++) {
         map = AREA_MAP_BUNDLE;
         for (y = D_801F364C[COORD_INT(SELF(Actor)->pos.x)].y0; y < D_801F364C[COORD_INT(SELF(Actor)->pos.x)].y_end; y++) {
-            height                                                                           = Area_HeightSample(TO_COORD(x), TO_COORD(y));
-            value                                                                            = (-(COORD_INT(SELF(Actor)->pos.z) * 2) - height) / 32;
+            height                                                                 = Area_HeightSample(TO_COORD(x), TO_COORD(y));
+            value                                                                  = (-(COORD_INT(SELF(Actor)->pos.z) * 2) - height) / 32;
             /* FAKE: retail adds the bundle base after the offset; every u8* index or sum adds the base first. */
-            *(u8*)(g_AreaMapBundle.height_offset * 4 + x + y * map->width + MAP_BUNDLE_BASE) = value;
+            AREA_MAP_BYTES[g_AreaMapBundle.height_offset * 4 + x + y * map->width] = value;
         }
     }
 }

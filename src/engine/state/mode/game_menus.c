@@ -45,7 +45,7 @@ MATCH void Game_ShopLoadOverlay(void) {
             g_GameEntrySubstate = 0u;
             g_GameStateIndex    = GAME_REQUEST_IDLE;
             if (!(work->option_flags & ACTOR_OPT_ROUTE_LOCKED)) {
-                work->direction = work->unk_79;
+                work->direction = work->target_direction;
                 Script_DispatchSelector(SELF(Actor)->direction);
                 work->interaction_flags = (work->interaction_flags | ACTOR_INTERACTION_MOVING);
             }

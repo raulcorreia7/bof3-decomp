@@ -28,7 +28,7 @@ extern u8       g_BossEnemyScript[];
             if (g_Battle.action_type != BATTLE_ACTION_ABILITY) {                                       \
                 break;                                                                                 \
             }                                                                                          \
-            if (g_Battle.action->unk_02 != ABILITY_WHELP_BREATH) {                                     \
+            if (g_Battle.action->ability_id != ABILITY_WHELP_BREATH) {                                 \
                 break;                                                                                 \
             }                                                                                          \
             g_BattleEnemyBattlers[0].hp           = 1;                                                 \

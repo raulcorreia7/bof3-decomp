@@ -47,26 +47,26 @@ MATCH static void Battle_PlaceGameOverParty(void) {
     if (*count != 0) {
         SELF_SET(&g_Game.members[0]);
         Script_Request(g_Game.members[0].facing + 0x1C);
-        g_Game.members[0].unk_24 |= 0x80;
+        g_Game.members[0].active_flags |= 0x80;
         g_Game.members[0].screen_x.value = g_BattleGameOverPartyPositions[*count - 1][0][0];
         g_Game.members[0].screen_y.value = g_BattleGameOverPartyPositions[*count - 1][0][1];
-        g_Game.members[0].unk_29         = 1;
+        g_Game.members[0].draw_layer     = 1;
         GFX_PaletteFreeFadeTarget(&g_Game.members[0]);
         if (*count >= 2) {
             SELF_SET(&g_Game.members[1]);
             Script_Request(g_Game.members[1].facing + 0x1C);
-            g_Game.members[1].unk_24 |= 0x80;
+            g_Game.members[1].active_flags |= 0x80;
             g_Game.members[1].screen_x.value = g_BattleGameOverPartyPositions[*count - 1][1][0];
             g_Game.members[1].screen_y.value = g_BattleGameOverPartyPositions[*count - 1][1][1];
-            g_Game.members[1].unk_29         = 1;
+            g_Game.members[1].draw_layer     = 1;
             GFX_PaletteFreeFadeTarget(&g_Game.members[1]);
             if (*count == 3) {
                 SELF_SET(&g_Game.members[2]);
                 Script_Request(g_Game.members[2].facing + 0x1C);
-                g_Game.members[2].unk_24 |= 0x80;
+                g_Game.members[2].active_flags |= 0x80;
                 g_Game.members[2].screen_x.value = g_BattleGameOverPartyPositions[*count - 1][2][0];
                 g_Game.members[2].screen_y.value = g_BattleGameOverPartyPositions[*count - 1][2][1];
-                g_Game.members[2].unk_29         = 1;
+                g_Game.members[2].draw_layer     = 1;
                 GFX_PaletteFreeFadeTarget(&g_Game.members[2]);
             }
         }

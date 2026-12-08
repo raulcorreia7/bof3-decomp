@@ -16,7 +16,7 @@ MATCH s32 func_801F2CA8(Actor* work) {
     Game_SetScriptActive();
     g_SceneEventState.mode = 62;
     g_SceneEventState.step = 0;
-    work->unk_7C           = 5;
+    work->message_id       = 5;
     return 0;
 }
 
@@ -53,9 +53,9 @@ MATCH void func_801F2CF0(void) {
                 if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                     SND_BGMResume(g_SndBGMId);
                     Game_ClearScriptActive();
-                    g_ScriptWorkRecord->unk_7C = 9;
-                    g_SceneEventMode           = SCENE_EVENT_NONE;
-                    g_SceneEventStep           = 0;
+                    g_ScriptWorkRecord->message_id = 9;
+                    g_SceneEventMode               = SCENE_EVENT_NONE;
+                    g_SceneEventStep               = 0;
                 }
             }
             break;

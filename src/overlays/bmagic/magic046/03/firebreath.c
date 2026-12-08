@@ -41,7 +41,7 @@ MATCH static void BMagic_FirebreathStart(void) {
     slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 50);
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
-    if (g_Battle.encounter != BATTLE_ENC_RANDOM && g_BattleCurrentEnemy->unk_F0 == 0x29) {
+    if (g_Battle.encounter != BATTLE_ENC_RANDOM && g_BattleCurrentEnemy->voice_bank_offset == 0x29) {
         slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 50);
         g_BattleEffects[slot].target.party = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = 1;

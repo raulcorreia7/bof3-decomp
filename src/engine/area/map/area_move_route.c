@@ -192,8 +192,8 @@ MATCH bool Area_StepActorWalk(s32 ease_in, s32 distance) {
 
     work                          = SELF(Actor);
     route_index                   = work->direction & 0x7;
-    step_x                        = g_FacingOffsets[route_index].x * g_RouteSpeedScale[g_CurrentActor->unk_78];
-    step_y                        = g_FacingOffsets[route_index].y * g_RouteSpeedScale[g_CurrentActor->unk_78];
+    step_x                        = g_FacingOffsets[route_index].x * g_RouteSpeedScale[g_CurrentActor->move_mode];
+    step_y                        = g_FacingOffsets[route_index].y * g_RouteSpeedScale[g_CurrentActor->move_mode];
     reached_y                     = 0;
     COORD_INT(SELF(Actor)->pos.z) = Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
     reached_x                     = 0;
@@ -220,7 +220,7 @@ MATCH bool Area_StepActorWalk(s32 ease_in, s32 distance) {
     delta = SELF(Actor)->vel.y;
     if (SELF(Actor)->vars[3] == 0x0A) {
         pos_x = SELF(Actor)->pos.x.fixed;
-        slot  = (-(((s32)g_CurrentActor - (s32)g_PartyActors) * 0xD79435E5)) >> 3;
+        slot  = (-((u32)((u8*)g_CurrentActor - (u8*)g_PartyActors) * 0xD79435E5u)) >> 3;
         if ((((pos_x ^ (pos_x + SELF(Actor)->vel.x)) & 0x8000) != 0) || ((pos_y = SELF(Actor)->pos.y.fixed, (((pos_y ^ (pos_y + delta)) & 0x8000)) != 0))) {
             func_801A3080(g_CurrentActor, SELF(Actor)->direction & 0x7);
         }

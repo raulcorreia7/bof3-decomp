@@ -6,14 +6,14 @@ static void Logo_FadeOutAudio(void);
 
 /* func_801CEA98 */
 MATCH static s32 Logo_DrawFrame(void) { /* func_801CEA98 */
-    u_long* vlc_data;
-    u_long* frame;
-    u_long* next_buf;
-    s32     ret;
-    s32     y;
-    s32     i;
-    s32     size;
-    s32     next;
+    u32* vlc_data;
+    u32* frame;
+    u32* next_buf;
+    s32  ret;
+    s32  y;
+    s32  i;
+    s32  size;
+    s32  next;
 
     y = (D_801EB4A8 != 0) ? 0xF0 : 0;
     i = 0x100000;
@@ -31,10 +31,10 @@ MATCH static s32 Logo_DrawFrame(void) { /* func_801CEA98 */
     D_801EB45C.h = 240;
     D_801EB468   = size;
     DecDCTReset(1);
-    DecDCTin(((u_long**)&D_801EB44C)[D_801EB458], 1);
+    DecDCTin(((u32**)&D_801EB44C)[D_801EB458], 1);
     DecDCTout(D_801EB444, 2880);
     next       = (D_801EB458 == 0);
-    next_buf   = ((u_long**)&D_801EB44C)[next];
+    next_buf   = ((u32**)&D_801EB44C)[next];
     D_801EB458 = next;
     DecDCTvlc(vlc_data, next_buf);
     StFreeRing(vlc_data);
@@ -113,7 +113,7 @@ MATCH static void Logo_FadeOutAudio(void) { /* func_801CEDA4 */
 /* func_801CEDFC */
 MATCH void Logo_Main(void) { /* func_801CEDFC */
     volatile u8 scratch[24];
-    u_long      pad_state;
+    u32         pad_state;
     int         stream_finished;
 
     (void)scratch;

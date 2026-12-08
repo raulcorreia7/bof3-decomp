@@ -54,11 +54,11 @@ ASSERT_SIZE(AreaSpark, 0x14);
 
 /* One 0x14-byte emitter of the table at AREA_WORK + 0x1800: it spawns two sparks each time its timer runs out. */
 typedef struct SparkEmitter {
-    u8     active; /* +0x00 */
-    u8     unk_01; /* +0x01 */
-    u8     unk_02; /* +0x02 */
-    u8     timer;  /* +0x03 */
-    VECTOR pos;    /* +0x04 */
+    u8     active;      /* +0x00 */
+    u8     unk_01;      /* +0x01 */
+    u8     spawn_delay; /* +0x02 */
+    u8     timer;       /* +0x03 */
+    VECTOR pos;         /* +0x04 */
 } SparkEmitter;
 
 /* One 0x18-byte row of the sprite work table at AREA_WORK. */

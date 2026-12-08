@@ -236,22 +236,22 @@ MATCH static void BMagic_KyrieMoteStart(void) {
     COORD_INT(SELF(PartyMember)->pos.z) = (COORD_INT(g_BattleEffectBattler->pos.z) + *cell) - 0x20;
     height                              = TO_COORD(Area_HeightSample(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed));
     member                              = SELF(PartyMember);
-    member->unk_25                      = 0x1D;
+    member->sheet_page                  = 0x1D;
     member->vars[2]                     = height >> 16;
-    SELF(PartyMember)->unk_26           = 0;
-    SELF(PartyMember)->unk_27           = 0xA0;
-    SELF(PartyMember)->unk_28           = 0;
+    SELF(PartyMember)->sheet_row        = 0;
+    SELF(PartyMember)->clut_select      = 0xA0;
+    SELF(PartyMember)->palette_8bit     = 0;
     SELF(PartyMember)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
-    tint                                = -0x40;
-    SELF(PartyMember)->tint.bytes.rgb.r = tint;
-    SELF(PartyMember)->tint.bytes.rgb.g = tint;
-    SELF(PartyMember)->tint.bytes.rgb.b = tint;
-    SELF(PartyMember)->tint.bytes.flags = 1;
-    SELF(PartyMember)->unk_2A           = 0;
-    SELF(PartyMember)->unk_29           = 3;
-    SELF(PartyMember)->unk_24           = 4;
-    SELF(PartyMember)->unk_2C.value     = 0;
-    SELF(PartyMember)->unk_2B           = 0;
+    tint                                    = -0x40;
+    SELF(PartyMember)->tint.rgb.r           = tint;
+    SELF(PartyMember)->tint.rgb.g           = tint;
+    SELF(PartyMember)->tint.rgb.b           = tint;
+    SELF(PartyMember)->tint.rgb.flags       = 1;
+    SELF(PartyMember)->mirror               = 0;
+    SELF(PartyMember)->draw_layer           = 3;
+    SELF(PartyMember)->active_flags         = 4;
+    SELF(PartyMember)->script_section.value = 0;
+    SELF(PartyMember)->rotation             = 0;
     Script_Select((RANDOM_MASK(1)) + 1);
     SELF(PartyMember)->timer = RANDOM_MASK(0x3F);
     SELF(PartyMember)->header.step += 1;
@@ -296,36 +296,36 @@ MATCH static void BMagic_KyrieMoteDraw(void) {
     if ((u16)(SELF(PartyMember)->screen_y.value + 0x40) >= 0x171) {
         return;
     }
-    head  = (u8*)SELF(PartyMember)->unk_54 + SELF(PartyMember)->unk_5A;
+    head  = (u8*)SELF(PartyMember)->range_54 + SELF(PartyMember)->frame_cells;
     count = *head;
     cell  = head + 1;
-    if (SELF(PartyMember)->unk_28) {
-        clut = getClut(0, SELF(PartyMember)->unk_27 + 0x1E0);
+    if (SELF(PartyMember)->palette_8bit) {
+        clut = getClut(0, SELF(PartyMember)->clut_select + 0x1E0);
     } else {
-        clut = getClut((SELF(PartyMember)->unk_27 & 0xF) << 4, (SELF(PartyMember)->unk_27 >> 4) + 0x1F0);
+        clut = getClut((SELF(PartyMember)->clut_select & 0xF) << 4, (SELF(PartyMember)->clut_select >> 4) + 0x1F0);
     }
     for (; count != 0; count--) {
-        tpage = getTPage(SELF(PartyMember)->unk_28 != 0, SELF(PartyMember)->tint.bytes.flags, 832, 256);
-        GFX_ADD_LAYER_DRAW_MODE((u8)SELF(PartyMember)->unk_29, tpage);
+        tpage = getTPage(SELF(PartyMember)->palette_8bit != 0, SELF(PartyMember)->tint.rgb.flags, 832, 256);
+        GFX_ADD_LAYER_DRAW_MODE((u8)SELF(PartyMember)->draw_layer, tpage);
         prim = GFX_CURSOR(SPRT);
         SetSprt(prim);
         setWH(prim, g_BMagicKyrieSpriteSizes[cell[0] & 0xF][0], g_BMagicKyrieSpriteSizes[cell[0] & 0xF][1]);
-        setUV0(prim, cell[3], SELF(PartyMember)->unk_26 + cell[4]);
+        setUV0(prim, cell[3], SELF(PartyMember)->sheet_row + cell[4]);
         prim->clut = clut;
-        shade      = SELF(PartyMember)->tint.bytes.rgb.r - 0x80;
+        shade      = SELF(PartyMember)->tint.rgb.r - 0x80;
         prim->r0   = shade;
-        shade      = SELF(PartyMember)->tint.bytes.rgb.g - 0x80;
+        shade      = SELF(PartyMember)->tint.rgb.g - 0x80;
         prim->g0   = shade;
-        shade      = SELF(PartyMember)->tint.bytes.rgb.b - 0x80;
+        shade      = SELF(PartyMember)->tint.rgb.b - 0x80;
         prim->b0   = shade;
-        if ((cell[0] & 0x80) && (work = SELF(PartyMember), (u8)work->unk_2A != 0)) {
+        if ((cell[0] & 0x80) && (work = SELF(PartyMember), (u8)work->mirror != 0)) {
             setXY0(prim, work->screen_x.value - (s8)cell[1] - prim->w, work->screen_y.value + (s8)cell[2]);
         } else {
             task = SELF(PartyMember);
             setXY0(prim, task->screen_x.value + (s8)cell[1], task->screen_y.value + (s8)cell[2]);
         }
         SetSemiTrans(prim, (SELF(PartyMember)->header.flags >> 5) & 1);
-        GFX_AddPrim((u8)SELF(PartyMember)->unk_29, sizeof(SPRT));
+        GFX_AddPrim((u8)SELF(PartyMember)->draw_layer, sizeof(SPRT));
         cell += 5;
     }
 }

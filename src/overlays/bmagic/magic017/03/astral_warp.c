@@ -51,9 +51,9 @@ MATCH static void BMagic_AstralWarpStart(void) {
         g_BattleEffects[index & BYTE_MASK].target.party = work;
         SELF(PartyMember)->param.timer++;
     }
-    SELF(PartyMember)->unk_27 = Battle_CopyCellPalette(g_BattleEffectBattler);
-    SELF(PartyMember)->unk_28 = g_BattleEffectBattler->unk_28;
-    SELF(PartyMember)->unk_24 = g_BattleEffectBattler->unk_24;
+    SELF(PartyMember)->clut_select  = Battle_CopyCellPalette(g_BattleEffectBattler);
+    SELF(PartyMember)->palette_8bit = g_BattleEffectBattler->palette_8bit;
+    SELF(PartyMember)->active_flags = g_BattleEffectBattler->active_flags;
     Battle_SetCellPaletteStp(SELF(PartyMember));
     g_BattleEffectBattler->header.flags |= PARTY_MEMBER_FLAG_HANDLER_BUSY;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
@@ -97,13 +97,13 @@ MATCH static void BMagic_AstralWarpImageStart(void) {
         return;
     }
     SELF(PartyMember)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
-    tint                                = -64;
-    SELF(PartyMember)->tint.bytes.flags = 1;
-    SELF(PartyMember)->unk_2B           = 1;
-    SELF(PartyMember)->tint.bytes.rgb.r = tint;
-    SELF(PartyMember)->tint.bytes.rgb.g = tint;
-    SELF(PartyMember)->tint.bytes.rgb.b = tint;
-    SELF(PartyMember)->unk_27           = g_BattleEffectBattler->unk_27;
+    tint                              = -64;
+    SELF(PartyMember)->tint.rgb.flags = 1;
+    SELF(PartyMember)->rotation       = 1;
+    SELF(PartyMember)->tint.rgb.r     = tint;
+    SELF(PartyMember)->tint.rgb.g     = tint;
+    SELF(PartyMember)->tint.rgb.b     = tint;
+    SELF(PartyMember)->clut_select    = g_BattleEffectBattler->clut_select;
     if ((SELF(PartyMember)->param.timer & 1) == 0) {
         SELF(PartyMember)->vars[0] = 0;
         SELF(PartyMember)->vars[1] = -ONE;
@@ -120,9 +120,9 @@ MATCH static void BMagic_AstralWarpImageStart(void) {
 MATCH static void BMagic_AstralWarpImageApproach(void) {
     SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->vars[0];
     SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->vars[1];
-    SELF(PartyMember)->tint.bytes.rgb.r -= 4;
-    SELF(PartyMember)->tint.bytes.rgb.g -= 4;
-    SELF(PartyMember)->tint.bytes.rgb.b -= 4;
+    SELF(PartyMember)->tint.rgb.r -= 4;
+    SELF(PartyMember)->tint.rgb.g -= 4;
+    SELF(PartyMember)->tint.rgb.b -= 4;
     if (--SELF(PartyMember)->arg.count == 0) {
         SELF(PartyMember)->header.step += 1;
     }
@@ -170,20 +170,20 @@ MATCH static void BMagic_AstralWarpImageReturn(void) {
 
     task = SELF(PartyMember);
     task->pos.x.fixed += task->vars[0];
-    task->tint.bytes.rgb.r += 4;
+    task->tint.rgb.r += 4;
     task->pos.y.fixed += task->vars[1];
-    SELF(PartyMember)->tint.bytes.rgb.g += 4;
-    SELF(PartyMember)->tint.bytes.rgb.b += 4;
+    SELF(PartyMember)->tint.rgb.g += 4;
+    SELF(PartyMember)->tint.rgb.b += 4;
     timer                       = SELF(PartyMember)->arg.vars - 1;
     SELF(PartyMember)->arg.vars = timer;
     if (timer == 0) {
         if (SELF(PartyMember)->param.timer == 0) {
             SELF(PartyMember)->header.flags &= 0xDF;
-            SELF(PartyMember)->tint.bytes.flags = 0;
-            SELF(PartyMember)->unk_2B           = 0;
-            SELF(PartyMember)->tint.bytes.rgb.r = 0;
-            SELF(PartyMember)->tint.bytes.rgb.g = 0;
-            SELF(PartyMember)->tint.bytes.rgb.b = 0;
+            SELF(PartyMember)->tint.rgb.flags = 0;
+            SELF(PartyMember)->rotation       = 0;
+            SELF(PartyMember)->tint.rgb.r     = 0;
+            SELF(PartyMember)->tint.rgb.g     = 0;
+            SELF(PartyMember)->tint.rgb.b     = 0;
             if (g_Battle.active_battler >= 3) {
                 Battle_RequestScriptForEnemy(g_Battle.active_battler, 2);
             }
@@ -232,13 +232,13 @@ MATCH static void BMagic_AstralWarpFade(void) {
             Battle_RequestScriptForEnemy(g_Battle.active_battler, 0);
         }
         SELF(PartyMember)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
-        SELF(PartyMember)->tint.bytes.flags = 1;
-        SELF(PartyMember)->unk_2B           = 1;
-        tone                                = -0x40;
-        SELF(PartyMember)->tint.bytes.rgb.r = tone;
-        SELF(PartyMember)->tint.bytes.rgb.g = tone;
-        SELF(PartyMember)->tint.bytes.rgb.b = tone;
-        SELF(PartyMember)->arg.count        = 8;
+        SELF(PartyMember)->tint.rgb.flags = 1;
+        SELF(PartyMember)->rotation       = 1;
+        tone                              = -0x40;
+        SELF(PartyMember)->tint.rgb.r     = tone;
+        SELF(PartyMember)->tint.rgb.g     = tone;
+        SELF(PartyMember)->tint.rgb.b     = tone;
+        SELF(PartyMember)->arg.count      = 8;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -247,9 +247,9 @@ MATCH static void BMagic_AstralWarpFade(void) {
 MATCH static void BMagic_AstralWarpImageDim(void) {
     u8 timer;
 
-    SELF(PartyMember)->tint.bytes.rgb.r -= 8;
-    SELF(PartyMember)->tint.bytes.rgb.g -= 8;
-    SELF(PartyMember)->tint.bytes.rgb.b -= 8;
+    SELF(PartyMember)->tint.rgb.r -= 8;
+    SELF(PartyMember)->tint.rgb.g -= 8;
+    SELF(PartyMember)->tint.rgb.b -= 8;
     timer                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = timer;
     if (timer == 0) {
@@ -265,9 +265,9 @@ MATCH static void BMagic_AstralWarpImageDim(void) {
 MATCH static void BMagic_AstralWarpImageBrighten(void) {
     u8 count;
 
-    SELF(PartyMember)->tint.bytes.rgb.r += 8;
-    SELF(PartyMember)->tint.bytes.rgb.g += 8;
-    SELF(PartyMember)->tint.bytes.rgb.b += 8;
+    SELF(PartyMember)->tint.rgb.r += 8;
+    SELF(PartyMember)->tint.rgb.g += 8;
+    SELF(PartyMember)->tint.rgb.b += 8;
     count                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = count;
     if (!(count & BYTE_MASK)) {
