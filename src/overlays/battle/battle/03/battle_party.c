@@ -867,8 +867,8 @@ MATCH void Battle_RebuildPartyStats(void) {
             s32 offset;
 
             offset      = index * sizeof(PartyMember);
-            dest        = (u8*)g_Game.members[0].chr.name + offset;
-            field_index = ((u8*)&g_Game.members[0].character_index)[offset];
+            dest        = g_Game.members[0].chr.name + offset;
+            field_index = Battle_MemberCharIndexAt(offset);
             src         = (u8*)&g_SaveData.characters[field_index];
             dest[0x0E]  = src[0x0E];
             dest[0x0F]  = src[0x0F];
@@ -887,8 +887,7 @@ MATCH void Battle_RebuildPartyStats(void) {
     index      = 0;
     if (*band_count != 0) {
         do {
-            memcpy(&((u8*)&g_Game.members[0].chr.stats)[index * sizeof(PartyMember)],
-                   &((u8*)&g_Game.members[0].chr.stats)[index * sizeof(PartyMember) + 0x20], 0x20);
+            Battle_CopyMemberBaseStats(index);
             index++;
         } while (index < *band_count);
     }

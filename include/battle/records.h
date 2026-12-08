@@ -979,4 +979,13 @@ extern u32           D_801FE4E8;
 extern u8            D_801FE4EF;
 extern u32           D_801FE4F0;
 
+static inline void Battle_CopyMemberBaseStats(s32 index) {
+    memcpy(&((u8*)&g_Game.members[0].chr.stats)[index * sizeof(PartyMember)],
+           &((u8*)&g_Game.members[0].chr.stats)[index * sizeof(PartyMember) + sizeof(Stats)], sizeof(Stats));
+}
+
+static inline u8 Battle_MemberCharIndexAt(s32 offset) {
+    return ((u8*)&g_Game.members[0].character_index)[offset];
+}
+
 #endif

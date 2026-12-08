@@ -394,9 +394,10 @@ extern Callback         g_BattlePartyMode10StepHandlers[];
 extern Callback         g_BattlePartyItemStepHandlers[];
 /* D_801EB27C */
 extern Callback         g_BattlePartyDragonFormStepHandlers[];
+/* D_801EB288 */
+extern u8               g_BattleDesertScript[];
 /* D_801EB294 */
 extern Callback         g_BattleUpdateEnemiesHandlers[];
-extern u8               D_801EB288[];
 extern Callback         D_801EB298[];
 extern u8               D_801EB35C[];
 /* Party formation weights: one byte per slot in the formation, two slots per

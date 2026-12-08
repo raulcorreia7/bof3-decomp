@@ -5,6 +5,8 @@ static void func_801D3710(void);
 static void Shop_PickPricePercent(u16* result_code);
 static void Shop_Equip(u8 character_id, u8 slot, u8 item_id);
 
+u32 D_801D0C00 = 19;
+
 /* Step table dispatched by the shop state counter. */
 
 /* func_801D0EA0 */
@@ -1119,5 +1121,3 @@ MATCH static void Shop_Equip(u8 character_id, u8 slot, u8 item_id) {
             break;
     }
 }
-
-u32 D_801D0C00 = 19;

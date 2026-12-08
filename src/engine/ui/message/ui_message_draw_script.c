@@ -2,18 +2,30 @@
 
 #define MS_DELTA(from, to) ((s32)DECOMP_OFFSETOF(MessageState, to) - (s32)DECOMP_OFFSETOF(MessageState, from))
 
+/* The window state block whose flags word sits at g_UIWindowChannel; the palette and glyph deltas follow, then the x/y cursor the script advances. */
+typedef struct GameUITextState {
+    volatile u16 flags; /* 0x00 */
+    u8           pad_02[DECOMP_OFFSETOF(MessageState, phase) - DECOMP_OFFSETOF(MessageState, flags) - sizeof(u16)];
+    u8           palette; /* 0x14 (32-bit) / 0x24 (64-bit) */
+    u8           index;   /* 0x15 */
+    s8           dx;      /* 0x16 */
+    s8           dy;      /* 0x17 */
+    u16          x;       /* 0x18 */
+    u16          y;       /* 0x1A */
+} GameUITextState;
+
 /* Walks the message script at g_UIMessageScript, drawing each glyph through func_8014F800 until D_801490B9 characters were drawn. */
 /* func_80150470 */
 MATCH void UI_MessageDrawScript(void) {
-    u8*  p;
-    u8*  saved;
-    u8*  base;
-    u16* cursor;
-    u8*  state;
-    u8   flags;
-    u8   count;
-    u8   color;
-    u8   drawn;
+    u8*              p;
+    u8*              saved;
+    u8*              base;
+    u16*             cursor;
+    GameUITextState* state;
+    u8               flags;
+    u8               count;
+    u8               color;
+    u8               drawn;
 
     flags                    = 0;
     saved                    = NULL;
@@ -26,7 +38,7 @@ MATCH void UI_MessageDrawScript(void) {
     color                    = 0;
     if (g_UIMessageState.index != 0) {
         cursor = (u16*)(base + MS_DELTA(entry, window.text.x));
-        state  = base + MS_DELTA(entry, flags);
+        state  = (GameUITextState*)(base + MS_DELTA(entry, flags));
         do {
             if (flags & 0x1) {
                 if (--count == 0) {
@@ -110,13 +122,11 @@ MATCH void UI_MessageDrawScript(void) {
                     }
                     /* The flagged path offsets the state cursor by its deltas; the other reads the cursor signed and its palette from the byte before it. */
                     if (flags & 0x20) {
-                        if (*(volatile u16*)state & FRONTEND_FLAG_REQUEST_PENDING) {
+                        if (state->flags & FRONTEND_FLAG_REQUEST_PENDING) {
                             UI_TextDrawGlyph(color, p);
                         } else {
-                            UI_TextDraw(
-                                *(u16*)(state + MS_DELTA(flags, window.text.x)) + (s8)state[MS_DELTA(flags, dx)],
-                                *(u16*)(state + MS_DELTA(flags, window.text.y)) + (s8)state[MS_DELTA(flags, dy)],
-                                (color + state[MS_DELTA(flags, phase)] * 0x10) & BYTE_MASK, 1, p);
+                            UI_TextDraw(state->x + state->dx, state->y + state->dy,
+                                        (color + state->palette * 0x10) & BYTE_MASK, 1, p);
                         }
                     } else {
                         UI_TextDraw(((s16*)cursor)[0], ((s16*)cursor)[1],

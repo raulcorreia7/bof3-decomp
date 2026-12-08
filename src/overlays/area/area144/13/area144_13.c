@@ -93,9 +93,9 @@ MATCH static void func_801F2E18(void) {
         g_LightRows[i].color.g = 0xF0;
         g_LightRows[i].color.b = 0xF0;
         if ((i & 1) == 0) {
-            g_LightRows[i].unk_1B = 3;
+            g_LightRows[i].layer = 3;
         } else {
-            g_LightRows[i].unk_1B = 1;
+            g_LightRows[i].layer = 1;
         }
     }
 
@@ -183,7 +183,7 @@ MATCH static void Area_DragnierDrawPane(LightRow* data) {
     POLY_G3* poly;
     u8       half_color;
 
-    GFX_ADD_DITHERED_DRAW_MODE(data->unk_1B, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x380, 0x100));
+    GFX_ADD_DITHERED_DRAW_MODE(data->layer, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x380, 0x100));
 
     poly = GFX_CURSOR(POLY_G3);
     SetPolyG3(poly);
@@ -201,7 +201,7 @@ MATCH static void Area_DragnierDrawPane(LightRow* data) {
     half_color = data->color.b >> 1;
     poly->b2   = half_color;
     poly->b1   = half_color;
-    GFX_AddPrim(data->unk_1B, sizeof(POLY_G3));
+    GFX_AddPrim(data->layer, sizeof(POLY_G3));
 
     poly = GFX_CURSOR(POLY_G3);
     SetPolyG3(poly);
@@ -219,7 +219,7 @@ MATCH static void Area_DragnierDrawPane(LightRow* data) {
     half_color = data->color.b >> 1;
     poly->b2   = half_color;
     poly->b1   = half_color;
-    GFX_AddPrim(data->unk_1B, sizeof(POLY_G3));
+    GFX_AddPrim(data->layer, sizeof(POLY_G3));
 
     poly = GFX_CURSOR(POLY_G3);
     SetPolyG3(poly);
@@ -237,7 +237,7 @@ MATCH static void Area_DragnierDrawPane(LightRow* data) {
     half_color = data->color.b >> 1;
     poly->b2   = half_color;
     poly->b1   = half_color;
-    GFX_AddPrim(data->unk_1B, sizeof(POLY_G3));
+    GFX_AddPrim(data->layer, sizeof(POLY_G3));
 
     poly = GFX_CURSOR(POLY_G3);
     SetPolyG3(poly);
@@ -255,7 +255,7 @@ MATCH static void Area_DragnierDrawPane(LightRow* data) {
     half_color = data->color.b >> 1;
     poly->b2   = half_color;
     poly->b1   = half_color;
-    GFX_AddPrim(data->unk_1B, sizeof(POLY_G3));
+    GFX_AddPrim(data->layer, sizeof(POLY_G3));
 }
 
 /* func_801F34FC */

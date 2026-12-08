@@ -433,7 +433,7 @@ MATCH void Battle_DispatchEnemyMode(void) {
 
 /* func_801E320C */
 MATCH void Battle_EnemyModeInit(void) {
-    g_BattleCurrentEnemy->script = D_801EB288;
+    g_BattleCurrentEnemy->script = g_BattleDesertScript;
     g_Battle.choose_ending_hook  = Battle_RunDesertDefeat;
     g_Battle.end_hook            = Battle_EndDesertDefeat;
     Battle_RequestEnemyScript(0);

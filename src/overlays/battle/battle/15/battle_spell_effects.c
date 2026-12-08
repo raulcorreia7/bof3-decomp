@@ -622,7 +622,7 @@ MATCH void Battle_CastWeretiger(void) {
         if (g_Battle.party_count != 0) {
             u8* rows;
 
-            rows = (u8*)g_Game.members[0].chr.name;
+            rows = g_Game.members[0].chr.name;
             do {
                 s32 offset;
 
@@ -644,8 +644,7 @@ MATCH void Battle_CastWeretiger(void) {
         index = 0;
         if (*count != 0) {
             do {
-                memcpy(&((u8*)&g_Game.members[0].chr.stats)[index * sizeof(PartyMember)],
-                       &((u8*)&g_Game.members[0].chr.stats)[index * sizeof(PartyMember) + 0x20], sizeof(Stats));
+                Battle_CopyMemberBaseStats(index);
                 index++;
             } while (index < *count);
         }
