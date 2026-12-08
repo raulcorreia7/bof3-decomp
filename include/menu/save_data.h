@@ -66,24 +66,29 @@ ASSERT_SIZE(SaveSlotSummary, 0x1C);
  * SAVE_RunLoadRestore copies it back. */
 typedef struct SaveData {
     /* 0x000 */ ScenarioState   scene_state; /* a snapshot of g_ScenarioState */
-    /* 0x010 */ u8              unk_10[3];
+    /* 0x010 */ u8              unk_10[2];
+    /* 0x012 */ u8              scene_step; /* D_801448EA */
     /* 0x013 */ SceneEventState scene_event;
     /* 0x016 */ u16             scene_event_timer; /* the scene event countdown, in thirtieths of a second */
-    /* 0x018 */ u8              unk_18[8];
+    /* 0x018 */ u8              unk_18[2];
+    /* 0x01A */ u8              casino_payout_set; /* g_CasinoPayoutSet */
+    /* 0x01B */ u8              unk_1B[5];
     /* 0x020 */ u8              script_vars[4]; /* a copy of g_ScriptVars[0..3] */
     /* 0x024 */ u16             area_id;        /* the area the save resumes in */
     /* 0x026 */ u8              unk_26;
     /* 0x027 */ u8              entry_facing;
     /* 0x028 */ u32             entry_x; /* the party position in the area, 16.16 */
     /* 0x02C */ u32             entry_y;
-    /* 0x030 */ u8              unk_30[0x40];
+    /* 0x030 */ u8              stashed_party_ids[3]; /* D_80144908 */
+    /* 0x033 */ u8              unk_33[0x3D];
     /* 0x070 */ u16             checksum; /* zeroed while the payload is summed, then holds the sum */
     /* 0x072 */ u8              unk_72[6];
     /* 0x078 */ s8              message_speed;
     /* 0x079 */ u8              snd_mono;
     /* 0x07A */ u8              window_style; /* the last argument of UI_WindowDraw */
     /* 0x07B */ u8              window_clut;
-    /* 0x07C */ u8              unk_7C[2];
+    /* 0x07C */ u8              bgm_muted;        /* D_80144954 */
+    /* 0x07D */ u8              battle_panel_off; /* D_80144955 */
     /* 0x07E */ u8              auto_run;
     /* 0x07F */ u8              unk_7F[0x11];
     /* 0x090 */ Character       characters[CHAR_INDEX_COUNT];
@@ -92,47 +97,88 @@ typedef struct SaveData {
     /* 0x678 */ u32 zenny;
     /* 0x67C */ DesertCrossing   desert;
     /* 0x680 */ PartyOrders      party;
-    /* 0x688 */ u8               unk_688[0x20];
+    /* 0x688 */ u32              encountered_enemies[8]; /* D_80144F60 */
     /* 0x6A8 */ u32              learned_abilities[8];
     /* 0x6C8 */ u32              identified_enemies[8];
     /* 0x6E8 */ GameClock        play_clock;
-    /* 0x6EC */ u8               unk_6EC[0x20];
+    /* 0x6EC */ u8               search_spot_flags[0x20]; /* D_80144FC4 */
     /* 0x70C */ u8               fish_best_catch[FISHING_RECORD_COUNT];
-    /* 0x72C */ u8               unk_72C[0x20];
+    /* 0x72C */ u8               chest_flags[0x20]; /* D_80145004 */
     /* 0x74C */ u8               emi_loaded_character_index;
-    /* 0x74D */ u8               unk_74D;
+    /* 0x74D */ u8               game_flags; /* D_80145025 */
     /* 0x74E */ FishingEquipment fishing_equipment;
     /* 0x751 */ u8               snd_bgm_id;
     /* 0x752 */ u8               unk_752[2];
     /* 0x754 */ u32              battle_count;
-    /* 0x758 */ u8               unk_758[0x10];
+    /* 0x758 */ u32              total_zenny_earned; /* D_80145030 */
+    /* 0x75C */ u32              chests_opened;      /* D_80145034 */
+    /* 0x760 */ u32              search_spots_found; /* D_80145038 */
+    /* 0x764 */ u32              fishing_sessions;   /* D_8014503C */
     /* 0x768 */ ReturnPoint      return_point;
     /* 0x774 */ u8               inventory_ids[4][INV_SLOTS_PER_CATEGORY];
     /* 0x974 */ u8               inventory_counts[4][INV_SLOTS_PER_CATEGORY];
     /* 0xB74 */ u8               vital_item_ids[INV_VITAL_ITEM_SLOTS];
     /* 0xB94 */ u8
         ability_stock[ABILITY_STOCK_SLOT_COUNT]; /* the abilities the party carries unequipped, packed to the front */
-    /* 0xC14 */ u8              unk_C14[0x14];
+    /* 0xC14 */ u8              fishing_rank; /* D_801454EC */
+    /* 0xC15 */ u8              unk_C15[5];
+    /* 0xC1A */ u8              world_banner_state; /* D_801454F2 */
+    /* 0xC1B */ u8              unk_C1B;
+    /* 0xC1C */ u8              battle_ability_cursors[3][3]; /* D_801454F4 */
+    /* 0xC25 */ u8              battle_item_category;         /* D_801454FD */
+    /* 0xC26 */ u8              battle_item_page;             /* D_801454FE */
+    /* 0xC27 */ u8              battle_item_cursor;           /* D_801454FF */
     /* 0xC28 */ u8              battle_target_rows[6][4];
-    /* 0xC40 */ u8              unk_C40[0x30];
+    /* 0xC40 */ u8              gene_combos[0x30]; /* D_80145518 */
     /* 0xC70 */ u32             found_genes; /* bit n set: the dragon gene of picker cell n is found (18 genes) */
-    /* 0xC74 */ u8              unk_C74[8];
+    /* 0xC74 */ u8              masters_met[3];         /* D_8014554C */
+    /* 0xC77 */ u8              masters_apprenticed[3]; /* D_8014554F */
+    /* 0xC7A */ u8              unk_C7A[2];
     /* 0xC7C */ GameClock       celerity_timer;
     /* 0xC80 */ GameClock       bonebreak_timer;
     /* 0xC84 */ u8              unk_C84[0x1C];
     /* 0xCA0 */ SaveSlotSummary summary;
     /* 0xCBC */ u16             input_masks[9];
-    /* 0xCCE */ u8              unk_CCE[0x1C];
+    /* 0xCCE */ u8              unk_CCE[2];
+    /* 0xCD0 */ u32             fairy_group_timers[6]; /* D_801455A8..D_801455BC */
+    /* 0xCE8 */ u16             unk_CE8;               /* D_801455C0 */
     /* 0xCEA */ s8              fairy_count;        /* fairies living in the village */
     /* 0xCEB */ u8              fairy_job_progress; /* the village job step; the copy shop opens at 0xA */
     /* 0xCEC */ u8              fairy_culture;      /* the village culture level; the fairy code tests it against 7 */
-    /* 0xCED */ u8              unk_CED[3];
+    /* 0xCED */ u8              fairy_job_sum;      /* D_801455C5 */
+    /* 0xCEE */ u8              fairy_job_target;   /* D_801455C6 */
+    /* 0xCEF */ u8              fairy_return_armed; /* D_801455C7 */
     /* 0xCF0 */ FairyJob        fairy_jobs[FAIRY_JOB_COUNT];
     /* 0xED0 */ u8              fairy_rooms[16][4];
-    /* 0xF10 */ u8              unk_F10[0x1A0];
+    /* 0xF10 */ u8              unk_F10[4];
+    /* 0xF14 */ u8              fairy_names[20][6]; /* D_801457EC */
+    /* 0xF8C */ u8              unk_F8C[0x124];
 } SaveData;
 
+ASSERT_OFFSET(SaveData, scene_step, 0x012);
 ASSERT_OFFSET(SaveData, scene_event, 0x013);
+ASSERT_OFFSET(SaveData, stashed_party_ids, 0x030);
+ASSERT_OFFSET(SaveData, bgm_muted, 0x07C);
+ASSERT_OFFSET(SaveData, battle_panel_off, 0x07D);
+ASSERT_OFFSET(SaveData, encountered_enemies, 0x688);
+ASSERT_OFFSET(SaveData, search_spot_flags, 0x6EC);
+ASSERT_OFFSET(SaveData, chest_flags, 0x72C);
+ASSERT_OFFSET(SaveData, game_flags, 0x74D);
+ASSERT_OFFSET(SaveData, total_zenny_earned, 0x758);
+ASSERT_OFFSET(SaveData, chests_opened, 0x75C);
+ASSERT_OFFSET(SaveData, search_spots_found, 0x760);
+ASSERT_OFFSET(SaveData, fishing_sessions, 0x764);
+ASSERT_OFFSET(SaveData, fishing_rank, 0xC14);
+ASSERT_OFFSET(SaveData, world_banner_state, 0xC1A);
+ASSERT_OFFSET(SaveData, battle_ability_cursors, 0xC1C);
+ASSERT_OFFSET(SaveData, battle_item_category, 0xC25);
+ASSERT_OFFSET(SaveData, gene_combos, 0xC40);
+ASSERT_OFFSET(SaveData, masters_met, 0xC74);
+ASSERT_OFFSET(SaveData, masters_apprenticed, 0xC77);
+ASSERT_OFFSET(SaveData, fairy_group_timers, 0xCD0);
+ASSERT_OFFSET(SaveData, fairy_job_sum, 0xCED);
+ASSERT_OFFSET(SaveData, fairy_return_armed, 0xCEF);
+ASSERT_OFFSET(SaveData, fairy_names, 0xF14);
 ASSERT_OFFSET(SaveData, scene_event_timer, 0x016);
 ASSERT_OFFSET(SaveData, script_vars, 0x020);
 ASSERT_OFFSET(SaveData, area_id, 0x024);

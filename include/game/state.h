@@ -270,7 +270,8 @@ typedef struct GameState {
     /* 0x3C0 */ PartyMember* current; /* field and battle code point it at one of members */
     /* 0x3C4 */ u8           party_size;
     /* 0x3C5 */ u8           battle_order; /* party order command list applied when play resumes */
-    /* 0x3C6 */ u8           unk_3C6[2];
+    /* 0x3C6 */ u8           action_cooldown; /* D_80146256 */
+    /* 0x3C7 */ u8           pad_3C7;
     /* 0x3C8 */ u16          flags;
     /* 0x3CA */ u16          walk_flags;
     /* 0x3CC */ u16 input; /* field pad state: g_PadStates[0].held, directions swapped while the lead is confused */
@@ -287,7 +288,7 @@ typedef struct GameState {
 ASSERT_OFFSET(GameState, current, 0x3C0);
 ASSERT_OFFSET(GameState, party_size, 0x3C4);
 ASSERT_OFFSET(GameState, battle_order, 0x3C5);
-ASSERT_OFFSET(GameState, unk_3C6, 0x3C6);
+ASSERT_OFFSET(GameState, action_cooldown, 0x3C6);
 ASSERT_OFFSET(GameState, flags, 0x3C8);
 ASSERT_OFFSET(GameState, walk_flags, 0x3CA);
 ASSERT_OFFSET(GameState, input, 0x3CC);

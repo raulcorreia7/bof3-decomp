@@ -8,9 +8,21 @@
  * was copied from, or 0xFF when the row is empty. */
 typedef union SaveSlotRow {
     struct {
-        u8 unk_00[0x15];
-        u8 card_index; /* 0x15 - source-list index, 0xFF when empty */
-        u8 unk_16[6];
+        u8  name[5];        /* 0x00 */
+        u8  party_order[3]; /* 0x05 */
+        u8  level;          /* 0x08 */
+        u8  window_style;   /* 0x09 */
+        u8  window_clut;    /* 0x0A */
+        u8  pad_0B;         /* 0x0B */
+        u8  play_hours;     /* 0x0C */
+        u8  play_minutes;   /* 0x0D */
+        u8  play_seconds;   /* 0x0E */
+        u8  play_frames;    /* 0x0F */
+        u32 exp;            /* 0x10 */
+        u8  event_flag;     /* 0x14 */
+        u8  card_index;     /* 0x15 - source-list index, 0xFF when empty */
+        u8  pad_16[2];      /* 0x16 */
+        u8  unk_18[4];      /* 0x18 */
     } bytes;
 
     s32 words[7];

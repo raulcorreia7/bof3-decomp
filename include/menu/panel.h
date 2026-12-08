@@ -92,7 +92,7 @@ typedef struct MenuChoicePanel {
     u8   pad_0E[0x02];
     s16  message_id; /* 0x10: the message the header bar draws (MenuPanelMessage.id); 0x31 or 0x32 after a group step */
     s16  confirm_timer; /* 0x12: non-zero closes the confirm step */
-    u16  unk_14;
+    u16  tab_switchable;
     u8   pad_16[0x0E];
 } MenuChoicePanel;
 

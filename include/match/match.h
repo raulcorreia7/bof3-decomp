@@ -268,7 +268,7 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #define g_EmiEntryBank            (g_EmiStream.entry_bank)
 #define D_80146484                (g_EmiStream.vab_slot)
 #define D_80146485                (g_EmiStream.source_index)
-#define D_80146486                (g_EmiStream.unk_36)
+#define D_80146486                (g_EmiStream.vab_upload_busy)
 #define g_EmiRingIndex            (g_EmiStream.ring_index)
 #define g_EmiRingSlot             (g_EmiStream.ring_slot)
 #define g_EmiRingStates           (g_EmiStream.ring_states)

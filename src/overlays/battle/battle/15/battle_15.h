@@ -25,13 +25,13 @@ typedef struct BattleAbilityPanel {
     u8   pad_0E[2];
     s16  first_row; /* 0x10: the first row shown */
     s16  scroll;    /* 0x12: 0xF0 or 0x10 while the list scrolls a row */
-    u16  unk_14;
+    u16  tab_switchable;
     u8   pad_16[0x0E];
 } BattleAbilityPanel;
 
 ASSERT_OFFSET(BattleAbilityPanel, member, 0x0A);
 ASSERT_OFFSET(BattleAbilityPanel, first_row, 0x10);
-ASSERT_OFFSET(BattleAbilityPanel, unk_14, 0x14);
+ASSERT_OFFSET(BattleAbilityPanel, tab_switchable, 0x14);
 ASSERT_SIZE(BattleAbilityPanel, MENU_PANEL_TASK_SIZE);
 
 /* Panel task 16 in its two modes. */

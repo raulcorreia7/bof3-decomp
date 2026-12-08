@@ -761,7 +761,8 @@ typedef struct BattleState {
     /* 0x12 */ u8                enemy_count;
     /* 0x13 */ u8                living_enemy_count;
     /* 0x14 */ u8                panel_slot;
-    /* 0x15 */ u8                unk_15[7];
+    /* 0x15 */ u8                unk_15;
+    /* 0x16 */ u8                command_order[6]; /* D_801462F6 */
     /* 0x1C */ u8                panel_widths[7];
     /* 0x23 */ u8                command_count;
     /* 0x24 */ u8                blink_down;
@@ -780,24 +781,30 @@ typedef struct BattleState {
     /* 0x9C */ PartyMember*      active_actor; /* the active battler's record: a party member or an enemy row */
     /* 0xA0 */ BattleAction*     action;
     /* 0xA4 */ u8                target_selector;
-    /* 0xA5 */ u8                unk_A5[7];
+    /* 0xA5 */ u8                unk_A5;
+    /* 0xA6 */ s16               target_screen_x;     /* D_80146386 */
+    /* 0xA8 */ s16               target_screen_y;     /* D_80146388 */
+    /* 0xAA */ s16               target_screen_depth; /* D_8014638A */
     /* 0xAC */ PartyMember*      selected_actor;
-    /* 0xB0 */ u8                unk_B0[4];
+    /* 0xB0 */ BattleTurn*       active_turn; /* D_80146390 */
     /* 0xB4 */ u8                target;
-    /* 0xB5 */ u8                unk_B5[11];
+    /* 0xB5 */ u8                unk_B5[7];
+    /* 0xBC */ PartyMember*      actor_self; /* D_8014639C */
     /* 0xC0 */ BattleTurn*       target_record;
     /* 0xC4 */ Callback          choose_ending_hook;
     /* 0xC8 */ Callback          end_hook;
     /* 0xCC */ BossEventCallback boss_event_hook;
-    /* 0xD0 */ u8                unk_D0[2];
+    /* 0xD0 */ u16               step_counter; /* D_801463B0 */
     /* 0xD2 */ u16               level; /* the victory level-up panel: the level of the cursor character */
     /* 0xD4 */ u16 level_shown; /* that level plus Battle_GetLevelUpGain(column, 0), the number the panel prints */
-    /* 0xD6 */ u8  unk_D6[3];
+    /* 0xD6 */ u8  unk_D6[2];
+    /* 0xD8 */ u8  gene_ap_cost; /* D_801463B8 */
     /* 0xD9 */ u8  dragon_palette;
-    /* 0xDA */ u8  unk_DA[4];
+    /* 0xDA */ u8  preemptive_turn_active; /* D_801463BA */
+    /* 0xDB */ u8  unk_DB[3];
     /* 0xDE */ u16 work; /* boss055 reads the script index here; boss001 counts frames in it */
     /* 0xE0 */ u16 action_id;
-    /* 0xE2 */ u8  unk_E2[2];
+    /* 0xE2 */ u16 pending_slot_bits; /* D_801463C2 */
     /* 0xE4 */ u8  genes[3];
     /* 0xE7 */ u8  gene_count;
     /* 0xE8 */ u8  ap_cost;
@@ -814,7 +821,7 @@ typedef struct BattleState {
     /* 0xF6 */ u8  super_combo_hits;
     /* 0xF7 */ u8  enemy_event_selector;
     /* 0xF8 */ u16 pending_status;
-    /* 0xFA */ s16 unk_FA; /* aliases D_801463DA; EncounterEnemy D_801463DC[8] starts at +0xFC */
+    /* 0xFA */ s16 wake_cure_flags; /* D_801463DA; EncounterEnemy D_801463DC[8] starts at +0xFC */
 } BattleState;
 
 ASSERT_OFFSET(BattleState, phase, 0x00);
@@ -837,6 +844,17 @@ ASSERT_OFFSET(BattleState, selected_actor, 0xAC);
 ASSERT_OFFSET(BattleState, target, 0xB4);
 ASSERT_OFFSET(BattleState, target_record, 0xC0);
 ASSERT_OFFSET(BattleState, choose_ending_hook, 0xC4);
+ASSERT_OFFSET(BattleState, command_order, 0x16);
+ASSERT_OFFSET(BattleState, target_screen_x, 0xA6);
+ASSERT_OFFSET(BattleState, target_screen_y, 0xA8);
+ASSERT_OFFSET(BattleState, target_screen_depth, 0xAA);
+ASSERT_OFFSET(BattleState, active_turn, 0xB0);
+ASSERT_OFFSET(BattleState, actor_self, 0xBC);
+ASSERT_OFFSET(BattleState, step_counter, 0xD0);
+ASSERT_OFFSET(BattleState, gene_ap_cost, 0xD8);
+ASSERT_OFFSET(BattleState, preemptive_turn_active, 0xDA);
+ASSERT_OFFSET(BattleState, pending_slot_bits, 0xE2);
+ASSERT_OFFSET(BattleState, wake_cure_flags, 0xFA);
 ASSERT_OFFSET(BattleState, boss_event_hook, 0xCC);
 ASSERT_OFFSET(BattleState, action_id, 0xE0);
 ASSERT_OFFSET(BattleState, genes, 0xE4);
@@ -844,7 +862,6 @@ ASSERT_OFFSET(BattleState, gene_count, 0xE7);
 ASSERT_OFFSET(BattleState, dragon_form, 0xE9);
 ASSERT_OFFSET(BattleState, action_lock, 0xEE);
 ASSERT_OFFSET(BattleState, pending_status, 0xF8);
-ASSERT_OFFSET(BattleState, unk_FA, 0xFA);
 ASSERT_SIZE(BattleState, 0xFC);
 
 /* D_801462E0 */
