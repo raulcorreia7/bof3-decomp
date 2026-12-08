@@ -126,10 +126,10 @@ MATCH s32 Menu_Item_RestoreHPFullCureStatusParty(s32 first_index, s32 last_index
     return (flags & BYTE_MASK) == 0 ? 3 : 0;
 }
 
-#define ITEM_ADD_STAT_BODY(add_fn, field)                                 \
+#define ITEM_ADD_STAT_BODY(add_stat, field)                               \
     Character* rec = Menu_PickPartyRecord(character_index, record_index); \
-    u8         a   = add_fn(&rec->base.field, 1);                         \
-    u8         b   = add_fn(&rec->stats.field, 1);                        \
+    u8         a   = add_stat(&rec->base.field, 1);                       \
+    u8         b   = add_stat(&rec->stats.field, 1);                      \
     if ((a != 0) || (b != 0)) {                                           \
         return 0;                                                         \
     }                                                                     \

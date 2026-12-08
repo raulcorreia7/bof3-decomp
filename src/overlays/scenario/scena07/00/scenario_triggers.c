@@ -399,10 +399,11 @@ MATCH static void Scene_SpawnTowerRubble(void) {
 }
 
 /* func_801FD0DC */
-MATCH static void Scene_RunLoanedGear(void){
-#define SCENE_BEYD_WEAPON_MSG MSG_SCENA07_148
-#define SCENE_BEYD_ARMOR_MSG  MSG_SCENA07_149
 #include "overlays/scenario/shared/Scene_RunBeydGearLootBody.inc.c"
+
+/* func_801FD0DC */
+MATCH static void Scene_RunLoanedGear(void) {
+    SCENE_RUN_BEYD_GEAR_LOOT_BODY(MSG_SCENA07_148, MSG_SCENA07_149);
 }
 
 /* func_801FD35C */

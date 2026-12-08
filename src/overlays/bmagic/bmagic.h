@@ -69,7 +69,7 @@ ASSERT_SIZE(BattleEffectTargetColumn, BATTLE_EFFECT_STRIDE);
     BMAGIC_DRAW_IF_RUNNING(draw)
 
 /* Run a copied step handler table, then queue the grid actor while running (past step 0). */
-#define BMAGIC_DISPATCH_TABLE_GRID_IF_RUNNING(Type, table)                             \
+#define BMAGIC_DISPATCH_STEPS_GRID_IF_RUNNING(Type, table)                             \
     Type handlers;                                                                     \
     handlers = (table);                                                                \
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);                 \
@@ -78,7 +78,7 @@ ASSERT_SIZE(BattleEffectTargetColumn, BATTLE_EFFECT_STRIDE);
     }
 
 /* Run a copied step handler table, then queue the grid actor while alive. */
-#define BMAGIC_DISPATCH_TABLE_GRID_IF_ALIVE(Type, table)               \
+#define BMAGIC_DISPATCH_STEPS_GRID_IF_ALIVE(Type, table)               \
     Type handlers;                                                     \
     handlers = (table);                                                \
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step); \

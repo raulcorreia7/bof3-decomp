@@ -106,13 +106,11 @@ MATCH static void Area_FactoryEntranceGateClosed(void) {
     Area_FactoryEntranceDrawGate();
 }
 
-/* func_801F314C */
-MATCH static void Area_FactoryEntranceDrawGate(void){
-#define AREA_SLIDE_GATE_X    (-0x3F40)
-#define AREA_SLIDE_GATE_Y0   0x34C0
-#define AREA_SLIDE_GATE_Y1   0x35C0
-#define AREA_SLIDE_GATE_TILE ((0x2550 << 16) | 0x123)
 #include "overlays/area/shared/Area_DrawSlideGate.inc.c"
+
+/* func_801F314C */
+MATCH static void Area_FactoryEntranceDrawGate(void) {
+    AREA_DRAW_SLIDE_GATE(-0x3F40, 0x34C0, 0x35C0, (0x2550 << 16) | 0x123);
 }
 
 /* func_801F33B4 */
@@ -316,12 +314,11 @@ MATCH static u8 func_801F4110(u8 member) {
     AREA_FIND_TRIGGER_BOX_DO(member, D_801F558C, 0);
 }
 
-#define AREA_TRIGGER_WALK_FUNC  func_801F41D8
-#define AREA_TRIGGER_FIND_BOX   func_801F4110
-#define AREA_TRIGGER_BOX_TABLE  D_801F558C
-#define AREA_TRIGGER_DIR_TABLE  D_801F5590
-#define AREA_TRIGGER_FLAG_TABLE D_801F5591
 #include "overlays/area/shared/Area_TriggerWalkSync.inc.c"
+
+MATCH void func_801F41D8(void) {
+    AREA_TRIGGER_WALK_SYNC_FLAGGED(func_801F4110, D_801F558C, D_801F5590, D_801F5591);
+}
 
 MATCH s32 func_801F4534(s32 x, s32 y) {
     s32 i;

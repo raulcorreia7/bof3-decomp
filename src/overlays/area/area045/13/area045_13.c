@@ -2,17 +2,12 @@
 
 #include "overlays/area/shared/UI_MessageClearOnCancel.inc.c"
 
-/* func_801F2C38 */
-#define AREA_REGION_TABLE  D_801F51BC
-#define AREA_REGION_COUNT  11
-#define AREA_MAP_POINTS    D_801F4DA4
-#define AREA_SPOT_TABLE    D_801F531C
-#define AREA_SPOT_FISH     D_801F531D
-#define AREA_SPOT_COUNT    3
-#define AREA_SPOT_STRIDE   5
-#define AREA_SPOT_FISH_MAX 5
-#define AREA_MANILLO_NAME  D_801F532C
 #include "overlays/area/shared/Area_ShowWorldMapSpot.inc.c"
+
+/* func_801F2C38 */
+MATCH void Fishing_ShowLocation(void) {
+    AREA_SHOW_WORLDMAP_SPOT_STRIDED(D_801F51BC, 11, D_801F4DA4, D_801F531C, D_801F531D, 3, 5, 5, D_801F532C);
+}
 
 /* func_801F2EEC */
 /* Shared code, placed here for link order. */

@@ -228,13 +228,11 @@ MATCH static void Area_HugeSlugSlideWaitFlag(void) {
     Area_HugeSlugDrawSlide();
 }
 
-/* func_801F3324 */
-MATCH static void Area_HugeSlugDrawSlide(void){
-#define AREA_SLIDE_GATE_X    (-0x1F40)
-#define AREA_SLIDE_GATE_Y0   0x2040
-#define AREA_SLIDE_GATE_Y1   0x2140
-#define AREA_SLIDE_GATE_TILE ((0x2550 << 16) | 0x127)
 #include "overlays/area/shared/Area_DrawSlideGate.inc.c"
+
+/* func_801F3324 */
+MATCH static void Area_HugeSlugDrawSlide(void) {
+    AREA_DRAW_SLIDE_GATE(-0x1F40, 0x2040, 0x2140, (0x2550 << 16) | 0x127);
 }
 
 /* func_801F358C */

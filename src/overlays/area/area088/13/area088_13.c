@@ -97,17 +97,12 @@ MATCH static void Area_ClearActor(void) {
 /* func_801F3600 */
 #include "overlays/area/shared/UI_MessageClearOnCancel.inc.c"
 
-/* func_801F3798 */
-#define AREA_REGION_TABLE  D_801F6090
-#define AREA_REGION_COUNT  7
-#define AREA_MAP_POINTS    D_801F591C
-#define AREA_SPOT_TABLE    D_801F6170
-#define AREA_SPOT_FISH     D_801F6171
-#define AREA_SPOT_COUNT    3
-#define AREA_SPOT_STRIDE   12
-#define AREA_SPOT_FISH_MAX 12
-#define AREA_MANILLO_NAME  D_801F6194
 #include "overlays/area/shared/Area_ShowWorldMapSpot.inc.c"
+
+/* func_801F3798 */
+MATCH void Fishing_ShowLocation(void) {
+    AREA_SHOW_WORLDMAP_SPOT_STRIDED(D_801F6090, 7, D_801F591C, D_801F6170, D_801F6171, 3, 12, 12, D_801F6194);
+}
 
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_RunCellTypeStep.inc.c"

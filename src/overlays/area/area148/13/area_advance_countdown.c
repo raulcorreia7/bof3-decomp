@@ -6,8 +6,9 @@
 /* Draws the area148 floor quad once per part row, then the extra quad the work
  * record's unk_32 row selects, and queues each part's cell primitive. */
 /* func_801F31AC */
-#define AREA_FLOOR_PAIR_TOP_Z       SELF(Actor)->screen_x
-#define AREA_FLOOR_PAIR_SCALE       D_801F5018_U8
-#define AREA_FLOOR_PAIR_TILE_WORD   ((SELF(Actor)->direction << 21) | (SELF(Actor)->gravity + i))
-#define AREA_FLOOR_PAIR_EXTRA_TABLE D_801F5018
 #include "overlays/area/shared/Area_UpdateFloorPair.inc.c"
+
+/* func_801F31AC */
+MATCH void Area_Update(s32 arg) {
+    AREA_UPDATE_FLOOR_PAIR(SELF(Actor)->screen_x, D_801F5018_U8, (SELF(Actor)->direction << 21) | (SELF(Actor)->gravity + i), (void)0, D_801F5018);
+}

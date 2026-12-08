@@ -98,7 +98,7 @@ MATCH static void BMagic_NueStompEndWhenChildDone(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF01C */
-MATCH static void BMagic_NueStompChildRun(void){BMAGIC_DISPATCH_TABLE_GRID_IF_RUNNING(BMagicNueStompChildStepHandlers, s_BMagicNueStompChildStepHandlers)}
+MATCH static void BMagic_NueStompChildRun(void){BMAGIC_DISPATCH_STEPS_GRID_IF_RUNNING(BMagicNueStompChildStepHandlers, s_BMagicNueStompChildStepHandlers)}
 
 /* func_801EF0E8 */
 MATCH static void BMagic_NueStompChildBegin(void) {

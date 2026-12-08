@@ -170,7 +170,7 @@ MATCH static void BMagic_ChlorineCloudDraw(void) {
 }
 
 /* func_801EF6B0 */
-MATCH static void BMagic_ChlorineCopyTask(void){BMAGIC_DISPATCH_TABLE_GRID_IF_ALIVE(BMagicChlorineCopyStepHandlers, s_BMagicChlorineCopyStepHandlers)}
+MATCH static void BMagic_ChlorineCopyTask(void){BMAGIC_DISPATCH_STEPS_GRID_IF_ALIVE(BMagicChlorineCopyStepHandlers, s_BMagicChlorineCopyStepHandlers)}
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_SetDuration.inc.c"
 

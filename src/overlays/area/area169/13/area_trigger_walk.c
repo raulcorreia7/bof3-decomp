@@ -15,10 +15,11 @@ MATCH static u8 func_801F355C(u8 member) {
     AREA_FIND_TRIGGER_BOX_FOR(member, D_801F3B9C, 2);
 }
 
-#define AREA_TRIGGER_WALK_FUNC func_801F3628
-#define AREA_TRIGGER_FIND_BOX  func_801F355C
-#define AREA_TRIGGER_BOX_TABLE D_801F3B9C
 #include "overlays/area/shared/Area_TriggerWalkSync.inc.c"
+
+MATCH void func_801F3628(void) {
+    AREA_TRIGGER_WALK_SYNC_DIRECT(func_801F355C, D_801F3B9C);
+}
 
 MATCH void func_801F390C(void) {
     s8* state;

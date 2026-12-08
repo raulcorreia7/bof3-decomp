@@ -22,7 +22,8 @@ MATCH static void Area_ClearCellCodes(void) {
 }
 
 MATCH void func_801F2D18(void){WORLD_MAP_SHOW_MESSAGE(D_801F4EA4, WORLD_MAP_MESSAGE_ROWS)}
-
-#define AREA_STEP_WORLDMAP_CELL_FUNC     func_801F2E20
-#define AREA_STEP_WORLDMAP_CELL_HANDLERS D_801F4F64
 #include "overlays/area/shared/Area_StepWorldMapCell.inc.c"
+
+MATCH void func_801F2E20(void) {
+    AREA_STEP_WORLDMAP_CELL(D_801F4F64);
+}

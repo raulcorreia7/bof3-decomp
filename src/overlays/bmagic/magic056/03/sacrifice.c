@@ -266,7 +266,7 @@ MATCH static void BMagic_SacrificeDrawShadow(void) {
 }
 
 /* func_801EFF28 */
-MATCH static void BMagic_SacrificeCloneUpdate(void){BMAGIC_DISPATCH_TABLE_GRID_IF_RUNNING(BMagicSacrificeCloneStepHandlers, s_BMagicSacrificeCloneStepHandlers)}
+MATCH static void BMagic_SacrificeCloneUpdate(void){BMAGIC_DISPATCH_STEPS_GRID_IF_RUNNING(BMagicSacrificeCloneStepHandlers, s_BMagicSacrificeCloneStepHandlers)}
 
 /* func_801EFFE8 */
 MATCH static void BMagic_SacrificeCloneStart(void) {

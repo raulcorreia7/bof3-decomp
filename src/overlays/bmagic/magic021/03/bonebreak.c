@@ -64,7 +64,7 @@ MATCH static void BMagic_BonebreakStart(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF020 */
-MATCH static void BMagic_BonebreakUpdateStep(void){BMAGIC_DISPATCH_TABLE_GRID_IF_ALIVE(BMagicBonebreakSequenceStepHandlers, g_BMagicBonebreakHitStepHandlers)}
+MATCH static void BMagic_BonebreakUpdateStep(void){BMAGIC_DISPATCH_STEPS_GRID_IF_ALIVE(BMagicBonebreakSequenceStepHandlers, g_BMagicBonebreakHitStepHandlers)}
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_SetDuration.inc.c"
 

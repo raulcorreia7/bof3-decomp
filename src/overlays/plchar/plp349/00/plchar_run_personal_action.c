@@ -14,8 +14,25 @@ MATCH void PlChar_RunPersonalActionSubMode(void) {
 }
 
 MATCH void func_801CE698(void) {
-#define PLCHAR_ACTION_CHECK_FN func_801CF184
-#include "overlays/plchar/shared/PlChar_StartPersonalActionBody.inc.c"
+    u8 direction;
+
+    direction = SELF(Actor)->direction;
+    if (!(direction & 1)) {
+        SELF(Actor)->direction = (direction - 1) & 7;
+        if (!(func_801CF184() & BYTE_MASK)) {
+            SELF(Actor)->direction = (SELF(Actor)->direction + 2) & 7;
+            if (!(func_801CF184() & BYTE_MASK)) {
+                SELF(Actor)->direction = (SELF(Actor)->direction - 2) & 7;
+            }
+        }
+    }
+    /* FAKE: retail reads SND_SEPlay as void(s32). */
+    ((void (*)(s32))SND_SEPlay)(SELF(Actor)->script_section + 0x100);
+    Script_Request((((s32)(SELF(Actor)->direction - 1) / 2) + 0x42) & BYTE_MASK);
+    SELF(Actor)->param.value = 0;
+    SELF(Actor)->vars[3]     = 0;
+    SELF(Actor)->counter     = 8;
+    SELF(Actor)->vars[0]     = 1;
 }
 
 #include "overlays/plchar/shared/PlChar_RunPersonalAction.inc.c"

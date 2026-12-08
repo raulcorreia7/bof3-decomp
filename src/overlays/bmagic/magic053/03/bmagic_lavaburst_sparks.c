@@ -3,17 +3,17 @@
 
 #include "overlays/bmagic/shared/BMagic_FireSparkPlace.inc.c"
 
-/* func_801EFF24 */
-MATCH void BMagic_LavaburstSparkExpand(void){
-#define BMAGIC_SPARK_EXPAND_SPEED 2
 #include "overlays/bmagic/shared/BMagic_FireSparkExpand.inc.c"
+#include "overlays/bmagic/shared/BMagic_FireSparkFade.inc.c"
+
+/* func_801EFF24 */
+MATCH void BMagic_LavaburstSparkExpand(void) {
+    BMAGIC_FIRE_SPARK_EXPAND(2);
 }
 
 /* func_801F0018 */
-MATCH void BMagic_LavaburstSparkFade(void){
-#define BMAGIC_SPARK_FADE_COUNTER g_BattleEffectBattler->pick.vars
-#define BMAGIC_SPARK_FADE_CLEAR   Actor_Clear
-#include "overlays/bmagic/shared/BMagic_FireSparkFade.inc.c"
+MATCH void BMagic_LavaburstSparkFade(void) {
+    BMAGIC_FIRE_SPARK_FADE(g_BattleEffectBattler->pick.vars, Actor_Clear);
 }
 
 /* Shared code, placed here for link order. */

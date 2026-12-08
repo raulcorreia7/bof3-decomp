@@ -213,10 +213,11 @@ MATCH static void BMagic_CombustionShadowGrow(void) {
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
 /* func_801EF87C */
-MATCH static void BMagic_CombustionDrawShadow(void){
-#define BMAGIC_SUB_DISC_LAYER     BMAGIC_LAYER_BEHIND_BATTLERS
-#define BMAGIC_SUB_DISC_SHADE_IDX 5
 #include "overlays/bmagic/shared/BMagic_DrawSubDisc.inc.c"
+
+/* func_801EF87C */
+MATCH static void BMagic_CombustionDrawShadow(void) {
+    BMAGIC_DRAW_SUB_DISC(BMAGIC_LAYER_BEHIND_BATTLERS, 5);
 }
 
 /* Shared code, placed here for link order. */

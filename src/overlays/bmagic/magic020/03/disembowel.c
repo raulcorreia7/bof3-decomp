@@ -233,7 +233,7 @@ MATCH static void Effect_End(void) {
 }
 
 /* func_801EF894 */
-MATCH static void BMagic_DisembowelShadowUpdate(void){BMAGIC_DISPATCH_TABLE_GRID_IF_RUNNING(BMagicDisembowelShadowStepHandlers, s_BMagicDisembowelShadowStepHandlers)}
+MATCH static void BMagic_DisembowelShadowUpdate(void){BMAGIC_DISPATCH_STEPS_GRID_IF_RUNNING(BMagicDisembowelShadowStepHandlers, s_BMagicDisembowelShadowStepHandlers)}
 
 /* func_801EF928 */
 MATCH static void BMagic_DisembowelShadowStart(void) {

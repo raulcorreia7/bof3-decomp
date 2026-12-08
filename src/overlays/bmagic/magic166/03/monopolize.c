@@ -97,8 +97,11 @@ MATCH static void BMagic_MonopolizeStarSetMatrix(void) {
 }
 
 /* func_801EF380 */
-MATCH static void BMagic_MonopolizeStarDraw(void) {
 #include "overlays/bmagic/shared/BMagic_DrawStarQuads.inc.c"
+
+/* func_801EF380 */
+MATCH static void BMagic_MonopolizeStarDraw(void) {
+    BMAGIC_DRAW_STAR_QUADS();
 }
 
 /* func_801EF69C */

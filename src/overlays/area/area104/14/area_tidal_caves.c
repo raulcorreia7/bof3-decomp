@@ -14,8 +14,11 @@ static void Area_ActorStopMoving(void);
 static bool Area_ActorTurnByPad(void);
 static void Area_UpdatePanelRun(void);
 
-#define AREA_WORLDMAP_CLOUD_PAIR_FUNC func_801F4238
 #include "overlays/area/shared/Area_WorldMapUpdateCloudPair.inc.c"
+
+MATCH void func_801F4238(void) {
+    AREA_WORLDMAP_UPDATE_CLOUD_PAIR();
+}
 
 /* func_801F45BC */
 MATCH static void Area_UpdateStepGauge(void) {

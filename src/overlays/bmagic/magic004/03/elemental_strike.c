@@ -209,7 +209,7 @@ MATCH static void BMagic_ElementalStrikeSelect(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF910 */
-MATCH static void BMagic_ElementalStrikeCopyUpdate(void){BMAGIC_DISPATCH_TABLE_GRID_IF_ALIVE(BMagicElementalStrikeCopyStepHandlers, s_BMagicElementalStrikeCopyStepHandlers)}
+MATCH static void BMagic_ElementalStrikeCopyUpdate(void){BMAGIC_DISPATCH_STEPS_GRID_IF_ALIVE(BMagicElementalStrikeCopyStepHandlers, s_BMagicElementalStrikeCopyStepHandlers)}
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_SetDuration.inc.c"
 

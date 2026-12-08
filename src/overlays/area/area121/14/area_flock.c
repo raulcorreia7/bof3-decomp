@@ -27,5 +27,8 @@ MATCH static void func_801F4624(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_StepStreamSetDrawMode.inc.c"
 
-#define AREA_WORLDMAP_CLOUD_PAIR_FUNC func_801F477C
 #include "overlays/area/shared/Area_WorldMapUpdateCloudPair.inc.c"
+
+MATCH void func_801F477C(void) {
+    AREA_WORLDMAP_UPDATE_CLOUD_PAIR();
+}

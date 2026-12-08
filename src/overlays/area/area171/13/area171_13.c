@@ -238,10 +238,11 @@ MATCH static u8 func_801F379C(u8 member) {
     AREA_FIND_TRIGGER_BOX_FOR(member, D_801F4188, 2);
 }
 
-#define AREA_TRIGGER_WALK_FUNC func_801F3868
-#define AREA_TRIGGER_FIND_BOX  func_801F379C
-#define AREA_TRIGGER_BOX_TABLE D_801F4188
 #include "overlays/area/shared/Area_TriggerWalkSync.inc.c"
+
+MATCH void func_801F3868(void) {
+    AREA_TRIGGER_WALK_SYNC_DIRECT(func_801F379C, D_801F4188);
+}
 
 /* func_801F3B4C */
 MATCH void Area_PlantHealPartyEvent(void) {

@@ -42,12 +42,11 @@ MATCH void BMagic_VitalizeSlotUpdate(void) {
 }
 
 /* func_801EF768 */
-MATCH static void BMagic_VitalizeSparkleUpdate(void){
-#define BMAGIC_SPARKLE_HANDLERS_T BMagicVitalizeSparkleStepHandlers
-#define BMAGIC_SPARKLE_HANDLERS   s_BMagicVitalizeSparkleStepHandlers
-#define BMAGIC_SPARKLE_WORK       D_801F21F0
-#define BMAGIC_SPARKLE_IN_USE     BMAGIC_EFFECT_IN_USE
 #include "overlays/bmagic/shared/Effect_SparkleStepBody.inc.c"
+
+/* func_801EF768 */
+MATCH static void BMagic_VitalizeSparkleUpdate(void) {
+    EFFECT_SPARKLE_STEP_BODY(BMagicVitalizeSparkleStepHandlers, s_BMagicVitalizeSparkleStepHandlers, D_801F21F0, BMAGIC_EFFECT_IN_USE);
 }
 
 /* Shared code, placed here for link order. */

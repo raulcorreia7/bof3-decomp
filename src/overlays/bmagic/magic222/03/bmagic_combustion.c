@@ -5,17 +5,17 @@
 
 static void BMagic_CombustionDrawWave(void);
 
-/* func_801EFF7C */
-MATCH void BMagic_CombustionSparkFly(void){
-#define BMAGIC_SPARK_EXPAND_SPEED 1
 #include "overlays/bmagic/shared/BMagic_FireSparkExpand.inc.c"
+#include "overlays/bmagic/shared/BMagic_FireSparkFade.inc.c"
+
+/* func_801EFF7C */
+MATCH void BMagic_CombustionSparkFly(void) {
+    BMAGIC_FIRE_SPARK_EXPAND(1);
 }
 
 /* func_801F0070 */
-MATCH void BMagic_CombustionSparkEnd(void){
-#define BMAGIC_SPARK_FADE_COUNTER g_BattleEffectBattler->param.timer
-#define BMAGIC_SPARK_FADE_CLEAR   Effect_Reset
-#include "overlays/bmagic/shared/BMagic_FireSparkFade.inc.c"
+MATCH void BMagic_CombustionSparkEnd(void) {
+    BMAGIC_FIRE_SPARK_FADE(g_BattleEffectBattler->param.timer, Effect_Reset);
 }
 
 /* func_801F0168 */

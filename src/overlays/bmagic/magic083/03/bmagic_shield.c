@@ -98,18 +98,16 @@ static void BMagic_SetXFixed(s32 radius);
 static void BMagic_ShieldDrawGem(void);
 
 /* func_801F0010 */
-MATCH static void BMagic_ShieldGemRise(void){
-#define BMAGIC_SPIKE_DROP_MODE 1
-#define BMAGIC_SPIKE_DRAW_GLOW BMagic_SetXFixed
-#define BMAGIC_SPIKE_DRAW_BODY BMagic_ShieldDrawGem
 #include "overlays/bmagic/shared/BMagic_BuffSpikeSteps.inc.c"
+
+/* func_801F0010 */
+MATCH static void BMagic_ShieldGemRise(void) {
+    BMAGIC_BUFF_SPIKE_DROP_BODY(BMagic_SetXFixed, BMagic_ShieldDrawGem);
 }
 
 /* func_801F0104 */
-MATCH static void BMagic_ShieldGemFall(void){
-#define BMAGIC_SPIKE_DRAW_GLOW BMagic_SetXFixed
-#define BMAGIC_SPIKE_DRAW_BODY BMagic_ShieldDrawGem
-#include "overlays/bmagic/shared/BMagic_BuffSpikeSteps.inc.c"
+MATCH static void BMagic_ShieldGemFall(void) {
+    BMAGIC_BUFF_SPIKE_BOUNCE_BODY(BMagic_SetXFixed, BMagic_ShieldDrawGem);
 }
 
 /* func_801F01F8 */
@@ -157,11 +155,11 @@ MATCH static void BMagic_ShieldGemSpinUp(void) {
 }
 
 /* func_801F038C */
-MATCH static void BMagic_ShieldGemOrbit(void){
-#define BMAGIC_ORBIT_DRAW_GLOW BMagic_SetXFixed
-#define BMAGIC_ORBIT_DRAW_BODY BMagic_ShieldDrawGem
-#define BMAGIC_ORBIT_CLEAR_FN  Actor_Clear
 #include "overlays/bmagic/shared/BMagic_BuffSpikeOrbitBody.inc.c"
+
+/* func_801F038C */
+MATCH static void BMagic_ShieldGemOrbit(void) {
+    BMAGIC_BUFF_SPIKE_ORBIT_BODY(BMagic_SetXFixed, BMagic_ShieldDrawGem, Actor_Clear);
 }
 
 /* func_801F050C */
@@ -249,8 +247,11 @@ MATCH static void BMagic_ShieldDrawGem(void) {
 }
 
 /* func_801F0BA8 */
-MATCH static void BMagic_SetXFixed(s32 radius) {
 #include "overlays/bmagic/shared/BMagic_BuffSpikeGlowBody.inc.c"
+
+/* func_801F0BA8 */
+MATCH static void BMagic_SetXFixed(s32 radius) {
+    BMAGIC_BUFF_SPIKE_GLOW_BODY(radius);
 }
 
 /* func_801F0DC0 */

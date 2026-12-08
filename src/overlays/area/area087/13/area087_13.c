@@ -5,17 +5,11 @@
 
 #include "overlays/area/shared/Fishing_ShowLocation.inc.c"
 
-#define AREA_WORLDMAP_SPOT_FUNC func_801F2C6C
-#define AREA_REGION_TABLE       D_801F55D8
-#define AREA_REGION_COUNT       10
-#define AREA_MAP_POINTS         D_801F4DD4
-#define AREA_SPOT_TABLE         D_801F5718
-#define AREA_SPOT_FISH          D_801F5719
-#define AREA_SPOT_COUNT         3
-#define AREA_SPOT_STRIDE        5
-#define AREA_SPOT_FISH_MAX      5
-#define AREA_MANILLO_NAME       D_801F5728
 #include "overlays/area/shared/Area_ShowWorldMapSpot.inc.c"
+
+MATCH void func_801F2C6C(void) {
+    AREA_SHOW_WORLDMAP_SPOT_STRIDED(D_801F55D8, 10, D_801F4DD4, D_801F5718, D_801F5719, 3, 5, 5, D_801F5728);
+}
 
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_RunCellTypeStep.inc.c"

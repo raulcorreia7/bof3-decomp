@@ -70,7 +70,7 @@ MATCH static void BMagic_PrismEnd(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF03C */
-MATCH static void BMagic_PrismActorUpdate(void){BMAGIC_DISPATCH_TABLE_GRID_IF_ALIVE(BMagicGridActorStepHandlers, s_BMagicPrismActorStepHandlers)}
+MATCH static void BMagic_PrismActorUpdate(void){BMAGIC_DISPATCH_STEPS_GRID_IF_ALIVE(BMagicGridActorStepHandlers, s_BMagicPrismActorStepHandlers)}
 
 /* func_801EF0C0 */
 MATCH void BMagic_PrismActorShow(void) {

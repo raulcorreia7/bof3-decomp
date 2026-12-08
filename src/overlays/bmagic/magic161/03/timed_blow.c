@@ -67,7 +67,7 @@ MATCH void BMagic_TimedBlowModeRun(void) {
 
 /* func_801EEF80 */
 MATCH static void BMagic_TimedBlowCopyUpdate(void) {
-    BMAGIC_DISPATCH_TABLE_GRID_IF_RUNNING(BMagicTimedBlowCopyStepHandlers, s_BMagicTimedBlowCopyStepHandlers)
+    BMAGIC_DISPATCH_STEPS_GRID_IF_RUNNING(BMagicTimedBlowCopyStepHandlers, s_BMagicTimedBlowCopyStepHandlers)
 }
 
 /* Shared code, placed here for link order. */

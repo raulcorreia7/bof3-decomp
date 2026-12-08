@@ -592,7 +592,7 @@ MATCH static void BMagic_WeretigerStreakDrawLine(s16 x0, s16 y0, s16 x1, s16 y1)
 }
 
 /* func_801F0C38 */
-MATCH static void BMagic_WeretigerImageUpdate(void){BMAGIC_DISPATCH_TABLE_GRID_IF_ALIVE(BMagicWeretigerCopyStepHandlers, s_BMagicWeretigerImageStepHandlers)}
+MATCH static void BMagic_WeretigerImageUpdate(void){BMAGIC_DISPATCH_STEPS_GRID_IF_ALIVE(BMagicWeretigerCopyStepHandlers, s_BMagicWeretigerImageStepHandlers)}
 
 /* func_801F0CBC */
 MATCH static void BMagic_WeretigerImagePlay(void) {

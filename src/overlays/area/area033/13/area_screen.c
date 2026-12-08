@@ -49,19 +49,21 @@ MATCH void func_801F3020(void) {
 
 #include "overlays/area/shared/Area_SetScreenBottom.inc.c"
 
+#include "overlays/area/shared/Area_HUDBannerSteps.inc.c"
+
 /* func_801F3684 */
-#define AREA_HUD_RAISE_FUNC Area_HUDBoxSlideIn
-#define AREA_HUD_DRAW_FN    Area_WorldMapDrawHUD
-#include "overlays/area/shared/Area_RaiseHUDBanner.inc.c"
+MATCH void Area_HUDBoxSlideIn(void) {
+    AREA_RAISE_HUD_BANNER_BODY(Area_WorldMapDrawHUD);
+}
 
 /* func_801F375C */
-#define AREA_HUD_HOLD_FUNC Area_HUDBoxHold
-#define AREA_HUD_DRAW_FN   Area_WorldMapDrawHUD
-#include "overlays/area/shared/Area_CountHUDBannerHold.inc.c"
+MATCH void Area_HUDBoxHold(void) {
+    AREA_COUNT_HUD_BANNER_HOLD_BODY(Area_WorldMapDrawHUD);
+}
 
 /* func_801F385C */
-#define AREA_HUD_DOWN_FUNC Area_HUDBoxSlideOut
-#define AREA_HUD_DRAW_FN   Area_WorldMapDrawHUD
-#include "overlays/area/shared/Area_StepHUDBannerDown.inc.c"
+MATCH void Area_HUDBoxSlideOut(void) {
+    AREA_STEP_HUD_BANNER_DOWN_BODY(Area_WorldMapDrawHUD);
+}
 
 #include "overlays/area/shared/Area_DrawHUDParts.inc.c"

@@ -135,7 +135,7 @@ MATCH static void BMagic_PilferEndWhenIdle(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF250 */
-MATCH static void BMagic_PilferCloneTask(void){BMAGIC_DISPATCH_TABLE_GRID_IF_ALIVE(BMagicPilferCloneStepHandlers, s_BMagicPilferCloneStepHandlers)}
+MATCH static void BMagic_PilferCloneTask(void){BMAGIC_DISPATCH_STEPS_GRID_IF_ALIVE(BMagicPilferCloneStepHandlers, s_BMagicPilferCloneStepHandlers)}
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_SetDuration.inc.c"
 

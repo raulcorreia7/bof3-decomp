@@ -184,17 +184,11 @@ MATCH static void BMagic_CounterDrawRays(u8 start, u16 radius) {
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, tpage);
 }
 
-/* func_801EF71C */
-MATCH static void BMagic_CounterDrawSpokes(u8 start, u16 radius){
-#define BMAGIC_SPOKE_IDX_T s16
-#define BMAGIC_SPOKE_SPAN  128
-#define BMAGIC_SPOKE_STEP  32
-#define BMAGIC_SPOKE_MASK  0x7F
-#define BMAGIC_SPOKE_SHIFT 5
-#define BMAGIC_SPOKE_R     0x80
-#define BMAGIC_SPOKE_G     0x80
-#define BMAGIC_SPOKE_B     0x20
 #include "overlays/bmagic/shared/BMagic_DrawSpokeLines.inc.c"
+
+/* func_801EF71C */
+MATCH static void BMagic_CounterDrawSpokes(u8 start, u16 radius) {
+    BMAGIC_DRAW_SPOKE_LINES(s16, 128, 32, 0x7F, 5, 0x80, 0x80, 0x20);
 }
 
 /* Shared code, placed here for link order. */

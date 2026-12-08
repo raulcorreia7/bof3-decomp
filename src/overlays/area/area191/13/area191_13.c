@@ -317,13 +317,11 @@ MATCH static u8 Area_DesertCampFirstStartEntryEvent35(s32 x, s32 y) {
     AREA_START_ENTRY_EVENT(0x35);
 }
 
-/* func_801F37AC */
-MATCH u16 Area_CampTalkMessage(u8 character_id){
-#define AREA_CAMP_CHAR_TABLE D_801F4248
-#define AREA_CAMP_DAY_TABLE  D_801F4250
-#define AREA_CAMP_ALT_MSGS   D_801F4218
-#define AREA_CAMP_MAIN_MSGS  D_801F41E8
 #include "overlays/area/shared/Area_CampTalkMessageBody.inc.c"
+
+/* func_801F37AC */
+MATCH u16 Area_CampTalkMessage(u8 character_id) {
+    AREA_CAMP_TALK_MESSAGE_BODY(D_801F4248, D_801F4250, D_801F4218, D_801F41E8);
 }
 
 /* Shared code, placed here for link order. */
@@ -344,9 +342,10 @@ MATCH static void Area_CampInit(void) {
     func_801F39AC();
 }
 
-MATCH static void func_801F39AC(void){
-#define AREA_CAMP_RECORD_TABLES D_801F43D8
 #include "overlays/area/shared/Area_DesertCamp.inc.c"
+
+MATCH static void func_801F39AC(void) {
+    AREA_DESERT_CAMP_SPAWN_BODY(D_801F43D8);
 }
 
 MATCH static void func_801F3AB0(void) {

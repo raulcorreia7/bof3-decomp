@@ -112,12 +112,11 @@ MATCH static void Area_BeamBarrierHurtParty(void) {
     }
 }
 
-/* func_801F302C */
-MATCH static void Area_BeamBarrierDrawBeam(s32* first, s32* second, Actor* task){
-#define AREA_BEAM_COLOR_R D_801F4D5C
-#define AREA_BEAM_COLOR_G D_801F4D5D
-#define AREA_BEAM_COLOR_B D_801F4D5E
 #include "overlays/area/shared/Area_DrawBeamBarrier.inc.c"
+
+/* func_801F302C */
+MATCH static void Area_BeamBarrierDrawBeam(s32* first, s32* second, Actor* task) {
+    AREA_DRAW_BEAM_BARRIER(D_801F4D5C, D_801F4D5D, D_801F4D5E);
 }
 
 /* func_801F3274 */

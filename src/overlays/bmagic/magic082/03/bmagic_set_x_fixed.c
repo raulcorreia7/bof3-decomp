@@ -2,8 +2,11 @@
 #include "magic082_03.h"
 
 /* func_801F0A84 */
-MATCH void BMagic_BuffSpikeDrawGlow(s32 radius) {
 #include "overlays/bmagic/shared/BMagic_BuffSpikeGlowBody.inc.c"
+
+/* func_801F0A84 */
+MATCH void BMagic_BuffSpikeDrawGlow(s32 radius) {
+    BMAGIC_BUFF_SPIKE_GLOW_BODY(radius);
 }
 
 /* D_801F0C9C */

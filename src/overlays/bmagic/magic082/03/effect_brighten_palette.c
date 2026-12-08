@@ -218,24 +218,19 @@ MATCH static void BMagic_SteroidsSpikeUpdate(void) {
 #include "overlays/bmagic/shared/Effect_LaunchFromRing.inc.c"
 
 /* func_801EFEF4 */
-MATCH static void BMagic_SteroidsSpikeDrop(void){
-#define BMAGIC_SPIKE_DROP_MODE 1
-#define BMAGIC_SPIKE_DRAW_GLOW BMagic_BuffSpikeDrawGlow
-#define BMAGIC_SPIKE_DRAW_BODY BMagic_BuffSpikeDraw
 #include "overlays/bmagic/shared/BMagic_BuffSpikeSteps.inc.c"
+
+/* func_801EFEF4 */
+MATCH static void BMagic_SteroidsSpikeDrop(void) {
+    BMAGIC_BUFF_SPIKE_DROP_BODY(BMagic_BuffSpikeDrawGlow, BMagic_BuffSpikeDraw);
 }
 
 /* func_801EFFE8 */
-MATCH static void BMagic_SteroidsSpikeBounce(void){
-#define BMAGIC_SPIKE_DRAW_GLOW BMagic_BuffSpikeDrawGlow
-#define BMAGIC_SPIKE_DRAW_BODY BMagic_BuffSpikeDraw
-#include "overlays/bmagic/shared/BMagic_BuffSpikeSteps.inc.c"
+MATCH static void BMagic_SteroidsSpikeBounce(void) {
+    BMAGIC_BUFF_SPIKE_BOUNCE_BODY(BMagic_BuffSpikeDrawGlow, BMagic_BuffSpikeDraw);
 }
 
 /* D_801F0D14 */
-Callback g_BMagicEffectModeHandlers[2] = {
-    BMagic_SteroidsRingUpdate,
-    BMagic_SteroidsSpikeUpdate
-};
+Callback        g_BMagicEffectModeHandlers[2]       = {BMagic_SteroidsRingUpdate, BMagic_SteroidsSpikeUpdate};
 /* D_801F0D1C */
 static Callback s_BMagicSteroidsRingStepHandlers[3] = {Effect_CountUpAndStep, Effect_StepWhileTickUnderThree, Effect_TickOnTimerZero};

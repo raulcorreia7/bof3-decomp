@@ -4,15 +4,11 @@
 
 #include "overlays/area/shared/Fishing_ShowLocation.inc.c"
 
-#define AREA_WORLDMAP_SPOT_FUNC func_801F2C6C
-#define AREA_REGION_TABLE       D_801F50FC
-#define AREA_REGION_COUNT       11
-#define AREA_MAP_POINTS         D_801F4DE0
-#define AREA_SPOT_TABLE         D_801F525C
-#define AREA_SPOT_COUNT         2
-#define AREA_SPOT_FISH_MAX      6
-#define AREA_MANILLO_NAME       D_801F5268
 #include "overlays/area/shared/Area_ShowWorldMapSpot.inc.c"
+
+MATCH void func_801F2C6C(void) {
+    AREA_SHOW_WORLDMAP_SPOT_RECORDS(D_801F50FC, 11, D_801F4DE0, D_801F525C, 2, 6, D_801F5268);
+}
 
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_RunCellTypeStep.inc.c"
@@ -88,20 +84,22 @@ MATCH void Area_RunSubStep(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_SetScreenBottom.inc.c"
 
+#include "overlays/area/shared/Area_HUDBannerSteps.inc.c"
+
 /* func_801F3788 */
-#define AREA_HUD_RAISE_FUNC Area_HUDBoxSlideIn
-#define AREA_HUD_DRAW_FN    func_801F40FC
-#include "overlays/area/shared/Area_RaiseHUDBanner.inc.c"
+MATCH void Area_HUDBoxSlideIn(void) {
+    AREA_RAISE_HUD_BANNER_BODY(func_801F40FC);
+}
 
 /* func_801F3860 */
-#define AREA_HUD_HOLD_FUNC Area_HUDBoxHold
-#define AREA_HUD_DRAW_FN   func_801F40FC
-#include "overlays/area/shared/Area_CountHUDBannerHold.inc.c"
+MATCH void Area_HUDBoxHold(void) {
+    AREA_COUNT_HUD_BANNER_HOLD_BODY(func_801F40FC);
+}
 
 /* func_801F3960 */
-#define AREA_HUD_DOWN_FUNC Area_HUDBoxSlideOut
-#define AREA_HUD_DRAW_FN   func_801F40FC
-#include "overlays/area/shared/Area_StepHUDBannerDown.inc.c"
+MATCH void Area_HUDBoxSlideOut(void) {
+    AREA_STEP_HUD_BANNER_DOWN_BODY(func_801F40FC);
+}
 
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_DrawHUDParts.inc.c"

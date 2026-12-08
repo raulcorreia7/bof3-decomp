@@ -2,10 +2,11 @@
 #include "scena06_00.h"
 
 /* func_801FC498 */
-MATCH void Scene_RunBeydGearLoot(void){
-#define SCENE_BEYD_WEAPON_MSG MSG_SCENA06_148
-#define SCENE_BEYD_ARMOR_MSG  MSG_SCENA06_149
 #include "overlays/scenario/shared/Scene_RunBeydGearLootBody.inc.c"
+
+/* func_801FC498 */
+MATCH void Scene_RunBeydGearLoot(void) {
+    SCENE_RUN_BEYD_GEAR_LOOT_BODY(MSG_SCENA06_148, MSG_SCENA06_149);
 }
 
 /* func_801FC718 */

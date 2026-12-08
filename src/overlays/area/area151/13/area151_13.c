@@ -71,6 +71,8 @@ MATCH static void func_801F2C38(void) {
     }
 }
 
-#define AREA_STEP_WORLDMAP_CELL_FUNC     func_801F2E5C
-#define AREA_STEP_WORLDMAP_CELL_HANDLERS D_801F542C
 #include "overlays/area/shared/Area_StepWorldMapCell.inc.c"
+
+MATCH void func_801F2E5C(void) {
+    AREA_STEP_WORLDMAP_CELL(D_801F542C);
+}

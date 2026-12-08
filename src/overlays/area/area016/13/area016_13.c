@@ -5,17 +5,12 @@
  * overlays' area016_13.h declare it s8. */
 #include "overlays/area/shared/UI_MessageClearOnCancel.inc.c"
 
-/* func_801F2C38 */
-#define AREA_REGION_TABLE  g_AreaRegionMessages
-#define AREA_REGION_COUNT  9
-#define AREA_MAP_POINTS    g_AreaMapPoints
-#define AREA_SPOT_TABLE    g_AreaFishingSpots
-#define AREA_SPOT_FISH     g_AreaFishingSpotFish
-#define AREA_SPOT_COUNT    3
-#define AREA_SPOT_STRIDE   5
-#define AREA_SPOT_FISH_MAX 5
-#define AREA_MANILLO_NAME  g_AreaManilloName
 #include "overlays/area/shared/Area_ShowWorldMapSpot.inc.c"
+
+/* func_801F2C38 */
+MATCH void Fishing_ShowLocation(void) {
+    AREA_SHOW_WORLDMAP_SPOT_STRIDED(g_AreaRegionMessages, 9, g_AreaMapPoints, g_AreaFishingSpots, g_AreaFishingSpotFish, 3, 5, 5, g_AreaManilloName);
+}
 
 /* func_801F2EEC */
 #include "overlays/area/shared/Area_StepByCellCode.inc.c"

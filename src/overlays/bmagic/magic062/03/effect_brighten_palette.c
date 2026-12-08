@@ -189,25 +189,20 @@ MATCH static void BMagic_CeleritySpikeUpdate(void) {
 #include "overlays/bmagic/shared/Effect_LaunchFromRing.inc.c"
 
 /* func_801EFD80 */
-MATCH static void BMagic_CeleritySpikeDrop(void){
-#define BMAGIC_SPIKE_DROP_MODE 1
-#define BMAGIC_SPIKE_DRAW_GLOW BMagic_BuffSpikeDrawGlow
-#define BMAGIC_SPIKE_DRAW_BODY BMagic_BuffSpikeDraw
 #include "overlays/bmagic/shared/BMagic_BuffSpikeSteps.inc.c"
+
+/* func_801EFD80 */
+MATCH static void BMagic_CeleritySpikeDrop(void) {
+    BMAGIC_BUFF_SPIKE_DROP_BODY(BMagic_BuffSpikeDrawGlow, BMagic_BuffSpikeDraw);
 }
 
 /* func_801EFE74 */
-MATCH static void BMagic_CeleritySpikeBounce(void){
-#define BMAGIC_SPIKE_DRAW_GLOW BMagic_BuffSpikeDrawGlow
-#define BMAGIC_SPIKE_DRAW_BODY BMagic_BuffSpikeDraw
-#include "overlays/bmagic/shared/BMagic_BuffSpikeSteps.inc.c"
+MATCH static void BMagic_CeleritySpikeBounce(void) {
+    BMAGIC_BUFF_SPIKE_BOUNCE_BODY(BMagic_BuffSpikeDrawGlow, BMagic_BuffSpikeDraw);
 }
 
 /* D_801F0C10 */
-Callback g_BMagicEffectModeHandlers[2] = {
-    BMagic_CelerityAuraUpdate,
-    BMagic_CeleritySpikeUpdate
-};
+Callback        g_BMagicEffectModeHandlers[2]       = {BMagic_CelerityAuraUpdate, BMagic_CeleritySpikeUpdate};
 /* D_801F0C18 */
 static Callback s_BMagicCelerityAuraStepHandlers[9] = {Effect_CountUpAndStep,    Effect_StepWhileTickUnderThree, Effect_TickOnTimerZero, Effect_CountDownAndStep, Effect_LaunchFromRing,
                                                        BMagic_CeleritySpikeDrop, BMagic_CeleritySpikeBounce,     BMagic_BuffSpikeSpin,   BMagic_BuffSpikeOrbit};

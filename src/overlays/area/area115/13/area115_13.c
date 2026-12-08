@@ -5,15 +5,12 @@
 
 static void Area_UpdateSubStepByWork0(void);
 
-/* func_801F2C38 */
-#define AREA_REGION_TABLE  D_801F4E90
-#define AREA_REGION_COUNT  5
-#define AREA_MAP_POINTS    D_801F4D90
-#define AREA_SPOT_TABLE    D_801F4F30
-#define AREA_SPOT_COUNT    2
-#define AREA_SPOT_FISH_MAX 6
-#define AREA_MANILLO_NAME  D_801F4F3C
 #include "overlays/area/shared/Area_ShowWorldMapSpot.inc.c"
+
+/* func_801F2C38 */
+MATCH void Fishing_ShowLocation(void) {
+    AREA_SHOW_WORLDMAP_SPOT_RECORDS(D_801F4E90, 5, D_801F4D90, D_801F4F30, 2, 6, D_801F4F3C);
+}
 
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_RunCellTypeStep.inc.c"

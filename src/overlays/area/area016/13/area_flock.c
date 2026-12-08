@@ -34,13 +34,12 @@ MATCH static void Area_RunMode(void) {
 
 /* func_801F4610 */
 MATCH void Area_InitMapMarker(void){AREA_START_MAP_POINT_ACTOR(g_AreaMapPoints)}
-
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_StepStreamSetDrawMode.inc.c"
 
+#include "overlays/area/shared/Area_WorldMapUpdateCloudsBody.inc.c"
+
 /* func_801F4768 */
-#define AREA_CLOUD_FUNC  Area_UpdateMapCloud
-#define AREA_CLOUD_U     g_AreaCloudShadowU
-#define AREA_CLOUD_V     g_AreaCloudShadowV
-#define AREA_CLOUD_STEPS g_AreaCloudShadowSteps
-#include "overlays/area/shared/Area_WorldMapUpdateClouds.inc.c"
+MATCH static void Area_UpdateMapCloud(void) {
+    AREA_WORLDMAP_UPDATE_CLOUDS_BODY(g_AreaCloudShadowU, g_AreaCloudShadowV, g_AreaCloudShadowSteps)
+}

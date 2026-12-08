@@ -301,7 +301,7 @@ MATCH static void Effect_End(void) {
 }
 
 /* func_801EFF1C */
-MATCH void BMagic_ChargeTrailUpdate(void){BMAGIC_DISPATCH_TABLE_GRID_IF_RUNNING(BMagicChargeTrailStepHandlers, g_BMagicChargeTrailStepHandlers)}
+MATCH void BMagic_ChargeTrailUpdate(void){BMAGIC_DISPATCH_STEPS_GRID_IF_RUNNING(BMagicChargeTrailStepHandlers, g_BMagicChargeTrailStepHandlers)}
 
 /* func_801EFFC0 */
 MATCH static void BMagic_ChargeTrailStart(void) {

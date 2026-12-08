@@ -175,17 +175,11 @@ MATCH static void BMagic_EnlightenAnchorToActor(void* task) {
     EFFECT_OFFSET_BY_TARGET_POSE(D_801EFD24, D_801EFCCC, D_801EFC74);
 }
 
-/* func_801EF600 */
-MATCH static void BMagic_EnlightenRaysDrawLines(u8 start, u16 radius){
-#define BMAGIC_SPOKE_IDX_T u8
-#define BMAGIC_SPOKE_SPAN  32
-#define BMAGIC_SPOKE_STEP  8
-#define BMAGIC_SPOKE_MASK  0x1F
-#define BMAGIC_SPOKE_SHIFT 7
-#define BMAGIC_SPOKE_R     0x80
-#define BMAGIC_SPOKE_G     0x70
-#define BMAGIC_SPOKE_B     0x60
 #include "overlays/bmagic/shared/BMagic_DrawSpokeLines.inc.c"
+
+/* func_801EF600 */
+MATCH static void BMagic_EnlightenRaysDrawLines(u8 start, u16 radius) {
+    BMAGIC_DRAW_SPOKE_LINES(u8, 32, 8, 0x1F, 7, 0x80, 0x70, 0x60);
 }
 
 /* Shared code, placed here for link order. */

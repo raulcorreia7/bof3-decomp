@@ -1,6 +1,6 @@
 /* Draws a ring of 32 semi-transparent triangles around the projected point: the radius is the point projected at the given size plus the frame parity, and the centre corner takes its colour from the low three bits of the flags (red, green, blue). Every change must verify sce15ef0 and area098. */
 /* GFX_DrawColorFan (sce15ef0, area098) */
-/* func_801D1A20 (sce15ef0), func_801F46EC (area098) */
+/* func_801D147C (sce15ef1), func_801D1A20 (sce15ef0), func_801F46EC (area098) */
 MATCH void GFX_DrawColorFan(s32* pos, s16 origin, s32 flags) {
     DVECTOR  screen;
     DVECTOR  point;
