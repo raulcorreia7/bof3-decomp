@@ -17,7 +17,7 @@ typedef void (*SceneEventCallback)(void* record, u32* flags);
 /* Declared here for the handlers below; defined at their addresses after them. */
 static Callback           s_SceneFrameHandlers[3];
 static Callback           s_SceneStateHandlers[5];
-static SceneEventCallback s_SceneEventHandlers[3];
+static SceneEventCallback s_SceneEventHandlers[1];
 
 /* func_801F6C90 */
 MATCH void Scene_RunFrame(void) {
@@ -734,8 +734,7 @@ MATCH static void Scene_RestorePalette(void) {
 MATCH static void Scene_ModeIdle_801F8530(void) {
 }
 
-/* 16 contiguous handlers split by table: Scene_RunFrame and Scene_ModeRun select from
- * entries 5 and 8; Scene_DispatchIntroActor calls entries 13-15 as (record, state). */
+/* Handler tables for scenario 16: frame, state, actor event, run, and dispatch callbacks. */
 /* D_801F8538 */
 ScenarioHandlers g_Scenario16Handlers = {
     Scene_RunFrame, (void (*)(void*))Scene_DispatchIntroActor, Scene_TestStepNone, Scene_TestArriveNone, NULL,
@@ -754,8 +753,16 @@ static Callback s_SceneStateHandlers[5] = {
 };
 
 /* D_801F856C */
-static SceneEventCallback s_SceneEventHandlers[3] = {
+static SceneEventCallback s_SceneEventHandlers[1] = {
     (SceneEventCallback)(Callback)Scene_CheckNever,
-    (SceneEventCallback)Scene_ClearParty,
-    (SceneEventCallback)Scene_ModeIdle_801F8530,
+};
+
+/* D_801F8570 */
+Callback g_Scenario16RunHandlers[1] = {
+    Scene_ClearParty,
+};
+
+/* D_801F8574 */
+Callback g_Scenario16DispatchHandlers[1] = {
+    Scene_ModeIdle_801F8530,
 };

@@ -82,6 +82,8 @@ _GROWN_GLOBAL_SPECS: dict[str, tuple[str, int, str]] = {
     "g_AreaLoads": ("void* const[200]", 200 * 4, "exe/slus_004_22"),
     "D_80181E40": ("ScriptList[15]", 15 * 8, "exe/slus_004_22"),
     "g_ScenarioHandlers": ("ScenarioHandlers*[20]", 20 * 4, "emi/etc/game/00"),
+    "D_801CD4C0": ("Callback*[20]", 20 * 4, "emi/etc/game/00"),
+    "D_801CD510": ("Callback*[20]", 20 * 4, "emi/etc/game/00"),
     "g_SceneObjects": ("SceneActorCallback[66]", 66 * 4, "emi/etc/game/00"),
     "D_80148A50": ("u8[2 * 4 * SS_SEQ_TABSIZ]", 1376, "exe/slus_004_22"),
     "D_8018E268": ("u8[2 * 4 * SS_SEQ_TABSIZ]", 1376, "exe/slus_004_22"),
