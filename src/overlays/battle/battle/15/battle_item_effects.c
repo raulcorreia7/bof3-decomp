@@ -714,6 +714,6 @@ Callback  g_BattleItemEffects[130]       = {Battle_DealNoDamage,
                                             Battle_CastDemonbane,
                                             Battle_CastParalyzer,
                                             func_800A26F0};
-s8 D_800B4924[8] = {
+s8        D_800B4924[8]                  = {
     0x05, 0x05, 0x05, 0x04, 0x04, 0x04, 0x03, 0x03,
 };

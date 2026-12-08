@@ -86,28 +86,29 @@ Vec2U16 g_FairyJobSlots[6] ALIGNED(4) = {
     {65, 0 }
 };
 /* D_801D4DF4 */
-u8 g_FairyCursorColumn       ALIGNED(4)        = 0x00;
+u8 g_FairyCursorColumn       ALIGNED(4) = 0x00;
 /* D_801D4DF8 */
-u8 g_FairyCursorGridRow      ALIGNED(4)        = 0x00;
+u8 g_FairyCursorGridRow      ALIGNED(4) = 0x00;
 /* D_801D4DFC */
-u8 g_FairyCursorZone         ALIGNED(4)        = 0x00;
+u8 g_FairyCursorZone         ALIGNED(4) = 0x00;
 /* D_801D4E00 */
-u8 g_FairySavedCursorColumn  ALIGNED(4)        = 0x00;
+u8 g_FairySavedCursorColumn  ALIGNED(4) = 0x00;
 /* D_801D4E04 */
-u8 g_FairySavedCursorGridRow ALIGNED(4)        = 0x00;
+u8 g_FairySavedCursorGridRow ALIGNED(4) = 0x00;
 /* D_801D4E08 */
-u8 g_FairySavedCursorZone    ALIGNED(4)        = 0x00;
+u8 g_FairySavedCursorZone    ALIGNED(4) = 0x00;
 /* D_801D4E0C */
-u16 g_FairyMessage           ALIGNED(4)        = 0x0000;
+u16 g_FairyMessage           ALIGNED(4) = 0x0000;
 /* D_801D4E10 */
-u8 g_FairyReturnStep         ALIGNED(4)        = 0x00;
+u8 g_FairyReturnStep         ALIGNED(4) = 0x00;
 /* D_801D4E14 */
-u16 g_FairyReturnMessage     ALIGNED(4)        = 0x0000;
+u16 g_FairyReturnMessage     ALIGNED(4) = 0x0000;
 /* D_801D4E18 */
-u8 g_FairyConfirmChoice      ALIGNED(4)        = 0x00;
-u8        D_801D4E1C ALIGNED(4)    = 0x00;
-static u8 s_gap_801D4E20[4]        = {0x00, 0x00, 0x00, 0x00};
+u8 g_FairyConfirmChoice      ALIGNED(4) = 0x00;
+u8 D_801D4E1C                ALIGNED(4) = 0x00;
+u8 D_801D4E20                ALIGNED(4) = 0x00;
 /* D_801D4E24 */
-u8 g_FairyJobOrdinal         ALIGNED(4)        = 0x00;
-u8        D_801D4E28 ALIGNED(4) = 0x00;
-static u8 s_gap_801D4E2C[8]     = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
+u8 g_FairyJobOrdinal         ALIGNED(4) = 0x00;
+u8 D_801D4E28                ALIGNED(4) = 0x00;
+u8 D_801D4E2C                ALIGNED(4) = 0x00;
+u8 D_801D4E30                ALIGNED(4) = 0x00;

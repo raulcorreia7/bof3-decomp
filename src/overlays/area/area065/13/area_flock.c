@@ -18,7 +18,7 @@ MATCH static void Area_UpdateMode_801F41B0(void) {
  * the compiler must assume may alias the cell. */
 #include "overlays/area/shared/Area_StartCellActor.inc.c"
 
-MATCH static void func_801F4648(void) {
+MATCH static void func_801F4648(void){
     AREA_START_MAP_POINT_ACTOR(D_801F4DE0)
 }
 
@@ -36,8 +36,12 @@ Vec2U16 g_FlockVelocity[4] = {
     {0x0000, 0x2000},
     {0x2000, 0x0000},
 };
-static u8 s_gap_801F533C[8] = {
-    0x00, 0x00, 0x00, 0x01, 0x01, 0x00, 0x01, 0x01,
+/* D_801F533C */
+u8 g_FlockScript[4][2] = {
+    {0x00, 0x00},
+    {0x00, 0x01},
+    {0x01, 0x00},
+    {0x01, 0x01},
 };
 
 /* D_801F5344 */

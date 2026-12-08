@@ -289,16 +289,16 @@ static const char s_gap_801D0C3C[8]  = "TITLE";
 void Fairy_EndCommuScene(void);
 
 /* D_801D18C8 */
-Callback    g_Commu03StepHandlers[3]      = {Fairy_RunMusicRoomOpen, Fairy_RunMusicRoomSelect, Fairy_RunMusicRoomClose};
+Callback g_Commu03StepHandlers[3]      = {Fairy_RunMusicRoomOpen, Fairy_RunMusicRoomSelect, Fairy_RunMusicRoomClose};
 /* D_801D18D4 */
-Callback    g_Commu03Step0StepHandlers[2] = {Fairy_InitMusicRoom, Fairy_SlideInMusicRoom};
+Callback g_Commu03Step0StepHandlers[2] = {Fairy_InitMusicRoom, Fairy_SlideInMusicRoom};
 /* D_801D18DC */
-Callback    g_Commu03Step1StepHandlers[2] = {Fairy_SelectMusicTrack, Fairy_PlayMusicTrack};
+Callback g_Commu03Step1StepHandlers[2] = {Fairy_SelectMusicTrack, Fairy_PlayMusicTrack};
 /* D_801D18E4 */
-Callback    g_Commu03Step2StepHandlers[4] = {Fairy_RestoreMusicRoomBGM, Fairy_PlayRestoredBGM, Fairy_SlideOutMusicRoom,
-                                             Fairy_EndCommuScene};
-u8          D_801D18F4[]              = ">>>";
-u8          D_801D18F8[8]             = {
+Callback g_Commu03Step2StepHandlers[4] = {Fairy_RestoreMusicRoomBGM, Fairy_PlayRestoredBGM, Fairy_SlideOutMusicRoom,
+                                          Fairy_EndCommuScene};
+u8       D_801D18F4[]                  = ">>>";
+u8       D_801D18F8[8]                 = {
     0x81, 0x00, 0x00, 0x00, 0x82, 0x00, 0x00, 0x00,
 };
 static u8 s_gap_801D1900[24] = {
@@ -310,5 +310,5 @@ u8 D_801D1918[44] = {
     0x55, 0x66, 0x83, 0x41, 0x7D, 0x11, 0x1B, 0x08, 0x23, 0x2D, 0x17, 0x33, 0x8B, 0x74, 0x86,
     0x18, 0x1A, 0x0F, 0x38, 0x50, 0x52, 0x3C, 0x6B, 0x6F, 0x8E, 0x00, 0x00, 0x00, 0x00,
 };
-u8        D_801D1944 ALIGNED(4) = 0x00;
-static u8 s_gap_801D1948[4]     = {0x00, 0x00, 0x00, 0x00};
+u8 D_801D1944 ALIGNED(4) = 0x00;
+u8 D_801D1948 ALIGNED(4) = 0x00;

@@ -584,26 +584,26 @@ const u8   D_801D0D64[4]                = {0, 0, 0, 0};
 
 /* The format strings, the ten formation layouts of the party formation menu, and the address runs ahead of the code. */
 /* D_801D0C04 */
-char        g_BateEquipStatFormat[8]    = "  %3d";
+char g_BateEquipStatFormat[8]    = "  %3d";
 /* D_801D0C0C */
-char        g_BateEquipUnavailable[8]   = " ---";
+char g_BateEquipUnavailable[8]   = " ---";
 /* D_801D0C14 */
-char        g_BateUnequipped[]          = "---";
+char g_BateUnequipped[]          = "---";
 /* D_801D0C18 */
-char        g_BateTrainingTallyFormat[] = "%7d";
+char g_BateTrainingTallyFormat[] = "%7d";
 /* D_801D0C1C */
-char        g_BateTrainingGainFormat[]  = "%4d";
+char g_BateTrainingGainFormat[]  = "%4d";
 /* D_801D0C20 */
-char        g_MenuStatFormat[]          = "%3d";
-char        D_801D0C24[]                = "%3d/   ";
-char        D_801D0C2C[]                = "   /%3d";
+char g_MenuStatFormat[]          = "%3d";
+char D_801D0C24[]                = "%3d/   ";
+char D_801D0C2C[]                = "   /%3d";
 /* D_801D0C34 */
-char        g_MenuExperienceFormat[]    = "%8d";
+char g_MenuExperienceFormat[]    = "%8d";
 /* D_801D0C38 */
-char        g_MenuExperienceBlank[12]   = "--------";
+char g_MenuExperienceBlank[12]   = "--------";
 /* D_801D0C44 */
-char        g_MenuZennyFormat[]         = "%7d";
+char g_MenuZennyFormat[]         = "%7d";
 /* D_801D0C48 */
-char        g_MenuNextExpBlank[]        = "-------";
+char g_MenuNextExpBlank[]        = "-------";
 
 #include "overlays/menu/shared/Menu_FormationData.inc.c"

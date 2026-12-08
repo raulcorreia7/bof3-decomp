@@ -36,8 +36,12 @@ ShisuIngredients g_ShisuIngredients ALIGNED(4) = {
     {0, 0, 0, 0},
     0, 0, 0, 0
 };
-s32       D_801DA034        = 0;
-static u8 s_gap_801DA038[68] = {0};
+s32                     D_801DA034                     = 0;
+s32                     D_801DA038                     = 0;
+s32                     D_801DA03C                     = 0;
+s32                     D_801DA040                     = 0;
+s32                     D_801DA044                     = 0;
+u8                      shisu_00_data_1[52] ALIGNED(4) = {0};
 u8                      shisu_00_data_2[4] ALIGNED(4)  = {0x00, 0x00, 0x00, 0x00};
 u8                      shisu_00_data_3[8] ALIGNED(4)  = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
 /* D_801DA088 */
