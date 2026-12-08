@@ -86,7 +86,7 @@ def test_own_rows_are_proven_against_the_linked_address(tmp_path: Path) -> None:
 
 
 def test_merge_driver_unions_rows_in_address_order(tmp_path) -> None:
-    import merge_symbols
+    from build import merge_symbols
 
     def write(name: str, *rows: str) -> str:
         path = tmp_path / name

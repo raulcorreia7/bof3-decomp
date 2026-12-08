@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from check_linkage import RULES, analyze, drop_dead
+from checks.linkage import RULES, analyze, drop_dead
 
 
 def hits(

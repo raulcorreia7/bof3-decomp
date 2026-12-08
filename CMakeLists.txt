@@ -3,7 +3,7 @@ project(rebof3 VERSION 0.1.0 LANGUAGES NONE)
 
 # The PSX images, byte-for-byte, with the period toolchain (docs/toolchain.md#commands).
 #
-# tools/split.py runs at configure time: it splits the stale targets, writes each image's
+# tools/build/split.py runs at configure time: it splits the stale targets, writes each image's
 # link script into build/ld and prints the build graph. Without the disc or the compiler,
 # configure still works and offers only the targets that need neither.
 
@@ -83,7 +83,7 @@ endif()
 # consumer that compiles the game's C reads this instead of a compile database.
 if(EXISTS "${ROOT}/.venv/bin/python")
   execute_process(
-    COMMAND "${ROOT}/.venv/bin/python" "${TOOLS}/emit_units.py" --output "${BLD}/units.tsv"
+    COMMAND "${ROOT}/.venv/bin/python" "${TOOLS}/build/emit_units.py" --output "${BLD}/units.tsv"
     WORKING_DIRECTORY "${ROOT}"
     RESULT_VARIABLE _emit_units_rc
   )
@@ -91,7 +91,7 @@ if(EXISTS "${ROOT}/.venv/bin/python")
     message(FATAL_ERROR "emit_units.py failed (${_emit_units_rc})")
   endif()
   execute_process(
-    COMMAND "${ROOT}/.venv/bin/python" "${TOOLS}/emit_images.py" --output-dir "${BLD}/images"
+    COMMAND "${ROOT}/.venv/bin/python" "${TOOLS}/build/emit_images.py" --output-dir "${BLD}/images"
     WORKING_DIRECTORY "${ROOT}"
     RESULT_VARIABLE _emit_images_rc
   )
@@ -105,9 +105,9 @@ set(HEADERS_LIST "")
 if(HAVE_COMPILER)
   # Run as a script: `python -m` would put the working directory, the build directory,
   # first on the import path, and its modification time changes with every object.
-  set(CC_CMD "${VENV_PYTHON}" "${TOOLS}/cc.py" --build-dir "${BLD}")
+  set(CC_CMD "${VENV_PYTHON}" "${TOOLS}/harness/cc.py" --build-dir "${BLD}")
   # The compiler wrapper is part of the compiler: a change to it rebuilds every object.
-  set(CC_DEPS "${TOOLS}/cc.py" "${TOOLS}/psxdecomp/dmpsx.py")
+  set(CC_DEPS "${TOOLS}/harness/cc.py" "${TOOLS}/harness/dmpsx.py")
 
   set(CPP_INCLUDES -Isrc -Iinclude -isystem include/psyq)
   set(CPP_DEFINES -DTARGET_PSX=1)
@@ -175,9 +175,9 @@ if(HAVE_COMPILER)
         OUTPUT "${BLD}/${probe_obj}"
         COMMAND ${CC_CMD} ${CFLAGS} -I. "-DASM_DIR=\"build/asm/exe/slus_004_22\"" ${CC_OPT}
                 -MMD -MP -MF "${probe_obj}.d"
-                -include "${h}" -c tools/build/emit/empty.c -o "${probe_obj}"
+                -include "${h}" -c tools/harness/empty.c -o "${probe_obj}"
         DEPFILE "${BLD}/${probe_obj}.d"
-        DEPENDS "${ROOT}/tools/build/emit/empty.c" ${CC_DEPS}
+        DEPENDS "${ROOT}/tools/harness/empty.c" ${CC_DEPS}
         WORKING_DIRECTORY "${BLD}"
         VERBATIM
       )
@@ -196,7 +196,7 @@ endif()
 # Game images (requires compiler, extracted disc payloads, and PsyQ).
 if(HAVE_GAME)
   execute_process(
-    COMMAND "${VENV_PYTHON}" "${TOOLS}/split.py"
+    COMMAND "${VENV_PYTHON}" "${TOOLS}/build/split.py"
     WORKING_DIRECTORY "${ROOT}"
     OUTPUT_FILE "${BLD}/split-graph.tsv"
     ERROR_VARIABLE _split_err
@@ -350,15 +350,15 @@ if(HAVE_GAME)
   list(REMOVE_DUPLICATES SYMS_DEP_SET)
   list(APPEND SYMS_DEP_SET
     "${ROOT}/config/link.toml"
-    "${TOOLS}/link_symbols.py"
+    "${TOOLS}/build/link_symbols.py"
     "${TOOLS}/bof3/link/symbols.py"
     "${TOOLS}/bof3/link/inputs.py"
   )
 
-  # One step gives every image's undefined names their addresses (tools/link_symbols.py --all).
+  # One step gives every image's undefined names their addresses (tools/build/link_symbols.py --all).
   add_custom_command(
     OUTPUT ${SYMS_OUTPUTS}
-    COMMAND "${VENV_PYTHON}" "${TOOLS}/link_symbols.py" --root "${ROOT}" --build-dir "${BLD}"
+    COMMAND "${VENV_PYTHON}" "${TOOLS}/build/link_symbols.py" --root "${ROOT}" --build-dir "${BLD}"
             --all ${UNIT_IMAGES}
     DEPENDS ${ALL_OBJS} ${SYMS_DEP_SET}
     WORKING_DIRECTORY "${ROOT}"
@@ -392,7 +392,7 @@ if(HAVE_GAME)
       OUTPUT "${BLD}/${flat}.elf" "${BLD}/${flat}.map"
       COMMAND "${SH_EXE}" -c
         "py=$1 tool=$2 root=$3 target=$4 map=$5; shift 5; \"$@\" || { \"$py\" \"$tool\" --root \"$root\" --target \"$target\" --explain \"$map\"; exit 1; }"
-        link "${VENV_PYTHON}" "${TOOLS}/link_symbols.py" "${ROOT}" "${image}" "${BLD}/${flat}.map"
+        link "${VENV_PYTHON}" "${TOOLS}/build/link_symbols.py" "${ROOT}" "${image}" "${BLD}/${flat}.map"
         "${LD_EXE}" -EL ${ld_args} "-Map=${BLD}/${flat}.map" -o "${BLD}/${flat}.elf"
       DEPENDS ${objs} "${BLD}/${flat}.syms.ld" ${link_inputs}
       WORKING_DIRECTORY "${BLD}"
@@ -463,7 +463,7 @@ if(HAVE_GAME)
       string(REPLACE ".EMI" "" emi_stem "${emi}")
       set(folder "build/disc/${emi_stem}")
       string(REPLACE "/" "+" emi_flat "${emi}")
-      set(pack_cmd "${VENV_PYTHON}" "${TOOLS}/disc.py" pack "${folder}" --output "${BLD}/archive+${emi_flat}")
+      set(pack_cmd "${VENV_PYTHON}" "${TOOLS}/build/disc.py" pack "${folder}" --output "${BLD}/archive+${emi_flat}")
       set(pack_deps "${ROOT}/${folder}/emi.json")
       foreach(entry IN LISTS "ARCHIVE_SLOTS_${emi_flat}")
         string(REPLACE "|" ";" slot_pair "${entry}")
@@ -486,7 +486,7 @@ if(HAVE_GAME)
 
   # The disc: the packed archives and the executables patched into a copy of yours, compared with config/disc.toml.
   add_custom_target(disc
-    COMMAND "${VENV_PYTHON}" "${TOOLS}/disc.py" rebuild --build-dir "${BLD}"
+    COMMAND "${VENV_PYTHON}" "${TOOLS}/build/disc.py" rebuild --build-dir "${BLD}"
     DEPENDS ${ARCHIVES} ${ENGINE_BINS}
     WORKING_DIRECTORY "${ROOT}"
     VERBATIM
@@ -494,8 +494,8 @@ if(HAVE_GAME)
 
   add_custom_command(
     OUTPUT "${BLD}/objdiff.json" "${BLD}/sdk.json"
-    COMMAND "${VENV_PYTHON}" "${TOOLS}/objdiff_config.py" generate --root "${ROOT}" --build-dir "${BLD}"
-    DEPENDS ${IMAGE_BINS} "${ROOT}/config/sdk/library-units.jsonl" "${TOOLS}/objdiff_config.py"
+    COMMAND "${VENV_PYTHON}" "${TOOLS}/build/objdiff_config.py" generate --root "${ROOT}" --build-dir "${BLD}"
+    DEPENDS ${IMAGE_BINS} "${ROOT}/config/sdk/library-units.jsonl" "${TOOLS}/build/objdiff_config.py"
     WORKING_DIRECTORY "${ROOT}"
     VERBATIM
   )
@@ -503,54 +503,11 @@ if(HAVE_GAME)
 
   # The report names the commit that wrote it, so it is always rewritten.
   add_custom_target(report
-    COMMAND "${VENV_PYTHON}" "${TOOLS}/objdiff_config.py" report --root "${ROOT}" --build-dir "${BLD}"
+    COMMAND "${VENV_PYTHON}" "${TOOLS}/build/objdiff_config.py" report --root "${ROOT}" --build-dir "${BLD}"
     DEPENDS "${BLD}/objdiff.json"
     WORKING_DIRECTORY "${ROOT}"
     VERBATIM
   )
-
-  # Rizin projects for bin/rz.
-  set(RZ_INPUT_DEPS "")
-  foreach(h IN LISTS HEADERS_LIST)
-    list(APPEND RZ_INPUT_DEPS "${ROOT}/${h}")
-  endforeach()
-  list(APPEND RZ_INPUT_DEPS
-    "${ROOT}/config/link.toml"
-    "${ROOT}/config/sdk/library-units.jsonl"
-    "${ROOT}/config/emi/etc/game/00/splat.yaml"
-    "${ROOT}/config/exe/slus_004_22/splat.yaml"
-    "${ROOT}/build/symbols/emi+etc+game+00.link"
-    "${ROOT}/build/symbols/exe+slus_004_22.link"
-    "${ROOT}/${UNIT_PAYLOAD_exe/slus_004_22}"
-    "${TOOLS}/rzproject.py"
-    "${TOOLS}/m2ctx.py"
-    "${TOOLS}/bof3/resolve/layout.py"
-    "${TOOLS}/bof3/resolve/manifests.py"
-  )
-  add_custom_command(
-    OUTPUT "${BLD}/rz-inputs.stamp"
-    COMMAND "${TOUCH_EXE}" "${BLD}/rz-inputs.stamp"
-    DEPENDS ${RZ_INPUT_DEPS}
-    WORKING_DIRECTORY "${BLD}"
-    VERBATIM
-  )
-  foreach(image IN LISTS UNIT_IMAGES)
-    set(flat "${UNIT_FLAT_${image}}")
-    set(rz_out "${BLD}/rz+${flat}.rzdb")
-    add_custom_command(
-      OUTPUT "${rz_out}"
-      COMMAND "${VENV_PYTHON}" "${TOOLS}/rzproject.py" "${image}" --output "${rz_out}"
-      DEPENDS "${BLD}/rz-inputs.stamp"
-              "${ROOT}/${UNIT_PAYLOAD_${image}}"
-              "${ROOT}/config/${image}/splat.yaml"
-              ${UNIT_SYMMAPS_${image}}
-              "${BLD}/${flat}.map"
-              "${BLD}/exe+slus_004_22.map"
-              "${BLD}/emi+etc+game+00.map"
-      WORKING_DIRECTORY "${ROOT}"
-      VERBATIM
-    )
-  endforeach()
 endif()
 
 # The rows of tools/gate.txt that name a build target run as that target, with no base ref.

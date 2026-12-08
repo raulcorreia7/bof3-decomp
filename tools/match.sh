@@ -28,7 +28,7 @@ case "${1:-}" in
 esac
 cd "$(dirname "$0")/.."
 
-B=build/cmake
+B=${BUILD_DIR:-build/cmake}
 BIN=bin/internal/binutils
 
 die() {
@@ -275,7 +275,7 @@ if [ -n "$data" ]; then
 fi
 
 # Partial link: .text at the unit's retail address; every other symbol from the maps.
-.venv/bin/python tools/link_symbols.py --root . --build-dir "$B" --target "$target" --partial "$co" \
+.venv/bin/python tools/build/link_symbols.py --root . --build-dir "$B" --target "$target" --partial "$co" \
 	--output "$tmp/syms.ld" || die "the symbol maps cannot resolve a name of $co (message above)."
 {
 	# .text at the unit's retail address, its .rodata and .data at theirs when the function reads

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-import message_ids
+from build import message_ids
 
 
 def test_rewrite_names_the_site_once() -> None:

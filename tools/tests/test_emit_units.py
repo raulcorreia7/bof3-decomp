@@ -3,7 +3,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from bof3.core.io import repo_layout
-from emit_units import rows
+from build.emit_units import rows
 
 
 def test_every_row_is_a_committed_c_source_of_its_image() -> None:

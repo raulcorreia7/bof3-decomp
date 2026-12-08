@@ -8,8 +8,8 @@ from types import SimpleNamespace
 import pytest
 
 from bof3.core.paths import ASM, BUILD, CONFIG
-from bof3.link import script
 from bof3.resolve.manifests import SectionPlacement
+from harness import link_script as script
 
 TARGET = "emi/etc/start/08"
 SPLAT = (

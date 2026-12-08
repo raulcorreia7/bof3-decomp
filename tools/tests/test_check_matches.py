@@ -5,7 +5,7 @@ from pathlib import Path
 
 from fixture import put_symbols
 
-import check_matches
+from checks import matches as check_matches
 
 TABLE = '["exe/slus_004_22"]\nOld_Name = { addr = 0x80010000 }\nNew_Name = { addr = 0x80010000 }\n'
 

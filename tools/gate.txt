@@ -7,26 +7,23 @@
 check|disc|chain||cmake --build $bld --target check
 check-headers|compiler|chain||cmake --build $bld --target check-headers
 objdiff|disc|chain||cmake --build $bld --target objdiff
-check-plain|compiler|par|check-plain|python3 tools/check_plain.py $bld/plain-flags.txt
-symbol-rows|compiler|par||python3 tools/check_symbol_rows.py $bld/plain-flags.txt
+psx-plain|compiler|par|check-plain|python3 tools/checks/psx_plain.py $bld/plain-flags.txt
 check-tree|none|par|check-tree|tools/check_tree.sh $ref
 check-asm|none|par|check-asm|tools/check_asm.sh $ref
 check-format|none|par|check-format|tools/format.sh --check
 shell|none|par||for f in $(git ls-files 'tools/*.sh' 'bin/*'); do sh -n "$f" || exit 1; done; shellcheck --severity=warning $(git ls-files 'tools/*.sh')
 test|none|par||ctest --test-dir $bld --output-on-failure
-typeloss|none|par||python3 tools/typeloss.py $base HEAD
-markers|none|par||python3 tools/check_markers.py --diff $ref
-names|none|par||python3 tools/check_names.py --diff $ref --no-tags && python3 tools/check_names.py
-linkage|none|par||python3 tools/check_linkage.py
-c32|compiler|par|check-c32|python3 tools/check_c32.py
-hazards|compiler|par|check-hazards|python3 tools/check_hazards.py
-prototypes|none|par||python3 tools/check_prototypes.py
-portability|none|par||python3 tools/check_portability.py
-crumbs|none|par||python3 tools/check_crumbs.py
-addrs|none|par||python3 tools/check_addrs.py $ref HEAD
-kept|none|par||python3 tools/check_kept.py $ref HEAD
-matches|none|par||python3 tools/check_matches.py $ref HEAD
-quality|none|par||python3 tools/quality.py --diff $ref
-order|none|par||python3 tools/order_check.py --diff $ref
-message-ids|none|par||python3 tools/message_ids.py --check
-port-manifest|none|par||python3 tools/port_manifest.py --check
+markers|none|par||python3 tools/checks/markers.py --diff $ref
+names|none|par||python3 tools/checks/names.py --diff $ref --no-tags && python3 tools/checks/names.py
+linkage|none|par||python3 tools/checks/linkage.py
+host-c32|compiler|par|check-hazards|python3 tools/checks/host_c32.py
+prototypes|none|par||python3 tools/checks/prototypes.py
+portability|none|par||python3 tools/checks/portability.py
+crumbs|none|par||python3 tools/checks/crumbs.py
+addrs|none|par||python3 tools/checks/addrs.py $ref HEAD
+kept|none|par||python3 tools/checks/kept.py $ref HEAD
+matches|none|par||python3 tools/checks/matches.py $ref HEAD
+quality|none|par||python3 tools/checks/quality.py --diff $ref
+order|none|par||python3 tools/checks/order.py --diff $ref
+message-ids|none|par||python3 tools/build/message_ids.py --check
+port-manifest|none|par||python3 tools/build/port_manifest.py --check

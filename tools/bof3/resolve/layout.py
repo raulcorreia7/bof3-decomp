@@ -11,9 +11,9 @@ from typing import Any
 
 import yaml
 
-from bof3.core import psx_exe
 from bof3.core.cache import file_memo
 from bof3.resolve.ids import source_folder
+from harness import psx_exe
 
 _RAW_FUNCTION = re.compile(r"func_[0-9A-F]{8}\Z")
 _MIXED_CASE_RAW_FUNCTION = re.compile(r"func_[0-9A-Fa-f]{8}\Z")

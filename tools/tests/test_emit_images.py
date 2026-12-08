@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 from bof3.core.io import repo_layout
-from emit_images import headers
+from build.emit_images import headers
 
 ROOT = Path(repo_layout().root)
 ELF_DIR = ROOT / "build/cmake"

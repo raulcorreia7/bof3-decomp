@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from bof3.toolchain.splat import (
+from harness.splat import (
     _clean_asm_tree,
     _extract_functions,
     _flatten_asm_tree,

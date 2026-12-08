@@ -9,7 +9,7 @@ from types import SimpleNamespace
 
 import pytest
 
-import objdiff_config
+from build import objdiff_config
 
 SUFFIX = ".NON_MATCHING"
 #: `jr $ra; nop` and `jr $ra; addiu $v0, $zero, 1`, little-endian.

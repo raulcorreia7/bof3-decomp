@@ -1,7 +1,6 @@
 from __future__ import annotations
 
-from check_linkage import audited
-from linkage_audit import classify
+from checks.linkage import audited, classify
 
 
 def actions(files: dict[str, str], rows=None, images=None) -> dict[str, str]:

@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from bof3.source import decls
+from harness import cparse as decls
 
 ENGINE = "src/engine/slus/f.c"
 HEADER = "src/overlays/area/area001/13/area001_13.h"

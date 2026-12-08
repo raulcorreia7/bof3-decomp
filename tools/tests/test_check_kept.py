@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from check_kept import (
+from checks.kept import (
     Entities,
     Snapshot,
     compare,

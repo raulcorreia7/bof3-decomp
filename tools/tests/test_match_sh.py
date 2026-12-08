@@ -67,6 +67,9 @@ def make_repo(tmp_path: Path) -> Path:
     (repo / "tools" / "bof3").symlink_to(
         SCRIPT.parent / "bof3", target_is_directory=True
     )
+    (repo / "tools" / "harness").symlink_to(
+        SCRIPT.parent / "harness", target_is_directory=True
+    )
     (repo / "config" / TARGET).mkdir(parents=True)
     payload = repo / "build" / "bin" / f"{TARGET}.bin"
     payload.parent.mkdir(parents=True)
@@ -143,7 +146,7 @@ esac
 LD = '#!/bin/sh\nwhile [ $# -gt 0 ]; do [ "$1" != -T ] || cp "$2" linkscript.ld; shift; done\n'
 OBJCOPY = "#!/bin/sh\nfor a; do out=$a; done\nprintf '\\0\\0\\0\\0' >\"$out\"\n"
 PYTHON = (
-    '#!/bin/sh\nif [ "$1" = tools/link_symbols.py ]; then\n'
+    '#!/bin/sh\nif [ "$1" = tools/build/link_symbols.py ]; then\n'
     '\twhile [ $# -gt 0 ]; do [ "$1" != --output ] || : >"$2"; shift; done\n'
     '\texit 0\nfi\nexec python3 "$@"\n'
 )

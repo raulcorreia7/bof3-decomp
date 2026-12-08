@@ -86,42 +86,27 @@ def pre_push(repo: Path, tmp_path: Path) -> subprocess.CompletedProcess:
     )
 
 
-def typeloss(repo: Path, *revs: str) -> subprocess.CompletedProcess:
-    return subprocess.run(
-        ["python3", "tools/typeloss.py", *revs],
-        cwd=repo,
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-
-
-def test_a_branch_behind_a_typed_main_passes(tmp_path: Path) -> None:
+def test_a_branch_behind_main_passes(tmp_path: Path) -> None:
     repo = make_repo(tmp_path, WEAK)
     git(repo, "checkout", "-q", "main")
     (repo / "include/thing.h").write_text(TYPED)
-    git(repo, "commit", "-qam", "type the extern")
+    git(repo, "commit", "-qam", "type the extern on main")
     git(repo, "checkout", "-q", "work")
-
-    # The tip comparison is the false failure the fix removes.
-    assert typeloss(repo, "main", "HEAD").returncode == 1
 
     result = pre_push(repo, tmp_path)
     assert result.returncode == 0, result.stdout + result.stderr
-    assert "ok    typeloss" in result.stdout
-    assert (repo / "build/pre-push/typeloss.rc").read_text().strip() == "0"
+    assert "ok    kept" in result.stdout
+    assert (repo / "build/pre-push/kept.rc").read_text().strip() == "0"
 
 
-def test_a_branch_that_really_drops_a_type_still_fails(tmp_path: Path) -> None:
+def test_a_branch_that_drops_a_named_type_fails(tmp_path: Path) -> None:
     repo = make_repo(tmp_path, TYPED)
-    (repo / "include/thing.h").write_text(
-        "typedef struct Unit { int x; } Unit;\nextern int g_Thing;\n"
-    )
-    git(repo, "commit", "-qam", "drop the type")
+    (repo / "include/thing.h").write_text(WEAK)
+    git(repo, "commit", "-qam", "drop type")
 
     result = pre_push(repo, tmp_path)
-    assert "FAIL  typeloss" in result.stdout
-    assert (repo / "build/pre-push/typeloss.rc").read_text().strip() == "1"
+    assert "FAIL  kept" in result.stdout
+    assert (repo / "build/pre-push/kept.rc").read_text().strip() == "1"
 
 
 def test_uncommitted_work_fails_instead_of_passing_unchecked(tmp_path: Path) -> None:

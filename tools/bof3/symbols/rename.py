@@ -14,9 +14,8 @@ from bof3.errors import RenameError
 from bof3.link import symbols
 from bof3.resolve.ids import source_folder
 from bof3.resolve.layout import source_stem
-from bof3.source import ctext, symtab
 from bof3.status import claims
-from bof3.symbols import parse
+from bof3.symbols import parse, symtab
 from bof3.symbols.context import (
     DEFAULT_SCOPE,
     RESIDENT,
@@ -25,6 +24,7 @@ from bof3.symbols.context import (
     local_scope,
     tables_with,
 )
+from harness import cparse as ctext
 
 
 @dataclass(frozen=True)

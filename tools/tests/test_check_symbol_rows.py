@@ -3,7 +3,7 @@ from __future__ import annotations
 from pathlib import Path
 from types import SimpleNamespace
 
-import check_symbol_rows as rows
+from checks import psx_plain as rows
 
 LISTING = """\
 gcc2_compiled.:

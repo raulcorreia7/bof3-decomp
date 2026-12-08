@@ -85,6 +85,7 @@ for module in "$from"/third_party/*/; do
 	tar -C "$module" --exclude=.git -cf - . | tar -C "$dir/third_party/$name" -xf -
 done
 
-(cd "$dir" && PATH="$dir/.venv/bin:$PATH" cmake -G Ninja -B build/cmake -S . >build/setup.log 2>&1) ||
+bld=${BUILD_DIR:-build/cmake}
+(cd "$dir" && PATH="$dir/.venv/bin:$PATH" cmake -G Ninja -B "$bld" -S . >build/setup.log 2>&1) ||
 	die "cmake configure failed; see $dir/build/setup.log"
 echo "worktree: $dir ($branch from $base)"

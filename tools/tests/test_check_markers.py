@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-import check_markers
-from check_markers import check_hand_units, check_text
+from checks import markers as check_markers
+from checks.markers import check_hand_units, check_text
 
 
 def problems(text: str) -> list[str]:

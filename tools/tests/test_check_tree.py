@@ -8,8 +8,9 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = ROOT / "tools/check_tree.sh"
-SOURCES = ROOT / "tools/check_sources.py"
+SOURCES = ROOT / "tools/checks/sources.py"
 PACKAGE = ROOT / "tools/bof3"
+HARNESS = ROOT / "tools/harness"
 
 
 def run_tree(
@@ -19,11 +20,15 @@ def run_tree(
     removed: tuple[str, ...] = (),
     message: str = "change",
 ) -> subprocess.CompletedProcess[str]:
-    (repo / "tools").mkdir()
+    (repo / "tools/checks").mkdir(parents=True)
     (repo / "tools/check_tree.sh").write_text(SCRIPT.read_text())
-    (repo / "tools/check_sources.py").write_text(SOURCES.read_text())
+    (repo / "tools/checks/__init__.py").write_text("")
+    (repo / "tools/checks/sources.py").write_text(SOURCES.read_text())
     shutil.copytree(
         PACKAGE, repo / "tools/bof3", ignore=shutil.ignore_patterns("__pycache__")
+    )
+    shutil.copytree(
+        HARNESS, repo / "tools/harness", ignore=shutil.ignore_patterns("__pycache__")
     )
     # One image whose layout compiles the sources the cases add.
     layout = repo / "config/emi/test/arc/00/splat.yaml"

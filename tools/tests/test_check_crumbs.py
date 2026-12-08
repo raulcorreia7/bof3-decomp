@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from check_crumbs import fix, inventory, judge, top_statements
+from checks.crumbs import fix, inventory, judge, top_statements
 
 ROWS = {
     "emi/x/one/00": {

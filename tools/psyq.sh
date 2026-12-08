@@ -58,7 +58,7 @@ if [ -x "$PARSER" ]; then
         out=$DEST/$(basename "$lib" | tr '[:upper:]' '[:lower:]' | sed 's/\.[a-z]*$//')
         mkdir -p "$out"
         case $lib in
-        *.LIB | *.lib) .venv/bin/python "$(dirname "$0")/psyq_lib.py" "$lib" "$tmp/members" ;;
+        *.LIB | *.lib) .venv/bin/python "$(dirname "$0")/harness/psyq_lib.py" "$lib" "$tmp/members" ;;
         *) mkdir -p "$tmp/members" && cp "$lib" "$tmp/members/$(basename "${lib%.*}" | tr '[:upper:]' '[:lower:]').obj" ;;
         esac
         for obj in "$tmp"/members/*.obj; do

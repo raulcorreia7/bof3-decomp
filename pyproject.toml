@@ -52,9 +52,14 @@ extend-exclude = ["tools/bof3-tools"]
 # pyupgrade, an explicit subprocess `check`, context-managed files and unused `noqa`.
 select = ["E4", "E7", "E9", "F", "B", "I", "UP", "PLW1510", "SIM115", "RUF100"]
 
+[tool.ruff.lint.per-file-ignores]
+"tools/build/*.py" = ["E402"]
+"tools/checks/*.py" = ["E402"]
+"tools/harness/cc.py" = ["E402"]
+
 [tool.pyright]
-# The pure core, tools/bof3, stays clean under the basic rule set; the stubs for yaml are not installed.
-include = ["tools/bof3"]
+# The pure core, tools/harness and tools/bof3, stays clean under the basic rule set; the stubs for yaml are not installed.
+include = ["tools/harness", "tools/bof3"]
 pythonVersion = "3.12"
 typeCheckingMode = "basic"
 reportMissingModuleSource = false
