@@ -12,11 +12,9 @@ MATCH static void Area_UpdateMode_801F2C04(void) {
 }
 
 MATCH void func_801F2C48(void) {
-    void** scratchpad;
     Actor* work;
 
-    scratchpad        = SP_PTR(void*, 0u);
-    work              = scratchpad[0x44u / sizeof(void*)];
+    work              = (*(volatile Actor**)&g_Self);
     work->timer       = 0xB4;
     work              = SELF(Actor);
     work->header.mode = 1;
