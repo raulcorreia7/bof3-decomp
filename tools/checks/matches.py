@@ -8,17 +8,22 @@ name carries it. A file that two images share (an engine module folder) counts a
 function only for the image whose splat address range holds the address, so renaming an executable
 function away from its address name loses nothing in the other image. The comparison is per image
 by address, so a rename, a fold into a shared header, a regrouping and a move all pass; an
-`INCLUDE_ASM` or a `NON_MATCHING` draft in its place fails.
+`INCLUDE_ASM` or a `NON_MATCHING` draft in its place fails. A function whose entry turned out to be
+earlier is kept too: its old address now lies inside a `MATCH` function that starts at an address
+no function started at before.
 
-A deliberate downgrade passes with a commit message line between the merge base and HEAD:
+A deliberate downgrade passes with a line in the pull request body (the squash commit message):
 
     Match-Removed: <image>@0x<ADDR> <reason>
 
-Usage: python3 tools/check_matches.py REF [HEAD]
+The last line counts the `MATCH` functions at HEAD, per image and address.
+
+Usage: python3 tools/checks/matches.py REF [HEAD]
 """
 
 from __future__ import annotations
 
+import bisect
 import io
 import posixpath
 import re
@@ -32,7 +37,7 @@ if _TOOLS not in sys.path:
     sys.path.insert(0, _TOOLS)
 
 from bof3.adapters.config import symbols_text
-from bof3.adapters.git import cat_files, git, merge_base
+from bof3.adapters.git import cat_files, merge_base, messages
 from bof3.core.paths import ROOT
 from bof3.resolve.ids import source_folder
 from bof3.status.claims import MATCH, marked_names
@@ -59,13 +64,14 @@ def address_ranges(
     return spans
 
 
-def lifted(root: Path, rev: str) -> dict[str, str]:
-    """`<image>@0x<ADDR>` -> name of every MATCH function the images compile at `rev`."""
+def lifted(root: Path, rev: str) -> tuple[dict[str, str], dict[str, list[int]]]:
+    """`<image>@0x<ADDR>` -> name of every MATCH function the images compile at `rev`, and each
+    image's sorted symbol addresses (an `alias` row is a label inside something, not a start)."""
     tar = subprocess.run(
         ["git", "archive", rev, "src"], cwd=root, capture_output=True, check=False
     ).stdout
     if not tar:
-        return {}  # no src/ at this revision
+        return {}, {}  # no src/ at this revision
     with tarfile.open(fileobj=io.BytesIO(tar)) as archive:
         text = {
             m.name: (archive.extractfile(m) or io.BytesIO())
@@ -125,19 +131,37 @@ def lifted(root: Path, rev: str) -> dict[str, str]:
             for image in images:
                 shared = image in ENGINE_IMAGES and len(images) > 1
                 add(image, name, owned=path in owned, shared=shared)
-    return found
+    starts = {
+        image: {
+            row["addr"]
+            for row in rows.values()
+            if isinstance(row, dict) and "addr" in row and not row.get("alias")
+        }
+        for image, rows in tables.items()
+    }
+    for key in found:
+        image, _, addr = key.partition("@")
+        starts[image].add(int(addr, 16))
+    return found, {image: sorted(addrs) for image, addrs in starts.items()}
 
 
 def lost(root: Path, base: str, head: str) -> list[str]:
     """`<image>@0x<ADDR> <old name>` of each MATCH function of `base` that `head` lacks."""
-    removed = set(
-        REMOVED.findall(git("log", "--format=%B", f"{base}..{head}", root=root))
-    )
-    before, after = lifted(root, base), lifted(root, head)
+    removed = set(REMOVED.findall(messages(base, head, root=root)))
+    (before, _), (after, starts) = lifted(root, base), lifted(root, head)
+
+    def reentered(key: str) -> bool:
+        """Whether a MATCH function that starts where none did at `base` now holds the address."""
+        image, _, addr = key.partition("@")
+        addrs = starts.get(image, [])
+        at = bisect.bisect_right(addrs, int(addr, 16)) - 1
+        holder = f"{image}@0x{addrs[at]:08X}" if at >= 0 else ""
+        return holder in after and holder not in before
+
     return [
         f"{k} {before[k]}"
         for k in sorted(before)
-        if k not in after and k not in removed
+        if k not in after and k not in removed and not reentered(k)
     ]
 
 
@@ -151,10 +175,13 @@ def main(argv: list[str]) -> int:
     if problems:
         print(
             f"check-matches: {len(problems)} MATCH function(s) lost against {ref}; keep them, or add "
-            "a 'Match-Removed: <image>@0x<ADDR> <reason>' line to a commit message"
+            "a 'Match-Removed: <image>@0x<ADDR> <reason>' line to the pull request body"
         )
         return 1
-    print(f"check-matches: every MATCH function of {ref} is still MATCH")
+    print(
+        f"check-matches: every MATCH function of {ref} is still MATCH; "
+        f"{len(lifted(ROOT, head)[0])} at {head}"
+    )
     return 0
 
 

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import subprocess
 from pathlib import Path
 
@@ -25,6 +26,24 @@ def git(
     env: dict[str, str] | None = None,
 ) -> str:
     return _run(args, root, check, env=env).stdout
+
+
+def messages(
+    base: str,
+    head: str,
+    *flags: str,
+    root: Path | None = None,
+    check: bool = True,
+) -> str:
+    """Return the commit messages of BASE..HEAD, where the gates read their waiver lines.
+
+    A pull request lands as one squash commit whose message is its body, so CI passes the body in
+    ``PR_BODY`` and it stands in for the branch's own messages.
+    """
+    body = os.environ.get("PR_BODY")
+    if body is not None:
+        return body
+    return git("log", *flags, "--format=%B", f"{base}..{head}", root=root, check=check)
 
 
 def ok(*args: str, root: Path | None = None) -> bool:

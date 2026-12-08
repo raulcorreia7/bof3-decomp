@@ -64,7 +64,7 @@ import re
 from collections.abc import Iterable, Iterator
 from pathlib import Path
 
-from bof3.adapters.git import git, tree_texts
+from bof3.adapters.git import git, messages, tree_texts
 from bof3.adapters.git import merge_base as branch_point
 from bof3.core.paths import ROOT
 from bof3.status.claims import MARKED_DEF_RE, MATCH
@@ -400,13 +400,7 @@ ALLOWED = re.compile(r"^Quality-Allowed:\s*(\S+)\s+(\w+)", re.M)
 
 def allowed(base: str, to: str) -> set[tuple[str, str]]:
     """Return the ``(path, metric)`` pairs that commits between ``base`` and ``to`` accept."""
-    log = git(
-        "log",
-        "--format=%B",
-        f"{base}..{'HEAD' if to == 'WORK' else to}",
-        root=ROOT,
-        check=False,
-    )
+    log = messages(base, "HEAD" if to == "WORK" else to, root=ROOT, check=False)
     return set(ALLOWED.findall(log))
 
 
