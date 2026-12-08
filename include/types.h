@@ -28,8 +28,6 @@
     DECOMP_STATIC_ASSERT(DECOMP_JOIN(type, DECOMP_JOIN(_offset_, member)),   \
                          DECOMP_OFFSETOF(type, member) == (expected_offset))
 #else
-#include <stdint.h>
-
 #define ASSERT_SIZE(type, expected_size) DECOMP_STATIC_ASSERT(type, 1)
 
 #ifdef offsetof
@@ -70,8 +68,23 @@ typedef unsigned long long u64;
 
 typedef signed long        sptr;
 typedef unsigned long      uptr;
+#elif defined(__INT8_TYPE__) && defined(__UINTPTR_TYPE__)
+/* GCC and Clang predefine exact-width types without pulling in glibc <stdint.h> / <gnu/stubs-32.h>. */
+typedef __INT8_TYPE__      s8;
+typedef __INT16_TYPE__     s16;
+typedef __INT32_TYPE__     s32;
+typedef __INT64_TYPE__     s64;
+
+typedef __UINT8_TYPE__     u8;
+typedef __UINT16_TYPE__    u16;
+typedef __UINT32_TYPE__    u32;
+typedef __UINT64_TYPE__    u64;
+
+typedef __INTPTR_TYPE__    sptr;
+typedef __UINTPTR_TYPE__   uptr;
 #else
-/* Native host builds use exact-width <stdint.h> types across LP64, LLP64, and ILP32. */
+/* Fallback for compilers without predefined width macros (such as MSVC). */
+#include <stdint.h>
 typedef int8_t             s8;
 typedef int16_t            s16;
 typedef int32_t            s32;
