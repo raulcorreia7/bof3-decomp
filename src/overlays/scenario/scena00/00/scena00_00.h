@@ -20,18 +20,6 @@ extern u8 D_80146866;
 #define SCENE_EFFECT_CELL_COUNT   12
 #define SCENE_EFFECT_WEIGHT_COUNT 3
 
-/* One row of the sample table at g_PartyActors[2].script: twelve sample offsets and three weights per 0x28-byte record. */
-
-/* The stride is a retail read: func_801FC01C walks the table as `(SceneSample *)(i * 0x28 + base)`. */
-typedef struct SceneSample {
-    u8  unk_00[2];
-    s16 sample[SCENE_EFFECT_CELL_COUNT];
-    s16 weight[SCENE_EFFECT_WEIGHT_COUNT];
-    u8  unk_20[8];
-} SceneSample;
-
-ASSERT_SIZE(SceneSample, 0x28); /* the same 0x28 row as area108's SceneSampleTrack */
-
 /* Field-space endpoints passed by value to Scene_DrawLine. */
 typedef struct SceneLinePoint {
     s32   x;

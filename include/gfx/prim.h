@@ -69,8 +69,10 @@ typedef union PanelQuadPrim {
 
 ASSERT_SIZE(PanelQuadPrim, 0x28);
 
-/* A screen rectangle: the corner and the size. */
+/* A screen rectangle: the corner and the size, with PsyQ RECT and signed/unsigned views. */
 typedef union RectU16 {
+    RECT rect;
+
     struct {
         u16 x;
         u16 y;
@@ -203,7 +205,7 @@ static inline SPRT* GFX_BeginSprite(s32 x, s32 y, u32 clut) {
     SPRT* sprt = (SPRT*)g_GfxPrimCursor;
     SetSprt(sprt);
     PSX_SET_SEMI_TRANSPARENT(sprt);
-    setRGB0(sprt, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
+    PSX_SET_NEUTRAL_RGB(sprt);
     setXY0(sprt, x, y);
     sprt->clut = clut;
     return sprt;

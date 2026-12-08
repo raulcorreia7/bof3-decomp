@@ -35,7 +35,7 @@ MATCH void Actor_SpawnSearchSpot(const volatile u8* data) {
 
     g_Actors[g_ScratchPad.cells.halves[0]].walk_dest_y = (work->pos.y.fixed = TO_COORD(data[7]) | ((data[6] != 0) ? COORD_HALF : 0));
 
-    g_Actors[g_ScratchPad.cells.halves[0]].unk_88 = 0;
+    g_Actors[g_ScratchPad.cells.halves[0]].best_dist_sq = 0;
 
     dist = Area_HeightSample(work->pos.x.fixed, work->pos.y.fixed);
 
@@ -49,7 +49,7 @@ MATCH void Actor_SpawnSearchSpot(const volatile u8* data) {
     SELF(Actor)->direction = data[0] & 0xF;
     SELF(Actor)->vars[3]   = data[0] >> 4;
 
-    g_Actors[g_ScratchPad.cells.halves[0]].unk_78       = 0;
+    g_Actors[g_ScratchPad.cells.halves[0]].move_mode    = 0;
     g_Actors[g_ScratchPad.cells.halves[0]].action_index = 0x7F;
 
     Actor_SetOptionFlags((u8*)(data + 0xB));
@@ -58,14 +58,14 @@ MATCH void Actor_SpawnSearchSpot(const volatile u8* data) {
         SELF(Actor)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
     }
 
-    SELF(Actor)->tint.bytes.rgb.r = 0;
-    SELF(Actor)->tint.bytes.rgb.b = 0;
-    SELF(Actor)->tint.bytes.rgb.g = 0;
-    SELF(Actor)->tint.bytes.flags = data[3] & 0xF;
-    SELF(Actor)->draw_layer       = 6;
+    SELF(Actor)->tint.rgb.r     = 0;
+    SELF(Actor)->tint.rgb.b     = 0;
+    SELF(Actor)->tint.rgb.g     = 0;
+    SELF(Actor)->tint.rgb.flags = data[3] & 0xF;
+    SELF(Actor)->draw_layer     = 6;
 
-    rec                                           = SELF(Actor);
-    g_Actors[g_ScratchPad.cells.halves[0]].unk_7C = 0;
+    rec                                               = SELF(Actor);
+    g_Actors[g_ScratchPad.cells.halves[0]].message_id = 0;
     /* FAKE: the block keeps the packed store ahead of the record stores. */
     do {
         rec->args[0] = (data[9] << 8) | ((const u8*)data)[0xA];

@@ -225,7 +225,7 @@ MATCH static void Scene_PartsBoardDrawFrame(u16 x, u16 y, u16 width, u16 height)
     SetPolyFT4(prim);
     prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 704, 256);
     setClut(prim, 64, 483);
-    setRGB0(prim, 0x80, 0x80, 0x80);
+    PSX_SET_NEUTRAL_RGB(prim);
     setXY4(prim, x, y, x + width, y, x, y + height, x + width, y + height);
     setUV4(prim, 0, 0x98, 0x80, 0x98, 0, 0xFF, 0x80, 0xFF);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_FT4));
@@ -253,7 +253,7 @@ MATCH static void Scene_PartsBoardDrawCorner(u16 x, u16 y) {
     SetPolyFT4(prim);
     prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 704, 256);
     setClut(prim, 48, 483);
-    setRGB0(prim, 0x80, 0x80, 0x80);
+    PSX_SET_NEUTRAL_RGB(prim);
     setXY4(prim, x, y, x + 16, y, x, y + 16, x + 16, y + 16);
     setUV4(prim, 0xB0, 0x50, 0xC0, 0x50, 0xB0, 0x60, 0xC0, 0x60);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_FT4));
@@ -298,7 +298,7 @@ MATCH static void Scene_PartsBoardDrawLegend(void) {
     SetPolyFT4(prim);
     prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 704, 256);
     setClut(prim, 32, 483);
-    setRGB0(prim, 0x80, 0x80, 0x80);
+    PSX_SET_NEUTRAL_RGB(prim);
     setXY4(prim, (u16)rect->box.x, (u16)rect->box.y, (u16)rect->box.x + (rect->box.w - 1), (u16)rect->box.y, (u16)rect->box.x, (u16)rect->box.y + rect->box.h, (u16)rect->box.x + (rect->box.w - 1),
            (u16)rect->box.y + rect->box.h);
     setUV4(prim, 0xC0, 0x50, (u8)rect->box.w + 0xBF, 0x50, 0xC0, (u8)rect->box.h + 0x50, (u8)rect->box.w + 0xBF, (u8)rect->box.h + 0x50);
@@ -470,7 +470,7 @@ MATCH void Scene_ModeIdle(void) {
 MATCH void Scene_RunGarrFlashback(void) {
     u32           row;
     u32           col;
-    u32           row_base;
+    uptr          row_base;
     u16*          cell;
     u32           color;
     u32           red;
@@ -543,7 +543,7 @@ MATCH void Scene_RunGarrFlashback(void) {
             row = 0;
             do {
                 col      = 0;
-                row_base = (u32)g_AreaPaletteCopy[row & BYTE_MASK];
+                row_base = (uptr)g_AreaPaletteCopy[row & BYTE_MASK];
                 do {
                     cell    = (u16*)((col & HALF_MASK) * 2 + row_base);
                     color   = *cell;
@@ -682,8 +682,8 @@ MATCH void Scene_RunDeisMeeting(void) {
 
                     actor->header.flags = ACTOR_FLAG_IN_USE;
                     actor->type         = 0x61;
-                    actor->unk_06       = 0;
-                    actor->unk_07       = 0;
+                    actor->area_slot    = 0;
+                    actor->owner_slot   = 0;
                 }
                 g_ScenarioState.timer    = 0x55;
                 g_ScenarioState.sub_step = 7;
@@ -707,8 +707,8 @@ MATCH void Scene_RunDeisMeeting(void) {
 
                     actor->header.flags = ACTOR_FLAG_IN_USE;
                     actor->type         = 0x61;
-                    actor->unk_06       = 0;
-                    actor->unk_07       = 1;
+                    actor->area_slot    = 0;
+                    actor->owner_slot   = 1;
                 }
                 g_ScenarioState.timer    = 0x55;
                 g_ScenarioState.sub_step = 9;
@@ -832,8 +832,8 @@ MATCH void Scene_RunDeisMeeting(void) {
 
                     actor->header.flags = ACTOR_FLAG_IN_USE;
                     actor->type         = 0x61;
-                    actor->unk_06       = 1;
-                    actor->unk_07       = 0;
+                    actor->area_slot    = 1;
+                    actor->owner_slot   = 0;
                 }
                 g_ScenarioState.timer    = 0x1E;
                 g_ScenarioState.sub_step = 21;
@@ -856,8 +856,8 @@ MATCH void Scene_RunDeisMeeting(void) {
 
                     actor->header.flags = ACTOR_FLAG_IN_USE;
                     actor->type         = 0x61;
-                    actor->unk_06       = 1;
-                    actor->unk_07       = 1;
+                    actor->area_slot    = 1;
+                    actor->owner_slot   = 1;
                 }
                 g_ScenarioState.timer    = 0x1E;
                 g_ScenarioState.sub_step = 23;
@@ -1041,8 +1041,8 @@ MATCH void Scene_RunGuildDock(void) {
                 if (g_SceneCameraActorSlot != 0xFF) {
                     g_SpawnedActors[g_SceneCameraActorSlot].header.flags = ACTOR_FLAG_IN_USE;
                     g_SpawnedActors[g_SceneCameraActorSlot].type         = 0x5D;
-                    g_SpawnedActors[g_SceneCameraActorSlot].unk_06       = 0x4E;
-                    g_SpawnedActors[g_SceneCameraActorSlot].unk_07       = 3;
+                    g_SpawnedActors[g_SceneCameraActorSlot].area_slot    = 0x4E;
+                    g_SpawnedActors[g_SceneCameraActorSlot].owner_slot   = 3;
                 }
                 g_ScenarioState.sub_step = 19;
             }
@@ -1150,10 +1150,10 @@ MATCH void Scene_RunShipParts(void) {
                 slot                   = Actor_FindFreeSpawned();
                 g_SceneCameraActorSlot = slot;
                 if (slot != GAME_NONE) {
-                    g_SpawnedActors[slot].header.flags             = ACTOR_FLAG_IN_USE;
-                    g_SpawnedActors[g_SceneCameraActorSlot].type   = 0x5D;
-                    g_SpawnedActors[g_SceneCameraActorSlot].unk_06 = 0x4E;
-                    g_SpawnedActors[g_SceneCameraActorSlot].unk_07 = 3;
+                    g_SpawnedActors[slot].header.flags                 = ACTOR_FLAG_IN_USE;
+                    g_SpawnedActors[g_SceneCameraActorSlot].type       = 0x5D;
+                    g_SpawnedActors[g_SceneCameraActorSlot].area_slot  = 0x4E;
+                    g_SpawnedActors[g_SceneCameraActorSlot].owner_slot = 3;
                 }
                 g_ScenarioState.sub_step = 9;
             }
@@ -2357,7 +2357,7 @@ MATCH static void Scene_PickUpItem(Actor* actor) {
                 ((void (*)(void*, s32))SYS_SetFlag)(g_SceneFlags, SCENE_TRIGGER_FLAG_BASE + g_ScenePartPickups[i].flag);
                 UI_MessageRequest(MSG_SYSTEM_FOUND_ITEM);
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
-                actor->unk_7E++;
+                actor->script_cursor++;
                 Game_SetScriptActive();
             } else {
                 UI_MessageRequest(MSG_SYSTEM_FOUND_ITEM_NO_ROOM);
@@ -2397,8 +2397,8 @@ MATCH static void Scene_SpawnPartsWindows(void) {
     if (SELF(Actor)->param.actor_slot != GAME_NONE) {
         g_SpawnedActors[SELF(Actor)->param.actor_slot].header.flags = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[SELF(Actor)->param.actor_slot].type         = 0x5D;
-        g_SpawnedActors[SELF(Actor)->param.actor_slot].unk_06       = saved_slot;
-        g_SpawnedActors[SELF(Actor)->param.actor_slot].unk_07       = 0;
+        g_SpawnedActors[SELF(Actor)->param.actor_slot].area_slot    = saved_slot;
+        g_SpawnedActors[SELF(Actor)->param.actor_slot].owner_slot   = 0;
     } else {
         SELF(Actor)->param.actor_slot = saved_slot;
         g_ScriptState->cursor -= 2;
@@ -2424,7 +2424,7 @@ MATCH static void Scene_AdvanceVoyageStep(Actor* actor) {
     SYS_SetFlag(g_SceneFlags, 21);
     state = &g_ScenarioState.sub_step;
     *state += 1;
-    actor->unk_7E += 1;
+    actor->script_cursor += 1;
 }
 
 /* func_801FDA74 */

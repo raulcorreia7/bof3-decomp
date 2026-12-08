@@ -190,12 +190,12 @@ MATCH static void BMagic_SwirlDraw(s32 twist) {
                 shadow->y2 = quad->y2 = SELF(Magic109Task)->screen_y.value + inner->y;
                 quad->u1              = SELF(Magic109Task)->radius + g_BMagicSwirlTexOffsets[ring + 1][segment & BMAGIC_SWIRL_WRAP].x;
                 quad->v1              = SELF(Magic109Task)->radius + g_BMagicSwirlTexOffsets[ring + 1][segment & BMAGIC_SWIRL_WRAP].y;
-                quad->u0              = SELF(Magic109Task)->radius + g_BMagicSwirlTexOffsets[ring + 1][(segment + 1) & BMAGIC_SWIRL_WRAP].x;
-                quad->v0              = SELF(Magic109Task)->radius + g_BMagicSwirlTexOffsets[ring + 1][(segment + 1) & BMAGIC_SWIRL_WRAP].y;
-                quad->u3              = SELF(Magic109Task)->radius + g_BMagicSwirlTexOffsets[ring][segment & BMAGIC_SWIRL_WRAP].x;
-                quad->v3              = SELF(Magic109Task)->radius + g_BMagicSwirlTexOffsets[ring][segment & BMAGIC_SWIRL_WRAP].y;
-                quad->u2              = SELF(Magic109Task)->radius + g_BMagicSwirlTexOffsets[ring][(segment + 1) & BMAGIC_SWIRL_WRAP].x;
-                quad->v2              = SELF(Magic109Task)->radius + g_BMagicSwirlTexOffsets[ring][(segment + 1) & BMAGIC_SWIRL_WRAP].y;
+                setUV0(quad, SELF(Magic109Task)->radius + g_BMagicSwirlTexOffsets[ring + 1][(segment + 1) & BMAGIC_SWIRL_WRAP].x,
+                       SELF(Magic109Task)->radius + g_BMagicSwirlTexOffsets[ring + 1][(segment + 1) & BMAGIC_SWIRL_WRAP].y);
+                quad->u3 = SELF(Magic109Task)->radius + g_BMagicSwirlTexOffsets[ring][segment & BMAGIC_SWIRL_WRAP].x;
+                quad->v3 = SELF(Magic109Task)->radius + g_BMagicSwirlTexOffsets[ring][segment & BMAGIC_SWIRL_WRAP].y;
+                quad->u2 = SELF(Magic109Task)->radius + g_BMagicSwirlTexOffsets[ring][(segment + 1) & BMAGIC_SWIRL_WRAP].x;
+                quad->v2 = SELF(Magic109Task)->radius + g_BMagicSwirlTexOffsets[ring][(segment + 1) & BMAGIC_SWIRL_WRAP].y;
             }
             GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(POLY_F4));
             GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(POLY_GT4));

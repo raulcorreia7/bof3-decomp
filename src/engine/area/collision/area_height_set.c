@@ -5,6 +5,6 @@
 MATCH void Area_HeightSet(s32 x, s32 y, u8 value) {
     u8* base;
 
-    base                                                                                      = (u8*)MAP_BUNDLE_BASE;
+    base                                                                                      = AREA_MAP_BYTES;
     base[g_AreaMapBundle.height_offset * 4 + (s16)x + (s16)y * ((AreaMapBundle*)base)->width] = value;
 }

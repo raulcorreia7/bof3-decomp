@@ -329,7 +329,7 @@ MATCH static void Area_HugeSlugDrawRays(s32 level) {
             prim = (POLY_FT4*)g_GfxPrimCursor;
             SetPolyFT4(prim);
             SetShadeTex(prim, 0);
-            SetSemiTrans(prim, 1);
+            PSX_SET_SEMI_TRANSPARENT(prim);
 
             /* the row's quad widens as the phase advances and leans with the band */
             size = phase * 2 + (j * 16 + inner);
@@ -366,7 +366,7 @@ MATCH static void Area_HugeSlugDrawRays(s32 level) {
         SetShadeTex(prim, 0);
         setXY4(prim, (u16)g_ScratchPad.screen[0] - half, (u16)g_ScratchPad.screen[1] - half, (u16)g_ScratchPad.screen[0] + half, (u16)g_ScratchPad.screen[1] - half, (u16)g_ScratchPad.screen[0] - half,
                (u16)g_ScratchPad.screen[1] + half, (u16)g_ScratchPad.screen[0] + half, (u16)g_ScratchPad.screen[1] + half);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         setUV4(prim, 0xE0, 0x30, 0xFF, 0x30, 0xE0, 0x4F, 0xFF, 0x4F);
         prim->tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 704, 256);
         prim->clut  = getClut(160, 483);

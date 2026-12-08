@@ -41,20 +41,20 @@ MATCH static void Boss_EndEngineerForemanBattle(void) {
     Battle_CopyActorEntry(2, (PartyMember*)g_BattleEnemyBattlers, 1);
     SELF_SET(func_800AC754(2));
     Area_SceneSelectRecord(0x5F);
-    SELF(PartyMember)->unk_48 = 0;
-    SELF(PartyMember)->unk_2A = 0;
+    SELF(PartyMember)->scale_flag = 0;
+    SELF(PartyMember)->mirror     = 0;
     Script_Select(1);
-    SELF(PartyMember)->unk_58 = g_BattleEnemyBattlers[0].unk_58;
-    SELF(PartyMember)->unk_5A = g_BattleEnemyBattlers[0].unk_5A;
+    SELF(PartyMember)->script_pc   = g_BattleEnemyBattlers[0].script_pc;
+    SELF(PartyMember)->frame_cells = g_BattleEnemyBattlers[0].frame_cells;
     Battle_ShowActorEntry(3);
     Battle_CopyActorEntry(3, (PartyMember*)&g_BattleEnemyBattlers[1], 1);
     SELF_SET(func_800AC754(3));
     Area_SceneSelectRecord(0x5F);
-    SELF(PartyMember)->unk_48 = 0;
-    SELF(PartyMember)->unk_2A = 0;
+    SELF(PartyMember)->scale_flag = 0;
+    SELF(PartyMember)->mirror     = 0;
     Script_Select(1);
-    SELF(PartyMember)->unk_58 = g_BattleEnemyBattlers[1].unk_58;
-    SELF(PartyMember)->unk_5A = g_BattleEnemyBattlers[1].unk_5A;
+    SELF(PartyMember)->script_pc   = g_BattleEnemyBattlers[1].script_pc;
+    SELF(PartyMember)->frame_cells = g_BattleEnemyBattlers[1].frame_cells;
 }
 
 /* The 4 bytes from 0x800C1840 to 0x800C1844. */

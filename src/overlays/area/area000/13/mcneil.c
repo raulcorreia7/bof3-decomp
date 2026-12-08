@@ -29,7 +29,7 @@ MATCH static void UI_MessageAnswerSelectValue(void) {
 
 /* func_801F2C8C */
 MATCH static void Area_DispatchActorFacing(void) {
-    SELF(Actor)->direction = g_CurrentActor->unk_79;
+    SELF(Actor)->direction = g_CurrentActor->target_direction;
     Script_DispatchSelector(SELF(Actor)->direction);
 }
 

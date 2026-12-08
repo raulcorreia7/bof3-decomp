@@ -116,13 +116,13 @@ MATCH void Script_Seek(u16 position) {
     Actor* first_work;
     u8*    entries;
 
-    first_work                   = SELF(Actor);
-    entries                      = first_work->script;
-    first_work->unk_49           = entries[1];
-    current_work                 = SELF(Actor);
-    current_work->script         = current_work->script + 2;
-    current_work->script_pc      = position;
-    current_work->range_54.table = (u8*)((u16*)current_work->script + current_work->unk_49);
+    first_work                    = SELF(Actor);
+    entries                       = first_work->script;
+    first_work->script_step_count = entries[1];
+    current_work                  = SELF(Actor);
+    current_work->script          = current_work->script + 2;
+    current_work->script_pc       = position;
+    current_work->range_54.table  = (u8*)((u16*)current_work->script + current_work->script_step_count);
     Script_AnimStageStep();
 }
 
@@ -136,10 +136,10 @@ MATCH u8 Script_AnimStepLoop(void) {
 
     first_work = SELF(Actor);
     result     = 0;
-    if (--first_work->unk_4A == 0) {
+    if (--first_work->anim_delay == 0) {
         work  = SELF(Actor);
         index = work->script_pc;
-        if ((index >> 1) == work->unk_49) {
+        if ((index >> 1) == work->script_step_count) {
             work->script_pc = 0;
             result          = 1;
         } else {
@@ -163,22 +163,22 @@ MATCH u8 Script_AnimStepReverse(void) {
     u16 index;
     u16 prev;
 
-    result              = 0;
-    count               = SELF(Actor)->unk_4A - 1;
-    SELF(Actor)->unk_4A = count;
+    result                  = 0;
+    count                   = SELF(Actor)->anim_delay - 1;
+    SELF(Actor)->anim_delay = count;
     if ((count & BYTE_MASK) == 0) {
         if (SELF(Actor)->script_pc == 0) {
-            SELF(Actor)->script_pc = SELF(Actor)->unk_49 * 2;
+            SELF(Actor)->script_pc = SELF(Actor)->script_step_count * 2;
             result                 = 1;
         }
 
-        index                  = SELF(Actor)->script_pc;
-        prev                   = index - 1;
-        SELF(Actor)->script_pc = prev;
-        selected               = *(u8*)(SELF(Actor)->script + prev);
-        index                  = index - 2;
-        SELF(Actor)->script_pc = index;
-        SELF(Actor)->unk_4A    = *(u8*)(SELF(Actor)->script + index);
+        index                   = SELF(Actor)->script_pc;
+        prev                    = index - 1;
+        SELF(Actor)->script_pc  = prev;
+        selected                = *(u8*)(SELF(Actor)->script + prev);
+        index                   = index - 2;
+        SELF(Actor)->script_pc  = index;
+        SELF(Actor)->anim_delay = *(u8*)(SELF(Actor)->script + index);
 
         SELF(Actor)->frame_cells = *(u16*)(SELF(Actor)->range_54.table + selected * 2);
     }
@@ -191,13 +191,13 @@ MATCH u8 Script_AnimStepOnce(void) {
     u8  count;
     u16 index;
 
-    result              = 0;
-    count               = SELF(Actor)->unk_4A - 1;
-    SELF(Actor)->unk_4A = count;
+    result                  = 0;
+    count                   = SELF(Actor)->anim_delay - 1;
+    SELF(Actor)->anim_delay = count;
     if ((count & BYTE_MASK) == 0) {
         index = SELF(Actor)->script_pc;
-        if ((index >> 1) == SELF(Actor)->unk_49) {
-            SELF(Actor)->unk_4A = 1;
+        if ((index >> 1) == SELF(Actor)->script_step_count) {
+            SELF(Actor)->anim_delay = 1;
             return 1;
         }
         if (*(u8*)(SELF(Actor)->script + index) >= 0x80) {
@@ -221,7 +221,7 @@ MATCH void Script_AnimStageStep(void) {
     u8     selected;
 
     first_work                = SELF(Actor);
-    first_work->unk_4A        = *(u8*)(first_work->script + first_work->script_pc);
+    first_work->anim_delay    = *(u8*)(first_work->script + first_work->script_pc);
     current_work              = SELF(Actor);
     index                     = current_work->script_pc;
     entries                   = current_work->script;

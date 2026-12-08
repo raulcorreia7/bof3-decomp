@@ -78,9 +78,9 @@ ASSERT_SIZE(PaletteAnimationStep, 0x04);
 /* One 0x10-byte slot of the palette animation table at g_PaletteAnimations; bit 0 of flags marks it in use. */
 typedef struct GraphicsPaletteAnimation {
     u8                    flags;
-    u8                    unk_01;
-    u8                    unk_02;
-    u8                    unk_03;
+    u8                    frames_left;
+    u8                    last_script_record;
+    u8                    clut_select;
     u8*                   source_table;
     PaletteAnimationStep* current_entry;
     u8*                   owner;

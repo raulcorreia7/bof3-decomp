@@ -56,7 +56,7 @@ MATCH void func_8015A9A4(void) {
     gte_ldv0(&vec);
     gte_rtps();
     gte_stsxy(sxy);
-    gte_stszotz(&SELF(Actor)->unk_60);
+    gte_stszotz(&SELF(Actor)->screen_depth);
     actor           = SELF(Actor);
     actor->screen_x = sxy[0];
     sy              = sxy[1];

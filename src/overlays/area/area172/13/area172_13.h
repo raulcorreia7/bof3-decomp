@@ -27,7 +27,7 @@ extern Callback D_801F6790[];
 
 #define AREA_SPAWN_SLOT_LIFE        0x20
 #define AREA_SPAWN_SLOT_RADIUS      0x180
-#define AREA_SPAWN_SLOT_CORE_SHADE  SELF(Actor)->tint.bytes.rgb.r
+#define AREA_SPAWN_SLOT_CORE_SHADE  SELF(Actor)->tint.rgb.r
 #define AREA_SPAWN_SLOT_RADIUS_STEP 0xC
 
 #endif

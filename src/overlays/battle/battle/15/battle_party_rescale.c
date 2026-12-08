@@ -72,14 +72,14 @@ MATCH static void Battle_RescalePanel(Character* rec, s32 slot) {
 
     party_slot = slot & BYTE_MASK;
 
-    rec->stats.power           = Battle_ScaleStat(rec->base.power, ((s8)g_Game.members[party_slot].status.unk_12C[0] * 2) + 0x64);
-    rec->stats.defense         = Battle_ScaleStat(rec->base.defense, ((s8)g_Game.members[party_slot].status.unk_12C[1] * 2) + 0x64);
-    rec->stats.agility         = Battle_ScaleStat(rec->base.agility, ((s8)g_Game.members[party_slot].status.unk_12C[2] * 2) + 0x64);
-    rec->stats.intelligence    = Battle_ScaleStat(rec->base.intelligence, ((s8)g_Game.members[party_slot].status.unk_12C[3] * 2) + 0x64);
-    rec->stats.reprisal_chance = Battle_ScaleRate(rec->base.reprisal_chance, ((s8)g_Game.members[party_slot].status.unk_12C[4] * 2) + 0x64);
-    rec->stats.critical_chance = Battle_ScaleRate(rec->base.critical_chance, ((s8)g_Game.members[party_slot].status.unk_12C[5] * 2) + 0x64);
-    rec->stats.evasion         = Battle_ScaleRate(rec->base.evasion, ((s8)g_Game.members[party_slot].status.unk_12C[6] * 2) + 0x64);
-    rec->stats.accuracy        = Battle_ScaleRate(rec->base.accuracy, ((s8)g_Game.members[party_slot].status.unk_12C[7] * 2) + 0x64);
+    rec->stats.power           = Battle_ScaleStat(rec->base.power, ((s8)g_Game.members[party_slot].status.stat_multipliers[0] * 2) + 0x64);
+    rec->stats.defense         = Battle_ScaleStat(rec->base.defense, ((s8)g_Game.members[party_slot].status.stat_multipliers[1] * 2) + 0x64);
+    rec->stats.agility         = Battle_ScaleStat(rec->base.agility, ((s8)g_Game.members[party_slot].status.stat_multipliers[2] * 2) + 0x64);
+    rec->stats.intelligence    = Battle_ScaleStat(rec->base.intelligence, ((s8)g_Game.members[party_slot].status.stat_multipliers[3] * 2) + 0x64);
+    rec->stats.reprisal_chance = Battle_ScaleRate(rec->base.reprisal_chance, ((s8)g_Game.members[party_slot].status.stat_multipliers[4] * 2) + 0x64);
+    rec->stats.critical_chance = Battle_ScaleRate(rec->base.critical_chance, ((s8)g_Game.members[party_slot].status.stat_multipliers[5] * 2) + 0x64);
+    rec->stats.evasion         = Battle_ScaleRate(rec->base.evasion, ((s8)g_Game.members[party_slot].status.stat_multipliers[6] * 2) + 0x64);
+    rec->stats.accuracy        = Battle_ScaleRate(rec->base.accuracy, ((s8)g_Game.members[party_slot].status.stat_multipliers[7] * 2) + 0x64);
 
     rec->stats.resistances[0] = rec->base.resistances[0];
     rec->stats.resistances[1] = rec->base.resistances[1];
@@ -140,7 +140,7 @@ MATCH s32 Battle_PickLearner(void) {
     BattleAction* action;
 
     action = g_Battle.action;
-    mask   = (u8)((D_801CA71C[action->unk_02].mask >> 9) & 1);
+    mask   = (u8)((D_801CA71C[action->ability_id].mask >> 9) & 1);
     active = g_Battle.target_selector;
     /* FAKE: keeps the count clear at the head of the branch (it fills the branch delay slot, not the load delay). */
     FAKE_ORDER_FENCE();
@@ -217,16 +217,16 @@ MATCH static bool Battle_RollLearn(s32 slot) {
     if (g_Game.members[slot].u.turn.command.target != LOBU(g_Battle.active_battler)) {
         return 0;
     }
-    if (Battle_HasLearnedAbility(LOBU(g_Battle.action->unk_02)) & BYTE_MASK) {
+    if (Battle_HasLearnedAbility(LOBU(g_Battle.action->ability_id)) & BYTE_MASK) {
         return 0;
     }
     if (Battle_SkillListFull(slot) & BYTE_MASK) {
         return 0;
     }
     if (g_CharSlot[g_Game.members[slot].chr.character_id] != CHAR_INDEX_PECO) {
-        slot = g_BattleLearnOdds[g_Abilities[g_Battle.action->unk_02].type >> 4];
+        slot = g_BattleLearnOdds[g_Abilities[g_Battle.action->ability_id].type >> 4];
     } else {
-        slot = g_BattleLearnOddsPeco[g_Abilities[g_Battle.action->unk_02].type >> 4];
+        slot = g_BattleLearnOddsPeco[g_Abilities[g_Battle.action->ability_id].type >> 4];
     }
     return ((RANDOM_MOD(slot)) & BYTE_MASK) == 0;
 }
@@ -306,12 +306,12 @@ MATCH s32 Battle_LearnSkill(void) {
             off   = slot * BATTLE_PARTY_STRIDE;
             flags = g_Game.members[slot].u.turn.damage_flags.value;
             if (flags & 0x8) {
-                if ((Battle_HasLearnedAbility((u8)g_Battle.action->unk_02) & BYTE_MASK) == 0) {
-                    type = g_Battle.action->unk_02;
+                if ((Battle_HasLearnedAbility((u8)g_Battle.action->ability_id) & BYTE_MASK) == 0) {
+                    type = g_Battle.action->ability_id;
                     if (D_801CA71C[type].mask & 0x200) {
                         Char_AbilityAdd(type, slot, 0, 1);
-                        Char_AbilityAdd(g_Battle.action->unk_02, (&g_Game.members[0].character_index)[off], 0, 0);
-                        type = g_Battle.action->unk_02;
+                        Char_AbilityAdd(g_Battle.action->ability_id, (&g_Game.members[0].character_index)[off], 0, 0);
+                        type = g_Battle.action->ability_id;
                         BIT_ARRAY_SET(g_LearnedAbilities, type);
                     }
                     result = 1;

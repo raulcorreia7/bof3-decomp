@@ -17,12 +17,12 @@ MATCH void Script_TintLightenStart(void) {
     flags_set                 = SELF(Actor);
     flags_set->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
     tint                          = SELF(Actor);
-    tint->tint.steps.delta.b      = -0x40;
-    tint->tint.steps.delta.g      = -0x40;
-    tint->tint.steps.delta.r      = -0x40;
-    SELF(Actor)->tint.steps.flags = 1;
+    tint->tint.delta.b            = -0x40;
+    tint->tint.delta.g            = -0x40;
+    tint->tint.delta.r            = -0x40;
+    SELF(Actor)->tint.delta.flags = 1;
     actor                         = SELF(Actor);
-    g_CurrentActor->unk_7E        = (g_CurrentActor->unk_7E - 1);
+    g_CurrentActor->script_cursor = (g_CurrentActor->script_cursor - 1);
     actor->vars[1]                = 1;
 }
 
@@ -36,18 +36,18 @@ MATCH void Script_TintLightenStep(void) {
     s8     tint_5F;
 
     work_5D = SELF(Actor);
-    tint_5D = work_5D->tint.steps.delta.r;
+    tint_5D = work_5D->tint.delta.r;
     if (tint_5D != -0x80) {
-        work_5D->tint.steps.delta.r = (tint_5D - 4);
+        work_5D->tint.delta.r = (tint_5D - 4);
     }
     work_5E = SELF(Actor);
-    tint_5E = work_5E->tint.steps.delta.g;
+    tint_5E = work_5E->tint.delta.g;
     if (tint_5E != -0x80) {
-        work_5E->tint.steps.delta.g = (tint_5E - 4);
+        work_5E->tint.delta.g = (tint_5E - 4);
     }
-    tint_5F = SELF(Actor)->tint.steps.delta.b;
+    tint_5F = SELF(Actor)->tint.delta.b;
     if (tint_5F != -0x80) {
-        SELF(Actor)->tint.steps.delta.b = (tint_5F - 4);
+        SELF(Actor)->tint.delta.b = (tint_5F - 4);
     }
     if ((SELF(Actor)->tint.raw & ~0xFF) == 0x80808000) {
         GFX_PaletteFreeFade(g_CurrentActor->fade_slot);
@@ -56,7 +56,7 @@ MATCH void Script_TintLightenStep(void) {
         SELF(Actor)->vars[1]     = 0;
         return;
     }
-    g_CurrentActor->unk_7E = (g_CurrentActor->unk_7E - 1);
+    g_CurrentActor->script_cursor = (g_CurrentActor->script_cursor - 1);
 }
 
 /* func_801ACBC4 */
@@ -76,13 +76,13 @@ MATCH void Script_TintDarkenStart(void) {
     flags_set->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
     flags_clear = SELF(Actor);
     flags_clear->header.flags &= ~ACTOR_FLAG_HIDDEN;
-    SELF(Actor)->tint.steps.flags = 1;
+    SELF(Actor)->tint.delta.flags = 1;
     tint                          = SELF(Actor);
-    tint->tint.steps.delta.b      = -0x80;
-    tint->tint.steps.delta.g      = -0x80;
-    tint->tint.steps.delta.r      = -0x80;
+    tint->tint.delta.b            = -0x80;
+    tint->tint.delta.g            = -0x80;
+    tint->tint.delta.r            = -0x80;
     SELF(Actor)->vars[1]          = 1;
-    g_CurrentActor->unk_7E        = (g_CurrentActor->unk_7E - 1);
+    g_CurrentActor->script_cursor = (g_CurrentActor->script_cursor - 1);
 }
 
 /* func_801ACCD8 */
@@ -96,30 +96,30 @@ MATCH void Script_TintDarkenStep(void) {
     Actor* spad4;
 
     spad   = SELF(Actor);
-    tune_a = spad->tint.steps.delta.r;
+    tune_a = spad->tint.delta.r;
     if (tune_a < -0x40) {
-        spad->tint.steps.delta.r = (tune_a + 4);
+        spad->tint.delta.r = (tune_a + 4);
     }
     spad2  = SELF(Actor);
-    tune_b = spad2->tint.steps.delta.g;
+    tune_b = spad2->tint.delta.g;
     if (tune_b < -0x40) {
-        spad2->tint.steps.delta.g = (tune_b + 4);
+        spad2->tint.delta.g = (tune_b + 4);
     }
-    tune_c = SELF(Actor)->tint.steps.delta.b;
+    tune_c = SELF(Actor)->tint.delta.b;
     if (tune_c < -0x40) {
-        SELF(Actor)->tint.steps.delta.b = (tune_c + 4);
+        SELF(Actor)->tint.delta.b = (tune_c + 4);
     }
     if ((SELF(Actor)->tint.raw & ~0xFF) == 0xC0C0C000) {
         GFX_PaletteFreeFade(g_CurrentActor->fade_slot);
-        spad3                         = SELF(Actor);
-        spad3->header.flags           = (spad3->header.flags & ~ACTOR_FLAG_SEMI_TRANSPARENT);
-        SELF(Actor)->tint.bytes.flags = 0;
-        spad4                         = SELF(Actor);
-        spad4->tint.steps.delta.b     = 0;
-        spad4->tint.steps.delta.g     = 0;
-        spad4->tint.steps.delta.r     = 0;
-        SELF(Actor)->vars[1]          = 0;
+        spad3                       = SELF(Actor);
+        spad3->header.flags         = (spad3->header.flags & ~ACTOR_FLAG_SEMI_TRANSPARENT);
+        SELF(Actor)->tint.rgb.flags = 0;
+        spad4                       = SELF(Actor);
+        spad4->tint.delta.b         = 0;
+        spad4->tint.delta.g         = 0;
+        spad4->tint.delta.r         = 0;
+        SELF(Actor)->vars[1]        = 0;
         return;
     }
-    g_CurrentActor->unk_7E = (g_CurrentActor->unk_7E - 1);
+    g_CurrentActor->script_cursor = (g_CurrentActor->script_cursor - 1);
 }

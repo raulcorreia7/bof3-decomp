@@ -1,6 +1,7 @@
 #ifndef SYS_CD_H
 #define SYS_CD_H
 
+#include "psx/psyq.h"
 #include "sys/emi.h"
 #include "types.h"
 
@@ -66,8 +67,8 @@ typedef struct EMIStream {
     /* 0x37 */ u8           pad_37;
     /* 0x38 */ s8           ring_index; /* g_EmiRingIndex */
     /* 0x39 */ s8           ring_slot;
-    /* 0x3A */ s8           cd_state; /* CDState */
-    /* 0x3B */ s8           unk_3B;   /* D_8014648B: bit flags and the pre-start state */
+    /* 0x3A */ s8           cd_state;    /* CDState */
+    /* 0x3B */ s8           pause_flags; /* D_8014648B: bit flags and the pre-start state */
     /* 0x3C */ s32          cd_sync_status;
     /* 0x40 */ u16          idle_frames;
     /* 0x42 */ u16          seek_retries;
@@ -104,6 +105,40 @@ ASSERT_SIZE(EMIStream, 0x50);
 
 /* D_80146450 */
 extern EMIStream g_EmiStream;
+
+/* The EMI loader control block at 0x80146840..0x8014685F, immediately after g_SndXA. */
+typedef struct EmiLoaderState {
+    u8           stream_mode;        /* 0x00 - g_EmiStreamMode */
+    u8           pad_01[3];          /* 0x01 */
+    void*        slot_cursor;        /* 0x04 - D_80146844 */
+    u32*         header_entry_count; /* 0x08 - g_EmiHeaderEntryCount */
+    RECT         upload_rect;        /* 0x0C - g_EmiUploadRect */
+    u8           stream_flags;       /* 0x14 - g_EmiStreamFlags */
+    volatile u8  busy_15;            /* 0x15 - D_80146855 */
+    volatile u8  busy_16;            /* 0x16 - D_80146856 */
+    u8           pad_17;             /* 0x17 */
+    volatile u32 sector_18;          /* 0x18 - D_80146858 */
+    volatile u32 sector_1C;          /* 0x1C - D_8014685C */
+} EmiLoaderState;
+
+ASSERT_OFFSET(EmiLoaderState, header_entry_count, 0x08);
+ASSERT_OFFSET(EmiLoaderState, upload_rect, 0x0C);
+ASSERT_OFFSET(EmiLoaderState, stream_flags, 0x14);
+ASSERT_SIZE(EmiLoaderState, 0x20);
+
+/* The EMI VRAM transfer state at 0x8018B4A0..0x8018B4B3. */
+typedef struct EmiVRAMLoader {
+    u32 vram_type;        /* 0x00 - g_EmiVRAMType */
+    u32 vram_row;         /* 0x04 - g_EmiVRAMRow */
+    u32 vram_entry_count; /* 0x08 - g_EmiVRAMEntryCount */
+    u32 vram_step;        /* 0x0C - g_EmiVRAMStep */
+    u32 reserved_10;      /* 0x10 - D_8018B4B0 */
+} EmiVRAMLoader;
+
+ASSERT_OFFSET(EmiVRAMLoader, vram_row, 0x04);
+ASSERT_OFFSET(EmiVRAMLoader, vram_entry_count, 0x08);
+ASSERT_OFFSET(EmiVRAMLoader, vram_step, 0x0C);
+ASSERT_SIZE(EmiVRAMLoader, 0x14);
 
 /* The EXE-side stream entry points are registry rows (EMI_Ldr*). */
 

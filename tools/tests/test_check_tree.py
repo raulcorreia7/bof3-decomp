@@ -279,6 +279,32 @@ def test_redefining_self_bytes_fails(tmp_path: Path) -> None:
     )
 
 
+def test_redefining_field_fails(tmp_path: Path) -> None:
+    define = "#define FIELD(type, base, off) (*(type*)((u8*)(base) + (u32)(off)))\n"
+    result = run_tree(
+        tmp_path,
+        {"include/psx/mem.h": "#define A 1\n"},
+        {"include/psx/mem.h": "#define A 1\n" + define},
+    )
+    assert (
+        result.returncode == 1
+        and "removed offset macro" in result.stdout + result.stderr
+    )
+
+
+def test_redefining_field_ptr_fails(tmp_path: Path) -> None:
+    define = "#define FIELD_PTR(type, base, off) ((type*)((u8*)(base) + (u32)(off)))\n"
+    result = run_tree(
+        tmp_path,
+        {"include/psx/mem.h": "#define A 1\n"},
+        {"include/psx/mem.h": "#define A 1\n" + define},
+    )
+    assert (
+        result.returncode == 1
+        and "removed offset macro" in result.stdout + result.stderr
+    )
+
+
 def test_a_use_renamed_by_a_commit_line_passes(tmp_path: Path) -> None:
     old = (
         "void f(void) {\n    g_Actor->slot = GFX_PaletteAllocFade(TASK_BYTES, 1U);\n}\n"

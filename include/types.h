@@ -57,4 +57,13 @@ typedef unsigned long long u64;
 typedef float              f32;
 typedef double             f64;
 
+/* Pointer-sized integers: 32-bit on PS1/i686 (matching s32/u32), 64-bit on 64-bit hosts. */
+#if defined(_WIN64)
+typedef s64 sptr;
+typedef u64 uptr;
+#else
+typedef signed long   sptr;
+typedef unsigned long uptr;
+#endif
+
 #endif

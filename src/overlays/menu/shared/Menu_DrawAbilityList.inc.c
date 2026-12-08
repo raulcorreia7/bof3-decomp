@@ -56,7 +56,7 @@ MATCH static void Menu_DrawAbilityList(MenuListPanel* panel) {
             ability = &g_Abilities[*list];
             /* needs: type: D_80148656 is read signed here and unsigned above */
             cost    = Char_AbilityGetCost(g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][(s8)D_80148656]], *list, 0);
-            if (n == panel->selected || n == panel->unk_0C) {
+            if (n == panel->selected || n == panel->cursor) {
                 if (shade != UI_TEXT_DIM) {
                     UI_ListDrawAbilityRow(panel->pos.x + MENU_ABILITY_LIST_ICON_X, y + MENU_ABILITY_LIST_ROW_Y + MENU_ABILITY_LIST_SHADOW_DY, UI_TEXT_DIM, element, ability, cost,
                                           MENU_ABILITY_LIST_ICON_DIMMED);
@@ -101,7 +101,7 @@ MATCH static void Menu_DrawAbilityList(MenuListPanel* panel) {
     UI_SpriteDraw(panel->pos.x, panel->pos.y + MENU_ABILITY_LIST_WINDOW_HEIGHT, UI_SPRITE_FRAME_BOTTOM_LEFT, MENU_ABILITY_LIST_SPRITE_FLAGS);
     UI_SpriteDraw(panel->pos.x + MENU_ABILITY_LIST_RIGHT_X, panel->pos.y + MENU_ABILITY_LIST_WINDOW_HEIGHT - MENU_ABILITY_LIST_CELL, UI_SPRITE_FRAME_BOTTOM_RIGHT, MENU_ABILITY_LIST_SPRITE_FLAGS);
 
-    if (panel->unk_10 != 0) {
+    if (panel->tabs != 0) {
         UI_SpriteDraw(panel->pos.x + MENU_ABILITY_LIST_CELL, panel->pos.y, UI_SPRITE_MARK_LEFT, MENU_ABILITY_LIST_SPRITE_FLAGS);
         UI_SpriteDraw(panel->pos.x + MENU_ABILITY_LIST_RIGHT_X, panel->pos.y, UI_SPRITE_MARK_RIGHT, MENU_ABILITY_LIST_SPRITE_FLAGS);
     }

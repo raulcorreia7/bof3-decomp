@@ -22,7 +22,7 @@
         for (i = 1; i <= BMAGIC_DARK_RING_SEGMENTS; i++) {                                                                                                                                            \
             prim = (POLY_G4*)g_GfxPrimCursor;                                                                                                                                                         \
             SetPolyG4(prim);                                                                                                                                                                          \
-            SetSemiTrans(prim, 1);                                                                                                                                                                    \
+            PSX_SET_SEMI_TRANSPARENT(prim);                                                                                                                                                           \
             g_ScratchPadVectors[0].vx = g_ScratchPadVectors[1].vx;                                                                                                                                    \
             g_ScratchPadVectors[0].vy = g_ScratchPadVectors[1].vy;                                                                                                                                    \
             g_ScratchPadVectors[1].vx = FIXED_MUL(rsin(i << 6), g_ScratchPad.cells.halves[1]);                                                                                                        \

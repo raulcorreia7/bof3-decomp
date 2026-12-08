@@ -133,7 +133,7 @@ MATCH void Scene_RunWhelpAwakening(void) {
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].pos.y.fixed  = g_Game.members[0].pos.y.fixed;
                 distance = TO_COORD(Area_HeightSample(g_SpawnedActors[g_ScratchPad.cells.bytes[0]].pos.x.fixed, g_SpawnedActors[g_ScratchPad.cells.bytes[0]].pos.y.fixed));
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].pos.z.fixed = distance;
-                g_SpawnedActors[g_ScratchPad.cells.bytes[0]].unk_29      = 0;
+                g_SpawnedActors[g_ScratchPad.cells.bytes[0]].draw_layer  = 0;
             }
             *counter                 = 0x84u;
             g_ScenarioState.sub_step = 7u;

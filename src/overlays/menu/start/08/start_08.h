@@ -413,13 +413,6 @@ extern Callback            g_MenuExperienceNextStepHandlers[MENU_START_PANEL8_ST
 /* D_801ED420 */
 extern Callback            g_MenuStartMessageStepHandlers[MENU_START_PANEL9_STATE_COUNT];
 
-typedef struct CursorFrameSize {
-    u16 w;
-    u16 h;
-} CursorFrameSize;
-
-ASSERT_SIZE(CursorFrameSize, 4);
-
 typedef struct PartyChangeCell {
     u16 x;     /* 0x00 */
     u16 y;     /* 0x02 */
@@ -428,74 +421,74 @@ typedef struct PartyChangeCell {
 
 ASSERT_SIZE(PartyChangeCell, 8);
 
-extern CursorFrameSize g_MenuStartCursorFrames[4];
+extern Vec2U16       g_MenuStartCursorFrames[4];
 /* D_801ED43C */
-extern Callback        g_MenuFormationPanelStepHandlers[MENU_START_PANEL11_STATE_COUNT];
+extern Callback      g_MenuFormationPanelStepHandlers[MENU_START_PANEL11_STATE_COUNT];
 /* D_801ED448 */
-extern Callback        g_MenuStartInventoryStepHandlers[MENU_START_PANEL12_STATE_COUNT];
+extern Callback      g_MenuStartInventoryStepHandlers[MENU_START_PANEL12_STATE_COUNT];
 /* D_801ED45C */
-extern Callback        g_MenuStartCommandsStepHandlers[MENU_START_PANEL13_STATE_COUNT];
-extern SpriteRunPart   g_MenuSortWindowHeader[12];
-extern SpriteRunPart   g_MenuSortRowFrame[3];
-extern SpriteRunPart   g_MenuSortWindowFooter[15];
-extern u8*             g_MenuSortLabels[11];
-extern u8              g_MenuSortLists[7][6];
+extern Callback      g_MenuStartCommandsStepHandlers[MENU_START_PANEL13_STATE_COUNT];
+extern SpriteRunPart g_MenuSortWindowHeader[12];
+extern SpriteRunPart g_MenuSortRowFrame[3];
+extern SpriteRunPart g_MenuSortWindowFooter[15];
+extern u8*           g_MenuSortLabels[11];
+extern u8            g_MenuSortLists[7][6];
 /* D_801ED58C */
-extern Callback        g_MenuStartEquipCompareStepHandlers[MENU_START_PANEL16_STATE_COUNT];
+extern Callback      g_MenuStartEquipCompareStepHandlers[MENU_START_PANEL16_STATE_COUNT];
 /* D_801ED5A0 */
-extern Callback        g_MenuStartAbilitiesStepHandlers[MENU_START_PANEL17_STATE_COUNT];
+extern Callback      g_MenuStartAbilitiesStepHandlers[MENU_START_PANEL17_STATE_COUNT];
 /* D_801ED5B4 */
-extern Callback        g_MenuEquipChoiceStepHandlers[MENU_START_PANEL18_STATE_COUNT];
+extern Callback      g_MenuEquipChoiceStepHandlers[MENU_START_PANEL18_STATE_COUNT];
 /* D_801ED5C8 */
-extern Callback        g_MenuPartyListStepHandlers[MENU_START_PANEL19_STATE_COUNT];
+extern Callback      g_MenuPartyListStepHandlers[MENU_START_PANEL19_STATE_COUNT];
 /* D_801ED5E4 */
-extern Callback        g_MenuGeneStepHandlers[MENU_START_PANEL20_STATE_COUNT];
-extern u8              s_PartyCharacterIds[3];
-extern u8              D_801ED613[];
-extern s8              D_801ED618;
-extern u8              D_801ED620;
+extern Callback      g_MenuGeneStepHandlers[MENU_START_PANEL20_STATE_COUNT];
+extern u8            s_PartyCharacterIds[3];
+extern u8            D_801ED613[];
+extern s8            D_801ED618;
+extern u8            D_801ED620;
 /* D_801ED63C */
-extern u8              g_EquipPreview[EQUIP_SLOT_COUNT];
-extern s8              D_801ED648;
+extern u8            g_EquipPreview[EQUIP_SLOT_COUNT];
+extern s8            D_801ED648;
 /* The start overlay's slot rows (three bytes per slot) and its byte table; every reader indexes or walks them as bytes. */
 /* D_801ED680 */
-extern u8              g_FormationCells[][3]; /* the 3x3 formation grid: column 0 a member present, 1 and 2 a usable cell */
+extern u8            g_FormationCells[][3]; /* the 3x3 formation grid: column 0 a member present, 1 and 2 a usable cell */
 /* D_801ED68C */
-extern u8              g_MenuPartyCommand;
-extern u8              D_801ED690[];
-extern u8              D_801ED694[][2];
-extern u8              D_801ED695[][2];
-extern u8              D_801ED6A0;
-extern u8*             D_801ED7D8;
-extern u8              D_801ED7DC;
-extern s8              D_801ED7E0;
-extern s8              D_801ED7E4;
-extern u8              D_801ED7E8;
-extern u8              D_801ED7EC;
+extern u8            g_MenuPartyCommand;
+extern u8            D_801ED690[];
+extern u8            D_801ED694[][2];
+extern u8            D_801ED695[][2];
+extern u8            D_801ED6A0;
+extern u8*           D_801ED7D8;
+extern u8            D_801ED7DC;
+extern s8            D_801ED7E0;
+extern s8            D_801ED7E4;
+extern u8            D_801ED7E8;
+extern u8            D_801ED7EC;
 /* D_801ED7F0 */
-extern s8              g_MenuStartTimer;
-extern u8              D_801ED7F4;
-extern u8              D_801ED7F8;
+extern s8            g_MenuStartTimer;
+extern u8            D_801ED7F4;
+extern u8            D_801ED7F8;
 /* D_801ED800 */
-extern u8              g_MenuStartReturnStep;
-extern u8              g_MenuCampStep;
-extern u8              D_801ED864;
-extern u8              D_801ED868;
-extern u8              D_801ED86C;
-extern u8              D_801ED870;
-extern u8              D_801ED890;
-extern u8              D_801ED891;
-extern u8              s_ChoiceMenuValues[8];
-extern u8              s_ChoiceMenuCursors[12];
+extern u8            g_MenuStartReturnStep;
+extern u8            g_MenuCampStep;
+extern u8            D_801ED864;
+extern u8            D_801ED868;
+extern u8            D_801ED86C;
+extern u8            D_801ED870;
+extern u8            D_801ED890;
+extern u8            D_801ED891;
+extern u8            s_ChoiceMenuValues[8];
+extern u8            s_ChoiceMenuCursors[12];
 /* The g_SndMono byte under a plain view of its own (an alias row); the settings step reads and writes it through one pointer. */
-extern u8              g_SndMono_nv;
-extern u8              s_SkillOrderCursors[4][4];
-extern u8              s_SkillOrderGroups[4][6];
-extern u8              s_SkillOrderTypes[3][6];
-extern Callback        g_MenuConfigStepHandlers[5];
-extern Callback        g_MenuCampStepHandlers[5];
+extern u8            g_SndMono_nv;
+extern u8            s_SkillOrderCursors[4][4];
+extern u8            s_SkillOrderGroups[4][6];
+extern u8            s_SkillOrderTypes[3][6];
+extern Callback      g_MenuConfigStepHandlers[5];
+extern Callback      g_MenuCampStepHandlers[5];
 /* D_801ED05C */
-extern SpriteRunPart   g_NameEntryControlsFrame[54];
+extern SpriteRunPart g_NameEntryControlsFrame[54];
 
 /* The name entry command labels, the grid's dot string and the control window's sprite table. */
 /* D_801ED1B8 */

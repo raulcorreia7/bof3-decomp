@@ -432,7 +432,7 @@ MATCH void Area_TintStart(void) {
     Area_TintUp();
     SELF(Actor)->counter = 7;
     SELF(Actor)->vars[1] = 1;
-    g_Game.current->u.field.unk_122 -= 2;
+    g_Game.current->u.field.slide_counter -= 2;
 }
 
 /* Area_TintRise */
@@ -445,7 +445,7 @@ MATCH void Area_TintRise(void) {
         SELF(Actor)->counter = 8;
         SELF(Actor)->vars[1] = 2;
     }
-    g_Game.current->u.field.unk_122 -= 2;
+    g_Game.current->u.field.slide_counter -= 2;
 }
 
 MATCH void func_801F3F68(void) {
@@ -460,7 +460,7 @@ MATCH void func_801F3F68(void) {
         SELF(Actor)->counter = 8;
         SELF(Actor)->vars[1] = 3;
     }
-    g_Game.current->u.field.unk_122 -= 2;
+    g_Game.current->u.field.slide_counter -= 2;
 }
 
 /* Area_TintDown */
@@ -478,7 +478,7 @@ MATCH void Area_TintDown(void) {
     if (SELF(Actor)->counter == 0) {
         SELF(Actor)->vars[1] = 0;
     } else {
-        g_Game.current->u.field.unk_122 -= 2;
+        g_Game.current->u.field.slide_counter -= 2;
     }
 }
 

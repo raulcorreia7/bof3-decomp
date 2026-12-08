@@ -10,7 +10,7 @@ static inline u8 Actor_PaceAddStep(s32 step, Actor* actor, u8 value_b, u8 flag_b
 
     bit0 = flag_bits & 1;
     if (bit0 != 0) {
-        if ((g_ScenarioState.unk_08 & 0x1) != (g_EncounterSteps & 0x1)) {
+        if ((g_ScenarioState.last_encounter_steps & 0x1) != (g_EncounterSteps & 0x1)) {
             value = actor->move_timer;
             if (value < 0xFAu) {
                 actor->move_timer = (u8)(value + step);
@@ -73,7 +73,7 @@ MATCH u8 Actor_PaceByPartyStepBit1(Actor* value_a, u8 value_b, s32 flag_bits) {
     saved = flag_bits;
     flag_bits &= 1;
     if (flag_bits != 0) {
-        if ((g_ScenarioState.unk_08 & 0x2) != (g_EncounterSteps & 0x2)) {
+        if ((g_ScenarioState.last_encounter_steps & 0x2) != (g_EncounterSteps & 0x2)) {
             count = value_a->move_timer;
             if (count < 0xFAu) {
                 value_a->move_timer = (count + 1u);

@@ -53,7 +53,7 @@ u32 g_LogoStreamOffsets[884] = {
 };
 
 /* 0x801D8BB0 */
-u_long     D_801D8BB0        = 0x0002d78c;
+u32        D_801D8BB0        = 0x0002d78c;
 static u32 s_gap_801D8BB4[4] = {
     0x0002dc0f,
     0x0002dc4b,

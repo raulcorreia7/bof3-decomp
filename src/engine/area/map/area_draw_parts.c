@@ -169,7 +169,7 @@ MATCH void func_801576FC(u8* record) {
                 i += 2;
                 break;
             case 2:
-                cells                    = (u32*)(MAP_BUNDLE_BASE + 0x30) + row * g_AreaMapBundle.width;
+                cells                    = (u32*)AREA_MAP_CELLS + row * g_AreaMapBundle.width;
                 slot                     = (u32*)(column * 4 + (u32)cells);
                 *slot                    = entry[cond + 1].word;
                 g_AreaCameraRefreshCount = 2;
@@ -310,7 +310,7 @@ MATCH void Area_CellDrawSides(u8* record, s32 cell_x, s32 cell_y) {
         count = 2;
         side  = (type - 4) * 2;
     }
-    row     = (AreaCellCorners*)(MAP_BUNDLE_BASE + 0x30) + cell_y * g_AreaMapBundle.width;
+    row     = AREA_MAP_CELLS + cell_y * g_AreaMapBundle.width;
     cell    = (AreaCellCorners*)(cell_x * 4 + (u32)row);
     cell_x  = ((cell_x - 128) << 7) - 64;
     v[0].vx = v[2].vx = cell_x;
@@ -355,14 +355,14 @@ MATCH void Area_CellDrawSides(u8* record, s32 cell_x, s32 cell_y) {
 MATCH void Area_BundleRunOpcodes(void) {
     u8* record;
 
-    record     = (u8*)MAP_BUNDLE_BASE + g_AreaMapBundle.opcode_list_offset * 4;
+    record     = AREA_MAP_BYTES + g_AreaMapBundle.opcode_list_offset * 4;
     D_8014933C = g_ScenarioState.flags_01 & 0x1;
     while (*(u32*)record != 0) {
         g_BundleOpcodes[record[3] & 0x3F](record);
         record += record[2] * 4;
     }
     Area_PaletteCycle();
-    record = (u8*)MAP_BUNDLE_BASE + g_AreaMapBundle.object_list_28 * 4;
+    record = AREA_MAP_BYTES + g_AreaMapBundle.object_list_28 * 4;
     while (*(u32*)record != 0) {
         func_801576FC(record);
         record += *(u16*)(record + 2) * 4 + 4;
@@ -551,7 +551,7 @@ MATCH void Area_BundleRunRecords(void) {
     u8* record;
 
     if ((g_AreaDrawFlags & AREA_DRAW_CELL_LAYERS) != 0) {
-        record = (u8*)MAP_BUNDLE_BASE + g_AreaMapBundle.record_list_offset * 4;
+        record = AREA_MAP_BYTES + g_AreaMapBundle.record_list_offset * 4;
         while (*(u32*)record != 0) {
             g_BundleRecordOpcodes[record[3] & 0x7F](record);
             record += record[2] * 4;
@@ -725,8 +725,8 @@ MATCH void func_80158940(void* obj) {
     cursor++;
     for (i = 0; i < count; i++) {
         j      = 0;
-        flag   = &g_Game.members[0].unk_29;
-        marker = &g_Game.members[0].status.unk_12C[0];
+        flag   = &g_Game.members[0].draw_layer;
+        marker = &g_Game.members[0].status.stat_multipliers[0];
         x      = cursor->rect >> 24;
         y      = cursor->rect >> 16;
         width  = (cursor->rect >> 9) & 0x7F;
@@ -787,7 +787,7 @@ MATCH void Area_CellIndex(void) {
         } while (column >= 0);
     }
 
-    record = (u8*)MAP_BUNDLE_BASE + g_AreaMapBundle.cell_record_offset * 4;
+    record = AREA_MAP_BYTES + g_AreaMapBundle.cell_record_offset * 4;
     if (*(u32*)record != 0) {
         table         = (u8*)&g_AreaCellGrid;
         origin_x      = g_AreaMap.tile_origin_x;

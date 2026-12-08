@@ -151,7 +151,7 @@ MATCH static void func_801F3228(void) {
     u8     cell;
     u32    row;
     u32    col;
-    u32    palette;
+    uptr   palette;
     u16*   colors;
 
     if (g_AreaCameraMoving == 0) {
@@ -166,7 +166,7 @@ MATCH static void func_801F3228(void) {
         do {
             cell      = SELF(Actor)->clut_select;
             row       = (cell >> 3) * AREA_PALETTE_ROW;
-            palette   = (u32)g_AreaPaletteCopy + row;
+            palette   = (uptr)g_AreaPaletteCopy + row;
             col       = (cell & 7) * AREA_PALETTE_UNIT;
             colors    = (u16*)(col + palette);
             colors[i] = 0;
@@ -180,7 +180,7 @@ MATCH static void func_801F3228(void) {
 }
 
 /* Keeps the store's palette address terms materialising in retail's order. */
-static inline u32 Area_PaletteAddr(u32 base, u32 offset) {
+static inline uptr Area_PaletteAddr(uptr base, uptr offset) {
     return base + offset;
 }
 
@@ -190,29 +190,29 @@ MATCH void func_801F3318(void) {
     u16  color_a;
     u16  color_b;
     u8   index;
-    u32  work;
+    uptr work;
     int  mirror;
     u8   cell;
     u32  row;
     u32  col;
-    u32  palette;
-    u32  srow;
+    uptr palette;
+    uptr srow;
     u16* faded;
-    u32  rowbase;
+    uptr rowbase;
     u32  coloff;
 
     SELF(Actor)->counter--;
     if (SELF(Actor)->counter != 0) {
         cell    = SELF(Actor)->clut_select;
         row     = (cell >> 3) * AREA_PALETTE_ROW;
-        palette = (u32)g_AreaPaletteArena + row;
+        palette = (uptr)g_AreaPaletteArena + row;
         col     = (cell & 7) * AREA_PALETTE_UNIT;
         colors  = (u16*)(col + palette);
         index   = SELF(Actor)->param.value;
         color_a = (colors[index] & 0x7BDE) >> 1;
         color_b = (colors[31 - index] & 0x7BDE) >> 1;
     } else {
-        rowbase = (u32)g_AreaPaletteArena + ((SELF(Actor)->clut_select >> 3) * AREA_PALETTE_ROW);
+        rowbase = (uptr)g_AreaPaletteArena + ((SELF(Actor)->clut_select >> 3) * AREA_PALETTE_ROW);
         coloff  = (SELF(Actor)->clut_select & 7) * AREA_PALETTE_UNIT;
         faded   = (u16*)(coloff + rowbase);
         index   = SELF(Actor)->param.value;
@@ -220,7 +220,7 @@ MATCH void func_801F3318(void) {
         mirror  = 31 - index;
         color_b = faded[mirror];
     }
-    work                            = (u32)g_AreaPaletteCopy;
+    work                            = (uptr)g_AreaPaletteCopy;
     srow                            = Area_PaletteAddr(work, (SELF(Actor)->clut_select >> 3) * AREA_PALETTE_ROW);
     entry                           = (u16*)Area_PaletteAddr((SELF(Actor)->clut_select & 7) * AREA_PALETTE_UNIT, srow);
     entry[SELF(Actor)->param.value] = color_a;
@@ -246,7 +246,7 @@ MATCH static void func_801F3504(void) {
         g_ScriptVars[3]      = 1;
         SELF(Actor)->vars[1] = 0;
         g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
-        g_CurrentActor->unk_7E += 1;
+        g_CurrentActor->script_cursor += 1;
         Game_ClearScriptActive();
     }
     func_801F2ED4(SELF(Actor)->counter * 0xA, 0xFF);

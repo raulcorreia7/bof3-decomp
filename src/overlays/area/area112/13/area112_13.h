@@ -56,22 +56,12 @@ extern AnswerCell D_801F4908[4];
 /* The first four answer flags, cleared by the low four mask bits and set by the high four. */
 extern u8         D_801F4928[4];
 
-/* A cell and the reach around it on each axis. */
-typedef struct CellZone {
-    /* 0x00 */ u8 x;
-    /* 0x01 */ u8 y;
-    /* 0x02 */ u8 reach_x;
-    /* 0x03 */ u8 reach_y;
-} CellZone;
-
-ASSERT_SIZE(CellZone, 0x04);
-
 /* The height-table byte offset as the scalar retail reads: one lui per access.
  * Same cell as AreaMapBundle.height_offset. */
 /* D_8010402A */
-extern u16      g_AreaMapHeightOffset;
-/* The four zones Area_IsMemberNearBoxes tests the party against. */
-extern CellZone D_801F492C[4];
+extern u16          g_AreaMapHeightOffset;
+/* The four zones Area_IsMemberNearBoxes tests the party against: cell (x, y) and reach (w, h). */
+extern AreaCellRect D_801F492C[4];
 
 void Area_ActorSnapToGround(void);
 void Area_DrawActorLightPillar(void);

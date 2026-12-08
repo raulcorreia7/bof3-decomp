@@ -163,21 +163,21 @@ MATCH static void BMagic_ReviveSparkLaunch(void) {
         if (SELF(PartyMember)->param.timer == 0) {
             SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x01));
         }
-        SELF(PartyMember)->vars[0]          = 8;
-        angle                               = &g_ScratchPad.cells.halves[2];
-        phase                               = SELF(PartyMember)->param.timer & 0xF;
-        *angle                              = phase << 8;
-        SELF(PartyMember)->pos.x.fixed      = g_BattleEffectBattler->pos.x.fixed + rsin(phase << 8) * SELF(PartyMember)->vars[0];
-        SELF(PartyMember)->pos.y.fixed      = g_BattleEffectBattler->pos.y.fixed + rcos(*angle) * SELF(PartyMember)->vars[0];
-        SELF(PartyMember)->pos.z.fixed      = g_BattleEffectBattler->pos.z.fixed + 0x800000;
-        speed                               = (RANDOM_MASK(3) << 20) + 0x200000;
-        SELF(PartyMember)->vars[2]          = speed;
-        SELF(PartyMember)->vars[5]          = speed / 16;
-        SELF(PartyMember)->tint.bytes.rgb.r = (RANDOM_MASK(7)) + 6;
-        SELF(PartyMember)->tint.bytes.rgb.g = (RANDOM_MASK(7)) + 6;
-        SELF(PartyMember)->tint.bytes.rgb.b = (RANDOM_MASK(7)) + 6;
-        SELF(PartyMember)->arg.count        = 0;
-        SELF(PartyMember)->timer            = 16;
+        SELF(PartyMember)->vars[0]     = 8;
+        angle                          = &g_ScratchPad.cells.halves[2];
+        phase                          = SELF(PartyMember)->param.timer & 0xF;
+        *angle                         = phase << 8;
+        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + rsin(phase << 8) * SELF(PartyMember)->vars[0];
+        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + rcos(*angle) * SELF(PartyMember)->vars[0];
+        SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + 0x800000;
+        speed                          = (RANDOM_MASK(3) << 20) + 0x200000;
+        SELF(PartyMember)->vars[2]     = speed;
+        SELF(PartyMember)->vars[5]     = speed / 16;
+        SELF(PartyMember)->tint.rgb.r  = (RANDOM_MASK(7)) + 6;
+        SELF(PartyMember)->tint.rgb.g  = (RANDOM_MASK(7)) + 6;
+        SELF(PartyMember)->tint.rgb.b  = (RANDOM_MASK(7)) + 6;
+        SELF(PartyMember)->arg.count   = 0;
+        SELF(PartyMember)->timer       = 16;
         SELF(PartyMember)->header.step += 1;
     }
 }

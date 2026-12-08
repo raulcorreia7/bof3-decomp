@@ -219,7 +219,7 @@ MATCH static void Shop_DrawItems(MenuListPanel* panel) {
         }
 
         TEXT_Format(g_UITextFormatBuffer, D_801D0E88, price);
-        if (index == panel->unk_0C) {
+        if (index == panel->cursor) {
             if (color == UI_TEXT_NORMAL) {
                 UI_IconDraw((u16)(panel->pos.x + SHOP_ITEM_LIST_ICON_X), (u16)(y + SHOP_ITEM_LIST_TEXT_DY), D_801E5E0C[(u8)icon], SHOP_ITEM_ICON_DIMMED);
                 UI_TextDraw(panel->pos.x + SHOP_ITEM_LIST_NAME_X, y, UI_TEXT_DIM, (u8)Game_ReadCommand(resource), resource);
@@ -231,7 +231,7 @@ MATCH static void Shop_DrawItems(MenuListPanel* panel) {
         UI_IconDraw((u16)(panel->pos.x + SHOP_ITEM_LIST_ICON_X), (u16)(y + SHOP_ITEM_LIST_TEXT_DY), D_801E5E0C[(u8)icon], dim);
         UI_TextDraw(panel->pos.x + SHOP_ITEM_LIST_NAME_X, y, color, (u8)Game_ReadCommand(resource), resource);
         UI_TextDrawGlyphString(panel->pos.x + SHOP_ITEM_LIST_PRICE_X, y + SHOP_ITEM_LIST_TEXT_DY, color, g_UITextFormatBuffer);
-        if (index == panel->unk_0C) {
+        if (index == panel->cursor) {
             y += SHOP_ITEM_LIST_SELECTED_RISE;
         }
         y += SHOP_ITEM_LIST_ROW_HEIGHT;

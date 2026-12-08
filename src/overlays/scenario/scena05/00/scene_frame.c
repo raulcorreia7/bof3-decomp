@@ -102,7 +102,7 @@ MATCH static void Scene_DrawAuraRing(s32 x, s32 y, s32 z, u16 angle) {
     u32      outer_color;
     POLY_G4* prim;
 
-    GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_UI, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x3C0, 0) & 0xFFFF);
+    GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_UI, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y) & 0xFFFF);
     Camera_SetMatrix(&matrix);
 
     outer_color = 0x80;

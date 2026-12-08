@@ -43,11 +43,11 @@ MATCH static void Battle_GeneIconStart(void) {
         PartyMember* record;
         Actor*       other;
 
-        record                      = SELF(PartyMember);
-        record->unk_2B              = 0;
-        other                       = SELF(Actor);
-        record->unk_2C.signed_value = 2;
-        other->mirror               = 0;
+        record                              = SELF(PartyMember);
+        record->rotation                    = 0;
+        other                               = SELF(Actor);
+        record->script_section.signed_value = 2;
+        other->mirror                       = 0;
     }
     record                               = SELF(PartyMember);
     first                                = *(volatile u8*)&record->param.vars;
@@ -60,7 +60,7 @@ MATCH static void Battle_GeneIconStart(void) {
     record->header.mode                  = count + 1;
     ptr                                  = SELF(PartyMember);
     record->screen_y.value               = (second / 3 * 0x10 & 0x1FE0) + (0x30 + label);
-    Script_Select(ptr->unk_4B);
+    Script_Select(ptr->script_record);
     Area_AddActor();
 }
 
@@ -147,21 +147,21 @@ MATCH static void func_800AD71C(void) {
     s16                   label;
     u8                    count;
 
-    SELF(Actor)->draw_layer   = 1;
-    SELF(PartyMember)->unk_25 = 0x1E;
-    SELF(PartyMember)->unk_26 = 0;
-    SELF(PartyMember)->unk_24 = 0x80;
-    SELF(PartyMember)->unk_27 = 0x1B;
-    SELF(Actor)->palette_8bit = 1;
+    SELF(Actor)->draw_layer         = 1;
+    SELF(PartyMember)->sheet_page   = 0x1E;
+    SELF(PartyMember)->sheet_row    = 0;
+    SELF(PartyMember)->active_flags = 0x80;
+    SELF(PartyMember)->clut_select  = 0x1B;
+    SELF(Actor)->palette_8bit       = 1;
     {
         PartyMember* record;
         PartyMember* other;
 
-        record                      = SELF(PartyMember);
-        record->unk_2B              = 0;
-        other                       = SELF(PartyMember);
-        record->unk_2C.signed_value = 2;
-        other->unk_2A               = 0;
+        record                              = SELF(PartyMember);
+        record->rotation                    = 0;
+        other                               = SELF(PartyMember);
+        record->script_section.signed_value = 2;
+        other->mirror                       = 0;
     }
     record                 = SELF(PartyMember);
     record->pos.z.fixed    = 0;
@@ -244,25 +244,25 @@ MATCH static void func_800ADA4C(void) {
     u8*  row;
     u8   slot;
 
-    SELF(Actor)->draw_layer   = 1;
-    SELF(PartyMember)->unk_25 = 0x1E;
-    SELF(PartyMember)->unk_26 = 0;
-    SELF(PartyMember)->unk_24 = 0x80;
-    SELF(PartyMember)->unk_27 = 0x1B;
-    SELF(Actor)->palette_8bit = 1;
-    work                      = SELF(PartyMember);
-    work->unk_2B              = 0;
-    next                      = SELF(PartyMember);
-    work->unk_2C.signed_value = 2;
-    next->unk_2A              = 0;
-    work                      = SELF(PartyMember);
-    work->unk_4B              = 0xFF;
-    slotp                     = SELF(PartyMember);
-    work->pos.z.fixed         = 0;
-    pair                      = &D_801485CA;
-    base                      = (u8*)g_BattleTargetRows;
-    row                       = base + ((*pair + slotp->arg.count) * 4);
-    slot                      = row[slotp->timer];
+    SELF(Actor)->draw_layer           = 1;
+    SELF(PartyMember)->sheet_page     = 0x1E;
+    SELF(PartyMember)->sheet_row      = 0;
+    SELF(PartyMember)->active_flags   = 0x80;
+    SELF(PartyMember)->clut_select    = 0x1B;
+    SELF(Actor)->palette_8bit         = 1;
+    work                              = SELF(PartyMember);
+    work->rotation                    = 0;
+    next                              = SELF(PartyMember);
+    work->script_section.signed_value = 2;
+    next->mirror                      = 0;
+    work                              = SELF(PartyMember);
+    work->script_record               = 0xFF;
+    slotp                             = SELF(PartyMember);
+    work->pos.z.fixed                 = 0;
+    pair                              = &D_801485CA;
+    base                              = (u8*)g_BattleTargetRows;
+    row                               = base + ((*pair + slotp->arg.count) * 4);
+    slot                              = row[slotp->timer];
     if (slot != GAME_NONE) {
         Script_Select(slot);
     }

@@ -114,13 +114,13 @@ MATCH static void BMagic_HowlingChildStart(void) {
         SELF(PartyMember)->pos.y.fixed = g_Game.members[SELF(PartyMember)->param.timer].pos.y.fixed;
         SELF(PartyMember)->pos.z.fixed = g_Game.members[SELF(PartyMember)->param.timer].pos.z.fixed;
     }
-    SELF(PartyMember)->scale.x = COORD_ONE;
-    SELF(PartyMember)->scale.y = COORD_ONE;
-    SELF(PartyMember)->unk_48  = 2;
-    SELF(PartyMember)->vars[0] = -0xC60;
-    SELF(PartyMember)->vars[1] = 0x1080;
-    SELF(PartyMember)->vars[3] = 0x60;
-    SELF(PartyMember)->vars[4] = -0x80;
+    SELF(PartyMember)->scale.x    = COORD_ONE;
+    SELF(PartyMember)->scale.y    = COORD_ONE;
+    SELF(PartyMember)->scale_flag = 2;
+    SELF(PartyMember)->vars[0]    = -0xC60;
+    SELF(PartyMember)->vars[1]    = 0x1080;
+    SELF(PartyMember)->vars[3]    = 0x60;
+    SELF(PartyMember)->vars[4]    = -0x80;
     SELF(PartyMember)->header.step++;
 }
 

@@ -101,10 +101,10 @@ MATCH static void func_801F2DE0(void) {
         do {
             address = column_offset << 3;
             col++;
-            slot_offset                          = address + offset;
-            address                              = address + base;
-            *(u8**)(D_80142CC4 + slot_offset)    = (u8*)(offset + address);
-            *(u_long*)(D_80142CC0 + slot_offset) = 0;
+            slot_offset                       = address + offset;
+            address                           = address + base;
+            *(u8**)(D_80142CC4 + slot_offset) = (u8*)(offset + address);
+            *(u32*)(D_80142CC0 + slot_offset) = 0;
             column_offset += 2;
         } while (col < 2);
         row++;
@@ -138,7 +138,7 @@ MATCH static void func_801F2DE0(void) {
             g_ScratchPadVectors[0].vx = (x << 7) - (AREA_CELL_ORIGIN + AREA_CELL_HALF);
             g_ScratchPadVectors[0].vy = (y << 7) - (AREA_CELL_ORIGIN + AREA_CELL_HALF);
             cell_index                = ((block & 0xF0) | (y & 0xF)) * 0x60 + (((block & 0xF) << 4) | (x & 0xF));
-            rec                       = (s8*)(MAP_BUNDLE_BASE + AREA_MAP_BUNDLE_SIZE + cell_index * 4);
+            rec                       = (s8*)&AREA_MAP_CELLS[cell_index];
             D_1F800010                = rec;
             g_ScratchPadVectors[0].vz = -(rec[0] * 16);
             gte_ldv0(&g_ScratchPadVectors[0]);
@@ -165,17 +165,13 @@ MATCH static void func_801F2DE0(void) {
             prim                      = (POLY_FT4*)(g_GfxBufferIndex * sizeof(POLY_FT4) + (u32)cells);
             *(long*)&prim->x0         = *(long*)D_1F800034;
             g_ScratchPadVectors[1].vx = (ux = g_ScratchPadVectors[0].vx) + 0x80;
-            D_1F80001C.vy = uy        = g_ScratchPadVectors[0].vy;
-            corner                    = D_1F800010;
-            D_1F80001C.vz             = -(((*(long*)corner << 16) >> 24) * 16);
-            g_ScratchPadVectors[2].vx = ux;
-            g_ScratchPadVectors[2].vy = uy + 0x80;
-            g_ScratchPadVectors[2].vz = -(corner[2] * 16);
+            D_1F80001C.vy = uy = g_ScratchPadVectors[0].vy;
+            corner             = D_1F800010;
+            D_1F80001C.vz      = -(((*(long*)corner << 16) >> 24) * 16);
+            setVector(&g_ScratchPadVectors[2], ux, uy + 0x80, -(corner[2] * 16));
             /* The far corner reads the first corner's x again. */
-            ux                        = g_ScratchPadVectors[0].vx;
-            g_ScratchPadVectors[3].vx = ux + 0x80;
-            g_ScratchPadVectors[3].vy = uy + 0x80;
-            g_ScratchPadVectors[3].vz = -(corner[3] * 16);
+            ux = g_ScratchPadVectors[0].vx;
+            setVector(&g_ScratchPadVectors[3], ux + 0x80, uy + 0x80, -(corner[3] * 16));
             gte_ldv3c(&g_ScratchPadVectors[1]);
             gte_rtpt();
 
@@ -194,7 +190,7 @@ MATCH static void Area_CellSetTexture(s32 texture, POLY_FT4* prim) {
     prim->b0    = 0x80;
     prim->g0    = 0x80;
     prim->r0    = 0x80;
-    prim->clut  = (((texture >> 24) & 0xF) + 0x1E3) << 6;
+    prim->clut  = getClut(0, ((texture >> 24) & 0xF) + 0x1E3);
     prim->tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256);
     setUVWH(prim, (texture & 0xF) << 4, texture & 0xF0, 0xF, 0xF);
 }
@@ -232,7 +228,7 @@ MATCH static void Area_DesertMapSkyFollow(void) {
     u8*      script;
     s16*     out;
 
-    script = &g_Game.members[0].unk_4B;
+    script = &g_Game.members[0].script_record;
     if (SELF(Actor)->script_record != *script) {
         Script_Request(*script);
         SELF(Actor)->script_record = *script;
@@ -242,14 +238,14 @@ MATCH static void Area_DesertMapSkyFollow(void) {
     }
 
     if (g_AreaSceneMode == 1) {
-        SELF(Actor)->tint.steps.delta.r = 0x7F;
-        SELF(Actor)->tint.steps.delta.g = -0x80;
-        SELF(Actor)->tint.steps.delta.b = -0x80;
-        g_AreaSceneMode                 = 0;
+        SELF(Actor)->tint.delta.r = 0x7F;
+        SELF(Actor)->tint.delta.g = -0x80;
+        SELF(Actor)->tint.delta.b = -0x80;
+        g_AreaSceneMode           = 0;
     } else {
-        SELF(Actor)->tint.steps.delta.r = 0;
-        SELF(Actor)->tint.steps.delta.g = 0;
-        SELF(Actor)->tint.steps.delta.b = 0;
+        SELF(Actor)->tint.delta.r = 0;
+        SELF(Actor)->tint.delta.g = 0;
+        SELF(Actor)->tint.delta.b = 0;
     }
 
     vertex                    = g_ScratchPadVectors;
@@ -346,8 +342,7 @@ MATCH static void Area_DesertMapSkyDraw(void) {
     SetTile(tile);
     PSX_SET_SEMI_TRANSPARENT(tile);
     setXY0(tile, 0, 0x32);
-    tile->w = 0x140;
-    tile->h = 0x28;
+    setWH(tile, 0x140, 0x28);
     setRGB0(tile, 0xFF, 0xFF, 0xFF);
     Area_ReservePrimBytes(sizeof(TILE));
 
@@ -481,11 +476,8 @@ MATCH static void Area_DesertMapSkyDrawStars(s32 scale) {
     tile = GFX_CURSOR(TILE_1);
     SetTile1(tile);
     PSX_SET_SEMI_TRANSPARENT(tile);
-    tile->x0 = (((g_AreaCameraAngle.vz + ANGLE_45) & 0xFFFu) * 5) >> 4;
-    tile->y0 = 0x2D;
-    tile->r0 = ((scale << 8) - scale) / 128;
-    tile->g0 = (RANDOM_MASK(0x7F)) * scale / 128;
-    tile->b0 = (RANDOM_MASK(0x7F)) * scale / 128;
+    setXY0(tile, (((g_AreaCameraAngle.vz + ANGLE_45) & 0xFFFu) * 5) >> 4, 0x2D);
+    setRGB0(tile, ((scale << 8) - scale) / 128, (RANDOM_MASK(0x7F)) * scale / 128, (RANDOM_MASK(0x7F)) * scale / 128);
     Area_ReservePrimBytes(sizeof(TILE_1));
     Area_DesertMapSkyDrawTwinkle(tile);
 
@@ -497,9 +489,7 @@ MATCH static void Area_DesertMapSkyDrawStars(s32 scale) {
         SetTile1(tile);
         PSX_SET_SEMI_TRANSPARENT(tile);
         tile->x0 = (((g_AreaCameraAngle.vz + ANGLE_90) & 0xFFFu) * 5) >> 4;
-        tile->r0 = ((scale << 8) - scale) / 128;
-        tile->g0 = (RANDOM_MASK(0x7F)) * scale / 128;
-        tile->b0 = (RANDOM_MASK(0x7F)) * scale / 128;
+        setRGB0(tile, ((scale << 8) - scale) / 128, (RANDOM_MASK(0x7F)) * scale / 128, (RANDOM_MASK(0x7F)) * scale / 128);
         Area_ReservePrimBytes(sizeof(TILE_1));
         Area_DesertMapSkyDrawTwinkle(tile);
     }
@@ -519,9 +509,7 @@ MATCH static void Area_DesertMapSkyDrawStars(s32 scale) {
         SetTile1(tile);
         PSX_SET_SEMI_TRANSPARENT(tile);
         tile->x0 = (((g_AreaCameraAngle.vz - ANGLE_45) * 5) >> 4) + (COORD_INT(g_AreaScrollTargetCoordY) - 0x1480) / 17;
-        tile->r0 = ((rand() + 0x80) & BYTE_MASK) * scale / 128;
-        tile->g0 = ((rand() + 0x80) & BYTE_MASK) * scale / 128;
-        tile->b0 = ((rand() + 0x80) & BYTE_MASK) * scale / 128;
+        setRGB0(tile, ((rand() + 0x80) & BYTE_MASK) * scale / 128, ((rand() + 0x80) & BYTE_MASK) * scale / 128, ((rand() + 0x80) & BYTE_MASK) * scale / 128);
         Area_ReservePrimBytes(sizeof(TILE_1));
         Area_DesertMapSkyDrawTwinkle(tile);
     }
@@ -546,9 +534,7 @@ MATCH static void Area_DesertMapSkyDrawStars(s32 scale) {
             PSX_SET_SEMI_TRANSPARENT(tile);
             angle    = g_AreaCameraAngle.vz + ratan2(cy - 0x1380, x - 0x1480) + 0x633;
             tile->x0 = ((angle & ANGLE_MASK) * 5 >> 4) - step;
-            tile->r0 = (RANDOM_MASK(0x7F)) * scale / 128;
-            tile->g0 = (RANDOM_MASK(0x7F)) * scale / 128;
-            tile->b0 = ((scale << 8) - scale) / 128;
+            setRGB0(tile, (RANDOM_MASK(0x7F)) * scale / 128, (RANDOM_MASK(0x7F)) * scale / 128, ((scale << 8) - scale) / 128);
             Area_ReservePrimBytes(sizeof(TILE_1));
         }
         step += 0xA;
@@ -726,9 +712,8 @@ MATCH void Area_DesertMapLeaderProject(void) {
     long depth;
     long flag;
 
-    g_ScratchPadVectors[0].vx = (s16)(((((g_AreaScrollTargetX - 1) & 0xFFFFFF) + 1) >> 9) - AREA_CELL_ORIGIN);
-    g_ScratchPadVectors[0].vy = (s16)(((((g_AreaScrollTargetY - 1) & 0xFFFFFF) + 1) >> 9) - AREA_CELL_ORIGIN);
-    g_ScratchPadVectors[0].vz = -COORD_INT(SELF(Actor)->pos.z) / 2;
+    setVector(&g_ScratchPadVectors[0], (s16)(((((g_AreaScrollTargetX - 1) & 0xFFFFFF) + 1) >> 9) - AREA_CELL_ORIGIN), (s16)(((((g_AreaScrollTargetY - 1) & 0xFFFFFF) + 1) >> 9) - AREA_CELL_ORIGIN),
+              -COORD_INT(SELF(Actor)->pos.z) / 2);
     RotTransPers(&g_ScratchPadVectors[0], (long*)D_1F800034, &depth, &flag);
 
     flags                 = g_SaveData.scene_flag_rows[SCENARIO_DESERT_OF_DEATH];
@@ -956,7 +941,7 @@ MATCH static void Area_DesertMapStepArrive(void) {
                 g_SaveData.return_point.facing = (SELF(Actor)->direction + D_801F62F0[RANDOM_MASK(3)]) & 0xF;
                 Game_RequestAreaChange(g_GameEntryAreaId, g_GameEntryPosX, g_GameEntryPosY, g_GameEntryFacing);
             } else if (!GAME_SCRIPT_ACTIVE()) {
-                if (!(g_Game.walk_flags & AREA_WALK_ENTRY_PENDING) && (g_Game.input & (g_InputMasks[FIELD_INPUT_INTERACT] | 0xB000)) != 0) {
+                if (!(g_Game.walk_flags & AREA_WALK_ENTRY_PENDING) && (g_Game.input & (g_InputMasks[FIELD_INPUT_INTERACT] | PADLup | PADLright | PADLleft)) != 0) {
                     Area_DesertMapLeaderControl();
                     return;
                 }

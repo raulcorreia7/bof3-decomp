@@ -81,15 +81,15 @@ MATCH static void Scene_Scenario15PillarUpdate(void) {
 
 /* func_801D0EF0 */
 MATCH static void Scene_Scenario15PillarStart(void) {
-    SELF(Actor)->pos.x.fixed        = g_Game.members[2].pos.x.fixed;
-    SELF(Actor)->pos.y.fixed        = g_Game.members[2].pos.y.fixed;
-    SELF(Actor)->pos.z.fixed        = TO_COORD(Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed));
-    SELF(Actor)->vel.x              = SELF(Actor)->pos.x.fixed;
-    SELF(Actor)->vel.y              = SELF(Actor)->pos.y.fixed;
-    SELF(Actor)->vel.z              = SELF(Actor)->pos.z.fixed;
-    SELF(Actor)->tint.steps.delta.r = 0;
-    SELF(Actor)->tint.steps.delta.g = -0x80;
-    SELF(Actor)->timer              = 0x20;
+    SELF(Actor)->pos.x.fixed  = g_Game.members[2].pos.x.fixed;
+    SELF(Actor)->pos.y.fixed  = g_Game.members[2].pos.y.fixed;
+    SELF(Actor)->pos.z.fixed  = TO_COORD(Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed));
+    SELF(Actor)->vel.x        = SELF(Actor)->pos.x.fixed;
+    SELF(Actor)->vel.y        = SELF(Actor)->pos.y.fixed;
+    SELF(Actor)->vel.z        = SELF(Actor)->pos.z.fixed;
+    SELF(Actor)->tint.delta.r = 0;
+    SELF(Actor)->tint.delta.g = -0x80;
+    SELF(Actor)->timer        = 0x20;
     SELF(Actor)->header.mode++;
 }
 
@@ -99,7 +99,7 @@ MATCH static void Scene_Scenario15PillarRise(void) {
 
     work = SELF(Actor);
     work->pos.z.fixed += 0x800000;
-    Scene_Scenario15PillarDraw(&work->pos, &work->vel.x, work->tint.bytes.rgb.r, work->tint.bytes.rgb.g);
+    Scene_Scenario15PillarDraw(&work->pos, &work->vel.x, work->tint.rgb.r, work->tint.rgb.g);
     if (g_ScriptVars[0] == 0xB) {
         SELF(Actor)->header.mode += 1;
     }
@@ -312,7 +312,7 @@ MATCH static void Scene_Scenario15SparkDraw(SpriteSpark* spark) {
     PSX_SET_SEMI_TRANSPARENT(dot);
     setXY0(dot, xy.vx, xy.vy);
     if (spark->blink != 0) {
-        setRGB0(dot, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
+        PSX_SET_NEUTRAL_RGB(dot);
     } else {
         setRGB0(dot, 128, 0, 0);
     }

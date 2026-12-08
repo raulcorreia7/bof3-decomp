@@ -7,13 +7,13 @@ static inline void GFX_DrawTintLayer(u32 layer, s32 tpage) {
     GFX_AddDitheredDrawMode(layer, tpage);
     tile = (TILE*)g_GfxPrimCursor;
     SetTile(tile);
-    tile->r0 = SELF(Actor)->tint.bytes.rgb.r;
-    tile->g0 = SELF(Actor)->tint.bytes.rgb.g;
-    blue     = SELF(Actor)->tint.bytes.rgb.b;
+    tile->r0 = SELF(Actor)->tint.rgb.r;
+    tile->g0 = SELF(Actor)->tint.rgb.g;
+    blue     = SELF(Actor)->tint.rgb.b;
     setXY0(tile, 0, 0);
     setWH(tile, SCREEN_WIDTH, SCREEN_HEIGHT);
     tile->b0 = blue;
-    SetSemiTrans(tile, 1);
+    PSX_SET_SEMI_TRANSPARENT(tile);
     SetShadeTex(tile, 0);
     GFX_AddPrim(layer, sizeof(TILE));
 }

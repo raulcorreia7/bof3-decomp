@@ -150,16 +150,14 @@ MATCH static void SYS_ResetDisplayFrame(struct GfxFrame* frame) {
     ClearOTagR(frame->ot, GFX_LAYER_COUNT);
     draw       = &frame->draw;
     draw->isbg = 1;
-    draw->r0   = 0;
-    draw->g0   = 0;
-    draw->b0   = 0;
+    setRGB0(draw, 0, 0, 0);
 }
 
 /* Loads and transfers control to LOGO.EXE, then restores the boot rendering path after the loaded executable returns. */
 /* func_8014AEE0 */
 MATCH static void SYS_StartLogo(void) {
-    u_long* ordering_table;
-    u_long* text_addr;
+    u32* ordering_table;
+    u32* text_addr;
 
     SYS_LoadExe(g_LogoExePath);
 
@@ -229,7 +227,7 @@ MATCH static void SYS_PrepareFrame(void) {
     ordering        = g_GfxOTHeads;
     buffer_index    = g_GfxBufferIndex;
     packet          = (u8*)g_GfxLayerLinks;
-    g_GfxPrimCursor = MEM_PTR(u8, 0x80020000u + ((buffer_index * 9) << 12));
+    g_GfxPrimCursor = MEM_PTR(u8, PSX_ARENA_GFX_PRIM) + ((buffer_index * 9) << 12);
     /* The paired no-op increments keep the counter live across the store; a plain while strength-reduces to a countdown and loses the retail shape. */
     while (index < 8) {
         index++;
@@ -265,7 +263,7 @@ MATCH static void SYS_LinkOT(void) {
     packet         = (u8*)g_GfxLayerLinks;
     work_offset    = 0x70;
     do {
-        AddPrims((u_long*)((u8*)g_GfxCurrentBuffer + work_offset), (void*)((g_GfxBufferIndex << 5) + (u32)packet), *ordering_table);
+        AddPrims((u32*)((u8*)g_GfxCurrentBuffer + work_offset), (void*)((g_GfxBufferIndex << 5) + (u32)packet), *ordering_table);
         ordering_table++;
         index++;
         packet += 4;
@@ -328,17 +326,17 @@ MATCH static void SYS_ThreadStopAll(void) {
 /* Displays the boot exception register dump and loops forever updating the double-buffered debug screen. */
 /* func_8014B3C4 */
 MATCH static void SYS_ShowException(void) {
-    u32*         exception_frame;
-    Cpy16*       src;
-    Cpy16*       dest;
-    Cpy16*       end;
-    u32          saved_context[48];
-    u32          exception_code;
-    u32*         exception_pc;
-    unsigned int i;
-    s16          y;
-    u8           x_value;
-    s16          x_label;
+    u32*   exception_frame;
+    Cpy16* src;
+    Cpy16* dest;
+    Cpy16* end;
+    u32    saved_context[48];
+    u32    exception_code;
+    u32*   exception_pc;
+    u32    i;
+    s16    y;
+    u8     x_value;
+    s16    x_label;
 
     exception_frame = **(u32***)0x108;
     src             = (Cpy16*)exception_frame;

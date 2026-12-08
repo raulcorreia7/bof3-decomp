@@ -28,24 +28,24 @@ MATCH void Game_BattleQueueEncounterTurns(void) {
 
 /* func_801BEE5C */
 MATCH bool Game_BattleLoadPartyScripts(void) {
-    s32  slot;
-    s32  off;
-    u8   count;
-    s32  initial_count;
-    s32  phase2_count;
-    s32  index;
-    s32  type;
-    u8   sel;
-    s32  scan;
-    u16  flags;
-    u8*  rec;
-    u8*  phase2_rec;
-    u8*  phase2_base;
-    u8*  tbl;
-    u8*  base;
-    u16* source;
-    u16* destination;
-    s32  neg;
+    s32          slot;
+    s32          off;
+    u8           count;
+    s32          initial_count;
+    s32          phase2_count;
+    s32          index;
+    s32          type;
+    u8           sel;
+    s32          scan;
+    u16          flags;
+    PartyMember* rec;
+    u8*          phase2_rec;
+    u8*          phase2_base;
+    u8*          tbl;
+    u8*          base;
+    u16*         source;
+    u16*         destination;
+    s32          neg;
     /* FAKE: unused frame, 24 bytes. */
     FAKE_STACK_PADS(u8, 24);
 
@@ -73,23 +73,23 @@ scan_loop:
     slot = 0;
     off  = 0;
     do {
-        rec            = (u8*)g_Game.members + off;
+        rec            = (PartyMember*)((u8*)g_Game.members + off);
         g_Game.current = rec;
         SELF_SET(rec);
-        type  = rec[0x13C];
+        type  = rec->character_index;
         flags = g_SaveData.characters[type].status;
         if ((flags & 0x4000) != 0) {
-            Script_Stage(rec[0x4B], 0, MEM_PTR(u8, BATTLE_SCRIPT_TABLE), 0xA00);
+            Script_Stage(rec->script_record, 0, MEM_PTR(u8, BATTLE_SCRIPT_TABLE), 0xA00);
             SELF(Actor)->param.value = 0;
         } else {
-            sel = rec[0x08];
+            sel = rec->facing;
             if ((sel & BYTE_MASK) == s_BattleScrollFacings[g_Battle.scroll_dir]) {
-                if (rec[0x0B] != 0) {
+                if (rec->param.vars != 0) {
                     Script_Stage(sel, 0, MEM_PTR(u8, BATTLE_SCRIPT_TABLE), 0xA00);
                     SELF(Actor)->param.value = 0;
                 }
             } else {
-                rec[0x08] = (sel + rec[0x0B]) & 0x7;
+                rec->facing = (sel + rec->param.vars) & 0x7;
                 Script_Stage(SELF(Actor)->direction, 0, MEM_PTR(u8, BATTLE_SCRIPT_TABLE), 0xA00);
             }
             Script_AnimStepLoop();
@@ -125,11 +125,11 @@ phase2:
         } while (index < 32);
         off += BATTLE_PARTY_STRIDE;
         Actor_SetSemiTransparent();
-        SELF(Actor)->param.value      = 0;
-        SELF(Actor)->tint.bytes.rgb.r = neg;
-        SELF(Actor)->tint.bytes.rgb.g = neg;
-        SELF(Actor)->tint.bytes.rgb.b = neg;
-        SELF(Actor)->tint.bytes.flags = 1;
+        SELF(Actor)->param.value    = 0;
+        SELF(Actor)->tint.rgb.r     = neg;
+        SELF(Actor)->tint.rgb.g     = neg;
+        SELF(Actor)->tint.rgb.b     = neg;
+        SELF(Actor)->tint.rgb.flags = 1;
         slot++;
     } while (slot < g_Game.party_size);
     return 1;
@@ -195,8 +195,8 @@ MATCH bool Game_BattleWalkMembersIn(void) {
                 SELF(Actor)->header.flags &= ~ACTOR_FLAG_SEMI_TRANSPARENT;
                 SELF(Actor)->param.value = 0;
                 ACTOR_CLEAR_TINT();
-                SELF(Actor)->tint.bytes.flags = 0;
-                SELF(Actor)->param.value      = 2;
+                SELF(Actor)->tint.rgb.flags = 0;
+                SELF(Actor)->param.value    = 2;
             }
         }
         Script_AnimStepLoop();
@@ -471,8 +471,8 @@ MATCH void Game_BattlePlaceFieldMembers(void) {
             member      = &g_Game.members[i];
             g_GameState = member;
             SELF_SET(member);
-            SELF(Actor)->direction    = s_BattleScrollFacings[g_Battle.scroll_dir];
-            SELF(PartyMember)->unk_29 = 6;
+            SELF(Actor)->direction        = s_BattleScrollFacings[g_Battle.scroll_dir];
+            SELF(PartyMember)->draw_layer = 6;
             if (i != 0) {
                 SELF(PartyMember)->fade.vars = 0;
                 SELF(PartyMember)->pad_06    = SELF(PartyMember)->slot - 1;
@@ -603,8 +603,8 @@ MATCH void Game_SpawnParty(u32 entry_x, u32 entry_y, u32 entry_facing) {
         } else if (LOBU(g_GameRequestFlags) & 0x40) {
             Party_MemberLoadSprite(g_Game.members[0].chr.character_id, 0);
         } else if (LOHU(g_GameAreaId) == AREA_ID_DESERT_OF_DEATH_MAP) {
-            g_Game.members[0].unk_2B = 0;
-            *(s32*)&D_80145F00       = 0;
+            g_Game.members[0].rotation = 0;
+            *(s32*)&D_80145F00         = 0;
         }
     } else {
         g_Game.party_size = Party_CountOrder(PARTY_ORDER_FIELD);
@@ -684,7 +684,7 @@ MATCH void func_801C05AC(void) {
             g_Game.members[0].header.mode = 9;
         } else {
             for (i = 0; i < g_PartySize; i++) {
-                g_Game.members[i].unk_29 = 6;
+                g_Game.members[i].draw_layer = 6;
             }
         }
         for (i = 0; i < g_PartySize; i++) {

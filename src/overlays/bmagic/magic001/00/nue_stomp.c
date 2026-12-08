@@ -78,9 +78,9 @@ MATCH static void BMagic_NueStompStart(void) {
     g_BattleEffects[index & BYTE_MASK].effect_type  = 73;
     g_BattleEffects[index & BYTE_MASK].arg.count    = 0;
     g_BattleEffects[index & BYTE_MASK].target.party = work;
-    SELF(PartyMember)->unk_27                       = Battle_CopyCellPalette(g_BattleEffectBattler);
-    SELF(PartyMember)->unk_28                       = g_BattleEffectBattler->unk_28;
-    SELF(PartyMember)->unk_24                       = g_BattleEffectBattler->unk_24;
+    SELF(PartyMember)->clut_select                  = Battle_CopyCellPalette(g_BattleEffectBattler);
+    SELF(PartyMember)->palette_8bit                 = g_BattleEffectBattler->palette_8bit;
+    SELF(PartyMember)->active_flags                 = g_BattleEffectBattler->active_flags;
     Battle_SetCellPaletteStp(SELF(PartyMember));
     g_BattleEffectBattler->header.flags |= PARTY_MEMBER_FLAG_HANDLER_BUSY;
     SELF(PartyMember)->header.mode += 1;
@@ -111,9 +111,9 @@ MATCH static void BMagic_NueStompChildRun(void) {
 /* func_801EF0E8 */
 MATCH static void BMagic_NueStompChildBegin(void) {
     Battle_RequestScriptForEnemy(g_Battle.active_battler, 10U);
-    SELF(PartyMember)->unk_27    = g_BattleEffectBattler->unk_27;
-    SELF(PartyMember)->arg.count = 0;
-    SELF(PartyMember)->timer     = 0;
+    SELF(PartyMember)->clut_select = g_BattleEffectBattler->clut_select;
+    SELF(PartyMember)->arg.count   = 0;
+    SELF(PartyMember)->timer       = 0;
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -222,10 +222,10 @@ MATCH static void BMagic_NueStompChildLand(void) {
     if (Script_AnimStepOnce() & BYTE_MASK) {
         Battle_MarkDamaged(g_Battle.target_selector);
         SELF(PartyMember)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
-        SELF(PartyMember)->tint.bytes.flags = 1;
-        SELF(PartyMember)->tint.bytes.rgb.r = 0;
-        SELF(PartyMember)->tint.bytes.rgb.g = 0;
-        SELF(PartyMember)->tint.bytes.rgb.b = 0;
+        SELF(PartyMember)->tint.rgb.flags = 1;
+        SELF(PartyMember)->tint.rgb.r     = 0;
+        SELF(PartyMember)->tint.rgb.g     = 0;
+        SELF(PartyMember)->tint.rgb.b     = 0;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -236,13 +236,13 @@ MATCH static void BMagic_NueStompChildDim(void) {
     PartyMember* source;
     s8           count;
 
-    count = SELF(PartyMember)->tint.bytes.rgb.r;
+    count = SELF(PartyMember)->tint.rgb.r;
     if (count != -0x80) {
-        SELF(PartyMember)->tint.bytes.rgb.r = count - 0x10;
-        SELF(PartyMember)->tint.bytes.rgb.g -= 16;
-        SELF(PartyMember)->tint.bytes.rgb.b -= 16;
+        SELF(PartyMember)->tint.rgb.r = count - 0x10;
+        SELF(PartyMember)->tint.rgb.g -= 16;
+        SELF(PartyMember)->tint.rgb.b -= 16;
     }
-    if ((s8)SELF(PartyMember)->tint.bytes.rgb.r == -128) {
+    if ((s8)SELF(PartyMember)->tint.rgb.r == -128) {
         work   = SELF(PartyMember);
         source = g_BattleEffectBattler;
         WorldPos_Copy(&work->pos, &source->pos);
@@ -306,9 +306,9 @@ MATCH static void BMagic_NueStompJumpStart(void) {
     g_BattleEffects[index & BYTE_MASK].effect_type  = 79;
     g_BattleEffects[index & BYTE_MASK].arg.count    = 0;
     g_BattleEffects[index & BYTE_MASK].target.party = work;
-    SELF(PartyMember)->unk_27                       = Battle_CopyCellPalette(g_BattleEffectBattler);
-    SELF(PartyMember)->unk_28                       = g_BattleEffectBattler->unk_28;
-    SELF(PartyMember)->unk_24                       = g_BattleEffectBattler->unk_24;
+    SELF(PartyMember)->clut_select                  = Battle_CopyCellPalette(g_BattleEffectBattler);
+    SELF(PartyMember)->palette_8bit                 = g_BattleEffectBattler->palette_8bit;
+    SELF(PartyMember)->active_flags                 = g_BattleEffectBattler->active_flags;
     Battle_SetCellPaletteStp(SELF(PartyMember));
     Battle_ClearCellPaletteEntry(g_Self);
     g_BattleEffectBattler->header.flags |= PARTY_MEMBER_FLAG_HANDLER_BUSY;
@@ -349,11 +349,11 @@ MATCH static void BMagic_NueStompJumpChildRun(void) {
 
 /* func_801EFBEC */
 MATCH static void BMagic_NueStompJumpChildBegin(void) {
-    SELF(PartyMember)->unk_27    = g_BattleEffectBattler->unk_27;
-    SELF(PartyMember)->vars[2]   = 0x100;
-    SELF(PartyMember)->vars[5]   = -0x10;
-    SELF(PartyMember)->arg.count = 0;
-    SELF(PartyMember)->timer     = 16;
+    SELF(PartyMember)->clut_select = g_BattleEffectBattler->clut_select;
+    SELF(PartyMember)->vars[2]     = 0x100;
+    SELF(PartyMember)->vars[5]     = -0x10;
+    SELF(PartyMember)->arg.count   = 0;
+    SELF(PartyMember)->timer       = 16;
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -434,17 +434,17 @@ MATCH static void BMagic_NueStompJumpChildDim(void) {
     s8           count;
     u8           timer;
 
-    count = SELF(PartyMember)->tint.bytes.rgb.r;
+    count = SELF(PartyMember)->tint.rgb.r;
     if (count != -0x80) {
-        SELF(PartyMember)->tint.bytes.rgb.r = count - 0x10;
-        SELF(PartyMember)->tint.bytes.rgb.g -= 16;
-        SELF(PartyMember)->tint.bytes.rgb.b -= 16;
+        SELF(PartyMember)->tint.rgb.r = count - 0x10;
+        SELF(PartyMember)->tint.rgb.g -= 16;
+        SELF(PartyMember)->tint.rgb.b -= 16;
     }
     timer = SELF(PartyMember)->timer;
     if (timer != 0) {
         SELF(PartyMember)->timer = timer - 2;
     }
-    if ((s8)SELF(PartyMember)->tint.bytes.rgb.r == -128) {
+    if ((s8)SELF(PartyMember)->tint.rgb.r == -128) {
         work   = SELF(PartyMember);
         source = g_BattleEffectBattler;
         WorldPos_Copy(&work->pos, &source->pos);

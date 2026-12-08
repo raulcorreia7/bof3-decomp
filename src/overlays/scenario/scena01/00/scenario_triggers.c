@@ -221,9 +221,9 @@ MATCH static void Scene_StartMcneilTalk(Actor* actor) {
     g_ScriptVars[1]        = 0;
     g_ScriptVars[2]        = 0;
     actor->header.mode     = 4;
-    actor->unk_7E          = 0;
+    actor->script_cursor   = 0;
     actor->move_timer      = 0;
-    actor->unk_77          = 10;
+    actor->script_index    = 10;
     SELF(Actor)->direction = g_Game.members[0].facing ^ 4;
     Script_DispatchSelector(SELF(Actor)->direction);
     SELF(Actor)->option_flags |= ACTOR_OPT_ROUTE_LOCKED;
@@ -236,7 +236,7 @@ MATCH static void Scene_PromptMcneilTalk(Actor* actor) {
     Game_SetScriptActive();
     actor->header.mode     = 4;
     actor->move_timer      = 0;
-    actor->unk_77          = 0xA;
+    actor->script_index    = 0xA;
     SELF(Actor)->direction = g_Game.members[0].facing ^ 0x4;
     Script_DispatchSelector(SELF(Actor)->direction);
     SELF(Actor)->option_flags |= ACTOR_OPT_ROUTE_LOCKED;
@@ -249,9 +249,9 @@ MATCH static void Scene_PromptMcneilTalk(Actor* actor) {
 MATCH static void Scene_StartGuardTalk(Actor* actor) {
     Game_SetScriptActive();
     actor->header.mode     = 4;
-    actor->unk_7E          = 0;
+    actor->script_cursor   = 0;
     actor->move_timer      = 0;
-    actor->unk_77          = 11;
+    actor->script_index    = 11;
     SELF(Actor)->direction = g_Game.members[0].facing ^ 4;
     Script_DispatchSelector(SELF(Actor)->direction);
     SELF(Actor)->option_flags |= ACTOR_OPT_ROUTE_LOCKED;
@@ -264,9 +264,9 @@ MATCH static void Scene_StartGuardTalk(Actor* actor) {
 MATCH static void Scene_ResumeGuardTalk(Actor* actor) {
     Game_SetScriptActive();
     actor->header.mode     = 4;
-    actor->unk_7E          = 0;
+    actor->script_cursor   = 0;
     actor->move_timer      = 0;
-    actor->unk_77          = 0xB;
+    actor->script_index    = 0xB;
     SELF(Actor)->direction = g_Game.members[0].facing ^ 0x4;
     Script_DispatchSelector(SELF(Actor)->direction);
     SELF(Actor)->option_flags |= ACTOR_OPT_ROUTE_LOCKED;

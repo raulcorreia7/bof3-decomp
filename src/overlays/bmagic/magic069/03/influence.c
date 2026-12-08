@@ -332,7 +332,7 @@ MATCH static void BMagic_InfluenceDrawMark(void) {
     setTPage(prim, TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 896, 256);
     setClut(prim, 32, 506);
     setUV4(prim, 0, 32, 64, 32, 0, SELF(PartyMember)->timer + 32, 64, SELF(PartyMember)->timer + 32);
-    setRGB0(prim, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
+    PSX_SET_NEUTRAL_RGB(prim);
     GFX_AddPrim(BMAGIC_LAYER_FOREGROUND, sizeof(POLY_FT4));
 }
 

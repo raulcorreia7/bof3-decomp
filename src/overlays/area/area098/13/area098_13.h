@@ -84,17 +84,8 @@ void        func_801F5580(s32 spin);
 extern void Area_DeisBurstDrawShards(void);
 
 /* One row of the screen-capture table: the region the trail dots copy from. */
-typedef struct CaptureRect {
-    u16 x; /* 0x0 */
-    u16 y; /* 0x2 */
-    s16 w; /* 0x4 */
-    s16 h; /* 0x6 */
-} CaptureRect;
-
-ASSERT_SIZE(CaptureRect, 8);
-
-extern CaptureRect D_801F5F58[];
-extern u8          D_801F6520;
+extern RectU16 D_801F5F58[];
+extern u8      D_801F6520;
 
 void Area_UpdateSpawn(void);
 

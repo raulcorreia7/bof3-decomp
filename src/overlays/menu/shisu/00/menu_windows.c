@@ -198,13 +198,13 @@ MATCH static void func_801D835C(MenuChoicePanel* panel) {
     } while (n < 10);
     x = (u16)panel->pos.vx + 0x4E;
     UI_TextDraw((x - strlen(g_MenuAbilityListNames[panel->group_first]) * 4), (panel->pos.vy + 7), UI_TEXT_NORMAL, MENU_LABEL_LENGTH, g_MenuAbilityListNames[panel->group_first]);
-    UI_SpriteDrawRun(panel->pos.vx, panel->pos.vy, (panel->unk_09 & MENU_LIST_FLAG_TAB_2) ? g_MenuListTab2OnSprites : g_MenuListTab2OffSprites, UI_SPRITE_ALT_PAGE);
-    UI_SpriteDrawRun(panel->pos.vx, panel->pos.vy, (panel->unk_09 & MENU_LIST_FLAG_TAB_1) ? g_MenuListTab1OnSprites : g_MenuListTab1OffSprites, UI_SPRITE_ALT_PAGE);
-    flags = panel->unk_09;
+    UI_SpriteDrawRun(panel->pos.vx, panel->pos.vy, (panel->flags & MENU_LIST_FLAG_TAB_2) ? g_MenuListTab2OnSprites : g_MenuListTab2OffSprites, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDrawRun(panel->pos.vx, panel->pos.vy, (panel->flags & MENU_LIST_FLAG_TAB_1) ? g_MenuListTab1OnSprites : g_MenuListTab1OffSprites, UI_SPRITE_ALT_PAGE);
+    flags = panel->flags;
     if (!(flags & MENU_LIST_FRAME_MASK)) {
-        panel->unk_09 = 0;
+        panel->flags = 0;
     } else {
-        panel->unk_09 = flags - MENU_LIST_FRAME_STEP;
+        panel->flags = flags - MENU_LIST_FRAME_STEP;
     }
     for (n = 0; n < 10; n++) {
         UI_SpriteDraw(panel->pos.vx + (n + 5) * 8, panel->pos.vy, UI_SPRITE_FRAME_TOP_EDGE, UI_SPRITE_ALT_PAGE);

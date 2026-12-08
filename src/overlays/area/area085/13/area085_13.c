@@ -21,9 +21,9 @@ MATCH void Area_AngelTowerGarrFightFadeStart(void) {
     SELF(Actor)->header.mode = 1;
     SELF(Actor)->header.step = 0;
     work                     = SELF(Actor);
-    work->tint.bytes.rgb.b   = 0;
-    work->tint.bytes.rgb.g   = 0;
-    work->tint.bytes.rgb.r   = 0;
+    work->tint.rgb.b         = 0;
+    work->tint.rgb.g         = 0;
+    work->tint.rgb.r         = 0;
     Area_DrawScreenTint();
     Area_GarrFightRedrawSprites();
 }
@@ -32,9 +32,9 @@ MATCH void Area_AngelTowerGarrFightFadeStart(void) {
 MATCH static void Area_GarrFightFlashFadeIn(void) {
     SELF(Actor)->timer -= 1;
     if (SELF(Actor)->timer != 0) {
-        SELF(Actor)->tint.bytes.rgb.r += 4;
-        SELF(Actor)->tint.bytes.rgb.g += 4;
-        SELF(Actor)->tint.bytes.rgb.b += 4;
+        SELF(Actor)->tint.rgb.r += 4;
+        SELF(Actor)->tint.rgb.g += 4;
+        SELF(Actor)->tint.rgb.b += 4;
     } else {
         SELF(Actor)->timer       = 12;
         SELF(Actor)->header.mode = 3;
@@ -47,9 +47,9 @@ MATCH static void Area_GarrFightFlashFadeIn(void) {
 MATCH static void Area_AngelTowerGarrFightFadeStep(void) {
     SELF(Actor)->timer -= 1;
     if (SELF(Actor)->timer != 0) {
-        SELF(Actor)->tint.bytes.rgb.r -= 4;
-        SELF(Actor)->tint.bytes.rgb.g -= 4;
-        SELF(Actor)->tint.bytes.rgb.b -= 4;
+        SELF(Actor)->tint.rgb.r -= 4;
+        SELF(Actor)->tint.rgb.g -= 4;
+        SELF(Actor)->tint.rgb.b -= 4;
     } else {
         SELF(Actor)->timer       = 12;
         SELF(Actor)->header.mode = 3;
@@ -105,8 +105,8 @@ MATCH static void Area_GarrFightRedrawSprites(void) {
         }
         i += 1;
     } while ((i & BYTE_MASK) < 0x1EU);
-    g_Self                   = (Actor*)&g_Game;
-    g_Game.members[0].unk_29 = 5;
+    g_Self                       = (Actor*)&g_Game;
+    g_Game.members[0].draw_layer = 5;
     Area_AddGridActor();
     g_Self = actor;
 }
@@ -140,7 +140,7 @@ MATCH static void Area_GarrFightBlinkStart(void) {
     g_Actors[SELF(Actor)->vars[1]].header.flags = ACTOR_FLAG_IN_USE;
     work                                        = g_Self;
     if (work->param.value != 0) {
-        selector = g_Game.members[0].unk_4B;
+        selector = g_Game.members[0].script_record;
     } else {
         selector = g_Actors[2].script_record;
     }
@@ -166,7 +166,7 @@ MATCH static void Area_GarrFightBlinkStart(void) {
     g_Actors[work->vars[0]].pos.z.fixed = g_Actors[work->vars[1]].pos.z.fixed = g_Game.members[0].pos.z.fixed;
     g_Actors[work->vars[0]].header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
     g_Actors[SELF(Actor)->vars[1]].header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
-    g_Actors[SELF(Actor)->vars[0]].tint.bytes.flags = g_Actors[SELF(Actor)->vars[1]].tint.bytes.flags = 0;
+    g_Actors[SELF(Actor)->vars[0]].tint.rgb.flags = g_Actors[SELF(Actor)->vars[1]].tint.rgb.flags = 0;
     GFX_PaletteAllocFade(&g_Actors[work->vars[0]], 15, 0, 0, 1);
     GFX_PaletteAllocFade(&g_Actors[work->vars[1]], 0, 0, 15, 1);
     SELF(Actor)->timer       = 4;
@@ -350,7 +350,7 @@ MATCH static void Area_AngelTowerGarrFightFadePalette(s32 delta) {
         *dest = (*src & PSX_COLOR_STP_BIT) | (b << 0xA) | (g << 5) | r;
         dest += 1;
         src += 1;
-    } while ((s32)dest < (s32)0x80038600);
+    } while ((sptr)dest < (sptr)MEM_PTR(u16, AREA_PALETTE_WORK + 7 * AREA_PALETTE_ROW));
     g_GfxPalettePending = 1;
 }
 

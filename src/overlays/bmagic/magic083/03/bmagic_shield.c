@@ -323,7 +323,7 @@ MATCH static void BMagic_SetXFixed(s32 radius) {
                SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.halves[0]),
                SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin((i + 1) << 9), g_ScratchPad.cells.halves[0]),
                SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos((i + 1) << 9), g_ScratchPad.cells.halves[0]));
-        setRGB0(poly, 0x80, 0x80, 0x80);
+        PSX_SET_NEUTRAL_RGB(poly);
         setRGB1(poly, 1, 1, 1);
         setRGB2(poly, 1, 1, 1);
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_G3));

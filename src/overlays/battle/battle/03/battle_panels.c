@@ -231,7 +231,7 @@ MATCH void Battle_DrawEnemyPanel(s16 x, s16 y, s32 slot) {
     Battle_DrawTile((s16)(x + 6), (s16)(y + 0xB), 9, 0, 0);
     Battle_DrawFrameBevel(x, y, BATTLE_BEVEL_ENEMY_TOP, 0);
     Battle_DrawFrameBevel(x, (s16)(y + 0x13), BATTLE_BEVEL_ENEMY_BOTTOM, 0);
-    if (g_BattleEnemyBattlers[index].unk_7F == 1) {
+    if (g_BattleEnemyBattlers[index].identified == 1) {
         Battle_DrawGaugeBar((s16)(x + 6), (s16)(y + 0xA), g_UIPanelCurrent->v.gauge.hp_bar, g_UIPanelCurrent->flags, 1);
     } else {
         Battle_DrawSmallNumber((s16)(x + 0x24), (s16)(y + 0xC), 0, 0xFFFF);
@@ -275,7 +275,7 @@ MATCH void Battle_DrawEnemyNamePanel(s32 x, s32 y, s32 slot) {
     Battle_DrawFrameBevel(x, (y + 0x13), BATTLE_BEVEL_ENEMY_BOTTOM, 1);
     panel_x = x;
     panel_y = y;
-    if (g_BattleEnemyBattlers[index].unk_7F == 1) {
+    if (g_BattleEnemyBattlers[index].identified == 1) {
         Battle_DrawGaugeBar((s16)(x + 6), (s16)(y + 0xA), (u16)g_UIPanelCurrent->v.gauge.hp_bar, (u16)g_UIPanelCurrent->flags, 1);
     } else {
         Battle_DrawSmallNumber((s16)(x + 0x24), (s16)(y + 0xC), 0, 0xFFFF);
@@ -386,6 +386,6 @@ MATCH void Battle_OpenPanel(void) {
     UI_PanelOpenTask(0u, 3u);
     D_80148332[0].mode_00 = 6;
     D_80148332[0].x_02    = 0x14;
-    D_80148332[0].unk_01  = 0;
+    D_80148332[0].state   = 0;
     D_80148332[0].y_04    = -0x16;
 }

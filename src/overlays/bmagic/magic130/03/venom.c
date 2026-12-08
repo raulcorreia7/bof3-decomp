@@ -67,34 +67,34 @@ MATCH static void BMagic_VenomSpriteStart(void) {
     u8           flag;
     s8           shade;
 
-    flag                      = 1;
-    shade                     = -0x80;
-    work                      = SELF(PartyMember);
-    work->screen_x.value      = 0xDC;
-    work->unk_25              = 0x1D;
-    next                      = SELF(PartyMember);
-    work->screen_y.value      = 0x6E;
-    next->unk_26              = 0;
-    SELF(PartyMember)->unk_27 = 0x1A;
-    SELF(PartyMember)->unk_28 = flag;
-    SELF(PartyMember)->unk_24 = 0x80;
+    flag                            = 1;
+    shade                           = -0x80;
+    work                            = SELF(PartyMember);
+    work->screen_x.value            = 0xDC;
+    work->sheet_page                = 0x1D;
+    next                            = SELF(PartyMember);
+    work->screen_y.value            = 0x6E;
+    next->sheet_row                 = 0;
+    SELF(PartyMember)->clut_select  = 0x1A;
+    SELF(PartyMember)->palette_8bit = flag;
+    SELF(PartyMember)->active_flags = 0x80;
     {
         PartyMember* task;
 
-        task          = SELF(PartyMember);
-        task->unk_48  = 0;
-        task->scale.x = COORD_ONE;
-        task->scale.y = COORD_ONE;
+        task             = SELF(PartyMember);
+        task->scale_flag = 0;
+        task->scale.x    = COORD_ONE;
+        task->scale.y    = COORD_ONE;
     }
     SELF(PartyMember)->header.flags |= 0x20;
-    SELF(PartyMember)->tint.bytes.flags = flag;
-    SELF(PartyMember)->tint.bytes.rgb.r = shade;
-    SELF(PartyMember)->tint.bytes.rgb.g = shade;
-    SELF(PartyMember)->tint.bytes.rgb.b = shade;
-    SELF(PartyMember)->unk_2A           = 0;
-    SELF(PartyMember)->unk_29           = 3;
-    SELF(PartyMember)->unk_2C.value     = 0;
-    SELF(PartyMember)->unk_2B           = flag;
+    SELF(PartyMember)->tint.rgb.flags       = flag;
+    SELF(PartyMember)->tint.rgb.r           = shade;
+    SELF(PartyMember)->tint.rgb.g           = shade;
+    SELF(PartyMember)->tint.rgb.b           = shade;
+    SELF(PartyMember)->mirror               = 0;
+    SELF(PartyMember)->draw_layer           = 3;
+    SELF(PartyMember)->script_section.value = 0;
+    SELF(PartyMember)->rotation             = flag;
     Script_Select(0);
     SELF(PartyMember)->arg.count = 0x3C;
     SELF(PartyMember)->timer     = 0xFF;
@@ -103,10 +103,10 @@ MATCH static void BMagic_VenomSpriteStart(void) {
 
 /* func_801EF10C */
 MATCH static void BMagic_VenomSpriteShadeUp(void) {
-    SELF(PartyMember)->tint.bytes.rgb.r += 8;
-    SELF(PartyMember)->tint.bytes.rgb.g += 8;
-    SELF(PartyMember)->tint.bytes.rgb.b += 8;
-    if ((s8)SELF(PartyMember)->tint.bytes.rgb.r == 0) {
+    SELF(PartyMember)->tint.rgb.r += 8;
+    SELF(PartyMember)->tint.rgb.g += 8;
+    SELF(PartyMember)->tint.rgb.b += 8;
+    if ((s8)SELF(PartyMember)->tint.rgb.r == 0) {
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -119,10 +119,10 @@ static void BMagic_VenomRingDrawBand(void);
 
 /* func_801EF1E0 */
 MATCH void BMagic_VenomSpriteFade(void) {
-    SELF(PartyMember)->tint.bytes.rgb.r -= 8;
-    SELF(PartyMember)->tint.bytes.rgb.g -= 8;
-    SELF(PartyMember)->tint.bytes.rgb.b -= 8;
-    if ((s8)SELF(PartyMember)->tint.bytes.rgb.r == -0x80) {
+    SELF(PartyMember)->tint.rgb.r -= 8;
+    SELF(PartyMember)->tint.rgb.g -= 8;
+    SELF(PartyMember)->tint.rgb.b -= 8;
+    if ((s8)SELF(PartyMember)->tint.rgb.r == -0x80) {
         g_BattleEffectBattler->param.timer -= 1;
         Effect_Reset();
     }

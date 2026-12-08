@@ -199,7 +199,7 @@ MATCH static void Area_RippleDrawRays(AreaRippleQuad* quad) {
         setXY0(prim, quad->x, quad->y);
         prim->x1      = quad->x + ((quad->radius * rcos(angle)) >> ((i & 1) + 12));
         LOH(prim->y1) = quad->y + ((quad->radius * rsin(angle)) >> ((i & 1) + 12));
-        setRGB0(prim, 0x80, 0x80, 0x80);
+        PSX_SET_NEUTRAL_RGB(prim);
         setRGB1(prim, 0, 0, 0);
         Area_CellAddPrim(D_801F53A0, D_801F53A4, 4, sizeof(LINE_G2));
         i++;
@@ -314,7 +314,7 @@ MATCH static void Area_DropDraw(s16* row) {
     prim->x0 = prim->x2 = (u16)row[0];
     /* Halfword stores, not members: the cell loads stay behind them. */
     LOH(prim->x1) = LOH(prim->x3) = (u16)row[0] + 2;
-    setRGB0(prim, 0x80, 0x80, 0x80);
+    PSX_SET_NEUTRAL_RGB(prim);
     Area_CellAddPrim(D_801F53A0, D_801F53A4, 4, sizeof(POLY_F4));
 }
 

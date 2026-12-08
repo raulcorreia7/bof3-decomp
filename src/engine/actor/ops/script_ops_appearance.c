@@ -75,13 +75,13 @@ MATCH u8 Script_OpsRunAppearance(ScriptState* sub, ScriptStream stream, u8 value
             } else {
                 *SELF(u8) &= ~ACTOR_FLAG_SEMI_TRANSPARENT;
             }
-            SELF(Actor)->tint.steps.flags = (code + sub->cursor)[1] & 3;
+            SELF(Actor)->tint.delta.flags = (code + sub->cursor)[1] & 3;
             sub->cursor += 1;
             break;
         case ACTOR_SCRIPT_APPEARANCE_ADD_TINT:
-            SELF(Actor)->tint.bytes.rgb.r += (code + sub->cursor)[1];
-            SELF(Actor)->tint.bytes.rgb.g += (code + sub->cursor)[2];
-            SELF(Actor)->tint.bytes.rgb.b += (code + sub->cursor)[3];
+            SELF(Actor)->tint.rgb.r += (code + sub->cursor)[1];
+            SELF(Actor)->tint.rgb.g += (code + sub->cursor)[2];
+            SELF(Actor)->tint.rgb.b += (code + sub->cursor)[3];
             sub->cursor += 3;
             break;
         case ACTOR_SCRIPT_APPEARANCE_ADD_SCALE_AND_MOVE:

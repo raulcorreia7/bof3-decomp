@@ -198,7 +198,7 @@ MATCH static void BMagic_WeretigerLoadForm(void) {
     BMagic_WeretigerDrawSprite(3, 2, battler->arg.count);
     BMagic_WeretigerDrawSprite(2, 1, battler->arg.count);
     g_Self = battler;
-    if (g_BattleEffectBattler->unk_2C.value == 0) {
+    if (g_BattleEffectBattler->script_section.value == 0) {
         value = EMI_SLOT_RTU00;
         if (g_BattleEffectBattler->facing < 2U) {
             value = EMI_SLOT_RTD00;

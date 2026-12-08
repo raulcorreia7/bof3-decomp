@@ -92,7 +92,9 @@ typedef struct SaveData {
     /* 0x678 */ u32              zenny;
     /* 0x67C */ DesertCrossing   desert;
     /* 0x680 */ PartyOrders      party;
-    /* 0x688 */ u8               unk_688[0x60];
+    /* 0x688 */ u8               unk_688[0x20];
+    /* 0x6A8 */ u32              learned_abilities[8];
+    /* 0x6C8 */ u32              identified_enemies[8];
     /* 0x6E8 */ GameClock        play_clock;
     /* 0x6EC */ u8               unk_6EC[0x20];
     /* 0x70C */ u8               fish_best_catch[FISHING_RECORD_COUNT];
@@ -109,20 +111,24 @@ typedef struct SaveData {
     /* 0x974 */ u8               inventory_counts[4][INV_SLOTS_PER_CATEGORY];
     /* 0xB74 */ u8               vital_item_ids[INV_VITAL_ITEM_SLOTS];
     /* 0xB94 */ u8               ability_stock[ABILITY_STOCK_SLOT_COUNT]; /* the abilities the party carries unequipped, packed to the front */
-    /* 0xC14 */ u8               unk_C14[0x5C];
+    /* 0xC14 */ u8               unk_C14[0x14];
+    /* 0xC28 */ u8               battle_target_rows[6][4];
+    /* 0xC40 */ u8               unk_C40[0x30];
     /* 0xC70 */ u32              found_genes; /* bit n set: the dragon gene of picker cell n is found (18 genes) */
     /* 0xC74 */ u8               unk_C74[8];
     /* 0xC7C */ GameClock        celerity_timer;
     /* 0xC80 */ GameClock        bonebreak_timer;
     /* 0xC84 */ u8               unk_C84[0x1C];
     /* 0xCA0 */ SaveSlotSummary  summary;
-    /* 0xCBC */ u8               unk_CBC[0x2E];
+    /* 0xCBC */ u16              input_masks[9];
+    /* 0xCCE */ u8               unk_CCE[0x1C];
     /* 0xCEA */ s8               fairy_count;        /* fairies living in the village */
     /* 0xCEB */ u8               fairy_job_progress; /* the village job step; the copy shop opens at 0xA */
     /* 0xCEC */ u8               fairy_culture;      /* the village culture level; the fairy code tests it against 7 */
     /* 0xCED */ u8               unk_CED[3];
     /* 0xCF0 */ FairyJob         fairy_jobs[FAIRY_JOB_COUNT];
-    /* 0xED0 */ u8               unk_ED0[0x1E0];
+    /* 0xED0 */ u8               fairy_rooms[16][4];
+    /* 0xF10 */ u8               unk_F10[0x1A0];
 } SaveData;
 
 ASSERT_OFFSET(SaveData, scene_event, 0x013);
@@ -183,5 +189,19 @@ enum {
 
 /* D_801448D8 */
 extern SaveData g_SaveData;
+
+/* The seven PsyQ memory-card event descriptors at 0x80145E14..0x80145E2F. */
+typedef struct SysCardEvents {
+    s32 software_io;      /* 0x00 - g_SysCardSoftwareIoEvent */
+    s32 software_timeout; /* 0x04 - g_SysCardSoftwareTimeoutEvent */
+    s32 software_new;     /* 0x08 - g_SysCardSoftwareNewEvent */
+    s32 software_error;   /* 0x0C - g_SysCardSoftwareErrorEvent */
+    s32 hardware_io;      /* 0x10 - g_SysCardHardwareIoEvent */
+    s32 hardware_timeout; /* 0x14 - g_SysCardHardwareTimeoutEvent */
+    s32 hardware_error;   /* 0x18 - g_SysCardHardwareErrorEvent */
+} SysCardEvents;
+
+ASSERT_OFFSET(SysCardEvents, hardware_io, 0x10);
+ASSERT_SIZE(SysCardEvents, 0x1C);
 
 #endif

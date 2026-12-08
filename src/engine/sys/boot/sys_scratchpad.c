@@ -119,12 +119,12 @@ MATCH s8 func_8015AD00(PanelSortItem* sort_list) {
 
             sort_list->work      = SELF(u8);
             sort_list->primitive = p;
-            setRGB0(&quad->ft4, SELF(Actor)->tint.bytes.rgb.r, SELF(Actor)->tint.bytes.rgb.g, SELF(Actor)->tint.bytes.rgb.b);
+            setRGB0(&quad->ft4, SELF(Actor)->tint.rgb.r, SELF(Actor)->tint.rgb.g, SELF(Actor)->tint.rgb.b);
             if ((SELF(Actor)->range_54.table[3] & 0x80) != 0) {
                 VectorNormalS(&normal, g_ScratchPadVectors);
-                color.r  = SELF(Actor)->tint.bytes.rgb.r;
-                color.g  = SELF(Actor)->tint.bytes.rgb.g;
-                color.b  = SELF(Actor)->tint.bytes.rgb.b;
+                color.r  = SELF(Actor)->tint.rgb.r;
+                color.g  = SELF(Actor)->tint.rgb.g;
+                color.b  = SELF(Actor)->tint.rgb.b;
                 color.cd = quad->ft4.code;
                 NormalColorCol(g_ScratchPadVectors, &color, (CVECTOR*)&quad->ft4.r0);
             }

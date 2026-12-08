@@ -14,7 +14,7 @@
         }                                                                                                 \
         g_SpawnedActors[SELF(Actor)->param.actor_slot].header.flags = 1;                                  \
         g_SpawnedActors[SELF(Actor)->param.actor_slot].type         = actor_type;                         \
-        g_SpawnedActors[SELF(Actor)->param.actor_slot].unk_06       = unk06;                              \
+        g_SpawnedActors[SELF(Actor)->param.actor_slot].area_slot    = unk06;                              \
         g_SpawnedActors[SELF(Actor)->param.actor_slot].vx           = 0;                                  \
         g_SpawnedActors[SELF(Actor)->param.actor_slot].selection    = (table)[g_PartyFieldOrder[member]]; \
         g_SpawnedActors[SELF(Actor)->param.actor_slot].screen_x     = SELF(Actor)->screen_x;              \

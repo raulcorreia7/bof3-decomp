@@ -529,7 +529,7 @@ MATCH static void Fairy_Commu01ConfirmRoom(void) {
                     if (g_SaveData.fairy_jobs[i].type == *rec) {
                         anchor                                   = COMMU_REQUEST_ANCHOR(rec);
                         g_SaveData.fairy_jobs[i].record_state    = 0;
-                        g_SaveData.fairy_jobs[i].unk_03          = 0;
+                        g_SaveData.fairy_jobs[i].copy_slot_state = 0;
                         g_SaveData.fairy_jobs[i].progress_anchor = anchor;
                     }
                 }
@@ -1046,15 +1046,14 @@ MATCH static void Fairy_DrawRoomIcon(s16 x, s16 y, u8 icon) {
     SPRT_16* sprite;
 
     page = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 896, 256);
-    GFX_SET_DRAW_MODE(page);
-    GFX_AddPrim(GFX_LAYER_UI, sizeof(DR_MODE));
+    GFX_ADD_DRAW_MODE(page);
 
     sprite = GFX_CURSOR(SPRT_16);
     SetSprt16(sprite);
     setXY0(sprite, x, y);
     setUV0(sprite, (icon % 10) * 16 + 0x50 - (icon / 10) * 0x30, (icon / 10) * 16 - 0x20);
-    sprite->clut = (g_FairyIconCluts[icon] >> 4) | 0x7840;
-    setRGB0(sprite, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
+    sprite->clut = getClut(g_FairyIconCluts[icon], 481);
+    PSX_SET_NEUTRAL_RGB(sprite);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT_16));
 }
 
@@ -1065,8 +1064,7 @@ MATCH static void Fairy_DrawPiece(s16 x, s16 y, u8 piece) {
     SPRT* sprite;
 
     page = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 896, 256);
-    GFX_SET_DRAW_MODE(page);
-    GFX_AddPrim(GFX_LAYER_UI, sizeof(DR_MODE));
+    GFX_ADD_DRAW_MODE(page);
 
     sprite = GFX_CURSOR(SPRT);
     SetSprt(sprite);
@@ -1074,7 +1072,7 @@ MATCH static void Fairy_DrawPiece(s16 x, s16 y, u8 piece) {
     setUV0(sprite, g_FairyPieces[piece].uv.u, g_FairyPieces[piece].uv.v);
     setWH(sprite, g_FairyPieces[piece].uv.w, g_FairyPieces[piece].uv.h);
     sprite->clut = getClut(g_FairyPieces[piece].clut_x, g_FairyPieces[piece].clut_y + 0x1E0);
-    setRGB0(sprite, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
+    PSX_SET_NEUTRAL_RGB(sprite);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT));
 }
 
@@ -1261,7 +1259,7 @@ MATCH static s32 Fairy_MoveJob(s32 ordinal_offset) {
             g_SaveData.fairy_jobs[slot].type            = D_801D4E28;
             anchor                                      = g_SaveData.battle_count;
             g_SaveData.fairy_jobs[slot].record_state    = 0;
-            g_SaveData.fairy_jobs[slot].unk_03          = 0;
+            g_SaveData.fairy_jobs[slot].copy_slot_state = 0;
             step                                        = D_801F294C - 1;
             g_SaveData.fairy_jobs[slot].progress_anchor = anchor;
             D_801F294C                                  = step;

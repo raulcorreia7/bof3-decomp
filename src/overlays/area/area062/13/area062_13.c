@@ -12,7 +12,7 @@ MATCH static void Area_StartPecoEvent(void) {
         actor                       = g_CurrentActor;
         g_SaveData.scene_event.mode = 0x2A;
         g_SaveData.scene_event.step = 0;
-        actor->unk_7E += 1;
+        actor->script_cursor += 1;
     }
 }
 

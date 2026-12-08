@@ -13,25 +13,25 @@ MATCH void Battle_CommandGridIconStart(void) {
     u8*          row;
     u8           slot;
 
-    SELF(PartyMember)->unk_29 = 1;
-    SELF(PartyMember)->unk_25 = 0x1E;
-    SELF(PartyMember)->unk_26 = 0;
-    SELF(PartyMember)->unk_24 = 0x80;
-    SELF(PartyMember)->unk_27 = 0x1B;
-    SELF(PartyMember)->unk_28 = 1;
-    work                      = SELF(volatile PartyMember);
-    work->unk_2B              = 0;
-    next                      = SELF(PartyMember);
-    work->unk_2C.signed_value = 2;
-    next->unk_2A              = 0;
-    work                      = SELF(volatile PartyMember);
-    work->unk_4B              = 0xFF;
-    slotp                     = SELF(PartyMember);
-    work->pos.z.fixed         = 0;
-    pair                      = &g_UIPanelTasks[19].u.battle.row_base;
-    base                      = (u8*)D_80145518;
-    row                       = base + ((*pair + slotp->arg.count) * 4);
-    slot                      = row[slotp->timer];
+    SELF(PartyMember)->draw_layer     = 1;
+    SELF(PartyMember)->sheet_page     = 0x1E;
+    SELF(PartyMember)->sheet_row      = 0;
+    SELF(PartyMember)->active_flags   = 0x80;
+    SELF(PartyMember)->clut_select    = 0x1B;
+    SELF(PartyMember)->palette_8bit   = 1;
+    work                              = SELF(volatile PartyMember);
+    work->rotation                    = 0;
+    next                              = SELF(PartyMember);
+    work->script_section.signed_value = 2;
+    next->mirror                      = 0;
+    work                              = SELF(volatile PartyMember);
+    work->script_record               = 0xFF;
+    slotp                             = SELF(PartyMember);
+    work->pos.z.fixed                 = 0;
+    pair                              = &g_UIPanelTasks[19].u.battle.row_base;
+    base                              = (u8*)D_80145518;
+    row                               = base + ((*pair + slotp->arg.count) * 4);
+    slot                              = row[slotp->timer];
     if (slot != GAME_NONE) {
         Script_Select(slot);
     }

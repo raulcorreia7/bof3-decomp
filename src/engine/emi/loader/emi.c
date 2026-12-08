@@ -299,7 +299,7 @@ MATCH void EMI_VABLoadBody(void) {
         SpuSetTransferMode(SPU_TRANSFER_BY_DMA);
         SsVabClose(g_EmiBanks[g_EmiEntryBank].vab_id);
         entry_index = g_EmiEntryBank;
-        if (SsVabOpenHeadSticky((unsigned char*)g_EmiBanks[entry_index].vab_header, g_EmiBanks[entry_index].vab_id, g_EmiBanks[entry_index].spu_address) == -1) {
+        if (SsVabOpenHeadSticky((u8*)g_EmiBanks[entry_index].vab_header, g_EmiBanks[entry_index].vab_id, g_EmiBanks[entry_index].spu_address) == -1) {
             g_EmiReadStatus   = 2;
             g_EmiStream.state = 0;
             return;
@@ -418,9 +418,9 @@ MATCH static void EMI_SectorCopy(void) {
 /* Selects the CD pause state and EMI phase 2, then clears its busy flag. */
 /* func_80162CD8 */
 MATCH void EMI_ArchiveEnd(void) {
-    g_EmiStream.cd_state = CD_STATE_PAUSE;
-    g_EmiStream.state    = 0;
-    g_EmiStream.unk_3B   = 2;
+    g_EmiStream.cd_state    = CD_STATE_PAUSE;
+    g_EmiStream.state       = 0;
+    g_EmiStream.pause_flags = 2;
 }
 
 /* Returns true only when the EXE-side EMI loader reached ready state 3. */
@@ -576,20 +576,19 @@ MATCH void EMI_SectorUploadImage(void) {
     u8  v;
     s16 h;
 
-    g_EmiUploadRect.w = 0x20;
-    g_EmiUploadRect.h = 0x20;
-    idxp              = &g_EmiStream.ring_index;
-    h                 = *idxp;
-    index             = h;
-    base              = (u8*)idxp + 0x30;
-    entry             = base;
+    setWH(&g_EmiUploadRect, 0x20, 0x20);
+    idxp  = &g_EmiStream.ring_index;
+    h     = *idxp;
+    index = h;
+    base  = (u8*)idxp + 0x30;
+    entry = base;
     entry += index << 2;
     v                 = entry[3];
     g_EmiUploadRect.x = (v << 5);
     h                 = (*(u16*)(entry + 2) & 0x3F);
     g_EmiUploadRect.y = (h << 5);
     if (((v << 5) < 0x3E9) && ((h << 5) < 0x1F5)) {
-        LoadImage(&g_EmiUploadRect, (u_long*)(g_EmiStream.ring_base + (index << 11)));
+        LoadImage(&g_EmiUploadRect, (u32*)(g_EmiStream.ring_base + (index << 11)));
     }
 }
 

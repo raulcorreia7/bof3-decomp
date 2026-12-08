@@ -7,9 +7,9 @@ static void Battle_StartFormRestore(void);
 
 /* func_801E7818 */
 MATCH void Battle_UpdateFormChange(void) {
-    BattleFormChangeStepHandlers table = g_BattleFormChangeStepHandlers;
+    StepHandlers5 table = g_BattleFormChangeStepHandlers;
 
-    table.modes[SELF(PartyMember)->header.mode]();
+    table.steps[SELF(PartyMember)->header.mode]();
 }
 
 /* sets the selected local record flag, advances its state, and moves
@@ -22,8 +22,8 @@ MATCH void Battle_StartFormChange(void) {
 
     selection = g_BattleEffectBattler->slot;
     g_Game.members[selection].u.turn.damage_flags.value |= BATTLER_DAMAGE_FORM_EFFECT_PLAYING;
-    g_BattleEffectBattler->unk_48 = 2u;
-    work                          = SELF(PartyMember);
+    g_BattleEffectBattler->scale_flag = 2u;
+    work                              = SELF(PartyMember);
     work->header.mode++;
 }
 
@@ -146,7 +146,7 @@ MATCH void Battle_RebuildFormBattler(void) {
     g_Game.members[SELF(PartyMember)->slot].sub.sub_step = 4;
     g_Game.members[SELF(PartyMember)->slot].pick.vars    = 1;
     g_Game.members[SELF(PartyMember)->slot].facing       = facing;
-    g_Game.members[SELF(PartyMember)->slot].unk_48       = 2;
+    g_Game.members[SELF(PartyMember)->slot].scale_flag   = 2;
     g_Game.members[SELF(PartyMember)->slot].scale.x      = 0;
     g_Game.members[SELF(PartyMember)->slot].u.turn.damage_flags.value |= BATTLER_DAMAGE_FORM_EFFECT_PLAYING;
     g_BattleEffects[SELF(PartyMember)->slot].pos.x.fixed = g_AreaEncounterPlacement.party[SELF(PartyMember)->slot].x.fixed;
@@ -174,11 +174,11 @@ MATCH void Battle_RebuildFormBattler(void) {
     Battle_StartStatusFade(g_Game.members[SELF(PartyMember)->slot].chr.status);
     GFX_PaletteUploadRows();
     if (g_Battle.flags & BATTLE_STATE_RELOAD_PARTY) {
-        D_801454F5[0] = g_Battle.unk_F4[0];
-        D_801454F6[0] = g_Battle.unk_F4[1];
+        D_801454F5[0] = g_Battle.saved_form_slot;
+        D_801454F6[0] = g_Battle.saved_form_sub;
     } else {
-        D_801454F5[SELF(PartyMember)->slot * 3] = g_Battle.unk_F4[0];
-        D_801454F6[SELF(PartyMember)->slot * 3] = g_Battle.unk_F4[1];
+        D_801454F5[SELF(PartyMember)->slot * 3] = g_Battle.saved_form_slot;
+        D_801454F6[SELF(PartyMember)->slot * 3] = g_Battle.saved_form_sub;
     }
     SELF_SET(saved);
     g_Battle.flags &= ~BATTLE_STATE_RELOAD_PARTY;
@@ -202,8 +202,8 @@ MATCH void Battle_EndFormChange(void) {
         stage->scale.x = step + 0x2000;
         return;
     }
-    stage->unk_48 = 0;
-    work          = g_BattleEffectBattler;
+    stage->scale_flag = 0;
+    work              = g_BattleEffectBattler;
     g_Game.members[work->slot].u.turn.damage_flags.value &= ~BATTLER_DAMAGE_FORM_EFFECT_PLAYING;
     g_Game.members[work->slot].u.turn.action_flags.value &=
         ~(BATTLER_ACTION_DRAGON_FORM | BATTLER_ACTION_ABILITY_ALT_POSE | BATTLER_ACTION_DRAGON_FORM_BERSERK | BATTLER_ACTION_DRAGON_FORM_CONTROLLED);
@@ -231,7 +231,7 @@ MATCH static void Battle_StartFormRestore(void) {
     g_Game.members[SELF(PartyMember)->slot].header.step  = 4;
     g_Game.members[SELF(PartyMember)->slot].sub.sub_step = 4;
     g_Game.members[SELF(PartyMember)->slot].pick.vars    = 1;
-    g_Game.members[SELF(PartyMember)->slot].unk_48       = 2;
+    g_Game.members[SELF(PartyMember)->slot].scale_flag   = 2;
     g_Game.members[SELF(PartyMember)->slot].scale.x      = 0;
     g_Game.members[SELF(PartyMember)->slot].u.turn.damage_flags.value |= BATTLER_DAMAGE_FORM_EFFECT_PLAYING;
     g_BattleEffects[SELF(PartyMember)->slot].pos.x.fixed = g_AreaEncounterPlacement.party[SELF(PartyMember)->slot].x.fixed;
@@ -281,7 +281,7 @@ MATCH static void Battle_EndFormRestore(void) {
         g_BattleEffectBattler->scale.x = scale + 0x2000;
         return;
     }
-    g_BattleEffectBattler->unk_48 = 0;
+    g_BattleEffectBattler->scale_flag = 0;
     g_Game.members[g_BattleEffectBattler->slot].u.turn.damage_flags.value &= ~BATTLER_DAMAGE_FORM_EFFECT_PLAYING;
     g_Game.members[g_BattleEffectBattler->slot].u.turn.action_flags.value &=
         ~(BATTLER_ACTION_DRAGON_FORM | BATTLER_ACTION_ABILITY_ALT_POSE | BATTLER_ACTION_DRAGON_FORM_BERSERK | BATTLER_ACTION_DRAGON_FORM_CONTROLLED);

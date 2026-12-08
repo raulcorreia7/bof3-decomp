@@ -75,17 +75,17 @@ MATCH static s32 func_801F2F34(void) {
     FAKE_REG(s32, base, "v1");
 
     Game_SetScriptActive();
-    record1              = g_ScriptWorkRecord;
-    request              = 4;
-    record1->header.mode = request;
-    record2              = g_ScriptWorkRecord;
-    base                 = (s32)g_Actors;
-    record2->unk_77      = 0;
+    record1               = g_ScriptWorkRecord;
+    request               = 4;
+    record1->header.mode  = request;
+    record2               = g_ScriptWorkRecord;
+    base                  = (s32)g_Actors;
+    record2->script_index = 0;
     /* FAKE: a block boundary keeps the g_Actors row materialized before the unk_77
      * store. */
     FAKE_ORDER_FENCE();
-    record         = g_ScriptWorkRecord;
-    record->unk_7E = 0;
+    record                = g_ScriptWorkRecord;
+    record->script_cursor = 0;
     AREA_WRITE_SCRIPT_RECORD_INDEX(record, base, part, step);
     step                             = 5;
     g_SaveData.scene_event.mode      = request;

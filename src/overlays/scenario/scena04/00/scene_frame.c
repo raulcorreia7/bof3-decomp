@@ -616,10 +616,10 @@ MATCH static void Scene_MomoTowerHandOver(void) {
             if (SYS_TestFlag(g_SceneFlags, 0xC) == 0) {
                 g_ScriptVarsWord = 0;
                 Area_ScrollStartRoute(0);
-                pad_flag = &g_Game.members[0].unk_24;
+                pad_flag = &g_Game.members[0].active_flags;
                 *pad_flag &= 0xDF;
-                g_Game.members[1].unk_24 &= 0xDF;
-                g_Game.members[2].unk_24 &= 0xDF;
+                g_Game.members[1].active_flags &= 0xDF;
+                g_Game.members[2].active_flags &= 0xDF;
                 /* kept: the slot index round-trips through the scratch word so each row address re-reads it; a local index drops 0xA8 bytes (0x418 vs 0x4C0) and typed g_SpawnedActors rows drop 0xC0. */
                 slot  = (u8*)&g_ScratchPad;
                 index = Actor_FindFreeSpawned();
@@ -694,16 +694,16 @@ MATCH void Scene_RunTowerVisit(void) {
             if (g_ScriptVars[0] != 2) {
                 break;
             }
-            slot                   = Actor_FindFreeSpawned();
-            g_ScenarioState.unk_03 = slot;
+            slot                              = Actor_FindFreeSpawned();
+            g_ScenarioState.staged_actor_slot = slot;
             if ((s8)slot != -1) {
-                g_SpawnedActors[(s8)slot].header.flags           = ACTOR_FLAG_IN_USE;
-                g_SpawnedActors[(s8)g_ScenarioState.unk_03].type = 0x29;
+                g_SpawnedActors[(s8)slot].header.flags                      = ACTOR_FLAG_IN_USE;
+                g_SpawnedActors[(s8)g_ScenarioState.staged_actor_slot].type = 0x29;
             }
             g_ScenarioState.sub_step = 4;
             break;
         case 4:
-            if ((g_SpawnedActors[(s8)g_ScenarioState.unk_03].header.flags & ACTOR_FLAG_IN_USE) != 0) {
+            if ((g_SpawnedActors[(s8)g_ScenarioState.staged_actor_slot].header.flags & ACTOR_FLAG_IN_USE) != 0) {
                 break;
             }
             g_ScenarioState.timer    = 0x1E;

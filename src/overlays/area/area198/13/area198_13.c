@@ -109,19 +109,19 @@ MATCH static void func_801F2FFC(void) {
     g_ScriptState->count++;
     work = SELF(Actor);
     if (COORD_INT(work->pos.z) < -0x280) {
-        tint_a = work->tint.steps.delta.r;
+        tint_a = work->tint.delta.r;
         if (tint_a >= -0x7F) {
-            work->tint.steps.delta.r = tint_a - 1;
-            work                     = SELF(Actor);
+            work->tint.delta.r = tint_a - 1;
+            work               = SELF(Actor);
         }
-        tint_b = work->tint.steps.delta.g;
+        tint_b = work->tint.delta.g;
         if (tint_b >= -0x7F) {
-            work->tint.steps.delta.g = tint_b - 1;
+            work->tint.delta.g = tint_b - 1;
         }
         work   = SELF(Actor);
-        tint_c = work->tint.steps.delta.b;
+        tint_c = work->tint.delta.b;
         if (tint_c >= -0x7F) {
-            work->tint.steps.delta.b = tint_c - 1;
+            work->tint.delta.b = tint_c - 1;
         }
     }
     if (COORD_INT(SELF(Actor)->pos.z) == -0xA00) {
@@ -141,22 +141,22 @@ MATCH static void func_801F319C(void) {
     if (slot != GAME_NONE) {
         g_SpawnedActors[slot].header.flags = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[slot].type         = 0xA6;
-        g_SpawnedActors[slot].unk_06       = 1;
-        g_SpawnedActors[slot].unk_07       = g_CurrentActor - g_Actors;
+        g_SpawnedActors[slot].area_slot    = 1;
+        g_SpawnedActors[slot].owner_slot   = g_CurrentActor - g_Actors;
     }
     slot = Actor_FindFreeSpawned() & BYTE_MASK;
     if (slot != GAME_NONE) {
         g_SpawnedActors[slot].header.flags = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[slot].type         = 0xA6;
-        g_SpawnedActors[slot].unk_06       = 0;
-        g_SpawnedActors[slot].unk_07       = g_CurrentActor - g_Actors;
+        g_SpawnedActors[slot].area_slot    = 0;
+        g_SpawnedActors[slot].owner_slot   = g_CurrentActor - g_Actors;
     }
     slot = Actor_FindFreeSpawned() & BYTE_MASK;
     if (slot != GAME_NONE) {
         g_SpawnedActors[slot].header.flags = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[slot].type         = 0xA6;
-        g_SpawnedActors[slot].unk_06       = 2;
-        g_SpawnedActors[slot].unk_07       = g_CurrentActor - g_Actors;
+        g_SpawnedActors[slot].area_slot    = 2;
+        g_SpawnedActors[slot].owner_slot   = g_CurrentActor - g_Actors;
     }
 }
 
@@ -179,20 +179,20 @@ MATCH static void func_801F3388(void) {
             g_SpawnedActors[index].header.flags = ACTOR_FLAG_IN_USE;
             g_SpawnedActors[index].type         = 0xAC;
         }
-        g_ScriptVars[1]          = 0;
-        task                     = SELF(Actor);
-        task->tint.steps.delta.b = -0x40;
-        task->tint.steps.delta.g = -0x40;
-        task->tint.steps.delta.r = -0x40;
+        g_ScriptVars[1]    = 0;
+        task               = SELF(Actor);
+        task->tint.delta.b = -0x40;
+        task->tint.delta.g = -0x40;
+        task->tint.delta.r = -0x40;
     } else {
-        if (SELF(Actor)->tint.steps.delta.r != 0) {
-            SELF(Actor)->tint.steps.delta.r += 8;
+        if (SELF(Actor)->tint.delta.r != 0) {
+            SELF(Actor)->tint.delta.r += 8;
         }
-        if (SELF(Actor)->tint.steps.delta.g != 0) {
-            SELF(Actor)->tint.steps.delta.g += 8;
+        if (SELF(Actor)->tint.delta.g != 0) {
+            SELF(Actor)->tint.delta.g += 8;
         }
-        if (SELF(Actor)->tint.steps.delta.b != 0) {
-            SELF(Actor)->tint.steps.delta.b += 8;
+        if (SELF(Actor)->tint.delta.b != 0) {
+            SELF(Actor)->tint.delta.b += 8;
         }
     }
 }
@@ -311,19 +311,19 @@ MATCH static void func_801F3B98(void) {
     SELF(Actor)->header.flags = actor->header.flags;
     Script_AnimStepLoop();
     Area_AddActor();
-    SELF(Actor)->tint.bytes.flags = actor->tint.bytes.flags;
-    SELF(Actor)->tint.bytes.rgb.r = actor->tint.bytes.rgb.r;
-    SELF(Actor)->tint.bytes.rgb.g = actor->tint.bytes.rgb.g;
-    SELF(Actor)->tint.bytes.rgb.b = actor->tint.bytes.rgb.b;
-    SELF(Actor)->clut_select      = actor->clut_select;
-    SELF(Actor)->scale_flag       = actor->scale_flag;
-    SELF(Actor)->scale.x          = actor->scale.x;
-    SELF(Actor)->scale.y          = actor->scale.y;
-    SELF(Actor)->screen_x         = actor->screen_x;
-    SELF(Actor)->screen_y         = actor->screen_y;
-    SELF(Actor)->sort_key         = actor->sort_key;
-    SELF(Actor)->unk_60           = actor->unk_60;
-    SELF(Actor)->draw_layer       = 6;
+    SELF(Actor)->tint.rgb.flags = actor->tint.rgb.flags;
+    SELF(Actor)->tint.rgb.r     = actor->tint.rgb.r;
+    SELF(Actor)->tint.rgb.g     = actor->tint.rgb.g;
+    SELF(Actor)->tint.rgb.b     = actor->tint.rgb.b;
+    SELF(Actor)->clut_select    = actor->clut_select;
+    SELF(Actor)->scale_flag     = actor->scale_flag;
+    SELF(Actor)->scale.x        = actor->scale.x;
+    SELF(Actor)->scale.y        = actor->scale.y;
+    SELF(Actor)->screen_x       = actor->screen_x;
+    SELF(Actor)->screen_y       = actor->screen_y;
+    SELF(Actor)->sort_key       = actor->sort_key;
+    SELF(Actor)->screen_depth   = actor->screen_depth;
+    SELF(Actor)->draw_layer     = 6;
     if (SELF(Actor)->scale_flag != 0) {
         SELF(Actor)->screen_x += Area_RoundSpriteCoordinate_801F3DCC(D_801F43D4[SELF(Actor)->vars[3]].x * SELF(Actor)->scale.x, SELF(Actor)->scale.x);
         SELF(Actor)->screen_y += Area_RoundSpriteCoordinate_801F3DCC(D_801F43D4[SELF(Actor)->vars[3]].y * SELF(Actor)->scale.y, SELF(Actor)->scale.y);

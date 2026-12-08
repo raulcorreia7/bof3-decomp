@@ -748,7 +748,7 @@ MATCH void Shop_SellChooseItem(void) {
             selected_item             = (g_ShopItemId = g_ItemCategoryIds[panel->group][panel->group_cursor]);
             g_ShopItemCategory        = panel->group;
             g_UIPanelTasks[21].pos.vx = panel->pos.vx + 7;
-            g_UIPanelTasks[21].pos.vy = panel->pos.vy + (((panel->group_cursor - panel->group_first) * ((unsigned long)0xD)) + 0x1B);
+            g_UIPanelTasks[21].pos.vy = panel->pos.vy + (((panel->group_cursor - panel->group_first) * ((u32)0xD)) + 0x1B);
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
             if (Item_PassesTest(panel->type, CHAR_ID_RYU_YOUNG, g_ShopItemCategory, g_ShopItemId) & BYTE_MASK) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));

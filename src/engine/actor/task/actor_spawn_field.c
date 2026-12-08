@@ -27,9 +27,9 @@ MATCH u16 Actor_ReadState(void) {
     s32    next_pc;
 
     record = SELF(Actor);
-    if (record->unk_4A == 1) {
+    if (record->anim_delay == 1) {
         pc = record->script_pc;
-        if (((u16)pc >> 1) == record->unk_49) {
+        if (((u16)pc >> 1) == record->script_step_count) {
             next_pc = 2;
         } else {
             entry = record->script + (u16)pc;
@@ -64,7 +64,7 @@ MATCH s32 Actor_ClaimSlot(s32 raw_id, s32 raw_vx, s32 raw_selection, s32 raw_x, 
         g_SpawnedActors[slot].header.flags = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[slot].type         = 6;
         g_SpawnedActors[slot].vx           = vx;
-        g_SpawnedActors[slot].unk_06       = byte_value;
+        g_SpawnedActors[slot].area_slot    = byte_value;
         g_SpawnedActors[slot].selection    = selection;
         g_SpawnedActors[slot].screen_x     = half_value;
         g_SpawnedActors[slot].screen_y     = y;
@@ -83,7 +83,7 @@ MATCH s32 Actor_SpawnAt(u8 id, s32 vx, s32 selection, s32 x, s32 y, s32 z) {
         offset                                   = actor_slot * 0x74u;
         g_SpawnedActors[actor_slot].header.flags = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[actor_slot].type         = 0x19;
-        g_SpawnedActors[actor_slot].unk_06       = id;
+        g_SpawnedActors[actor_slot].area_slot    = id;
         g_SpawnedActors[actor_slot].vx           = (s8)vx;
         g_SpawnedActors[actor_slot].selection    = (s8)selection;
         g_SpawnedActors[actor_slot].pos.x.fixed  = x;

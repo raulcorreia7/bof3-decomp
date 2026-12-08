@@ -197,7 +197,7 @@ MATCH static void Area_DrawRingCone(s32 tint) {
             SetShadeTex(((POLY_FT4*)quad), 0);
             setXY4(((POLY_FT4*)quad), (u16)g_ScratchPad.screen[6] - size, (u16)g_ScratchPad.screen[7] - size, (u16)g_ScratchPad.screen[6] + size, (u16)g_ScratchPad.screen[7] - size,
                    (u16)g_ScratchPad.screen[6] - size, (u16)g_ScratchPad.screen[7] + size, (u16)g_ScratchPad.screen[6] + size, (u16)g_ScratchPad.screen[7] + size);
-            SetSemiTrans(((POLY_FT4*)quad), 1);
+            PSX_SET_SEMI_TRANSPARENT(((POLY_FT4*)quad));
             setUV4(((POLY_FT4*)quad), 0xE0, 0x30, 0xFF, 0x30, 0xE0, 0x4F, 0xFF, 0x4F);
             ((POLY_FT4*)quad)->tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 704, 256);
             setRGB0(((POLY_FT4*)quad), tint, tint, tint / 2);

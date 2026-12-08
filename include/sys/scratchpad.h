@@ -40,7 +40,7 @@ ASSERT_SIZE(ScratchPadCells, SCRATCH_PAD_CELLS_SIZE);
 /* One scratchpad object for every mode. */
 typedef struct ScratchPad {
     /* 0x000 */ ScratchPadCells cells;
-    /* 0x010 */ s16*            unk_10; /* the pointer cell a scene or draw pass walks */
+    /* 0x010 */ s16*            area_load_record; /* the pointer cell a scene or draw pass walks */
     /* 0x014 */ SVECTOR         vectors[4];
     /* 0x034 */ s16             screen[2];   /* the RotTransPers result: projected x and y */
     /* 0x038 */ s16             emit_extent; /* the area emit pair extent */
@@ -51,7 +51,7 @@ typedef struct ScratchPad {
 } ScratchPad;
 
 ASSERT_OFFSET(ScratchPad, cells, 0x000);
-ASSERT_OFFSET(ScratchPad, unk_10, 0x010);
+ASSERT_OFFSET(ScratchPad, area_load_record, 0x010);
 ASSERT_OFFSET(ScratchPad, vectors, 0x014);
 ASSERT_OFFSET(ScratchPad, screen, 0x034);
 ASSERT_OFFSET(ScratchPad, emit_extent, 0x038);

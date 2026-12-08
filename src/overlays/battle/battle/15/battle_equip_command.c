@@ -704,7 +704,7 @@ MATCH void Battle_InitItemPanel(void) {
     panel->panel        = 8;
     panel->state        = 2;
     panel->mode         = 1;
-    panel->unk_09       = 0;
+    panel->flags        = 0;
     panel->drawn_cursor = GAME_NONE;
     panel->type         = 2;
     panel->pos.vx       = -0xAA;

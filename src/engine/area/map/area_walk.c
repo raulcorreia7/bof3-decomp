@@ -71,7 +71,7 @@ MATCH bool Area_StepFadeIn(s8 tuning_delta) {
         GFX_PaletteLoad(((SELF(Actor)->vars[2] << 6) + GAME_PALETTE_STAGE), 0);
         SELF(Actor)->header.flags &= ~ACTOR_FLAG_SEMI_TRANSPARENT;
         ACTOR_CLEAR_TINT();
-        SELF(Actor)->tint.bytes.flags = 0;
+        SELF(Actor)->tint.rgb.flags = 0;
         return true;
     }
     return false;
@@ -82,25 +82,25 @@ MATCH bool Area_StepTintUp(s8 tuning_delta) {
     /* FAKE: delta pinned to a2; retail keeps tuning_delta in a0 for block 1. */
     s8 next;
 
-    if (SELF(Actor)->tint.steps.delta.r != 0) {
-        next                          = SELF(Actor)->tint.steps.delta.r + tuning_delta;
-        SELF(Actor)->tint.bytes.rgb.r = next;
-        if (SELF(Actor)->tint.steps.delta.r >= -0x3F) {
-            SELF(Actor)->tint.steps.delta.r = -0x40;
+    if (SELF(Actor)->tint.delta.r != 0) {
+        next                    = SELF(Actor)->tint.delta.r + tuning_delta;
+        SELF(Actor)->tint.rgb.r = next;
+        if (SELF(Actor)->tint.delta.r >= -0x3F) {
+            SELF(Actor)->tint.delta.r = -0x40;
         }
     }
-    if (SELF(Actor)->tint.steps.delta.g != 0) {
-        next                          = SELF(Actor)->tint.steps.delta.g + tuning_delta;
-        SELF(Actor)->tint.bytes.rgb.g = next;
-        if (SELF(Actor)->tint.steps.delta.g >= -0x3F) {
-            SELF(Actor)->tint.steps.delta.g = -0x40;
+    if (SELF(Actor)->tint.delta.g != 0) {
+        next                    = SELF(Actor)->tint.delta.g + tuning_delta;
+        SELF(Actor)->tint.rgb.g = next;
+        if (SELF(Actor)->tint.delta.g >= -0x3F) {
+            SELF(Actor)->tint.delta.g = -0x40;
         }
     }
-    if (SELF(Actor)->tint.steps.delta.b != 0) {
-        next                          = SELF(Actor)->tint.steps.delta.b + tuning_delta;
-        SELF(Actor)->tint.bytes.rgb.b = next;
-        if (SELF(Actor)->tint.steps.delta.b >= -0x3F) {
-            SELF(Actor)->tint.steps.delta.b = -0x40;
+    if (SELF(Actor)->tint.delta.b != 0) {
+        next                    = SELF(Actor)->tint.delta.b + tuning_delta;
+        SELF(Actor)->tint.rgb.b = next;
+        if (SELF(Actor)->tint.delta.b >= -0x3F) {
+            SELF(Actor)->tint.delta.b = -0x40;
         }
     }
     return (SELF(Actor)->tint.raw & ~0xFF) == 0xC0C0C000;
@@ -111,33 +111,33 @@ MATCH bool Area_StepFadeOut(s8 tuning_delta) {
     s8  value;
     s16 next;
 
-    value = SELF(Actor)->tint.steps.delta.r;
+    value = SELF(Actor)->tint.delta.r;
     if (value != -0x80) {
         next = value - tuning_delta;
         if (next < -0x80) {
-            SELF(Actor)->tint.steps.delta.r = -0x80;
+            SELF(Actor)->tint.delta.r = -0x80;
         } else {
-            SELF(Actor)->tint.steps.delta.r = next;
+            SELF(Actor)->tint.delta.r = next;
         }
     }
 
-    value = SELF(Actor)->tint.steps.delta.g;
+    value = SELF(Actor)->tint.delta.g;
     if (value != -0x80) {
         next = value - tuning_delta;
         if (next < -0x80) {
-            SELF(Actor)->tint.steps.delta.g = -0x80;
+            SELF(Actor)->tint.delta.g = -0x80;
         } else {
-            SELF(Actor)->tint.steps.delta.g = next;
+            SELF(Actor)->tint.delta.g = next;
         }
     }
 
-    value = SELF(Actor)->tint.steps.delta.b;
+    value = SELF(Actor)->tint.delta.b;
     if (value != -0x80) {
         next = value - tuning_delta;
         if (next < -0x80) {
-            SELF(Actor)->tint.steps.delta.b = -0x80;
+            SELF(Actor)->tint.delta.b = -0x80;
         } else {
-            SELF(Actor)->tint.steps.delta.b = next;
+            SELF(Actor)->tint.delta.b = next;
         }
     }
 

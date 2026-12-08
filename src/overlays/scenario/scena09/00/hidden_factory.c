@@ -495,7 +495,7 @@ MATCH static void Scene_RunFactorySlug(void) {
                 }
                 g_SpawnedActors[SELF(Actor)->param.actor_slot].header.flags = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[SELF(Actor)->param.actor_slot].type         = 6;
-                g_SpawnedActors[SELF(Actor)->param.actor_slot].unk_06       = 2;
+                g_SpawnedActors[SELF(Actor)->param.actor_slot].area_slot    = 2;
                 work                                                        = SELF(Actor);
                 g_SpawnedActors[work->param.actor_slot].vx                  = 0;
                 g_SpawnedActors[work->param.actor_slot].selection           = 0x24;

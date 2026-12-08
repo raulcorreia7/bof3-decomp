@@ -454,7 +454,7 @@ MATCH static void Master_LessonGrant(void) {
                         continue;
                     }
                     skill = s_MenuMasterSkills[g_SaveData.scene_event.selection][i].ability;
-                    if (BIT_ARRAY_TEST((u32*)&g_SaveData.unk_688[0x20], skill)) {
+                    if (BIT_ARRAY_TEST(g_SaveData.learned_abilities, skill)) {
                         continue;
                     }
                     if (!(Char_AbilityAdd(skill, g_Game.members[g_MenuMasterCursor].character_index, 0, 0) & 0xFF)) {
@@ -466,7 +466,7 @@ MATCH static void Master_LessonGrant(void) {
                     }
                     done       = 1;
                     D_80149104 = 0;
-                    BIT_ARRAY_SET((u32*)&g_SaveData.unk_688[0x20], s_MenuMasterSkills[g_SaveData.scene_event.selection][i].ability);
+                    BIT_ARRAY_SET(g_SaveData.learned_abilities, s_MenuMasterSkills[g_SaveData.scene_event.selection][i].ability);
                     break;
                 }
                 break;

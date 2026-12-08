@@ -8,12 +8,12 @@
                                                                                            \
         emitter = g_SparkEmitters;                                                         \
         for (i = 0; i < SPARK_EMITTER_COUNT; i++) {                                        \
-            emitter->active = 1;                                                           \
-            emitter->unk_01 = 0;                                                           \
-            emitter->unk_02 = rand() | 0xF0;                                               \
-            emitter->timer  = RANDOM_MASK(0x1F);                                           \
-            emitter->pos.vx = (cells)[i][0] << 16;                                         \
-            emitter->pos.vy = (cells)[i][1] << 16;                                         \
+            emitter->active      = 1;                                                      \
+            emitter->unk_01      = 0;                                                      \
+            emitter->spawn_delay = rand() | 0xF0;                                          \
+            emitter->timer       = RANDOM_MASK(0x1F);                                      \
+            emitter->pos.vx      = (cells)[i][0] << 16;                                    \
+            emitter->pos.vy      = (cells)[i][1] << 16;                                    \
             {                                                                              \
                 Coord sample_x = {emitter->pos.vx};                                        \
                 Coord sample_y = {emitter->pos.vy};                                        \

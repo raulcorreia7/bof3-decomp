@@ -183,9 +183,9 @@ MATCH static void BMagic_TemptationFlashStart(void) {
 
     BMAGIC_MARK_SELECTED_SIDE(2);
     if (g_Battle.encounter == BATTLE_ENC_MYRIA) {
-        SELF(PartyMember)->unk_29 = 7;
+        SELF(PartyMember)->draw_layer = 7;
     } else {
-        SELF(PartyMember)->unk_29 = 3;
+        SELF(PartyMember)->draw_layer = 3;
     }
     SELF(PartyMember)->param.timer = 1;
     SELF(PartyMember)->arg.count   = 0;
@@ -238,7 +238,7 @@ MATCH static void BMagic_TemptationDrawGlow(s32 x, s32 y, s32 radius, s32 color)
     s32      i;
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 320, 256);
-    GFX_ADD_DITHERED_DRAW_MODE((u8)SELF(PartyMember)->unk_29, tpage);
+    GFX_ADD_DITHERED_DRAW_MODE((u8)SELF(PartyMember)->draw_layer, tpage);
     D_1F800000_WORD[0] = (s16)radius;
     D_1F800000_WORD[1] = (s16)radius + (s16)radius / 2;
     D_1F800000_WORD[3] = SELF(PartyMember)->arg.count * 4;
@@ -252,7 +252,7 @@ MATCH static void BMagic_TemptationDrawGlow(s32 x, s32 y, s32 radius, s32 color)
         setRGB0(prim, D_1F800000_WORD[4], D_1F800000_WORD[5], D_1F800000_WORD[6]);
         setRGB1(prim, D_1F800000_WORD[4], D_1F800000_WORD[5], D_1F800000_WORD[6]);
         setRGB2(prim, D_1F800000_WORD[4], D_1F800000_WORD[5], D_1F800000_WORD[6]);
-        GFX_AddPrim((u8)SELF(PartyMember)->unk_29, sizeof(POLY_G3));
+        GFX_AddPrim((u8)SELF(PartyMember)->draw_layer, sizeof(POLY_G3));
     }
     for (i = 0; (u32)(i & BYTE_MASK) < 32; i++) {
         quad = GFX_BeginPolyG4(1);
@@ -264,7 +264,7 @@ MATCH static void BMagic_TemptationDrawGlow(s32 x, s32 y, s32 radius, s32 color)
         setRGB1(quad, 1, 1, 1);
         setRGB2(quad, D_1F800000_WORD[4], D_1F800000_WORD[5], D_1F800000_WORD[6]);
         setRGB3(quad, D_1F800000_WORD[4], D_1F800000_WORD[5], D_1F800000_WORD[6]);
-        GFX_AddPrim((u8)SELF(PartyMember)->unk_29, sizeof(POLY_G4));
+        GFX_AddPrim((u8)SELF(PartyMember)->draw_layer, sizeof(POLY_G4));
     }
 }
 
@@ -275,7 +275,7 @@ MATCH static void BMagic_TemptationDrawFlash(void) {
     volatile s32* shade;
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, SELF(PartyMember)->param.timer, 320, 256);
-    GFX_ADD_DITHERED_DRAW_MODE((u8)SELF(PartyMember)->unk_29, tpage);
+    GFX_ADD_DITHERED_DRAW_MODE((u8)SELF(PartyMember)->draw_layer, tpage);
     prim = GFX_CURSOR(POLY_F4);
     SetPolyF4(prim);
     SetSemiTrans(prim, SELF(PartyMember)->param.timer);
@@ -283,7 +283,7 @@ MATCH static void BMagic_TemptationDrawFlash(void) {
     *shade = SELF(PartyMember)->timer * 15 + 15;
     setXYWH(prim, 0, 0, 319, 239);
     setRGB0(prim, *shade, *shade, *shade);
-    GFX_AddPrim((u8)SELF(PartyMember)->unk_29, sizeof(POLY_F4));
+    GFX_AddPrim((u8)SELF(PartyMember)->draw_layer, sizeof(POLY_F4));
 }
 
 /* func_801EFE0C */
@@ -328,22 +328,22 @@ MATCH static void BMagic_TemptationActorPlace(void) {
         } else {
             SELF(PartyMember)->vars[2] -= RANDOM_MASK(0xFF);
         }
-        SELF(PartyMember)->unk_25           = 0x1D;
-        SELF(PartyMember)->unk_26           = 0x80;
-        SELF(PartyMember)->scale.x          = 0x10000;
-        SELF(PartyMember)->scale.y          = 0x10000;
-        SELF(PartyMember)->unk_48           = 2;
-        SELF(PartyMember)->unk_27           = 2;
-        SELF(PartyMember)->unk_28           = 1;
-        SELF(PartyMember)->unk_24           = 0;
-        SELF(PartyMember)->tint.bytes.flags = 0;
-        SELF(PartyMember)->tint.bytes.rgb.r = 0;
-        SELF(PartyMember)->tint.bytes.rgb.g = 0;
-        SELF(PartyMember)->tint.bytes.rgb.b = 0;
-        SELF(PartyMember)->unk_2A           = SELF(PartyMember)->facing & 1;
-        SELF(PartyMember)->unk_29           = 2;
-        SELF(PartyMember)->unk_2C.value     = 0;
-        SELF(PartyMember)->unk_2B           = 1;
+        SELF(PartyMember)->sheet_page           = 0x1D;
+        SELF(PartyMember)->sheet_row            = 0x80;
+        SELF(PartyMember)->scale.x              = 0x10000;
+        SELF(PartyMember)->scale.y              = 0x10000;
+        SELF(PartyMember)->scale_flag           = 2;
+        SELF(PartyMember)->clut_select          = 2;
+        SELF(PartyMember)->palette_8bit         = 1;
+        SELF(PartyMember)->active_flags         = 0;
+        SELF(PartyMember)->tint.rgb.flags       = 0;
+        SELF(PartyMember)->tint.rgb.r           = 0;
+        SELF(PartyMember)->tint.rgb.g           = 0;
+        SELF(PartyMember)->tint.rgb.b           = 0;
+        SELF(PartyMember)->mirror               = SELF(PartyMember)->facing & 1;
+        SELF(PartyMember)->draw_layer           = 2;
+        SELF(PartyMember)->script_section.value = 0;
+        SELF(PartyMember)->rotation             = 1;
         Script_Select(0);
         task            = SELF(PartyMember);
         task->arg.count = 16;

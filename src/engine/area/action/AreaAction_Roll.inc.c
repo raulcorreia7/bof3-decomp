@@ -22,13 +22,13 @@ static inline void AreaAction_Roll(s32 actor_slot) {
             case 6:
                 Actor_SpawnSceneActor(1);
                 Party_AddZenny(2, 0);
-                Actor_SpawnToss((u8)((s32)(-(((s32)GAME_WORK_AREA_PTR - (s32)g_Actors) * 0xD79435E5)) >> 3));
+                Actor_SpawnToss((u8)((Actor*)GAME_WORK_AREA_PTR - g_Actors));
                 SELF(Actor)->vars[1] = 1;
                 break;
             case 7:
                 Actor_SpawnSceneActor(1);
                 Party_AddZenny(5, 0);
-                Actor_SpawnToss((u8)((s32)(-(((s32)GAME_WORK_AREA_PTR - (s32)g_Actors) * 0xD79435E5)) >> 3));
+                Actor_SpawnToss((u8)((Actor*)GAME_WORK_AREA_PTR - g_Actors));
                 SELF(Actor)->vars[1] = 2;
                 break;
             default:

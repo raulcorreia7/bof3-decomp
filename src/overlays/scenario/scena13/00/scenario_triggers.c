@@ -320,7 +320,7 @@ MATCH void Scene_RunDragnierExit(void) {
 
 /* func_801FB390 */
 MATCH static void Scene_AdvanceActor(Actor* entity) {
-    entity->unk_7E = (entity->unk_7E + 1);
+    entity->script_cursor = (entity->script_cursor + 1);
 }
 
 /* func_801FB3A4 */

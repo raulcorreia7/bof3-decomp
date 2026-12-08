@@ -79,9 +79,9 @@ MATCH static void Area_GaistTilesCapture(void) {
         slot->pos.x.fixed  = g_Actors[2].pos.x.fixed;
         slot->pos.y.fixed  = g_Actors[2].pos.y.fixed;
         slot->pos.z.fixed  = g_Actors[2].pos.z.fixed;
-        slot->screen_x     = AREA120_IMAGE_RECT->box.x;
-        slot->screen_y     = AREA120_IMAGE_RECT->box.y;
-        slot->unk_24 |= 0x88;
+        slot->screen_x     = AREA120_IMAGE_RECT->signed_box.x;
+        slot->screen_y     = AREA120_IMAGE_RECT->signed_box.y;
+        slot->active_flags |= 0x88;
         previous = SELF(Actor);
         SELF_SET(slot);
         Area_AddGridActor();
@@ -98,7 +98,7 @@ MATCH static void func_801F2F84(void) {
 
     actor->timer--;
     if (actor->timer == 0) {
-        setRECT(&rect, 832, 256, AREA120_IMAGE_RECT->box.w, AREA120_IMAGE_RECT->box.h);
+        setRECT(&rect, 832, 256, AREA120_IMAGE_RECT->signed_box.w, AREA120_IMAGE_RECT->signed_box.h);
         StoreImage(&rect, (u32*)AREA_CAPTURE_IMAGE);
         SELF(Actor)->header.mode++;
     }
@@ -106,14 +106,14 @@ MATCH static void func_801F2F84(void) {
 
 /* func_801F3010 */
 MATCH static void Area_GaistTilesScatter(void) {
-    s32             point[3];
-    DVECTOR         screen;
-    u8              scratch[32];
-    u16*            pixels;
-    AreaRiseTile*   tile;
-    u8              row;
-    u8              col;
-    AreaScreenRect* rect;
+    s32           point[3];
+    DVECTOR       screen;
+    u8            scratch[32];
+    u16*          pixels;
+    AreaRiseTile* tile;
+    u8            row;
+    u8            col;
+    RectU16*      rect;
 
     for (row = 0; row < 0x50; row++) {
         D_801F4F34[row] = 0;
@@ -126,9 +126,9 @@ MATCH static void Area_GaistTilesScatter(void) {
     pixels     = AREA_CAPTURE_IMAGE;
     tile       = AREA_CAPTURE_PARTICLES(AreaRiseTile, AREA_GAIST_PIXELS);
     D_801F4FD4 = 0;
-    for (row = 0; row < LOH(AREA120_IMAGE_RECT->box.h); row++) {
+    for (row = 0; row < LOH(AREA120_IMAGE_RECT->signed_box.h); row++) {
         rect = AREA120_IMAGE_RECT;
-        for (col = 0; (s16)col < (s16)AREA120_IMAGE_RECT->box.w; col++) {
+        for (col = 0; (s16)col < (s16)AREA120_IMAGE_RECT->signed_box.w; col++) {
             if (*pixels != 0) {
                 tile->color = *pixels;
                 tile->x     = (col + (screen.vx - rect->box.x)) << 4;
@@ -546,7 +546,7 @@ MATCH static void Area_AnswerTakeYourTime(void) {
     u16* count;
 
     if (g_UIMessageChoice == 0) {
-        count = &g_ScriptWorkRecord->unk_7E;
+        count = &g_ScriptWorkRecord->script_cursor;
         MESSAGE_REQUEST_CLEAR();
         *count += 1;
         g_ScenarioState.step     = 0xD;

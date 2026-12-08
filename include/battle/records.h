@@ -57,16 +57,16 @@ ASSERT_SIZE(BattleWorkImage, 0x74);
 typedef struct BattleAction {
     u8  pad_00[1];
     u8  type; /* +0x01 mirrors g_Battle.action_type */
-    u16 unk_02;
+    u16 ability_id;
     u8  pad_04[4];
-    u8  unk_08; /* +0x08 step byte: Battle_DrainHP sets 1, Battle_DrainAP sets 2 */
+    u8  drain_flags; /* +0x08 step byte: Battle_DrainHP sets 1, Battle_DrainAP sets 2 */
     u8  pad_09;
 } BattleAction;
 
 ASSERT_OFFSET(BattleAction, type, 0x01);
 
-ASSERT_OFFSET(BattleAction, unk_02, 0x02);
-ASSERT_OFFSET(BattleAction, unk_08, 0x08);
+ASSERT_OFFSET(BattleAction, ability_id, 0x02);
+ASSERT_OFFSET(BattleAction, drain_flags, 0x08);
 ASSERT_SIZE(BattleAction, 0x0A);
 
 /* One entry of the candidate table at 0x801463DC: eight rows of 0x0C bytes
@@ -157,7 +157,7 @@ typedef struct BattleEffect {
     u8                  active_flags; /* +0x24 the task's ActorActiveFlags byte; magic064 sets 0x88 on the effects it queues */
     u8                  pad_25[2];
     u8                  palette; /* +0x27 the palette row a damage number draws with */
-    u8                  unk_28;
+    u8                  palette_8bit;
     u8                  action_step; /* +0x29 Battle_StartBattlerGhosts stores an action step here */
     u8                  pad_2A[4];
     s16                 screen_x;
@@ -165,12 +165,12 @@ typedef struct BattleEffect {
     u16                 depth;
     WorldPos            pos; /* +0x34 x, y and z; bmagic stores the z span halfword (+0x3E) */
     u8                  pad_40[8];
-    u8                  unk_48;
+    u8                  scale_flag;
     u8                  pad_49[2];
     u8                  cell_index; /* +0x4B the panel cell index battle/battle/15 stores */
     struct PartyMember* linked;     /* +0x4C a linked battle task; magic078 hands its phase to it through param */
     u8                  pad_50[8];
-    u16                 unk_58;
+    u16                 script_pc;
     u8                  pad_5A[2];
     ActorTint           tint;         /* +0x5C Battle_StartBattlerGhosts clears it */
     BattleTargetIndex   target_index; /* +0x60 the target index: a word, a low halfword */
@@ -185,7 +185,7 @@ ASSERT_OFFSET(BattleEffect, active_flags, 0x24);
 ASSERT_OFFSET(BattleEffect, screen_x, 0x2E);
 ASSERT_OFFSET(BattleEffect, screen_y, 0x30);
 ASSERT_OFFSET(BattleEffect, depth, 0x32);
-ASSERT_OFFSET(BattleEffect, unk_58, 0x58);
+ASSERT_OFFSET(BattleEffect, script_pc, 0x58);
 ASSERT_SIZE(BattleEffect, 0x78);
 
 /* The effect_type of a magic effect (slot mode 1): the index into g_BattleMagicEffectStepHandlers of the routine that runs it. */
@@ -248,11 +248,11 @@ ASSERT_SIZE(BattlePanelSelection, 0x1);
  * table's first byte, so the fields start at +0. */
 typedef struct BattlePanel {
     u8  mode_00; /* +0x00 panel mode; Battle_OpenPanels writes 5 and 7 */
-    u8  unk_01;  /* +0x01 */
+    u8  state;   /* +0x01 mirrors MenuPanelTask.state */
     s16 x_02;    /* +0x02 panel x */
     s16 y_04;    /* +0x04 panel y */
-    u8  unk_06;  /* +0x06 */
-    u8  unk_07;  /* +0x07 */
+    u8  w;       /* +0x06 frame width in 8-pixel tiles */
+    u8  h;       /* +0x07 frame height in 8-pixel tiles */
     u8  battler; /* +0x08 the battler the entry belongs to */
     u8  pad_09[0x1B];
 } BattlePanel;
@@ -267,48 +267,48 @@ typedef void (*EnemyScriptCallback)(s32 mode);
 
 typedef struct EnemyBattler {
     TaskHeader          header; /* 0x00 */
-    u8                  unk_03;
-    u8                  unk_04;
+    u8                  sub_step;
+    u8                  pick;
     u8                  slot;   /* +0x05 battler slot; Battle_InitEnemy stores slot + 3 here */
     u8                  unk_06; /* +0x06 cleared when the slot is armed */
     u8                  unk_07; /* +0x07 cleared when the slot is armed */
-    u8                  unk_08; /* +0x08 the battle index with its low bit flipped */
+    u8                  facing; /* +0x08 the battle index with its low bit flipped */
     u8                  pad_09[0x3];
-    s32                 unk_0C; /* +0x0C cleared when the slot is armed */
-    s32                 unk_10; /* +0x10 cleared when the slot is armed */
-    s32                 unk_14; /* +0x14 cleared when the slot is armed */
-    s32                 unk_18; /* +0x18 cleared when the slot is armed */
-    s32                 unk_1C; /* +0x1C cleared when the slot is armed */
-    s32                 unk_20; /* +0x20 cleared when the slot is armed */
-    u8                  unk_24; /* +0x24 cleared when the slot is armed */
+    s32                 vx;           /* +0x0C cleared when the slot is armed */
+    s32                 vy;           /* +0x10 cleared when the slot is armed */
+    s32                 vz;           /* +0x14 cleared when the slot is armed */
+    s32                 arg0;         /* +0x18 cleared when the slot is armed */
+    s32                 arg1;         /* +0x1C cleared when the slot is armed */
+    s32                 gravity;      /* +0x20 cleared when the slot is armed */
+    u8                  active_flags; /* +0x24 cleared when the slot is armed */
     u8                  pad_25[0x4];
-    u8                  unk_29; /* +0x29 set to 4 when the slot is armed */
+    u8                  draw_layer; /* +0x29 set to 4 when the slot is armed */
     u8                  pad_2A[0x1];
-    u8                  unk_2B; /* +0x2B cleared when the slot is armed */
+    u8                  rotation; /* +0x2B cleared when the slot is armed */
     u8                  pad_2C[0x2];
     s16                 screen_x; /* +0x2E cleared when the slot is armed */
     s16                 screen_y; /* +0x30 cleared when the slot is armed */
     s16                 depth;    /* +0x32 cleared when the slot is armed */
     WorldPos            pos;      /* +0x34 the enemy's x, y and z; the slot setup stores the vertical span in z */
     u8                  pad_40[0x8];
-    u8                  unk_48; /* +0x48 cleared when the slot is armed */
+    u8                  scale_flag; /* +0x48 cleared when the slot is armed */
     u8                  pad_49[0x2];
-    u8                  unk_4B; /* +0x4B set to 0xFF when the slot is armed */
+    u8                  script_record; /* +0x4B set to 0xFF when the slot is armed */
     u8                  pad_4C[0xC];
-    u16                 unk_58; /* +0x58 the halfword the boss end-of-battle setup copies to the spad record */
-    u16                 unk_5A; /* +0x5A the halfword the boss end-of-battle setup copies to the spad record */
-    ActorTint           tint;   /* +0x5C cleared when the slot is armed */
+    u16                 script_pc;   /* +0x58 the halfword the boss end-of-battle setup copies to the spad record */
+    u16                 frame_cells; /* +0x5A the halfword the boss end-of-battle setup copies to the spad record */
+    ActorTint           tint;        /* +0x5C cleared when the slot is armed */
     u8                  pad_60[0x14];
     u8                  name[8]; /* +0x74 the 8-character enemy name, drawn as text by Battle_DrawEnemyNamePanel */
     EnemyIdCode         enemy_id;
     u8                  choice_ai;
-    u8                  unk_7F;                    /* +0x7F battle/battle/03's cell; battle/battle/15 leaves it padded */
+    u8                  identified;                /* +0x7F battle/battle/03's cell; battle/battle/15 leaves it padded */
     u16                 event_flags;               /* +0x80 battle/battle/03's cell; battle/battle/15 leaves it padded */
     u16                 status;                    /* +0x82 StatusFlags; Battle_DefeatEnemy sets STATUS_KO when the enemy leaves the field */
     u16                 zenny;                     /* +0x84 added to the battle reward by Battle_DefeatEnemy */
     u16                 exp;                       /* +0x86 added to the battle reward by Battle_DefeatEnemy */
     u16                 level;                     /* +0x88 the turn-order ranking and the base damage read it */
-    u16                 unk_8A;                    /* +0x8A set from the area scene record when the slot is armed */
+    u16                 scene_record_id;           /* +0x8A set from the area scene record when the slot is armed */
     u8                  skills[ENEMY_SKILL_COUNT]; /* +0x8C the bytes Battle_ApplyEnemyEvent copies the event packet's tail into */
     u16                 hp;
     u16                 ap; /* +0x96 battle/battle/03's cell; battle/battle/15 leaves it padded */
@@ -322,42 +322,42 @@ typedef struct EnemyBattler {
     EnemyScriptCallback script_handler;   /* +0xE4 the enemy script routine; mode 0, 1 or 2 selects the phase */
     u16*                sound_ids;        /* +0xE8 the sound effect ids the script plays, read as Battle_PlayEnemySE(sound_ids[n]) */
     u8*                 script;
-    u8                  unk_F0;
-    u8                  unk_F1;
+    u8                  voice_bank_offset;
+    u8                  hit_sound_id;
     u8                  pad_F2[2];
     BattleTurn          turn;                                          /* +0xF4 the action the enemy has queued and its outcome */
     s8                  stat_multipliers[ENEMY_STAT_MULTIPLIER_COUNT]; /* +0x108 the first four modify power, defense, agility and intelligence */
     u8                  pad_110[2];
-    u8                  unk_112;
+    u8                  berserk_counter;
     u8                  unk_113;
-    u8                  unk_114;
-    u8                  unk_115;
+    u8                  focus_counter;
+    u8                  meditation_counter;
     u8                  pad_116[0x2];
 } EnemyBattler;
 
 ASSERT_OFFSET(EnemyBattler, slot, 0x05);
 ASSERT_OFFSET(EnemyBattler, unk_06, 0x06);
-ASSERT_OFFSET(EnemyBattler, unk_08, 0x08);
-ASSERT_OFFSET(EnemyBattler, unk_0C, 0x0C);
-ASSERT_OFFSET(EnemyBattler, unk_20, 0x20);
-ASSERT_OFFSET(EnemyBattler, unk_24, 0x24);
-ASSERT_OFFSET(EnemyBattler, unk_29, 0x29);
-ASSERT_OFFSET(EnemyBattler, unk_2B, 0x2B);
+ASSERT_OFFSET(EnemyBattler, facing, 0x08);
+ASSERT_OFFSET(EnemyBattler, vx, 0x0C);
+ASSERT_OFFSET(EnemyBattler, gravity, 0x20);
+ASSERT_OFFSET(EnemyBattler, active_flags, 0x24);
+ASSERT_OFFSET(EnemyBattler, draw_layer, 0x29);
+ASSERT_OFFSET(EnemyBattler, rotation, 0x2B);
 ASSERT_OFFSET(EnemyBattler, screen_x, 0x2E);
 ASSERT_OFFSET(EnemyBattler, screen_y, 0x30);
 ASSERT_OFFSET(EnemyBattler, depth, 0x32);
 ASSERT_OFFSET(EnemyBattler, pos, 0x34);
-ASSERT_OFFSET(EnemyBattler, unk_48, 0x48);
-ASSERT_OFFSET(EnemyBattler, unk_4B, 0x4B);
-ASSERT_OFFSET(EnemyBattler, unk_58, 0x58);
-ASSERT_OFFSET(EnemyBattler, unk_5A, 0x5A);
+ASSERT_OFFSET(EnemyBattler, scale_flag, 0x48);
+ASSERT_OFFSET(EnemyBattler, script_record, 0x4B);
+ASSERT_OFFSET(EnemyBattler, script_pc, 0x58);
+ASSERT_OFFSET(EnemyBattler, frame_cells, 0x5A);
 ASSERT_OFFSET(EnemyBattler, tint, 0x5C);
 ASSERT_OFFSET(EnemyBattler, enemy_id, 0x7C);
 ASSERT_OFFSET(EnemyBattler, choice_ai, 0x7E);
 ASSERT_OFFSET(EnemyBattler, status, 0x82);
 ASSERT_OFFSET(EnemyBattler, zenny, 0x84);
 ASSERT_OFFSET(EnemyBattler, exp, 0x86);
-ASSERT_OFFSET(EnemyBattler, unk_8A, 0x8A);
+ASSERT_OFFSET(EnemyBattler, scene_record_id, 0x8A);
 ASSERT_OFFSET(EnemyBattler, skills, 0x8C);
 ASSERT_OFFSET(EnemyBattler, hp, 0x94);
 ASSERT_OFFSET(EnemyBattler, stats, 0xA0);
@@ -454,23 +454,24 @@ typedef enum BattleHitFlags {
 
 typedef struct BattleRange {
     u8  unk_00[0x08];
-    u8  unk_08;
-    u8  unk_09[0x03];
-    s32 unk_0C;
-    s32 unk_10;
+    u8  facing;
+    u8  timer;
+    u8  pad_0A[0x02];
+    s32 vx;
+    s32 vy;
     u8  unk_14[0x1A];
-    u16 unk_2E;
-    u16 unk_30;
-    u16 unk_32;
+    u16 screen_x;
+    u16 screen_y;
+    u16 depth;
     u32 range_x;
     s32 range_y;
     u8  pad_3C[2]; /* 0x3C */
-    u16 unk3E;     /* 0x3E vertical span; Battle_ProjectRange projects it negated */
+    u16 z_span;    /* 0x3E vertical span; Battle_ProjectRange projects it negated */
 } BattleRange;
 
 ASSERT_OFFSET(BattleRange, range_x, 0x34);
 ASSERT_OFFSET(BattleRange, range_y, 0x38);
-ASSERT_OFFSET(BattleRange, unk3E, 0x3E);
+ASSERT_OFFSET(BattleRange, z_span, 0x3E);
 ASSERT_SIZE(BattleRange, 0x40);
 
 /* Shared battle RAM layout: work-record bases and strides, call tables, ring and type records
@@ -793,7 +794,9 @@ typedef struct BattleState {
     /* 0xD0 */ u8                unk_D0[2];
     /* 0xD2 */ u16               level;       /* the victory level-up panel: the level of the cursor character */
     /* 0xD4 */ u16               level_shown; /* that level plus Battle_GetLevelUpGain(column, 0), the number the panel prints */
-    /* 0xD6 */ u8                unk_D6[8];
+    /* 0xD6 */ u8                unk_D6[3];
+    /* 0xD9 */ u8                dragon_palette;
+    /* 0xDA */ u8                unk_DA[4];
     /* 0xDE */ u16               work; /* boss055 reads the script index here; boss001 counts frames in it */
     /* 0xE0 */ u16               action_id;
     /* 0xE2 */ u8                unk_E2[2];
@@ -808,7 +811,10 @@ typedef struct BattleState {
     /* 0xEE */ u8                action_lock;
     /* 0xEF */ u8                saved_party_count;
     /* 0xF0 */ u32               round;
-    /* 0xF4 */ u8                unk_F4[4];
+    /* 0xF4 */ u8                saved_form_slot;
+    /* 0xF5 */ u8                saved_form_sub;
+    /* 0xF6 */ u8                super_combo_hits;
+    /* 0xF7 */ u8                enemy_event_selector;
     /* 0xF8 */ u16               pending_status;
     /* 0xFA */ s16               unk_FA; /* aliases D_801463DA; EncounterEnemy D_801463DC[8] starts at +0xFC */
 } BattleState;

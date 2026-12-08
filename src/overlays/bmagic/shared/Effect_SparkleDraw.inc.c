@@ -19,7 +19,7 @@ MATCH static void Effect_SparkleDrawRays(u16 angle, u16 radius) {
     for (i = angle; i < angle + 0x20; i += 8) {
         prim = (LINE_G2*)g_GfxPrimCursor;
         SetLineG2(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         g_ScratchPad.cells.ray.angle = (i & 0x1F) << 7;
         setXY0(prim, g_ScratchPad.cells.ray.x, g_ScratchPad.cells.ray.y);
         prim->x1 = g_ScratchPad.cells.ray.x + FIXED_MUL(rcos(g_ScratchPad.cells.ray.angle), radius);
@@ -51,7 +51,7 @@ MATCH static void Effect_SparkleDrawWedges(u16 angle, u16 radius) {
     for (i = angle; i < angle + 0x20; i += 8) {
         prim = (LINE_G3*)g_GfxPrimCursor;
         SetLineG3(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         g_ScratchPad.cells.ray.angle = (i & 0x1F) << 7;
         setXY0(prim, g_ScratchPad.cells.ray.x, g_ScratchPad.cells.ray.y);
         prim->x1 = g_ScratchPad.cells.ray.x + FIXED_MUL(rcos(g_ScratchPad.cells.ray.angle), radius >> 1);

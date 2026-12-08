@@ -498,19 +498,19 @@ MATCH static void Area_StartMoveUp(void) {
 MATCH static void Area_PoseByLightCount(void) {
     switch (D_8014686B) {
         case 8:
-            g_CurrentActor->unk_77 = 8;
+            g_CurrentActor->script_index = 8;
             break;
         case 6:
-            g_CurrentActor->unk_77 = 7;
+            g_CurrentActor->script_index = 7;
             break;
         case 2:
-            g_CurrentActor->unk_77 = 6;
+            g_CurrentActor->script_index = 6;
             break;
         default:
-            g_CurrentActor->unk_77 = 9;
+            g_CurrentActor->script_index = 9;
             break;
     }
-    g_CurrentActor->unk_7E = 0xFFFE;
+    g_CurrentActor->script_cursor = 0xFFFE;
 }
 
 /* func_801F4B40 */

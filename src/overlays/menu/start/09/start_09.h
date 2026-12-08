@@ -88,12 +88,24 @@ ASSERT_OFFSET(TimHeader, magic, 0x00);
 ASSERT_OFFSET(TimHeader, flags, 0x04);
 ASSERT_SIZE(TimHeader, TIM_HEADER_SIZE);
 
-typedef struct {
-    u32 length; /* 0x00 block bytes incl. header: 0x2C */
+/* Shared 12-byte TIM block header: total block byte length plus VRAM target rectangle. */
+typedef struct TimBlockHeader {
+    u32 length; /* 0x00 block bytes incl. header */
     u16 x;      /* 0x04 VRAM x */
     u16 y;      /* 0x06 VRAM y */
-    u16 width;  /* 0x08 16-bit words: 16 */
-    u16 height; /* 0x0A rows: 1 */
+    u16 width;  /* 0x08 16-bit words per row */
+    u16 height; /* 0x0A rows */
+} TimBlockHeader;
+
+ASSERT_OFFSET(TimBlockHeader, length, 0x00);
+ASSERT_OFFSET(TimBlockHeader, x, 0x04);
+ASSERT_OFFSET(TimBlockHeader, y, 0x06);
+ASSERT_OFFSET(TimBlockHeader, width, 0x08);
+ASSERT_OFFSET(TimBlockHeader, height, 0x0A);
+ASSERT_SIZE(TimBlockHeader, 0x0C);
+
+typedef struct TimClutBlock {
+    TimBlockHeader header; /* 0x00 block bytes incl. header: 0x2C */
 
     union {
         u16          color[TIM_CLUT_COLORS];
@@ -101,20 +113,12 @@ typedef struct {
     } data; /* 0x0C CLUT words */
 } TimClutBlock;
 
-ASSERT_OFFSET(TimClutBlock, length, 0x00);
-ASSERT_OFFSET(TimClutBlock, x, 0x04);
-ASSERT_OFFSET(TimClutBlock, y, 0x06);
-ASSERT_OFFSET(TimClutBlock, width, 0x08);
-ASSERT_OFFSET(TimClutBlock, height, 0x0A);
+ASSERT_OFFSET(TimClutBlock, header, 0x00);
 ASSERT_OFFSET(TimClutBlock, data, 0x0C);
 ASSERT_SIZE(TimClutBlock, TIM_CLUT_BLOCK_SIZE);
 
-typedef struct {
-    u32 length; /* 0x00 block bytes incl. header: 0x8C */
-    u16 x;      /* 0x04 VRAM x */
-    u16 y;      /* 0x06 VRAM y */
-    u16 width;  /* 0x08 16-bit words per row: 4 */
-    u16 height; /* 0x0A rows: 16 */
+typedef struct TimImageBlock {
+    TimBlockHeader header; /* 0x00 block bytes incl. header: 0x8C */
 
     union {
         u16      word[TIM_IMAGE_WORDS];
@@ -122,11 +126,7 @@ typedef struct {
     } data; /* 0x0C 16x16 4bpp pixels, 64 VRAM words */
 } TimImageBlock;
 
-ASSERT_OFFSET(TimImageBlock, length, 0x00);
-ASSERT_OFFSET(TimImageBlock, x, 0x04);
-ASSERT_OFFSET(TimImageBlock, y, 0x06);
-ASSERT_OFFSET(TimImageBlock, width, 0x08);
-ASSERT_OFFSET(TimImageBlock, height, 0x0A);
+ASSERT_OFFSET(TimImageBlock, header, 0x00);
 ASSERT_OFFSET(TimImageBlock, data, 0x0C);
 ASSERT_SIZE(TimImageBlock, TIM_IMAGE_BLOCK_SIZE);
 

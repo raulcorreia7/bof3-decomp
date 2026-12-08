@@ -31,7 +31,7 @@ MATCH void Actor_SpawnFromRecord(u8* script) {
 
     g_Actors[g_ScratchPad.cells.halves[0]].walk_dest_y = work->pos.y.fixed = TO_COORD(script[9]) | (script[8] != 0 ? COORD_HALF : 0);
 
-    g_Actors[g_ScratchPad.cells.halves[0]].unk_88 = 0;
+    g_Actors[g_ScratchPad.cells.halves[0]].best_dist_sq = 0;
 
     COORD_INT(SELF(Actor)->pos.z) = Area_HeightSample(work->pos.x.fixed, work->pos.y.fixed);
     SELF(Actor)->header.mode      = script[0xA];
@@ -41,9 +41,9 @@ MATCH void Actor_SpawnFromRecord(u8* script) {
 
     g_Actors[g_ScratchPad.cells.halves[0]].ext.bounds.half_width  = script[4];
     g_Actors[g_ScratchPad.cells.halves[0]].ext.bounds.half_height = script[5];
-    g_Actors[g_ScratchPad.cells.halves[0]].unk_7C                 = (script[0xF] | (script[0xE] << 8));
-    g_Actors[g_ScratchPad.cells.halves[0]].unk_77                 = script[0x10];
-    g_Actors[g_ScratchPad.cells.halves[0]].unk_78                 = script[0xB];
+    g_Actors[g_ScratchPad.cells.halves[0]].message_id             = (script[0xF] | (script[0xE] << 8));
+    g_Actors[g_ScratchPad.cells.halves[0]].script_index           = script[0x10];
+    g_Actors[g_ScratchPad.cells.halves[0]].move_mode              = script[0xB];
     g_Actors[g_ScratchPad.cells.halves[0]].action_index           = 0x7F;
 
     Actor_SetOptionFlags(script + 0xD);
@@ -52,10 +52,10 @@ MATCH void Actor_SpawnFromRecord(u8* script) {
         SELF(Actor)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
     }
 
-    SELF(Actor)->tint.bytes.rgb.r = 0;
-    SELF(Actor)->tint.bytes.rgb.b = 0;
-    SELF(Actor)->tint.bytes.rgb.g = 0;
-    SELF(Actor)->tint.bytes.flags = script[3] & 0xF;
+    SELF(Actor)->tint.rgb.r     = 0;
+    SELF(Actor)->tint.rgb.b     = 0;
+    SELF(Actor)->tint.rgb.g     = 0;
+    SELF(Actor)->tint.rgb.flags = script[3] & 0xF;
 
     Actor_StartFacingScript();
 
@@ -91,7 +91,7 @@ MATCH void Actor_SpawnNoRoute(u8* script) {
 
     g_Actors[g_ScratchPad.cells.halves[0]].walk_dest_y = work->pos.y.fixed = TO_COORD(script[9]) | (script[8] != 0 ? COORD_HALF : 0);
 
-    g_Actors[g_ScratchPad.cells.halves[0]].unk_88 = 0;
+    g_Actors[g_ScratchPad.cells.halves[0]].best_dist_sq = 0;
 
     COORD_INT(SELF(Actor)->pos.z) = Area_HeightSample(work->pos.x.fixed, work->pos.y.fixed);
     SELF(Actor)->header.mode      = script[0xA];
@@ -101,7 +101,7 @@ MATCH void Actor_SpawnNoRoute(u8* script) {
 
     g_Actors[g_ScratchPad.cells.halves[0]].ext.bounds.half_width  = script[4];
     g_Actors[g_ScratchPad.cells.halves[0]].ext.bounds.half_height = script[5];
-    g_Actors[g_ScratchPad.cells.halves[0]].unk_7C                 = (script[0xF] | (script[0xE] << 8));
+    g_Actors[g_ScratchPad.cells.halves[0]].message_id             = (script[0xF] | (script[0xE] << 8));
     D_80146900[g_ScratchPad.cells.halves[0]][0]                   = script[0xB];
     D_8014691C[g_ScratchPad.cells.halves[0]][0]                   = 0x7F;
 
@@ -111,10 +111,10 @@ MATCH void Actor_SpawnNoRoute(u8* script) {
         SELF(Actor)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
     }
 
-    SELF(Actor)->tint.bytes.rgb.r = 0;
-    SELF(Actor)->tint.bytes.rgb.b = 0;
-    SELF(Actor)->tint.bytes.rgb.g = 0;
-    SELF(Actor)->tint.bytes.flags = script[3] & 0xF;
+    SELF(Actor)->tint.rgb.r     = 0;
+    SELF(Actor)->tint.rgb.b     = 0;
+    SELF(Actor)->tint.rgb.g     = 0;
+    SELF(Actor)->tint.rgb.flags = script[3] & 0xF;
 
     Actor_StartFacingScript();
 
@@ -153,7 +153,7 @@ MATCH void Actor_SpawnBlocker(u8* script) {
         coord_record                                       = SELF(Actor);
         g_Actors[g_ScratchPad.cells.halves[0]].walk_dest_x = coord_record->pos.x.fixed = (data[0x5] << 0x10) | (data[0x4] != 0 ? COORD_HALF : 0);
         g_Actors[g_ScratchPad.cells.halves[0]].walk_dest_y = coord_record->pos.y.fixed = (data[0x7] << 0x10) | (data[0x6] != 0 ? COORD_HALF : 0);
-        g_Actors[g_ScratchPad.cells.halves[0]].unk_88                                  = 0;
+        g_Actors[g_ScratchPad.cells.halves[0]].best_dist_sq                            = 0;
         dist                                                                           = Area_HeightSample(coord_record->pos.x.fixed, coord_record->pos.y.fixed);
         dist_record                                                                    = SELF(Actor);
         COORD_INT(dist_record->pos.z)                                                  = dist;
@@ -161,20 +161,20 @@ MATCH void Actor_SpawnBlocker(u8* script) {
         SELF(Actor)->header.step                                                       = data[0xA];
         SELF(Actor)->direction                                                         = data[0] & 0xF;
         SELF(Actor)->vars[3]                                                           = data[0] >> 4;
-        g_Actors[g_ScratchPad.cells.halves[0]].unk_7C                                  = 0xFFFF;
-        g_Actors[g_ScratchPad.cells.halves[0]].unk_78                                  = data[0x9];
+        g_Actors[g_ScratchPad.cells.halves[0]].message_id                              = 0xFFFF;
+        g_Actors[g_ScratchPad.cells.halves[0]].move_mode                               = data[0x9];
         g_Actors[g_ScratchPad.cells.halves[0]].action_index                            = 0x7F;
         Actor_SetOptionFlags(data + 0xB);
         if (data[0x3] & 0x80) {
             flags_record = SELF(Actor);
             flags_record->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
         }
-        SELF(Actor)->tint.bytes.rgb.r = 0;
-        SELF(Actor)->tint.bytes.rgb.b = 0;
-        SELF(Actor)->tint.bytes.rgb.g = 0;
-        SELF(Actor)->tint.bytes.flags = data[0x3] & 0xF;
-        bits_record                   = SELF(Actor);
-        bits_record->mirror           = (bits_record->option_flags >> ACTOR_OPT_NO_SCRIPT_START) & 0x1;
+        SELF(Actor)->tint.rgb.r     = 0;
+        SELF(Actor)->tint.rgb.b     = 0;
+        SELF(Actor)->tint.rgb.g     = 0;
+        SELF(Actor)->tint.rgb.flags = data[0x3] & 0xF;
+        bits_record                 = SELF(Actor);
+        bits_record->mirror         = (bits_record->option_flags >> ACTOR_OPT_NO_SCRIPT_START) & 0x1;
         Script_Select(SELF(Actor)->direction);
         cell_record_a = SELF(Actor);
         Area_CellSetCode(COORD_INT(cell_record_a->pos.x), COORD_INT(cell_record_a->pos.y), 0x10);
@@ -227,7 +227,7 @@ MATCH void Actor_SpawnAttached(u8* script) {
 
     g_Actors[g_ScratchPad.cells.halves[0]].walk_dest_y = work->pos.y.fixed = TO_COORD(script[9]) | (script[8] != 0 ? COORD_HALF : 0);
 
-    g_Actors[g_ScratchPad.cells.halves[0]].unk_88 = 0;
+    g_Actors[g_ScratchPad.cells.halves[0]].best_dist_sq = 0;
 
     COORD_INT(SELF(Actor)->pos.z) = Area_HeightSample(work->pos.x.fixed, work->pos.y.fixed);
     SELF(Actor)->header.mode      = script[0xA];
@@ -239,9 +239,9 @@ MATCH void Actor_SpawnAttached(u8* script) {
 
     g_Actors[g_ScratchPad.cells.halves[0]].ext.bounds.half_width  = script[4];
     g_Actors[g_ScratchPad.cells.halves[0]].ext.bounds.half_height = script[5];
-    g_Actors[g_ScratchPad.cells.halves[0]].unk_7C                 = (script[0xF] | (script[0xE] << 8));
-    g_Actors[g_ScratchPad.cells.halves[0]].unk_78                 = script[0xB];
-    g_Actors[g_ScratchPad.cells.halves[0]].unk_77                 = script[0x10];
+    g_Actors[g_ScratchPad.cells.halves[0]].message_id             = (script[0xF] | (script[0xE] << 8));
+    g_Actors[g_ScratchPad.cells.halves[0]].move_mode              = script[0xB];
+    g_Actors[g_ScratchPad.cells.halves[0]].script_index           = script[0x10];
     g_Actors[g_ScratchPad.cells.halves[0]].action_index           = 0x7F;
 
     Actor_SetOptionFlags(script + 0xD);
@@ -250,10 +250,10 @@ MATCH void Actor_SpawnAttached(u8* script) {
         SELF(Actor)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
     }
 
-    SELF(Actor)->tint.bytes.rgb.r = 0;
-    SELF(Actor)->tint.bytes.rgb.b = 0;
-    SELF(Actor)->tint.bytes.rgb.g = 0;
-    SELF(Actor)->tint.bytes.flags = script[3] & 0xF;
+    SELF(Actor)->tint.rgb.r     = 0;
+    SELF(Actor)->tint.rgb.b     = 0;
+    SELF(Actor)->tint.rgb.g     = 0;
+    SELF(Actor)->tint.rgb.flags = script[3] & 0xF;
 
     Actor_StartFacingScript();
 
@@ -290,7 +290,7 @@ MATCH void Actor_SpawnVoiced(u8* script) {
 
     g_Actors[g_ScratchPad.cells.halves[0]].walk_dest_y = work->pos.y.fixed = TO_COORD(script[9]) | (script[8] != 0 ? COORD_HALF : 0);
 
-    g_Actors[g_ScratchPad.cells.halves[0]].unk_88 = 0;
+    g_Actors[g_ScratchPad.cells.halves[0]].best_dist_sq = 0;
 
     COORD_INT(SELF(Actor)->pos.z) = Area_HeightSample(work->pos.x.fixed, work->pos.y.fixed);
     SELF(Actor)->vars[3]          = script[0] >> 4;
@@ -301,9 +301,9 @@ MATCH void Actor_SpawnVoiced(u8* script) {
 
     g_Actors[g_ScratchPad.cells.halves[0]].ext.bounds.half_width  = script[4];
     g_Actors[g_ScratchPad.cells.halves[0]].ext.bounds.half_height = script[5];
-    g_Actors[g_ScratchPad.cells.halves[0]].unk_7C                 = (script[0xF] | (script[0xE] << 8));
-    g_Actors[g_ScratchPad.cells.halves[0]].unk_77                 = script[0x10];
-    g_Actors[g_ScratchPad.cells.halves[0]].unk_78                 = script[0xB];
+    g_Actors[g_ScratchPad.cells.halves[0]].message_id             = (script[0xF] | (script[0xE] << 8));
+    g_Actors[g_ScratchPad.cells.halves[0]].script_index           = script[0x10];
+    g_Actors[g_ScratchPad.cells.halves[0]].move_mode              = script[0xB];
     g_Actors[g_ScratchPad.cells.halves[0]].action_index           = 0x7F;
 
     Actor_SetOptionFlags(script + 0xD);
@@ -312,10 +312,10 @@ MATCH void Actor_SpawnVoiced(u8* script) {
         SELF(Actor)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
     }
 
-    SELF(Actor)->tint.bytes.rgb.r = 0;
-    SELF(Actor)->tint.bytes.rgb.b = 0;
-    SELF(Actor)->tint.bytes.rgb.g = 0;
-    SELF(Actor)->tint.bytes.flags = script[3] & 0xF;
+    SELF(Actor)->tint.rgb.r     = 0;
+    SELF(Actor)->tint.rgb.b     = 0;
+    SELF(Actor)->tint.rgb.g     = 0;
+    SELF(Actor)->tint.rgb.flags = script[3] & 0xF;
 
     Actor_StartFacingScript();
 
@@ -352,7 +352,7 @@ MATCH void Actor_SpawnWithAction(u8* script) {
 
     g_Actors[g_ScratchPad.cells.halves[0]].walk_dest_y = work->pos.y.fixed = TO_COORD(script[9]) | (script[8] != 0 ? COORD_HALF : 0);
 
-    g_Actors[g_ScratchPad.cells.halves[0]].unk_88 = 0;
+    g_Actors[g_ScratchPad.cells.halves[0]].best_dist_sq = 0;
 
     COORD_INT(SELF(Actor)->pos.z) = Area_HeightSample(work->pos.x.fixed, work->pos.y.fixed);
     SELF(Actor)->header.mode      = script[0xA];
@@ -363,8 +363,8 @@ MATCH void Actor_SpawnWithAction(u8* script) {
     /* The headers declare the per-slot columns D_80146914 and D_80146916 as scalars. */
     g_Actors[g_ScratchPad.cells.halves[0]].ext.bounds.half_width  = script[4];
     g_Actors[g_ScratchPad.cells.halves[0]].ext.bounds.half_height = script[5];
-    g_Actors[g_ScratchPad.cells.halves[0]].unk_7C                 = script[0xF] | (script[0xE] << 8);
-    g_Actors[g_ScratchPad.cells.halves[0]].unk_78                 = script[0xB];
+    g_Actors[g_ScratchPad.cells.halves[0]].message_id             = script[0xF] | (script[0xE] << 8);
+    g_Actors[g_ScratchPad.cells.halves[0]].move_mode              = script[0xB];
     g_Actors[g_ScratchPad.cells.halves[0]].action_index           = script[0x10];
 
     Actor_SetOptionFlags(script + 0xD);
@@ -373,10 +373,10 @@ MATCH void Actor_SpawnWithAction(u8* script) {
         SELF(Actor)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
     }
 
-    SELF(Actor)->tint.bytes.rgb.r = 0;
-    SELF(Actor)->tint.bytes.rgb.b = 0;
-    SELF(Actor)->tint.bytes.rgb.g = 0;
-    SELF(Actor)->tint.bytes.flags = script[3] & 0xF;
+    SELF(Actor)->tint.rgb.r     = 0;
+    SELF(Actor)->tint.rgb.b     = 0;
+    SELF(Actor)->tint.rgb.g     = 0;
+    SELF(Actor)->tint.rgb.flags = script[3] & 0xF;
 
     Actor_StartFacingScript();
 
@@ -410,7 +410,7 @@ MATCH void Actor_SpawnBattleEntry(u8* script) {
 
     g_Actors[g_ScratchPad.cells.halves[0]].walk_dest_y = work->pos.y.fixed = TO_COORD(script[8]) | (script[7] != 0 ? COORD_HALF : 0);
 
-    g_Actors[g_ScratchPad.cells.halves[0]].unk_88 = 0;
+    g_Actors[g_ScratchPad.cells.halves[0]].best_dist_sq = 0;
 
     COORD_INT(SELF(Actor)->pos.z) = Area_HeightSample(work->pos.x.fixed, work->pos.y.fixed);
     SELF(Actor)->header.mode      = script[9];
@@ -420,18 +420,18 @@ MATCH void Actor_SpawnBattleEntry(u8* script) {
 
     g_Actors[g_ScratchPad.cells.halves[0]].ext.bounds.half_width  = script[3];
     g_Actors[g_ScratchPad.cells.halves[0]].ext.bounds.half_height = script[4];
-    g_Actors[g_ScratchPad.cells.halves[0]].unk_7C                 = (script[0xE] | (script[0xD] << 8));
-    g_Actors[g_ScratchPad.cells.halves[0]].unk_77                 = script[0xF];
-    g_Actors[g_ScratchPad.cells.halves[0]].unk_78                 = script[0xA];
+    g_Actors[g_ScratchPad.cells.halves[0]].message_id             = (script[0xE] | (script[0xD] << 8));
+    g_Actors[g_ScratchPad.cells.halves[0]].script_index           = script[0xF];
+    g_Actors[g_ScratchPad.cells.halves[0]].move_mode              = script[0xA];
     g_Actors[g_ScratchPad.cells.halves[0]].fish_row               = script[0x10];
     g_Actors[g_ScratchPad.cells.halves[0]].action_index           = 0x7F;
 
     Actor_SetOptionFlags(script + 0xC);
 
-    SELF(Actor)->tint.bytes.rgb.r = 0;
-    SELF(Actor)->tint.bytes.rgb.b = 0;
-    SELF(Actor)->tint.bytes.rgb.g = 0;
-    SELF(Actor)->tint.bytes.flags = 2;
+    SELF(Actor)->tint.rgb.r     = 0;
+    SELF(Actor)->tint.rgb.b     = 0;
+    SELF(Actor)->tint.rgb.g     = 0;
+    SELF(Actor)->tint.rgb.flags = 2;
 
     Actor_StartFacingScript();
 
@@ -486,17 +486,17 @@ MATCH void Actor_SpawnPartyFromRecord(u8* script) {
         g_Actors[*counter].ext.bounds.half_height = script[3];
         /* FAKE: forces the counter re-read after the halfword member store. */
         FAKE_BARRIER();
-        g_Actors[*counter].unk_7C = (u16)(script[0xD] | (script[0xC] << 8));
+        g_Actors[*counter].message_id = (u16)(script[0xD] | (script[0xC] << 8));
         /* FAKE: forces the counter re-read after the halfword member store. */
         FAKE_BARRIER();
-        g_Actors[*counter].unk_77       = script[0xE];
-        g_Actors[*counter].unk_78       = script[9];
+        g_Actors[*counter].script_index = script[0xE];
+        g_Actors[*counter].move_mode    = script[9];
         g_Actors[*counter].action_index = 0x7F;
         Actor_SetOptionFlags((u8*)script + 0xB);
-        SELF(Actor)->tint.bytes.rgb.r = 0;
-        SELF(Actor)->tint.bytes.rgb.b = 0;
-        SELF(Actor)->tint.bytes.rgb.g = 0;
-        SELF(Actor)->tint.bytes.flags = 2;
+        SELF(Actor)->tint.rgb.r     = 0;
+        SELF(Actor)->tint.rgb.b     = 0;
+        SELF(Actor)->tint.rgb.g     = 0;
+        SELF(Actor)->tint.rgb.flags = 2;
         Actor_StartFacingScript();
         *counter = (u16)(*counter + 1);
     }

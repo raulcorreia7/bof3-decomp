@@ -122,14 +122,14 @@ MATCH static void Scene_SetupShalySeed(s32 slot) {
     SELF(Actor)->rotation     = (SELF(Actor)->rotation + 1);
     SELF(Actor)->scale_flag   = 0;
 
-    work                    = SELF(Actor);
-    work->tint.bytes.rgb.r  = 0;
-    other                   = SELF(Actor);
-    work->vel.z             = 0;
-    work->gravity           = -8;
-    other->tint.bytes.rgb.g = 0;
+    work              = SELF(Actor);
+    work->tint.rgb.r  = 0;
+    other             = SELF(Actor);
+    work->vel.z       = 0;
+    work->gravity     = -8;
+    other->tint.rgb.g = 0;
 
-    SELF(Actor)->tint.bytes.rgb.b = 0;
+    SELF(Actor)->tint.rgb.b = 0;
     Script_Select(0xE);
 
     SELF(Actor)->header.mode = 3;

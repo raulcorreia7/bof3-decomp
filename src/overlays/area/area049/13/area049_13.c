@@ -118,8 +118,7 @@ MATCH static u8 Area_SparksDraw(void) {
     s32 result;
 
     Camera_SetMatrix(scratch);
-    GFX_SET_DRAW_MODE(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y));
-    GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, 12);
+    GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT_FRONT, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y));
 
     result     = 0;
     D_801181DC = AREA_SPRITES;
@@ -276,8 +275,7 @@ MATCH static u8 Area_ShardsDraw(void) {
     AreaSprite* work;
 
     Camera_SetMatrix(scratch);
-    GFX_SET_DRAW_MODE(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y));
-    GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, 12);
+    GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT_FRONT, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y));
 
     result     = 0;
     D_801181DC = AREA_SPRITES;
@@ -378,7 +376,7 @@ MATCH static void Area_SpawnShardsOnFlag(void) {
         if (slot != GAME_NONE) {
             g_SpawnedActors[slot].header.flags = ACTOR_FLAG_IN_USE;
             g_SpawnedActors[slot].type         = 0x6D;
-            g_SpawnedActors[slot].unk_06       = COORD_INT(SELF(Actor)->pos.x);
+            g_SpawnedActors[slot].area_slot    = COORD_INT(SELF(Actor)->pos.x);
         }
         SELF(Actor)->timer = 0;
         SELF(Actor)->header.step += 1;
@@ -432,7 +430,7 @@ MATCH static void Area_GlowDraw(s32 brightness, s32 unused) {
                     SetShadeTex(prim, 0);
                     setXY4(prim, D_1F800034_U16[0] - half, D_1F800034_U16[1] - half, D_1F800034_U16[0] + half, D_1F800034_U16[1] - half, D_1F800034_U16[0] - half, D_1F800034_U16[1] + half,
                            D_1F800034_U16[0] + half, D_1F800034_U16[1] + half);
-                    SetSemiTrans(prim, 1);
+                    PSX_SET_SEMI_TRANSPARENT(prim);
                     setUV4(prim, 224, 48, 255, 48, 224, 79, 255, 79);
                     {
                         s32 tile_x;

@@ -28,7 +28,7 @@ MATCH static void Area_SpawnMineSpark(void) {
     g_SpawnedActors[actor_slot].header.flags                = ACTOR_FLAG_IN_USE;
     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type       = 0xB;
     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].counter_1C = 5;
-    g_SpawnedActors[g_ScratchPad.cells.bytes[0]].unk_07     = 3;
+    g_SpawnedActors[g_ScratchPad.cells.bytes[0]].owner_slot = 3;
 }
 
 u8 g_AreaExits[132] = {17, 26, 1,   0, 0, 85, 128, 54, 1, 2, 7, 0, 86, 54, 1, 0, 0, 18, 128, 26, 1, 2, 3, 0, 43, 14, 1,   0, 0, 85, 128, 30, 1, 2, 7, 0, 86, 30, 1,   0, 0, 44, 128, 14, 1, 2, 3, 0,

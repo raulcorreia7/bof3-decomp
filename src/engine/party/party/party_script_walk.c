@@ -95,10 +95,10 @@ MATCH void Party_ScriptWalkRead(void) {
         if (flags & 0x2) {
             SELF(Actor)->direction = sel;
             Actor_SetSemiTransparent();
-            SELF(Actor)->tint.steps.delta.r = -0x40;
-            SELF(Actor)->tint.steps.delta.g = -0x40;
-            SELF(Actor)->tint.steps.delta.b = -0x40;
-            SELF(Actor)->tint.bytes.flags   = 1;
+            SELF(Actor)->tint.delta.r   = -0x40;
+            SELF(Actor)->tint.delta.g   = -0x40;
+            SELF(Actor)->tint.delta.b   = -0x40;
+            SELF(Actor)->tint.rgb.flags = 1;
             Script_Request(SELF(Actor)->direction);
             SELF(Actor)->vars[0] = PARTY_SCRIPT_WALK_STEP_FADE_OUT;
             return;
@@ -106,7 +106,7 @@ MATCH void Party_ScriptWalkRead(void) {
         if (flags & 0x4) {
             SELF(Actor)->direction = sel;
             Actor_SetSemiTransparent();
-            SELF(Actor)->tint.bytes.flags = 1;
+            SELF(Actor)->tint.rgb.flags = 1;
             Script_Request(SELF(Actor)->direction);
             SELF(Actor)->vars[0] = PARTY_SCRIPT_WALK_STEP_FADE_IN;
             return;
@@ -235,10 +235,10 @@ MATCH void Party_FadeInUpdate(void) {
 /* func_801B72B0 */
 MATCH void Party_FadeInStart(void) {
     Actor_SetSemiTransparent();
-    SELF(Actor)->tint.steps.delta.r             = -0x80;
-    SELF(Actor)->tint.steps.delta.g             = -0x80;
-    SELF(Actor)->tint.steps.delta.b             = -0x80;
-    SELF(Actor)->tint.bytes.flags               = 1;
+    SELF(Actor)->tint.delta.r                   = -0x80;
+    SELF(Actor)->tint.delta.g                   = -0x80;
+    SELF(Actor)->tint.delta.b                   = -0x80;
+    SELF(Actor)->tint.rgb.flags                 = 1;
     g_Game.current->u.field.mode.unsigned_value = 7;
     SELF(Actor)->header.flags &= ~ACTOR_FLAG_HIDDEN;
     SELF(Actor)->vars[0] = PARTY_FADE_IN_STEP_WAIT;

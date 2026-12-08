@@ -471,10 +471,10 @@ MATCH static void Fairy_QueueCopyJobs(void) {
             if (g_SaveData.fairy_jobs[job].type != room + 1) {
                 continue;
             }
-            if ((g_SaveData.fairy_jobs[job].unk_03 & 0xF0) != 0x10) {
+            if ((g_SaveData.fairy_jobs[job].copy_slot_state & 0xF0) != 0x10) {
                 continue;
             }
-            switch (g_SaveData.fairy_jobs[job].unk_03 & 0xF) {
+            switch (g_SaveData.fairy_jobs[job].copy_slot_state & 0xF) {
                 case ITEM_CATEGORY_ITEM:
                     price = g_Items[g_SaveData.fairy_jobs[job].record_state].price;
                     flags = g_Items[g_SaveData.fairy_jobs[job].record_state].flags;
@@ -501,9 +501,9 @@ MATCH static void Fairy_QueueCopyJobs(void) {
             if ((u32)(g_SaveData.battle_count - g_SaveData.fairy_jobs[job].progress_anchor) < wait) {
                 continue;
             }
-            g_SaveData.fairy_jobs[job].unk_03 &= 0xF;
+            g_SaveData.fairy_jobs[job].copy_slot_state &= 0xF;
             if (flags & ITEM_UNSELLABLE) {
-                g_SaveData.fairy_jobs[job].unk_03 |= 0x30;
+                g_SaveData.fairy_jobs[job].copy_slot_state |= 0x30;
                 goto queue;
             }
             value = D_801F24FC_Data.copy_class[type_index][2] + (D_801F24FC_Data.copy_class[type_index][2] * g_Fairies[job][8]) / 20;
@@ -522,7 +522,7 @@ MATCH static void Fairy_QueueCopyJobs(void) {
                 chance = roll - 0x1C;
             }
             if (value > chance) {
-                g_SaveData.fairy_jobs[job].unk_03 |= 0x20;
+                g_SaveData.fairy_jobs[job].copy_slot_state |= 0x20;
             } else {
                 value  = 30 - g_Fairies[job][8] * 2;
                 roll   = RANDOM_MASK(0x7F);
@@ -531,10 +531,10 @@ MATCH static void Fairy_QueueCopyJobs(void) {
                     chance = roll - 0x1C;
                 }
                 if (chance >= value) {
-                    g_SaveData.fairy_jobs[job].unk_03 |= 0x30;
+                    g_SaveData.fairy_jobs[job].copy_slot_state |= 0x30;
                 } else {
-                    g_SaveData.fairy_jobs[job].unk_03       = 0x40;
-                    g_SaveData.fairy_jobs[job].record_state = 0x37;
+                    g_SaveData.fairy_jobs[job].copy_slot_state = 0x40;
+                    g_SaveData.fairy_jobs[job].record_state    = 0x37;
                 }
             }
         queue:
@@ -553,24 +553,23 @@ MATCH static s32 Fairy_ProgressType11Rooms(void) {
     s32 active_record_count;
     /* FAKE: retains the group byte offset in a2. */
     FAKE_REG(s32, group_byte_offset, "a2");
-    s32  group_number;
-    s32  job;
-    s32  queue_record_index;
-    s32  record_group_number;
-    s32  queue_group_number;
-    u32* battle_count_ptr;
-    u32* timer_ptr;
-    s16  battle_delta;
-    u8   updated_progress;
-    u8   current_progress;
-    u8   progress_or_queue_count;
-    u32  queue_offset;
-    u32  queue_entry_offset;
+    s32                    group_number;
+    s32                    job;
+    s32                    queue_record_index;
+    s32                    record_group_number;
+    s32                    queue_group_number;
+    FairyBattleSaveWindow* save_window;
+    u32*                   timer_ptr;
+    s16                    battle_delta;
+    u8                     updated_progress;
+    u8                     current_progress;
+    u8                     progress_or_queue_count;
+    u32                    queue_offset;
+    u32                    queue_entry_offset;
 
     group_number      = 1;
-    battle_count_ptr  = &g_SaveData.battle_count;
-    /* The first room's progress anchor, save offset 0xED4; a g_SaveData member changes the code size. */
-    timer_ptr         = battle_count_ptr + 0x780 / sizeof(u32);
+    save_window       = (FairyBattleSaveWindow*)&g_SaveData.battle_count;
+    timer_ptr         = &save_window->first_room_timer;
     group_byte_offset = 0;
     do {
         active_record_count = 0;
@@ -578,7 +577,7 @@ MATCH static s32 Fairy_ProgressType11Rooms(void) {
             current_progress = D_801457AB[group_byte_offset];
             if (current_progress == 0) {
                 D_801457AB[group_byte_offset] = 5;
-                *timer_ptr                    = *battle_count_ptr;
+                *timer_ptr                    = save_window->battle_count;
             } else if (current_progress < (&D_801F2560)[D_801455C4]) {
                 record_group_number = group_number;
                 for (job = 0; job < FAIRY_JOB_COUNT; job++) {
@@ -588,12 +587,11 @@ MATCH static s32 Fairy_ProgressType11Rooms(void) {
                 }
                 record_count_low_byte = active_record_count & BYTE_MASK;
                 if (record_count_low_byte != 0) {
-                    battle_delta = (*battle_count_ptr - *timer_ptr) / (6 - record_count_low_byte);
+                    battle_delta = (save_window->battle_count - *timer_ptr) / (6 - record_count_low_byte);
                     if (battle_delta != 0) {
                         updated_progress              = battle_delta + D_801457AB[group_byte_offset];
                         D_801457AB[group_byte_offset] = updated_progress;
-                        /* kept: direct D_801455C4 access changes the retail register schedule. */
-                        progress_or_queue_count       = (&D_801F2560)[FIELD(u8, battle_count_ptr, 0x598u)];
+                        progress_or_queue_count       = (&D_801F2560)[save_window->fairy_culture];
                         queue_record_index            = 0;
                         if (progress_or_queue_count < (updated_progress & BYTE_MASK)) {
                             D_801457AB[group_byte_offset] = progress_or_queue_count;
@@ -601,7 +599,7 @@ MATCH static s32 Fairy_ProgressType11Rooms(void) {
                         queue_group_number                            = group_number;
                         progress_or_queue_count                       = g_FairyVillageUpdateCount;
                         queue_scan_offset                             = 0;
-                        *(u32*)((u8*)&D_801457AC + group_byte_offset) = *battle_count_ptr;
+                        *(u32*)((u8*)&D_801457AC + group_byte_offset) = save_window->battle_count;
                         queue_offset                                  = progress_or_queue_count * 2;
                         D_80145E60[queue_offset]                      = 1;
                     scan_queue:

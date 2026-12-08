@@ -209,7 +209,7 @@ MATCH static void func_801F32C8(void) {
     actor->vel.y            = 0;
     actor->vel.z            = 0;
     actor->gravity          = -8;
-    g_GameState->u.field.unk_122 -= 2;
+    g_GameState->u.field.slide_counter -= 2;
 }
 
 MATCH static void func_801F3354(void) {
@@ -230,7 +230,7 @@ MATCH static void func_801F3354(void) {
     if ((SELF(Actor)->vars[2] == 0) && (((g_Game.flags | g_Game.walk_flags) & (GAME_FLAG_SCROLL_LOCK | AREA_WALK_ENTRY_ACTIVE)) == 0)) {
         Area_ScrollAdvance(COORD_INT(SELF(Actor)->pos.z));
     }
-    g_Game.current->u.field.unk_122 -= 2;
+    g_Game.current->u.field.slide_counter -= 2;
 }
 
 MATCH void func_801F3440(void) {

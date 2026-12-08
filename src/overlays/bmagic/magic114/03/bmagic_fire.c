@@ -69,17 +69,13 @@ MATCH void BMagic_FireWhipDrawTriangle(s32* values) {
     if (SELF(PartyMember)->header.mode == 3 || SELF(PartyMember)->header.mode == 4) {
         switch (SELF(PartyMember)->param.timer) {
             case 1:
-                prim->r1 = SELF(PartyMember)->arg.count * 5 + 0x40;
-                prim->g1 = SELF(PartyMember)->arg.count * 4 + 0x40;
-                prim->b1 = 0xC0 - SELF(PartyMember)->arg.count * 2;
+                setRGB1(prim, SELF(PartyMember)->arg.count * 5 + 0x40, SELF(PartyMember)->arg.count * 4 + 0x40, 0xC0 - SELF(PartyMember)->arg.count * 2);
                 break;
             case 2:
                 setRGB0(prim, SELF(PartyMember)->arg.count * 5 + 0x36, SELF(PartyMember)->arg.count * 4 + 0x36, 0xB0 - SELF(PartyMember)->arg.count);
                 break;
             case 5:
-                prim->r1 = SELF(PartyMember)->arg.count * 4 + 0x50;
-                prim->g1 = SELF(PartyMember)->arg.count * 3 + 0x50;
-                prim->b1 = 0xC0 - SELF(PartyMember)->arg.count * 2;
+                setRGB1(prim, SELF(PartyMember)->arg.count * 4 + 0x50, SELF(PartyMember)->arg.count * 3 + 0x50, 0xC0 - SELF(PartyMember)->arg.count * 2);
                 break;
             case 6:
                 setRGB0(prim, SELF(PartyMember)->arg.count * 4 + 0x46, SELF(PartyMember)->arg.count * 3 + 0x46, 0xB0 - SELF(PartyMember)->arg.count);
@@ -529,17 +525,17 @@ MATCH static void BMagic_FireWhipUpdateScript(void) {
 MATCH static void BMagic_FireWhipInitActor(void) {
     PartyMember* work;
 
-    SELF(PartyMember)->unk_25    = 0x1D;
-    SELF(PartyMember)->unk_26    = 0;
-    SELF(PartyMember)->unk_27    = 0x1A;
-    SELF(PartyMember)->unk_28    = 1;
-    SELF(PartyMember)->unk_2A    = (SELF(PartyMember)->facing - 0x1) & 1;
-    SELF(PartyMember)->unk_29    = 4;
-    SELF(PartyMember)->unk_24    = 0;
-    work                         = SELF(PartyMember);
-    work->unk_2B                 = 0;
-    work->unk_2C.value           = 0;
-    SELF(PartyMember)->arg.count = 0;
+    SELF(PartyMember)->sheet_page   = 0x1D;
+    SELF(PartyMember)->sheet_row    = 0;
+    SELF(PartyMember)->clut_select  = 0x1A;
+    SELF(PartyMember)->palette_8bit = 1;
+    SELF(PartyMember)->mirror       = (SELF(PartyMember)->facing - 0x1) & 1;
+    SELF(PartyMember)->draw_layer   = 4;
+    SELF(PartyMember)->active_flags = 0;
+    work                            = SELF(PartyMember);
+    work->rotation                  = 0;
+    work->script_section.value      = 0;
+    SELF(PartyMember)->arg.count    = 0;
     SELF(PartyMember)->header.step += 1;
     Script_Select(0);
     Area_AddGridActor();

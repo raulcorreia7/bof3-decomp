@@ -22,9 +22,7 @@ MATCH void Area_InitMapRenderer(void) {
             g_AreaCellPrims[row][i].pad2 = 0;
         }
     }
-    g_AreaCameraAngle.vx      = -682;
-    g_AreaCameraAngle.vy      = 0;
-    g_AreaCameraAngle.vz      = ANGLE_45;
+    setVector(&g_AreaCameraAngle, -682, 0, ANGLE_45);
     g_AreaPreviousCameraAngle = g_AreaCameraAngle;
     setXY4(&g_AreaCellPrims[0][0], 0, 0, 0, 0, 0, 0, 0, 0);
     setXY4(&g_AreaCellPrims[0][1], 0, 0, 0, 0, 0, 0, 0, 0);
@@ -59,7 +57,7 @@ MATCH void Area_InitMapRenderer(void) {
     g_AreaHeightOffsetEnabled = 0;
     g_AreaSceneMode           = 0;
     g_AreaCameraRefreshCount  = 3;
-    g_AreaCellCodes           = (u8*)MAP_BUNDLE_BASE + g_AreaMapBundle.byte_code_offset * 4;
+    g_AreaCellCodes           = AREA_MAP_BYTES + g_AreaMapBundle.byte_code_offset * 4;
     for (row = 0; row < AREA_CELL_GRID_ROWS; row++) {
         for (i = 0; i < AREA_CELL_GRID_COLS; i++) {
             cell            = &g_AreaCells[row][i];

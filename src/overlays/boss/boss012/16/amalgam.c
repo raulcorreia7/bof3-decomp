@@ -140,7 +140,7 @@ MATCH static void Boss_AmalgamDeathDrawStrip(s32 mode) {
     GFX_ADD_DRAW_MODE(GetTPage(TPAGE_DEPTH_15BIT, TPAGE_ABR_HALF, 0x340, 0x100));
 
     sprt = GFX_CURSOR(SPRT);
-    setRGB0(sprt, 0x80, 0x80, 0x80);
+    PSX_SET_NEUTRAL_RGB(sprt);
     task     = SELF(PartyMember);
     sprt->x0 = task->args[0] - 0x28;
     y1       = task->args[1];
@@ -163,7 +163,7 @@ MATCH static void Boss_AmalgamDeathDrawFade(s32 shade) {
 
     poly        = GFX_CURSOR(POLY_FT4);
     poly->tpage = GetTPage(TPAGE_DEPTH_15BIT, TPAGE_ABR_HALF, 0x340, 0x100);
-    setRGB0(poly, 0x80, 0x80, 0x80);
+    PSX_SET_NEUTRAL_RGB(poly);
     task = SELF(PartyMember);
     setXY2(poly, task->args[0] - 0x28, 0, task->args[0] + 0x40, 0);
     poly->x2 = task->args[0] - 0x28;

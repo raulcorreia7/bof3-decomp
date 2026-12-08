@@ -3,5 +3,5 @@
 MATCH static void Area_CloseTalk(void) {
     Game_SetScriptActive();
     g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
-    g_CurrentActor->unk_7E += 1;
+    g_CurrentActor->script_cursor += 1;
 }

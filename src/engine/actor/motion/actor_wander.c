@@ -24,7 +24,7 @@ MATCH void Actor_UpdateWander(Actor* record) {
     g_ActorPaceStepHandlers[spad_a->header.step](record, 0, 1);
     spad_b = SELF(Actor);
     if (spad_b->timer == 0) {
-        mode  = record->unk_78;
+        mode  = record->move_mode;
         param = g_RouteSpeedScale[mode];
         if (record->move_timer == 0) {
             if ((mode != 0) && (g_ActorPaceStepHandlers[spad_b->header.step](record, param, 2) & BYTE_MASK)) {
@@ -45,7 +45,7 @@ MATCH void Actor_UpdateWander(Actor* record) {
             spad_c                   = SELF(Actor);
             spad_c->vars[0]          = spad_c->header.mode;
             SELF(Actor)->header.mode = ACTOR_MODE_TURN;
-            record->unk_79           = result;
+            record->target_direction = result;
             SELF(Actor)->direction   = (saved & 0x7);
             spad_d                   = SELF(Actor);
             spad_d->counter          = 0;
@@ -85,7 +85,7 @@ MATCH void Actor_RunFlee(Actor* entity) {
         Area_SetXFixed(entity);
         return;
     }
-    mode  = entity->unk_78;
+    mode  = entity->move_mode;
     param = g_RouteSpeedScale[mode];
     if (entity->move_timer == 0) {
         if (mode == 0) {
@@ -107,7 +107,7 @@ MATCH void Actor_RunFlee(Actor* entity) {
     if (((value & BYTE_MASK) != GAME_NONE) && (SELF(Actor)->timer != 0)) {
         SELF(Actor)->vars[0]     = SELF(Actor)->header.mode;
         SELF(Actor)->header.mode = ACTOR_MODE_TURN;
-        entity->unk_79           = (value & 0x7);
+        entity->target_direction = (value & 0x7);
         SELF(Actor)->direction   = (saved & 0x7);
         work                     = SELF(Actor);
         work->counter            = 0;
@@ -144,7 +144,7 @@ MATCH void Actor_UpdateChase(Actor* record) {
     g_ActorPaceStepHandlers[spad_a->header.step](record, 0, 1);
     spad_b = SELF(Actor);
     if (spad_b->timer == 0) {
-        mode  = record->unk_78;
+        mode  = record->move_mode;
         param = g_RouteSpeedScale[mode];
         if (record->move_timer == 0) {
             if (mode != 0) {
@@ -166,7 +166,7 @@ MATCH void Actor_UpdateChase(Actor* record) {
             if (((result & BYTE_MASK) != GAME_NONE) && (spad_c = SELF(Actor), (spad_c->timer != 0))) {
                 spad_c->vars[0]          = spad_c->header.mode;
                 SELF(Actor)->header.mode = ACTOR_MODE_TURN;
-                record->unk_79           = result & 0x7;
+                record->target_direction = result & 0x7;
                 SELF(Actor)->direction   = (saved & 0x7);
                 spad_d                   = SELF(Actor);
                 spad_d->counter          = 0;
@@ -211,7 +211,7 @@ MATCH void Actor_UpdateWanderHome(Actor* record) {
     g_ActorPaceStepHandlers[spad_a->header.step](record, 0, 1);
     spad_b = SELF(Actor);
     if (spad_b->timer == 0) {
-        mode  = record->unk_78;
+        mode  = record->move_mode;
         param = g_RouteSpeedScale[mode];
         if (record->move_timer == 0) {
             if ((mode != 0) && (g_ActorPaceStepHandlers[spad_b->header.step](record, param, 2) & BYTE_MASK)) {
@@ -232,7 +232,7 @@ MATCH void Actor_UpdateWanderHome(Actor* record) {
             spad_c                   = SELF(Actor);
             spad_c->vars[0]          = spad_c->header.mode;
             SELF(Actor)->header.mode = ACTOR_MODE_TURN;
-            record->unk_79           = result;
+            record->target_direction = result;
             SELF(Actor)->direction   = (saved & 0x7);
             spad_d                   = SELF(Actor);
             spad_d->counter          = 0;
@@ -399,7 +399,7 @@ MATCH void func_801A18C8(Actor* record) {
         }
         if (*game_state != state) {
             if (SELF(Actor)->vars[3] == 5) {
-                D_8014865C          = ((s32)(-(((s32)work - (s32)g_Actors) * 0xD79435E5)) >> 3);
+                D_8014865C          = work - g_Actors;
                 g_MenuStep.step     = 0;
                 g_MenuStep.sub_step = 0;
                 g_GameEntryState    = GAME_MODE_SHOP;
@@ -407,7 +407,7 @@ MATCH void func_801A18C8(Actor* record) {
             }
             if ((g_ScenarioState.flags_01 & SCENARIO_STATE_SCRIPT_ACTIVE) == 0) {
                 if ((SELF(Actor)->option_flags & ACTOR_OPT_ROUTE_LOCKED) == 0) {
-                    SELF(Actor)->direction = work->unk_79;
+                    SELF(Actor)->direction = work->target_direction;
                     work->interaction_flags |= ACTOR_INTERACTION_MOVING;
                 }
                 g_GameFlags &= ~GAME_FLAG_SCRIPT_ACTIVE;

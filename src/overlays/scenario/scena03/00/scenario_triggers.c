@@ -83,9 +83,9 @@ MATCH static void Scene_RunBoumoreBurst(void) {
             break;
         case 6:
             if (g_ScriptVars[0] == 0x16) {
-                staged                 = Actor_FindFreeSpawned();
-                g_ScenarioState.unk_03 = staged;
-                staged_slot            = (s8*)&g_ScenarioState.unk_03;
+                staged                            = Actor_FindFreeSpawned();
+                g_ScenarioState.staged_actor_slot = staged;
+                staged_slot                       = (s8*)&g_ScenarioState.staged_actor_slot;
                 if (staged != -1) {
                     g_SpawnedActors[staged].header.flags      = ACTOR_FLAG_IN_USE;
                     staged_index                              = *staged_slot;
@@ -423,35 +423,35 @@ MATCH static s32 Scene_SpawnStandInAtMember(s32 member_index) {
     Area_SceneSelectRecord(0x67);
     SELF(Actor)->header.flags = ACTOR_FLAG_IN_USE;
 
-    task                              = SELF(Actor);
-    task->pos.x.fixed                 = COORD_HALF + g_Game.members[(u8)member_index].pos.x.fixed;
-    g_Actors[actor_index].walk_dest_x = task->pos.x.fixed;
-    task->pos.y.fixed                 = g_Game.members[(u8)member_index].pos.y.fixed;
-    g_Actors[actor_index].walk_dest_y = task->pos.y.fixed;
-    g_Actors[actor_index].unk_88      = 0;
+    task                               = SELF(Actor);
+    task->pos.x.fixed                  = COORD_HALF + g_Game.members[(u8)member_index].pos.x.fixed;
+    g_Actors[actor_index].walk_dest_x  = task->pos.x.fixed;
+    task->pos.y.fixed                  = g_Game.members[(u8)member_index].pos.y.fixed;
+    g_Actors[actor_index].walk_dest_y  = task->pos.y.fixed;
+    g_Actors[actor_index].best_dist_sq = 0;
 
-    height                        = Area_HeightSample(task->pos.x.fixed, task->pos.y.fixed);
-    task2                         = SELF(Actor);
-    task2->header.mode            = 4;
-    COORD_INT(task2->pos.z)       = height;
-    SELF(Actor)->header.step      = 0;
-    SELF(Actor)->direction        = 0;
-    SELF(Actor)->vars[3]          = 0;
-    actor->ext.bounds.half_height = 0;
-    g_Actors[actor_index].unk_77  = 2;
-    g_Actors[actor_index].unk_78  = 2;
+    height                             = Area_HeightSample(task->pos.x.fixed, task->pos.y.fixed);
+    task2                              = SELF(Actor);
+    task2->header.mode                 = 4;
+    COORD_INT(task2->pos.z)            = height;
+    SELF(Actor)->header.step           = 0;
+    SELF(Actor)->direction             = 0;
+    SELF(Actor)->vars[3]               = 0;
+    actor->ext.bounds.half_height      = 0;
+    g_Actors[actor_index].script_index = 2;
+    g_Actors[actor_index].move_mode    = 2;
 
     g_Actors[actor_index].ext.bounds.half_width = 0;
-    g_Actors[actor_index].unk_7C                = 0;
+    g_Actors[actor_index].message_id            = 0;
     option_flags                                = 0x88;
     Actor_SetOptionFlags(&option_flags);
     SELF(Actor)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
-    task3                   = SELF(Actor);
-    task3->tint.bytes.rgb.b = 0;
-    task3->tint.bytes.rgb.g = 0;
-    task3->tint.bytes.rgb.r = 0;
-    task4                   = SELF(Actor);
-    task4->tint.bytes.flags = 1;
+    task3                 = SELF(Actor);
+    task3->tint.rgb.b     = 0;
+    task3->tint.rgb.g     = 0;
+    task3->tint.rgb.r     = 0;
+    task4                 = SELF(Actor);
+    task4->tint.rgb.flags = 1;
     Actor_StartFacingScript();
     return 1;
 }

@@ -14,7 +14,7 @@
     SET_CORNERS(SELF(Actor)->param.value + SYS_TestFlag(D_80144ED0, FLAGS[SELF(Actor)->param.value]) * 4 + 1, AREA_CELL_HALF);                                                             \
     primitive = (POLY_F4*)g_GfxPrimCursor;                                                                                                                                                 \
     SetPolyF4(primitive);                                                                                                                                                                  \
-    SetSemiTrans(primitive, 1);                                                                                                                                                            \
+    PSX_SET_SEMI_TRANSPARENT(primitive);                                                                                                                                                   \
     shade         = SELF(Actor)->timer * 30;                                                                                                                                               \
     primitive->b0 = shade;                                                                                                                                                                 \
     primitive->g0 = shade;                                                                                                                                                                 \

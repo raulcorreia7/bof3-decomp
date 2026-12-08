@@ -23,7 +23,7 @@ MATCH s16 Area_HeightSample(s32 x, s32 y) {
     s32  whole_y;
     u32  outside;
     s32  column_offset;
-    s32  row_cells;
+    uptr row_cells;
     s32  next;
     s32  next_offset;
     s8*  heights;
@@ -31,7 +31,7 @@ MATCH s16 Area_HeightSample(s32 x, s32 y) {
     u8*  bundle;
 
     /* kept: the bundle address is a constant in a register, not the g_AreaMapBundle symbol. */
-    bundle  = (u8*)MAP_BUNDLE_BASE;
+    bundle  = AREA_MAP_BYTES;
     width   = *bundle;
     whole_x = FIX_INT(x);
     whole_y = FIX_INT(y);
@@ -47,7 +47,7 @@ MATCH s16 Area_HeightSample(s32 x, s32 y) {
     x &= ~0x7FFF;
     column        = FIX_INT(x);
     column_offset = column * 4;
-    row_cells     = row_start * 4 + (MAP_BUNDLE_BASE + 0x30);
+    row_cells     = (uptr)((u8*)AREA_MAP_CELLS + row_start * 4);
     cell          = (u32*)(column_offset + row_cells);
     heights       = (s8*)(g_AreaMapBundle.height_offset * 4 + (s32)(column + bundle)) + row_start;
     if (!((x | y) & HALF_MASK)) {
@@ -117,7 +117,7 @@ MATCH s32 Area_HeightGet(s32 x, s32 y, u8 mode) {
     u32* cell_next;
     s32  column;
     s32  column_offset;
-    s32  row_cells;
+    uptr row_cells;
     s32  stride;
     s8*  heights_below;
     u32* cell_below;
@@ -134,7 +134,7 @@ MATCH s32 Area_HeightGet(s32 x, s32 y, u8 mode) {
     u32* cell;
     u8*  bundle;
 
-    bundle  = (u8*)MAP_BUNDLE_BASE;
+    bundle  = AREA_MAP_BYTES;
     width   = *bundle;
     whole_x = FIX_INT(x);
     whole_y = FIX_INT(y);
@@ -151,7 +151,7 @@ MATCH s32 Area_HeightGet(s32 x, s32 y, u8 mode) {
     x &= ~0x7FFF;
     column        = FIX_INT(x);
     column_offset = column * 4;
-    row_cells     = row_start * 4 + (MAP_BUNDLE_BASE + 0x30);
+    row_cells     = (uptr)((u8*)AREA_MAP_CELLS + row_start * 4);
     cell          = (u32*)(column_offset + row_cells);
     heights       = (s8*)(g_AreaMapBundle.height_offset * 4 + (s32)(column + bundle)) + row_start;
     if (!((x | y) & HALF_MASK)) {

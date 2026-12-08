@@ -34,7 +34,7 @@ MATCH static void Boss_InitEnemyScript(void) {
     enemy         = g_BattleCurrentEnemy;
     g_Battle.work = 0;
     EnemyBattler_SetScript(enemy, D_800C34F0, Boss_EnemyScriptMode, D_800C34FC);
-    enemy->unk_29 = 6;
+    enemy->draw_layer = 6;
     enemy->turn.action_flags.value |= BATTLER_ACTION_OWN_MODE;
     Battle_RequestEnemyScript(0);
     Boss_SpawnEnemyEffect(0, 6);
@@ -147,7 +147,7 @@ MATCH static u8 Boss_StartCastAction(void) {
     }
     if (g_BattleCurrentEnemy->turn.command.type == BATTLE_COMMAND_ABILITY) {
         if (BATTLE_IS_SCRIPTED()) {
-            if (Battle_PlayVoiceLine((g_BattleCurrentEnemy->unk_F0 + 0x20) & BYTE_MASK, D_801463CD) != 0) {
+            if (Battle_PlayVoiceLine((g_BattleCurrentEnemy->voice_bank_offset + 0x20) & BYTE_MASK, D_801463CD) != 0) {
                 g_Battle.work = 0;
             } else {
                 SELF(PartyMember)->arg.vars = 0x1E;
@@ -460,9 +460,9 @@ MATCH static void Boss_InitCastOverlay(void) {
 
     scripts = D_800C1828;
     Area_SceneSelectRecord(0x30D);
-    SELF(PartyMember)->unk_48      = 0;
-    SELF(PartyMember)->unk_24      = 0;
-    SELF(PartyMember)->pos.z.fixed = 0;
+    SELF(PartyMember)->scale_flag   = 0;
+    SELF(PartyMember)->active_flags = 0;
+    SELF(PartyMember)->pos.z.fixed  = 0;
     Script_Select(scripts.byte[g_Battle.work]);
     Battle_IsEnemyBlockedOnce();
     Area_AddActor();
@@ -494,9 +494,9 @@ MATCH static void Boss_InitStrikeOverlay(void) {
 
     scripts = D_800C1834;
     Area_SceneSelectRecord(0x318);
-    SELF(PartyMember)->unk_48      = 0;
-    SELF(PartyMember)->unk_24      = 0;
-    SELF(PartyMember)->pos.z.fixed = 0;
+    SELF(PartyMember)->scale_flag   = 0;
+    SELF(PartyMember)->active_flags = 0;
+    SELF(PartyMember)->pos.z.fixed  = 0;
     Script_Select(scripts.byte[g_Battle.work]);
     Battle_IsEnemyBlockedOnce();
     Area_AddActor();
@@ -529,9 +529,9 @@ MATCH static void Boss_InitReactOverlay(void) {
 
     scripts = D_800C1840;
     Area_SceneSelectRecord(0x318);
-    SELF(PartyMember)->unk_48      = 0;
-    SELF(PartyMember)->unk_24      = 0;
-    SELF(PartyMember)->pos.z.fixed = 0;
+    SELF(PartyMember)->scale_flag   = 0;
+    SELF(PartyMember)->active_flags = 0;
+    SELF(PartyMember)->pos.z.fixed  = 0;
     Script_Select(scripts.byte[g_Battle.work]);
     Battle_IsEnemyBlocked();
     Area_AddActor();
@@ -564,9 +564,9 @@ MATCH static void Boss_InitHolocaustOverlay(void) {
 
     scripts = D_800C1858;
     Area_SceneSelectRecord(0x318);
-    SELF(PartyMember)->unk_48      = 0;
-    SELF(PartyMember)->unk_24      = 0;
-    SELF(PartyMember)->pos.z.fixed = 0;
+    SELF(PartyMember)->scale_flag   = 0;
+    SELF(PartyMember)->active_flags = 0;
+    SELF(PartyMember)->pos.z.fixed  = 0;
     Script_Select(scripts.byte[g_Battle.work]);
     Battle_IsEnemyBlocked();
     Area_AddActor();
@@ -604,22 +604,22 @@ MATCH static void Boss_EndHolocaustOverlay(void) {
 
 /* func_800C3284 */
 MATCH static void Boss_CopyEffectTransform(void) {
-    SELF(PartyMember)->header.flags     = g_BattleEffectBattler->header.flags;
-    SELF(PartyMember)->unk_48           = g_BattleEffectBattler->unk_48;
-    SELF(PartyMember)->scale.x          = g_BattleEffectBattler->scale.x;
-    SELF(PartyMember)->scale.y          = g_BattleEffectBattler->scale.y;
-    SELF(PartyMember)->unk_27           = g_BattleEffectBattler->unk_27;
-    SELF(PartyMember)->unk_28           = g_BattleEffectBattler->unk_28;
-    SELF(PartyMember)->unk_2A           = g_BattleEffectBattler->unk_2A;
-    SELF(PartyMember)->screen_x.value   = g_BattleEffectBattler->screen_x.value;
-    SELF(PartyMember)->screen_y.value   = g_BattleEffectBattler->screen_y.value;
-    SELF(PartyMember)->depth            = g_BattleEffectBattler->depth;
-    SELF(PartyMember)->tint.bytes.flags = g_BattleEffectBattler->tint.bytes.flags;
-    SELF(PartyMember)->tint.bytes.rgb.r = g_BattleEffectBattler->tint.bytes.rgb.r;
-    SELF(PartyMember)->tint.bytes.rgb.g = g_BattleEffectBattler->tint.bytes.rgb.g;
-    SELF(PartyMember)->tint.bytes.rgb.b = g_BattleEffectBattler->tint.bytes.rgb.b;
+    SELF(PartyMember)->header.flags   = g_BattleEffectBattler->header.flags;
+    SELF(PartyMember)->scale_flag     = g_BattleEffectBattler->scale_flag;
+    SELF(PartyMember)->scale.x        = g_BattleEffectBattler->scale.x;
+    SELF(PartyMember)->scale.y        = g_BattleEffectBattler->scale.y;
+    SELF(PartyMember)->clut_select    = g_BattleEffectBattler->clut_select;
+    SELF(PartyMember)->palette_8bit   = g_BattleEffectBattler->palette_8bit;
+    SELF(PartyMember)->mirror         = g_BattleEffectBattler->mirror;
+    SELF(PartyMember)->screen_x.value = g_BattleEffectBattler->screen_x.value;
+    SELF(PartyMember)->screen_y.value = g_BattleEffectBattler->screen_y.value;
+    SELF(PartyMember)->depth          = g_BattleEffectBattler->depth;
+    SELF(PartyMember)->tint.rgb.flags = g_BattleEffectBattler->tint.rgb.flags;
+    SELF(PartyMember)->tint.rgb.r     = g_BattleEffectBattler->tint.rgb.r;
+    SELF(PartyMember)->tint.rgb.g     = g_BattleEffectBattler->tint.rgb.g;
+    SELF(PartyMember)->tint.rgb.b     = g_BattleEffectBattler->tint.rgb.b;
 
-    if (SELF(PartyMember)->unk_48 != 0) {
+    if (SELF(PartyMember)->scale_flag != 0) {
         SELF(PartyMember)->screen_x.value += Area_RoundSpriteCoordinate(D_800C34D4[SELF(PartyMember)->header.mode].vx * SELF(PartyMember)->scale.x, SELF(PartyMember)->scale.x);
         SELF(PartyMember)->screen_y.value += Area_RoundSpriteCoordinate(D_800C34D4[SELF(PartyMember)->header.mode].vy * SELF(PartyMember)->scale.y, SELF(PartyMember)->scale.y);
     } else {

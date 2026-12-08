@@ -6,7 +6,7 @@ static void Battle_StartPoseActor(void);
 
 /* func_801E63C0 */
 MATCH void Battle_UpdateScreenFlash(void) {
-    BattleScreenEffectStepHandlers handlers;
+    StepHandlers3 handlers;
 
     handlers = g_BattleScreenFlashStepHandlers;
     handlers.steps[((u8*)(D_801EC2E0))[1]]();
@@ -90,25 +90,25 @@ MATCH static void Battle_StartPoseActor(void) {
     PartyMember* work;
     u8*          table;
 
-    SELF(PartyMember)->unk_29 = 0;
-    SELF(PartyMember)->unk_25 = 0x1D;
-    SELF(PartyMember)->unk_26 = 0;
-    SELF(PartyMember)->unk_24 = 0x84;
-    SELF(PartyMember)->unk_27 = D_801EB4A4[SELF(PartyMember)->fade.vars] + 0xB0;
-    SELF(PartyMember)->unk_28 = 0;
-    work                      = SELF(PartyMember);
-    work->unk_2B              = 0;
-    work->unk_2C.value        = 0;
+    SELF(PartyMember)->draw_layer   = 0;
+    SELF(PartyMember)->sheet_page   = 0x1D;
+    SELF(PartyMember)->sheet_row    = 0;
+    SELF(PartyMember)->active_flags = 0x84;
+    SELF(PartyMember)->clut_select  = D_801EB4A4[SELF(PartyMember)->fade.vars] + 0xB0;
+    SELF(PartyMember)->palette_8bit = 0;
+    work                            = SELF(PartyMember);
+    work->rotation                  = 0;
+    work->script_section.value      = 0;
     if (SELF(PartyMember)->fade.vars != 6) {
         if ((u32)(SELF(PartyMember)->facing - 1) < 2) {
-            SELF(PartyMember)->unk_2A = 1;
+            SELF(PartyMember)->mirror = 1;
         } else {
-            SELF(PartyMember)->unk_2A = 0;
+            SELF(PartyMember)->mirror = 0;
         }
     } else if (SELF(PartyMember)->facing & 0x1) {
-        SELF(PartyMember)->unk_2A = 1;
+        SELF(PartyMember)->mirror = 1;
     } else {
-        SELF(PartyMember)->unk_2A = 0;
+        SELF(PartyMember)->mirror = 0;
     }
     SELF(PartyMember)->header.mode = SELF(PartyMember)->header.mode + 1;
     table                          = D_801EB4B0 + (SELF(PartyMember)->fade.vars << 1);
@@ -127,7 +127,7 @@ MATCH static void Battle_PlayPoseActor(void) {
 
 /* func_801E6930 */
 MATCH void Battle_UpdateScreenFade(void) {
-    BattleScreenEffectStepHandlers handlers;
+    StepHandlers3 handlers;
 
     handlers = g_BattleScreenFadeStepHandlers;
     handlers.steps[((u8*)(D_801EC2E0))[1]]();
@@ -177,7 +177,7 @@ MATCH void Battle_HoldScreenFade(void) {
 
 /* func_801E6AA0 */
 MATCH void Battle_DispatchScreenEffectMode(void) {
-    BattleScreenEffectStepHandlers handlers;
+    StepHandlers3 handlers;
 
     handlers = g_BattleScreenEffectModeStepHandlers;
     handlers.steps[SELF(PartyMember)->header.mode]();
@@ -191,10 +191,10 @@ MATCH void func_801E6B28(void) {
     u32          type;
 
     Area_SceneSelectRecord(0x18);
-    SELF(PartyMember)->unk_24 = 0x80;
-    SELF(PartyMember)->unk_2A = 0;
-    global                    = (u8*)(PARTY_STATE_PTR);
-    type                      = *(u16*)((*(u32*)((global + 0x6380u)) + 2u));
+    SELF(PartyMember)->active_flags = 0x80;
+    SELF(PartyMember)->mirror       = 0;
+    global                          = (u8*)(PARTY_STATE_PTR);
+    type                            = *(u16*)((*(u32*)((global + 0x6380u)) + 2u));
     if ((D_801CA71C[type].mask & 0x200u) != 0u) {
         Script_Select(0);
     } else {

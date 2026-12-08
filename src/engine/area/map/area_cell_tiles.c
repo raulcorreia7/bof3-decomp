@@ -41,8 +41,8 @@ MATCH s32 Area_CellSetPalette(s32 x, s32 y) {
     if (cell == 0) {
         return 0;
     }
-    map   = (u8*)MAP_BUNDLE_BASE;
-    entry = (u8*)(g_AreaMapBundle.cell_record_offset * 4 + (s32)(map + cell * 4));
+    map   = AREA_MAP_BYTES;
+    entry = (u8*)(g_AreaMapBundle.cell_record_offset * 4 + (uptr)(map + cell * 4));
     end   = entry + (((*((u16*)(entry - 2))) * 4) - 4);
     if (entry != end) {
         do {
@@ -51,7 +51,7 @@ MATCH s32 Area_CellSetPalette(s32 x, s32 y) {
                 command        = (word & 0xFFFFFF) | 0x24000000;
                 *((s32*)entry) = command;
                 /* kept: the folded constant address keeps retail's own base load; the member form shares the register of map. */
-                object         = (s32*)((*MEM_PTR(u16, (MAP_BUNDLE_BASE + 0x28)) * 4) + MAP_BUNDLE_BASE + (command & HALF_MASK) * 4);
+                object         = (s32*)((*MEM_PTR(u16, MAP_BUNDLE_BASE + DECOMP_OFFSETOF(AreaMapBundle, object_list_28)) * 4) + AREA_MAP_BYTES + (command & HALF_MASK) * 4);
                 value          = *object;
                 if ((value & 0xF001) == 0x8000) {
                     *object = value | 0x1;
@@ -104,8 +104,8 @@ MATCH u8 Area_CellClearPalette(s32 x, s32 y) {
     if (cell == 0) {
         return 0;
     }
-    map   = (u8*)MAP_BUNDLE_BASE;
-    entry = (u8*)(g_AreaMapBundle.cell_record_offset * 4 + (s32)(map + cell * 4));
+    map   = AREA_MAP_BYTES;
+    entry = (u8*)(g_AreaMapBundle.cell_record_offset * 4 + (uptr)(map + cell * 4));
     end   = entry + (*(u16*)(entry - 2) * 4 - 4);
     if (entry != end) {
         do {
@@ -114,7 +114,7 @@ MATCH u8 Area_CellClearPalette(s32 x, s32 y) {
                 command      = (word & 0xFFFFFF) | 0x24000000;
                 *(s32*)entry = command;
                 /* kept: the folded constant address keeps retail's own base load; the member form shares the register of map. */
-                object       = (s32*)((*MEM_PTR(u16, (MAP_BUNDLE_BASE + 0x28)) * 4) + MAP_BUNDLE_BASE + (command & HALF_MASK) * 4);
+                object       = (s32*)((*MEM_PTR(u16, MAP_BUNDLE_BASE + DECOMP_OFFSETOF(AreaMapBundle, object_list_28)) * 4) + AREA_MAP_BYTES + (command & HALF_MASK) * 4);
                 value        = *object;
                 if ((value & 0xF001) == 0x8001) {
                     *object = value & (~1);
@@ -421,7 +421,7 @@ MATCH void Area_CellDrawLayer(s32 layer) {
             col  = (col == AREA_CELL_GRID_COLS - 1) ? 0 : col + 1;
             cell = row_base[col];
             if (cell != 0) {
-                record = (u8*)MAP_BUNDLE_BASE + g_AreaMapBundle.cell_record_offset * 4 + cell * 4;
+                record = AREA_MAP_BYTES + g_AreaMapBundle.cell_record_offset * 4 + cell * 4;
                 header = *(u32*)(record - 4);
                 end    = record + ((header >> 16) * 4 - 4);
                 cell_x = (header >> 8) & BYTE_MASK;
@@ -692,7 +692,7 @@ MATCH void func_8015642C(u8* obj, s32 x, s32 y) {
                     value         = GFX_COLOR_NEUTRAL;
                     p->r0 = p->g0 = p->b0 = value;
                     p->v2 = p->v3 = shade;
-                    p->clut       = (((u8*)g_SpriteCellCluts)[index] >> 4) | 0x78C0;
+                    p->clut       = getClut(((u8*)g_SpriteCellCluts)[index], 483);
                     tpage         = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 704, 256);
                     p->tpage      = tpage;
                     GFX_AddPrim((u8)order, packet_size);
@@ -743,7 +743,7 @@ MATCH void func_8015684C(u32* record, s32 cell_x, s32 cell_y) {
     } else {
         state = g_AreaDrawMode;
     }
-    row     = (AreaCellCorners*)(MAP_BUNDLE_BASE + 0x30) + cell_y * g_AreaMapBundle.width;
+    row     = AREA_MAP_CELLS + cell_y * g_AreaMapBundle.width;
     cell    = (AreaCellCorners*)(cell_x * 4 + (u32)row);
     x       = (cell_x - 128) << 7;
     v[0].vx = v[2].vx = x - AREA_CELL_HALF;

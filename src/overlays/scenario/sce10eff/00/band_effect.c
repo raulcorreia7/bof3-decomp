@@ -50,30 +50,30 @@ MATCH static void Scene_EffectBegin(void) { /* func_801D0C70 */
     g_SpawnedActors[slot].type         = 0x69;
     g_SpawnedActors[slot].header.mode  = 2;
     g_SpawnedActors[slot].header.step  = 0;
-    g_SpawnedActors[slot].unk_03       = 0;
+    g_SpawnedActors[slot].sub_step     = 0;
 
     i = 0;
     do {
-        slot                         = Actor_FindFreeSpawned();
-        g_SpawnedActors[slot].unk_04 = i;
+        slot                             = Actor_FindFreeSpawned();
+        g_SpawnedActors[slot].slot_index = i;
         i++;
         g_SpawnedActors[slot].header.flags = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[slot].type         = 0x69;
         g_SpawnedActors[slot].header.mode  = 2;
         g_SpawnedActors[slot].header.step  = 1;
-        g_SpawnedActors[slot].unk_03       = 0;
+        g_SpawnedActors[slot].sub_step     = 0;
     } while (i < 4);
 
     i = 0;
     do {
-        slot                         = Actor_FindFreeSpawned();
-        g_SpawnedActors[slot].unk_04 = i;
+        slot                             = Actor_FindFreeSpawned();
+        g_SpawnedActors[slot].slot_index = i;
         i++;
         g_SpawnedActors[slot].header.flags = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[slot].type         = 0x69;
         g_SpawnedActors[slot].header.mode  = 2;
         g_SpawnedActors[slot].header.step  = 2;
-        g_SpawnedActors[slot].unk_03       = 0;
+        g_SpawnedActors[slot].sub_step     = 0;
     } while (i < 4);
 
     SELF(SceneBandEffect)->ticker = 0;
@@ -303,8 +303,7 @@ MATCH static void Scene_DrawBands(s16 band_height, s16 radius, s16 jitter_mask) 
     g_ScratchPadVectors[0].vy   = FIXED_MUL(rsin(g_ScratchPad.cells.words[1]), *radius_cell);
     g_ScratchPadVectors[0].vz   = 0;
     tpage                       = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
-    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
-    GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(DR_MODE));
+    GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_EFFECT_FRONT, tpage);
     for (i = 1; i < 18; i++) {
         cell     = &g_ScratchPad.cells.words[1];
         cell[0]  = ((SELF(SceneBandEffect)->ticker + i) & 0xF) << 8;

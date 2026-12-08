@@ -96,6 +96,6 @@ MATCH void UI_ListDrawScrollbar(u8* marks, u8 thumb_top, s16 x, s16 y, u8 thumb_
     setUV4(poly, 0x58, 0x98, 0x60, 0x98, 0x58, 0x9F, 0x60, 0x9F);
     poly->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 832, 256);
     poly->clut  = GetClut(176, STAGE_PALETTE_Y + 1);
-    setRGB0(poly, 0x80, 0x80, 0x80);
+    PSX_SET_NEUTRAL_RGB(poly);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_FT4));
 }

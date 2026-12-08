@@ -121,14 +121,14 @@ MATCH void Battle_StartBattlerGhosts(void) {
             (&g_BattleEffects[(u8)slot])->target.enemy    = (EnemyBattler*)g_BattleEnemies + index;
             SELF_SET((EnemyBattler*)g_BattleEnemies + index);
         }
-        (&g_BattleEffects[(u8)slot])->effect_type      = 7;
-        (&g_BattleEffects[(u8)slot])->slot_mode        = 0;
-        (&g_BattleEffects[(u8)slot])->header.mode      = 0;
-        (&g_BattleEffects[(u8)slot])->header.step      = 0;
-        (&g_BattleEffects[(u8)slot])->action_step      = 3;
-        (&g_BattleEffects[(u8)slot])->tint.bytes.flags = 0;
-        (&g_BattleEffects[(u8)slot])->tint.bytes.rgb.r = 0;
-        (&g_BattleEffects[(u8)slot])->tint.bytes.rgb.b = 0;
-        (&g_BattleEffects[(u8)slot])->tint.bytes.rgb.g = 0;
+        (&g_BattleEffects[(u8)slot])->effect_type    = 7;
+        (&g_BattleEffects[(u8)slot])->slot_mode      = 0;
+        (&g_BattleEffects[(u8)slot])->header.mode    = 0;
+        (&g_BattleEffects[(u8)slot])->header.step    = 0;
+        (&g_BattleEffects[(u8)slot])->action_step    = 3;
+        (&g_BattleEffects[(u8)slot])->tint.rgb.flags = 0;
+        (&g_BattleEffects[(u8)slot])->tint.rgb.r     = 0;
+        (&g_BattleEffects[(u8)slot])->tint.rgb.b     = 0;
+        (&g_BattleEffects[(u8)slot])->tint.rgb.g     = 0;
     }
 }

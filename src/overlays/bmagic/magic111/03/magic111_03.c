@@ -85,7 +85,7 @@ MATCH void BMagic_PrismActorShow(void) {
     PartyMember* work;
 
     work              = SELF(PartyMember);
-    work->unk_29      = 2;
+    work->draw_layer  = 2;
     work              = SELF(PartyMember);
     work->header.step = (work->header.step + 1);
 }

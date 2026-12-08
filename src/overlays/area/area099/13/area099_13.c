@@ -40,7 +40,7 @@ MATCH static void Area_RiseUpdate(void) {
 MATCH void Area_RiseStart(void) {
     SELF(Actor)->counter = 0x48;
     SELF(Actor)->vars[1] = 1;
-    g_CurrentActor->unk_7E -= 2;
+    g_CurrentActor->script_cursor -= 2;
 }
 
 /* func_801F2DEC */
@@ -51,7 +51,7 @@ MATCH void Area_RiseStep(void) {
     if (actor->counter != 0) {
         actor->pos.y.fixed -= D_801F4990[actor->counter & 0xF] << 11;
         actor->counter--;
-        g_CurrentActor->unk_7E -= 2;
+        g_CurrentActor->script_cursor -= 2;
     } else {
         actor->vars[1] = 0;
     }

@@ -33,7 +33,7 @@ MATCH void Effect_DrawBolt(void) {
             Area_CellAddPrim(x, y, 2, sizeof(DR_MODE));
             prim = (LINE_G2*)g_GfxPrimCursor;
             SetLineG2(prim);
-            SetSemiTrans(prim, 1);
+            PSX_SET_SEMI_TRANSPARENT(prim);
             RotTransPers(g_ScratchPadVectors, (long*)&prim->x0, &p, &flag);
             if RANDOM_MASK (1) {
                 BOLT_FLICKER_CELL = RANDOM_MASK(BOLT_FLICKER_MASK) + BOLT_FLICKER_BASE;

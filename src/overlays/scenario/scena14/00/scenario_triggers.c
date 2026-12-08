@@ -62,11 +62,11 @@ MATCH void Scene_RunMyriaStation(void) {
             if (g_ScriptVars[0] != 0x1E) {
                 break;
             }
-            g_Game.members[2].unk_48 = 1;
-            g_Game.members[1].unk_48 = 1;
-            g_Game.members[0].unk_48 = 1;
-            g_ScenarioState.timer    = 0x10;
-            g_ScenarioState.sub_step = 0xC;
+            g_Game.members[2].scale_flag = 1;
+            g_Game.members[1].scale_flag = 1;
+            g_Game.members[0].scale_flag = 1;
+            g_ScenarioState.timer        = 0x10;
+            g_ScenarioState.sub_step     = 0xC;
             break;
         case 12:
             timer = &g_ScenarioState.timer;
@@ -892,7 +892,7 @@ MATCH static void Scene_BeginCardKeyB(void* entity) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 5;
     g_ScenarioState.sub_step = 30;
-    actor->unk_7E            = actor->unk_7E + 1;
+    actor->script_cursor     = actor->script_cursor + 1;
 }
 
 /* func_801FB5F8 */
@@ -903,7 +903,7 @@ MATCH static void Scene_BeginCardKeyA(void* entity) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 7;
     g_ScenarioState.sub_step = 30;
-    actor->unk_7E            = actor->unk_7E + 1;
+    actor->script_cursor     = actor->script_cursor + 1;
 }
 
 /* func_801FB648 */

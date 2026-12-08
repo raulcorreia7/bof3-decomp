@@ -25,9 +25,9 @@ MATCH void PlChar_RunPersonalAction(void) {
                 if (CHAR_PERSONAL_ACTION_HAS_CUE) {
                     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 11));
                 }
-                direction                    = SELF(Actor)->direction;
-                g_SpawnedActors[slot].unk_0A = 1;
-                g_SpawnedActors[slot].unk_08 = direction;
+                direction                       = SELF(Actor)->direction;
+                g_SpawnedActors[slot].counter   = 1;
+                g_SpawnedActors[slot].direction = direction;
                 if (!CHAR_PERSONAL_ACTION_HAS_CUE) {
                     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 11));
                 }

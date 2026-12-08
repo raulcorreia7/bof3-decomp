@@ -18,7 +18,7 @@ s32  Scene_BandSpawn(s32 x, s32 y, s32 unk_06, s32 unk_07, u8 link);
 
 #define SCENA15_SPRITE_END(prim)                                                              \
     (prim)->tpage = GetTPage(TPAGE_DEPTH_15BIT, TPAGE_ABR_ADD, 0x340, 0x100);                 \
-    SetSemiTrans(prim, 1);                                                                    \
+    PSX_SET_SEMI_TRANSPARENT(prim);                                                           \
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(POLY_GT4))
 
 /* D_801FE57C */

@@ -258,7 +258,7 @@ MATCH void func_801F5E4C(void) {
                     g_SpawnedActors[actor_index].header.flags++;
                     g_SpawnedActors[actor_index].type             = 0x6A;
                     g_SpawnedActors[actor_index].layer            = 0x19;
-                    g_SpawnedActors[actor_index].unk_0A           = 0;
+                    g_SpawnedActors[actor_index].counter          = 0;
                     COORD_INT(g_SpawnedActors[actor_index].pos.x) = COORD_INT(g_Game.members[0].pos.x);
                     COORD_INT(g_SpawnedActors[actor_index].pos.y) = COORD_INT(g_Game.members[0].pos.y);
                 }
@@ -427,7 +427,7 @@ MATCH static void func_801F6774(void) {
     prim->y2 = prim->y1 = 179;
     prim->y3            = 224;
     prim->x3            = 255;
-    setRGB0(prim, 0x80, 0x80, 0x80);
+    PSX_SET_NEUTRAL_RGB(prim);
     GFX_AddPrim(layer, size);
 
     for (i = 0; i < 4; i++) {

@@ -101,10 +101,10 @@ MATCH static void Boss_InitStrikeEffect(void) {
     battler = g_BattleEffectBattler;
     saved   = SELF(PartyMember);
     SELF_SET(battler);
-    battler->unk_24 |= 0x80;
+    battler->active_flags |= 0x80;
 
-    work         = SELF(PartyMember);
-    work->unk_29 = 2;
+    work             = SELF(PartyMember);
+    work->draw_layer = 2;
     work->screen_x.value += 0x30;
     work->screen_y.value -= 0x10;
 

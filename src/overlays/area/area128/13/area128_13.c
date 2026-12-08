@@ -41,9 +41,9 @@ MATCH void func_801F2C04(void) {
 MATCH static void func_801F2F84(void) {
     MESSAGE_REQUEST_CLEAR();
     if (g_UIMessageChoice == 0) {
-        g_ScriptWorkRecord->unk_7E = 11;
-        g_ScriptVars[0]            = 15;
-        g_ScenarioState.sub_step   = 3;
+        g_ScriptWorkRecord->script_cursor = 11;
+        g_ScriptVars[0]                   = 15;
+        g_ScenarioState.sub_step          = 3;
     } else {
         g_ScenarioState.sub_step = 8;
     }
@@ -115,7 +115,7 @@ MATCH static void func_801F3184(void* entity) {
     Scene_StartEvent(0x38, 0);
     /* FAKE: preserve the store order. */
     FAKE_ORDER_FENCE();
-    actor->unk_7E = actor->unk_7E + 1;
+    actor->script_cursor = actor->script_cursor + 1;
 }
 
 MATCH static void func_801F31D0(void) {

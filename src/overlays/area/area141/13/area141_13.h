@@ -50,7 +50,7 @@ extern u8 D_801F4E50[];
 /* The part-word bits the upload steps clear before a cell re-stages its rows. */
 #define CELL_UPLOAD_MASK (~(0x1F << CELL_FADE_SHIFT))
 
-extern CellBlock D_801F47D4[];
+extern AreaCellSpan D_801F47D4[];
 /* The primitive rows one cell id selects, two per row. */
 
 void Area_RyuDreamTilesFade(void);

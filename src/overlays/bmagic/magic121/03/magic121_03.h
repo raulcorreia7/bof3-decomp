@@ -34,7 +34,7 @@ extern s16 D_1F800008[];
     for (i = 1; i < 48; i++) {                                                                                                                  \
         line = (LINE_F2*)g_GfxPrimCursor;                                                                                                       \
         SetLineF2(line);                                                                                                                        \
-        SetSemiTrans(line, 1);                                                                                                                  \
+        PSX_SET_SEMI_TRANSPARENT(line);                                                                                                         \
         g_ScratchPad.cells.halves[0] = rand() & 7;                                                                                              \
         run += g_ScratchPad.cells.halves[0];                                                                                                    \
         if (run < 12) {                                                                                                                         \

@@ -80,7 +80,7 @@ typedef struct AreaQuadPart {
 
 ASSERT_SIZE(AreaQuadPart, 8);
 
-/* A span of map cells: the first column and row, then the column and row it stops before. */
+/* A span of map cells: the first column and row, then the column and row it stops before (or includes). */
 typedef struct AreaCellSpan {
     u8 x0;
     u8 y0;
@@ -89,6 +89,16 @@ typedef struct AreaCellSpan {
 } AreaCellSpan;
 
 ASSERT_SIZE(AreaCellSpan, 4);
+
+/* A rectangle of map cells: origin (x, y) and extent (w, h). */
+typedef struct AreaCellRect {
+    u8 x;
+    u8 y;
+    u8 w;
+    u8 h;
+} AreaCellRect;
+
+ASSERT_SIZE(AreaCellRect, 4);
 
 /* The per-sprite transform state at 0x800E4940 (0x18-byte stride): the halfword translation base,
  * the normal and the rotation angles. */

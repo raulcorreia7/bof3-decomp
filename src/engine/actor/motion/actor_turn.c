@@ -33,7 +33,7 @@ MATCH void Actor_RunTurn(Actor* entity) {
     s32 sel;
 
     if (SELF(Actor)->option_flags & ACTOR_OPT_ROUTE_LOCKED) {
-        SELF(Actor)->direction = entity->unk_79;
+        SELF(Actor)->direction = entity->target_direction;
     }
 
     if (SELF(Actor)->counter != 0) {
@@ -41,7 +41,7 @@ MATCH void Actor_RunTurn(Actor* entity) {
         return;
     }
 
-    target  = entity->unk_79;
+    target  = entity->target_direction;
     current = SELF(Actor)->direction;
     if (target == current) {
         SELF(Actor)->header.mode = SELF(Actor)->vars[0];

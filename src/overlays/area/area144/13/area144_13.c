@@ -420,7 +420,7 @@ MATCH static void func_801F3BAC(void) {
     if (slot != GAME_NONE) {
         g_SpawnedActors[slot].header.flags = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[slot].type         = 0x85;
-        g_SpawnedActors[slot].unk_06       = g_CurrentActor - g_Actors;
+        g_SpawnedActors[slot].area_slot    = g_CurrentActor - g_Actors;
     } else {
         g_ScriptState->cursor -= 2;
     }

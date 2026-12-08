@@ -58,10 +58,10 @@ MATCH void Party_WalkEnterBegin(void) {
     Script_Request(SELF(Actor)->direction + 8);
     if (SELF(Actor)->vars[2] != 0) {
         Actor_SetSemiTransparent();
-        SELF(Actor)->tint.steps.delta.r = -0x80;
-        SELF(Actor)->tint.steps.delta.g = -0x80;
-        SELF(Actor)->tint.steps.delta.b = -0x80;
-        SELF(Actor)->tint.bytes.flags   = 1;
+        SELF(Actor)->tint.delta.r   = -0x80;
+        SELF(Actor)->tint.delta.g   = -0x80;
+        SELF(Actor)->tint.delta.b   = -0x80;
+        SELF(Actor)->tint.rgb.flags = 1;
         SELF(Actor)->header.flags &= ~ACTOR_FLAG_HIDDEN;
         SELF(Actor)->vars[0] = PARTY_WALK_TRANSIT_STEP_ENTER_FADE_WAIT;
     } else {

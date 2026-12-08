@@ -113,12 +113,10 @@ MATCH static void Area_ZubloDrawSpiral(AreaSpinEffect* effect) {
     /* FAKE: retail reserves 8 frame bytes past the screen points that no statement uses; best pure C 28 rows. */
     FAKE_STACK_PADS(u8, 8);
 
-    angle    = effect->angle;
-    scale    = effect->scale;
-    shade    = effect->unk_14;
-    point.vx = effect->pos.x + ((scale * rcos(angle)) >> 4);
-    point.vy = effect->pos.y + ((scale * rsin(angle)) >> 4);
-    point.vz = effect->pos.z;
+    angle = effect->angle;
+    scale = effect->scale;
+    shade = effect->unk_14;
+    setVector(&point, effect->pos.x + ((scale * rcos(angle)) >> 4), effect->pos.y + ((scale * rsin(angle)) >> 4), effect->pos.z);
     Camera_ProjectPoint((s32*)&point, &screen);
     screen2 = screen;
     length  = 0;
@@ -140,24 +138,18 @@ MATCH static void Area_ZubloDrawSpiral(AreaSpinEffect* effect) {
         point.vz += 0x70000;
         from = point;
         scale += 0x18;
-        point.vx = effect->pos.x + ((scale * rcos(angle)) >> 4);
-        point.vy = effect->pos.y + ((scale * rsin(angle)) >> 4);
-        point.vz = effect->pos.z;
-        from.vx  = point.vx - from.vx;
-        from.vy  = point.vy - from.vy;
-        from.vz  = 0;
+        setVector(&point, effect->pos.x + ((scale * rcos(angle)) >> 4), effect->pos.y + ((scale * rsin(angle)) >> 4), effect->pos.z);
+        from.vx = point.vx - from.vx;
+        from.vy = point.vy - from.vy;
+        from.vz = 0;
         length += SquareRoot0(VectorNormal(&from, &from));
         from.vz = from.vx;
         from.vx = -from.vy;
         from.vy = from.vz;
         from.vz = 0;
-        edge.vx = point.vx + FIXED_MUL((length * rsin(0x40)) / rcos(0x80), from.vx);
-        edge.vy = point.vy + FIXED_MUL((length * rsin(0x40)) / rcos(0x80), from.vy);
-        edge.vz = point.vz;
+        setVector(&edge, point.vx + FIXED_MUL((length * rsin(0x40)) / rcos(0x80), from.vx), point.vy + FIXED_MUL((length * rsin(0x40)) / rcos(0x80), from.vy), point.vz);
         Camera_ProjectPoint((s32*)&edge, &screen);
-        edge.vx = point.vx - FIXED_MUL((length * rsin(0x40)) / rcos(0x80), from.vx);
-        edge.vy = point.vy - FIXED_MUL((length * rsin(0x40)) / rcos(0x80), from.vy);
-        edge.vz = point.vz;
+        setVector(&edge, point.vx - FIXED_MUL((length * rsin(0x40)) / rcos(0x80), from.vx), point.vy - FIXED_MUL((length * rsin(0x40)) / rcos(0x80), from.vy), point.vz);
         Camera_ProjectPoint((s32*)&edge, &screen2);
         prim->x2 = screen.vx;
         prim->y2 = screen.vy;
@@ -338,7 +330,7 @@ MATCH static void Area_ZubloDrawRing(void) {
         prim->x3 = b.vx;
         prim->y3 = b.vy;
         setUV4(prim, 0x7F, 0xBF, 0x7F, 0xA0, 0x60, 0xBF, 0x60, 0xA0);
-        setRGB0(prim, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
+        PSX_SET_NEUTRAL_RGB(prim);
         prim->tpage = GetTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256);
         prim->clut  = GetClut(0, 487);
         GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_FT4));

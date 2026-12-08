@@ -423,15 +423,16 @@ MATCH void Scene_TestPartyNearX_801FC734(u8 actor_id) {
 /* func_801FC7E4 */
 MATCH void Scene_CheckAlarmTrigger(void) {
     if ((g_SaveData.party.order[PARTY_ORDER_FIELD][0] == CHAR_ID_RYU_YOUNG) || (g_SaveData.party.order[PARTY_ORDER_FIELD][0] == CHAR_ID_TEEPO)) {
-        if (((u16)(COORD_INT(g_Game.members[0].pos.x) - 0x44) < 2) && (COORD_INT(g_Game.members[0].pos.y) == 0x3F) && (g_Game.members[0].unk_4B == 0x42) && (g_Game.members[0].facing == FACING_UP)) {
+        if (((u16)(COORD_INT(g_Game.members[0].pos.x) - 0x44) < 2) && (COORD_INT(g_Game.members[0].pos.y) == 0x3F) && (g_Game.members[0].script_record == 0x42) &&
+            (g_Game.members[0].facing == FACING_UP)) {
             SCENA02_START_SCRIPT_1A();
         }
         if (COORD_INT(g_Game.members[0].pos.x) == 0x46) {
-            if ((COORD_INT(g_Game.members[0].pos.y) == 0x3E) && (g_Game.members[0].unk_4B == 0x45) && (g_Game.members[0].facing == FACING_LEFT)) {
+            if ((COORD_INT(g_Game.members[0].pos.y) == 0x3E) && (g_Game.members[0].script_record == 0x45) && (g_Game.members[0].facing == FACING_LEFT)) {
                 SCENA02_START_SCRIPT_1A();
             }
         }
-        if ((COORD_INT(g_Game.members[0].pos.x) == 0x44) && (COORD_INT(g_Game.members[0].pos.y) == 0x3E) && (g_Game.members[0].unk_4B == 0x43) && (g_Game.members[0].facing == FACING_RIGHT)) {
+        if ((COORD_INT(g_Game.members[0].pos.x) == 0x44) && (COORD_INT(g_Game.members[0].pos.y) == 0x3E) && (g_Game.members[0].script_record == 0x43) && (g_Game.members[0].facing == FACING_RIGHT)) {
             SCENA02_START_SCRIPT_1A();
         }
     }
@@ -440,19 +441,20 @@ MATCH void Scene_CheckAlarmTrigger(void) {
 /* func_801FC9CC */
 MATCH void Scene_CheckAlarmRepeat(void) {
     if (g_SaveData.party.order[PARTY_ORDER_FIELD][0] == CHAR_ID_RYU_YOUNG || g_SaveData.party.order[PARTY_ORDER_FIELD][0] == CHAR_ID_TEEPO) {
-        if ((u32)((u16)COORD_INT(g_Game.members[0].pos.x) - 0x44) < 2 && COORD_INT(g_Game.members[0].pos.y) == 0x3F && g_Game.members[0].unk_4B == 0x42 && g_Game.members[0].facing == FACING_UP) {
+        if ((u32)((u16)COORD_INT(g_Game.members[0].pos.x) - 0x44) < 2 && COORD_INT(g_Game.members[0].pos.y) == 0x3F && g_Game.members[0].script_record == 0x42 &&
+            g_Game.members[0].facing == FACING_UP) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x0B));
             g_ScenarioState.sub_step = 0x1E;
             g_ScenarioState.step     = 0x1A;
         }
         if (COORD_INT(g_Game.members[0].pos.x) == 0x46) {
-            if (COORD_INT(g_Game.members[0].pos.y) == 0x3E && g_Game.members[0].unk_4B == 0x45 && g_Game.members[0].facing == FACING_LEFT) {
+            if (COORD_INT(g_Game.members[0].pos.y) == 0x3E && g_Game.members[0].script_record == 0x45 && g_Game.members[0].facing == FACING_LEFT) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x0B));
                 g_ScenarioState.sub_step = 0x1E;
                 g_ScenarioState.step     = 0x1A;
             }
         }
-        if (COORD_INT(g_Game.members[0].pos.x) == 0x44 && COORD_INT(g_Game.members[0].pos.y) == 0x3E && g_Game.members[0].unk_4B == 0x43 && g_Game.members[0].facing == FACING_RIGHT) {
+        if (COORD_INT(g_Game.members[0].pos.x) == 0x44 && COORD_INT(g_Game.members[0].pos.y) == 0x3E && g_Game.members[0].script_record == 0x43 && g_Game.members[0].facing == FACING_RIGHT) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x0B));
             g_ScenarioState.sub_step = 0x1E;
             g_ScenarioState.step     = 0x1A;

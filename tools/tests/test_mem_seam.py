@@ -42,7 +42,7 @@ def preprocess(source: str, *extra: str) -> str:
     ).stdout
 
 
-def test_each_absolute_macro_goes_through_the_hook_and_field_does_not(
+def test_each_absolute_macro_goes_through_the_hook(
     tmp_path: Path,
 ) -> None:
     unit = tmp_path / "seam.c"
@@ -53,7 +53,6 @@ def test_each_absolute_macro_goes_through_the_hook_and_field_does_not(
         "u8* kernel(void) { return KERNEL_RAM(0u); }\n"
         "u32 sp(void) { return SP_REF(u32, 0x20u) + *SP_PTR(u32, 0x24u); }\n"
         "u32 hw(void) { return HW_REF(u32, 0x1F801070u); }\n"
-        "u32 field(u8* base) { return FIELD(u32, base, 4u) + *FIELD_PTR(u32, base, 8u); }\n"
     )
     out = subprocess.run(
         [*FLAGS, TRANSLATE, "-E", "-P", str(unit)],
@@ -72,7 +71,6 @@ def test_each_absolute_macro_goes_through_the_hook_and_field_does_not(
     }
     for name in ("mem", "ptr", "kernel", "sp", "hw"):
         assert "test_translate(" in body[name], name
-    assert "test_translate(" not in body["field"]
     assert not LITERAL_CAST.search(out)
 
 

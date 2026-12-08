@@ -121,10 +121,10 @@ MATCH static void Boss_InitDropEffect(void) {
     PartyMember* battler;
     u32          slot;
 
-    SELF(PartyMember)->unk_24 = 0;
-    SELF(PartyMember)->unk_2A = 0;
-    SELF(PartyMember)->unk_48 = 0;
-    SELF(PartyMember)->unk_29 = 2;
+    SELF(PartyMember)->active_flags = 0;
+    SELF(PartyMember)->mirror       = 0;
+    SELF(PartyMember)->scale_flag   = 0;
+    SELF(PartyMember)->draw_layer   = 2;
     Area_SceneSelectRecord(0x15C);
     Script_Select(4);
     party                              = SELF(PartyMember);
@@ -200,10 +200,10 @@ MATCH static void Boss_UpdateDropShadow(void) {
 MATCH static void Boss_InitDropShadow(void) {
     s32 y;
 
-    SELF(PartyMember)->unk_24 = 0;
-    SELF(PartyMember)->unk_2A = 0;
-    SELF(PartyMember)->unk_48 = 0;
-    SELF(PartyMember)->unk_29 = 5;
+    SELF(PartyMember)->active_flags = 0;
+    SELF(PartyMember)->mirror       = 0;
+    SELF(PartyMember)->scale_flag   = 0;
+    SELF(PartyMember)->draw_layer   = 5;
     Area_SceneSelectRecord(0x15C);
     Script_Select(6U);
     SELF(PartyMember)->pos.x.fixed      = g_BattleEffectBattler->pos.x.fixed;

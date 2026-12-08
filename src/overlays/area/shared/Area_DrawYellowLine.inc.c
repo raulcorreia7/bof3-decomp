@@ -10,7 +10,7 @@ MATCH void Area_DrawYellowLine(s32* from, s32* to, u8 intensity) {
 
     prim = (POLY_G4*)g_GfxPrimCursor;
     SetPolyG4(prim);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     Camera_ProjectPoint(from, &projected);
     setXY2(prim, projected.vx + 1, projected.vy - 1, projected.vx, projected.vy);
     Camera_ProjectPoint(to, &projected);
@@ -26,7 +26,7 @@ MATCH void Area_DrawYellowLine(s32* from, s32* to, u8 intensity) {
 
     prim = (POLY_G4*)g_GfxPrimCursor;
     SetPolyG4(prim);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     Camera_ProjectPoint(from, &projected);
     setXY2(prim, projected.vx, projected.vy, projected.vx - 1, projected.vy + 1);
     Camera_ProjectPoint(to, &projected);
@@ -53,7 +53,7 @@ MATCH void Area_DrawYellowLine(s32* from, s32* to, u8 intensity) {
         Camera_ProjectPoint(&current.x, &projected);
         segment = (TILE*)g_GfxPrimCursor;
         SetTile1(segment);
-        SetSemiTrans(segment, 1);
+        PSX_SET_SEMI_TRANSPARENT(segment);
         setXY0(segment, projected.vx, projected.vy);
         setRGB0(segment, intensity, intensity, 0);
         GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, 12);

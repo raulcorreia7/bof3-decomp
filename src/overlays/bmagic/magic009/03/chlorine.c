@@ -24,9 +24,9 @@ MATCH static void BMagic_ChlorineStart(void) {
     SELF(PartyMember)->header.mode += 1;
     active = g_Battle.active_battler;
     if (BATTLER_IS_PLAYER(active)) {
-        g_Game.members[active].unk_4B = 0xFF;
+        g_Game.members[active].script_record = 0xFF;
     } else {
-        g_BattleEnemyBattlers[active - BATTLE_PARTY_CHARACTERS_COUNT].unk_4B = 0xFF;
+        g_BattleEnemyBattlers[active - BATTLE_PARTY_CHARACTERS_COUNT].script_record = 0xFF;
     }
     Battle_SelectActiveBattlerScript(0x2C, 6);
     index  = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 42) & BYTE_MASK;

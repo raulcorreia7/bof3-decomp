@@ -35,7 +35,7 @@ MATCH void Actor_SetOptionFlags(u8* script) {
     } else {
         SELF(Actor)->scale_flag = 1;
     }
-    mode = g_CurrentActor->unk_78;
+    mode = g_CurrentActor->move_mode;
     if (mode != 0) {
         SELF(Actor)->counter = (0x10 / g_RouteSpeedScale[mode]);
     }

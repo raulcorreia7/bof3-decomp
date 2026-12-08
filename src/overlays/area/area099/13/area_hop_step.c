@@ -35,7 +35,7 @@ MATCH void Area_HopStep(void) {
     if (task->counter == 0) {
         task->vars[1] = 0;
     } else {
-        g_Game.current->u.field.unk_122 -= 2;
+        g_Game.current->u.field.slide_counter -= 2;
     }
 }
 

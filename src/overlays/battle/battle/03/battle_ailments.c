@@ -5,7 +5,7 @@ static void Battle_CopyBattlerGhost(void);
 
 /* func_801E6C84 */
 MATCH void Battle_UpdateAilmentActor(void) {
-    BattleAilmentStepHandlers handlers;
+    StepHandlers5 handlers;
 
     handlers = g_BattleAilmentActorStepHandlers;
     if (g_Battle.phase.mode != BATTLE_MODE_RESULT) {
@@ -63,24 +63,24 @@ MATCH void Battle_StartAilmentActor(void) {
     slot                           = Battle_NextAilment();
     index                          = slot & BYTE_MASK;
     if ((index != GAME_NONE) && (s_BattleBattlerStepIds[index] != 0xFF)) {
-        SELF(PartyMember)->param.timer = slot;
-        SELF(PartyMember)->unk_29      = 2;
-        SELF(PartyMember)->unk_25      = 5;
-        SELF(PartyMember)->unk_26      = 0xF0;
-        SELF(PartyMember)->unk_24      = 0x80;
-        SELF(PartyMember)->unk_27      = 0xFF;
-        SELF(PartyMember)->unk_28      = 0;
-        member                         = SELF(PartyMember);
-        member->unk_2B                 = 0;
-        next                           = SELF(PartyMember);
-        member->unk_2C.value           = 1;
-        next->unk_48                   = 0;
-        member                         = SELF(PartyMember);
-        member->scale.y                = 0x10000;
-        member->scale.x                = 0x10000;
-        member->vars[3]                = 0x666;
-        member->vars[0]                = 0;
-        member->timer                  = 60;
+        SELF(PartyMember)->param.timer  = slot;
+        SELF(PartyMember)->draw_layer   = 2;
+        SELF(PartyMember)->sheet_page   = 5;
+        SELF(PartyMember)->sheet_row    = 0xF0;
+        SELF(PartyMember)->active_flags = 0x80;
+        SELF(PartyMember)->clut_select  = 0xFF;
+        SELF(PartyMember)->palette_8bit = 0;
+        member                          = SELF(PartyMember);
+        member->rotation                = 0;
+        next                            = SELF(PartyMember);
+        member->script_section.value    = 1;
+        next->scale_flag                = 0;
+        member                          = SELF(PartyMember);
+        member->scale.y                 = 0x10000;
+        member->scale.x                 = 0x10000;
+        member->vars[3]                 = 0x666;
+        member->vars[0]                 = 0;
+        member->timer                   = 60;
         Battle_PlaceAilmentActor();
         Script_Select(s_BattleBattlerStepIds[index]);
         member              = SELF(PartyMember);
@@ -113,8 +113,8 @@ MATCH void Battle_RunAilmentActor(void) {
             Effect_Reset();
             return;
         }
-        SELF(PartyMember)->unk_27 = 0xFF;
-        SELF(PartyMember)->timer  = 60;
+        SELF(PartyMember)->clut_select = 0xFF;
+        SELF(PartyMember)->timer       = 60;
         if (SELF(PartyMember)->param.timer != id) {
             Script_Select(s_BattleBattlerStepIds[id]);
             SELF(PartyMember)->param.timer = id;
@@ -175,26 +175,26 @@ MATCH static void Battle_CopyBattlerGhost(void) {
     PartyMember* work;
 
     SELF(PartyMember)->header.flags = (g_BattleEffectBattler->header.flags | ACTOR_FLAG_SEMI_TRANSPARENT);
-    SELF(PartyMember)->unk_48       = g_BattleEffectBattler->unk_48;
+    SELF(PartyMember)->scale_flag   = g_BattleEffectBattler->scale_flag;
 
-    work          = SELF(PartyMember);
-    work->scale.x = g_BattleEffectBattler->scale.x;
-    work->scale.y = g_BattleEffectBattler->scale.y;
-    work->unk_58  = g_BattleEffectBattler->unk_58;
-    work->unk_5A  = g_BattleEffectBattler->unk_5A;
-    work->unk_4B  = g_BattleEffectBattler->unk_4B;
+    work                = SELF(PartyMember);
+    work->scale.x       = g_BattleEffectBattler->scale.x;
+    work->scale.y       = g_BattleEffectBattler->scale.y;
+    work->script_pc     = g_BattleEffectBattler->script_pc;
+    work->frame_cells   = g_BattleEffectBattler->frame_cells;
+    work->script_record = g_BattleEffectBattler->script_record;
 
-    SELF(PartyMember)->unk_4A = g_BattleEffectBattler->unk_4A;
-    SELF(PartyMember)->unk_49 = g_BattleEffectBattler->unk_49;
+    SELF(PartyMember)->anim_delay        = g_BattleEffectBattler->anim_delay;
+    SELF(PartyMember)->script_step_count = g_BattleEffectBattler->script_step_count;
 
-    work         = SELF(PartyMember);
-    work->unk_4C = g_BattleEffectBattler->unk_4C;
-    work->unk_50 = g_BattleEffectBattler->unk_50;
-    work->unk_54 = g_BattleEffectBattler->unk_54;
-    work->unk_27 = g_BattleEffectBattler->unk_27;
+    work              = SELF(PartyMember);
+    work->linked      = g_BattleEffectBattler->linked;
+    work->script      = g_BattleEffectBattler->script;
+    work->range_54    = g_BattleEffectBattler->range_54;
+    work->clut_select = g_BattleEffectBattler->clut_select;
 
-    SELF(PartyMember)->unk_28 = g_BattleEffectBattler->unk_28;
-    SELF(PartyMember)->unk_2A = g_BattleEffectBattler->unk_2A;
+    SELF(PartyMember)->palette_8bit = g_BattleEffectBattler->palette_8bit;
+    SELF(PartyMember)->mirror       = g_BattleEffectBattler->mirror;
 
     work              = SELF(PartyMember);
     work->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
@@ -212,7 +212,7 @@ MATCH static void Battle_CopyBattlerGhost(void) {
 
 /* func_801E74B8 */
 MATCH void Battle_DispatchAilmentMode(void) {
-    BattleAilmentStepHandlers handlers;
+    StepHandlers5 handlers;
 
     handlers = g_BattleAilmentModeStepHandlers;
     handlers.steps[SELF(PartyMember)->header.mode]();
@@ -222,9 +222,9 @@ MATCH void Battle_DispatchAilmentMode(void) {
 MATCH void Battle_GhostStart(void) {
     u8* work;
 
-    g_BattleEffectBattler->unk_48 = 2;
-    work                          = *(u8**)(SP(0x44u)) + 1;
-    *work                         = (*work + 1);
+    g_BattleEffectBattler->scale_flag = 2;
+    work                              = *(u8**)(SP(0x44u)) + 1;
+    *work                             = (*work + 1);
 }
 
 /* func_801E7558 */
@@ -236,7 +236,7 @@ MATCH void Battle_GhostWait(void) {
 MATCH void Battle_GhostLoad(void) {
     u32 slot;
 
-    if (g_BattleEffectBattler->unk_2C.value == 0) {
+    if (g_BattleEffectBattler->script_section.value == 0) {
         slot = EMI_SLOT_REIU00;
         if (((u8*)g_BattleEffectBattler)[8] < 2u) {
             slot = EMI_SLOT_REID00;
@@ -294,7 +294,7 @@ MATCH void Battle_GhostGrow(void) {
     if (step != COORD_ONE) {
         work->scale.x = step + 0x2000;
     } else {
-        work->unk_48                                    = 0;
+        work->scale_flag                                = 0;
         index                                           = g_BattleEffectBattler->slot;
         value                                           = g_Game.members[index].u.turn.damage_flags.value & ~BATTLER_DAMAGE_FORM_EFFECT_PLAYING;
         g_Game.members[index].u.turn.damage_flags.value = value;

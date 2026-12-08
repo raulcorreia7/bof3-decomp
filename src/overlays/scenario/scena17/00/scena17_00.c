@@ -49,8 +49,8 @@ MATCH void Scene_EndingSaveSnapshot(void) {
     }
     g_AreaDrawFlags = 0;
     SND_SetBankLayout(2);
-    g_ScenarioState.mode   = 2;
-    g_ScenarioState.unk_03 = 1;
+    g_ScenarioState.mode              = 2;
+    g_ScenarioState.staged_actor_slot = 1;
 }
 
 /* func_801F789C */
@@ -632,9 +632,8 @@ MATCH static void Scene_EndingDrawIris(s32 scale, s32 shade) {
     col    = shade;
     PushMatrix();
     setVector(&axis, 0, 0, 0);
-    rot.vx = (g_AreaScrollTargetX >> 9) - AREA_CELL_ORIGIN;
-    rot.vy = (g_AreaScrollTargetCoordY.fixed >> 9) - AREA_CELL_ORIGIN;
-    rot.vz = -Area_HeightSample(g_AreaScrollTargetCoordX.fixed, g_AreaScrollTargetY) / 2;
+    setVector(&rot, (g_AreaScrollTargetX >> 9) - AREA_CELL_ORIGIN, (g_AreaScrollTargetCoordY.fixed >> 9) - AREA_CELL_ORIGIN,
+              -Area_HeightSample(g_AreaScrollTargetCoordX.fixed, g_AreaScrollTargetY) / 2);
     RotTransMatrix(&rot, mtx, &flag);
     RotMatrix(&axis, &mtx);
     MulMatrix2(&g_CameraMatrix, &mtx);
@@ -755,7 +754,7 @@ MATCH static void Scene_DrawEndingRollLine(s16 x, s16 y, u8* text) {
     s32 t;
 
     color = 0;
-    tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 960, 256);
+    tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, 256);
     GFX_ADD_DRAW_MODE(tpage);
     while (*text != 0) {
         switch (*text) {

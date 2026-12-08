@@ -650,12 +650,6 @@ MATCH static void Battle_GeneRightListOpen(void) {
     }
 }
 
-/* The two cursor halfwords at D_801485EC and D_801485EE: the row within the page, then the page. */
-typedef struct BattleMenuCursor {
-    u16 index;
-    u16 page;
-} BattleMenuCursor;
-
 /* Battle menu cursor bounds: the index runs over the three rows of a page and the page over ten pages of three rows;
  * the target's own header declares none of them under these names. */
 #define CURSOR_INDEX_MAX 2
@@ -670,7 +664,7 @@ MATCH static void Battle_GeneRightListPick(void) {
     u16 cursor_sum;
     /* FAKE: cursor base pinned to a2 so the page word loads as 2(a2); pure C folds it into the constant address
      * D_801485EE (72.73%). */
-    FAKE_REG(BattleMenuCursor*, cursor, "a2");
+    FAKE_REG(MenuPanelBattle*, cursor, "a2");
     u16* pad_state;
     u16  pad_bits;
     s32  input;
@@ -699,45 +693,45 @@ MATCH static void Battle_GeneRightListPick(void) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
     }
 
-    cursor = (BattleMenuCursor*)&g_UIPanelTasks[19].u.battle;
+    cursor = &g_UIPanelTasks[19].u.battle;
     /* FAKE: hides the constant base from cse; with the pin it keeps 2(a2) (pure-C best 72.73%). */
     FAKE_OPAQUE(cursor);
-    cursor_index = cursor->index;
-    cursor_page  = cursor->page;
+    cursor_index = cursor->cursor;
+    cursor_page  = cursor->row_base;
     cursor_sum   = cursor_index + cursor_page;
     if (input & PADLup) {
         if (cursor_index + cursor_page > 0) {
             if (cursor_index == 0) {
-                cursor->page = cursor_page - 1;
+                cursor->row_base = cursor_page - 1;
             }
             if (cursor_index > 0) {
-                cursor->index = cursor_index - 1;
+                cursor->cursor = cursor_index - 1;
             }
         }
     } else if (input & PADL1) {
         if (cursor_page >= CURSOR_PAGE_STEP) {
-            cursor->page = cursor_page - CURSOR_PAGE_STEP;
+            cursor->row_base = cursor_page - CURSOR_PAGE_STEP;
         } else if (cursor_page == 0) {
-            cursor->index = 0;
+            cursor->cursor = 0;
         } else {
-            cursor->page = 0;
+            cursor->row_base = 0;
         }
     } else if (input & PADLdown) {
         if (cursor_index + cursor_page < CURSOR_TOTAL_MAX + 1) {
             if (cursor_index == CURSOR_INDEX_MAX) {
-                cursor->page = cursor_page + 1;
+                cursor->row_base = cursor_page + 1;
             }
             if (cursor_index < CURSOR_INDEX_MAX) {
-                cursor->index = cursor_index + 1;
+                cursor->cursor = cursor_index + 1;
             }
         }
     } else if (input & PADR1) {
         if (cursor_page == CURSOR_PAGE_MAX) {
-            cursor->index = CURSOR_INDEX_MAX;
+            cursor->cursor = CURSOR_INDEX_MAX;
         } else if (cursor_page + cursor_index + CURSOR_PAGE_STEP < CURSOR_TOTAL_MAX) {
-            cursor->page = cursor_page + CURSOR_PAGE_STEP;
+            cursor->row_base = cursor_page + CURSOR_PAGE_STEP;
         } else {
-            cursor->page = CURSOR_PAGE_MAX;
+            cursor->row_base = CURSOR_PAGE_MAX;
         }
     }
     if (LOH(D_801485EC) + D_801485EE != cursor_sum) {
@@ -1128,7 +1122,7 @@ MATCH void Battle_EnterDragonForm(void) {
          * held in s1 from entry. */
         volatile u8* loop_battler = &g_Battle.active_battler;
         for (; i < 8; i++) {
-            g_Game.members[*loop_battler].status.unk_12C[i] = 0;
+            g_Game.members[*loop_battler].status.stat_multipliers[i] = 0;
         }
     }
     battler = &g_Battle.active_battler;
@@ -1172,7 +1166,7 @@ MATCH void Battle_EnterDragonForm(void) {
     }
     g_BattleTargetRows[0].gate_03 = (D_800B6F5C << 5) + (D_800B6F58 & 0x1F);
     g_Battle.dragon_form          = D_800B6F58;
-    g_Battle.unk_D6[3]            = D_800B6F5C;
+    g_Battle.dragon_palette       = D_800B6F5C;
     Battle_RescaleStats(g_Battle.active_battler);
 }
 

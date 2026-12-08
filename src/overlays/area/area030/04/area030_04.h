@@ -70,18 +70,7 @@ typedef union FishingMotion {
 
 ASSERT_SIZE(FishingMotion, 0x4);
 
-/* The bounce accumulator at 0x3C is a word; the key at 0x3E is its upper
- * half, read and written on its own. */
-typedef union FishingBounce {
-    s32 accum;
-
-    struct {
-        u16 unk_3C;
-        s16 key;
-    } half;
-} FishingBounce;
-
-ASSERT_SIZE(FishingBounce, 0x4);
+/* The bounce accumulator at 0x3C is a 16.16 Coord; part.integer at 0x3E is its upper half. */
 
 /* The low cell of 0x38 is read as a byte and, by Fishing_StepCellSnap, as a
  * halfword over 0x38-0x39: the low half of the fixed-point y, whose sign bit
@@ -185,7 +174,7 @@ typedef struct FishingState {
     u8                            pad_32[0x2];
     /* 0x34 */ FishingMotion      motion;
     /* 0x38 */ FishingStateY      y_38;
-    /* 0x3C */ FishingBounce      bounce;
+    /* 0x3C */ Coord              bounce;
     /* 0x40 */ u32                unk_40;
     u32                           unk_44;
     u8                            counter_48;

@@ -213,10 +213,10 @@ MATCH void Battle_ReloadPartySprites(void) {
     for (i = 0u; i < g_BattlePartyCount; i++) {
         if (ACTOR_IN_USE(g_Game.members[i])) {
             PartyMember* work = &g_Game.members[i];
-            u16          half = work->unk_58;
+            u16          half = work->script_pc;
 
             SELF_SET(work);
-            Script_Stage(work->unk_4B, (u16)(half - 2u), MEM_PTR(u8, BATTLE_SCRIPT_TABLE), 0x1800);
+            Script_Stage(work->script_record, (u16)(half - 2u), MEM_PTR(u8, BATTLE_SCRIPT_TABLE), 0x1800);
         }
     }
     EMI_ArchiveLoadFamily(g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK, EMI_FAMILY_PL);

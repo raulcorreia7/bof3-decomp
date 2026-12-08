@@ -222,7 +222,7 @@ typedef enum BattleEventEffect {
     BATTLE_EVENT_EFFECT_RESISTANCES = 4, /* each selected resistance set to value (Battle_SetEnemyResistance) */
     BATTLE_EVENT_EFFECT_ITEM_RATES  = 5, /* selector 0x2: drops[0] (the row Steal takes), 0x1: drops[1]; rate = value */
     BATTLE_EVENT_EFFECT_REWARDS     = 6, /* selector 0x2: exp, 0x1: zenny; scaled by value / 10, capped at 0xFFFF */
-    BATTLE_EVENT_EFFECT_BATTLE_FLAG = 7, /* g_Battle.unk_F4[3] = selector; event type 39 tests it for 1 */
+    BATTLE_EVENT_EFFECT_BATTLE_FLAG = 7, /* g_Battle.enemy_event_selector = selector; event type 39 tests it for 1 */
 } BattleEventEffect;
 
 /* Bit positions (MSB first) of BattleEventPacket.selector for BATTLE_EVENT_EFFECT_RESISTANCES;

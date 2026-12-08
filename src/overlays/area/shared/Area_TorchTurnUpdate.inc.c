@@ -24,9 +24,9 @@ MATCH void Area_SpawnSpinEffect(void) {
 
     SELF(Actor)->direction = g_Game.members[0].facing;
     SYS_InitScratchpad((u8*)((AreaLoad*)g_AreaLoads[g_GameAreaId])->def_rows + 8);
-    SELF(Actor)->tint.steps.delta.r = -0x80;
-    SELF(Actor)->tint.steps.delta.g = -0x80;
-    SELF(Actor)->tint.steps.delta.b = -0x80;
+    SELF(Actor)->tint.delta.r = -0x80;
+    SELF(Actor)->tint.delta.g = -0x80;
+    SELF(Actor)->tint.delta.b = -0x80;
     SELF(Actor)->header.mode += 1;
     AREA_TURN_SYNC();
     if (g_GameAreaId == AREA_ID_TIDAL_CAVES_ENTRANCE && !Item_VitalHas(VITAL_ITEM_SEA_CHARTS)) {
@@ -38,7 +38,7 @@ MATCH void Area_SpawnSpinEffect(void) {
         g_SpawnedActors[slot].header.flags = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[slot].type         = 0x5C;
         g_SpawnedActors[slot].header.mode  = 3;
-        g_SpawnedActors[slot].unk_0A       = i << 3;
+        g_SpawnedActors[slot].counter      = i << 3;
         i++;
     } while (i < 4);
 }

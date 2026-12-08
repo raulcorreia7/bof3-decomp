@@ -13,7 +13,7 @@ MATCH void Actor_SpawnSceneActor(s8 actor_slot) {
     if (SELF(Actor)->param.value != GAME_NONE) {
         g_SpawnedActors[SELF(Actor)->param.actor_slot].header.flags = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[SELF(Actor)->param.actor_slot].type         = 0x19;
-        g_SpawnedActors[SELF(Actor)->param.actor_slot].unk_06       = actor_slot;
+        g_SpawnedActors[SELF(Actor)->param.actor_slot].area_slot    = actor_slot;
         g_SpawnedActors[SELF(Actor)->param.actor_slot].vx           = 0;
         offset                                                      = func_801ADC98();
         g_SpawnedActors[SELF(Actor)->param.actor_slot].selection    = offset + 0x28;
@@ -42,6 +42,6 @@ MATCH void Actor_SpawnToss(u8 source_slot) {
     if (SELF(Actor)->param.value != GAME_NONE) {
         g_SpawnedActors[SELF(Actor)->param.actor_slot].header.flags = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[SELF(Actor)->param.actor_slot].type         = 0x32;
-        g_SpawnedActors[SELF(Actor)->param.actor_slot].unk_06       = source_slot;
+        g_SpawnedActors[SELF(Actor)->param.actor_slot].area_slot    = source_slot;
     }
 }

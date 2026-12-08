@@ -22,7 +22,7 @@ MATCH u32 Actor_RunInteractions(void) {
             if (actor->timer == 0 && (g_Actors[i].interaction_flags & ACTOR_INTERACTION_SCRIPT_PENDING)) {
                 if (g_Actors[i].interaction_flags & ACTOR_INTERACTION_SCRIPT_REQUEST) {
                     if ((s8)Actor_StartMessage((ScriptState*)&g_Actors[i].interaction_flags) && !(SELF(Actor)->option_flags & ACTOR_OPT_ROUTE_LOCKED)) {
-                        g_Actors[i].unk_79 = SELF(Actor)->direction & 0x7;
+                        g_Actors[i].target_direction = SELF(Actor)->direction & 0x7;
                         if (!(SELF(Actor)->option_flags & ACTOR_OPT_KEEP_FACING)) {
                             SELF(Actor)->direction = (g_Game.members[0].facing ^ 0x4) & 0x7;
                             Script_DispatchSelector(SELF(Actor)->direction);
@@ -30,7 +30,7 @@ MATCH u32 Actor_RunInteractions(void) {
                             Script_DispatchSelector(SELF(Actor)->direction & 0x7);
                         }
                         if (SELF(Actor)->header.mode == ACTOR_MODE_TURN) {
-                            g_Actors[i].unk_79 |= 1;
+                            g_Actors[i].target_direction |= 1;
                         }
                     }
                 } else {
@@ -53,7 +53,7 @@ MATCH u32 Actor_RunInteractions(void) {
                     Script_DispatchSelector(SELF(Actor)->direction);
                     g_Actors[i].interaction_flags &= ~ACTOR_INTERACTION_MOVING;
                 } else if (!(SELF(Actor)->option_flags & ACTOR_OPT_WAIT_STREAM)) {
-                    n = g_Actors[i].unk_78 - 2 < 0 ? 0 : g_Actors[i].unk_78 - 2;
+                    n = g_Actors[i].move_mode - 2 < 0 ? 0 : g_Actors[i].move_mode - 2;
                     j = 0;
                     do {
                         j++;
@@ -68,8 +68,8 @@ MATCH u32 Actor_RunInteractions(void) {
                 }
             }
         }
-        result                 = (u16)g_EncounterSteps;
-        g_ScenarioState.unk_08 = result;
+        result                               = (u16)g_EncounterSteps;
+        g_ScenarioState.last_encounter_steps = result;
     }
     return result;
 }

@@ -76,8 +76,7 @@ MATCH void Area_TrailDraw(Trail* trail) {
     u16         i;
     TrailPoint* next;
 
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x3C0, 0) & HALF_MASK, NULL);
-    GFX_AddPrim(GFX_LAYER_UI, sizeof(DR_MODE));
+    GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_UI, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y) & HALF_MASK);
     GFX_DrawFan(&trail->point[0].screen, trail->point[0].width, (u16)(trail->point[0].angle - ANGLE_90), 0x80);
     color = 0x80;
     shade = 0x7C;
@@ -88,7 +87,7 @@ MATCH void Area_TrailDraw(Trail* trail) {
         }
         prim = (POLY_G4*)g_GfxPrimCursor;
         SetPolyG4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         setXY0(prim, point[0].screen.vx, point[0].screen.vy);
         prim->x1 = point[0].screen.vx + FIXED_MUL((u16)point[0].width, rcos((u16)point[0].angle + ANGLE_90));
         prim->y1 = point[0].screen.vy + FIXED_MUL((u16)point[0].width, rsin((u16)point[0].angle + ANGLE_90));

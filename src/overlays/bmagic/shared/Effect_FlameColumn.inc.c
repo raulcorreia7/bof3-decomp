@@ -52,7 +52,7 @@ MATCH static void Effect_DrawFlameColumn(void) {
 
         prim = (POLY_GT4*)g_GfxPrimCursor;
         SetPolyGT4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         prim->x0 = g_ScratchPad.cells.halves[2] - g_ScratchPad.cells.halves[4];
         prim->x1 = g_ScratchPad.cells.halves[2];
         prim->x2 = g_ScratchPad.cells.halves[2] - g_ScratchPad.cells.halves[5];
@@ -72,7 +72,7 @@ MATCH static void Effect_DrawFlameColumn(void) {
 
         prim = (POLY_GT4*)g_GfxPrimCursor;
         SetPolyGT4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         prim->x0 = g_ScratchPad.cells.halves[2];
         prim->x1 = g_ScratchPad.cells.halves[2] + g_ScratchPad.cells.halves[4];
         prim->x2 = g_ScratchPad.cells.halves[2];
@@ -91,7 +91,7 @@ MATCH static void Effect_DrawFlameColumn(void) {
 
         prim = (POLY_GT4*)g_GfxPrimCursor;
         SetPolyGT4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         prim->x0 = g_ScratchPad.cells.halves[2] - g_ScratchPad.cells.halves[6];
         prim->x1 = g_ScratchPad.cells.halves[2] - g_ScratchPad.cells.halves[4];
         prim->x2 = g_ScratchPad.cells.halves[2] - g_ScratchPad.cells.halves[7];
@@ -110,7 +110,7 @@ MATCH static void Effect_DrawFlameColumn(void) {
 
         prim = (POLY_GT4*)g_GfxPrimCursor;
         SetPolyGT4(prim);
-        SetSemiTrans(prim, 1);
+        PSX_SET_SEMI_TRANSPARENT(prim);
         prim->x0 = g_ScratchPad.cells.halves[2] + g_ScratchPad.cells.halves[4];
         prim->x1 = g_ScratchPad.cells.halves[2] + g_ScratchPad.cells.halves[6];
         prim->x2 = g_ScratchPad.cells.halves[2] + g_ScratchPad.cells.halves[5];

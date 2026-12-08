@@ -27,17 +27,17 @@ MATCH void Actor_BlockStart(void) {
 
     SELF(Actor)->direction = FACING_UP;
     SYS_InitScratchpad((u8*)((AreaLoad*)g_AreaLoads[g_GameArea.area_id])->def_rows + (SELF(Actor)->param.value * 8));
-    record                          = SELF(Actor);
-    record->tint.steps.delta.r      = -0x80;
-    other                           = SELF(Actor);
-    record->voice_flags.raw         = 1;
-    other->tint.steps.delta.g       = -0x80;
-    SELF(Actor)->tint.steps.delta.b = -0x80;
-    work                            = SELF(Actor);
-    work->vel.x                     = 0;
-    work->vel.y                     = 0;
-    work->vel.z                     = 0;
-    work->timer                     = 0;
+    record                    = SELF(Actor);
+    record->tint.delta.r      = -0x80;
+    other                     = SELF(Actor);
+    record->voice_flags.raw   = 1;
+    other->tint.delta.g       = -0x80;
+    SELF(Actor)->tint.delta.b = -0x80;
+    work                      = SELF(Actor);
+    work->vel.x               = 0;
+    work->vel.y               = 0;
+    work->vel.z               = 0;
+    work->timer               = 0;
     Actor_BlockClaimCells();
     SELF(Actor)->param.value = 0U;
     counter                  = SELF(Actor);

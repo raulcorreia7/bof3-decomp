@@ -17,9 +17,9 @@ MATCH static void Area_SpawnPeriodicEffect(void) {
     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type       = 0xB;
     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].counter_1C = 6;
     if (g_ScriptVars[2] < 0x14) {
-        g_SpawnedActors[g_ScratchPad.cells.bytes[0]].unk_07 = 1;
+        g_SpawnedActors[g_ScratchPad.cells.bytes[0]].owner_slot = 1;
     } else {
-        g_SpawnedActors[g_ScratchPad.cells.bytes[0]].unk_07 = 3;
+        g_SpawnedActors[g_ScratchPad.cells.bytes[0]].owner_slot = 3;
     }
 }
 

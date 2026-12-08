@@ -175,11 +175,11 @@ MATCH u8 GFX_PaletteStartAnimation(u8* owner, u8* source_table) {
 
     for (palette_slot = 0u; palette_slot < 8u; palette_slot++) {
         if ((g_PaletteAnimations[palette_slot].flags & 0x1u) == 0u) {
-            g_PaletteAnimations[palette_slot].flags        = 1u;
-            g_PaletteAnimations[palette_slot].owner        = owner;
-            g_PaletteAnimations[palette_slot].source_table = source_table;
-            g_PaletteAnimations[palette_slot].unk_02       = 0xFFu;
-            g_PaletteAnimations[palette_slot].unk_03       = owner[0x27];
+            g_PaletteAnimations[palette_slot].flags              = 1u;
+            g_PaletteAnimations[palette_slot].owner              = owner;
+            g_PaletteAnimations[palette_slot].source_table       = source_table;
+            g_PaletteAnimations[palette_slot].last_script_record = 0xFFu;
+            g_PaletteAnimations[palette_slot].clut_select        = owner[0x27];
             return palette_slot;
         }
     }
@@ -194,12 +194,12 @@ MATCH void GFX_PaletteStepAnimation(u8 palette_slot) {
 
     slot = &g_PaletteAnimations[palette_slot];
     id   = slot->owner[0x4B];
-    if (id != slot->unk_02) {
-        slot->current_entry = ((PaletteAnimationStep**)slot->source_table)[id];
-        slot->unk_01        = slot->current_entry->frames;
-        slot->unk_02        = slot->owner[0x4B];
+    if (id != slot->last_script_record) {
+        slot->current_entry      = ((PaletteAnimationStep**)slot->source_table)[id];
+        slot->frames_left        = slot->current_entry->frames;
+        slot->last_script_record = slot->owner[0x4B];
     }
-    if (slot->unk_01 == 0) {
+    if (slot->frames_left == 0) {
         PaletteAnimationStep* next;
 
         entry               = slot->current_entry;
@@ -208,10 +208,10 @@ MATCH void GFX_PaletteStepAnimation(u8 palette_slot) {
         if (entry[1].dest_column == GAME_NONE) {
             slot->current_entry = next - entry[1].src_column;
         }
-        slot->unk_01 = slot->current_entry->frames;
+        slot->frames_left = slot->current_entry->frames;
     }
     GFX_PaletteCopyAnimationColors(slot);
-    slot->unk_01--;
+    slot->frames_left--;
 }
 
 /* func_80196E74 */
@@ -239,7 +239,7 @@ MATCH static void GFX_PaletteCopyAnimationColors(GraphicsPaletteAnimation* slot)
     slot_copy = slot;
     owner     = (Actor*)slot_copy->owner;
     index     = owner->palette_8bit;
-    value     = slot_copy->unk_03;
+    value     = slot_copy->clut_select;
     divisor   = s_PaletteSlotDivisors[index];
     quotient  = value / divisor;
     remainder = value % divisor;

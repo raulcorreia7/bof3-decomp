@@ -28,7 +28,7 @@ void Battle_StepRangeToward(VECTOR pos, s16 step);
     do {                                                                                                                                                                                \
         prim = (LINE_G2*)g_GfxPrimCursor;                                                                                                                                               \
         SetLineG2(prim);                                                                                                                                                                \
-        SetSemiTrans(prim, 1);                                                                                                                                                          \
+        PSX_SET_SEMI_TRANSPARENT(prim);                                                                                                                                                 \
         setXY0(prim, x + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]), y + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0])); \
         g_ScratchPad.cells.halves[1] = (i & 0x1F) << 7;                                                                                                                                 \
         sine                         = rsin(g_ScratchPad.cells.halves[1]);                                                                                                              \

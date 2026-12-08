@@ -39,7 +39,7 @@ MATCH void func_801A27C4(Actor* entity) {
     u8  saved;
     u8  i;
 
-    mode            = entity->unk_78;
+    mode            = entity->move_mode;
     entity->roll_90 = 0;
     if (mode != 0 && SELF(Actor)->header.mode != ACTOR_MODE_REQUEST_SCRIPT && SELF(Actor)->header.mode != ACTOR_MODE_ROUTE && SELF(Actor)->vars[0] != ACTOR_MODE_ROUTE) {
         Actor_PaceFree(entity, g_RouteSpeedScale[mode], 2);

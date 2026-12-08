@@ -36,8 +36,8 @@ MATCH void func_801F2C48(void) {
         actor->pos.x.fixed  = g_Game.members[SELF(Actor)->option_flags].pos.x.fixed;
         actor->pos.y.fixed  = g_Game.members[SELF(Actor)->option_flags].pos.y.fixed;
         actor->pos.z.fixed  = g_Game.members[SELF(Actor)->option_flags].pos.z.fixed;
-        actor->screen_x     = D_801F5F58[D_801F6520].x;
-        actor->screen_y     = D_801F5F58[D_801F6520].y;
+        actor->screen_x     = D_801F5F58[D_801F6520].box.x;
+        actor->screen_y     = D_801F5F58[D_801F6520].box.y;
         actor->sheet_page   = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 0x340, 0x100);
         actor->sheet_row    = 0x80;
         actor->active_flags |= 0x88;
@@ -59,7 +59,7 @@ MATCH static void Area_DeisDissolveCopyImage(void) {
 
     actor->timer--;
     if (actor->timer == 0) {
-        setRECT(&rect, 832, 256, D_801F5F58[D_801F6520].w, D_801F5F58[D_801F6520].h);
+        setRECT(&rect, 832, 256, D_801F5F58[D_801F6520].rect.w, D_801F5F58[D_801F6520].rect.h);
         StoreImage(&rect, (u32*)AREA_CAPTURE_IMAGE);
         SELF(Actor)->header.mode++;
     }
@@ -83,12 +83,12 @@ MATCH static void Area_DeisDissolveScatter(void) {
     D_801F651C = 0;
     pixels     = AREA_CAPTURE_IMAGE;
     dot        = AREA_TRAIL_DOTS;
-    for (row = 0; row < D_801F5F58[D_801F6520].h; row++) {
-        for (col = 0; col < D_801F5F58[D_801F6520].w; col++) {
+    for (row = 0; row < D_801F5F58[D_801F6520].rect.h; row++) {
+        for (col = 0; col < D_801F5F58[D_801F6520].rect.w; col++) {
             if (*pixels != 0) {
                 dot->color = *pixels;
-                dot->x     = (screen.vx - D_801F5F58[D_801F6520].x) + col;
-                dot->y     = (screen.vy - D_801F5F58[D_801F6520].y) + row;
+                dot->x     = (screen.vx - D_801F5F58[D_801F6520].box.x) + col;
+                dot->y     = (screen.vy - D_801F5F58[D_801F6520].box.y) + row;
                 D_801F651C++;
                 dot++;
             }

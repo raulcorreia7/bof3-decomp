@@ -6,12 +6,6 @@
 
 #include "overlays/area/worlds/world03.h"
 
-typedef struct Area140InputSnapshot {
-    u16 buttons;
-} Area140InputSnapshot;
-
-ASSERT_SIZE(Area140InputSnapshot, 0x02);
-
 /* The scratchpad work pointer; the dispatch entry bytes select a handler. */
 /* The shared flag word the release path clears a bit of. */
 /* The request selector and the bytes the cancel path sets. */
@@ -36,23 +30,12 @@ extern Callback g_AreaBlockRoomCountdownModeHandlers[];
 
 /* Draws the six semi-transparent quads of a facing around the task, lowered by height. */
 
-/* A start cell and the way the actor faces from it. */
-typedef struct AreaStart {
-    u8 x;
-    u8 y;
-    u8 facing;
-    u8 param;
-} AreaStart;
-
-ASSERT_SIZE(AreaStart, 0x4);
-
-/* The party proximity check's row count. */
-
 /* The x step of each facing in the resident facing table, and the y step as the
  * second byte. */
 extern u8 D_80181B00[][2];
 
-extern AreaStart D_801F47F4[];
+/* Start cell, facing and initial parameter byte (step) for each block-room actor. */
+extern SceneTrigger D_801F47F4[];
 
 /* The script index and the mirror flag of each facing pair, read by func_801F3E30. */
 extern u8 D_801F4A6C[];

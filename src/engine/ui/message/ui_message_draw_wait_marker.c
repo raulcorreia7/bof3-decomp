@@ -10,7 +10,7 @@ MATCH void UI_MessageDrawWaitMarker(s16 x, s16 y) {
         prim = GFX_CURSOR(SPRT);
         SetSprt(prim);
         setClut(prim, 192, STAGE_PALETTE_Y);
-        setRGB0(prim, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
+        PSX_SET_NEUTRAL_RGB(prim);
         setWH(prim, 8, 8);
         setXY0(prim, x, y);
         setUV0(prim, 208, 248);

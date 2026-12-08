@@ -25,12 +25,12 @@ MATCH void Scene_CharacterSwapRun(void) {
                     actor->header.flags = ACTOR_FLAG_IN_USE;
                     actor->pos.x.fixed  = 0x3B8000;
                     actor->type         = 0x88;
-                    actor->unk_06       = 1;
+                    actor->area_slot    = 1;
                     actor->pos.y.fixed  = 0x220000;
                     actor->pos.z.fixed  = TO_COORD(0x800);
                     actor->vx           = 0x3F8000;
                     actor->selection    = 0x220000;
-                    actor->unk_14       = TO_COORD(0x600);
+                    actor->vz           = TO_COORD(0x600);
                 }
                 g_ScenarioState.timer    = 0x20;
                 g_ScenarioState.sub_step = 2;

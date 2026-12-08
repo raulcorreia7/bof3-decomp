@@ -15,11 +15,11 @@ MATCH static void BMagic_EvilEyeSparkUpdate(void) {
 MATCH void BMagic_EvilEyeSparkStart(void) {
     Battle_ProjectRange();
     SELF(PartyMember)->screen_y.value += 8;
-    SELF(PartyMember)->tint.bytes.rgb.r = (RANDOM_MASK(3)) + 1;
-    SELF(PartyMember)->tint.bytes.rgb.g = (RANDOM_MASK(3)) + 1;
-    SELF(PartyMember)->tint.bytes.rgb.b = (RANDOM_MASK(3)) + 1;
-    SELF(PartyMember)->arg.count        = 0;
-    SELF(PartyMember)->timer            = 16;
+    SELF(PartyMember)->tint.rgb.r = (RANDOM_MASK(3)) + 1;
+    SELF(PartyMember)->tint.rgb.g = (RANDOM_MASK(3)) + 1;
+    SELF(PartyMember)->tint.rgb.b = (RANDOM_MASK(3)) + 1;
+    SELF(PartyMember)->arg.count  = 0;
+    SELF(PartyMember)->timer      = 16;
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -89,9 +89,9 @@ MATCH static void BMagic_EvilEyeSparkDraw(void) {
     setTPage(prim, TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 832, 256);
     setClut(prim, 32, 506);
     setUVWH(prim, 128, 32, 32, 32);
-    QUAD_RED   = SELF(PartyMember)->timer * (s8)SELF(PartyMember)->tint.bytes.rgb.r;
-    QUAD_GREEN = SELF(PartyMember)->timer * (s8)SELF(PartyMember)->tint.bytes.rgb.g;
-    QUAD_BLUE  = SELF(PartyMember)->timer * (s8)SELF(PartyMember)->tint.bytes.rgb.b;
+    QUAD_RED   = SELF(PartyMember)->timer * (s8)SELF(PartyMember)->tint.rgb.r;
+    QUAD_GREEN = SELF(PartyMember)->timer * (s8)SELF(PartyMember)->tint.rgb.g;
+    QUAD_BLUE  = SELF(PartyMember)->timer * (s8)SELF(PartyMember)->tint.rgb.b;
     setRGB0(prim, QUAD_RED, QUAD_GREEN, QUAD_BLUE);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_FT4));
 }

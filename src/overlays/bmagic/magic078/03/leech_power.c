@@ -326,7 +326,7 @@ MATCH static void BMagic_LeechPowerOrbTask(void) {
 
 /* func_801F00A0 */
 MATCH void BMagic_LeechPowerWaitOwner(void) {
-    if (SELF(PartyMember)->unk_4C->param.timer == 1) {
+    if (SELF(PartyMember)->linked->param.timer == 1) {
         SELF(PartyMember)->timer = 0;
         SELF(PartyMember)->header.step += 1;
     }
@@ -371,7 +371,7 @@ MATCH void Effect_PlayCueOnTimeout(void) {
 MATCH void BMagic_LeechPowerOrbMerge(void) {
     PartyMember* linked;
 
-    linked = SELF(PartyMember)->unk_4C;
+    linked = SELF(PartyMember)->linked;
     func_800AF2B4((BattleRange*)g_BattleEffectBattler, 8);
     if (Battle_IsInRangeDepth((BattleRange*)g_BattleEffectBattler, 0x4000) != 0) {
         linked->param.timer      = 2;

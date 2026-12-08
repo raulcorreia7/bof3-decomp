@@ -106,9 +106,9 @@ MATCH s16 Battle_CalcDamage(u8 attacker_slot, u8 target_slot, u16 element_id) {
             g_Game.members[attacker_slot].u.turn.action_flags.value &= ~BATTLER_ACTION_POWER_BOOST;
         }
     } else if (ENEMY_COMBATANT(attacker_slot).turn.action_flags.value & BATTLER_ACTION_POWER_BOOST) {
-        power                                  = &g_BattleCalcStats[1].power;
-        *power                                 = (*power * ENEMY_COMBATANT(attacker_slot).unk_114) >> 1;
-        ENEMY_COMBATANT(attacker_slot).unk_114 = 0;
+        power                                        = &g_BattleCalcStats[1].power;
+        *power                                       = (*power * ENEMY_COMBATANT(attacker_slot).focus_counter) >> 1;
+        ENEMY_COMBATANT(attacker_slot).focus_counter = 0;
         ENEMY_COMBATANT(attacker_slot).turn.action_flags.value &= ~BATTLER_ACTION_POWER_BOOST;
     }
     damage = Battle_RollBaseDamage(attacker_slot, target_slot, 0);

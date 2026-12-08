@@ -184,7 +184,7 @@ MATCH void Scene_GrayscalePalettes(void) {
     u16* cell;
     u32  row;
     u32  col;
-    u32  row_base;
+    uptr row_base;
     u32  color;
     u32  red;
     u32  rgb;
@@ -194,7 +194,7 @@ MATCH void Scene_GrayscalePalettes(void) {
     row = 0;
     do {
         col      = 0;
-        row_base = (u32)g_AreaPaletteCopy[row & BYTE_MASK];
+        row_base = (uptr)g_AreaPaletteCopy[row & BYTE_MASK];
         do {
             cell    = (u16*)((col & HALF_MASK) * 2 + row_base);
             color   = *cell;
@@ -351,11 +351,11 @@ MATCH static void Scene_RunManmoFight(void) {
             if (g_ScriptVars[0] != 2) {
                 break;
             }
-            g_Game.members[2].unk_48 = 1;
-            g_Game.members[1].unk_48 = 1;
-            g_Game.members[0].unk_48 = 1;
-            g_ScenarioState.timer    = 0xF0;
-            g_ScenarioState.sub_step = 1;
+            g_Game.members[2].scale_flag = 1;
+            g_Game.members[1].scale_flag = 1;
+            g_Game.members[0].scale_flag = 1;
+            g_ScenarioState.timer        = 0xF0;
+            g_ScenarioState.sub_step     = 1;
             break;
         case 1:
             if (--g_ScenarioState.timer != 0) {
@@ -363,10 +363,10 @@ MATCH static void Scene_RunManmoFight(void) {
             } else {
                 g_AreaCameraOffsetZ = 0x76C;
                 Game_BattleStartEncounter(TO_COORD_HALF(36), TO_COORD_HALF(22), 0x25);
-                g_Game.members[2].unk_48 = 1;
-                g_Game.members[1].unk_48 = 1;
-                g_Game.members[0].unk_48 = 1;
-                g_ScenarioState.sub_step = 2;
+                g_Game.members[2].scale_flag = 1;
+                g_Game.members[1].scale_flag = 1;
+                g_Game.members[0].scale_flag = 1;
+                g_ScenarioState.sub_step     = 2;
             }
             g_AreaCameraRefreshCount = 2;
             break;
@@ -586,9 +586,9 @@ MATCH void Scene_ShakeCameraY(u8 amount) {
 MATCH static void Scene_BeginManmoFight(void) {
     u8* flags;
 
-    flags = &g_Game.members[1].unk_24;
+    flags = &g_Game.members[1].active_flags;
     *flags &= 0xFE;
-    g_Game.members[2].unk_24 &= 0xFE;
+    g_Game.members[2].active_flags &= 0xFE;
     Game_RequestAreaChange(AREA_ID_DESERT_MANMO, TO_COORD(41) + COORD_HALF, TO_COORD(22) + COORD_HALF, AREA_ENTRY_MAP_LOADING);
     Game_SetScriptActive();
     g_ScenarioState.step     = 2;

@@ -5,11 +5,11 @@
  */
 /* func_801E5824 */
 MATCH void Battle_UpdateEffects(void) {
-    BattleEffectModeHandlers handlers;
-    Callback*                funcs;
-    BattleEffect*            effect;
-    PartyMember*             target;
-    s32                      i;
+    ModeHandlers4 handlers;
+    Callback*     funcs;
+    BattleEffect* effect;
+    PartyMember*  target;
+    s32           i;
 
     handlers = g_BattleEffectModeHandlers;
     i        = 0;
@@ -72,17 +72,17 @@ MATCH void Battle_ClearEffectSlots(void) {
 
         n = index;
         index += 1u;
-        g_BattleEffects[n].header.flags     = 0u;
-        g_BattleEffects[n].effect_type      = 0u;
-        g_BattleEffects[n].slot_mode        = 0u;
-        g_BattleEffects[n].header.mode      = 0u;
-        g_BattleEffects[n].header.step      = 0u;
-        g_BattleEffects[n].sub.vars         = 0u;
-        g_BattleEffects[n].pick.vars        = 0u;
-        g_BattleEffects[n].unk_48           = 0u;
-        g_BattleEffects[n].tint.bytes.rgb.r = 0u;
-        g_BattleEffects[n].tint.bytes.rgb.g = 0u;
-        g_BattleEffects[n].tint.bytes.rgb.b = 0u;
+        g_BattleEffects[n].header.flags = 0u;
+        g_BattleEffects[n].effect_type  = 0u;
+        g_BattleEffects[n].slot_mode    = 0u;
+        g_BattleEffects[n].header.mode  = 0u;
+        g_BattleEffects[n].header.step  = 0u;
+        g_BattleEffects[n].sub.vars     = 0u;
+        g_BattleEffects[n].pick.vars    = 0u;
+        g_BattleEffects[n].scale_flag   = 0u;
+        g_BattleEffects[n].tint.rgb.r   = 0u;
+        g_BattleEffects[n].tint.rgb.g   = 0u;
+        g_BattleEffects[n].tint.rgb.b   = 0u;
     } while (index < BATTLE_EFFECT_COUNT);
 }
 
@@ -107,7 +107,7 @@ MATCH void Battle_RunMagicEffect(void) {
 
 /* func_801E5C1C */
 MATCH void Battle_RunBossEffect(void) {
-    BattleBossEffectStepHandlers handlers;
+    StepHandlers8 handlers;
 
     handlers = g_BattleBossEffectStepHandlers;
     handlers.steps[D_801EC2E0->effect_type]();

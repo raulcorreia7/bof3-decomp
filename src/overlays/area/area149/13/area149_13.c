@@ -10,17 +10,17 @@
 MATCH void Area_LiftCameraStart(void) {
     u8* work;
 
-    g_AreaCameraOffsetZ      = 0x1C80;
-    g_AreaCameraRefreshCount = 2;
-    g_Game.members[0].unk_48 = 1;
-    g_Game.members[1].unk_48 = 1;
-    g_Game.members[2].unk_48 = 1;
-    work                     = SELF(u8);
-    work[0x5F]               = 0x7F;
-    work[0x5E]               = 0x7F;
-    work[0x5D]               = 0x7F;
-    SELF(Actor)->timer       = 150;
-    SELF(Actor)->header.mode = 1;
+    g_AreaCameraOffsetZ          = 0x1C80;
+    g_AreaCameraRefreshCount     = 2;
+    g_Game.members[0].scale_flag = 1;
+    g_Game.members[1].scale_flag = 1;
+    g_Game.members[2].scale_flag = 1;
+    work                         = SELF(u8);
+    work[0x5F]                   = 0x7F;
+    work[0x5E]                   = 0x7F;
+    work[0x5D]                   = 0x7F;
+    SELF(Actor)->timer           = 150;
+    SELF(Actor)->header.mode     = 1;
 }
 
 /* func_801F2CB4 */
@@ -37,11 +37,11 @@ MATCH static void Area_LiftCameraPull(void) {
     ACTOR_COUNT_DOWN(SELF(Actor), value2, timer);
     if (value2 & BYTE_MASK) {
         g_AreaCameraOffsetZ = g_AreaCameraOffsetZ - 0x2A;
-        value               = SELF(Actor)->tint.bytes.rgb.r;
+        value               = SELF(Actor)->tint.rgb.r;
         if (value != 0) {
-            SELF(Actor)->tint.bytes.rgb.r = value - 1;
-            SELF(Actor)->tint.bytes.rgb.g -= 1;
-            SELF(Actor)->tint.bytes.rgb.b -= 1;
+            SELF(Actor)->tint.rgb.r = value - 1;
+            SELF(Actor)->tint.rgb.g -= 1;
+            SELF(Actor)->tint.rgb.b -= 1;
         }
     } else {
         g_AreaCameraOffsetZ      = 0x400;
@@ -79,8 +79,8 @@ static void Area_LiftDustSpawn(s8 span);
 
 MATCH static void func_801F2F40(void) {
     if (g_AreaCameraOffsetZ < 0x880) {
-        g_PartyActors[0].unk_78 = 1;
-        g_ScriptVars[0]         = 10;
+        g_PartyActors[0].move_mode = 1;
+        g_ScriptVars[0]            = 10;
         SND_SEPlay(1);
         SELF(Actor)->vars[1]++;
     }
@@ -95,7 +95,7 @@ MATCH static void func_801F2FC4(void) {
         SELF(Actor)->vars[1] += 1;
     }
     if (g_PartyActors[0].pos.x.fixed < (g_AreaScrollTargetX + TO_COORD(2))) {
-        g_PartyActors[0].unk_78 = 3;
+        g_PartyActors[0].move_mode = 3;
     }
     Area_LiftDustSpawn(-3);
     g_ScriptState->cursor -= 2;
@@ -108,7 +108,7 @@ MATCH static void func_801F3068(void) {
         SELF(Actor)->vars[1]++;
     }
     if (g_PartyActors[0].pos.x.fixed < g_AreaScrollTargetX + TO_COORD(2)) {
-        g_PartyActors[0].unk_78 = 3;
+        g_PartyActors[0].move_mode = 3;
     }
     Area_LiftDustSpawn(-2);
     g_ScriptState->cursor -= 2;
@@ -136,16 +136,16 @@ MATCH static void Area_LiftDustSpawn(s8 span) {
         if (slot != 0xFF) {
             g_SpawnedActors[slot].header.flags     = ACTOR_FLAG_IN_USE;
             g_SpawnedActors[slot].type             = 0x37;
-            g_SpawnedActors[slot].unk_2C           = 0x2C0;
+            g_SpawnedActors[slot].script_section   = 0x2C0;
             g_SpawnedActors[slot].pos.x.fixed      = ((AreaScrollTarget*)&g_AreaScrollTargetX)->x + TO_COORD(span);
             y                                      = ((AreaScrollTarget*)&g_AreaScrollTargetX)->y;
             g_SpawnedActors[slot].pos.y.fixed      = y + (i != 0 ? -TO_COORD(1) : TO_COORD(1));
             COORD_INT(g_SpawnedActors[slot].pos.z) = Area_HeightSample(g_SpawnedActors[slot].pos.x.fixed, g_SpawnedActors[slot].pos.y.fixed);
-            g_SpawnedActors[slot].unk_2C           = 0x2C0;
+            g_SpawnedActors[slot].script_section   = 0x2C0;
             g_SpawnedActors[slot].layer            = 1;
-            g_SpawnedActors[slot].unk_06           = 0;
-            g_SpawnedActors[slot].unk_07           = 0;
-            g_SpawnedActors[slot].unk_29           = 6;
+            g_SpawnedActors[slot].area_slot        = 0;
+            g_SpawnedActors[slot].owner_slot       = 0;
+            g_SpawnedActors[slot].draw_layer       = 6;
         }
     }
 }
@@ -264,11 +264,11 @@ MATCH static void Area_LiftRideInit(void) {
         y = g_AreaFocus.y.fixed;
         /* FAKE: keeps the focus x load after the integer-half store; pure C differs in 11 rows. */
         FAKE_BARRIER();
-        x                        = g_PartyActors[0].pos.x.fixed;
-        g_PartyActors[0].unk_77  = 1;
-        g_PartyActors[0].unk_7E  = 0;
-        COORD_INT(g_AreaFocus.z) = Area_HeightSample(x, y);
-        g_AreaSceneMode          = 1;
+        x                              = g_PartyActors[0].pos.x.fixed;
+        g_PartyActors[0].script_index  = 1;
+        g_PartyActors[0].script_cursor = 0;
+        COORD_INT(g_AreaFocus.z)       = Area_HeightSample(x, y);
+        g_AreaSceneMode                = 1;
         if (SYS_TestFlag(g_SaveData.scene_flag_rows[SCENARIO_DESERT_OF_DEATH], 0x11) != 0) {
             g_SaveData.scene_event.mode  = 0x21;
             g_SaveData.scene_event.step  = 0;
@@ -276,12 +276,12 @@ MATCH static void Area_LiftRideInit(void) {
         }
     }
     if (g_GameArea.last_area_id == AREA_ID_MYRIA_STATION_WORKERS) {
-        g_PartyActors[0].unk_77      = 2;
-        g_AreaSceneMode              = 2;
-        g_SaveData.scene_event.mode  = 0x21;
-        g_SaveData.scene_event.step  = 0xA;
-        g_PartyActors[0].unk_7E      = 0;
-        g_SaveData.scene_event_timer = 0x5A;
+        g_PartyActors[0].script_index  = 2;
+        g_AreaSceneMode                = 2;
+        g_SaveData.scene_event.mode    = 0x21;
+        g_SaveData.scene_event.step    = 0xA;
+        g_PartyActors[0].script_cursor = 0;
+        g_SaveData.scene_event_timer   = 0x5A;
     }
 }
 

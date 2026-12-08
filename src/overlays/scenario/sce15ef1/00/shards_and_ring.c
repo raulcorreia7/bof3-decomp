@@ -262,7 +262,7 @@ MATCH void Scene_Scenario15DissolveSpawnCopy(void) {
         D_801D40AC    = 1;
         spawned_actor = &g_SpawnedActors[slot];
         GFX_ClearRect(0x340, 0x100, 0x80, 0x100);
-        *spawned_actor      = *(SpawnedActor*)SELF(Actor)->unk_4C;
+        *spawned_actor      = *(SpawnedActor*)SELF(Actor)->sprite_section;
         actor               = (Actor*)spawned_actor;
         actor->header.flags = ACTOR_FLAG_IN_USE;
         actor->header.mode  = 2;
@@ -383,7 +383,7 @@ MATCH void Scene_Scenario15DissolveStepDots(void) {
     u16       i;
     u8        timer;
 
-    actor = (Actor*)SELF(Actor)->unk_4C;
+    actor = (Actor*)SELF(Actor)->sprite_section;
     actor->header.flags |= ACTOR_FLAG_HIDDEN;
     dot = SCENE_DOT_TRAIL;
     for (i = 0; i < D_801D40A8; dot++, i++) {
@@ -528,7 +528,7 @@ MATCH void Scene_Scenario15ReformSpawnCopy(void) {
             D_801D40AC    = 1;
             spawned_actor = &g_SpawnedActors[slot];
             GFX_ClearRect(0x340, 0x100, 0x80, 0x100);
-            *spawned_actor      = *(SpawnedActor*)SELF(Actor)->unk_4C;
+            *spawned_actor      = *(SpawnedActor*)SELF(Actor)->sprite_section;
             actor               = (Actor*)spawned_actor;
             actor->header.flags = ACTOR_FLAG_IN_USE;
             actor->header.mode  = 2;
@@ -631,7 +631,7 @@ MATCH void Scene_Scenario15ReformGatherDots(void) {
     u16       i;
     TILE_1*   tile;
 
-    ((Actor*)SELF(Actor)->unk_4C)->header.flags |= ACTOR_FLAG_HIDDEN;
+    ((Actor*)SELF(Actor)->sprite_section)->header.flags |= ACTOR_FLAG_HIDDEN;
     dot = SCENE_DOT_TRAIL;
     for (i = 0; i < D_801D40A8; dot++, i++) {
         if (dot->active) {

@@ -15,7 +15,7 @@ MATCH void func_801F2CE4(void) {
     SELF(Actor)->counter                 = 0x80;
     SELF(Actor)->vel.x                   = 0;
     SELF(Actor)->vars[3]                 = 0x1E;
-    SELF(Actor)->tint.steps.delta.r      = -0x80;
+    SELF(Actor)->tint.delta.r            = -0x80;
     SELF(Actor)->header.mode += 1;
 }
 
@@ -28,13 +28,13 @@ MATCH static void func_801F2D88(void) {
 MATCH static void func_801F2DD8(void) {
     u8 tint;
 
-    tint                          = SELF(Actor)->tint.bytes.rgb.r - 2;
-    SELF(Actor)->tint.bytes.rgb.r = tint;
+    tint                    = SELF(Actor)->tint.rgb.r - 2;
+    SELF(Actor)->tint.rgb.r = tint;
     /* FAKE: the shift preserves the retail zero test. */
     if ((tint << 24) == 0) {
         Actor_Clear();
     }
-    if (!(SELF(Actor)->tint.bytes.rgb.r & 0x1F)) {
+    if (!(SELF(Actor)->tint.rgb.r & 0x1F)) {
         SELF(Actor)->vars[3] += 1;
     }
     func_801F2E64(SELF(Actor)->vars[3], 1);
@@ -89,7 +89,7 @@ MATCH static void func_801F2E64(s32 phase, s32 semi_trans) {
     prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 704, 256);
 
     setUVWH(prim, SELF(Actor)->counter & 0x7, 0, 0x80, 0x10);
-    setRGB0(prim, SELF(Actor)->tint.bytes.rgb.r, SELF(Actor)->tint.bytes.rgb.r, SELF(Actor)->tint.bytes.rgb.r);
+    setRGB0(prim, SELF(Actor)->tint.rgb.r, SELF(Actor)->tint.rgb.r, SELF(Actor)->tint.rgb.r);
     SetSemiTrans(prim, semi_trans & BYTE_MASK);
     SetShadeTex(prim, 0);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(POLY_FT4));
@@ -180,11 +180,11 @@ MATCH static void func_801F3414(void) {
 MATCH static void func_801F346C(void) {
     s8 blue;
 
-    blue = SELF(Actor)->tint.steps.delta.r;
+    blue = SELF(Actor)->tint.delta.r;
     if (blue != -0x80) {
-        SELF(Actor)->tint.bytes.rgb.r = blue - 8;
-        SELF(Actor)->tint.bytes.rgb.g -= 8;
-        SELF(Actor)->tint.bytes.rgb.b -= 8;
+        SELF(Actor)->tint.rgb.r = blue - 8;
+        SELF(Actor)->tint.rgb.g -= 8;
+        SELF(Actor)->tint.rgb.b -= 8;
         SELF(Actor)->pos.x.fixed += SELF(Actor)->vel.x;
         SELF(Actor)->pos.y.fixed += SELF(Actor)->vel.y;
         COORD_INT(SELF(Actor)->pos.z) += SELF(Actor)->vel.z;
@@ -405,8 +405,8 @@ MATCH void Area_PressesEvent(void) {
             Area_ContestRunPhase();
             break;
         case 30:
-            g_Actors[D_801F58D0].unk_7E += 1;
-            g_Game.members[0].u.field.unk_122 += 1;
+            g_Actors[D_801F58D0].script_cursor += 1;
+            g_Game.members[0].u.field.slide_counter += 1;
             g_SaveData.scene_event.step = 0x1F;
             break;
         case 31:
@@ -587,16 +587,16 @@ MATCH static void Area_ContestPhaseReached(void) {
     SYS_ClearFlag(g_SaveData.scene_event_flags, 0x41);
     if (g_ScenarioState.scenario_id == SCENARIO_JUNK_TOWN) {
         SYS_SetFlag(g_SaveData.scene_event_flags - 0x50, 0);
-        actor_id                   = &D_801F58D1;
-        g_Actors[*actor_id].unk_77 = 4;
-        g_Actors[*actor_id].unk_7E = 0;
+        actor_id                          = &D_801F58D1;
+        g_Actors[*actor_id].script_index  = 4;
+        g_Actors[*actor_id].script_cursor = 0;
         FAKE_BARRIER(); /* FAKE: keeps the second actor's id load below the first actor's halfword store. */
-        g_Actors[D_801F58D0].unk_77 = 5;
-        g_Actors[D_801F58D0].unk_7E = 0;
-        g_SaveData.scene_event.mode = 0;
-        g_SaveData.scene_event.step = 0;
-        g_ScenarioState.step        = 5;
-        g_ScenarioState.sub_step    = 0;
+        g_Actors[D_801F58D0].script_index  = 5;
+        g_Actors[D_801F58D0].script_cursor = 0;
+        g_SaveData.scene_event.mode        = 0;
+        g_SaveData.scene_event.step        = 0;
+        g_ScenarioState.step               = 5;
+        g_ScenarioState.sub_step           = 0;
         Scene_SetupParty(5);
         g_ScriptVars[0] = 30;
     }
@@ -613,7 +613,7 @@ MATCH static void Area_ContestPartnerPress(void) {
         g_SpawnedActors[D_801F58CE[0]].vx -= 1;
         actor = &g_Actors[D_801F58CE[2]];
         SELF_SET(actor);
-        actor->unk_4A = 1;
+        actor->anim_delay = 1;
         Script_AnimStepLoop();
     }
 }
@@ -629,7 +629,7 @@ MATCH static void Area_ContestPlayerPress(void) {
         *timer -= RANDOM_MOD(2) + 4;
         g_SpawnedActors[D_801F58CE[1]].vx -= 1;
         SELF_SET(&g_Game);
-        g_Game.members[0].unk_4A = 1;
+        g_Game.members[0].anim_delay = 1;
         Script_AnimStepLoop();
         D_801F58C8 = 0;
     } else {
@@ -647,7 +647,7 @@ MATCH static void func_801F47BC(void) {
     }
     g_SpawnedActors[D_801F58CE[1]].vx -= 1;
     SELF_SET(&g_Game);
-    g_Game.members[0].unk_4A = 1;
+    g_Game.members[0].anim_delay = 1;
     Script_AnimStepLoop();
     D_801F58C7 += 1;
 }

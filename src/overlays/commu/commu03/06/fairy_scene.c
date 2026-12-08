@@ -221,13 +221,13 @@ MATCH static void Fairy_DrawMusicRoom(s16 x, s16 y) {
         prim->x2            = prim->x0;
         prim->y2            = prim->y0 + 4;
         prim->y3            = prim->y2;
-        setRGB0(prim, 0x80, 0x80, 0x80);
+        PSX_SET_NEUTRAL_RGB(prim);
         prim->u2    = prim->u0;
         prim->u3    = prim->u1;
         prim->v2    = prim->v0 + 8;
         prim->v3    = prim->v2;
         prim->x3    = prim->x1;
-        prim->tpage = getTPage(0, 0, 960, 0);
+        prim->tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y);
         GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_FT4));
     }
 }
@@ -259,7 +259,7 @@ MATCH static void Fairy_DrawFontText(s16 x, s16 y, u32 clut, u8* text) {
             poly->u2 = poly->u0;
             poly->u3 = poly->u1;
             poly->v1 = poly->v0 = ((*text - ' ') / 32) * 8;
-            setRGB0(poly, 0x80, 0x80, 0x80);
+            PSX_SET_NEUTRAL_RGB(poly);
             poly->clut = color;
             poly->v3 = poly->v2 = poly->v0 + 8;
             poly->tpage         = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y);

@@ -26,10 +26,10 @@ s8 func_801A7AD8(u8* entry, u8 count, u16 x, u16 y);
 /* Hand a scene over to the actor routine of `scene`: enter mode 4 with the given state and clear the actor's word at +0x7E. */
 #define SCENE_START_ACTOR(actor, scene, step) \
     Scene_SetupParty(scene);                  \
-    (actor)->header.mode = 4;                 \
-    (actor)->unk_78      = 2;                 \
-    (actor)->unk_77      = (step);            \
-    (actor)->unk_7E      = 0
+    (actor)->header.mode   = 4;               \
+    (actor)->move_mode     = 2;               \
+    (actor)->script_index  = (step);          \
+    (actor)->script_cursor = 0
 
 void Scene_DrawRedGradient(s32 red);
 

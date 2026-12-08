@@ -8,8 +8,8 @@ MATCH void Fairy_SetLabelRoomType0(u8 task_index) {
     if (variant >= 5) {
         variant -= 4;
     }
-    g_Actors[task_index].vars[3] = 1;
-    g_Actors[task_index].unk_7C  = variant + 0xC2;
+    g_Actors[task_index].vars[3]    = 1;
+    g_Actors[task_index].message_id = variant + 0xC2;
 }
 
 /* room `subtype` (+1 of the 8-byte room rows based at g_FairyRooms). */
@@ -19,9 +19,9 @@ MATCH void Fairy_SetLabelRoomType4(u8 task_index, u8 record_type_index) {
     SELF(Actor)->vars[3] = 1;
 
     if ((D_801455C4 == 7 && VILLAGE_ROOM_SUBTYPE(record_type_index) != 0) || (D_801455C3 == 0xA && VILLAGE_ROOM_SUBTYPE(record_type_index) == 0)) {
-        g_Actors[task_index].unk_7C = 0xCC;
+        g_Actors[task_index].message_id = 0xCC;
     } else {
-        g_Actors[task_index].unk_7C = VILLAGE_ROOM_SUBTYPE(record_type_index) + 0xC8;
+        g_Actors[task_index].message_id = VILLAGE_ROOM_SUBTYPE(record_type_index) + 0xC8;
     }
 }
 
@@ -34,35 +34,35 @@ MATCH void Fairy_SetLabelRoomType5(u8 task_index, u8 record_type_index) {
     u32 field_term;
 
     if (D_801F2928[record_type_index & BYTE_MASK] != 0) {
-        SELF(Actor)->vars[3]                    = 1;
-        g_Actors[task_index & BYTE_MASK].unk_7C = (D_801F2928[record_type_index & BYTE_MASK] + 0xD1);
+        SELF(Actor)->vars[3]                        = 1;
+        g_Actors[task_index & BYTE_MASK].message_id = (D_801F2928[record_type_index & BYTE_MASK] + 0xD1);
     } else {
-        SELF(Actor)->vars[3]                    = 5;
-        g_Actors[task_index & BYTE_MASK].unk_7C = 0xC008;
-        SELF(Actor)->args[0]                    = 0;
-        key_term                                = (VILLAGE_ROOM_SUBTYPE(record_type_index) << 1);
-        field_term                              = (RECORD_TYPE_FIELD_2(record_type_index) + 0x11);
-        SELF(Actor)->args[1]                    = key_term + field_term;
+        SELF(Actor)->vars[3]                        = 5;
+        g_Actors[task_index & BYTE_MASK].message_id = 0xC008;
+        SELF(Actor)->args[0]                        = 0;
+        key_term                                    = (VILLAGE_ROOM_SUBTYPE(record_type_index) << 1);
+        field_term                                  = (RECORD_TYPE_FIELD_2(record_type_index) + 0x11);
+        SELF(Actor)->args[1]                        = key_term + field_term;
     }
 }
 
 /* func_801F0E1C */
 MATCH void Fairy_SetLabelRoomType6(u8 task_index, u8 record_type_index) {
     if (D_801F2928[record_type_index] == 0) {
-        SELF(Actor)->vars[3]                    = 5;
-        SELF(Actor)->args[0]                    = 1;
-        SELF(Actor)->args[1]                    = 1;
-        g_Actors[task_index & BYTE_MASK].unk_7C = 0xCA;
+        SELF(Actor)->vars[3]                        = 5;
+        SELF(Actor)->args[0]                        = 1;
+        SELF(Actor)->args[1]                        = 1;
+        g_Actors[task_index & BYTE_MASK].message_id = 0xCA;
     } else {
-        SELF(Actor)->vars[3]                    = 1;
-        g_Actors[task_index & BYTE_MASK].unk_7C = (D_801F2928[record_type_index] | 0xC000);
+        SELF(Actor)->vars[3]                        = 1;
+        g_Actors[task_index & BYTE_MASK].message_id = (D_801F2928[record_type_index] | 0xC000);
     }
 }
 
 /* func_801F0EC8 */
 MATCH void Fairy_SetLabelRoomType7(u8 task_index) {
-    SELF(Actor)->vars[3]                    = 1;
-    g_Actors[task_index & BYTE_MASK].unk_7C = 0xC003;
+    SELF(Actor)->vars[3]                        = 1;
+    g_Actors[task_index & BYTE_MASK].message_id = 0xC003;
 }
 
 /* func_801F0F08 */
@@ -81,32 +81,32 @@ MATCH void Fairy_SetLabelRoomType8(u8 source_index, u8 task_index, u8 record_typ
         bucket = 2;
     }
 
-    g_Actors[task_index].unk_7C = D_801F2930[bucket][D_801F2928[record_type_index]];
+    g_Actors[task_index].message_id = D_801F2930[bucket][D_801F2928[record_type_index]];
 }
 
 /* func_801F0FBC */
 MATCH void Fairy_SetLabelRoomType9(u8 source_index, u8 task_index, u8 record_type_index) {
     if (g_FairyJobs[source_index].record_state == 0) {
-        SELF(Actor)->vars[3]                    = 1;
-        g_Actors[task_index & BYTE_MASK].unk_7C = 0x51;
+        SELF(Actor)->vars[3]                        = 1;
+        g_Actors[task_index & BYTE_MASK].message_id = 0x51;
     } else if (g_FairyJobs[source_index].record_state == 1) {
         SELF(Actor)->header.flags = 0;
     } else {
-        SELF(Actor)->vars[3]                    = 1;
-        g_Actors[task_index & BYTE_MASK].unk_7C = 0xC004;
+        SELF(Actor)->vars[3]                        = 1;
+        g_Actors[task_index & BYTE_MASK].message_id = 0xC004;
     }
 }
 
 /* func_801F1064 */
 MATCH void Fairy_SetLabelRoomType10(u8 task_index, u8 record_type_index) {
     if (D_801F2928[record_type_index] != 0) {
-        SELF(Actor)->vars[3]                    = 1;
-        g_Actors[task_index & BYTE_MASK].unk_7C = (D_801F2928[record_type_index] + 0xCF);
+        SELF(Actor)->vars[3]                        = 1;
+        g_Actors[task_index & BYTE_MASK].message_id = (D_801F2928[record_type_index] + 0xCF);
     } else {
-        SELF(Actor)->vars[3]                    = 5;
-        SELF(Actor)->args[0]                    = 6;
-        SELF(Actor)->args[1]                    = 0;
-        g_Actors[task_index & BYTE_MASK].unk_7C = 0xCB;
+        SELF(Actor)->vars[3]                        = 5;
+        SELF(Actor)->args[0]                        = 6;
+        SELF(Actor)->args[1]                        = 0;
+        g_Actors[task_index & BYTE_MASK].message_id = 0xCB;
     }
 }
 
@@ -118,28 +118,28 @@ MATCH void Fairy_SetLabelRoomType11(u8 task_index, u8 record_type_index) {
     variant              = ((u8*)D_801F24FC_Data.variant_counter)[record_type_index];
 
     if (variant == 0) {
-        g_Actors[task_index].unk_7C = 0xC009;
+        g_Actors[task_index].message_id = 0xC009;
     } else if (variant == 1) {
         if (SYS_TestFlag(g_SceneEventFlags, 0x92)) {
-            g_Actors[task_index].unk_7C = 0xC00B;
+            g_Actors[task_index].message_id = 0xC00B;
         } else {
-            g_Actors[task_index].unk_7C = 0xD4;
+            g_Actors[task_index].message_id = 0xD4;
         }
     } else {
-        g_Actors[task_index].unk_7C = 0xD5;
+        g_Actors[task_index].message_id = 0xD5;
     }
 }
 
 /* func_801F1204 */
 MATCH void Fairy_SetLabelRoomType12(u8 task_index, u8 record_type_index) {
-    SELF(Actor)->vars[3]        = 1;
-    g_Actors[task_index].unk_7C = (D_801F2928[record_type_index] + 0xC005);
+    SELF(Actor)->vars[3]            = 1;
+    g_Actors[task_index].message_id = (D_801F2928[record_type_index] + 0xC005);
 }
 
 /* func_801F1254 */
 MATCH void Fairy_SetLabelRoomType13(u8 task_index) {
-    SELF(Actor)->vars[3]                    = 1;
-    g_Actors[task_index & BYTE_MASK].unk_7C = 0xC00A;
+    SELF(Actor)->vars[3]                        = 1;
+    g_Actors[task_index & BYTE_MASK].message_id = 0xC00A;
 }
 
 /* func_801F1294 */
@@ -436,8 +436,8 @@ MATCH void Fairy_RollExploreReward(void) {
         /* FAKE: retail keeps this arm's anchor stamp in place; the barrier
         * stops the cross-jump that merges it into the state-2 tail. */
         FAKE_BARRIER();
-        g_FairyJobs[*edp].record_state            = 0;
-        ((Actor*)FAIRY_VILLAGE_ACTIVE_UI)->unk_7C = 0x51;
+        g_FairyJobs[*edp].record_state                = 0;
+        ((Actor*)FAIRY_VILLAGE_ACTIVE_UI)->message_id = 0x51;
     } else if (state == 2) {
         roll = RANDOM_MASK(0x7F);
         if (roll >= 101) {
@@ -474,7 +474,7 @@ MATCH void Fairy_RollExploreReward(void) {
             g_FairyJobs[*edp_tail].progress_anchor                     = g_BattleCount;
             /* FAKE: retail reloads the index through the materialized pointer. */
             g_FairyJobs[*FAKE_VOLATILE_PTR(u8, edp_tail)].record_state = 0;
-            ((Actor*)FAIRY_VILLAGE_ACTIVE_UI)->unk_7C                  = 0x51;
+            ((Actor*)FAIRY_VILLAGE_ACTIVE_UI)->message_id              = 0x51;
         }
     } else {
     }
@@ -541,7 +541,7 @@ MATCH void Fairy_GrantCopyResult(void) {
     s32 i;
     u8  index;
 
-    record_byte = g_FairyJobs[g_SceneEventState.selection].unk_03;
+    record_byte = g_FairyJobs[g_SceneEventState.selection].copy_slot_state;
     entry_index = record_byte >> 4;
     variant     = entry_index;
     if (D_801F26CC[variant].count == 0) {
@@ -564,13 +564,13 @@ MATCH void Fairy_GrantCopyResult(void) {
         }
         D_801490E4[0] = 0;
         edp           = &g_SceneEventState.selection;
-        if (Item_Add(g_FairyJobs[*edp].unk_03 & 0xF, g_FairyJobs[*edp].record_state,
+        if (Item_Add(g_FairyJobs[*edp].copy_slot_state & 0xF, g_FairyJobs[*edp].record_state,
                      /* The pending count's low byte: retail loads one byte. */
                      ((u8*)D_801F26CC)[entry_index * 6 + 4], 0) &
             BYTE_MASK) {
-            g_FairyJobs[*edp].record_state = 0;
-            g_FairyJobs[*edp].unk_03       = 0;
-            message_id                     = D_801F26CC[entry_index].message_id;
+            g_FairyJobs[*edp].record_state    = 0;
+            g_FairyJobs[*edp].copy_slot_state = 0;
+            message_id                        = D_801F26CC[entry_index].message_id;
         } else {
             message_id = D_801F26CC[entry_index].item_id;
         }

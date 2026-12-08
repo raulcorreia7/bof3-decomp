@@ -182,7 +182,7 @@ MATCH static void Scene_DrawHoistCable(void) {
 
     setUV4(poly, 0, (g_FrameCount >> 2) & 0x15, 16, (g_FrameCount >> 2) & 0x15, 0, ((g_FrameCount >> 2) & 0x15) + poly->y2, 16, ((g_FrameCount >> 2) & 0x15) + poly->y2);
 
-    setRGB0(poly, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
+    PSX_SET_NEUTRAL_RGB(poly);
 
     SetShadeTex(poly, 1);
 
@@ -212,8 +212,7 @@ MATCH static void Scene_ChapterFadeDraw(s32 chapter_id) {
     s32   tpage;
 
     tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_SUB, 832, 256);
-    GFX_SET_DRAW_MODE(tpage);
-    GFX_AddPrim(SELF(Actor)->draw_layer, sizeof(DR_MODE));
+    GFX_ADD_LAYER_DRAW_MODE(SELF(Actor)->draw_layer, tpage);
 
     prim = GFX_CURSOR(SPRT);
     SetSprt(prim);
@@ -221,7 +220,7 @@ MATCH static void Scene_ChapterFadeDraw(s32 chapter_id) {
     setUV0(prim, 0, 32);
     setWH(prim, 256, 1768);
     prim->clut = getClut(0, 490);
-    setRGB0(prim, SELF(Actor)->tint.bytes.rgb.r, SELF(Actor)->tint.bytes.rgb.g, SELF(Actor)->tint.bytes.rgb.b);
+    setRGB0(prim, SELF(Actor)->tint.rgb.r, SELF(Actor)->tint.rgb.g, SELF(Actor)->tint.rgb.b);
     SetShadeTex(prim, 0);
     SetSemiTrans(prim, chapter_id & BYTE_MASK);
     GFX_AddPrim(SELF(Actor)->draw_layer, sizeof(SPRT));
@@ -251,9 +250,9 @@ MATCH static void Scene_ChapterFadeIn(void) {
 
     Scene_ChapterFadeDraw(1);
 
-    SELF(Actor)->tint.bytes.rgb.r += 2;
-    SELF(Actor)->tint.bytes.rgb.g += 2;
-    SELF(Actor)->tint.bytes.rgb.b += 2;
+    SELF(Actor)->tint.rgb.r += 2;
+    SELF(Actor)->tint.rgb.g += 2;
+    SELF(Actor)->tint.rgb.b += 2;
 
     work = SELF(SceneEffect);
     if (work->color.r == 0x80) {
@@ -721,7 +720,7 @@ MATCH static void Scene_BladesDraw(void) {
             RotTransPers3(&v[3], &v[4], &v[5], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
         }
         shade = -(SELF(Actor)->timer << 1);
-        setRGB0(prim, SELF(Actor)->tint.bytes.rgb.r, SELF(Actor)->tint.bytes.rgb.g, SELF(Actor)->tint.bytes.rgb.b);
+        setRGB0(prim, SELF(Actor)->tint.rgb.r, SELF(Actor)->tint.rgb.g, SELF(Actor)->tint.rgb.b);
         setRGB1(prim, shade, shade, shade);
         setRGB2(prim, shade, shade, shade);
         PSX_SET_SEMI_TRANSPARENT(prim);
@@ -1012,7 +1011,7 @@ MATCH static void Scene_DrawTetherCable(void) {
     setUV4(poly, 0, (g_FrameCount >> 2) & 0x15, 16, (g_FrameCount >> 2) & 0x15, 0, ((g_FrameCount >> 2) & 0x15) + abs(poly->y2 - poly->y0), 16,
            ((g_FrameCount >> 2) & 0x15) + abs(poly->y2 - poly->y0));
 
-    setRGB0(poly, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
+    PSX_SET_NEUTRAL_RGB(poly);
 
     SetShadeTex(poly, 1);
 

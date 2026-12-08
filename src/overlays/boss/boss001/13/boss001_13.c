@@ -46,7 +46,7 @@ MATCH static void Boss_DropCharredBody(void) {
         COORD_INT(SELF(PartyMember)->pos.z) = Area_HeightSample(SELF(PartyMember)->pos.x.fixed, y);
         Area_SceneSelectRecord(0x5F);
         g_BattleCurrentEnemy->script = g_BossGaryCharredScripts;
-        SELF(PartyMember)->unk_2A    = 0;
+        SELF(PartyMember)->mirror    = 0;
         Script_Select(1U);
         g_BattleResult |= 4;
         Area_CellSetPalette(100, 20);
@@ -128,7 +128,7 @@ MATCH static void Boss_DropMoguBody(void) {
         COORD_INT(SELF(PartyMember)->pos.z) = Area_HeightSample(SELF(PartyMember)->pos.x.fixed, y);
         Area_SceneSelectRecord(0x5F);
         g_BattleCurrentEnemy->script = g_BossMoguCharredScripts;
-        SELF(PartyMember)->unk_2A    = 0;
+        SELF(PartyMember)->mirror    = 0;
         Script_Select(0U);
         SELF(PartyMember)->header.step += 1;
     }
@@ -170,7 +170,7 @@ MATCH static u8 Boss_RunBattleEvent(u32 mode) {
             if (g_Battle.action_type != BATTLE_ACTION_ABILITY) {
                 break;
             }
-            if (g_Battle.action->unk_02 != ABILITY_WHELP_BREATH) {
+            if (g_Battle.action->ability_id != ABILITY_WHELP_BREATH) {
                 break;
             }
             g_BattleEnemyBattlers[0].hp           = 1;
@@ -221,20 +221,20 @@ MATCH static void Boss_EndBattle(void) {
     Battle_CopyActorEntry(6, (PartyMember*)g_BattleEnemyBattlers, 1);
     SELF_SET(func_800AC754(6));
     Area_SceneSelectRecord(0x5F);
-    SELF(PartyMember)->unk_2A = 0;
-    SELF(PartyMember)->unk_48 = 0;
+    SELF(PartyMember)->mirror     = 0;
+    SELF(PartyMember)->scale_flag = 0;
     Script_Select(1);
-    SELF(PartyMember)->unk_58 = g_BattleEnemyBattlers[0].unk_58;
-    SELF(PartyMember)->unk_5A = g_BattleEnemyBattlers[0].unk_5A;
+    SELF(PartyMember)->script_pc   = g_BattleEnemyBattlers[0].script_pc;
+    SELF(PartyMember)->frame_cells = g_BattleEnemyBattlers[0].frame_cells;
     Battle_ShowActorEntry(7);
     Battle_CopyActorEntry(7, (PartyMember*)&g_BattleEnemyBattlers[1], 1);
     SELF_SET(func_800AC754(7));
     Area_SceneSelectRecord(0x5F);
-    SELF(PartyMember)->unk_2A = 0;
-    SELF(PartyMember)->unk_48 = 0;
+    SELF(PartyMember)->mirror     = 0;
+    SELF(PartyMember)->scale_flag = 0;
     Script_Select(0);
-    SELF(PartyMember)->unk_58 = g_BattleEnemyBattlers[1].unk_58;
-    SELF(PartyMember)->unk_5A = g_BattleEnemyBattlers[1].unk_5A;
+    SELF(PartyMember)->script_pc   = g_BattleEnemyBattlers[1].script_pc;
+    SELF(PartyMember)->frame_cells = g_BattleEnemyBattlers[1].frame_cells;
 }
 
 /* D_800C217C */

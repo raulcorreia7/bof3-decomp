@@ -38,7 +38,7 @@ MATCH static void Area_DimHouseLights(void) {
     if (SYS_TestFlag(g_SaveData.scene_flag_rows[SCENARIO_DESERT_OF_DEATH], 20) != 0) {
         return;
     }
-    p = (u32*)(MAP_BUNDLE_BASE + (AREA_MAP_BUNDLE->record_list_offset << 2));
+    p = AREA_MAP_SECTION(AREA_MAP_BUNDLE->record_list_offset);
     if (*p == 0) {
         return;
     }

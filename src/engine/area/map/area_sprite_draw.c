@@ -24,13 +24,13 @@ MATCH void Area_DrawObjectSprite(void) {
         return;
     }
     if (!(SELF(Actor)->active_flags & 0x80) && SELF(Actor)->scale_flag == 1) {
-        if (SELF(Actor)->unk_60 == 0) {
+        if (SELF(Actor)->screen_depth == 0) {
             SELF(Actor)->scale.x = 0;
             SELF(Actor)->scale.y = 0;
             return;
         }
-        SELF(Actor)->scale.x = (0x4650000 / SELF(Actor)->unk_60) & ~0xFF;
-        SELF(Actor)->scale.y = (0x4650000 / SELF(Actor)->unk_60) & ~0xFF;
+        SELF(Actor)->scale.x = (0x4650000 / SELF(Actor)->screen_depth) & ~0xFF;
+        SELF(Actor)->scale.y = (0x4650000 / SELF(Actor)->screen_depth) & ~0xFF;
     }
     if ((u16)(SELF(Actor)->screen_x + 0x40) > 0x1C0 || (u16)(SELF(Actor)->screen_y + 0x40) > 0x170) {
         SELF(Actor)->header.flags |= ACTOR_FLAG_OFFSCREEN;
@@ -133,14 +133,13 @@ MATCH void Area_DrawObjectSprite(void) {
             prim->v2 = prim->v0 + height - clip_y;
             prim->v1 = prim->v0;
             prim->v3 = prim->v2;
-            tint     = SELF(Actor)->tint.bytes.rgb.r - 0x80;
+            tint     = SELF(Actor)->tint.rgb.r - 0x80;
             prim->r0 = tint;
-            tint     = SELF(Actor)->tint.bytes.rgb.g - 0x80;
+            tint     = SELF(Actor)->tint.rgb.g - 0x80;
             prim->g0 = tint;
-            tint     = SELF(Actor)->tint.bytes.rgb.b - 0x80;
+            tint     = SELF(Actor)->tint.rgb.b - 0x80;
             prim->b0 = tint;
-            tpage =
-                getTPage(SELF(Actor)->palette_8bit ? 1 : 0, SELF(Actor)->tint.bytes.flags, ((SELF(Actor)->sheet_page + page_offset) % 16) << 6, ((SELF(Actor)->sheet_page + page_offset) / 16) << 8);
+            tpage = getTPage(SELF(Actor)->palette_8bit ? 1 : 0, SELF(Actor)->tint.rgb.flags, ((SELF(Actor)->sheet_page + page_offset) % 16) << 6, ((SELF(Actor)->sheet_page + page_offset) / 16) << 8);
             prim->tpage = tpage;
             prim->clut  = clut;
             SetSemiTrans(prim, (SELF(Actor)->header.flags & ACTOR_FLAG_SEMI_TRANSPARENT) != 0);
@@ -210,18 +209,18 @@ MATCH void Area_DrawSpriteCell(s32 mirror, SpriteCell* cell, u16 clut) {
     s32         sprite_mirror = mirror;
     s16         sprite_clut   = clut;
 
-    tpage = getTPage(SELF(Actor)->palette_8bit != PALETTE_TYPE_CELL, SELF(Actor)->tint.bytes.flags, SELF(Actor)->sheet_page << 6, (SELF(Actor)->sheet_page >> 4) << 8);
+    tpage = getTPage(SELF(Actor)->palette_8bit != PALETTE_TYPE_CELL, SELF(Actor)->tint.rgb.flags, SELF(Actor)->sheet_page << 6, (SELF(Actor)->sheet_page >> 4) << 8);
     GFX_ADD_LAYER_DRAW_MODE(SPAD_CURSOR->draw_layer, tpage);
     sprite = GFX_CURSOR(SPRT);
     SetSprt(sprite);
     setWH(sprite, g_SpriteSizes[sprite_cell->size & GFX_SPRITE_SIZE_MASK][0], g_SpriteSizes[sprite_cell->size & GFX_SPRITE_SIZE_MASK][1]);
     sprite->y0 = SPAD_CURSOR->screen_y + (s8)sprite_cell->y;
     setUV0(sprite, sprite_cell->u, SPAD_CURSOR->sheet_row + sprite_cell->v);
-    delta        = SPAD_CURSOR->tint.bytes.rgb.r - 0x80;
+    delta        = SPAD_CURSOR->tint.rgb.r - 0x80;
     sprite->r0   = delta;
-    delta        = SPAD_CURSOR->tint.bytes.rgb.g - 0x80;
+    delta        = SPAD_CURSOR->tint.rgb.g - 0x80;
     sprite->g0   = delta;
-    delta        = SPAD_CURSOR->tint.bytes.rgb.b - 0x80;
+    delta        = SPAD_CURSOR->tint.rgb.b - 0x80;
     sprite->b0   = delta;
     sprite->clut = sprite_clut;
     delta        = sprite_mirror & BYTE_MASK;
@@ -334,9 +333,9 @@ MATCH void Area_AddGridActor(void) {
     setVector(&vec, (SELF(Actor)->pos.x.fixed >> 9) - AREA_CELL_ORIGIN, (SELF(Actor)->pos.y.fixed >> 9) - AREA_CELL_ORIGIN, -COORD_INT(SELF(Actor)->pos.z) / 2);
     rot = RotTransPers(&vec, (s32*)&sxy, &p, &flag);
 
-    SELF(Actor)->unk_60   = rot;
-    SELF(Actor)->screen_x = (u16)sxy.vx;
-    SELF(Actor)->screen_y = (u16)sxy.vy;
+    SELF(Actor)->screen_depth = rot;
+    SELF(Actor)->screen_x     = (u16)sxy.vx;
+    SELF(Actor)->screen_y     = (u16)sxy.vy;
     if ((u8)g_AreaGridActorCount < 0x28) {
         g_AreaGridActors[(u8)g_AreaGridActorCount] = (s32)g_Self;
         g_AreaGridActorCount++;

@@ -6,7 +6,7 @@
     GFX_AddPrim(LAYER, sizeof(DR_MODE));                    \
     prim = (POLY_F4*)g_GfxPrimCursor;                       \
     SetPolyF4(prim);                                        \
-    SetSemiTrans(prim, 1);                                  \
+    PSX_SET_SEMI_TRANSPARENT(prim);                         \
     setXY4(prim, 0, 0, 0x13F, 0, 0, 0xEF, 0x13F, 0xEF);     \
     shade = SELF(PartyMember)->arg.count * 15;              \
     setRGB0(prim, shade, shade, shade);                     \

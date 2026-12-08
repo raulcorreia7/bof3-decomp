@@ -4,13 +4,13 @@
 /* Copies the nine menu-panel handlers to the stack, then dispatches active panel tasks whose mode is at or above the current menu mode. */
 /* func_80158C80 */
 MATCH void UI_PanelUpdateTasks(void) {
-    MenuPanelFuncs handlers;
-    Callback*      funcs;
-    u8*            task_base;
-    u8*            task;
-    s32            mode;
-    s32            i;
-    s32            offset;
+    CallbackHandlers9 handlers;
+    Callback*         funcs;
+    u8*               task_base;
+    u8*               task;
+    s32               mode;
+    s32               i;
+    s32               offset;
 
     handlers = g_UIPanels;
     mode     = g_UIPanelMode;
@@ -95,7 +95,7 @@ MATCH void UI_PanelResetTasks(void) {
 /* Dispatches through a stack copy of the three-entry g_UIMessagePanelModeHandlers table, using the menu panel task's byte at +2. */
 /* func_80158F80 */
 MATCH void UI_MessageUpdatePanel(void) {
-    UIMessagePanelModeHandlers table;
+    ModeHandlers3 table;
 
     table = g_UIMessagePanelModeHandlers;
     table.modes[g_UIPanelCurrent->mode]();
@@ -104,7 +104,7 @@ MATCH void UI_MessageUpdatePanel(void) {
 /* Dispatches through a stack copy of the five-entry table using the menu panel task's state byte at +3. */
 /* func_80158FE0 */
 MATCH void UI_MessageUpdateWindow(void) {
-    UIMessagePanelStepHandlers table;
+    StepHandlers5 table;
 
     table = g_UIMessageWindowStepHandlers;
     table.steps[g_UIPanelCurrent->state]();
@@ -311,7 +311,7 @@ MATCH void UI_PanelClose(void) {
 /* Dispatches through a stack copy of the five-entry table using the menu panel task's state byte at +3. */
 /* func_801598F4 */
 MATCH void UI_MessageUpdateChoicePanel(void) {
-    UIMessagePanelStepHandlers table;
+    StepHandlers5 table;
 
     table = g_UIMessageChoiceStepHandlers;
     table.steps[g_UIPanelCurrent->state]();
@@ -340,7 +340,7 @@ MATCH void UI_MessageReleasePanel(void) {
 /* Dispatches through a stack copy of the five-entry table using the menu panel task's state byte at +3. */
 /* func_80159A20 */
 MATCH void UI_MessageUpdatePresetPanel(void) {
-    UIMessagePanelStepHandlers table;
+    StepHandlers5 table;
 
     table = g_UIMessagePresetStepHandlers;
     table.steps[g_UIPanelCurrent->state]();

@@ -78,7 +78,7 @@ MATCH void Battle_TurnLearnMessage(void) {
         do {
             (*selection)++;
             action_ref = g_Battle.action;
-            mask       = D_801CA71C[action_ref->unk_02].mask;
+            mask       = D_801CA71C[action_ref->ability_id].mask;
             if (mask & 0x200) {
                 if (!(g_Game.members[*selection - 1].u.turn.damage_flags.value & BATTLER_DAMAGE_LEARNING)) {
                     continue;
@@ -209,8 +209,8 @@ MATCH void Battle_ResetFocusCounter(void) {
                     /* FAKE: retail keeps the enemy index in v1. */
                     FAKE_REG(u32, eindex, "v1");
 
-                    ENEMY_COMBATANT(g_Battle.active_battler).unk_114 = 0u;
-                    eindex                                           = g_Battle.active_battler;
+                    ENEMY_COMBATANT(g_Battle.active_battler).focus_counter = 0u;
+                    eindex                                                 = g_Battle.active_battler;
                     ENEMY_COMBATANT(eindex).turn.action_flags.value &= clr;
                 }
             }
@@ -224,7 +224,7 @@ MATCH void Battle_ResetFocusCounter(void) {
                 clr       = 0xFFFFFF7Fu;
 
                 if (flags != 0u) {
-                    BATTLE_ACTIVE_PARTY.unk_139 = 0u;
+                    BATTLE_ACTIVE_PARTY.meditation_counter = 0u;
                     BATTLE_ACTIVE_PARTY.u.turn.action_flags.value &= clr;
                 }
             }
@@ -237,8 +237,8 @@ MATCH void Battle_ResetFocusCounter(void) {
                     /* FAKE: retail keeps the enemy index in v1. */
                     FAKE_REG(u32, eindex, "v1");
 
-                    ENEMY_COMBATANT(g_Battle.active_battler).unk_115 = 0u;
-                    eindex                                           = g_Battle.active_battler;
+                    ENEMY_COMBATANT(g_Battle.active_battler).meditation_counter = 0u;
+                    eindex                                                      = g_Battle.active_battler;
                     ENEMY_COMBATANT(eindex).turn.action_flags.value &= clr;
                 }
             }
@@ -359,11 +359,11 @@ MATCH static void Battle_TickCountdowns(void) {
         if (Battle_GetActionLock(index) == 0u) {
             enemy_index = index - 3u;
             if ((g_BattleEnemyBattlers[enemy_index].turn.action_flags.value & BATTLER_ACTION_CHARGING) != 0u) {
-                u8 loaded = g_BattleEnemyBattlers[enemy_index].unk_112;
+                u8 loaded = g_BattleEnemyBattlers[enemy_index].berserk_counter;
                 u8 count  = loaded;
                 if (count < 3u) {
                     count += 1u;
-                    enemy_table[enemy_index].unk_112 = count;
+                    enemy_table[enemy_index].berserk_counter = count;
                 }
             }
         }
@@ -556,9 +556,9 @@ MATCH static u8 Battle_EndRound(void) {
                 ENEMY_COMBATANT(slot).header.mode       = 6;
                 ENEMY_COMBATANT(slot).header.step       = 5;
                 ENEMY_COMBATANT(slot).turn.target_flags = BATTLE_HIT_HP | BATTLE_HIT_HP_LANDED;
-                ENEMY_COMBATANT(slot).unk_112           = 0;
-                ENEMY_COMBATANT(slot).unk_04            = 0;
-                ENEMY_COMBATANT(slot).unk_03            = 0;
+                ENEMY_COMBATANT(slot).berserk_counter   = 0;
+                ENEMY_COMBATANT(slot).pick              = 0;
+                ENEMY_COMBATANT(slot).sub_step          = 0;
                 ENEMY_COMBATANT(slot).turn.action_flags.value &= ~BATTLER_ACTION_CHARGING;
                 ENEMY_COMBATANT(slot).turn.hp_change = ENEMY_COMBATANT(slot).hp;
                 Battle_SetSlotPending(slot);
@@ -798,8 +798,8 @@ MATCH static u8 Battle_ApplyPartyPoison(void) {
             count += 1u;
             ENEMY_COMBATANT(index).header.mode       = 6u;
             ENEMY_COMBATANT(index).header.step       = 5u;
-            ENEMY_COMBATANT(index).unk_04            = 0u;
-            ENEMY_COMBATANT(index).unk_03            = 0u;
+            ENEMY_COMBATANT(index).pick              = 0u;
+            ENEMY_COMBATANT(index).sub_step          = 0u;
             ENEMY_COMBATANT(index).turn.target_flags = BATTLE_HIT_HP | BATTLE_HIT_HP_LANDED;
             Battle_SetSlotPending(index);
         }
@@ -882,8 +882,8 @@ MATCH static u8 Battle_ApplyTurnDamage(void) {
             if (ENEMY_COMBATANT(slot).status & STATUS_UNK_0) {
                 ENEMY_COMBATANT(slot).header.mode       = 6;
                 ENEMY_COMBATANT(slot).header.step       = 5;
-                ENEMY_COMBATANT(slot).unk_04            = 0;
-                ENEMY_COMBATANT(slot).unk_03            = 0;
+                ENEMY_COMBATANT(slot).pick              = 0;
+                ENEMY_COMBATANT(slot).sub_step          = 0;
                 ENEMY_COMBATANT(slot).turn.target_flags = BATTLE_HIT_HP | BATTLE_HIT_HP_LANDED;
                 ENEMY_COMBATANT(slot).turn.hp_change    = -(ENEMY_COMBATANT(slot).stats.max_hp >> 1);
                 Battle_SetSlotPending(slot);
@@ -1034,13 +1034,13 @@ u32 D_801D0C00 = 16;
 
 /* 0x801D0C04 */
 /* D_801D0C04 */
-BattleModeHandlers g_BattleModeHandlers = {
+ModeHandlers6 g_BattleModeHandlers = {
     Battle_DispatchStep, Battle_UpdateCommands, Battle_UpdateTurnSetup, Battle_UpdateTurns, Battle_UpdateRoundEnd, Battle_UpdateResult,
 };
 
 /* 0x801D0C1C */
 /* D_801D0C1C */
-BattleEntranceStepHandlers g_BattleEntrances = {
+StepHandlers4 g_BattleEntrances = {
     Battle_OpenPanels,
     Battle_WaitForUI,
     Battle_InitPanels,

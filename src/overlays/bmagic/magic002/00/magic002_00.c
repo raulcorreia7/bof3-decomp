@@ -17,7 +17,7 @@ MATCH static void BMagic_OrbSpawn(void) {
     g_BattleEffects[index].vars[4]                   = ((g_Battle.selected_actor->screen_x.signed_value - g_Game.members[0].screen_x.signed_value) << 16) / 10;
     g_BattleEffects[index].vars[5]                   = ((g_Battle.selected_actor->screen_y.signed_value - g_Game.members[0].screen_y.signed_value) << 16) / 10;
     g_BattleEffects[index].target_index.target_index = 0x100;
-    g_BattleEffects[index].unk_58                    = 0x100;
+    g_BattleEffects[index].script_pc                 = 0x100;
     D_801EC2E0->target.effect                        = &g_BattleEffects[index];
     SELF(PartyMember)->header.mode += 1;
 }
@@ -52,7 +52,7 @@ MATCH void BMagic_OrbFly(void) {
     member->arg.count++;
     member->vars[1] += member->vars[5];
     draw = SELF(PartyMember);
-    BMagic_OrbDrawSphere(draw->vars[0] >> 16, draw->vars[1] >> 16, (draw->vars[3] << 15) >> 16, draw->vars[2], draw->unk_60, draw->unk_58);
+    BMagic_OrbDrawSphere(draw->vars[0] >> 16, draw->vars[1] >> 16, (draw->vars[3] << 15) >> 16, draw->vars[2], draw->rotation_angle, draw->script_pc);
     if (SELF(PartyMember)->arg.count >= 0xB) {
         SELF(PartyMember)->header.mode++;
     }
@@ -64,12 +64,12 @@ MATCH void BMagic_OrbDissolve(void) {
     PartyMember* draw;
 
     member = SELF(PartyMember);
-    member->unk_60 += 4;
+    member->rotation_angle += 4;
     member->arg.count++;
-    member->unk_58 -= 8;
+    member->script_pc -= 8;
     member->vars[2] += 0x20;
     draw = SELF(PartyMember);
-    BMagic_OrbDrawSphere(draw->vars[0] >> 16, draw->vars[1] >> 16, (draw->vars[3] << 15) >> 16, draw->vars[2], draw->unk_60, draw->unk_58);
+    BMagic_OrbDrawSphere(draw->vars[0] >> 16, draw->vars[1] >> 16, (draw->vars[3] << 15) >> 16, draw->vars[2], draw->rotation_angle, draw->script_pc);
     if (SELF(PartyMember)->arg.count >= 0x29) {
         Effect_Reset();
     }
@@ -88,6 +88,7 @@ MATCH static void BMagic_OrbDrawStar(s32 x, s32 y, u16 radius, s32 phase) {
         points[i].vx = x + FIXED_MUL(rsin(angle), radius);
         points[i].vy = y + FIXED_MUL(rcos(angle), radius);
     }
+    /* @bug retail passed VRAM (960, 256) as (tp, abr) and (0, 0) as (x, y); masked to 0, benign for untextured prims. */
     tpage = GetTPage(0x3C0, 0x100, 0, 0);
     GFX_ADD_DRAW_MODE(tpage);
     for (i = 0; i < 2; i++) {
@@ -128,6 +129,7 @@ MATCH static void BMagic_OrbDrawSphere(s16 x0, s16 y0, s16 x1, s16 y1, s16 x2, s
     s8       point;
     u16      tpage;
 
+    /* @bug retail passed VRAM (960, 256) as (tp, abr) and (0, 0) as (x, y); masked to 0, benign for untextured prims. */
     tpage = GetTPage(0x3C0, 0x100, 0, 0);
     GFX_ADD_DRAW_MODE(tpage);
 
@@ -208,9 +210,7 @@ MATCH static void BMagic_OrbDrawSphere(s16 x0, s16 y0, s16 x1, s16 y1, s16 x2, s
             quad_y[2] = ((ring_height - centre.vy) * y2) >> 8;
             quad_x[3] = ((ring_x[j + 1] - centre.vx) * y2) >> 8;
             quad_y[3] = ((ring_height - centre.vy) * y2) >> 8;
-            centre.vx = (centre.vx * x2) >> 8;
-            centre.vy = (centre.vy * x2) >> 8;
-            centre.vz = (centre.vz * x2) >> 8;
+            setVector(&centre, (centre.vx * x2) >> 8, (centre.vy * x2) >> 8, (centre.vz * x2) >> 8);
 
             prim = GFX_CURSOR(POLY_G4);
             SetPolyG4(prim);

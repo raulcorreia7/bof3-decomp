@@ -194,15 +194,15 @@ MATCH void func_801F3560(AreaSpawnSlot* slot) {
     flags       = slot->core_shade;
     red         = 0;
     if ((flags & 4) != 0) {
-        red = slot->unk_03;
+        red = slot->shade;
     }
     green = 0;
     if ((flags & 2) != 0) {
-        green = slot->unk_03;
+        green = slot->shade;
     }
     blue = 0;
     if ((flags & 1) != 0) {
-        blue = slot->unk_03;
+        blue = slot->shade;
     }
     setRGB0(prim, red, green, blue);
     {
@@ -222,7 +222,7 @@ MATCH static void func_801F37A4(u8* effect) {
     slot->pos.z.fixed = work->pos.z.fixed;
     slot->active      = 1;
     slot->radius      = 128;
-    slot->unk_03      = 64;
+    slot->shade       = 64;
     slot->core_shade  = 7;
     slot->unk_01      = 0;
     slot->life        = 32;

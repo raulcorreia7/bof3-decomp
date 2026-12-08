@@ -65,12 +65,12 @@ MATCH static void func_801F3728(void) {
     FAKE_REG(Actor*, work, "$3");
 
     Actor_SetSemiTransparent();
-    flag                          = 1;
-    SELF(Actor)->tint.bytes.flags = flag;
-    work                          = SELF(Actor);
-    value                         = work->pos.x.fixed;
-    work->vars[1]                 = flag;
-    counter                       = &g_Game.current->u.field.unk_122;
+    flag                        = 1;
+    SELF(Actor)->tint.rgb.flags = flag;
+    work                        = SELF(Actor);
+    value                       = work->pos.x.fixed;
+    work->vars[1]               = flag;
+    counter                     = &g_Game.current->u.field.slide_counter;
     value += work->vel.x;
     work->pos.x.fixed = value;
     *counter -= 2;
@@ -81,9 +81,9 @@ MATCH static void func_801F378C(void) {
     u16    counter;
 
     if ((Area_StepFadeOut(8) & BYTE_MASK) == 0) {
-        counter                         = (g_Game.current->u.field.unk_122 - 2);
-        slot                            = SELF(Actor);
-        g_Game.current->u.field.unk_122 = counter;
+        counter                               = (g_Game.current->u.field.slide_counter - 2);
+        slot                                  = SELF(Actor);
+        g_Game.current->u.field.slide_counter = counter;
         slot->pos.x.fixed += slot->vel.x;
         return;
     }
@@ -107,48 +107,48 @@ MATCH static void func_801F3844(void) {
     work->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
     work = SELF(Actor);
     work->header.flags &= ~ACTOR_FLAG_HIDDEN;
-    SELF(Actor)->tint.bytes.flags = 1;
-    slot                          = SELF(Actor);
-    slot->tint.steps.delta.b      = -0x80;
-    slot->tint.steps.delta.g      = -0x80;
-    slot->tint.steps.delta.r      = -0x80;
-    work                          = SELF(Actor);
-    value                         = 0x2000;
-    work->vel.x                   = value;
-    value                         = work->pos.x.fixed;
-    work->vars[1]                 = 1;
-    base                          = g_CurrentActor;
-    work->pos.x.fixed             = value + 0x2000;
-    base->unk_7E -= 2;
+    SELF(Actor)->tint.rgb.flags = 1;
+    slot                        = SELF(Actor);
+    slot->tint.delta.b          = -0x80;
+    slot->tint.delta.g          = -0x80;
+    slot->tint.delta.r          = -0x80;
+    work                        = SELF(Actor);
+    value                       = 0x2000;
+    work->vel.x                 = value;
+    value                       = work->pos.x.fixed;
+    work->vars[1]               = 1;
+    base                        = g_CurrentActor;
+    work->pos.x.fixed           = value + 0x2000;
+    base->script_cursor -= 2;
 }
 
 MATCH static void func_801F3920(void) {
     Actor* work;
     Actor* slot;
 
-    if (SELF(Actor)->tint.steps.delta.r < -0x40) {
-        SELF(Actor)->tint.steps.delta.r += 4;
+    if (SELF(Actor)->tint.delta.r < -0x40) {
+        SELF(Actor)->tint.delta.r += 4;
     }
-    if (SELF(Actor)->tint.steps.delta.g < -0x40) {
-        SELF(Actor)->tint.steps.delta.g += 4;
+    if (SELF(Actor)->tint.delta.g < -0x40) {
+        SELF(Actor)->tint.delta.g += 4;
     }
-    if (SELF(Actor)->tint.steps.delta.b < -0x40) {
-        SELF(Actor)->tint.steps.delta.b += 4;
+    if (SELF(Actor)->tint.delta.b < -0x40) {
+        SELF(Actor)->tint.delta.b += 4;
     }
     work = SELF(Actor);
     if ((work->tint.raw & ~0xFF) == 0xC0C0C000) {
         GFX_PaletteFreeFade(g_CurrentActor->fade_slot);
-        SELF(Actor)->header.flags     = (SELF(Actor)->header.flags & 0xDF);
-        SELF(Actor)->tint.bytes.flags = 0;
-        slot                          = SELF(Actor);
-        slot->tint.steps.delta.b      = 0;
-        slot->tint.steps.delta.g      = 0;
-        slot->tint.steps.delta.r      = 0;
-        SELF(Actor)->vars[1]          = 0;
-        g_CurrentActor->unk_78        = 2;
+        SELF(Actor)->header.flags   = (SELF(Actor)->header.flags & 0xDF);
+        SELF(Actor)->tint.rgb.flags = 0;
+        slot                        = SELF(Actor);
+        slot->tint.delta.b          = 0;
+        slot->tint.delta.g          = 0;
+        slot->tint.delta.r          = 0;
+        SELF(Actor)->vars[1]        = 0;
+        g_CurrentActor->move_mode   = 2;
     } else {
         work->pos.x.fixed += work->vel.x;
-        g_CurrentActor->unk_7E -= 2;
+        g_CurrentActor->script_cursor -= 2;
     }
 }
 
@@ -164,7 +164,7 @@ MATCH void func_801F3A78(void) {
     }
     g_SpawnedActors[SELF(Actor)->param.value].header.flags = ACTOR_FLAG_IN_USE;
     g_SpawnedActors[SELF(Actor)->param.value].type         = 0x50;
-    g_SpawnedActors[SELF(Actor)->param.value].unk_06       = SELF(Actor)->direction;
+    g_SpawnedActors[SELF(Actor)->param.value].area_slot    = SELF(Actor)->direction;
     g_SpawnedActors[SELF(Actor)->param.value].pos.x.fixed  = SELF(Actor)->pos.x.fixed;
     g_SpawnedActors[SELF(Actor)->param.value].pos.y.fixed  = SELF(Actor)->pos.y.fixed + 0x4000;
     g_SpawnedActors[SELF(Actor)->param.value].pos.z.fixed  = SELF(Actor)->pos.z.fixed + 0x01000000;
@@ -179,7 +179,7 @@ MATCH static void func_801F3C18(void) {
     if (SELF(Actor)->param.value != GAME_NONE) {
         g_SpawnedActors[SELF(Actor)->param.value].header.flags = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[SELF(Actor)->param.value].type         = 0x4F;
-        g_SpawnedActors[SELF(Actor)->param.value].link         = ((s32)(-(((s32)g_CurrentActor - (s32)g_Actors) * 0xD79435E5)) >> 3);
+        g_SpawnedActors[SELF(Actor)->param.value].link         = g_CurrentActor - g_Actors;
     }
 }
 
@@ -206,7 +206,7 @@ MATCH static void func_801F3DCC(void) {
     }
     g_SpawnedActors[SELF(Actor)->param.value].header.flags = ACTOR_FLAG_IN_USE;
     g_SpawnedActors[SELF(Actor)->param.value].type         = 0x50;
-    g_SpawnedActors[SELF(Actor)->param.value].unk_06       = SELF(Actor)->direction;
+    g_SpawnedActors[SELF(Actor)->param.value].area_slot    = SELF(Actor)->direction;
     g_SpawnedActors[SELF(Actor)->param.value].pos.x.fixed  = SELF(Actor)->pos.x.fixed;
     g_SpawnedActors[SELF(Actor)->param.value].pos.y.fixed  = SELF(Actor)->pos.y.fixed + COORD_HALF;
     g_SpawnedActors[SELF(Actor)->param.value].pos.z.fixed  = SELF(Actor)->pos.z.fixed + 0x01000000;

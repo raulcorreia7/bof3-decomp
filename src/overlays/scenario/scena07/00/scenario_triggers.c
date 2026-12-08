@@ -154,16 +154,16 @@ MATCH static void Scene_RunAngelTower(void) {
             SpawnedActor* actor;
             if (g_ScriptVars[0] == 0x15) {
                 actor              = Scene_SpawnTowerEffect(9);
-                actor->unk_06      = 0;
+                actor->area_slot   = 0;
                 actor->pos.x.fixed = 0x170000;
                 actor->pos.y.fixed = 0x3F0000;
                 actor->pos.z.fixed = TO_COORD(0x5C0);
                 actor->vx          = 0x10000;
-                actor->unk_14      = -0x200000;
+                actor->vz          = -0x200000;
                 actor->counter_18  = 0x2D0000;
                 actor->selection   = 0;
                 actor->counter_1C  = 0x3F0000;
-                actor->unk_20      = TO_COORD(0x300);
+                actor->gravity     = TO_COORD(0x300);
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));
                 g_ScenarioState.timer    = 0x78;
@@ -175,16 +175,16 @@ MATCH static void Scene_RunAngelTower(void) {
             SpawnedActor* actor;
             if (g_ScenarioState.timer == 0) {
                 actor                    = Scene_SpawnTowerEffect(9);
-                actor->unk_06            = 1;
+                actor->area_slot         = 1;
                 actor->pos.x.fixed       = 0x2D0000;
                 actor->pos.y.fixed       = 0x410000;
                 actor->pos.z.fixed       = TO_COORD(0x300);
                 actor->vx                = -0x10000;
                 actor->selection         = 0;
-                actor->unk_14            = 0;
+                actor->vz                = 0;
                 actor->counter_18        = 0x270000;
                 actor->counter_1C        = 0x410000;
-                actor->unk_20            = TO_COORD(0x300);
+                actor->gravity           = TO_COORD(0x300);
                 g_ScenarioState.timer    = 10;
                 g_ScenarioState.sub_step = 24;
             } else {

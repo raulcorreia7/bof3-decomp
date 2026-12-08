@@ -31,7 +31,7 @@ MATCH void Menu_DrawHeaderBar(s32 x, s32 y, s32 width, s32 height, u8 window_sty
 
     prim = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     clut_x     = (window_style << 5) + 0x10;
     inner      = x + 2;
     bottom_row = height + 1;
@@ -53,7 +53,7 @@ MATCH void Menu_DrawHeaderBar(s32 x, s32 y, s32 width, s32 height, u8 window_sty
     odd  = (width - 3) & 1;
     prim = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     half_w = half;
     setXY4(prim, inner, top, half + inner, top, inner, top + bottom_row, half + inner, top + bottom_row);
     setUVWH(prim, 0, 0, half_w, bottom_row);
@@ -65,7 +65,7 @@ MATCH void Menu_DrawHeaderBar(s32 x, s32 y, s32 width, s32 height, u8 window_sty
 
     prim = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     setXYWH(prim, x + half + 2, top, half + odd, bottom_row);
     setUVWH(prim, 0, 0, half_w + odd_w, bottom_row);
     setRGB0(prim, MENU_HEADER_GREY, MENU_HEADER_GREY, MENU_HEADER_GREY);
@@ -75,7 +75,7 @@ MATCH void Menu_DrawHeaderBar(s32 x, s32 y, s32 width, s32 height, u8 window_sty
 
     prim = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
-    SetSemiTrans(prim, 1);
+    PSX_SET_SEMI_TRANSPARENT(prim);
     /* Open-coded: setXYWH stores the right cap in another order and the bytes differ. */
     right    = x + outer;
     prim->x0 = right - 2;

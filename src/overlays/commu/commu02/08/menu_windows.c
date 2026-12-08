@@ -209,7 +209,7 @@ MATCH void Fairy_DrawStatLegend(s32 unused, s32 x, s32 y) {
         }
     }
 
-    tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 960, 0);
+    tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y);
     GFX_ADD_DRAW_MODE(tpage);
 
     clut = GetClut(0x30, 0x1E0);
@@ -254,7 +254,7 @@ MATCH void Fairy_DrawWindowFrame(s32 x, s32 y, s32 width, s32 height) {
     edge = 8;
     setWH(sprite, ((u8)width - 4) * 8, edge);
     setClut(sprite, 176, STAGE_PALETTE_Y + 1);
-    setRGB0(sprite, 0x80, 0x80, 0x80);
+    PSX_SET_NEUTRAL_RGB(sprite);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT));
 
     window.x = 152;
@@ -269,7 +269,7 @@ MATCH void Fairy_DrawWindowFrame(s32 x, s32 y, s32 width, s32 height) {
     edge = 8;
     setWH(sprite, ((u8)width - 4) * 8, edge);
     setClut(sprite, 176, STAGE_PALETTE_Y + 1);
-    setRGB0(sprite, 0x80, 0x80, 0x80);
+    PSX_SET_NEUTRAL_RGB(sprite);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT));
 
     window.x = 176;
@@ -284,7 +284,7 @@ MATCH void Fairy_DrawWindowFrame(s32 x, s32 y, s32 width, s32 height) {
     edge = 8;
     setWH(sprite, edge, ((u8)height - 4) * 8);
     setClut(sprite, 176, STAGE_PALETTE_Y + 1);
-    setRGB0(sprite, 0x80, 0x80, 0x80);
+    PSX_SET_NEUTRAL_RGB(sprite);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT));
 
     window.x = 176;
@@ -299,7 +299,7 @@ MATCH void Fairy_DrawWindowFrame(s32 x, s32 y, s32 width, s32 height) {
     edge = 8;
     setWH(sprite, edge, ((u8)height - 4) * 8);
     setClut(sprite, 176, STAGE_PALETTE_Y + 1);
-    setRGB0(sprite, 0x80, 0x80, 0x80);
+    PSX_SET_NEUTRAL_RGB(sprite);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT));
 
     window.x = 112;
@@ -313,7 +313,7 @@ MATCH void Fairy_DrawWindowFrame(s32 x, s32 y, s32 width, s32 height) {
     setUV0(sprite, 0, 0);
     setWH(sprite, ((u8)width - 2) * 8, ((u8)height - 2) * 8);
     setClut(sprite, 176, STAGE_PALETTE_Y + 1);
-    setRGB0(sprite, 0x80, 0x80, 0x80);
+    PSX_SET_NEUTRAL_RGB(sprite);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT));
 
     window.x = window.y = 0;

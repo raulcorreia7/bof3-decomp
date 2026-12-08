@@ -36,30 +36,25 @@ MATCH static void Area_AnswerPickRecordPair_801F2D70(void) {
 }
 
 MATCH static void func_801F2DC8(void) {
-    struct SelectionPair {
-        u16 first;
-        u16 second;
-    };
-
     struct MessageSelections {
-        struct SelectionPair pair[3];
+        Vec2U16 pair[3];
     } table;
 
     s32 selection;
 
     selection                = g_UIMessageChoice;
     table                    = *(struct MessageSelections*)D_801F2C04;
-    g_UIMessageState.request = table.pair[selection].first;
+    g_UIMessageState.request = table.pair[selection].x;
     /* FAKE: Retail stores the first field before it loads the second. */
     FAKE_ORDER_FENCE();
-    g_SaveData.scene_event.step = table.pair[selection].second;
+    g_SaveData.scene_event.step = table.pair[selection].y;
 }
 
 MATCH static void func_801F2E38(void) {
     g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
     if (g_Game.members[0].chr.character_id == CHAR_ID_RYU_ADULT) {
         Game_SetScriptActive();
-        g_CurrentActor->unk_7E += 1;
+        g_CurrentActor->script_cursor += 1;
     }
 }
 

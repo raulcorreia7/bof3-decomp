@@ -60,16 +60,16 @@ MATCH static void func_801F31F8(void) {
 
     index = Actor_FindFreeSpawned();
     if (index != GAME_NONE) {
-        g_SpawnedActors[index].header.flags = ACTOR_FLAG_IN_USE;
-        g_SpawnedActors[index].type         = 0x37;
-        g_SpawnedActors[index].pos.x.fixed  = 0x410000;
-        g_SpawnedActors[index].pos.y.fixed  = 0x3C8000;
-        g_SpawnedActors[index].pos.z.fixed  = TO_COORD(512);
-        g_SpawnedActors[index].unk_2C       = 0x58;
-        g_SpawnedActors[index].unk_07       = 0x12;
-        g_SpawnedActors[index].layer        = 1;
-        g_SpawnedActors[index].unk_06       = 0;
-        g_SpawnedActors[index].unk_29       = 6;
+        g_SpawnedActors[index].header.flags   = ACTOR_FLAG_IN_USE;
+        g_SpawnedActors[index].type           = 0x37;
+        g_SpawnedActors[index].pos.x.fixed    = 0x410000;
+        g_SpawnedActors[index].pos.y.fixed    = 0x3C8000;
+        g_SpawnedActors[index].pos.z.fixed    = TO_COORD(512);
+        g_SpawnedActors[index].script_section = 0x58;
+        g_SpawnedActors[index].owner_slot     = 0x12;
+        g_SpawnedActors[index].layer          = 1;
+        g_SpawnedActors[index].area_slot      = 0;
+        g_SpawnedActors[index].draw_layer     = 6;
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 2));
         if (g_GameArea.area_id == AREA_ID_BEFORE_MOUNT_GLAUS_BEFORE_NUE) {
             SYS_SetFlag(g_SaveData.scene_event_flags, 0x20);
@@ -79,7 +79,7 @@ MATCH static void func_801F31F8(void) {
             SYS_SetFlag(g_SaveData.scene_event_flags, 0x22);
         }
     } else {
-        g_CurrentActor->unk_7E -= 2;
+        g_CurrentActor->script_cursor -= 2;
     }
 }
 

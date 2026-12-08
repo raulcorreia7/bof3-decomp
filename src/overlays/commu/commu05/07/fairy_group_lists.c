@@ -68,7 +68,7 @@ MATCH static void Fairy_DrawReportStrip(s16 x, s16 y, u16 u, u16 v, u8 width) {
     setUV0(sprite, u, v);
     setWH(sprite, (width << 4) + 0x10, 0x10);
     sprite->clut = getClut(48, 482);
-    setRGB0(sprite, 0x80, 0x80, 0x80);
+    PSX_SET_NEUTRAL_RGB(sprite);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT));
 }
 
@@ -81,8 +81,7 @@ MATCH void Fairy_DrawReportFrame(u16 x, u16 y) {
     s16 row_y;
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 832, 256);
-    GFX_SET_DRAW_MODE(tpage);
-    GFX_AddPrim(GFX_LAYER_UI, sizeof(DR_MODE));
+    GFX_ADD_DRAW_MODE(tpage);
     for (i = 0; i < 16; i++) {
         Fairy_DrawReportStrip(x + i * 0x10, y, D_801D199C[i][0], D_801D199C[i][1], 0);
     }

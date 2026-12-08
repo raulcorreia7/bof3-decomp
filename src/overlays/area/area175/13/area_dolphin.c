@@ -15,18 +15,18 @@ MATCH static void Area_DolphinFadeStart(void) {
     SELF(Actor)->timer       = 16;
     SELF(Actor)->header.mode = 1;
     work                     = SELF(Actor);
-    work->tint.bytes.rgb.b   = 0;
-    work->tint.bytes.rgb.g   = 0;
-    work->tint.bytes.rgb.r   = 0;
+    work->tint.rgb.b         = 0;
+    work->tint.rgb.g         = 0;
+    work->tint.rgb.r         = 0;
 }
 
 /* func_801F3264 */
 MATCH static void Area_DolphinFadeIn(void) {
     SELF(Actor)->timer -= 1;
     if (SELF(Actor)->timer != 0) {
-        SELF(Actor)->tint.bytes.rgb.r += 6;
-        SELF(Actor)->tint.bytes.rgb.g += 6;
-        SELF(Actor)->tint.bytes.rgb.b += 6;
+        SELF(Actor)->tint.rgb.r += 6;
+        SELF(Actor)->tint.rgb.g += 6;
+        SELF(Actor)->tint.rgb.b += 6;
     } else {
         MESSAGE_START_WAIT(MSG_AREA175_ASK_REPLAY_SCENE);
         SELF(Actor)->header.mode = 2;
@@ -47,9 +47,9 @@ MATCH static void Area_DolphinFadeWaitMessage(void) {
 MATCH static void Area_FadeOutScreenTint(void) {
     SELF(Actor)->timer -= 1;
     if (SELF(Actor)->timer != 0) {
-        SELF(Actor)->tint.bytes.rgb.r -= 6;
-        SELF(Actor)->tint.bytes.rgb.g -= 6;
-        SELF(Actor)->tint.bytes.rgb.b -= 6;
+        SELF(Actor)->tint.rgb.r -= 6;
+        SELF(Actor)->tint.rgb.g -= 6;
+        SELF(Actor)->tint.rgb.b -= 6;
     } else {
         SELF(Actor)->header.mode = 4;
     }
@@ -128,7 +128,7 @@ MATCH static void Area_DolphinDrawDisc(s16 x, s16 y, s16 radius) {
         setXY2(packet, x, y, (s16)(x + FIXED_MUL(radius, rcos((u16)angle))), (s16)(y + FIXED_MUL(radius, rsin((u16)angle))));
         packet->x2 = (s16)(x + FIXED_MUL(radius, rcos(other)));
         scale      = rsin(other);
-        setRGB0(packet, 0x80, 0x80, 0x80);
+        PSX_SET_NEUTRAL_RGB(packet);
         setRGB1(packet, 0, 0, 0);
         setRGB2(packet, 0, 0, 0);
         packet->y2 = (s16)(y + FIXED_MUL(radius, scale));
@@ -183,7 +183,7 @@ MATCH static void Area_FairyVillageDolphinShakeDuringMessage(void) {
     if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
         SELF(Actor)->pos.x.fixed += D_801F5360[g_FrameCount & 0xF] << 11;
         SELF(Actor)->pos.y.fixed -= D_801F5360[g_FrameCount & 0xF] << 11;
-        g_CurrentActor->unk_7E -= 2;
+        g_CurrentActor->script_cursor -= 2;
     } else {
         SELF(Actor)->pos.x.fixed = TO_COORD(44);
         SELF(Actor)->pos.y.fixed = TO_COORD(92);
@@ -204,7 +204,7 @@ MATCH void func_801F40AC(void) {
         g_SpawnedActors[SELF(Actor)->param.actor_slot].pos.z.fixed = TO_COORD(416);
         return;
     }
-    g_CurrentActor->unk_7E -= 2;
+    g_CurrentActor->script_cursor -= 2;
 }
 
 /* func_801F4204 */
@@ -233,7 +233,7 @@ MATCH static void func_801F426C(void) {
         check = SELF(Actor);
         check->pos.x.fixed += D_801F5378[check->counter & 0xF] << 11;
         check->pos.y.fixed -= D_801F5378[check->counter & 0xF] << 11;
-        g_CurrentActor->unk_7E -= 2;
+        g_CurrentActor->script_cursor -= 2;
     } else {
         SELF(Actor)->vars[1] = 0;
     }
@@ -302,10 +302,10 @@ MATCH s32 Area_FairyVillageCheckEventCell(u16 handler_x, u16 handler_y) {
 }
 
 MATCH static void func_801F4594(Actor* actor) {
-    actor->header.mode = 4;
-    actor->unk_78      = 2;
-    actor->unk_77      = 0xD;
-    actor->unk_7E      = 0;
+    actor->header.mode   = 4;
+    actor->move_mode     = 2;
+    actor->script_index  = 0xD;
+    actor->script_cursor = 0;
     SYS_SetFlag(g_SaveData.scene_event_flags, 149);
     Scene_SetupParty(4);
     g_ScriptVars[0] = 0;
