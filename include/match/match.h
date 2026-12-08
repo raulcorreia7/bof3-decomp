@@ -269,6 +269,14 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #define FAKE_CALL_EXTRA_ARG(fn, ret, arg_type, arg) ((void)(arg), (fn)())
 #endif
 
+/* Uninitialised local whose retail value comes from an entry register (e.g. Scene_RunFrame in scena14):
+ * matching builds leave it uninitialised; non-matching builds zero-initialise it. */
+#if defined(TARGET_PSX) && TARGET_PSX
+#define FAKE_UNINIT(type, name) type name
+#else
+#define FAKE_UNINIT(type, name) type name = 0
+#endif
+
 /* Native host runtime hooks (e.g. SYS_Main/SYS_StartLogo in boot.c, EMI_LoadToRam in emi.c):
  * compiled out in matching PS1 builds (TARGET_PSX=1); a native host build (TARGET_PSX=0)
  * may override any of these macros before including match.h (like PSX_ADDR in psx/mem.h). */

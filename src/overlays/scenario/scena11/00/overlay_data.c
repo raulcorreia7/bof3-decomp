@@ -1,5 +1,6 @@
 #include "scena11_00.h"
 
+/* D_801FAF24 */
 SceneActorCallback g_SceneActorDispatch[29] ALIGNED(4) = {(SceneActorCallback)Scene_ModeIdle_801FA5F8,
                                                           (SceneActorCallback)Scene_BeginBoatArrival,
                                                           (SceneActorCallback)Scene_ShisuIngredientsBegin,

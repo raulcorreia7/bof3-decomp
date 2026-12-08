@@ -366,12 +366,12 @@ MATCH static void Boss_InitAfterimage(void) {
 }
 
 /* D_800C2744 */
-u8       g_BossEnemyScript[12]  = {0x80, 0x00, 0x86, 0x06, 0x81, 0x01, 0x86, 0x06, 0x80, 0x00, 0x00, 0x00};
+BossEnemyScriptByte g_BossEnemyScript[12]  = {0x80, 0x00, 0x86, 0x06, 0x81, 0x01, 0x86, 0x06, 0x80, 0x00, 0x00, 0x00};
 /* D_800C2750 */
-u16      g_BossEnemyActions[6]  = {0x0602, 0x0605, 0x0600, 0x0601, 0x0604, 0};
+u16                 g_BossEnemyActions[6]  = {0x0602, 0x0605, 0x0600, 0x0601, 0x0604, 0};
 /* D_800C275C */
-Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript,  Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Boss_RunStep,          Boss_DoNothing,
-                                   Battle_EnemyUpdateHit, Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing, func_801E5288};
+Callback            g_BossModeHandlers[12] = {Boss_InitEnemyScript,  Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Boss_RunStep,          Boss_DoNothing,
+                                              Battle_EnemyUpdateHit, Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing, func_801E5288};
 
 /* Shared code, placed here for link order. */
 #include "shared/Effect_ShakeScreen.inc.c"

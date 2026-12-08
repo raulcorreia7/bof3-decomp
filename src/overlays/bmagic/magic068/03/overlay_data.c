@@ -3,5 +3,6 @@
 u8       D_801EFC98[4] ALIGNED(4)    = {0x08, 0x04, 0x00, 0xFE};
 u8       D_801EFC9C[8] ALIGNED(4)    = {0xFC, 0xFA, 0xF8, 0xF8, 0xF6, 0xF4, 0x00, 0x00};
 u16      D_801EFCA4[6][3] ALIGNED(4) = {{0x00C0, 0x0040, 0x0040}, {0x0040, 0x0040, 0x00C0}, {0x00C0, 0x00C0, 0x0040}, {0x0040, 0x00C0, 0x0040}, {0x00C0, 0x0058, 0x0010}, {0x00C0, 0x00C0, 0x00C0}};
+/* D_801EFCC8 */
 Callback g_BMagicEffectModeHandlers[1] ALIGNED(4) = {(Callback)BMagic_ForetellOrbUpdate};
 Callback D_801EFCCC[4] ALIGNED(4)                 = {(Callback)BMagic_ForetellOrbStart, (Callback)BMagic_ForetellOrbGrow, (Callback)BMagic_ForetellOrbCount, (Callback)BMagic_ForetellOrbEnd};

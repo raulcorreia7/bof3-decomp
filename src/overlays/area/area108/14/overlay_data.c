@@ -2,6 +2,7 @@
 
 void func_80117004(void);
 
+/* D_801F5718 */
 Callback g_AreaStepHandlers[4] ALIGNED(4) = {(Callback)Area_AdvanceActorStepOp, (Callback)Area_ExpandQuadRun, (Callback)Area_AdvanceActorStepOp_801F4108, (Callback)func_801F4128};
 u8       D_801F5728[1728] ALIGNED(4)      = {
     0x12, 0x32, 0x6C, 0x00, 0x00, 0x0B, 0x80, 0x0C, 0x01, 0x02, 0x07, 0x00, 0x0C, 0x0C, 0x6C, 0x00, 0x00, 0x13, 0x80, 0x32, 0x01, 0x02, 0x03, 0x00, 0x01, 0x0B, 0x6C, 0x00, 0x00, 0x4C, 0x80, 0x06,
@@ -130,30 +131,33 @@ void*                     D_801F6244[21] ALIGNED(4) = {(void*)D_801F5F4C,
                                                        (void*)((u8*)D_801F5F4C + 0x20C),
                                                        (void*)((u8*)D_801F5F4C + 0x29C)};
 SceneSampleSet D_801F6298 ALIGNED(4)                = {33, {1, 1}, 0, (SceneSample*)func_80117004};
-static u8                 s_gap_801F62A0[60]        = {0x37, 0x00, 0x00, 0x80, 0x2C, 0x75, 0x11, 0x80, 0x1C, 0x00, 0x02, 0x80, 0xC4, 0x7D, 0x11, 0x80, 0xB0, 0xFF, 0x30, 0x00,
-                                                       0xFF, 0xFF, 0x40, 0x00, 0x30, 0x00, 0xFF, 0xFF, 0xB0, 0xFF, 0xD0, 0xFF, 0xFF, 0xFF, 0x40, 0x00, 0xD0, 0xFF, 0xFF, 0xFF,
-                                                       0x00, 0x00, 0x80, 0x00, 0x00, 0x00, 0x60, 0x00, 0x00, 0x00, 0x00, 0x00, 0xA0, 0xFF, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
-Callback                  D_801F62DC[19] ALIGNED(4) = {(Callback)Area_ChoiceSetStoryFlag,
-                                                       (Callback)UI_MessageClearRequest,
-                                                       (Callback)UI_MessageClear,
-                                                       (Callback)Area_ClearScriptVar1Pair0,
-                                                       (Callback)Area_ClearScriptVar1Pair1,
-                                                       (Callback)Area_ClearScriptVar1Pair2,
-                                                       (Callback)Area_ClearScriptVar1Pair3,
-                                                       (Callback)Area_ZombieDragonPlaceScene,
-                                                       (Callback)Area_PlaceActor,
-                                                       (Callback)Area_PlaceActor_801F4998,
-                                                       (Callback)Area_PickScriptByFlags,
-                                                       (Callback)Area_SetFlagForSlot5Leader,
-                                                       (Callback)Area_RunSubStep,
-                                                       (Callback)Area_ReserveActorSlot,
-                                                       (Callback)func_801F4DC8,
-                                                       (Callback)func_801F4E9C,
-                                                       (Callback)Area_PauseBGM,
-                                                       (Callback)Area_ResumeBGM,
-                                                       (Callback)Area_ScriptWaitLowerCells};
-void*                     D_801F6328[1] ALIGNED(4)  = {(void*)((u8*)D_801F5728 + 0x5C)};
-u8                        D_801F632C[4] ALIGNED(4)  = {0x00, 0x00, 0x00, 0x00};
+static SceneSampleSet     s_gap_801F62A0[2]         = {
+    {55, {0, 0}, 0x80, (SceneSample*)((u8*)func_80117004 + 0x528)},
+    {28, {0, 2}, 0x80, (SceneSample*)((u8*)func_80117004 + 0xDC0)},
+};
+static u8 s_gap_801F62B0[44]        = {0xB0, 0xFF, 0x30, 0x00, 0xFF, 0xFF, 0x40, 0x00, 0x30, 0x00, 0xFF, 0xFF, 0xB0, 0xFF, 0xD0, 0xFF, 0xFF, 0xFF, 0x40, 0x00, 0xD0, 0xFF,
+                                       0xFF, 0xFF, 0x00, 0x00, 0x80, 0x00, 0x00, 0x00, 0x60, 0x00, 0x00, 0x00, 0x00, 0x00, 0xA0, 0xFF, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
+Callback  D_801F62DC[19] ALIGNED(4) = {(Callback)Area_ChoiceSetStoryFlag,
+                                       (Callback)UI_MessageClearRequest,
+                                       (Callback)UI_MessageClear,
+                                       (Callback)Area_ClearScriptVar1Pair0,
+                                       (Callback)Area_ClearScriptVar1Pair1,
+                                       (Callback)Area_ClearScriptVar1Pair2,
+                                       (Callback)Area_ClearScriptVar1Pair3,
+                                       (Callback)Area_ZombieDragonPlaceScene,
+                                       (Callback)Area_PlaceActor,
+                                       (Callback)Area_PlaceActor_801F4998,
+                                       (Callback)Area_PickScriptByFlags,
+                                       (Callback)Area_SetFlagForSlot5Leader,
+                                       (Callback)Area_RunSubStep,
+                                       (Callback)Area_ReserveActorSlot,
+                                       (Callback)func_801F4DC8,
+                                       (Callback)func_801F4E9C,
+                                       (Callback)Area_PauseBGM,
+                                       (Callback)Area_ResumeBGM,
+                                       (Callback)Area_ScriptWaitLowerCells};
+void*     D_801F6328[1] ALIGNED(4)  = {(void*)((u8*)D_801F5728 + 0x5C)};
+u8        D_801F632C[4] ALIGNED(4)  = {0x00, 0x00, 0x00, 0x00};
 void*    D_801F6330[7] ALIGNED(4) = {(void*)&D_801F6298, (void*)((u8*)&D_801F6298 + 0x18), (void*)D_801F5DE8, (void*)D_801F6244, (void*)((u8*)D_801F6244 + 0x20), (void*)D_801F5F24, (void*)D_801F5728};
 u8       D_801F634C[8] ALIGNED(4) = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
 void*    D_801F6354[1] ALIGNED(4) = {(void*)((u8*)D_801F5728 + 0x54)};

@@ -22,4 +22,6 @@ void Scene_ModeIdle_801F6CEC(void);
 void Scene_SetPartyRyuYoungTeepoRei(void);
 void Scene_ModeIdle_801F6D50(void);
 
+extern u8 D_801F6C04[];
+
 #endif

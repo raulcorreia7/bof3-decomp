@@ -1,5 +1,6 @@
 #include "boss055_16.h"
 
+/* D_800C1800 */
 OverlayHeader               g_EmiOverlayHeader = {0x140};
 Boss055ScriptIds D_800C1804 ALIGNED(4)         = {{0, 1, 1, 1, 0, 1, 1, 1, 1, 1}};
 Boss055ScriptIds D_800C1810 ALIGNED(4)         = {{1, 3, 5, 3, 3, 3, 3, 3, 3, 3}};

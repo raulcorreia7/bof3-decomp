@@ -25,4 +25,7 @@ void BMagic_SilenceChildEnd(void);
 void BMagic_SilenceOrbitUpdate(void);
 void BMagic_SilenceTriangleRun(void);
 
+void BMagic_SilenceSlotUpdate(void);
+void BMagic_SilenceStart(void);
+
 #endif

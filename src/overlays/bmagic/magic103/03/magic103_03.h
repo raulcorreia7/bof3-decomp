@@ -32,6 +32,5 @@ void Effect_HoldShadowStep(void);
 
 void BMagic_SimoonInit(void);
 void Effect_Hit(void);
-void Effect_StartPlaying(void);
 
 #endif

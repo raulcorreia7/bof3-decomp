@@ -43,4 +43,6 @@ void Effect_StepWhileTickUnderThree(void);
 void BMagic_GeoBreathStart(void);
 void Effect_RequestTargetOnTimerZero(void);
 
+void BMagic_GeoBreathRecordTask(void);
+
 #endif

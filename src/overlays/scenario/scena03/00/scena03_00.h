@@ -98,9 +98,7 @@ void Scene_RemoveNina(void);
 
 void Scene_SpawnAfterimages(void);
 void Scene_StepAfterimages(void);
-void Actor_FreePaletteFades(void);
 void Scene_FadePairStart(void);
-void Actor_Reveal(void);
 void Scene_FreePaletteFades(void);
 void Scene_InitBurstArm(void);
 void Scene_ExtendBurstArm(void);
@@ -117,7 +115,6 @@ void Scene_ClearActor(void);
 void Scene_RayStart(void);
 void Scene_RayDraw(void);
 void Scene_ClearActor_801F85DC(void);
-void Actor_TrackFocus(void);
 void Scene_DiscGrow(void);
 void Scene_DiscPulse(void);
 void Area_ShrinkDisc(void);

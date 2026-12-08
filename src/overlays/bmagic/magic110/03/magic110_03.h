@@ -26,6 +26,5 @@ void BMagic_RagnarokWaitChildren(void);
 void BMagic_RagnarokFadeIn(void);
 void BMagic_RagnarokBurst(void);
 void BMagic_RagnarokFadeOut(void);
-void Effect_StartPlaying(void);
 
 #endif

@@ -23,6 +23,5 @@ void BMagic_PrismDrawWave(void);
 
 void BMagic_PrismStart(void);
 void BMagic_PrismEnd(void);
-void Effect_StartPlaying(void);
 
 #endif

@@ -72,4 +72,6 @@ void UI_MessageClearOnCancel(void);
 void func_801F5170(void);
 void Area_StepStreamSetDrawMode(void);
 
+extern void* D_801F5A34[];
+
 #endif

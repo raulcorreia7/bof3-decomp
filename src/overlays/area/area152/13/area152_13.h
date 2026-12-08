@@ -48,7 +48,6 @@ void Area_WorldMapStartScene(void);
 void func_801F2FB0(void);
 void Area_WidenActor(void);
 void Area_RequestRestartOnEntryChange(void);
-void Area_ActorNextStep(void);
 void Area_UpdateHUD(void);
 void Area_SlideScreenLeft(void);
 void Area_SlideScreenX(void);
@@ -60,8 +59,9 @@ void Area_CountHUDBannerHold(void);
 void Area_StepHUDBannerDown(void);
 void Area_ActorSpawnFlock(void);
 void Area_ActorStartFlying(void);
-void Area_ActorFly(void);
 void func_801F44D0(void);
 void Area_StepStreamSetDrawMode(void);
+
+extern void* D_801F4C88[];
 
 #endif

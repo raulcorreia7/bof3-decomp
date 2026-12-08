@@ -1,6 +1,7 @@
 #include "area048_13.h"
 
 u8       area048_13_payload[12] ALIGNED(4) = {0x00, 0x00, 0x80, 0x80, 0x00, 0x80, 0x80, 0x00, 0x00, 0x00, 0x00, 0x00};
+/* D_801F4D68 */
 Callback g_AreaModeHandlers[4] ALIGNED(4)  = {(Callback)Area_BeamBarrierStart, (Callback)Area_BeamBarrierOneBeam, (Callback)Area_BeamBarrierTwoBeams, (Callback)Area_ClearActor};
 u8       D_801F4D78[8] ALIGNED(4)          = {0x0D, 0x07, 0x11, 0x04, 0x15, 0x02, 0x80, 0x96};
 Callback D_801F4D80[5] ALIGNED(4)          = {(Callback)Area_DoorPairShut, (Callback)Area_DoorPairSwing, (Callback)Area_DoorPairHold, (Callback)Area_DoorPairSlide, (Callback)Area_DoorPairOpen};

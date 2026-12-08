@@ -74,6 +74,5 @@ void BMagic_EyeBeamWaitSparks(void);
 void BMagic_EyeBeamWiden(void);
 void BMagic_EyeBeamFire(void);
 void BMagic_EyeBeamShrink(void);
-void Effect_StartPlaying(void);
 
 #endif

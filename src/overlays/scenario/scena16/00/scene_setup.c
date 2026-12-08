@@ -37,7 +37,7 @@ ASSERT_SIZE(ScenarioCallbacks, 0x40);
 static ScenarioCallbacks s_SceneCallbacks;
 
 /* func_801F6C90 */
-MATCH static void Scene_RunFrame(void) {
+MATCH void Scene_RunFrame(void) {
     s8 mode;
 
     mode = D_80146872;
@@ -167,7 +167,7 @@ MATCH static void Scene_EnterMineWorker(void) {
 }
 
 /* func_801F7144 */
-MATCH static void Scene_ModeRun(void) {
+MATCH void Scene_ModeRun(void) {
     s8 state;
 
     state = g_ScenarioState.step;

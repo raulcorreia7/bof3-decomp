@@ -254,7 +254,7 @@ MATCH static void Area_ZubloRingStart(void) {
 }
 
 /* func_801F37A0 */
-MATCH static void Area_ZubloRingGrow(void) {
+MATCH void Area_ZubloRingGrow(void) {
     s32 limit;
 
     SELF(Actor)->args[1] += 0x1000000;

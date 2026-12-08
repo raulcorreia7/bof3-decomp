@@ -1,7 +1,6 @@
 #include "area188_13.h"
 
-extern void* D_801F6834[];
-
+/* D_801F4E04 */
 Callback g_AreaBlackShipLaunchHandlers[9] ALIGNED(4) = {
     (Callback)Area_BlackShipLaunchStart,  (Callback)Area_BlackShipLaunchGrow, (Callback)Area_BlackShipLaunchHold,    (Callback)Area_BlackShipLaunchRise, (Callback)Area_UpdateSpawn,
     (Callback)Area_BlackShipLaunchSparks, (Callback)Area_BlackShipLaunchFly,  (Callback)Area_BlackShipLaunchFlyWait, (Callback)Area_ClearActor};

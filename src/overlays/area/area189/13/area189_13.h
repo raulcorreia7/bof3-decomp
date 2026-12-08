@@ -76,4 +76,6 @@ void Area_StartEvent32(void);
 void Area_StartEvent32Step1(void);
 void Area_DesertMapInit(void);
 
+extern void* D_801F62A0[];
+
 #endif

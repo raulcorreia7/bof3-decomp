@@ -35,7 +35,6 @@ extern const BMagicBonebreakSequenceStepHandlers g_BMagicBonebreakHitStepHandler
 
 void BMagic_BonebreakStart(void);
 void Effect_ReleaseActiveBattlerOnTickerZero(void);
-void Effect_StartPlaying(void);
 void Effect_SetDuration(void);
 void BMagic_BonebreakSpawn(void);
 void BMagic_BonebreakWaitScript(void);

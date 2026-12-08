@@ -71,7 +71,6 @@ extern Callback                      g_BMagicFlyingKickImageStepHandlers[];
 
 void BMagic_ChargeInit(void);
 void BMagic_ChargeEnd(void);
-void Effect_StartPlaying(void);
 void Effect_PlayOnce(void);
 void BMagic_ChargeCopyBattler(void);
 void BMagic_ChargeEnd_801EF594(void);

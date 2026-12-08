@@ -9,4 +9,5 @@ static u8           s_gap_801F6BB5               = 0x04;
 static u8           s_gap_801F6BB6               = 0x03;
 static u8           s_gap_801F6BB7               = 0x00;
 static u8           s_gap_801F6BB8[8] ALIGNED(4) = {0x80, 0x04, 0x00, 0x03, 0xFF, 0xFF, 0x00, 0x00};
+/* D_801F6BC0 */
 u8 g_SceneActorSlot ALIGNED(4)                   = 0x00;

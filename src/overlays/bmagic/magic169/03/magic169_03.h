@@ -36,7 +36,6 @@ extern BattleEffect                          D_801F0424[];
 void BMagic_BenedictionStart(void);
 void BMagic_BenedictionSpawn(void);
 void BMagic_BenedictionWait(void);
-void Effect_StartPlaying(void);
 void BMagic_BenedictionChildStart(void);
 void BMagic_BenedictionMemberFadeStart(void);
 void BMagic_BenedictionMemberFadeUp(void);

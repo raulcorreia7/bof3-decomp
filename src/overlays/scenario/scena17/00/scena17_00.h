@@ -110,4 +110,6 @@ s32  Scene_Scenario17TestStepTrigger(void);
 s32  Scene_Scenario17TestArriveTrigger(void);
 s32  Scene_CheckNever(void);
 
+extern u8 g_CreditsText[];
+
 #endif

@@ -5,7 +5,6 @@ static void Boss_EnemyScriptMode(s32 mode);
 static u8   Boss_RunBattleEvent(u32 mode);
 static void Boss_ChooseBattleEnding(void);
 static void Boss_EndBattle(void);
-extern u8   g_BossEnemyScript[];
 
 /* func_800C1804 */
 #include "overlays/boss/shared/Boss_RunMode.inc.c"

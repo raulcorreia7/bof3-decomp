@@ -1,5 +1,6 @@
 #include "commu02_08.h"
 
+/* D_801DAAA8 */
 u8 g_NameEntryPage ALIGNED(4)          = 0x02;
 static u8          s_gap_801DAAAC[288] = {
     0xAB, 0xAC, 0xAD, 0xAE, 0xAF, 0xD1, 0xD2, 0xD3, 0xD4, 0xD5, 0x5D, 0x5C, 0xB0, 0xB1, 0xB2, 0xB3, 0xB4, 0xE2, 0xE3, 0xE4, 0xE5, 0xE6, 0x3D, 0x92, 0xB5, 0xB6, 0xB7, 0xB8, 0xB9, 0xE7, 0xE8, 0xE9,
@@ -11,13 +12,18 @@ static u8          s_gap_801DAAAC[288] = {
     0x41, 0x42, 0x43, 0x44, 0x45, 0x46, 0x47, 0x48, 0x49, 0x4A, 0x5D, 0x5C, 0x4B, 0x4C, 0x4D, 0x4E, 0x4F, 0x50, 0x51, 0x52, 0x53, 0x54, 0x3D, 0x3C, 0x55, 0x56, 0x57, 0x58, 0x59, 0x5A, 0x00, 0x00,
     0x00, 0x00, 0x3E, 0xFF, 0x61, 0x62, 0x63, 0x64, 0x65, 0x66, 0x67, 0x68, 0x69, 0x6A, 0x01, 0x01, 0x6B, 0x6C, 0x6D, 0x6E, 0x6F, 0x70, 0x71, 0x72, 0x73, 0x74, 0x02, 0x02, 0x75, 0x76, 0x77, 0x78,
     0x79, 0x7A, 0x00, 0x00, 0x00, 0x00, 0x03, 0x03, 0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39, 0x04, 0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
+/* D_801DABCC */
 Callback  g_Commu02Event0StepHandlers[3] ALIGNED(4)          = {FairyCasino_HighLowUpdateStart, FairyCasino_HighLowUpdateRound, FairyCasino_RestoreBGM};
+/* D_801DABD8 */
 Callback  g_Commu02Event0Step0StepHandlers[2] ALIGNED(4)     = {FairyCasino_StartBGM, FairyCasino_PlayBGM};
+/* D_801DABE0 */
 Callback  g_Commu02Event0Step1StepHandlers[13] ALIGNED(4)    = {FairyCasino_HighLowOpenBetWindows, FairyCasino_HighLowWaitBetMessage, FairyCasino_HighLowUpdateBet,  FairyCasino_HighLowUpdateCards,
                                                                 FairyCasino_HighLowEditGuesses,    FairyCasino_HighLowSlideCardRow,   FairyCasino_HighLowRevealCard, FairyCasino_HighLowWaitReveal,
                                                                 FairyCasino_HighLowShowResult,     FairyCasino_HighLowStartRound,     FairyCasino_HighLowPay,        FairyCasino_HighLowRestartBet,
                                                                 FairyCasino_HighLowSlideOutWindows};
+/* D_801DAC14 */
 Callback  g_Commu02Event0Step1Sub2StepHandlers[3] ALIGNED(4) = {FairyCasino_HighLowEditBet, FairyCasino_HighLowSlideInWindows, FairyCasino_HighLowSlideOutBetWindows};
+/* D_801DAC20 */
 Callback  g_Commu02Event0Step1Sub3StepHandlers[5] ALIGNED(4) = {FairyCasino_HighLowShuffleCards, FairyCasino_HighLowDealCards, FairyCasino_HighLowShowBonusCards, FairyCasino_HighLowWaitGuessMessage,
                                                                 FairyCasino_HighLowSlideInPanels};
 u16       D_801DAC34[2][8] ALIGNED(4)                        = {{0x0078, 0x00B4, 0x0145, 0x02BC, 0x0717, 0x0E10, 0x1C20, 0x3840}, {0x0064, 0x006E, 0x00F0, 0x0398, 0x0B54, 0x16A8, 0x54C4, 0xDAC0}};
@@ -25,11 +31,15 @@ static u8 s_gap_801DAC54[100] = {0x48, 0x49, 0x47, 0x48, 0x4C, 0x4F, 0x57, 0x00,
                                  0x80, 0x08, 0x18, 0x00, 0x98, 0x08, 0x08, 0x10, 0x98, 0x08, 0x08, 0x18, 0xA0, 0x08, 0x08, 0x20, 0xA0, 0x08, 0x08, 0x28, 0xA0, 0x08, 0x08, 0x28, 0xA8,
                                  0x30, 0x18, 0x58, 0xA8, 0x30, 0x18, 0x28, 0xA8, 0x08, 0x08, 0x50, 0xA8, 0x08, 0x08, 0x08, 0xA0, 0x08, 0x08, 0x00, 0x98, 0x08, 0x08, 0x10, 0x98, 0x08,
                                  0x08, 0x00, 0xA0, 0x08, 0x08, 0x10, 0xA0, 0x08, 0x08, 0x43, 0x61, 0x73, 0x68, 0x60, 0x00, 0x00, 0x00, 0x50, 0x6F, 0x74, 0x00, 0x60, 0x00, 0x00, 0x00};
+/* D_801DACB8 */
 Callback  g_Commu02Event1StepHandlers[3] ALIGNED(4)          = {FairyCasino_NumbersUpdateStart, FairyCasino_NumbersUpdateRound, FairyCasino_RestoreBGM_801D4840};
+/* D_801DACC4 */
 Callback  g_Commu02Event1Step0StepHandlers[4] ALIGNED(4)     = {FairyCasino_StartBGM_801D35E0, FairyCasino_NumbersPlayBGM, FairyCasino_NumbersWaitStartMessage, FairyCasino_NumbersSlideInPanels};
+/* D_801DACD4 */
 Callback  g_Commu02Event1Step1StepHandlers[9] ALIGNED(4)     = {FairyCasino_NumbersUpdateDeal,   FairyCasino_NumbersAskGuess,   FairyCasino_NumbersWaitGuessMessage,
                                                                 FairyCasino_NumbersEditGuess,    FairyCasino_NumbersScoreGuess, FairyCasino_NumbersNextGuess,
                                                                 FairyCasino_NumbersAskPlayAgain, FairyCasino_NumbersGivePrize,  FairyCasino_DrawNumbers};
+/* D_801DACF8 */
 Callback  g_Commu02Event1Step1Sub0StepHandlers[2] ALIGNED(4) = {FairyCasino_NumbersPickAnswer, FairyCasino_NumbersDealTiles};
 u8        D_801DAD00[48][2] ALIGNED(4)                   = {{0x1A, 0x03}, {0x16, 0x03}, {0x19, 0x03}, {0x0F, 0x00}, {0x08, 0x00}, {0x03, 0x03}, {0x01, 0x03}, {0x05, 0x03}, {0x21, 0x00}, {0x07, 0x00},
                                                             {0x02, 0x03}, {0x06, 0x00}, {0x17, 0x00}, {0x05, 0x00}, {0x06, 0x00}, {0x05, 0x00}, {0x0D, 0x00}, {0x0E, 0x00}, {0x04, 0x00}, {0x0D, 0x00},
@@ -37,21 +47,29 @@ u8        D_801DAD00[48][2] ALIGNED(4)                   = {{0x1A, 0x03}, {0x16,
                                                             {0x08, 0x00}, {0x0F, 0x01}, {0x10, 0x03}, {0x06, 0x00}, {0x18, 0x03}, {0x08, 0x00}, {0x05, 0x00}, {0x06, 0x00}, {0x0D, 0x00}, {0x04, 0x00},
                                                             {0x04, 0x00}, {0x03, 0x00}, {0x01, 0x00}, {0x37, 0x00}, {0x01, 0x00}, {0x37, 0x00}, {0x37, 0x00}, {0x09, 0x00}};
 static u8 s_gap_801DAD60[8]                              = {0x5C, 0x5C, 0x5C, 0x00, 0x5C, 0x00, 0x00, 0x00};
+/* D_801DAD68 */
 Callback  g_Commu02Event2StepHandlers[3] ALIGNED(4)      = {Fairy_UpdateWordPhraseStart, Fairy_UpdateWordPhraseShow, Fairy_EndCommuScene};
+/* D_801DAD74 */
 Callback  g_Commu02Event2Step0StepHandlers[2] ALIGNED(4) = {Fairy_FadeOutForWordPhrase, Fairy_StartWordPhraseBGM};
+/* D_801DAD7C */
 Callback  g_Commu02Event2Step1StepHandlers[5] ALIGNED(4) = {Fairy_RollWordPhrase, Fairy_RevealWordPhrase, Fairy_WaitWordPhraseKey, Fairy_RestoreWordPhraseBGM, Fairy_EndWordPhraseMessage};
 u8        D_801DAD90[8][9] ALIGNED(4)                    = {{0x00, 0x01, 0x02, 0x01, 0x03, 0x01, 0x01, 0x03, 0x09}, {0x02, 0x01, 0x02, 0x01, 0x00, 0x03, 0x01, 0x01, 0x09},
                                                             {0x02, 0x00, 0x01, 0x01, 0x01, 0x01, 0x02, 0x01, 0x03}, {0x02, 0x02, 0x00, 0x01, 0x03, 0x01, 0x09, 0x09, 0x09},
                                                             {0x01, 0x01, 0x01, 0x01, 0x00, 0x02, 0x01, 0x03, 0x09}, {0x02, 0x01, 0x00, 0x03, 0x01, 0x03, 0x09, 0x09, 0x09},
                                                             {0x02, 0x02, 0x01, 0x03, 0x01, 0x02, 0x01, 0x09, 0x09}, {0x02, 0x00, 0x01, 0x02, 0x01, 0x02, 0x01, 0x09, 0x09}};
 static u8 s_gap_801DADD8[20]                             = {0x00, 0x16, 0x19, 0x63, 0x7D, 0x40, 0xBE, 0x31, 0x07, 0x03, 0x01, 0x06, 0x02, 0x00, 0x05, 0x02, 0x01, 0x03, 0x01, 0xFF};
+/* D_801DADEC */
 Callback  g_Commu02Event3StepHandlers[5] ALIGNED(4)      = {Fairy_StartEventMessage, Fairy_UpdateNameFairy, Fairy_UpdateNameMember, Fairy_StartEndMessage, Fairy_EndCommuScene_801D7E30};
+/* D_801DAE00 */
 Callback  g_Commu02Event3Step1StepHandlers[9] ALIGNED(4) = {Fairy_Confirm,           Fairy_NameFairySlideIn,        Fairy_NameFairyPick,          Fairy_NameFairyAsk,
                                                             Fairy_NameFairySlideOut, Fairy_NameFairyWaitPickAnswer, Fairy_UpdateNameFairyConfirm, Fairy_UpdateNameFairyEntry,
                                                             Fairy_NameFairyQuit};
+/* D_801DAE24 */
 Callback  g_Commu02Event3Step1Sub6StepHandlers[3] ALIGNED(4) = {Fairy_NameFairyStartConfirm, Fairy_NameFairyWaitConfirm, Fairy_NameFairyApplyGenerated};
+/* D_801DAE30 */
 Callback  g_Commu02Event3Step1Sub7StepHandlers[5] ALIGNED(4) = {Fairy_NameFairyEntrySlideIn, Fairy_NameFairyEntryEdit, Fairy_NameFairyEntrySlideOut, Fairy_NameFairyWaitLike,
                                                                 Fairy_NameFairyApplyEntered};
+/* D_801DAE44 */
 Callback  g_Commu02Event3Step2StepHandlers[9] ALIGNED(4)     = {Fairy_Confirm,
                                                                 Fairy_NameMemberSlideIn,
                                                                 Fairy_SelectMember,
@@ -61,13 +79,16 @@ Callback  g_Commu02Event3Step2StepHandlers[9] ALIGNED(4)     = {Fairy_Confirm,
                                                                 Fairy_UpdateNameMemberConfirm,
                                                                 Fairy_UpdateNameMemberEntry,
                                                                 Fairy_NameMemberSlideOutBye};
+/* D_801DAE68 */
 Callback  g_Commu02Event3Step2Sub6StepHandlers[3] ALIGNED(4) = {Fairy_NameMemberStartConfirm, Fairy_NameMemberWaitConfirm, Fairy_NameMemberApplyGenerated};
+/* D_801DAE74 */
 Callback  g_Commu02Event3Step2Sub7StepHandlers[5] ALIGNED(4) = {Fairy_NameMemberEntrySlideIn, Fairy_NameMemberEntryEdit, Fairy_NameMemberEntrySlideOut, Fairy_NameMemberWaitLike,
                                                                 Fairy_NameMemberApplyEntered};
 u8        D_801DAE88[14][6] ALIGNED(4)        = {{0x00, 0xD8, 0x20, 0x28, 0x80, 0x01}, {0xF0, 0xE0, 0x08, 0x10, 0xA0, 0x01}, {0x40, 0xF0, 0x18, 0x10, 0x90, 0x01}, {0x20, 0xE0, 0x28, 0x10, 0x90, 0x01},
                                                  {0x58, 0xF0, 0x28, 0x10, 0x90, 0x01}, {0x80, 0xF0, 0x28, 0x10, 0x90, 0x01}, {0x00, 0xC0, 0x08, 0x08, 0x70, 0x02}, {0x08, 0xC0, 0x08, 0x08, 0x70, 0x02},
                                                  {0x10, 0xC0, 0x08, 0x08, 0x70, 0x02}, {0x00, 0xC8, 0x08, 0x08, 0x70, 0x02}, {0x10, 0xC8, 0x08, 0x08, 0x70, 0x02}, {0x00, 0xD0, 0x08, 0x08, 0x70, 0x02},
                                                  {0x08, 0xD0, 0x08, 0x08, 0x70, 0x02}, {0x10, 0xD0, 0x08, 0x08, 0x70, 0x02}};
+/* D_801DAEDC */
 u8        g_MenuPortraitAtlas[308] ALIGNED(4) = {
     0x78, 0x00, 0xB0, 0x02, 0x28, 0x30, 0xF0, 0x02, 0x50, 0x00, 0x20, 0x02, 0xA0, 0x00, 0xC0, 0x02, 0xA0, 0x30, 0xF0, 0x01, 0x28, 0x00, 0x00, 0x02, 0x50, 0x30, 0xD0, 0x01, 0x00, 0x00, 0x10,
     0x02, 0x78, 0x30, 0xE0, 0x01, 0x00, 0x00, 0x1C, 0x00, 0x01, 0x1D, 0x00, 0x02, 0x1D, 0x00, 0x03, 0x1D, 0x00, 0x04, 0x1D, 0x00, 0x05, 0x1E, 0x01, 0x00, 0x09, 0x01, 0x01, 0x0A, 0x01, 0x02,
@@ -90,19 +111,34 @@ u8                              D_801DB034[4] ALIGNED(4)    = {0x3E, 0x00, 0x00,
 const u8*                       D_801DB038[8]               = {(u8*)D_801DB010, (u8*)D_801DB014, (u8*)D_801DB018, (u8*)D_801DB020, (u8*)D_801DB028, (u8*)D_801DB02C, (u8*)D_801DB030, (u8*)D_801DB034};
 u8                              D_801DB058[7][5] ALIGNED(4) = {{0xD2, 0xE0, 0xAD, 0x00, 0x00}, {0xC0, 0xFC, 0xBF, 0x00, 0x00}, {0xE2, 0xFC, 0xD1, 0xD8, 0xF0}, {0xBD, 0xDA, 0xFC, 0xFA, 0x00},
                                                                {0xD4, 0xAC, 0x00, 0x00, 0x00}, {0xCD, 0xCD, 0x00, 0x00, 0x00}, {0xF9, 0xB4, 0xD5, 0xB7, 0x00}};
+/* D_801DB07C */
 s32 g_CasinoStake               ALIGNED(4)                  = 0;
+/* D_801DB080 */
 Commu02Scratch g_Commu02Scratch ALIGNED(4)                  = {0};
+/* D_801DB0AD */
 u8                              g_WordPhraseFirst           = 0x00;
+/* D_801DB0AE */
 u8                              g_WordPhraseSecond          = 0x00;
 static u8                       s_gap_801DB0B0[4]           = {0x00, 0x00, 0x00, 0x00};
+/* D_801DB0B4 */
 u8 g_Commu02Selection           ALIGNED(4)                  = 0x00;
+/* D_801DB0B8 */
 s8 g_Commu02ChoiceCursor        ALIGNED(4)                  = 0;
+/* D_801DB0BC */
 s8 g_HighLowCardIndex           ALIGNED(4)                  = 0;
+/* D_801DB0C0 */
 s8 g_HighLowLost                ALIGNED(4)                  = 0;
+/* D_801DB0C4 */
 u8 g_Commu02Tick                ALIGNED(4)                  = 0x00;
+/* D_801DB0C8 */
 u16 g_Commu02HeaderMessage      ALIGNED(4)                  = 0x0000;
+/* D_801DB0CC */
 u8 g_Commu02SavedBGM            ALIGNED(4)                  = 0x00;
+/* D_801DB0D0 */
 u8 g_NameEntryPosition          ALIGNED(4)                  = 0x00;
+/* D_801DB0D4 */
 u8 g_NameEntryColumn            ALIGNED(4)                  = 0x00;
+/* D_801DB0D8 */
 u8 g_NameEntryRow               ALIGNED(4)                  = 0x00;
+/* D_801DB0DC */
 u8 g_NameEntryDone              ALIGNED(4)                  = 0x00;

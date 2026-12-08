@@ -6,18 +6,18 @@
 #include "overlays/boss/boss.h"
 #include "overlays/battle/battle.h"
 
-extern u8       D_800C2744[];
-extern u16      D_800C2750[];
+extern u8                  D_800C2744[];
+extern u16                 D_800C2750[];
 /* D_800C2798 */
-extern Callback g_BossRetreatStepHandlers[];
+extern Callback            g_BossRetreatStepHandlers[];
 /* D_800C27AC */
-extern Callback g_BossDiveEffectModeHandlers[];
+extern Callback            g_BossDiveEffectModeHandlers[];
 /* D_800C27B4 */
-extern Callback g_BossDiveStepHandlers[];
+extern Callback            g_BossDiveStepHandlers[];
 /* D_800C27D0 */
-extern Callback g_BossAfterimageStepHandlers[];
-extern u16      g_BossEnemyActions[];
-extern u8       g_BossEnemyScript[];
+extern Callback            g_BossAfterimageStepHandlers[];
+extern u16                 g_BossEnemyActions[];
+extern BossEnemyScriptByte g_BossEnemyScript[];
 
 /* The battle target calls the battle image defines. */
 

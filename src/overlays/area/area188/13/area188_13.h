@@ -106,4 +106,6 @@ void Area_ClearCellCodes(void);
 void Area_BlackShipSpawnLaunch(void);
 void func_801F4D88(void);
 
+extern void* D_801F6834[];
+
 #endif

@@ -21,6 +21,5 @@ void BMagic_OrbFly(void);
 void BMagic_OrbDissolve(void);
 
 void BMagic_OrbSpawn(void);
-void Effect_StartPlaying(void);
 
 #endif

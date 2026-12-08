@@ -199,7 +199,7 @@ MATCH static void Scene_DrawHoistCable(void) {
 }
 
 /* func_801F70F0 */
-MATCH static void Scene_RunActorStep(void) {
+MATCH void Scene_RunActorStep(void) {
     SceneEffect* work;
 
     work = SELF(SceneEffect);

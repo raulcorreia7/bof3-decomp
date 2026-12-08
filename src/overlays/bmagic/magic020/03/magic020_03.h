@@ -18,7 +18,6 @@ void BMagic_DisembowelStart(void);
 void BMagic_DisembowelDarken(void);
 void BMagic_DisembowelFlashFade(void);
 void BMagic_DisembowelEnd(void);
-void Effect_StartPlaying(void);
 void Effect_PlayOnce(void);
 
 #endif

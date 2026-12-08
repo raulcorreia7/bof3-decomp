@@ -31,7 +31,6 @@ u32  func_801E590C(u32 mode, u32 effect_type);
 
 void BMagic_HowlingStart(void);
 void Effect_Hit(void);
-void Effect_StartPlaying(void);
 void Effect_WaitThenDamage(void);
 void BMagic_HowlingChildStart(void);
 void BMagic_HowlingChildOut(void);

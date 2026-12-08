@@ -193,4 +193,5 @@ void*               D_801F52EC[1] ALIGNED(4)  = {(void*)D_801F5284};
 u8                  D_801F52F0[4] ALIGNED(4)  = {0x00, 0x00, 0x00, 0x00};
 void*               D_801F52F4[1] ALIGNED(4)  = {(void*)((u8*)D_801F5284 + 0x24)};
 u8                  D_801F52F8[4] ALIGNED(4)  = {0x00, 0x00, 0x00, 0x00};
+/* D_801F52FC */
 PartyMemberMessages g_PartyMemberMessages[1] ALIGNED(4) = {{{0x08, 0x02, 0x04, 0x05}, {60, 61, 62, 63}}};

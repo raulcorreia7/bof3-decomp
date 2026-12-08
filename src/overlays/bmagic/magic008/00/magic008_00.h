@@ -154,7 +154,6 @@ extern BattleEffectTargetColumn D_801EC3A4[];
 
 void BMagic_SkillStrikeGrowInit(void);
 void BMagic_SkillStrikeRecover(void);
-void Effect_StartPlaying(void);
 void Effect_PlayOnce(void);
 void BMagic_SkillStrikeGlowInit(void);
 void BMagic_SkillStrikeGlowEnd(void);
