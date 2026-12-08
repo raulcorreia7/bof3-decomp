@@ -559,6 +559,27 @@ typedef enum AreaCellType {
     AREA_CELL_PROP        = 0xF0, /* tall obstacle or personal-action prop (trees, grass, bushes) */
 } AreaCellType;
 
+/* Climb action selected by Area_ClimbFollower. */
+typedef enum AreaClimbAction {
+    AREA_CLIMB_UP       = 0,
+    AREA_CLIMB_DOWN     = 1,
+    AREA_CLIMB_JUMP_OFF = 2,
+} AreaClimbAction;
+
+/* Part patch record opcode (top byte of AreaMapPartPatchEntry.word). */
+typedef enum AreaPartPatchType {
+    AREA_PART_PATCH_TILE = 0,
+    AREA_PART_PATCH_QUAD = 1,
+    AREA_PART_PATCH_CELL = 2,
+} AreaPartPatchType;
+
+/* Bit mask selecting which quad layer of an area cell receives an overlay prim. */
+typedef enum AreaCellLayer {
+    AREA_CELL_LAYER_BASE = 1 << 0,
+    AREA_CELL_LAYER_MID  = 1 << 1,
+    AREA_CELL_LAYER_TOP  = 1 << 2,
+} AreaCellLayer;
+
 /* Finds the scene-table record for a wanted scene id and fills its palette and tile fields (exe/slus_004_22@0x8014DD3C). */
 
 void func_801CF564(void);

@@ -138,6 +138,15 @@ advance:
     D_80148652 += 3;
 }
 
+typedef enum MenuConfigRow {
+    MENU_CONFIG_ROW_MESSAGE_SPEED = 0,
+    MENU_CONFIG_ROW_WINDOW_STYLE  = 1,
+    MENU_CONFIG_ROW_WINDOW_COLOR  = 2,
+    MENU_CONFIG_ROW_SOUND_MODE    = 3,
+    MENU_CONFIG_ROW_AUTO_RUN      = 4,
+    MENU_CONFIG_ROW_BUTTONS       = 5,
+} MenuConfigRow;
+
 /* Settings list: draws the selected row, applies the row's toggle, then moves the selection. */
 /* func_801E1C20 */
 MATCH void Menu_ConfigChooseOption(void) {
@@ -156,7 +165,7 @@ MATCH void Menu_ConfigChooseOption(void) {
     Menu_DrawConfigWindow(0x1C, 0x40);
     Menu_DrawConfigCommandRow(*selection, 0x70, 0x26);
     switch ((s8)*selection - 2) {
-        case 0:
+        case MENU_CONFIG_ROW_MESSAGE_SPEED:
             if (g_PadStates[0].pressed & PADLright) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
                 option  = &g_SaveData.message_speed;
@@ -175,7 +184,7 @@ MATCH void Menu_ConfigChooseOption(void) {
                 }
             }
             break;
-        case 1:
+        case MENU_CONFIG_ROW_WINDOW_STYLE:
             if (g_PadStates[0].pressed & PADLright) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
                 option  = &g_SaveData.window_style;
@@ -194,7 +203,7 @@ MATCH void Menu_ConfigChooseOption(void) {
                 }
             }
             break;
-        case 2:
+        case MENU_CONFIG_ROW_WINDOW_COLOR:
             if (g_PadStates[0].pressed & PADLleft) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
                 option  = &g_SaveData.window_clut;
@@ -213,7 +222,7 @@ MATCH void Menu_ConfigChooseOption(void) {
                 }
             }
             break;
-        case 3:
+        case MENU_CONFIG_ROW_SOUND_MODE:
             if (g_PadStates[0].pressed & (PADLright | PADLleft)) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
                 option  = &g_SndMono_nv;
@@ -226,7 +235,7 @@ MATCH void Menu_ConfigChooseOption(void) {
                 }
             }
             break;
-        case 4:
+        case MENU_CONFIG_ROW_AUTO_RUN:
             if (g_PadStates[0].pressed & (PADLright | PADLleft)) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
                 option  = &g_SaveData.auto_run;
@@ -234,7 +243,7 @@ MATCH void Menu_ConfigChooseOption(void) {
                 *option = next;
             }
             break;
-        case 5:
+        case MENU_CONFIG_ROW_BUTTONS:
             if (g_PadStates[0].pressed & (g_InputMasks[MENU_INPUT_CONFIRM] | PADLright | PADLleft)) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
                 D_80148655 = 8;

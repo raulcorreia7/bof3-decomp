@@ -15,7 +15,12 @@ static void Actor_RockClaimCell(void);
 
 static u8 Actor_ProjectileTestHit(void);
 
-/* func_8019B364 */
+typedef enum ActorRockBlockState {
+    ACTOR_ROCK_BLOCK_NONE     = 0,
+    ACTOR_ROCK_BLOCK_AHEAD    = 1,
+    ACTOR_ROCK_BLOCK_AT_POINT = 2,
+} ActorRockBlockState;
+
 /* Runs the mode of the current type 0x17 rock actor. */
 /* func_8019B364 */
 MATCH void Actor_RockUpdate(void) {
@@ -196,16 +201,16 @@ MATCH void Actor_RockRoll(void) {
     if ((Actor_RockHit() & BYTE_MASK) == 0) {
         if ((Actor_RockIsPointBlocked(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) & BYTE_MASK) != 0) {
             SELF(Actor)->vars[3]      = 1;
-            SELF(Actor)->option_flags = 2;
+            SELF(Actor)->option_flags = ACTOR_ROCK_BLOCK_AT_POINT;
         } else if ((Actor_RockIsBlockedAhead() & BYTE_MASK) != 0) {
             SELF(Actor)->vars[3]      = 1;
-            SELF(Actor)->option_flags = 1;
+            SELF(Actor)->option_flags = ACTOR_ROCK_BLOCK_AHEAD;
         }
         if (SELF(Actor)->vars[3] != 0) {
             switch (SELF(Actor)->option_flags) {
-                case 0:
+                case ACTOR_ROCK_BLOCK_NONE:
                     if ((COORD_FRAC(SELF(Actor)->pos.x) == 0) && (COORD_FRAC(SELF(Actor)->pos.y) == 0)) {
-                        SELF(Actor)->option_flags = 0;
+                        SELF(Actor)->option_flags = ACTOR_ROCK_BLOCK_NONE;
                         SELF(Actor)->counter      = 0;
                         Script_Select(0);
                         SELF(Actor)->header.mode = ACTOR_ROCK_MODE_REST;
@@ -213,10 +218,10 @@ MATCH void Actor_RockRoll(void) {
                         Actor_RockSetTarget(0);
                     }
                     break;
-                case 1:
+                case ACTOR_ROCK_BLOCK_AHEAD:
                     Actor_RockSetTarget(0);
                     break;
-                case 2:
+                case ACTOR_ROCK_BLOCK_AT_POINT:
                     Actor_RockSetTarget(1);
                     break;
             }

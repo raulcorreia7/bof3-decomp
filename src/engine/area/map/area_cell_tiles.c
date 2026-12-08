@@ -925,10 +925,10 @@ MATCH void Area_CellDrawQuad(s32 mask, s32 index) {
         prim = GFX_CURSOR(POLY_F4);
         SetPolyF4(prim);
         switch (bit) {
-            case 1:
+            case AREA_CELL_LAYER_BASE:
                 record = &g_AreaCellPrims[index][g_GfxBufferIndex];
                 break;
-            case 2:
+            case AREA_CELL_LAYER_MID:
                 record = &g_AreaCellPrims[g_AreaCellPrims[index][1].pad2][g_GfxBufferIndex];
                 break;
             default:

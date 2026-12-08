@@ -1,5 +1,11 @@
 #include "engine/game/00/game_00.h"
 
+typedef enum WorldMapFairyEntryStep {
+    WORLD_MAP_FAIRY_ENTRY_PROMPT      = 0,
+    WORLD_MAP_FAIRY_ENTRY_WAIT_CANCEL = 1,
+    WORLD_MAP_FAIRY_ENTRY_ENTER       = 2,
+} WorldMapFairyEntryStep;
+
 /* FAKE: the step increment stays on the mode symbol; both spellings name the same byte. */
 /* func_801A852C */
 /* Shows the entry message, then requests the Fairy Village area picked by the highest set flag of 246 to 255. */
@@ -11,19 +17,19 @@ MATCH void WorldMap_RunFairyEntry(void) {
 
     state = &g_SceneEventState.step;
     switch (*state) {
-        case 0:
+        case WORLD_MAP_FAIRY_ENTRY_PROMPT:
             Game_SetScriptActive();
             MESSAGE_START_WAIT((Item_Count(ITEM_CATEGORY_ITEM, ITEM_FAERIE_TIARA, 0) & HALF_MASK) ? 0x21 : 0x20);
             (&g_SaveData.scene_event.mode)[1] += 1;
             break;
-        case 1:
+        case WORLD_MAP_FAIRY_ENTRY_WAIT_CANCEL:
             if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
                 g_SceneEventState.mode = SCENE_EVENT_NONE;
-                *state                 = 0;
+                *state                 = WORLD_MAP_FAIRY_ENTRY_PROMPT;
             }
             break;
-        case 2:
+        case WORLD_MAP_FAIRY_ENTRY_ENTER:
             if (g_GameRequest != *state) {
                 bit_index = GAME_NONE;
                 seed      = 0xB9;
@@ -45,7 +51,7 @@ MATCH void WorldMap_RunFairyEntry(void) {
                 g_AreaWalkFlags |= AREA_WALK_ENTRY_PENDING;
                 Game_ClearScriptActive();
                 g_SceneEventState.mode = SCENE_EVENT_NONE;
-                g_SceneEventState.step = 0;
+                g_SceneEventState.step = WORLD_MAP_FAIRY_ENTRY_PROMPT;
             }
             break;
     }

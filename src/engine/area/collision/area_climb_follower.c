@@ -39,13 +39,13 @@ MATCH void Area_ClimbFollowerLadder(void) {
     }
     type = result & BYTE_MASK;
     switch (type) {
-        case 0:
+        case AREA_CLIMB_UP:
             Area_ClimbUp();
             break;
-        case 1:
+        case AREA_CLIMB_DOWN:
             Area_ClimbDown();
             break;
-        case 2:
+        case AREA_CLIMB_JUMP_OFF:
             Area_ClimbJumpOff();
             break;
     }

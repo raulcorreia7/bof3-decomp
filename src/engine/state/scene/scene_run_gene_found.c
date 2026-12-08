@@ -1,5 +1,10 @@
 #include "engine/game/00/game_00.h"
 
+typedef enum SceneGeneFoundStep {
+    SCENE_GENE_FOUND_SHOW     = 0,
+    SCENE_GENE_FOUND_WAIT_END = 1,
+} SceneGeneFoundStep;
+
 /* func_801A83DC */
 /* Sets the found gene's flag, shows the found-gene message and plays the XA stream with the BGM paused. */
 /* func_801A83DC */
@@ -8,7 +13,7 @@ MATCH void Scene_RunGeneFound(void) {
 
     state = &g_SaveData.scene_event.step;
     switch (*state) {
-        case 0: {
+        case SCENE_GENE_FOUND_SHOW: {
             u8* game_state;
             game_state = &g_GameRequest;
 
@@ -24,12 +29,12 @@ MATCH void Scene_RunGeneFound(void) {
                     SND_BGMPause(g_SaveData.snd_bgm_id);
                 }
                 SND_XAStartStream(9, 1);
-                *state = 1;
+                *state = SCENE_GENE_FOUND_WAIT_END;
                 return;
             }
             return;
         }
-        case 1:
+        case SCENE_GENE_FOUND_WAIT_END:
             if ((SND_XAIsIdle() & BYTE_MASK) && (g_GameRequest != GAME_REQUEST_MESSAGE)) {
                 if (g_SaveData.snd_bgm_id != GAME_NONE) {
                     SND_BGMResume(g_SaveData.snd_bgm_id);
@@ -37,7 +42,7 @@ MATCH void Scene_RunGeneFound(void) {
                 g_ScriptActor->header.flags = 0;
                 Game_ClearScriptActive();
                 g_SaveData.scene_event.mode      = SCENE_EVENT_NONE;
-                *state                           = 0;
+                *state                           = SCENE_GENE_FOUND_SHOW;
                 g_SaveData.scene_event.selection = 0;
             }
             break;
