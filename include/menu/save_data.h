@@ -124,10 +124,10 @@ typedef struct SaveData {
     /* 0xC15 */ u8              unk_C15[5];
     /* 0xC1A */ u8              world_banner_state; /* D_801454F2 */
     /* 0xC1B */ u8              unk_C1B;
-    /* 0xC1C */ u8              battle_ability_cursors[3][3]; /* D_801454F4 */
-    /* 0xC25 */ u8              battle_item_category;         /* D_801454FD */
-    /* 0xC26 */ u8              battle_item_page;             /* D_801454FE */
-    /* 0xC27 */ u8              battle_item_cursor;           /* D_801454FF */
+    /* 0xC1C */ u8              battle_ability_cursors[PARTY_SLOT_COUNT][3]; /* D_801454F4 */
+    /* 0xC25 */ u8              battle_item_category;                        /* D_801454FD */
+    /* 0xC26 */ u8              battle_item_page;                            /* D_801454FE */
+    /* 0xC27 */ u8              battle_item_cursor;                          /* D_801454FF */
     /* 0xC28 */ u8              battle_target_rows[6][4];
     /* 0xC40 */ u8              gene_combos[0x30]; /* D_80145518 */
     /* 0xC70 */ u32             found_genes;       /* bit n set: the dragon gene of picker cell n is found (18 genes) */

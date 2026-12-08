@@ -8,11 +8,11 @@ MATCH void Actor_SetSemiTransparent(void) {
     u16*   entry;
     u16    color;
     s32    i;
-    u32    base;
+    uptr   base;
     u8     field;
 
     i     = 0;
-    base  = GAME_PALETTE_MIRROR;
+    base  = (uptr)GAME_PALETTE_MIRROR;
     actor = SELF(Actor);
     do {
         entry = MEM_PTR(u16, i * 2 + ((actor->vars[2] << 6) + base));

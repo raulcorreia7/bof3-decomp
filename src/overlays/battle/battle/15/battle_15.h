@@ -623,7 +623,6 @@ extern u8*                       g_ItemCategoryCounts[];
 extern char                      g_MenuInventoryCountFormat[];
 extern u8                        D_801C90ED[];
 extern u8                        D_801CAF13;
-extern u8                        D_801CD78E[];
 extern u32                       D_801EB082;
 /* D_801EBEF0 */
 extern BattleStatDisplayTemplate g_BattleStatDisplayTemplate;

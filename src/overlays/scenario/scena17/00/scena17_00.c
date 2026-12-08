@@ -288,12 +288,10 @@ MATCH void Scene_EndingFadeSky(void) {
 MATCH void Scene_EndingEndFlyover(void) {
     u8* bgm;
     s8* stage;
-    u32 row;
 
     if (WINDOW_EFFECT_IDLE()) {
         bgm = &g_SaveData.snd_bgm_id;
-        row = *bgm * 4;
-        SND_SeqStop(g_SelectionSepSlots[row], g_SelectionSequences[row]);
+        SND_SeqStop(g_BGMTracks[*bgm].sep_slot, g_BGMTracks[*bgm].sequence);
         stage                = &D_80146873;
         *bgm                 = 0xFF;
         g_AreaDrawFlags      = 0;

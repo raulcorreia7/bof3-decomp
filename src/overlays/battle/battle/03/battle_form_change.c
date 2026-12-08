@@ -182,11 +182,11 @@ MATCH void Battle_RebuildFormBattler(void) {
     Battle_StartStatusFade(g_Game.members[SELF(PartyMember)->slot].chr.status);
     GFX_PaletteUploadRows();
     if (g_Battle.flags & BATTLE_STATE_RELOAD_PARTY) {
-        D_801454F5[0] = g_Battle.saved_form_slot;
-        D_801454F6[0] = g_Battle.saved_form_sub;
+        g_SaveData.battle_ability_cursors[0][1] = g_Battle.saved_form_slot;
+        g_SaveData.battle_ability_cursors[0][2] = g_Battle.saved_form_sub;
     } else {
-        D_801454F5[SELF(PartyMember)->slot * 3] = g_Battle.saved_form_slot;
-        D_801454F6[SELF(PartyMember)->slot * 3] = g_Battle.saved_form_sub;
+        g_SaveData.battle_ability_cursors[SELF(PartyMember)->slot][1] = g_Battle.saved_form_slot;
+        g_SaveData.battle_ability_cursors[SELF(PartyMember)->slot][2] = g_Battle.saved_form_sub;
     }
     SELF_SET(saved);
     g_Battle.flags &= ~BATTLE_STATE_RELOAD_PARTY;
@@ -319,7 +319,7 @@ MATCH void Battle_PlaceAilmentActor(void) {
         PartyMember* dest;
 
         dest                 = SELF(PartyMember);
-        offset_x             = g_BattlePanelOffsets[g_Game.members[slot[5]].chr.character_id * 8u + slot[8] * 2u];
+        offset_x             = g_BattlePanelOffsets[g_Game.members[slot[5]].chr.character_id][slot[8]].x;
         dest->screen_x.value = *(u16*)((slot + 0x2Eu)) + offset_x;
         if (slot[8] < 2u) {
             battler_slot = slot[5];

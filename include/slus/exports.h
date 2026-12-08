@@ -143,7 +143,8 @@ extern u8          g_Scenario2Flags[];
 /* g_SaveData.return_point.area_id as a scalar. */
 extern u8          D_801454F2;
 /* D_801459F4 */
-extern u8*         g_SceneActorDefs;
+struct AreaActorDef;
+extern struct AreaActorDef* g_SceneActorDefs;
 /* Event descriptors opened by the executable's card setup. */
 /* The palette cell map: 4 rows of 16 cells, 0xFF where a cell is free. */
 #define PALETTE_MAP_ROWS    4

@@ -162,7 +162,7 @@ MATCH void GFX_PaletteUploadRows(void) {
 MATCH void GFX_PaletteUpdateAnimations(void) {
     u8 palette_slot;
 
-    for (palette_slot = 0u; palette_slot < 8u; palette_slot++) {
+    for (palette_slot = 0u; palette_slot < PALETTE_ANIMATION_COUNT; palette_slot++) {
         if ((g_PaletteAnimations[palette_slot].flags & 0x1u) != 0u) {
             GFX_PaletteStepAnimation(palette_slot);
         }
@@ -173,7 +173,7 @@ MATCH void GFX_PaletteUpdateAnimations(void) {
 MATCH u8 GFX_PaletteStartAnimation(u8* owner, u8* source_table) {
     u8 palette_slot;
 
-    for (palette_slot = 0u; palette_slot < 8u; palette_slot++) {
+    for (palette_slot = 0u; palette_slot < PALETTE_ANIMATION_COUNT; palette_slot++) {
         if ((g_PaletteAnimations[palette_slot].flags & 0x1u) == 0u) {
             g_PaletteAnimations[palette_slot].flags              = 1u;
             g_PaletteAnimations[palette_slot].owner              = owner;

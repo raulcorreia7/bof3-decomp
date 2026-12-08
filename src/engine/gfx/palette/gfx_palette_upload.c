@@ -101,7 +101,7 @@ MATCH void GFX_PaletteFreeSlotOwner(void* owner) {
             GFX_PaletteFreeSlot(index & BYTE_MASK);
         }
         index += 1;
-    } while (index < 8);
+    } while (index < PALETTE_ANIMATION_COUNT);
 }
 
 /* Hands every slot index 0..7 of g_PaletteAnimations to GFX_PaletteFreeSlot (refresh-all). */
@@ -109,7 +109,7 @@ MATCH void GFX_PaletteFreeSlotOwner(void* owner) {
 MATCH void GFX_PaletteFreeAllSlots(void) {
     s32 index;
 
-    for (index = 0; index < 8; index++) {
+    for (index = 0; index < PALETTE_ANIMATION_COUNT; index++) {
         GFX_PaletteFreeSlot(index & BYTE_MASK);
     }
 }

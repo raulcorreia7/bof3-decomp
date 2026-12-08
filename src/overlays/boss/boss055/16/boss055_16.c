@@ -636,10 +636,10 @@ Pos2 D_800C34D4[7] = {
 u8  D_800C34F0[12] = {0x0D, 0x0D, 0x0B, 0x0B, 0x09, 0x09, 0x08, 0x08, 0x09, 0x09, 0x0B, 0x0B};
 u16 D_800C34FC[24] = {0x0600, 0x0602, 0x0601, 0xFFFF, 0xD078, 0x6208, 0xA878, 0x0208, 0xD878, 0x0208, 0xA078, 0x0208,
                       0xD878, 0x0208, 0xA878, 0x0208, 0xD078, 0x0208, 0x06FF, 0x0000, 0xD078, 0x4008, 0x01FF, 0x0000};
-u8* D_800C352C[16] = {(u8*)D_800C34FC + 0x8,  (u8*)D_800C34FC + 0x8,  (u8*)D_800C34FC + 0x8,  (u8*)D_800C34FC + 0x8,
-                      (u8*)D_800C34FC + 0x8,  (u8*)D_800C34FC + 0x8,  (u8*)D_800C34FC + 0x28, (u8*)D_800C34FC + 0x28,
-                      (u8*)D_800C34FC + 0x8,  (u8*)D_800C34FC + 0x28, (u8*)D_800C34FC + 0x28, (u8*)D_800C34FC + 0x28,
-                      (u8*)D_800C34FC + 0x28, (u8*)D_800C34FC + 0x28, (u8*)D_800C34FC + 0x28, (u8*)D_800C34FC + 0x28};
+u8* D_800C352C[16] = {(u8*)&D_800C34FC[4],  (u8*)&D_800C34FC[4],  (u8*)&D_800C34FC[4],  (u8*)&D_800C34FC[4],
+                      (u8*)&D_800C34FC[4],  (u8*)&D_800C34FC[4],  (u8*)&D_800C34FC[20], (u8*)&D_800C34FC[20],
+                      (u8*)&D_800C34FC[4],  (u8*)&D_800C34FC[20], (u8*)&D_800C34FC[20], (u8*)&D_800C34FC[20],
+                      (u8*)&D_800C34FC[20], (u8*)&D_800C34FC[20], (u8*)&D_800C34FC[20], (u8*)&D_800C34FC[20]};
 /* D_800C356C */
 Callback g_BossModeHandlers[12]         = {Boss_InitEnemyScript,      Battle_EnemyDoNothing, Boss_RunStep,
                                            Battle_EnemyUpdateIdle,    Boss_RunStrikeSubStep, Boss_RunStrikeStep,

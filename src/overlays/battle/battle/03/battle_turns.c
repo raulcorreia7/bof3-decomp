@@ -152,8 +152,7 @@ MATCH void Battle_TurnNextPick(void) {
             FAKE_BARRIER();
             actor                = g_BattleActiveActor;
             g_Battle.action      = (BattleAction*)&g_Game.members[id].u.turn.command.target;
-            index                = actor->facing * 2 + g_Game.members[id].chr.character_id * 8;
-            dx                   = g_BattlePanelOffsets[(u16)index];
+            dx                   = g_BattlePanelOffsets[g_Game.members[id].chr.character_id][actor->facing].x;
             ACTIVE_X             = actor->screen_x.value + dx;
             index                = actor->facing * 2 + g_Game.members[id].chr.character_id * 8;
             dy                   = D_801EB0B1[(u16)index];
@@ -179,8 +178,7 @@ MATCH void Battle_TurnNextPick(void) {
             FAKE_BARRIER();
             actor         = g_BattleSelectedActor;
             TARGET_ACTION = &g_Game.members[target].u.turn.command.target;
-            index         = actor->facing * 2 + g_Game.members[target].chr.character_id * 8;
-            dx            = g_BattlePanelOffsets[(u16)index];
+            dx            = g_BattlePanelOffsets[g_Game.members[target].chr.character_id][actor->facing].x;
             TARGET_X      = actor->screen_x.value + dx;
             index         = actor->facing * 2 + g_Game.members[target].chr.character_id * 8;
             dy            = D_801EB0B1[(u16)index];

@@ -40,9 +40,9 @@ MATCH void Shop_RestoreParty(s32 reset_slots) {
         Char_ClearStatus(id, STATUS_LOW_HP, 0);
         index += 1;
     } while ((index & BYTE_MASK) < 8U);
-    if ((SYS_TestFlag((u8*)g_SaveData.characters + 0xBE4, 4) != 0) &&
-        (SYS_TestFlag((u8*)g_SaveData.characters + 0xBE7, 4) == 0) && (((u8*)g_SaveData.characters)[0xB8B] < 0x1EU)) {
-        ((u8*)g_SaveData.characters)[0xB8B] = 0;
+    if ((SYS_TestFlag(g_SaveData.masters_met, 4) != 0) && (SYS_TestFlag(g_SaveData.masters_apprenticed, 4) == 0) &&
+        (g_SaveData.unk_C1B < 0x1EU)) {
+        g_SaveData.unk_C1B = 0;
     }
 }
 

@@ -122,13 +122,13 @@ MATCH void func_801D0F2C(u8 start) {
     if (D_801EBA44[start].unk_58 != 0) {
         Char_AbilityAdd(ABILITY_ACCESSION, D_80181B17, 0, 0);
     }
-    for (i = 0; i < 3; i++) {
-        D_801454F4[i][0] = 0;
-        D_801454F4[i][1] = 0;
-        D_801454F4[i][2] = 0;
+    for (i = 0; i < PARTY_SLOT_COUNT; i++) {
+        g_SaveData.battle_ability_cursors[i][0] = 0;
+        g_SaveData.battle_ability_cursors[i][1] = 0;
+        g_SaveData.battle_ability_cursors[i][2] = 0;
     }
     for (j = 0; j < 3; j++) {
-        D_801454F4[3][j] = 0;
+        (&g_SaveData.battle_item_category)[j] = 0;
     }
 }
 
@@ -458,17 +458,17 @@ MATCH static void func_801D21F4(void) {
         D_80148661 = 1;
     for (i = 0; i < PARTY_SLOT_COUNT; i++) {
         for (j = 0; j < 3; j++)
-            saved[i][j] = D_801454F4[i][j];
+            saved[i][j] = g_SaveData.battle_ability_cursors[i][j];
     }
     for (i = 0; i < PARTY_SLOT_COUNT; i++) {
         if (g_SaveData.party.order[PARTY_ORDER_BATTLE][i] != CHAR_ID_BLANK) {
             j = 0;
             do {
                 if (D_801ED613[j] != CHAR_ID_BLANK && g_SaveData.party.order[PARTY_ORDER_BATTLE][i] == D_801ED613[j]) {
-                    D_801454F4[i][0] = saved[j][0];
-                    D_801454F4[i][1] = saved[j][1];
-                    D_801454F4[i][2] = saved[j][2];
-                    unmatched        = 0;
+                    g_SaveData.battle_ability_cursors[i][0] = saved[j][0];
+                    g_SaveData.battle_ability_cursors[i][1] = saved[j][1];
+                    g_SaveData.battle_ability_cursors[i][2] = saved[j][2];
+                    unmatched                               = 0;
                     goto rewritten; /* a match skips the not-found flag */
                 }
                 j++;
@@ -476,9 +476,9 @@ MATCH static void func_801D21F4(void) {
             } while (j < PARTY_SLOT_COUNT);
         rewritten:
             if (unmatched != 0) {
-                D_801454F4[i][0] = 0;
-                D_801454F4[i][1] = 0;
-                D_801454F4[i][2] = 0;
+                g_SaveData.battle_ability_cursors[i][0] = 0;
+                g_SaveData.battle_ability_cursors[i][1] = 0;
+                g_SaveData.battle_ability_cursors[i][2] = 0;
             }
         }
     }
