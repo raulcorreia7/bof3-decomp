@@ -228,10 +228,10 @@ MATCH static void Boss_AscendDiveEffect(void) {
 /* Copies the battle work record into a queued slot and arms the active actor. */
 /* func_800C20CC */
 MATCH static void Boss_StepDiveCharge(void) {
-    u8*              type;
-    PartyMember*     work;
-    Cpy116* slot;
-    u32              index;
+    u8*          type;
+    PartyMember* work;
+    Cpy116*      slot;
+    u32          index;
 
     index = Battle_AllocEffect(BATTLE_EFFECT_MODE_BOSS, 6);
     if ((index & BYTE_MASK) != GAME_NONE) {

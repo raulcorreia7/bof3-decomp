@@ -19,7 +19,7 @@ MATCH void Scene_PromptArenaEntry(void) {
                 default:
                     return;
             }
-            g_GameRequest         = GAME_REQUEST_MESSAGE;
+            g_GameRequest            = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 1;
             break;
         case 1:

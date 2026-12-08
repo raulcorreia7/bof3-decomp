@@ -24,17 +24,17 @@ MATCH static void BMagic_ChillTask(void) {
 /* Starts the spell's effects and prepares the palette. */
 /* func_801EEC94 */
 MATCH static void BMagic_ChillStart(void) {
-    Cpy116* image;
-    u32              effect_offset;
-    void*            effect_slots;
-    void*            effect_record;
-    u8*              effects;
-    PartyMember*     work;
-    u32              slot;
-    u32              enemy;
-    u16*             src;
-    u16*             dest;
-    u32              i;
+    Cpy116*      image;
+    u32          effect_offset;
+    void*        effect_slots;
+    void*        effect_record;
+    u8*          effects;
+    PartyMember* work;
+    u32          slot;
+    u32          enemy;
+    u16*         src;
+    u16*         dest;
+    u32          i;
 
     SELF(PartyMember)->param.timer = 0;
     SELF(PartyMember)->arg.count   = 0x18;

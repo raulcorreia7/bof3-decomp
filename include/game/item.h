@@ -247,7 +247,7 @@ typedef struct ShopStockItem {
 } ShopStockItem;
 
 typedef struct ShopStock {
-    u8          item_count;
+    u8            item_count;
     ShopStockItem slots[SHOP_STOCK_MAX];
 } ShopStock;
 

@@ -105,7 +105,7 @@ MATCH void Scene_CafeRun(void) {
                 break;
             }
             UI_MessageStartArea(MSG_SCENA11_040);
-            g_GameRequest         = GAME_REQUEST_MESSAGE;
+            g_GameRequest            = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 0xC;
             break;
         case 12:
@@ -164,7 +164,7 @@ MATCH void Scene_CafeRun(void) {
                 strncpy((char*)g_TextVariables[0], (char*)Item_GetRecord(ITEM_CATEGORY_ITEM, ITEM_VINEGAR), 12);
                 D_801490E4[0] = 0;
                 UI_MessageStartArea(MSG_SCENA11_051);
-                g_GameRequest         = GAME_REQUEST_MESSAGE;
+                g_GameRequest            = GAME_REQUEST_MESSAGE;
                 g_ScenarioState.sub_step = 0x14;
             } else {
                 UI_MessageStartArea(MSG_SCENA11_050);

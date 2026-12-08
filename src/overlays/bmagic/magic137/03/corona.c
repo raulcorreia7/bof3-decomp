@@ -8,16 +8,16 @@ static Callback s_BMagicCoronaRayStepHandlers[];
 /* Starts the spell's effects and prepares the palette. */
 /* func_801EEC7C */
 MATCH void BMagic_CoronaStart(void) {
-    u16*             dest;
-    u16*             src;
-    s32              slot;
-    u32              i;
-    u32              enemy;
+    u16*    dest;
+    u16*    src;
+    s32     slot;
+    u32     i;
+    u32     enemy;
     Cpy116* image;
-    void*            effect_record;
-    s32              effect_offset;
-    void*            effect_slots;
-    u8*              effects;
+    void*   effect_record;
+    s32     effect_offset;
+    void*   effect_slots;
+    u8*     effects;
 
     SELF(PartyMember)->param.timer = 0;
     SELF(PartyMember)->arg.count   = 0x18;

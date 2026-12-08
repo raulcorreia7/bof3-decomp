@@ -240,7 +240,7 @@ MATCH void Scene_RunRadioTuning(void) {
             }
             SND_XAStartStream(5, 1);
             UI_MessageStartArea(MSG_SCENA13_005);
-            g_GameRequest         = GAME_REQUEST_MESSAGE;
+            g_GameRequest            = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 0xF;
             break;
         case 15:

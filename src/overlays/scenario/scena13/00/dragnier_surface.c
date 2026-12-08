@@ -161,7 +161,7 @@ MATCH void Scene_DragnierSurfaceRun(void) {
                 COORD_INT(g_Game.members[2].pos.z) =
                     Area_HeightSample(g_Game.members[2].pos.x.fixed, g_Game.members[2].pos.y.fixed);
                 g_ScriptActor->header.flags = 0;
-                g_ScenarioState.sub_step         = 26;
+                g_ScenarioState.sub_step    = 26;
             }
             break;
         case 26:

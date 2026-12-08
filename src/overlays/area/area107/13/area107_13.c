@@ -46,7 +46,7 @@ MATCH static void func_801F2D4C(void) {
     if (!(timer & BYTE_MASK)) {
         UI_MessageStartArea(MSG_AREA107_TIDE_LEVEL_CHANGED);
         work              = SELF(Actor);
-        g_GameRequest  = GAME_REQUEST_MESSAGE;
+        g_GameRequest     = GAME_REQUEST_MESSAGE;
         work->header.mode = 4;
     } else {
         step                     = D_801F2E58[SELF(Actor)->timer & 0x3];

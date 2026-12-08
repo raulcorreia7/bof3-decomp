@@ -59,12 +59,12 @@ MATCH void Scene_StepCounter(void) {
 }
 
 /* The statements of Scene_StartScript and Scene_StartScript_801F7518, byte-identical twins: unless a message is pending, the entry state is 4 or scene flag 0x2E is set, queue script step 5 with g_ScenarioState.step = 0x19, raise the script-active flag and clear the work. */
-#define SCENA12_START_SCRIPT()                                                                                        \
+#define SCENA12_START_SCRIPT()                                                                               \
     if (g_GameRequest != GAME_REQUEST_MESSAGE && g_GameMode != 4 && SYS_TestFlag(g_SceneFlags, 0x2E) == 0) { \
-        g_ScenarioState.sub_step = 0x19;                                                                              \
-        g_ScenarioState.step     = 5;                                                                                 \
-        g_GameFlags |= GAME_FLAG_SCRIPT_ACTIVE;                                                                       \
-        Actor_Clear();                                                                                                \
+        g_ScenarioState.sub_step = 0x19;                                                                     \
+        g_ScenarioState.step     = 5;                                                                        \
+        g_GameFlags |= GAME_FLAG_SCRIPT_ACTIVE;                                                              \
+        Actor_Clear();                                                                                       \
     }
 
 /* func_801F7348 */

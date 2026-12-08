@@ -92,7 +92,7 @@ MATCH void Scene_RunHouseMemory(void) {
         case 1:
             if (!WINDOW_EFFECT_BUSY()) {
                 UI_MessageStartArea(0x27);
-                g_GameRequest         = GAME_REQUEST_MESSAGE;
+                g_GameRequest            = GAME_REQUEST_MESSAGE;
                 g_ScenarioState.sub_step = 2;
             }
             break;

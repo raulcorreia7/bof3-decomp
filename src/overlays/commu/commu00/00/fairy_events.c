@@ -382,7 +382,7 @@ MATCH void Fairy_GrantGift(void) {
             g_FairyJobs[g_SceneEventState.selection].progress_anchor = g_SaveData.battle_count;
         }
     }
-    g_GameRequest = GAME_REQUEST_MESSAGE;
+    g_GameRequest    = GAME_REQUEST_MESSAGE;
     FAIRY_EVENT_STEP = FAIRY_EVENT_STEP + 1;
 }
 
@@ -480,7 +480,7 @@ MATCH void Fairy_RollExploreReward(void) {
     } else {
     }
     /* No live state: leave the record untouched. */
-    g_GameRequest = GAME_REQUEST_MESSAGE;
+    g_GameRequest    = GAME_REQUEST_MESSAGE;
     FAIRY_EVENT_STEP = FAIRY_EVENT_STEP + 1;
 }
 

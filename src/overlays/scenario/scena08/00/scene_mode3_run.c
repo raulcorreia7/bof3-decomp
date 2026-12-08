@@ -101,7 +101,7 @@ MATCH void Scene_RunMineDragon(void) {
             g_AreaDrawFlags = 0;
             SND_BGMPause(0x6C);
             UI_MessageStartArea(MSG_SCENA08_018);
-            g_GameRequest         = GAME_REQUEST_MESSAGE;
+            g_GameRequest            = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 11;
             break;
         case 11:

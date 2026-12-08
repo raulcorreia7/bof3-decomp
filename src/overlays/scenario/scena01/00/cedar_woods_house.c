@@ -14,7 +14,7 @@ MATCH void Scene_RunNueHunt(void) {
             break;
         case 1:
             UI_MessageStartArea(1);
-            g_GameRequest         = GAME_REQUEST_MESSAGE;
+            g_GameRequest            = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 2;
             break;
         case 2:
@@ -47,7 +47,7 @@ MATCH void Scene_RunNueHunt(void) {
             break;
         case 4:
             UI_MessageStartArea(2);
-            g_GameRequest         = GAME_REQUEST_MESSAGE;
+            g_GameRequest            = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 5;
             break;
         case 5:
@@ -133,7 +133,7 @@ MATCH void Scene_RunNueHunt(void) {
             break;
         case 18:
             UI_MessageStartArea(0xC);
-            g_GameRequest         = GAME_REQUEST_MESSAGE;
+            g_GameRequest            = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 0x13;
             break;
         case 19:

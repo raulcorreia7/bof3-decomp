@@ -33,7 +33,7 @@ MATCH void Scene_RunLighthouseBoss(void) {
                     UI_MessageStartArea(MSG_SCENA06_016);
                 }
             }
-            g_GameRequest         = GAME_REQUEST_MESSAGE;
+            g_GameRequest            = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 2;
             break;
         case 2:
@@ -161,7 +161,7 @@ MATCH void Scene_RunLighthouseBoss(void) {
                     UI_MessageStartArea(MSG_SCENA06_023);
                 }
             }
-            g_GameRequest         = GAME_REQUEST_MESSAGE;
+            g_GameRequest            = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 30;
             break;
         case 30:
@@ -206,7 +206,7 @@ MATCH static void Scene_PlayLighthouseLines(void) {
             UI_MessageStartArea(MSG_SCENA06_020);
         }
     }
-    g_GameRequest         = GAME_REQUEST_MESSAGE;
+    g_GameRequest            = GAME_REQUEST_MESSAGE;
     g_ScenarioState.sub_step = 0xC;
 }
 
@@ -357,7 +357,7 @@ MATCH void Scene_RunBeaconLight(void) {
                     UI_MessageStartArea(MSG_SCENA06_035);
                 }
             }
-            g_GameRequest         = GAME_REQUEST_MESSAGE;
+            g_GameRequest            = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 21;
             break;
         case 21:

@@ -9,7 +9,7 @@ MATCH void UI_MessageRunArea(void) {
             Game_SetScriptActive();
             UI_MessageStartArea(AREA_MESSAGE_REQUEST);
             g_GameRequest = GAME_REQUEST_MESSAGE;
-            *state           = (u8)*state + 1;
+            *state        = (u8)*state + 1;
             return;
         case 1:
             if (g_GameRequest != GAME_REQUEST_MESSAGE) {

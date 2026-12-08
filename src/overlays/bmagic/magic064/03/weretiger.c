@@ -325,11 +325,11 @@ MATCH static void BMagic_WeretigerCopyDispatch(void) {
 /* Stages the effect's four sprite rows over the active battler's work image. */
 /* func_801EF8F4 */
 MATCH static void BMagic_WeretigerCopySpawn(void) {
-    PartyMember*     saved;
-    u8               slot;
-    u16*             stage;
-    Cpy116* image;
-    u16*             mirror;
+    PartyMember* saved;
+    u8           slot;
+    u16*         stage;
+    Cpy116*      image;
+    u16*         mirror;
 
     GAME_PALETTE_STAGE_U16[0xA0]  = 0;
     GAME_PALETTE_MIRROR_U16[0xA0] = 0;

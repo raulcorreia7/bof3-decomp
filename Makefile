@@ -19,7 +19,7 @@ CTEST := ctest
 COMPILE = $(CMAKE) --build $(BLD) -j $(JOBS)
 
 .PHONY: help setup doctor build check gate pre-push test format clean distclean \
-  archives disc verify-disc report match need-cmake need-payloads need-disc need-cli
+  archives disc verify-disc checksums report match need-cmake need-payloads need-disc need-cli
 
 help: ## List the targets (default).
 	@echo "bof3-decomp: CMake + Ninja builds the images; make only names the steps."
@@ -66,6 +66,9 @@ disc: need-disc need-cli $(BLD)/build.ninja ## Rebuild the disc in build/disc-re
 
 verify-disc: need-disc ## Check your disc dump and its extracted files against the manifest.
 	.venv/bin/python tools/build/disc.py verify --no-images
+
+checksums: need-disc ## Verify every disc file and built image against config/disc.toml.
+	.venv/bin/python tools/build/disc.py verify
 
 report: need-payloads $(BLD)/build.ninja ## Write build/report.json, the status site input (needs objdiff-cli).
 	$(COMPILE) --target report

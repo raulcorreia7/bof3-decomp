@@ -39,7 +39,7 @@ MATCH void Scene_ShisuIngredientsRun(void) {
             break;
         case 11:
             UI_MessageStartArea(MSG_SCENA11_053);
-            g_GameRequest         = GAME_REQUEST_MESSAGE;
+            g_GameRequest            = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 0xC;
             break;
         case 12: {

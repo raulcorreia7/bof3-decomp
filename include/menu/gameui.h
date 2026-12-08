@@ -235,8 +235,8 @@ typedef enum GameRequest {
 } GameRequest;
 
 /* Open the area message `id` and park the game on its window until it closes. */
-#define MESSAGE_START_WAIT(id)              \
-    UI_MessageStartArea(id);                \
+#define MESSAGE_START_WAIT(id)           \
+    UI_MessageStartArea(id);             \
     g_GameRequest = GAME_REQUEST_MESSAGE
 
 /* The rows of g_MasterMenuStepHandlers, the steps of the master menu g_MenuMasterStep selects; each is named for its handler. */

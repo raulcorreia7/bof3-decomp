@@ -23,7 +23,7 @@ MATCH void Scene_SwapArenaPartner(void) {
         case 1:
             if (g_UIMessageState.flags & 2) {
                 UI_MessageStartArea(MSG_SCENA05_032);
-                g_GameRequest         = GAME_REQUEST_MESSAGE;
+                g_GameRequest            = GAME_REQUEST_MESSAGE;
                 g_ScenarioState.sub_step = 2;
             }
             break;
@@ -83,7 +83,7 @@ MATCH void Scene_SwapArenaPartner(void) {
         case 15:
             if (g_UIMessageState.flags & 2) {
                 UI_MessageStartArea(MSG_SCENA05_031);
-                g_GameRequest         = GAME_REQUEST_MESSAGE;
+                g_GameRequest            = GAME_REQUEST_MESSAGE;
                 g_ScenarioState.sub_step = 0x11;
             }
             break;

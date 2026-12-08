@@ -153,7 +153,7 @@ MATCH void Scene_RunBoatVoyage(void) {
         }
         case 0x32:
             UI_MessageStartArea(MSG_SCENA11_006);
-            g_GameRequest         = GAME_REQUEST_MESSAGE;
+            g_GameRequest            = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 0x33;
             break;
         case 0x33:
@@ -166,7 +166,7 @@ MATCH void Scene_RunBoatVoyage(void) {
             break;
         case 0x3C:
             UI_MessageStartArea(MSG_SCENA11_007);
-            g_GameRequest         = GAME_REQUEST_MESSAGE;
+            g_GameRequest            = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 0x33;
             break;
     }

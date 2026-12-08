@@ -546,12 +546,12 @@ typedef struct MenuPanelTask {
 
     /* The cells 0x10..0x1F mean different things to each panel mode; each user reads the view that names what the mode keeps there. */
     union {
-        MenuPanelGrow    grow;       /* the window-grow animation (slus) */
-        MenuPanelMessage message;    /* the header bar that shows a message */
-        MenuPanelList    list;       /* the list windows: tab marks and scroll */
-        u16              icons_grow; /* the camp menu icon row: pixels the selected icon is grown by, up to 3 */
-        MenuPanelBattle  battle;     /* the battle panels: cursor, first row and the HP/AP bars */
-        MenuPanelExtraCells     addr;       /* cells whose purpose is not read yet, by address */
+        MenuPanelGrow       grow;       /* the window-grow animation (slus) */
+        MenuPanelMessage    message;    /* the header bar that shows a message */
+        MenuPanelList       list;       /* the list windows: tab marks and scroll */
+        u16                 icons_grow; /* the camp menu icon row: pixels the selected icon is grown by, up to 3 */
+        MenuPanelBattle     battle;     /* the battle panels: cursor, first row and the HP/AP bars */
+        MenuPanelExtraCells addr;       /* cells whose purpose is not read yet, by address */
     } u;
 
     u8* item_table; /* 0x20: the panel's item-table base */

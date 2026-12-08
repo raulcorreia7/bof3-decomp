@@ -146,7 +146,7 @@ MATCH void Actor_LeaderExamineChest(void) {
         }
         UI_MessageRequest(resource);
     state:
-        g_GameRequest         = GAME_REQUEST_MESSAGE;
+        g_GameRequest            = GAME_REQUEST_MESSAGE;
         SELF(Actor)->header.step = 2;
     }
 }

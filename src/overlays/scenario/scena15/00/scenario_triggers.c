@@ -289,7 +289,7 @@ MATCH void Scene_RunMyriaBattle(void) {
             }
             g_AreaDrawFlags = 0;
             UI_MessageStartArea(0xA);
-            g_GameRequest         = GAME_REQUEST_MESSAGE;
+            g_GameRequest            = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 0x20;
             break;
         case 32:
@@ -318,7 +318,7 @@ MATCH void Scene_RunMyriaBattle(void) {
             }
             g_AreaDrawFlags = 0;
             UI_MessageStartArea(0x6B);
-            g_GameRequest         = GAME_REQUEST_MESSAGE;
+            g_GameRequest            = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 0x24;
             break;
         case 36:
@@ -348,7 +348,7 @@ MATCH void Scene_RunMyriaBattle(void) {
             }
             g_AreaDrawFlags = 0;
             UI_MessageStartArea(0xC);
-            g_GameRequest         = GAME_REQUEST_MESSAGE;
+            g_GameRequest            = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 0x28;
             break;
         case 40:
@@ -386,7 +386,7 @@ MATCH void Scene_RunMyriaBattle(void) {
             }
             g_AreaDrawFlags = 0;
             UI_MessageStartArea(0xC);
-            g_GameRequest         = GAME_REQUEST_MESSAGE;
+            g_GameRequest            = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 0x2D;
             break;
         case 45:

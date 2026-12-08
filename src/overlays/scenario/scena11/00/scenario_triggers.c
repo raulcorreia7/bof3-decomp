@@ -142,7 +142,7 @@ MATCH void Scene_RunMarinerVoyage(void) {
 
         case 11:
             UI_MessageStartArea(MSG_SCENA11_004);
-            g_GameRequest         = GAME_REQUEST_MESSAGE;
+            g_GameRequest            = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 0xC;
             break;
 
@@ -218,7 +218,7 @@ MATCH void Scene_RunMarinerVoyage(void) {
             }
             *claimed = 0;
             UI_MessageStartArea(MSG_SCENA11_026);
-            g_GameRequest         = GAME_REQUEST_MESSAGE;
+            g_GameRequest            = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 0x10;
             break;
         }

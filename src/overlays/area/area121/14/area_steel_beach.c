@@ -95,7 +95,7 @@ MATCH static bool Area_TestViewInput_801F55EC(void) {
     if ((g_Game.input & g_InputMasks[WORLD_INPUT_VIEW]) == 0) {
         return 0;
     }
-    g_GameRequest         = GAME_REQUEST_CAMERA_LOOK;
+    g_GameRequest            = GAME_REQUEST_CAMERA_LOOK;
     SELF(Actor)->header.step = 0;
     return 1;
 }

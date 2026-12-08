@@ -192,7 +192,7 @@ MATCH void Scene_RunHouseRest(void) {
             if (g_ScriptVars[0] == 0xC8) {
                 D_8014865C               = -2;
                 D_80148698               = 1;
-                g_GameMode         = GAME_MODE_SHOP;
+                g_GameMode               = GAME_MODE_SHOP;
                 g_MenuStep.step          = 0;
                 D_80148699               = 0;
                 g_ScenarioState.sub_step = 3;
@@ -231,7 +231,7 @@ MATCH void Scene_RunHouseRest(void) {
             if (g_ScriptVars[0] == 1) {
                 D_8014865C               = -2;
                 D_80148698               = 1;
-                g_GameMode         = GAME_MODE_SHOP;
+                g_GameMode               = GAME_MODE_SHOP;
                 g_MenuStep.step          = 0;
                 D_80148699               = 0;
                 g_ScenarioState.sub_step = 7;

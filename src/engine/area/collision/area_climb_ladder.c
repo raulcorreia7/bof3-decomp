@@ -197,7 +197,7 @@ MATCH void Area_SearchGive(void) {
         }
     }
     work              = SELF(Actor);
-    g_GameRequest  = GAME_REQUEST_MESSAGE;
+    g_GameRequest     = GAME_REQUEST_MESSAGE;
     work->header.step = (work->header.step + 1);
 }
 

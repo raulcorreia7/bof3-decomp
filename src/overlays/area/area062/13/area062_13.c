@@ -43,7 +43,7 @@ MATCH void func_801F2C7C(void) {
                 } else {
                     UI_MessageRequest(MSG_SYSTEM_FOUND_ITEM_NO_ROOM);
                 }
-                g_GameRequest            = GAME_REQUEST_MESSAGE;
+                g_GameRequest               = GAME_REQUEST_MESSAGE;
                 g_SaveData.scene_event.step = 2;
             }
             break;

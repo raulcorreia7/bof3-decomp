@@ -22,7 +22,7 @@ MATCH void Scene_WyndiaLowerRun(void) {
         case 2:
             if (WINDOW_EFFECT_IDLE()) {
                 UI_MessageStartArea(MSG_SCENA03_032);
-                g_GameRequest         = GAME_REQUEST_MESSAGE;
+                g_GameRequest            = GAME_REQUEST_MESSAGE;
                 g_AreaDrawFlags          = 0;
                 g_ScenarioState.sub_step = 3;
             }

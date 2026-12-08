@@ -59,8 +59,8 @@ typedef struct EMIStream {
     /* 0x31 */ volatile u8  next_slot;
     /* 0x32 */ u8           upload_bank;
     /* 0x33 */ u8           entry_bank;
-    /* 0x34 */ volatile u8  vab_slot;     /* D_80146484 */
-    /* 0x35 */ volatile u8  source_index; /* D_80146485 */
+    /* 0x34 */ volatile u8  vab_slot;        /* D_80146484 */
+    /* 0x35 */ volatile u8  source_index;    /* D_80146485 */
     /* 0x36 */ volatile u8  vab_upload_busy; /* D_80146486 */
     /* 0x37 */ u8           pad_37;
     /* 0x38 */ s8           ring_index; /* g_EmiRingIndex */

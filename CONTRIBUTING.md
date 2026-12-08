@@ -1,80 +1,94 @@
 # Contributing to bof3-decomp
 
-bof3-decomp recovers readable C89 that compiles to the retail bytes of *Breath of Fire III* (US,
-PlayStation). A good change keeps those bytes and explains the code with evidence. Open an issue
-before a large change, such as a new header layout or a rename across images.
+bof3-decomp is a 100%-matched decompilation of *Breath of Fire III* (US, PlayStation, `SLUS-00422`):
+all 428 code images compile to the retail bytes and build cleanly as portable 64-bit C
+(`-DTARGET_PSX=0`). A good contribution preserves every matched byte, improves clarity with retail
+evidence, and passes `make gate`. Open an issue before a large structural change such as a new
+header layout or cross-image rename.
 
-## Set up
+## Quickstart (`clone -> contribute`)
 
-[Requirements, set up, build and check](README.md#requirements):
+With a retail US disc dump placed in `inputs/external/` ([sizes and hashes](inputs/README.md)):
 
 ```sh
-tools/setup.sh --dev --matching
+git clone https://github.com/raulcorreia7/bof3-decomp.git && cd bof3-decomp
+make setup
+make check
 ```
 
-`--matching` adds the twin search, the differ and m2c. Without a disc, add `--no-payloads --no-sdk`.
-Keep the disc, the extracted data and the toolchain objects local: Git ignores them.
+Without a disc (for docs, tools, naming, or portable-C work):
+
+```sh
+git clone https://github.com/raulcorreia7/bof3-decomp.git && cd bof3-decomp
+tools/setup.sh --dev --no-payloads --no-sdk
+make test
+```
+
+Keep the disc, extracted data, and toolchain objects local: Git ignores them.
 [`tools/README.md`](tools/README.md) lists every routine task as one command.
 
-## Your first match
+## Your first contribution
 
-A function is `TARGET@0xADDRESS`; `<image>` is the target with `/` written as `+` (`exe/slus_004_22`
-is `exe+slus_004_22`). This walkthrough needs a built checkout ([check](README.md#commands)).
+Every function is addressed as `TARGET@0xADDRESS`, and `<image>` writes `/` as `+` (`exe/slus_004_22`
+is `exe+slus_004_22`). Common contributions include naming remaining `func_`/`D_`/`unk_` symbols,
+replacing raw offsets with typed structs or enums, deduplicating shared overlay code, and improving
+portable C (`-DTARGET_PSX=0`) hygiene.
 
-1. **Find one.** Every function is matched; the steps below show how a function is matched and reviewed. A real row:
+1. **Pick a target.** Run `tools/symbol.py refs` to find high-impact unnamed symbols, or browse open
+   issues. Check [naming](docs/naming.md) and [conventions](docs/conventions.md) before inventing
+   new names or types.
 
-   ```text
-   emi/etc/commu01/07@0x801D3AA0                   27  m2c draft
+2. **Make the change.** For a symbol rename, use `tools/symbol.py rename` so the symbol table row,
+   comment, and every reference update together:
+
+   ```sh
+   tools/symbol.py rename func_<ADDR> <NewName> --image <target> --local --source "<evidence>" --dry-run
+   tools/symbol.py rename func_<ADDR> <NewName> --image <target> --local --source "<evidence>"
    ```
 
-   Take the first row ([route](docs/matching.md#route)).
+   If you add or move a `.c` unit or header, re-run `cmake -G Ninja -B build/cmake -S .`.
 
-2. **Read.** `bin/rz emi/etc/commu01/07 'pdf @ func_801D3AA0'` or the split assembly under
-   `build/asm/emi/etc/commu01/07/` shows the function's instructions, and `tools/m2ctx.py` builds an
-   m2c context ([m2c](docs/toolchain.md#m2c)). A `.c` may hold several `INCLUDE_ASM` lines;
-   `git grep -n 'func_<ADDR>' -- src` finds the right one.
+3. **Verify the match.** Rebuild the affected image and confirm `: OK` (or compare one function with
+   retail):
 
-3. **Draft.** Replace that `INCLUDE_ASM(func_<ADDR>);` line with a `NON_MATCHING` body
-   ([markers](docs/matching.md#markers-and-unmatched-bodies)); a new header or marker needs one
-   reconfigure ([reconfigure](docs/toolchain.md#reconfigure)).
+   ```sh
+   make check-exe+slus_004_22
+   make match FUNC=exe/slus_004_22@0x8015C9CC
+   ```
 
-4. **Measure.** `tools/match.sh emi/etc/commu01/07@0x801D3AA0` answers `match` or the first differing
-   instruction; exit 0, 1 or 2 is equal, different or nothing compared
-   ([match.sh](docs/toolchain.md#matchsh)).
+   If you changed symbol names or struct aliases, regenerate the port manifest:
 
-5. **Three tries, then record.** A try is a structurally different draft; after three, start
-   over from another reading ([matching](docs/matching.md)).
+   ```sh
+   .venv/bin/python tools/build/port_manifest.py
+   ```
 
-6. **Accept.** Replace the draft with a `MATCH` definition and run
-   `make check-emi+etc+commu01+07`. `: OK` is the acceptance
-   ([markers](docs/matching.md#markers-and-unmatched-bodies)).
-
-7. **Gate and commit.** `make format gate` must pass
-   ([checks](tools/README.md#pre-push); without a disc CMake has no `check` and `pre-push` skips it).
-   Commit as `type(scope): subject`, without trailers, and fill the
-   [pull request template](.github/PULL_REQUEST_TEMPLATE.md).
+4. **Format, gate, and commit.** Run `make format gate` before pushing (without a disc, `pre-push`
+   runs all disc-free checks and tests). Commit as `type(scope): subject`, without trailers, and
+   fill the [pull request template](.github/PULL_REQUEST_TEMPLATE.md).
 
 ## Pull requests
 
 1. Branch from the current `main` and push the branch.
-2. Commit once per function or shared body as `type(scope): subject`. No trailers.
-3. Keep one topic per pull request. Polish the C first: readable, formatted, typed, twins shared.
-4. Fill the [template](.github/PULL_REQUEST_TEMPLATE.md): the targets and addresses, the evidence for
-   each new name or type, and the checks you ran.
-5. The maintainer reviews against [conventions](docs/conventions.md) and merges; expect requests for
+2. Keep commits focused and formatted as `type(scope): subject`. No trailers.
+3. Keep one topic per pull request. Make sure the C is readable, formatted, typed, and keeps 428/428
+   byte-exact matching.
+4. Fill the [template](.github/PULL_REQUEST_TEMPLATE.md): the targets and addresses, the evidence
+   for each new name or type, and the checks you ran.
+5. Maintainers review against [conventions](docs/conventions.md) and merge; expect requests for
    evidence behind names and for the plain-C form of any helper.
 
-Never commit game data, extracted assets, game executables, PsyQ objects, analysis databases or build
-output; change generated files through their generator.
+Never commit game data, extracted assets, game executables, PsyQ objects, analysis databases, or
+build output; change generated files through their generator.
 
 ## Questions and reports
 
-Ask in [Discussions](https://github.com/raulcorreia7/bof3-decomp/discussions). Report a bug or a wrong
-match as an [issue](https://github.com/raulcorreia7/bof3-decomp/issues/new/choose). Report a security
-or conduct problem privately: [SECURITY.md](SECURITY.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+Ask in [Discussions](https://github.com/raulcorreia7/bof3-decomp/discussions). Report a bug or
+regression as an [issue](https://github.com/raulcorreia7/bof3-decomp/issues/new/choose). Report a
+security or conduct problem privately: [SECURITY.md](SECURITY.md),
+[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
 ## License
 
-The source is released under [CC0 1.0](LICENSE). By contributing you dedicate your contribution under
-CC0, to the extent you own the rights; do not submit code you did not write or cannot license.
+The source is released under [CC0 1.0](LICENSE). By contributing you dedicate your contribution
+under CC0, to the extent you own the rights; do not submit code you did not write or cannot license.
 Third-party components keep their own terms: [NOTICE](NOTICE).

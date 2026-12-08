@@ -4,7 +4,7 @@
         for (j = 0; j < g_Game.party_size; j++) {                                              \
             if (g_Game.members[j].chr.character_id == g_PartyMemberMessages[(slot)].tags[i]) { \
                 UI_MessageStartArea(g_PartyMemberMessages[(slot)].messages[i]);                \
-                g_GameRequest = GAME_REQUEST_MESSAGE;                                       \
+                g_GameRequest = GAME_REQUEST_MESSAGE;                                          \
                 return;                                                                        \
             }                                                                                  \
         }                                                                                      \

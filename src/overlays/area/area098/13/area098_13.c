@@ -212,8 +212,7 @@ MATCH static void func_801F35B0(void) {
         SELF(Actor)->counter = count + 1;
     }
     Area_DeisDrawRays();
-    if (g_GameRequest != GAME_REQUEST_MESSAGE && g_UIMessageState.request == 0x12 &&
-        g_ScenarioState.sub_step == 0xC) {
+    if (g_GameRequest != GAME_REQUEST_MESSAGE && g_UIMessageState.request == 0x12 && g_ScenarioState.sub_step == 0xC) {
         task          = SELF(Actor);
         task->timer   = 0;
         task->vel.x   = 40960;

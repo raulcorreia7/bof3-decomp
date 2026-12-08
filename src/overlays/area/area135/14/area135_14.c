@@ -1013,7 +1013,7 @@ MATCH void func_801F529C(void) {
                 SYS_SetFlag(g_SaveData.scene_event_flags, 12);
             }
         message_request:
-            g_GameRequest            = GAME_REQUEST_MESSAGE;
+            g_GameRequest               = GAME_REQUEST_MESSAGE;
             g_SaveData.scene_event.step = 11;
             break;
         case 11:

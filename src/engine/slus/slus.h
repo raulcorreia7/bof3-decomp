@@ -463,7 +463,7 @@ extern u8                         D_801490B8[]; /* base form: UI_TextDrawGlyph t
 extern s8                         D_801490BA[];
 extern u8                         D_801490BB[];
 /* D_801490BC */
-extern UIMessageWindowState                  g_UIMessageWindow;
+extern UIMessageWindowState       g_UIMessageWindow;
 extern s16                        D_801490C8; /* cue counter; reads sign at the < 9 test and zero-extends elsewhere */
 extern s16                        D_801490CA;
 /* D_801490CE */

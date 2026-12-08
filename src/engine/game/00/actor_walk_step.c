@@ -88,7 +88,7 @@ MATCH u8 func_801B0E44(void) {
                 y = g_ScratchPad.cells.halves[3];
             }
             if (!(Area_RequestLinkAtCell(x, y) & BYTE_MASK)) {
-                game             = &g_Game;
+                game          = &g_Game;
                 g_GameRequest = GAME_REQUEST_AREA_CHANGE;
                 game->walk_flags |= 0x20 | AREA_WALK_ENTRY_PENDING;
             }

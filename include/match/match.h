@@ -153,22 +153,22 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #define FAKE_CONST_OMIT
 
 /* Parameter list omitted in matching builds so GCC 2.7.2 passes narrow arguments unnarrowed. */
-#define FAKE_OMIT_PROTO(params) ()
+#define FAKE_OMIT_PROTO(params)                         ()
 
 /* Block-scope view of a global whose retail callers redeclare it with conflicting signedness. */
-#define FAKE_EXTERN_VIEW_DECL(type, sym, view_tag) typedef type view_tag
-#define FAKE_EXTERN_VIEW(type, sym, view_tag)      extern type sym
-#define FAKE_VIEW_REF(sym, view_tag)               sym
+#define FAKE_EXTERN_VIEW_DECL(type, sym, view_tag)      typedef type view_tag
+#define FAKE_EXTERN_VIEW(type, sym, view_tag)           extern type sym
+#define FAKE_VIEW_REF(sym, view_tag)                    sym
 
 /* Call a function with an extra argument in matching builds to pin a register before the call. */
-#define FAKE_CALL_EXTRA_ARG(fn, ret, arg_type, arg)   (((ret (*)(arg_type))(void*)(fn))(arg))
-#define FAKE_CALL_EXTRA_ARG2(fn, ret, t1, a1, t2, a2) (((ret (*)(t1, t2))(void*)(fn))((a1), (a2)))
+#define FAKE_CALL_EXTRA_ARG(fn, ret, arg_type, arg)     (((ret (*)(arg_type))(void*)(fn))(arg))
+#define FAKE_CALL_EXTRA_ARG2(fn, ret, t1, a1, t2, a2)   (((ret (*)(t1, t2))(void*)(fn))((a1), (a2)))
 
 /* Uninitialised local whose retail value comes from an entry register. */
-#define FAKE_UNINIT(type, name) type name
+#define FAKE_UNINIT(type, name)                         type name
 
 /* Overlapping BSS alias declaration: linker binds the alias symbol to its retail address. */
-#define FAKE_ALIAS_DECL(decl) extern decl
+#define FAKE_ALIAS_DECL(decl)                           extern decl
 
 /* Native host runtime hooks: compiled out in matching PS1 builds. */
 #define DECOMP_ON_FRAME_BOUNDARY()                      ((void)0)
@@ -178,23 +178,23 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #else /* !TARGET_PSX (native host build) */
 
 #define FAKE_BARRIER()
-#define FAKE_REG(type, name, reg)                     type name
-#define FAKE_VOLATILE_PTR(type, expr)                 (type*)(expr)
-#define FAKE_VOLATILE(type, x)                        (*(type*)&(x))
+#define FAKE_REG(type, name, reg)     type name
+#define FAKE_VOLATILE_PTR(type, expr) (type*)(expr)
+#define FAKE_VOLATILE(type, x)        (*(type*)&(x))
 #define FAKE_OPAQUE(x)
 #define FAKE_USE(x)
 #define FAKE_CLOBBER(reg)
-#define FAKE_ORDER_FENCE()                            ((void)0)
+#define FAKE_ORDER_FENCE() ((void)0)
 
 #ifndef INCLUDE_ASM
 #define INCLUDE_ASM(NAME)
 #endif
 
-#define D_801490BA_byte                               (*(s8*)&D_801490BA)
-#define D_801490BB_byte                               (*(u8*)&D_801490BB)
+#define D_801490BA_byte         (*(s8*)&D_801490BA)
+#define D_801490BB_byte         (*(u8*)&D_801490BB)
 
-#define FAKE_CONST_OMIT                               const
-#define FAKE_OMIT_PROTO(params)                       params
+#define FAKE_CONST_OMIT         const
+#define FAKE_OMIT_PROTO(params) params
 
 #define FAKE_EXTERN_VIEW_DECL(type, sym, view_tag) \
     extern type  sym;                              \
@@ -211,89 +211,89 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 
 /* Overlapping BSS aliases resolved to their canonical parent struct fields under TARGET_PSX=0. */
 /* g_GameArea */
-#define g_GameAreaId              (g_GameArea.area_id)
-#define g_GameRequestFlags        (g_GameArea.request_flags)
-#define g_GameCellType            (g_GameArea.cell_type)
-#define g_GameLastAreaId          (g_GameArea.last_area_id)
-#define g_GameEntryMode           (g_GameArea.entry_mode)
-#define g_GamePrevSelection       (g_GameArea.prev_selection)
+#define g_GameAreaId                                  (g_GameArea.area_id)
+#define g_GameRequestFlags                            (g_GameArea.request_flags)
+#define g_GameCellType                                (g_GameArea.cell_type)
+#define g_GameLastAreaId                              (g_GameArea.last_area_id)
+#define g_GameEntryMode                               (g_GameArea.entry_mode)
+#define g_GamePrevSelection                           (g_GameArea.prev_selection)
 
 /* g_AreaEncounterPlacement */
-#define g_EncounterOriginX        (g_AreaEncounterPlacement.origin.x.fixed)
-#define g_EncounterOriginY        (g_AreaEncounterPlacement.origin.y.fixed)
+#define g_EncounterOriginX                            (g_AreaEncounterPlacement.origin.x.fixed)
+#define g_EncounterOriginY                            (g_AreaEncounterPlacement.origin.y.fixed)
 
 /* g_PartyPos */
-#define g_PartyX                  (g_PartyPos.x.fixed)
-#define g_PartyY                  (g_PartyPos.y.fixed)
+#define g_PartyX                                      (g_PartyPos.x.fixed)
+#define g_PartyY                                      (g_PartyPos.y.fixed)
 
 /* g_SaveData */
-#define g_SaveAreaId              (g_SaveData.area_id)
-#define g_SaveEntryFacing         (g_SaveData.entry_facing)
-#define g_SaveEntryX              (g_SaveData.entry_x)
-#define g_SaveEntryY              (g_SaveData.entry_y)
-#define g_SceneEventFlags         (g_SaveData.scene_event_flags)
-#define g_PartyFieldOrder         (g_SaveData.party.order[0])
-#define g_PartyBattleOrder        (g_SaveData.party.order[1])
-#define g_LearnedAbilities        (g_SaveData.learned_abilities)
-#define g_EmiLoadedCharacterIndex (g_SaveData.emi_loaded_character_index)
+#define g_SaveAreaId                                  (g_SaveData.area_id)
+#define g_SaveEntryFacing                             (g_SaveData.entry_facing)
+#define g_SaveEntryX                                  (g_SaveData.entry_x)
+#define g_SaveEntryY                                  (g_SaveData.entry_y)
+#define g_SceneEventFlags                             (g_SaveData.scene_event_flags)
+#define g_PartyFieldOrder                             (g_SaveData.party.order[0])
+#define g_PartyBattleOrder                            (g_SaveData.party.order[1])
+#define g_LearnedAbilities                            (g_SaveData.learned_abilities)
+#define g_EmiLoadedCharacterIndex                     (g_SaveData.emi_loaded_character_index)
 
 /* g_Game */
-#define g_BattlePartyBattlers     (g_Game.members)
-#define g_GameState               (g_Game.current)
-#define g_PartySize               (g_Game.party_size)
-#define g_GameFlags               (g_Game.flags)
-#define g_AreaWalkFlags           (g_Game.walk_flags)
+#define g_BattlePartyBattlers                         (g_Game.members)
+#define g_GameState                                   (g_Game.current)
+#define g_PartySize                                   (g_Game.party_size)
+#define g_GameFlags                                   (g_Game.flags)
+#define g_AreaWalkFlags                               (g_Game.walk_flags)
 
 /* g_Battle */
-#define g_BattleMode              (g_Battle.phase.mode)
-#define g_BattleStep              (g_Battle.phase.step)
-#define g_BattleSubStep           (g_Battle.phase.sub_step)
-#define g_BattleState             (g_Battle.flags)
-#define g_BattleOutcome           (g_Battle.outcome)
-#define g_BattleActiveActor       (g_Battle.active_actor)
-#define g_BattleTargetSelector    (g_Battle.target_selector)
+#define g_BattleMode                                  (g_Battle.phase.mode)
+#define g_BattleStep                                  (g_Battle.phase.step)
+#define g_BattleSubStep                               (g_Battle.phase.sub_step)
+#define g_BattleState                                 (g_Battle.flags)
+#define g_BattleOutcome                               (g_Battle.outcome)
+#define g_BattleActiveActor                           (g_Battle.active_actor)
+#define g_BattleTargetSelector                        (g_Battle.target_selector)
 
 /* g_EmiStream */
-#define g_EmiStartSector          (g_EmiStream.start_sector)
-#define g_EmiBytesLeft            (g_EmiStream.bytes_left)
-#define g_EmiLoadArg              (g_EmiStream.load_arg)
-#define g_EmiFirstWord            (g_EmiStream.first_word)
-#define g_EmiEntryType            (g_EmiStream.entry_type)
-#define g_EmiRingBase             (g_EmiStream.ring_base)
-#define g_EmiRequestedSlotId      (g_EmiStream.requested_slot)
-#define g_EmiStep                 (g_EmiStream.step)
-#define D_80146478                (g_EmiStream.upload_cursor)
-#define g_EmiReadStatus           (g_EmiStream.read_status)
-#define g_EmiNextSlot             (g_EmiStream.next_slot)
-#define g_EmiEntryBank            (g_EmiStream.entry_bank)
-#define D_80146484                (g_EmiStream.vab_slot)
-#define D_80146485                (g_EmiStream.source_index)
-#define D_80146486                (g_EmiStream.vab_upload_busy)
-#define g_EmiRingIndex            (g_EmiStream.ring_index)
-#define g_EmiRingSlot             (g_EmiStream.ring_slot)
-#define g_EmiRingStates           (g_EmiStream.ring_states)
-#define g_EmiSlotSectors          (g_EmiStream.slot_sectors)
+#define g_EmiStartSector                              (g_EmiStream.start_sector)
+#define g_EmiBytesLeft                                (g_EmiStream.bytes_left)
+#define g_EmiLoadArg                                  (g_EmiStream.load_arg)
+#define g_EmiFirstWord                                (g_EmiStream.first_word)
+#define g_EmiEntryType                                (g_EmiStream.entry_type)
+#define g_EmiRingBase                                 (g_EmiStream.ring_base)
+#define g_EmiRequestedSlotId                          (g_EmiStream.requested_slot)
+#define g_EmiStep                                     (g_EmiStream.step)
+#define D_80146478                                    (g_EmiStream.upload_cursor)
+#define g_EmiReadStatus                               (g_EmiStream.read_status)
+#define g_EmiNextSlot                                 (g_EmiStream.next_slot)
+#define g_EmiEntryBank                                (g_EmiStream.entry_bank)
+#define D_80146484                                    (g_EmiStream.vab_slot)
+#define D_80146485                                    (g_EmiStream.source_index)
+#define D_80146486                                    (g_EmiStream.vab_upload_busy)
+#define g_EmiRingIndex                                (g_EmiStream.ring_index)
+#define g_EmiRingSlot                                 (g_EmiStream.ring_slot)
+#define g_EmiRingStates                               (g_EmiStream.ring_states)
+#define g_EmiSlotSectors                              (g_EmiStream.slot_sectors)
 
 /* g_AreaCamera */
-#define g_AreaCameraAngle         (g_AreaCamera.angle)
-#define g_CameraMatrix            (g_AreaCamera.matrix)
-#define g_AreaScrollTargetX       (g_AreaCamera.scroll_x.fixed)
-#define g_AreaScrollTargetCoordX  (g_AreaCamera.scroll_x)
-#define g_AreaScrollTargetY       (g_AreaCamera.scroll_y.fixed)
-#define g_AreaScrollTargetCoordY  (g_AreaCamera.scroll_y)
-#define g_AreaCameraX             (g_AreaCamera.x)
-#define g_AreaCameraY             (g_AreaCamera.y)
-#define g_AreaCameraHeight        (g_AreaCamera.height)
+#define g_AreaCameraAngle                             (g_AreaCamera.angle)
+#define g_CameraMatrix                                (g_AreaCamera.matrix)
+#define g_AreaScrollTargetX                           (g_AreaCamera.scroll_x.fixed)
+#define g_AreaScrollTargetCoordX                      (g_AreaCamera.scroll_x)
+#define g_AreaScrollTargetY                           (g_AreaCamera.scroll_y.fixed)
+#define g_AreaScrollTargetCoordY                      (g_AreaCamera.scroll_y)
+#define g_AreaCameraX                                 (g_AreaCamera.x)
+#define g_AreaCameraY                                 (g_AreaCamera.y)
+#define g_AreaCameraHeight                            (g_AreaCamera.height)
 
 /* g_AreaMap */
-#define g_AreaCellCodes           (g_AreaMap.cell_codes)
-#define g_AreaTileOriginX         (g_AreaMap.tile_origin_x)
-#define g_AreaTileOriginY         (g_AreaMap.tile_origin_y)
-#define g_AreaGridColCursor       (g_AreaMap.grid_column)
-#define g_AreaGridRowCursor       (g_AreaMap.grid_row)
+#define g_AreaCellCodes                               (g_AreaMap.cell_codes)
+#define g_AreaTileOriginX                             (g_AreaMap.tile_origin_x)
+#define g_AreaTileOriginY                             (g_AreaMap.tile_origin_y)
+#define g_AreaGridColCursor                           (g_AreaMap.grid_column)
+#define g_AreaGridRowCursor                           (g_AreaMap.grid_row)
 
 /* Scratchpad g_Self alias in battle_15 */
-#define g_BattleWorkCell          (*(uptr*)&g_Self)
+#define g_BattleWorkCell                              (*(uptr*)&g_Self)
 
 /* Native host runtime hooks. */
 #ifndef DECOMP_ON_FRAME_BOUNDARY

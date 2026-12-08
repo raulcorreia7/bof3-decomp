@@ -87,7 +87,7 @@ MATCH void Scene_RunBeydSparring(void) {
             if (g_ScriptVars[0] != 0xA) {
                 break;
             }
-            g_GameRequest         = GAME_REQUEST_ABILITY_MENU;
+            g_GameRequest            = GAME_REQUEST_ABILITY_MENU;
             D_8018E244               = 1;
             g_ScenarioState.sub_step = 15;
             break;

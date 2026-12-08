@@ -89,10 +89,10 @@ MATCH u8 Script_OpsRunControl(ScriptState* sub, ScriptStream target, u8 value) {
             return ACTOR_SCRIPT_NO_FACING;
         case ACTOR_SCRIPT_CONTROL_RUN_ACTOR:
             target_entry_e9 = target_bytes + state->cursor;
-            if ((Actor_DispatchMovement(state, (s8)SCRIPT_ARG8(target_bytes, state, 1), (s8)SCRIPT_ARG8(target_bytes, state, 2),
-                           SCRIPT_ARG16(target_bytes, state, 3),
-                           (s32)(s16)(target_entry_e9[6] | (target_entry_e9[5] << 8)),
-                           SCRIPT_ARG8(target_bytes, state, 7), SCRIPT_ARG8(target_bytes, state, 8))
+            if ((Actor_DispatchMovement(state, (s8)SCRIPT_ARG8(target_bytes, state, 1),
+                                        (s8)SCRIPT_ARG8(target_bytes, state, 2), SCRIPT_ARG16(target_bytes, state, 3),
+                                        (s32)(s16)(target_entry_e9[6] | (target_entry_e9[5] << 8)),
+                                        SCRIPT_ARG8(target_bytes, state, 7), SCRIPT_ARG8(target_bytes, state, 8))
                  << 0x18) != 0) {
                 state->cursor = (state->cursor - 1);
                 result        = ACTOR_SCRIPT_NO_FACING;

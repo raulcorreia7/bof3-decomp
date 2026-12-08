@@ -10,7 +10,7 @@ MATCH void Scene_RunFactoryConsoles(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             UI_MessageStartArea(0xA);
-            g_GameRequest         = GAME_REQUEST_MESSAGE;
+            g_GameRequest            = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 1;
             break;
         case 1:
@@ -22,27 +22,27 @@ MATCH void Scene_RunFactoryConsoles(void) {
             break;
         case 2:
             UI_MessageStartArea(0xB);
-            g_GameRequest         = GAME_REQUEST_MESSAGE;
+            g_GameRequest            = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 1;
             break;
         case 3:
             UI_MessageStartArea(0xD);
-            g_GameRequest         = GAME_REQUEST_MESSAGE;
+            g_GameRequest            = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 1;
             break;
         case 5:
             UI_MessageStartArea(0xC);
-            g_GameRequest         = GAME_REQUEST_MESSAGE;
+            g_GameRequest            = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 1;
             break;
         case 6:
             UI_MessageStartArea(0xF);
-            g_GameRequest         = GAME_REQUEST_MESSAGE;
+            g_GameRequest            = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 1;
             break;
         case 7:
             UI_MessageStartArea(0x2B);
-            g_GameRequest         = GAME_REQUEST_MESSAGE;
+            g_GameRequest            = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 8;
             break;
         case 8:
@@ -249,7 +249,7 @@ MATCH void Scene_RunFactoryConsoles(void) {
             break;
         case 50:
             UI_MessageStartArea(0x2B);
-            g_GameRequest         = GAME_REQUEST_MESSAGE;
+            g_GameRequest            = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 0x33;
             break;
         case 51:
@@ -538,7 +538,7 @@ MATCH void Scene_RunFactorySlug(void) {
                     UI_MessageStartArea(MSG_SCENA09_045);
                 }
             }
-            g_GameRequest         = GAME_REQUEST_MESSAGE;
+            g_GameRequest            = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 0x23;
             break;
         case 35:

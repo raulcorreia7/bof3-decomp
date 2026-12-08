@@ -276,12 +276,12 @@ MATCH void Scene_RunDragnierExit(void) {
             break;
         case 4:
             UI_MessageStartArea(MSG_SCENA13_001);
-            g_GameRequest         = GAME_REQUEST_MESSAGE;
+            g_GameRequest            = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 6;
             break;
         case 5:
             UI_MessageStartArea(MSG_SCENA13_078);
-            g_GameRequest         = GAME_REQUEST_MESSAGE;
+            g_GameRequest            = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 6;
             break;
         case 6:

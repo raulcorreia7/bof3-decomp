@@ -10,7 +10,7 @@
             return;                                       \
         }                                                 \
         SELF(Actor)->header.step = 1;                     \
-        if (g_GameRequest == GAME_REQUEST_IDLE) {      \
+        if (g_GameRequest == GAME_REQUEST_IDLE) {         \
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x01));   \
         }                                                 \
     }                                                     \

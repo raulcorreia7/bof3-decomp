@@ -18,7 +18,7 @@ MATCH void Area_RyuDreamEvent(void) {
             break;
         case 10:
             UI_MessageStartArea(MSG_AREA141_003);
-            g_GameRequest             = GAME_REQUEST_MESSAGE;
+            g_GameRequest                = GAME_REQUEST_MESSAGE;
             g_SaveData.scene_event_timer = 0;
             g_SaveData.scene_event.step  = 11;
             g_GameFlags |= AREA_WALK_BUSY_ALL;

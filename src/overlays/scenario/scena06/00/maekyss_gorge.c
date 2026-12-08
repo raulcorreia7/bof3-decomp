@@ -33,7 +33,7 @@ MATCH void Scene_RunFlameChrysm(void) {
                 SCENARIO_MESSAGE_WAIT(MSG_SCENA06_009, 6);
                 break;
             }
-            g_GameRequest         = GAME_REQUEST_MESSAGE;
+            g_GameRequest            = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 1;
             break;
         case 6:
@@ -128,7 +128,7 @@ MATCH void Scene_RunMaekyssGorge(void) {
         case 8:
             if (g_UIMessageState.flags & 2) {
                 Party_MemberAdd(2);
-                g_GameRequest         = GAME_REQUEST_SHOP;
+                g_GameRequest            = GAME_REQUEST_SHOP;
                 D_8014865F               = 0;
                 g_ScenarioState.sub_step = 10;
             }
@@ -140,7 +140,7 @@ MATCH void Scene_RunMaekyssGorge(void) {
             break;
         case 11:
             g_SaveData.characters[g_CharSlot[CHAR_ID_GARR]].party_flags &= ~0x02;
-            g_GameRequest         = GAME_REQUEST_MENU;
+            g_GameRequest            = GAME_REQUEST_MENU;
             D_80148660               = 1;
             g_ScenarioState.sub_step = 12;
             break;

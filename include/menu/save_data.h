@@ -120,7 +120,7 @@ typedef struct SaveData {
     /* 0xB74 */ u8               vital_item_ids[INV_VITAL_ITEM_SLOTS];
     /* 0xB94 */ u8
         ability_stock[ABILITY_STOCK_SLOT_COUNT]; /* the abilities the party carries unequipped, packed to the front */
-    /* 0xC14 */ u8              fishing_rank; /* D_801454EC */
+    /* 0xC14 */ u8              fishing_rank;    /* D_801454EC */
     /* 0xC15 */ u8              unk_C15[5];
     /* 0xC1A */ u8              world_banner_state; /* D_801454F2 */
     /* 0xC1B */ u8              unk_C1B;
@@ -130,8 +130,8 @@ typedef struct SaveData {
     /* 0xC27 */ u8              battle_item_cursor;           /* D_801454FF */
     /* 0xC28 */ u8              battle_target_rows[6][4];
     /* 0xC40 */ u8              gene_combos[0x30]; /* D_80145518 */
-    /* 0xC70 */ u32             found_genes; /* bit n set: the dragon gene of picker cell n is found (18 genes) */
-    /* 0xC74 */ u8              masters_met[3];         /* D_8014554C */
+    /* 0xC70 */ u32             found_genes;       /* bit n set: the dragon gene of picker cell n is found (18 genes) */
+    /* 0xC74 */ u8              masters_met[3];    /* D_8014554C */
     /* 0xC77 */ u8              masters_apprenticed[3]; /* D_8014554F */
     /* 0xC7A */ u8              unk_C7A[2];
     /* 0xC7C */ GameClock       celerity_timer;
@@ -142,8 +142,8 @@ typedef struct SaveData {
     /* 0xCCE */ u8              unk_CCE[2];
     /* 0xCD0 */ u32             fairy_group_timers[6]; /* D_801455A8..D_801455BC */
     /* 0xCE8 */ u16             unk_CE8;               /* D_801455C0 */
-    /* 0xCEA */ s8              fairy_count;        /* fairies living in the village */
-    /* 0xCEB */ u8              fairy_job_progress; /* the village job step; the copy shop opens at 0xA */
+    /* 0xCEA */ s8              fairy_count;           /* fairies living in the village */
+    /* 0xCEB */ u8              fairy_job_progress;    /* the village job step; the copy shop opens at 0xA */
     /* 0xCEC */ u8              fairy_culture;      /* the village culture level; the fairy code tests it against 7 */
     /* 0xCED */ u8              fairy_job_sum;      /* D_801455C5 */
     /* 0xCEE */ u8              fairy_job_target;   /* D_801455C6 */

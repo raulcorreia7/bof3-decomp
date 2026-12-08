@@ -642,7 +642,7 @@ MATCH void Scene_RunDeisMeeting(void) {
         case 1:
             if (--g_ScenarioState.timer == 0) {
                 UI_MessageStartArea((s16)Scene_GetDeisMessage());
-                g_GameRequest         = GAME_REQUEST_MESSAGE;
+                g_GameRequest            = GAME_REQUEST_MESSAGE;
                 g_ScenarioState.sub_step = 2;
             }
             break;
@@ -1199,7 +1199,7 @@ MATCH void Scene_RunShipParts(void) {
                 g_AreaDrawFlags = 0;
                 SYS_ThreadWait(1);
                 Scene_RunScenario(0);
-                g_GameRequest         = GAME_REQUEST_SHOP;
+                g_GameRequest            = GAME_REQUEST_SHOP;
                 g_ScenarioState.sub_step = 22;
             }
             break;
@@ -1319,7 +1319,7 @@ MATCH void Scene_RunAnglerFight(void) {
         case 5:
             if (g_ScriptVars[0] == 0x23) {
                 UI_MessageStartArea((s16)Scene_GetAnglerMessage());
-                g_GameRequest         = GAME_REQUEST_MESSAGE;
+                g_GameRequest            = GAME_REQUEST_MESSAGE;
                 g_ScenarioState.sub_step = 6;
             }
             break;
@@ -1918,7 +1918,7 @@ MATCH void Scene_RunSeaVoyage(void) {
                 break;
             }
             UI_MessageStartArea(0x96);
-            g_GameRequest         = GAME_REQUEST_MESSAGE;
+            g_GameRequest            = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 0x31;
             break;
         case 49:
@@ -2122,7 +2122,7 @@ MATCH void Scene_RunTidalCaves(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             UI_MessageStartArea(MSG_SCENA10_002);
-            g_GameRequest         = GAME_REQUEST_MESSAGE;
+            g_GameRequest            = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 1;
             break;
 

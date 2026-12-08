@@ -19,7 +19,7 @@ s32 func_801F3194(void);
 /* Counts the task timer down while the game is idle; on zero it advances the step
  * and plays the area SE when the gate reports ready. */
 #define AREA_TICK_TASK_TIMER()                              \
-    if (g_GameRequest == GAME_REQUEST_IDLE) {            \
+    if (g_GameRequest == GAME_REQUEST_IDLE) {               \
         SELF(Actor)->timer -= 1;                            \
         if (SELF(Actor)->timer == 0) {                      \
             SELF(Actor)->header.step += 1;                  \

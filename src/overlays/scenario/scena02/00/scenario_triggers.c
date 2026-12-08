@@ -198,7 +198,7 @@ MATCH void Scene_RunManorRest(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             UI_MessageStartArea(MSG_SCENA02_111);
-            g_GameRequest         = GAME_REQUEST_MESSAGE;
+            g_GameRequest            = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 1;
             break;
 
@@ -267,7 +267,7 @@ MATCH void Scene_RunManorRest(void) {
                 if (g_ScriptVars[0] == 0x5C) {
                     D_8014865C               = -2;
                     D_80148698               = 1;
-                    g_GameMode         = GAME_MODE_SHOP;
+                    g_GameMode               = GAME_MODE_SHOP;
                     g_MenuStep.step          = 0;
                     D_80148699               = 0;
                     g_ScenarioState.sub_step = 25;
@@ -290,7 +290,7 @@ MATCH void Scene_RunManorRest(void) {
                 if (g_ScriptVars[0] == 0x5C) {
                     D_8014865C               = -2;
                     D_80148698               = 1;
-                    g_GameMode         = GAME_MODE_SHOP;
+                    g_GameMode               = GAME_MODE_SHOP;
                     g_MenuStep.step          = 0;
                     D_80148699               = 0;
                     g_ScenarioState.sub_step = 25;

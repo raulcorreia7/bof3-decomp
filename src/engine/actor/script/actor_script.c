@@ -60,10 +60,10 @@ MATCH void Script_Begin(s32 script_index, s32 position) {
     u8(*modes)[3];
     u8*                table;
     const ScriptEntry* entry;
-    u8   flags;
-    u8   selector;
-    u16  code;
-    u8   hint;
+    u8                 flags;
+    u8                 selector;
+    u16                code;
+    u8                 hint;
 
     selector = script_index;
     code     = position;

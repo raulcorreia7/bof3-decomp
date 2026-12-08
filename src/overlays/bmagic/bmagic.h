@@ -202,23 +202,23 @@ typedef Pos2 BMagicTrailPoint;
     handlers.steps[SELF(PartyMember)->field]()
 
 /* Copy the active battler's work image into a free effect slot. */
-#define BMAGIC_ALLOC_BATTLER_EFFECT()                                              \
-    index  = Battle_AllocEffect(1, BMAGIC_EFFECT_SKILL_STRIKE);                    \
-    active = g_Battle.active_battler;                                              \
-    if (BATTLER_IS_PLAYER(active)) {                                               \
-        Cpy116* image;                                                    \
-                                                                                   \
-        image                   = (Cpy116*)&g_Game.members[active];       \
-        slot                    = &g_BattleEffects[index & BYTE_MASK];             \
-        *(Cpy116*)slot = *image;                                          \
-    } else {                                                                       \
-        Cpy116* image;                                                    \
-        u32              enemy;                                                    \
-                                                                                   \
-        slot                    = &g_BattleEffects[index & BYTE_MASK];             \
-        enemy                   = active - BATTLE_PARTY_CHARACTERS_COUNT;          \
-        image                   = (Cpy116*)&g_BattleEnemyBattlers[enemy]; \
-        *(Cpy116*)slot = *image;                                          \
+#define BMAGIC_ALLOC_BATTLER_EFFECT()                            \
+    index  = Battle_AllocEffect(1, BMAGIC_EFFECT_SKILL_STRIKE);  \
+    active = g_Battle.active_battler;                            \
+    if (BATTLER_IS_PLAYER(active)) {                             \
+        Cpy116* image;                                           \
+                                                                 \
+        image          = (Cpy116*)&g_Game.members[active];       \
+        slot           = &g_BattleEffects[index & BYTE_MASK];    \
+        *(Cpy116*)slot = *image;                                 \
+    } else {                                                     \
+        Cpy116* image;                                           \
+        u32     enemy;                                           \
+                                                                 \
+        slot           = &g_BattleEffects[index & BYTE_MASK];    \
+        enemy          = active - BATTLE_PARTY_CHARACTERS_COUNT; \
+        image          = (Cpy116*)&g_BattleEnemyBattlers[enemy]; \
+        *(Cpy116*)slot = *image;                                 \
     }
 
 /* Go to the effect's next step. */

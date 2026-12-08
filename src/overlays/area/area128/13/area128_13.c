@@ -47,8 +47,8 @@ MATCH void func_801F2F84(void) {
     MESSAGE_REQUEST_CLEAR();
     if (g_UIMessageChoice == 0) {
         g_ScriptActor->script_cursor = 11;
-        g_ScriptVars[0]                   = 15;
-        g_ScenarioState.sub_step          = 3;
+        g_ScriptVars[0]              = 15;
+        g_ScenarioState.sub_step     = 3;
     } else {
         g_ScenarioState.sub_step = 8;
     }

@@ -54,8 +54,8 @@ MATCH void func_801F2CF0(void) {
                     SND_BGMResume(g_SndBGMId);
                     Game_ClearScriptActive();
                     g_ScriptActor->message_id = 9;
-                    g_SceneEventMode               = SCENE_EVENT_NONE;
-                    g_SceneEventStep               = 0;
+                    g_SceneEventMode          = SCENE_EVENT_NONE;
+                    g_SceneEventStep          = 0;
                 }
             }
             break;

@@ -72,7 +72,7 @@ MATCH bool Game_SceneCameraRequest(void) {
                                     AREA_LOAD_FLAG_SHOP)) &&
             (g_PadStates[0].pressed & PADstart)) {
             Actor_RequestRoute(SELF(Actor)->direction);
-            g_GameRequest         = GAME_REQUEST_SCENE_CAMERA;
+            g_GameRequest            = GAME_REQUEST_SCENE_CAMERA;
             SELF(Actor)->header.mode = 0xE;
             SELF(Actor)->header.step = 0;
             return 1;

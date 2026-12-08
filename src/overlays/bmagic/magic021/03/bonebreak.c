@@ -33,16 +33,16 @@ MATCH void BMagic_BonebreakStart(void) {
     if (BATTLER_IS_PLAYER(active)) {
         Cpy116* image;
 
-        image                   = (Cpy116*)&g_Game.members[active];
-        slot                    = &g_BattleEffects[index];
+        image          = (Cpy116*)&g_Game.members[active];
+        slot           = &g_BattleEffects[index];
         *(Cpy116*)slot = *image;
     } else {
         Cpy116* image;
-        u32              enemy;
+        u32     enemy;
 
-        slot                    = &g_BattleEffects[index];
-        enemy                   = active - BATTLE_PARTY_CHARACTERS_COUNT;
-        image                   = (Cpy116*)&g_BattleEnemyBattlers[enemy];
+        slot           = &g_BattleEffects[index];
+        enemy          = active - BATTLE_PARTY_CHARACTERS_COUNT;
+        image          = (Cpy116*)&g_BattleEnemyBattlers[enemy];
         *(Cpy116*)slot = *image;
     }
     work                                = SELF(PartyMember);

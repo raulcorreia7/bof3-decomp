@@ -62,7 +62,7 @@ MATCH void func_801F2D0C(void) {
                 } else {
                     UI_MessageStartArea(MSG_AREA150_032);
                 }
-                g_GameRequest            = GAME_REQUEST_MESSAGE;
+                g_GameRequest               = GAME_REQUEST_MESSAGE;
                 g_SaveData.scene_event.step = 21;
             }
             break;

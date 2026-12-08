@@ -118,9 +118,9 @@ ASSERT_SIZE(AreaBurstEffect, 0x640);
 
 typedef union AreaEffects {
     AreaBurstEffect burst;
-    AreaSpark     sparks[AREA_SPARK_COUNT];
-    SpriteSpark   sprite_sparks[SPRITE_SPARK_COUNT];
-    FallingSpark  falling_sparks[16]; /* the users run 16 (area098) or 8 (scena07, scena08) */
+    AreaSpark       sparks[AREA_SPARK_COUNT];
+    SpriteSpark     sprite_sparks[SPRITE_SPARK_COUNT];
+    FallingSpark    falling_sparks[16]; /* the users run 16 (area098) or 8 (scena07, scena08) */
 } AreaEffects;
 
 ASSERT_SIZE(AreaEffects, 0x1800);

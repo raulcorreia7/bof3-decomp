@@ -22,7 +22,7 @@ MATCH void Scene_RunShipDeck(void) {
             break;
         case 5:
             UI_MessageStartArea(MSG_SCENA12_011);
-            g_GameRequest         = GAME_REQUEST_MESSAGE;
+            g_GameRequest            = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 6;
             return;
         case 6:
@@ -108,7 +108,7 @@ MATCH void Scene_RunShipDeck(void) {
             return;
         case 18:
             UI_MessageStartArea(MSG_SCENA12_023);
-            g_GameRequest         = GAME_REQUEST_MESSAGE;
+            g_GameRequest            = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 0x13;
             return;
         case 19: {
@@ -216,7 +216,7 @@ MATCH void Scene_RunShipCabins(void) {
                         case CHAR_ID_PECO:
                         case CHAR_ID_RYU_ADULT:
                             UI_MessageStartArea(0x19);
-                            g_GameRequest         = GAME_REQUEST_MESSAGE;
+                            g_GameRequest            = GAME_REQUEST_MESSAGE;
                             g_ScenarioState.sub_step = 1;
                             break;
                         case CHAR_ID_TEEPO:
@@ -224,7 +224,7 @@ MATCH void Scene_RunShipCabins(void) {
                         case CHAR_ID_MOMO:
                         case CHAR_ID_NINA_ADULT:
                             UI_MessageStartArea(0x1A);
-                            g_GameRequest         = GAME_REQUEST_MESSAGE;
+                            g_GameRequest            = GAME_REQUEST_MESSAGE;
                             g_ScenarioState.sub_step = 0xA;
                             break;
                     }
@@ -236,7 +236,7 @@ MATCH void Scene_RunShipCabins(void) {
                         case CHAR_ID_PECO:
                         case CHAR_ID_RYU_ADULT:
                             UI_MessageStartArea(0x18);
-                            g_GameRequest         = GAME_REQUEST_MESSAGE;
+                            g_GameRequest            = GAME_REQUEST_MESSAGE;
                             g_ScenarioState.sub_step = 0xA;
                             break;
                         case CHAR_ID_TEEPO:
@@ -244,7 +244,7 @@ MATCH void Scene_RunShipCabins(void) {
                         case CHAR_ID_MOMO:
                         case CHAR_ID_NINA_ADULT:
                             UI_MessageStartArea(0x19);
-                            g_GameRequest         = GAME_REQUEST_MESSAGE;
+                            g_GameRequest            = GAME_REQUEST_MESSAGE;
                             g_ScenarioState.sub_step = 1;
                             break;
                     }
@@ -583,7 +583,7 @@ MATCH void Scene_RunAmmonite(void) {
                     UI_MessageStartArea(2);
                 }
             }
-            g_GameRequest         = GAME_REQUEST_MESSAGE;
+            g_GameRequest            = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 0xF;
             break;
         case 15:
@@ -735,7 +735,7 @@ MATCH void Scene_RunAmmonite(void) {
             break;
         case 46:
             UI_MessageStartArea(0xB);
-            g_GameRequest         = GAME_REQUEST_MESSAGE;
+            g_GameRequest            = GAME_REQUEST_MESSAGE;
             g_ScenarioState.sub_step = 0x2F;
             break;
         case 47:

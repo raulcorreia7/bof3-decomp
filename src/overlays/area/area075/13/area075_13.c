@@ -424,7 +424,7 @@ MATCH void Area_PressesEvent(void) {
                             g_SelectionSequences[g_SaveData.snd_bgm_id * 4]);
                 SND_XAStartStream(6, 1);
                 UI_MessageStartArea(0x1B);
-                g_GameRequest            = GAME_REQUEST_MESSAGE;
+                g_GameRequest               = GAME_REQUEST_MESSAGE;
                 g_SaveData.scene_event.step = 0x21;
             }
             break;

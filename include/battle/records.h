@@ -138,7 +138,7 @@ ASSERT_SIZE(BattleEffectArg, 1);
 
 /* One queued action slot of the table at 0x801EC330 (stride 0x78). */
 typedef struct BattleEffect {
-    TaskHeader     header; /* 0x00 */
+    TaskHeader         header; /* 0x00 */
     BattleTaskSubStep  sub;    /* +0x03 */
     BattleTaskSelector pick;   /* +0x04 */
     u8 effect_type; /* +0x05 the effect's type: picks its routine in the mode's effect table; Battle_AllocEffect stores it */
@@ -795,7 +795,7 @@ typedef struct BattleState {
     /* 0xC8 */ Callback          end_hook;
     /* 0xCC */ BossEventCallback boss_event_hook;
     /* 0xD0 */ u16               step_counter; /* D_801463B0 */
-    /* 0xD2 */ u16               level; /* the victory level-up panel: the level of the cursor character */
+    /* 0xD2 */ u16               level;        /* the victory level-up panel: the level of the cursor character */
     /* 0xD4 */ u16 level_shown; /* that level plus Battle_GetLevelUpGain(column, 0), the number the panel prints */
     /* 0xD6 */ u8  unk_D6[2];
     /* 0xD8 */ u8  gene_ap_cost; /* D_801463B8 */

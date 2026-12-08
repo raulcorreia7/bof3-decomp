@@ -33,7 +33,7 @@ MATCH void Scene_BeydTrainingRun(void) {
             break;
         case 4:
             if (g_ScriptVars[0] == 2) {
-                g_GameRequest         = GAME_REQUEST_ABILITY_MENU;
+                g_GameRequest            = GAME_REQUEST_ABILITY_MENU;
                 D_8018E244               = 0;
                 g_AreaDrawFlags          = 0;
                 g_ScenarioState.sub_step = 5;
@@ -123,7 +123,7 @@ MATCH void Scene_BeydTrainingRun(void) {
             break;
         case 29:
             if (g_ScriptVars[0] == 2) {
-                g_GameRequest         = GAME_REQUEST_ABILITY_MENU;
+                g_GameRequest            = GAME_REQUEST_ABILITY_MENU;
                 D_8018E244               = 0;
                 g_AreaDrawFlags          = 0;
                 g_ScenarioState.sub_step = 0x1E;

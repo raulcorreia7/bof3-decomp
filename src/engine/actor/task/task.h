@@ -54,7 +54,8 @@ void Actor_SetSemiTransparent(void);
 #if defined(ENGINE_LOCAL_DECLS) && !defined(OVERLAY_ACTOR_TASK_H_LOCAL)
 #define OVERLAY_ACTOR_TASK_H_LOCAL
 
-s8   Actor_DispatchMovement(void* entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, u8 landing_flags);
+s8   Actor_DispatchMovement(void* entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script,
+                            u8 landing_flags);
 /* func_8015D820 */
 void Actor_PlayCueByDistance(u16 cue_id, u16 index);
 /* func_801A06D8 */

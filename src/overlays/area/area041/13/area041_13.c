@@ -360,7 +360,7 @@ MATCH void Area_AnswerSetupParty_801F3AA0(void) {
     } else {
         Scene_SetupParty(4U);
         g_ScriptActor->header.flags = 0;
-        g_ScriptVars[1]                  = 0x28;
+        g_ScriptVars[1]             = 0x28;
     }
 }
 

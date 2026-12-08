@@ -434,7 +434,7 @@ MATCH void Scene_RunKombinatArrival(void) {
             if (WINDOW_EFFECT_IDLE()) {
                 g_AreaDrawFlags = 0;
                 SYS_ThreadWait(1);
-                g_GameRequest         = GAME_REQUEST_SHOP;
+                g_GameRequest            = GAME_REQUEST_SHOP;
                 g_ScenarioState.sub_step = 3;
             }
             break;

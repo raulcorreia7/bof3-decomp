@@ -41,7 +41,7 @@ MATCH s32 PlChar_PickUpCell(s16 x, s16 y) {
         } else {
             UI_MessageRequest(MSG_SYSTEM_FOUND_ITEM_NO_ROOM);
         }
-        g_GameRequest         = GAME_REQUEST_MESSAGE;
+        g_GameRequest            = GAME_REQUEST_MESSAGE;
         SELF(Actor)->param.value = 1;
         Area_CellClear(x, y);
         return 1;
