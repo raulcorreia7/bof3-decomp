@@ -345,13 +345,13 @@ extern SpriteRunPart g_MenuSortRowFrame[3];
 extern SpriteRunPart g_MenuSortWindowFooter[15];
 extern uptr          D_801E5EFC[];
 
-typedef struct ShopLabelData {
+typedef struct ShopSortLabels {
     u8 count;
     u8 indices[7];
-} PACKED ShopLabelData;
+} PACKED ShopSortLabels;
 
 /* D_801E5F0C */
-extern ShopLabelData      g_ShopLabelData;
+extern ShopSortLabels     g_ShopSortLabels;
 extern u8                 D_801E5F0D[];
 /* D_801E5F14 */
 extern Callback           g_ShopPanel15StepHandlers[SHOP_PANEL15_STATE_COUNT];

@@ -35,7 +35,7 @@ g_ConfigLabelWindowClr = { addr = 0x801D0DEC, source = "Config window label stri
 g_ConfigLabelBackground = { addr = 0x801D0DF8, source = "Config window label string for background." }
 g_ConfigLabelSound = { addr = 0x801D0E04, source = "Config window label string for sound." }
 g_ConfigLabelAutorun = { addr = 0x801D0E0C, source = "Config window label string for autorun." }
-g_ConfigLabelController = { addr = 0x801D0E14, source = "Config window label string for controller." }
+g_ConfigLabelPad = { addr = 0x801D0E14, source = "Config window label string for controller." }
 g_ConfigButtonRows = { addr = 0x801D0E20, source = "Button configuration row mapping table." }
 g_ConfigCaptionRows = { addr = 0x801D0E28, source = "Six length-prefixed button caption rows in the config window." }
 g_ConfigRowFlags = { addr = 0x801D0EA8, source = "Row attribute flags for the button configuration panel." }

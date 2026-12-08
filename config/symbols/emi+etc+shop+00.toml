@@ -373,7 +373,7 @@ g_ShopCharacterStepHandlers = { addr = 0x801E5E70, source = "the state handlers 
 g_MenuSortWindowHeader = { addr = 0x801E5E7C, source = "Sprite run drawn once at the origin of the sort window." }
 g_MenuSortRowFrame = { addr = 0x801E5EA0, source = "Sprite run drawn at each of the two tile rows of every sort option." }
 g_MenuSortWindowFooter = { addr = 0x801E5EAC, source = "Sprite run drawn below the last sort option." }
-g_ShopLabelData = { addr = 0x801E5F0C, source = "Count and index list of shop sort labels." }
+g_ShopSortLabels = { addr = 0x801E5F0C, source = "Count and index list of shop sort labels." }
 g_ShopPanel15StepHandlers = { addr = 0x801E5F14, source = "the state handlers of panel mode 15, indexed by the panel task state" }
 g_ShopCueStepHandlers = { addr = 0x801E5F24, source = "the state handlers of panel mode 16, indexed by the panel task state" }
 g_ShopPanel17StepHandlers = { addr = 0x801E5F30, source = "the state handlers of panel mode 17, indexed by the panel task state" }

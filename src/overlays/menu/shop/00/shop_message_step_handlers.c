@@ -131,7 +131,7 @@ uptr D_801E5EFC[4] = {
 };
 
 /* D_801E5F0C */
-ShopLabelData g_ShopLabelData = {
+ShopSortLabels g_ShopSortLabels = {
     3,
     {1, 2, 3, 0, 0, 0, 0},
 };

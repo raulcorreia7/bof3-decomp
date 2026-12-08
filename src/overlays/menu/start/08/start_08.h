@@ -155,7 +155,7 @@ extern char g_ConfigLabelSound[8];
 /* D_801D0E0C */
 extern char g_ConfigLabelAutorun[];
 /* D_801D0E14 */
-extern char g_ConfigLabelController[12];
+extern char g_ConfigLabelPad[12];
 /* D_801D0E20 */
 extern u8   g_ConfigButtonRows[];
 /* D_801D0E28 */

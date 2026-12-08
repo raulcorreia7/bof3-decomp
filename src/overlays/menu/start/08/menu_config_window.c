@@ -83,7 +83,7 @@ MATCH static void Menu_DrawConfigRow(s32 raw_x, s32 raw_y, s32 raw_option_index,
     work.fields.background   = *(const MenuConfigLongLabel*)g_ConfigLabelBackground;
     work.fields.sound        = *(const MenuConfigShortLabel*)g_ConfigLabelSound;
     work.fields.autorun      = *(const MenuConfigAutorunLabel*)g_ConfigLabelAutorun;
-    work.fields.controller   = *(const MenuConfigLongLabel*)g_ConfigLabelController;
+    work.fields.controller   = *(const MenuConfigLongLabel*)g_ConfigLabelPad;
     work.fields.all.text[0]  = (char*)&work.fields.msg_speed;
     work.fields.all.text[1]  = (char*)&work.fields.window_color;
     work.fields.all.text[2]  = (char*)&work.fields.background;
@@ -240,7 +240,7 @@ char g_ConfigLabelSound[8]       = "Sound";
 /* D_801D0E0C */
 char g_ConfigLabelAutorun[]      = "Autorun";
 /* D_801D0E14 */
-char g_ConfigLabelController[12] = "Controller";
+char g_ConfigLabelPad[12]        = "Controller";
 /* D_801D0E20 */
 u8   g_ConfigButtonRows[8]       = {0, 1, 6, 2, 3, 4, 0, 0};
 /* D_801D0E28 */
