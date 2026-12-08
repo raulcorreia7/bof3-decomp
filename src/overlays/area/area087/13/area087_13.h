@@ -53,6 +53,7 @@ void Area_ActorSpawnFlock(void);
 void Area_ActorStartFlying(void);
 
 void UI_MessageClearOnCancel(void);
+void Fishing_ShowLocation(void);
 void func_801F4640(void);
 void Area_StepStreamSetDrawMode(void);
 

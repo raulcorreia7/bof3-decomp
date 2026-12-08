@@ -21,7 +21,7 @@
  * volatile declaration. */
 extern WorldMapKey   D_801F4D7C[9];
 /* D_801F4DA0 */
-extern WorldMapPoint g_AreaMapPoints[137];
+extern WorldMapPoint g_AreaMapPoints[3];
 /* Key rows: column 0 is matched against g_GameEntryAreaId; column g_ScenarioState is
  * the value Fishing_ShowLocation passes on. */
 /* D_801F4FC4 */
@@ -57,6 +57,7 @@ extern u8       g_AreaCloudShadowV[4];
 /* D_801F51E0 */
 extern u8       g_AreaCloudShadowSteps[2];
 
+void UI_MessageClearOnCancel(void);
 void func_801F30EC(void);
 /* func_801F32A0 */
 void Area_RequestRestartOnEntryChange(void);

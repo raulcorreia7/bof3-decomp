@@ -9,7 +9,7 @@
 
 #define AREA_SCENE_RECORD     0x3B
 
-#define AREA_HUD_SPRITE_CELLS ((u8*)D_801F5364 + 0x10)
+#define AREA_HUD_SPRITE_CELLS D_801F5374
 
 /* The world-map entry keys WORLD_MAP_SELECT_KEY_SCRIPT scans. */
 extern WorldMapKey    D_801F4D7C[10];
@@ -34,17 +34,39 @@ extern Callback       g_AreaModeHandlers[];
 /* D_801F53F0 */
 /* The script id and tile-mode byte tables indexed by twice the spawn row. */
 /* D_801F5400 */
+extern u8       D_801F5374[88];
 extern Callback D_801F5408[];
 #define AREA_HUD_MASK_TABLE D_801F53CC
 
 extern u8  D_801F4DA4[548];
-extern u16 D_801F51BC[9][16];
-extern u8  D_801F531C[28];
+extern u16 D_801F51BC[11][16];
+extern u8  D_801F531C[16];
 extern u8  D_801F531D[]; /* the record-selector byte at +1 */
 extern u8  D_801F532C[]; /* the "Manillo" text at +0x10 */
 
 /* func_801F40C4 */
 void Area_DrawHUDValue(s16 x, s16 y);
 void Area_Update(void);
+
+void UI_MessageClearOnCancel(void);
+void func_801F3060(void);
+void func_801F30EC(void);
+void Area_WidenActor(void);
+void Area_RequestRestartOnEntryChange(void);
+void Area_ActorZoomOut(void);
+void Area_ActorNextStep(void);
+void func_801F34A0(void);
+void Area_SlideScreenLeft(void);
+void Area_SlideScreenX(void);
+void Area_SlideHUDBannerLeft(void);
+void Area_SetScreenBottom(void);
+void func_801F3750(void);
+void func_801F3828(void);
+void func_801F3928(void);
+void Area_ActorSpawnFlock(void);
+void Area_ActorStartFlying(void);
+void Area_ActorFly(void);
+void func_801F4610(void);
+void Area_StepStreamSetDrawMode(void);
 
 #endif
