@@ -114,11 +114,6 @@ MATCH static void Area_UpdateMode_801F307C(void) {
     SYS_DISPATCH_BYTE(D_801F3E00, SELF(Actor)->header.mode);
 }
 
-static inline void Area_InitZubloRingWork(Actor* work, s32 active_word) {
-    ((s16*)work)[16] = 0;
-    ((s32*)work)[9]  = active_word;
-}
-
 /* func_801F30C0 */
 MATCH void Area_ZubloRingStart(void) {
     Actor* work = SELF(Actor);

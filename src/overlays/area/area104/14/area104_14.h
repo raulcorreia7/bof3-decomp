@@ -51,8 +51,8 @@ extern u16 D_800396C0[];
 
 /* The transfer queue's row and window tables (GFX_UpdateTransferQueue). */
 extern u16 D_80145A54[];
-/* The area overlay code base (AreaHandlerRecord.code_base), the engine's AREA_CODE_BASE. */
-#define AREA_CODE_BASE ((0x800Fu << 16) | 0x5000u)
+/* The area overlay code base (AreaHandlerRecord.code_base). */
+#define AREA_CODE_BASE PSX_ARENA_AREA_CODE
 
 /* func_801F5BB0 */
 void Area_DrawRisingGroundQuad(void* actor);

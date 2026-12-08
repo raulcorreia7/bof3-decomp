@@ -414,7 +414,7 @@ MATCH void Game_BattleRunPartyAnims(void) {
     }
 }
 
-#define SCRATCH ((s32*)&g_ScratchPad)
+#define SCRATCH_WORDS ((s32*)&g_ScratchPad)
 
 /* func_801BFB34 */
 MATCH void Game_BattlePlaceFieldMembers(void) {
@@ -427,7 +427,7 @@ MATCH void Game_BattlePlaceFieldMembers(void) {
 
     i = 0;
     while (i < g_PartySize) {
-        SCRATCH[i] = g_Game.members[i].pos.x.fixed;
+        SCRATCH_WORDS[i] = g_Game.members[i].pos.x.fixed;
         i++;
     }
     size = g_PartySize;
@@ -439,14 +439,14 @@ MATCH void Game_BattlePlaceFieldMembers(void) {
                 if (g_PartyBattleOrder[j] == g_Game.members[i].chr.character_id)
                     break;
             }
-            g_Game.members[i].pos.x.fixed = SCRATCH[j];
+            g_Game.members[i].pos.x.fixed = SCRATCH_WORDS[j];
             i++;
             size = g_PartySize;
         } while (i < size);
     }
     i = 0;
     while (i < g_PartySize) {
-        SCRATCH[i] = g_Game.members[i].pos.y.fixed;
+        SCRATCH_WORDS[i] = g_Game.members[i].pos.y.fixed;
         i++;
     }
     size = g_PartySize;
@@ -458,7 +458,7 @@ MATCH void Game_BattlePlaceFieldMembers(void) {
                 if (g_PartyBattleOrder[j] == g_Game.members[i].chr.character_id)
                     break;
             }
-            value = SCRATCH[j];
+            value = SCRATCH_WORDS[j];
             {
                 Coord sample_x = {g_Game.members[i].pos.x.fixed};
                 Coord sample_y = {value};

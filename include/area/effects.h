@@ -213,4 +213,10 @@ ASSERT_OFFSET(TrailDot, dx, 0x08);
 ASSERT_OFFSET(TrailDot, dy, 0x09);
 ASSERT_SIZE(TrailDot, 10);
 
+/* FAKE: indexed stores across gravity and active_flags preserve the retail coordinate load order in Zublo ring effects. */
+static inline void Area_InitZubloRingWork(void* work, s32 active_word) {
+    ((s16*)work)[16] = 0;
+    ((s32*)work)[9]  = active_word;
+}
+
 #endif
