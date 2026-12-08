@@ -8,7 +8,7 @@ from __future__ import annotations
 import re
 import sys
 
-from bof3.adapters.git import git
+from bof3.adapters.git import messages
 from bof3.core.paths import ROOT
 
 PAIR = re.compile(r"^Renamed:\s*(\w+)\s*->\s*(\w+)", re.M)
@@ -21,7 +21,7 @@ def pairs(log: str) -> dict[str, str]:
 
 def since(base: str, head: str = "HEAD") -> dict[str, str]:
     """The renames the commits in BASE..HEAD state."""
-    return pairs(git("log", "--format=%B", f"{base}..{head}", root=ROOT))
+    return pairs(messages(base, head, root=ROOT))
 
 
 def apply(text: str, renames: dict[str, str]) -> str:
