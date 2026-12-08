@@ -20,25 +20,33 @@ u8    D_801F41CC[188] ALIGNED(4) = {
     0xF8, 0x01, 0xA1, 0x03, 0xF2, 0x07, 0x18, 0xA1, 0x05, 0x8C, 0x92, 0x9F, 0xA1, 0x07, 0x8C, 0x94, 0x9F, 0xA1, 0x09,
     0x8C, 0x91, 0x9F, 0xFF, 0xA0, 0x00, 0xEB, 0xDA, 0xE3, 0x0A, 0xDE, 0x02, 0x5F, 0x5F, 0xE3, 0x0B, 0xA2, 0xFF, 0x00,
     0x00, 0x50, 0xE8, 0x02, 0x4E, 0x4E, 0xA1, 0x02, 0xF2, 0x07, 0x1E, 0xDE, 0x01, 0xD9, 0xA2, 0xEF, 0x00};
-void*    D_801F4288[7] ALIGNED(4)  = {(void*)D_801F41CC,
-                                      (void*)((u8*)D_801F41CC + 0x8),
-                                      (void*)((u8*)D_801F41CC + 0xC),
-                                      (void*)((u8*)D_801F41CC + 0x40),
-                                      (void*)((u8*)D_801F41CC + 0x70),
-                                      (void*)((u8*)D_801F41CC + 0x9C),
-                                      (void*)((u8*)D_801F41CC + 0xAC)};
-Callback D_801F42A4[3] ALIGNED(4)  = {(Callback)UI_MessageShowParty, (Callback)Area_ShowPartyMessage1,
-                                      (Callback)Area_SetSceneMode1};
-void*    D_801F42B0[1] ALIGNED(4)  = {(void*)((u8*)D_801F4150 + 0x34)};
-u8       D_801F42B4[4] ALIGNED(4)  = {0x00, 0x00, 0x00, 0x00};
-void*    D_801F42B8[1] ALIGNED(4)  = {(void*)D_801F42A4};
-u8       D_801F42BC[4] ALIGNED(4)  = {0x00, 0x00, 0x00, 0x00};
-void*    D_801F42C0[5] ALIGNED(4)  = {(void*)D_801F41C4, (void*)D_801F4288, (void*)((u8*)D_801F4288 + 0x8),
-                                      (void*)((u8*)D_801F4288 + 0x18), (void*)((u8*)D_801F4150 + 0x28)};
-u8       D_801F42D4[24] ALIGNED(4) = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-                                      0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
-void*    D_801F42EC[1] ALIGNED(4)  = {(void*)D_801F42A4};
-u8       D_801F42F0[4] ALIGNED(4)  = {0x00, 0x00, 0x00, 0x00};
+u8*      D_801F4288[7] = {(u8*)D_801F41CC,        (u8*)D_801F41CC + 0x8,  (u8*)D_801F41CC + 0xC, (u8*)D_801F41CC + 0x40,
+                          (u8*)D_801F41CC + 0x70, (u8*)D_801F41CC + 0x9C, (u8*)D_801F41CC + 0xAC};
+Callback D_801F42A4[3] ALIGNED(4) = {(Callback)UI_MessageShowParty, (Callback)Area_ShowPartyMessage1,
+                                     (Callback)Area_SetSceneMode1};
+/* D_801F42B0 */
+AreaLoad g_AreaLoad               = {
+    D_801F4168 + 0x1C,
+    NULL,
+    D_801F42A4,
+    NULL,
+    D_801F41C4,
+    D_801F4288,
+    &D_801F4288[2],
+    &D_801F4288[6],
+    D_801F4168 + 0x10,
+    NULL,
+    NULL,
+    NULL,
+    0,
+    0,
+    0,
+    0,
+    NULL,
+    NULL,
+    D_801F42A4,
+    NULL,
+};
 /* D_801F42F4 */
 PartyMemberMessages g_PartyMemberMessages[2] ALIGNED(4) = {
     {{0x05, 0x08, 0x04, 0x02}, {1, 2, 3, 4}},

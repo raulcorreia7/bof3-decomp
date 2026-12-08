@@ -1071,52 +1071,26 @@ u8 D_801F4AF8[1660] ALIGNED(4) = {
     0x03, 0x0E, 0x1F, 0x00, 0x00, 0x52, 0xE4, 0x52, 0xA1, 0x04, 0x0E, 0x1F, 0x00, 0x00, 0x52, 0xE4, 0x52, 0xA1, 0x07,
     0x0E, 0x1F, 0x00, 0x00, 0x52, 0xE4, 0x52, 0xA1, 0x08, 0xDE, 0x03, 0x01, 0x40, 0x01, 0x93, 0x00, 0x28, 0x9F, 0xA0,
     0x00, 0x0A, 0x01, 0xA1, 0x00, 0xEF, 0x00};
-void* D_801F5174[35] ALIGNED(4) = {(void*)D_801F4AF8,
-                                   (void*)((u8*)D_801F4AF8 + 0x4),
-                                   (void*)((u8*)D_801F4AF8 + 0x8),
-                                   (void*)((u8*)D_801F4AF8 + 0x10),
-                                   (void*)((u8*)D_801F4AF8 + 0x14),
-                                   (void*)((u8*)D_801F4AF8 + 0x18),
-                                   (void*)((u8*)D_801F4AF8 + 0x1C),
-                                   (void*)((u8*)D_801F4AF8 + 0x24),
-                                   (void*)((u8*)D_801F4AF8 + 0x2C),
-                                   (void*)((u8*)D_801F4AF8 + 0x34),
-                                   (void*)((u8*)D_801F4AF8 + 0x3C),
-                                   (void*)((u8*)D_801F4AF8 + 0x44),
-                                   (void*)((u8*)D_801F4AF8 + 0x7C),
-                                   (void*)((u8*)D_801F4AF8 + 0xAC),
-                                   (void*)((u8*)D_801F4AF8 + 0xDC),
-                                   (void*)((u8*)D_801F4AF8 + 0x114),
-                                   (void*)((u8*)D_801F4AF8 + 0x148),
-                                   (void*)((u8*)D_801F4AF8 + 0x17C),
-                                   (void*)((u8*)D_801F4AF8 + 0x1DC),
-                                   (void*)((u8*)D_801F4AF8 + 0x220),
-                                   (void*)((u8*)D_801F4AF8 + 0x264),
-                                   (void*)((u8*)D_801F4AF8 + 0x28C),
-                                   (void*)((u8*)D_801F4AF8 + 0x314),
-                                   (void*)((u8*)D_801F4AF8 + 0x354),
-                                   (void*)((u8*)D_801F4AF8 + 0x39C),
-                                   (void*)((u8*)D_801F4AF8 + 0x40C),
-                                   (void*)((u8*)D_801F4AF8 + 0x434),
-                                   (void*)((u8*)D_801F4AF8 + 0x438),
-                                   (void*)((u8*)D_801F4AF8 + 0x44C),
-                                   (void*)((u8*)D_801F4AF8 + 0x454),
-                                   (void*)((u8*)D_801F4AF8 + 0x4B4),
-                                   (void*)((u8*)D_801F4AF8 + 0x558),
-                                   (void*)((u8*)D_801F4AF8 + 0x5AC),
-                                   (void*)((u8*)D_801F4AF8 + 0x5FC),
-                                   (void*)((u8*)D_801F4AF8 + 0x63C)};
-u8    D_801F5200[72] ALIGNED(4) = {
+u8* D_801F5174[35] = {
+    (u8*)D_801F4AF8,         (u8*)D_801F4AF8 + 0x4,   (u8*)D_801F4AF8 + 0x8,   (u8*)D_801F4AF8 + 0x10,
+    (u8*)D_801F4AF8 + 0x14,  (u8*)D_801F4AF8 + 0x18,  (u8*)D_801F4AF8 + 0x1C,  (u8*)D_801F4AF8 + 0x24,
+    (u8*)D_801F4AF8 + 0x2C,  (u8*)D_801F4AF8 + 0x34,  (u8*)D_801F4AF8 + 0x3C,  (u8*)D_801F4AF8 + 0x44,
+    (u8*)D_801F4AF8 + 0x7C,  (u8*)D_801F4AF8 + 0xAC,  (u8*)D_801F4AF8 + 0xDC,  (u8*)D_801F4AF8 + 0x114,
+    (u8*)D_801F4AF8 + 0x148, (u8*)D_801F4AF8 + 0x17C, (u8*)D_801F4AF8 + 0x1DC, (u8*)D_801F4AF8 + 0x220,
+    (u8*)D_801F4AF8 + 0x264, (u8*)D_801F4AF8 + 0x28C, (u8*)D_801F4AF8 + 0x314, (u8*)D_801F4AF8 + 0x354,
+    (u8*)D_801F4AF8 + 0x39C, (u8*)D_801F4AF8 + 0x40C, (u8*)D_801F4AF8 + 0x434, (u8*)D_801F4AF8 + 0x438,
+    (u8*)D_801F4AF8 + 0x44C, (u8*)D_801F4AF8 + 0x454, (u8*)D_801F4AF8 + 0x4B4, (u8*)D_801F4AF8 + 0x558,
+    (u8*)D_801F4AF8 + 0x5AC, (u8*)D_801F4AF8 + 0x5FC, (u8*)D_801F4AF8 + 0x63C};
+u8 D_801F5200[72] ALIGNED(4) = {
     0x0D, 0x3A, 0x80, 0x1F, 0x80, 0xFA, 0x07, 0x4C, 0x03, 0x00, 0xA2, 0xEF, 0xE8, 0x02, 0xA1, 0x02, 0x2D, 0xF2,
     0x01, 0x0F, 0xE8, 0x03, 0xA1, 0x03, 0xF2, 0x01, 0x1E, 0xA2, 0xE3, 0x0E, 0xF2, 0x07, 0x28, 0xA2, 0xA1, 0x08,
     0xF2, 0x07, 0x2A, 0xA2, 0xA1, 0x0A, 0xD8, 0x00, 0xA1, 0x01, 0xF4, 0x03, 0xC0, 0x20, 0xA1, 0x03, 0xF4, 0x01,
     0x00, 0x20, 0xEF, 0x00, 0x00, 0x00, 0xA1, 0x05, 0xF2, 0x03, 0x16, 0xE3, 0x3B, 0xF2, 0x07, 0x16, 0xA2, 0xEF};
-void*    D_801F5248[4] ALIGNED(4) = {(void*)D_801F5200, (void*)((u8*)D_801F5200 + 0xC), (void*)((u8*)D_801F5200 + 0x2C),
-                                     (void*)((u8*)D_801F5200 + 0x3C)};
+u8*      D_801F5248[4] = {(u8*)D_801F5200, (u8*)D_801F5200 + 0xC, (u8*)D_801F5200 + 0x2C, (u8*)D_801F5200 + 0x3C};
 u8       D_801F5258[36] ALIGNED(4) = {0xD0, 0x00, 0xFF, 0xFF, 0xD0, 0x08, 0x80, 0x02, 0xFF, 0x00, 0x00, 0x00,
                                       0xD0, 0x00, 0xFF, 0xFF, 0xF0, 0x0B, 0x07, 0xD0, 0x08, 0x80, 0x32, 0xFD,
                                       0xF0, 0x0B, 0x00, 0xD0, 0x08, 0x80, 0x32, 0xFE, 0xFE, 0xFF, 0x00, 0x00};
-void*    D_801F527C[2] ALIGNED(4)  = {(void*)D_801F5258, (void*)((u8*)D_801F5258 + 0xC)};
+u8*      D_801F527C[2]             = {(u8*)D_801F5258, (u8*)D_801F5258 + 0xC};
 Callback D_801F5284[13] ALIGNED(4) = {(Callback)Area_AnswerMasterTeachReady,
                                       (Callback)Area_AnswerMasterSubStep3,
                                       (Callback)Area_AnswerMasterSubStep5,
@@ -1130,17 +1104,29 @@ Callback D_801F5284[13] ALIGNED(4) = {(Callback)Area_AnswerMasterTeachReady,
                                       (Callback)Area_ActorRunAreaStep,
                                       (Callback)UI_MessageShowParty,
                                       (Callback)Area_SkipScriptIfAdultRyu};
-void*    D_801F52B8[3] ALIGNED(4)  = {(void*)((u8*)D_801F4320 + 0xB4), (void*)D_801F527C, (void*)D_801F5284};
-u8       D_801F52C4[4] ALIGNED(4)  = {0x00, 0x00, 0x00, 0x00};
-void*    D_801F52C8[5] ALIGNED(4)  = {(void*)D_801F4ABC, (void*)D_801F5174, (void*)((u8*)D_801F5174 + 0x2C),
-                                      (void*)D_801F5248, (void*)((u8*)D_801F4320 + 0x4)};
-u8       D_801F52DC[8] ALIGNED(4)  = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
-void*    D_801F52E4[1] ALIGNED(4)  = {(void*)((u8*)D_801F4320 + 0x94)};
-u8       D_801F52E8[4] ALIGNED(4)  = {0x0B, 0x03, 0x00, 0x00};
-void*    D_801F52EC[1] ALIGNED(4)  = {(void*)D_801F5284};
-u8       D_801F52F0[4] ALIGNED(4)  = {0x00, 0x00, 0x00, 0x00};
-void*    D_801F52F4[1] ALIGNED(4)  = {(void*)((u8*)D_801F5284 + 0x24)};
-u8       D_801F52F8[4] ALIGNED(4)  = {0x00, 0x00, 0x00, 0x00};
+/* D_801F52B8 */
+AreaLoad g_AreaLoad                = {
+    (u8*)D_801F4320 + 0xB4,
+    D_801F527C,
+    D_801F5284,
+    NULL,
+    D_801F4ABC,
+    D_801F5174,
+    &D_801F5174[11],
+    D_801F5248,
+    (u8*)D_801F4320 + 0x4,
+    NULL,
+    NULL,
+    (u8*)D_801F4320 + 0x94,
+    11,
+    3,
+    0,
+    0,
+    D_801F5284,
+    NULL,
+    &D_801F5284[9],
+    NULL,
+};
 /* D_801F52FC */
 PartyMemberMessages g_PartyMemberMessages[1] ALIGNED(4) = {
     {{0x08, 0x02, 0x04, 0x05}, {60, 61, 62, 63}}

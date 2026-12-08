@@ -8,7 +8,7 @@
 
 /* The cell each of the payload's fifteen quads is drawn at. */
 /* D_801F3694 */
-extern AreaQuadCell g_AreaFloorTileCells[];
+extern AreaQuadCell g_AreaFloorTileCells[16];
 
 /* The quad part word: the tag in the high half, the tile in the low half. */
 #define AREA_QUAD_PART_WORD     ((0xB600u << 16) | 0xB102u)
@@ -22,5 +22,14 @@ void Area_FloorTilesStart(void);
 void Area_FloorTilesCountdown(void);
 void Area_FloorTilesWait(void);
 void Area_SweepDepthStep(void);
+
+void func_801F30E8(void);
+void func_801F31F8(void);
+void func_801F336C(void);
+void Area_StartDirectionalScript(Actor* actor);
+void Area_TurnAtCell(void);
+void Area_ToggleCellCode(void);
+void Area_FlipStoredActorFacingX(void);
+void Area_UpdateCameraHeight(void);
 
 #endif

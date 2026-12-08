@@ -71,24 +71,40 @@ u8          D_801F4BC8[804] ALIGNED(4) = {
 void*    D_801F4EEC[2] ALIGNED(4)  = {(void*)((u8*)D_801F4BC8 + 0x318), (void*)((u8*)D_801F4BC8 + 0x31C)};
 u8       D_801F4EF4[16] ALIGNED(4) = {0xA0, 0x00, 0xE8, 0x04, 0xF2, 0x05, 0x1C, 0xA2,
                                       0x5F, 0x5F, 0xF2, 0x01, 0x1C, 0xA2, 0xD8, 0x00};
-void*    D_801F4F04[1] ALIGNED(4)  = {(void*)D_801F4EF4};
+u8*      D_801F4F04[1]             = {(u8*)D_801F4EF4};
 u8       D_801F4F08[32] ALIGNED(4) = {0xF1, 0x0C, 0x8F, 0xD0, 0x00, 0x00, 0x0E, 0xFD, 0xD0, 0x00, 0x00,
                                       0x03, 0xFE, 0xFF, 0x00, 0x00, 0xF1, 0x0C, 0x91, 0xD0, 0x00, 0x00,
                                       0x0F, 0xFD, 0xD0, 0x00, 0x00, 0x02, 0xFE, 0xFF, 0x00, 0x00};
-void*    D_801F4F28[2] ALIGNED(4)  = {(void*)D_801F4F08, (void*)((u8*)D_801F4F08 + 0x10)};
+u8*      D_801F4F28[2]             = {(u8*)D_801F4F08, (u8*)D_801F4F08 + 0x10};
 Callback D_801F4F30[8] ALIGNED(4)  = {
     (Callback)Area_AnswerTestKeyCard,          (Callback)func_801F4764,
     (Callback)UI_MessageClearRequest,          (Callback)Area_AnswerTestKeyCard_801F4848,
     (Callback)Area_AnswerTestKeyCard_801F48B4, (Callback)func_801F4920,
     (Callback)Area_StartEvent3BStepA,          (Callback)Area_AnswerNavigatorExplain};
-void*    D_801F4F50[3] ALIGNED(4)  = {(void*)((u8*)D_801F4BC8 + 0x1B4), (void*)D_801F4F28, (void*)D_801F4F30};
-u8       D_801F4F5C[4] ALIGNED(4)  = {0x00, 0x00, 0x00, 0x00};
-void*    D_801F4F60[1] ALIGNED(4)  = {(void*)D_801F4EEC};
-Callback D_801F4F64[2] ALIGNED(4)  = {NULL, NULL};
-void*    D_801F4F6C[2] ALIGNED(4)  = {(void*)D_801F4F04, (void*)((u8*)D_801F4BC8 + 0x28)};
-u8       D_801F4F74[8] ALIGNED(4)  = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
-void*    D_801F4F7C[1] ALIGNED(4)  = {(void*)((u8*)D_801F4BC8 + 0x10C)};
-u8       D_801F4F80[4] ALIGNED(4)  = {0x12, 0x14, 0x00, 0x00};
-void*    D_801F4F84[1] ALIGNED(4)  = {(void*)D_801F4F30};
-u8       D_801F4F88[20] ALIGNED(4) = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-                                      0x00, 0x00, 0x04, 0x00, 0x05, 0x00, 0x07, 0x00, 0x09, 0x00};
+/* D_801F4F50 */
+AreaLoad g_AreaLoad = {
+    D_801F4BC8 + 0x1B4,
+    D_801F4F28,
+    D_801F4F30,
+    NULL,
+    D_801F4EEC,
+    NULL,
+    NULL,
+    D_801F4F04,
+    D_801F4BC8 + 0x28,
+    NULL,
+    NULL,
+    D_801F4BC8 + 0x10C,
+    18,
+    20,
+    0,
+    0,
+    D_801F4F30,
+    NULL,
+    NULL,
+    NULL,
+};
+
+u8 D_801F4F94[8] = {
+    0x04, 0x00, 0x05, 0x00, 0x07, 0x00, 0x09, 0x00,
+};

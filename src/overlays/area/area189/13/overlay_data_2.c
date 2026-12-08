@@ -7,16 +7,27 @@ u16      D_801F6240[48] ALIGNED(4) = {0x0000, 0x003C, 0x00A0, 0x0104, 0x0140, 0x
                                       0x4A00, 0x4180, 0x0100, 0x0007, 0x18E0, 0x0000, 0x0000, 0xFF44};
 void*    D_801F62A0[1] ALIGNED(4)  = {(void*)D_801F62A0};
 Callback D_801F62A4[2] ALIGNED(4)  = {(Callback)Area_StartEvent32, (Callback)Area_StartEvent32Step1};
-void*    D_801F62AC[1] ALIGNED(4)  = {(void*)((u8*)D_801F6240 + 0x58)};
-u8       D_801F62B0[4] ALIGNED(4)  = {0x00, 0x00, 0x00, 0x00};
-void*    D_801F62B4[1] ALIGNED(4)  = {(void*)D_801F62A4};
-u8       D_801F62B8[4] ALIGNED(4)  = {0x00, 0x00, 0x00, 0x00};
-void*    D_801F62BC[1] ALIGNED(4)  = {(void*)D_801F62A0};
-u8       D_801F62C0[12] ALIGNED(4) = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
-void*    D_801F62CC[1] ALIGNED(4)  = {(void*)((u8*)D_801F6240 + 0x4C)};
-u8       D_801F62D0[16] ALIGNED(4) = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-                                      0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
-void*    D_801F62E0[1] ALIGNED(4)  = {(void*)D_801F62A4};
-u8       D_801F62E4[8] ALIGNED(4)  = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
-Callback D_801F62EC[1] ALIGNED(4)  = {(Callback)Area_DesertMapInit};
-u8       D_801F62F0[4] ALIGNED(4)  = {0xFF, 0x00, 0x01, 0x00};
+/* D_801F62AC */
+AreaLoad g_AreaLoad                = {
+    D_801F6285 + 0x13,
+    NULL,
+    D_801F62A4,
+    NULL,
+    D_801F62A0,
+    NULL,
+    NULL,
+    NULL,
+    D_801F6285 + 0x7,
+    NULL,
+    NULL,
+    NULL,
+    0,
+    0,
+    0,
+    0,
+    D_801F62A4,
+    NULL,
+    NULL,
+    Area_DesertMapInit,
+};
+u8 D_801F62F0[4] ALIGNED(4) = {0xFF, 0x00, 0x01, 0x00};

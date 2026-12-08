@@ -162,16 +162,10 @@ u8 D_801F4DE8[188] ALIGNED(4) = {
     0xA2, 0xEF, 0x00, 0x0D, 0x47, 0x00, 0x2F, 0x00, 0x83, 0xA1, 0x03, 0x0D, 0x46, 0x05, 0x27, 0x05, 0x83, 0xDE, 0x03,
     0xEF, 0x00, 0x00, 0x00, 0xA1, 0x02, 0x2C, 0xA1, 0x05, 0xE8, 0x04, 0xFA, 0x05, 0x22, 0x02, 0x00, 0xA1, 0x06, 0xE8,
     0x04, 0xFA, 0x01, 0x22, 0x02, 0x00, 0xA2, 0xEF, 0x00, 0xF4, 0x01, 0x00, 0x80, 0xEF, 0x00, 0x00, 0x00};
-void* D_801F4EA4[9] ALIGNED(4)    = {(void*)D_801F4DE8,
-                                     (void*)((u8*)D_801F4DE8 + 0x44),
-                                     (void*)((u8*)D_801F4DE8 + 0x5C),
-                                     (void*)((u8*)D_801F4DE8 + 0x60),
-                                     (void*)((u8*)D_801F4DE8 + 0x78),
-                                     (void*)((u8*)D_801F4DE8 + 0x7C),
-                                     (void*)((u8*)D_801F4DE8 + 0x88),
-                                     (void*)((u8*)D_801F4DE8 + 0x9C),
-                                     (void*)((u8*)D_801F4DE8 + 0xB4)};
-u8    D_801F4EC8[1152] ALIGNED(4) = {
+u8* D_801F4EA4[9]               = {(u8*)D_801F4DE8,        (u8*)D_801F4DE8 + 0x44, (u8*)D_801F4DE8 + 0x5C,
+                                   (u8*)D_801F4DE8 + 0x60, (u8*)D_801F4DE8 + 0x78, (u8*)D_801F4DE8 + 0x7C,
+                                   (u8*)D_801F4DE8 + 0x88, (u8*)D_801F4DE8 + 0x9C, (u8*)D_801F4DE8 + 0xB4};
+u8  D_801F4EC8[1152] ALIGNED(4) = {
     0x31, 0x00, 0x00, 0x00, 0x31, 0x00, 0x01, 0x01, 0x31, 0x00, 0x02, 0x02, 0x31, 0x00, 0x03, 0x03, 0x31, 0x00, 0x04,
     0x04, 0x31, 0x00, 0x05, 0x05, 0x22, 0x01, 0x00, 0x08, 0x06, 0x00, 0x00, 0x00, 0x22, 0x01, 0x00, 0x09, 0x07, 0x00,
     0x00, 0x00, 0x01, 0x01, 0x0A, 0x00, 0x02, 0x04, 0x08, 0x0B, 0x0C, 0x00, 0x00, 0x00, 0x02, 0x04, 0x08, 0x0D, 0x0E,
@@ -233,36 +227,16 @@ u8    D_801F4EC8[1152] ALIGNED(4) = {
     0x00, 0x52, 0x0E, 0x2F, 0x00, 0x00, 0x54, 0x0E, 0x03, 0x00, 0x00, 0x52, 0x0E, 0x27, 0x00, 0x00, 0x54, 0x0E, 0x03,
     0x00, 0x00, 0x52, 0xE3, 0x9E, 0xA2, 0xA1, 0x04, 0xE4, 0x30, 0x38, 0xA2, 0xA1, 0x07, 0x30, 0x28, 0x0E, 0x1F, 0x00,
     0x00, 0x54, 0x0E, 0x03, 0x00, 0x00, 0x58, 0xA0, 0x08, 0xA1, 0x08, 0xEF};
-void* D_801F5348[29] ALIGNED(4)  = {(void*)D_801F4EC8,
-                                    (void*)((u8*)D_801F4EC8 + 0x4),
-                                    (void*)((u8*)D_801F4EC8 + 0x8),
-                                    (void*)((u8*)D_801F4EC8 + 0xC),
-                                    (void*)((u8*)D_801F4EC8 + 0x10),
-                                    (void*)((u8*)D_801F4EC8 + 0x14),
-                                    (void*)((u8*)D_801F4EC8 + 0x18),
-                                    (void*)((u8*)D_801F4EC8 + 0x20),
-                                    (void*)((u8*)D_801F4EC8 + 0x28),
-                                    (void*)((u8*)D_801F4EC8 + 0x2C),
-                                    (void*)((u8*)D_801F4EC8 + 0x34),
-                                    (void*)((u8*)D_801F4EC8 + 0x3C),
-                                    (void*)((u8*)D_801F4EC8 + 0x44),
-                                    (void*)((u8*)D_801F4EC8 + 0x94),
-                                    (void*)((u8*)D_801F4EC8 + 0xAC),
-                                    (void*)((u8*)D_801F4EC8 + 0xCC),
-                                    (void*)((u8*)D_801F4EC8 + 0xE4),
-                                    (void*)((u8*)D_801F4EC8 + 0x138),
-                                    (void*)((u8*)D_801F4EC8 + 0x14C),
-                                    (void*)((u8*)D_801F4EC8 + 0x1A0),
-                                    (void*)((u8*)D_801F4EC8 + 0x1E4),
-                                    (void*)((u8*)D_801F4EC8 + 0x234),
-                                    (void*)((u8*)D_801F4EC8 + 0x278),
-                                    (void*)((u8*)D_801F4EC8 + 0x288),
-                                    (void*)((u8*)D_801F4EC8 + 0x31C),
-                                    (void*)((u8*)D_801F4EC8 + 0x3BC),
-                                    (void*)((u8*)D_801F4EC8 + 0x3E4),
-                                    (void*)((u8*)D_801F4EC8 + 0x400),
-                                    (void*)((u8*)D_801F4EC8 + 0x430)};
-u8    D_801F53BC[472] ALIGNED(4) = {
+u8* D_801F5348[29] = {
+    (u8*)D_801F4EC8,         (u8*)D_801F4EC8 + 0x4,   (u8*)D_801F4EC8 + 0x8,   (u8*)D_801F4EC8 + 0xC,
+    (u8*)D_801F4EC8 + 0x10,  (u8*)D_801F4EC8 + 0x14,  (u8*)D_801F4EC8 + 0x18,  (u8*)D_801F4EC8 + 0x20,
+    (u8*)D_801F4EC8 + 0x28,  (u8*)D_801F4EC8 + 0x2C,  (u8*)D_801F4EC8 + 0x34,  (u8*)D_801F4EC8 + 0x3C,
+    (u8*)D_801F4EC8 + 0x44,  (u8*)D_801F4EC8 + 0x94,  (u8*)D_801F4EC8 + 0xAC,  (u8*)D_801F4EC8 + 0xCC,
+    (u8*)D_801F4EC8 + 0xE4,  (u8*)D_801F4EC8 + 0x138, (u8*)D_801F4EC8 + 0x14C, (u8*)D_801F4EC8 + 0x1A0,
+    (u8*)D_801F4EC8 + 0x1E4, (u8*)D_801F4EC8 + 0x234, (u8*)D_801F4EC8 + 0x278, (u8*)D_801F4EC8 + 0x288,
+    (u8*)D_801F4EC8 + 0x31C, (u8*)D_801F4EC8 + 0x3BC, (u8*)D_801F4EC8 + 0x3E4, (u8*)D_801F4EC8 + 0x400,
+    (u8*)D_801F4EC8 + 0x430};
+u8 D_801F53BC[472] ALIGNED(4) = {
     0xF0, 0x02, 0x05, 0xD0, 0x00, 0x00, 0x19, 0xFD, 0xD0, 0x00, 0x00, 0x15, 0xFE, 0xFF, 0x00, 0x00, 0xF0, 0x02, 0x07,
     0xD0, 0x00, 0x00, 0x3B, 0xFD, 0xD0, 0x00, 0x00, 0x3A, 0xFE, 0xFF, 0x00, 0x00, 0xF1, 0x02, 0x04, 0xD0, 0x00, 0x00,
     0x44, 0xFD, 0xD0, 0x00, 0x00, 0x55, 0xFE, 0xFF, 0x00, 0x00, 0xF1, 0x02, 0x04, 0xD0, 0x00, 0x00, 0x46, 0xFD, 0xD0,
@@ -288,31 +262,14 @@ u8    D_801F53BC[472] ALIGNED(4) = {
     0x00, 0xA1, 0xFE, 0xFF, 0x00, 0x00, 0xF1, 0x02, 0x23, 0xD0, 0x00, 0x00, 0x80, 0xFD, 0xD0, 0x00, 0x00, 0xA2, 0xFE,
     0xFF, 0x00, 0x00, 0xF1, 0x02, 0x23, 0xD0, 0x00, 0x00, 0x81, 0xFD, 0xD0, 0x00, 0x00, 0xA3, 0xFE, 0xFF, 0x00, 0x00,
     0xF1, 0x02, 0x23, 0xD0, 0x00, 0x00, 0x86, 0xFD, 0xD0, 0x00, 0x00, 0xA4, 0xFE, 0xFF, 0x00, 0x00};
-void*    D_801F5594[25] ALIGNED(4) = {(void*)D_801F53BC,
-                                      (void*)((u8*)D_801F53BC + 0x10),
-                                      (void*)((u8*)D_801F53BC + 0x20),
-                                      (void*)((u8*)D_801F53BC + 0x30),
-                                      (void*)((u8*)D_801F53BC + 0x40),
-                                      (void*)((u8*)D_801F53BC + 0x50),
-                                      (void*)((u8*)D_801F53BC + 0x60),
-                                      (void*)((u8*)D_801F53BC + 0x70),
-                                      (void*)((u8*)D_801F53BC + 0x7C),
-                                      (void*)((u8*)D_801F53BC + 0x88),
-                                      (void*)((u8*)D_801F53BC + 0xA0),
-                                      (void*)((u8*)D_801F53BC + 0xB8),
-                                      (void*)((u8*)D_801F53BC + 0xD0),
-                                      (void*)((u8*)D_801F53BC + 0xE8),
-                                      (void*)((u8*)D_801F53BC + 0x100),
-                                      (void*)((u8*)D_801F53BC + 0x118),
-                                      (void*)((u8*)D_801F53BC + 0x130),
-                                      (void*)((u8*)D_801F53BC + 0x148),
-                                      (void*)((u8*)D_801F53BC + 0x160),
-                                      (void*)((u8*)D_801F53BC + 0x174),
-                                      (void*)((u8*)D_801F53BC + 0x188),
-                                      (void*)((u8*)D_801F53BC + 0x198),
-                                      (void*)((u8*)D_801F53BC + 0x1A8),
-                                      (void*)((u8*)D_801F53BC + 0x1B8),
-                                      (void*)((u8*)D_801F53BC + 0x1C8)};
+u8* D_801F5594[25] = {
+    (u8*)D_801F53BC,         (u8*)D_801F53BC + 0x10,  (u8*)D_801F53BC + 0x20,  (u8*)D_801F53BC + 0x30,
+    (u8*)D_801F53BC + 0x40,  (u8*)D_801F53BC + 0x50,  (u8*)D_801F53BC + 0x60,  (u8*)D_801F53BC + 0x70,
+    (u8*)D_801F53BC + 0x7C,  (u8*)D_801F53BC + 0x88,  (u8*)D_801F53BC + 0xA0,  (u8*)D_801F53BC + 0xB8,
+    (u8*)D_801F53BC + 0xD0,  (u8*)D_801F53BC + 0xE8,  (u8*)D_801F53BC + 0x100, (u8*)D_801F53BC + 0x118,
+    (u8*)D_801F53BC + 0x130, (u8*)D_801F53BC + 0x148, (u8*)D_801F53BC + 0x160, (u8*)D_801F53BC + 0x174,
+    (u8*)D_801F53BC + 0x188, (u8*)D_801F53BC + 0x198, (u8*)D_801F53BC + 0x1A8, (u8*)D_801F53BC + 0x1B8,
+    (u8*)D_801F53BC + 0x1C8};
 Callback D_801F55F8[15] ALIGNED(4) = {(Callback)Area_AnswerSetupParty,
                                       (Callback)Area_AnswerSetupParty_801F3AA0,
                                       (Callback)UI_MessageClearRequest,
@@ -328,14 +285,28 @@ Callback D_801F55F8[15] ALIGNED(4) = {(Callback)Area_AnswerSetupParty,
                                       (Callback)Area_RunSubStep,
                                       (Callback)Area_ClearCellCodes,
                                       (Callback)Area_StartScrollRoute};
-void*    D_801F5634[3] ALIGNED(4)  = {(void*)((u8*)D_801F4308 + 0x13C), (void*)D_801F5594, (void*)D_801F55F8};
-u8       D_801F5640[4] ALIGNED(4)  = {0x00, 0x00, 0x00, 0x00};
-void*    D_801F5644[5] ALIGNED(4)  = {(void*)D_801F4DAC, (void*)D_801F5348, (void*)((u8*)D_801F5348 + 0x30),
-                                      (void*)D_801F4EA4, (void*)((u8*)D_801F4308 + 0x70)};
-u8       D_801F5658[8] ALIGNED(4)  = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
-void*    D_801F5660[1] ALIGNED(4)  = {(void*)((u8*)D_801F4308 + 0xF4)};
-u8       D_801F5664[4] ALIGNED(4)  = {0x0A, 0x08, 0x00, 0x00};
-void*    D_801F5668[1] ALIGNED(4)  = {(void*)D_801F55F8};
-u8       D_801F566C[4] ALIGNED(4)  = {0x00, 0x00, 0x00, 0x00};
-void*    D_801F5670[1] ALIGNED(4)  = {(void*)((u8*)D_801F55F8 + 0x28)};
-u8       D_801F5674[8] ALIGNED(4)  = {0x00, 0x00, 0x00, 0x00, 0x54, 0x00, 0xFF, 0xFF};
+/* D_801F5634 */
+AreaLoad g_AreaLoad                = {
+    D_801F4370 + 0xD4,
+    D_801F5594,
+    D_801F55F8,
+    NULL,
+    D_801F4DAC,
+    D_801F5348,
+    &D_801F5348[12],
+    D_801F4EA4,
+    D_801F4370 + 0x8,
+    NULL,
+    NULL,
+    D_801F4370 + 0x8C,
+    10,
+    8,
+    0,
+    0,
+    D_801F55F8,
+    NULL,
+    &D_801F55F8[10],
+    NULL,
+};
+
+u16 D_801F5678[2] = {0x0054, 0xFFFF};

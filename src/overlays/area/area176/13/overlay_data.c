@@ -34,18 +34,9 @@ u8    D_801F3618[168] ALIGNED(4) = {
     0x80, 0x09, 0xFF, 0x00, 0x00, 0x00, 0xD0, 0x00, 0x00, 0xC7, 0xD0, 0x08, 0x80, 0x0A, 0xFF, 0x00, 0x00, 0x00, 0xD0,
     0x00, 0x00, 0x59, 0xD0, 0x08, 0x80, 0x0B, 0xFF, 0x00, 0x00, 0x00, 0xD0, 0x00, 0xFF, 0xFF, 0xD0, 0x08, 0x80, 0x0C,
     0xFF, 0x00, 0x00, 0x00, 0xD0, 0x00, 0x02, 0xA0, 0xD0, 0x08, 0x80, 0x3E, 0xFF, 0x00, 0x00, 0x00};
-void*    D_801F36C0[12] ALIGNED(4) = {(void*)D_801F3618,
-                                      (void*)((u8*)D_801F3618 + 0x24),
-                                      (void*)((u8*)D_801F3618 + 0x30),
-                                      (void*)((u8*)D_801F3618 + 0x3C),
-                                      (void*)((u8*)D_801F3618 + 0x48),
-                                      (void*)((u8*)D_801F3618 + 0x54),
-                                      (void*)((u8*)D_801F3618 + 0x60),
-                                      (void*)((u8*)D_801F3618 + 0x6C),
-                                      (void*)((u8*)D_801F3618 + 0x78),
-                                      (void*)((u8*)D_801F3618 + 0x84),
-                                      (void*)((u8*)D_801F3618 + 0x90),
-                                      (void*)((u8*)D_801F3618 + 0x9C)};
+u8* D_801F36C0[12] = {(u8*)D_801F3618,        (u8*)D_801F3618 + 0x24, (u8*)D_801F3618 + 0x30, (u8*)D_801F3618 + 0x3C,
+                      (u8*)D_801F3618 + 0x48, (u8*)D_801F3618 + 0x54, (u8*)D_801F3618 + 0x60, (u8*)D_801F3618 + 0x6C,
+                      (u8*)D_801F3618 + 0x78, (u8*)D_801F3618 + 0x84, (u8*)D_801F3618 + 0x90, (u8*)D_801F3618 + 0x9C};
 Callback D_801F36F0[31] ALIGNED(4) = {(Callback)Fairy_AnswerWaitForNightfall,
                                       (Callback)Fairy_AnswerReplayScene,
                                       (Callback)FairyMusician_AnswerPlaySongs,
@@ -77,14 +68,26 @@ Callback D_801F36F0[31] ALIGNED(4) = {(Callback)Fairy_AnswerWaitForNightfall,
                                       (Callback)FairySinger_AnswerHearSong,
                                       (Callback)Area_QueueSelectEffect,
                                       (Callback)Area_PinActorToScrollX};
-void*    D_801F376C[3] ALIGNED(4)  = {(void*)((u8*)area176_13_payload + 0x24), (void*)D_801F36C0, (void*)D_801F3618};
-u8       D_801F3778[4] ALIGNED(4)  = {0x00, 0x00, 0x00, 0x00};
-void*    D_801F377C[1] ALIGNED(4)  = {(void*)D_801F3614};
-u8       D_801F3780[12] ALIGNED(4) = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
-Callback D_801F378C[1] ALIGNED(4)  = {(Callback)area176_13_payload};
-u8       D_801F3790[16] ALIGNED(4) = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-                                      0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x10, 0x00};
-void*    D_801F37A0[1] ALIGNED(4)  = {(void*)D_801F36F0};
-u8       D_801F37A4[4] ALIGNED(4)  = {0x00, 0x00, 0x00, 0x00};
-void*    D_801F37A8[1] ALIGNED(4)  = {(void*)((u8*)D_801F36F0 + 0x74)};
-Callback D_801F37AC[1] ALIGNED(4)  = {(Callback)func_801F32D8};
+/* D_801F376C */
+AreaLoad g_AreaLoad                = {
+    area176_13_payload + 0x24,
+    D_801F36C0,
+    D_801F3618,
+    NULL,
+    D_801F3614,
+    NULL,
+    NULL,
+    NULL,
+    area176_13_payload,
+    NULL,
+    NULL,
+    NULL,
+    2,
+    0,
+    16,
+    0,
+    D_801F36F0,
+    NULL,
+    &D_801F36F0[29],
+    func_801F32D8,
+};

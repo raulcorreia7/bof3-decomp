@@ -88,7 +88,7 @@ MATCH static void Area_WyndiaBasementStartEvent2CSelection2(void) {
 }
 
 /* func_801F3C2C */
-MATCH static void Area_WyndiaBasementInitCells(void) {
+MATCH void Area_WyndiaBasementInitCells(void) {
     if (SYS_TestFlag(g_SaveData.scene_event_flags, 69) == 0) {
         Area_CellSetCode(73, 30, 0x50);
         Area_CellSetCode(73, 31, 0x50);

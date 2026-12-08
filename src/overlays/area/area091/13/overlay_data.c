@@ -14,7 +14,7 @@ u8 area091_13_payload[200] ALIGNED(4) = {
     0x00, 0xE4, 0xAC, 0x00, 0xE2, 0xC0, 0x00, 0xFF, 0x00, 0x00};
 void* D_801F3AC0[2] ALIGNED(4)  = {(void*)((u8*)area091_13_payload + 0x98), (void*)((u8*)area091_13_payload + 0xB4)};
 u8    D_801F3AC8[8] ALIGNED(4)  = {0xC3, 0x00, 0x01, 0x02, 0xC3, 0x03, 0x04, 0x04};
-void* D_801F3AD0[2] ALIGNED(4)  = {(void*)D_801F3AC8, (void*)((u8*)D_801F3AC8 + 0x4)};
+u8*   D_801F3AD0[2]             = {(u8*)D_801F3AC8, (u8*)D_801F3AC8 + 0x4};
 u8    D_801F3AD8[52] ALIGNED(4) = {0xAC, 0x02, 0x82, 0x0D, 0x1F, 0x00, 0x1F, 0x00, 0x83, 0xAD, 0x01, 0x85, 0xAD,
                                    0x00, 0xEF, 0x00, 0x82, 0x0D, 0x1E, 0x00, 0x21, 0x00, 0x83, 0xAD, 0x00, 0xEF,
                                    0x00, 0x00, 0x82, 0x0D, 0x20, 0x00, 0x21, 0x00, 0x83, 0xAD, 0x00, 0xEF, 0x00,
@@ -22,7 +22,7 @@ u8    D_801F3AD8[52] ALIGNED(4) = {0xAC, 0x02, 0x82, 0x0D, 0x1F, 0x00, 0x1F, 0x0
 void* D_801F3B0C[5] ALIGNED(4)  = {(void*)D_801F3AD8, (void*)((u8*)D_801F3AD8 + 0x10), (void*)((u8*)D_801F3AD8 + 0x1C),
                                    (void*)((u8*)D_801F3AD8 + 0x28), (void*)((u8*)D_801F3AD8 + 0x30)};
 u8    D_801F3B20[12] ALIGNED(4) = {0xD0, 0x00, 0xFF, 0xFF, 0xD0, 0x08, 0x80, 0x31, 0xFF, 0x00, 0x00, 0x00};
-void* D_801F3B2C[1] ALIGNED(4)  = {(void*)D_801F3B20};
+u8*   D_801F3B2C[1]             = {(u8*)D_801F3B20};
 Callback D_801F3B30[5] ALIGNED(4) = {(Callback)Area_AnswerMasterFlowerJewel, (Callback)Area_AnswerMasterSubStep3,
                                      (Callback)Area_AnswerMasterSubStep5, (Callback)Area_AnswerMasterFarewell,
                                      (Callback)Area_AnswerMasterFarewell_801F2D28};
@@ -30,15 +30,26 @@ Callback D_801F3B30[5] ALIGNED(4) = {(Callback)Area_AnswerMasterFlowerJewel, (Ca
 Callback g_AreaSubStepHandlers[7] ALIGNED(4) = {
     (Callback)func_801F2DB0, (Callback)func_801F2E6C, (Callback)func_801F312C,  (Callback)func_801F3228,
     (Callback)func_801F3318, (Callback)func_801F3504, (Callback)Area_RunSubStep};
-void* D_801F3B60[3] ALIGNED(4) = {(void*)((u8*)area091_13_payload + 0x24), (void*)D_801F3B2C, (void*)D_801F3B20};
-u8    D_801F3B6C[4] ALIGNED(4) = {0x00, 0x00, 0x00, 0x00};
-void* D_801F3B70[3] ALIGNED(4) = {(void*)D_801F3AC0, (void*)D_801F3AD0, (void*)D_801F3B0C};
-u8    D_801F3B7C[4] ALIGNED(4) = {0x00, 0x00, 0x00, 0x00};
-void* D_801F3B80[1] ALIGNED(4) = {(void*)area091_13_payload};
-u8    D_801F3B84[8] ALIGNED(4) = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
-void* D_801F3B8C[1] ALIGNED(4) = {(void*)((u8*)area091_13_payload + 0xC)};
-u8    D_801F3B90[4] ALIGNED(4) = {0x00, 0x02, 0x00, 0x00};
-void* D_801F3B94[1] ALIGNED(4) = {(void*)D_801F3B30};
-u8    D_801F3B98[4] ALIGNED(4) = {0x00, 0x00, 0x00, 0x00};
-void* D_801F3B9C[1] ALIGNED(4) = {(void*)((u8*)g_AreaSubStepHandlers + 0x18)};
-u8    D_801F3BA0[4] ALIGNED(4) = {0x00, 0x00, 0x00, 0x00};
+/* D_801F3B60 */
+AreaLoad g_AreaLoad = {
+    area091_13_payload + 0x24,
+    D_801F3B2C,
+    D_801F3B20,
+    NULL,
+    D_801F3AC0,
+    D_801F3AD0,
+    D_801F3B0C,
+    NULL,
+    area091_13_payload,
+    NULL,
+    NULL,
+    area091_13_payload + 0xC,
+    0,
+    2,
+    0,
+    0,
+    D_801F3B30,
+    NULL,
+    &g_AreaSubStepHandlers[6],
+    NULL,
+};

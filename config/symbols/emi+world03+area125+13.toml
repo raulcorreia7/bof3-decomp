@@ -19,3 +19,4 @@ Area_SpawnWeightedActor = { addr = 0x801F3504, type = "func", source = "Rolls ra
 Area_BattlefieldSpawnWeightedActor = { addr = 0x801F362C, type = "func", source = "Calls Area_SpawnWeightedActor; the same body is in area020 and area124." }
 g_AreaSpawnPositions = { addr = 0x801F37D8, source = "Positions for weighted actor spawns." }
 g_AreaSpawnWeights = { addr = 0x801F37E8, source = "Weights for actor spawns." }
+g_AreaLoad = { addr = 0x801F37F0, size = 0x44, source = "Area program header." }

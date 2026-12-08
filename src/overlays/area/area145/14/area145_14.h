@@ -4,6 +4,7 @@
 /* The world03/area145/14 overlay: one file per split function
  * and its data. Only this image includes the file. */
 #include "overlays/area/worlds/world03.h"
+#include "scenario/effect.h"
 #include <memory.h>
 extern u8 D_80144EF0[];
 
@@ -89,5 +90,17 @@ void Area_SkipIfHasKey(void);
 void Area_PauseBGM(void);
 void Area_ResumeBGM(void);
 void Area_DoNothing(void);
+
+/* The sample rows the event fades: the row count, the event flag byte and the rows. */
+typedef struct SceneSampleSet {
+    s8           count;
+    u8           unk_01[2];
+    u8           flags;
+    SceneSample* tracks;
+} SceneSampleSet;
+
+ASSERT_OFFSET(SceneSampleSet, flags, 0x03);
+ASSERT_OFFSET(SceneSampleSet, tracks, 0x04);
+ASSERT_SIZE(SceneSampleSet, 0x8);
 
 #endif

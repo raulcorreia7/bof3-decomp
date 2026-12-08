@@ -56,4 +56,5 @@ Area_DoNothing = { addr = 0x801F56E0, type = "func", source = "Area body shared 
 g_AreaZombieDragonShardsModeHandlers = { addr = 0x801F56E8, source = "routine table dispatched by Area_ZombieDragonShardsUpdate (Mode byte)" }
 g_AreaZombieDragonDiscModeHandlers = { addr = 0x801F56FC, source = "routine table dispatched by Area_ZombieDragonDiscUpdate (Mode byte)" }
 g_AreaStepHandlers = { addr = 0x801F5718, source = "table of Area_RunStep" }
+g_AreaLoad = { addr = 0x801F6328, size = 0x44, source = "Area program header." }
 g_AreaSubStepHandlers = { addr = 0x801F63C4, source = "table of Area_RunSubStep" }

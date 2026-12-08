@@ -63,20 +63,13 @@ u8    D_801F610C[736] ALIGNED(4) = {
     0x52, 0x0E, 0x29, 0x00, 0x00, 0x52, 0x0E, 0x05, 0x00, 0x00, 0x52, 0x02, 0xEC, 0x01, 0xE4, 0xE3, 0x1F, 0xA2, 0xA1,
     0x06, 0xC8, 0x03, 0x02, 0xA2, 0xA1, 0x00, 0xEF, 0x00, 0x0D, 0x05, 0x80, 0x09, 0x00, 0x18, 0xA1, 0x01, 0x91, 0x00,
     0x28, 0xE3, 0x1D, 0xA2, 0xA1, 0x05, 0x94, 0x05, 0x23, 0x9F, 0xA2, 0xA1, 0x00, 0xEF};
-void* D_801F63EC[11] ALIGNED(4)  = {(void*)D_801F610C,
-                                    (void*)((u8*)D_801F610C + 0x8),
-                                    (void*)((u8*)D_801F610C + 0x10),
-                                    (void*)((u8*)D_801F610C + 0x18),
-                                    (void*)((u8*)D_801F610C + 0x40),
-                                    (void*)((u8*)D_801F610C + 0x50),
-                                    (void*)((u8*)D_801F610C + 0x190),
-                                    (void*)((u8*)D_801F610C + 0x218),
-                                    (void*)((u8*)D_801F610C + 0x220),
-                                    (void*)((u8*)D_801F610C + 0x270),
-                                    (void*)((u8*)D_801F610C + 0x2C8)};
-u8    D_801F6418[8] ALIGNED(4)   = {0xA1, 0x24, 0xF4, 0x0C, 0x80, 0x80, 0xA2, 0xEF};
-void* D_801F6420[1] ALIGNED(4)   = {(void*)D_801F6418};
-u8    D_801F6424[128] ALIGNED(4) = {
+u8* D_801F63EC[11]             = {(u8*)D_801F610C,         (u8*)D_801F610C + 0x8,   (u8*)D_801F610C + 0x10,
+                                  (u8*)D_801F610C + 0x18,  (u8*)D_801F610C + 0x40,  (u8*)D_801F610C + 0x50,
+                                  (u8*)D_801F610C + 0x190, (u8*)D_801F610C + 0x218, (u8*)D_801F610C + 0x220,
+                                  (u8*)D_801F610C + 0x270, (u8*)D_801F610C + 0x2C8};
+u8  D_801F6418[8] ALIGNED(4)   = {0xA1, 0x24, 0xF4, 0x0C, 0x80, 0x80, 0xA2, 0xEF};
+u8* D_801F6420[1]              = {(u8*)D_801F6418};
+u8  D_801F6424[128] ALIGNED(4) = {
     0xF1, 0x0B, 0x07, 0xF1, 0x0B, 0x00, 0xD0, 0x00, 0x00, 0x02, 0xFD, 0xD0, 0x00, 0x00, 0x01, 0xFE, 0xFD, 0xF9, 0x0A,
     0xF1, 0x02, 0x06, 0xD0, 0x00, 0x00, 0x01, 0xFD, 0xF1, 0x02, 0x08, 0xD0, 0x00, 0xFF, 0xFF, 0xD0, 0x08, 0x80, 0x02,
     0xFD, 0xF0, 0x00, 0x0A, 0xD0, 0x00, 0x00, 0x22, 0xFD, 0xD0, 0x00, 0x00, 0x21, 0xFE, 0xFE, 0xFE, 0xFE, 0xFF, 0xD0,
@@ -84,7 +77,7 @@ u8    D_801F6424[128] ALIGNED(4) = {
     0xD0, 0x00, 0x00, 0x2E, 0xF8, 0xF6, 0x0D, 0xD0, 0x00, 0x00, 0x2D, 0xF8, 0xF6, 0x0E, 0xF1, 0x02, 0x0C, 0xD0, 0x00,
     0x00, 0x2C, 0xFD, 0xF1, 0x0C, 0x90, 0xD0, 0x00, 0x00, 0x2B, 0xFD, 0xD0, 0x00, 0x00, 0x2A, 0xFE, 0xFE, 0xF8, 0xF6,
     0x0F, 0xD0, 0x00, 0x00, 0x2A, 0xF8, 0xF7, 0xD0, 0x00, 0xFF, 0xFF, 0xF8, 0xF5, 0xFF};
-void* D_801F64A4[3] ALIGNED(4) = {(void*)D_801F6424, (void*)((u8*)D_801F6424 + 0x38), (void*)((u8*)D_801F6424 + 0x44)};
+u8*      D_801F64A4[3]            = {(u8*)D_801F6424, (u8*)D_801F6424 + 0x38, (u8*)D_801F6424 + 0x44};
 Callback D_801F64B0[7] ALIGNED(4) = {(Callback)Area_DeisSpawnType37,
                                      (Callback)Area_AnswerSetFlag9,
                                      (Callback)Area_AnswerMasterSubStep3,
@@ -92,19 +85,32 @@ Callback D_801F64B0[7] ALIGNED(4) = {(Callback)Area_DeisSpawnType37,
                                      (Callback)Area_AnswerDeisComeBackSometime,
                                      (Callback)Area_AnswerComeBackSometime,
                                      (Callback)Area_StartEvent2D};
-void*    D_801F64CC[3] ALIGNED(4) = {(void*)((u8*)D_801F5FF0 + 0x8), (void*)D_801F64A4, (void*)D_801F64B0};
-u8       D_801F64D8[4] ALIGNED(4) = {0x00, 0x00, 0x00, 0x00};
-void*    D_801F64DC[8] ALIGNED(4) = {
-    (void*)D_801F6104, (void*)D_801F63EC, (void*)((u8*)D_801F63EC + 0xC),  (void*)D_801F6420,
-    (void*)D_801F5FC8, (void*)D_801F5FEC, (void*)((u8*)D_801F5FC8 + 0x20), (void*)D_801F5FF0};
-u8        D_801F64FC[4] ALIGNED(4) = {0x00, 0x00, 0x00, 0x00};
-void*     D_801F6500[1] ALIGNED(4) = {(void*)((u8*)D_801F64B0 + 0x4)};
-u8        D_801F6504[4] ALIGNED(4) = {0x00, 0x00, 0x00, 0x00};
-void*     D_801F6508[1] ALIGNED(4) = {(void*)D_801F64B0};
-Callback  D_801F650C[1]            = {(Callback)Area_DeisInitCells};
-u8        D_801F6510               = 0x00;
-static u8 s_gap_801F6511           = 0x00;
-static u8 s_gap_801F6512           = 0x00;
-static u8 s_gap_801F6513           = 0x00;
-u8        D_801F6514               = 0x00;
-static u8 s_gap_801F6518[12]       = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
+/* D_801F64CC */
+AreaLoad g_AreaLoad               = {
+    D_801F5FF0 + 0x8,
+    D_801F64A4,
+    D_801F64B0,
+    NULL,
+    D_801F6104,
+    D_801F63EC,
+    &D_801F63EC[3],
+    D_801F6420,
+    D_801F5FC8,
+    (u8*)D_801F5FEC,
+    D_801F5FC8 + 0x20,
+    D_801F5FF0,
+    0,
+    0,
+    0,
+    0,
+    &D_801F64B0[1],
+    NULL,
+    D_801F64B0,
+    Area_DeisInitCells,
+};
+u8        D_801F6510         = 0x00;
+static u8 s_gap_801F6511     = 0x00;
+static u8 s_gap_801F6512     = 0x00;
+static u8 s_gap_801F6513     = 0x00;
+u8        D_801F6514         = 0x00;
+static u8 s_gap_801F6518[12] = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
