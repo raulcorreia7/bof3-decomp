@@ -19,7 +19,14 @@ segments:
     subalign: 1
     subsegments:
       - [0x21AC, .data, payload]
-      - [0x21D4, bin, area087_13_payload]
+      - [0x21D4, .data, overlay_data_1]
       - [0x2B34, .data, area087_13_handlers]
-      - [0x2BEC, bin, g_FlockVelocity]
+      - [0x2BEC, .data, overlay_data_2]
+  - name: tail
+    type: code
+    start: 0x2C0C
+    vram: 0x801F580C
+    align: 2
+    subsegments:
+      - [0x2C0C, .data, overlay_data_tail]
   - [0x2C16]

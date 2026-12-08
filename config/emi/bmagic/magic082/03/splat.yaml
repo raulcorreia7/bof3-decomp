@@ -6,7 +6,7 @@ segments:
     vram: 0x801EEC00
     align: 4
     subsegments:
-      - [0x0, bin, g_BMagicModule]
+      - [0x0, .data, overlay_header]
   - name: main
     type: code
     start: 0x1C
@@ -22,5 +22,5 @@ segments:
       - [0x1E84, c, bmagic_set_x_fixed]
       - [0x209C, .data, bmagic_set_x_fixed]
       - [0x2114, .data, effect_brighten_palette]
-      - [0x2128, bin, D_801F0D28]
+      - [0x2128, .data, overlay_data]
   - [0x2140]

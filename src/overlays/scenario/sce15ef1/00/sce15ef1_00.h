@@ -71,4 +71,14 @@ void Scene_Scenario15ReformSpawnCopy(void);
 
 void Area_InitSpin(SpinEffect* spin);
 
+void Scene_Scenario15OrbStart(void);
+void Scene_Scenario15OrbGrow(void);
+void Scene_Scenario15OrbHold(void);
+void Scene_Scenario15OrbRise(void);
+void Scene_Scenario15OrbSparkle(void);
+void Scene_Scenario15OrbLaunch(void);
+void Scene_Scenario15OrbFly(void);
+void Scene_Scenario15OrbFlyWait(void);
+void Scene_Scenario15OrbFade(void);
+
 #endif

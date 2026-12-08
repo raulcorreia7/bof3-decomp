@@ -7,8 +7,8 @@ segments:
     align: 4
     section_order: [.data, .text, .rodata, .bss]
     subsegments:
-      - [0x0, bin, g_BMagicModule]
-      - [0x4, bin, noting_data]
+      - [0x0, .data, overlay_header]
+      - [0x4, .data, overlay_header_data]
       - [0x10, c, noting]
       - [0xA04, c, effect_draw_textured_quad]
       - [0xD00, c, bmagic_alloc_effect]
@@ -19,14 +19,5 @@ segments:
     vram: 0x801EF9B4
     align: 4
     subsegments:
-      - [0xDB4, bin, g_BMagicEffectModeHandlers]
-      - [0xDB8, bin, g_BMagicNotingTargetStepHandlers]
-      - [0xDC0, bin, g_BMagicNotingQuadModeHandlers]
-      - [0xDC4, bin, g_BMagicNotingQuadStepHandlers]
-      - [0xDD0, bin, D_801EF9D0]
-      - [0xDD4, bin, D_801EF9D4]
-      - [0xDD8, bin, D_801EF9D8]
-      - [0xDF4, bin, D_801EF9F4]
-      - [0xDFC, bin, D_801EF9FC]
-      - [0xE68, bin, D_801EFA68]
+      - [0xDB4, .data, overlay_data]
   - [0x2BF4]

@@ -45,7 +45,7 @@ static const Callback s_BMagicNueStompJumpChildStepHandlers[7] = {BMagic_NueStom
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
 /* func_801EECC4 */
-MATCH static void BMagic_NueStompStart(void) {
+MATCH void BMagic_NueStompStart(void) {
     BattleEffect* effect;
     PartyMember*  work;
     u32           index;
@@ -87,7 +87,7 @@ MATCH static void BMagic_NueStompStart(void) {
 }
 
 /* func_801EEF34 */
-MATCH static void BMagic_NueStompEndWhenChildDone(void) {
+MATCH void BMagic_NueStompEndWhenChildDone(void) {
     BMagic_ClearWorkFlagsAndStep();
 }
 

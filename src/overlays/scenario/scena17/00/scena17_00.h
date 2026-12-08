@@ -105,4 +105,9 @@ void Scene_EndingFadeSky(void);
 /* func_801F7FF0 */
 void Scene_EndingEndFlyover(void);
 
+void Scene_DispatchActor(Actor* entity);
+s32  Scene_Scenario17TestStepTrigger(void);
+s32  Scene_Scenario17TestArriveTrigger(void);
+s32  Scene_CheckNever(void);
+
 #endif

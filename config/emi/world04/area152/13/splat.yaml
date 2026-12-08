@@ -21,5 +21,12 @@ segments:
     subalign: 1
     subsegments:
       - [0x203C, .data, payload]
-      - [0x2048, bin, area152_13_payload]
+      - [0x2048, .data, overlay_data]
+  - name: tail
+    type: code
+    start: 0x2230
+    vram: 0x801F4E30
+    align: 2
+    subsegments:
+      - [0x2230, .data, overlay_data_tail]
   - [0x223A]

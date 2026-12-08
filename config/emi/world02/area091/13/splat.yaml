@@ -17,5 +17,12 @@ segments:
     align: 1
     subalign: 1
     subsegments:
-      - [0xDF8, bin, area091_13_payload]
+      - [0xDF8, .data, overlay_data]
+  - name: tail
+    type: code
+    start: 0xFA4
+    vram: 0x801F3BA4
+    align: 1
+    subsegments:
+      - [0xFA4, .data, overlay_data_tail]
   - [0xFA7]

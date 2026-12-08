@@ -49,4 +49,18 @@ extern BattleEffect                 g_BMagicTemptationActors[];
         } while ((u32)(i & BYTE_MASK) < BATTLE_PARTY_CHARACTERS_COUNT);                                 \
     }
 
+void BMagic_TemptationInit(void);
+void BMagic_TemptationSpawnActors(void);
+void BMagic_TemptationSpawnTargetEffects(void);
+void BMagic_TemptationFlashUpdate(void);
+void BMagic_TemptationFlashStart(void);
+void BMagic_TemptationFlashRise(void);
+void Effect_CountUpAndStep(void);
+void BMagic_TemptationFlashWait(void);
+void BMagic_TemptationFlashEnd(void);
+void BMagic_TemptationActorUpdate(void);
+void BMagic_TemptationActorPlace(void);
+void BMagic_TemptationActorFly(void);
+void BMagic_TemptationActorEnd(void);
+
 #endif

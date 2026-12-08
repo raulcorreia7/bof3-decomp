@@ -40,4 +40,10 @@ extern u8 D_801EB66E[];
 /* D_801F0CC4 */
 extern Callback BMagic_StepHandlers[];
 
+void BMagic_WhelpBreathInit(void);
+void BMagic_WhelpBreathWaitGrown(void);
+void Effect_PlayOnIdleTick(void);
+void BMagic_WhelpBreathStreamUpdate(void);
+void BMagic_UpdateStep(void);
+
 #endif

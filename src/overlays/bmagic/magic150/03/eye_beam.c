@@ -10,7 +10,7 @@ static u8   BMagic_EyeBeamSparksDraw(void);
 static void BMagic_EyeBeamDraw(void);
 
 /* func_801EECA4 */
-MATCH static void BMagic_EyeBeamStart(void) {
+MATCH void BMagic_EyeBeamStart(void) {
     setVector(&g_BMagicEyeBeamState.origin, D_801EC2E0->target.party->pos.x.fixed + 0x14000, D_801EC2E0->target.party->pos.y.fixed, D_801EC2E0->target.party->pos.z.fixed + (0x2C0 << 16));
     g_BMagicEyeBeamState.radius = 0;
     g_BMagicEyeBeamState.offset = 0;
@@ -22,7 +22,7 @@ MATCH static void BMagic_EyeBeamStart(void) {
 }
 
 /* func_801EED60 */
-MATCH static void BMagic_EyeBeamCharge(void) {
+MATCH void BMagic_EyeBeamCharge(void) {
     u8 timer;
 
     BMagic_EyeBeamSparksSpawn();
@@ -35,7 +35,7 @@ MATCH static void BMagic_EyeBeamCharge(void) {
 }
 
 /* func_801EEDCC */
-MATCH static void BMagic_EyeBeamWaitSparks(void) {
+MATCH void BMagic_EyeBeamWaitSparks(void) {
     if (BMagic_EyeBeamSparksDraw() == 0) {
         SELF(PartyMember)->arg.count   = 4;
         SELF(PartyMember)->header.mode = SELF(PartyMember)->header.mode + 1;
@@ -43,7 +43,7 @@ MATCH static void BMagic_EyeBeamWaitSparks(void) {
 }
 
 /* func_801EEE24 */
-MATCH static void BMagic_EyeBeamWiden(void) {
+MATCH void BMagic_EyeBeamWiden(void) {
     s16* radius;
     u8   timer;
 
@@ -61,7 +61,7 @@ MATCH static void BMagic_EyeBeamWiden(void) {
 }
 
 /* func_801EEEC4 */
-MATCH static void BMagic_EyeBeamFire(void) {
+MATCH void BMagic_EyeBeamFire(void) {
     u8 count;
 
     g_BMagicEyeBeamState.radius = ((g_FrameCount & 0x1) * 16) + 256;
@@ -78,7 +78,7 @@ MATCH static void BMagic_EyeBeamFire(void) {
 }
 
 /* func_801EEF80 */
-MATCH static void BMagic_EyeBeamShrink(void) {
+MATCH void BMagic_EyeBeamShrink(void) {
     s16* radius;
     u8   timer;
 

@@ -12,7 +12,7 @@ MATCH void BMagic_LavaburstSlotUpdate(void) {
 /* BMagic_LavaburstRecordRun */
 /* BMagic_LavaburstRecordRun */
 /* func_801EFD94 */
-MATCH static void BMagic_LavaburstRecordRun(void) {
+MATCH void BMagic_LavaburstRecordRun(void) {
     BMAGIC_DISPATCH_AND_DRAW(g_BMagicLavaburstSparkStepHandlers, BMagic_LavaburstRecordDraw);
 }
 

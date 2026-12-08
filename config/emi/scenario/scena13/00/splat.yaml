@@ -26,6 +26,6 @@ segments:
       - [0x3318, c, dragnier_surface]
       - [0x3C44, c, scenario_triggers]
       - [0x52F0, .data, scene_frame]
-      - [0x53B8, bin, g_SceneActorDispatch]
+      - [0x53B8, .data, overlay_data]
       - [0x53EC, .data, scenario_triggers_data]
   - [0x53F0]

@@ -87,7 +87,7 @@ MATCH void BMagic_ShieldGemDispatch(void) {
 }
 
 /* func_801EFE98 */
-MATCH static void BMagic_ShieldGemUpdate(void) {
+MATCH void BMagic_ShieldGemUpdate(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 7), step, g_Self);
 }
 
@@ -101,17 +101,17 @@ static void BMagic_ShieldDrawGem(void);
 #include "overlays/bmagic/shared/BMagic_BuffSpikeSteps.inc.c"
 
 /* func_801F0010 */
-MATCH static void BMagic_ShieldGemRise(void) {
+MATCH void BMagic_ShieldGemRise(void) {
     BMAGIC_BUFF_SPIKE_DROP_BODY(BMagic_SetXFixed, BMagic_ShieldDrawGem);
 }
 
 /* func_801F0104 */
-MATCH static void BMagic_ShieldGemFall(void) {
+MATCH void BMagic_ShieldGemFall(void) {
     BMAGIC_BUFF_SPIKE_BOUNCE_BODY(BMagic_SetXFixed, BMagic_ShieldDrawGem);
 }
 
 /* func_801F01F8 */
-MATCH static void BMagic_ShieldGemSpinUp(void) {
+MATCH void BMagic_ShieldGemSpinUp(void) {
     s32 spin_ticks;
     s32 radius;
     s32 sound;
@@ -158,7 +158,7 @@ MATCH static void BMagic_ShieldGemSpinUp(void) {
 #include "overlays/bmagic/shared/BMagic_BuffSpikeOrbitBody.inc.c"
 
 /* func_801F038C */
-MATCH static void BMagic_ShieldGemOrbit(void) {
+MATCH void BMagic_ShieldGemOrbit(void) {
     BMAGIC_BUFF_SPIKE_ORBIT_BODY(BMagic_SetXFixed, BMagic_ShieldDrawGem, Actor_Clear);
 }
 

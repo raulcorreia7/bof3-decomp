@@ -19,4 +19,9 @@ ASSERT_SIZE(Magic010Task, 0xc);
 /* Battle flag and the request hand-off these overlays toggle. */
 /* D_801EEC04 */
 extern BMagicCastStepHandlers g_BMagicOverlayModeHandlers;
+void                          Effect_StartPaletteFade(void);
+void                          Effect_BrightenPalette(void);
+void                          Effect_FadePaletteOut(void);
+void                          Effect_PlayOnce(void);
+
 #endif

@@ -601,14 +601,14 @@ MATCH static void Area_DesertMapSkyDrawTwinkle(TILE_1* source) {
 }
 
 /* func_801F4C38 */
-MATCH static void Area_DesertMapInit(void) {
+MATCH void Area_DesertMapInit(void) {
     if (SYS_TestFlag(g_SaveData.scene_event_flags, 130)) {
         g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
     }
 }
 
 /* func_801F4C70 */
-MATCH static void Area_StartEvent32(void) {
+MATCH void Area_StartEvent32(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         Scene_StartEvent(0x32, 0);
@@ -616,7 +616,7 @@ MATCH static void Area_StartEvent32(void) {
 }
 
 /* func_801F4CC0 */
-MATCH static void Area_StartEvent32Step1(void) {
+MATCH void Area_StartEvent32Step1(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         Scene_StartEvent(0x32, 1);

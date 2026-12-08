@@ -14,6 +14,16 @@ extern u16           D_800C2084[];
 
 extern BattleEffect* D_801EC2E0;
 extern u8            g_BossEnemyScript[];
-extern Callback      g_BossEnemyActions[];
+extern u8            g_BossEnemyActions[];
+
+void Boss_EndBarrageWindup(void);
+void Boss_FallDropProjectile(void);
+void Boss_HitDropProjectile(void);
+void Boss_InitDropProjectile(void);
+void Boss_SpawnBarrageDrop(void);
+void Boss_StartBarrageAnim(void);
+void Boss_WaitBarrageHit(void);
+void Boss_WaitBarrageSound(void);
+void Effect_StartPlaying(void);
 
 #endif

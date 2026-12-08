@@ -13,4 +13,9 @@ extern u8       g_BossEnemyScript[];
 /* D_800C1DBC */
 extern u16      g_BossEnemyActions[];
 
+void Boss_EndStrikeEffect(void);
+void Boss_InitStrikeEffect(void);
+void Boss_StepStrikeEffect(void);
+void Effect_StartPlaying(void);
+
 #endif

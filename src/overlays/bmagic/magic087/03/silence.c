@@ -66,12 +66,12 @@ MATCH static void BMagic_SilenceStart(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF0EC */
-MATCH static void BMagic_SilenceChildPhase(void) {
+MATCH void BMagic_SilenceChildPhase(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 1), step, g_Self);
 }
 
 /* func_801EF130 */
-MATCH static void BMagic_SilenceChildSpawn(void) {
+MATCH void BMagic_SilenceChildSpawn(void) {
     PartyMember* work;
     u8           slot;
     u8           i;
@@ -103,7 +103,7 @@ MATCH static void BMagic_SilenceChildSpawn(void) {
 }
 
 /* func_801EF2C0 */
-MATCH static void BMagic_SilenceChildWait(void) {
+MATCH void BMagic_SilenceChildWait(void) {
     if (SELF(PartyMember)->param.timer == 2) {
         SELF(PartyMember)->pick.variant = 0;
         SELF(PartyMember)->arg.count    = 8;
@@ -113,7 +113,7 @@ MATCH static void BMagic_SilenceChildWait(void) {
 }
 
 /* func_801EF324 */
-MATCH static void BMagic_SilenceChildRing(void) {
+MATCH void BMagic_SilenceChildRing(void) {
     PartyMember* work;
     u8           count;
     u8           slot;
@@ -149,7 +149,7 @@ MATCH static void BMagic_SilenceChildRing(void) {
 }
 
 /* func_801EF4A0 */
-MATCH static void BMagic_SilenceChildGrow(void) {
+MATCH void BMagic_SilenceChildGrow(void) {
     u8 counter;
 
     counter                      = SELF(PartyMember)->arg.count + 1;
@@ -165,7 +165,7 @@ MATCH static void BMagic_SilenceChildGrow(void) {
 }
 
 /* func_801EF530 */
-MATCH static void BMagic_SilenceChildEnd(void) {
+MATCH void BMagic_SilenceChildEnd(void) {
     PartyMember* work;
 
     if (SELF(PartyMember)->param.timer == 0x80) {
@@ -233,7 +233,7 @@ MATCH static void BMagic_SilenceSlotUpdate(void) {
 }
 
 /* func_801EF99C */
-MATCH static void BMagic_SilenceOrbitUpdate(void) {
+MATCH void BMagic_SilenceOrbitUpdate(void) {
     SYS_DISPATCH_BYTE(s_BMagicSilenceOrbitStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         if (SELF(PartyMember)->header.step != 0 && SELF(PartyMember)->header.step != 3) {
@@ -328,7 +328,7 @@ MATCH static void BMagic_SilenceOrbitEnd(void) {
 /* BMagic_SilenceTriangleRun */
 /* BMagic_SilenceTriangleRun */
 /* func_801EFD7C */
-MATCH static void BMagic_SilenceTriangleRun(void) {
+MATCH void BMagic_SilenceTriangleRun(void) {
     BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(s_BMagicSilenceRiseStepHandlers, BMagic_SilenceTriangleMatrix, BMagic_SilenceDrawTriangle);
 }
 

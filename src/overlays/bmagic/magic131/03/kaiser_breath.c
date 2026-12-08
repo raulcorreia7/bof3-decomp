@@ -559,7 +559,7 @@ MATCH static void BMagic_KaiserBreathRingsGrow(void) {
 }
 
 /* func_801F058C */
-MATCH static void BMagic_KaiserBreathRingsEnd(void) {
+MATCH void BMagic_KaiserBreathRingsEnd(void) {
     PartyMember* work;
     PartyMember* active;
     s8           count;

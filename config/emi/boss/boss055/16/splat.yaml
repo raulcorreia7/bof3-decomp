@@ -4,33 +4,20 @@ symbol_owners:
   - emi/battle/battle/03
   - emi/boss/boss055/16
 segments:
-  - name: main
+  - name: header
     type: code
     start: 0x0
     vram: 0x800C1800
     align: 4
-    section_order: [.data, .text, .rodata, .bss]
     subsegments:
-      - [0x0, bin, g_EmiOverlayHeader]
-      - [0x64, c, boss055_16]
-  # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
-  - name: data
+      - [0x0, .data, overlay_header]
+  - name: main
     type: code
-    start: 0x1CD4
-    vram: 0x800C34D4
+    start: 0x64
+    vram: 0x800C1864
     align: 4
+    section_order: [.rodata, .text, .data, .bss]
     subsegments:
-      - [0x1CD4, bin, D_800C34D4]
-      - [0x1CF0, bin, D_800C34F0]
-      - [0x1CFC, bin, D_800C34FC]
-      - [0x1D2C, bin, D_800C352C]
-      - [0x1D6C, bin, g_BossModeHandlers]
-      - [0x1D9C, bin, g_BossStepHandlers]
-      - [0x1DA4, bin, g_BossStrikeSubStepHandlers]
-      - [0x1DAC, bin, D_800C35AC]
-      - [0x1DB4, bin, D_800C35B4]
-      - [0x1DCC, bin, D_800C35CC]
-      - [0x1DD8, bin, D_800C35D8]
-      - [0x1DEC, bin, g_BossEnemyScriptModeHandlers]
-      - [0x1DF8, bin, g_BossEffectModeHandlers]
+      - [0x64, c, boss055_16]
+      - [0x1CD4, .data, boss055_16]
   - [0x1E14]

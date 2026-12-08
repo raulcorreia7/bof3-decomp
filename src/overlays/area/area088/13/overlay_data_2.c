@@ -1,0 +1,5 @@
+#include "area088_13.h"
+
+Vec2U16  g_FlockVelocity[4] ALIGNED(4)            = {{0, 57344}, {57344, 0}, {0, 8192}, {8192, 0}};
+u8       g_FlockScript[4][2] ALIGNED(4)           = {{0x00, 0x00}, {0x00, 0x01}, {0x01, 0x00}, {0x01, 0x01}};
+Callback g_AreaDispatchModeHandlers[2] ALIGNED(4) = {(Callback)func_801F5170, (Callback)Area_StepStreamSetDrawMode};

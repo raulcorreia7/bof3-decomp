@@ -6,7 +6,7 @@ segments:
     vram: 0x801EEC00
     align: 4
     subsegments:
-      - [0x0, bin, g_BMagicModule]
+      - [0x0, .data, overlay_header]
   - name: main
     type: code
     start: 0x4
@@ -16,7 +16,6 @@ segments:
     subsegments:
       - [0x4, c, evil_eye]
       - [0x1878, c, bmagic_evil]
-      - [0x1E10, bin, evil_eye_data_3]
-      - [0x1E14, bin, g_BMagicEffectModeHandlers]
+      - [0x1E10, .data, overlay_data]
       - [0x1E1C, .data, evil_eye]
   - [0x1F38]

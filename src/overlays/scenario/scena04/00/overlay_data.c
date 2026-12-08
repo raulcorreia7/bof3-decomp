@@ -1,0 +1,43 @@
+#include "scena04_00.h"
+
+SceneActorCallback         g_SceneActorDispatch[1] ALIGNED(4)    = {(SceneActorCallback)Scene_MarkTowerIntro};
+u8                         g_ScenePositions[8] ALIGNED(4)        = {0x30, 0x83, 0x06, 0x05, 0x02, 0x00, 0x00, 0x00};
+Callback                   g_ScenePositionDispatch[4] ALIGNED(4) = {(Callback)Scene_BeginRocketLaunch, (Callback)Party_ResetToRyuNinaYoung, (Callback)Scene_SetPartyRyuYoungNinaYoungMomo,
+                                                                    (Callback)Scene_ModeIdle_801FA178};
+ScenePathPoint             g_SceneLaserCorners[8] ALIGNED(4)     = {{0}};
+s32                        g_SceneLaserRays[1] ALIGNED(4)        = {0};
+s32 g_SceneRayFirstStartY  ALIGNED(4)                            = 0;
+s32 g_SceneRayFirstStartZ  ALIGNED(4)                            = 0;
+static u8                  s_gap_801FA2CC[4]                     = {0x00, 0x00, 0x00, 0x00};
+s32 g_SceneRayFirstEndX    ALIGNED(4)                            = 0;
+s32 g_SceneRayFirstEndY    ALIGNED(4)                            = 0;
+s32 g_SceneRayFirstEndZ    ALIGNED(4)                            = 0;
+static u8                  s_gap_801FA2DC[8]                     = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
+s32 g_SceneRaySecondStartY ALIGNED(4)                            = 0;
+s32 g_SceneRaySecondStartZ ALIGNED(4)                            = 0;
+static u8                  s_gap_801FA2EC[4]                     = {0x00, 0x00, 0x00, 0x00};
+s32 g_SceneRaySecondEndX   ALIGNED(4)                            = 0;
+s32 g_SceneRaySecondEndY   ALIGNED(4)                            = 0;
+s32 g_SceneRaySecondEndZ   ALIGNED(4)                            = 0;
+static u8                  s_gap_801FA2FC[8]                     = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
+s32 g_SceneRayThirdStartY  ALIGNED(4)                            = 0;
+s32 g_SceneRayThirdStartZ  ALIGNED(4)                            = 0;
+static u8                  s_gap_801FA30C[4]                     = {0x00, 0x00, 0x00, 0x00};
+s32 g_SceneRayThirdEndX    ALIGNED(4)                            = 0;
+s32 g_SceneRayThirdEndY    ALIGNED(4)                            = 0;
+s32 g_SceneRayThirdEndZ    ALIGNED(4)                            = 0;
+static u8                  s_gap_801FA31C[8]                     = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
+s32 g_SceneRayFourthStartY ALIGNED(4)                            = 0;
+s32 g_SceneRayFourthStartZ ALIGNED(4)                            = 0;
+static u8                  s_gap_801FA32C[4]                     = {0x00, 0x00, 0x00, 0x00};
+s32 g_SceneRayFourthEndX   ALIGNED(4)                            = 0;
+s32 g_SceneRayFourthEndY   ALIGNED(4)                            = 0;
+s32 g_SceneRayFourthEndZ   ALIGNED(4)                            = 0;
+static u8                  s_gap_801FA33C[8]                     = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
+s32 g_SceneRayFifthStartY  ALIGNED(4)                            = 0;
+s32 g_SceneRayFifthStartZ  ALIGNED(4)                            = 0;
+static u8                  s_gap_801FA34C[4]                     = {0x00, 0x00, 0x00, 0x00};
+s32 g_SceneRayFifthEndX    ALIGNED(4)                            = 0;
+s32 g_SceneRayFifthEndY    ALIGNED(4)                            = 0;
+s32 g_SceneRayFifthEndZ    ALIGNED(4)                            = 0;
+static u8                  s_gap_801FA35C[4]                     = {0x00, 0x00, 0x00, 0x00};

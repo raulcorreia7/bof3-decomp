@@ -8,4 +8,10 @@
 /* D_801EEC04 */
 extern BMagicEffectStepHandlers g_BMagicOverlayModeHandlers;
 
+void BMagic_DoomBreathStart(void);
+void BMagic_DoomBreathBrighten(void);
+void BMagic_DoomBreathFade(void);
+void Effect_RequestTargetOnTimerZero(void);
+void BMagic_DoomBreathEnd(void);
+
 #endif

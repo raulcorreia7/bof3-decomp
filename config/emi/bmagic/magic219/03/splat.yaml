@@ -6,7 +6,7 @@ segments:
     vram: 0x801EEC00
     align: 4
     subsegments:
-      - [0x0, bin, g_BMagicModule]
+      - [0x0, .data, overlay_header]
   - name: main
     type: code
     start: 0x4
@@ -17,7 +17,5 @@ segments:
       - [0x4, .rodata, magma_breath]
       - [0x14, c, magma_breath]
       - [0xDE8, .data, magma_breath]
-      - [0xE14, bin, D_801EFA14]
-      - [0xE1C, bin, D_801EFA1C]
-      - [0xE88, bin, D_801EFA88]
+      - [0xE14, .data, overlay_data]
   - [0x1D14]

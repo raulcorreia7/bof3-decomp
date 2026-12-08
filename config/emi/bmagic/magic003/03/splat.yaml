@@ -6,7 +6,7 @@ segments:
     vram: 0x801EEC00
     align: 4
     subsegments:
-      - [0x0, bin, g_BMagicModule]
+      - [0x0, .data, overlay_header]
   - name: main
     type: code
     start: 0x4
@@ -18,12 +18,5 @@ segments:
       - [0x28, c, super_combo]
       - [0x1E78, .data, super_combo]
       - [0x1ED8, .data, bmagic_super_combo_mode_handlers]
-      - [0x1F00, bin, g_BMagicEffectModeHandlers]
-      - [0x1F04, bin, D_801F0B04]
-      - [0x1F10, bin, g_BMagicSuperComboBoxes]
-      - [0x1F14, bin, D_801F0B14]
-      - [0x1F38, bin, D_801F0B3A]
-      - [0x1F3C, bin, D_801F0B3C]
-      - [0x1F40, bin, D_801F0B40]
-      - [0x1FAC, bin, D_801F0BAC]
+      - [0x1F00, .data, overlay_data]
   - [0x2E38]

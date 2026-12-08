@@ -4,7 +4,7 @@
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
 /* func_801EEC70 */
-MATCH static void BMagic_PurifyStart(void) {
+MATCH void BMagic_PurifyStart(void) {
     PartyMember* actor;
     PartyMember* work;
     u32          slot;
@@ -39,7 +39,7 @@ MATCH static void BMagic_PurifyStart(void) {
 }
 
 /* func_801EEDE0 */
-MATCH static void BMagic_PurifyGlow(void) {
+MATCH void BMagic_PurifyGlow(void) {
     g_PaletteFades[SELF(PartyMember)->timer].offset.r = SELF(PartyMember)->param.timer * 2;
     g_PaletteFades[SELF(PartyMember)->timer].offset.g = SELF(PartyMember)->param.timer * 2;
     g_PaletteFades[SELF(PartyMember)->timer].offset.b = SELF(PartyMember)->param.timer * 2;
@@ -49,7 +49,7 @@ MATCH static void BMagic_PurifyGlow(void) {
 }
 
 /* func_801EEEB0 */
-MATCH static void BMagic_PurifyFadeDown(void) {
+MATCH void BMagic_PurifyFadeDown(void) {
     u16* flags;
 
     g_PaletteFades[SELF(PartyMember)->timer].offset.r -= 2;

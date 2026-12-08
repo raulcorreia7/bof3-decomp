@@ -10,4 +10,8 @@
 /* D_801EEC04 */
 extern BMagicCastStepHandlers g_BMagicOverlayModeHandlers;
 
+void BMagic_RemedyStart(void);
+void BMagic_RemedyTintUp(void);
+void BMagic_RemedyFadeOut(void);
+
 #endif

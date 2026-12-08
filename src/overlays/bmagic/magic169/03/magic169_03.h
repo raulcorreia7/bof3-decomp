@@ -33,4 +33,20 @@ extern BattleEffect                          D_801F0424[];
 #define BMAGIC_EFFECT_SLOTS D_801F0424
 #define BMAGIC_EFFECT_COUNT 80
 
+void BMagic_BenedictionStart(void);
+void BMagic_BenedictionSpawn(void);
+void BMagic_BenedictionWait(void);
+void Effect_StartPlaying(void);
+void BMagic_BenedictionChildStart(void);
+void BMagic_BenedictionMemberFadeStart(void);
+void BMagic_BenedictionMemberFadeUp(void);
+void Effect_NextStepUnderTickLimit(void);
+void BMagic_BenedictionChildFade(void);
+void BMagic_BenedictionMemberEnd(void);
+void BMagic_BenedictionMoteLaunch(void);
+void Effect_RingSpreadRise(void);
+void Effect_RingSpreadFade(void);
+void BMagic_BenedictionRunStep(void);
+void Effect_DrawRings(void);
+
 #endif

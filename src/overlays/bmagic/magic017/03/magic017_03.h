@@ -9,4 +9,8 @@
 /* func_800AFB48 */
 u32 Battle_CopyCellPalette(PartyMember* record);
 
+void BMagic_AstralWarpStart(void);
+void Effect_ReleaseActiveBattlerOnTickerZero(void);
+void BMagic_AstralWarpEnd(void);
+
 #endif

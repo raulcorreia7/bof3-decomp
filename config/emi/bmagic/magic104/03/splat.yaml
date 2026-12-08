@@ -6,7 +6,7 @@ segments:
     vram: 0x801EEC00
     align: 4
     subsegments:
-      - [0x0, bin, g_BMagicModule]
+      - [0x0, .data, overlay_header]
   - name: main
     type: code
     start: 0x14
@@ -15,7 +15,6 @@ segments:
     section_order: [.rodata, .text, .data, .bss]
     subsegments:
       - [0x14, c, sirocco]
-      - [0x1CA8, bin, sirocco_data]
-      - [0x1CE8, bin, g_BMagicEffectModeHandlers]
+      - [0x1CA8, .data, overlay_data]
       - [0x1CF0, .data, sirocco]
   - [0x1D08]

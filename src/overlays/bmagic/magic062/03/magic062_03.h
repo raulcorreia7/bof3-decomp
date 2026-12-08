@@ -34,4 +34,11 @@ void Effect_LaunchFromRing(void);
 void Effect_StepWhileTickUnderThree(void);
 void Effect_TickOnTimerZero(void);
 
+void BMagic_CelerityStart(void);
+void Effect_ReplacePaletteFade(void);
+void Effect_BrightenPalette(void);
+void Effect_NextStep(void);
+void BMagic_CelerityApply(void);
+void BMagic_CelerityEnd(void);
+
 #endif

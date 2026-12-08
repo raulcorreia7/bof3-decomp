@@ -238,7 +238,7 @@ MATCH static void Area_UpdateMode_801F389C(void) {
     SYS_DISPATCH_BYTE(D_801F545C, SELF(Actor)->header.mode);
 }
 
-MATCH static void func_801F38E0(void) {
+MATCH void func_801F38E0(void) {
     Actor* work;
     Actor* depth_target;
     s32    result;
@@ -267,7 +267,7 @@ MATCH void Area_DrawActorLightPillar(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_DrawMatrixLightPillar.inc.c"
 
-MATCH static void func_801F3C90(void) {
+MATCH void func_801F3C90(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_ARMED()) {
         g_ScriptVars[0] = 8;
@@ -278,7 +278,7 @@ MATCH static void func_801F3C90(void) {
     }
 }
 
-MATCH static void func_801F3CE4(void) {
+MATCH void func_801F3CE4(void) {
     u8*          index;
     s32          offset;
     s32          delta;
@@ -349,7 +349,7 @@ MATCH void Area_ColonyDropFall(void) {
 #include "overlays/area/shared/Area_ShowPartyMessage2.inc.c"
 
 /* func_801F4288 */
-MATCH static void Area_ShowFoundKeyItem(void) {
+MATCH void Area_ShowFoundKeyItem(void) {
     u8* record;
     u8  i;
 
@@ -364,19 +364,19 @@ MATCH static void Area_ShowFoundKeyItem(void) {
 }
 
 /* func_801F4304 */
-MATCH static void Area_SkipIfHasKey(void) {
+MATCH void Area_SkipIfHasKey(void) {
     if ((Item_VitalHas(VITAL_ITEM_KEY) & BYTE_MASK) != 0) {
         g_ScriptState->cursor = (g_ScriptState->cursor + 3);
     }
 }
 
 /* func_801F434C */
-MATCH static void Area_PauseBGM(void) {
+MATCH void Area_PauseBGM(void) {
     SND_BGMPause(g_SaveData.snd_bgm_id);
 }
 
 /* func_801F4374 */
-MATCH static void Area_ResumeBGM(void) {
+MATCH void Area_ResumeBGM(void) {
     SND_BGMResume(g_SaveData.snd_bgm_id);
 }
 
@@ -779,7 +779,7 @@ MATCH static u8 Area_ColonySpawnTrail(s32 x1, s32 y1, s32 x2, s32 y2) {
 }
 
 /* func_801F5324 */
-MATCH static void Area_DoNothing(void) {
+MATCH void Area_DoNothing(void) {
 }
 
 /* func_801F532C */

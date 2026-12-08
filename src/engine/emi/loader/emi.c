@@ -188,6 +188,16 @@ MATCH void EMI_ReadToc(void) {
 MATCH void EMI_LoadToRam(void) {
     s32* completed_entries;
 
+    if (DECOMP_EMI_LOAD_ENTRY(g_EmiLoadArg, g_EmiStream.first_word, g_EmiBytesLeft) != 0) {
+        if (g_EmiBytesLeft > EMI_SECTOR_SIZE) {
+            g_EmiBytesLeft -= EMI_SECTOR_SIZE;
+        } else {
+            g_EmiBytesLeft = 0;
+        }
+        g_EmiStream.step += 1;
+        return;
+    }
+
     EMI_SectorCopy();
     completed_entries  = &g_EmiStream.step;
     *completed_entries = *completed_entries + 1;

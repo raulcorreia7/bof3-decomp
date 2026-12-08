@@ -269,4 +269,23 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #define FAKE_CALL_EXTRA_ARG(fn, ret, arg_type, arg) ((void)(arg), (fn)())
 #endif
 
+/* Native host runtime hooks (e.g. SYS_Main/SYS_StartLogo in boot.c, EMI_LoadToRam in emi.c):
+ * compiled out in matching PS1 builds (TARGET_PSX=1); a native host build (TARGET_PSX=0)
+ * may override any of these macros before including match.h (like PSX_ADDR in psx/mem.h). */
+#if defined(TARGET_PSX) && TARGET_PSX
+#define DECOMP_ON_FRAME_BOUNDARY()                      ((void)0)
+#define DECOMP_EMI_LOAD_ENTRY(load_arg, first_word, sz) (0)
+#define DECOMP_PLAY_LOGO_MOVIE()                        (0)
+#else
+#ifndef DECOMP_ON_FRAME_BOUNDARY
+#define DECOMP_ON_FRAME_BOUNDARY() ((void)0)
+#endif
+#ifndef DECOMP_EMI_LOAD_ENTRY
+#define DECOMP_EMI_LOAD_ENTRY(load_arg, first_word, sz) ((void)(load_arg), (void)(first_word), (void)(sz), 0)
+#endif
+#ifndef DECOMP_PLAY_LOGO_MOVIE
+#define DECOMP_PLAY_LOGO_MOVIE() (0)
+#endif
+#endif
+
 #endif /* MATCH_MATCH_H */

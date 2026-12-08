@@ -47,4 +47,23 @@ extern VECTOR D_801F3D80[];
 /* The sound effect ids the rising records play in turn, after the 14 points of D_801F3D80. */
 extern u16    D_801F3E60[];
 
+void Area_DragnierStart(void);
+void Area_DragnierFadeWhenSettled(void);
+void Area_DragnierWaitPanes(void);
+void Area_DragnierRestoreDrawFlags(void);
+void Area_AdvanceMode(void);
+void Area_AdvanceMode_801F2D90(void);
+void Area_AdvanceMode_801F2DB0(void);
+void Area_AdvanceMode_801F2DD0(void);
+void func_801F2DF0(void);
+void Area_PickSceneScript(void);
+void func_801F3A20(void);
+void func_801F3AB4(void);
+void func_801F3AEC(void);
+void func_801F3B24(void);
+void func_801F3BAC(void);
+void func_801F3C78(void);
+void Area_AnswerPickScript(void);
+void Area_AnswerDropIn(void);
+
 #endif

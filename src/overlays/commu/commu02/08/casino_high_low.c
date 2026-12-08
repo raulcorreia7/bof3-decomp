@@ -7,12 +7,12 @@ MATCH static void FairyCasino_UpdateHighLow(void) {
 }
 
 /* func_801D0C8C */
-MATCH static void FairyCasino_HighLowUpdateStart(void) {
+MATCH void FairyCasino_HighLowUpdateStart(void) {
     SYS_DISPATCH_BYTE(g_Commu02Event0Step0StepHandlers, D_801F294D);
 }
 
 /* func_801D0CC8 */
-MATCH static void FairyCasino_StartBGM(void) {
+MATCH void FairyCasino_StartBGM(void) {
     u8* cues;
     u8* sequences;
     u8* dest;
@@ -34,7 +34,7 @@ MATCH static void FairyCasino_StartBGM(void) {
 }
 
 /* func_801D0D54 */
-MATCH static void FairyCasino_PlayBGM(void) {
+MATCH void FairyCasino_PlayBGM(void) {
     if (EMI_IsReady() != 0) {
         SND_BGMPlay(BGM_COMMU02, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
         D_801F294D = 0;
@@ -43,12 +43,12 @@ MATCH static void FairyCasino_PlayBGM(void) {
 }
 
 /* func_801D0DA4 */
-MATCH static void FairyCasino_HighLowUpdateRound(void) {
+MATCH void FairyCasino_HighLowUpdateRound(void) {
     SYS_DISPATCH_BYTE(g_Commu02Event0Step1StepHandlers, D_801F294D);
 }
 
 /* func_801D0DE0 */
-MATCH static void FairyCasino_HighLowOpenBetWindows(void) {
+MATCH void FairyCasino_HighLowOpenBetWindows(void) {
     s8 count;
     u8 check;
 
@@ -73,7 +73,7 @@ MATCH static void FairyCasino_HighLowOpenBetWindows(void) {
 }
 
 /* func_801D0EEC */
-MATCH static void FairyCasino_HighLowWaitBetMessage(void) {
+MATCH void FairyCasino_HighLowWaitBetMessage(void) {
     FairyCasino_DrawZennyWindow(0x6E, 0x48);
     FairyCasino_DrawValueWindow(0x6E, 0x74, 1);
     if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
@@ -82,6 +82,6 @@ MATCH static void FairyCasino_HighLowWaitBetMessage(void) {
 }
 
 /* func_801D0F4C */
-MATCH static void FairyCasino_HighLowUpdateBet(void) {
+MATCH void FairyCasino_HighLowUpdateBet(void) {
     SYS_DISPATCH_BYTE(g_Commu02Event0Step1Sub2StepHandlers, D_801F294E);
 }

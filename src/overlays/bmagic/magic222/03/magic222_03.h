@@ -28,4 +28,11 @@ void BMagic_CombustionWaveRise(void);
 void BMagic_CombustionWaveWait(void);
 void Effect_CountUpByTwoAndStep(void);
 
+void BMagic_CombustionInit(void);
+void Effect_CountDownTimerQueueEffect(void);
+void BMagic_CombustionActorUpdate(void);
+void BMagic_CombustionShadowUpdate(void);
+void BMagic_CombustionSparkUpdate(void);
+void BMagic_CombustionWaveUpdate(void);
+
 #endif

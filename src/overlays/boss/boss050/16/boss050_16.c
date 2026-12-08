@@ -64,7 +64,7 @@ MATCH static void Boss_RunAttackEffect(void) {
 }
 
 /* func_800C1A08 */
-MATCH static void Boss_StartAttackEffect(void) {
+MATCH void Boss_StartAttackEffect(void) {
     PartyMember* saved;
 
     saved = (SELF(PartyMember));
@@ -76,7 +76,7 @@ MATCH static void Boss_StartAttackEffect(void) {
 }
 
 /* func_800C1A84 */
-MATCH static void Boss_StepAttackEffect(void) {
+MATCH void Boss_StepAttackEffect(void) {
     PartyMember* saved;
 
     saved = SELF(PartyMember);
@@ -86,6 +86,14 @@ MATCH static void Boss_StepAttackEffect(void) {
     }
     SELF_SET(saved);
 }
+
+/* D_800C1B34 */
+u16      g_BossEnemyScript[6]   = {0, 0x0101, 0x0404, 0x0303, 0, 0};
+/* D_800C1B40 */
+u16      g_BossEnemyActions[6]  = {0x0600, 0x0600, 0x0602, 0xFFFF, 0x0601, 0};
+/* D_800C1B4C */
+Callback g_BossModeHandlers[12] = {Boss_InitEnemyAction,  Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
+                                   Battle_EnemyUpdateHit, Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
 
 /* Shared code, placed here for link order. */
 #include "shared/Effect_PlayOnce.inc.c"

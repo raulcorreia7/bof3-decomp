@@ -21,4 +21,15 @@ extern BattleEffect D_801EF9F4[];
 /* D_801EEC04 */
 extern MagicModuleStepHandlers g_BMagicNotingModeHandlers;
 
+void BMagic_NotingStart(void);
+void Effect_NextStepOnZeroTick(void);
+void Effect_PlayOnce(void);
+void BMagic_NotingTargetUpdate(void);
+void BMagic_NotingTargetStart(void);
+void Effect_EndOnZeroTick(void);
+void BMagic_NotingQuadDraw(void);
+void BMagic_NotingQuadPlace(void);
+void Effect_CountUpTimersByTwoNextStep(void);
+void BMagic_NotingQuadEnd(void);
+
 #endif

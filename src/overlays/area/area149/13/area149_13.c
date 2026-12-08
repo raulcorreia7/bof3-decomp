@@ -24,13 +24,13 @@ MATCH void Area_LiftCameraStart(void) {
 }
 
 /* func_801F2CB4 */
-MATCH static void Area_DrawScreenTintOp(void) {
+MATCH void Area_DrawScreenTintOp(void) {
     Area_DrawScreenTint();
 }
 
 /* Area_LiftCameraPull */
 /* func_801F2CD4 */
-MATCH static void Area_LiftCameraPull(void) {
+MATCH void Area_LiftCameraPull(void) {
     s8 value;
     u8 value2;
 
@@ -51,7 +51,7 @@ MATCH static void Area_LiftCameraPull(void) {
     Area_DrawScreenTint();
 }
 
-MATCH static void func_801F2DAC(void) {
+MATCH void func_801F2DAC(void) {
     u8* state;
 
     state  = &g_ScenarioState.sub_step;
@@ -255,7 +255,7 @@ MATCH static void Area_SceneRunEvent(void) {
 
 /* Area_LiftRideInit */
 /* func_801F36CC */
-MATCH static void Area_LiftRideInit(void) {
+MATCH void Area_LiftRideInit(void) {
     s32 y;
     s32 x;
 

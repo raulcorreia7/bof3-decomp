@@ -31,4 +31,9 @@ u32  func_801E590C(u32 mode, u32 effect_type);
 
 void Effect_SetDuration(void);
 
+void BMagic_PilferStart(void);
+void BMagic_PilferWait(void);
+void BMagic_PilferReport(void);
+void BMagic_PilferEndWhenIdle(void);
+
 #endif

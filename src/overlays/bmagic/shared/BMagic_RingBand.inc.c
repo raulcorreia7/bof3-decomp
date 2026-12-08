@@ -11,7 +11,7 @@ MATCH static void BMagic_RingBandUpdate(void) {
 
 /* Ring band mode 0: counts the start delay (byte 0x09) down; at zero copies the position of the task, sets the radius step to BMAGIC_RING_BAND_RADIUS, clears the wave height and phase and advances header.mode. */
 /* func_801EEFFC (magic055), func_801EEFFC (magic091) */
-MATCH static void BMagic_RingBandWait(void) {
+MATCH void BMagic_RingBandWait(void) {
     u8           delay;
     PartyMember* src;
     PartyMember* work;
@@ -33,7 +33,7 @@ MATCH static void BMagic_RingBandWait(void) {
 
 /* Ring band mode 1: raises the phase (byte 0x0B) by 1 and the wave height (byte 0x0A) by 2 per frame while the radius step falls by 2; at BMAGIC_RING_BAND_SHRINK_LIMIT advances header.mode. */
 /* func_801EF09C (magic055), func_801EF09C (magic091) */
-MATCH static void BMagic_RingBandShrink(void) {
+MATCH void BMagic_RingBandShrink(void) {
     u8 counter;
 
     SELF(PartyMember)->param.timer += 1;
@@ -47,7 +47,7 @@ MATCH static void BMagic_RingBandShrink(void) {
 
 /* Ring band mode 2: raises the phase by 1 and lowers the wave height by 3 per frame while the radius step falls by 2. */
 /* func_801EF124 (magic055), func_801EF124 (magic091) */
-MATCH static void BMagic_RingBandEnd(void) {
+MATCH void BMagic_RingBandEnd(void) {
     u8 count;
 
     SELF(PartyMember)->param.timer += 1;
@@ -63,7 +63,7 @@ MATCH static void BMagic_RingBandEnd(void) {
 /* Ring band mode that no mode reaches. */
 /* func_801EF1B8 (magic055), func_801EF1B8 (magic091) */
 /* func_801EF1B8 */
-MATCH static void BMagic_RingBandFade(void) {
+MATCH void BMagic_RingBandFade(void) {
     u8 timer;
 
     SELF(PartyMember)->arg.count -= 1;

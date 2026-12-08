@@ -21,4 +21,8 @@ extern PartyMemberMessages g_PartyMemberMessages[2];
 /* The image's step passes. */
 
 void func_801F3030(s32 tint);
+void UI_MessageShowParty(void);
+void Area_ShowPartyMessage1(void);
+void Area_SetSceneMode1(void);
+
 #endif

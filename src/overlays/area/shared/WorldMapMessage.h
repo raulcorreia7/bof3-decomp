@@ -3,8 +3,8 @@
  * scene event. Every change must verify every member. */
 /* func_801F2D18 (area033), func_801F2CA8 (area152) */
 typedef union WorldMapMessageRow {
-    u16 seed;
     s16 messages[16];
+    u16 seed;
 } WorldMapMessageRow;
 
 ASSERT_OFFSET(WorldMapMessageRow, seed, 0x00);

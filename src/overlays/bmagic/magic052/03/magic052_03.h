@@ -5,4 +5,8 @@
 
 #include "overlays/bmagic/bmagic.h"
 
+void BMagic_OvumStart(void);
+void BMagic_OvumSpawn(void);
+void BMagic_OvumEnd(void);
+
 #endif

@@ -6,7 +6,7 @@ static Callback s_BMagicDreamBreathMoteStepHandlers[];
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
 /* func_801EEC70 */
-MATCH static void BMagic_DreamBreathStart(void) {
+MATCH void BMagic_DreamBreathStart(void) {
     PartyMember* work;
     u32          slot;
     u8           i;

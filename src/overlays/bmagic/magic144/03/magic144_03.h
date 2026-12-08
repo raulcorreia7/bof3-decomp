@@ -45,4 +45,6 @@ void Effect_AppearAtTarget(void);
 void Effect_StepOnTickFlag(void);
 void Effect_TickCounter(void);
 
+void BMagic_WallOfFireTargetUpdate(void);
+
 #endif

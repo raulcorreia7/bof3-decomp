@@ -4,7 +4,7 @@
 #include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801F82F4 */
-MATCH static void Scene_RunCourtyardRetreat(void) {
+MATCH void Scene_RunCourtyardRetreat(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             Game_SetScriptActive();
@@ -58,7 +58,7 @@ MATCH static void Scene_RunCourtyardRetreat(void) {
 }
 
 /* func_801F8538 */
-MATCH static void Scene_RunGuardCapture(void) {
+MATCH void Scene_RunGuardCapture(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             g_ScriptVars[2] = 5;

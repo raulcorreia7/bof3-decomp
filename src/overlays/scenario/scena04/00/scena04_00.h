@@ -161,7 +161,7 @@ extern s8       g_SceneBlastTremors[];
 extern s8       g_SceneRocketTremors[];
 /* D_801FA224 */
 /* D_801FA228 */
-extern u8       g_ScenePositions;
+extern u8       g_ScenePositions[];
 /* D_801FA230 */
 extern Callback g_ScenePositionDispatch[];
 
@@ -183,5 +183,11 @@ void Scene_DispatchActor(Actor* entity);
 s32  Scene_CheckNever(void);
 s8   Scene_CheckTowerStep(s32 x, s32 y);
 s32  Scene_DispatchByPosition(s32 x, s32 y);
+
+s32  Scene_MarkTowerIntro(void* entity, void* flags);
+void Scene_BeginRocketLaunch(void);
+void Party_ResetToRyuNinaYoung(void);
+void Scene_SetPartyRyuYoungNinaYoungMomo(void);
+void Scene_ModeIdle_801FA178(void);
 
 #endif

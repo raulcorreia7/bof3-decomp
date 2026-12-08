@@ -5,7 +5,7 @@
 static void Scene_SpawnVolcanoRocks(void);
 
 /* func_801FB914 */
-MATCH static void Scene_RunGisshanBattle(void) {
+MATCH void Scene_RunGisshanBattle(void) {
     u8 slot;
 
     switch (g_ScenarioState.sub_step) {
@@ -160,7 +160,7 @@ MATCH static void Scene_SpawnVolcanoRocks(void) {
 }
 
 /* func_801FC1C4 */
-MATCH static void Scene_RunUrkanCamp(void) {
+MATCH void Scene_RunUrkanCamp(void) {
     u8* step;
 
     step = &g_ScenarioState.sub_step;

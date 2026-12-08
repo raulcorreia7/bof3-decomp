@@ -1,0 +1,25 @@
+#include "scena14_00.h"
+
+SceneActorCallback  g_SceneActorDispatch[22] ALIGNED(4) = {(SceneActorCallback)Scene_TalkNinaCamp,
+                                                           (SceneActorCallback)Scene_TalkReiCamp,
+                                                           (SceneActorCallback)Scene_TalkGarrCamp,
+                                                           (SceneActorCallback)Scene_TalkMomoCamp,
+                                                           (SceneActorCallback)Scene_TalkPecoCamp,
+                                                           (SceneActorCallback)Scene_BeginStationScroll,
+                                                           (SceneActorCallback)Scene_BeginCardKeyB,
+                                                           (SceneActorCallback)Scene_BeginCardKeyA,
+                                                           (SceneActorCallback)Scene_JoinPartyRyuAdultReiNinaAdult,
+                                                           (SceneActorCallback)Scene_SetPartyRyuAdultReiPeco,
+                                                           (SceneActorCallback)Scene_SetPartyRyuAdultMomoPeco,
+                                                           (SceneActorCallback)Party_SwapToWhelp,
+                                                           (SceneActorCallback)Party_JoinRyuReiNinaAdult,
+                                                           (SceneActorCallback)Party_JoinRyuNinaMomoYoung,
+                                                           (SceneActorCallback)Scene_SetPartyRyuAdultGarrPeco,
+                                                           (SceneActorCallback)Scene_SetPartyRyuAdultGarrNinaAdult,
+                                                           (SceneActorCallback)Party_JoinRyuReiSaved,
+                                                           (SceneActorCallback)Party_SwapToRyuNinaRei,
+                                                           (SceneActorCallback)Party_LoadRyuGarrPecoAdult,
+                                                           (SceneActorCallback)Scene_SetPartyRyuAdultNinaAdultRei,
+                                                           (SceneActorCallback)Party_JoinRyuReiSavedCompanion,
+                                                           (SceneActorCallback)Party_KeepOnlyRyuAdult};
+u8 g_SceneActorSlot ALIGNED(4)                          = 0x00;

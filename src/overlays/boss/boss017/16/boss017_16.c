@@ -5,6 +5,7 @@ static void Boss_EnemyScriptMode(s32 mode);
 static u8   Boss_RunBattleEvent(u32 mode);
 static void Boss_ChooseBattleEnding(void);
 static void Boss_EndBattle(void);
+extern u8   g_BossEnemyScript[];
 
 /* func_800C1804 */
 #include "overlays/boss/shared/Boss_RunMode.inc.c"
@@ -14,8 +15,7 @@ MATCH static void Boss_InitEnemyScript(void) {
     EnemyBattler* work;
 
     work = g_BattleCurrentEnemy;
-    /* FAKE: retail reads D_800C1A70 as u8[]. */
-    EnemyBattler_SetScript(work, ((u8*)&D_800C1A70), Boss_EnemyScriptMode, D_800C1A94);
+    EnemyBattler_SetScript(work, g_BossEnemyScript, Boss_EnemyScriptMode, D_800C1A94);
     ACTOR_SET_MODE(BATTLE_ENEMY_MODE_STANCE);
     Script_AnimStepLoop();
 }
@@ -76,5 +76,15 @@ MATCH static void Boss_EndBattle(void) {
     Battle_ShowActorEntry(0);
 }
 
+/* D_800C1AF4 */
+
+u8       g_BossEnemyScript[36]            = {0x81, 0x01, 0x82, 0x02, 0x83, 0x03, 0x84, 0x04, 0x81, 0x01, 0x00, 0x00, 0x81, 0x01, 0x82, 0x02, 0x83, 0x03,
+                                             0x82, 0x02, 0x81, 0x01, 0x00, 0x00, 0x81, 0x01, 0x82, 0x02, 0x83, 0x03, 0x82, 0x02, 0x81, 0x01, 0x00, 0x00};
+u16      D_800C1A94[12]                   = {0x0600, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
+/* D_800C1AAC */
+Callback g_BossModeHandlers[12]           = {Boss_InitEnemyScript, Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
+                                             Boss_RunStep,         Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
+/* D_800C1ADC */
+Callback g_BossStepHandlers[6]            = {Battle_EnemyEnterStep1, Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1, Battle_EnemyUpdateRecoil, Boss_EndDefeat, Battle_EnemyRunHPChange};
 /* D_800C1AF4 */
 Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C19A4, Boss_DoNothing_800C19AC};

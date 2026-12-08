@@ -38,12 +38,12 @@ static void BMagic_WeretigerStreakDrawLine(s16 x0, s16 y0, s16 x1, s16 y1);
 static void BMagic_ProjectCell(s32 px, s32 py, AreaCell* out);
 
 /* func_801EECDC */
-MATCH static void BMagic_WeretigerNextMode(void) {
+MATCH void BMagic_WeretigerNextMode(void) {
     SELF(PartyMember)->header.mode += 1;
 }
 
 /* func_801EECFC */
-MATCH static void BMagic_WeretigerUpdate(void) {
+MATCH void BMagic_WeretigerUpdate(void) {
     BMagicWeretigerStepHandlers steps;
 
     steps = s_BMagicWeretigerStepHandlers;
@@ -270,7 +270,7 @@ MATCH static void BMagic_WeretigerReturn(void) {
 }
 
 /* func_801EF69C */
-MATCH static void BMagic_WeretigerEnd(void) {
+MATCH void BMagic_WeretigerEnd(void) {
     u8 timer;
 
     if (SELF(PartyMember)->timer != 0) {

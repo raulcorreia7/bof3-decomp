@@ -36,7 +36,7 @@ MATCH static void Area_BlackShipDrawLine(s32* pos_a, s32* pos_b, u8 shade) {
 }
 
 /* func_801F4618 */
-MATCH static void Area_AnswerStartEvent(void) {
+MATCH void Area_AnswerStartEvent(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         Scene_StartEvent(0x2B, 0);
@@ -45,7 +45,7 @@ MATCH static void Area_AnswerStartEvent(void) {
 }
 
 /* func_801F4670 */
-MATCH static void Area_AnswerStartEvent_801F4670(void) {
+MATCH void Area_AnswerStartEvent_801F4670(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         Scene_StartEvent(0x2B, 0);
@@ -53,7 +53,7 @@ MATCH static void Area_AnswerStartEvent_801F4670(void) {
     }
 }
 
-MATCH static void func_801F46CC(void) {
+MATCH void func_801F46CC(void) {
     MESSAGE_REQUEST_CLEAR();
     if (g_ScenarioState.scenario_id >= SCENARIO_DRAGNIER) {
         if (g_UIMessageChoice == 0) {
@@ -97,7 +97,7 @@ MATCH void func_801F477C(void) {
 #include "overlays/area/shared/Area_ActorWalkWhileWithinLimit.inc.c"
 
 /* func_801F4840 */
-MATCH static void Area_ActorWalkWhileWithinLimit(void) {
+MATCH void Area_ActorWalkWhileWithinLimit(void) {
     Area_WalkWhileWithinLimit(D_801F6898);
 }
 
@@ -109,7 +109,7 @@ MATCH static void Area_ActorWalkWhileWithinLimit(void) {
 #include "overlays/area/shared/Area_ResetCameraOffsetY.inc.c"
 
 /* func_801F494C */
-MATCH static void Area_SetCellCodes(void) {
+MATCH void Area_SetCellCodes(void) {
     Area_CellSetCode(15, 60, 0);
     Area_CellSetCode(16, 60, 0);
     Area_CellSetCode(15, 59, 0x51);
@@ -117,7 +117,7 @@ MATCH static void Area_SetCellCodes(void) {
 }
 
 /* func_801F49A4 */
-MATCH static void Area_SetCellCodes_801F49A4(void) {
+MATCH void Area_SetCellCodes_801F49A4(void) {
     Area_CellSetCode(15, 60, 0xC0);
     Area_CellSetCode(16, 60, 0xC0);
     Area_CellSetCode(15, 59, 0xA1);
@@ -125,7 +125,7 @@ MATCH static void Area_SetCellCodes_801F49A4(void) {
 }
 
 /* func_801F49FC */
-MATCH static void Area_SetCellCodes_801F49FC(void) {
+MATCH void Area_SetCellCodes_801F49FC(void) {
     Area_CellSetCode(28, 3, 0);
     Area_CellSetCode(29, 3, 0);
     Area_CellSetCode(31, 21, 0x50);
@@ -133,7 +133,7 @@ MATCH static void Area_SetCellCodes_801F49FC(void) {
 }
 
 /* func_801F4A54 */
-MATCH static void Area_SetCellCodes_801F4A54(void) {
+MATCH void Area_SetCellCodes_801F4A54(void) {
     Area_CellSetCode(28, 3, 0xC0);
     Area_CellSetCode(29, 3, 0xC0);
     Area_CellSetCode(32, 21, 0xA1);
@@ -141,7 +141,7 @@ MATCH static void Area_SetCellCodes_801F4A54(void) {
 }
 
 /* func_801F4AAC */
-MATCH static void Area_ClearCellCodes(void) {
+MATCH void Area_ClearCellCodes(void) {
     Area_CellSetCode(56, 71, 0);
     Area_CellSetCode(56, 72, 0);
     Area_CellSetCode(57, 71, 0);
@@ -151,7 +151,7 @@ MATCH static void Area_ClearCellCodes(void) {
 }
 
 /* func_801F4B24 */
-MATCH static void Area_BlackShipSpawnLaunch(void) {
+MATCH void Area_BlackShipSpawnLaunch(void) {
     s32           slot;
     SpawnedActor* spawned_actor;
 
@@ -226,7 +226,7 @@ MATCH void func_801F4B80(void) {
     }
 }
 
-MATCH static void func_801F4D88(void) {
+MATCH void func_801F4D88(void) {
     if (g_GameLastCellType == 1) {
         if (g_GameCellType == 4) {
             g_PartyActors[0].script_index = 0xC;

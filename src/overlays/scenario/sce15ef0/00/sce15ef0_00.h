@@ -9,4 +9,13 @@
 /* D_801D1F88 */
 
 void GFX_DrawColorFan(s32* pos, s16 origin, s32 flags);
+void Scene_Scenario15FanStart(void);
+void Scene_Scenario15FanGrow(void);
+void Scene_Scenario15FanHold(void);
+void Scene_Scenario15FanPanelsIn(void);
+void Scene_Scenario15FanPanelsOut(void);
+void Scene_Scenario15FanBeams(void);
+void Scene_Scenario15FanShrink(void);
+void Scene_Scenario15FanFade(void);
+
 #endif

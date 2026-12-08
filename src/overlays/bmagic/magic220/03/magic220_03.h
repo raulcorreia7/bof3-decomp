@@ -40,4 +40,7 @@ extern MagicModuleStepHandlers g_BMagicOverlayModeHandlers;
 
 void Effect_StepWhileTickUnderThree(void);
 
+void BMagic_GeoBreathStart(void);
+void Effect_RequestTargetOnTimerZero(void);
+
 #endif

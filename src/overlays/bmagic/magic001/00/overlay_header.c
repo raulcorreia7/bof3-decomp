@@ -1,0 +1,3 @@
+#include "magic001_00.h"
+
+MagicModule g_BMagicModule = {0x144, {{(Callback)BMagic_NueStompStart, (Callback)BMagic_NueStompEndWhenChildDone, (Callback)Effect_StartPlaying}}};

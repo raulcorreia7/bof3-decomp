@@ -19,7 +19,7 @@ static Callback                          s_BMagicPrismFlashStepHandlers[];
 #include "overlays/bmagic/shared/Effect_CopyActiveBattlerToSlot.inc.c"
 
 /* func_801EEC7C */
-MATCH static void BMagic_PrismStart(void) {
+MATCH void BMagic_PrismStart(void) {
     PartyMember* work;
     u32          index;
     PartyMember* owner;
@@ -54,7 +54,7 @@ MATCH static void BMagic_PrismStart(void) {
 }
 
 /* func_801EEF44 */
-MATCH static void BMagic_PrismEnd(void) {
+MATCH void BMagic_PrismEnd(void) {
     if (SELF(PartyMember)->param.timer == 0) {
         Battle_SelectActiveBattlerScript(4, 0);
         g_BattleEffectBattler->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;

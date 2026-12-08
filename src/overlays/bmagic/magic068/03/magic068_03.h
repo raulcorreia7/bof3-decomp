@@ -15,4 +15,15 @@ extern u16                      D_801EFCA4[][3];
 
 void func_801DE8C0(s8 index, s8 record_type, u8* text);
 
+void BMagic_ForetellStart(void);
+void BMagic_ForetellRead(void);
+void BMagic_ForetellReadWait(void);
+void BMagic_ForetellShow(void);
+void BMagic_ForetellEnd(void);
+void BMagic_ForetellOrbUpdate(void);
+void BMagic_ForetellOrbStart(void);
+void BMagic_ForetellOrbGrow(void);
+void BMagic_ForetellOrbCount(void);
+void BMagic_ForetellOrbEnd(void);
+
 #endif

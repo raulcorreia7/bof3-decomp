@@ -13,7 +13,7 @@ static void Effect_SetActiveActorMatrix(void);
 
 /* Mode entry: clears the effect slots, moves the task to the scroll target, spawns effect 0x61 and brightens the palette rows. */
 /* func_801EED18 */
-MATCH static void BMagic_GeoBreathStart(void) {
+MATCH void BMagic_GeoBreathStart(void) {
     u16* dest;
     u16* src;
     u32  slot;

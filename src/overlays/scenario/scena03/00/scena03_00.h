@@ -71,7 +71,7 @@ extern s8       g_SceneSlowTremorSteps[4];
 extern s8       g_SceneFastTremorSteps[2];
 /* D_801FD00C */
 /* D_801FD030 */
-extern u8       g_SceneWyndiaCellTriggers;
+extern u8       g_SceneWyndiaCellTriggers[];
 /* D_801FD038 */
 extern Callback g_SceneWyndiaCellHandlers[];
 
@@ -95,5 +95,55 @@ void Party_JoinNinaYoung(void);
 void Party_ResetToRyuYoung(void);
 void Scene_PromptBoumoreBurst(void);
 void Scene_RemoveNina(void);
+
+void Scene_SpawnAfterimages(void);
+void Scene_StepAfterimages(void);
+void Actor_FreePaletteFades(void);
+void Scene_FadePairStart(void);
+void Actor_Reveal(void);
+void Scene_FreePaletteFades(void);
+void Scene_InitBurstArm(void);
+void Scene_ExtendBurstArm(void);
+void Scene_WidenBurstArm(void);
+void Scene_HoldBurstArm(void);
+void Scene_SpinBurstArm(void);
+void Scene_CollapseBurstArm(void);
+void Scene_BurstStart(void);
+void Scene_BurstSpawn(void);
+void Scene_BurstWait(void);
+void Scene_InitRayEmitter(void);
+void Scene_StepRayEmitter(void);
+void Scene_ClearActor(void);
+void Scene_RayStart(void);
+void Scene_RayDraw(void);
+void Scene_ClearActor_801F85DC(void);
+void Actor_TrackFocus(void);
+void Scene_DiscGrow(void);
+void Scene_DiscPulse(void);
+void Area_ShrinkDisc(void);
+void Scene_ClearActor_801F88DC(void);
+void Scene_RunFrame(void);
+void Scene_DispatchActor(Actor* entity);
+s8   Scene_CheckWyndiaStep(s32 entry_x, s32 entry_y);
+s8   Scene_CheckWyndiaArrive(s32 x, s32 y);
+s8   Scene_CheckWyndiaCell(s32 entry_x, s32 entry_y);
+void Scene_ModeIdle(void);
+void Scene_RunMyrnegAwakening(void);
+void Scene_RunMyrnegEntry(void);
+void Scene_RunCastlePrison(void);
+void Scene_WyndiaLowerRun(void);
+void Scene_RunGenmelArrival(void);
+void Scene_RunBoumoreClimb(void);
+void Scene_RunBoumoreBurst(void);
+void Scene_RunBoumoreWarp(void);
+void Scene_WyndiaLowerBegin(void* entity, void* bits);
+void Scene_FindFirstKid(void* entity, void* flags);
+void Scene_FindSecondKid(void* entity, void* flags);
+void Scene_FindThirdKid(void* entity, void* flags);
+void Scene_FindFourthKid(void* entity, void* flags);
+void Scene_GiveFlier(void);
+void Scene_ModeIdle_801FC688(void);
+s32  Scene_BeginBoumoreClimb(void);
+s32  Scene_BeginBoumoreBurst(void);
 
 #endif

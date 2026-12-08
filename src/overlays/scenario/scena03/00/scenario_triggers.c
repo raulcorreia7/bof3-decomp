@@ -25,7 +25,7 @@ static inline void Scene_SetFlagThenContinue(void* flags, u8 bit) {
 }
 
 /* func_801FB268 */
-MATCH static void Scene_RunBoumoreBurst(void) {
+MATCH void Scene_RunBoumoreBurst(void) {
     u8  slot;
     s8  staged_index;
     s8  staged;
@@ -159,7 +159,7 @@ MATCH static void Scene_RunBoumoreBurst(void) {
 }
 
 /* func_801FB8A4 */
-MATCH static void Scene_RunBoumoreWarp(void) {
+MATCH void Scene_RunBoumoreWarp(void) {
     u8 slot;
 
     switch (g_ScenarioState.sub_step) {
@@ -470,7 +470,7 @@ MATCH static void Scene_TremorFastZ(void) {
 #include "overlays/scenario/shared/Scene_DispatchActor.inc.c"
 
 /* func_801FC4AC */
-MATCH static void Scene_WyndiaLowerBegin(void* entity, void* bits) {
+MATCH void Scene_WyndiaLowerBegin(void* entity, void* bits) {
     Game_SetScriptActive();
     SYS_SetFlag(bits, 20U);
     g_ScenarioState.step     = 4;
@@ -478,22 +478,22 @@ MATCH static void Scene_WyndiaLowerBegin(void* entity, void* bits) {
 }
 
 /* func_801FC4F4 */
-MATCH static void Scene_FindFirstKid(void* entity, void* flags) {
+MATCH void Scene_FindFirstKid(void* entity, void* flags) {
     Scene_SetFlagThenContinue(flags, 0x10);
 }
 
 /* func_801FC520 */
-MATCH static void Scene_FindSecondKid(void* entity, void* flags) {
+MATCH void Scene_FindSecondKid(void* entity, void* flags) {
     Scene_SetFlagThenContinue(flags, 0x11);
 }
 
 /* func_801FC54C */
-MATCH static void Scene_FindThirdKid(void* entity, void* flags) {
+MATCH void Scene_FindThirdKid(void* entity, void* flags) {
     Scene_SetFlagThenContinue(flags, 0x12);
 }
 
 /* func_801FC578 */
-MATCH static void Scene_FindFourthKid(void* entity, void* flags) {
+MATCH void Scene_FindFourthKid(void* entity, void* flags) {
     Scene_SetFlagThenContinue(flags, 0x13);
 }
 
@@ -509,7 +509,7 @@ MATCH static s32 Scene_EndHideSeek(void) {
 }
 
 /* func_801FC5FC */
-MATCH static void Scene_GiveFlier(void) {
+MATCH void Scene_GiveFlier(void) {
     Item_VitalAdd(VITAL_ITEM_FLIER);
     MESSAGE_START_WAIT(MSG_SCENA03_047);
     SND_BGMPause(g_SaveData.snd_bgm_id);
@@ -522,11 +522,11 @@ MATCH static void Scene_GiveFlier(void) {
 }
 
 /* func_801FC688 */
-MATCH static void Scene_ModeIdle_801FC688(void) {
+MATCH void Scene_ModeIdle_801FC688(void) {
 }
 
 /* func_801FC690 */
-MATCH static s32 Scene_BeginBoumoreClimb(void) {
+MATCH s32 Scene_BeginBoumoreClimb(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 6;
     g_ScenarioState.sub_step = 0;
@@ -534,7 +534,7 @@ MATCH static s32 Scene_BeginBoumoreClimb(void) {
 }
 
 /* func_801FC6C4 */
-MATCH static s32 Scene_BeginBoumoreBurst(void) {
+MATCH s32 Scene_BeginBoumoreBurst(void) {
     Game_SetScriptActive();
     g_ScenarioState.timer    = 30;
     g_ScenarioState.step     = 7;
@@ -543,7 +543,7 @@ MATCH static s32 Scene_BeginBoumoreBurst(void) {
 }
 
 /* func_801FC704 */
-MATCH static s8 Scene_CheckWyndiaStep(s32 entry_x, s32 entry_y) {
+MATCH s8 Scene_CheckWyndiaStep(s32 entry_x, s32 entry_y) {
     /* kept: the LOHU halfword compare matches retail; the plain u16 lvalue adds four bytes. */
     switch (g_GameArea.area_id) {
         case AREA_ID_WYNDIA_LOWER:
@@ -704,7 +704,7 @@ MATCH static s8 Scene_MountBoumoreFirstBegin(s32 entry_x, s32 entry_y) {
 #include "overlays/scenario/shared/Scene_ShowMessage.inc.c"
 
 /* func_801FCCDC */
-MATCH static s8 Scene_CheckWyndiaArrive(s32 x, s32 y) {
+MATCH s8 Scene_CheckWyndiaArrive(s32 x, s32 y) {
     if (g_GameArea.area_id == AREA_ID_MOUNT_BOUMORE_SECOND) {
         return Scene_MountBoumoreSecondBegin(x, y);
     }
@@ -729,11 +729,11 @@ MATCH static s8 Scene_MountBoumoreSecondBegin(s32 x, s32 y) {
 
 /* needs: D_801FD030 and g_SceneScenario3TestCellTriggerHandlers declarations. */
 /* func_801FCDB4 */
-MATCH static s8 Scene_CheckWyndiaCell(s32 entry_x, s32 entry_y) {
+MATCH s8 Scene_CheckWyndiaCell(s32 entry_x, s32 entry_y) {
     s8  index;
     s32 result;
 
-    index = func_801A7AD8(&g_SceneWyndiaCellTriggers, 1, entry_x, entry_y);
+    index = func_801A7AD8(g_SceneWyndiaCellTriggers, 1, entry_x, entry_y);
     if (index >= 0) {
         SYS_DISPATCH_BYTE(g_SceneWyndiaCellHandlers, index);
         result = 1;

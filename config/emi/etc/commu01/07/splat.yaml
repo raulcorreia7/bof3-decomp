@@ -7,7 +7,7 @@ segments:
     align: 4
     subsegments:
       - [0x0, .data, overlay_header]
-      - [0x4, bin, g_FairyChannelColors]
+      - [0x4, .data, overlay_data_1]
   - name: main
     type: code
     start: 0x2C
@@ -16,28 +16,7 @@ segments:
     section_order: [.rodata, .text, .data, .bss]
     subsegments:
       - [0x2C, c, fairy_scene]
-      - [0x3FB8, bin, g_FairyListMessages]
+      - [0x3FB8, .data, overlay_data_2]
       - [0x3FCC, .data, fairy_scene]
-      - [0x4004, bin, g_FairyListOptionTypes]
-      - [0x4010, bin, g_FairyOptionMessages]
-      - [0x4018, bin, g_FairyOptionLines]
-      - [0x4020, bin, g_FairyBlinkChannels]
-      - [0x4034, bin, g_FairyRoomIcons]
-      - [0x4044, bin, g_FairyCellFrames]
-      - [0x40D4, bin, g_FairyIconCluts]
-      - [0x40E0, bin, g_FairyPieces]
-      - [0x4134, bin, g_FairyMenuText]
-      - [0x41D4, bin, g_FairyOptionRows]
-      - [0x41DC, bin, g_FairyJobSlots]
-      - [0x41F4, bin, g_FairyCursorColumn]
-      - [0x41F8, bin, g_FairyCursorGridRow]
-      - [0x41FC, bin, g_FairyCursorZone]
-      - [0x4200, bin, g_FairySavedCursorColumn]
-      - [0x4204, bin, g_FairySavedCursorGridRow]
-      - [0x4208, bin, g_FairySavedCursorZone]
-      - [0x420C, bin, g_FairyMessage]
-      - [0x4210, bin, g_FairyReturnStep]
-      - [0x4214, bin, g_FairyReturnMessage]
-      - [0x4218, bin, g_FairyConfirmChoice]
-      - [0x4224, bin, g_FairyJobOrdinal]
+      - [0x4004, .data, overlay_data_3]
   - [0x4234]

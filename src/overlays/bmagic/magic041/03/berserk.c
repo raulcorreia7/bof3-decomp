@@ -16,7 +16,7 @@ static const BMagicBerserkGlowStepHandlers s_BMagicBerserkGlowStepHandlers;
 
 /* Places the effect on its battler and spawns its eight numbered parts and one mode-1 part, counting each. */
 /* func_801EECB0 */
-MATCH static void BMagic_BerserkStart(void) {
+MATCH void BMagic_BerserkStart(void) {
     PartyMember* battler;
     u8           slot;
     u8           count;
@@ -45,7 +45,7 @@ MATCH static void BMagic_BerserkStart(void) {
 }
 
 /* func_801EEE14 */
-MATCH static void BMagic_BerserkTint(void) {
+MATCH void BMagic_BerserkTint(void) {
     u8            timer;
     PartyMember** selected;
 
@@ -60,7 +60,7 @@ MATCH static void BMagic_BerserkTint(void) {
 }
 
 /* func_801EEEB4 */
-MATCH static void BMagic_BerserkBrighten(void) {
+MATCH void BMagic_BerserkBrighten(void) {
     u8 timer;
 
     g_PaletteFades[SELF(PartyMember)->arg.count].offset.r += 2;
@@ -77,7 +77,7 @@ MATCH static void BMagic_BerserkBrighten(void) {
 #include "overlays/bmagic/shared/Effect_NextStepOnWorkLastTick.inc.c"
 
 /* func_801EEFF8 */
-MATCH static void BMagic_BerserkFade(void) {
+MATCH void BMagic_BerserkFade(void) {
     g_PaletteFades[SELF(PartyMember)->arg.count].offset.r -= 2;
     g_PaletteFades[SELF(PartyMember)->arg.count].offset.g -= 1;
     g_PaletteFades[SELF(PartyMember)->arg.count].offset.b -= 1;

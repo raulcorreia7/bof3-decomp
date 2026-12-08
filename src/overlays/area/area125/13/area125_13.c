@@ -32,7 +32,7 @@ MATCH void Area_DesertBattlefieldQuadSpritesLaunch(void) {
 }
 
 /* func_801F2CD8 */
-MATCH static void Area_DesertBattlefieldQuadSpritesWait(void) {
+MATCH void Area_DesertBattlefieldQuadSpritesWait(void) {
     Actor* actor;
 
     Area_DesertBattlefieldQuadSpritesRun();
@@ -44,13 +44,13 @@ MATCH static void Area_DesertBattlefieldQuadSpritesWait(void) {
 }
 
 /* func_801F2D3C */
-MATCH static void Area_DesertBattlefieldQuadSpritesBurstStart(void) {
+MATCH void Area_DesertBattlefieldQuadSpritesBurstStart(void) {
     SELF(Actor)->timer = 150;
     SELF(Actor)->header.mode++;
 }
 
 /* func_801F2D6C */
-MATCH static void Area_DesertBattlefieldQuadSpritesBurst(void) {
+MATCH void Area_DesertBattlefieldQuadSpritesBurst(void) {
     u8 count;
 
     if (SELF(Actor)->timer % 15 == 0) {
@@ -71,13 +71,13 @@ MATCH void Area_DesertBattlefieldQuadSpritesDrain(void) {
 }
 
 /* func_801F2E58 */
-MATCH static void Area_DesertBattlefieldQuadSpritesResetScreen(void) {
+MATCH void Area_DesertBattlefieldQuadSpritesResetScreen(void) {
     SELF(Actor)->screen_x = 0;
     SELF(Actor)->screen_y = 0;
     SELF(Actor)->header.mode++;
 }
 
-MATCH static void func_801F2E7C(void) {
+MATCH void func_801F2E7C(void) {
     s16 screen_x;
     s16 screen_y;
 
@@ -109,7 +109,7 @@ MATCH static void func_801F2E7C(void) {
 }
 
 /* func_801F2F90 */
-MATCH static void Area_DesertBattlefieldQuadSpritesEnd(void) {
+MATCH void Area_DesertBattlefieldQuadSpritesEnd(void) {
     if (!(Area_DesertBattlefieldQuadSpritesRun() & BYTE_MASK)) {
         Actor_Clear();
     }
@@ -253,6 +253,6 @@ MATCH static s32 Area_DesertBattlefieldQuadSpritesRun(void) {
 #include "overlays/area/shared/Area_SpawnWeightedActor.inc.c"
 
 /* func_801F362C */
-MATCH static void Area_BattlefieldSpawnWeightedActor(void) {
+MATCH void Area_BattlefieldSpawnWeightedActor(void) {
     Area_SpawnWeightedActor();
 }

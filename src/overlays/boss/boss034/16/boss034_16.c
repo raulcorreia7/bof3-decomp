@@ -343,3 +343,5 @@ Callback g_BossSample3ModeHandlers[12] = {Boss_InitSample3Script, Battle_EnemyDo
 
 /* D_800C276C */
 Callback g_BossSample3ScriptHandlers[3] = {Boss_DoNothing_800C1E90, Boss_DoNothing_800C1E98, Boss_DoNothing_800C1EA0};
+
+u8 D_800C2778 ALIGNED(4) = 0;

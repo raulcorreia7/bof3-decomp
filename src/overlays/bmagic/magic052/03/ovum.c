@@ -14,7 +14,7 @@ static void BMagic_OvumChildUpdate(void);
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
 /* func_801EEC7C */
-MATCH static void BMagic_OvumStart(void) {
+MATCH void BMagic_OvumStart(void) {
     PartyMember* work;
 
     SELF(PartyMember)->arg.count = 8;
@@ -24,7 +24,7 @@ MATCH static void BMagic_OvumStart(void) {
 }
 
 /* func_801EECBC */
-MATCH static void BMagic_OvumSpawn(void) {
+MATCH void BMagic_OvumSpawn(void) {
     PartyMember* target;
     u8           index;
     s32          x;
@@ -53,7 +53,7 @@ MATCH static void BMagic_OvumSpawn(void) {
 }
 
 /* func_801EEE30 */
-MATCH static void BMagic_OvumEnd(void) {
+MATCH void BMagic_OvumEnd(void) {
     if (SELF(PartyMember)->timer-- == 0) {
         Battle_MarkDamaged(g_Battle.target_selector);
         g_Battle.flags |= BATTLE_STATE_EFFECT_PLAYING;

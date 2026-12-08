@@ -105,32 +105,32 @@ MATCH static void func_801F2E64(s32 phase, s32 semi_trans) {
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, 0xC);
 }
 
-MATCH static void func_801F317C(void) {
+MATCH void func_801F317C(void) {
     Scene_SetupParty(0);
 }
 
 /* func_801F319C */
-MATCH static void Area_StartEvent30(void) {
+MATCH void Area_StartEvent30(void) {
     Scene_StartEvent(0x1E, 0);
 }
 
 /* func_801F31D0 */
-MATCH static void Area_MarkActorSlot(void) {
+MATCH void Area_MarkActorSlot(void) {
     D_801F58D1 = g_CurrentActor - g_Actors;
 }
 
 /* func_801F321C */
-MATCH static void Area_MarkActorSlot_801F321C(void) {
+MATCH void Area_MarkActorSlot_801F321C(void) {
     D_801F58D0 = g_CurrentActor - g_Actors;
 }
 
 /* func_801F3268 */
-MATCH static void Area_ShowSlotEffects(void) {
+MATCH void Area_ShowSlotEffects(void) {
     g_SpawnedActors[D_801F58CE[0]].header.mode = 2;
     g_SpawnedActors[D_801F58CE[1]].header.mode = 2;
 }
 
-MATCH static void func_801F32C8(void) {
+MATCH void func_801F32C8(void) {
     D_80146BF7 = 7;
     D_80146BF8 = 2;
     D_80146BFE = 0;
@@ -138,7 +138,7 @@ MATCH static void func_801F32C8(void) {
 }
 
 /* func_801F32FC */
-MATCH static void Area_SpawnFiveActors(void) {
+MATCH void Area_SpawnFiveActors(void) {
     Actor* actor;
     Actor* saved;
     Actor* work;
@@ -170,14 +170,14 @@ static void Area_ContestPartnerPress(void);
 static void Area_ContestPlayerPress(void);
 static void func_801F47BC(void);
 
-MATCH static void func_801F3414(void) {
+MATCH void func_801F3414(void) {
     SELF(Actor)->vel.z    = D_801F5810[SELF(Actor)->param.value];
     SELF(Actor)->rotation = 3;
     SELF(Actor)->vars[1]  = 1;
     g_ScriptState->cursor -= 2;
 }
 
-MATCH static void func_801F346C(void) {
+MATCH void func_801F346C(void) {
     s8 blue;
 
     blue = SELF(Actor)->tint.delta.r;
@@ -194,7 +194,7 @@ MATCH static void func_801F346C(void) {
     }
 }
 
-MATCH static void func_801F3530(void) {
+MATCH void func_801F3530(void) {
     s32 step = !(g_FrameCount & 0x3);
 
     g_SpawnedActors[D_801F58CE[0]].vx -= step;
@@ -205,17 +205,17 @@ MATCH static void func_801F3530(void) {
 }
 
 /* func_801F35F4 */
-MATCH static void Area_RunSubStep_801F35F4(void) {
+MATCH void Area_RunSubStep_801F35F4(void) {
     SYS_DISPATCH_BYTE(D_801F5818, SELF(Actor)->vars[1]);
 }
 
-MATCH static void func_801F3638(void) {
+MATCH void func_801F3638(void) {
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_AREA, 0));
     g_ScriptState->cursor -= 2;
     SELF(Actor)->vars[1] = 1;
 }
 
-MATCH static void func_801F3680(void) {
+MATCH void func_801F3680(void) {
     if (g_GameStateIndex != GAME_REQUEST_IDLE) {
         SELF(Actor)->pos.y.fixed = g_AreaScrollTargetY;
         g_ScriptState->cursor -= 2;
@@ -224,7 +224,7 @@ MATCH static void func_801F3680(void) {
     }
 }
 
-MATCH static void func_801F36DC(void) {
+MATCH void func_801F36DC(void) {
     if (g_GameStateIndex == GAME_REQUEST_AREA_CHANGE) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x07));
     } else {
@@ -234,7 +234,7 @@ MATCH static void func_801F36DC(void) {
 }
 
 /* func_801F3740 */
-MATCH static void Area_AnswerForemanStartTest(void) {
+MATCH void Area_AnswerForemanStartTest(void) {
     s8 sel;
 
     sel = g_UIMessageChoice;
@@ -248,7 +248,7 @@ MATCH static void Area_AnswerForemanStartTest(void) {
 }
 
 /* func_801F3790 */
-MATCH static void Area_AnswerForemanReady(void) {
+MATCH void Area_AnswerForemanReady(void) {
     s8 sel;
 
     sel = g_UIMessageChoice;
@@ -489,11 +489,11 @@ MATCH static void Area_ContestRunPhase(void) {
 }
 
 /* func_801F40C4 */
-MATCH static void Area_DoNothing(void) {
+MATCH void Area_DoNothing(void) {
 }
 
 /* func_801F40CC */
-MATCH static void Area_DealPhase(void) {
+MATCH void Area_DealPhase(void) {
     u8* state;
     u8  index;
     u8  step;
@@ -539,7 +539,7 @@ MATCH static void Area_DealPhase(void) {
 }
 
 /* func_801F42F0 */
-MATCH static void Area_ContestPhasePlay(void) {
+MATCH void Area_ContestPhasePlay(void) {
     u16* timer;
 
     switch (D_801F58C3) {
@@ -574,14 +574,14 @@ MATCH static void Area_ContestPhasePlay(void) {
 }
 
 /* func_801F443C */
-MATCH static void Area_ContestPhaseMissed(void) {
+MATCH void Area_ContestPhaseMissed(void) {
     SYS_SetFlag((u8*)&D_80144ED8, 1U);
     g_SaveData.scene_event.step = 0x1E;
 }
 
 /* Clears event flag 0x41 and, in scenario 10, starts the area's party transition. */
 /* func_801F4470 */
-MATCH static void Area_ContestPhaseReached(void) {
+MATCH void Area_ContestPhaseReached(void) {
     u8* actor_id;
 
     SYS_ClearFlag(g_SaveData.scene_event_flags, 0x41);
@@ -695,7 +695,7 @@ MATCH static void Area_ContestDrawCounters(void) {
 #include "overlays/area/shared/UI_WindowDrawPanel.inc.c"
 
 /* func_801F4FCC */
-MATCH static void Area_DoNothing_801F4FCC(void) {
+MATCH void Area_DoNothing_801F4FCC(void) {
 }
 
 /* D_801F4FD4 */

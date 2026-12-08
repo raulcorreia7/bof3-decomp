@@ -5,7 +5,7 @@
 const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(91);
 
 /* func_801F2C04 */
-MATCH static s32 Area_AnswerMasterFlowerJewel(void) {
+MATCH s32 Area_AnswerMasterFlowerJewel(void) {
     if (MENU_SELECTION_IDLE()) {
         if (Item_Count(ITEM_CATEGORY_ITEM, ITEM_FLOWER_JEWEL, 0) != 0) {
             Item_Remove(ITEM_CATEGORY_ITEM, ITEM_FLOWER_JEWEL, 1, 0);
@@ -21,23 +21,23 @@ MATCH static s32 Area_AnswerMasterFlowerJewel(void) {
 
 /* Area_AnswerMasterSubStep3 */
 /* func_801F2C84 */
-MATCH static void Area_AnswerMasterSubStep3(void) {
+MATCH void Area_AnswerMasterSubStep3(void) {
     WORLD_END_ANSWER_MESSAGE(3);
 }
 
 /* Area_AnswerMasterSubStep5 */
 /* func_801F2CB4 */
-MATCH static void Area_AnswerMasterSubStep5(void) {
+MATCH void Area_AnswerMasterSubStep5(void) {
     WORLD_END_ANSWER_MESSAGE(5);
 }
 
 /* func_801F2CE4 */
-MATCH static void Area_AnswerMasterFarewell(void) {
+MATCH void Area_AnswerMasterFarewell(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA091_MASTER_FAREWELL);
 }
 
 /* func_801F2D28 */
-MATCH static void Area_AnswerMasterFarewell_801F2D28(void) {
+MATCH void Area_AnswerMasterFarewell_801F2D28(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA091_MASTER_FAREWELL);
 }
 
@@ -60,7 +60,7 @@ MATCH void func_801F2DB0(void) {
     SELF(Actor)->vars[1] += 1;
 }
 
-MATCH static void func_801F2E6C(void) {
+MATCH void func_801F2E6C(void) {
     if (g_Game.members[0].u.field.mode.unsigned_value == 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x00));
         SELF(Actor)->counter     = 0;
@@ -122,7 +122,7 @@ MATCH static void func_801F2ED4(u16 radius, u16 color) {
     PopMatrix();
 }
 
-MATCH static void func_801F312C(void) {
+MATCH void func_801F312C(void) {
     Actor* actor;
     u32    value;
 
@@ -145,7 +145,7 @@ MATCH static void func_801F312C(void) {
     func_801F2ED4(SELF(Actor)->counter * 0xA, 0xFF);
 }
 
-MATCH static void func_801F3228(void) {
+MATCH void func_801F3228(void) {
     Actor* task;
     s32    i;
     u8     cell;
@@ -240,7 +240,7 @@ MATCH void func_801F3318(void) {
     func_801F2ED4(300, 0xFF);
 }
 
-MATCH static void func_801F3504(void) {
+MATCH void func_801F3504(void) {
     SELF(Actor)->counter -= 1;
     if (SELF(Actor)->counter == 0) {
         g_ScriptVars[3]      = 1;

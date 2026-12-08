@@ -7,7 +7,7 @@ segments:
     align: 4
     subsegments:
       - [0x0, .data, overlay_header]
-      - [0x4, bin, D_801F6C04]
+      - [0x4, .data, overlay_data_1]
   - name: main
     type: code
     start: 0xC
@@ -16,8 +16,7 @@ segments:
     section_order: [.rodata, .text, .data, .bss]
     subsegments:
       - [0xC, c, scena18_00]
-      - [0x158, bin, g_Scenario18Handlers]
+      - [0x158, .data, overlay_data_2]
       - [0x16C, .data, scena18_00]
-      - [0x178, bin, g_SceneStateHandlers]
-      - [0x17C, bin, g_SceneActorDispatch]
+      - [0x178, .data, overlay_data_3]
   - [0x188]

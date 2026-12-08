@@ -11,4 +11,9 @@ extern BMagicRingStepHandlers g_BMagicOverlayModeHandlers;
 
 void Effect_StartPaletteFade(void);
 
+void BMagic_RestTintSet(void);
+void Effect_BrightenPalette(void);
+void BMagic_RestDim(void);
+void Effect_PlayOnce(void);
+
 #endif

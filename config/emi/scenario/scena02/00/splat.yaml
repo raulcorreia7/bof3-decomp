@@ -47,6 +47,5 @@ segments:
       - [0x3948, c, balio_sunder]
       - [0x44F0, c, cedar_woods_bunyan]
       - [0x4AC4, c, scenario_triggers]
-      - [0x766C, bin, g_PartySlotSelection]
-      - [0x7694, bin, g_SceneStateHandlers]
+      - [0x766C, .data, overlay_data]
   - [0x777C]

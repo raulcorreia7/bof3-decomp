@@ -117,4 +117,21 @@ void Area_ZubloRingFade(void);
 void Area_ZubloRingGrow(void);
 void Area_ZubloRingStart(void);
 
+void Area_SpawnType4AtLeader(void);
+void Area_AddCameraOffsetX2(void);
+void Area_SubCameraOffsetX2(void);
+void Area_ResetCameraOffsetX(void);
+void Area_SpawnType1AtLeader(void);
+void Area_AddCameraOffsetY8(void);
+void Area_SubCameraOffsetY8(void);
+void Area_SpawnType3AtMember1(void);
+void Area_SpawnType3AtMember2(void);
+void Area_ResetCameraOffsetY(void);
+void Area_SpawnType1AtMember1(void);
+void Area_SpawnType1AtMember2(void);
+void Area_BlackShipAmmoniteSpawnActorAtFocus(void);
+void Area_BlackShipAmmoniteSpawnSecondActorAtFocus(void);
+void Area_SpawnType93AtFocus(void);
+void Area_SpawnType99AtFocus(void);
+
 #endif

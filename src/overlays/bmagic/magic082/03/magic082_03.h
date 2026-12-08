@@ -40,4 +40,16 @@ extern u8 g_BMagicSteroidsGlowColors[][3];
 /* func_800AF0F8 */
 void Battle_CellAddPrims(s32 pos_x, s32 pos_y, s32* values, u8* base, u8 count, u8 size, u8 seed);
 
+void BMagic_SteroidsStart(void);
+void Effect_ReplacePaletteFade(void);
+void Effect_BrightenPalette(void);
+void Effect_NextStep(void);
+void BMagic_SteroidsFade(void);
+void Effect_CountDownAndStep(void);
+void Effect_LaunchFromRing(void);
+void BMagic_SteroidsSpikeDrop(void);
+void BMagic_SteroidsSpikeBounce(void);
+void BMagic_BuffSpikeSpin(void);
+void BMagic_BuffSpikeOrbit(void);
+
 #endif

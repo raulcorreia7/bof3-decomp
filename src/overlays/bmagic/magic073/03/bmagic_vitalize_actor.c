@@ -45,7 +45,7 @@ MATCH void BMagic_VitalizeSlotUpdate(void) {
 #include "overlays/bmagic/shared/Effect_SparkleStepBody.inc.c"
 
 /* func_801EF768 */
-MATCH static void BMagic_VitalizeSparkleUpdate(void) {
+MATCH void BMagic_VitalizeSparkleUpdate(void) {
     EFFECT_SPARKLE_STEP_BODY(BMagicVitalizeSparkleStepHandlers, s_BMagicVitalizeSparkleStepHandlers, D_801F21F0, BMAGIC_EFFECT_IN_USE);
 }
 

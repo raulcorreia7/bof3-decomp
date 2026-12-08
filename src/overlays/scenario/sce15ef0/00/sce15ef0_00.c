@@ -14,7 +14,7 @@ static void Scene_Scenario15FanDrawBeams(s16 amount);
 static void Scene_Scenario15FanDrawBeamSides(s16 x1, s16 y1, s16 radius1, u16 angle1, s16 x2, s16 y2, s16 radius2, u16 angle2);
 
 /* func_801D0C48 */
-MATCH static void Scene_Scenario15FanStart(void) {
+MATCH void Scene_Scenario15FanStart(void) {
     SELF(Actor)->pos.x.fixed = TO_COORD(48) + COORD_HALF;
     SELF(Actor)->pos.y.fixed = TO_COORD(116);
     SELF(Actor)->pos.z.fixed = TO_COORD(Area_HeightSample(SELF(Actor)->pos.x.fixed, TO_COORD(116)));
@@ -28,7 +28,7 @@ MATCH static void Scene_Scenario15FanStart(void) {
 }
 
 /* func_801D0CEC */
-MATCH static void Scene_Scenario15FanGrow(void) {
+MATCH void Scene_Scenario15FanGrow(void) {
     Actor* work = SELF(Actor);
 
     work->tint.rgb.r += 8;
@@ -44,7 +44,7 @@ MATCH static void Scene_Scenario15FanGrow(void) {
 }
 
 /* func_801D0DB0 */
-MATCH static void Scene_Scenario15FanHold(void) {
+MATCH void Scene_Scenario15FanHold(void) {
     Scene_Scenario15FanDrawTrail(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->vel.x, SELF(Actor)->tint.rgb.r);
     GFX_DrawColorFan(&SELF(Actor)->pos.x.fixed, SELF(Actor)->screen_x, 2);
 
@@ -56,7 +56,7 @@ MATCH static void Scene_Scenario15FanHold(void) {
 }
 
 /* func_801D0E5C */
-MATCH static void Scene_Scenario15FanPanelsIn(void) {
+MATCH void Scene_Scenario15FanPanelsIn(void) {
     SELF(Actor)->tint.rgb.g += 0x40;
     if ((s8)SELF(Actor)->tint.rgb.g != 0) {
         Scene_Scenario15FanDrawPanels((u8)SELF(Actor)->tint.rgb.g);
@@ -72,7 +72,7 @@ MATCH static void Scene_Scenario15FanPanelsIn(void) {
 }
 
 /* func_801D0F44 */
-MATCH static void Scene_Scenario15FanPanelsOut(void) {
+MATCH void Scene_Scenario15FanPanelsOut(void) {
     SELF(Actor)->tint.rgb.g -= 0x40;
     Scene_Scenario15FanDrawPanels(SELF(Actor)->tint.rgb.g);
     Scene_Scenario15FanDrawTrail(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->vel.x, SELF(Actor)->tint.rgb.r);
@@ -86,7 +86,7 @@ MATCH static void Scene_Scenario15FanPanelsOut(void) {
 }
 
 /* func_801D101C */
-MATCH static void Scene_Scenario15FanBeams(void) {
+MATCH void Scene_Scenario15FanBeams(void) {
     Scene_Scenario15FanDrawTrail(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->vel.x, SELF(Actor)->tint.rgb.r);
     GFX_DrawColorFan(&SELF(Actor)->pos.x.fixed, SELF(Actor)->screen_x, 2);
     Scene_Scenario15FanDrawBeams(64);
@@ -99,7 +99,7 @@ MATCH static void Scene_Scenario15FanBeams(void) {
 }
 
 /* func_801D10C4 */
-MATCH static void Scene_Scenario15FanShrink(void) {
+MATCH void Scene_Scenario15FanShrink(void) {
     if ((s16)SELF(Actor)->screen_x > 0) {
         SELF(Actor)->screen_x -= 0x10;
     }
@@ -118,7 +118,7 @@ MATCH static void Scene_Scenario15FanShrink(void) {
 }
 
 /* func_801D11B4 */
-MATCH static void Scene_Scenario15FanFade(void) {
+MATCH void Scene_Scenario15FanFade(void) {
     Scene_Scenario15FanDrawBeams(SELF(Actor)->screen_x -= 4);
 
     if (TIMER_EXPIRED(SELF(Actor)->timer)) {

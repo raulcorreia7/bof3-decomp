@@ -3,7 +3,7 @@
 /* The bet row: the three digit cells, the row cursor, and the confirm and cancel steps.
  * The split row starts after the bin that holds the function's head. */
 /* func_801D0F88 */
-MATCH static void FairyCasino_HighLowEditBet(void) {
+MATCH void FairyCasino_HighLowEditBet(void) {
     u16 input;
     s32 price;
     s32 clamped;

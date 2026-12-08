@@ -6,7 +6,7 @@ segments:
     vram: 0x801EEC00
     align: 4
     subsegments:
-      - [0x0, bin, g_BMagicModule]
+      - [0x0, .data, overlay_header]
   - name: main
     type: code
     start: 0x4
@@ -17,8 +17,12 @@ segments:
       - [0x4, .rodata, counter]
       - [0x18, c, counter]
       - [0xF70, .data, counter]
-      - [0xF74, bin, g_BMagicCounterCharacterOffsets]
-      - [0xFCC, bin, g_BMagicCounterFormOffsets]
-      - [0x1024, bin, g_BMagicCounterFormTypes]
-  - [0x103C, bin, D_801EFC3C]
+      - [0xF74, .data, overlay_data]
+  - name: tail
+    type: code
+    start: 0x103C
+    vram: 0x801EFC3C
+    align: 1
+    subsegments:
+      - [0x103C, .data, overlay_data_2]
   - [0x103D]

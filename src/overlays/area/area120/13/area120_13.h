@@ -82,4 +82,24 @@ extern u8  D_801EB748[];
 extern u8  D_801F4404[];
 extern u8  D_801F4405[];
 
+void Area_GaistSparksStart(void);
+void Area_GaistSparksGather(void);
+void Area_GaistSparksWait(void);
+void func_801F2DB0(void);
+void Area_GaistTilesCapture(void);
+void func_801F2F84(void);
+void Area_GaistTilesScatter(void);
+void func_801F3224(void);
+void Area_GaistTilesFall(void);
+void Area_GaistPulsePlace(void);
+void Area_GaistPulseWaitBattle(void);
+void func_801F3B84(void);
+void func_801F3D14(void);
+void func_801F3D94(void);
+void Area_GaistPulseStep(void);
+void func_801F3E7C(void);
+void Area_AnswerPickScript(void);
+void Area_AnswerPickScript_801F4320(void);
+void Area_AnswerTakeYourTime(void);
+
 #endif

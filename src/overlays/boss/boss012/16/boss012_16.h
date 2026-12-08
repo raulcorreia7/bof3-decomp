@@ -10,7 +10,7 @@ extern u8       g_BossAmalgamEnemyScript[];
 /* D_800C1E20 */
 extern u16      g_BossAmalgamEnemyActions[];
 /* D_800C1E64 */
-extern u8       g_BossAmalgamPaletteAnimation[];
+extern u8*      g_BossAmalgamPaletteAnimation[];
 /* D_800C1EBC */
 extern Callback g_BossAmalgamDeathStepHandlers[];
 

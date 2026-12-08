@@ -260,7 +260,7 @@ MATCH static void Scene_ShakeRocketCamera(void) {
 static s8 Scene_CheckTowerFloor(s32 x, s32 y);
 
 /* func_801F9D88 */
-MATCH static s32 Scene_MarkTowerIntro(void* entity, void* flags) {
+MATCH s32 Scene_MarkTowerIntro(void* entity, void* flags) {
     SYS_SetFlag(flags, 0);
     return 0;
 }
@@ -326,7 +326,7 @@ MATCH static s8 Scene_CheckTowerFloor(s32 x, s32 y) {
 #include "overlays/scenario/shared/Scene_DispatchByPosition.inc.c"
 
 /* func_801FA074 */
-MATCH static void Scene_BeginRocketLaunch(void) {
+MATCH void Scene_BeginRocketLaunch(void) {
     Game_SetScriptActive();
     g_ScenarioState.timer    = 0xA;
     g_ScenarioState.step     = 2;
@@ -334,7 +334,7 @@ MATCH static void Scene_BeginRocketLaunch(void) {
 }
 
 /* func_801FA0B4 */
-MATCH static void Party_ResetToRyuNinaYoung(void) {
+MATCH void Party_ResetToRyuNinaYoung(void) {
     EMI_PartyLoadArchives(CHAR_ID_RYU_YOUNG, CHAR_ID_NINA_YOUNG, CHAR_ID_MOMO, EMI_FAMILY_PL);
     g_SaveData.party.order[PARTY_ORDER_FIELD][0]  = GAME_NONE;
     D_80144F5B                                    = 255;
@@ -351,5 +351,5 @@ MATCH static void Party_ResetToRyuNinaYoung(void) {
 #include "overlays/scenario/shared/Scene_SetPartyRyuYoungNinaYoungMomo.inc.c"
 
 /* func_801FA178 */
-MATCH static void Scene_ModeIdle_801FA178(void) {
+MATCH void Scene_ModeIdle_801FA178(void) {
 }

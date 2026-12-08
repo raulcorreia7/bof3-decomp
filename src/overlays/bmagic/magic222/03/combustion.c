@@ -8,7 +8,7 @@ static Callback s_BMagicCombustionSparkStepHandlers[];
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
 /* func_801EEC70 */
-MATCH static void BMagic_CombustionInit(void) {
+MATCH void BMagic_CombustionInit(void) {
     u32  slot;
     s32  i;
     u16* dest;
@@ -55,7 +55,7 @@ MATCH static void BMagic_CombustionInit(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EEF24 */
-MATCH static void BMagic_CombustionActorUpdate(void) {
+MATCH void BMagic_CombustionActorUpdate(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(s_BMagicCombustionActorStepHandlers, SELF(PartyMember)->header.step);
     if ((SELF(PartyMember)->header.flags & 0x1) && SELF(PartyMember)->header.step != 0) {
@@ -168,7 +168,7 @@ MATCH static void BMagic_CombustionActorFade(void) {
 }
 
 /* func_801EF5A4 */
-MATCH static void BMagic_CombustionShadowUpdate(void) {
+MATCH void BMagic_CombustionShadowUpdate(void) {
     SYS_DISPATCH_BYTE(s_BMagicCombustionShadowStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Effect_SetActorMatrix();
@@ -233,7 +233,7 @@ MATCH void BMagic_DrawDarkRing(void) {
 }
 
 /* func_801EFDEC */
-MATCH static void BMagic_CombustionSparkUpdate(void) {
+MATCH void BMagic_CombustionSparkUpdate(void) {
     BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(s_BMagicCombustionSparkStepHandlers, Effect_SetActorMatrix_801F0168, BMagic_CombustionDrawSpark);
 }
 

@@ -56,4 +56,10 @@ void func_801F3020(void);
 void Area_ActorSpawnFlock(void);
 void Area_ActorStartFlying(void);
 
+void func_801F2C38(void);
+void Area_ClearCellCodes(void);
+void UI_MessageClearOnCancel(void);
+void func_801F4544(void);
+void Area_StepStreamSetDrawMode(void);
+
 #endif

@@ -10,13 +10,13 @@ MATCH static void Scene_RunRhapalaFrame(void) {
 }
 
 /* func_801F72D4 */
-MATCH static void Scene_InitRhapalaChapter(void) {
+MATCH void Scene_InitRhapalaChapter(void) {
     Scene_InitBeydStats();
     D_80146872 = 1;
 }
 
 /* func_801F7300 */
-MATCH static void Scene_ModeEnterArea(void) {
+MATCH void Scene_ModeEnterArea(void) {
     if (g_GameArea.area_id == AREA_ID_WYNDIA_CASTLE) {
         if (!SYS_TestFlag(g_SceneFlags, 3)) {
             g_ScriptVars[0] = 0;

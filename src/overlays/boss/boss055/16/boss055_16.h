@@ -28,7 +28,7 @@ extern Boss055ScriptIds D_800C1858;
 extern Pos2             D_800C34D4[];
 extern u8               D_800C34F0[];
 extern u16              D_800C34FC[];
-extern u8               D_800C352C[];
+extern u8*              D_800C352C[];
 /* D_800C35A4 */
 extern Callback         g_BossStrikeSubStepHandlers[];
 extern Callback         D_800C35AC[];
@@ -41,5 +41,9 @@ extern Callback         g_BossEffectModeHandlers[];
 
 u8 Battle_IsEnemyBlocked(void);
 u8 Battle_IsEnemyBlockedOnce(void);
+
+void Boss_InitHolocaustOverlay(void);
+void Boss_WaitHolocaustOverlay(void);
+void Boss_EndHolocaustOverlay(void);
 
 #endif

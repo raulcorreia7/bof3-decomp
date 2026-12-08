@@ -110,4 +110,29 @@ void func_801F36E8(void);
 void Area_FadeActorInit(void);
 s32  func_801F4C28(void);
 
+void Area_AdvanceActorStepOp(void);
+void Area_ExpandQuadRun(void);
+void Area_AdvanceActorStepOp_801F4108(void);
+void func_801F4128(void);
+void Area_ChoiceSetStoryFlag(void);
+void UI_MessageClearRequest(void);
+void UI_MessageClear(void);
+void Area_ClearScriptVar1Pair0(void);
+void Area_ClearScriptVar1Pair1(void);
+void Area_ClearScriptVar1Pair2(void);
+void Area_ClearScriptVar1Pair3(void);
+void Area_ZombieDragonPlaceScene(void);
+void Area_PlaceActor(void);
+void Area_PlaceActor_801F4998(void);
+void Area_PickScriptByFlags(void);
+void Area_SetFlagForSlot5Leader(void);
+void Area_RunSubStep(void);
+void Area_ReserveActorSlot(void);
+void func_801F4DC8(void);
+void func_801F4E9C(void);
+void Area_PauseBGM(void);
+void Area_ResumeBGM(void);
+void Area_ScriptWaitLowerCells(void);
+void Area_DoNothing(void);
+
 #endif

@@ -50,4 +50,7 @@ void Effect_ReplaceSlotPaletteFade(void);
 /* func_801F0454 */
 void BMagic_VitalizeEffectClear(void);
 
+void BMagic_VitalizeRunStep(void);
+void BMagic_VitalizeSparkleUpdate(void);
+
 #endif

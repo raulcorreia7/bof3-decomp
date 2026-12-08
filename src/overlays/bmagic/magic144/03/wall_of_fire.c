@@ -52,7 +52,7 @@ MATCH static void BMagic_WallOfFireInit(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EEEE0 */
-MATCH static void BMagic_WallOfFireTargetUpdate(void) {
+MATCH void BMagic_WallOfFireTargetUpdate(void) {
     BMAGIC_DISPATCH_AND_DRAW(g_BMagicWallOfFireTargetStepHandlers, BMagic_WallOfFireDrawShadow);
 }
 

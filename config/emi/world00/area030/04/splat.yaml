@@ -30,5 +30,11 @@ segments:
       - [0x12444, .data, data_801E3044]
       - [0x125E0, .data, data_801E31E0]
   # g_FishingNewRecord stays raw: C .data end alignment adds three bytes past the image.
-  - [0x12614, bin, data]
+  - name: tail
+    type: code
+    start: 0x12614
+    vram: 0x801E3214
+    align: 1
+    subsegments:
+      - [0x12614, .data, overlay_data]
   - [0x12615]

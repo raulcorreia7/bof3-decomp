@@ -19,7 +19,7 @@ static void BMagic_DispatchEffectMode(void);
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EEF34 */
-MATCH static void BMagic_CharmMoteRun(void) {
+MATCH void BMagic_CharmMoteRun(void) {
     BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(s_BMagicCharmMoteStepHandlers, BMagic_CharmMoteSetMatrix, BMagic_CharmMoteDraw);
 }
 

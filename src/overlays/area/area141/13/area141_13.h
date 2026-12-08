@@ -15,7 +15,7 @@
 extern Callback g_AreaRyuDreamTilesStepHandlers[];
 /* The angular speed of the marker ring's wave, one per row parity. */
 extern s8       D_801F47F4[];
-extern u8       D_801F4D94;
+extern u8       D_801F4D94[];
 /* The 5-byte cell-run rows at rows 2, 4 and 6 of the D_801F4D94 table; the
  * 0x7A, 0x7B and 0x7C flags retire them. */
 extern u8       D_801F4D9E[];
@@ -58,5 +58,13 @@ void Area_RyuDreamTilesPlace(void);
 void func_801F2F14(void);
 void Area_RyuDreamShadeUpStart(void);
 void func_801F36CC(void);
+
+void func_801F3A38(void);
+void UI_MessageClear(void);
+void Area_RyuDreamShadeOff(void);
+void Area_WalkToColumn69(void);
+void Area_RyuDreamUpdateShadeDown(void);
+void Area_RyuDreamUpdateShadeUp(void);
+void Area_RyuDreamInitCells(void);
 
 #endif

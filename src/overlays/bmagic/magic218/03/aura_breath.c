@@ -107,7 +107,7 @@ MATCH static void BMagic_AuraBreathDomeGrowHit(void) {
 }
 
 /* func_801EF0F0 */
-MATCH static void BMagic_AuraBreathDomeFade(void) {
+MATCH void BMagic_AuraBreathDomeFade(void) {
     u8 count;
     u8 timer;
 

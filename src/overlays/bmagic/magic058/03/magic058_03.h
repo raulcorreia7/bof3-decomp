@@ -32,4 +32,14 @@ void func_801DE8C0(s32 index, s32 record_type, u8* text);
 /* D_801F0FD4 */
 extern s8 g_BMagicSanctuaryHitFlags[];
 
+void BMagic_SanctuaryStart(void);
+void BMagic_SanctuaryMessage(void);
+void BMagic_SanctuaryEnd(void);
+void BMagic_SanctuaryRingStart(void);
+void BMagic_SanctuaryWaveExpand(void);
+void Effect_TickDownAndClear(void);
+void BMagic_SanctuaryMoteWait(void);
+void BMagic_SanctuaryMoteSlow(void);
+void BMagic_SanctuaryRippleFade(void);
+
 #endif

@@ -56,4 +56,18 @@ void func_801F3304(void);
 void Area_ActorSnapToGround(void);
 void Area_DrawActorLightPillar(void);
 
+void Area_AnswerMasterTeachReady(void);
+void Area_AnswerMasterSubStep3(void);
+void Area_AnswerMasterSubStep5(void);
+void Area_AnswerMasterFarewell(void);
+void Area_AnswerMasterFarewell_801F3A88(void);
+void UI_MessageAnswerSelect(void);
+void func_801F3AF4(void);
+void UI_MessageClearRequest(void);
+void UI_MessageClear(void);
+void Area_EnterRelayPointPortal(void);
+void Area_ActorRunAreaStep(void);
+void UI_MessageShowParty(void);
+void Area_SkipScriptIfAdultRyu(void);
+
 #endif

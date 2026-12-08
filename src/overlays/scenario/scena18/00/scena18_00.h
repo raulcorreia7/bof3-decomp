@@ -14,4 +14,12 @@ void Scene_ModeEnterArea(void);
 void Scene_ModeRun(void);
 void Scene_SelectFrameHandler1(void);
 
+void Scene_DispatchActor(Actor* entity);
+s32  Scene_Scenario18TestStepTrigger(void);
+s32  Scene_Scenario18TestArriveTrigger(void);
+void Scene_ModeIdle(void);
+void Scene_ModeIdle_801F6CEC(void);
+void Scene_SetPartyRyuYoungTeepoRei(void);
+void Scene_ModeIdle_801F6D50(void);
+
 #endif

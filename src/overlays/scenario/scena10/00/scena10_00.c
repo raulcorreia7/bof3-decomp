@@ -2310,26 +2310,26 @@ MATCH static u16 Scene_GetDockMessage(void) {
 #include "overlays/scenario/shared/Scene_DispatchActor.inc.c"
 
 /* func_801FD4A4 */
-MATCH static void Scene_SetupDockParty(void) {
+MATCH void Scene_SetupDockParty(void) {
     Game_SetScriptActive();
     Scene_SetupParty(1);
 }
 
 /* func_801FD4CC */
-MATCH static void Scene_SetupPartsParty(void) {
+MATCH void Scene_SetupPartsParty(void) {
     Game_SetScriptActive();
     Scene_SetupParty(4);
 }
 
 /* func_801FD4F4 */
-MATCH static void Scene_BeginDeisMeeting(void) {
+MATCH void Scene_BeginDeisMeeting(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 2;
     g_ScenarioState.sub_step = 0;
 }
 
 /* func_801FD528 */
-MATCH static void Scene_BeginDockBriefing(void) {
+MATCH void Scene_BeginDockBriefing(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 3;
     g_ScenarioState.sub_step = 0xA;
@@ -2337,13 +2337,13 @@ MATCH static void Scene_BeginDockBriefing(void) {
 }
 
 /* func_801FD568 */
-MATCH static void Scene_UnlockPartsHunt(Actor* actor) {
+MATCH void Scene_UnlockPartsHunt(Actor* actor) {
     SCENA10_ACTOR_START(0, 5, 0xF);
 }
 
 /* Pick up the item hidden at the actor's cell: add it to the inventory, mark its trigger and show the message. */
 /* func_801FD5C0 */
-MATCH static void Scene_PickUpItem(Actor* actor) {
+MATCH void Scene_PickUpItem(Actor* actor) {
     u8 i;
 
     i = 0;
@@ -2406,17 +2406,17 @@ MATCH static void Scene_SpawnPartsWindows(void) {
 }
 
 /* func_801FD95C */
-MATCH static void Scene_BeginShipLaunch(Actor* actor) {
+MATCH void Scene_BeginShipLaunch(Actor* actor) {
     SCENA10_ACTOR_START(0xA, 0x1E, 0x13);
 }
 
 /* func_801FD9B4 */
-MATCH static void Scene_BeginShipReturn(Actor* actor) {
+MATCH void Scene_BeginShipReturn(Actor* actor) {
     SCENA10_ACTOR_START(0xB, 0x1F, 0x13);
 }
 
 /* func_801FDA0C */
-MATCH static void Scene_AdvanceVoyageStep(Actor* actor) {
+MATCH void Scene_AdvanceVoyageStep(Actor* actor) {
     u8* state;
 
     Game_SetScriptActive();
@@ -2428,19 +2428,19 @@ MATCH static void Scene_AdvanceVoyageStep(Actor* actor) {
 }
 
 /* func_801FDA74 */
-MATCH static void Scene_MarkVoyageFlag(void) {
+MATCH void Scene_MarkVoyageFlag(void) {
     SYS_SetFlag(g_SceneFlags, 25U);
 }
 
 /* func_801FDA9C */
-MATCH static void Scene_BeginCaveTrigger(void) {
+MATCH void Scene_BeginCaveTrigger(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 0xA;
     g_ScenarioState.sub_step = 1;
 }
 
 /* func_801FDAD4 */
-MATCH static void Scene_BeginGaistTalk(void) {
+MATCH void Scene_BeginGaistTalk(void) {
     *SELF(s8) = 0;
     Game_SetScriptActive();
     g_ScenarioState.step     = 0xD;
@@ -2449,7 +2449,7 @@ MATCH static void Scene_BeginGaistTalk(void) {
 
 /* Starts the scene script for the trigger cell at (x, y) in the current area; returns 1 when one starts. */
 /* func_801FDB14 */
-MATCH static s8 Scene_Scenario10TestStepTrigger(s32 x, s32 y) {
+MATCH s8 Scene_Scenario10TestStepTrigger(s32 x, s32 y) {
     u8 i;
 
     if (g_GameAreaId == AREA_ID_STEEL_BEACH && g_GameCellType == 1 && !SYS_TestFlag(g_SceneFlags, 0x10) && x <= TO_COORD(4) && (u32)(FIX_INT(y) - 0x6B) < 4) {
@@ -2526,7 +2526,7 @@ MATCH static s8 Scene_Scenario10TestStepTrigger(s32 x, s32 y) {
 }
 
 /* func_801FE00C */
-MATCH static s8 Scene_Scenario10TestArriveTrigger(s32 x, s32 y) {
+MATCH s8 Scene_Scenario10TestArriveTrigger(s32 x, s32 y) {
     if (g_GameAreaId == AREA_ID_JUNK_TOWN) {
         if (SYS_TestFlag(g_SceneFlags, 8) && SYS_TestFlag(g_SceneFlags, 9) == 0 && y >= TO_COORD(48) && (u32)(FIX_INT(x) - 28) < 5) {
             Game_SetScriptActive();
@@ -2577,12 +2577,12 @@ MATCH static u8 Scene_HasGarr(void) {
 }
 
 /* func_801FE314 */
-MATCH static void Scene_JoinPartyRyuAdultGarrNinaAdult(void) {
+MATCH void Scene_JoinPartyRyuAdultGarrNinaAdult(void) {
     SCENE_SET_PARTY_NO_RESTAGE(CHAR_ID_RYU_ADULT, CHAR_ID_GARR, CHAR_ID_NINA_ADULT);
 }
 
 /* func_801FE360 */
-MATCH static void Party_LoadRyuMomo(void) {
+MATCH void Party_LoadRyuMomo(void) {
     u8 i;
 
     for (i = 0; i < g_Game.party_size; i++) {
@@ -2595,17 +2595,17 @@ MATCH static void Party_LoadRyuMomo(void) {
 }
 
 /* func_801FE3F8 */
-MATCH static void Party_JoinNinaAdult(void) {
+MATCH void Party_JoinNinaAdult(void) {
     Party_MemberJoin(CHAR_ID_NINA_ADULT);
 }
 
 /* func_801FE418 */
-MATCH static void Party_JoinMomo(void) {
+MATCH void Party_JoinMomo(void) {
     Party_MemberJoin(CHAR_ID_MOMO);
 }
 
 /* func_801FE438 */
-MATCH static void Party_RestoreSavedMembers(void) {
+MATCH void Party_RestoreSavedMembers(void) {
     u8 ids[PARTY_SLOT_COUNT];
     u8 slot;
 
@@ -2624,7 +2624,7 @@ MATCH static void Party_RestoreSavedMembers(void) {
 #include "overlays/scenario/shared/Scene_RebuildRyuGarrParty.inc.c"
 
 /* func_801FE5B0 */
-MATCH static void Party_RemoveMomo(void) {
+MATCH void Party_RemoveMomo(void) {
     g_SaveData.characters[g_CharSlot[5]].party_flags &= 254;
     Party_MemberRemove(CHAR_ID_MOMO);
     Party_LoadPalettes();
@@ -2634,7 +2634,7 @@ MATCH static void Party_RemoveMomo(void) {
 #include "overlays/scenario/shared/Scene_RemoveMomo.inc.c"
 
 /* func_801FE63C */
-MATCH static void Party_KeepOnlyRyuAdult(void) {
+MATCH void Party_KeepOnlyRyuAdult(void) {
     u8 ids[PARTY_SLOT_COUNT];
     u8 slot;
 

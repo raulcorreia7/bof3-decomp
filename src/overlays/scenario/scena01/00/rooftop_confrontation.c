@@ -7,7 +7,7 @@
 
 /* The Wyndia rooftop confrontation: the shop hand-off, the party-size choice and the escape route. */
 /* func_801FA24C */
-MATCH static void Scene_RooftopConfrontationRun(void) {
+MATCH void Scene_RooftopConfrontationRun(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             if (COORD_INT(g_Game.members[0].pos.x) == 0x1B && COORD_INT(g_Game.members[0].pos.y) < 0x24) {

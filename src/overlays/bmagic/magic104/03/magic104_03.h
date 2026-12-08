@@ -14,4 +14,11 @@ extern Offset2 g_BMagicSiroccoTargetOffsets[];
 /* D_801F08F0 */
 /* The step handlers the draw step dispatches. */
 
+void BMagic_SiroccoStart(void);
+void BMagic_SiroccoWaitFirstRing(void);
+void BMagic_SiroccoSecondRing(void);
+void BMagic_SiroccoEnd(void);
+void BMagic_SiroccoWhirl(void);
+void BMagic_SiroccoBurst(void);
+
 #endif

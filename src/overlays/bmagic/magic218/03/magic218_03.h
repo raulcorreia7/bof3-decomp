@@ -17,4 +17,6 @@ extern s8 D_801EF790[];
 /* func_801EEEE4 */
 void BMagic_AuraBreathDomeStart(void);
 
+void BMagic_AuraBreathDomeFade(void);
+
 #endif

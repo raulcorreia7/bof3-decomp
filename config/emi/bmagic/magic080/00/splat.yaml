@@ -9,7 +9,7 @@ segments:
     align: 4
     section_order: [.data, .text, .rodata, .bss]
     subsegments:
-      - [0x0, bin, g_BMagicModule]
+      - [0x0, .data, overlay_header]
       - [0x4, c, recall]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data
@@ -18,6 +18,5 @@ segments:
     vram: 0x801EF124
     align: 4
     subsegments:
-      - [0x524, bin, D_801EF124]
-      - [0x53C, bin, D_801EF13C]
+      - [0x524, .data, overlay_data]
   - [0x558]

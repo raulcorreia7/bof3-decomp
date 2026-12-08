@@ -200,7 +200,7 @@ MATCH static void Boss_RunCastOverlayMode(void) {
 #include "overlays/boss/shared/Boss_UpdateSubStep.inc.c"
 
 /* func_800C1F44 */
-MATCH static void Boss_InitCastOverlay(void) {
+MATCH void Boss_InitCastOverlay(void) {
     SELF(Actor)->param.value = 0;
     SELF(Actor)->timer       = 0;
     Script_Select(1);
@@ -210,7 +210,7 @@ MATCH static void Boss_InitCastOverlay(void) {
 }
 
 /* func_800C1FA4 */
-MATCH static void Boss_StepCastOverlay(void) {
+MATCH void Boss_StepCastOverlay(void) {
     Script_AnimStepLoop();
     Area_AddActor();
     if (g_Battle.flags & BATTLE_STATE_EFFECT_PLAYING) {
@@ -219,7 +219,7 @@ MATCH static void Boss_StepCastOverlay(void) {
 }
 
 /* func_800C2000 */
-MATCH static void Boss_ResetEffect(void) {
+MATCH void Boss_ResetEffect(void) {
     Effect_Reset();
 }
 

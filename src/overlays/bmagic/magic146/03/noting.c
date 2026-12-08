@@ -16,7 +16,7 @@ MATCH static void BMagic_NotingRun(void) {
 }
 
 /* func_801EED18 */
-MATCH static void BMagic_NotingStart(void) {
+MATCH void BMagic_NotingStart(void) {
     PartyMember* owner;
     u16*         dest;
     u16*         src;
@@ -75,12 +75,12 @@ MATCH static void BMagic_NotingStart(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF090 */
-MATCH static void BMagic_NotingTargetUpdate(void) {
+MATCH void BMagic_NotingTargetUpdate(void) {
     SYS_DISPATCH_TASK(g_BMagicNotingTargetStepHandlers, step, g_Self);
 }
 
 /* func_801EF0D4 */
-MATCH static void BMagic_NotingTargetStart(void) {
+MATCH void BMagic_NotingTargetStart(void) {
     PartyMember* battler;
     PartyMember* task;
     PartyMember* owner;
@@ -123,10 +123,10 @@ MATCH static void BMagic_NotingQuadUpdate(void) {
 }
 
 /* func_801EF340 */
-MATCH static void BMagic_NotingQuadDraw(void){BMAGIC_DISPATCH_AND_CALL_RUNNING(g_BMagicNotingQuadStepHandlers, Effect_DrawTexturedQuad)}
+MATCH void BMagic_NotingQuadDraw(void){BMAGIC_DISPATCH_AND_CALL_RUNNING(g_BMagicNotingQuadStepHandlers, Effect_DrawTexturedQuad)}
 
 /* func_801EF3B8 */
-MATCH static void BMagic_NotingQuadPlace(void) {
+MATCH void BMagic_NotingQuadPlace(void) {
     PartyMember* battler;
     PartyMember* member;
 
@@ -152,7 +152,7 @@ MATCH static void BMagic_NotingQuadPlace(void) {
 #include "overlays/bmagic/shared/Effect_CountUpTimersByTwoNextStep.inc.c"
 
 /* func_801EF58C */
-MATCH static void BMagic_NotingQuadEnd(void) {
+MATCH void BMagic_NotingQuadEnd(void) {
     PartyMember* work;
     PartyMember* active;
     u8           count;

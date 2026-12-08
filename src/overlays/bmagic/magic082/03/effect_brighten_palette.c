@@ -6,12 +6,12 @@ static Callback s_BMagicSteroidsRingStepHandlers[];
 #include "overlays/bmagic/shared/Effect_BrightenPalette.inc.c"
 
 /* func_801EF0C4 */
-MATCH static void Effect_NextStep(void) {
+MATCH void Effect_NextStep(void) {
     BMagic_AdvanceEffectStep(2);
 }
 
 /* func_801EF10C */
-MATCH static void BMagic_SteroidsFade(void) {
+MATCH void BMagic_SteroidsFade(void) {
     u8  timer;
     u32 slot;
 
@@ -221,12 +221,12 @@ MATCH static void BMagic_SteroidsSpikeUpdate(void) {
 #include "overlays/bmagic/shared/BMagic_BuffSpikeSteps.inc.c"
 
 /* func_801EFEF4 */
-MATCH static void BMagic_SteroidsSpikeDrop(void) {
+MATCH void BMagic_SteroidsSpikeDrop(void) {
     BMAGIC_BUFF_SPIKE_DROP_BODY(BMagic_BuffSpikeDrawGlow, BMagic_BuffSpikeDraw);
 }
 
 /* func_801EFFE8 */
-MATCH static void BMagic_SteroidsSpikeBounce(void) {
+MATCH void BMagic_SteroidsSpikeBounce(void) {
     BMAGIC_BUFF_SPIKE_BOUNCE_BODY(BMagic_BuffSpikeDrawGlow, BMagic_BuffSpikeDraw);
 }
 

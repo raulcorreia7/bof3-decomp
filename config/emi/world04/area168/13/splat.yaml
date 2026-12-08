@@ -21,5 +21,12 @@ segments:
     align: 1
     subalign: 1
     subsegments:
-      - [0x1F2C, bin, area168_13_payload]
+      - [0x1F2C, .data, overlay_data]
+  - name: tail
+    type: code
+    start: 0x239C
+    vram: 0x801F4F9C
+    align: 2
+    subsegments:
+      - [0x239C, .data, overlay_data_tail]
   - [0x239E]

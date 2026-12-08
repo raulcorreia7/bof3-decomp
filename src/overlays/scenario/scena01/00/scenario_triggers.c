@@ -7,7 +7,7 @@
 #include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801FCEC0 */
-MATCH static void Scene_RunCabinRest(void) {
+MATCH void Scene_RunCabinRest(void) {
     s32 party_size;
 
     switch (g_ScenarioState.sub_step) {
@@ -159,16 +159,16 @@ MATCH static void Scene_RunCabinRest(void) {
 MATCH void Scene_SeedLeadActor(s32 script_id){ACTOR_SEED_PARTY_SLOT(0, g_ScenePartySeedIds, 6, script_id + 112)}
 
 /* func_801FD444 */
-MATCH static void Scene_DispatchWoodsActor(Actor* record) {
+MATCH void Scene_DispatchWoodsActor(Actor* record) {
     g_SceneWoodsActorHandlers[record->callback_index](record, &D_80144E90);
 }
 
 /* func_801FD484 */
-MATCH static void Scene_ModeIdle_801FD484(void) {
+MATCH void Scene_ModeIdle_801FD484(void) {
 }
 
 /* func_801FD48C */
-MATCH static void Scene_BeginCubsScene(void) {
+MATCH void Scene_BeginCubsScene(void) {
     if (SYS_TestFlag(g_SceneFlags, 20) == 0) {
         *g_ScriptVars = 0;
         Game_SetScriptActive();
@@ -179,7 +179,7 @@ MATCH static void Scene_BeginCubsScene(void) {
 }
 
 /* func_801FD4F0 */
-MATCH static void Scene_BeginCabinRest(void) {
+MATCH void Scene_BeginCabinRest(void) {
     Game_SetScriptActive();
     g_ScriptVars[1]          = 0;
     g_ScriptVars[2]          = 0;
@@ -188,7 +188,7 @@ MATCH static void Scene_BeginCabinRest(void) {
 }
 
 /* func_801FD534 */
-MATCH static void Scene_BeginNightRest(void) {
+MATCH void Scene_BeginNightRest(void) {
     Game_SetScriptActive();
     g_ScenarioState.sub_step = 5;
     g_ScriptVars[1]          = 0;
@@ -197,7 +197,7 @@ MATCH static void Scene_BeginNightRest(void) {
 }
 
 /* func_801FD57C */
-MATCH static void Scene_BeginCabinShop(void) {
+MATCH void Scene_BeginCabinShop(void) {
     Game_SetScriptActive();
     g_ScenarioState.sub_step = 2;
     g_ScriptVars[1]          = 0;
@@ -206,7 +206,7 @@ MATCH static void Scene_BeginCabinShop(void) {
 }
 
 /* func_801FD5C4 */
-MATCH static void Scene_BeginHouseShop(void) {
+MATCH void Scene_BeginHouseShop(void) {
     Game_SetScriptActive();
     g_ScenarioState.sub_step = 2;
     g_ScriptVars[1]          = 0;
@@ -215,7 +215,7 @@ MATCH static void Scene_BeginHouseShop(void) {
 }
 
 /* func_801FD60C */
-MATCH static void Scene_StartMcneilTalk(Actor* actor) {
+MATCH void Scene_StartMcneilTalk(Actor* actor) {
     Game_SetScriptActive();
     g_ScriptVars[0]        = 10;
     g_ScriptVars[1]        = 0;
@@ -232,7 +232,7 @@ MATCH static void Scene_StartMcneilTalk(Actor* actor) {
 }
 
 /* func_801FD6CC */
-MATCH static void Scene_PromptMcneilTalk(Actor* actor) {
+MATCH void Scene_PromptMcneilTalk(Actor* actor) {
     Game_SetScriptActive();
     actor->header.mode     = 4;
     actor->move_timer      = 0;
@@ -246,7 +246,7 @@ MATCH static void Scene_PromptMcneilTalk(Actor* actor) {
 }
 
 /* func_801FD788 */
-MATCH static void Scene_StartGuardTalk(Actor* actor) {
+MATCH void Scene_StartGuardTalk(Actor* actor) {
     Game_SetScriptActive();
     actor->header.mode     = 4;
     actor->script_cursor   = 0;
@@ -261,7 +261,7 @@ MATCH static void Scene_StartGuardTalk(Actor* actor) {
 }
 
 /* func_801FD84C */
-MATCH static void Scene_ResumeGuardTalk(Actor* actor) {
+MATCH void Scene_ResumeGuardTalk(Actor* actor) {
     Game_SetScriptActive();
     actor->header.mode     = 4;
     actor->script_cursor   = 0;
@@ -276,27 +276,27 @@ MATCH static void Scene_ResumeGuardTalk(Actor* actor) {
 }
 
 /* func_801FD8F8 */
-MATCH static void Scene_SelectConfirmChoice(void) {
+MATCH void Scene_SelectConfirmChoice(void) {
     g_ScriptVars[0] = 0x64;
 }
 
 /* func_801FD90C */
-MATCH static void Scene_SelectSecondChoice(void) {
+MATCH void Scene_SelectSecondChoice(void) {
     g_ScriptVars[0] = 0x66;
 }
 
 /* func_801FD920 */
-MATCH static void Scene_SelectThirdChoice(void) {
+MATCH void Scene_SelectThirdChoice(void) {
     g_ScriptVars[0] = 0x67;
 }
 
 /* func_801FD934 */
-MATCH static void Scene_SelectFourthChoice(void) {
+MATCH void Scene_SelectFourthChoice(void) {
     g_ScriptVars[0] = 0x68;
 }
 
 /* func_801FD948 */
-MATCH static void Scene_EnterInnerCave(void) {
+MATCH void Scene_EnterInnerCave(void) {
     Game_SetScriptActive();
     g_ScenarioState.sub_step = 40;
     SCRIPT_VARS_CLEAR_ALL();
@@ -304,7 +304,7 @@ MATCH static void Scene_EnterInnerCave(void) {
 }
 
 /* func_801FD9A0 */
-MATCH static void Scene_BeginHouseRest(void) {
+MATCH void Scene_BeginHouseRest(void) {
     Game_SetScriptActive();
     g_ScriptVars[1]          = 0;
     g_ScriptVars[2]          = 0;
@@ -313,7 +313,7 @@ MATCH static void Scene_BeginHouseRest(void) {
 }
 
 /* func_801FD9E4 */
-MATCH static void Scene_BeginShopRest(void) {
+MATCH void Scene_BeginShopRest(void) {
     Game_SetScriptActive();
     g_ScenarioState.sub_step = 5;
     g_ScriptVars[1]          = 0;
@@ -322,19 +322,19 @@ MATCH static void Scene_BeginShopRest(void) {
 }
 
 /* func_801FDA2C */
-MATCH static void Scene_DepartToFarm(void) {
+MATCH void Scene_DepartToFarm(void) {
     Game_SetScriptActive();
     g_ScenarioState.sub_step = 0xF;
     g_ScenarioState.step     = 0xB;
 }
 
 /* func_801FDA64 */
-MATCH static s32 Scene_CheckNever(void) {
+MATCH s32 Scene_CheckNever(void) {
     return 0;
 }
 
 /* func_801FDA6C */
-MATCH static s32 Scene_StartPositionEvent(s32 x, s32 y) {
+MATCH s32 Scene_StartPositionEvent(s32 x, s32 y) {
     if (g_GameArea.area_id == AREA_ID_CEDAR_WOODS_HOUSE_BEFORE_NUE) {
         if (SYS_TestFlag(g_SceneFlags, 28) == 0 && x == TO_COORD_HALF(105) && (u32)(FIX_INT(y) - 6) < 2U) {
             Game_SetScriptActive();
@@ -443,12 +443,12 @@ MATCH static s32 Scene_StartPositionEvent(s32 x, s32 y) {
 }
 
 /* func_801FE03C */
-MATCH static s8 Scene_CheckWoodsCell(s32 x, s32 y) {
+MATCH s8 Scene_CheckWoodsCell(s32 x, s32 y) {
     SCENE_PROBE_POSITION(g_SceneWoodsCellTriggers, 2, g_SceneWoodsCellHandlers);
 }
 
 /* func_801FE0A4 */
-MATCH static s32 Scene_BunyanPlateBegin(void) {
+MATCH s32 Scene_BunyanPlateBegin(void) {
     if (SYS_TestFlag(g_SceneFlags, 3) == 0 || SYS_TestFlag(g_SceneFlags, 4)) {
         return -1;
     }
@@ -460,7 +460,7 @@ MATCH static s32 Scene_BunyanPlateBegin(void) {
 }
 
 /* func_801FE10C */
-MATCH static void Scene_InitOpeningParty(void) {
+MATCH void Scene_InitOpeningParty(void) {
     g_SaveData.characters[g_CharSlot[10]].party_flags &= ~PARTY_FLAG_JOINED;
     EMI_PartyLoadArchives(CHAR_ID_RYU_PAJAMAS, CHAR_ID_TEEPO, CHAR_ID_REI, EMI_FAMILY_PL);
     g_Game.party_size                                 = 0;
@@ -469,7 +469,7 @@ MATCH static void Scene_InitOpeningParty(void) {
 }
 
 /* func_801FE1B0 */
-MATCH static void Scene_SetPartyRyuTeepoRei(void) {
+MATCH void Scene_SetPartyRyuTeepoRei(void) {
     g_SaveData.characters[g_CharSlot[0]].character_id = CHAR_ID_RYU_YOUNG;
     EMI_PartyLoadArchives(CHAR_ID_RYU_YOUNG, CHAR_ID_TEEPO, CHAR_ID_REI, EMI_FAMILY_PL);
     g_Game.party_size = 0;
@@ -479,7 +479,7 @@ MATCH static void Scene_SetPartyRyuTeepoRei(void) {
 }
 
 /* func_801FE224 */
-MATCH static void Party_JoinRei(void) {
+MATCH void Party_JoinRei(void) {
     Party_MemberJoin(CHAR_ID_REI);
 }
 

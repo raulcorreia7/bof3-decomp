@@ -72,4 +72,8 @@ s32  Area_TestStepHooks(s32 handler_x, s32 handler_y);
 void func_801F53E4(void);
 void func_801F8850(void);
 
+void Area_StartEvent32(void);
+void Area_StartEvent32Step1(void);
+void Area_DesertMapInit(void);
+
 #endif

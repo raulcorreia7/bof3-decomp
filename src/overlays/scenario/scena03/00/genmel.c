@@ -3,7 +3,7 @@
 #include "menu/save_data.h"
 
 /* func_801FA34C */
-MATCH static void Scene_RunGenmelArrival(void) {
+MATCH void Scene_RunGenmelArrival(void) {
     u8 slot;
 
     switch (g_ScenarioState.sub_step) {
@@ -193,7 +193,7 @@ MATCH static void Scene_RunGenmelArrival(void) {
 }
 
 /* func_801FABA8 */
-MATCH static void Scene_RunBoumoreClimb(void) {
+MATCH void Scene_RunBoumoreClimb(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {

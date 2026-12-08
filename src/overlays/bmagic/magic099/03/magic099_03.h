@@ -64,4 +64,10 @@ static inline void BMagic_OrbitProjectionStep(s32 depth) {
     }
 }
 
+void BMagic_MyollnirStart(void);
+void BMagic_MyollnirFadeOut(void);
+void BMagic_MyollnirWaitChildren(void);
+void Effect_BrightenPalette(void);
+void BMagic_MyollnirEnd(void);
+
 #endif

@@ -27,7 +27,7 @@ static const BMagicAstralWarpImageStepHandlers s_BMagicAstralWarpImageStepHandle
 #include "overlays/bmagic/shared/Effect_CopyActiveBattlerToSlot.inc.c"
 
 /* func_801EEC98 */
-MATCH static void BMagic_AstralWarpStart(void) {
+MATCH void BMagic_AstralWarpStart(void) {
     PartyMember* work;
     u32          index;
     u8           i;
@@ -63,7 +63,7 @@ MATCH static void BMagic_AstralWarpStart(void) {
 #include "overlays/bmagic/shared/Effect_ReleaseActiveBattlerOnTickerZero.inc.c"
 
 /* func_801EEFD8 */
-MATCH static void BMagic_AstralWarpEnd(void) {
+MATCH void BMagic_AstralWarpEnd(void) {
     u16* flags;
 
     func_800AFC54();

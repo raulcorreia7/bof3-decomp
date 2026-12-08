@@ -19,4 +19,37 @@
 /* The menu audio call and the shared request helper. */
 /* The four hand-off bytes the request table selects. */
 
+void Fairy_AnswerWaitForNightfall(void);
+void Fairy_AnswerReplayScene(void);
+void FairyMusician_AnswerPlaySongs(void);
+void FairyCopyShop_AnswerGiveItem(void);
+void FairyCopyShop_AnswerConfirmItem(void);
+void FairyCopyShop_AnswerChooseOther(void);
+void FairyCasino_AnswerPlayGames(void);
+void FairyCasino_AnswerHighLowRulesKnown(void);
+void FairyCasino_AnswerHighLowRulesUnderstood(void);
+void FairyCasino_AnswerHighLowKeepPlaying(void);
+void FairyCasino_AnswerGameChoice(void);
+void FairyCasino_AnswerNumbersRulesNeeded(void);
+void FairyCasino_AnswerNumbersRulesUnderstood(void);
+void FairyCasino_AnswerNumbersGiveUp(void);
+void FairyCasino_AnswerNumbersPlayAgain(void);
+void FairyCasino_AnswerPickNumbersInvite(void);
+void FairyCasino_AnswerPickNumbersRulesRemembered(void);
+void FairyCasino_AnswerPickNumbersRulesUnderstood(void);
+void FairyCasino_AnswerPickNumbersTryAgain(void);
+void FairyFortuneTeller_AnswerPreviousLifeName(void);
+void FairyCasino_AnswerHighLowPlayAgain(void);
+void FairyNickname_AnswerHelpNicknames(void);
+void FairyNickname_AnswerWhoGivesNicknames(void);
+void FairyNickname_AnswerThinkNewNickname(void);
+void FairyNickname_AnswerLikeNickname(void);
+void FairyNickname_AnswerKeepMakingNicknames(void);
+void Fairy_AnswerKnowsWhatToDo(void);
+void UI_MessageAnswerSet(void);
+void FairySinger_AnswerHearSong(void);
+void Area_QueueSelectEffect(void);
+void Area_PinActorToScrollX(void);
+void func_801F32D8(void);
+
 #endif

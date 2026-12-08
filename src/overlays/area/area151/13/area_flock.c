@@ -22,7 +22,7 @@ MATCH static void Area_UpdateMode_801F4538(void) {
  * the compiler must assume may alias the cell. */
 #include "overlays/area/shared/Area_StartCellActor.inc.c"
 
-MATCH static void func_801F457C(void) {
+MATCH void func_801F457C(void) {
     AREA_START_CELL_ACTOR(D_801F4D04, D_801F4D05)
 }
 

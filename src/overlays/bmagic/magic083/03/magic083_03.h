@@ -39,4 +39,12 @@ extern RGBU8 g_BMagicShieldRingTints[];
 /* func_801EFE54 */
 void BMagic_ShieldGemDispatch(void);
 
+void BMagic_ShieldBattlerUpdate(void);
+void BMagic_ShieldGemUpdate(void);
+void Effect_LaunchFromRing(void);
+void BMagic_ShieldGemRise(void);
+void BMagic_ShieldGemFall(void);
+void BMagic_ShieldGemSpinUp(void);
+void BMagic_ShieldGemOrbit(void);
+
 #endif

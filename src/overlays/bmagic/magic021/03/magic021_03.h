@@ -33,4 +33,19 @@ extern BMagicBonebreakStepHandlers g_BMagicBonebreakStepHandlers;
 /* D_801EEC10 */
 extern const BMagicBonebreakSequenceStepHandlers g_BMagicBonebreakHitStepHandlers;
 
+void BMagic_BonebreakStart(void);
+void Effect_ReleaseActiveBattlerOnTickerZero(void);
+void Effect_StartPlaying(void);
+void Effect_SetDuration(void);
+void BMagic_BonebreakSpawn(void);
+void BMagic_BonebreakWaitScript(void);
+void BMagic_BonebreakFade(void);
+void BMagic_BonebreakWaitTick(void);
+void Effect_End(void);
+void BMagic_BonebreakUpdateStep(void);
+void BMagic_BonebreakMoteUpdate(void);
+void BMagic_BonebreakMoteLaunch(void);
+void Effect_CountUpByTwoAndStep(void);
+void BMagic_BonebreakEffectEnd(void);
+
 #endif

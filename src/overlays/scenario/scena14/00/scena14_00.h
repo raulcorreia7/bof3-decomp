@@ -57,4 +57,30 @@ void Scene_RunEdenFlashback(void);
 /* func_801FA9C8 */
 void Scene_RunTeepoFight(void);
 
+void Scene_DispatchActor(Actor* entity);
+s8   Scene_Scenario14TestStepTrigger(s32 x, s32 y);
+s8   Scene_Scenario14TestArriveTrigger(s32 x, s32 y);
+void Scene_TalkNinaCamp(void);
+void Scene_TalkReiCamp(void);
+void Scene_TalkGarrCamp(void);
+void Scene_TalkMomoCamp(void);
+void Scene_TalkPecoCamp(void);
+void Scene_BeginStationScroll(void);
+void Scene_BeginCardKeyB(void* entity);
+void Scene_BeginCardKeyA(void* entity);
+void Scene_JoinPartyRyuAdultReiNinaAdult(void);
+void Scene_SetPartyRyuAdultReiPeco(void);
+void Scene_SetPartyRyuAdultMomoPeco(void);
+void Party_SwapToWhelp(void);
+void Party_JoinRyuReiNinaAdult(void);
+void Party_JoinRyuNinaMomoYoung(void);
+void Scene_SetPartyRyuAdultGarrPeco(void);
+void Scene_SetPartyRyuAdultGarrNinaAdult(void);
+void Party_JoinRyuReiSaved(void);
+void Party_SwapToRyuNinaRei(void);
+void Party_LoadRyuGarrPecoAdult(void);
+void Scene_SetPartyRyuAdultNinaAdultRei(void);
+void Party_JoinRyuReiSavedCompanion(void);
+void Party_KeepOnlyRyuAdult(void);
+
 #endif

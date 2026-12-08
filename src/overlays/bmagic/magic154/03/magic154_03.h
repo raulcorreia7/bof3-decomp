@@ -10,4 +10,8 @@ extern BMagicRingStepHandlers g_BMagicOverlayModeHandlers;
 
 void Effect_SetDuration(void);
 
+void BMagic_MightyChopStart(void);
+void BMagic_MightyChopThrow(void);
+void BMagic_MightyChopEnd(void);
+
 #endif

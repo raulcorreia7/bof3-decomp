@@ -29,4 +29,11 @@ extern BattleEffect               D_801F00A0[];
 /* The sprite cell sizes the cell record picks with its low nibble: width and height. */
 extern u8 g_BMagicKyrieSpriteSizes[][2];
 
+void BMagic_KyrieOrbPlace(void);
+void BMagic_KyrieOrbEmit(void);
+void BMagic_KyrieOrbHold(void);
+void Effect_TickOnZeroTick(void);
+void BMagic_KyrieOrbUpdate(void);
+void BMagic_KyrieMoteUpdate(void);
+
 #endif

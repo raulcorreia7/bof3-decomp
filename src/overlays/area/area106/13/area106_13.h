@@ -42,4 +42,12 @@ extern u8 D_801F3F34[][4][3];
 extern s16 D_1F800034_S16;
 extern s16 D_1F800036_S16;
 
+void Area_TidalCavesInnerRingStart(void);
+void func_801F2CB4(void);
+void Area_TidalCavesInnerRingTurn(void);
+void Area_TidalCavesInnerRingHold(void);
+void func_801F38E8(void);
+void Area_PlaceByFlags(void);
+void Area_PlaceByFlagPair(void);
+
 #endif

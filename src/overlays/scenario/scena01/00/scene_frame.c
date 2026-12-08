@@ -48,7 +48,7 @@ MATCH static void Scene_UpdateActorMode(void) {
 }
 
 /* func_801F73FC */
-MATCH static void Scene_InitDragonBeam(void) {
+MATCH void Scene_InitDragonBeam(void) {
     Actor* work;
     s32    height;
 
@@ -69,7 +69,7 @@ MATCH static void Scene_InitDragonBeam(void) {
 }
 
 /* func_801F7480 */
-MATCH static void Scene_BrightenDragonBeam(void) {
+MATCH void Scene_BrightenDragonBeam(void) {
     Scene_DrawDragonBeam(SELF(Actor)->timer);
     if ((g_FrameCount & 0x1) == 0) {
         Area_AddSpark();
@@ -83,7 +83,7 @@ MATCH static void Scene_BrightenDragonBeam(void) {
 }
 
 /* func_801F752C */
-MATCH static void Scene_HoldDragonBeam(void) {
+MATCH void Scene_HoldDragonBeam(void) {
     Scene_DrawDragonBeam(0xFF);
     if ((g_FrameCount & 0x1) == 0) {
         Area_AddSpark();
@@ -96,7 +96,7 @@ MATCH static void Scene_HoldDragonBeam(void) {
 }
 
 /* func_801F75C8 */
-MATCH static void Scene_FadeDragonBeam(void) {
+MATCH void Scene_FadeDragonBeam(void) {
     Scene_DrawDragonBeam(SELF(Actor)->timer);
     Area_StepSparks();
     SELF(Actor)->timer = SELF(Actor)->timer - 4;
@@ -106,7 +106,7 @@ MATCH static void Scene_FadeDragonBeam(void) {
 }
 
 /* func_801F7644 */
-MATCH static void Scene_ClearDragonBeam(void) {
+MATCH void Scene_ClearDragonBeam(void) {
     if (!(Area_StepSparks() & BYTE_MASK)) {
         Actor_Clear();
     }
@@ -245,7 +245,7 @@ MATCH static void Scene_DrawSunsetGlow(void) {
 #include "overlays/scenario/shared/Scene_RunFrame.inc.c"
 
 /* func_801F8000 */
-MATCH static void Scene_EnterCedarWoods(void) {
+MATCH void Scene_EnterCedarWoods(void) {
     Scene_RunScenario(0);
     Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_BEFORE_NUE, TO_COORD(87), TO_COORD(4), FACING_LEFT);
     *D_80144E90          = 0;
@@ -524,11 +524,11 @@ MATCH void Scene_ModeRun(void) {
 }
 
 /* func_801F8ADC */
-MATCH static void Scene_ModeIdle(void) {
+MATCH void Scene_ModeIdle(void) {
 }
 
 /* func_801F8AE4 */
-MATCH static void Scene_RunWoodsArrival(void) {
+MATCH void Scene_RunWoodsArrival(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             if (g_ScriptVars[0] == 1) {
@@ -557,7 +557,7 @@ MATCH static void Scene_RunWoodsArrival(void) {
 }
 
 /* func_801F8C0C */
-MATCH static void Scene_RunWakingCabin(void) {
+MATCH void Scene_RunWakingCabin(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             if (g_ScriptVars[0] == 2) {
@@ -634,7 +634,7 @@ MATCH static void Scene_RunWakingCabin(void) {
 }
 
 /* func_801F8F34 */
-MATCH static void Scene_RunYraallAmbush(void) {
+MATCH void Scene_RunYraallAmbush(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             Area_ScrollStartRoute(0);
@@ -821,7 +821,7 @@ MATCH static void Scene_RunYraallAmbush(void) {
 #include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801F986C */
-MATCH static void Scene_ModeIdle_801F986C(void) {
+MATCH void Scene_ModeIdle_801F986C(void) {
 }
 
 /* D_801FE29C */

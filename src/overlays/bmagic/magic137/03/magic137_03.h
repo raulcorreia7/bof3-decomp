@@ -15,4 +15,11 @@ void Effect_DispatchStep(void);
 void Effect_Drift(void);
 void Effect_TickOnTimerZero(void);
 
+void BMagic_CoronaStart(void);
+void Effect_CountDownTimerCallSelector(void);
+void BMagic_CoronaEnd(void);
+void BMagic_CoronaEnemyStart(void);
+void Effect_AddActor(void);
+void Effect_End(void);
+
 #endif

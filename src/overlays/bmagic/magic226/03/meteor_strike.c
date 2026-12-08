@@ -6,7 +6,7 @@
 static void Effect_SetActiveActorMatrix(void);
 
 /* func_801EED18 */
-MATCH static void BMagic_MeteorStrikeInit(void) {
+MATCH void BMagic_MeteorStrikeInit(void) {
     u16* dest;
     u16* src;
     u32  slot;

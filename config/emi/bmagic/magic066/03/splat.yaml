@@ -6,7 +6,7 @@ segments:
     vram: 0x801EEC00
     align: 4
     subsegments:
-      - [0x0, bin, g_BMagicModule]
+      - [0x0, .data, overlay_header]
   - name: main
     type: code
     start: 0x10
@@ -16,9 +16,5 @@ segments:
     subsegments:
       - [0x10, c, tsunami]
       - [0x1464, .data, tsunami]
-      - [0x1480, bin, D_801F0080]
-      - [0x148C, bin, D_801F008C]
-      - [0x1490, bin, D_801F0090]
-      - [0x1494, bin, D_801F0094]
-      - [0x14B0, bin, D_801F00B0]
+      - [0x1480, .data, overlay_data]
   - [0x14B4]

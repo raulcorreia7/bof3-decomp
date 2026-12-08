@@ -312,7 +312,7 @@ MATCH void func_801F38C0(void) {
 #include "overlays/area/shared/Area_ShowPartyMessage1.inc.c"
 
 /* func_801F4118 */
-MATCH static void Area_SetSceneMode1(void) {
+MATCH void Area_SetSceneMode1(void) {
     g_AreaSceneMode = 1;
 }
 

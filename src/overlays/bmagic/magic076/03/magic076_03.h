@@ -34,4 +34,8 @@ void Effect_PreparePalette(void);
 void Effect_CountDownAndStep(void);
 void Effect_TickOnTimerZero(void);
 
+void BMagic_ReviveSparkLaunch(void);
+void Effect_RingSpreadRise(void);
+void Effect_RingSpreadFade(void);
+
 #endif

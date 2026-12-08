@@ -20,4 +20,8 @@ void Effect_CopyBattlerCoords(void);
 void Effect_CountDownTimerCapped(void);
 void Effect_HoldShadowStep(void);
 
+void BMagic_SacrificeInit(void);
+void BMagic_SacrificeEnd(void);
+void Effect_StartPlaying(void);
+
 #endif

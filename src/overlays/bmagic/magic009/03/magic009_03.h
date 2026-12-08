@@ -20,4 +20,10 @@ extern Vec3S32 D_801EF8B0[];
 void Effect_SetDuration(void);
 void Effect_CountUpTimersByTwoNextStep(void);
 
+void BMagic_ChlorineStart(void);
+void BMagic_ChlorineRelease(void);
+void Effect_CountDownTimerNextStep(void);
+void Effect_NextStepOnZeroTick(void);
+void BMagic_ChlorineApply(void);
+
 #endif

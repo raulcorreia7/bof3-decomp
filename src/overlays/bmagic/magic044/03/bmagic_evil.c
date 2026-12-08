@@ -4,7 +4,7 @@
 static void BMagic_EvilEyeSparkDraw(void);
 
 /* func_801F0478 */
-MATCH static void BMagic_EvilEyeSparkUpdate(void){BMAGIC_DISPATCH_AND_CALL_RUNNING(g_BMagicEvilEyeSparkStepHandlers, BMagic_EvilEyeSparkDraw)}
+MATCH void BMagic_EvilEyeSparkUpdate(void){BMAGIC_DISPATCH_AND_CALL_RUNNING(g_BMagicEvilEyeSparkStepHandlers, BMagic_EvilEyeSparkDraw)}
 
 /* func_801F04F0 */
 MATCH void BMagic_EvilEyeSparkStart(void) {

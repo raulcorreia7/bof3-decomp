@@ -17,7 +17,7 @@ MATCH static void Area_DragnierPanesUpdate(void) {
 }
 
 /* func_801F2C48 */
-MATCH static void Area_DragnierStart(void) {
+MATCH void Area_DragnierStart(void) {
     Actor* actor;
 
     actor           = SELF(Actor);
@@ -29,7 +29,7 @@ MATCH static void Area_DragnierStart(void) {
 }
 
 /* func_801F2CA4 */
-MATCH static void Area_DragnierFadeWhenSettled(void) {
+MATCH void Area_DragnierFadeWhenSettled(void) {
     if (Area_DragnierStepPanes() == 0) {
         Area_DragnierFadePanes();
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
@@ -38,14 +38,14 @@ MATCH static void Area_DragnierFadeWhenSettled(void) {
 }
 
 /* func_801F2CFC */
-MATCH static void Area_DragnierWaitPanes(void) {
+MATCH void Area_DragnierWaitPanes(void) {
     if (Area_DragnierStepPanes() == 0) {
         SELF(Actor)->header.mode += 1;
     }
 }
 
 /* func_801F2D44 */
-MATCH static void Area_DragnierRestoreDrawFlags(void) {
+MATCH void Area_DragnierRestoreDrawFlags(void) {
     Actor* actor;
 
     actor           = SELF(Actor);
@@ -54,26 +54,26 @@ MATCH static void Area_DragnierRestoreDrawFlags(void) {
 }
 
 /* func_801F2D70 */
-MATCH static void Area_AdvanceMode(void) {
+MATCH void Area_AdvanceMode(void) {
     SELF(Actor)->header.mode += 1;
 }
 
 /* func_801F2D90 */
-MATCH static void Area_AdvanceMode_801F2D90(void) {
+MATCH void Area_AdvanceMode_801F2D90(void) {
     SELF(Actor)->header.mode += 1;
 }
 
 /* func_801F2DB0 */
-MATCH static void Area_AdvanceMode_801F2DB0(void) {
+MATCH void Area_AdvanceMode_801F2DB0(void) {
     SELF(Actor)->header.mode += 1;
 }
 
 /* func_801F2DD0 */
-MATCH static void Area_AdvanceMode_801F2DD0(void) {
+MATCH void Area_AdvanceMode_801F2DD0(void) {
     SELF(Actor)->header.mode += 1;
 }
 
-MATCH static void func_801F2DF0(void) {
+MATCH void func_801F2DF0(void) {
     Actor_Clear();
     g_ScenarioState.timer = 0;
 }
@@ -335,7 +335,7 @@ MATCH static void Area_DragnierMidpoint(u8 from, u8 to, u8 dest) {
 
 /* Area_PickSceneScript */
 /* func_801F3818 */
-MATCH static void Area_PickSceneScript(void) {
+MATCH void Area_PickSceneScript(void) {
     if (SYS_TestFlag(g_SceneFlags, 23) == 0) {
         g_ScriptState->script_index = 2;
         g_ScriptState->cursor       = 0xFFFE;
@@ -374,7 +374,7 @@ MATCH static void Area_PickSceneScript(void) {
     g_ScriptState->cursor = 0xFFFE;
 }
 
-MATCH static void func_801F3A20(void) {
+MATCH void func_801F3A20(void) {
     s32 diff;
 
     diff = (TO_COORD(29) + COORD_HALF - SELF(Actor)->pos.y.fixed) >> 15;
@@ -389,19 +389,19 @@ MATCH static void func_801F3A20(void) {
     }
 }
 
-MATCH static void func_801F3AB4(void) {
+MATCH void func_801F3AB4(void) {
     if (g_Game.members[2].chr.character_id == CHAR_ID_REI) {
         g_ScriptState->cursor = (g_ScriptState->cursor + 3);
     }
 }
 
-MATCH static void func_801F3AEC(void) {
+MATCH void func_801F3AEC(void) {
     if (g_Game.members[2].chr.character_id == CHAR_ID_GARR) {
         g_ScriptState->cursor = (g_ScriptState->cursor + 3);
     }
 }
 
-MATCH static void func_801F3B24(void) {
+MATCH void func_801F3B24(void) {
     s32 diff;
 
     diff = (TO_COORD(28) - SELF(Actor)->pos.y.fixed) >> 15;
@@ -413,7 +413,7 @@ MATCH static void func_801F3B24(void) {
     g_GameFlags |= GAME_FLAG_SCROLL_LOCK;
 }
 
-MATCH static void func_801F3BAC(void) {
+MATCH void func_801F3BAC(void) {
     u8 slot;
 
     slot = Actor_FindFreeSpawned();
@@ -426,7 +426,7 @@ MATCH static void func_801F3BAC(void) {
     }
 }
 
-MATCH static void func_801F3C78(void) {
+MATCH void func_801F3C78(void) {
     Actor* work;
     u8     mode;
 
@@ -441,7 +441,7 @@ MATCH static void func_801F3C78(void) {
 }
 
 /* func_801F3CE4 */
-MATCH static void Area_AnswerPickScript(void) {
+MATCH void Area_AnswerPickScript(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_ARMED()) {
         g_ScriptVars[0] = 0x23;
@@ -452,7 +452,7 @@ MATCH static void Area_AnswerPickScript(void) {
 
 /* Area_AnswerDropIn */
 /* func_801F3D14 */
-MATCH static void Area_AnswerDropIn(void) {
+MATCH void Area_AnswerDropIn(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         g_ScriptVars[0] = 5;

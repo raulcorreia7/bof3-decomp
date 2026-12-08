@@ -23,7 +23,7 @@ MATCH static void BMagic_BenedictionTask(void) {
 }
 
 /* func_801EED8C */
-MATCH static void BMagic_BenedictionStart(void) {
+MATCH void BMagic_BenedictionStart(void) {
     u16* src;
     u16* dest;
     u16  i;
@@ -41,7 +41,7 @@ MATCH static void BMagic_BenedictionStart(void) {
 }
 
 /* func_801EEEB0 */
-MATCH static void BMagic_BenedictionSpawn(void) {
+MATCH void BMagic_BenedictionSpawn(void) {
     u8           i;
     u8           row = 0;
     u32          slot;
@@ -68,7 +68,7 @@ MATCH static void BMagic_BenedictionSpawn(void) {
 }
 
 /* func_801EEFE0 */
-MATCH static void BMagic_BenedictionWait(void) {
+MATCH void BMagic_BenedictionWait(void) {
     u8 timer;
 
     if (SELF(PartyMember)->param.timer == 0) {
@@ -114,14 +114,14 @@ MATCH static void BMagic_BenedictionDrawHalo(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF254 */
-MATCH static void BMagic_BenedictionRunStep(void) {
+MATCH void BMagic_BenedictionRunStep(void) {
     BMagicBenedictionSequenceStepHandlers handlers;
 
     BMAGIC_DISPATCH_STEP_HANDLERS(g_BMagicBenedictionRunStepHandlers, header.step);
 }
 
 /* func_801EF2CC */
-MATCH static void BMagic_BenedictionChildStart(void) {
+MATCH void BMagic_BenedictionChildStart(void) {
     u8           count;
     u8           i;
     u8           slot;
@@ -155,7 +155,7 @@ MATCH static void BMagic_BenedictionChildStart(void) {
 }
 
 /* func_801EF444 */
-MATCH static void BMagic_BenedictionMemberFadeStart(void) {
+MATCH void BMagic_BenedictionMemberFadeStart(void) {
     PartyMember* battler;
     u8           timer;
     PartyMember* work;
@@ -173,7 +173,7 @@ MATCH static void BMagic_BenedictionMemberFadeStart(void) {
 }
 
 /* func_801EF4FC */
-MATCH static void BMagic_BenedictionMemberFadeUp(void) {
+MATCH void BMagic_BenedictionMemberFadeUp(void) {
     s32 cue;
 
     g_PaletteFades[SELF(PartyMember)->timer].offset.r++;
@@ -194,7 +194,7 @@ MATCH static void BMagic_BenedictionMemberFadeUp(void) {
 
 /* Darkens the palette fade row the effect timer indexes and, when its wait runs out, frees the battler byte 0x04 names and tells the battle UI. */
 /* func_801EF688 */
-MATCH static void BMagic_BenedictionChildFade(void) {
+MATCH void BMagic_BenedictionChildFade(void) {
     u8           count;
     u8           unk04;
     PartyMember* battler;
@@ -214,7 +214,7 @@ MATCH static void BMagic_BenedictionChildFade(void) {
 }
 
 /* func_801EF7D0 */
-MATCH static void BMagic_BenedictionMemberEnd(void) {
+MATCH void BMagic_BenedictionMemberEnd(void) {
     if (SELF(PartyMember)->param.timer == 0) {
         g_BattleEffectBattler->param.timer -= 1;
         if (Battle_SlotIsBlocked(SELF(PartyMember)->pick.battler) & BYTE_MASK) {
@@ -233,7 +233,7 @@ MATCH static void BMagic_BenedictionMemberUpdate(void) {
 #include "overlays/bmagic/shared/Effect_DrawRings.inc.c"
 
 /* func_801EFA18 */
-MATCH static void BMagic_BenedictionMoteLaunch(void) {
+MATCH void BMagic_BenedictionMoteLaunch(void) {
     s32  phase;
     s32  speed;
     s16* angle_cell;

@@ -1,0 +1,21 @@
+#include "scena08_00.h"
+
+Callback g_SceneEntityDispatch[3] ALIGNED(4)     = {(Callback)Scene_BillboardEmitterInit, (Callback)Scene_BillboardEmitterRun, (Callback)Scene_BillboardEmitterEnd};
+Callback g_SceneActorModeHandlers[12] ALIGNED(4) = {
+    (Callback)Scene_SparkleStart,    (Callback)Scene_SparkleGrow,       (Callback)Scene_SparkleWait,      (Callback)Scene_SparkleShrink,    (Callback)Scene_SparkleRingTighten,
+    (Callback)Scene_SparkleRingGrow, (Callback)Scene_SmallSparkleStart, (Callback)Scene_SmallSparkleGrow, (Callback)Scene_SmallSparkleWait, (Callback)Scene_SmallSparkleRingTighten,
+    (Callback)Scene_StartRippleDisc, (Callback)Scene_SparkleRingShrink};
+Callback g_SceneBillboardModes[2] ALIGNED(4)    = {(Callback)Scene_RunActorStep, (Callback)Scene_StepSweepTrail};
+Callback g_SceneActorStepHandlers[3] ALIGNED(4) = {(Callback)Scene_SparkEmitterInit, (Callback)Scene_SparkEmitterRun, (Callback)Scene_SparkEmitterEnd};
+Callback g_SceneSweepTrailSteps[6] ALIGNED(4)   = {(Callback)Scene_StartTrailSweep,   (Callback)Scene_AdvanceTrailSweep, (Callback)Scene_ResetTrailSweep,
+                                                   (Callback)Scene_RetractTrailSweep, (Callback)Scene_HoldTrailSweep,    (Callback)Scene_FadeTrailSweep};
+void (*g_SceneAdultSparkSteps[3])(FallingSpark* spark)
+    ALIGNED(4)                                 = {(void (*)(FallingSpark* spark))Scene_SparkStepGlow, (void (*)(FallingSpark* spark))Actor_Wait, (void (*)(FallingSpark* spark))Scene_SparkStepFly};
+Callback g_SceneVignetteModes[2] ALIGNED(4)    = {(Callback)Scene_HoldMineVignette, (Callback)Scene_ClearActor};
+Callback g_SceneShadowLeapModes[10] ALIGNED(4) = {(Callback)Scene_WaitShadowLeap,   (Callback)Scene_StartShadowArc, (Callback)Scene_StepShadowWest,  (Callback)Scene_StepShadowSouth,
+                                                  (Callback)Scene_StartShadowExit,  (Callback)Scene_StepShadowExit, (Callback)Scene_StartFarmShadow, (Callback)Scene_StepFarmShadow,
+                                                  (Callback)Scene_StartMikbaShadow, (Callback)Scene_StepMikbaShadow};
+Callback g_SceneSlashLineModes[10] ALIGNED(4)  = {(Callback)Scene_InitSlashLine,  (Callback)Scene_SweepSlashLine,      (Callback)Scene_CloseSlashLine, (Callback)Scene_StepAdvanceActorMode,
+                                                  (Callback)Scene_EndSlashLine,   (Callback)Scene_ClearActor_801F9F6C, (Callback)Scene_RunFrame,       (Callback)Scene_DispatchActor,
+                                                  (Callback)Scene_CheckAdultStep, (Callback)Scene_CheckAdultArrive};
+u8       D_801FE960[4] ALIGNED(4)              = {0x00, 0x00, 0x00, 0x00};

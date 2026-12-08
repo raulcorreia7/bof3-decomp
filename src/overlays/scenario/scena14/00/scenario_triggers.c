@@ -853,39 +853,39 @@ MATCH void Scene_ModeIdle_801FB374(void) {
     g_GameStateIndex = GAME_REQUEST_MESSAGE
 
 /* func_801FB3BC */
-MATCH static void Scene_TalkNinaCamp(void) {
+MATCH void Scene_TalkNinaCamp(void) {
     SCENA14_START_AREA_MESSAGE(MSG_SCENA14_008);
 }
 
 /* func_801FB414 */
-MATCH static void Scene_TalkReiCamp(void) {
+MATCH void Scene_TalkReiCamp(void) {
     SCENA14_START_AREA_MESSAGE(MSG_SCENA14_004);
 }
 
 /* func_801FB46C */
-MATCH static void Scene_TalkGarrCamp(void) {
+MATCH void Scene_TalkGarrCamp(void) {
     SCENA14_START_AREA_MESSAGE(MSG_SCENA14_002);
 }
 
 /* func_801FB4C4 */
-MATCH static void Scene_TalkMomoCamp(void) {
+MATCH void Scene_TalkMomoCamp(void) {
     SCENA14_START_AREA_MESSAGE(MSG_SCENA14_005);
 }
 
 /* func_801FB51C */
-MATCH static void Scene_TalkPecoCamp(void) {
+MATCH void Scene_TalkPecoCamp(void) {
     SCENA14_START_AREA_MESSAGE(MSG_SCENA14_006);
 }
 
 /* func_801FB574 */
-MATCH static void Scene_BeginStationScroll(void) {
+MATCH void Scene_BeginStationScroll(void) {
     Game_SetScriptActive();
     g_ScenarioState.step     = 5;
     g_ScenarioState.sub_step = 5;
 }
 
 /* func_801FB5A8 */
-MATCH static void Scene_BeginCardKeyB(void* entity) {
+MATCH void Scene_BeginCardKeyB(void* entity) {
     Actor* actor;
 
     actor = entity;
@@ -896,7 +896,7 @@ MATCH static void Scene_BeginCardKeyB(void* entity) {
 }
 
 /* func_801FB5F8 */
-MATCH static void Scene_BeginCardKeyA(void* entity) {
+MATCH void Scene_BeginCardKeyA(void* entity) {
     Actor* actor;
 
     actor = entity;
@@ -907,7 +907,7 @@ MATCH static void Scene_BeginCardKeyA(void* entity) {
 }
 
 /* func_801FB648 */
-MATCH static s8 Scene_Scenario14TestStepTrigger(s32 x, s32 y) {
+MATCH s8 Scene_Scenario14TestStepTrigger(s32 x, s32 y) {
     s32 map_x;
     s32 map_y;
     u8  cell_count;
@@ -946,7 +946,7 @@ MATCH static s8 Scene_Scenario14TestStepTrigger(s32 x, s32 y) {
 }
 
 /* func_801FB84C */
-MATCH static s8 Scene_Scenario14TestArriveTrigger(s32 x, s32 y) {
+MATCH s8 Scene_Scenario14TestArriveTrigger(s32 x, s32 y) {
     if (g_GameAreaId == AREA_ID_RYU_DREAM_FIRST) {
         if (g_GameCellType == 0) {
             if (!SYS_TestFlag(g_SceneFlags, 21)) {
@@ -1026,7 +1026,7 @@ MATCH static s8 Scene_Scenario14TestArriveTrigger(s32 x, s32 y) {
 }
 
 /* func_801FBD2C */
-MATCH static void Scene_JoinPartyRyuAdultReiNinaAdult(void) {
+MATCH void Scene_JoinPartyRyuAdultReiNinaAdult(void) {
     EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_NINA_ADULT, CHAR_ID_REI, EMI_FAMILY_PL);
     g_Game.party_size = 0;
     Party_MemberJoin(CHAR_ID_RYU_ADULT);
@@ -1035,17 +1035,17 @@ MATCH static void Scene_JoinPartyRyuAdultReiNinaAdult(void) {
 }
 
 /* func_801FBD78 */
-MATCH static void Scene_SetPartyRyuAdultReiPeco(void) {
+MATCH void Scene_SetPartyRyuAdultReiPeco(void) {
     SCENE_SET_PARTY_NO_RESTAGE(CHAR_ID_RYU_ADULT, CHAR_ID_REI, CHAR_ID_PECO);
 }
 
 /* func_801FBDC4 */
-MATCH static void Scene_SetPartyRyuAdultMomoPeco(void) {
+MATCH void Scene_SetPartyRyuAdultMomoPeco(void) {
     SCENE_SET_PARTY_NO_RESTAGE(CHAR_ID_RYU_ADULT, CHAR_ID_MOMO, CHAR_ID_PECO);
 }
 
 /* func_801FBE10 */
-MATCH static void Party_SwapToWhelp(void) {
+MATCH void Party_SwapToWhelp(void) {
     u8 ids[3];
     u8 slot;
 
@@ -1065,7 +1065,7 @@ MATCH static void Party_SwapToWhelp(void) {
 }
 
 /* func_801FBF18 */
-MATCH static void Party_JoinRyuReiNinaAdult(void) {
+MATCH void Party_JoinRyuReiNinaAdult(void) {
     g_SaveData.characters[g_CharSlot[10]].party_flags &= 0xFE;
     EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_REI, CHAR_ID_NINA_ADULT, EMI_FAMILY_PL);
     g_Game.party_size = 0;
@@ -1076,7 +1076,7 @@ MATCH static void Party_JoinRyuReiNinaAdult(void) {
 }
 
 /* func_801FBFA8 */
-MATCH static void Party_JoinRyuNinaMomoYoung(void) {
+MATCH void Party_JoinRyuNinaMomoYoung(void) {
     EMI_PartyLoadArchives(CHAR_ID_RYU_YOUNG, CHAR_ID_NINA_YOUNG, CHAR_ID_MOMO, EMI_FAMILY_PL);
     g_Game.party_size = 0;
     Party_MemberJoin(CHAR_ID_RYU_YOUNG);
@@ -1089,7 +1089,7 @@ MATCH static void Party_JoinRyuNinaMomoYoung(void) {
 }
 
 /* func_801FC020 */
-MATCH static void Scene_SetPartyRyuAdultGarrPeco(void) {
+MATCH void Scene_SetPartyRyuAdultGarrPeco(void) {
     SCENE_SET_PARTY(CHAR_ID_RYU_ADULT, CHAR_ID_GARR, CHAR_ID_PECO);
 }
 
@@ -1097,7 +1097,7 @@ MATCH static void Scene_SetPartyRyuAdultGarrPeco(void) {
 #include "overlays/scenario/shared/Scene_SetPartyRyuAdultGarrNinaAdult.inc.c"
 
 /* func_801FC0C8 */
-MATCH static void Party_JoinRyuReiSaved(void) {
+MATCH void Party_JoinRyuReiSaved(void) {
     EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_REI, *D_80144908, EMI_FAMILY_PL);
     g_Game.party_size = 0;
     Party_MemberJoin(CHAR_ID_RYU_ADULT);
@@ -1107,7 +1107,7 @@ MATCH static void Party_JoinRyuReiSaved(void) {
 }
 
 /* func_801FC130 */
-MATCH static void Party_SwapToRyuNinaRei(void) {
+MATCH void Party_SwapToRyuNinaRei(void) {
     u8 slot;
     /* FAKE: the retail frame holds 8 bytes no statement explains. */
     FAKE_STACK_PADS(u8, 8);
@@ -1125,7 +1125,7 @@ MATCH static void Party_SwapToRyuNinaRei(void) {
 }
 
 /* func_801FC1E8 */
-MATCH static void Party_LoadRyuGarrPecoAdult(void) {
+MATCH void Party_LoadRyuGarrPecoAdult(void) {
     EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_GARR, CHAR_ID_PECO, EMI_FAMILY_PL);
     g_Game.party_size = 0;
     Party_MemberJoin(CHAR_ID_RYU_ADULT);
@@ -1136,7 +1136,7 @@ MATCH static void Party_LoadRyuGarrPecoAdult(void) {
 #include "overlays/scenario/shared/Scene_SetPartyRyuAdultNinaAdultRei.inc.c"
 
 /* func_801FC280 */
-MATCH static void Party_JoinRyuReiSavedCompanion(void) {
+MATCH void Party_JoinRyuReiSavedCompanion(void) {
     u8 slot;
     u8 character;
 
@@ -1155,7 +1155,7 @@ MATCH static void Party_JoinRyuReiSavedCompanion(void) {
 }
 
 /* func_801FC328 */
-MATCH static void Party_KeepOnlyRyuAdult(void) {
+MATCH void Party_KeepOnlyRyuAdult(void) {
     u8 ids[PARTY_SLOT_COUNT];
     u8 slot;
     u8 count;

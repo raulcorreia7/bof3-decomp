@@ -56,7 +56,7 @@ static void BMagic_EvilEyeBeamDrawThin(void);
 static void BMagic_EvilEyeBeamDrawWide(void);
 
 /* func_801EEE44 */
-MATCH static void BMagic_EvilEyeBeamUpdate(void) {
+MATCH void BMagic_EvilEyeBeamUpdate(void) {
     SYS_DISPATCH_BYTE(s_BMagicEvilEyeBeamStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->pick.variant != 0) {
         if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {

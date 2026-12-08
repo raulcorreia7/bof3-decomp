@@ -31,4 +31,10 @@ extern AreaGlowReach D_801F3328[];
 /* The first point of each glow quad: the quad spans it and the next one. */
 extern u8 D_801F334C[AREA128_GLOW_QUAD_COUNT];
 
+void func_801F2F84(void);
+void Area_AnswerStartNow(void);
+void func_801F3030(void);
+void Area_SkipIfGarr(void);
+void func_801F31D0(void);
+
 #endif

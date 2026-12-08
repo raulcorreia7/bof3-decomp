@@ -13,7 +13,7 @@ static void BMagic_BlizzardTargetCenter(void);
 static void BMagic_DrawGlowRing(void);
 
 /* func_801EEC84 */
-MATCH static void BMagic_BlizzardStart(void) {
+MATCH void BMagic_BlizzardStart(void) {
     u16* dest;
     u16* src;
     u32  i;
@@ -43,7 +43,7 @@ MATCH static void BMagic_BlizzardStart(void) {
 }
 
 /* func_801EEDD8 */
-MATCH static void BMagic_BlizzardHit(void) {
+MATCH void BMagic_BlizzardHit(void) {
     u8 timer;
 
     timer                        = SELF(PartyMember)->arg.count - 1;
@@ -65,7 +65,7 @@ static void BMagic_BlizzardShardDrawCrystal(void);
 static void BMagic_BlizzardShardDrawFan(void);
 
 /* func_801EEEE4 */
-MATCH static void BMagic_BlizzardShardUpdate(void) {
+MATCH void BMagic_BlizzardShardUpdate(void) {
     BMagicBlizzardShardStepHandlers handlers = s_BMagicBlizzardShardStepHandlers;
 
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);

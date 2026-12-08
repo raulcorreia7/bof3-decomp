@@ -7,7 +7,7 @@ static Callback s_BMagicPollenMoteStepHandlers[];
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
 /* func_801EEC70 */
-MATCH static void BMagic_PollenStart(void) {
+MATCH void BMagic_PollenStart(void) {
     PartyMember* work;
     u32          slot;
     u8           i;
@@ -39,7 +39,7 @@ MATCH static void BMagic_PollenStart(void) {
 }
 
 /* func_801EEDF8 */
-MATCH static void BMagic_PollenSounds(void) {
+MATCH void BMagic_PollenSounds(void) {
     s32 cue;
     s32 timer;
     u8  timer_next;
@@ -83,7 +83,7 @@ static void BMagic_PollenMoteDrawRing(void);
 static void BMagic_PollenMoteDrawSparks(void);
 
 /* func_801EEF4C */
-MATCH static void BMagic_PollenMoteUpdate(void) {
+MATCH void BMagic_PollenMoteUpdate(void) {
     SYS_DISPATCH_BYTE(s_BMagicPollenMoteStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.step != 0 && SELF(PartyMember)->header.flags != 0) {
         Battle_ProjectRange();

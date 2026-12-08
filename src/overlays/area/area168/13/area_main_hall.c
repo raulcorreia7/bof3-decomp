@@ -9,7 +9,7 @@ MATCH static void Area_MainHallPanelUpdate(void) {
 }
 
 /* func_801F3DB0 */
-MATCH static void Area_MainHallPanelStart(void) {
+MATCH void Area_MainHallPanelStart(void) {
     Actor* scratch;
     Actor* work;
 
@@ -28,7 +28,7 @@ MATCH static void Area_MainHallPanelStart(void) {
 }
 
 /* func_801F3E18 */
-MATCH static void Area_MainHallPanelWaitParty(void) {
+MATCH void Area_MainHallPanelWaitParty(void) {
     bool found;
     s32  i;
 
@@ -56,7 +56,7 @@ MATCH static void Area_MainHallPanelWaitParty(void) {
 }
 
 /* func_801F3F54 */
-MATCH static void Area_MainHallPanelOpen(void) {
+MATCH void Area_MainHallPanelOpen(void) {
     Actor* work;
 
     work = SELF(Actor);
@@ -69,7 +69,7 @@ MATCH static void Area_MainHallPanelOpen(void) {
 }
 
 /* func_801F3FBC */
-MATCH static void Area_MainHallPanelWaitClear(void) {
+MATCH void Area_MainHallPanelWaitClear(void) {
     bool found;
     s32  i;
 
@@ -94,7 +94,7 @@ MATCH static void Area_MainHallPanelWaitClear(void) {
 }
 
 /* func_801F40D8 */
-MATCH static void Area_MainHallPanelClose(void) {
+MATCH void Area_MainHallPanelClose(void) {
     Actor* work;
 
     work = SELF(Actor);
@@ -155,7 +155,7 @@ MATCH static void Area_MainHallCondLiftUpdate(void) {
 }
 
 /* func_801F44F4 */
-MATCH static void Area_MainHallCondLiftPlace(void) {
+MATCH void Area_MainHallCondLiftPlace(void) {
     s32  entry;
     s32  pair;
     s32  quad;
@@ -181,7 +181,7 @@ MATCH static void Area_MainHallCondLiftPlace(void) {
 }
 
 /* func_801F4634 */
-MATCH static void Area_MainHallCondLiftWait(void) {
+MATCH void Area_MainHallCondLiftWait(void) {
     u8* state;
 
     if (g_AreaSceneMode & SELF(Actor)->param.value) {
@@ -199,7 +199,7 @@ MATCH static void Area_MainHallCondLiftWait(void) {
 }
 
 /* func_801F46F8 */
-MATCH static void Area_AnswerTestKeyCard(void) {
+MATCH void Area_AnswerTestKeyCard(void) {
     u16 message;
 
     AREA168_TEST_KEY_CARD();
@@ -224,14 +224,14 @@ MATCH void func_801F4764(void) {
 #include "overlays/area/shared/UI_MessageClearRequest.inc.c"
 
 /* func_801F4848 */
-MATCH static void Area_AnswerTestKeyCard_801F4848(void) {
+MATCH void Area_AnswerTestKeyCard_801F4848(void) {
     u16 message;
 
     AREA168_TEST_KEY_CARD();
 }
 
 /* func_801F48B4 */
-MATCH static s32 Area_AnswerTestKeyCard_801F48B4(void) {
+MATCH s32 Area_AnswerTestKeyCard_801F48B4(void) {
     u16 message;
 
     if (g_UIMessageChoice == 0) {
@@ -248,7 +248,7 @@ MATCH static s32 Area_AnswerTestKeyCard_801F48B4(void) {
 }
 
 /* Draft matches; adjacent scene globals need a shared type. */
-MATCH static void func_801F4920(void) {
+MATCH void func_801F4920(void) {
     MESSAGE_REQUEST_CLEAR();
     if (g_UIMessageChoice == 0) {
         SYS_SetFlag(g_SaveData.scene_event_flags, 143U);
@@ -257,7 +257,7 @@ MATCH static void func_801F4920(void) {
 }
 
 /* func_801F4980 */
-MATCH static void Area_StartEvent3BStepA(void) {
+MATCH void Area_StartEvent3BStepA(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         Scene_StartEvent(0x3B, 0xA);
@@ -265,7 +265,7 @@ MATCH static void Area_StartEvent3BStepA(void) {
 }
 
 /* func_801F49D4 */
-MATCH static void Area_AnswerNavigatorExplain(void) {
+MATCH void Area_AnswerNavigatorExplain(void) {
     if (g_UIMessageChoice == 0) {
         g_UIMessageState.request = MSG_AREA168_NAVIGATOR_EXPLAIN;
     } else if (g_UIMessageChoice == 1) {

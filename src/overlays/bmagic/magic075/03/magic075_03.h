@@ -7,4 +7,8 @@
 
 /* The step table is the second view of the g_BMagicEffectModeHandlers base, one entry on. */
 
+void BMagic_PurifyStart(void);
+void BMagic_PurifyGlow(void);
+void BMagic_PurifyFadeDown(void);
+
 #endif

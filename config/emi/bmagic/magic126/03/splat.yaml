@@ -6,7 +6,7 @@ segments:
     vram: 0x801EEC00
     align: 4
     subsegments:
-      - [0x0, bin, g_BMagicModule]
+      - [0x0, .data, overlay_header]
   - name: main
     type: code
     start: 0x4
@@ -16,8 +16,5 @@ segments:
     subsegments:
       - [0x4, c, shadow_breath]
       - [0x265C, .data, shadow_breath]
-      - [0x26BC, bin, g_BMagicShadowBreathMotes]
-      - [0x26C0, bin, D_801F12C0]
-      - [0x26D8, bin, D_801F12D8]
-      - [0x36BC, bin, g_BMagicShadowBreathMote]
+      - [0x26BC, .data, overlay_data]
   - [0x36C0]

@@ -6,7 +6,7 @@ segments:
     vram: 0x801EEC00
     align: 4
     subsegments:
-      - [0x0, bin, g_BMagicModule]
+      - [0x0, .data, overlay_header]
   - name: main
     type: code
     start: 0x18
@@ -17,7 +17,5 @@ segments:
       - [0x18, .rodata, chlorine]
       - [0x28, c, chlorine]
       - [0xC9C, .data, chlorine]
-      - [0xCB0, bin, D_801EF8B0]
-      - [0xCB4, bin, D_801EF8B4]
-      - [0xCB8, bin, D_801EF8B8]
+      - [0xCB0, .data, overlay_data]
   - [0xCD4]

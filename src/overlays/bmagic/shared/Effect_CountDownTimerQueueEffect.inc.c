@@ -1,6 +1,6 @@
 /* Counts the timer down; at zero queues the selection sound and advances the step. */
 /* func_801EEDB0 (magic048), func_801EEE20 (magic222) */
-MATCH static void Effect_CountDownTimerQueueEffect(void) {
+MATCH void Effect_CountDownTimerQueueEffect(void) {
     PartyMember* work;
 
     work            = SELF(PartyMember);

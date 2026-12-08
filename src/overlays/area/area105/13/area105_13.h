@@ -13,4 +13,6 @@ void func_801F2C94(void);
 void func_801F2CDC(void);
 void func_801F2D38(void);
 
+void func_801F32B0(void);
+
 #endif

@@ -75,6 +75,8 @@ static inline void Boss_StartEnemyScriptAction(u8* script, EnemyScriptCallback h
         SELF(Actor)->vars[0]     = 0;                                     \
     } while (0)
 
+void Battle_EnemyRunHPChange(void);
+
 extern Callback g_BossStepHandlers[];
 extern Callback g_BossEnemyScriptModeHandlers[];
 extern Callback g_BossModeHandlers[];

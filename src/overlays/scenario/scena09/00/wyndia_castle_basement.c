@@ -3,7 +3,7 @@
 #include "menu/save_data.h"
 
 /* func_801FAE0C */
-MATCH static void Scene_RunWyndiaEscape(void) {
+MATCH void Scene_RunWyndiaEscape(void) {
     u8* request;
 
     switch (g_ScenarioState.sub_step) {
@@ -486,7 +486,7 @@ MATCH static void Scene_RunWyndiaEscape(void) {
 }
 
 /* func_801FBC78 */
-MATCH static void Scene_RunRhapalaGate(void) {
+MATCH void Scene_RunRhapalaGate(void) {
     u8* step = &g_ScenarioState.sub_step;
 
     switch (*step) {
@@ -506,7 +506,7 @@ MATCH static void Scene_RunRhapalaGate(void) {
 }
 
 /* func_801FBD0C */
-MATCH static void Scene_RunCastleTalk(void) {
+MATCH void Scene_RunCastleTalk(void) {
     u8* timer;
 
     timer = &g_ScenarioState.sub_step;

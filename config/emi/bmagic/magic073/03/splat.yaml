@@ -6,7 +6,7 @@ segments:
     vram: 0x801EEC00
     align: 4
     subsegments:
-      - [0x0, bin, g_BMagicModule]
+      - [0x0, .data, overlay_header]
   - name: main
     type: code
     start: 0x4
@@ -18,15 +18,5 @@ segments:
       - [0x28, c, vitalize]
       - [0x46C, c, bmagic_vitalize_actor]
       - [0x17E8, c, bmagic_alloc_effect]
-      - [0x19A4, bin, D_801F05A4]
-      - [0x1A44, bin, D_801F0644]
-      - [0x1A5C, bin, D_801F065C]
-      - [0x1A60, bin, D_801F0660]
-      - [0x1A64, bin, D_801F0664]
-      - [0x1A68, bin, g_BMagicEffectModeHandlers]
-      - [0x1A6C, bin, D_801F066C]
-      - [0x1A70, bin, D_801F0670]
-      - [0x1A74, bin, D_801F0674]
-      - [0x1A98, bin, D_801F0698]
-      - [0x35F0, bin, D_801F21F0]
+      - [0x19A4, .data, overlay_data]
   - [0x35F4]

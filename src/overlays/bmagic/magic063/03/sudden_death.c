@@ -77,7 +77,7 @@ MATCH void BMagic_SuddenDeathTargetRun(void) {
 }
 
 /* func_801EEFE4 */
-MATCH static void BMagic_SuddenDeathTargetStart(void) {
+MATCH void BMagic_SuddenDeathTargetStart(void) {
     PartyMember* record;
     PartyMember* target;
     PartyMember* claims;
@@ -113,7 +113,7 @@ MATCH static void BMagic_SuddenDeathTargetStart(void) {
 }
 
 /* func_801EF110 */
-MATCH static void BMagic_SuddenDeathTargetWait(void) {
+MATCH void BMagic_SuddenDeathTargetWait(void) {
     u8 timer;
 
     timer                        = SELF(PartyMember)->arg.count - 1;
@@ -136,7 +136,7 @@ MATCH void BMagic_SuddenDeathTargetEnd(void) {
 }
 
 /* func_801EF1C8 */
-MATCH static void BMagic_SuddenDeathBurstSpawn(void) {
+MATCH void BMagic_SuddenDeathBurstSpawn(void) {
     u8           i;
     u8           slot;
     u8           val;
@@ -176,7 +176,7 @@ MATCH static void BMagic_SuddenDeathSlotUpdate(void) {
 }
 
 /* func_801EF384 */
-MATCH static void BMagic_SuddenDeathBurstUpdate(void) {
+MATCH void BMagic_SuddenDeathBurstUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicSuddenDeathBurstStepHandlers, g_BMagicOrbit->header.step);
     if (g_BMagicOrbit->header.flags != 0 && g_BMagicOrbit->header.step != 0) {
         Effect_SetOrbitModelMatrix();

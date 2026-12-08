@@ -9,7 +9,7 @@ static void BMagic_MolassesWaveShift(void);
 static void BMagic_MolassesDrawWave(void);
 
 /* func_801EECA4 */
-MATCH static void BMagic_MolassesStart(void) {
+MATCH void BMagic_MolassesStart(void) {
     PartyMember* actor;
     u8           slot;
     u8           i;
@@ -52,7 +52,7 @@ MATCH static void BMagic_MolassesStart(void) {
 }
 
 /* func_801EEEF4 */
-MATCH static void BMagic_MolassesTintOn(void) {
+MATCH void BMagic_MolassesTintOn(void) {
     PartyMember* battler;
     u8           frames_left;
 
@@ -69,7 +69,7 @@ MATCH static void BMagic_MolassesTintOn(void) {
 }
 
 /* func_801EEFA0 */
-MATCH static void BMagic_MolassesDarken(void) {
+MATCH void BMagic_MolassesDarken(void) {
     u8 timer;
 
     g_PaletteFades[SELF(PartyMember)->timer].offset.r--;
@@ -85,7 +85,7 @@ MATCH static void BMagic_MolassesDarken(void) {
 #include "overlays/bmagic/shared/Effect_Pause.inc.c"
 
 /* func_801EF0A8 */
-MATCH static void BMagic_MolassesLighten(void) {
+MATCH void BMagic_MolassesLighten(void) {
     PartyMember* actor;
 
     actor = g_Battle.selected_actor;
@@ -101,7 +101,7 @@ MATCH static void BMagic_MolassesLighten(void) {
 }
 
 /* func_801EF1AC */
-MATCH static void BMagic_MolassesApply(void) {
+MATCH void BMagic_MolassesApply(void) {
     u32 slot;
 
     if (SELF(PartyMember)->param.timer != 0) {

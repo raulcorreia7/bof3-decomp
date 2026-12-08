@@ -101,4 +101,23 @@ void func_801F32D4(void);
 /* sig-kept: the retail callers compare the word result without a u16 mask. */
 s32  func_801ACE9C(s32 index);
 
+void Scene_BeginSampleFight(u8 point);
+void Scene_DispatchActor(Actor* entity);
+s8   Scene_Scenario15TestStepTrigger(s32 x, s32 y);
+s8   Scene_Scenario15TestArriveTrigger(s32 x, s32 y);
+void Scene_ShowEntityMessage(Actor* entity);
+void Scene_BeginDaunaVision(void);
+void Scene_TalkReiRoom(void* entity);
+void Scene_TalkGarrRoom(void* entity);
+void Scene_TalkNinaRoom(void* entity);
+void Scene_TalkMomoRoom(void* entity);
+void Scene_TalkPecoRoom(void* entity);
+void Scene_AdvanceActorScript(void* entity);
+void Party_ReplaceWithRyuReiGarr(void);
+void Party_JoinReiGarr(void);
+void Scene_SetPartyRyuAdultNinaAdultGarr(void);
+void Scene_SetPartyRyuAdultNinaAdultRei(void);
+void Scene_ModeIdle_801FE574(void);
+
+void Scene_RunFrame(void);
 #endif

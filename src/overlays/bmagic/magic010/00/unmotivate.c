@@ -17,7 +17,7 @@ MATCH void Effect_BrightenPalette(void) {
 }
 
 /* func_801EEE20 */
-MATCH static void Effect_FadePaletteOut(void) {
+MATCH void Effect_FadePaletteOut(void) {
     g_PaletteFades[SELF(Magic010Task)->timer].offset.r--;
     g_PaletteFades[SELF(Magic010Task)->timer].offset.g--;
     g_PaletteFades[SELF(Magic010Task)->timer].offset.b--;

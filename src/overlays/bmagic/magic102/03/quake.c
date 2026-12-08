@@ -9,7 +9,7 @@ static s32 BMagic_QuakeSampleWave(s32 x, s32 y);
 
 /* The effect's start: the caster's facing picks the target cell. */
 /* func_801EEC80 */
-MATCH static void BMagic_QuakeStart(void) {
+MATCH void BMagic_QuakeStart(void) {
     ScenePart* part;
     ScenePart* end;
     u16*       run;
@@ -110,7 +110,7 @@ MATCH static void BMagic_QuakeStart(void) {
 
 /* Counts this effect's steps; at the tick limit it re-arms the counter. */
 /* func_801EF218 */
-MATCH static void BMagic_QuakeRumble(void) {
+MATCH void BMagic_QuakeRumble(void) {
     PartyMember* work;
     u8           tick;
 
@@ -127,7 +127,7 @@ MATCH static void BMagic_QuakeRumble(void) {
 
 /* Rolls a sine wave over the ground. */
 /* func_801EF2B8 */
-MATCH static void BMagic_QuakeHeave(void) {
+MATCH void BMagic_QuakeHeave(void) {
     s32 i;
     s32 j;
     s32 rise;
@@ -213,7 +213,7 @@ MATCH static void BMagic_QuakeHeave(void) {
 
 /* The effect's end: the cells around the target get back the commands the start replaced with 0x28..0x2B. */
 /* func_801EFD7C */
-MATCH static void BMagic_QuakeEnd(void) {
+MATCH void BMagic_QuakeEnd(void) {
     ScenePart* part;
     ScenePart* end;
     u16*       run;

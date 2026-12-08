@@ -15,5 +15,5 @@ segments:
     vram: 0x801EF078
     align: 4
     subsegments:
-      - [0x478, bin, func_801EF078]
+      - [0x478, .data, overlay_data]
   - [0x480]

@@ -6,7 +6,7 @@ segments:
     vram: 0x801EEC00
     align: 4
     subsegments:
-      - [0x0, bin, g_BMagicModule]
+      - [0x0, .data, overlay_header]
   - name: main
     type: code
     start: 0x4
@@ -17,6 +17,6 @@ segments:
       - [0x4, c, wall_of_fire]
       - [0x694, c, bmagic_fire_shadow]
       - [0x186C, c, bmagic_alloc_effect]
-      - [0x18D0, bin, g_BMagicEffectModeHandlers]
+      - [0x18D0, .data, overlay_data]
       - [0x18D4, .data, bmagic_fire_shadow]
   - [0x2F8C]

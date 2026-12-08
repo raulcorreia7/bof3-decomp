@@ -33,4 +33,6 @@ ASSERT_SIZE(DeathSparkOwnerRow, 0x20);
 /* The battler column of the D_801EF9F8 rows, stride 0x20. */
 extern DeathSparkOwnerRow D_801EFA14[];
 
+void BMagic_DeathUpdateStep(void);
+
 #endif

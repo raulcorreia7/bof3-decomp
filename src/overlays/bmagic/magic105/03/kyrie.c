@@ -75,7 +75,7 @@ MATCH static void BMagic_KyrieStart(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EEFBC */
-MATCH static void BMagic_KyrieOrbUpdate(void) {
+MATCH void BMagic_KyrieOrbUpdate(void) {
     BMagicKyrieOrbStepHandlers handlers;
 
     handlers = g_BMagicKyrieModeHandlers;
@@ -88,7 +88,7 @@ MATCH static void BMagic_KyrieOrbUpdate(void) {
 }
 
 /* func_801EF06C */
-MATCH static void BMagic_KyrieOrbPlace(void) {
+MATCH void BMagic_KyrieOrbPlace(void) {
     PartyMember* src;
     PartyMember* member;
     FAKE_STACK_PADS(u8, 8);
@@ -107,7 +107,7 @@ MATCH static void BMagic_KyrieOrbPlace(void) {
 }
 
 /* func_801EF124 */
-MATCH static void BMagic_KyrieOrbEmit(void) {
+MATCH void BMagic_KyrieOrbEmit(void) {
     u8 slot;
     u8 tick;
 
@@ -132,7 +132,7 @@ MATCH static void BMagic_KyrieOrbEmit(void) {
 }
 
 /* func_801EF250 */
-MATCH static void BMagic_KyrieOrbHold(void) {
+MATCH void BMagic_KyrieOrbHold(void) {
     u8 timer;
 
     BMAGIC_STEP_TIMER(timer, 1, 64);
@@ -214,7 +214,7 @@ MATCH static void BMagic_KyrieSlotUpdate(void) {
 }
 
 /* func_801EF8C4 */
-MATCH static void BMagic_KyrieMoteUpdate(void) {
+MATCH void BMagic_KyrieMoteUpdate(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_BYTE(s_BMagicKyrieMoteStepHandlers, SELF(PartyMember)->header.step);
     Battle_ProjectRange();

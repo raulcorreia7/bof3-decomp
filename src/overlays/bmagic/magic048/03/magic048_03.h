@@ -8,4 +8,7 @@
 /* func_800AF3A0 */
 void Battle_StepRangeToward(VECTOR pos, s16 step);
 
+void BMagic_DreamBreathStart(void);
+void Effect_CountDownTimerQueueEffect(void);
+
 #endif

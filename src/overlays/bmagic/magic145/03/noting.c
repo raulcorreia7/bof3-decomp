@@ -6,7 +6,7 @@ static Callback g_BMagicNotingQuadStepHandlers[];
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
 /* func_801EEC70 */
-MATCH static void BMagic_NotingStart(void) {
+MATCH void BMagic_NotingStart(void) {
     u8           i;
     u8           slot;
     PartyMember* work;
@@ -46,7 +46,7 @@ MATCH static void BMagic_NotingStart(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EEE70 */
-MATCH static void BMagic_NotingQuadUpdate(void){BMAGIC_DISPATCH_AND_CALL_RUNNING(g_BMagicNotingQuadStepHandlers, Effect_DrawTexturedQuad)}
+MATCH void BMagic_NotingQuadUpdate(void){BMAGIC_DISPATCH_AND_CALL_RUNNING(g_BMagicNotingQuadStepHandlers, Effect_DrawTexturedQuad)}
 
 /* func_801EEEE8 */
 MATCH static void BMagic_NotingQuadPlace(void) {

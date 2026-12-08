@@ -8,7 +8,7 @@
 /* The scratchpad work area is a PartyMember record in this image. */
 
 extern u8       D_800C2720[];
-extern u8       D_800C272C;
+extern u8       D_800C272C[];
 extern u16      D_800C2738[];
 extern Callback D_800C2770[];
 extern u16      g_BossEnemyActions[];

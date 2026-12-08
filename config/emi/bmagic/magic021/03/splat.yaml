@@ -7,9 +7,8 @@ segments:
     align: 4
     section_order: [.data, .text, .rodata, .bss]
     subsegments:
-      - [0x0, bin, g_BMagicModule]
-      - [0x4, bin, g_BMagicBonebreakStepHandlers]
-      - [0x10, bin, bonebreak_data]
+      - [0x0, .data, overlay_header]
+      - [0x4, .data, overlay_header_data]
       - [0x28, c, bonebreak]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data
@@ -18,7 +17,5 @@ segments:
     vram: 0x801EFE00
     align: 4
     subsegments:
-      - [0x1200, bin, g_BMagicEffectModeHandlers]
-      - [0x1208, bin, g_BMagicBonebreakMoteHandlers]
-      - [0x1214, bin, D_801EFE14]
+      - [0x1200, .data, overlay_data]
   - [0x3014]

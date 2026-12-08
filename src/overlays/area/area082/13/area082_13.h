@@ -34,4 +34,26 @@ extern Callback g_AreaAngelTowerSkyStepHandlers[];
 /* func_801F393C */
 void Area_AddSpark(void);
 
+void Area_AngelTowerSpinFade(void);
+void Area_AngelTowerSkyStart(void);
+void Area_AngelTowerSkyWaitDim(void);
+void Area_AngelTowerSkyUndim(void);
+void Area_AngelTowerSkyWarm(void);
+void Area_DrawGradientWait(void);
+void func_801F4C90(void);
+void Area_AngelTowerSkyWaitSound(void);
+void Area_AngelTowerSkyDim(void);
+void Area_DrawGradientWait_801F4F28(void);
+void Area_AngelTowerSkyTrail(void);
+void Area_DrawGradientWait_801F5068(void);
+void Area_AngelTowerSkyFlash(void);
+void Area_AngelTowerSkySpin(void);
+void Area_AngelTowerSkySpinFade(void);
+void Area_DrawGradientWait_801F527C(void);
+void Area_AngelTowerSkyWhiteOut(void);
+void func_801F5594(void);
+void func_801F55F4(void);
+void func_801F5608(void);
+void Area_ShowEntryDenied(void);
+
 #endif

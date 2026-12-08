@@ -5,10 +5,10 @@
 typedef struct WorldCloudTexture {
     u8 u_origin[4];
     u8 v_origin[4];
-    u8 cell_size[4];
+    u8 cell_size[2];
 } WorldCloudTexture;
 
-ASSERT_SIZE(WorldCloudTexture, 0xc);
+ASSERT_SIZE(WorldCloudTexture, 0xa);
 
 /* The layer is skipped when the target cell is this many cells or more away on both axes. */
 #define WORLDMAP_CLOUD_DRAW_RANGE    26

@@ -373,7 +373,7 @@ MATCH static void Area_DrawLightPillar(void) {
 }
 
 /* func_801F4478 */
-MATCH static void Area_AnswerPickStep(void) {
+MATCH void Area_AnswerPickStep(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         g_ScenarioState.sub_step = 0;

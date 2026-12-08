@@ -6,7 +6,7 @@
 #include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801F9874 */
-MATCH static void Scene_BunyanPlateRun(void) {
+MATCH void Scene_BunyanPlateRun(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             if (g_Game.members[0].chr.character_id != CHAR_ID_REI) {

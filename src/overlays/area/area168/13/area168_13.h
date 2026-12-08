@@ -74,4 +74,29 @@ extern Callback D_801F4BB8[];
     }                                                                   \
     g_UIMessageState.request = message
 
+void Area_MainHallBeamBlock(void);
+void Area_MainHallBeamDraw(void);
+void Area_MainHallBeamUnblock(void);
+void Area_MainHallCellLiftPlace(void);
+void Area_ActorAdvanceWhenPartyNear(void);
+void Area_SlideScreenX(void);
+void Area_ActorAdvanceWhenPartyAway(void);
+void Area_SlideScreenDown16(void);
+void Area_MainHallPanelStart(void);
+void Area_MainHallPanelWaitParty(void);
+void Area_MainHallPanelOpen(void);
+void Area_MainHallPanelWaitClear(void);
+void Area_MainHallPanelClose(void);
+void Area_MainHallCondLiftPlace(void);
+void Area_MainHallCondLiftWait(void);
+void Area_Update(void);
+void Area_AnswerTestKeyCard(void);
+void func_801F4764(void);
+void UI_MessageClearRequest(void);
+void Area_AnswerTestKeyCard_801F4848(void);
+s32  Area_AnswerTestKeyCard_801F48B4(void);
+void func_801F4920(void);
+void Area_StartEvent3BStepA(void);
+void Area_AnswerNavigatorExplain(void);
+
 #endif

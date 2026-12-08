@@ -17,7 +17,7 @@ extern Callback g_BossDiveStepHandlers[];
 /* D_800C27D0 */
 extern Callback g_BossAfterimageStepHandlers[];
 extern u16      g_BossEnemyActions[];
-extern Callback g_BossEnemyScript[];
+extern u8       g_BossEnemyScript[];
 
 /* The battle target calls the battle image defines. */
 

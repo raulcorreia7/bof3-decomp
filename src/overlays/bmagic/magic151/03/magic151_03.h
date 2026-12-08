@@ -77,4 +77,8 @@ void BMagic_AccessionDomeUpdate(void);
 void BMagic_AccessionRayUpdate(void);
 void BMagic_AccessionSequenceUpdate(void);
 
+void BMagic_AccessionInit(void);
+void BMagic_AccessionTransformUpdate(void);
+void BMagic_AccessionEnd(void);
+
 #endif

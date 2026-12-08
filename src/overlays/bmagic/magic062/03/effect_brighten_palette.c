@@ -8,12 +8,12 @@ static Callback s_BMagicCelerityAuraStepHandlers[];
 #include "overlays/bmagic/shared/Effect_BrightenPalette.inc.c"
 
 /* func_801EF078 */
-MATCH static void Effect_NextStep(void) {
+MATCH void Effect_NextStep(void) {
     BMagic_AdvanceEffectStep(2);
 }
 
 /* func_801EF0C0 */
-MATCH static void BMagic_CelerityApply(void) {
+MATCH void BMagic_CelerityApply(void) {
     s32          i;
     PartyMember* owner;
     u8           slot;
@@ -39,7 +39,7 @@ MATCH static void BMagic_CelerityApply(void) {
 }
 
 /* func_801EF2A0 */
-MATCH static void BMagic_CelerityEnd(void) {
+MATCH void BMagic_CelerityEnd(void) {
     u16* flags;
 
     if (SELF(PartyMember)->param.timer == 0) {

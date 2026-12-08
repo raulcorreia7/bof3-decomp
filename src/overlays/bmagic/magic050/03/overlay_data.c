@@ -1,0 +1,6 @@
+#include "magic050_03.h"
+
+u8       D_801EFA90[12] ALIGNED(4)                = {0x00, 0x08, 0x08, 0x10, 0x10, 0x10, 0x18, 0x18, 0x18, 0x18, 0x00, 0x00};
+Callback g_BMagicEffectModeHandlers[1] ALIGNED(4) = {(Callback)BMagic_PollenMoteUpdate};
+Offset2  D_801EFAA0[10] ALIGNED(4)                = {{65536, 0},       {131072, 32768},  {131072, -32768}, {196608, 65536},  {196608, 0},
+                                                     {196608, -65536}, {262144, 131072}, {262144, 65536},  {262144, -65536}, {262144, -131072}};

@@ -7,7 +7,7 @@ static Callback s_BMagicRemedyMoteHandlers[];
 #include "overlays/bmagic/shared/BMagic_UpdateStepHandlers.inc.c"
 
 /* func_801EEC80 */
-MATCH static void BMagic_RemedyStart(void) {
+MATCH void BMagic_RemedyStart(void) {
     PartyMember* actor;
     PartyMember* work;
     u32          slot;
@@ -38,7 +38,7 @@ MATCH static void BMagic_RemedyStart(void) {
 }
 
 /* func_801EEDDC */
-MATCH static void BMagic_RemedyTintUp(void) {
+MATCH void BMagic_RemedyTintUp(void) {
     g_PaletteFades[SELF(PartyMember)->timer].offset.r = SELF(PartyMember)->arg.count * 2;
     g_PaletteFades[SELF(PartyMember)->timer].offset.g = SELF(PartyMember)->arg.count * 2;
     g_PaletteFades[SELF(PartyMember)->timer].offset.b = SELF(PartyMember)->arg.count * 2;
@@ -48,7 +48,7 @@ MATCH static void BMagic_RemedyTintUp(void) {
 }
 
 /* func_801EEEB0 */
-MATCH static void BMagic_RemedyFadeOut(void) {
+MATCH void BMagic_RemedyFadeOut(void) {
     if (g_FrameCount & 1) {
         g_PaletteFades[SELF(PartyMember)->timer].offset.r -= 1;
         g_PaletteFades[SELF(PartyMember)->timer].offset.g -= 1;

@@ -19,7 +19,7 @@ MATCH void Area_DeisBurstDrawShards(void) {
 }
 
 /* func_801F59F4 */
-MATCH static void Area_AnswerSetFlag9(void) {
+MATCH void Area_AnswerSetFlag9(void) {
     MESSAGE_REQUEST_CLEAR();
     SYS_SetFlag(D_8014554C, 9);
     if (MENU_SELECTION_IDLE()) {
@@ -32,28 +32,28 @@ MATCH static void Area_AnswerSetFlag9(void) {
 
 /* Area_AnswerMasterSubStep3 */
 /* func_801F5A68 */
-MATCH static void Area_AnswerMasterSubStep3(void) {
+MATCH void Area_AnswerMasterSubStep3(void) {
     WORLD_END_ANSWER_MESSAGE(3);
 }
 
 /* Area_AnswerMasterSubStep5 */
 /* func_801F5A98 */
-MATCH static void Area_AnswerMasterSubStep5(void) {
+MATCH void Area_AnswerMasterSubStep5(void) {
     WORLD_END_ANSWER_MESSAGE(5);
 }
 
 /* func_801F5AC8 */
-MATCH static void Area_AnswerDeisComeBackSometime(void) {
+MATCH void Area_AnswerDeisComeBackSometime(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA098_COME_BACK_SOMETIME);
 }
 
 /* func_801F5B0C */
-MATCH static void Area_AnswerComeBackSometime(void) {
+MATCH void Area_AnswerComeBackSometime(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA098_COME_BACK_SOMETIME);
 }
 
 /* func_801F5B50 */
-MATCH static void Area_StartEvent2D(void) {
+MATCH void Area_StartEvent2D(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         Scene_StartEvent(0x2D, 0);
@@ -61,7 +61,7 @@ MATCH static void Area_StartEvent2D(void) {
 }
 
 /* func_801F5BA0 */
-MATCH static void Area_DeisSpawnType37(void) {
+MATCH void Area_DeisSpawnType37(void) {
     SELF(Actor)->param.actor_slot = Actor_FindFreeSpawned();
     if (SELF(Actor)->param.actor_slot == GAME_NONE) {
         return;
@@ -80,7 +80,7 @@ MATCH static void Area_DeisSpawnType37(void) {
 }
 
 /* func_801F5DD0 */
-MATCH static void Area_DeisInitCells(void) {
+MATCH void Area_DeisInitCells(void) {
     u8 i;
 
     for (i = 0; i < 4; i++) {

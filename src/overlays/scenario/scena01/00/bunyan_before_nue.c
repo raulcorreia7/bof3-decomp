@@ -8,7 +8,7 @@
 
 /* Runs the scene script one step per frame, keyed on g_ScenarioState.step. */
 /* func_801F9AA0 */
-MATCH static void Scene_RunBunyanRaid(void) {
+MATCH void Scene_RunBunyanRaid(void) {
     u8 slot;
 
     switch (g_ScenarioState.sub_step) {
@@ -186,5 +186,5 @@ MATCH static void Scene_RunBunyanRaid(void) {
 #include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801FA244 */
-MATCH static void Scene_ModeIdle_801FA244(void) {
+MATCH void Scene_ModeIdle_801FA244(void) {
 }

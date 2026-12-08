@@ -7,7 +7,7 @@ static Callback s_BMagicCoronaRayStepHandlers[];
 
 /* Starts the spell's effects and prepares the palette. */
 /* func_801EEC7C */
-MATCH static void BMagic_CoronaStart(void) {
+MATCH void BMagic_CoronaStart(void) {
     u16*             dest;
     u16*             src;
     s32              slot;
@@ -62,7 +62,7 @@ MATCH static void BMagic_CoronaStart(void) {
 #include "overlays/bmagic/shared/Effect_CountDownTimerCallSelector.inc.c"
 
 /* func_801EEF64 */
-MATCH static void BMagic_CoronaEnd(void) {
+MATCH void BMagic_CoronaEnd(void) {
     if (SELF(PartyMember)->param.timer == 0) {
         Battle_MarkDamaged(g_Battle.target_selector);
         SELF(PartyMember)->arg.count = 30;
@@ -263,7 +263,7 @@ MATCH static void BMagic_CoronaFlashDraw(void) {
 #include "overlays/bmagic/shared/Effect_DispatchStep.inc.c"
 
 /* func_801F001C */
-MATCH static void BMagic_CoronaEnemyStart(void) {
+MATCH void BMagic_CoronaEnemyStart(void) {
     SELF(PartyMember)->param.timer = 0;
     SELF(PartyMember)->arg.count   = 0;
     Script_Select(3);
@@ -276,7 +276,7 @@ MATCH static void BMagic_CoronaEnemyStart(void) {
 #include "overlays/bmagic/shared/Effect_AddActor.inc.c"
 
 /* func_801F00D8 */
-MATCH static void Effect_End(void) {
+MATCH void Effect_End(void) {
     Effect_Reset();
 }
 

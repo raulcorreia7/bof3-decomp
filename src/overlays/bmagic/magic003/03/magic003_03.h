@@ -63,4 +63,6 @@ void BMagic_SuperComboShowReady(void);
 void BMagic_SuperComboStartAttack(void);
 void BMagic_SuperComboWaitResult(void);
 
+void BMagic_SuperComboHitImageUpdate(void);
+
 #endif

@@ -557,12 +557,12 @@ MATCH void Scene_EndingOpenSaveMenu(void) {
 #include "overlays/scenario/shared/Scene_DispatchActor.inc.c"
 
 /* func_801F88BC */
-MATCH static s32 Scene_CheckNever(void) {
+MATCH s32 Scene_CheckNever(void) {
     return 0;
 }
 
 /* func_801F88C4 */
-MATCH static s32 Scene_Scenario17TestArriveTrigger(void) {
+MATCH s32 Scene_Scenario17TestArriveTrigger(void) {
     return 0;
 }
 
@@ -879,7 +879,7 @@ MATCH void Scene_ExitToTitle(void) {
 }
 
 /* func_801F96CC */
-MATCH static s32 Scene_Scenario17TestStepTrigger(void) {
+MATCH s32 Scene_Scenario17TestStepTrigger(void) {
     return 0;
 }
 

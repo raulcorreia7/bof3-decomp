@@ -19,7 +19,7 @@ static void BMagic_FocusAuraDrawRing(void);
 static void BMagic_FocusAuraDrawDisc(void);
 
 /* func_801EEC94 */
-MATCH static void BMagic_FocusStart(void) {
+MATCH void BMagic_FocusStart(void) {
     u8   i;
     u8   slot;
     u16* dest;
@@ -83,7 +83,7 @@ MATCH static s32 BMagic_FocusSelectAbility(void) {
 static void BMagic_FocusMoteDraw(void);
 
 /* func_801EEFA8 */
-MATCH static void BMagic_FocusAuraUpdate(void) {
+MATCH void BMagic_FocusAuraUpdate(void) {
     BMagicFocusAuraStepHandlers handlers;
 
     handlers = s_BMagicFocusAuraStepHandlers;
@@ -176,7 +176,7 @@ MATCH static void BMagic_FocusAuraEnd(void) {
 }
 
 /* func_801EF4E4 */
-MATCH static void BMagic_FocusMoteUpdate(void) {
+MATCH void BMagic_FocusMoteUpdate(void) {
     BMagicFocusMoteStepHandlers handlers;
 
     handlers = s_BMagicFocusMoteStepHandlers;

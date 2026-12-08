@@ -38,4 +38,9 @@ extern BMagicStreakSegment D_801EF2A8[];
 
 void func_801AFE18(void);
 
+void BMagic_UtmostAttackStart(void);
+void BMagic_UtmostAttackWaitCaster(void);
+void BMagic_UtmostAttackStream(void);
+void BMagic_UtmostAttackEnd(void);
+
 #endif

@@ -25,4 +25,15 @@ extern Callback BMagic_StepHandlers[];
 void Effect_LowerTickerStepOnReady(void);
 void Effect_SetDuration(void);
 
+void BMagic_ElementalStrikeStart(void);
+void BMagic_ElementalStrikeTint(void);
+void BMagic_ElementalStrikeHit(void);
+void BMagic_ElementalStrikeFade(void);
+void BMagic_ElementalStrikeEnd(void);
+void BMagic_ElementalStrikeCopyUpdate(void);
+void BMagic_UpdateStep(void);
+void Effect_StepWhileTickUnderTwo(void);
+void BMagic_ElementalStrikePlaceAtActor(void);
+void BMagic_ElementalStrikeBurst(void);
+
 #endif

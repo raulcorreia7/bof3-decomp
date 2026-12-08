@@ -16,4 +16,13 @@ extern BattleEffect D_801F054C[];
 
 extern u8 g_BMagicSilenceRadiusScales[];
 
+void BMagic_SilenceChildPhase(void);
+void BMagic_SilenceChildSpawn(void);
+void BMagic_SilenceChildWait(void);
+void BMagic_SilenceChildRing(void);
+void BMagic_SilenceChildGrow(void);
+void BMagic_SilenceChildEnd(void);
+void BMagic_SilenceOrbitUpdate(void);
+void BMagic_SilenceTriangleRun(void);
+
 #endif

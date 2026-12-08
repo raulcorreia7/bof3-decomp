@@ -6,7 +6,7 @@ static Callback s_BMagicTsunamiWaveStepHandlers[];
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
 /* func_801EEC70 */
-MATCH static void BMagic_TsunamiStart(void) {
+MATCH void BMagic_TsunamiStart(void) {
     PartyMember* task;
     PartyMember* battler;
     u32          slot;
@@ -43,7 +43,7 @@ MATCH static void BMagic_TsunamiStart(void) {
 }
 
 /* func_801EEDB8 */
-MATCH static void BMagic_TsunamiRings(void) {
+MATCH void BMagic_TsunamiRings(void) {
     u8           timer;
     u32          slot;
     PartyMember* work;
@@ -247,7 +247,7 @@ MATCH static void BMagic_TsunamiRingsUpdate(void) {
 }
 
 /* func_801EF878 */
-MATCH static void BMagic_TsunamiRingsStart(void) {
+MATCH void BMagic_TsunamiRingsStart(void) {
     u32 i;
 
     for (i = 0; i < 4; i++) {
@@ -258,7 +258,7 @@ MATCH static void BMagic_TsunamiRingsStart(void) {
 }
 
 /* func_801EF8C8 */
-MATCH static void BMagic_TsunamiRingsGrow(void) {
+MATCH void BMagic_TsunamiRingsGrow(void) {
     u8 timer;
 
     BMagic_TsunamiRingsDraw();
@@ -270,7 +270,7 @@ MATCH static void BMagic_TsunamiRingsGrow(void) {
 }
 
 /* func_801EF930 */
-MATCH static void BMagic_TsunamiRingsEnd(void) {
+MATCH void BMagic_TsunamiRingsEnd(void) {
     u8 timer;
 
     BMagic_TsunamiRingsDraw();

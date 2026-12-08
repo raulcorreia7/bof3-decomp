@@ -120,7 +120,7 @@ static inline void Area_InitZubloRingWork(Actor* work, s32 active_word) {
 }
 
 /* func_801F30C0 */
-MATCH static void Area_ZubloRingStart(void) {
+MATCH void Area_ZubloRingStart(void) {
     Actor* work = SELF(Actor);
     Actor* work2;
     s32    x = work->pos.x.fixed;
@@ -145,7 +145,7 @@ MATCH static void Area_ZubloRingStart(void) {
 #include "overlays/area/shared/Area_ZubloRingFade.inc.c"
 
 /* func_801F31EC */
-MATCH static void Area_ZubloRingFade(void) {
+MATCH void Area_ZubloRingFade(void) {
     AREA_ZUBLO_RING_FADE(Area_ZubloRingDrawColumn);
 }
 
@@ -292,12 +292,12 @@ MATCH static u8 func_801F38B0(void) {
 }
 
 /* func_801F3A24 */
-MATCH static void Area_PickAnimByDirection(void) {
+MATCH void Area_PickAnimByDirection(void) {
     Script_Select((SELF(Actor)->direction & 0x4) ? 0x40 : 0x41);
 }
 
 /* func_801F3A64 */
-MATCH static void Area_SpawnType73(void) {
+MATCH void Area_SpawnType73(void) {
     SpawnedActor* actor;
     s32           slot;
 
@@ -314,7 +314,7 @@ MATCH static void Area_SpawnType73(void) {
 }
 
 /* func_801F3AEC */
-MATCH static void Area_SpawnType73Pair(void) {
+MATCH void Area_SpawnType73Pair(void) {
     SpawnedActor* actor;
     s32           slot;
 
@@ -346,7 +346,7 @@ MATCH static void Area_SpawnType73Pair(void) {
 }
 
 /* func_801F3C1C */
-MATCH static void Area_SpawnType74(void) {
+MATCH void Area_SpawnType74(void) {
     s32           actor_slot;
     SpawnedActor* slot;
 
@@ -363,7 +363,7 @@ MATCH static void Area_SpawnType74(void) {
 }
 
 /* func_801F3CA0 */
-MATCH static void Area_JunkBoatDisableSceneMode(void) {
+MATCH void Area_JunkBoatDisableSceneMode(void) {
     g_AreaSceneMode = 0;
 }
 

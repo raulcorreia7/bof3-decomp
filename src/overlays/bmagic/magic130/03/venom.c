@@ -7,7 +7,7 @@ static Callback s_BMagicVenomRingStepHandlers[];
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
 /* func_801EEC70 */
-MATCH static void BMagic_VenomStart(void) {
+MATCH void BMagic_VenomStart(void) {
     PartyMember* work;
     u32          slot;
     s32          i;

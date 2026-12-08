@@ -1,6 +1,6 @@
 /* Task mode 0: clears the sparkle pool, copies the facing and position of the selected battler into the task. */
 /* func_801EED38 (magic070), func_801EED38 (magic071), func_801EED38 (magic072) */
-MATCH static void BMagic_SparkleInit(void) {
+MATCH void BMagic_SparkleInit(void) {
     PartyMember* battler;
     PartyMember* owner;
     u8           i;

@@ -2,7 +2,7 @@
 #include "scena02_00.h"
 
 /* func_801FA548 */
-MATCH static void Scene_RunMcneilHeist(void) {
+MATCH void Scene_RunMcneilHeist(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             SND_SeqStop(0, 0);
@@ -152,7 +152,7 @@ MATCH static void Scene_RunMcneilHeist(void) {
 }
 
 /* func_801FAA68 */
-MATCH static void Scene_RunFarmReturn(void) {
+MATCH void Scene_RunFarmReturn(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             g_ScriptVars[0]          = 1;
@@ -204,7 +204,7 @@ MATCH static void Scene_RunFarmReturn(void) {
 }
 
 /* func_801FAC54 */
-MATCH static void Scene_RunCabinAttack(void) {
+MATCH void Scene_RunCabinAttack(void) {
     u8 slot;
 
     switch (g_ScenarioState.sub_step) {
@@ -300,5 +300,5 @@ MATCH static void Scene_RunCabinAttack(void) {
 #include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801FB0E8 */
-MATCH static void Scene_ModeIdle_801FB0E8(void) {
+MATCH void Scene_ModeIdle_801FB0E8(void) {
 }

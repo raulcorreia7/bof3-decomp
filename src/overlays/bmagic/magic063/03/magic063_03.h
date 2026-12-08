@@ -43,4 +43,11 @@ u32        BMagic_SuddenDeathMoteAlloc(void);
 /* func_801F03B0 */
 void       BMagic_SuddenDeathOrbitClear(void);
 
+void BMagic_SuddenDeathTargetStart(void);
+void BMagic_SuddenDeathTargetWait(void);
+void BMagic_SuddenDeathBurstSpawn(void);
+void Effect_EndOnZeroTick(void);
+void BMagic_SuddenDeathBurstUpdate(void);
+void BMagic_SuddenDeathOrbitUpdate(void);
+
 #endif

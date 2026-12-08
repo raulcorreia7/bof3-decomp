@@ -12,7 +12,7 @@ static const BMagicMightyChopCopyStepHandlers s_BMagicMightyChopCopyStepHandlers
 #include "overlays/bmagic/shared/Effect_CopyActiveBattlerToSlot.inc.c"
 
 /* func_801EEC90 */
-MATCH static void BMagic_MightyChopStart(void) {
+MATCH void BMagic_MightyChopStart(void) {
     PartyMember* work;
     u32          slot;
     u32          i;
@@ -40,7 +40,7 @@ MATCH static void BMagic_MightyChopStart(void) {
 }
 
 /* func_801EEE94 */
-MATCH static void BMagic_MightyChopThrow(void) {
+MATCH void BMagic_MightyChopThrow(void) {
     u32          i;
     s8           anchor;
     u8           slot;
@@ -72,7 +72,7 @@ MATCH static void BMagic_MightyChopThrow(void) {
 }
 
 /* func_801EEFE0 */
-MATCH static void BMagic_MightyChopEnd(void) {
+MATCH void BMagic_MightyChopEnd(void) {
     if (SELF(PartyMember)->arg.count == 0) {
         Battle_SelectActiveBattlerScript(4, 0);
         g_BattleEffectBattler->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;

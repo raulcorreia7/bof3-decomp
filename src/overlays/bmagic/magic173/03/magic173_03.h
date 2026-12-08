@@ -14,4 +14,7 @@ extern BMagicTrailPoint BMagic_Trail[][BMAGIC_TRAIL_LENGTH];
 /* func_800AF3A0 */
 void Battle_StepRangeToward(VECTOR pos, s16 step);
 
+void BMagic_IntimidateStreakUpdate(void);
+void BMagic_IntimidateImpactUpdate(void);
+
 #endif

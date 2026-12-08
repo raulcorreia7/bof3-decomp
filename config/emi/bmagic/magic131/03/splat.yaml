@@ -6,7 +6,7 @@ segments:
     vram: 0x801EEC00
     align: 4
     subsegments:
-      - [0x0, bin, g_BMagicModule]
+      - [0x0, .data, overlay_header]
   - name: main
     type: code
     start: 0x4
@@ -17,12 +17,7 @@ segments:
       - [0x4, .rodata, kaiser_breath]
       - [0x24, c, kaiser_breath]
       - [0x2FC4, .data, kaiser_breath]
-      - [0x3010, bin, D_801F1C10]
-      - [0x3018, bin, D_801F1C18]
+      - [0x3010, .data, overlay_data]
       - [0x3024, .data, bmagic_kaiser_breath_beam_step_handlers]
-      - [0x30A0, bin, g_BMagicKaiserBreathParticles]
-      - [0x30A4, bin, D_801F1CA4]
-      - [0x30C4, bin, D_801F1CC4]
-      - [0x30C8, bin, D_801F1CC8]
-      - [0x38E0, bin, g_BMagicKaiserBreathParticle]
+      - [0x30A0, .data, overlay_data_2]
   - [0x38E4]

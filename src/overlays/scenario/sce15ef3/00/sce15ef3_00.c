@@ -14,7 +14,7 @@ static void Scene_ClaimScanBar(void);
 static u8   Scene_UpdateScanBars(s32 y);
 
 /* func_801D0C48 */
-MATCH static void Scene_Scenario15SparksStart(void) {
+MATCH void Scene_Scenario15SparksStart(void) {
     Actor* work;
 
     work              = SELF(Actor);
@@ -30,7 +30,7 @@ MATCH static void Scene_Scenario15SparksStart(void) {
 }
 
 /* func_801D0CC4 */
-MATCH static void Scene_Scenario15SparksRun(void) {
+MATCH void Scene_Scenario15SparksRun(void) {
     if (g_AreaDrawFlags == 0) {
         SELF(Actor)->header.mode = SELF(Actor)->header.mode + 1;
     } else {
@@ -40,7 +40,7 @@ MATCH static void Scene_Scenario15SparksRun(void) {
 }
 
 /* func_801D0D18 */
-MATCH static void Scene_ClearActor(void) {
+MATCH void Scene_ClearActor(void) {
     Actor_Clear();
 }
 
