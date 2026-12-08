@@ -49,6 +49,7 @@ Callback g_SceneGlideTrailSteps[8] ALIGNED(4) = {(Callback)Scene_TrailPrime,    
                                                  (Callback)Scene_HoldGlideTrail, (Callback)Scene_BrightenGlidePanel,
                                                  (Callback)Scene_FadeGlidePanel, (Callback)Scene_HoldGlidePanel,
                                                  (Callback)Scene_EndGlidePanel,  (Callback)Scene_ClearActor_801F81B4};
+/* D_801FDDF0 */
 void (*g_SceneSparkCallbacks[3])(FallingSpark* spark)
     ALIGNED(4)                                   = {(void (*)(FallingSpark* spark))(void (*)(void))Scene_SparkStepGlow,
                                                     (void (*)(FallingSpark* spark))(void (*)(void))Actor_Wait,

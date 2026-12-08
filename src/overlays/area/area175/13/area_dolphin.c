@@ -216,11 +216,9 @@ MATCH void Area_RunSubStep(void) {
 }
 
 MATCH static void func_801F4248(void) {
-    void** scratchpad;
     Actor* work;
 
-    scratchpad    = SP_PTR(void*, 0u);
-    work          = scratchpad[0x44u / sizeof(void*)];
+    work          = (*(volatile Actor**)&g_Self);
     work->counter = 0x20;
     work          = g_Self;
     work->vars[1] = 1;
