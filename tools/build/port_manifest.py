@@ -53,6 +53,7 @@ _GROWN_GLOBAL_SPECS: dict[str, tuple[str, int, str]] = {
     "g_SysThreads": ("Thread[4]", 0x200, "exe/slus_004_22"),
     "g_GfxBuffers": ("GfxFrame[2]", 0x120, "exe/slus_004_22"),
     "g_ScrollActor": ("ScrollActor", 0x80, "exe/slus_004_22"),
+    "g_SpawnedActors": ("SpawnedActor[20]", 20 * 0x74, "exe/slus_004_22"),
     "g_GfxOTHeads": ("u32*[8]", 0x20, "exe/slus_004_22"),
     "g_PaletteFades": ("PaletteFade[16]", 0x180, "exe/slus_004_22"),
     "g_PaletteAnimations": ("GraphicsPaletteAnimation[8]", 0x80, "exe/slus_004_22"),
@@ -153,6 +154,54 @@ _SCROLL_SCRIPT_OFFSETS: dict[int, str] = {
     0x7E: "script_state.cursor",
 }
 
+_SPAWNED_ACTOR_OFFSETS: dict[int, str] = {
+    0x00: "header.flags",
+    0x01: "header.mode",
+    0x02: "header.step",
+    0x03: "sub_step",
+    0x04: "slot_index",
+    0x05: "type",
+    0x06: "area_slot",
+    0x07: "owner_slot",
+    0x08: "direction",
+    0x09: "layer",
+    0x0A: "counter",
+    0x0B: "link",
+    0x0C: "vx",
+    0x10: "selection",
+    0x14: "vz",
+    0x18: "counter_18",
+    0x1C: "counter_1C",
+    0x20: "gravity",
+    0x24: "active_flags",
+    0x27: "clut_select",
+    0x28: "palette_8bit",
+    0x29: "draw_layer",
+    0x2C: "script_section",
+    0x2E: "screen_x",
+    0x30: "screen_y",
+    0x34: "pos.x.fixed",
+    0x36: "pos.x.part.integer",
+    0x38: "pos.y.fixed",
+    0x3A: "pos.y.part.integer",
+    0x3C: "pos.z.fixed",
+    0x3E: "pos.z.part.integer",
+    0x4A: "anim_delay",
+    0x4B: "script_record",
+    0x4C: "sprite_section",
+    0x50: "script",
+    0x54: "range_54.raw",
+    0x58: "script_pc",
+    0x5A: "frame_cells",
+    0x5C: "tint.rgb.flags",
+    0x5D: "tint.rgb.r",
+    0x5E: "tint.rgb.g",
+    0x5F: "tint.rgb.b",
+    0x64: "camera_angle.x",
+    0x68: "camera_angle.y",
+    0x6C: "camera_angle.z",
+}
+
 _PARTY_MEMBER_OFFSETS: dict[int, str] = {
     0x00: "header.flags",
     0x01: "header.mode",
@@ -223,6 +272,9 @@ _BATTLE_STATE_OFFSETS: dict[int, str] = {
     0x07: "cursor.gene.row",
     0x0E: "member_index",
     0x16: "command_order[0]",
+    0x96: "active_screen_x",
+    0x98: "active_screen_y",
+    0x9A: "active_screen_depth",
     0xA6: "target_screen_x",
     0xA8: "target_screen_y",
     0xAA: "target_screen_depth",
@@ -384,6 +436,13 @@ def _resolve_grown_addr(addr: int) -> tuple[str, str, int | None] | None:
             f"((u8*)&g_ScrollActor.script_state)[{sub - 0x74}]",
             None,
         )
+    # g_SpawnedActors[20] (0x80143FC8..0x801448D8, 20 * 0x74)
+    if 0x80143FC8 <= addr < 0x801448D8:
+        idx, sub = divmod(addr - 0x80143FC8, 0x74)
+        member = _SPAWNED_ACTOR_OFFSETS.get(sub)
+        if member is not None:
+            return "g_SpawnedActors", f"g_SpawnedActors[{idx}].{member}", None
+        return "g_SpawnedActors", f"((u8*)&g_SpawnedActors[{idx}])[{sub}]", None
     # g_GfxOTHeads[8] (0x801459D0..0x801459F0)
     if 0x801459D0 <= addr < 0x801459F0 and (addr - 0x801459D0) % 4 == 0:
         idx = (addr - 0x801459D0) // 4

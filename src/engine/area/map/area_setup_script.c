@@ -54,7 +54,7 @@ MATCH u8* Area_RunSetupIf(u8* cursor) {
 
     count = 0;
     flag  = 0;
-    if ((*(ScriptOpCallback*)(&g_AreaScriptTests + ((*cursor++ & SCRIPT_TEST_MASK) * 4)))(&cursor) & BYTE_MASK) {
+    if (g_AreaScriptTests[*cursor++ & SCRIPT_TEST_MASK](&cursor) & BYTE_MASK) {
         count++;
         cursor++;
         if ((count & BYTE_MASK) != 0 || cursor[0] != AREA_SETUP_CONTROL_BLOCK_END) {
@@ -102,7 +102,7 @@ MATCH u8* Area_RunSetupIfNot(u8* cursor) {
 
     count = 0;
     flag  = 0;
-    if (!((*(ScriptOpCallback*)(&g_AreaScriptTests + ((*cursor++ & SCRIPT_TEST_MASK) * 4)))(&cursor) & BYTE_MASK)) {
+    if (!(g_AreaScriptTests[*cursor++ & SCRIPT_TEST_MASK](&cursor) & BYTE_MASK)) {
         count++;
         cursor++;
         if ((count & BYTE_MASK) != 0 || cursor[0] != AREA_SETUP_CONTROL_BLOCK_END) {

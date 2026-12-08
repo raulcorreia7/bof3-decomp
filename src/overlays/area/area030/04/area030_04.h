@@ -180,7 +180,7 @@ typedef struct FishingState {
     u8                            counter_49;
     u8                            column; /* the table column the row is read from */
     u8                            row_4B; /* the table row the entry comes from */
-    u8                            pad_4C[0x4];
+    void*                         sprite_section;
     /* 0x50 */ FishingItemPointer item;
     /* 0x54 */ FishingItemPointer text;
     u16                           flags_58;
@@ -197,6 +197,11 @@ ASSERT_OFFSET(FishingState, y_38, 0x38);
 ASSERT_OFFSET(FishingState, tint, 0x5D);
 ASSERT_SIZE(FishingState, 0x70);
 DECOMP_STATIC_ASSERT(FishingState_slot_3A, DECOMP_OFFSETOF(FishingState, y_38.slot.slot) == 0x3A);
+DECOMP_STATIC_ASSERT(FishingState_item_parity, DECOMP_OFFSETOF(FishingState, item) == DECOMP_OFFSETOF(Actor, script));
+DECOMP_STATIC_ASSERT(FishingState_tint_parity,
+                     DECOMP_OFFSETOF(FishingState, tint) == DECOMP_OFFSETOF(Actor, tint.rgb.r));
+DECOMP_STATIC_ASSERT(FishingState_unk_64_parity,
+                     DECOMP_OFFSETOF(FishingState, unk_64) == DECOMP_OFFSETOF(Actor, angle));
 
 /* The 0x24-byte fishing scene cue rows at g_FishingSpecies, indexed by the work's
  * cue_index and selected by the g_FishingPromptSets queue table. scene_id is

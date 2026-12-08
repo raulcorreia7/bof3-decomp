@@ -127,15 +127,15 @@ MATCH static void Scene_UpdateActorMode(void) {
 /* func_801F6E04 */
 MATCH static void Scene_InitHoistCable(void) {
     SceneEffect* work;
-    u32          value;
+    s8*          value;
     u32          index;
 
     work  = SELF(SceneEffect);
     index = work->channel_18;
-    value = g_PartyActors[index].range_54.raw;
+    value = g_PartyActors[index].range_54.table;
 
-    work->step   = 1;
-    work->unk_54 = value;
+    work->step         = 1;
+    work->unk_54.table = value;
 }
 
 /* func_801F6E48 */

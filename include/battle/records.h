@@ -25,6 +25,7 @@
 #include "game/enemy.h"
 #include "game/records.h"
 #include "game/state.h"
+#include "sys/actor.h"
 #include "types.h"
 #include "sys/task.h"
 
@@ -186,7 +187,8 @@ typedef struct BattleEffect {
     u8                  pad_49[2];
     u8                  cell_index; /* +0x4B the panel cell index battle/battle/15 stores */
     struct PartyMember* linked;     /* +0x4C a linked battle task; magic078 hands its phase to it through param */
-    u8                  pad_50[8];
+    u8*                 script;
+    s8*                 range_54;
     u16                 script_pc;
     u8                  pad_5A[2];
     ActorTint           tint;         /* +0x5C Battle_StartBattlerGhosts clears it */
@@ -204,6 +206,11 @@ ASSERT_OFFSET(BattleEffect, screen_y, 0x30);
 ASSERT_OFFSET(BattleEffect, depth, 0x32);
 ASSERT_OFFSET(BattleEffect, script_pc, 0x58);
 ASSERT_SIZE(BattleEffect, 0x78);
+DECOMP_STATIC_ASSERT(BattleEffect_script_parity,
+                     DECOMP_OFFSETOF(BattleEffect, script) == DECOMP_OFFSETOF(Actor, script));
+DECOMP_STATIC_ASSERT(BattleEffect_tint_parity, DECOMP_OFFSETOF(BattleEffect, tint) == DECOMP_OFFSETOF(Actor, tint));
+DECOMP_STATIC_ASSERT(BattleEffect_target_index_parity,
+                     DECOMP_OFFSETOF(BattleEffect, target_index) == DECOMP_OFFSETOF(Actor, screen_depth));
 
 /* The effect_type of a magic effect (slot mode 1): the index into g_BattleMagicEffectStepHandlers of the routine that runs it. */
 typedef enum BMagicEffectType {
@@ -309,11 +316,13 @@ typedef struct EnemyBattler {
     u8          pad_40[0x8];
     u8          scale_flag; /* +0x48 cleared when the slot is armed */
     u8          pad_49[0x2];
-    u8          script_record; /* +0x4B set to 0xFF when the slot is armed */
-    u8          pad_4C[0xC];
-    u16         script_pc;   /* +0x58 the halfword the boss end-of-battle setup copies to the spad record */
-    u16         frame_cells; /* +0x5A the halfword the boss end-of-battle setup copies to the spad record */
-    ActorTint   tint;        /* +0x5C cleared when the slot is armed */
+    u8          script_record;  /* +0x4B set to 0xFF when the slot is armed */
+    void*       sprite_section; /* +0x4C */
+    u8*         anim_script;    /* +0x50 */
+    s8*         range_54;       /* +0x54 */
+    u16         script_pc;      /* +0x58 the halfword the boss end-of-battle setup copies to the spad record */
+    u16         frame_cells;    /* +0x5A the halfword the boss end-of-battle setup copies to the spad record */
+    ActorTint   tint;           /* +0x5C cleared when the slot is armed */
     u8          pad_60[0x14];
     u8          name[8]; /* +0x74 the 8-character enemy name, drawn as text by Battle_DrawEnemyNamePanel */
     EnemyIdCode enemy_id;
@@ -369,6 +378,11 @@ ASSERT_OFFSET(EnemyBattler, script_record, 0x4B);
 ASSERT_OFFSET(EnemyBattler, script_pc, 0x58);
 ASSERT_OFFSET(EnemyBattler, frame_cells, 0x5A);
 ASSERT_OFFSET(EnemyBattler, tint, 0x5C);
+DECOMP_STATIC_ASSERT(EnemyBattler_anim_script_parity,
+                     DECOMP_OFFSETOF(EnemyBattler, anim_script) == DECOMP_OFFSETOF(Actor, script));
+DECOMP_STATIC_ASSERT(EnemyBattler_tint_parity, DECOMP_OFFSETOF(EnemyBattler, tint) == DECOMP_OFFSETOF(Actor, tint));
+DECOMP_STATIC_ASSERT(EnemyBattler_name_parity,
+                     DECOMP_OFFSETOF(EnemyBattler, name) == DECOMP_OFFSETOF(Actor, interaction_flags));
 ASSERT_OFFSET(EnemyBattler, enemy_id, 0x7C);
 ASSERT_OFFSET(EnemyBattler, choice_ai, 0x7E);
 ASSERT_OFFSET(EnemyBattler, status, 0x82);
@@ -812,7 +826,9 @@ typedef struct BattleState {
     /* 0x84 */ u8                unk_84[16];
     /* 0x94 */ u8                active_battler;
     /* 0x95 */ u8                action_type;
-    /* 0x96 */ u8                unk_96[6];
+    /* 0x96 */ s16               active_screen_x;
+    /* 0x98 */ s16               active_screen_y;
+    /* 0x9A */ u16               active_screen_depth;
     /* 0x9C */ PartyMember*      active_actor; /* the active battler's record: a party member or an enemy row */
     /* 0xA0 */ BattleAction*     action;
     /* 0xA4 */ u8                target_selector;
