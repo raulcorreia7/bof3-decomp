@@ -36,6 +36,15 @@
 #define AVOID_UB 1
 #endif
 
+/* Native port opt-in for scaled-sprite UV clip fix (off in PS1 matching and non-port builds). */
+#ifndef DECOMP_FIX_SCALED_SPRITE_UV
+#if defined(BOF3_PORT) && BOF3_PORT
+#define DECOMP_FIX_SCALED_SPRITE_UV 1
+#else
+#define DECOMP_FIX_SCALED_SPRITE_UV 0
+#endif
+#endif
+
 /*
  * Status markers. They expand to nothing and tag the construct for readers and
  * the build; they are not FAKE_* helpers and never need a `FAKE:` note.

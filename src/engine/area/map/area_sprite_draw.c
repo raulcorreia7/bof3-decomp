@@ -64,6 +64,10 @@ MATCH void Area_DrawObjectSprite(void) {
         if (mode == 0 || mode == 3) {
             Area_DrawSpriteCell(mode, cell, clut);
         } else {
+#if DECOMP_FIX_SCALED_SPRITE_UV
+            clip_x = 0;
+            clip_y = 0;
+#else
             if (SELF(Actor)->scale_flag != 0) {
                 clip_x = (u32)(SELF(Actor)->scale.x + 0x1E000) > 0x3C000;
                 clip_y = (u32)(SELF(Actor)->scale.y + 0x1E000) > 0x3C000;
@@ -71,6 +75,7 @@ MATCH void Area_DrawObjectSprite(void) {
                 clip_x = 0;
                 clip_y = 0;
             }
+#endif
             page_offset = 0;
             if (SELF(Actor)->palette_8bit != PALETTE_TYPE_CELL) {
                 page_offset = -1;
@@ -81,6 +86,14 @@ MATCH void Area_DrawObjectSprite(void) {
             prim   = GFX_CURSOR(POLY_FT4);
             width  = g_SpriteSizes[cell->size & GFX_SPRITE_SIZE_MASK][0];
             height = g_SpriteSizes[cell->size & GFX_SPRITE_SIZE_MASK][1];
+#if DECOMP_FIX_SCALED_SPRITE_UV
+            if (mode == 5 || mode == 6) {
+                clip_x =
+                    ((s32)Area_RoundSpriteCoordinate(width * SELF(Actor)->scale.x, SELF(Actor)->scale.x) > (s32)width)
+                        ? 1
+                        : 0;
+            }
+#endif
             SetPolyFT4(prim);
             if (mode == 1) {
                 x        = SELF(Actor)->screen_x + (s8)cell->x;
