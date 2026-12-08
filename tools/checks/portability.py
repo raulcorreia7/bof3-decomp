@@ -58,6 +58,10 @@ STRIDE_MAGIC = re.compile(
     r"\b(?:ACTOR_SIZE|FISHING_ROW_STRIDE|BATTLE_ENTRY_STRIDE|ACTOR_LINK_MULTIPLIER|"
     r"0[xX][dD]79435[eE]5[uUlL]*|SCRATCH_AT)\b|\(\s*\(\s*u8\s*\*\s*\)\s*&\s*g_ScratchPad\s*\+"
 )
+PTR_OFFSET_CAST = re.compile(
+    r"(?:\*\s*)?\(\s*(?:(?:const|volatile|struct)\s+)*"
+    r"(?:[A-Za-z_]\w*\s*\*{2,}|[A-Za-z_]*Callback\s*\*)\s*\)\s*\(\s*&[^;\n]*\+"
+)
 MACROS = re.compile(
     r"\b(?:MEM_PTR|MEM|HW_REF|SP_PTR|SP_REF|AREA_WORK_AS|KERNEL_RAM|FIELD_PTR|FIELD)\("
 )
@@ -116,6 +120,10 @@ def scan(path: str, text: str) -> Counter[str]:
                 continue
             if STRIDE_MAGIC.search(line):
                 found["stride-magic"] += 1
+    if not path.startswith(MEMORY_SEAM) and path not in SEAMS:
+        for line in plain.splitlines():
+            if PTR_OFFSET_CAST.search(line):
+                found["ptr-offset-cast"] += 1
     return found
 
 

@@ -55,8 +55,10 @@ typedef struct SceneEffect {
     Vec2U16        origin;
     u8             pad_32[0x2];
     SceneLinePoint pos; /* 0x34 */
-    u8             pad_40[0x14];
-    u32            unk_54;
+    u8             pad_40[0x0C];
+    void*          sprite_section;
+    u8*            script;
+    ActorRange     unk_54;
     u8             pad_58[0x5];
     RGBU8          color;     /* +0x5D..0x5F: setRGB0 source, Scene_ChapterFadeDraw and func_801F8BCC */
     /* 0x60 */ s32 projected; /* RotTransPers depth result */
@@ -72,6 +74,12 @@ ASSERT_OFFSET(SceneEffect, unk_54, 0x54);
 ASSERT_OFFSET(SceneEffect, color, 0x5D);
 ASSERT_OFFSET(SceneEffect, projected, 0x60);
 ASSERT_OFFSET(SceneEffect, angle, 0x64);
+DECOMP_STATIC_ASSERT(SceneEffect_script_parity, DECOMP_OFFSETOF(SceneEffect, script) == DECOMP_OFFSETOF(Actor, script));
+DECOMP_STATIC_ASSERT(SceneEffect_unk_54_parity,
+                     DECOMP_OFFSETOF(SceneEffect, unk_54) == DECOMP_OFFSETOF(Actor, range_54));
+DECOMP_STATIC_ASSERT(SceneEffect_color_parity,
+                     DECOMP_OFFSETOF(SceneEffect, color) == DECOMP_OFFSETOF(Actor, tint.rgb.r));
+DECOMP_STATIC_ASSERT(SceneEffect_angle_parity, DECOMP_OFFSETOF(SceneEffect, angle) == DECOMP_OFFSETOF(Actor, angle));
 
 /* The payload prologue at 0x801F6C00: the type-0 EMI loader compares the
  * first word with the archive TOC's cached first word

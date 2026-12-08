@@ -8,6 +8,7 @@
 #include "match/match.h"
 #include "common/geometry.h"
 #include "game/character.h"
+#include "sys/actor.h"
 #include "sys/task.h"
 #include "types.h"
 
@@ -199,6 +200,10 @@ typedef struct Battler {
 } Battler;
 
 ASSERT_SIZE(Battler, 0x74);
+DECOMP_STATIC_ASSERT(Battler_script_parity, DECOMP_OFFSETOF(Battler, script) == DECOMP_OFFSETOF(Actor, script));
+DECOMP_STATIC_ASSERT(Battler_tint_parity, DECOMP_OFFSETOF(Battler, tint) == DECOMP_OFFSETOF(Actor, tint));
+DECOMP_STATIC_ASSERT(Battler_unk_64_parity, DECOMP_OFFSETOF(Battler, unk_64) == DECOMP_OFFSETOF(Actor, angle));
+DECOMP_STATIC_ASSERT(Battler_speed_parity, DECOMP_OFFSETOF(Battler, speed) == DECOMP_OFFSETOF(Actor, voice_flags));
 
 /* One party member's live work record: the task header, a copy of the member's Character and the state the field and the battle keep in it. */
 typedef struct PartyMember {
@@ -288,6 +293,13 @@ ASSERT_OFFSET(PartyMember, focus_counter, 0x138);
 ASSERT_OFFSET(PartyMember, unk_13A, 0x13A);
 ASSERT_OFFSET(PartyMember, character_index, 0x13C);
 ASSERT_SIZE(PartyMember, 0x140);
+DECOMP_STATIC_ASSERT(PartyMember_script_parity, DECOMP_OFFSETOF(PartyMember, script) == DECOMP_OFFSETOF(Actor, script));
+DECOMP_STATIC_ASSERT(PartyMember_tint_parity, DECOMP_OFFSETOF(PartyMember, tint) == DECOMP_OFFSETOF(Actor, tint));
+DECOMP_STATIC_ASSERT(PartyMember_unk_64_parity, DECOMP_OFFSETOF(PartyMember, unk_64) == DECOMP_OFFSETOF(Actor, angle));
+DECOMP_STATIC_ASSERT(PartyMember_speed_parity,
+                     DECOMP_OFFSETOF(PartyMember, speed) == DECOMP_OFFSETOF(Actor, voice_flags));
+DECOMP_STATIC_ASSERT(PartyMember_chr_parity,
+                     DECOMP_OFFSETOF(PartyMember, chr) == DECOMP_OFFSETOF(Actor, interaction_flags));
 
 /* The four bytes at +0x08 as one word; the bmagic tests mask it. */
 #define PARTY_MEMBER_WORD_08(battler) (*(u32*)&(battler)->facing)

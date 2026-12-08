@@ -324,6 +324,11 @@ ASSERT_OFFSET(ActorBase, pos, 0x34);
 ASSERT_OFFSET(ActorBase, tint, 0x5C);
 ASSERT_OFFSET(ActorBase, voice_flags, 0x70);
 ASSERT_SIZE(ActorBase, 0x74);
+DECOMP_STATIC_ASSERT(ActorBase_script_parity, DECOMP_OFFSETOF(ActorBase, script) == DECOMP_OFFSETOF(Actor, script));
+DECOMP_STATIC_ASSERT(ActorBase_tint_parity, DECOMP_OFFSETOF(ActorBase, tint) == DECOMP_OFFSETOF(Actor, tint));
+DECOMP_STATIC_ASSERT(ActorBase_angle_parity, DECOMP_OFFSETOF(ActorBase, angle) == DECOMP_OFFSETOF(Actor, angle));
+DECOMP_STATIC_ASSERT(ActorBase_voice_flags_parity,
+                     DECOMP_OFFSETOF(ActorBase, voice_flags) == DECOMP_OFFSETOF(Actor, voice_flags));
 
 /* The scroll script's 0x80-byte actor record (D_80143F48, ends flush before g_SpawnedActors):
  * the shared 0x74-byte ActorBase prefix plus an embedded ScriptState at +0x74, without Actor's 0x80..0x97 walk tail. */

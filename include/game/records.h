@@ -2,6 +2,7 @@
 #define GAME_RECORDS_H
 
 #include "types.h"
+#include "sys/actor.h"
 #include "sys/task.h"
 #include "common/fixed.h"
 #include "common/geometry.h"
@@ -112,7 +113,12 @@ typedef struct SpawnedActor {
     Coord3     pos;            /* 0x34 world position */
     u8         pad_40[0x0A];   /* 0x40-0x49 */
     u8         anim_delay;     /* 0x4A */
-    u8         pad_4B[0x11];   /* 0x4B-0x5B */
+    u8         script_record;  /* 0x4B */
+    void*      sprite_section; /* 0x4C */
+    u8*        script;         /* 0x50 */
+    ActorRange range_54;       /* 0x54 */
+    u16        script_pc;      /* 0x58 */
+    u16        frame_cells;    /* 0x5A */
     ActorTint  tint;           /* 0x5C */
     u8         pad_60[4];      /* 0x60-0x63 */
     Angle3     camera_angle;   /* 0x64 */
@@ -130,6 +136,11 @@ ASSERT_OFFSET(SpawnedActor, pos, 0x34);
 ASSERT_OFFSET(SpawnedActor, tint, 0x5C);
 ASSERT_OFFSET(SpawnedActor, camera_angle, 0x64);
 ASSERT_SIZE(SpawnedActor, ACTOR_SLOT_SIZE);
+DECOMP_STATIC_ASSERT(SpawnedActor_script_parity,
+                     DECOMP_OFFSETOF(SpawnedActor, script) == DECOMP_OFFSETOF(Actor, script));
+DECOMP_STATIC_ASSERT(SpawnedActor_tint_parity, DECOMP_OFFSETOF(SpawnedActor, tint) == DECOMP_OFFSETOF(Actor, tint));
+DECOMP_STATIC_ASSERT(SpawnedActor_camera_angle_parity,
+                     DECOMP_OFFSETOF(SpawnedActor, camera_angle) == DECOMP_OFFSETOF(Actor, angle));
 
 /* D_80143FC8 */
 extern SpawnedActor g_SpawnedActors[ACTOR_SLOT_COUNT];

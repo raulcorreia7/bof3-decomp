@@ -330,7 +330,7 @@ extern const ScriptList           D_80181E40[15];        /* 0x80181E40 */
 extern u8                         D_8018214C[];          /* 0x8018214C */
 extern u8                         s_ScriptCopyBlock[16]; /* 0x8018216C */
 /* D_8018217C */
-extern u8                         g_AreaScriptTests; /* 0x8018217C */
+extern const ScriptOpCallback     g_AreaScriptTests[17]; /* 0x8018217C */
 /* D_801821C0 */
 extern ScriptVarOpCallback        g_ScriptFlowOperandHandlers[];
 extern u8                         D_8018E268[];

@@ -15,7 +15,11 @@ typedef struct Magic109Task {
     /* 0x0C */ u8          pad_0C[0x22];
     /* 0x2E */ ScreenCoord screen_x; /* the centre of the swirl */
     /* 0x30 */ ScreenCoord screen_y;
-    /* 0x32 */ u8          pad_32[0x32];
+    /* 0x32 */ u8          pad_32[0x1A];
+    /* 0x4C */ void*       sprite_section;
+    /* 0x50 */ u8*         script;
+    /* 0x54 */ s8*         range_54;
+    /* 0x58 */ u8          pad_58[0x0C];
     /* 0x64 */ s32         twist; /* the angle each ring turns by, per step of depth */
 } Magic109Task;
 
@@ -26,6 +30,9 @@ ASSERT_OFFSET(Magic109Task, screen_x, 0x2E);
 ASSERT_OFFSET(Magic109Task, screen_y, 0x30);
 ASSERT_OFFSET(Magic109Task, twist, 0x64);
 ASSERT_SIZE(Magic109Task, 0x68);
+DECOMP_STATIC_ASSERT(Magic109Task_script_parity,
+                     DECOMP_OFFSETOF(Magic109Task, script) == DECOMP_OFFSETOF(Actor, script));
+DECOMP_STATIC_ASSERT(Magic109Task_twist_parity, DECOMP_OFFSETOF(Magic109Task, twist) == DECOMP_OFFSETOF(Actor, angle));
 
 /* The swirl grows from its starting radius by BMAGIC_SWIRL_RADIUS_STEP per frame up to BMAGIC_SWIRL_RADIUS_MAX. */
 #define BMAGIC_SWIRL_RADIUS_START 2

@@ -58,9 +58,9 @@ MATCH static void Area_MyriaRoomSpawnEffect9DVariant1(void) {
 }
 
 MATCH static void func_801F3F4C(void) {
-    g_SpawnedActors[SELF(Actor)->param.actor_slot].header.mode  = 3;
-    g_SpawnedActors[SELF(Actor)->param.actor_slot].pad_4B[0x12] = 0x70;
-    g_SpawnedActors[SELF(Actor)->param.actor_slot].pad_4B[0x13] = 0x30;
+    g_SpawnedActors[SELF(Actor)->param.actor_slot].header.mode = 3;
+    g_SpawnedActors[SELF(Actor)->param.actor_slot].tint.rgb.r  = 0x70;
+    g_SpawnedActors[SELF(Actor)->param.actor_slot].tint.rgb.g  = 0x30;
 }
 
 /* func_801F3FFC */
