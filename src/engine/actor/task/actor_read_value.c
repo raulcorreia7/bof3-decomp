@@ -8,7 +8,7 @@ MATCH void Actor_ReadValue(void) {
 
     if ((SELF(Actor)->active_flags & 0x20) != 0) {
         index                 = Script_FindSlot(*(u8*)&SELF(Actor)->args[0]);
-        SELF(Actor)->sort_key = g_Actors[index].sort_key;
+        SELF(Actor)->sort_key = g_ActorPool.all[index].sort_key;
     } else {
         index = Area_FindOverlappingActor();
         if (index != -1) {
