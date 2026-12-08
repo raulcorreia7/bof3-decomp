@@ -25,7 +25,7 @@ never edits a game file. The decomp holds no port hooks.
 
 ## Rules
 
-`tools/check_portability.py` (the `portability` push check) enforces them:
+`tools/checks/portability.py` (the `portability` push check) enforces them:
 
 1. No `#if`, `#ifdef` or `#ifndef` on `TARGET_PSX`, `MATCHING`, a port symbol, a compiler or an OS outside the three headers.
    `#if USE_ASM` around a hand-written assembly routine and its C model is the exception.

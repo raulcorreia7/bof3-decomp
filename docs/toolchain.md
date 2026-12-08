@@ -158,7 +158,7 @@ you add:
 Until CMake is configured again, a new `hand/` file does not enter the build graph and no error appears.
 
 CMake regenerates the graph by itself when you edit a config file that decides it (`splat.yaml`,
-`target.toml`, `link.toml`, `symbols/*.toml`), a Python module that `tools/split.py` imports, or a
+`target.toml`, `link.toml`, `symbols/*.toml`), a Python module that `tools/build/split.py` imports, or a
 source whose match marker decides a placed section. The rest of `config/` (address names, the disc manifest, the SDK unit list) does not.
 
 ### decomp.me
@@ -171,7 +171,7 @@ supply the required declarations in the scratch context. A scratch is a comparis
 
 ### How the build works
 
-`tools/split.py` runs at configure time. It splits the targets whose Splat inputs changed, writes
+`tools/build/split.py` runs at configure time. It splits the targets whose Splat inputs changed, writes
 each image's link script to `build/ld/<image>.ld` and prints the graph: each image's objects and
 how each is made. `CMakeLists.txt` turns that into one Ninja edge per object, link and image.
 
@@ -184,7 +184,7 @@ how each is made. `CMakeLists.txt` turns that into one Ninja edge per object, li
 
 A tracked data file with one record per row is JSON Lines (`.jsonl`): one JSON object per line,
 UTF-8, no trailing spaces, a fixed key order, and the row order the file keeps. Free text needs no
-quoting. `config/sdk/library-units.jsonl` holds the SDK units. The build graph that `tools/split.py` prints for `CMakeLists.txt` stays
+quoting. `config/sdk_units.jsonl` holds the SDK units. The build graph that `tools/build/split.py` prints for `CMakeLists.txt` stays
 tab-separated for fast, zero-dependency configure-time parsing.
 
 ## Compiler chain
@@ -255,7 +255,7 @@ blocks, so a twin whose value is used after the first branch shares a statement 
 
 ## PsyQ
 
-The retail link used PsyQ 3.7 for every runtime library. `config/sdk/library-units.jsonl` records
+The retail link used PsyQ 3.7 for every runtime library. `config/sdk_units.jsonl` records
 one row per SDK unit and each target's split: units reproduce from a 3.7 member object, and a few
 link retail split assembly because no member object reproduces them. The two
 executables link all their SDK code (`slus_004_22` and `logo`); the EMI overlays link none and call
@@ -286,9 +286,9 @@ target-local until a shared layout is proven.
 
 ### Split
 
-`cmake` runs `tools/split.py`, which runs the pinned `splat` from `.venv` over a generated copy
+`cmake` runs `tools/build/split.py`, which runs the pinned `splat` from `.venv` over a generated copy
 under `build/splat/<target>/`. The tracked `config/<target>/splat.yaml` is never rewritten by a
-split; `format` owns its text. The split first writes `build/symbols/<target>.splat` and `.link` from `config/symbols/<image>.toml`
+split. The split first writes `build/symbols/<target>.splat` and `.link` from `config/symbols/<image>.toml`
 (only the files whose bytes change), then appends `symbols.auto.txt`, which types every text
 row's start as a function, so a forward reference does not rename a later function to a local `.L`
 label. Edit a `config/` file and the next `cmake --build build/cmake` splits the affected image again.
@@ -430,7 +430,7 @@ A twin is a candidate until `check-<image>` passes for every member. Sharing rul
 ### m2c
 
 ```sh
-.venv/bin/python tools/m2ctx.py <source dir>/<image>.h -o work/<image>/<ADDR>/ctx.c
+.venv/bin/python tools/dev/m2ctx.py <source dir>/<image>.h -o work/<image>/<ADDR>/ctx.c
 .venv/bin/python third_party/m2c/m2c.py -t mips-gcc-c --context work/<image>/<ADDR>/ctx.c build/asm/<target>/func_<ADDR>.s
 ```
 

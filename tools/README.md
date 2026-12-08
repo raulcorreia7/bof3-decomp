@@ -57,7 +57,7 @@ uncommitted changes fails before any check runs. `BASE_REF` defaults to the newe
 | `quality`       | a touched file gains casts, fake helpers, `func_`/`D_` names or pasted bodies            | none     |
 | `order`         | declarations or symbols in a changed file are out of their recorded order                | none     |
 | `message-ids`   | `include/menu/message_ids.h` is stale or a message id is missing from `messages.def`     | none     |
-| `port-manifest` | `config/port_manifest.json` is stale relative to the committed config and sources        | none     |
+| `port-manifest` | `exports/port_manifest.json` is stale relative to the committed config and sources        | none     |
 
 ## Layout
 
