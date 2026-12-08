@@ -4,12 +4,10 @@
 static Callback s_BMagicSilenceOrbitStepHandlers[];
 static Callback s_BMagicSilenceRiseStepHandlers[];
 
-static void BMagic_SilenceStart(void);
 static void BMagic_SilenceDrawColumn(s32 phase);
 /* func_801EFF50 */
 static void BMagic_SilenceTriangleMatrix(void);
 static void BMagic_SilenceDrawTriangle(void);
-static void BMagic_SilenceSlotUpdate(void);
 
 #include "overlays/bmagic/shared/Effect_RunSlotsWithSetup.inc.c"
 
