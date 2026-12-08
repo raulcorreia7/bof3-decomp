@@ -78,7 +78,12 @@ MATCH u8* UI_TextDrawGlyphs(u8 palette, u8 byte_count, u8* text) {
                 break;
         }
         str++;
+#ifdef AVOID_UB
+        /* Retail reads *str after str++ before checking --count != 0, reading 1 byte past fixed-length labels like NameEntryLabels.start. */
+    } while ((--count & BYTE_MASK) != 0 && *str != STRING_END);
+#else
     } while (*str != STRING_END && (--count & BYTE_MASK) != 0);
+#endif
     return str + 1;
 }
 
@@ -170,8 +175,17 @@ MATCH const u8* UI_TextDrawString(s16 x, s16 y, s32 palette, u8 byte_count, cons
                 break;
         }
         str++;
+#ifdef AVOID_UB
+        /* Retail reads *str after str++ before checking byte_count == 0 on the next iteration. */
+        byte_count--;
+        if ((byte_count & BYTE_MASK) == 0) {
+            break;
+        }
+        c = *str;
+#else
         c = *str;
         byte_count--;
+#endif
     }
     return str + 1;
 }
