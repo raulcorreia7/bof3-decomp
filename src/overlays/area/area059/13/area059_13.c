@@ -60,7 +60,7 @@ MATCH static s32 Area_TestStepTrigger(s32 x, s32 y) {
     return Area_StepIntoTrigger(x, y, 0x29);
 }
 
-MATCH static s32 func_801F2F34(void) {
+MATCH s32 func_801F2F34(void) {
     /* FAKE: the product needs the retail temporary registers. */
     FAKE_REG(s32, step, "v1");
     FAKE_REG(s32, part, "a0");

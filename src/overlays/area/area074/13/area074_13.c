@@ -42,7 +42,7 @@ MATCH static void Area_AnswerMasterFarewell_801F2D04(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA074_MASTER_FAREWELL);
 }
 
-MATCH static void func_801F2D48(void) {
+MATCH void func_801F2D48(void) {
     u8 dir;
 
     g_CurrentActor->interaction_flags &= 0xFE;
