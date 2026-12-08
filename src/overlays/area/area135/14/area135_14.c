@@ -617,7 +617,7 @@ MATCH void Area_BlackShipRouteFromMarker(void) {
 
 /* func_801F4464 */
 MATCH void Area_BlackShipFollowMarker(void) {
-    if (g_Self != &g_ScrollActor) {
+    if (SELF(ScrollActor) != &g_ScrollActor) {
         SELF(Actor)->pos.x.fixed = g_PartyActors[3].pos.x.fixed;
         SELF(Actor)->pos.y.fixed = g_PartyActors[3].pos.y.fixed;
         SELF(Actor)->pos.z.fixed = g_PartyActors[3].pos.z.fixed;
@@ -1183,8 +1183,8 @@ MATCH static u8 Area_BlackShipFindActorAtCell(s32 x, s32 y) {
     u8 i;
 
     for (i = 0; i < ACTOR_COUNT; i++) {
-        if ((g_Actors[i].header.flags & ACTOR_FLAG_IN_USE) && &g_Actors[i] != g_Self && g_Actors[i].vars[3] == 0xA &&
-            g_Actors[i].pos.x.fixed == x && g_Actors[i].pos.y.fixed == y) {
+        if ((g_Actors[i].header.flags & ACTOR_FLAG_IN_USE) && &g_Actors[i] != SELF(Actor) &&
+            g_Actors[i].vars[3] == 0xA && g_Actors[i].pos.x.fixed == x && g_Actors[i].pos.y.fixed == y) {
             return i;
         }
     }

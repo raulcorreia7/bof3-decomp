@@ -13,7 +13,7 @@ MATCH s32 Actor_GetOwner(void) {
     if ((work == g_Game.members) || (work == &g_Game.members[1]) || (work == &g_Game.members[2])) {
         return 1;
     }
-    return (work < g_PartyActors) ? 0 : 3;
+    return ((Actor*)work < g_PartyActors) ? 0 : 3;
 }
 
 /* Writes the two record fields selected by slot and sets the mode flag. */

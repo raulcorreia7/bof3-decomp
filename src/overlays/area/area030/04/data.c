@@ -10,29 +10,6 @@
  * stay names of their own: the linker pins every D_<ADDR> name to its
  * address, so a reader keeps the name the retail code used. */
 
-/* One 12-byte fishing message row: the text length, the text pointer, the
- * palette index (0xFF for none) and the display duration reloaded when the
- * message finishes. The 13 rows are the fishing prompts and status lines. */
-typedef struct {
-    u8  length;
-    u8  pad_01[3];
-    u8* text;
-    u8  palette;
-    u8  duration;
-    u8  pad_0A[2];
-} FishingMessage;
-
-ASSERT_SIZE(FishingMessage, 0xC);
-
-/* One 8-byte lure label slot: the frame string Fishing_StepLabelSlots steps and the
- * signed growth byte it folds into the bar. */
-typedef struct {
-    u8* frames;
-    s32 growth;
-} FishingLureLabel;
-
-ASSERT_SIZE(FishingLureLabel, 0x8);
-
 /* Packed runs: the compiler aligns every object to 4 bytes, while these
  * retail rows sit at odd offsets. Each field comment keeps its retail address. */
 struct FishingCueColors {
@@ -155,7 +132,7 @@ static u8             s_FishingLureFellLabel[32]      = "Lure" T_SP "fell" T_SP 
 static u8             s_FishingLessThanLabel[4]       = "<";
 /* Fishing prompt and status messages; D_801E1E7C names the text word at +4
  * and D_801E1E80 the palette byte at +8 of a row. */
-static FishingMessage s_FishingMessages[13]           = {
+FishingMessage g_FishingMessages[13] = {
     {0x0A, {0, 0, 0}, s_FishingCastingLabel, 0x00, 0x0C, {0, 0}},     {0x11, {0, 0, 0}, s_FishingSetRodLabel, 0x02, 0x0C, {0, 0}},
     {0x0F, {0, 0, 0}, s_FishingQuitFishingLabel, 0x01, 0x0C, {0, 0}}, {0x0C, {0, 0, 0}, s_FishingWindReelLabel, 0x00, 0x0C, {0, 0}},
     {0x1D, {0, 0, 0}, s_FishingMoveRodLabel, 0xFF, 0x0C, {0, 0}},     {0x0D, {0, 0, 0}, s_FishingResetLureLabel, 0x01, 0x0C, {0, 0}},

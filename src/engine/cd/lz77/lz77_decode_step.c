@@ -33,25 +33,25 @@ s32 LZ77_DecodeStep(void) {
 
     switch (ctx->state) {
         case LZ77_DECODER_MATCH_OFFSET:
-            src  = (u8*)SCRATCH_PAD;
+            src  = SP_PTR(u8, 0);
             ctrl = ctx->pending;
             goto match_offset; /* resume with the saved control byte */
         case LZ77_DECODER_LITERAL_TAIL:
             /* Retail copies the remainder from the refilled window without re-checking the limit. */
             /* The remainder of a literal run: the original copies it straight from the refilled window without re-checking the limit. */
-            src  = (u8*)SCRATCH_PAD;
+            src  = SP_PTR(u8, 0);
             len  = ctx->pending;
             dest = LZ77_CopyBytes(dest, src, len);
             src += len;
             ctx->state = LZ77_DECODER_MAIN;
             goto window_check;
         case LZ77_DECODER_MATCH_LENGTH:
-            src   = (u8*)SCRATCH_PAD;
+            src   = SP_PTR(u8, 0);
             match = ctx->src;
             len   = 15 + *src++;
             goto copy_match; /* resume with the long match length */
         case LZ77_DECODER_LITERAL_LENGTH:
-            src = (u8*)SCRATCH_PAD;
+            src = SP_PTR(u8, 0);
             len = 16 + *src++;
             goto literal_run;
         default:
@@ -121,7 +121,7 @@ window_check:
     }
     ctx->dest  = dest;
     ctx->state = LZ77_DECODER_MAIN;
-    ctx->src   = (u8*)SCRATCH_PAD;
+    ctx->src   = SP_PTR(u8, 0);
     return 0;
 }
 #endif

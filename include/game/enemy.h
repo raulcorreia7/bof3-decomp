@@ -321,7 +321,7 @@ ASSERT_OFFSET(Enemy, script_args, 0x84);
 ASSERT_SIZE(Enemy, ENEMY_STRIDE);
 
 /* The enemy records in the encounter block at 0x800E4000, from block +0x48 and indexed by enemy index. */
-#define ENCOUNTER_ENEMIES          MEM_PTR(Enemy, 0x800E4048u)
+#define ENCOUNTER_ENEMIES          MEM_PTR(Enemy, PSX_ARENA_ENCOUNTER + 0x48u)
 /* The record at a byte offset (index * ENEMY_STRIDE) from the first, for callers that keep the offset in a register. */
 #define ENCOUNTER_ENEMY_AT(offset) ((Enemy*)((u8*)ENCOUNTER_ENEMIES + (offset)))
 

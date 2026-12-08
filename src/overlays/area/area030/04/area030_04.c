@@ -1353,8 +1353,8 @@ MATCH void Fishing_PromptDrawTitle(void) {
 
     Fishing_DrawWindowFrame(MENU_HEADER_X, MENU_HEADER_Y, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, 0);
     record = SELF(u8);
-    index  = (record[0x4B] * 3) << 2;
-    UI_TextDraw(29, 20, UI_TEXT_NORMAL, D_801E1E78[index], (u8*)(*(uptr*)((u8*)D_801E1E7C + index)));
+    index  = record[0x4B];
+    UI_TextDraw(29, 20, UI_TEXT_NORMAL, g_FishingMessages[index].length, g_FishingMessages[index].text);
 }
 
 /* Runs the panel helper, then issues the 0x1D text-row draw for the
@@ -1366,9 +1366,9 @@ MATCH void Fishing_PromptHoldTitle(void) {
 
     Fishing_PromptSlideOut();
     record = SELF(FishingState);
-    index  = (record->row_4B * 3) << 2;
-    UI_TextDraw(29, (record->origin_y + 2), UI_TEXT_NORMAL, D_801E1E78[index],
-                (u8*)(*(uptr*)((u8*)D_801E1E7C + index)));
+    index  = record->row_4B;
+    UI_TextDraw(29, (record->origin_y + 2), UI_TEXT_NORMAL, g_FishingMessages[index].length,
+                g_FishingMessages[index].text);
 }
 
 /* Draws the AREA030 panel header row through the shared helper at
@@ -1408,7 +1408,7 @@ MATCH void Fishing_PromptPickText(void) {
     u8(*table)[4];
     u8* row;
     s32 column;
-    s32 value;
+    u8* value;
 
     record         = SELF(FishingState);
     table          = g_FishingPromptSets;
@@ -1417,13 +1417,13 @@ MATCH void Fishing_PromptPickText(void) {
     record->row_4B = row[column];
 
     panel             = SELF(FishingState);
-    value             = D_801E1E7C[panel->row_4B * 3];
+    value             = g_FishingMessages[panel->row_4B].text;
     panel->counter_49 = 0;
 
-    state           = SELF(FishingState);
-    panel->flags_58 = 0;
-    panel->item.raw = value;
-    state->timer    = 4;
+    state               = SELF(FishingState);
+    panel->flags_58     = 0;
+    panel->item.pointer = value;
+    state->timer        = 4;
 
     panel                = SELF(FishingState);
     panel->origin_x      = 0x125;
@@ -1463,16 +1463,16 @@ MATCH void Fishing_PromptScrollText(void) {
         FISHING_CURSOR_ITEM_PTR = item_next;
         FISHING_CURSOR_COUNT    = entry_count;
         FISHING_CURSOR_TIMER    = 4;
-        max                     = D_801E1E78[FISHING_CURSOR_CATEGORY * 0xC];
+        max                     = g_FishingMessages[FISHING_CURSOR_CATEGORY].length;
         if (FISHING_CURSOR_COUNT >= max) {
             FISHING_CURSOR_COUNT = max;
-            if (D_801E1E80[FISHING_CURSOR_CATEGORY * 0xC] != GAME_NONE) {
+            if (g_FishingMessages[FISHING_CURSOR_CATEGORY].palette != GAME_NONE) {
                 FISHING_CURSOR_FLAG = 4;
             } else {
                 FISHING_CURSOR_FLAG = 0;
             }
-            FISHING_CURSOR_TIMER    = D_801E1E80[FISHING_CURSOR_CATEGORY * 0xC + 1];
-            FISHING_CURSOR_ITEM_PTR = (u8*)D_801E1E7C[FISHING_CURSOR_CATEGORY * 3];
+            FISHING_CURSOR_TIMER    = g_FishingMessages[FISHING_CURSOR_CATEGORY].duration;
+            FISHING_CURSOR_ITEM_PTR = g_FishingMessages[FISHING_CURSOR_CATEGORY].text;
             FISHING_CURSOR_STEP += 1;
         }
     } else {
@@ -1481,7 +1481,7 @@ MATCH void Fishing_PromptScrollText(void) {
     }
     if (FISHING_CURSOR_COUNT != 0) {
         UI_TextDraw(FISHING_CURSOR_ROW_Y, (D_80144154 + 2), UI_TEXT_NORMAL, FISHING_CURSOR_COUNT,
-                    (u8*)(D_801E1E7C[FISHING_CURSOR_CATEGORY * 3]));
+                    g_FishingMessages[FISHING_CURSOR_CATEGORY].text);
     }
 }
 

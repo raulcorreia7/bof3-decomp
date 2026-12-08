@@ -65,6 +65,8 @@ FLAGS_C64 = [
     "-fsyntax-only",
     "-Werror=pointer-to-int-cast",
     "-Werror=int-to-pointer-cast",
+    "-Werror=pointer-compare",
+    "-Werror=compare-distinct-pointer-types",
 ]
 ERROR_CLASSES = (
     ("static-after-extern", r"static declaration of .* follows non-static"),
@@ -232,13 +234,18 @@ def scan_unit_c64(
     base = [*FLAGS_C64, f"-I{Path(unit).parent}"]
     key = None
     if cache is not None:
+        pre_flags = [
+            flag
+            for flag in base
+            if flag != "-fsyntax-only" and not flag.startswith("-Werror=")
+        ]
         text = subprocess.run(
-            [*base[:-3], "-E", unit], capture_output=True, check=False, cwd=ROOT
+            [*pre_flags, "-E", unit], capture_output=True, check=False, cwd=ROOT
         ).stdout
         pre_hash = hashlib.sha1(text).hexdigest()
         key = (
             cache
-            / hashlib.sha1(f"hostc64v1\0{compiler_id}\0{pre_hash}".encode()).hexdigest()
+            / hashlib.sha1(f"hostc64v2\0{compiler_id}\0{pre_hash}".encode()).hexdigest()
         )
         if key.is_file() and key.stat().st_size:
             stored = json.loads(key.read_text(encoding="utf-8"))

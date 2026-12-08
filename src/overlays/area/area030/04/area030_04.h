@@ -393,6 +393,31 @@ extern Callback              g_FishingReelGaugeStepHandlers[];
 extern Callback              g_FishingPopupModeHandlers[];
 /* D_801E1DA0 */
 extern u16                   g_FishingPopupScenes[];
+
+/* One 12-byte fishing message row: the text length, the text pointer, the
+ * palette index (0xFF for none) and the display duration reloaded when the
+ * message finishes. The 13 rows are the fishing prompts and status lines. */
+typedef struct {
+    u8  length;
+    u8  pad_01[3];
+    u8* text;
+    u8  palette;
+    u8  duration;
+    u8  pad_0A[2];
+} FishingMessage;
+
+ASSERT_SIZE(FishingMessage, 0xC);
+
+/* One 8-byte lure label slot: the frame string Fishing_StepLabelSlots steps and the
+ * signed growth byte it folds into the bar. */
+typedef struct {
+    u8* frames;
+    s32 growth;
+} FishingLureLabel;
+
+ASSERT_SIZE(FishingLureLabel, 0x8);
+
+extern FishingMessage        g_FishingMessages[];
 extern u8                    D_801E1E78[];
 extern uptr                  D_801E1E7C[];
 extern u8                    D_801E1E80[];

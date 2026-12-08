@@ -1,6 +1,9 @@
 /* The scenario call and the scene update. */
 #include "engine/game/00/game_00.h"
 
+/* Leader facing byte (D_80145E98 / g_Game.members[0].facing). */
+#define PARTY_LEADER_FACING_ADDR 0x80145E98u
+
 /* The scenario handler `call` (+0x10): the optional handler this unit belongs to (offsets +0x08/+0x0C carry its siblings, declared in Area_IsStepBlocked.c and Area_TestStepHooks.c). */
 
 /* func_801A7A34 */
@@ -52,7 +55,7 @@ MATCH s8 func_801A7AD8(u8* entry, u8 count, u8 x, u8 y) {
         found:
             type = entry[3] & 0xF;
             /* The literal address reloads the work-row byte on every test; the g_Game.members[0].facing symbol is hoisted out of the loops by loop.c. */
-            if (type == 8 || type == MEM(u8, 0x80145E98u)) {
+            if (type == 8 || type == MEM(u8, PARTY_LEADER_FACING_ADDR)) {
                 return i;
             }
             break;
