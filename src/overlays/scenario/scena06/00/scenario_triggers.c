@@ -179,7 +179,7 @@ MATCH void Scene_BeginArmorLoot(void) {
 }
 
 /* func_801FD294 */
-MATCH s32 Scene_CheckNever(void) {
+MATCH s8 Scene_CheckNever(s32 x, s32 y) {
     return 0;
 }
 

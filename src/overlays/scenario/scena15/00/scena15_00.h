@@ -120,5 +120,6 @@ void Scene_SetPartyRyuAdultNinaAdultGarr(void);
 void Scene_SetPartyRyuAdultNinaAdultRei(void);
 void Scene_ModeIdle_801FE574(void);
 
-void Scene_RunFrame(void);
+void                    Scene_RunFrame(void);
+extern ScenarioHandlers g_Scenario15Handlers;
 #endif

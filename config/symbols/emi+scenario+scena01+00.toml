@@ -92,6 +92,7 @@ Party_JoinRei = { addr = 0x801FE224, type = "func", source = "Adds Rei to the pa
 Scene_RemoveRei = { addr = 0x801FE244, type = "func", source = "Removes character 4 (CHAR_ID_REI) from the party through Party_MemberRemove, which clears the id from the walking and battle orders and shrinks g_Game.party_size, then restages every party palette through Party_LoadPalettes." }
 g_SceneModeTasks = { addr = 0x801FE26C, source = "Start of the scena01 data blob: the task table the mode handler dispatches through; selection and handler tables follow." }
 g_ScenePartySeedIds = { addr = 0x801FE280, source = "actor id list used to seed lead party cutscene actors in scena01" }
+g_Scenario01Handlers = { addr = 0x801FE288, source = "The ScenarioHandlers record of scenario 01: g_ScenarioHandlers[1] points at it." }
 g_SceneFrameHandlers = { addr = 0x801FE29C, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
 g_SceneStateHandlers = { addr = 0x801FE2A8, source = "table of Scene_ModeRun" }
 g_SceneWoodsActorHandlers = { addr = 0x801FE308, source = "actor callback table for interacted Cedar Woods scenario actors" }

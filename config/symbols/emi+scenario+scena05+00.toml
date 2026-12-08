@@ -106,6 +106,7 @@ Scene_RemoveRyuYoung = { addr = 0x801FD580, type = "func", source = "removes you
 g_SceneEntityDispatch = { addr = 0x801FD5A8, source = "scenario entity dispatch table" }
 g_SceneActorModeHandlers = { addr = 0x801FD5B4, source = "table of Scene_UpdateActorMode" }
 g_SceneContestSeedIds = { addr = 0x801FD5C0, source = "actor id list used to seed Contest lead party cutscene actors" }
+g_Scenario05Handlers = { addr = 0x801FD5C8, source = "The ScenarioHandlers record of scenario 05: g_ScenarioHandlers[5] points at it." }
 g_SceneFrameHandlers = { addr = 0x801FD5DC, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
 g_SceneStateHandlers = { addr = 0x801FD5E8, source = "table of Scene_ModeRun" }
 g_SceneActorDispatch = { addr = 0x801FD644, source = "scenario actor dispatch table" }

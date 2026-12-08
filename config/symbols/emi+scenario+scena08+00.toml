@@ -127,6 +127,7 @@ g_SceneAdultSparkSteps = { addr = 0x801FE8FC, source = "phase update callbacks f
 g_SceneVignetteModes = { addr = 0x801FE908, source = "mode dispatch table for the Dauna Mine ellipse vignette actor" }
 g_SceneShadowLeapModes = { addr = 0x801FE910, source = "mode dispatch table for Weretiger and Rei shadow leap silhouettes" }
 g_SceneSlashLineModes = { addr = 0x801FE938, source = "mode dispatch table for the Mikba Checkpoint sword-slash streak actor" }
+g_Scenario08Handlers = { addr = 0x801FE950, source = "The ScenarioHandlers record of scenario 08: g_ScenarioHandlers[8] points at it." }
 g_SceneFrameHandlers = { addr = 0x801FE964, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
 g_SceneStateHandlers = { addr = 0x801FE970, source = "table of Scene_ModeRun" }
 g_SceneReunionRecords = { addr = 0x801FE9A0, source = "two sixteen-byte party actor spawn records for the Cedar Woods reunion" }

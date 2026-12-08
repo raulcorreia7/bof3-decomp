@@ -4,12 +4,9 @@
 static u8  Battle_CountExpShareMembers(void);
 static s32 Battle_HasMidasStone(void);
 
-/* func_801EEC60 */
-MATCH static void Battle_DispatchVictoryStep(void) {
-    /* Retail takes the handler index from the entry $v0; the uninitialised local reads it. */
-    u32 index;
-
-    SYS_DISPATCH_INDEX(g_BattleVictoryStepHandlers, index);
+/* func_801EEC58 */
+MATCH void Battle_DispatchVictoryStep(void) {
+    SYS_DISPATCH_BYTE(g_BattleVictoryStepHandlers, g_Battle.ui_step);
 }
 
 /* func_801EEC94 */

@@ -7,15 +7,14 @@ segments:
     align: 4
     subsegments:
       - [0x0, .data, payload]
-      - [0x4, .data, overlay_data_1]
   - name: main
     type: code
-    start: 0xC
-    vram: 0x8011700C
+    start: 0x4
+    vram: 0x80117004
     align: 4
     section_order: [.rodata, .text, .data, .bss]
     subsegments:
-      - [0xC, c, area049_13]
+      - [0x4, c, area049_13]
       - [0x118C, .data, area049_13]
       - [0x11C0, .data, overlay_data_2]
   - [0x11E0]

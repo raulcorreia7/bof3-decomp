@@ -972,9 +972,13 @@ s32 g_ScenePlumeOffsetsX[16] = {65536, -65536, 0,     0,      65536, -65536, 655
                                 0,     0,      65536, -65536, 65536, 65536,  -65536, -65536};
 
 /* D_801FA1E4 */
-Callback g_SceneSmokeHandlers[8] = {Scene_InitRocketSmoke, Scene_EmitRocketSmoke,   Scene_BurstRocketSmoke,
-                                    Scene_RunFrame,        Scene_DispatchActor,     Scene_CheckTowerStep,
-                                    Scene_CheckNever,      Scene_DispatchByPosition};
+Callback g_SceneSmokeHandlers[3] = {Scene_InitRocketSmoke, Scene_EmitRocketSmoke, Scene_BurstRocketSmoke};
+
+/* D_801FA1F0 */
+ScenarioHandlers g_Scenario04Handlers = {
+    Scene_RunFrame,           (void (*)(void*))Scene_DispatchActor, Scene_CheckTowerStep, Scene_CheckNever,
+    Scene_DispatchByPosition,
+};
 
 /* D_801FA204 */
 Callback g_SceneFrameHandlers[3] = {Scene_InitTowerChapter, Scene_MomoTowerHandOver, Scene_ModeRun};

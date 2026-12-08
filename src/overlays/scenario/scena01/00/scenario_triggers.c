@@ -329,12 +329,12 @@ MATCH void Scene_DepartToFarm(void) {
 }
 
 /* func_801FDA64 */
-MATCH s32 Scene_CheckNever(void) {
+MATCH s8 Scene_CheckNever(s32 x, s32 y) {
     return 0;
 }
 
 /* func_801FDA6C */
-MATCH s32 Scene_StartPositionEvent(s32 x, s32 y) {
+MATCH s8 Scene_StartPositionEvent(s32 x, s32 y) {
     if (g_GameArea.area_id == AREA_ID_CEDAR_WOODS_HOUSE_BEFORE_NUE) {
         if (SYS_TestFlag(g_SceneFlags, 28) == 0 && x == TO_COORD_HALF(105) && (u32)(FIX_INT(y) - 6) < 2U) {
             Game_SetScriptActive();

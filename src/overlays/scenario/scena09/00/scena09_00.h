@@ -41,7 +41,7 @@ void Scene_SparkInit(void);
 void Scene_SparkUpdate(void);
 void Scene_DispatchActor(Actor* entity);
 s8   Scene_Scenario9TestStepTrigger(s32 x, s32 y);
-s32  Scene_CheckNever(void);
+s8   Scene_CheckNever(s32 x, s32 y);
 s8   Scene_Scenario9TestCellTrigger(s32 x, s32 y);
 void Scene_ModeIdle(void);
 void Scene_RunEygnockRoad(void);
@@ -115,5 +115,6 @@ void Scene_RemoveMomo(void);
 void Scene_RemovePeco(void);
 void Scene_RemoveRyuAdult(void);
 
-void Scene_RunFrame(void);
+void                    Scene_RunFrame(void);
+extern ScenarioHandlers g_Scenario09Handlers;
 #endif

@@ -346,7 +346,7 @@ MATCH static void Scene_ModeIdle_801FC810(void) {
 
 /* Step trigger: entry_08 of the scenario, called by Area_IsStepBlocked with its handler_x (x >> 16 is compared with the column). */
 /* func_801FC818 */
-MATCH s32 Scene_TestStepTrigger(s32 x) { /* func_801FC818 */
+MATCH s8 Scene_TestStepTrigger(s32 x, s32 y) { /* func_801FC818 */
     if ((g_GameArea.area_id == AREA_ID_DAUNA_MINE_WORKER) && (FIX_INT(x) == 43) &&
         (SYS_TestFlag(g_SceneFlags, 6) != 0)) {
         g_ScenarioState.step     = 7;
@@ -369,7 +369,7 @@ MATCH s32 Scene_TestStepTrigger(s32 x) { /* func_801FC818 */
 }
 
 /* func_801FC8F4 */
-MATCH s32 Scene_SkipMineTrigger(void) {
+MATCH s8 Scene_SkipMineTrigger(s32 x, s32 y) {
     return 0;
 }
 

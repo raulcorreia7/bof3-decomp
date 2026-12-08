@@ -12,12 +12,9 @@ static void Scene_EndingDrawIris(s32 scale, s32 shade);
 static void Scene_EndingDrawEmblem(s32 x, s32 y, s32 color, u8 semi_trans);
 static void Scene_RunSaveMenu(void);
 
-/* func_801F771C */
-MATCH static void Scene_EndingUpdateStart(void) {
-    /* Retail takes the handler index from the entry $v0; the uninitialised local reads it. */
-    u32 index;
-
-    SYS_DISPATCH_INDEX(g_SceneEndingStartHandlers, index);
+/* func_801F7714 */
+MATCH void Scene_RunFrame(void) {
+    SYS_DISPATCH_BYTE(g_SceneEndingStartHandlers, SCENARIO_MODE);
 }
 
 /* func_801F7750 */
@@ -562,7 +559,7 @@ MATCH s32 Scene_CheckNever(void) {
 }
 
 /* func_801F88C4 */
-MATCH s32 Scene_Scenario17TestArriveTrigger(void) {
+MATCH s8 Scene_Scenario17TestArriveTrigger(s32 x, s32 y) {
     return 0;
 }
 
@@ -882,7 +879,7 @@ MATCH void Scene_ExitToTitle(void) {
 }
 
 /* func_801F96CC */
-MATCH s32 Scene_Scenario17TestStepTrigger(void) {
+MATCH s8 Scene_Scenario17TestStepTrigger(s32 x, s32 y) {
     return 0;
 }
 

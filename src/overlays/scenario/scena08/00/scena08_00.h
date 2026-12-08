@@ -191,6 +191,7 @@ void Party_JoinRyuNinaReiAdult(void);
 void Party_LoadRyuNinaRei(void);
 void Party_RemoveGarr(void);
 
-void Scene_RunActorStep(void);
-void Scene_RunFrame(void);
+void                    Scene_RunActorStep(void);
+void                    Scene_RunFrame(void);
+extern ScenarioHandlers g_Scenario08Handlers;
 #endif

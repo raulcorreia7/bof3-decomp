@@ -75,7 +75,7 @@ void Scene_StepRingEmitter(void);
 void Scene_ClearActor_801F7640(void);
 void Scene_DispatchActor(Actor* entity);
 s8   Scene_CheckContestStep(s32 x, s32 y);
-s32  Scene_CheckNever(void);
+s8   Scene_CheckNever(s32 x, s32 y);
 s8   Scene_CheckContestCell(s32 x, s32 y);
 void Scene_ModeIdle_801FCA98(void);
 void Scene_BeginArenaPan(void);
@@ -105,5 +105,6 @@ void Scene_RemoveMomo(void);
 void Scene_RemovePeco(void);
 void Scene_RemoveRyuYoung(void);
 
-void Scene_RunFrame(void);
+void                    Scene_RunFrame(void);
+extern ScenarioHandlers g_Scenario05Handlers;
 #endif

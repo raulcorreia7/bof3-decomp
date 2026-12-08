@@ -262,8 +262,14 @@ Callback g_SceneEntityTypeHandlers[3] = {Scene_BoatSwayInit, Scene_BoatSwayRight
 u8 g_SceneTreeDropModes[16] = {0x00, 0x00, 0x02, 0x02, 0x02, 0x04, 0x04, 0x04,
                                0x05, 0x05, 0x05, 0x05, 0x05, 0x05, 0x05, 0x05};
 
-Callback g_Scenario11Handlers[5] = {Scene_RunFrame, Scene_DispatchActor, Scene_CheckNever,
-                                    Scene_Scenario11TestArriveTrigger, Scene_Scenario11TestCellTrigger};
+/* D_801FAEDC */
+ScenarioHandlers g_Scenario11Handlers = {
+    Scene_RunFrame,
+    (void (*)(void*))Scene_DispatchActor,
+    Scene_CheckNever,
+    Scene_Scenario11TestArriveTrigger,
+    Scene_Scenario11TestCellTrigger,
+};
 
 /* D_801FAEF0 */
 Callback g_SceneFrameHandlers[3]  = {Scene_ModeStart, Scene_ModeEnterArea, Scene_ModeRun};

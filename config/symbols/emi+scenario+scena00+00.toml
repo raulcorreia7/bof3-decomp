@@ -78,6 +78,7 @@ g_SceneSteamModeHandlers = { addr = 0x801FC9D4, source = "mode handler table for
 g_SceneSteamOffsetX = { addr = 0x801FC9E8, source = "horizontal screen offset for spawned mine steam puffs" }
 g_SceneSteamOffsetY = { addr = 0x801FC9E9, source = "vertical screen offset for spawned mine steam puffs" }
 g_SceneSteamDriftY = { addr = 0x801FC9EC, source = "vertical bobbing deltas for drifting mine steam puffs" }
+g_Scenario00Handlers = { addr = 0x801FC9FC, source = "The ScenarioHandlers record of scenario 00: g_ScenarioHandlers[0] points at it." }
 g_SceneFrameHandlers = { addr = 0x801FCA10, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
 g_SceneStateHandlers = { addr = 0x801FCA1C, source = "table of Scene_ModeRun" }
 g_SceneQuakeOffsets = { addr = 0x801FCA4C, source = "cyclic tremor offsets for the crystal burst camera and actor shake" }

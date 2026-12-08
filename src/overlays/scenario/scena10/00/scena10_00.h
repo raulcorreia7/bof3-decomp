@@ -169,5 +169,6 @@ void Scene_RemoveMomo(void);
 void Party_KeepOnlyRyuAdult(void);
 void Scene_StashPartyExceptRyuAdult(void);
 
-void Scene_RunFrame(void);
+void                    Scene_RunFrame(void);
+extern ScenarioHandlers g_Scenario10Handlers;
 #endif

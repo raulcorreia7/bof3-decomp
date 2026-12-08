@@ -91,7 +91,7 @@ MATCH void Game_BattleLoadArchive(void) {
         if (g_SaveData.snd_bgm_id != GAME_NONE) {
             SsSepPause(g_SelectionEffectVoices[g_BGMTracks[g_SaveData.snd_bgm_id].sep_slot],
                        g_BGMTracks[g_SaveData.snd_bgm_id].sequence);
-            for (i = 0; i < 1376; i++) {
+            for (i = 0; i < SND_SEQ_STATE_SIZE; i++) {
                 D_8018E268[i] = D_80148A50[i];
             }
             SND_SeqStop(g_BGMTracks[g_SaveData.snd_bgm_id].sep_slot, g_BGMTracks[g_SaveData.snd_bgm_id].sequence);

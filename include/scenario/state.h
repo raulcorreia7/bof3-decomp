@@ -1,6 +1,7 @@
 #ifndef SCENARIO_STATE_H
 #define SCENARIO_STATE_H
 
+#include "common/callback.h"
 #include "types.h"
 
 /* Copied whole from the save image 0x801448D8 by etc/start/08 SAVE_RunLoadRestore.
@@ -56,6 +57,8 @@ ASSERT_SIZE(ScenarioState, 0x10);
 extern ScenarioState g_ScenarioState; /* 0x80146870 */
 /* step and sub_step as one halfword (sub_step in the high byte); area085 and area105 compare the pair with one lhu. */
 #define SCENARIO_PROGRESS (*(u16*)&g_ScenarioState.step)
+/* mode as a signed byte so Scene_RunFrame dispatches with lb. */
+#define SCENARIO_MODE     (*(s8*)&g_ScenarioState.mode)
 
 /* Put the scene back at the state and step that Scene_Start begins it with. */
 #define SCENARIO_RETURN_TO_START() \
@@ -66,5 +69,16 @@ extern ScenarioState g_ScenarioState; /* 0x80146870 */
 #define SCENARIO_MESSAGE_WAIT(id, next_step) \
     MESSAGE_START_WAIT(id);                  \
     g_ScenarioState.sub_step = (next_step)
+
+/* The handlers of one scenario, behind g_ScenarioHandlers: update (+0x00), record, step_test, cell_test and call (+0x10). */
+typedef struct ScenarioHandlers {
+    Callback update;
+    void (*record)(void*);
+    s8 (*step_test)(s32, s32);
+    s8 (*cell_test)(s32, s32);
+    s8 (*call)(s32, s32);
+} ScenarioHandlers;
+
+ASSERT_SIZE(ScenarioHandlers, 0x14);
 
 #endif

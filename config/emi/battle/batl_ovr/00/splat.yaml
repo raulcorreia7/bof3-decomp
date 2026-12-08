@@ -9,11 +9,11 @@ segments:
       - [0x0, .rodata, overlay_header]
   - name: main
     type: code
-    start: 0xC
-    vram: 0x801EEC0C
+    start: 0x4
+    vram: 0x801EEC04
     align: 4
     section_order: [.rodata, .text, .data, .bss]
     subsegments:
-      - [0xC, c, battle_game_over]
+      - [0x4, c, battle_game_over]
       - [0x9F8, .data, battle_game_over]
   - [0xA54]

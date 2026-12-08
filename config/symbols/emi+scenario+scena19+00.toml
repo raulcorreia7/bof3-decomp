@@ -1,5 +1,6 @@
 ["emi/scenario/scena19/00"]
 g_SceneOverlayHeader = { addr = 0x801F6C00, source = "the overlay prologue every overlay starts with, as the menu and commu images" }
+Scene_RunFrame = { addr = 0x801F6C04, type = "func", source = "Runs the routine of the current scenario mode byte: 0 start, 1 enter area, 2 run." }
 Scene_SelectFrameHandler1 = { addr = 0x801F6C40, type = "func", source = "Sets the scene frame handler index D_80146872 to 1." }
 Scene_ModeEnterArea = { addr = 0x801F6C54, type = "func", source = "Scenario mode 1: sets up the scene from the area the player entered, then moves the mode byte on to 2." }
 Scene_ModeRun = { addr = 0x801F6C68, type = "func", source = "dispatches the state_04 table" }
@@ -10,5 +11,6 @@ Scene_Scenario19TestStepTrigger = { addr = 0x801F6D60, type = "func", source = "
 Scene_SetPartyRyuYoungTeepoRei = { addr = 0x801F6D68, type = "func", source = "Streams the EMI family for young Ryu, Teepo and Rei, empties g_Game.party_size and joins the three with Party_MemberJoin." }
 Scene_ModeIdle_801F6DB4 = { addr = 0x801F6DB4, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 g_Scenario19Handlers = { addr = 0x801F6DBC, source = "The ScenarioHandlers record of scenario 19: g_ScenarioHandlers[19] points at it." }
+g_SceneFrameHandlers = { addr = 0x801F6DD0, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
 g_SceneStateHandlers = { addr = 0x801F6DDC, source = "table of Scene_ModeRun" }
 g_SceneActorDispatch = { addr = 0x801F6DE0, source = "scenario actor dispatch table" }

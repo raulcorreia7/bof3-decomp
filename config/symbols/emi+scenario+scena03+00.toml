@@ -100,6 +100,7 @@ g_SceneBurstHandlers = { addr = 0x801FCF88, source = "mode handler table for the
 g_SceneEmitterHandlers = { addr = 0x801FCF94, source = "mode handler table for the teleporter ray emitter" }
 g_SceneRayHandlers = { addr = 0x801FCFA0, source = "mode handler table for one converging teleporter ray" }
 g_SceneDiscHandlers = { addr = 0x801FCFAC, source = "mode handler table for the pulsing shaded teleporter disc" }
+g_Scenario03Handlers = { addr = 0x801FCFC0, source = "The ScenarioHandlers record of scenario 03: g_ScenarioHandlers[3] points at it." }
 g_SceneFrameHandlers = { addr = 0x801FCFD4, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
 g_SceneStateHandlers = { addr = 0x801FCFE0, source = "table of Scene_ModeRun" }
 g_SceneSlowTremorSteps = { addr = 0x801FD004, source = "four-step vertical tremor offsets during teleporter warm-up" }

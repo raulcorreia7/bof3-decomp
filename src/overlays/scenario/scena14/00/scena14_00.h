@@ -14,7 +14,8 @@ extern u8 D_80146871;
 extern u8 D_80148660;
 
 /* D_801FC418 */
-extern Callback g_SceneFrameHandlers[];
+extern Callback         g_SceneFrameHandlers[];
+extern ScenarioHandlers g_Scenario14Handlers;
 
 /* D_801FC44C */
 extern s8  g_SceneShakeOffsets[];
@@ -57,6 +58,7 @@ void Scene_RunEdenFlashback(void);
 /* func_801FA9C8 */
 void Scene_RunTeepoFight(void);
 
+void Scene_RunFrame(void);
 void Scene_DispatchActor(Actor* entity);
 s8   Scene_Scenario14TestStepTrigger(s32 x, s32 y);
 s8   Scene_Scenario14TestArriveTrigger(s32 x, s32 y);

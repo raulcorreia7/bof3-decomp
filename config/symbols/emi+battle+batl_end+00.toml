@@ -6,7 +6,8 @@ Battle_GetCharacterSlot = { addr = 0x801DD7AC, type = "func", source = "Defined 
 g_BattleEventSlots = { addr = 0x801EB4F0, type = "BattleEventSlot", size = 0x60, source = "Twelve-byte slots of the queued battle events; Battle_UpdateEvents runs the slot of each active event." }
 jtbl_801EEC0C = { addr = 0x801EEC0C, type = "Callback", size = 0x1C, source = "The switch table of func_801EF928: 7 jump targets of its jr dispatch." }
 D_801EEC40 = { addr = 0x801EEC40, size = 0x4, source = "The decimal number format." }
-Battle_DispatchVictoryStep = { addr = 0x801EEC60, type = "func", source = "dispatches g_BattleVictoryStepHandlers" }
+Battle_DispatchVictoryStep = { addr = 0x801EEC58, type = "func", source = "dispatches g_BattleVictoryStepHandlers" }
+func_801EEC60 = { addr = 0x801EEC60, type = "func", alias = true, source = "Battle_DispatchVictoryStep+0x8, after its g_Battle.ui_step load; the start the split used before the function was reunited" }
 Battle_DispatchVictoryExp = { addr = 0x801EEC94, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_VictoryExpSplit = { addr = 0x801EECD0, type = "func", source = "slot 0 of g_BattleVictoryExpModeHandlers" }
 Battle_CountExpShareMembers = { addr = 0x801EEDA8, type = "func", source = "counts the party members that are not blocked and not excluded from the selection" }

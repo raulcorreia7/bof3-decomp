@@ -12,12 +12,9 @@ static void func_801EF3B4(s32 shade);
 static void Battle_DrawBlackScreen(void);
 static void func_801EF3B4(s32 shade);
 
-/* func_801EEC0C */
-MATCH static void Battle_DispatchGameOverStep(void) {
-    /* Retail takes the handler index from the entry $v0; the uninitialised local reads it. */
-    u32 index;
-
-    SYS_DISPATCH_INDEX(g_BattleGameOverStepHandlers, index);
+/* func_801EEC04 */
+MATCH void Battle_DispatchGameOverStep(void) {
+    SYS_DISPATCH_BYTE(g_BattleGameOverStepHandlers, g_Battle.ui_step);
 }
 
 /* GFX_PaletteCopy(0x1A) copies palette row 26 (0x80036C00), the BATL_OVR bank, into the

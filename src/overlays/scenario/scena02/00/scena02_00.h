@@ -8,6 +8,8 @@
 extern u8                 D_801460FB;
 /* D_801FE26C */
 extern u8                 g_PartySlotSelection[];
+/* D_801FE274 */
+extern ScenarioHandlers   g_Scenario02Handlers;
 /* D_801FE288 */
 extern Callback           g_SceneManorFrameHandlers[];
 /* D_801FE304 */
@@ -117,9 +119,10 @@ void Scene_StepCourtyardSwitch(void);
 /* func_801FD6FC */
 void Scene_ReturnMemberSkills(u8 character);
 
+void Scene_RunFrame(void);
 void Scene_DispatchManorActor(Actor* record);
 s8   Scene_CheckManorStep(s32 x, s32 y);
-s32  Scene_CheckNever(void);
+s8   Scene_CheckNever(s32 x, s32 y);
 void Scene_InitManorChapter(void);
 void Scene_ModeEnterArea(void);
 void Scene_ModeRun(void);

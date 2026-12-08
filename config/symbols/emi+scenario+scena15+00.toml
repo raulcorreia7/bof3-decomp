@@ -96,6 +96,7 @@ g_GlowModeHandlers = { addr = 0x801FE5A0, source = "Mode dispatch table for the 
 g_PartyDarkenHandlers = { addr = 0x801FE5B0, source = "Mode dispatch table for the scena15 party darken actor." }
 g_MyriaDarkenHandlers = { addr = 0x801FE5C0, source = "Mode dispatch table for the Myria room darken actor." }
 g_BandModeHandlers = { addr = 0x801FE5CC, source = "Mode dispatch table for the energy barrier band actor." }
+g_Scenario15Handlers = { addr = 0x801FE5F4, source = "The ScenarioHandlers record of scenario 15: g_ScenarioHandlers[15] points at it." }
 g_SampleEncounters = { addr = 0x801FE608, source = "Ten 10-byte specimen lookalike encounter entries inside D_801FE5E8." }
 g_SceneFrameHandlers = { addr = 0x801FE66C, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
 g_SceneStateHandlers = { addr = 0x801FE678, source = "table of Scene_ModeRun" }

@@ -855,7 +855,7 @@ MATCH void Scene_BeginShipTalk(void) {
 }
 
 /* func_801FC80C */
-MATCH s8 Scene_Scenario12TestArriveTrigger(s32 y) {
+MATCH s8 Scene_Scenario12TestArriveTrigger(s32 y, s32 unused) {
     if ((g_GameArea.area_id == AREA_ID_STEEL_BEACH_MAP) && (SYS_TestFlag(g_SceneFlags, 0) != 0)) {
         if (y <= TO_COORD(22)) {
             Game_SetScriptActive();

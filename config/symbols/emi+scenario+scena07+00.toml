@@ -128,6 +128,7 @@ g_SceneLeftRingSteps = { addr = 0x801FDDC0, source = "step dispatch table for th
 g_SceneSphereSteps = { addr = 0x801FDDC8, source = "step dispatch table for the Angel Tower light-sphere actor" }
 g_SceneGlideTrailSteps = { addr = 0x801FDDD0, source = "step dispatch table for the gliding ribbon trail panel actor" }
 g_SceneSparkCallbacks = { addr = 0x801FDDF0, source = "phase update callbacks for Angel Tower falling sparks" }
+g_Scenario07Handlers = { addr = 0x801FDDFC, source = "The ScenarioHandlers record of scenario 07: g_ScenarioHandlers[7] points at it." }
 g_SceneFrameHandlers = { addr = 0x801FDE10, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
 g_SceneStateHandlers = { addr = 0x801FDE1C, source = "table of Scene_ModeRun" }
 g_SceneVolcanoSpawns = { addr = 0x801FDE40, source = "timed coordinate records for Mount Zublo eruption rock spawns" }

@@ -31,5 +31,6 @@ extern volatile u16 SCENA16_D_80149322;
 extern volatile u16 SCENA16_D_8014932C;
 
 /* Functions, in address order. */
+extern ScenarioHandlers g_Scenario16Handlers;
 
 #endif

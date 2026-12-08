@@ -10,12 +10,9 @@ static u8   Area_SparksDraw(void);
 static u8   Area_ShardsDraw(void);
 static void Area_DimPalette(s32 scale);
 
-/* func_8011700C */
-MATCH static void Area_SparkUpdateMode(void) {
-    /* Retail reads the handler record from the entry $v0; the uninitialised local reads it. */
-    u8* entity;
-
-    SYS_DISPATCH_TASK(D_8011818C, mode, entity);
+/* func_80117004 */
+MATCH void Area_SparkUpdateMode(void) {
+    SYS_DISPATCH_TASK(D_8011818C, mode, g_Self);
 }
 
 /* func_80117048 */

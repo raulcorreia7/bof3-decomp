@@ -572,10 +572,10 @@ u8 s_ScriptOpcodeLengths[16] = {0x11, 0x10, 0x13, 0x12, 0x11, 0x12, 0x10, 0x11, 
 
 /* D_801C8454 */
 ScenarioHandlers* g_ScenarioHandlers[20] = {
-    (ScenarioHandlers*)&D_801FC9FC, (ScenarioHandlers*)&D_801FE288, (ScenarioHandlers*)&D_801FE274,           (ScenarioHandlers*)&D_801FCFC0,           (ScenarioHandlers*)&D_801FA1F0,
-    (ScenarioHandlers*)&D_801FD5C8, (ScenarioHandlers*)&D_801FE3C4, (ScenarioHandlers*)&D_801FDDFC,           (ScenarioHandlers*)&D_801FE950,           (ScenarioHandlers*)&D_801FE3CC,
-    (ScenarioHandlers*)&D_801FE880, (ScenarioHandlers*)&D_801FAEDC, (ScenarioHandlers*)&D_801FD1A4,           (ScenarioHandlers*)&D_801FBF34,           (ScenarioHandlers*)&g_Scenario14Handlers,
-    (ScenarioHandlers*)&D_801FE5F4, (ScenarioHandlers*)&D_801F8538, (ScenarioHandlers*)&g_Scenario17Handlers, (ScenarioHandlers*)&g_Scenario18Handlers, (ScenarioHandlers*)&g_Scenario19Handlers};
+    &g_Scenario00Handlers, &g_Scenario01Handlers, &g_Scenario02Handlers, &g_Scenario03Handlers, &g_Scenario04Handlers,
+    &g_Scenario05Handlers, &g_Scenario06Handlers, &g_Scenario07Handlers, &g_Scenario08Handlers, &g_Scenario09Handlers,
+    &g_Scenario10Handlers, &g_Scenario11Handlers, &g_Scenario12Handlers, &g_Scenario13Handlers, &g_Scenario14Handlers,
+    &g_Scenario15Handlers, &g_Scenario16Handlers, &g_Scenario17Handlers, &g_Scenario18Handlers, &g_Scenario19Handlers};
 
 /* D_801C84A4 */
 Callback g_SceneStepHandlers[2] = {Scene_ResetEventState, Scene_UpdateEvent};

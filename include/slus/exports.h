@@ -12,6 +12,7 @@
 #include "battle/records.h"
 #include "common/callback.h"
 #include "sys/sched.h"
+#include <libsnd.h>
 #include <rand.h>
 
 /* The menu, shop and start overlays dispatch on the step, then the sub-step and the state within it. */
@@ -220,20 +221,21 @@ extern u8             D_80148650;
 extern u8             D_80148651;
 extern u8             D_80148652;
 extern u8             D_8014866C[];
-extern u8             D_80148A50[];
+#define SND_SEQ_STATE_SIZE (2 * 4 * SS_SEQ_TABSIZ)
+extern u8  D_80148A50[SND_SEQ_STATE_SIZE];
 /* D_80148FC0 */
-extern s8             g_SelectionEffectVoices[SND_SLOT_COUNT];
+extern s8  g_SelectionEffectVoices[SND_SLOT_COUNT];
 /* D_801490A1 */
-extern u8             g_UIMessageStep;
+extern u8  g_UIMessageStep;
 /* D_801490D8 */
-extern u8             g_TextVariables[16][0x20];
-extern u8             D_801490E4[];
-extern u8             D_801490F8[];
-extern u8             D_80149104;
+extern u8  g_TextVariables[16][0x20];
+extern u8  D_801490E4[];
+extern u8  D_801490F8[];
+extern u8  D_80149104;
 /* D_8014930A */
-extern s16            g_AreaTargetCellX;
+extern s16 g_AreaTargetCellX;
 /* D_8014930E */
-extern s16            g_AreaTargetCellY;
+extern s16 g_AreaTargetCellY;
 /* D_80149314 */
 FAKE_ALIAS_DECL(u32 g_AreaCameraY);
 /* D_8014931C */

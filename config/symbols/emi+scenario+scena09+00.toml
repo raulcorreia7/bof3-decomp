@@ -101,6 +101,7 @@ Scene_RemovePeco = { addr = 0x801FE334, type = "func", source = "Removes charact
 Scene_RemoveRyuAdult = { addr = 0x801FE35C, type = "func", source = "removes adult Ryu from the party and restages the party palettes" }
 g_SceneEntityDispatch = { addr = 0x801FE384, source = "scenario entity dispatch table" }
 g_SceneSparkOffsets = { addr = 0x801FE38C, source = "Triangle vertex offsets for each scenario spark particle frame." }
+g_Scenario09Handlers = { addr = 0x801FE3CC, source = "The ScenarioHandlers record of scenario 09: g_ScenarioHandlers[9] points at it." }
 g_SceneFrameHandlers = { addr = 0x801FE3E0, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
 g_SceneStateHandlers = { addr = 0x801FE3EC, source = "table of Scene_ModeRun" }
 g_SceneShakeOffsets = { addr = 0x801FE430, source = "Vertical camera shake offsets indexed by the scenario timer." }

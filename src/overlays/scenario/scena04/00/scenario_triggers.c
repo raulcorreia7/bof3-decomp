@@ -266,7 +266,7 @@ MATCH s32 Scene_MarkTowerIntro(void* entity, void* flags) {
 }
 
 /* func_801F9DAC */
-MATCH s32 Scene_CheckNever(void) {
+MATCH s8 Scene_CheckNever(s32 x, s32 y) {
     return 0;
 }
 

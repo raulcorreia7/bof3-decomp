@@ -23,4 +23,4 @@ GFX_PaletteCopyCapped = { addr = 0x801F83B0, type = "func", source = "Copies 16 
 Scene_RestorePalette = { addr = 0x801F845C, type = "func", source = "same body as emi/scenario/scena13/00@0x801FB164 Scene_RestorePalette" }
 Scene_ClearParty = { addr = 0x801F84AC, type = "func", source = "Resets the party to Whelp: streams the Whelp EMI family, sets the field and battle orders to 0xFF and g_Game.party_size to 0, sets the low three bits of the menu flags and joins CHAR_ID_WHELP with Party_MemberJoin." }
 Scene_ModeIdle_801F8530 = { addr = 0x801F8530, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
-s_SceneCallbacks = { addr = 0x801F8538, source = "Combined frame, step, and actor callback dispatch table for scena16." }
+g_Scenario16Handlers = { addr = 0x801F8538, source = "The ScenarioHandlers record of scenario 16: g_ScenarioHandlers[16] points at it." }

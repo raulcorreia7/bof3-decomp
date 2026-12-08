@@ -167,8 +167,10 @@ void Scene_RattleTrainCage(void);
 /* func_801FB924 */
 void Scene_RunCageEscape(void);
 void Scene_DispatchActor(Actor* entity);
-s32  Scene_TestStepTrigger(s32 x);
+s8   Scene_TestStepTrigger(s32 x, s32 y);
 /* func_801FC8F4 */
-s32  Scene_SkipMineTrigger(void);
+s8   Scene_SkipMineTrigger(s32 x, s32 y);
+
+extern ScenarioHandlers g_Scenario00Handlers;
 
 #endif

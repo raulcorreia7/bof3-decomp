@@ -1,6 +1,7 @@
 ["emi/world01/area049/13"]
 D_1F800034_U16 = { addr = 0x1F800034, type = "u16", alias = true, field = "g_ScratchPad.screen[0]", source = "The projected screen coordinates at 0x1F800034 read as unsigned halfwords x and y, the output RotTransPers writes." }
-Area_SparkUpdateMode = { addr = 0x8011700C, type = "func", source = "dispatches the spark actor mode" }
+Area_SparkUpdateMode = { addr = 0x80117004, type = "func", source = "dispatches the spark actor mode" }
+func_8011700C = { addr = 0x8011700C, type = "func", alias = true, source = "Area_SparkUpdateMode+0x8, after its g_Self load; the start the split used before the function was reunited" }
 Area_SparkStart = { addr = 0x80117048, type = "func", source = "places the actor at its cell and scatters the sparks" }
 Area_SparkRun = { addr = 0x801170A4, type = "func", source = "draws the sparks and clears the actor when none is left" }
 Area_SparkDraw = { addr = 0x801170D8, type = "func", source = "one semi-transparent spark quad" }

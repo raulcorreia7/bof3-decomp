@@ -754,7 +754,7 @@ MATCH void Scene_BeginManorRest(void) {
 }
 
 /* func_801FD6F4 */
-MATCH s32 Scene_CheckNever(void) {
+MATCH s8 Scene_CheckNever(s32 x, s32 y) {
     return 0;
 }
 

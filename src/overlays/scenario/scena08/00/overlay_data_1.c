@@ -32,9 +32,10 @@ Callback g_SceneShadowLeapModes[10] ALIGNED(4) = {(Callback)Scene_WaitShadowLeap
                                                   (Callback)Scene_StartFarmShadow,  (Callback)Scene_StepFarmShadow,
                                                   (Callback)Scene_StartMikbaShadow, (Callback)Scene_StepMikbaShadow};
 /* D_801FE938 */
-Callback g_SceneSlashLineModes[10] ALIGNED(4)  = {(Callback)Scene_InitSlashLine,  (Callback)Scene_SweepSlashLine,
+Callback g_SceneSlashLineModes[6] ALIGNED(4)   = {(Callback)Scene_InitSlashLine,  (Callback)Scene_SweepSlashLine,
                                                   (Callback)Scene_CloseSlashLine, (Callback)Scene_StepAdvanceActorMode,
-                                                  (Callback)Scene_EndSlashLine,   (Callback)Scene_ClearActor_801F9F6C,
-                                                  (Callback)Scene_RunFrame,       (Callback)Scene_DispatchActor,
-                                                  (Callback)Scene_CheckAdultStep, (Callback)Scene_CheckAdultArrive};
-u8       D_801FE960[4] ALIGNED(4)              = {0x00, 0x00, 0x00, 0x00};
+                                                  (Callback)Scene_EndSlashLine,   (Callback)Scene_ClearActor_801F9F6C};
+/* D_801FE950 */
+ScenarioHandlers g_Scenario08Handlers ALIGNED(4) = {
+    Scene_RunFrame, (void (*)(void*))Scene_DispatchActor, Scene_CheckAdultStep, Scene_CheckAdultArrive, NULL,
+};

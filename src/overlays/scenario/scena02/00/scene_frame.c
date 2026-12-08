@@ -3,12 +3,9 @@
 
 #include "shared/Actor_SeedPartySlot.inc.c"
 
-/* func_801F71A4 */
-MATCH static void Scene_RunManorFrame(void) {
-    /* Retail takes the handler index from the entry $v0; the uninitialised local reads it. */
-    u32 index;
-
-    SYS_DISPATCH_INDEX(g_SceneManorFrameHandlers, index);
+/* func_801F719C */
+MATCH void Scene_RunFrame(void) {
+    SYS_DISPATCH_BYTE(g_SceneManorFrameHandlers, SCENARIO_MODE);
 }
 
 /* func_801F71D8 */
