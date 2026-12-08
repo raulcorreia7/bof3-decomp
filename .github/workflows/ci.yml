@@ -63,6 +63,9 @@ jobs:
     if: ${{ !cancelled() && needs.checked.outputs.skip != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -128,7 +131,16 @@ jobs:
           # ubuntu-latest has four vCPUs. `check-plain` defaults to nproc/4 for a lane that shares a
           # loaded host, which would leave this job one core and make its cold run ten minutes.
           HEAVY_JOBS: "4"
-        run: tools/pre_push.sh refs/remotes/origin/main
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        # The squash commit takes the pull request body as its message, so the gates read their
+        # waiver lines there. Fetched here so that a re-run sees an edited body.
+        run: |
+          if [ -n "$PR_NUMBER" ]; then
+            PR_BODY=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" --jq '.body // ""')
+            export PR_BODY
+          fi
+          tools/pre_push.sh refs/remotes/origin/main
       - name: Failed check logs
         if: failure() && steps.changes.outputs.code == 'true' && hashFiles('build/pre-push/*.log') != ''
         run: tail -n 40 build/pre-push/*.log
