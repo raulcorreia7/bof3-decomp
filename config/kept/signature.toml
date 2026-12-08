@@ -46,7 +46,7 @@ reason = "retail passes other as a second argument to Script_Select(u8); a plain
 
 [[kept]]
 file = "src/overlays/area/area016/13/area_flock.c"
-name = "func_801F40C4"
+name = "Area_DrawHUDValue"
 kind = "cast-function-type"
 reason = "plain Area_DrawHUDSprite call (s32 parameters) changes the frame: first differing instruction addiu sp,sp,-40 becomes -48"
 

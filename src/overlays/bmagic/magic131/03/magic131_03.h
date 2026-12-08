@@ -30,8 +30,8 @@ extern u16* g_BattleDragonArchives[26][2];
 
 /* D_801F1BF4 */
 /* The ring UV rows held in the table's first words, read by the ring draw. */
-/* D_801F1C08 */
-extern u8            g_BMagicRingUvRows[];
+/* D_801F1C14 */
+extern u8            g_BMagicRingUvRows[16];
 /* D_801F1C24 */
 extern Callback      g_BMagicKaiserBreathBeamStepHandlers[];
 /* D_801F1C30 */

@@ -11,7 +11,7 @@
     i     = 0;                                                                           \
     angle = &AREA_BURST_WORK->spins[0].spin_angle;                                       \
     do {                                                                                 \
-        DRAW_SLOT(spin);                                                                 \
+        DRAW_SLOT((const SpinEffect*)spin);                                              \
         spin += 0x2C;                                                                    \
         *angle += 0x10;                                                                  \
         i += 1;                                                                          \

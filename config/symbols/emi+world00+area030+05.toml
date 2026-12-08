@@ -28,6 +28,7 @@ s_ShopItemIcons = { addr = 0x800F722C, source = "Sprite id per trade item icon."
 s_ShopItemCount = { addr = 0x800F7240, source = "Number of stock rows the shop shows." }
 s_ShopDeclined = { addr = 0x800F7248, source = "The confirm prompt's answer: 0 yes, 1 no." }
 s_ShopMode = { addr = 0x800F724C, source = "Index of the shop state." }
+g_FishingShopStep = { addr = 0x800F724D, source = "Sub-step index within the current fishing shop mode." }
 Fishing_DrawWindowFill = { addr = 0x801D799C, type = "func", source = "Fills a fishing window with its interior texture." }
 Fishing_DrawWindowFrame = { addr = 0x801D9534, type = "func", source = "Draws a fishing window frame and its inset shadow." }
 Fishing_SetDrawMode = { addr = 0x801E0C80, type = "func", source = "Sets the draw mode of one fishing graphic." }

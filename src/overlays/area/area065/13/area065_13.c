@@ -88,17 +88,17 @@ MATCH void Area_RunSubStep(void) {
 
 /* func_801F3788 */
 MATCH void Area_HUDBoxSlideIn(void) {
-    AREA_RAISE_HUD_BANNER_BODY(func_801F40FC);
+    AREA_RAISE_HUD_BANNER_BODY(Area_DrawHUDValue);
 }
 
 /* func_801F3860 */
 MATCH void Area_HUDBoxHold(void) {
-    AREA_COUNT_HUD_BANNER_HOLD_BODY(func_801F40FC);
+    AREA_COUNT_HUD_BANNER_HOLD_BODY(Area_DrawHUDValue);
 }
 
 /* func_801F3960 */
 MATCH void Area_HUDBoxSlideOut(void) {
-    AREA_STEP_HUD_BANNER_DOWN_BODY(func_801F40FC);
+    AREA_STEP_HUD_BANNER_DOWN_BODY(Area_DrawHUDValue);
 }
 
 /* Shared code, placed here for link order. */

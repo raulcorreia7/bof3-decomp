@@ -35,11 +35,12 @@ MATCH static void Area_UpdateMode_801F341C(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_ActorNextStep.inc.c"
 
-void func_801F34C8(void); /* extern */
-void func_801F368C(void); /* extern */
+static void Area_RunStep(void);
+static void Area_UpdateSubStepByWork0(void);
 #include "overlays/area/shared/func_801F34A0.inc.c"
 
-MATCH void func_801F34C8(void) {
+/* func_801F34C8 */
+MATCH static void Area_RunStep(void) {
     SYS_DISPATCH_BYTE(D_801F5354, SELF(Actor)->header.step);
 }
 
@@ -50,7 +51,8 @@ MATCH void func_801F34C8(void) {
 
 #include "overlays/area/shared/Area_UpdateBanner.inc.c"
 
-MATCH void func_801F368C(void) {
+/* func_801F368C */
+MATCH static void Area_UpdateSubStepByWork0(void) {
     SYS_DISPATCH_BYTE(D_801F5364, SELF(Actor)->vars[0]);
 }
 

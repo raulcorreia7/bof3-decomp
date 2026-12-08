@@ -74,7 +74,8 @@ void Area_SetScreenBottom(void);
 void func_801F3828(void);
 void func_801F3928(void);
 /* func_801F3B00 */
-void func_801F40C4(s16 x, s16 y);
+/* func_801F40C4 */
+void Area_DrawHUDValue(s16 x, s16 y);
 /* func_801F41BC */
 void Area_ActorSpawnFlock(void);
 /* func_801F42F8 */

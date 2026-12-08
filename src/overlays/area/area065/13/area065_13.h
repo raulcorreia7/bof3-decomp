@@ -34,7 +34,8 @@ extern u16                D_801F50FC[11][16];
 extern FishingLocationRow D_801F525C[2];
 extern u8                 D_801F5268[]; /* the "Manillo" text at +0x10 */
 
-void func_801F40FC(s16 x, s16 y);
+/* func_801F40FC */
+void Area_DrawHUDValue(s16 x, s16 y);
 void Area_Update(void);
 
 #endif

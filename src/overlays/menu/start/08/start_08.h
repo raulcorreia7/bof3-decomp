@@ -144,12 +144,24 @@ typedef struct MenuConfigAutorunLabel {
 
 ASSERT_SIZE(MenuConfigAutorunLabel, 0x08);
 
-extern MenuConfigMediumLabel  D_801D0DE0;
-extern MenuConfigLongLabel    D_801D0DEC;
-extern MenuConfigLongLabel    D_801D0DF8;
-extern MenuConfigShortLabel   D_801D0E04;
-extern MenuConfigAutorunLabel D_801D0E0C;
-extern MenuConfigLongLabel    D_801D0E14;
+/* D_801D0DE0 */
+extern char g_ConfigLabelMsgSpeed[12];
+/* D_801D0DEC */
+extern char g_ConfigLabelWindowClr[12];
+/* D_801D0DF8 */
+extern char g_ConfigLabelBackground[12];
+/* D_801D0E04 */
+extern char g_ConfigLabelSound[8];
+/* D_801D0E0C */
+extern char g_ConfigLabelAutorun[];
+/* D_801D0E14 */
+extern char g_ConfigLabelPad[12];
+/* D_801D0E20 */
+extern u8   g_ConfigButtonRows[];
+/* D_801D0E28 */
+extern char g_ConfigCaptionRows[6][21];
+/* D_801D0EA8 */
+extern u8   g_ConfigRowFlags[8];
 
 typedef struct Start08Rotation {
     u16 unk_00;
@@ -203,7 +215,6 @@ extern u8              D_801484EB;
 /* The start-menu panel: slot 13 of g_UIPanelTasks (0x80148504), the shared choice-list view. */
 extern u8*             D_80148500;
 extern MenuChoicePanel D_80148504;
-extern NameEntryLabels D_801D0F00;
 extern u8              g_NameEntryGrid[3][8][12]; /* name entry grid: pages of 8 rows by 12 cells */
 extern s16             D_80148508;                /* signed scalar view of the panel's x */
 extern u8              D_8014850E;                /* the panel's group */
@@ -267,7 +278,8 @@ extern char g_SaveSlotTimeColon[4];
 extern u8   D_801D0DC0[4];
 extern u8   D_801D0DC4[4];
 extern char g_SaveFileNameFormat[];
-extern char D_801D0F14[];
+/* D_801D0F14 */
+extern char g_NameEntryFormats[];
 
 /* The party records the New Game screen starts from. */
 typedef struct WillpowerCurve {
@@ -809,7 +821,8 @@ void        Menu_EquipChoicePanelSlideOut(void);
 void        Menu_EquipChoicePanelSlideRight(void);
 /* func_801EA8C0 */
 void        Menu_EquipChoicePanelSlideOutRight(void);
-void        func_801EA900(void);
+/* func_801EA900 */
+void        Menu_MasterPanelSlideLeft(void);
 /* func_801EA940 */
 void        Menu_PartyListPanel(void);
 /* func_801EA994 */
@@ -874,7 +887,6 @@ extern char g_MenuCurrentValueFormat[8];
 /* D_801D0C58 */
 extern char g_MenuMaxValueFormat[8];
 extern char g_MenuClockFormat[];
-extern u8   D_801D0E20[];
 
 /* The 0x7E-byte six-row panel table and the seven-byte attribute tail copied out of the fixed tables at the top of this unit. */
 typedef struct MenuPanelRows {
@@ -889,17 +901,15 @@ typedef struct MenuPanelTail {
 
 ASSERT_SIZE(MenuPanelTail, 0x07);
 
-extern MenuPanelRows D_801D0E28;
-extern MenuPanelTail D_801D0EA8;
-extern char          D_801D0F18[];
-extern char          D_801D0F1C[];
-extern char          D_801D0F24[];
-void                 Party_InitDefaults(void);
+extern char D_801D0F18[];
+extern char D_801D0F1C[];
+extern char D_801D0F24[];
+void        Party_InitDefaults(void);
 /* func_801D2C7C */
-extern void          Menu_StartCardsHighlight(void);
-void                 Menu_StatsClosePanels(void);
-void                 Menu_DrawPlayTimeWindow(u16 panel_x, u16 panel_y);
-void                 Menu_DrawPanelIcon(u16 icon_x, u16 icon_y, s32 icon_u, s32 icon_v, u16 icon_clut, u8 icon_shade);
+extern void Menu_StartCardsHighlight(void);
+void        Menu_StatsClosePanels(void);
+void        Menu_DrawPlayTimeWindow(u16 panel_x, u16 panel_y);
+void        Menu_DrawPanelIcon(u16 icon_x, u16 icon_y, s32 icon_u, s32 icon_v, u16 icon_clut, u8 icon_shade);
 void        Menu_DrawEquipCompareWindow(u8 index, s32 x, s32 y, u8* patch, u8 hide_changes, MenuPanelTask* task);
 void        func_801E6D88(s32 prompt_x);
 /* func_801E7000 */

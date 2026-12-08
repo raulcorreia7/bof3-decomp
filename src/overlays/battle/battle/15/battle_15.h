@@ -359,13 +359,16 @@ extern BattleChoicePanelStepHandlers g_BattleChoiceBoxesStepHandlers;
 /* D_80096A14 */
 extern BattleGeneListStepHandlers    g_BattleGeneListStepHandlers;
 /* Main-executable battle state consumed by target-local lifts. */
-extern char                          D_80096A28[];
-extern char                          D_80096A2C[];
+/* D_80096A28 */
+extern char                          g_BattleFormatCount[];
+/* D_80096A2C */
+extern char                          g_BattleFormatAP[];
 /* D_80096A34 */
 extern BattleChoicePanelStepHandlers g_BattleCommandListStepHandlers;
 /* D_80096A40 */
 extern BattleChoicePanelStepHandlers g_BattleCommandGridStepHandlers;
-extern char                          D_80096A54[];
+/* D_80096A54 */
+extern char                          g_BattleFormatValue[];
 /* D_800B43B8 */
 extern Callback                      g_BattleAttackCommandStepHandlers[7];
 /* D_800B43D4 */
@@ -646,32 +649,34 @@ extern volatile u16              D_801EC312;
 extern BattleTemplateStats       g_BattleTemplateStats[]; /* 0x801EC364 */
 
 /* The battle program's handler tables call these functions. */
-/* func_80096F3C */
-void        Battle_UpdateDamageDelay(void);
-void        Battle_UpdateMemberActEffect(void);
 /* func_80097FE8 */
-void        Battle_OpenChoicePanel(void);
+void Battle_OpenChoicePanel(void);
 /* func_80099364 */
-void        Battle_ChooseEquipAction(void);
+void Battle_ChooseEquipAction(void);
 /* func_80099568 */
-void        Battle_SelectEquipSlot(void);
+void Battle_SelectEquipSlot(void);
 /* func_80099830 */
-void        Battle_SelectEquipChoice(void);
+void Battle_SelectEquipChoice(void);
 /* func_80099B74 */
-void        Battle_SelectEquipItem(void);
+void Battle_SelectEquipItem(void);
 /* func_80099E80 */
-void        Battle_RouteEquipItem(void);
+void Battle_RouteEquipItem(void);
 /* func_80099F90 */
-void        Battle_UpdateEquipItemMode(void);
-void        Battle_UpdateEquipCommandMode(void);
+void Battle_UpdateEquipItemMode(void);
+void Battle_UpdateEquipCommandMode(void);
 /* func_8009AF84 */
-void        Battle_InitItemPanel(void);
+void Battle_InitItemPanel(void);
 /* func_8009B20C */
-void        Battle_ClearMenuPanels(void);
+void Battle_ClearMenuPanels(void);
+
+void        Battle_RunEnemyEvents(void);
+/* func_8009C994 */
+extern void Battle_ApplyEnemyEvent(EnemyBattler* work_arg, BattleEventPacket* event);
 /* func_8009CF80 */
 void        Battle_SetEnemyResistance(u8* record, s32 index, s32 new_value);
 /* func_8009CFEC */
 void        Battle_MergeEnemyPanels(void);
+void        Battle_ApplyAbilityDamage(void);
 /* func_8009DE18 */
 extern void Battle_ApplyHeal(void);
 /* func_8009DE8C */
@@ -856,7 +861,6 @@ void        Battle_CastBerserk(void);
 void        Battle_CastVenom(void);
 /* func_800A2404 */
 void        Battle_CastDeath(void);
-void        Battle_ApplyAbilityDamage(void);
 /* func_800A243C */
 void        Battle_CastDragonBreath(void);
 void        func_800A250C(void);
@@ -875,23 +879,36 @@ void        Battle_AddStatus(u8 battler_index, u16 status_mask);
 u16         Battle_CureStatus(u8 battler_index, u16 status_mask);
 extern void Battle_AddStatClamped(s16 delta, u8 stat_index);
 u8          Battle_PickAbility(u8 battler_index, u8 selection_type);
+/* func_800A3B6C */
+extern u8   Battle_RollElementHit(u8 battler_index, u8 selection_type, u16 input_mask);
 u8          Battle_RollKyrieHit(u8 battler_index, u8 selection_type);
+
+u8          Battle_RollStatusHit(u8 battler_index, u8 selection_type);
 void        Battle_MarkDamageApplied(void);
 /* func_800A403C */
 u8          Battle_ApplyStatChange(u8 stat_index);
+u8          Battle_AddAbilityStat(u8 stat_index);
 /* func_800A41D8 */
 u8          Battle_InflictStatus(s32 status_mask);
 /* func_800A4238 */
 u8          Battle_TryAddStatus(s32 status_mask);
 /* func_800A4294 */
 s16         Battle_RollHPDamage(s32 divisor);
-/* Battle_PickRandomTarget at its battle/15 address: the shared name resolves to both images' copies. */
-u8          func_800AB760(u8 excluded_slot);
+void        Battle_UpdateMemberActEffect(void);
+u8          Battle_PickRandomLivingSlot(void);
+s32         Battle_AnyDamagePending(void);
+s32         Battle_CanUseAbilityOnTarget(void);
+s32         Battle_CanUseItemOnTarget(void);
 /* func_800ABBE0 */
 extern void Battle_LoadScriptedEncounter(void);
 /* func_800ABC30 */
 extern void Battle_InitEnemies(void);
+
+/* func_800ABCE0 */
+void        Battle_InitEnemy(u8 enemy_slot, u16 enemy_index, s32 x, s32 y);
 extern void Battle_LoadEncounterEnemies(void);
+/* func_800AD044 */
+extern u32  Battle_IsEnemyDefeated(u32 bit_index);
 /* func_800AD0A8 */
 void        Battle_SetEnemyPanelOffset(s32 enemy_slot, s32 enemy_id);
 /* func_800ADD44 */
@@ -900,86 +917,93 @@ void        Battle_CommandGridIconStart(void);
 void        Battle_CommandGridIconUpdate(void);
 /* func_800ADF9C */
 void        Battle_EndEffect_800ADF9C(void);
-void        func_800AE9C4(u8 texture_index);
+/* func_800AE014 */
+void        Battle_UpdateDamageDelay(void);
+
+/* func_800AE108 */
+void Battle_StartActionEffect(s32 battler_index, PartyMember* work_ptr);
+void func_800AE9C4(u8 texture_index);
+
+/* func_800AED5C */
+u8 Battle_TryStatChange(s32 stat_index, u32 battler_index);
+
+void Battle_MoveRangeToward(BattleRange* target, s32 step);
 /* func_800B01F0 */
-void        Battle_RunAPPanelStep(void);
+void Battle_RunAPPanelStep(void);
 /* func_800B0250 */
-void        Battle_APPanelOpen(void);
+void Battle_APPanelOpen(void);
 /* func_800B0398 */
-void        Battle_APPanelSlideIn(void);
+void Battle_APPanelSlideIn(void);
 /* func_800B0410 */
-void        Battle_APPanelSlideOut(void);
+void Battle_APPanelSlideOut(void);
 /* func_800B09CC */
-void        Battle_RunChoiceBoxesStep(void);
+void Battle_RunChoiceBoxesStep(void);
 /* func_800B0A2C */
-void        Battle_ChoiceBoxesOpen(void);
+void Battle_ChoiceBoxesOpen(void);
 /* func_800B0A54 */
-void        Battle_ChoiceBoxesSlideIn(void);
+void Battle_ChoiceBoxesSlideIn(void);
 /* func_800B0AB0 */
-void        Battle_ChoiceBoxesSlideOut(void);
+void Battle_ChoiceBoxesSlideOut(void);
 /* func_800B0CE4 */
-void        Battle_RunGeneListStep(void);
+void Battle_RunGeneListStep(void);
 /* func_800B0D54 */
-void        Battle_GeneListOpen(void);
+void Battle_GeneListOpen(void);
 /* func_800B0E24 */
-void        Battle_GeneListSlideIn(void);
+void Battle_GeneListSlideIn(void);
 /* func_800B0E6C */
-void        Battle_GeneListSlideOut(void);
+void Battle_GeneListSlideOut(void);
 /* func_800B0EC4 */
-void        Battle_GeneListSlideLeft(void);
+void Battle_GeneListSlideLeft(void);
 /* func_800B0F30 */
-void        Battle_GeneListSlideRight(void);
+void Battle_GeneListSlideRight(void);
 /* func_800B138C */
-void        Battle_RunCommandListStep(void);
+void Battle_RunCommandListStep(void);
 /* func_800B13EC */
-void        Battle_CommandListOpen(void);
+void Battle_CommandListOpen(void);
 /* func_800B14BC */
-void        Battle_CommandListSlideIn(void);
+void Battle_CommandListSlideIn(void);
 /* func_800B1504 */
-void        Battle_CommandListSlideOut(void);
+void Battle_CommandListSlideOut(void);
 /* func_800B155C */
-void        Battle_RunCommandGridStep(void);
+void Battle_RunCommandGridStep(void);
 /* func_800B15BC */
-void        Battle_CommandGridOpen(void);
+void Battle_CommandGridOpen(void);
 /* func_800B1664 */
-void        Battle_CommandGridSlideIn(void);
+void Battle_CommandGridSlideIn(void);
 /* func_800B16D0 */
-void        Battle_CommandGridSlideOut(void);
-/* func_801AF494 */
-/* func_801AF930 */
-void        UI_ListDrawAbilityRow(s32 x, s32 y, u8 shade, u8 element, u8* name, u8 cost, u8 flags);
+void Battle_CommandGridSlideOut(void);
 /* func_801DB5CC */
-u8          Battle_TargetNext(u32 start_slot);
+u8   Battle_TargetNext(u32 start_slot);
 /* func_801DB6F4 */
-s32         Battle_WrapTargetIndex(s32 max_index, s32 min_index, s32 index);
+s32  Battle_WrapTargetIndex(s32 max_index, s32 min_index, s32 index);
 /* func_801DD978 */
-void        func_801DD978(void);
+void func_801DD978(void);
+u8   Battle_RestoreItem(u32 counter_index, u32 packed_value);
 /* The panel scale helper lives in battle/battle/03 (src/overlays/battle/battle/03/
  * Battle_ScaleStat.c). Its retail body multiplies $a0 by $a1 and reads no other
  * argument, and every call site in this target passes two words, so the
  * helper takes two parameters. */
 /* Multiplies a permanent stat by its dragon form percentage. */
-s16         func_801DE0F8(s32 base, s32 percent);
+s16  func_801DE0F8(s32 base, s32 percent);
 /* Multiplies its inputs and divides by 100. */
-s16         Battle_ScaleRate(s32 base, s32 percent);
+s16  Battle_ScaleRate(s32 base, s32 percent);
+
+void Battle_SetSlotEvent(u32 slot, u8 event_type, u8 event_value, u8 group, u8 timer, u8* payload);
 /* func_801DE8C0 */
-void        Battle_AddMessage(u32 index, u32 record_type, u8* text);
+void Battle_AddMessage(u32 index, u32 record_type, u8* text);
 /* PsyQ SDK primitive setup helpers called by this target.
  * SetSprt8 / SetSemiTrans are declared by <libgpu.h> (via common.h);
  * GFX_AddPrim is a game primitive-append helper declared by gfx/prim.h. */
 /* func_801DE94C */
 /* func_801DEA64 */
-void        Battle_ShowMessage(void* message_slot);
-s32         func_801DEE4C(void);
-/* func_8009C994 */
-extern void Battle_ApplyEnemyEvent(EnemyBattler* work_arg, BattleEventPacket* event);
-/* func_800A3B6C */
-extern u8   Battle_RollElementHit(u8 battler_index, u8 selection_type, u16 input_mask);
-/* func_800AD044 */
-extern u32  Battle_IsEnemyDefeated(u32 bit_index);
-u8          Battle_RestoreItem(u32 counter_index, u32 packed_value);
-extern u8   g_BattleUIStep_nv;
-extern u8   D_80145F20[];
+void Battle_ShowMessage(void* message_slot);
+s32  func_801DEE4C(void);
+/* func_801AF494 */
+/* func_801AF930 */
+void UI_ListDrawAbilityRow(s32 x, s32 y, u8 shade, u8 element, u8* name, u8 cost, u8 flags);
+
+extern u8 g_BattleUIStep_nv;
+extern u8 D_80145F20[];
 
 /* Store half the calculated damage and queue its animation. */
 static inline void Battle_ApplyHalfDamageAnim(s32 anim) {
@@ -1138,32 +1162,10 @@ static inline void Battle_SeedQueuedSlotPanel(u8 unk14, u8 unk08) {
     g_UIPanelCurrent->state         = (u8)(g_UIPanelCurrent->state + 1);
 }
 
-u8 Battle_AddAbilityStat(u8 stat_index);
-
-/* func_800AED5C */
-u8 Battle_TryStatChange(s32 stat_index, u32 battler_index);
-
-void Battle_MoveRangeToward(BattleRange* target, s32 step);
-
-/* func_800ABCE0 */
-void Battle_InitEnemy(u8 enemy_slot, u16 enemy_index, s32 x, s32 y);
-
-void Battle_SetSlotEvent(u32 slot, u8 event_type, u8 event_value, u8 group, u8 timer, u8* payload);
 /* Add the queued text message and advance the battle UI state. The member declares temp. */
 #define BATTLE_SHOW_COMMAND_MESSAGE() \
     temp = UI_MessageGetText(0x4000); \
     Battle_AddMessage(2, 0xFF, temp); \
     g_Battle.ui_mode += 1;
-
-void Battle_RunEnemyEvents(void);
-
-/* func_800AE108 */
-void Battle_StartActionEffect(s32 battler_index, PartyMember* work_ptr);
-
-u8  Battle_RollStatusHit(u8 battler_index, u8 selection_type);
-u8  Battle_PickRandomLivingSlot(void);
-s32 Battle_AnyDamagePending(void);
-s32 Battle_CanUseAbilityOnTarget(void);
-s32 Battle_CanUseItemOnTarget(void);
 
 #endif
