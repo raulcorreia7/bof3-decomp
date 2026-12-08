@@ -268,7 +268,7 @@ MATCH void Area_RelayPlatformSetMemberBit(void) {
 
 /* func_801F3790 */
 MATCH void Area_RelayPlatformWaitMemberBit(void) {
-    u32 slot = -(((sptr)g_CurrentActor - (sptr)g_PartyActors) * 0xD79435E5) >> 3;
+    u32 slot = ((u32)((g_CurrentActor - g_PartyActors) * 8)) >> 3;
 
     if (g_ScriptVars[3] != (16 << slot)) {
         g_ScriptState->cursor -= 2;

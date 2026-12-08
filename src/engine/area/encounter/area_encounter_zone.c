@@ -43,7 +43,7 @@ MATCH void Area_QueueActors(void) {
     do {
         slot_u8 = index & BYTE_MASK;
 
-        entity = (Actor*)((u8*)g_Actors + (slot_u8 * ACTOR_SIZE));
+        entity = &g_Actors[slot_u8];
 
         SELF_SET(entity);
 
@@ -94,7 +94,7 @@ MATCH void Area_QueueBattleActors(void) {
     index = 0;
 
     do {
-        entity = (Actor*)((u8*)g_Actors + ((index & BYTE_MASK) * ACTOR_SIZE));
+        entity = &g_Actors[index & BYTE_MASK];
         SELF_SET(entity);
         type = entity->vars[3];
 

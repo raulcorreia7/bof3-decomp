@@ -5,12 +5,10 @@
 /* func_8015CA48 */
 MATCH s32 Actor_FindFreeField(void) {
     s32 index;
-    s32 offset;
 
     index = 0;
     while ((index & BYTE_MASK) < 30U) {
-        offset = (index & BYTE_MASK) * ACTOR_SIZE;
-        if (((u8*)g_Actors)[offset] == 0) {
+        if (g_Actors[index & BYTE_MASK].header.flags == 0) {
             return index & BYTE_MASK;
         }
         index++;

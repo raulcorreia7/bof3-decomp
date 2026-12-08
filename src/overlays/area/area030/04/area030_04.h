@@ -345,7 +345,7 @@ extern s32                   D_80145EC4;
 extern u8                    D_80145EDA;
 extern u16                   D_80145EE8;
 extern FishingSelectionState D_801468A4[];
-extern u8                    D_80146918[];
+/* Removed D_80146918: use g_Actors[i].roll_90 directly. */
 /* D_80181AC0 */
 extern Offset2               g_FacingOffsets[];
 /* D_801D0C04 */

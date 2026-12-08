@@ -48,7 +48,7 @@ MATCH s8 Actor_FindInRange(s32 pos_x, s32 pos_y, s32 range_mode) {
             }
         }
         index += 1;
-        off += ACTOR_SIZE;
+        off += sizeof(Actor);
     } while (index < 34);
     return -1;
 }

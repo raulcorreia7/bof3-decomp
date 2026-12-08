@@ -131,10 +131,10 @@ MATCH void Area_ShowSlotEffects(void) {
 }
 
 MATCH void func_801F32C8(void) {
-    D_80146BF7 = 7;
-    D_80146BF8 = 2;
-    D_80146BFE = 0;
-    D_80146B81 = 4;
+    g_Actors[5].script_index  = 7;
+    g_Actors[5].move_mode     = 2;
+    g_Actors[5].script_cursor = 0;
+    g_Actors[5].header.mode   = 4;
 }
 
 /* func_801F32FC */

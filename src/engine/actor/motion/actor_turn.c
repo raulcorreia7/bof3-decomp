@@ -52,7 +52,7 @@ MATCH void Actor_RunTurn(Actor* entity) {
                 return;
             }
         }
-        Area_MoveActorRoute((ScriptState*)((u8*)entity + 0x74), SELF(Actor)->direction);
+        Area_MoveActorRoute((ScriptState*)&entity->interaction_flags, SELF(Actor)->direction);
         SELF(Actor)->direction |= 8u;
         entity->interaction_flags |= ACTOR_INTERACTION_MOVING;
         SELF(Actor)->counter = SELF(Actor)->timer >> 1;

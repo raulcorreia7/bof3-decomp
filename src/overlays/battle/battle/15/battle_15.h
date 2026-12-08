@@ -89,7 +89,7 @@ ASSERT_SIZE(BattleGeneListStepHandlers, 0x14);
 /* Entry table at D_8014688E with its parallel id byte table at D_8014691A:
  * thirty records of stride 0x98, type 7 marks a live entry
  * (Battle_FindActorEntry, Battle_FindActorByEntry). */
-#define BATTLE_ENTRY_STRIDE            0x98
+/* Removed BATTLE_ENTRY_STRIDE: use g_Actors[i] directly. */
 #define BATTLE_ENTRY_COUNT             30
 /* The type byte of a live entry; the other types are unproven. */
 #define BATTLE_ENTRY_TYPE              7

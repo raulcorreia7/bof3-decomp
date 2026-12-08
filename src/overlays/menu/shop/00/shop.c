@@ -17,7 +17,7 @@ MATCH void Menu_DispatchScreen(void) {
 /* func_801D0EDC */
 MATCH void Menu_SelectScreen(void) {
     s32        index;
-    u8*        pond;
+    Actor*     pond;
     Character* character;
     u16        flags;
     s32        count;
@@ -28,10 +28,9 @@ MATCH void Menu_SelectScreen(void) {
     if (index < 0) {
         g_MenuStep.step = D_80148698 + 2;
     } else {
-        /* FAKE: retail reads g_Actors as u8[]. */
-        pond            = ((u8*)g_Actors) + (index * ACTOR_SIZE);
-        g_MenuStep.step = *(s32*)(pond + 0x18) + 2;
-        D_80148699      = *(s32*)(pond + 0x1C);
+        pond            = &g_Actors[index];
+        g_MenuStep.step = pond->args[0] + 2;
+        D_80148699      = pond->args[1];
         SELF_SET(pond);
     }
     count = 0;
@@ -65,20 +64,20 @@ MATCH void Menu_SelectScreen(void) {
 /* FAKE: retail reads g_Actors as bytes. */
 /* func_801D1000 */
 MATCH void Menu_ScreenStep1(void) {
-    u8*  slot;
-    s8   index;
-    u16* counter;
+    Actor* slot;
+    s8     index;
+    u16*   counter;
 
     index = D_8014865C;
     if (index >= 0) {
-        slot = (u8*)g_Actors + index * ACTOR_SIZE;
+        slot = &g_Actors[index];
         SELF_SET(slot);
-        if ((slot[7] & 0x8) == 0) {
-            slot[8] = slot[0x79];
+        if ((slot->option_flags & 0x8) == 0) {
+            slot->direction = slot->target_direction;
             Script_DispatchSelector(SELF(Actor)->direction);
-            slot[0x74] |= 8;
+            slot->interaction_flags |= 8;
         }
-        slot[0x74] &= 0xDF;
+        slot->interaction_flags &= 0xDF;
         g_GameFlags &= ~GAME_FLAG_SCRIPT_ACTIVE;
     }
     UI_PanelResetTasks();

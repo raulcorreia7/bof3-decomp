@@ -234,20 +234,20 @@ MATCH static void Scene_ChapterFadeDraw(s32 chapter_id) {
 
 /* func_801F7264 */
 MATCH static void Scene_ChapterFadeStart(void) {
-    u8* first;
-    u8* second;
-    u8* third;
+    Actor* first;
+    Actor* second;
+    Actor* third;
 
-    first       = SELF(u8);
-    first[0x5F] = 0;
-    first[0x5E] = 0;
-    first[0x5D] = 0;
+    first             = SELF(Actor);
+    first->tint.rgb.b = 0;
+    first->tint.rgb.g = 0;
+    first->tint.rgb.r = 0;
 
-    second    = SELF(u8);
-    second[9] = 0xF0;
+    second        = SELF(Actor);
+    second->timer = 0xF0;
 
-    third    = SELF(u8);
-    third[1] = 1;
+    third              = SELF(Actor);
+    third->header.mode = 1;
 }
 
 /* func_801F72A0 */

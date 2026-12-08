@@ -306,17 +306,8 @@ extern u8             D_80146856;
 extern u8             D_80146893[]; /* 0x80146893 */
 extern u8             D_801468BE[]; /* 0x801468BE */
 extern u8             D_801468C2[]; /* 0x801468C2 */
-/* FAKE: column views of g_Actors for the spawn functions (+0x77 unk_77, +0x78 unk_78, +0x8C ext, +0x94 action_index). The member form shares one slot offset between the stores and shortens each function by 0x34 bytes. */
 extern u8             D_801468FF;
-extern u8             D_80146900[ENTITY_MAX][ACTOR_SIZE]; /* 0x80146900 */
-/* FAKE: column views of g_Actors for Actor_SpawnPartyFromRecord and Actor_SpawnFromDefRow, the only forms that match them. */
-extern u16            D_80146904[ENTITY_MAX][ACTOR_SIZE / 2];       /* Actor.unk_7C */
-extern s32            g_ActorWalkDestX[ENTITY_MAX][ACTOR_SIZE / 4]; /* Actor.walk_dest_x */
-extern s32            g_ActorWalkDestY[ENTITY_MAX][ACTOR_SIZE / 4]; /* Actor.walk_dest_y */
-extern s32            D_80146910[ENTITY_MAX][ACTOR_SIZE / 4];       /* Actor.unk_88 */
 extern u16            D_80146914;
-extern u16            D_80146918[][ACTOR_SIZE / 2];
-extern u8             D_8014691C[ENTITY_MAX][ACTOR_SIZE]; /* 0x8014691C */
 /* D_80147A58 */
 extern u16            D_801481D8;
 extern Vec3S32        D_801481E8; /* scene angle, 16.16 fixed point */

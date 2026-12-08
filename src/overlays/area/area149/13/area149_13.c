@@ -8,17 +8,17 @@
 /* Area_LiftCameraStart */
 /* func_801F2C48 */
 MATCH void Area_LiftCameraStart(void) {
-    u8* work;
+    Actor* work;
 
     g_AreaCameraOffsetZ          = 0x1C80;
     g_AreaCameraRefreshCount     = 2;
     g_Game.members[0].scale_flag = 1;
     g_Game.members[1].scale_flag = 1;
     g_Game.members[2].scale_flag = 1;
-    work                         = SELF(u8);
-    work[0x5F]                   = 0x7F;
-    work[0x5E]                   = 0x7F;
-    work[0x5D]                   = 0x7F;
+    work                         = SELF(Actor);
+    work->tint.rgb.b             = 0x7F;
+    work->tint.rgb.g             = 0x7F;
+    work->tint.rgb.r             = 0x7F;
     SELF(Actor)->timer           = 150;
     SELF(Actor)->header.mode     = 1;
 }
