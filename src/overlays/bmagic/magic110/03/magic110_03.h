@@ -13,8 +13,6 @@ extern BMagicSequenceModeHandlers g_BMagicOverlayModeHandlers;
 /* Six points. */
 extern Offset2 g_BMagicRagnarokSparkOffsets[6];
 
-void func_801F0138(void);
-
 void Effect_CountDownTimerStep(void);
 void Effect_StepWhileTickUnderThree(void);
 void Effect_TickOnTimerZero(void);

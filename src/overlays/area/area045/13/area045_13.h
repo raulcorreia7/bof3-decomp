@@ -43,7 +43,8 @@ extern u8  D_801F531C[28];
 extern u8  D_801F531D[]; /* the record-selector byte at +1 */
 extern u8  D_801F532C[]; /* the "Manillo" text at +0x10 */
 
-void func_801F40C4(s16 x, s16 y);
+/* func_801F40C4 */
+void Area_DrawHUDValue(s16 x, s16 y);
 void Area_Update(void);
 
 #endif

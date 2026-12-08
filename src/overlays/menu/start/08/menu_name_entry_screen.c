@@ -3,6 +3,11 @@
 
 /* Start-overlay state bytes and the prompt bank this unit walks. */
 
+static NameEntryLabels s_NameEntryLabels      = {"Next", "Back", "Quit", "Start"};
+/* D_801D0F14 */
+char                   g_NameEntryFormats[24] = "*" T_END "$\x01"
+                                                "%3d" T_END "%3d/   " T_END "   /%3d";
+
 /* func_801E6388 */
 MATCH static void Menu_DrawCampMember(s32 overlay_x, s32 overlay_y) {
     s32 base_x = overlay_x;
@@ -29,8 +34,10 @@ MATCH static void Menu_DrawNameEntryGrid(u8 page, s16 grid_x, s32 grid_y) {
     u16             col;
     u8*             cell;
     u16             cursor_x;
+    const u8*       src;
 
-    memcpy(&labels, &D_801D0F00, sizeof(labels));
+    src = (const u8*)&s_NameEntryLabels;
+    memcpy(&labels, src, sizeof(labels));
     base_y = grid_y;
     UI_WindowDraw(grid_x & HALF_MASK, base_y, 272, 123, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
     cell = g_NameEntryGrid[page & BYTE_MASK][0];
@@ -276,7 +283,3 @@ MATCH void Menu_DrawNameEntryScreen(void) {
     Area_AddActor();
     Script_AnimStepLoop();
 }
-
-static NameEntryLabels s_NameEntryLabels      = {"Next", "Back", "Quit", "Start"};
-static char            s_NameEntryFormats[24] = "*" T_END "$\x01"
-                                                "%3d" T_END "%3d/   " T_END "   /%3d";

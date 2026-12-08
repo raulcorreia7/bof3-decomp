@@ -15,7 +15,7 @@ MATCH static void Area_DrawSpinTriangle(const SpinEffect* spin) {
 
 /* func_801F5940 */
 MATCH void Area_DeisBurstDrawShards(void) {
-    AREA_DRAW_SLOT_RECORDS(func_801F5580);
+    AREA_DRAW_SLOT_RECORDS(Area_DrawSpinTriangle);
 }
 
 /* func_801F59F4 */

@@ -2309,10 +2309,6 @@ file = "src/overlays/menu/start/08/menu_start_items.c"
 name = "Menu_SwapBytes_801D6668"
 
 [[kept]]
-file = "src/overlays/menu/start/08/menu_start_panels.c"
-name = "UI_PanelSlideLeft_801EA900"
-
-[[kept]]
 file = "src/overlays/menu/start/08/menu_start_party.c"
 name = "Menu_DoNothing_801DB594"
 

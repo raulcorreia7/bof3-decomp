@@ -650,7 +650,7 @@ MATCH void Menu_EquipChoicePanelSlideOutRight(void) {
 #include "shared/UI_PanelSlideLeft.inc.c"
 
 /* func_801EA900 */
-MATCH static void UI_PanelSlideLeft_801EA900(void) {
+MATCH void Menu_MasterPanelSlideLeft(void) {
     MENU_SLIDE_PANEL_LEFT();
 }
 

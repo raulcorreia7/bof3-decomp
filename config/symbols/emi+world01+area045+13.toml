@@ -8,10 +8,12 @@ Area_ActorZoomOut = { addr = 0x801F3360, type = "func", source = "Centres the ac
 Area_SetScreenOrigin = { addr = 0x801F3400, type = "func", source = "Sets the actor screen_x to 0xA0 and screen_y to 0x50." }
 Area_UpdateMode_801F341C = { addr = 0x801F341C, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_ActorNextStep = { addr = 0x801F3460, type = "func", source = "Zeroes the work bytes 0x09 and 0x0B and adds 1 to header.mode (byte 0x01)." }
+Area_RunStep = { addr = 0x801F34C8, type = "func", source = "dispatch table indexed by the actor header.step" }
 Area_SlideScreenLeft = { addr = 0x801F350C, type = "func", source = "Sets the actor screen_x to -0x30 and adds 1 to header.step (byte 0x02), when D_801454F2 is not 2 and no script is active." }
 Area_SlideScreenX = { addr = 0x801F355C, type = "func", source = "Adds ACTOR_SCREEN_X_STEP to the screen origin of the work record and, once it reaches ACTOR_SCREEN_X_THRESHOLD, adds 1 to the step (byte 0x02); runs Area_Update." }
 Area_Update = { addr = 0x801F35B8, type = "func", source = "Sets header.step (byte 0x02) to 3 when D_801454F2 is 2, then draws the area HUD at the actor screen_x with Area_DrawHUD." }
 Area_SlideHUDBannerLeft = { addr = 0x801F3608, type = "func", source = "same body as emi/world00/area033/13@0x801F353C Area_SlideHUDBannerLeft" }
+Area_UpdateSubStepByWork0 = { addr = 0x801F368C, type = "func", source = "dispatch table indexed by the actor unk_03" }
 Area_SetScreenBottom = { addr = 0x801F36D0, type = "func", source = "Sets the actor screen_y to 0xF0 and adds 1 to byte 0x03, when D_801454F2 is 0 or byte 0x0B is 0, no message is requested and no script is active." }
 Area_DrawHUDSprite = { addr = 0x801F39D8, type = "func", source = "Draws one sprite at (x, y) from the four-byte (w, h, u0, v0) cell selected by sprite_id, clut WORLD_SPRITE_CLUT; Area_DrawHUD calls it with ids 0 to 3 and the WorldMapMarker step." }
 Area_DrawHUD = { addr = 0x801F3B00, type = "func", source = "Draws the area HUD at (x, y) when a g_AreaDrawFlags draw bit is set: sprite 0, then the button sprite of the WorldMapMarker matching g_InputMasks[FIELD_INPUT_INTERACT] at y + 8 and the one matching g_InputMasks[FIELD_INPUT_PERSONAL_ACTION] at y + 0x10, sprite 3 when the target cell or walk flags block, and Area_DrawGradientDiamond at (x + 0x18, y + 0x18)." }

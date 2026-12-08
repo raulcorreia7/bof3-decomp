@@ -130,12 +130,10 @@ uptr D_801E5EFC[4] = {
     (uptr)&D_801E5EF4[0],
 };
 
-static struct {
-    u8 count;
-    u8 indices[7];
-} PACKED sShopLabelData = {
+/* D_801E5F0C */
+ShopSortLabels g_ShopSortLabels = {
     3,
-    { 1, 2, 3, 0, 0, 0, 0 },
+    {1, 2, 3, 0, 0, 0, 0},
 };
 
 /* D_801E5F14 */

@@ -8,6 +8,7 @@ static Callback s_BMagicRagnarokSparkStepHandlers[];
 
 static void BMagic_RagnarokDrawScreenTint(void);
 static void BMagic_RagnarokDrawSpark(void);
+static void Effect_SetActorMatrix_801F0138(void);
 
 /* func_801EEC94 */
 MATCH void BMagic_RagnarokStart(void) {
@@ -307,7 +308,8 @@ MATCH void BMagic_DrawDarkRing(void) {
 /* BMagic_RagnarokSparkRun */
 /* func_801EFFB8 */
 MATCH static void BMagic_RagnarokSparkRun(void) {
-    BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(s_BMagicRagnarokSparkStepHandlers, func_801F0138, BMagic_RagnarokDrawSpark);
+    BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(s_BMagicRagnarokSparkStepHandlers, Effect_SetActorMatrix_801F0138,
+                                           BMagic_RagnarokDrawSpark);
 }
 
 /* func_801F0040 */

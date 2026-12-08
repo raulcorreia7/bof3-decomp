@@ -61,8 +61,9 @@ static u8 pad_800F7245 = 0, pad_800F7246 = 0, pad_800F7247 = 0;
 static u8 s_ShopDeclined = 0;
 static u8 pad_800F7249 = 0, pad_800F724A = 0, pad_800F724B = 0;
 /* D_800F724C */
-static u8 s_ShopMode   = 0;
-static u8 s_Step       = 0;
+static u8 s_ShopMode        = 0;
+/* D_800F724D */
+u8        g_FishingShopStep = 0;
 static u8 pad_800F724E = 0, pad_800F724F = 0;
 
 /* func_800F500C */
@@ -72,7 +73,7 @@ MATCH void Fishing_ShopUpdate(void) {
 
 /* func_800F5048 */
 MATCH static void Fishing_ShopOpen(void) {
-    s_ShopStepHandlers[3 + s_Step]();
+    s_ShopStepHandlers[3 + g_FishingShopStep]();
     Fishing_DrawWindowFrame(MENU_HEADER_X, MENU_HEADER_Y, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, 0);
     Fishing_ShopDrawTradeList(0);
     Fishing_ShopDrawNeeded();
@@ -85,20 +86,20 @@ MATCH static void Fishing_ShopInit(void) {
     s_ListCursor    = 0;
     s_ListItemId    = 1;
     s_ShopItemCount = Fishing_ShopItemCount();
-    s_Step += 1;
+    g_FishingShopStep += 1;
 }
 
 /* func_800F510C */
 MATCH static void Fishing_ShopWaitOpen(void) {
     if (WINDOW_EFFECT_IDLE()) {
-        s_ShopMode = 1;
-        s_Step     = 0;
+        s_ShopMode        = 1;
+        g_FishingShopStep = 0;
     }
 }
 
 /* func_800F5138 */
 MATCH static void Fishing_ShopChooseTrade(void) {
-    s_ShopStepHandlers[5 + s_Step]();
+    s_ShopStepHandlers[5 + g_FishingShopStep]();
     Fishing_ShopDrawBackdrop();
     Fishing_ShopDrawNeeded();
     if (((s8)s_ListCursor & (FISHING_SHOP_CURSOR_CHOSEN | FISHING_SHOP_CURSOR_LOCKED)) == 0) {
@@ -140,12 +141,12 @@ MATCH static void Fishing_ShopChooseItem(void) {
             if (total >= FISHING_SHOP_STACK_MAX) {
                 s_ListCursor |= FISHING_SHOP_CURSOR_LOCKED;
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
-                s_ListItemId = 0;
-                s_Step       = 3;
+                s_ListItemId      = 0;
+                g_FishingShopStep = 3;
             } else {
                 s_ListCursor |= FISHING_SHOP_CURSOR_CHOSEN;
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
-                s_Step += 1;
+                g_FishingShopStep += 1;
             }
         } else {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
@@ -227,12 +228,12 @@ MATCH static void Fishing_ShopChooseQuantity(void) {
     if (g_PadStates[0].pressed & g_InputMasks[FISHING_INPUT_CAST]) {
         s_ShopDeclined = 0;
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
-        s_Step = s_Step + 1;
+        g_FishingShopStep = g_FishingShopStep + 1;
     } else if (g_PadStates[0].pressed & g_InputMasks[FISHING_INPUT_CANCEL]) {
         s_ListItemId = 1;
         s_ListCursor &= ~FISHING_SHOP_CURSOR_CHOSEN;
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
-        s_Step = s_Step - 1;
+        g_FishingShopStep = g_FishingShopStep - 1;
     }
     Fishing_DrawWindowFrame(MENU_HEADER_X, MENU_HEADER_Y, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, 0);
     UI_TextDraw(24, 20, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
@@ -254,11 +255,11 @@ MATCH static void Fishing_ShopConfirm(void) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
     } else if (*pad & g_InputMasks[FISHING_INPUT_CANCEL]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
-        s_Step -= 1;
+        g_FishingShopStep -= 1;
     } else if (*pad & g_InputMasks[FISHING_INPUT_CAST]) {
         if (s_ShopDeclined != 0) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
-            s_Step -= 1;
+            g_FishingShopStep -= 1;
         } else {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 5));
             s_ListCursor &= ~FISHING_SHOP_CURSOR_CHOSEN;
@@ -268,14 +269,14 @@ MATCH static void Fishing_ShopConfirm(void) {
                 g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][(s8)s_ListCursor]].give[FISHING_TRADE_GIVE_ID],
                 s_ListItemId, 0);
             Fishing_ShopTakeTradeItems();
-            s_ListItemId = 1;
-            s_Step       = 0;
+            s_ListItemId      = 1;
+            g_FishingShopStep = 0;
         }
     }
 
     Fishing_DrawWindowFrame(MENU_HEADER_X, MENU_HEADER_Y, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, 0);
 
-    if (s_Step == 2) {
+    if (g_FishingShopStep == 2) {
         src = Item_GetRecord(
             g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][s_ListCursor & FISHING_SHOP_CURSOR_ROW]]
                 .give[FISHING_TRADE_GIVE_CATEGORY],
@@ -293,7 +294,7 @@ MATCH static void Fishing_ShopConfirm(void) {
     }
 
     Fishing_ShopDrawTradeList(1);
-    if (s_Step != 0) {
+    if (g_FishingShopStep != 0) {
         Fishing_ShopDrawQuantity();
     }
 }
@@ -304,7 +305,7 @@ MATCH static void Fishing_ShopTooGreedy(void) {
     if ((g_PadStates[0].pressed & (g_InputMasks[FISHING_INPUT_CAST] | g_InputMasks[FISHING_INPUT_CANCEL])) != 0) {
         s_ListItemId = 1;
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
-        s_Step = 0;
+        g_FishingShopStep = 0;
         s_ListCursor &= ~FISHING_SHOP_CURSOR_LOCKED;
         Fishing_ShopDrawTradeList(0);
     } else {
@@ -317,7 +318,7 @@ MATCH static void Fishing_ShopTooGreedy(void) {
 
 /* func_800F5BA4 */
 MATCH static void Fishing_ShopConfirmAll(void) {
-    s_ShopStepHandlers[9 + s_Step]();
+    s_ShopStepHandlers[9 + g_FishingShopStep]();
 }
 
 /* func_800F5BE0 */
@@ -343,7 +344,7 @@ MATCH static void Fishing_ShopConfirmAllInput(void) {
         if ((*keys & g_InputMasks[FISHING_INPUT_CAST]) != 0) {
             if (s_ShopDeclined == 0) {
                 UI_ModeSet(UI_MODE_FADE_OUT);
-                s_Step += 1;
+                g_FishingShopStep += 1;
             } else {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
                 {

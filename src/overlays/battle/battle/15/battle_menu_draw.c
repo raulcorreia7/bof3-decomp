@@ -376,7 +376,7 @@ MATCH static void Battle_DrawGeneList(void) {
         if (g_Game.members[BATTLE_ACTIVE_MEMBER->slot].chr.ap < (sum & BYTE_MASK)) {
             clut = 7;
         }
-        TEXT_Format(g_UITextFormatBuffer, D_80096A28, entry + 1);
+        TEXT_Format(g_UITextFormatBuffer, g_BattleFormatCount, entry + 1);
         line_y = line << 5;
         UI_TextDrawASCII((g_UIPanelCurrent->pos.vx + 4), (g_UIPanelCurrent->pos.vy + (line_y + 0x20)), clut,
                          g_UITextFormatBuffer);
@@ -390,7 +390,7 @@ MATCH static void Battle_DrawGeneList(void) {
                 UI_MessageGetText(
                     g_DragonFormMessageIds[g_BattleTargetRows[g_UIPanelCurrent->u.battle.row_base + line].gate_03 &
                                            0x1F]));
-            TEXT_Format(g_UITextFormatBuffer, D_80096A2C, sum & BYTE_MASK);
+            TEXT_Format(g_UITextFormatBuffer, g_BattleFormatAP, sum & BYTE_MASK);
             UI_TextDrawGlyphString((g_UIPanelCurrent->pos.vx + 88), (g_UIPanelCurrent->pos.vy + line_y), clut,
                                    g_UITextFormatBuffer);
         }
@@ -542,7 +542,7 @@ MATCH static void Battle_DrawCommandList(void) {
                 UI_MessageGetText(
                     ((u8*)&g_DragonFormMessageIds)[D_80145518[g_UIPanelCurrent->u.battle.row_base + line].gate_03 &
                                                    0x1F]));
-            TEXT_Format(g_UITextFormatBuffer, D_80096A2C, sum & BYTE_MASK);
+            TEXT_Format(g_UITextFormatBuffer, g_BattleFormatAP, sum & BYTE_MASK);
             UI_TextDrawGlyphString((g_UIPanelCurrent->pos.vx + 88), (g_UIPanelCurrent->pos.vy + line_y), clut,
                                    g_UITextFormatBuffer);
         }
@@ -1099,13 +1099,13 @@ MATCH static void Battle_DrawEquipCompareWindow(u8 index, s32 x, s32 y, sptr pat
     }
 
     Char_RebuildStats(chr);
-    sprintf(g_UITextFormatBuffer, D_80096A54, stats->power);
+    sprintf(g_UITextFormatBuffer, g_BattleFormatValue, stats->power);
     UI_TextDrawGlyphString((s16)(left + 0x31), (s16)(top + 0x1C), UI_TEXT_NORMAL, g_UITextFormatBuffer);
-    sprintf(g_UITextFormatBuffer, D_80096A54, stats->defense);
+    sprintf(g_UITextFormatBuffer, g_BattleFormatValue, stats->defense);
     UI_TextDrawGlyphString((s16)(left + 0x31), (s16)(top + 0x29), UI_TEXT_NORMAL, g_UITextFormatBuffer);
-    sprintf(g_UITextFormatBuffer, D_80096A54, stats->intelligence);
+    sprintf(g_UITextFormatBuffer, g_BattleFormatValue, stats->intelligence);
     UI_TextDrawGlyphString((s16)(left + 0x31), (s16)(top + 0x36), UI_TEXT_NORMAL, g_UITextFormatBuffer);
-    sprintf(g_UITextFormatBuffer, D_80096A54, stats->agility);
+    sprintf(g_UITextFormatBuffer, g_BattleFormatValue, stats->agility);
     UI_TextDrawGlyphString((s16)(left + 0x31), (s16)(top + 0x43), UI_TEXT_NORMAL, g_UITextFormatBuffer);
 
     if ((hide_changes & 1) == 0) {
@@ -1121,7 +1121,7 @@ MATCH static void Battle_DrawEquipCompareWindow(u8 index, s32 x, s32 y, sptr pat
             GFX_AddDrawMode(getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
             Menu_DrawPanelIcon((u16)(left + 0x51), (u16)(top + (i * 13 + 0x1A) + 2), icon, 0x1C,
                                GetClut(0, STAGE_PALETTE_Y), GFX_COLOR_NEUTRAL);
-            sprintf(g_UITextFormatBuffer, D_80096A54, compare.values[i]);
+            sprintf(g_UITextFormatBuffer, g_BattleFormatValue, compare.values[i]);
             UI_TextDrawGlyphString((s16)(left + 0x59), (s16)(top + (i * 13 + 0x1A) + 2), compare.flags[i],
                                    g_UITextFormatBuffer);
         }
