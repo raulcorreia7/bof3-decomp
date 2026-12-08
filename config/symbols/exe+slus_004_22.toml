@@ -224,7 +224,10 @@ g_EmiSeekRetries = { addr = 0x80146492, alias = true, type = "u16", source = "Th
 g_EmiStreamState = { addr = 0x80146494, source = "State of the EMI stream." }
 g_EmiSyncResult = { addr = 0x80146498, alias = true, type = "u8", source = "The result bytes of the loader's last CdSync." }
 g_EmiRingStates = { addr = 0x801464A0, source = "CD_OnReady tests bit 7 of the ring slot state; EMI_LoadToVRAM and EMI_VABLoadBody store 3 and 4" }
+g_EmiRingHandlers = { addr = 0x801464B8, source = "Per-slot EMI ring handler/metadata words (load address, VRAM rect, VAB state), 24 entries." }
+g_EmiRingSizes = { addr = 0x80146518, source = "Per-slot EMI ring sector byte counts written by CD_OnReady and read by EMI_SectorCopyToScratchpad and EMI_VABUploadBody, 24 entries." }
 g_EmiSlotSectors = { addr = 0x80146678, source = "Start sector of each EMI slot." }
+g_EmiSeekTarget = { addr = 0x80146778, type = "CdlLOC", source = "Target CD sector position filled by EMI_ArchiveStart and passed to CdSeekP and CdControl(CdlReadN)." }
 g_EmiBanks = { addr = 0x8014677C, size = 0x8C, source = "The seven sound bank records of the EMI loader: SPU address, VAB header, SE table, sequence buffer and VAB id of each bank; SND_SetBankLayout fills them." }
 g_EmiBankLinks = { addr = 0x80146780, alias = true, type = "EMIAudioLink", source = "The bank records of g_EmiBanks read from their VAB header word on: each element's word is the VAB header address, its index the VAB id and its state the flags." }
 g_EmiBank0SERecords = { addr = 0x80146784, alias = true, type = "u8*", source = "The SE table address of sound bank 0's record in g_EmiBanks." }

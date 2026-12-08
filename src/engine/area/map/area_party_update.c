@@ -41,7 +41,7 @@ MATCH void func_8015A7E8(void) {
                 if ((ctrl & LZ77_CONTROL_LITERAL_FLAG) != 0) {
                     Actor_StartMessage((ScriptState*)&g_PartyActors[i & BYTE_MASK].interaction_flags);
                 } else {
-                    func_801A18C8((Actor*)((i & BYTE_MASK) * ACTOR_SIZE + (u32)base));
+                    func_801A18C8((Actor*)((i & BYTE_MASK) * ACTOR_SIZE + (uptr)base));
                 }
                 continue;
             }
@@ -50,6 +50,6 @@ MATCH void func_8015A7E8(void) {
             Game_RunAreaAction();
             continue;
         }
-        g_ActorModeHandlers[SELF(Actor)->header.mode]((u8*)((i & BYTE_MASK) * ACTOR_SIZE + (u32)base));
+        g_ActorModeHandlers[SELF(Actor)->header.mode]((u8*)((i & BYTE_MASK) * ACTOR_SIZE + (uptr)base));
     }
 }

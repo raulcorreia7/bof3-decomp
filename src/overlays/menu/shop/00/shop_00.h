@@ -343,7 +343,7 @@ extern Callback           g_ShopCharacterStepHandlers[SHOP_PANEL13_STATE_COUNT];
 extern SpriteRunPart      g_MenuSortWindowHeader[12];
 extern SpriteRunPart      g_MenuSortRowFrame[3];
 extern SpriteRunPart      g_MenuSortWindowFooter[15];
-extern u32                D_801E5EFC[];
+extern uptr               D_801E5EFC[];
 extern u8                 D_801E5F0C;
 extern u8                 D_801E5F0D[];
 /* D_801E5F14 */

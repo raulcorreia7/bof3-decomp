@@ -359,7 +359,7 @@ MATCH static u8 func_801B9F08(u8 cell0, u8 cell1, s8 cell2) {
         }
         pos++;
         count++;
-    } while ((s32)pos < (s32)end);
+    } while ((sptr)pos < (sptr)end);
 done:
 
     for (index = 0; index < (count & BYTE_MASK); index++) {
@@ -457,7 +457,7 @@ MATCH static s32 func_801BA278(u8 cell0, u8 cell1, u8 cell2, u8 cell3, u8 cell4)
         }
         pos++;
         count++;
-    } while ((s32)pos < (s32)end);
+    } while ((sptr)pos < (sptr)end);
 done:
 
     for (index = 0; index < (count & BYTE_MASK); index++) {

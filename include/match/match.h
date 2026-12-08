@@ -277,6 +277,132 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #define FAKE_UNINIT(type, name) type name = 0
 #endif
 
+/* Select between a retail PS1 matching expression (e.g. cross-global BSS offset arithmetic)
+ * and its portable C equivalent accessing the named global directly. */
+#if defined(TARGET_PSX) && TARGET_PSX
+#define FAKE_PSX_EXPR(psx_expr, portable_expr) (psx_expr)
+#else
+#define FAKE_PSX_EXPR(psx_expr, portable_expr) (portable_expr)
+#endif
+
+/* Overlapping BSS alias declaration: under TARGET_PSX=1 the linker binds the alias symbol
+ * to the retail address of its parent struct field; under TARGET_PSX=0 the alias is a macro
+ * targeting the parent field and this suppresses the redundant extern without expanding the macro. */
+#if defined(TARGET_PSX) && TARGET_PSX
+#define FAKE_ALIAS_DECL(decl) extern decl
+#else
+#define FAKE_ALIAS_DECL(decl)     struct decomp_alias_decl
+
+/* Overlapping BSS aliases resolved to their canonical parent struct fields under TARGET_PSX=0. */
+/* g_GameArea (0x80143F00) */
+#define g_GameAreaId              (g_GameArea.area_id)
+#define g_GameRequestFlags        (g_GameArea.request_flags)
+#define g_GameCellType            (g_GameArea.cell_type)
+#define g_GameLastAreaId          (g_GameArea.last_area_id)
+#define g_GameEntryMode           (g_GameArea.entry_mode)
+#define g_GamePrevSelection       (g_GameArea.prev_selection)
+
+/* g_AreaEncounterPlacement (0x80143F24) */
+#define g_EncounterOriginX        (g_AreaEncounterPlacement.origin.x.fixed)
+#define g_EncounterOriginY        (g_AreaEncounterPlacement.origin.y.fixed)
+
+/* g_PartyPos (0x80143F7C) */
+#define g_PartyX                  (g_PartyPos.x.fixed)
+#define g_PartyY                  (g_PartyPos.y.fixed)
+
+/* g_SaveData (0x801448D8) */
+#define g_SaveAreaId              (g_SaveData.area_id)
+#define g_SaveEntryFacing         (g_SaveData.entry_facing)
+#define g_SaveEntryX              (g_SaveData.entry_x)
+#define g_SaveEntryY              (g_SaveData.entry_y)
+#define g_SceneEventFlags         (g_SaveData.scene_event_flags)
+#define g_PartyMenuFlags          (g_SaveData.party.menu_flags)
+#define g_PartyFieldOrder         (g_SaveData.party.order[0])
+#define g_PartyBattleOrder        (g_SaveData.party.order[1])
+#define g_LearnedAbilities        (g_SaveData.learned_abilities)
+#define g_IdentifiedEnemies       (g_SaveData.identified_enemies)
+#define g_EmiLoadedCharacterIndex (g_SaveData.emi_loaded_character_index)
+#define g_BattleCount             (g_SaveData.battle_count)
+#define D_8014546C                (g_SaveData.ability_stock)
+
+/* g_Game (0x80145E90) */
+#define g_BattlePartyBattlers     (g_Game.members)
+#define g_GameState               (g_Game.current)
+#define g_PartySize               (g_Game.party_size)
+#define g_GameFlags               (g_Game.flags)
+#define g_AreaWalkFlags           (g_Game.walk_flags)
+
+/* g_Battle (0x801462E0) */
+#define g_BattleMode              (g_Battle.phase.mode)
+#define g_BattleStep              (g_Battle.phase.step)
+#define g_BattleSubStep           (g_Battle.phase.sub_step)
+#define g_BattleState             (g_Battle.flags)
+#define g_BattleOutcome           (g_Battle.outcome)
+#define g_BattleActiveActor       (g_Battle.active_actor)
+#define g_BattleTargetSelector    (g_Battle.target_selector)
+
+/* g_EmiStream (0x80146450) */
+#define g_EmiStartSector          (g_EmiStream.start_sector)
+#define g_EmiBytesLeft            (g_EmiStream.bytes_left)
+#define g_EmiLoadArg              (g_EmiStream.load_arg)
+#define g_EmiFirstWord            (g_EmiStream.first_word)
+#define g_EmiEntryType            (g_EmiStream.entry_type)
+#define g_EmiRingBase             (g_EmiStream.ring_base)
+#define g_EmiRequestedSlotId      (g_EmiStream.requested_slot)
+#define g_EmiStep                 (g_EmiStream.step)
+#define g_EmiUploadBytesLeft      (g_EmiStream.upload_bytes_left)
+#define D_80146478                (g_EmiStream.upload_cursor)
+#define g_EmiReadStatus           (g_EmiStream.read_status)
+#define g_EmiNextSlot             (g_EmiStream.next_slot)
+#define g_EmiUploadBank           (g_EmiStream.upload_bank)
+#define g_EmiEntryBank            (g_EmiStream.entry_bank)
+#define D_80146484                (g_EmiStream.vab_slot)
+#define D_80146485                (g_EmiStream.source_index)
+#define D_80146486                (g_EmiStream.unk_36)
+#define g_EmiRingIndex            (g_EmiStream.ring_index)
+#define g_EmiRingSlot             (g_EmiStream.ring_slot)
+#define g_CDState                 (g_EmiStream.cd_state)
+#define D_8014648B                (g_EmiStream.pause_flags)
+#define g_CDSyncStatus            (g_EmiStream.cd_sync_status)
+#define g_EmiSyncResult           (g_EmiStream.sync_result)
+
+/* g_SndXA (0x8014680C) */
+#define g_SndXAStartSector        (g_SndXA.start_sector)
+#define g_SndXAStreamId           (g_SndXA.stream_id)
+#define g_SndXAWaitFrames         (g_SndXA.wait_frames)
+#define g_SndXAStateFrame         (g_SndXA.state_frame)
+#define g_SndXARetryCount         (g_SndXA.retry_count)
+#define g_SndXACDResult           (g_SndXA.cd_result)
+#define g_SndXAStopRequested      (g_SndXA.stop_requested)
+#define g_EmiServiceState         (g_SndXA.emi_service_state)
+#define g_SndXASyncResult         (g_SndXA.sync_result)
+#define g_SndCDVolume             (g_SndXA.cd_volume)
+#define g_SndXAFilterFile         (g_SndXA.filter_file)
+#define g_SndXAFilterChannel      (g_SndXA.filter_channel)
+#define g_SndCDMix                (g_SndXA.cd_mix)
+
+/* g_AreaCamera (0x801492D8) */
+#define g_AreaCameraAngle         (g_AreaCamera.angle)
+#define g_CameraMatrix            (g_AreaCamera.matrix)
+#define g_AreaScrollTargetX       (g_AreaCamera.scroll_x.fixed)
+#define g_AreaScrollTargetCoordX  (g_AreaCamera.scroll_x)
+#define g_AreaScrollTargetY       (g_AreaCamera.scroll_y.fixed)
+#define g_AreaScrollTargetCoordY  (g_AreaCamera.scroll_y)
+#define g_AreaCameraX             (g_AreaCamera.x)
+#define g_AreaCameraY             (g_AreaCamera.y)
+#define g_AreaCameraHeight        (g_AreaCamera.height)
+
+/* g_AreaMap (0x8014931C) */
+#define g_AreaCellCodes           (g_AreaMap.cell_codes)
+#define g_AreaTileOriginX         (g_AreaMap.tile_origin_x)
+#define g_AreaTileOriginY         (g_AreaMap.tile_origin_y)
+#define g_AreaGridColCursor       (g_AreaMap.grid_column)
+#define g_AreaGridRowCursor       (g_AreaMap.grid_row)
+
+/* Scratchpad g_Self alias in battle_15 */
+#define g_BattleWorkCell          SP_REF(uptr, 0x44u)
+#endif
+
 /* Native host runtime hooks (e.g. SYS_Main/SYS_StartLogo in boot.c, EMI_LoadToRam in emi.c):
  * compiled out in matching PS1 builds (TARGET_PSX=1); a native host build (TARGET_PSX=0)
  * may override any of these macros before including match.h (like PSX_ADDR in psx/mem.h). */

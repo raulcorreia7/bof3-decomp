@@ -58,12 +58,12 @@ MATCH void func_801D0DD4(s32 message_id, s32 confirm) {
     u16  pad;
     /* FAKE: unused frame, 16 bytes. */
     FAKE_STACK_PADS(u8, 16);
-    s32 count;
-    u8  item;
-    s32 sel;
-    s32 i;
-    u8* entryp;
-    u16 y;
+    s32  count;
+    u8   item;
+    s32  sel;
+    sptr i;
+    u8*  entryp;
+    u16  y;
 
     padp = &g_PadStates[0].pressed;
     trig = INPUT_REPEATED(*padp, (PADLup | PADLdown));
@@ -129,9 +129,9 @@ after_input:
     Menu_DrawHeaderBar(MASTER_MENU_FRAME_X, MASTER_MENU_FRAME_Y, MASTER_MENU_FRAME_WIDTH, MASTER_MENU_FRAME_HEIGHT,
                        g_SaveData.window_style);
     /* MESSAGE_TABLE_TEXT here changes the stock-row loop's register allocation. */
-    i = (s32)&AREA_MESSAGE_TABLE->offsets[message_id & HALF_MASK];
+    i = (sptr)&AREA_MESSAGE_TABLE->offsets[message_id & HALF_MASK];
     UI_TextDraw(MASTER_MENU_TEXT_X, MASTER_MENU_TEXT_Y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
-                (u8*)(MEM(u16, i) + (u32)AREA_MESSAGE_TABLE));
+                (u8*)(*(u16*)i + (uptr)AREA_MESSAGE_TABLE));
 }
 
 /* Stock list (stride 0x140 per entry). */
@@ -142,11 +142,11 @@ MATCH void func_801D10AC(u32 message_id) {
     u16  pad;
     /* FAKE: unused frame, 16 bytes. */
     FAKE_STACK_PADS(u8, 16);
-    s32 count;
-    u8  handler;
-    s32 i;
-    u8* entryp;
-    u16 y;
+    s32  count;
+    u8   handler;
+    sptr i;
+    u8*  entryp;
+    u16  y;
 
     padp = &g_PadStates[0].pressed;
     trig = INPUT_REPEATED(*padp, (PADLright | PADLleft));
@@ -190,9 +190,9 @@ MATCH void func_801D10AC(u32 message_id) {
     Menu_DrawHeaderBar(MASTER_MENU_FRAME_X, MASTER_MENU_FRAME_Y, MASTER_MENU_FRAME_WIDTH, MASTER_MENU_FRAME_HEIGHT,
                        g_SaveData.window_style);
     /* MESSAGE_TABLE_TEXT here changes the stock-row loop's register allocation. */
-    i = (s32)&AREA_MESSAGE_TABLE->offsets[message_id & HALF_MASK];
+    i = (sptr)&AREA_MESSAGE_TABLE->offsets[message_id & HALF_MASK];
     UI_TextDraw(MASTER_MENU_TEXT_X, MASTER_MENU_TEXT_Y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
-                (u8*)(MEM(u16, i) + (u32)AREA_MESSAGE_TABLE));
+                (u8*)(*(u16*)i + (uptr)AREA_MESSAGE_TABLE));
     UI_CursorDraw((g_MenuMasterBannerLock << 5) + 243, 21, 0);
 }
 

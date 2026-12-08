@@ -311,7 +311,7 @@ MATCH static void Area_ClearActor(void) {
 
 /* g_RingScreenPoints has high-half base 0x800E0000 and byte offset 0x4A04. */
 #define WORLD_RING_BASE                    0x800E0000u
-#define WORLD_RING_HALFWORD(index, offset) (*(u16*)((((u32)(index) << 2) + WORLD_RING_BASE) + (offset)))
+#define WORLD_RING_HALFWORD(index, offset) MEM(u16, (((u32)(index) << 2) + WORLD_RING_BASE) + (offset))
 
 /* func_801F2D3C */
 MATCH static void Area_RingDrawDot(void) {

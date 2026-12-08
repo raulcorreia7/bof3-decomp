@@ -174,7 +174,7 @@ MATCH void func_801576FC(u8* record) {
                 break;
             case 2:
                 cells                    = (u32*)AREA_MAP_CELLS + row * g_AreaMapBundle.width;
-                slot                     = (u32*)(column * 4 + (u32)cells);
+                slot                     = (u32*)(column * 4 + (uptr)cells);
                 *slot                    = entry[cond + 1].word;
                 g_AreaCameraRefreshCount = 2;
                 i += 3;
@@ -275,7 +275,7 @@ MATCH void Area_SceneDrawSprite(u8* record, s32 origin_x, s32 origin_y) {
     SetPolyFT4(prim);
     SetShadeTex(prim, 0);
     /* FAKE: integer address arithmetic keeps the retail add order and reuses the index register. */
-    frame    = (AreaSceneSpriteFrame*)((i << 3) + ((n << 2) + (s32)record));
+    frame    = (AreaSceneSpriteFrame*)((i << 3) + ((n << 2) + (sptr)record));
     /* FAKE: retail reads D_1F800034 as u16[]. */
     x        = ((u16*)g_ScratchPad.screen)[0] - frame->box.parts.x_offset * 1125 / z;
     prim->x0 = prim->x2 = x;
@@ -316,7 +316,7 @@ MATCH void Area_CellDrawSides(u8* record, s32 cell_x, s32 cell_y) {
         side  = (type - 4) * 2;
     }
     row     = AREA_MAP_CELLS + cell_y * g_AreaMapBundle.width;
-    cell    = (AreaCellCorners*)(cell_x * 4 + (u32)row);
+    cell    = (AreaCellCorners*)(cell_x * 4 + (uptr)row);
     cell_x  = ((cell_x - 128) << 7) - 64;
     v[0].vx = v[2].vx = cell_x;
     cell_y            = ((cell_y - 128) << 7) - 64;
@@ -591,8 +591,8 @@ MATCH void Area_AnimateClut(u8* palette_list) {
             entry = *(u32*)ptr;
             if (id == (entry >> 24)) {
                 count = 0;
-                dest  = (s32*)((((entry >> 4) & BYTE_MASK) << 9) + (((entry & 0xF) << 5) + base));
-                src   = (s32*)((((entry >> 16) & BYTE_MASK) << 9) + (((entry >> 7) & 0x1E0) + base));
+                dest  = MEM_PTR(s32, (((entry >> 4) & BYTE_MASK) << 9) + (((entry & 0xF) << 5) + base));
+                src   = MEM_PTR(s32, (((entry >> 16) & BYTE_MASK) << 9) + (((entry >> 7) & 0x1E0) + base));
                 do {
                     *dest = *src;
                     src += 1;
@@ -693,7 +693,7 @@ MATCH void func_80158830(void* obj) {
                 }
             }
         }
-        entry  = (MoveEntry*)((index << 2) + (u32)base);
+        entry  = (MoveEntry*)((index << 2) + (uptr)base);
         x_part = ((entry->wide.flags & 0xF) << 7) + SCREEN_WIDTH;
         rect.x = entry->bytes.x;
         setRECT(&rect, x_part + (rect.x >> 1), entry->bytes.y + 256, entry->bytes.w, entry->bytes.h + 1);
@@ -788,7 +788,7 @@ MATCH void Area_CellIndex(void) {
     s32  row;
     s32  column;
     s32  dy;
-    u32  base;
+    uptr base;
     u16  record_index;
 
     table_base = (s16*)&g_AreaCellGrid;
@@ -846,7 +846,7 @@ MATCH void Area_CellIndex(void) {
                         table_column = difference - AREA_CELL_GRID_COLS;
                     }
                     difference = 0x7FEFC000;
-                    base       = raw_row * 0x38 + (u32)table;
+                    base       = raw_row * 0x38 + (uptr)table;
                     cell       = (s16*)((table_column * 2) + base);
                     /* FAKE: Preserve wrapped-index order. */
                     FAKE_BARRIER();

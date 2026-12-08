@@ -72,14 +72,14 @@ MATCH static s32 func_801F2F34(void) {
     FAKE_REG(Actor*, record, "a1");
     /* FAKE: pin carries the g_Actors row in v1; unpinned the address
      * materialization sinks and the schedule breaks. */
-    FAKE_REG(s32, base, "v1");
+    FAKE_REG(sptr, base, "v1");
 
     Game_SetScriptActive();
     record1               = g_ScriptWorkRecord;
     request               = 4;
     record1->header.mode  = request;
     record2               = g_ScriptWorkRecord;
-    base                  = (s32)g_Actors;
+    base                  = (sptr)g_Actors;
     record2->script_index = 0;
     /* FAKE: a block boundary keeps the g_Actors row materialized before the unk_77
      * store. */

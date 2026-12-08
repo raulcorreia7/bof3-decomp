@@ -540,10 +540,10 @@ MATCH void Shop_PanelMode14(void) {
 
 /* func_801E3F5C */
 MATCH static void Shop_DrawSortWindow(MenuPanelTask* panel) {
-    u32 color;
-    u8  i;
-    u8* count;
-    s16 row;
+    uptr color;
+    u8   i;
+    u8*  count;
+    s16  row;
 
     count = &D_801E5F0C;
 

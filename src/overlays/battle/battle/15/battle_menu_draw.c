@@ -11,7 +11,7 @@ static void Battle_DrawCommandList(void);
 static void Battle_DrawSelectionFrame(s32 x_in, s32 y_in, s32 width, s32 height_in, s32 color_in, s32 mask_in);
 void        Menu_DrawInventoryWindow(MenuPanelTask* task);
 static void func_800B2C90(MenuPanelTask* task);
-static void Battle_DrawEquipCompareWindow(u8 index, s32 x, s32 y, s32 patch, u8 hide_changes, MenuPanelTask* task);
+static void Battle_DrawEquipCompareWindow(u8 index, s32 x, s32 y, sptr patch, u8 hide_changes, MenuPanelTask* task);
 void        Menu_DrawEquipChoiceWindow(MenuPanelTask* task);
 static void Battle_DrawUseEquipBoxes(s16 x, s16 y, u8 selected);
 
@@ -758,7 +758,7 @@ MATCH static void Battle_UpdateEquipComparePanel(void) {
     /* FAKE: retail reads g_CharSlot as u8[]. */
     Battle_DrawEquipCompareWindow(
         ((u8*)g_CharSlot)[g_SaveData.party.order[PARTY_ORDER_BATTLE][g_UIPanelCurrent->v.selection.member]],
-        (u16)g_UIPanelCurrent->pos.vx, (u16)g_UIPanelCurrent->pos.vy, (s32)g_UIPanelCurrent->item_table,
+        (u16)g_UIPanelCurrent->pos.vx, (u16)g_UIPanelCurrent->pos.vy, (sptr)g_UIPanelCurrent->item_table,
         BATTLE_PANEL_TASK->cursor, g_UIPanelCurrent);
 }
 
@@ -1060,7 +1060,7 @@ void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 color);
  * equipped items would give (func_80164EF8), and the six equipment rows with their icons.
  * The labels, slot icons and slot categories come from the panel tables object. */
 /* func_800B3324 */
-MATCH static void Battle_DrawEquipCompareWindow(u8 index, s32 x, s32 y, s32 patch, u8 hide_changes,
+MATCH static void Battle_DrawEquipCompareWindow(u8 index, s32 x, s32 y, sptr patch, u8 hide_changes,
                                                 MenuPanelTask* task) {
     struct {
         u8  pad[32];

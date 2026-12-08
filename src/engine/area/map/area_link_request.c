@@ -119,7 +119,7 @@ MATCH void func_801A0380(s16 x, s16 y, u16 type) {
                 limit  = count;
                 cursor = entry + 2;
                 do {
-                    if (SYS_TestFlag((void*)((*(cursor - 1) * SCENE_FLAG_ROW_BYTES) + (u32)table), *cursor) != 0) {
+                    if (SYS_TestFlag((void*)((*(cursor - 1) * SCENE_FLAG_ROW_BYTES) + (uptr)table), *cursor) != 0) {
                         break;
                     }
                     done += 1;

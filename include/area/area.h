@@ -301,11 +301,11 @@ extern u16      g_AreaCellGrid[AREA_CELL_GRID_ROWS][AREA_CELL_GRID_COLS];
 /* D_801424C0 */
 extern u16      g_AreaCellPrimFreeSlots[0x400];
 /* D_80149324 */
-extern s16      g_AreaGridColCursor;
+FAKE_ALIAS_DECL(s16 g_AreaGridColCursor);
 /* D_80149326 */
-extern s16      g_AreaGridRowCursor;
+FAKE_ALIAS_DECL(s16 g_AreaGridRowCursor);
 /* D_80149334 */
-extern u16      g_AreaCellPrimFreeIndex;
+extern u16 g_AreaCellPrimFreeIndex;
 
 /* Four-byte tile table A rectangle. */
 typedef union AreaTileRect {

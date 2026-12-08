@@ -17,14 +17,24 @@
 
 #define DECOMP_STATIC_ASSERT(name, condition) typedef char DECOMP_JOIN(static_assertion_, name)[(condition) ? 1 : -1]
 
-#define ASSERT_SIZE(type, expected_size)      DECOMP_STATIC_ASSERT(type, sizeof(type) == (expected_size))
+/* Pointer-bearing structs grow on 64-bit hosts, so PS1 layout assertions only fire under TARGET_PSX. */
+#if (defined(TARGET_PSX) && TARGET_PSX) || (!defined(TARGET_PSX) && defined(MATCHING) && MATCHING)
+#define ASSERT_SIZE(type, expected_size) DECOMP_STATIC_ASSERT(type, sizeof(type) == (expected_size))
 
 /* PsyQ 3.7's <stddef.h> shadows the compiler's and does not define offsetof. */
-#define DECOMP_OFFSETOF(type, member)         ((size_t)&((type*)0)->member)
+#define DECOMP_OFFSETOF(type, member)    ((size_t)&((type*)0)->member)
 
 #define ASSERT_OFFSET(type, member, expected_offset)                         \
     DECOMP_STATIC_ASSERT(DECOMP_JOIN(type, DECOMP_JOIN(_offset_, member)),   \
                          DECOMP_OFFSETOF(type, member) == (expected_offset))
+#else
+#define ASSERT_SIZE(type, expected_size) DECOMP_STATIC_ASSERT(type, 1)
+
+#define DECOMP_OFFSETOF(type, member)    ((size_t)&((type*)0)->member)
+
+#define ASSERT_OFFSET(type, member, expected_offset)                          \
+    DECOMP_STATIC_ASSERT(DECOMP_JOIN(type, DECOMP_JOIN(_offset_, member)), 1)
+#endif
 
 /* PsyQ has no boolean type; the game returns flags as an int. C23 and C++ define bool,
  * true and false themselves, so this is only for older C. */

@@ -58,12 +58,12 @@ MATCH void Script_Select(u8 script_index) {
 /* func_8014D6DC */
 MATCH void Script_Begin(s32 script_index, s32 position) {
     u8(*modes)[3];
-    u8* table;
-    s32 entry;
-    u8  flags;
-    u8  selector;
-    u16 code;
-    u8  hint;
+    u8*  table;
+    sptr entry;
+    u8   flags;
+    u8   selector;
+    u16  code;
+    u8   hint;
 
     selector = script_index;
     code     = position;
@@ -75,7 +75,7 @@ MATCH void Script_Begin(s32 script_index, s32 position) {
             SELF(Actor)->angle.y = SELF(Actor)->sheet_row;
             SELF(Actor)->active_flags ^= 3;
         }
-        entry = ((s32*)&D_80181C7C)[SELF(Actor)->angle.x];
+        entry = (sptr)D_80181C7C[SELF(Actor)->angle.x];
         entry += (script_index & 0x7F) * 4;
         Area_SceneSelectRecord(*(u16*)entry);
         SELF(Actor)->script_record = *(u8*)(entry + 2);
@@ -92,7 +92,7 @@ MATCH void Script_Begin(s32 script_index, s32 position) {
     if (SELF(Actor)->active_flags & 0x1) {
         Actor_SelectSprite(SELF(Actor)->script_record);
     } else {
-        table = (u8*)g_Scripts;
+        table = MEM_PTR(u8, g_Scripts);
         table += ((s32*)table)[SELF(Actor)->script_section];
         SELF(Actor)->script = table + ((u16*)table)[SELF(Actor)->script_record];
     }

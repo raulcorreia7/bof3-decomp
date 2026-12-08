@@ -72,7 +72,7 @@ MATCH static void Area_MyriaFightFadePalette(s32 scale) {
             }
             *out++ = (u16)packed;
             in++;
-        } while ((s32)out < (s32)limit);
+        } while ((sptr)out < (sptr)limit);
         destination += 0x100;
         block++;
         source += 0x100;

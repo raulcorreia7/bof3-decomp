@@ -217,7 +217,7 @@ MATCH static void Scene_SeedShatterSamples(void) {
         do {
             shift                                            = 0xB - RANDOM_MASK(3);
             slot                                             = i * sizeof(SceneEffectSlot);
-            rec                                              = (SceneSample*)(i * sizeof(SceneSample) + (s32)base);
+            rec                                              = (SceneSample*)(i * sizeof(SceneSample) + (sptr)base);
             SCENE_EFFECT_CELL(g_SceneEffect.accum, slot, 0)  = rec->sample[0] << 16;
             SCENE_EFFECT_CELL(g_SceneEffect.delta, slot, 0)  = rec->weight[0] << shift;
             SCENE_EFFECT_CELL(g_SceneEffect.accum, slot, 1)  = rec->sample[1] << 16;
@@ -280,8 +280,8 @@ MATCH static void Scene_StepShatterSamples(void) {
     i         = 0;
     if ((*g_PartyActors[2].range_54.table) > 0) {
         do {
-            rec  = (SceneSample*)(i * sizeof(SceneSample) + ((s32)src_base));
-            dest = (SceneLife*)(i * sizeof(SceneLife) + ((s32)dest_base));
+            rec  = (SceneSample*)(i * sizeof(SceneSample) + ((sptr)src_base));
+            dest = (SceneLife*)(i * sizeof(SceneLife) + ((sptr)dest_base));
 
             g_SceneEffect.accum[i].cell[0] += g_SceneEffect.delta[i].cell[0];
             rec->sample[0] = FIX_INT(g_SceneEffect.accum[i].cell[0]);

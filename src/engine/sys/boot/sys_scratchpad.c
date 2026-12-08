@@ -6,7 +6,7 @@
 /* func_8015AC8C */
 MATCH void SYS_InitScratchpad(u8* panel) {
     Actor* work;
-    s32    value;
+    sptr   value;
     u8     index;
 
     SELF(Actor)->header.flags = ACTOR_FLAG_IN_USE;
@@ -15,7 +15,7 @@ MATCH void SYS_InitScratchpad(u8* panel) {
     work                      = SELF(Actor);
     work->scale.x             = ONE;
     work->scale.y             = ONE;
-    value                     = (s32)((AreaDefRow*)panel)->quads;
+    value                     = (sptr)((AreaDefRow*)panel)->quads;
     index                     = work->direction;
     work->range_54.table      = panel;
     work->angle.y             = 0;
@@ -66,7 +66,7 @@ MATCH s8 func_8015AD00(PanelSortItem* sort_list) {
     tpage = GetTPage(TPAGE_DEPTH_4BIT, abr & 0x3, 704, 256);
     prim  = g_GfxPrimCursor;
     p     = prim;
-    if ((u8*)(g_GfxBufferIndex * 0x9000 + PRIM_ARENA_BASE) < (prim + count * 0x28)) {
+    if (MEM_PTR(u8, g_GfxBufferIndex * 0x9000 + PRIM_ARENA_BASE) < (prim + count * 0x28)) {
         return 0;
     }
     i = 0;

@@ -15,7 +15,7 @@ MATCH u8 Script_OpsRunStage(ScriptState* state, ScriptStream table, u8 value) {
     s16       span;
     VECTOR    pos;
     AreaLoad* entry;
-    u32*      list;
+    uptr*     list;
 
     byte = table[state->cursor];
     switch (byte) {

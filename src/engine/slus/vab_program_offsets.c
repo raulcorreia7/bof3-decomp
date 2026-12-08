@@ -42,9 +42,9 @@ u16 g_SndVolumeLevels[80] = {
 u32 D_80182328 = 0;
 
 /* D_8018232C */
-u32 g_SndSEReaders[SND_BANK_COUNT] = {
-    (u32)SND_SEReadBank0, (u32)SND_SEReadBank1, (u32)SND_SEReadBank2, (u32)SND_SEReadBank3,
-    (u32)SND_SEReadBank4, (u32)SND_SEReadBank5, (u32)SND_SEReadBank6,
+uptr g_SndSEReaders[SND_BANK_COUNT] = {
+    (uptr)SND_SEReadBank0, (uptr)SND_SEReadBank1, (uptr)SND_SEReadBank2, (uptr)SND_SEReadBank3,
+    (uptr)SND_SEReadBank4, (uptr)SND_SEReadBank5, (uptr)SND_SEReadBank6,
 };
 
 /* D_80182348 */
@@ -183,17 +183,17 @@ u32 g_SndXAStreamSlots[SND_XA_STREAM_COUNT] = {
 };
 
 /* D_8018323C */
-u32 g_SndXACues[SND_XA_STREAM_COUNT] = {
-    (u32)g_SndXACueStream0,
-    (u32)g_SndXACueStream1,
-    (u32)g_SndXACueStream2,
+uptr g_SndXACues[SND_XA_STREAM_COUNT] = {
+    (uptr)g_SndXACueStream0,
+    (uptr)g_SndXACueStream1,
+    (uptr)g_SndXACueStream2,
 };
 
 /* D_80183248 */
-u32 g_EmiEntryTypes[11] = {
-    (u32)EMI_LoadToRam, (u32)EMI_LoadCompressed, (u32)EMI_LoadCompressed,  (u32)EMI_LoadToVRAM,
-    (u32)EMI_ReadToc,     (u32)EMI_ReadToc,      (u32)EMI_VABLoadHeader, (u32)EMI_VABLoadBody,
-    (u32)EMI_LoadSE, (u32)EMI_LoadSequence, (u32)EMI_LoadSequence,
+uptr g_EmiEntryTypes[11] = {
+    (uptr)EMI_LoadToRam, (uptr)EMI_LoadCompressed, (uptr)EMI_LoadCompressed,  (uptr)EMI_LoadToVRAM,
+    (uptr)EMI_ReadToc,     (uptr)EMI_ReadToc,      (uptr)EMI_VABLoadHeader, (uptr)EMI_VABLoadBody,
+    (uptr)EMI_LoadSE, (uptr)EMI_LoadSequence, (uptr)EMI_LoadSequence,
 };
 
 /* The handler of each XA state, in XAState order. */
@@ -307,17 +307,17 @@ static u32 D_801839EC[12] = {
     0x02080105, 0x0000000E, 0x000E030B, 0x01070300, 0x000E0108, 0x000E0A0C,
 };
 
-u32 D_80183A1C[17] = {
-    0x00000000, (u32)D_801839EC, (u32)&D_801839F4, (u32)&D_801839F8, (u32)&D_80183A00, 0x00000000,
-    0x00000000, (u32)&D_80183A04, 0x00000000,       0x00000000,       (u32)&D_80183A0C, 0x00000000,
-    0x00000000, 0x00000000,       0x00000000,       (u32)&D_80183A10, (u32)&D_80183A18,
+uptr D_80183A1C[17] = {
+    0x00000000, (uptr)D_801839EC, (uptr)&D_801839F4, (uptr)&D_801839F8, (uptr)&D_80183A00, 0x00000000,
+    0x00000000, (uptr)&D_80183A04, 0x00000000,       0x00000000,       (uptr)&D_80183A0C, 0x00000000,
+    0x00000000, 0x00000000,       0x00000000,       (uptr)&D_80183A10, (uptr)&D_80183A18,
 };
 
-u32 D_80183A60[4] = {
-    (u32)Area_SceneInit,
-    (u32)func_80167428,
-    (u32)Area_SceneStepTimer,
-    (u32)Area_HeightSyncScroll,
+uptr D_80183A60[4] = {
+    (uptr)Area_SceneInit,
+    (uptr)func_80167428,
+    (uptr)Area_SceneStepTimer,
+    (uptr)Area_HeightSyncScroll,
 };
 
 u16 D_80183A70[32] = {

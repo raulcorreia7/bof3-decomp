@@ -73,7 +73,7 @@ MATCH static s32 func_801C3B78(s32 pos_x, s32 pos_y, s32 wanted_code, s32 mask_c
         do {
             *cell &= 0xF0;
             cell += 1;
-        } while ((s32)cell < (s32)(cells + 4));
+        } while ((sptr)cell < (sptr)(cells + 4));
     }
     if (cells[0] != (wanted & BYTE_MASK)) {
         return 0;
@@ -97,7 +97,7 @@ MATCH static s32 func_801C3B78(s32 pos_x, s32 pos_y, s32 wanted_code, s32 mask_c
             do {
                 *cell &= 0xF0;
                 cell += 1;
-            } while ((s32)cell < (s32)(cells + 2));
+            } while ((sptr)cell < (sptr)(cells + 2));
         }
         if (cells[0] != (wanted & BYTE_MASK)) {
             return 0;
@@ -116,7 +116,7 @@ MATCH static s32 func_801C3B78(s32 pos_x, s32 pos_y, s32 wanted_code, s32 mask_c
             do {
                 *cell &= 0xF0;
                 cell += 1;
-            } while ((s32)cell < (s32)(cells + 2));
+            } while ((sptr)cell < (sptr)(cells + 2));
         }
         if (cells[0] != (wanted & BYTE_MASK)) {
             return 0;

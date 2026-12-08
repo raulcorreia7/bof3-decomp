@@ -246,7 +246,7 @@ MATCH void Shop_BuyChooseItem(void) {
     g_ShopItemId                     = choice;
     panels                           = &g_UIPanelTasks[3];
     for (; i < (u8)Party_CountOrder(PARTY_ORDER_FIELD); i++) {
-        panel                         = (MenuPanelTask*)(i * sizeof(MenuPanelTask) + (u32)panels);
+        panel                         = (MenuPanelTask*)(i * sizeof(MenuPanelTask) + (uptr)panels);
         panel->v.equip_stat.item_type = Item_GetIcon(g_ShopItemCategory, g_ShopItemId);
         panel->v.equip_stat.item_id   = g_ShopItemId;
     }

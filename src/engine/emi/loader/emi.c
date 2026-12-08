@@ -27,7 +27,7 @@ MATCH void EMI_Init(void) {
     i                 = 0x17;
     loader_state      = &g_EmiStream.ring_base;
     /* FAKE: +0x53 derivation keeps original address formation. */
-    slot_state        = (u8*)loader_state + 0x53;
+    slot_state        = FAKE_PSX_EXPR((u8*)loader_state + 0x53, (u8*)&g_EmiRingStates[0x17]);
 
     *loader_state   = bootstrap_address;
     g_EmiStreamMode = 0;
@@ -116,7 +116,7 @@ MATCH static void EMI_ArchiveStart(void) {
     *read_progress          = 0;
     lba                     = g_EmiSectorCursor;
     g_EmiStream.idle_frames = 0;
-    CdIntToPos(lba, (CdlLOC*)(&g_EmiStream.state + 0x2E4));
+    CdIntToPos(lba, FAKE_PSX_EXPR((CdlLOC*)(&g_EmiStream.state + 0x2E4), &g_EmiSeekTarget));
     g_EmiStream.seek_retries = 3;
     g_EmiReadStatus          = 0;
     state                    = D_8014648B;
@@ -148,7 +148,7 @@ MATCH void EMI_ReadToc(void) {
     loader_state          = (u8*)loader_word + 0x30;
     header_address        = *loader_word;
     tag_count             = 7;
-    header                = (u8*)header_address;
+    header                = MEM_PTR(u8, header_address);
     g_EmiHeaderEntryCount = (u32*)header;
     D_80146844.bytes      = header;
 
@@ -309,19 +309,20 @@ MATCH void EMI_VABLoadBody(void) {
         SpuSetTransferMode(SPU_TRANSFER_BY_DMA);
         SsVabClose(g_EmiBanks[g_EmiEntryBank].vab_id);
         entry_index = g_EmiEntryBank;
-        if (SsVabOpenHeadSticky((u8*)g_EmiBanks[entry_index].vab_header, g_EmiBanks[entry_index].vab_id,
+        if (SsVabOpenHeadSticky(MEM_PTR(u8, g_EmiBanks[entry_index].vab_header), g_EmiBanks[entry_index].vab_id,
                                 g_EmiBanks[entry_index].spu_address) == -1) {
             g_EmiReadStatus   = 2;
             g_EmiStream.state = 0;
             return;
         }
 
-        *(s32*)(((u8*)&EMI_LOADER_STEP + 0x4C + (g_EmiRingSlot * 4))) = -1;
-        D_80146486                                                    = 1;
-        read_cursor                                                   = g_EmiBytesLeft;
-        source_index                                                  = g_EmiNextSlot;
-        D_80146478                                                    = read_cursor + EMI_SECTOR_SIZE;
-        D_80146485                                                    = source_index;
+        FAKE_PSX_EXPR(*(s32*)(((u8*)&EMI_LOADER_STEP + 0x4C + (g_EmiRingSlot * 4))),
+                      *(s32*)&g_EmiRingHandlers[g_EmiRingSlot]) = -1;
+        D_80146486                                              = 1;
+        read_cursor                                             = g_EmiBytesLeft;
+        source_index                                            = g_EmiNextSlot;
+        D_80146478                                              = read_cursor + EMI_SECTOR_SIZE;
+        D_80146485                                              = source_index;
     }
 
     g_EmiRingStates[g_EmiRingSlot] = 4;
@@ -410,15 +411,15 @@ MATCH static void EMI_SectorCopy(void) {
     transfer_size     = *transfer_size_ptr;
     if (transfer_size >= 0x801u) {
         *transfer_size_ptr = transfer_size - 0x800u;
-        CdGetSector((void*)g_EmiLoadArg, 0x200);
+        CdGetSector(MEM_PTR(void, g_EmiLoadArg), 0x200);
         g_EmiLoadArg += 0x800u;
     } else {
         transfer_address = g_EmiLoadArg;
         transfer_words   = (transfer_size + 3u) >> 2;
-        CdGetSector((void*)transfer_address, transfer_words);
+        CdGetSector(MEM_PTR(void, transfer_address), transfer_words);
 
         if (transfer_words != 0x200u) {
-            CdGetSector((void*)(g_EmiRingBase + (g_EmiRingSlot << 11)), 0x200u - transfer_words);
+            CdGetSector(MEM_PTR(void, g_EmiRingBase + (g_EmiRingSlot << 11)), 0x200u - transfer_words);
         }
 
         *transfer_size_ptr = 0;
@@ -440,7 +441,7 @@ MATCH bool EMI_IsReady(void) {
     volatile const u8* emi_state_base;
 
     emi_state_base = ((volatile const u8*)&D_80140000);
-    return emi_state_base[0x6494] == 3u;
+    return FAKE_PSX_EXPR(emi_state_base[0x6494], g_EmiStream.state) == 3u;
 }
 
 #include "engine/cd/drive/cd_update.c"
@@ -530,7 +531,7 @@ MATCH void EMI_SectorDecompress(void) {
     rec = &g_EmiRingIndex;
     /* FAKE: subtract-of-negated-offset keeps the pointer as the first addu operand. */
     rec = rec - (rec[0] * -4);
-    LZ77_DecodeBegin(*(u8**)(rec + 0x30));
+    LZ77_DecodeBegin(MEM_PTR(u8, FAKE_PSX_EXPR(*(u32*)(rec + 0x30), g_EmiRingHandlers[g_EmiRingIndex])));
     EMI_SectorCopyToScratchpad();
 }
 
@@ -545,14 +546,14 @@ MATCH void EMI_SectorCopyToScratchpad(void) {
         s8*  slot;
         u32* scratch;
 
-        scratch    = (u32*)SCRATCH_PAD;
+        scratch    = SP_PTR(u32, 0);
         slot       = &g_EmiRingIndex;
         D_8018B4B0 = 0;
         do {
             i          = D_8018B4B0;
             base       = g_EmiRingBase;
             D_8018B4B0 = i + 1;
-            scratch[i] = *(u32*)((*slot << 11) + base + i * 4);
+            scratch[i] = *MEM_PTR(u32, (*slot << 11) + base + i * 4);
         } while (i + 1 < 256U);
     }
     LZ77_DecodeStep();
@@ -562,15 +563,16 @@ MATCH void EMI_SectorCopyToScratchpad(void) {
         u32* scratch;
 
         guard = &g_EmiRingIndex;
-        if (*(u32*)(*guard * 4 + (u8*)&g_EmiRingIndex + 0x90) >= 0x401U) {
-            scratch    = (u32*)SCRATCH_PAD;
+        if (FAKE_PSX_EXPR(*(u32*)(*guard * 4 + (u8*)&g_EmiRingIndex + 0x90), g_EmiRingSizes[g_EmiRingIndex]) >=
+            0x401U) {
+            scratch    = SP_PTR(u32, 0);
             D_8018B4B0 = 0;
             slot       = guard;
             do {
                 i          = D_8018B4B0;
                 base       = g_EmiRingBase;
                 D_8018B4B0 = i + 1;
-                scratch[i] = *(u32*)((*slot << 11) + base + i * 4 + 0x400);
+                scratch[i] = *MEM_PTR(u32, (*slot << 11) + base + i * 4 + 0x400);
             } while (i + 1 < 256U);
             LZ77_DecodeStep();
         }
@@ -591,7 +593,7 @@ MATCH void EMI_SectorUploadImage(void) {
     idxp  = &g_EmiStream.ring_index;
     h     = *idxp;
     index = h;
-    base  = (u8*)idxp + 0x30;
+    base  = FAKE_PSX_EXPR((u8*)idxp + 0x30, (u8*)g_EmiRingHandlers);
     entry = base;
     entry += index << 2;
     v                 = entry[3];
@@ -599,7 +601,7 @@ MATCH void EMI_SectorUploadImage(void) {
     h                 = (*(u16*)(entry + 2) & 0x3F);
     g_EmiUploadRect.y = (h << 5);
     if (((v << 5) < 0x3E9) && ((h << 5) < 0x1F5)) {
-        LoadImage(&g_EmiUploadRect, (u32*)(g_EmiStream.ring_base + (index << 11)));
+        LoadImage(&g_EmiUploadRect, MEM_PTR(u32, g_EmiStream.ring_base + (index << 11)));
     }
 }
 
@@ -617,7 +619,7 @@ MATCH void EMI_VABUploadBody(void) {
 
     slot  = &g_EmiRingIndex;
     index = *slot;
-    slot += 0x30;
+    slot  = FAKE_PSX_EXPR(slot + 0x30, (s8*)g_EmiRingHandlers);
     state = (s32*)slot + index;
     if (*state != -1) {
         while ((s16)SsVabTransCompleted(SS_IMMEDIATE) == 0) {
@@ -628,8 +630,8 @@ MATCH void EMI_VABUploadBody(void) {
         *state               = 0;
     }
     ring   = &g_EmiRingBase;
-    sizes  = (s32*)&ring[45];
-    result = SsVabTransBodyPartly((u8*)(*ring + (g_EmiRingIndex << 11)), sizes[g_EmiRingIndex],
+    sizes  = FAKE_PSX_EXPR((s32*)&ring[45], (s32*)g_EmiRingSizes);
+    result = SsVabTransBodyPartly(MEM_PTR(u8, *ring + (g_EmiRingIndex << 11)), sizes[g_EmiRingIndex],
                                   g_EmiBanks[g_EmiUploadBank].vab_id);
     g_EmiUploadBytesLeft -= sizes[g_EmiRingIndex];
     if ((g_EmiUploadBytesLeft == 0) && (result == g_EmiBanks[g_EmiUploadBank].vab_id)) {
@@ -645,7 +647,7 @@ MATCH void EMI_VABUploadBody(void) {
     }
     bank = &g_EmiUploadBank;
     if (g_EmiBanks[*bank].flags & 2) {
-        voice = SsSepOpenJ((u32*)g_EmiBanks[*bank].sequence_buffer, g_EmiBanks[*bank].vab_id, 4);
+        voice = SsSepOpenJ(MEM_PTR(u32, g_EmiBanks[*bank].sequence_buffer), g_EmiBanks[*bank].vab_id, 4);
         g_SelectionEffectVoices[*bank] = voice;
         if ((s8)voice == -1) {
             g_EmiReadStatus = 2;

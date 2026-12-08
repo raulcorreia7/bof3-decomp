@@ -104,11 +104,11 @@ MATCH void Battle_UpdateBlink(void) {
 
 /* func_801DD858 */
 MATCH void Battle_PlayEffectSE(u32 effect_index) {
-    u32 base;
-    u32 addr;
+    uptr base;
+    uptr addr;
 
     effect_index &= BYTE_MASK;
-    base = D_801EAFD0;
+    base = (uptr)D_801EAFD0;
     addr = base + effect_index * 6u;
     SND_SEPlay(*(u16*)((g_Game.current->script_section.value * 2u + addr)));
 }

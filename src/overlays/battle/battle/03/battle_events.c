@@ -206,11 +206,11 @@ MATCH void Battle_SetTextEnemyName(u32 enemy_index) {
 }
 
 /* func_801DEA64 */
-MATCH void Battle_ShowMessage(s32 message_slot) {
+MATCH void Battle_ShowMessage(void* message_slot) {
     void* table;
 
     table = &D_801492B8;
-    SYS_CopyString(table, (u8*)(message_slot + 0x74), 5u);
+    SYS_CopyString(table, (u8*)message_slot + 0x74, 5u);
     if (D_801463BA != 0u) {
         strcat((char*)table, (char*)D_801EB00D);
     }

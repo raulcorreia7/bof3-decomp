@@ -19,7 +19,7 @@ MATCH void GFX_UpdateTransferQueue(void) {
             index  = i;
             rect.x = table1[index];
             rect.y = table2[index];
-            record = (u16*)(&D_80145A04)[index];
+            record = MEM_PTR(u16, (&D_80145A04)[index]);
             setWH(&rect, *record++, *record++);
             type = *(s32*)record;
             if (type == 1) {
@@ -44,7 +44,7 @@ MATCH void GFX_ExpandRGB555(u32* pixels, RECT rect) {
     s32 remaining;
 
     count     = rect.w * rect.h * 2;
-    dest      = (u8*)g_GfxUploadCursor;
+    dest      = MEM_PTR(u8, g_GfxUploadCursor);
     remaining = count;
     while (remaining > 0) {
         color   = *pixels++;
@@ -62,7 +62,7 @@ MATCH void GFX_ExpandRGB555(u32* pixels, RECT rect) {
         dest += 6;
         remaining -= 6;
     }
-    LoadImage(&rect, (u32*)g_GfxUploadCursor);
+    LoadImage(&rect, MEM_PTR(u32, g_GfxUploadCursor));
     if (count & 0x3) {
         count += 4 - count % 4;
     }
@@ -92,7 +92,7 @@ MATCH void GFX_DecodeLzss(u32* packed, RECT rect) {
 
     written = 0;
     src     = (u8*)(packed + 1);
-    dest    = (u8*)g_GfxUploadCursor;
+    dest    = MEM_PTR(u8, g_GfxUploadCursor);
     ring    = SP_PTR(u8, 0);
     count   = rect.w * rect.h * 2;
     for (i = LZSS_RING_START - 1; i >= 0; i--) {
@@ -130,7 +130,7 @@ MATCH void GFX_DecodeLzss(u32* packed, RECT rect) {
             }
         }
     }
-    LoadImage(&rect, (u32*)g_GfxUploadCursor);
+    LoadImage(&rect, MEM_PTR(u32, g_GfxUploadCursor));
     if (count & 0x3) {
         count += 4 - count % 4;
     }

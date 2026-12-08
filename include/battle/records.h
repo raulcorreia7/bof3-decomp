@@ -715,7 +715,7 @@ typedef enum BattleResultFlags {
     BATTLE_RESULT_NO_BGM  = 1 << 3,
 } BattleResultFlags;
 
-extern s32          D_801459E8;
+extern P_TAG*       D_801459E8;
 /* Pointer to the active animation-stream bank (area, battle or battle magic). */
 /* D_801459F0 */
 extern volatile u32 g_Scripts;
@@ -857,7 +857,7 @@ extern BattleState g_Battle;
 
 /* FAKE: the phase and the outcome of g_Battle as globals of their own; the functions that take the address of one
  * of their bytes match only with a separate symbol. */
-extern BattleOutcome g_BattleOutcome;
+FAKE_ALIAS_DECL(BattleOutcome g_BattleOutcome);
 
 /* FAKE: g_Battle.outcome.result as a plain byte; the functions that set a bit in it (boss endings, func_801E51DC) match only with this base. */
 extern u8 g_BattleResult;

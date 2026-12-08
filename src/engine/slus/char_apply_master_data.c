@@ -6,12 +6,12 @@ const Callback g_CDStateHandlers[CD_STATE_COUNT] = {
 
 const EmiRingSteps g_EmiRingSteps = {
     {
-     (u32)func_80163230,
-     (u32)EMI_SectorCopyToScratchpad,
-     (u32)EMI_SectorDecompress,
-     (u32)EMI_SectorUploadImage,
-     (u32)EMI_VABUploadBody,
-     (u32)func_80163698,
+     (uptr)func_80163230,
+     (uptr)EMI_SectorCopyToScratchpad,
+     (uptr)EMI_SectorDecompress,
+     (uptr)EMI_SectorUploadImage,
+     (uptr)EMI_VABUploadBody,
+     (uptr)func_80163698,
      }
 };
 

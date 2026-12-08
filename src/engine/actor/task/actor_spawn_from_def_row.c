@@ -8,7 +8,7 @@
 MATCH void Actor_SpawnFromDefRow(u8* script) {
     s16*   counter = (s16*)&g_ScratchPad;
     s16    slot;
-    s32    tile;
+    sptr   tile;
     Actor* actors;
     Actor* work;
     s32    x;
@@ -26,7 +26,7 @@ MATCH void Actor_SpawnFromDefRow(u8* script) {
     GAME_WORK_AREA_PTR = &g_Actors[slot];
     actors             = g_Actors;
 
-    tile                   = (s32)((AreaLoad*)g_AreaLoads[tile])->def_rows + offset;
+    tile                   = (sptr)((AreaLoad*)g_AreaLoads[tile])->def_rows + offset;
     SELF(Actor)->direction = script[0] & 0xF;
     Actor_ResetMotion();
     SYS_InitScratchpad((u8*)tile);

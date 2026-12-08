@@ -34,17 +34,17 @@ MATCH void UI_ModeDispatchLocal(void) {
     Cpy16*       dest;
     const Cpy16* src;
     const Cpy16* end;
-    u32          callbacks[21];
+    uptr         callbacks[21];
 
     dest = (Cpy16*)callbacks;
     src  = (const Cpy16*)g_UIModeLocals;
-    end  = src + 5;
+    end  = src + (sizeof(callbacks) / sizeof(Cpy16));
     do {
         *dest = *src;
         src++;
         dest++;
     } while (src != end);
-    *(u32*)(dest) = src->w[0];
+    *(uptr*)dest = *(const uptr*)src;
 
     ((Callback)callbacks[g_UIModeLocal])();
 }

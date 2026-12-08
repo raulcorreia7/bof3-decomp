@@ -62,7 +62,7 @@ MATCH static void func_801F2DE0(void) {
     s8*       rec;
     s8*       corner;
     u32       level;
-    u32       address;
+    uptr      address;
     u32       row_offset;
     u32       column_offset;
     u32       slot_offset;
@@ -103,7 +103,7 @@ MATCH static void func_801F2DE0(void) {
             address = column_offset << 3;
             col++;
             slot_offset                          = address + offset;
-            address                              = address + base;
+            address                              = address + (uptr)base;
             *(u8**)(D_80142CC4 + slot_offset)    = (u8*)(offset + address);
             *(P_TAG**)(D_80142CC0 + slot_offset) = NULL;
             column_offset += 2;
@@ -164,7 +164,7 @@ MATCH static void func_801F2DE0(void) {
             Area_CellSetTexture(texture, &cells[g_GfxBufferIndex]);
 
             /* This draw buffer's packet of the pair. */
-            prim                      = (POLY_FT4*)(g_GfxBufferIndex * sizeof(POLY_FT4) + (u32)cells);
+            prim                      = (POLY_FT4*)(g_GfxBufferIndex * sizeof(POLY_FT4) + (uptr)cells);
             *(long*)&prim->x0         = *(long*)D_1F800034;
             g_ScratchPadVectors[1].vx = (ux = g_ScratchPadVectors[0].vx) + 0x80;
             D_1F80001C.vy = uy = g_ScratchPadVectors[0].vy;
@@ -271,7 +271,7 @@ MATCH static void Area_DesertMapSkyFollow(void) {
     if (g_AreaGridActorCount < 0x28) {
         count                   = g_AreaGridActorCount;
         g_AreaGridActorCount    = count + 1;
-        g_AreaGridActors[count] = (s32)g_Self;
+        g_AreaGridActors[count] = (sptr)g_Self;
     }
 
     if (g_AreaSceneMode == 2) {

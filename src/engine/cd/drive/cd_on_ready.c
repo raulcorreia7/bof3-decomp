@@ -44,16 +44,16 @@ MATCH void CD_OnReady(u8 status, u8* result) {
 
         transfer_size = g_EmiBytesLeft;
         if (transfer_size > EMI_SECTOR_SIZE) {
-            pending                                 = transfer_size - EMI_SECTOR_SIZE;
-            g_EmiBytesLeft                          = pending;
-            ((u32*)&g_EmiStream.state)[0x21 + slot] = EMI_SECTOR_SIZE;
+            pending        = transfer_size - EMI_SECTOR_SIZE;
+            g_EmiBytesLeft = pending;
+            FAKE_PSX_EXPR(((u32*)&g_EmiStream.state)[0x21 + slot], g_EmiRingSizes[slot]) = EMI_SECTOR_SIZE;
         } else {
-            ((u32*)&g_EmiStream.state)[0x21 + slot] = transfer_size;
-            g_EmiBytesLeft                          = 0;
+            FAKE_PSX_EXPR(((u32*)&g_EmiStream.state)[0x21 + slot], g_EmiRingSizes[slot]) = transfer_size;
+            g_EmiBytesLeft                                                               = 0;
         }
 
-        CdGetSector((void*)(g_EmiRingBase + (g_EmiRingSlot << 11)), 0x200);
-        if ((g_EmiStream.step == 0) && ((g_EmiFirstWord != *(u32*)((g_EmiRingSlot << 11) + g_EmiRingBase)) ||
+        CdGetSector(MEM_PTR(void, g_EmiRingBase + (g_EmiRingSlot << 11)), 0x200);
+        if ((g_EmiStream.step == 0) && ((g_EmiFirstWord != *MEM_PTR(u32, (g_EmiRingSlot << 11) + g_EmiRingBase)) ||
                                         (g_EmiStartSector != g_EmiSectorCursor))) {
             g_EmiReadStatus   = 1;
             g_EmiStream.state = 0;

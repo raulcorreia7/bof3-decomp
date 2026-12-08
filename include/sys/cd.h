@@ -31,7 +31,7 @@ typedef enum CDState {
 #define CD_STATE_COUNT  9
 
 /* The loader's step counter, a word in the bank mapped at 0x80140000 (EMI_VABLoadBody, EMI_LoadSE, EMI_LoadSequence). */
-#define EMI_LOADER_STEP (*(volatile u32*)(D_80140000 + 0x646C))
+#define EMI_LOADER_STEP FAKE_PSX_EXPR(*(volatile u32*)(D_80140000 + 0x646C), g_EmiStream.step)
 
 /* The load in flight: the disc sector it reads from, then its TOC row with `size` counting down. */
 typedef struct EMIActiveLoad {
@@ -105,6 +105,12 @@ ASSERT_SIZE(EMIStream, 0x50);
 
 /* D_80146450 */
 extern EMIStream g_EmiStream;
+/* D_801464B8 */
+extern u32       g_EmiRingHandlers[24];
+/* D_80146518 */
+extern u32       g_EmiRingSizes[24];
+/* D_80146778 */
+extern CdlLOC    g_EmiSeekTarget;
 
 /* The EMI loader control block, immediately after g_SndXA. */
 typedef struct EmiLoaderState {
@@ -143,7 +149,7 @@ ASSERT_SIZE(EmiVRAMLoader, 0x14);
 /* The EXE-side stream entry points are registry rows (EMI_Ldr*). */
 
 /* D_80146468 */
-extern volatile u32 g_EmiRequestedSlotId;
+FAKE_ALIAS_DECL(volatile u32 g_EmiRequestedSlotId);
 
 /* Disc/read-side helpers. */
 /* Loads the archive of the requested BGM selection when it differs from the active one, then starts its cue. */

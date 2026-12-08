@@ -116,7 +116,7 @@ typedef struct FieldMode {
     u8           wait;          /* 0x07 shared wait countdown */
     u16          value;         /* 0x08 copied into the record's 0x7C */
     u16          slide_counter; /* 0x0A lowered by 2 per step (func_801F3B9C) */
-    u32          index;         /* 0x0C slot index passed to the selector */
+    uptr         index;         /* 0x0C slot index passed to the selector */
     u8           pad_10[2];
     PanelCounter step; /* 0x12 */
     PanelCounter mode; /* 0x13 panel mode */
@@ -302,11 +302,11 @@ extern GameState g_Game;
 
 /* FAKE: the members of g_Game as globals of their own. A function that touches one of them beside other globals
  * matches only when the compiler sees a separate symbol for it, and some sites read it through another width. */
-extern PartyMember  g_BattlePartyBattlers[3];
-extern u8           D_80145E98;
-extern PartyMember* g_GameState;
-extern u8           g_PartySize;
-extern u16          g_GameFlags;
-extern u16          g_AreaWalkFlags;
+FAKE_ALIAS_DECL(PartyMember g_BattlePartyBattlers[3]);
+extern u8 D_80145E98;
+FAKE_ALIAS_DECL(PartyMember* g_GameState);
+FAKE_ALIAS_DECL(u8 g_PartySize);
+FAKE_ALIAS_DECL(u16 g_GameFlags);
+FAKE_ALIAS_DECL(u16 g_AreaWalkFlags);
 
 #endif

@@ -545,7 +545,7 @@ MATCH static u8 Fishing_ShopItemCount(void) {
 /* func_800F6730 */
 MATCH static void Fishing_ShopDrawNeeded(void) {
     s32 i;
-    s32 value;
+    u8* value;
     u8  slot;
     u8  cost;
 
@@ -636,7 +636,7 @@ MATCH static void Fishing_ShopDrawNeededWindow(u16 x, u16 y) {
 MATCH static void Fishing_ShopDrawQuantity(void) {
     u8  slot;
     s32 entry;
-    s32 value;
+    u8* value;
 
     slot = s_ListCursor & FISHING_SHOP_CURSOR_ROW;
     Fishing_ShopDrawQuantityWindow(20, 100);

@@ -276,9 +276,9 @@ extern u8  g_GameStateIndex;
  * before its first include. */
 #ifdef FAKE_DECL_GAME_REQUEST_FLAGS_VOLATILE
 /* D_80143F02 */
-extern volatile u8 g_GameRequestFlags;
+FAKE_ALIAS_DECL(volatile u8 g_GameRequestFlags);
 #else
-extern u8 g_GameRequestFlags;
+FAKE_ALIAS_DECL(u8 g_GameRequestFlags);
 #endif
 
 /* Not volatile: the qualifier changes the generated order in the scena00 drawer. */
@@ -309,13 +309,13 @@ typedef enum UIMode {
 /* D_80143C90 */
 extern u16 g_UIModeLocal;
 /* D_80143F1E */
-extern u8  g_GameEntryMode;
+FAKE_ALIAS_DECL(u8 g_GameEntryMode);
 /* D_80145024 */
 /* D_80145024 */
-extern u8  g_EmiLoadedCharacterIndex;
-extern u8  D_80145025;
+FAKE_ALIAS_DECL(u8 g_EmiLoadedCharacterIndex);
+extern u8 D_80145025;
 /* D_8014502C */
-extern u32 g_BattleCount;
+FAKE_ALIAS_DECL(u32 g_BattleCount);
 extern u16 D_80145A7C;
 
 extern u16          D_80145ACE;

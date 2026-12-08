@@ -331,9 +331,9 @@ static inline s32 Area_StepIntoTrigger(s32 x, s32 y, s32 first_row) {
 /* Write the actor index of `record` (its distance from the actor table `base`) in script variable 3 as its own block; `part` and `step` are the caller's pinned temporaries. */
 #define AREA_WRITE_SCRIPT_RECORD_INDEX(record, base, part, step) \
     do {                                                         \
-        (record) = (Actor*)((s32)(record) - (base));             \
-        (part)   = ((s32)(record) << 3) - (s32)(record);         \
-        (part)   = ((part) << 2) - (s32)(record);                \
+        (record) = (Actor*)((sptr)(record) - (base));            \
+        (part)   = ((sptr)(record) << 3) - (sptr)(record);       \
+        (part)   = ((part) << 2) - (sptr)(record);               \
         (step)   = ((part) << 9) - (part);                       \
         (part)   = (step) << 18;                                 \
         (step)   = -((step) + (part));                           \

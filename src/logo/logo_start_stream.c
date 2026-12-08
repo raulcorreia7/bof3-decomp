@@ -12,7 +12,7 @@ MATCH s32 Logo_StartStream(u32 disc_lba) {
     DecDCTReset(0);
     DecDCToutCallback(Logo_DecodeSlice);
     mode = CdlModeStream | CdlModeSpeed | CdlModeRT | CdlModeSF;
-    StSetRing((u32*)D_801EB448, 15);
+    StSetRing(MEM_PTR(u32, D_801EB448), 15);
     StSetStream(1, 1, 0x0FFFFFFF, 0, 0);
     D_801EB474 = 1;
     D_801EB475 = 1;

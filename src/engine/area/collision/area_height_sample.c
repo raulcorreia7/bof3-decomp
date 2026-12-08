@@ -49,7 +49,7 @@ MATCH s16 Area_HeightSample(s32 x, s32 y) {
     column_offset = column * 4;
     row_cells     = (uptr)((u8*)AREA_MAP_CELLS + row_start * 4);
     cell          = (u32*)(column_offset + row_cells);
-    heights       = (s8*)(g_AreaMapBundle.height_offset * 4 + (s32)(column + bundle)) + row_start;
+    heights       = (s8*)(g_AreaMapBundle.height_offset * 4 + (sptr)(column + bundle)) + row_start;
     if (!((x | y) & HALF_MASK)) {
         lift    = heights[0] * g_AreaHeightOffsetEnabled;
         corners = cell[0];
@@ -153,7 +153,7 @@ MATCH s32 Area_HeightGet(s32 x, s32 y, u8 mode) {
     column_offset = column * 4;
     row_cells     = (uptr)((u8*)AREA_MAP_CELLS + row_start * 4);
     cell          = (u32*)(column_offset + row_cells);
-    heights       = (s8*)(g_AreaMapBundle.height_offset * 4 + (s32)(column + bundle)) + row_start;
+    heights       = (s8*)(g_AreaMapBundle.height_offset * 4 + (sptr)(column + bundle)) + row_start;
     if (!((x | y) & HALF_MASK)) {
         g_ScratchPad.cells.bytes[0] = 0;
         lift                        = heights[0] * g_AreaHeightOffsetEnabled;
