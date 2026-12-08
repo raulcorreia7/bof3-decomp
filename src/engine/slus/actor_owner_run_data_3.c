@@ -178,7 +178,7 @@ const s32 D_80181CA8[30][2] = {
 
 /* Stride 2 at [character_id * 2] in func_801E1BA8, and byte runs at fixed offsets from 0x18 in the same function. needs: type, the run table. */
 /* D_80181D98 */
-const u8 s_LoaderRecordBytes[168] = {
+const u8 s_LoaderSceneBytes[168] = {
     0x03, 0x1E, 0x03, 0x1E, 0x08, 0x32, 0x03, 0x1E, 0x03, 0x32, 0x03, 0x32, 0x03, 0x1E, 0x03, 0x32, 0x03, 0x2C, 0x03,
     0x1E, 0x03, 0x1E, 0x00, 0x00, 0x13, 0x01, 0x03, 0xFF, 0x01, 0x02, 0x13, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01,
     0x3A, 0xFF, 0x00, 0x00, 0x00, 0x00, 0x64, 0x08, 0x01, 0x13, 0x00, 0x00, 0x00, 0x00, 0x7F, 0x08, 0x01, 0x7E, 0x00,
@@ -191,21 +191,21 @@ const u8 s_LoaderRecordBytes[168] = {
 };
 
 const ScriptList D_80181E40[15] = {
-    {s_LoaderRecordBytes + 0x18, 1},
-    {s_LoaderRecordBytes + 0x24, 1},
-    {s_LoaderRecordBytes + 0x2C, 1},
-    {s_LoaderRecordBytes + 0x34, 1},
-    {s_LoaderRecordBytes + 0x3C, 1},
-    {s_LoaderRecordBytes + 0x44, 3},
-    {s_LoaderRecordBytes + 0x50, 2},
-    {s_LoaderRecordBytes + 0x5C, 1},
-    {s_LoaderRecordBytes + 0x64, 1},
-    {s_LoaderRecordBytes + 0x6C, 1},
-    {s_LoaderRecordBytes + 0x74, 2},
-    {s_LoaderRecordBytes + 0x80, 2},
-    {s_LoaderRecordBytes + 0x8C, 2},
-    {s_LoaderRecordBytes + 0x98, 1},
-    {s_LoaderRecordBytes + 0xA0, 1},
+    {s_LoaderSceneBytes + 0x18, 1},
+    {s_LoaderSceneBytes + 0x24, 1},
+    {s_LoaderSceneBytes + 0x2C, 1},
+    {s_LoaderSceneBytes + 0x34, 1},
+    {s_LoaderSceneBytes + 0x3C, 1},
+    {s_LoaderSceneBytes + 0x44, 3},
+    {s_LoaderSceneBytes + 0x50, 2},
+    {s_LoaderSceneBytes + 0x5C, 1},
+    {s_LoaderSceneBytes + 0x64, 1},
+    {s_LoaderSceneBytes + 0x6C, 1},
+    {s_LoaderSceneBytes + 0x74, 2},
+    {s_LoaderSceneBytes + 0x80, 2},
+    {s_LoaderSceneBytes + 0x8C, 2},
+    {s_LoaderSceneBytes + 0x98, 1},
+    {s_LoaderSceneBytes + 0xA0, 1},
 };
 
 /* Selection rows indexed by id; SND_BGMRequest compares the halfword and SND_BGMPlay reads the two bytes (g_SelectionSepSlots, g_SelectionSequences). */

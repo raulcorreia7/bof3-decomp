@@ -630,7 +630,7 @@ Area_IsWithinReach = { addr = 0x801C7498, type = "func", source = "tests two pos
 Area_CheckReach = { addr = 0x801C7518, type = "func", source = "Tests whether a fixed-point map position is within the given cell reach" }
 Area_CanStepBetween = { addr = 0x801C7608, type = "func", source = "tests the cell width classes along a segment" }
 Area_CanWalkBetween = { addr = 0x801C7824, type = "func", source = "walks from one cell to the other by steps through Area_CanStepBetween" }
-Game_BattleStartScripted = { addr = 0x801C7A54, type = "func", source = "Starts a scripted battle: stores mode_byte in g_BattleEncounter, sets D_80145E91 to 5 and copies the first byte of s_BattleModeRecords[mode_byte * 4] to g_BattleOptions." }
+Game_BattleStartScripted = { addr = 0x801C7A54, type = "func", source = "Starts a scripted battle: stores mode_byte in g_BattleEncounter, sets D_80145E91 to 5 and copies the first byte of s_BattleEncounters[mode_byte * 4] to g_BattleOptions." }
 s_PaletteFadeCounts = { addr = 0x801C7AC0, size = 0x8, source = "Colour count of a palette fade by palette table index; Actor_PaletteFadesApply shifts the entry left by 4." }
 s_PaletteFadeDivisors = { addr = 0x801C7AC8, size = 0x8, source = "Divisor of each colour step of a palette fade by palette table index, read by Actor_PaletteFadesApply." }
 s_PaletteFadeScales = { addr = 0x801C7AD0, size = 0x8, source = "Scale of each colour step of a palette fade by palette table index, read by Actor_PaletteFadesApply." }
@@ -791,9 +791,9 @@ s_EncounterOriginNudges = { addr = 0x801CD740, size = 0x30, source = "Area_Encou
 s_EncounterSpawnChances = { addr = 0x801CD770, size = 0x8, source = "Chance per slot; Area_EncounterRollEnemies keeps an entity when its random roll is within the entry." }
 g_CameraEncounterOffsets = { addr = 0x801CD778, size = 0x14, source = "Camera_SetEncounter reads the x and y offset of the encounter mode" }
 D_801CD77A = { addr = 0x801CD77A, size = 0x1, alias = true, source = "View of a record member; the row names the address the link reads, not a second object." }
-s_BattleModeRecords = { addr = 0x801CD78C, size = 0xE0, source = "Four bytes per battle mode: the first is the battle options byte, and the seed is read by Game_BattleStartScripted and func_801BFE34." }
-D_801CD78D = { addr = 0x801CD78D, size = 0x1, alias = true, source = "A column of s_BattleModeRecords: func_801BFE34 reads every fourth byte as the work mode." }
-D_801CD78F = { addr = 0x801CD78F, size = 0x1, alias = true, source = "A column of s_BattleModeRecords: Game_BattleLoadArchive reads every fourth byte as a g_BossArchiveSlots index." }
+s_BattleEncounters = { addr = 0x801CD78C, size = 0xE0, source = "Four bytes per battle mode: the first is the battle options byte, and the seed is read by Game_BattleStartScripted and func_801BFE34." }
+D_801CD78D = { addr = 0x801CD78D, size = 0x1, alias = true, source = "A column of s_BattleEncounters: func_801BFE34 reads every fourth byte as the work mode." }
+D_801CD78F = { addr = 0x801CD78F, size = 0x1, alias = true, source = "A column of s_BattleEncounters: Game_BattleLoadArchive reads every fourth byte as a g_BossArchiveSlots index." }
 g_BossArchiveSlots = { addr = 0x801CD86C, size = 0x54, source = "The 42 archive slots Game_BattleLoadArchive selects through g_Battle.encounter." }
 D_801CD8C0 = { addr = 0x801CD8C0, size = 0x4, source = "The number of enemies Area_EncounterBuild rolled for the current battle; Area_EncounterPlaceEnemies spaces that many." }
 D_801CD8C4 = { addr = 0x801CD8C4, size = 0x4, source = "The index of the next enemy slot Area_EncounterPlaceEnemies fills." }

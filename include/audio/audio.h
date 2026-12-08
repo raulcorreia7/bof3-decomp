@@ -84,7 +84,7 @@ typedef struct SndSEDispatchState {
     u16 pad_1A;         /* 0x1A */
     s16 use_volume;     /* 0x1C - g_SndSEUseVolume */
     u8  pad_1E[0x0E];   /* 0x1E */
-    u16 record_index;   /* 0x2C - g_SndSERecord */
+    u16 se_index;       /* 0x2C - g_SndSERecord */
     u16 pad_2E;         /* 0x2E */
     u16 bank;           /* 0x30 - g_SndSEBank */
     u8  pad_32[0x12];   /* 0x32 */
@@ -92,7 +92,7 @@ typedef struct SndSEDispatchState {
 
 ASSERT_OFFSET(SndSEDispatchState, alias_bank, 0x08);
 ASSERT_OFFSET(SndSEDispatchState, last_voice, 0x18);
-ASSERT_OFFSET(SndSEDispatchState, record_index, 0x2C);
+ASSERT_OFFSET(SndSEDispatchState, se_index, 0x2C);
 ASSERT_OFFSET(SndSEDispatchState, bank, 0x30);
 ASSERT_SIZE(SndSEDispatchState, 0x44);
 

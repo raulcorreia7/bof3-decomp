@@ -276,7 +276,7 @@ typedef struct Enemy {
     u16         zenny;
     u16         exp;
     u16         level;
-    u16         scene_record_id; /* +0x16: the scene record Area_SceneSelectRecord selects for the enemy */
+    u16         scene_id; /* +0x16: the scene record Area_SceneSelectRecord selects for the enemy */
     u8          initial_skills[ENEMY_SKILL_COUNT];
     u16         hp;
     u16         ap;
@@ -302,7 +302,7 @@ ASSERT_OFFSET(Enemy, event_flags, 0x0E);
 ASSERT_OFFSET(Enemy, zenny, 0x10);
 ASSERT_OFFSET(Enemy, exp, 0x12);
 ASSERT_OFFSET(Enemy, level, 0x14);
-ASSERT_OFFSET(Enemy, scene_record_id, 0x16);
+ASSERT_OFFSET(Enemy, scene_id, 0x16);
 ASSERT_OFFSET(Enemy, initial_skills, 0x18);
 ASSERT_OFFSET(Enemy, hp, 0x20);
 ASSERT_OFFSET(Enemy, ap, 0x22);

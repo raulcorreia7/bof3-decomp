@@ -173,10 +173,10 @@ ASSERT_SIZE(ActorTail, 0x04);
 
 typedef union ActorRole {
     u8 value;
-    u8 cloud_layer;     /* the world-map cloud layer; two less is its texture row */
-    u8 actor_slot;      /* the g_SpawnedActors row a helper actor was spawned in */
-    u8 party_index;     /* the party row the actor follows */
-    u8 scene_record_id; /* the scene record Area_SceneSelectRecord selects */
+    u8 cloud_layer; /* the world-map cloud layer; two less is its texture row */
+    u8 actor_slot;  /* the g_SpawnedActors row a helper actor was spawned in */
+    u8 party_index; /* the party row the actor follows */
+    u8 scene_id;    /* the scene record Area_SceneSelectRecord selects */
     u8 facing;
     u8 scene_event_flag;
     u8 turn_delta;

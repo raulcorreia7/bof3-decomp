@@ -33,7 +33,7 @@ MATCH void Actor_RockUpdate(void) {
 MATCH void Actor_RockStart(void) {
     Actor* work;
 
-    Area_SceneSelectRecord(SELF(Actor)->param.scene_record_id);
+    Area_SceneSelectRecord(SELF(Actor)->param.scene_id);
     Actor_RockClaimCell();
     SELF(Actor)->draw_layer   = 6;
     SELF(Actor)->scale_flag   = 1;

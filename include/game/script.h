@@ -53,9 +53,9 @@ extern u32 g_ScriptVarsWord;
 typedef union {
     u8  bytes[4];
     u32 word;
-} ScriptVarsRecord;
+} ScriptVars;
 
-ASSERT_SIZE(ScriptVarsRecord, 0x4);
+ASSERT_SIZE(ScriptVars, 0x4);
 
 /* The script variable that holds the scene's choice. */
 #define SCRIPT_VAR_CHOICE 0

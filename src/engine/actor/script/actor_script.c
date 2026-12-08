@@ -77,7 +77,7 @@ MATCH void Script_Begin(s32 script_index, s32 position) {
         }
         entry = D_80181C7C[SELF(Actor)->angle.x];
         entry = (const ScriptEntry*)((sptr)entry + (script_index & 0x7F) * 4);
-        Area_SceneSelectRecord(entry->scene_record);
+        Area_SceneSelectRecord(entry->scene_id);
         SELF(Actor)->script_record = entry->script_record;
         SELF(Actor)->mirror        = entry->mirror;
     } else {

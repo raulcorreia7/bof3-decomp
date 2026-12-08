@@ -696,7 +696,7 @@ MATCH void Fishing_LureCast(void) {
     SELF(FishingState)->state_2A    = 0;
     SELF(FishingState)->counter_48  = 1;
 
-    Area_SceneSelectRecord(g_FishingLureRow->scene_record_id);
+    Area_SceneSelectRecord(g_FishingLureRow->scene_id);
     Script_Select(1);
     index = Actor_FindFreeSpawned() & BYTE_MASK;
     if (index != GAME_NONE) {

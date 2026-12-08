@@ -447,7 +447,7 @@ extern u8        D_801CD584[56];
 /* D_801CD770 */
 extern u8        s_EncounterSpawnChances[8];
 /* D_801CD78C */
-extern u8        s_BattleModeRecords[224];
+extern u8        s_BattleEncounters[224];
 extern u8        D_801CD78D[];
 extern u8        D_801CD78F[];
 extern u16       g_BossArchiveSlots[42];
