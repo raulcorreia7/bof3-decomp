@@ -34,7 +34,9 @@ MATCH void Party_CellWalkMove(void) {
     Actor* work;
 
     if (SELF(Actor)->timer == 0) {
-        if (Area_CellTestCorners(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, SELF(Actor)->voice_flags.scene_flag, 0xD0, 0) & BYTE_MASK) {
+        if (Area_CellTestCorners(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed,
+                                 SELF(Actor)->voice_flags.scene_flag, 0xD0, 0) &
+            BYTE_MASK) {
             Party_CellWalkEnd();
             return;
         }
@@ -139,7 +141,8 @@ loop_top:
             index_copy = iter * 2 + 1;
             px         = &g_FacingStepOffsets[(index_copy & BYTE_MASK)].x;
             py         = &g_FacingStepY[(index_copy & BYTE_MASK) * 2];
-            if ((Party_CanClimbStep(SELF(Actor)->pos.x.fixed + *px, SELF(Actor)->pos.y.fixed + *py, &vals[found], 1) & BYTE_MASK) != 0u) {
+            if ((Party_CanClimbStep(SELF(Actor)->pos.x.fixed + *px, SELF(Actor)->pos.y.fixed + *py, &vals[found], 1) &
+                 BYTE_MASK) != 0u) {
                 found++;
             }
             if (found == 2) {
@@ -163,7 +166,8 @@ MATCH static bool Party_CanClimbStep(s32 pos_x, s32 pos_y, s16* distance_out, s3
 
     climb         = Area_HeightReadStep(pos_x, pos_y, probe_mode & BYTE_MASK);
     *distance_out = climb;
-    if (g_ScratchPad.cells.bytes[0] != 0 && climb >= 0x41 && COORD_INT(SELF(Actor)->pos.z) < Area_HeightRead(pos_x, pos_y)) {
+    if (g_ScratchPad.cells.bytes[0] != 0 && climb >= 0x41 &&
+        COORD_INT(SELF(Actor)->pos.z) < Area_HeightRead(pos_x, pos_y)) {
         return 0;
     }
     *distance_out = Area_HeightRead(pos_x, pos_y);

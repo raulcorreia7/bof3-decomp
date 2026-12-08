@@ -167,7 +167,9 @@ MATCH void func_801A3080(Actor* actor, u8 facing) {
         return;
     }
     if (work->vel.x + work->vel.y != 0) {
-        rise = Area_HeightSample(work->pos.x.fixed + g_FacingStepOffsets[(u8)facing].x, work->pos.y.fixed + g_FacingStepOffsets[(u8)facing].y) - COORD_INT(SELF(Actor)->pos.z);
+        rise = Area_HeightSample(work->pos.x.fixed + g_FacingStepOffsets[(u8)facing].x,
+                                 work->pos.y.fixed + g_FacingStepOffsets[(u8)facing].y) -
+               COORD_INT(SELF(Actor)->pos.z);
         if (facing & 2) {
             slope                = rise;
             SELF(Actor)->angle.x = 0;
@@ -202,7 +204,7 @@ MATCH void func_801A3080(Actor* actor, u8 facing) {
         return;
     }
     g_ActorTurnRamps[n].delta.x = g_ActorTurnRamps[n].delta.y = g_ActorTurnRamps[n].delta.z = 0;
-    SELF(Actor)->angle.z                                                                    = g_ActorFacingAngles[(u8)facing];
+    SELF(Actor)->angle.z = g_ActorFacingAngles[(u8)facing];
 }
 
 /* func_801A3410 */

@@ -11,7 +11,8 @@ MATCH static void Scene_DrawScanBar(ScanBar* bar) {
     poly   = (POLY_G4*)g_GfxPrimCursor;
     SetPolyG4(poly);
     SetSemiTrans(poly, 0);
-    setXY4(poly, 0, bar->y - bar->half_height - parity, 320, bar->y - bar->half_height - parity, 0, bar->y, 320, bar->y);
+    setXY4(poly, 0, bar->y - bar->half_height - parity, 320, bar->y - bar->half_height - parity, 0, bar->y, 320,
+           bar->y);
     setRGB0(poly, 0, 0, 0);
     setRGB1(poly, 0, 0, 0);
     setRGB2(poly, 128, 0, 0);
@@ -21,7 +22,8 @@ MATCH static void Scene_DrawScanBar(ScanBar* bar) {
     poly = (POLY_G4*)g_GfxPrimCursor;
     SetPolyG4(poly);
     SetSemiTrans(poly, 0);
-    setXY4(poly, 0, bar->y, 320, bar->y, 0, bar->y + (bar->half_height + parity), 320, bar->y + (bar->half_height + parity));
+    setXY4(poly, 0, bar->y, 320, bar->y, 0, bar->y + (bar->half_height + parity), 320,
+           bar->y + (bar->half_height + parity));
     setRGB0(poly, 128, 0, 0);
     setRGB1(poly, 128, 0, 0);
     setRGB2(poly, 0, 0, 0);

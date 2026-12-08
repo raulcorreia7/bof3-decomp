@@ -256,12 +256,15 @@ MATCH static void BMagic_DrainOrbDraw(void) {
             case 2:
                 g_ScratchPad.cells.halves[4] = s_BMagicDrainOrbBrightPulse[g_ScratchPad.cells.halves[6]];
                 if (g_ScratchPad.cells.halves[6] < 8) {
-                    g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[7] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[6] << 8), ring * 3 + 4);
+                    g_ScratchPad.cells.halves[0] =
+                        g_ScratchPad.cells.halves[7] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[6] << 8), ring * 3 + 4);
                 } else {
-                    g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[7] + ((rsin(g_ScratchPad.cells.halves[6] << 8) << 2) >> 12);
+                    g_ScratchPad.cells.halves[0] =
+                        g_ScratchPad.cells.halves[7] + ((rsin(g_ScratchPad.cells.halves[6] << 8) << 2) >> 12);
                 }
                 /* FAKE: a volatile read keeps this arm apart from case 3's equal arm, which cross-jumping merges; best pure C 2 opcode hunks. */
-                hit = SELF(PartyMember)->header.mode != 0 ? ring < FAKE_VOLATILE(u8, SELF(PartyMember)->arg.count) : SELF(PartyMember)->arg.count < ring;
+                hit = SELF(PartyMember)->header.mode != 0 ? ring < FAKE_VOLATILE(u8, SELF(PartyMember)->arg.count)
+                                                          : SELF(PartyMember)->arg.count < ring;
                 if (hit) {
                     g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[7];
                     g_ScratchPad.cells.halves[4] = s_BMagicDrainOrbDimPulse[g_ScratchPad.cells.halves[6]];
@@ -270,11 +273,14 @@ MATCH static void BMagic_DrainOrbDraw(void) {
             case 3:
                 g_ScratchPad.cells.halves[4] = s_BMagicDrainOrbBrightPulse[g_ScratchPad.cells.halves[6]];
                 if (g_ScratchPad.cells.halves[6] < 8) {
-                    g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[7] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[6] << 8), ring * 3 + 4);
+                    g_ScratchPad.cells.halves[0] =
+                        g_ScratchPad.cells.halves[7] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[6] << 8), ring * 3 + 4);
                 } else {
-                    g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[7] + ((rsin(g_ScratchPad.cells.halves[6] << 8) << 2) >> 12);
+                    g_ScratchPad.cells.halves[0] =
+                        g_ScratchPad.cells.halves[7] + ((rsin(g_ScratchPad.cells.halves[6] << 8) << 2) >> 12);
                 }
-                hit = SELF(PartyMember)->header.mode == 0 ? ring < SELF(PartyMember)->arg.count : SELF(PartyMember)->arg.count < ring;
+                hit = SELF(PartyMember)->header.mode == 0 ? ring < SELF(PartyMember)->arg.count
+                                                          : SELF(PartyMember)->arg.count < ring;
                 if (hit) {
                     g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[7];
                     g_ScratchPad.cells.halves[4] = s_BMagicDrainOrbDimPulse[g_ScratchPad.cells.halves[6]];
@@ -282,7 +288,8 @@ MATCH static void BMagic_DrainOrbDraw(void) {
                 break;
             default:
                 g_ScratchPad.cells.halves[4] = s_BMagicDrainOrbDimPulse[g_ScratchPad.cells.halves[6]];
-                g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[7] + ((rsin(g_ScratchPad.cells.halves[6] << 8) << 2) >> 12);
+                g_ScratchPad.cells.halves[0] =
+                    g_ScratchPad.cells.halves[7] + ((rsin(g_ScratchPad.cells.halves[6] << 8) << 2) >> 12);
                 break;
         }
         g_ScratchPadVectors[1].vx = sway.vx + FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]);
@@ -306,12 +313,17 @@ MATCH static void BMagic_DrainOrbDraw(void) {
             g_ScratchPadVectors[3].vz = g_ScratchPad.cells.halves[3];
             prim                      = GFX_CURSOR(POLY_G4);
             SetPolyG4(prim);
-            setRGB0(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[4] / 3, g_ScratchPad.cells.halves[4] / 2);
-            setRGB1(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[4] / 3, g_ScratchPad.cells.halves[4] / 2);
-            setRGB2(prim, g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[5] / 3, g_ScratchPad.cells.halves[5] / 2);
-            setRGB3(prim, g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[5] / 3, g_ScratchPad.cells.halves[5] / 2);
-            RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
-                          &p, &flag);
+            setRGB0(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[4] / 3,
+                    g_ScratchPad.cells.halves[4] / 2);
+            setRGB1(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[4] / 3,
+                    g_ScratchPad.cells.halves[4] / 2);
+            setRGB2(prim, g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[5] / 3,
+                    g_ScratchPad.cells.halves[5] / 2);
+            setRGB3(prim, g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[5] / 3,
+                    g_ScratchPad.cells.halves[5] / 2);
+            RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                          &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2,
+                          (long*)&prim->x3, &p, &flag);
             Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 0, sizeof(POLY_G4));
         }
     }
@@ -438,10 +450,12 @@ MATCH static void BMagic_DrainOrbDrawDisc(void) {
         g_ScratchPadVectors[0].vy = 0;
         g_ScratchPadVectors[1].vx = g_ScratchPadVectors[2].vx;
         g_ScratchPadVectors[1].vy = g_ScratchPadVectors[2].vy;
-        setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.halves[0]), FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.halves[0]), 0);
+        setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.halves[0]),
+                  FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.halves[0]), 0);
         g_ScratchPadVectors[1].vz = 0;
         g_ScratchPadVectors[0].vz = 0;
-        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
+                      (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
         shade                        = s_BMagicDrainDiscShades[SELF(PartyMember)->timer & 0xF];
         g_ScratchPad.cells.halves[4] = shade;
         setRGB0(prim, shade, 240, 240);
@@ -455,13 +469,16 @@ MATCH static void BMagic_DrainOrbDrawDisc(void) {
 }
 
 /* D_801F02A4 */
-Callback g_BMagicEffectModeHandlers[4] = {BMagic_DrainOrbATask, BMagic_DrainOrbRun, BMagic_DrainOrbDiscRun, BMagic_DrainOrbDiscRun_801EFE00};
+Callback g_BMagicEffectModeHandlers[4] = {BMagic_DrainOrbATask, BMagic_DrainOrbRun, BMagic_DrainOrbDiscRun,
+                                          BMagic_DrainOrbDiscRun_801EFE00};
 
 /* D_801F02B4 */
-static Callback s_BMagicDrainOrbAStepHandlers[5] = {BMagic_DrainOrbAPlace, BMagic_DrainOrbASink, BMagic_DrainOrbARun, BMagic_DrainOrbASignal, BMagic_DrainOrbAEnd};
+static Callback s_BMagicDrainOrbAStepHandlers[5] = {BMagic_DrainOrbAPlace, BMagic_DrainOrbASink, BMagic_DrainOrbARun,
+                                                    BMagic_DrainOrbASignal, BMagic_DrainOrbAEnd};
 
 /* D_801F02C8 */
-static Callback s_BMagicDrainOrbBStepHandlers[5] = {BMagic_DrainOrbBPlace, BMagic_DrainOrbBDrop, BMagic_DrainOrbBRun, BMagic_DrainOrbBWait, BMagic_DrainOrbBEnd};
+static Callback s_BMagicDrainOrbBStepHandlers[5] = {BMagic_DrainOrbBPlace, BMagic_DrainOrbBDrop, BMagic_DrainOrbBRun,
+                                                    BMagic_DrainOrbBWait, BMagic_DrainOrbBEnd};
 
 /* D_801F02DC */
 static s32 s_BMagicDrainOrbBrightPulse[16] = {96, 128, 160, 192, 192, 160, 128, 96, 64, 32, 16, 8, 8, 16, 32, 64};
@@ -470,10 +487,12 @@ static s32 s_BMagicDrainOrbBrightPulse[16] = {96, 128, 160, 192, 192, 160, 128, 
 static s32 s_BMagicDrainOrbDimPulse[16] = {64, 32, 16, 8, 8, 16, 32, 64, 64, 32, 16, 8, 8, 16, 32, 64};
 
 /* D_801F035C */
-static Callback s_BMagicDrainOrbCStepHandlers[4] = {BMagic_DrainOrbCPlace, Effect_CountUpAndStep, BMagic_DrainOrbCWait, BMagic_DrainOrbCEnd};
+static Callback s_BMagicDrainOrbCStepHandlers[4] = {BMagic_DrainOrbCPlace, Effect_CountUpAndStep, BMagic_DrainOrbCWait,
+                                                    BMagic_DrainOrbCEnd};
 
 /* D_801F036C */
-static Callback s_BMagicDrainOrbDiscStepHandlers[4] = {BMagic_DrainOrbDiscPlace, Effect_CountUpAndStep_801EFF08, BMagic_DrainOrbDiscWait, BMagic_DrainOrbDiscEnd};
+static Callback s_BMagicDrainOrbDiscStepHandlers[4] = {BMagic_DrainOrbDiscPlace, Effect_CountUpAndStep_801EFF08,
+                                                       BMagic_DrainOrbDiscWait, BMagic_DrainOrbDiscEnd};
 
 /* D_801F037C */
 static s32 s_BMagicDrainDiscShades[16] = {96, 64, 32, 16, 16, 32, 64, 96, 128, 160, 192, 224, 224, 192, 160, 128};

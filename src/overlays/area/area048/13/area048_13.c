@@ -129,16 +129,19 @@ MATCH void Area_BeamBarrierDrawEnd(s32 x, s32 y, s16 radius, u16 angle) {
 
 /* Draws the two-quad ring segment between two circles in the task colour row. */
 /* func_801F3434 */
-MATCH static void Area_BeamBarrierDrawSides(s16 x1, s16 y1, s16 radius1, u16 angle1, s16 x2, s16 y2, s16 radius2, u16 angle2) {
+MATCH static void Area_BeamBarrierDrawSides(s16 x1, s16 y1, s16 radius1, u16 angle1, s16 x2, s16 y2, s16 radius2,
+                                            u16 angle2) {
     POLY_G4* prim;
 
     prim = GFX_CURSOR(POLY_G4);
     SetPolyG4(prim);
     PSX_SET_SEMI_TRANSPARENT(prim);
-    setXY4(prim, x1, y1, x2, y2, x1 + FIXED_MUL(radius1, rcos(angle1)), y1 + FIXED_MUL(radius1, rsin(angle1)), x2 + FIXED_MUL(radius2, rcos(angle2 + ANGLE_180)),
-           y2 + FIXED_MUL(radius2, rsin(angle2 + ANGLE_180)));
-    setRGB0(prim, D_801F4D5C[SELF(Actor)->vars[3] * 3], D_801F4D5D[SELF(Actor)->vars[3] * 3], D_801F4D5E[SELF(Actor)->vars[3] * 3]);
-    setRGB1(prim, D_801F4D5C[(s16)(SELF(Actor)->vars[3] * 3)], D_801F4D5D[(s16)(SELF(Actor)->vars[3] * 3)], D_801F4D5E[(s16)(SELF(Actor)->vars[3] * 3)]);
+    setXY4(prim, x1, y1, x2, y2, x1 + FIXED_MUL(radius1, rcos(angle1)), y1 + FIXED_MUL(radius1, rsin(angle1)),
+           x2 + FIXED_MUL(radius2, rcos(angle2 + ANGLE_180)), y2 + FIXED_MUL(radius2, rsin(angle2 + ANGLE_180)));
+    setRGB0(prim, D_801F4D5C[SELF(Actor)->vars[3] * 3], D_801F4D5D[SELF(Actor)->vars[3] * 3],
+            D_801F4D5E[SELF(Actor)->vars[3] * 3]);
+    setRGB1(prim, D_801F4D5C[(s16)(SELF(Actor)->vars[3] * 3)], D_801F4D5D[(s16)(SELF(Actor)->vars[3] * 3)],
+            D_801F4D5E[(s16)(SELF(Actor)->vars[3] * 3)]);
     setRGB2(prim, 0, 0, 0);
     setRGB3(prim, 0, 0, 0);
     GFX_AddPrim(GFX_LAYER_EFFECT, sizeof(POLY_G4));
@@ -240,8 +243,9 @@ MATCH static void Area_DoorPairDrawLeaf(u16 angle, s32 pos, s32 variant) {
                 g_ScratchPadVectors[j].vy = D_801F4D94[i][j][1] * 128;
                 g_ScratchPadVectors[j].vz = -(D_801F4D94[i][j][2] * 320);
             }
-            RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
-                          &depth, &flag);
+            RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                          &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2,
+                          (long*)&prim->x3, &depth, &flag);
             word = D_801F4DF4[i][variant & 1];
             if ((word & 0xF80000) == 0) {
                 word |= (((angle >> 5) & 0x38) + 0x50) << 16;
@@ -272,7 +276,8 @@ MATCH void Area_LightColumnStart(void) {
 
 /* func_801F3E38 */
 MATCH void Area_LightColumnWaitLit(void) {
-    if (((COORD_INT(SELF(Actor)->pos.x) == 0) && (SYS_TestFlag(g_SaveData.scene_event_flags, 13) != 0)) || ((COORD_INT(SELF(Actor)->pos.x) != 0) && (D_8014686B != 0))) {
+    if (((COORD_INT(SELF(Actor)->pos.x) == 0) && (SYS_TestFlag(g_SaveData.scene_event_flags, 13) != 0)) ||
+        ((COORD_INT(SELF(Actor)->pos.x) != 0) && (D_8014686B != 0))) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x0D));
         SELF(Actor)->timer = 0;
         SELF(Actor)->header.step += 1;
@@ -292,7 +297,8 @@ MATCH void Area_LightColumnLightUp(void) {
 
 /* func_801F3F98 */
 MATCH void Area_LightColumnLit(void) {
-    if (((COORD_INT(SELF(Actor)->pos.x) == 0) && (SYS_TestFlag(g_SaveData.scene_event_flags, 13) == 0)) || ((COORD_INT(SELF(Actor)->pos.x) != 0) && (D_8014686B == 0))) {
+    if (((COORD_INT(SELF(Actor)->pos.x) == 0) && (SYS_TestFlag(g_SaveData.scene_event_flags, 13) == 0)) ||
+        ((COORD_INT(SELF(Actor)->pos.x) != 0) && (D_8014686B == 0))) {
         SELF(Actor)->timer = 0;
         SELF(Actor)->header.step += 1;
     }

@@ -95,22 +95,26 @@ MATCH void Area_DrawObjectSprite(void) {
                 prim->u0 = cell->u - page_offset * 128 - 1;
                 prim->u1 = prim->u0 + width;
             } else if (mode == 4) {
-                prim->x0 = SELF(Actor)->screen_x + Area_RoundSpriteCoordinate((s8)cell->x * SELF(Actor)->scale.x, SELF(Actor)->scale.x);
+                prim->x0 = SELF(Actor)->screen_x +
+                           Area_RoundSpriteCoordinate((s8)cell->x * SELF(Actor)->scale.x, SELF(Actor)->scale.x);
                 prim->x1 = prim->x0 + Area_RoundSpriteCoordinate(width * SELF(Actor)->scale.x, SELF(Actor)->scale.x);
                 prim->u0 = cell->u - page_offset * 128;
                 prim->u1 = prim->u0 + width - clip_x;
             } else if (mode == 6) {
-                prim->x1 = SELF(Actor)->screen_x - Area_RoundSpriteCoordinate((s8)cell->x * SELF(Actor)->scale.x, SELF(Actor)->scale.x);
+                prim->x1 = SELF(Actor)->screen_x -
+                           Area_RoundSpriteCoordinate((s8)cell->x * SELF(Actor)->scale.x, SELF(Actor)->scale.x);
                 prim->x0 = prim->x1 - Area_RoundSpriteCoordinate(width * SELF(Actor)->scale.x, SELF(Actor)->scale.x);
                 prim->u1 = clip_x + (cell->u - page_offset * 128 - 1);
                 prim->u0 = prim->u1 + width - clip_x;
             } else if (mode == 5) {
-                prim->x0 = SELF(Actor)->screen_x + Area_RoundSpriteCoordinate((s8)cell->x * SELF(Actor)->scale.x, SELF(Actor)->scale.x);
+                prim->x0 = SELF(Actor)->screen_x +
+                           Area_RoundSpriteCoordinate((s8)cell->x * SELF(Actor)->scale.x, SELF(Actor)->scale.x);
                 prim->x1 = prim->x0 + Area_RoundSpriteCoordinate(width * SELF(Actor)->scale.x, SELF(Actor)->scale.x);
                 prim->u1 = clip_x + (cell->u - page_offset * 128 - 1);
                 prim->u0 = prim->u1 + width - clip_x;
             } else if (mode == 7) {
-                prim->x1 = SELF(Actor)->screen_x - Area_RoundSpriteCoordinate((s8)cell->x * SELF(Actor)->scale.x, SELF(Actor)->scale.x);
+                prim->x1 = SELF(Actor)->screen_x -
+                           Area_RoundSpriteCoordinate((s8)cell->x * SELF(Actor)->scale.x, SELF(Actor)->scale.x);
                 prim->x0 = prim->x1 - Area_RoundSpriteCoordinate(width * SELF(Actor)->scale.x, SELF(Actor)->scale.x);
                 prim->u0 = cell->u - page_offset * 128;
                 prim->u1 = prim->u0 + width - clip_x;
@@ -120,26 +124,29 @@ MATCH void Area_DrawObjectSprite(void) {
             prim->u2 = prim->u0;
             prim->u3 = prim->u1;
             if (mode & 0x4) {
-                prim->y0 = SELF(Actor)->screen_y + Area_RoundSpriteCoordinate((s8)cell->y * SELF(Actor)->scale.y, SELF(Actor)->scale.y);
+                prim->y0 = SELF(Actor)->screen_y +
+                           Area_RoundSpriteCoordinate((s8)cell->y * SELF(Actor)->scale.y, SELF(Actor)->scale.y);
                 prim->y2 = prim->y0 + Area_RoundSpriteCoordinate(height * SELF(Actor)->scale.y, SELF(Actor)->scale.y);
             } else {
                 y        = SELF(Actor)->screen_y + (s8)cell->y;
                 prim->y0 = y;
                 prim->y2 = height + y;
             }
-            prim->y1 = prim->y0;
-            prim->y3 = prim->y2;
-            prim->v0 = SELF(Actor)->sheet_row + cell->v;
-            prim->v2 = prim->v0 + height - clip_y;
-            prim->v1 = prim->v0;
-            prim->v3 = prim->v2;
-            tint     = SELF(Actor)->tint.rgb.r - 0x80;
-            prim->r0 = tint;
-            tint     = SELF(Actor)->tint.rgb.g - 0x80;
-            prim->g0 = tint;
-            tint     = SELF(Actor)->tint.rgb.b - 0x80;
-            prim->b0 = tint;
-            tpage = getTPage(SELF(Actor)->palette_8bit ? 1 : 0, SELF(Actor)->tint.rgb.flags, ((SELF(Actor)->sheet_page + page_offset) % 16) << 6, ((SELF(Actor)->sheet_page + page_offset) / 16) << 8);
+            prim->y1    = prim->y0;
+            prim->y3    = prim->y2;
+            prim->v0    = SELF(Actor)->sheet_row + cell->v;
+            prim->v2    = prim->v0 + height - clip_y;
+            prim->v1    = prim->v0;
+            prim->v3    = prim->v2;
+            tint        = SELF(Actor)->tint.rgb.r - 0x80;
+            prim->r0    = tint;
+            tint        = SELF(Actor)->tint.rgb.g - 0x80;
+            prim->g0    = tint;
+            tint        = SELF(Actor)->tint.rgb.b - 0x80;
+            prim->b0    = tint;
+            tpage       = getTPage(SELF(Actor)->palette_8bit ? 1 : 0, SELF(Actor)->tint.rgb.flags,
+                                   ((SELF(Actor)->sheet_page + page_offset) % 16) << 6,
+                                   ((SELF(Actor)->sheet_page + page_offset) / 16) << 8);
             prim->tpage = tpage;
             prim->clut  = clut;
             SetSemiTrans(prim, (SELF(Actor)->header.flags & ACTOR_FLAG_SEMI_TRANSPARENT) != 0);
@@ -209,11 +216,13 @@ MATCH void Area_DrawSpriteCell(s32 mirror, SpriteCell* cell, u16 clut) {
     s32         sprite_mirror = mirror;
     s16         sprite_clut   = clut;
 
-    tpage = getTPage(SELF(Actor)->palette_8bit != PALETTE_TYPE_CELL, SELF(Actor)->tint.rgb.flags, SELF(Actor)->sheet_page << 6, (SELF(Actor)->sheet_page >> 4) << 8);
+    tpage = getTPage(SELF(Actor)->palette_8bit != PALETTE_TYPE_CELL, SELF(Actor)->tint.rgb.flags,
+                     SELF(Actor)->sheet_page << 6, (SELF(Actor)->sheet_page >> 4) << 8);
     GFX_ADD_LAYER_DRAW_MODE(SPAD_CURSOR->draw_layer, tpage);
     sprite = GFX_CURSOR(SPRT);
     SetSprt(sprite);
-    setWH(sprite, g_SpriteSizes[sprite_cell->size & GFX_SPRITE_SIZE_MASK][0], g_SpriteSizes[sprite_cell->size & GFX_SPRITE_SIZE_MASK][1]);
+    setWH(sprite, g_SpriteSizes[sprite_cell->size & GFX_SPRITE_SIZE_MASK][0],
+          g_SpriteSizes[sprite_cell->size & GFX_SPRITE_SIZE_MASK][1]);
     sprite->y0 = SPAD_CURSOR->screen_y + (s8)sprite_cell->y;
     setUV0(sprite, sprite_cell->u, SPAD_CURSOR->sheet_row + sprite_cell->v);
     delta        = SPAD_CURSOR->tint.rgb.r - 0x80;
@@ -330,7 +339,8 @@ MATCH void Area_AddGridActor(void) {
     task->sort_key = sort;
     Actor_ReadValue();
 
-    setVector(&vec, (SELF(Actor)->pos.x.fixed >> 9) - AREA_CELL_ORIGIN, (SELF(Actor)->pos.y.fixed >> 9) - AREA_CELL_ORIGIN, -COORD_INT(SELF(Actor)->pos.z) / 2);
+    setVector(&vec, (SELF(Actor)->pos.x.fixed >> 9) - AREA_CELL_ORIGIN,
+              (SELF(Actor)->pos.y.fixed >> 9) - AREA_CELL_ORIGIN, -COORD_INT(SELF(Actor)->pos.z) / 2);
     rot = RotTransPers(&vec, (s32*)&sxy, &p, &flag);
 
     SELF(Actor)->screen_depth = rot;

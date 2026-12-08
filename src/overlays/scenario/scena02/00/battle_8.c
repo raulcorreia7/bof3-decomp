@@ -33,7 +33,8 @@ MATCH void Scene_RunCourtyardGate(void) {
                 g_ScenarioState.sub_step = 4;
                 SYS_SetFlag(g_SceneFlags, 7);
                 SYS_SetFlag(g_SceneFlags, 0x3E);
-                Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR_COURTYARD, TO_COORD(0x34), TO_COORD(8), AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
+                Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR_COURTYARD, TO_COORD(0x34), TO_COORD(8),
+                                       AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
                 g_GamePrevSelection = 0x1F;
             }
             break;
@@ -71,21 +72,24 @@ MATCH void Scene_RunCourtyardGate(void) {
             break;
         case 8:
             if (g_SaveData.party.order[PARTY_ORDER_FIELD][0] == CHAR_ID_RYU_YOUNG) {
-                if (!SYS_TestFlag(g_SceneFlags, 9) && (u32)((u16)COORD_INT(g_Game.members[0].pos.x) - 4) < 2 && COORD_INT(g_Game.members[0].pos.y) < 5 && g_Game.members[0].script_record == 0x42 &&
+                if (!SYS_TestFlag(g_SceneFlags, 9) && (u32)((u16)COORD_INT(g_Game.members[0].pos.x) - 4) < 2 &&
+                    COORD_INT(g_Game.members[0].pos.y) < 5 && g_Game.members[0].script_record == 0x42 &&
                     g_Game.members[0].facing == FACING_UP) {
                     Game_SetScriptActive();
                     g_ScriptVars[3] = 1;
                     SYS_SetFlag(g_SceneFlags, 9);
                     g_ScenarioState.sub_step = 9;
                 }
-                if (!SYS_TestFlag(g_SceneFlags, 0xA) && (u32)((u16)COORD_INT(g_Game.members[0].pos.x) - 8) < 2 && COORD_INT(g_Game.members[0].pos.y) < 9 && g_Game.members[0].script_record == 0x42 &&
+                if (!SYS_TestFlag(g_SceneFlags, 0xA) && (u32)((u16)COORD_INT(g_Game.members[0].pos.x) - 8) < 2 &&
+                    COORD_INT(g_Game.members[0].pos.y) < 9 && g_Game.members[0].script_record == 0x42 &&
                     g_Game.members[0].facing == FACING_UP) {
                     Game_SetScriptActive();
                     g_ScriptVars[3] = 5;
                     SYS_SetFlag(g_SceneFlags, 0xA);
                     g_ScenarioState.sub_step = 10;
                 }
-                if (!SYS_TestFlag(g_SceneFlags, 0xB) && (u32)((u16)COORD_INT(g_Game.members[0].pos.x) - 0xC) < 2 && COORD_INT(g_Game.members[0].pos.y) < 5 && g_Game.members[0].script_record == 0x42 &&
+                if (!SYS_TestFlag(g_SceneFlags, 0xB) && (u32)((u16)COORD_INT(g_Game.members[0].pos.x) - 0xC) < 2 &&
+                    COORD_INT(g_Game.members[0].pos.y) < 5 && g_Game.members[0].script_record == 0x42 &&
                     g_Game.members[0].facing == FACING_UP) {
                     Game_SetScriptActive();
                     g_ScriptVars[3] = 10;

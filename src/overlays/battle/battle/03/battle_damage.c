@@ -43,7 +43,8 @@ MATCH u32 Battle_ApplyDamage(u8 attacker_slot, u8 target_slot) {
             g_Game.members[target_slot].u.turn.target_flags |= BATTLE_HIT_HP_MAX;
         }
     } else if (ENEMY_COMBATANT(target_slot).hp != 65535) {
-        if ((ENEMY_COMBATANT(target_slot).turn.damage_flags.value & BATTLER_DAMAGE_HURT_REACTION) && ENEMY_COMBATANT(target_slot).hp <= 32767) {
+        if ((ENEMY_COMBATANT(target_slot).turn.damage_flags.value & BATTLER_DAMAGE_HURT_REACTION) &&
+            ENEMY_COMBATANT(target_slot).hp <= 32767) {
             damage = ENEMY_COMBATANT(target_slot).hp;
             Battle_QueueEvent(1, 0, 0, 30, D_801EB075);
             g_BattleMessageState = 1;
@@ -63,13 +64,16 @@ MATCH u32 Battle_ApplyDamage(u8 attacker_slot, u8 target_slot) {
         }
     }
     if (attacker_slot < 3 && g_Game.members[attacker_slot].character_index == 5 && damage != 0) {
-        if (g_Game.members[attacker_slot].chr.equip.weapon == WEAPON_SLEEP_SHELLS && !func_800A3DF8(attacker_slot, target_slot)) {
+        if (g_Game.members[attacker_slot].chr.equip.weapon == WEAPON_SLEEP_SHELLS &&
+            !func_800A3DF8(attacker_slot, target_slot)) {
             Battle_AddStatus(target_slot, STATUS_SLEEPING);
         }
-        if (g_Game.members[attacker_slot].chr.equip.weapon == WEAPON_FLASH_SHELLS && !func_800A3DF8(attacker_slot, target_slot)) {
+        if (g_Game.members[attacker_slot].chr.equip.weapon == WEAPON_FLASH_SHELLS &&
+            !func_800A3DF8(attacker_slot, target_slot)) {
             Battle_AddStatus(target_slot, STATUS_BLIND);
         }
-        if (g_Game.members[attacker_slot].chr.equip.weapon == WEAPON_GAS_SHELLS && !func_800A3DF8(attacker_slot, target_slot)) {
+        if (g_Game.members[attacker_slot].chr.equip.weapon == WEAPON_GAS_SHELLS &&
+            !func_800A3DF8(attacker_slot, target_slot)) {
             Battle_AddStatus(target_slot, STATUS_CONFUSED);
         }
     }
@@ -113,12 +117,14 @@ MATCH s16 Battle_CalcDamage(u8 attacker_slot, u8 target_slot, u16 element_id) {
     }
     damage = Battle_RollBaseDamage(attacker_slot, target_slot, 0);
     if (BATTLER_IS_PLAYER(attacker_slot) && !BATTLER_IS_PLAYER(target_slot)) {
-        if ((g_Game.members[attacker_slot].chr.equip.weapon == WEAPON_DEMONSBANE || g_Game.members[attacker_slot].chr.equip.weapon == WEAPON_HOLY_AVENGER ||
+        if ((g_Game.members[attacker_slot].chr.equip.weapon == WEAPON_DEMONSBANE ||
+             g_Game.members[attacker_slot].chr.equip.weapon == WEAPON_HOLY_AVENGER ||
              g_Game.members[attacker_slot].chr.equip.weapon == WEAPON_ARIES_SPEAR) &&
             ENEMY_COMBATANT(target_slot).enemy_id.byte.family == ENEMY_FAMILY_DEMON) {
             damage *= 2;
         }
-        if ((g_Game.members[attacker_slot].chr.equip.weapon == WEAPON_DRAGON_BLADE || g_Game.members[attacker_slot].chr.equip.weapon == WEAPON_DRAGON_SPEAR ||
+        if ((g_Game.members[attacker_slot].chr.equip.weapon == WEAPON_DRAGON_BLADE ||
+             g_Game.members[attacker_slot].chr.equip.weapon == WEAPON_DRAGON_SPEAR ||
              g_Game.members[attacker_slot].chr.equip.weapon == WEAPON_DRAGONFANG) &&
             ENEMY_COMBATANT(target_slot).enemy_id.byte.family == ENEMY_FAMILY_DRAGON) {
             damage *= 2;
@@ -319,7 +325,8 @@ MATCH static u32 Battle_RollBaseDamage(u8 attacker_slot, u8 target_slot, u8 skip
         if (damage < -0x33)
             band = 8;
         damage <<= 8;
-        damage += (ENEMY_COMBATANT(attacker_slot).level << 8) * (((RANDOM_MOD(2)) + 2) << 8) / (s_BattleDamageBandDivisors[band & BYTE_MASK] << 8);
+        damage += (ENEMY_COMBATANT(attacker_slot).level << 8) * (((RANDOM_MOD(2)) + 2) << 8) /
+                  (s_BattleDamageBandDivisors[band & BYTE_MASK] << 8);
         damage >>= 8;
         damage += RANDOM_MASK(1);
     } else {
@@ -385,10 +392,12 @@ MATCH static u32 Battle_ScaleDamage(u32 unused, u8 battler_index, s32 damage_val
     }
     if ((*scratch & 0x20u) != 0u) {
         if (BATTLER_IS_PLAYER(battler_index)) {
-            damage = (damage * D_801EAFC0[g_Game.members[battler_index].chr.stats.resistances[RES_INDEX_HOLY]]) / PERCENT_FULL;
+            damage = (damage * D_801EAFC0[g_Game.members[battler_index].chr.stats.resistances[RES_INDEX_HOLY]]) /
+                     PERCENT_FULL;
         } else {
-            slot   = battler_index - 3u;
-            damage = (damage * D_801EAFC0[g_BattleEnemyBattlers[slot].stats.resistances[RES_INDEX_HOLY]]) / PERCENT_FULL;
+            slot = battler_index - 3u;
+            damage =
+                (damage * D_801EAFC0[g_BattleEnemyBattlers[slot].stats.resistances[RES_INDEX_HOLY]]) / PERCENT_FULL;
         }
     }
 

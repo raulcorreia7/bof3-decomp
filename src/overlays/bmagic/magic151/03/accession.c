@@ -31,7 +31,8 @@ MATCH void BMagic_AccessionInit(void) {
     text                 = UI_MessageGetText(g_DragonFormMessageIds[g_Battle.dragon_form]);
     SYS_CopyString(D_80149298, text, 8);
     func_801DE560(1, 1, 0, 60, D_80149298);
-    if (g_Battle.dragon_form == 3 || g_Battle.dragon_form == DRAGON_FORM_TIAMAT || g_Battle.dragon_form == DRAGON_FORM_MAMMOTH) {
+    if (g_Battle.dragon_form == 3 || g_Battle.dragon_form == DRAGON_FORM_TIAMAT ||
+        g_Battle.dragon_form == DRAGON_FORM_MAMMOTH) {
         SELF(PartyMember)->header.step += 1;
     }
     if (g_Game.members[g_Battle.target_selector].chr.character_id == CHAR_ID_RYU_YOUNG) {
@@ -94,10 +95,10 @@ MATCH static void BMagic_AccessionCastWait(void) {
         return;
     }
     SELF(PartyMember)->header.flags |= PARTY_MEMBER_FLAG_HANDLER_BUSY;
-    g_Self                             = saved;
-    SELF(PartyMember)->param.timer     = 0;
-    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_ACCESSION) & BYTE_MASK;
-    work                               = SELF(PartyMember);
+    g_Self                         = saved;
+    SELF(PartyMember)->param.timer = 0;
+    slot                           = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_ACCESSION) & BYTE_MASK;
+    work                           = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = BMAGIC_ACCESSION_EFFECT_SEQUENCE;
     g_BattleEffects[slot].target.party = work;
     SELF(PartyMember)->sub.sub_step += 1;
@@ -133,7 +134,8 @@ MATCH static void BMagic_AccessionSoloShow(void) {
         saved  = SELF(PartyMember);
         g_Self = &g_Game.members[g_Battle.active_battler];
         GFX_PaletteFreeFadeTarget(g_Self);
-        s_BattleBattlerTemplates[g_Battle.active_battler].clut_select = g_Game.members[g_Battle.active_battler].clut_select;
+        s_BattleBattlerTemplates[g_Battle.active_battler].clut_select =
+            g_Game.members[g_Battle.active_battler].clut_select;
         GFX_PaletteLoad((SELF(PartyMember)->slot << 6) + BATTLE_ACTION_BLOCK_TABLE, g_Battle.dragon_palette);
         Battle_StartStatusFade(g_Game.members[g_Battle.active_battler].chr.status);
         GFX_PaletteUploadRows();
@@ -216,10 +218,10 @@ MATCH static void BMagic_AccessionMerge(void) {
     COORD_INT(g_Game.members[0].pos.z) = Area_HeightSample(g_EncounterOriginX, g_EncounterOriginY);
     D_801EC364                         = g_EncounterOriginX;
     D_801EC368                         = g_EncounterOriginY;
-    D_801EC36C                         = TO_COORD(Area_HeightSample(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed));
-    g_Game.members[1].header.flags     = 0;
-    g_Game.members[2].header.flags     = 0;
-    g_Battle.active_battler            = 0;
+    D_801EC36C = TO_COORD(Area_HeightSample(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed));
+    g_Game.members[1].header.flags = 0;
+    g_Game.members[2].header.flags = 0;
+    g_Battle.active_battler        = 0;
     g_Battle.flags |= BATTLE_STATE_RELOAD_PARTY;
     g_Battle.saved_party_count  = g_Battle.party_count;
     g_Battle.party_count        = 1;
@@ -292,8 +294,8 @@ MATCH static void BMagic_AccessionSequenceSpawnBand(void) {
     SELF(PartyMember)->param.timer      = 0;
     SELF(PartyMember)->arg.count        = 4;
     SELF(PartyMember)->header.step += 1;
-    effect_index                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_ACCESSION) & BYTE_MASK;
-    work                                       = SELF(PartyMember);
+    effect_index = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_ACCESSION) & BYTE_MASK;
+    work         = SELF(PartyMember);
     g_BattleEffects[effect_index].header.mode  = BMAGIC_ACCESSION_EFFECT_BAND;
     g_BattleEffects[effect_index].arg.count    = 1;
     g_BattleEffects[effect_index].target.party = work;
@@ -310,8 +312,8 @@ MATCH static void BMagic_AccessionSequenceSpawnGlow(void) {
     count                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = count;
     if (count == 0) {
-        slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_ACCESSION) & BYTE_MASK;
-        work                               = SELF(PartyMember);
+        slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_ACCESSION) & BYTE_MASK;
+        work = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = BMAGIC_ACCESSION_EFFECT_GLOW;
         g_BattleEffects[slot].target.party = work;
         SELF(PartyMember)->param.timer += 1;
@@ -327,8 +329,8 @@ MATCH static void BMagic_AccessionSequenceSpawnDome(void) {
     u32          slot;
 
     if (--SELF(PartyMember)->arg.count == 0) {
-        slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_ACCESSION) & BYTE_MASK;
-        work                               = SELF(PartyMember);
+        slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_ACCESSION) & BYTE_MASK;
+        work = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = BMAGIC_ACCESSION_EFFECT_DOME;
         task                               = SELF(PartyMember);
         g_BattleEffects[slot].target.party = work;
@@ -416,8 +418,8 @@ MATCH void BMagic_AccessionDomeSpawnRays(void) {
     PartyMember* work;
 
     if ((g_FrameCount & 0x3) == 0) {
-        slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_ACCESSION) & BYTE_MASK;
-        work                               = SELF(PartyMember);
+        slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_ACCESSION) & BYTE_MASK;
+        work = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = BMAGIC_ACCESSION_EFFECT_RAY;
         g_BattleEffects[slot].target.party = work;
         g_BattleEffects[slot].pick.variant = SELF(PartyMember)->pick.variant & 0xF;
@@ -511,8 +513,9 @@ MATCH static void BMagic_AccessionDrawDome(void) {
             prim = GFX_CURSOR(POLY_F4);
             SetPolyF4(prim);
             PSX_SET_SEMI_TRANSPARENT(prim);
-            RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
-                          &depth, &flag);
+            RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                          &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2,
+                          (long*)&prim->x3, &depth, &flag);
             setRGB0(prim, g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[5]);
             Area_CellAddPrim(x, y, 1, sizeof(POLY_F4));
         }
@@ -564,7 +567,8 @@ MATCH static void BMagic_AccessionDrawFlare(void) {
         prim = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
                       &depth, &flag);
         setRGB0(prim, 1, 1, 1);
         setRGB1(prim, 1, 1, 1);
@@ -585,7 +589,9 @@ MATCH void BMagic_AccessionRayUpdate(void) {
         member = SELF(PartyMember);
         member->arg.count += 2;
         member->vars[0] += 1;
-        BMagic_AccessionDrawRay(g_BMagicAccessionRayAngles[SELF(PartyMember)->pick.variant][0] + SELF(PartyMember)->arg.count, g_BMagicAccessionRayAngles[SELF(PartyMember)->pick.variant][1]);
+        BMagic_AccessionDrawRay(g_BMagicAccessionRayAngles[SELF(PartyMember)->pick.variant][0] +
+                                    SELF(PartyMember)->arg.count,
+                                g_BMagicAccessionRayAngles[SELF(PartyMember)->pick.variant][1]);
         PopMatrix();
     }
 }
@@ -648,7 +654,8 @@ MATCH static void BMagic_AccessionDrawRay(u8 azimuth, u8 polar) {
     g_ScratchPad.cells.halves[5] = (s8)SELF(PartyMember)->tint.rgb.r * 12;
     g_ScratchPad.cells.halves[0] = 0x200;
     g_ScratchPad.cells.halves[1] = FIXED_MUL(rsin(polar << 4), g_ScratchPad.cells.halves[0]);
-    setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(azimuth << 4), g_ScratchPad.cells.halves[1]), FIXED_MUL(rcos(azimuth << 4), g_ScratchPad.cells.halves[1]),
+    setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(azimuth << 4), g_ScratchPad.cells.halves[1]),
+              FIXED_MUL(rcos(azimuth << 4), g_ScratchPad.cells.halves[1]),
               FIXED_MUL(rcos(polar << 4), g_ScratchPad.cells.halves[0]));
     for (i = 0; i < SELF(PartyMember)->timer; i++) {
         g_ScratchPadVectors[0].vx    = g_ScratchPadVectors[1].vx;
@@ -656,7 +663,8 @@ MATCH static void BMagic_AccessionDrawRay(u8 azimuth, u8 polar) {
         g_ScratchPadVectors[0].vz    = g_ScratchPadVectors[1].vz;
         g_ScratchPad.cells.halves[2] = RANDOM_MASK(3) + 4;
         g_ScratchPad.cells.halves[7] = ((SELF(PartyMember)->vars[0] + i) & 0x1F) * 128;
-        g_ScratchPad.cells.halves[7] = (polar + FIXED_MUL(rsin(g_ScratchPad.cells.halves[7]), g_ScratchPad.cells.halves[2])) << 4;
+        g_ScratchPad.cells.halves[7] =
+            (polar + FIXED_MUL(rsin(g_ScratchPad.cells.halves[7]), g_ScratchPad.cells.halves[2])) << 4;
         g_ScratchPad.cells.halves[1] = FIXED_MUL(rsin(g_ScratchPad.cells.halves[7]), g_ScratchPad.cells.halves[0]);
         g_ScratchPadVectors[1].vz    = FIXED_MUL(rcos(g_ScratchPad.cells.halves[7]), g_ScratchPad.cells.halves[0]);
         azimuth += RANDOM_MASK(7);
@@ -728,12 +736,18 @@ MATCH void BMagic_AccessionBandGrow(void) {
 
 /* D_801EEC10 */
 static const BMagicAccessionCastStepHandlers s_BMagicAccessionSoloStepHandlers = {
-    {BMagic_AccessionCastStart, BMagic_AccessionCastWait, BMagic_AccessionSoloLoad, BMagic_AccessionSoloShow, BMagic_AccessionTransformEnd}};
+    {BMagic_AccessionCastStart, BMagic_AccessionCastWait, BMagic_AccessionSoloLoad, BMagic_AccessionSoloShow,
+     BMagic_AccessionTransformEnd}
+};
 
 /* D_801EEC24 */
 static const BMagicAccessionCastStepHandlers s_BMagicAccessionMergeStepHandlers = {
-    {BMagic_AccessionCastStart, BMagic_AccessionCastWait, BMagic_AccessionMergeLoad, BMagic_AccessionMerge, BMagic_AccessionTransformEnd}};
+    {BMagic_AccessionCastStart, BMagic_AccessionCastWait, BMagic_AccessionMergeLoad, BMagic_AccessionMerge,
+     BMagic_AccessionTransformEnd}
+};
 
 /* D_801EEC38 */
 static const BMagicAccessionSequenceStepHandlers s_BMagicAccessionSequenceStepHandlers = {
-    {BMagic_AccessionSequenceSpawnBand, BMagic_AccessionSequenceSpawnGlow, BMagic_AccessionSequenceSpawnDome, BMagic_AccessionSequenceWait, BMagic_AccessionWaitPhase, BMagic_AccessionSequenceEnd}};
+    {BMagic_AccessionSequenceSpawnBand, BMagic_AccessionSequenceSpawnGlow, BMagic_AccessionSequenceSpawnDome,
+     BMagic_AccessionSequenceWait, BMagic_AccessionWaitPhase, BMagic_AccessionSequenceEnd}
+};

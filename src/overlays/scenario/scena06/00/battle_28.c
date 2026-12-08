@@ -48,9 +48,10 @@ MATCH void Scene_RunLighthouseBoss(void) {
                     g_SpawnedActors[SELF(Actor)->param.actor_slot].type         = 6;
                     g_SpawnedActors[SELF(Actor)->param.actor_slot].area_slot    = 3;
                     g_SpawnedActors[SELF(Actor)->param.actor_slot].vx           = 0;
-                    g_SpawnedActors[SELF(Actor)->param.actor_slot].selection    = g_PartySlotSelection[g_SaveData.party.order[PARTY_ORDER_FIELD][0]];
-                    g_SpawnedActors[SELF(Actor)->param.actor_slot].screen_x     = SELF(Actor)->screen_x;
-                    g_SpawnedActors[SELF(Actor)->param.actor_slot].screen_y     = SELF(Actor)->screen_y;
+                    g_SpawnedActors[SELF(Actor)->param.actor_slot].selection =
+                        g_PartySlotSelection[g_SaveData.party.order[PARTY_ORDER_FIELD][0]];
+                    g_SpawnedActors[SELF(Actor)->param.actor_slot].screen_x = SELF(Actor)->screen_x;
+                    g_SpawnedActors[SELF(Actor)->param.actor_slot].screen_y = SELF(Actor)->screen_y;
                 }
             }
             if (g_SaveData.party.order[PARTY_ORDER_FIELD][1] == CHAR_ID_RYU_YOUNG) {
@@ -61,9 +62,10 @@ MATCH void Scene_RunLighthouseBoss(void) {
                     g_SpawnedActors[SELF(Actor)->param.actor_slot].type         = 6;
                     g_SpawnedActors[SELF(Actor)->param.actor_slot].area_slot    = 3;
                     g_SpawnedActors[SELF(Actor)->param.actor_slot].vx           = 0;
-                    g_SpawnedActors[SELF(Actor)->param.actor_slot].selection    = g_PartySlotSelection[g_SaveData.party.order[PARTY_ORDER_FIELD][1]];
-                    g_SpawnedActors[SELF(Actor)->param.actor_slot].screen_x     = SELF(Actor)->screen_x;
-                    g_SpawnedActors[SELF(Actor)->param.actor_slot].screen_y     = SELF(Actor)->screen_y;
+                    g_SpawnedActors[SELF(Actor)->param.actor_slot].selection =
+                        g_PartySlotSelection[g_SaveData.party.order[PARTY_ORDER_FIELD][1]];
+                    g_SpawnedActors[SELF(Actor)->param.actor_slot].screen_x = SELF(Actor)->screen_x;
+                    g_SpawnedActors[SELF(Actor)->param.actor_slot].screen_y = SELF(Actor)->screen_y;
                 }
             }
             if (g_SaveData.party.order[PARTY_ORDER_FIELD][2] == CHAR_ID_RYU_YOUNG) {
@@ -74,9 +76,10 @@ MATCH void Scene_RunLighthouseBoss(void) {
                     g_SpawnedActors[SELF(Actor)->param.actor_slot].type         = 6;
                     g_SpawnedActors[SELF(Actor)->param.actor_slot].area_slot    = 3;
                     g_SpawnedActors[SELF(Actor)->param.actor_slot].vx           = 0;
-                    g_SpawnedActors[SELF(Actor)->param.actor_slot].selection    = g_PartySlotSelection[g_SaveData.party.order[PARTY_ORDER_FIELD][2]];
-                    g_SpawnedActors[SELF(Actor)->param.actor_slot].screen_x     = SELF(Actor)->screen_x;
-                    g_SpawnedActors[SELF(Actor)->param.actor_slot].screen_y     = SELF(Actor)->screen_y;
+                    g_SpawnedActors[SELF(Actor)->param.actor_slot].selection =
+                        g_PartySlotSelection[g_SaveData.party.order[PARTY_ORDER_FIELD][2]];
+                    g_SpawnedActors[SELF(Actor)->param.actor_slot].screen_x = SELF(Actor)->screen_x;
+                    g_SpawnedActors[SELF(Actor)->param.actor_slot].screen_y = SELF(Actor)->screen_y;
                 }
             }
             g_ScenarioState.sub_step = 5;

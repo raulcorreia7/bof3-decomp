@@ -29,12 +29,14 @@ MATCH void Menu_DrawAbilitiesPanel(MenuPanelTask* task) {
             if (n == task->flags) {
                 color = 2;
             }
-            level   = Char_AbilityGetElement(*text);
-            entry   = (u8*)&g_Abilities[*text];
-            ability = Char_AbilityGetCost(g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][(s8)D_80148656]], *text, 0);
+            level = Char_AbilityGetElement(*text);
+            entry = (u8*)&g_Abilities[*text];
+            ability =
+                Char_AbilityGetCost(g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][(s8)D_80148656]], *text, 0);
             if (n == task->flags || n == task->v.abilities.cursor) {
                 if ((u8)color != 7) {
-                    UI_ListDrawAbilityRow((s16)(task->pos.vx + 7), (s16)(y + 0x1A), UI_TEXT_DIM, level, entry, ability, 1);
+                    UI_ListDrawAbilityRow((s16)(task->pos.vx + 7), (s16)(y + 0x1A), UI_TEXT_DIM, level, entry, ability,
+                                          1);
                 }
                 UI_ListDrawAbilityRow((s16)(task->pos.vx + 7), (s16)(y + 0x18), color, level, entry, ability, disabled);
             } else {
@@ -43,9 +45,14 @@ MATCH void Menu_DrawAbilitiesPanel(MenuPanelTask* task) {
         }
     }
     label_x = (u16)task->pos.vx + 0x4E - strlen(g_MenuAbilityListNames[task->v.abilities.ability_type]) * 4;
-    UI_TextDraw(label_x, (task->pos.vy + 7), UI_TEXT_NORMAL, MENU_LABEL_LENGTH, g_MenuAbilityListNames[task->v.abilities.ability_type]);
-    UI_SpriteDrawRun(task->pos.vx, task->pos.vy, (task->v.abilities.tabs & 0x2) ? g_MenuListTab2OnSprites : g_MenuListTab2OffSprites, UI_SPRITE_ALT_PAGE);
-    UI_SpriteDrawRun(task->pos.vx, task->pos.vy, (task->v.abilities.tabs & 0x1) ? g_MenuListTab1OnSprites : g_MenuListTab1OffSprites, UI_SPRITE_ALT_PAGE);
+    UI_TextDraw(label_x, (task->pos.vy + 7), UI_TEXT_NORMAL, MENU_LABEL_LENGTH,
+                g_MenuAbilityListNames[task->v.abilities.ability_type]);
+    UI_SpriteDrawRun(task->pos.vx, task->pos.vy,
+                     (task->v.abilities.tabs & 0x2) ? g_MenuListTab2OnSprites : g_MenuListTab2OffSprites,
+                     UI_SPRITE_ALT_PAGE);
+    UI_SpriteDrawRun(task->pos.vx, task->pos.vy,
+                     (task->v.abilities.tabs & 0x1) ? g_MenuListTab1OnSprites : g_MenuListTab1OffSprites,
+                     UI_SPRITE_ALT_PAGE);
     flags = task->v.abilities.tabs;
     if (!(flags & MENU_LIST_FRAME_MASK)) {
         task->v.abilities.tabs = 0;
@@ -90,7 +97,8 @@ MATCH void Menu_DrawCardPanel(s32 x, s32 y, u8 flags, u8 row, u8 active) {
     u8* resource;
 
     Menu_DrawFilledPanel(x, y, 7, 4);
-    UI_IconDrawCell(20, (x + 7) & HALF_MASK, (y + 5) & HALF_MASK, UI_ICON_CELL_SIZE, UI_ICON_CELL_SIZE, GFX_COLOR_NEUTRAL);
+    UI_IconDrawCell(20, (x + 7) & HALF_MASK, (y + 5) & HALF_MASK, UI_ICON_CELL_SIZE, UI_ICON_CELL_SIZE,
+                    GFX_COLOR_NEUTRAL);
     WinDrawCueText((x + 42), (y + 7), active == 0 ? 0x1B : 0x1C);
     color    = -((flags & 0x1) == 0) & 0x7;
     resource = UI_MessageGetText(0x85);

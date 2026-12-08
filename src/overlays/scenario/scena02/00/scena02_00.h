@@ -16,47 +16,55 @@ extern SceneActorCallback g_SceneManorActorHandlers[];
 /* The party-in-range triggers of scenario_triggers.c: while g_GameCellType is 0, start Scene_ManorAreaPart2Begin when the party position (g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed) lies inside a window around g_Actors[actor_id]. Each macro is one window shape; the members differ only in the distances. */
 
 /* Within `y_pad` of the actor's y, and from its x to `x_len` past it. */
-#define SCENA02_TRIGGER_NEAR_Y(actor_id, y_pad, x_len)                                                                                                                    \
-    {                                                                                                                                                                     \
-        if (g_GameCellType == 0) {                                                                                                                                        \
-            if (g_Actors[actor_id].pos.y.fixed + (y_pad) >= g_Game.members[0].pos.y.fixed && g_Game.members[0].pos.y.fixed >= g_Actors[actor_id].pos.y.fixed - (y_pad) && \
-                g_Game.members[0].pos.x.fixed >= g_Actors[actor_id].pos.x.fixed && g_Actors[actor_id].pos.x.fixed + (x_len) >= g_Game.members[0].pos.x.fixed) {           \
-                Scene_TriggerGuardCapture();                                                                                                                              \
-            }                                                                                                                                                             \
-        }                                                                                                                                                                 \
+#define SCENA02_TRIGGER_NEAR_Y(actor_id, y_pad, x_len)                                       \
+    {                                                                                        \
+        if (g_GameCellType == 0) {                                                           \
+            if (g_Actors[actor_id].pos.y.fixed + (y_pad) >= g_Game.members[0].pos.y.fixed && \
+                g_Game.members[0].pos.y.fixed >= g_Actors[actor_id].pos.y.fixed - (y_pad) && \
+                g_Game.members[0].pos.x.fixed >= g_Actors[actor_id].pos.x.fixed &&           \
+                g_Actors[actor_id].pos.x.fixed + (x_len) >= g_Game.members[0].pos.x.fixed) { \
+                Scene_TriggerGuardCapture();                                                 \
+            }                                                                                \
+        }                                                                                    \
     }
 
 /* Within `x_pad` of the actor's x, and from its y to `y_len` past it. */
-#define SCENA02_TRIGGER_NEAR_X(actor_id, x_pad, y_len)                                                                                                                    \
-    {                                                                                                                                                                     \
-        if (g_GameCellType == 0) {                                                                                                                                        \
-            if (g_Actors[actor_id].pos.x.fixed + (x_pad) >= g_Game.members[0].pos.x.fixed && g_Game.members[0].pos.x.fixed >= g_Actors[actor_id].pos.x.fixed - (x_pad) && \
-                g_Game.members[0].pos.y.fixed >= g_Actors[actor_id].pos.y.fixed && g_Actors[actor_id].pos.y.fixed + (y_len) >= g_Game.members[0].pos.y.fixed) {           \
-                Scene_TriggerGuardCapture();                                                                                                                              \
-            }                                                                                                                                                             \
-        }                                                                                                                                                                 \
+#define SCENA02_TRIGGER_NEAR_X(actor_id, x_pad, y_len)                                       \
+    {                                                                                        \
+        if (g_GameCellType == 0) {                                                           \
+            if (g_Actors[actor_id].pos.x.fixed + (x_pad) >= g_Game.members[0].pos.x.fixed && \
+                g_Game.members[0].pos.x.fixed >= g_Actors[actor_id].pos.x.fixed - (x_pad) && \
+                g_Game.members[0].pos.y.fixed >= g_Actors[actor_id].pos.y.fixed &&           \
+                g_Actors[actor_id].pos.y.fixed + (y_len) >= g_Game.members[0].pos.y.fixed) { \
+                Scene_TriggerGuardCapture();                                                 \
+            }                                                                                \
+        }                                                                                    \
     }
 
 /* From `y_below` under to `y_above` over the actor's y, and from its x to `x_len` past it. */
-#define SCENA02_TRIGGER_BAND_Y(actor_id, y_above, y_below, x_len)                                                                                                             \
-    {                                                                                                                                                                         \
-        if (g_GameCellType == 0) {                                                                                                                                            \
-            if (g_Actors[actor_id].pos.y.fixed + (y_above) >= g_Game.members[0].pos.y.fixed && g_Game.members[0].pos.y.fixed >= g_Actors[actor_id].pos.y.fixed - (y_below) && \
-                g_Game.members[0].pos.x.fixed >= g_Actors[actor_id].pos.x.fixed && g_Actors[actor_id].pos.x.fixed + (x_len) >= g_Game.members[0].pos.x.fixed) {               \
-                Scene_TriggerGuardCapture();                                                                                                                                  \
-            }                                                                                                                                                                 \
-        }                                                                                                                                                                     \
+#define SCENA02_TRIGGER_BAND_Y(actor_id, y_above, y_below, x_len)                              \
+    {                                                                                          \
+        if (g_GameCellType == 0) {                                                             \
+            if (g_Actors[actor_id].pos.y.fixed + (y_above) >= g_Game.members[0].pos.y.fixed && \
+                g_Game.members[0].pos.y.fixed >= g_Actors[actor_id].pos.y.fixed - (y_below) && \
+                g_Game.members[0].pos.x.fixed >= g_Actors[actor_id].pos.x.fixed &&             \
+                g_Actors[actor_id].pos.x.fixed + (x_len) >= g_Game.members[0].pos.x.fixed) {   \
+                Scene_TriggerGuardCapture();                                                   \
+            }                                                                                  \
+        }                                                                                      \
     }
 
 /* From `x_len` before the actor's x up to it, and within `y_pad` of its y. */
-#define SCENA02_TRIGGER_BEHIND_X(actor_id, x_len, y_pad)                                                                                                                  \
-    {                                                                                                                                                                     \
-        if (g_GameCellType == 0) {                                                                                                                                        \
-            if (g_Game.members[0].pos.x.fixed >= g_Actors[actor_id].pos.x.fixed - (x_len) && g_Actors[actor_id].pos.x.fixed >= g_Game.members[0].pos.x.fixed &&           \
-                g_Game.members[0].pos.y.fixed >= g_Actors[actor_id].pos.y.fixed - (y_pad) && g_Actors[actor_id].pos.y.fixed + (y_pad) >= g_Game.members[0].pos.y.fixed) { \
-                Scene_TriggerGuardCapture();                                                                                                                              \
-            }                                                                                                                                                             \
-        }                                                                                                                                                                 \
+#define SCENA02_TRIGGER_BEHIND_X(actor_id, x_len, y_pad)                                     \
+    {                                                                                        \
+        if (g_GameCellType == 0) {                                                           \
+            if (g_Game.members[0].pos.x.fixed >= g_Actors[actor_id].pos.x.fixed - (x_len) && \
+                g_Actors[actor_id].pos.x.fixed >= g_Game.members[0].pos.x.fixed &&           \
+                g_Game.members[0].pos.y.fixed >= g_Actors[actor_id].pos.y.fixed - (y_pad) && \
+                g_Actors[actor_id].pos.y.fixed + (y_pad) >= g_Game.members[0].pos.y.fixed) { \
+                Scene_TriggerGuardCapture();                                                 \
+            }                                                                                \
+        }                                                                                    \
     }
 
 /* func_801FBF94 */

@@ -142,7 +142,8 @@ MATCH void Scene_RunYggdrasilMeet(void) {
             if (g_ScriptVars[0] == 4) {
                 g_ScenarioState.sub_step = 8;
                 SYS_SetFlag(g_SceneFlags, 5);
-                Game_RequestAreaChange(AREA_ID_YGGDRASIL_MASTER, 0x250000, 0x130000, AREA_ENTRY_MAP_LOADING | FACING_UP);
+                Game_RequestAreaChange(AREA_ID_YGGDRASIL_MASTER, 0x250000, 0x130000,
+                                       AREA_ENTRY_MAP_LOADING | FACING_UP);
             }
             break;
         case 8:
@@ -175,7 +176,8 @@ MATCH void Scene_RunYggdrasilMeet(void) {
         case 12:
             if (g_GameStateIndex == GAME_REQUEST_IDLE) {
                 g_ScenarioState.sub_step = 0xD;
-                Game_RequestAreaChange(AREA_ID_YGGDRASIL_MASTER, 0x160000, 0x130000, AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
+                Game_RequestAreaChange(AREA_ID_YGGDRASIL_MASTER, 0x160000, 0x130000,
+                                       AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
                 SND_BGMPlay(0x79, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             }
             break;
@@ -324,7 +326,8 @@ MATCH void Scene_RunPlantSwitches(void) {
             if (g_ScriptVars[0] == 5) {
                 g_ScenarioState.sub_step = 33;
                 g_GameFlags |= GAME_FLAG_SCROLL_LOCK;
-                Game_RequestAreaChange(AREA_ID_HIDDEN_FACTORY_ENTRANCE, 0xE0000, 0x148000, AREA_ENTRY_MAP_LOADING | FACING_UP);
+                Game_RequestAreaChange(AREA_ID_HIDDEN_FACTORY_ENTRANCE, 0xE0000, 0x148000,
+                                       AREA_ENTRY_MAP_LOADING | FACING_UP);
             }
             break;
         case 33:

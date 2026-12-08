@@ -298,8 +298,8 @@ MATCH static u8 Area_GaistRunSparks(void) {
                 case 0:
                     effect->timer = 0x20;
                     effect->x     = SELF(Actor)->pos.x.fixed;
-                    effect->z     = SELF(Actor)->pos.y.fixed + (effect->side != 0 ? TO_COORD_HALF(2) : -TO_COORD_HALF(2));
-                    effect->y     = SELF(Actor)->pos.z.fixed + TO_COORD(384);
+                    effect->z = SELF(Actor)->pos.y.fixed + (effect->side != 0 ? TO_COORD_HALF(2) : -TO_COORD_HALF(2));
+                    effect->y = SELF(Actor)->pos.z.fixed + TO_COORD(384);
                     effect->speed = TO_COORD(RANDOM_MASK(0x1FF) - 0x180) / 32;
                     effect->state += 1;
                     break;
@@ -511,10 +511,13 @@ MATCH static void Area_GaistDrawPulse(s32 part, s32 span, s32 phase_step, s32 of
         g_ScratchPadVectors[2].vy                             = (i == 0) ? y + span : y;
         g_ScratchPadVectors[1].vy                             = (i == 0) ? y - span - offset : y - offset;
         g_ScratchPadVectors[3].vy                             = (i == 0) ? y - span : y;
-        g_ScratchPadVectors[0].vz = g_ScratchPadVectors[1].vz = -(s16)Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) / 2 - (s16)(span * 2 + 0xC0);
-        g_ScratchPadVectors[2].vz = g_ScratchPadVectors[3].vz = -(s16)Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) / 2 - 0xC0;
+        g_ScratchPadVectors[0].vz                             = g_ScratchPadVectors[1].vz =
+            -(s16)Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) / 2 - (s16)(span * 2 + 0xC0);
+        g_ScratchPadVectors[2].vz = g_ScratchPadVectors[3].vz =
+            -(s16)Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) / 2 - 0xC0;
 
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
                       &depth, &flag);
         Area_ApplyTileToQuad(part_words[i], prim, 1);
         Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, 0x28);

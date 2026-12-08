@@ -81,7 +81,8 @@ MATCH void Actor_SpawnFromDefRow(u8* script) {
             Area_CellSetCode(COORD_INT(SELF(Actor)->pos.x), (s16)((u16)COORD_INT(SELF(Actor)->pos.y) + 1), 0x10);
         }
         if ((COORD_FRAC(SELF(Actor)->pos.x) != 0) && (COORD_FRAC(SELF(Actor)->pos.y) != 0)) {
-            Area_CellSetCode((s16)((u16)COORD_INT(SELF(Actor)->pos.x) + 1), (s16)((u16)COORD_INT(SELF(Actor)->pos.y) + 1), 0x10);
+            Area_CellSetCode((s16)((u16)COORD_INT(SELF(Actor)->pos.x) + 1),
+                             (s16)((u16)COORD_INT(SELF(Actor)->pos.y) + 1), 0x10);
         }
     }
 

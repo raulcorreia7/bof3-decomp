@@ -6,7 +6,8 @@
 MATCH void Scene_DragnierSurfaceRun(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
-            Game_RequestAreaChange(AREA_ID_DRAGNIER_SURFACE, 0x3A8000, 0x1F8000, AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
+            Game_RequestAreaChange(AREA_ID_DRAGNIER_SURFACE, 0x3A8000, 0x1F8000,
+                                   AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
             g_ScenarioState.sub_step = 1;
             break;
         case 1:
@@ -40,7 +41,8 @@ MATCH void Scene_DragnierSurfaceRun(void) {
             if (g_ScriptVars[0] == 0xD) {
                 SYS_SetFlag(g_SceneFlags, 0x11);
                 SYS_SetFlag(g_SceneFlags, 0x21);
-                Game_RequestAreaChange(AREA_ID_DRAGNIER_SURFACE, 0x350000, 0x330000, AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
+                Game_RequestAreaChange(AREA_ID_DRAGNIER_SURFACE, 0x350000, 0x330000,
+                                       AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
                 g_GameRequestType        = GAME_NONE;
                 g_GamePrevSelection      = GAME_NONE;
                 g_ScenarioState.sub_step = 5;
@@ -111,7 +113,8 @@ MATCH void Scene_DragnierSurfaceRun(void) {
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 SYS_SetFlag(g_SceneFlags, 0x22);
                 SYS_ClearFlag(g_SceneFlags, 0x21);
-                Game_RequestAreaChange(AREA_ID_DRAGNIER_SURFACE, 0x90000, 0x4C0000, AREA_ENTRY_MAP_LOADING | FACING_DOWN);
+                Game_RequestAreaChange(AREA_ID_DRAGNIER_SURFACE, 0x90000, 0x4C0000,
+                                       AREA_ENTRY_MAP_LOADING | FACING_DOWN);
                 g_GameEntryMode          = GAME_NONE;
                 g_GameRequestType        = GAME_NONE;
                 g_ScenarioState.sub_step = 13;
@@ -153,11 +156,12 @@ MATCH void Scene_DragnierSurfaceRun(void) {
             if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {
                 Scene_RunScenario(7);
                 Scene_SetupParty(7);
-                g_Game.members[2].pos.x.fixed      = g_ScriptWorkRecord->pos.x.fixed;
-                g_Game.members[2].pos.y.fixed      = g_ScriptWorkRecord->pos.y.fixed;
-                COORD_INT(g_Game.members[2].pos.z) = Area_HeightSample(g_Game.members[2].pos.x.fixed, g_Game.members[2].pos.y.fixed);
-                g_ScriptWorkRecord->header.flags   = 0;
-                g_ScenarioState.sub_step           = 26;
+                g_Game.members[2].pos.x.fixed = g_ScriptWorkRecord->pos.x.fixed;
+                g_Game.members[2].pos.y.fixed = g_ScriptWorkRecord->pos.y.fixed;
+                COORD_INT(g_Game.members[2].pos.z) =
+                    Area_HeightSample(g_Game.members[2].pos.x.fixed, g_Game.members[2].pos.y.fixed);
+                g_ScriptWorkRecord->header.flags = 0;
+                g_ScenarioState.sub_step         = 26;
             }
             break;
         case 26:

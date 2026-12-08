@@ -21,9 +21,12 @@ MATCH void BMagic_BuffSpikeDraw(void) {
         g_ScratchPad.cells.halves[1] = 0x50;
         g_ScratchPad.cells.halves[0] = 0x30;
         g_ScratchPad.cells.halves[7] = (i - SELF(PartyMember)->arg.count) / 8;
-        g_ScratchPad.cells.halves[4] = g_BMagicCelerityOuterColors[SELF(PartyMember)->pick.variant][g_ScratchPad.cells.halves[7]][0];
-        g_ScratchPad.cells.halves[5] = g_BMagicCelerityOuterColors[SELF(PartyMember)->pick.variant][g_ScratchPad.cells.halves[7]][1];
-        g_ScratchPad.cells.halves[6] = g_BMagicCelerityOuterColors[SELF(PartyMember)->pick.variant][g_ScratchPad.cells.halves[7]][2];
+        g_ScratchPad.cells.halves[4] =
+            g_BMagicCelerityOuterColors[SELF(PartyMember)->pick.variant][g_ScratchPad.cells.halves[7]][0];
+        g_ScratchPad.cells.halves[5] =
+            g_BMagicCelerityOuterColors[SELF(PartyMember)->pick.variant][g_ScratchPad.cells.halves[7]][1];
+        g_ScratchPad.cells.halves[6] =
+            g_BMagicCelerityOuterColors[SELF(PartyMember)->pick.variant][g_ScratchPad.cells.halves[7]][2];
         g_ScratchPadVectors[0].vx    = 0;
         g_ScratchPadVectors[0].vy    = 0;
         g_ScratchPadVectors[0].vz    = g_ScratchPad.cells.halves[1];
@@ -39,7 +42,8 @@ MATCH void BMagic_BuffSpikeDraw(void) {
         SetPolyG3(prim);
         SetSemiTrans(prim, 0);
         depths[(i - SELF(PartyMember)->arg.count) / 8] =
-            RotAverage3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &p, &flag);
+            RotAverage3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
+                        (long*)&prim->x1, (long*)&prim->x2, &p, &flag);
         setRGB0(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);
         setRGB1(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);
         setRGB2(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);
@@ -51,9 +55,12 @@ MATCH void BMagic_BuffSpikeDraw(void) {
     first = g_GfxPrimCursor;
     for (i = SELF(PartyMember)->arg.count; i < SELF(PartyMember)->arg.count + 32; i += 8) {
         g_ScratchPad.cells.halves[7] = (i - SELF(PartyMember)->arg.count) / 8;
-        g_ScratchPad.cells.halves[4] = g_BMagicCelerityInnerColors[SELF(PartyMember)->pick.variant][g_ScratchPad.cells.halves[7]][0];
-        g_ScratchPad.cells.halves[5] = g_BMagicCelerityInnerColors[SELF(PartyMember)->pick.variant][g_ScratchPad.cells.halves[7]][1];
-        g_ScratchPad.cells.halves[6] = g_BMagicCelerityInnerColors[SELF(PartyMember)->pick.variant][g_ScratchPad.cells.halves[7]][2];
+        g_ScratchPad.cells.halves[4] =
+            g_BMagicCelerityInnerColors[SELF(PartyMember)->pick.variant][g_ScratchPad.cells.halves[7]][0];
+        g_ScratchPad.cells.halves[5] =
+            g_BMagicCelerityInnerColors[SELF(PartyMember)->pick.variant][g_ScratchPad.cells.halves[7]][1];
+        g_ScratchPad.cells.halves[6] =
+            g_BMagicCelerityInnerColors[SELF(PartyMember)->pick.variant][g_ScratchPad.cells.halves[7]][2];
         g_ScratchPadVectors[0].vx    = 0;
         g_ScratchPadVectors[0].vy    = 0;
         g_ScratchPadVectors[0].vz    = -g_ScratchPad.cells.halves[1];
@@ -69,7 +76,8 @@ MATCH void BMagic_BuffSpikeDraw(void) {
         SetPolyG3(prim);
         SetSemiTrans(prim, 0);
         depths[(i - SELF(PartyMember)->arg.count) / 8] =
-            RotAverage3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &p, &flag);
+            RotAverage3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
+                        (long*)&prim->x1, (long*)&prim->x2, &p, &flag);
         setRGB0(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);
         setRGB1(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);
         setRGB2(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);
@@ -97,7 +105,8 @@ MATCH void BMagic_BuffSpikeDrawGlow(s32 shade) {
         prim = GFX_CURSOR(POLY_G3);
         SetPolyG3(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
-        setXY3(prim, SELF(PartyMember)->screen_x.value, SELF(PartyMember)->screen_y.value, SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.halves[0]),
+        setXY3(prim, SELF(PartyMember)->screen_x.value, SELF(PartyMember)->screen_y.value,
+               SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.halves[0]),
                SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.halves[0]),
                SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin((i + 1) << 9), g_ScratchPad.cells.halves[0]),
                SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos((i + 1) << 9), g_ScratchPad.cells.halves[0]));
@@ -109,16 +118,25 @@ MATCH void BMagic_BuffSpikeDrawGlow(s32 shade) {
 }
 
 /* D_801F0BA4 */
-u8 g_BMagicCelerityOuterColors[4][4][3] = {{{96, 192, 96}, {80, 160, 80}, {96, 192, 96}, {80, 160, 80}},
-                                           {{96, 96, 192}, {80, 80, 160}, {96, 96, 192}, {80, 80, 160}},
-                                           {{192, 64, 64}, {160, 48, 48}, {192, 64, 64}, {160, 48, 48}},
-                                           {{192, 192, 96}, {160, 160, 80}, {192, 192, 96}, {160, 160, 80}}};
+u8 g_BMagicCelerityOuterColors[4][4][3] = {
+    {{96, 192, 96},  {80, 160, 80},  {96, 192, 96},  {80, 160, 80} },
+    {{96, 96, 192},  {80, 80, 160},  {96, 96, 192},  {80, 80, 160} },
+    {{192, 64, 64},  {160, 48, 48},  {192, 64, 64},  {160, 48, 48} },
+    {{192, 192, 96}, {160, 160, 80}, {192, 192, 96}, {160, 160, 80}}
+};
 
 /* D_801F0BD4 */
-u8 g_BMagicCelerityInnerColors[4][4][3] = {{{80, 160, 80}, {64, 128, 64}, {80, 160, 80}, {64, 128, 64}},
-                                           {{80, 80, 160}, {64, 64, 128}, {80, 80, 160}, {64, 64, 128}},
-                                           {{160, 48, 48}, {128, 32, 32}, {160, 48, 48}, {128, 32, 32}},
-                                           {{160, 160, 80}, {128, 128, 64}, {160, 160, 80}, {128, 128, 64}}};
+u8 g_BMagicCelerityInnerColors[4][4][3] = {
+    {{80, 160, 80},  {64, 128, 64},  {80, 160, 80},  {64, 128, 64} },
+    {{80, 80, 160},  {64, 64, 128},  {80, 80, 160},  {64, 64, 128} },
+    {{160, 48, 48},  {128, 32, 32},  {160, 48, 48},  {128, 32, 32} },
+    {{160, 160, 80}, {128, 128, 64}, {160, 160, 80}, {128, 128, 64}}
+};
 
 /* D_801F0C04 */
-u8 g_BMagicCelerityGlowColors[4][3] = {{48, 96, 48}, {48, 48, 96}, {96, 48, 48}, {96, 96, 48}};
+u8 g_BMagicCelerityGlowColors[4][3] = {
+    {48, 96, 48},
+    {48, 48, 96},
+    {96, 48, 48},
+    {96, 96, 48}
+};

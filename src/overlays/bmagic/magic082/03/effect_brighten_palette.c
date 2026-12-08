@@ -23,7 +23,8 @@ MATCH void BMagic_SteroidsFade(void) {
     if (timer == 0) {
         GFX_PaletteFreeFadeTarget(g_Battle.selected_actor);
         Battle_FadePoisonedBattler(g_Battle.target_selector);
-        if (Battle_TryStatChange(g_BattleStatChangeStats[SELF(PartyMember)->pick.variant], g_Battle.target_selector) & BYTE_MASK) {
+        if (Battle_TryStatChange(g_BattleStatChangeStats[SELF(PartyMember)->pick.variant], g_Battle.target_selector) &
+            BYTE_MASK) {
             slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 72) & BYTE_MASK;
             g_BattleEffects[slot].target.party = SELF(PartyMember);
             g_BattleEffects[slot].pick.variant = SELF(PartyMember)->pick.variant;
@@ -132,12 +133,15 @@ MATCH static void BMagic_SteroidsRingDrawDisc(void) {
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
     g_ScratchPad.cells.halves[3] = SELF(PartyMember)->arg.count * 5;
-    g_ScratchPad.cells.halves[4] = g_BMagicSteroidsRingColors[SELF(PartyMember)->pick.variant][0] * SELF(PartyMember)->arg.count;
-    g_ScratchPad.cells.halves[5] = g_BMagicSteroidsRingColors[SELF(PartyMember)->pick.variant][1] * SELF(PartyMember)->arg.count;
-    g_ScratchPad.cells.halves[6] = g_BMagicSteroidsRingColors[SELF(PartyMember)->pick.variant][2] * SELF(PartyMember)->arg.count;
-    shade                        = &g_ScratchPad.cells.halves[3];
-    g_ScratchPadVectors[2].vx    = (u32)rsin(0) >> 5;
-    g_ScratchPadVectors[2].vy    = (u32)rcos(0) >> 5;
+    g_ScratchPad.cells.halves[4] =
+        g_BMagicSteroidsRingColors[SELF(PartyMember)->pick.variant][0] * SELF(PartyMember)->arg.count;
+    g_ScratchPad.cells.halves[5] =
+        g_BMagicSteroidsRingColors[SELF(PartyMember)->pick.variant][1] * SELF(PartyMember)->arg.count;
+    g_ScratchPad.cells.halves[6] =
+        g_BMagicSteroidsRingColors[SELF(PartyMember)->pick.variant][2] * SELF(PartyMember)->arg.count;
+    shade                     = &g_ScratchPad.cells.halves[3];
+    g_ScratchPadVectors[2].vx = (u32)rsin(0) >> 5;
+    g_ScratchPadVectors[2].vy = (u32)rcos(0) >> 5;
     for (i = 1; i <= 16; i++) {
         g_ScratchPadVectors[0].vx = 0;
         g_ScratchPadVectors[0].vy = 0;
@@ -151,7 +155,8 @@ MATCH static void BMagic_SteroidsRingDrawDisc(void) {
         g_ScratchPadVectors[0].vz = 0;
         SetPolyG3(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
-        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
+                      (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
         setRGB0(prim, shade[0], shade[0], shade[0]);
         setRGB1(prim, shade[1], shade[2], shade[3]);
         setRGB2(prim, shade[1], shade[2], shade[3]);
@@ -172,13 +177,16 @@ MATCH static void BMagic_SteroidsRingDrawBand(void) {
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
-    g_ScratchPad.cells.halves[4] = g_BMagicSteroidsGlowColors[SELF(PartyMember)->pick.variant][0] * SELF(PartyMember)->arg.count;
-    g_ScratchPad.cells.halves[5] = g_BMagicSteroidsGlowColors[SELF(PartyMember)->pick.variant][1] * SELF(PartyMember)->arg.count;
-    g_ScratchPad.cells.halves[6] = g_BMagicSteroidsGlowColors[SELF(PartyMember)->pick.variant][2] * SELF(PartyMember)->arg.count;
-    g_ScratchPadVectors[1].vx    = (u32)rsin(0) >> 5;
-    g_ScratchPadVectors[1].vy    = (u32)rcos(0) >> 5;
-    g_ScratchPadVectors[3].vx    = (u32)rsin(0) >> 4;
-    g_ScratchPadVectors[3].vy    = (u32)rcos(0) >> 4;
+    g_ScratchPad.cells.halves[4] =
+        g_BMagicSteroidsGlowColors[SELF(PartyMember)->pick.variant][0] * SELF(PartyMember)->arg.count;
+    g_ScratchPad.cells.halves[5] =
+        g_BMagicSteroidsGlowColors[SELF(PartyMember)->pick.variant][1] * SELF(PartyMember)->arg.count;
+    g_ScratchPad.cells.halves[6] =
+        g_BMagicSteroidsGlowColors[SELF(PartyMember)->pick.variant][2] * SELF(PartyMember)->arg.count;
+    g_ScratchPadVectors[1].vx = (u32)rsin(0) >> 5;
+    g_ScratchPadVectors[1].vy = (u32)rcos(0) >> 5;
+    g_ScratchPadVectors[3].vx = (u32)rsin(0) >> 4;
+    g_ScratchPadVectors[3].vy = (u32)rcos(0) >> 4;
     for (i = 1; i <= 16; i++) {
         g_ScratchPadVectors[0].vx = g_ScratchPadVectors[1].vx;
         g_ScratchPadVectors[0].vy = g_ScratchPadVectors[1].vy;
@@ -195,7 +203,8 @@ MATCH static void BMagic_SteroidsRingDrawBand(void) {
         g_ScratchPadVectors[0].vz = 0;
         SetPolyG4(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
                       &depth, &flag);
         setRGB0(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);
         setRGB1(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);
@@ -233,4 +242,5 @@ MATCH void BMagic_SteroidsSpikeBounce(void) {
 /* D_801F0D14 */
 Callback        g_BMagicEffectModeHandlers[2]       = {BMagic_SteroidsRingUpdate, BMagic_SteroidsSpikeUpdate};
 /* D_801F0D1C */
-static Callback s_BMagicSteroidsRingStepHandlers[3] = {Effect_CountUpAndStep, Effect_StepWhileTickUnderThree, Effect_TickOnTimerZero};
+static Callback s_BMagicSteroidsRingStepHandlers[3] = {Effect_CountUpAndStep, Effect_StepWhileTickUnderThree,
+                                                       Effect_TickOnTimerZero};

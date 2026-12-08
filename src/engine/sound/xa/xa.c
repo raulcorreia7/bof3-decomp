@@ -72,17 +72,17 @@ MATCH static void SND_XAResolveStream(s32 stream_id) {
     *filter_file = 1;
     /* FAKE: force the filter_file base back into a2. */
     FAKE_CLOBBER("a2");
-    base                                                                                           = g_EmiSlotLbas[g_SndXAStreamSlots[stream_id >> 12]];
-    g_SndXAEndSector                                                                               = base;
+    base             = g_EmiSlotLbas[g_SndXAStreamSlots[stream_id >> 12]];
+    g_SndXAEndSector = base;
     ((volatile SndXAState*)(filter_file - DECOMP_OFFSETOF(SndXAState, filter_file)))->start_sector = base;
-    extra                                                                                          = ((volatile SndXAState*)(filter_file - DECOMP_OFFSETOF(SndXAState, filter_file)))->filter_channel;
-    bound                                                                                          = base + (((*entry & 0x7FFF) * scale) + extra);
+    extra = ((volatile SndXAState*)(filter_file - DECOMP_OFFSETOF(SndXAState, filter_file)))->filter_channel;
+    bound = base + (((*entry & 0x7FFF) * scale) + extra);
     FAKE_USE(bound); /* FAKE: preserves the retail register allocation. */
     ((volatile SndXAState*)(filter_file - DECOMP_OFFSETOF(SndXAState, filter_file)))->start_sector = bound;
-    second_offset                                                                                  = (((entry[1] & 0x7FFF) * scale) + extra);
+    second_offset = (((entry[1] & 0x7FFF) * scale) + extra);
     base -= 0x96;
     ((volatile SndXAState*)(filter_file - DECOMP_OFFSETOF(SndXAState, filter_file)))->current_sector = bound;
-    g_SndXAEndSector                                                                                 = base + second_offset;
+    g_SndXAEndSector = base + second_offset;
 }
 
 /* CD sync callback: keeps the drive result bytes and flags the command complete, else failed. */
@@ -119,7 +119,10 @@ MATCH void SND_XAUpdate(void) {
         *mode             = SND_XA_STATE_WAIT_SYNC;
     }
 
-    if (g_SndXAWaitFrames >= 0xB5 && ((g_EmiServiceState = SND_XA_STATE_SEEK, temp = (s16)g_SndXARetryCount++ < 6, temp == 0) || SND_XAIsShellOpen() != 0) && g_EmiServiceState < SND_XA_STATE_PAUSE) {
+    if (g_SndXAWaitFrames >= 0xB5 &&
+        ((g_EmiServiceState = SND_XA_STATE_SEEK, temp = (s16)g_SndXARetryCount++ < 6, temp == 0) ||
+         SND_XAIsShellOpen() != 0) &&
+        g_EmiServiceState < SND_XA_STATE_PAUSE) {
         g_EmiServiceState = SND_XA_STATE_WAIT_SYNC;
     }
 }

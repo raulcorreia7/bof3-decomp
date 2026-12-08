@@ -67,7 +67,7 @@ The studio's pipeline, as the disc records it, and the target that runs each ste
 - compile each unit (GCC 2.7.2, ASPSX, `-O2 -G0`) → `tools/cc.py`, one Ninja edge per `c` row
 - link the executable with PsyQ 3.7 → `exe+slus_004_22` with the SDK member objects
 - link each overlay at its window, against the executable's symbols → one image per target; `tools/link_symbols.py` provides the executable's addresses
-- write the PS-X EXE and the raw overlay payloads → `build/meson/<image>.bin`
+- write the PS-X EXE and the raw overlay payloads → `build/cmake/<image>.bin`
 - pack each EMI from code and assets → `archives`: `tools/disc.py pack` runs `bof3 emi pack`, one Ninja edge per archive; assets are the extracted retail entries
 - master the disc → `bof3 assets import disc` patches a copy of the retail image; state: partial: system area, directories, Form 2 streams and track 2 come from the retail image
 - one assembly file per function of a multi-function `c` row → `tools/split.py`: `build/asm/<image>/<function>.s`, so a draft or `INCLUDE_ASM` sits inside a unit
@@ -86,17 +86,17 @@ file table.
 The studio built in stages; each is one target, so a change that touches one stage rebuilds that
 stage and the ones after it.
 
-- `engine` → `meson compile -C build/meson engine`; builds: the two executable images (`exe+logo`, `exe+slus_004_22`)
-- `overlays` → `meson compile -C build/meson overlays`; builds: every overlay image (`emi/...`), each linked against the executable
-- `archives` → `meson compile -C build/meson archives`; builds: one EMI archive per file of the disc, from its code and the assets; needs the game files
-- `disc` → `meson compile -C build/meson disc`; builds: the disc image, compared with `config/disc.toml`; needs the game files
-- `check` → `meson compile -C build/meson check`; builds: every image's checksum against retail; needs the game files
+- `engine` → `cmake --build build/cmake --target engine`; builds: the two executable images (`exe+logo`, `exe+slus_004_22`)
+- `overlays` → `cmake --build build/cmake --target overlays`; builds: every overlay image (`emi/...`), each linked against the executable
+- `archives` → `cmake --build build/cmake --target archives`; builds: one EMI archive per file of the disc, from its code and the assets; needs the game files
+- `disc` → `cmake --build build/cmake --target disc`; builds: the disc image, compared with `config/disc.toml`; needs the game files
+- `check` → `cmake --build build/cmake --target check`; builds: every image's checksum against retail; needs the game files
 
 ## Disc round trip
 
 ```sh
 tools/setup.sh --dev                    # extract the disc into build/disc (once)
-BOF3_CC_CACHE=0 meson compile -C build/meson disc
+BOF3_CC_CACHE=0 cmake --build build/cmake --target disc
 ```
 
 `disc` builds every image from C and every archive, writes the archives and both executables into a copy of the disc in `build/disc-rebuild/disc/`,

@@ -80,7 +80,7 @@ def main(argv: list[str]) -> int:
     if not argv or not Path(argv[0]).is_file():
         flag_arg = argv[0] if argv else ""
         print(
-            f"check-plain: {flag_arg} is missing; run meson setup build/meson",
+            f"check-plain: {flag_arg} is missing; run cmake -G Ninja -B build/cmake -S .",
             file=sys.stderr,
         )
         return 1

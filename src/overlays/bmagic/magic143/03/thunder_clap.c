@@ -137,7 +137,8 @@ MATCH static void BMagic_ThunderClapBoltDrawBand(s16 band_height, s16 radius, s1
         g_ScratchPadVectors[3].vx = 0;
         g_ScratchPadVectors[3].vy = g_ScratchPadVectors[0].vy - band_height;
         g_ScratchPadVectors[3].vz = g_ScratchPadVectors[0].vz;
-        setVector(&g_ScratchPadVectors[0], 0, FIXED_MUL(rsin(g_ScratchPad.cells.words[1]), g_ScratchPad.cells.words[0]), -(i * 48));
+        setVector(&g_ScratchPadVectors[0], 0, FIXED_MUL(rsin(g_ScratchPad.cells.words[1]), g_ScratchPad.cells.words[0]),
+                  -(i * 48));
         g_ScratchPadVectors[1].vx = 0;
         g_ScratchPadVectors[1].vy = g_ScratchPadVectors[0].vy - band_height;
         g_ScratchPadVectors[1].vz = -(i * 48);
@@ -153,8 +154,9 @@ MATCH static void BMagic_ThunderClapBoltDrawBand(s16 band_height, s16 radius, s1
             setRGB2(prim, g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2]);
             setRGB3(prim, 1, 1, g_ScratchPad.cells.words[3]);
         }
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &p,
-                      &flag);
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                      &p, &flag);
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_G4));
         prim = GFX_CURSOR(POLY_G4);
         g_ScratchPadVectors[0].vy -= band_height;
@@ -172,8 +174,9 @@ MATCH static void BMagic_ThunderClapBoltDrawBand(s16 band_height, s16 radius, s1
             setRGB2(prim, 1, 1, g_ScratchPad.cells.words[3]);
             setRGB3(prim, 1, 1, 1);
         }
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &p,
-                      &flag);
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                      &p, &flag);
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_G4));
         prim = GFX_CURSOR(POLY_G4);
         g_ScratchPadVectors[0].vy += band_height * 2;
@@ -191,8 +194,9 @@ MATCH static void BMagic_ThunderClapBoltDrawBand(s16 band_height, s16 radius, s1
             setRGB2(prim, 1, 1, g_ScratchPad.cells.words[3]);
             setRGB3(prim, g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2]);
         }
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &p,
-                      &flag);
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                      &p, &flag);
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_G4));
         prim = GFX_CURSOR(POLY_G4);
         g_ScratchPadVectors[0].vy += band_height;
@@ -210,8 +214,9 @@ MATCH static void BMagic_ThunderClapBoltDrawBand(s16 band_height, s16 radius, s1
             setRGB2(prim, 1, 1, 1);
             setRGB3(prim, 1, 1, g_ScratchPad.cells.words[3]);
         }
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &p,
-                      &flag);
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                      &p, &flag);
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_G4));
         g_ScratchPadVectors[0].vy -= band_height * 2;
     }
@@ -235,8 +240,10 @@ MATCH static void BMagic_ThunderClapBoltDrawFlash(void) {
         prim = GFX_CURSOR(POLY_G3);
         SetPolyG3(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
-        setXY3(prim, SELF(PartyMember)->screen_x.value, SELF(PartyMember)->screen_y.value, SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 9), *radius),
-               SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 9), *radius), SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin((i + 1) << 9), *radius),
+        setXY3(prim, SELF(PartyMember)->screen_x.value, SELF(PartyMember)->screen_y.value,
+               SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 9), *radius),
+               SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 9), *radius),
+               SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin((i + 1) << 9), *radius),
                SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos((i + 1) << 9), *radius));
         setRGB0(prim, SELF(PartyMember)->timer * 8, SELF(PartyMember)->timer * 8, SELF(PartyMember)->timer * 6);
         setRGB1(prim, 1, 1, 1);
@@ -246,4 +253,6 @@ MATCH static void BMagic_ThunderClapBoltDrawFlash(void) {
 }
 
 /* D_801EFEE8 */
-Callback g_BMagicEffectModeHandlers[5] = {BMagic_ThunderClapBoltUpdate, BMagic_ThunderClapBoltStart, BMagic_ThunderClapBoltRise, BMagic_ThunderClapBoltFade, Effect_CountDownByTwoAndEnd};
+Callback g_BMagicEffectModeHandlers[5] = {BMagic_ThunderClapBoltUpdate, BMagic_ThunderClapBoltStart,
+                                          BMagic_ThunderClapBoltRise, BMagic_ThunderClapBoltFade,
+                                          Effect_CountDownByTwoAndEnd};

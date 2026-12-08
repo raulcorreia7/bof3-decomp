@@ -23,9 +23,12 @@
         SELF(PartyMember)->header.step += 1;                                    \
     }
 
-#define BMAGIC_BUFF_SPIKE_DROP_BODY(draw_glow, draw_body)                                                                                                             \
-    BMAGIC_BUFF_SPIKE_STEP_COMMON(draw_glow, draw_body, PartyMember* reset;, reset = SELF(PartyMember); reset->vars[2] = -0x10; reset->timer = 8; reset->vars[5] = 4)
+#define BMAGIC_BUFF_SPIKE_DROP_BODY(draw_glow, draw_body)                                               \
+    BMAGIC_BUFF_SPIKE_STEP_COMMON(draw_glow, draw_body, PartyMember* reset;, reset = SELF(PartyMember); \
+                                  reset->vars[2] = -0x10; reset->timer = 8; reset->vars[5] = 4)
 
-#define BMAGIC_BUFF_SPIKE_BOUNCE_BODY(draw_glow, draw_body) BMAGIC_BUFF_SPIKE_STEP_COMMON(draw_glow, draw_body, , SELF(PartyMember)->timer = 28 - SELF(PartyMember)->param.timer)
+#define BMAGIC_BUFF_SPIKE_BOUNCE_BODY(draw_glow, draw_body)                                       \
+    BMAGIC_BUFF_SPIKE_STEP_COMMON(draw_glow, draw_body, ,                                         \
+                                  SELF(PartyMember)->timer = 28 - SELF(PartyMember)->param.timer)
 
 #endif

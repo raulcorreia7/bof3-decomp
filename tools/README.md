@@ -2,18 +2,18 @@
 
 Every routine task is one command from the repository root. `<image>` is a target id with `/` written
 as `+`. Run each Python tool with `.venv/bin/python tools/<name>.py` or directly (`tools/<name>.py`);
-`--help` prints its verbs and examples. The Meson names run as `meson compile -C build/meson <name>`.
+`--help` prints its verbs and examples. The CMake targets run as `cmake --build build/cmake --target <name>`.
 
 ## Tasks
 
 - Set up: `tools/setup.sh --dev` (`--matching`, `--no-payloads`, `--no-sdk`) ([toolchain: setup](../docs/toolchain.md#setup))
 - Check the disc, extracted files, images: `tools/disc.py verify` ([toolchain: disc](../docs/toolchain.md#disc-manifest))
-- Build and check every image: `meson compile -C build/meson check` ([toolchain: commands](../docs/toolchain.md#commands))
-- Check one image: `meson compile -C build/meson check-<image>`
+- Build and check every image: `cmake --build build/cmake --target check` ([toolchain: commands](../docs/toolchain.md#commands))
+- Check one image: `cmake --build build/cmake --target check-<image>`
 - Write rows for another program: `<tool> --jsonl` (quality `--queue`, symbol refs)
-- List every image's C sources with no disc: `tools/emit_units.py [--output FILE]`; configure writes `build/meson/units.tsv`
-- Describe every image with no disc (load address, each function's address and size, its data rows): `tools/emit_images.py --output-dir DIR`; configure writes `build/meson/images/<image>.image.h`
-- Run every check before a push: `meson compile -C build/meson pre-push` ([pre-push](#pre-push))
+- List every image's C sources with no disc: `tools/emit_units.py [--output FILE]`; configure writes `build/cmake/units.tsv`
+- Describe every image with no disc (load address, each function's address and size, its data rows): `tools/emit_images.py --output-dir DIR`; configure writes `build/cmake/images/<image>.image.h`
+- Run every check before a push: `cmake --build build/cmake --target pre-push` ([pre-push](#pre-push))
 - Compare one function with retail: `tools/match.sh <target>@0x<ADDR>` ([match.sh](../docs/toolchain.md#matchsh))
 - Find twins in one image: `bin/coddog match <target> <func> -t 0.95` ([coddog](../docs/toolchain.md#coddog))
 - Rename a function or global everywhere: `tools/symbol.py rename OLD NEW` (an address name: `--image <target> --local`); its layout rows and unit file follow, unless the unit holds other functions: it keeps its name ([rename steps](../docs/naming.md#rename-steps))
@@ -29,13 +29,13 @@ as `+`. Run each Python tool with `.venv/bin/python tools/<name>.py` or directly
 - Count readability debt, gate touched files: `tools/quality.py`, `--queue`, `--diff BASE`, `--markdown [--update]` ([quality](#quality))
 - Check, list or write the address breadcrumbs above every definition: `tools/check_crumbs.py`, `--tsv PATH`, `--fix`
 - List every function's linkage and what differs: `tools/linkage_audit.py [--tsv PATH]`
-- Check every source compiles as plain C: `python3 tools/check_plain.py build/meson/plain-flags.txt`
+- Check every source compiles as plain C: `python3 tools/check_plain.py build/cmake/plain-flags.txt`
 - Check every source compiles as 32-bit C: `tools/check_c32.py [--list]`
 - Check every function's signature against its callers (host gcc `-Wreturn-type -Wcast-function-type -Wuninitialized -Wincompatible-pointer-types -Wint-conversion -Wimplicit-function-declaration`): `tools/check_hazards.py [--list] [--count]`
 - Check every prototype names its parameters as its definition does, with no `f()` declarations (`config/kept/prototypes.toml`): `tools/check_prototypes.py [--list] [--count] [--fix CLASS --skip NAMES]`
 - Check type loss between two revisions: `tools/typeloss.py HEAD~5 HEAD`
-- Format: `meson compile -C build/meson format` (or `tools/format.sh`) ([toolchain: commands](../docs/toolchain.md#commands))
-- Write the progress report: `meson compile -C build/meson report` ([toolchain: commands](../docs/toolchain.md#commands))
+- Format: `cmake --build build/cmake --target format` (or `tools/format.sh`) ([toolchain: commands](../docs/toolchain.md#commands))
+- Write the progress report: `cmake --build build/cmake --target report` ([toolchain: commands](../docs/toolchain.md#commands))
 - Set up a worktree for parallel work: `tools/worktree.sh --from <checkout> [--dir <dir>] <branch>` ([worktrees](#worktrees))
 - Read bytes through Rizin: `bin/rz <target> 'pdf @ <func>'` ([rizin](../docs/toolchain.md#rizin))
 
@@ -59,7 +59,7 @@ never fails. `report` stores the totals under `quality` in `report.json`.
 
 ## Pre-push
 
-`pre_push.sh [BASE_REF]` (Meson target `pre-push`) runs the checks in `tools/gate.txt`, one line each,
+`pre_push.sh [BASE_REF]` (CMake target `pre-push`) runs the checks in `tools/gate.txt`, one line each,
 and keeps the logs in `build/pre-push/`. CI runs it too. Commit first: the checks compare commits, so
 a tree with uncommitted changes fails before any check runs. `BASE_REF` defaults to the newest of
 `public/main`, `origin/main` and `main`. This table lists what fails each check.
@@ -92,7 +92,7 @@ a tree with uncommitted changes fails before any check runs. `BASE_REF` defaults
 | `order`         | declarations or symbols in a changed file are out of their recorded order               | none       |
 | `message-ids`   | `include/menu/message_ids.h` is stale, or a message id has no line in `include/msg/messages.def` | none       |
 
-`check-plain` (`python3 tools/check_plain.py build/meson/plain-flags.txt`) skips a source whose plain preprocessed text compiled before: the keys are empty files
+`check-plain` (`python3 tools/check_plain.py build/cmake/plain-flags.txt`) skips a source whose plain preprocessed text compiled before: the keys are empty files
 under `~/.cache/bof3-cc/plain`, shared like the object cache, so a header change recompiles only the
 sources that include it. `BOF3_CC_CACHE=0` turns that off, and `HEAVY_JOBS` caps its jobs.
 `symbol-rows` compiles the same plain text to assembly and reads the names it references; its cache is
@@ -107,7 +107,7 @@ that checkout while the worktree exists.
 
 ## Build plumbing
 
-Meson, setup and the pre-push checks call every other script in `tools/`; a contributor runs none of them. The compiler wrapper `cc.py` keeps its object cache in `~/.cache/bof3-cc` (`--prune`, `--stats`). `bin/internal/` holds `find-tool` and the binutils wrappers the build uses.
+CMake, setup and the pre-push checks call every other script in `tools/`; a contributor runs none of them. The compiler wrapper `cc.py` keeps its object cache in `~/.cache/bof3-cc` (`--prune`, `--stats`). `bin/internal/` holds `find-tool` and the binutils wrappers the build uses.
 
 ## Layout
 
@@ -116,4 +116,4 @@ lives in the `tools/bof3/` package, and the tests are in `tools/tests/`. The pac
 it raises `bof3.errors.Bof3Error` and never prints, exits or starts a process. The only code that
 reads files, runs Git, or exits is `tools/bof3/adapters/` and each tool's `main`,
 which parses its arguments, calls the package, prints and returns the exit code. A command with no
-arguments that every contributor runs is also a Meson run target.
+arguments that every contributor runs is also a CMake custom target.

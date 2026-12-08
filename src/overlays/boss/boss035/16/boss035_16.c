@@ -174,22 +174,28 @@ u16 g_BossGaistSoundIds[4] = {0x0600, 0x0600, 0x0601, 0xFFFF};
 u16 g_BossTorchSoundIds[4] = {0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
 
 /* D_800C1D2C */
-Callback g_BossModeHandlers[12] = {Boss_InitGaistScript,  Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
-                                   Battle_EnemyUpdateHit, Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
+Callback g_BossModeHandlers[12] = {Boss_InitGaistScript,      Battle_EnemyDoNothing,       Battle_EnemyRequestStance,
+                                   Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
+                                   Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,      Battle_EnemyUpdateAction,
+                                   Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
 
 /* D_800C1D5C */
 Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing_800C18FC, Boss_DoNothing, Boss_ClearWindowBusy};
 
 /* D_800C1D68 */
-Callback g_BossTorchModeHandlers[12] = {Boss_InitTorchScript,  Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
-                                        Battle_EnemyUpdateHit, Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
+Callback g_BossTorchModeHandlers[12] = {
+    Boss_InitTorchScript,        Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
+    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
+    Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     func_801E5288};
 
 /* D_800C1D98 */
 Callback g_BossTorchScriptHandlers[3] = {Boss_TargetGaist, Boss_DoNothing_800C1A44, Boss_DoNothing_800C1A4C};
 
 /* D_800C1DA4 */
-Callback g_BossSample9ModeHandlers[12] = {Boss_InitSample9Script, Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
-                                          Battle_EnemyUpdateHit,  Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
+Callback g_BossSample9ModeHandlers[12] = {
+    Boss_InitSample9Script,      Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
+    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
+    Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     func_801E5288};
 
 /* D_800C1DD4 */
 Callback g_BossSample9ScriptHandlers[3] = {Boss_DoNothing_800C1B34, Boss_DoNothing_800C1B3C, Boss_DoNothing_800C1B44};

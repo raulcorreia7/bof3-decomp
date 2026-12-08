@@ -28,8 +28,10 @@ MATCH void Scene_ShisuIngredientsRun(void) {
             if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
                 break;
             }
-            if ((u16)Item_Count(ITEM_CATEGORY_ITEM, ITEM_SHALY_SEED, 0) == 0 || (u16)Item_Count(ITEM_CATEGORY_ITEM, ITEM_VINEGAR, 0) == 0 ||
-                (u16)Item_Count(ITEM_CATEGORY_ITEM, ITEM_HORSERADISH, 0) == 0 || (u16)Item_Count(ITEM_CATEGORY_ITEM, ITEM_MACKEREL, 0) == 0) {
+            if ((u16)Item_Count(ITEM_CATEGORY_ITEM, ITEM_SHALY_SEED, 0) == 0 ||
+                (u16)Item_Count(ITEM_CATEGORY_ITEM, ITEM_VINEGAR, 0) == 0 ||
+                (u16)Item_Count(ITEM_CATEGORY_ITEM, ITEM_HORSERADISH, 0) == 0 ||
+                (u16)Item_Count(ITEM_CATEGORY_ITEM, ITEM_MACKEREL, 0) == 0) {
                 g_ScenarioState.sub_step = 0xB;
             } else {
                 g_ScenarioState.sub_step = 0xF;

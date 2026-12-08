@@ -228,7 +228,8 @@ MATCH void Actor_UpdateWanderHome(Actor* record) {
             record->move_timer = timer;
         }
         result = Actor_FindFreeFacing(record);
-        if (((result & BYTE_MASK) != GAME_NONE) && (SELF(Actor)->timer != 0) && (Actor_IsAheadInHomeBox(record) & BYTE_MASK)) {
+        if (((result & BYTE_MASK) != GAME_NONE) && (SELF(Actor)->timer != 0) &&
+            (Actor_IsAheadInHomeBox(record) & BYTE_MASK)) {
             spad_c                   = SELF(Actor);
             spad_c->vars[0]          = spad_c->header.mode;
             SELF(Actor)->header.mode = ACTOR_MODE_TURN;
@@ -283,7 +284,8 @@ MATCH void Actor_RunRoute(void* entity) {
             sub = rec + 0x74;
         } while (0); /* FAKE: the block holds the pointer setup. */
         if (mode != 0) {
-            sel = Script_Run((ScriptState*)sub, (ScriptStream)(*(s32**)((u8*)g_AreaLoads[g_GameArea.area_id] + 0x10))[rec[0x77]]);
+            sel = Script_Run((ScriptState*)sub,
+                             (ScriptStream)(*(s32**)((u8*)g_AreaLoads[g_GameArea.area_id] + 0x10))[rec[0x77]]);
             if (rec[0x75] != 0) {
                 Actor_StartRouteWait(sub);
             }
@@ -298,7 +300,8 @@ MATCH void Actor_RunRoute(void* entity) {
                 Actor* spad;
                 SELF(Actor)->counter = (0x10 / rate);
                 rec[0x7B]--;
-                if (((SELF(Actor)->option_flags & ACTOR_OPT_NO_TARGET) == 0) && ((Actor_IsAheadOccupied((Actor*)rec) << 0x18) != 0)) {
+                if (((SELF(Actor)->option_flags & ACTOR_OPT_NO_TARGET) == 0) &&
+                    ((Actor_IsAheadOccupied((Actor*)rec) << 0x18) != 0)) {
                     SELF(Actor)->direction &= 7;
                     rec[0x76] = saved_flag;
                     rec[0x7B] = 0;
@@ -326,7 +329,8 @@ MATCH void Actor_RunRoute(void* entity) {
             }
         }
     } else {
-        if (((SELF(Actor)->option_flags & ACTOR_OPT_NO_TARGET) == 0) && ((Actor_IsAheadOccupied((Actor*)rec) << 0x18) != 0)) {
+        if (((SELF(Actor)->option_flags & ACTOR_OPT_NO_TARGET) == 0) &&
+            ((Actor_IsAheadOccupied((Actor*)rec) << 0x18) != 0)) {
             SELF(Actor)->direction &= 7;
             rec[0x74]          = rec[0x74] | ACTOR_INTERACTION_MOVING | ACTOR_INTERACTION_SCRIPT_REQUEST;
             SELF(Actor)->timer = 0;

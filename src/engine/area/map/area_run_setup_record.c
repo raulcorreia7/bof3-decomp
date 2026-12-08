@@ -2,7 +2,8 @@
 
 /* The high nibble of a setup stream record selects its handler; 0xF0 and above are control records. */
 typedef enum AreaSetupType {
-    AREA_SETUP_TYPE_ENTITY                      = 0x0, /* map entity: scene record id, position, mode, move mode, step, options, label, route row */
+    AREA_SETUP_TYPE_ENTITY =
+        0x0, /* map entity: scene record id, position, mode, move mode, step, options, label, route row */
     AREA_SETUP_TYPE_ENTITY_NO_ROUTE             = 0x1, /* type 0 without the route row byte */
     AREA_SETUP_TYPE_ENTITY_ATTACHED             = 0x2, /* type 0 plus the attach actor and offset row bytes */
     AREA_SETUP_TYPE_ENTITY_VOICED               = 0x3, /* type 0 plus a voice flags byte */
@@ -11,12 +12,12 @@ typedef enum AreaSetupType {
     AREA_SETUP_TYPE_ENTITY_NO_SCENE_RECORD      = 0x6, /* entity without a scene record id */
     AREA_SETUP_TYPE_ENTITY_7                    = 0x7, /* map entity, record id and position one byte earlier */
     AREA_SETUP_TYPE_ENTITY_BLOCKER              = 0x8, /* short record that blocks the cells under the actor */
-    AREA_SETUP_TYPE_ENTITY_FLAGGED              = 0x9, /* map entity whose bit in the scene flags picks its first script */
-    AREA_SETUP_TYPE_ENTITY_DEF_ROW              = 0xA, /* entity whose scene record is a row index of the area's 8-byte table */
-    AREA_SETUP_TYPE_PARTY_DEF_ROW               = 0xB, /* party actor row whose scene record is a row index of that table */
-    AREA_SETUP_TYPE_SCROLL_ROUTE                = 0xC, /* start a scroll route */
-    AREA_SETUP_TYPE_ENTITY_CALLBACK             = 0xD, /* set the current entity callback */
-    AREA_SETUP_TYPE_ACTOR                       = 0xE, /* Actor_Create: a staged scene object */
+    AREA_SETUP_TYPE_ENTITY_FLAGGED  = 0x9, /* map entity whose bit in the scene flags picks its first script */
+    AREA_SETUP_TYPE_ENTITY_DEF_ROW  = 0xA, /* entity whose scene record is a row index of the area's 8-byte table */
+    AREA_SETUP_TYPE_PARTY_DEF_ROW   = 0xB, /* party actor row whose scene record is a row index of that table */
+    AREA_SETUP_TYPE_SCROLL_ROUTE    = 0xC, /* start a scroll route */
+    AREA_SETUP_TYPE_ENTITY_CALLBACK = 0xD, /* set the current entity callback */
+    AREA_SETUP_TYPE_ACTOR           = 0xE, /* Actor_Create: a staged scene object */
 } AreaSetupType;
 
 /* func_801A4BF8 */

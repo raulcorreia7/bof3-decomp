@@ -266,7 +266,8 @@ MATCH static void SYS_LinkOT(void) {
     packet         = (u8*)g_GfxLayerLinks;
     work_offset    = 0x70;
     do {
-        AddPrims((u32*)((u8*)g_GfxCurrentBuffer + work_offset), (void*)((g_GfxBufferIndex << 5) + (u32)packet), *ordering_table);
+        AddPrims((u32*)((u8*)g_GfxCurrentBuffer + work_offset), (void*)((g_GfxBufferIndex << 5) + (u32)packet),
+                 *ordering_table);
         ordering_table++;
         index++;
         packet += 4;
@@ -389,7 +390,8 @@ MATCH static void SYS_ShowException(void) {
         }
 
         UI_TextDrawGlyphString(20, 20, UI_TEXT_NORMAL, (void*)g_ExceptionTitle);
-        UI_TextDrawGlyphString(100, 20, UI_TEXT_HIGHLIGHT, *(void* const*)((u8*)g_ExceptionCauseNames + (exception_code & CAUSE_EXCMASK)));
+        UI_TextDrawGlyphString(100, 20, UI_TEXT_HIGHLIGHT,
+                               *(void* const*)((u8*)g_ExceptionCauseNames + (exception_code & CAUSE_EXCMASK)));
 
         TEXT_Format(g_UITextFormatBuffer, g_ExceptionHexFormat, exception_pc);
         UI_TextDrawGlyphString(70, 36, 3, (void*)g_UITextFormatBuffer);
@@ -433,7 +435,8 @@ MATCH static void SYS_ThreadRun(void) {
             switch (g_SysCurrentThread->state) {
                 case SYS_THREAD_OPEN:
                     EnterCriticalSection();
-                    g_SysCurrentThread->thread_id = OpenTh((long (*)())g_SysCurrentThread->entry, g_SysCurrentThread->stack, g_SysCurrentThread->gp);
+                    g_SysCurrentThread->thread_id = OpenTh((long (*)())g_SysCurrentThread->entry,
+                                                           g_SysCurrentThread->stack, g_SysCurrentThread->gp);
                     ExitCriticalSection();
                     goto dispatch;
 

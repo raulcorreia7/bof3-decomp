@@ -25,9 +25,13 @@ MATCH u8 Script_OpsRunAppearance(ScriptState* sub, ScriptStream stream, u8 value
     switch (code[sub->cursor]) {
         case ACTOR_SCRIPT_APPEARANCE_START_PALETTE_FADE:
             if (Actor_GetOwner() != 1) {
-                g_CurrentActor->fade_slot = GFX_PaletteAllocFade(SELF(void), (code + sub->cursor)[1], (code + sub->cursor)[2], (code + sub->cursor)[3], (code + sub->cursor)[4]);
+                g_CurrentActor->fade_slot =
+                    GFX_PaletteAllocFade(SELF(void), (code + sub->cursor)[1], (code + sub->cursor)[2],
+                                         (code + sub->cursor)[3], (code + sub->cursor)[4]);
             } else {
-                g_Game.current->palette_fade = GFX_PaletteAllocFade(SELF(void), (code + sub->cursor)[1], (code + sub->cursor)[2], (code + sub->cursor)[3], (code + sub->cursor)[4]);
+                g_Game.current->palette_fade =
+                    GFX_PaletteAllocFade(SELF(void), (code + sub->cursor)[1], (code + sub->cursor)[2],
+                                         (code + sub->cursor)[3], (code + sub->cursor)[4]);
             }
             sub->cursor += 4;
             break;
@@ -132,7 +136,9 @@ MATCH u8 Script_OpsRunAppearance(ScriptState* sub, ScriptStream stream, u8 value
             sub->cursor += 4;
             break;
         case ACTOR_SCRIPT_APPEARANCE_WAIT_UNTIL_MOVE_ENDS:
-            if ((((ScriptStateHead*)sub)->flags_word & (ACTOR_INTERACTION_SCRIPT_REQUEST | ACTOR_INTERACTION_SCRIPT_PENDING)) == ACTOR_INTERACTION_SCRIPT_REQUEST) {
+            if ((((ScriptStateHead*)sub)->flags_word &
+                 (ACTOR_INTERACTION_SCRIPT_REQUEST | ACTOR_INTERACTION_SCRIPT_PENDING)) ==
+                ACTOR_INTERACTION_SCRIPT_REQUEST) {
                 sub->cursor -= 1;
             }
             break;

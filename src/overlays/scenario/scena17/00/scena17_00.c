@@ -198,11 +198,12 @@ MATCH void Scene_EndingRiseCamera(void) {
 
     if (g_AreaCameraMoving == 0) {
         Area_ScrollAdvance(Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY));
-        g_AreaScrollTargetX     = TO_COORD(38);
-        g_AreaCameraHeightDelta = ((Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY) - g_AreaCameraHeight) / 128);
-        step                    = &g_ScenarioState.step;
-        g_AreaSceneMode         = 1;
-        *step                   = *step + 1;
+        g_AreaScrollTargetX = TO_COORD(38);
+        g_AreaCameraHeightDelta =
+            ((Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY) - g_AreaCameraHeight) / 128);
+        step            = &g_ScenarioState.step;
+        g_AreaSceneMode = 1;
+        *step           = *step + 1;
         return;
     }
     height             = g_AreaCameraHeight;
@@ -506,7 +507,8 @@ MATCH void Scene_EpilogueWaitExit(void) {
     s8* state;
 
     if ((g_PadStates[0].pressed & PADRdown) || g_EndingInputPressed != 0) {
-        SND_StartDecrescendo(g_BGMTracks[g_SaveData.snd_bgm_id].sep_slot, g_BGMTracks[g_SaveData.snd_bgm_id].sequence, BGM_CUE_LEVEL_DEFAULT, 16);
+        SND_StartDecrescendo(g_BGMTracks[g_SaveData.snd_bgm_id].sep_slot, g_BGMTracks[g_SaveData.snd_bgm_id].sequence,
+                             BGM_CUE_LEVEL_DEFAULT, 16);
         UI_ModeSet(UI_MODE_LONG_FADE_OUT);
         state = &g_ScenarioState.step;
         (*state)++;
@@ -632,7 +634,8 @@ MATCH static void Scene_EndingDrawIris(s32 scale, s32 shade) {
     col    = shade;
     PushMatrix();
     setVector(&axis, 0, 0, 0);
-    setVector(&rot, (g_AreaScrollTargetX >> 9) - AREA_CELL_ORIGIN, (g_AreaScrollTargetCoordY.fixed >> 9) - AREA_CELL_ORIGIN,
+    setVector(&rot, (g_AreaScrollTargetX >> 9) - AREA_CELL_ORIGIN,
+              (g_AreaScrollTargetCoordY.fixed >> 9) - AREA_CELL_ORIGIN,
               -Area_HeightSample(g_AreaScrollTargetCoordX.fixed, g_AreaScrollTargetY) / 2);
     RotTransMatrix(&rot, mtx, &flag);
     RotMatrix(&axis, &mtx);
@@ -652,7 +655,8 @@ MATCH static void Scene_EndingDrawIris(s32 scale, s32 shade) {
         tri = GFX_CURSOR(POLY_G3);
         setPolyG3(tri);
         PSX_SET_SEMI_TRANSPARENT(tri);
-        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&tri->x0, (long*)&tri->x1, (long*)&tri->x2, &p, &sxy);
+        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&tri->x0,
+                      (long*)&tri->x1, (long*)&tri->x2, &p, &sxy);
         setRGB0(tri, 0, 0, 0);
         setRGB1(tri, col, col, col);
         setRGB2(tri, col, col, col);
@@ -663,7 +667,8 @@ MATCH static void Scene_EndingDrawIris(s32 scale, s32 shade) {
         quad = GFX_CURSOR(POLY_F4);
         setPolyF4(quad);
         PSX_SET_SEMI_TRANSPARENT(quad);
-        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&quad->x0, (long*)&quad->x2, (long*)&quad->x3, &p, &sxy);
+        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&quad->x0,
+                      (long*)&quad->x2, (long*)&quad->x3, &p, &sxy);
         quad->x0 = tri->x1;
         quad->x1 = tri->x2;
         quad->y0 = tri->y1;

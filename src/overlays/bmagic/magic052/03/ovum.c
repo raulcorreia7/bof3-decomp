@@ -129,4 +129,6 @@ MATCH static void Effect_End(void) {
 }
 
 /* D_801EEC10 */
-static const BMagicOvumChildStepHandlers s_BMagicOvumChildStepHandlers = {{BMagic_OvumChildStart, BMagic_OvumChildPlay, Effect_End}};
+static const BMagicOvumChildStepHandlers s_BMagicOvumChildStepHandlers = {
+    {BMagic_OvumChildStart, BMagic_OvumChildPlay, Effect_End}
+};

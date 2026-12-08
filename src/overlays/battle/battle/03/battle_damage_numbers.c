@@ -18,7 +18,8 @@ MATCH void Battle_UpdateDamageNumber(void) {
                 if (slot->header.mode < 3U) {
                     Battle_DrawRollingDigits(slot->palette);
                 } else {
-                    Battle_DrawNumber((COORD_INT(slot->pos.x) - 0xC), COORD_INT(slot->pos.y), slot->palette, slot->target_index.capture_count);
+                    Battle_DrawNumber((COORD_INT(slot->pos.x) - 0xC), COORD_INT(slot->pos.y), slot->palette,
+                                      slot->target_index.capture_count);
                 }
                 break;
             case 1:
@@ -208,7 +209,8 @@ MATCH static void Battle_DrawRollingDigits(u8 palette) {
         do {
             loop_view     = (BattleDigitRoll*)D_801EC2E0;
             current_digit = loop_view->digit;
-            Battle_DrawNumber((loop_view->x - digit_index * 8 - 12), loop_view->y, palette, ((current_digit + digit_index) % 10));
+            Battle_DrawNumber((loop_view->x - digit_index * 8 - 12), loop_view->y, palette,
+                              ((current_digit + digit_index) % 10));
         } while (--digit_index >= 0);
     }
 }

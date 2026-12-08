@@ -5,4 +5,6 @@
 u32 g_AreaModuleId = 173;
 
 /* The torch gauge cells and their alignment bytes. */
-TorchGaugeCells D_801F2C04 = {{{0xB0, 0x98}, {0xE0, 0x90}}};
+TorchGaugeCells D_801F2C04 = {
+    {{0xB0, 0x98}, {0xE0, 0x90}}
+};

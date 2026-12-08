@@ -47,9 +47,11 @@ MATCH void Scene_RunUpperFight(void) {
                 g_ScriptVars[2]          = 1;
                 g_ScenarioState.sub_step = 7;
                 if (g_SaveData.party.order[PARTY_ORDER_FIELD][0] == CHAR_ID_RYU_YOUNG) {
-                    Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR, TO_COORD(59), TO_COORD(26), AREA_ENTRY_MAP_LOADING | 0x08 | FACING_UP_RIGHT);
+                    Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR, TO_COORD(59), TO_COORD(26),
+                                           AREA_ENTRY_MAP_LOADING | 0x08 | FACING_UP_RIGHT);
                 } else {
-                    Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR, TO_COORD(59), TO_COORD(26), AREA_ENTRY_MAP_LOADING | 0x08 | FACING_RIGHT);
+                    Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR, TO_COORD(59), TO_COORD(26),
+                                           AREA_ENTRY_MAP_LOADING | 0x08 | FACING_RIGHT);
                 }
                 g_GamePrevSelection = 0x22;
             }
@@ -64,9 +66,11 @@ MATCH void Scene_RunUpperFight(void) {
                 g_ScriptVars[2]          = 1;
                 g_ScenarioState.sub_step = 10;
                 if (g_SaveData.party.order[PARTY_ORDER_FIELD][0] == CHAR_ID_RYU_YOUNG) {
-                    Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR, TO_COORD(60), TO_COORD(72), AREA_ENTRY_MAP_LOADING | 0x08 | FACING_UP_RIGHT);
+                    Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR, TO_COORD(60), TO_COORD(72),
+                                           AREA_ENTRY_MAP_LOADING | 0x08 | FACING_UP_RIGHT);
                 } else {
-                    Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR, TO_COORD(60), TO_COORD(72), AREA_ENTRY_MAP_LOADING | 0x08 | FACING_RIGHT);
+                    Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR, TO_COORD(60), TO_COORD(72),
+                                           AREA_ENTRY_MAP_LOADING | 0x08 | FACING_RIGHT);
                 }
             }
             break;

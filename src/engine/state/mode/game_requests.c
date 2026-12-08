@@ -4,7 +4,8 @@
 /* func_801B5684 */
 MATCH bool Game_LeaderSwitchRequest(void) {
     if (g_Game.party_size >= 2U) {
-        if (!((g_Game.flags | g_Game.walk_flags) & AREA_WALK_ACCEPT_LOCK) && (g_PadStates[0].pressed & g_InputMasks[FIELD_INPUT_SWITCH_LEADER])) {
+        if (!((g_Game.flags | g_Game.walk_flags) & AREA_WALK_ACCEPT_LOCK) &&
+            (g_PadStates[0].pressed & g_InputMasks[FIELD_INPUT_SWITCH_LEADER])) {
             if (Party_CanSwitchLeader() & BYTE_MASK) {
                 SELF(Actor)->header.mode = FIELD_TASK_MODE_LEADER_SWITCH;
                 SELF(Actor)->header.step = 0;
@@ -41,7 +42,8 @@ MATCH static s32 func_801B57F8(void) {
         return 0;
     }
     mode = g_Game.party_size;
-    if (mode <= 1u || (g_Game.members[1].header.mode != 1 && g_Game.members[1].header.mode != 6) || mode != 3 || g_Game.members[2].header.mode == 1 || g_Game.members[2].header.mode == 6) {
+    if (mode <= 1u || (g_Game.members[1].header.mode != 1 && g_Game.members[1].header.mode != 6) || mode != 3 ||
+        g_Game.members[2].header.mode == 1 || g_Game.members[2].header.mode == 6) {
         return 1;
     }
     return 0;
@@ -66,7 +68,9 @@ MATCH bool Game_CameraLookRequest(void) {
 /* func_801B5910 */
 MATCH bool Game_SceneCameraRequest(void) {
     if (!(g_Game.flags & 0x2000)) {
-        if (!(g_GameRequestFlags & (AREA_LOAD_FLAG_WORLD_MAP | AREA_LOAD_FLAG_FISHING | AREA_LOAD_FLAG_NO_ACTOR_SCRIPT | AREA_LOAD_FLAG_SHOP)) && (g_PadStates[0].pressed & PADstart)) {
+        if (!(g_GameRequestFlags & (AREA_LOAD_FLAG_WORLD_MAP | AREA_LOAD_FLAG_FISHING | AREA_LOAD_FLAG_NO_ACTOR_SCRIPT |
+                                    AREA_LOAD_FLAG_SHOP)) &&
+            (g_PadStates[0].pressed & PADstart)) {
             Actor_RequestRoute(SELF(Actor)->direction);
             g_GameStateIndex         = GAME_REQUEST_SCENE_CAMERA;
             SELF(Actor)->header.mode = 0xE;
@@ -128,7 +132,8 @@ MATCH s8 Game_FindRockAhead(void) {
     do {
         if (g_SpawnedActors[index].header.flags != 0 && g_SpawnedActors[index].type == ACTOR_TYPE_ROCK) {
             /* FAKE: Actor_IsInRange reads the row through the field actor layout. */
-            if (Actor_IsInRange(pos_x, pos_y, COORD_INT(SELF(Actor)->pos.z), 0, (Actor*)&g_SpawnedActors[index]) & BYTE_MASK) {
+            if (Actor_IsInRange(pos_x, pos_y, COORD_INT(SELF(Actor)->pos.z), 0, (Actor*)&g_SpawnedActors[index]) &
+                BYTE_MASK) {
                 return index;
             }
         }

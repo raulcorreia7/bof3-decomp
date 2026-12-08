@@ -41,7 +41,8 @@ MATCH void func_801A27C4(Actor* entity) {
 
     mode            = entity->move_mode;
     entity->roll_90 = 0;
-    if (mode != 0 && SELF(Actor)->header.mode != ACTOR_MODE_REQUEST_SCRIPT && SELF(Actor)->header.mode != ACTOR_MODE_ROUTE && SELF(Actor)->vars[0] != ACTOR_MODE_ROUTE) {
+    if (mode != 0 && SELF(Actor)->header.mode != ACTOR_MODE_REQUEST_SCRIPT &&
+        SELF(Actor)->header.mode != ACTOR_MODE_ROUTE && SELF(Actor)->vars[0] != ACTOR_MODE_ROUTE) {
         Actor_PaceFree(entity, g_RouteSpeedScale[mode], 2);
         saved = SELF(Actor)->direction;
         for (i = 0; i < 4; i++) {
@@ -49,7 +50,9 @@ MATCH void func_801A27C4(Actor* entity) {
             if ((Actor_IsAheadBlocked(entity) & BYTE_MASK) != 0) {
                 continue;
             }
-            if ((SELF(Actor)->header.mode == ACTOR_MODE_WANDER_HOME || SELF(Actor)->vars[0] == ACTOR_MODE_WANDER_HOME) && (Actor_IsAheadInHomeBox(entity) & BYTE_MASK) == 0) {
+            if ((SELF(Actor)->header.mode == ACTOR_MODE_WANDER_HOME ||
+                 SELF(Actor)->vars[0] == ACTOR_MODE_WANDER_HOME) &&
+                (Actor_IsAheadInHomeBox(entity) & BYTE_MASK) == 0) {
                 continue;
             }
             break;

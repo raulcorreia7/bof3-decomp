@@ -366,12 +366,14 @@ MATCH static void Boss_InitAfterimage(void) {
 }
 
 /* D_800C2744 */
-BossEnemyScriptByte g_BossEnemyScript[12]  = {0x80, 0x00, 0x86, 0x06, 0x81, 0x01, 0x86, 0x06, 0x80, 0x00, 0x00, 0x00};
+BossEnemyScriptByte g_BossEnemyScript[12] = {0x80, 0x00, 0x86, 0x06, 0x81, 0x01, 0x86, 0x06, 0x80, 0x00, 0x00, 0x00};
 /* D_800C2750 */
-u16                 g_BossEnemyActions[6]  = {0x0602, 0x0605, 0x0600, 0x0601, 0x0604, 0};
+u16                 g_BossEnemyActions[6] = {0x0602, 0x0605, 0x0600, 0x0601, 0x0604, 0};
 /* D_800C275C */
-Callback            g_BossModeHandlers[12] = {Boss_InitEnemyScript,  Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Boss_RunStep,          Boss_DoNothing,
-                                              Battle_EnemyUpdateHit, Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing, func_801E5288};
+Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript,      Battle_EnemyDoNothing,  Battle_EnemyRequestStance,
+                                   Battle_EnemyUpdateIdle,    Boss_RunStep,           Boss_DoNothing,
+                                   Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,
+                                   Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,  func_801E5288};
 
 /* Shared code, placed here for link order. */
 #include "shared/Effect_ShakeScreen.inc.c"
@@ -385,6 +387,8 @@ Callback g_BossEnemyScriptModeHandlers[3] = {Boss_TriggerRetreat, Boss_CheckRetr
 /* D_800C27AC */
 Callback g_BossDiveEffectModeHandlers[2]  = {Boss_UpdateDiveEffect, Boss_UpdateAfterimage};
 /* D_800C27B4 */
-Callback g_BossDiveStepHandlers[7]        = {Boss_InitDiveEffect, Boss_WaitDiveWindup, Boss_AscendDiveEffect, Boss_StepDiveCharge, Boss_StartDiveReturn, Boss_ArcDiveReturn, Boss_EndDiveEffect};
+Callback g_BossDiveStepHandlers[7]        = {Boss_InitDiveEffect, Boss_WaitDiveWindup,  Boss_AscendDiveEffect,
+                                             Boss_StepDiveCharge, Boss_StartDiveReturn, Boss_ArcDiveReturn,
+                                             Boss_EndDiveEffect};
 /* D_800C27D0 */
 Callback g_BossAfterimageStepHandlers[2]  = {Boss_InitAfterimage, Effect_ShakeScreen};

@@ -21,7 +21,8 @@ MATCH u8* Menu_DrawGlyphAt(s16 x, s16 y, u8 color, u8* cursor, u8 glyph_left, u8
         case 21:
             cursor += 1;
             setXYWH(poly, x, y, glyph_right - glyph_left, 12);
-            setUVWH(poly, glyph_left + ((*cursor + 0x64) % 21) * 12, ((*cursor + 0x64) / 21) * 12, glyph_right - glyph_left, 12);
+            setUVWH(poly, glyph_left + ((*cursor + 0x64) % 21) * 12, ((*cursor + 0x64) / 21) * 12,
+                    glyph_right - glyph_left, 12);
             PSX_SET_NEUTRAL_RGB(poly);
             poly->clut  = GetClut((color & 0xF) * 16, STAGE_PALETTE_Y);
             poly->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y);
@@ -40,9 +41,11 @@ MATCH u8* Menu_DrawGlyphAt(s16 x, s16 y, u8 color, u8* cursor, u8 glyph_left, u8
         default:
             setXYWH(poly, x, y, glyph_right - glyph_left, 12);
             if (*cursor < 0x5B) {
-                setUVWH(poly, glyph_left + GLYPH_COL(*cursor) * 12, GLYPH_ROW(*cursor) * 12, glyph_right - glyph_left, 12);
+                setUVWH(poly, glyph_left + GLYPH_COL(*cursor) * 12, GLYPH_ROW(*cursor) * 12, glyph_right - glyph_left,
+                        12);
             } else {
-                setUVWH(poly, glyph_left + ((*cursor + 0x23) % 21) * 12, ((*cursor + 0x23) / 21) * 12, glyph_right - glyph_left, 12);
+                setUVWH(poly, glyph_left + ((*cursor + 0x23) % 21) * 12, ((*cursor + 0x23) / 21) * 12,
+                        glyph_right - glyph_left, 12);
             }
             PSX_SET_NEUTRAL_RGB(poly);
             poly->clut  = GetClut((color & 0xF) * 16, STAGE_PALETTE_Y);

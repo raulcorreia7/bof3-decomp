@@ -36,8 +36,9 @@ MATCH void Battle_CastBackhand(void) {
     u8          mode;
     u16         base;
 
-    g_Battle.target_record->hp_change = Battle_CalcDamage(g_Battle.active_battler, g_Battle.target, BATTLE_ELEMENT_FROM_WEAPON);
-    mode                              = LOBU(g_Battle.target);
+    g_Battle.target_record->hp_change =
+        Battle_CalcDamage(g_Battle.active_battler, g_Battle.target, BATTLE_ELEMENT_FROM_WEAPON);
+    mode = LOBU(g_Battle.target);
     if (mode < 3u) {
         base = g_Game.members[mode].chr.hp;
     } else {
@@ -75,7 +76,8 @@ MATCH void Battle_CastOvum(void) {
     u32 battler;
 
     battler = g_Battle.target;
-    if ((g_Game.members[battler].u.turn.action_flags.value & (BATTLER_ACTION_DRAGON_FORM_QUEUED | BATTLER_ACTION_DRAGON_FORM)) == 0u) {
+    if ((g_Game.members[battler].u.turn.action_flags.value &
+         (BATTLER_ACTION_DRAGON_FORM_QUEUED | BATTLER_ACTION_DRAGON_FORM)) == 0u) {
         if (BATTLER_IS_PLAYER(battler)) {
             g_Game.members[battler].status_counter = 0u;
         }
@@ -320,7 +322,8 @@ MATCH void Battle_CastSacrifice(void) {
 
 /* func_800A0BF4 */
 MATCH void Battle_CastCure(void) {
-    ((volatile BattleTurn*)g_Battle.target_record)->hp_change = Battle_CalcHeal(g_Battle.active_battler, g_Battle.target);
+    ((volatile BattleTurn*)g_Battle.target_record)->hp_change =
+        Battle_CalcHeal(g_Battle.active_battler, g_Battle.target);
     Battle_CureStatus(g_Battle.target, 0xBFC);
 }
 
@@ -382,10 +385,11 @@ MATCH void func_800A0D64(void) {
     u8          battler;
     BattleTurn* record;
 
-    index                             = g_Battle.action_id;
+    index      = g_Battle.action_id;
     /* kept: the volatile table read changes the retail register schedule. */
-    base_value                        = ((Ability*)g_Abilities)[index].power;
-    g_Battle.target_record->hp_change = Battle_RollActionDamage(g_BattleActiveBattler_nv, g_BattleTarget_nv, base_value, 0);
+    base_value = ((Ability*)g_Abilities)[index].power;
+    g_Battle.target_record->hp_change =
+        Battle_RollActionDamage(g_BattleActiveBattler_nv, g_BattleTarget_nv, base_value, 0);
     /* FAKE: keeps the record store ahead of the selector read. */
     FAKE_ORDER_FENCE();
     battler = g_BattleTarget_nv;
@@ -450,8 +454,10 @@ MATCH void Battle_CastDisembowel(void) {
             tenth = ENCOUNTER_ENEMIES[ENEMY_COMBATANT(g_Battle.active_battler).type].hp / 10;
             if (tenth < max_hp) {
                 ENEMY_COMBATANT(g_Battle.active_battler).stats.max_hp = max_hp - tenth;
-                ENEMY_COMBATANT(g_Battle.active_battler).base.max_hp -= ENCOUNTER_ENEMIES[ENEMY_COMBATANT(g_Battle.active_battler).type].hp / 10;
-                if (ENEMY_COMBATANT(g_Battle.active_battler).stats.max_hp < ENEMY_COMBATANT(g_Battle.active_battler).hp) {
+                ENEMY_COMBATANT(g_Battle.active_battler).base.max_hp -=
+                    ENCOUNTER_ENEMIES[ENEMY_COMBATANT(g_Battle.active_battler).type].hp / 10;
+                if (ENEMY_COMBATANT(g_Battle.active_battler).stats.max_hp <
+                    ENEMY_COMBATANT(g_Battle.active_battler).hp) {
                     ENEMY_COMBATANT(g_Battle.active_battler).hp = ENEMY_COMBATANT(g_Battle.active_battler).stats.max_hp;
                 }
             }
@@ -577,7 +583,8 @@ MATCH void Battle_CastSanctuary(void) {
         for (i = 0; i < 8; i++) {
             D_80145FB4[ACTIVE_BATTLER].pad_08[i] = 0;
         }
-        g_Game.members[ACTIVE_BATTLER].u.turn.damage_flags.volatile_value &= ~(BATTLER_DAMAGE_REPRISAL | BATTLER_DAMAGE_IMMUNE);
+        g_Game.members[ACTIVE_BATTLER].u.turn.damage_flags.volatile_value &=
+            ~(BATTLER_DAMAGE_REPRISAL | BATTLER_DAMAGE_IMMUNE);
         g_Game.members[ACTIVE_BATTLER].u.turn.action_flags.volatile_value &= 0xFFFBC43F;
         Battle_RescaleStats(ACTIVE_BATTLER);
     } else {
@@ -633,7 +640,8 @@ MATCH void Battle_CastDepress(void) {
         index = g_BattleActionId;
         ;
     } while (0);
-    g_Battle.target_record->ap_change = Battle_RollActionDamage(g_BattleActiveBattler, *(u8*)(void*)&g_Battle.target, g_Abilities[index].power, 1);
+    g_Battle.target_record->ap_change =
+        Battle_RollActionDamage(g_BattleActiveBattler, *(u8*)(void*)&g_Battle.target, g_Abilities[index].power, 1);
 }
 
 /* func_800A1B38 */
@@ -816,10 +824,12 @@ MATCH void Battle_CastDemonbane(void) {
 
     mode = LOBU(g_Battle.target);
     if (mode < 3u) {
-        g_Battle.target_record->hp_change = Battle_CalcDamage(g_Battle.active_battler, mode, BATTLE_ELEMENT_FROM_WEAPON);
+        g_Battle.target_record->hp_change =
+            Battle_CalcDamage(g_Battle.active_battler, mode, BATTLE_ELEMENT_FROM_WEAPON);
     } else {
-        g_Battle.target_record->hp_change = Battle_CalcDamage(g_Battle.active_battler, mode, BATTLE_ELEMENT_FROM_WEAPON);
-        slot                              = LOBU(g_Battle.target);
+        g_Battle.target_record->hp_change =
+            Battle_CalcDamage(g_Battle.active_battler, mode, BATTLE_ELEMENT_FROM_WEAPON);
+        slot = LOBU(g_Battle.target);
         slot -= 3;
         if (g_BattleEnemyBattlers[slot].enemy_id.byte.family == ENEMY_FAMILY_DEMON) {
             record = *(BattleTurn**)&g_Battle.target_record;
@@ -841,7 +851,7 @@ MATCH void Battle_CastParalyzer(void) {
     do {
         selection_type = g_BattleTarget;
     } while (0);
-    half                              = Battle_CalcDamage(battler_index, selection_type, BATTLE_ELEMENT_FROM_WEAPON) / 2;
+    half = Battle_CalcDamage(battler_index, selection_type, BATTLE_ELEMENT_FROM_WEAPON) / 2;
     g_Battle.target_record->hp_change = half;
     if (half != 0 && Battle_PickAbility(*battler, g_Battle.target) == 0) {
         Battle_TryAddStatus(STATUS_PARALYZED);

@@ -158,7 +158,7 @@ MATCH static void BMagic_IdentifyDrawPartyName(void) {
     u8 id;
 
     /* kept: retail reloads the target row at each access; a PartyMember* local changes the bytes. */
-    id                                                        = g_Game.members[g_Battle.target_selector].chr.character_id;
+    id = g_Game.members[g_Battle.target_selector].chr.character_id;
     g_Game.members[g_Battle.target_selector].chr.character_id = CHAR_ID_RYU_YOUNG;
     BMagic_IdentifyDrawText(g_Game.members[g_Battle.target_selector].chr.name, 112, 48);
     g_Game.members[g_Battle.target_selector].chr.character_id = id;
@@ -192,8 +192,10 @@ MATCH static void BMagic_IdentifyDrawEnemyStats(void) {
     }
     BMagic_IdentifyDrawText(g_BMagicIdentifyZennyText, 176, 120);
     BMagic_IdentifyDrawCaption(g_BMagicIdentifyItemText, 90, 138);
-    BMagic_IdentifyDrawDrop(g_BattleEnemyBattlers[slot].drops[0].item & BYTE_MASK, g_BattleEnemyBattlers[slot].drops[0].item >> 8, 152);
-    BMagic_IdentifyDrawDrop(g_BattleEnemyBattlers[slot].drops[1].item & BYTE_MASK, g_BattleEnemyBattlers[slot].drops[1].item >> 8, 172);
+    BMagic_IdentifyDrawDrop(g_BattleEnemyBattlers[slot].drops[0].item & BYTE_MASK,
+                            g_BattleEnemyBattlers[slot].drops[0].item >> 8, 152);
+    BMagic_IdentifyDrawDrop(g_BattleEnemyBattlers[slot].drops[1].item & BYTE_MASK,
+                            g_BattleEnemyBattlers[slot].drops[1].item >> 8, 172);
 }
 
 /* func_801EF470 */
@@ -274,7 +276,8 @@ MATCH static void BMagic_IdentifyDrawCaption(u8* text, s32 x, s32 y) {
         PSX_SET_NEUTRAL_RGB(prim);
         setTPage(prim, TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y);
         setClut(prim, 0, 0x1E0);
-        setUV4(prim, (*text - 0x40) * 8, 8, (*text - 0x40) * 8 + 8, 8, (*text - 0x40) * 8, 16, (*text - 0x40) * 8 + 8, 16);
+        setUV4(prim, (*text - 0x40) * 8, 8, (*text - 0x40) * 8 + 8, 8, (*text - 0x40) * 8, 16, (*text - 0x40) * 8 + 8,
+               16);
         if (*text != 0xFF) {
             GFX_AddPrim(BMAGIC_LAYER_FOREGROUND, sizeof(POLY_FT4));
         }

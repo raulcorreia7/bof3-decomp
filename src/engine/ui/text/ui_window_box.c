@@ -32,7 +32,8 @@ MATCH void UI_WindowDrawPanelBox(s16 x, s16 y, u8 w, u8 h) {
     rect->y = 240;
     rect->x = 0;
     rect->w = rect->h = 16;
-    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y), rect);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y),
+                rect);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(DR_MODE));
 
     poly = GFX_CURSOR(POLY_GT4);

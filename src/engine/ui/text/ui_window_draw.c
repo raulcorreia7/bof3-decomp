@@ -23,7 +23,8 @@ MATCH void UI_WindowDraw(u16 x, u16 y, u16 width, u16 height, s32 frame_flags, u
     texture_window->y = 240;
     texture_window->x = 0;
     setWH(texture_window, 16, 16);
-    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y), texture_window);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y),
+                texture_window);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(DR_MODE));
 
     prim = GFX_CURSOR(POLY_FT4);
@@ -65,7 +66,8 @@ MATCH void UI_WindowDraw(u16 x, u16 y, u16 width, u16 height, s32 frame_flags, u
         GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_FT4));
         prim++;
         *prim = prim[-1];
-        setXY4(prim, x + (width >> 1), y, (x + (width >> 1)) + ((width >> 1) - 4), y, x + (width >> 1), y + height, (x + (width >> 1)) + ((width >> 1) - 4), y + height);
+        setXY4(prim, x + (width >> 1), y, (x + (width >> 1)) + ((width >> 1) - 4), y, x + (width >> 1), y + height,
+               (x + (width >> 1)) + ((width >> 1) - 4), y + height);
         GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_FT4));
     }
     prim++;
@@ -89,7 +91,8 @@ MATCH void UI_WindowDraw(u16 x, u16 y, u16 width, u16 height, s32 frame_flags, u
     texture_window->y = 0;
     texture_window->h = 256;
     texture_window->w = 256;
-    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y), texture_window);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y),
+                texture_window);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(DR_MODE));
 }
 

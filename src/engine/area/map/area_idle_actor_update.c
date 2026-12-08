@@ -65,9 +65,11 @@ MATCH u8 func_801BC760(void) {
     if (dx > TO_COORD(6) || (dy = abs(SELF(Actor)->pos.y.fixed - near_y)) > TO_COORD(6)) {
         g_GameState->u.field.counter.unsigned_value = 5;
     } else if (dx > TO_COORD(2) || dy > TO_COORD(2)) {
-        g_GameState->u.field.counter.unsigned_value = g_Game.members[SELF(Actor)->vars[3]].u.field.counter.unsigned_value + 1;
+        g_GameState->u.field.counter.unsigned_value =
+            g_Game.members[SELF(Actor)->vars[3]].u.field.counter.unsigned_value + 1;
     } else {
-        g_GameState->u.field.counter.unsigned_value = g_Game.members[SELF(Actor)->vars[3]].u.field.counter.unsigned_value;
+        g_GameState->u.field.counter.unsigned_value =
+            g_Game.members[SELF(Actor)->vars[3]].u.field.counter.unsigned_value;
     }
     state = g_GameState;
     count = state->u.field.counter.unsigned_value;
@@ -96,15 +98,20 @@ MATCH u8 func_801BC760(void) {
         if (SELF(Actor)->header.flags & ACTOR_FLAG_OFFSCREEN) {
             saved       = g_GameState;
             g_GameState = g_Game.members;
-            cell_x      = (g_Game.members[0].pos.x.fixed + g_Game.members[0].vars[0] * g_Game.members[0].arg.count) & ~0x7FFF;
-            cell_y      = (g_Game.members[0].pos.y.fixed + g_Game.members[0].vars[1] * g_Game.members[0].arg.count) & ~0x7FFF;
-            if (!(Game_TestPlacement(cell_x, cell_y, SELF(Actor)->voice_flags.scene_flag, Area_HeightRead(cell_x, cell_y)) & BYTE_MASK)) {
+            cell_x =
+                (g_Game.members[0].pos.x.fixed + g_Game.members[0].vars[0] * g_Game.members[0].arg.count) & ~0x7FFF;
+            cell_y =
+                (g_Game.members[0].pos.y.fixed + g_Game.members[0].vars[1] * g_Game.members[0].arg.count) & ~0x7FFF;
+            if (!(Game_TestPlacement(cell_x, cell_y, SELF(Actor)->voice_flags.scene_flag,
+                                     Area_HeightRead(cell_x, cell_y)) &
+                  BYTE_MASK)) {
                 g_GameState              = saved;
                 SELF(Actor)->pos.x.fixed = cell_x;
                 SELF(Actor)->pos.y.fixed = cell_y;
                 SELF(Actor)->header.flags |= ACTOR_FLAG_HIDDEN;
                 g_GameState->status.field.flags.unsigned_value &= 0xFE;
-                g_GameState->status.field.flags.unsigned_value |= g_Game.members[0].status.field.flags.unsigned_value & 1;
+                g_GameState->status.field.flags.unsigned_value |=
+                    g_Game.members[0].status.field.flags.unsigned_value & 1;
                 COORD_INT(SELF(Actor)->pos.z) = Area_HeightRead(cell_x, cell_y);
                 SELF(Actor)->draw_layer       = g_Game.members[0].draw_layer;
                 SELF(Actor)->header.mode      = 2;
@@ -162,20 +169,26 @@ MATCH static void func_801BCD60(s32 target_x, s32 target_y) {
         SELF(Actor)->pos.x.fixed = start_x + (g_FacingStepOffsets[(u8)direction].x << 1) * left;
         /* FAKE: non-const view of the facing table on the second read keeps retail's store order. */
         SELF(Actor)->pos.y.fixed = start_y + ((*(Offset2(*)[8])g_FacingStepOffsets)[(u8)direction].y << 1) * left;
-        height                   = Area_HeightReadStep(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, (u8)direction);
-        if (!(Game_TestPlacement(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, SELF(Actor)->voice_flags.scene_flag, height) & BYTE_MASK)) {
+        height = Area_HeightReadStep(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, (u8)direction);
+        if (!(Game_TestPlacement(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed,
+                                 SELF(Actor)->voice_flags.scene_flag, height) &
+              BYTE_MASK)) {
             break;
         }
         tried = SELF(Actor)->pos.x.fixed;
         for (i = 1; i < tries - left - 1; i++) {
             SELF(Actor)->pos.x.fixed = tried + (i << 16);
             height                   = Area_HeightRead(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
-            if (!(Game_TestPlacement(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, SELF(Actor)->voice_flags.scene_flag, height) & BYTE_MASK)) {
+            if (!(Game_TestPlacement(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed,
+                                     SELF(Actor)->voice_flags.scene_flag, height) &
+                  BYTE_MASK)) {
                 break;
             }
             SELF(Actor)->pos.x.fixed = tried - (i << 16);
             height                   = Area_HeightRead(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
-            if (!(Game_TestPlacement(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, SELF(Actor)->voice_flags.scene_flag, height) & BYTE_MASK)) {
+            if (!(Game_TestPlacement(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed,
+                                     SELF(Actor)->voice_flags.scene_flag, height) &
+                  BYTE_MASK)) {
                 break;
             }
         }
@@ -187,12 +200,16 @@ MATCH static void func_801BCD60(s32 target_x, s32 target_y) {
         for (i = 1; i < tries - left - 1; i++) {
             SELF(Actor)->pos.y.fixed = tried_y + (i << 16);
             height                   = Area_HeightRead(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
-            if (!(Game_TestPlacement(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, SELF(Actor)->voice_flags.scene_flag, height) & BYTE_MASK)) {
+            if (!(Game_TestPlacement(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed,
+                                     SELF(Actor)->voice_flags.scene_flag, height) &
+                  BYTE_MASK)) {
                 break;
             }
             SELF(Actor)->pos.y.fixed = tried_y - (i << 16);
             height                   = Area_HeightRead(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
-            if (!(Game_TestPlacement(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, SELF(Actor)->voice_flags.scene_flag, height) & BYTE_MASK)) {
+            if (!(Game_TestPlacement(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed,
+                                     SELF(Actor)->voice_flags.scene_flag, height) &
+                  BYTE_MASK)) {
                 break;
             }
         }
@@ -203,7 +220,8 @@ MATCH static void func_801BCD60(s32 target_x, s32 target_y) {
     if (left == 0) {
         goto reset;
     }
-    if (abs(SELF(Actor)->pos.x.fixed - g_Game.members[0].pos.x.fixed) > 0x60000 || abs(SELF(Actor)->pos.y.fixed - g_Game.members[0].pos.y.fixed) > 0x60000) {
+    if (abs(SELF(Actor)->pos.x.fixed - g_Game.members[0].pos.x.fixed) > 0x60000 ||
+        abs(SELF(Actor)->pos.y.fixed - g_Game.members[0].pos.y.fixed) > 0x60000) {
         if (Area_GetWidth(SELF(Actor)->pos.x.part.integer, SELF(Actor)->pos.y.part.integer) & BYTE_MASK) {
             g_GameState->status.field.flags.unsigned_value &= 0xFE;
             SELF(Actor)->draw_layer = g_AreaDrawMode;
@@ -285,7 +303,9 @@ MATCH void func_801BD394(void) {
     u8     flag;
 
     flag = 0;
-    if (((g_Game.members[0].chr.character_id == CHAR_ID_TEEPO) || (g_Game.members[0].chr.character_id == CHAR_ID_PECO)) && ((*(u32*)g_Game.members & 0xFFFF00) == 0x10A00)) {
+    if (((g_Game.members[0].chr.character_id == CHAR_ID_TEEPO) ||
+         (g_Game.members[0].chr.character_id == CHAR_ID_PECO)) &&
+        ((*(u32*)g_Game.members & 0xFFFF00) == 0x10A00)) {
         flag = 1;
     }
     if (g_GameStateIndex != GAME_REQUEST_IDLE) {

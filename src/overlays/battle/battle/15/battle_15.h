@@ -541,39 +541,39 @@ typedef struct BattlePanelEquipTables {
 
 ASSERT_SIZE(BattlePanelEquipTables, 0x64);
 
-extern BattlePanelEquipTables            s_BattlePanelEquipTables;
+extern BattlePanelEquipTables s_BattlePanelEquipTables;
 /* D_800B6F3C */
-extern char                              s_BattlePanelUseLabel[4];
+extern char                   s_BattlePanelUseLabel[4];
 /* D_800B6F40 */
-extern char                              s_BattlePanelEquipLabel[5];
+extern char                   s_BattlePanelEquipLabel[5];
 /* D_800B6F50 */
-extern u8                                s_BattleEquipment[6];
-extern u8                                D_800B6F58;
-extern u8                                D_800B6F5C;
-extern s8                                D_800B6F60[];
-extern s8                                D_800B6F61;
-extern s8                                D_800B6F62;
-extern s8                                D_800B6F63;
-extern s8                                D_800B6F64;
-extern s8                                D_800B6F69;
-extern s8                                D_800B6F6B;
-extern s8                                D_800B6F6C;
-extern u8                                D_800B7070[][6]; /* Flag bytes read back by the panel: one u8 per table entry. */
-extern u8                                D_800B7088[][2]; /* Flag bytes cleared at a two-byte stride. */
-extern u8                                D_800B70B8[];
-extern u16                               D_800E405E;
+extern u8                     s_BattleEquipment[6];
+extern u8                     D_800B6F58;
+extern u8                     D_800B6F5C;
+extern s8                     D_800B6F60[];
+extern s8                     D_800B6F61;
+extern s8                     D_800B6F62;
+extern s8                     D_800B6F63;
+extern s8                     D_800B6F64;
+extern s8                     D_800B6F69;
+extern s8                     D_800B6F6B;
+extern s8                     D_800B6F6C;
+extern u8                     D_800B7070[][6]; /* Flag bytes read back by the panel: one u8 per table entry. */
+extern u8                     D_800B7088[][2]; /* Flag bytes cleared at a two-byte stride. */
+extern u8                     D_800B70B8[];
+extern u16                    D_800E405E;
 /* Playable-character records are byte-addressed; each typed record is 0xA4 bytes. */
-extern volatile u32                      D_80144F60[];
-extern u8                                D_801454FD; /* plain: Battle_SelectItem stores it outside the volatile order */
-extern volatile u8                       D_801454FE;
-extern volatile u8                       D_801454FF;
+extern volatile u32           D_80144F60[];
+extern u8                     D_801454FD; /* plain: Battle_SelectItem stores it outside the volatile order */
+extern volatile u8            D_801454FE;
+extern volatile u8            D_801454FF;
 /* D_80145500 */
-extern BattleSlot                        g_BattleTargetRows[];
-extern BattleSlot                        D_80145518[];
-extern u8                                D_8014551B;
+extern BattleSlot             g_BattleTargetRows[];
+extern BattleSlot             D_80145518[];
+extern u8                     D_8014551B;
 /* Battler base halfwords, one u16 per 0x140-byte player record. */
-extern u16                               D_80145FAA[];
-extern u8                                D_80145FB2;
+extern u16                    D_80145FAA[];
+extern u8                     D_80145FB2;
 extern volatile BattlePlayerDamageStatus D_80145FB4[];
 /* Selection row table: player rows for slots 0-2, indexed by battler slot. */
 extern BattleSelectionPlayer             D_80145FB8[];
@@ -997,7 +997,7 @@ extern u8   D_80145F20[];
 static inline void Battle_ApplyHalfDamageAnim(s32 anim) {
     s32 half;
 
-    half                              = Battle_CalcDamage(g_Battle.active_battler, g_Battle.target, BATTLE_ELEMENT_FROM_WEAPON) / 2;
+    half = Battle_CalcDamage(g_Battle.active_battler, g_Battle.target, BATTLE_ELEMENT_FROM_WEAPON) / 2;
     g_Battle.target_record->hp_change = half;
     if (half != 0) {
         Battle_TryAddStatus(anim);
@@ -1095,11 +1095,13 @@ static inline void Battle_SelectionDelta(s32 mode) {
 
     ctx = (BattleTargetSelection*)&g_Battle.target;
     if (ctx->sel < 3u) {
-        value                                                        = Battle_RollHPDamage(mode);
-        (*(volatile BattleTurn**)&g_Battle.target_record)->hp_change = (s16)(value - g_Game.members[ctx->sel].chr.stats.defense);
+        value = Battle_RollHPDamage(mode);
+        (*(volatile BattleTurn**)&g_Battle.target_record)->hp_change =
+            (s16)(value - g_Game.members[ctx->sel].chr.stats.defense);
     } else {
-        value                                                        = Battle_RollHPDamage(mode);
-        (*(volatile BattleTurn**)&g_Battle.target_record)->hp_change = (s16)(value - ENEMY_COMBATANT(ctx->sel).stats.defense);
+        value = Battle_RollHPDamage(mode);
+        (*(volatile BattleTurn**)&g_Battle.target_record)->hp_change =
+            (s16)(value - ENEMY_COMBATANT(ctx->sel).stats.defense);
     }
 
     result = g_Battle.target_record;

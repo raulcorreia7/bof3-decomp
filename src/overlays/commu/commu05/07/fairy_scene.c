@@ -107,10 +107,12 @@ MATCH static void Fairy_DrawDeathPage(s16 x, s16 y, u8 group) {
     s16 row_y;
     u8* buffer;
 
-    UI_TextDraw(x + 0x28, y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, MSG_AREA175_POPULATION_CHANGE));
+    UI_TextDraw(x + 0x28, y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
+                MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, MSG_AREA175_POPULATION_CHANGE));
     row_y = y + 0x14;
     Fairy_DrawReportIcon(x + 8, row_y, 1);
-    UI_TextDraw(x + 0x18, row_y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, MSG_AREA175_DEATH));
+    UI_TextDraw(x + 0x18, row_y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
+                MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, MSG_AREA175_DEATH));
     buffer = g_UITextFormatBuffer;
     TEXT_Format(buffer, D_801D0C0C, D_80145E44);
     UI_TextDrawASCII(x + FAIRY_POPULATION_COUNT_X, row_y, UI_TEXT_NORMAL, buffer);
@@ -127,9 +129,13 @@ MATCH static void Fairy_DrawDeathPage(s16 x, s16 y, u8 group) {
         UI_TextDraw(x + 0x14, row_y, UI_TEXT_NORMAL, 5, D_801457E8[D_80145E30[i + group * 7] & 0x7F]);
         /* kept: the shared message macro hoists the table base out of the loop. */
         if (D_80145E30[i + group * 7] & 0x80) {
-            UI_TextDraw(x + 0x48, row_y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, (u8*)(MEM(u16, (u32)AREA_MESSAGE_TABLE + MSG_AREA175_CAUSE_EXPEDITION_FAIL * 2) + (u32)AREA_MESSAGE_TABLE));
+            UI_TextDraw(x + 0x48, row_y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
+                        (u8*)(MEM(u16, (u32)AREA_MESSAGE_TABLE + MSG_AREA175_CAUSE_EXPEDITION_FAIL * 2) +
+                              (u32)AREA_MESSAGE_TABLE));
         } else {
-            UI_TextDraw(x + 0x48, row_y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, (u8*)(MEM(u16, (u32)AREA_MESSAGE_TABLE + MSG_AREA175_CAUSE_FOOD_SHORTAGE * 2) + (u32)AREA_MESSAGE_TABLE));
+            UI_TextDraw(x + 0x48, row_y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
+                        (u8*)(MEM(u16, (u32)AREA_MESSAGE_TABLE + MSG_AREA175_CAUSE_FOOD_SHORTAGE * 2) +
+                              (u32)AREA_MESSAGE_TABLE));
         }
     }
 }

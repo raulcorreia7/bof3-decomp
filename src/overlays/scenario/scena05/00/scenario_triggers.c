@@ -17,10 +17,12 @@ MATCH void Scene_RunContestEnding(void) {
             g_ScenarioState.sub_step = 2;
             switch (g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK) {
                 case 1:
-                    Game_RequestAreaChange(AREA_ID_CONTEST_OUTER, TO_COORD(37), TO_COORD(174), AREA_ENTRY_MAP_LOADING | 0x08 | FACING_UP_RIGHT);
+                    Game_RequestAreaChange(AREA_ID_CONTEST_OUTER, TO_COORD(37), TO_COORD(174),
+                                           AREA_ENTRY_MAP_LOADING | 0x08 | FACING_UP_RIGHT);
                     break;
                 case 2:
-                    Game_RequestAreaChange(AREA_ID_CONTEST_OUTER, TO_COORD(37), TO_COORD(174), AREA_ENTRY_MAP_LOADING | 0x08 | FACING_UP);
+                    Game_RequestAreaChange(AREA_ID_CONTEST_OUTER, TO_COORD(37), TO_COORD(174),
+                                           AREA_ENTRY_MAP_LOADING | 0x08 | FACING_UP);
                     break;
             }
             break;
@@ -31,10 +33,12 @@ MATCH void Scene_RunContestEnding(void) {
                 g_GameFlags |= GAME_FLAG_SCROLL_LOCK;
                 switch (g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK) {
                     case 1:
-                        Game_RequestAreaChange(AREA_ID_CONTEST_OUTER, TO_COORD(39), TO_COORD(173), AREA_ENTRY_MAP_LOADING | 0x08 | FACING_DOWN_RIGHT);
+                        Game_RequestAreaChange(AREA_ID_CONTEST_OUTER, TO_COORD(39), TO_COORD(173),
+                                               AREA_ENTRY_MAP_LOADING | 0x08 | FACING_DOWN_RIGHT);
                         break;
                     case 2:
-                        Game_RequestAreaChange(AREA_ID_CONTEST_OUTER, TO_COORD(39), TO_COORD(173), AREA_ENTRY_MAP_LOADING | 0x08 | FACING_RIGHT);
+                        Game_RequestAreaChange(AREA_ID_CONTEST_OUTER, TO_COORD(39), TO_COORD(173),
+                                               AREA_ENTRY_MAP_LOADING | 0x08 | FACING_RIGHT);
                         break;
                 }
             }
@@ -46,10 +50,12 @@ MATCH void Scene_RunContestEnding(void) {
                 g_GameFlags ^= GAME_FLAG_SCROLL_LOCK;
                 switch (g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK) {
                     case 1:
-                        Game_RequestAreaChange(AREA_ID_CONTEST_OUTER, TO_COORD(34), TO_COORD(114), AREA_ENTRY_MAP_LOADING | 0x08 | FACING_DOWN_LEFT);
+                        Game_RequestAreaChange(AREA_ID_CONTEST_OUTER, TO_COORD(34), TO_COORD(114),
+                                               AREA_ENTRY_MAP_LOADING | 0x08 | FACING_DOWN_LEFT);
                         break;
                     case 2:
-                        Game_RequestAreaChange(AREA_ID_CONTEST_OUTER, TO_COORD(34), TO_COORD(114), AREA_ENTRY_MAP_LOADING | 0x08 | FACING_DOWN);
+                        Game_RequestAreaChange(AREA_ID_CONTEST_OUTER, TO_COORD(34), TO_COORD(114),
+                                               AREA_ENTRY_MAP_LOADING | 0x08 | FACING_DOWN);
                         break;
                 }
             }
@@ -142,7 +148,8 @@ MATCH void Scene_DetectArenaPartner(void) {
 
 /* Give the lead party member a field actor of type 6: claim a free slot and seed its row from the member. */
 /* func_801FC8A0 */
-MATCH static void Scene_SeedContestActor(s32 script_id){ACTOR_SEED_PARTY_SLOT(0, g_SceneContestSeedIds, 6, script_id + 112)}
+MATCH static void Scene_SeedContestActor(s32 script_id){
+    ACTOR_SEED_PARTY_SLOT(0, g_SceneContestSeedIds, 6, script_id + 112)}
 /* Shared code, placed here for link order. */
 #include "overlays/scenario/shared/Scene_DispatchActor.inc.c"
 
@@ -236,7 +243,8 @@ MATCH s32 Scene_CheckNever(void) {
 /* func_801FCD68 */
 MATCH s8 Scene_CheckContestStep(s32 x, s32 y) {
     if (g_GameArea.area_id == AREA_ID_PLANT) {
-        if (SYS_TestFlag(g_SceneFlags, 9) && SYS_TestFlag(g_SceneFlags, 11) == 0 && (x == TO_COORD(77) || x == TO_COORD_HALF(77)) && (u32)(y - TO_COORD(33)) <= TO_COORD_HALF(4)) {
+        if (SYS_TestFlag(g_SceneFlags, 9) && SYS_TestFlag(g_SceneFlags, 11) == 0 &&
+            (x == TO_COORD(77) || x == TO_COORD_HALF(77)) && (u32)(y - TO_COORD(33)) <= TO_COORD_HALF(4)) {
             SCENE_ENTER_STATE(7);
             return 1;
         }
@@ -247,7 +255,8 @@ MATCH s8 Scene_CheckContestStep(s32 x, s32 y) {
                 SCENE_ENTER_STATE(4);
                 return 1;
             }
-        } else if (SYS_TestFlag(g_SceneFlags, 9) == 0 && (u32)(x - TO_COORD(132)) <= TO_COORD_HALF(2) && (y == TO_COORD(12) || y == TO_COORD_HALF(12) || y == TO_COORD(24) || y == TO_COORD_HALF(24))) {
+        } else if (SYS_TestFlag(g_SceneFlags, 9) == 0 && (u32)(x - TO_COORD(132)) <= TO_COORD_HALF(2) &&
+                   (y == TO_COORD(12) || y == TO_COORD_HALF(12) || y == TO_COORD(24) || y == TO_COORD_HALF(24))) {
             Game_SetScriptActive();
             g_ScenarioState.sub_step = 20;
             SCRIPT_VARS_CLEAR_ALL();
@@ -255,12 +264,14 @@ MATCH s8 Scene_CheckContestStep(s32 x, s32 y) {
             return 1;
         }
     }
-    if (g_GameArea.area_id == AREA_ID_MAEKYSS_GORGE && (y == TO_COORD(52) || y == TO_COORD_HALF(52)) && (u32)(x - TO_COORD(29)) <= TO_COORD_HALF(1)) {
+    if (g_GameArea.area_id == AREA_ID_MAEKYSS_GORGE && (y == TO_COORD(52) || y == TO_COORD_HALF(52)) &&
+        (u32)(x - TO_COORD(29)) <= TO_COORD_HALF(1)) {
         SCENE_ENTER_STATE(11);
         return 1;
     }
     if (g_GameArea.area_id == AREA_ID_CAFE) {
-        if (SYS_TestFlag(g_SceneFlags, 0) == 0 && (y == TO_COORD(36) || y == TO_COORD_HALF(36)) && (u32)(x - TO_COORD(25)) <= TO_COORD_HALF(6)) {
+        if (SYS_TestFlag(g_SceneFlags, 0) == 0 && (y == TO_COORD(36) || y == TO_COORD_HALF(36)) &&
+            (u32)(x - TO_COORD(25)) <= TO_COORD_HALF(6)) {
             SCENE_ENTER_STATE(1);
             return 1;
         }

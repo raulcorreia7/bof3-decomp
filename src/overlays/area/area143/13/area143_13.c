@@ -86,7 +86,8 @@ MATCH static void Area_SparkDraw(SpriteSpark* spark) {
             Area_CellAddPrim(cell_x.fixed, cell_y.fixed, 0, sizeof(TILE_1));
         }
 
-        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, FONT_TPAGE_X, FONT_TPAGE_Y), NULL);
+        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, FONT_TPAGE_X, FONT_TPAGE_Y),
+                    NULL);
         {
             Coord cell_x = {spark->pos.vx};
             Coord cell_y = {spark->pos.vy};
@@ -342,17 +343,22 @@ MATCH static void Area_DragnierSurfaceDrawRing(s32 height, s32 y, s32 flag) {
             g_ScratchPadVectors[j + 2].vz = g_ScratchPad.emit_extent + ((rcos(angle) * y) >> 13);
         }
 
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &p,
-                      &otz);
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                      &p, &otz);
 
         SetSemiTrans(prim, 0);
         /* The chained store writes b0 first, as retail does. */
         prim->r0 = prim->g0 = prim->b0 = 0x50;
         prim->clut                     = getClut(0, 485);
         prim->tpage                    = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, (flag << 7) + 0x140, 256);
-        setUV4(prim, D_801F4320[flag][0] + ((rsin(i << 7) * height) >> 16), D_801F4320[flag][1] + ((rcos(i << 7) * height) >> 16), D_801F4320[flag][0] + ((rsin((i + 1) << 7) * height) >> 16),
-               D_801F4320[flag][1] + ((rcos((i + 1) << 7) * height) >> 16), D_801F4320[flag][0] + ((rsin(i << 7) * y) >> 16), D_801F4320[flag][1] + ((rcos(i << 7) * y) >> 16),
-               D_801F4320[flag][0] + ((rsin((i + 1) << 7) * y) >> 16), D_801F4320[flag][1] + ((rcos((i + 1) << 7) * y) >> 16));
+        setUV4(prim, D_801F4320[flag][0] + ((rsin(i << 7) * height) >> 16),
+               D_801F4320[flag][1] + ((rcos(i << 7) * height) >> 16),
+               D_801F4320[flag][0] + ((rsin((i + 1) << 7) * height) >> 16),
+               D_801F4320[flag][1] + ((rcos((i + 1) << 7) * height) >> 16),
+               D_801F4320[flag][0] + ((rsin(i << 7) * y) >> 16), D_801F4320[flag][1] + ((rcos(i << 7) * y) >> 16),
+               D_801F4320[flag][0] + ((rsin((i + 1) << 7) * y) >> 16),
+               D_801F4320[flag][1] + ((rcos((i + 1) << 7) * y) >> 16));
 
         Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0, sizeof(POLY_FT4));
     }
@@ -443,7 +449,8 @@ MATCH void func_801F3AF4(void) {
  * first script variable and calls Scene_SetupParty(0). */
 MATCH s32 func_801F3D78(s32 x, s32 y) {
     if (g_GameArea.cell_type == 1 && (FIX_INT(x) - 55) < 3U) {
-        if ((FIX_INT(y) - 100) < 3U && (g_Game.members[0].facing == FACING_UP_LEFT || (g_Game.members[0].facing - 6) < 2U)) {
+        if ((FIX_INT(y) - 100) < 3U &&
+            (g_Game.members[0].facing == FACING_UP_LEFT || (g_Game.members[0].facing - 6) < 2U)) {
             *g_ScriptVars = 0;
             Scene_SetupParty(0);
             return 1;

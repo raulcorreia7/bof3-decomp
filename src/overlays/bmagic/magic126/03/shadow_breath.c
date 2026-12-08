@@ -65,7 +65,8 @@ MATCH static void BMagic_ShadowBreathInit(void) {
     }
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x02));
     for (i = 0; i < AREA_PALETTE_COLORS; i++) {
-        g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW][i] = g_AreaPaletteArena[AREA_PALETTE_BATL_OVR_ROW][i] | PSX_COLOR_STP_BIT;
+        g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW][i] =
+            g_AreaPaletteArena[AREA_PALETTE_BATL_OVR_ROW][i] | PSX_COLOR_STP_BIT;
     }
     g_GfxPalettePending = 1;
 }
@@ -136,7 +137,8 @@ MATCH static void BMagic_ShadowBreathDrawShadow(void) {
         SetPolyG3(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
         GFX_STEP_TRIANGLE_FAN(i << 8, GLOW_RING_INNER);
-        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
+                      (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
         setRGB0(prim, GLOW_RING_RED, GLOW_RING_GREEN, GLOW_RING_BLUE);
         setRGB1(prim, 1, 1, 1);
         setRGB2(prim, 1, 1, 1);
@@ -174,7 +176,8 @@ MATCH static void BMagic_DrawGlowRingOuter(void) {
         g_ScratchPadVectors[1].vy = FIXED_MUL(rcos(i << 8), GLOW_RING_OUTER);
         g_ScratchPadVectors[3].vx = FIXED_MUL(rsin(i << 8), GLOW_RING_INNER);
         g_ScratchPadVectors[3].vy = FIXED_MUL(rcos(i << 8), GLOW_RING_INNER);
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
                       &depth, &flag);
         setRGB0(prim, 1, 1, 1);
         setRGB1(prim, 1, 1, 1);
@@ -214,7 +217,8 @@ MATCH static void BMagic_DrawGlowRingInner(void) {
         g_ScratchPadVectors[1].vy = FIXED_MUL(rcos(i << 8), GLOW_RING_OUTER);
         g_ScratchPadVectors[3].vx = FIXED_MUL(rsin(i << 8), GLOW_RING_INNER);
         g_ScratchPadVectors[3].vy = FIXED_MUL(rcos(i << 8), GLOW_RING_INNER);
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
                       &depth, &flag);
         setRGB0(prim, GLOW_RING_RED, GLOW_RING_GREEN, GLOW_RING_BLUE);
         setRGB1(prim, GLOW_RING_RED, GLOW_RING_GREEN, GLOW_RING_BLUE);
@@ -225,7 +229,8 @@ MATCH static void BMagic_DrawGlowRingInner(void) {
 }
 
 /* func_801EFAF4 */
-MATCH static void BMagic_ShadowBreathPillarUpdate(void){BMAGIC_DISPATCH_PROJECT_AND_DRAW(s_BMagicShadowBreathPillarStepHandlers, BMagic_ShadowBreathDrawPillar)}
+MATCH static void BMagic_ShadowBreathPillarUpdate(void){
+    BMAGIC_DISPATCH_PROJECT_AND_DRAW(s_BMagicShadowBreathPillarStepHandlers, BMagic_ShadowBreathDrawPillar)}
 
 /* func_801EFB74 */
 MATCH static void BMagic_ShadowBreathPillarStart(void) {
@@ -281,10 +286,12 @@ MATCH static void BMagic_ShadowBreathDrawPillar(void) {
     prim = GFX_CURSOR(POLY_GT4);
     SetPolyGT4(prim);
     PSX_SET_SEMI_TRANSPARENT(prim);
-    setXY4(prim, g_ScratchPad.cells.halves[6] - g_ScratchPad.cells.halves[0], -(g_ScratchPad.cells.halves[1] + 16) + g_ScratchPad.cells.halves[7],
-           g_ScratchPad.cells.halves[6] + g_ScratchPad.cells.halves[0], -(g_ScratchPad.cells.halves[1] + 16) + g_ScratchPad.cells.halves[7],
-           g_ScratchPad.cells.halves[6] - g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[7] - 16, g_ScratchPad.cells.halves[6] + g_ScratchPad.cells.halves[0],
-           g_ScratchPad.cells.halves[7] - 16);
+    setXY4(prim, g_ScratchPad.cells.halves[6] - g_ScratchPad.cells.halves[0],
+           -(g_ScratchPad.cells.halves[1] + 16) + g_ScratchPad.cells.halves[7],
+           g_ScratchPad.cells.halves[6] + g_ScratchPad.cells.halves[0],
+           -(g_ScratchPad.cells.halves[1] + 16) + g_ScratchPad.cells.halves[7],
+           g_ScratchPad.cells.halves[6] - g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[7] - 16,
+           g_ScratchPad.cells.halves[6] + g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[7] - 16);
     setTPage(prim, TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 832, 256);
     setClut(prim, 0, 506);
     setUV4(prim, 8, 8, 87, 8, 8, g_ScratchPad.cells.halves[1] + 8, 87, g_ScratchPad.cells.halves[1] + 8);
@@ -293,12 +300,14 @@ MATCH static void BMagic_ShadowBreathDrawPillar(void) {
     prim = GFX_CURSOR(POLY_GT4);
     SetPolyGT4(prim);
     PSX_SET_SEMI_TRANSPARENT(prim);
-    setXY4(prim, g_ScratchPad.cells.halves[6] - g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[7] - 16, g_ScratchPad.cells.halves[6] + g_ScratchPad.cells.halves[0],
-           g_ScratchPad.cells.halves[7] - 16, g_ScratchPad.cells.halves[6] - g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[7], g_ScratchPad.cells.halves[6] + g_ScratchPad.cells.halves[0],
-           g_ScratchPad.cells.halves[7]);
+    setXY4(prim, g_ScratchPad.cells.halves[6] - g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[7] - 16,
+           g_ScratchPad.cells.halves[6] + g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[7] - 16,
+           g_ScratchPad.cells.halves[6] - g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[7],
+           g_ScratchPad.cells.halves[6] + g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[7]);
     setTPage(prim, TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 832, 256);
     setClut(prim, 0, 506);
-    setUV4(prim, 8, g_ScratchPad.cells.halves[1] + 8, 87, g_ScratchPad.cells.halves[1] + 8, 8, g_ScratchPad.cells.halves[1] + 24, 87, g_ScratchPad.cells.halves[1] + 24);
+    setUV4(prim, 8, g_ScratchPad.cells.halves[1] + 8, 87, g_ScratchPad.cells.halves[1] + 8, 8,
+           g_ScratchPad.cells.halves[1] + 24, 87, g_ScratchPad.cells.halves[1] + 24);
     setRGB0(prim, g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2]);
     setRGB1(prim, g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2]);
     setRGB2(prim, 1, 1, 1);
@@ -307,7 +316,8 @@ MATCH static void BMagic_ShadowBreathDrawPillar(void) {
 }
 
 /* func_801F01C0 */
-MATCH static void BMagic_ShadowBreathOrbUpdate(void){BMAGIC_DISPATCH_PROJECT_AND_DRAW(s_BMagicShadowBreathOrbStepHandlers, BMagic_ShadowBreathDrawOrb)}
+MATCH static void BMagic_ShadowBreathOrbUpdate(void){
+    BMAGIC_DISPATCH_PROJECT_AND_DRAW(s_BMagicShadowBreathOrbStepHandlers, BMagic_ShadowBreathDrawOrb)}
 
 /* func_801F0240 */
 MATCH static void BMagic_ShadowBreathOrbStart(void) {
@@ -332,7 +342,8 @@ MATCH static void BMagic_ShadowBreathOrbStart(void) {
         SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->vars[0];
         SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->vars[1];
         SELF(PartyMember)->pos.z.fixed += 0x800000;
-        SELF(PartyMember)->vars[0]   = ratan2(g_BattleEffectBattler->pos.x.fixed - SELF(PartyMember)->pos.x.fixed, g_BattleEffectBattler->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
+        SELF(PartyMember)->vars[0]   = ratan2(g_BattleEffectBattler->pos.x.fixed - SELF(PartyMember)->pos.x.fixed,
+                                              g_BattleEffectBattler->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
         SELF(PartyMember)->arg.count = 0;
         SELF(PartyMember)->header.step += 1;
     }
@@ -351,7 +362,8 @@ MATCH static void BMagic_ShadowBreathOrbSeek(void) {
 
     func_800AF2B4((BattleRange*)g_BattleEffectBattler, 0x60);
     SELF(PartyMember)->vars[1] = SELF(PartyMember)->vars[0];
-    SELF(PartyMember)->vars[0] = ratan2(g_BattleEffectBattler->pos.x.fixed - SELF(PartyMember)->pos.x.fixed, g_BattleEffectBattler->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
+    SELF(PartyMember)->vars[0] = ratan2(g_BattleEffectBattler->pos.x.fixed - SELF(PartyMember)->pos.x.fixed,
+                                        g_BattleEffectBattler->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
 
     if (Battle_IsInRange((BattleRange*)g_BattleEffectBattler, 0xC000) != 0) {
         SELF(PartyMember)->header.step += 1;
@@ -412,18 +424,24 @@ MATCH static void BMagic_ShadowBreathDrawOrb(void) {
     g_ScratchPad.cells.halves[0] = 24;
     g_ScratchPad.cells.halves[6] = SELF(PartyMember)->screen_x.value;
     g_ScratchPad.cells.halves[7] = SELF(PartyMember)->screen_y.value;
-    g_ScratchPad.cells.halves[3] = SELF(PartyMember)->arg.count * s_BMagicShadowBreathOrbTints[SELF(PartyMember)->param.timer].r;
+    g_ScratchPad.cells.halves[3] =
+        SELF(PartyMember)->arg.count * s_BMagicShadowBreathOrbTints[SELF(PartyMember)->param.timer].r;
     g_ScratchPad.cells.halves[4] = SELF(PartyMember)->arg.count;
-    g_ScratchPad.cells.halves[5] = SELF(PartyMember)->arg.count * s_BMagicShadowBreathOrbTints[SELF(PartyMember)->param.timer].b;
+    g_ScratchPad.cells.halves[5] =
+        SELF(PartyMember)->arg.count * s_BMagicShadowBreathOrbTints[SELF(PartyMember)->param.timer].b;
     for (i = 0; i < 16; i++) {
         prim = GFX_CURSOR(POLY_G3);
         SetPolyG3(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
-        setXY2(prim, g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[7], g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]),
-               g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]));
+        setXY2(
+            prim, g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[7],
+            g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]),
+            g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]));
         g_ScratchPad.cells.halves[2] = (i + 1) << 8;
-        prim->x2                     = g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
-        prim->y2                     = g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
+        prim->x2 =
+            g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
+        prim->y2 =
+            g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
         setRGB0(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5]);
         setRGB1(prim, 1, 1, 1);
         setRGB2(prim, 1, 1, 1);
@@ -479,11 +497,13 @@ MATCH static void BMagic_ShadowBreathMoteRise(void) {
         g_BMagicShadowBreathMote->slot += 1;
         g_BMagicShadowBreathMote->fade.vars += 1;
     }
-    angle                             = g_BMagicShadowBreathMote->pick.vars & 0xF;
-    angle_cell                        = &g_ScratchPad.cells.halves[2];
-    *angle_cell                       = angle << 8;
-    g_BMagicShadowBreathMote->vars[1] = g_BattleEffectBattler->pos.x.fixed + rsin((s16)(angle << 8)) * g_BMagicShadowBreathMote->fade.vars;
-    g_BMagicShadowBreathMote->vars[2] = g_BattleEffectBattler->pos.y.fixed + rcos(*angle_cell) * g_BMagicShadowBreathMote->fade.vars;
+    angle       = g_BMagicShadowBreathMote->pick.vars & 0xF;
+    angle_cell  = &g_ScratchPad.cells.halves[2];
+    *angle_cell = angle << 8;
+    g_BMagicShadowBreathMote->vars[1] =
+        g_BattleEffectBattler->pos.x.fixed + rsin((s16)(angle << 8)) * g_BMagicShadowBreathMote->fade.vars;
+    g_BMagicShadowBreathMote->vars[2] =
+        g_BattleEffectBattler->pos.y.fixed + rcos(*angle_cell) * g_BMagicShadowBreathMote->fade.vars;
     g_BMagicShadowBreathMote->vars[3] += PARTY_MEMBER_WORD_08(g_BMagicShadowBreathMote);
     frames                           = g_BMagicShadowBreathMote->pad_06 + 1;
     g_BMagicShadowBreathMote->pad_06 = frames;
@@ -501,11 +521,13 @@ MATCH static void BMagic_ShadowBreathMoteAccelerate(void) {
         g_BMagicShadowBreathMote->fade.vars += 1;
     }
     PARTY_MEMBER_WORD_08(g_BMagicShadowBreathMote) += 0x80000;
-    angle                             = g_BMagicShadowBreathMote->pick.vars & 0xF;
-    angle_cell                        = &g_ScratchPad.cells.halves[2];
-    *angle_cell                       = angle << 8;
-    g_BMagicShadowBreathMote->vars[1] = g_BattleEffectBattler->pos.x.fixed + rsin((s16)(angle << 8)) * g_BMagicShadowBreathMote->fade.vars;
-    g_BMagicShadowBreathMote->vars[2] = g_BattleEffectBattler->pos.y.fixed + rcos(*angle_cell) * g_BMagicShadowBreathMote->fade.vars;
+    angle       = g_BMagicShadowBreathMote->pick.vars & 0xF;
+    angle_cell  = &g_ScratchPad.cells.halves[2];
+    *angle_cell = angle << 8;
+    g_BMagicShadowBreathMote->vars[1] =
+        g_BattleEffectBattler->pos.x.fixed + rsin((s16)(angle << 8)) * g_BMagicShadowBreathMote->fade.vars;
+    g_BMagicShadowBreathMote->vars[2] =
+        g_BattleEffectBattler->pos.y.fixed + rcos(*angle_cell) * g_BMagicShadowBreathMote->fade.vars;
     g_BMagicShadowBreathMote->vars[3] += PARTY_MEMBER_WORD_08(g_BMagicShadowBreathMote);
     if ((s32)PARTY_MEMBER_WORD_08(g_BMagicShadowBreathMote) > 0x7FFFFF) {
         g_BMagicShadowBreathMote->header.step += 1;
@@ -521,11 +543,13 @@ MATCH static void BMagic_ShadowBreathMoteEnd(void) {
     if (g_FrameCount & 0x1) {
         g_BMagicShadowBreathMote->fade.vars += 1;
     }
-    angle                             = g_BMagicShadowBreathMote->pick.vars & 0xF;
-    angle_cell                        = &g_ScratchPad.cells.halves[2];
-    *angle_cell                       = angle << 8;
-    g_BMagicShadowBreathMote->vars[1] = g_BattleEffectBattler->pos.x.fixed + rsin((s16)(angle << 8)) * g_BMagicShadowBreathMote->fade.vars;
-    g_BMagicShadowBreathMote->vars[2] = g_BattleEffectBattler->pos.y.fixed + rcos(*angle_cell) * g_BMagicShadowBreathMote->fade.vars;
+    angle       = g_BMagicShadowBreathMote->pick.vars & 0xF;
+    angle_cell  = &g_ScratchPad.cells.halves[2];
+    *angle_cell = angle << 8;
+    g_BMagicShadowBreathMote->vars[1] =
+        g_BattleEffectBattler->pos.x.fixed + rsin((s16)(angle << 8)) * g_BMagicShadowBreathMote->fade.vars;
+    g_BMagicShadowBreathMote->vars[2] =
+        g_BattleEffectBattler->pos.y.fixed + rcos(*angle_cell) * g_BMagicShadowBreathMote->fade.vars;
     g_BMagicShadowBreathMote->vars[3] += PARTY_MEMBER_WORD_08(g_BMagicShadowBreathMote);
     frames                           = g_BMagicShadowBreathMote->pad_06 - 1;
     g_BMagicShadowBreathMote->pad_06 = frames;
@@ -550,8 +574,11 @@ MATCH static void BMagic_DrawMote(void) {
     prim = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
     PSX_SET_SEMI_TRANSPARENT(prim);
-    setXY4(prim, g_ScratchPad.cells.halves[6] - g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[7] - g_ScratchPad.cells.halves[1], g_ScratchPad.cells.halves[6] + g_ScratchPad.cells.halves[0],
-           g_ScratchPad.cells.halves[7] - g_ScratchPad.cells.halves[1], g_ScratchPad.cells.halves[6] - g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[7],
+    setXY4(prim, g_ScratchPad.cells.halves[6] - g_ScratchPad.cells.halves[0],
+           g_ScratchPad.cells.halves[7] - g_ScratchPad.cells.halves[1],
+           g_ScratchPad.cells.halves[6] + g_ScratchPad.cells.halves[0],
+           g_ScratchPad.cells.halves[7] - g_ScratchPad.cells.halves[1],
+           g_ScratchPad.cells.halves[6] - g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[7],
            g_ScratchPad.cells.halves[6] + g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[7]);
     setTPage(prim, TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 832, 256);
     setClut(prim, 0, 506);
@@ -590,22 +617,38 @@ MATCH static void BMagic_ShadowBreathMoteProject(void) {
 }
 
 /* D_801F125C */
-Callback g_BMagicEffectModeHandlers[3] = {BMagic_ShadowBreathGlowUpdate, BMagic_ShadowBreathPillarUpdate, BMagic_ShadowBreathOrbUpdate};
+Callback g_BMagicEffectModeHandlers[3] = {BMagic_ShadowBreathGlowUpdate, BMagic_ShadowBreathPillarUpdate,
+                                          BMagic_ShadowBreathOrbUpdate};
 
 /* D_801F1268 */
-static Callback s_BMagicShadowBreathGlowStepHandlers[4] = {Effect_CopyBattlerCoords, BMagic_ShadowBreathGlowGrow, Effect_StepWhileTickUnderTwo, Effect_TickOnTimerZero};
+static Callback s_BMagicShadowBreathGlowStepHandlers[4] = {Effect_CopyBattlerCoords, BMagic_ShadowBreathGlowGrow,
+                                                           Effect_StepWhileTickUnderTwo, Effect_TickOnTimerZero};
 
 /* D_801F1278 */
-static Callback s_BMagicShadowBreathPillarStepHandlers[4] = {BMagic_ShadowBreathPillarStart, Effect_CountUpTimersAndStep, BMagic_ShadowBreathPillarRise, BMagic_ShadowBreathPillarEnd};
+static Callback s_BMagicShadowBreathPillarStepHandlers[4] = {BMagic_ShadowBreathPillarStart,
+                                                             Effect_CountUpTimersAndStep, BMagic_ShadowBreathPillarRise,
+                                                             BMagic_ShadowBreathPillarEnd};
 
 /* D_801F1288 */
-static Callback s_BMagicShadowBreathOrbStepHandlers[4] = {BMagic_ShadowBreathOrbStart, BMagic_ShadowBreathOrbSeek, BMagic_ShadowBreathOrbBurst, Effect_TickOnTimerNegative};
+static Callback s_BMagicShadowBreathOrbStepHandlers[4] = {BMagic_ShadowBreathOrbStart, BMagic_ShadowBreathOrbSeek,
+                                                          BMagic_ShadowBreathOrbBurst, Effect_TickOnTimerNegative};
 
 /* D_801F1298 */
-static BMagicTint s_BMagicShadowBreathOrbTints[8] = {{0x0C, 0x0E}, {0x0A, 0x0C}, {0x08, 0x0A}, {0x06, 0x08}, {0x04, 0x06}, {0x03, 0x04}, {0x01, 0x02}, {0x01, 0x01}};
+static BMagicTint s_BMagicShadowBreathOrbTints[8] = {
+    {0x0C, 0x0E},
+    {0x0A, 0x0C},
+    {0x08, 0x0A},
+    {0x06, 0x08},
+    {0x04, 0x06},
+    {0x03, 0x04},
+    {0x01, 0x02},
+    {0x01, 0x01}
+};
 
 /* D_801F12A8 */
 static Callback s_BMagicShadowBreathMoteModeHandlers[1] = {BMagic_ShadowBreathMoteUpdate};
 
 /* D_801F12AC */
-static Callback s_BMagicShadowBreathMoteStepHandlers[4] = {BMagic_ShadowBreathMoteStart, BMagic_ShadowBreathMoteRise, BMagic_ShadowBreathMoteAccelerate, BMagic_ShadowBreathMoteEnd};
+static Callback s_BMagicShadowBreathMoteStepHandlers[4] = {BMagic_ShadowBreathMoteStart, BMagic_ShadowBreathMoteRise,
+                                                           BMagic_ShadowBreathMoteAccelerate,
+                                                           BMagic_ShadowBreathMoteEnd};

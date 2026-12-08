@@ -42,7 +42,8 @@ MATCH void Master_PartyListSlideIn(void) {
             row++;
         } while (row < g_Game.party_size);
     }
-    Menu_DrawHeaderBar(MASTER_MENU_FRAME_X, (MASTER_MENU_FRAME_Y - (g_MenuMasterScrollOffset * 10)) & 0xFFFE, MASTER_MENU_FRAME_WIDTH, MASTER_MENU_FRAME_HEIGHT, g_SaveData.window_style);
+    Menu_DrawHeaderBar(MASTER_MENU_FRAME_X, (MASTER_MENU_FRAME_Y - (g_MenuMasterScrollOffset * 10)) & 0xFFFE,
+                       MASTER_MENU_FRAME_WIDTH, MASTER_MENU_FRAME_HEIGHT, g_SaveData.window_style);
     if (g_MenuMasterScrollOffset == 0) {
         g_MenuMasterCursor = 0;
         g_MenuMasterSubStep += 1;
@@ -122,11 +123,15 @@ after_input:
         } while (i < g_Game.party_size);
     }
 
-    Menu_DrawSelectionBox(MASTER_MENU_ROW_X, (g_MenuMasterCursor * MASTER_MENU_ROW_PITCH + MASTER_MENU_ROW_TOP) & 0xFFFE, MASTER_MENU_SELECT_WIDTH, MASTER_MENU_SELECT_HEIGHT, 1, 6);
-    Menu_DrawHeaderBar(MASTER_MENU_FRAME_X, MASTER_MENU_FRAME_Y, MASTER_MENU_FRAME_WIDTH, MASTER_MENU_FRAME_HEIGHT, g_SaveData.window_style);
+    Menu_DrawSelectionBox(MASTER_MENU_ROW_X,
+                          (g_MenuMasterCursor * MASTER_MENU_ROW_PITCH + MASTER_MENU_ROW_TOP) & 0xFFFE,
+                          MASTER_MENU_SELECT_WIDTH, MASTER_MENU_SELECT_HEIGHT, 1, 6);
+    Menu_DrawHeaderBar(MASTER_MENU_FRAME_X, MASTER_MENU_FRAME_Y, MASTER_MENU_FRAME_WIDTH, MASTER_MENU_FRAME_HEIGHT,
+                       g_SaveData.window_style);
     /* MESSAGE_TABLE_TEXT here changes the stock-row loop's register allocation. */
     i = (s32)&AREA_MESSAGE_TABLE->offsets[message_id & HALF_MASK];
-    UI_TextDraw(MASTER_MENU_TEXT_X, MASTER_MENU_TEXT_Y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, (u8*)(MEM(u16, i) + (u32)AREA_MESSAGE_TABLE));
+    UI_TextDraw(MASTER_MENU_TEXT_X, MASTER_MENU_TEXT_Y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
+                (u8*)(MEM(u16, i) + (u32)AREA_MESSAGE_TABLE));
 }
 
 /* Stock list (stride 0x140 per entry). */
@@ -179,11 +184,15 @@ MATCH void func_801D10AC(u32 message_id) {
         } while (i < g_Game.party_size);
     }
 
-    Menu_DrawSelectionBox(MASTER_MENU_ROW_X, (g_MenuMasterCursor * MASTER_MENU_ROW_PITCH + MASTER_MENU_ROW_TOP) & 0xFFFE, MASTER_MENU_SELECT_WIDTH, MASTER_MENU_SELECT_HEIGHT, 0, 6);
-    Menu_DrawHeaderBar(MASTER_MENU_FRAME_X, MASTER_MENU_FRAME_Y, MASTER_MENU_FRAME_WIDTH, MASTER_MENU_FRAME_HEIGHT, g_SaveData.window_style);
+    Menu_DrawSelectionBox(MASTER_MENU_ROW_X,
+                          (g_MenuMasterCursor * MASTER_MENU_ROW_PITCH + MASTER_MENU_ROW_TOP) & 0xFFFE,
+                          MASTER_MENU_SELECT_WIDTH, MASTER_MENU_SELECT_HEIGHT, 0, 6);
+    Menu_DrawHeaderBar(MASTER_MENU_FRAME_X, MASTER_MENU_FRAME_Y, MASTER_MENU_FRAME_WIDTH, MASTER_MENU_FRAME_HEIGHT,
+                       g_SaveData.window_style);
     /* MESSAGE_TABLE_TEXT here changes the stock-row loop's register allocation. */
     i = (s32)&AREA_MESSAGE_TABLE->offsets[message_id & HALF_MASK];
-    UI_TextDraw(MASTER_MENU_TEXT_X, MASTER_MENU_TEXT_Y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, (u8*)(MEM(u16, i) + (u32)AREA_MESSAGE_TABLE));
+    UI_TextDraw(MASTER_MENU_TEXT_X, MASTER_MENU_TEXT_Y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
+                (u8*)(MEM(u16, i) + (u32)AREA_MESSAGE_TABLE));
     UI_CursorDraw((g_MenuMasterBannerLock << 5) + 243, 21, 0);
 }
 
@@ -211,7 +220,8 @@ MATCH void func_801D12FC(void) {
             row++;
         } while (row < g_Game.party_size);
     }
-    Menu_DrawHeaderBar(MASTER_MENU_FRAME_X, (MASTER_MENU_FRAME_Y - (g_MenuMasterScrollOffset * 10)) & 0xFFFE, MASTER_MENU_FRAME_WIDTH, MASTER_MENU_FRAME_HEIGHT, g_SaveData.window_style);
+    Menu_DrawHeaderBar(MASTER_MENU_FRAME_X, (MASTER_MENU_FRAME_Y - (g_MenuMasterScrollOffset * 10)) & 0xFFFE,
+                       MASTER_MENU_FRAME_WIDTH, MASTER_MENU_FRAME_HEIGHT, g_SaveData.window_style);
     if (g_MenuMasterScrollOffset == 4) {
         g_MenuMasterSubStep += 1;
     }

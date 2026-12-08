@@ -143,26 +143,26 @@ ASSERT_SIZE(BattleEffectArg, 1);
 
 /* One queued action slot of the table at 0x801EC330 (stride 0x78). */
 typedef struct BattleEffect {
-    TaskHeader          header;      /* 0x00 */
-    BattleTaskSub       sub;         /* +0x03 */
-    BattleTaskPick      pick;        /* +0x04 */
-    u8                  effect_type; /* +0x05 the effect's type: picks its routine in the mode's effect table; Battle_AllocEffect stores it */
-    u8                  slot_mode;   /* +0x06 the mode of the slot: picks the table that runs it; Battle_AllocEffect stores it */
-    BattleEffectDetail  detail;      /* +0x07 */
-    u8                  facing;      /* +0x08 the facing of the battler the effect follows */
-    BattleEffectArg     arg;
-    u8                  timer;        /* +0x0A */
-    BattlerParam        param;        /* +0x0B */
-    s32                 vars[6];      /* +0x0C the cells of the routine that owns the effect; each routine uses them for its own purpose */
-    u8                  active_flags; /* +0x24 the task's ActorActiveFlags byte; magic064 sets 0x88 on the effects it queues */
-    u8                  pad_25[2];
-    u8                  palette; /* +0x27 the palette row a damage number draws with */
-    u8                  palette_8bit;
-    u8                  action_step; /* +0x29 Battle_StartBattlerGhosts stores an action step here */
-    u8                  pad_2A[4];
-    s16                 screen_x;
-    s16                 screen_y;
-    u16                 depth;
+    TaskHeader     header; /* 0x00 */
+    BattleTaskSub  sub;    /* +0x03 */
+    BattleTaskPick pick;   /* +0x04 */
+    u8 effect_type; /* +0x05 the effect's type: picks its routine in the mode's effect table; Battle_AllocEffect stores it */
+    u8 slot_mode; /* +0x06 the mode of the slot: picks the table that runs it; Battle_AllocEffect stores it */
+    BattleEffectDetail detail; /* +0x07 */
+    u8                 facing; /* +0x08 the facing of the battler the effect follows */
+    BattleEffectArg    arg;
+    u8                 timer; /* +0x0A */
+    BattlerParam       param; /* +0x0B */
+    s32 vars[6]; /* +0x0C the cells of the routine that owns the effect; each routine uses them for its own purpose */
+    u8  active_flags; /* +0x24 the task's ActorActiveFlags byte; magic064 sets 0x88 on the effects it queues */
+    u8  pad_25[2];
+    u8  palette; /* +0x27 the palette row a damage number draws with */
+    u8  palette_8bit;
+    u8  action_step; /* +0x29 Battle_StartBattlerGhosts stores an action step here */
+    u8  pad_2A[4];
+    s16 screen_x;
+    s16 screen_y;
+    u16 depth;
     WorldPos            pos; /* +0x34 x, y and z; bmagic stores the z span halfword (+0x3E) */
     u8                  pad_40[8];
     u8                  scale_flag;
@@ -266,72 +266,73 @@ ASSERT_SIZE(BattlePanel, 0x24);
 typedef void (*EnemyScriptCallback)(s32 mode);
 
 typedef struct EnemyBattler {
-    TaskHeader          header; /* 0x00 */
-    u8                  sub_step;
-    u8                  pick;
-    u8                  slot;   /* +0x05 battler slot; Battle_InitEnemy stores slot + 3 here */
-    u8                  unk_06; /* +0x06 cleared when the slot is armed */
-    u8                  unk_07; /* +0x07 cleared when the slot is armed */
-    u8                  facing; /* +0x08 the battle index with its low bit flipped */
-    u8                  pad_09[0x3];
-    s32                 vx;           /* +0x0C cleared when the slot is armed */
-    s32                 vy;           /* +0x10 cleared when the slot is armed */
-    s32                 vz;           /* +0x14 cleared when the slot is armed */
-    s32                 args[2];      /* +0x18 cleared when the slot is armed */
-    s32                 gravity;      /* +0x20 cleared when the slot is armed */
-    u8                  active_flags; /* +0x24 cleared when the slot is armed */
-    u8                  pad_25[0x4];
-    u8                  draw_layer; /* +0x29 set to 4 when the slot is armed */
-    u8                  pad_2A[0x1];
-    u8                  rotation; /* +0x2B cleared when the slot is armed */
-    u8                  pad_2C[0x2];
-    s16                 screen_x; /* +0x2E cleared when the slot is armed */
-    s16                 screen_y; /* +0x30 cleared when the slot is armed */
-    s16                 depth;    /* +0x32 cleared when the slot is armed */
-    WorldPos            pos;      /* +0x34 the enemy's x, y and z; the slot setup stores the vertical span in z */
-    u8                  pad_40[0x8];
-    u8                  scale_flag; /* +0x48 cleared when the slot is armed */
-    u8                  pad_49[0x2];
-    u8                  script_record; /* +0x4B set to 0xFF when the slot is armed */
-    u8                  pad_4C[0xC];
-    u16                 script_pc;   /* +0x58 the halfword the boss end-of-battle setup copies to the spad record */
-    u16                 frame_cells; /* +0x5A the halfword the boss end-of-battle setup copies to the spad record */
-    ActorTint           tint;        /* +0x5C cleared when the slot is armed */
-    u8                  pad_60[0x14];
-    u8                  name[8]; /* +0x74 the 8-character enemy name, drawn as text by Battle_DrawEnemyNamePanel */
-    EnemyIdCode         enemy_id;
-    u8                  choice_ai;
-    u8                  identified;                /* +0x7F battle/battle/03's cell; battle/battle/15 leaves it padded */
-    u16                 event_flags;               /* +0x80 battle/battle/03's cell; battle/battle/15 leaves it padded */
-    u16                 status;                    /* +0x82 StatusFlags; Battle_DefeatEnemy sets STATUS_KO when the enemy leaves the field */
-    u16                 zenny;                     /* +0x84 added to the battle reward by Battle_DefeatEnemy */
-    u16                 exp;                       /* +0x86 added to the battle reward by Battle_DefeatEnemy */
-    u16                 level;                     /* +0x88 the turn-order ranking and the base damage read it */
-    u16                 scene_record_id;           /* +0x8A set from the area scene record when the slot is armed */
-    u8                  skills[ENEMY_SKILL_COUNT]; /* +0x8C the bytes Battle_ApplyEnemyEvent copies the event packet's tail into */
-    u16                 hp;
-    u16                 ap; /* +0x96 battle/battle/03's cell; battle/battle/15 leaves it padded */
-    EnemyDrop           drops[2];
-    Stats               stats; /* +0xA0 the live stats; the capture cap and the hit math read it */
-    Stats               base;  /* +0xC0 the stats before buffs */
-    u8                  type;
-    u8                  triggered_events; /* +0xE1 one bit per event packet already applied */
-    s8                  panel_offset_x;   /* +0xE2 added to the panel's screen x, as the party's g_BattlePanelOffsets entry */
-    s8                  panel_offset_y;   /* +0xE3 added to the panel's screen y */
-    EnemyScriptCallback script_handler;   /* +0xE4 the enemy script routine; mode 0, 1 or 2 selects the phase */
-    u16*                sound_ids;        /* +0xE8 the sound effect ids the script plays, read as Battle_PlayEnemySE(sound_ids[n]) */
-    u8*                 script;
-    u8                  voice_bank_offset;
-    u8                  hit_sound_id;
-    u8                  pad_F2[2];
-    BattleTurn          turn;                                          /* +0xF4 the action the enemy has queued and its outcome */
-    s8                  stat_multipliers[ENEMY_STAT_MULTIPLIER_COUNT]; /* +0x108 the first four modify power, defense, agility and intelligence */
-    u8                  pad_110[2];
-    u8                  berserk_counter;
-    u8                  unk_113;
-    u8                  focus_counter;
-    u8                  meditation_counter;
-    u8                  pad_116[0x2];
+    TaskHeader  header; /* 0x00 */
+    u8          sub_step;
+    u8          pick;
+    u8          slot;   /* +0x05 battler slot; Battle_InitEnemy stores slot + 3 here */
+    u8          unk_06; /* +0x06 cleared when the slot is armed */
+    u8          unk_07; /* +0x07 cleared when the slot is armed */
+    u8          facing; /* +0x08 the battle index with its low bit flipped */
+    u8          pad_09[0x3];
+    s32         vx;           /* +0x0C cleared when the slot is armed */
+    s32         vy;           /* +0x10 cleared when the slot is armed */
+    s32         vz;           /* +0x14 cleared when the slot is armed */
+    s32         args[2];      /* +0x18 cleared when the slot is armed */
+    s32         gravity;      /* +0x20 cleared when the slot is armed */
+    u8          active_flags; /* +0x24 cleared when the slot is armed */
+    u8          pad_25[0x4];
+    u8          draw_layer; /* +0x29 set to 4 when the slot is armed */
+    u8          pad_2A[0x1];
+    u8          rotation; /* +0x2B cleared when the slot is armed */
+    u8          pad_2C[0x2];
+    s16         screen_x; /* +0x2E cleared when the slot is armed */
+    s16         screen_y; /* +0x30 cleared when the slot is armed */
+    s16         depth;    /* +0x32 cleared when the slot is armed */
+    WorldPos    pos;      /* +0x34 the enemy's x, y and z; the slot setup stores the vertical span in z */
+    u8          pad_40[0x8];
+    u8          scale_flag; /* +0x48 cleared when the slot is armed */
+    u8          pad_49[0x2];
+    u8          script_record; /* +0x4B set to 0xFF when the slot is armed */
+    u8          pad_4C[0xC];
+    u16         script_pc;   /* +0x58 the halfword the boss end-of-battle setup copies to the spad record */
+    u16         frame_cells; /* +0x5A the halfword the boss end-of-battle setup copies to the spad record */
+    ActorTint   tint;        /* +0x5C cleared when the slot is armed */
+    u8          pad_60[0x14];
+    u8          name[8]; /* +0x74 the 8-character enemy name, drawn as text by Battle_DrawEnemyNamePanel */
+    EnemyIdCode enemy_id;
+    u8          choice_ai;
+    u8          identified;  /* +0x7F battle/battle/03's cell; battle/battle/15 leaves it padded */
+    u16         event_flags; /* +0x80 battle/battle/03's cell; battle/battle/15 leaves it padded */
+    u16         status;      /* +0x82 StatusFlags; Battle_DefeatEnemy sets STATUS_KO when the enemy leaves the field */
+    u16         zenny;       /* +0x84 added to the battle reward by Battle_DefeatEnemy */
+    u16         exp;         /* +0x86 added to the battle reward by Battle_DefeatEnemy */
+    u16         level;       /* +0x88 the turn-order ranking and the base damage read it */
+    u16         scene_record_id;   /* +0x8A set from the area scene record when the slot is armed */
+    u8  skills[ENEMY_SKILL_COUNT]; /* +0x8C the bytes Battle_ApplyEnemyEvent copies the event packet's tail into */
+    u16 hp;
+    u16 ap; /* +0x96 battle/battle/03's cell; battle/battle/15 leaves it padded */
+    EnemyDrop drops[2];
+    Stats     stats; /* +0xA0 the live stats; the capture cap and the hit math read it */
+    Stats     base;  /* +0xC0 the stats before buffs */
+    u8        type;
+    u8        triggered_events; /* +0xE1 one bit per event packet already applied */
+    s8        panel_offset_x;   /* +0xE2 added to the panel's screen x, as the party's g_BattlePanelOffsets entry */
+    s8        panel_offset_y;   /* +0xE3 added to the panel's screen y */
+    EnemyScriptCallback script_handler; /* +0xE4 the enemy script routine; mode 0, 1 or 2 selects the phase */
+    u16*       sound_ids; /* +0xE8 the sound effect ids the script plays, read as Battle_PlayEnemySE(sound_ids[n]) */
+    u8*        script;
+    u8         voice_bank_offset;
+    u8         hit_sound_id;
+    u8         pad_F2[2];
+    BattleTurn turn; /* +0xF4 the action the enemy has queued and its outcome */
+    s8         stat_multipliers
+        [ENEMY_STAT_MULTIPLIER_COUNT]; /* +0x108 the first four modify power, defense, agility and intelligence */
+    u8 pad_110[2];
+    u8 berserk_counter;
+    u8 unk_113;
+    u8 focus_counter;
+    u8 meditation_counter;
+    u8 pad_116[0x2];
 } EnemyBattler;
 
 ASSERT_OFFSET(EnemyBattler, slot, 0x05);
@@ -367,7 +368,8 @@ ASSERT_OFFSET(EnemyBattler, turn, 0xF4);
 ASSERT_SIZE(EnemyBattler, 0x118);
 
 /* Point a boss enemy at its script, event handler and step table. */
-static inline void EnemyBattler_SetScript(EnemyBattler* enemy, u8* script, EnemyScriptCallback handler, u16* sound_ids) {
+static inline void EnemyBattler_SetScript(EnemyBattler* enemy, u8* script, EnemyScriptCallback handler,
+                                          u16* sound_ids) {
     enemy->script         = script;
     enemy->script_handler = handler;
     enemy->sound_ids      = sound_ids;
@@ -742,9 +744,11 @@ ASSERT_SIZE(GeneCursor, 2);
 /* The battle's state at 0x801462E0, from the phase tuple to the pending status. */
 typedef struct BattleState {
     /* 0x00 */ BattlePhase phase;
-    /* 0x03 */ u8          ui_step;   /* step of the battle UI */
-    /* 0x04 */ u8          ui_mode;   /* index of the battle UI state handler */
-    /* 0x05 */ u8          selection; /* the party member the command menu is on, or the battler the panel shows; bit 7 marks an active selection */
+    /* 0x03 */ u8          ui_step; /* step of the battle UI */
+    /* 0x04 */ u8          ui_mode; /* index of the battle UI state handler */
+                                    /* 0x05 */
+    u8 selection; /* the party member the command menu is on, or the battler the panel shows; bit 7 marks an active selection */
+
     /* 0x06 */ union {
         u8         panel_entry; /* the selected entry of the battle panel */
         GeneCursor gene;        /* the gene picker's cursor in Accession */
@@ -791,31 +795,31 @@ typedef struct BattleState {
     /* 0xC8 */ Callback          end_hook;
     /* 0xCC */ BossEventCallback boss_event_hook;
     /* 0xD0 */ u8                unk_D0[2];
-    /* 0xD2 */ u16               level;       /* the victory level-up panel: the level of the cursor character */
-    /* 0xD4 */ u16               level_shown; /* that level plus Battle_GetLevelUpGain(column, 0), the number the panel prints */
-    /* 0xD6 */ u8                unk_D6[3];
-    /* 0xD9 */ u8                dragon_palette;
-    /* 0xDA */ u8                unk_DA[4];
-    /* 0xDE */ u16               work; /* boss055 reads the script index here; boss001 counts frames in it */
-    /* 0xE0 */ u16               action_id;
-    /* 0xE2 */ u8                unk_E2[2];
-    /* 0xE4 */ u8                genes[3];
-    /* 0xE7 */ u8                gene_count;
-    /* 0xE8 */ u8                ap_cost;
-    /* 0xE9 */ u8                dragon_form;
-    /* 0xEA */ u8                influence_battler;
-    /* 0xEB */ u8                influence_target;
-    /* 0xEC */ u8                unk_EC;
-    /* 0xED */ u8                last_action;
-    /* 0xEE */ u8                action_lock;
-    /* 0xEF */ u8                saved_party_count;
-    /* 0xF0 */ u32               round;
-    /* 0xF4 */ u8                saved_form_slot;
-    /* 0xF5 */ u8                saved_form_sub;
-    /* 0xF6 */ u8                super_combo_hits;
-    /* 0xF7 */ u8                enemy_event_selector;
-    /* 0xF8 */ u16               pending_status;
-    /* 0xFA */ s16               unk_FA; /* aliases D_801463DA; EncounterEnemy D_801463DC[8] starts at +0xFC */
+    /* 0xD2 */ u16               level; /* the victory level-up panel: the level of the cursor character */
+    /* 0xD4 */ u16 level_shown; /* that level plus Battle_GetLevelUpGain(column, 0), the number the panel prints */
+    /* 0xD6 */ u8  unk_D6[3];
+    /* 0xD9 */ u8  dragon_palette;
+    /* 0xDA */ u8  unk_DA[4];
+    /* 0xDE */ u16 work; /* boss055 reads the script index here; boss001 counts frames in it */
+    /* 0xE0 */ u16 action_id;
+    /* 0xE2 */ u8  unk_E2[2];
+    /* 0xE4 */ u8  genes[3];
+    /* 0xE7 */ u8  gene_count;
+    /* 0xE8 */ u8  ap_cost;
+    /* 0xE9 */ u8  dragon_form;
+    /* 0xEA */ u8  influence_battler;
+    /* 0xEB */ u8  influence_target;
+    /* 0xEC */ u8  unk_EC;
+    /* 0xED */ u8  last_action;
+    /* 0xEE */ u8  action_lock;
+    /* 0xEF */ u8  saved_party_count;
+    /* 0xF0 */ u32 round;
+    /* 0xF4 */ u8  saved_form_slot;
+    /* 0xF5 */ u8  saved_form_sub;
+    /* 0xF6 */ u8  super_combo_hits;
+    /* 0xF7 */ u8  enemy_event_selector;
+    /* 0xF8 */ u16 pending_status;
+    /* 0xFA */ s16 unk_FA; /* aliases D_801463DA; EncounterEnemy D_801463DC[8] starts at +0xFC */
 } BattleState;
 
 ASSERT_OFFSET(BattleState, phase, 0x00);

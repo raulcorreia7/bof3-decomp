@@ -242,12 +242,14 @@ MATCH void BMagic_BenedictionMoteLaunch(void) {
     count                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = count;
     if (count == 0) {
-        SELF(PartyMember)->vars[0]     = 8;
-        angle_cell                     = &g_ScratchPad.cells.halves[2];
-        phase                          = SELF(PartyMember)->param.timer & 0xF;
-        *angle_cell                    = phase << 8;
-        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + rsin(*angle_cell) * SELF(PartyMember)->vars[0];
-        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + rcos(*angle_cell) * SELF(PartyMember)->vars[0];
+        SELF(PartyMember)->vars[0] = 8;
+        angle_cell                 = &g_ScratchPad.cells.halves[2];
+        phase                      = SELF(PartyMember)->param.timer & 0xF;
+        *angle_cell                = phase << 8;
+        SELF(PartyMember)->pos.x.fixed =
+            g_BattleEffectBattler->pos.x.fixed + rsin(*angle_cell) * SELF(PartyMember)->vars[0];
+        SELF(PartyMember)->pos.y.fixed =
+            g_BattleEffectBattler->pos.y.fixed + rcos(*angle_cell) * SELF(PartyMember)->vars[0];
         SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + 0x800000;
         speed                          = ((RANDOM_MASK(3)) << 20) + 0x200000;
         SELF(PartyMember)->vars[2]     = speed;

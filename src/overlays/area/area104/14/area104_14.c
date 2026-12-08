@@ -27,8 +27,10 @@ MATCH void func_801F2C14(void) {
     cell_x    = COORD_INT(g_AreaCamera.scroll_x) - 20;
     cell_y    = COORD_INT(g_AreaCamera.scroll_y) - 20;
     for (offset_y = 0; offset_y < 35; offset_y++) {
-        delta_0 = (rsin(((g_FrameCount << 7) + angle_0) & ANGLE_MASK) >> 10) - (rsin((((g_FrameCount - 1) << 7) + angle_0) & ANGLE_MASK) >> 10);
-        delta_1 = (rsin(((g_FrameCount << 7) + angle_1) & ANGLE_MASK) >> 10) - (rsin((((g_FrameCount - 1) << 7) + angle_1) & ANGLE_MASK) >> 10);
+        delta_0 = (rsin(((g_FrameCount << 7) + angle_0) & ANGLE_MASK) >> 10) -
+                  (rsin((((g_FrameCount - 1) << 7) + angle_0) & ANGLE_MASK) >> 10);
+        delta_1 = (rsin(((g_FrameCount << 7) + angle_1) & ANGLE_MASK) >> 10) -
+                  (rsin((((g_FrameCount - 1) << 7) + angle_1) & ANGLE_MASK) >> 10);
         for (offset_x = 0; offset_x < 35; offset_x++) {
             if (cell_y + offset_y < 0 || cell_y + offset_y >= g_AreaMapBundle.height || cell_x + offset_x < 0) {
                 continue;
@@ -47,8 +49,9 @@ MATCH void func_801F2C14(void) {
         angle_0 += 0x180;
     }
 
-    COORD_INT(g_Game.members[0].pos.z) = Area_HeightSample(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed);
-    g_AreaCameraRefreshCount           = 2;
+    COORD_INT(g_Game.members[0].pos.z) =
+        Area_HeightSample(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed);
+    g_AreaCameraRefreshCount = 2;
 }
 
 /* func_801F2E8C */

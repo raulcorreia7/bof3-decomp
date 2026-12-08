@@ -132,10 +132,14 @@ MATCH static void BMagic_GloomDrawFlare(void) {
     prim                         = GFX_CURSOR(POLY_GT4);
     SetPolyGT4(prim);
     PSX_SET_SEMI_TRANSPARENT(prim);
-    setXY4(prim, SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(3584), g_ScratchPad.cells.halves[0]), SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(3584), g_ScratchPad.cells.halves[0]),
-           SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(2560), g_ScratchPad.cells.halves[0]), SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(2560), g_ScratchPad.cells.halves[0]),
-           SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(512), g_ScratchPad.cells.halves[0]), SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(512), g_ScratchPad.cells.halves[0]),
-           SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(1536), g_ScratchPad.cells.halves[0]), SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(1536), g_ScratchPad.cells.halves[0]));
+    setXY4(prim, SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(3584), g_ScratchPad.cells.halves[0]),
+           SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(3584), g_ScratchPad.cells.halves[0]),
+           SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(2560), g_ScratchPad.cells.halves[0]),
+           SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(2560), g_ScratchPad.cells.halves[0]),
+           SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(512), g_ScratchPad.cells.halves[0]),
+           SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(512), g_ScratchPad.cells.halves[0]),
+           SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(1536), g_ScratchPad.cells.halves[0]),
+           SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(1536), g_ScratchPad.cells.halves[0]));
     prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 832, 256);
     prim->clut  = GetClut(0, 506);
     setUVWH(prim, 8, 8, 79, 64);
@@ -150,4 +154,5 @@ MATCH static void BMagic_GloomDrawFlare(void) {
 Callback g_BMagicEffectModeHandlers[1] = {BMagic_GloomFlareUpdate};
 
 /* D_801EF424 */
-static Callback s_BMagicGloomFlareStepHandlers[4] = {BMagic_GloomFlareWait, BMagic_GloomFlareGrow, BMagic_GloomFlareHold, BMagic_GloomFlareEnd};
+static Callback s_BMagicGloomFlareStepHandlers[4] = {BMagic_GloomFlareWait, BMagic_GloomFlareGrow,
+                                                     BMagic_GloomFlareHold, BMagic_GloomFlareEnd};

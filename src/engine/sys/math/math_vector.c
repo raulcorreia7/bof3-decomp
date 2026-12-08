@@ -22,5 +22,6 @@ MATCH s16 MATH_TriangleWinding(Pos2* origin, Pos2* first_point, Pos2* second_poi
 
     first_x = first_point->vx;
     first_y = first_point->vy;
-    return (((first_x - origin->vx) * (second_point->vy - first_y)) - ((first_y - origin->vy) * (second_point->vx - first_x)));
+    return (((first_x - origin->vx) * (second_point->vy - first_y)) -
+            ((first_y - origin->vy) * (second_point->vx - first_x)));
 }

@@ -51,7 +51,8 @@ MATCH static void BMagic_RottenBreathStart(void) {
     COORD_INT(work->pos.z) = pose;
 
     for (index = 0; index < 16; index++) {
-        g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW][index] = g_AreaPaletteArena[AREA_PALETTE_BATL_OVR_ROW][index] | PSX_COLOR_STP_BIT;
+        g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW][index] =
+            g_AreaPaletteArena[AREA_PALETTE_BATL_OVR_ROW][index] | PSX_COLOR_STP_BIT;
     }
 
     effect                                          = D_801EC2E0;
@@ -195,8 +196,9 @@ MATCH static void BMagic_RottenBreathMoteStart(void) {
     SELF(PartyMember)->pos.y.fixed      = g_BattleEffectBattler->pos.y.fixed;
     COORD_INT(SELF(PartyMember)->pos.z) = COORD_INT(g_BattleEffectBattler->pos.z) + 256;
     effect_slot                         = g_BattleEffectBattler->timer;
-    SELF(PartyMember)->vars[2]          = ratan2(g_BattleEffects[effect_slot].pos.x.fixed - SELF(PartyMember)->pos.x.fixed, g_BattleEffects[effect_slot].pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
-    SELF(PartyMember)->arg.count        = 0;
+    SELF(PartyMember)->vars[2]   = ratan2(g_BattleEffects[effect_slot].pos.x.fixed - SELF(PartyMember)->pos.x.fixed,
+                                          g_BattleEffects[effect_slot].pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
+    SELF(PartyMember)->arg.count = 0;
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -268,10 +270,14 @@ MATCH static void BMagic_RottenBreathMoteDraw(void) {
     *shade                       = 0x80;
     g_ScratchPad.cells.halves[2] = SELF(PartyMember)->screen_x.value;
     g_ScratchPad.cells.halves[3] = SELF(PartyMember)->screen_y.value;
-    setXY4(prim, g_ScratchPad.cells.halves[2] + FIXED_MUL(rsin(ANGLE_270), g_ScratchPad.cells.halves[0]), g_ScratchPad.cells.halves[3] + FIXED_MUL(rcos(ANGLE_270), g_ScratchPad.cells.halves[0]),
-           g_ScratchPad.cells.halves[2] + FIXED_MUL(rsin(ANGLE_180), g_ScratchPad.cells.halves[0]), g_ScratchPad.cells.halves[3] + FIXED_MUL(rcos(ANGLE_180), g_ScratchPad.cells.halves[0]),
-           g_ScratchPad.cells.halves[2] + FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]), g_ScratchPad.cells.halves[3] + FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]),
-           g_ScratchPad.cells.halves[2] + FIXED_MUL(rsin(ANGLE_90), g_ScratchPad.cells.halves[0]), g_ScratchPad.cells.halves[3] + FIXED_MUL(rcos(ANGLE_90), g_ScratchPad.cells.halves[0]));
+    setXY4(prim, g_ScratchPad.cells.halves[2] + FIXED_MUL(rsin(ANGLE_270), g_ScratchPad.cells.halves[0]),
+           g_ScratchPad.cells.halves[3] + FIXED_MUL(rcos(ANGLE_270), g_ScratchPad.cells.halves[0]),
+           g_ScratchPad.cells.halves[2] + FIXED_MUL(rsin(ANGLE_180), g_ScratchPad.cells.halves[0]),
+           g_ScratchPad.cells.halves[3] + FIXED_MUL(rcos(ANGLE_180), g_ScratchPad.cells.halves[0]),
+           g_ScratchPad.cells.halves[2] + FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]),
+           g_ScratchPad.cells.halves[3] + FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]),
+           g_ScratchPad.cells.halves[2] + FIXED_MUL(rsin(ANGLE_90), g_ScratchPad.cells.halves[0]),
+           g_ScratchPad.cells.halves[3] + FIXED_MUL(rcos(ANGLE_90), g_ScratchPad.cells.halves[0]));
     prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 832, 256);
     prim->clut  = GetClut(0, 506);
     setUVWH(prim, 1, 1, 30, 30);
@@ -285,13 +291,19 @@ MATCH static void BMagic_RottenBreathMoteDraw(void) {
 #include "overlays/bmagic/shared/BMagic_AllocEffect.inc.c"
 
 /* D_801EEC04 */
-static const BMagicRottenBreathStepHandlers      s_BMagicRottenBreathStepHandlers = {{BMagic_RottenBreathStart, BMagic_RottenBreathWaitScript, BMagic_RottenBreathCloudSpawn, BMagic_RottenBreathEnd}};
+static const BMagicRottenBreathStepHandlers s_BMagicRottenBreathStepHandlers = {
+    {BMagic_RottenBreathStart, BMagic_RottenBreathWaitScript, BMagic_RottenBreathCloudSpawn, BMagic_RottenBreathEnd}
+};
 /* D_801EEC14 */
-static const BMagicRottenBreathCloudStepHandlers s_BMagicRottenBreathCloudStepHandlers = {{BMagic_RottenBreathCloudStart, BMagic_RottenBreathCloudSpawnMotes, Effect_TickOnZeroTick}};
+static const BMagicRottenBreathCloudStepHandlers s_BMagicRottenBreathCloudStepHandlers = {
+    {BMagic_RottenBreathCloudStart, BMagic_RottenBreathCloudSpawnMotes, Effect_TickOnZeroTick}
+};
 
 /* D_801EEC20 */
 static const BMagicRottenBreathStepHandlers s_BMagicRottenBreathMoteStepHandlers = {
-    {BMagic_RottenBreathMoteStart, BMagic_RottenBreathMoteSwirl, BMagic_RottenBreathMoteFly, BMagic_RottenBreathMoteEnd}};
+    {BMagic_RottenBreathMoteStart, BMagic_RottenBreathMoteSwirl, BMagic_RottenBreathMoteFly,
+     BMagic_RottenBreathMoteEnd}
+};
 
 /* D_801EFA84 */
 Callback g_BMagicEffectModeHandlers[2] = {BMagic_RottenBreathCloudUpdate, BMagic_RottenBreathAimRun};

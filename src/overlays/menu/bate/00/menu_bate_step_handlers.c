@@ -3,12 +3,14 @@
 /* func_801D0E04 */
 
 /* D_801D86E0 */
-Callback g_MenuBateStepHandlers[MENU_BATE_STEP_COUNT] = {Menu_BateStep0, Menu_ResetPanels, Menu_UpdateBateStep2, Menu_RunBateStep3};
+Callback g_MenuBateStepHandlers[MENU_BATE_STEP_COUNT] = {Menu_BateStep0, Menu_ResetPanels, Menu_UpdateBateStep2,
+                                                         Menu_RunBateStep3};
 
 s8 D_801D86F0[16] = {87, 104, 101, 108, 112, 0, 0, 0, 66, 101, 121, 100, 0, 0, 0, 0};
 
 /* D_801D8700 */
-Callback g_MenuBateStep2SubStepHandlers[3]  = {Menu_UpdateBateStep2Sub0, Menu_UpdateBateStep2Sub1, Menu_RunBateStep2Sub2};
+Callback g_MenuBateStep2SubStepHandlers[3]  = {Menu_UpdateBateStep2Sub0, Menu_UpdateBateStep2Sub1,
+                                               Menu_RunBateStep2Sub2};
 /* D_801D870C */
 Callback g_MenuBateStep2Sub0StepHandlers[3] = {Menu_StartFadeIn, func_801D0EE4, func_801D0F70};
 /* D_801D8718 */

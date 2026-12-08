@@ -10,7 +10,8 @@ MATCH static void Scene_RunDumpBattle(void) {
         case 0:
             g_ScriptVars[2]          = 2;
             g_ScenarioState.sub_step = 1;
-            Game_RequestAreaChange(AREA_ID_DUMP, TO_COORD(0x3E), TO_COORD(0x27), AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
+            Game_RequestAreaChange(AREA_ID_DUMP, TO_COORD(0x3E), TO_COORD(0x27),
+                                   AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
             g_GamePrevSelection = GAME_NONE;
             break;
         case 1:
@@ -42,7 +43,8 @@ MATCH static void Scene_RunDumpBattle(void) {
                 g_ScriptVars[2]          = 3;
                 g_ScenarioState.sub_step = 9;
                 SYS_SetFlag(g_SceneFlags, 5);
-                Game_RequestAreaChange(AREA_ID_DUMP, TO_COORD(0x85), TO_COORD(0xF), AREA_ENTRY_MAP_LOADING | FACING_DOWN);
+                Game_RequestAreaChange(AREA_ID_DUMP, TO_COORD(0x85), TO_COORD(0xF),
+                                       AREA_ENTRY_MAP_LOADING | FACING_DOWN);
                 g_GamePrevSelection = 0x3B;
             }
             break;
@@ -317,7 +319,8 @@ MATCH static void Scene_RunContestTravel(void) {
             if (g_ScriptVars[0] == 0x8) {
                 g_ScenarioState.sub_step = 3;
                 SYS_SetFlag(g_SceneFlags, 0x10);
-                Game_RequestAreaChange(AREA_ID_WYNDIA_WORLD_MAP, TO_COORD(60), TO_COORD(46), AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
+                Game_RequestAreaChange(AREA_ID_WYNDIA_WORLD_MAP, TO_COORD(60), TO_COORD(46),
+                                       AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
                 g_GamePrevSelection = 1;
             }
             break;
@@ -331,7 +334,8 @@ MATCH static void Scene_RunContestTravel(void) {
                 g_ScriptVars[0]          = 0x14;
                 SYS_SetFlag(g_SceneFlags, 0x11);
                 g_GameFlags |= GAME_FLAG_SCROLL_LOCK;
-                Game_RequestAreaChange(AREA_ID_GENMEL, TO_COORD(8), TO_COORD(38), AREA_ENTRY_MAP_LOADING | FACING_UP_LEFT);
+                Game_RequestAreaChange(AREA_ID_GENMEL, TO_COORD(8), TO_COORD(38),
+                                       AREA_ENTRY_MAP_LOADING | FACING_UP_LEFT);
             }
             break;
         case 11:
@@ -348,7 +352,8 @@ MATCH static void Scene_RunContestTravel(void) {
                     case 1:
                         g_ScriptVars[2] = 0;
                         SYS_SetFlag(g_SceneFlags, 0x13);
-                        Game_RequestAreaChange(AREA_ID_CONTEST_OUTER, TO_COORD(36), TO_COORD(173), AREA_ENTRY_MAP_LOADING | FACING_UP_LEFT);
+                        Game_RequestAreaChange(AREA_ID_CONTEST_OUTER, TO_COORD(36), TO_COORD(173),
+                                               AREA_ENTRY_MAP_LOADING | FACING_UP_LEFT);
                         g_GamePrevSelection = GAME_NONE;
                         break;
                     case 2:
@@ -395,7 +400,8 @@ MATCH static void Scene_RunContestCheckin(void) {
                 }
                 if (SYS_TestFlag(g_SceneFlags, 22) == 0) {
                     g_ScriptVars[2] = 1;
-                    Game_RequestAreaChange(AREA_ID_CONTEST_OUTER, 0x270000, 0xAD0000, AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
+                    Game_RequestAreaChange(AREA_ID_CONTEST_OUTER, 0x270000, 0xAD0000,
+                                           AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
                     g_GamePrevSelection = GAME_NONE;
                 }
             }
@@ -428,7 +434,11 @@ MATCH static void Scene_ModeIdle_801F937C(void) {
 /* D_801FD5DC */
 Callback g_SceneFrameHandlers[3]  = {Scene_InitContestChapter, Scene_ModeEnterArea, Scene_ModeRun};
 /* D_801FD5E8 */
-Callback g_SceneStateHandlers[23] = {Scene_ModeIdle,          Scene_RunCafeVisit,     Scene_ModeIdle_801F8554, Scene_ModeIdle_801F855C, Scene_RunDumpBattle,        Scene_RunPecoBirth,
-                                     Scene_EndPlantReturn,    Scene_ShowPlantWarning, Scene_RunPlantRest,      Scene_RunContestTravel,  Scene_RunContestCheckin,    Scene_ShowGorgeWarning,
-                                     Scene_ModeIdle_801F937C, Scene_SwapArenaPartner, Scene_PromptArenaEntry,  Scene_ModeIdle_801F989C, Scene_ContestFirstFightRun, Scene_EmitaiFightRun,
-                                     Scene_RunGarrMatch,      Scene_ShowGarrPrompt,   Scene_RunContestEnding,  Scene_RunArenaPan,       Scene_ShowArenaClosed};
+Callback g_SceneStateHandlers[23] = {Scene_ModeIdle,          Scene_RunCafeVisit,         Scene_ModeIdle_801F8554,
+                                     Scene_ModeIdle_801F855C, Scene_RunDumpBattle,        Scene_RunPecoBirth,
+                                     Scene_EndPlantReturn,    Scene_ShowPlantWarning,     Scene_RunPlantRest,
+                                     Scene_RunContestTravel,  Scene_RunContestCheckin,    Scene_ShowGorgeWarning,
+                                     Scene_ModeIdle_801F937C, Scene_SwapArenaPartner,     Scene_PromptArenaEntry,
+                                     Scene_ModeIdle_801F989C, Scene_ContestFirstFightRun, Scene_EmitaiFightRun,
+                                     Scene_RunGarrMatch,      Scene_ShowGarrPrompt,       Scene_RunContestEnding,
+                                     Scene_RunArenaPan,       Scene_ShowArenaClosed};

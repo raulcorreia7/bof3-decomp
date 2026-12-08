@@ -51,8 +51,9 @@ MATCH s32 Area_CellSetPalette(s32 x, s32 y) {
                 command        = (word & 0xFFFFFF) | 0x24000000;
                 *((s32*)entry) = command;
                 /* kept: the folded constant address keeps retail's own base load; the member form shares the register of map. */
-                object         = (s32*)((*MEM_PTR(u16, MAP_BUNDLE_BASE + DECOMP_OFFSETOF(AreaMapBundle, object_list_28)) * 4) + AREA_MAP_BYTES + (command & HALF_MASK) * 4);
-                value          = *object;
+                object = (s32*)((*MEM_PTR(u16, MAP_BUNDLE_BASE + DECOMP_OFFSETOF(AreaMapBundle, object_list_28)) * 4) +
+                                AREA_MAP_BYTES + (command & HALF_MASK) * 4);
+                value  = *object;
                 if ((value & 0xF001) == 0x8000) {
                     *object = value | 0x1;
                     changed = 1;
@@ -114,8 +115,9 @@ MATCH u8 Area_CellClearPalette(s32 x, s32 y) {
                 command      = (word & 0xFFFFFF) | 0x24000000;
                 *(s32*)entry = command;
                 /* kept: the folded constant address keeps retail's own base load; the member form shares the register of map. */
-                object       = (s32*)((*MEM_PTR(u16, MAP_BUNDLE_BASE + DECOMP_OFFSETOF(AreaMapBundle, object_list_28)) * 4) + AREA_MAP_BYTES + (command & HALF_MASK) * 4);
-                value        = *object;
+                object = (s32*)((*MEM_PTR(u16, MAP_BUNDLE_BASE + DECOMP_OFFSETOF(AreaMapBundle, object_list_28)) * 4) +
+                                AREA_MAP_BYTES + (command & HALF_MASK) * 4);
+                value  = *object;
                 if ((value & 0xF001) == 0x8001) {
                     *object = value & (~1);
                     changed = 1;
@@ -162,7 +164,8 @@ MATCH void Area_CellClear(s32 x, s32 y) {
         prim = (u8*)(g_AreaMapBundle.cell_record_offset * 4 + (s32)((u8*)map + cell * 4));
         end  = prim + (*(u16*)(prim - 2) * 4 - 4);
         while (prim != end) {
-            if ((*(u32*)prim & 0xFF000000) == 0x03000000 || (*(u32*)prim & 0xFF000000) == 0x09000000 || (*(u32*)prim & 0xFF000000) == 0x27000000) {
+            if ((*(u32*)prim & 0xFF000000) == 0x03000000 || (*(u32*)prim & 0xFF000000) == 0x09000000 ||
+                (*(u32*)prim & 0xFF000000) == 0x27000000) {
                 *(u32*)prim = (*(u32*)prim & 0xFFFFFF) | 0x30000000;
             }
             prim += *(u8*)(prim + 2) * 4;
@@ -474,7 +477,8 @@ MATCH s8 Area_TestCondition(s32 request) {
         return ((request & BYTE_MASK) ^ g_GameArea.cell_type) != 0;
     }
     if ((tag & 0xFF00) == 0xFC00) {
-        return (tag & 0x1) ^ ((g_SysThreads[0].tail.game_entry.request == GAME_REQUEST_CAMERA_LOOK) | (g_SysThreads[0].tail.game_entry.state == GAME_MODE_SHOP));
+        return (tag & 0x1) ^ ((g_SysThreads[0].tail.game_entry.request == GAME_REQUEST_CAMERA_LOOK) |
+                              (g_SysThreads[0].tail.game_entry.state == GAME_MODE_SHOP));
     }
     if ((tag & 0xFF00) == 0xFB00) {
         s32 bit = request & 0x1;
@@ -716,7 +720,8 @@ MATCH void func_8015642C(u8* obj, s32 x, s32 y) {
                     g_ScratchPadVectors[j].vy = row_y[column_base + corner_pair] + cell[1];
                 }
                 corners = &g_ScratchPadVectors[0];
-                RotTransPers4(corners, corners + 1, corners + 2, corners + 3, (s32*)&prim[0].x0, (s32*)&prim[0].x1, (s32*)&prim[1].x0, (s32*)&prim[1].x1, &depth, &flag);
+                RotTransPers4(corners, corners + 1, corners + 2, corners + 3, (s32*)&prim[0].x0, (s32*)&prim[0].x1,
+                              (s32*)&prim[1].x0, (s32*)&prim[1].x1, &depth, &flag);
                 part++;
             } while (part < g_SpriteCellPartCounts[index]);
         }
@@ -763,7 +768,8 @@ MATCH void func_8015684C(u32* record, s32 cell_x, s32 cell_y) {
     v[1].vz           = z - 128;
     SetPolyFT4(prim);
     SetShadeTex(prim, 0);
-    RotTransPers4(vert, &v[1], &v[2], &v[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3, &p, &flag);
+    RotTransPers4(vert, &v[1], &v[2], &v[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3, &p,
+                  &flag);
     Area_ApplyTileToQuad(0xB1800110u, prim, 1);
     GFX_AddPrim(state, sizeof(POLY_FT4));
 }
@@ -816,7 +822,8 @@ MATCH void func_801569B8(u8* record, s32 cell_x, s32 cell_y) {
         SPAD(0)->vectors[2].vy = cell_y + spread - sway;
         corners[3].vx          = cell_x + spread + sway;
         SPAD(0)->vectors[3].vy = cell_y + spread - sway;
-        RotTransPers4(&corners[1], &corners[2], &corners[3], &corners[0], (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, (long*)&prim->x0, &p, &flag);
+        RotTransPers4(&corners[1], &corners[2], &corners[3], &corners[0], (long*)&prim->x1, (long*)&prim->x2,
+                      (long*)&prim->x3, (long*)&prim->x0, &p, &flag);
         Area_ApplyTileToQuad((((7 - i) * 8 + (7 - phase)) / 4) << 19 | 0xBA009124, prim, 1);
         GFX_AddPrim(g_AreaDrawMode, sizeof(POLY_FT4));
         z -= 0x40;
@@ -851,7 +858,8 @@ MATCH void Area_DrawPartAnimation(ScenePart* parts, s32 origin_x, s32 origin_y) 
                 setVector(&verts[i], origin_x + parts[n].vertex.x * 2, origin_y + parts[n].vertex.y * 2, parts[n].raw);
                 n++;
             }
-            RotTransPers4(&verts[1], &verts[2], &verts[3], &verts[0], (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, (long*)&prim->x0, &depth, &flag);
+            RotTransPers4(&verts[1], &verts[2], &verts[3], &verts[0], (long*)&prim->x1, (long*)&prim->x2,
+                          (long*)&prim->x3, (long*)&prim->x0, &depth, &flag);
             i    = 0;
             skip = g_FrameCount % parts[n].pick.table;
             run  = &parts[n];
@@ -968,7 +976,8 @@ MATCH void Area_DrawGouraudQuads(ScenePart* parts, s32 shift_x, s32 shift_y) {
             for (i = 0; i < 4; i++, rec++, n++) {
                 setVector(&v[i], shift_x + parts[n].vertex.x * 2, shift_y + parts[n].vertex.y * 2, parts[n].raw);
             }
-            RotTransPers4(&verts[1], &verts[2], &verts[3], &verts[0], (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, (long*)&prim->x0, &p, &flag);
+            RotTransPers4(&verts[1], &verts[2], &verts[3], &verts[0], (long*)&prim->x1, (long*)&prim->x2,
+                          (long*)&prim->x3, (long*)&prim->x0, &p, &flag);
             SetSemiTrans(prim, (rec[0].raw >> 31));
             setRGB0(prim, (rec[0].raw >> 16), (rec[0].raw >> 8), rec[0].raw);
             rec++;

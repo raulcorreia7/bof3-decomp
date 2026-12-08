@@ -20,5 +20,6 @@ loop_1:
     if (count == 28) {
         return 0;
     }
-    return (*(s8(**)(s32, s32, s32, s32))(&g_AreaHooks.bytes[(count * 8) + 4]))(handler_x & HALF_MASK, handler_y & HALF_MASK, offset, current);
+    return (*(s8(**)(s32, s32, s32, s32))(&g_AreaHooks.bytes[(count * 8) + 4]))(handler_x & HALF_MASK,
+                                                                                handler_y & HALF_MASK, offset, current);
 }

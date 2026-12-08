@@ -82,14 +82,16 @@ MATCH static void Area_LighthouseTraceTune(void) {
             }
             COORD_INT(SELF(Actor)->pos.x) = 0;
         }
-        Area_LighthouseTraceShift(130, 10, SELF(Actor)->screen_x, SELF(Actor)->screen_y, SELF(Actor)->sort_key, COORD_INT(SELF(Actor)->pos.x));
+        Area_LighthouseTraceShift(130, 10, SELF(Actor)->screen_x, SELF(Actor)->screen_y, SELF(Actor)->sort_key,
+                                  COORD_INT(SELF(Actor)->pos.x));
         i++;
     } while (i < 2);
 
     Area_LighthouseDrawTrace(130, 10);
     if (LOW(SELF(Actor)->screen_y) == 0x180200) { /* screen_y 512 with the counter at 24 */
         SELF(Actor)->header.mode++;
-    } else if (((g_PadStates[0].pressed & g_InputMasks[INPUT_SLOT_CANCEL]) != 0) || ((g_PadStates[0].pressed & g_InputMasks[INPUT_SLOT_CONFIRM]) != 0)) {
+    } else if (((g_PadStates[0].pressed & g_InputMasks[INPUT_SLOT_CANCEL]) != 0) ||
+               ((g_PadStates[0].pressed & g_InputMasks[INPUT_SLOT_CONFIRM]) != 0)) {
         SELF(Actor)->header.mode = 3;
     }
 }
@@ -112,7 +114,8 @@ MATCH static void Area_LighthouseTraceAim(void) {
             SELF(Actor)->screen_x         = 0;
             COORD_INT(SELF(Actor)->pos.x) = (COORD_INT(SELF(Actor)->pos.x) - 8) & 0x1F;
         }
-        Area_LighthouseTraceShift(130, 10, SELF(Actor)->screen_x, SELF(Actor)->screen_y, SELF(Actor)->sort_key, COORD_INT(SELF(Actor)->pos.x));
+        Area_LighthouseTraceShift(130, 10, SELF(Actor)->screen_x, SELF(Actor)->screen_y, SELF(Actor)->sort_key,
+                                  COORD_INT(SELF(Actor)->pos.x));
         if ((s16)SELF(Actor)->screen_x == 2) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 5));
         }
@@ -241,7 +244,8 @@ MATCH static void Area_LighthouseDrawPanel(s16 x, s16 y) {
 
 /* Appends the banner's leading point to the trail and returns the point's sine offset. */
 /* func_801F35E0 */
-MATCH static s16 Area_LighthouseTraceShift(s32 origin_x, s32 origin_y, s16 scroll_x, s16 scroll_y, s16 radius, s16 focus_x) {
+MATCH static s16 Area_LighthouseTraceShift(s32 origin_x, s32 origin_y, s16 scroll_x, s16 scroll_y, s16 radius,
+                                           s16 focus_x) {
     Pos2* current;
     Pos2* next;
     s16   offset;
@@ -638,7 +642,8 @@ MATCH static void Area_LighthouseDrawFan(s32* pos, s16 radius, u8 center_shade, 
         packet = GFX_BeginPolyG3(1);
         next   = angle + ONE / 32;
         other  = next & ANGLE_MASK;
-        setXY2(packet, screen.vx, screen.vy, (s16)(screen.vx + (FIXED_MUL(screen_radius, rcos(angle)))), (s16)(screen.vy + (FIXED_MUL(screen_radius, rsin(angle)))));
+        setXY2(packet, screen.vx, screen.vy, (s16)(screen.vx + (FIXED_MUL(screen_radius, rcos(angle)))),
+               (s16)(screen.vy + (FIXED_MUL(screen_radius, rsin(angle)))));
         packet->x2 = (s16)(screen.vx + (FIXED_MUL(screen_radius, rcos(other))));
         scale      = rsin(other);
         packet->y2 = (s16)(screen.vy + (FIXED_MUL(screen_radius, scale)));
@@ -744,7 +749,8 @@ MATCH static void Area_LighthousePaletteFadeIn(void) {
     }
     SELF(Actor)->timer++;
     if (SELF(Actor)->counter < 9) {
-        Area_PaletteCopyRow(D_801F6278[COORD_INT(SELF(Actor)->pos.x)], SELF(Actor)->counter + 1, D_801F6278[COORD_INT(SELF(Actor)->pos.x)], 0);
+        Area_PaletteCopyRow(D_801F6278[COORD_INT(SELF(Actor)->pos.x)], SELF(Actor)->counter + 1,
+                            D_801F6278[COORD_INT(SELF(Actor)->pos.x)], 0);
     }
     SELF(Actor)->counter++;
     if (SELF(Actor)->timer >= 31) {
@@ -759,7 +765,8 @@ MATCH static void Area_LighthousePalettePulse(void) {
     u16 tile;
 
     if ((SELF(Actor)->timer & 3) == 0) {
-        Area_PaletteCopyRow(D_801F627D[COORD_INT(SELF(Actor)->pos.x)], D_801F6298[(SELF(Actor)->timer >> 2) % 6], D_801F627D[COORD_INT(SELF(Actor)->pos.x)], 0);
+        Area_PaletteCopyRow(D_801F627D[COORD_INT(SELF(Actor)->pos.x)], D_801F6298[(SELF(Actor)->timer >> 2) % 6],
+                            D_801F627D[COORD_INT(SELF(Actor)->pos.x)], 0);
     }
     Area_PaletteCopyRow(D_801F6278[COORD_INT(SELF(Actor)->pos.x)], 9, D_801F6278[COORD_INT(SELF(Actor)->pos.x)], 0);
     tile = COORD_INT(SELF(Actor)->pos.y);
@@ -790,7 +797,8 @@ MATCH static void Area_LighthousePaletteFadeOut(void) {
     if ((block & 1) == 0) {
         count = (u8)block;
         if (count < 9) {
-            Area_PaletteCopyRow(D_801F6278[COORD_INT(SELF(Actor)->pos.x)], D_801F62A0[count >> 1], D_801F6278[COORD_INT(SELF(Actor)->pos.x)], 0);
+            Area_PaletteCopyRow(D_801F6278[COORD_INT(SELF(Actor)->pos.x)], D_801F62A0[count >> 1],
+                                D_801F6278[COORD_INT(SELF(Actor)->pos.x)], 0);
         }
     }
     SELF(Actor)->counter++;
@@ -897,8 +905,8 @@ MATCH static void Area_LighthouseSlideDraw(void) {
     g_ScratchPadVectors[2].vy = g_ScratchPadVectors[3].vy = y - 0x3FD0;
     g_ScratchPadVectors[0].vz = g_ScratchPadVectors[1].vz = COORD_INT(SELF(Actor)->pos.z) - 0x30;
     g_ScratchPadVectors[2].vz = g_ScratchPadVectors[3].vz = COORD_INT(SELF(Actor)->pos.z) + 0x30;
-    RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &depth,
-                  &flag);
+    RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3],
+                  (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &depth, &flag);
     Area_ApplyTileToQuad(AREA_SPIN_QUAD_WORD, prim, 1);
     Area_CellAddPrim(0x5D0000, 0x340000, 0, 0x28);
 }
@@ -1156,13 +1164,16 @@ Callback D_801F6270[2] = {func_801F4078, Area_LighthouseCrackle};
 
 u8 D_801F6278[12] = {5, 11, 12, 13, 14, 6, 7, 8, 9, 10, 0, 0};
 
-Callback D_801F6284[5] = {Area_LighthousePaletteStart, Area_LighthousePaletteIdle, Area_LighthousePaletteFadeIn, Area_LighthousePalettePulse, Area_LighthousePaletteFadeOut};
+Callback D_801F6284[5] = {Area_LighthousePaletteStart, Area_LighthousePaletteIdle, Area_LighthousePaletteFadeIn,
+                          Area_LighthousePalettePulse, Area_LighthousePaletteFadeOut};
 
 u8 D_801F6298[16] = {2, 3, 4, 5, 4, 3, 0, 0, 9, 10, 11, 12, 1, 0, 0, 0};
 
-Callback D_801F62A8[5] = {Area_LighthouseSlideStart, Area_LighthouseSlideWaitScene, Area_LighthouseSlideOut, Area_LighthouseSlideWaitSceneEnd, Area_LighthouseSlideBack};
+Callback D_801F62A8[5] = {Area_LighthouseSlideStart, Area_LighthouseSlideWaitScene, Area_LighthouseSlideOut,
+                          Area_LighthouseSlideWaitSceneEnd, Area_LighthouseSlideBack};
 
-Callback D_801F62BC[4] = {Area_LighthouseGlowStart, Area_LighthouseGlowWait, Area_LighthouseGlowBrighten, Area_LighthouseGlowCycle};
+Callback D_801F62BC[4] = {Area_LighthouseGlowStart, Area_LighthouseGlowWait, Area_LighthouseGlowBrighten,
+                          Area_LighthouseGlowCycle};
 
 s32 D_801F62CC[4] = {9, 10, 11, 10};
 
@@ -1170,42 +1181,55 @@ s32 D_801F62DC[4] = {9, 11, 13, 11};
 
 u8 D_801F62EC[8] = {20, 20, 48, 20, 40, 38, 18, 0};
 
-u8 g_AreaMatrix[40] = {0, 16, 0, 0, 0, 0, 0, 16, 0, 0, 0, 0, 0, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 0, 16};
+u8 g_AreaMatrix[40] = {0, 16, 0, 0, 0, 0, 0, 16, 0, 0, 0, 0, 0, 16, 0, 0, 0, 0, 0, 0,
+                       0, 0,  0, 0, 0, 0, 0, 0,  0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 0, 16};
 
-u8 g_AreaExits[96] = {39, 18, 76, 0, 128, 32, 0,   48, 0, 2, 5, 0, 52, 48, 76, 0, 128, 33, 0,   74, 0, 2, 5, 0, 9,  18, 77, 0, 128, 115, 0, 19, 0, 2, 1, 0, 115, 20, 77, 0, 128, 9,  0, 19, 0, 2, 5, 0,
-                      29, 51, 77, 0, 0,   91, 128, 53, 1, 2, 3, 0, 90, 53, 77, 0, 0,   28, 128, 51, 1, 2, 7, 0, 97, 44, 77, 0, 128, 36,  0, 50, 0, 2, 1, 0, 36,  51, 77, 0, 128, 97, 0, 45, 0, 2, 5, 0};
+u8 g_AreaExits[96] = {39, 18, 76, 0, 128, 32,  0,   48, 0, 2, 5, 0, 52,  48, 76, 0, 128, 33, 0,   74, 0, 2, 5, 0,
+                      9,  18, 77, 0, 128, 115, 0,   19, 0, 2, 1, 0, 115, 20, 77, 0, 128, 9,  0,   19, 0, 2, 5, 0,
+                      29, 51, 77, 0, 0,   91,  128, 53, 1, 2, 3, 0, 90,  53, 77, 0, 0,   28, 128, 51, 1, 2, 7, 0,
+                      97, 44, 77, 0, 128, 36,  0,   50, 0, 2, 1, 0, 36,  51, 77, 0, 128, 97, 0,   45, 0, 2, 5, 0};
 
 u8 g_AreaUnk2C[16] = {90, 48, 135, 1, 7, 128, 1, 0, 39, 14, 129, 1, 1, 128, 1, 0};
 
-u8 g_AreaSetupStream[296] = {181, 1,   115, 1,   11,  6,   0,   0,   0,   0,   0,   0,   255, 255, 181, 1,   115, 1,   11,  6,  0,   0,  0,   1,   0,   1,   255, 255, 181, 1,   115, 1,   11,
-                             6,   0,   0,   0,   2,   0,   2,   255, 255, 224, 24,  0,   0,   0,   17,  5,   224, 24,  0,   1,  0,   49, 5,   224, 24,  0,   2,   0,   51,  5,   224, 24,  0,
-                             3,   0,   115, 5,   224, 24,  0,   4,   0,   119, 5,   244, 8,   246, 1,   224, 24,  0,   0,   0,  0,   31, 248, 246, 2,   224, 24,  0,   93,  0,   52,  26,  248,
-                             245, 249, 6,   244, 8,   246, 0,   241, 2,   39,  253, 241, 2,   42,  5,   1,   92,  0,   1,   1,  0,   39, 0,   7,   4,   2,   0,   72,  128, 0,   1,   116, 1,
-                             92,  1,   1,   0,   15,  0,   13,  4,   2,   0,   72,  255, 255, 2,   0,   254, 254, 248, 246, 1,  241, 2,  42,  16,  0,   81,  0,   1,   1,   1,   115, 1,   11,
-                             6,   0,   0,   8,   0,   0,   253, 241, 2,   44,  0,   0,   81,  0,   1,   1,   1,   115, 1,   11, 4,   2,  0,   8,   0,   0,   3,   3,   1,   134, 0,   1,   1,
-                             0,   104, 0,   7,   4,   2,   0,   129, 0,   0,   4,   0,   2,   208, 0,   1,   1,   0,   116, 0,  5,   4,  2,   0,   137, 0,   0,   5,   253, 17,  0,   81,  0,
-                             1,   1,   1,   115, 1,   11,  6,   0,   0,   8,   0,   0,   254, 254, 248, 245, 250, 144, 1,   2,  0,   0,  25,  0,   22,  53,  88,  0,   16,  0,   144, 1,   2,
-                             0,   0,   53,  0,   31,  171, 6,   3,   0,   0,   241, 16,  7,   0,   2,   121, 0,   3,   3,   0,  108, 0,  12,  4,   2,   0,   72,  192, 2,   6,   254, 255};
+u8 g_AreaSetupStream[296] = {
+    181, 1,   115, 1,   11,  6,   0,   0,   0,   0,   0,   0,   255, 255, 181, 1,   115, 1,   11,  6,   0,   0,   0,
+    1,   0,   1,   255, 255, 181, 1,   115, 1,   11,  6,   0,   0,   0,   2,   0,   2,   255, 255, 224, 24,  0,   0,
+    0,   17,  5,   224, 24,  0,   1,   0,   49,  5,   224, 24,  0,   2,   0,   51,  5,   224, 24,  0,   3,   0,   115,
+    5,   224, 24,  0,   4,   0,   119, 5,   244, 8,   246, 1,   224, 24,  0,   0,   0,   0,   31,  248, 246, 2,   224,
+    24,  0,   93,  0,   52,  26,  248, 245, 249, 6,   244, 8,   246, 0,   241, 2,   39,  253, 241, 2,   42,  5,   1,
+    92,  0,   1,   1,   0,   39,  0,   7,   4,   2,   0,   72,  128, 0,   1,   116, 1,   92,  1,   1,   0,   15,  0,
+    13,  4,   2,   0,   72,  255, 255, 2,   0,   254, 254, 248, 246, 1,   241, 2,   42,  16,  0,   81,  0,   1,   1,
+    1,   115, 1,   11,  6,   0,   0,   8,   0,   0,   253, 241, 2,   44,  0,   0,   81,  0,   1,   1,   1,   115, 1,
+    11,  4,   2,   0,   8,   0,   0,   3,   3,   1,   134, 0,   1,   1,   0,   104, 0,   7,   4,   2,   0,   129, 0,
+    0,   4,   0,   2,   208, 0,   1,   1,   0,   116, 0,   5,   4,   2,   0,   137, 0,   0,   5,   253, 17,  0,   81,
+    0,   1,   1,   1,   115, 1,   11,  6,   0,   0,   8,   0,   0,   254, 254, 248, 245, 250, 144, 1,   2,   0,   0,
+    25,  0,   22,  53,  88,  0,   16,  0,   144, 1,   2,   0,   0,   53,  0,   31,  171, 6,   3,   0,   0,   241, 16,
+    7,   0,   2,   121, 0,   3,   3,   0,   108, 0,   12,  4,   2,   0,   72,  192, 2,   6,   254, 255};
 
 u8 g_AreaScript0[8] = {244, 0, 0, 0, 255, 0, 0, 0};
 
 u8 g_AreaScript1[4] = {161, 27, 230, 0};
 
-u8 g_AreaScript2[52] = {161, 22, 232, 4,   222, 19,  0,  162, 222, 9,   80, 222, 10,  222, 19,  1,  162, 222, 9,   80, 222, 10, 222, 19, 2, 162,
-                        222, 9,  80,  222, 10,  222, 19, 3,   162, 222, 9,  80,  222, 10,  222, 19, 4,   162, 178, 12, 222, 11, 255, 0,  0, 0};
+u8 g_AreaScript2[52] = {161, 22, 232, 4,  222, 19, 0, 162, 222, 9,  80,  222, 10,  222, 19, 1, 162, 222,
+                        9,   80, 222, 10, 222, 19, 2, 162, 222, 9,  80,  222, 10,  222, 19, 3, 162, 222,
+                        9,   80, 222, 10, 222, 19, 4, 162, 178, 12, 222, 11,  255, 0,   0,  0};
 
 u8 g_AreaScript3[12] = {161, 40, 14, 2, 0, 1, 95, 95, 95, 95, 162, 255};
 
-u8 g_AreaScript4[136] = {232, 4,  244, 254, 32,  0,   161, 46,  235, 222, 17,  250, 3,   140, 254, 32,  161, 51,  13,  116, 0,   2,   0,   56, 244, 254, 64,  0,   162, 233, 0,   6,  0,   64,
-                         248, 0,  14,  255, 244, 254, 128, 0,   14,  14,  1,   0,   253, 161, 53,  14,  17,  1,   0,   253, 162, 161, 55,  14, 18,  1,   0,   253, 222, 20,  95,  95, 178, 9,
-                         222, 18, 95,  95,  95,  95,  95,  95,  162, 161, 58,  147, 250, 42,  159, 227, 31,  162, 161, 62,  238, 14,  10,  1,  0,   253, 227, 32,  14,  9,   1,   0,  253, 162,
-                         232, 4,  161, 64,  228, 222, 17,  250, 5,   6,   254, 128, 250, 7,   8,   254, 128, 250, 3,   0,   254, 128, 161, 69, 250, 7,   14,  254, 128, 162, 230, 0,  0,   0};
+u8 g_AreaScript4[136] = {
+    232, 4,   244, 254, 32,  0,   161, 46,  235, 222, 17,  250, 3,   140, 254, 32,  161, 51,  13, 116, 0,   2,   0,
+    56,  244, 254, 64,  0,   162, 233, 0,   6,   0,   64,  248, 0,   14,  255, 244, 254, 128, 0,  14,  14,  1,   0,
+    253, 161, 53,  14,  17,  1,   0,   253, 162, 161, 55,  14,  18,  1,   0,   253, 222, 20,  95, 95,  178, 9,   222,
+    18,  95,  95,  95,  95,  95,  95,  162, 161, 58,  147, 250, 42,  159, 227, 31,  162, 161, 62, 238, 14,  10,  1,
+    0,   253, 227, 32,  14,  9,   1,   0,   253, 162, 232, 4,   161, 64,  228, 222, 17,  250, 5,  6,   254, 128, 250,
+    7,   8,   254, 128, 250, 3,   0,   254, 128, 161, 69,  250, 7,   14,  254, 128, 162, 230, 0,  0,   0};
 
 u8 g_AreaScript5[24] = {232, 3, 244, 255, 32, 0, 161, 64, 235, 14, 1, 0, 1, 243, 5, 6, 253, 96, 162, 235, 230, 0, 0, 0};
 
 u8 g_AreaScript6[4] = {255, 0, 0, 0};
 
-u8* g_AreaScripts[7] = {g_AreaScript0, g_AreaScript1, g_AreaScript2, g_AreaScript3, g_AreaScript4, g_AreaScript5, g_AreaScript6};
+u8* g_AreaScripts[7] = {g_AreaScript0, g_AreaScript1, g_AreaScript2, g_AreaScript3,
+                        g_AreaScript4, g_AreaScript5, g_AreaScript6};
 
 u8 D_801F65C0[24] = {21, 1, 0, 208, 4, 112, 17, 128, 22, 1, 0, 208, 76, 115, 17, 128, 2, 1, 0, 144, 148, 118, 17, 128};
 
@@ -1225,13 +1249,15 @@ u8 g_AreaScript14_6[4] = {131, 18, 19, 20};
 
 u8 g_AreaScript14_7[8] = {3, 0, 128, 128, 21, 22, 23, 0};
 
-u8 g_AreaScript14_8[28] = {222, 0, 14, 16, 0, 0, 253, 222, 4, 227, 11, 14, 1, 0, 0, 253, 222, 1, 162, 95, 95, 160, 3, 161, 3, 239, 0, 0};
+u8 g_AreaScript14_8[28] = {222, 0,   14,  16, 0,   0,  253, 222, 4, 227, 11, 14,  1, 0,
+                           0,   253, 222, 1,  162, 95, 95,  160, 3, 161, 3,  239, 0, 0};
 
 u8 g_AreaScript14_9[4] = {161, 3, 239, 0};
 
 u8 g_AreaScript14_10[4] = {161, 3, 239, 0};
 
-u8 g_AreaScript14_11[24] = {95, 95, 95, 95, 222, 3, 159, 95, 95, 227, 13, 222, 5, 95, 95, 95, 95, 95, 95, 160, 1, 161, 1, 239};
+u8 g_AreaScript14_11[24] = {95, 95, 95, 95, 222, 3,  159, 95,  95, 227, 13, 222,
+                            5,  95, 95, 95, 95,  95, 95,  160, 1,  161, 1,  239};
 
 u8 g_AreaScript14_12[4] = {161, 1, 239, 0};
 
@@ -1255,12 +1281,15 @@ u8 g_AreaScript14_21[12] = {95, 95, 95, 222, 7, 159, 161, 15, 239, 0, 0, 0};
 
 u8 g_AreaScript14_22[12] = {95, 95, 95, 222, 8, 159, 160, 15, 161, 15, 239, 0};
 
-u8 g_AreaScript14_23[48] = {222, 6, 159, 222, 9,   222, 10,  88, 222, 9,  222, 10, 88,  222, 11, 97, 222, 14, 159, 160, 21, 161, 24, 14,
-                            15,  0, 1,   44,  238, 228, 232, 4,  47,  47, 47,  47, 161, 27,  95, 95, 222, 3,  159, 161, 30, 239, 0,  0};
+u8 g_AreaScript14_23[48] = {222, 6,  159, 222, 9,   222, 10, 88, 222, 9, 222, 10,  88,  222, 11,  97,
+                            222, 14, 159, 160, 21,  161, 24, 14, 15,  0, 1,   44,  238, 228, 232, 4,
+                            47,  47, 47,  47,  161, 27,  95, 95, 222, 3, 159, 161, 30,  239, 0,   0};
 
-u8 g_AreaScript14_24[28] = {161, 24, 14, 15, 0, 1, 44, 238, 228, 232, 4, 47, 47, 47, 47, 161, 27, 95, 95, 222, 12, 159, 161, 30, 239, 0, 0, 0};
+u8 g_AreaScript14_24[28] = {161, 24,  14, 15, 0,  1,   44, 238, 228, 232, 4,   47, 47, 47,
+                            47,  161, 27, 95, 95, 222, 12, 159, 161, 30,  239, 0,  0,  0};
 
-u8 g_AreaScript14_25[32] = {161, 24, 14, 15, 0, 1, 44, 238, 228, 232, 4, 47, 47, 47, 47, 161, 27, 95, 95, 222, 13, 159, 95, 95, 95, 160, 28, 161, 30, 239, 0, 0};
+u8 g_AreaScript14_25[32] = {161, 24, 14, 15,  0,  1,   44, 238, 228, 232, 4,  47,  47, 47,  47, 161,
+                            27,  95, 95, 222, 13, 159, 95, 95,  95,  160, 28, 161, 30, 239, 0,  0};
 
 u8 g_AreaScript14_26[20] = {14, 16, 0, 0, 253, 95, 95, 95, 228, 32, 40, 48, 56, 160, 40, 161, 99, 239, 0, 0};
 
@@ -1268,32 +1297,48 @@ u8 g_AreaScript14_27[4] = {239, 0, 0, 0};
 
 u8 g_AreaScript14_28[4] = {239, 0, 0, 0};
 
-u8 g_AreaScript14_29[240] = {13, 116, 0,   7,   0,   56, 161, 42, 227, 28,  162, 145, 0,  34,  159, 161, 46, 72, 161, 48,  95,  95, 95, 148, 0,   28,  159, 161, 50, 64,  56,  14,  49,  0,  0,
-                             84, 14,  5,   0,   0,   82, 14,  41, 0,   0,   84,  14,  5,  0,   0,   82,  14, 49, 0,   0,   84,  14, 5,  0,   0,   82,  14,  41,  0,  0,   84,  14,  5,   0,  0,
-                             82, 162, 161, 54,  64,  72, 16,  24, 162, 161, 56,  222, 14, 159, 14,  9,   0,  1,  58,  238, 14,  52, 0,  0,   253, 161, 57,  222, 16, 159, 161, 59,  14,  1,  0,
-                             0,  253, 162, 161, 61,  14, 45,  0,  0,   84,  14,  1,   0,  0,   82,  14,  37, 0,  0,   84,  14,  1,  1,  0,   82,  88,  14,  45,  0,  0,   84,  14,  1,   0,  0,
-                             82, 14,  37,  0,   0,   84, 14,  1,  0,   0,   82,  14,  45, 0,   0,   84,  14, 1,  0,   0,   82,  14, 37, 0,   0,   84,  14,  1,   0,  0,   82,  162, 161, 64, 14,
-                             52, 0,   0,   253, 161, 65, 14,  74, 0,   0,   253, 14,  52, 0,   253, 14,  7,  0,  0,   253, 161, 68, 14, 35,  0,   0,   84,  14,  7,  0,   0,   82,  161, 70, 147,
-                             0,  30,  159, 161, 72,  95, 95,  14, 51,  0,   0,   84,  14, 7,   0,   0,   82, 14, 43,  0,   0,   84, 14, 7,   0,   0,   82,  161, 73, 239};
+u8 g_AreaScript14_29[240] = {
+    13,  116, 0,   7,   0,   56, 161, 42,  227, 28,  162, 145, 0,   34, 159, 161, 46, 72,  161, 48, 95,  95,  95,  148,
+    0,   28,  159, 161, 50,  64, 56,  14,  49,  0,   0,   84,  14,  5,  0,   0,   82, 14,  41,  0,  0,   84,  14,  5,
+    0,   0,   82,  14,  49,  0,  0,   84,  14,  5,   0,   0,   82,  14, 41,  0,   0,  84,  14,  5,  0,   0,   82,  162,
+    161, 54,  64,  72,  16,  24, 162, 161, 56,  222, 14,  159, 14,  9,  0,   1,   58, 238, 14,  52, 0,   0,   253, 161,
+    57,  222, 16,  159, 161, 59, 14,  1,   0,   0,   253, 162, 161, 61, 14,  45,  0,  0,   84,  14, 1,   0,   0,   82,
+    14,  37,  0,   0,   84,  14, 1,   1,   0,   82,  88,  14,  45,  0,  0,   84,  14, 1,   0,   0,  82,  14,  37,  0,
+    0,   84,  14,  1,   0,   0,  82,  14,  45,  0,   0,   84,  14,  1,  0,   0,   82, 14,  37,  0,  0,   84,  14,  1,
+    0,   0,   82,  162, 161, 64, 14,  52,  0,   0,   253, 161, 65,  14, 74,  0,   0,  253, 14,  52, 0,   253, 14,  7,
+    0,   0,   253, 161, 68,  14, 35,  0,   0,   84,  14,  7,   0,   0,  82,  161, 70, 147, 0,   30, 159, 161, 72,  95,
+    95,  14,  51,  0,   0,   84, 14,  7,   0,   0,   82,  14,  43,  0,  0,   84,  14, 7,   0,   0,  82,  161, 73,  239};
 
-u8 g_AreaScript14_30[108] = {13,  114, 0,   8,   5,  56,  161, 44, 64, 72,  162, 161, 46, 72, 161, 49, 16,  72,  32, 162, 161, 52, 222, 12,  159, 161, 56, 95, 84, 14, 52,  0,  0,   253, 161, 57,
-                             222, 7,   159, 161, 60, 14,  1,   0,  0,  253, 161, 64,  14, 52, 0,   0,  253, 161, 65, 14,  7,   0,  0,   253, 161, 68,  14, 35, 0,  0,  84,  14, 7,   0,   0,   84,
-                             162, 161, 70,  222, 7,  159, 161, 72, 95, 95,  14,  51,  0,  0,  84,  14, 7,   0,   0,  82,  14,  43, 0,   0,   84,  14,  7,  0,  0,  82, 161, 73, 239, 0,   0,   0};
+u8 g_AreaScript14_30[108] = {13,  114, 0,   8,   5,   56,  161, 44,  64, 72,  162, 161, 46,  72, 161, 49,  16,  72,
+                             32,  162, 161, 52,  222, 12,  159, 161, 56, 95,  84,  14,  52,  0,  0,   253, 161, 57,
+                             222, 7,   159, 161, 60,  14,  1,   0,   0,  253, 161, 64,  14,  52, 0,   0,   253, 161,
+                             65,  14,  7,   0,   0,   253, 161, 68,  14, 35,  0,   0,   84,  14, 7,   0,   0,   84,
+                             162, 161, 70,  222, 7,   159, 161, 72,  95, 95,  14,  51,  0,   0,  84,  14,  7,   0,
+                             0,   82,  14,  43,  0,   0,   84,  14,  7,  0,   0,   82,  161, 73, 239, 0,   0,   0};
 
-u8 g_AreaScript14_31[168] = {13,  117, 0,   8,   5,   56, 161, 43,  100, 84,  228, 82,  99,  84, 228, 82,  100, 84,  228, 82,  99,  84,  228, 82,  162, 161, 46,  14,  55,  0,   0,   253, 161, 48,
-                             14,  53,  0,   0,   253, 95, 95,  95,  228, 40,  227, 29,  32,  24, 16,  162, 161, 52,  222, 13,  159, 227, 30,  162, 161, 56,  95,  84,  14,  52,  0,   0,   253, 95,
-                             95,  95,  95,  162, 222, 8,  159, 95,  161, 57,  162, 161, 60,  14, 1,   0,   0,   253, 162, 161, 63,  222, 13,  159, 227, 33,  162, 161, 64,  14,  52,  0,   0,   253,
-                             161, 65,  14,  7,   0,   0,  253, 227, 39,  162, 161, 67,  227, 34, 95,  95,  95,  95,  162, 14,  35,  0,   0,   84,  14,  7,   0,   0,   82,  161, 70,  222, 8,   159,
-                             95,  162, 161, 72,  95,  95, 14,  51,  0,   0,   84,  14,  7,   0,  0,   82,  14,  43,  0,   0,   84,  14,  7,   0,   0,   82,  95,  162, 161, 73,  239, 0};
+u8 g_AreaScript14_31[168] = {
+    13,  117, 0,   8,   5,   56,  161, 43,  100, 84,  228, 82,  99,  84,  228, 82,  100, 84,  228, 82,  99,
+    84,  228, 82,  162, 161, 46,  14,  55,  0,   0,   253, 161, 48,  14,  53,  0,   0,   253, 95,  95,  95,
+    228, 40,  227, 29,  32,  24,  16,  162, 161, 52,  222, 13,  159, 227, 30,  162, 161, 56,  95,  84,  14,
+    52,  0,   0,   253, 95,  95,  95,  95,  162, 222, 8,   159, 95,  161, 57,  162, 161, 60,  14,  1,   0,
+    0,   253, 162, 161, 63,  222, 13,  159, 227, 33,  162, 161, 64,  14,  52,  0,   0,   253, 161, 65,  14,
+    7,   0,   0,   253, 227, 39,  162, 161, 67,  227, 34,  95,  95,  95,  95,  162, 14,  35,  0,   0,   84,
+    14,  7,   0,   0,   82,  161, 70,  222, 8,   159, 95,  162, 161, 72,  95,  95,  14,  51,  0,   0,   84,
+    14,  7,   0,   0,   82,  14,  43,  0,   0,   84,  14,  7,   0,   0,   82,  95,  162, 161, 73,  239, 0};
 
-u8* g_AreaScripts14[32] = {g_AreaScript14_0,  g_AreaScript14_1,  g_AreaScript14_2,  g_AreaScript14_3,  g_AreaScript14_4,  g_AreaScript14_5,  g_AreaScript14_6,  g_AreaScript14_7,
-                           g_AreaScript14_8,  g_AreaScript14_9,  g_AreaScript14_10, g_AreaScript14_11, g_AreaScript14_12, g_AreaScript14_13, g_AreaScript14_14, g_AreaScript14_15,
-                           g_AreaScript14_16, g_AreaScript14_17, g_AreaScript14_18, g_AreaScript14_19, g_AreaScript14_20, g_AreaScript14_21, g_AreaScript14_22, g_AreaScript14_23,
-                           g_AreaScript14_24, g_AreaScript14_25, g_AreaScript14_26, g_AreaScript14_27, g_AreaScript14_28, g_AreaScript14_29, g_AreaScript14_30, g_AreaScript14_31};
+u8* g_AreaScripts14[32] = {
+    g_AreaScript14_0,  g_AreaScript14_1,  g_AreaScript14_2,  g_AreaScript14_3,  g_AreaScript14_4,  g_AreaScript14_5,
+    g_AreaScript14_6,  g_AreaScript14_7,  g_AreaScript14_8,  g_AreaScript14_9,  g_AreaScript14_10, g_AreaScript14_11,
+    g_AreaScript14_12, g_AreaScript14_13, g_AreaScript14_14, g_AreaScript14_15, g_AreaScript14_16, g_AreaScript14_17,
+    g_AreaScript14_18, g_AreaScript14_19, g_AreaScript14_20, g_AreaScript14_21, g_AreaScript14_22, g_AreaScript14_23,
+    g_AreaScript14_24, g_AreaScript14_25, g_AreaScript14_26, g_AreaScript14_27, g_AreaScript14_28, g_AreaScript14_29,
+    g_AreaScript14_30, g_AreaScript14_31};
 
-u8 g_AreaCameraScript0[24] = {161, 1, 13, 38, 0, 7, 0, 131, 227, 15, 162, 161, 3, 95, 13, 46, 0, 7, 0, 131, 162, 239, 0, 0};
+u8 g_AreaCameraScript0[24] = {161, 1,  13, 38, 0, 7, 0, 131, 227, 15,  162, 161,
+                              3,   95, 13, 46, 0, 7, 0, 131, 162, 239, 0,   0};
 
-u8 g_AreaCameraScript1[28] = {243, 7, 20, 2, 64, 160, 22, 161, 23, 13, 28, 5, 4, 5, 131, 232, 4, 161, 25, 13, 41, 5, 4, 5, 131, 239, 0, 0};
+u8 g_AreaCameraScript1[28] = {243, 7,   20, 2,   64, 160, 22, 161, 23, 13, 28,  5,   4, 5,
+                              131, 232, 4,  161, 25, 13,  41, 5,   4,  5,  131, 239, 0, 0};
 
 u8 g_AreaCameraScript2[20] = {161, 45, 250, 7, 24, 253, 64, 162, 232, 4, 161, 47, 250, 3, 24, 253, 64, 162, 239, 0};
 
@@ -1301,9 +1346,11 @@ u8* g_AreaCameraScripts[3] = {g_AreaCameraScript0, g_AreaCameraScript1, g_AreaCa
 
 u8 g_AreaSetupChain0[20] = {241, 2, 41, 208, 0, 0, 19, 208, 8, 128, 11, 253, 208, 0, 0, 19, 254, 255, 0, 0};
 
-u8 g_AreaSetupChain1[32] = {241, 11, 7, 241, 11, 0, 208, 0, 32, 248, 253, 208, 0, 32, 249, 208, 8, 128, 33, 254, 253, 208, 0, 32, 249, 208, 8, 128, 33, 254, 255, 0};
+u8 g_AreaSetupChain1[32] = {241, 11,  7,  241, 11,  0,   208, 0,  32,  248, 253, 208, 0,  32,  249, 208,
+                            8,   128, 33, 254, 253, 208, 0,   32, 249, 208, 8,   128, 33, 254, 255, 0};
 
-u8 g_AreaSetupChain2[32] = {241, 11, 7, 241, 11, 0, 208, 0, 32, 248, 253, 208, 0, 32, 249, 208, 8, 128, 34, 254, 253, 208, 0, 32, 249, 208, 8, 128, 34, 254, 255, 0};
+u8 g_AreaSetupChain2[32] = {241, 11,  7,  241, 11,  0,   208, 0,  32,  248, 253, 208, 0,  32,  249, 208,
+                            8,   128, 34, 254, 253, 208, 0,   32, 249, 208, 8,   128, 34, 254, 255, 0};
 
 u8* g_AreaSetupLists[3] = {g_AreaSetupChain0, g_AreaSetupChain1, g_AreaSetupChain2};
 
@@ -1331,10 +1378,29 @@ Callback g_AreaSteps[23] = {UI_MessageAnswerSetFromAnswerMessages,
                             func_801F60C4,
                             Area_SetSceneMode2};
 
-AreaLoad g_AreaLoad = {
-    g_AreaSetupStream, g_AreaSetupLists, D_801F65C0,      NULL, g_AreaScripts, g_AreaScripts14, &g_AreaScripts14[8], g_AreaCameraScripts, g_AreaExits, NULL, NULL, g_AreaUnk2C, 7, 1, 0, 0,
-    g_AreaSteps,       g_AreaMatrix,     &g_AreaSteps[2], NULL};
+AreaLoad g_AreaLoad = {g_AreaSetupStream,
+                       g_AreaSetupLists,
+                       D_801F65C0,
+                       NULL,
+                       g_AreaScripts,
+                       g_AreaScripts14,
+                       &g_AreaScripts14[8],
+                       g_AreaCameraScripts,
+                       g_AreaExits,
+                       NULL,
+                       NULL,
+                       g_AreaUnk2C,
+                       7,
+                       1,
+                       0,
+                       0,
+                       g_AreaSteps,
+                       g_AreaMatrix,
+                       &g_AreaSteps[2],
+                       NULL};
 
-u8 D_801F6B14[100] = {51, 29, 7,  5,  25, 29, 7,  6,  2,  0,   3,  0,  4,  0,  5,  0,  6,  0, 255, 255, 28, 28, 58, 28, 44, 48, 20, 0,  20, 20, 40, 20, 40, 38,
-                      18, 0,  28, 28, 58, 28, 48, 38, 18, 0,   28, 28, 48, 28, 48, 34, 20, 0, 24,  28,  44, 28, 48, 34, 20, 0,  28, 28, 48, 28, 48, 38, 20, 0,
-                      28, 28, 48, 28, 48, 38, 20, 0,  0,  244, 16, 0,  10, 0,  12, 0,  10, 0, 97,  107, 0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0};
+u8 D_801F6B14[100] = {51, 29, 7,  5,  25, 29, 7,  6,   2,  0,  3,  0,  4,  0,  5,  0,  6,  0,   255, 255,
+                      28, 28, 58, 28, 44, 48, 20, 0,   20, 20, 40, 20, 40, 38, 18, 0,  28, 28,  58,  28,
+                      48, 38, 18, 0,  28, 28, 48, 28,  48, 34, 20, 0,  24, 28, 44, 28, 48, 34,  20,  0,
+                      28, 28, 48, 28, 48, 38, 20, 0,   28, 28, 48, 28, 48, 38, 20, 0,  0,  244, 16,  0,
+                      10, 0,  12, 0,  10, 0,  97, 107, 0,  0,  0,  0,  0,  0,  0,  0,  0,  0,   0,   0};

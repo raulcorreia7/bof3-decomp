@@ -232,9 +232,11 @@ MATCH static void BMagic_ChillRayDraw(void) {
     g_ScratchPad.cells.halves[2] = 512;
     g_ScratchPad.cells.halves[3] = SELF(PartyMember)->timer;
     g_ScratchPad.cells.halves[4] = (SELF(PartyMember)->param.timer & 0x3F) << 6;
-    setVector(&g_ScratchPadVectors[0], FIXED_MUL(rsin(0x580), g_ScratchPad.cells.halves[2]), FIXED_MUL(rcos(0x580), g_ScratchPad.cells.halves[2]),
+    setVector(&g_ScratchPadVectors[0], FIXED_MUL(rsin(0x580), g_ScratchPad.cells.halves[2]),
+              FIXED_MUL(rcos(0x580), g_ScratchPad.cells.halves[2]),
               FIXED_MUL(rsin(g_ScratchPad.cells.halves[4]), g_ScratchPad.cells.halves[3]));
-    setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(0x280), g_ScratchPad.cells.halves[2]), FIXED_MUL(rcos(0x280), g_ScratchPad.cells.halves[2]),
+    setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(0x280), g_ScratchPad.cells.halves[2]),
+              FIXED_MUL(rcos(0x280), g_ScratchPad.cells.halves[2]),
               FIXED_MUL(rsin(g_ScratchPad.cells.halves[4]), g_ScratchPad.cells.halves[3]));
     for (i = 1; i < g_ScratchPad.cells.halves[0]; i++) {
         prim = GFX_CURSOR(POLY_GT4);
@@ -248,18 +250,22 @@ MATCH static void BMagic_ChillRayDraw(void) {
         g_ScratchPadVectors[3].vx    = g_ScratchPadVectors[1].vx;
         g_ScratchPadVectors[3].vy    = g_ScratchPadVectors[1].vy;
         g_ScratchPadVectors[3].vz    = g_ScratchPadVectors[1].vz;
-        setVector(&g_ScratchPadVectors[0], FIXED_MUL(rsin(0x580), g_ScratchPad.cells.halves[2]), FIXED_MUL(rcos(0x580), g_ScratchPad.cells.halves[2]),
+        setVector(&g_ScratchPadVectors[0], FIXED_MUL(rsin(0x580), g_ScratchPad.cells.halves[2]),
+                  FIXED_MUL(rcos(0x580), g_ScratchPad.cells.halves[2]),
                   FIXED_MUL(rsin(g_ScratchPad.cells.halves[4]), g_ScratchPad.cells.halves[3]));
-        setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(0x280), g_ScratchPad.cells.halves[2]), FIXED_MUL(rcos(0x280), g_ScratchPad.cells.halves[2]),
+        setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(0x280), g_ScratchPad.cells.halves[2]),
+                  FIXED_MUL(rcos(0x280), g_ScratchPad.cells.halves[2]),
                   FIXED_MUL(rsin(g_ScratchPad.cells.halves[4]), g_ScratchPad.cells.halves[3]));
         if (SELF(PartyMember)->header.step == 3) {
             g_ScratchPad.cells.halves[1] = (SELF(PartyMember)->arg.count - 48) / 3 * 8;
         }
         GFX_SET_RGB_ALL(prim, g_ScratchPad.cells.halves[1], g_ScratchPad.cells.halves[1], g_ScratchPad.cells.halves[1]);
         if (i < 16) {
-            setRGB0(prim, g_ScratchPad.cells.halves[1] / 16 * (i + 1), g_ScratchPad.cells.halves[1] / 16 * (i + 1), g_ScratchPad.cells.halves[1] / 16 * (i + 1));
+            setRGB0(prim, g_ScratchPad.cells.halves[1] / 16 * (i + 1), g_ScratchPad.cells.halves[1] / 16 * (i + 1),
+                    g_ScratchPad.cells.halves[1] / 16 * (i + 1));
             setRGB1(prim, prim->r0, prim->g0, prim->b0);
-            setRGB2(prim, g_ScratchPad.cells.halves[1] / 16 * i, g_ScratchPad.cells.halves[1] / 16 * i, g_ScratchPad.cells.halves[1] / 16 * i);
+            setRGB2(prim, g_ScratchPad.cells.halves[1] / 16 * i, g_ScratchPad.cells.halves[1] / 16 * i,
+                    g_ScratchPad.cells.halves[1] / 16 * i);
             setRGB3(prim, prim->r2, prim->g2, prim->b2);
         }
         if (g_ScratchPad.cells.halves[0] - 8 < i) {
@@ -274,8 +280,10 @@ MATCH static void BMagic_ChillRayDraw(void) {
         prim->tpage                  = GetTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 832, 256);
         prim->clut                   = GetClut(0, 482);
         g_ScratchPad.cells.halves[7] = 252 - ((((g_FrameCount * 2) ^ 0xFFFF) + i) & 0x3F) * 3;
-        setUV4(prim, 0, g_ScratchPad.cells.halves[7], 255, g_ScratchPad.cells.halves[7], 0, g_ScratchPad.cells.halves[7] + 3, 255, g_ScratchPad.cells.halves[7] + 3);
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+        setUV4(prim, 0, g_ScratchPad.cells.halves[7], 255, g_ScratchPad.cells.halves[7], 0,
+               g_ScratchPad.cells.halves[7] + 3, 255, g_ScratchPad.cells.halves[7] + 3);
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
                       &depth, &flag);
         GFX_AddPrim(BMAGIC_LAYER_FOREGROUND, sizeof(POLY_GT4));
     }
@@ -315,8 +323,10 @@ MATCH static void BMagic_ChillFlashDraw(void) {
     }
     g_ScratchPad.cells.halves[0] = SELF(PartyMember)->arg.count;
     g_ScratchPad.cells.halves[1] = SELF(PartyMember)->arg.count * 8;
-    setRGB0(prim, prim->r3 = g_ScratchPad.cells.halves[0], prim->g3 = g_ScratchPad.cells.halves[0], prim->b3 = g_ScratchPad.cells.halves[0]);
-    setRGB1(prim, prim->r2 = g_ScratchPad.cells.halves[1], prim->g2 = g_ScratchPad.cells.halves[1], prim->b2 = g_ScratchPad.cells.halves[1]);
+    setRGB0(prim, prim->r3 = g_ScratchPad.cells.halves[0], prim->g3 = g_ScratchPad.cells.halves[0],
+            prim->b3 = g_ScratchPad.cells.halves[0]);
+    setRGB1(prim, prim->r2 = g_ScratchPad.cells.halves[1], prim->g2 = g_ScratchPad.cells.halves[1],
+            prim->b2 = g_ScratchPad.cells.halves[1]);
     GFX_AddPrim(BMAGIC_LAYER_FOREGROUND, sizeof(POLY_G4));
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_FOREGROUND, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 256));
 }
@@ -356,13 +366,22 @@ MATCH static void Effect_End(void) {
 }
 
 /* D_801EEC04 */
-static const BMagicChillStepHandlers s_BMagicChillStepHandlers = {{BMagic_ChillStart, Effect_CountDownTimerCallSelector, BMagic_ChillWaitChildren, BMagic_ChillSpawnMarks, Effect_StartOnZeroTick}};
+static const BMagicChillStepHandlers s_BMagicChillStepHandlers = {
+    {BMagic_ChillStart, Effect_CountDownTimerCallSelector, BMagic_ChillWaitChildren, BMagic_ChillSpawnMarks,
+     Effect_StartOnZeroTick}
+};
 /* D_801EEC18 */
-static const BMagicChillEnemyStepHandlers s_BMagicChillEnemyStepHandlers = {{BMagic_ChillEnemyStart, Effect_AddActor, Effect_End}};
+static const BMagicChillEnemyStepHandlers s_BMagicChillEnemyStepHandlers = {
+    {BMagic_ChillEnemyStart, Effect_AddActor, Effect_End}
+};
 
 /* D_801F04B8 */
-Callback        g_BMagicEffectModeHandlers[4]     = {BMagic_ChillRayRun, BMagic_ChillFlashRun, BMagic_ChillShardUpdate, BMagic_ChillEnemyRun};
+Callback        g_BMagicEffectModeHandlers[4]     = {BMagic_ChillRayRun, BMagic_ChillFlashRun, BMagic_ChillShardUpdate,
+                                                     BMagic_ChillEnemyRun};
 /* D_801F04C8 */
-static Callback s_BMagicChillRayStepHandlers[4]   = {BMagic_ChillRayStart, BMagic_ChillRayGrow, BMagic_ChillRayHold, Effect_Drift};
+static Callback s_BMagicChillRayStepHandlers[4]   = {BMagic_ChillRayStart, BMagic_ChillRayGrow, BMagic_ChillRayHold,
+                                                     Effect_Drift};
 /* D_801F04D8 */
-static Callback s_BMagicChillFlashStepHandlers[6] = {Effect_ArmCounterNextStep, Effect_CountUpAndStep, Effect_CountDownAndStep, Effect_TickOnTimerZero, Effect_QueueEntry, Effect_TickOnZeroTick};
+static Callback s_BMagicChillFlashStepHandlers[6] = {Effect_ArmCounterNextStep, Effect_CountUpAndStep,
+                                                     Effect_CountDownAndStep,   Effect_TickOnTimerZero,
+                                                     Effect_QueueEntry,         Effect_TickOnZeroTick};

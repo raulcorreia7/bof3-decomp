@@ -71,8 +71,8 @@ def make_repo(tmp_path: Path) -> Path:
     payload = repo / "build" / "bin" / f"{TARGET}.bin"
     payload.parent.mkdir(parents=True)
     payload.write_bytes(b"\0" * 4)
-    (repo / "build" / "meson").mkdir()
-    (repo / "build" / "meson" / "build.ninja").write_text("")
+    (repo / "build" / "cmake").mkdir()
+    (repo / "build" / "cmake" / "build.ninja").write_text("")
     (repo / "build" / "ld").mkdir()
     (repo / "build" / "ld" / LD_NAME).write_text(
         "  src+overlays+test+test+00+C.c.o(.text);\n"

@@ -196,7 +196,8 @@ MATCH static void Scene_ExitTitleIntro(void) {
         if (selection != 0xFFu) {
             selection_offset = selection << 2;
             /* The const byte view: dropping the cast moves this call's loads. */
-            SND_SeqStop(((const u8*)(g_SelectionSepSlots))[selection_offset], ((const u8*)(g_SelectionSepSlots))[selection_offset + 1u]);
+            SND_SeqStop(((const u8*)(g_SelectionSepSlots))[selection_offset],
+                        ((const u8*)(g_SelectionSepSlots))[selection_offset + 1u]);
             *sel_ptr = 0xFFu;
         }
 
@@ -747,21 +748,16 @@ MATCH static void Scene_ModeIdle_801F8530(void) {
 /* 16 handlers at 0x801F8538. Scene_RunFrame and Scene_ModeRun select from
  * entries 5 and 8; Scene_DispatchIntroActor calls entries 13-15 as (record, state). */
 /* D_801F8538 */
-static ScenarioCallbacks s_SceneCallbacks = {{
-    Scene_RunFrame,
-    (Callback)Scene_DispatchIntroActor,
-    (Callback)Scene_TestStepNone,
-    (Callback)Scene_TestArriveNone,
-    0,
-    Scene_ModeStart,
-    Scene_ModeEnterArea,
-    Scene_ModeRun,
-    Scene_ModeIdle_801F7180,
-    Scene_ExitTitleIntro,
-    Scene_RunMineIntro,
-    Scene_RunTitleIntro,
-    Scene_RunMineDiscovery,
-    (Callback)Scene_CheckNever,
-    Scene_ClearParty,
-    Scene_ModeIdle_801F8530,
-}};
+static ScenarioCallbacks s_SceneCallbacks = {
+    {
+     Scene_RunFrame, (Callback)Scene_DispatchIntroActor,
+     (Callback)Scene_TestStepNone,
+     (Callback)Scene_TestArriveNone,
+     0, Scene_ModeStart,
+     Scene_ModeEnterArea, Scene_ModeRun,
+     Scene_ModeIdle_801F7180, Scene_ExitTitleIntro,
+     Scene_RunMineIntro, Scene_RunTitleIntro,
+     Scene_RunMineDiscovery, (Callback)Scene_CheckNever,
+     Scene_ClearParty, Scene_ModeIdle_801F8530,
+     }
+};

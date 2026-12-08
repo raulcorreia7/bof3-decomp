@@ -60,14 +60,16 @@ MATCH void Menu_InnClose(void) {
 
     counter = &D_80148654;
     cursor  = *counter;
-    Menu_DrawHeaderBar(MENU_HEADER_X, (0x12 - cursor * 20) & 0xFFFE, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_SaveData.window_style);
+    Menu_DrawHeaderBar(MENU_HEADER_X, (0x12 - cursor * 20) & 0xFFFE, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT,
+                       g_SaveData.window_style);
     count = *counter;
     count++;
     *counter = count;
     if (count == 5) {
         g_MenuStep.step     = 1;
         g_MenuStep.sub_step = 0;
-        if (g_GameRequestFlags == AREA_LOAD_FLAG_SHOP || g_GameAreaId == AREA_ID_BLACK_SHIP || g_GameAreaId == AREA_ID_BOAT_AFTER_BLACK_SHIP || g_GameAreaId == AREA_ID_DESERT_ENTRANCE_CAMP) {
+        if (g_GameRequestFlags == AREA_LOAD_FLAG_SHOP || g_GameAreaId == AREA_ID_BLACK_SHIP ||
+            g_GameAreaId == AREA_ID_BOAT_AFTER_BLACK_SHIP || g_GameAreaId == AREA_ID_DESERT_ENTRANCE_CAMP) {
             D_8014865C = D_8014865F;
         }
     }
@@ -127,7 +129,8 @@ MATCH void Shop_CampRestRestoreArea(void) {
     }
     Shop_ClearScreenTile();
     if (g_GameAreaId == AREA_ID_ADULT_CAMP || g_GameAreaId == AREA_ID_DESERT_ENTRANCE_CAMP ||
-        (g_GameAreaId == AREA_ID_DESERT_CAMP_FIRST && g_ScenarioState.scenario_id == SCENARIO_DESERT_OF_DEATH && SYS_TestFlag((u8*)g_SceneFlags, 5) != 0)) {
+        (g_GameAreaId == AREA_ID_DESERT_CAMP_FIRST && g_ScenarioState.scenario_id == SCENARIO_DESERT_OF_DEATH &&
+         SYS_TestFlag((u8*)g_SceneFlags, 5) != 0)) {
         for (track = 0; track < 4; track++) {
             if (D_801E6100[track] != 0) {
                 SsSepReplay(0, track);

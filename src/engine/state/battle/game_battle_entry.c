@@ -89,7 +89,8 @@ MATCH void Game_BattleLoadArchive(void) {
     Area_RunLoadingFrame();
     if ((g_Battle.outcome.options & BATTLE_OPT_KEEP_BGM) == 0) {
         if (g_SaveData.snd_bgm_id != GAME_NONE) {
-            SsSepPause(g_SelectionEffectVoices[g_BGMTracks[g_SaveData.snd_bgm_id].sep_slot], g_BGMTracks[g_SaveData.snd_bgm_id].sequence);
+            SsSepPause(g_SelectionEffectVoices[g_BGMTracks[g_SaveData.snd_bgm_id].sep_slot],
+                       g_BGMTracks[g_SaveData.snd_bgm_id].sequence);
             for (i = 0; i < 1376; i++) {
                 D_8018E268[i] = D_80148A50[i];
             }

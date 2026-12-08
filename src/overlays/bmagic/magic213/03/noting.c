@@ -150,18 +150,18 @@ MATCH static void BMagic_NotingSparklePlace(void) {
     count                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = count;
     if (count == 0) {
-        angle                             = SELF(PartyMember)->param.timer & 0x7;
-        g_ScratchPad.cells.halves[0]      = angle << 9;
-        SELF(PartyMember)->pos.x.fixed    = g_BattleEffectBattler->pos.x.fixed + rsin(g_ScratchPad.cells.halves[0]) * 0xC;
-        SELF(PartyMember)->pos.y.fixed    = g_BattleEffectBattler->pos.y.fixed + rcos(g_ScratchPad.cells.halves[0]) * 0xC;
-        SELF(PartyMember)->pos.z.fixed    = g_BattleEffectBattler->pos.z.fixed + 0x01800000;
-        SELF(PartyMember)->sheet_page     = 0x1D;
-        SELF(PartyMember)->sheet_row      = 0;
-        SELF(PartyMember)->clut_select    = 0xA0;
-        SELF(PartyMember)->palette_8bit   = 0;
-        SELF(PartyMember)->tint.rgb.r     = 0;
-        SELF(PartyMember)->tint.rgb.g     = 0;
-        SELF(PartyMember)->tint.rgb.b     = 0;
+        angle                           = SELF(PartyMember)->param.timer & 0x7;
+        g_ScratchPad.cells.halves[0]    = angle << 9;
+        SELF(PartyMember)->pos.x.fixed  = g_BattleEffectBattler->pos.x.fixed + rsin(g_ScratchPad.cells.halves[0]) * 0xC;
+        SELF(PartyMember)->pos.y.fixed  = g_BattleEffectBattler->pos.y.fixed + rcos(g_ScratchPad.cells.halves[0]) * 0xC;
+        SELF(PartyMember)->pos.z.fixed  = g_BattleEffectBattler->pos.z.fixed + 0x01800000;
+        SELF(PartyMember)->sheet_page   = 0x1D;
+        SELF(PartyMember)->sheet_row    = 0;
+        SELF(PartyMember)->clut_select  = 0xA0;
+        SELF(PartyMember)->palette_8bit = 0;
+        SELF(PartyMember)->tint.rgb.r   = 0;
+        SELF(PartyMember)->tint.rgb.g   = 0;
+        SELF(PartyMember)->tint.rgb.b   = 0;
         SELF(PartyMember)->tint.rgb.flags = 0;
         SELF(PartyMember)->mirror         = 0;
         SELF(PartyMember)->draw_layer     = 4;
@@ -196,9 +196,11 @@ MATCH static void BMagic_NotingSparkleEnd(void) {
 Callback g_BMagicEffectModeHandlers[1] = {BMagic_NotingTargetUpdate};
 
 /* D_801EF8A4 */
-static Callback g_BMagicNotingTargetStepHandlers[4]  = {BMagic_NotingTargetStart, BMagic_NotingTargetFadeUp, BMagic_NotingTargetFadeDown, Effect_TickOnZeroTick};
+static Callback g_BMagicNotingTargetStepHandlers[4]  = {BMagic_NotingTargetStart, BMagic_NotingTargetFadeUp,
+                                                        BMagic_NotingTargetFadeDown, Effect_TickOnZeroTick};
 /* D_801EF8B4 */
-static Callback s_BMagicNotingSparkleStepHandlers[3] = {BMagic_NotingSparkleDraw, BMagic_NotingSparklePlace, BMagic_NotingSparkleEnd};
+static Callback s_BMagicNotingSparkleStepHandlers[3] = {BMagic_NotingSparkleDraw, BMagic_NotingSparklePlace,
+                                                        BMagic_NotingSparkleEnd};
 
 /* D_801EF8C0 */
 BattleEffect g_BMagicNotingEffects[64] = {0};

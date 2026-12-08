@@ -36,7 +36,8 @@ MATCH void Camera_SetEncounter(s32 mode) {
     index = 0;
     while ((u8)index < (Party_CountOrder(PARTY_ORDER_BATTLE) & BYTE_MASK)) {
         count += 1;
-        D_801CD954 += Area_HeightSample(g_AreaEncounterPlacement.party[(u8)index].x.fixed, g_AreaEncounterPlacement.party[(u8)index].y.fixed);
+        D_801CD954 += Area_HeightSample(g_AreaEncounterPlacement.party[(u8)index].x.fixed,
+                                        g_AreaEncounterPlacement.party[(u8)index].y.fixed);
         index += 1;
     }
     rot        = &g_AreaCamera.angle;

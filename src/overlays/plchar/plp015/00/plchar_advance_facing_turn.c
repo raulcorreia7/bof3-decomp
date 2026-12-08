@@ -27,7 +27,8 @@ MATCH void PlChar_StartFreeFacing(void) {
 Callback g_PlCharRyuRouteModeStepHandlers[3] = {PlChar_StartTurnRyu, PlChar_RunStepScriptRyu, Actor_EndRoute};
 
 /* D_801CFB90 */
-Callback g_PlCharWalkInteractStepHandlers[3] = {PlChar_StartFacingInteract, PlChar_RunFacingInteract, PlChar_AdvanceScript};
+Callback g_PlCharWalkInteractStepHandlers[3] = {PlChar_StartFacingInteract, PlChar_RunFacingInteract,
+                                                PlChar_AdvanceScript};
 
 /* D_801CFB9C */
 Callback g_PlCharNinaRouteStepHandlers[3] = {PlChar_StartTurn, PlChar_RunStepScript, Actor_EndRoute};
@@ -41,6 +42,8 @@ Callback g_PlCharMomoRouteStepHandlers[3] = {PlChar_StartTurnMomo, PlChar_Advanc
 /* D_801CFBBC */
 Callback g_PlCharLinkSlotStepHandlers[3]  = {PlChar_StartFreeFacing, PlChar_ClaimLinkSlot, PlChar_PollScriptRequest};
 /* D_801CFBC8 */
-Callback g_PlCharRouteModeHandlers[3]     = {PlChar_UpdateRyuRouteMode, PlChar_UpdateNinaRouteMode, PlChar_UpdateMomoRouteMode};
+Callback g_PlCharRouteModeHandlers[3]     = {PlChar_UpdateRyuRouteMode, PlChar_UpdateNinaRouteMode,
+                                             PlChar_UpdateMomoRouteMode};
 /* D_801CFBD4 */
-Callback g_PlCharCharacterModeHandlers[3] = {PlChar_RunWalkInteractMode, PlChar_RunSpawnedActorTurnMode, PlChar_UpdateLinkSlotMode};
+Callback g_PlCharCharacterModeHandlers[3] = {PlChar_RunWalkInteractMode, PlChar_RunSpawnedActorTurnMode,
+                                             PlChar_UpdateLinkSlotMode};

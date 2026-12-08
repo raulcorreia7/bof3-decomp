@@ -76,7 +76,8 @@ MATCH void Scene_BlitGlyphFrame(void) {
 
     if (SELF(Actor)->timer == 0) {
         prim = GFX_CURSOR(DR_MOVE);
-        setRECT(&rect, *(&g_SceneGlyphBlitX + SELF(Actor)->header.mode * 2) / 4 + 0x2C0, *(&g_SceneGlyphBlitY + SELF(Actor)->header.mode * 2) + 0x100, 0x10, 0x28);
+        setRECT(&rect, *(&g_SceneGlyphBlitX + SELF(Actor)->header.mode * 2) / 4 + 0x2C0,
+                *(&g_SceneGlyphBlitY + SELF(Actor)->header.mode * 2) + 0x100, 0x10, 0x28);
         SetDrawMove(prim, &rect, g_SceneGlyphBlitX / 4 + 0x2C0, g_SceneGlyphBlitY + 0x100);
         SELF(Actor)->header.mode++;
         SELF(Actor)->draw_layer = 0;

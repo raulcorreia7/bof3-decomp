@@ -47,7 +47,7 @@ typedef union BattleTaskPick {
 ASSERT_SIZE(BattleTaskPick, 1);
 
 typedef union BattlerParam {
-    u8 vars;  /* the byte of a task that is not an effect counter; each routine uses it for its own purpose */
+    u8 vars; /* the byte of a task that is not an effect counter; each routine uses it for its own purpose */
     u8 timer; /* an effect's counter: the effect routines count it up or down and test it against a limit, zero or a flag bit */
 } BattlerParam;
 
@@ -155,25 +155,25 @@ ASSERT_SIZE(PartyMemberArg, 1);
 
 /* One party member's live work record: the task header, a copy of the member's Character and the state the field and the battle keep in it. */
 typedef struct PartyMember {
-    TaskHeader          header; /* 0x00 */
-    BattleTaskSub       sub;    /* +0x03 */
-    BattleTaskPick      pick;   /* +0x04 */
-    u8                  slot;   /* +0x05 battler slot; func_801DC044 passes it to Battle_CureStatus */
-    u8                  pad_06;
-    PartyMemberFade     fade;   /* +0x07 */
-    u8                  facing; /* +0x08 the direction the battler faces */
-    PartyMemberArg      arg;    /* +0x09 */
-    u8                  timer;  /* +0x0A frame counter */
-    BattlerParam        param;
-    s32                 vars[6]; /* +0x0C the cells of the routine that owns the task; each routine uses them for its own purpose */
-    u8                  active_flags;
-    u8                  sheet_page;
-    u8                  sheet_row;
-    u8                  clut_select;
-    u8                  palette_8bit;
-    s8                  draw_layer;     /* +0x29 the byte both overlays read */
-    s8                  mirror;         /* +0x2A the byte both overlays read */
-    s8                  rotation;       /* +0x2B the byte both overlays read */
+    TaskHeader      header; /* 0x00 */
+    BattleTaskSub   sub;    /* +0x03 */
+    BattleTaskPick  pick;   /* +0x04 */
+    u8              slot;   /* +0x05 battler slot; func_801DC044 passes it to Battle_CureStatus */
+    u8              pad_06;
+    PartyMemberFade fade;   /* +0x07 */
+    u8              facing; /* +0x08 the direction the battler faces */
+    PartyMemberArg  arg;    /* +0x09 */
+    u8              timer;  /* +0x0A frame counter */
+    BattlerParam    param;
+    s32 vars[6]; /* +0x0C the cells of the routine that owns the task; each routine uses them for its own purpose */
+    u8  active_flags;
+    u8  sheet_page;
+    u8  sheet_row;
+    u8  clut_select;
+    u8  palette_8bit;
+    s8  draw_layer;                     /* +0x29 the byte both overlays read */
+    s8  mirror;                         /* +0x2A the byte both overlays read */
+    s8  rotation;                       /* +0x2B the byte both overlays read */
     ScreenCoord         script_section; /* +0x2C the halfword both overlays read */
     ScreenCoord         screen_x;       /* +0x2E the field overlays read it signed */
     ScreenCoord         screen_y;       /* +0x30 the field overlays read it signed */
@@ -184,19 +184,19 @@ typedef struct PartyMember {
     u8                  script_step_count; /* +0x49 */
     u8                  anim_delay;        /* +0x4A */
     u8                  script_record;     /* +0x4B */
-    struct PartyMember* linked;            /* +0x4C a linked battle task; magic078 hands its phase to it through param */
-    u8*                 script;            /* +0x50 */
-    s8*                 range_54;          /* +0x54 */
-    u16                 script_pc;         /* +0x58 */
-    u16                 frame_cells;       /* +0x5A */
+    struct PartyMember* linked;      /* +0x4C a linked battle task; magic078 hands its phase to it through param */
+    u8*                 script;      /* +0x50 */
+    s8*                 range_54;    /* +0x54 */
+    u16                 script_pc;   /* +0x58 */
+    u16                 frame_cells; /* +0x5A */
     ActorTint           tint;
-    s32                 rotation_angle; /* +0x60 the cell Area_AddGridActor stores the rotation in; bmagic effects read its low halfword */
-    s32                 unk_64;         /* +0x64 the offset magic109 sweeps between -0x7F and 0x80 in steps of 8 */
-    u8                  pad_68[8];
-    u8                  speed;
-    u8                  pad_71[3];
+    s32 rotation_angle; /* +0x60 the cell Area_AddGridActor stores the rotation in; bmagic effects read its low halfword */
+    s32       unk_64; /* +0x64 the offset magic109 sweeps between -0x7F and 0x80 in steps of 8 */
+    u8        pad_68[8];
+    u8        speed;
+    u8        pad_71[3];
     /* +0x74..+0x117 is a Character copy: func_801DD08C copies a 0xA4-byte character record to this offset. */
-    Character           chr;
+    Character chr;
 
     /* +0x118 battle keeps the action the player has queued and its outcome; the field reuses the bytes as counters */
     union {
@@ -265,15 +265,15 @@ ASSERT_SIZE(PartyGatherState, 0x0C);
 /* The game's party state (D_80145E90): the three party members, the one the running mode points at, the party
  * size and order, the game and walk flags, the party-gather state and the indicator base position. */
 typedef struct GameState {
-    /* 0x000 */ PartyMember      members[3];
-    /* 0x3C0 */ PartyMember*     current; /* field and battle code point it at one of members */
-    /* 0x3C4 */ u8               party_size;
-    /* 0x3C5 */ u8               battle_order; /* party order command list applied when play resumes */
-    /* 0x3C6 */ u8               unk_3C6[2];
-    /* 0x3C8 */ u16              flags;
-    /* 0x3CA */ u16              walk_flags;
-    /* 0x3CC */ u16              input; /* field pad state: g_PadStates[0].held, directions swapped while the lead is confused */
-    /* 0x3CE */ u8               pad_3CE[2];
+    /* 0x000 */ PartyMember  members[3];
+    /* 0x3C0 */ PartyMember* current; /* field and battle code point it at one of members */
+    /* 0x3C4 */ u8           party_size;
+    /* 0x3C5 */ u8           battle_order; /* party order command list applied when play resumes */
+    /* 0x3C6 */ u8           unk_3C6[2];
+    /* 0x3C8 */ u16          flags;
+    /* 0x3CA */ u16          walk_flags;
+    /* 0x3CC */ u16 input; /* field pad state: g_PadStates[0].held, directions swapped while the lead is confused */
+    /* 0x3CE */ u8  pad_3CE[2];
     /* 0x3D0 */ PartyGatherState gather;
     /* 0x3DC */ u8               pad_3DC[0x0B];     /* D_8014626C indicator task prefix; +0x3E7 is param.value */
     /* 0x3E7 */ u8               height_zone_flags; /* bit 0: the base point stands inside a flagged rectangle */

@@ -59,7 +59,8 @@ void        UI_SpriteDraw(s16 x, s16 y, u8 sprite_id, u8 flags);
 /* func_801AF390 */
 void UI_SpriteDrawRun(s16 base_x, s16 base_y, const SpriteRunPart* run, u8 flags);
 /* func_801AF800 */
-void UI_ListDrawItemRow(s16 record_x, s32 record_y, u8 text_shade, u8 category, s32 item_id, s32 quantity, s32 sprite_flag);
+void UI_ListDrawItemRow(s16 record_x, s32 record_y, u8 text_shade, u8 category, s32 item_id, s32 quantity,
+                        s32 sprite_flag);
 /* func_801AFA1C */
 void UI_ListDrawScrollbar(u8* marks, u8 thumb_top, s16 x, s16 y, u8 thumb_size, u8 total, u8 track_size);
 void UI_WindowDrawBoxOutline(s32 x, s32 y, u8 width, u8 height);

@@ -128,7 +128,8 @@ MATCH void Battle_RebuildFormBattler(void) {
     saved = SELF(PartyMember);
     SELF_SET(g_BattleEffectBattler);
     g_GameState = &g_Game.members[SELF(PartyMember)->slot];
-    if (g_Game.members[SELF(PartyMember)->slot].chr.character_id == CHAR_ID_RYU_ADULT || g_Game.members[SELF(PartyMember)->slot].chr.character_id == CHAR_ID_RYU_YOUNG) {
+    if (g_Game.members[SELF(PartyMember)->slot].chr.character_id == CHAR_ID_RYU_ADULT ||
+        g_Game.members[SELF(PartyMember)->slot].chr.character_id == CHAR_ID_RYU_YOUNG) {
         D_801EB4C8 = g_Game.members[SELF(PartyMember)->slot].chr.ap;
         D_801EB4CC = g_Game.members[SELF(PartyMember)->slot].chr.status;
         D_801EB4D0 = g_Game.members[SELF(PartyMember)->slot].u.turn.damage_flags.value;
@@ -149,13 +150,18 @@ MATCH void Battle_RebuildFormBattler(void) {
     g_Game.members[SELF(PartyMember)->slot].scale_flag   = 2;
     g_Game.members[SELF(PartyMember)->slot].scale.x      = 0;
     g_Game.members[SELF(PartyMember)->slot].u.turn.damage_flags.value |= BATTLER_DAMAGE_FORM_EFFECT_PLAYING;
-    g_BattleEffects[SELF(PartyMember)->slot].pos.x.fixed = g_AreaEncounterPlacement.party[SELF(PartyMember)->slot].x.fixed;
-    g_BattleEffects[SELF(PartyMember)->slot].pos.y.fixed = g_AreaEncounterPlacement.party[SELF(PartyMember)->slot].y.fixed;
-    g_BattleEffects[SELF(PartyMember)->slot].pos.z.fixed = TO_COORD(Area_HeightSample(g_BattleEffects[SELF(PartyMember)->slot].pos.x.fixed, g_BattleEffects[SELF(PartyMember)->slot].pos.y.fixed));
-    if (g_Game.members[SELF(PartyMember)->slot].chr.character_id == CHAR_ID_RYU_ADULT || g_Game.members[SELF(PartyMember)->slot].chr.character_id == CHAR_ID_RYU_YOUNG) {
-        g_Game.members[SELF(PartyMember)->slot].chr.ap                    = D_801EB4C8;
-        g_Game.members[SELF(PartyMember)->slot].chr.status                = D_801EB4CC;
-        g_Game.members[SELF(PartyMember)->slot].chr.fatigue               = g_SaveData.characters[g_Game.members[SELF(PartyMember)->slot].character_index].fatigue;
+    g_BattleEffects[SELF(PartyMember)->slot].pos.x.fixed =
+        g_AreaEncounterPlacement.party[SELF(PartyMember)->slot].x.fixed;
+    g_BattleEffects[SELF(PartyMember)->slot].pos.y.fixed =
+        g_AreaEncounterPlacement.party[SELF(PartyMember)->slot].y.fixed;
+    g_BattleEffects[SELF(PartyMember)->slot].pos.z.fixed = TO_COORD(Area_HeightSample(
+        g_BattleEffects[SELF(PartyMember)->slot].pos.x.fixed, g_BattleEffects[SELF(PartyMember)->slot].pos.y.fixed));
+    if (g_Game.members[SELF(PartyMember)->slot].chr.character_id == CHAR_ID_RYU_ADULT ||
+        g_Game.members[SELF(PartyMember)->slot].chr.character_id == CHAR_ID_RYU_YOUNG) {
+        g_Game.members[SELF(PartyMember)->slot].chr.ap     = D_801EB4C8;
+        g_Game.members[SELF(PartyMember)->slot].chr.status = D_801EB4CC;
+        g_Game.members[SELF(PartyMember)->slot].chr.fatigue =
+            g_SaveData.characters[g_Game.members[SELF(PartyMember)->slot].character_index].fatigue;
         g_Game.members[SELF(PartyMember)->slot].u.turn.damage_flags.value = D_801EB4D0;
         g_Game.members[SELF(PartyMember)->slot].u.turn.action_flags.value = D_801EB4D4;
         for (i = 0; i < 8; i++) {
@@ -165,10 +171,12 @@ MATCH void Battle_RebuildFormBattler(void) {
         Battle_RebuildPartyStats();
     }
     Battle_RescaleStats(SELF(PartyMember)->slot);
-    g_UIPanelTasks[SELF(PartyMember)->slot + 13].u.battle.hp    = g_Game.members[SELF(PartyMember)->slot].chr.hp;
-    g_UIPanelTasks[SELF(PartyMember)->slot + 13].u.battle.ap    = g_Game.members[SELF(PartyMember)->slot].chr.ap;
-    g_UIPanelTasks[SELF(PartyMember)->slot + 13].v.gauge.hp_bar = g_Game.members[SELF(PartyMember)->slot].chr.hp * 55 / g_Game.members[SELF(PartyMember)->slot].chr.stats.max_hp;
-    g_UIPanelTasks[SELF(PartyMember)->slot + 13].v.gauge.ap_bar = g_Game.members[SELF(PartyMember)->slot].chr.ap * 55 / g_Game.members[SELF(PartyMember)->slot].chr.stats.max_ap;
+    g_UIPanelTasks[SELF(PartyMember)->slot + 13].u.battle.hp = g_Game.members[SELF(PartyMember)->slot].chr.hp;
+    g_UIPanelTasks[SELF(PartyMember)->slot + 13].u.battle.ap = g_Game.members[SELF(PartyMember)->slot].chr.ap;
+    g_UIPanelTasks[SELF(PartyMember)->slot + 13].v.gauge.hp_bar =
+        g_Game.members[SELF(PartyMember)->slot].chr.hp * 55 / g_Game.members[SELF(PartyMember)->slot].chr.stats.max_hp;
+    g_UIPanelTasks[SELF(PartyMember)->slot + 13].v.gauge.ap_bar =
+        g_Game.members[SELF(PartyMember)->slot].chr.ap * 55 / g_Game.members[SELF(PartyMember)->slot].chr.stats.max_ap;
     Script_Select(SELF(PartyMember)->facing + 4);
     GFX_PaletteLoad(BATTLE_ACTION_BLOCK_TABLE + (SELF(PartyMember)->slot << 6), 0);
     Battle_StartStatusFade(g_Game.members[SELF(PartyMember)->slot].chr.status);
@@ -206,7 +214,8 @@ MATCH void Battle_EndFormChange(void) {
     work              = g_BattleEffectBattler;
     g_Game.members[work->slot].u.turn.damage_flags.value &= ~BATTLER_DAMAGE_FORM_EFFECT_PLAYING;
     g_Game.members[work->slot].u.turn.action_flags.value &=
-        ~(BATTLER_ACTION_DRAGON_FORM | BATTLER_ACTION_ABILITY_ALT_POSE | BATTLER_ACTION_DRAGON_FORM_BERSERK | BATTLER_ACTION_DRAGON_FORM_CONTROLLED);
+        ~(BATTLER_ACTION_DRAGON_FORM | BATTLER_ACTION_ABILITY_ALT_POSE | BATTLER_ACTION_DRAGON_FORM_BERSERK |
+          BATTLER_ACTION_DRAGON_FORM_CONTROLLED);
     Effect_Reset();
 }
 
@@ -234,13 +243,18 @@ MATCH static void Battle_StartFormRestore(void) {
     g_Game.members[SELF(PartyMember)->slot].scale_flag   = 2;
     g_Game.members[SELF(PartyMember)->slot].scale.x      = 0;
     g_Game.members[SELF(PartyMember)->slot].u.turn.damage_flags.value |= BATTLER_DAMAGE_FORM_EFFECT_PLAYING;
-    g_BattleEffects[SELF(PartyMember)->slot].pos.x.fixed = g_AreaEncounterPlacement.party[SELF(PartyMember)->slot].x.fixed;
-    g_BattleEffects[SELF(PartyMember)->slot].pos.y.fixed = g_AreaEncounterPlacement.party[SELF(PartyMember)->slot].y.fixed;
-    g_BattleEffects[SELF(PartyMember)->slot].pos.z.fixed = TO_COORD(Area_HeightSample(g_BattleEffects[SELF(PartyMember)->slot].pos.x.fixed, g_BattleEffects[SELF(PartyMember)->slot].pos.y.fixed));
-    if (g_Game.members[SELF(PartyMember)->slot].chr.character_id == CHAR_ID_RYU_ADULT || g_Game.members[SELF(PartyMember)->slot].chr.character_id == CHAR_ID_RYU_YOUNG) {
-        g_Game.members[SELF(PartyMember)->slot].chr.ap                    = D_801EB4C8;
-        g_Game.members[SELF(PartyMember)->slot].chr.status                = D_801EB4CC;
-        g_Game.members[SELF(PartyMember)->slot].chr.fatigue               = g_SaveData.characters[g_Game.members[SELF(PartyMember)->slot].character_index].fatigue;
+    g_BattleEffects[SELF(PartyMember)->slot].pos.x.fixed =
+        g_AreaEncounterPlacement.party[SELF(PartyMember)->slot].x.fixed;
+    g_BattleEffects[SELF(PartyMember)->slot].pos.y.fixed =
+        g_AreaEncounterPlacement.party[SELF(PartyMember)->slot].y.fixed;
+    g_BattleEffects[SELF(PartyMember)->slot].pos.z.fixed = TO_COORD(Area_HeightSample(
+        g_BattleEffects[SELF(PartyMember)->slot].pos.x.fixed, g_BattleEffects[SELF(PartyMember)->slot].pos.y.fixed));
+    if (g_Game.members[SELF(PartyMember)->slot].chr.character_id == CHAR_ID_RYU_ADULT ||
+        g_Game.members[SELF(PartyMember)->slot].chr.character_id == CHAR_ID_RYU_YOUNG) {
+        g_Game.members[SELF(PartyMember)->slot].chr.ap     = D_801EB4C8;
+        g_Game.members[SELF(PartyMember)->slot].chr.status = D_801EB4CC;
+        g_Game.members[SELF(PartyMember)->slot].chr.fatigue =
+            g_SaveData.characters[g_Game.members[SELF(PartyMember)->slot].character_index].fatigue;
         g_Game.members[SELF(PartyMember)->slot].u.turn.damage_flags.value = D_801EB4D0;
         g_Game.members[SELF(PartyMember)->slot].u.turn.action_flags.value = D_801EB4D4;
         for (i = 0; i < 8; i++) {
@@ -250,10 +264,12 @@ MATCH static void Battle_StartFormRestore(void) {
         Battle_RebuildPartyStats();
     }
     Battle_RescaleStats(SELF(PartyMember)->slot);
-    g_UIPanelTasks[SELF(PartyMember)->slot + 13].u.battle.hp    = g_Game.members[SELF(PartyMember)->slot].chr.hp;
-    g_UIPanelTasks[SELF(PartyMember)->slot + 13].u.battle.ap    = g_Game.members[SELF(PartyMember)->slot].chr.ap;
-    g_UIPanelTasks[SELF(PartyMember)->slot + 13].v.gauge.hp_bar = g_Game.members[SELF(PartyMember)->slot].chr.hp * 55 / g_Game.members[SELF(PartyMember)->slot].chr.stats.max_hp;
-    g_UIPanelTasks[SELF(PartyMember)->slot + 13].v.gauge.ap_bar = g_Game.members[SELF(PartyMember)->slot].chr.ap * 55 / g_Game.members[SELF(PartyMember)->slot].chr.stats.max_ap;
+    g_UIPanelTasks[SELF(PartyMember)->slot + 13].u.battle.hp = g_Game.members[SELF(PartyMember)->slot].chr.hp;
+    g_UIPanelTasks[SELF(PartyMember)->slot + 13].u.battle.ap = g_Game.members[SELF(PartyMember)->slot].chr.ap;
+    g_UIPanelTasks[SELF(PartyMember)->slot + 13].v.gauge.hp_bar =
+        g_Game.members[SELF(PartyMember)->slot].chr.hp * 55 / g_Game.members[SELF(PartyMember)->slot].chr.stats.max_hp;
+    g_UIPanelTasks[SELF(PartyMember)->slot + 13].v.gauge.ap_bar =
+        g_Game.members[SELF(PartyMember)->slot].chr.ap * 55 / g_Game.members[SELF(PartyMember)->slot].chr.stats.max_ap;
     Script_Select(SELF(PartyMember)->facing + 4);
     GFX_PaletteLoad(BATTLE_ACTION_BLOCK_TABLE + (SELF(PartyMember)->slot << 6), 0);
     Battle_StartStatusFade(g_Game.members[SELF(PartyMember)->slot].chr.status);
@@ -284,7 +300,8 @@ MATCH static void Battle_EndFormRestore(void) {
     g_BattleEffectBattler->scale_flag = 0;
     g_Game.members[g_BattleEffectBattler->slot].u.turn.damage_flags.value &= ~BATTLER_DAMAGE_FORM_EFFECT_PLAYING;
     g_Game.members[g_BattleEffectBattler->slot].u.turn.action_flags.value &=
-        ~(BATTLER_ACTION_DRAGON_FORM | BATTLER_ACTION_ABILITY_ALT_POSE | BATTLER_ACTION_DRAGON_FORM_BERSERK | BATTLER_ACTION_DRAGON_FORM_CONTROLLED);
+        ~(BATTLER_ACTION_DRAGON_FORM | BATTLER_ACTION_ABILITY_ALT_POSE | BATTLER_ACTION_DRAGON_FORM_BERSERK |
+          BATTLER_ACTION_DRAGON_FORM_CONTROLLED);
     Effect_Reset();
 }
 

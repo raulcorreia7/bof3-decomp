@@ -28,7 +28,10 @@ MATCH void UI_MessageDrawPresetRows(void) {
             table_offset = row * 6;
             panel        = g_UIPanelCurrent;
             cursor       = UI_TextDrawAt((*(u16*)((u8*)&D_8017F960 + table_offset) + (panel->pos.vx >> 4)) & HALF_MASK,
-                                         (*(u16*)((u8*)&D_8017F962 + table_offset) + (panel->pos.vy >> 4) + *(s16*)((u8*)&D_8017F964 + table_offset) * i) & HALF_MASK, cursor);
+                                         (*(u16*)((u8*)&D_8017F962 + table_offset) + (panel->pos.vy >> 4) +
+                                          *(s16*)((u8*)&D_8017F964 + table_offset) * i) &
+                                             HALF_MASK,
+                                         cursor);
             i++;
         } while (rowp->count >= i);
     }
@@ -57,12 +60,14 @@ MATCH void UI_MessageDrawPresetCursor(void) {
     row_offset = D_8017F962[index].scale * g_UIMessageWindow.selection_index;
     panel      = g_UIPanelCurrent;
     /* The retail call leaves both arguments unconverted; the shared u16 view of UI_CursorDraw masks each one, so the call goes through the 32-bit view. */
-    ((void (*)(s32, s32, s32))UI_CursorDraw)((panel->pos.vx >> 4) + 4, (panel->pos.vy >> 4) + D_8017F962[index].row_offset + row_offset, 0);
+    ((void (*)(s32, s32, s32))UI_CursorDraw)((panel->pos.vx >> 4) + 4,
+                                             (panel->pos.vy >> 4) + D_8017F962[index].row_offset + row_offset, 0);
 }
 
 /* The panel's x coordinate is signed (MENU_PANEL_FLOOR_X is negative), and the cursor opener's shared declaration types its first parameter u16; calling through that type would zero-extend the coordinate, which retail does not do. */
 /* func_8015A264 */
 MATCH void UI_MessageDrawChoiceCursor(void) {
     /* FAKE: signed cursor-call prototype. */
-    ((void (*)(s16, u16, s32))UI_CursorDraw)((g_UIPanelCurrent->pos.vx >> 4) + 4, D_801490CF[g_UIMessageWindow.selection_index], 0);
+    ((void (*)(s16, u16, s32))UI_CursorDraw)((g_UIPanelCurrent->pos.vx >> 4) + 4,
+                                             D_801490CF[g_UIMessageWindow.selection_index], 0);
 }

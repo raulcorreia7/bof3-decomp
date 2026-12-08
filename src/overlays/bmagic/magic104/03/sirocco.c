@@ -192,15 +192,20 @@ MATCH static void BMagic_SiroccoDrawFunnel(void) {
         g_ScratchPad.cells.halves[2] -= (SELF(PartyMember)->arg.count - 8) / 2;
     }
     for (k = g_ScratchPad.cells.halves[2]; k > 16; k--) {
-        setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(0), FIXED_MUL(rcos((k - 1) << 7), g_ScratchPad.cells.halves[0])),
-                  FIXED_MUL(rcos(0), FIXED_MUL(rcos((k - 1) << 7), g_ScratchPad.cells.halves[0])), g_ScratchPadVectors[0].vz = (u32)FIXED_MUL(rsin((k - 1) << 7), g_ScratchPad.cells.halves[0]));
-        setVector(&g_ScratchPadVectors[3], FIXED_MUL(rsin(0), FIXED_MUL(rcos(k << 7), g_ScratchPad.cells.halves[0])), FIXED_MUL(rcos(0), FIXED_MUL(rcos(k << 7), g_ScratchPad.cells.halves[0])),
+        setVector(&g_ScratchPadVectors[1],
+                  FIXED_MUL(rsin(0), FIXED_MUL(rcos((k - 1) << 7), g_ScratchPad.cells.halves[0])),
+                  FIXED_MUL(rcos(0), FIXED_MUL(rcos((k - 1) << 7), g_ScratchPad.cells.halves[0])),
+                  g_ScratchPadVectors[0].vz = (u32)FIXED_MUL(rsin((k - 1) << 7), g_ScratchPad.cells.halves[0]));
+        setVector(&g_ScratchPadVectors[3], FIXED_MUL(rsin(0), FIXED_MUL(rcos(k << 7), g_ScratchPad.cells.halves[0])),
+                  FIXED_MUL(rcos(0), FIXED_MUL(rcos(k << 7), g_ScratchPad.cells.halves[0])),
                   g_ScratchPadVectors[2].vz = (u32)FIXED_MUL(rsin(k << 7), g_ScratchPad.cells.halves[0]));
         for (i = 1; i <= 16; i++) {
             g_ScratchPadVectors[0].vx = g_ScratchPadVectors[1].vx;
             g_ScratchPadVectors[0].vy = g_ScratchPadVectors[1].vy;
-            g_ScratchPadVectors[1].vx = FIXED_MUL(rsin(i << 8), FIXED_MUL(rcos((k - 1) << 7), g_ScratchPad.cells.halves[0]));
-            g_ScratchPadVectors[1].vy = FIXED_MUL(rcos(i << 8), FIXED_MUL(rcos((k - 1) << 7), g_ScratchPad.cells.halves[0]));
+            g_ScratchPadVectors[1].vx =
+                FIXED_MUL(rsin(i << 8), FIXED_MUL(rcos((k - 1) << 7), g_ScratchPad.cells.halves[0]));
+            g_ScratchPadVectors[1].vy =
+                FIXED_MUL(rcos(i << 8), FIXED_MUL(rcos((k - 1) << 7), g_ScratchPad.cells.halves[0]));
             g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx;
             g_ScratchPadVectors[2].vy = g_ScratchPadVectors[3].vy;
             g_ScratchPadVectors[3].vx = FIXED_MUL(rsin(i << 8), FIXED_MUL(rcos(k << 7), g_ScratchPad.cells.halves[0]));
@@ -213,8 +218,9 @@ MATCH static void BMagic_SiroccoDrawFunnel(void) {
             prim = GFX_CURSOR(POLY_G4);
             SetPolyG4(prim);
             PSX_SET_SEMI_TRANSPARENT(prim);
-            RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
-                          &depth, &flag);
+            RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                          &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2,
+                          (long*)&prim->x3, &depth, &flag);
             switch (SELF(PartyMember)->header.step) {
                 case 1:
                     if (i < 8) {
@@ -230,7 +236,8 @@ MATCH static void BMagic_SiroccoDrawFunnel(void) {
                     }
                     break;
                 case 2:
-                    setRGB0(prim, 81 - SELF(PartyMember)->timer * 10, 17 - SELF(PartyMember)->timer * 2, 17 - SELF(PartyMember)->timer);
+                    setRGB0(prim, 81 - SELF(PartyMember)->timer * 10, 17 - SELF(PartyMember)->timer * 2,
+                            17 - SELF(PartyMember)->timer);
                     setRGB1(prim, prim->r0, prim->g0, prim->b0);
                     setRGB2(prim, 80, 16, 16);
                     setRGB3(prim, 80, 16, 16);
@@ -238,7 +245,8 @@ MATCH static void BMagic_SiroccoDrawFunnel(void) {
                 case 3:
                     setRGB0(prim, 1, 1, 1);
                     setRGB1(prim, 1, 1, 1);
-                    setRGB2(prim, 81 - SELF(PartyMember)->timer * 10, 17 - SELF(PartyMember)->timer * 2, 17 - SELF(PartyMember)->timer * 2);
+                    setRGB2(prim, 81 - SELF(PartyMember)->timer * 10, 17 - SELF(PartyMember)->timer * 2,
+                            17 - SELF(PartyMember)->timer * 2);
                     setRGB3(prim, prim->r2, prim->g2, prim->b2);
                     break;
             }
@@ -303,7 +311,8 @@ MATCH static void BMagic_SiroccoDrawDisc(void) {
         }
         setRGB1(prim, 1, 1, 1);
         setRGB2(prim, 1, 1, 1);
-        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
+                      (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
         Area_CellAddPrim(x, y, 2, sizeof(POLY_G3));
     }
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 256);
@@ -355,7 +364,8 @@ MATCH static void BMagic_SiroccoDrawRing(void) {
         }
         setRGB2(prim, 1, 1, 1);
         setRGB3(prim, 1, 1, 1);
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
                       &depth, &flag);
         GFX_AddPrim(BMAGIC_LAYER_BEHIND_BATTLERS, sizeof(POLY_G4));
     }
@@ -425,13 +435,17 @@ MATCH static void BMagic_SiroccoDrawSphere(void) {
             g_ScratchPadVectors[0].vx = g_ScratchPadVectors[1].vx;
             g_ScratchPadVectors[0].vy = g_ScratchPadVectors[1].vy;
             g_ScratchPadVectors[0].vz = g_ScratchPadVectors[1].vz;
-            setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(i << 9), FIXED_MUL(rcos(band << 8), g_ScratchPad.cells.halves[0])),
-                      FIXED_MUL(rcos(i << 9), FIXED_MUL(rcos(band << 8), g_ScratchPad.cells.halves[0])), FIXED_MUL(rsin(band << 8), g_ScratchPad.cells.halves[0]));
+            setVector(&g_ScratchPadVectors[1],
+                      FIXED_MUL(rsin(i << 9), FIXED_MUL(rcos(band << 8), g_ScratchPad.cells.halves[0])),
+                      FIXED_MUL(rcos(i << 9), FIXED_MUL(rcos(band << 8), g_ScratchPad.cells.halves[0])),
+                      FIXED_MUL(rsin(band << 8), g_ScratchPad.cells.halves[0]));
             g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx;
             g_ScratchPadVectors[2].vy = g_ScratchPadVectors[3].vy;
             g_ScratchPadVectors[2].vz = g_ScratchPadVectors[3].vz;
-            setVector(&g_ScratchPadVectors[3], FIXED_MUL(rsin(i << 9), FIXED_MUL(rcos((band + 1) << 8), g_ScratchPad.cells.halves[0])),
-                      FIXED_MUL(rcos(i << 9), FIXED_MUL(rcos((band + 1) << 8), g_ScratchPad.cells.halves[0])), FIXED_MUL(rsin((band + 1) << 8), g_ScratchPad.cells.halves[0]));
+            setVector(&g_ScratchPadVectors[3],
+                      FIXED_MUL(rsin(i << 9), FIXED_MUL(rcos((band + 1) << 8), g_ScratchPad.cells.halves[0])),
+                      FIXED_MUL(rcos(i << 9), FIXED_MUL(rcos((band + 1) << 8), g_ScratchPad.cells.halves[0])),
+                      FIXED_MUL(rsin((band + 1) << 8), g_ScratchPad.cells.halves[0]));
             x     = (g_ScratchPadVectors[3].vx << 9) + SELF(PartyMember)->pos.x.fixed;
             y     = (g_ScratchPadVectors[3].vy << 9) + SELF(PartyMember)->pos.y.fixed;
             tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256);
@@ -440,9 +454,11 @@ MATCH static void BMagic_SiroccoDrawSphere(void) {
             prim = GFX_CURSOR(POLY_G4);
             SetPolyG4(prim);
             PSX_SET_SEMI_TRANSPARENT(prim);
-            RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
-                          &depth, &flag);
-            setRGB0(prim, SELF(PartyMember)->arg.count * 24 + 1, SELF(PartyMember)->arg.count * 24 + 1, SELF(PartyMember)->arg.count * 16 + 1);
+            RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                          &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2,
+                          (long*)&prim->x3, &depth, &flag);
+            setRGB0(prim, SELF(PartyMember)->arg.count * 24 + 1, SELF(PartyMember)->arg.count * 24 + 1,
+                    SELF(PartyMember)->arg.count * 16 + 1);
             setRGB1(prim, prim->r0, prim->g0, prim->b0);
             setRGB2(prim, prim->r0, prim->g0, prim->b0);
             setRGB3(prim, prim->r0, prim->g0, prim->b0);
@@ -452,6 +468,7 @@ MATCH static void BMagic_SiroccoDrawSphere(void) {
 }
 
 /* D_801F08F0 */
-static Callback s_BMagicSiroccoWhirlStepHandlers[4] = {BMagic_SiroccoWhirlWait, BMagic_SiroccoWhirlGrow, BMagic_SiroccoWhirlSpin, BMagic_SiroccoWhirlEnd};
+static Callback s_BMagicSiroccoWhirlStepHandlers[4] = {BMagic_SiroccoWhirlWait, BMagic_SiroccoWhirlGrow,
+                                                       BMagic_SiroccoWhirlSpin, BMagic_SiroccoWhirlEnd};
 /* D_801F0900 */
 static Callback s_BMagicSiroccoBurstStepHandlers[2] = {BMagic_SiroccoBurstDelay, BMagic_SiroccoBurstDrop};

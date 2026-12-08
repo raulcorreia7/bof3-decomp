@@ -4,7 +4,8 @@
 static void BMagic_EvilEyeSparkDraw(void);
 
 /* func_801F0478 */
-MATCH void BMagic_EvilEyeSparkUpdate(void){BMAGIC_DISPATCH_AND_CALL_RUNNING(g_BMagicEvilEyeSparkStepHandlers, BMagic_EvilEyeSparkDraw)}
+MATCH void BMagic_EvilEyeSparkUpdate(void){
+    BMAGIC_DISPATCH_AND_CALL_RUNNING(g_BMagicEvilEyeSparkStepHandlers, BMagic_EvilEyeSparkDraw)}
 
 /* func_801F04F0 */
 MATCH void BMagic_EvilEyeSparkStart(void) {
@@ -77,10 +78,14 @@ MATCH static void BMagic_EvilEyeSparkDraw(void) {
     QUAD_RADIUS = SELF(PartyMember)->arg.count * 2;
     SetPolyFT4(prim);
     PSX_SET_SEMI_TRANSPARENT(prim);
-    setXY4(prim, SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(ANGLE_45), QUAD_RADIUS), SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(ANGLE_45), QUAD_RADIUS),
-           SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(1536), QUAD_RADIUS), SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(1536), QUAD_RADIUS),
-           SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(3584), QUAD_RADIUS), SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(3584), QUAD_RADIUS),
-           SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(2560), QUAD_RADIUS), SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(2560), QUAD_RADIUS));
+    setXY4(prim, SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(ANGLE_45), QUAD_RADIUS),
+           SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(ANGLE_45), QUAD_RADIUS),
+           SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(1536), QUAD_RADIUS),
+           SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(1536), QUAD_RADIUS),
+           SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(3584), QUAD_RADIUS),
+           SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(3584), QUAD_RADIUS),
+           SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(2560), QUAD_RADIUS),
+           SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(2560), QUAD_RADIUS));
     setTPage(prim, TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 832, 256);
     setClut(prim, 32, 506);
     setUVWH(prim, 128, 32, 32, 32);

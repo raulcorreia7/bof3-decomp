@@ -29,7 +29,8 @@ MATCH static void Area_BlockRoomGateStart(void) {
         if (abs(g_Game.members[0].pos.x.fixed - (TO_COORD(COORD_INT(work->pos.x) + 1) | COORD_HALF)) > COORD_HALF) {
             goto call;
         }
-        if (abs(g_Game.members[0].pos.y.fixed - TO_COORD(COORD_INT(work->pos.y))) > TO_COORD(1) && abs(g_Game.members[0].pos.y.fixed - TO_COORD(COORD_INT(work->pos.y) + 1)) > TO_COORD(1)) {
+        if (abs(g_Game.members[0].pos.y.fixed - TO_COORD(COORD_INT(work->pos.y))) > TO_COORD(1) &&
+            abs(g_Game.members[0].pos.y.fixed - TO_COORD(COORD_INT(work->pos.y) + 1)) > TO_COORD(1)) {
             goto call;
         }
         screen_y          = -256;
@@ -124,19 +125,22 @@ MATCH static void Area_BlockRoomDrawGate(void) {
     prim = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
     SetShadeTex(prim, 0);
-    g_ScratchPadVectors[0].vx = g_ScratchPadVectors[1].vx = g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx = ((FIX_INT(SELF(Actor)->pos.x.fixed) - 0x80) << 7) + 0x40;
-    g_ScratchPadVectors[0].vy = g_ScratchPadVectors[2].vy = ((FIX_INT(SELF(Actor)->pos.y.fixed) - 0x7F) << 7) + ((u16)SELF(Actor)->screen_y + 0x40);
-    g_ScratchPadVectors[1].vy = g_ScratchPadVectors[3].vy = ((FIX_INT(SELF(Actor)->pos.y.fixed) - 0x80) << 7) + (s16)(SELF(Actor)->screen_y - 0x40);
-    x                                                     = (g_ScratchPadVectors[0].vx + 0x4000) << 9;
-    y                                                     = (g_ScratchPadVectors[0].vy + 0x4000) << 9;
-    g_ScratchPadVectors[0].vz                             = -Area_HeightSample(x, y) / 2 + 0x40;
-    g_ScratchPadVectors[2].vz                             = -Area_HeightSample(x, y) / 2 + 0x180;
-    x1                                                    = (g_ScratchPadVectors[1].vx + 0x4000) << 9;
-    y1                                                    = (g_ScratchPadVectors[1].vy + 0x4000) << 9;
-    g_ScratchPadVectors[1].vz                             = -Area_HeightSample(x1, y1) / 2 + 0x40;
-    g_ScratchPadVectors[3].vz                             = -Area_HeightSample(x1, y1) / 2 + 0x180;
-    RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &depth,
-                  &flag);
+    g_ScratchPadVectors[0].vx = g_ScratchPadVectors[1].vx = g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx =
+        ((FIX_INT(SELF(Actor)->pos.x.fixed) - 0x80) << 7) + 0x40;
+    g_ScratchPadVectors[0].vy = g_ScratchPadVectors[2].vy =
+        ((FIX_INT(SELF(Actor)->pos.y.fixed) - 0x7F) << 7) + ((u16)SELF(Actor)->screen_y + 0x40);
+    g_ScratchPadVectors[1].vy = g_ScratchPadVectors[3].vy =
+        ((FIX_INT(SELF(Actor)->pos.y.fixed) - 0x80) << 7) + (s16)(SELF(Actor)->screen_y - 0x40);
+    x                         = (g_ScratchPadVectors[0].vx + 0x4000) << 9;
+    y                         = (g_ScratchPadVectors[0].vy + 0x4000) << 9;
+    g_ScratchPadVectors[0].vz = -Area_HeightSample(x, y) / 2 + 0x40;
+    g_ScratchPadVectors[2].vz = -Area_HeightSample(x, y) / 2 + 0x180;
+    x1                        = (g_ScratchPadVectors[1].vx + 0x4000) << 9;
+    y1                        = (g_ScratchPadVectors[1].vy + 0x4000) << 9;
+    g_ScratchPadVectors[1].vz = -Area_HeightSample(x1, y1) / 2 + 0x40;
+    g_ScratchPadVectors[3].vz = -Area_HeightSample(x1, y1) / 2 + 0x180;
+    RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3],
+                  (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &depth, &flag);
     Area_ApplyTileToQuad((0x178 << 16) | 0x119, prim, 1);
     GFX_AddPrim(GFX_LAYER_FIELD_SCENE, sizeof(POLY_FT4));
 }
@@ -172,8 +176,10 @@ MATCH static void Area_BlockRoomLiftWaitFlag(void) {
 
     direction = SELF(Actor)->direction;
     if (direction != SYS_TestFlag(g_SaveData.scene_event_flags, (s32)SELF(Actor)->param.scene_event_flag) &&
-        (s8)Area_BlockRoomMemberNear(SELF(Actor)->pos.x.fixed | COORD_HALF, SELF(Actor)->pos.y.fixed | COORD_HALF) < 0) {
-        Area_CellSetPalette((s32)(s16)((u16)COORD_INT(SELF(Actor)->pos.x) + 1), (s32)(s16)((u16)COORD_INT(SELF(Actor)->pos.y) + 1));
+        (s8)Area_BlockRoomMemberNear(SELF(Actor)->pos.x.fixed | COORD_HALF, SELF(Actor)->pos.y.fixed | COORD_HALF) <
+            0) {
+        Area_CellSetPalette((s32)(s16)((u16)COORD_INT(SELF(Actor)->pos.x) + 1),
+                            (s32)(s16)((u16)COORD_INT(SELF(Actor)->pos.y) + 1));
         SELF(Actor)->header.step += 1;
         if (g_GameStateIndex == GAME_REQUEST_IDLE) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x05));
@@ -190,7 +196,8 @@ MATCH static void Area_BlockRoomLiftRaise(void) {
     COORD_INT(SELF(Actor)->pos.z) = height;
     if (height >= 128) {
         Area_CellSetPalette((s32)COORD_INT(SELF(Actor)->pos.x), (s32)COORD_INT(SELF(Actor)->pos.y));
-        Area_CellClearPalette((s32)(s16)((u16)COORD_INT(SELF(Actor)->pos.x) + 1), (s32)(s16)((u16)COORD_INT(SELF(Actor)->pos.y) + 1));
+        Area_CellClearPalette((s32)(s16)((u16)COORD_INT(SELF(Actor)->pos.x) + 1),
+                              (s32)(s16)((u16)COORD_INT(SELF(Actor)->pos.y) + 1));
         SELF(Actor)->header.step += 1;
     }
     Area_BlockRoomDrawLift(SELF(Actor)->direction, COORD_INT(SELF(Actor)->pos.z));
@@ -256,7 +263,8 @@ MATCH static void Area_BlockRoomLiftWaitFlagBack(void) {
     } else if (direction != FACING_UP_LEFT) {
     replay:
         Area_CellSetPalette((s32)COORD_INT(SELF(Actor)->pos.x), (s32)COORD_INT(SELF(Actor)->pos.y));
-        Area_CellSetPalette((s32)(s16)((u16)COORD_INT(SELF(Actor)->pos.x) + 1), (s32)(s16)((u16)COORD_INT(SELF(Actor)->pos.y) + 1));
+        Area_CellSetPalette((s32)(s16)((u16)COORD_INT(SELF(Actor)->pos.x) + 1),
+                            (s32)(s16)((u16)COORD_INT(SELF(Actor)->pos.y) + 1));
         SELF(Actor)->header.step += 1;
         if (g_GameStateIndex == GAME_REQUEST_IDLE) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x05));
@@ -272,7 +280,8 @@ MATCH static void Area_BlockRoomLiftLower(void) {
     z                             = (u16)COORD_INT(SELF(Actor)->pos.z) - 0x10;
     COORD_INT(SELF(Actor)->pos.z) = z;
     if ((z << 16) <= 0) {
-        Area_CellClearPalette((s32)(s16)((u16)COORD_INT(SELF(Actor)->pos.x) + 1), (s32)(s16)((u16)COORD_INT(SELF(Actor)->pos.y) + 1));
+        Area_CellClearPalette((s32)(s16)((u16)COORD_INT(SELF(Actor)->pos.x) + 1),
+                              (s32)(s16)((u16)COORD_INT(SELF(Actor)->pos.y) + 1));
         SELF(Actor)->header.step = 1;
     }
     Area_BlockRoomDrawLift(SELF(Actor)->direction, COORD_INT(SELF(Actor)->pos.z));
@@ -298,13 +307,22 @@ MATCH static void Area_BlockRoomDrawLift(s32 facing, s32 height) {
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
         for (corner = 0; corner < 4; corner++) {
-            g_ScratchPadVectors[corner].vx = (((COORD_INT(SELF(Actor)->pos.x) + D_801F4824[facing][quad][0]) - 0x80 + D_801F4800[D_801F4824[facing][quad][2]][corner][0]) * 128) - 0x40;
-            g_ScratchPadVectors[corner].vy = (((COORD_INT(SELF(Actor)->pos.y) + D_801F4824[facing][quad][1]) - 0x80 + D_801F4800[D_801F4824[facing][quad][2]][corner][1]) * 128) - 0x40;
-            g_ScratchPadVectors[corner].vz = D_801F4854[facing] + D_801F4800[D_801F4824[facing][quad][2]][corner][2] * 128 - height;
+            g_ScratchPadVectors[corner].vx = (((COORD_INT(SELF(Actor)->pos.x) + D_801F4824[facing][quad][0]) - 0x80 +
+                                               D_801F4800[D_801F4824[facing][quad][2]][corner][0]) *
+                                              128) -
+                                             0x40;
+            g_ScratchPadVectors[corner].vy = (((COORD_INT(SELF(Actor)->pos.y) + D_801F4824[facing][quad][1]) - 0x80 +
+                                               D_801F4800[D_801F4824[facing][quad][2]][corner][1]) *
+                                              128) -
+                                             0x40;
+            g_ScratchPadVectors[corner].vz =
+                D_801F4854[facing] + D_801F4800[D_801F4824[facing][quad][2]][corner][2] * 128 - height;
         }
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
                       &depth, &flag);
-        Area_ApplyTileToQuad((0x12 << 24) + (D_801F4858[D_801F4824[facing][quad][2]] << 16) + D_801F4824[facing][quad][3], prim, 1);
+        Area_ApplyTileToQuad(
+            (0x12 << 24) + (D_801F4858[D_801F4824[facing][quad][2]] << 16) + D_801F4824[facing][quad][3], prim, 1);
         Area_CellAddPrim(cell_x, cell_y, 1, sizeof(POLY_FT4));
     }
 }
@@ -350,7 +368,8 @@ MATCH static void func_801F3D4C(void) {
 
 MATCH static void func_801F3DAC(void) {
     g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
-    if (g_Game.members[0].chr.character_id == CHAR_ID_MOMO || g_Game.members[0].chr.character_id == CHAR_ID_PECO || g_Game.members[0].chr.character_id == CHAR_ID_RYU_ADULT) {
+    if (g_Game.members[0].chr.character_id == CHAR_ID_MOMO || g_Game.members[0].chr.character_id == CHAR_ID_PECO ||
+        g_Game.members[0].chr.character_id == CHAR_ID_RYU_ADULT) {
         SYS_SetFlag(g_SaveData.scene_event_flags, 84);
         Area_CellSetPalette(2, 7);
         SELF(Actor)->header.flags = 0;
@@ -503,7 +522,8 @@ MATCH static u8 Area_BlockRoomCellHook(s32 x, s32 y) {
     s32 ahead_y;
 
     for (i = 0; i < AREA140_TRIGGER_COUNT; i++) {
-        if ((u8)x == D_801F4A84[i].x && (u8)y == D_801F4A84[i].y && (D_801F4A84[i].facing & 0xF) == g_Game.members[0].facing) {
+        if ((u8)x == D_801F4A84[i].x && (u8)y == D_801F4A84[i].y &&
+            (D_801F4A84[i].facing & 0xF) == g_Game.members[0].facing) {
             break;
         }
     }
@@ -517,7 +537,8 @@ MATCH static u8 Area_BlockRoomCellHook(s32 x, s32 y) {
         for (j = 0; j < g_PartySize; j++) {
             ahead_x = g_Game.members[j].pos.x.fixed + g_Game.members[j].vars[0] * g_Game.members[j].arg.count;
             ahead_y = g_Game.members[j].pos.y.fixed + g_Game.members[j].vars[1] * g_Game.members[j].arg.count;
-            if ((u16)(FIX_INT(ahead_y) - D_801F4AB4[D_801F4A84[i].type].y) < 2 && (u16)(FIX_INT(ahead_x) - D_801F4AB4[D_801F4A84[i].type].x) < 2) {
+            if ((u16)(FIX_INT(ahead_y) - D_801F4AB4[D_801F4A84[i].type].y) < 2 &&
+                (u16)(FIX_INT(ahead_x) - D_801F4AB4[D_801F4A84[i].type].x) < 2) {
                 Game_SetScriptActive();
                 g_SaveData.scene_event.mode = 0x29;
                 g_SaveData.scene_event.step = 0xA;
@@ -583,36 +604,56 @@ MATCH static void Area_BlockRoomCountdownEnd(void) {
     Actor_Clear();
 }
 
-Callback D_801F47C4[6] = {Area_BlockRoomGateStart, Area_BlockRoomGateWaitNear, func_801F2E64, func_801F2EC0, Area_BlockRoomGateClose, Area_BlockRoomGateWaitFlag};
+Callback D_801F47C4[6] = {Area_BlockRoomGateStart, Area_BlockRoomGateWaitNear, func_801F2E64,
+                          func_801F2EC0,           Area_BlockRoomGateClose,    Area_BlockRoomGateWaitFlag};
 
 /* D_801F47DC */
-Callback g_AreaBlockRoomLiftStepHandlers[6] = {Area_BlockRoomLiftStart, Area_BlockRoomLiftWaitFlag, Area_BlockRoomLiftRaise, func_801F35B0, Area_BlockRoomLiftWaitFlagBack, Area_BlockRoomLiftLower};
+Callback g_AreaBlockRoomLiftStepHandlers[6] = {Area_BlockRoomLiftStart,        Area_BlockRoomLiftWaitFlag,
+                                               Area_BlockRoomLiftRaise,        func_801F35B0,
+                                               Area_BlockRoomLiftWaitFlagBack, Area_BlockRoomLiftLower};
 
-SceneTrigger D_801F47F4[3] = {{72, 29, 1, 95}, {78, 29, 1, 94}, {88, 10, 0, 98}};
+SceneTrigger D_801F47F4[3] = {
+    {72, 29, 1, 95},
+    {78, 29, 1, 94},
+    {88, 10, 0, 98}
+};
 
-s8 D_801F4800[3][4][3] = {{{0, 0, 0}, {1, 0, 0}, {0, 1, 0}, {1, 1, 0}}, {{1, 1, 0}, {1, 0, 0}, {1, 1, 1}, {1, 0, 1}}, {{0, 1, 0}, {1, 1, 0}, {0, 1, 1}, {1, 1, 1}}};
+s8 D_801F4800[3][4][3] = {
+    {{0, 0, 0}, {1, 0, 0}, {0, 1, 0}, {1, 1, 0}},
+    {{1, 1, 0}, {1, 0, 0}, {1, 1, 1}, {1, 0, 1}},
+    {{0, 1, 0}, {1, 1, 0}, {0, 1, 1}, {1, 1, 1}}
+};
 
-u8 D_801F4824[2][6][4] = {{{0, 0, 0, 8}, {1, 0, 0, 9}, {0, 1, 0, 24}, {0, 1, 2, 40}, {1, 1, 0, 25}, {1, 1, 2, 41}},
-                          {{0, 0, 0, 6}, {1, 0, 0, 7}, {1, 0, 1, 39}, {0, 1, 0, 22}, {1, 1, 0, 23}, {1, 1, 1, 38}}};
+u8 D_801F4824[2][6][4] = {
+    {{0, 0, 0, 8}, {1, 0, 0, 9}, {0, 1, 0, 24}, {0, 1, 2, 40}, {1, 1, 0, 25}, {1, 1, 2, 41}},
+    {{0, 0, 0, 6}, {1, 0, 0, 7}, {1, 0, 1, 39}, {0, 1, 0, 22}, {1, 1, 0, 23}, {1, 1, 1, 38}}
+};
 
 u16 D_801F4854[2] = {256, 128};
 
 u8 D_801F4858[4] = {128, 96, 112, 0};
 
-u8 g_AreaExits[156] = {13, 70, 139, 0, 0,  89, 128, 11, 1,  2,  3,   0,  93, 39, 139, 0,  128, 63, 0,   65, 0,  2,  5,   0,  39, 6,  140, 0,  0,  64, 128, 5,  1,  2,  3,   0,  63, 5,  140, 0,
-                       0,  38, 128, 6, 1,  2,  23,  0,  67, 35, 140, 0,  0,  49, 128, 74, 1,   2,  23,  0,  50, 74, 140, 0,  0,  68, 128, 35, 1,  2,  3,   0,  82, 21, 140, 0,  0,  67, 128, 63,
-                       1,  2,  23,  0, 68, 63, 140, 0,  0,  83, 128, 21, 1,  2,  3,   0,  92,  18, 140, 0,  0,  77, 128, 59, 1,  2,  23,  0,  78, 59, 140, 0,  0,  93, 128, 18, 1,  2,  3,   0,
-                       91, 71, 140, 0, 0,  3,  128, 70, 1,  2,  3,   0,  2,  70, 140, 0,  0,   90, 128, 71, 1,  2,  7,   0,  2,  4,  151, 0,  0,  23, 0,   21, 1,  2,  4,   0};
+u8 g_AreaExits[156] = {13, 70, 139, 0, 0, 89, 128, 11, 1, 2, 3,  0, 93, 39, 139, 0, 128, 63, 0,   65, 0, 2, 5,  0,
+                       39, 6,  140, 0, 0, 64, 128, 5,  1, 2, 3,  0, 63, 5,  140, 0, 0,   38, 128, 6,  1, 2, 23, 0,
+                       67, 35, 140, 0, 0, 49, 128, 74, 1, 2, 23, 0, 50, 74, 140, 0, 0,   68, 128, 35, 1, 2, 3,  0,
+                       82, 21, 140, 0, 0, 67, 128, 63, 1, 2, 23, 0, 68, 63, 140, 0, 0,   83, 128, 21, 1, 2, 3,  0,
+                       92, 18, 140, 0, 0, 77, 128, 59, 1, 2, 23, 0, 78, 59, 140, 0, 0,   93, 128, 18, 1, 2, 3,  0,
+                       91, 71, 140, 0, 0, 3,  128, 70, 1, 2, 3,  0, 2,  70, 140, 0, 0,   90, 128, 71, 1, 2, 7,  0,
+                       2,  4,  151, 0, 0, 23, 0,   21, 1, 2, 4,  0};
 
 u8 g_AreaUnk2C[24] = {81, 11, 135, 1, 0, 192, 2, 0, 2, 4, 135, 2, 7, 128, 0, 0, 2, 7, 135, 1, 1, 128, 2, 0};
 
-u8 g_AreaSetupStream[116] = {240, 8,  0,   241, 12,  84, 0, 0, 24, 0,   3,  3,  0, 2, 0,  7,  4,   2,   0,  9, 255, 255, 0,   254, 5,  2,  98,  0,  1, 1, 0,   74, 0,  9,   4,   3,   0, 2,  0,
-                             2,   1,  224, 24,  0,   2,  0, 4, 40, 224, 24, 0,  0, 0, 0,  66, 224, 24,  0,  1, 0,   0,   66,  241, 12, 98, 224, 24, 0, 2, 0,   0,  66, 254, 254, 144, 0, 75, 0,
-                             0,   96, 0,   34,  123, 22, 2, 0, 0,  144, 0,  75, 0, 0, 75, 0,  24,  124, 77, 1, 0,   0,   144, 0,   75, 0,  5,   91, 5, 3, 156, 32, 0,  0,   0,   255, 0, 0};
+u8 g_AreaSetupStream[116] = {240, 8,   0,   241, 12, 84,  0,  0,   24,  0,  3, 3,  0,   2,   0,   7,   4,  2, 0, 9,
+                             255, 255, 0,   254, 5,  2,   98, 0,   1,   1,  0, 74, 0,   9,   4,   3,   0,  2, 0, 2,
+                             1,   224, 24,  0,   2,  0,   4,  40,  224, 24, 0, 0,  0,   0,   66,  224, 24, 0, 1, 0,
+                             0,   66,  241, 12,  98, 224, 24, 0,   2,   0,  0, 66, 254, 254, 144, 0,   75, 0, 0, 96,
+                             0,   34,  123, 22,  2,  0,   0,  144, 0,   75, 0, 0,  75,  0,   24,  124, 77, 1, 0, 0,
+                             144, 0,   75,  0,   5,  91,  5,  3,   156, 32, 0, 0,  0,   255, 0,   0};
 
 u8 g_AreaScript0[8] = {244, 11, 128, 0, 202, 0, 255, 0};
 
-u8 g_AreaScript1[28] = {172, 0, 10, 0, 222, 1, 241, 253, 240, 228, 4, 1, 6, 64, 1, 64, 0, 10, 1, 136, 13, 74, 0, 9, 0, 56, 135, 11};
+u8 g_AreaScript1[28] = {172, 0,  10, 0,  222, 1,   241, 253, 240, 228, 4, 1,  6,   64,
+                        1,   64, 0,  10, 1,   136, 13,  74,  0,   9,   0, 56, 135, 11};
 
 u8* g_AreaScripts[2] = {g_AreaScript0, g_AreaScript1};
 
@@ -626,7 +667,8 @@ u8 g_AreaScript14_3[12] = {130, 13, 86, 0, 10, 128, 40, 173, 0, 131, 239, 0};
 
 u8* g_AreaScripts14[4] = {g_AreaScript14_0, g_AreaScript14_1, g_AreaScript14_2, g_AreaScript14_3};
 
-u8 g_AreaSetupChain0[28] = {240, 11, 2, 208, 0, 0, 5, 253, 241, 12, 102, 208, 0, 0, 3, 253, 208, 0, 0, 6, 208, 8, 128, 18, 254, 254, 255, 0};
+u8 g_AreaSetupChain0[28] = {240, 11,  2,   208, 0, 0, 5,   253, 241, 12, 102, 208, 0,   0,
+                            3,   253, 208, 0,   0, 6, 208, 8,   128, 18, 254, 254, 255, 0};
 
 u8 g_AreaSetupChain1[16] = {241, 12, 84, 208, 0, 0, 8, 253, 208, 0, 0, 9, 254, 255, 0, 0};
 
@@ -657,6 +699,8 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaAreaScripts,
                        NULL};
 
-u8 D_801F4A6C[100] = {8, 0,   7,  0,  7, 1,  8, 1, 0,  3,  6,  3,  12, 0, 6,  0, 9,  9,  0,  0, 12,  0,  0,  0,   83, 31, 7,  94,  1,   1,   74, 34, 7,  95,
-                      1, 2,   80, 26, 7, 96, 0, 0, 92, 16, 7,  97, 0,  0, 85, 7, 7,  98, 0,  3, 72,  13, 7,  99,  0,  0,  70, 10,  7,   100, 0,  0,  70, 8,
-                      7, 101, 0,  0,  0, 0,  0, 0, 78, 0,  29, 0,  72, 0, 29, 0, 88, 0,  10, 0, 228, 70, 31, 128, 8,  71, 31, 128, 108, 71,  31, 128};
+u8 D_801F4A6C[100] = {8,  0,  7,  0,   7,  1,  8,  1,  0,   3,   6,  3,   12, 0,  6,  0,   9,   9,  0,  0,
+                      12, 0,  0,  0,   83, 31, 7,  94, 1,   1,   74, 34,  7,  95, 1,  2,   80,  26, 7,  96,
+                      0,  0,  92, 16,  7,  97, 0,  0,  85,  7,   7,  98,  0,  3,  72, 13,  7,   99, 0,  0,
+                      70, 10, 7,  100, 0,  0,  70, 8,  7,   101, 0,  0,   0,  0,  0,  0,   78,  0,  29, 0,
+                      72, 0,  29, 0,   88, 0,  10, 0,  228, 70,  31, 128, 8,  71, 31, 128, 108, 71, 31, 128};

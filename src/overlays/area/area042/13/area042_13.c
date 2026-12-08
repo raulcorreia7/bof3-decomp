@@ -61,7 +61,8 @@ MATCH static void Area_BeamBarrierHurtParty(void) {
         SELF(Actor)->pos.x.fixed = TO_COORD(D_801F52E0[i]);
         SELF(Actor)->pos.y.fixed = TO_COORD(16);
         code                     = Game_FindPartyMemberAt(SELF(Actor)->pos.x.fixed, TO_COORD(16), 0);
-        if (code != 0xFF && (g_Game.walk_flags & (AREA_WALK_TRANSITION | AREA_WALK_LEADER_SWITCH_ACTIVE)) == 0 && g_GameStateIndex == GAME_REQUEST_IDLE) {
+        if (code != 0xFF && (g_Game.walk_flags & (AREA_WALK_TRANSITION | AREA_WALK_LEADER_SWITCH_ACTIVE)) == 0 &&
+            g_GameStateIndex == GAME_REQUEST_IDLE) {
             Actor_StartMemberFloorDamage(code, 2);
         }
     }
@@ -84,16 +85,19 @@ MATCH void Area_BeamBarrierDrawEnd(s32 x, s32 y, s16 radius, u16 angle) {
 
 /* Draws the two-quad ring segment between two circles in the task colour row. */
 /* func_801F3280 */
-MATCH static void Area_BeamBarrierDrawSides(s16 x1, s16 y1, s16 radius1, u16 angle1, s16 x2, s16 y2, s16 radius2, u16 angle2) {
+MATCH static void Area_BeamBarrierDrawSides(s16 x1, s16 y1, s16 radius1, u16 angle1, s16 x2, s16 y2, s16 radius2,
+                                            u16 angle2) {
     POLY_G4* prim;
 
     prim = GFX_CURSOR(POLY_G4);
     SetPolyG4(prim);
     PSX_SET_SEMI_TRANSPARENT(prim);
-    setXY4(prim, x1, y1, x2, y2, x1 + FIXED_MUL(radius1, rcos(angle1)), y1 + FIXED_MUL(radius1, rsin(angle1)), x2 + FIXED_MUL(radius2, rcos(angle2 + ANGLE_180)),
-           y2 + FIXED_MUL(radius2, rsin(angle2 + ANGLE_180)));
-    setRGB0(prim, D_801F52C4[3 * SELF(Actor)->vars[3]], D_801F52C5[3 * SELF(Actor)->vars[3]], D_801F52C6[3 * SELF(Actor)->vars[3]]);
-    setRGB1(prim, D_801F52C4[(s16)(3 * SELF(Actor)->vars[3])], D_801F52C5[(s16)(3 * SELF(Actor)->vars[3])], D_801F52C6[(s16)(3 * SELF(Actor)->vars[3])]);
+    setXY4(prim, x1, y1, x2, y2, x1 + FIXED_MUL(radius1, rcos(angle1)), y1 + FIXED_MUL(radius1, rsin(angle1)),
+           x2 + FIXED_MUL(radius2, rcos(angle2 + ANGLE_180)), y2 + FIXED_MUL(radius2, rsin(angle2 + ANGLE_180)));
+    setRGB0(prim, D_801F52C4[3 * SELF(Actor)->vars[3]], D_801F52C5[3 * SELF(Actor)->vars[3]],
+            D_801F52C6[3 * SELF(Actor)->vars[3]]);
+    setRGB1(prim, D_801F52C4[(s16)(3 * SELF(Actor)->vars[3])], D_801F52C5[(s16)(3 * SELF(Actor)->vars[3])],
+            D_801F52C6[(s16)(3 * SELF(Actor)->vars[3])]);
     setRGB2(prim, 0, 0, 0);
     setRGB3(prim, 0, 0, 0);
     GFX_AddPrim(GFX_LAYER_EFFECT, sizeof(POLY_G4));
@@ -170,7 +174,8 @@ MATCH static void func_801F37A8(s32 depth, s32 color) {
         vectors[1].vx = vectors[3].vx = ((D_801F52F4[i].x - 0x80) << 7) | AREA_CELL_HALF;
         vectors[2].vy = vectors[3].vy = ((D_801F52F4[i].y - 0x80) << 7) | AREA_CELL_HALF;
         vectors[0].vz = vectors[1].vz = vectors[2].vz = vectors[3].vz = depth;
-        RotTransPers4(&vectors[0], &vectors[1], &vectors[2], &vectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3, &p, &flag);
+        RotTransPers4(&vectors[0], &vectors[1], &vectors[2], &vectors[3], (s32*)&prim->x0, (s32*)&prim->x1,
+                      (s32*)&prim->x2, (s32*)&prim->x3, &p, &flag);
         Area_ApplyTileToQuad(AREA_QUAD_PART_WORD | color, prim, 1);
         Area_CellAddPrim(TO_COORD(D_801F52F4[i].x), TO_COORD(D_801F52F4[i].y), D_801F52F4[i].z, sizeof(POLY_FT4));
         i++;
@@ -263,7 +268,9 @@ MATCH void Area_LightColumnCopyFrame(s32 column) {
 /* func_801F3DBC */
 MATCH static void Area_StartTimer(void) {
     g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
-    if ((g_CharSlot[g_Game.members[0].chr.character_id] == 1) && (SYS_TestFlag(g_SaveData.scene_event_flags, 11) == 0) && (SYS_TestFlag(g_SaveData.scene_event_flags, 17) == 0)) {
+    if ((g_CharSlot[g_Game.members[0].chr.character_id] == 1) &&
+        (SYS_TestFlag(g_SaveData.scene_event_flags, 11) == 0) &&
+        (SYS_TestFlag(g_SaveData.scene_event_flags, 17) == 0)) {
         SYS_SetFlag(g_SaveData.scene_event_flags, 11U);
         g_SaveData.scene_event.mode  = 7;
         g_SaveData.scene_event.step  = 0xA;
@@ -277,14 +284,15 @@ MATCH static void Area_ClearMemberFlag(void) {
     SYS_ClearFlag(g_SaveData.scene_event_flags, (g_CurrentActor->action_index + 0x10) & BYTE_MASK);
 }
 
-#define AREA_PRESS_SWITCH(flag_bit)                                                                                               \
-    g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;                                                              \
-    if ((g_CharSlot[g_Game.members[0].chr.character_id] == 1) && (SYS_TestFlag(g_SaveData.scene_event_flags, (flag_bit)) == 0)) { \
-        SYS_SetFlag(g_SaveData.scene_event_flags, (u32)(flag_bit));                                                               \
-        Area_EventBegin();                                                                                                        \
-        if (SYS_TestFlag(g_SaveData.scene_event_flags, 11) == 0) {                                                                \
-            g_CurrentActor->script_cursor += 1;                                                                                   \
-        }                                                                                                                         \
+#define AREA_PRESS_SWITCH(flag_bit)                                      \
+    g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;     \
+    if ((g_CharSlot[g_Game.members[0].chr.character_id] == 1) &&         \
+        (SYS_TestFlag(g_SaveData.scene_event_flags, (flag_bit)) == 0)) { \
+        SYS_SetFlag(g_SaveData.scene_event_flags, (u32)(flag_bit));      \
+        Area_EventBegin();                                               \
+        if (SYS_TestFlag(g_SaveData.scene_event_flags, 11) == 0) {       \
+            g_CurrentActor->script_cursor += 1;                          \
+        }                                                                \
     }
 
 /* func_801F3EB8 */
@@ -305,8 +313,9 @@ MATCH static s32 Area_EventBegin(void) {
     u8 i;
     u8 phase;
 
-    if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x12) && SYS_TestFlag(g_SaveData.scene_event_flags, 0x13) && SYS_TestFlag(g_SaveData.scene_event_flags, 0x14) &&
-        SYS_TestFlag(g_SaveData.scene_event_flags, 0x15) && !SYS_TestFlag(g_SaveData.scene_event_flags, 0x11)) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x12) && SYS_TestFlag(g_SaveData.scene_event_flags, 0x13) &&
+        SYS_TestFlag(g_SaveData.scene_event_flags, 0x14) && SYS_TestFlag(g_SaveData.scene_event_flags, 0x15) &&
+        !SYS_TestFlag(g_SaveData.scene_event_flags, 0x11)) {
         Game_SetScriptActive();
         g_SaveData.scene_event.step      = 0;
         g_SaveData.scene_event.mode      = 7;
@@ -320,7 +329,8 @@ MATCH static s32 Area_EventBegin(void) {
             D_801F56F8 = 0;
         }
         for (i = 0; i < ACTOR_COUNT; i++) {
-            if ((g_Actors[i].header.flags & ACTOR_FLAG_IN_USE) && g_Actors[i].vars[3] == 9 && (u8)(g_Actors[i].vars[2] - 0x5C) < 3 && SYS_TestFlag(D_80144FC4, D_801F56F8 + 0x5C)) {
+            if ((g_Actors[i].header.flags & ACTOR_FLAG_IN_USE) && g_Actors[i].vars[3] == 9 &&
+                (u8)(g_Actors[i].vars[2] - 0x5C) < 3 && SYS_TestFlag(D_80144FC4, D_801F56F8 + 0x5C)) {
                 g_Self = &g_Actors[i];
                 Script_Select(1);
                 g_Self = g_CurrentActor;
@@ -429,7 +439,8 @@ MATCH void Area_TimerEvent(void) {
             UI_WindowDrawPanel(124, 46, 72, 17, 0);
             TEXT_Format(g_UITextFormatBuffer, D_801F2C04, seconds, hundredths + RANDOM_MASK(3));
             g_UITextFormatBuffer[2] = 0x8F;
-            UI_TextDraw(140, 48, (seconds < 10) ? ((g_SaveData.scene_event_timer >> 1) & 2) : 0, 5, g_UITextFormatBuffer);
+            UI_TextDraw(140, 48, (seconds < 10) ? ((g_SaveData.scene_event_timer >> 1) & 2) : 0, 5,
+                        g_UITextFormatBuffer);
             if (g_SaveData.scene_event_timer != 0) {
                 g_SaveData.scene_event_timer--;
                 break;
@@ -450,7 +461,8 @@ MATCH void Area_TimerEvent(void) {
 /* FAKE: retail reads the mode cell through its symbol base; the record member materializes the address. */
 /* func_801F4A18 */
 MATCH static s32 Area_TestArriveResetFlags(s32 entry_x, s32 entry_y) {
-    if (((entry_y == TO_COORD(48) + COORD_HALF) && (((entry_x >> 0x10) - 123) < 2U)) || ((entry_y == TO_COORD(54) + COORD_HALF) && (((entry_x >> 0x10) - 29) < 3U))) {
+    if (((entry_y == TO_COORD(48) + COORD_HALF) && (((entry_x >> 0x10) - 123) < 2U)) ||
+        ((entry_y == TO_COORD(54) + COORD_HALF) && (((entry_x >> 0x10) - 29) < 3U))) {
         SYS_ClearFlag(g_SaveData.scene_event_flags, 17U);
         SYS_ClearFlag(g_SaveData.scene_event_flags, 11U);
         SYS_ClearFlag(g_SaveData.scene_event_flags, 18U);
@@ -511,34 +523,47 @@ MATCH static void func_801F5088(void) {
 u8 D_801F52C4[12] = {0, 0, 128, 128, 0, 128, 128, 0, 0, 0, 0, 0};
 
 /* D_801F52D0 */
-Callback g_AreaModeHandlers[4] = {Area_BeamBarrierStart, Area_BeamBarrierWaitFlag, Area_BeamBarrierRun, Area_ClearActor};
+Callback g_AreaModeHandlers[4] = {Area_BeamBarrierStart, Area_BeamBarrierWaitFlag, Area_BeamBarrierRun,
+                                  Area_ClearActor};
 
 u8 D_801F52E0[16] = {66, 67, 68, 69, 74, 75, 76, 77, 64, 54, 31, 128, 188, 54, 31, 128};
 
-u8 D_801F52F0[68] = {32, 55, 31, 128, 21, 18, 0,  23, 18, 0,  21, 20, 0,  23, 20, 0,  21, 22, 0,  23, 22, 0,  19, 24, 3, 21, 24, 3,  23, 24, 3,  25, 24, 0,
-                     19, 26, 2,  21,  26, 2,  23, 26, 2,  25, 26, 0,  19, 28, 0,  21, 28, 0,  23, 28, 0,  25, 28, 0,  0, 0,  18, 19, 20, 21, 11, 0,  0,  0};
+u8 D_801F52F0[68] = {32, 55, 31, 128, 21, 18, 0,  23, 18, 0,  21, 20, 0,  23, 20, 0,  21, 22, 0,  23, 22, 0,  19,
+                     24, 3,  21, 24,  3,  23, 24, 3,  25, 24, 0,  19, 26, 2,  21, 26, 2,  23, 26, 2,  25, 26, 0,
+                     19, 28, 0,  21,  28, 0,  23, 28, 0,  25, 28, 0,  0,  0,  18, 19, 20, 21, 11, 0,  0,  0};
 
-Callback D_801F5334[6] = {Area_LightColumnStart, Area_LightColumnWaitLit, Area_LightColumnLightUp, Area_LightColumnLit, Area_LightColumnDimOut, Area_LightColumnFlicker};
+Callback D_801F5334[6] = {Area_LightColumnStart, Area_LightColumnWaitLit, Area_LightColumnLightUp,
+                          Area_LightColumnLit,   Area_LightColumnDimOut,  Area_LightColumnFlicker};
 
 u8 D_801F534C[20] = {1, 2, 3, 0, 1, 0, 0, 0, 4, 5, 6, 3, 0, 64, 72, 80, 88, 96, 11, 67};
 
-u8 g_AreaExits[168] = {29,  55, 65, 0, 0,   47,  0,  38, 0,  3, 4,   0,  16,  16, 42, 0, 128, 67, 0,  32, 0,  2, 1,   0,  67,  33, 42, 0, 128, 16, 0,   17, 0,  2, 5,   0,  21, 16, 42, 0, 128, 71,
-                       0,   32, 0,  2, 1,   0,   71, 33, 42, 0, 128, 21, 0,   17, 0,  2, 5,   0,  26, 16, 42, 0, 128, 75, 0,   32, 0,  2, 1,   0,  75,  33, 42, 0, 128, 26, 0,  17, 0,  2, 5,   0,
-                       20,  4,  42, 0, 128, 109, 0,  57, 0,  2, 1,   0,  108, 58, 42, 0, 128, 20, 0,  5,  0,  4, 5,   0,  97,  49, 42, 0, 0,   64, 128, 2,  1,  2, 3,   0,  63, 2,  42, 0, 0,   96,
-                       128, 49, 1,  2, 7,   0,   78, 4,  42, 0, 0,   65, 128, 54, 1,  2, 3,   0,  64, 54, 42, 0, 0,   77, 128, 4,  1,  2, 7,   0,  123, 48, 40, 0, 0,   32, 0,  36, 0,  2, 1,   0};
+u8 g_AreaExits[168] = {29,  55, 65, 0, 0,   47, 0,   38, 0, 3, 4, 0, 16,  16, 42, 0, 128, 67,  0,   32, 0, 2, 1, 0,
+                       67,  33, 42, 0, 128, 16, 0,   17, 0, 2, 5, 0, 21,  16, 42, 0, 128, 71,  0,   32, 0, 2, 1, 0,
+                       71,  33, 42, 0, 128, 21, 0,   17, 0, 2, 5, 0, 26,  16, 42, 0, 128, 75,  0,   32, 0, 2, 1, 0,
+                       75,  33, 42, 0, 128, 26, 0,   17, 0, 2, 5, 0, 20,  4,  42, 0, 128, 109, 0,   57, 0, 2, 1, 0,
+                       108, 58, 42, 0, 128, 20, 0,   5,  0, 4, 5, 0, 97,  49, 42, 0, 0,   64,  128, 2,  1, 2, 3, 0,
+                       63,  2,  42, 0, 0,   96, 128, 49, 1, 2, 7, 0, 78,  4,  42, 0, 0,   65,  128, 54, 1, 2, 3, 0,
+                       64,  54, 42, 0, 0,   77, 128, 4,  1, 2, 7, 0, 123, 48, 40, 0, 0,   32,  0,   36, 0, 2, 1, 0};
 
 u8 g_AreaUnk2C[16] = {21, 30, 1, 2, 8, 128, 1, 0, 109, 50, 1, 1, 9, 128, 1, 0};
 
 u8 g_AreaSetupStream[372] = {
-    240, 0,  4,  240, 2,   3,   241, 2,   4,   16,  0,   33,  0,   3,  3,  0,  30,  0,  36,  6,   0,   0,   24, 0,   0,   0,   1,   40, 0,   3,   3,   0,   31,  0,   40,  4,  2,  0,   72,  0,   0,  1,
-    17,  1,  39, 0,   3,   3,   0,   30,  0,   38,  6,   0,   0,   72, 0,  0,  253, 80, 0,   33,  3,   3,   0,  30,  0,   36,  6,   0,  0,   24,  128, 0,   0,   0,   8,   19, 1,  155, 0,   3,   3,  0,
-    14,  0,  20, 3,   0,   0,   0,   0,   7,   254, 253, 80,  0,   33, 3,  3,  0,   30, 0,   36,  6,   0,   0,  24,  128, 0,   0,   0,  8,   19,  1,   155, 0,   3,   3,   0,  14, 0,   20,  3,   0,  0,
-    0,   0,  7,  254, 253, 80,  0,   33,  3,   3,   0,   30,  0,   36, 6,  0,  0,   24, 0,   4,   0,   0,   8,  254, 244, 8,   246, 0,  241, 12,  17,  224, 24,  0,   0,   0,  0,  11,  254, 7,   0,  2,
-    0,   3,  3,  0,   26,  0,   29,  4,   2,   0,   1,   255, 255, 2,  7,  0,  2,   0,  3,   3,   0,   17,  0,  29,  4,   2,   0,   1,  255, 255, 3,   7,   0,   2,   0,   3,  3,  0,   26,  0,   22, 4,
-    2,   0,  1,  255, 255, 4,   7,   0,   2,   0,   3,   3,   0,   17, 0,  22, 4,   2,  0,   1,   255, 255, 5,  16,  0,   208, 0,   3,  3,   5,   8,   0,   4,   6,   0,   0,  24, 0,   10,  224, 24, 0,
-    0,   0,  0,  12,  224, 24,  0,   1,   0,   0,   12,  224, 24,  0,  2,  0,  0,   12, 224, 24,  0,   3,   0,  0,   12,  224, 23,  0,  16,  0,   23,  74,  224, 23,  0,   15, 0,  28,  74,  224, 23, 0,
-    29,  0,  32, 74,  248, 246, 1,   128, 0,   250, 0,   0,   65,  1,  16, 6,  0,   0,  24,  71,  0,   2,   0,  3,   3,   0,   72,  0,  7,   6,   0,   0,   1,   255, 255, 0,  71, 0,   2,   0,   3,  3,
-    0,   71, 0,  7,   6,   0,   0,   1,   255, 255, 0,   224, 24,  0,  4,  0,  0,   12, 248, 245, 144, 0,   79, 0,   0,   34,  0,   12, 168, 5,   1,   0,   1,   255, 0,   0};
+    240, 0,  4,  240, 2,   3,   241, 2,   4,   16,  0,   33,  0,   3,   3,   0,   30,  0,  36,  6,   0,   0,   24,  0,
+    0,   0,  1,  40,  0,   3,   3,   0,   31,  0,   40,  4,   2,   0,   72,  0,   0,   1,  17,  1,   39,  0,   3,   3,
+    0,   30, 0,  38,  6,   0,   0,   72,  0,   0,   253, 80,  0,   33,  3,   3,   0,   30, 0,   36,  6,   0,   0,   24,
+    128, 0,  0,  0,   8,   19,  1,   155, 0,   3,   3,   0,   14,  0,   20,  3,   0,   0,  0,   0,   7,   254, 253, 80,
+    0,   33, 3,  3,   0,   30,  0,   36,  6,   0,   0,   24,  128, 0,   0,   0,   8,   19, 1,   155, 0,   3,   3,   0,
+    14,  0,  20, 3,   0,   0,   0,   0,   7,   254, 253, 80,  0,   33,  3,   3,   0,   30, 0,   36,  6,   0,   0,   24,
+    0,   4,  0,  0,   8,   254, 244, 8,   246, 0,   241, 12,  17,  224, 24,  0,   0,   0,  0,   11,  254, 7,   0,   2,
+    0,   3,  3,  0,   26,  0,   29,  4,   2,   0,   1,   255, 255, 2,   7,   0,   2,   0,  3,   3,   0,   17,  0,   29,
+    4,   2,  0,  1,   255, 255, 3,   7,   0,   2,   0,   3,   3,   0,   26,  0,   22,  4,  2,   0,   1,   255, 255, 4,
+    7,   0,  2,  0,   3,   3,   0,   17,  0,   22,  4,   2,   0,   1,   255, 255, 5,   16, 0,   208, 0,   3,   3,   5,
+    8,   0,  4,  6,   0,   0,   24,  0,   10,  224, 24,  0,   0,   0,   0,   12,  224, 24, 0,   1,   0,   0,   12,  224,
+    24,  0,  2,  0,   0,   12,  224, 24,  0,   3,   0,   0,   12,  224, 23,  0,   16,  0,  23,  74,  224, 23,  0,   15,
+    0,   28, 74, 224, 23,  0,   29,  0,   32,  74,  248, 246, 1,   128, 0,   250, 0,   0,  65,  1,   16,  6,   0,   0,
+    24,  71, 0,  2,   0,   3,   3,   0,   72,  0,   7,   6,   0,   0,   1,   255, 255, 0,  71,  0,   2,   0,   3,   3,
+    0,   71, 0,  7,   6,   0,   0,   1,   255, 255, 0,   224, 24,  0,   4,   0,   0,   12, 248, 245, 144, 0,   79,  0,
+    0,   34, 0,  12,  168, 5,   1,   0,   1,   255, 0,   0};
 
 u8 g_AreaScript0[4] = {255, 0, 0, 0};
 
@@ -556,9 +581,11 @@ u8* g_AreaScripts[6] = {g_AreaScript0, g_AreaScript1, g_AreaScript2, g_AreaScrip
 
 u8 g_AreaScript14_0[8] = {50, 1, 0, 0, 1, 0, 0, 0};
 
-u8 g_AreaScript14_1[36] = {13, 0, 0, 0, 0, 24, 130, 13, 30, 0, 55, 128, 131, 162, 28, 162, 28, 31, 14, 21, 0, 0, 227, 1, 200, 5, 130, 95, 227, 2, 162, 161, 4, 160, 0, 216};
+u8 g_AreaScript14_1[36] = {13, 0,  0, 0, 0,   24, 130, 13, 30,  0,  55,  128, 131, 162, 28, 162, 28, 31,
+                           14, 21, 0, 0, 227, 1,  200, 5,  130, 95, 227, 2,   162, 161, 4,  160, 0,  216};
 
-u8 g_AreaScript14_2[24] = {13, 0, 0, 0, 0, 24, 130, 161, 2, 13, 30, 0, 55, 128, 131, 29, 161, 3, 147, 0, 30, 159, 162, 239};
+u8 g_AreaScript14_2[24] = {13, 0,   0,   0,  0,   24, 130, 161, 2,  13,  30,  0,
+                           55, 128, 131, 29, 161, 3,  147, 0,   30, 159, 162, 239};
 
 u8* g_AreaScripts14[3] = {g_AreaScript14_0, g_AreaScript14_1, g_AreaScript14_2};
 
@@ -570,7 +597,8 @@ u8 g_AreaSetupChain0[20] = {241, 2, 0, 208, 0, 0, 3, 208, 8, 128, 0, 253, 208, 0
 
 u8* g_AreaSetupLists[1] = {g_AreaSetupChain0};
 
-Callback g_AreaAreaScripts[6] = {Area_StartTimer, Area_ClearMemberFlag, Area_PressSwitch18, Area_PressSwitch19, Area_PressSwitch20, Area_PressSwitch21};
+Callback g_AreaAreaScripts[6] = {Area_StartTimer,    Area_ClearMemberFlag, Area_PressSwitch18,
+                                 Area_PressSwitch19, Area_PressSwitch20,   Area_PressSwitch21};
 
 Callback g_AreaSteps[1] = {UI_MessageAnswerSetFromAnswerMessages};
 
@@ -595,5 +623,6 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaAreaScripts,
                        func_801F5088};
 
-u8 D_801F56C4[56] = {11, 0, 12, 0, 13, 0,  14, 0, 15, 0, 16,  0, 144, 0, 75, 0,  1, 21, 0,  25, 92, 5, 0, 0, 0, 144, 0, 75,
-                     0,  1, 21, 0, 25, 93, 8,  0, 0,  0, 144, 0, 75,  0, 1,  21, 0, 25, 94, 10, 3,  0, 0, 0, 0, 0,   0, 0};
+u8 D_801F56C4[56] = {11,  0,  12, 0, 13, 0,  14,  0,  15, 0,  16, 0,  144, 0,  75, 0, 1, 21, 0,
+                     25,  92, 5,  0, 0,  0,  144, 0,  75, 0,  1,  21, 0,   25, 93, 8, 0, 0,  0,
+                     144, 0,  75, 0, 1,  21, 0,   25, 94, 10, 3,  0,  0,   0,  0,  0, 0, 0};

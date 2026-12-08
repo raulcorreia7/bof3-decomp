@@ -5,7 +5,7 @@ Usage: tools/emit_units.py [--output FILE]
 
 One tab-separated row per source, sorted: ``IMAGE SOURCE ASM_DIR``. A source is a row of its
 image's layout that has a ``.c`` file under ``src/``; ``ASM_DIR`` is what the build passes as
-``-DASM_DIR``. The rows are the sources ``meson compile`` builds, so a consumer that compiles the
+``-DASM_DIR``. The rows are the sources ``cmake --build`` builds, so a consumer that compiles the
 C of the game reads them instead of a compile database, which exists only after a build with the
 disc.
 """

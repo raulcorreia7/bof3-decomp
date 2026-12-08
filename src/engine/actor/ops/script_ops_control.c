@@ -89,8 +89,10 @@ MATCH u8 Script_OpsRunControl(ScriptState* sub, ScriptStream target, u8 value) {
             return ACTOR_SCRIPT_NO_FACING;
         case ACTOR_SCRIPT_CONTROL_RUN_ACTOR:
             target_entry_e9 = target_bytes + state->cursor;
-            if ((Actor_Run(state, (s8)SCRIPT_ARG8(target_bytes, state, 1), (s8)SCRIPT_ARG8(target_bytes, state, 2), SCRIPT_ARG16(target_bytes, state, 3),
-                           (s32)(s16)(target_entry_e9[6] | (target_entry_e9[5] << 8)), SCRIPT_ARG8(target_bytes, state, 7), SCRIPT_ARG8(target_bytes, state, 8))
+            if ((Actor_Run(state, (s8)SCRIPT_ARG8(target_bytes, state, 1), (s8)SCRIPT_ARG8(target_bytes, state, 2),
+                           SCRIPT_ARG16(target_bytes, state, 3),
+                           (s32)(s16)(target_entry_e9[6] | (target_entry_e9[5] << 8)),
+                           SCRIPT_ARG8(target_bytes, state, 7), SCRIPT_ARG8(target_bytes, state, 8))
                  << 0x18) != 0) {
                 state->cursor = (state->cursor - 1);
                 result        = ACTOR_SCRIPT_NO_FACING;
@@ -132,14 +134,16 @@ MATCH u8 Script_OpsRunControl(ScriptState* sub, ScriptStream target, u8 value) {
         case ACTOR_SCRIPT_CONTROL_RELEASE_ROUTE:
             spad_work_e4                = SELF(Actor);
             g_ScratchPad.cells.bytes[3] = 0xFF;
-            spad_work_e4->option_flags  = (spad_work_e4->option_flags & ~(ACTOR_OPT_ROUTE_LOCKED | ACTOR_OPT_WAIT_STREAM));
-            state->flags                = (state->flags & ~ACTOR_INTERACTION_SCRIPT_RUNNING);
+            spad_work_e4->option_flags =
+                (spad_work_e4->option_flags & ~(ACTOR_OPT_ROUTE_LOCKED | ACTOR_OPT_WAIT_STREAM));
+            state->flags = (state->flags & ~ACTOR_INTERACTION_SCRIPT_RUNNING);
             goto block_29;
         case ACTOR_SCRIPT_CONTROL_SET_TINT:
             spad_work_ea = SELF(Actor);
             if (spad_work_ea->vars[3] != 0xA) {
                 target_entry_ea = target_bytes + state->cursor;
-                GFX_PaletteAllocFade((u8*)spad_work_ea, target_entry_ea[1], target_entry_ea[2], target_entry_ea[3], target_entry_ea[4]);
+                GFX_PaletteAllocFade((u8*)spad_work_ea, target_entry_ea[1], target_entry_ea[2], target_entry_ea[3],
+                                     target_entry_ea[4]);
             } else {
                 spad_work_ea->tint.rgb.r = SCRIPT_ARG8(target_bytes, state, 1);
                 SELF(Actor)->tint.rgb.g  = SCRIPT_ARG8(target_bytes, state, 2);

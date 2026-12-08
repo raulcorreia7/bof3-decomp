@@ -282,8 +282,10 @@ ASSERT_SIZE(SceneTrigger, 0x4);
 /* Whether a step to (x, y) enters the trigger band that starts at `first_row`: with the scene ready it clears
  * the first script variable and runs script entry 0, which starts the area scene and blocks the step. */
 static inline s32 Area_StepIntoTrigger(s32 x, s32 y, s32 first_row) {
-    if (g_GameArea.cell_type == 2 && SYS_TestFlag(g_SaveData.scene_event_flags, 0x33) != 0 && (u32)(FIX_INT(x) - 70) < 3U) {
-        if ((u32)(FIX_INT(y) - first_row) < 3U && (g_Game.members[0].facing == FACING_UP_LEFT || (u32)(g_Game.members[0].facing - 6) < 2U)) {
+    if (g_GameArea.cell_type == 2 && SYS_TestFlag(g_SaveData.scene_event_flags, 0x33) != 0 &&
+        (u32)(FIX_INT(x) - 70) < 3U) {
+        if ((u32)(FIX_INT(y) - first_row) < 3U &&
+            (g_Game.members[0].facing == FACING_UP_LEFT || (u32)(g_Game.members[0].facing - 6) < 2U)) {
             *g_ScriptVars = 0;
             Scene_SetupParty(0);
             return 1;

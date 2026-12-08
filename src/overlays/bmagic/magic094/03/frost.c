@@ -184,7 +184,8 @@ MATCH static void BMagic_FrostRingDraw(void) {
             PSX_SET_SEMI_TRANSPARENT(prim);
             if (SELF(PartyMember)->header.mode == 3) {
                 D_1F800000_WORD[3] = (ring + 1) * 16;
-                D_1F800000_WORD[3] = D_1F800000_WORD[3] - (D_1F800000_WORD[3] / 16) * (SELF(PartyMember)->arg.count >> 1);
+                D_1F800000_WORD[3] =
+                    D_1F800000_WORD[3] - (D_1F800000_WORD[3] / 16) * (SELF(PartyMember)->arg.count >> 1);
                 if (D_1F800000_WORD[3] < 0) {
                     D_1F800000_WORD[3] = 1;
                 }
@@ -197,7 +198,8 @@ MATCH static void BMagic_FrostRingDraw(void) {
                 setRGB1(prim, D_1F800000_WORD[3], D_1F800000_WORD[3], 0xC0);
                 setRGB2(prim, D_1F800000_WORD[3], D_1F800000_WORD[3], 0xC0);
             }
-            RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+            RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
+                          (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
             Area_CellAddPrim(x, y, 2, sizeof(POLY_G3));
             half_step += 2;
         }
@@ -261,4 +263,5 @@ MATCH static void BMagic_FrostDrawStarburst(void) {
 }
 
 /* D_801EF988 */
-static Callback s_BMagicFrostRingTaskModeHandlers[4] = {BMagic_FrostRingHit, BMagic_FrostRingGrow, BMagic_FrostRingSpin, BMagic_FrostRingFade};
+static Callback s_BMagicFrostRingTaskModeHandlers[4] = {BMagic_FrostRingHit, BMagic_FrostRingGrow, BMagic_FrostRingSpin,
+                                                        BMagic_FrostRingFade};

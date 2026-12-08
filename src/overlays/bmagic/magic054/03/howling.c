@@ -93,7 +93,8 @@ MATCH void BMagic_HowlingStart(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF19C */
-MATCH void BMagic_HowlingChildUpdate(void){BMAGIC_DISPATCH_STEPS_GRID_IF_ALIVE(BMagicHowlingChildStepHandlers, g_BMagicHowlingChildStepHandlers)}
+MATCH void BMagic_HowlingChildUpdate(void){
+    BMAGIC_DISPATCH_STEPS_GRID_IF_ALIVE(BMagicHowlingChildStepHandlers, g_BMagicHowlingChildStepHandlers)}
 
 /* func_801EF238 */
 MATCH void BMagic_HowlingChildStart(void) {

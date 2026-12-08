@@ -59,8 +59,10 @@ u8       D_800C1A4C[12]         = {0x82, 0x02, 0x83, 0x03, 0x84, 0x04, 0x83, 0x0
 u16      D_800C1A58[4]          = {0x0600, 0xFFFF, 0xFFFF, 0xFFFF};
 u16      D_800C1A60[4]          = {0x0601, 0xFFFF, 0xFFFF, 0xFFFF};
 u16      D_800C1A68[4]          = {0x0602, 0xFFFF, 0xFFFF, 0xFFFF};
-Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript,  Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
-                                   Battle_EnemyUpdateHit, Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
+Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript,      Battle_EnemyDoNothing,       Battle_EnemyRequestStance,
+                                   Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
+                                   Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,      Battle_EnemyUpdateAction,
+                                   Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
 /* Shared code, placed here for link order. */
 #include "overlays/boss/shared/Boss_ChooseBattleEndingSet3.inc.c"
 

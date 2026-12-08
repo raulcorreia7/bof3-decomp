@@ -166,17 +166,19 @@ MATCH static void BMagic_InfernoFlameColumnStart(void) {
     s16 phase;
     u8  mask;
 
-    SELF(PartyMember)->timer            = RANDOM_MASK(3) << 4;
-    angle                               = 0xC0 - SELF(PartyMember)->timer;
-    g_ScratchPad.cells.halves[0]        = angle;
-    mask                                = SELF(PartyMember)->pick.vars & 7;
-    D_1F80000A                          = mask << 9;
-    LOW(SELF(PartyMember)->pos.x.fixed) = g_BattleEffectBattler->pos.x.fixed + ((rsin(mask << 9) * g_ScratchPad.cells.halves[0]) >> 3);
-    phase                               = D_1F80000A;
-    SELF(PartyMember)->pos.y.fixed      = g_BattleEffectBattler->pos.y.fixed + ((rcos(phase) * g_ScratchPad.cells.halves[0]) >> 3);
-    SELF(PartyMember)->pos.z.fixed      = g_BattleEffectBattler->pos.z.fixed;
-    SELF(PartyMember)->param.timer      = rand();
-    SELF(PartyMember)->arg.count        = 0;
+    SELF(PartyMember)->timer     = RANDOM_MASK(3) << 4;
+    angle                        = 0xC0 - SELF(PartyMember)->timer;
+    g_ScratchPad.cells.halves[0] = angle;
+    mask                         = SELF(PartyMember)->pick.vars & 7;
+    D_1F80000A                   = mask << 9;
+    LOW(SELF(PartyMember)->pos.x.fixed) =
+        g_BattleEffectBattler->pos.x.fixed + ((rsin(mask << 9) * g_ScratchPad.cells.halves[0]) >> 3);
+    phase = D_1F80000A;
+    SELF(PartyMember)->pos.y.fixed =
+        g_BattleEffectBattler->pos.y.fixed + ((rcos(phase) * g_ScratchPad.cells.halves[0]) >> 3);
+    SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
+    SELF(PartyMember)->param.timer = rand();
+    SELF(PartyMember)->arg.count   = 0;
     SELF(PartyMember)->header.step += 1;
 }
 
@@ -187,15 +189,17 @@ MATCH static void BMagic_InfernoFlameColumnPlace(void) {
     u8  mask;
     u8  count;
 
-    angle                               = SELF(PartyMember)->arg.count * 8 - (SELF(PartyMember)->timer - 0xC0);
-    g_ScratchPad.cells.halves[0]        = angle;
-    mask                                = SELF(PartyMember)->pick.vars & 7;
-    D_1F80000A                          = mask << 9;
-    LOW(SELF(PartyMember)->pos.x.fixed) = g_BattleEffectBattler->pos.x.fixed + ((rsin(mask << 9) * g_ScratchPad.cells.halves[0]) >> 3);
-    phase                               = D_1F80000A;
-    SELF(PartyMember)->pos.y.fixed      = g_BattleEffectBattler->pos.y.fixed + ((rcos(phase) * g_ScratchPad.cells.halves[0]) >> 3);
-    count                               = SELF(PartyMember)->arg.count + 1;
-    SELF(PartyMember)->arg.count        = count;
+    angle                        = SELF(PartyMember)->arg.count * 8 - (SELF(PartyMember)->timer - 0xC0);
+    g_ScratchPad.cells.halves[0] = angle;
+    mask                         = SELF(PartyMember)->pick.vars & 7;
+    D_1F80000A                   = mask << 9;
+    LOW(SELF(PartyMember)->pos.x.fixed) =
+        g_BattleEffectBattler->pos.x.fixed + ((rsin(mask << 9) * g_ScratchPad.cells.halves[0]) >> 3);
+    phase = D_1F80000A;
+    SELF(PartyMember)->pos.y.fixed =
+        g_BattleEffectBattler->pos.y.fixed + ((rcos(phase) * g_ScratchPad.cells.halves[0]) >> 3);
+    count                        = SELF(PartyMember)->arg.count + 1;
+    SELF(PartyMember)->arg.count = count;
     if ((count & BYTE_MASK) == 0x10) {
         SELF(PartyMember)->header.step += 1;
     }
@@ -247,7 +251,8 @@ MATCH static void BMagic_InfernoFlameColumnDrawDisc(void) {
     core                         = SELF(PartyMember)->arg.count * 9;
     blue                         = SELF(PartyMember)->arg.count * 2;
     green                        = SELF(PartyMember)->arg.count * 4;
-    setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]), FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]), 0);
+    setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]),
+              FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]), 0);
     g_ScratchPadVectors[1].vz = 0;
     g_ScratchPadVectors[0].vz = 0;
     for (i = 1; i <= 16; i++) {
@@ -255,7 +260,8 @@ MATCH static void BMagic_InfernoFlameColumnDrawDisc(void) {
         SetPolyG3(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
         GFX_STEP_TRIANGLE_FAN(i << 8, g_ScratchPad.cells.halves[0]);
-        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
+                      (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
         setRGB0(prim, red, core, blue);
         setRGB1(prim, red, green, blue);
         setRGB2(prim, red, green, blue);
@@ -299,7 +305,8 @@ MATCH static void BMagic_InfernoFlameColumnDrawBand(void) {
         g_ScratchPadVectors[2].vy = g_ScratchPadVectors[3].vy;
         g_ScratchPadVectors[3].vx = FIXED_MUL(rsin(i << 8), g_ScratchPad.cells.halves[0]);
         g_ScratchPadVectors[3].vy = FIXED_MUL(rcos(i << 8), g_ScratchPad.cells.halves[0]);
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
                       &depth, &flag);
         setRGB0(prim, 1, 1, 1);
         setRGB1(prim, 1, 1, 1);
@@ -310,7 +317,8 @@ MATCH static void BMagic_InfernoFlameColumnDrawBand(void) {
 }
 
 /* func_801EFE5C */
-MATCH static void BMagic_InfernoFlameSparkTask(void){BMAGIC_DISPATCH_PROJECT_AND_DRAW(g_BMagicInfernoSparkStepHandlers, BMagic_InfernoFlameSparkDraw)}
+MATCH static void BMagic_InfernoFlameSparkTask(void){
+    BMAGIC_DISPATCH_PROJECT_AND_DRAW(g_BMagicInfernoSparkStepHandlers, BMagic_InfernoFlameSparkDraw)}
 
 /* func_801EFEDC */
 MATCH static void BMagic_InfernoFlameSparkStart(void) {
@@ -410,8 +418,11 @@ MATCH static void BMagic_InfernoFlameSparkDraw(void) {
     prim = GFX_CURSOR(POLY_GT4);
     SetPolyGT4(prim);
     PSX_SET_SEMI_TRANSPARENT(prim);
-    setXY4(prim, g_ScratchPad.cells.halves[3] - g_ScratchPad.cells.halves[7], g_ScratchPad.cells.halves[4] - g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[3] + g_ScratchPad.cells.halves[7],
-           g_ScratchPad.cells.halves[4] - g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[3] - g_ScratchPad.cells.halves[7], g_ScratchPad.cells.halves[4],
+    setXY4(prim, g_ScratchPad.cells.halves[3] - g_ScratchPad.cells.halves[7],
+           g_ScratchPad.cells.halves[4] - g_ScratchPad.cells.halves[6],
+           g_ScratchPad.cells.halves[3] + g_ScratchPad.cells.halves[7],
+           g_ScratchPad.cells.halves[4] - g_ScratchPad.cells.halves[6],
+           g_ScratchPad.cells.halves[3] - g_ScratchPad.cells.halves[7], g_ScratchPad.cells.halves[4],
            g_ScratchPad.cells.halves[3] + g_ScratchPad.cells.halves[7], g_ScratchPad.cells.halves[4]);
     GFX_SET_RGB_ALL(prim, shade, shade, shade);
     prim->tpage = GetTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 832, 256);
@@ -422,9 +433,14 @@ MATCH static void BMagic_InfernoFlameSparkDraw(void) {
     prim = GFX_CURSOR(POLY_GT4);
     SetPolyGT4(prim);
     PSX_SET_SEMI_TRANSPARENT(prim);
-    setXY4(prim, g_ScratchPad.cells.halves[3] - g_ScratchPad.cells.halves[7], g_ScratchPad.cells.halves[4] - g_ScratchPad.cells.halves[6] - 16,
-           g_ScratchPad.cells.halves[3] + g_ScratchPad.cells.halves[7], g_ScratchPad.cells.halves[4] - g_ScratchPad.cells.halves[6] - 16, g_ScratchPad.cells.halves[3] - g_ScratchPad.cells.halves[7],
-           g_ScratchPad.cells.halves[4] - g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[3] + g_ScratchPad.cells.halves[7], g_ScratchPad.cells.halves[4] - g_ScratchPad.cells.halves[6]);
+    setXY4(prim, g_ScratchPad.cells.halves[3] - g_ScratchPad.cells.halves[7],
+           g_ScratchPad.cells.halves[4] - g_ScratchPad.cells.halves[6] - 16,
+           g_ScratchPad.cells.halves[3] + g_ScratchPad.cells.halves[7],
+           g_ScratchPad.cells.halves[4] - g_ScratchPad.cells.halves[6] - 16,
+           g_ScratchPad.cells.halves[3] - g_ScratchPad.cells.halves[7],
+           g_ScratchPad.cells.halves[4] - g_ScratchPad.cells.halves[6],
+           g_ScratchPad.cells.halves[3] + g_ScratchPad.cells.halves[7],
+           g_ScratchPad.cells.halves[4] - g_ScratchPad.cells.halves[6]);
     setRGB0(prim, 1, 1, 1);
     setRGB1(prim, 1, 1, 1);
     setRGB2(prim, shade, shade, shade);
@@ -479,10 +495,14 @@ MATCH static void BMagic_InfernoTargetCenter(void) {
 }
 
 /* D_801F089C */
-Callback g_BMagicEffectModeHandlers[10] = {BMagic_InfernoScorchUpdate,   BMagic_InfernoScorchStart,      BMagic_InfernoScorchHit,        BMagic_InfernoScorchEnd,       BMagic_InfernoFlameColumnUpdate,
-                                           BMagic_InfernoFlameSparkTask, BMagic_InfernoFlameColumnStart, BMagic_InfernoFlameColumnPlace, BMagic_InfernoFlameColumnHold, BMagic_InfernoFlameColumnEnd};
+Callback g_BMagicEffectModeHandlers[10]      = {BMagic_InfernoScorchUpdate,      BMagic_InfernoScorchStart,
+                                                BMagic_InfernoScorchHit,         BMagic_InfernoScorchEnd,
+                                                BMagic_InfernoFlameColumnUpdate, BMagic_InfernoFlameSparkTask,
+                                                BMagic_InfernoFlameColumnStart,  BMagic_InfernoFlameColumnPlace,
+                                                BMagic_InfernoFlameColumnHold,   BMagic_InfernoFlameColumnEnd};
 /* D_801F08C4 */
-Callback g_BMagicInfernoSparkStepHandlers[4] = {BMagic_InfernoFlameSparkStart, BMagic_InfernoFlameSparkGrow, BMagic_InfernoFlameSparkStretch, BMagic_InfernoFlameSparkEnd};
+Callback g_BMagicInfernoSparkStepHandlers[4] = {BMagic_InfernoFlameSparkStart, BMagic_InfernoFlameSparkGrow,
+                                                BMagic_InfernoFlameSparkStretch, BMagic_InfernoFlameSparkEnd};
 
 /* D_801F08D4 */
 BattleEffect g_BMagicInfernoEffects[32] = {0};

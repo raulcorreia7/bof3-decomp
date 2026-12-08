@@ -28,7 +28,7 @@ case "${1:-}" in
 esac
 cd "$(dirname "$0")/.."
 
-B=build/meson
+B=build/cmake
 BIN=bin/internal/binutils
 
 die() {
@@ -55,7 +55,7 @@ payload=build/bin/$target.bin
 ldscript=build/ld/$flat.ld
 [ -d "config/$target" ] || die "unknown target '$target': no config/$target. Targets are the folders under config/ that hold a splat.yaml."
 [ -f "$payload" ] || die "no retail bytes at $payload. Extract the disc: tools/setup.sh (see docs/toolchain.md#setup)."
-[ -f "$ldscript" ] && [ -f "$B/build.ninja" ] || die "no build graph at $B. Run: meson setup $B"
+[ -f "$ldscript" ] && [ -f "$B/build.ninja" ] || die "no build graph at $B. Run: cmake -G Ninja -B $B -S ."
 [ -x "$BIN/objdump" ] || die "no $BIN. Run: tools/setup.sh"
 
 # --- Function address ------------------------------------------------------------------
@@ -158,7 +158,7 @@ if [ -n "${MATCH_SRC:-}" ] || [ -n "$only" ]; then
 	[ -z "${MATCH_LOG:-}" ] || cp "$log" "$MATCH_LOG"
 elif ! ninja -C "$B" "$cand" >"$log" 2>&1; then
 	sed -n '1,40p' "$log" >&2
-	die "ninja could not build $cand. Fix the compile error above; a new file or header needs: meson setup --reconfigure $B"
+	die "ninja could not build $cand. Fix the compile error above; a new file or header needs: cmake -G Ninja -B $B -S ."
 else
 	co=$B/$cand
 fi
@@ -205,8 +205,8 @@ refused=$("$BIN/objdump" -r -j .text "$co" | awk -v lo="$coff" -v hi="$((coff + 
 	END { if (rodata) print "rodata"; if (data != "") print "data " data }' "$tmp/nm.txt" -)
 rodata='' data=''
 case $refused in
-gp*) die "not covered: $fname uses the gp register (${refused#gp }); the partial link has no gp value. Run: meson compile -C $B check-$flat" ;;
-own*) die "not covered: $fname reads ${refused#own }, which its own unit defines outside .rodata and .data, and the partial link does not place it. Run: meson compile -C $B check-$flat" ;;
+gp*) die "not covered: $fname uses the gp register (${refused#gp }); the partial link has no gp value. Run: cmake --build $B --target check-$flat" ;;
+own*) die "not covered: $fname reads ${refused#own }, which its own unit defines outside .rodata and .data, and the partial link does not place it. Run: cmake --build $B --target check-$flat" ;;
 esac
 case $refused in rodata*) rodata=1 ;; esac
 case $refused in *data\ *) data=${refused##*data } ;; esac
@@ -258,10 +258,10 @@ if [ -n "$rodata" ] && grep -qF "$obj(.rodata);" "$ldscript"; then
 	rodata_align=$(sec_align .rodata)
 	case $rodata_align in
 	1 | 2 | 4 | 8 | 16) ;;
-	*) die "not covered: $fname reads .rodata, and $ldscript gives no section alignment for $obj. Run: meson compile -C $B check-$flat" ;;
+	*) die "not covered: $fname reads .rodata, and $ldscript gives no section alignment for $obj. Run: cmake --build $B --target check-$flat" ;;
 	esac
 	row=$(sec_row .rodata)
-	[ "$row" != dup ] || die "not covered: $fname reads .rodata, and [$target] splat.yaml has several .rodata rows for $unit. Run: meson compile -C $B check-$flat"
+	[ "$row" != dup ] || die "not covered: $fname reads .rodata, and [$target] splat.yaml has several .rodata rows for $unit. Run: cmake --build $B --target check-$flat"
 	[ -z "$row" ] || rodata_addr=$row
 fi
 # The unit's retail .data address, the same way. Without one row the address is unknown.
@@ -270,7 +270,7 @@ if [ -n "$data" ]; then
 	data_addr=$(sec_row .data)
 	data_align=$(sec_align .data)
 	case $data_addr:$data_align in
-	'':* | dup:* | *:) die "not covered: $fname reads $data, which its own unit defines in .data, and [$target] splat.yaml and $ldscript do not give $unit one .data row with a section alignment. Run: meson compile -C $B check-$flat" ;;
+	'':* | dup:* | *:) die "not covered: $fname reads $data, which its own unit defines in .data, and [$target] splat.yaml and $ldscript do not give $unit one .data row with a section alignment. Run: cmake --build $B --target check-$flat" ;;
 	esac
 fi
 
@@ -341,7 +341,7 @@ if ! link; then
 		if [ -f "$map" ]; then
 			die "link failed for $fname: ${missing}is in no map of [$target] in config/symbols/<image>.toml, build/asm/$target or $map. Add a row to [$target] of config/symbols/<image>.toml, then retry."
 		fi
-		die "link failed for $fname: ${missing}is in no map of [$target] in config/symbols/<image>.toml or build/asm/$target. If a C file of the image defines it, build the image once so its map exists (meson compile -C $B $flat.bin), then retry; otherwise add a row to [$target] of config/symbols/<image>.toml."
+		die "link failed for $fname: ${missing}is in no map of [$target] in config/symbols/<image>.toml or build/asm/$target. If a C file of the image defines it, build the image once so its map exists (ninja -C $B $flat.bin), then retry; otherwise add a row to [$target] of config/symbols/<image>.toml."
 	}
 fi
 "$BIN/objcopy" -O binary -j .text "$tmp/cand.elf" "$tmp/text.bin"

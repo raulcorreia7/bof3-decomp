@@ -48,15 +48,17 @@ MATCH static void func_801F2DE8(void) {
 
     value = COORD_INT(SELF(Actor)->pos.z) != -0x200 ? 0x21 : 0;
     for (x = D_801F364C[COORD_INT(SELF(Actor)->pos.x)].x0; x < D_801F364C[COORD_INT(SELF(Actor)->pos.x)].x_end; x++) {
-        for (y = D_801F364C[COORD_INT(SELF(Actor)->pos.x)].y0; y < D_801F364C[COORD_INT(SELF(Actor)->pos.x)].y_end; y++) {
+        for (y = D_801F364C[COORD_INT(SELF(Actor)->pos.x)].y0; y < D_801F364C[COORD_INT(SELF(Actor)->pos.x)].y_end;
+             y++) {
             (g_AreaCellCodes + y * AREA_MAP_BUNDLE->width)[x] = value;
         }
     }
     for (x = D_801F364C[COORD_INT(SELF(Actor)->pos.x)].x0; x < D_801F364C[COORD_INT(SELF(Actor)->pos.x)].x_end; x++) {
         map = AREA_MAP_BUNDLE;
-        for (y = D_801F364C[COORD_INT(SELF(Actor)->pos.x)].y0; y < D_801F364C[COORD_INT(SELF(Actor)->pos.x)].y_end; y++) {
-            height                                                                 = Area_HeightSample(TO_COORD(x), TO_COORD(y));
-            value                                                                  = (-(COORD_INT(SELF(Actor)->pos.z) * 2) - height) / 32;
+        for (y = D_801F364C[COORD_INT(SELF(Actor)->pos.x)].y0; y < D_801F364C[COORD_INT(SELF(Actor)->pos.x)].y_end;
+             y++) {
+            height = Area_HeightSample(TO_COORD(x), TO_COORD(y));
+            value  = (-(COORD_INT(SELF(Actor)->pos.z) * 2) - height) / 32;
             /* FAKE: retail adds the bundle base after the offset; every u8* index or sum adds the base first. */
             AREA_MAP_BYTES[g_AreaMapBundle.height_offset * 4 + x + y * map->width] = value;
         }
@@ -72,23 +74,30 @@ MATCH void func_801F3070(void) {
     s32       part;
     s32       corner;
 
-    for (part = D_801F367C[COORD_INT(SELF(Actor)->pos.x)][0]; part < D_801F367C[COORD_INT(SELF(Actor)->pos.x)][1]; part++) {
+    for (part = D_801F367C[COORD_INT(SELF(Actor)->pos.x)][0]; part < D_801F367C[COORD_INT(SELF(Actor)->pos.x)][1];
+         part++) {
         prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
         COORD_INT(x) = (((D_801F36C0[part].cell.packed >> 24) - 0x80) << 7) + 0x40;
         COORD_INT(y) = ((((D_801F36C0[part].cell.packed >> 16) & BYTE_MASK) - 0x80) << 7) + 0x40;
         for (corner = 0; corner < 4; corner++) {
-            g_ScratchPadVectors[corner].vx = COORD_INT(x) - (D_801F3684[D_801F36C0[part].cell.bytes[1]][corner][0] * 128);
-            g_ScratchPadVectors[corner].vy = COORD_INT(y) - (D_801F3684[D_801F36C0[part].cell.bytes[1]][corner][1] * 128);
-            g_ScratchPadVectors[corner].vz = COORD_INT(SELF(Actor)->pos.z) + (D_801F3684[D_801F36C0[part].cell.bytes[1]][corner][2] * 128);
+            g_ScratchPadVectors[corner].vx =
+                COORD_INT(x) - (D_801F3684[D_801F36C0[part].cell.bytes[1]][corner][0] * 128);
+            g_ScratchPadVectors[corner].vy =
+                COORD_INT(y) - (D_801F3684[D_801F36C0[part].cell.bytes[1]][corner][1] * 128);
+            g_ScratchPadVectors[corner].vz =
+                COORD_INT(SELF(Actor)->pos.z) + (D_801F3684[D_801F36C0[part].cell.bytes[1]][corner][2] * 128);
         }
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
                       &depth, &flag);
         Area_ApplyTileToQuad(D_801F36C0[part].tile, prim, 1);
         x.fixed = (D_801F36C0[part].cell.packed >> 8) & 0xFF0000;
         y.fixed = D_801F36C0[part].cell.packed & 0xFF0000;
-        Area_CellAddPrim(x.fixed, y.fixed, D_801F3674[D_801F36C0[part].cell.packed & BYTE_MASK][COORD_INT(SELF(Actor)->pos.z) != -0x200], sizeof(POLY_FT4));
+        Area_CellAddPrim(x.fixed, y.fixed,
+                         D_801F3674[D_801F36C0[part].cell.packed & BYTE_MASK][COORD_INT(SELF(Actor)->pos.z) != -0x200],
+                         sizeof(POLY_FT4));
     }
 }
 

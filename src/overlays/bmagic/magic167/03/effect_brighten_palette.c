@@ -76,7 +76,8 @@ MATCH static void BMagic_LastResortRingDrawDisc(void) {
         poly                      = GFX_CURSOR(POLY_G3);
         SetPolyG3(poly);
         PSX_SET_SEMI_TRANSPARENT(poly);
-        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&poly->x0, (long*)&poly->x1, (long*)&poly->x2, &depth, &flag);
+        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&poly->x0,
+                      (long*)&poly->x1, (long*)&poly->x2, &depth, &flag);
         shade = &g_ScratchPad.cells.words[1];
         setRGB0(poly, *shade, *shade, *shade);
         setRGB1(poly, *shade, *shade / 2, 1);
@@ -116,7 +117,8 @@ MATCH static void BMagic_LastResortRingDrawBand(void) {
         poly                      = GFX_CURSOR(POLY_G4);
         SetPolyG4(poly);
         PSX_SET_SEMI_TRANSPARENT(poly);
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&poly->x0, (long*)&poly->x1, (long*)&poly->x2, (long*)&poly->x3,
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&poly->x0, (long*)&poly->x1, (long*)&poly->x2, (long*)&poly->x3,
                       &depth, &flag);
         shade = &g_ScratchPad.cells.words[1];
         setRGB0(poly, *shade, *shade / 2, 1);
@@ -244,7 +246,8 @@ MATCH static void BMagic_LastResortBeamDrawColumn(void) {
         poly = GFX_CURSOR(POLY_G4);
         SetPolyG4(poly);
         PSX_SET_SEMI_TRANSPARENT(poly);
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&poly->x0, (long*)&poly->x1, (long*)&poly->x2, (long*)&poly->x3,
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&poly->x0, (long*)&poly->x1, (long*)&poly->x2, (long*)&poly->x3,
                       &depth, &flag);
         if (SELF(PartyMember)->header.step == 2) {
             shade                       = i - (24 - SELF(PartyMember)->arg.count);
@@ -284,7 +287,8 @@ MATCH static void BMagic_LastResortBeamDrawColumn(void) {
         poly                      = GFX_CURSOR(POLY_G4);
         SetPolyG4(poly);
         PSX_SET_SEMI_TRANSPARENT(poly);
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&poly->x0, (long*)&poly->x1, (long*)&poly->x2, (long*)&poly->x3,
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&poly->x0, (long*)&poly->x1, (long*)&poly->x2, (long*)&poly->x3,
                       &depth, &flag);
         setRGB0(poly, shade, g_ScratchPad.cells.words[1], g_ScratchPad.cells.words[1]);
         setRGB1(poly, shade, g_ScratchPad.cells.words[1], g_ScratchPad.cells.words[1]);
@@ -307,7 +311,8 @@ MATCH static void BMagic_LastResortBeamDrawColumn(void) {
         poly                      = GFX_CURSOR(POLY_G4);
         SetPolyG4(poly);
         PSX_SET_SEMI_TRANSPARENT(poly);
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&poly->x0, (long*)&poly->x1, (long*)&poly->x2, (long*)&poly->x3,
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&poly->x0, (long*)&poly->x1, (long*)&poly->x2, (long*)&poly->x3,
                       &depth, &flag);
         setRGB0(poly, shade, shade, shade);
         setRGB1(poly, shade, shade, shade);
@@ -325,7 +330,8 @@ MATCH static void BMagic_LastResortBeamDrawColumn(void) {
         g_ScratchPadVectors[0].vx = FIXED_MUL(rsin(g_ScratchPad.cells.words[3]), g_ScratchPad.cells.words[0]);
         g_ScratchPadVectors[0].vy = FIXED_MUL(rcos(g_ScratchPad.cells.words[3]), g_ScratchPad.cells.words[0]);
         g_ScratchPadVectors[0].vz = g_ScratchPad.cells.words[2] + span / 2;
-        setVector(&g_ScratchPadVectors[2], g_ScratchPadVectors[0].vx, g_ScratchPadVectors[0].vy, g_ScratchPad.cells.words[2] + span);
+        setVector(&g_ScratchPadVectors[2], g_ScratchPadVectors[0].vx, g_ScratchPadVectors[0].vy,
+                  g_ScratchPad.cells.words[2] + span);
         join   = span;
         rim.vx = g_ScratchPadVectors[0].vx;
         rim.vy = g_ScratchPadVectors[0].vy;
@@ -336,7 +342,8 @@ MATCH static void BMagic_LastResortBeamDrawColumn(void) {
         poly = GFX_CURSOR(POLY_G4);
         SetPolyG4(poly);
         PSX_SET_SEMI_TRANSPARENT(poly);
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&poly->x0, (long*)&poly->x1, (long*)&poly->x2, (long*)&poly->x3,
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&poly->x0, (long*)&poly->x1, (long*)&poly->x2, (long*)&poly->x3,
                       &depth, &flag);
         if (i == 1) {
             setRGB1(poly, i, i, i);
@@ -419,6 +426,8 @@ MATCH static void BMagic_LastResortBeamDrawSparks(s32 step) {
 Callback g_BMagicEffectModeHandlers[2] = {BMagic_LastResortRingUpdate, BMagic_LastResortBeamUpdate};
 
 /* D_801F08B8 */
-static Callback s_BMagicLastResortRingStepHandlers[3] = {Effect_CountUpAndStep, Effect_StepWhileTickUnderTwo, Effect_TickOnTimerZero};
+static Callback s_BMagicLastResortRingStepHandlers[3] = {Effect_CountUpAndStep, Effect_StepWhileTickUnderTwo,
+                                                         Effect_TickOnTimerZero};
 /* D_801F08C4 */
-Callback        g_BMagicLastResortBeamStepHandlers[4] = {BMagic_LastResortBeamWait, BMagic_LastResortBeamRise, BMagic_LastResortBeamShrink, BMagic_LastResortBeamEnd};
+Callback        g_BMagicLastResortBeamStepHandlers[4] = {BMagic_LastResortBeamWait, BMagic_LastResortBeamRise,
+                                                         BMagic_LastResortBeamShrink, BMagic_LastResortBeamEnd};

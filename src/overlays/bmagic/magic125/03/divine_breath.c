@@ -125,13 +125,15 @@ MATCH static void BMagic_DivineBreathBeamDrawDisc(void) {
         g_ScratchPadVectors[0].vy = 0;
         g_ScratchPadVectors[1].vx = g_ScratchPadVectors[2].vx;
         g_ScratchPadVectors[1].vy = g_ScratchPadVectors[2].vy;
-        setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(i << 8), g_ScratchPad.cells.halves[0]), FIXED_MUL(rcos(i << 8), g_ScratchPad.cells.halves[0]), 0);
+        setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(i << 8), g_ScratchPad.cells.halves[0]),
+                  FIXED_MUL(rcos(i << 8), g_ScratchPad.cells.halves[0]), 0);
         g_ScratchPadVectors[1].vz = 0;
         g_ScratchPadVectors[0].vz = 0;
         prim                      = GFX_CURSOR(POLY_G3);
         SetPolyG3(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
-        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
+                      (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
         setRGB0(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5]);
         setRGB1(prim, 0x10, 0x10, 0x10);
         setRGB2(prim, 0x10, 0x10, 0x10);
@@ -180,7 +182,8 @@ MATCH static void BMagic_DivineBreathBeamDrawWall(void) {
         setRGB1(prim, 1, 1, 1);
         setRGB2(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5]);
         setRGB3(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5]);
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
                       &depth, &flag);
         Area_CellAddPrim(x, y, 0, sizeof(POLY_G4));
     }
@@ -296,8 +299,10 @@ MATCH static void BMagic_DivineBreathMoteLaunch(void) {
         g_ScratchPad.cells.halves[0]   = SELF(PartyMember)->vars[0];
         phase                          = (SELF(PartyMember)->param.timer & 7) * 8 + SELF(PartyMember)->arg.count;
         g_ScratchPad.cells.halves[2]   = BMAGIC_PHASE_ANGLE(phase);
-        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + FIXED_MUL(rsin((s16)BMAGIC_PHASE_ANGLE(phase)), g_ScratchPad.cells.halves[0]);
-        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
+        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed +
+                                         FIXED_MUL(rsin((s16)BMAGIC_PHASE_ANGLE(phase)), g_ScratchPad.cells.halves[0]);
+        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed +
+                                         FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
         SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
         SELF(PartyMember)->tint.rgb.r  = RANDOM_MASK(7) + 5;
         SELF(PartyMember)->tint.rgb.g  = RANDOM_MASK(7) + 5;
@@ -343,11 +348,14 @@ MATCH static void BMagic_DivineBreathMoteDrawStar(void) {
         prim = GFX_CURSOR(POLY_G3);
         SetPolyG3(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
-        setXY2(prim, SELF(PartyMember)->screen_x.value, SELF(PartyMember)->screen_y.value, g_ScratchPadVectors[0].vx, g_ScratchPadVectors[0].vy);
-        g_ScratchPadVectors[0].vx = SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.halves[0]);
-        prim->x2                  = g_ScratchPadVectors[0].vx;
-        g_ScratchPadVectors[0].vy = SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.halves[0]);
-        prim->y2                  = g_ScratchPadVectors[0].vy;
+        setXY2(prim, SELF(PartyMember)->screen_x.value, SELF(PartyMember)->screen_y.value, g_ScratchPadVectors[0].vx,
+               g_ScratchPadVectors[0].vy);
+        g_ScratchPadVectors[0].vx =
+            SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.halves[0]);
+        prim->x2 = g_ScratchPadVectors[0].vx;
+        g_ScratchPadVectors[0].vy =
+            SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.halves[0]);
+        prim->y2 = g_ScratchPadVectors[0].vy;
         setRGB0(prim, 0xF0, 0xF0, 0xF0);
         setRGB1(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5]);
         setRGB2(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5]);
@@ -371,16 +379,20 @@ MATCH static void BMagic_DivineBreathMoteDrawRing(void) {
         SetPolyG4(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
         setXY0(prim, g_ScratchPadVectors[0].vx, g_ScratchPadVectors[0].vy);
-        prim->x2                  = g_ScratchPadVectors[1].vx;
-        prim->y2                  = g_ScratchPadVectors[1].vy;
-        g_ScratchPadVectors[0].vx = SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.halves[1]);
-        prim->x1                  = g_ScratchPadVectors[0].vx;
-        g_ScratchPadVectors[0].vy = SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.halves[1]);
-        prim->y1                  = g_ScratchPadVectors[0].vy;
-        g_ScratchPadVectors[1].vx = SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.halves[0]);
-        prim->x3                  = g_ScratchPadVectors[1].vx;
-        g_ScratchPadVectors[1].vy = SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.halves[0]);
-        prim->y3                  = g_ScratchPadVectors[1].vy;
+        prim->x2 = g_ScratchPadVectors[1].vx;
+        prim->y2 = g_ScratchPadVectors[1].vy;
+        g_ScratchPadVectors[0].vx =
+            SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.halves[1]);
+        prim->x1 = g_ScratchPadVectors[0].vx;
+        g_ScratchPadVectors[0].vy =
+            SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.halves[1]);
+        prim->y1 = g_ScratchPadVectors[0].vy;
+        g_ScratchPadVectors[1].vx =
+            SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.halves[0]);
+        prim->x3 = g_ScratchPadVectors[1].vx;
+        g_ScratchPadVectors[1].vy =
+            SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.halves[0]);
+        prim->y3 = g_ScratchPadVectors[1].vy;
         setRGB0(prim, 1, 1, 1);
         setRGB1(prim, 1, 1, 1);
         setRGB2(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5]);
@@ -397,10 +409,12 @@ MATCH static void BMagic_DivineBreathMoteDrawRing(void) {
 #include "overlays/bmagic/shared/Actor_Clear.inc.c"
 
 /* D_801F05D8 */
-Callback        g_BMagicEffectModeHandlers[5]           = {BMagic_DivineBreathBeamUpdate, BMagic_DivineBreathBeamWallRun, BMagic_DivineBreathBeamPlace, Effect_Rise, Effect_RiseUntilTimerZero};
+Callback        g_BMagicEffectModeHandlers[5] = {BMagic_DivineBreathBeamUpdate, BMagic_DivineBreathBeamWallRun,
+                                                 BMagic_DivineBreathBeamPlace, Effect_Rise, Effect_RiseUntilTimerZero};
 /* D_801F05EC */
-static Callback s_BMagicDivineBreathBeamStepHandlers[6] = {BMagic_DivineBreathBurstWait,  BMagic_DivineBreathBurstShrink, BMagic_DivineBreathBurstFade,
-                                                           BMagic_DivineBreathMoteUpdate, BMagic_DivineBreathMoteLaunch,  BMagic_DivineBreathMoteOrbit};
+static Callback s_BMagicDivineBreathBeamStepHandlers[6] = {
+    BMagic_DivineBreathBurstWait,  BMagic_DivineBreathBurstShrink, BMagic_DivineBreathBurstFade,
+    BMagic_DivineBreathMoteUpdate, BMagic_DivineBreathMoteLaunch,  BMagic_DivineBreathMoteOrbit};
 
 /* D_801F0604 */
 BattleEffect g_BMagicDivineBreathEffects[64] = {0};

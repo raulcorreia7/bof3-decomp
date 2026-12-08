@@ -50,7 +50,7 @@ is `exe+slus_004_22`). This walkthrough needs a built checkout ([check](README.m
    ([markers](docs/matching.md#markers-and-unmatched-bodies)).
 
 7. **Gate and commit.** `make format gate` must pass
-   ([checks](tools/README.md#pre-push); without a disc Meson has no `check` and `pre-push` skips it).
+   ([checks](tools/README.md#pre-push); without a disc CMake has no `check` and `pre-push` skips it).
    Commit as `type(scope): subject`, without trailers, and fill the
    [pull request template](.github/PULL_REQUEST_TEMPLATE.md).
 

@@ -65,31 +65,31 @@ ASSERT_SIZE(SaveSlotSummary, 0x1C);
  * payload (file offset 0x200, so the frame-relative offsets of menu/save.h are these plus 0x200) and
  * SAVE_RunLoadRestore copies it back. */
 typedef struct SaveData {
-    /* 0x000 */ ScenarioState    scene_state; /* a snapshot of g_ScenarioState */
-    /* 0x010 */ u8               unk_10[3];
-    /* 0x013 */ SceneEventState  scene_event;
-    /* 0x016 */ u16              scene_event_timer; /* the scene event countdown, in thirtieths of a second */
-    /* 0x018 */ u8               unk_18[8];
-    /* 0x020 */ u8               script_vars[4]; /* a copy of g_ScriptVars[0..3] */
-    /* 0x024 */ u16              area_id;        /* the area the save resumes in */
-    /* 0x026 */ u8               unk_26;
-    /* 0x027 */ u8               entry_facing;
-    /* 0x028 */ u32              entry_x; /* the party position in the area, 16.16 */
-    /* 0x02C */ u32              entry_y;
-    /* 0x030 */ u8               unk_30[0x40];
-    /* 0x070 */ u16              checksum; /* zeroed while the payload is summed, then holds the sum */
-    /* 0x072 */ u8               unk_72[6];
-    /* 0x078 */ s8               message_speed;
-    /* 0x079 */ u8               snd_mono;
-    /* 0x07A */ u8               window_style; /* the last argument of UI_WindowDraw */
-    /* 0x07B */ u8               window_clut;
-    /* 0x07C */ u8               unk_7C[2];
-    /* 0x07E */ u8               auto_run;
-    /* 0x07F */ u8               unk_7F[0x11];
-    /* 0x090 */ Character        characters[CHAR_INDEX_COUNT];
-    /* 0x5B0 */ u8               scene_flag_rows[SCENARIO_COUNT][SCENE_FLAG_ROW_BYTES]; /* the flag bits of each scenario */
-    /* 0x650 */ u8               scene_event_flags[40];
-    /* 0x678 */ u32              zenny;
+    /* 0x000 */ ScenarioState   scene_state; /* a snapshot of g_ScenarioState */
+    /* 0x010 */ u8              unk_10[3];
+    /* 0x013 */ SceneEventState scene_event;
+    /* 0x016 */ u16             scene_event_timer; /* the scene event countdown, in thirtieths of a second */
+    /* 0x018 */ u8              unk_18[8];
+    /* 0x020 */ u8              script_vars[4]; /* a copy of g_ScriptVars[0..3] */
+    /* 0x024 */ u16             area_id;        /* the area the save resumes in */
+    /* 0x026 */ u8              unk_26;
+    /* 0x027 */ u8              entry_facing;
+    /* 0x028 */ u32             entry_x; /* the party position in the area, 16.16 */
+    /* 0x02C */ u32             entry_y;
+    /* 0x030 */ u8              unk_30[0x40];
+    /* 0x070 */ u16             checksum; /* zeroed while the payload is summed, then holds the sum */
+    /* 0x072 */ u8              unk_72[6];
+    /* 0x078 */ s8              message_speed;
+    /* 0x079 */ u8              snd_mono;
+    /* 0x07A */ u8              window_style; /* the last argument of UI_WindowDraw */
+    /* 0x07B */ u8              window_clut;
+    /* 0x07C */ u8              unk_7C[2];
+    /* 0x07E */ u8              auto_run;
+    /* 0x07F */ u8              unk_7F[0x11];
+    /* 0x090 */ Character       characters[CHAR_INDEX_COUNT];
+    /* 0x5B0 */ u8  scene_flag_rows[SCENARIO_COUNT][SCENE_FLAG_ROW_BYTES]; /* the flag bits of each scenario */
+    /* 0x650 */ u8  scene_event_flags[40];
+    /* 0x678 */ u32 zenny;
     /* 0x67C */ DesertCrossing   desert;
     /* 0x680 */ PartyOrders      party;
     /* 0x688 */ u8               unk_688[0x20];
@@ -110,25 +110,26 @@ typedef struct SaveData {
     /* 0x774 */ u8               inventory_ids[4][INV_SLOTS_PER_CATEGORY];
     /* 0x974 */ u8               inventory_counts[4][INV_SLOTS_PER_CATEGORY];
     /* 0xB74 */ u8               vital_item_ids[INV_VITAL_ITEM_SLOTS];
-    /* 0xB94 */ u8               ability_stock[ABILITY_STOCK_SLOT_COUNT]; /* the abilities the party carries unequipped, packed to the front */
-    /* 0xC14 */ u8               unk_C14[0x14];
-    /* 0xC28 */ u8               battle_target_rows[6][4];
-    /* 0xC40 */ u8               unk_C40[0x30];
-    /* 0xC70 */ u32              found_genes; /* bit n set: the dragon gene of picker cell n is found (18 genes) */
-    /* 0xC74 */ u8               unk_C74[8];
-    /* 0xC7C */ GameClock        celerity_timer;
-    /* 0xC80 */ GameClock        bonebreak_timer;
-    /* 0xC84 */ u8               unk_C84[0x1C];
-    /* 0xCA0 */ SaveSlotSummary  summary;
-    /* 0xCBC */ u16              input_masks[9];
-    /* 0xCCE */ u8               unk_CCE[0x1C];
-    /* 0xCEA */ s8               fairy_count;        /* fairies living in the village */
-    /* 0xCEB */ u8               fairy_job_progress; /* the village job step; the copy shop opens at 0xA */
-    /* 0xCEC */ u8               fairy_culture;      /* the village culture level; the fairy code tests it against 7 */
-    /* 0xCED */ u8               unk_CED[3];
-    /* 0xCF0 */ FairyJob         fairy_jobs[FAIRY_JOB_COUNT];
-    /* 0xED0 */ u8               fairy_rooms[16][4];
-    /* 0xF10 */ u8               unk_F10[0x1A0];
+    /* 0xB94 */ u8
+        ability_stock[ABILITY_STOCK_SLOT_COUNT]; /* the abilities the party carries unequipped, packed to the front */
+    /* 0xC14 */ u8              unk_C14[0x14];
+    /* 0xC28 */ u8              battle_target_rows[6][4];
+    /* 0xC40 */ u8              unk_C40[0x30];
+    /* 0xC70 */ u32             found_genes; /* bit n set: the dragon gene of picker cell n is found (18 genes) */
+    /* 0xC74 */ u8              unk_C74[8];
+    /* 0xC7C */ GameClock       celerity_timer;
+    /* 0xC80 */ GameClock       bonebreak_timer;
+    /* 0xC84 */ u8              unk_C84[0x1C];
+    /* 0xCA0 */ SaveSlotSummary summary;
+    /* 0xCBC */ u16             input_masks[9];
+    /* 0xCCE */ u8              unk_CCE[0x1C];
+    /* 0xCEA */ s8              fairy_count;        /* fairies living in the village */
+    /* 0xCEB */ u8              fairy_job_progress; /* the village job step; the copy shop opens at 0xA */
+    /* 0xCEC */ u8              fairy_culture;      /* the village culture level; the fairy code tests it against 7 */
+    /* 0xCED */ u8              unk_CED[3];
+    /* 0xCF0 */ FairyJob        fairy_jobs[FAIRY_JOB_COUNT];
+    /* 0xED0 */ u8              fairy_rooms[16][4];
+    /* 0xF10 */ u8              unk_F10[0x1A0];
 } SaveData;
 
 ASSERT_OFFSET(SaveData, scene_event, 0x013);

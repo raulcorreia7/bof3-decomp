@@ -10,4 +10,4 @@
 
 ## Checks
 
-- [ ] `meson compile -C build/meson pre-push` passes.
+- [ ] `cmake --build build/cmake --target pre-push` passes.

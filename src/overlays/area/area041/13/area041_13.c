@@ -40,7 +40,8 @@ MATCH void Area_SlideStart(void) {
 /* Area_SlideWait */
 /* func_801F2DA8 */
 MATCH void Area_SlideWait(void) {
-    if (SYS_TestFlag(g_SaveData.scene_flag_rows[D_801F42CC[SELF(Actor)->param.value]], D_801F42D0[SELF(Actor)->param.value])) {
+    if (SYS_TestFlag(g_SaveData.scene_flag_rows[D_801F42CC[SELF(Actor)->param.value]],
+                     D_801F42D0[SELF(Actor)->param.value])) {
         SELF(Actor)->timer = 0;
         SELF(Actor)->header.step++;
     }
@@ -85,9 +86,12 @@ MATCH void Area_SlideDraw(void) {
         quad[0].vz = quad[1].vz = -0x200;
         quad[2].vz = quad[3].vz = -0x80;
 
-        RotTransPers4(&quad[0], &quad[1], &quad[2], &quad[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &depth, &flag);
+        RotTransPers4(&quad[0], &quad[1], &quad[2], &quad[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2,
+                      (long*)&prim->x3, &depth, &flag);
         Area_ApplyTileToQuad(D_801F42D4[i], prim, 1);
-        Area_CellAddPrim((SELF(Actor)->pos.x.fixed + AREA_CELL_ORIGIN) << 9, (SELF(Actor)->pos.y.fixed + (i << 7) + (AREA_CELL_ORIGIN + AREA_CELL_HALF)) << 9, 1, sizeof(POLY_FT4));
+        Area_CellAddPrim((SELF(Actor)->pos.x.fixed + AREA_CELL_ORIGIN) << 9,
+                         (SELF(Actor)->pos.y.fixed + (i << 7) + (AREA_CELL_ORIGIN + AREA_CELL_HALF)) << 9, 1,
+                         sizeof(POLY_FT4));
         i++;
     } while (i < 2);
 }
@@ -120,9 +124,11 @@ MATCH static void Area_SlideDrawTop(void) {
     quad->vz = corner1->vz = -0x160;
     corner2->vz = corner3->vz = -0xE0;
 
-    RotTransPers4(quad, corner1, corner2, corner3, (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &depth, &flag);
+    RotTransPers4(quad, corner1, corner2, corner3, (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2,
+                  (long*)&prim->x3, &depth, &flag);
     Area_ApplyTileToQuad((0xBD50u << 16) | 0x00F9u, prim, 1);
-    Area_CellAddPrim((SELF(Actor)->pos.x.fixed + AREA_CELL_ORIGIN) << 9, (SELF(Actor)->pos.y.fixed + 0x40C0) << 9, 1, sizeof(POLY_FT4));
+    Area_CellAddPrim((SELF(Actor)->pos.x.fixed + AREA_CELL_ORIGIN) << 9, (SELF(Actor)->pos.y.fixed + 0x40C0) << 9, 1,
+                     sizeof(POLY_FT4));
 }
 
 /* func_801F31AC */
@@ -227,14 +233,16 @@ MATCH void Area_ToppleCrash(void) {
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
         setVector(quad, SELF(Actor)->pos.x.fixed + D_801F4344[i] * 0x80 + (s8)D_801F4354[i] * SELF(Actor)->timer * 8,
-                  SELF(Actor)->pos.y.fixed + D_801F4344[i + 1] * 0x80 + (s8)D_801F4354[i + 1] * SELF(Actor)->timer * 8, COORD_INT(SELF(Actor)->pos.z));
+                  SELF(Actor)->pos.y.fixed + D_801F4344[i + 1] * 0x80 + (s8)D_801F4354[i + 1] * SELF(Actor)->timer * 8,
+                  COORD_INT(SELF(Actor)->pos.z));
         RotTransPers(quad, (long*)sxy, &p, &flag);
         prim->x0 = prim->x2 = sxy[0] - SELF(Actor)->timer;
         prim->y0 = prim->y1 = SPAD(0)->screen[1] - SELF(Actor)->timer;
         prim->x1 = prim->x3 = sxy[0] + SELF(Actor)->timer;
         prim->y2 = prim->y3 = SPAD(0)->screen[1] + SELF(Actor)->timer;
         Area_ApplyTileToQuad(((0xD - SELF(Actor)->timer) << 19) + ((0xBA00u << 16) | 0x9124u), prim, 1);
-        Area_CellAddPrim((SELF(Actor)->pos.x.fixed + AREA_CELL_ORIGIN) << 9, (SELF(Actor)->pos.y.fixed + AREA_CELL_ORIGIN) << 9, 6, sizeof(POLY_FT4));
+        Area_CellAddPrim((SELF(Actor)->pos.x.fixed + AREA_CELL_ORIGIN) << 9,
+                         (SELF(Actor)->pos.y.fixed + AREA_CELL_ORIGIN) << 9, 6, sizeof(POLY_FT4));
     }
 
     SELF(Actor)->timer += 1;
@@ -272,7 +280,8 @@ MATCH void Area_ToppleDrawFallen(void) {
         quad[1].vy = quad[3].vy = (*cell_y << 7) - (AREA_CELL_ORIGIN + AREA_CELL_HALF);
         quad[0].vz = quad[1].vz = quad[2].vz = quad[3].vz = vz;
 
-        RotTransPers4(&quad[0], &quad[1], &quad[2], &quad[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &depth, &flag);
+        RotTransPers4(&quad[0], &quad[1], &quad[2], &quad[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2,
+                      (long*)&prim->x3, &depth, &flag);
         Area_ApplyTileToQuad((0xBD50u << 16) | D_801F4370[i], prim, 1);
         Area_CellAddPrim(*cell_x << 16, *cell_y << 16, 0, sizeof(POLY_FT4));
         cell_y += 2;
@@ -308,15 +317,19 @@ MATCH static void Area_ToppleDrawTilted(s32 angle) {
         prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
-        g_ScratchPadVectors[0].vx = g_ScratchPadVectors[1].vx = g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx = 0;
+        g_ScratchPadVectors[0].vx = g_ScratchPadVectors[1].vx = g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx =
+            0;
         g_ScratchPadVectors[0].vy = g_ScratchPadVectors[2].vy = (i + 1) << 7;
         g_ScratchPadVectors[1].vy = g_ScratchPadVectors[3].vy = i << 7;
         g_ScratchPadVectors[0].vz = g_ScratchPadVectors[1].vz = -0x180;
         g_ScratchPadVectors[2].vz = g_ScratchPadVectors[3].vz = 0;
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
                       &depth, &flag);
         Area_ApplyTileToQuad(D_801F42D4[i], prim, 1);
-        Area_CellAddPrim((SELF(Actor)->pos.x.fixed + AREA_CELL_ORIGIN) << 9, (SELF(Actor)->pos.y.fixed + (i << 7) + (AREA_CELL_ORIGIN + AREA_CELL_HALF)) << 9, 2, sizeof(POLY_FT4));
+        Area_CellAddPrim((SELF(Actor)->pos.x.fixed + AREA_CELL_ORIGIN) << 9,
+                         (SELF(Actor)->pos.y.fixed + (i << 7) + (AREA_CELL_ORIGIN + AREA_CELL_HALF)) << 9, 2,
+                         sizeof(POLY_FT4));
     }
     PopMatrix();
 }
@@ -375,8 +388,10 @@ MATCH void Area_AnswerTradeItems(void) {
     u16 value;
 
     if (g_UIMessageChoice == 0) {
-        if ((Item_Count(ITEM_CATEGORY_ITEM, ITEM_ANGLER, 0) & HALF_MASK) && (Item_Count(ITEM_CATEGORY_ITEM, ITEM_MARTIAN_SQUID, 0) & HALF_MASK) &&
-            (Item_Count(ITEM_CATEGORY_ITEM, ITEM_BEEF_JERKY, 0) & HALF_MASK) && (Item_Count(ITEM_CATEGORY_ITEM, ITEM_SWALLOW_EYE, 0) & HALF_MASK)) {
+        if ((Item_Count(ITEM_CATEGORY_ITEM, ITEM_ANGLER, 0) & HALF_MASK) &&
+            (Item_Count(ITEM_CATEGORY_ITEM, ITEM_MARTIAN_SQUID, 0) & HALF_MASK) &&
+            (Item_Count(ITEM_CATEGORY_ITEM, ITEM_BEEF_JERKY, 0) & HALF_MASK) &&
+            (Item_Count(ITEM_CATEGORY_ITEM, ITEM_SWALLOW_EYE, 0) & HALF_MASK)) {
             Item_Remove(ITEM_CATEGORY_ITEM, ITEM_ANGLER, 1, 0);
             Item_Remove(ITEM_CATEGORY_ITEM, ITEM_MARTIAN_SQUID, 1, 0);
             Item_Remove(ITEM_CATEGORY_ITEM, ITEM_BEEF_JERKY, 1, 0);

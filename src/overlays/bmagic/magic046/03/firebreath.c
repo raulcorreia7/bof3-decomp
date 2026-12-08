@@ -48,7 +48,8 @@ MATCH static void BMagic_FirebreathStart(void) {
     }
     g_GfxPalettePending = 1;
     for (i = 0; i < 16; i++) {
-        g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW][i] = g_AreaPaletteArena[AREA_PALETTE_BATL_OVR_ROW][i] | PSX_COLOR_STP_BIT;
+        g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW][i] =
+            g_AreaPaletteArena[AREA_PALETTE_BATL_OVR_ROW][i] | PSX_COLOR_STP_BIT;
     }
     g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW][0] = g_AreaPaletteArena[AREA_PALETTE_BATL_OVR_ROW][0];
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
@@ -157,7 +158,8 @@ MATCH static void BMagic_FirebreathMoteStart(void) {
     s32          angle;
 
     Battle_CenterCamera();
-    angle                     = ratan2(SELF(PartyMember)->pos.x.fixed - g_BattleEffectBattler->pos.x.fixed, SELF(PartyMember)->pos.y.fixed - g_BattleEffectBattler->pos.y.fixed);
+    angle                     = ratan2(SELF(PartyMember)->pos.x.fixed - g_BattleEffectBattler->pos.x.fixed,
+                                       SELF(PartyMember)->pos.y.fixed - g_BattleEffectBattler->pos.y.fixed);
     SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
     switch (g_BattleEnemyBattlers[g_Battle.active_battler - 3].enemy_id.byte.type) {
         /* FAKE: retail compare tree needs a third case above 0x72 on the default body; the bytes keep no value for it. */
@@ -257,10 +259,14 @@ MATCH static void BMagic_FirebreathMoteDraw(void) {
     g_ScratchPad.cells.halves[4] = SELF(PartyMember)->timer * 20;
     g_ScratchPad.cells.halves[2] = SELF(PartyMember)->screen_x.value;
     g_ScratchPad.cells.halves[3] = SELF(PartyMember)->screen_y.value;
-    setXY4(prim, g_ScratchPad.cells.halves[2] + FIXED_MUL(rsin(ANGLE_270), g_ScratchPad.cells.halves[0]), g_ScratchPad.cells.halves[3] + FIXED_MUL(rcos(ANGLE_270), g_ScratchPad.cells.halves[0]),
-           g_ScratchPad.cells.halves[2] + FIXED_MUL(rsin(ANGLE_180), g_ScratchPad.cells.halves[0]), g_ScratchPad.cells.halves[3] + FIXED_MUL(rcos(ANGLE_180), g_ScratchPad.cells.halves[0]),
-           g_ScratchPad.cells.halves[2] + FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]), g_ScratchPad.cells.halves[3] + FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]),
-           g_ScratchPad.cells.halves[2] + FIXED_MUL(rsin(ANGLE_90), g_ScratchPad.cells.halves[0]), g_ScratchPad.cells.halves[3] + FIXED_MUL(rcos(ANGLE_90), g_ScratchPad.cells.halves[0]));
+    setXY4(prim, g_ScratchPad.cells.halves[2] + FIXED_MUL(rsin(ANGLE_270), g_ScratchPad.cells.halves[0]),
+           g_ScratchPad.cells.halves[3] + FIXED_MUL(rcos(ANGLE_270), g_ScratchPad.cells.halves[0]),
+           g_ScratchPad.cells.halves[2] + FIXED_MUL(rsin(ANGLE_180), g_ScratchPad.cells.halves[0]),
+           g_ScratchPad.cells.halves[3] + FIXED_MUL(rcos(ANGLE_180), g_ScratchPad.cells.halves[0]),
+           g_ScratchPad.cells.halves[2] + FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]),
+           g_ScratchPad.cells.halves[3] + FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]),
+           g_ScratchPad.cells.halves[2] + FIXED_MUL(rsin(ANGLE_90), g_ScratchPad.cells.halves[0]),
+           g_ScratchPad.cells.halves[3] + FIXED_MUL(rcos(ANGLE_90), g_ScratchPad.cells.halves[0]));
     prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 832, 256);
     prim->clut  = GetClut(0, 506);
     setUVWH(prim, 1, 1, 30, 30);
@@ -303,10 +309,12 @@ MATCH static void BMagic_FirebreathMoteDrawFlare(void) {
         g_ScratchPadVectors[0].vy = 0;
         g_ScratchPadVectors[1].vx = g_ScratchPadVectors[2].vx;
         g_ScratchPadVectors[1].vy = g_ScratchPadVectors[2].vy;
-        setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.halves[0]), FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.halves[0]), 0);
+        setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.halves[0]),
+                  FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.halves[0]), 0);
         g_ScratchPadVectors[1].vz = 0;
         g_ScratchPadVectors[0].vz = 0;
-        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
+                      (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
         setRGB0(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[4]);
         setRGB1(prim, 1, 1, 1);
         setRGB2(prim, 1, 1, 1);
@@ -322,7 +330,9 @@ MATCH static void BMagic_FirebreathMoteDrawFlare(void) {
 #include "overlays/bmagic/shared/BMagic_AllocEffect.inc.c"
 
 /* D_801EEC1C */
-static const BMagicFirebreathMoteStepHandlers s_BMagicFirebreathMoteStepHandlers = {{BMagic_FirebreathMoteStart, BMagic_FirebreathMoteFlow, BMagic_FirebreathMoteFade}};
+static const BMagicFirebreathMoteStepHandlers s_BMagicFirebreathMoteStepHandlers = {
+    {BMagic_FirebreathMoteStart, BMagic_FirebreathMoteFlow, BMagic_FirebreathMoteFade}
+};
 
 /* D_801EFF34 */
 Callback g_BMagicEffectModeHandlers[2] = {BMagic_FirebreathUpdate, Effect_DispatchStep};

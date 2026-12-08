@@ -70,7 +70,7 @@ sees, nearest scope first: its own headers, the group's, then `include/`. Each r
 header and line, and the enum or prefix family; `--type` keeps one enum or one name prefix. Without
 `--image` it reads every tracked header. The value is written in hexadecimal, like the other verbs.
 
-Run `meson compile -C build/meson check-<image>` for every touched image afterwards.
+Run `cmake --build build/cmake --target check-<image>` for every touched image afterwards.
 """
 
 from __future__ import annotations

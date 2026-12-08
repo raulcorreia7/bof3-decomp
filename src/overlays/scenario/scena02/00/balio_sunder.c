@@ -211,7 +211,8 @@ MATCH void Scene_RunCabinAttack(void) {
         case 10:
             g_ScenarioState.sub_step = 0xB;
             SYS_SetFlag(g_SceneFlags, 0x1D);
-            Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_BALIO_SUNDER, TO_COORD(0x20), TO_COORD(0x11), AREA_ENTRY_MAP_LOADING);
+            Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_BALIO_SUNDER, TO_COORD(0x20), TO_COORD(0x11),
+                                   AREA_ENTRY_MAP_LOADING);
             break;
         case 11:
             UI_ModeSet(UI_MODE_SLOW_FADE_IN);
@@ -268,7 +269,8 @@ MATCH void Scene_RunCabinAttack(void) {
             SND_BGMPlay(0xD, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             g_ScenarioState.sub_step = 0x10;
             g_ScriptVars[0]          = 0x1E;
-            Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_BALIO_SUNDER, TO_COORD(0x22), TO_COORD(0x11), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
+            Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE_BALIO_SUNDER, TO_COORD(0x22), TO_COORD(0x11),
+                                   AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
             g_GamePrevSelection = 0xD;
             break;
         case 16:

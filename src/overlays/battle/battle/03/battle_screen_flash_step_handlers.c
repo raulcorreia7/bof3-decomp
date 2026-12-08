@@ -30,7 +30,8 @@ StepHandlers3 g_BattleScreenEffectModeStepHandlers = {
 /* 0x801D0F44 */
 /* D_801D0F44 */
 StepHandlers5 g_BattleAilmentActorStepHandlers = {
-    Battle_WaitAilment, Battle_StartAilmentActor, Battle_RestartAilmentActor, Battle_RunAilmentActor, Battle_WaitAilmentEffect,
+    Battle_WaitAilment,     Battle_StartAilmentActor, Battle_RestartAilmentActor,
+    Battle_RunAilmentActor, Battle_WaitAilmentEffect,
 };
 
 /* 0x801D0F58 */
@@ -42,13 +43,15 @@ StepHandlers5 g_BattleAilmentModeStepHandlers = {
 /* 0x801D0F6C */
 /* D_801D0F6C */
 StepHandlers5 g_BattleFormChangeStepHandlers = {
-    Battle_StartFormChange, Battle_WaitFormChange, Battle_StartCharacterLoad, Battle_RebuildFormBattler, Battle_EndFormChange,
+    Battle_StartFormChange,    Battle_WaitFormChange, Battle_StartCharacterLoad,
+    Battle_RebuildFormBattler, Battle_EndFormChange,
 };
 
 /* 0x801D0F80 */
 /* D_801D0F80 */
 ModeHandlers8 g_BattlePanelModeHandlers = {
-    Battle_UpdatePartyPanel, Battle_UpdateMenuRowsPanel, func_801E943C, func_801E94D0, Battle_UpdateEnemyPanel, Battle_UpdateMemberPanel, Battle_UpdateEventPanel, Battle_UpdateMessagePanel,
+    Battle_UpdatePartyPanel, Battle_UpdateMenuRowsPanel, func_801E943C,           func_801E94D0,
+    Battle_UpdateEnemyPanel, Battle_UpdateMemberPanel,   Battle_UpdateEventPanel, Battle_UpdateMessagePanel,
 };
 
 /* 0x801D0FA0 */

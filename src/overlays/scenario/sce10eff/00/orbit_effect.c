@@ -6,8 +6,10 @@ static void Scene_BandPart2OrbitFade(void);
 /* The state table Scene_UpdateEffectState dispatches through; the word after its last entry holds the work pointer Scene_EffectBegin publishes. */
 /* D_801D2708 */
 Callback g_SceneBandEffectStates[15] = {
-    Scene_BandPart0Update, Scene_BandPart1Update, Scene_BandPart2Update,    Scene_BandPart0Place, Scene_BandPart0Grow, Scene_BandPart0Wait,  Scene_BandPart0Fade,      Scene_BandPart1Place,
-    Scene_BandPart1Grow,   Scene_BandPart1Orbit,  Scene_BandPart1OrbitFade, Scene_BandPart2Place, Scene_BandPart2Grow, Scene_BandPart2Orbit, Scene_BandPart2OrbitFade,
+    Scene_BandPart0Update, Scene_BandPart1Update, Scene_BandPart2Update,    Scene_BandPart0Place,
+    Scene_BandPart0Grow,   Scene_BandPart0Wait,   Scene_BandPart0Fade,      Scene_BandPart1Place,
+    Scene_BandPart1Grow,   Scene_BandPart1Orbit,  Scene_BandPart1OrbitFade, Scene_BandPart2Place,
+    Scene_BandPart2Grow,   Scene_BandPart2Orbit,  Scene_BandPart2OrbitFade,
 };
 
 /* D_801D2744 */
@@ -132,7 +134,8 @@ MATCH void Scene_DrawBandGlow(void) {
         angle    = i << 9;
         prim->x2 = SELF(SceneBandEffect)->origin.x + FIXED_MUL(rsin(angle), *angle_ptr);
         prim->y2 = SELF(SceneBandEffect)->origin.y + FIXED_MUL(rcos(angle), *angle_ptr);
-        setRGB0(prim, SELF(SceneBandEffect)->band * 8, SELF(SceneBandEffect)->band * 8, SELF(SceneBandEffect)->band * 6);
+        setRGB0(prim, SELF(SceneBandEffect)->band * 8, SELF(SceneBandEffect)->band * 8,
+                SELF(SceneBandEffect)->band * 6);
         setRGB1(prim, 1, 1, 1);
         setRGB2(prim, 1, 1, 1);
         GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(POLY_G3));

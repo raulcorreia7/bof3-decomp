@@ -7,21 +7,24 @@
 
 /* Opcodes 0x00 to 0x0F of the actor script: flow control. */
 typedef enum ActorScriptFlow {
-    ACTOR_SCRIPT_FLOW_JUMP             = 1,  /* jump to the target; a labelled target seeks its label record */
-    ACTOR_SCRIPT_FLOW_LOOP             = 2,  /* args: [offset] [times]; jump back a counted number of times */
-    ACTOR_SCRIPT_FLOW_CALL_AREA_SCRIPT = 3,  /* args: [index]; call the area handler and take the task facing */
-    ACTOR_SCRIPT_FLOW_IF_VAR_EQUALS    = 4,  /* args: [value] [var] [then_lo] [then_hi] [else_lo] [else_hi]; branch on a script variable equal to the value */
-    ACTOR_SCRIPT_FLOW_IF_VARS_EQUAL    = 5,  /* args: [var] [var] ...; branch when two script variables are equal */
-    ACTOR_SCRIPT_FLOW_IF_VAR_LESS      = 6,  /* args: [value] [var] ...; branch when the variable is below the value */
-    ACTOR_SCRIPT_FLOW_IF_VARS_LESS     = 7,  /* args: [var] [var] ...; branch when the first variable is below the second */
-    ACTOR_SCRIPT_FLOW_IF_VAR_MASK      = 8,  /* args: [mask] [var] ...; branch when the variable has any mask bit */
-    ACTOR_SCRIPT_FLOW_IF_VARS_MASK     = 9,  /* args: [var] [var] ...; branch when the first variable has any bit of the second */
-    ACTOR_SCRIPT_FLOW_SKIP             = 10, /* skip the two-byte label record */
-    ACTOR_SCRIPT_FLOW_END              = 11, /* end the script: cursor to the start */
-    ACTOR_SCRIPT_FLOW_SHOW_BATTLERS    = 12, /* args: [show]; show or hide the party battlers */
-    ACTOR_SCRIPT_FLOW_SET_POSITION     = 13, /* args: [x] [x_half] [y] [y_half]; place the actor or the party */
-    ACTOR_SCRIPT_FLOW_RUN_SCRIPT       = 14, /* args: [script] [flags] [route] ...; start an actor script */
-    ACTOR_SCRIPT_FLOW_RUN_TALK_SCRIPT  = 15, /* args: [talk] [flags] [route] ...; start the script of the talk for the leading character */
+    ACTOR_SCRIPT_FLOW_JUMP             = 1, /* jump to the target; a labelled target seeks its label record */
+    ACTOR_SCRIPT_FLOW_LOOP             = 2, /* args: [offset] [times]; jump back a counted number of times */
+    ACTOR_SCRIPT_FLOW_CALL_AREA_SCRIPT = 3, /* args: [index]; call the area handler and take the task facing */
+    ACTOR_SCRIPT_FLOW_IF_VAR_EQUALS =
+        4, /* args: [value] [var] [then_lo] [then_hi] [else_lo] [else_hi]; branch on a script variable equal to the value */
+    ACTOR_SCRIPT_FLOW_IF_VARS_EQUAL = 5, /* args: [var] [var] ...; branch when two script variables are equal */
+    ACTOR_SCRIPT_FLOW_IF_VAR_LESS   = 6, /* args: [value] [var] ...; branch when the variable is below the value */
+    ACTOR_SCRIPT_FLOW_IF_VARS_LESS  = 7, /* args: [var] [var] ...; branch when the first variable is below the second */
+    ACTOR_SCRIPT_FLOW_IF_VAR_MASK   = 8, /* args: [mask] [var] ...; branch when the variable has any mask bit */
+    ACTOR_SCRIPT_FLOW_IF_VARS_MASK =
+        9, /* args: [var] [var] ...; branch when the first variable has any bit of the second */
+    ACTOR_SCRIPT_FLOW_SKIP          = 10, /* skip the two-byte label record */
+    ACTOR_SCRIPT_FLOW_END           = 11, /* end the script: cursor to the start */
+    ACTOR_SCRIPT_FLOW_SHOW_BATTLERS = 12, /* args: [show]; show or hide the party battlers */
+    ACTOR_SCRIPT_FLOW_SET_POSITION  = 13, /* args: [x] [x_half] [y] [y_half]; place the actor or the party */
+    ACTOR_SCRIPT_FLOW_RUN_SCRIPT    = 14, /* args: [script] [flags] [route] ...; start an actor script */
+    ACTOR_SCRIPT_FLOW_RUN_TALK_SCRIPT =
+        15, /* args: [talk] [flags] [route] ...; start the script of the talk for the leading character */
 } ActorScriptFlow;
 
 /* Opcodes 0x60 to 0x66 of the actor script table. */
@@ -44,19 +47,22 @@ typedef enum ActorScriptStage {
     ACTOR_SCRIPT_STAGE_SET_TARGET_POS      = 0x84, /* args: [sel] [type]; set SCRATCH_WORK to a position */
     ACTOR_SCRIPT_STAGE_CAMERA_SCROLL       = 0x85, /* advance the camera scroll to the held cell, ramp height */
     ACTOR_SCRIPT_STAGE_SET_RECORD_INDEX    = 0x86, /* args: [index]; pick the actor/game record, halt cursor */
-    ACTOR_SCRIPT_STAGE_TINT_DARK           = 0x87, /* tint-darken handler for the actor type (g_ScriptTintDarkenStepHandlers) */
-    ACTOR_SCRIPT_STAGE_TINT_LIGHT          = 0x88, /* tint-lighten handler for the actor type (g_ScriptTintLightenStepHandlers) */
-    ACTOR_SCRIPT_STAGE_START_XA            = 0x89, /* args: [xa_id_u16]; SND_XAStartStream */
-    ACTOR_SCRIPT_STAGE_SOUND_STUB          = 0x8A, /* args: [id_u16]; the empty sound stub func_80164020 */
-    ACTOR_SCRIPT_STAGE_WAIT_XA_IDLE        = 0x8B, /* wait while the XA stream is not idle */
-    ACTOR_SCRIPT_STAGE_SPAWN_AT            = 0x8C, /* args: [flag]; Actor_SpawnAt claims a slot at the actor */
+    ACTOR_SCRIPT_STAGE_TINT_DARK = 0x87, /* tint-darken handler for the actor type (g_ScriptTintDarkenStepHandlers) */
+    ACTOR_SCRIPT_STAGE_TINT_LIGHT =
+        0x88, /* tint-lighten handler for the actor type (g_ScriptTintLightenStepHandlers) */
+    ACTOR_SCRIPT_STAGE_START_XA     = 0x89, /* args: [xa_id_u16]; SND_XAStartStream */
+    ACTOR_SCRIPT_STAGE_SOUND_STUB   = 0x8A, /* args: [id_u16]; the empty sound stub func_80164020 */
+    ACTOR_SCRIPT_STAGE_WAIT_XA_IDLE = 0x8B, /* wait while the XA stream is not idle */
+    ACTOR_SCRIPT_STAGE_SPAWN_AT     = 0x8C, /* args: [flag]; Actor_SpawnAt claims a slot at the actor */
 } ActorScriptStage;
 
 /* Opcodes 0x90 to 0x9F of the actor script: spawn a helper actor. */
 typedef enum ActorScriptSpawn {
-    ACTOR_SCRIPT_SPAWN_CLAIM_AT_SCREEN_FIRST = 0x90, /* args: [dx] [dy]; Actor_ClaimSlot at the screen position; the opcode minus this is the helper type, 0 to 5 */
-    ACTOR_SCRIPT_SPAWN_AT_ACTOR_FIRST        = 0x98, /* args: [dx] [dy]; Actor_SpawnAt at the actor; the opcode minus this is the helper type, 0 to 5 */
-    ACTOR_SCRIPT_SPAWN_WAIT_ALIVE            = 0x9F, /* hold the cursor while the spawned actor is in use */
+    ACTOR_SCRIPT_SPAWN_CLAIM_AT_SCREEN_FIRST =
+        0x90, /* args: [dx] [dy]; Actor_ClaimSlot at the screen position; the opcode minus this is the helper type, 0 to 5 */
+    ACTOR_SCRIPT_SPAWN_AT_ACTOR_FIRST =
+        0x98, /* args: [dx] [dy]; Actor_SpawnAt at the actor; the opcode minus this is the helper type, 0 to 5 */
+    ACTOR_SCRIPT_SPAWN_WAIT_ALIVE = 0x9F, /* hold the cursor while the spawned actor is in use */
 } ActorScriptSpawn;
 
 /* Opcodes 0xB0 to 0xBE of the actor script: sound. */
@@ -78,18 +84,21 @@ typedef enum ActorScriptSound {
 
 /* Opcodes 0xC0 to 0xCE of the actor script: palette fade, scale, tint, turning. */
 typedef enum ActorScriptAppearance {
-    ACTOR_SCRIPT_APPEARANCE_START_PALETTE_FADE   = 0xC0, /* args: [r] [g] [b] [steps]; claim a palette fade for the actor */
-    ACTOR_SCRIPT_APPEARANCE_ADD_PALETTE_FADE     = 0xC1, /* args: [r] [g] [b]; raise the fade offset */
-    ACTOR_SCRIPT_APPEARANCE_SUB_PALETTE_FADE     = 0xC2, /* args: [r] [g] [b]; lower the fade offset */
-    ACTOR_SCRIPT_APPEARANCE_ADD_SCALE            = 0xC3, /* args: [mode] [x_hi] [x_lo] [y_hi] [y_lo]; grow the scale */
-    ACTOR_SCRIPT_APPEARANCE_SUB_SCALE            = 0xC4, /* args: [mode] [x_hi] [x_lo] [y_hi] [y_lo]; shrink the scale */
-    ACTOR_SCRIPT_APPEARANCE_SET_TRANSPARENCY     = 0xC5, /* args: [flags]; semi-transparent bit and blend mode */
-    ACTOR_SCRIPT_APPEARANCE_ADD_TINT             = 0xC6, /* args: [r] [g] [b]; raise the tint */
-    ACTOR_SCRIPT_APPEARANCE_ADD_SCALE_AND_MOVE   = 0xC7, /* args: scale x y, position x y z; grow and shift together */
-    ACTOR_SCRIPT_APPEARANCE_TURN_TO              = 0xC8, /* args: [facing] [dir]; turn one step toward the facing, repeat until reached */
-    ACTOR_SCRIPT_APPEARANCE_SET_UNK_2B           = 0xC9, /* args: [value]; store in the actor record */
-    ACTOR_SCRIPT_APPEARANCE_SET_UNK_94           = 0xCA, /* args: [value]; store in the current actor */
-    ACTOR_SCRIPT_APPEARANCE_SELECT_SCENE_SCRIPT  = 0xCB, /* args: [scene_hi] [scene_lo] [script] [flag]; select a scene record and its script */
+    ACTOR_SCRIPT_APPEARANCE_START_PALETTE_FADE =
+        0xC0, /* args: [r] [g] [b] [steps]; claim a palette fade for the actor */
+    ACTOR_SCRIPT_APPEARANCE_ADD_PALETTE_FADE   = 0xC1, /* args: [r] [g] [b]; raise the fade offset */
+    ACTOR_SCRIPT_APPEARANCE_SUB_PALETTE_FADE   = 0xC2, /* args: [r] [g] [b]; lower the fade offset */
+    ACTOR_SCRIPT_APPEARANCE_ADD_SCALE          = 0xC3, /* args: [mode] [x_hi] [x_lo] [y_hi] [y_lo]; grow the scale */
+    ACTOR_SCRIPT_APPEARANCE_SUB_SCALE          = 0xC4, /* args: [mode] [x_hi] [x_lo] [y_hi] [y_lo]; shrink the scale */
+    ACTOR_SCRIPT_APPEARANCE_SET_TRANSPARENCY   = 0xC5, /* args: [flags]; semi-transparent bit and blend mode */
+    ACTOR_SCRIPT_APPEARANCE_ADD_TINT           = 0xC6, /* args: [r] [g] [b]; raise the tint */
+    ACTOR_SCRIPT_APPEARANCE_ADD_SCALE_AND_MOVE = 0xC7, /* args: scale x y, position x y z; grow and shift together */
+    ACTOR_SCRIPT_APPEARANCE_TURN_TO =
+        0xC8, /* args: [facing] [dir]; turn one step toward the facing, repeat until reached */
+    ACTOR_SCRIPT_APPEARANCE_SET_UNK_2B = 0xC9, /* args: [value]; store in the actor record */
+    ACTOR_SCRIPT_APPEARANCE_SET_UNK_94 = 0xCA, /* args: [value]; store in the current actor */
+    ACTOR_SCRIPT_APPEARANCE_SELECT_SCENE_SCRIPT =
+        0xCB, /* args: [scene_hi] [scene_lo] [script] [flag]; select a scene record and its script */
     ACTOR_SCRIPT_APPEARANCE_WAIT_UNTIL_MOVE_ENDS = 0xCC, /* hold the cursor while the interaction is moving */
     ACTOR_SCRIPT_APPEARANCE_FREE_PALETTE_FADE    = 0xCD, /* release the actor palette fade */
     ACTOR_SCRIPT_APPEARANCE_TURN_TO_PARTY        = 0xCE, /* turn one step toward the party leader facing the actor */
@@ -97,38 +106,41 @@ typedef enum ActorScriptAppearance {
 
 /* Opcodes 0xD0 to 0xDF of the actor script: camera, waits, cell palette. */
 typedef enum ActorScriptWait {
-    ACTOR_SCRIPT_WAIT_SNAP_PARTY_TO_SCROLL      = 0xD0, /* put the party at the scroll target */
-    ACTOR_SCRIPT_WAIT_PLAY_CUE_ON_SCRIPT        = 0xD1, /* args: [cue_hi] [cue_lo] [pc] [index]; play a cue when the script reaches the record */
-    ACTOR_SCRIPT_WAIT_TOGGLE_ROUTE_STEP         = 0xD2, /* toggle the route-step option bit */
-    ACTOR_SCRIPT_WAIT_TOGGLE_NO_TARGET          = 0xD3, /* toggle the no-target option bit */
-    ACTOR_SCRIPT_WAIT_SET_PARTY_SLOT_MOVE       = 0xD4, /* args: three position deltas and a step count; move a party slot */
-    ACTOR_SCRIPT_WAIT_WAIT_PARTY_SLOT_MOVE      = 0xD5, /* hold while the party slot is moving */
-    ACTOR_SCRIPT_WAIT_TOGGLE_PARTY_SLOT         = 0xD6, /* toggle a party slot flag */
-    ACTOR_SCRIPT_WAIT_SET_UNK_06                = 0xD7, /* args: [value]; store in the interaction state */
-    ACTOR_SCRIPT_WAIT_UNLOCK_SCROLL             = 0xD8, /* clear the scroll lock */
-    ACTOR_SCRIPT_WAIT_WAIT_MESSAGE              = 0xD9, /* hold while a message request runs */
-    ACTOR_SCRIPT_WAIT_WAIT_WINDOW_EFFECT        = 0xDA, /* hold while the window effect is busy */
-    ACTOR_SCRIPT_WAIT_MOVE_AND_SET_CELL_PALETTE = 0xDB, /* apply the velocity, follow the height, then set the cell palette */
-    ACTOR_SCRIPT_WAIT_SET_CELL_PALETTE          = 0xDC, /* set the palette of the actor cell */
-    ACTOR_SCRIPT_WAIT_CLEAR_CELL_PALETTE        = 0xDD, /* clear the palette of the actor cell */
-    ACTOR_SCRIPT_WAIT_CALL_AREA_SCRIPT          = 0xDE, /* args: [index]; call the area handler */
-    ACTOR_SCRIPT_WAIT_WAIT_BATTLE               = 0xDF, /* hold while a battle request runs */
+    ACTOR_SCRIPT_WAIT_SNAP_PARTY_TO_SCROLL = 0xD0, /* put the party at the scroll target */
+    ACTOR_SCRIPT_WAIT_PLAY_CUE_ON_SCRIPT =
+        0xD1, /* args: [cue_hi] [cue_lo] [pc] [index]; play a cue when the script reaches the record */
+    ACTOR_SCRIPT_WAIT_TOGGLE_ROUTE_STEP    = 0xD2, /* toggle the route-step option bit */
+    ACTOR_SCRIPT_WAIT_TOGGLE_NO_TARGET     = 0xD3, /* toggle the no-target option bit */
+    ACTOR_SCRIPT_WAIT_SET_PARTY_SLOT_MOVE  = 0xD4, /* args: three position deltas and a step count; move a party slot */
+    ACTOR_SCRIPT_WAIT_WAIT_PARTY_SLOT_MOVE = 0xD5, /* hold while the party slot is moving */
+    ACTOR_SCRIPT_WAIT_TOGGLE_PARTY_SLOT    = 0xD6, /* toggle a party slot flag */
+    ACTOR_SCRIPT_WAIT_SET_UNK_06           = 0xD7, /* args: [value]; store in the interaction state */
+    ACTOR_SCRIPT_WAIT_UNLOCK_SCROLL        = 0xD8, /* clear the scroll lock */
+    ACTOR_SCRIPT_WAIT_WAIT_MESSAGE         = 0xD9, /* hold while a message request runs */
+    ACTOR_SCRIPT_WAIT_WAIT_WINDOW_EFFECT   = 0xDA, /* hold while the window effect is busy */
+    ACTOR_SCRIPT_WAIT_MOVE_AND_SET_CELL_PALETTE =
+        0xDB,                                    /* apply the velocity, follow the height, then set the cell palette */
+    ACTOR_SCRIPT_WAIT_SET_CELL_PALETTE   = 0xDC, /* set the palette of the actor cell */
+    ACTOR_SCRIPT_WAIT_CLEAR_CELL_PALETTE = 0xDD, /* clear the palette of the actor cell */
+    ACTOR_SCRIPT_WAIT_CALL_AREA_SCRIPT   = 0xDE, /* args: [index]; call the area handler */
+    ACTOR_SCRIPT_WAIT_WAIT_BATTLE        = 0xDF, /* hold while a battle request runs */
 } ActorScriptWait;
 
 /* Opcodes 0xE0 to 0xEF of the actor script: start and end scripts, actor flags. */
 typedef enum ActorScriptControl {
-    ACTOR_SCRIPT_CONTROL_START_FACING_PARTY     = 0xE0, /* args: [wait]; script of the facing opposite the leader, mark the interaction moving */
-    ACTOR_SCRIPT_CONTROL_START_SELECTED         = 0xE1, /* args: [script] [wait]; select the actor script and mark it pending */
-    ACTOR_SCRIPT_CONTROL_SET_WAIT               = 0xE2, /* args: [wait_hi] [wait_lo]; set the interaction wait */
-    ACTOR_SCRIPT_CONTROL_START_DIRECTION        = 0xE3, /* args: [wait]; start with the current direction */
-    ACTOR_SCRIPT_CONTROL_RELEASE_ROUTE          = 0xE4, /* release the route lock and the wait on the stream */
-    ACTOR_SCRIPT_CONTROL_END_SCRIPT             = 0xE5, /* end the script and restore the actor mode */
-    ACTOR_SCRIPT_CONTROL_CLEAR_ACTOR            = 0xE6, /* clear the actor header flags */
-    ACTOR_SCRIPT_CONTROL_SELECT_ROUTE           = 0xE7, /* args: [route]; select the scene route and stop moving */
-    ACTOR_SCRIPT_CONTROL_SET_UNK_04             = 0xE8, /* args: [value]; store in the interaction state */
-    ACTOR_SCRIPT_CONTROL_RUN_ACTOR              = 0xE9, /* args: seven bytes; run the actor along its route, hold until done */
-    ACTOR_SCRIPT_CONTROL_SET_TINT               = 0xEA, /* args: [r] [g] [b] [steps]; fade or set the actor tint */
-    ACTOR_SCRIPT_CONTROL_TOGGLE_HIDDEN          = 0xEB, /* toggle the hidden flag */
+    ACTOR_SCRIPT_CONTROL_START_FACING_PARTY =
+        0xE0, /* args: [wait]; script of the facing opposite the leader, mark the interaction moving */
+    ACTOR_SCRIPT_CONTROL_START_SELECTED = 0xE1, /* args: [script] [wait]; select the actor script and mark it pending */
+    ACTOR_SCRIPT_CONTROL_SET_WAIT       = 0xE2, /* args: [wait_hi] [wait_lo]; set the interaction wait */
+    ACTOR_SCRIPT_CONTROL_START_DIRECTION = 0xE3, /* args: [wait]; start with the current direction */
+    ACTOR_SCRIPT_CONTROL_RELEASE_ROUTE   = 0xE4, /* release the route lock and the wait on the stream */
+    ACTOR_SCRIPT_CONTROL_END_SCRIPT      = 0xE5, /* end the script and restore the actor mode */
+    ACTOR_SCRIPT_CONTROL_CLEAR_ACTOR     = 0xE6, /* clear the actor header flags */
+    ACTOR_SCRIPT_CONTROL_SELECT_ROUTE    = 0xE7, /* args: [route]; select the scene route and stop moving */
+    ACTOR_SCRIPT_CONTROL_SET_UNK_04      = 0xE8, /* args: [value]; store in the interaction state */
+    ACTOR_SCRIPT_CONTROL_RUN_ACTOR       = 0xE9, /* args: seven bytes; run the actor along its route, hold until done */
+    ACTOR_SCRIPT_CONTROL_SET_TINT        = 0xEA, /* args: [r] [g] [b] [steps]; fade or set the actor tint */
+    ACTOR_SCRIPT_CONTROL_TOGGLE_HIDDEN   = 0xEB, /* toggle the hidden flag */
     ACTOR_SCRIPT_CONTROL_TOGGLE_NO_SCRIPT_START = 0xEC, /* toggle the no-script-start option */
     ACTOR_SCRIPT_CONTROL_TOGGLE_ROUTE_LOCK      = 0xED, /* toggle the route-lock option */
     ACTOR_SCRIPT_CONTROL_TOGGLE_WAIT_STREAM     = 0xEE, /* toggle the wait-stream option */

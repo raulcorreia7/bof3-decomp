@@ -118,12 +118,14 @@ MATCH static void Scene_DrawLightPillar(u8 fade) {
         point[2] = SELF(Actor)->pos.z.fixed + TO_COORD(SELF(Actor)->screen_y);
         Camera_ProjectPoint(point, &outer);
 
-        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y), NULL);
+        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y),
+                    NULL);
         if ((u8)(i - 11) >= 17) {
             GFX_AddPrim(GFX_LAYER_UI, 12);
         }
         prim = GFX_BeginPolyG4(1);
-        setXY4(prim, last_inner.vx, last_inner.vy, last_outer.vx, last_outer.vy, inner.vx, inner.vy, outer.vx, outer.vy);
+        setXY4(prim, last_inner.vx, last_inner.vy, last_outer.vx, last_outer.vy, inner.vx, inner.vy, outer.vx,
+               outer.vy);
         color = (u32)(fade * (u8)shade) >> 8;
         setRGB0(prim, color, color, color);
         setRGB1(prim, color, color, color);
@@ -425,7 +427,8 @@ MATCH static void Scene_GlowProject(Vec2U16* out) {
     slot                    = SELF(Actor)->param.actor_slot;
     g_Actors[slot].screen_x = SELF(Actor)->screen_x;
     g_Actors[slot].screen_y = SELF(Actor)->screen_y;
-    setVector(&vec, (SELF(Actor)->pos.x.fixed >> 9) - AREA_CELL_ORIGIN, (SELF(Actor)->pos.y.fixed >> 9) - AREA_CELL_ORIGIN, -COORD_INT(SELF(Actor)->pos.z) / 2);
+    setVector(&vec, (SELF(Actor)->pos.x.fixed >> 9) - AREA_CELL_ORIGIN,
+              (SELF(Actor)->pos.y.fixed >> 9) - AREA_CELL_ORIGIN, -COORD_INT(SELF(Actor)->pos.z) / 2);
     SELF(Actor)->screen_depth = RotTransPers(&vec, (long*)out, &depth, &flag);
     out->x -= 12;
     out->y -= 37;
@@ -749,7 +752,8 @@ MATCH static void Scene_BandDrawLines(Coord* position, s32* step) {
     line4 = GFX_CURSOR(LINE_F4);
     SetLineF4(line4);
     SetSemiTrans(line4, 0);
-    setXY4(line4, screen[0].vx, screen[0].vy, screen[1].vx, screen[1].vy, screen[3].vx, screen[3].vy, screen[2].vx, screen[2].vy);
+    setXY4(line4, screen[0].vx, screen[0].vy, screen[1].vx, screen[1].vy, screen[3].vx, screen[3].vy, screen[2].vx,
+           screen[2].vy);
     setRGB0(line4, 0xFF, 0xFF, 0xFF);
     {
         Coord cell_x = {position[0].fixed};
@@ -931,7 +935,8 @@ MATCH static void Scene_BandDrawGlow(WorldPos* pos, s32* vx) {
     POLY_F4* poly;
     s32      point[3];
 
-    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y) & HALF_MASK, NULL);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1,
+                GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y) & HALF_MASK, NULL);
     {
         Coord cell_x = {pos->x.fixed};
         Coord cell_y = {pos->y.fixed};
@@ -1016,7 +1021,8 @@ MATCH void Scene_ModeEnterArea(void) {
         D_80147A8C += TO_COORD(12);
         Scene_SpawnActor(0x31, g_AreaCameraAngle.vx, g_AreaCameraAngle.vy, g_AreaCameraAngle.vz, 0xFF, 0);
     }
-    if (g_GameAreaId == AREA_ID_DRAGNIER_WORLD_MAP && SYS_TestFlag(g_SceneFlags, 0xA) && !SYS_TestFlag(g_SceneFlags, 0xB)) {
+    if (g_GameAreaId == AREA_ID_DRAGNIER_WORLD_MAP && SYS_TestFlag(g_SceneFlags, 0xA) &&
+        !SYS_TestFlag(g_SceneFlags, 0xB)) {
         g_AreaCameraOffsetZ      = 0x5DC;
         g_AreaCameraRefreshCount = 2;
     }
@@ -1079,7 +1085,8 @@ MATCH void Scene_ModeEnterArea(void) {
             Scene_BeginSampleFight(8);
         }
     }
-    if (g_GameAreaId == AREA_ID_BOSS_LOOKALIKE_SAMPLE_10_11_12 && g_GameCellType == 0 && !SYS_TestFlag(g_SceneFlags, 0x2F)) {
+    if (g_GameAreaId == AREA_ID_BOSS_LOOKALIKE_SAMPLE_10_11_12 && g_GameCellType == 0 &&
+        !SYS_TestFlag(g_SceneFlags, 0x2F)) {
         Scene_BeginSampleFight(9);
     }
     if (g_GameAreaId == AREA_ID_EDEN_TEEPO_FIGHT && SYS_TestFlag(g_SceneFlags, 0x12)) {
@@ -1120,7 +1127,8 @@ MATCH void Scene_ModeEnterArea(void) {
             }
         }
     }
-    if (g_GameAreaId == AREA_ID_DESERT_OF_DEATH_MAP && SYS_TestFlag(g_SaveData.scene_flag_rows[SCENARIO_DESERT_OF_DEATH], DESERT_FLAG_INTRO)) {
+    if (g_GameAreaId == AREA_ID_DESERT_OF_DEATH_MAP &&
+        SYS_TestFlag(g_SaveData.scene_flag_rows[SCENARIO_DESERT_OF_DEATH], DESERT_FLAG_INTRO)) {
         g_SpawnedActors[0].header.flags |= ACTOR_FLAG_HIDDEN;
     }
     if (g_GameAreaId == AREA_ID_MYRIA_STATION_MYRIA_FIGHT) {
@@ -1184,7 +1192,8 @@ MATCH void Scene_BeginSampleFight(u8 point) {
 #include "overlays/scenario/shared/Scene_SpawnActor.inc.c"
 
 /* func_801FA854 */
-MATCH bool Scene_SpawnActor(u8 type, s16 angle_x, s16 angle_y, s16 angle_z, u8 layer, s32 vx){SCENE_SPAWN_ACTOR(g_SceneActorSlot)}
+MATCH bool Scene_SpawnActor(u8 type, s16 angle_x, s16 angle_y, s16 angle_z, u8 layer,
+                            s32 vx){SCENE_SPAWN_ACTOR(g_SceneActorSlot)}
 
 /* func_801FA998 */
 MATCH void Scene_ModeRun(void) {
@@ -1210,7 +1219,8 @@ MATCH void Scene_RunDesertGuide(void) {
                 u8* flags;
 
                 SYS_SetFlag(g_SaveData.scene_flag_rows[SCENARIO_DESERT_OF_DEATH], DESERT_FLAG_INTRO);
-                Game_RequestAreaChange(AREA_ID_DESERT_OF_DEATH_MAP, TO_COORD(0x1000), TO_COORD(0x1400), FACING_UP_RIGHT);
+                Game_RequestAreaChange(AREA_ID_DESERT_OF_DEATH_MAP, TO_COORD(0x1000), TO_COORD(0x1400),
+                                       FACING_UP_RIGHT);
                 flags                          = &g_ScenarioState.flags_01;
                 g_SaveData.return_point.facing = FACING_UP_RIGHT;
                 g_SaveData.desert.clock        = 0;
@@ -1256,7 +1266,8 @@ MATCH void Scene_RunDesertGuide(void) {
 
                 Game_ClearScriptActive();
                 SYS_ClearFlag(g_SaveData.scene_flag_rows[SCENARIO_DESERT_OF_DEATH], DESERT_FLAG_INTRO);
-                Game_RequestAreaChange(AREA_ID_DESERT_ENTRANCE_CAMP, 0x1A8000, 0x1C0000, AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
+                Game_RequestAreaChange(AREA_ID_DESERT_ENTRANCE_CAMP, 0x1A8000, 0x1C0000,
+                                       AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
                 flags                    = &g_ScenarioState.flags_01;
                 g_ScenarioState.step     = 0;
                 g_ScenarioState.sub_step = 0;
@@ -1271,11 +1282,13 @@ MATCH void Scene_RunDesertGuide(void) {
                 if (g_ScenarioState.sub_step == 20) {
                     SYS_ClearFlag(g_SaveData.scene_event_flags, 0x77);
                     g_SaveData.return_point.pending = 0;
-                    Game_RequestAreaChange(AREA_ID_DESERT_ENTRANCE_CAMP, 0x1A8000, 0x1C0000, AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
+                    Game_RequestAreaChange(AREA_ID_DESERT_ENTRANCE_CAMP, 0x1A8000, 0x1C0000,
+                                           AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
                 } else {
                     SYS_SetFlag(g_SaveData.scene_flag_rows[SCENARIO_DESERT_OF_DEATH], 2);
                     SYS_SetFlag(g_SaveData.scene_flag_rows[SCENARIO_DESERT_OF_DEATH], 3);
-                    Game_RequestAreaChange(AREA_ID_DESERT_ENTRANCE_CAMP, 0x1A8000, 0x1C0000, AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
+                    Game_RequestAreaChange(AREA_ID_DESERT_ENTRANCE_CAMP, 0x1A8000, 0x1C0000,
+                                           AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
                     g_GameEntryMode = GAME_NONE;
                 }
                 SYS_SetFlag(g_SaveData.scene_event_flags, 0x8A);
@@ -1457,7 +1470,8 @@ MATCH void Scene_RunStationVisions(void) {
             break;
         case 24:
             SYS_SetFlag(g_SceneFlags, 2);
-            Game_RequestAreaChange(AREA_ID_URKAN_TAPA_WORLD_MAP, 0x3E0000, 0x210000, AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
+            Game_RequestAreaChange(AREA_ID_URKAN_TAPA_WORLD_MAP, 0x3E0000, 0x210000,
+                                   AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
             g_GameEntryMode          = GAME_NONE;
             g_GameRequestType        = 0xFF;
             g_GamePrevSelection      = 0x8E;
@@ -1474,7 +1488,8 @@ MATCH void Scene_RunStationVisions(void) {
             break;
         case 26:
             if (g_ScriptVars[0] == 5) {
-                Game_RequestAreaChange(AREA_ID_MYRIA_STATION_MYRIA_ROOM, 0x440000, 0x38000, AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
+                Game_RequestAreaChange(AREA_ID_MYRIA_STATION_MYRIA_ROOM, 0x440000, 0x38000,
+                                       AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
                 g_GameEntryMode          = 0;
                 g_ScenarioState.sub_step = 0x1B;
             }
@@ -1517,7 +1532,8 @@ MATCH void Scene_RunStationVisions(void) {
             break;
         case 42:
             if (g_ScriptVars[0] == 0xE) {
-                Game_RequestAreaChange(AREA_ID_MYRIA_STATION_MYRIA_ROOM, 0x250000, 0x3A0000, AREA_ENTRY_MAP_LOADING | FACING_DOWN);
+                Game_RequestAreaChange(AREA_ID_MYRIA_STATION_MYRIA_ROOM, 0x250000, 0x3A0000,
+                                       AREA_ENTRY_MAP_LOADING | FACING_DOWN);
                 g_ScenarioState.sub_step = 0x2B;
             }
             break;
@@ -1547,7 +1563,8 @@ MATCH void Scene_RunStationVisions(void) {
             if (g_ScriptVars[0] == 2) {
                 Game_ClearScriptActive();
                 SYS_SetFlag(g_SceneFlags, 8);
-                Game_RequestAreaChange(AREA_ID_MYRIA_STATION_MYRIA_ROOM, 0xA0000, 0x78000, AREA_ENTRY_MAP_LOADING | FACING_DOWN_LEFT);
+                Game_RequestAreaChange(AREA_ID_MYRIA_STATION_MYRIA_ROOM, 0xA0000, 0x78000,
+                                       AREA_ENTRY_MAP_LOADING | FACING_DOWN_LEFT);
                 g_ScenarioState.step     = 0;
                 g_ScenarioState.sub_step = 0;
             }
@@ -1582,15 +1599,19 @@ MATCH void Scene_RunStationVisions(void) {
 }
 
 /* D_801FE57C */
-Callback g_SceneEntityDispatch[5] = {Scene_InitTaskArea, Scene_LightPillarGrow, Scene_LightPillarHold, Scene_LightPillarFade, Scene_LightPillarEnd};
+Callback g_SceneEntityDispatch[5] = {Scene_InitTaskArea, Scene_LightPillarGrow, Scene_LightPillarHold,
+                                     Scene_LightPillarFade, Scene_LightPillarEnd};
 
 /* D_801FE590 */
-Callback g_SceneActorModeHandlers[4] = {Scene_DarkenStart, Scene_DarkenRun, Scene_TintFadeOutStep, Scene_ModeIdle_801F79BC};
+Callback g_SceneActorModeHandlers[4] = {Scene_DarkenStart, Scene_DarkenRun, Scene_TintFadeOutStep,
+                                        Scene_ModeIdle_801F79BC};
 /* D_801FE5A0 */
 Callback g_GlowModeHandlers[4]       = {Scene_GlowStart, Scene_GlowFollow, Scene_GlowFadeIn, Scene_GlowFadeOut};
 /* D_801FE5B0 */
-Callback g_PartyDarkenHandlers[4]    = {Scene_PartySetup, Scene_TintFadeInStep, Scene_DarkenPartyRun, Scene_DarkenPartyEnd};
+Callback g_PartyDarkenHandlers[4]    = {Scene_PartySetup, Scene_TintFadeInStep, Scene_DarkenPartyRun,
+                                        Scene_DarkenPartyEnd};
 /* D_801FE5C0 */
 Callback g_MyriaDarkenHandlers[3]    = {Scene_MyriaDarkenStart, Scene_MyriaDarkenGrow, Scene_MyriaDarkenHold};
 /* D_801FE5CC */
-Callback g_BandModeHandlers[7]       = {Scene_BandStart, Scene_BandGrow, Scene_BandFlash, Scene_BandHold, Scene_BandClose, Scene_BandShrink, Scene_ClearActor};
+Callback g_BandModeHandlers[7]       = {Scene_BandStart, Scene_BandGrow,   Scene_BandFlash, Scene_BandHold,
+                                        Scene_BandClose, Scene_BandShrink, Scene_ClearActor};

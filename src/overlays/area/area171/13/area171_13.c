@@ -38,7 +38,8 @@ MATCH void Area_StartEntryCell(void) {
 
     actor = SELF(Actor);
     if (abs(g_Game.members[0].pos.x.fixed - (TO_COORD(COORD_INT(actor->pos.x) + 1) | COORD_HALF)) <= COORD_HALF) {
-        if (abs(g_Game.members[0].pos.y.fixed - TO_COORD(COORD_INT(actor->pos.y))) <= TO_COORD(1) || abs(g_Game.members[0].pos.y.fixed - TO_COORD(COORD_INT(actor->pos.y) + 1)) <= TO_COORD(1)) {
+        if (abs(g_Game.members[0].pos.y.fixed - TO_COORD(COORD_INT(actor->pos.y))) <= TO_COORD(1) ||
+            abs(g_Game.members[0].pos.y.fixed - TO_COORD(COORD_INT(actor->pos.y) + 1)) <= TO_COORD(1)) {
             actor->screen_y    = 0xC0;
             actor->header.step = 3;
         }
@@ -49,7 +50,8 @@ MATCH void Area_StartEntryCell(void) {
 
 /* func_801F2E1C */
 MATCH void Area_PlantDoorWait(void) {
-    if (abs(g_Game.members[0].pos.x.fixed - (TO_COORD((s32)COORD_INT(SELF(Actor)->pos.x) + 1) | COORD_HALF)) <= COORD_HALF) {
+    if (abs(g_Game.members[0].pos.x.fixed - (TO_COORD((s32)COORD_INT(SELF(Actor)->pos.x) + 1) | COORD_HALF)) <=
+        COORD_HALF) {
         if (abs(g_Game.members[0].pos.y.fixed - TO_COORD((s32)COORD_INT(SELF(Actor)->pos.y))) <= TO_COORD(1) ||
             abs(g_Game.members[0].pos.y.fixed - TO_COORD((s32)COORD_INT(SELF(Actor)->pos.y) + 1)) <= TO_COORD(1)) {
             if (g_GameStateIndex == GAME_REQUEST_IDLE) {
@@ -157,9 +159,11 @@ MATCH static void Area_DrawEntryCellQuads(s32 sample_ground) {
             y                         = g_ScratchPadVectors[1].vx;
             y += 0x4000;
             y <<= 9;
-            far_row                   = g_ScratchPadVectors[1].vy;
-            g_ScratchPadVectors[1].vz = -Area_HeightSample(y, (far_row + 0x4000) << 9) / 2 - COORD_INT(SELF(Actor)->pos.z) - 0x180;
-            g_ScratchPadVectors[3].vz = -Area_HeightSample(y, (far_row + 0x4000) << 9) / 2 - COORD_INT(SELF(Actor)->pos.z);
+            far_row = g_ScratchPadVectors[1].vy;
+            g_ScratchPadVectors[1].vz =
+                -Area_HeightSample(y, (far_row + 0x4000) << 9) / 2 - COORD_INT(SELF(Actor)->pos.z) - 0x180;
+            g_ScratchPadVectors[3].vz =
+                -Area_HeightSample(y, (far_row + 0x4000) << 9) / 2 - COORD_INT(SELF(Actor)->pos.z);
         } else {
             g_ScratchPadVectors[0].vz = g_ScratchPadVectors[1].vz = SELF(Actor)->sort_key - 0x180;
             g_ScratchPadVectors[2].vz = g_ScratchPadVectors[3].vz = SELF(Actor)->sort_key;
@@ -168,7 +172,8 @@ MATCH static void Area_DrawEntryCellQuads(s32 sample_ground) {
         xy1 = &prim->x1;
         xy2 = &prim->x2;
         xy3 = &prim->x3;
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], xy0, xy1, xy2, xy3, &depth, &flag);
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], xy0, xy1, xy2, xy3, &depth, &flag);
         Area_ApplyTileToQuad((SELF(Actor)->vel.x | (0x169 << 16)) | (0x130 - i), prim, 1);
         GFX_AddPrim(GFX_LAYER_FIELD_SCENE, sizeof(POLY_FT4));
     }

@@ -14,7 +14,8 @@ MATCH void Scene_CaerXhanLiftRun(void) {
         case 0:
             g_ScriptVars[0] = 0;
             SYS_SetFlag(g_SceneFlags, 0x10);
-            Game_RequestAreaChange(AREA_ID_CAER_XHAN_LIFT_AREA, TO_COORD(24), TO_COORD_HALF(38), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
+            Game_RequestAreaChange(AREA_ID_CAER_XHAN_LIFT_AREA, TO_COORD(24), TO_COORD_HALF(38),
+                                   AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
             g_ScenarioState.sub_step = 1;
             break;
         case 1:
@@ -59,7 +60,8 @@ MATCH void Scene_CaerXhanLiftRun(void) {
             break;
         case 14:
             SYS_SetFlag(g_SaveData.scene_event_flags, 0x46);
-            Game_RequestAreaChange(AREA_ID_CAER_XHAN_LIFT_RIDE, TO_COORD(28), TO_COORD(12), AREA_ENTRY_MAP_LOADING | FACING_UP_LEFT);
+            Game_RequestAreaChange(AREA_ID_CAER_XHAN_LIFT_RIDE, TO_COORD(28), TO_COORD(12),
+                                   AREA_ENTRY_MAP_LOADING | FACING_UP_LEFT);
             g_GameEntryMode          = GAME_NONE;
             g_GameRequestType        = GAME_NONE;
             g_GamePrevSelection      = 0x27;

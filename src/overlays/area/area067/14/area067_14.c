@@ -270,7 +270,8 @@ MATCH static void Area_RippleDrawRings(AreaRippleQuad* quad) {
             prim = GFX_CURSOR(POLY_G4);
             SetPolyG4(prim);
             PSX_SET_SEMI_TRANSPARENT(prim);
-            setXY2(prim, quad->x + FIXED_MUL(ring, rcos(angle)), quad->y + ((ring * rsin(angle)) >> 13), quad->x + FIXED_MUL(next, rcos(next_angle)), quad->y + ((next * rsin(next_angle)) >> 13));
+            setXY2(prim, quad->x + FIXED_MUL(ring, rcos(angle)), quad->y + ((ring * rsin(angle)) >> 13),
+                   quad->x + FIXED_MUL(next, rcos(next_angle)), quad->y + ((next * rsin(next_angle)) >> 13));
             angle += 0x100;
             prim->x2 = quad->x + FIXED_MUL(ring, rcos(angle));
             prim->y2 = quad->y + ((ring * rsin(angle)) >> 13);
@@ -664,5 +665,6 @@ MATCH static void Area_StartGeneFoundEvent(void) {
 
 /* D_801F4624 */
 Callback g_AreaModeHandlers[] = {
-    Area_RippleStart, Area_RippleSpin, Area_RipplePause, Area_RippleOpen, Area_RipplePour, Area_RippleClose, Area_RippleLift, Area_RippleEnd,
+    Area_RippleStart, Area_RippleSpin,  Area_RipplePause, Area_RippleOpen,
+    Area_RipplePour,  Area_RippleClose, Area_RippleLift,  Area_RippleEnd,
 };

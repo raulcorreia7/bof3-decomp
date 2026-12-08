@@ -59,7 +59,8 @@ MATCH s32 Menu_Ability_RestoreHPByInt40Party(s32 character_index, s32 intelligen
     updated = 0;
     index   = 0;
     for (; index < Party_CountOrder(PARTY_ORDER_FIELD); index++) {
-        amount = (((g_SaveData.characters[character_index & BYTE_MASK].stats.intelligence + 0x64) * 0x28) / PERCENT_FULL);
+        amount =
+            (((g_SaveData.characters[character_index & BYTE_MASK].stats.intelligence + 0x64) * 0x28) / PERCENT_FULL);
         updated |= Char_HPRestore(g_Game.members[index].character_index, amount, slot_count & BYTE_MASK);
     }
     result = 4;
@@ -88,8 +89,11 @@ MATCH s32 Menu_Ability_RestoreHPByInt120Party(s32 caster_index, s32 target_index
             break;
         }
         i++;
-        found |= Char_HPRestore(g_Game.members[index].character_index, ((g_SaveData.characters[caster_index & BYTE_MASK].stats.intelligence + 0x64) * 0x78 / PERCENT_FULL) & HALF_MASK,
-                                use_battle_copy & BYTE_MASK);
+        found |= Char_HPRestore(
+            g_Game.members[index].character_index,
+            ((g_SaveData.characters[caster_index & BYTE_MASK].stats.intelligence + 0x64) * 0x78 / PERCENT_FULL) &
+                HALF_MASK,
+            use_battle_copy & BYTE_MASK);
     }
     result = 4;
     if (found & BYTE_MASK) {
@@ -179,7 +183,8 @@ MATCH s32 Menu_Ability_Use(s32 character_index, s32 target_index, s32 ability_id
     }
 
     character = character_index & BYTE_MASK;
-    ability   = g_MenuAbilityUseHandlers[cost & BYTE_MASK](character, target_index & BYTE_MASK, use_battle_record & BYTE_MASK);
+    ability =
+        g_MenuAbilityUseHandlers[cost & BYTE_MASK](character, target_index & BYTE_MASK, use_battle_record & BYTE_MASK);
     if ((ability & BYTE_MASK) == 1 || (ability & BYTE_MASK) == 5) {
         record->ap -= Char_AbilityGetCost(character, ability_id & BYTE_MASK, 0) & BYTE_MASK;
     }

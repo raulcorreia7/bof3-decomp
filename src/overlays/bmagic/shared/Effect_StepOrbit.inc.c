@@ -3,9 +3,11 @@
 MATCH static void Effect_StepOrbit(void) {
     u8 timer;
 
-    g_BMagicOrbit->angle       = (g_BMagicOrbit->angle + 0x40) & 0xFFF;
-    g_BMagicOrbit->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + rsin(g_BMagicOrbit->angle) * g_BMagicOrbit->radius;
-    g_BMagicOrbit->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + rcos((s16)g_BMagicOrbit->angle) * g_BMagicOrbit->radius;
+    g_BMagicOrbit->angle = (g_BMagicOrbit->angle + 0x40) & 0xFFF;
+    g_BMagicOrbit->pos.x.fixed =
+        g_BattleEffectBattler->pos.x.fixed + rsin(g_BMagicOrbit->angle) * g_BMagicOrbit->radius;
+    g_BMagicOrbit->pos.y.fixed =
+        g_BattleEffectBattler->pos.y.fixed + rcos((s16)g_BMagicOrbit->angle) * g_BMagicOrbit->radius;
     g_BMagicOrbit->unk_0B++;
     if (g_BMagicOrbit->timer_05 < 12) {
         g_BMagicOrbit->timer_05++;

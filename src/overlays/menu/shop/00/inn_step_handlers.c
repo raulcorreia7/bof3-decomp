@@ -7,40 +7,46 @@ Callback g_InnSubStepHandlers[INN_STEP_COUNT] = {
 
 /* D_801E52D8 */
 Callback g_InnMenuStepHandlers[INN_MENU_STATE_COUNT] = {
-    Menu_InnMenuHeaderIn, Menu_InnMenuAskStay, Menu_InnMenuChoiceIn, Menu_InnMenuChooseStay, Menu_InnMenuNoMoney, Menu_InnMenuChoiceOut,
+    Menu_InnMenuHeaderIn,   Menu_InnMenuAskStay, Menu_InnMenuChoiceIn,
+    Menu_InnMenuChooseStay, Menu_InnMenuNoMoney, Menu_InnMenuChoiceOut,
 };
 
 /* D_801E52F0 */
 Callback g_InnRestStepHandlers[INN_REST_STATE_COUNT] = {
-    Menu_InnRestFadeOut, Menu_InnRestWaitFade, Menu_InnRestPlayJingle, Menu_InnRestWaitJingle, Menu_InnRestAskSave, Menu_InnRestWaitSaveAnswer, Menu_InnRestEnd,
+    Menu_InnRestFadeOut, Menu_InnRestWaitFade,       Menu_InnRestPlayJingle, Menu_InnRestWaitJingle,
+    Menu_InnRestAskSave, Menu_InnRestWaitSaveAnswer, Menu_InnRestEnd,
 };
 
 /* D_801E530C */
 Callback g_SaveStepHandlers[SAVE_STATE_COUNT] = {
-    Menu_SaveBegin,      Menu_SaveWaitCardCheck, Menu_SaveCheckCards,       Menu_SavePortTabsIn,    Menu_SaveChoosePort, Menu_SaveScanPort,     Menu_SavePortTabsOut,
-    Menu_SaveSlotsIn,    Menu_SaveChooseSlot,    Menu_SaveConfirmOverwrite, Menu_SaveOverwriteSlot, Menu_SaveSlotsOut,   Menu_SaveReportResult, Menu_SaveConfirmCreate,
-    Menu_SaveCreateSlot, Menu_SaveAskFormat,     Menu_SaveConfirmFormat,    Menu_SaveFormatCard,    Menu_SaveAskNext,    Menu_SaveWaitMessage,  Menu_SaveWaitAnswer,
+    Menu_SaveBegin,         Menu_SaveWaitCardCheck,    Menu_SaveCheckCards,    Menu_SavePortTabsIn,
+    Menu_SaveChoosePort,    Menu_SaveScanPort,         Menu_SavePortTabsOut,   Menu_SaveSlotsIn,
+    Menu_SaveChooseSlot,    Menu_SaveConfirmOverwrite, Menu_SaveOverwriteSlot, Menu_SaveSlotsOut,
+    Menu_SaveReportResult,  Menu_SaveConfirmCreate,    Menu_SaveCreateSlot,    Menu_SaveAskFormat,
+    Menu_SaveConfirmFormat, Menu_SaveFormatCard,       Menu_SaveAskNext,       Menu_SaveWaitMessage,
+    Menu_SaveWaitAnswer,
 };
 
 /* D_801E5360 */
 Callback g_ShopCampRestSubStepHandlers[SHOP_STEP10_COUNT] = {
-    Shop_CampRestPauseMusic, Shop_CampRestRestoreArea, Shop_CampRestPlayJingle, Shop_CampRestWaitJingle, Shop_CampRestWaitFade, Shop_CampRestDone, Shop_CampRestWaitMessage,
+    Shop_CampRestPauseMusic, Shop_CampRestRestoreArea, Shop_CampRestPlayJingle,  Shop_CampRestWaitJingle,
+    Shop_CampRestWaitFade,   Shop_CampRestDone,        Shop_CampRestWaitMessage,
 };
 
 ShopCampSpawnPos D_801E537C[3][3] = {
     {
-        {0x003D0000, 0x000E0000, 0x01000000, 0},
-        {0x003E0000, 0x000C0000, 0x01000000, 0},
-        {0x003C0000, 0x000C0000, 0x01000000, 0},
-    },
+     {0x003D0000, 0x000E0000, 0x01000000, 0},
+     {0x003E0000, 0x000C0000, 0x01000000, 0},
+     {0x003C0000, 0x000C0000, 0x01000000, 0},
+     },
     {
-        {0x00328000, 0x002C0000, 0x01800000, 0},
-        {0x00348000, 0x002B0000, 0x01800000, 0},
-        {0x00348000, 0x002D0000, 0x01800000, 0},
-    },
+     {0x00328000, 0x002C0000, 0x01800000, 0},
+     {0x00348000, 0x002B0000, 0x01800000, 0},
+     {0x00348000, 0x002D0000, 0x01800000, 0},
+     },
     {
-        {0x00480000, 0x000E0000, 0x01000000, 0},
-        {0x00490000, 0x000C0000, 0x01000000, 0},
-        {0x00470000, 0x000C0000, 0x01000000, 0},
-    },
+     {0x00480000, 0x000E0000, 0x01000000, 0},
+     {0x00490000, 0x000C0000, 0x01000000, 0},
+     {0x00470000, 0x000C0000, 0x01000000, 0},
+     },
 };

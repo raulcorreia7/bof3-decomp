@@ -101,15 +101,16 @@ ASSERT_SIZE(UITextCursorState, 0x0A);
 #define MENU_HEADER_SHORT_WIDTH 72
 
 /* Draw the menu header bar at its resting row in the player's window style. */
-#define MENU_DRAW_HEADER()      Menu_DrawHeaderBar(MENU_HEADER_X, MENU_HEADER_Y, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle)
+#define MENU_DRAW_HEADER()                                                                                 \
+    Menu_DrawHeaderBar(MENU_HEADER_X, MENU_HEADER_Y, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_WindowStyle)
 
 /* Where the shop and save screens put their prompt line, the Zenny window and the save slot list. */
-#define MENU_PROMPT_X           28
-#define MENU_PROMPT_Y           22
-#define MENU_ZENNY_WINDOW_X     98
-#define MENU_ZENNY_WINDOW_Y     40
-#define SAVE_SLOTS_X            32
-#define SAVE_SLOTS_Y            48
+#define MENU_PROMPT_X       28
+#define MENU_PROMPT_Y       22
+#define MENU_ZENNY_WINDOW_X 98
+#define MENU_ZENNY_WINDOW_Y 40
+#define SAVE_SLOTS_X        32
+#define SAVE_SLOTS_Y        48
 
 /* The rows of the equip stat window, top to bottom. */
 typedef enum EquipStatRow {
@@ -202,7 +203,8 @@ typedef enum AreaDrawFlags {
     AREA_DRAW_CELL_LAYERS             = 1 << 2,
     AREA_DRAW_APPEND_ACTOR_PRIMITIVES = 1 << 3,
     AREA_DRAW_APPEND_AREA_PRIMITIVES  = 1 << 4,
-    AREA_DRAW_ALL_FLAGS               = AREA_DRAW_SORTED_RECORDS | AREA_DRAW_NEGATIVE_DEPTH | AREA_DRAW_CELL_LAYERS | AREA_DRAW_APPEND_ACTOR_PRIMITIVES | AREA_DRAW_APPEND_AREA_PRIMITIVES,
+    AREA_DRAW_ALL_FLAGS               = AREA_DRAW_SORTED_RECORDS | AREA_DRAW_NEGATIVE_DEPTH | AREA_DRAW_CELL_LAYERS |
+        AREA_DRAW_APPEND_ACTOR_PRIMITIVES | AREA_DRAW_APPEND_AREA_PRIMITIVES,
 } AreaDrawFlags;
 
 /* The frontend channel word g_UIWindowChannel: the window script machine, the selection passes and the shop/start overlays share it. */
@@ -227,7 +229,7 @@ typedef enum GameRequest {
     GAME_REQUEST_AREA_CHANGE  = 5, /* state 1 */
     GAME_REQUEST_SHOP         = 6, /* state 7 */
     GAME_REQUEST_ABILITY_MENU = 7, /* state 9; scena06 writes it */
-    GAME_REQUEST_SHISU        = 8, /* state 10; scena11 Scene_ParchPart1Run writes it (script var 0 at 7, and its step 11) */
+    GAME_REQUEST_SHISU = 8, /* state 10; scena11 Scene_ParchPart1Run writes it (script var 0 at 7, and its step 11) */
     GAME_REQUEST_SCENE_CAMERA = 9, /* state 11 */
 } GameRequest;
 

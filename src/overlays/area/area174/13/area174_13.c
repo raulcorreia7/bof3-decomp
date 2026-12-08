@@ -5,8 +5,8 @@ static void      Area_MyriaRoomClearParticles(void);
 static AreaShot* Area_MyriaRoomFindParticle(void);
 static void      Area_MyriaRoomInitParticle(AreaShot* shot);
 static u8        Area_UpdateShots(void);
-static void      Area_MyriaRoomDrawBurst(s32* pos, s16 radius_x, s16 radius_y, u16 rotation, u8 center_shade, u8 rim_shade);
-static u16       Area_MyriaRoomScreenAngle(s32* from, s32* to);
+static void Area_MyriaRoomDrawBurst(s32* pos, s16 radius_x, s16 radius_y, u16 rotation, u8 center_shade, u8 rim_shade);
+static u16  Area_MyriaRoomScreenAngle(s32* from, s32* to);
 
 /* func_801F2C04 */
 MATCH static void Area_MyriaRoomParticlesUpdate(void) {
@@ -139,7 +139,8 @@ MATCH static u8 Area_UpdateShots(void) {
 /* Draws a shot's ground ring: sixteen Gouraud wedges around the projected point, each
  * corner on the ellipse the two radii span, rotated by the given angle. */
 /* func_801F2FEC */
-MATCH static void Area_MyriaRoomDrawBurst(s32* pos, s16 radius_x, s16 radius_y, u16 rotation, u8 center_shade, u8 rim_shade) {
+MATCH static void Area_MyriaRoomDrawBurst(s32* pos, s16 radius_x, s16 radius_y, u16 rotation, u8 center_shade,
+                                          u8 rim_shade) {
     DVECTOR  screen;
     DVECTOR  size;
     DVECTOR  scale;

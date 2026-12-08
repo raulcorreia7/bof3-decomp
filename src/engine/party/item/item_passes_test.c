@@ -21,7 +21,8 @@ MATCH bool Item_PassesTest(u8 test, u8 character_id, u8 category, u8 item_id) {
             if (index != ITEM_FAERIE_TIARA) {
                 return true;
             }
-            if ((Area_CellGetCode(COORD_INT(g_Game.members[0].pos.x), COORD_INT(g_Game.members[0].pos.y)) & BYTE_MASK) == 0xAE) {
+            if ((Area_CellGetCode(COORD_INT(g_Game.members[0].pos.x), COORD_INT(g_Game.members[0].pos.y)) &
+                 BYTE_MASK) == 0xAE) {
                 /* probe matched: the predicate holds */
                 break;
             }

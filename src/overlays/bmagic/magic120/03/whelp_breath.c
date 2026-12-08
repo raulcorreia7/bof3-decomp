@@ -15,21 +15,21 @@ MATCH void BMagic_WhelpBreathInit(void) {
 
     SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
     WorldPos_Copy(&SELF(PartyMember)->pos, &g_BattleEffectBattler->pos);
-    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_WHELP_BREATH) & BYTE_MASK;
-    work                               = SELF(PartyMember);
+    slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_WHELP_BREATH) & BYTE_MASK;
+    work = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = BMAGIC_WHELP_BREATH_EFFECT_STREAM;
     g_BattleEffects[slot].arg.count    = BMAGIC_WHELP_BREATH_AIM_DELAY;
     g_BattleEffects[slot].target.party = work;
-    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_WHELP_BREATH) & BYTE_MASK;
-    battler                            = g_BattleEffectBattler;
+    slot    = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_WHELP_BREATH) & BYTE_MASK;
+    battler = g_BattleEffectBattler;
     g_BattleEffects[slot].header.mode  = BMAGIC_WHELP_BREATH_EFFECT_ACTOR;
     g_BattleEffects[slot].param.timer  = BMAGIC_WHELP_BREATH_ACTOR_PLAY;
     g_BattleEffects[slot].target.party = battler;
     if (!(SELF(PartyMember)->facing & 2)) {
         PartyMember* owner;
 
-        slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_WHELP_BREATH) & BYTE_MASK;
-        owner                              = g_BattleEffectBattler;
+        slot  = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_WHELP_BREATH) & BYTE_MASK;
+        owner = g_BattleEffectBattler;
         g_BattleEffects[slot].header.mode  = BMAGIC_WHELP_BREATH_EFFECT_ACTOR;
         g_BattleEffects[slot].param.timer  = BMAGIC_WHELP_BREATH_ACTOR_LOOP;
         g_BattleEffects[slot].target.party = owner;
@@ -38,7 +38,9 @@ MATCH void BMagic_WhelpBreathInit(void) {
         u16* row;
         u16* arena;
 
-        for (i = 1, row = g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW] + 1, arena = g_AreaPaletteArena[AREA_PALETTE_BATL_OVR_ROW] + 1; i < 16; i++) {
+        for (i = 1, row = g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW] + 1,
+            arena = g_AreaPaletteArena[AREA_PALETTE_BATL_OVR_ROW] + 1;
+             i < 16; i++) {
             *row++ = *arena++ | PSX_COLOR_STP_BIT;
         }
     }
@@ -46,7 +48,9 @@ MATCH void BMagic_WhelpBreathInit(void) {
         u16* arena;
         u16* row;
 
-        for (i = 1, arena = g_AreaPaletteArena[AREA_PALETTE_BATL_OVR_ROW] + 1, row = g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW] + 1; i < 16; i++) {
+        for (i = 1, arena = g_AreaPaletteArena[AREA_PALETTE_BATL_OVR_ROW] + 1,
+            row = g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW] + 1;
+             i < 16; i++) {
             row[16] = arena[16];
             arena++;
             row++;
@@ -56,7 +60,9 @@ MATCH void BMagic_WhelpBreathInit(void) {
         u16* arena;
         u16* row;
 
-        for (i = 1, arena = g_AreaPaletteArena[AREA_PALETTE_BATL_OVR_ROW] + 1, row = g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW] + 1; i < 16; i++) {
+        for (i = 1, arena = g_AreaPaletteArena[AREA_PALETTE_BATL_OVR_ROW] + 1,
+            row = g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW] + 1;
+             i < 16; i++) {
             row[32] = arena[32] | PSX_COLOR_STP_BIT;
             arena++;
             row++;
@@ -79,13 +85,13 @@ MATCH void BMagic_WhelpBreathWaitGrown(void) {
     PartyMember* task2;
 
     if (SELF(PartyMember)->param.timer == BMAGIC_WHELP_BREATH_GROWN) {
-        slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_WHELP_BREATH) & BYTE_MASK;
-        task                               = SELF(PartyMember);
+        slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_WHELP_BREATH) & BYTE_MASK;
+        task = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = BMAGIC_WHELP_BREATH_EFFECT_ACTOR;
         g_BattleEffects[slot].param.timer  = BMAGIC_WHELP_BREATH_ACTOR_PUFFS;
         g_BattleEffects[slot].target.party = task;
-        slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_WHELP_BREATH) & BYTE_MASK;
-        task2                              = SELF(PartyMember);
+        slot  = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_WHELP_BREATH) & BYTE_MASK;
+        task2 = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = BMAGIC_WHELP_BREATH_EFFECT_ACTOR;
         g_BattleEffects[slot].param.timer  = BMAGIC_WHELP_BREATH_ACTOR_SHADE;
         g_BattleEffects[slot].target.party = task2;
@@ -138,7 +144,8 @@ MATCH static void BMagic_WhelpBreathStreamStart(void) {
         SELF(PartyMember)->screen_y.value += SELF(PartyMember)->vars[1];
         g_ScratchPad.cells.halves[4] = SELF(PartyMember)->screen_x.value;
         g_ScratchPad.cells.halves[5] = SELF(PartyMember)->screen_y.value;
-        angle                        = ratan2(g_ScratchPad.cells.halves[6] - g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[7] - g_ScratchPad.cells.halves[5]);
+        angle                        = ratan2(g_ScratchPad.cells.halves[6] - g_ScratchPad.cells.halves[4],
+                                              g_ScratchPad.cells.halves[7] - g_ScratchPad.cells.halves[5]);
         member                       = SELF(PartyMember);
         member->param.timer          = 17;
         member->vars[2]              = angle;
@@ -185,7 +192,9 @@ MATCH static void BMagic_WhelpBreathDrawStream(void) {
     for (i = 1; i < SELF(PartyMember)->timer + 1; i++) {
         g_ScratchPad.cells.halves[6] = g_ScratchPad.cells.halves[4];
         g_ScratchPad.cells.halves[7] = g_ScratchPad.cells.halves[5];
-        g_ScratchPad.cells.halves[2] = (g_ScratchPad.cells.halves[1] + FIXED_MUL(rsin(((i + SELF(PartyMember)->arg.count) << 6) & 0xFC0), 352)) & ANGLE_MASK;
+        g_ScratchPad.cells.halves[2] =
+            (g_ScratchPad.cells.halves[1] + FIXED_MUL(rsin(((i + SELF(PartyMember)->arg.count) << 6) & 0xFC0), 352)) &
+            ANGLE_MASK;
         g_ScratchPad.cells.halves[4] += FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), 16);
         g_ScratchPad.cells.halves[5] += FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), 16);
         prim  = GFX_CURSOR(POLY_GT4);
@@ -199,20 +208,25 @@ MATCH static void BMagic_WhelpBreathDrawStream(void) {
         swing                        = FIXED_MUL(swing, prev) + 4;
         g_ScratchPad.cells.halves[0] = prev * 4 + swing;
         g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[0] / SELF(PartyMember)->param.timer + 1;
-        prim->x1                     = g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
-        prim->y1                     = g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
+        prim->x1 =
+            g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
+        prim->y1 =
+            g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
         swing                        = rsin(outer) * 2;
         swing                        = FIXED_MUL(swing, i) + 4;
         g_ScratchPad.cells.halves[0] = i * 4 + swing;
         g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[0] / SELF(PartyMember)->param.timer + 1;
-        prim->x3                     = g_ScratchPad.cells.halves[4] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
-        prim->y3                     = g_ScratchPad.cells.halves[5] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
+        prim->x3 =
+            g_ScratchPad.cells.halves[4] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
+        prim->y3 =
+            g_ScratchPad.cells.halves[5] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
         setXY0(prim, g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[7]);
         prim->x2    = g_ScratchPad.cells.halves[4];
         prim->y2    = g_ScratchPad.cells.halves[5];
         prim->clut  = GetClut(0, 0x1FA);
         prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x380, 0x100);
-        setUV4(prim, 0x40, i * 8 - SELF(PartyMember)->arg.count * 16, 0x80, i * 8 - SELF(PartyMember)->arg.count * 16, 0x40, i * 8 - SELF(PartyMember)->arg.count * 16 + 8, 0x80,
+        setUV4(prim, 0x40, i * 8 - SELF(PartyMember)->arg.count * 16, 0x80, i * 8 - SELF(PartyMember)->arg.count * 16,
+               0x40, i * 8 - SELF(PartyMember)->arg.count * 16 + 8, 0x80,
                i * 8 - SELF(PartyMember)->arg.count * 16 + 8);
         g_ScratchPad.cells.halves[3] = SELF(PartyMember)->pick.vars * 12;
         setRGB0(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);
@@ -229,22 +243,26 @@ MATCH static void BMagic_WhelpBreathDrawStream(void) {
         swing                        = FIXED_MUL(swing, prev) + 4;
         g_ScratchPad.cells.halves[0] = prev * 4 + swing;
         g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[0] / SELF(PartyMember)->param.timer + 1;
-        setXY0(prim, g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]),
-               g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]));
+        setXY0(
+            prim,
+            g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]),
+            g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]));
         swing                        = rsin(outer) * 2;
         swing                        = FIXED_MUL(swing, i) + 4;
         g_ScratchPad.cells.halves[0] = i * 4 + swing;
         g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[0] / SELF(PartyMember)->param.timer + 1;
-        prim->x2                     = g_ScratchPad.cells.halves[4] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
-        prim->y2                     = g_ScratchPad.cells.halves[5] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
-        prim->x1                     = g_ScratchPad.cells.halves[6];
-        prim->y1                     = g_ScratchPad.cells.halves[7];
-        prim->x3                     = g_ScratchPad.cells.halves[4];
-        prim->y3                     = g_ScratchPad.cells.halves[5];
-        prim->clut                   = GetClut(0, 0x1FA);
-        prim->tpage                  = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x380, 0x100);
-        setUV4(prim, 0, i * 8 - SELF(PartyMember)->arg.count * 16, 0x40, i * 8 - SELF(PartyMember)->arg.count * 16, 0, i * 8 - SELF(PartyMember)->arg.count * 16 + 8, 0x40,
-               i * 8 - SELF(PartyMember)->arg.count * 16 + 8);
+        prim->x2 =
+            g_ScratchPad.cells.halves[4] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
+        prim->y2 =
+            g_ScratchPad.cells.halves[5] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
+        prim->x1    = g_ScratchPad.cells.halves[6];
+        prim->y1    = g_ScratchPad.cells.halves[7];
+        prim->x3    = g_ScratchPad.cells.halves[4];
+        prim->y3    = g_ScratchPad.cells.halves[5];
+        prim->clut  = GetClut(0, 0x1FA);
+        prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x380, 0x100);
+        setUV4(prim, 0, i * 8 - SELF(PartyMember)->arg.count * 16, 0x40, i * 8 - SELF(PartyMember)->arg.count * 16, 0,
+               i * 8 - SELF(PartyMember)->arg.count * 16 + 8, 0x40, i * 8 - SELF(PartyMember)->arg.count * 16 + 8);
         g_ScratchPad.cells.halves[3] = SELF(PartyMember)->pick.vars * 12;
         setRGB1(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);
         setRGB3(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);
@@ -460,16 +478,20 @@ MATCH static void BMagic_WhelpBreathDrawPuffs(void) {
             g_ScratchPadVectors[0].vx    = FIXED_MUL(rcos(512), g_ScratchPad.cells.halves[0]);
             g_ScratchPadVectors[0].vy    = FIXED_MUL(rsin(512), g_ScratchPad.cells.halves[0]);
             g_ScratchPadVectors[0].vz    = z;
-            setVector(&g_ScratchPadVectors[1], FIXED_MUL(rcos(1536), g_ScratchPad.cells.halves[0]), FIXED_MUL(rsin(1536), g_ScratchPad.cells.halves[0]), z);
-            setVector(&g_ScratchPadVectors[2], FIXED_MUL(rcos(3584), g_ScratchPad.cells.halves[0]), FIXED_MUL(rsin(3584), g_ScratchPad.cells.halves[0]), z);
-            setVector(&g_ScratchPadVectors[3], FIXED_MUL(rcos(2560), g_ScratchPad.cells.halves[0]), FIXED_MUL(rsin(2560), g_ScratchPad.cells.halves[0]), z);
+            setVector(&g_ScratchPadVectors[1], FIXED_MUL(rcos(1536), g_ScratchPad.cells.halves[0]),
+                      FIXED_MUL(rsin(1536), g_ScratchPad.cells.halves[0]), z);
+            setVector(&g_ScratchPadVectors[2], FIXED_MUL(rcos(3584), g_ScratchPad.cells.halves[0]),
+                      FIXED_MUL(rsin(3584), g_ScratchPad.cells.halves[0]), z);
+            setVector(&g_ScratchPadVectors[3], FIXED_MUL(rcos(2560), g_ScratchPad.cells.halves[0]),
+                      FIXED_MUL(rsin(2560), g_ScratchPad.cells.halves[0]), z);
             prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 832, 256);
             prim->clut  = GetClut(32, 506);
             setUVWH(prim, 8, 64, 32, 32);
             g_ScratchPad.cells.halves[3] = 97 - g_BMagicWhelpBreathPuffAges[i] * 6;
             setRGB0(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);
-            RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
-                          &depth, &flag);
+            RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                          &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2,
+                          (long*)&prim->x3, &depth, &flag);
             GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(POLY_FT4));
         }
     }
@@ -538,13 +560,17 @@ MATCH static void BMagic_WhelpBreathDrawShadeWedge(void) {
     prim = GFX_BeginPolyG3(1);
     setVector(&g_ScratchPadVectors[0], 0, 0, 0);
     phase = (g_BMagicWhelpBreathShadePhases[SELF(PartyMember)->facing] - 6) & BMAGIC_PHASE_MASK;
-    setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(BMAGIC_PHASE_ANGLE(phase)), g_ScratchPad.cells.halves[0]), FIXED_MUL(rcos(BMAGIC_PHASE_ANGLE(phase)), g_ScratchPad.cells.halves[0]), 0);
+    setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(BMAGIC_PHASE_ANGLE(phase)), g_ScratchPad.cells.halves[0]),
+              FIXED_MUL(rcos(BMAGIC_PHASE_ANGLE(phase)), g_ScratchPad.cells.halves[0]), 0);
     phase = (g_BMagicWhelpBreathShadePhases[SELF(PartyMember)->facing] + 6) & BMAGIC_PHASE_MASK;
-    setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(BMAGIC_PHASE_ANGLE(phase)), g_ScratchPad.cells.halves[0]), FIXED_MUL(rcos(BMAGIC_PHASE_ANGLE(phase)), g_ScratchPad.cells.halves[0]), 0);
-    setRGB0(prim, SELF(PartyMember)->arg.count * 10 + 1, SELF(PartyMember)->arg.count * 10 + 1, SELF(PartyMember)->arg.count * 10 + 1);
+    setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(BMAGIC_PHASE_ANGLE(phase)), g_ScratchPad.cells.halves[0]),
+              FIXED_MUL(rcos(BMAGIC_PHASE_ANGLE(phase)), g_ScratchPad.cells.halves[0]), 0);
+    setRGB0(prim, SELF(PartyMember)->arg.count * 10 + 1, SELF(PartyMember)->arg.count * 10 + 1,
+            SELF(PartyMember)->arg.count * 10 + 1);
     setRGB1(prim, 1, 1, 1);
     setRGB2(prim, 1, 1, 1);
-    RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+    RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
+                  (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
     GFX_AddPrim(BMAGIC_LAYER_BEHIND_BATTLERS, sizeof(POLY_G3));
 }
 
@@ -552,9 +578,12 @@ MATCH static void BMagic_WhelpBreathDrawShadeWedge(void) {
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
 /* D_801F0CB0 */
-static Callback s_BMagicWhelpBreathStreamStepHandlers[5] = {BMagic_WhelpBreathStreamStart, BMagic_WhelpBreathStreamGrow, Effect_CountUpTimerCallSelector, Effect_HoldBreathStream,
+static Callback s_BMagicWhelpBreathStreamStepHandlers[5] = {BMagic_WhelpBreathStreamStart, BMagic_WhelpBreathStreamGrow,
+                                                            Effect_CountUpTimerCallSelector, Effect_HoldBreathStream,
                                                             Effect_FadeBreathStream};
 
 /* D_801F0CC4 */
-Callback BMagic_StepHandlers[8] = {BMagic_WhelpBreathActorStart, BMagic_WhelpBreathActorPlay,   BMagic_WhelpBreathActorLoop, BMagic_WhelpBreathPuffsLoop,
-                                   BMagic_WhelpBreathPuffsEnd,   BMagic_WhelpBreathShadeFadeIn, BMagic_WhelpBreathShadeHold, BMagic_WhelpBreathShadeFadeOut};
+Callback BMagic_StepHandlers[8] = {BMagic_WhelpBreathActorStart, BMagic_WhelpBreathActorPlay,
+                                   BMagic_WhelpBreathActorLoop,  BMagic_WhelpBreathPuffsLoop,
+                                   BMagic_WhelpBreathPuffsEnd,   BMagic_WhelpBreathShadeFadeIn,
+                                   BMagic_WhelpBreathShadeHold,  BMagic_WhelpBreathShadeFadeOut};

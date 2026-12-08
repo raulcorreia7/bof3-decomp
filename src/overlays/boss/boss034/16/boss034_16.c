@@ -193,7 +193,8 @@ MATCH static u8 Boss_RunMikbaEvent(u32 mode) {
         case BOSS_EVENT_EFFECTS_LOADED:
             break;
         case BOSS_EVENT_ACTION_START:
-            if (!(g_Battle.boss_flags & BOSS034_FLAG_WERETIGER_GRANTED) && (g_Battle.boss_flags & BOSS034_FLAG_FIRST_TURN_INSERTED) && (g_Battle.active_battler == D_800C2778)) {
+            if (!(g_Battle.boss_flags & BOSS034_FLAG_WERETIGER_GRANTED) &&
+                (g_Battle.boss_flags & BOSS034_FLAG_FIRST_TURN_INSERTED) && (g_Battle.active_battler == D_800C2778)) {
                 g_Battle.action_type        = BATTLE_ACTION_ABILITY;
                 g_Battle.action->type       = BATTLE_ACTION_ABILITY;
                 g_Battle.action->ability_id = ABILITY_WERETIGER;
@@ -205,7 +206,9 @@ MATCH static u8 Boss_RunMikbaEvent(u32 mode) {
             }
             break;
         case BOSS_EVENT_RESTART_END:
-            if (!(g_Battle.flags & BATTLE_STATE_RELOAD_PARTY) && !(g_Battle.boss_flags & BOSS034_FLAG_FIRST_TURN_INSERTED) && !(g_Game.members[D_800C2778].chr.status & STATUS_LOW_HP)) {
+            if (!(g_Battle.flags & BATTLE_STATE_RELOAD_PARTY) &&
+                !(g_Battle.boss_flags & BOSS034_FLAG_FIRST_TURN_INSERTED) &&
+                !(g_Game.members[D_800C2778].chr.status & STATUS_LOW_HP)) {
                 g_Battle.boss_flags |= BOSS034_FLAG_FIRST_TURN_INSERTED;
                 Battle_InsertTurnFirst(D_800C2778);
             }
@@ -326,20 +329,35 @@ u8 g_BossMikbaScripts[12] = {0x00, 0x00, 0x01, 0x01, 0x02, 0x02, 0x01, 0x01, 0x0
 u16 g_BossMikbaSoundIds[4] = {0x0600, 0x0600, 0xFFFF, 0xFFFF};
 
 /* D_800C26CC */
-Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript, Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
-                                   Boss_RunStep,         Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
+Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript,
+                                   Battle_EnemyDoNothing,
+                                   Battle_EnemyRequestStance,
+                                   Battle_EnemyUpdateIdle,
+                                   Battle_EnemyModeStartAction,
+                                   Battle_EnemyUpdateStrike,
+                                   Boss_RunStep,
+                                   Battle_EnemyUpdateCast,
+                                   Battle_EnemyUpdateAction,
+                                   Battle_EnemyRunEscapeStep,
+                                   Battle_EnemyDoNothing,
+                                   func_801E5288};
 
 /* D_800C26FC */
-Callback g_BossStepHandlers[6] = {Battle_EnemyEnterStep1, Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1, Battle_EnemyUpdateRecoil, Boss_RunDefeatSubStep, Battle_EnemyRunHPChange};
+Callback g_BossStepHandlers[6] = {Battle_EnemyEnterStep1,   Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1,
+                                  Battle_EnemyUpdateRecoil, Boss_RunDefeatSubStep,    Battle_EnemyRunHPChange};
 
 /* D_800C2714 */
-Callback g_BossSpinDefeatHandlers[7] = {Boss_WaitDefeatAnim, Boss_TickDefeatSpinDelay, Boss_StartSpinEffect, Boss_StepSpinEffect, Boss_StartHumanForm, Boss_EndMikbaDefeat, Boss_StepScriptAnimation};
+Callback g_BossSpinDefeatHandlers[7]      = {Boss_WaitDefeatAnim,     Boss_TickDefeatSpinDelay, Boss_StartSpinEffect,
+                                             Boss_StepSpinEffect,     Boss_StartHumanForm,      Boss_EndMikbaDefeat,
+                                             Boss_StepScriptAnimation};
 /* D_800C2730 */
 Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing_800C1D98, Boss_DoNothing, Boss_DoNothing_800C1DA8};
 
 /* D_800C273C */
-Callback g_BossSample3ModeHandlers[12] = {Boss_InitSample3Script, Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
-                                          Battle_EnemyUpdateHit,  Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
+Callback g_BossSample3ModeHandlers[12] = {
+    Boss_InitSample3Script,      Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
+    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
+    Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     func_801E5288};
 
 /* D_800C276C */
 Callback g_BossSample3ScriptHandlers[3] = {Boss_DoNothing_800C1E90, Boss_DoNothing_800C1E98, Boss_DoNothing_800C1EA0};

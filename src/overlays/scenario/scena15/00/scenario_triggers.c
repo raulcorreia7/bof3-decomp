@@ -252,7 +252,8 @@ MATCH void Scene_RunMyriaBattle(void) {
             if (g_ScriptVars[0] != 0xB) {
                 break;
             }
-            Game_RequestAreaChange(AREA_ID_MYRIA_STATION_MYRIA_FIGHT, TO_COORD(0x17), TO_COORD(0x12), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
+            Game_RequestAreaChange(AREA_ID_MYRIA_STATION_MYRIA_FIGHT, TO_COORD(0x17), TO_COORD(0x12),
+                                   AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
             g_GamePrevSelection      = 0x5F;
             g_ScenarioState.sub_step = 0x1C;
             break;
@@ -327,7 +328,8 @@ MATCH void Scene_RunMyriaBattle(void) {
             g_ScenarioState.sub_step = 0x25;
             break;
         case 37:
-            Game_RequestAreaChange(AREA_ID_MYRIA_STATION_MYRIA_FIGHT, TO_COORD(0x17), TO_COORD(0x12), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
+            Game_RequestAreaChange(AREA_ID_MYRIA_STATION_MYRIA_FIGHT, TO_COORD(0x17), TO_COORD(0x12),
+                                   AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
             g_GameEntryMode          = GAME_NONE;
             g_GamePrevSelection      = 0x5F;
             g_ScenarioState.sub_step = 0x26;
@@ -394,7 +396,8 @@ MATCH void Scene_RunMyriaBattle(void) {
             g_ScenarioState.sub_step = 0x2E;
             break;
         case 46:
-            Game_RequestAreaChange(AREA_ID_MYRIA_STATION_MYRIA_FIGHT, TO_COORD(0x17), TO_COORD(0x12), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
+            Game_RequestAreaChange(AREA_ID_MYRIA_STATION_MYRIA_FIGHT, TO_COORD(0x17), TO_COORD(0x12),
+                                   AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
             g_GameEntryMode          = GAME_NONE;
             g_GamePrevSelection      = 0x5F;
             g_ScenarioState.sub_step = 0x2F;
@@ -420,7 +423,8 @@ MATCH void Scene_RunMyriaBattle(void) {
                 break;
             }
             SYS_SetFlag(g_SceneFlags, 0x16);
-            Game_RequestAreaChange(AREA_ID_CAER_XHAN_LIFT_RIDE, TO_COORD(0x8), TO_COORD(0xC), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
+            Game_RequestAreaChange(AREA_ID_CAER_XHAN_LIFT_RIDE, TO_COORD(0x8), TO_COORD(0xC),
+                                   AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
             g_GameEntryMode          = 8;
             g_GameRequestType        = 9;
             g_GamePrevSelection      = 0x5F;
@@ -503,10 +507,11 @@ MATCH s32 Scene_BandSpawn(s32 x, s32 y, s32 unk_06, s32 unk_07, u8 link) {
         g_SpawnedActors[slot].pos.x.fixed  = x;
         g_SpawnedActors[slot].type         = 0x9E;
         g_SpawnedActors[slot].pos.y.fixed  = y;
-        g_SpawnedActors[slot].pos.z.fixed  = TO_COORD(Area_HeightSample(g_SpawnedActors[slot].pos.x.fixed, y)) + TO_COORD(512);
-        g_SpawnedActors[slot].area_slot    = unk_06;
-        g_SpawnedActors[slot].owner_slot   = unk_07;
-        g_SpawnedActors[slot].link         = link;
+        g_SpawnedActors[slot].pos.z.fixed =
+            TO_COORD(Area_HeightSample(g_SpawnedActors[slot].pos.x.fixed, y)) + TO_COORD(512);
+        g_SpawnedActors[slot].area_slot  = unk_06;
+        g_SpawnedActors[slot].owner_slot = unk_07;
+        g_SpawnedActors[slot].link       = link;
         return 1;
     }
     return 0;
@@ -609,14 +614,16 @@ MATCH s8 Scene_Scenario15TestStepTrigger(s32 x, s32 y) {
             }
         }
         if (g_GameCellType == 2) {
-            if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x81) == 0 && FIX_INT(x) >= 45 && (u32)(FIX_INT(y) - 120) < 8) {
+            if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x81) == 0 && FIX_INT(x) >= 45 &&
+                (u32)(FIX_INT(y) - 120) < 8) {
                 Game_SetScriptActive();
                 g_ScenarioState.step     = 3;
                 g_ScenarioState.sub_step = 0;
             }
         }
     }
-    if (g_GameAreaId == AREA_ID_MYRIA_STATION_MYRIA_ROOM && g_GameCellType == 0 && x == TO_COORD(65) + COORD_HALF && (u32)(FIX_INT(y) - 34) < 3) {
+    if (g_GameAreaId == AREA_ID_MYRIA_STATION_MYRIA_ROOM && g_GameCellType == 0 && x == TO_COORD(65) + COORD_HALF &&
+        (u32)(FIX_INT(y) - 34) < 3) {
         Game_SetScriptActive();
         g_ScenarioState.step     = 4;
         g_ScenarioState.sub_step = 0;
@@ -653,7 +660,8 @@ MATCH s8 Scene_Scenario15TestArriveTrigger(s32 x, s32 y) {
             return 0;
         }
         if (x == 3211264 && (u32)(FIX_INT(y) - 0x27) < 2) {
-            if (SYS_TestFlag(g_SceneFlags, 12) && SYS_TestFlag(g_SceneFlags, 14) && SYS_TestFlag(g_SceneFlags, 13) && SYS_TestFlag(g_SceneFlags, 15) && SYS_TestFlag(g_SceneFlags, 16)) {
+            if (SYS_TestFlag(g_SceneFlags, 12) && SYS_TestFlag(g_SceneFlags, 14) && SYS_TestFlag(g_SceneFlags, 13) &&
+                SYS_TestFlag(g_SceneFlags, 15) && SYS_TestFlag(g_SceneFlags, 16)) {
                 Game_SetScriptActive();
                 g_ScenarioState.step     = 5;
                 g_ScenarioState.sub_step = 5;

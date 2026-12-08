@@ -132,7 +132,8 @@ MATCH void Battle_RequestScriptForEnemy(u32 enemy_index, u32 script_index) {
 MATCH void Battle_ChooseEnemyAction(u8 battler) {
     EnemyBattler* enemy;
 
-    g_Battle.action_type = (g_BattleAIActionSlots[g_BattleEnemyBattlers[battler].choice_ai] >> (RANDOM_MASK(3) * 2)) & 3;
+    g_Battle.action_type =
+        (g_BattleAIActionSlots[g_BattleEnemyBattlers[battler].choice_ai] >> (RANDOM_MASK(3) * 2)) & 3;
     if ((g_Battle.flags & BATTLE_STATE_INFLUENCE) && g_BattleEnemyBattlers[battler].stats.intelligence < 2) {
         g_Battle.action_type = BATTLE_AI_ACTION_ATTACK;
     }
@@ -164,7 +165,8 @@ MATCH void Battle_ChooseEnemyAction(u8 battler) {
             }
             break;
     }
-    if ((g_BattleEnemyBattlers[battler].status & STATUS_CONFUSED) || (g_BattleEnemyBattlers[battler].turn.action_flags.value & BATTLER_ACTION_CHARGING)) {
+    if ((g_BattleEnemyBattlers[battler].status & STATUS_CONFUSED) ||
+        (g_BattleEnemyBattlers[battler].turn.action_flags.value & BATTLER_ACTION_CHARGING)) {
         g_Battle.action_type = BATTLE_ACTION_ATTACK;
         if (Battle_CheckInfluenceTarget(battler + 3)) {
             /* FAKE: retail passes the masked slot, which the s8 prototype would sign-extend. */
@@ -635,7 +637,8 @@ MATCH void Battle_EnemyRunTargetFlash(void) {
     entry->offset.b                            = sprite;
     entry->offset.g                            = sprite;
     *((u8*)&g_PaletteFades->offset.r + offset) = sprite;
-    if ((g_Battle.selection_latch == 0) || (((value = g_BattleActorTurn->command.target) != SELF(PartyMember)->slot) && ((value & BATTLE_TARGET_ENEMY_SIDE) == 0))) {
+    if ((g_Battle.selection_latch == 0) || (((value = g_BattleActorTurn->command.target) != SELF(PartyMember)->slot) &&
+                                            ((value & BATTLE_TARGET_ENEMY_SIDE) == 0))) {
         GFX_PaletteFreeFade(SELF(PartyMember)->fade.slot);
         SELF(PartyMember)->header.step = 0;
     }
@@ -737,7 +740,8 @@ MATCH void Battle_EnemyDamageStart(void) {
     g_BattleCalcStats[0]                     = g_BattleCurrentEnemy->stats;
     switch (LOBU(g_Battle.action_type)) {
         case BATTLE_ACTION_ATTACK:
-            g_Battle.target_record->hp_change = Battle_ApplyDamage(g_Battle.active_battler, LOBU(g_Battle.target_selector));
+            g_Battle.target_record->hp_change =
+                Battle_ApplyDamage(g_Battle.active_battler, LOBU(g_Battle.target_selector));
             break;
         case BATTLE_ACTION_ABILITY:
         case BATTLE_ACTION_ITEM:
@@ -756,10 +760,12 @@ MATCH void Battle_EnemyDamageStart(void) {
         if (LOBU(g_Battle.action_type) == BATTLE_ACTION_ATTACK) {
             Battle_RequestEnemyScript(4);
         }
-        if (LOBU(g_Battle.action_type) == BATTLE_ACTION_ITEM && !(Item_GetFlags(g_Battle.action_id >> 8, g_Battle.action_id & BYTE_MASK) & ITEM_TARGET_ENEMY_DEFAULT)) {
+        if (LOBU(g_Battle.action_type) == BATTLE_ACTION_ITEM &&
+            !(Item_GetFlags(g_Battle.action_id >> 8, g_Battle.action_id & BYTE_MASK) & ITEM_TARGET_ENEMY_DEFAULT)) {
             Battle_RequestEnemyScript(4);
         }
-        if (LOBU(g_Battle.action_type) == BATTLE_ACTION_ABILITY && !(g_Abilities[g_Battle.action_id].targeting_flags & ABILITY_TARGET_FLAG_NO_HIT_REACT)) {
+        if (LOBU(g_Battle.action_type) == BATTLE_ACTION_ABILITY &&
+            !(g_Abilities[g_Battle.action_id].targeting_flags & ABILITY_TARGET_FLAG_NO_HIT_REACT)) {
             Battle_RequestEnemyScript(4);
         }
     }
@@ -841,14 +847,16 @@ MATCH void Battle_EnemyDamageEnd(void) {
                 }
             }
             action_type = g_Battle.action_type;
-            if ((action_type == BATTLE_ACTION_ABILITY) && ((LOHU(g_Abilities[g_Battle.action_id].element) & 0x800) != 0) && ((Battle_CanEnemyReprisal() & BYTE_MASK) != 0) &&
+            if ((action_type == BATTLE_ACTION_ABILITY) &&
+                ((LOHU(g_Abilities[g_Battle.action_id].element) & 0x800) != 0) &&
+                ((Battle_CanEnemyReprisal() & BYTE_MASK) != 0) &&
                 ((g_Abilities[g_Battle.action_id].targeting_flags & ABILITY_TARGET_FLAG_ALL) == 0)) {
                 g_Battle.flags |= BATTLE_STATE_REPRISAL_PENDING;
             }
         }
         Battle_ClearSlotPending(SELF(PartyMember)->slot);
-        enemy                          = g_BattleCurrentEnemy;
-        flags                          = enemy->turn.damage_flags.value & ~(BATTLER_DAMAGE_UNK_4 | BATTLER_DAMAGE_UNK_5 | BATTLER_DAMAGE_TAKEN);
+        enemy = g_BattleCurrentEnemy;
+        flags = enemy->turn.damage_flags.value & ~(BATTLER_DAMAGE_UNK_4 | BATTLER_DAMAGE_UNK_5 | BATTLER_DAMAGE_TAKEN);
         enemy->turn.damage_flags.value = flags & ~0x200;
         SELF(PartyMember)->header.mode = BATTLE_ENEMY_MODE_STANCE;
         SELF(PartyMember)->header.step = 0;
@@ -865,7 +873,8 @@ MATCH static u8 Battle_CanEnemyReprisal(void) {
         if ((LOBU(g_Battle.action_type) == BATTLE_ACTION_ABILITY) && (g_Battle.action_id == ABILITY_TIMED_BLOW)) {
             return 0u;
         }
-        if ((g_Battle.action_lock != 0u) && ((BATTLE_CURRENT_ENEMY_PTR->turn.action_flags.value & BATTLER_ACTION_SUPPRESSION_EXEMPT) == 0u)) {
+        if ((g_Battle.action_lock != 0u) &&
+            ((BATTLE_CURRENT_ENEMY_PTR->turn.action_flags.value & BATTLER_ACTION_SUPPRESSION_EXEMPT) == 0u)) {
             return 0u;
         }
         if ((BATTLE_CURRENT_ENEMY_PTR->event_flags & ENEMY_EVENT_REPRISAL) == 0u) {
@@ -1076,7 +1085,10 @@ MATCH void Battle_EnemyStartCast(void) {
     if (EMI_IsReady() != 0) {
         if (((EnemyBattler*)g_BattleCurrentEnemy)->turn.command.type == BATTLE_COMMAND_ABILITY) {
             if (BATTLE_IS_SCRIPTED()) {
-                if (!(Battle_PlayVoiceLine((((EnemyBattler*)g_BattleCurrentEnemy)->voice_bank_offset + 0x20) & BYTE_MASK, g_Battle.last_action) & BYTE_MASK)) {
+                if (!(Battle_PlayVoiceLine((((EnemyBattler*)g_BattleCurrentEnemy)->voice_bank_offset + 0x20) &
+                                               BYTE_MASK,
+                                           g_Battle.last_action) &
+                      BYTE_MASK)) {
                     SELF(PartyMember)->arg.vars = 0x1EU;
                 } else {
                     /* Shared zero store: blocked ability or non-4 state. */

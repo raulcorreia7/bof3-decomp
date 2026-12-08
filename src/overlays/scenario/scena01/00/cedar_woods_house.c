@@ -201,7 +201,8 @@ MATCH void Scene_RunNueHunt(void) {
                     Game_SetScriptActive();
                 }
             }
-            if ((g_Game.members[0].pos.y.fixed == TO_COORD(72) || g_Game.members[0].pos.y.fixed == TO_COORD_HALF(72)) && (u32)(g_Game.members[0].pos.x.fixed - TO_COORD(62)) <= TO_COORD_HALF(1)) {
+            if ((g_Game.members[0].pos.y.fixed == TO_COORD(72) || g_Game.members[0].pos.y.fixed == TO_COORD_HALF(72)) &&
+                (u32)(g_Game.members[0].pos.x.fixed - TO_COORD(62)) <= TO_COORD_HALF(1)) {
                 g_ScenarioState.sub_step = 0;
                 g_ScenarioState.step     = 0xA;
                 Game_SetScriptActive();
@@ -351,15 +352,18 @@ MATCH void Scene_RunNueExit(void) {
                 if (SYS_TestFlag(g_SceneFlags, 0x12) == 0) {
                     g_ScenarioState.sub_step = 0xC;
                     g_ScriptVars[2]          = 6;
-                    Game_RequestAreaChange(AREA_ID_MOUNT_GLAUS, TO_COORD(0xF), TO_COORD(0x28), AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
+                    Game_RequestAreaChange(AREA_ID_MOUNT_GLAUS, TO_COORD(0xF), TO_COORD(0x28),
+                                           AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
                 } else if (SYS_TestFlag(g_SceneFlags, 0x14) == 0) {
                     g_ScriptVars[2]          = 6;
                     g_ScenarioState.sub_step = 0x1E;
-                    Game_RequestAreaChange(AREA_ID_MOUNT_GLAUS, TO_COORD(0xF), TO_COORD(0x28), AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
+                    Game_RequestAreaChange(AREA_ID_MOUNT_GLAUS, TO_COORD(0xF), TO_COORD(0x28),
+                                           AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
                 } else {
                     g_ScriptVars[2]          = 6;
                     g_ScenarioState.sub_step = 0x14;
-                    Game_RequestAreaChange(AREA_ID_MOUNT_GLAUS, TO_COORD(0xF), TO_COORD(0x28), AREA_ENTRY_MAP_LOADING | FACING_DOWN);
+                    Game_RequestAreaChange(AREA_ID_MOUNT_GLAUS, TO_COORD(0xF), TO_COORD(0x28),
+                                           AREA_ENTRY_MAP_LOADING | FACING_DOWN);
                 }
             }
             break;
@@ -614,14 +618,16 @@ MATCH void Scene_RunCabinMorning(void) {
             g_ScriptVars[2]          = 2;
             g_ScenarioState.sub_step = 9;
             SYS_SetFlag(g_SceneFlags, 0x15);
-            Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE, TO_COORD(0x54), TO_COORD(0x25), AREA_ENTRY_MAP_LOADING | FACING_UP);
+            Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE, TO_COORD(0x54), TO_COORD(0x25),
+                                   AREA_ENTRY_MAP_LOADING | FACING_UP);
             break;
         case 9:
             if (g_ScriptVars[0] == 0x14) {
                 g_ScriptVars[2]          = 3;
                 g_ScenarioState.sub_step = 0xA;
                 SYS_SetFlag(g_SceneFlags, 0x16);
-                Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE, TO_COORD(0x10), TO_COORD(0xD), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
+                Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE, TO_COORD(0x10), TO_COORD(0xD),
+                                       AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
             }
             break;
         case 10:

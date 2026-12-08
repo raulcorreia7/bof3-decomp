@@ -50,7 +50,8 @@ MATCH s32 Area_DeisStepMotes(void) {
     u8            buffer[32];
 
     live = 0;
-    GFX_AddDitheredDrawMode(GFX_LAYER_EFFECT_FRONT, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y));
+    GFX_AddDitheredDrawMode(GFX_LAYER_EFFECT_FRONT,
+                            GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y));
     Camera_SetMatrix(buffer);
     slot = AREA_FALLING_SPARKS;
     for (i = 0; i < 16; i += 1, slot++) {
@@ -114,7 +115,8 @@ MATCH void Area_DeisDrawWall(u8 shade) {
     POLY_F4* packet;
     u8       i;
 
-    GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_EFFECT_FRONT, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y) & HALF_MASK);
+    GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_EFFECT_FRONT,
+                               GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y) & HALF_MASK);
     Camera_SetMatrix(scratch);
     point[0] = SELF(Actor)->pos.x.fixed - TO_COORD(2);
     point[1] = SELF(Actor)->pos.y.fixed;
@@ -124,7 +126,8 @@ MATCH void Area_DeisDrawWall(u8 shade) {
     Camera_ProjectPoint(point, &screen1);
     for (i = 0; i < 4;) {
         point[0] += TO_COORD(1);
-        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y) & HALF_MASK, NULL);
+        SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0,
+                    GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y) & HALF_MASK, NULL);
         Area_CellAddPrim(point[0], point[1], 0, sizeof(DR_MODE));
         packet = GFX_CURSOR(POLY_F4);
         SetPolyF4(packet);

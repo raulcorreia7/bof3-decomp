@@ -5,7 +5,9 @@
 u32 g_AreaModuleId = 156;
 
 /* The torch gauge arrow cells, one per gauge state. */
-TorchGaugeCells D_801F2C04 = {{{0xB0, 0x98}, {0xE0, 0x90}}};
+TorchGaugeCells D_801F2C04 = {
+    {{0xB0, 0x98}, {0xE0, 0x90}}
+};
 
 /* Header string and its alignment bytes. */
 u8 D_801F2C08[12] = {

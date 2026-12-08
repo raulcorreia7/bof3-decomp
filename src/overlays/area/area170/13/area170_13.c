@@ -3,7 +3,8 @@
 
 static void func_801F31DC(s32 x, s32 y);
 static void Area_HeShellsDrawMode(u16 line_index);
-static void Area_HeShellsFillQuad(s16 x0, s16 y0, s16 x1, s16 y1, s16 x2, s16 y2, s16 x3, s16 y3, u8 r, u8 g, u8 b, u8 semi_trans);
+static void Area_HeShellsFillQuad(s16 x0, s16 y0, s16 x1, s16 y1, s16 x2, s16 y2, s16 x3, s16 y3, u8 r, u8 g, u8 b,
+                                  u8 semi_trans);
 static void Area_HeShellsDrawLine(s16 x0, s16 y0, s16 x1, s16 y1, u8 r, u8 g, u8 b, u8 semi_trans);
 static void Area_HeShellsDrawMark(s32 x, s32 y, s8 type);
 static void Area_HeShellsFillTriangle(s16 x0, s16 y0, s16 x1, s16 y1, s16 x2, s16 y2, u8 r, u8 g, u8 b, u8 semi_trans);
@@ -117,9 +118,12 @@ MATCH static void func_801F31DC(s32 x, s32 y) {
     s16 bottom;
 
     Area_HeShellsDrawMode(0);
-    Area_HeShellsFillQuad(x, (s16)(y + 5), (s16)(x + 5), y, x, (s16)(y + 0x55), (s16)(x + 5), (s16)(y + 0x5A), 0, 0x80, 0, 1);
-    Area_HeShellsFillQuad((s16)(x + 5), y, (s16)(x + 0x131), y, (s16)(x + 5), (s16)(y + 0x5A), (s16)(x + 0x131), (s16)(y + 0x5A), 0, 0x80, 0, 1);
-    Area_HeShellsFillQuad((s16)(x + 0x131), y, (s16)(x + 0x136), (s16)(y + 5), (s16)(x + 0x131), (s16)(y + 0x5A), (s16)(x + 0x136), (s16)(y + 0x55), 0, 0x80, 0, 1);
+    Area_HeShellsFillQuad(x, (s16)(y + 5), (s16)(x + 5), y, x, (s16)(y + 0x55), (s16)(x + 5), (s16)(y + 0x5A), 0, 0x80,
+                          0, 1);
+    Area_HeShellsFillQuad((s16)(x + 5), y, (s16)(x + 0x131), y, (s16)(x + 5), (s16)(y + 0x5A), (s16)(x + 0x131),
+                          (s16)(y + 0x5A), 0, 0x80, 0, 1);
+    Area_HeShellsFillQuad((s16)(x + 0x131), y, (s16)(x + 0x136), (s16)(y + 5), (s16)(x + 0x131), (s16)(y + 0x5A),
+                          (s16)(x + 0x136), (s16)(y + 0x55), 0, 0x80, 0, 1);
     Area_HeShellsDrawDial((s16)(x + 9), (s16)(y + 0xA), D_801F58D0[0][0], D_801F5990[0]);
     Area_HeShellsDrawDial((s16)(x + 0x6D), (s16)(y + 0xA), D_801F58D0[1][0], D_801F5990[1]);
     Area_HeShellsDrawDial((s16)(x + 0xD1), (s16)(y + 0xA), D_801F58D0[2][0], D_801F5990[2]);
@@ -131,10 +135,13 @@ MATCH static void func_801F31DC(s32 x, s32 y) {
     top    = (s16)(y + 0x29);
     middle = (s16)(y + 0x2D);
     bottom = (s16)(y + 0x31);
-    Area_HeShellsFillTriangle((s16)(panel_x + SELF(Actor)->vars[3] * 100 + 7), top, (s16)(panel_x + SELF(Actor)->vars[3] * 100 + 3), middle, (s16)(panel_x + SELF(Actor)->vars[3] * 100 + 7), bottom,
-                              0xC8, 0xC8, 0xC8, 0);
-    Area_HeShellsFillTriangle((s16)(panel_x + (s16)(SELF(Actor)->vars[3] * 100 + 100) + 4), top, (s16)(panel_x + (s16)(SELF(Actor)->vars[3] * 100 + 100) + 8), middle,
-                              (s16)(panel_x + (s16)(SELF(Actor)->vars[3] * 100 + 100) + 4), bottom, 0xC8, 0xC8, 0xC8, 0);
+    Area_HeShellsFillTriangle((s16)(panel_x + SELF(Actor)->vars[3] * 100 + 7), top,
+                              (s16)(panel_x + SELF(Actor)->vars[3] * 100 + 3), middle,
+                              (s16)(panel_x + SELF(Actor)->vars[3] * 100 + 7), bottom, 0xC8, 0xC8, 0xC8, 0);
+    Area_HeShellsFillTriangle((s16)(panel_x + (s16)(SELF(Actor)->vars[3] * 100 + 100) + 4), top,
+                              (s16)(panel_x + (s16)(SELF(Actor)->vars[3] * 100 + 100) + 8), middle,
+                              (s16)(panel_x + (s16)(SELF(Actor)->vars[3] * 100 + 100) + 4), bottom, 0xC8, 0xC8, 0xC8,
+                              0);
     offset = SELF(Actor)->vars[3] * 100 + 0xA;
     left   = (s16)(panel_x + offset);
     right  = (s16)(panel_x + offset + 0x5A);
@@ -147,7 +154,8 @@ MATCH static void func_801F31DC(s32 x, s32 y) {
 }
 
 /* func_801F3594 */
-MATCH static void Area_HeShellsFillQuad(s16 x0, s16 y0, s16 x1, s16 y1, s16 x2, s16 y2, s16 x3, s16 y3, u8 r, u8 g, u8 b, u8 semi_trans) {
+MATCH static void Area_HeShellsFillQuad(s16 x0, s16 y0, s16 x1, s16 y1, s16 x2, s16 y2, s16 x3, s16 y3, u8 r, u8 g,
+                                        u8 b, u8 semi_trans) {
     POLY_F4* prim;
 
     prim = GFX_CURSOR(POLY_F4);
@@ -159,7 +167,8 @@ MATCH static void Area_HeShellsFillQuad(s16 x0, s16 y0, s16 x1, s16 y1, s16 x2, 
 }
 
 /* func_801F3698 */
-MATCH static void Area_HeShellsFillTriangle(s16 x0, s16 y0, s16 x1, s16 y1, s16 x2, s16 y2, u8 r, u8 g, u8 b, u8 semi_trans) {
+MATCH static void Area_HeShellsFillTriangle(s16 x0, s16 y0, s16 x1, s16 y1, s16 x2, s16 y2, u8 r, u8 g, u8 b,
+                                            u8 semi_trans) {
     POLY_F3* prim;
 
     prim = GFX_CURSOR(POLY_F3);
@@ -231,7 +240,8 @@ MATCH void Area_HeShellsSetMap(void) {
                 }
             }
             /* FAKE: retail passes the unmasked int product; plain Area_CellSetCode (u8) adds andi a2,v1,0xff and grows the function by 8 bytes. */
-            ((void (*)(s32, s32, s32))Area_CellSetCode)((u8)col + 0x16, (u8)row + 0x8E, D_801F584C[(u8)row][(u8)col] * (u8)sum);
+            ((void (*)(s32, s32, s32))Area_CellSetCode)((u8)col + 0x16, (u8)row + 0x8E,
+                                                        D_801F584C[(u8)row][(u8)col] * (u8)sum);
             cell  = &AREA_MAP_TILES[AREA_MAP_GRID_ROW((u8)row + 0x8E)[(u8)col + 0x16]];
             *cell = *cell & ~0xFF;
             *cell |= D_801F57CC[sum][(u8)row][(u8)col];

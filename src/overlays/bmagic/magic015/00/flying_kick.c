@@ -222,7 +222,8 @@ MATCH void BMagic_ChargeLeadStrike(void) {
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_AREA, 0x03));
         Battle_MarkDamaged(g_Battle.target_selector);
         record            = SELF(PartyMember);
-        heading           = ratan2(g_BattleEffectBattler->pos.x.fixed - record->pos.x.fixed, g_BattleEffectBattler->pos.y.fixed - record->pos.y.fixed);
+        heading           = ratan2(g_BattleEffectBattler->pos.x.fixed - record->pos.x.fixed,
+                                   g_BattleEffectBattler->pos.y.fixed - record->pos.y.fixed);
         member            = SELF(PartyMember);
         member->vars[0]   = heading;
         member->vars[2]   = 0x40;
@@ -301,7 +302,8 @@ MATCH void Effect_End(void) {
 }
 
 /* func_801EFF1C */
-MATCH void BMagic_ChargeTrailUpdate(void){BMAGIC_DISPATCH_STEPS_GRID_IF_RUNNING(BMagicChargeTrailStepHandlers, g_BMagicChargeTrailStepHandlers)}
+MATCH void BMagic_ChargeTrailUpdate(void){
+    BMAGIC_DISPATCH_STEPS_GRID_IF_RUNNING(BMagicChargeTrailStepHandlers, g_BMagicChargeTrailStepHandlers)}
 
 /* func_801EFFC0 */
 MATCH void BMagic_ChargeTrailStart(void) {
@@ -343,7 +345,8 @@ MATCH void BMagic_ChargeTrailApproach(void) {
     selected = &g_Battle.selected_actor;
     func_800AF2B4((BattleRange*)*selected, 0x60);
     if (Battle_IsInRange((BattleRange*)*selected, 0xC000) != 0) {
-        SELF(PartyMember)->vars[0] = ratan2(g_BattleEffectBattler->pos.x.fixed - SELF(PartyMember)->pos.x.fixed, g_BattleEffectBattler->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
+        SELF(PartyMember)->vars[0] = ratan2(g_BattleEffectBattler->pos.x.fixed - SELF(PartyMember)->pos.x.fixed,
+                                            g_BattleEffectBattler->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
         member                     = SELF(PartyMember);
         member->vars[2]            = 0x40;
         member->arg.count          = 0x10;
@@ -382,7 +385,8 @@ MATCH void BMagic_ChargeImageUpdate(void) {
     SYS_DISPATCH_BYTE(handlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Area_AddGridActor();
-        if (SELF(PartyMember)->arg.count != 0 && SELF(PartyMember)->param.timer == 0 && SELF(PartyMember)->header.step < 5) {
+        if (SELF(PartyMember)->arg.count != 0 && SELF(PartyMember)->param.timer == 0 &&
+            SELF(PartyMember)->header.step < 5) {
             if (SELF(PartyMember)->header.step < 4) {
                 BMagic_PushGroundMatrix();
             } else {
@@ -741,10 +745,12 @@ MATCH static void BMagic_DrawShadow(void) {
         g_ScratchPadVectors[0].vy = 0;
         g_ScratchPadVectors[1].vx = g_ScratchPadVectors[2].vx;
         g_ScratchPadVectors[1].vy = g_ScratchPadVectors[2].vy;
-        setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.halves[0]), FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.halves[0]), 0);
+        setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.halves[0]),
+                  FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.halves[0]), 0);
         g_ScratchPadVectors[1].vz = 0;
         g_ScratchPadVectors[0].vz = 0;
-        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
+                      (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
         PSX_SET_NEUTRAL_RGB(prim);
         setRGB1(prim, 1, 1, 1);
         setRGB2(prim, 1, 1, 1);

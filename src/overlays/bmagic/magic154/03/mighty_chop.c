@@ -215,8 +215,11 @@ MATCH static void Effect_End(void) {
 }
 
 /* D_801EEC14 */
-static const BMagicMightyChopCopyStepHandlers s_BMagicMightyChopCopyStepHandlers = {{Effect_SetDuration, BMagic_MightyChopCopyPlay, Effect_LowerTickerStepOnReady, Effect_End}};
+static const BMagicMightyChopCopyStepHandlers s_BMagicMightyChopCopyStepHandlers = {
+    {Effect_SetDuration, BMagic_MightyChopCopyPlay, Effect_LowerTickerStepOnReady, Effect_End}
+};
 
 /* D_801EF6CC */
-Callback g_BMagicEffectModeHandlers[6] = {BMagic_MightyChopBladeUpdate, BMagic_MightyChopCopyUpdate,  BMagic_MightyChopBladeStart,
-                                          BMagic_MightyChopBladeGrow,   BMagic_MightyChopBladeShrink, BMagic_MightyChopBladeFade};
+Callback g_BMagicEffectModeHandlers[6] = {BMagic_MightyChopBladeUpdate, BMagic_MightyChopCopyUpdate,
+                                          BMagic_MightyChopBladeStart,  BMagic_MightyChopBladeGrow,
+                                          BMagic_MightyChopBladeShrink, BMagic_MightyChopBladeFade};

@@ -37,12 +37,12 @@ MATCH void Area_ActorSpawnFlock(void) {
         if (index == GAME_NONE) {
             break;
         }
-        g_SpawnedActors[index].header.flags     = ACTOR_FLAG_IN_USE;
-        g_SpawnedActors[index].type             = 0x16;
-        g_SpawnedActors[index].header.mode      = 1;
-        g_SpawnedActors[index].area_slot        = (u8)i;
-        g_SpawnedActors[index].direction        = (u8)(type >> 4);
-        distance                                = Area_HeightSample(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed) + 0x400;
+        g_SpawnedActors[index].header.flags = ACTOR_FLAG_IN_USE;
+        g_SpawnedActors[index].type         = 0x16;
+        g_SpawnedActors[index].header.mode  = 1;
+        g_SpawnedActors[index].area_slot    = (u8)i;
+        g_SpawnedActors[index].direction    = (u8)(type >> 4);
+        distance = Area_HeightSample(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed) + 0x400;
         COORD_INT(g_SpawnedActors[index].pos.z) = distance;
         i++;
     } while (i < count);

@@ -105,7 +105,8 @@ MATCH void func_801C2018(void) {
             if (((s32 (*)(void*, s32))SYS_TestFlag)(&g_SaveData.scene_event_flags, bit_index) == 0) {
                 type_10_count         = 0;
                 selected_record_count = 0;
-                for (record_byte_offset = 0; record_byte_offset < FAIRY_JOB_COUNT * FAIRY_JOB_STRIDE; record_byte_offset += FAIRY_JOB_STRIDE) {
+                for (record_byte_offset = 0; record_byte_offset < FAIRY_JOB_COUNT * FAIRY_JOB_STRIDE;
+                     record_byte_offset += FAIRY_JOB_STRIDE) {
                     if (((u8*)g_SaveData.fairy_jobs)[record_byte_offset] != 0) {
                         record_type = ((u8*)g_SaveData.fairy_jobs)[record_byte_offset + 1];
                         if (record_type == record_type_10) {

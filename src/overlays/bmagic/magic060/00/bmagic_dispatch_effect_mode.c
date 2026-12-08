@@ -10,7 +10,8 @@ static void BMagic_IdentifyDimDraw(void);
 static void BMagic_IdentifySquareDraw(void);
 
 /* func_801EFF88 */
-MATCH static void BMagic_IdentifyDimUpdate(void){BMAGIC_DISPATCH_AND_CALL_RUNNING(s_BMagicIdentifyDimStepHandlers, BMagic_IdentifyDimDraw)}
+MATCH static void BMagic_IdentifyDimUpdate(void){
+    BMAGIC_DISPATCH_AND_CALL_RUNNING(s_BMagicIdentifyDimStepHandlers, BMagic_IdentifyDimDraw)}
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_ClearTimerNextStep.inc.c"
 
@@ -58,7 +59,8 @@ MATCH static void BMagic_IdentifyDimDraw(void) {
 }
 
 /* func_801F0254 */
-MATCH static void BMagic_IdentifySquareUpdate(void){BMAGIC_DISPATCH_AND_CALL_RUNNING(s_BMagicIdentifySquareStepHandlers, BMagic_IdentifySquareDraw)}
+MATCH static void BMagic_IdentifySquareUpdate(void){
+    BMAGIC_DISPATCH_AND_CALL_RUNNING(s_BMagicIdentifySquareStepHandlers, BMagic_IdentifySquareDraw)}
 
 /* func_801F02CC */
 MATCH static void BMagic_IdentifySquareWait(void) {
@@ -112,15 +114,15 @@ MATCH static void BMagic_IdentifySquareDraw(void) {
     setXY0(prim, FIXED_MUL(rsin(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]) + SCREEN_HALF_WIDTH,
            FIXED_MUL(rcos(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]) + SCREEN_HALF_HEIGHT);
     g_ScratchPad.cells.words[2] = ((SELF(PartyMember)->arg.count + 14) & 0x1F) << 7;
-    prim->x1                    = FIXED_MUL(rsin(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]) + SCREEN_HALF_WIDTH;
-    prim->y1                    = FIXED_MUL(rcos(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]) + SCREEN_HALF_HEIGHT;
+    prim->x1 = FIXED_MUL(rsin(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]) + SCREEN_HALF_WIDTH;
+    prim->y1 = FIXED_MUL(rcos(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]) + SCREEN_HALF_HEIGHT;
     g_ScratchPad.cells.words[2] = ((SELF(PartyMember)->arg.count + 30) & 0x1F) << 7;
-    prim->x2                    = FIXED_MUL(rsin(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]) + SCREEN_HALF_WIDTH;
-    prim->y2                    = FIXED_MUL(rcos(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]) + SCREEN_HALF_HEIGHT;
+    prim->x2 = FIXED_MUL(rsin(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]) + SCREEN_HALF_WIDTH;
+    prim->y2 = FIXED_MUL(rcos(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]) + SCREEN_HALF_HEIGHT;
     g_ScratchPad.cells.words[2] = ((SELF(PartyMember)->arg.count + 22) & 0x1F) << 7;
-    prim->x3                    = FIXED_MUL(rsin(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]) + SCREEN_HALF_WIDTH;
-    prim->y3                    = FIXED_MUL(rcos(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]) + SCREEN_HALF_HEIGHT;
-    shade                       = SELF(PartyMember)->arg.count / 3;
+    prim->x3 = FIXED_MUL(rsin(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]) + SCREEN_HALF_WIDTH;
+    prim->y3 = FIXED_MUL(rcos(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]) + SCREEN_HALF_HEIGHT;
+    shade    = SELF(PartyMember)->arg.count / 3;
     g_ScratchPad.cells.words[1] = shade * 6;
     GFX_SET_RGB_ALL(prim, g_ScratchPad.cells.words[1], g_ScratchPad.cells.words[1], g_ScratchPad.cells.words[1]);
     GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(POLY_G4));
@@ -174,8 +176,11 @@ MATCH void BMagic_IdentifyFadeDown(void) {
 }
 
 /* D_801F0BB0 */
-Callback        g_BMagicEffectModeHandlers[3]         = {BMagic_IdentifyDimUpdate, BMagic_IdentifySquareUpdate, BMagic_IdentifyFadeUpdate};
+Callback        g_BMagicEffectModeHandlers[3]         = {BMagic_IdentifyDimUpdate, BMagic_IdentifySquareUpdate,
+                                                         BMagic_IdentifyFadeUpdate};
 /* D_801F0BBC */
-static Callback s_BMagicIdentifyDimStepHandlers[4]    = {Effect_ClearTimerNextStep, BMagic_IdentifyDimIn, BMagic_IdentifyDimHold, Effect_TickOnTimerZero};
+static Callback s_BMagicIdentifyDimStepHandlers[4]    = {Effect_ClearTimerNextStep, BMagic_IdentifyDimIn,
+                                                         BMagic_IdentifyDimHold, Effect_TickOnTimerZero};
 /* D_801F0BCC */
-static Callback s_BMagicIdentifySquareStepHandlers[4] = {BMagic_IdentifySquareWait, BMagic_IdentifySquareSpin, BMagic_IdentifySquareHold, BMagic_IdentifyEffectEnd};
+static Callback s_BMagicIdentifySquareStepHandlers[4] = {BMagic_IdentifySquareWait, BMagic_IdentifySquareSpin,
+                                                         BMagic_IdentifySquareHold, BMagic_IdentifyEffectEnd};

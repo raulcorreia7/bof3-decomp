@@ -48,11 +48,13 @@ MATCH void Scene_CedarWoodsHouseRun(void) {
             if (g_Game.party_size == 3) {
                 g_ScriptVars[2]          = 5;
                 g_ScenarioState.sub_step = 0x18;
-                Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE, TO_COORD(0x51), TO_COORD(8), AREA_ENTRY_MAP_LOADING | FACING_DOWN);
+                Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE, TO_COORD(0x51), TO_COORD(8),
+                                       AREA_ENTRY_MAP_LOADING | FACING_DOWN);
             } else {
                 g_ScriptVars[2]          = 5;
                 g_ScenarioState.sub_step = 0x18;
-                Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE, TO_COORD(0x50), TO_COORD(5), AREA_ENTRY_MAP_LOADING | FACING_DOWN_LEFT);
+                Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE, TO_COORD(0x50), TO_COORD(5),
+                                       AREA_ENTRY_MAP_LOADING | FACING_DOWN_LEFT);
             }
             SND_BGMPlay(7, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             break;

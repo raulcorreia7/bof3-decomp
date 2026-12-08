@@ -203,7 +203,8 @@ extern AreaMapBundle g_AreaMapBundle;
 /* Row y of the cell grid. */
 #define AREA_MAP_GRID_ROW(y)     (AREA_MAP_GRID + (y) * AREA_MAP_BUNDLE->width)
 /* The tile descriptors, one word each, after the grid's (width * height + 1) / 2 words. */
-#define AREA_MAP_TILES           (AREA_MAP_SECTION(AREA_MAP_BUNDLE->grid_offset) + (AREA_MAP_BUNDLE->width * AREA_MAP_BUNDLE->height + 1) / 2)
+#define AREA_MAP_TILES                                                                                            \
+    (AREA_MAP_SECTION(AREA_MAP_BUNDLE->grid_offset) + (AREA_MAP_BUNDLE->width * AREA_MAP_BUNDLE->height + 1) / 2)
 
 /* Word bits of D_80146258, the world input/scheduler lock word. Bit 3 skips
  * Area_ScrollAdvance; bit 6 blocks the menu request; bit 8 is set while a

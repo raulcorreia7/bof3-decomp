@@ -518,7 +518,8 @@ MATCH static void Scene_DrawRippleOrb(s16 x, s16 y, s16 height, s16 width) {
         SetPolyGT4(prim);
         SetSemiTrans(prim, 0);
         setXYWH(prim, x - half + skew, i + (y - height), half, 1);
-        setUV4(prim, 0x40 - half, i - (height - 0x40), 0x40, i - (height - 0x40), 0x40 - half, i + 0x40 - height + 1, 0x40, i + 0x40 - height + 1);
+        setUV4(prim, 0x40 - half, i - (height - 0x40), 0x40, i - (height - 0x40), 0x40 - half, i + 0x40 - height + 1,
+               0x40, i + 0x40 - height + 1);
         prim->tpage = GetTPage(TPAGE_DEPTH_15BIT, TPAGE_ABR_HALF, 0x340, 0x100);
         prim->g0    = 0x40;
         prim->r0    = 0x40;
@@ -538,7 +539,8 @@ MATCH static void Scene_DrawRippleOrb(s16 x, s16 y, s16 height, s16 width) {
         SetPolyGT4(prim);
         SetSemiTrans(prim, 0);
         setXYWH(prim, x + skew, i + (y - height), half, 1);
-        setUV4(prim, 0, i + 0x40 - height - 0x80, half, i + 0x40 - height - 0x80, 0, i + 0x40 - height - 0x7F, half, i + 0x40 - height - 0x7F);
+        setUV4(prim, 0, i + 0x40 - height - 0x80, half, i + 0x40 - height - 0x80, 0, i + 0x40 - height - 0x7F, half,
+               i + 0x40 - height - 0x7F);
         prim->tpage = GetTPage(TPAGE_DEPTH_15BIT, TPAGE_ABR_HALF, 0x340, 0x100);
         prim->b0    = 0x60;
         prim->g0    = 0x60;
@@ -573,7 +575,8 @@ MATCH static void Scene_StepRippleOrb(void) {
     SELF(Actor)->screen_y = screen_y;
     Scene_CaptureRippleVRAM((s16)SELF(Actor)->screen_x, (s16)screen_y);
     Scene_PushRippleWave(SELF(Actor)->script_pc);
-    Scene_DrawRippleOrb((s16)SELF(Actor)->screen_x, SELF(Actor)->screen_y, (s16)SELF(Actor)->sort_key, (s16)SELF(Actor)->script_section);
+    Scene_DrawRippleOrb((s16)SELF(Actor)->screen_x, SELF(Actor)->screen_y, (s16)SELF(Actor)->sort_key,
+                        (s16)SELF(Actor)->script_section);
 }
 
 /* Draw a 16-slice disc of blended quads around (x, y); the colours keep retail's store order, which setRGB0..3 change. */
@@ -1006,7 +1009,8 @@ MATCH static void Scene_DrawShadowDisc(WorldPos* pos, s32 unused, s16 jitter, s3
     s32      depth;
     s32      root;
 
-    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, 0x100) & HALF_MASK, NULL);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, 0x100) & HALF_MASK,
+                NULL);
     {
         Coord cell_x = {pos->x.fixed};
         Coord cell_y = {pos->y.fixed};
@@ -1103,7 +1107,8 @@ MATCH void Scene_ModeEnterArea(void) {
         if (g_GameCellType == 2 && !SYS_TestFlag(g_SceneFlags, 6)) {
             Game_SetScriptActive();
             Scene_SetupParty(3);
-            Area_ScrollAdvance(Area_HeightSample(g_AreaScrollTargetX = TO_COORD_HALF(81), g_AreaScrollTargetY = TO_COORD_HALF(30)));
+            Area_ScrollAdvance(
+                Area_HeightSample(g_AreaScrollTargetX = TO_COORD_HALF(81), g_AreaScrollTargetY = TO_COORD_HALF(30)));
             Area_InitMapRenderer();
             g_Actors[0].header.mode  = 4;
             g_Actors[0].script_index = 13;
@@ -1133,7 +1138,8 @@ MATCH void Scene_ModeEnterArea(void) {
             *flags |= 0x40;
         }
     }
-    if (g_GameAreaId == AREA_ID_CEDAR_WOODS_HOUSE_AFTER_BALIO_SUNDER && !SYS_TestFlag(g_SceneFlags, 12) && SYS_TestFlag(g_SceneFlags, 11)) {
+    if (g_GameAreaId == AREA_ID_CEDAR_WOODS_HOUSE_AFTER_BALIO_SUNDER && !SYS_TestFlag(g_SceneFlags, 12) &&
+        SYS_TestFlag(g_SceneFlags, 11)) {
         Game_SetScriptActive();
         g_AreaDrawFlags          = 0;
         g_ScenarioState.step     = 8;
@@ -1168,14 +1174,16 @@ MATCH void Scene_ModeEnterArea(void) {
                     SYS_ThreadWait(1);
                 }
                 Scene_SetupParty(0);
-                Area_ScrollAdvance(Area_HeightSample(g_AreaScrollTargetX = TO_COORD_HALF(41), g_AreaScrollTargetY = TO_COORD(13)));
+                Area_ScrollAdvance(
+                    Area_HeightSample(g_AreaScrollTargetX = TO_COORD_HALF(41), g_AreaScrollTargetY = TO_COORD(13)));
                 Area_InitMapRenderer();
                 SYS_SetFlag(g_SceneFlags, 17);
             }
             if (SYS_TestFlag(g_SceneFlags, 19) && !SYS_TestFlag(g_SceneFlags, 20)) {
                 Game_SetScriptActive();
                 Scene_SetupParty(2);
-                Area_ScrollAdvance(Area_HeightSample(g_AreaScrollTargetX = TO_COORD_HALF(10), g_AreaScrollTargetY = TO_COORD(20)));
+                Area_ScrollAdvance(
+                    Area_HeightSample(g_AreaScrollTargetX = TO_COORD_HALF(10), g_AreaScrollTargetY = TO_COORD(20)));
                 Area_InitMapRenderer();
                 /* retail bug: an extra flags argument shifts 20 out, so flag 20 is never set here */
                 ((void (*)(void*, void*, u8))SYS_SetFlag)(g_SceneFlags, g_SceneFlags, 20);
@@ -1296,14 +1304,16 @@ MATCH void Scene_RunAdultAwakening(void) {
             g_AreaDrawFlags       = 0;
             g_ScenarioState.timer = 0x40;
             /* FAKE: a writable table read keeps the slot load below the two stores, as retail has it. */
-            SND_StartDecrescendo(g_SelectionSepSlots[g_SaveData.snd_bgm_id * 4], g_SelectionSequences[g_SaveData.snd_bgm_id * 4], BGM_CUE_LEVEL_DEFAULT, 0x40);
+            SND_StartDecrescendo(g_SelectionSepSlots[g_SaveData.snd_bgm_id * 4],
+                                 g_SelectionSequences[g_SaveData.snd_bgm_id * 4], BGM_CUE_LEVEL_DEFAULT, 0x40);
             g_ScenarioState.sub_step = 6;
             break;
         case 6:
             if (--g_ScenarioState.timer != 0) {
                 break;
             }
-            SND_SeqStop(g_SelectionSepSlots[g_SaveData.snd_bgm_id * 4], g_SelectionSequences[g_SaveData.snd_bgm_id * 4]);
+            SND_SeqStop(g_SelectionSepSlots[g_SaveData.snd_bgm_id * 4],
+                        g_SelectionSequences[g_SaveData.snd_bgm_id * 4]);
             character                                              = &D_80181B17;
             g_SaveData.characters[*character].character_id         = CHAR_ID_RYU_ADULT;
             g_SaveData.characters[*character].base.surprise_chance = 0x37;

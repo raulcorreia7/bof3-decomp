@@ -202,8 +202,9 @@ MATCH void Battle_ResetFocusCounter(void) {
             }
         } else {
             {
-                u32 flags = ENEMY_COMBATANT(g_Battle.active_battler).turn.action_flags.value & BATTLER_ACTION_POWER_BOOST;
-                clr       = 0xFFFFFFBFu;
+                u32 flags =
+                    ENEMY_COMBATANT(g_Battle.active_battler).turn.action_flags.value & BATTLER_ACTION_POWER_BOOST;
+                clr = 0xFFFFFFBFu;
 
                 if (flags != 0u) {
                     /* FAKE: retail keeps the enemy index in v1. */
@@ -230,8 +231,9 @@ MATCH void Battle_ResetFocusCounter(void) {
             }
         } else {
             {
-                u32 flags = ENEMY_COMBATANT(g_Battle.active_battler).turn.action_flags.value & BATTLER_ACTION_MEDITATION;
-                clr       = 0xFFFFFF7Fu;
+                u32 flags =
+                    ENEMY_COMBATANT(g_Battle.active_battler).turn.action_flags.value & BATTLER_ACTION_MEDITATION;
+                clr = 0xFFFFFF7Fu;
 
                 if (flags != 0u) {
                     /* FAKE: retail keeps the enemy index in v1. */
@@ -535,7 +537,8 @@ MATCH static u8 Battle_EndRound(void) {
     count = 0;
     for (slot = 0; slot < BATTLE_PARTY_CHARACTERS_COUNT; slot++) {
         if (Battle_GetActionLock(slot) == 0) {
-            if ((g_Game.members[slot].u.turn.action_flags.value & BATTLER_ACTION_CHARGING) && (g_Game.members[slot].charge_counter == 3)) {
+            if ((g_Game.members[slot].u.turn.action_flags.value & BATTLER_ACTION_CHARGING) &&
+                (g_Game.members[slot].charge_counter == 3)) {
                 count++;
                 g_Game.members[slot].header.mode         = 6;
                 g_Game.members[slot].header.step         = 5;
@@ -551,7 +554,8 @@ MATCH static u8 Battle_EndRound(void) {
     }
     for (slot = 3; slot < 11; slot++) {
         if (Battle_GetActionLock(slot) == 0) {
-            if ((ENEMY_COMBATANT(slot).turn.action_flags.value & BATTLER_ACTION_CHARGING) && (g_Game.members[slot].charge_counter == 3)) {
+            if ((ENEMY_COMBATANT(slot).turn.action_flags.value & BATTLER_ACTION_CHARGING) &&
+                (g_Game.members[slot].charge_counter == 3)) {
                 count++;
                 ENEMY_COMBATANT(slot).header.mode       = 6;
                 ENEMY_COMBATANT(slot).header.step       = 5;
@@ -581,7 +585,8 @@ MATCH static u8 func_801D54F8(void) {
     count      = 0u;
     last_index = 0u;
     for (index = 0u; index < BATTLE_PARTY_CHARACTERS_COUNT; index++) {
-        if ((Battle_GetActionLock(index) == 0u) && (HAS_STATUS(g_Game.members[index], 0x800u)) && (g_Game.members[index].status_counter == 5u)) {
+        if ((Battle_GetActionLock(index) == 0u) && (HAS_STATUS(g_Game.members[index], 0x800u)) &&
+            (g_Game.members[index].status_counter == 5u)) {
             last_index = index;
             count += 1u;
             g_Game.members[index].status_counter = 0u;
@@ -775,7 +780,8 @@ MATCH static u8 Battle_ApplyTurnDamage(void) {
             if (g_Game.members[slot].chr.character_id == CHAR_ID_PECO) {
                 g_Game.members[slot].u.turn.hp_change -= (g_Game.members[slot].chr.stats.max_hp + 10) / 20;
             }
-            if (g_Game.members[slot].chr.character_id == CHAR_ID_RYU_ADULT || g_Game.members[slot].chr.character_id == CHAR_ID_RYU_YOUNG) {
+            if (g_Game.members[slot].chr.character_id == CHAR_ID_RYU_ADULT ||
+                g_Game.members[slot].chr.character_id == CHAR_ID_RYU_YOUNG) {
                 if (g_Game.members[slot].u.turn.action_flags.volatile_value & BATTLER_ACTION_DRAGON_FORM) {
                     if (g_Battle.dragon_form == 0x12) {
                         g_Game.members[slot].u.turn.hp_change -= (g_Game.members[slot].chr.stats.max_hp + 10) / 20;
@@ -783,7 +789,7 @@ MATCH static u8 Battle_ApplyTurnDamage(void) {
                 }
             }
             if (g_Game.members[slot].chr.equip.weapon == WEAPON_BEAST_SPEAR) {
-                delta                                 = g_Game.members[slot].u.turn.hp_change + (g_Game.members[slot].chr.stats.max_hp + 10) / 20;
+                delta = g_Game.members[slot].u.turn.hp_change + (g_Game.members[slot].chr.stats.max_hp + 10) / 20;
                 g_Game.members[slot].u.turn.hp_change = delta;
                 if (delta >= g_Game.members[slot].chr.hp) {
                     g_Game.members[slot].u.turn.hp_change = g_Game.members[slot].chr.hp - 1;
@@ -975,7 +981,8 @@ u32 D_801D0C00 = 16;
 /* 0x801D0C04 */
 /* D_801D0C04 */
 ModeHandlers6 g_BattleModeHandlers = {
-    Battle_DispatchStep, Battle_UpdateCommands, Battle_UpdateTurnSetup, Battle_UpdateTurns, Battle_UpdateRoundEnd, Battle_UpdateResult,
+    Battle_DispatchStep, Battle_UpdateCommands, Battle_UpdateTurnSetup,
+    Battle_UpdateTurns,  Battle_UpdateRoundEnd, Battle_UpdateResult,
 };
 
 /* 0x801D0C1C */

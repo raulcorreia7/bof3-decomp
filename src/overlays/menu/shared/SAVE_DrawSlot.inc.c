@@ -9,10 +9,12 @@ MATCH void SAVE_DrawSlot(u8 index, s32 left, s32 top, SaveSlotRow* slot) {
 
     x = left;
     y = top;
-    UI_WindowDraw(left + 8, y, MENU_SAVE_SLOT_WINDOW_WIDTH, MENU_SAVE_SLOT_WINDOW_HEIGHT, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
+    UI_WindowDraw(left + 8, y, MENU_SAVE_SLOT_WINDOW_WIDTH, MENU_SAVE_SLOT_WINDOW_HEIGHT, UI_WINDOW_STYLE_PLAIN,
+                  g_SaveData.window_style);
     if (slot != NULL) {
         GFX_AddDrawMode(getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
-        Menu_DrawPanelIcon((left + 9), (top + 5), (u8)(index + 3), 0x1E, GetClut(16, STAGE_PALETTE_Y), GFX_COLOR_NEUTRAL);
+        Menu_DrawPanelIcon((left + 9), (top + 5), (u8)(index + 3), 0x1E, GetClut(16, STAGE_PALETTE_Y),
+                           GFX_COLOR_NEUTRAL);
         for (i = 0; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {
             icon = *(slot->bytes.unk_00 + i + 5);
             if (icon != GAME_NONE) {

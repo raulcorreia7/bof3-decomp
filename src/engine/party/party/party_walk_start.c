@@ -29,24 +29,44 @@ MATCH void Party_FloorDamageUpdate(void) {
     if (flags & 0x400) {
         index = GAME_NONE;
     } else {
-        if (Game_TestMapCells(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, SELF(Actor)->voice_flags.scene_flag, 0x80, 0) & BYTE_MASK) {
+        if (Game_TestMapCells(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, SELF(Actor)->voice_flags.scene_flag,
+                              0x80, 0) &
+            BYTE_MASK) {
             index = PARTY_FLOOR_DAMAGE_HP_LIGHT;
-        } else if (Game_TestMapCells(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, SELF(Actor)->voice_flags.scene_flag, 0x81, 0) & BYTE_MASK) {
+        } else if (Game_TestMapCells(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed,
+                                     SELF(Actor)->voice_flags.scene_flag, 0x81, 0) &
+                   BYTE_MASK) {
             index = PARTY_FLOOR_DAMAGE_HP_MEDIUM;
-        } else if (Game_TestMapCells(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, SELF(Actor)->voice_flags.scene_flag, 0x82, 0) & BYTE_MASK) {
+        } else if (Game_TestMapCells(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed,
+                                     SELF(Actor)->voice_flags.scene_flag, 0x82, 0) &
+                   BYTE_MASK) {
             index = PARTY_FLOOR_DAMAGE_HP_HEAVY;
-        } else if (Game_TestMapCells(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, SELF(Actor)->voice_flags.scene_flag, 0x83, 0) & BYTE_MASK) {
+        } else if (Game_TestMapCells(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed,
+                                     SELF(Actor)->voice_flags.scene_flag, 0x83, 0) &
+                   BYTE_MASK) {
             index = PARTY_FLOOR_DAMAGE_HP_SEVERE;
-        } else if (Game_TestMapCells(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, SELF(Actor)->voice_flags.scene_flag, 0x84, 0) & BYTE_MASK) {
+        } else if (Game_TestMapCells(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed,
+                                     SELF(Actor)->voice_flags.scene_flag, 0x84, 0) &
+                   BYTE_MASK) {
             index = PARTY_FLOOR_DAMAGE_POISON;
-        } else if (Game_TestMapCells(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, SELF(Actor)->voice_flags.scene_flag, 0x85, 0) & BYTE_MASK) {
+        } else if (Game_TestMapCells(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed,
+                                     SELF(Actor)->voice_flags.scene_flag, 0x85, 0) &
+                   BYTE_MASK) {
             index = PARTY_FLOOR_DAMAGE_CONFUSION;
-        } else if (Game_TestMapCells(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, SELF(Actor)->voice_flags.scene_flag, 0x86, 0) & BYTE_MASK) {
+        } else if (Game_TestMapCells(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed,
+                                     SELF(Actor)->voice_flags.scene_flag, 0x86, 0) &
+                   BYTE_MASK) {
             index = PARTY_FLOOR_DAMAGE_AP_LIGHT;
-        } else if (Game_TestMapCells(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, SELF(Actor)->voice_flags.scene_flag, 0x87, 0) & BYTE_MASK) {
+        } else if (Game_TestMapCells(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed,
+                                     SELF(Actor)->voice_flags.scene_flag, 0x87, 0) &
+                   BYTE_MASK) {
             index = PARTY_FLOOR_DAMAGE_AP_MEDIUM;
         } else {
-            index = (Game_TestMapCells(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, SELF(Actor)->voice_flags.scene_flag, 0x88, 0) & BYTE_MASK) ? PARTY_FLOOR_DAMAGE_AP_HEAVY : GAME_NONE;
+            index = (Game_TestMapCells(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed,
+                                       SELF(Actor)->voice_flags.scene_flag, 0x88, 0) &
+                     BYTE_MASK)
+                        ? PARTY_FLOOR_DAMAGE_AP_HEAVY
+                        : GAME_NONE;
         }
     }
     if (index != GAME_NONE) {
@@ -220,7 +240,8 @@ MATCH void func_801C329C(void) {
                     do {
                         id  = g_SaveData.party.order[PARTY_ORDER_FIELD][index];
                         sel = g_CharSlot[id];
-                        if ((g_SaveData.characters[sel].status & STATUS_POISONED) && ((Char_HPLose(1, id) & HALF_MASK) != 0)) {
+                        if ((g_SaveData.characters[sel].status & STATUS_POISONED) &&
+                            ((Char_HPLose(1, id) & HALF_MASK) != 0)) {
                             found = 1;
                         }
                         index++;
@@ -276,7 +297,9 @@ MATCH static s32 Party_StartFloorDamage(s32 wanted_code, s32 damage_index, s32 f
     s32 result;
     s32 enabled;
 
-    if (Area_CellTestCorners(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, SELF(Actor)->voice_flags.scene_flag, wanted_code & BYTE_MASK, 0) & BYTE_MASK) {
+    if (Area_CellTestCorners(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, SELF(Actor)->voice_flags.scene_flag,
+                             wanted_code & BYTE_MASK, 0) &
+        BYTE_MASK) {
         return 0;
     }
     enabled = find_facing & BYTE_MASK;
@@ -286,7 +309,9 @@ MATCH static s32 Party_StartFloorDamage(s32 wanted_code, s32 damage_index, s32 f
     if (enabled) {
         for (;;) {
             route  = ((SELF(Actor)->direction ^ 0x4) + i) & 0x7;
-            result = Game_TestPlacement(SELF(Actor)->pos.x.fixed + g_FacingStepOffsets[route].x * 2, SELF(Actor)->pos.y.fixed + g_FacingStepOffsets[route].y * 2, 0, COORD_INT(SELF(Actor)->pos.z)) &
+            result = Game_TestPlacement(SELF(Actor)->pos.x.fixed + g_FacingStepOffsets[route].x * 2,
+                                        SELF(Actor)->pos.y.fixed + g_FacingStepOffsets[route].y * 2, 0,
+                                        COORD_INT(SELF(Actor)->pos.z)) &
                      BYTE_MASK;
             /* FAKE: holds the increment after the probe call. */
             FAKE_ORDER_FENCE();

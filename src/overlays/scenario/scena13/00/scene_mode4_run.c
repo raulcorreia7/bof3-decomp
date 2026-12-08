@@ -20,7 +20,9 @@ MATCH void Scene_RunFreighterArrival(void) {
             break;
         case 10:
             if (g_ScriptVars[0] == 0x10) {
-                g_SceneActorSlot = Actor_SpawnAt(4, 5, D_80181B28[g_Game.members[0].chr.character_id], g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, g_Game.members[0].pos.z.fixed);
+                g_SceneActorSlot =
+                    Actor_SpawnAt(4, 5, D_80181B28[g_Game.members[0].chr.character_id], g_Game.members[0].pos.x.fixed,
+                                  g_Game.members[0].pos.y.fixed, g_Game.members[0].pos.z.fixed);
                 g_ScenarioState.sub_step = 11;
             }
             break;
@@ -53,7 +55,8 @@ MATCH void Scene_RunFreighterArrival(void) {
         case 23:
             if (g_ScriptVars[0] == 8) {
                 SYS_SetFlag(g_SceneFlags, 0xE);
-                Game_RequestAreaChange(AREA_ID_URKAN_TAPA_WORLD_MAP, TO_COORD(36), TO_COORD(32), AREA_ENTRY_MAP_LOADING | FACING_UP);
+                Game_RequestAreaChange(AREA_ID_URKAN_TAPA_WORLD_MAP, TO_COORD(36), TO_COORD(32),
+                                       AREA_ENTRY_MAP_LOADING | FACING_UP);
                 g_GamePrevSelection      = GAME_NONE;
                 g_GameRequestType        = UI_MODE_FADE_IN;
                 g_ScenarioState.sub_step = 24;
@@ -67,7 +70,8 @@ MATCH void Scene_RunFreighterArrival(void) {
         case 25:
             if (g_ScriptVars[0] == 1) {
                 g_ScriptVars[0] = 0;
-                Game_RequestAreaChange(AREA_ID_STEEL_BEACH_FREIGHTER, TO_COORD(16), TO_COORD(9) + COORD_HALF, AREA_ENTRY_MAP_LOADING | FACING_UP);
+                Game_RequestAreaChange(AREA_ID_STEEL_BEACH_FREIGHTER, TO_COORD(16), TO_COORD(9) + COORD_HALF,
+                                       AREA_ENTRY_MAP_LOADING | FACING_UP);
                 g_GamePrevSelection      = 0x5C;
                 g_GameEntryMode          = UI_MODE_FADE_OUT;
                 g_ScenarioState.sub_step = 26;
@@ -100,7 +104,8 @@ MATCH void Scene_RunFreighterArrival(void) {
             if (g_GameStateIndex == GAME_REQUEST_IDLE) {
                 g_ScriptVars[0] = 0;
                 SYS_SetFlag(g_SceneFlags, 0xF);
-                Game_RequestAreaChange(AREA_ID_STEEL_BEACH_FREIGHTER, TO_COORD(16), TO_COORD(9) + COORD_HALF, FACING_RIGHT);
+                Game_RequestAreaChange(AREA_ID_STEEL_BEACH_FREIGHTER, TO_COORD(16), TO_COORD(9) + COORD_HALF,
+                                       FACING_RIGHT);
                 g_GameRequestType        = GAME_NONE;
                 g_GameEntryMode          = GAME_NONE;
                 g_ScenarioState.sub_step = 30;

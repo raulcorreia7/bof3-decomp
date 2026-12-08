@@ -4,8 +4,10 @@ MATCH static void Effect_RecordTrail(void) {
     s32 i;
 
     BMAGIC_SHIFT_TRAIL(BMagic_Trail)
-    BMagic_Trail[SELF(PartyMember)->pick.variant][SELF(PartyMember)->param.timer].vx = SELF(PartyMember)->screen_x.value;
-    BMagic_Trail[SELF(PartyMember)->pick.variant][SELF(PartyMember)->param.timer].vy = SELF(PartyMember)->screen_y.value;
+    BMagic_Trail[SELF(PartyMember)->pick.variant][SELF(PartyMember)->param.timer].vx =
+        SELF(PartyMember)->screen_x.value;
+    BMagic_Trail[SELF(PartyMember)->pick.variant][SELF(PartyMember)->param.timer].vy =
+        SELF(PartyMember)->screen_y.value;
 }
 
 /* Clears the current battle magic trail slot. */

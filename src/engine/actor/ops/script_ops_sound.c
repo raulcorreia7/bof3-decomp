@@ -30,7 +30,8 @@ MATCH void Script_OpsRunSound(ScriptState* state, ScriptStream base) {
             state->cursor += 1;
             break;
         case ACTOR_SCRIPT_SOUND_PLAY_SEQUENCE:
-            SND_SeqPlay(SCRIPT_ARG8(base, state, 1), SCRIPT_ARG8(base, state, 2), SCRIPT_ARG8(base, state, 3), SCRIPT_ARG8(base, state, 3));
+            SND_SeqPlay(SCRIPT_ARG8(base, state, 1), SCRIPT_ARG8(base, state, 2), SCRIPT_ARG8(base, state, 3),
+                        SCRIPT_ARG8(base, state, 3));
             state->cursor += 3;
             break;
         case ACTOR_SCRIPT_SOUND_STOP_SEQUENCE:
@@ -38,19 +39,23 @@ MATCH void Script_OpsRunSound(ScriptState* state, ScriptStream base) {
             state->cursor += 2;
             break;
         case ACTOR_SCRIPT_SOUND_FADE_IN_SEQUENCE:
-            SND_SeqFadeIn(SCRIPT_ARG8(base, state, 1), SCRIPT_ARG8(base, state, 2), SCRIPT_ARG8(base, state, 3), SCRIPT_ARG8(base, state, 4));
+            SND_SeqFadeIn(SCRIPT_ARG8(base, state, 1), SCRIPT_ARG8(base, state, 2), SCRIPT_ARG8(base, state, 3),
+                          SCRIPT_ARG8(base, state, 4));
             state->cursor += 4;
             break;
         case ACTOR_SCRIPT_SOUND_START_DECRESCENDO:
-            SND_StartDecrescendo(SCRIPT_ARG8(base, state, 1), SCRIPT_ARG8(base, state, 2), SCRIPT_ARG8(base, state, 3), SCRIPT_ARG8(base, state, 4));
+            SND_StartDecrescendo(SCRIPT_ARG8(base, state, 1), SCRIPT_ARG8(base, state, 2), SCRIPT_ARG8(base, state, 3),
+                                 SCRIPT_ARG8(base, state, 4));
             state->cursor += 4;
             break;
         case ACTOR_SCRIPT_SOUND_QUEUE_SE_VOLUME:
-            SND_SEQueueVolume(SCRIPT_ARG8(base, state, 2) | (SCRIPT_ARG8(base, state, 1) << 8), SCRIPT_ARG8(base, state, 3), SCRIPT_ARG8(base, state, 4));
+            SND_SEQueueVolume(SCRIPT_ARG8(base, state, 2) | (SCRIPT_ARG8(base, state, 1) << 8),
+                              SCRIPT_ARG8(base, state, 3), SCRIPT_ARG8(base, state, 4));
             state->cursor += 4;
             break;
         case ACTOR_SCRIPT_SOUND_PLAY_CUE:
-            Actor_PlayCueByDistance(SCRIPT_ARG8(base, state, 2) | (SCRIPT_ARG8(base, state, 1) << 8), SCRIPT_ARG8(base, state, 3));
+            Actor_PlayCueByDistance(SCRIPT_ARG8(base, state, 2) | (SCRIPT_ARG8(base, state, 1) << 8),
+                                    SCRIPT_ARG8(base, state, 3));
             state->cursor += 3;
             break;
         case ACTOR_SCRIPT_SOUND_START_BGM:

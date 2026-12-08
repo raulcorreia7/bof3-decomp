@@ -103,7 +103,8 @@ MATCH void Battle_RunAilmentActor(void) {
 
     if ((g_Battle.flags & BATTLE_STATE_EFFECT_LOADING) &&
         ((g_BattleEffectBattler->slot == g_Battle.active_battler) ||
-         ((LOBU(g_Battle.action_type) == BATTLE_ACTION_ABILITY) && ((g_Battle.action_id == ABILITY_ACCESSION) || (g_Battle.action_id == ABILITY_TEMPTATION))))) {
+         ((LOBU(g_Battle.action_type) == BATTLE_ACTION_ABILITY) &&
+          ((g_Battle.action_id == ABILITY_ACCESSION) || (g_Battle.action_id == ABILITY_TEMPTATION))))) {
         SELF(PartyMember)->header.mode += 1;
         return;
     }
@@ -294,9 +295,9 @@ MATCH void Battle_GhostGrow(void) {
     if (step != COORD_ONE) {
         work->scale.x = step + 0x2000;
     } else {
-        work->scale_flag                                = 0;
-        index                                           = g_BattleEffectBattler->slot;
-        value                                           = g_Game.members[index].u.turn.damage_flags.value & ~BATTLER_DAMAGE_FORM_EFFECT_PLAYING;
+        work->scale_flag = 0;
+        index            = g_BattleEffectBattler->slot;
+        value            = g_Game.members[index].u.turn.damage_flags.value & ~BATTLER_DAMAGE_FORM_EFFECT_PLAYING;
         g_Game.members[index].u.turn.damage_flags.value = value;
         Effect_Reset();
     }

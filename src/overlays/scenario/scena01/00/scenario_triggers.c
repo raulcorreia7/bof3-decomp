@@ -376,22 +376,26 @@ MATCH s32 Scene_StartPositionEvent(s32 x, s32 y) {
                 g_ScenarioState.step = 21;
                 return 1;
             }
-        } else if (SYS_TestFlag(g_SceneFlags, 5) == 0 && (u32)(x - TO_COORD_HALF(85)) <= TO_COORD(1) && (u32)(y - TO_COORD(28)) <= TO_COORD_HALF(1)) {
+        } else if (SYS_TestFlag(g_SceneFlags, 5) == 0 && (u32)(x - TO_COORD_HALF(85)) <= TO_COORD(1) &&
+                   (u32)(y - TO_COORD(28)) <= TO_COORD_HALF(1)) {
             Game_SetScriptActive();
             g_GameFlags = (g_GameFlags ^ 6) & 0xFF7F;
-            Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_BUNYAN_BEFORE_NUE, TO_COORD(52), TO_COORD_HALF(23), AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
+            Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_BUNYAN_BEFORE_NUE, TO_COORD(52), TO_COORD_HALF(23),
+                                   AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
             return 1;
         }
     }
     if (g_GameArea.area_id == AREA_ID_YRAAL_ROAD_BEFORE_NUE) {
-        if (SYS_TestFlag(g_SceneFlags, 27) != 0 && SYS_TestFlag(g_SceneFlags, 2) == 0 && (u32)(x - TO_COORD(26)) <= TO_COORD_HALF(2) && (u32)(y - TO_COORD(26)) <= TO_COORD_HALF(3)) {
+        if (SYS_TestFlag(g_SceneFlags, 27) != 0 && SYS_TestFlag(g_SceneFlags, 2) == 0 &&
+            (u32)(x - TO_COORD(26)) <= TO_COORD_HALF(2) && (u32)(y - TO_COORD(26)) <= TO_COORD_HALF(3)) {
             Game_SetScriptActive();
             g_ScriptVars[0]          = 30;
             g_ScenarioState.sub_step = 0;
             g_ScenarioState.step     = 3;
             return 1;
         }
-        if (SYS_TestFlag(g_SceneFlags, 2) != 0 && SYS_TestFlag(g_SceneFlags, 3) == 0 && x == TO_COORD(22) && (u32)(y - TO_COORD(12)) <= TO_COORD_HALF(1)) {
+        if (SYS_TestFlag(g_SceneFlags, 2) != 0 && SYS_TestFlag(g_SceneFlags, 3) == 0 && x == TO_COORD(22) &&
+            (u32)(y - TO_COORD(12)) <= TO_COORD_HALF(1)) {
             Game_SetScriptActive();
             g_ScenarioState.sub_step = 10;
             g_ScriptVars[0]          = 0;
@@ -400,11 +404,13 @@ MATCH s32 Scene_StartPositionEvent(s32 x, s32 y) {
         }
     }
     if (g_GameArea.area_id == AREA_ID_MOUNT_GLAUS) {
-        if (SYS_TestFlag(g_SceneFlags, 10) == 0 && (u32)(y - TO_COORD_HALF(12)) <= TO_COORD(1) && (u32)(x - TO_COORD(72)) <= TO_COORD_HALF(1)) {
+        if (SYS_TestFlag(g_SceneFlags, 10) == 0 && (u32)(y - TO_COORD_HALF(12)) <= TO_COORD(1) &&
+            (u32)(x - TO_COORD(72)) <= TO_COORD_HALF(1)) {
             Game_SetScriptActive();
             g_ScriptVars[0] = 0;
             g_ScriptVars[2] = 7;
-            Game_RequestAreaChange(AREA_ID_MOUNT_GLAUS, TO_COORD(24), TO_COORD(24), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
+            Game_RequestAreaChange(AREA_ID_MOUNT_GLAUS, TO_COORD(24), TO_COORD(24),
+                                   AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
             return 1;
         }
     }
@@ -422,11 +428,13 @@ MATCH s32 Scene_StartPositionEvent(s32 x, s32 y) {
                     Game_SetScriptActive();
                     g_ScriptVars[0]          = 0;
                     g_ScenarioState.sub_step = 11;
-                    Game_RequestAreaChange(AREA_ID_NUE_CAVE, TO_COORD(69), TO_COORD_HALF(11), AREA_ENTRY_MAP_LOADING | FACING_UP);
+                    Game_RequestAreaChange(AREA_ID_NUE_CAVE, TO_COORD(69), TO_COORD_HALF(11),
+                                           AREA_ENTRY_MAP_LOADING | FACING_UP);
                     return 1;
                 }
             } else {
-                if (SYS_TestFlag(g_SceneFlags, 18) == 0 && SYS_TestFlag(g_SceneFlags, 16) == 0 && x == TO_COORD(61) && (u32)(y - TO_COORD(10)) <= TO_COORD_HALF(1)) {
+                if (SYS_TestFlag(g_SceneFlags, 18) == 0 && SYS_TestFlag(g_SceneFlags, 16) == 0 && x == TO_COORD(61) &&
+                    (u32)(y - TO_COORD(10)) <= TO_COORD_HALF(1)) {
                     Game_SetScriptActive();
                     g_ScenarioState.sub_step = 18;
                     return 1;

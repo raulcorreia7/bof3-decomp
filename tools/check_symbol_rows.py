@@ -14,7 +14,7 @@ overlay links against it.
 
 Usage: tools/check_symbol_rows.py [PLAIN_FLAGS] [JOBS]
 
-PLAIN_FLAGS is Meson's plain-flags.txt (default build/meson/plain-flags.txt); the build's
+PLAIN_FLAGS is CMake's plain-flags.txt (default build/cmake/plain-flags.txt); the build's
 compile_commands.json beside it says which image each source belongs to. The results are cached
 per preprocessed source in `~/.cache/bof3-cc/rows` (BOF3_CC_CACHE_DIR moves it; BOF3_CC_CACHE=0 turns
 the cache off).
@@ -134,12 +134,16 @@ def unit_names(
 
 
 def build_units(database: Path, root: Path) -> list[tuple[str, str, tuple[str, ...]]]:
-    """Return (image, source, include flags) of every game source Meson builds, as the build compiles it."""
+    """Return (image, source, include flags) of every game source CMake builds, as the build compiles it."""
     found = set()
     for entry in json.loads(database.read_text()):
         if not entry["file"].endswith(".c") or not entry["output"].startswith("src+"):
             continue
-        words = shlex.split(entry["command"])
+        words = (
+            entry["arguments"]
+            if "arguments" in entry
+            else shlex.split(entry["command"])
+        )
         asm = next(w for w in words if w.startswith("-DASM_DIR="))
         parts = asm.split("=", 1)[1].strip('"').split("/")
         image = "/".join(parts[parts[0] == "build" :][1:]).removesuffix("/hand")
@@ -184,7 +188,7 @@ def missing_rows(
 
 def main(argv: list[str]) -> int:
     root = repo_layout().root
-    flag_file = Path(argv[0] if argv else root / "build/meson/plain-flags.txt")
+    flag_file = Path(argv[0] if argv else root / "build/cmake/plain-flags.txt")
     jobs = (
         int(argv[1])
         if len(argv) > 1

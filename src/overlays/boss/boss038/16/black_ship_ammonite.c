@@ -23,7 +23,8 @@ MATCH static void Boss_InitAmmoniteScript(void) {
     SELF(PartyMember)->header.mode = BATTLE_ENEMY_MODE_STANCE;
     Script_AnimStepLoop();
     if (SYS_TestFlag(g_SceneFlags, 2) != 0) {
-        Battle_LoadEnemyBattler((g_BattleCurrentEnemy->slot - 3) & BYTE_MASK, Battle_FindEnemySlotById(ENEMY_ID_AMMONITE_ALT) & BYTE_MASK);
+        Battle_LoadEnemyBattler((g_BattleCurrentEnemy->slot - 3) & BYTE_MASK,
+                                Battle_FindEnemySlotById(ENEMY_ID_AMMONITE_ALT) & BYTE_MASK);
     }
 }
 
@@ -79,8 +80,10 @@ MATCH void Boss_InstallAmmoniteHooks(void) {
     g_Battle.target_selector    = BATTLE_TARGET_ENEMY_SIDE;
     SELF_SET(&g_BattleEnemyBattlers[7]);
     Battle_CenterCamera();
-    g_AreaScrollTargetCoordX.fixed = g_AreaEncounterPlacement.origin.x.fixed + (SELF(PartyMember)->pos.x.fixed - g_AreaEncounterPlacement.origin.x.fixed) / 2;
-    g_AreaScrollTargetCoordY.fixed = g_AreaEncounterPlacement.origin.y.fixed + (SELF(PartyMember)->pos.y.fixed - g_AreaEncounterPlacement.origin.y.fixed) / 2;
+    g_AreaScrollTargetCoordX.fixed = g_AreaEncounterPlacement.origin.x.fixed +
+                                     (SELF(PartyMember)->pos.x.fixed - g_AreaEncounterPlacement.origin.x.fixed) / 2;
+    g_AreaScrollTargetCoordY.fixed = g_AreaEncounterPlacement.origin.y.fixed +
+                                     (SELF(PartyMember)->pos.y.fixed - g_AreaEncounterPlacement.origin.y.fixed) / 2;
     g_AreaCameraSpeed              = 0x20;
 }
 
@@ -131,15 +134,19 @@ u8 g_BossEnemyScript[12] = {0x00, 0x00, 0x01, 0x01, 0x02, 0x02, 0x03, 0x03, 0x00
 u16 g_BossEnemyActions[4] = {0x0600, 0x0602, 0x0601, 0xFFFF};
 
 /* D_800C1C24 */
-Callback g_BossModeHandlers[12] = {Boss_InitAmmoniteScript, Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
-                                   Battle_EnemyUpdateHit,   Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
+Callback g_BossModeHandlers[12] = {Boss_InitAmmoniteScript,   Battle_EnemyDoNothing,       Battle_EnemyRequestStance,
+                                   Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
+                                   Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,      Battle_EnemyUpdateAction,
+                                   Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
 
 /* D_800C1C54 */
 Callback g_BossAmmoniteScriptHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C192C, Boss_DoNothing_800C1934};
 
 /* D_800C1C60 */
-Callback g_BossSample6ModeHandlers[12] = {Boss_InitSample6Script, Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
-                                          Battle_EnemyUpdateHit,  Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
+Callback g_BossSample6ModeHandlers[12] = {
+    Boss_InitSample6Script,      Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
+    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
+    Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     func_801E5288};
 
 /* D_800C1C90 */
 Callback g_BossSample6ScriptHandlers[3] = {Boss_DoNothing_800C1A1C, Boss_DoNothing_800C1A24, Boss_DoNothing_800C1A2C};

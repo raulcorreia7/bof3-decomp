@@ -103,12 +103,12 @@ MATCH static void BMagic_EvilEyeBeamAim(void) {
         }
     }
     Effect_RotatePosition(SELF(PartyMember));
-    record                     = g_BattleEffectBattler;
-    member                     = SELF(PartyMember);
-    member->pos.x.fixed        = record->pos.x.fixed + member->vars[0];
-    member->pos.y.fixed        = record->pos.y.fixed + member->vars[1];
-    member->pos.z.fixed        = record->pos.z.fixed + member->vars[2];
-    heading                    = ratan2(source->pos.x.fixed - member->pos.x.fixed, source->pos.y.fixed - member->pos.y.fixed);
+    record              = g_BattleEffectBattler;
+    member              = SELF(PartyMember);
+    member->pos.x.fixed = record->pos.x.fixed + member->vars[0];
+    member->pos.y.fixed = record->pos.y.fixed + member->vars[1];
+    member->pos.z.fixed = record->pos.z.fixed + member->vars[2];
+    heading             = ratan2(source->pos.x.fixed - member->pos.x.fixed, source->pos.y.fixed - member->pos.y.fixed);
     SELF(PartyMember)->vars[0] = heading;
     SELF(PartyMember)->vars[1] = 0;
     Battle_ProjectRange();
@@ -134,16 +134,18 @@ MATCH static void BMagic_EvilEyeBeamSeek(void) {
         SELF(PartyMember)->timer = count + 1;
     }
     actor = g_Battle.selected_actor;
-    setVector(&pos, (actor->pos.x.fixed >> 9) - AREA_CELL_ORIGIN, (actor->pos.y.fixed >> 9) - AREA_CELL_ORIGIN, (actor->pos.z.fixed + 0x800000) >> 17);
+    setVector(&pos, (actor->pos.x.fixed >> 9) - AREA_CELL_ORIGIN, (actor->pos.y.fixed >> 9) - AREA_CELL_ORIGIN,
+              (actor->pos.z.fixed + 0x800000) >> 17);
     Battle_StepRangeToward(pos, 0xC0);
     SELF(PartyMember)->vars[1] = SELF(PartyMember)->vars[0];
-    SELF(PartyMember)->vars[0] = ratan2(actor->pos.x.fixed - SELF(PartyMember)->pos.x.fixed, actor->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
+    SELF(PartyMember)->vars[0] = ratan2(actor->pos.x.fixed - SELF(PartyMember)->pos.x.fixed,
+                                        actor->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
     if (Battle_IsInRange((BattleRange*)actor, 0x8000) != 0) {
         SELF(PartyMember)->pos.x.fixed = actor->pos.x.fixed;
         SELF(PartyMember)->pos.y.fixed = actor->pos.y.fixed;
         SELF(PartyMember)->header.step += 1;
     } else {
-        diff                       = (SELF(PartyMember)->vars[1] & ANGLE_MASK) - (SELF(PartyMember)->vars[0] & ANGLE_MASK);
+        diff = (SELF(PartyMember)->vars[1] & ANGLE_MASK) - (SELF(PartyMember)->vars[0] & ANGLE_MASK);
         SELF(PartyMember)->vars[1] = diff;
         if (diff < 0) {
             SELF(PartyMember)->vars[1] = ~diff + 1;
@@ -213,7 +215,8 @@ MATCH static void BMagic_EvilEyeBeamDrawThin(void) {
     g_ScratchPad.cells.halves[7] = BMagic_Trail[SELF(PartyMember)->pick.variant][k].vy;
     g_ScratchPad.cells.halves[4] = BMagic_Trail[SELF(PartyMember)->pick.variant][k + 1].vx;
     g_ScratchPad.cells.halves[5] = BMagic_Trail[SELF(PartyMember)->pick.variant][k + 1].vy;
-    g_ScratchPad.cells.halves[1] = ratan2(g_ScratchPad.cells.halves[4] - g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[5] - g_ScratchPad.cells.halves[7]);
+    g_ScratchPad.cells.halves[1] = ratan2(g_ScratchPad.cells.halves[4] - g_ScratchPad.cells.halves[6],
+                                          g_ScratchPad.cells.halves[5] - g_ScratchPad.cells.halves[7]);
     g_ScratchPad.cells.halves[4] = BMagic_Trail[SELF(PartyMember)->pick.variant][k].vx;
     g_ScratchPad.cells.halves[5] = BMagic_Trail[SELF(PartyMember)->pick.variant][k].vy;
     for (k = k + 1; k < SELF(PartyMember)->timer; k++) {
@@ -225,18 +228,27 @@ MATCH static void BMagic_EvilEyeBeamDrawThin(void) {
         SetPolyG4(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
         g_ScratchPad.cells.halves[2] = (g_ScratchPad.cells.halves[1] + ANGLE_90) & ANGLE_MASK;
-        setXY0(prim, g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]),
-               g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]));
+        setXY0(
+            prim,
+            g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]),
+            g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]));
         g_ScratchPad.cells.halves[2] = (g_ScratchPad.cells.halves[1] - ANGLE_90) & ANGLE_MASK;
-        prim->x2                     = g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
-        prim->y2                     = g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
-        g_ScratchPad.cells.halves[1] = ratan2(g_ScratchPad.cells.halves[4] - g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[5] - g_ScratchPad.cells.halves[7]);
+        prim->x2 =
+            g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
+        prim->y2 =
+            g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
+        g_ScratchPad.cells.halves[1] = ratan2(g_ScratchPad.cells.halves[4] - g_ScratchPad.cells.halves[6],
+                                              g_ScratchPad.cells.halves[5] - g_ScratchPad.cells.halves[7]);
         g_ScratchPad.cells.halves[2] = (g_ScratchPad.cells.halves[1] + ANGLE_90) & ANGLE_MASK;
-        prim->x1                     = g_ScratchPad.cells.halves[4] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
-        prim->y1                     = g_ScratchPad.cells.halves[5] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
+        prim->x1 =
+            g_ScratchPad.cells.halves[4] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
+        prim->y1 =
+            g_ScratchPad.cells.halves[5] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
         g_ScratchPad.cells.halves[2] = (g_ScratchPad.cells.halves[1] - ANGLE_90) & ANGLE_MASK;
-        prim->x3                     = g_ScratchPad.cells.halves[4] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
-        prim->y3                     = g_ScratchPad.cells.halves[5] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
+        prim->x3 =
+            g_ScratchPad.cells.halves[4] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
+        prim->y3 =
+            g_ScratchPad.cells.halves[5] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
         g_ScratchPad.cells.halves[2] = 97 - (k - 1) * 6;
         g_ScratchPad.cells.halves[3] = 193 - (k - 1) * 12;
         setRGB0(prim, 1, 1, g_ScratchPad.cells.halves[3]);
@@ -268,7 +280,8 @@ MATCH static void BMagic_EvilEyeBeamDrawWide(void) {
     g_ScratchPad.cells.halves[7] = BMagic_Trail[SELF(PartyMember)->pick.variant][k].vy;
     g_ScratchPad.cells.halves[4] = BMagic_Trail[SELF(PartyMember)->pick.variant][k + 1].vx;
     g_ScratchPad.cells.halves[5] = BMagic_Trail[SELF(PartyMember)->pick.variant][k + 1].vy;
-    g_ScratchPad.cells.halves[1] = ratan2(g_ScratchPad.cells.halves[4] - g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[5] - g_ScratchPad.cells.halves[7]);
+    g_ScratchPad.cells.halves[1] = ratan2(g_ScratchPad.cells.halves[4] - g_ScratchPad.cells.halves[6],
+                                          g_ScratchPad.cells.halves[5] - g_ScratchPad.cells.halves[7]);
     g_ScratchPad.cells.halves[4] = BMagic_Trail[SELF(PartyMember)->pick.variant][k].vx;
     g_ScratchPad.cells.halves[5] = BMagic_Trail[SELF(PartyMember)->pick.variant][k].vy;
     for (k = k + 1; k < SELF(PartyMember)->timer; k++) {
@@ -280,14 +293,19 @@ MATCH static void BMagic_EvilEyeBeamDrawWide(void) {
         SetPolyG4(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
         g_ScratchPad.cells.halves[2] = (g_ScratchPad.cells.halves[1] + ANGLE_90) & ANGLE_MASK;
-        setXY0(prim, g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]),
-               g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]));
+        setXY0(
+            prim,
+            g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]),
+            g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]));
         prim->x2                     = g_ScratchPad.cells.halves[6];
         prim->y2                     = g_ScratchPad.cells.halves[7];
-        g_ScratchPad.cells.halves[1] = ratan2(g_ScratchPad.cells.halves[4] - g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[5] - g_ScratchPad.cells.halves[7]);
+        g_ScratchPad.cells.halves[1] = ratan2(g_ScratchPad.cells.halves[4] - g_ScratchPad.cells.halves[6],
+                                              g_ScratchPad.cells.halves[5] - g_ScratchPad.cells.halves[7]);
         g_ScratchPad.cells.halves[2] = (g_ScratchPad.cells.halves[1] + ANGLE_90) & ANGLE_MASK;
-        prim->x1                     = g_ScratchPad.cells.halves[4] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
-        prim->y1                     = g_ScratchPad.cells.halves[5] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
+        prim->x1 =
+            g_ScratchPad.cells.halves[4] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
+        prim->y1 =
+            g_ScratchPad.cells.halves[5] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
         prim->x3                     = g_ScratchPad.cells.halves[4];
         prim->y3                     = g_ScratchPad.cells.halves[5];
         g_ScratchPad.cells.halves[3] = 97 - (k - 1) * 6;
@@ -306,7 +324,8 @@ MATCH static void BMagic_EvilEyeBeamDrawWide(void) {
     g_ScratchPad.cells.halves[7] = BMagic_Trail[SELF(PartyMember)->pick.variant][k].vy;
     g_ScratchPad.cells.halves[4] = BMagic_Trail[SELF(PartyMember)->pick.variant][k + 1].vx;
     g_ScratchPad.cells.halves[5] = BMagic_Trail[SELF(PartyMember)->pick.variant][k + 1].vy;
-    g_ScratchPad.cells.halves[1] = ratan2(g_ScratchPad.cells.halves[4] - g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[5] - g_ScratchPad.cells.halves[7]);
+    g_ScratchPad.cells.halves[1] = ratan2(g_ScratchPad.cells.halves[4] - g_ScratchPad.cells.halves[6],
+                                          g_ScratchPad.cells.halves[5] - g_ScratchPad.cells.halves[7]);
     g_ScratchPad.cells.halves[4] = BMagic_Trail[SELF(PartyMember)->pick.variant][k].vx;
     g_ScratchPad.cells.halves[5] = BMagic_Trail[SELF(PartyMember)->pick.variant][k].vy;
     for (k = k + 1; k < SELF(PartyMember)->timer; k++) {
@@ -318,14 +337,19 @@ MATCH static void BMagic_EvilEyeBeamDrawWide(void) {
         SetPolyG4(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
         g_ScratchPad.cells.halves[2] = (g_ScratchPad.cells.halves[1] - ANGLE_90) & ANGLE_MASK;
-        setXY0(prim, g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]),
-               g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]));
+        setXY0(
+            prim,
+            g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]),
+            g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]));
         prim->x2                     = g_ScratchPad.cells.halves[6];
         prim->y2                     = g_ScratchPad.cells.halves[7];
-        g_ScratchPad.cells.halves[1] = ratan2(g_ScratchPad.cells.halves[4] - g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[5] - g_ScratchPad.cells.halves[7]);
+        g_ScratchPad.cells.halves[1] = ratan2(g_ScratchPad.cells.halves[4] - g_ScratchPad.cells.halves[6],
+                                              g_ScratchPad.cells.halves[5] - g_ScratchPad.cells.halves[7]);
         g_ScratchPad.cells.halves[2] = (g_ScratchPad.cells.halves[1] - ANGLE_90) & ANGLE_MASK;
-        prim->x1                     = g_ScratchPad.cells.halves[4] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
-        prim->y1                     = g_ScratchPad.cells.halves[5] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
+        prim->x1 =
+            g_ScratchPad.cells.halves[4] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
+        prim->y1 =
+            g_ScratchPad.cells.halves[5] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
         prim->x3                     = g_ScratchPad.cells.halves[4];
         prim->y3                     = g_ScratchPad.cells.halves[5];
         g_ScratchPad.cells.halves[3] = 129 - (k - 1) * 8;
@@ -348,10 +372,12 @@ MATCH static void BMagic_EvilEyeBeamDrawWide(void) {
 /* func_801F0390 */
 
 /* D_801F0A1C */
-static Callback s_BMagicEvilEyeBeamStepHandlers[4] = {BMagic_EvilEyeBeamAim, BMagic_EvilEyeBeamSeek, BMagic_EvilEyeBeamTrail, Effect_EndTrail};
+static Callback s_BMagicEvilEyeBeamStepHandlers[4] = {BMagic_EvilEyeBeamAim, BMagic_EvilEyeBeamSeek,
+                                                      BMagic_EvilEyeBeamTrail, Effect_EndTrail};
 
 /* D_801F0A2C */
-Callback g_BMagicEvilEyeSparkStepHandlers[3] = {BMagic_EvilEyeSparkStart, BMagic_EvilEyeSparkGrow, BMagic_EvilEyeSparkFade};
+Callback g_BMagicEvilEyeSparkStepHandlers[3] = {BMagic_EvilEyeSparkStart, BMagic_EvilEyeSparkGrow,
+                                                BMagic_EvilEyeSparkFade};
 
 /* D_801F0A38 */
 BMagicTrailPoint BMagic_Trail[2][32] = {0};

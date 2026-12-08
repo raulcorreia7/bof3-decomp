@@ -109,7 +109,8 @@ MATCH static void BMagic_LeechPowerShellAim(void) {
     s32 target;
     s32 dir;
 
-    angle = ratan2(g_Battle.selected_actor->pos.y.fixed - SELF(PartyMember)->pos.y.fixed, g_Battle.selected_actor->pos.x.fixed - SELF(PartyMember)->pos.x.fixed);
+    angle = ratan2(g_Battle.selected_actor->pos.y.fixed - SELF(PartyMember)->pos.y.fixed,
+                   g_Battle.selected_actor->pos.x.fixed - SELF(PartyMember)->pos.x.fixed);
     dir   = SELF(PartyMember)->vars[0];
     if (dir < 0) {
         dir += 0x3F;
@@ -194,11 +195,16 @@ MATCH static void BMagic_LeechPowerShellDraw(void) {
 
     for (ring = 0; ring < 2; ring++) {
         g_ScratchPadVectors[1].vx = FIXED_MUL(rcos(g_BMagicLeechPowerBandAngles[ring]), g_ScratchPad.cells.words[1]);
-        g_ScratchPadVectors[1].vy = FIXED_MUL(rcos(0x180), FIXED_MUL(rsin(g_BMagicLeechPowerBandAngles[ring]), g_ScratchPad.cells.words[0]));
-        g_ScratchPadVectors[1].vz = FIXED_MUL(rsin(0x180), FIXED_MUL(rsin(g_BMagicLeechPowerBandAngles[ring]), g_ScratchPad.cells.words[0]));
-        g_ScratchPadVectors[3].vx = FIXED_MUL(rcos(g_BMagicLeechPowerBandAngles[ring + 1]), g_ScratchPad.cells.words[1]);
-        g_ScratchPadVectors[3].vy = FIXED_MUL(rcos(0x180), FIXED_MUL(rsin(g_BMagicLeechPowerBandAngles[ring + 1]), g_ScratchPad.cells.words[0]));
-        g_ScratchPadVectors[3].vz = FIXED_MUL(rsin(0x180), FIXED_MUL(rsin(g_BMagicLeechPowerBandAngles[ring + 1]), g_ScratchPad.cells.words[0]));
+        g_ScratchPadVectors[1].vy =
+            FIXED_MUL(rcos(0x180), FIXED_MUL(rsin(g_BMagicLeechPowerBandAngles[ring]), g_ScratchPad.cells.words[0]));
+        g_ScratchPadVectors[1].vz =
+            FIXED_MUL(rsin(0x180), FIXED_MUL(rsin(g_BMagicLeechPowerBandAngles[ring]), g_ScratchPad.cells.words[0]));
+        g_ScratchPadVectors[3].vx =
+            FIXED_MUL(rcos(g_BMagicLeechPowerBandAngles[ring + 1]), g_ScratchPad.cells.words[1]);
+        g_ScratchPadVectors[3].vy = FIXED_MUL(
+            rcos(0x180), FIXED_MUL(rsin(g_BMagicLeechPowerBandAngles[ring + 1]), g_ScratchPad.cells.words[0]));
+        g_ScratchPadVectors[3].vz = FIXED_MUL(
+            rsin(0x180), FIXED_MUL(rsin(g_BMagicLeechPowerBandAngles[ring + 1]), g_ScratchPad.cells.words[0]));
         for (seg = 1; seg < 7; seg++) {
             prim = GFX_CURSOR(POLY_F4);
             SetPolyF4(prim);
@@ -207,21 +213,33 @@ MATCH static void BMagic_LeechPowerShellDraw(void) {
             g_ScratchPadVectors[0].vx = g_ScratchPadVectors[1].vx;
             g_ScratchPadVectors[0].vy = g_ScratchPadVectors[1].vy;
             g_ScratchPadVectors[0].vz = g_ScratchPadVectors[1].vz;
-            g_ScratchPadVectors[1].vx = FIXED_MUL(rcos(g_BMagicLeechPowerBandAngles[ring]), g_ScratchPad.cells.words[1]);
-            g_ScratchPadVectors[1].vy = FIXED_MUL(rcos(g_BMagicLeechPowerRingAngles[seg]), FIXED_MUL(rsin(g_BMagicLeechPowerBandAngles[ring]), g_ScratchPad.cells.words[0]));
-            g_ScratchPadVectors[1].vz = FIXED_MUL(rsin(g_BMagicLeechPowerRingAngles[seg]), FIXED_MUL(rsin(g_BMagicLeechPowerBandAngles[ring]), g_ScratchPad.cells.words[0]));
+            g_ScratchPadVectors[1].vx =
+                FIXED_MUL(rcos(g_BMagicLeechPowerBandAngles[ring]), g_ScratchPad.cells.words[1]);
+            g_ScratchPadVectors[1].vy =
+                FIXED_MUL(rcos(g_BMagicLeechPowerRingAngles[seg]),
+                          FIXED_MUL(rsin(g_BMagicLeechPowerBandAngles[ring]), g_ScratchPad.cells.words[0]));
+            g_ScratchPadVectors[1].vz =
+                FIXED_MUL(rsin(g_BMagicLeechPowerRingAngles[seg]),
+                          FIXED_MUL(rsin(g_BMagicLeechPowerBandAngles[ring]), g_ScratchPad.cells.words[0]));
 
             g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx;
             g_ScratchPadVectors[2].vy = g_ScratchPadVectors[3].vy;
             g_ScratchPadVectors[2].vz = g_ScratchPadVectors[3].vz;
-            g_ScratchPadVectors[3].vx = FIXED_MUL(rcos(g_BMagicLeechPowerBandAngles[ring + 1]), g_ScratchPad.cells.words[1]);
-            g_ScratchPadVectors[3].vy = FIXED_MUL(rcos(g_BMagicLeechPowerRingAngles[seg]), FIXED_MUL(rsin(g_BMagicLeechPowerBandAngles[ring + 1]), g_ScratchPad.cells.words[0]));
-            g_ScratchPadVectors[3].vz = FIXED_MUL(rsin(g_BMagicLeechPowerRingAngles[seg]), FIXED_MUL(rsin(g_BMagicLeechPowerBandAngles[ring + 1]), g_ScratchPad.cells.words[0]));
+            g_ScratchPadVectors[3].vx =
+                FIXED_MUL(rcos(g_BMagicLeechPowerBandAngles[ring + 1]), g_ScratchPad.cells.words[1]);
+            g_ScratchPadVectors[3].vy =
+                FIXED_MUL(rcos(g_BMagicLeechPowerRingAngles[seg]),
+                          FIXED_MUL(rsin(g_BMagicLeechPowerBandAngles[ring + 1]), g_ScratchPad.cells.words[0]));
+            g_ScratchPadVectors[3].vz =
+                FIXED_MUL(rsin(g_BMagicLeechPowerRingAngles[seg]),
+                          FIXED_MUL(rsin(g_BMagicLeechPowerBandAngles[ring + 1]), g_ScratchPad.cells.words[0]));
 
-            BMagic_LeechPowerProjectLine(line, &line_values[ring * 6 + (seg - 1)], g_ScratchPadVectors[0], g_ScratchPadVectors[1], g_ScratchPadVectors[3], g_ScratchPadVectors[2]);
+            BMagic_LeechPowerProjectLine(line, &line_values[ring * 6 + (seg - 1)], g_ScratchPadVectors[0],
+                                         g_ScratchPadVectors[1], g_ScratchPadVectors[3], g_ScratchPadVectors[2]);
             line++;
-            values[ring * 6 + seg - 1] = RotAverage4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1,
-                                                     (long*)&prim->x2, (long*)&prim->x3, &depth, &flag);
+            values[ring * 6 + seg - 1] = RotAverage4(
+                &g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3],
+                (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &depth, &flag);
 
             setRGB0(prim, 0x10, 0x10, 0x80);
             /* The flash brightens one segment per frame; from step 5 the segment fades with the timer. */
@@ -241,24 +259,45 @@ MATCH static void BMagic_LeechPowerShellDraw(void) {
             SetPolyF4(prim);
             PSX_SET_SEMI_TRANSPARENT(prim);
 
-            g_ScratchPadVectors[0].vx = FIXED_MUL(rcos(g_BMagicLeechPowerBandAngles[ring]), g_ScratchPad.cells.words[1]);
-            g_ScratchPadVectors[0].vy = FIXED_MUL(rcos(g_BMagicLeechPowerRingAngles[seg]), FIXED_MUL(rsin(g_BMagicLeechPowerBandAngles[ring]), g_ScratchPad.cells.words[0]));
-            g_ScratchPadVectors[0].vz = FIXED_MUL(rsin(g_BMagicLeechPowerRingAngles[seg]), FIXED_MUL(rsin(g_BMagicLeechPowerBandAngles[ring]), g_ScratchPad.cells.words[0]));
+            g_ScratchPadVectors[0].vx =
+                FIXED_MUL(rcos(g_BMagicLeechPowerBandAngles[ring]), g_ScratchPad.cells.words[1]);
+            g_ScratchPadVectors[0].vy =
+                FIXED_MUL(rcos(g_BMagicLeechPowerRingAngles[seg]),
+                          FIXED_MUL(rsin(g_BMagicLeechPowerBandAngles[ring]), g_ScratchPad.cells.words[0]));
+            g_ScratchPadVectors[0].vz =
+                FIXED_MUL(rsin(g_BMagicLeechPowerRingAngles[seg]),
+                          FIXED_MUL(rsin(g_BMagicLeechPowerBandAngles[ring]), g_ScratchPad.cells.words[0]));
 
-            g_ScratchPadVectors[1].vx = FIXED_MUL(rcos(g_BMagicLeechPowerBandAngles[ring]), g_ScratchPad.cells.words[1]);
-            g_ScratchPadVectors[1].vy = FIXED_MUL(rcos(g_BMagicLeechPowerRingAngles[seg + 3]), FIXED_MUL(rsin(g_BMagicLeechPowerBandAngles[ring]), g_ScratchPad.cells.words[0]));
-            g_ScratchPadVectors[1].vz = FIXED_MUL(rsin(g_BMagicLeechPowerRingAngles[seg + 3]), FIXED_MUL(rsin(g_BMagicLeechPowerBandAngles[ring]), g_ScratchPad.cells.words[0]));
+            g_ScratchPadVectors[1].vx =
+                FIXED_MUL(rcos(g_BMagicLeechPowerBandAngles[ring]), g_ScratchPad.cells.words[1]);
+            g_ScratchPadVectors[1].vy =
+                FIXED_MUL(rcos(g_BMagicLeechPowerRingAngles[seg + 3]),
+                          FIXED_MUL(rsin(g_BMagicLeechPowerBandAngles[ring]), g_ScratchPad.cells.words[0]));
+            g_ScratchPadVectors[1].vz =
+                FIXED_MUL(rsin(g_BMagicLeechPowerRingAngles[seg + 3]),
+                          FIXED_MUL(rsin(g_BMagicLeechPowerBandAngles[ring]), g_ScratchPad.cells.words[0]));
 
-            g_ScratchPadVectors[2].vx = FIXED_MUL(rcos(g_BMagicLeechPowerBandAngles[ring]), g_ScratchPad.cells.words[1]);
-            g_ScratchPadVectors[2].vy = FIXED_MUL(rcos(g_BMagicLeechPowerRingAngles[seg + 1]), FIXED_MUL(rsin(g_BMagicLeechPowerBandAngles[ring]), g_ScratchPad.cells.words[0]));
-            g_ScratchPadVectors[2].vz = FIXED_MUL(rsin(g_BMagicLeechPowerRingAngles[seg + 1]), FIXED_MUL(rsin(g_BMagicLeechPowerBandAngles[ring]), g_ScratchPad.cells.words[0]));
+            g_ScratchPadVectors[2].vx =
+                FIXED_MUL(rcos(g_BMagicLeechPowerBandAngles[ring]), g_ScratchPad.cells.words[1]);
+            g_ScratchPadVectors[2].vy =
+                FIXED_MUL(rcos(g_BMagicLeechPowerRingAngles[seg + 1]),
+                          FIXED_MUL(rsin(g_BMagicLeechPowerBandAngles[ring]), g_ScratchPad.cells.words[0]));
+            g_ScratchPadVectors[2].vz =
+                FIXED_MUL(rsin(g_BMagicLeechPowerRingAngles[seg + 1]),
+                          FIXED_MUL(rsin(g_BMagicLeechPowerBandAngles[ring]), g_ScratchPad.cells.words[0]));
 
-            g_ScratchPadVectors[3].vx = FIXED_MUL(rcos(g_BMagicLeechPowerBandAngles[ring]), g_ScratchPad.cells.words[1]);
-            g_ScratchPadVectors[3].vy = FIXED_MUL(rcos(g_BMagicLeechPowerRingAngles[seg + 2]), FIXED_MUL(rsin(g_BMagicLeechPowerBandAngles[ring]), g_ScratchPad.cells.words[0]));
-            g_ScratchPadVectors[3].vz = FIXED_MUL(rsin(g_BMagicLeechPowerRingAngles[seg + 2]), FIXED_MUL(rsin(g_BMagicLeechPowerBandAngles[ring]), g_ScratchPad.cells.words[0]));
+            g_ScratchPadVectors[3].vx =
+                FIXED_MUL(rcos(g_BMagicLeechPowerBandAngles[ring]), g_ScratchPad.cells.words[1]);
+            g_ScratchPadVectors[3].vy =
+                FIXED_MUL(rcos(g_BMagicLeechPowerRingAngles[seg + 2]),
+                          FIXED_MUL(rsin(g_BMagicLeechPowerBandAngles[ring]), g_ScratchPad.cells.words[0]));
+            g_ScratchPadVectors[3].vz =
+                FIXED_MUL(rsin(g_BMagicLeechPowerRingAngles[seg + 2]),
+                          FIXED_MUL(rsin(g_BMagicLeechPowerBandAngles[ring]), g_ScratchPad.cells.words[0]));
 
-            values[12 + (ring / 2) * 2 + seg / 3] = RotAverage4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1,
-                                                                (long*)&prim->x2, (long*)&prim->x3, &depth, &flag);
+            values[12 + (ring / 2) * 2 + seg / 3] = RotAverage4(
+                &g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3],
+                (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &depth, &flag);
 
             setRGB0(prim, 1, 1, 0x80);
             if (SELF(PartyMember)->header.step >= 5) {
@@ -278,14 +317,16 @@ MATCH static void BMagic_LeechPowerShellDraw(void) {
 }
 
 /* func_801EFE14 */
-MATCH static void BMagic_LeechPowerProjectLine(LINE_F4* prim, s32* out, SVECTOR v0, SVECTOR v1, SVECTOR v2, SVECTOR v3) {
+MATCH static void BMagic_LeechPowerProjectLine(LINE_F4* prim, s32* out, SVECTOR v0, SVECTOR v1, SVECTOR v2,
+                                               SVECTOR v3) {
     long p;
     long flag;
 
     SetLineF4(prim);
     PSX_SET_SEMI_TRANSPARENT(prim);
     setRGB0(prim, 0x40, 0x40, 0xC0);
-    *out = RotAverage4(&v0, &v1, &v2, &v3, (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &p, &flag);
+    *out = RotAverage4(&v0, &v1, &v2, &v3, (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &p,
+                       &flag);
 }
 
 /* func_801EFEB8 */
@@ -302,7 +343,8 @@ MATCH static void BMagic_LeechPowerMatrix(void) {
     if (member->slot == 13) {
         rot.vz = member->vars[0];
     }
-    setVector(&pos, (member->pos.x.fixed >> 9) - AREA_CELL_ORIGIN, (member->pos.y.fixed >> 9) - AREA_CELL_ORIGIN, -COORD_INT(member->pos.z) / 2);
+    setVector(&pos, (member->pos.x.fixed >> 9) - AREA_CELL_ORIGIN, (member->pos.y.fixed >> 9) - AREA_CELL_ORIGIN,
+              -COORD_INT(member->pos.z) / 2);
     RotTransMatrix(&pos, matrix, &flags);
     Camera_SetModelMatrix(&rot, &matrix);
 }
@@ -406,11 +448,15 @@ MATCH static void BMagic_LeechPowerOrbDrawRings(void) {
 
     g_ScratchPad.cells.words[0] = SELF(PartyMember)->arg.count << 2;
     for (ring = 0; ring < 8; ring++) {
-        g_ScratchPadVectors[1].vx = FIXED_MUL(rsin(0), FIXED_MUL(rcos((ring + 4) * 0x100), g_ScratchPad.cells.words[0]));
-        g_ScratchPadVectors[1].vy = FIXED_MUL(rcos(0), FIXED_MUL(rcos((ring + 4) * 0x100), g_ScratchPad.cells.words[0]));
+        g_ScratchPadVectors[1].vx =
+            FIXED_MUL(rsin(0), FIXED_MUL(rcos((ring + 4) * 0x100), g_ScratchPad.cells.words[0]));
+        g_ScratchPadVectors[1].vy =
+            FIXED_MUL(rcos(0), FIXED_MUL(rcos((ring + 4) * 0x100), g_ScratchPad.cells.words[0]));
         g_ScratchPadVectors[1].vz = FIXED_MUL(rsin((ring + 4) * 0x100), g_ScratchPad.cells.words[0]);
-        g_ScratchPadVectors[3].vx = FIXED_MUL(rsin(0), FIXED_MUL(rcos((ring + 5) * 0x100), g_ScratchPad.cells.words[0]));
-        g_ScratchPadVectors[3].vy = FIXED_MUL(rcos(0), FIXED_MUL(rcos((ring + 5) * 0x100), g_ScratchPad.cells.words[0]));
+        g_ScratchPadVectors[3].vx =
+            FIXED_MUL(rsin(0), FIXED_MUL(rcos((ring + 5) * 0x100), g_ScratchPad.cells.words[0]));
+        g_ScratchPadVectors[3].vy =
+            FIXED_MUL(rcos(0), FIXED_MUL(rcos((ring + 5) * 0x100), g_ScratchPad.cells.words[0]));
         g_ScratchPadVectors[3].vz = FIXED_MUL(rsin((ring + 5) * 0x100), g_ScratchPad.cells.words[0]);
         i                         = 1;
         do {
@@ -418,13 +464,17 @@ MATCH static void BMagic_LeechPowerOrbDrawRings(void) {
             g_ScratchPadVectors[0].vx = g_ScratchPadVectors[1].vx;
             g_ScratchPadVectors[0].vy = g_ScratchPadVectors[1].vy;
             g_ScratchPadVectors[0].vz = g_ScratchPadVectors[1].vz;
-            setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(angle), FIXED_MUL(rcos((ring + 4) * 0x100), g_ScratchPad.cells.words[0])),
-                      FIXED_MUL(rcos(angle), FIXED_MUL(rcos((ring + 4) * 0x100), g_ScratchPad.cells.words[0])), FIXED_MUL(rsin((ring + 4) * 0x100), g_ScratchPad.cells.words[0]));
+            setVector(&g_ScratchPadVectors[1],
+                      FIXED_MUL(rsin(angle), FIXED_MUL(rcos((ring + 4) * 0x100), g_ScratchPad.cells.words[0])),
+                      FIXED_MUL(rcos(angle), FIXED_MUL(rcos((ring + 4) * 0x100), g_ScratchPad.cells.words[0])),
+                      FIXED_MUL(rsin((ring + 4) * 0x100), g_ScratchPad.cells.words[0]));
             g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx;
             g_ScratchPadVectors[2].vy = g_ScratchPadVectors[3].vy;
             g_ScratchPadVectors[2].vz = g_ScratchPadVectors[3].vz;
-            setVector(&g_ScratchPadVectors[3], FIXED_MUL(rsin(angle), FIXED_MUL(rcos((ring + 5) * 0x100), g_ScratchPad.cells.words[0])),
-                      FIXED_MUL(rcos(angle), FIXED_MUL(rcos((ring + 5) * 0x100), g_ScratchPad.cells.words[0])), FIXED_MUL(rsin((ring + 5) * 0x100), g_ScratchPad.cells.words[0]));
+            setVector(&g_ScratchPadVectors[3],
+                      FIXED_MUL(rsin(angle), FIXED_MUL(rcos((ring + 5) * 0x100), g_ScratchPad.cells.words[0])),
+                      FIXED_MUL(rcos(angle), FIXED_MUL(rcos((ring + 5) * 0x100), g_ScratchPad.cells.words[0])),
+                      FIXED_MUL(rsin((ring + 5) * 0x100), g_ScratchPad.cells.words[0]));
             x     = (g_ScratchPadVectors[3].vx << 9) + SELF(PartyMember)->pos.x.fixed;
             y     = (g_ScratchPadVectors[3].vy << 9) + SELF(PartyMember)->pos.y.fixed;
             tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256);
@@ -433,12 +483,14 @@ MATCH static void BMagic_LeechPowerOrbDrawRings(void) {
             prim = GFX_CURSOR(POLY_F4);
             SetPolyF4(prim);
             PSX_SET_SEMI_TRANSPARENT(prim);
-            RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
-                          &depth, &flag);
+            RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                          &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2,
+                          (long*)&prim->x3, &depth, &flag);
             if (SELF(PartyMember)->header.step < 5) {
                 setRGB0(prim, 0x80, 0x10, 0x10);
             } else {
-                setRGB0(prim, -127 - (SELF(PartyMember)->timer << 4), 17 - (SELF(PartyMember)->timer << 1), 17 - (SELF(PartyMember)->timer << 1));
+                setRGB0(prim, -127 - (SELF(PartyMember)->timer << 4), 17 - (SELF(PartyMember)->timer << 1),
+                        17 - (SELF(PartyMember)->timer << 1));
             }
             Area_CellAddPrim(x, y, 2, sizeof(POLY_F4));
             i++;
@@ -450,5 +502,7 @@ MATCH static void BMagic_LeechPowerOrbDrawRings(void) {
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
 /* D_801F0878 */
-Callback g_BMagicEffectModeHandlers[9] = {BMagic_LeechPowerShellTask, BMagic_LeechPowerOrbTask,      BMagic_LeechPowerShellGrow, Effect_CountDownAndStep,  BMagic_LeechPowerShellAim,
-                                          BMagic_LeechPowerSignal,    BMagic_LeechPowerShellWaitOrb, BMagic_LeechPowerRamp,      BMagic_LeechPowerShellEnd};
+Callback g_BMagicEffectModeHandlers[9] = {
+    BMagic_LeechPowerShellTask,    BMagic_LeechPowerOrbTask,  BMagic_LeechPowerShellGrow,
+    Effect_CountDownAndStep,       BMagic_LeechPowerShellAim, BMagic_LeechPowerSignal,
+    BMagic_LeechPowerShellWaitOrb, BMagic_LeechPowerRamp,     BMagic_LeechPowerShellEnd};

@@ -294,7 +294,8 @@ MATCH static void BMagic_SuperComboStrikeReturn(void) {
     SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->vars[0];
     SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->vars[1];
     Script_AnimStepOnce();
-    if (SELF(PartyMember)->pos.x.fixed == SELF(PartyMember)->vars[3] && SELF(PartyMember)->pos.y.fixed == SELF(PartyMember)->vars[4]) {
+    if (SELF(PartyMember)->pos.x.fixed == SELF(PartyMember)->vars[3] &&
+        SELF(PartyMember)->pos.y.fixed == SELF(PartyMember)->vars[4]) {
         SELF(PartyMember)->header.step++;
     }
 }
@@ -349,7 +350,8 @@ MATCH static void BMagic_SuperComboAfterimageStart(void) {
         SELF(PartyMember)->tint.rgb.r     = -(SELF(PartyMember)->param.timer << 4);
         SELF(PartyMember)->tint.rgb.b     = -(SELF(PartyMember)->param.timer << 4);
         SELF(PartyMember)->tint.rgb.g     = -(SELF(PartyMember)->param.timer << 4);
-        GFX_PaletteAllocFade(g_Self, g_BMagicSuperComboAfterimageTints[SELF(PartyMember)->param.timer].r, g_BMagicSuperComboAfterimageTints[SELF(PartyMember)->param.timer].g,
+        GFX_PaletteAllocFade(g_Self, g_BMagicSuperComboAfterimageTints[SELF(PartyMember)->param.timer].r,
+                             g_BMagicSuperComboAfterimageTints[SELF(PartyMember)->param.timer].g,
                              g_BMagicSuperComboAfterimageTints[SELF(PartyMember)->param.timer].b, 1);
         SELF(PartyMember)->header.step += 1;
     }
@@ -381,7 +383,8 @@ MATCH static void BMagic_SuperComboAfterimageEnd(void) {
     SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->vars[0];
     SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->vars[1];
     Script_AnimStepOnce();
-    if ((SELF(PartyMember)->pos.x.fixed == SELF(PartyMember)->vars[3]) && (SELF(PartyMember)->pos.y.fixed == SELF(PartyMember)->vars[4])) {
+    if ((SELF(PartyMember)->pos.x.fixed == SELF(PartyMember)->vars[3]) &&
+        (SELF(PartyMember)->pos.y.fixed == SELF(PartyMember)->vars[4])) {
         GFX_PaletteFreeFadeTarget(g_Self);
         g_BattleEffectBattler->param.timer -= 1;
         Effect_Reset();
@@ -616,14 +619,16 @@ MATCH static void BMagic_SuperComboDrawBox(s32 box_index) {
     tile = GFX_CURSOR(TILE);
     SetTile(tile);
     PSX_SET_SEMI_TRANSPARENT(tile);
-    setXY0(tile, SELF(PartyMember)->screen_x.value - (g_BMagicSuperComboBoxes[(u8)box_index].box.x + 4), SELF(PartyMember)->screen_y.value - (g_BMagicSuperComboBoxes[(u8)box_index].box.y + 4));
+    setXY0(tile, SELF(PartyMember)->screen_x.value - (g_BMagicSuperComboBoxes[(u8)box_index].box.x + 4),
+           SELF(PartyMember)->screen_y.value - (g_BMagicSuperComboBoxes[(u8)box_index].box.y + 4));
     setWH(tile, g_BMagicSuperComboBoxes[(u8)box_index].box.w + 8, g_BMagicSuperComboBoxes[(u8)box_index].box.h + 8);
     setRGB0(tile, 0x20, 0x20, 0x20);
     GFX_AddPrim(BMAGIC_LAYER_FOREGROUND, sizeof(TILE));
     tile = GFX_CURSOR(TILE);
     SetTile(tile);
     PSX_SET_SEMI_TRANSPARENT(tile);
-    setXY0(tile, SELF(PartyMember)->screen_x.value - (g_BMagicSuperComboBoxes[(u8)box_index].box.x + 6), SELF(PartyMember)->screen_y.value - (g_BMagicSuperComboBoxes[(u8)box_index].box.y + 6));
+    setXY0(tile, SELF(PartyMember)->screen_x.value - (g_BMagicSuperComboBoxes[(u8)box_index].box.x + 6),
+           SELF(PartyMember)->screen_y.value - (g_BMagicSuperComboBoxes[(u8)box_index].box.y + 6));
     setWH(tile, g_BMagicSuperComboBoxes[(u8)box_index].box.w + 12, g_BMagicSuperComboBoxes[(u8)box_index].box.h + 12);
     setRGB0(tile, 0x20, 0x20, 0x20);
     GFX_AddPrim(BMAGIC_LAYER_FOREGROUND, sizeof(TILE));
@@ -640,14 +645,23 @@ MATCH static void BMagic_SuperComboDrawBox(s32 box_index) {
 
 /* D_801EEC04 */
 static const BMagicSuperComboStrikeStepHandlers s_BMagicSuperComboStrikeStepHandlers = {
-    {BMagic_SuperComboStrikeStart, BMagic_SuperComboStrikeJump, BMagic_SuperComboStrikeHit, BMagic_SuperComboStrikeReturn, BMagic_SuperComboStrikeEnd}};
+    {BMagic_SuperComboStrikeStart, BMagic_SuperComboStrikeJump, BMagic_SuperComboStrikeHit,
+     BMagic_SuperComboStrikeReturn, BMagic_SuperComboStrikeEnd}
+};
 
 /* D_801EEC18 */
 static const BMagicSuperComboAfterimageStepHandlers s_BMagicSuperComboAfterimageStepHandlers = {
-    {BMagic_SuperComboAfterimageStart, BMagic_SuperComboAfterimageJump, BMagic_SuperComboAfterimageTurn, BMagic_SuperComboAfterimageEnd}};
+    {BMagic_SuperComboAfterimageStart, BMagic_SuperComboAfterimageJump, BMagic_SuperComboAfterimageTurn,
+     BMagic_SuperComboAfterimageEnd}
+};
 
 /* D_801F0A78 */
-RGBS8 g_BMagicSuperComboAfterimageTints[4] = {{8, -10, 31}, {4, -6, 31}, {0, 0, 31}, {0, 0, 0}};
+RGBS8 g_BMagicSuperComboAfterimageTints[4] = {
+    {8, -10, 31},
+    {4, -6,  31},
+    {0, 0,   31},
+    {0, 0,   0 }
+};
 
 /* D_801F0A84 */
 u8 g_BMagicSuperComboPressTimes[20] = {60, 45, 30, 25, 20, 18, 16, 14, 12, 10, 9, 8, 7, 6, 5, 4, 3, 3, 3, 3};
@@ -660,7 +674,11 @@ u8 g_BMagicSuperComboLabelLengths[4] = {9, 5, 4, 4};
 
 /* D_801F0AA0 */
 u8 g_BMagicSuperComboLabels[4][13] = {
-    {255, 72, 73, 84, 255, 67, 79, 77, 66, 79, 64, 64, 0}, {82, 69, 65, 68, 89, 0, 1, 2, 3, 4, 5, 6, 7}, {71, 79, 64, 64, 0, 1, 2, 3, 4, 5, 6, 7, 8}, {77, 73, 83, 83, 0, 1, 2, 3, 4, 5, 6, 7, 8}};
+    {255, 72, 73, 84, 255, 67, 79, 77, 66, 79, 64, 64, 0},
+    {82,  69, 65, 68, 89,  0,  1,  2,  3,  4,  5,  6,  7},
+    {71,  79, 64, 64, 0,   1,  2,  3,  4,  5,  6,  7,  8},
+    {77,  73, 83, 83, 0,   1,  2,  3,  4,  5,  6,  7,  8}
+};
 
 /* D_801F0AD4 */
 u8 g_BMagicSuperComboButtonCluts[4] = {32, 16, 96, 80};

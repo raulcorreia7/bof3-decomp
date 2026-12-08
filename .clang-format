@@ -1,5 +1,5 @@
 BasedOnStyle: LLVM
-ColumnLimit: 200
+ColumnLimit: 120
 IndentWidth: 4
 ContinuationIndentWidth: 4
 BracedInitializerIndentWidth: 4
@@ -31,7 +31,7 @@ AlignConsecutiveBitFields:
   AcrossEmptyLines: false
   AcrossComments: true
 AlignEscapedNewlines: LeftWithLastLine
-AlignArrayOfStructures: None
+AlignArrayOfStructures: Left
 AllowShortEnumsOnASingleLine: false
 AllowShortFunctionsOnASingleLine: None
 AllowShortIfStatementsOnASingleLine: Never

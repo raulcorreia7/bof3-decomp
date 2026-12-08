@@ -62,7 +62,8 @@ MATCH void Scene_RunBoumoreBurst(void) {
             break;
         case 4:
             if (g_ScriptVars[0] == 7) {
-                Game_RequestAreaChange(AREA_ID_MOUNT_BOUMORE_FIRST, 0x230000, 0x510000, AREA_ENTRY_MAP_LOADING | FACING_DOWN);
+                Game_RequestAreaChange(AREA_ID_MOUNT_BOUMORE_FIRST, 0x230000, 0x510000,
+                                       AREA_ENTRY_MAP_LOADING | FACING_DOWN);
                 g_ScenarioState.sub_step = 5;
             }
             break;

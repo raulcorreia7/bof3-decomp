@@ -12,7 +12,7 @@
 #
 # Linked from <checkout>: inputs/, toolchains/, .venv/, build/disc and build/bin. The submodule
 # checkouts under third_party/ are copied, so Git sees no change in them. The script then runs
-# `meson setup build/meson`. The retail files stay in <checkout>; do not delete it while the
+# `cmake -G Ninja -B build/cmake -S .`. The retail files stay in <checkout>; do not delete it while the
 # worktree is in use.
 set -eu
 case "${1:-}" in
@@ -85,6 +85,6 @@ for module in "$from"/third_party/*/; do
 	tar -C "$module" --exclude=.git -cf - . | tar -C "$dir/third_party/$name" -xf -
 done
 
-(cd "$dir" && meson setup build/meson >build/setup.log 2>&1) ||
-	die "meson setup failed; see $dir/build/setup.log"
+(cd "$dir" && PATH="$dir/.venv/bin:$PATH" cmake -G Ninja -B build/cmake -S . >build/setup.log 2>&1) ||
+	die "cmake configure failed; see $dir/build/setup.log"
 echo "worktree: $dir ($branch from $base)"

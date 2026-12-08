@@ -50,14 +50,16 @@ MATCH s32 Battle_RollDeathTouch(void) {
             return 1;
         }
     } else if (g_Battle.target_selector < 3) {
-        if (!(Battle_SlotIsBlocked(g_Battle.target_selector) & BYTE_MASK) && (g_Game.members[g_Battle.target_selector].chr.stats.resistances[RES_INDEX_DEATH] < 6)) {
+        if (!(Battle_SlotIsBlocked(g_Battle.target_selector) & BYTE_MASK) &&
+            (g_Game.members[g_Battle.target_selector].chr.stats.resistances[RES_INDEX_DEATH] < 6)) {
             if (RANDOM_MOD(12) == 0) {
                 g_Game.members[g_Battle.target_selector].u.turn.damage_flags.value |= 0x100;
                 return 1;
             }
         }
     } else {
-        if (!(Battle_SlotIsBlocked(g_Battle.target_selector) & BYTE_MASK) && (ENEMY_COMBATANT(g_Battle.target_selector).stats.resistances[RES_INDEX_DEATH] < 6)) {
+        if (!(Battle_SlotIsBlocked(g_Battle.target_selector) & BYTE_MASK) &&
+            (ENEMY_COMBATANT(g_Battle.target_selector).stats.resistances[RES_INDEX_DEATH] < 6)) {
             if (RANDOM_MOD(12) == 0) {
                 ENEMY_COMBATANT(g_Battle.target_selector).turn.damage_flags.value |= 0x100;
                 return 1;
@@ -112,7 +114,8 @@ MATCH u8 Battle_CheckInfluenceTarget(u8 slot) {
         goto copy_selection;
     }
     index = slot - BATTLE_PARTY_CHARACTERS_COUNT;
-    if (g_BattleEnemyBattlers[index].stats.intelligence < 2 || (g_BattleEnemyBattlers[index].status & STATUS_CONFUSED) ||
+    if (g_BattleEnemyBattlers[index].stats.intelligence < 2 ||
+        (g_BattleEnemyBattlers[index].status & STATUS_CONFUSED) ||
         (g_BattleEnemyBattlers[index].turn.action_flags.value & BATTLER_ACTION_CHARGING)) {
         if (g_Battle.action_type == BATTLE_ACTION_ABILITY) {
             action = g_Abilities[ENEMY_COMBATANT(slot).turn.command.id].targeting_flags;
@@ -286,7 +289,9 @@ MATCH s32 Battle_AnyDamagePending(void) {
     u8 i;
 
     for (i = 0; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {
-        if (ACTOR_IN_USE(g_Game.members[i]) && (g_Game.members[i].u.turn.damage_flags.value & (BATTLER_DAMAGE_UNK_4 | BATTLER_DAMAGE_UNK_5 | BATTLER_DAMAGE_TAKEN | BATTLER_DAMAGE_NUMBER)) != 0u) {
+        if (ACTOR_IN_USE(g_Game.members[i]) &&
+            (g_Game.members[i].u.turn.damage_flags.value &
+             (BATTLER_DAMAGE_UNK_4 | BATTLER_DAMAGE_UNK_5 | BATTLER_DAMAGE_TAKEN | BATTLER_DAMAGE_NUMBER)) != 0u) {
             return 1;
         }
     }
@@ -295,7 +300,8 @@ MATCH s32 Battle_AnyDamagePending(void) {
         u32 index = (i - 3);
 
         if ((g_BattleEnemyBattlers[index].header.flags & 0x1u) != 0u &&
-            (g_BattleEnemyBattlers[index].turn.damage_flags.value & (BATTLER_DAMAGE_UNK_4 | BATTLER_DAMAGE_UNK_5 | BATTLER_DAMAGE_TAKEN | BATTLER_DAMAGE_NUMBER)) != 0u) {
+            (g_BattleEnemyBattlers[index].turn.damage_flags.value &
+             (BATTLER_DAMAGE_UNK_4 | BATTLER_DAMAGE_UNK_5 | BATTLER_DAMAGE_TAKEN | BATTLER_DAMAGE_NUMBER)) != 0u) {
             return 1;
         }
     }

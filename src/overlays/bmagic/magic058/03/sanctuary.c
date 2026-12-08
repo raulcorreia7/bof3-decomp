@@ -106,7 +106,8 @@ MATCH void BMagic_SanctuaryWaveExpand(void) {
     SELF(PartyMember)->vars[0] += 32;
     g_ScratchPadHalves = SELF(PartyMember)->vars[0];
     for (i = 0; i < 8; i++) {
-        if (g_BMagicSanctuaryHitFlags[i + 3] == 0 && !(Battle_SlotIsBlocked((u8)(i + 3)) & BYTE_MASK) && BMagic_SanctuaryInRadius(&g_BattleEnemyBattlers[i]) && g_Battle.active_battler != i + 3) {
+        if (g_BMagicSanctuaryHitFlags[i + 3] == 0 && !(Battle_SlotIsBlocked((u8)(i + 3)) & BYTE_MASK) &&
+            BMagic_SanctuaryInRadius(&g_BattleEnemyBattlers[i]) && g_Battle.active_battler != i + 3) {
             g_BMagicSanctuaryHitFlags[i + 3] = -1;
             for (j = 0; j < 2; j++) {
                 slot                                   = BMagic_AllocEffect();
@@ -119,7 +120,8 @@ MATCH void BMagic_SanctuaryWaveExpand(void) {
         }
     }
     for (i = 0; i < PARTY_SLOT_COUNT; i++) {
-        if (g_BMagicSanctuaryHitFlags[i] == 0 && !(Battle_SlotIsBlocked((u8)i) & BYTE_MASK) && BMagic_SanctuaryInRadius(&g_Game.members[i]) && g_Battle.active_battler != i) {
+        if (g_BMagicSanctuaryHitFlags[i] == 0 && !(Battle_SlotIsBlocked((u8)i) & BYTE_MASK) &&
+            BMagic_SanctuaryInRadius(&g_Game.members[i]) && g_Battle.active_battler != i) {
             g_BMagicSanctuaryHitFlags[i] = -1;
             for (j = 0; j < 2; j++) {
                 slot                                   = BMagic_AllocEffect();
@@ -231,14 +233,17 @@ MATCH static void BMagic_SanctuaryDrawWave(void) {
         g_ScratchPadVectors[0].vx = g_ScratchPadVectors[1].vx;
         g_ScratchPadVectors[0].vy = g_ScratchPadVectors[1].vy;
         g_ScratchPadVectors[0].vz = 0;
-        setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(i << 6), g_ScratchPad.cells.halves[0]), FIXED_MUL(rcos(i << 6), g_ScratchPad.cells.halves[0]), 0);
+        setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(i << 6), g_ScratchPad.cells.halves[0]),
+                  FIXED_MUL(rcos(i << 6), g_ScratchPad.cells.halves[0]), 0);
         setVector(&g_ScratchPadVectors[2], g_ScratchPadVectors[3].vx, g_ScratchPadVectors[3].vy, 0);
-        setVector(&g_ScratchPadVectors[3], FIXED_MUL(rsin(i << 6), g_ScratchPad.cells.halves[1]), FIXED_MUL(rcos(i << 6), g_ScratchPad.cells.halves[1]), 0);
+        setVector(&g_ScratchPadVectors[3], FIXED_MUL(rsin(i << 6), g_ScratchPad.cells.halves[1]),
+                  FIXED_MUL(rcos(i << 6), g_ScratchPad.cells.halves[1]), 0);
         setRGB0(prim, 0x60, 0x60, 0x60);
         setRGB1(prim, 0x60, 0x60, 0x60);
         setRGB2(prim, 1, 1, 1);
         setRGB3(prim, 1, 1, 1);
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
                       &depth, &flag);
         GFX_AddPrim(BMAGIC_LAYER_BEHIND_BATTLERS, sizeof(POLY_G4));
     }
@@ -270,14 +275,17 @@ MATCH static void BMagic_SanctuaryDrawRipple(void) {
         g_ScratchPadVectors[0].vx = g_ScratchPadVectors[1].vx;
         g_ScratchPadVectors[0].vy = g_ScratchPadVectors[1].vy;
         g_ScratchPadVectors[0].vz = 0;
-        setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(i << 8), g_ScratchPad.cells.halves[0]), FIXED_MUL(rcos(i << 8), g_ScratchPad.cells.halves[0]), 0);
+        setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(i << 8), g_ScratchPad.cells.halves[0]),
+                  FIXED_MUL(rcos(i << 8), g_ScratchPad.cells.halves[0]), 0);
         setVector(&g_ScratchPadVectors[2], g_ScratchPadVectors[3].vx, g_ScratchPadVectors[3].vy, 0);
-        setVector(&g_ScratchPadVectors[3], FIXED_MUL(rsin(i << 8), g_ScratchPad.cells.halves[1]), FIXED_MUL(rcos(i << 8), g_ScratchPad.cells.halves[1]), 0);
+        setVector(&g_ScratchPadVectors[3], FIXED_MUL(rsin(i << 8), g_ScratchPad.cells.halves[1]),
+                  FIXED_MUL(rcos(i << 8), g_ScratchPad.cells.halves[1]), 0);
         setRGB0(prim, g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2]);
         setRGB1(prim, g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2]);
         setRGB2(prim, 1, 1, 1);
         setRGB3(prim, 1, 1, 1);
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
                       &depth, &flag);
         GFX_AddPrim(BMAGIC_LAYER_BEHIND_BATTLERS, sizeof(POLY_G4));
     }

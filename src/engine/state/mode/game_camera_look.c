@@ -32,14 +32,17 @@ MATCH void Game_ReturnFromBattle(void) {
         if ((*flags & BATTLE_OPT_KEEP_SCROLL) == 0) {
             Area_ScrollAdvance(Area_HeightSample(g_AreaCamera.scroll_x.fixed, g_AreaCamera.scroll_y.fixed));
         }
-        if ((*flags & BATTLE_OPT_KEEP_BGM) == 0 && (g_Battle.outcome.result & BATTLE_RESULT_NO_BGM) == 0 && g_SaveData.snd_bgm_id != BGM_NONE) {
+        if ((*flags & BATTLE_OPT_KEEP_BGM) == 0 && (g_Battle.outcome.result & BATTLE_RESULT_NO_BGM) == 0 &&
+            g_SaveData.snd_bgm_id != BGM_NONE) {
             for (i = 0; i < 1376; i++) {
                 D_80148A50[i] = D_8018E268[i];
             }
             sel = &g_SaveData.snd_bgm_id;
             SsSepReplay(g_SelectionEffectVoices[g_BGMTracks[*sel].sep_slot], g_BGMTracks[*sel].sequence);
-            SND_SeqSetVolume((u16)(s8)(u8)g_SelectionEffectVoices[g_BGMTracks[*sel].sep_slot], g_BGMTracks[*sel].sequence, 0, 0);
-            SND_SeqFadeIn((u16)(s8)(u8)g_SelectionEffectVoices[g_BGMTracks[*sel].sep_slot], g_BGMTracks[*sel].sequence, 0x64, 8);
+            SND_SeqSetVolume((u16)(s8)(u8)g_SelectionEffectVoices[g_BGMTracks[*sel].sep_slot],
+                             g_BGMTracks[*sel].sequence, 0, 0);
+            SND_SeqFadeIn((u16)(s8)(u8)g_SelectionEffectVoices[g_BGMTracks[*sel].sep_slot], g_BGMTracks[*sel].sequence,
+                          0x64, 8);
         }
         g_Battle.outcome.options = 0;
         g_Battle.encounter       = BATTLE_ENC_RANDOM;

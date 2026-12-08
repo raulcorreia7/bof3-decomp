@@ -112,9 +112,9 @@ MATCH static void Battle_RunDefeatFade(void) {
             u32 gray;
             u16 value;
 
-            color                                           = g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW][i];
-            gray                                            = (PSX_COLOR_R(color) + PSX_COLOR_G(color) + PSX_COLOR_B(color)) / 3U;
-            value                                           = gray | ((color & PSX_COLOR_STP_BIT) | (gray << 10) | (gray << 5));
+            color = g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW][i];
+            gray  = (PSX_COLOR_R(color) + PSX_COLOR_G(color) + PSX_COLOR_B(color)) / 3U;
+            value = gray | ((color & PSX_COLOR_STP_BIT) | (gray << 10) | (gray << 5));
             g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW][i] = value;
         }
         for (i = 0; i < AREA_PALETTE_COLORS; i++) {
@@ -208,7 +208,8 @@ MATCH static void func_801EF180(s32 shade) {
 MATCH static void Battle_DrawBlackScreen(void) {
     TILE* tile;
 
-    GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT_FRONT, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
+    GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT_FRONT,
+                            GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
     tile = GFX_CURSOR(TILE);
     SetTile(tile);
     setXY0(tile, 0, 0);
@@ -260,7 +261,12 @@ MATCH static void func_801EF47C(s32 x) {
 }
 
 /* D_801EF5F8 */
-Callback g_BattleGameOverStepHandlers[5] = {Battle_StartGameOver, Battle_PlaceGameOverParty, func_801EEEB8, Battle_RunDefeatFade, Battle_UpdateGameOver};
+Callback g_BattleGameOverStepHandlers[5] = {Battle_StartGameOver, Battle_PlaceGameOverParty, func_801EEEB8,
+                                            Battle_RunDefeatFade, Battle_UpdateGameOver};
 
 /* D_801EF60C */
-s32 g_BattleGameOverPartyPositions[3][3][2] = {{{160, 132}, {0, 0}, {0, 0}}, {{128, 152}, {192, 112}, {0, 0}}, {{160, 122}, {112, 156}, {208, 148}}};
+s32 g_BattleGameOverPartyPositions[3][3][2] = {
+    {{160, 132}, {0, 0},     {0, 0}    },
+    {{128, 152}, {192, 112}, {0, 0}    },
+    {{160, 122}, {112, 156}, {208, 148}}
+};

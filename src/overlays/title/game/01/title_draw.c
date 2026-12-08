@@ -41,7 +41,8 @@ MATCH void Title_StartSelectionEffect(void) { /* func_801D1134 */
     if (selection != 0xFFu) {
         u32 offset = selection << 2;
 
-        SND_StartDecrescendo(g_SelectionSepSlots[offset], g_SelectionSepSlots[offset + 1u], BGM_CUE_LEVEL_DEFAULT, 0x10);
+        SND_StartDecrescendo(g_SelectionSepSlots[offset], g_SelectionSepSlots[offset + 1u], BGM_CUE_LEVEL_DEFAULT,
+                             0x10);
     }
 }
 
@@ -66,7 +67,8 @@ MATCH void Title_StopSelectionEffect(void) { /* func_801D1184 */
  */
 /* func_801D11E4 */
 MATCH void Title_DrawChoicePrompt(void) { /* func_801D11E4 */
-    if (g_SysThreads[0].tail.game_entry.request == GAME_REQUEST_AREA_CHANGE && g_SysThreads[0].tail.game_entry.state == 2u && WINDOW_EFFECT_IDLE()) {
+    if (g_SysThreads[0].tail.game_entry.request == GAME_REQUEST_AREA_CHANGE &&
+        g_SysThreads[0].tail.game_entry.state == 2u && WINDOW_EFFECT_IDLE()) {
         LOBU(g_SysThreads[1].tail.title_screen.popup.request) = 0u;
     }
 
@@ -107,10 +109,10 @@ MATCH static void Title_DrawChoicePanels(u8 selected, u8 alpha) { /* func_801D12
         prim                                    = Title_BuildGlyphPrim(48, 184, 7, 2, 0);
         pulse_counter                           = g_SysThreads[1].tail.title_screen.pulse + 1u;
         g_SysThreads[1].tail.title_screen.pulse = pulse_counter;
-        pulse                                   = (pulse_counter & 0x20u) == 0u ? ((pulse_counter & 0x1Fu) << 2) : -128 - ((pulse_counter & 0x1Fu) << 2);
-        prim[4]                                 = pulse;
-        prim[5]                                 = pulse;
-        prim[6]                                 = pulse;
+        pulse = (pulse_counter & 0x20u) == 0u ? ((pulse_counter & 0x1Fu) << 2) : -128 - ((pulse_counter & 0x1Fu) << 2);
+        prim[4] = pulse;
+        prim[5] = pulse;
+        prim[6] = pulse;
     } else {
         g_SysThreads[1].tail.title_screen.pulse = 0u;
     }
@@ -270,7 +272,9 @@ MATCH void Title_UpdateBannerFade(void) { /* func_801D18F8 */
             continue;
         }
 
-        flags = GetGraphType() == one ? ((marker & 0x3FF) >> 6) | 0x200 : GetGraphType() == 2 ? ((marker & 0x3FF) >> 6) | 0x200 : ((marker & 0x3FF) >> 6) | 0x80;
+        flags = GetGraphType() == one ? ((marker & 0x3FF) >> 6) | 0x200
+                : GetGraphType() == 2 ? ((marker & 0x3FF) >> 6) | 0x200
+                                      : ((marker & 0x3FF) >> 6) | 0x80;
         GFX_SET_DRAW_MODE(flags);
 
         GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(DR_MODE));

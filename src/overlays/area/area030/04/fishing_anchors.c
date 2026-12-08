@@ -3,10 +3,10 @@
 /* D_801D0C30 */
 FishingAnchors g_FishingCatchAnchors = {
     {
-        {0x68, 0x42},
-        {0x20, 0x70},
-        {-32, 0x70},
-    },
+     {0x68, 0x42},
+     {0x20, 0x70},
+     {-32, 0x70},
+     },
 };
 
 /* The format that prints a catch row's count and score. */
@@ -17,20 +17,20 @@ char g_FishingCatchRowFormat[] = "%3d";
 /* D_801D0C3C */
 FishingIcons g_FishingRankIcons = {
     {
-        {8, 56, 0, 0},
-        {8, 56, 1, 0},
-        {8, 56, 1, 1},
-        {9, 58, 0, 0},
-        {9, 58, 1, 0},
-        {9, 58, 1, 1},
-        {10, 73, 0, 0},
-        {10, 73, 1, 0},
-        {10, 73, 1, 1},
-        {11, 78, 0, 0},
-        {11, 78, 1, 0},
-        {11, 78, 1, 1},
-        {73, 40, 0, 0},
-    },
+     {8, 56, 0, 0},
+     {8, 56, 1, 0},
+     {8, 56, 1, 1},
+     {9, 58, 0, 0},
+     {9, 58, 1, 0},
+     {9, 58, 1, 1},
+     {10, 73, 0, 0},
+     {10, 73, 1, 0},
+     {10, 73, 1, 1},
+     {11, 78, 0, 0},
+     {11, 78, 1, 0},
+     {11, 78, 1, 1},
+     {73, 40, 0, 0},
+     },
 };
 
 /* The count thresholds that pick the roster row, read by Fishing_DrawRank: 13 halfwords ending in 0xFFFF; the struct is

@@ -52,8 +52,8 @@ MATCH static void BMagic_BoneDanceStart(void) {
     work   = SELF(PartyMember);
     g_Self = D_801EC2E0->target.party;
     Script_Select(3U);
-    g_Self                             = work;
-    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_BONE_DANCE) & BYTE_MASK;
+    g_Self = work;
+    slot   = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_BONE_DANCE) & BYTE_MASK;
     g_BattleEffects[slot].header.mode  = BMAGIC_BONE_DANCE_EFFECT_SHAKE;
     g_BattleEffects[slot].header.step  = 0;
     g_BattleEffects[slot].target.party = SELF(PartyMember);
@@ -198,7 +198,8 @@ MATCH static void BMagic_BoneDanceBoneBounce(void) {
     COORD_INT(SELF(PartyMember)->pos.z) = (u16)COORD_INT(SELF(PartyMember)->pos.z) + SELF(PartyMember)->vars[2];
     SELF(PartyMember)->vars[2]          = SELF(PartyMember)->vars[2] + SELF(PartyMember)->vars[5];
     Script_AnimStepLoop();
-    if (COORD_INT(SELF(PartyMember)->pos.z) < Area_HeightSample(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed)) {
+    if (COORD_INT(SELF(PartyMember)->pos.z) <
+        Area_HeightSample(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed)) {
         offset_x                            = TO_COORD(RANDOM_MOD(6)) + 0x20000;
         SELF(PartyMember)->pos.x.fixed      = g_BattleEffectBattler->pos.x.fixed + offset_x;
         offset_y                            = TO_COORD(RANDOM_MOD(6)) - 0x30000;
@@ -376,12 +377,22 @@ MATCH static void Effect_End(void) {
 }
 
 /* D_801EEC10 */
-static const BMagicBoneDanceTaskStepHandlers s_BMagicBoneDanceTaskStepHandlers   = {{BMagic_BoneDanceStart, BMagic_BoneDanceWaitShake, BMagic_BoneDanceSpawnBones, BMagic_BoneDanceWaitBones}};
+static const BMagicBoneDanceTaskStepHandlers s_BMagicBoneDanceTaskStepHandlers = {
+    {BMagic_BoneDanceStart, BMagic_BoneDanceWaitShake, BMagic_BoneDanceSpawnBones, BMagic_BoneDanceWaitBones}
+};
 /* D_801EEC20 */
-static const BMagicBoneDanceStepHandlers     s_BMagicBoneDanceEffectModeHandlers = {{BMagic_BoneDanceBoneUpdate, BMagic_BoneDanceShakeUpdate, BMagic_BoneDanceGroundUpdate}};
+static const BMagicBoneDanceStepHandlers s_BMagicBoneDanceEffectModeHandlers = {
+    {BMagic_BoneDanceBoneUpdate, BMagic_BoneDanceShakeUpdate, BMagic_BoneDanceGroundUpdate}
+};
 /* D_801EEC2C */
-static const BMagicBoneDanceStepHandlers     s_BMagicBoneDanceBoneStepHandlers   = {{BMagic_BoneDanceBoneStart, BMagic_BoneDanceBoneBounce, BMagic_BoneDanceBoneEnd}};
+static const BMagicBoneDanceStepHandlers s_BMagicBoneDanceBoneStepHandlers = {
+    {BMagic_BoneDanceBoneStart, BMagic_BoneDanceBoneBounce, BMagic_BoneDanceBoneEnd}
+};
 /* D_801EEC38 */
-static const BMagicBoneDanceStepHandlers     s_BMagicBoneDanceShakeStepHandlers  = {{BMagic_BoneDanceShakeStart, BMagic_BoneDanceShakeRun, Effect_End_801EF81C}};
+static const BMagicBoneDanceStepHandlers s_BMagicBoneDanceShakeStepHandlers = {
+    {BMagic_BoneDanceShakeStart, BMagic_BoneDanceShakeRun, Effect_End_801EF81C}
+};
 /* D_801EEC44 */
-static const BMagicBoneDanceStepHandlers     s_BMagicBoneDanceGroundStepHandlers = {{BMagic_BoneDanceGroundStart, BMagic_BoneDanceGroundFollow, Effect_End}};
+static const BMagicBoneDanceStepHandlers s_BMagicBoneDanceGroundStepHandlers = {
+    {BMagic_BoneDanceGroundStart, BMagic_BoneDanceGroundFollow, Effect_End}
+};

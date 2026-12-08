@@ -27,7 +27,8 @@ MATCH static void Menu_DrawExpWindow(s16 x, s16 y, u8 index, u8 flag) {
     character = &g_SaveData.characters[index];
     text_x    = x;
     label_x   = text_x + 0x26;
-    UI_TextDraw((flag == 0) ? text_x + 0x2C : label_x, (s16)(y + 7), UI_TEXT_NORMAL, TEXT_LENGTH_MAX, (flag == 0) ? g_MenuLabelExp : g_MenuLabelNext);
+    UI_TextDraw((flag == 0) ? text_x + 0x2C : label_x, (s16)(y + 7), UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
+                (flag == 0) ? g_MenuLabelExp : g_MenuLabelNext);
     if (flag == 0) {
         exp_value = character->exp;
     } else {
@@ -90,7 +91,8 @@ MATCH static void func_801D835C(MenuChoicePanel* panel) {
     u8       flags;
     u8       n;
 
-    UI_WindowDraw((panel->pos.vx + 3) & HALF_MASK, (panel->pos.vy + 3) & HALF_MASK, 154, 160, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
+    UI_WindowDraw((panel->pos.vx + 3) & HALF_MASK, (panel->pos.vy + 3) & HALF_MASK, 154, 160, UI_WINDOW_STYLE_PLAIN,
+                  g_SaveData.window_style);
     n    = 0;
     list = Party_GetAbilities(panel->group, panel->group_first, 0);
     y    = panel->pos.vy;
@@ -103,14 +105,18 @@ MATCH static void func_801D835C(MenuChoicePanel* panel) {
             }
             level   = Char_AbilityGetElement(*list);
             ability = (Ability*)&g_Abilities[*list];
-            count   = Char_AbilityGetCost(g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][(s8)D_80148656]], *list, 0);
+            count =
+                Char_AbilityGetCost(g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][(s8)D_80148656]], *list, 0);
             if (n == panel->drawn_cursor || n == panel->group_cursor) {
                 if (shade != UI_TEXT_DIM) {
-                    UI_ListDrawAbilityRow((s16)(panel->pos.vx + 7), (s16)(y + 0x1A), UI_TEXT_DIM, level, (u8*)ability, count, 1);
+                    UI_ListDrawAbilityRow((s16)(panel->pos.vx + 7), (s16)(y + 0x1A), UI_TEXT_DIM, level, (u8*)ability,
+                                          count, 1);
                 }
-                UI_ListDrawAbilityRow((s16)(panel->pos.vx + 7), (s16)(y + 0x18), shade, level, (u8*)ability, count, locked);
+                UI_ListDrawAbilityRow((s16)(panel->pos.vx + 7), (s16)(y + 0x18), shade, level, (u8*)ability, count,
+                                      locked);
             } else {
-                UI_ListDrawAbilityRow((s16)(panel->pos.vx + 7), (s16)(y + 0x1A), shade, level, (u8*)ability, count, locked);
+                UI_ListDrawAbilityRow((s16)(panel->pos.vx + 7), (s16)(y + 0x1A), shade, level, (u8*)ability, count,
+                                      locked);
             }
         }
         n++;
@@ -118,9 +124,14 @@ MATCH static void func_801D835C(MenuChoicePanel* panel) {
         list++;
     } while (n < 10);
     x = (u16)panel->pos.vx + 0x4E;
-    UI_TextDraw((x - strlen(g_MenuAbilityListNames[panel->group_first]) * 4), (panel->pos.vy + 7), UI_TEXT_NORMAL, MENU_LABEL_LENGTH, g_MenuAbilityListNames[panel->group_first]);
-    UI_SpriteDrawRun(panel->pos.vx, panel->pos.vy, (panel->flags & MENU_LIST_FLAG_TAB_2) ? g_MenuListTab2OnSprites : g_MenuListTab2OffSprites, UI_SPRITE_ALT_PAGE);
-    UI_SpriteDrawRun(panel->pos.vx, panel->pos.vy, (panel->flags & MENU_LIST_FLAG_TAB_1) ? g_MenuListTab1OnSprites : g_MenuListTab1OffSprites, UI_SPRITE_ALT_PAGE);
+    UI_TextDraw((x - strlen(g_MenuAbilityListNames[panel->group_first]) * 4), (panel->pos.vy + 7), UI_TEXT_NORMAL,
+                MENU_LABEL_LENGTH, g_MenuAbilityListNames[panel->group_first]);
+    UI_SpriteDrawRun(panel->pos.vx, panel->pos.vy,
+                     (panel->flags & MENU_LIST_FLAG_TAB_2) ? g_MenuListTab2OnSprites : g_MenuListTab2OffSprites,
+                     UI_SPRITE_ALT_PAGE);
+    UI_SpriteDrawRun(panel->pos.vx, panel->pos.vy,
+                     (panel->flags & MENU_LIST_FLAG_TAB_1) ? g_MenuListTab1OnSprites : g_MenuListTab1OffSprites,
+                     UI_SPRITE_ALT_PAGE);
     flags = panel->flags;
     if (!(flags & MENU_LIST_FRAME_MASK)) {
         panel->flags = 0;
@@ -144,7 +155,8 @@ MATCH static void func_801D835C(MenuChoicePanel* panel) {
         UI_SpriteDraw(panel->pos.vx + 144, panel->pos.vy, UI_SPRITE_MARK_RIGHT, UI_SPRITE_ALT_PAGE);
     }
     for (n = 0; n < 17; n++) {
-        UI_SpriteDraw(panel->pos.vx + (n + 1) * 8, panel->pos.vy + 160, UI_SPRITE_FRAME_BOTTOM_EDGE, UI_SPRITE_ALT_PAGE);
+        UI_SpriteDraw(panel->pos.vx + (n + 1) * 8, panel->pos.vy + 160, UI_SPRITE_FRAME_BOTTOM_EDGE,
+                      UI_SPRITE_ALT_PAGE);
     }
 }
 

@@ -16,8 +16,10 @@ MATCH void Area_RyuDreamTilesPlace(void) {
     u32  value;
 
     SELF(Actor)->timer = 0;
-    for (row = D_801F47D4[COORD_INT(SELF(Actor)->pos.x)].y0; row <= D_801F47D4[COORD_INT(SELF(Actor)->pos.x)].y_end; row++) {
-        for (col = D_801F47D4[COORD_INT(SELF(Actor)->pos.x)].x0; col <= D_801F47D4[COORD_INT(SELF(Actor)->pos.x)].x_end; col++) {
+    for (row = D_801F47D4[COORD_INT(SELF(Actor)->pos.x)].y0; row <= D_801F47D4[COORD_INT(SELF(Actor)->pos.x)].y_end;
+         row++) {
+        for (col = D_801F47D4[COORD_INT(SELF(Actor)->pos.x)].x0; col <= D_801F47D4[COORD_INT(SELF(Actor)->pos.x)].x_end;
+             col++) {
             entry  = &AREA_MAP_TILES[AREA_MAP_GRID_ROW(row)[col]];
             value  = *entry;
             *entry = value & CELL_UPLOAD_MASK;
@@ -71,8 +73,10 @@ MATCH void Area_RyuDreamTilesFade(void) {
 
     SELF(Actor)->timer += 1;
     fade = SELF(Actor)->timer <= CELL_FADE_MAX ? SELF(Actor)->timer : CELL_FADE_MAX;
-    for (row = D_801F47D4[COORD_INT(SELF(Actor)->pos.x)].y0; row <= D_801F47D4[COORD_INT(SELF(Actor)->pos.x)].y_end; row++) {
-        for (col = D_801F47D4[COORD_INT(SELF(Actor)->pos.x)].x0; col <= D_801F47D4[COORD_INT(SELF(Actor)->pos.x)].x_end; col++) {
+    for (row = D_801F47D4[COORD_INT(SELF(Actor)->pos.x)].y0; row <= D_801F47D4[COORD_INT(SELF(Actor)->pos.x)].y_end;
+         row++) {
+        for (col = D_801F47D4[COORD_INT(SELF(Actor)->pos.x)].x0; col <= D_801F47D4[COORD_INT(SELF(Actor)->pos.x)].x_end;
+             col++) {
             entry  = &AREA_MAP_TILES[AREA_MAP_GRID_ROW(row)[col]];
             value  = *entry;
             *entry = (value & CELL_UPLOAD_MASK) | (fade << CELL_FADE_SHIFT);
@@ -100,7 +104,9 @@ MATCH void func_801F3234(void) {
         SELF(Actor)->header.step++;
     }
 
-    if (abs(COORD_INT(g_AreaCamera.scroll_x) - COORD_INT(SELF(Actor)->pos.x)) + abs(COORD_INT(g_AreaCamera.scroll_y) - COORD_INT(SELF(Actor)->pos.y)) >= 0x15) {
+    if (abs(COORD_INT(g_AreaCamera.scroll_x) - COORD_INT(SELF(Actor)->pos.x)) +
+            abs(COORD_INT(g_AreaCamera.scroll_y) - COORD_INT(SELF(Actor)->pos.y)) >=
+        0x15) {
         return;
     }
 
@@ -116,8 +122,10 @@ MATCH void func_801F3234(void) {
             SetTile1(tile);
             PSX_SET_SEMI_TRANSPARENT(tile);
             setRGB0(tile, shade, shade, shade);
-            g_ScratchPadVectors[0].vx = (SELF(Actor)->pos.x.fixed >> 9) - AREA_CELL_ORIGIN + (rsin((j << 8) + (u8)(g_FrameCount << 4) * D_801F47F4[i & 1]) >> 6) * 3;
-            g_ScratchPadVectors[0].vy = (SELF(Actor)->pos.y.fixed >> 9) - AREA_CELL_ORIGIN + (rcos((j << 8) + (u8)(g_FrameCount << 4) * D_801F47F4[i & 1]) >> 6) * 3;
+            g_ScratchPadVectors[0].vx = (SELF(Actor)->pos.x.fixed >> 9) - AREA_CELL_ORIGIN +
+                                        (rsin((j << 8) + (u8)(g_FrameCount << 4) * D_801F47F4[i & 1]) >> 6) * 3;
+            g_ScratchPadVectors[0].vy = (SELF(Actor)->pos.y.fixed >> 9) - AREA_CELL_ORIGIN +
+                                        (rcos((j << 8) + (u8)(g_FrameCount << 4) * D_801F47F4[i & 1]) >> 6) * 3;
             g_ScratchPadVectors[0].vz = -SELF(Actor)->pos.z.fixed / 2 - (u8)(SELF(Actor)->timer - i * 16) * 2;
             RotTransPers(&g_ScratchPadVectors[0], (long*)&tile->x0, &depth, &flag);
             Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(TILE_1));

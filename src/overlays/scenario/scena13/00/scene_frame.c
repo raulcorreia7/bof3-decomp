@@ -55,7 +55,8 @@ MATCH static void Scene_DarkenHold(void) {
 
 /* func_801F6FF8 */
 MATCH void Area_DrawScreenTint(void) {
-    GFX_DrawTintLayer(GFX_LAYER_SCENE_BACK, (GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, FONT_TPAGE_X, FONT_TPAGE_Y) & HALF_MASK));
+    GFX_DrawTintLayer(GFX_LAYER_SCENE_BACK,
+                      (GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, FONT_TPAGE_X, FONT_TPAGE_Y) & HALF_MASK));
 }
 
 /* func_801F70DC */
@@ -162,7 +163,8 @@ MATCH static void Scene_MonologueHold(void) {
 
 /* func_801F7484 */
 MATCH static void Scene_DrawScreenTint(void) {
-    GFX_DrawTintLayer(GFX_LAYER_SCENE_BACK, (GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, FONT_TPAGE_X, FONT_TPAGE_Y) & HALF_MASK));
+    GFX_DrawTintLayer(GFX_LAYER_SCENE_BACK,
+                      (GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, FONT_TPAGE_X, FONT_TPAGE_Y) & HALF_MASK));
 }
 
 /* func_801F7568 */
@@ -287,7 +289,8 @@ MATCH void Scene_ModeStart(void) {
 /* func_801F7DBC */
 MATCH void Scene_ModeEnterArea(void) {
     if (g_GameAreaId == AREA_ID_STEEL_BEACH_FREIGHTER) {
-        if (g_GameCellType == 1 && g_GameLastAreaId == AREA_ID_RELAY_POINT_A_PORTAL && SYS_TestFlag(g_SceneFlags, 0xC) != 0 && SYS_TestFlag(g_SceneFlags, 0xD) == 0) {
+        if (g_GameCellType == 1 && g_GameLastAreaId == AREA_ID_RELAY_POINT_A_PORTAL &&
+            SYS_TestFlag(g_SceneFlags, 0xC) != 0 && SYS_TestFlag(g_SceneFlags, 0xD) == 0) {
             Game_SetScriptActive();
             g_ScenarioState.step     = 4;
             g_ScenarioState.sub_step = 0xA;
@@ -298,7 +301,8 @@ MATCH void Scene_ModeEnterArea(void) {
         }
     }
 
-    if (g_GameAreaId == AREA_ID_URKAN_TAPA_WORLD_MAP && g_GameLastAreaId == AREA_ID_COLONY_OUTSIDE && SYS_TestFlag(g_SceneFlags, 0xB) == 0) {
+    if (g_GameAreaId == AREA_ID_URKAN_TAPA_WORLD_MAP && g_GameLastAreaId == AREA_ID_COLONY_OUTSIDE &&
+        SYS_TestFlag(g_SceneFlags, 0xB) == 0) {
         g_AreaCameraAngle.vx = -0x2D6;
         g_AreaCameraAngle.vz = 0x2F2;
         g_AreaCameraOffsetZ  = 0x5DC;
@@ -483,7 +487,8 @@ MATCH void Scene_RunKombinatCamp(void) {
         case 2:
             if (g_ScriptVars[0] == 0) {
                 SYS_SetFlag(g_SceneFlags, 2);
-                Game_RequestAreaChange(AREA_ID_KOMBINAT_CAMP, TO_COORD(60) + COORD_HALF, TO_COORD(11), AREA_ENTRY_MAP_LOADING | FACING_UP);
+                Game_RequestAreaChange(AREA_ID_KOMBINAT_CAMP, TO_COORD(60) + COORD_HALF, TO_COORD(11),
+                                       AREA_ENTRY_MAP_LOADING | FACING_UP);
                 g_GameEntryMode          = GAME_NONE;
                 g_GamePrevSelection      = GAME_NONE;
                 g_ScenarioState.sub_step = 3;
@@ -520,7 +525,8 @@ MATCH void Scene_RunKombinatCamp(void) {
         case 6:
             if (g_ScriptVars[0] == 0) {
                 SYS_SetFlag(g_SceneFlags, 4);
-                Game_RequestAreaChange(AREA_ID_KOMBINAT_CAMP, TO_COORD(60) + COORD_HALF, TO_COORD(11), AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
+                Game_RequestAreaChange(AREA_ID_KOMBINAT_CAMP, TO_COORD(60) + COORD_HALF, TO_COORD(11),
+                                       AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
                 g_GamePrevSelection      = GAME_NONE;
                 g_ScenarioState.sub_step = 7;
             }
@@ -698,7 +704,8 @@ MATCH void Scene_RunColonyPortal(void) {
         case 20:
             if (g_ScriptVars[0] == 1) {
                 Game_SetScriptActive();
-                Game_RequestAreaChange(AREA_ID_URKAN_TAPA_WORLD_MAP, TO_COORD(19), TO_COORD(37), AREA_ENTRY_MAP_LOADING);
+                Game_RequestAreaChange(AREA_ID_URKAN_TAPA_WORLD_MAP, TO_COORD(19), TO_COORD(37),
+                                       AREA_ENTRY_MAP_LOADING);
                 g_GameRequestType        = 1;
                 g_ScenarioState.sub_step = 21;
             }
@@ -726,7 +733,8 @@ MATCH void Scene_RunColonyPortal(void) {
             if (g_ScenarioState.timer != 0) {
                 g_ScenarioState.timer--;
             } else {
-                Game_RequestAreaChange(AREA_ID_RELAY_POINT_A_PORTAL, TO_COORD_HALF(12), TO_COORD(88), AREA_ENTRY_MAP_LOADING | FACING_UP);
+                Game_RequestAreaChange(AREA_ID_RELAY_POINT_A_PORTAL, TO_COORD_HALF(12), TO_COORD(88),
+                                       AREA_ENTRY_MAP_LOADING | FACING_UP);
                 g_GameEntryMode          = 0;
                 g_ScenarioState.sub_step = 24;
             }
@@ -746,14 +754,17 @@ MATCH void Scene_RunColonyPortal(void) {
 Callback g_SceneEntityDispatch[3] = {Scene_DarkenInit, Scene_DarkenFade, Scene_DarkenHold};
 
 /* D_801FBEFC */
-Callback g_SceneActorModeHandlers[5]  = {Scene_MonologueInit, Scene_MonologueWait, Scene_MonologueFade, Scene_MonologueNext, Scene_MonologueHold};
+Callback g_SceneActorModeHandlers[5]  = {Scene_MonologueInit, Scene_MonologueWait, Scene_MonologueFade,
+                                         Scene_MonologueNext, Scene_MonologueHold};
 /* D_801FBF10 */
 Callback g_SceneSpiritModeHandlers[4] = {Scene_SpiritSpawn, Scene_SpiritMerge, Scene_SpiritFlash, Scene_ReleaseActors};
 
 /* D_801FBF20 */
-u8 g_SceneSpiritSpawn[20] = {0x00, 0x02, 0xA7, 0x00, 0x03, 0x03, 0x05, 0x21, 0x05, 0x1D, 0x06, 0x02, 0x00, 0x48, 0xFF, 0xFF, 0x00, 0x74, 0x00, 0x00};
+u8 g_SceneSpiritSpawn[20] = {0x00, 0x02, 0xA7, 0x00, 0x03, 0x03, 0x05, 0x21, 0x05, 0x1D,
+                             0x06, 0x02, 0x00, 0x48, 0xFF, 0xFF, 0x00, 0x74, 0x00, 0x00};
 
-Callback g_Scenario13Handlers[4] = {Scene_RunFrame, Scene_DispatchActor, Scene_Scenario13TestStepTrigger, Scene_Scenario13TestArriveTrigger};
+Callback g_Scenario13Handlers[4] = {Scene_RunFrame, Scene_DispatchActor, Scene_Scenario13TestStepTrigger,
+                                    Scene_Scenario13TestArriveTrigger};
 
 u8 D_801FBF44[4] = {0x00, 0x00, 0x00, 0x00};
 
@@ -761,10 +772,13 @@ u8 D_801FBF44[4] = {0x00, 0x00, 0x00, 0x00};
 Callback g_SceneFrameHandlers[3] = {Scene_ModeStart, Scene_ModeEnterArea, Scene_ModeRun};
 
 /* D_801FBF54 */
-Callback g_SceneStateHandlers[9] = {Scene_ModeIdle,       Scene_RunKombinatArrival, Scene_RunKombinatCamp, Scene_RunColonyPortal, Scene_RunFreighterArrival,
-                                    Scene_RunRadioTuning, Scene_DragnierSurfaceRun, Scene_RunElderFight,   Scene_RunDragnierExit};
+Callback g_SceneStateHandlers[9] = {Scene_ModeIdle,           Scene_RunKombinatArrival,  Scene_RunKombinatCamp,
+                                    Scene_RunColonyPortal,    Scene_RunFreighterArrival, Scene_RunRadioTuning,
+                                    Scene_DragnierSurfaceRun, Scene_RunElderFight,       Scene_RunDragnierExit};
 
 /* D_801FBF78 */
-u8 g_SceneCampIntroSpawns[64] = {0x65, 0x04, 0x01, 0x01, 0x00, 0x12, 0x00, 0x14, 0x04, 0x02, 0x00, 0x80, 0xFF, 0xFF, 0x03, 0x01, 0x65, 0x04, 0x01, 0x01, 0x00, 0x12,
-                                 0x00, 0x14, 0x04, 0x02, 0x00, 0x81, 0xFF, 0xFF, 0x04, 0x02, 0x63, 0x05, 0x01, 0x01, 0x05, 0x16, 0x05, 0x17, 0x04, 0x02, 0x00, 0x80,
-                                 0xFF, 0xFF, 0x09, 0x01, 0x63, 0x05, 0x01, 0x01, 0x05, 0x16, 0x05, 0x17, 0x04, 0x02, 0x00, 0x81, 0xFF, 0xFF, 0x0A, 0x02};
+u8 g_SceneCampIntroSpawns[64] = {0x65, 0x04, 0x01, 0x01, 0x00, 0x12, 0x00, 0x14, 0x04, 0x02, 0x00, 0x80, 0xFF,
+                                 0xFF, 0x03, 0x01, 0x65, 0x04, 0x01, 0x01, 0x00, 0x12, 0x00, 0x14, 0x04, 0x02,
+                                 0x00, 0x81, 0xFF, 0xFF, 0x04, 0x02, 0x63, 0x05, 0x01, 0x01, 0x05, 0x16, 0x05,
+                                 0x17, 0x04, 0x02, 0x00, 0x80, 0xFF, 0xFF, 0x09, 0x01, 0x63, 0x05, 0x01, 0x01,
+                                 0x05, 0x16, 0x05, 0x17, 0x04, 0x02, 0x00, 0x81, 0xFF, 0xFF, 0x0A, 0x02};

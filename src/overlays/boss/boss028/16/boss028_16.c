@@ -146,10 +146,14 @@ MATCH static void Boss_FallDropEffect(void) {
     COORD_INT(SELF(PartyMember)->pos.z) += SELF(PartyMember)->vars[2];
     SELF(PartyMember)->vars[2] += SELF(PartyMember)->vars[5];
     /* FAKE: the s16 return is read as s32; retail adds 0x200 to the raw register. */
-    if (COORD_INT(SELF(PartyMember)->pos.z) < ((s32 (*)(s32, s32))Area_HeightSample)(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed) + 0x200) {
-        COORD_INT(SELF(PartyMember)->pos.z) = ((s32 (*)(s32, s32))Area_HeightSample)(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed) + 0x200;
-        SELF(PartyMember)->vars[2]          = 0;
-        SELF(PartyMember)->vars[5]          = 0x40;
+    if (COORD_INT(SELF(PartyMember)->pos.z) <
+        ((s32 (*)(s32, s32))Area_HeightSample)(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed) +
+            0x200) {
+        COORD_INT(SELF(PartyMember)->pos.z) =
+            ((s32 (*)(s32, s32))Area_HeightSample)(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed) +
+            0x200;
+        SELF(PartyMember)->vars[2] = 0;
+        SELF(PartyMember)->vars[5] = 0x40;
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_ENEMY, 0));
         if (SELF(PartyMember)->arg.count != 0) {
             SELF(PartyMember)->arg.count--;
@@ -165,10 +169,14 @@ MATCH static void Boss_BounceDropEffect(void) {
     COORD_INT(SELF(PartyMember)->pos.z) += SELF(PartyMember)->vars[2];
     SELF(PartyMember)->vars[2] += SELF(PartyMember)->vars[5];
     /* FAKE: the s16 return is read as s32; retail adds 0x400 to the raw register. */
-    if (COORD_INT(SELF(PartyMember)->pos.z) > ((s32 (*)(s32, s32))Area_HeightSample)(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed) + 0x400) {
-        COORD_INT(SELF(PartyMember)->pos.z) = ((s32 (*)(s32, s32))Area_HeightSample)(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed) + 0x400;
-        SELF(PartyMember)->vars[2]          = 0;
-        SELF(PartyMember)->vars[5]          = -0x40;
+    if (COORD_INT(SELF(PartyMember)->pos.z) >
+        ((s32 (*)(s32, s32))Area_HeightSample)(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed) +
+            0x400) {
+        COORD_INT(SELF(PartyMember)->pos.z) =
+            ((s32 (*)(s32, s32))Area_HeightSample)(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed) +
+            0x400;
+        SELF(PartyMember)->vars[2] = 0;
+        SELF(PartyMember)->vars[5] = -0x40;
         SELF(PartyMember)->header.step--;
     }
 }
@@ -181,7 +189,8 @@ MATCH static void Boss_RiseDropEffect(void) {
     COORD_INT(task->pos.z) += task->vars[2];
     task->vars[2] += task->vars[5];
     /* FAKE: the s16 return is read as s32; retail adds 0x1000 to the raw register. */
-    if (COORD_INT(task->pos.z) > ((s32 (*)(s32, s32))Area_HeightSample)(task->pos.x.fixed, task->pos.y.fixed) + 0x1000) {
+    if (COORD_INT(task->pos.z) >
+        ((s32 (*)(s32, s32))Area_HeightSample)(task->pos.x.fixed, task->pos.y.fixed) + 0x1000) {
         g_BattleEffectBattler->header.mode = BATTLE_ENEMY_MODE_STRIKE;
         g_BattleEffectBattler->header.step = 0;
         Effect_Reset();
@@ -231,8 +240,10 @@ u8       g_BossEnemyScript[12]  = {0x00, 0x80, 0x01, 0x81, 0x03, 0x83, 0x00, 0x8
 /* D_800C214C */
 u16      g_BossEnemyActions[4]  = {0x0601, 0xFFFF, 0xFFFF, 0xFFFF};
 /* D_800C2154 */
-Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript,  Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Boss_RunStep,          Boss_RunDropHitStep,
-                                   Battle_EnemyUpdateHit, Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing, func_801E5288};
+Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript,      Battle_EnemyDoNothing,  Battle_EnemyRequestStance,
+                                   Battle_EnemyUpdateIdle,    Boss_RunStep,           Boss_RunDropHitStep,
+                                   Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,
+                                   Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,  func_801E5288};
 
 /* D_800C2184 */
 Callback g_BossStepHandlers[3]            = {Boss_StartDropAttack, Boss_SpawnDropEffect, Boss_DoNothing_800C1A08};
@@ -245,7 +256,8 @@ Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C
 Callback g_BossDropEffectModeHandlers[2] = {Boss_UpdateDropEffect, Boss_UpdateDropShadow};
 
 /* D_800C21AC */
-Callback g_BossDropStepHandlers[4] = {Boss_InitDropEffect, Boss_FallDropEffect, Boss_BounceDropEffect, Boss_RiseDropEffect};
+Callback g_BossDropStepHandlers[4] = {Boss_InitDropEffect, Boss_FallDropEffect, Boss_BounceDropEffect,
+                                      Boss_RiseDropEffect};
 
 /* D_800C21BC */
 Callback g_BossShadowStepHandlers[3] = {Boss_InitDropShadow, Boss_LoopDropShadow, Boss_ResetEffect};

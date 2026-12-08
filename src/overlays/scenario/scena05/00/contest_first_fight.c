@@ -170,7 +170,8 @@ MATCH void Scene_ContestFirstFightRun(void) {
                 switch (g_ScriptVars[3]) {
                     case 1:
                     case 2:
-                        Game_RequestAreaChange(AREA_ID_CONTEST_FIRST_FIGHT, TO_COORD(72), TO_COORD(7), AREA_ENTRY_MAP_LOADING | FACING_LEFT);
+                        Game_RequestAreaChange(AREA_ID_CONTEST_FIRST_FIGHT, TO_COORD(72), TO_COORD(7),
+                                               AREA_ENTRY_MAP_LOADING | FACING_LEFT);
                         break;
                     case 3:
                     case 4:
@@ -189,15 +190,18 @@ MATCH void Scene_ContestFirstFightRun(void) {
                 switch (g_ScriptVars[3]) {
                     case 11:
                     case 12:
-                        Game_RequestAreaChange(AREA_ID_CONTEST_FIRST_FIGHT, TO_COORD(72), TO_COORD(7), AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
+                        Game_RequestAreaChange(AREA_ID_CONTEST_FIRST_FIGHT, TO_COORD(72), TO_COORD(7),
+                                               AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
                         break;
                     case 13:
                     case 14:
-                        Game_RequestAreaChange(AREA_ID_CONTEST_FIRST_FIGHT, TO_COORD(72), TO_COORD(7), AREA_ENTRY_MAP_LOADING | FACING_DOWN);
+                        Game_RequestAreaChange(AREA_ID_CONTEST_FIRST_FIGHT, TO_COORD(72), TO_COORD(7),
+                                               AREA_ENTRY_MAP_LOADING | FACING_DOWN);
                         break;
                     case 15:
                     case 16:
-                        Game_RequestAreaChange(AREA_ID_CONTEST_FIRST_FIGHT, TO_COORD(72), TO_COORD(7), AREA_ENTRY_MAP_LOADING | FACING_DOWN_LEFT);
+                        Game_RequestAreaChange(AREA_ID_CONTEST_FIRST_FIGHT, TO_COORD(72), TO_COORD(7),
+                                               AREA_ENTRY_MAP_LOADING | FACING_DOWN_LEFT);
                         break;
                     default:
                         return;

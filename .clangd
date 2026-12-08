@@ -1,6 +1,6 @@
-# meson setup with a disc writes the database to build/meson/tools/build/emit.
+# cmake configure with a disc writes the database to build/cmake.
 # GCC 2.7.2 builds the game; clang only reads it. Drop what clang rejects; add GCC's LANGUAGE_C and lax pointers.
 CompileFlags:
-  CompilationDatabase: build/meson/tools/build/emit
+  CompilationDatabase: build/cmake
   Remove: [-G*, -Wa*, -gcoff]
   Add: [--target=mipsel-none-elf, -std=gnu89, -DLANGUAGE_C, -Wno-incompatible-pointer-types, -Wno-int-conversion, -Wno-incompatible-function-pointer-types, -Wno-implicit-function-declaration, -Wno-return-mismatch]

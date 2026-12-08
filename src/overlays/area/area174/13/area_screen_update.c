@@ -21,9 +21,11 @@ MATCH void Area_Update(void) {
     volatile u8* scale;
 
     if (SELF(Actor)->direction != 0) {
-        g_ScratchPadVectors[0].vy = g_ScratchPadVectors[1].vy = g_ScratchPadVectors[2].vy = g_ScratchPadVectors[3].vy = ((FIX_INT(SELF(Actor)->pos.y.fixed) - 0x80) << 7) | 0x40;
+        g_ScratchPadVectors[0].vy = g_ScratchPadVectors[1].vy = g_ScratchPadVectors[2].vy = g_ScratchPadVectors[3].vy =
+            ((FIX_INT(SELF(Actor)->pos.y.fixed) - 0x80) << 7) | 0x40;
     } else {
-        g_ScratchPadVectors[0].vx = g_ScratchPadVectors[1].vx = g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx = ((FIX_INT(SELF(Actor)->pos.x.fixed) - 0x80) << 7) | 0x40;
+        g_ScratchPadVectors[0].vx = g_ScratchPadVectors[1].vx = g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx =
+            ((FIX_INT(SELF(Actor)->pos.x.fixed) - 0x80) << 7) | 0x40;
     }
 
     g_ScratchPadVectors[0].vz = g_ScratchPadVectors[1].vz = (u16)COORD_INT(SELF(Actor)->pos.z) - SELF(Actor)->screen_x;
@@ -41,11 +43,13 @@ MATCH void Area_Update(void) {
             product                   = SELF(Actor)->screen_y * bias;
             offset                    = product + 0x40;
             edge_x                    = i - 0x80;
-            g_ScratchPadVectors[0].vx = g_ScratchPadVectors[2].vx = ((FIX_INT(SELF(Actor)->pos.x.fixed) + edge_x) << 7) - offset;
-            bias                                                  = (s8)scale[i];
-            product                                               = SELF(Actor)->screen_y * bias;
-            offset                                                = product - 0x40;
-            g_ScratchPadVectors[1].vx = g_ScratchPadVectors[3].vx = ((FIX_INT(SELF(Actor)->pos.x.fixed) + edge_x) << 7) - offset;
+            g_ScratchPadVectors[0].vx = g_ScratchPadVectors[2].vx =
+                ((FIX_INT(SELF(Actor)->pos.x.fixed) + edge_x) << 7) - offset;
+            bias                      = (s8)scale[i];
+            product                   = SELF(Actor)->screen_y * bias;
+            offset                    = product - 0x40;
+            g_ScratchPadVectors[1].vx = g_ScratchPadVectors[3].vx =
+                ((FIX_INT(SELF(Actor)->pos.x.fixed) + edge_x) << 7) - offset;
         } else {
             bias    = (s8)scale[i];
             product = SELF(Actor)->screen_y * bias;
@@ -61,7 +65,8 @@ MATCH void Area_Update(void) {
             corner += offset;
             g_ScratchPadVectors[1].vy = g_ScratchPadVectors[3].vy = corner;
         }
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
                       &depth, &flag);
         Area_ApplyTileToQuad((SELF(Actor)->direction << 21) | (SELF(Actor)->gravity + i), prim, 1);
         Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, -1, sizeof(POLY_FT4));

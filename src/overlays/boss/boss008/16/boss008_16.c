@@ -361,13 +361,16 @@ MATCH static void Boss_DrawGlowRing(u8 phase) {
         prim = GFX_CURSOR(POLY_G3);
         SetPolyG3(prim);
         setRGB0(prim, 0xFF, 0xFF, 0xFF);
-        setRGB1(prim, g_BossDissolveColors[g_BattleCurrentEnemy->voice_bank_offset - 8].r, g_BossDissolveColors[g_BattleCurrentEnemy->voice_bank_offset - 8].g,
+        setRGB1(prim, g_BossDissolveColors[g_BattleCurrentEnemy->voice_bank_offset - 8].r,
+                g_BossDissolveColors[g_BattleCurrentEnemy->voice_bank_offset - 8].g,
                 g_BossDissolveColors[g_BattleCurrentEnemy->voice_bank_offset - 8].b);
-        setRGB2(prim, g_BossDissolveColors[g_BattleCurrentEnemy->voice_bank_offset - 8].r, g_BossDissolveColors[g_BattleCurrentEnemy->voice_bank_offset - 8].g,
+        setRGB2(prim, g_BossDissolveColors[g_BattleCurrentEnemy->voice_bank_offset - 8].r,
+                g_BossDissolveColors[g_BattleCurrentEnemy->voice_bank_offset - 8].g,
                 g_BossDissolveColors[g_BattleCurrentEnemy->voice_bank_offset - 8].b);
         enemy = SELF(EnemyBattler);
         next  = (i + 1) & 0x1F;
-        setXY3(prim, enemy->screen_x, enemy->screen_y, enemy->screen_x + ring[i][0], enemy->screen_y + ring[i][1], enemy->screen_x + ring[next][0], enemy->screen_y + ring[next][1]);
+        setXY3(prim, enemy->screen_x, enemy->screen_y, enemy->screen_x + ring[i][0], enemy->screen_y + ring[i][1],
+               enemy->screen_x + ring[next][0], enemy->screen_y + ring[next][1]);
         PSX_SET_SEMI_TRANSPARENT(prim);
         GFX_AddPrim(GFX_LAYER_EFFECT, sizeof(POLY_G3));
         i++;
@@ -375,7 +378,12 @@ MATCH static void Boss_DrawGlowRing(u8 phase) {
 }
 
 /* D_800C2640 */
-RGBU8 g_BossDissolveColors[4] = {{0xBF, 0xFF, 0xBF}, {0xFF, 0xBF, 0xFF}, {0xFF, 0xBF, 0xBF}, {0xFF, 0xFF, 0xBF}};
+RGBU8 g_BossDissolveColors[4] = {
+    {0xBF, 0xFF, 0xBF},
+    {0xFF, 0xBF, 0xFF},
+    {0xFF, 0xBF, 0xBF},
+    {0xFF, 0xFF, 0xBF}
+};
 
 /* D_800C264C */
 u8 g_BossElementalScripts[12] = {0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x00, 0x01, 0x00, 0x00};
@@ -384,36 +392,78 @@ u8 g_BossElementalScripts[12] = {0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07,
 u16 g_BossElementalSoundIds[4] = {0x0600, 0x0600, 0xFFFF, 0xFFFF};
 
 /* D_800C2660 */
-Callback g_BossModeHandlers[12] = {Boss_InitTorastScript, Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
-                                   Boss_RunStep,          Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
+Callback g_BossModeHandlers[12] = {Boss_InitTorastScript,
+                                   Battle_EnemyDoNothing,
+                                   Battle_EnemyRequestStance,
+                                   Battle_EnemyUpdateIdle,
+                                   Battle_EnemyModeStartAction,
+                                   Battle_EnemyUpdateStrike,
+                                   Boss_RunStep,
+                                   Battle_EnemyUpdateCast,
+                                   Battle_EnemyUpdateAction,
+                                   Battle_EnemyRunEscapeStep,
+                                   Battle_EnemyDoNothing,
+                                   func_801E5288};
 
 /* D_800C2690 */
-Callback g_BossStepHandlers[6] = {Battle_EnemyEnterStep1, Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1, Battle_EnemyUpdateRecoil, Boss_RunDefeatSubStep, Battle_EnemyRunHPChange};
+Callback g_BossStepHandlers[6] = {Battle_EnemyEnterStep1,   Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1,
+                                  Battle_EnemyUpdateRecoil, Boss_RunDefeatSubStep,    Battle_EnemyRunHPChange};
 
 /* D_800C26A8 */
 Callback g_BossDefeatSubStepHandlers[2] = {Boss_RunDissolveStep, Boss_StepScriptAnimation};
 /* D_800C26B0 */
-Callback g_BossDissolveStepHandlers[4]  = {Boss_StartDissolveFlash, Boss_FlashDissolveTint, Boss_ExpandGlowRing, Boss_ShrinkDefeatBody};
+Callback g_BossDissolveStepHandlers[4]  = {Boss_StartDissolveFlash, Boss_FlashDissolveTint, Boss_ExpandGlowRing,
+                                           Boss_ShrinkDefeatBody};
 /* D_800C26C0 */
 Callback g_BossTorastScriptHandlers[3]  = {Boss_DoNothing, Boss_DoNothing_800C1CC8, Boss_DoNothing_800C1CD0};
 
 /* D_800C26CC */
-Callback g_BossKassenModeHandlers[12] = {Boss_InitKassenScript, Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
-                                         Boss_RunStep,          Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
+Callback g_BossKassenModeHandlers[12] = {Boss_InitKassenScript,
+                                         Battle_EnemyDoNothing,
+                                         Battle_EnemyRequestStance,
+                                         Battle_EnemyUpdateIdle,
+                                         Battle_EnemyModeStartAction,
+                                         Battle_EnemyUpdateStrike,
+                                         Boss_RunStep,
+                                         Battle_EnemyUpdateCast,
+                                         Battle_EnemyUpdateAction,
+                                         Battle_EnemyRunEscapeStep,
+                                         Battle_EnemyDoNothing,
+                                         func_801E5288};
 
 /* D_800C26FC */
 Callback g_BossKassenScriptHandlers[3] = {Boss_DoNothing_800C1DAC, Boss_DoNothing_800C1DB4, Boss_DoNothing_800C1DBC};
 
 /* D_800C2708 */
-Callback g_BossGaltelModeHandlers[12] = {Boss_InitGaltelScript, Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
-                                         Boss_RunStep,          Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
+Callback g_BossGaltelModeHandlers[12] = {Boss_InitGaltelScript,
+                                         Battle_EnemyDoNothing,
+                                         Battle_EnemyRequestStance,
+                                         Battle_EnemyUpdateIdle,
+                                         Battle_EnemyModeStartAction,
+                                         Battle_EnemyUpdateStrike,
+                                         Boss_RunStep,
+                                         Battle_EnemyUpdateCast,
+                                         Battle_EnemyUpdateAction,
+                                         Battle_EnemyRunEscapeStep,
+                                         Battle_EnemyDoNothing,
+                                         func_801E5288};
 
 /* D_800C2738 */
 Callback g_BossGaltelScriptHandlers[3] = {Boss_DoNothing_800C1E98, Boss_DoNothing_800C1EA0, Boss_DoNothing_800C1EA8};
 
 /* D_800C2744 */
-Callback g_BossDoksenModeHandlers[12] = {Boss_InitDoksenScript, Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
-                                         Boss_RunStep,          Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
+Callback g_BossDoksenModeHandlers[12] = {Boss_InitDoksenScript,
+                                         Battle_EnemyDoNothing,
+                                         Battle_EnemyRequestStance,
+                                         Battle_EnemyUpdateIdle,
+                                         Battle_EnemyModeStartAction,
+                                         Battle_EnemyUpdateStrike,
+                                         Boss_RunStep,
+                                         Battle_EnemyUpdateCast,
+                                         Battle_EnemyUpdateAction,
+                                         Battle_EnemyRunEscapeStep,
+                                         Battle_EnemyDoNothing,
+                                         func_801E5288};
 
 /* D_800C2774 */
 Callback g_BossDoksenScriptHandlers[3] = {Boss_DoNothing_800C1F84, Boss_DoNothing_800C1F8C, Boss_DoNothing_800C1F94};

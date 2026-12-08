@@ -26,7 +26,8 @@ MATCH void Scene_ManorRoofRun(void) {
             if (g_ScriptVars[0] == 7) {
                 g_ScriptVars[2]          = 1;
                 g_ScenarioState.sub_step = 7;
-                Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR_ROOF, TO_COORD(0x37), TO_COORD(9), AREA_ENTRY_MAP_LOADING | FACING_UP);
+                Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR_ROOF, TO_COORD(0x37), TO_COORD(9),
+                                       AREA_ENTRY_MAP_LOADING | FACING_UP);
             }
             break;
         case 7:
@@ -48,7 +49,8 @@ MATCH void Scene_ManorRoofRun(void) {
                 Scene_RunScenario(0);
                 g_ScenarioState.sub_step = 0x11;
                 SYS_SetFlag(g_SceneFlags, 1);
-                Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR_ROOF, TO_COORD(0x28), TO_COORD(7), AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
+                Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR_ROOF, TO_COORD(0x28), TO_COORD(7),
+                                       AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
             }
             break;
         case 17:
@@ -85,7 +87,8 @@ MATCH void Scene_ManorRoofRun(void) {
                 g_ScriptVars[2]          = 2;
                 g_ScenarioState.sub_step = 0x16;
                 g_GameFlags ^= GAME_FLAG_SCROLL_LOCK;
-                Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR_ROOF, TO_COORD(0x27), TO_COORD(9), AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
+                Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR_ROOF, TO_COORD(0x27), TO_COORD(9),
+                                       AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
             }
             break;
         case 22:

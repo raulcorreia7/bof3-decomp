@@ -16,11 +16,15 @@ MATCH s32 func_801BC4D0(void) {
     rate               = g_RouteSpeedScale[g_Game.current->u.field.counter.unsigned_value];
     SELF(Actor)->timer = (SELF(Actor)->timer / (rate & BYTE_MASK));
     if (SELF(Actor)->voice_flags.scene_flag == 0) {
-        g_ScratchPad.cells.words[2] = SELF(Actor)->pos.x.fixed + g_FacingOffsets[SELF(Actor)->direction].x * rate * SELF(Actor)->timer;
-        g_ScratchPad.cells.words[3] = SELF(Actor)->pos.y.fixed + g_FacingOffsets[SELF(Actor)->direction].y * rate * SELF(Actor)->timer;
+        g_ScratchPad.cells.words[2] =
+            SELF(Actor)->pos.x.fixed + g_FacingOffsets[SELF(Actor)->direction].x * rate * SELF(Actor)->timer;
+        g_ScratchPad.cells.words[3] =
+            SELF(Actor)->pos.y.fixed + g_FacingOffsets[SELF(Actor)->direction].y * rate * SELF(Actor)->timer;
     } else {
-        g_ScratchPad.cells.words[2] = SELF(Actor)->pos.x.fixed + g_FacingOffsets[SELF(Actor)->direction].x * rate * SELF(Actor)->timer * 2;
-        g_ScratchPad.cells.words[3] = SELF(Actor)->pos.y.fixed + g_FacingOffsets[SELF(Actor)->direction].y * rate * SELF(Actor)->timer * 2;
+        g_ScratchPad.cells.words[2] =
+            SELF(Actor)->pos.x.fixed + g_FacingOffsets[SELF(Actor)->direction].x * rate * SELF(Actor)->timer * 2;
+        g_ScratchPad.cells.words[3] =
+            SELF(Actor)->pos.y.fixed + g_FacingOffsets[SELF(Actor)->direction].y * rate * SELF(Actor)->timer * 2;
     }
     switch (type & BYTE_MASK) {
         case 0:

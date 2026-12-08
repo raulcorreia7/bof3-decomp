@@ -119,13 +119,16 @@ MATCH static void BMagic_MagmaBreathRecordLaunch(void) {
         SELF(PartyMember)->vars[0] = 0x20000;
         SELF(PartyMember)->vars[1] = 0;
         Effect_RotatePosition(SELF(PartyMember));
-        SELF(PartyMember)->pos.x.fixed          = cell->pos.x.fixed + SELF(PartyMember)->vars[0];
-        SELF(PartyMember)->pos.y.fixed          = cell->pos.y.fixed + SELF(PartyMember)->vars[1];
-        SELF(PartyMember)->pos.z.fixed          = cell->pos.z.fixed + 0x800000;
-        MAGIC219_RING_RADIUS                    = (SELF(PartyMember)->param.timer >> 3) * 16 + 32;
-        MAGIC219_ORBIT_ANGLE                    = (((SELF(PartyMember)->param.timer & 7) * 2 + (SELF(PartyMember)->param.timer >> 3)) & 0xF) << 8;
-        SELF(PartyMember)->vars[0]              = g_BattleEffectBattler->pos.x.fixed + rsin(MAGIC219_ORBIT_ANGLE) * MAGIC219_RING_RADIUS;
-        SELF(PartyMember)->vars[1]              = g_BattleEffectBattler->pos.y.fixed + rcos(MAGIC219_ORBIT_ANGLE) * MAGIC219_RING_RADIUS;
+        SELF(PartyMember)->pos.x.fixed = cell->pos.x.fixed + SELF(PartyMember)->vars[0];
+        SELF(PartyMember)->pos.y.fixed = cell->pos.y.fixed + SELF(PartyMember)->vars[1];
+        SELF(PartyMember)->pos.z.fixed = cell->pos.z.fixed + 0x800000;
+        MAGIC219_RING_RADIUS           = (SELF(PartyMember)->param.timer >> 3) * 16 + 32;
+        MAGIC219_ORBIT_ANGLE =
+            (((SELF(PartyMember)->param.timer & 7) * 2 + (SELF(PartyMember)->param.timer >> 3)) & 0xF) << 8;
+        SELF(PartyMember)->vars[0] =
+            g_BattleEffectBattler->pos.x.fixed + rsin(MAGIC219_ORBIT_ANGLE) * MAGIC219_RING_RADIUS;
+        SELF(PartyMember)->vars[1] =
+            g_BattleEffectBattler->pos.y.fixed + rcos(MAGIC219_ORBIT_ANGLE) * MAGIC219_RING_RADIUS;
         SELF(PartyMember)->vars[2]              = g_BattleEffectBattler->pos.z.fixed;
         SELF(PartyMember)->sheet_page           = 29;
         SELF(PartyMember)->sheet_row            = 0xC0;
@@ -144,7 +147,8 @@ MATCH static void BMagic_MagmaBreathRecordLaunch(void) {
         SELF(PartyMember)->script_section.value = 0;
         SELF(PartyMember)->rotation             = 0;
         Script_Select(0);
-        SELF(PartyMember)->vars[3]   = ratan2(SELF(PartyMember)->vars[0] - SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->vars[1] - SELF(PartyMember)->pos.y.fixed);
+        SELF(PartyMember)->vars[3]   = ratan2(SELF(PartyMember)->vars[0] - SELF(PartyMember)->pos.x.fixed,
+                                              SELF(PartyMember)->vars[1] - SELF(PartyMember)->pos.y.fixed);
         SELF(PartyMember)->arg.count = 3;
         SELF(PartyMember)->timer     = 4;
         SELF(PartyMember)->header.step += 1;
@@ -175,7 +179,7 @@ MATCH static void BMagic_MagmaBreathRecordFly(void) {
     if (func_800AF720(x, y, 0x8000) != 0) {
         SELF(PartyMember)->header.step += 1;
     } else {
-        diff                       = (SELF(PartyMember)->vars[4] & ANGLE_MASK) - (SELF(PartyMember)->vars[3] & ANGLE_MASK);
+        diff = (SELF(PartyMember)->vars[4] & ANGLE_MASK) - (SELF(PartyMember)->vars[3] & ANGLE_MASK);
         SELF(PartyMember)->vars[4] = diff;
         if (diff < 0) {
             SELF(PartyMember)->vars[4] = ~diff + 1;
@@ -235,7 +239,8 @@ MATCH static void BMagic_MagmaBreathRecordDrawGlow(void) {
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
     MAGIC219_RING_RADIUS = SELF(PartyMember)->timer << 4;
-    setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(0), MAGIC219_RING_RADIUS), FIXED_MUL(rcos(0), MAGIC219_RING_RADIUS), 0);
+    setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(0), MAGIC219_RING_RADIUS),
+              FIXED_MUL(rcos(0), MAGIC219_RING_RADIUS), 0);
     g_ScratchPadVectors[1].vz = 0;
     g_ScratchPadVectors[0].vz = 0;
     for (i = 1; i <= 16; i++) {
@@ -243,7 +248,8 @@ MATCH static void BMagic_MagmaBreathRecordDrawGlow(void) {
         SetPolyG3(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
         GFX_STEP_TRIANGLE_FAN(i << 8, MAGIC219_RING_RADIUS);
-        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
+                      (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
         setRGB0(prim, 0x60, 0x60, 0x60);
         setRGB1(prim, 1, 1, 1);
         setRGB2(prim, 1, 1, 1);
@@ -259,13 +265,17 @@ MATCH static void BMagic_MagmaBreathRecordDrawGlow(void) {
 #include "overlays/bmagic/shared/Actor_Clear.inc.c"
 
 /* D_801EEC04 */
-static const BMagicMagmaBreathStepHandlers s_BMagicMagmaBreathStepHandlers = {{BMagic_MagmaBreathStart, BMagic_MagmaBreathSpawn, BMagic_MagmaBreathImpact, Effect_MarkDamagedOnZeroTick}};
+static const BMagicMagmaBreathStepHandlers s_BMagicMagmaBreathStepHandlers = {
+    {BMagic_MagmaBreathStart, BMagic_MagmaBreathSpawn, BMagic_MagmaBreathImpact, Effect_MarkDamagedOnZeroTick}
+};
 
 /* D_801EF9E8 */
-static u8 s_BMagicMagmaBreathDelays[24] = {0x00, 0x08, 0x04, 0x00, 0x08, 0x04, 0x08, 0x04, 0x10, 0x0C, 0x10, 0x10, 0x0C, 0x0C, 0x10, 0x0C, 0x14, 0x18, 0x14, 0x18, 0x14, 0x18, 0x14, 0x18};
+static u8 s_BMagicMagmaBreathDelays[24] = {0x00, 0x08, 0x04, 0x00, 0x08, 0x04, 0x08, 0x04, 0x10, 0x0C, 0x10, 0x10,
+                                           0x0C, 0x0C, 0x10, 0x0C, 0x14, 0x18, 0x14, 0x18, 0x14, 0x18, 0x14, 0x18};
 
 /* D_801EFA00 */
 Callback g_BMagicEffectModeHandlers[1] = {BMagic_MagmaBreathRecordRun};
 
 /* D_801EFA04 */
-static Callback s_BMagicMagmaBreathRecordStepHandlers[4] = {BMagic_MagmaBreathRecordLaunch, BMagic_MagmaBreathRecordFly, BMagic_MagmaBreathRecordLand, BMagic_MagmaBreathFlareFade};
+static Callback s_BMagicMagmaBreathRecordStepHandlers[4] = {BMagic_MagmaBreathRecordLaunch, BMagic_MagmaBreathRecordFly,
+                                                            BMagic_MagmaBreathRecordLand, BMagic_MagmaBreathFlareFade};

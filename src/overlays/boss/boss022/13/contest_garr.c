@@ -83,11 +83,21 @@ u8       g_BossGarrEnemyScript[12] = {0x01, 0x81, 0x02, 0x82, 0x03, 0x83, 0x02, 
 /* D_800C1B24 */
 u16      g_BossGarrEnemyActions[4] = {0x0600, 0x0601, 0x0602, 0xFFFF};
 /* D_800C1B2C */
-Callback g_BossModeHandlers[12]    = {Boss_GarrInitEnemyScript, Boss_EndEntrance, Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,   Battle_EnemyModeStartAction,
-                                      Battle_EnemyUpdateStrike, Boss_RunStep,     Battle_EnemyUpdateCast,    Battle_EnemyUpdateAction, Battle_EnemyRunEscapeStep,
-                                      Battle_EnemyDoNothing,    func_801E5288};
+Callback g_BossModeHandlers[12]    = {Boss_GarrInitEnemyScript,
+                                      Boss_EndEntrance,
+                                      Battle_EnemyRequestStance,
+                                      Battle_EnemyUpdateIdle,
+                                      Battle_EnemyModeStartAction,
+                                      Battle_EnemyUpdateStrike,
+                                      Boss_RunStep,
+                                      Battle_EnemyUpdateCast,
+                                      Battle_EnemyUpdateAction,
+                                      Battle_EnemyRunEscapeStep,
+                                      Battle_EnemyDoNothing,
+                                      func_801E5288};
 /* D_800C1B5C */
-Callback g_BossStepHandlers[6]     = {Battle_EnemyEnterStep1, Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1, Battle_EnemyUpdateRecoil, Boss_EndDefeat, Battle_EnemyRunHPChange};
+Callback g_BossStepHandlers[6]     = {Battle_EnemyEnterStep1,   Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1,
+                                      Battle_EnemyUpdateRecoil, Boss_EndDefeat,           Battle_EnemyRunHPChange};
 
 /* D_800C1B74 */
 Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C19F8, Boss_DoNothing_800C1A00};

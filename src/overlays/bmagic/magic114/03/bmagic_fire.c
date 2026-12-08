@@ -25,7 +25,9 @@ MATCH void BMagic_FireWhipDrawTriangle(s32* values) {
         g_ScratchPadVectors[2].vz = -(SELF(PartyMember)->timer * 6) / 2;
     }
 
-    values[SELF(PartyMember)->param.timer] = RotAverage3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &p, &flag);
+    values[SELF(PartyMember)->param.timer] =
+        RotAverage3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
+                    (long*)&prim->x1, (long*)&prim->x2, &p, &flag);
 
     switch (SELF(PartyMember)->param.timer) {
         case 0:
@@ -69,16 +71,20 @@ MATCH void BMagic_FireWhipDrawTriangle(s32* values) {
     if (SELF(PartyMember)->header.mode == 3 || SELF(PartyMember)->header.mode == 4) {
         switch (SELF(PartyMember)->param.timer) {
             case 1:
-                setRGB1(prim, SELF(PartyMember)->arg.count * 5 + 0x40, SELF(PartyMember)->arg.count * 4 + 0x40, 0xC0 - SELF(PartyMember)->arg.count * 2);
+                setRGB1(prim, SELF(PartyMember)->arg.count * 5 + 0x40, SELF(PartyMember)->arg.count * 4 + 0x40,
+                        0xC0 - SELF(PartyMember)->arg.count * 2);
                 break;
             case 2:
-                setRGB0(prim, SELF(PartyMember)->arg.count * 5 + 0x36, SELF(PartyMember)->arg.count * 4 + 0x36, 0xB0 - SELF(PartyMember)->arg.count);
+                setRGB0(prim, SELF(PartyMember)->arg.count * 5 + 0x36, SELF(PartyMember)->arg.count * 4 + 0x36,
+                        0xB0 - SELF(PartyMember)->arg.count);
                 break;
             case 5:
-                setRGB1(prim, SELF(PartyMember)->arg.count * 4 + 0x50, SELF(PartyMember)->arg.count * 3 + 0x50, 0xC0 - SELF(PartyMember)->arg.count * 2);
+                setRGB1(prim, SELF(PartyMember)->arg.count * 4 + 0x50, SELF(PartyMember)->arg.count * 3 + 0x50,
+                        0xC0 - SELF(PartyMember)->arg.count * 2);
                 break;
             case 6:
-                setRGB0(prim, SELF(PartyMember)->arg.count * 4 + 0x46, SELF(PartyMember)->arg.count * 3 + 0x46, 0xB0 - SELF(PartyMember)->arg.count);
+                setRGB0(prim, SELF(PartyMember)->arg.count * 4 + 0x46, SELF(PartyMember)->arg.count * 3 + 0x46,
+                        0xB0 - SELF(PartyMember)->arg.count);
                 break;
         }
     }
@@ -97,7 +103,8 @@ MATCH void BMagic_FireWhipSetModelMatrix(void) {
     PushMatrix();
     setVector(&rot, 0, 0, ((SELF(PartyMember)->timer & 0x1F) - 2) << 7);
     src = (PartyMember*)g_BattleEffectBattler;
-    setVector(&pos, (src->pos.x.fixed >> 9) - AREA_CELL_ORIGIN, (src->pos.y.fixed >> 9) - AREA_CELL_ORIGIN, -(COORD_INT(src->pos.z) + 0x200) / 2);
+    setVector(&pos, (src->pos.x.fixed >> 9) - AREA_CELL_ORIGIN, (src->pos.y.fixed >> 9) - AREA_CELL_ORIGIN,
+              -(COORD_INT(src->pos.z) + 0x200) / 2);
     RotTransMatrix(&pos, matrix, &flags);
     Camera_SetModelMatrix(&rot, &matrix);
 }
@@ -190,21 +197,27 @@ MATCH static void BMagic_FireWhipDrawTrail(void) {
     SELF(PartyMember)->vars[0] = 0;
     SELF(PartyMember)->vars[1] = -0x1000;
     Effect_RotatePosition(SELF(PartyMember));
-    setVector(&g_ScratchPadVectors[0], ((SELF(PartyMember)->pos.x.fixed + SELF(PartyMember)->vars[0]) >> 9) - AREA_CELL_ORIGIN,
-              ((SELF(PartyMember)->pos.y.fixed + SELF(PartyMember)->vars[1]) >> 9) - AREA_CELL_ORIGIN, -COORD_INT(SELF(PartyMember)->pos.z) / 2);
+    setVector(&g_ScratchPadVectors[0],
+              ((SELF(PartyMember)->pos.x.fixed + SELF(PartyMember)->vars[0]) >> 9) - AREA_CELL_ORIGIN,
+              ((SELF(PartyMember)->pos.y.fixed + SELF(PartyMember)->vars[1]) >> 9) - AREA_CELL_ORIGIN,
+              -COORD_INT(SELF(PartyMember)->pos.z) / 2);
     SELF(PartyMember)->vars[0] = 0;
     SELF(PartyMember)->vars[1] = 0x1000;
     Effect_RotatePosition(SELF(PartyMember));
-    setVector(&g_ScratchPadVectors[1], ((SELF(PartyMember)->pos.x.fixed + SELF(PartyMember)->vars[0]) >> 9) - AREA_CELL_ORIGIN,
-              ((SELF(PartyMember)->pos.y.fixed + SELF(PartyMember)->vars[1]) >> 9) - AREA_CELL_ORIGIN, -COORD_INT(SELF(PartyMember)->pos.z) / 2);
+    setVector(&g_ScratchPadVectors[1],
+              ((SELF(PartyMember)->pos.x.fixed + SELF(PartyMember)->vars[0]) >> 9) - AREA_CELL_ORIGIN,
+              ((SELF(PartyMember)->pos.y.fixed + SELF(PartyMember)->vars[1]) >> 9) - AREA_CELL_ORIGIN,
+              -COORD_INT(SELF(PartyMember)->pos.z) / 2);
     SELF(PartyMember)->vars[1] = 0xA8000 - ((SELF(PartyMember)->arg.count * 3) << 15);
     SELF(PartyMember)->vars[0] = 0x28000;
     Effect_RotatePosition(SELF(PartyMember));
-    setVector(&g_ScratchPadVectors[3], ((g_AreaScrollTargetX + SELF(PartyMember)->vars[0]) >> 9) - AREA_CELL_ORIGIN, ((g_AreaScrollTargetY + SELF(PartyMember)->vars[1]) >> 9) - AREA_CELL_ORIGIN,
+    setVector(&g_ScratchPadVectors[3], ((g_AreaScrollTargetX + SELF(PartyMember)->vars[0]) >> 9) - AREA_CELL_ORIGIN,
+              ((g_AreaScrollTargetY + SELF(PartyMember)->vars[1]) >> 9) - AREA_CELL_ORIGIN,
               -SELF(PartyMember)->vars[2] / 2);
-    setVector(&g_ScratchPadVectors[2], (x >> 9) - AREA_CELL_ORIGIN, (y >> 9) - AREA_CELL_ORIGIN, -SELF(PartyMember)->vars[2] / 2);
-    RotAverage4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &depth,
-                &flag);
+    setVector(&g_ScratchPadVectors[2], (x >> 9) - AREA_CELL_ORIGIN, (y >> 9) - AREA_CELL_ORIGIN,
+              -SELF(PartyMember)->vars[2] / 2);
+    RotAverage4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3],
+                (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &depth, &flag);
     setRGB0(prim, 16, 1, 1);
     setRGB1(prim, 16, 1, 1);
     setRGB2(prim, 224, 64, 64);
@@ -300,13 +313,15 @@ MATCH static void BMagic_FireWhipDrawBeamOver(void) {
     Effect_RotatePosition(SELF(PartyMember));
     x = SELF(PartyMember)->pos.x.fixed + SELF(PartyMember)->vars[0];
     y = SELF(PartyMember)->pos.y.fixed + SELF(PartyMember)->vars[1];
-    setVector(&g_ScratchPadVectors[2], (x >> 9) - AREA_CELL_ORIGIN, (y >> 9) - AREA_CELL_ORIGIN, -COORD_INT(SELF(PartyMember)->pos.z) / 2);
+    setVector(&g_ScratchPadVectors[2], (x >> 9) - AREA_CELL_ORIGIN, (y >> 9) - AREA_CELL_ORIGIN,
+              -COORD_INT(SELF(PartyMember)->pos.z) / 2);
     SELF(PartyMember)->vars[0] = -0x30000;
     SELF(PartyMember)->vars[1] = 0;
     Effect_RotatePosition(SELF(PartyMember));
     x = SELF(PartyMember)->pos.x.fixed + SELF(PartyMember)->vars[0];
     y = SELF(PartyMember)->pos.y.fixed + SELF(PartyMember)->vars[1];
-    setVector(&g_ScratchPadVectors[3], (x >> 9) - AREA_CELL_ORIGIN, (y >> 9) - AREA_CELL_ORIGIN, -COORD_INT(SELF(PartyMember)->pos.z) / 2);
+    setVector(&g_ScratchPadVectors[3], (x >> 9) - AREA_CELL_ORIGIN, (y >> 9) - AREA_CELL_ORIGIN,
+              -COORD_INT(SELF(PartyMember)->pos.z) / 2);
     for (i = 1; i < SELF(PartyMember)->vars[2] && i < 56; i++) {
         prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
@@ -346,9 +361,10 @@ MATCH static void BMagic_FireWhipDrawBeamOver(void) {
         prim->tpage                  = GetTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 832, 256);
         prim->clut                   = GetClut(0, 482);
         g_ScratchPad.cells.halves[0] = (u32)(SELF(PartyMember)->vars[5] + i * 4) % 188 + 64;
-        setUV4(prim, 64, g_ScratchPad.cells.halves[0], 192, g_ScratchPad.cells.halves[0], 64, g_ScratchPad.cells.halves[0] + 3, 192, g_ScratchPad.cells.halves[0] + 3);
-        RotAverage4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &depth,
-                    &flag);
+        setUV4(prim, 64, g_ScratchPad.cells.halves[0], 192, g_ScratchPad.cells.halves[0], 64,
+               g_ScratchPad.cells.halves[0] + 3, 192, g_ScratchPad.cells.halves[0] + 3);
+        RotAverage4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3],
+                    (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &depth, &flag);
         if (SELF(PartyMember)->header.step < 2) {
             g_ScratchPad.cells.halves[1] = FIXED_MUL(rsin(((g_FrameCount + i) & 0x3F) << 6), 32) + SCREEN_HALF_WIDTH;
             setRGB0(prim, g_ScratchPad.cells.halves[1], g_ScratchPad.cells.halves[1], g_ScratchPad.cells.halves[1]);
@@ -380,13 +396,15 @@ MATCH static void BMagic_FireWhipDrawBeamBehind(s32 semi) {
     Effect_RotatePosition(SELF(PartyMember));
     x = SELF(PartyMember)->pos.x.fixed + SELF(PartyMember)->vars[0];
     y = SELF(PartyMember)->pos.y.fixed + SELF(PartyMember)->vars[1];
-    setVector(&g_ScratchPadVectors[2], (x >> 9) - AREA_CELL_ORIGIN, (y >> 9) - AREA_CELL_ORIGIN, -COORD_INT(SELF(PartyMember)->pos.z) / 2);
+    setVector(&g_ScratchPadVectors[2], (x >> 9) - AREA_CELL_ORIGIN, (y >> 9) - AREA_CELL_ORIGIN,
+              -COORD_INT(SELF(PartyMember)->pos.z) / 2);
     SELF(PartyMember)->vars[0] = -0x30000;
     SELF(PartyMember)->vars[1] = 0;
     Effect_RotatePosition(SELF(PartyMember));
     x = SELF(PartyMember)->pos.x.fixed + SELF(PartyMember)->vars[0];
     y = SELF(PartyMember)->pos.y.fixed + SELF(PartyMember)->vars[1];
-    setVector(&g_ScratchPadVectors[3], (x >> 9) - AREA_CELL_ORIGIN, (y >> 9) - AREA_CELL_ORIGIN, -COORD_INT(SELF(PartyMember)->pos.z) / 2);
+    setVector(&g_ScratchPadVectors[3], (x >> 9) - AREA_CELL_ORIGIN, (y >> 9) - AREA_CELL_ORIGIN,
+              -COORD_INT(SELF(PartyMember)->pos.z) / 2);
     for (i = 1; i < SELF(PartyMember)->vars[2]; i++) {
         if (i >= 56) {
             break;
@@ -429,9 +447,10 @@ MATCH static void BMagic_FireWhipDrawBeamBehind(s32 semi) {
         prim->tpage                  = GetTPage(TPAGE_DEPTH_8BIT, trans, 832, 256);
         prim->clut                   = GetClut(0, 482);
         g_ScratchPad.cells.halves[0] = (i & 0xF) * 12 + 64;
-        setUV4(prim, 0, g_ScratchPad.cells.halves[0], 196, g_ScratchPad.cells.halves[0], 0, g_ScratchPad.cells.halves[0] + 11, 196, g_ScratchPad.cells.halves[0] + 11);
-        RotAverage4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &depth,
-                    &flag);
+        setUV4(prim, 0, g_ScratchPad.cells.halves[0], 196, g_ScratchPad.cells.halves[0], 0,
+               g_ScratchPad.cells.halves[0] + 11, 196, g_ScratchPad.cells.halves[0] + 11);
+        RotAverage4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3],
+                    (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &depth, &flag);
         g_ScratchPad.cells.halves[1] = SELF(PartyMember)->arg.count << 3;
         setRGB0(prim, g_ScratchPad.cells.halves[1], g_ScratchPad.cells.halves[1], g_ScratchPad.cells.halves[1]);
         GFX_AddPrim(BMAGIC_LAYER_BEHIND_BATTLERS, sizeof(POLY_FT4));
@@ -467,7 +486,8 @@ MATCH static void BMagic_FireWhipDrawBeamGlow(void) {
     y                         = SELF(PartyMember)->pos.y.fixed + SELF(PartyMember)->vars[1];
     g_ScratchPadVectors[3].vx = (x >> 9) - AREA_CELL_ORIGIN;
     g_ScratchPadVectors[3].vy = (y >> 9) - AREA_CELL_ORIGIN;
-    g_ScratchPadVectors[0].vz = g_ScratchPadVectors[1].vz = g_ScratchPadVectors[2].vz = g_ScratchPadVectors[3].vz = -COORD_INT(SELF(PartyMember)->pos.z) / 2;
+    g_ScratchPadVectors[0].vz = g_ScratchPadVectors[1].vz = g_ScratchPadVectors[2].vz = g_ScratchPadVectors[3].vz =
+        -COORD_INT(SELF(PartyMember)->pos.z) / 2;
     for (i = 1; i < SELF(PartyMember)->vars[2]; i++) {
         if (i >= 56) {
             break;
@@ -503,8 +523,8 @@ MATCH static void BMagic_FireWhipDrawBeamGlow(void) {
         y                         = SELF(PartyMember)->pos.y.fixed + SELF(PartyMember)->vars[1];
         g_ScratchPadVectors[3].vx = (x >> 9) - AREA_CELL_ORIGIN;
         g_ScratchPadVectors[3].vy = (y >> 9) - AREA_CELL_ORIGIN;
-        RotAverage4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &depth,
-                    &flag);
+        RotAverage4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3],
+                    (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &depth, &flag);
         g_ScratchPad.cells.halves[1] = SELF(PartyMember)->arg.count << 2;
         setRGB0(prim, g_ScratchPad.cells.halves[1], g_ScratchPad.cells.halves[1], g_ScratchPad.cells.halves[1]);
         setRGB1(prim, g_ScratchPad.cells.halves[1], g_ScratchPad.cells.halves[1], g_ScratchPad.cells.halves[1]);
@@ -576,7 +596,8 @@ MATCH static void BMagic_FireWhipSetRaysMatrix(void) {
     member->pos.x.fixed      = battler->pos.x.fixed + member->vars[0];
     member->pos.y.fixed      = battler->pos.y.fixed + member->vars[1];
     COORD_INT(member->pos.z) = COORD_INT(battler->pos.z) + 0x200;
-    setVector(&pos, (member->pos.x.fixed >> 9) - AREA_CELL_ORIGIN, (member->pos.y.fixed >> 9) - AREA_CELL_ORIGIN, -COORD_INT(member->pos.z) / 2);
+    setVector(&pos, (member->pos.x.fixed >> 9) - AREA_CELL_ORIGIN, (member->pos.y.fixed >> 9) - AREA_CELL_ORIGIN,
+              -COORD_INT(member->pos.z) / 2);
     RotTrans(&pos, (VECTOR*)matrix.t, &flags);
     RotMatrix(&rot, &matrix);
     MulMatrix2(&g_CameraMatrix, &matrix);
@@ -630,9 +651,19 @@ MATCH void BMagic_FireWhipDrawRays(void) {
 }
 
 /* D_801F11F4 */
-s32 g_BMagicFireWhipDirs[5][2] = {{-1536, 0}, {0, 1536}, {1536, 0}, {0, -1536}, {-1536, 0}};
+s32 g_BMagicFireWhipDirs[5][2] = {
+    {-1536, 0    },
+    {0,     1536 },
+    {1536,  0    },
+    {0,     -1536},
+    {-1536, 0    }
+};
 
 /* D_801F121C */
-Callback        g_BMagicEffectModeHandlers[5]       = {BMagic_FireWhipSparkUpdate, BMagic_FireWhipBeamTask, BMagic_FireWhipUpdateScript, BMagic_FireWhipTrailStart, BMagic_FireWhipTrailSpawn};
+Callback        g_BMagicEffectModeHandlers[5]       = {BMagic_FireWhipSparkUpdate, BMagic_FireWhipBeamTask,
+                                                       BMagic_FireWhipUpdateScript, BMagic_FireWhipTrailStart,
+                                                       BMagic_FireWhipTrailSpawn};
 /* D_801F1230 */
-static Callback s_BMagicFireWhipBeamStepHandlers[5] = {BMagic_FireWhipBeamLaunch, BMagic_ApplyDamageFlags, BMagic_FireWhipBeamFade, BMagic_FireWhipInitActor, BMagic_FireWhipAnimStep};
+static Callback s_BMagicFireWhipBeamStepHandlers[5] = {BMagic_FireWhipBeamLaunch, BMagic_ApplyDamageFlags,
+                                                       BMagic_FireWhipBeamFade, BMagic_FireWhipInitActor,
+                                                       BMagic_FireWhipAnimStep};

@@ -13,10 +13,13 @@ MATCH s32 Battle_GivePartyExp(s32 exp_gain) {
         do {
             index = i & BYTE_MASK;
             if (Battle_IsExpRecipient(index) != 0u) {
-                if ((g_SaveData.characters[Battle_GetCharacterSlot(g_Game.members[index].chr.character_id)].exp + exp_gain) <= 0x98967Eu) {
-                    g_SaveData.characters[Battle_GetCharacterSlot(g_Game.members[index].chr.character_id)].exp += exp_gain;
+                if ((g_SaveData.characters[Battle_GetCharacterSlot(g_Game.members[index].chr.character_id)].exp +
+                     exp_gain) <= 0x98967Eu) {
+                    g_SaveData.characters[Battle_GetCharacterSlot(g_Game.members[index].chr.character_id)].exp +=
+                        exp_gain;
                 } else {
-                    g_SaveData.characters[Battle_GetCharacterSlot(g_Game.members[index].chr.character_id)].exp = 9999999;
+                    g_SaveData.characters[Battle_GetCharacterSlot(g_Game.members[index].chr.character_id)].exp =
+                        9999999;
                 }
             }
             i += 1u;

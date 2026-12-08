@@ -19,8 +19,8 @@ MATCH void Menu_InnOpen(void) {
     D_80148651 = count + 1;
     D_801E60F0 = 0;
     D_80148652 = 0;
-    if (g_GameArea.request_flags == AREA_LOAD_FLAG_SHOP || g_GameArea.area_id == AREA_ID_BLACK_SHIP || g_GameArea.area_id == AREA_ID_BOAT_AFTER_BLACK_SHIP ||
-        g_GameArea.area_id == AREA_ID_DESERT_ENTRANCE_CAMP) {
+    if (g_GameArea.request_flags == AREA_LOAD_FLAG_SHOP || g_GameArea.area_id == AREA_ID_BLACK_SHIP ||
+        g_GameArea.area_id == AREA_ID_BOAT_AFTER_BLACK_SHIP || g_GameArea.area_id == AREA_ID_DESERT_ENTRANCE_CAMP) {
         selection  = D_8014865C;
         D_8014865C = -2;
         D_8014865F = selection;
@@ -47,7 +47,8 @@ MATCH void Menu_InnMenuHeaderIn(void) {
 
     counter = &D_80148654;
     cursor  = *counter;
-    Menu_DrawHeaderBar(MENU_HEADER_X, (0x12 - cursor * 20) & 0xFFFE, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_SaveData.window_style);
+    Menu_DrawHeaderBar(MENU_HEADER_X, (0x12 - cursor * 20) & 0xFFFE, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT,
+                       g_SaveData.window_style);
     count = *counter;
     count--;
     *counter = count;
@@ -744,8 +745,9 @@ MATCH void Menu_SaveReportResult(void) {
         MENU_DRAW_HEADER();
         UI_TextDraw(28, 22, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(resource + 0x85));
     }
-    if ((g_PadStates[0].pressed != 0) || (((g_SaveCardStatus == SAVE_WRITE_STATUS_CREATED) || (g_SaveCardStatus == SAVE_WRITE_STATUS_SAVED)) &&
-                                          (timer_p = &D_80148654, next = *timer_p - 1, *timer_p = next, ((next & BYTE_MASK) == 0)))) {
+    if ((g_PadStates[0].pressed != 0) ||
+        (((g_SaveCardStatus == SAVE_WRITE_STATUS_CREATED) || (g_SaveCardStatus == SAVE_WRITE_STATUS_SAVED)) &&
+         (timer_p = &D_80148654, next = *timer_p - 1, *timer_p = next, ((next & BYTE_MASK) == 0)))) {
         D_80148654 = 0;
         if ((g_SaveCardStatus != SAVE_WRITE_STATUS_SAVED) && (g_SaveCardStatus != SAVE_WRITE_STATUS_CREATED)) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
@@ -791,7 +793,8 @@ MATCH void Menu_SaveCreateSlot(void) {
     SAVE_AccessFile(0, 0, 0, 0, 0);
     if (g_SaveCardStatus == CARD_EVENT_OK) {
         TEXT_Format(g_UITextFormatBuffer, D_801D0C20, g_SaveSlotFirst);
-        TEXT_Format(g_UITextFormatBuffer, D_801D0C68, g_SaveData.play_clock.hours, g_SaveData.play_clock.minutes, g_SaveData.play_clock.seconds);
+        TEXT_Format(g_UITextFormatBuffer, D_801D0C68, g_SaveData.play_clock.hours, g_SaveData.play_clock.minutes,
+                    g_SaveData.play_clock.seconds);
         strcpy(save_name, (char*)g_UITextFormatBuffer);
         TEXT_Format(g_UITextFormatBuffer, D_801D0C20, g_SaveSlotFirst);
         strcpy(date_label, (char*)g_UITextFormatBuffer);

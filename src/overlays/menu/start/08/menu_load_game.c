@@ -16,7 +16,8 @@ MATCH void Menu_LoadGameFadeIn(void) {
 /* func_801E4F50 */
 MATCH void Menu_LoadGameHeaderIn(void) {
     Menu_DrawClutStrip(g_SaveData.window_clut);
-    Menu_DrawHeaderBar(MENU_HEADER_X, (g_MenuStartTimer * 20 + 0x12) & 0xFFFE, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_SaveData.window_style);
+    Menu_DrawHeaderBar(MENU_HEADER_X, (g_MenuStartTimer * 20 + 0x12) & 0xFFFE, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT,
+                       g_SaveData.window_style);
     if (g_MenuStartTimer > 0) {
         g_MenuStartTimer--;
     }
@@ -364,7 +365,8 @@ MATCH void Menu_LoadGameReportStatus(void) {
     }
     UI_TextDraw(28, 21, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(D_801ED7FC + 0xA6));
     /* The retail code reaches the countdown byte through its address. */
-    if ((g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) != 0 || (g_MenuStartReturnStep == 0xF && --*(timer = &D_80148654) == 0)) {
+    if ((g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) != 0 ||
+        (g_MenuStartReturnStep == 0xF && --*(timer = &D_80148654) == 0)) {
         if (g_MenuStartReturnStep != 0xF) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
         }

@@ -309,7 +309,8 @@ MATCH void EMI_VABLoadBody(void) {
         SpuSetTransferMode(SPU_TRANSFER_BY_DMA);
         SsVabClose(g_EmiBanks[g_EmiEntryBank].vab_id);
         entry_index = g_EmiEntryBank;
-        if (SsVabOpenHeadSticky((u8*)g_EmiBanks[entry_index].vab_header, g_EmiBanks[entry_index].vab_id, g_EmiBanks[entry_index].spu_address) == -1) {
+        if (SsVabOpenHeadSticky((u8*)g_EmiBanks[entry_index].vab_header, g_EmiBanks[entry_index].vab_id,
+                                g_EmiBanks[entry_index].spu_address) == -1) {
             g_EmiReadStatus   = 2;
             g_EmiStream.state = 0;
             return;
@@ -628,7 +629,8 @@ MATCH void EMI_VABUploadBody(void) {
     }
     ring   = &g_EmiRingBase;
     sizes  = (s32*)&ring[45];
-    result = SsVabTransBodyPartly((u8*)(*ring + (g_EmiRingIndex << 11)), sizes[g_EmiRingIndex], g_EmiBanks[g_EmiUploadBank].vab_id);
+    result = SsVabTransBodyPartly((u8*)(*ring + (g_EmiRingIndex << 11)), sizes[g_EmiRingIndex],
+                                  g_EmiBanks[g_EmiUploadBank].vab_id);
     g_EmiUploadBytesLeft -= sizes[g_EmiRingIndex];
     if ((g_EmiUploadBytesLeft == 0) && (result == g_EmiBanks[g_EmiUploadBank].vab_id)) {
         D_80146486 = 0;
@@ -643,7 +645,7 @@ MATCH void EMI_VABUploadBody(void) {
     }
     bank = &g_EmiUploadBank;
     if (g_EmiBanks[*bank].flags & 2) {
-        voice                          = SsSepOpenJ((u32*)g_EmiBanks[*bank].sequence_buffer, g_EmiBanks[*bank].vab_id, 4);
+        voice = SsSepOpenJ((u32*)g_EmiBanks[*bank].sequence_buffer, g_EmiBanks[*bank].vab_id, 4);
         g_SelectionEffectVoices[*bank] = voice;
         if ((s8)voice == -1) {
             g_EmiReadStatus = 2;

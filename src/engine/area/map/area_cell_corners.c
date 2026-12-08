@@ -65,7 +65,8 @@ MATCH static u8 func_801C48FC(s32 pos_x, s32 pos_y, u8 wanted_code, u8 mask_cell
             cells[i] &= 0xF0;
         }
     }
-    if ((cells[0] == wanted_code) || (cells[1] == wanted_code) || (cells[2] == wanted_code) || (cells[3] == wanted_code)) {
+    if ((cells[0] == wanted_code) || (cells[1] == wanted_code) || (cells[2] == wanted_code) ||
+        (cells[3] == wanted_code)) {
         goto fail;
     }
     if ((pos_x & HALF_MASK) == 0) {

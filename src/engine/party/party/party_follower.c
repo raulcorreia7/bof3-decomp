@@ -144,7 +144,8 @@ MATCH void Party_FollowerWalk(void) {
                     if (g_Game.current->chr.character_id == CHAR_ID_GARR) {
                         temp10 = SELF(Actor);
                         temp3  = temp10->timer;
-                        Area_HeightRead(temp10->pos.x.fixed + (temp10->vel.x * temp3), temp10->pos.y.fixed + (temp10->vel.y * temp3));
+                        Area_HeightRead(temp10->pos.x.fixed + (temp10->vel.x * temp3),
+                                        temp10->pos.y.fixed + (temp10->vel.y * temp3));
                     }
                     temp11        = SELF(Actor);
                     temp11->timer = (temp11->timer - 1);

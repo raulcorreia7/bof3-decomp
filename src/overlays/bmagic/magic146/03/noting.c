@@ -123,7 +123,8 @@ MATCH static void BMagic_NotingQuadUpdate(void) {
 }
 
 /* func_801EF340 */
-MATCH void BMagic_NotingQuadDraw(void){BMAGIC_DISPATCH_AND_CALL_RUNNING(g_BMagicNotingQuadStepHandlers, Effect_DrawTexturedQuad)}
+MATCH void BMagic_NotingQuadDraw(void){
+    BMAGIC_DISPATCH_AND_CALL_RUNNING(g_BMagicNotingQuadStepHandlers, Effect_DrawTexturedQuad)}
 
 /* func_801EF3B8 */
 MATCH void BMagic_NotingQuadPlace(void) {

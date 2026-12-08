@@ -163,7 +163,8 @@ MATCH void Area_GetRoutePointOffset(s32* out, u8 selector) {
     SetRotMatrix(&matrix);
     SetTransMatrix(&matrix);
     world = g_GameArea.area_id;
-    setVector(&rot, *(u16*)(((AreaLoad*)g_AreaLoads[world])->route_points + (selector & BYTE_MASK) * 6), *(u16*)(((AreaLoad*)g_AreaLoads[world])->route_points + (selector & BYTE_MASK) * 6 + 2),
+    setVector(&rot, *(u16*)(((AreaLoad*)g_AreaLoads[world])->route_points + (selector & BYTE_MASK) * 6),
+              *(u16*)(((AreaLoad*)g_AreaLoads[world])->route_points + (selector & BYTE_MASK) * 6 + 2),
               *(u16*)(((AreaLoad*)g_AreaLoads[world])->route_points + (selector & BYTE_MASK) * 6 + 4));
     RotTrans(&rot, &trans, &flags);
     out[0] = trans.vx << 9;
@@ -198,8 +199,12 @@ MATCH bool Area_StepActorWalk(s32 ease_in, s32 distance) {
     COORD_INT(SELF(Actor)->pos.z) = Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
     reached_x                     = 0;
     if ((SELF(Actor)->args[0] + SELF(Actor)->args[1]) == 0) {
-        g_CurrentActor->walk_dest_x = SELF(Actor)->pos.x.fixed + (g_FacingStepOffsets[SELF(Actor)->direction & 0x7].x << 1) * (distance & BYTE_MASK);
-        g_CurrentActor->walk_dest_y = SELF(Actor)->pos.y.fixed + (g_FacingStepOffsets[SELF(Actor)->direction & 0x7].y << 1) * (distance & BYTE_MASK);
+        g_CurrentActor->walk_dest_x =
+            SELF(Actor)->pos.x.fixed +
+            (g_FacingStepOffsets[SELF(Actor)->direction & 0x7].x << 1) * (distance & BYTE_MASK);
+        g_CurrentActor->walk_dest_y =
+            SELF(Actor)->pos.y.fixed +
+            (g_FacingStepOffsets[SELF(Actor)->direction & 0x7].y << 1) * (distance & BYTE_MASK);
         if ((ease_in & BYTE_MASK) != 0) {
             SELF(Actor)->args[0] = step_x >> (distance & BYTE_MASK);
             SELF(Actor)->args[1] = step_y >> (distance & BYTE_MASK);
@@ -221,7 +226,8 @@ MATCH bool Area_StepActorWalk(s32 ease_in, s32 distance) {
     if (SELF(Actor)->vars[3] == 0x0A) {
         pos_x = SELF(Actor)->pos.x.fixed;
         slot  = (-((u32)((u8*)g_CurrentActor - (u8*)g_PartyActors) * 0xD79435E5u)) >> 3;
-        if ((((pos_x ^ (pos_x + SELF(Actor)->vel.x)) & 0x8000) != 0) || ((pos_y = SELF(Actor)->pos.y.fixed, (((pos_y ^ (pos_y + delta)) & 0x8000)) != 0))) {
+        if ((((pos_x ^ (pos_x + SELF(Actor)->vel.x)) & 0x8000) != 0) ||
+            ((pos_y = SELF(Actor)->pos.y.fixed, (((pos_y ^ (pos_y + delta)) & 0x8000)) != 0))) {
             func_801A3080(g_CurrentActor, SELF(Actor)->direction & 0x7);
         }
         index = (s8)slot;

@@ -15,15 +15,15 @@ s32         Actor_GetOwner(void);
 /* func_8015C750 */
 s8          Actor_StepScroll(void* entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, u8 flags);
 /* func_8015C940 */
-s8          Actor_RiseToGround(void* entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, u8 flags);
+s8  Actor_RiseToGround(void* entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, u8 flags);
 /* func_8015CA48 */
-s32         Actor_FindFreeField(void);
+s32 Actor_FindFreeField(void);
 /* func_8015CA9C */
-u16         Actor_ReadState(void);
+u16 Actor_ReadState(void);
 /* func_8015CB18 */
-s32         Actor_ClaimSlot(s32 raw_id, s32 raw_vx, s32 raw_selection, s32 raw_x, s32 raw_y);
+s32 Actor_ClaimSlot(s32 raw_id, s32 raw_vx, s32 raw_selection, s32 raw_x, s32 raw_y);
 /* func_8015CC00 */
-s32         Actor_SpawnAt(u8 id, s32 vx, s32 selection, s32 x, s32 y, s32 z);
+s32 Actor_SpawnAt(u8 id, s32 vx, s32 selection, s32 x, s32 y, s32 z);
 
 /* func_8019601C */
 u8   Actor_FindFreeSpawned(void);

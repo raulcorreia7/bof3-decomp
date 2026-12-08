@@ -621,7 +621,8 @@ MATCH void Scene_RunAmmonite(void) {
             break;
         case 18:
             if (D_80146865 != 0xFF) {
-                if (g_PadStates[0].held == (PADLup | PADLright) || g_PadStates[0].held == (PADLright | PADLdown) || g_PadStates[0].held == PADLright) {
+                if (g_PadStates[0].held == (PADLup | PADLright) || g_PadStates[0].held == (PADLright | PADLdown) ||
+                    g_PadStates[0].held == PADLright) {
                     if (g_AreaCameraMoving == 0) {
                         Scene_SetupParty(7);
                         Area_ScrollStartRoute(3);
@@ -888,7 +889,8 @@ MATCH s8 Scene_Scenario12TestStepTrigger(s32 x, s32 y) {
                 SYS_SetFlag(g_SceneFlags, 1);
                 return 1;
             }
-        } else if (g_Game.members[0].pos.z.fixed <= TO_COORD(0x200) && (u32)(x - TO_COORD(46)) <= TO_COORD_HALF(1) && (u32)(y - TO_COORD(41)) <= TO_COORD(1)) {
+        } else if (g_Game.members[0].pos.z.fixed <= TO_COORD(0x200) && (u32)(x - TO_COORD(46)) <= TO_COORD_HALF(1) &&
+                   (u32)(y - TO_COORD(41)) <= TO_COORD(1)) {
             Game_SetScriptActive();
             g_ScenarioState.sub_step = 0x21;
             g_ScriptVars[0]          = 0;
@@ -900,7 +902,8 @@ MATCH s8 Scene_Scenario12TestStepTrigger(s32 x, s32 y) {
         }
     }
     if (g_GameArea.area_id == AREA_ID_BOAT_AFTER_BLACK_SHIP) {
-        if (!SYS_TestFlag(g_SceneFlags, 0x19) && (u32)(x - TO_COORD(51)) <= TO_COORD_HALF(1) && (u32)(y - TO_COORD(41)) <= COORD_HALF) {
+        if (!SYS_TestFlag(g_SceneFlags, 0x19) && (u32)(x - TO_COORD(51)) <= TO_COORD_HALF(1) &&
+            (u32)(y - TO_COORD(41)) <= COORD_HALF) {
             Game_SetScriptActive();
             g_ScenarioState.sub_step = 0xA;
             g_ScriptVars[0]          = 0;
@@ -908,7 +911,8 @@ MATCH s8 Scene_Scenario12TestStepTrigger(s32 x, s32 y) {
             return 1;
         }
     }
-    if (g_GameArea.area_id == AREA_ID_BLACK_SHIP_BOOST_COUNTER && SYS_TestFlag(g_SceneFlags, 0x25) && !SYS_TestFlag(g_SceneFlags, 0x26) && x > TO_COORD(27) && (u32)(FIX_INT(y) - 7) < 5) {
+    if (g_GameArea.area_id == AREA_ID_BLACK_SHIP_BOOST_COUNTER && SYS_TestFlag(g_SceneFlags, 0x25) &&
+        !SYS_TestFlag(g_SceneFlags, 0x26) && x > TO_COORD(27) && (u32)(FIX_INT(y) - 7) < 5) {
         Game_SetScriptActive();
         g_ScenarioState.step     = 5;
         g_ScenarioState.sub_step = 0x1B;

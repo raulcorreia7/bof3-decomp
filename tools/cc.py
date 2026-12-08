@@ -10,7 +10,7 @@ names the split assembly that `INCLUDE_ASM` pulls in. A source under `src/` also
 `-I<its folder>` and, unless the arguments give one, `-DASM_DIR` for its image.
 
 --build-dir DIR     resolve -o and -MF against DIR, run from the repository root and write
-                    depfile paths relative to DIR (Meson and Ninja)
+                    depfile paths relative to DIR (CMake and Ninja)
 --empty-on-failure  hide the compiler's output; a source that does not compile leaves an
                     empty object and succeeds (draft objects for the report)
 --prune             remove stray files, then the least recently used entries until the cache

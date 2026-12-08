@@ -23,13 +23,15 @@ MATCH u8 Char_CanUseAbility(s32 item_category, s32 character_index, s32 ability_
                 return 0;
 
             case 2:
-                if (g_Game.members[(u8)character_index].chr.ap < (u8)Char_AbilityGetCost((u8)character_index, (u8)ability_type, 1)) {
+                if (g_Game.members[(u8)character_index].chr.ap <
+                    (u8)Char_AbilityGetCost((u8)character_index, (u8)ability_type, 1)) {
                     return 0;
                 }
                 if ((ability->targeting_flags & ABILITY_USABLE_IN_BATTLE) == 0) {
                     return 0;
                 }
-                if ((g_Game.members[(u8)character_index].chr.status & STATUS_SILENCED) != 0 && (LOH(ability->element) & (ABILITY_SILENCEABLE << 8)) != 0) {
+                if ((g_Game.members[(u8)character_index].chr.status & STATUS_SILENCED) != 0 &&
+                    (LOH(ability->element) & (ABILITY_SILENCEABLE << 8)) != 0) {
                     return 0;
                 }
                 if ((u8)ability_type == ABILITY_DISEMBOWEL) {

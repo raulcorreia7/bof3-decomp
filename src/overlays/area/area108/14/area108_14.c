@@ -306,7 +306,8 @@ MATCH static void Area_ZombieDragonDiscShrink(void) {
     SELF(Actor)->screen_x = g_ScratchPad.screen[0];
     y                     = g_ScratchPad.screen[1];
     SELF(Actor)->screen_y = y;
-    GFX_DrawShadedDisc((s16)SELF(Actor)->screen_x, (s16)y, (s16)SELF(Actor)->args[0], 0xFF, SELF(Actor)->tint.rgb.flags);
+    GFX_DrawShadedDisc((s16)SELF(Actor)->screen_x, (s16)y, (s16)SELF(Actor)->args[0], 0xFF,
+                       SELF(Actor)->tint.rgb.flags);
     Area_DrawScreenTint();
     Area_ZombieDragonRefreshSprites();
     task = SELF(Actor);
@@ -360,7 +361,8 @@ MATCH static void Area_ZombieDragonDiscEnd(void) {
 
 /* func_801F3BA0 */
 MATCH void Area_DrawScreenTint(void) {
-    GFX_DrawTintLayer(GFX_LAYER_SCENE_BACK, (GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, FONT_TPAGE_X, FONT_TPAGE_Y) & HALF_MASK));
+    GFX_DrawTintLayer(GFX_LAYER_SCENE_BACK,
+                      (GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, FONT_TPAGE_X, FONT_TPAGE_Y) & HALF_MASK));
 }
 
 /* func_801F3C84 */
@@ -469,9 +471,10 @@ MATCH static void Area_DrawExpandQuad(s32 step, s32 shade) {
     g_ScratchPadVectors[1].vx = g_ScratchPadVectors[3].vx = size - 0x3500;
     g_ScratchPadVectors[0].vy = g_ScratchPadVectors[1].vy = -0x1F00 - size;
     g_ScratchPadVectors[2].vy = g_ScratchPadVectors[3].vy = size - 0x1F00;
-    g_ScratchPadVectors[0].vz = g_ScratchPadVectors[1].vz = g_ScratchPadVectors[2].vz = g_ScratchPadVectors[3].vz = -0x80;
-    RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &depth,
-                  &flag);
+    g_ScratchPadVectors[0].vz = g_ScratchPadVectors[1].vz = g_ScratchPadVectors[2].vz = g_ScratchPadVectors[3].vz =
+        -0x80;
+    RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3],
+                  (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &depth, &flag);
     Area_ApplyTileToQuad(AREA108_QUAD_WORD + ((shade & 0xF8) << 16), prim, 1);
     GFX_AddPrim(GFX_LAYER_SCENE_BACK, 0x28);
 }
@@ -566,7 +569,8 @@ MATCH void Area_ZombieDragonPlaceScene(void) {
     }
     facing = leader[-0x71] & 7;
     for (index = 0; index < 5; index++) {
-        if (facing == D_801F636C[index].facing && D_80147B26[0] == D_801F636C[index].x && D_80147B26[2] == D_801F636C[index].y) {
+        if (facing == D_801F636C[index].facing && D_80147B26[0] == D_801F636C[index].x &&
+            D_80147B26[2] == D_801F636C[index].y) {
             break;
         }
     }
@@ -574,7 +578,8 @@ MATCH void Area_ZombieDragonPlaceScene(void) {
         case 0:
             mask = 0;
             for (i = 1; i < g_Game.party_size; i++) {
-                if (COORD_INT(g_Game.members[i].pos.x) >= 0x28 && (u16)(COORD_INT(g_Game.members[i].pos.y) - 0x53) < 2) {
+                if (COORD_INT(g_Game.members[i].pos.x) >= 0x28 &&
+                    (u16)(COORD_INT(g_Game.members[i].pos.y) - 0x53) < 2) {
                     mask |= 1 << (i - 1);
                 }
             }
@@ -604,7 +609,8 @@ MATCH void Area_ZombieDragonPlaceScene(void) {
         case 2:
             mask = 0;
             for (i = 1; i < g_Game.party_size; i++) {
-                if (COORD_INT(g_Game.members[i].pos.y) >= 0x3B && (u16)(COORD_INT(g_Game.members[i].pos.x) - 0x33) < 2) {
+                if (COORD_INT(g_Game.members[i].pos.y) >= 0x3B &&
+                    (u16)(COORD_INT(g_Game.members[i].pos.x) - 0x33) < 2) {
                     mask |= 1 << (i - 1);
                 }
             }
@@ -616,7 +622,8 @@ MATCH void Area_ZombieDragonPlaceScene(void) {
         case 3:
             mask = 0;
             for (i = 1; i < g_Game.party_size; i++) {
-                if (COORD_INT(g_Game.members[i].pos.x) >= 0x22 && (u16)(COORD_INT(g_Game.members[i].pos.y) - 0x41) < 2) {
+                if (COORD_INT(g_Game.members[i].pos.x) >= 0x22 &&
+                    (u16)(COORD_INT(g_Game.members[i].pos.y) - 0x41) < 2) {
                     mask |= 1 << (i - 1);
                 }
             }
@@ -810,7 +817,8 @@ MATCH static u8 Area_TestCellFacing(s32 x, s32 y) {
     s32 i;
 
     for (i = 0; i < AREA108_TRIGGER_COUNT; i++) {
-        if ((u8)x == D_801F63CC[i].x && (u8)y == D_801F63CC[i].y && (D_801F63CC[i].facing & 0xF) == g_Game.members[0].facing) {
+        if ((u8)x == D_801F63CC[i].x && (u8)y == D_801F63CC[i].y &&
+            (D_801F63CC[i].facing & 0xF) == g_Game.members[0].facing) {
             break;
         }
     }
@@ -973,8 +981,14 @@ MATCH void Area_DoNothing(void) {
 }
 
 /* D_801F56E8 */
-Callback g_AreaZombieDragonShardsModeHandlers[3] = {Area_ZombieDragonShardsStart, Area_ZombieDragonShardsBurst, Area_ZombieDragonShardsEnd};
+Callback g_AreaZombieDragonShardsModeHandlers[3] = {Area_ZombieDragonShardsStart, Area_ZombieDragonShardsBurst,
+                                                    Area_ZombieDragonShardsEnd};
 Callback D_801F56F4[2]                           = {Area_ZombieDragonShardFly, Area_ZombieDragonShardDrift};
 /* D_801F56FC */
-Callback g_AreaZombieDragonDiscModeHandlers[7]   = {
-    func_801F36E8, Area_ZombieDragonDiscGrow, Area_ZombieDragonDiscHold, Area_ZombieDragonDiscShrink, Area_ZombieDragonDiscWaitCue, Area_ZombieDragonDiscFade, Area_ZombieDragonDiscEnd};
+Callback g_AreaZombieDragonDiscModeHandlers[7]   = {func_801F36E8,
+                                                    Area_ZombieDragonDiscGrow,
+                                                    Area_ZombieDragonDiscHold,
+                                                    Area_ZombieDragonDiscShrink,
+                                                    Area_ZombieDragonDiscWaitCue,
+                                                    Area_ZombieDragonDiscFade,
+                                                    Area_ZombieDragonDiscEnd};

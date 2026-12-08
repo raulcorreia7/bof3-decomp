@@ -39,7 +39,8 @@ MATCH void BMagic_PilferStart(void) {
     SELF(PartyMember)->param.timer++;
     g_BattleEffectBattler->header.flags |= ACTOR_FLAG_HIDDEN;
 
-    value = g_Game.members[g_Battle.active_battler].chr.stats.agility - D_801EB6C8[g_Battle.target_selector - 3].agility;
+    value =
+        g_Game.members[g_Battle.active_battler].chr.stats.agility - D_801EB6C8[g_Battle.target_selector - 3].agility;
     scale = 12;
     if (value < 49) {
         scale = 11;
@@ -135,7 +136,8 @@ MATCH void BMagic_PilferEndWhenIdle(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF250 */
-MATCH static void BMagic_PilferCloneTask(void){BMAGIC_DISPATCH_STEPS_GRID_IF_ALIVE(BMagicPilferCloneStepHandlers, s_BMagicPilferCloneStepHandlers)}
+MATCH static void BMagic_PilferCloneTask(void){
+    BMAGIC_DISPATCH_STEPS_GRID_IF_ALIVE(BMagicPilferCloneStepHandlers, s_BMagicPilferCloneStepHandlers)}
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/Effect_SetDuration.inc.c"
 
@@ -186,7 +188,9 @@ MATCH static void BMagic_SetTextItemName(u8 item_id, u8 category) {
 }
 
 /* D_801EEC14 */
-static const BMagicPilferCloneStepHandlers s_BMagicPilferCloneStepHandlers = {{Effect_SetDuration, BMagic_PilferCloneRun, BMagic_PilferCloneMarkDamaged, Effect_End}};
+static const BMagicPilferCloneStepHandlers s_BMagicPilferCloneStepHandlers = {
+    {Effect_SetDuration, BMagic_PilferCloneRun, BMagic_PilferCloneMarkDamaged, Effect_End}
+};
 
 /* D_801EF508 */
 s8 g_BMagicPilferOddsScale[8] = {0, 1, 3, 6, 12, 16, 32, 32};

@@ -214,16 +214,23 @@ MATCH static void Master_Enroll(void) {
             g_TextVariables[0][i] = g_Characters[g_Game.members[g_MenuMasterCursor].character_index].name[i];
             i += 1;
         } while (i < 5);
-        g_TextVariables[0][5]                                                                  = 0;
-        edp                                                                                    = &g_SceneEventState.selection;
-        g_Characters[g_Game.members[g_MenuMasterCursor].character_index].master_id             = *edp;
-        g_Characters[g_Game.members[g_MenuMasterCursor].character_index].master_level          = g_Characters[g_Game.members[g_MenuMasterCursor].character_index].level;
-        g_Characters[g_Game.members[g_MenuMasterCursor].character_index].level_up_modifiers[0] = s_MenuMasterStats[*edp].hp_bonus;
-        g_Characters[g_Game.members[g_MenuMasterCursor].character_index].level_up_modifiers[1] = s_MenuMasterStats[*edp].ap_bonus;
-        g_Characters[g_Game.members[g_MenuMasterCursor].character_index].level_up_modifiers[2] = s_MenuMasterStats[*edp].power_bonus;
-        g_Characters[g_Game.members[g_MenuMasterCursor].character_index].level_up_modifiers[3] = s_MenuMasterStats[*edp].defense_bonus;
-        g_Characters[g_Game.members[g_MenuMasterCursor].character_index].level_up_modifiers[4] = s_MenuMasterStats[*edp].agility_bonus;
-        g_Characters[g_Game.members[g_MenuMasterCursor].character_index].level_up_modifiers[5] = s_MenuMasterStats[*edp].intelligence_bonus;
+        g_TextVariables[0][5]                                                      = 0;
+        edp                                                                        = &g_SceneEventState.selection;
+        g_Characters[g_Game.members[g_MenuMasterCursor].character_index].master_id = *edp;
+        g_Characters[g_Game.members[g_MenuMasterCursor].character_index].master_level =
+            g_Characters[g_Game.members[g_MenuMasterCursor].character_index].level;
+        g_Characters[g_Game.members[g_MenuMasterCursor].character_index].level_up_modifiers[0] =
+            s_MenuMasterStats[*edp].hp_bonus;
+        g_Characters[g_Game.members[g_MenuMasterCursor].character_index].level_up_modifiers[1] =
+            s_MenuMasterStats[*edp].ap_bonus;
+        g_Characters[g_Game.members[g_MenuMasterCursor].character_index].level_up_modifiers[2] =
+            s_MenuMasterStats[*edp].power_bonus;
+        g_Characters[g_Game.members[g_MenuMasterCursor].character_index].level_up_modifiers[3] =
+            s_MenuMasterStats[*edp].defense_bonus;
+        g_Characters[g_Game.members[g_MenuMasterCursor].character_index].level_up_modifiers[4] =
+            s_MenuMasterStats[*edp].agility_bonus;
+        g_Characters[g_Game.members[g_MenuMasterCursor].character_index].level_up_modifiers[5] =
+            s_MenuMasterStats[*edp].intelligence_bonus;
         MESSAGE_START_WAIT((s16)(s_MenuMasterMessageIds[*edp] + MASTER_MESSAGE_ENROLLED));
         g_MenuMasterSubStep += 1;
     }
@@ -462,18 +469,21 @@ MATCH static void Master_LessonGrant(void) {
                     }
                     Master_SetNameVariable(g_Game.members[g_MenuMasterCursor].character_index);
                     for (k = 0; k < ABILITY_NAME_LENGTH; k++) {
-                        D_801490F8[k] = g_Abilities[s_MenuMasterSkills[g_SaveData.scene_event.selection][i].ability].name[k];
+                        D_801490F8[k] =
+                            g_Abilities[s_MenuMasterSkills[g_SaveData.scene_event.selection][i].ability].name[k];
                     }
                     done       = 1;
                     D_80149104 = 0;
-                    BIT_ARRAY_SET(g_SaveData.learned_abilities, s_MenuMasterSkills[g_SaveData.scene_event.selection][i].ability);
+                    BIT_ARRAY_SET(g_SaveData.learned_abilities,
+                                  s_MenuMasterSkills[g_SaveData.scene_event.selection][i].ability);
                     break;
                 }
                 break;
         }
     }
     if (done) {
-        MESSAGE_START_WAIT((s16)(s_MenuMasterMessageIds[g_SaveData.scene_event.selection] + MASTER_MESSAGE_SKILL_LEARNED));
+        MESSAGE_START_WAIT(
+            (s16)(s_MenuMasterMessageIds[g_SaveData.scene_event.selection] + MASTER_MESSAGE_SKILL_LEARNED));
     }
     g_MenuMasterSubStep += 1;
 }
@@ -518,70 +528,90 @@ MATCH static void Menu_ApplyMasterMode(void) {
 /* Panel sprite frames handed to UI_SpriteDrawRun. */
 /* D_801D3F58 */
 SpriteRunPart g_MenuCharacterFrameSprites[47] = {
-    {0, 0, 0},
-    {0, 2, 2},
-    {3, 0, 1},
-    {3, 2, 3},
-    {3, 5, 4},
-    {4, 0, 1},
-    {4, 2, 3},
-    {4, 5, 4},
-    {5, 0, 1},
-    {5, 2, 3},
-    {5, 5, 4},
-    {6, 0, 1},
-    {6, 2, 3},
-    {6, 5, 4},
-    {7, 0, 1},
-    {7, 2, 3},
-    {7, 5, 4},
-    {8, 0, 1},
-    {8, 2, 3},
-    {8, 5, 4},
-    {9, 0, 1},
-    {9, 2, 5},
-    {9, 3, 6},
-    {9, 4, 6},
-    {9, 5, 7},
-    {10, 0, 8},
-    {11, 0, 9},
-    {11, 1, 10},
-    {11, 2, 10},
-    {11, 3, 10},
-    {11, 4, 10},
-    {11, 5, 11},
-    {11, 6, 12},
-    {12, 0, 13},
-    {12, 5, 14},
-    {13, 0, 13},
-    {13, 5, 14},
-    {14, 0, 13},
-    {14, 5, 14},
-    {15, 0, 18},
-    {15, 1, 16},
-    {15, 2, 16},
-    {15, 3, 16},
-    {15, 4, 16},
-    {15, 5, 19},
-    {16, 0, 49},
-    {0, 0, SPRITE_RUN_END},
+    {0,  0, 0             },
+    {0,  2, 2             },
+    {3,  0, 1             },
+    {3,  2, 3             },
+    {3,  5, 4             },
+    {4,  0, 1             },
+    {4,  2, 3             },
+    {4,  5, 4             },
+    {5,  0, 1             },
+    {5,  2, 3             },
+    {5,  5, 4             },
+    {6,  0, 1             },
+    {6,  2, 3             },
+    {6,  5, 4             },
+    {7,  0, 1             },
+    {7,  2, 3             },
+    {7,  5, 4             },
+    {8,  0, 1             },
+    {8,  2, 3             },
+    {8,  5, 4             },
+    {9,  0, 1             },
+    {9,  2, 5             },
+    {9,  3, 6             },
+    {9,  4, 6             },
+    {9,  5, 7             },
+    {10, 0, 8             },
+    {11, 0, 9             },
+    {11, 1, 10            },
+    {11, 2, 10            },
+    {11, 3, 10            },
+    {11, 4, 10            },
+    {11, 5, 11            },
+    {11, 6, 12            },
+    {12, 0, 13            },
+    {12, 5, 14            },
+    {13, 0, 13            },
+    {13, 5, 14            },
+    {14, 0, 13            },
+    {14, 5, 14            },
+    {15, 0, 18            },
+    {15, 1, 16            },
+    {15, 2, 16            },
+    {15, 3, 16            },
+    {15, 4, 16            },
+    {15, 5, 19            },
+    {16, 0, 49            },
+    {0,  0, SPRITE_RUN_END},
 };
 
 /* D_801D3FE8 */
 SpriteRunPart g_MenuStatFrameLeft[14] = {
-    {0, 0, 15}, {0, 1, 16}, {0, 2, 16}, {0, 3, 16}, {0, 4, 16}, {0, 5, 17}, {1, 0, 9}, {1, 1, 10}, {1, 2, 10}, {1, 3, 10}, {1, 4, 10}, {1, 5, 11}, {1, 6, 12}, {0, 0, SPRITE_RUN_END},
+    {0, 0, 15            },
+    {0, 1, 16            },
+    {0, 2, 16            },
+    {0, 3, 16            },
+    {0, 4, 16            },
+    {0, 5, 17            },
+    {1, 0, 9             },
+    {1, 1, 10            },
+    {1, 2, 10            },
+    {1, 3, 10            },
+    {1, 4, 10            },
+    {1, 5, 11            },
+    {1, 6, 12            },
+    {0, 0, SPRITE_RUN_END},
 };
 
 /* D_801D4014 */
 SpriteRunPart g_MenuStatFrameMiddle[3] = {
-    {2, 0, 13},
-    {2, 5, 14},
+    {2, 0, 13            },
+    {2, 5, 14            },
     {0, 0, SPRITE_RUN_END},
 };
 
 /* D_801D4020 */
 SpriteRunPart g_MenuStatFrameRight[8] = {
-    {18, 0, 18}, {18, 1, 16}, {18, 2, 16}, {18, 3, 16}, {18, 4, 16}, {18, 5, 19}, {19, 0, 49}, {0, 0, SPRITE_RUN_END},
+    {18, 0, 18            },
+    {18, 1, 16            },
+    {18, 2, 16            },
+    {18, 3, 16            },
+    {18, 4, 16            },
+    {18, 5, 19            },
+    {19, 0, 49            },
+    {0,  0, SPRITE_RUN_END},
 };
 
 /* Panel stat labels. */
@@ -620,23 +650,107 @@ MenuPortraitSprite g_MenuPortraitAtlas[MASTER_MENU_ATLAS_COUNT] = {
 /* Master skill grants: {level threshold, ability id}; MASTER_SKILL_NONE marks an empty slot. */
 /* D_801D4088 */
 static MasterSkill s_MenuMasterSkills[MASTER_COUNT][MASTER_SKILL_COUNT] = {
-    /* MASTER_BUNYAN */ {{2, ABILITY_RISKY_BLOW}, {5, ABILITY_FOCUS}, {8, ABILITY_SUPER_COMBO}, {10, ABILITY_DISEMBOWEL}, MASTER_SKILL_NONE, MASTER_SKILL_NONE},
-    /* MASTER_MYGAS */ {{1, ABILITY_FROST_SKILL}, {4, ABILITY_MEDITATION}, {6, ABILITY_MAGIC_BALL}, {8, ABILITY_TYPHOON_SKILL}, MASTER_SKILL_NONE, MASTER_SKILL_NONE},
-    /* MASTER_YGGDRASIL */ {{2, ABILITY_SANCTUARY}, {5, ABILITY_RECALL}, {8, ABILITY_SHIELD_SKILL}, MASTER_SKILL_NONE, MASTER_SKILL_NONE, MASTER_SKILL_NONE},
-    /* MASTER_DLONZO */ {{2, ABILITY_MONOPOLIZE}, {3, ABILITY_INTIMIDATE}, {4, ABILITY_STEAL}, MASTER_SKILL_NONE, MASTER_SKILL_NONE, MASTER_SKILL_NONE},
-    /* MASTER_FAHL */ {{2, ABILITY_CHARGE}, {4, ABILITY_COUNTER}, {6, ABILITY_RESIST}, MASTER_SKILL_NONE, MASTER_SKILL_NONE, MASTER_SKILL_NONE},
-    /* MASTER_DURANDAL */ {{1, ABILITY_UNMOTIVATE}, {2, ABILITY_FEIGN_SWING}, {3, ABILITY_BACKHAND}, MASTER_SKILL_NONE, MASTER_SKILL_NONE, MASTER_SKILL_NONE},
-    /* MASTER_GIOTTO */ {{2, ABILITY_TRUMP}, {5, ABILITY_BERSERK}, {8, ABILITY_SUDDENDEATH}, MASTER_SKILL_NONE, MASTER_SKILL_NONE, MASTER_SKILL_NONE},
-    /* MASTER_HONDARA */ {{2, ABILITY_PURIFY_SKILL}, {5, ABILITY_KYRIE_SKILL}, {8, ABILITY_BENEDICTION}, MASTER_SKILL_NONE, MASTER_SKILL_NONE, MASTER_SKILL_NONE},
-    /* MASTER_EMITAI */ {{2, ABILITY_BARRIER_SKILL}, {4, ABILITY_MIND_SWORD}, {6, ABILITY_ENLIGHTEN}, MASTER_SKILL_NONE, MASTER_SKILL_NONE, MASTER_SKILL_NONE},
-    /* MASTER_DEIS */ {{2, ABILITY_INFERNO_SKILL}, {5, ABILITY_BLIZZARD_SKILL}, {8, ABILITY_MYOLLNIR_SKILL}, {11, ABILITY_SIROCCO_SKILL}, {15, ABILITY_CELERITY}, MASTER_SKILL_NONE},
-    /* MASTER_HACHIO */ {{2, ABILITY_MIGHTY_CHOP}, {4, ABILITY_DEMONBANE}, MASTER_SKILL_NONE, MASTER_SKILL_NONE, MASTER_SKILL_NONE, MASTER_SKILL_NONE},
-    /* MASTER_BAIS */ {{5, ABILITY_RISKY_BLOW}, {8, ABILITY_FOCUS}, {12, ABILITY_SUPER_COMBO}, MASTER_SKILL_NONE, MASTER_SKILL_NONE, MASTER_SKILL_NONE},
-    /* MASTER_LANG */ {{5, ABILITY_RISKY_BLOW}, {8, ABILITY_FOCUS}, {12, ABILITY_SUPER_COMBO}, MASTER_SKILL_NONE, MASTER_SKILL_NONE, MASTER_SKILL_NONE},
-    /* MASTER_LEE */ {{5, ABILITY_RISKY_BLOW}, {8, ABILITY_FOCUS}, {12, ABILITY_SUPER_COMBO}, MASTER_SKILL_NONE, MASTER_SKILL_NONE, MASTER_SKILL_NONE},
-    /* MASTER_WYNN */ {{5, ABILITY_RISKY_BLOW}, {8, ABILITY_FOCUS}, {12, ABILITY_SUPER_COMBO}, MASTER_SKILL_NONE, MASTER_SKILL_NONE, MASTER_SKILL_NONE},
-    /* MASTER_LADON */ {{3, ABILITY_MIND_S_EYE}, {5, ABILITY_HOLY_STRIKE}, {7, ABILITY_WARDOFLIGHT}, {9, ABILITY_AURA}, MASTER_SKILL_NONE, MASTER_SKILL_NONE},
-    /* MASTER_MERYLEEP */ {{2, ABILITY_CHARM}, {5, ABILITY_SHADOWWALK}, {8, ABILITY_WAR_SHOUT}, MASTER_SKILL_NONE, MASTER_SKILL_NONE, MASTER_SKILL_NONE},
+    /* MASTER_BUNYAN */ {{2, ABILITY_RISKY_BLOW},
+                         {5, ABILITY_FOCUS},
+                         {8, ABILITY_SUPER_COMBO},
+                         {10, ABILITY_DISEMBOWEL},
+                         MASTER_SKILL_NONE,                                                 MASTER_SKILL_NONE},
+    /* MASTER_MYGAS */
+    {{1, ABILITY_FROST_SKILL},
+                         {4, ABILITY_MEDITATION},
+                         {6, ABILITY_MAGIC_BALL},
+                         {8, ABILITY_TYPHOON_SKILL},
+                         MASTER_SKILL_NONE,                                                 MASTER_SKILL_NONE},
+    /* MASTER_YGGDRASIL */
+    {{2, ABILITY_SANCTUARY},
+                         {5, ABILITY_RECALL},
+                         {8, ABILITY_SHIELD_SKILL},
+                         MASTER_SKILL_NONE,                              MASTER_SKILL_NONE,
+                         MASTER_SKILL_NONE                                                                   },
+    /* MASTER_DLONZO */
+    {{2, ABILITY_MONOPOLIZE},
+                         {3, ABILITY_INTIMIDATE},
+                         {4, ABILITY_STEAL},
+                         MASTER_SKILL_NONE,                              MASTER_SKILL_NONE,
+                         MASTER_SKILL_NONE                                                                   },
+    /* MASTER_FAHL */
+    {{2, ABILITY_CHARGE},
+                         {4, ABILITY_COUNTER},
+                         {6, ABILITY_RESIST},
+                         MASTER_SKILL_NONE,                              MASTER_SKILL_NONE,
+                         MASTER_SKILL_NONE                                                                   },
+    /* MASTER_DURANDAL */
+    {{1, ABILITY_UNMOTIVATE},
+                         {2, ABILITY_FEIGN_SWING},
+                         {3, ABILITY_BACKHAND},
+                         MASTER_SKILL_NONE,                              MASTER_SKILL_NONE,
+                         MASTER_SKILL_NONE                                                                   },
+    /* MASTER_GIOTTO */
+    {{2, ABILITY_TRUMP},
+                         {5, ABILITY_BERSERK},
+                         {8, ABILITY_SUDDENDEATH},
+                         MASTER_SKILL_NONE,                              MASTER_SKILL_NONE,
+                         MASTER_SKILL_NONE                                                                   },
+    /* MASTER_HONDARA */
+    {{2, ABILITY_PURIFY_SKILL},
+                         {5, ABILITY_KYRIE_SKILL},
+                         {8, ABILITY_BENEDICTION},
+                         MASTER_SKILL_NONE,                              MASTER_SKILL_NONE,
+                         MASTER_SKILL_NONE                                                                   },
+    /* MASTER_EMITAI */
+    {{2, ABILITY_BARRIER_SKILL},
+                         {4, ABILITY_MIND_SWORD},
+                         {6, ABILITY_ENLIGHTEN},
+                         MASTER_SKILL_NONE,                              MASTER_SKILL_NONE,
+                         MASTER_SKILL_NONE                                                                   },
+    /* MASTER_DEIS */
+    {{2, ABILITY_INFERNO_SKILL},
+                         {5, ABILITY_BLIZZARD_SKILL},
+                         {8, ABILITY_MYOLLNIR_SKILL},
+                         {11, ABILITY_SIROCCO_SKILL},
+                         {15, ABILITY_CELERITY},
+                         MASTER_SKILL_NONE                                                                   },
+    /* MASTER_HACHIO */
+    {{2, ABILITY_MIGHTY_CHOP},
+                         {4, ABILITY_DEMONBANE},
+                         MASTER_SKILL_NONE,           MASTER_SKILL_NONE,
+                         MASTER_SKILL_NONE,                                                 MASTER_SKILL_NONE},
+    /* MASTER_BAIS */
+    {{5, ABILITY_RISKY_BLOW},
+                         {8, ABILITY_FOCUS},
+                         {12, ABILITY_SUPER_COMBO},
+                         MASTER_SKILL_NONE,                              MASTER_SKILL_NONE,
+                         MASTER_SKILL_NONE                                                                   },
+    /* MASTER_LANG */
+    {{5, ABILITY_RISKY_BLOW},
+                         {8, ABILITY_FOCUS},
+                         {12, ABILITY_SUPER_COMBO},
+                         MASTER_SKILL_NONE,                              MASTER_SKILL_NONE,
+                         MASTER_SKILL_NONE                                                                   },
+    /* MASTER_LEE */
+    {{5, ABILITY_RISKY_BLOW},
+                         {8, ABILITY_FOCUS},
+                         {12, ABILITY_SUPER_COMBO},
+                         MASTER_SKILL_NONE,                              MASTER_SKILL_NONE,
+                         MASTER_SKILL_NONE                                                                   },
+    /* MASTER_WYNN */
+    {{5, ABILITY_RISKY_BLOW},
+                         {8, ABILITY_FOCUS},
+                         {12, ABILITY_SUPER_COMBO},
+                         MASTER_SKILL_NONE,                              MASTER_SKILL_NONE,
+                         MASTER_SKILL_NONE                                                                   },
+    /* MASTER_LADON */
+    {{3, ABILITY_MIND_S_EYE},
+                         {5, ABILITY_HOLY_STRIKE},
+                         {7, ABILITY_WARDOFLIGHT},
+                         {9, ABILITY_AURA},
+                         MASTER_SKILL_NONE,                                                 MASTER_SKILL_NONE},
+    /* MASTER_MERYLEEP */
+    {{2, ABILITY_CHARM},
+                         {5, ABILITY_SHADOWWALK},
+                         {8, ABILITY_WAR_SHOUT},
+                         MASTER_SKILL_NONE,                              MASTER_SKILL_NONE,
+                         MASTER_SKILL_NONE                                                                   },
 };
 
 /* Master stat bonuses: hp, ap, power, defense, agility, intelligence. */
@@ -674,7 +788,8 @@ static s16 s_MenuMasterMessageIds[MASTER_MENU_MESSAGE_ID_COUNT] = {
 
 /* Step and sub-step handlers. */
 Callback g_MasterMenuStepHandlers[MASTER_MENU_STEP_COUNT] = {
-    Master_Start, Master_UpdateGreeting, Master_UpdateOffer, Master_UpdateEnroll, Master_UpdateQuit, Master_UpdateLesson, Menu_ApplyMasterMode,
+    Master_Start,      Master_UpdateGreeting, Master_UpdateOffer,   Master_UpdateEnroll,
+    Master_UpdateQuit, Master_UpdateLesson,   Menu_ApplyMasterMode,
 };
 
 static Callback g_MasterGreetingStepHandlers[MASTER_MENU_SUBSTEP_COUNT] = {
@@ -684,17 +799,20 @@ static Callback g_MasterGreetingStepHandlers[MASTER_MENU_SUBSTEP_COUNT] = {
 
 /* D_801D4204 */
 static Callback s_MasterOfferSubStepHandlers[SISYOU_SUB2_HANDLER_COUNT] = {
-    Master_StartOffer, Master_WaitOfferReply, Master_TestAllEnrolled, Master_WaitAllEnrolledReply, Master_TestPupils, Master_StartFarewell,
+    Master_StartOffer,           Master_WaitOfferReply, Master_TestAllEnrolled,
+    Master_WaitAllEnrolledReply, Master_TestPupils,     Master_StartFarewell,
 };
 
 /* D_801D421C */
 static Callback s_MasterEnrollSubStepHandlers[SISYOU_SUB3_HANDLER_COUNT] = {
-    Master_PartyListOpen, Master_PartyListSlideIn, Master_PickApprentice, Master_ConfirmEnroll, func_801D12FC, Master_Enroll, Master_WaitEnrollReply, Master_NextEnroll, Master_WaitEnrollMessage,
+    Master_PartyListOpen, Master_PartyListSlideIn, Master_PickApprentice, Master_ConfirmEnroll,     func_801D12FC,
+    Master_Enroll,        Master_WaitEnrollReply,  Master_NextEnroll,     Master_WaitEnrollMessage,
 };
 
 /* D_801D4240 */
 static Callback s_MasterQuitSubStepHandlers[SISYOU_SUB4_HANDLER_COUNT] = {
-    Master_PartyListOpen, Master_PartyListSlideIn, Master_PickQuitter, Master_ConfirmQuit, func_801D12FC, Master_Quit, Master_WaitQuitReply, Master_NextQuit, Master_WaitQuitMessage,
+    Master_PartyListOpen, Master_PartyListSlideIn, Master_PickQuitter, Master_ConfirmQuit,     func_801D12FC,
+    Master_Quit,          Master_WaitQuitReply,    Master_NextQuit,    Master_WaitQuitMessage,
 };
 
 /* D_801D4264 */
@@ -706,7 +824,8 @@ static Callback s_MasterLessonSubStepHandlers[SISYOU_SUB5_HANDLER_COUNT] = {
 
 /* D_801D4270 */
 static u8 s_MenuMasterActorModes[MASTER_ACTOR_MODE_COUNT] = {
-    GAME_NONE, GAME_NONE, GAME_NONE, 3, GAME_NONE, 3, GAME_NONE, GAME_NONE, GAME_NONE, 6, GAME_NONE, GAME_NONE, GAME_NONE, GAME_NONE, GAME_NONE, GAME_NONE, GAME_NONE, 0, 0, 0,
+    GAME_NONE, GAME_NONE, GAME_NONE, 3,         GAME_NONE, 3,         GAME_NONE, GAME_NONE, GAME_NONE, 6,
+    GAME_NONE, GAME_NONE, GAME_NONE, GAME_NONE, GAME_NONE, GAME_NONE, GAME_NONE, 0,         0,         0,
 };
 
 /* Shop panel state. */

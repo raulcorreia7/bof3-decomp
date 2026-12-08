@@ -22,9 +22,12 @@ MATCH void BMagic_BuffSpikeDraw(void) {
         g_ScratchPad.cells.halves[1] = 0x50;
         g_ScratchPad.cells.halves[0] = 0x30;
         g_ScratchPad.cells.halves[7] = (i - SELF(PartyMember)->arg.count) / 8;
-        g_ScratchPad.cells.halves[4] = g_BMagicSteroidsOuterColors[SELF(PartyMember)->pick.variant][g_ScratchPad.cells.halves[7]][0];
-        g_ScratchPad.cells.halves[5] = g_BMagicSteroidsOuterColors[SELF(PartyMember)->pick.variant][g_ScratchPad.cells.halves[7]][1];
-        g_ScratchPad.cells.halves[6] = g_BMagicSteroidsOuterColors[SELF(PartyMember)->pick.variant][g_ScratchPad.cells.halves[7]][2];
+        g_ScratchPad.cells.halves[4] =
+            g_BMagicSteroidsOuterColors[SELF(PartyMember)->pick.variant][g_ScratchPad.cells.halves[7]][0];
+        g_ScratchPad.cells.halves[5] =
+            g_BMagicSteroidsOuterColors[SELF(PartyMember)->pick.variant][g_ScratchPad.cells.halves[7]][1];
+        g_ScratchPad.cells.halves[6] =
+            g_BMagicSteroidsOuterColors[SELF(PartyMember)->pick.variant][g_ScratchPad.cells.halves[7]][2];
         g_ScratchPadVectors[0].vx    = 0;
         g_ScratchPadVectors[0].vy    = 0;
         g_ScratchPadVectors[0].vz    = g_ScratchPad.cells.halves[1];
@@ -40,7 +43,8 @@ MATCH void BMagic_BuffSpikeDraw(void) {
         SetPolyG3(prim);
         SetSemiTrans(prim, 0);
         values[(i - SELF(PartyMember)->arg.count) / 8] =
-            RotAverage3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+            RotAverage3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
+                        (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
         setRGB0(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);
         setRGB1(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);
         setRGB2(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);
@@ -52,9 +56,12 @@ MATCH void BMagic_BuffSpikeDraw(void) {
     base = g_GfxPrimCursor;
     for (i = SELF(PartyMember)->arg.count; i < SELF(PartyMember)->arg.count + 32; i += 8) {
         g_ScratchPad.cells.halves[7] = (i - SELF(PartyMember)->arg.count) / 8;
-        g_ScratchPad.cells.halves[4] = g_BMagicSteroidsInnerColors[SELF(PartyMember)->pick.variant][g_ScratchPad.cells.halves[7]][0];
-        g_ScratchPad.cells.halves[5] = g_BMagicSteroidsInnerColors[SELF(PartyMember)->pick.variant][g_ScratchPad.cells.halves[7]][1];
-        g_ScratchPad.cells.halves[6] = g_BMagicSteroidsInnerColors[SELF(PartyMember)->pick.variant][g_ScratchPad.cells.halves[7]][2];
+        g_ScratchPad.cells.halves[4] =
+            g_BMagicSteroidsInnerColors[SELF(PartyMember)->pick.variant][g_ScratchPad.cells.halves[7]][0];
+        g_ScratchPad.cells.halves[5] =
+            g_BMagicSteroidsInnerColors[SELF(PartyMember)->pick.variant][g_ScratchPad.cells.halves[7]][1];
+        g_ScratchPad.cells.halves[6] =
+            g_BMagicSteroidsInnerColors[SELF(PartyMember)->pick.variant][g_ScratchPad.cells.halves[7]][2];
         g_ScratchPadVectors[0].vx    = 0;
         g_ScratchPadVectors[0].vy    = 0;
         g_ScratchPadVectors[0].vz    = -g_ScratchPad.cells.halves[1];
@@ -70,7 +77,8 @@ MATCH void BMagic_BuffSpikeDraw(void) {
         SetPolyG3(prim);
         SetSemiTrans(prim, 0);
         values[(i - SELF(PartyMember)->arg.count) / 8] =
-            RotAverage3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+            RotAverage3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
+                        (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
         setRGB0(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);
         setRGB1(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);
         setRGB2(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);

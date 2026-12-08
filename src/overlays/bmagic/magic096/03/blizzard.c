@@ -213,14 +213,19 @@ MATCH static void BMagic_BlizzardShardDrawCrystal(void) {
         setTPage(tri, TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 832, 256);
         setClut(tri, 0, 506);
         setUV3(tri, j * 64 + 32, 64, j * 64, 96, (j + 1) * 64 - 1, 96);
-        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&tri->x0, (long*)&tri->x1, (long*)&tri->x2, &depth, &flag);
+        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&tri->x0,
+                      (long*)&tri->x1, (long*)&tri->x2, &depth, &flag);
         g_ScratchPad.cells.halves[7] = 128 - j * 16;
         setRGB0(tri, g_ScratchPad.cells.halves[7], g_ScratchPad.cells.halves[7], g_ScratchPad.cells.halves[7]);
         Area_CellAddPrim(x, y, 0, sizeof(POLY_FT3));
-        setVector(&g_ScratchPadVectors[0], g_ScratchPadVectors[1].vx, g_ScratchPadVectors[1].vy, g_ScratchPadVectors[1].vz);
-        setVector(&g_ScratchPadVectors[1], g_ScratchPadVectors[2].vx, g_ScratchPadVectors[2].vy, g_ScratchPadVectors[2].vz);
-        setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(j << 10), g_ScratchPad.cells.halves[1]), FIXED_MUL(rcos(j << 10), g_ScratchPad.cells.halves[1]), 0);
-        setVector(&g_ScratchPadVectors[3], FIXED_MUL(rsin((j + 1) << 10), g_ScratchPad.cells.halves[1]), FIXED_MUL(rcos((j + 1) << 10), g_ScratchPad.cells.halves[1]), 0);
+        setVector(&g_ScratchPadVectors[0], g_ScratchPadVectors[1].vx, g_ScratchPadVectors[1].vy,
+                  g_ScratchPadVectors[1].vz);
+        setVector(&g_ScratchPadVectors[1], g_ScratchPadVectors[2].vx, g_ScratchPadVectors[2].vy,
+                  g_ScratchPadVectors[2].vz);
+        setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(j << 10), g_ScratchPad.cells.halves[1]),
+                  FIXED_MUL(rcos(j << 10), g_ScratchPad.cells.halves[1]), 0);
+        setVector(&g_ScratchPadVectors[3], FIXED_MUL(rsin((j + 1) << 10), g_ScratchPad.cells.halves[1]),
+                  FIXED_MUL(rcos((j + 1) << 10), g_ScratchPad.cells.halves[1]), 0);
         x     = (g_ScratchPadVectors[2].vx << 9) + SELF(PartyMember)->pos.x.fixed;
         y     = (g_ScratchPadVectors[2].vy << 9) + SELF(PartyMember)->pos.y.fixed;
         tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256);
@@ -231,7 +236,8 @@ MATCH static void BMagic_BlizzardShardDrawCrystal(void) {
         setTPage(quad, TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 832, 256);
         setClut(quad, 0, 506);
         setUV4(quad, j * 64, 96, j * 64 + 152, 96, j * 64, 159, j * 64 + 152, 159);
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&quad->x0, (long*)&quad->x1, (long*)&quad->x2, (long*)&quad->x3,
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&quad->x0, (long*)&quad->x1, (long*)&quad->x2, (long*)&quad->x3,
                       &depth, &flag);
         setRGB0(quad, g_ScratchPad.cells.halves[7], g_ScratchPad.cells.halves[7], g_ScratchPad.cells.halves[7]);
         Area_CellAddPrim(x, y, 0, sizeof(POLY_FT4));
@@ -256,7 +262,8 @@ MATCH static void BMagic_BlizzardShardDrawFan(void) {
     g_ScratchPad.cells.halves[5] = SELF(PartyMember)->timer * 8;
     g_ScratchPad.cells.halves[6] = SELF(PartyMember)->timer * 9;
     g_ScratchPad.cells.halves[7] = SELF(PartyMember)->timer * 7;
-    setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]), FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]), 0);
+    setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]),
+              FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]), 0);
     g_ScratchPadVectors[1].vz = 0;
     g_ScratchPadVectors[0].vz = 0;
     for (i = 1; i <= 8; i++) {
@@ -264,7 +271,8 @@ MATCH static void BMagic_BlizzardShardDrawFan(void) {
         SetPolyG3(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
         GFX_STEP_TRIANGLE_FAN(i << 9, g_ScratchPad.cells.halves[0]);
-        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
+                      (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
         setRGB0(prim, g_ScratchPad.cells.halves[7], g_ScratchPad.cells.halves[7], g_ScratchPad.cells.halves[5]);
         setRGB1(prim, g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[7], g_ScratchPad.cells.halves[6]);
         setRGB2(prim, g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[7], g_ScratchPad.cells.halves[6]);
@@ -308,7 +316,8 @@ MATCH static void BMagic_DrawGlowRing(void) {
         g_ScratchPadVectors[2].vy = g_ScratchPadVectors[3].vy;
         g_ScratchPadVectors[3].vx = FIXED_MUL(rsin(i << 9), GLOW_RING_INNER);
         g_ScratchPadVectors[3].vy = FIXED_MUL(rcos(i << 9), GLOW_RING_INNER);
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
                       &depth, &flag);
         setRGB0(prim, 1, 1, 1);
         setRGB1(prim, 1, 1, 1);
@@ -349,8 +358,26 @@ MATCH static void BMagic_BlizzardTargetCenter(void) {
 
 /* D_801EEC10 */
 static const BMagicBlizzardShardStepHandlers s_BMagicBlizzardShardStepHandlers = {
-    {BMagic_BlizzardShardStart, BMagic_BlizzardShardGrow, Effect_CountDownTickerAndStep, Effect_CountDownTimerStep, Effect_WaitThenEnd}};
+    {BMagic_BlizzardShardStart, BMagic_BlizzardShardGrow, Effect_CountDownTickerAndStep, Effect_CountDownTimerStep,
+     Effect_WaitThenEnd}
+};
 
 /* D_801F0408 */
-Offset2 g_BMagicBlizzardShardOffsets[16] = {{-131072, -65536}, {-131072, 65536}, {-65536, -131072}, {-65536, 131072}, {0, -98304},       {0, 98304},       {0, -196608},     {0, 196608},
-                                            {65536, -98304},   {65536, 98304},   {65536, -163840},  {65536, 163840},  {131072, -131072}, {131072, 131072}, {262144, -65536}, {262144, 65536}};
+Offset2 g_BMagicBlizzardShardOffsets[16] = {
+    {-131072, -65536 },
+    {-131072, 65536  },
+    {-65536,  -131072},
+    {-65536,  131072 },
+    {0,       -98304 },
+    {0,       98304  },
+    {0,       -196608},
+    {0,       196608 },
+    {65536,   -98304 },
+    {65536,   98304  },
+    {65536,   -163840},
+    {65536,   163840 },
+    {131072,  -131072},
+    {131072,  131072 },
+    {262144,  -65536 },
+    {262144,  65536  }
+};

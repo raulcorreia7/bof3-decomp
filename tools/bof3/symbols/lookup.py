@@ -380,11 +380,11 @@ def _rizin_xrefs(
         by_image[image].add(addr)
     maps: dict[str, dict] = {}
     for image in sorted(by_image):
-        project = ctx.root / f"build/meson/rz+{image.replace('/', '+')}.rzdb"
+        project = ctx.root / f"build/cmake/rz+{image.replace('/', '+')}.rzdb"
         if not project.is_file():
             print(
-                f"symbol: no Rizin project for {image}; run meson compile "
-                f"-C build/meson rz+{image.replace('/', '+')}.rzdb",
+                f"symbol: no Rizin project for {image}; run ninja "
+                f"-C build/cmake rz+{image.replace('/', '+')}.rzdb",
                 file=sys.stderr,
             )
             continue

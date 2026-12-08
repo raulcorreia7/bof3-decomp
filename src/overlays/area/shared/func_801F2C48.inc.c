@@ -1,25 +1,27 @@
 /* Lifts the HUD banner and starts the away step when the party already stands in the work's entry cell; `edge`
  * is the cell offset of the far side. The caller declares `actor` and `screen_y`. */
-#define AREA_ENTRY_CELL_AWAY_STEP(screen_y_value, edge)                                                                      \
-    actor = g_Self;                                                                                                          \
-    if (actor->direction != 0) {                                                                                             \
-        if (abs(g_Game.members[0].pos.y.fixed - ((((s32)COORD_INT(actor->pos.y) + (edge)) << 16) | 0x8000)) <= COORD_HALF) { \
-            if (abs(g_Game.members[0].pos.x.fixed - ((s32)COORD_INT(actor->pos.x) << 16)) <= TO_COORD(1) ||                  \
-                abs(g_Game.members[0].pos.x.fixed - (((s32)COORD_INT(actor->pos.x) + 1) << 16)) <= TO_COORD(1)) {            \
-                screen_y           = screen_y_value;                                                                         \
-                actor->screen_y    = screen_y;                                                                               \
-                actor->header.step = 3;                                                                                      \
-            }                                                                                                                \
-        }                                                                                                                    \
-    } else {                                                                                                                 \
-        if (abs(g_Game.members[0].pos.x.fixed - ((((s32)COORD_INT(actor->pos.x) + (edge)) << 16) | 0x8000)) <= COORD_HALF) { \
-            if (abs(g_Game.members[0].pos.y.fixed - ((s32)COORD_INT(actor->pos.y) << 16)) <= TO_COORD(1) ||                  \
-                abs(g_Game.members[0].pos.y.fixed - (((s32)COORD_INT(actor->pos.y) + 1) << 16)) <= TO_COORD(1)) {            \
-                screen_y           = screen_y_value;                                                                         \
-                actor->screen_y    = screen_y;                                                                               \
-                actor->header.step = 3;                                                                                      \
-            }                                                                                                                \
-        }                                                                                                                    \
+#define AREA_ENTRY_CELL_AWAY_STEP(screen_y_value, edge)                                                           \
+    actor = g_Self;                                                                                               \
+    if (actor->direction != 0) {                                                                                  \
+        if (abs(g_Game.members[0].pos.y.fixed - ((((s32)COORD_INT(actor->pos.y) + (edge)) << 16) | 0x8000)) <=    \
+            COORD_HALF) {                                                                                         \
+            if (abs(g_Game.members[0].pos.x.fixed - ((s32)COORD_INT(actor->pos.x) << 16)) <= TO_COORD(1) ||       \
+                abs(g_Game.members[0].pos.x.fixed - (((s32)COORD_INT(actor->pos.x) + 1) << 16)) <= TO_COORD(1)) { \
+                screen_y           = screen_y_value;                                                              \
+                actor->screen_y    = screen_y;                                                                    \
+                actor->header.step = 3;                                                                           \
+            }                                                                                                     \
+        }                                                                                                         \
+    } else {                                                                                                      \
+        if (abs(g_Game.members[0].pos.x.fixed - ((((s32)COORD_INT(actor->pos.x) + (edge)) << 16) | 0x8000)) <=    \
+            COORD_HALF) {                                                                                         \
+            if (abs(g_Game.members[0].pos.y.fixed - ((s32)COORD_INT(actor->pos.y) << 16)) <= TO_COORD(1) ||       \
+                abs(g_Game.members[0].pos.y.fixed - (((s32)COORD_INT(actor->pos.y) + 1) << 16)) <= TO_COORD(1)) { \
+                screen_y           = screen_y_value;                                                              \
+                actor->screen_y    = screen_y;                                                                    \
+                actor->header.step = 3;                                                                           \
+            }                                                                                                     \
+        }                                                                                                         \
     }
 
 /* Starts the work at the entry cell its x index names in the payload's coordinate pairs, then lifts the HUD

@@ -185,8 +185,24 @@ MATCH static void Area_UpdateMode_801F3F80(void) {
 
 /* D_801F58DC */
 Callback g_AreaModeHandlers[9] = {
-    Area_TrailStart, Area_TrailRise, Area_TrailHold, Area_TrailFade, Area_AdvanceMode, Area_AdvanceMode_801F2EA8, Area_AdvanceMode_801F2EC8, Area_AdvanceMode_801F2EE8, Area_ClearActor,
+    Area_TrailStart,
+    Area_TrailRise,
+    Area_TrailHold,
+    Area_TrailFade,
+    Area_AdvanceMode,
+    Area_AdvanceMode_801F2EA8,
+    Area_AdvanceMode_801F2EC8,
+    Area_AdvanceMode_801F2EE8,
+    Area_ClearActor,
 };
 
 /* The world-map entry keys: g_GameEntryAreaId and the script mode it selects. */
-WorldMapKey D_801F5900[7] = {{0x0067, 0x04, 0x00}, {0x004A, 0x05, 0x00}, {0x0052, 0x0A, 0x00}, {0x003A, 0x08, 0x00}, {0x0080, 0x07, 0x00}, {0x004B, 0x09, 0x00}, {0x0072, 0x02, 0x00}};
+WorldMapKey D_801F5900[7] = {
+    {0x0067, 0x04, 0x00},
+    {0x004A, 0x05, 0x00},
+    {0x0052, 0x0A, 0x00},
+    {0x003A, 0x08, 0x00},
+    {0x0080, 0x07, 0x00},
+    {0x004B, 0x09, 0x00},
+    {0x0072, 0x02, 0x00}
+};

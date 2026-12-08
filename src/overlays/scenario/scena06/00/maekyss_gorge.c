@@ -183,19 +183,22 @@ MATCH void Scene_RunMaekyssGorge(void) {
             switch (g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK) {
                 case 0:
                     g_ScriptVars[2] = 0;
-                    Game_RequestAreaChange(AREA_ID_MAEKYSS_GORGE, TO_COORD(0x1D), TO_COORD(0x1C), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
+                    Game_RequestAreaChange(AREA_ID_MAEKYSS_GORGE, TO_COORD(0x1D), TO_COORD(0x1C),
+                                           AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
                     break;
                 case 3:
                     g_ScriptVars[2] = 0;
                     Game_ScenarioDispatch(6);
                     Scene_RunScenario(6);
-                    Game_RequestAreaChange(AREA_ID_MAEKYSS_GORGE, TO_COORD(0x1D), TO_COORD(0x1C), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
+                    Game_RequestAreaChange(AREA_ID_MAEKYSS_GORGE, TO_COORD(0x1D), TO_COORD(0x1C),
+                                           AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
                     break;
                 case 4:
                     g_ScriptVars[2] = 0;
                     Game_ScenarioDispatch(4);
                     Scene_RunScenario(6);
-                    Game_RequestAreaChange(AREA_ID_MAEKYSS_GORGE, TO_COORD(0x1D), TO_COORD(0x1C), AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
+                    Game_RequestAreaChange(AREA_ID_MAEKYSS_GORGE, TO_COORD(0x1D), TO_COORD(0x1C),
+                                           AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
                     break;
             }
             break;

@@ -16,9 +16,11 @@ MATCH void Shop_DrawAbilityStock(MenuPanelTask* task) {
     u8*      types;
     Ability* ability;
 
-    UI_WindowDraw((task->pos.vx + 3) & HALF_MASK, (task->pos.vy + 3) & HALF_MASK, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_WINDOW_HEIGHT, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
-    types = g_SaveData.ability_stock + (UI_ScrollList(&task->v.rows.first, &row_offset, &count, &task->flags) & BYTE_MASK);
-    y     = task->pos.vy + (s8)row_offset;
+    UI_WindowDraw((task->pos.vx + 3) & HALF_MASK, (task->pos.vy + 3) & HALF_MASK, MENU_INVENTORY_WINDOW_WIDTH,
+                  MENU_INVENTORY_WINDOW_HEIGHT, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
+    types =
+        g_SaveData.ability_stock + (UI_ScrollList(&task->v.rows.first, &row_offset, &count, &task->flags) & BYTE_MASK);
+    y = task->pos.vy + (s8)row_offset;
     for (i = 0; i < count + 9; i++) {
         if (*types != 0) {
             ability = (Ability*)&g_Abilities[*types];
@@ -27,9 +29,12 @@ MATCH void Shop_DrawAbilityStock(MenuPanelTask* task) {
             offset  = count & mask;
             level   = Char_AbilityGetElement(*types);
             shade   = (task->v.rows.first + i == task->v.rows.mark + offset) * 2;
-            if (task->v.rows.first + i == task->v.rows.cursor + offset || task->v.rows.first + i == task->v.rows.mark + offset) {
-                UI_ListDrawAbilityRow((s16)(task->pos.vx + 7), (s16)(y + 0x1A), UI_TEXT_DIM, level, ability, ability->cost, 1);
-                UI_ListDrawAbilityRow((s16)(task->pos.vx + 7), (s16)(y + 0x18), shade, level, ability, ability->cost, 0);
+            if (task->v.rows.first + i == task->v.rows.cursor + offset ||
+                task->v.rows.first + i == task->v.rows.mark + offset) {
+                UI_ListDrawAbilityRow((s16)(task->pos.vx + 7), (s16)(y + 0x1A), UI_TEXT_DIM, level, ability,
+                                      ability->cost, 1);
+                UI_ListDrawAbilityRow((s16)(task->pos.vx + 7), (s16)(y + 0x18), shade, level, ability, ability->cost,
+                                      0);
             } else {
                 UI_ListDrawAbilityRow((s16)(task->pos.vx + 7), (s16)(y + 0x1A), 0, level, ability, ability->cost, 0);
             }
@@ -37,8 +42,10 @@ MATCH void Shop_DrawAbilityStock(MenuPanelTask* task) {
         types++;
         y += 13;
     }
-    UI_WindowDraw((task->pos.vx + 3) & HALF_MASK, (task->pos.vy + 3) & HALF_MASK, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_TOP_HEIGHT, task->v.rows.shaded, g_SaveData.window_style);
-    UI_WindowDraw((task->pos.vx + 3) & HALF_MASK, (task->pos.vy + 146) & HALF_MASK, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_BOTTOM_HEIGHT, task->v.rows.shaded, g_SaveData.window_style);
+    UI_WindowDraw((task->pos.vx + 3) & HALF_MASK, (task->pos.vy + 3) & HALF_MASK, MENU_INVENTORY_WINDOW_WIDTH,
+                  MENU_INVENTORY_TOP_HEIGHT, task->v.rows.shaded, g_SaveData.window_style);
+    UI_WindowDraw((task->pos.vx + 3) & HALF_MASK, (task->pos.vy + 146) & HALF_MASK, MENU_INVENTORY_WINDOW_WIDTH,
+                  MENU_INVENTORY_BOTTOM_HEIGHT, task->v.rows.shaded, g_SaveData.window_style);
     title_x = (Game_ReadCommand(D_801E5D1C) & BYTE_MASK) * 4 - 0x4E;
     UI_TextDraw((task->pos.vx - title_x), (task->pos.vy + 7), UI_TEXT_NORMAL, MENU_LABEL_LENGTH, D_801E5D1C);
     TEXT_Format(g_UITextFormatBuffer, D_801D0E7C, Party_CountAbilities(CHAR_INDEX_RYU, 0xFF, 0) & BYTE_MASK, 0x80);
@@ -65,7 +72,8 @@ MATCH void Shop_DrawAbilityStock(MenuPanelTask* task) {
         UI_SpriteDraw(task->pos.vx + (i + 11) * 8, task->pos.vy + 144, 0x1C, UI_SPRITE_ALT_PAGE);
     }
     UI_SpriteDraw(task->pos.vx + 136, task->pos.vy + 144, 0x1D, UI_SPRITE_ALT_PAGE);
-    UI_ListDrawScrollbar(g_SaveData.ability_stock, task->v.rows.first, task->pos.vx + 0x90, task->pos.vy + 0x18, 9, 0x80, 0x74);
+    UI_ListDrawScrollbar(g_SaveData.ability_stock, task->v.rows.first, task->pos.vx + 0x90, task->pos.vy + 0x18, 9,
+                         0x80, 0x74);
 }
 
 /* Draws the skill-ability list panel of one character. */
@@ -81,7 +89,8 @@ MATCH void Shop_DrawSkillList(MenuPanelTask* task) {
     u8       flags;
     u8       n;
 
-    UI_WindowDraw((task->pos.vx + 3) & HALF_MASK, (task->pos.vy + 3) & HALF_MASK, 146, 160, UI_WINDOW_STYLE_PLAIN, CHARACTER_BLOCK->window_style);
+    UI_WindowDraw((task->pos.vx + 3) & HALF_MASK, (task->pos.vy + 3) & HALF_MASK, 146, 160, UI_WINDOW_STYLE_PLAIN,
+                  CHARACTER_BLOCK->window_style);
     n    = 0;
     y    = task->pos.vy;
     list = &CHARACTER_BLOCK->records[task->v.skills.member][DECOMP_OFFSETOF(Character, abilities.skill)];
@@ -91,8 +100,10 @@ MATCH void Shop_DrawSkillList(MenuPanelTask* task) {
             shade   = (n == task->v.skills.mark) * 2;
             ability = (Ability*)&g_Abilities[*list];
             if (n == task->v.skills.cursor || n == task->v.skills.mark) {
-                UI_ListDrawAbilityRow((s16)(task->pos.vx + 7), (s16)(y + 0x1A), UI_TEXT_DIM, level, ability, ability->cost, 1);
-                UI_ListDrawAbilityRow((s16)(task->pos.vx + 7), (s16)(y + 0x18), shade, level, ability, ability->cost, 0);
+                UI_ListDrawAbilityRow((s16)(task->pos.vx + 7), (s16)(y + 0x1A), UI_TEXT_DIM, level, ability,
+                                      ability->cost, 1);
+                UI_ListDrawAbilityRow((s16)(task->pos.vx + 7), (s16)(y + 0x18), shade, level, ability, ability->cost,
+                                      0);
             } else {
                 UI_ListDrawAbilityRow((s16)(task->pos.vx + 7), (s16)(y + 0x1A), 0, level, ability, ability->cost, 0);
             }
@@ -106,9 +117,12 @@ MATCH void Shop_DrawSkillList(MenuPanelTask* task) {
     if ((u8)name_width >= 6) {
         name_width = 5;
     }
-    UI_TextDraw((task->pos.vx - (u32)((u8)name_width * 6 - 72)), (task->pos.vy + 7), UI_TEXT_NORMAL, CHARACTER_NAME_LENGTH, record);
-    UI_SpriteDrawRun(task->pos.vx, task->pos.vy, (task->flags & MENU_LIST_FLAG_TAB_2) ? g_ShopLine1FlagRun : g_ShopLine1Run, UI_SPRITE_ALT_PAGE);
-    UI_SpriteDrawRun(task->pos.vx - 8, task->pos.vy, (task->flags & MENU_LIST_FLAG_TAB_1) ? g_ShopLine3FlagRun : g_ShopLine3Run, UI_SPRITE_ALT_PAGE);
+    UI_TextDraw((task->pos.vx - (u32)((u8)name_width * 6 - 72)), (task->pos.vy + 7), UI_TEXT_NORMAL,
+                CHARACTER_NAME_LENGTH, record);
+    UI_SpriteDrawRun(task->pos.vx, task->pos.vy,
+                     (task->flags & MENU_LIST_FLAG_TAB_2) ? g_ShopLine1FlagRun : g_ShopLine1Run, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDrawRun(task->pos.vx - 8, task->pos.vy,
+                     (task->flags & MENU_LIST_FLAG_TAB_1) ? g_ShopLine3FlagRun : g_ShopLine3Run, UI_SPRITE_ALT_PAGE);
     flags = task->flags;
     if (!(flags & MENU_LIST_FRAME_MASK)) {
         task->flags = 0;
@@ -199,7 +213,8 @@ MATCH void Menu_SortAbilityStockByCostAscending(void) {
         abilities = g_SaveData.ability_stock;
         for (j = 0; j < ABILITY_STOCK_SLOT_COUNT - 1 - i; j++) {
             current = *abilities;
-            if ((current != 0) && (*(abilities + 1) != 0) && (g_Abilities[current].cost > g_Abilities[*(abilities + 1)].cost)) {
+            if ((current != 0) && (*(abilities + 1) != 0) &&
+                (g_Abilities[current].cost > g_Abilities[*(abilities + 1)].cost)) {
                 Menu_SwapBytes_801E1BB8(abilities, abilities + 1);
             }
             abilities++;
@@ -223,7 +238,8 @@ MATCH void Shop_DrawSkillInkCount(s16 panel_x, s16 panel_y) {
     base_y = y;
 
     scaled_y = TO_COORD(y);
-    UI_WindowDraw(x + 3, y + 3, MENU_PLAY_TIME_WINDOW_WIDTH, MENU_PLAY_TIME_WINDOW_HEIGHT, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
+    UI_WindowDraw(x + 3, y + 3, MENU_PLAY_TIME_WINDOW_WIDTH, MENU_PLAY_TIME_WINDOW_HEIGHT, UI_WINDOW_STYLE_PLAIN,
+                  g_SaveData.window_style);
     y += 4;
     UI_TextDraw(x + 4, y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, D_801E5D38);
     value = Item_Count(ITEM_CATEGORY_ITEM, ITEM_SKILL_INK, 0);

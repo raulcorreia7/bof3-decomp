@@ -128,7 +128,8 @@ MATCH static void Area_MainHallPanelDraw(s32 index, s32 row) {
     g_ScratchPadVectors[0].vx = g_ScratchPadVectors[2].vx = ((FIX_INT(SELF(Actor)->pos.x.fixed) + row) << 7) - h;
     h                                                     = SELF(Actor)->screen_y * (s8)D_801F4BB4[index] - 0x40;
     g_ScratchPadVectors[1].vx = g_ScratchPadVectors[3].vx = ((FIX_INT(SELF(Actor)->pos.x.fixed) + row) << 7) - h;
-    g_ScratchPadVectors[0].vy = g_ScratchPadVectors[1].vy = g_ScratchPadVectors[2].vy = g_ScratchPadVectors[3].vy = (FIX_INT(SELF(Actor)->pos.y.fixed) - 0x80) << 7;
+    g_ScratchPadVectors[0].vy = g_ScratchPadVectors[1].vy = g_ScratchPadVectors[2].vy = g_ScratchPadVectors[3].vy =
+        (FIX_INT(SELF(Actor)->pos.y.fixed) - 0x80) << 7;
 
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256), NULL);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, (s8)layer, sizeof(DR_MODE));
@@ -143,8 +144,8 @@ MATCH static void Area_MainHallPanelDraw(s32 index, s32 row) {
     prim                      = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
     SetShadeTex(prim, 0);
-    RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &depth,
-                  &flag);
+    RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3],
+                  (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &depth, &flag);
     Area_ApplyTileToQuad(SELF(Actor)->gravity + index, prim, 1);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, (s8)layer, sizeof(POLY_FT4));
 }
@@ -167,7 +168,8 @@ MATCH void Area_MainHallCondLiftPlace(void) {
 
     COORD_INT(SELF(Actor)->pos.x) = AREA168_ENTRY_TABLE(u8, 0x50, pair);
     COORD_INT(SELF(Actor)->pos.y) = AREA168_ENTRY_TABLE(u8, 0x51, pair);
-    COORD_INT(SELF(Actor)->pos.z) = -Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) / 2 - AREA168_ENTRY_TABLE(u16, 0x30, pair);
+    COORD_INT(SELF(Actor)->pos.z) = -Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) / 2 -
+                                    AREA168_ENTRY_TABLE(u16, 0x30, pair);
     quad                          = entry * 4;
     SELF(Actor)->gravity          = AREA168_ENTRY_TABLE(s32, 0x3C, quad);
     SELF(Actor)->screen_y         = 0;

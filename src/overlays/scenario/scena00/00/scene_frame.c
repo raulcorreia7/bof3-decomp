@@ -49,60 +49,54 @@ static void Scene_EnterMineWhelp(void);
 
 static Scene00Tables D_801FC980_Tables = {
     {
-        Scene_InitHoistCable, Scene_DrawHoistCable,    Scene_ChapterFadeStart, Scene_ChapterFadeIn,   Scene_ChapterFadeHold,   Scene_ChapterFadeHold, Scene_ChapterFadeOut,
-        Scene_InitFuseLine,   Scene_TraceGreyLineDraw, Scene_TraceLinesDraw,   Scene_ClearActor,      Scene_InitCrystalBlades, Scene_ExpandFirstRay,  Scene_ExpandSecondRay,
-        Scene_ExpandThirdRay, Scene_ExpandFourthRay,   Scene_ExpandFifthRay,   Scene_ExpandSixthRay,  Scene_ExpandSeventhRay,  Scene_ExpandEighthRay, Scene_BladesSpin,
-        Scene_InitSteamPuff,  Scene_DriftSteamLeft,    Scene_RiseSteamPuff,    Scene_PlaceWorldSteam, Scene_RiseWorldSteam,
-    },
+     Scene_InitHoistCable,    Scene_DrawHoistCable,  Scene_ChapterFadeStart, Scene_ChapterFadeIn,
+     Scene_ChapterFadeHold,   Scene_ChapterFadeHold, Scene_ChapterFadeOut,   Scene_InitFuseLine,
+     Scene_TraceGreyLineDraw, Scene_TraceLinesDraw,  Scene_ClearActor,       Scene_InitCrystalBlades,
+     Scene_ExpandFirstRay,    Scene_ExpandSecondRay, Scene_ExpandThirdRay,   Scene_ExpandFourthRay,
+     Scene_ExpandFifthRay,    Scene_ExpandSixthRay,  Scene_ExpandSeventhRay, Scene_ExpandEighthRay,
+     Scene_BladesSpin,        Scene_InitSteamPuff,   Scene_DriftSteamLeft,   Scene_RiseSteamPuff,
+     Scene_PlaceWorldSteam,   Scene_RiseWorldSteam,
+     },
     0x0C,
     (s8)0xC8,
     {0, 0},
     {-2, -1, -1, 1},
     {1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 1},
     {
-        Scene_RunFrame,
-        (Callback)Scene_DispatchActor,
-        (Callback)Scene_TestStepTrigger,
-        (Callback)Scene_SkipMineTrigger,
-    },
+     Scene_RunFrame, (Callback)Scene_DispatchActor,
+     (Callback)Scene_TestStepTrigger,
+     (Callback)Scene_SkipMineTrigger,
+     },
     0,
     {
-        Scene_ModeStart,
-        Scene_ModeEnterArea,
-        Scene_ModeRun,
-        Scene_ModeIdle,
-        Scene_ModeIdle_801F9BDC,
-        Scene_RunMinePrologue,
-        Scene_RunTitleRailcar,
-        Scene_RunMineBlast,
-        Scene_RunWhelpAwakening,
-        Scene_RunWhelpEscape,
-        Scene_RunWhelpCapture,
-        Scene_BeginMineBreakout,
-        Scene_EnterCageDock,
-        Scene_RattleTrainCage,
-        Scene_RunCageEscape,
-    },
+     Scene_ModeStart, Scene_ModeEnterArea,
+     Scene_ModeRun, Scene_ModeIdle,
+     Scene_ModeIdle_801F9BDC, Scene_RunMinePrologue,
+     Scene_RunTitleRailcar, Scene_RunMineBlast,
+     Scene_RunWhelpAwakening, Scene_RunWhelpEscape,
+     Scene_RunWhelpCapture, Scene_BeginMineBreakout,
+     Scene_EnterCageDock, Scene_RattleTrainCage,
+     Scene_RunCageEscape, },
     {0xFF, 0x00, 0x01, 0x00, 0xFF, 0x00, 0x01, 0x00, 0xFF, 0x00, 0x01, 0x00, 0xFF, 0x00, 0x01, 0x00},
     {0x0A, 0x32, 0x14, 0x32, 0x1E, 0x00, 0x00, 0x00},
     {
-        {0x00, 0x00},
-        {0x01, 0x00},
-        {0x01, 0x02},
-        {0x01, 0x01},
-        {0x01, 0x04},
-        {0x00, 0x00},
-        {0x01, 0x03},
-        {0x00, 0x00},
-        {0x01, 0x06},
-        {0x01, 0x07},
-        {0x00, 0x00},
-        {0x00, 0x00},
-        {0x01, 0x05},
-        {0x00, 0x00},
-        {0x00, 0x00},
-        {0x00, 0x00},
-    },
+     {0x00, 0x00},
+     {0x01, 0x00},
+     {0x01, 0x02},
+     {0x01, 0x01},
+     {0x01, 0x04},
+     {0x00, 0x00},
+     {0x01, 0x03},
+     {0x00, 0x00},
+     {0x01, 0x06},
+     {0x01, 0x07},
+     {0x00, 0x00},
+     {0x00, 0x00},
+     {0x01, 0x05},
+     {0x00, 0x00},
+     {0x00, 0x00},
+     {0x00, 0x00},
+     },
 };
 
 /* func_801F6DC0 */
@@ -160,7 +154,8 @@ MATCH static void Scene_DrawHoistCable(void) {
 
     Area_GetRoutePointOffset(origin, work_cell->channel_1C);
 
-    setVector(&projection, ((origin[0] + SELF(Actor)->pos.x.fixed) >> 9) - AREA_CELL_ORIGIN, ((origin[1] + SELF(Actor)->pos.y.fixed) >> 9) - AREA_CELL_ORIGIN,
+    setVector(&projection, ((origin[0] + SELF(Actor)->pos.x.fixed) >> 9) - AREA_CELL_ORIGIN,
+              ((origin[1] + SELF(Actor)->pos.y.fixed) >> 9) - AREA_CELL_ORIGIN,
               -(origin[2] + COORD_INT(SELF(Actor)->pos.z)) / 2);
 
     work_cell->projected = RotTransPers(&projection, (long*)&poly->x0, &depth, &flag);
@@ -180,7 +175,8 @@ MATCH static void Scene_DrawHoistCable(void) {
     setClut(poly, 176, STAGE_PALETTE_Y + 3);
     poly->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 704, 256);
 
-    setUV4(poly, 0, (g_FrameCount >> 2) & 0x15, 16, (g_FrameCount >> 2) & 0x15, 0, ((g_FrameCount >> 2) & 0x15) + poly->y2, 16, ((g_FrameCount >> 2) & 0x15) + poly->y2);
+    setUV4(poly, 0, (g_FrameCount >> 2) & 0x15, 16, (g_FrameCount >> 2) & 0x15, 0,
+           ((g_FrameCount >> 2) & 0x15) + poly->y2, 16, ((g_FrameCount >> 2) & 0x15) + poly->y2);
 
     PSX_SET_NEUTRAL_RGB(poly);
 
@@ -931,7 +927,8 @@ MATCH static void Scene_DrawSteamPuff(void) {
     prim = GFX_CURSOR(POLY_FT4);
     half = SELF(SceneEffect)->channel_06 >> 1;
     SetPolyFT4(prim);
-    setXYWH(prim, SELF(SceneEffect)->origin.x - half, SELF(SceneEffect)->origin.y - half, SELF(SceneEffect)->channel_06, SELF(SceneEffect)->channel_06);
+    setXYWH(prim, SELF(SceneEffect)->origin.x - half, SELF(SceneEffect)->origin.y - half, SELF(SceneEffect)->channel_06,
+            SELF(SceneEffect)->channel_06);
     setUVWH(prim, 0xE0, 0x30, 0x1F, 0x20);
     setRGB0(prim, SELF(SceneEffect)->color.r, SELF(SceneEffect)->color.g, SELF(SceneEffect)->color.b);
     setClut(prim, 160, STAGE_PALETTE_Y + 3);
@@ -982,7 +979,8 @@ MATCH static void Scene_DrawTetherCable(void) {
 
     Area_GetRoutePointOffset(origin, work[0x10]);
 
-    setVector(&projection, ((origin[0] + SELF(Actor)->pos.x.fixed) >> 9) - AREA_CELL_ORIGIN, ((origin[1] + SELF(Actor)->pos.y.fixed) >> 9) - AREA_CELL_ORIGIN,
+    setVector(&projection, ((origin[0] + SELF(Actor)->pos.x.fixed) >> 9) - AREA_CELL_ORIGIN,
+              ((origin[1] + SELF(Actor)->pos.y.fixed) >> 9) - AREA_CELL_ORIGIN,
               -(origin[2] + COORD_INT(SELF(Actor)->pos.z)) / 2);
 
     work_cell->projected = RotTransPers(&projection, (long*)&poly->x0, &depth, &flag);
@@ -995,7 +993,8 @@ MATCH static void Scene_DrawTetherCable(void) {
     SELF_SET(second);
     Area_GetRoutePointOffset(origin, work[0x1C]);
 
-    setVector(&projection, ((origin[0] + SELF(Actor)->pos.x.fixed) >> 9) - AREA_CELL_ORIGIN, ((origin[1] + SELF(Actor)->pos.y.fixed) >> 9) - AREA_CELL_ORIGIN,
+    setVector(&projection, ((origin[0] + SELF(Actor)->pos.x.fixed) >> 9) - AREA_CELL_ORIGIN,
+              ((origin[1] + SELF(Actor)->pos.y.fixed) >> 9) - AREA_CELL_ORIGIN,
               -(origin[2] + COORD_INT(SELF(Actor)->pos.z)) / 2);
 
     work_cell->projected = RotTransPers(&projection, (long*)&poly->x2, &depth, &flag);
@@ -1008,7 +1007,8 @@ MATCH static void Scene_DrawTetherCable(void) {
     setClut(poly, 176, STAGE_PALETTE_Y + 3);
     poly->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 704, 256);
 
-    setUV4(poly, 0, (g_FrameCount >> 2) & 0x15, 16, (g_FrameCount >> 2) & 0x15, 0, ((g_FrameCount >> 2) & 0x15) + abs(poly->y2 - poly->y0), 16,
+    setUV4(poly, 0, (g_FrameCount >> 2) & 0x15, 16, (g_FrameCount >> 2) & 0x15, 0,
+           ((g_FrameCount >> 2) & 0x15) + abs(poly->y2 - poly->y0), 16,
            ((g_FrameCount >> 2) & 0x15) + abs(poly->y2 - poly->y0));
 
     PSX_SET_NEUTRAL_RGB(poly);

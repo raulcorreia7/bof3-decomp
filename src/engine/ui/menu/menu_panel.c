@@ -231,7 +231,8 @@ MATCH void UI_MessageDrawPanel(void) {
     MenuPanelTask* task;
     task = g_UIPanelCurrent;
     if (!(task->flags & 0x1)) {
-        UI_WindowDrawPanelBox(task->pos.vx >> 4, task->pos.vy >> 4, (u8)(task->u.grow.w >> 4), (u8)(task->u.grow.h >> 4));
+        UI_WindowDrawPanelBox(task->pos.vx >> 4, task->pos.vy >> 4, (u8)(task->u.grow.w >> 4),
+                              (u8)(task->u.grow.h >> 4));
     }
     UI_MessageUpdateLayout();
 }
@@ -259,7 +260,8 @@ MATCH void UI_MessageShrinkPanel(void) {
                 task->pos.vx = ((D_8017F930[g_UIMessageWindow.panel_index * 4] + (task->v.box.w >> 1)) << 4);
                 break;
             default:
-                g_UIPanelCurrent->pos.vx = ((D_8017F944[g_UIPanelPlacement][0] + (g_UIPanelCurrent->v.box.w >> 1)) << 4);
+                g_UIPanelCurrent->pos.vx =
+                    ((D_8017F944[g_UIPanelPlacement][0] + (g_UIPanelCurrent->v.box.w >> 1)) << 4);
                 break;
         }
         count++;
@@ -281,7 +283,8 @@ MATCH void UI_MessageShrinkPanel(void) {
                 task->pos.vy = ((D_8017F930[1 + g_UIMessageWindow.panel_index * 4] + (task->v.box.h >> 1)) << 4);
                 break;
             default:
-                g_UIPanelCurrent->pos.vy = ((D_8017F944[g_UIPanelPlacement][1] + (g_UIPanelCurrent->v.box.h >> 1)) << 4);
+                g_UIPanelCurrent->pos.vy =
+                    ((D_8017F944[g_UIPanelPlacement][1] + (g_UIPanelCurrent->v.box.h >> 1)) << 4);
                 break;
         }
         count++;
@@ -292,7 +295,8 @@ MATCH void UI_MessageShrinkPanel(void) {
         return;
     }
     if (!(g_UIPanelCurrent->flags & 0x1)) {
-        UI_WindowDrawBoxOutline(g_UIPanelCurrent->pos.vx >> 4, g_UIPanelCurrent->pos.vy >> 4, (g_UIPanelCurrent->u.grow.w >> 4), (g_UIPanelCurrent->u.grow.h >> 4));
+        UI_WindowDrawBoxOutline(g_UIPanelCurrent->pos.vx >> 4, g_UIPanelCurrent->pos.vy >> 4,
+                                (g_UIPanelCurrent->u.grow.w >> 4), (g_UIPanelCurrent->u.grow.h >> 4));
     }
     if (g_UIPanelCurrent->mode == 0) {
         UI_MessageUpdateLayout();

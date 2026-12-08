@@ -30,7 +30,8 @@ MATCH static void BMagic_MonopolizeTask(void) {
 
 /* func_801EEF34 */
 MATCH void BMagic_MonopolizeStarRun(void) {
-    BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(s_BMagicMonopolizeStarStepHandlers, BMagic_MonopolizeStarSetMatrix, BMagic_MonopolizeStarDraw);
+    BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(s_BMagicMonopolizeStarStepHandlers, BMagic_MonopolizeStarSetMatrix,
+                                           BMagic_MonopolizeStarDraw);
 }
 
 /* At the ticker's zero, places the effect on the battler offset by the angle byte 0x0B and starts its fall from a random tint row. */
@@ -44,11 +45,12 @@ MATCH static void BMagic_MonopolizeStarPlace(void) {
     count                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = count;
     if (count == 0) {
-        angle_cell                     = &g_ScratchPad.cells.halves[2];
-        phase                          = SELF(PartyMember)->param.timer & 0xF;
-        *angle_cell                    = phase << 8;
+        angle_cell  = &g_ScratchPad.cells.halves[2];
+        phase       = SELF(PartyMember)->param.timer & 0xF;
+        *angle_cell = phase << 8;
         /* kept: (s16) types the rsin angle; without it GCC folds the two shifts. */
-        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + FIXED_MUL(rsin((s16)(phase << 8)), 0x8000);
+        SELF(PartyMember)->pos.x.fixed =
+            g_BattleEffectBattler->pos.x.fixed + FIXED_MUL(rsin((s16)(phase << 8)), 0x8000);
         SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + FIXED_MUL(rcos(*angle_cell), 0x8000);
         SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
         entry                          = RANDOM_MASK(7) * 3;

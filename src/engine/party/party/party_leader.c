@@ -66,7 +66,8 @@ MATCH void Party_LeaderRun(void) {
 
 /* func_801B036C */
 MATCH void Party_LeaderIdle(void) {
-    if (!(g_Game.flags & GAME_FLAG_SCRIPT_ACTIVE) && !(g_AreaWalkFlags & AREA_WALK_ENTRY_PENDING) && (g_GameStateIndex != GAME_REQUEST_AREA_CHANGE) && !(Party_TestFloorDamageHeavy(1) & BYTE_MASK) &&
+    if (!(g_Game.flags & GAME_FLAG_SCRIPT_ACTIVE) && !(g_AreaWalkFlags & AREA_WALK_ENTRY_PENDING) &&
+        (g_GameStateIndex != GAME_REQUEST_AREA_CHANGE) && !(Party_TestFloorDamageHeavy(1) & BYTE_MASK) &&
         !(Party_TestFloorDamageMedium(1) & BYTE_MASK)) {
         if (func_801B544C() & BYTE_MASK) {
             g_Game.current->u.field.step.value = 0;
@@ -75,8 +76,10 @@ MATCH void Party_LeaderIdle(void) {
         if ((g_Game.input != 0) && !(g_SaveData.characters[g_Game.current->character_index].status & STATUS_CONFUSED)) {
             g_Game.current->u.field.step.value = 0;
         }
-        if (!(Game_WorldMapRequest() & BYTE_MASK) && !(Game_RequestInteract() & BYTE_MASK) && !(Game_LeaderSwitchRequest() & BYTE_MASK) && !(Game_MenuRequestField() & BYTE_MASK) &&
-            !(Game_RequestPersonalAction() & BYTE_MASK) && !(Game_CameraLookRequest() & BYTE_MASK) && !(Game_SceneCameraRequest() & BYTE_MASK) && (g_Game.input != 0)) {
+        if (!(Game_WorldMapRequest() & BYTE_MASK) && !(Game_RequestInteract() & BYTE_MASK) &&
+            !(Game_LeaderSwitchRequest() & BYTE_MASK) && !(Game_MenuRequestField() & BYTE_MASK) &&
+            !(Game_RequestPersonalAction() & BYTE_MASK) && !(Game_CameraLookRequest() & BYTE_MASK) &&
+            !(Game_SceneCameraRequest() & BYTE_MASK) && (g_Game.input != 0)) {
             Game_GetInput();
             SELF(Actor)->option_flags = 0;
             SELF(Actor)->counter      = 2;
@@ -102,8 +105,10 @@ MATCH void Party_LeaderWalk(void) {
     Actor* temp8;
     Actor* temp9;
 
-    if (!GAME_SCRIPT_ACTIVE() && !(g_AreaWalkFlags & AREA_WALK_ENTRY_PENDING) && !(Game_RequestInteract() & BYTE_MASK) && !(Game_LeaderSwitchRequest() & BYTE_MASK) &&
-        !(Game_MenuRequestField() & BYTE_MASK) && !(Game_RequestPersonalAction() & BYTE_MASK) && !(Game_CameraLookRequest() & BYTE_MASK) && !(Game_SceneCameraRequest() & BYTE_MASK)) {
+    if (!GAME_SCRIPT_ACTIVE() && !(g_AreaWalkFlags & AREA_WALK_ENTRY_PENDING) &&
+        !(Game_RequestInteract() & BYTE_MASK) && !(Game_LeaderSwitchRequest() & BYTE_MASK) &&
+        !(Game_MenuRequestField() & BYTE_MASK) && !(Game_RequestPersonalAction() & BYTE_MASK) &&
+        !(Game_CameraLookRequest() & BYTE_MASK) && !(Game_SceneCameraRequest() & BYTE_MASK)) {
         temp9 = SELF(Actor);
         temp4 = temp9->counter;
         if (temp4 != 0) {
@@ -171,7 +176,8 @@ MATCH void Party_LeaderWalk(void) {
                     temp2          = temp5->pos.x.fixed + (temp5->vel.x * temp1);
                     temp10         = temp5->pos.y.fixed + (temp5->vel.y * temp1);
                     temp5->vars[3] = (temp5->vars[3] - 1);
-                    if ((SELF(Actor)->vars[3] == 0) || (Area_CellGetCode((temp2 >> 0x10), (temp10 >> 0x10)) & BYTE_MASK)) {
+                    if ((SELF(Actor)->vars[3] == 0) ||
+                        (Area_CellGetCode((temp2 >> 0x10), (temp10 >> 0x10)) & BYTE_MASK)) {
                         g_EncounterSteps = 0;
                         g_AreaWalkFlags &= ~(AREA_WALK_TRANSITION | 0x2000);
                         Area_EncounterRollThreshold(0U);
@@ -217,18 +223,20 @@ MATCH void Party_LeaderWalk(void) {
             } else {
                 temp7->vars[0] = PARTY_LADDER_TRANSIT_DOWN;
             }
-            g_Game.current->u.field.mode.value                = 3;
-            g_Game.current->status.field.flags.unsigned_value = (g_Game.current->status.field.flags.unsigned_value | 0x2);
+            g_Game.current->u.field.mode.value = 3;
+            g_Game.current->status.field.flags.unsigned_value =
+                (g_Game.current->status.field.flags.unsigned_value | 0x2);
             g_AreaWalkFlags |= 0x80;
             return;
         case_3:
             val0                                           = 2;
             g_Game.current->u.field.counter.unsigned_value = 2U;
             Script_Request(SELF(Actor)->direction);
-            SELF(Actor)->header.mode                          = 2;
-            SELF(Actor)->header.step                          = PARTY_MOVE_STEP_WALK_TRANSIT;
-            g_Game.current->u.field.mode.value                = 2;
-            g_Game.current->status.field.flags.unsigned_value = (g_Game.current->status.field.flags.unsigned_value | 0x2);
+            SELF(Actor)->header.mode           = 2;
+            SELF(Actor)->header.step           = PARTY_MOVE_STEP_WALK_TRANSIT;
+            g_Game.current->u.field.mode.value = 2;
+            g_Game.current->status.field.flags.unsigned_value =
+                (g_Game.current->status.field.flags.unsigned_value | 0x2);
             g_Game.walk_flags |= 0x100;
             return;
         case_5:

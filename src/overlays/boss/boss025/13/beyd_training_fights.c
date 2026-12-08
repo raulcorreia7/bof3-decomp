@@ -632,34 +632,52 @@ u16 g_BossBeydEnemyActions[4] = {0x0600, 0x0600, 0x0601, 0x0601};
 u16 g_BossZigSoundIds[4] = {0x0602, 0x0602, 0x0603, 0x0603};
 
 /* D_800C319C */
-Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript, Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
-                                   Boss_RunStep,         Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
+Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript,
+                                   Battle_EnemyDoNothing,
+                                   Battle_EnemyRequestStance,
+                                   Battle_EnemyUpdateIdle,
+                                   Battle_EnemyModeStartAction,
+                                   Battle_EnemyUpdateStrike,
+                                   Boss_RunStep,
+                                   Battle_EnemyUpdateCast,
+                                   Battle_EnemyUpdateAction,
+                                   Battle_EnemyRunEscapeStep,
+                                   Battle_EnemyDoNothing,
+                                   func_801E5288};
 
 /* D_800C31CC */
-Callback g_BossStepHandlers[6] = {Battle_EnemyEnterStep1, Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1, Battle_EnemyUpdateRecoil, Boss_StartDeath, Battle_EnemyRunHPChange};
+Callback g_BossStepHandlers[6] = {Battle_EnemyEnterStep1,   Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1,
+                                  Battle_EnemyUpdateRecoil, Boss_StartDeath,          Battle_EnemyRunHPChange};
 
 /* D_800C31E4 */
 Callback g_BossBeydEnemyScriptModeHandlers[3] = {Boss_BeydForceAttack, Boss_DoNothing, Boss_BeydShowActorEntry};
 
 /* D_800C31F0 */
-Callback g_BossBeydDuelModeHandlers[12] = {Boss_InitBeydDuelScript, Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
-                                           Boss_RunBeydDuelHitStep, Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
+Callback g_BossBeydDuelModeHandlers[12] = {
+    Boss_InitBeydDuelScript,     Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
+    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Boss_RunBeydDuelHitStep,   Battle_EnemyUpdateCast,
+    Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     func_801E5288};
 
 /* D_800C3220 */
-Callback g_BossBeydDuelHitStepHandlers[6] = {Battle_EnemyEnterStep1, Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1, Battle_EnemyUpdateRecoil, Boss_StartBeydDuelDeath, Battle_EnemyRunHPChange};
+Callback g_BossBeydDuelHitStepHandlers[6] = {Battle_EnemyEnterStep1,  Battle_EnemyUpdateDamage,
+                                             Battle_EnemyEnterStep1,  Battle_EnemyUpdateRecoil,
+                                             Boss_StartBeydDuelDeath, Battle_EnemyRunHPChange};
 
 /* D_800C3238 */
 Callback g_BossBeydDuelScriptHandlers[3] = {Boss_BeydSelectTarget, Boss_DoNothing_800C1D78, Boss_DoNothing_800C1D80};
 
 /* D_800C3244 */
-Callback g_BossZigModeHandlers[12] = {Boss_InitZigScript, Battle_EnemyDoNothing,  Boss_ZigPickEnemyScript,  Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Boss_RunZigStrikeStep,
-                                      Boss_RunZigHitStep, Battle_EnemyUpdateCast, Battle_EnemyUpdateAction, Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
+Callback g_BossZigModeHandlers[12] = {Boss_InitZigScript,        Battle_EnemyDoNothing,       Boss_ZigPickEnemyScript,
+                                      Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Boss_RunZigStrikeStep,
+                                      Boss_RunZigHitStep,        Battle_EnemyUpdateCast,      Battle_EnemyUpdateAction,
+                                      Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
 
 /* D_800C3274 */
 Callback g_BossZigStrikeStepHandlers[2] = {Boss_ZigWaitAttackSE, Boss_ZigApplyHit};
 
 /* D_800C327C */
-Callback g_BossZigHitStepHandlers[6] = {Battle_EnemyEnterStep1, Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1, Battle_EnemyUpdateRecoil, Boss_StartZigDeath, Battle_EnemyRunHPChange};
+Callback g_BossZigHitStepHandlers[6] = {Battle_EnemyEnterStep1,   Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1,
+                                        Battle_EnemyUpdateRecoil, Boss_StartZigDeath,       Battle_EnemyRunHPChange};
 
 /* D_800C3294 */
 Callback g_BossZigScriptHandlers[3]       = {Boss_ZigSelectTarget, Boss_MarkZigStruck, Boss_DoNothing_800C217C};

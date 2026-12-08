@@ -18,7 +18,8 @@ MATCH void BMagic_MeteorStrikeSlotUpdate(void) {
 }
 
 /* func_801EFDC8 */
-MATCH static void BMagic_MeteorStrikeFragmentUpdate(void){BMAGIC_DISPATCH_PROJECT_AND_DRAW(s_BMagicMeteorStrikeFragmentStepHandlers, BMagic_MeteorStrikeDrawFragment)}
+MATCH static void BMagic_MeteorStrikeFragmentUpdate(void){
+    BMAGIC_DISPATCH_PROJECT_AND_DRAW(s_BMagicMeteorStrikeFragmentStepHandlers, BMagic_MeteorStrikeDrawFragment)}
 
 /* Starts the meteor's arc. */
 /* func_801EFE48 */
@@ -101,14 +102,19 @@ MATCH static void BMagic_MeteorStrikeDrawFragment(void) {
     prim                         = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
     PSX_SET_SEMI_TRANSPARENT(prim);
-    setXY4(prim, SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(512), g_ScratchPad.cells.halves[0]), SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(512), g_ScratchPad.cells.halves[0]),
-           SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(1536), g_ScratchPad.cells.halves[0]), SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(1536), g_ScratchPad.cells.halves[0]),
-           SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(3584), g_ScratchPad.cells.halves[0]), SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(3584), g_ScratchPad.cells.halves[0]),
-           SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(2560), g_ScratchPad.cells.halves[0]), SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(2560), g_ScratchPad.cells.halves[0]));
+    setXY4(prim, SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(512), g_ScratchPad.cells.halves[0]),
+           SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(512), g_ScratchPad.cells.halves[0]),
+           SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(1536), g_ScratchPad.cells.halves[0]),
+           SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(1536), g_ScratchPad.cells.halves[0]),
+           SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(3584), g_ScratchPad.cells.halves[0]),
+           SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(3584), g_ScratchPad.cells.halves[0]),
+           SELF(PartyMember)->screen_x.value + FIXED_MUL(rcos(2560), g_ScratchPad.cells.halves[0]),
+           SELF(PartyMember)->screen_y.value + FIXED_MUL(rsin(2560), g_ScratchPad.cells.halves[0]));
     prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 832, 256);
     prim->clut  = GetClut(0, 482);
     setUVWH(prim, 0, 128, 32, 32);
-    setRGB0(prim, SELF(PartyMember)->tint.rgb.r + g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[5]);
+    setRGB0(prim, SELF(PartyMember)->tint.rgb.r + g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[5],
+            g_ScratchPad.cells.halves[5]);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_FT4));
 }
 
@@ -217,7 +223,8 @@ MATCH static void BMagic_MeteorStrikeDrawRing(void) {
         prim = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
                       &depth, &flag);
         setRGB0(prim, 1, 1, 1);
         setRGB1(prim, 1, 1, 1);
@@ -239,7 +246,8 @@ MATCH static void BMagic_MeteorStrikeDrawRing(void) {
 Callback g_BMagicEffectModeHandlers[1] = {BMagic_MeteorStrikeUpdate};
 
 /* D_801F0C44 */
-Callback g_BMagicMeteorStrikeStepHandlers[5] = {BMagic_MeteorStrikeStart, BMagic_MeteorStrikeFall, Effect_SwingCameraAngle, Effect_StartTint, BMagic_MeteorStrikeEnd};
+Callback g_BMagicMeteorStrikeStepHandlers[5] = {BMagic_MeteorStrikeStart, BMagic_MeteorStrikeFall,
+                                                Effect_SwingCameraAngle, Effect_StartTint, BMagic_MeteorStrikeEnd};
 
 /* D_801F0C58 */
 u8 g_BMagicMeteorStrikeFragmentTints[4] = {0x60, 0x40, 0x20, 0x10};
@@ -248,13 +256,16 @@ u8 g_BMagicMeteorStrikeFragmentTints[4] = {0x60, 0x40, 0x20, 0x10};
 u8 g_BMagicMeteorWaveTimers[4] = {0x20, 0x24, 0x28, 0x2C};
 
 /* D_801F0C60 */
-static Callback s_BMagicMeteorStrikeSlotModeHandlers[2] = {BMagic_MeteorStrikeFragmentUpdate, BMagic_MeteorStrikeRingUpdate};
+static Callback s_BMagicMeteorStrikeSlotModeHandlers[2] = {BMagic_MeteorStrikeFragmentUpdate,
+                                                           BMagic_MeteorStrikeRingUpdate};
 
 /* D_801F0C68 */
 static s32 s_BMagicMeteorStrikeFragmentRiseSpeeds[4] = {3145728, 4194304, 2097152, 5242880};
 
 /* D_801F0C78 */
-static Callback s_BMagicMeteorStrikeFragmentStepHandlers[3] = {BMagic_MeteorStrikeFragmentLaunch, BMagic_MeteorStrikeFragmentRise, BMagic_MeteorStrikeFragmentFall};
+static Callback s_BMagicMeteorStrikeFragmentStepHandlers[3] = {
+    BMagic_MeteorStrikeFragmentLaunch, BMagic_MeteorStrikeFragmentRise, BMagic_MeteorStrikeFragmentFall};
 
 /* D_801F0C84 */
-static Callback s_BMagicMeteorStrikeRingStepHandlers[3] = {BMagic_MeteorStrikeRingPlace, BMagic_MeteorStrikeRingRise, BMagic_MeteorStrikeRingFade};
+static Callback s_BMagicMeteorStrikeRingStepHandlers[3] = {BMagic_MeteorStrikeRingPlace, BMagic_MeteorStrikeRingRise,
+                                                           BMagic_MeteorStrikeRingFade};

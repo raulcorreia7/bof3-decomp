@@ -213,10 +213,12 @@ MATCH static void BMagic_DrawShrinkingRing(void) {
         PSX_SET_SEMI_TRANSPARENT(line);
         g_ScratchPad.cells.halves[4] = i << 7;
         setXY0(line, g_ScratchPad.cells.halves[0] + FIXED_MUL(rsin((s16)(i << 7)), g_ScratchPad.cells.halves[2]),
-               g_ScratchPad.cells.halves[1] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[4]), g_ScratchPad.cells.halves[2]));
+               g_ScratchPad.cells.halves[1] +
+                   FIXED_MUL(rcos(g_ScratchPad.cells.halves[4]), g_ScratchPad.cells.halves[2]));
         g_ScratchPad.cells.halves[4] = (i + 1) << 7;
-        line->x1                     = g_ScratchPad.cells.halves[0] + FIXED_MUL(rsin((s16)((i + 1) << 7)), g_ScratchPad.cells.halves[2]);
-        line->y1                     = g_ScratchPad.cells.halves[1] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[4]), g_ScratchPad.cells.halves[2]);
+        line->x1 = g_ScratchPad.cells.halves[0] + FIXED_MUL(rsin((s16)((i + 1) << 7)), g_ScratchPad.cells.halves[2]);
+        line->y1 =
+            g_ScratchPad.cells.halves[1] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[4]), g_ScratchPad.cells.halves[2]);
         setRGB0(line, g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[5]);
         GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(LINE_F2));
     }
@@ -225,7 +227,9 @@ MATCH static void BMagic_DrawShrinkingRing(void) {
 }
 
 /* D_801EEC10 */
-static const BMagicEnlightenRaysStepHandlers s_BMagicEnlightenRayStepHandlers = {{BMagic_EnlightenRaysPlace, Effect_CountUpTimersAndStep, Effect_HoldWaveStep, Effect_CountDownTimer}};
+static const BMagicEnlightenRaysStepHandlers s_BMagicEnlightenRayStepHandlers = {
+    {BMagic_EnlightenRaysPlace, Effect_CountUpTimersAndStep, Effect_HoldWaveStep, Effect_CountDownTimer}
+};
 
 /* D_801EFC6C */
 Callback g_BMagicEffectModeHandlers[2] = {BMagic_EnlightenRaysUpdate, BMagic_EnlightenRingUpdate};

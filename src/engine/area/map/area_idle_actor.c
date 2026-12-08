@@ -28,7 +28,8 @@ MATCH void Area_UpdateIdleActor(void) {
     Party_TickConfusion();
     func_801C329C();
     Party_FloorDamageUpdate();
-    if (!(Party_TestFloorDamageHeavy(0) & BYTE_MASK) && !(Party_TestFloorDamageMedium(0) & BYTE_MASK) && !(Party_StartCellWalk() & BYTE_MASK)) {
+    if (!(Party_TestFloorDamageHeavy(0) & BYTE_MASK) && !(Party_TestFloorDamageMedium(0) & BYTE_MASK) &&
+        !(Party_StartCellWalk() & BYTE_MASK)) {
         Actor_ClearVelocity();
         g_Game.current->u.field.counter.value = 3;
         Party_FollowerWalk();

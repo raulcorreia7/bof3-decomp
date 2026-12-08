@@ -50,7 +50,8 @@ static void BMagic_DrawRingQuads(void);
 static void BMagic_DrawRingTriangles(void);
 
 /* func_801EF374 */
-MATCH static void BMagic_RevivePillarUpdate(void){BMAGIC_DISPATCH_PROJECT_AND_DRAW(g_BMagicRevivePillarStepHandlers, BMagic_RevivePillarDraw)}
+MATCH static void BMagic_RevivePillarUpdate(void){
+    BMAGIC_DISPATCH_PROJECT_AND_DRAW(g_BMagicRevivePillarStepHandlers, BMagic_RevivePillarDraw)}
 
 /* func_801EF3F4 */
 MATCH static void BMagic_RevivePillarPlace(void) {
@@ -157,11 +158,12 @@ MATCH void BMagic_ReviveSparkLaunch(void) {
         if (SELF(PartyMember)->param.timer == 0) {
             SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0x01));
         }
-        SELF(PartyMember)->vars[0]     = 8;
-        angle                          = &g_ScratchPad.cells.halves[2];
-        phase                          = SELF(PartyMember)->param.timer & 0xF;
-        *angle                         = phase << 8;
-        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + rsin(phase << 8) * SELF(PartyMember)->vars[0];
+        SELF(PartyMember)->vars[0] = 8;
+        angle                      = &g_ScratchPad.cells.halves[2];
+        phase                      = SELF(PartyMember)->param.timer & 0xF;
+        *angle                     = phase << 8;
+        SELF(PartyMember)->pos.x.fixed =
+            g_BattleEffectBattler->pos.x.fixed + rsin(phase << 8) * SELF(PartyMember)->vars[0];
         SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + rcos(*angle) * SELF(PartyMember)->vars[0];
         SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + 0x800000;
         speed                          = (RANDOM_MASK(3) << 20) + 0x200000;
@@ -187,7 +189,8 @@ MATCH void BMagic_ReviveSparkLaunch(void) {
 Callback g_BMagicEffectModeHandlers[1] = {BMagic_RevivePillarUpdate};
 
 /* D_801F048C */
-Callback g_BMagicRevivePillarStepHandlers[4] = {BMagic_RevivePillarPlace, BMagic_RevivePillarSpawnSparks, Effect_CountDownAndStep, Effect_TickOnTimerZero};
+Callback g_BMagicRevivePillarStepHandlers[4] = {BMagic_RevivePillarPlace, BMagic_RevivePillarSpawnSparks,
+                                                Effect_CountDownAndStep, Effect_TickOnTimerZero};
 
 /* D_801F049C */
 static u8 s_BMagicReviveSparkCounts[8] = {0x10, 0x18, 0x00, 0x00, 0xEC, 0xF8, 0x1E, 0x80};

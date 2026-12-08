@@ -25,12 +25,12 @@ MATCH static void BMagic_WallOfFireInit(void) {
 
     SELF(PartyMember)->param.timer = 0;
     BMAGIC_CLEAR_EFFECTS(i);
-    actor                              = g_Battle.selected_actor;
-    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_WALL_OF_FIRE) & BYTE_MASK;
-    i                                  = 1;
-    dest                               = BATTLE_EFFECT_PALETTE_COLORS;
-    src                                = BATTLE_PALETTE_SOURCE_COLORS;
-    task                               = SELF(PartyMember);
+    actor = g_Battle.selected_actor;
+    slot  = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_WALL_OF_FIRE) & BYTE_MASK;
+    i     = 1;
+    dest  = BATTLE_EFFECT_PALETTE_COLORS;
+    src   = BATTLE_PALETTE_SOURCE_COLORS;
+    task  = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = BMAGIC_WALL_OF_FIRE_EFFECT_TARGET;
     g_BattleEffects[slot].target.party = task;
     g_BattleEffects[slot].pos.x.fixed  = actor->pos.x.fixed;
@@ -67,8 +67,9 @@ MATCH void BMagic_WallOfFireTargetSpawn(void) {
     for (i = 0; i < 3; i++) {
         effect_index = BMagic_AllocEffect();
         if (effect_index != GAME_NONE) {
-            work                                          = SELF(PartyMember);
-            BMAGIC_EFFECT_SLOTS[effect_index].header.mode = (i != 0) ? BMAGIC_WALL_OF_FIRE_SLOT_GLOW : BMAGIC_WALL_OF_FIRE_SLOT_FLAME;
+            work = SELF(PartyMember);
+            BMAGIC_EFFECT_SLOTS[effect_index].header.mode =
+                (i != 0) ? BMAGIC_WALL_OF_FIRE_SLOT_GLOW : BMAGIC_WALL_OF_FIRE_SLOT_FLAME;
             BMAGIC_EFFECT_SLOTS[effect_index].header.step = 0;
             BMAGIC_EFFECT_SLOTS[effect_index].param.timer = i;
             BMAGIC_EFFECT_SLOTS[effect_index].header.flags |= BMAGIC_EFFECT_IN_USE | ACTOR_FLAG_HIDDEN;

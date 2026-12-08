@@ -10,9 +10,11 @@ typedef struct BMagicGridActorStepHandlers {
 } BMagicGridActorStepHandlers;
 
 /* D_801EEC10 */
-static const BMagicGridActorStepHandlers s_BMagicPrismActorStepHandlers = {{BMagic_PrismActorShow, BMagic_PrismActorWait, Effect_End}};
-static Callback                          s_BMagicPrismWaveStepHandlers[];
-static Callback                          s_BMagicPrismFlashStepHandlers[];
+static const BMagicGridActorStepHandlers s_BMagicPrismActorStepHandlers = {
+    {BMagic_PrismActorShow, BMagic_PrismActorWait, Effect_End}
+};
+static Callback s_BMagicPrismWaveStepHandlers[];
+static Callback s_BMagicPrismFlashStepHandlers[];
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
@@ -70,7 +72,8 @@ MATCH void BMagic_PrismEnd(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EF03C */
-MATCH static void BMagic_PrismActorUpdate(void){BMAGIC_DISPATCH_STEPS_GRID_IF_ALIVE(BMagicGridActorStepHandlers, s_BMagicPrismActorStepHandlers)}
+MATCH static void BMagic_PrismActorUpdate(void){
+    BMAGIC_DISPATCH_STEPS_GRID_IF_ALIVE(BMagicGridActorStepHandlers, s_BMagicPrismActorStepHandlers)}
 
 /* func_801EF0C0 */
 MATCH void BMagic_PrismActorShow(void) {
@@ -177,7 +180,8 @@ MATCH void BMagic_PrismDrawWave(void) {
 }
 
 /* func_801EF7F8 */
-MATCH static void BMagic_PrismFlashUpdate(void){BMAGIC_DISPATCH_AND_CALL_RUNNING(s_BMagicPrismFlashStepHandlers, BMagic_PrismDrawFlash)}
+MATCH static void BMagic_PrismFlashUpdate(void){
+    BMAGIC_DISPATCH_AND_CALL_RUNNING(s_BMagicPrismFlashStepHandlers, BMagic_PrismDrawFlash)}
 
 /* func_801EF870 */
 MATCH static void BMagic_PrismFlashWait(void) {
@@ -213,6 +217,8 @@ MATCH static void BMagic_PrismDrawFlash(void) {
 Callback g_BMagicEffectModeHandlers[3] = {BMagic_PrismActorUpdate, BMagic_PrismWaveUpdate, BMagic_PrismFlashUpdate};
 
 /* D_801EFAA8 */
-static Callback s_BMagicPrismWaveStepHandlers[4]  = {BMagic_PrismWaveStart, Effect_CountUpAndStep, Effect_CountDownAndStep, Effect_TickOnTimerZero};
+static Callback s_BMagicPrismWaveStepHandlers[4]  = {BMagic_PrismWaveStart, Effect_CountUpAndStep,
+                                                     Effect_CountDownAndStep, Effect_TickOnTimerZero};
 /* D_801EFAB8 */
-static Callback s_BMagicPrismFlashStepHandlers[3] = {BMagic_PrismFlashWait, Effect_CountUpByTwoAndStep, Effect_TickOnTimerZero_801EF914};
+static Callback s_BMagicPrismFlashStepHandlers[3] = {BMagic_PrismFlashWait, Effect_CountUpByTwoAndStep,
+                                                     Effect_TickOnTimerZero_801EF914};

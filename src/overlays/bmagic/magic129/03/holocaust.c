@@ -91,19 +91,22 @@ MATCH static void BMagic_HolocaustBeamAim(void) {
         }
         SELF(PartyMember)->pos.x.fixed += TO_COORD(1);
         Battle_ProjectRange();
-        D_1F800008[2]                  = SELF(PartyMember)->screen_x.value;
-        D_1F800008[3]                  = SELF(PartyMember)->screen_y.value;
-        SELF(PartyMember)->pos.x.fixed = g_BattleEnemyBattlers[g_Battle.active_battler - BATTLE_PARTY_CHARACTERS_COUNT].pos.x.fixed;
-        SELF(PartyMember)->pos.y.fixed = g_BattleEnemyBattlers[g_Battle.active_battler - BATTLE_PARTY_CHARACTERS_COUNT].pos.y.fixed;
-        SELF(PartyMember)->pos.z.fixed = g_BattleEnemyBattlers[g_Battle.active_battler - BATTLE_PARTY_CHARACTERS_COUNT].pos.z.fixed;
+        D_1F800008[2] = SELF(PartyMember)->screen_x.value;
+        D_1F800008[3] = SELF(PartyMember)->screen_y.value;
+        SELF(PartyMember)->pos.x.fixed =
+            g_BattleEnemyBattlers[g_Battle.active_battler - BATTLE_PARTY_CHARACTERS_COUNT].pos.x.fixed;
+        SELF(PartyMember)->pos.y.fixed =
+            g_BattleEnemyBattlers[g_Battle.active_battler - BATTLE_PARTY_CHARACTERS_COUNT].pos.y.fixed;
+        SELF(PartyMember)->pos.z.fixed =
+            g_BattleEnemyBattlers[g_Battle.active_battler - BATTLE_PARTY_CHARACTERS_COUNT].pos.z.fixed;
         SELF(PartyMember)->pos.x.fixed -= TO_COORD(1);
         SELF(PartyMember)->pos.z.fixed += TO_COORD(0x360);
         Battle_ProjectRange();
-        D_1F800008[0]                 = SELF(PartyMember)->screen_x.value;
-        D_1F800008[1]                 = SELF(PartyMember)->screen_y.value;
-        SELF(PartyMember)->vars[0]    = (D_1F800008[2] - D_1F800008[0]) / 16;
-        SELF(PartyMember)->vars[1]    = (D_1F800008[3] - D_1F800008[1]) / 16;
-        SELF(PartyMember)->vars[2]    = ratan2(D_1F800008[2] - D_1F800008[0], D_1F800008[3] - D_1F800008[1]) & ANGLE_MASK;
+        D_1F800008[0]              = SELF(PartyMember)->screen_x.value;
+        D_1F800008[1]              = SELF(PartyMember)->screen_y.value;
+        SELF(PartyMember)->vars[0] = (D_1F800008[2] - D_1F800008[0]) / 16;
+        SELF(PartyMember)->vars[1] = (D_1F800008[3] - D_1F800008[1]) / 16;
+        SELF(PartyMember)->vars[2] = ratan2(D_1F800008[2] - D_1F800008[0], D_1F800008[3] - D_1F800008[1]) & ANGLE_MASK;
         SELF(PartyMember)->tint.rgb.r = 0x10;
         SELF(PartyMember)->arg.count  = 0x96;
         SELF(PartyMember)->timer      = 0;
@@ -190,7 +193,9 @@ MATCH static void BMagic_HolocaustBeamDraw(void) {
         g_ScratchPad.cells.halves[4] += FIXED_MUL(rsin(angle), sway);
         g_ScratchPad.cells.halves[5] += FIXED_MUL(rcos(angle), sway);
         g_ScratchPad.cells.halves[2] = g_ScratchPad.cells.halves[3];
-        g_ScratchPad.cells.halves[3] = ratan2(g_ScratchPad.cells.halves[6] - g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[7] - g_ScratchPad.cells.halves[5]) & ANGLE_MASK;
+        g_ScratchPad.cells.halves[3] = ratan2(g_ScratchPad.cells.halves[6] - g_ScratchPad.cells.halves[4],
+                                              g_ScratchPad.cells.halves[7] - g_ScratchPad.cells.halves[5]) &
+                                       ANGLE_MASK;
         prim                         = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
@@ -222,7 +227,8 @@ MATCH static void BMagic_HolocaustBeamDraw(void) {
         sway     = (g_ScratchPad.cells.halves[2] + ANGLE_90) & ANGLE_MASK;
         prim->x1 = g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(sway), g_ScratchPad.cells.halves[0]);
         prim->y1 = g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(sway), g_ScratchPad.cells.halves[0]);
-        setXY0(prim, g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(sway), 8), g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(sway), 8));
+        setXY0(prim, g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(sway), 8),
+               g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(sway), 8));
         sway     = (g_ScratchPad.cells.halves[3] + ANGLE_90) & ANGLE_MASK;
         prim->x3 = g_ScratchPad.cells.halves[4] + FIXED_MUL(rsin(sway), g_ScratchPad.cells.halves[1]);
         prim->y3 = g_ScratchPad.cells.halves[5] + FIXED_MUL(rcos(sway), g_ScratchPad.cells.halves[1]);
@@ -245,7 +251,8 @@ MATCH static void BMagic_HolocaustBeamDraw(void) {
         SetPolyG4(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
         sway = (g_ScratchPad.cells.halves[2] - ANGLE_90) & ANGLE_MASK;
-        setXY0(prim, g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(sway), 8), g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(sway), 8));
+        setXY0(prim, g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(sway), 8),
+               g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(sway), 8));
         sway     = (g_ScratchPad.cells.halves[3] - ANGLE_90) & ANGLE_MASK;
         prim->x2 = g_ScratchPad.cells.halves[4] + FIXED_MUL(rsin(sway), 8);
         prim->y2 = g_ScratchPad.cells.halves[5] + FIXED_MUL(rcos(sway), 8);
@@ -270,8 +277,10 @@ MATCH static void BMagic_HolocaustBeamDraw(void) {
         SetPolyG4(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
         sway = (g_ScratchPad.cells.halves[2] - ANGLE_90) & ANGLE_MASK;
-        setXY2(prim, g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(sway), g_ScratchPad.cells.halves[0]), g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(sway), g_ScratchPad.cells.halves[0]),
-               g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(sway), 8), g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(sway), 8));
+        setXY2(prim, g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(sway), g_ScratchPad.cells.halves[0]),
+               g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(sway), g_ScratchPad.cells.halves[0]),
+               g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(sway), 8),
+               g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(sway), 8));
         sway     = (g_ScratchPad.cells.halves[3] - ANGLE_90) & ANGLE_MASK;
         prim->x2 = g_ScratchPad.cells.halves[4] + FIXED_MUL(rsin(sway), g_ScratchPad.cells.halves[1]);
         prim->y2 = g_ScratchPad.cells.halves[5] + FIXED_MUL(rcos(sway), g_ScratchPad.cells.halves[1]);
@@ -391,7 +400,8 @@ MATCH static void BMagic_HolocaustSparkDraw(void) {
         prim = GFX_CURSOR(POLY_G3);
         SetPolyG3(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
-        setXY3(prim, SELF(PartyMember)->screen_x.value, SELF(PartyMember)->screen_y.value, edge->vx, edge->vy, edge->vx = SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 9), radius),
+        setXY3(prim, SELF(PartyMember)->screen_x.value, SELF(PartyMember)->screen_y.value, edge->vx, edge->vy,
+               edge->vx = SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 9), radius),
                edge->vy = SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 9), radius));
         setRGB0(prim, r, g, b);
         setRGB1(prim, 1, 1, 1);
@@ -409,14 +419,18 @@ MATCH static void BMagic_HolocaustSparkDraw(void) {
 #include "overlays/bmagic/shared/Actor_Clear.inc.c"
 
 /* D_801EEC04 */
-static const BMagicHolocaustStepHandlers s_BMagicHolocaustStepHandlers = {{BMagic_HolocaustStart, Effect_RequestTargetOnTimerZero, Effect_MarkDamagedOnZeroTick}};
+static const BMagicHolocaustStepHandlers s_BMagicHolocaustStepHandlers = {
+    {BMagic_HolocaustStart, Effect_RequestTargetOnTimerZero, Effect_MarkDamagedOnZeroTick}
+};
 
 /* D_801F05B4 */
 Callback g_BMagicEffectModeHandlers[1] = {BMagic_HolocaustBeamUpdate};
 
 /* D_801F05B8 */
-static Callback s_BMagicHolocaustBeamStepHandlers[8] = {BMagic_HolocaustBeamAim,     Effect_CountUpTimerByTwoAndStep, BMagic_HolocaustBeamSpawnSparks, BMagic_HolocaustBeamEnd,
-                                                        BMagic_HolocaustSparkUpdate, BMagic_HolocaustSparkPlace,      BMagic_HolocaustSparkRise,       BMagic_HolocaustSparkEnd};
+static Callback s_BMagicHolocaustBeamStepHandlers[8] = {
+    BMagic_HolocaustBeamAim,   Effect_CountUpTimerByTwoAndStep, BMagic_HolocaustBeamSpawnSparks,
+    BMagic_HolocaustBeamEnd,   BMagic_HolocaustSparkUpdate,     BMagic_HolocaustSparkPlace,
+    BMagic_HolocaustSparkRise, BMagic_HolocaustSparkEnd};
 
 /* D_801F05D8 */
 BattleEffect g_BMagicHolocaustEffects[64] = {0};

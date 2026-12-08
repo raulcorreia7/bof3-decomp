@@ -118,12 +118,12 @@ def test_a_split_asm_source_absent_from_the_link_map_has_no_unit(
     split.mkdir(parents=True)
     (split / "func_801F3328.s").write_text("")
     (split / "func_801F3329.s").write_text("")
-    link_map = tmp_path / "build/meson" / f"{target.replace('/', '+')}.map"
+    link_map = tmp_path / "build/cmake" / f"{target.replace('/', '+')}.map"
     link_map.parent.mkdir(parents=True)
     link_map.write_text("LOAD asm+emi+world04+area176+13+func_801F3329.s.o\n")
     project = SimpleNamespace(
         root=tmp_path,
-        build_dir=tmp_path / "build/meson",
+        build_dir=tmp_path / "build/cmake",
         func_address=objdiff_config.FUNC_ADDRESS,
         assemble=lambda sources, output: output,
     )

@@ -90,4 +90,6 @@ MATCH static void Effect_PlayOnce_801EF344(void) {
 }
 
 /* D_801EEC14 */
-static const BMagicRestFadeStepHandlers g_BMagicRestTintStepHandlers = {{Effect_StartPaletteFade, BMagic_RestDarken, BMagic_RestLighten, Effect_PlayOnce_801EF344}};
+static const BMagicRestFadeStepHandlers g_BMagicRestTintStepHandlers = {
+    {Effect_StartPaletteFade, BMagic_RestDarken, BMagic_RestLighten, Effect_PlayOnce_801EF344}
+};

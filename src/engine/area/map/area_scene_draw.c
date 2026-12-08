@@ -145,8 +145,10 @@ MATCH void Area_DrawGridActors(void) {
                     a2 = OBJ(scan);
                     a3 = OBJ(scan - 1);
                     if ((*(u16*)(a2 + 0x32) < *(u16*)(a3 + 0x32)) ||
-                        ((*(u16*)(a2 + 0x32) == *(u16*)(a3 + 0x32)) && ((sum_a = *(s32*)(a2 + 0x34) + *(s32*)(a2 + 0x38), sum_b = *(s32*)(a3 + 0x34) + *(s32*)(a3 + 0x38), (sum_a < sum_b)) ||
-                                                                        ((sum_a == sum_b) && (*(s32*)(a2 + 0x3C) < *(s32*)(a3 + 0x3C)))))) {
+                        ((*(u16*)(a2 + 0x32) == *(u16*)(a3 + 0x32)) &&
+                         ((sum_a = *(s32*)(a2 + 0x34) + *(s32*)(a2 + 0x38),
+                           sum_b = *(s32*)(a3 + 0x34) + *(s32*)(a3 + 0x38), (sum_a < sum_b)) ||
+                          ((sum_a == sum_b) && (*(s32*)(a2 + 0x3C) < *(s32*)(a3 + 0x3C)))))) {
                         Area_SwapGridActors(scan, (u8)(actor - 1));
                     }
                     actor -= 1;
@@ -178,24 +180,31 @@ MATCH void Area_DrawGridActors(void) {
         layer = scene;
 #ifdef AVOID_UB
         /* Retail reads OBJ_KEY(actor) and g_AreaCellPackets[packet_index] before checking their counts. */
-        while (((actor < g_AreaGridActorCount) && ((OBJ_KEY(actor) >> 8) == layer)) || ((packet_index < g_AreaCellPacketCount) && ((g_AreaCellPackets[packet_index] >> 0x18) == layer)))
+        while (((actor < g_AreaGridActorCount) && ((OBJ_KEY(actor) >> 8) == layer)) ||
+               ((packet_index < g_AreaCellPacketCount) && ((g_AreaCellPackets[packet_index] >> 0x18) == layer)))
 #else
-        while ((((OBJ_KEY(actor) >> 8) == layer) && (actor < g_AreaGridActorCount)) || (((g_AreaCellPackets[packet_index] >> 0x18) == layer) && (packet_index < g_AreaCellPacketCount)))
+        while ((((OBJ_KEY(actor) >> 8) == layer) && (actor < g_AreaGridActorCount)) ||
+               (((g_AreaCellPackets[packet_index] >> 0x18) == layer) && (packet_index < g_AreaCellPacketCount)))
 #endif
         {
 #ifdef AVOID_UB
             /* Retail reads g_AreaCellPackets[packet_index] and OBJ_KEY(actor) unconditionally even at their counts. */
             if ((packet_index < g_AreaCellPacketCount) &&
-                ((actor == g_AreaGridActorCount) || (((g_AreaCellPackets[packet_index] >> 0x18) == layer) && (OBJ_KEY(actor) >= (g_AreaCellPackets[packet_index] >> 0x10)))))
+                ((actor == g_AreaGridActorCount) || (((g_AreaCellPackets[packet_index] >> 0x18) == layer) &&
+                                                     (OBJ_KEY(actor) >= (g_AreaCellPackets[packet_index] >> 0x10)))))
 #else
             word = g_AreaCellPackets[packet_index];
-            if ((((word >> 0x18) == layer) && (packet_index < g_AreaCellPacketCount) && (OBJ_KEY(actor) >= (word >> 0x10))) || (actor == g_AreaGridActorCount))
+            if ((((word >> 0x18) == layer) && (packet_index < g_AreaCellPacketCount) &&
+                 (OBJ_KEY(actor) >= (word >> 0x10))) ||
+                (actor == g_AreaGridActorCount))
 #endif
             {
                 if (g_AreaDrawFlags & AREA_DRAW_CELL_LAYERS) {
                     cell = packet_index;
-                    CatPrim(g_GfxOTHeads[g_AreaDrawMode], &g_AreaCellPrims[g_AreaCellPackets[cell] & 0xFFF][g_GfxBufferIndex]);
-                    g_GfxOTHeads[g_AreaDrawMode] = (u32*)&g_AreaCellPrims[g_AreaCellPackets[cell] & 0xFFF][g_GfxBufferIndex];
+                    CatPrim(g_GfxOTHeads[g_AreaDrawMode],
+                            &g_AreaCellPrims[g_AreaCellPackets[cell] & 0xFFF][g_GfxBufferIndex]);
+                    g_GfxOTHeads[g_AreaDrawMode] =
+                        (u32*)&g_AreaCellPrims[g_AreaCellPackets[cell] & 0xFFF][g_GfxBufferIndex];
                 }
                 packet_index += 1;
             }
@@ -204,7 +213,8 @@ MATCH void Area_DrawGridActors(void) {
             packet    = packet_index;
             rows      = 0;
             actor_key = (actor < g_AreaGridActorCount) ? OBJ_KEY(actor) : 0;
-            while ((actor < g_AreaGridActorCount) && ((packet == g_AreaCellPacketCount) || (OBJ_KEY(actor) < (u16)(g_AreaCellPackets[packet] >> 16))))
+            while ((actor < g_AreaGridActorCount) &&
+                   ((packet == g_AreaCellPacketCount) || (OBJ_KEY(actor) < (u16)(g_AreaCellPackets[packet] >> 16))))
 #else
             actor_key   = OBJ_KEY(actor);
             packet      = packet_index;

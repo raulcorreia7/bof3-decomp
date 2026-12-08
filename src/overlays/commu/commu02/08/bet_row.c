@@ -41,7 +41,8 @@ MATCH void FairyCasino_HighLowEditBet(void) {
         }
     }
 
-    price         = (s8)g_ScratchPad.cells.bytes[2] * 100 + (s8)g_ScratchPad.cells.bytes[1] * 10 + (s8)g_ScratchPad.cells.bytes[0];
+    price =
+        (s8)g_ScratchPad.cells.bytes[2] * 100 + (s8)g_ScratchPad.cells.bytes[1] * 10 + (s8)g_ScratchPad.cells.bytes[0];
     g_CasinoStake = price;
     clamped       = price < 0 ? 0 : price > 100 ? 100 : price;
     g_CasinoStake = clamped;

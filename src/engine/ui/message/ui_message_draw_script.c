@@ -123,10 +123,12 @@ MATCH void UI_MessageDrawScript(void) {
                         if (state->flags & FRONTEND_FLAG_REQUEST_PENDING) {
                             UI_TextDrawGlyph(color, p);
                         } else {
-                            UI_TextDraw(state->x + state->dx, state->y + state->dy, (color + state->palette * 0x10) & BYTE_MASK, 1, p);
+                            UI_TextDraw(state->x + state->dx, state->y + state->dy,
+                                        (color + state->palette * 0x10) & BYTE_MASK, 1, p);
                         }
                     } else {
-                        UI_TextDraw(((s16*)cursor)[0], ((s16*)cursor)[1], (color + ((u8*)cursor)[-4] * 0x10) & BYTE_MASK, 1, p);
+                        UI_TextDraw(((s16*)cursor)[0], ((s16*)cursor)[1],
+                                    (color + ((u8*)cursor)[-4] * 0x10) & BYTE_MASK, 1, p);
                     }
                     if (*p == STRING_SKIP || *p == STRING_SKIP_ALT || *p == STRING_NUM) {
                         p++;

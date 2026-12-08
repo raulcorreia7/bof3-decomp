@@ -120,7 +120,7 @@ To convert an image:
    wrapper and delete the wrapper, then replace those rows by the one row at the first offset. A
    per-unit switch (`FAKE_DECL_SELF_VOLATILE`) applies to the whole unit, so every function of the
    run must take it or none.
-3. Run `meson setup --reconfigure build/meson`, then `ninja -C build/meson check-<image>` and the
+3. Run `cmake -G Ninja -B build/cmake -S .`, then `cmake --build build/cmake --target check-<image>` and the
    full `pre-push`.
 
 A run that holds a proven object edge is several units, one `c` row each (`plchar_turn_script`,

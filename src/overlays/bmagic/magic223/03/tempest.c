@@ -121,7 +121,8 @@ MATCH static void BMagic_TempestFlashDraw(void) {
     dark                        = &g_ScratchPad.cells.words[2];
     *dark                       = SELF(PartyMember)->arg.count;
     g_ScratchPad.cells.words[3] = SELF(PartyMember)->arg.count * 8;
-    setRGB0(prim, prim->r3 = g_ScratchPad.cells.words[3], prim->g3 = g_ScratchPad.cells.words[3], prim->b3 = g_ScratchPad.cells.words[3]);
+    setRGB0(prim, prim->r3 = g_ScratchPad.cells.words[3], prim->g3 = g_ScratchPad.cells.words[3],
+            prim->b3 = g_ScratchPad.cells.words[3]);
     setRGB1(prim, prim->r2 = *dark, prim->g2 = *dark, prim->b2 = *dark);
     GFX_AddPrim(BMAGIC_LAYER_FOREGROUND, sizeof(POLY_G4));
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 256);
@@ -134,7 +135,8 @@ MATCH void BMagic_TempestGustUpdate(void) {
 }
 
 /* func_801EF404 */
-MATCH void BMagic_TempestGustStep(void){BMAGIC_DISPATCH_AND_CALL_RUNNING(g_BMagicTempestGustStepHandlers, BMagic_TempestGustDraw)}
+MATCH void BMagic_TempestGustStep(void){
+    BMAGIC_DISPATCH_AND_CALL_RUNNING(g_BMagicTempestGustStepHandlers, BMagic_TempestGustDraw)}
 
 /* func_801EF47C */
 MATCH void BMagic_TempestGustLaunch(void) {
@@ -209,21 +211,29 @@ MATCH static void BMagic_TempestGustDraw(void) {
     SetPolyFT4(prim);
     PSX_SET_SEMI_TRANSPARENT(prim);
     g_ScratchPad.cells.words[1] = SELF(PartyMember)->vars[2] + 0xF78;
-    setXY0(prim, SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(g_ScratchPad.cells.words[1]), g_ScratchPad.cells.words[0]),
-           SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(g_ScratchPad.cells.words[1]), g_ScratchPad.cells.words[0]));
+    setXY0(
+        prim,
+        SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(g_ScratchPad.cells.words[1]), g_ScratchPad.cells.words[0]),
+        SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(g_ScratchPad.cells.words[1]), g_ScratchPad.cells.words[0]));
     g_ScratchPad.cells.words[1] = SELF(PartyMember)->vars[2] + 0x888;
-    prim->x1                    = SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(g_ScratchPad.cells.words[1]), g_ScratchPad.cells.words[0]);
-    prim->y1                    = SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(g_ScratchPad.cells.words[1]), g_ScratchPad.cells.words[0]);
+    prim->x1 =
+        SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(g_ScratchPad.cells.words[1]), g_ScratchPad.cells.words[0]);
+    prim->y1 =
+        SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(g_ScratchPad.cells.words[1]), g_ScratchPad.cells.words[0]);
     g_ScratchPad.cells.words[1] = SELF(PartyMember)->vars[2] + 0x88;
-    prim->x2                    = SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(g_ScratchPad.cells.words[1]), g_ScratchPad.cells.words[0]);
-    prim->y2                    = SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(g_ScratchPad.cells.words[1]), g_ScratchPad.cells.words[0]);
+    prim->x2 =
+        SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(g_ScratchPad.cells.words[1]), g_ScratchPad.cells.words[0]);
+    prim->y2 =
+        SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(g_ScratchPad.cells.words[1]), g_ScratchPad.cells.words[0]);
     g_ScratchPad.cells.words[1] = SELF(PartyMember)->vars[2] + 0x773;
-    prim->x3                    = SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(g_ScratchPad.cells.words[1]), g_ScratchPad.cells.words[0]);
-    prim->y3                    = SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(g_ScratchPad.cells.words[1]), g_ScratchPad.cells.words[0]);
-    prim->tpage                 = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 832, 256);
-    prim->clut                  = GetClut(SELF(PartyMember)->param.timer, 506);
-    setUV4(prim, 8, (SELF(PartyMember)->arg.count & 3) * 32 + 8, 0x98, (SELF(PartyMember)->arg.count & 3) * 32 + 8, 8, (SELF(PartyMember)->arg.count & 3) * 32 + 0x28, 0x98,
-           (SELF(PartyMember)->arg.count & 3) * 32 + 0x28);
+    prim->x3 =
+        SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(g_ScratchPad.cells.words[1]), g_ScratchPad.cells.words[0]);
+    prim->y3 =
+        SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(g_ScratchPad.cells.words[1]), g_ScratchPad.cells.words[0]);
+    prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 832, 256);
+    prim->clut  = GetClut(SELF(PartyMember)->param.timer, 506);
+    setUV4(prim, 8, (SELF(PartyMember)->arg.count & 3) * 32 + 8, 0x98, (SELF(PartyMember)->arg.count & 3) * 32 + 8, 8,
+           (SELF(PartyMember)->arg.count & 3) * 32 + 0x28, 0x98, (SELF(PartyMember)->arg.count & 3) * 32 + 0x28);
     setRGB0(prim, g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2]);
     GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(POLY_FT4));
 }
@@ -236,4 +246,5 @@ MATCH static void BMagic_TempestGustDraw(void) {
 #include "overlays/bmagic/shared/Actor_Clear.inc.c"
 
 /* D_801EFC2C */
-Callback g_BMagicEffectModeHandlers[5] = {BMagic_TempestFlashUpdate, Effect_ArmCounterNextStep, Effect_CountUpAndStep, Effect_StepWhileTickUnderTwo, Effect_TickOnTimerZero};
+Callback g_BMagicEffectModeHandlers[5] = {BMagic_TempestFlashUpdate, Effect_ArmCounterNextStep, Effect_CountUpAndStep,
+                                          Effect_StepWhileTickUnderTwo, Effect_TickOnTimerZero};

@@ -139,8 +139,8 @@ def _cli() -> str:
 
 
 def archive_file(path: str) -> Path:
-    """The packed archive of the disc file ``path``, as Meson names it."""
-    return ROOT / "build/meson" / ("archive+" + path.replace("/", "+"))
+    """The packed archive of the disc file ``path``, as CMake names it."""
+    return ROOT / "build/cmake" / ("archive+" + path.replace("/", "+"))
 
 
 def pack(args: argparse.Namespace) -> int:
@@ -175,7 +175,7 @@ def rebuild(args: argparse.Namespace) -> int:
     for target, manifest in load_target_manifests(ROOT).items():
         if manifest.type == "executable":
             executables[manifest.disc_id] = (
-                ROOT / "build/meson" / (target.replace("/", "+") + ".bin")
+                ROOT / "build/cmake" / (target.replace("/", "+") + ".bin")
             )
     files = []
     for entry in data["iso"]["files"]:
@@ -184,7 +184,9 @@ def rebuild(args: argparse.Namespace) -> int:
         if image is None:
             continue
         if not image.is_file():
-            sys.exit(f"disc: {image.relative_to(ROOT)} is missing; run meson compile")
+            sys.exit(
+                f"disc: {image.relative_to(ROOT)} is missing; run cmake --build build/cmake"
+            )
         files.append(f"{path}={image}")
     patched = out / "disc"
     subprocess.run(

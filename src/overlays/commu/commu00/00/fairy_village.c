@@ -227,7 +227,8 @@ MATCH static void Fairy_RaiseType4SubtypeLevel(void) {
                 room_next  = room + 1;
                 weight_off = 0;
                 for (rec_off = 0; rec_off < 480; rec_off += 8) {
-                    if (((u8*)g_SaveData.fairy_jobs)[rec_off] != 0 && ((u8*)g_SaveData.fairy_jobs)[rec_off + 1] == room_next) {
+                    if (((u8*)g_SaveData.fairy_jobs)[rec_off] != 0 &&
+                        ((u8*)g_SaveData.fairy_jobs)[rec_off + 1] == room_next) {
                         count += 1;
                         total += D_801F2708[weight_off];
                     }
@@ -274,7 +275,8 @@ MATCH static void Fairy_RaiseType4BaseLevel(void) {
                 off   = 0;
                 inner = 0;
                 do {
-                    if ((((u8*)g_SaveData.fairy_jobs)[inner] != 0) && (((u8*)g_SaveData.fairy_jobs)[inner + 1] == next)) {
+                    if ((((u8*)g_SaveData.fairy_jobs)[inner] != 0) &&
+                        (((u8*)g_SaveData.fairy_jobs)[inner + 1] == next)) {
                         count += 1;
                         sum += D_801F2708[off];
                     }
@@ -336,7 +338,8 @@ MATCH void Fairy_ProgressType5Rooms(void) {
             } else if (current_progress < 11) {
                 record_group_number = group_number;
                 for (job = 0; job < FAIRY_JOB_COUNT; job++) {
-                    if (g_SaveData.fairy_jobs[job].active != 0 && g_SaveData.fairy_jobs[job].type == record_group_number) {
+                    if (g_SaveData.fairy_jobs[job].active != 0 &&
+                        g_SaveData.fairy_jobs[job].type == record_group_number) {
                         active_job_count += 1;
                         weighted_progress += D_801F24FC_Data.fairies[job].stats[2];
                     }
@@ -361,7 +364,8 @@ MATCH void Fairy_ProgressType5Rooms(void) {
                         *(u32*)((u8*)&D_801457AC + group_byte_offset) = *battle_count_ptr;
                         D_80145E60[queue_offset]                      = 0;
                         while (queue_record_index < FAIRY_VILLAGE_COUNT) {
-                            if (g_SaveData.fairy_jobs[queue_record_index].active != 0 && g_SaveData.fairy_jobs[queue_record_index].type == queue_group_number) {
+                            if (g_SaveData.fairy_jobs[queue_record_index].active != 0 &&
+                                g_SaveData.fairy_jobs[queue_record_index].type == queue_group_number) {
                                 break;
                             }
                             queue_record_index += 1;
@@ -506,7 +510,8 @@ MATCH static void Fairy_QueueCopyJobs(void) {
                 g_SaveData.fairy_jobs[job].copy_slot_state |= 0x30;
                 goto queue;
             }
-            value = D_801F24FC_Data.copy_class[type_index][2] + (D_801F24FC_Data.copy_class[type_index][2] * g_Fairies[job][8]) / 20;
+            value = D_801F24FC_Data.copy_class[type_index][2] +
+                    (D_801F24FC_Data.copy_class[type_index][2] * g_Fairies[job][8]) / 20;
             if (value >= 0) {
                 clamped = value;
                 if (value >= 0x65) {
@@ -581,7 +586,8 @@ MATCH static s32 Fairy_ProgressType11Rooms(void) {
             } else if (current_progress < (&D_801F2560)[D_801455C4]) {
                 record_group_number = group_number;
                 for (job = 0; job < FAIRY_JOB_COUNT; job++) {
-                    if (g_SaveData.fairy_jobs[job].active != 0 && g_SaveData.fairy_jobs[job].type == record_group_number) {
+                    if (g_SaveData.fairy_jobs[job].active != 0 &&
+                        g_SaveData.fairy_jobs[job].type == record_group_number) {
                         active_record_count += 1;
                     }
                 }
@@ -603,7 +609,8 @@ MATCH static s32 Fairy_ProgressType11Rooms(void) {
                         queue_offset                                  = progress_or_queue_count * 2;
                         D_80145E60[queue_offset]                      = 1;
                     scan_queue:
-                        if (((u8*)g_SaveData.fairy_jobs)[queue_scan_offset] == 0 || ((u8*)g_SaveData.fairy_jobs)[queue_scan_offset + 1] != queue_group_number) {
+                        if (((u8*)g_SaveData.fairy_jobs)[queue_scan_offset] == 0 ||
+                            ((u8*)g_SaveData.fairy_jobs)[queue_scan_offset + 1] != queue_group_number) {
                             queue_record_index += 1;
                             queue_scan_offset += 8;
                             if (queue_record_index < FAIRY_VILLAGE_COUNT) {

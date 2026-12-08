@@ -134,7 +134,8 @@ MATCH void Scene_RunAngelTower(void) {
             break;
         case 20:
             SYS_SetFlag(g_SceneFlags, 9);
-            Game_RequestAreaChange(AREA_ID_ANGEL_TOWER_GARR_FIGHT, 0x258000, 0x410000, AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
+            Game_RequestAreaChange(AREA_ID_ANGEL_TOWER_GARR_FIGHT, 0x258000, 0x410000,
+                                   AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
             g_GameRequestType        = UI_MODE_SLOW_FADE_IN;
             g_GameEntryMode          = UI_MODE_SLOW_FADE_OUT;
             g_ScenarioState.sub_step = 21;
@@ -492,13 +493,15 @@ MATCH static SpawnedActor* Scene_SpawnTowerEffect(u8 mode) {
 
 /* func_801FD67C */
 MATCH s8 Scene_CheckAngelStep(s32 x, s32 y) {
-    if ((g_GameArea.area_id == AREA_ID_URKAN_TAPA) && (SYS_TestFlag(g_SceneFlags, 4) != 0) && (SYS_TestFlag(g_SceneFlags, 7) == 0) && (x == 0x348000) && ((u32)(FIX_INT(y) - 0x13) < 4U)) {
+    if ((g_GameArea.area_id == AREA_ID_URKAN_TAPA) && (SYS_TestFlag(g_SceneFlags, 4) != 0) &&
+        (SYS_TestFlag(g_SceneFlags, 7) == 0) && (x == 0x348000) && ((u32)(FIX_INT(y) - 0x13) < 4U)) {
         Game_SetScriptActive();
         g_ScenarioState.step     = 5;
         g_ScenarioState.sub_step = 0;
         return 1;
     }
-    if ((g_GameArea.area_id == AREA_ID_ANGEL_TOWER_OUTSIDE) && ((u32)(FIX_INT(y) - 0x3C) < 5U) && ((u32)(FIX_INT(x) - 0x22) < 4U)) {
+    if ((g_GameArea.area_id == AREA_ID_ANGEL_TOWER_OUTSIDE) && ((u32)(FIX_INT(y) - 0x3C) < 5U) &&
+        ((u32)(FIX_INT(x) - 0x22) < 4U)) {
         if ((SYS_TestFlag(g_SceneFlags, 4) == 0) || ((Scene_PartyHasGarr() & BYTE_MASK) == 0)) {
             u16 facing;
 
@@ -511,7 +514,8 @@ MATCH s8 Scene_CheckAngelStep(s32 x, s32 y) {
             }
         }
     }
-    if ((g_GameArea.area_id == AREA_ID_ANGEL_TOWER_GARR_FIGHT) && (y == 0x1C8000) && ((u32)(FIX_INT(x) - 0x25) < 2U) && (SYS_TestFlag(g_SceneFlags, 9) == 0)) {
+    if ((g_GameArea.area_id == AREA_ID_ANGEL_TOWER_GARR_FIGHT) && (y == 0x1C8000) && ((u32)(FIX_INT(x) - 0x25) < 2U) &&
+        (SYS_TestFlag(g_SceneFlags, 9) == 0)) {
         UI_MessageStartArea(MSG_SCENA07_002);
         g_GameStateIndex         = GAME_REQUEST_MESSAGE;
         g_ScenarioState.step     = 6;
@@ -533,8 +537,8 @@ MATCH s8 Scene_CheckAngelStep(s32 x, s32 y) {
             return 1;
         }
     }
-    if ((g_GameArea.area_id == AREA_ID_FAIRY_VILLAGE_DOLPHIN) && (SYS_TestFlag(g_SceneFlags, 0) != 0) && (SYS_TestFlag(g_SceneFlags, 1) == 0) && ((u32)(FIX_INT(y) - 0x20) < 5U) &&
-        ((u32)(FIX_INT(x) - 0x18) < 0x16U)) {
+    if ((g_GameArea.area_id == AREA_ID_FAIRY_VILLAGE_DOLPHIN) && (SYS_TestFlag(g_SceneFlags, 0) != 0) &&
+        (SYS_TestFlag(g_SceneFlags, 1) == 0) && ((u32)(FIX_INT(y) - 0x20) < 5U) && ((u32)(FIX_INT(x) - 0x18) < 0x16U)) {
         Game_SetScriptActive();
         g_ScenarioState.step     = 2;
         g_ScenarioState.sub_step = 0;
@@ -552,7 +556,8 @@ MATCH s32 Scene_BeginGisshanFight(s32 x, s32 y) {
             if ((FIX_INT(x) - 74) < 2U) {
                 Game_SetScriptActive();
                 value = g_SaveData.snd_bgm_id * 4;
-                SND_StartDecrescendo(g_SelectionSepSlots[value], g_SelectionSepSlots[value + 1], BGM_CUE_LEVEL_DEFAULT, 0x20);
+                SND_StartDecrescendo(g_SelectionSepSlots[value], g_SelectionSepSlots[value + 1], BGM_CUE_LEVEL_DEFAULT,
+                                     0x20);
                 g_ScenarioState.step     = 4;
                 g_ScenarioState.sub_step = 0;
                 return 1;

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Fail when the tree no longer matches what `meson setup` saw: the graph fixes the headers
+# Fail when the tree no longer matches what `cmake` saw: the graph fixes the headers
 # and the hand-written assembly of every image at configure time.
 #
 #   tools/check_configured.sh headers HEADER_LIST    every public header has a probe
@@ -25,14 +25,14 @@ hand)
 	done=''
 	;;
 *)
-	echo "check_configured: pass headers or hand, and the list meson setup wrote" >&2
+	echo "check_configured: pass headers or hand, and the list cmake wrote" >&2
 	exit 2
 	;;
 esac
 
 if [ "$(printf '%s\n' "$now" | sort)" != "$(sort "$list")" ]; then
 	echo "$name: a $what was added or removed since the last configure." >&2
-	echo "$name: run: meson setup --reconfigure build/meson" >&2
+	echo "$name: run: cmake -G Ninja -B build/cmake -S ." >&2
 	exit 1
 fi
 if [ -n "$done" ]; then

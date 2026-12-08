@@ -40,7 +40,8 @@ MATCH void Shop_RestoreParty(s32 reset_slots) {
         Char_ClearStatus(id, STATUS_LOW_HP, 0);
         index += 1;
     } while ((index & BYTE_MASK) < 8U);
-    if ((SYS_TestFlag((u8*)g_SaveData.characters + 0xBE4, 4) != 0) && (SYS_TestFlag((u8*)g_SaveData.characters + 0xBE7, 4) == 0) && (((u8*)g_SaveData.characters)[0xB8B] < 0x1EU)) {
+    if ((SYS_TestFlag((u8*)g_SaveData.characters + 0xBE4, 4) != 0) &&
+        (SYS_TestFlag((u8*)g_SaveData.characters + 0xBE7, 4) == 0) && (((u8*)g_SaveData.characters)[0xB8B] < 0x1EU)) {
         ((u8*)g_SaveData.characters)[0xB8B] = 0;
     }
 }
@@ -198,8 +199,10 @@ MATCH static void SAVE_FormatSlot(void) {
     for (i = 0; i < 64; i++) {
         g_UITextFormatBuffer[i] = STRING_END;
     }
-    TEXT_Format(g_UITextFormatBuffer, D_801D0C98, D_801E5434[D_801E6108], D_801E5434[g_SaveData.play_clock.hours / 10], D_801E5434[g_SaveData.play_clock.hours % 10],
-                D_801E5434[g_SaveData.play_clock.minutes / 10], D_801E5434[g_SaveData.play_clock.minutes % 10], D_801E5434[g_SaveData.characters[CHAR_INDEX_RYU].level / 10],
+    TEXT_Format(g_UITextFormatBuffer, D_801D0C98, D_801E5434[D_801E6108], D_801E5434[g_SaveData.play_clock.hours / 10],
+                D_801E5434[g_SaveData.play_clock.hours % 10], D_801E5434[g_SaveData.play_clock.minutes / 10],
+                D_801E5434[g_SaveData.play_clock.minutes % 10],
+                D_801E5434[g_SaveData.characters[CHAR_INDEX_RYU].level / 10],
                 D_801E5434[g_SaveData.characters[CHAR_INDEX_RYU].level % 10]);
 }
 

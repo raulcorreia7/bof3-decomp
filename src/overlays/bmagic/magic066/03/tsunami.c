@@ -23,14 +23,18 @@ MATCH void BMagic_TsunamiStart(void) {
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
     /* Copies arena palette rows 26 and 2 into the work copy with STP set, then restores row 2's color 0. */
-    for (i = 0, dest = g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW], src = g_AreaPaletteArena[AREA_PALETTE_BATL_OVR_ROW]; i < AREA_PALETTE_COLORS; i++) {
+    for (i = 0, dest = g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW],
+        src = g_AreaPaletteArena[AREA_PALETTE_BATL_OVR_ROW];
+         i < AREA_PALETTE_COLORS; i++) {
         *dest++ = *src++ | PSX_COLOR_STP_BIT;
     }
     {
         u16* row_dest;
         u16* row_src;
 
-        for (i = 0, row_dest = g_AreaPaletteCopy[AREA_PALETTE_BMAGIC_ROW], row_src = g_AreaPaletteArena[AREA_PALETTE_BMAGIC_ROW]; i < 16; i++) {
+        for (i = 0, row_dest = g_AreaPaletteCopy[AREA_PALETTE_BMAGIC_ROW],
+            row_src = g_AreaPaletteArena[AREA_PALETTE_BMAGIC_ROW];
+             i < 16; i++) {
             *row_dest++ = *row_src++ | PSX_COLOR_STP_BIT;
         }
     }
@@ -183,8 +187,10 @@ MATCH static void BMagic_TsunamiWaveDraw(void) {
         poly->tpage                  = GetTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 0x340, 0x100);
         poly->clut                   = GetClut(0, 0x1FA);
         g_ScratchPad.cells.halves[4] = 0xE0 - (((SELF(PartyMember)->param.timer + i) & 7) << 4);
-        setUV4(poly, 0, g_ScratchPad.cells.halves[4], 0xF8, g_ScratchPad.cells.halves[4], 0, g_ScratchPad.cells.halves[4] + 0x10, 0xF8, g_ScratchPad.cells.halves[4] + 0x10);
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&poly->x0, (long*)&poly->x1, (long*)&poly->x2, (long*)&poly->x3,
+        setUV4(poly, 0, g_ScratchPad.cells.halves[4], 0xF8, g_ScratchPad.cells.halves[4], 0,
+               g_ScratchPad.cells.halves[4] + 0x10, 0xF8, g_ScratchPad.cells.halves[4] + 0x10);
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&poly->x0, (long*)&poly->x1, (long*)&poly->x2, (long*)&poly->x3,
                       &depth, &flag);
         GFX_AddPrim(BMAGIC_LAYER_FOREGROUND, sizeof(POLY_FT4));
     }
@@ -226,7 +232,8 @@ MATCH static void BMagic_TsunamiWaveDraw(void) {
             setRGB2(prim, 1, 1, 1);
             setRGB3(prim, 1, 1, 1);
         }
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
                       &depth, &flag);
         GFX_AddPrim(BMAGIC_LAYER_FOREGROUND, sizeof(POLY_G4));
     }
@@ -354,16 +361,20 @@ MATCH static void BMagic_TsunamiRingDrawQuads(void) {
             g_ScratchPadVectors[0].vx    = FIXED_MUL(rcos(ANGLE_45), g_ScratchPad.cells.halves[0]);
             g_ScratchPadVectors[0].vy    = FIXED_MUL(rsin(ANGLE_45), g_ScratchPad.cells.halves[0]);
             g_ScratchPadVectors[0].vz    = -g_ScratchPad.cells.halves[2];
-            setVector(&g_ScratchPadVectors[1], FIXED_MUL(rcos(0x600), g_ScratchPad.cells.halves[0]), FIXED_MUL(rsin(0x600), g_ScratchPad.cells.halves[0]), -g_ScratchPad.cells.halves[2]);
-            setVector(&g_ScratchPadVectors[2], FIXED_MUL(rcos(0xE00), g_ScratchPad.cells.halves[0]), FIXED_MUL(rsin(0xE00), g_ScratchPad.cells.halves[0]), -g_ScratchPad.cells.halves[2]);
-            setVector(&g_ScratchPadVectors[3], FIXED_MUL(rcos(0xA00), g_ScratchPad.cells.halves[0]), FIXED_MUL(rsin(0xA00), g_ScratchPad.cells.halves[0]), -g_ScratchPad.cells.halves[2]);
+            setVector(&g_ScratchPadVectors[1], FIXED_MUL(rcos(0x600), g_ScratchPad.cells.halves[0]),
+                      FIXED_MUL(rsin(0x600), g_ScratchPad.cells.halves[0]), -g_ScratchPad.cells.halves[2]);
+            setVector(&g_ScratchPadVectors[2], FIXED_MUL(rcos(0xE00), g_ScratchPad.cells.halves[0]),
+                      FIXED_MUL(rsin(0xE00), g_ScratchPad.cells.halves[0]), -g_ScratchPad.cells.halves[2]);
+            setVector(&g_ScratchPadVectors[3], FIXED_MUL(rcos(0xA00), g_ScratchPad.cells.halves[0]),
+                      FIXED_MUL(rsin(0xA00), g_ScratchPad.cells.halves[0]), -g_ScratchPad.cells.halves[2]);
             poly->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x340, 0x100);
             poly->clut  = GetClut(0, 0x1E2);
             setUVWH(poly, 0, 0, 32, 32);
             g_ScratchPad.cells.halves[1] = 0x41 - (D_801F00B0[i] >> 1) * 4;
             setRGB0(poly, g_ScratchPad.cells.halves[1], g_ScratchPad.cells.halves[1], g_ScratchPad.cells.halves[1]);
-            RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&poly->x0, (long*)&poly->x1, (long*)&poly->x2, (long*)&poly->x3,
-                          &depth, &flag);
+            RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
+                          &g_ScratchPadVectors[3], (long*)&poly->x0, (long*)&poly->x1, (long*)&poly->x2,
+                          (long*)&poly->x3, &depth, &flag);
             GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(POLY_FT4));
         }
     }
@@ -384,4 +395,6 @@ MATCH static void BMagic_TsunamiRingSetMatrix(void) {
 /* D_801F0064 */
 Callback        g_BMagicEffectModeHandlers[2]      = {BMagic_TsunamiWaveUpdate, BMagic_TsunamiRingsUpdate};
 /* D_801F006C */
-static Callback s_BMagicTsunamiWaveStepHandlers[5] = {BMagic_TsunamiWaveStart, BMagic_TsunamiWaveRise, BMagic_TsunamiWaveGrow, BMagic_TsunamiWaveShrink, BMagic_TsunamiWaveEnd};
+static Callback s_BMagicTsunamiWaveStepHandlers[5] = {BMagic_TsunamiWaveStart, BMagic_TsunamiWaveRise,
+                                                      BMagic_TsunamiWaveGrow, BMagic_TsunamiWaveShrink,
+                                                      BMagic_TsunamiWaveEnd};

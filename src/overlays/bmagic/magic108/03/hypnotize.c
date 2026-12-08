@@ -90,7 +90,8 @@ MATCH static void BMagic_HypnotizeChildFly(void) {
     vec[2] = SELF(PartyMember)->vars[5] >> 0x11;
     /* The retail build passes the never-written slot after the vector. */
     Battle_StepRangeToward(vec[0], vec[1], vec[2], vec[3], 0x20);
-    if (func_800AF6B8(SELF(PartyMember)->vars[3], SELF(PartyMember)->vars[4], SELF(PartyMember)->vars[5], 0x8000) != 0) {
+    if (func_800AF6B8(SELF(PartyMember)->vars[3], SELF(PartyMember)->vars[4], SELF(PartyMember)->vars[5], 0x8000) !=
+        0) {
         SELF(PartyMember)->header.mode += 1;
     }
 }
@@ -195,7 +196,8 @@ MATCH static void BMagic_HypnotizeDrawRays(void) {
 
     semi                        = SELF(PartyMember)->header.mode == 5;
     g_ScratchPad.cells.words[0] = 0;
-    setVector(&g_ScratchPadVectors[0], SELF(PartyMember)->timer, FIXED_MUL(rcos(0), g_ScratchPad.cells.words[0]), FIXED_MUL(rsin(0), g_ScratchPad.cells.words[0]));
+    setVector(&g_ScratchPadVectors[0], SELF(PartyMember)->timer, FIXED_MUL(rcos(0), g_ScratchPad.cells.words[0]),
+              FIXED_MUL(rsin(0), g_ScratchPad.cells.words[0]));
     for (i = 1; g_ScratchPad.cells.words[0] < SELF(PartyMember)->arg.count; i++) {
         tpage = getTPage(TPAGE_DEPTH_4BIT, semi, 320, 256);
         SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
@@ -267,12 +269,16 @@ MATCH static void BMagic_HypnotizeDrawQuads(void) {
     } else {
         g_ScratchPad.cells.words[0] = 0xC0;
     }
-    setVector(&g_ScratchPadVectors[0], 0, FIXED_MUL(rcos(ANGLE_45), g_ScratchPad.cells.words[0]), FIXED_MUL(rsin(ANGLE_45), g_ScratchPad.cells.words[0]));
-    setVector(&g_ScratchPadVectors[1], 0, FIXED_MUL(rcos(0x600), g_ScratchPad.cells.words[0]), FIXED_MUL(rsin(0x600), g_ScratchPad.cells.words[0]));
-    setVector(&g_ScratchPadVectors[2], 0, FIXED_MUL(rcos(0xE00), g_ScratchPad.cells.words[0]), FIXED_MUL(rsin(0xE00), g_ScratchPad.cells.words[0]));
-    setVector(&g_ScratchPadVectors[3], 0, FIXED_MUL(rcos(0xA00), g_ScratchPad.cells.words[0]), FIXED_MUL(rsin(0xA00), g_ScratchPad.cells.words[0]));
-    RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &p,
-                  &flag);
+    setVector(&g_ScratchPadVectors[0], 0, FIXED_MUL(rcos(ANGLE_45), g_ScratchPad.cells.words[0]),
+              FIXED_MUL(rsin(ANGLE_45), g_ScratchPad.cells.words[0]));
+    setVector(&g_ScratchPadVectors[1], 0, FIXED_MUL(rcos(0x600), g_ScratchPad.cells.words[0]),
+              FIXED_MUL(rsin(0x600), g_ScratchPad.cells.words[0]));
+    setVector(&g_ScratchPadVectors[2], 0, FIXED_MUL(rcos(0xE00), g_ScratchPad.cells.words[0]),
+              FIXED_MUL(rsin(0xE00), g_ScratchPad.cells.words[0]));
+    setVector(&g_ScratchPadVectors[3], 0, FIXED_MUL(rcos(0xA00), g_ScratchPad.cells.words[0]),
+              FIXED_MUL(rsin(0xA00), g_ScratchPad.cells.words[0]));
+    RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3],
+                  (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &p, &flag);
     if (SELF(PartyMember)->header.mode == 5) {
         g_ScratchPad.cells.words[1] = 0x60 - (SELF(PartyMember)->timer - 0x60) * 3;
     } else {
@@ -289,12 +295,16 @@ MATCH static void BMagic_HypnotizeDrawQuads(void) {
     prim = GFX_CURSOR(POLY_G4);
     SetPolyG4(prim);
     PSX_SET_SEMI_TRANSPARENT(prim);
-    setVector(&g_ScratchPadVectors[0], 0, FIXED_MUL(rcos(0), g_ScratchPad.cells.words[0]), FIXED_MUL(rsin(0), g_ScratchPad.cells.words[0]));
-    setVector(&g_ScratchPadVectors[1], 0, FIXED_MUL(rcos(ANGLE_90), g_ScratchPad.cells.words[0]), FIXED_MUL(rsin(ANGLE_90), g_ScratchPad.cells.words[0]));
-    setVector(&g_ScratchPadVectors[2], 0, FIXED_MUL(rcos(ANGLE_270), g_ScratchPad.cells.words[0]), FIXED_MUL(rsin(ANGLE_270), g_ScratchPad.cells.words[0]));
-    setVector(&g_ScratchPadVectors[3], 0, FIXED_MUL(rcos(ANGLE_180), g_ScratchPad.cells.words[0]), FIXED_MUL(rsin(ANGLE_180), g_ScratchPad.cells.words[0]));
-    RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &p,
-                  &flag);
+    setVector(&g_ScratchPadVectors[0], 0, FIXED_MUL(rcos(0), g_ScratchPad.cells.words[0]),
+              FIXED_MUL(rsin(0), g_ScratchPad.cells.words[0]));
+    setVector(&g_ScratchPadVectors[1], 0, FIXED_MUL(rcos(ANGLE_90), g_ScratchPad.cells.words[0]),
+              FIXED_MUL(rsin(ANGLE_90), g_ScratchPad.cells.words[0]));
+    setVector(&g_ScratchPadVectors[2], 0, FIXED_MUL(rcos(ANGLE_270), g_ScratchPad.cells.words[0]),
+              FIXED_MUL(rsin(ANGLE_270), g_ScratchPad.cells.words[0]));
+    setVector(&g_ScratchPadVectors[3], 0, FIXED_MUL(rcos(ANGLE_180), g_ScratchPad.cells.words[0]),
+              FIXED_MUL(rsin(ANGLE_180), g_ScratchPad.cells.words[0]));
+    RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3],
+                  (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &p, &flag);
     setRGB0(prim, g_ScratchPad.cells.words[1], 1, g_ScratchPad.cells.words[1]);
     setRGB1(prim, g_ScratchPad.cells.words[1], g_ScratchPad.cells.words[1], 1);
     setRGB2(prim, g_ScratchPad.cells.words[1], 1, g_ScratchPad.cells.words[1]);
@@ -303,5 +313,6 @@ MATCH static void BMagic_HypnotizeDrawQuads(void) {
 }
 
 /* D_801EFC9C */
-static Callback s_BMagicHypnotizeChildModeHandlers[6] = {BMagic_HypnotizeChildInit, BMagic_HypnotizeChildFly,  BMagic_HypnotizeChildChime,
-                                                         Effect_AdvanceOnTick,      BMagic_HypnotizeChildHold, BMagic_HypnotizeChildEnd};
+static Callback s_BMagicHypnotizeChildModeHandlers[6] = {BMagic_HypnotizeChildInit,  BMagic_HypnotizeChildFly,
+                                                         BMagic_HypnotizeChildChime, Effect_AdvanceOnTick,
+                                                         BMagic_HypnotizeChildHold,  BMagic_HypnotizeChildEnd};

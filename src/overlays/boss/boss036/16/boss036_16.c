@@ -230,8 +230,10 @@ u8 g_BossLungeScripts[12] = {0x00, 0x00, 0x04, 0x04, 0x03, 0x03, 0x02, 0x02, 0x0
 u16 g_BossLungeSoundIds[4] = {0x0600, 0x0601, 0xFFFF, 0xFFFF};
 
 /* D_800C2034 */
-Callback g_BossModeHandlers[12] = {Boss_InitAnglerScript, Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Boss_RunStep,          Boss_RunLungeRetreatStep,
-                                   Battle_EnemyUpdateHit, Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing, func_801E5288};
+Callback g_BossModeHandlers[12] = {Boss_InitAnglerScript,     Battle_EnemyDoNothing,  Battle_EnemyRequestStance,
+                                   Battle_EnemyUpdateIdle,    Boss_RunStep,           Boss_RunLungeRetreatStep,
+                                   Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,
+                                   Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,  func_801E5288};
 
 /* D_800C2064 */
 Callback g_BossStepHandlers[2]             = {Boss_StartLungeAttack, Boss_StepLungeAttack};
@@ -241,8 +243,10 @@ Callback g_BossLungeRetreatStepHandlers[2] = {Boss_RetreatFromLunge, Boss_EndLun
 Callback g_BossEnemyScriptModeHandlers[3]  = {Boss_DoNothing, Boss_DoNothing_800C1B64, Boss_SpawnCastOverlay};
 
 /* D_800C2080 */
-Callback g_BossSample5ModeHandlers[12] = {Boss_InitSample5Script, Battle_EnemyDoNothing,  Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,    Boss_RunStep,          Boss_RunLungeRetreatStep,
-                                          Battle_EnemyUpdateHit,  Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,  Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing, func_801E5288};
+Callback g_BossSample5ModeHandlers[12] = {Boss_InitSample5Script,    Battle_EnemyDoNothing,  Battle_EnemyRequestStance,
+                                          Battle_EnemyUpdateIdle,    Boss_RunStep,           Boss_RunLungeRetreatStep,
+                                          Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,
+                                          Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,  func_801E5288};
 
 /* D_800C20B0 */
 Callback g_BossSample5ScriptHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C1B64, Boss_SpawnCastOverlay};

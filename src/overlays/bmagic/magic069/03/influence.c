@@ -261,7 +261,8 @@ MATCH static void BMagic_InfluenceMarkStart(void) {
             SELF(PartyMember)->screen_y.value = y - D_801EB109[g_Game.members[slot].chr.character_id * 2];
         }
     } else {
-        SELF(PartyMember)->screen_y.value = y - ENCOUNTER_ENEMIES[g_BattleEnemyBattlers[slot - BATTLE_PARTY_CHARACTERS_COUNT].type].height;
+        SELF(PartyMember)->screen_y.value =
+            y - ENCOUNTER_ENEMIES[g_BattleEnemyBattlers[slot - BATTLE_PARTY_CHARACTERS_COUNT].type].height;
     }
     SELF(PartyMember)->arg.count = 0;
     SELF(PartyMember)->header.step += 1;
@@ -327,8 +328,10 @@ MATCH static void BMagic_InfluenceDrawMark(void) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_FOREGROUND, tpage);
     prim = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
-    setXY4(prim, SELF(PartyMember)->screen_x.value, SELF(PartyMember)->screen_y.value, SELF(PartyMember)->screen_x.value + 48, SELF(PartyMember)->screen_y.value, SELF(PartyMember)->screen_x.value,
-           SELF(PartyMember)->screen_y.value + SELF(PartyMember)->timer, SELF(PartyMember)->screen_x.value + 48, SELF(PartyMember)->screen_y.value + SELF(PartyMember)->timer);
+    setXY4(prim, SELF(PartyMember)->screen_x.value, SELF(PartyMember)->screen_y.value,
+           SELF(PartyMember)->screen_x.value + 48, SELF(PartyMember)->screen_y.value, SELF(PartyMember)->screen_x.value,
+           SELF(PartyMember)->screen_y.value + SELF(PartyMember)->timer, SELF(PartyMember)->screen_x.value + 48,
+           SELF(PartyMember)->screen_y.value + SELF(PartyMember)->timer);
     setTPage(prim, TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 896, 256);
     setClut(prim, 32, 506);
     setUV4(prim, 0, 32, 64, 32, 0, SELF(PartyMember)->timer + 32, 64, SELF(PartyMember)->timer + 32);
@@ -353,19 +356,25 @@ MATCH static void BMagic_InfluenceDrawFans(void) {
         g_ScratchPad.cells.halves[4] = 0x80 - SELF(PartyMember)->arg.count * 6;
     }
     for (i = 0; i < 4; i++) {
-        g_ScratchPad.cells.halves[6] = SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 10), g_ScratchPad.cells.halves[0]);
-        g_ScratchPad.cells.halves[7] = SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 10), g_ScratchPad.cells.halves[0]);
+        g_ScratchPad.cells.halves[6] =
+            SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 10), g_ScratchPad.cells.halves[0]);
+        g_ScratchPad.cells.halves[7] =
+            SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 10), g_ScratchPad.cells.halves[0]);
         for (j = 0; j < 3; j++) {
             prim = GFX_CURSOR(POLY_G3);
             SetPolyG3(prim);
             PSX_SET_SEMI_TRANSPARENT(prim);
             setXY0(prim, g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[7]);
             g_ScratchPad.cells.halves[2] = ((g_BMagicInfluenceFanPhases[j] + i * 16) & 0x3F) << 6;
-            prim->x1                     = g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[1]);
-            prim->y1                     = g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[1]);
+            prim->x1                     = g_ScratchPad.cells.halves[6] +
+                                           FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[1]);
+            prim->y1                     = g_ScratchPad.cells.halves[7] +
+                                           FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[1]);
             g_ScratchPad.cells.halves[2] = ((g_BMagicInfluenceFanPhases[j + 1] + i * 16) & 0x3F) << 6;
-            prim->x2                     = g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[1]);
-            prim->y2                     = g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[1]);
+            prim->x2                     = g_ScratchPad.cells.halves[6] +
+                                           FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[1]);
+            prim->y2                     = g_ScratchPad.cells.halves[7] +
+                                           FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[1]);
             setRGB0(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[4], 1);
             setRGB1(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[4], 1);
             setRGB2(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[4], 1);
@@ -395,11 +404,16 @@ MATCH static void BMagic_InfluenceDrawRing(void) {
             SetLineF2(prim);
             PSX_SET_SEMI_TRANSPARENT(prim);
             g_ScratchPad.cells.halves[2] = i << 6;
-            setXY0(prim, g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]),
-                   g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]));
+            setXY0(prim,
+                   g_ScratchPad.cells.halves[6] +
+                       FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]),
+                   g_ScratchPad.cells.halves[7] +
+                       FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]));
             g_ScratchPad.cells.halves[2] = (i + 1) << 6;
-            prim->x1                     = g_ScratchPad.cells.halves[6] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
-            prim->y1                     = g_ScratchPad.cells.halves[7] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
+            prim->x1                     = g_ScratchPad.cells.halves[6] +
+                                           FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
+            prim->y1                     = g_ScratchPad.cells.halves[7] +
+                                           FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
             setRGB0(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);
             GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(LINE_F2));
         }
@@ -444,12 +458,14 @@ MATCH static void BMagic_InfluenceSpawnMarks(void) {
 
     count = 0;
     for (i = 0; i < 8; i++) {
-        if (Battle_SlotIsBlocked((u8)(i + BATTLE_PARTY_CHARACTERS_COUNT)) == 0 && g_Battle.active_battler != i + BATTLE_PARTY_CHARACTERS_COUNT &&
+        if (Battle_SlotIsBlocked((u8)(i + BATTLE_PARTY_CHARACTERS_COUNT)) == 0 &&
+            g_Battle.active_battler != i + BATTLE_PARTY_CHARACTERS_COUNT &&
             g_Battle.target_selector != i + BATTLE_PARTY_CHARACTERS_COUNT) {
-            if (g_BattleEnemyBattlers[i].stats.intelligence < 2 || (g_BattleEnemyBattlers[i].status & STATUS_CONFUSED) ||
+            if (g_BattleEnemyBattlers[i].stats.intelligence < 2 ||
+                (g_BattleEnemyBattlers[i].status & STATUS_CONFUSED) ||
                 (g_BattleEnemyBattlers[i].turn.action_flags.value & BATTLER_ACTION_CHARGING)) {
-                slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_INFLUENCE) & BYTE_MASK;
-                work                               = g_BattleEffectBattler;
+                slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_INFLUENCE) & BYTE_MASK;
+                work = g_BattleEffectBattler;
                 g_BattleEffects[slot].header.mode  = BMAGIC_INFLUENCE_EFFECT_MARK;
                 g_BattleEffects[slot].pick.vars    = count;
                 g_BattleEffects[slot].param.timer  = i + BATTLE_PARTY_CHARACTERS_COUNT;
@@ -461,10 +477,11 @@ MATCH static void BMagic_InfluenceSpawnMarks(void) {
     }
     for (i = 0; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {
         if (Battle_SlotIsBlocked((u8)i) == 0 && g_Battle.active_battler != i && g_Battle.target_selector != i) {
-            if (g_Game.members[i].chr.stats.intelligence < 2 || (g_Game.members[i].chr.status & STATUS_CONFUSED) || (g_Game.members[i].u.turn.action_flags.value & BATTLER_ACTION_CHARGING) ||
+            if (g_Game.members[i].chr.stats.intelligence < 2 || (g_Game.members[i].chr.status & STATUS_CONFUSED) ||
+                (g_Game.members[i].u.turn.action_flags.value & BATTLER_ACTION_CHARGING) ||
                 (g_Game.members[i].u.turn.action_flags.value & BATTLER_ACTION_DRAGON_FORM_QUEUED)) {
-                slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_INFLUENCE) & BYTE_MASK;
-                work                               = g_BattleEffectBattler;
+                slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_INFLUENCE) & BYTE_MASK;
+                work = g_BattleEffectBattler;
                 g_BattleEffects[slot].header.mode  = BMAGIC_INFLUENCE_EFFECT_MARK;
                 g_BattleEffects[slot].pick.vars    = count;
                 g_BattleEffects[slot].param.timer  = i;
@@ -477,15 +494,20 @@ MATCH static void BMagic_InfluenceSpawnMarks(void) {
 }
 
 /* D_801F04F8 */
-Callback g_BMagicEffectModeHandlers[3] = {BMagic_InfluenceRightRingUpdate, BMagic_InfluenceLeftRingUpdate, BMagic_InfluenceMarkUpdate};
+Callback g_BMagicEffectModeHandlers[3] = {BMagic_InfluenceRightRingUpdate, BMagic_InfluenceLeftRingUpdate,
+                                          BMagic_InfluenceMarkUpdate};
 
 /* D_801F0504 */
-static Callback s_BMagicInfluenceRightRingStepHandlers[5] = {BMagic_InfluenceRightRingStart, BMagic_InfluenceRightRingApproach, BMagic_InfluenceRightRingSpawnMarks, BMagic_InfluenceRightRingPulse,
-                                                             BMagic_InfluenceRightRingEnd};
+static Callback s_BMagicInfluenceRightRingStepHandlers[5] = {
+    BMagic_InfluenceRightRingStart, BMagic_InfluenceRightRingApproach, BMagic_InfluenceRightRingSpawnMarks,
+    BMagic_InfluenceRightRingPulse, BMagic_InfluenceRightRingEnd};
 /* D_801F0518 */
-static Callback s_BMagicInfluenceLeftRingStepHandlers[2]  = {BMagic_InfluenceLeftRingStart, BMagic_InfluenceLeftRingApproach};
+static Callback s_BMagicInfluenceLeftRingStepHandlers[2] = {BMagic_InfluenceLeftRingStart,
+                                                            BMagic_InfluenceLeftRingApproach};
 /* D_801F0520 */
-static Callback s_BMagicInfluenceMarkStepHandlers[5]      = {BMagic_InfluenceMarkStart, BMagic_InfluenceMarkFadeIn, BMagic_InfluenceMarkFadeOut, BMagic_InfluenceMarkGrow, Effect_TickDownAndClear};
+static Callback s_BMagicInfluenceMarkStepHandlers[5]     = {BMagic_InfluenceMarkStart, BMagic_InfluenceMarkFadeIn,
+                                                            BMagic_InfluenceMarkFadeOut, BMagic_InfluenceMarkGrow,
+                                                            Effect_TickDownAndClear};
 
 /* D_801F0534 */
 u8 g_BMagicInfluenceFanPhases[4] = {8, 32, 56, 8};

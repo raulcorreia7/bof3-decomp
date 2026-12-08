@@ -46,7 +46,8 @@ MATCH void BMagic_VitalizeSlotUpdate(void) {
 
 /* func_801EF768 */
 MATCH void BMagic_VitalizeSparkleUpdate(void) {
-    EFFECT_SPARKLE_STEP_BODY(BMagicVitalizeSparkleStepHandlers, s_BMagicVitalizeSparkleStepHandlers, D_801F21F0, BMAGIC_EFFECT_IN_USE);
+    EFFECT_SPARKLE_STEP_BODY(BMagicVitalizeSparkleStepHandlers, s_BMagicVitalizeSparkleStepHandlers, D_801F21F0,
+                             BMAGIC_EFFECT_IN_USE);
 }
 
 /* Shared code, placed here for link order. */
@@ -74,7 +75,11 @@ MATCH static void BMagic_VitalizeSparkleSwayEnd(void) {
 
 /* D_801EEC04 */
 const BMagicVitalizeStepHandlers g_BMagicVitalizeRunStepHandlers = {
-    {BMagic_VitalizeActorStart, Effect_ReplaceSlotPaletteFade, Effect_FadePaletteIn, Effect_NextStepUnderTickLimit, Effect_FadePoisonedBattlerPalette, Effect_EndRecovery}};
+    {BMagic_VitalizeActorStart, Effect_ReplaceSlotPaletteFade, Effect_FadePaletteIn, Effect_NextStepUnderTickLimit,
+     Effect_FadePoisonedBattlerPalette, Effect_EndRecovery}
+};
 
 /* D_801EEC1C */
-static const BMagicVitalizeSparkleStepHandlers s_BMagicVitalizeSparkleStepHandlers = {{Effect_SparkleLaunch, BMagic_VitalizeSparkleSway, BMagic_VitalizeSparkleSwayEnd}};
+static const BMagicVitalizeSparkleStepHandlers s_BMagicVitalizeSparkleStepHandlers = {
+    {Effect_SparkleLaunch, BMagic_VitalizeSparkleSway, BMagic_VitalizeSparkleSwayEnd}
+};

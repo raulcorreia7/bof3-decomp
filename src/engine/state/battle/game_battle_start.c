@@ -152,8 +152,10 @@ MATCH bool Game_BattleWalkMembersIn(void) {
         return 1;
     }
 
-    g_AreaEncounterPlacement.origin.x.fixed = g_AreaCamera.scroll_x.fixed + (s_CameraScrollDeltas[g_Battle.scroll_dir].x << 16);
-    g_AreaEncounterPlacement.origin.y.fixed = g_AreaCamera.scroll_y.fixed + (s_CameraScrollDeltas[g_Battle.scroll_dir].y << 16);
+    g_AreaEncounterPlacement.origin.x.fixed =
+        g_AreaCamera.scroll_x.fixed + (s_CameraScrollDeltas[g_Battle.scroll_dir].x << 16);
+    g_AreaEncounterPlacement.origin.y.fixed =
+        g_AreaCamera.scroll_y.fixed + (s_CameraScrollDeltas[g_Battle.scroll_dir].y << 16);
 
     for (i = 0; i < g_Game.party_size; i++) {
         work           = &g_Game.members[i];
@@ -240,10 +242,12 @@ MATCH void Game_BattlePlaceMembers(void) {
                     break;
             }
             SELF(Actor)->pos.x.fixed = ((FormationPos*)((u8*)g_AreaEncounterPlacement.party + tab))->x.fixed;
-            val                      = Area_HeightRead(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed = ((FormationPos*)((u8*)g_AreaEncounterPlacement.party + tab))->y.fixed);
-            work                     = SELF(Actor);
-            work->param.value        = 0;
-            COORD_INT(work->pos.z)   = val;
+            val  = Area_HeightRead(SELF(Actor)->pos.x.fixed,
+                                   SELF(Actor)->pos.y.fixed =
+                                       ((FormationPos*)((u8*)g_AreaEncounterPlacement.party + tab))->y.fixed);
+            work = SELF(Actor);
+            work->param.value      = 0;
+            COORD_INT(work->pos.z) = val;
             if ((g_SaveData.characters[g_GameState->character_index].status & STATUS_KO) != 0)
                 Script_Select((g_Battle.scroll_dir + 0x1C));
             else
@@ -342,9 +346,9 @@ MATCH void Game_BattleScrollToLeader(void) {
         dest  = 0;
         do {
             index++;
-            temp                                                      = ((FormationPos*)((u8*)g_AreaEncounterPlacement.party + src))->x.fixed;
+            temp = ((FormationPos*)((u8*)g_AreaEncounterPlacement.party + src))->x.fixed;
             ((PartyMember*)((u8*)g_Game.members + dest))->pos.x.fixed = temp;
-            temp                                                      = ((FormationPos*)((u8*)g_AreaEncounterPlacement.party + src))->y.fixed;
+            temp = ((FormationPos*)((u8*)g_AreaEncounterPlacement.party + src))->y.fixed;
             ((PartyMember*)((u8*)g_Game.members + dest))->pos.y.fixed = temp;
             src += 2 * sizeof(s32);
             dest += BATTLE_PARTY_STRIDE;
@@ -521,7 +525,7 @@ MATCH void Game_BattleStartEncounter(s32 origin_x, s32 origin_y, s32 scroll_mode
             ((FormationPos*)((u8*)g_AreaEncounterPlacement.party + type))->x.fixed = SELF(Actor)->pos.x.fixed;
             ((FormationPos*)((u8*)g_AreaEncounterPlacement.party + type))->y.fixed = SELF(Actor)->pos.y.fixed;
             SELF(Actor)->scale_flag                                                = 0;
-            SELF(Actor)->direction                                                 = s_BattleScrollFacings[g_Battle.scroll_dir];
+            SELF(Actor)->direction = s_BattleScrollFacings[g_Battle.scroll_dir];
             Script_Request(SELF(Actor)->direction);
             offset += BATTLE_PARTY_STRIDE;
             count += 1;
@@ -556,8 +560,10 @@ MATCH void Game_SpawnParty(u32 entry_x, u32 entry_y, u32 entry_facing) {
     y = entry_y;
     z = entry_facing;
     g_GameFlags &= 0xEFFF;
-    if (!(g_Game.walk_flags & AREA_WALK_MAP_LOADING) && (((LOBU(g_GameRequestFlags) & 0x9) != 0) || (LOHU(g_GameAreaId) == AREA_ID_DESERT_OF_DEATH_MAP) || (LOHU(g_GameAreaId) == AREA_ID_ADULT_CAMP) ||
-                                                         (((LOBU(g_GameRequestFlags) & 0x40) != 0) && (SYS_TestFlag(g_SaveData.scene_event_flags, 119U) == 0)))) {
+    if (!(g_Game.walk_flags & AREA_WALK_MAP_LOADING) &&
+        (((LOBU(g_GameRequestFlags) & 0x9) != 0) || (LOHU(g_GameAreaId) == AREA_ID_DESERT_OF_DEATH_MAP) ||
+         (LOHU(g_GameAreaId) == AREA_ID_ADULT_CAMP) ||
+         (((LOBU(g_GameRequestFlags) & 0x40) != 0) && (SYS_TestFlag(g_SaveData.scene_event_flags, 119U) == 0)))) {
         count = Party_CountOrder(PARTY_ORDER_FIELD);
         for (i = 0; i < count; i++) {
             g_SaveData.characters[g_CharSlot[g_PartyFieldOrder[i]]].status &= ~STATUS_CONFUSED;
@@ -727,8 +733,9 @@ MATCH static void Game_PlaceParty(s32 x, s32 y, u8 type) {
             g_Game.members[count].pos.x.fixed = x - D_801CD47C[type >> 1].x;
             g_Game.members[count].pos.y.fixed = y - D_801CD47C[type >> 1].y;
         }
-        g_Game.members[count].facing           = type;
-        COORD_INT(g_Game.members[count].pos.z) = Area_HeightRead(g_Game.members[count].pos.x.fixed, g_Game.members[count].pos.y.fixed);
+        g_Game.members[count].facing = type;
+        COORD_INT(g_Game.members[count].pos.z) =
+            Area_HeightRead(g_Game.members[count].pos.x.fixed, g_Game.members[count].pos.y.fixed);
         if (count != 0) {
             g_Game.members[count].header.flags |= 0x40;
         } else {

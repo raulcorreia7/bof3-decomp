@@ -46,7 +46,8 @@ MATCH void BMagic_NotingStart(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
 /* func_801EEE70 */
-MATCH void BMagic_NotingQuadUpdate(void){BMAGIC_DISPATCH_AND_CALL_RUNNING(g_BMagicNotingQuadStepHandlers, Effect_DrawTexturedQuad)}
+MATCH void BMagic_NotingQuadUpdate(void){
+    BMAGIC_DISPATCH_AND_CALL_RUNNING(g_BMagicNotingQuadStepHandlers, Effect_DrawTexturedQuad)}
 
 /* func_801EEEE8 */
 MATCH static void BMagic_NotingQuadPlace(void) {
@@ -82,4 +83,5 @@ MATCH static void Effect_CountDownTimer(void) {
 }
 
 /* D_801EF418 */
-static Callback g_BMagicNotingQuadStepHandlers[3] = {BMagic_NotingQuadPlace, Effect_CountUpTimersByTwoNextStep, Effect_CountDownTimer};
+static Callback g_BMagicNotingQuadStepHandlers[3] = {BMagic_NotingQuadPlace, Effect_CountUpTimersByTwoNextStep,
+                                                     Effect_CountDownTimer};

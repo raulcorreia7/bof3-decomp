@@ -44,7 +44,8 @@ MATCH void func_80167910(void) {
     if (D_8014626C[0] & 0x40) {
         return;
     }
-    setVector(&pos, (s16)((g_Game.base_x.fixed >> 9) - AREA_CELL_ORIGIN), (s16)((g_Game.base_y.fixed >> 9) - AREA_CELL_ORIGIN), (s16)(-(D_801462AA + 0x80) / 2));
+    setVector(&pos, (s16)((g_Game.base_x.fixed >> 9) - AREA_CELL_ORIGIN),
+              (s16)((g_Game.base_y.fixed >> 9) - AREA_CELL_ORIGIN), (s16)(-(D_801462AA + 0x80) / 2));
     SELF(Actor)->screen_depth = RotTransPers(&pos, (long*)&sxy, &p, &flag);
     SELF(Actor)->screen_x     = sxy.vx;
     SELF(Actor)->screen_y     = sxy.vy;
@@ -81,7 +82,8 @@ MATCH void func_80167910(void) {
     }
     PushMatrix();
     setVector(&axis, 0, 0, 0);
-    setVector(&rot, (s16)((SELF(Actor)->pos.x.fixed >> 9) - AREA_CELL_ORIGIN), (s16)((SELF(Actor)->pos.y.fixed >> 9) - AREA_CELL_ORIGIN), (s16)(-COORD_INT(SELF(Actor)->pos.z) / 2));
+    setVector(&rot, (s16)((SELF(Actor)->pos.x.fixed >> 9) - AREA_CELL_ORIGIN),
+              (s16)((SELF(Actor)->pos.y.fixed >> 9) - AREA_CELL_ORIGIN), (s16)(-COORD_INT(SELF(Actor)->pos.z) / 2));
     RotTransMatrix(&rot, mtx, &flag);
     Camera_SetModelMatrix(&axis, &mtx);
     mode = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 896, 256);
@@ -110,7 +112,8 @@ MATCH void func_80167910(void) {
         prim                      = GFX_CURSOR(POLY_G3);
         setPolyG3(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
-        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &p, &sxy2);
+        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
+                      (long*)&prim->x1, (long*)&prim->x2, &p, &sxy2);
         PSX_SET_NEUTRAL_RGB(prim);
         setRGB1(prim, 0, 0, 0);
         setRGB2(prim, 0, 0, 0);

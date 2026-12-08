@@ -59,12 +59,16 @@
     }                                                                                \
     SELF_SET(saved)
 
-#define AREA_TRIGGER_WALK_SYNC_FLAGGED(find_box, boxes, dirs, flags)                                                                                                                                   \
-    AREA_TRIGGER_WALK_SYNC_COMMON(                                                                                                                                                                     \
-        find_box, g_GameState->u.field.counter.unsigned_value = 2; SELF(PartyMember)->arg.count = 0; saved->param.vars |= BIT(index); g_AreaWalkFlags |= BIT(index);                                   \
-        SELF(PartyMember)->facing = (dirs)[bounds * 6]; if (SYS_TestFlag(g_SaveData.scene_event_flags, (flags)[bounds * 6]) != 0) { SELF(PartyMember)->facing ^= 4; }, type = (boxes)[bounds * 6 + 4]; \
+#define AREA_TRIGGER_WALK_SYNC_FLAGGED(find_box, boxes, dirs, flags)                                                   \
+    AREA_TRIGGER_WALK_SYNC_COMMON(                                                                                     \
+        find_box, g_GameState->u.field.counter.unsigned_value = 2; SELF(PartyMember)->arg.count = 0;                   \
+        saved->param.vars |= BIT(index); g_AreaWalkFlags |= BIT(index);                                                \
+        SELF(PartyMember)->facing = (dirs)[bounds * 6];                                                                \
+        if (SYS_TestFlag(g_SaveData.scene_event_flags, (flags)[bounds * 6]) != 0) { SELF(PartyMember)->facing ^= 4; }, \
+        type = (boxes)[bounds * 6 + 4];                                                                                \
         if (SYS_TestFlag(g_SaveData.scene_event_flags, (flags)[bounds * 6]) != 0) { type ^= 4; })
 
-#define AREA_TRIGGER_WALK_SYNC_DIRECT(find_box, boxes)                                                                                                                                         \
-    AREA_TRIGGER_WALK_SYNC_COMMON(find_box, saved->param.vars |= BIT(index); g_AreaWalkFlags |= BIT(index); g_GameState->u.field.counter.unsigned_value = 2; SELF(PartyMember)->arg.count = 0; \
+#define AREA_TRIGGER_WALK_SYNC_DIRECT(find_box, boxes)                                                               \
+    AREA_TRIGGER_WALK_SYNC_COMMON(find_box, saved->param.vars |= BIT(index); g_AreaWalkFlags |= BIT(index);          \
+                                  g_GameState->u.field.counter.unsigned_value = 2; SELF(PartyMember)->arg.count = 0; \
                                   SELF(PartyMember)->facing = (boxes)[bounds].unk_04, type = (boxes)[bounds].unk_04)

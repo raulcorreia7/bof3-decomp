@@ -56,8 +56,10 @@ MATCH static void Area_SparkDraw(AreaSprite* sprite) {
     size[1] = sprite->half_size;
     Game_ProjectWorldPoint(object, size, size);
 
-    setXY4(prim, screen.vx - ((s16)size[0] >> 1), screen.vy - ((s16)size[1] >> 1), (screen.vx - ((s16)size[0] >> 1)) + size[0], screen.vy - ((s16)size[1] >> 1), screen.vx - ((s16)size[0] >> 1),
-           (screen.vy - ((s16)size[1] >> 1)) + size[1], (screen.vx - ((s16)size[0] >> 1)) + size[0], (screen.vy - ((s16)size[1] >> 1)) + size[1]);
+    setXY4(prim, screen.vx - ((s16)size[0] >> 1), screen.vy - ((s16)size[1] >> 1),
+           (screen.vx - ((s16)size[0] >> 1)) + size[0], screen.vy - ((s16)size[1] >> 1),
+           screen.vx - ((s16)size[0] >> 1), (screen.vy - ((s16)size[1] >> 1)) + size[1],
+           (screen.vx - ((s16)size[0] >> 1)) + size[0], (screen.vy - ((s16)size[1] >> 1)) + size[1]);
     /* The tile rectangle and texture page have no owner names; every matched sibling spells
      * these values raw. The palette row is the stage palette plus three rows. */
     setUV4(prim, 224, 48, 255, 48, 224, 79, 255, 79);
@@ -118,7 +120,8 @@ MATCH static u8 Area_SparksDraw(void) {
     s32 result;
 
     Camera_SetMatrix(scratch);
-    GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT_FRONT, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y));
+    GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT_FRONT,
+                            GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y));
 
     result     = 0;
     D_801181DC = AREA_SPRITES;
@@ -275,7 +278,8 @@ MATCH static u8 Area_ShardsDraw(void) {
     AreaSprite* work;
 
     Camera_SetMatrix(scratch);
-    GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT_FRONT, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y));
+    GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT_FRONT,
+                            GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y));
 
     result     = 0;
     D_801181DC = AREA_SPRITES;
@@ -428,7 +432,8 @@ MATCH static void Area_GlowDraw(s32 brightness, s32 unused) {
                     half = abs(3 - ((g_FrameCount / 3 + sum) & 7)) + 24;
                     SetPolyFT4(prim);
                     SetShadeTex(prim, 0);
-                    setXY4(prim, D_1F800034_U16[0] - half, D_1F800034_U16[1] - half, D_1F800034_U16[0] + half, D_1F800034_U16[1] - half, D_1F800034_U16[0] - half, D_1F800034_U16[1] + half,
+                    setXY4(prim, D_1F800034_U16[0] - half, D_1F800034_U16[1] - half, D_1F800034_U16[0] + half,
+                           D_1F800034_U16[1] - half, D_1F800034_U16[0] - half, D_1F800034_U16[1] + half,
                            D_1F800034_U16[0] + half, D_1F800034_U16[1] + half);
                     PSX_SET_SEMI_TRANSPARENT(prim);
                     setUV4(prim, 224, 48, 255, 48, 224, 79, 255, 79);

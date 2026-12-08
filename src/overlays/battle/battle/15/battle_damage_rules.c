@@ -282,7 +282,8 @@ MATCH void Battle_AddStatus(u8 battler_index, u16 status_mask) {
             }
         }
     }
-    if ((status_mask & STATUS_CONFUSED) && (func_800A3638(battler_index, 8) & BYTE_MASK) && !(status & (STATUS_UNK_11 | STATUS_SLEEPING | STATUS_CONFUSED | STATUS_PARALYZED))) {
+    if ((status_mask & STATUS_CONFUSED) && (func_800A3638(battler_index, 8) & BYTE_MASK) &&
+        !(status & (STATUS_UNK_11 | STATUS_SLEEPING | STATUS_CONFUSED | STATUS_PARALYZED))) {
         acc = &g_Battle.pending_status;
         *acc |= STATUS_CONFUSED;
         func_801DDFEC(battler_index);
@@ -296,7 +297,8 @@ MATCH void Battle_AddStatus(u8 battler_index, u16 status_mask) {
             ENEMY_COMBATANT(battler_index).turn.damage_flags.value &= ~2;
         }
     }
-    if ((status_mask & STATUS_BLIND) && (func_800A3638(battler_index, 9) & BYTE_MASK) && (func_800A36BC(battler_index, 0x2B) & BYTE_MASK) &&
+    if ((status_mask & STATUS_BLIND) && (func_800A3638(battler_index, 9) & BYTE_MASK) &&
+        (func_800A36BC(battler_index, 0x2B) & BYTE_MASK) &&
         !(status & (STATUS_UNK_11 | STATUS_BLIND | STATUS_PARALYZED))) {
         acc = &g_Battle.pending_status;
         *acc |= STATUS_BLIND;
@@ -698,8 +700,8 @@ MATCH void Battle_ResetPartyStats(void) {
             work->chr.base.agility                 = stat;
             g_Game.members[slot].chr.stats.agility = stat;
 
-            stat                                        = g_Game.members[slot].chr.base.intelligence + tpl->intelligence;
-            work->chr.base.intelligence                 = stat;
+            stat                        = g_Game.members[slot].chr.base.intelligence + tpl->intelligence;
+            work->chr.base.intelligence = stat;
             g_Game.members[slot].chr.stats.intelligence = stat;
 
             res                                           = tpl->resistances[0];
@@ -734,7 +736,8 @@ MATCH void Battle_ResetPartyStats(void) {
     } while (BATTLER_IS_PLAYER(slot));
 }
 
-u16 D_800B492C[16]                = {0x0055, 0x005A, 0x005F, 0x0064, 0x0069, 0x006E, 0x0073, 0x0078, 0x012C, 0x00C8, 0x0064, 0x004B, 0x0032, 0x0019, 0x0000, 0xFF9C};
+u16 D_800B492C[16]                = {0x0055, 0x005A, 0x005F, 0x0064, 0x0069, 0x006E, 0x0073, 0x0078,
+                                     0x012C, 0x00C8, 0x0064, 0x004B, 0x0032, 0x0019, 0x0000, 0xFF9C};
 /* D_800B494C */
 s16 g_BattleElementHitRates[8]    = {0xFFFF, 0x0096, 0x0064, 0x004B, 0x0032, 0x0019, 0x0000, 0x0000};
 /* D_800B495C */

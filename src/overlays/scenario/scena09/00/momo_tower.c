@@ -58,7 +58,8 @@ MATCH void Scene_RunFactoryBoss(void) {
             g_AreaDrawFlags          = 0;
             g_ScenarioState.sub_step = 6;
             SYS_SetFlag(g_SceneFlags, 0x1E);
-            Game_RequestAreaChange(AREA_ID_HIDDEN_FACTORY_HUGE_SLUG, 0xA8000, 0xB0000, AREA_ENTRY_MAP_LOADING | FACING_LEFT);
+            Game_RequestAreaChange(AREA_ID_HIDDEN_FACTORY_HUGE_SLUG, 0xA8000, 0xB0000,
+                                   AREA_ENTRY_MAP_LOADING | FACING_LEFT);
             g_GamePrevSelection = 0x61;
             break;
         case 6:
@@ -124,7 +125,8 @@ MATCH void Scene_RunPlantCamp(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             g_ScenarioState.sub_step = 1;
-            Game_RequestAreaChange(AREA_ID_CAMP_BEFORE_ANGEL_TOWER, TO_COORD_HALF(61), TO_COORD(11), AREA_ENTRY_MAP_LOADING | FACING_DOWN);
+            Game_RequestAreaChange(AREA_ID_CAMP_BEFORE_ANGEL_TOWER, TO_COORD_HALF(61), TO_COORD(11),
+                                   AREA_ENTRY_MAP_LOADING | FACING_DOWN);
             break;
         case 1:
             if (g_ScriptVars[0] == 0x0F) {

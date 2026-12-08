@@ -9,7 +9,8 @@
 
 /* func_801F2C38 */
 MATCH void Fishing_ShowLocation(void) {
-    AREA_SHOW_WORLDMAP_SPOT_STRIDED(g_AreaRegionMessages, 9, g_AreaMapPoints, g_AreaFishingSpots, g_AreaFishingSpotFish, 3, 5, 5, g_AreaManilloName);
+    AREA_SHOW_WORLDMAP_SPOT_STRIDED(g_AreaRegionMessages, 9, g_AreaMapPoints, g_AreaFishingSpots, g_AreaFishingSpotFish,
+                                    3, 5, 5, g_AreaManilloName);
 }
 
 /* func_801F2EEC */

@@ -130,8 +130,9 @@ MATCH void Battle_DrawFrameBevel(s16 x, s16 y, s32 bevel_index, s32 shade) {
     prim = GFX_CURSOR(POLY_F4);
     SetPolyF4(prim);
     bevel_index = (bevel_index & BYTE_MASK) * 0x10;
-    setXY4(prim, x + BATTLE_BEVEL_AT(bevel_index)->top_left.vx, y + BATTLE_BEVEL_AT(bevel_index)->top_left.vy, x + BATTLE_BEVEL_AT(bevel_index)->top_right.vx,
-           y + BATTLE_BEVEL_AT(bevel_index)->top_right.vy, x + BATTLE_BEVEL_AT(bevel_index)->bottom_left.vx, y + BATTLE_BEVEL_AT(bevel_index)->bottom_left.vy,
+    setXY4(prim, x + BATTLE_BEVEL_AT(bevel_index)->top_left.vx, y + BATTLE_BEVEL_AT(bevel_index)->top_left.vy,
+           x + BATTLE_BEVEL_AT(bevel_index)->top_right.vx, y + BATTLE_BEVEL_AT(bevel_index)->top_right.vy,
+           x + BATTLE_BEVEL_AT(bevel_index)->bottom_left.vx, y + BATTLE_BEVEL_AT(bevel_index)->bottom_left.vy,
            x + BATTLE_BEVEL_AT(bevel_index)->bottom_right.vx, y + BATTLE_BEVEL_AT(bevel_index)->bottom_right.vy);
     shade &= BYTE_MASK;
     selector = &g_SaveData.window_style;

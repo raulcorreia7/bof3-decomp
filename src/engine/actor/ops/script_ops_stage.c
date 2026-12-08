@@ -42,7 +42,8 @@ MATCH u8 Script_OpsRunStage(ScriptState* state, ScriptStream table, u8 value) {
             break;
         }
         case ACTOR_SCRIPT_STAGE_CAMERA_SCROLL: {
-            if ((g_AreaScrollTargetCoordX.fixed != g_Game.members[0].pos.x.fixed) || (g_AreaScrollTargetCoordY.fixed != g_Game.members[0].pos.y.fixed)) {
+            if ((g_AreaScrollTargetCoordX.fixed != g_Game.members[0].pos.x.fixed) ||
+                (g_AreaScrollTargetCoordY.fixed != g_Game.members[0].pos.y.fixed)) {
                 delta_x = g_AreaScrollTargetCoordX.fixed - g_Game.members[0].pos.x.fixed;
                 delta_x = ABS(delta_x);
                 sel     = (u32)delta_x >> 15;
@@ -109,7 +110,8 @@ MATCH u8 Script_OpsRunStage(ScriptState* state, ScriptStream table, u8 value) {
             flag = SCRIPT_ARG8(table, state, 1);
             slot = g_GameState->chr.character_id;
             SELF(Actor)->param.value =
-                Actor_SpawnAt(flag - 0x90, -((flag ^ 0x94) == 0) & 0xA, D_80181B28[g_CharSlot[slot]], SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, SELF(Actor)->pos.z.fixed);
+                Actor_SpawnAt(flag - 0x90, -((flag ^ 0x94) == 0) & 0xA, D_80181B28[g_CharSlot[slot]],
+                              SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, SELF(Actor)->pos.z.fixed);
             state->cursor += 1;
             break;
         }

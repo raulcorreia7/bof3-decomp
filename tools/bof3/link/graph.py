@@ -1,4 +1,4 @@
-"""The Meson build graph of one target: its objects, how each is made, and its link script."""
+"""The build graph of one target: its objects, how each is made, and its link script."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from bof3.resolve.ids import asm_dir
 
 __all__ = ["Row", "flat", "link_script", "object_name", "rows", "source_object"]
 
-#: Characters that cannot appear in a path, because the flat name or a Meson/ld
+#: Characters that cannot appear in a path, because the flat name or a Ninja/ld
 #: script would read them differently.
 _RESERVED = re.compile(r"[+@\s]")
 

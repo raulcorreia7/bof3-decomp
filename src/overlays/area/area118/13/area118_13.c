@@ -56,7 +56,8 @@ MATCH static void Area_FactoryClockTick(void) {
 
 /* func_801F2D78 */
 MATCH static void Area_FactoryClockStop(void) {
-    if (g_GameStateIndex != GAME_REQUEST_MESSAGE && g_GameEntryState != GAME_MODE_MESSAGE && g_Game.members[0].u.field.mode.unsigned_value != 2 && g_GameStateIndex != GAME_REQUEST_MENU &&
+    if (g_GameStateIndex != GAME_REQUEST_MESSAGE && g_GameEntryState != GAME_MODE_MESSAGE &&
+        g_Game.members[0].u.field.mode.unsigned_value != 2 && g_GameStateIndex != GAME_REQUEST_MENU &&
         g_GameEntryState != GAME_MODE_MENU && (g_PadStates[0].pressed & g_InputMasks[FIELD_INPUT_MENU]) == 0) {
         Game_SetScriptActive();
         g_ScenarioState.sub_step = 5;
@@ -141,12 +142,16 @@ MATCH static void Area_FactoryGateStart(void) {
     SELF(Actor)->screen_x         = D_801F514C[entry];
     SELF(Actor)->screen_y         = 0;
     if (!SYS_TestFlag(D_80144ED0, SELF(Actor)->param.value)) {
-        (g_AreaCellCodes + COORD_INT(SELF(Actor)->pos.y) * AREA_MAP_BUNDLE->width)[COORD_INT(SELF(Actor)->pos.x)]                                                                         = 0x52;
-        (g_AreaCellCodes + (COORD_INT(SELF(Actor)->pos.y) + (SELF(Actor)->direction == FACING_UP_LEFT)) * AREA_MAP_BUNDLE->width)[COORD_INT(SELF(Actor)->pos.x) + SELF(Actor)->direction] = 0x52;
-        SELF(Actor)->header.step                                                                                                                                                          = 5;
+        (g_AreaCellCodes + COORD_INT(SELF(Actor)->pos.y) * AREA_MAP_BUNDLE->width)[COORD_INT(SELF(Actor)->pos.x)] =
+            0x52;
+        (g_AreaCellCodes + (COORD_INT(SELF(Actor)->pos.y) + (SELF(Actor)->direction == FACING_UP_LEFT)) *
+                               AREA_MAP_BUNDLE->width)[COORD_INT(SELF(Actor)->pos.x) + SELF(Actor)->direction] = 0x52;
+        SELF(Actor)->header.step                                                                               = 5;
     } else {
-        (g_AreaCellCodes + COORD_INT(SELF(Actor)->pos.y) * AREA_MAP_BUNDLE->width)[COORD_INT(SELF(Actor)->pos.x)]                                                                         = 0xA1;
-        (g_AreaCellCodes + (COORD_INT(SELF(Actor)->pos.y) + (SELF(Actor)->direction == FACING_UP_LEFT)) * AREA_MAP_BUNDLE->width)[COORD_INT(SELF(Actor)->pos.x) + SELF(Actor)->direction] = 0xA1;
+        (g_AreaCellCodes + COORD_INT(SELF(Actor)->pos.y) * AREA_MAP_BUNDLE->width)[COORD_INT(SELF(Actor)->pos.x)] =
+            0xA1;
+        (g_AreaCellCodes + (COORD_INT(SELF(Actor)->pos.y) + (SELF(Actor)->direction == FACING_UP_LEFT)) *
+                               AREA_MAP_BUNDLE->width)[COORD_INT(SELF(Actor)->pos.x) + SELF(Actor)->direction] = 0xA1;
         SELF(Actor)->header.step++;
         AREA_ENTRY_CELL_AWAY_STEP(-0x100, 1)
     }
@@ -164,7 +169,8 @@ MATCH static void Area_FactoryGateWait(void) {
         }
     }
     if (SELF(Actor)->direction != FACING_UP_LEFT) {
-        if (abs(g_Game.members[0].pos.y.fixed - (TO_COORD(COORD_INT(SELF(Actor)->pos.y) + 1) | COORD_HALF)) <= COORD_HALF) {
+        if (abs(g_Game.members[0].pos.y.fixed - (TO_COORD(COORD_INT(SELF(Actor)->pos.y) + 1) | COORD_HALF)) <=
+            COORD_HALF) {
             if (abs(g_Game.members[0].pos.x.fixed - TO_COORD(COORD_INT(SELF(Actor)->pos.x))) <= TO_COORD(1) ||
                 abs(g_Game.members[0].pos.x.fixed - TO_COORD(COORD_INT(SELF(Actor)->pos.x) + 1)) <= TO_COORD(1)) {
                 if (g_GameStateIndex == GAME_REQUEST_IDLE) {
@@ -174,7 +180,8 @@ MATCH static void Area_FactoryGateWait(void) {
             }
         }
     } else {
-        if (abs(g_Game.members[0].pos.x.fixed - (TO_COORD(COORD_INT(SELF(Actor)->pos.x) + 1) | COORD_HALF)) <= COORD_HALF) {
+        if (abs(g_Game.members[0].pos.x.fixed - (TO_COORD(COORD_INT(SELF(Actor)->pos.x) + 1) | COORD_HALF)) <=
+            COORD_HALF) {
             if (abs(g_Game.members[0].pos.y.fixed - TO_COORD(COORD_INT(SELF(Actor)->pos.y))) <= TO_COORD(1) ||
                 abs(g_Game.members[0].pos.y.fixed - TO_COORD(COORD_INT(SELF(Actor)->pos.y) + 1)) <= TO_COORD(1)) {
                 if (g_GameStateIndex == GAME_REQUEST_IDLE) {
@@ -252,9 +259,11 @@ MATCH static void Area_FactoryGateRaise(void) {
 /* func_801F3748 */
 MATCH static void Area_FactoryGateClosed(void) {
     if (SYS_TestFlag(D_80144ED0, SELF(Actor)->param.value)) {
-        (g_AreaCellCodes + COORD_INT(SELF(Actor)->pos.y) * AREA_MAP_BUNDLE->width)[COORD_INT(SELF(Actor)->pos.x)]                                                                         = 0xA1;
-        (g_AreaCellCodes + (COORD_INT(SELF(Actor)->pos.y) + (SELF(Actor)->direction == FACING_UP_LEFT)) * AREA_MAP_BUNDLE->width)[COORD_INT(SELF(Actor)->pos.x) + SELF(Actor)->direction] = 0xA1;
-        SELF(Actor)->header.step                                                                                                                                                          = 1;
+        (g_AreaCellCodes + COORD_INT(SELF(Actor)->pos.y) * AREA_MAP_BUNDLE->width)[COORD_INT(SELF(Actor)->pos.x)] =
+            0xA1;
+        (g_AreaCellCodes + (COORD_INT(SELF(Actor)->pos.y) + (SELF(Actor)->direction == FACING_UP_LEFT)) *
+                               AREA_MAP_BUNDLE->width)[COORD_INT(SELF(Actor)->pos.x) + SELF(Actor)->direction] = 0xA1;
+        SELF(Actor)->header.step                                                                               = 1;
     }
     Area_FactoryDrawGate(1);
 }
@@ -284,13 +293,19 @@ MATCH static void Area_FactoryDrawGate(s32 sample_height) {
     SetPolyFT4(prim);
     SetShadeTex(prim, 0);
     if (SELF(Actor)->direction != 0) {
-        g_ScratchPadVectors[0].vy = g_ScratchPadVectors[1].vy = g_ScratchPadVectors[2].vy = g_ScratchPadVectors[3].vy = ((FIX_INT(SELF(Actor)->pos.y.fixed) - 0x80) << 7) | 0x40;
-        g_ScratchPadVectors[0].vx = g_ScratchPadVectors[2].vx = ((FIX_INT(SELF(Actor)->pos.x.fixed) - 0x7F) << 7) - ((u16)SELF(Actor)->screen_y - 0x40);
-        g_ScratchPadVectors[1].vx = g_ScratchPadVectors[3].vx = ((FIX_INT(SELF(Actor)->pos.x.fixed) - 0x80) << 7) - ((u16)SELF(Actor)->screen_y + 0x40);
+        g_ScratchPadVectors[0].vy = g_ScratchPadVectors[1].vy = g_ScratchPadVectors[2].vy = g_ScratchPadVectors[3].vy =
+            ((FIX_INT(SELF(Actor)->pos.y.fixed) - 0x80) << 7) | 0x40;
+        g_ScratchPadVectors[0].vx = g_ScratchPadVectors[2].vx =
+            ((FIX_INT(SELF(Actor)->pos.x.fixed) - 0x7F) << 7) - ((u16)SELF(Actor)->screen_y - 0x40);
+        g_ScratchPadVectors[1].vx = g_ScratchPadVectors[3].vx =
+            ((FIX_INT(SELF(Actor)->pos.x.fixed) - 0x80) << 7) - ((u16)SELF(Actor)->screen_y + 0x40);
     } else {
-        g_ScratchPadVectors[0].vx = g_ScratchPadVectors[1].vx = g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx = ((FIX_INT(SELF(Actor)->pos.x.fixed) - 0x80) << 7) | 0x40;
-        g_ScratchPadVectors[0].vy = g_ScratchPadVectors[2].vy = ((FIX_INT(SELF(Actor)->pos.y.fixed) - 0x7F) << 7) + ((u16)SELF(Actor)->screen_y + 0x40);
-        g_ScratchPadVectors[1].vy = g_ScratchPadVectors[3].vy = ((FIX_INT(SELF(Actor)->pos.y.fixed) - 0x80) << 7) + (s16)(SELF(Actor)->screen_y - 0x40);
+        g_ScratchPadVectors[0].vx = g_ScratchPadVectors[1].vx = g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx =
+            ((FIX_INT(SELF(Actor)->pos.x.fixed) - 0x80) << 7) | 0x40;
+        g_ScratchPadVectors[0].vy = g_ScratchPadVectors[2].vy =
+            ((FIX_INT(SELF(Actor)->pos.y.fixed) - 0x7F) << 7) + ((u16)SELF(Actor)->screen_y + 0x40);
+        g_ScratchPadVectors[1].vy = g_ScratchPadVectors[3].vy =
+            ((FIX_INT(SELF(Actor)->pos.y.fixed) - 0x80) << 7) + (s16)(SELF(Actor)->screen_y - 0x40);
     }
     if (sample_height != 0) {
         x                         = (g_ScratchPadVectors[0].vx + 0x4000) << 9;
@@ -305,9 +320,11 @@ MATCH static void Area_FactoryDrawGate(s32 sample_height) {
         g_ScratchPadVectors[0].vz = g_ScratchPadVectors[1].vz = (u16)SELF(Actor)->sort_key - 0x140;
         g_ScratchPadVectors[2].vz = g_ScratchPadVectors[3].vz = (u16)SELF(Actor)->sort_key;
     }
-    RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &depth,
-                  &flag);
-    Area_ApplyTileToQuad((SELF(Actor)->direction * AREA118_FLOOR_QUAD_DIRECTION_STEP << 16) | AREA118_FLOOR_QUAD_SPRITE_WORD | (s16)SELF(Actor)->screen_x, prim, 1);
+    RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3],
+                  (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &depth, &flag);
+    Area_ApplyTileToQuad((SELF(Actor)->direction * AREA118_FLOOR_QUAD_DIRECTION_STEP << 16) |
+                             AREA118_FLOOR_QUAD_SPRITE_WORD | (s16)SELF(Actor)->screen_x,
+                         prim, 1);
     GFX_AddPrim(GFX_LAYER_FIELD_SCENE, sizeof(POLY_FT4));
 }
 
@@ -339,18 +356,21 @@ MATCH static void Area_FactoryMirrorGateStart(void) {
     SELF(Actor)->screen_x         = D_801F514C[entry];
     SELF(Actor)->screen_y         = 0;
 
-    (g_AreaCellCodes + COORD_INT(SELF(Actor)->pos.y) * AREA_MAP_BUNDLE->width)[COORD_INT(SELF(Actor)->pos.x)]       = 0x52;
-    (g_AreaCellCodes + (COORD_INT(SELF(Actor)->pos.y) + 1) * AREA_MAP_BUNDLE->width)[COORD_INT(SELF(Actor)->pos.x)] = 0x52;
+    (g_AreaCellCodes + COORD_INT(SELF(Actor)->pos.y) * AREA_MAP_BUNDLE->width)[COORD_INT(SELF(Actor)->pos.x)] = 0x52;
+    (g_AreaCellCodes + (COORD_INT(SELF(Actor)->pos.y) + 1) * AREA_MAP_BUNDLE->width)[COORD_INT(SELF(Actor)->pos.x)] =
+        0x52;
     SELF(Actor)->header.step++;
 
     if (abs(g_Game.members[0].pos.x.fixed - (TO_COORD(COORD_INT(SELF(Actor)->pos.x) + 1) | COORD_HALF)) <= COORD_HALF) {
         if (abs(g_Game.members[0].pos.y.fixed - TO_COORD(COORD_INT(SELF(Actor)->pos.y))) <= TO_COORD(1) ||
             abs(g_Game.members[0].pos.y.fixed - TO_COORD(COORD_INT(SELF(Actor)->pos.y) + 1)) <= TO_COORD(1)) {
-            (g_AreaCellCodes + COORD_INT(SELF(Actor)->pos.y) * AREA_MAP_BUNDLE->width)[COORD_INT(SELF(Actor)->pos.x)]       = 0xA1;
-            (g_AreaCellCodes + (COORD_INT(SELF(Actor)->pos.y) + 1) * AREA_MAP_BUNDLE->width)[COORD_INT(SELF(Actor)->pos.x)] = 0xA1;
-            screen_y                                                                                                        = -0x100;
-            SELF(Actor)->screen_y                                                                                           = screen_y;
-            SELF(Actor)->header.step                                                                                        = 3;
+            (g_AreaCellCodes + COORD_INT(SELF(Actor)->pos.y) * AREA_MAP_BUNDLE->width)[COORD_INT(SELF(Actor)->pos.x)] =
+                0xA1;
+            (g_AreaCellCodes +
+             (COORD_INT(SELF(Actor)->pos.y) + 1) * AREA_MAP_BUNDLE->width)[COORD_INT(SELF(Actor)->pos.x)] = 0xA1;
+            screen_y                                                                                      = -0x100;
+            SELF(Actor)->screen_y                                                                         = screen_y;
+            SELF(Actor)->header.step                                                                      = 3;
         }
     }
     Area_FactoryDrawGate(0);
@@ -362,21 +382,26 @@ MATCH static void Area_FactoryMirrorGateWait(void) {
         if (g_GameStateIndex == GAME_REQUEST_IDLE) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x00));
         }
-        (g_AreaCellCodes + COORD_INT(SELF(Actor)->pos.y) * AREA_MAP_BUNDLE->width)[COORD_INT(SELF(Actor)->pos.x)]       = 0xA1;
-        (g_AreaCellCodes + (COORD_INT(SELF(Actor)->pos.y) + 1) * AREA_MAP_BUNDLE->width)[COORD_INT(SELF(Actor)->pos.x)] = 0xA1;
-        SELF(Actor)->header.step                                                                                        = 2;
+        (g_AreaCellCodes + COORD_INT(SELF(Actor)->pos.y) * AREA_MAP_BUNDLE->width)[COORD_INT(SELF(Actor)->pos.x)] =
+            0xA1;
+        (g_AreaCellCodes +
+         (COORD_INT(SELF(Actor)->pos.y) + 1) * AREA_MAP_BUNDLE->width)[COORD_INT(SELF(Actor)->pos.x)] = 0xA1;
+        SELF(Actor)->header.step                                                                      = 2;
     }
     Area_FactoryDrawGate(1);
 }
 
 MATCH static void func_801F3FD0(void) {
     if (g_AreaSceneMode != SELF(Actor)->counter) {
-        if (abs(g_Game.members[0].pos.x.fixed - (TO_COORD((s32)COORD_INT(SELF(Actor)->pos.x) + 1) | COORD_HALF)) > TO_COORD(2) ||
+        if (abs(g_Game.members[0].pos.x.fixed - (TO_COORD((s32)COORD_INT(SELF(Actor)->pos.x) + 1) | COORD_HALF)) >
+                TO_COORD(2) ||
             (abs(g_Game.members[0].pos.y.fixed - TO_COORD((s32)COORD_INT(SELF(Actor)->pos.y))) > TO_COORD(2) &&
              abs(g_Game.members[0].pos.y.fixed - TO_COORD((s32)COORD_INT(SELF(Actor)->pos.y) + 1)) > TO_COORD(2))) {
-            (g_AreaCellCodes + COORD_INT(SELF(Actor)->pos.y) * AREA_MAP_BUNDLE->width)[COORD_INT(SELF(Actor)->pos.x)]       = 0x52;
-            (g_AreaCellCodes + (COORD_INT(SELF(Actor)->pos.y) + 1) * AREA_MAP_BUNDLE->width)[COORD_INT(SELF(Actor)->pos.x)] = 0x52;
-            SELF(Actor)->header.step                                                                                        = 4;
+            (g_AreaCellCodes + COORD_INT(SELF(Actor)->pos.y) * AREA_MAP_BUNDLE->width)[COORD_INT(SELF(Actor)->pos.x)] =
+                0x52;
+            (g_AreaCellCodes +
+             (COORD_INT(SELF(Actor)->pos.y) + 1) * AREA_MAP_BUNDLE->width)[COORD_INT(SELF(Actor)->pos.x)] = 0x52;
+            SELF(Actor)->header.step                                                                      = 4;
         }
     }
     Area_FactoryDrawGate(0);
@@ -417,7 +442,8 @@ MATCH static void Area_FactoryWallShine(void) {
         SELF(Actor)->timer = 9;
         SELF(Actor)->header.step++;
     }
-    Area_FactoryDrawWall(SELF(Actor)->param.value + SYS_TestFlag(flags, D_801F5138[SELF(Actor)->param.value]) * 4 + 1, 0x40);
+    Area_FactoryDrawWall(SELF(Actor)->param.value + SYS_TestFlag(flags, D_801F5138[SELF(Actor)->param.value]) * 4 + 1,
+                         0x40);
     Area_FactoryDrawWallLine();
 }
 
@@ -428,7 +454,9 @@ MATCH static void Area_FactoryWallSink(void) {
         SELF(Actor)->header.step++;
     }
     Area_FactoryDrawWall(0, 0x40);
-    Area_FactoryDrawWall(SELF(Actor)->param.value + SYS_TestFlag(D_80144ED0, D_801F5138[SELF(Actor)->param.value]) * 4 + 1, SELF(Actor)->timer << 3);
+    Area_FactoryDrawWall(SELF(Actor)->param.value + SYS_TestFlag(D_80144ED0, D_801F5138[SELF(Actor)->param.value]) * 4 +
+                             1,
+                         SELF(Actor)->timer << 3);
     Area_FactoryDrawWallLine();
 }
 
@@ -462,7 +490,8 @@ MATCH static void Area_FactoryDrawWall(s32 tile, s32 height) {
     SVECTOR*  vectors;
 
     vectors       = g_ScratchPadVectors;
-    vectors[0].vx = vectors[1].vx = vectors[2].vx = vectors[3].vx = ((FIX_INT(SELF(Actor)->pos.x.fixed) - 0x80) << 7) + 0x40;
+    vectors[0].vx = vectors[1].vx = vectors[2].vx = vectors[3].vx =
+        ((FIX_INT(SELF(Actor)->pos.x.fixed) - 0x80) << 7) + 0x40;
     vectors[0].vy = vectors[2].vy = ((FIX_INT(SELF(Actor)->pos.y.fixed) - 0x80) << 7) + height - 8;
     vectors[1].vy = vectors[3].vy = ((FIX_INT(SELF(Actor)->pos.y.fixed) - 0x80) << 7) - height + 8;
     x                             = (vectors[0].vx + 0x4000) << 9;
@@ -476,7 +505,8 @@ MATCH static void Area_FactoryDrawWall(s32 tile, s32 height) {
     prim                          = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
     SetShadeTex(prim, 0);
-    RotTransPers4(&vectors[0], &vectors[1], &vectors[2], &vectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &depth, &flag);
+    RotTransPers4(&vectors[0], &vectors[1], &vectors[2], &vectors[3], (long*)&prim->x0, (long*)&prim->x1,
+                  (long*)&prim->x2, (long*)&prim->x3, &depth, &flag);
     Area_ApplyTileToQuad(((0x2850 << 16) | 0xF3) + tile, prim, 1);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(POLY_FT4));
 }
@@ -503,10 +533,13 @@ MATCH static void Area_FactoryDrawWallLine(void) {
     prim->g0 = shade;
     prim->r0 = shade;
     g_ScratchPadVectors[0].vz =
-        -Area_HeightSample((g_ScratchPadVectors[0].vx + 0x4000) << 9, (g_ScratchPadVectors[0].vy + 0x4000) << 9) / 2 - COORD_INT(SELF(Actor)->pos.z) - 60 + (g_FrameCount % 48) * 2;
+        -Area_HeightSample((g_ScratchPadVectors[0].vx + 0x4000) << 9, (g_ScratchPadVectors[0].vy + 0x4000) << 9) / 2 -
+        COORD_INT(SELF(Actor)->pos.z) - 60 + (g_FrameCount % 48) * 2;
     g_ScratchPadVectors[1].vz =
-        -Area_HeightSample((g_ScratchPadVectors[1].vx + 0x4000) << 9, (g_ScratchPadVectors[1].vy + 0x4000) << 9) / 2 - COORD_INT(SELF(Actor)->pos.z) - 60 + (g_FrameCount % 48) * 2;
-    RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0, (long*)&prim->x1, (long*)g_ScratchPad.screen, &depth, &flag);
+        -Area_HeightSample((g_ScratchPadVectors[1].vx + 0x4000) << 9, (g_ScratchPadVectors[1].vy + 0x4000) << 9) / 2 -
+        COORD_INT(SELF(Actor)->pos.z) - 60 + (g_FrameCount % 48) * 2;
+    RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
+                  (long*)&prim->x1, (long*)g_ScratchPad.screen, &depth, &flag);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(LINE_F2));
 
     tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256);
@@ -527,37 +560,52 @@ Callback D_801F5124[3] = {func_801F2C48, Area_FactoryClockTick, Area_FactoryCloc
 
 Callback D_801F5130[2] = {Area_FactoryPulseStart, Area_FactoryPulsePulse};
 
-u8 D_801F5138[52] = {12, 13, 15, 17, 0,  254, 192, 250, 64, 252, 64, 252, 64, 252, 0, 254, 128, 255, 0, 0,  37, 1,  41, 1,  39, 1,
-                     37, 1,  35, 1,  39, 1,   37,  1,   0,  0,   71, 3,   6,  3,   6, 7,   6,   17,  6, 27, 58, 17, 63, 22, 0,  0};
+u8 D_801F5138[52] = {12, 13, 15, 17, 0,  254, 192, 250, 64, 252, 64, 252, 64, 252, 0,  254, 128, 255,
+                     0,  0,  37, 1,  41, 1,   39,  1,   37, 1,   35, 1,   39, 1,   37, 1,   0,   0,
+                     71, 3,  6,  3,  6,  7,   6,   17,  6,  27,  58, 17,  63, 22,  0,  0};
 
-Callback D_801F516C[6] = {Area_FactoryGateStart, Area_FactoryGateWait, Area_FactoryGateLower, func_801F3590, Area_FactoryGateRaise, Area_FactoryGateClosed};
+Callback D_801F516C[6] = {Area_FactoryGateStart, Area_FactoryGateWait,  Area_FactoryGateLower,
+                          func_801F3590,         Area_FactoryGateRaise, Area_FactoryGateClosed};
 
-Callback D_801F5184[5] = {Area_FactoryMirrorGateStart, Area_FactoryMirrorGateWait, Area_FactoryGateLower, func_801F3FD0, Area_FactoryGateRaise};
+Callback D_801F5184[5] = {Area_FactoryMirrorGateStart, Area_FactoryMirrorGateWait, Area_FactoryGateLower, func_801F3FD0,
+                          Area_FactoryGateRaise};
 
 u8 D_801F5198[4] = {0, 12, 13, 15};
 
-Callback D_801F519C[5] = {Area_FactoryWallStart, Area_FactoryWallShine, Area_FactoryWallSink, Area_FactoryWallWaitSet, Area_FactoryWallFlash};
+Callback D_801F519C[5] = {Area_FactoryWallStart, Area_FactoryWallShine, Area_FactoryWallSink, Area_FactoryWallWaitSet,
+                          Area_FactoryWallFlash};
 
 u8 D_801F51B0[20] = {64, 18, 59, 13, 192, 254, 64, 253, 0, 0, 44, 0, 44, 40, 20, 36, 36, 0, 0, 0};
 
-u8 g_AreaExits[288] = {34,  6,  118, 0, 0, 59, 128, 17, 1,   2, 3,   0,  39,  11, 118, 0, 0, 64, 128, 22, 1,   2, 3,   0,  58,  17, 118, 0, 0, 33, 128, 6,  1,   2, 7, 0,  63,  22, 118, 0, 0,   38,
-                       128, 11, 1,   2, 7, 0,  60,  24, 118, 0, 128, 37, 0,   94, 0,   2, 5, 0,  37,  93, 118, 0, 128, 60, 0,   23, 0,   2, 1, 0,  73,  24, 118, 0, 0, 54, 128, 89, 1,   2, 3,   0,
-                       53,  89, 118, 0, 0, 72, 128, 24, 1,   2, 7,   0,  77,  17, 118, 0, 0, 7,  128, 27, 1,   2, 3,   0,  77,  6,  118, 0, 0, 7,  128, 17, 1,   2, 3, 0,  71,  3,  119, 0, 128, 81,
-                       0,   76, 0,   2, 1, 0,  52,  80, 118, 0, 0,   15, 0,   24, 1,   3, 7, 0,  6,   58, 117, 0, 0,   22, 0,   29, 0,   3, 1, 0,  18,  66, 117, 0, 0, 34, 128, 36, 1,   2, 3,   0,
-                       2,   69, 118, 0, 0, 74, 128, 82, 1,   2, 23,  0,  12,  3,  117, 0, 0, 68, 128, 75, 1,   2, 3,   0,  6,   3,  119, 0, 0, 88, 128, 65, 1,   2, 7, 0,  6,   7,  119, 0, 0,   88,
-                       128, 69, 1,   2, 7, 0,  3,   12, 119, 0, 0,   90, 128, 74, 1,   2, 7, 0,  6,   17, 118, 0, 0,   76, 128, 6,  1,   2, 7, 0,  6,   27, 118, 0, 0, 76, 128, 17, 1,   2, 7,   0,
-                       16,  23, 118, 0, 0, 53, 0,   81, 1,   3, 3,   0,  15,  8,  117, 0, 0, 2,  128, 21, 1,   2, 3,   0,  75,  82, 118, 0, 0, 3,  128, 69, 1,   2, 3, 0};
+u8 g_AreaExits[288] = {34, 6,  118, 0, 0,   59, 128, 17, 1, 2, 3,  0, 39, 11, 118, 0, 0,   64, 128, 22, 1, 2, 3, 0,
+                       58, 17, 118, 0, 0,   33, 128, 6,  1, 2, 7,  0, 63, 22, 118, 0, 0,   38, 128, 11, 1, 2, 7, 0,
+                       60, 24, 118, 0, 128, 37, 0,   94, 0, 2, 5,  0, 37, 93, 118, 0, 128, 60, 0,   23, 0, 2, 1, 0,
+                       73, 24, 118, 0, 0,   54, 128, 89, 1, 2, 3,  0, 53, 89, 118, 0, 0,   72, 128, 24, 1, 2, 7, 0,
+                       77, 17, 118, 0, 0,   7,  128, 27, 1, 2, 3,  0, 77, 6,  118, 0, 0,   7,  128, 17, 1, 2, 3, 0,
+                       71, 3,  119, 0, 128, 81, 0,   76, 0, 2, 1,  0, 52, 80, 118, 0, 0,   15, 0,   24, 1, 3, 7, 0,
+                       6,  58, 117, 0, 0,   22, 0,   29, 0, 3, 1,  0, 18, 66, 117, 0, 0,   34, 128, 36, 1, 2, 3, 0,
+                       2,  69, 118, 0, 0,   74, 128, 82, 1, 2, 23, 0, 12, 3,  117, 0, 0,   68, 128, 75, 1, 2, 3, 0,
+                       6,  3,  119, 0, 0,   88, 128, 65, 1, 2, 7,  0, 6,  7,  119, 0, 0,   88, 128, 69, 1, 2, 7, 0,
+                       3,  12, 119, 0, 0,   90, 128, 74, 1, 2, 7,  0, 6,  17, 118, 0, 0,   76, 128, 6,  1, 2, 7, 0,
+                       6,  27, 118, 0, 0,   76, 128, 17, 1, 2, 7,  0, 16, 23, 118, 0, 0,   53, 0,   81, 1, 3, 3, 0,
+                       15, 8,  117, 0, 0,   2,  128, 21, 1, 2, 3,  0, 75, 82, 118, 0, 0,   3,  128, 69, 1, 2, 3, 0};
 
-u8 g_AreaUnk2C[72] = {29, 5,   1, 2, 1,  128, 0,   0, 64, 9,   1, 2, 1, 128, 0,   0, 67, 9,   1, 2, 76, 14, 0,   0, 6,  17,  135, 2, 14, 128, 1,   0, 71, 3,   7, 2,
-                      14, 128, 1, 0, 63, 22,  135, 2, 14, 128, 1, 0, 6, 7,   135, 2, 14, 128, 1, 0, 58, 17, 135, 2, 14, 128, 1,   0, 6,  3,   135, 2, 2,  128, 2, 0};
+u8 g_AreaUnk2C[72] = {29, 5,  1,   2, 1,  128, 0, 0, 64, 9,  1,   2, 1,  128, 0, 0, 67, 9,  1,   2, 76, 14,  0, 0,
+                      6,  17, 135, 2, 14, 128, 1, 0, 71, 3,  7,   2, 14, 128, 1, 0, 63, 22, 135, 2, 14, 128, 1, 0,
+                      6,  7,  135, 2, 14, 128, 1, 0, 58, 17, 135, 2, 14, 128, 1, 0, 6,  3,  135, 2, 2,  128, 2, 0};
 
-u8 g_AreaSetupStream[232] = {183, 1,   70,  1,   81,  6,   0,   0,   0,  0,   0,   0,   255, 255, 240, 8,   0,   224, 24,  0,   1,  0,   3,   15,  224, 24,  0,   2,  0,   2,  15,  224, 24,  0,
-                             3,   0,   1,   15,  224, 24,  0,   4,   0,  0,   15,  254, 240, 8,   2,   240, 0,   9,   224, 24,  0,  5,   0,   2,   79,  224, 24,  0,  6,   0,  1,   79,  253, 224,
-                             24,  0,   5,   0,   2,   15,  224, 24,  0,  6,   0,   1,   15,  254, 224, 24,  0,   0,   0,   1,   15, 224, 24,  0,   0,   0,   1,   80, 224, 24, 0,   1,   0,   2,
-                             80,  254, 144, 1,   2,   0,   0,   33,  0,  12,  81,  16,  2,   0,   0,   244, 0,   246, 9,   240, 8,  4,   16,  0,   183, 0,   1,   1,  5,   58, 0,   69,  6,   0,
-                             0,   9,   128, 0,   254, 240, 8,   3,   16, 0,   183, 0,   1,   1,   5,   3,   5,   56,  6,   0,   0,  9,   128, 1,   224, 112, 0,   0,  0,   0,  0,   254, 248, 246,
-                             10,  246, 11,  246, 12,  246, 13,  246, 14, 246, 15,  240, 8,   4,   16,  0,   183, 0,   1,   1,   5,  58,  0,   69,  6,   0,   0,   9,  0,   29, 254, 240, 8,   3,
-                             16,  0,   183, 0,   1,   1,   5,   3,   5,  56,  6,   0,   0,   9,   0,   30,  224, 112, 0,   0,   0,  0,   0,   254, 248, 245, 255, 0};
+u8 g_AreaSetupStream[232] = {
+    183, 1,   70,  1,   81,  6,   0,   0,   0,   0,   0,   0,   255, 255, 240, 8,   0,   224, 24, 0,   1,  0,
+    3,   15,  224, 24,  0,   2,   0,   2,   15,  224, 24,  0,   3,   0,   1,   15,  224, 24,  0,  4,   0,  0,
+    15,  254, 240, 8,   2,   240, 0,   9,   224, 24,  0,   5,   0,   2,   79,  224, 24,  0,   6,  0,   1,  79,
+    253, 224, 24,  0,   5,   0,   2,   15,  224, 24,  0,   6,   0,   1,   15,  254, 224, 24,  0,  0,   0,  1,
+    15,  224, 24,  0,   0,   0,   1,   80,  224, 24,  0,   1,   0,   2,   80,  254, 144, 1,   2,  0,   0,  33,
+    0,   12,  81,  16,  2,   0,   0,   244, 0,   246, 9,   240, 8,   4,   16,  0,   183, 0,   1,  1,   5,  58,
+    0,   69,  6,   0,   0,   9,   128, 0,   254, 240, 8,   3,   16,  0,   183, 0,   1,   1,   5,  3,   5,  56,
+    6,   0,   0,   9,   128, 1,   224, 112, 0,   0,   0,   0,   0,   254, 248, 246, 10,  246, 11, 246, 12, 246,
+    13,  246, 14,  246, 15,  240, 8,   4,   16,  0,   183, 0,   1,   1,   5,   58,  0,   69,  6,  0,   0,  9,
+    0,   29,  254, 240, 8,   3,   16,  0,   183, 0,   1,   1,   5,   3,   5,   56,  6,   0,   0,  9,   0,  30,
+    224, 112, 0,   0,   0,   0,   0,   254, 248, 245, 255, 0};
 
 u8 g_AreaScript0[4] = {255, 0, 0, 0};
 
@@ -595,45 +643,118 @@ u8 g_AreaScript14_14[12] = {13, 90, 0, 90, 0, 40, 161, 99, 239, 0, 0, 0};
 
 u8 g_AreaScript14_15[12] = {13, 90, 0, 90, 0, 40, 161, 99, 239, 0, 0, 0};
 
-u8* g_AreaScripts14[16] = {g_AreaScript14_0, g_AreaScript14_1, g_AreaScript14_2,  g_AreaScript14_3,  g_AreaScript14_4,  g_AreaScript14_5,  g_AreaScript14_6,  g_AreaScript14_7,
-                           g_AreaScript14_8, g_AreaScript14_9, g_AreaScript14_10, g_AreaScript14_11, g_AreaScript14_12, g_AreaScript14_13, g_AreaScript14_14, g_AreaScript14_15};
+u8* g_AreaScripts14[16] = {g_AreaScript14_0,  g_AreaScript14_1,  g_AreaScript14_2,  g_AreaScript14_3,
+                           g_AreaScript14_4,  g_AreaScript14_5,  g_AreaScript14_6,  g_AreaScript14_7,
+                           g_AreaScript14_8,  g_AreaScript14_9,  g_AreaScript14_10, g_AreaScript14_11,
+                           g_AreaScript14_12, g_AreaScript14_13, g_AreaScript14_14, g_AreaScript14_15};
 
 u8 g_AreaCameraScript0[4] = {239, 0, 0, 0};
 
 u8* g_AreaCameraScripts[1] = {g_AreaCameraScript0};
 
 PanelPiece g_AreaDefTarget0[28] = {
-    {9, {{64, 112, 0}, {64, -48, 0}, {64, 64, -112}, {64, 0, -112}}, {-4096, 10, -10}, {0xF65E, 0xF640, 0xD753, 0xD747}},
-    {9, {{-48, 112, 0}, {-48, 64, -112}, {-48, -48, 0}, {-48, 0, -112}}, {4096, 0, 0}, {0xF65E, 0xD753, 0xF640, 0xD747}},
-    {9, {{64, -96, 0}, {64, -48, 0}, {-48, -96, 0}, {-48, -48, 0}}, {0, 0, -4096}, {0xD478, 0xD483, 0xF078, 0xF083}},
-    {9, {{-48, -96, 0}, {-48, -48, 0}, {-64, -96, 0}, {-96, -16, 0}}, {0, 0, -4096}, {0xF078, 0xF083, 0xF378, 0xFD86}},
-    {9, {{64, -96, 0}, {64, -96, 0}, {64, -48, 0}, {96, -16, 0}}, {-188, 111, -4090}, {0xD478, 0xD178, 0xD483, 0xC886}},
-    {9, {{64, -48, 0}, {96, -16, 0}, {64, 0, -112}, {96, 16, -112}}, {1537, -3617, -1155}, {0xAD30, 0xAD21, 0x8C30, 0x8C21}},
-    {9, {{-48, -48, 0}, {-48, 0, -112}, {-96, -16, 0}, {-96, 16, -112}}, {-1544, -3612, -1160}, {0xAD1F, 0x8C1F, 0xAD2E, 0x8C2E}},
-    {9, {{-48, -48, 0}, {64, -48, 0}, {-48, 0, -112}, {64, 0, -112}}, {0, -3902, -1246}, {0xFC76, 0xFC60, 0xD876, 0xD860}},
-    {9, {{-48, 32, -112}, {-48, 0, -112}, {64, 32, -112}, {64, 0, -112}}, {0, 0, -4096}, {0x9E6F, 0x9E67, 0x7F6F, 0x7F67}},
-    {9, {{-16, 352, -160}, {-16, 352, -176}, {16, 352, -160}, {16, 352, -176}}, {0, 4095, -91}, {0xBE5E, 0xBE56, 0xAF5E, 0xAF56}},
-    {9, {{96, 64, -112}, {64, 64, -112}, {96, 16, -112}, {64, 0, -112}}, {0, 0, -4096}, {0xC79E, 0xD69E, 0xC794, 0xD690}},
-    {9, {{-96, 64, -112}, {-96, 16, -112}, {-48, 64, -112}, {-48, 0, -112}}, {0, 0, -4096}, {0xD69E, 0xD695, 0xC79E, 0xC791}},
-    {9, {{96, 112, 0}, {64, 112, 0}, {96, 64, -112}, {64, 64, -112}}, {0, 3717, -1721}, {0xDDAF, 0xDDA0, 0xB7AF, 0xB7A0}},
-    {9, {{-96, 112, 0}, {-96, 64, -112}, {-48, 112, 0}, {-48, 64, -112}}, {15, 3712, -1731}, {0xDDA0, 0xB7A0, 0xDDAF, 0xB7AF}},
-    {9, {{96, 112, 0}, {96, 64, -112}, {96, -16, 0}, {96, 16, -112}}, {4096, 0, 0}, {0xAE1F, 0x9012, 0xAE01, 0x900A}},
-    {9, {{-96, 112, 0}, {-96, -16, 0}, {-96, 64, -112}, {-96, 16, -112}}, {-4096, -12, -4}, {0xAD1F, 0xAD00, 0x8E13, 0x8E0A}},
-    {9, {{-16, 288, -192}, {-32, 32, -112}, {16, 288, -192}, {48, 32, -112}}, {0, -1185, -3921}, {0x915E, 0x9630, 0x845E, 0x7F30}},
-    {9, {{-32, 64, -64}, {-32, 32, -112}, {-16, 288, -160}, {-16, 288, -192}}, {-4083, 292, -140}, {0xA631, 0x9730, 0x9F5D, 0x975E}},
-    {9, {{48, 64, -64}, {16, 288, -160}, {48, 32, -112}, {16, 288, -192}}, {4079, 372, 0}, {0xA632, 0x9F5D, 0x9830, 0x985E}},
-    {9, {{16, 352, -176}, {-16, 352, -176}, {16, 288, -192}, {-16, 288, -192}}, {0, 769, -4023}, {0xAF56, 0xBE56, 0xAF47, 0xBE47}},
-    {9, {{-16, 352, -176}, {-16, 352, -160}, {-16, 288, -192}, {-16, 288, -160}}, {-4096, 0, 0}, {0xC356, 0xC956, 0xBF47, 0xC947}},
-    {9, {{16, 352, -176}, {16, 288, -192}, {16, 352, -160}, {16, 288, -160}}, {4096, 0, 0}, {0xC356, 0xBF47, 0xC956, 0xC947}},
-    {9, {{0, 352, -48}, {0, 288, -48}, {0, 352, -160}, {0, 288, -160}}, {-4096, -8, 0}, {0xCE6F, 0xCE60, 0xAF6F, 0xAF60}},
-    {9, {{64, -96, -48}, {96, -16, -48}, {64, -96, 0}, {96, -16, 0}}, {3695, -1768, 14}, {0xE09F, 0xE088, 0xEF9F, 0xEF88}},
-    {9, {{-64, -96, -32}, {-96, -16, -48}, {-64, -96, 0}, {-96, -16, 0}}, {-3709, -1737, 29}, {0xE088, 0xE09F, 0xEE88, 0xEE9F}},
-    {9, {{-48, 96, 0}, {-48, 32, -112}, {64, 96, 0}, {64, 32, -112}}, {0, 3685, -1788}, {0xF528, 0xCF28, 0xF53E, 0xCF3E}},
-    {9, {{-48, 112, 0}, {-48, 96, 0}, {64, 112, 0}, {64, 96, 0}}, {0, 0, -4096}, {0xD657, 0xCF57, 0xD640, 0xCF40}},
-    {9, {{-48, -96, -32}, {48, -96, -32}, {-48, -96, 0}, {64, -96, 0}}, {0, -4096, 36}, {0xE0CF, 0xE0A8, 0xEFCF, 0xEFA8}},
+    {9,
+     {{64, 112, 0}, {64, -48, 0}, {64, 64, -112}, {64, 0, -112}},
+     {-4096, 10, -10},
+     {0xF65E, 0xF640, 0xD753, 0xD747}                                                                                              },
+    {9,
+     {{-48, 112, 0}, {-48, 64, -112}, {-48, -48, 0}, {-48, 0, -112}},
+     {4096, 0, 0},
+     {0xF65E, 0xD753, 0xF640, 0xD747}                                                                                              },
+    {9, {{64, -96, 0}, {64, -48, 0}, {-48, -96, 0}, {-48, -48, 0}},            {0, 0, -4096},      {0xD478, 0xD483, 0xF078, 0xF083}},
+    {9, {{-48, -96, 0}, {-48, -48, 0}, {-64, -96, 0}, {-96, -16, 0}},          {0, 0, -4096},      {0xF078, 0xF083, 0xF378, 0xFD86}},
+    {9, {{64, -96, 0}, {64, -96, 0}, {64, -48, 0}, {96, -16, 0}},              {-188, 111, -4090}, {0xD478, 0xD178, 0xD483, 0xC886}},
+    {9,
+     {{64, -48, 0}, {96, -16, 0}, {64, 0, -112}, {96, 16, -112}},
+     {1537, -3617, -1155},
+     {0xAD30, 0xAD21, 0x8C30, 0x8C21}                                                                                              },
+    {9,
+     {{-48, -48, 0}, {-48, 0, -112}, {-96, -16, 0}, {-96, 16, -112}},
+     {-1544, -3612, -1160},
+     {0xAD1F, 0x8C1F, 0xAD2E, 0x8C2E}                                                                                              },
+    {9,
+     {{-48, -48, 0}, {64, -48, 0}, {-48, 0, -112}, {64, 0, -112}},
+     {0, -3902, -1246},
+     {0xFC76, 0xFC60, 0xD876, 0xD860}                                                                                              },
+    {9,
+     {{-48, 32, -112}, {-48, 0, -112}, {64, 32, -112}, {64, 0, -112}},
+     {0, 0, -4096},
+     {0x9E6F, 0x9E67, 0x7F6F, 0x7F67}                                                                                              },
+    {9,
+     {{-16, 352, -160}, {-16, 352, -176}, {16, 352, -160}, {16, 352, -176}},
+     {0, 4095, -91},
+     {0xBE5E, 0xBE56, 0xAF5E, 0xAF56}                                                                                              },
+    {9,
+     {{96, 64, -112}, {64, 64, -112}, {96, 16, -112}, {64, 0, -112}},
+     {0, 0, -4096},
+     {0xC79E, 0xD69E, 0xC794, 0xD690}                                                                                              },
+    {9,
+     {{-96, 64, -112}, {-96, 16, -112}, {-48, 64, -112}, {-48, 0, -112}},
+     {0, 0, -4096},
+     {0xD69E, 0xD695, 0xC79E, 0xC791}                                                                                              },
+    {9,
+     {{96, 112, 0}, {64, 112, 0}, {96, 64, -112}, {64, 64, -112}},
+     {0, 3717, -1721},
+     {0xDDAF, 0xDDA0, 0xB7AF, 0xB7A0}                                                                                              },
+    {9,
+     {{-96, 112, 0}, {-96, 64, -112}, {-48, 112, 0}, {-48, 64, -112}},
+     {15, 3712, -1731},
+     {0xDDA0, 0xB7A0, 0xDDAF, 0xB7AF}                                                                                              },
+    {9, {{96, 112, 0}, {96, 64, -112}, {96, -16, 0}, {96, 16, -112}},          {4096, 0, 0},       {0xAE1F, 0x9012, 0xAE01, 0x900A}},
+    {9,
+     {{-96, 112, 0}, {-96, -16, 0}, {-96, 64, -112}, {-96, 16, -112}},
+     {-4096, -12, -4},
+     {0xAD1F, 0xAD00, 0x8E13, 0x8E0A}                                                                                              },
+    {9,
+     {{-16, 288, -192}, {-32, 32, -112}, {16, 288, -192}, {48, 32, -112}},
+     {0, -1185, -3921},
+     {0x915E, 0x9630, 0x845E, 0x7F30}                                                                                              },
+    {9,
+     {{-32, 64, -64}, {-32, 32, -112}, {-16, 288, -160}, {-16, 288, -192}},
+     {-4083, 292, -140},
+     {0xA631, 0x9730, 0x9F5D, 0x975E}                                                                                              },
+    {9,
+     {{48, 64, -64}, {16, 288, -160}, {48, 32, -112}, {16, 288, -192}},
+     {4079, 372, 0},
+     {0xA632, 0x9F5D, 0x9830, 0x985E}                                                                                              },
+    {9,
+     {{16, 352, -176}, {-16, 352, -176}, {16, 288, -192}, {-16, 288, -192}},
+     {0, 769, -4023},
+     {0xAF56, 0xBE56, 0xAF47, 0xBE47}                                                                                              },
+    {9,
+     {{-16, 352, -176}, {-16, 352, -160}, {-16, 288, -192}, {-16, 288, -160}},
+     {-4096, 0, 0},
+     {0xC356, 0xC956, 0xBF47, 0xC947}                                                                                              },
+    {9,
+     {{16, 352, -176}, {16, 288, -192}, {16, 352, -160}, {16, 288, -160}},
+     {4096, 0, 0},
+     {0xC356, 0xBF47, 0xC956, 0xC947}                                                                                              },
+    {9,
+     {{0, 352, -48}, {0, 288, -48}, {0, 352, -160}, {0, 288, -160}},
+     {-4096, -8, 0},
+     {0xCE6F, 0xCE60, 0xAF6F, 0xAF60}                                                                                              },
+    {9,
+     {{64, -96, -48}, {96, -16, -48}, {64, -96, 0}, {96, -16, 0}},
+     {3695, -1768, 14},
+     {0xE09F, 0xE088, 0xEF9F, 0xEF88}                                                                                              },
+    {9,
+     {{-64, -96, -32}, {-96, -16, -48}, {-64, -96, 0}, {-96, -16, 0}},
+     {-3709, -1737, 29},
+     {0xE088, 0xE09F, 0xEE88, 0xEE9F}                                                                                              },
+    {9,
+     {{-48, 96, 0}, {-48, 32, -112}, {64, 96, 0}, {64, 32, -112}},
+     {0, 3685, -1788},
+     {0xF528, 0xCF28, 0xF53E, 0xCF3E}                                                                                              },
+    {9, {{-48, 112, 0}, {-48, 96, 0}, {64, 112, 0}, {64, 96, 0}},              {0, 0, -4096},      {0xD657, 0xCF57, 0xD640, 0xCF40}},
+    {9,
+     {{-48, -96, -32}, {48, -96, -32}, {-48, -96, 0}, {64, -96, 0}},
+     {0, -4096, 36},
+     {0xE0CF, 0xE0A8, 0xEFCF, 0xEFA8}                                                                                              },
 };
 
-AreaDefRow g_AreaDefRows[1] = {{{28, 0, 1, 128}, g_AreaDefTarget0}};
+AreaDefRow g_AreaDefRows[1] = {
+    {{28, 0, 1, 128}, g_AreaDefTarget0}
+};
 
 u8 g_AreaSetupChain0[12] = {208, 0, 0, 29, 208, 8, 128, 7, 255, 0, 0, 0};
 

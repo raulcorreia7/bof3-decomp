@@ -76,7 +76,8 @@ MATCH void Area_TrailDraw(Trail* trail) {
     u16         i;
     TrailPoint* next;
 
-    GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_UI, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y) & HALF_MASK);
+    GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_UI,
+                               GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y) & HALF_MASK);
     GFX_DrawFan(&trail->point[0].screen, trail->point[0].width, (u16)(trail->point[0].angle - ANGLE_90), 0x80);
     color = 0x80;
     shade = 0x7C;
@@ -145,7 +146,8 @@ MATCH void GFX_DrawFan(Pos2* point, s16 radius, u16 angle, u8 color) {
     i = 0;
     do {
         prim = GFX_BeginPolyG3(1);
-        setXY2(prim, point->vx, point->vy, point->vx + FIXED_MUL(radius, rcos(angle)), point->vy + FIXED_MUL(radius, rsin(angle)));
+        setXY2(prim, point->vx, point->vy, point->vx + FIXED_MUL(radius, rcos(angle)),
+               point->vy + FIXED_MUL(radius, rsin(angle)));
         angle += 0x100;
         prim->x2 = point->vx + FIXED_MUL(radius, rcos(angle));
         i += 1;
