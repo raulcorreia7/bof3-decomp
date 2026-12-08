@@ -131,7 +131,9 @@ MATCH void Battle_TurnEnemyMessages(void) {
  */
 /* func_801D43EC */
 MATCH void Battle_TurnEnd(void) {
+#if !(defined(BOF3_PORT) && BOF3_PORT)
     BattleActorSlot saved;
+#endif
     u16*            battle_flags;
     u8              index;
     s32             flags;
@@ -155,9 +157,41 @@ MATCH void Battle_TurnEnd(void) {
             *battle_flags &= ~BATTLE_STATE_REPRISAL_DONE;
         }
         if (*battle_flags & BATTLE_STATE_REPRISAL_PENDING) {
+#if defined(BOF3_PORT) && BOF3_PORT
+            {
+                u8            tmp_u8;
+                s16           tmp_s16;
+                u16           tmp_u16;
+                PartyMember*  tmp_actor;
+                BattleAction* tmp_action;
+
+                tmp_u8                       = g_Battle.active_battler;
+                g_Battle.active_battler      = g_Battle.target_selector;
+                g_Battle.target_selector     = tmp_u8;
+                tmp_u8                       = g_Battle.action_type;
+                g_Battle.action_type         = g_Battle.unk_A5;
+                g_Battle.unk_A5              = tmp_u8;
+                tmp_s16                      = g_Battle.active_screen_x;
+                g_Battle.active_screen_x     = g_Battle.target_screen_x;
+                g_Battle.target_screen_x     = tmp_s16;
+                tmp_s16                      = g_Battle.active_screen_y;
+                g_Battle.active_screen_y     = g_Battle.target_screen_y;
+                g_Battle.target_screen_y     = tmp_s16;
+                tmp_u16                      = g_Battle.active_screen_depth;
+                g_Battle.active_screen_depth = g_Battle.target_screen_depth;
+                g_Battle.target_screen_depth = tmp_u16;
+                tmp_actor                    = g_Battle.active_actor;
+                g_Battle.active_actor        = g_Battle.selected_actor;
+                g_Battle.selected_actor      = tmp_actor;
+                tmp_action                   = g_Battle.action;
+                g_Battle.action              = (BattleAction*)g_Battle.active_turn;
+                g_Battle.active_turn         = (BattleTurn*)tmp_action;
+            }
+#else
             saved                                        = *(BattleActorSlot*)&g_Battle.active_battler;
             *(BattleActorSlot*)&g_Battle.active_battler  = *(BattleActorSlot*)&g_Battle.target_selector;
             *(BattleActorSlot*)&g_Battle.target_selector = saved;
+#endif
             g_Battle.action_type                         = BATTLE_ACTION_ATTACK;
             index                                        = g_Battle.active_battler;
             if (index < 3) {
