@@ -1,11 +1,13 @@
 #include "engine/slus/slus.h"
 
+#define MS_DELTA(from, to) ((s32)DECOMP_OFFSETOF(MessageState, to) - (s32)DECOMP_OFFSETOF(MessageState, from))
+
 /* The window state block whose flags word sits at g_UIWindowChannel; the palette and glyph deltas follow, then the x/y cursor the script advances. */
 typedef struct GameUITextState {
     volatile u16 flags; /* 0x00 */
-    u8           unk_02[0x12];
-    u8           palette; /* 0x14 */
-    u8           unk_15;  /* 0x15 */
+    u8           pad_02[DECOMP_OFFSETOF(MessageState, phase) - DECOMP_OFFSETOF(MessageState, flags) - sizeof(u16)];
+    u8           palette; /* 0x14 (32-bit) / 0x24 (64-bit) */
+    u8           index;   /* 0x15 */
     s8           dx;      /* 0x16 */
     s8           dy;      /* 0x17 */
     u16          x;       /* 0x18 */
@@ -35,8 +37,8 @@ MATCH void UI_MessageDrawScript(void) {
     g_UIMessageWindow.text.y = g_UIMessageWindow.origin.y;
     color                    = 0;
     if (g_UIMessageState.index != 0) {
-        cursor = (u16*)(base + 0x10);
-        state  = (GameUITextState*)(base - 8);
+        cursor = (u16*)(base + MS_DELTA(entry, window.text.x));
+        state  = (GameUITextState*)(base + MS_DELTA(entry, flags));
         do {
             if (flags & 0x1) {
                 if (--count == 0) {
@@ -128,7 +130,7 @@ MATCH void UI_MessageDrawScript(void) {
                         }
                     } else {
                         UI_TextDraw(((s16*)cursor)[0], ((s16*)cursor)[1],
-                                    (color + ((u8*)cursor)[-4] * 0x10) & BYTE_MASK, 1, p);
+                                    (color + ((u8*)cursor)[MS_DELTA(window.text.x, phase)] * 0x10) & BYTE_MASK, 1, p);
                     }
                     if (*p == STRING_SKIP || *p == STRING_SKIP_ALT || *p == STRING_NUM) {
                         p++;

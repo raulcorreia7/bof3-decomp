@@ -357,12 +357,16 @@ MATCH static void Area_GaistPulseUpdate(void) {
 MATCH void Area_GaistPulsePlace(void) {
     s16 index;
 
-    index                        = COORD_INT(SELF(Actor)->pos.x);
-    SELF(Actor)->pos.x.fixed     = TO_COORD(D_801F4404[index * 2]);
-    SELF(Actor)->pos.y.fixed     = TO_COORD(D_801F4405[index * 2]);
-    *(void**)&SELF(Actor)->vel.x = D_801EB748 + index * 0x118;
-    SELF(Actor)->timer           = 0;
-    SELF(Actor)->counter         = 0;
+    index                    = COORD_INT(SELF(Actor)->pos.x);
+    SELF(Actor)->pos.x.fixed = TO_COORD(D_801F4404[index * 2]);
+    SELF(Actor)->pos.y.fixed = TO_COORD(D_801F4405[index * 2]);
+    if (sizeof(void*) == 4) {
+        *(void**)&SELF(Actor)->vel.x = D_801EB748 + index * sizeof(EnemyBattler);
+    } else {
+        SELF(Actor)->vel.x = index;
+    }
+    SELF(Actor)->timer   = 0;
+    SELF(Actor)->counter = 0;
     SELF(Actor)->header.step += 1;
     Area_GaistDrawPulse(0x80, 0x40, 1, 0);
 }
@@ -376,7 +380,10 @@ MATCH void Area_GaistPulseWaitBattle(void) {
 }
 
 static inline u32 Area_GaistStateWord(Actor* actor) {
-    return **(u32**)&actor->vel.x;
+    if (sizeof(void*) == 4) {
+        return **(u32**)&actor->vel.x;
+    }
+    return *(u32*)&g_BattleEnemyBattlers[actor->vel.x + 1];
 }
 
 MATCH void func_801F3B84(void) {

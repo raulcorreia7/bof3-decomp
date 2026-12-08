@@ -55,16 +55,16 @@ MATCH void Battle_SetSlotEvent(u32 slot, u8 event_type, u8 event_value, u8 group
     u8  flag;
     u16 half;
 
-    offset                                          = (slot & BYTE_MASK) * 0xCu;
-    half                                            = timer;
-    flag                                            = g_BattleEventSlotBytes[offset];
-    g_BattleEventSlotBytes[offset + 1u]             = event_type;
-    g_BattleEventSlotBytes[offset + 2u]             = event_value;
-    g_BattleEventSlotBytes[offset + 3u]             = group;
-    g_BattleEventSlotBytes[offset + 0xAu]           = 0u;
-    g_BattleEventSlotBytes[offset]                  = flag | 0x1u;
-    *(u16*)((g_BattleEventSlotBytes + offset + 8u)) = half;
-    *(u8**)((g_BattleEventSlotBytes + offset + 4u)) = payload;
+    offset = (slot & BYTE_MASK) * sizeof(BattleEventSlot);
+    half   = timer;
+    flag   = g_BattleEventSlotBytes[offset];
+    g_BattleEventSlotBytes[offset + DECOMP_OFFSETOF(BattleEventSlot, event_type)]        = event_type;
+    g_BattleEventSlotBytes[offset + DECOMP_OFFSETOF(BattleEventSlot, value)]             = event_value;
+    g_BattleEventSlotBytes[offset + DECOMP_OFFSETOF(BattleEventSlot, group)]             = group;
+    g_BattleEventSlotBytes[offset + DECOMP_OFFSETOF(BattleEventSlot, text_style)]        = 0u;
+    g_BattleEventSlotBytes[offset]                                                       = flag | 0x1u;
+    *(u16*)(g_BattleEventSlotBytes + offset + DECOMP_OFFSETOF(BattleEventSlot, timer))   = half;
+    *(u8**)(g_BattleEventSlotBytes + offset + DECOMP_OFFSETOF(BattleEventSlot, payload)) = payload;
 }
 
 /* func_801DE690 */
@@ -130,7 +130,7 @@ MATCH void Battle_ClearEventSlots(void) {
     u32 offset;
 
     for (index = 0u; index < 8u; index++) {
-        offset                                      = index * 12u;
+        offset                                      = index * sizeof(BattleEventSlot);
         ((u8*)g_BattleEventSlots)[offset]           = 0u;
         ((u8*)g_BattleEventSlots + 1)[offset]       = 0u;
         ((s8*)&g_BattleEventSlots[0].value)[offset] = 0;
@@ -147,7 +147,7 @@ MATCH static u8 Battle_IsEventIdle(s8 event_type) {
 
     index = 0u;
     while (index < 8u) {
-        offset = index * 12u;
+        offset = index * sizeof(BattleEventSlot);
         if ((((u8*)g_BattleEventSlots)[offset] != 0u) && (((u8*)g_BattleEventSlots + 1)[offset] == (u8)event_type)) {
             return false;
         }

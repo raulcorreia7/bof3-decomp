@@ -394,6 +394,8 @@ extern Callback         g_BattlePartyMode10StepHandlers[];
 extern Callback         g_BattlePartyItemStepHandlers[];
 /* D_801EB27C */
 extern Callback         g_BattlePartyDragonFormStepHandlers[];
+/* D_801EB288 */
+extern u8               g_BattleDesertScript[];
 /* D_801EB294 */
 extern Callback         g_BattleUpdateEnemiesHandlers[];
 extern Callback         D_801EB298[];

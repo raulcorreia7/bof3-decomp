@@ -91,7 +91,7 @@ MATCH static void func_801F2DE0(void) {
     u32       link;
 
     row                   = 0;
-    base                  = (u8*)&D_80142CC0;
+    base                  = (u8*)g_AreaCellPacketLists;
     level                 = g_GfxBufferIndex;
     row_offset            = 0;
     g_AreaCellPacketCount = 0;
@@ -102,10 +102,10 @@ MATCH static void func_801F2DE0(void) {
         do {
             address = column_offset << (sizeof(AreaCellPacketList) == 16 ? 4 : 3);
             col++;
-            slot_offset                          = address + offset;
-            address                              = address + (uptr)base;
-            *(u8**)(D_80142CC4 + slot_offset)    = (u8*)(offset + address);
-            *(P_TAG**)(D_80142CC0 + slot_offset) = NULL;
+            slot_offset                                                      = address + offset;
+            address                                                          = address + (uptr)base;
+            *(u8**)((u8*)&g_AreaCellPacketLists[0][0].tail + slot_offset)    = (u8*)(offset + address);
+            *(P_TAG**)((u8*)&g_AreaCellPacketLists[0][0].head + slot_offset) = NULL;
             column_offset += 2;
         } while (col < 2);
         row++;

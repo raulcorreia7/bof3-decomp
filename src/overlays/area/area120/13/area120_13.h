@@ -5,6 +5,7 @@
  * and its data. Only this image includes the file. */
 
 #include "overlays/area/worlds/world03.h"
+#include "battle/records.h"
 
 extern u8       D_801F43B8[];
 extern Callback D_801F43C0[];

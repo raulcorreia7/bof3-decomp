@@ -1,12 +1,6 @@
 # Portability violations that stay, counted per rule and file; kind is the rule and the counts only shrink (tools/checks/portability.py).
 
 [[kept]]
-file = "src/engine/slus/ui_window_line_data_2.c"
-kind = "address"
-count = 9
-reason = "overlay entry addresses in a static initializer; a hook is not a constant expression"
-
-[[kept]]
 file = "src/engine/sys/boot/boot.c"
 kind = "address"
 count = 2

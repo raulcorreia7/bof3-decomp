@@ -42,14 +42,14 @@ MATCH void UI_MessagePhaseEnd(void) {
         if ((g_UIMessageState.state == 4) || (g_UIMessageState.state == 5)) {
             UI_MessageStartRequest();
         } else {
-            g_UIMessageState.step   = 0;
-            g_UIMessageState.state  = one;
-            cursor                  = g_UIMessageState.cursor;
-            g_UIMessageState.count  = 8;
-            g_UIMessageState.scroll = 0;
-            g_UIMessageState.index  = 0;
-            g_UIMessageState.phase  = 0;
-            g_UIMessageState.entry  = cursor;
+            g_UIMessageState.step               = 0;
+            g_UIMessageState.state              = one;
+            cursor                              = g_UIMessageState.cursor;
+            g_UIMessageState.count              = 8;
+            g_UIMessageState.window.cue_counter = 0;
+            g_UIMessageState.index              = 0;
+            g_UIMessageState.phase              = 0;
+            g_UIMessageState.entry              = cursor;
             g_UIMessageState.flags &= 0xFFF3;
         }
     }

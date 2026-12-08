@@ -326,7 +326,7 @@ MATCH static void Menu_PartySwapReplaceChoose(void) {
                     SELF(Actor)->vars[0]     = 0;
                     SELF(Actor)->vars[1]     = 0;
                 }
-                row += BATTLE_PARTY_STRIDE;
+                row += sizeof(PartyMember);
                 i++;
             } while (i < g_PartySize);
         }
@@ -340,7 +340,7 @@ MATCH static void Menu_PartySwapReplaceChoose(void) {
             Area_InitMapRenderer();
         }
     } else {
-        SELF_SET((actor - 0x79));
+        SELF_SET((actor - DECOMP_OFFSETOF(PartyMember, chr.character_id)));
         g_Game.party_size        = 1;
         g_Game.members[0].slot   = 0;
         *(Character*)(actor - 5) = g_SaveData.characters[0];

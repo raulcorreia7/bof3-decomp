@@ -563,12 +563,18 @@ MATCH static void Battle_ApplyEquipment(void) {
         i = 0;
         if (*count != 0) {
             do {
-                party_slot    = (u8)i;
-                member_offset = party_slot << 2;
-                member_offset += party_slot;
-                member_offset <<= 6;
-                record                                     = (u8*)g_Game.members[0].chr.name + member_offset;
-                character_index                            = g_Game.members[0].chr.name[member_offset + 0xC8];
+                party_slot = (u8)i;
+                if (sizeof(PartyMember) == BATTLE_PARTY_STRIDE) {
+                    member_offset = party_slot << 2;
+                    member_offset += party_slot;
+                    member_offset <<= 6;
+                } else {
+                    member_offset = party_slot * sizeof(PartyMember);
+                }
+                record = (u8*)g_Game.members[0].chr.name + member_offset;
+                character_index =
+                    g_Game.members[0].chr.name[member_offset + (DECOMP_OFFSETOF(PartyMember, character_index) -
+                                                                DECOMP_OFFSETOF(PartyMember, chr.name))];
                 cell                                       = (u8*)&g_SaveData.characters[character_index];
                 ((Character*)record)->equip.weapon         = ((Character*)cell)->equip.weapon;
                 ((Character*)record)->equip.shield         = ((Character*)cell)->equip.shield;
@@ -584,12 +590,12 @@ MATCH static void Battle_ApplyEquipment(void) {
     }
     Battle_ApplyFormationStats();
     {
-        u8* dest_base = D_80145F20;
+        u8* dest_base = (u8*)&g_Game.members[0].chr.stats;
         u8* src_base  = dest_base + 0x20;
 
         i = 0;
         do {
-            member_offset = (u8)i * BATTLE_PARTY_STRIDE;
+            member_offset = (u8)i * sizeof(PartyMember);
             if (ACTOR_IN_USE(g_Game.members[(u8)i])) {
                 memcpy((u8*)(member_offset + (uptr)dest_base), (u8*)(member_offset + (uptr)src_base), 0x20);
             }
@@ -664,12 +670,18 @@ MATCH static bool Battle_Unequip(void) {
         i = 0;
         if (*count != 0) {
             do {
-                party_slot    = (u8)i;
-                member_offset = party_slot << 2;
-                member_offset += party_slot;
-                member_offset <<= 6;
-                record                                     = (u8*)g_Game.members[0].chr.name + member_offset;
-                character_index                            = g_Game.members[0].chr.name[member_offset + 0xC8];
+                party_slot = (u8)i;
+                if (sizeof(PartyMember) == BATTLE_PARTY_STRIDE) {
+                    member_offset = party_slot << 2;
+                    member_offset += party_slot;
+                    member_offset <<= 6;
+                } else {
+                    member_offset = party_slot * sizeof(PartyMember);
+                }
+                record = (u8*)g_Game.members[0].chr.name + member_offset;
+                character_index =
+                    g_Game.members[0].chr.name[member_offset + (DECOMP_OFFSETOF(PartyMember, character_index) -
+                                                                DECOMP_OFFSETOF(PartyMember, chr.name))];
                 cell                                       = (u8*)&g_SaveData.characters[character_index];
                 ((Character*)record)->equip.weapon         = ((Character*)cell)->equip.weapon;
                 ((Character*)record)->equip.shield         = ((Character*)cell)->equip.shield;
@@ -684,12 +696,12 @@ MATCH static bool Battle_Unequip(void) {
     }
     Battle_ApplyFormationStats();
     {
-        u8* dest_base = D_80145F20;
+        u8* dest_base = (u8*)&g_Game.members[0].chr.stats;
         u8* src_base  = dest_base + 0x20;
 
         i = 0;
         do {
-            member_offset = (u8)i * BATTLE_PARTY_STRIDE;
+            member_offset = (u8)i * sizeof(PartyMember);
             if (ACTOR_IN_USE(g_Game.members[(u8)i])) {
                 memcpy((u8*)(member_offset + (uptr)dest_base), (u8*)(member_offset + (uptr)src_base), 0x20);
             }
@@ -821,7 +833,7 @@ MATCH void Battle_ClearMenuPanels(void) {
     i    = 0x10;
     base = (u8*)g_UIPanelTasks;
     do {
-        panel            = (u8*)(i * 0x24u + (uptr)base);
+        panel            = (u8*)(i * sizeof(MenuPanelTask) + (uptr)base);
         g_UIPanelCurrent = (MenuPanelTask*)panel;
         i += 1;
         UI_PanelClear();

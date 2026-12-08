@@ -522,10 +522,10 @@ MATCH static void Scene_AddTaggedPrim(s32 x, s32 y, s32 depth, s32 size, u32 tag
         next   = cursor + size;
         if (next < limit) {
             offset = (g_GfxBufferIndex + 4) * sizeof(AreaCellPacketList) + count * sizeof(g_AreaCellPacketLists[0]);
-            packet = *(u8**)(D_80142CC4 + offset);
+            packet = *(u8**)((u8*)&g_AreaCellPacketLists[0][0].tail + offset);
             setaddr(packet, cursor);
-            g_GfxPrimCursor                 = next;
-            *(P_TAG**)(D_80142CC4 + offset) = (P_TAG*)(uptr)tag;
+            g_GfxPrimCursor                                             = next;
+            *(P_TAG**)((u8*)&g_AreaCellPacketLists[0][0].tail + offset) = (P_TAG*)(uptr)tag;
         }
     }
 }

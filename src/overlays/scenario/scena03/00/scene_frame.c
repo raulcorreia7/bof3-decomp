@@ -147,8 +147,12 @@ MATCH void Scene_BurstSpawn(void) {
     for (i = 0; i < 5; i++) {
         slot = Actor_FindFreeSpawned();
         if (slot != GAME_NONE) {
-            spawned                         = &g_SpawnedActors[slot];
-            effects[i]                      = spawned;
+            spawned = &g_SpawnedActors[slot];
+            if (sizeof(void*) == 4) {
+                effects[i] = spawned;
+            } else {
+                (&SELF(Actor)->vel.x)[i] = slot;
+            }
             spawned->header.flags           = ACTOR_FLAG_IN_USE;
             spawned->area_slot              = 0;
             spawned->type                   = 0x21;
@@ -173,7 +177,9 @@ MATCH void Scene_BurstWait(void) {
 
     effects = (SpawnedActor**)&SELF(Actor)->vel.x;
     for (i = 0; i < 5; i++) {
-        if (effects[i]->area_slot == 0) {
+        SpawnedActor* eff = (sizeof(void*) == 4) ? effects[i] : &g_SpawnedActors[(&SELF(Actor)->vel.x)[i]];
+
+        if (eff->area_slot == 0) {
             return;
         }
     }

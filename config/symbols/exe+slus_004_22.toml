@@ -291,10 +291,10 @@ g_ScenarioState = { addr = 0x80146870, source = "The scene state." }
 g_CurrentActor = { addr = 0x80146884, type = "Actor", source = "The current actor." }
 g_ActorPool = { addr = 0x80146888, type = "ActorPool", alias = true, source = "The 34 contiguous resident actors (g_Actors[30] followed immediately by g_PartyActors[4])." }
 g_Actors = { addr = 0x80146888, size = 0x1170, source = "The field actors." }
-D_80146904 = { addr = 0x80146904, size = 0x11D0, alias = true, field = "g_Actors.actors[0].message_id", source = "The Actor.unk_7C halfword (byte 0x7C) seen as a column of g_Actors" }
-g_ActorWalkDestX = { addr = 0x80146908, size = 0x4, alias = true, field = "g_Actors.actors[0].walk_dest_x", source = "x of the destination Area_StepActorWalk walks the actor to; the Actor.walk_dest_x word (byte 0x80) seen as a column of g_Actors" }
-g_ActorWalkDestY = { addr = 0x8014690C, size = 0x4, alias = true, field = "g_Actors.actors[0].walk_dest_y", source = "y of the destination Area_StepActorWalk walks the actor to; the Actor.walk_dest_y word (byte 0x84) seen as a column of g_Actors" }
-D_80146910 = { addr = 0x80146910, size = 0x4, alias = true, field = "g_Actors.actors[0].best_dist_sq", source = "The Actor.unk_88 word (byte 0x88) seen as a column of g_Actors" }
+D_80146904 = { addr = 0x80146904, size = 0x11D0, alias = true, field = "g_ActorPool.actors[0].message_id", source = "The Actor.unk_7C halfword (byte 0x7C) seen as a column of g_Actors" }
+g_ActorWalkDestX = { addr = 0x80146908, size = 0x4, alias = true, field = "g_ActorPool.actors[0].walk_dest_x", source = "x of the destination Area_StepActorWalk walks the actor to; the Actor.walk_dest_x word (byte 0x80) seen as a column of g_Actors" }
+g_ActorWalkDestY = { addr = 0x8014690C, size = 0x4, alias = true, field = "g_ActorPool.actors[0].walk_dest_y", source = "y of the destination Area_StepActorWalk walks the actor to; the Actor.walk_dest_y word (byte 0x84) seen as a column of g_Actors" }
+D_80146910 = { addr = 0x80146910, size = 0x4, alias = true, field = "g_ActorPool.actors[0].best_dist_sq", source = "The Actor.unk_88 word (byte 0x88) seen as a column of g_Actors" }
 g_PartyActors = { addr = 0x80147A58, source = "The four party actor rows after g_Actors; Area_UpdateParty steps them and the walk and adopt scripts index them by party slot." }
 g_AreaFocus = { addr = 0x80147A8C, size = 0xC, alias = true, source = "The area's focus point in 16.16; the area placement and scene camera code copy it to actors and scroll targets." }
 g_AreaFocusY = { addr = 0x80147A90, source = "Y focus of the area." }
@@ -359,8 +359,8 @@ g_UIMessageStateTimer = { addr = 0x801490A6, alias = true, field = "g_UIMessageS
 g_UIMessageRequest = { addr = 0x801490A8, type = "u16", alias = true, field = "g_UIMessageState.request", source = "Message requested by the answer step." }
 g_UIMessageChoiceTimer = { addr = 0x801490AA, alias = true, field = "g_UIMessageState.choice_timer", source = "Timer of the message choice." }
 g_UIMessageScript = { addr = 0x801490AC, alias = true, field = "g_UIMessageState.entry", source = "The message script being shown." }
-g_UIMessageWindow = { addr = 0x801490BC, alias = true, field = "g_UIMessageState.pad_1A[2]", source = "MenuState block the text, panel and cue handlers share: text_x/text_y cursor, origin_x/origin_y window origin, selection_index choice; UI_TextDrawGlyph draws at its text_x/text_y" }
-g_UIMessageChoice = { addr = 0x801490C7, alias = true, field = "g_UIMessageState.pad_1A[13]", source = "The player's choice in the message window." }
+g_UIMessageWindow = { addr = 0x801490BC, alias = true, field = "g_UIMessageState.window", source = "MenuState block the text, panel and cue handlers share: text_x/text_y cursor, origin_x/origin_y window origin, selection_index choice; UI_TextDrawGlyph draws at its text_x/text_y" }
+g_UIMessageChoice = { addr = 0x801490C7, alias = true, field = "g_UIMessageState.window.selection_index", source = "The player's choice in the message window." }
 g_UIPanelPlacement = { addr = 0x801490CE, alias = true, field = "g_UIMessageState.panel_placement", source = "Placement request of the next message panel: the low bits index g_UIPanelOrigins and the preset position table, bit 0x80 and 0x40 ask UI_MessageOpenPanel for panel flags 1 and 2." }
 g_TextVariables = { addr = 0x801490D8, type = "u8", size = 0x200, source = "Text variables." }
 g_AreaCameraAngle = { addr = 0x801492D8, size = 0x8, source = "Angle of the area camera." }

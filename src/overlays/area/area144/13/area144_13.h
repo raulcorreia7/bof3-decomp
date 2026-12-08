@@ -30,7 +30,7 @@ typedef struct LightRow {
     /* 0x18 */ u8       active;
     /* 0x19 */ u8       timer;
     /* 0x1A */ u8       script; /* the script the record selects ten frames into its first fade */
-    /* 0x1B */ u8       unk_1B;
+    /* 0x1B */ u8       layer;
 } LightRow;
 
 ASSERT_OFFSET(LightRow, color, 0x14);

@@ -91,7 +91,7 @@ MATCH void BMagic_SuddenDeathTargetStart(void) {
     if (index < BATTLE_PARTY_CHARACTERS_COUNT) {
         record = &g_Game.members[index];
     } else {
-        record = (PartyMember*)&g_BattleEnemies[index * BATTLE_ENEMY_STRIDE];
+        record = (PartyMember*)&ENEMY_COMBATANT(index);
     }
     target                         = SELF(PartyMember);
     target->pos.x.fixed            = record->pos.x.fixed;

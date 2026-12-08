@@ -30,7 +30,7 @@ MATCH void Actor_ValuePopupHold(void) {
     s32 offset;
 
     SELF(Actor)->timer -= 1;
-    offset = SELF(Actor)->param.party_index * BATTLE_PARTY_STRIDE;
+    offset = SELF(Actor)->param.party_index * sizeof(PartyMember);
     Actor_DrawValueDigits(
         *(s16*)(((u8*)&g_Game.members[0].screen_x) + offset),
         (s16)(*(u16*)(((u8*)&g_Game.members[0].screen_y) + offset) + (u16)COORD_INT(SELF(Actor)->pos.y)),
@@ -59,7 +59,7 @@ MATCH void Actor_ValuePopupFall(void) {
         work->header.mode = (u8)(work->header.mode + 1);
     }
     slot          = SELF(Actor);
-    height_offset = slot->param.party_index * BATTLE_PARTY_STRIDE;
+    height_offset = slot->param.party_index * sizeof(PartyMember);
     Actor_DrawValueDigits(
         *(s16*)((u8*)((u8*)&g_Game.members[0].screen_x) + height_offset),
         (s16)(*(u16*)((u8*)((u8*)&g_Game.members[0].screen_y) + height_offset) + (u16)COORD_INT(slot->pos.y)),
@@ -82,7 +82,7 @@ MATCH void Actor_ValuePopupBounce(void) {
         SELF(Actor)->pos.y.fixed += step;
         SELF(Actor)->vel.y = step;
         if (active != 0) {
-            route_offset = (s32)SELF(Actor)->param.party_index * BATTLE_PARTY_STRIDE;
+            route_offset = (s32)SELF(Actor)->param.party_index * sizeof(PartyMember);
             Actor_DrawValueDigits(
                 *(s16*)(((u8*)&g_Game.members[0].screen_x) + route_offset),
                 (s16)(*(u16*)(((u8*)&g_Game.members[0].screen_y) + route_offset) + (u16)COORD_INT(SELF(Actor)->pos.y)),
@@ -194,7 +194,7 @@ MATCH void func_8019F840(void) {
                     D_80145E94[offset] = 0;
                 }
                 i++;
-                offset = i * BATTLE_PARTY_STRIDE;
+                offset = i * sizeof(PartyMember);
             } while (i < g_PartySize);
         }
     }

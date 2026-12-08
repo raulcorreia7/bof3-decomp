@@ -124,7 +124,7 @@ MATCH void Menu_FormationOpen(void) {
         i = 0;
         while (i < Party_CountOrder(PARTY_ORDER_FIELD)) {
             /* FAKE: retail reads g_UIPanelTasks[0].v.member.row as u8[]. */
-            (&g_UIPanelTasks[0].v.member.row)[((i + 4) * 9) << 2] = 1;
+            (&g_UIPanelTasks[0].v.member.row)[((i + 4) * (sizeof(MenuPanelTask) >> 2)) << 2] = 1;
             i++;
         }
         timer = &g_MenuStep.state;
@@ -296,7 +296,7 @@ MATCH void Menu_FormationClose(void) {
         i = 0;
         while (i < Party_CountOrder(PARTY_ORDER_FIELD)) {
             /* FAKE: retail reads g_UIPanelTasks[0].v.member.row as u8[]. */
-            (&g_UIPanelTasks[0].v.member.row)[((i + 4) * 9) << 2] = 0;
+            (&g_UIPanelTasks[0].v.member.row)[((i + 4) * (sizeof(MenuPanelTask) >> 2)) << 2] = 0;
             i++;
         }
         timer = &g_MenuStep.sub_step;

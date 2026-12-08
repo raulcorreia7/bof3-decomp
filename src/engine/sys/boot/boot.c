@@ -342,7 +342,7 @@ MATCH static void SYS_ShowException(void) {
     u8               x_value;
     s16              x_label;
 
-    exception_frame = **(u32***)0x108;
+    exception_frame = **(u32***)KERNEL_RAM(0x08);
     saved_context   = *(ExceptionContext*)exception_frame;
 
     exception_code = exception_frame[0x26];

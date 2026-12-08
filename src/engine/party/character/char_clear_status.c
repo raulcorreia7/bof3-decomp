@@ -6,7 +6,7 @@ MATCH u32 Char_ClearStatus(u8 index, u16 mask, u8 mode) {
     Character* record;
     u16        status;
     Character* store;
-    char       i;
+    u8         i;
 
     i = index & BYTE_MASK;
     if ((mode & BYTE_MASK) == 0) {

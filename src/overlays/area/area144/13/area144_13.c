@@ -93,9 +93,9 @@ MATCH static void func_801F2E18(void) {
         g_LightRows[i].color.g = 0xF0;
         g_LightRows[i].color.b = 0xF0;
         if ((i & 1) == 0) {
-            g_LightRows[i].unk_1B = 3;
+            g_LightRows[i].layer = 3;
         } else {
-            g_LightRows[i].unk_1B = 1;
+            g_LightRows[i].layer = 1;
         }
     }
 
@@ -174,98 +174,98 @@ MATCH static void Area_DragnierFadePanes(void) {
         entry[-2] = 0;
         entry[-1] = shade;
         entry[0]  = 0;
-        entry += 28;
+        entry += sizeof(LightRow);
     }
 }
 
 /* func_801F3124 */
-MATCH static void Area_DragnierDrawPane(u8* data) {
+MATCH static void Area_DragnierDrawPane(LightRow* data) {
     POLY_G3* poly;
     u8       half_color;
 
-    GFX_ADD_DITHERED_DRAW_MODE(data[0x1B], GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x380, 0x100));
+    GFX_ADD_DITHERED_DRAW_MODE(data->layer, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x380, 0x100));
 
     poly = GFX_CURSOR(POLY_G3);
     SetPolyG3(poly);
     PSX_SET_SEMI_TRANSPARENT(poly);
-    *(DVECTOR*)&poly->x0 = **(DVECTOR**)(data + 0x10);
-    *(DVECTOR*)&poly->x1 = **(DVECTOR**)(data + 0x00);
-    *(DVECTOR*)&poly->x2 = **(DVECTOR**)(data + 0x04);
-    setRGB0(poly, data[0x14], data[0x15], data[0x16]);
-    half_color = data[0x14] >> 1;
+    *(DVECTOR*)&poly->x0 = *data->points[4];
+    *(DVECTOR*)&poly->x1 = *data->points[0];
+    *(DVECTOR*)&poly->x2 = *data->points[1];
+    setRGB0(poly, data->color.r, data->color.g, data->color.b);
+    half_color = data->color.r >> 1;
     poly->r2   = half_color;
     poly->r1   = half_color;
-    half_color = data[0x15] >> 1;
+    half_color = data->color.g >> 1;
     poly->g2   = half_color;
     poly->g1   = half_color;
-    half_color = data[0x16] >> 1;
+    half_color = data->color.b >> 1;
     poly->b2   = half_color;
     poly->b1   = half_color;
-    GFX_AddPrim(data[0x1B], sizeof(POLY_G3));
+    GFX_AddPrim(data->layer, sizeof(POLY_G3));
 
     poly = GFX_CURSOR(POLY_G3);
     SetPolyG3(poly);
     PSX_SET_SEMI_TRANSPARENT(poly);
-    *(DVECTOR*)&poly->x0 = **(DVECTOR**)(data + 0x10);
-    *(DVECTOR*)&poly->x1 = **(DVECTOR**)(data + 0x04);
-    *(DVECTOR*)&poly->x2 = **(DVECTOR**)(data + 0x0C);
-    setRGB0(poly, data[0x14], data[0x15], data[0x16]);
-    half_color = data[0x14] >> 1;
+    *(DVECTOR*)&poly->x0 = *data->points[4];
+    *(DVECTOR*)&poly->x1 = *data->points[1];
+    *(DVECTOR*)&poly->x2 = *data->points[3];
+    setRGB0(poly, data->color.r, data->color.g, data->color.b);
+    half_color = data->color.r >> 1;
     poly->r2   = half_color;
     poly->r1   = half_color;
-    half_color = data[0x15] >> 1;
+    half_color = data->color.g >> 1;
     poly->g2   = half_color;
     poly->g1   = half_color;
-    half_color = data[0x16] >> 1;
+    half_color = data->color.b >> 1;
     poly->b2   = half_color;
     poly->b1   = half_color;
-    GFX_AddPrim(data[0x1B], sizeof(POLY_G3));
+    GFX_AddPrim(data->layer, sizeof(POLY_G3));
 
     poly = GFX_CURSOR(POLY_G3);
     SetPolyG3(poly);
     PSX_SET_SEMI_TRANSPARENT(poly);
-    *(DVECTOR*)&poly->x0 = **(DVECTOR**)(data + 0x10);
-    *(DVECTOR*)&poly->x1 = **(DVECTOR**)(data + 0x0C);
-    *(DVECTOR*)&poly->x2 = **(DVECTOR**)(data + 0x08);
-    setRGB0(poly, data[0x14], data[0x15], data[0x16]);
-    half_color = data[0x14] >> 1;
+    *(DVECTOR*)&poly->x0 = *data->points[4];
+    *(DVECTOR*)&poly->x1 = *data->points[3];
+    *(DVECTOR*)&poly->x2 = *data->points[2];
+    setRGB0(poly, data->color.r, data->color.g, data->color.b);
+    half_color = data->color.r >> 1;
     poly->r2   = half_color;
     poly->r1   = half_color;
-    half_color = data[0x15] >> 1;
+    half_color = data->color.g >> 1;
     poly->g2   = half_color;
     poly->g1   = half_color;
-    half_color = data[0x16] >> 1;
+    half_color = data->color.b >> 1;
     poly->b2   = half_color;
     poly->b1   = half_color;
-    GFX_AddPrim(data[0x1B], sizeof(POLY_G3));
+    GFX_AddPrim(data->layer, sizeof(POLY_G3));
 
     poly = GFX_CURSOR(POLY_G3);
     SetPolyG3(poly);
     PSX_SET_SEMI_TRANSPARENT(poly);
-    *(DVECTOR*)&poly->x0 = **(DVECTOR**)(data + 0x10);
-    *(DVECTOR*)&poly->x1 = **(DVECTOR**)(data + 0x08);
-    *(DVECTOR*)&poly->x2 = **(DVECTOR**)(data + 0x00);
-    setRGB0(poly, data[0x14], data[0x15], data[0x16]);
-    half_color = data[0x14] >> 1;
+    *(DVECTOR*)&poly->x0 = *data->points[4];
+    *(DVECTOR*)&poly->x1 = *data->points[2];
+    *(DVECTOR*)&poly->x2 = *data->points[0];
+    setRGB0(poly, data->color.r, data->color.g, data->color.b);
+    half_color = data->color.r >> 1;
     poly->r2   = half_color;
     poly->r1   = half_color;
-    half_color = data[0x15] >> 1;
+    half_color = data->color.g >> 1;
     poly->g2   = half_color;
     poly->g1   = half_color;
-    half_color = data[0x16] >> 1;
+    half_color = data->color.b >> 1;
     poly->b2   = half_color;
     poly->b1   = half_color;
-    GFX_AddPrim(data[0x1B], sizeof(POLY_G3));
+    GFX_AddPrim(data->layer, sizeof(POLY_G3));
 }
 
 /* func_801F34FC */
 MATCH static u8 Area_DragnierStepPanes(void) {
-    MATRIX world;
-    MATRIX screen;
-    Actor* task;
-    u8*    record;
-    u16    i;
-    u8     active;
+    MATRIX    world;
+    MATRIX    screen;
+    Actor*    task;
+    LightRow* record;
+    u16       i;
+    u8        active;
 
     active = 0;
     Camera_SetMatrix(&world);
@@ -273,50 +273,50 @@ MATCH static u8 Area_DragnierStepPanes(void) {
         Camera_ProjectPoint((s32*)&D_801F3D80[i], g_LightPoints + i);
     }
     Camera_SetMatrix(&screen);
-    record = (u8*)g_LightRows;
-    for (i = 0; i < 6; record += 0x1C, i++) {
-        if (record[0x18] == 0) {
+    record = g_LightRows;
+    for (i = 0; i < 6; record++, i++) {
+        if (record->active == 0) {
             continue;
         }
         active = 1;
-        switch (record[0x17]) {
+        switch (record->step) {
             case 0:
-                if (record[0x19] == 0) {
+                if (record->timer == 0) {
                     SND_SEPlay(D_801F3E60[D_801F4960]);
                     D_801F4960++;
                     if (D_801F4960 >= 3) {
                         D_801F4960 = 0;
                     }
-                    record[0x19] = 15;
-                    record[0x17]++;
+                    record->timer = 15;
+                    record->step++;
                 } else {
-                    record[0x19]--;
+                    record->timer--;
                 }
                 continue;
             case 1:
-                record[0x14] -= 0x10;
-                record[0x16] -= 0x10;
-                if (record[0x19] == 10) {
+                record->color.r -= 0x10;
+                record->color.b -= 0x10;
+                if (record->timer == 10) {
                     task   = SELF(Actor);
                     g_Self = (Actor*)&g_Game;
-                    Script_Select(record[0x1A]);
+                    Script_Select(record->script);
                     g_Self = task;
                 }
-                if (--record[0x19] == 0) {
-                    record[0x19] = 15;
-                    record[0x17]++;
+                if (--record->timer == 0) {
+                    record->timer = 15;
+                    record->step++;
                 }
                 break;
             case 2:
-                record[0x15] -= 0x10;
-                if (--record[0x19] == 0) {
-                    record[0x18] = 0;
+                record->color.g -= 0x10;
+                if (--record->timer == 0) {
+                    record->active = 0;
                 }
                 break;
             case 3:
-                record[0x15] -= 0x8;
-                if (--record[0x19] == 0) {
-                    record[0x18] = 0;
+                record->color.g -= 0x8;
+                if (--record->timer == 0) {
+                    record->active = 0;
                 }
                 break;
             default:

@@ -161,28 +161,6 @@
 
 /* Types. */
 
-/* The text, panel and cue handlers share this state block. */
-typedef struct MenuState {
-    Vec2U16 text;
-    Vec2U16 origin;
-    u8      step_id;         /* 0x08 */
-    u8      panel_index;     /* 0x09 */
-    s8      last_row;        /* 0x0A */
-    s8      selection_index; /* 0x0B */
-    s16     cue_counter;     /* 0x0C */
-    s16     cue_timer;       /* 0x0E */
-} MenuState;
-
-ASSERT_OFFSET(MenuState, text, 0x00);
-ASSERT_OFFSET(MenuState, origin, 0x04);
-ASSERT_OFFSET(MenuState, step_id, 0x08);
-ASSERT_OFFSET(MenuState, panel_index, 0x09);
-ASSERT_OFFSET(MenuState, last_row, 0x0A);
-ASSERT_OFFSET(MenuState, selection_index, 0x0B);
-ASSERT_OFFSET(MenuState, cue_counter, 0x0C);
-ASSERT_OFFSET(MenuState, cue_timer, 0x0E);
-ASSERT_SIZE(MenuState, 0x10);
-
 /* The spill offsets and the 0x40 extent are retail reads: the decoder stores s0-s7 with `sw s0..s7, 0x20..0x3C($t0)` on the context base. */
 typedef struct EMIDecodeContext {
     u8* dest;       /* 0x00 decompressed output cursor */
@@ -300,6 +278,8 @@ extern u32 D_1F80000C;
 /* Retail data below D_80145000 (one declaration each). */
 extern s32              D_80010004;
 extern EMIDecodeContext D_800327A0[];
+extern u8               D_800B0180;
+extern u8               D_800B2088;
 extern u8               D_800E3800;
 
 extern u8            D_80142CC0[];
@@ -422,42 +402,58 @@ extern s32                   g_SndBank5Sequence;
 extern s32                   g_SndBank6Sequence;
 extern PanelSortItem         D_80147D08[]; /* == &D_80147CFC[1] */
 extern PanelSortDepth        D_80147D0C[]; /* == &D_80147CFC[1].z */
-extern MATRIX                D_801481B8;
-extern CameraAngle           D_801481D8;
+
+static inline s32 PanelSort_GetDepth(s32 row) {
+    if (sizeof(PanelSortItem) == 0xC) {
+        return D_80147D0C[row].depth;
+    }
+    return *(s32*)&D_80147D08[row].z;
+}
+
+static inline void PanelSort_SetDepth(s32 row, s32 depth) {
+    if (sizeof(PanelSortItem) == 0xC) {
+        D_80147D0C[row].depth = depth;
+    } else {
+        *(s32*)&D_80147D08[row].z = depth;
+    }
+}
+
+extern MATRIX      D_801481B8;
+extern CameraAngle D_801481D8;
 /* D_801481F0 */
-extern s32                   g_CameraAngleStepValue;
+extern s32         g_CameraAngleStepValue;
 /* D_801481F4 */
-extern s32                   g_CameraAngleStepFrames;
+extern s32         g_CameraAngleStepFrames;
 /* D_80148200 */
-extern s32                   g_CameraAngleStepDelta;
-extern u8                    D_8014820C;
+extern s32         g_CameraAngleStepDelta;
+extern u8          D_8014820C;
 /* The work-record table: Area_AddActor appends g_Self, Area_DrawActors sorts it by the s16 at +0x3E. */
 /* D_80148214 */
-extern Actor*                g_AreaDrawActors[];
+extern Actor*      g_AreaDrawActors[];
 /* D_8014828C */
-extern sptr                  g_AreaGridActors[];
-extern u8                    D_80148332[];
-extern u8                    D_8014865B;
+extern sptr        g_AreaGridActors[];
+extern u8          D_80148332[];
+extern u8          D_8014865B;
 /* D_801486A0 */
-extern u8                    g_SndBankSE[SND_BANK_COUNT][124];
-extern u16                   D_80148A04;
-extern u16                   D_80148A06;
-extern u16                   D_80148A0C;
-extern u16                   D_80148A0E;
+extern u8          g_SndBankSE[SND_BANK_COUNT][124];
+extern u16         D_80148A04;
+extern u16         D_80148A06;
+extern u16         D_80148A0C;
+extern u16         D_80148A0E;
 /* D_80148A18 */
-extern s32                   g_SndBankHeaders[SND_BANK_COUNT];
+extern s32         g_SndBankHeaders[SND_BANK_COUNT];
 /* D_80148A34 */
-extern s32                   g_SndBankSequences[SND_BANK_COUNT];
+extern s32         g_SndBankSequences[SND_BANK_COUNT];
 /* D_80149010 */
-extern u16                   g_SndVoicePan[];
+extern u16         g_SndVoicePan[];
 /* D_80149040 */
-extern u16                   g_SndVoiceTargetPan[];
+extern u16         g_SndVoiceTargetPan[];
 /* D_80149070 */
-extern u16                   g_SndVoicePanPosition[];
+extern u16         g_SndVoicePanPosition[];
 /* D_801490A3 */
-extern u8                    g_UIMessageChoiceStep;
+extern u8          g_UIMessageChoiceStep;
 /* D_801490AC */
-extern u32                   g_UIMessageScript;
+extern u32         g_UIMessageScript;
 
 extern u8                         D_801490B8[]; /* base form: UI_TextDrawGlyph takes its address and reads [0] */
 extern s8                         D_801490BA[];
@@ -685,6 +681,7 @@ extern void (*D_8018E7D4)(s16 voice);
 extern void (*D_8018E988)(s16 voice);
 extern s8                      D_8018E98C;
 extern u32                     D_80190C60; /* end of the BSS stup2 clears */
+extern u8                      D_80199558;
 extern u8                      D_801C839C[];
 extern u8                      D_801C839D[];
 /* D_801C83D8 */
@@ -694,6 +691,11 @@ extern u8*                     g_ItemCategoryCounts[];
 /* Ability elements and flags share a 16-bit mask in this image. */
 extern u16                     D_801CA71C;
 /* Not volatile: 37 matched SLUS readers keep the pointer in a register across a block (func_8015AD00 at +0xBC), and a volatile cell adds a reload there. */
+extern u8                      D_801D2F9C;
+extern u8                      D_801E27BC;
+extern u8                      D_801E8D14;
+extern u8                      D_801E9074;
+extern u8                      D_801EFD98;
 extern u8                      D_801EFEFC;
 extern u8                      D_801F016C;
 extern u8                      D_801F0488;
@@ -930,6 +932,8 @@ void                              UI_MessageChoiceRampUpdate(void);
 extern void                       UI_MessageChoiceRampBegin(void);
 /* func_80151B50 */
 extern void                       UI_MessageChoiceRampStep(void);
+/* func_80151C00 */
+void                              UI_MessageChoiceBob(void);
 /* func_80151D3C */
 void                              UI_MessageChoiceShiftUpdate(void);
 /* func_80151D8C */
