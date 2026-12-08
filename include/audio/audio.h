@@ -32,7 +32,7 @@ typedef struct SndXAState {
     u8     filter_file;       /* 0x28 - g_SndXAFilterFile */
     u8     filter_channel;    /* 0x29 - g_SndXAFilterChannel */
     u8     pad_2A[2];         /* 0x2A */
-    CdlLOC seek_pos;          /* 0x2C - 0x80146838 */
+    CdlLOC seek_pos;          /* 0x2C */
     CdlATV cd_mix;            /* 0x30 - g_SndCDMix */
 } SndXAState;
 

@@ -804,7 +804,7 @@ typedef struct BattleState {
     /* 0xDB */ u8  unk_DB[3];
     /* 0xDE */ u16 work; /* boss055 reads the script index here; boss001 counts frames in it */
     /* 0xE0 */ u16 action_id;
-    /* 0xE2 */ u16 pending_slot_bits; /* D_801463C2 */
+    /* 0xE2 */ u16 pending_slot_flags; /* D_801463C2 */
     /* 0xE4 */ u8  genes[3];
     /* 0xE7 */ u8  gene_count;
     /* 0xE8 */ u8  ap_cost;
@@ -831,6 +831,7 @@ ASSERT_OFFSET(BattleState, flags, 0x08);
 ASSERT_OFFSET(BattleState, encounter, 0x0A);
 ASSERT_OFFSET(BattleState, party_count, 0x10);
 ASSERT_OFFSET(BattleState, panel_slot, 0x14);
+ASSERT_OFFSET(BattleState, command_order, 0x16);
 ASSERT_OFFSET(BattleState, panel_widths, 0x1C);
 ASSERT_OFFSET(BattleState, command_count, 0x23);
 ASSERT_OFFSET(BattleState, turn_order, 0x2C);
@@ -840,28 +841,27 @@ ASSERT_OFFSET(BattleState, active_battler, 0x94);
 ASSERT_OFFSET(BattleState, active_actor, 0x9C);
 ASSERT_OFFSET(BattleState, action, 0xA0);
 ASSERT_OFFSET(BattleState, target_selector, 0xA4);
-ASSERT_OFFSET(BattleState, selected_actor, 0xAC);
-ASSERT_OFFSET(BattleState, target, 0xB4);
-ASSERT_OFFSET(BattleState, target_record, 0xC0);
-ASSERT_OFFSET(BattleState, choose_ending_hook, 0xC4);
-ASSERT_OFFSET(BattleState, command_order, 0x16);
 ASSERT_OFFSET(BattleState, target_screen_x, 0xA6);
 ASSERT_OFFSET(BattleState, target_screen_y, 0xA8);
 ASSERT_OFFSET(BattleState, target_screen_depth, 0xAA);
+ASSERT_OFFSET(BattleState, selected_actor, 0xAC);
 ASSERT_OFFSET(BattleState, active_turn, 0xB0);
+ASSERT_OFFSET(BattleState, target, 0xB4);
 ASSERT_OFFSET(BattleState, actor_self, 0xBC);
+ASSERT_OFFSET(BattleState, target_record, 0xC0);
+ASSERT_OFFSET(BattleState, choose_ending_hook, 0xC4);
+ASSERT_OFFSET(BattleState, boss_event_hook, 0xCC);
 ASSERT_OFFSET(BattleState, step_counter, 0xD0);
 ASSERT_OFFSET(BattleState, gene_ap_cost, 0xD8);
 ASSERT_OFFSET(BattleState, preemptive_turn_active, 0xDA);
-ASSERT_OFFSET(BattleState, pending_slot_bits, 0xE2);
-ASSERT_OFFSET(BattleState, wake_cure_flags, 0xFA);
-ASSERT_OFFSET(BattleState, boss_event_hook, 0xCC);
 ASSERT_OFFSET(BattleState, action_id, 0xE0);
+ASSERT_OFFSET(BattleState, pending_slot_flags, 0xE2);
 ASSERT_OFFSET(BattleState, genes, 0xE4);
 ASSERT_OFFSET(BattleState, gene_count, 0xE7);
 ASSERT_OFFSET(BattleState, dragon_form, 0xE9);
 ASSERT_OFFSET(BattleState, action_lock, 0xEE);
 ASSERT_OFFSET(BattleState, pending_status, 0xF8);
+ASSERT_OFFSET(BattleState, wake_cure_flags, 0xFA);
 ASSERT_SIZE(BattleState, 0xFC);
 
 /* D_801462E0 */

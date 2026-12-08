@@ -162,7 +162,7 @@
 /* Types. */
 
 /* The text, panel and cue handlers share this state block. */
-typedef struct UIMessageWindowState {
+typedef struct MenuState {
     Vec2U16 text;
     Vec2U16 origin;
     u8      step_id;         /* 0x08 */
@@ -171,17 +171,17 @@ typedef struct UIMessageWindowState {
     s8      selection_index; /* 0x0B */
     s16     cue_counter;     /* 0x0C */
     s16     cue_timer;       /* 0x0E */
-} UIMessageWindowState;
+} MenuState;
 
-ASSERT_OFFSET(UIMessageWindowState, text, 0x00);
-ASSERT_OFFSET(UIMessageWindowState, origin, 0x04);
-ASSERT_OFFSET(UIMessageWindowState, step_id, 0x08);
-ASSERT_OFFSET(UIMessageWindowState, panel_index, 0x09);
-ASSERT_OFFSET(UIMessageWindowState, last_row, 0x0A);
-ASSERT_OFFSET(UIMessageWindowState, selection_index, 0x0B);
-ASSERT_OFFSET(UIMessageWindowState, cue_counter, 0x0C);
-ASSERT_OFFSET(UIMessageWindowState, cue_timer, 0x0E);
-ASSERT_SIZE(UIMessageWindowState, 0x10);
+ASSERT_OFFSET(MenuState, text, 0x00);
+ASSERT_OFFSET(MenuState, origin, 0x04);
+ASSERT_OFFSET(MenuState, step_id, 0x08);
+ASSERT_OFFSET(MenuState, panel_index, 0x09);
+ASSERT_OFFSET(MenuState, last_row, 0x0A);
+ASSERT_OFFSET(MenuState, selection_index, 0x0B);
+ASSERT_OFFSET(MenuState, cue_counter, 0x0C);
+ASSERT_OFFSET(MenuState, cue_timer, 0x0E);
+ASSERT_SIZE(MenuState, 0x10);
 
 /* The spill offsets and the 0x40 extent are retail reads: the decoder stores s0-s7 with `sw s0..s7, 0x20..0x3C($t0)` on the context base. */
 typedef struct EMIDecodeContext {
@@ -463,7 +463,7 @@ extern u8                         D_801490B8[]; /* base form: UI_TextDrawGlyph t
 extern s8                         D_801490BA[];
 extern u8                         D_801490BB[];
 /* D_801490BC */
-extern UIMessageWindowState       g_UIMessageWindow;
+extern MenuState                  g_UIMessageWindow;
 extern s16                        D_801490C8; /* cue counter; reads sign at the < 9 test and zero-extends elsewhere */
 extern s16                        D_801490CA;
 /* D_801490CE */

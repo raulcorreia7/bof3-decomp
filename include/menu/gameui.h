@@ -174,7 +174,7 @@ ASSERT_SIZE(MessageTable, 0x2);
 #define MESSAGE_NONE                  0xFFFF
 #define MESSAGE_REQUEST_CLEAR()       (g_UIMessageState.request = MESSAGE_NONE)
 
-/* The player's menu choice at 0x801490C7 (UIMessageWindowState.selection_index): zero while no answer is selected, nonzero once the player picks one. */
+/* The player's menu choice at 0x801490C7 (MenuState.selection_index): zero while no answer is selected, nonzero once the player picks one. */
 /* An alias byte of g_UIMessageWindow.selection_index: the area overlays read it as a plain byte, and the member access changes their code. */
 /* D_801490C7 */
 extern s8 g_UIMessageChoice;
