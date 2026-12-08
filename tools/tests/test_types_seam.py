@@ -1,0 +1,191 @@
+"""Tests for the include/types.h host/port override seam and <stdbool.h> compatibility."""
+
+from __future__ import annotations
+
+import shutil
+import subprocess
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[2]
+INCLUDE = ROOT / "include"
+
+
+def _compile(
+    compiler: str,
+    std: str,
+    code: str,
+    *,
+    extra: list[str] | None = None,
+    tmp_path: Path,
+) -> subprocess.CompletedProcess[str]:
+    cmd = [
+        compiler,
+        f"-std={std}",
+        "-DTARGET_PSX=0",
+        f"-I{INCLUDE}",
+        "-isystem",
+        str(INCLUDE / "psyq"),
+        *(extra or []),
+        "-x",
+        "c++" if compiler.endswith("++") else "c",
+        "-fsyntax-only",
+        "-",
+    ]
+    return subprocess.run(
+        cmd,
+        input=code,
+        capture_output=True,
+        text=True,
+        check=False,
+        cwd=tmp_path,
+    )
+
+
+def _has_tool(name: str) -> bool:
+    return shutil.which(name) is not None
+
+
+@pytest.mark.skipif(not _has_tool("gcc"), reason="gcc not installed")
+def test_c11_stdbool_before_types(tmp_path: Path) -> None:
+    code = """
+    #include <stdbool.h>
+    #include "types.h"
+    _Static_assert(sizeof(bool) == sizeof(_Bool), "bool width matches _Bool");
+    bool check(void) { return true && !false; }
+    """
+    proc = _compile("gcc", "c11", code, tmp_path=tmp_path)
+    assert proc.returncode == 0, proc.stderr
+
+
+@pytest.mark.skipif(not _has_tool("gcc"), reason="gcc not installed")
+def test_c11_stdbool_after_types_keeps_bool_size(tmp_path: Path) -> None:
+    code = """
+    #include "types.h"
+    enum { BOOL_SIZE_BEFORE = sizeof(bool) };
+    #include <stdbool.h>
+    enum { BOOL_SIZE_AFTER = sizeof(bool) };
+    _Static_assert(BOOL_SIZE_BEFORE == BOOL_SIZE_AFTER, "sizeof(bool) must not flip mid-TU");
+    """
+    proc = _compile("gcc", "c11", code, tmp_path=tmp_path)
+    assert proc.returncode == 0, proc.stderr
+
+
+@pytest.mark.skipif(not _has_tool("gcc"), reason="gcc not installed")
+def test_c23_types(tmp_path: Path) -> None:
+    probe = _compile("gcc", "c23", "int x;\n", tmp_path=tmp_path)
+    if probe.returncode != 0:
+        pytest.skip("host gcc does not support -std=c23")
+    code = """
+    #include "types.h"
+    static_assert(sizeof(s32) == 4);
+    static_assert(sizeof(uptr) == sizeof(void*));
+    bool check(void) { return true && !false; }
+    """
+    proc = _compile("gcc", "c23", code, tmp_path=tmp_path)
+    assert proc.returncode == 0, proc.stderr
+
+
+@pytest.mark.skipif(not _has_tool("g++"), reason="g++ not installed")
+def test_cpp20_types(tmp_path: Path) -> None:
+    code = """
+    #include "types.h"
+    static_assert(sizeof(s32) == 4);
+    static_assert(sizeof(uptr) == sizeof(void*));
+    bool check() { return true && !false; }
+    """
+    proc = _compile("g++", "c++20", code, tmp_path=tmp_path)
+    assert proc.returncode == 0, proc.stderr
+
+
+@pytest.mark.skipif(not _has_tool("gcc"), reason="gcc not installed")
+def test_decomp_types_header_with_common_h(tmp_path: Path) -> None:
+    override = tmp_path / "custom_types.h"
+    override.write_text(
+        """
+        #include <stdint.h>
+        #define CUSTOM_TYPES_USED 1
+        typedef int8_t s8;
+        typedef int16_t s16;
+        typedef int32_t s32;
+        typedef int64_t s64;
+        typedef uint8_t u8;
+        typedef uint16_t u16;
+        typedef uint32_t u32;
+        typedef uint64_t u64;
+        typedef intptr_t sptr;
+        typedef uintptr_t uptr;
+        """,
+        encoding="utf-8",
+    )
+    code = """
+    #include "common.h"
+    #ifndef CUSTOM_TYPES_USED
+    #error "DECOMP_TYPES_HEADER was not included by common.h -> types.h"
+    #endif
+    _Static_assert(sizeof(s32) == 4, "s32 width");
+    """
+    proc = _compile(
+        "gcc",
+        "c11",
+        code,
+        extra=[f"-I{tmp_path}", '-DDECOMP_TYPES_HEADER="custom_types.h"'],
+        tmp_path=tmp_path,
+    )
+    assert proc.returncode == 0, proc.stderr
+
+
+@pytest.mark.skipif(not _has_tool("gcc"), reason="gcc not installed")
+def test_decomp_custom_types_and_assert_overrides(tmp_path: Path) -> None:
+    prelude = tmp_path / "prelude.h"
+    prelude.write_text(
+        """
+        #include <stdint.h>
+        #define DECOMP_CUSTOM_TYPES 1
+        #define ASSERT_SIZE(t, n) typedef char custom_size_##t[1]
+        #define ASSERT_OFFSET(t, m, n) typedef char custom_off_##t##_##m[1]
+        typedef int8_t s8;
+        typedef int16_t s16;
+        typedef int32_t s32;
+        typedef int64_t s64;
+        typedef uint8_t u8;
+        typedef uint16_t u16;
+        typedef uint32_t u32;
+        typedef uint64_t u64;
+        typedef intptr_t sptr;
+        typedef uintptr_t uptr;
+        """,
+        encoding="utf-8",
+    )
+    code = """
+    #include "types.h"
+    typedef struct { s32 a; } Sample;
+    ASSERT_SIZE(Sample, 999);
+    ASSERT_OFFSET(Sample, a, 999);
+    """
+    proc = _compile(
+        "gcc",
+        "c11",
+        code,
+        extra=["-include", str(prelude)],
+        tmp_path=tmp_path,
+    )
+    assert proc.returncode == 0, proc.stderr
+
+    # Width assertions remain active even under DECOMP_CUSTOM_TYPES.
+    bad_prelude = tmp_path / "bad_prelude.h"
+    bad_prelude.write_text(
+        prelude.read_text(encoding="utf-8").replace(
+            "typedef int32_t s32;", "typedef int16_t s32;"
+        ),
+        encoding="utf-8",
+    )
+    bad = _compile(
+        "gcc",
+        "c11",
+        '#include "types.h"\n',
+        extra=["-include", str(bad_prelude)],
+        tmp_path=tmp_path,
+    )
+    assert bad.returncode != 0

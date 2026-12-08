@@ -1,7 +1,7 @@
 ["emi/bmagic/magic117/00"]
 Battle_MarkDamaged = { addr = 0x800A9820, alias = true, source = "Marks the selected battlers as damaged." }
-Battle_FadePoisonedBattler = { addr = 0x800AF814, type = "func", source = "Starts the palette fade of the battler at battler_index when it is poisoned: party members 0 to 2 from g_Game.members, enemies from g_BattleEnemies; does nothing for a blocked slot.", alias = true }
-Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer, state and flag byte of the shared BattleEffect work record; every effect countdown calls it first. battle/03 owns the body.", alias = true }
+Battle_FadePoisonedBattler = { addr = 0x800AF814, type = "func", alias = true, source = "Starts the palette fade of the battler at battler_index when it is poisoned: party members 0 to 2 from g_Game.members, enemies from g_BattleEnemies; does nothing for a blocked slot." }
+Effect_Reset = { addr = 0x801E5988, type = "func", alias = true, source = "Clears every timer, state and flag byte of the shared BattleEffect work record; every effect countdown calls it first. battle/03 owns the body." }
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
 g_BMagicOverlayModeHandlers = { addr = 0x801EEC04, source = "Overlay top-level mode handler table immediately following g_BMagicModule." }
 g_BMagicRestTintStepHandlers = { addr = 0x801EEC14, source = "table of BMagic_RestTintTask: the routine its step byte selects" }

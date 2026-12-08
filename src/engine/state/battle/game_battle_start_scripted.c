@@ -10,7 +10,7 @@ MATCH void Game_BattleStartScripted(u8 mode_byte) {
     D_80145E93[0]      = 0;
     D_80145E94[0]      = 0;
     g_AreaWalkFlags |= AREA_WALK_TRANSITION;
-    seed                      = s_BattleModeRecords[(mode_byte & BYTE_MASK) * 4];
+    seed                      = s_BattleEncounters[(mode_byte & BYTE_MASK) * 4];
     g_Battle.outcome.surprise = 0;
     g_Battle.outcome.options  = seed;
 }

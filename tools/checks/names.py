@@ -6,7 +6,7 @@ only identifiers allowed to hold an address: ``func_<ADDR>``, ``D_<ADDR>``, ``L<
 ``jtbl_*``, ``jpt_*`` and ``s_gap_*``. Comments, strings and config/symbols/<image>.toml text are not
 checked.
 
-The check is a ratchet. ``config/names/address_names.txt`` lists the offenders that exist today as
+The check is a ratchet. ``config/kept/address_names.toml`` lists the offenders that exist today as
 ``<file><TAB><identifier>``. A name that is not on the list fails, and so does a listed entry
 that no longer occurs, so the list only shrinks. Rename the identifier, then delete its line.
 
@@ -33,13 +33,14 @@ A change that names a ``func_<ADDR>`` keeps ``/* func_<ADDR> */`` above the name
 declaration in the files it renames, and gives the address a row in its ``config/symbols/<image>.toml``;
 ``tools/symbol.py rename`` does both.
 
-Usage: python3 tools/check_names.py [--write]    (--write rewrites both baselines from the tree)
+Usage: python3 tools/checks/names.py [--write]    (--write rewrites the baseline from the tree)
 """
 
 from __future__ import annotations
 
 import re
 import sys
+import tomllib
 from pathlib import Path
 
 _TOOLS = str(Path(__file__).resolve().parents[1])
@@ -53,7 +54,7 @@ from bof3.diff import removed_lines, renames
 from bof3.resolve.layout import target_of
 from harness.cparse import mask as without_comments
 
-BASELINE = Path("config/names/address_names.txt")
+BASELINE = Path("config/kept/address_names.toml")
 NAMING = Path("docs/naming.md")
 ROOTS = ("include", "src")
 SUFFIXES = (".c", ".h", ".inc")
@@ -523,11 +524,8 @@ def tree_entries() -> set[str]:
 def baseline_entries() -> set[str]:
     if not BASELINE.is_file():
         return set()
-    return {
-        line
-        for line in BASELINE.read_text().splitlines()
-        if line and not line.startswith("#")
-    }
+    rows = tomllib.loads(BASELINE.read_text(encoding="utf-8")).get("kept", [])
+    return {f"{row['file']}\t{row['name']}" for row in rows}
 
 
 def _report_new_names(ref: str) -> bool:
@@ -697,11 +695,15 @@ def check_diff(ref: str, *, run_tags: bool = True) -> int:
 
 
 def write_baseline(now: set[str]) -> int:
-    """Rewrite the baseline files with the current entries."""
-    BASELINE.write_text(
+    """Rewrite the baseline file with the current entries."""
+    lines = [
         "# Identifiers that still carry an address (file, name). check_names.py only lets this shrink.\n"
-        + "".join(f"{e}\n" for e in sorted(now))
-    )
+    ]
+    for entry in sorted(now):
+        path, name = entry.split("\t", 1)
+        lines.append(f'\n[[kept]]\nfile = "{path}"\nname = "{name}"\n')
+    BASELINE.parent.mkdir(parents=True, exist_ok=True)
+    BASELINE.write_text("".join(lines), encoding="utf-8")
     print(f"check-names: wrote {len(now)} entries to {BASELINE}")
     return 0
 
@@ -749,7 +751,7 @@ def main(argv: list[str]) -> int:
             rest = [a for a in rest if a != "--no-tags"]
         if len(rest) != 1:
             print(
-                "usage: python3 tools/check_names.py --diff REF [--no-tags]",
+                "usage: python3 tools/checks/names.py --diff REF [--no-tags]",
                 file=sys.stderr,
             )
             return 2

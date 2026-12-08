@@ -22,10 +22,10 @@ extern s8       D_801F43B0[];
 /* A scene seed: the scene record the actor selects, the script it starts and
  * four bytes the entry does not read. */
 typedef struct AreaSceneSeed {
-    u16 scene_record; /* 0x00 */
-    u8  script;       /* 0x02 */
-    u8  pad_03;       /* 0x03 */
-    u8  unk_04[4];    /* 0x04 */
+    u16 scene_id;  /* 0x00 */
+    u8  script;    /* 0x02 */
+    u8  pad_03;    /* 0x03 */
+    u8  unk_04[4]; /* 0x04 */
 } AreaSceneSeed;
 
 ASSERT_SIZE(AreaSceneSeed, 8);

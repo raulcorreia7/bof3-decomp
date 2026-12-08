@@ -19,24 +19,24 @@ MATCH static u8* Area_EncounterFindZone(s32 bounds_x, s32 bounds_y) {
     x      = bounds_x & BYTE_MASK;
     y      = bounds_y & BYTE_MASK;
     cursor = entry + 3;
-loop_1: /* scan each 8-byte bounds entry until one contains (x, y) */
+scan_loop: /* scan each 8-byte bounds entry until one contains (x, y) */
     if (x < *entry) {
-        goto block_5;
+        goto next_step;
     }
     if (y < cursor[-2]) {
-        goto block_5;
+        goto next_step;
     }
     if (cursor[-1] < x) {
-        goto block_5;
+        goto next_step;
     }
     if (*cursor < y) {
-        goto block_5;
+        goto next_step;
     }
     return entry;
-block_5:
+next_step:
     cursor += 8;
     entry += 8;
-    goto loop_1;
+    goto scan_loop;
 }
 
 /* func_801B3CCC */

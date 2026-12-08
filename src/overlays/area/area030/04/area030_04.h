@@ -248,21 +248,21 @@ ASSERT_SIZE(PanelIcon, 0x10);
 
 /* g_FishingLureRow selects a 0x14-byte row from D_801E2720. */
 typedef struct FishingTarget {
-    s32 unk_00;          /* 0x00 */
-    s32 unk_04;          /* 0x04 */
-    s32 unk_08;          /* 0x08 */
-    u16 scene_record_id; /* 0x0C the scene record Area_SceneSelectRecord selects */
-    u8  unk_0E;          /* 0x0E */
-    u8  unk_0F;          /* 0x0F */
-    u8  step_index;      /* 0x10 the step the fishing state resumes at */
-    s8  chance;          /* 0x11 compared against RANDOM_MASK(0xF) */
-    u8  pad_12[2];       /* 0x12 */
+    s32 unk_00;     /* 0x00 */
+    s32 unk_04;     /* 0x04 */
+    s32 unk_08;     /* 0x08 */
+    u16 scene_id;   /* 0x0C the scene record Area_SceneSelectRecord selects */
+    u8  unk_0E;     /* 0x0E */
+    u8  unk_0F;     /* 0x0F */
+    u8  step_index; /* 0x10 the step the fishing state resumes at */
+    s8  chance;     /* 0x11 compared against RANDOM_MASK(0xF) */
+    u8  pad_12[2];  /* 0x12 */
 } FishingTarget;
 
 ASSERT_OFFSET(FishingTarget, unk_00, 0x00);
 ASSERT_OFFSET(FishingTarget, unk_04, 0x04);
 ASSERT_OFFSET(FishingTarget, unk_08, 0x08);
-ASSERT_OFFSET(FishingTarget, scene_record_id, 0x0C);
+ASSERT_OFFSET(FishingTarget, scene_id, 0x0C);
 ASSERT_OFFSET(FishingTarget, unk_0E, 0x0E);
 ASSERT_OFFSET(FishingTarget, unk_0F, 0x0F);
 ASSERT_OFFSET(FishingTarget, step_index, 0x10);
@@ -393,6 +393,31 @@ extern Callback              g_FishingReelGaugeStepHandlers[];
 extern Callback              g_FishingPopupModeHandlers[];
 /* D_801E1DA0 */
 extern u16                   g_FishingPopupScenes[];
+
+/* One 12-byte fishing message row: the text length, the text pointer, the
+ * palette index (0xFF for none) and the display duration reloaded when the
+ * message finishes. The 13 rows are the fishing prompts and status lines. */
+typedef struct {
+    u8  length;
+    u8  pad_01[3];
+    u8* text;
+    u8  palette;
+    u8  duration;
+    u8  pad_0A[2];
+} FishingMessage;
+
+ASSERT_SIZE(FishingMessage, 0xC);
+
+/* One 8-byte lure label slot: the frame string Fishing_StepLabelSlots steps and the
+ * signed growth byte it folds into the bar. */
+typedef struct {
+    u8* frames;
+    s32 growth;
+} FishingLureLabel;
+
+ASSERT_SIZE(FishingLureLabel, 0x8);
+
+extern FishingMessage        g_FishingMessages[];
 extern u8                    D_801E1E78[];
 extern uptr                  D_801E1E7C[];
 extern u8                    D_801E1E80[];

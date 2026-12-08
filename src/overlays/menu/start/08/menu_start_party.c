@@ -509,8 +509,7 @@ MATCH void Menu_OpenFormationScreen(void) {
     record = &g_UIPanelTasks[11].active;
     panels = (MenuPanelTask*)(record + 0x120);
     i      = 0;
-    record++;
-    record--;
+    FAKE_SCHED_NOOP(record++; record--);
     g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].panel        = 6;
     g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].mode         = MENU_START_MODE_MESSAGE;
     g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].state        = 2;

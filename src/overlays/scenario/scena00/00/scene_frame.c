@@ -1095,7 +1095,7 @@ MATCH static void Scene_ModeEnterArea(void) {
             }
             state0  = &g_AreaCameraAngle.vz;
             *state0 = *state0 - 0x155;
-            goto block_7;
+            goto next_step;
         }
         if (g_ScriptVars[2] == 3) {
             g_PartyActors[3].args[0]     = selection;
@@ -1103,12 +1103,12 @@ MATCH static void Scene_ModeEnterArea(void) {
             g_PartyActors[3].header.mode = 7;
             state3                       = &g_AreaCameraAngle.vz;
             *state3                      = *state3 + 0x155;
-        block_7:
+        next_step:
             if (g_ScriptVars[2] != 3) {
-                goto block_8;
+                goto after_check;
             }
         } else {
-        block_8:
+        after_check:
             g_ScriptVars[2]          = 0;
             g_ScenarioState.sub_step = 0;
         }

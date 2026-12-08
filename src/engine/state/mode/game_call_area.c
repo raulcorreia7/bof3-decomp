@@ -9,12 +9,12 @@ MATCH s8 Game_CallArea(s32 handler_x, s32 handler_y) {
     count   = 0;
     current = LOHU(g_GameAreaId);
     offset  = 0;
-loop_1:
+scan_loop:
     if (g_AreaHooks.bytes[offset] != current) {
         count += 1;
         offset += 8;
         if (count < 28) {
-            goto loop_1;
+            goto scan_loop;
         }
     }
     if (count == 28) {

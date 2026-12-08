@@ -1,5 +1,5 @@
 ["emi/boss/boss017/16"]
-Battle_ShowActorEntry = { addr = 0x800AC844, type = "func", source = "Clears the hidden flag of the actor entry entry_id, which draws the battler again.", alias = true }
+Battle_ShowActorEntry = { addr = 0x800AC844, type = "func", alias = true, source = "Clears the hidden flag of the actor entry entry_id, which draws the battler again." }
 g_EmiOverlayHeader = { addr = 0x800C1800, source = "the overlay prologue word every overlay starts with, as the menu and commu images" }
 Boss_RunMode = { addr = 0x800C1804, type = "func", source = "body runs the table the task mode byte selects" }
 Boss_InitEnemyScript = { addr = 0x800C1848, type = "func", source = "Sets the boss script, mode handler, and sound ids, then enters stance mode." }
@@ -18,5 +18,5 @@ Boss_EndBattle = { addr = 0x800C1A50, type = "func", source = "Ends the boss bat
 g_BossModeHandlers = { addr = 0x800C1AAC, source = "table of Boss_RunMode" }
 g_BossStepHandlers = { addr = 0x800C1ADC, source = "table of Boss_RunStep" }
 g_BossEnemyScriptModeHandlers = { addr = 0x800C1AF4, source = "table of Boss_EnemyScriptMode" }
-Battle_EndVictory = { addr = 0x801DDED8, type = "func", source = "Ends the battle in victory: sets the battle phase to the result mode at step 1, which plays the victory sequence, poses the party and opens the result panel. Boss battles call it from their ending hook when the result is a victory.", alias = true }
-Battle_EndDefeat = { addr = 0x801DDF00, type = "func", source = "Ends the battle in defeat: sets the battle phase to the result mode at step 2, which plays the defeat sequence and shows the defeat message. Boss battles call it from their ending hook when the result is not a victory.", alias = true }
+Battle_EndVictory = { addr = 0x801DDED8, type = "func", alias = true, source = "Ends the battle in victory: sets the battle phase to the result mode at step 1, which plays the victory sequence, poses the party and opens the result panel. Boss battles call it from their ending hook when the result is a victory." }
+Battle_EndDefeat = { addr = 0x801DDF00, type = "func", alias = true, source = "Ends the battle in defeat: sets the battle phase to the result mode at step 2, which plays the defeat sequence and shows the defeat message. Boss battles call it from their ending hook when the result is not a victory." }

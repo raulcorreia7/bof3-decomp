@@ -381,7 +381,7 @@ static void BMagic_DrawShadow(void);
 MATCH void BMagic_ChargeImageUpdate(void) {
     Callback handlers[7];
 
-    __builtin_memcpy(handlers, g_BMagicChargeImageStepHandlers, sizeof(handlers));
+    memcpy(handlers, g_BMagicChargeImageStepHandlers, sizeof(handlers));
     SYS_DISPATCH_BYTE(handlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Area_AddGridActor();
@@ -572,7 +572,7 @@ MATCH void BMagic_ChargeImageFade(void) {
 MATCH void BMagic_FlyingKickImageUpdate(void) {
     Callback handlers[7];
 
-    __builtin_memcpy(handlers, g_BMagicFlyingKickImageStepHandlers, sizeof(handlers));
+    memcpy(handlers, g_BMagicFlyingKickImageStepHandlers, sizeof(handlers));
     SYS_DISPATCH_BYTE(handlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Area_AddGridActor();

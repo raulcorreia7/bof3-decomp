@@ -37,8 +37,8 @@ g_BossTorchModeHandlers = { addr = 0x800C1D68, source = "table Boss_UpdateModeEn
 g_BossTorchScriptHandlers = { addr = 0x800C1D98, source = "table of Boss_EnemyScriptModeEnemy2: the routine its mode byte selects" }
 g_BossSample9ModeHandlers = { addr = 0x800C1DA4, source = "table Boss_UpdateModeEnemy3 dispatches by its mode, step or sub-step index" }
 g_BossSample9ScriptHandlers = { addr = 0x800C1DD4, source = "table Boss_EnemyScriptModeEnemy3 dispatches by its mode, step or sub-step index" }
-Battle_EndVictory = { addr = 0x801DDED8, type = "func", source = "Ends the battle in victory: sets the battle phase to the result mode at step 1, which plays the victory sequence, poses the party and opens the result panel. Boss battles call it from their ending hook when the result is a victory.", alias = true }
-Battle_EndDefeat = { addr = 0x801DDF00, type = "func", source = "Ends the battle in defeat: sets the battle phase to the result mode at step 2, which plays the defeat sequence and shows the defeat message. Boss battles call it from their ending hook when the result is not a victory.", alias = true }
+Battle_EndVictory = { addr = 0x801DDED8, type = "func", alias = true, source = "Ends the battle in victory: sets the battle phase to the result mode at step 1, which plays the victory sequence, poses the party and opens the result panel. Boss battles call it from their ending hook when the result is a victory." }
+Battle_EndDefeat = { addr = 0x801DDF00, type = "func", alias = true, source = "Ends the battle in defeat: sets the battle phase to the result mode at step 2, which plays the defeat sequence and shows the defeat message. Boss battles call it from their ending hook when the result is not a victory." }
 Battle_EnemyRequestStance = { addr = 0x801E35D8, type = "func", source = "script 0, or 8 when defending, then mode + 1" }
 Battle_EnemyUpdateIdle = { addr = 0x801E3638, type = "func", source = "Enemy mode 3: target flash steps and the confused sway." }
 Battle_EnemyModeStartAction = { addr = 0x801E3980, type = "func", source = "requests script 2, loads the timer from the enemy type, mode + 1" }

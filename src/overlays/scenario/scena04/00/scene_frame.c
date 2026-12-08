@@ -492,7 +492,7 @@ MATCH static void Scene_AddTaggedPrim(s32 x, s32 y, s32 depth, s32 size, u32 tag
     u8*  packet;
     u32* slot;
     u32  offset;
-    u32  limit;
+    u8*  limit;
     s32  index;
     s32  value;
     s32  cell;
@@ -506,8 +506,7 @@ MATCH static void Scene_AddTaggedPrim(s32 x, s32 y, s32 depth, s32 size, u32 tag
         value += 1;
     }
     /* FAKE: keeps index in its own pseudo so the sum lands in a fresh register, as in Area_CellAddPrim. */
-    index++;
-    index--;
+    FAKE_SCHED_NOOP(index++; index--);
     cell = index;
     cell += value;
     seed = (s8)depth;
@@ -519,7 +518,7 @@ MATCH static void Scene_AddTaggedPrim(s32 x, s32 y, s32 depth, s32 size, u32 tag
     }
     if ((u32)count < 56) {
         cursor = g_GfxPrimCursor;
-        limit  = g_GfxBufferIndex * 0x9000 + PRIM_ARENA_BASE;
+        limit  = MEM_PTR(u8, g_GfxBufferIndex * 0x9000 + PRIM_ARENA_BASE);
         next   = cursor + size;
         if (next < limit) {
             offset = (g_GfxBufferIndex + 4) * 8 + count * 0x30;

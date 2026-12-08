@@ -1,5 +1,0 @@
-[[matching.section_placements]]
-function = 0x801F9BE4
-section = ".rodata"
-address = 0x801F6C08
-size = 0x1B8

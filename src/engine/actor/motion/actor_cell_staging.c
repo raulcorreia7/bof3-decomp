@@ -85,14 +85,14 @@ MATCH void func_801B146C(void) {
             if (g_Game.walk_flags & 0x2000) {
                 g_Game.flags |= GAME_FLAG_SCRIPT_ACTIVE;
                 Actor_RequestRoute(SELF(Actor)->direction);
-                goto block_46;
+                goto end_step;
             }
             work_d = SELF(Actor);
             if ((Area_CellGetCode(COORD_INT(work_d->pos.x), COORD_INT(work_d->pos.y)) & BYTE_MASK) == 0xC0) {
                 work_e = SELF(Actor);
                 Area_RequestLinkAtCell(COORD_INT(work_e->pos.x), COORD_INT(work_e->pos.y));
             }
-            goto block_24;
+            goto next_step;
         }
         if ((state_flags & 0x2) &&
             ((work_f = SELF(Actor), speed = work_f->voice_flags.scene_flag, route_index2 = work_f->direction * 2,
@@ -102,9 +102,9 @@ MATCH void func_801B146C(void) {
                   (pos_y == ((g_AreaMapBundle.height - 3) << 0x10))))) {
             Script_Request(SELF(Actor)->direction);
             Game_RequestAreaChange(g_GameLastAreaId, g_GameLastX, g_GameLastY, FACING_DOWN_RIGHT);
-            goto block_46;
+            goto end_step;
         }
-    block_24:
+    next_step:
         work_g = SELF(Actor);
         if (Game_TestMapCells(work_g->pos.x.fixed, work_g->pos.y.fixed, work_g->voice_flags.scene_flag, 0xA7, 0U) &
             BYTE_MASK) {
@@ -112,7 +112,7 @@ MATCH void func_801B146C(void) {
             Area_RequestLinkAtCell(COORD_INT(work_h->pos.x), COORD_INT(work_h->pos.y));
             g_GameRequest = GAME_REQUEST_AREA_CHANGE;
             Script_Request(SELF(Actor)->direction);
-            goto block_46;
+            goto end_step;
         }
         work_i = SELF(Actor);
         if (!(Area_CellTestCorners(work_i->pos.x.fixed, work_i->pos.y.fixed, work_i->voice_flags.scene_flag, 0xA6, 0U) &
@@ -152,15 +152,15 @@ MATCH void func_801B146C(void) {
                 ACTOR_CLEAR_STEP();
                 return;
             }
-            goto block_38;
+            goto after_check;
         }
-    block_38:
+    after_check:
         g_Game.current->u.field.counter.unsigned_value = 3U;
         if (!(Game_RequestRockKick(level_flag) & BYTE_MASK)) {
             work_k = SELF(Actor);
             if (Area_TestStepHooks(work_k->pos.x.fixed, work_k->pos.y.fixed) != 0) {
                 Actor_RequestRoute(SELF(Actor)->direction);
-                goto block_46;
+                goto end_step;
             }
             func_801C329C();
             if (!GAME_SCRIPT_ACTIVE() && !(g_AreaWalkFlags & AREA_WALK_ENTRY_PENDING) &&
@@ -170,7 +170,7 @@ MATCH void func_801B146C(void) {
             }
             Actor_RequestRoute(SELF(Actor)->direction);
             g_Game.current->u.field.mode.unsigned_value = 0;
-        block_46:
+        end_step:
             SELF(Actor)->header.step = 1;
         block_end:;
         }

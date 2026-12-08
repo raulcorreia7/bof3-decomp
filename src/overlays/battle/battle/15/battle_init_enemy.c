@@ -17,7 +17,7 @@ MATCH void Battle_InitEnemy(u8 enemy_slot, u16 enemy_index, s32 x, s32 y) {
     first = &g_BattleEnemyBattlers[enemy_slot];
     SELF_SET(first);
     first->header.flags = ACTOR_FLAG_IN_USE;
-    record_id           = ENCOUNTER_ENEMIES[enemy_index & HALF_MASK].scene_record_id;
+    record_id           = ENCOUNTER_ENEMIES[enemy_index & HALF_MASK].scene_id;
     if (record_id == 717 || record_id == 737) {
         SELF(EnemyBattler)->header.flags = 0x21;
     }
@@ -54,8 +54,8 @@ MATCH void Battle_InitEnemy(u8 enemy_slot, u16 enemy_index, s32 x, s32 y) {
     COORD_INT(SELF(EnemyBattler)->pos.z) = Area_HeightSample(spawn->pos.x.fixed, y);
     SELF(EnemyBattler)->rotation         = 0;
     record_offset                        = (enemy_index & HALF_MASK) * BATTLE_ENEMY_RECORD_SIZE;
-    Area_SceneSelectRecord(ENCOUNTER_ENEMY_AT(record_offset)->scene_record_id);
-    g_BattleEnemyBattlers[enemy_slot].scene_record_id = ENCOUNTER_ENEMY_AT(record_offset)->scene_record_id;
+    Area_SceneSelectRecord(ENCOUNTER_ENEMY_AT(record_offset)->scene_id);
+    g_BattleEnemyBattlers[enemy_slot].scene_id = ENCOUNTER_ENEMY_AT(record_offset)->scene_id;
     Battle_LoadEnemyBattler(enemy_slot, enemy_index);
     Battle_SetEnemyPanelOffset(enemy_slot, enemy_index & HALF_MASK);
     g_BattleEnemyBattlers[enemy_slot].identified =

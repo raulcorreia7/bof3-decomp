@@ -68,21 +68,21 @@ MATCH static void SND_XAResolveStream(s32 stream_id) {
             entry += 1;
         } while (index < limit);
     }
-    filter_file  = (volatile u8*)&g_SndXA + DECOMP_OFFSETOF(SndXAState, filter_file);
+    filter_file  = (u8*)&g_SndXA + DECOMP_OFFSETOF(SndXAState, filter_file);
     *filter_file = 1;
     /* FAKE: force the filter_file base back into a2. */
     FAKE_CLOBBER("a2");
     base             = g_EmiSlotLbas[g_SndXAStreamSlots[stream_id >> 12]];
     g_SndXAEndSector = base;
-    ((volatile SndXAState*)(filter_file - DECOMP_OFFSETOF(SndXAState, filter_file)))->start_sector = base;
+    ((SndXAState*)(filter_file - DECOMP_OFFSETOF(SndXAState, filter_file)))->start_sector = base;
     extra = ((volatile SndXAState*)(filter_file - DECOMP_OFFSETOF(SndXAState, filter_file)))->filter_channel;
     bound = base + (((*entry & 0x7FFF) * scale) + extra);
     FAKE_USE(bound); /* FAKE: preserves the retail register allocation. */
-    ((volatile SndXAState*)(filter_file - DECOMP_OFFSETOF(SndXAState, filter_file)))->start_sector = bound;
+    ((SndXAState*)(filter_file - DECOMP_OFFSETOF(SndXAState, filter_file)))->start_sector = bound;
     second_offset = (((entry[1] & 0x7FFF) * scale) + extra);
     base -= 0x96;
-    ((volatile SndXAState*)(filter_file - DECOMP_OFFSETOF(SndXAState, filter_file)))->current_sector = bound;
-    g_SndXAEndSector = base + second_offset;
+    ((SndXAState*)(filter_file - DECOMP_OFFSETOF(SndXAState, filter_file)))->current_sector = bound;
+    g_SndXAEndSector                                                                        = base + second_offset;
 }
 
 /* CD sync callback: keeps the drive result bytes and flags the command complete, else failed. */
@@ -95,8 +95,7 @@ MATCH static void SND_XASetSyncResult(s32 intr, u8* result) {
         result += (i = 0x7);
         do {
             /* The folded pair preserves the original GCC setup scheduling. */
-            i++;
-            i--;
+            FAKE_SCHED_NOOP(i++; i--);
             g_SndXA.cd_result[i] = *result--;
         } while (i-- != 0x0);
         return;

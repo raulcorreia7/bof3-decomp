@@ -1,12 +1,12 @@
 ["emi/bmagic/magic056/03"]
 Battle_ApplyDamageFlags = { addr = 0x800A9610, type = "func", source = "Applies the damage flags to the selected battlers." }
 Battle_MarkDamaged = { addr = 0x800A9820, alias = true, source = "Marks the selected battlers as damaged." }
-Battle_SelectActiveBattlerScript = { addr = 0x800AEF98, type = "func", source = "Selects the active battler's actor script for a step and payload; a party member's facing offsets the step.", alias = true }
+Battle_SelectActiveBattlerScript = { addr = 0x800AEF98, type = "func", alias = true, source = "Selects the active battler's actor script for a step and payload; a party member's facing offsets the step." }
 Battle_SetCellPaletteStp = { addr = 0x800AF8F0, type = "func", source = "Sets bit 15 (STP) of each palette entry after the first in the palette row of the battle sprite cell. battle/15 owns the body." }
 Battle_CopyCellPalette = { addr = 0x800AFB48, type = "func", source = "Copies the palette rows of the battle sprite cell into the second palette bank and returns the value the effect keeps in unk_27, from the row divisor. battle/15 owns the body." }
 Battle_CenterCamera = { addr = 0x800AFD9C, type = "func", source = "Centres the battle camera on the living battlers." }
-g_GameState = { addr = 0x80146250, alias = true, source = "The member of g_Game that the running mode works on; the current member of g_Game.", field = "g_Game.current" }
-Battle_PlayEffectSE = { addr = 0x801DD858, source = "plays the SE of one battle effect for the current character from the effect SE table", alias = true }
+g_GameState = { addr = 0x80146250, alias = true, field = "g_Game.current", source = "The member of g_Game that the running mode works on; the current member of g_Game." }
+Battle_PlayEffectSE = { addr = 0x801DD858, alias = true, source = "plays the SE of one battle effect for the current character from the effect SE table" }
 Battle_RequestScriptForEnemy = { addr = 0x801E257C, alias = true }
 Battle_AllocEffect = { addr = 0x801E590C, alias = true, source = "Claims a free battle effect slot." }
 Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer, state and flag byte of the shared BattleEffect work record; every effect countdown calls it first. battle/03 owns the body." }

@@ -1,289 +1,43 @@
-[[matching.section_placements]]
-function = 0x8009CF80
-section = ".rodata"
-address = 0x80096954
-size = 0x20
-
-[[matching.section_placements]]
-function = 0x8009BBE8
-section = ".rodata"
-address = 0x80096804
-size = 0x98
-
-[[matching.section_placements]]
-function = 0x8009BFC4
-section = ".rodata"
-address = 0x8009689C
-size = 0x74
-
-[[matching.section_placements]]
-function = 0x8009C994
-section = ".rodata"
-address = 0x80096914
-size = 0x20
-
-[[matching.section_placements]]
-function = 0x8009CCBC
-section = ".rodata"
-address = 0x80096934
-size = 0x1C
-
-[[matching.section_placements]]
-function = 0x800A805C
-section = ".rodata"
-address = 0x80096974
-size = 0x20
-
-[[matching.section_placements]]
-function = 0x800B3AE8
-section = ".rodata"
-address = 0x80096A5C
-size = 0x18
-
-# Byte-identical disc entries that reuse this target's sources (see docs/toolchain.md#copy-targets).
-
-[[copies]]
-disc_id = "BIN/BATTLE/BATTLE2.EMI#15"
-payload_sha256 = "77d963c56e3ba6b1619323e3007c25d70300e855ac9f4b088ddce2604f92e140"
-load_address = 0x80096800
-size = 133316
-
-[[copies]]
-disc_id = "BIN/BOSS/BOSS001.EMI#12"
-payload_sha256 = "77d963c56e3ba6b1619323e3007c25d70300e855ac9f4b088ddce2604f92e140"
-load_address = 0x80096800
-size = 133316
-
-[[copies]]
-disc_id = "BIN/BOSS/BOSS002.EMI#15"
-payload_sha256 = "77d963c56e3ba6b1619323e3007c25d70300e855ac9f4b088ddce2604f92e140"
-load_address = 0x80096800
-size = 133316
-
-[[copies]]
-disc_id = "BIN/BOSS/BOSS004.EMI#12"
-payload_sha256 = "77d963c56e3ba6b1619323e3007c25d70300e855ac9f4b088ddce2604f92e140"
-load_address = 0x80096800
-size = 133316
-
-[[copies]]
-disc_id = "BIN/BOSS/BOSS007.EMI#15"
-payload_sha256 = "77d963c56e3ba6b1619323e3007c25d70300e855ac9f4b088ddce2604f92e140"
-load_address = 0x80096800
-size = 133316
-
-[[copies]]
-disc_id = "BIN/BOSS/BOSS008.EMI#15"
-payload_sha256 = "77d963c56e3ba6b1619323e3007c25d70300e855ac9f4b088ddce2604f92e140"
-load_address = 0x80096800
-size = 133316
-
-[[copies]]
-disc_id = "BIN/BOSS/BOSS012.EMI#15"
-payload_sha256 = "77d963c56e3ba6b1619323e3007c25d70300e855ac9f4b088ddce2604f92e140"
-load_address = 0x80096800
-size = 133316
-
-[[copies]]
-disc_id = "BIN/BOSS/BOSS013.EMI#15"
-payload_sha256 = "77d963c56e3ba6b1619323e3007c25d70300e855ac9f4b088ddce2604f92e140"
-load_address = 0x80096800
-size = 133316
-
-[[copies]]
-disc_id = "BIN/BOSS/BOSS014.EMI#15"
-payload_sha256 = "77d963c56e3ba6b1619323e3007c25d70300e855ac9f4b088ddce2604f92e140"
-load_address = 0x80096800
-size = 133316
-
-[[copies]]
-disc_id = "BIN/BOSS/BOSS015.EMI#15"
-payload_sha256 = "77d963c56e3ba6b1619323e3007c25d70300e855ac9f4b088ddce2604f92e140"
-load_address = 0x80096800
-size = 133316
-
-[[copies]]
-disc_id = "BIN/BOSS/BOSS017.EMI#15"
-payload_sha256 = "77d963c56e3ba6b1619323e3007c25d70300e855ac9f4b088ddce2604f92e140"
-load_address = 0x80096800
-size = 133316
-
-[[copies]]
-disc_id = "BIN/BOSS/BOSS018.EMI#15"
-payload_sha256 = "77d963c56e3ba6b1619323e3007c25d70300e855ac9f4b088ddce2604f92e140"
-load_address = 0x80096800
-size = 133316
-
-[[copies]]
-disc_id = "BIN/BOSS/BOSS019.EMI#15"
-payload_sha256 = "77d963c56e3ba6b1619323e3007c25d70300e855ac9f4b088ddce2604f92e140"
-load_address = 0x80096800
-size = 133316
-
-[[copies]]
-disc_id = "BIN/BOSS/BOSS020.EMI#15"
-payload_sha256 = "77d963c56e3ba6b1619323e3007c25d70300e855ac9f4b088ddce2604f92e140"
-load_address = 0x80096800
-size = 133316
-
-[[copies]]
-disc_id = "BIN/BOSS/BOSS021.EMI#15"
-payload_sha256 = "77d963c56e3ba6b1619323e3007c25d70300e855ac9f4b088ddce2604f92e140"
-load_address = 0x80096800
-size = 133316
-
-[[copies]]
-disc_id = "BIN/BOSS/BOSS022.EMI#12"
-payload_sha256 = "77d963c56e3ba6b1619323e3007c25d70300e855ac9f4b088ddce2604f92e140"
-load_address = 0x80096800
-size = 133316
-
-[[copies]]
-disc_id = "BIN/BOSS/BOSS023.EMI#15"
-payload_sha256 = "77d963c56e3ba6b1619323e3007c25d70300e855ac9f4b088ddce2604f92e140"
-load_address = 0x80096800
-size = 133316
-
-[[copies]]
-disc_id = "BIN/BOSS/BOSS024.EMI#15"
-payload_sha256 = "77d963c56e3ba6b1619323e3007c25d70300e855ac9f4b088ddce2604f92e140"
-load_address = 0x80096800
-size = 133316
-
-[[copies]]
-disc_id = "BIN/BOSS/BOSS025.EMI#12"
-payload_sha256 = "77d963c56e3ba6b1619323e3007c25d70300e855ac9f4b088ddce2604f92e140"
-load_address = 0x80096800
-size = 133316
-
-[[copies]]
-disc_id = "BIN/BOSS/BOSS027.EMI#15"
-payload_sha256 = "77d963c56e3ba6b1619323e3007c25d70300e855ac9f4b088ddce2604f92e140"
-load_address = 0x80096800
-size = 133316
-
-[[copies]]
-disc_id = "BIN/BOSS/BOSS028.EMI#15"
-payload_sha256 = "77d963c56e3ba6b1619323e3007c25d70300e855ac9f4b088ddce2604f92e140"
-load_address = 0x80096800
-size = 133316
-
-[[copies]]
-disc_id = "BIN/BOSS/BOSS029.EMI#15"
-payload_sha256 = "77d963c56e3ba6b1619323e3007c25d70300e855ac9f4b088ddce2604f92e140"
-load_address = 0x80096800
-size = 133316
-
-[[copies]]
-disc_id = "BIN/BOSS/BOSS030.EMI#15"
-payload_sha256 = "77d963c56e3ba6b1619323e3007c25d70300e855ac9f4b088ddce2604f92e140"
-load_address = 0x80096800
-size = 133316
-
-[[copies]]
-disc_id = "BIN/BOSS/BOSS031.EMI#12"
-payload_sha256 = "77d963c56e3ba6b1619323e3007c25d70300e855ac9f4b088ddce2604f92e140"
-load_address = 0x80096800
-size = 133316
-
-[[copies]]
-disc_id = "BIN/BOSS/BOSS032.EMI#15"
-payload_sha256 = "77d963c56e3ba6b1619323e3007c25d70300e855ac9f4b088ddce2604f92e140"
-load_address = 0x80096800
-size = 133316
-
-[[copies]]
-disc_id = "BIN/BOSS/BOSS033.EMI#15"
-payload_sha256 = "77d963c56e3ba6b1619323e3007c25d70300e855ac9f4b088ddce2604f92e140"
-load_address = 0x80096800
-size = 133316
-
-[[copies]]
-disc_id = "BIN/BOSS/BOSS034.EMI#15"
-payload_sha256 = "77d963c56e3ba6b1619323e3007c25d70300e855ac9f4b088ddce2604f92e140"
-load_address = 0x80096800
-size = 133316
-
-[[copies]]
-disc_id = "BIN/BOSS/BOSS035.EMI#15"
-payload_sha256 = "77d963c56e3ba6b1619323e3007c25d70300e855ac9f4b088ddce2604f92e140"
-load_address = 0x80096800
-size = 133316
-
-[[copies]]
-disc_id = "BIN/BOSS/BOSS036.EMI#15"
-payload_sha256 = "77d963c56e3ba6b1619323e3007c25d70300e855ac9f4b088ddce2604f92e140"
-load_address = 0x80096800
-size = 133316
-
-[[copies]]
-disc_id = "BIN/BOSS/BOSS037.EMI#15"
-payload_sha256 = "77d963c56e3ba6b1619323e3007c25d70300e855ac9f4b088ddce2604f92e140"
-load_address = 0x80096800
-size = 133316
-
-[[copies]]
-disc_id = "BIN/BOSS/BOSS038.EMI#15"
-payload_sha256 = "77d963c56e3ba6b1619323e3007c25d70300e855ac9f4b088ddce2604f92e140"
-load_address = 0x80096800
-size = 133316
-
-[[copies]]
-disc_id = "BIN/BOSS/BOSS040.EMI#15"
-payload_sha256 = "77d963c56e3ba6b1619323e3007c25d70300e855ac9f4b088ddce2604f92e140"
-load_address = 0x80096800
-size = 133316
-
-[[copies]]
-disc_id = "BIN/BOSS/BOSS042.EMI#15"
-payload_sha256 = "77d963c56e3ba6b1619323e3007c25d70300e855ac9f4b088ddce2604f92e140"
-load_address = 0x80096800
-size = 133316
-
-[[copies]]
-disc_id = "BIN/BOSS/BOSS046.EMI#15"
-payload_sha256 = "77d963c56e3ba6b1619323e3007c25d70300e855ac9f4b088ddce2604f92e140"
-load_address = 0x80096800
-size = 133316
-
-[[copies]]
-disc_id = "BIN/BOSS/BOSS047.EMI#15"
-payload_sha256 = "77d963c56e3ba6b1619323e3007c25d70300e855ac9f4b088ddce2604f92e140"
-load_address = 0x80096800
-size = 133316
-
-[[copies]]
-disc_id = "BIN/BOSS/BOSS049.EMI#15"
-payload_sha256 = "77d963c56e3ba6b1619323e3007c25d70300e855ac9f4b088ddce2604f92e140"
-load_address = 0x80096800
-size = 133316
-
-[[copies]]
-disc_id = "BIN/BOSS/BOSS050.EMI#15"
-payload_sha256 = "77d963c56e3ba6b1619323e3007c25d70300e855ac9f4b088ddce2604f92e140"
-load_address = 0x80096800
-size = 133316
-
-[[copies]]
-disc_id = "BIN/BOSS/BOSS051.EMI#15"
-payload_sha256 = "77d963c56e3ba6b1619323e3007c25d70300e855ac9f4b088ddce2604f92e140"
-load_address = 0x80096800
-size = 133316
-
-[[copies]]
-disc_id = "BIN/BOSS/BOSS052.EMI#15"
-payload_sha256 = "77d963c56e3ba6b1619323e3007c25d70300e855ac9f4b088ddce2604f92e140"
-load_address = 0x80096800
-size = 133316
-
-[[copies]]
-disc_id = "BIN/BOSS/BOSS054.EMI#15"
-payload_sha256 = "77d963c56e3ba6b1619323e3007c25d70300e855ac9f4b088ddce2604f92e140"
-load_address = 0x80096800
-size = 133316
-
-[[copies]]
-disc_id = "BIN/BOSS/BOSS055.EMI#15"
-payload_sha256 = "77d963c56e3ba6b1619323e3007c25d70300e855ac9f4b088ddce2604f92e140"
-load_address = 0x80096800
-size = 133316
+copies = [
+  "BIN/BATTLE/BATTLE2.EMI#15",
+  "BIN/BOSS/BOSS001.EMI#12",
+  "BIN/BOSS/BOSS002.EMI#15",
+  "BIN/BOSS/BOSS004.EMI#12",
+  "BIN/BOSS/BOSS007.EMI#15",
+  "BIN/BOSS/BOSS008.EMI#15",
+  "BIN/BOSS/BOSS012.EMI#15",
+  "BIN/BOSS/BOSS013.EMI#15",
+  "BIN/BOSS/BOSS014.EMI#15",
+  "BIN/BOSS/BOSS015.EMI#15",
+  "BIN/BOSS/BOSS017.EMI#15",
+  "BIN/BOSS/BOSS018.EMI#15",
+  "BIN/BOSS/BOSS019.EMI#15",
+  "BIN/BOSS/BOSS020.EMI#15",
+  "BIN/BOSS/BOSS021.EMI#15",
+  "BIN/BOSS/BOSS022.EMI#12",
+  "BIN/BOSS/BOSS023.EMI#15",
+  "BIN/BOSS/BOSS024.EMI#15",
+  "BIN/BOSS/BOSS025.EMI#12",
+  "BIN/BOSS/BOSS027.EMI#15",
+  "BIN/BOSS/BOSS028.EMI#15",
+  "BIN/BOSS/BOSS029.EMI#15",
+  "BIN/BOSS/BOSS030.EMI#15",
+  "BIN/BOSS/BOSS031.EMI#12",
+  "BIN/BOSS/BOSS032.EMI#15",
+  "BIN/BOSS/BOSS033.EMI#15",
+  "BIN/BOSS/BOSS034.EMI#15",
+  "BIN/BOSS/BOSS035.EMI#15",
+  "BIN/BOSS/BOSS036.EMI#15",
+  "BIN/BOSS/BOSS037.EMI#15",
+  "BIN/BOSS/BOSS038.EMI#15",
+  "BIN/BOSS/BOSS040.EMI#15",
+  "BIN/BOSS/BOSS042.EMI#15",
+  "BIN/BOSS/BOSS046.EMI#15",
+  "BIN/BOSS/BOSS047.EMI#15",
+  "BIN/BOSS/BOSS049.EMI#15",
+  "BIN/BOSS/BOSS050.EMI#15",
+  "BIN/BOSS/BOSS051.EMI#15",
+  "BIN/BOSS/BOSS052.EMI#15",
+  "BIN/BOSS/BOSS054.EMI#15",
+  "BIN/BOSS/BOSS055.EMI#15",
+]

@@ -1,123 +1,36 @@
-[[matching.section_placements]]
-function = 0x801648A0
-section = ".rodata"
-address = 0x80149C90
-size = 0x38
+# Active .rodata placements for asm SDK units whose switch tables live in .rodata.
 
-[[matching.section_placements]]
-function = 0x8014CE78
-section = ".rodata"
-address = 0x80149998
-size = 0x14
-
-[[matching.section_placements]]
-function = 0x80150470
-section = ".rodata"
-address = 0x80149A00
-size = 0x5C
-
-[[matching.section_placements]]
-function = 0x8015A344
-section = ".rodata"
-address = 0x80149B78
-size = 0x28
-
-[[matching.section_placements]]
-function = 0x8015B870
-section = ".rodata"
-address = 0x80149C00
-size = 0x3C
-
-[[matching.section_placements]]
-function = 0x8015C264
-section = ".rodata"
-address = 0x801821D0
-size = 0x10
-
-[[matching.section_placements]]
-function = 0x80165760
-section = ".rodata"
-address = 0x80149CE0
-size = 0x104
-
-[[matching.section_placements]]
-function = 0x801658DC
-section = ".rodata"
-address = 0x80149DE8
-size = 0xDC
-
-[[matching.section_placements]]
-function = 0x80165B3C
-section = ".rodata"
-address = 0x80149EC8
-size = 0x5C
-
-[[matching.section_placements]]
-function = 0x80165D48
-section = ".rodata"
-address = 0x80149F28
-size = 0x14
-
-[[matching.section_placements]]
-function = 0x80165EC0
-section = ".rodata"
-address = 0x80149F40
-size = 0x14
-
-[[matching.section_placements]]
-function = 0x80165F68
-section = ".rodata"
-address = 0x80149F58
-size = 0x14
-
-[[matching.section_placements]]
-function = 0x801666C8
-section = ".rodata"
-address = 0x80149F70
-size = 0x14
-
-[[matching.section_placements]]
-function = 0x80166904
-section = ".rodata"
-address = 0x80149F88
-size = 0x14
-
-# func_801691FC dispatches on two adjacent tables at 0x8014A008 and 0x8014A028;
-# the manifest allows one .rodata placement per function, so both are declared
-# as a single contiguous span.
+# _SpuSetVoiceAttr dispatches on two adjacent tables at 0x8014A008 and 0x8014A028.
 [[matching.section_placements]]
 function = 0x801691FC
 section = ".rodata"
 address = 0x8014A008
 size = 0x40
 
-# Same for func_8016BD2C: adjacent tables at 0x8014A084 and 0x8014A0A4.
+# SpuSetCommonAttr: adjacent tables at 0x8014A084 and 0x8014A0A4.
 [[matching.section_placements]]
 function = 0x8016BD2C
 section = ".rodata"
 address = 0x8014A084
 size = 0x40
 
+# SsSetTickMode
 [[matching.section_placements]]
 function = 0x8016D9CC
 section = ".rodata"
 address = 0x8014A0C4
 size = 0x18
 
+# getintr
 [[matching.section_placements]]
 function = 0x80175C60
 section = ".rodata"
 address = 0x8014A354
 size = 0x14
 
+# sprintf
 [[matching.section_placements]]
 function = 0x8017E3F4
 section = ".rodata"
 address = 0x8014A950
 size = 0xB4
-
-[[matching.section_placements]]
-function = 0x80164D2C
-section = ".rodata"
-address = 0x80149CC8
-size = 0x18

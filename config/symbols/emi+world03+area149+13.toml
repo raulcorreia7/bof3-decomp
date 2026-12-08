@@ -1,5 +1,5 @@
 ["emi/world03/area149/13"]
-D_801448EE_U16 = { addr = 0x801448EE, type = "u16", size = 0x2, source = "The scene event countdown D_801448EE stepped as an unsigned halfword.", alias = true }
+D_801448EE_U16 = { addr = 0x801448EE, type = "u16", size = 0x2, alias = true, source = "The scene event countdown D_801448EE stepped as an unsigned halfword." }
 g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_RunMode = { addr = 0x801F2C04, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_LiftCameraStart = { addr = 0x801F2C48, type = "func", source = "sets the camera distance and refresh count and marks the party records" }

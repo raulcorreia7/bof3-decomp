@@ -215,7 +215,7 @@ MATCH void Battle_DoubleRewards(void) {
 MATCH void Battle_CastIntimidate(void) {
     BattleTurn* record;
 
-    ((volatile BattleTurn*)g_Battle.target_record)->hp_change = 0;
+    ((BattleTurn*)g_Battle.target_record)->hp_change = 0;
     if (Battle_PickAbility(g_Battle.active_battler, g_Battle.target) == 0) {
         Battle_MarkDamageApplied();
         func_801DDFEC(g_Battle.target);
@@ -282,17 +282,17 @@ MATCH void Battle_CastTimedBlow(void) {
         /* FAKE: the destination slot is volatile: without it the scheduler sinks
          * the store past the volatile index reload and the load-delay `nop` the
          * original emits disappears. */
-        base                                                      = g_Game.members[battler_index].chr.hp;
+        base                                             = g_Game.members[battler_index].chr.hp;
         /* FAKE: volatile-drop keeps the original load and store order. */
-        ((volatile BattleTurn*)g_Battle.target_record)->hp_change = base - 1;
-        BATTLE_ACTIVE_PARTY.chr.hp                                = 1;
+        ((BattleTurn*)g_Battle.target_record)->hp_change = base - 1;
+        BATTLE_ACTIVE_PARTY.chr.hp                       = 1;
     } else {
         u16 base;
 
-        base                                                      = ENEMY_COMBATANT(battler_index).hp;
+        base                                             = ENEMY_COMBATANT(battler_index).hp;
         /* FAKE: volatile-drop keeps the original load and store order. */
-        ((volatile BattleTurn*)g_Battle.target_record)->hp_change = base - 1;
-        ENEMY_COMBATANT(g_Battle.active_battler).hp               = 1;
+        ((BattleTurn*)g_Battle.target_record)->hp_change = base - 1;
+        ENEMY_COMBATANT(g_Battle.active_battler).hp      = 1;
     }
 }
 
@@ -313,17 +313,16 @@ MATCH void Battle_CastSacrifice(void) {
             g_Battle.target_record->hp_change = 0;
             return;
         }
-        record                                    = *(BattleTurn**)&g_Battle.target_record;
+        record                           = *(BattleTurn**)&g_Battle.target_record;
         /* FAKE: volatile-drop cell read keeps the decrement ahead of the pointer
          * load, as the shipped code orders them. */
-        ((volatile BattleTurn*)record)->hp_change = (base - 1);
+        ((BattleTurn*)record)->hp_change = (base - 1);
     }
 }
 
 /* func_800A0BF4 */
 MATCH void Battle_CastCure(void) {
-    ((volatile BattleTurn*)g_Battle.target_record)->hp_change =
-        Battle_CalcHeal(g_Battle.active_battler, g_Battle.target);
+    ((BattleTurn*)g_Battle.target_record)->hp_change = Battle_CalcHeal(g_Battle.active_battler, g_Battle.target);
     Battle_CureStatus(g_Battle.target, 0xBFC);
 }
 

@@ -214,7 +214,7 @@ MATCH static u8 Battle_IsBattlerAble(u32 battler_index) {
 
 /* func_801DB3A0 */
 MATCH static u8 Battle_IsPartyAgilityHigh(u32 battler_index, u32 average_threshold, u32 max_threshold) {
-    int threshold;
+    s32 threshold;
 
     threshold = average_threshold & HALF_MASK;
     battler_index &= BYTE_MASK;
@@ -228,7 +228,7 @@ MATCH static u8 Battle_IsPartyAgilityHigh(u32 battler_index, u32 average_thresho
 
 /* func_801DB3E4 */
 MATCH static u8 Battle_IsEnemyAgilityHigh(u32 battler_index, u32 average_threshold, u32 max_threshold) {
-    int threshold;
+    s32 threshold;
 
     threshold     = average_threshold & HALF_MASK;
     battler_index = (battler_index & BYTE_MASK) - 3u;

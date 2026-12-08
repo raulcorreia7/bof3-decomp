@@ -31,13 +31,13 @@ MATCH void Actor_UpdateWander(Actor* record) {
                 Actor_TurnRandom(record);
                 if (SELF(Actor)->timer != 0) {
                     timer = RANDOM_MASK(3) + 3;
-                    goto block_7;
+                    goto next_step;
                 }
             }
         } else {
             g_ActorPaceStepHandlers[spad_b->header.step](record, param, 2);
             timer = record->move_timer - 1;
-        block_7:
+        next_step:
             record->move_timer = timer;
         }
         result = Actor_FindFreeFacing(record);
@@ -54,17 +54,17 @@ MATCH void Actor_UpdateWander(Actor* record) {
             spad_e = SELF(Actor);
             if (spad_e->header.mode != ACTOR_MODE_TURN) {
                 spad_e->direction = saved;
-                goto block_14;
+                goto after_check;
             }
         } else {
             SELF(Actor)->timer     = 0U;
             SELF(Actor)->direction = saved;
-        block_14:
+        after_check:
             func_801A2AE4(record, saved);
-            goto block_15;
+            goto end_step;
         }
     } else {
-    block_15:
+    end_step:
         Area_SetXFixed(record);
     }
 }
@@ -156,13 +156,13 @@ MATCH void Actor_UpdateChase(Actor* record) {
                 } else {
                     result = 0xFF;
                 }
-                goto block_8;
+                goto next_step;
             }
         } else {
             g_ActorPaceStepHandlers[spad_b->header.step](record, param, 2);
             result = Actor_PickFacingByLeaderDistance(record, 0U);
             record->move_timer -= 1;
-        block_8:
+        next_step:
             if (((result & BYTE_MASK) != GAME_NONE) && (spad_c = SELF(Actor), (spad_c->timer != 0))) {
                 spad_c->vars[0]          = spad_c->header.mode;
                 SELF(Actor)->header.mode = ACTOR_MODE_TURN;
@@ -175,18 +175,18 @@ MATCH void Actor_UpdateChase(Actor* record) {
                 spad_e = SELF(Actor);
                 if (spad_e->header.mode != ACTOR_MODE_TURN) {
                     spad_e->direction = saved;
-                    goto block_13;
+                    goto after_check;
                 }
             } else {
                 SELF(Actor)->timer     = 0U;
                 SELF(Actor)->direction = saved;
-            block_13:
+            after_check:
                 func_801A2AE4(record, saved);
-                goto block_14;
+                goto end_step;
             }
         }
     } else {
-    block_14:
+    end_step:
         Area_SetXFixed(record);
     }
 }
@@ -218,13 +218,13 @@ MATCH void Actor_UpdateWanderHome(Actor* record) {
                 Actor_TurnRandom(record);
                 if (SELF(Actor)->timer != 0) {
                     timer = RANDOM_MASK(3) + 3;
-                    goto block_7;
+                    goto next_step;
                 }
             }
         } else {
             g_ActorPaceStepHandlers[spad_b->header.step](record, param, 2);
             timer = record->move_timer - 1;
-        block_7:
+        next_step:
             record->move_timer = timer;
         }
         result = Actor_FindFreeFacing(record);
@@ -242,17 +242,17 @@ MATCH void Actor_UpdateWanderHome(Actor* record) {
             spad_e = SELF(Actor);
             if (spad_e->header.mode != ACTOR_MODE_TURN) {
                 spad_e->direction = saved;
-                goto block_14;
+                goto after_check;
             }
         } else {
             SELF(Actor)->timer     = 0U;
             SELF(Actor)->direction = saved;
-        block_14:
+        after_check:
             func_801A2AE4(record, saved);
-            goto block_15;
+            goto end_step;
         }
     } else {
-    block_15:
+    end_step:
         Area_SetXFixed(record);
     }
 }

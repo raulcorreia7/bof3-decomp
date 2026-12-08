@@ -11,8 +11,8 @@ void LZ77_DecodeBegin(u8* dest) {
 
     ctx             = D_800327A0;
     ctx->dest       = dest;
-    ctx->src        = (u8*)(SCRATCH_PAD + 6);
-    ctx->limit      = (u8*)(SCRATCH_PAD + SCRATCH_PAD_SIZE);
+    ctx->src        = SP_PTR(u8, 6);
+    ctx->limit      = SP_PTR(u8, SCRATCH_PAD_SIZE);
     ctx->copy_entry = (u8*)COPY_KERNEL_ENTRY;
     ctx->state      = 0;
     ctx->unk_0C     = 0;

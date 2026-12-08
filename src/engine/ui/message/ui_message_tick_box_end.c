@@ -6,7 +6,7 @@ MATCH void UI_MessageTickBoxEnd(void) {
     u8  ticks;
     u8  panel_state;
     u8  next_step;
-    int window_flags;
+    s32 window_flags;
     u8  next_panel_state;
 
     ticks                    = g_UIMessageStateTimer[0];

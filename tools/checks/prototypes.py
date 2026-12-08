@@ -15,7 +15,7 @@ entry with no reason and an entry for a site that no longer exists each fail the
 that starts with `pending` marks a family not processed yet; the check lists those by family.
 `--fix` rewrites prototypes from their definition (unnamed, name-differs, empty-parens); the build then decides per site.
 
-Usage: tools/check_prototypes.py [--list] [--count] [--fix [CLASS ...]]
+Usage: tools/checks/prototypes.py [--list] [--count] [--fix [CLASS ...]]
 """
 
 from __future__ import annotations

@@ -1,6 +1,4 @@
 sha1: 6bf815ae44c82e6631eed08b40df0195fe29b08e
-symbol_owners:
-  - exe/slus_004_22
 segments:
   - name: main
     type: code

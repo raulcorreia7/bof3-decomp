@@ -61,7 +61,7 @@ MATCH void Actor_BlockWait(void) {
     if (g_SysThreads[0].tail.game_entry.state != GAME_MODE_AREA_LOAD) {
         if (g_SysThreads[0].tail.game_entry.request == GAME_REQUEST_AREA_CHANGE) {
             Actor_BlockReleaseCells();
-            goto block_9;
+            goto next_step;
         }
         if (SELF(Actor)->param.value != 0) {
             SELF(Actor)->direction = g_Game.members[0].facing;
@@ -99,7 +99,7 @@ MATCH void Actor_BlockWait(void) {
         } else {
         }
     }
-block_9:
+next_step:
     if (g_GameRequest != GAME_REQUEST_BATTLE) {
         Actor_ProjectForDraw();
     }

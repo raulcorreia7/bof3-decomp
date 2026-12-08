@@ -37,7 +37,7 @@ MATCH void Boss_RunBalioScript(s32 mode) {
 
 /* func_800C1934 */
 MATCH static void Boss_SpeakBalioLines(void) {
-    register u8* flags;
+    u8* flags;
 
     if (g_Battle.encounter != BATTLE_ENC_BALIO_SUNDER_RESCUE) {
         return;

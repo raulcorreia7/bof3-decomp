@@ -9,7 +9,6 @@ from bof3.resolve.ids import source_folder
 from bof3.resolve.manifests import (
     TargetManifest,
     _splat_paths,
-    _validate_companions,
     _validate_copies,
     load_target_manifest,
 )
@@ -57,7 +56,6 @@ def load_target_manifests(root: Path) -> dict[str, TargetManifest]:
         if manifest.id.value in parsed:
             raise ValueError(f"duplicate target: {manifest.id.value}")
         parsed[manifest.id.value] = manifest
-    _validate_companions(parsed)
     _validate_copies(parsed)
     if stamp is not None:
         _MANIFESTS_CACHE[key] = (stamp, dict(parsed))

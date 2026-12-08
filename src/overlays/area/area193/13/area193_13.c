@@ -34,11 +34,9 @@ MATCH static void func_801F2DC8(void) {
 
     s32 selection;
 
-    selection                = g_UIMessageChoice;
-    table                    = *(struct MessageSelections*)D_801F2C04;
-    g_UIMessageState.request = table.pair[selection].x;
-    /* FAKE: Retail stores the first field before it loads the second. */
-    FAKE_ORDER_FENCE();
+    selection                   = g_UIMessageChoice;
+    table                       = *(struct MessageSelections*)D_801F2C04;
+    g_UIMessageState.request    = table.pair[selection].x;
     g_SaveData.scene_event.step = table.pair[selection].y;
 }
 

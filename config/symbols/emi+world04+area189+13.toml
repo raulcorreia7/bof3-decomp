@@ -25,7 +25,7 @@ Area_DesertMapLeaderHalt = { addr = 0x801F5D20, type = "func", source = "Stops t
 Area_DesertMapExitButton = { addr = 0x801F5D6C, type = "func", source = "Leaves the map on the start button; port routine as evidence" }
 Area_DesertMapMenuButton = { addr = 0x801F5EA8, type = "func", source = "Opens the menu on the menu button; port routine as evidence" }
 Actor_ClearVelocity = { addr = 0x801F5F20, type = "func", source = "Zeroes the velocity members of the current g_Self (+0x0C, +0x10 and vz) that Actor_ApplyVelocity integrates into x and y." }
-Actor_ClearVelocity_801F5F20 = { addr = 0x801F5F20, type = "func", source = "Link-only name for the area189 copy of Actor_ClearVelocity; the engine copy at 0x801C5798 is visible to the area189 link too, so a draft cannot resolve the bare name.", alias = true }
+Actor_ClearVelocity_801F5F20 = { addr = 0x801F5F20, type = "func", alias = true, source = "Link-only name for the area189 copy of Actor_ClearVelocity; the engine copy at 0x801C5798 is visible to the area189 link too, so a draft cannot resolve the bare name." }
 Area_DesertMapReadDirection = { addr = 0x801F5F3C, type = "func", source = "Returns the held direction and sets the script record; port routine as evidence" }
 Char_AddFatigue = { addr = 0x801F6024, type = "func", source = "Adds 1 to the fatigue of each of the seven g_Characters while it is below 9 and rebuilds that character's stats with Char_RebuildStats." }
 g_AreaDesertMapSkyStepHandlers = { addr = 0x801F6238, source = "table Area_DesertMapSkyUpdate dispatches by its mode, step or sub-step index" }

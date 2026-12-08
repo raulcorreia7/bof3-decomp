@@ -19,7 +19,7 @@ invented history.
 - `.data`, `.bss` → a table only one unit uses is defined in that unit, `static` once no other unit reads it; a table several units read stays in the image's data file with one `extern` in the image header
 - draft (`NON_MATCHING`) → stays inside its unit with its `#else INCLUDE_ASM`; the split writes one assembly file per function of a `c` row, each with the unit's header
 - hand assembly (`asm/<image>/hand`) → its own row and object, as in the original link
-- PsyQ member → the SDK object itself (`config/sdk/library-units.jsonl`); it bounds the game objects around it
+- PsyQ member → the SDK object itself (`config/sdk_units.jsonl`); it bounds the game objects around it
 
 ## Evidence
 
@@ -27,7 +27,7 @@ Measured over all 428 images (12,529 functions). The list below is the rule the 
 
 - `.rodata` start → each object's `.rodata` starts at an 8-byte offset from the image's rodata run; a zero word fills the gap (119 of 127 fills fit); grade: proven
 - a literal pooled twice → GCC keeps one copy of a string per object, so two copies lie in two objects (`"%d"` in `game/00`); grade: proven
-- PsyQ member → the 732 SDK units of `config/sdk/library-units.jsonl`; grade: proven
+- PsyQ member → the 732 SDK units of `config/sdk_units.jsonl`; grade: proven
 - recurrence → a run of bodies, equal after relocations, whose neighbour differs from image to image; grade: recurrence
 - shared next to own code → a body that three or more images link next to code only one image has; grade: probable
 - data runs → data after `.text` used by disjoint function runs, in address order; grade: probable
@@ -70,8 +70,8 @@ The studio's pipeline, as the disc records it, and the target that runs each ste
 - write the PS-X EXE and the raw overlay payloads → `build/cmake/<image>.bin`
 - pack each EMI from code and assets → `archives`: `tools/disc.py pack` runs `bof3 emi pack`, one Ninja edge per archive; assets are the extracted retail entries
 - master the disc → `bof3 assets import disc` patches a copy of the retail image; state: partial: system area, directories, Form 2 streams and track 2 come from the retail image
-- one assembly file per function of a multi-function `c` row → `tools/split.py`: `build/asm/<image>/<function>.s`, so a draft or `INCLUDE_ASM` sits inside a unit
-- a `c` row named by its path from `src/` (`engine/sound/sound`) → `tools/split.py`, `tools/bof3/resolve/`: the engine rows use it; `check-tree` rejects a `../` row
+- one assembly file per function of a multi-function `c` row → `tools/build/split.py`: `build/asm/<image>/<function>.s`, so a draft or `INCLUDE_ASM` sits inside a unit
+- a `c` row named by its path from `src/` (`engine/sound/sound`) → `tools/build/split.py`, `tools/bof3/resolve/`: the engine rows use it; `check-tree` rejects a `../` row
 
 The ISO volume (`BREATH_OF_FIRE3`, preparer `CAPCOM CO.,LTD.`) was mastered on 1998-03-26. Every
 archive that holds code has that date, and the data-only archives keep older ones (BENEMY

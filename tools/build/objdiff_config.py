@@ -56,7 +56,7 @@ SRC = "src"
 ASM = "asm"
 SPLIT = "build/asm"
 REPORT = "build/report.json"
-LIBRARY_UNITS = "config/sdk/library-units.jsonl"
+LIBRARY_UNITS = "config/sdk_units.jsonl"
 #: The pinned binutils wrappers and the flags the images assemble with.
 ASSEMBLER = "bin/internal/binutils/as"
 NM = "bin/internal/binutils/nm"

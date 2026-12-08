@@ -166,7 +166,7 @@ MATCH static void Area_DragnierFadePanes(void) {
     thirty = 30;
     three  = 3;
     shade  = 240;
-    entry  = (volatile u8*)&g_LightRows->color.b;
+    entry  = (u8*)&g_LightRows->color.b;
     for (; i < 6; i++) {
         entry[2]  = one;
         entry[3]  = thirty;

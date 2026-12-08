@@ -460,22 +460,22 @@ MATCH void Scene_ModeEnterArea(void) {
         Area_CellSetCode(0xC, 0x1E, 0);
     }
     if (g_GameAreaId == AREA_ID_WYNDIA_CASTLE && !SYS_TestFlag(g_SceneFlags, 3)) {
-        ((ScriptVarsRecord*)g_ScriptVars)->word = 0;
-        g_AreaDrawFlags                         = 0;
+        ((ScriptVars*)g_ScriptVars)->word = 0;
+        g_AreaDrawFlags                   = 0;
     }
     if (g_GameAreaId == AREA_ID_WYNDIA_CASTLE_BASEMENT && !SYS_TestFlag(g_SceneFlags, 3)) {
-        g_ScenarioState.timer                   = 60;
-        g_AreaCameraAngle.vx                    = -0x344;
-        ((ScriptVarsRecord*)g_ScriptVars)->word = 0;
-        g_AreaCameraAngle.vy                    = 0;
-        g_AreaCameraAngle.vz                    = 0x10E;
+        g_ScenarioState.timer             = 60;
+        g_AreaCameraAngle.vx              = -0x344;
+        ((ScriptVars*)g_ScriptVars)->word = 0;
+        g_AreaCameraAngle.vy              = 0;
+        g_AreaCameraAngle.vz              = 0x10E;
         Scene_SetupParty(0);
     }
     if (g_GameAreaId == AREA_ID_WYNDIA_WORLD_MAP) {
         if (SYS_TestFlag(g_SceneFlags, 1) && !SYS_TestFlag(g_SceneFlags, 2)) {
             Game_SetScriptActive();
             Scene_RunScenario(0);
-            ((ScriptVarsRecord*)g_ScriptVars)->word = 0;
+            ((ScriptVars*)g_ScriptVars)->word = 0;
             Area_ScrollAdvance(448);
             g_AreaCameraOffsetZ = 0x2BC;
             Area_ScrollStartRoute(1);
@@ -489,11 +489,11 @@ MATCH void Scene_ModeEnterArea(void) {
         }
     }
     if (g_GameAreaId == AREA_ID_GENMEL) {
-        ((ScriptVarsRecord*)g_ScriptVars)->word = 0;
+        ((ScriptVars*)g_ScriptVars)->word = 0;
     }
     if (g_GameAreaId == AREA_ID_WYNDIAN_CATACOMBS && g_GameCellType == 1 && !SYS_TestFlag(g_SceneFlags, 0xF)) {
         SYS_SetFlag(g_SceneFlags, 0xF);
-        ((ScriptVarsRecord*)g_ScriptVars)->word = 0;
+        ((ScriptVars*)g_ScriptVars)->word = 0;
         Scene_SetupParty(0);
     }
     if (g_GameAreaId == AREA_ID_EYGNOCK_ROAD) {
@@ -530,9 +530,9 @@ MATCH void Scene_ModeEnterArea(void) {
         }
         if (g_GameCellType == 3) {
             Game_SetScriptActive();
-            ((ScriptVarsRecord*)g_ScriptVars)->word = 0;
-            g_AreaScrollTargetX                     = 0x58000;
-            g_AreaScrollTargetY                     = 0xB8000;
+            ((ScriptVars*)g_ScriptVars)->word = 0;
+            g_AreaScrollTargetX               = 0x58000;
+            g_AreaScrollTargetY               = 0xB8000;
             Scene_SetupParty(1);
             g_AreaDrawFlags = 0;
             SYS_SetFlag(g_SceneFlags, 0x1B);

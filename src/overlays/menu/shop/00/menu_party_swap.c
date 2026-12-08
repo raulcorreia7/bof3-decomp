@@ -55,11 +55,11 @@ MATCH static void Menu_PartySwapOpenInit(void) {
         if (((u8*)&g_SaveData.characters[0].party_flags)[record_offset] & 0x1) {
             limit = search_limit;
             if (search_limit != 0) {
-            loop_4:
+            scan_loop:
                 if (*record != g_SaveData.party.order[PARTY_ORDER_FIELD][order_index]) {
                     order_index += 1;
                     if (order_index < limit) {
-                        goto loop_4; /* retail branch */
+                        goto scan_loop; /* retail branch */
                     }
                 }
             }

@@ -1187,14 +1187,14 @@ MATCH void Battle_PartyStartCast(void) {
                 if (!(Battle_PlayVoiceLine(work->chr.character_id, g_Battle.last_action) & BYTE_MASK)) {
                     SELF(PartyMember)->arg.vars = 0x1E;
                 } else {
-                    goto block_8;
+                    goto next_step;
                 }
             } else if (((g_Battle.dragon_form == state) || ((g_Battle.dragon_form - 7) < 2U)) &&
                        (Battle_PlayVoiceLine(work->chr.character_id, g_Battle.last_action) & BYTE_MASK)) {
-                goto block_8;
+                goto next_step;
             }
         } else {
-        block_8:
+        next_step:
             SELF(PartyMember)->arg.vars = 0;
         }
         if (!(D_801CA71C[g_Battle.action_id].mask & 0x800)) {
@@ -1325,7 +1325,7 @@ MATCH void func_801E1BA8(void) {
     slot              = &g_BattleEffects[Battle_AllocEffect(BATTLE_EFFECT_MODE_BATTLER, 5) & BYTE_MASK];
     work              = SELF(PartyMember);
     current           = g_Game.current;
-    slot->screen_x    = work->screen_x.value - (s8)s_LoaderRecordBytes[current->chr.character_id * 2];
+    slot->screen_x    = work->screen_x.value - (s8)s_LoaderSceneBytes[current->chr.character_id * 2];
     slot->screen_y    = work->screen_y.value - (s8) * (&D_80181D99 + current->chr.character_id * 2);
     work->header.step = work->header.step + 1;
 }

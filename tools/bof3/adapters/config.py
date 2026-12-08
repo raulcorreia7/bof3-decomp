@@ -91,7 +91,10 @@ def splat_owners(root: Path, target: str) -> list[str]:
     from bof3.resolve.layout import read_splat
 
     _, document = read_splat(root / CONFIG / target / "splat.yaml")
-    return list(document["symbol_owners"])
+    owners = list(document["symbol_owners"])
+    if target not in owners:
+        owners.append(target)
+    return owners
 
 
 def splat_targets(root: Path) -> list[str]:

@@ -64,7 +64,7 @@ MATCH s32 Area_EncounterBuild(u8 work_mode, s32 work_index) {
     PushMatrix();
     Camera_SetEncounter(D_801CD8C8);
     i = 0;
-loop_16:
+scan_loop:
     if ((i & BYTE_MASK) < (Party_CountOrder(PARTY_ORDER_BATTLE) & BYTE_MASK)) {
         type = g_SaveData.party.order[PARTY_ORDER_BATTLE][i & BYTE_MASK];
         x    = g_AreaEncounterPlacement.party[i & BYTE_MASK].x.fixed;
@@ -75,15 +75,15 @@ loop_16:
             reach = 0;
         }
         if (!(func_801C7064(x, y, reach, 32) & BYTE_MASK)) {
-            goto block_29;
+            goto after_check;
         }
         i += 1;
-        goto loop_16;
+        goto scan_loop;
     }
     entry  = D_801463DC;
     i      = 0;
     fields = (u8*)D_801463DC + 8;
-loop_18:
+retry_loop:
     slot = fields[-7];
     off  = slot * ENEMY_STRIDE;
     if (entry->active != 0) {
@@ -94,20 +94,20 @@ loop_18:
             D_801CD8C4 -= 1;
         }
         fields += 0xC;
-        goto block_2;
+        goto next_step;
     }
     fields += 0xC;
-block_2:
+next_step:
     i += 1;
     entry++;
     if ((u32)(i & BYTE_MASK) < 8U) {
-        goto loop_18;
+        goto retry_loop;
     }
     if (D_801CD8C4 != 0) {
         PopMatrix();
         return result;
     }
-block_29:
+after_check:
     PopMatrix();
     return 0;
 }
@@ -460,7 +460,7 @@ MATCH static bool func_801C6EE0(s32 entry_count, s32 pos_x, s32 pos_y, s32 reach
     probe_reach = reach;
     if (count & BYTE_MASK) {
         fields = (u8*)D_801463DC + 8;
-    loop_2:
+    scan_loop:
         if (entry->active != 0) {
             u8 slot;
 
@@ -477,7 +477,7 @@ MATCH static bool func_801C6EE0(s32 entry_count, s32 pos_x, s32 pos_y, s32 reach
         index += 1;
         entry++;
         if ((index & BYTE_MASK) < (u32)(count & BYTE_MASK)) {
-            goto loop_2;
+            goto scan_loop;
         }
     }
     return 1;

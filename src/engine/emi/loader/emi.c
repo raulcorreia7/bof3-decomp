@@ -304,7 +304,7 @@ MATCH void EMI_VABLoadBody(void) {
     u8  entry_index;
     u8  source_index;
 
-    if (FAKE_VOLATILE(u32, g_EmiStream.step) == 0) {
+    if (g_EmiStream.step == 0) {
         SpuSetTransferMode(SPU_TRANSFER_BY_DMA);
         SsVabClose(g_EmiBanks[g_EmiStream.entry_bank].vab_id);
         entry_index = g_EmiStream.entry_bank;
@@ -330,24 +330,24 @@ MATCH void EMI_VABLoadBody(void) {
 /* Selects the current EMI entry's primary destination, advances the loader state machine, and advances the loader step. */
 /* func_801629F0 */
 MATCH void EMI_LoadSE(void) {
-    if (FAKE_VOLATILE(u32, g_EmiStream.step) == 0) {
+    if (g_EmiStream.step == 0) {
         g_EmiStream.load_arg = g_EmiBanks[g_EmiStream.entry_bank].se_records;
     }
 
     EMI_SectorCopy();
-    FAKE_VOLATILE(u32, g_EmiStream.step) += 1;
+    g_EmiStream.step += 1;
 }
 
 /* Selects the current EMI entry's alternate destination, marks the entry with flag 2, advances the loader state machine, and advances the loader step. */
 /* func_80162A6C */
 MATCH void EMI_LoadSequence(void) {
-    if (FAKE_VOLATILE(u32, g_EmiStream.step) == 0) {
+    if (g_EmiStream.step == 0) {
         g_EmiStream.load_arg = g_EmiBanks[g_EmiStream.entry_bank].sequence_buffer;
         g_EmiBanks[g_EmiStream.entry_bank].flags |= 2;
     }
 
     EMI_SectorCopy();
-    FAKE_VOLATILE(u32, g_EmiStream.step) += 1;
+    g_EmiStream.step += 1;
 }
 
 /* Starts the transfer of slot. */

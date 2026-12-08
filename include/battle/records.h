@@ -324,7 +324,7 @@ typedef struct EnemyBattler {
     u16         zenny;       /* +0x84 added to the battle reward by Battle_DefeatEnemy */
     u16         exp;         /* +0x86 added to the battle reward by Battle_DefeatEnemy */
     u16         level;       /* +0x88 the turn-order ranking and the base damage read it */
-    u16         scene_record_id;   /* +0x8A set from the area scene record when the slot is armed */
+    u16         scene_id;    /* +0x8A set from the area scene record when the slot is armed */
     u8  skills[ENEMY_SKILL_COUNT]; /* +0x8C the bytes Battle_ApplyEnemyEvent copies the event packet's tail into */
     u16 hp;
     u16 ap; /* +0x96 battle/battle/03's cell; battle/battle/15 leaves it padded */
@@ -374,7 +374,7 @@ ASSERT_OFFSET(EnemyBattler, choice_ai, 0x7E);
 ASSERT_OFFSET(EnemyBattler, status, 0x82);
 ASSERT_OFFSET(EnemyBattler, zenny, 0x84);
 ASSERT_OFFSET(EnemyBattler, exp, 0x86);
-ASSERT_OFFSET(EnemyBattler, scene_record_id, 0x8A);
+ASSERT_OFFSET(EnemyBattler, scene_id, 0x8A);
 ASSERT_OFFSET(EnemyBattler, skills, 0x8C);
 ASSERT_OFFSET(EnemyBattler, hp, 0x94);
 ASSERT_OFFSET(EnemyBattler, stats, 0xA0);
@@ -541,7 +541,7 @@ ASSERT_SIZE(BattleRange, 0x40);
 /* A battler slot on the player side: slots 0-2 are the party rows. */
 #define BATTLER_IS_PLAYER(slot)       ((slot) < BATTLE_PARTY_CHARACTERS_COUNT)
 
-/* A random battle has encounter 0; a scripted battle holds its BattleEncounterId (s_BattleModeRecords index). */
+/* A random battle has encounter 0; a scripted battle holds its BattleEncounterId (s_BattleEncounters index). */
 #define BATTLE_IS_RANDOM()            (g_Battle.encounter == BATTLE_ENC_RANDOM)
 #define BATTLE_IS_SCRIPTED()          (g_Battle.encounter != BATTLE_ENC_RANDOM)
 
@@ -566,7 +566,7 @@ typedef struct BattleDrops {
 ASSERT_OFFSET(BattleDrops, item_counts, 0x20);
 ASSERT_SIZE(BattleDrops, 0x30);
 
-/* Scripted battle encounter index (g_Battle.encounter), indexing s_BattleModeRecords and g_BattleLoadScriptedEncounterHandlers. */
+/* Scripted battle encounter index (g_Battle.encounter), indexing s_BattleEncounters and g_BattleLoadScriptedEncounterHandlers. */
 typedef enum BattleEncounterId {
     BATTLE_ENC_RANDOM               = 0,
     BATTLE_ENC_GARY_MOGU            = 1,
@@ -627,7 +627,7 @@ typedef enum BattleEncounterId {
     BATTLE_ENC_COUNT                = 56,
 } BattleEncounterId;
 
-/* Bits of g_Battle.outcome.options, seeded from s_BattleModeRecords[encounter * 4]. */
+/* Bits of g_Battle.outcome.options, seeded from s_BattleEncounters[encounter * 4]. */
 typedef enum BattleOptionFlags {
     BATTLE_OPT_KEEP_CAMERA       = 1 << 0, /* skip the start-of-battle camera shift and height pitch */
     BATTLE_OPT_KEEP_SCROLL       = 1 << 1, /* skip scrolling back to the leader on exit */

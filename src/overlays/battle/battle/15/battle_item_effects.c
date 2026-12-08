@@ -535,7 +535,7 @@ MATCH static void Battle_ReviveQuarterHP(void) {
 MATCH static void Battle_ReviveFullHP(void) {
     volatile u8* state;
     s32          battler;
-    register s32 selection;
+    s32          selection;
 
     state   = &g_Battle.target;
     battler = LOBU(*state);

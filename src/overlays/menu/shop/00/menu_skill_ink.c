@@ -404,7 +404,7 @@ MATCH void Menu_SkillInkSub2Step4(void) {
         } else {
             D_801483CB -= 9;
             new_scroll = D_801483CA - 9;
-            goto block_22;
+            goto next_step;
         }
     } else if (pad & 8) {
         scroll_hi = D_801483CA & BYTE_MASK;
@@ -419,7 +419,7 @@ MATCH void Menu_SkillInkSub2Step4(void) {
                 D_801483CB += 9;
                 new_scroll = D_801483CA + 9;
             }
-        block_22:
+        next_step:
             D_801483CA = new_scroll;
         }
     }
@@ -437,14 +437,14 @@ MATCH void Menu_SkillInkSub2Step4(void) {
                 *item_ptr                             = slot;
                 g_SaveData.ability_stock[*cursor_ptr] = swapped;
                 cue                                   = 0x103;
-                goto block_32;
+                goto after_check;
             }
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
             return;
         }
         cue = 0x106;
         if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CANCEL]) {
-        block_32:
+        after_check:
             SND_SEPlay(cue);
             g_MenuStep.state -= 1;
         }
@@ -578,7 +578,7 @@ MATCH void Menu_SkillInkSub3Step2(void) {
         } else {
             D_801483CB -= 9;
             new_scroll = D_801483CA - 9;
-            goto block_22; /* shared scroll join */
+            goto next_step; /* shared scroll join */
         }
     } else if (pad & PADR1) {
         scroll_hi = D_801483CA & BYTE_MASK;
@@ -593,7 +593,7 @@ MATCH void Menu_SkillInkSub3Step2(void) {
                 D_801483CB += 9;
                 new_scroll = D_801483CA + 9;
             }
-        block_22:
+        next_step:
             D_801483CA = new_scroll;
         }
     }

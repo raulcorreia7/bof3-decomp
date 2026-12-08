@@ -25,7 +25,7 @@ MATCH static void Area_TrialBegin(void) {
     }
 
     previous                  = SELF(Actor);
-    WORLD00_AREA008_STATE_PTR = (volatile Actor*)&g_BattlePartyBattlers[1];
+    WORLD00_AREA008_STATE_PTR = (Actor*)&g_BattlePartyBattlers[1];
     SELF_SET(&g_BattlePartyBattlers[1]);
     D_801460E8 |= 0x40;
     Script_Select(0x10);
@@ -49,7 +49,7 @@ MATCH static void Area_TrialWaitReady(void) {
         return;
     }
     previous                  = SELF(Actor);
-    WORLD00_AREA008_STATE_PTR = (volatile Actor*)&g_BattlePartyBattlers[1];
+    WORLD00_AREA008_STATE_PTR = (Actor*)&g_BattlePartyBattlers[1];
     SELF_SET(&g_BattlePartyBattlers[1]);
     if (g_Game.members[1].script_pc == 4 && g_Game.members[1].anim_delay == 1) {
         g_AreaTrialDelay      = g_AreaCueDelays[RANDOM_MASK(7)];
@@ -78,7 +78,7 @@ MATCH static void Area_TrialCountdown(void) {
     if ((temp & BYTE_MASK) < 2) {
         g_ScriptVars[2]           = 2;
         previous                  = SELF(Actor);
-        WORLD00_AREA008_STATE_PTR = (volatile Actor*)&g_BattlePartyBattlers[1];
+        WORLD00_AREA008_STATE_PTR = (Actor*)&g_BattlePartyBattlers[1];
         SELF_SET(&g_BattlePartyBattlers[1]);
         Script_Select(1);
         g_AreaTrialDelay      = g_AreaCooldownDelays[RANDOM_MASK(3)];
@@ -125,7 +125,7 @@ MATCH static void Area_TrialHit(void) {
         return;
     }
     previous                  = SELF(Actor);
-    WORLD00_AREA008_STATE_PTR = (volatile Actor*)&g_BattlePartyBattlers[1];
+    WORLD00_AREA008_STATE_PTR = (Actor*)&g_BattlePartyBattlers[1];
     SELF_SET(&g_BattlePartyBattlers[1]);
     D_801460E8 |= 0x40;
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 14));
@@ -143,7 +143,7 @@ MATCH static void Area_TrialWaitSwing(void) {
         return;
     }
     previous                  = SELF(Actor);
-    WORLD00_AREA008_STATE_PTR = (volatile Actor*)&g_BattlePartyBattlers[1];
+    WORLD00_AREA008_STATE_PTR = (Actor*)&g_BattlePartyBattlers[1];
     SELF_SET(&g_BattlePartyBattlers[1]);
     if (g_Game.members[1].script_pc == 8 && g_Game.members[1].anim_delay == 1) {
         Script_Select(1);
@@ -164,7 +164,7 @@ MATCH static void Area_TrialEnd(void) {
     u8*             table;
 
     previous                  = SELF(Actor);
-    WORLD00_AREA008_STATE_PTR = (volatile Actor*)&g_BattlePartyBattlers[1];
+    WORLD00_AREA008_STATE_PTR = (Actor*)&g_BattlePartyBattlers[1];
     SELF_SET(&g_BattlePartyBattlers[1]);
     Script_Select(1);
     table        = (u8*)g_GameState;

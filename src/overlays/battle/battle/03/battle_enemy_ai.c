@@ -1088,11 +1088,11 @@ MATCH void Battle_EnemyStartCast(void) {
                     SELF(PartyMember)->arg.vars = 0x1EU;
                 } else {
                     /* Shared zero store: blocked ability or non-4 state. */
-                    goto block_5;
+                    goto next_step;
                 }
             }
         } else {
-        block_5:
+        next_step:
             SELF(PartyMember)->arg.vars = 0U;
         }
         if (!(D_801CA71C[g_Battle.action_id].mask & 0x800)) {

@@ -113,7 +113,7 @@ ASSERT_SIZE(RectU16, 0x08);
 /* Draw one cue record's text at (x, y): the resource is the text bank. */
 #define WinDrawCueText(x, y, cue)   UI_TextDraw((x), (y), 0, 0xFF, UI_MessageGetText(cue))
 /* Fixed-address accessor global. */
-#define g_GraphicsPaletteDest       MEM_PTR(volatile u16, 0x80037800u)
+#define g_GraphicsPaletteDest       MEM_PTR(volatile u16, PSX_ARENA_PALETTE_WORK)
 
 /* The low nibble of a sprite cell's size byte indexes g_SpriteSizes. */
 #define GFX_SPRITE_SIZE_MASK        0x0F

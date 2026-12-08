@@ -1,18 +1,4 @@
-[[matching.section_placements]]
-function = 0x801DECDC
-section = ".rodata"
-address = 0x801D0C1C
-size = 0x14
-# Byte-identical disc entries that reuse this target's sources (see docs/toolchain.md#copy-targets).
-
-[[copies]]
-disc_id = "BIN/WORLD02/AREA089.EMI#4"
-payload_sha256 = "d869b1540648c3fb98fe64cb9ec62a95b4f8082a111cfd15331a102b0d7a7dd2"
-load_address = 0x801d0c00
-size = 75285
-
-[[copies]]
-disc_id = "BIN/WORLD03/AREA129.EMI#4"
-payload_sha256 = "d869b1540648c3fb98fe64cb9ec62a95b4f8082a111cfd15331a102b0d7a7dd2"
-load_address = 0x801d0c00
-size = 75285
+copies = [
+  "BIN/WORLD02/AREA089.EMI#4",
+  "BIN/WORLD03/AREA129.EMI#4",
+]

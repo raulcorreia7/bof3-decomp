@@ -274,7 +274,7 @@ MATCH static void Boss_ChooseClawEnding(void) {
     s8 next_step;
 
     if (!(g_Battle.outcome.result & BATTLE_RESULT_VICTORY)) {
-        goto block_4;
+        goto next_step;
     }
     if (g_Battle.boss_flags & 0x2) {
         g_ScenarioState.sub_step = 0x1A;
@@ -282,31 +282,31 @@ MATCH static void Boss_ChooseClawEnding(void) {
         g_ScenarioState.sub_step = 0x1B;
     }
     Battle_EndVictory();
-    goto block_11;
-block_4:
+    goto fallback_step;
+next_step:
     if (g_Battle.boss_flags & 0x1) {
-        goto block_7;
+        goto after_check;
     }
     if (SYS_TestFlag(g_SceneFlags, 35) == 0) {
-        goto block_9;
+        goto done_step;
     }
     if (SYS_TestFlag(g_SceneFlags, 36) == 0) {
-        goto block_8;
+        goto end_step;
     }
-block_7:
+after_check:
     Battle_EndDefeat();
-    goto block_11;
-block_8:
+    goto fallback_step;
+end_step:
     Boss_SetCharacterId();
     next_step = 0x3A;
-    goto block_10;
-block_9:
+    goto alt_branch;
+done_step:
     Boss_SetCharacterId();
     next_step = 0x1C;
-block_10:
+alt_branch:
     g_ScenarioState.sub_step = next_step;
     Battle_EndToArea();
-block_11:
+fallback_step:
     D_801FD702 = D_801EB7DC;
     D_801FD6FC = D_801EB8F4;
     D_801FD700 = D_801EB6C4;
@@ -344,7 +344,7 @@ MATCH static void Boss_ChooseCawerEnding(void) {
     s8 next_step;
 
     if (!(g_Battle.outcome.result & BATTLE_RESULT_VICTORY)) {
-        goto block_4;
+        goto next_step;
     }
     if (g_Battle.boss_flags & 0x2) {
         g_ScenarioState.sub_step = 0x1A;
@@ -352,31 +352,31 @@ MATCH static void Boss_ChooseCawerEnding(void) {
         g_ScenarioState.sub_step = 0x23;
     }
     Battle_EndVictory();
-    goto block_11;
-block_4:
+    goto fallback_step;
+next_step:
     if (g_Battle.boss_flags & 0x1) {
-        goto block_7;
+        goto after_check;
     }
     if (SYS_TestFlag(g_SceneFlags, 35) == 0) {
-        goto block_9;
+        goto done_step;
     }
     if (SYS_TestFlag(g_SceneFlags, 36) == 0) {
-        goto block_8;
+        goto end_step;
     }
-block_7:
+after_check:
     Battle_EndDefeat();
-    goto block_11;
-block_8:
+    goto fallback_step;
+end_step:
     Boss_SetCharacterId();
     next_step = 0x3A;
-    goto block_10;
-block_9:
+    goto alt_branch;
+done_step:
     Boss_SetCharacterId();
     next_step = 0x1C;
-block_10:
+alt_branch:
     g_ScenarioState.sub_step = next_step;
     Battle_EndToArea();
-block_11:
+fallback_step:
     D_801FD702 = D_801EB7DC;
     D_801FD6FC = D_801EB8F4;
     D_801FD700 = D_801EB6C4;
@@ -414,7 +414,7 @@ MATCH static void Boss_ChoosePatrioEnding(void) {
     s8 step;
 
     if (!(g_Battle.outcome.result & BATTLE_RESULT_VICTORY)) {
-        goto block_4;
+        goto next_step;
     }
     if (g_Battle.boss_flags & 0x2) {
         g_ScenarioState.sub_step = 0x1A;
@@ -422,30 +422,30 @@ MATCH static void Boss_ChoosePatrioEnding(void) {
         g_ScenarioState.sub_step = 0x29;
     }
     Battle_EndVictory();
-    goto block_11;
-block_4:
+    goto fallback_step;
+next_step:
     if (g_Battle.boss_flags & 0x1) {
-        goto block_7;
+        goto after_check;
     }
     if (SYS_TestFlag(g_SceneFlags, 35) == 0) {
-        goto block_9;
+        goto done_step;
     }
     if (SYS_TestFlag(g_SceneFlags, 36) == 0) {
-        goto block_8;
+        goto end_step;
     }
-block_7:
+after_check:
     Battle_EndDefeat();
-    goto block_11;
-block_8:
+    goto fallback_step;
+end_step:
     step = 0x3A;
-    goto block_10;
-block_9:
+    goto alt_branch;
+done_step:
     step = 0x1C;
-block_10:
+alt_branch:
     g_ScenarioState.sub_step = step;
     Boss_SetCharacterId();
     Battle_EndToArea();
-block_11:
+fallback_step:
     D_801FD702 = D_801EB7DC;
     D_801FD6FC = D_801EB8F4;
     D_801FD700 = D_801EB6C4;

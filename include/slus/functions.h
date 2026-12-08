@@ -22,8 +22,8 @@ void         Actor_StartMemberFloorDamage(s32 slot, u8 value);
 #define TEXT_Format(dest, fmt, args...) sprintf((char*)(dest), (char*)(fmt), ##args)
 #define TEXT_FormatLiteral(dest, fmt)   sprintf((char*)(dest), (char*)(fmt))
 /* 0x40-byte palette staging entries; GFX_PaletteLoad copies them out, the second copy lands 0x4000 above. */
-#define GAME_PALETTE_STAGE              MEM_PTR(u8, 0x80035600u)
-#define GAME_PALETTE_MIRROR             MEM_PTR(u8, 0x80039600u)
+#define GAME_PALETTE_STAGE              MEM_PTR(u8, PSX_ARENA_PALETTE + 0x1E00u)
+#define GAME_PALETTE_MIRROR             MEM_PTR(u8, PSX_ARENA_PALETTE_WORK + 0x1E00u)
 #define GAME_PALETTE_MIRROR_U16         ((u16*)GAME_PALETTE_MIRROR)
 #define GAME_PALETTE_STAGE_U16          ((u16*)GAME_PALETTE_STAGE)
 

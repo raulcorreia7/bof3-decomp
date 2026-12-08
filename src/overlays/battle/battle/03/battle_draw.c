@@ -138,8 +138,8 @@ MATCH void Battle_DrawFrameBevel(s16 x, s16 y, s32 bevel_index, s32 shade) {
     selector = &g_SaveData.window_style;
     /* A halfword read: the palette entry's low five bits are one channel. */
     setRGB0(prim, PSX_COLOR_R(*(volatile u16*)(BATTLE_GLOBAL_BYTES_3A08 + (((*selector * 2) + shade) << 5))) << 3,
-            PSX_COLOR_G(*(volatile u16*)(BATTLE_GLOBAL_BYTES_3A08 + (((*selector * 2) + shade) << 5))) << 3,
-            PSX_COLOR_B(*(volatile u16*)(BATTLE_GLOBAL_BYTES_3A08 + (((*selector * 2) + shade) << 5))) << 3);
+            PSX_COLOR_G(*(u16*)(BATTLE_GLOBAL_BYTES_3A08 + (((*selector * 2) + shade) << 5))) << 3,
+            PSX_COLOR_B(*(u16*)(BATTLE_GLOBAL_BYTES_3A08 + (((*selector * 2) + shade) << 5))) << 3);
     SetSemiTrans(prim, shade);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_F4));
 }
@@ -155,8 +155,8 @@ MATCH void Battle_DrawWindowTile(s16 x, s16 y, u8 template_index, u8 shade) {
     setWH(tile, D_801EAE50[template_index * 2], D_801EAE52[template_index * 2]);
     selector = &g_SaveData.window_style;
     setRGB0(tile, PSX_COLOR_R(*(volatile u16*)(BATTLE_GLOBAL_BYTES_3A08 + ((*selector * 2 + shade) << 5))) << 3,
-            PSX_COLOR_G(*(volatile u16*)(BATTLE_GLOBAL_BYTES_3A08 + ((*selector * 2 + shade) << 5))) << 3,
-            PSX_COLOR_B(*(volatile u16*)(BATTLE_GLOBAL_BYTES_3A08 + ((*selector * 2 + shade) << 5))) << 3);
+            PSX_COLOR_G(*(u16*)(BATTLE_GLOBAL_BYTES_3A08 + ((*selector * 2 + shade) << 5))) << 3,
+            PSX_COLOR_B(*(u16*)(BATTLE_GLOBAL_BYTES_3A08 + ((*selector * 2 + shade) << 5))) << 3);
     SetSemiTrans(tile, shade);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(TILE));
 }
@@ -254,7 +254,7 @@ MATCH static void Battle_DrawTileSprite(s32 origin_x, s32 origin_y, s32 tile_off
     palette_index  = clut_index;
     SetPolyFT4(prim);
     /* FAKE: the volatile typed store keeps tpage ahead of the palette load. */
-    *(volatile u16*)&prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y);
+    *(u16*)&prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y);
     palette_index &= BYTE_MASK;
     /* FAKE: retail reads g_WindowStyle as s8. */
     setClut(prim, (((LOB(g_SaveData.window_style)) * 2) + palette_index) * 16, STAGE_PALETTE_Y + 1);

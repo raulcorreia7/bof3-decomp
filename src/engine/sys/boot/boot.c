@@ -233,8 +233,7 @@ MATCH static void SYS_PrepareFrame(void) {
     g_GfxPrimCursor = MEM_PTR(u8, PSX_ARENA_GFX_PRIM) + ((buffer_index * 9) << 12);
     /* The paired no-op increments keep the counter live across the store; a plain while strength-reduces to a countdown and loses the retail shape. */
     while (index < 8) {
-        index++;
-        index--;
+        FAKE_SCHED_NOOP(index++; index--);
         *ordering = (u32*)((buffer_index << 5) + (uptr)packet);
         ordering++;
         index++;
@@ -425,7 +424,7 @@ MATCH static void SYS_ThreadInit(void) {
 MATCH static void SYS_ThreadRun(void) {
     g_SysCurrentThread = g_SysThreads;
     {
-        int idle_state = SYS_THREAD_IDLE;
+        s32 idle_state = SYS_THREAD_IDLE;
 
         do {
             switch (g_SysCurrentThread->state) {

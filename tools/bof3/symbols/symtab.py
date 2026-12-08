@@ -21,21 +21,24 @@ def format_row(
     *,
     type: str | None = None,
     size: int | None = None,
-    source: str | None = None,
     alias: bool = False,
+    field: str | None = None,
+    source: str | None = None,
 ) -> str:
-    """Return one row in the table's key order: addr, type, size, source, alias."""
+    """Return one row in the table's canonical key order: addr, type, size, alias, field, source."""
     keys = [f"addr = 0x{addr:08X}"]
     if type:
         keys.append(f'type = "{type}"')
     if size is not None:
         keys.append(f"size = 0x{size:X}")
+    if alias:
+        keys.append("alias = true")
+    if field:
+        keys.append('field = "' + field.replace("\\", "\\\\").replace('"', '\\"') + '"')
     if source:
         keys.append(
             'source = "' + source.replace("\\", "\\\\").replace('"', '\\"') + '"'
         )
-    if alias:
-        keys.append("alias = true")
     return f"{name} = {{ {', '.join(keys)} }}"
 
 

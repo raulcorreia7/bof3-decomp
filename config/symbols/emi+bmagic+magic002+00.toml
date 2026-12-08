@@ -3,9 +3,9 @@ Battle_MarkDamaged = { addr = 0x800A9820, alias = true, source = "Marks the sele
 Battle_AllocEffect = { addr = 0x801E590C, type = "func", source = "Claims a free battle effect slot of the given size class and returns its index." }
 Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer, state and flag byte of the shared BattleEffect work record; every effect countdown calls it first. battle/03 owns the body." }
 g_BattleEffects = { addr = 0x801EC330, type = "BattleEffect", size = 0x78, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
-D_801EC344 = { addr = 0x801EC344, type = "BattleEffectWordColumn", source = "g_BattleEffects+0x14", alias = true }
-D_801EC350 = { addr = 0x801EC350, type = "BattleEffectWordColumn", source = "g_BattleEffects+0x20", alias = true }
-D_801EC388 = { addr = 0x801EC388, type = "BattleEffectHalfColumn", source = "g_BattleEffects+0x58", alias = true }
+D_801EC344 = { addr = 0x801EC344, type = "BattleEffectWordColumn", alias = true, source = "g_BattleEffects+0x14" }
+D_801EC350 = { addr = 0x801EC350, type = "BattleEffectWordColumn", alias = true, source = "g_BattleEffects+0x20" }
+D_801EC388 = { addr = 0x801EC388, type = "BattleEffectHalfColumn", alias = true, source = "g_BattleEffects+0x58" }
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
 g_BMagicOrbLightVector = { addr = 0x801EEC10, type = "SVECTOR", source = "Light direction vector used to shade the 3D orb sphere." }
 BMagic_DispatchMode = { addr = 0x801EEC18, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the module head's three callbacks in magic002." }

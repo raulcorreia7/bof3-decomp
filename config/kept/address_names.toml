@@ -1,0 +1,3469 @@
+# Identifiers that still carry an address (file, name). check_names.py only lets this shrink.
+
+[[kept]]
+file = "include/battle/functions.h"
+name = "Battle_ReturnTrue_80097EB8"
+
+[[kept]]
+file = "include/match/match.h"
+name = "D_801490BA_byte"
+
+[[kept]]
+file = "include/match/match.h"
+name = "D_801490BB_byte"
+
+[[kept]]
+file = "src/engine/area/action/action.h"
+name = "AreaAction_None_801AD69C"
+
+[[kept]]
+file = "src/engine/area/action/area_action_run_fade.c"
+name = "AreaAction_None_801AD69C"
+
+[[kept]]
+file = "src/engine/game/00/data.c"
+name = "AreaAction_None_801AD69C"
+
+[[kept]]
+file = "src/engine/game/00/data.c"
+name = "UI_PanelSlideOutMenu_801997EC"
+
+[[kept]]
+file = "src/engine/ui/menu/menu.h"
+name = "UI_PanelSlideOutMenu_801997EC"
+
+[[kept]]
+file = "src/engine/ui/menu/ui_panel_slide.c"
+name = "UI_PanelSlideOutMenu_801997EC"
+
+[[kept]]
+file = "src/engine/ui/message/ui_message_choice_anim.c"
+name = "D_801490BA_byte"
+
+[[kept]]
+file = "src/engine/ui/message/ui_message_choice_anim.c"
+name = "D_801490BB_byte"
+
+[[kept]]
+file = "src/overlays/area/area003/13/area003_13.c"
+name = "Area_AnswerMasterComeBackStronger_801F2CEC"
+
+[[kept]]
+file = "src/overlays/area/area005/13/area005_13.c"
+name = "Area_AnswerSelectValue_801F2C44"
+
+[[kept]]
+file = "src/overlays/area/area008/13/area008_13.c"
+name = "Area_DoNothing_801F37B4"
+
+[[kept]]
+file = "src/overlays/area/area008/13/area008_13.c"
+name = "Area_DoNothing_801F39B4"
+
+[[kept]]
+file = "src/overlays/area/area008/13/area008_13.c"
+name = "Area_DrawSelectMode_801F317C"
+
+[[kept]]
+file = "src/overlays/area/area008/13/area008_13.c"
+name = "Area_UpdateMode_801F2C18"
+
+[[kept]]
+file = "src/overlays/area/area008/13/area008_13.c"
+name = "WORLD00_AREA008_D_801F2C04"
+
+[[kept]]
+file = "src/overlays/area/area008/13/area008_13.c"
+name = "WORLD00_AREA008_D_801F2C10"
+
+[[kept]]
+file = "src/overlays/area/area008/13/area008_13.h"
+name = "WORLD00_AREA008_D_801F2C04"
+
+[[kept]]
+file = "src/overlays/area/area008/13/area008_13.h"
+name = "WORLD00_AREA008_D_801F2C10"
+
+[[kept]]
+file = "src/overlays/area/area008/13/payload.c"
+name = "WORLD00_AREA008_D_801F2C04"
+
+[[kept]]
+file = "src/overlays/area/area008/13/payload.c"
+name = "WORLD00_AREA008_D_801F2C10"
+
+[[kept]]
+file = "src/overlays/area/area010/13/area010_13.c"
+name = "Area_AnswerSelectValue_801F2C44"
+
+[[kept]]
+file = "src/overlays/area/area015/13/area015_13.c"
+name = "Area_UpdateSubStep_801F2EE8"
+
+[[kept]]
+file = "src/overlays/area/area016/13/area_screen.c"
+name = "Area_UpdateMode_801F341C"
+
+[[kept]]
+file = "src/overlays/area/area022/13/area022_13.c"
+name = "Area_AnswerSelectValue_801F2C44"
+
+[[kept]]
+file = "src/overlays/area/area022/13/area022_13.c"
+name = "Area_AnswerSelectValue_801F2C84"
+
+[[kept]]
+file = "src/overlays/area/area024/14/area024_14.c"
+name = "Area_AdvanceSpriteStage_801F32F4"
+
+[[kept]]
+file = "src/overlays/area/area024/14/area024_14.c"
+name = "Area_ClearMessage_801F41EC"
+
+[[kept]]
+file = "src/overlays/area/area026/13/area026_13.c"
+name = "Area_ClearActor_801F2D3C"
+
+[[kept]]
+file = "src/overlays/area/area027/13/wall_trail.c"
+name = "Area_AnswerPickScript_801F3690"
+
+[[kept]]
+file = "src/overlays/area/area027/13/wall_trail.c"
+name = "Area_AnswerPickScript_801F36D0"
+
+[[kept]]
+file = "src/overlays/area/area028/13/area028_13.c"
+name = "Area_DoNothing_801F341C"
+
+[[kept]]
+file = "src/overlays/area/area030/04/area030_04.c"
+name = "Fishing_RunSubStep_801D5C48"
+
+[[kept]]
+file = "src/overlays/area/area030/04/area030_04.c"
+name = "Fishing_RunSubStep_801D6000"
+
+[[kept]]
+file = "src/overlays/area/area030/04/area030_04.c"
+name = "Fishing_RunSubStep_801D6554"
+
+[[kept]]
+file = "src/overlays/area/area030/04/area030_04.c"
+name = "Fishing_RunSubStep_801D69E8"
+
+[[kept]]
+file = "src/overlays/area/area030/04/area030_04.c"
+name = "Fishing_RunSubStep_801D6EC4"
+
+[[kept]]
+file = "src/overlays/area/area030/04/area030_04.c"
+name = "Fishing_RunSubStep_801DC590"
+
+[[kept]]
+file = "src/overlays/area/area030/04/area030_04.c"
+name = "Fishing_RunSubStep_801DC64C"
+
+[[kept]]
+file = "src/overlays/area/area030/04/area030_04.c"
+name = "Fishing_RunSubStep_801DC708"
+
+[[kept]]
+file = "src/overlays/area/area030/04/area030_04.c"
+name = "Fishing_RunSubStep_801DD95C"
+
+[[kept]]
+file = "src/overlays/area/area030/04/area030_04.c"
+name = "Fishing_UpdateSubStep_801D576C"
+
+[[kept]]
+file = "src/overlays/area/area030/04/area030_04.h"
+name = "Fishing_RunSubStep_801D5C48"
+
+[[kept]]
+file = "src/overlays/area/area030/04/area030_04.h"
+name = "Fishing_RunSubStep_801D6000"
+
+[[kept]]
+file = "src/overlays/area/area030/04/area030_04.h"
+name = "Fishing_RunSubStep_801D6554"
+
+[[kept]]
+file = "src/overlays/area/area030/04/area030_04.h"
+name = "Fishing_RunSubStep_801D69E8"
+
+[[kept]]
+file = "src/overlays/area/area030/04/area030_04.h"
+name = "Fishing_RunSubStep_801D6EC4"
+
+[[kept]]
+file = "src/overlays/area/area030/04/area030_04.h"
+name = "Fishing_RunSubStep_801DC590"
+
+[[kept]]
+file = "src/overlays/area/area030/04/area030_04.h"
+name = "Fishing_RunSubStep_801DC64C"
+
+[[kept]]
+file = "src/overlays/area/area030/04/area030_04.h"
+name = "Fishing_RunSubStep_801DC708"
+
+[[kept]]
+file = "src/overlays/area/area030/04/area030_04.h"
+name = "Fishing_RunSubStep_801DD95C"
+
+[[kept]]
+file = "src/overlays/area/area030/04/area030_04.h"
+name = "Fishing_UpdateSubStep_801D576C"
+
+[[kept]]
+file = "src/overlays/area/area030/04/data.c"
+name = "Fishing_RunSubStep_801D5C48"
+
+[[kept]]
+file = "src/overlays/area/area030/04/data.c"
+name = "Fishing_RunSubStep_801D6000"
+
+[[kept]]
+file = "src/overlays/area/area030/04/data.c"
+name = "Fishing_RunSubStep_801D6554"
+
+[[kept]]
+file = "src/overlays/area/area030/04/data.c"
+name = "Fishing_RunSubStep_801D69E8"
+
+[[kept]]
+file = "src/overlays/area/area030/04/data.c"
+name = "Fishing_RunSubStep_801D6EC4"
+
+[[kept]]
+file = "src/overlays/area/area030/04/data.c"
+name = "Fishing_RunSubStep_801DC590"
+
+[[kept]]
+file = "src/overlays/area/area030/04/data.c"
+name = "Fishing_RunSubStep_801DC64C"
+
+[[kept]]
+file = "src/overlays/area/area030/04/data.c"
+name = "Fishing_RunSubStep_801DC708"
+
+[[kept]]
+file = "src/overlays/area/area030/04/data.c"
+name = "Fishing_RunSubStep_801DD95C"
+
+[[kept]]
+file = "src/overlays/area/area030/04/data.c"
+name = "Fishing_UpdateSubStep_801D576C"
+
+[[kept]]
+file = "src/overlays/area/area030/05/area030_05.c"
+name = "pad_800F723D"
+
+[[kept]]
+file = "src/overlays/area/area030/05/area030_05.c"
+name = "pad_800F723E"
+
+[[kept]]
+file = "src/overlays/area/area030/05/area030_05.c"
+name = "pad_800F723F"
+
+[[kept]]
+file = "src/overlays/area/area030/05/area030_05.c"
+name = "pad_800F7241"
+
+[[kept]]
+file = "src/overlays/area/area030/05/area030_05.c"
+name = "pad_800F7242"
+
+[[kept]]
+file = "src/overlays/area/area030/05/area030_05.c"
+name = "pad_800F7243"
+
+[[kept]]
+file = "src/overlays/area/area030/05/area030_05.c"
+name = "pad_800F7245"
+
+[[kept]]
+file = "src/overlays/area/area030/05/area030_05.c"
+name = "pad_800F7246"
+
+[[kept]]
+file = "src/overlays/area/area030/05/area030_05.c"
+name = "pad_800F7247"
+
+[[kept]]
+file = "src/overlays/area/area030/05/area030_05.c"
+name = "pad_800F7249"
+
+[[kept]]
+file = "src/overlays/area/area030/05/area030_05.c"
+name = "pad_800F724A"
+
+[[kept]]
+file = "src/overlays/area/area030/05/area030_05.c"
+name = "pad_800F724B"
+
+[[kept]]
+file = "src/overlays/area/area030/05/area030_05.c"
+name = "pad_800F724E"
+
+[[kept]]
+file = "src/overlays/area/area030/05/area030_05.c"
+name = "pad_800F724F"
+
+[[kept]]
+file = "src/overlays/area/area032/13/area_palette_fades.c"
+name = "Area_RunSubStep_801F3800"
+
+[[kept]]
+file = "src/overlays/area/area033/13/area_flock.c"
+name = "Area_UpdateMode_801F40AC"
+
+[[kept]]
+file = "src/overlays/area/area037/13/area037_13.c"
+name = "Area_AnswerDeclinedComeBack_801F354C"
+
+[[kept]]
+file = "src/overlays/area/area037/13/area037_13.c"
+name = "Area_AnswerDeclinedLetMeKnow_801F3618"
+
+[[kept]]
+file = "src/overlays/area/area037/13/area037_13.c"
+name = "Area_AnswerDeclinedSeeAround_801F37B0"
+
+[[kept]]
+file = "src/overlays/area/area037/13/area037_13.c"
+name = "Area_AnswerDeclinedSeeYou_801F36E4"
+
+[[kept]]
+file = "src/overlays/area/area037/13/area037_13.c"
+name = "Area_StartMasterEvent_801F3A6C"
+
+[[kept]]
+file = "src/overlays/area/area037/13/area037_13.c"
+name = "Area_StartMasterEvent_801F3AA4"
+
+[[kept]]
+file = "src/overlays/area/area037/13/area037_13.c"
+name = "Area_StartMasterEvent_801F3ADC"
+
+[[kept]]
+file = "src/overlays/area/area039/13/area039_13.c"
+name = "Area_DoNothing_801F2E94"
+
+[[kept]]
+file = "src/overlays/area/area039/13/area039_13.c"
+name = "Area_SetCellCodes_801F2E54"
+
+[[kept]]
+file = "src/overlays/area/area041/13/area041_13.c"
+name = "Area_AnswerComeAgain_801F3D78"
+
+[[kept]]
+file = "src/overlays/area/area041/13/area041_13.c"
+name = "Area_AnswerSetupParty_801F3AA0"
+
+[[kept]]
+file = "src/overlays/area/area041/13/area041_13.c"
+name = "Area_UpdateStep_801F2C04"
+
+[[kept]]
+file = "src/overlays/area/area041/13/area041_13.h"
+name = "Area_AnswerComeAgain_801F3D78"
+
+[[kept]]
+file = "src/overlays/area/area041/13/area041_13.h"
+name = "Area_AnswerSetupParty_801F3AA0"
+
+[[kept]]
+file = "src/overlays/area/area041/13/overlay_data_2.c"
+name = "Area_AnswerComeAgain_801F3D78"
+
+[[kept]]
+file = "src/overlays/area/area041/13/overlay_data_2.c"
+name = "Area_AnswerSetupParty_801F3AA0"
+
+[[kept]]
+file = "src/overlays/area/area045/13/area045_13.c"
+name = "Area_UpdateMode_801F341C"
+
+[[kept]]
+file = "src/overlays/area/area048/13/area048_13.c"
+name = "Area_UpdateStep_801F3D60"
+
+[[kept]]
+file = "src/overlays/area/area049/13/area049_13.c"
+name = "D_1F800034_U16"
+
+[[kept]]
+file = "src/overlays/area/area049/13/area049_13.h"
+name = "D_1F800034_U16"
+
+[[kept]]
+file = "src/overlays/area/area049/14/area049_14.c"
+name = "Area_ClearCellCodes_801F35D4"
+
+[[kept]]
+file = "src/overlays/area/area049/14/area049_14.c"
+name = "Area_ConfirmInteract_801F3908"
+
+[[kept]]
+file = "src/overlays/area/area049/14/area049_14.c"
+name = "Area_ResetCameraOffsetY_801F3750"
+
+[[kept]]
+file = "src/overlays/area/area050/13/area050_13.c"
+name = "Area_AnswerComeBackAnytime_801F2D04"
+
+[[kept]]
+file = "src/overlays/area/area052/13/area052_13.c"
+name = "Area_StepPartyToBridge_801F3894"
+
+[[kept]]
+file = "src/overlays/area/area053/13/area053_13.c"
+name = "Area_DoNothing_801F2C64"
+
+[[kept]]
+file = "src/overlays/area/area055/13/area055_13.c"
+name = "Area_AnswerMasterFarewell_801F2D2C"
+
+[[kept]]
+file = "src/overlays/area/area056/13/area056_13.c"
+name = "Area_AnswerSelectMessage_801F30CC"
+
+[[kept]]
+file = "src/overlays/area/area056/13/area056_13.c"
+name = "Area_AnswerSelectMessage_801F30F4"
+
+[[kept]]
+file = "src/overlays/area/area056/13/area056_13.c"
+name = "Area_AnswerSelectMessage_801F311C"
+
+[[kept]]
+file = "src/overlays/area/area056/13/area056_13.c"
+name = "Area_AnswerSelectMessage_801F3144"
+
+[[kept]]
+file = "src/overlays/area/area056/13/area056_13.c"
+name = "Area_AnswerSelectMessage_801F316C"
+
+[[kept]]
+file = "src/overlays/area/area059/13/area059_13.c"
+name = "Area_AnswerMasterFarewell_801F2CEC"
+
+[[kept]]
+file = "src/overlays/area/area061/13/area061_13.c"
+name = "Area_AnswerMasterComeBackStronger_801F2CF4"
+
+[[kept]]
+file = "src/overlays/area/area065/13/area_flock.c"
+name = "Area_UpdateMode_801F41B0"
+
+[[kept]]
+file = "src/overlays/area/area067/14/area067_14.c"
+name = "Area_AnswerPickMessageScript_801F3E7C"
+
+[[kept]]
+file = "src/overlays/area/area067/14/area067_14.h"
+name = "Area_AnswerPickMessageScript_801F3E7C"
+
+[[kept]]
+file = "src/overlays/area/area067/14/payload.c"
+name = "Area_AnswerPickMessageScript_801F3E7C"
+
+[[kept]]
+file = "src/overlays/area/area068/13/area068_13.c"
+name = "Area_AnswerMasterFarewell_801F39D4"
+
+[[kept]]
+file = "src/overlays/area/area068/13/area068_13.c"
+name = "Area_AnswerPickMessageScript_801F386C"
+
+[[kept]]
+file = "src/overlays/area/area068/13/area068_13.c"
+name = "Area_DoNothing_801F304C"
+
+[[kept]]
+file = "src/overlays/area/area068/13/area068_13.c"
+name = "Area_DoNothing_801F3054"
+
+[[kept]]
+file = "src/overlays/area/area068/13/area068_13.c"
+name = "Area_DoNothing_801F305C"
+
+[[kept]]
+file = "src/overlays/area/area068/13/area068_13.c"
+name = "Area_DoNothing_801F3064"
+
+[[kept]]
+file = "src/overlays/area/area068/13/area068_13.c"
+name = "Area_DoNothing_801F306C"
+
+[[kept]]
+file = "src/overlays/area/area068/13/area068_13.c"
+name = "Area_DoNothing_801F3530"
+
+[[kept]]
+file = "src/overlays/area/area068/13/area068_13.c"
+name = "Area_DoNothing_801F375C"
+
+[[kept]]
+file = "src/overlays/area/area068/13/area068_13.c"
+name = "Area_DoNothing_801F3E40"
+
+[[kept]]
+file = "src/overlays/area/area068/13/area068_13.c"
+name = "Area_UpdateMode_801F2C04"
+
+[[kept]]
+file = "src/overlays/area/area068/13/area068_13.c"
+name = "Area_UpdateSubStep_801F3C2C"
+
+[[kept]]
+file = "src/overlays/area/area074/13/area074_13.c"
+name = "Area_AnswerMasterFarewell_801F2D04"
+
+[[kept]]
+file = "src/overlays/area/area075/13/area075_13.c"
+name = "Area_DoNothing_801F4FCC"
+
+[[kept]]
+file = "src/overlays/area/area075/13/area075_13.c"
+name = "Area_MarkActorSlot_801F321C"
+
+[[kept]]
+file = "src/overlays/area/area075/13/area075_13.c"
+name = "Area_RunSubStep_801F35F4"
+
+[[kept]]
+file = "src/overlays/area/area075/13/area075_13.h"
+name = "Area_DoNothing_801F4FCC"
+
+[[kept]]
+file = "src/overlays/area/area075/13/area075_13.h"
+name = "Area_MarkActorSlot_801F321C"
+
+[[kept]]
+file = "src/overlays/area/area075/13/area075_13.h"
+name = "Area_RunSubStep_801F35F4"
+
+[[kept]]
+file = "src/overlays/area/area075/13/overlay_data.c"
+name = "Area_DoNothing_801F4FCC"
+
+[[kept]]
+file = "src/overlays/area/area075/13/overlay_data.c"
+name = "Area_MarkActorSlot_801F321C"
+
+[[kept]]
+file = "src/overlays/area/area075/13/overlay_data.c"
+name = "Area_RunSubStep_801F35F4"
+
+[[kept]]
+file = "src/overlays/area/area077/14/area077_14.c"
+name = "Area_LighthouseSpawnType3AtMember0_801F6004"
+
+[[kept]]
+file = "src/overlays/area/area077/14/area077_14.c"
+name = "Area_LighthouseSpawnType4AtMember0_801F5F04"
+
+[[kept]]
+file = "src/overlays/area/area078/13/area078_13.c"
+name = "Area_AnswerSetChoiceResult_801F2CF8"
+
+[[kept]]
+file = "src/overlays/area/area078/13/area078_13.c"
+name = "Area_AnswerSetChoiceResult_801F2D38"
+
+[[kept]]
+file = "src/overlays/area/area078/13/area078_13.c"
+name = "Area_DoNothing_801F2C70"
+
+[[kept]]
+file = "src/overlays/area/area079/13/area079_13.c"
+name = "Area_AnswerPickScript_801F2DA4"
+
+[[kept]]
+file = "src/overlays/area/area079/13/area079_13.c"
+name = "Area_AnswerPickScript_801F2DE4"
+
+[[kept]]
+file = "src/overlays/area/area079/13/area079_13.c"
+name = "Area_AnswerSetChoiceResult_801F2C74"
+
+[[kept]]
+file = "src/overlays/area/area080/13/area080_13.c"
+name = "Area_AnswerPickMessageScript_801F3C44"
+
+[[kept]]
+file = "src/overlays/area/area080/13/area080_13.c"
+name = "Area_AnswerPickMessageScript_801F3C94"
+
+[[kept]]
+file = "src/overlays/area/area082/13/area082_13.c"
+name = "Area_DrawGradientWait_801F4F28"
+
+[[kept]]
+file = "src/overlays/area/area082/13/area082_13.c"
+name = "Area_DrawGradientWait_801F5068"
+
+[[kept]]
+file = "src/overlays/area/area082/13/area082_13.c"
+name = "Area_DrawGradientWait_801F527C"
+
+[[kept]]
+file = "src/overlays/area/area082/13/area082_13.h"
+name = "Area_DrawGradientWait_801F4F28"
+
+[[kept]]
+file = "src/overlays/area/area082/13/area082_13.h"
+name = "Area_DrawGradientWait_801F5068"
+
+[[kept]]
+file = "src/overlays/area/area082/13/area082_13.h"
+name = "Area_DrawGradientWait_801F527C"
+
+[[kept]]
+file = "src/overlays/area/area082/13/overlay_data.c"
+name = "Area_DrawGradientWait_801F4F28"
+
+[[kept]]
+file = "src/overlays/area/area082/13/overlay_data.c"
+name = "Area_DrawGradientWait_801F5068"
+
+[[kept]]
+file = "src/overlays/area/area082/13/overlay_data.c"
+name = "Area_DrawGradientWait_801F527C"
+
+[[kept]]
+file = "src/overlays/area/area087/13/area_flock.c"
+name = "Area_UpdateMode_801F41A8"
+
+[[kept]]
+file = "src/overlays/area/area088/13/area088_13.c"
+name = "Area_AdvanceMode_801F2EA8"
+
+[[kept]]
+file = "src/overlays/area/area088/13/area088_13.c"
+name = "Area_AdvanceMode_801F2EC8"
+
+[[kept]]
+file = "src/overlays/area/area088/13/area088_13.c"
+name = "Area_AdvanceMode_801F2EE8"
+
+[[kept]]
+file = "src/overlays/area/area088/13/area088_13.c"
+name = "Area_UpdateMode_801F3F80"
+
+[[kept]]
+file = "src/overlays/area/area088/13/area_flock.c"
+name = "Area_UpdateMode_801F4CD8"
+
+[[kept]]
+file = "src/overlays/area/area091/13/area091_13.c"
+name = "Area_AnswerMasterFarewell_801F2D28"
+
+[[kept]]
+file = "src/overlays/area/area091/13/area091_13.h"
+name = "Area_AnswerMasterFarewell_801F2D28"
+
+[[kept]]
+file = "src/overlays/area/area091/13/overlay_data.c"
+name = "Area_AnswerMasterFarewell_801F2D28"
+
+[[kept]]
+file = "src/overlays/area/area100/13/area100_13.c"
+name = "Area_DispatchMode_801F2C7C"
+
+[[kept]]
+file = "src/overlays/area/area100/13/area100_13.c"
+name = "Area_DrawActorLightPillar_801F2D18"
+
+[[kept]]
+file = "src/overlays/area/area100/13/area_light_pillar.c"
+name = "Area_UpdateMode_801F3C98"
+
+[[kept]]
+file = "src/overlays/area/area102/13/area102_13.c"
+name = "Area_TickTaskTimer_801F3388"
+
+[[kept]]
+file = "src/overlays/area/area102/13/area102_13.c"
+name = "Area_UpdateStep_801F3264"
+
+[[kept]]
+file = "src/overlays/area/area103/13/area103_13.c"
+name = "D_1F800034_U16"
+
+[[kept]]
+file = "src/overlays/area/area103/13/area103_13.h"
+name = "D_1F800034_U16"
+
+[[kept]]
+file = "src/overlays/area/area104/14/area_tidal_caves.c"
+name = "Area_UpdateMode_801F53D4"
+
+[[kept]]
+file = "src/overlays/area/area106/13/area106_13.c"
+name = "D_1F800034_S16"
+
+[[kept]]
+file = "src/overlays/area/area106/13/area106_13.c"
+name = "D_1F800036_S16"
+
+[[kept]]
+file = "src/overlays/area/area106/13/area106_13.h"
+name = "D_1F800034_S16"
+
+[[kept]]
+file = "src/overlays/area/area106/13/area106_13.h"
+name = "D_1F800036_S16"
+
+[[kept]]
+file = "src/overlays/area/area108/14/area108_14.c"
+name = "Area_AdvanceActorStepOp_801F4108"
+
+[[kept]]
+file = "src/overlays/area/area108/14/area108_14.c"
+name = "Area_PlaceActor_801F4998"
+
+[[kept]]
+file = "src/overlays/area/area108/14/area108_14.h"
+name = "Area_AdvanceActorStepOp_801F4108"
+
+[[kept]]
+file = "src/overlays/area/area108/14/area108_14.h"
+name = "Area_PlaceActor_801F4998"
+
+[[kept]]
+file = "src/overlays/area/area108/14/overlay_data.c"
+name = "Area_AdvanceActorStepOp_801F4108"
+
+[[kept]]
+file = "src/overlays/area/area108/14/overlay_data.c"
+name = "Area_PlaceActor_801F4998"
+
+[[kept]]
+file = "src/overlays/area/area113/13/area113_13.c"
+name = "Area_AnswerMasterFarewell_801F2D04"
+
+[[kept]]
+file = "src/overlays/area/area115/13/area_flock.c"
+name = "Area_UpdateMode_801F4178"
+
+[[kept]]
+file = "src/overlays/area/area115/13/area_flock.c"
+name = "Area_UpdateMode_801F45CC"
+
+[[kept]]
+file = "src/overlays/area/area116/13/area116_13.c"
+name = "Area_AnswerDeclineLater_801F2D10"
+
+[[kept]]
+file = "src/overlays/area/area119/13/area119_13.c"
+name = "Area_ClaimPartySlot0Type1_801F42A4"
+
+[[kept]]
+file = "src/overlays/area/area120/13/area120_13.c"
+name = "Area_AnswerPickScript_801F4320"
+
+[[kept]]
+file = "src/overlays/area/area120/13/area120_13.h"
+name = "Area_AnswerPickScript_801F4320"
+
+[[kept]]
+file = "src/overlays/area/area120/13/overlay_data.c"
+name = "Area_AnswerPickScript_801F4320"
+
+[[kept]]
+file = "src/overlays/area/area121/14/area_flock.c"
+name = "Area_UpdateMode_801F418C"
+
+[[kept]]
+file = "src/overlays/area/area121/14/area_flock.c"
+name = "Area_UpdateMode_801F45E0"
+
+[[kept]]
+file = "src/overlays/area/area121/14/area_steel_beach.c"
+name = "Area_TestViewInput_801F55EC"
+
+[[kept]]
+file = "src/overlays/area/area121/14/area_steel_beach.c"
+name = "Area_UpdateMode_801F5918"
+
+[[kept]]
+file = "src/overlays/area/area130/13/area_parch.c"
+name = "Area_UpdateMode_801F31E8"
+
+[[kept]]
+file = "src/overlays/area/area132/13/area132_13.c"
+name = "Area_UpdateMode_801F2DB0"
+
+[[kept]]
+file = "src/overlays/area/area132/13/area132_13.c"
+name = "Area_UpdateMode_801F307C"
+
+[[kept]]
+file = "src/overlays/area/area132/13/area132_13.c"
+name = "Area_UpdateStep_801F2F54"
+
+[[kept]]
+file = "src/overlays/area/area134/13/area134_13.c"
+name = "Area_ClearActor_801F3D48"
+
+[[kept]]
+file = "src/overlays/area/area134/13/area134_13.c"
+name = "Area_ClearActor_801F3D68"
+
+[[kept]]
+file = "src/overlays/area/area134/13/area134_13.c"
+name = "Area_ClearActor_801F41B0"
+
+[[kept]]
+file = "src/overlays/area/area134/13/area134_13.c"
+name = "Area_ClearActor_801F453C"
+
+[[kept]]
+file = "src/overlays/area/area134/13/area134_13.c"
+name = "Area_ClearActor_801F46AC"
+
+[[kept]]
+file = "src/overlays/area/area134/13/area134_13.c"
+name = "Area_ClearActor_801F46CC"
+
+[[kept]]
+file = "src/overlays/area/area134/13/area134_13.c"
+name = "Area_DoNothing_801F3D38"
+
+[[kept]]
+file = "src/overlays/area/area134/13/area134_13.c"
+name = "Area_DoNothing_801F3D40"
+
+[[kept]]
+file = "src/overlays/area/area134/13/area134_13.c"
+name = "Area_StepSceneModes_801F35D4"
+
+[[kept]]
+file = "src/overlays/area/area134/13/area134_13.c"
+name = "Area_UpdateMode_801F3560"
+
+[[kept]]
+file = "src/overlays/area/area134/13/area134_13.c"
+name = "Area_UpdateMode_801F41D0"
+
+[[kept]]
+file = "src/overlays/area/area134/13/area134_13.c"
+name = "Area_UpdateMode_801F4344"
+
+[[kept]]
+file = "src/overlays/area/area134/13/area134_13.c"
+name = "Area_UpdateMode_801F455C"
+
+[[kept]]
+file = "src/overlays/area/area135/14/area135_14.c"
+name = "Area_DrawBlackShipPanel_801F3604"
+
+[[kept]]
+file = "src/overlays/area/area135/14/area135_14.h"
+name = "Area_DrawBlackShipPanel_801F3604"
+
+[[kept]]
+file = "src/overlays/area/area135/14/area_black_ship_panel_handlers.c"
+name = "Area_DrawBlackShipPanel_801F3604"
+
+[[kept]]
+file = "src/overlays/area/area136/13/area136_13.c"
+name = "Area_AnswerPickMessageScript_801F2D2C"
+
+[[kept]]
+file = "src/overlays/area/area136/13/area136_13.c"
+name = "Area_AnswerStartEvent_801F2C3C"
+
+[[kept]]
+file = "src/overlays/area/area136/13/area136_13.h"
+name = "Area_AnswerPickMessageScript_801F2D2C"
+
+[[kept]]
+file = "src/overlays/area/area136/13/area136_13.h"
+name = "Area_AnswerStartEvent_801F2C3C"
+
+[[kept]]
+file = "src/overlays/area/area136/13/payload.c"
+name = "Area_AnswerPickMessageScript_801F2D2C"
+
+[[kept]]
+file = "src/overlays/area/area136/13/payload.c"
+name = "Area_AnswerStartEvent_801F2C3C"
+
+[[kept]]
+file = "src/overlays/area/area143/13/area143_13.c"
+name = "Area_AnswerMasterFarewell_801F3A88"
+
+[[kept]]
+file = "src/overlays/area/area143/13/area143_13.c"
+name = "Area_UpdateMode_801F3F04"
+
+[[kept]]
+file = "src/overlays/area/area143/13/area143_13.h"
+name = "Area_AnswerMasterFarewell_801F3A88"
+
+[[kept]]
+file = "src/overlays/area/area143/13/overlay_data_2.c"
+name = "Area_AnswerMasterFarewell_801F3A88"
+
+[[kept]]
+file = "src/overlays/area/area144/13/area144_13.c"
+name = "Area_AdvanceMode_801F2D90"
+
+[[kept]]
+file = "src/overlays/area/area144/13/area144_13.c"
+name = "Area_AdvanceMode_801F2DB0"
+
+[[kept]]
+file = "src/overlays/area/area144/13/area144_13.c"
+name = "Area_AdvanceMode_801F2DD0"
+
+[[kept]]
+file = "src/overlays/area/area144/13/area144_13.h"
+name = "Area_AdvanceMode_801F2D90"
+
+[[kept]]
+file = "src/overlays/area/area144/13/area144_13.h"
+name = "Area_AdvanceMode_801F2DB0"
+
+[[kept]]
+file = "src/overlays/area/area144/13/area144_13.h"
+name = "Area_AdvanceMode_801F2DD0"
+
+[[kept]]
+file = "src/overlays/area/area144/13/overlay_data.c"
+name = "Area_AdvanceMode_801F2D90"
+
+[[kept]]
+file = "src/overlays/area/area144/13/overlay_data.c"
+name = "Area_AdvanceMode_801F2DB0"
+
+[[kept]]
+file = "src/overlays/area/area144/13/overlay_data.c"
+name = "Area_AdvanceMode_801F2DD0"
+
+[[kept]]
+file = "src/overlays/area/area145/14/area145_14.c"
+name = "Area_UpdateMode_801F2E88"
+
+[[kept]]
+file = "src/overlays/area/area145/14/area145_14.c"
+name = "Area_UpdateMode_801F389C"
+
+[[kept]]
+file = "src/overlays/area/area148/13/area148_13.h"
+name = "D_801F5018_U8"
+
+[[kept]]
+file = "src/overlays/area/area148/13/area_advance_countdown.c"
+name = "D_801F5018_U8"
+
+[[kept]]
+file = "src/overlays/area/area148/13/area_lift_beam.c"
+name = "Area_UpdateStep_801F35D8"
+
+[[kept]]
+file = "src/overlays/area/area149/13/area149_13.c"
+name = "D_801448EE_U16"
+
+[[kept]]
+file = "src/overlays/area/area149/13/area149_13.h"
+name = "D_801448EE_U16"
+
+[[kept]]
+file = "src/overlays/area/area151/13/area_flock.c"
+name = "Area_UpdateMode_801F40E4"
+
+[[kept]]
+file = "src/overlays/area/area151/13/area_flock.c"
+name = "Area_UpdateMode_801F4538"
+
+[[kept]]
+file = "src/overlays/area/area152/13/area_flock.c"
+name = "Area_UpdateMode_801F4038"
+
+[[kept]]
+file = "src/overlays/area/area152/13/area_flock.c"
+name = "Area_UpdateMode_801F448C"
+
+[[kept]]
+file = "src/overlays/area/area157/13/area_entry_cell_slide.c"
+name = "Area_UpdateStep_801F3440"
+
+[[kept]]
+file = "src/overlays/area/area165/13/area_floor_quad.c"
+name = "Area_UpdateStep_801F3418"
+
+[[kept]]
+file = "src/overlays/area/area166/13/area_floor_quad_update.c"
+name = "Area_UpdateStep_801F3418"
+
+[[kept]]
+file = "src/overlays/area/area167/13/area_myria_room.c"
+name = "Area_AnswerStartScript_801F3EB4"
+
+[[kept]]
+file = "src/overlays/area/area168/13/area168_13.h"
+name = "Area_AnswerTestKeyCard_801F4848"
+
+[[kept]]
+file = "src/overlays/area/area168/13/area168_13.h"
+name = "Area_AnswerTestKeyCard_801F48B4"
+
+[[kept]]
+file = "src/overlays/area/area168/13/area_main_hall.c"
+name = "Area_AnswerTestKeyCard_801F4848"
+
+[[kept]]
+file = "src/overlays/area/area168/13/area_main_hall.c"
+name = "Area_AnswerTestKeyCard_801F48B4"
+
+[[kept]]
+file = "src/overlays/area/area168/13/overlay_data.c"
+name = "Area_AnswerTestKeyCard_801F4848"
+
+[[kept]]
+file = "src/overlays/area/area168/13/overlay_data.c"
+name = "Area_AnswerTestKeyCard_801F48B4"
+
+[[kept]]
+file = "src/overlays/area/area173/14/area173_14.c"
+name = "D_1F800034_U16"
+
+[[kept]]
+file = "src/overlays/area/area173/14/area173_14.h"
+name = "D_1F800034_U16"
+
+[[kept]]
+file = "src/overlays/area/area175/13/area_dolphin.c"
+name = "Area_ClearActor_801F3418"
+
+[[kept]]
+file = "src/overlays/area/area175/13/area_dolphin.c"
+name = "Area_ClearActor_801F36BC"
+
+[[kept]]
+file = "src/overlays/area/area175/13/area_dolphin.c"
+name = "Area_UpdateMode_801F352C"
+
+[[kept]]
+file = "src/overlays/area/area188/13/area188_13.h"
+name = "Area_AnswerStartEvent_801F4670"
+
+[[kept]]
+file = "src/overlays/area/area188/13/area188_13.h"
+name = "Area_SetCellCodes_801F49A4"
+
+[[kept]]
+file = "src/overlays/area/area188/13/area188_13.h"
+name = "Area_SetCellCodes_801F49FC"
+
+[[kept]]
+file = "src/overlays/area/area188/13/area188_13.h"
+name = "Area_SetCellCodes_801F4A54"
+
+[[kept]]
+file = "src/overlays/area/area188/13/area_spin_triangle.c"
+name = "Area_AnswerStartEvent_801F4670"
+
+[[kept]]
+file = "src/overlays/area/area188/13/area_spin_triangle.c"
+name = "Area_SetCellCodes_801F49A4"
+
+[[kept]]
+file = "src/overlays/area/area188/13/area_spin_triangle.c"
+name = "Area_SetCellCodes_801F49FC"
+
+[[kept]]
+file = "src/overlays/area/area188/13/area_spin_triangle.c"
+name = "Area_SetCellCodes_801F4A54"
+
+[[kept]]
+file = "src/overlays/area/area188/13/overlay_data_2.c"
+name = "Area_AnswerStartEvent_801F4670"
+
+[[kept]]
+file = "src/overlays/area/area188/13/overlay_data_2.c"
+name = "Area_SetCellCodes_801F49A4"
+
+[[kept]]
+file = "src/overlays/area/area188/13/overlay_data_2.c"
+name = "Area_SetCellCodes_801F49FC"
+
+[[kept]]
+file = "src/overlays/area/area188/13/overlay_data_2.c"
+name = "Area_SetCellCodes_801F4A54"
+
+[[kept]]
+file = "src/overlays/area/area191/13/area191_13.c"
+name = "Area_AnswerSelectMessage_801F2FEC"
+
+[[kept]]
+file = "src/overlays/area/area192/13/area192_13.c"
+name = "Area_AnswerPickRecordPair_801F2CFC"
+
+[[kept]]
+file = "src/overlays/area/area192/13/area192_13.c"
+name = "Area_AnswerSelectMessage_801F2D54"
+
+[[kept]]
+file = "src/overlays/area/area193/13/area193_13.c"
+name = "Area_AnswerPickRecordPair_801F2D70"
+
+[[kept]]
+file = "src/overlays/area/area198/13/area198_13.c"
+name = "Area_RoundSpriteCoordinate_801F3DCC"
+
+[[kept]]
+file = "src/overlays/area/area198/13/area198_13.c"
+name = "Area_StartPaletteAnimation_801F39B4"
+
+[[kept]]
+file = "src/overlays/area/area198/13/area198_13.h"
+name = "Area_RoundSpriteCoordinate_801F3DCC"
+
+[[kept]]
+file = "src/overlays/area/shared/Area_AnswerValue.inc.c"
+name = "Area_AnswerSelectValue_801F2C44"
+
+[[kept]]
+file = "src/overlays/battle/battle/03/battle_03.h"
+name = "Battle_DoNothing_801DE690"
+
+[[kept]]
+file = "src/overlays/battle/battle/03/battle_03.h"
+name = "Battle_DoNothing_801DE7FC"
+
+[[kept]]
+file = "src/overlays/battle/battle/03/battle_03.h"
+name = "Battle_DoNothing_801E5AEC"
+
+[[kept]]
+file = "src/overlays/battle/battle/03/battle_03.h"
+name = "Battle_DoNothing_801E9530"
+
+[[kept]]
+file = "src/overlays/battle/battle/03/battle_03.h"
+name = "Battle_DoNothing_801EA76C"
+
+[[kept]]
+file = "src/overlays/battle/battle/03/battle_03.h"
+name = "Battle_PartyDoNothing_801E1ADC"
+
+[[kept]]
+file = "src/overlays/battle/battle/03/battle_03.h"
+name = "Battle_PartyDoNothing_801E1B5C"
+
+[[kept]]
+file = "src/overlays/battle/battle/03/battle_data.c"
+name = "Battle_PartyDoNothing_801E1ADC"
+
+[[kept]]
+file = "src/overlays/battle/battle/03/battle_data.c"
+name = "Battle_PartyDoNothing_801E1B5C"
+
+[[kept]]
+file = "src/overlays/battle/battle/03/battle_draw.c"
+name = "func_801D99AC_decl_guard"
+
+[[kept]]
+file = "src/overlays/battle/battle/03/battle_draw.c"
+name = "func_801D9DBC_decl_guard"
+
+[[kept]]
+file = "src/overlays/battle/battle/03/battle_draw.c"
+name = "func_801DA078_decl_guard"
+
+[[kept]]
+file = "src/overlays/battle/battle/03/battle_drop_chances.c"
+name = "Battle_DoNothing_801E5AEC"
+
+[[kept]]
+file = "src/overlays/battle/battle/03/battle_effects.c"
+name = "Battle_DoNothing_801E5AEC"
+
+[[kept]]
+file = "src/overlays/battle/battle/03/battle_events.c"
+name = "Battle_DoNothing_801DE690"
+
+[[kept]]
+file = "src/overlays/battle/battle/03/battle_events.c"
+name = "Battle_DoNothing_801DE7FC"
+
+[[kept]]
+file = "src/overlays/battle/battle/03/battle_icon_palette.c"
+name = "Battle_DoNothing_801DE690"
+
+[[kept]]
+file = "src/overlays/battle/battle/03/battle_icon_palette.c"
+name = "Battle_DoNothing_801DE7FC"
+
+[[kept]]
+file = "src/overlays/battle/battle/03/battle_panel_update.c"
+name = "Battle_DoNothing_801E9530"
+
+[[kept]]
+file = "src/overlays/battle/battle/03/battle_panel_update.c"
+name = "Battle_DoNothing_801EA76C"
+
+[[kept]]
+file = "src/overlays/battle/battle/03/battle_panel_update.c"
+name = "Battle_ReturnTrue_80097EB8"
+
+[[kept]]
+file = "src/overlays/battle/battle/03/battle_party.c"
+name = "Battle_PartyDoNothing_801E1ADC"
+
+[[kept]]
+file = "src/overlays/battle/battle/03/battle_party.c"
+name = "Battle_PartyDoNothing_801E1B5C"
+
+[[kept]]
+file = "src/overlays/battle/battle/03/battle_screen_flash_step_handlers.c"
+name = "Battle_DoNothing_801E9530"
+
+[[kept]]
+file = "src/overlays/battle/battle/03/battle_screen_flash_step_handlers.c"
+name = "Battle_DoNothing_801EA76C"
+
+[[kept]]
+file = "src/overlays/battle/battle/15/battle_15.h"
+name = "Battle_EndEffect_800ADF9C"
+
+[[kept]]
+file = "src/overlays/battle/battle/15/battle_15.h"
+name = "D_801462F0_state"
+
+[[kept]]
+file = "src/overlays/battle/battle/15/battle_ability_command.c"
+name = "Battle_ReturnTrue_80097EB8"
+
+[[kept]]
+file = "src/overlays/battle/battle/15/battle_ability_effects.c"
+name = "D_801462F0_state"
+
+[[kept]]
+file = "src/overlays/battle/battle/15/battle_action_effect.c"
+name = "Battle_EndEffect_800ADF9C"
+
+[[kept]]
+file = "src/overlays/battle/battle/15/battle_effect_dispatch.c"
+name = "Battle_EndEffect_800AD9AC"
+
+[[kept]]
+file = "src/overlays/battle/battle/15/battle_effect_dispatch.c"
+name = "Battle_EndEffect_800ADCA4"
+
+[[kept]]
+file = "src/overlays/battle/battle/15/battle_effect_dispatch.c"
+name = "Battle_EndEffect_800ADF9C"
+
+[[kept]]
+file = "src/overlays/battle/battle/15/battle_enemy_setup.c"
+name = "Battle_DoNothing_800ABC28"
+
+[[kept]]
+file = "src/overlays/battle/battle/15/battle_item_effects.c"
+name = "Battle_CurePoison_8009DFBC"
+
+[[kept]]
+file = "src/overlays/battle/battle/15/battle_menu_draw.c"
+name = "Battle_DoNothing_800B20CC"
+
+[[kept]]
+file = "src/overlays/battle/battle/15/battle_menu_draw.c"
+name = "Battle_PanelSlideOutOption_800B22AC"
+
+[[kept]]
+file = "src/overlays/battle/battle/15/battle_menu_draw.c"
+name = "Battle_PanelSlideOutOption_800B250C"
+
+[[kept]]
+file = "src/overlays/battle/battle/15/battle_menu_draw.c"
+name = "Menu_SetPosX_800B23F8"
+
+[[kept]]
+file = "src/overlays/battle/battle/15/battle_selection_effects.c"
+name = "Battle_StartScreenFade_800AE390"
+
+[[kept]]
+file = "src/overlays/bmagic/magic001/00/magic001_00.h"
+name = "Effect_StartPlaying_801EFA84"
+
+[[kept]]
+file = "src/overlays/bmagic/magic001/00/nue_stomp.c"
+name = "BMagic_NueStompEndWhenChildDone_801EFA14"
+
+[[kept]]
+file = "src/overlays/bmagic/magic001/00/nue_stomp.c"
+name = "Effect_StartPlaying_801EFA84"
+
+[[kept]]
+file = "src/overlays/bmagic/magic004/03/elemental_strike.c"
+name = "Effect_End_801EFAD4"
+
+[[kept]]
+file = "src/overlays/bmagic/magic006/03/mind_sword.c"
+name = "Effect_TickOnTimerZero_801F0684"
+
+[[kept]]
+file = "src/overlays/bmagic/magic008/00/magic008_00.h"
+name = "Effect_End_801F1274"
+
+[[kept]]
+file = "src/overlays/bmagic/magic008/00/magic008_00.h"
+name = "Effect_End_801F16E8"
+
+[[kept]]
+file = "src/overlays/bmagic/magic008/00/magic008_00.h"
+name = "Effect_End_801F1BCC"
+
+[[kept]]
+file = "src/overlays/bmagic/magic008/00/magic008_00.h"
+name = "Effect_SetDuration_801F17BC"
+
+[[kept]]
+file = "src/overlays/bmagic/magic008/00/magic008_00.h"
+name = "Effect_StartPlaying_801EF728"
+
+[[kept]]
+file = "src/overlays/bmagic/magic008/00/magic008_00.h"
+name = "Effect_StartPlaying_801EFA40"
+
+[[kept]]
+file = "src/overlays/bmagic/magic008/00/magic008_00.h"
+name = "Effect_StartPlaying_801EFCFC"
+
+[[kept]]
+file = "src/overlays/bmagic/magic008/00/overlay_header.c"
+name = "Effect_End_801F1274"
+
+[[kept]]
+file = "src/overlays/bmagic/magic008/00/overlay_header.c"
+name = "Effect_End_801F16E8"
+
+[[kept]]
+file = "src/overlays/bmagic/magic008/00/overlay_header.c"
+name = "Effect_End_801F1BCC"
+
+[[kept]]
+file = "src/overlays/bmagic/magic008/00/overlay_header.c"
+name = "Effect_SetDuration_801F17BC"
+
+[[kept]]
+file = "src/overlays/bmagic/magic008/00/overlay_header.c"
+name = "Effect_StartPlaying_801EF728"
+
+[[kept]]
+file = "src/overlays/bmagic/magic008/00/overlay_header.c"
+name = "Effect_StartPlaying_801EFA40"
+
+[[kept]]
+file = "src/overlays/bmagic/magic008/00/overlay_header.c"
+name = "Effect_StartPlaying_801EFCFC"
+
+[[kept]]
+file = "src/overlays/bmagic/magic008/00/skill_strike.c"
+name = "BMagic_SkillStrikeGrowUpdate_801EF75C"
+
+[[kept]]
+file = "src/overlays/bmagic/magic008/00/skill_strike.c"
+name = "Effect_End_801F1274"
+
+[[kept]]
+file = "src/overlays/bmagic/magic008/00/skill_strike.c"
+name = "Effect_End_801F16E8"
+
+[[kept]]
+file = "src/overlays/bmagic/magic008/00/skill_strike.c"
+name = "Effect_End_801F1BCC"
+
+[[kept]]
+file = "src/overlays/bmagic/magic008/00/skill_strike.c"
+name = "Effect_SetDuration_801F17BC"
+
+[[kept]]
+file = "src/overlays/bmagic/magic008/00/skill_strike.c"
+name = "Effect_StartPlaying_801EF728"
+
+[[kept]]
+file = "src/overlays/bmagic/magic008/00/skill_strike.c"
+name = "Effect_StartPlaying_801EFA40"
+
+[[kept]]
+file = "src/overlays/bmagic/magic008/00/skill_strike.c"
+name = "Effect_StartPlaying_801EFCFC"
+
+[[kept]]
+file = "src/overlays/bmagic/magic015/00/flying_kick.c"
+name = "BMagic_ChargeEnd_801EF594"
+
+[[kept]]
+file = "src/overlays/bmagic/magic015/00/flying_kick.c"
+name = "BMagic_FlyingKickImageRejoin_801F0A94"
+
+[[kept]]
+file = "src/overlays/bmagic/magic015/00/flying_kick.c"
+name = "Effect_End_801F1230"
+
+[[kept]]
+file = "src/overlays/bmagic/magic015/00/flying_kick.c"
+name = "Effect_StartPlaying_801EF610"
+
+[[kept]]
+file = "src/overlays/bmagic/magic015/00/flying_kick.c"
+name = "Effect_StartPlaying_801EF9B0"
+
+[[kept]]
+file = "src/overlays/bmagic/magic015/00/magic015_00.h"
+name = "BMagic_ChargeEnd_801EF594"
+
+[[kept]]
+file = "src/overlays/bmagic/magic015/00/magic015_00.h"
+name = "BMagic_FlyingKickImageRejoin_801F0A94"
+
+[[kept]]
+file = "src/overlays/bmagic/magic015/00/magic015_00.h"
+name = "Effect_End_801F1230"
+
+[[kept]]
+file = "src/overlays/bmagic/magic015/00/magic015_00.h"
+name = "Effect_StartPlaying_801EF610"
+
+[[kept]]
+file = "src/overlays/bmagic/magic015/00/magic015_00.h"
+name = "Effect_StartPlaying_801EF9B0"
+
+[[kept]]
+file = "src/overlays/bmagic/magic015/00/overlay_header_data.c"
+name = "BMagic_ChargeEnd_801EF594"
+
+[[kept]]
+file = "src/overlays/bmagic/magic015/00/overlay_header_data.c"
+name = "BMagic_FlyingKickImageRejoin_801F0A94"
+
+[[kept]]
+file = "src/overlays/bmagic/magic015/00/overlay_header_data.c"
+name = "Effect_End_801F1230"
+
+[[kept]]
+file = "src/overlays/bmagic/magic015/00/overlay_header_data.c"
+name = "Effect_StartPlaying_801EF610"
+
+[[kept]]
+file = "src/overlays/bmagic/magic015/00/overlay_header_data.c"
+name = "Effect_StartPlaying_801EF9B0"
+
+[[kept]]
+file = "src/overlays/bmagic/magic020/03/disembowel.c"
+name = "Effect_End_801EFAD4"
+
+[[kept]]
+file = "src/overlays/bmagic/magic045/00/bone_dart.c"
+name = "Effect_TickDownAndClear_801EF8A4"
+
+[[kept]]
+file = "src/overlays/bmagic/magic056/03/sacrifice.c"
+name = "Effect_CopyBattlerCoords_801EFAD8"
+
+[[kept]]
+file = "src/overlays/bmagic/magic057/03/bone_dance.c"
+name = "Effect_End_801EF81C"
+
+[[kept]]
+file = "src/overlays/bmagic/magic059/03/tornado.c"
+name = "BMagic_TornadoHold_801EF570"
+
+[[kept]]
+file = "src/overlays/bmagic/magic064/03/weretiger.c"
+name = "BMagic_DoNothing_801EF29C"
+
+[[kept]]
+file = "src/overlays/bmagic/magic079/03/drain.c"
+name = "BMagic_DrainOrbDiscRun_801EFE00"
+
+[[kept]]
+file = "src/overlays/bmagic/magic079/03/drain.c"
+name = "Effect_CountUpAndStep_801EFF08"
+
+[[kept]]
+file = "src/overlays/bmagic/magic086/03/barrier.c"
+name = "D_1F800000_WORD"
+
+[[kept]]
+file = "src/overlays/bmagic/magic086/03/magic086_03.h"
+name = "D_1F800000_WORD"
+
+[[kept]]
+file = "src/overlays/bmagic/magic094/03/frost.c"
+name = "D_1F800000_WORD"
+
+[[kept]]
+file = "src/overlays/bmagic/magic094/03/magic094_03.h"
+name = "D_1F800000_WORD"
+
+[[kept]]
+file = "src/overlays/bmagic/magic102/03/magic102_03.h"
+name = "D_1F800034_U16"
+
+[[kept]]
+file = "src/overlays/bmagic/magic102/03/quake.c"
+name = "D_1F800034_U16"
+
+[[kept]]
+file = "src/overlays/bmagic/magic110/03/ragnarok.c"
+name = "Effect_SetActorMatrix_801F0138"
+
+[[kept]]
+file = "src/overlays/bmagic/magic111/03/magic111_03.c"
+name = "Effect_TickOnTimerZero_801EF914"
+
+[[kept]]
+file = "src/overlays/bmagic/magic115/03/remedy.c"
+name = "Effect_TickDownAndClear_801EF888"
+
+[[kept]]
+file = "src/overlays/bmagic/magic117/00/rest.c"
+name = "Effect_PlayOnce_801EF344"
+
+[[kept]]
+file = "src/overlays/bmagic/magic130/03/venom.c"
+name = "Effect_CountDownTimerStep_801EF42C"
+
+[[kept]]
+file = "src/overlays/bmagic/magic131/03/kaiser_breath.c"
+name = "Effect_SetActorMatrix_801F0D44"
+
+[[kept]]
+file = "src/overlays/bmagic/magic151/03/bmagic_accession.c"
+name = "Effect_SetActorMatrix_801F1DC0"
+
+[[kept]]
+file = "src/overlays/bmagic/magic222/03/bmagic_combustion.c"
+name = "Effect_SetActorMatrix_801F0168"
+
+[[kept]]
+file = "src/overlays/bmagic/magic222/03/combustion.c"
+name = "Effect_SetActorMatrix_801F0168"
+
+[[kept]]
+file = "src/overlays/bmagic/magic222/03/magic222_03.h"
+name = "Effect_SetActorMatrix_801F0168"
+
+[[kept]]
+file = "src/overlays/bmagic/magic225/03/magic225_03.h"
+name = "D_1F800000_WORD"
+
+[[kept]]
+file = "src/overlays/bmagic/magic225/03/temptation.c"
+name = "D_1F800000_WORD"
+
+[[kept]]
+file = "src/overlays/boss/boss001/13/boss001_13.c"
+name = "Boss_DoNothing_800C1B30"
+
+[[kept]]
+file = "src/overlays/boss/boss001/13/boss001_13.c"
+name = "Boss_DoNothing_800C1B38"
+
+[[kept]]
+file = "src/overlays/boss/boss001/13/boss001_13.c"
+name = "Boss_DoNothing_800C1E38"
+
+[[kept]]
+file = "src/overlays/boss/boss001/13/boss001_13.c"
+name = "Boss_DoNothing_800C1E40"
+
+[[kept]]
+file = "src/overlays/boss/boss001/13/boss001_13.c"
+name = "Boss_DoNothing_800C1E48"
+
+[[kept]]
+file = "src/overlays/boss/boss002/16/boss002_16.c"
+name = "Boss_DoNothing_800C1AA0"
+
+[[kept]]
+file = "src/overlays/boss/boss002/16/boss002_16.c"
+name = "Boss_DoNothing_800C1C48"
+
+[[kept]]
+file = "src/overlays/boss/boss002/16/boss002_16.c"
+name = "Boss_DoNothing_800C1C50"
+
+[[kept]]
+file = "src/overlays/boss/boss002/16/boss002_16.c"
+name = "Boss_DoNothing_800C1D38"
+
+[[kept]]
+file = "src/overlays/boss/boss002/16/boss002_16.c"
+name = "Boss_DoNothing_800C1D40"
+
+[[kept]]
+file = "src/overlays/boss/boss002/16/boss002_16.c"
+name = "Boss_DoNothing_800C1D48"
+
+[[kept]]
+file = "src/overlays/boss/boss004/13/battle_hooks.c"
+name = "Boss_DoNothing_800C1BFC"
+
+[[kept]]
+file = "src/overlays/boss/boss004/13/battle_hooks.c"
+name = "Boss_DoNothing_800C1C04"
+
+[[kept]]
+file = "src/overlays/boss/boss007/16/boss007_16.c"
+name = "Boss_DoNothing_800C18FC"
+
+[[kept]]
+file = "src/overlays/boss/boss007/16/boss007_16.c"
+name = "Boss_DoNothing_800C1904"
+
+[[kept]]
+file = "src/overlays/boss/boss007/16/boss007_16.c"
+name = "Boss_DoNothing_800C19EC"
+
+[[kept]]
+file = "src/overlays/boss/boss007/16/boss007_16.c"
+name = "Boss_DoNothing_800C1A04"
+
+[[kept]]
+file = "src/overlays/boss/boss007/16/boss007_16.h"
+name = "Boss_DoNothing_800C18FC"
+
+[[kept]]
+file = "src/overlays/boss/boss007/16/boss007_16.h"
+name = "Boss_DoNothing_800C19EC"
+
+[[kept]]
+file = "src/overlays/boss/boss007/16/boss007_16.h"
+name = "Boss_DoNothing_800C1A04"
+
+[[kept]]
+file = "src/overlays/boss/boss008/16/boss008_16.c"
+name = "Boss_DoNothing_800C1CC8"
+
+[[kept]]
+file = "src/overlays/boss/boss008/16/boss008_16.c"
+name = "Boss_DoNothing_800C1CD0"
+
+[[kept]]
+file = "src/overlays/boss/boss008/16/boss008_16.c"
+name = "Boss_DoNothing_800C1DAC"
+
+[[kept]]
+file = "src/overlays/boss/boss008/16/boss008_16.c"
+name = "Boss_DoNothing_800C1DB4"
+
+[[kept]]
+file = "src/overlays/boss/boss008/16/boss008_16.c"
+name = "Boss_DoNothing_800C1DBC"
+
+[[kept]]
+file = "src/overlays/boss/boss008/16/boss008_16.c"
+name = "Boss_DoNothing_800C1E98"
+
+[[kept]]
+file = "src/overlays/boss/boss008/16/boss008_16.c"
+name = "Boss_DoNothing_800C1EA0"
+
+[[kept]]
+file = "src/overlays/boss/boss008/16/boss008_16.c"
+name = "Boss_DoNothing_800C1EA8"
+
+[[kept]]
+file = "src/overlays/boss/boss008/16/boss008_16.c"
+name = "Boss_DoNothing_800C1F84"
+
+[[kept]]
+file = "src/overlays/boss/boss008/16/boss008_16.c"
+name = "Boss_DoNothing_800C1F8C"
+
+[[kept]]
+file = "src/overlays/boss/boss008/16/boss008_16.c"
+name = "Boss_DoNothing_800C1F94"
+
+[[kept]]
+file = "src/overlays/boss/boss012/16/amalgam.c"
+name = "Boss_DoNothing_800C1B58"
+
+[[kept]]
+file = "src/overlays/boss/boss012/16/amalgam.c"
+name = "Boss_DoNothing_800C1B60"
+
+[[kept]]
+file = "src/overlays/boss/boss013/16/boss013_16.c"
+name = "Boss_DoNothing_800C1CBC"
+
+[[kept]]
+file = "src/overlays/boss/boss013/16/boss013_16.c"
+name = "Boss_DoNothing_800C2004"
+
+[[kept]]
+file = "src/overlays/boss/boss014/16/boss014_16.c"
+name = "Boss_DoNothing_800C18E0"
+
+[[kept]]
+file = "src/overlays/boss/boss014/16/boss014_16.c"
+name = "Boss_DoNothing_800C18E8"
+
+[[kept]]
+file = "src/overlays/boss/boss014/16/boss014_16.c"
+name = "Boss_DoNothing_800C19D0"
+
+[[kept]]
+file = "src/overlays/boss/boss014/16/boss014_16.c"
+name = "Boss_DoNothing_800C19D8"
+
+[[kept]]
+file = "src/overlays/boss/boss014/16/boss014_16.c"
+name = "Boss_DoNothing_800C19E0"
+
+[[kept]]
+file = "src/overlays/boss/boss015/16/boss015_16.c"
+name = "Boss_DoNothing_800C18E0"
+
+[[kept]]
+file = "src/overlays/boss/boss015/16/boss015_16.c"
+name = "Boss_DoNothing_800C18E8"
+
+[[kept]]
+file = "src/overlays/boss/boss017/16/boss017_16.c"
+name = "Boss_DoNothing_800C19A4"
+
+[[kept]]
+file = "src/overlays/boss/boss017/16/boss017_16.c"
+name = "Boss_DoNothing_800C19AC"
+
+[[kept]]
+file = "src/overlays/boss/boss017/16/boss017_16.c"
+name = "Boss_DoNothing_800C19B4"
+
+[[kept]]
+file = "src/overlays/boss/boss017/16/boss017_16.c"
+name = "Boss_DoNothing_800C19BC"
+
+[[kept]]
+file = "src/overlays/boss/boss018/16/boss018_16.c"
+name = "Boss_DoNothing_800C19E0"
+
+[[kept]]
+file = "src/overlays/boss/boss018/16/boss018_16.c"
+name = "Boss_DoNothing_800C1B74"
+
+[[kept]]
+file = "src/overlays/boss/boss018/16/boss018_16.c"
+name = "Boss_DoNothing_800C1B7C"
+
+[[kept]]
+file = "src/overlays/boss/boss018/16/boss018_16.c"
+name = "Boss_DoNothing_800C1CC8"
+
+[[kept]]
+file = "src/overlays/boss/boss018/16/boss018_16.c"
+name = "Boss_DoNothing_800C1CD0"
+
+[[kept]]
+file = "src/overlays/boss/boss018/16/boss018_16.c"
+name = "Boss_DoNothing_800C2064"
+
+[[kept]]
+file = "src/overlays/boss/boss018/16/boss018_16.c"
+name = "Boss_DoNothing_800C206C"
+
+[[kept]]
+file = "src/overlays/boss/boss018/16/boss018_16.c"
+name = "Boss_DoNothing_800C210C"
+
+[[kept]]
+file = "src/overlays/boss/boss018/16/boss018_16.h"
+name = "Boss_DoNothing_800C19E0"
+
+[[kept]]
+file = "src/overlays/boss/boss018/16/boss018_16.h"
+name = "Boss_DoNothing_800C1B74"
+
+[[kept]]
+file = "src/overlays/boss/boss018/16/boss018_16.h"
+name = "Boss_DoNothing_800C1CC8"
+
+[[kept]]
+file = "src/overlays/boss/boss018/16/boss018_16.h"
+name = "Boss_DoNothing_800C1CD0"
+
+[[kept]]
+file = "src/overlays/boss/boss021/16/contest_emitai.c"
+name = "Boss_DoNothing_800C19DC"
+
+[[kept]]
+file = "src/overlays/boss/boss021/16/contest_emitai.c"
+name = "Boss_DoNothing_800C1AB8"
+
+[[kept]]
+file = "src/overlays/boss/boss021/16/contest_emitai.c"
+name = "Boss_DoNothing_800C1AC0"
+
+[[kept]]
+file = "src/overlays/boss/boss021/16/contest_emitai.c"
+name = "Boss_DoNothing_800C1AC8"
+
+[[kept]]
+file = "src/overlays/boss/boss022/13/contest_garr.c"
+name = "Boss_DoNothing_800C19F8"
+
+[[kept]]
+file = "src/overlays/boss/boss022/13/contest_garr.c"
+name = "Boss_DoNothing_800C1A00"
+
+[[kept]]
+file = "src/overlays/boss/boss023/16/boss023_16.c"
+name = "Boss_DoNothing_800C1974"
+
+[[kept]]
+file = "src/overlays/boss/boss023/16/boss023_16.c"
+name = "Boss_DoNothing_800C197C"
+
+[[kept]]
+file = "src/overlays/boss/boss024/16/boss024_16.c"
+name = "Boss_DoNothing_800C18E0"
+
+[[kept]]
+file = "src/overlays/boss/boss024/16/boss024_16.c"
+name = "Boss_DoNothing_800C18E8"
+
+[[kept]]
+file = "src/overlays/boss/boss024/16/boss024_16.c"
+name = "Boss_DoNothing_800C19D0"
+
+[[kept]]
+file = "src/overlays/boss/boss024/16/boss024_16.c"
+name = "Boss_DoNothing_800C19D8"
+
+[[kept]]
+file = "src/overlays/boss/boss024/16/boss024_16.c"
+name = "Boss_DoNothing_800C19E0"
+
+[[kept]]
+file = "src/overlays/boss/boss024/16/boss024_16.h"
+name = "Boss_DoNothing_800C18E0"
+
+[[kept]]
+file = "src/overlays/boss/boss024/16/boss024_16.h"
+name = "Boss_DoNothing_800C18E8"
+
+[[kept]]
+file = "src/overlays/boss/boss024/16/boss024_16.h"
+name = "Boss_DoNothing_800C19D0"
+
+[[kept]]
+file = "src/overlays/boss/boss024/16/boss024_16.h"
+name = "Boss_DoNothing_800C19D8"
+
+[[kept]]
+file = "src/overlays/boss/boss024/16/boss024_16.h"
+name = "Boss_DoNothing_800C19E0"
+
+[[kept]]
+file = "src/overlays/boss/boss025/13/beyd_training_fights.c"
+name = "Boss_DoNothing_800C1D78"
+
+[[kept]]
+file = "src/overlays/boss/boss025/13/beyd_training_fights.c"
+name = "Boss_DoNothing_800C1D80"
+
+[[kept]]
+file = "src/overlays/boss/boss025/13/beyd_training_fights.c"
+name = "Boss_DoNothing_800C217C"
+
+[[kept]]
+file = "src/overlays/boss/boss028/16/boss028_16.c"
+name = "Boss_DoNothing_800C1A08"
+
+[[kept]]
+file = "src/overlays/boss/boss028/16/boss028_16.c"
+name = "Boss_DoNothing_800C1B30"
+
+[[kept]]
+file = "src/overlays/boss/boss028/16/boss028_16.c"
+name = "Boss_DoNothing_800C1B38"
+
+[[kept]]
+file = "src/overlays/boss/boss029/16/boss029_16.c"
+name = "Boss_DoNothing_800C18E0"
+
+[[kept]]
+file = "src/overlays/boss/boss029/16/boss029_16.c"
+name = "Boss_DoNothing_800C18E8"
+
+[[kept]]
+file = "src/overlays/boss/boss030/16/boss030_16.c"
+name = "Boss_DoNothing_800C18E0"
+
+[[kept]]
+file = "src/overlays/boss/boss030/16/boss030_16.c"
+name = "Boss_DoNothing_800C18E8"
+
+[[kept]]
+file = "src/overlays/boss/boss030/16/boss030_16.c"
+name = "Boss_DoNothing_800C19C4"
+
+[[kept]]
+file = "src/overlays/boss/boss030/16/boss030_16.c"
+name = "Boss_DoNothing_800C19CC"
+
+[[kept]]
+file = "src/overlays/boss/boss030/16/boss030_16.c"
+name = "Boss_DoNothing_800C19D4"
+
+[[kept]]
+file = "src/overlays/boss/boss030/16/boss030_16.h"
+name = "Boss_DoNothing_800C18E0"
+
+[[kept]]
+file = "src/overlays/boss/boss030/16/boss030_16.h"
+name = "Boss_DoNothing_800C18E8"
+
+[[kept]]
+file = "src/overlays/boss/boss031/13/boss031_13.c"
+name = "Boss_DoNothing_800C19B8"
+
+[[kept]]
+file = "src/overlays/boss/boss031/13/boss031_13.c"
+name = "Boss_DoNothing_800C19C0"
+
+[[kept]]
+file = "src/overlays/boss/boss032/16/boss032_16.c"
+name = "Boss_DoNothing_800C19B8"
+
+[[kept]]
+file = "src/overlays/boss/boss032/16/boss032_16.c"
+name = "Boss_DoNothing_800C19C0"
+
+[[kept]]
+file = "src/overlays/boss/boss033/16/boss033_16.c"
+name = "Boss_DoNothing_800C1D68"
+
+[[kept]]
+file = "src/overlays/boss/boss034/16/boss034_16.c"
+name = "Boss_DoNothing_800C1D98"
+
+[[kept]]
+file = "src/overlays/boss/boss034/16/boss034_16.c"
+name = "Boss_DoNothing_800C1DA8"
+
+[[kept]]
+file = "src/overlays/boss/boss034/16/boss034_16.c"
+name = "Boss_DoNothing_800C1E90"
+
+[[kept]]
+file = "src/overlays/boss/boss034/16/boss034_16.c"
+name = "Boss_DoNothing_800C1E98"
+
+[[kept]]
+file = "src/overlays/boss/boss034/16/boss034_16.c"
+name = "Boss_DoNothing_800C1EA0"
+
+[[kept]]
+file = "src/overlays/boss/boss034/16/boss034_16.h"
+name = "Boss_DoNothing_800C1E98"
+
+[[kept]]
+file = "src/overlays/boss/boss034/16/boss034_16.h"
+name = "Boss_DoNothing_800C1EA0"
+
+[[kept]]
+file = "src/overlays/boss/boss035/16/boss035_16.c"
+name = "Boss_DoNothing_800C18FC"
+
+[[kept]]
+file = "src/overlays/boss/boss035/16/boss035_16.c"
+name = "Boss_DoNothing_800C1A44"
+
+[[kept]]
+file = "src/overlays/boss/boss035/16/boss035_16.c"
+name = "Boss_DoNothing_800C1A4C"
+
+[[kept]]
+file = "src/overlays/boss/boss035/16/boss035_16.c"
+name = "Boss_DoNothing_800C1B34"
+
+[[kept]]
+file = "src/overlays/boss/boss035/16/boss035_16.c"
+name = "Boss_DoNothing_800C1B3C"
+
+[[kept]]
+file = "src/overlays/boss/boss035/16/boss035_16.c"
+name = "Boss_DoNothing_800C1B44"
+
+[[kept]]
+file = "src/overlays/boss/boss035/16/boss035_16.h"
+name = "Boss_DoNothing_800C18FC"
+
+[[kept]]
+file = "src/overlays/boss/boss036/16/boss036_16.c"
+name = "Boss_DoNothing_800C1B64"
+
+[[kept]]
+file = "src/overlays/boss/boss037/16/boss037_16.c"
+name = "Boss_DoNothing_800C18EC"
+
+[[kept]]
+file = "src/overlays/boss/boss037/16/boss037_16.c"
+name = "Boss_DoNothing_800C18F4"
+
+[[kept]]
+file = "src/overlays/boss/boss038/16/black_ship_ammonite.c"
+name = "Boss_DoNothing_800C192C"
+
+[[kept]]
+file = "src/overlays/boss/boss038/16/black_ship_ammonite.c"
+name = "Boss_DoNothing_800C1934"
+
+[[kept]]
+file = "src/overlays/boss/boss038/16/black_ship_ammonite.c"
+name = "Boss_DoNothing_800C1A1C"
+
+[[kept]]
+file = "src/overlays/boss/boss038/16/black_ship_ammonite.c"
+name = "Boss_DoNothing_800C1A24"
+
+[[kept]]
+file = "src/overlays/boss/boss038/16/black_ship_ammonite.c"
+name = "Boss_DoNothing_800C1A2C"
+
+[[kept]]
+file = "src/overlays/boss/boss040/16/boss040_16.c"
+name = "Boss_DoNothing_800C18EC"
+
+[[kept]]
+file = "src/overlays/boss/boss040/16/boss040_16.c"
+name = "Boss_DoNothing_800C18F4"
+
+[[kept]]
+file = "src/overlays/boss/boss040/16/boss040_16.c"
+name = "Boss_DoNothing_800C19DC"
+
+[[kept]]
+file = "src/overlays/boss/boss040/16/boss040_16.c"
+name = "Boss_DoNothing_800C19E4"
+
+[[kept]]
+file = "src/overlays/boss/boss040/16/boss040_16.c"
+name = "Boss_DoNothing_800C19EC"
+
+[[kept]]
+file = "src/overlays/boss/boss040/16/boss040_16.h"
+name = "Boss_DoNothing_800C18EC"
+
+[[kept]]
+file = "src/overlays/boss/boss040/16/boss040_16.h"
+name = "Boss_DoNothing_800C18F4"
+
+[[kept]]
+file = "src/overlays/boss/boss040/16/boss040_16.h"
+name = "Boss_DoNothing_800C19DC"
+
+[[kept]]
+file = "src/overlays/boss/boss040/16/boss040_16.h"
+name = "Boss_DoNothing_800C19EC"
+
+[[kept]]
+file = "src/overlays/boss/boss042/16/boss042_16.c"
+name = "Boss_DoNothing_800C18EC"
+
+[[kept]]
+file = "src/overlays/boss/boss042/16/boss042_16.c"
+name = "Boss_DoNothing_800C18F4"
+
+[[kept]]
+file = "src/overlays/boss/boss042/16/boss042_16.h"
+name = "Boss_DoNothing_800C18EC"
+
+[[kept]]
+file = "src/overlays/boss/boss042/16/boss042_16.h"
+name = "Boss_DoNothing_800C18F4"
+
+[[kept]]
+file = "src/overlays/boss/boss049/16/boss049_16.c"
+name = "Boss_DoNothing_800C18EC"
+
+[[kept]]
+file = "src/overlays/boss/boss049/16/boss049_16.c"
+name = "Boss_DoNothing_800C18F4"
+
+[[kept]]
+file = "src/overlays/boss/boss049/16/boss049_16.c"
+name = "Boss_DoNothing_800C19DC"
+
+[[kept]]
+file = "src/overlays/boss/boss049/16/boss049_16.c"
+name = "Boss_DoNothing_800C19E4"
+
+[[kept]]
+file = "src/overlays/boss/boss049/16/boss049_16.c"
+name = "Boss_DoNothing_800C19EC"
+
+[[kept]]
+file = "src/overlays/boss/boss049/16/boss049_16.h"
+name = "Boss_DoNothing_800C18EC"
+
+[[kept]]
+file = "src/overlays/boss/boss049/16/boss049_16.h"
+name = "Boss_DoNothing_800C18F4"
+
+[[kept]]
+file = "src/overlays/boss/boss049/16/boss049_16.h"
+name = "Boss_DoNothing_800C19DC"
+
+[[kept]]
+file = "src/overlays/boss/boss049/16/boss049_16.h"
+name = "Boss_DoNothing_800C19E4"
+
+[[kept]]
+file = "src/overlays/boss/boss049/16/boss049_16.h"
+name = "Boss_DoNothing_800C19EC"
+
+[[kept]]
+file = "src/overlays/boss/boss050/16/boss050_16.c"
+name = "Boss_DoNothing_800C18F0"
+
+[[kept]]
+file = "src/overlays/boss/boss050/16/boss050_16.c"
+name = "Boss_DoNothing_800C1900"
+
+[[kept]]
+file = "src/overlays/boss/boss051/16/boss051_16.c"
+name = "Boss_DoNothing_800C1984"
+
+[[kept]]
+file = "src/overlays/boss/boss051/16/boss051_16.c"
+name = "Boss_DoNothing_800C1A04"
+
+[[kept]]
+file = "src/overlays/boss/boss051/16/boss051_16.c"
+name = "Boss_DoNothing_800C1A0C"
+
+[[kept]]
+file = "src/overlays/boss/boss052/16/boss052_16.c"
+name = "Boss_DoNothing_800C19C4"
+
+[[kept]]
+file = "src/overlays/boss/boss054/16/boss054_16.c"
+name = "Boss_DoNothing_800C1920"
+
+[[kept]]
+file = "src/overlays/boss/boss054/16/boss054_16.c"
+name = "Boss_DoNothing_800C1928"
+
+[[kept]]
+file = "src/overlays/boss/boss055/16/boss055_16.c"
+name = "Boss_DoNothing_800C2330"
+
+[[kept]]
+file = "src/overlays/boss/boss055/16/boss055_16.c"
+name = "Boss_DoNothing_800C2338"
+
+[[kept]]
+file = "src/overlays/commu/commu00/00/commu00_00.h"
+name = "D_801F24FC_Data"
+
+[[kept]]
+file = "src/overlays/commu/commu00/00/fairy_events.c"
+name = "D_801F24FC_Data"
+
+[[kept]]
+file = "src/overlays/commu/commu00/00/fairy_jobs.c"
+name = "D_801F24FC_Data"
+
+[[kept]]
+file = "src/overlays/commu/commu00/00/fairy_village.c"
+name = "D_801F24FC_Data"
+
+[[kept]]
+file = "src/overlays/commu/commu00/00/fairy_village_rewards.c"
+name = "D_801EEC44_Data"
+
+[[kept]]
+file = "src/overlays/commu/commu00/00/fairy_village_tables.c"
+name = "D_801F24FC_Data"
+
+[[kept]]
+file = "src/overlays/commu/commu02/08/commu02_08.h"
+name = "FairyCasino_RestoreBGM_801D4840"
+
+[[kept]]
+file = "src/overlays/commu/commu02/08/commu02_08.h"
+name = "FairyCasino_StartBGM_801D35E0"
+
+[[kept]]
+file = "src/overlays/commu/commu02/08/commu02_08.h"
+name = "Fairy_EndCommuScene_801D7E30"
+
+[[kept]]
+file = "src/overlays/commu/commu02/08/fairy_casino.c"
+name = "FairyCasino_RestoreBGM_801D4840"
+
+[[kept]]
+file = "src/overlays/commu/commu02/08/fairy_casino.c"
+name = "FairyCasino_StartBGM_801D35E0"
+
+[[kept]]
+file = "src/overlays/commu/commu02/08/fairy_casino.c"
+name = "Fairy_EndCommuScene_801D7E30"
+
+[[kept]]
+file = "src/overlays/commu/commu02/08/overlay_data_2.c"
+name = "FairyCasino_RestoreBGM_801D4840"
+
+[[kept]]
+file = "src/overlays/commu/commu02/08/overlay_data_2.c"
+name = "FairyCasino_StartBGM_801D35E0"
+
+[[kept]]
+file = "src/overlays/commu/commu02/08/overlay_data_2.c"
+name = "Fairy_EndCommuScene_801D7E30"
+
+[[kept]]
+file = "src/overlays/menu/bate/00/bate_00.h"
+name = "Menu_StartFadeIn_801D20E8"
+
+[[kept]]
+file = "src/overlays/menu/bate/00/equip_windows.c"
+name = "Menu_StartFadeIn_801D20E8"
+
+[[kept]]
+file = "src/overlays/menu/bate/00/overlay_data_2.c"
+name = "Menu_StartFadeIn_801D20E8"
+
+[[kept]]
+file = "src/overlays/menu/shisu/00/shisu_00.h"
+name = "Menu_DoNothing_801D2DE4"
+
+[[kept]]
+file = "src/overlays/menu/shisu/00/shisu_00.h"
+name = "Menu_DoNothing_801D2FE0"
+
+[[kept]]
+file = "src/overlays/menu/shisu/00/shisu_step_handlers.c"
+name = "Menu_DoNothing_801D2DE4"
+
+[[kept]]
+file = "src/overlays/menu/shisu/00/shisu_step_handlers.c"
+name = "Menu_DoNothing_801D2FE0"
+
+[[kept]]
+file = "src/overlays/menu/shisu/00/shisu_toppings.c"
+name = "Menu_DoNothing_801D2DE4"
+
+[[kept]]
+file = "src/overlays/menu/shisu/00/shisu_toppings.c"
+name = "Menu_DoNothing_801D2FE0"
+
+[[kept]]
+file = "src/overlays/menu/shop/00/menu_ability_stock.c"
+name = "Menu_SwapBytes_801E1BB8"
+
+[[kept]]
+file = "src/overlays/menu/shop/00/menu_party_swap.c"
+name = "Menu_SwapBytes_801DF464"
+
+[[kept]]
+file = "src/overlays/menu/shop/00/shop_00.h"
+name = "UI_PanelSlideInTaskTop_801E2988"
+
+[[kept]]
+file = "src/overlays/menu/shop/00/shop_00.h"
+name = "UI_PanelSlideOutTask_801E2948"
+
+[[kept]]
+file = "src/overlays/menu/shop/00/shop_message_step_handlers.c"
+name = "UI_PanelSlideInTaskTop_801E2988"
+
+[[kept]]
+file = "src/overlays/menu/shop/00/shop_message_step_handlers.c"
+name = "UI_PanelSlideOutTask_801E2948"
+
+[[kept]]
+file = "src/overlays/menu/shop/00/shop_message_step_handlers.c"
+name = "unk_801E6004"
+
+[[kept]]
+file = "src/overlays/menu/shop/00/shop_panels.c"
+name = "UI_PanelSlideInTaskTop_801E2988"
+
+[[kept]]
+file = "src/overlays/menu/shop/00/shop_panels.c"
+name = "UI_PanelSlideOutTask_801E2948"
+
+[[kept]]
+file = "src/overlays/menu/start/08/menu_item_use.c"
+name = "Menu_Item_RestoreAP5_801E8B38"
+
+[[kept]]
+file = "src/overlays/menu/start/08/menu_start_items.c"
+name = "Menu_SwapBytes_801D6668"
+
+[[kept]]
+file = "src/overlays/menu/start/08/menu_start_panels.c"
+name = "UI_PanelSlideLeft_801EA900"
+
+[[kept]]
+file = "src/overlays/menu/start/08/menu_start_party.c"
+name = "Menu_DoNothing_801DB594"
+
+[[kept]]
+file = "src/overlays/menu/start/08/menu_start_party.c"
+name = "Menu_DoNothing_801DB59C"
+
+[[kept]]
+file = "src/overlays/menu/start/08/menu_start_party.c"
+name = "Menu_DoNothing_801DB5A4"
+
+[[kept]]
+file = "src/overlays/menu/start/08/menu_start_party.c"
+name = "Menu_SwapBytes_801DAC08"
+
+[[kept]]
+file = "src/overlays/menu/start/08/menu_start_skills.c"
+name = "Menu_SwapBytes_801D933C"
+
+[[kept]]
+file = "src/overlays/menu/start/08/new_game_characters.c"
+name = "Menu_DoNothing_801DB594"
+
+[[kept]]
+file = "src/overlays/menu/start/08/new_game_characters.c"
+name = "Menu_DoNothing_801DB59C"
+
+[[kept]]
+file = "src/overlays/menu/start/08/new_game_characters.c"
+name = "Menu_DoNothing_801DB5A4"
+
+[[kept]]
+file = "src/overlays/menu/start/08/new_game_characters.c"
+name = "Menu_Item_RestoreAP5_801E8B38"
+
+[[kept]]
+file = "src/overlays/menu/start/08/start_08.h"
+name = "Menu_DoNothing_801DB594"
+
+[[kept]]
+file = "src/overlays/menu/start/08/start_08.h"
+name = "Menu_DoNothing_801DB59C"
+
+[[kept]]
+file = "src/overlays/menu/start/08/start_08.h"
+name = "Menu_DoNothing_801DB5A4"
+
+[[kept]]
+file = "src/overlays/menu/start/08/start_08.h"
+name = "Menu_Item_RestoreAP5_801E8B38"
+
+[[kept]]
+file = "src/overlays/scenario/sce15ef1/00/sce15ef1_00.h"
+name = "Scene_ClearActor_801D369C"
+
+[[kept]]
+file = "src/overlays/scenario/sce15ef1/00/scenario15_dissolve_modes.c"
+name = "Scene_ClearActor_801D369C"
+
+[[kept]]
+file = "src/overlays/scenario/sce15ef1/00/shards_and_ring.c"
+name = "Scene_ClearActor_801D369C"
+
+[[kept]]
+file = "src/overlays/scenario/sce15ef3/00/sce15ef3_00.c"
+name = "Scene_ClearActor_801D1048"
+
+[[kept]]
+file = "src/overlays/scenario/sce15ef3/00/sce15ef3_00.c"
+name = "Scene_ClearActor_801D16BC"
+
+[[kept]]
+file = "src/overlays/scenario/scena00/00/scenario_triggers.c"
+name = "Scene_ModeIdle_801FC810"
+
+[[kept]]
+file = "src/overlays/scenario/scena00/00/scene_frame.c"
+name = "D_801FC980_Tables"
+
+[[kept]]
+file = "src/overlays/scenario/scena00/00/scene_frame.c"
+name = "Scene_ModeIdle_801F9BDC"
+
+[[kept]]
+file = "src/overlays/scenario/scena00/00/scene_frame.c"
+name = "Scene_UpdateActorMode_801F8748"
+
+[[kept]]
+file = "src/overlays/scenario/scena00/00/scene_frame.c"
+name = "Scene_UpdateActorStep_801F7440"
+
+[[kept]]
+file = "src/overlays/scenario/scena00/00/scene_frame.c"
+name = "Scene_UpdateActorStep_801F7A18"
+
+[[kept]]
+file = "src/overlays/scenario/scena01/00/bunyan_before_nue.c"
+name = "Scene_ModeIdle_801FA244"
+
+[[kept]]
+file = "src/overlays/scenario/scena01/00/farm.c"
+name = "Scene_ModeIdle_801FC890"
+
+[[kept]]
+file = "src/overlays/scenario/scena01/00/farm.c"
+name = "Scene_ModeIdle_801FCCF4"
+
+[[kept]]
+file = "src/overlays/scenario/scena01/00/overlay_data_2.c"
+name = "Scene_ModeIdle_801F986C"
+
+[[kept]]
+file = "src/overlays/scenario/scena01/00/overlay_data_2.c"
+name = "Scene_ModeIdle_801FA244"
+
+[[kept]]
+file = "src/overlays/scenario/scena01/00/overlay_data_2.c"
+name = "Scene_ModeIdle_801FC890"
+
+[[kept]]
+file = "src/overlays/scenario/scena01/00/overlay_data_2.c"
+name = "Scene_ModeIdle_801FCCF4"
+
+[[kept]]
+file = "src/overlays/scenario/scena01/00/overlay_data_2.c"
+name = "Scene_ModeIdle_801FD484"
+
+[[kept]]
+file = "src/overlays/scenario/scena01/00/scena01_00.h"
+name = "Scene_ModeIdle_801F986C"
+
+[[kept]]
+file = "src/overlays/scenario/scena01/00/scena01_00.h"
+name = "Scene_ModeIdle_801FA244"
+
+[[kept]]
+file = "src/overlays/scenario/scena01/00/scena01_00.h"
+name = "Scene_ModeIdle_801FC890"
+
+[[kept]]
+file = "src/overlays/scenario/scena01/00/scena01_00.h"
+name = "Scene_ModeIdle_801FCCF4"
+
+[[kept]]
+file = "src/overlays/scenario/scena01/00/scena01_00.h"
+name = "Scene_ModeIdle_801FD484"
+
+[[kept]]
+file = "src/overlays/scenario/scena01/00/scenario_triggers.c"
+name = "Scene_ModeIdle_801FD484"
+
+[[kept]]
+file = "src/overlays/scenario/scena01/00/scene_frame.c"
+name = "Scene_ModeIdle_801F986C"
+
+[[kept]]
+file = "src/overlays/scenario/scena02/00/balio_sunder.c"
+name = "Scene_ModeIdle_801FB0E8"
+
+[[kept]]
+file = "src/overlays/scenario/scena02/00/cedar_woods_bunyan.c"
+name = "Scene_ModeIdle_801FB2F8"
+
+[[kept]]
+file = "src/overlays/scenario/scena02/00/manor_courtyard.c"
+name = "Scene_ModeIdle_801F8068"
+
+[[kept]]
+file = "src/overlays/scenario/scena02/00/overlay_data.c"
+name = "Scene_ModeIdle_801F8068"
+
+[[kept]]
+file = "src/overlays/scenario/scena02/00/overlay_data.c"
+name = "Scene_ModeIdle_801FB0E8"
+
+[[kept]]
+file = "src/overlays/scenario/scena02/00/overlay_data.c"
+name = "Scene_ModeIdle_801FB2F8"
+
+[[kept]]
+file = "src/overlays/scenario/scena02/00/overlay_data.c"
+name = "Scene_ModeIdle_801FD0C4"
+
+[[kept]]
+file = "src/overlays/scenario/scena02/00/overlay_data.c"
+name = "Scene_ModeIdle_801FD15C"
+
+[[kept]]
+file = "src/overlays/scenario/scena02/00/overlay_data.c"
+name = "Scene_ModeIdle_801FD4E4"
+
+[[kept]]
+file = "src/overlays/scenario/scena02/00/scena02_00.h"
+name = "Scene_ModeIdle_801F8068"
+
+[[kept]]
+file = "src/overlays/scenario/scena02/00/scena02_00.h"
+name = "Scene_ModeIdle_801FB0E8"
+
+[[kept]]
+file = "src/overlays/scenario/scena02/00/scena02_00.h"
+name = "Scene_ModeIdle_801FB2F8"
+
+[[kept]]
+file = "src/overlays/scenario/scena02/00/scena02_00.h"
+name = "Scene_ModeIdle_801FD0C4"
+
+[[kept]]
+file = "src/overlays/scenario/scena02/00/scena02_00.h"
+name = "Scene_ModeIdle_801FD15C"
+
+[[kept]]
+file = "src/overlays/scenario/scena02/00/scena02_00.h"
+name = "Scene_ModeIdle_801FD4E4"
+
+[[kept]]
+file = "src/overlays/scenario/scena02/00/scena02_00.h"
+name = "Scene_TestPartyBandY_801FC5D0"
+
+[[kept]]
+file = "src/overlays/scenario/scena02/00/scena02_00.h"
+name = "Scene_TestPartyBehindX_801FC3B4"
+
+[[kept]]
+file = "src/overlays/scenario/scena02/00/scena02_00.h"
+name = "Scene_TestPartyNearX_801FC734"
+
+[[kept]]
+file = "src/overlays/scenario/scena02/00/scena02_00.h"
+name = "Scene_TestPartyNearY_801FC25C"
+
+[[kept]]
+file = "src/overlays/scenario/scena02/00/scena02_00.h"
+name = "Scene_TestPartyNearY_801FC46C"
+
+[[kept]]
+file = "src/overlays/scenario/scena02/00/scenario_triggers.c"
+name = "Scene_ModeIdle_801FD0C4"
+
+[[kept]]
+file = "src/overlays/scenario/scena02/00/scenario_triggers.c"
+name = "Scene_ModeIdle_801FD15C"
+
+[[kept]]
+file = "src/overlays/scenario/scena02/00/scenario_triggers.c"
+name = "Scene_ModeIdle_801FD4E4"
+
+[[kept]]
+file = "src/overlays/scenario/scena02/00/scenario_triggers.c"
+name = "Scene_TestPartyBandY_801FC5D0"
+
+[[kept]]
+file = "src/overlays/scenario/scena02/00/scenario_triggers.c"
+name = "Scene_TestPartyBehindX_801FC3B4"
+
+[[kept]]
+file = "src/overlays/scenario/scena02/00/scenario_triggers.c"
+name = "Scene_TestPartyNearX_801FC734"
+
+[[kept]]
+file = "src/overlays/scenario/scena02/00/scenario_triggers.c"
+name = "Scene_TestPartyNearY_801FC25C"
+
+[[kept]]
+file = "src/overlays/scenario/scena02/00/scenario_triggers.c"
+name = "Scene_TestPartyNearY_801FC46C"
+
+[[kept]]
+file = "src/overlays/scenario/scena02/00/scene_frame.c"
+name = "Scene_TestPartyBandY_801FC5D0"
+
+[[kept]]
+file = "src/overlays/scenario/scena02/00/scene_frame.c"
+name = "Scene_TestPartyBehindX_801FC3B4"
+
+[[kept]]
+file = "src/overlays/scenario/scena02/00/scene_frame.c"
+name = "Scene_TestPartyNearX_801FC734"
+
+[[kept]]
+file = "src/overlays/scenario/scena02/00/scene_frame.c"
+name = "Scene_TestPartyNearY_801FC25C"
+
+[[kept]]
+file = "src/overlays/scenario/scena02/00/scene_frame.c"
+name = "Scene_TestPartyNearY_801FC46C"
+
+[[kept]]
+file = "src/overlays/scenario/scena03/00/overlay_data_1.c"
+name = "Scene_ClearActor_801F85DC"
+
+[[kept]]
+file = "src/overlays/scenario/scena03/00/overlay_data_1.c"
+name = "Scene_ClearActor_801F88DC"
+
+[[kept]]
+file = "src/overlays/scenario/scena03/00/overlay_data_2.c"
+name = "Scene_ModeIdle_801FC688"
+
+[[kept]]
+file = "src/overlays/scenario/scena03/00/scena03_00.h"
+name = "Scene_ClearActor_801F85DC"
+
+[[kept]]
+file = "src/overlays/scenario/scena03/00/scena03_00.h"
+name = "Scene_ClearActor_801F88DC"
+
+[[kept]]
+file = "src/overlays/scenario/scena03/00/scena03_00.h"
+name = "Scene_ModeIdle_801FC688"
+
+[[kept]]
+file = "src/overlays/scenario/scena03/00/scenario_triggers.c"
+name = "Scene_ModeIdle_801FC688"
+
+[[kept]]
+file = "src/overlays/scenario/scena03/00/scene_frame.c"
+name = "Scene_ClearActor_801F85DC"
+
+[[kept]]
+file = "src/overlays/scenario/scena03/00/scene_frame.c"
+name = "Scene_ClearActor_801F88DC"
+
+[[kept]]
+file = "src/overlays/scenario/scena03/00/scene_frame.c"
+name = "Scene_UpdateActorMode_801F7A9C"
+
+[[kept]]
+file = "src/overlays/scenario/scena03/00/scene_frame.c"
+name = "Scene_UpdateActorMode_801F7DF0"
+
+[[kept]]
+file = "src/overlays/scenario/scena03/00/scene_frame.c"
+name = "Scene_UpdateActorMode_801F82E4"
+
+[[kept]]
+file = "src/overlays/scenario/scena03/00/scene_frame.c"
+name = "Scene_UpdateActorMode_801F844C"
+
+[[kept]]
+file = "src/overlays/scenario/scena03/00/scene_frame.c"
+name = "Scene_UpdateActorMode_801F85FC"
+
+[[kept]]
+file = "src/overlays/scenario/scena04/00/overlay_data.c"
+name = "Scene_ModeIdle_801FA178"
+
+[[kept]]
+file = "src/overlays/scenario/scena04/00/scena04_00.h"
+name = "Scene_ModeIdle_801FA178"
+
+[[kept]]
+file = "src/overlays/scenario/scena04/00/scenario_triggers.c"
+name = "Scene_ModeIdle_801FA178"
+
+[[kept]]
+file = "src/overlays/scenario/scena04/00/scene_frame.c"
+name = "Scene_ClearActor_801F7A64"
+
+[[kept]]
+file = "src/overlays/scenario/scena04/00/scene_frame.c"
+name = "Scene_UpdateActorMode_801F7A84"
+
+[[kept]]
+file = "src/overlays/scenario/scena05/00/2AE0.c"
+name = "Scene_ModeIdle_801F989C"
+
+[[kept]]
+file = "src/overlays/scenario/scena05/00/contest_outer.c"
+name = "Scene_ModeIdle_801F8554"
+
+[[kept]]
+file = "src/overlays/scenario/scena05/00/contest_outer.c"
+name = "Scene_ModeIdle_801F855C"
+
+[[kept]]
+file = "src/overlays/scenario/scena05/00/contest_outer.c"
+name = "Scene_ModeIdle_801F937C"
+
+[[kept]]
+file = "src/overlays/scenario/scena05/00/contest_outer.c"
+name = "Scene_ModeIdle_801F989C"
+
+[[kept]]
+file = "src/overlays/scenario/scena05/00/overlay_data_1.c"
+name = "Scene_ClearActor_801F7640"
+
+[[kept]]
+file = "src/overlays/scenario/scena05/00/overlay_data_2.c"
+name = "Scene_JoinNina_801FD49C"
+
+[[kept]]
+file = "src/overlays/scenario/scena05/00/overlay_data_2.c"
+name = "Scene_ModeIdle_801FCA98"
+
+[[kept]]
+file = "src/overlays/scenario/scena05/00/scena05_00.h"
+name = "Scene_ClearActor_801F7640"
+
+[[kept]]
+file = "src/overlays/scenario/scena05/00/scena05_00.h"
+name = "Scene_JoinNina_801FD49C"
+
+[[kept]]
+file = "src/overlays/scenario/scena05/00/scena05_00.h"
+name = "Scene_ModeIdle_801F8554"
+
+[[kept]]
+file = "src/overlays/scenario/scena05/00/scena05_00.h"
+name = "Scene_ModeIdle_801F855C"
+
+[[kept]]
+file = "src/overlays/scenario/scena05/00/scena05_00.h"
+name = "Scene_ModeIdle_801F989C"
+
+[[kept]]
+file = "src/overlays/scenario/scena05/00/scena05_00.h"
+name = "Scene_ModeIdle_801FCA98"
+
+[[kept]]
+file = "src/overlays/scenario/scena05/00/scenario_triggers.c"
+name = "Scene_JoinNina_801FD49C"
+
+[[kept]]
+file = "src/overlays/scenario/scena05/00/scenario_triggers.c"
+name = "Scene_ModeIdle_801FCA98"
+
+[[kept]]
+file = "src/overlays/scenario/scena05/00/scene_frame.c"
+name = "Scene_ClearActor_801F7640"
+
+[[kept]]
+file = "src/overlays/scenario/scena05/00/scene_frame.c"
+name = "Scene_ModeIdle_801F8554"
+
+[[kept]]
+file = "src/overlays/scenario/scena05/00/scene_frame.c"
+name = "Scene_ModeIdle_801F855C"
+
+[[kept]]
+file = "src/overlays/scenario/scena06/00/overlay_data_2.c"
+name = "Scene_JoinNina_801FE1D4"
+
+[[kept]]
+file = "src/overlays/scenario/scena06/00/overlay_data_2.c"
+name = "Scene_ModeIdle_801FCE10"
+
+[[kept]]
+file = "src/overlays/scenario/scena06/00/overlay_data_2.c"
+name = "Scene_ModeIdle_801FDE2C"
+
+[[kept]]
+file = "src/overlays/scenario/scena06/00/scena06_00.h"
+name = "Scene_JoinNina_801FE1D4"
+
+[[kept]]
+file = "src/overlays/scenario/scena06/00/scena06_00.h"
+name = "Scene_ModeIdle_801FCE10"
+
+[[kept]]
+file = "src/overlays/scenario/scena06/00/scena06_00.h"
+name = "Scene_ModeIdle_801FDE2C"
+
+[[kept]]
+file = "src/overlays/scenario/scena06/00/scenario_triggers.c"
+name = "Scene_JoinNina_801FE1D4"
+
+[[kept]]
+file = "src/overlays/scenario/scena06/00/scenario_triggers.c"
+name = "Scene_ModeIdle_801FCE10"
+
+[[kept]]
+file = "src/overlays/scenario/scena06/00/scenario_triggers.c"
+name = "Scene_ModeIdle_801FDE2C"
+
+[[kept]]
+file = "src/overlays/scenario/scena07/00/overlay_data_1.c"
+name = "Scene_ClearActor_801F81B4"
+
+[[kept]]
+file = "src/overlays/scenario/scena07/00/overlay_data_1.c"
+name = "Scene_UpdateActorStep_801F700C"
+
+[[kept]]
+file = "src/overlays/scenario/scena07/00/overlay_data_1.c"
+name = "Scene_UpdateActorStep_801F73C4"
+
+[[kept]]
+file = "src/overlays/scenario/scena07/00/overlay_data_1.c"
+name = "Scene_UpdateActorStep_801F75F4"
+
+[[kept]]
+file = "src/overlays/scenario/scena07/00/overlay_data_1.c"
+name = "Scene_UpdateActorStep_801F786C"
+
+[[kept]]
+file = "src/overlays/scenario/scena07/00/overlay_data_1.c"
+name = "Scene_UpdateActorStep_801F79EC"
+
+[[kept]]
+file = "src/overlays/scenario/scena07/00/overlay_data_1.c"
+name = "Scene_UpdateActorStep_801F7B9C"
+
+[[kept]]
+file = "src/overlays/scenario/scena07/00/overlay_data_1.c"
+name = "Scene_UpdateActorStep_801F7D28"
+
+[[kept]]
+file = "src/overlays/scenario/scena07/00/overlay_data_1.c"
+name = "Scene_UpdateActorStep_801F7E24"
+
+[[kept]]
+file = "src/overlays/scenario/scena07/00/scena07_00.h"
+name = "Scene_ClearActor_801F81B4"
+
+[[kept]]
+file = "src/overlays/scenario/scena07/00/scena07_00.h"
+name = "Scene_UpdateActorStep_801F700C"
+
+[[kept]]
+file = "src/overlays/scenario/scena07/00/scena07_00.h"
+name = "Scene_UpdateActorStep_801F73C4"
+
+[[kept]]
+file = "src/overlays/scenario/scena07/00/scena07_00.h"
+name = "Scene_UpdateActorStep_801F75F4"
+
+[[kept]]
+file = "src/overlays/scenario/scena07/00/scena07_00.h"
+name = "Scene_UpdateActorStep_801F786C"
+
+[[kept]]
+file = "src/overlays/scenario/scena07/00/scena07_00.h"
+name = "Scene_UpdateActorStep_801F79EC"
+
+[[kept]]
+file = "src/overlays/scenario/scena07/00/scena07_00.h"
+name = "Scene_UpdateActorStep_801F7B9C"
+
+[[kept]]
+file = "src/overlays/scenario/scena07/00/scena07_00.h"
+name = "Scene_UpdateActorStep_801F7D28"
+
+[[kept]]
+file = "src/overlays/scenario/scena07/00/scena07_00.h"
+name = "Scene_UpdateActorStep_801F7E24"
+
+[[kept]]
+file = "src/overlays/scenario/scena07/00/scene_frame.c"
+name = "Scene_ClearActor_801F81B4"
+
+[[kept]]
+file = "src/overlays/scenario/scena07/00/scene_frame.c"
+name = "Scene_UpdateActorStep_801F700C"
+
+[[kept]]
+file = "src/overlays/scenario/scena07/00/scene_frame.c"
+name = "Scene_UpdateActorStep_801F73C4"
+
+[[kept]]
+file = "src/overlays/scenario/scena07/00/scene_frame.c"
+name = "Scene_UpdateActorStep_801F75F4"
+
+[[kept]]
+file = "src/overlays/scenario/scena07/00/scene_frame.c"
+name = "Scene_UpdateActorStep_801F786C"
+
+[[kept]]
+file = "src/overlays/scenario/scena07/00/scene_frame.c"
+name = "Scene_UpdateActorStep_801F79EC"
+
+[[kept]]
+file = "src/overlays/scenario/scena07/00/scene_frame.c"
+name = "Scene_UpdateActorStep_801F7B9C"
+
+[[kept]]
+file = "src/overlays/scenario/scena07/00/scene_frame.c"
+name = "Scene_UpdateActorStep_801F7D28"
+
+[[kept]]
+file = "src/overlays/scenario/scena07/00/scene_frame.c"
+name = "Scene_UpdateActorStep_801F7E24"
+
+[[kept]]
+file = "src/overlays/scenario/scena08/00/overlay_data_1.c"
+name = "Scene_ClearActor_801F9F6C"
+
+[[kept]]
+file = "src/overlays/scenario/scena08/00/scena08_00.h"
+name = "Scene_ClearActor_801F9F6C"
+
+[[kept]]
+file = "src/overlays/scenario/scena08/00/scene_frame.c"
+name = "Scene_ClearActor_801F9F6C"
+
+[[kept]]
+file = "src/overlays/scenario/scena08/00/scene_frame.c"
+name = "Scene_UpdateActorMode_801F7928"
+
+[[kept]]
+file = "src/overlays/scenario/scena08/00/scene_frame.c"
+name = "Scene_UpdateActorMode_801F95D4"
+
+[[kept]]
+file = "src/overlays/scenario/scena08/00/scene_frame.c"
+name = "Scene_UpdateActorMode_801F986C"
+
+[[kept]]
+file = "src/overlays/scenario/scena08/00/scene_frame.c"
+name = "Scene_UpdateActorMode_801F9DBC"
+
+[[kept]]
+file = "src/overlays/scenario/scena09/00/overlay_data_2.c"
+name = "Scene_ModeIdle_801FC588"
+
+[[kept]]
+file = "src/overlays/scenario/scena09/00/overlay_data_2.c"
+name = "Scene_ModeIdle_801FC5DC"
+
+[[kept]]
+file = "src/overlays/scenario/scena09/00/overlay_data_2.c"
+name = "Scene_ModeIdle_801FC624"
+
+[[kept]]
+file = "src/overlays/scenario/scena09/00/overlay_data_2.c"
+name = "Scene_ModeIdle_801FC870"
+
+[[kept]]
+file = "src/overlays/scenario/scena09/00/scena09_00.h"
+name = "Scene_ModeIdle_801FC588"
+
+[[kept]]
+file = "src/overlays/scenario/scena09/00/scena09_00.h"
+name = "Scene_ModeIdle_801FC5DC"
+
+[[kept]]
+file = "src/overlays/scenario/scena09/00/scena09_00.h"
+name = "Scene_ModeIdle_801FC624"
+
+[[kept]]
+file = "src/overlays/scenario/scena09/00/scena09_00.h"
+name = "Scene_ModeIdle_801FC870"
+
+[[kept]]
+file = "src/overlays/scenario/scena09/00/scenario_triggers.c"
+name = "Scene_ModeIdle_801FC588"
+
+[[kept]]
+file = "src/overlays/scenario/scena09/00/scenario_triggers.c"
+name = "Scene_ModeIdle_801FC5DC"
+
+[[kept]]
+file = "src/overlays/scenario/scena09/00/scenario_triggers.c"
+name = "Scene_ModeIdle_801FC624"
+
+[[kept]]
+file = "src/overlays/scenario/scena09/00/scenario_triggers.c"
+name = "Scene_ModeIdle_801FC870"
+
+[[kept]]
+file = "src/overlays/scenario/scena11/00/overlay_data.c"
+name = "Scene_JoinAdultNinaMomo_801FAC48"
+
+[[kept]]
+file = "src/overlays/scenario/scena11/00/overlay_data.c"
+name = "Scene_JoinMomo_801FACD8"
+
+[[kept]]
+file = "src/overlays/scenario/scena11/00/overlay_data.c"
+name = "Scene_ModeIdle_801FA5F8"
+
+[[kept]]
+file = "src/overlays/scenario/scena11/00/parch.c"
+name = "Scene_ModeIdle_801F917C"
+
+[[kept]]
+file = "src/overlays/scenario/scena11/00/scena11_00.h"
+name = "Scene_JoinAdultNinaMomo_801FAC48"
+
+[[kept]]
+file = "src/overlays/scenario/scena11/00/scena11_00.h"
+name = "Scene_JoinMomo_801FACD8"
+
+[[kept]]
+file = "src/overlays/scenario/scena11/00/scena11_00.h"
+name = "Scene_ModeIdle_801F917C"
+
+[[kept]]
+file = "src/overlays/scenario/scena11/00/scena11_00.h"
+name = "Scene_ModeIdle_801FA5F8"
+
+[[kept]]
+file = "src/overlays/scenario/scena11/00/scenario_triggers.c"
+name = "Scene_JoinAdultNinaMomo_801FAC48"
+
+[[kept]]
+file = "src/overlays/scenario/scena11/00/scenario_triggers.c"
+name = "Scene_JoinMomo_801FACD8"
+
+[[kept]]
+file = "src/overlays/scenario/scena11/00/scenario_triggers.c"
+name = "Scene_ModeIdle_801FA5F8"
+
+[[kept]]
+file = "src/overlays/scenario/scena11/00/scene_frame.c"
+name = "Scene_ModeIdle_801F917C"
+
+[[kept]]
+file = "src/overlays/scenario/scena12/00/overlay_data.c"
+name = "Scene_JoinAdultNinaMomo_801FCEB4"
+
+[[kept]]
+file = "src/overlays/scenario/scena12/00/overlay_data.c"
+name = "Scene_JoinMomo_801FCF44"
+
+[[kept]]
+file = "src/overlays/scenario/scena12/00/overlay_data.c"
+name = "Scene_ModeIdle_801FC5B4"
+
+[[kept]]
+file = "src/overlays/scenario/scena12/00/overlay_data.c"
+name = "Scene_ModeIdle_801FC5BC"
+
+[[kept]]
+file = "src/overlays/scenario/scena12/00/overlay_data.c"
+name = "Scene_ModeIdle_801FC5C4"
+
+[[kept]]
+file = "src/overlays/scenario/scena12/00/overlay_data.c"
+name = "Scene_ModeIdle_801FC5CC"
+
+[[kept]]
+file = "src/overlays/scenario/scena12/00/overlay_data.c"
+name = "Scene_ModeIdle_801FC5D4"
+
+[[kept]]
+file = "src/overlays/scenario/scena12/00/overlay_data.c"
+name = "Scene_ModeIdle_801FC5DC"
+
+[[kept]]
+file = "src/overlays/scenario/scena12/00/overlay_data.c"
+name = "Scene_ModeIdle_801FC630"
+
+[[kept]]
+file = "src/overlays/scenario/scena12/00/overlay_data.c"
+name = "Scene_ModeIdle_801FC638"
+
+[[kept]]
+file = "src/overlays/scenario/scena12/00/scena12_00.h"
+name = "Scene_JoinAdultNinaMomo_801FCEB4"
+
+[[kept]]
+file = "src/overlays/scenario/scena12/00/scena12_00.h"
+name = "Scene_JoinMomo_801FCF44"
+
+[[kept]]
+file = "src/overlays/scenario/scena12/00/scena12_00.h"
+name = "Scene_ModeIdle_801F89FC"
+
+[[kept]]
+file = "src/overlays/scenario/scena12/00/scena12_00.h"
+name = "Scene_ModeIdle_801FC5B4"
+
+[[kept]]
+file = "src/overlays/scenario/scena12/00/scena12_00.h"
+name = "Scene_ModeIdle_801FC5BC"
+
+[[kept]]
+file = "src/overlays/scenario/scena12/00/scena12_00.h"
+name = "Scene_ModeIdle_801FC5C4"
+
+[[kept]]
+file = "src/overlays/scenario/scena12/00/scena12_00.h"
+name = "Scene_ModeIdle_801FC5CC"
+
+[[kept]]
+file = "src/overlays/scenario/scena12/00/scena12_00.h"
+name = "Scene_ModeIdle_801FC5D4"
+
+[[kept]]
+file = "src/overlays/scenario/scena12/00/scena12_00.h"
+name = "Scene_ModeIdle_801FC5DC"
+
+[[kept]]
+file = "src/overlays/scenario/scena12/00/scena12_00.h"
+name = "Scene_ModeIdle_801FC630"
+
+[[kept]]
+file = "src/overlays/scenario/scena12/00/scena12_00.h"
+name = "Scene_ModeIdle_801FC638"
+
+[[kept]]
+file = "src/overlays/scenario/scena12/00/scena12_00.h"
+name = "Scene_RunActorStep_801F73CC"
+
+[[kept]]
+file = "src/overlays/scenario/scena12/00/scena12_00.h"
+name = "Scene_StartScript_801F7518"
+
+[[kept]]
+file = "src/overlays/scenario/scena12/00/scena12_00.h"
+name = "Scene_StepCounter_801F7410"
+
+[[kept]]
+file = "src/overlays/scenario/scena12/00/scenario_triggers.c"
+name = "Scene_JoinAdultNinaMomo_801FCEB4"
+
+[[kept]]
+file = "src/overlays/scenario/scena12/00/scenario_triggers.c"
+name = "Scene_JoinMomo_801FCF44"
+
+[[kept]]
+file = "src/overlays/scenario/scena12/00/scenario_triggers.c"
+name = "Scene_ModeIdle_801FC5B4"
+
+[[kept]]
+file = "src/overlays/scenario/scena12/00/scenario_triggers.c"
+name = "Scene_ModeIdle_801FC5BC"
+
+[[kept]]
+file = "src/overlays/scenario/scena12/00/scenario_triggers.c"
+name = "Scene_ModeIdle_801FC5C4"
+
+[[kept]]
+file = "src/overlays/scenario/scena12/00/scenario_triggers.c"
+name = "Scene_ModeIdle_801FC5CC"
+
+[[kept]]
+file = "src/overlays/scenario/scena12/00/scenario_triggers.c"
+name = "Scene_ModeIdle_801FC5D4"
+
+[[kept]]
+file = "src/overlays/scenario/scena12/00/scenario_triggers.c"
+name = "Scene_ModeIdle_801FC5DC"
+
+[[kept]]
+file = "src/overlays/scenario/scena12/00/scenario_triggers.c"
+name = "Scene_ModeIdle_801FC630"
+
+[[kept]]
+file = "src/overlays/scenario/scena12/00/scenario_triggers.c"
+name = "Scene_ModeIdle_801FC638"
+
+[[kept]]
+file = "src/overlays/scenario/scena12/00/scene_actor_mode_handlers.c"
+name = "Scene_ModeIdle_801F89FC"
+
+[[kept]]
+file = "src/overlays/scenario/scena12/00/scene_actor_mode_handlers.c"
+name = "Scene_RunActorStep_801F73CC"
+
+[[kept]]
+file = "src/overlays/scenario/scena12/00/scene_actor_mode_handlers.c"
+name = "Scene_StartScript_801F7518"
+
+[[kept]]
+file = "src/overlays/scenario/scena12/00/scene_actor_mode_handlers.c"
+name = "Scene_StepCounter_801F7410"
+
+[[kept]]
+file = "src/overlays/scenario/scena12/00/scene_frame.c"
+name = "Scene_ModeIdle_801F89FC"
+
+[[kept]]
+file = "src/overlays/scenario/scena12/00/scene_frame.c"
+name = "Scene_RunActorStep_801F73CC"
+
+[[kept]]
+file = "src/overlays/scenario/scena12/00/scene_frame.c"
+name = "Scene_StartScript_801F7518"
+
+[[kept]]
+file = "src/overlays/scenario/scena12/00/scene_frame.c"
+name = "Scene_StepCounter_801F7410"
+
+[[kept]]
+file = "src/overlays/scenario/scena13/00/overlay_data.c"
+name = "Scene_ModeIdle_801FBEE8"
+
+[[kept]]
+file = "src/overlays/scenario/scena13/00/scena13_00.h"
+name = "Scene_ModeIdle_801FBEE8"
+
+[[kept]]
+file = "src/overlays/scenario/scena13/00/scenario_triggers.c"
+name = "Scene_ModeIdle_801FBEE8"
+
+[[kept]]
+file = "src/overlays/scenario/scena13/00/scene_frame.c"
+name = "Scene_UpdateActorMode_801F75F8"
+
+[[kept]]
+file = "src/overlays/scenario/scena14/00/scena14_00.h"
+name = "Scene_ModeIdle_801FB374"
+
+[[kept]]
+file = "src/overlays/scenario/scena14/00/scenario_triggers.c"
+name = "Scene_ModeIdle_801FB374"
+
+[[kept]]
+file = "src/overlays/scenario/scena14/00/scene_frame.c"
+name = "Scene_ModeIdle_801FB374"
+
+[[kept]]
+file = "src/overlays/scenario/scena15/00/overlay_data_2.c"
+name = "Scene_ModeIdle_801FE574"
+
+[[kept]]
+file = "src/overlays/scenario/scena15/00/scena15_00.h"
+name = "Scene_ModeIdle_801FE574"
+
+[[kept]]
+file = "src/overlays/scenario/scena15/00/scenario_triggers.c"
+name = "Scene_ModeIdle_801FE574"
+
+[[kept]]
+file = "src/overlays/scenario/scena15/00/scene_frame.c"
+name = "Scene_ModeIdle_801F79BC"
+
+[[kept]]
+file = "src/overlays/scenario/scena15/00/scene_frame.c"
+name = "Scene_UpdateActorMode_801F7AA8"
+
+[[kept]]
+file = "src/overlays/scenario/scena15/00/scene_frame.c"
+name = "Scene_UpdateActorMode_801F8488"
+
+[[kept]]
+file = "src/overlays/scenario/scena15/00/scene_frame.c"
+name = "Scene_UpdateActorMode_801F87B4"
+
+[[kept]]
+file = "src/overlays/scenario/scena15/00/scene_frame.c"
+name = "Scene_UpdateActorMode_801F8A5C"
+
+[[kept]]
+file = "src/overlays/scenario/scena16/00/scena16_00.h"
+name = "SCENA16_D_80010004"
+
+[[kept]]
+file = "src/overlays/scenario/scena16/00/scena16_00.h"
+name = "SCENA16_D_80010006"
+
+[[kept]]
+file = "src/overlays/scenario/scena16/00/scena16_00.h"
+name = "SCENA16_D_80010008"
+
+[[kept]]
+file = "src/overlays/scenario/scena16/00/scena16_00.h"
+name = "SCENA16_D_80010020"
+
+[[kept]]
+file = "src/overlays/scenario/scena16/00/scena16_00.h"
+name = "SCENA16_D_80010022"
+
+[[kept]]
+file = "src/overlays/scenario/scena16/00/scena16_00.h"
+name = "SCENA16_D_80143C30"
+
+[[kept]]
+file = "src/overlays/scenario/scena16/00/scena16_00.h"
+name = "SCENA16_D_80143F03"
+
+[[kept]]
+file = "src/overlays/scenario/scena16/00/scena16_00.h"
+name = "SCENA16_D_80143F1D"
+
+[[kept]]
+file = "src/overlays/scenario/scena16/00/scena16_00.h"
+name = "SCENA16_D_80143F80"
+
+[[kept]]
+file = "src/overlays/scenario/scena16/00/scena16_00.h"
+name = "SCENA16_D_80145988"
+
+[[kept]]
+file = "src/overlays/scenario/scena16/00/scena16_00.h"
+name = "SCENA16_D_80145EC4"
+
+[[kept]]
+file = "src/overlays/scenario/scena16/00/scena16_00.h"
+name = "SCENA16_D_80145EC8"
+
+[[kept]]
+file = "src/overlays/scenario/scena16/00/scena16_00.h"
+name = "SCENA16_D_80146258"
+
+[[kept]]
+file = "src/overlays/scenario/scena16/00/scena16_00.h"
+name = "SCENA16_D_80149308"
+
+[[kept]]
+file = "src/overlays/scenario/scena16/00/scena16_00.h"
+name = "SCENA16_D_8014930C"
+
+[[kept]]
+file = "src/overlays/scenario/scena16/00/scena16_00.h"
+name = "SCENA16_D_80149314"
+
+[[kept]]
+file = "src/overlays/scenario/scena16/00/scena16_00.h"
+name = "SCENA16_D_80149322"
+
+[[kept]]
+file = "src/overlays/scenario/scena16/00/scena16_00.h"
+name = "SCENA16_D_8014932C"
+
+[[kept]]
+file = "src/overlays/scenario/scena16/00/scene_setup.c"
+name = "SCENA16_D_80010004"
+
+[[kept]]
+file = "src/overlays/scenario/scena16/00/scene_setup.c"
+name = "SCENA16_D_80010006"
+
+[[kept]]
+file = "src/overlays/scenario/scena16/00/scene_setup.c"
+name = "SCENA16_D_80010008"
+
+[[kept]]
+file = "src/overlays/scenario/scena16/00/scene_setup.c"
+name = "SCENA16_D_80010020"
+
+[[kept]]
+file = "src/overlays/scenario/scena16/00/scene_setup.c"
+name = "SCENA16_D_80010022"
+
+[[kept]]
+file = "src/overlays/scenario/scena16/00/scene_setup.c"
+name = "SCENA16_D_80143C30"
+
+[[kept]]
+file = "src/overlays/scenario/scena16/00/scene_setup.c"
+name = "SCENA16_D_80143F1D"
+
+[[kept]]
+file = "src/overlays/scenario/scena16/00/scene_setup.c"
+name = "SCENA16_D_80143F80"
+
+[[kept]]
+file = "src/overlays/scenario/scena16/00/scene_setup.c"
+name = "SCENA16_D_80145988"
+
+[[kept]]
+file = "src/overlays/scenario/scena16/00/scene_setup.c"
+name = "SCENA16_D_80145EC4"
+
+[[kept]]
+file = "src/overlays/scenario/scena16/00/scene_setup.c"
+name = "SCENA16_D_80145EC8"
+
+[[kept]]
+file = "src/overlays/scenario/scena16/00/scene_setup.c"
+name = "SCENA16_D_80146258"
+
+[[kept]]
+file = "src/overlays/scenario/scena16/00/scene_setup.c"
+name = "SCENA16_D_80149308"
+
+[[kept]]
+file = "src/overlays/scenario/scena16/00/scene_setup.c"
+name = "SCENA16_D_8014930C"
+
+[[kept]]
+file = "src/overlays/scenario/scena16/00/scene_setup.c"
+name = "SCENA16_D_80149314"
+
+[[kept]]
+file = "src/overlays/scenario/scena16/00/scene_setup.c"
+name = "SCENA16_D_80149322"
+
+[[kept]]
+file = "src/overlays/scenario/scena16/00/scene_setup.c"
+name = "SCENA16_D_8014932C"
+
+[[kept]]
+file = "src/overlays/scenario/scena16/00/scene_setup.c"
+name = "Scene_ModeIdle_801F7180"
+
+[[kept]]
+file = "src/overlays/scenario/scena16/00/scene_setup.c"
+name = "Scene_ModeIdle_801F8530"
+
+[[kept]]
+file = "src/overlays/scenario/scena17/00/scena17_00.c"
+name = "Scene_ModeIdle_801F78D8"
+
+[[kept]]
+file = "src/overlays/scenario/scena17/00/scena17_00.c"
+name = "Scene_ModeIdle_801F9720"
+
+[[kept]]
+file = "src/overlays/scenario/scena17/00/scena17_00.h"
+name = "Scene_ModeIdle_801F78D8"
+
+[[kept]]
+file = "src/overlays/scenario/scena17/00/scena17_00.h"
+name = "Scene_ModeIdle_801F9720"
+
+[[kept]]
+file = "src/overlays/scenario/scena17/00/scene_ending_start_handlers.c"
+name = "Scene_ModeIdle_801F78D8"
+
+[[kept]]
+file = "src/overlays/scenario/scena17/00/scene_save_menu_handlers.c"
+name = "Scene_ModeIdle_801F9720"
+
+[[kept]]
+file = "src/overlays/scenario/scena18/00/overlay_data_3.c"
+name = "Scene_ModeIdle_801F6CEC"
+
+[[kept]]
+file = "src/overlays/scenario/scena18/00/overlay_data_3.c"
+name = "Scene_ModeIdle_801F6D50"
+
+[[kept]]
+file = "src/overlays/scenario/scena18/00/scena18_00.c"
+name = "Scene_ModeIdle_801F6CEC"
+
+[[kept]]
+file = "src/overlays/scenario/scena18/00/scena18_00.c"
+name = "Scene_ModeIdle_801F6D50"
+
+[[kept]]
+file = "src/overlays/scenario/scena18/00/scena18_00.h"
+name = "Scene_ModeIdle_801F6CEC"
+
+[[kept]]
+file = "src/overlays/scenario/scena18/00/scena18_00.h"
+name = "Scene_ModeIdle_801F6D50"
+
+[[kept]]
+file = "src/overlays/scenario/scena19/00/overlay_data_3.c"
+name = "Scene_ModeIdle_801F6D50"
+
+[[kept]]
+file = "src/overlays/scenario/scena19/00/overlay_data_3.c"
+name = "Scene_ModeIdle_801F6DB4"
+
+[[kept]]
+file = "src/overlays/scenario/scena19/00/scena19_00.c"
+name = "Scene_ModeIdle_801F6D50"
+
+[[kept]]
+file = "src/overlays/scenario/scena19/00/scena19_00.c"
+name = "Scene_ModeIdle_801F6DB4"
+
+[[kept]]
+file = "src/overlays/scenario/scena19/00/scena19_00.h"
+name = "Scene_ModeIdle_801F6D50"
+
+[[kept]]
+file = "src/overlays/scenario/scena19/00/scena19_00.h"
+name = "Scene_ModeIdle_801F6DB4"

@@ -95,7 +95,7 @@ MATCH void Scene_InitDropTrail(void) {
     for (i = 0; i < 16; i++) {
         actor->vel.z += 8388608;
         actor->pos.x.fixed += TO_COORD(1);
-        actor->pos.y.fixed += 0; /* FAKE: retail reloads and stores y with no change. */
+        FAKE_SCHED_NOOP(actor->pos.y.fixed += 0); /* FAKE: retail reloads and stores y with no change. */
         actor->pos.z.fixed += actor->vel.z;
     }
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 2));
@@ -108,7 +108,7 @@ MATCH void Scene_TrailDropStep(void) {
     Area_TrailUpdate(SCENA07_TRAIL);
     Area_TrailDraw(SCENA07_TRAIL);
     SELF(Actor)->pos.x.fixed -= TO_COORD(1);
-    SELF(Actor)->pos.y.fixed += 0; /* FAKE: retail reloads and stores y with no change. */
+    FAKE_SCHED_NOOP(SELF(Actor)->pos.y.fixed += 0); /* FAKE: retail reloads and stores y with no change. */
     SELF(Actor)->pos.z.fixed += SELF(Actor)->vel.z;
     if (SELF(Actor)->vel.z != 0) {
         SELF(Actor)->vel.z += TO_COORD(128);

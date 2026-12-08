@@ -27,16 +27,16 @@ MATCH static void func_801F2CB0(s32 timer) {
         POLY_G4 outer_band;
     } SpiralSlice;
 
-    register SpiralSlice* slice;
-    s32                   mode;
-    s32                   i;
-    s32                   angle;
-    s32                   next_angle;
+    SpiralSlice* slice;
+    s32          mode;
+    s32          i;
+    s32          angle;
+    s32          next_angle;
     /* FAKE: The outer angle needs s1 to preserve the retail loop's saved-register allocation. */
     FAKE_REG(s32, outer_angle, "s1");
-    register s32 rim_y;
-    s32          shade;
-    s32          color;
+    s32 rim_y;
+    s32 shade;
+    s32 color;
 
     if ((g_AreaDrawFlags & AREA_DRAW_CELL_LAYERS) == 0) {
         return;

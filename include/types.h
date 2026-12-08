@@ -28,8 +28,11 @@
     DECOMP_STATIC_ASSERT(DECOMP_JOIN(type, DECOMP_JOIN(_offset_, member)),   \
                          DECOMP_OFFSETOF(type, member) == (expected_offset))
 #else
+#ifndef ASSERT_SIZE
 #define ASSERT_SIZE(type, expected_size) DECOMP_STATIC_ASSERT(type, 1)
+#endif
 
+#ifndef DECOMP_OFFSETOF
 #ifdef offsetof
 #define DECOMP_OFFSETOF(type, member) offsetof(type, member)
 #elif defined(__GNUC__) || defined(__clang__)
@@ -37,20 +40,28 @@
 #else
 #define DECOMP_OFFSETOF(type, member) ((size_t)&((type*)0)->member)
 #endif
+#endif
 
+#ifndef ASSERT_OFFSET
 #define ASSERT_OFFSET(type, member, expected_offset)                          \
     DECOMP_STATIC_ASSERT(DECOMP_JOIN(type, DECOMP_JOIN(_offset_, member)), 1)
 #endif
+#endif
 
 /* PsyQ has no boolean type; the game returns flags as an int. C23 and C++ define bool,
- * true and false themselves, so this is only for older C. */
+ * true and false themselves, and C99+ host builds use <stdbool.h>. */
 #if !defined(__cplusplus) && (!defined(__STDC_VERSION__) || __STDC_VERSION__ < 202311L)
+#if !(defined(TARGET_PSX) && TARGET_PSX) && !(!defined(TARGET_PSX) && defined(MATCHING) && MATCHING) && \
+    !defined(__mips__) && defined(__STDC_VERSION__) && __STDC_VERSION__ >= 199901L
+#include <stdbool.h>
+#elif !defined(__bool_true_false_are_defined) && !defined(bool)
 enum {
     false,
     true
 };
 
 typedef signed int bool;
+#endif
 #endif
 
 /* clang-format off */
@@ -68,7 +79,10 @@ typedef unsigned long long u64;
 
 typedef signed long        sptr;
 typedef unsigned long      uptr;
-#elif defined(__INT8_TYPE__) && defined(__UINTPTR_TYPE__)
+#elif defined(DECOMP_TYPES_HEADER)
+#include DECOMP_TYPES_HEADER
+#elif !defined(DECOMP_CUSTOM_TYPES)
+#if defined(__INT8_TYPE__) && defined(__UINTPTR_TYPE__)
 /* GCC and Clang predefine exact-width types without pulling in glibc <stdint.h> / <gnu/stubs-32.h>. */
 typedef __INT8_TYPE__      s8;
 typedef __INT16_TYPE__     s16;
@@ -97,6 +111,7 @@ typedef uint64_t           u64;
 
 typedef intptr_t           sptr;
 typedef uintptr_t          uptr;
+#endif
 #endif
 
 typedef float              f32;

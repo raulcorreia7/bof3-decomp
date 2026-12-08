@@ -1,5 +1,5 @@
 ["emi/world03/area135/14"]
-D_801448EE = { addr = 0x801448EE, type = "s16", size = 0x2, source = "The countdown used by the area scene event.", alias = true }
+D_801448EE = { addr = 0x801448EE, type = "s16", size = 0x2, alias = true, source = "The countdown used by the area scene event." }
 UI_WindowDrawPanelBox = { addr = 0x80159B9C, type = "func", source = "Draws a window panel box at x, y of w by h tiles: a dark translucent tile, the window texture in the current style over it, a grey outline and a darker line outside each edge. The resident image owns the body." }
 UI_WindowDrawBoxOutline = { addr = 0x80159FA0, type = "func", source = "Draws the grey outline of the box at x, y of width by height: a closed line strip one pixel outside it, then its left edge again as a line. The resident image owns the body." }
 g_AreaModuleId = { addr = 0x801F2C00, source = "the EMI module id word every area image starts with, as the named area images" }

@@ -572,13 +572,13 @@ MATCH static s32 Scene_MountMyrnegBegin(s32 entry_x, s32 entry_y) {
             if (((entry_x >> 0x10) - 2) < 3U) {
                 if (entry_y == TO_COORD(6)) {
                     state = 2;
-                    goto block_9;
+                    goto next_step;
                 }
             }
         } else if ((SYS_TestFlag(g_SceneFlags, 0) != 0) && (((entry_x >> 0x10) - 3) < 2U)) {
             if (entry_y == TO_COORD(4)) {
                 state = 1;
-            block_9:
+            next_step:
                 g_ScenarioState.step = state;
             }
         }
@@ -624,22 +624,22 @@ MATCH static s8 Scene_EygnockRoadBegin(s32 entry_x, s32 entry_y) {
     if (SYS_TestFlag(g_SceneFlags, 24) == 0) {
         if (entry_x == TO_COORD(58) + COORD_HALF) {
             if (((entry_y >> 0x10) - 60) >= 2U) {
-                goto block_4;
+                goto next_step;
             }
             g_ScenarioState.step     = 5;
             g_ScenarioState.sub_step = 0;
             return Scene_ShowMessage(MSG_SCENA03_018);
         }
-    block_4:
+    next_step:
         if (entry_y == TO_COORD(2) + COORD_HALF) {
             if (((entry_x >> 0x10) - 31) >= 2U) {
-                goto block_7;
+                goto after_check;
             }
             g_ScenarioState.step     = 5;
             g_ScenarioState.sub_step = 0;
             return Scene_ShowMessage(MSG_SCENA03_018);
         }
-    block_7:
+    after_check:
         if (entry_y == TO_COORD(76) + COORD_HALF) {
             if (((entry_x >> 0x10) - 31) < 2U) {
                 g_ScenarioState.step     = 5;

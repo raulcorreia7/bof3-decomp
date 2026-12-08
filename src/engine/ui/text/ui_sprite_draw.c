@@ -41,7 +41,7 @@ MATCH void UI_SpriteDrawRun(s16 base_x, s16 base_y, const SpriteRunPart* run, u8
     s16 y;
     u16 shift;
     u8  id;
-    int tpage;
+    s32 tpage;
 
     tpage = 832;
     if (!(flags & 0x1)) {
