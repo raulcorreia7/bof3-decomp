@@ -27,9 +27,9 @@ s32 LZ77_DecodeStep(void) {
     u32               len;
 
     ctx   = D_800327A0;
-    dest  = PSX_UNPACK_PTR(u8, ctx->dest);
-    src   = PSX_UNPACK_PTR(u8, ctx->src);
-    limit = PSX_UNPACK_PTR(u8, ctx->limit);
+    dest  = PSX_UNPACK_ADDR(u8, ctx->dest);
+    src   = PSX_UNPACK_ADDR(u8, ctx->src);
+    limit = PSX_UNPACK_ADDR(u8, ctx->limit);
 
     switch (ctx->state) {
         case LZ77_DECODER_MATCH_OFFSET:
@@ -46,7 +46,7 @@ s32 LZ77_DecodeStep(void) {
             goto window_check;
         case LZ77_DECODER_MATCH_LENGTH:
             src   = SP_PTR(u8, 0);
-            match = PSX_UNPACK_PTR(u8, ctx->src);
+            match = PSX_UNPACK_ADDR(u8, ctx->src);
             len   = 15 + *src++;
             goto copy_match; /* resume with the long match length */
         case LZ77_DECODER_LITERAL_LENGTH:
@@ -61,7 +61,7 @@ main_loop:
     ctrl = *src++;
     if ((ctrl & LZ77_CONTROL_LITERAL_FLAG) != 0) {
         if (ctrl == LZ77_CONTROL_END) {
-            ctx->dest  = PSX_PACK_PTR(dest);
+            ctx->dest  = PSX_PACK_ADDR(dest);
             ctx->state = LZ77_DECODER_MAIN;
             return 15;
         }
@@ -69,7 +69,7 @@ main_loop:
         len = 0x20 - (ctrl & LZ77_CONTROL_LITERAL_LENGTH_MASK);
         if (len == 16) {
             if (src == limit) {
-                ctx->dest  = PSX_PACK_PTR(dest);
+                ctx->dest  = PSX_PACK_ADDR(dest);
                 ctx->state = LZ77_DECODER_LITERAL_LENGTH;
                 return 0;
             }
@@ -80,7 +80,7 @@ main_loop:
 
     if (src == limit) {
         ctx->pending = ctrl;
-        ctx->dest    = PSX_PACK_PTR(dest);
+        ctx->dest    = PSX_PACK_ADDR(dest);
         ctx->state   = LZ77_DECODER_MATCH_OFFSET;
         return 0;
     }
@@ -90,8 +90,8 @@ match_offset:
     len   = ctrl & LZ77_CONTROL_MATCH_LENGTH_MASK;
     if (len == 15) {
         if (src == limit) {
-            ctx->src   = PSX_PACK_PTR(match);
-            ctx->dest  = PSX_PACK_PTR(dest);
+            ctx->src   = PSX_PACK_ADDR(match);
+            ctx->dest  = PSX_PACK_ADDR(dest);
             ctx->state = LZ77_DECODER_MATCH_LENGTH;
             return 0;
         }
@@ -109,7 +109,7 @@ literal_run:
         if (src != limit) {
             dest = LZ77_CopyBytes(dest, src, len);
         }
-        ctx->dest  = PSX_PACK_PTR(dest);
+        ctx->dest  = PSX_PACK_ADDR(dest);
         ctx->state = LZ77_DECODER_LITERAL_TAIL;
         return 0;
     }
@@ -123,9 +123,9 @@ window_check:
         goto main_loop;
     }
 
-    ctx->dest  = PSX_PACK_PTR(dest);
+    ctx->dest  = PSX_PACK_ADDR(dest);
     ctx->state = LZ77_DECODER_MAIN;
-    ctx->src   = PSX_PACK_PTR(SP_PTR(u8, 0));
+    ctx->src   = PSX_PACK_ADDR(SP_PTR(u8, 0));
     return 0;
 }
 #endif

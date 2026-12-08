@@ -48,13 +48,13 @@
 /* Guest-address cell type for structs mapped in PS1 RAM that must keep their
  * 32-bit PS1 layout and avoid leaking ASLR host pointers under a 64-bit port. */
 #ifdef BOF3_PORT
-typedef u32 psx_ptr_t;
-#define PSX_PACK_PTR(ptr)          PSX_GUEST_ADDR(ptr)
-#define PSX_UNPACK_PTR(type, addr) MEM_PTR(type, (addr))
+typedef u32 PsxAddress;
+#define PSX_PACK_ADDR(host)          PSX_GUEST_ADDR(host)
+#define PSX_UNPACK_ADDR(type, guest) MEM_PTR(type, (guest))
 #else
-typedef u8* psx_ptr_t;
-#define PSX_PACK_PTR(ptr)          ((u8*)(ptr))
-#define PSX_UNPACK_PTR(type, addr) ((type*)(addr))
+typedef u8* PsxAddress;
+#define PSX_PACK_ADDR(host)          ((u8*)(host))
+#define PSX_UNPACK_ADDR(type, guest) ((type*)(guest))
 #endif
 
 /* Address conversion: no memory access occurs. The address is a PS1 absolute
