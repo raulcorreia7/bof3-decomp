@@ -887,13 +887,28 @@ _FIRST_DATA_DEF = re.compile(
     r"(?:^|\n)(?:(?:static|const|volatile)\s+)*([A-Za-z_]\w*)\s+([A-Za-z_]\w*)(?:\[[^\]]*\])?(?:\s+ALIGNED\(\d+\))?\s*=\s*(\{[^;]*|\S[^;]*);",
     re.S,
 )
-_AREA_MODULE_ID = re.compile(r"^\s*(?:\{\s*)*AREA_MODULE_ID\(\s*(0[xX][0-9A-Fa-f]+|\d+)\s*\)")
-_LEADING_INT_OR_CONST = re.compile(r"^\s*(?:\{\s*)*(0[xX][0-9A-Fa-f]+|\d+|[A-Z][A-Z0-9_]+)[uUlL]*\b")
+_AREA_MODULE_ID = re.compile(
+    r"^\s*(?:\{\s*)*AREA_MODULE_ID\(\s*(0[xX][0-9A-Fa-f]+|\d+)\s*\)"
+)
+_LEADING_INT_OR_CONST = re.compile(
+    r"^\s*(?:\{\s*)*(0[xX][0-9A-Fa-f]+|\d+|[A-Z][A-Z0-9_]+)[uUlL]*\b"
+)
 _LEADING_4_BYTES = re.compile(
     r"^\s*\{\s*(0[xX][0-9A-Fa-f]+|\d+)[uUlL]*\s*,\s*(0[xX][0-9A-Fa-f]+|\d+)[uUlL]*\s*,\s*(0[xX][0-9A-Fa-f]+|\d+)[uUlL]*\s*,\s*(0[xX][0-9A-Fa-f]+|\d+)[uUlL]*"
 )
 _NON_DATA_KEYWORDS = frozenset(
-    ("return", "typedef", "enum", "struct", "union", "if", "while", "for", "switch", "else")
+    (
+        "return",
+        "typedef",
+        "enum",
+        "struct",
+        "union",
+        "if",
+        "while",
+        "for",
+        "switch",
+        "else",
+    )
 )
 
 
@@ -906,9 +921,13 @@ def _emi_constants(root: Path) -> dict[str, int]:
     emi_h = root / "include/sys/emi.h"
     if emi_h.is_file():
         text = emi_h.read_text(errors="replace")
-        for m in re.finditer(r"\b([A-Z][A-Z0-9_]+)\s*=\s*(0[xX][0-9A-Fa-f]+|\d+)", text):
+        for m in re.finditer(
+            r"\b([A-Z][A-Z0-9_]+)\s*=\s*(0[xX][0-9A-Fa-f]+|\d+)", text
+        ):
             consts[m.group(1)] = int(m.group(2), 0)
-        for m in re.finditer(r"#define\s+([A-Z][A-Z0-9_]+)\s+(0[xX][0-9A-Fa-f]+|\d+)", text):
+        for m in re.finditer(
+            r"#define\s+([A-Z][A-Z0-9_]+)\s+(0[xX][0-9A-Fa-f]+|\d+)", text
+        ):
             consts[m.group(1)] = int(m.group(2), 0)
     _EMI_CONST_CACHE[root] = consts
     return consts
@@ -1129,7 +1148,14 @@ def _format_image(img: dict[str, object], indent: str) -> list[str]:
     inner = indent + "  "
     keys = sorted(img)
     lines = ["{"]
-    multiline_fields = {"data", "funcs", "imports", "ptr_aliases", "subsegments", "units"}
+    multiline_fields = {
+        "data",
+        "funcs",
+        "imports",
+        "ptr_aliases",
+        "subsegments",
+        "units",
+    }
     for idx, k in enumerate(keys):
         comma = "," if idx + 1 < len(keys) else ""
         v = img[k]
