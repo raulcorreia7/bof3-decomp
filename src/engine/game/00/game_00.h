@@ -29,7 +29,7 @@
 #define ENTITY_MAX             30
 #define GAME_WORK_AREA_PTR     (*(volatile Actor**)&g_CurrentActor)
 
-/* The encounter staging scratch block at 0x801CD8C0..0x801CD957 in emi/etc/game/00. */
+/* The encounter staging scratch block in emi/etc/game/00. */
 typedef struct AreaEncounterScratch {
     s32 enemy_count;         /* 0x00 - D_801CD8C0 */
     s32 next_slot;           /* 0x04 - D_801CD8C4 */

@@ -489,7 +489,7 @@ ASSERT_OFFSET(AreaMap, grid_column, 0x08);
 ASSERT_OFFSET(AreaMap, grid_row, 0x0A);
 ASSERT_SIZE(AreaMap, 0x0C);
 
-/* The camera orbit work block at 0x801481B8..0x80148207. */
+/* The camera orbit work block. */
 typedef struct CameraOrbitWork {
     MATRIX      matrix;      /* 0x00 - D_801481B8 */
     CameraAngle angle;       /* 0x20 - D_801481D8 */
@@ -507,7 +507,7 @@ ASSERT_OFFSET(CameraOrbitWork, step_frames, 0x3C);
 ASSERT_OFFSET(CameraOrbitWork, offset, 0x40);
 ASSERT_SIZE(CameraOrbitWork, 0x50);
 
-/* The area camera and draw state block at 0x80149328..0x80149341, immediately after g_AreaMap. */
+/* The area camera and draw state block, immediately after g_AreaMap. */
 typedef struct AreaCameraDrawState {
     s16 offset_x;              /* 0x00 - g_AreaCameraOffsetX */
     s16 offset_y;              /* 0x02 - g_AreaCameraOffsetY */

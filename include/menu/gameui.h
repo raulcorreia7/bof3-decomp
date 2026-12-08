@@ -56,7 +56,7 @@ ASSERT_OFFSET(AreaDrawState, actor_count, 0x00);
 ASSERT_OFFSET(AreaDrawState, flags, 0x02);
 ASSERT_SIZE(AreaDrawState, 4);
 
-/* The title screen state block at 0x80143C10..0x80143C33. */
+/* The title screen state block. */
 typedef struct UITitleState {
     u16 state;           /* 0x00 - g_UITitleState */
     u16 substate;        /* 0x02 - g_UITitleSubstate */
@@ -80,7 +80,7 @@ ASSERT_OFFSET(UITitleState, popup_request, 0x20);
 ASSERT_OFFSET(UITitleState, input_gate, 0x23);
 ASSERT_SIZE(UITitleState, 0x24);
 
-/* The text cursor state block at 0x80145ACA..0x80145AD3 (flush before g_UITextFormatBuffer). */
+/* The text cursor state block (flush before g_UITextFormatBuffer). */
 typedef struct UITextCursorState {
     u16 x;     /* 0x00 - D_80145ACA */
     u16 y;     /* 0x02 - D_80145ACC */

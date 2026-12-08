@@ -101,10 +101,10 @@ MATCH static void func_801F2DE0(void) {
         do {
             address = column_offset << 3;
             col++;
-            slot_offset                       = address + offset;
-            address                           = address + base;
-            *(u8**)(D_80142CC4 + slot_offset) = (u8*)(offset + address);
-            *(u32*)(D_80142CC0 + slot_offset) = 0;
+            slot_offset                          = address + offset;
+            address                              = address + base;
+            *(u8**)(D_80142CC4 + slot_offset)    = (u8*)(offset + address);
+            *(P_TAG**)(D_80142CC0 + slot_offset) = NULL;
             column_offset += 2;
         } while (col < 2);
         row++;

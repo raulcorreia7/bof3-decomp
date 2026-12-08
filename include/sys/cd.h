@@ -106,7 +106,7 @@ ASSERT_SIZE(EMIStream, 0x50);
 /* D_80146450 */
 extern EMIStream g_EmiStream;
 
-/* The EMI loader control block at 0x80146840..0x8014685F, immediately after g_SndXA. */
+/* The EMI loader control block, immediately after g_SndXA. */
 typedef struct EmiLoaderState {
     u8           stream_mode;        /* 0x00 - g_EmiStreamMode */
     u8           pad_01[3];          /* 0x01 */
@@ -126,7 +126,7 @@ ASSERT_OFFSET(EmiLoaderState, upload_rect, 0x0C);
 ASSERT_OFFSET(EmiLoaderState, stream_flags, 0x14);
 ASSERT_SIZE(EmiLoaderState, 0x20);
 
-/* The EMI VRAM transfer state at 0x8018B4A0..0x8018B4B3. */
+/* The EMI VRAM transfer state. */
 typedef struct EmiVRAMLoader {
     u32 vram_type;        /* 0x00 - g_EmiVRAMType */
     u32 vram_row;         /* 0x04 - g_EmiVRAMRow */

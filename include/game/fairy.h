@@ -88,7 +88,7 @@ typedef struct FairyVillageUpdate {
 
 ASSERT_SIZE(FairyVillageUpdate, 0x2);
 
-/* The fairy-village scratch block at 0x80145E30..0x80145E8F (flush before g_Game). */
+/* The fairy-village scratch block (flush before g_Game). */
 typedef struct FairyVillageWork {
     u8                 roster_slots[0x14];  /* 0x00 - D_80145E30 */
     u8                 roster_count;        /* 0x14 - D_80145E44 */

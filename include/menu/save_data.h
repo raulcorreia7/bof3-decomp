@@ -190,7 +190,7 @@ enum {
 /* D_801448D8 */
 extern SaveData g_SaveData;
 
-/* The seven PsyQ memory-card event descriptors at 0x80145E14..0x80145E2F. */
+/* The seven PsyQ memory-card event descriptors. */
 typedef struct SysCardEvents {
     s32 software_io;      /* 0x00 - g_SysCardSoftwareIoEvent */
     s32 software_timeout; /* 0x04 - g_SysCardSoftwareTimeoutEvent */

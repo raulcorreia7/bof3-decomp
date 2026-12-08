@@ -38,7 +38,7 @@ typedef enum InputSlot {
     INPUT_SLOT_COUNT
 } InputSlot;
 
-/* The resident input block at 0x80145AA4..0x80145AC9: two pad records, action masks and repeat state. */
+/* The resident input block: two pad records, action masks and repeat state. */
 typedef struct InputState {
     PadState pads[2];                 /* 0x00 - g_PadStates */
     u16      masks[INPUT_SLOT_COUNT]; /* 0x10 - g_InputMasks */

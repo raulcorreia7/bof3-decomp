@@ -44,14 +44,14 @@ MATCH static void Battle_AddEnemy(s32 encounter_index, s32 enemy_slot, s32 enemy
         SELF(EnemyBattler)->header.step = SELF(EnemyBattler)->sub_step = SELF(EnemyBattler)->pick = 0;
         SELF(EnemyBattler)->draw_layer                                                            = 4;
         SELF(EnemyBattler)->slot                                                                  = enemy_slot + 3;
-        SELF(EnemyBattler)->arg0 = SELF(EnemyBattler)->arg1 = SELF(EnemyBattler)->gravity = SELF(EnemyBattler)->vx = SELF(EnemyBattler)->vy = SELF(EnemyBattler)->vz = SELF(EnemyBattler)->tint.rgb.r =
-            SELF(EnemyBattler)->tint.rgb.g = SELF(EnemyBattler)->tint.rgb.b = 0;
-        SELF(EnemyBattler)->tint.rgb.flags                                  = 0;
-        SELF(EnemyBattler)->unk_06                                          = 0;
-        SELF(EnemyBattler)->unk_07                                          = 0;
-        SELF(EnemyBattler)->rotation                                        = 0;
-        SELF(EnemyBattler)->facing                                          = g_Battle.scroll_dir ^ 2;
-        SELF(EnemyBattler)->scale_flag                                      = 0;
+        SELF(EnemyBattler)->args[0] = SELF(EnemyBattler)->args[1] = SELF(EnemyBattler)->gravity = SELF(EnemyBattler)->vx = SELF(EnemyBattler)->vy = SELF(EnemyBattler)->vz =
+            SELF(EnemyBattler)->tint.rgb.r = SELF(EnemyBattler)->tint.rgb.g = SELF(EnemyBattler)->tint.rgb.b = 0;
+        SELF(EnemyBattler)->tint.rgb.flags                                                                   = 0;
+        SELF(EnemyBattler)->unk_06                                                                           = 0;
+        SELF(EnemyBattler)->unk_07                                                                           = 0;
+        SELF(EnemyBattler)->rotation                                                                         = 0;
+        SELF(EnemyBattler)->facing                                                                           = g_Battle.scroll_dir ^ 2;
+        SELF(EnemyBattler)->scale_flag                                                                       = 0;
         Battle_LoadEnemyBattler(enemy_slot, enemy_id);
         Battle_SetEnemyPanelOffset((u8)enemy_slot, (u8)enemy_id);
         g_BattleEnemyBattlers[(u8)enemy_slot].identified = 0;

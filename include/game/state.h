@@ -115,7 +115,7 @@ typedef struct FieldMode {
     u8           type;          /* 0x06 record type */
     u8           wait;          /* 0x07 shared wait countdown */
     u16          value;         /* 0x08 copied into the record's 0x7C */
-    u16          slide_counter; /* 0x0A lowered by 2 per step; @source: write:func_801F3B9C@0x801F3B9C */
+    u16          slide_counter; /* 0x0A lowered by 2 per step (func_801F3B9C) */
     u32          index;         /* 0x0C slot index passed to the selector */
     u8           pad_10[2];
     PanelCounter step; /* 0x12 */

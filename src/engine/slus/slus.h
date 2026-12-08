@@ -20,19 +20,19 @@
 /* Constants. */
 
 /* Fixed retail addresses the units dereference. */
-#define SCENE_TABLE_BASE           0x800E3800u          /* scene table: a u32 count, then AreaActorDef entries */
-#define RESOURCE_TABLE_BASE        0x8001A000u          /* resource id table. @source: read:UI_MessageGetText@0x801502D0 */
-#define RESOURCE_ID_GROUP_WORD(id) (((id) >> 12) & 0xC) /* byte offset of the group base word: id bits 14 and 15 times 4 */
-#define RESOURCE_ID_INDEX(id)      ((id) & 0x3FFF)      /* index into the group's u16 offset table */
-#define SLUS_LOAD_ADDRESS          PSX_ARENA_TEXT       /* the main executable's link address */
-#define AREA_CODE_BASE             PSX_ARENA_AREA_CODE  /* the area code base (AreaHandlerRecord.code_base) */
-#define SND_BANK_COUNT             7                    /* sound banks per layout row */
-#define SND_LAYOUT_COUNT           3                    /* layout rows of the bank tables */
-#define SND_XA_STREAM_COUNT        3                    /* XA streams, each with a slot and a cue table */
-#define WORD_SIGN_BIT              0x80000000u          /* the sign bit of a word */
-#define COPY_KERNEL_ENTRY          ((u32) & D_8016432C) /* resume entry of the stream copy kernel */
-#define MAP_ZONE_COUNT             666                  /* records in g_AreaEncounterZones */
-#define MAP_ZONE_LIST_COUNT        200                  /* lists in g_EncounterZones, one per map index */
+#define SCENE_TABLE_BASE           PSX_ARENA_SCENE_TABLE /* scene table: a u32 count, then AreaActorDef entries */
+#define RESOURCE_TABLE_BASE        0x8001A000u           /* resource id table. @source: read:UI_MessageGetText@0x801502D0 */
+#define RESOURCE_ID_GROUP_WORD(id) (((id) >> 12) & 0xC)  /* byte offset of the group base word: id bits 14 and 15 times 4 */
+#define RESOURCE_ID_INDEX(id)      ((id) & 0x3FFF)       /* index into the group's u16 offset table */
+#define SLUS_LOAD_ADDRESS          PSX_ARENA_TEXT        /* the main executable's link address */
+#define AREA_CODE_BASE             PSX_ARENA_AREA_CODE   /* the area code base (AreaHandlerRecord.code_base) */
+#define SND_BANK_COUNT             7                     /* sound banks per layout row */
+#define SND_LAYOUT_COUNT           3                     /* layout rows of the bank tables */
+#define SND_XA_STREAM_COUNT        3                     /* XA streams, each with a slot and a cue table */
+#define WORD_SIGN_BIT              0x80000000u           /* the sign bit of a word */
+#define COPY_KERNEL_ENTRY          ((u32) & D_8016432C)  /* resume entry of the stream copy kernel */
+#define MAP_ZONE_COUNT             666                   /* records in g_AreaEncounterZones */
+#define MAP_ZONE_LIST_COUNT        200                   /* lists in g_EncounterZones, one per map index */
 /* The tone a record reader looked up last. */
 #define SE_TONE(vab_header)        ((VagAtr*)(D_8018B40C + (vab_header)))
 #define g_SceneRecord              (*(RecordKey*)&g_ScenarioState)

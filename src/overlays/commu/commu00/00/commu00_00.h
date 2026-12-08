@@ -319,7 +319,6 @@ ASSERT_OFFSET(FairyBattleSaveWindow, battle_count, 0x000);
 ASSERT_OFFSET(FairyBattleSaveWindow, fairy_culture, 0x598);
 ASSERT_OFFSET(FairyBattleSaveWindow, first_room_timer, 0x780);
 ASSERT_SIZE(FairyBattleSaveWindow, 0x784);
-DECOMP_STATIC_ASSERT(FairyBattleSaveWindow_matches_SaveData,
-                     DECOMP_OFFSETOF(SaveData, fairy_culture) - DECOMP_OFFSETOF(SaveData, battle_count) == DECOMP_OFFSETOF(FairyBattleSaveWindow, fairy_culture));
+DECOMP_STATIC_ASSERT(FairyBattleSaveWindow_layout, DECOMP_OFFSETOF(SaveData, fairy_culture) - DECOMP_OFFSETOF(SaveData, battle_count) == DECOMP_OFFSETOF(FairyBattleSaveWindow, fairy_culture));
 
 #endif

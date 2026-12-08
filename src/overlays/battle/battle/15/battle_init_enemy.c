@@ -37,8 +37,8 @@ MATCH void Battle_InitEnemy(u8 enemy_slot, u16 enemy_index, s32 x, s32 y) {
     motion->vy                           = 0;
     motion->vx                           = 0;
     motion->gravity                      = 0;
-    motion->arg1                         = 0;
-    motion->arg0                         = 0;
+    motion->args[1]                      = 0;
+    motion->args[0]                      = 0;
     motion->depth                        = 0;
     motion->screen_y                     = 0;
     motion->screen_x                     = 0;

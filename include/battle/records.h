@@ -277,8 +277,7 @@ typedef struct EnemyBattler {
     s32                 vx;           /* +0x0C cleared when the slot is armed */
     s32                 vy;           /* +0x10 cleared when the slot is armed */
     s32                 vz;           /* +0x14 cleared when the slot is armed */
-    s32                 arg0;         /* +0x18 cleared when the slot is armed */
-    s32                 arg1;         /* +0x1C cleared when the slot is armed */
+    s32                 args[2];      /* +0x18 cleared when the slot is armed */
     s32                 gravity;      /* +0x20 cleared when the slot is armed */
     u8                  active_flags; /* +0x24 cleared when the slot is armed */
     u8                  pad_25[0x4];

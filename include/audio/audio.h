@@ -10,7 +10,7 @@
 
 /* The sound system: the sequence formats, the SE programs and the sound engine's resident state. */
 
-/* The XA streaming state block at 0x8014680C..0x8014683F (flush before g_EmiStreamMode). */
+/* The XA streaming state block (flush before g_EmiStreamMode). */
 typedef struct SndXAState {
     s32    start_sector;      /* 0x00 - g_SndXAStartSector */
     s32    end_sector;        /* 0x04 - g_SndXAEndSector */
@@ -49,7 +49,7 @@ ASSERT_SIZE(SndXAState, 0x34);
 /* D_8014680C */
 extern SndXAState g_SndXA;
 
-/* One 0x28-byte SE voice-layer staging record (0x8018B308..0x8018B3A7, 4 layers). */
+/* One 0x28-byte SE voice-layer staging record (4 layers). */
 typedef struct SndSELayer {
     s32 prog;        /* 0x00 */
     s32 vab_id;      /* 0x04 (layer 0 holds vab_id) */
@@ -65,7 +65,7 @@ typedef struct SndSELayer {
 
 ASSERT_SIZE(SndSELayer, 0x28);
 
-/* The SE dispatcher's scratch state at 0x8018B3D8..0x8018B41B, immediately after SndSELayer[4]. */
+/* The SE dispatcher's scratch state, immediately after SndSELayer[4]. */
 typedef struct SndSEDispatchState {
     s16 vol_l;          /* 0x00 - g_SndSEVolumeL */
     u16 pad_02;         /* 0x02 */
@@ -95,7 +95,7 @@ ASSERT_OFFSET(SndSEDispatchState, record_index, 0x2C);
 ASSERT_OFFSET(SndSEDispatchState, bank, 0x30);
 ASSERT_SIZE(SndSEDispatchState, 0x44);
 
-/* The 24-voice sound mixer block at 0x80148FB0..0x8014909F (flush before g_UIMessageState). */
+/* The 24-voice sound mixer block (flush before g_UIMessageState). */
 typedef struct SndVoiceMixer {
     s16 vab_ids[7];          /* 0x00 */
     u16 pad_0E;              /* 0x0E */
