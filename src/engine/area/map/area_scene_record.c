@@ -52,29 +52,29 @@ MATCH s8 Area_FindOverlappingActor(void) {
     i    = 0;
     self = SELF(Actor);
     for (; i < ACTOR_COUNT + PARTY_ACTOR_COUNT; i++) {
-        if (!ACTOR_IN_USE(g_ActorPool.all[i])) {
+        if (!ACTOR_IN_USE(g_Actors[i])) {
             continue;
         }
-        if (!(g_ActorPool.all[i].active_flags & ACTOR_ACTIVE_READY)) {
+        if (!(g_Actors[i].active_flags & ACTOR_ACTIVE_READY)) {
             continue;
         }
-        if (g_ActorPool.all[i].vars[3] != 0xA) {
+        if (g_Actors[i].vars[3] != 0xA) {
             continue;
         }
-        if (&g_ActorPool.all[i] == (Actor*)self) {
+        if (&g_Actors[i] == (Actor*)self) {
             continue;
         }
-        if (g_ActorPool.all[i].range_54.table[3] & 0x10) {
+        if (g_Actors[i].range_54.table[3] & 0x10) {
             continue;
         }
-        range = (s8)g_ActorPool.all[i].range_54.table[2] << 15;
-        if (range < abs(self->pos.x.fixed - g_ActorPool.all[i].pos.x.fixed)) {
+        range = (s8)g_Actors[i].range_54.table[2] << 15;
+        if (range < abs(self->pos.x.fixed - g_Actors[i].pos.x.fixed)) {
             continue;
         }
-        if (range < abs(self->pos.y.fixed - g_ActorPool.all[i].pos.y.fixed)) {
+        if (range < abs(self->pos.y.fixed - g_Actors[i].pos.y.fixed)) {
             continue;
         }
-        if (abs(COORD_INT(self->pos.z) - COORD_INT(g_ActorPool.all[i].pos.z)) < 769) {
+        if (abs(COORD_INT(self->pos.z) - COORD_INT(g_Actors[i].pos.z)) < 769) {
             return i;
         }
     }

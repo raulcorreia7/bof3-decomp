@@ -289,15 +289,14 @@ g_ScriptVarsWord = { addr = 0x80146864, type = "u32", alias = true, source = "Th
 g_SceneFlags = { addr = 0x8014686C, type = "u32", source = "Flags of the current scenario." }
 g_ScenarioState = { addr = 0x80146870, source = "The scene state." }
 g_CurrentActor = { addr = 0x80146884, type = "Actor", source = "The current actor." }
-g_ActorPool = { addr = 0x80146888, type = "ActorPool", alias = true, source = "The 34 contiguous resident actors (g_Actors[30] followed immediately by g_PartyActors[4])." }
-g_Actors = { addr = 0x80146888, size = 0x1170, source = "The field actors." }
-D_80146904 = { addr = 0x80146904, size = 0x11D0, alias = true, field = "g_ActorPool.actors[0].message_id", source = "The Actor.unk_7C halfword (byte 0x7C) seen as a column of g_Actors" }
-g_ActorWalkDestX = { addr = 0x80146908, size = 0x4, alias = true, field = "g_ActorPool.actors[0].walk_dest_x", source = "x of the destination Area_StepActorWalk walks the actor to; the Actor.walk_dest_x word (byte 0x80) seen as a column of g_Actors" }
-g_ActorWalkDestY = { addr = 0x8014690C, size = 0x4, alias = true, field = "g_ActorPool.actors[0].walk_dest_y", source = "y of the destination Area_StepActorWalk walks the actor to; the Actor.walk_dest_y word (byte 0x84) seen as a column of g_Actors" }
-D_80146910 = { addr = 0x80146910, size = 0x4, alias = true, field = "g_ActorPool.actors[0].best_dist_sq", source = "The Actor.unk_88 word (byte 0x88) seen as a column of g_Actors" }
-g_PartyActors = { addr = 0x80147A58, source = "The four party actor rows after g_Actors; Area_UpdateParty steps them and the walk and adopt scripts index them by party slot." }
+g_Actors = { addr = 0x80146888, size = 0x1430, source = "The 34 contiguous resident actors (30 field actors followed immediately by 4 party actors)." }
+D_80146904 = { addr = 0x80146904, size = 0x11D0, alias = true, field = "g_Actors[0].message_id", source = "The Actor.unk_7C halfword (byte 0x7C) seen as a column of g_Actors" }
+g_ActorWalkDestX = { addr = 0x80146908, size = 0x4, alias = true, field = "g_Actors[0].walk_dest_x", source = "x of the destination Area_StepActorWalk walks the actor to; the Actor.walk_dest_x word (byte 0x80) seen as a column of g_Actors" }
+g_ActorWalkDestY = { addr = 0x8014690C, size = 0x4, alias = true, field = "g_Actors[0].walk_dest_y", source = "y of the destination Area_StepActorWalk walks the actor to; the Actor.walk_dest_y word (byte 0x84) seen as a column of g_Actors" }
+D_80146910 = { addr = 0x80146910, size = 0x4, alias = true, field = "g_Actors[0].best_dist_sq", source = "The Actor.unk_88 word (byte 0x88) seen as a column of g_Actors" }
+g_PartyActors = { addr = 0x80147A58, alias = true, field = "g_Actors[30]", source = "The four party actor rows after g_Actors; Area_UpdateParty steps them and the walk and adopt scripts index them by party slot." }
 g_AreaFocus = { addr = 0x80147A8C, size = 0xC, alias = true, source = "The area's focus point in 16.16; the area placement and scene camera code copy it to actors and scroll targets." }
-g_AreaFocusY = { addr = 0x80147A90, source = "Y focus of the area." }
+g_AreaFocusY = { addr = 0x80147A90, alias = true, source = "Y focus of the area." }
 g_ActorTurnRamps = { addr = 0x80147CB8, type = "ActorTurnRamp", size = 0x50, source = "The turn ramps of the four party slots and one non-party slot: the steps and frame counts that turn an actor's angle words over several frames." }
 g_AreaCameraBias = { addr = 0x801481E0, type = "SVECTOR", size = 0x8, source = "Per-area camera rotation bias: Camera_StepX, Camera_StepY and Camera_StepZ add its x, y and z to the camera target to form the view angle D_801481D8; the area change copies it from the area load record as one 8-byte block." }
 g_CameraAngleStepValue = { addr = 0x801481F0, source = "Camera_StepAngle: the angle (vz) being stepped, 16.16" }
