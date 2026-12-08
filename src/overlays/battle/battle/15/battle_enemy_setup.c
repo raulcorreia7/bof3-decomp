@@ -30,55 +30,6 @@ MATCH void Battle_InitEnemies(void) {
     g_Battle.living_enemy_count = g_Battle.enemy_count;
 }
 
-extern void func_800C18F0(void);
-extern void func_800C18FC(void);
-extern void func_800C1908(void);
-extern void func_800C1930(void);
-extern void func_800C1984(void);
-extern void func_800C19C4(void);
-extern void func_800C19C8(void);
-extern void func_800C19DC(void);
-extern void func_800C19E8(void);
-extern void func_800C19F4(void);
-extern void func_800C1A08(void);
-extern void func_800C1A0C(void);
-extern void func_800C1A14(void);
-extern void func_800C1A34(void);
-extern void func_800C1A88(void);
-extern void func_800C1A94(void);
-extern void func_800C1AB0(void);
-extern void func_800C1AD0(void);
-extern void func_800C1B0C(void);
-extern void func_800C1B40(void);
-extern void func_800C1B4C(void);
-extern void func_800C1B68(void);
-extern void func_800C1B7C(void);
-extern void func_800C1C0C(void);
-extern void func_800C1C70(void);
-extern void func_800C1D50(void);
-extern void func_800C1D70(void);
-extern void func_800C1D78(void);
-extern void func_800C1E0C(void);
-extern void func_800C1E3C(void);
-extern void func_800C1E50(void);
-extern void func_800C1EA8(void);
-extern void func_800C1F08(void);
-extern void func_800C1F9C(void);
-extern void func_800C1FB0(void);
-extern void func_800C200C(void);
-extern void func_800C2088(void);
-extern void func_800C20D8(void);
-extern void func_800C2114(void);
-extern void func_800C2184(void);
-extern void func_800C2280(void);
-extern void func_800C2340(void);
-extern void func_800C234C(void);
-extern void func_800C23F8(void);
-extern void func_800C24A0(void);
-extern void func_800C26DC(void);
-extern void func_800C2710(void);
-extern void func_800C2B60(void);
-
 /* D_800B5108 */
 Callback g_BattleLoadScriptedEncounterHandlers[56] = {
     Battle_DoNothing_800ABC28,
