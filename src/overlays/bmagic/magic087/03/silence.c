@@ -15,7 +15,7 @@ static void BMagic_SilenceSlotUpdate(void);
 
 /* Clears the effect slot table and spawns one effect 0x27 at each selectable battler, the enemies (raised by the enemy type's height) when the target selector holds 0x40 and the party otherwise, each starting 8 frames after the one before by slot. */
 /* func_801EED04 */
-MATCH static void BMagic_SilenceStart(void) {
+MATCH void BMagic_SilenceStart(void) {
     u8 i;
     u8 slot;
     u8 battler;
@@ -228,7 +228,7 @@ MATCH static void BMagic_SilenceDrawColumn(s32 phase) {
 }
 
 /* func_801EF958 */
-MATCH static void BMagic_SilenceSlotUpdate(void) {
+MATCH void BMagic_SilenceSlotUpdate(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 6), mode, g_Self);
 }
 
