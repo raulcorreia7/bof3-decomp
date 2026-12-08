@@ -169,15 +169,15 @@
 
 /* The spill offsets and the 0x40 extent are retail reads: the decoder stores s0-s7 with `sw s0..s7, 0x20..0x3C($t0)` on the context base. */
 typedef struct EMIDecodeContext {
-    u8* dest;       /* 0x00 decompressed output cursor */
-    u32 unk_04;     /* 0x04 not referenced by the decoder */
-    u8* src;        /* 0x08 input cursor; match source while state is 12 */
-    u32 unk_0C;     /* 0x0C cleared by the initialiser, never read */
-    u32 state;      /* 0x10 resume state, stored as state * 4 (table offset) */
-    u32 pending;    /* 0x14 saved control byte or pending run length */
-    u8* limit;      /* 0x18 end of the scratchpad input window */
-    u8* copy_entry; /* 0x1C copy-kernel resume entry (0x8016432C) */
-    u32 spill[8];   /* 0x20-0x3C outer caller s0-s7, reloaded by LZ77_RestoreRegisters */
+    psx_ptr_t dest;       /* 0x00 decompressed output cursor */
+    u32       unk_04;     /* 0x04 not referenced by the decoder */
+    psx_ptr_t src;        /* 0x08 input cursor; match source while state is 12 */
+    u32       unk_0C;     /* 0x0C cleared by the initialiser, never read */
+    u32       state;      /* 0x10 resume state, stored as state * 4 (table offset) */
+    u32       pending;    /* 0x14 saved control byte or pending run length */
+    psx_ptr_t limit;      /* 0x18 end of the scratchpad input window */
+    psx_ptr_t copy_entry; /* 0x1C copy-kernel resume entry (0x8016432C) */
+    u32       spill[8];   /* 0x20-0x3C outer caller s0-s7, reloaded by LZ77_RestoreRegisters */
 } EMIDecodeContext;
 
 ASSERT_OFFSET(EMIDecodeContext, spill, 0x20);
