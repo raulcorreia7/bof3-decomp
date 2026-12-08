@@ -64,7 +64,6 @@ ASSERT_OFFSET(ScratchPad, unk_3C, 0x03C);
 ASSERT_OFFSET(ScratchPad, self, 0x044);
 ASSERT_OFFSET(ScratchPad, unk_48, 0x048);
 ASSERT_SIZE(ScratchPad, SCRATCH_PAD_SIZE);
-DECOMP_STATIC_ASSERT(scratchpad_self_offset, DECOMP_OFFSETOF(ScratchPad, self) == (sizeof(void*) == 8 ? 0x48 : 0x44));
 
 /* The scratchpad as a typed object at a byte offset: SPAD(0u)->cells.bytes[0]. The existing
  * SCRATCH_PAD/SP/SP_PTR/SP_REF helpers in psx/mem.h keep working. */

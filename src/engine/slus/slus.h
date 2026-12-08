@@ -299,7 +299,7 @@ extern u32*          g_GfxOTHeads[GFX_LAYER_COUNT];
 /* D_801459F8 */
 extern void*         g_SysSectorBuffer;
 /* D_801459FC */
-extern u32           g_GfxUploadCursor;
+extern u8*           g_GfxUploadCursor;
 extern u16           D_80145A54[];
 /* Pad repeat decoder state words; shop also reads them (func_801D5D98). */
 /* Text cursor cells: the draw-text entry seeds them and the line printer computes with them. */
