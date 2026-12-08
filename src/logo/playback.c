@@ -86,7 +86,7 @@ MATCH void Logo_DecodeSlice(void) { /* func_801CECA4 */
 
 /* func_801CED48 */
 MATCH void Logo_FadeInAudio(void) { /* func_801CED48 */
-    int level;
+    s32 level;
 
     for (level = 0; level < 129; level += 2) {
         s_LogoCDVolume[0] = level;
@@ -99,7 +99,7 @@ MATCH void Logo_FadeInAudio(void) { /* func_801CED48 */
 
 /* func_801CEDA4 */
 MATCH static void Logo_FadeOutAudio(void) { /* func_801CEDA4 */
-    int level;
+    s32 level;
 
     for (level = 0x80; level >= 0; level -= 2) {
         s_LogoCDVolume[0] = level;
@@ -114,7 +114,7 @@ MATCH static void Logo_FadeOutAudio(void) { /* func_801CEDA4 */
 MATCH void Logo_Main(void) { /* func_801CEDFC */
     volatile u8 scratch[24];
     u32         pad_state;
-    int         stream_finished;
+    s32         stream_finished;
 
     (void)scratch;
     __main();

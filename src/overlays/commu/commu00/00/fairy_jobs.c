@@ -12,7 +12,7 @@ MATCH void Fairy_SumClearBuildPower(void) {
     u8* sum_10;
     u8* sum_11;
     s32 i;
-    u8* new_var;
+    u8* temp_val;
     u8* new_var2;
     u8  type;
     s32 type_10;
@@ -23,7 +23,7 @@ MATCH void Fairy_SumClearBuildPower(void) {
     sum_10     = &D_801455C5;
     sum_11     = sum_10 + 1;
     *sum_10    = 0;
-    new_var    = sum_10;
+    temp_val   = sum_10;
     new_var2   = sum_11;
     D_801455C6 = 0;
 
@@ -31,7 +31,7 @@ MATCH void Fairy_SumClearBuildPower(void) {
         if (g_SaveData.fairy_jobs[i].active != 0) {
             type = g_SaveData.fairy_jobs[i].type;
             if (type == type_10) {
-                *new_var += D_801F2706[i][0];
+                *temp_val += D_801F2706[i][0];
             } else if (type == type_11) {
                 *new_var2 += D_801F2706[i][0];
             }

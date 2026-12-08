@@ -425,7 +425,7 @@ MATCH static void SYS_ThreadInit(void) {
 MATCH static void SYS_ThreadRun(void) {
     g_SysCurrentThread = g_SysThreads;
     {
-        int idle_state = SYS_THREAD_IDLE;
+        s32 idle_state = SYS_THREAD_IDLE;
 
         do {
             switch (g_SysCurrentThread->state) {

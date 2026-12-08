@@ -304,11 +304,11 @@ MATCH void Actor_DebrisPieceStart(void) {
 
     world_id = g_GameArea.area_id;
     index    = 8;
-loop_1:
+scan_loop:
     if (s_AreaSEIds[index] != world_id) {
         index -= 1;
         if (index >= 0) {
-            goto loop_1; /* keep scanning while the id does not match */
+            goto scan_loop; /* keep scanning while the id does not match */
         }
     }
     cue_id = 0x212;

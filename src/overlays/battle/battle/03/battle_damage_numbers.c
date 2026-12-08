@@ -141,17 +141,17 @@ MATCH void Battle_RiseDamageNumber(void) {
 /* func_801E6154 */
 MATCH void Battle_BounceDamageNumber(void) {
     BattleEffect* work;
-    BattleEffect* new_var;
+    BattleEffect* temp_val;
 
     work = D_801EC2E0;
     if ((COORD_INT(work->pos.y) >= work->vars[4]) && (work->vars[3] != COORD_INT(work->pos.x))) {
         work->arg.count = 10;
         D_801EC2E0->header.mode++;
     } else {
-        work = new_var = D_801EC2E0;
+        work = temp_val = D_801EC2E0;
         work->pos.x.fixed += work->vars[0];
-        new_var->pos.y.fixed += new_var->vars[1];
-        new_var->vars[1] += 0x14000;
+        temp_val->pos.y.fixed += temp_val->vars[1];
+        temp_val->vars[1] += 0x14000;
     }
 }
 

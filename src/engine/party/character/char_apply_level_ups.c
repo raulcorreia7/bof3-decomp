@@ -5,7 +5,7 @@ MATCH void Char_ApplyLevelUps(s32 char_id) {
     u8  new_level;
     u8  current_level;
     u8  level;
-    int temp;
+    s32 temp;
     s32 work;
     u16 value;
     work      = 0;

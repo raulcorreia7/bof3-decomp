@@ -50,18 +50,18 @@ MATCH void BMagic_PollenSounds(void) {
             cue = 0x101;
             if (timer != 8) {
             } else {
-                goto block_7;
+                goto next_step;
             }
         } else {
             cue = 0x101;
             if (timer != 24) {
             } else {
-                goto block_7;
+                goto next_step;
             }
         }
     } else {
         cue = 0x102;
-    block_7:
+    next_step:
         SND_SEQueueSelection(cue);
     }
     timer_next                   = SELF(PartyMember)->arg.count + 1;

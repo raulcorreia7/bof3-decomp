@@ -162,7 +162,7 @@ MATCH void Party_LeaderWalk(void) {
             if ((Area_GetActorFacingStepX() << 0x18) != 0) {
                 g_Game.current->u.field.mode.value = 0;
                 Actor_RequestRoute(SELF(Actor)->direction);
-                goto block_35;
+                goto next_step;
             }
             SELF(Actor)->param.value = 0;
             func_801B0C88();
@@ -207,7 +207,7 @@ MATCH void Party_LeaderWalk(void) {
             SELF(Actor)->timer                             = 0U;
             Actor_RequestRoute(SELF(Actor)->direction);
             g_Game.current->u.field.mode.value = 0;
-        block_35:
+        next_step:
             SELF(Actor)->header.step = 1;
             Game_RequestGarrPush();
             return;

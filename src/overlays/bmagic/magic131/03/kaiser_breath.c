@@ -24,7 +24,7 @@ MATCH static void BMagic_KaiserBreathUpdate(void) {
     s32          tpage;
     u8           i;
 
-    __builtin_memcpy(handlers, s_BMagicKaiserBreathModeHandlers, sizeof(handlers));
+    memcpy(handlers, s_BMagicKaiserBreathModeHandlers, sizeof(handlers));
     SYS_DISPATCH_BYTE(handlers, SELF(PartyMember)->header.mode);
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_FOREGROUND, tpage);

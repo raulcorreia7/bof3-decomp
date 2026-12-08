@@ -486,24 +486,24 @@ MATCH void Area_ChoiceSetStoryFlag(void) {
 
     MESSAGE_REQUEST_CLEAR();
     if (g_UIMessageChoice == 0) {
-        goto block_3;
+        goto next_step;
     }
     if (g_UIMessageChoice == 1) {
-        goto block_4;
+        goto after_check;
     }
     return;
-block_3:
+next_step:
     flags  = &g_SaveData.scene_event.selection;
     *flags = 3;
     flags += 0x63B;
     flag = 0x1E;
-    goto block_5;
-block_4:
+    goto finish_step;
+after_check:
     flags  = &g_SaveData.scene_event.selection;
     *flags = 2;
     flags += 0x63B;
     flag = 0x1F;
-block_5:
+finish_step:
     SYS_SetFlag(flags, flag);
     g_SaveData.scene_event.mode = SCENE_EVENT_MINE_ENTRY;
 }

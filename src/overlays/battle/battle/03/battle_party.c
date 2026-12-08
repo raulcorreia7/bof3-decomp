@@ -1187,14 +1187,14 @@ MATCH void Battle_PartyStartCast(void) {
                 if (!(Battle_PlayVoiceLine(work->chr.character_id, g_Battle.last_action) & BYTE_MASK)) {
                     SELF(PartyMember)->arg.vars = 0x1E;
                 } else {
-                    goto block_8;
+                    goto next_step;
                 }
             } else if (((g_Battle.dragon_form == state) || ((g_Battle.dragon_form - 7) < 2U)) &&
                        (Battle_PlayVoiceLine(work->chr.character_id, g_Battle.last_action) & BYTE_MASK)) {
-                goto block_8;
+                goto next_step;
             }
         } else {
-        block_8:
+        next_step:
             SELF(PartyMember)->arg.vars = 0;
         }
         if (!(D_801CA71C[g_Battle.action_id].mask & 0x800)) {

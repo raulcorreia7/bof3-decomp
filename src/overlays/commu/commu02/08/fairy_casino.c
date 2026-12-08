@@ -1560,10 +1560,10 @@ MATCH static s32 Fairy_RollWordIndex(s32 limit) {
 
     roll = RANDOM_MASK(0x7F);
     do {
-    loop_1:
+    scan_loop:
         if ((roll & BYTE_MASK) >= (u32)(limit & BYTE_MASK)) {
             roll -= RANDOM_MASK(0xF);
-            goto loop_1;
+            goto scan_loop;
         }
     } while (0);
     return roll & BYTE_MASK;

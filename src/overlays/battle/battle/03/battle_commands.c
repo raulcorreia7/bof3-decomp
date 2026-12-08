@@ -8,7 +8,7 @@ MATCH void Battle_UpdateCommands(void) {
 
 /* func_801D1C90 */
 MATCH void Battle_StartCommands(void) {
-    int index = 0;
+    s32 index = 0;
     Battle_ClearTurnRecords();
     Battle_BuildCommandOrder();
     g_Battle.command_count = index;

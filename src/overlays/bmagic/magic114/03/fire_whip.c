@@ -8,7 +8,7 @@ MATCH static void BMagic_FireWhipTask(void) {
     Callback handlers[7];
     s32      tpage;
 
-    __builtin_memcpy(handlers, g_BMagicFireWhipModeHandlers, sizeof(handlers));
+    memcpy(handlers, g_BMagicFireWhipModeHandlers, sizeof(handlers));
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_OVER_BATTLERS, tpage);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.mode != 0) {

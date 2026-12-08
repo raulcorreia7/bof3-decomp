@@ -193,7 +193,7 @@ MATCH void func_801F3318(void) {
     u16  color_b;
     u8   index;
     uptr work;
-    int  mirror;
+    s32  mirror;
     u8   cell;
     u32  row;
     u32  col;

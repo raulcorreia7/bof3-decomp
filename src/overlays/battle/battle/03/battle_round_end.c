@@ -63,7 +63,7 @@ MATCH void Battle_TurnLearnMessage(void) {
     BattleAction*           action_ref;
     u16                     mask;
     u8                      index;
-    int                     clear_flag;
+    s32                     clear_flag;
     u8*                     phase_byte;
 
     if (D_801EC2E4 != 0) {

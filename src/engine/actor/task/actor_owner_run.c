@@ -18,14 +18,14 @@ MATCH s32 Actor_GetOwner(void) {
 
 /* Writes the two record fields selected by slot and sets the mode flag. */
 /* func_8015C1A8 */
-MATCH static void Actor_StartMemberAttach(s32 slot, u8 field_1c, u8 field_18) {
+MATCH static void Actor_StartMemberAttach(s32 slot, u8 var_slot4, u8 var_slot3) {
     u32 index;
     u16 flags;
 
     index                             = slot & BYTE_MASK;
     flags                             = g_AreaWalkFlags;
-    g_Game.members[index].vars[3]     = field_18;
-    g_Game.members[index].vars[4]     = field_1c;
+    g_Game.members[index].vars[3]     = var_slot3;
+    g_Game.members[index].vars[4]     = var_slot4;
     g_Game.walk_flags                 = flags | AREA_WALK_MAP_LOADING;
     g_Game.members[index].header.mode = 2;
     g_Game.members[index].header.step = PARTY_MOVE_STEP_ATTACH;

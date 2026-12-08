@@ -132,7 +132,7 @@ MATCH static void Scene_Scenario15FanDrawPanels(s32 value) {
     s32      front[3];
     s32      back[3];
     POLY_F4* prim;
-    POLY_F4* new_var;
+    POLY_F4* temp_val;
     s32      tpage;
     u8       i;
     /* FAKE: retail reserves 8 more frame bytes than the cell position takes, between the point rows and the saved registers. */
@@ -153,8 +153,8 @@ MATCH static void Scene_Scenario15FanDrawPanels(s32 value) {
             Area_CellAddPrim(cell_x.fixed, cell_y.fixed, 0, 0xC);
         }
         i++;
-        new_var = GFX_CURSOR(POLY_F4);
-        prim    = new_var;
+        temp_val = GFX_CURSOR(POLY_F4);
+        prim     = temp_val;
         SetPolyF4(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
         Camera_ProjectPoint(front, (DVECTOR*)&prim->x0);

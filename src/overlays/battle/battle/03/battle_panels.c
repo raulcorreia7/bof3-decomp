@@ -274,18 +274,18 @@ MATCH void Battle_DrawEnemyNamePanel(s32 x, s32 y, s32 slot) {
     /* FAKE: retail keeps panel_x in s2 and reuses one temp for the second value; no clean-C shape allocates it so. */
     FAKE_REG(s32, panel_x, "s2");
     s32 panel_y;
-    s32 new_var;
+    s32 temp_val;
 
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
-    new_var = (s16)(y + 2);
-    index   = slot - 3;
+    temp_val = (s16)(y + 2);
+    index    = slot - 3;
     /* FAKE: retail reads g_WindowStyle as s8. */
-    color   = BATTLE_WINDOW_COLORS[(LOB(g_SaveData.window_style) << 5) | 0x10];
-    r       = PSX_COLOR_R(color) << 3;
-    g       = PSX_COLOR_G(color) << 3;
-    b       = PSX_COLOR_B(color) << 3;
-    Battle_DrawWindowTile(x, new_var, 8, 1);
-    Battle_DrawTile((x + 6), ((new_var = y) + 0xB), 9, 0, 0);
+    color    = BATTLE_WINDOW_COLORS[(LOB(g_SaveData.window_style) << 5) | 0x10];
+    r        = PSX_COLOR_R(color) << 3;
+    g        = PSX_COLOR_G(color) << 3;
+    b        = PSX_COLOR_B(color) << 3;
+    Battle_DrawWindowTile(x, temp_val, 8, 1);
+    Battle_DrawTile((x + 6), ((temp_val = y) + 0xB), 9, 0, 0);
     Battle_DrawFrameBevel(x, y, BATTLE_BEVEL_ENEMY_TOP, 1);
     Battle_DrawFrameBevel(x, (y + 0x13), BATTLE_BEVEL_ENEMY_BOTTOM, 1);
     panel_x = x;
@@ -302,8 +302,8 @@ MATCH void Battle_DrawEnemyNamePanel(s32 x, s32 y, s32 slot) {
     }
     Battle_DrawPanelLine((panel_x + 2), (panel_y + 2), (panel_x + 0x49), (panel_y + 2), r, g, b);
     Battle_DrawPanelLine((panel_x + 2), (panel_y + 3), (panel_x + 2), (panel_y + 0x12), r, g, b);
-    new_var = (panel_y + 2);
-    Battle_DrawBlendedLine((panel_x + 0x49), new_var, (panel_x + 0x49), (panel_y + 0x12), r, g, b);
+    temp_val = (panel_y + 2);
+    Battle_DrawBlendedLine((panel_x + 0x49), temp_val, (panel_x + 0x49), (panel_y + 0x12), r, g, b);
     Battle_DrawBlendedLine((panel_x + 2), (panel_y + 0x12), (panel_x + 0x49), (panel_y + 0x12), r, g, b);
 }
 

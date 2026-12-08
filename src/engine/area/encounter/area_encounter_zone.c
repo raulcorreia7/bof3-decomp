@@ -12,7 +12,7 @@ MATCH u8* Area_EncounterFindZoneOf(s32 map_x, s32 map_y, s32 table_index) {
     x      = map_x & BYTE_MASK;
     y      = map_y & BYTE_MASK;
     cursor = entry + 3;
-loop_1:
+scan_loop:
     if (x < *entry) {
         goto advance;
     }
@@ -26,7 +26,7 @@ loop_1:
     advance:
         cursor += 8;
         entry += 8;
-        goto loop_1;
+        goto scan_loop;
     }
     return entry;
 }
@@ -55,11 +55,11 @@ MATCH void Area_QueueActors(void) {
                     entity->draw_layer = g_AreaDrawMode;
                 }
 
-                goto block_7; /* the slot's state byte is already set */
+                goto next_step; /* the slot's state byte is already set */
             }
 
             if (g_AreaDrawMode != GFX_LAYER_BATTLE_SCENE) {
-            block_7:
+            next_step:
                 {
                     Actor* actor;
                     s32    type;
@@ -71,14 +71,14 @@ MATCH void Area_QueueActors(void) {
                         next_u8 = index & BYTE_MASK;
                     } else {
                         Area_AddGridActor();
-                        goto block_10;
+                        goto after_check;
                     }
                 }
             } else {
-                goto block_10;
+                goto after_check;
             }
         } else {
-        block_10:
+        after_check:
             index += 1;
             next_u8 = index & BYTE_MASK;
         }

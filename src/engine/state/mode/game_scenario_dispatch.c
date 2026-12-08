@@ -100,7 +100,7 @@ MATCH void func_801C2018(void) {
             record_type_10 = 0xA;
             record_type_11 = 0xB;
             counter_word   = gate_byte_ptr - 0x1B;
-        loop_7:
+        scan_loop:
             /* Retail passes the full s32 selector despite the helpers' u8 prototypes. */
             if (((s32 (*)(void*, s32))SYS_TestFlag)(&g_SaveData.scene_event_flags, bit_index) == 0) {
                 type_10_count         = 0;
@@ -135,7 +135,7 @@ MATCH void func_801C2018(void) {
             } else {
                 bit_index += 1;
                 if (bit_index < 256) {
-                    goto loop_7;
+                    goto scan_loop;
                 }
             }
             status_byte_ptr = &g_SaveData.fairy_culture;
