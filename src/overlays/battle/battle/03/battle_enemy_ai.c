@@ -964,9 +964,9 @@ MATCH void Battle_EnemyStartDefeatEffect(void) {
     PartyMember*  work;
 
     scratch_slots      = SP_PTR(PartyMember*, 0u);
-    work               = scratch_slots[0x11];
+    work               = scratch_slots[DECOMP_OFFSETOF(ScratchPad, self) / sizeof(PartyMember*)];
     work->scale_flag   = 2;
-    work               = scratch_slots[0x11];
+    work               = scratch_slots[DECOMP_OFFSETOF(ScratchPad, self) / sizeof(PartyMember*)];
     work->scale.y      = 0x10000u;
     work->scale.x      = 0x10000u;
     work->vars[3]      = 0x666u;
