@@ -6,9 +6,9 @@
 #include "common/geometry.h"
 
 /* func_8014C47C */
-typedef struct PanelSortItem PanelSortItem;
-void                         MATH_SwapVectors(PanelSortItem* a, PanelSortItem* b);
+struct PanelSortItem;
+void MATH_SwapVectors(struct PanelSortItem* a, struct PanelSortItem* b);
 /* func_801AFF64 */
-void                         MATH_SetIdentity(MATRIX* matrix);
+void MATH_SetIdentity(MATRIX* matrix);
 
 #endif

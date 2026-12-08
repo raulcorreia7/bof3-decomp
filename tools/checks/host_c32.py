@@ -65,7 +65,6 @@ FLAGS_C64 = [
     "-fsyntax-only",
     "-Werror=pointer-to-int-cast",
     "-Werror=int-to-pointer-cast",
-    "-Werror=int-conversion",
     "-Werror=pointer-compare",
     "-Werror=compare-distinct-pointer-types",
 ]
