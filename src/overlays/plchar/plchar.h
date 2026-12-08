@@ -207,14 +207,14 @@ extern Callback g_PlCharNinaAdultRouteStepHandlers[];
 
 /* The retail caller passes the cue word unmasked (the delay slot holds the add, not a zero-extend), so this unit sees the resident dispatcher's argument as a full word. */
 
-#define PLCHAR_START_PERSONAL_SWING(probe_fn)                                     \
+#define PLCHAR_START_PERSONAL_SWING(check_step)                                   \
     u8 direction;                                                                 \
     direction = SELF(Actor)->direction;                                           \
     if (!(direction & 1)) {                                                       \
         SELF(Actor)->direction = (direction - 1) & 7;                             \
-        if (!((probe_fn)() & BYTE_MASK)) {                                        \
+        if (!((check_step)() & BYTE_MASK)) {                                      \
             SELF(Actor)->direction = (SELF(Actor)->direction + 2) & 7;            \
-            if (!((probe_fn)() & BYTE_MASK)) {                                    \
+            if (!((check_step)() & BYTE_MASK)) {                                  \
                 SELF(Actor)->direction = (SELF(Actor)->direction - 2) & 7;        \
             }                                                                     \
         }                                                                         \

@@ -236,7 +236,7 @@ kind = "cast-function-type"
 reason = "SND_SEPlay takes u16; retail passes the unmasked s32 id, and a plain call adds andi 0xffff (widening the parameter moves SND_SEQueueSelection: andi a0,a0,0xffff becomes nop)"
 
 [[kept]]
-file = "src/overlays/plchar/plp034/00/plchar_run_personal_action.c"
+file = "src/overlays/plchar/plchar.h"
 name = "func_801CF3C0"
 kind = "cast-function-type"
 reason = "SND_SEPlay takes u16; retail passes the unmasked s32 id, and a plain call adds andi 0xffff (widening the parameter moves SND_SEQueueSelection: andi a0,a0,0xffff becomes nop)"
@@ -248,7 +248,7 @@ kind = "cast-function-type"
 reason = "SND_SEPlay takes u16; retail passes the unmasked s32 id, and a plain call adds andi 0xffff (widening the parameter moves SND_SEQueueSelection: andi a0,a0,0xffff becomes nop)"
 
 [[kept]]
-file = "src/overlays/plchar/plp349/00/plchar_run_personal_action.c"
+file = "src/overlays/plchar/plchar.h"
 name = "func_801CE698"
 kind = "cast-function-type"
 reason = "SND_SEPlay takes u16; retail passes the unmasked s32 id, and a plain call adds andi 0xffff (widening the parameter moves SND_SEQueueSelection: andi a0,a0,0xffff becomes nop)"

@@ -1175,11 +1175,11 @@ extern u8 g_Scenario17Handlers; /* 0x801F9728 */
 /* D_801FC404 */
 extern u8 g_Scenario14Handlers; /* 0x801FC404 */
 
-#define AREA_DISPATCH_TIDAL_CAVES(tidal_fn, other_fn)               \
+#define AREA_DISPATCH_TIDAL_CAVES(on_tidal_caves, on_other)         \
     if (LOHU(g_GameArea.area_id) == AREA_ID_TIDAL_CAVES_ENTRANCE) { \
-        (tidal_fn)();                                               \
+        (on_tidal_caves)();                                         \
         return;                                                     \
     }                                                               \
-    (other_fn)()
+    (on_other)()
 
 #endif
