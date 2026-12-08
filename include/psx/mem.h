@@ -20,7 +20,7 @@
 #define PSX_ARENA_SAVE_SLOT_ROW  0x800C26A0u /* memory-card save slot read buffer */
 #define PSX_ARENA_BMAGIC_SCRIPTS 0x800C3800u /* battle-magic script table */
 #define PSX_ARENA_AREA_SCRIPTS   0x800D3800u /* area script table */
-#define PSX_ARENA_SCENE_TABLE    0x800E3800u /* area scene/actor record table */
+#define PSX_ARENA_SCENES         0x800E3800u /* area scene/actor record table */
 #define PSX_ARENA_ENCOUNTER      0x800E4000u /* area encounter formations & enemy records */
 #define PSX_ARENA_AREA_WORK      0x800E4800u /* per-area overlay effect scratch arena */
 #define PSX_ARENA_BATTLE_SCRIPTS 0x800F0800u /* battle script table */
