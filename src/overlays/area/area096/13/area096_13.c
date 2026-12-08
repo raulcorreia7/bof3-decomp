@@ -48,11 +48,11 @@ MATCH void Area_SweepDepthStep(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_FloorTiles.inc.c"
 
-MATCH static void func_801F3078(void) {
+MATCH void func_801F3078(void) {
     AREA_REWIND_CURSOR_FOR_SPAWNED_ACTOR_BODY();
 }
 
-MATCH static void func_801F3188(void) {
+MATCH void func_801F3188(void) {
     u8 index;
 
     index = Actor_FindFreeSpawned();
@@ -85,7 +85,7 @@ MATCH static void func_801F3188(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_StepToGround.inc.c"
 
-MATCH static void func_801F32FC(void) {
+MATCH void func_801F32FC(void) {
     Actor* work;
     s32    steps;
     s32    x;

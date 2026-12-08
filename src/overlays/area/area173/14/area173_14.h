@@ -41,7 +41,6 @@ ASSERT_OFFSET(AreaPart, cell, 0x10);
 ASSERT_SIZE(AreaPart, 0x14);
 
 /* The projected quad's origin: x then y. */
-extern s16 D_1F800034[6];
 
 /* The payload's first words: the per-state handler pointers. */
 extern Callback D_801F4ED4[];

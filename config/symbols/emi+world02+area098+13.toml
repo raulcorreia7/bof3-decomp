@@ -59,3 +59,4 @@ g_AreaDeisDissolveModeHandlers = { addr = 0x801F5F68, source = "table Area_DeisD
 g_AreaDeisRayModeHandlers = { addr = 0x801F5F7C, source = "table Area_DeisRayUpdate dispatches by its mode, step or sub-step index" }
 g_AreaDeisBurstModeHandlers = { addr = 0x801F5F88, source = "table Area_DeisBurstUpdate dispatches by its mode, step or sub-step index" }
 g_AreaDeisMoteModeHandlers = { addr = 0x801F5FAC, source = "table Area_DeisMoteUpdate dispatches by its mode, step or sub-step index" }
+g_AreaLoad = { addr = 0x801F64CC, size = 0x44, source = "Area program header." }

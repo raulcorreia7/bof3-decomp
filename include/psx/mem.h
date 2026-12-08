@@ -37,6 +37,26 @@
 #define PSX_ADDR(address) ((uptr)(address))
 #endif
 
+/* Inverse of PSX_ADDR: maps a host pointer back to its 32-bit PS1 guest address.
+ * Under TARGET_PSX == 1 this is a zero-cost cast; a 64-bit host port overrides
+ * PSX_GUEST_ADDR before including this header so guest-address cells never
+ * truncate or leak host pointers. */
+#ifndef PSX_GUEST_ADDR
+#define PSX_GUEST_ADDR(ptr) ((u32)(uptr)(ptr))
+#endif
+
+/* Guest-address cell type for structs mapped in PS1 RAM that must keep their
+ * 32-bit PS1 layout and avoid leaking ASLR host pointers under a 64-bit port. */
+#ifdef BOF3_PORT
+typedef u32 PsxAddress;
+#define PSX_PACK_ADDR(host)          PSX_GUEST_ADDR(host)
+#define PSX_UNPACK_ADDR(type, guest) MEM_PTR(type, (guest))
+#else
+typedef u8* PsxAddress;
+#define PSX_PACK_ADDR(host)          ((u8*)(host))
+#define PSX_UNPACK_ADDR(type, guest) ((type*)(guest))
+#endif
+
 /* Address conversion: no memory access occurs. The address is a PS1 absolute
  * address; for a pointer the program already holds use typed struct or array
  * members. Add const and volatile to the type directly, e.g.

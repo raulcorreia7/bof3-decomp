@@ -100,7 +100,7 @@ MATCH static void Battle_StartEscapeScroll(void) {
     EMI_ArchiveLoad(EMI_SLOT_BATL_SE);
     index = 5;
     if (g_Game.members[0].u.turn.command.type == BATTLE_COMMAND_ITEM) {
-        Battle_RestoreItem(D_80145FB2, g_Game.members[0].u.turn.command.id);
+        Battle_RestoreItem(g_Game.members[0].u.turn.choice, g_Game.members[0].u.turn.command.id);
     }
     if (g_Game.members[1].u.turn.command.type == BATTLE_COMMAND_ITEM) {
         Battle_RestoreItem(g_Game.members[1].u.turn.choice, g_Game.members[1].u.turn.command.id);

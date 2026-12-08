@@ -15,6 +15,4 @@ void func_801F2D38(void);
 
 void func_801F32B0(void);
 
-extern void* D_801F3424[];
-
 #endif

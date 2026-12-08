@@ -347,7 +347,6 @@ extern s32                   D_8014421C;
 extern u16                   D_801442AC;
 extern u16                   D_801442BE;
 extern u8                    D_801454EC[];
-extern s32                   D_80145EC4;
 extern u8                    D_80145EDA;
 extern u16                   D_80145EE8;
 extern FishingSelectionState D_801468A4[];

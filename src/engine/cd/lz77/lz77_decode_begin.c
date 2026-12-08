@@ -10,10 +10,10 @@ void LZ77_DecodeBegin(u8* dest) {
     EMIDecodeContext* ctx;
 
     ctx             = D_800327A0;
-    ctx->dest       = dest;
-    ctx->src        = SP_PTR(u8, 6);
-    ctx->limit      = SP_PTR(u8, SCRATCH_PAD_SIZE);
-    ctx->copy_entry = (u8*)COPY_KERNEL_ENTRY;
+    ctx->dest       = PSX_PACK_ADDR(dest);
+    ctx->src        = PSX_PACK_ADDR(SP_PTR(u8, LZ77_HEADER_SIZE));
+    ctx->limit      = PSX_PACK_ADDR(SP_PTR(u8, SCRATCH_PAD_SIZE));
+    ctx->copy_entry = PSX_PACK_ADDR((u8*)COPY_KERNEL_ENTRY);
     ctx->state      = 0;
     ctx->unk_0C     = 0;
 }

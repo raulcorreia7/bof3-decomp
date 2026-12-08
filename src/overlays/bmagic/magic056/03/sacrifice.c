@@ -83,7 +83,7 @@ MATCH void BMagic_SacrificeEnd(void) {
             ENEMY_COMBATANT(g_Battle.active_battler).header.step = 4;
             ENEMY_COMBATANT(g_Battle.active_battler).hp          = 0;
             ENEMY_COMBATANT(g_Battle.active_battler).status      = STATUS_KO;
-            GFX_PaletteFreeFadeTarget(g_BattleEnemies + g_Battle.active_battler * BATTLE_ENEMY_STRIDE);
+            GFX_PaletteFreeFadeTarget(&ENEMY_COMBATANT(g_Battle.active_battler));
         }
         SELF(PartyMember)->header.mode += 1;
     }

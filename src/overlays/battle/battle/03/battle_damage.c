@@ -437,7 +437,7 @@ MATCH static void Battle_CopyMembersToCharacters(void) {
     if (g_Game.party_size != 0) {
         do {
             party_slot    = index & BYTE_MASK;
-            member_offset = party_slot * BATTLE_PARTY_STRIDE;
+            member_offset = party_slot * sizeof(PartyMember);
             dest          = &g_SaveData.characters[g_Game.members[party_slot].character_index];
             src           = (Character*)(D_80145F04 + member_offset);
             *dest         = *src;
@@ -460,7 +460,7 @@ MATCH void Battle_CopyCharactersToMembers(void) {
         Character* src;
         Character* dest;
 
-        work_offset    = index * BATTLE_PARTY_STRIDE;
+        work_offset    = index * sizeof(PartyMember);
         template_index = g_Game.members[index].character_index;
         src            = &g_SaveData.characters[template_index];
         dest           = (Character*)(g_Game.members[0].chr.name + work_offset);

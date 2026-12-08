@@ -87,7 +87,7 @@ MATCH void Area_EncounterRollThreshold(u32 keep_armed) {
                  BYTE_MASK) != 0)
                 break;
             match++;
-            off += BATTLE_PARTY_STRIDE;
+            off += sizeof(PartyMember);
         } while (match < bound_a);
         if (match < (avail & BYTE_MASK))
             total *= 2;
@@ -103,7 +103,7 @@ MATCH void Area_EncounterRollThreshold(u32 keep_armed) {
                  BYTE_MASK) != 0)
                 break;
             match++;
-            off += BATTLE_PARTY_STRIDE;
+            off += sizeof(PartyMember);
         } while (match < bound_b);
         if (match < (avail & BYTE_MASK))
             total = (total & BYTE_MASK) >> 1;

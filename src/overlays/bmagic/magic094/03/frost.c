@@ -86,7 +86,7 @@ MATCH static void BMagic_FrostRingGrow(void) {
         if (slot < BATTLE_PARTY_CHARACTERS_COUNT) {
             battler = &g_Game.members[slot];
         } else {
-            battler = (PartyMember*)(g_BattleEnemies + slot * BATTLE_ENEMY_STRIDE);
+            battler = (PartyMember*)&ENEMY_COMBATANT(slot);
         }
         GFX_PaletteFreeFadeTarget(battler);
         GFX_PaletteAllocFade(battler, 6, 4, 8, 0);

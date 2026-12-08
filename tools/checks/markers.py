@@ -239,10 +239,13 @@ def check_text(text: str, path: str = "<text>") -> list[Violation]:
 def _starts_kr_params(head: list[tuple[str, int, str]]) -> bool:
     """True for ``name(a, b) type a;``: an old-style definition whose parameter types follow."""
     toks = [t[0] for t in head]
-    if "(" not in toks or "=" in toks[: toks.index("(")]:
+    if "(" not in toks or "=" in toks:
+        return False
+    open_i = toks.index("(")
+    if open_i > 0 and toks[open_i - 1] in ("FAKE", "PORT", "ALIGNED"):
         return False
     close = toks.index(")") if ")" in toks else -1
-    names = toks[toks.index("(") + 1 : close]
+    names = toks[open_i + 1 : close]
     if close < 0 or close == len(toks) - 1 or not names or names == ["void"]:
         return False
     if not re.fullmatch(r"[A-Za-z_]\w*", toks[close + 1]):

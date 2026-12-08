@@ -28,6 +28,7 @@ Area_InitMapMarker = { addr = 0x801F4610, type = "func", source = "Places a worl
 Area_StepStreamSetDrawMode = { addr = 0x801F4740, source = "Calls Script_AnimStepLoop, which counts the work record's delay byte down and advances its stream at zero, then Area_SetDrawMode, which stages g_AreaDrawMode into the work record." }
 Area_UpdateMapCloud = { addr = 0x801F4768, type = "func", source = "Drifts a world-map cloud and projects its sprite and ground shadow quads." }
 g_AreaMapPoints = { addr = 0x801F4DA0, source = "World-map fishing spot coordinates and region points." }
+g_AreaLoad = { addr = 0x801F4F80, size = 0x44, source = "Area program header." }
 g_AreaRegionMessages = { addr = 0x801F4FC4, source = "World-map region description message ids indexed by area and scenario." }
 g_AreaFishingSpots = { addr = 0x801F50E4, source = "Fishing spot fish species lists for Yraall world map." }
 g_AreaFishingSpotFish = { addr = 0x801F50E5, alias = true, source = "Species list offset view into g_AreaFishingSpots." }

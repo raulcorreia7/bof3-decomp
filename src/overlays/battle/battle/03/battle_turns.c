@@ -36,7 +36,7 @@ MATCH void Battle_TurnSetupBegin(void) {
         }
         flags = g_Game.members[slot].u.turn.damage_flags.value;
         if (!(flags & 0x4000)) {
-            Battle_RestoreItem(D_80145FB2[slot * BATTLE_PARTY_STRIDE], rank);
+            Battle_RestoreItem(g_Game.members[slot].u.turn.choice, rank);
         } else {
             g_Game.members[slot].u.turn.damage_flags.value = flags & ~0x4000;
         }
@@ -174,7 +174,7 @@ MATCH void Battle_TurnNextPick(void) {
             g_Battle.target_screen_y = actor->screen_y.value + dy;
             g_Battle.target_screen_depth = actor->depth;
         } else {
-            g_Battle.selected_actor      = (PartyMember*)(g_BattleEnemies + target * BATTLE_ENEMY_STRIDE);
+            g_Battle.selected_actor      = (PartyMember*)&ENEMY_COMBATANT(target);
             g_Battle.active_turn         = (BattleTurn*)&ENEMY_COMBATANT(target).turn.command.target;
             target_enemy                 = target - 3;
             actor                        = g_BattleSelectedActor;

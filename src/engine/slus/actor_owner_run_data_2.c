@@ -274,7 +274,7 @@ const u16 D_8017F972 = 0;
 
 /* Table of 200 pointers into overlay memory (0x801F....), indexed by g_GameAreaId in the emi/etc/game/00 and emi/scenario/scena00/00 consumers. */
 /* D_8017F974 */
-void* const g_AreaLoads[AREA_COUNT] = {
+AreaLoad* const g_AreaLoads[AREA_COUNT] = {
     (void*)&D_801F3FF8, (void*)&D_801F41D0, (void*)&D_801F3A84, (void*)&D_801F3340, (void*)&D_801F3988,
     (void*)&D_801F3A90, (void*)&D_801F3210, (void*)&D_801F35B0, (void*)&D_801F53AC, (void*)&D_801F3608,
     (void*)&D_801F35E8, (void*)&D_801F30B0, (void*)&D_801F2F78, (void*)&D_801F4300, (void*)&D_801F367C,

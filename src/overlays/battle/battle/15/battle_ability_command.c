@@ -379,7 +379,7 @@ MATCH static void Battle_SetPhaseStep(void) {
 
 /* func_80097D1C */
 MATCH static void Battle_UpdateExamineCommandMode(void) {
-    g_BattleExamineStepHandlers[g_Battle.ui_mode - 4]();
+    g_BattleAbilityCommandStepHandlers[g_Battle.ui_mode + 13]();
 }
 
 /* func_80097D58 */

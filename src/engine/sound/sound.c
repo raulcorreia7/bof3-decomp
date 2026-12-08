@@ -746,14 +746,14 @@ MATCH void SND_SetBankLayout(u32 layout) {
     u32 spu6;
 
     row                           = layout & BYTE_MASK;
-    header0                       = (uptr)MEM_PTR(u8, PSX_ARENA_SND_HEAP);
+    header0                       = PSX_ARENA_SND_HEAP;
     g_EmiBanks[0].vab_id          = 0;
     seq0                          = header0 + g_SndBankHeaderSize[row][0];
     g_SndBankHeaders[0]           = header0;
     g_EmiBanks[0].vab_header      = header0;
     g_EmiBanks[0].sequence_buffer = seq0;
     g_EmiBanks[0].spu_address     = g_SndBankSPUAddress[row][0];
-    g_EmiBanks[0].se_records      = (uptr)g_SndBankSE[0];
+    g_EmiBanks[0].se_records      = PSX_GUEST_ADDR(g_SndBankSE[0]);
     g_SndBankSequences[0]         = seq0;
 
     g_EmiBanks[1].vab_id          = 1;
@@ -763,7 +763,7 @@ MATCH void SND_SetBankLayout(u32 layout) {
     g_EmiBanks[1].sequence_buffer = seq1;
     g_EmiBanks[1].vab_header      = header1;
     g_EmiBanks[1].spu_address     = g_SndBankSPUAddress[row][1];
-    g_EmiBanks[1].se_records      = (uptr)D_8014871C;
+    g_EmiBanks[1].se_records      = PSX_GUEST_ADDR(D_8014871C);
     g_SndBankSequences[1]         = seq1;
 
     g_EmiBanks[2].vab_id          = 2;
@@ -773,7 +773,7 @@ MATCH void SND_SetBankLayout(u32 layout) {
     g_EmiBanks[2].sequence_buffer = seq2;
     g_EmiBanks[2].vab_header      = header2;
     g_EmiBanks[2].spu_address     = g_SndBankSPUAddress[row][2];
-    g_EmiBanks[2].se_records      = (uptr)D_80148798;
+    g_EmiBanks[2].se_records      = PSX_GUEST_ADDR(D_80148798);
     g_SndBankSequences[2]         = seq2;
 
     g_EmiBanks[3].vab_id          = 3;
@@ -784,7 +784,7 @@ MATCH void SND_SetBankLayout(u32 layout) {
     g_EmiBanks[3].sequence_buffer = seq3;
     g_EmiBanks[3].vab_header      = header3;
     g_EmiBanks[3].spu_address     = g_SndBankSPUAddress[row][3];
-    g_EmiBanks[3].se_records      = (uptr)D_80148814;
+    g_EmiBanks[3].se_records      = PSX_GUEST_ADDR(D_80148814);
 
     g_EmiBanks[4].vab_id = 4;
     seq3 += g_SndBankSequenceSize[row][3];
@@ -792,7 +792,7 @@ MATCH void SND_SetBankLayout(u32 layout) {
     g_EmiBanks[4].sequence_buffer = seq4;
     g_EmiBanks[4].vab_header      = seq3;
     g_EmiBanks[4].spu_address     = g_SndBankSPUAddress[row][4];
-    g_EmiBanks[4].se_records      = (uptr)D_80148890;
+    g_EmiBanks[4].se_records      = PSX_GUEST_ADDR(D_80148890);
 
     g_EmiBanks[5].vab_id          = 5;
     header5                       = seq4 + g_SndBankSequenceSize[row][4];
@@ -800,7 +800,7 @@ MATCH void SND_SetBankLayout(u32 layout) {
     g_EmiBanks[5].sequence_buffer = seq5;
     g_EmiBanks[5].vab_header      = header5;
     g_EmiBanks[5].spu_address     = g_SndBankSPUAddress[row][5];
-    g_EmiBanks[5].se_records      = (uptr)D_8014890C;
+    g_EmiBanks[5].se_records      = PSX_GUEST_ADDR(D_8014890C);
 
     g_EmiBanks[6].vab_id          = 6;
     header6                       = seq5 + g_SndBankSequenceSize[row][5];
@@ -815,7 +815,7 @@ MATCH void SND_SetBankLayout(u32 layout) {
     g_SndBank6Header              = header6;
     g_SndBank6Sequence            = seq6;
     g_EmiBanks[6].spu_address     = spu6;
-    g_EmiBanks[6].se_records      = (uptr)D_80148988;
+    g_EmiBanks[6].se_records      = PSX_GUEST_ADDR(D_80148988);
 }
 
 /* Waits for the overlay loader, then starts the selection cue of the requested selection unless it is already the active one. */

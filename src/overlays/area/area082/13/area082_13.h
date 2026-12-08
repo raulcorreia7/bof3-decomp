@@ -26,7 +26,6 @@ u8 Area_StepSparks(void);
 extern u8 D_80145EED[3];
 
 /* Set while the ramp reaches its end colour. */
-extern u8 D_8014933A;
 
 /* D_801F57D0 */
 extern Callback g_AreaAngelTowerSkyStepHandlers[];

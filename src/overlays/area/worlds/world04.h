@@ -21,9 +21,6 @@ extern u8       D_801455C7;
 /* The global state byte the area update gates on. */
 extern u8       D_801F2944;
 extern u8       D_801F2945;
-extern u8       D_801F294C;
-extern u8       D_801F294D;
-extern u8       D_801F294E;
 extern u8       D_801F294F;
 /* The payload's handler pointers, then its entry coordinate pairs. */
 extern Callback D_801F3418[];

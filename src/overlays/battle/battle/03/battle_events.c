@@ -171,16 +171,7 @@ MATCH void Battle_AddMessage(s8 index, s8 record_type, u8* text) {
 
 /* func_801DE92C */
 MATCH u8 Battle_HasPendingMessages(void) {
-    s16 target_offset;
-    s16 index_offset;
-    u8  index;
-    u8  target;
-
-    target_offset = 0xC328u;
-    index_offset  = 0xBF04u;
-    target        = D_801F0000[target_offset];
-    index         = D_801F0000[index_offset];
-    return index != target;
+    BATTLE_HAS_PENDING_MESSAGES_BODY();
 }
 
 /* func_801DE94C */

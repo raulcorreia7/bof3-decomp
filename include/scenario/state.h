@@ -70,10 +70,12 @@ extern ScenarioState g_ScenarioState; /* 0x80146870 */
     MESSAGE_START_WAIT(id);                  \
     g_ScenarioState.sub_step = (next_step)
 
+struct Actor;
+
 /* The handlers of one scenario, behind g_ScenarioHandlers: update (+0x00), record, step_test, cell_test and call (+0x10). */
 typedef struct ScenarioHandlers {
     Callback update;
-    void (*record)(void*);
+    void (*record)(struct Actor*);
     s8 (*step_test)(s32, s32);
     s8 (*cell_test)(s32, s32);
     s8 (*call)(s32, s32);

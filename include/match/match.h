@@ -125,8 +125,9 @@
     do {                   \
     } while (0)
 
-/* Dead scheduling no-op (e.g. x++; x--; or x += 0) needed by GCC 2.7.2; compiled out on host. */
-#define FAKE_SCHED_NOOP(stmt) stmt
+/* Target-specific code seams: FAKE(x) expands only in matching PS1 builds; PORT(x) expands only in native host builds. */
+#define FAKE(x) x
+#define PORT(x)
 
 /* Unmatched/hand-written assembly inclusion for C source. */
 #if !defined(M2CTX)
@@ -152,9 +153,6 @@
 extern s8 D_801490BA_byte __asm__("D_801490BA");
 extern u8 D_801490BB_byte __asm__("D_801490BB");
 
-/* Const qualifier omitted in matching builds so callers that drop const keep retail bytes. */
-#define FAKE_CONST_OMIT
-
 /* Parameter list omitted in matching builds so GCC 2.7.2 passes narrow arguments unnarrowed. */
 #define FAKE_OMIT_PROTO(params)                         ()
 
@@ -166,9 +164,6 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 /* Call a function with an extra argument in matching builds to pin a register before the call. */
 #define FAKE_CALL_EXTRA_ARG(fn, ret, arg_type, arg)     (((ret (*)(arg_type))(void*)(fn))(arg))
 #define FAKE_CALL_EXTRA_ARG2(fn, ret, t1, a1, t2, a2)   (((ret (*)(t1, t2))(void*)(fn))((a1), (a2)))
-
-/* Uninitialised local whose retail value comes from an entry register. */
-#define FAKE_UNINIT(type, name)                         type name
 
 /* Overlapping BSS alias declaration: linker binds the alias symbol to its retail address. */
 #define FAKE_ALIAS_DECL(decl)                           extern decl
@@ -187,8 +182,9 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #define FAKE_OPAQUE(x)
 #define FAKE_USE(x)
 #define FAKE_CLOBBER(reg)
-#define FAKE_ORDER_FENCE()    ((void)0)
-#define FAKE_SCHED_NOOP(stmt) ((void)0)
+#define FAKE_ORDER_FENCE() ((void)0)
+#define FAKE(x)
+#define PORT(x) x
 
 #ifndef INCLUDE_ASM
 #define INCLUDE_ASM(NAME)
@@ -197,7 +193,6 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #define D_801490BA_byte         (*(s8*)&D_801490BA)
 #define D_801490BB_byte         (*(u8*)&D_801490BB)
 
-#define FAKE_CONST_OMIT         const
 #define FAKE_OMIT_PROTO(params) params
 
 #define FAKE_EXTERN_VIEW_DECL(type, sym, view_tag) \
@@ -208,8 +203,6 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 
 #define FAKE_CALL_EXTRA_ARG(fn, ret, arg_type, arg)   ((void)(arg), (fn)())
 #define FAKE_CALL_EXTRA_ARG2(fn, ret, t1, a1, t2, a2) ((void)(a2), (fn)(a1))
-
-#define FAKE_UNINIT(type, name)                       type name = 0
 
 #define FAKE_ALIAS_DECL(decl)                         struct decomp_alias_decl
 

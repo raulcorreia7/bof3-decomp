@@ -246,7 +246,7 @@ MATCH static void BMagic_InfluenceMarkStart(void) {
     if (SELF(PartyMember)->param.timer < BATTLE_PARTY_CHARACTERS_COUNT) {
         battler = &g_Game.members[SELF(PartyMember)->param.timer];
     } else {
-        battler = (PartyMember*)(g_BattleEnemies + SELF(PartyMember)->param.timer * BATTLE_ENEMY_STRIDE);
+        battler = (PartyMember*)&ENEMY_COMBATANT(SELF(PartyMember)->param.timer);
     }
     GFX_PaletteFreeFadeTarget(battler);
     SELF(PartyMember)->timer          = GFX_PaletteAllocFade(battler, 0, 0, 0, 1);

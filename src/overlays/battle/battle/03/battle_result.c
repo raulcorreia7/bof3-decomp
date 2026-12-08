@@ -325,7 +325,7 @@ MATCH void Battle_WriteBackParty(void) {
     if (g_Battle.party_count != 0) {
         do {
             index = i & BYTE_MASK;
-            off   = index * BATTLE_PARTY_STRIDE;
+            off   = index * sizeof(PartyMember);
             if ((g_Game.members[index].chr.status & STATUS_KO) != 0u) {
                 rec                                  = g_Game.members[index].character_index;
                 value                                = g_SaveData.characters[rec].fatigue;

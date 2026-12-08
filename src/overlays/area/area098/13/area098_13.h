@@ -67,10 +67,9 @@ extern u16 D_801F651C;
 #define AREA_SPAWN_SLOT_CORE_SHADE  0x40
 #define AREA_SPAWN_SLOT_RADIUS_STEP 0x10
 /* func_801F4D44 */
-void      Area_DeisClearMotes(void);
+void Area_DeisClearMotes(void);
 /* func_801F5050 */
-void      Area_DeisDrawWall(u8 shade);
-extern u8 D_8014554C[];
+void Area_DeisDrawWall(u8 shade);
 
 void        GFX_DrawColorFan(s32* pos, s16 origin, s32 flags);
 /* func_801F48E8 */

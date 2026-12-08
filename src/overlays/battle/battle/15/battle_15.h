@@ -3,6 +3,7 @@
 
 /* The battle/battle/15 overlay's local declarations: the command, step and damage dispatch tables, the actor views it shares with battle/battle/03 and the prototypes its units use. The common records are in battle/records. */
 
+#include "battle/bmagic.h"
 #include "overlays/battle/battle.h"
 #include "menu/save_data.h"
 #include <stdio.h>
@@ -460,15 +461,8 @@ extern u8          g_BattleLearnOddsPeco[];
 extern u16         D_800B50EC[][7];
 /* D_800B5108 */
 extern Callback    g_BattleLoadScriptedEncounterHandlers[];
-/* The entry `offset` bytes into the effect module g_BattleEffectModule, where an archive loads,, or in the boss image g_BattleBossModule. */
-/* D_801EEC00 */
-extern u8          g_BattleEffectModule[];
-#define BATTLE_EFFECT_ENTRY(offset) ((Callback)(g_BattleEffectModule + (offset)))
-/* D_800C19A8 */
-extern u8 g_BattleBossModule[];
-#define BATTLE_BOSS_ENTRY(offset) ((Callback)(g_BattleBossModule + (offset)))
 /* D_800B65F8 */
-extern BattleSelection       g_BattleSelections[];
+extern PORT(const) BattleSelection g_BattleSelections[];
 extern BattleSelectionAction D_800B65FC[];
 /* D_800B6BF0 */
 extern u8                    g_BattleStatChangeStats[4];
@@ -979,6 +973,7 @@ void func_800C18FC(void);
 void func_800C1908(void);
 void func_800C1930(void);
 void func_800C1984(void);
+void func_800C19A8(void);
 void func_800C19C4(void);
 void func_800C19C8(void);
 void func_800C19DC(void);
@@ -1047,6 +1042,32 @@ void Battle_AddMessage(u32 index, u32 record_type, u8* text);
 /* func_801DEA64 */
 void Battle_ShowMessage(void* message_slot);
 s32  func_801DEE4C(void);
+/* Battle effect overlay entry points referenced by g_BattleSelections. */
+void func_801EEC10(void);
+void func_801EEC14(void);
+void func_801EEC18(void);
+void func_801EEC1C(void);
+void func_801EEC20(void);
+void func_801EEC24(void);
+void func_801EEC28(void);
+void func_801EEC2C(void);
+void func_801EEC30(void);
+void func_801EEC34(void);
+void func_801EEC38(void);
+void func_801EEC44(void);
+void func_801EEC48(void);
+void func_801EEC50(void);
+void func_801EEC64(void);
+void func_801EEC7C(void);
+void func_801EECA0(void);
+void func_801EECF0(void);
+void func_801EF058(void);
+void func_801EF248(void);
+void func_801EF384(void);
+void func_801EF644(void);
+void func_801EF72C(void);
+void func_801EFA74(void);
+void func_801EFD30(void);
 /* func_801AF494 */
 /* func_801AF930 */
 void UI_ListDrawAbilityRow(s32 x, s32 y, u8 shade, u8 element, u8* name, u8 cost, u8 flags);

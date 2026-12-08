@@ -333,7 +333,7 @@ MATCH s32 Battle_LearnSkill(void) {
     for (i = 0; (i & BYTE_MASK) < 3U; i++) {
         slot = i;
         if ((Battle_SlotIsBlocked(slot) & BYTE_MASK) == 0) {
-            off   = slot * BATTLE_PARTY_STRIDE;
+            off   = slot * sizeof(PartyMember);
             flags = g_Game.members[slot].u.turn.damage_flags.value;
             if (flags & 0x8) {
                 if ((Battle_HasLearnedAbility((u8)g_Battle.action->ability_id) & BYTE_MASK) == 0) {

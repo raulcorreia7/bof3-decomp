@@ -13,7 +13,7 @@ static inline void Effect_CopyActiveBattlerToSlot(u32 slot) {
         dest  = (Battler*)&g_BattleEffects[slot & BYTE_MASK];
         *dest = *src;
     } else {
-        offset = (battler - BATTLE_PARTY_CHARACTERS_COUNT) * BATTLE_ENEMY_STRIDE;
+        offset = (battler - BATTLE_PARTY_CHARACTERS_COUNT) * sizeof(EnemyBattler);
         dest   = (Battler*)&g_BattleEffects[slot & BYTE_MASK];
         *dest  = *(Battler*)((u8*)g_BattleEnemyBattlers + offset);
     }

@@ -118,8 +118,8 @@ MATCH void Battle_StartBattlerGhosts(void) {
             }
             slot                                       = Battle_AllocEffect(BATTLE_EFFECT_MODE_BATTLER, 7);
             *(Battler*)&g_BattleEffects[(u8)slot]      = *(Battler*)&g_BattleEnemyBattlers[enemy];
-            (&g_BattleEffects[(u8)slot])->target.enemy = (EnemyBattler*)g_BattleEnemies + index;
-            SELF_SET((EnemyBattler*)g_BattleEnemies + index);
+            (&g_BattleEffects[(u8)slot])->target.enemy = &ENEMY_COMBATANT(index);
+            SELF_SET(&ENEMY_COMBATANT(index));
         }
         (&g_BattleEffects[(u8)slot])->effect_type    = 7;
         (&g_BattleEffects[(u8)slot])->slot_mode      = 0;

@@ -51,6 +51,7 @@ def make_repo(tmp_path: Path, base: str) -> Path:
     (repo / "config/kept/address_names.toml").write_text("")
     (repo / "exports/port_manifest.json").write_text(
         "{\n"
+        '  "addr_data_symbols":[],\n'
         '  "aliases":{},\n'
         '  "code_trampolines":[],\n'
         '  "grown_globals":[],\n'

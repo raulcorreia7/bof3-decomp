@@ -24,7 +24,7 @@ MATCH void Battle_QueueAction(s16 amount, u8 battler_index) {
         g_BattleEffects[action_slot].target.party = &g_Game.members[battler_index];
         target_flags                              = g_Game.members[battler_index].u.turn.target_flags;
     } else {
-        g_BattleEffects[action_slot].target.enemy = (EnemyBattler*)g_BattleEnemies + battler_index;
+        g_BattleEffects[action_slot].target.enemy = &ENEMY_COMBATANT(battler_index);
         target_flags                              = ENEMY_COMBATANT(battler_index).turn.target_flags;
     }
 
@@ -75,7 +75,7 @@ MATCH void Battle_QueueActionEffect(s16 target_index, u8 battler_index) {
         g_BattleEffects[action_slot].target.party = &g_Game.members[battler_index];
         target_flags                              = g_Game.members[battler_index].u.turn.target_flags;
     } else {
-        g_BattleEffects[action_slot].target.enemy = (EnemyBattler*)g_BattleEnemies + battler_index;
+        g_BattleEffects[action_slot].target.enemy = &ENEMY_COMBATANT(battler_index);
         target_flags                              = ENEMY_COMBATANT(battler_index).turn.target_flags;
     }
 

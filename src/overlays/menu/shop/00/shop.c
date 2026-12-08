@@ -213,7 +213,7 @@ MATCH void Shop_BuyOpen(void) {
             i++;
         }
     }
-    g_UIPanelTasks[8].pos.vx                = BATTLE_PARTY_STRIDE;
+    g_UIPanelTasks[8].pos.vx                = SCREEN_WIDTH;
     g_UIPanelTasks[8].pos.vy                = 0x3E;
     g_UIPanelTasks[8].active                = 1;
     g_UIPanelTasks[8].panel                 = 7;
@@ -634,7 +634,7 @@ MATCH void Shop_RunSell(void) {
 MATCH void Shop_SellOpen(void) {
     u8* state;
 
-    g_UIPanelTasks[7].pos.vx         = BATTLE_PARTY_STRIDE;
+    g_UIPanelTasks[7].pos.vx         = SCREEN_WIDTH;
     g_UIPanelTasks[7].pos.vy         = 0x3E;
     g_UIPanelTasks[7].active         = 1;
     g_UIPanelTasks[7].panel          = 7;
@@ -937,7 +937,7 @@ MATCH void Shop_SellOnlyOpen(void) {
     D_80148625 = 7;
     D_80148626 = 3;
     *p         = 0;
-    D_80148430 = BATTLE_PARTY_STRIDE;
+    D_80148430 = SCREEN_WIDTH;
     D_80148432 = 0x3E;
     p -= 0x1F8;
     *p         = 1;

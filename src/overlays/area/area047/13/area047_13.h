@@ -6,7 +6,6 @@
 
 #include "overlays/area/worlds/world01.h"
 
-extern s32      D_80145EC4;
 /* D_801F39C8 */
 extern Callback g_AreaModeHandlers[];
 

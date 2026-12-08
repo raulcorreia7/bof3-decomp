@@ -23,15 +23,12 @@ extern s8            D_801448EA[1];
 /* The game state the overlay tests. */
 extern u32           D_80145034; /* 0x80145034 */
 extern u32           D_80145038;
-extern u8            D_8014554C[]; /* 0x8014554C */
-extern u8            D_8014554F[];
 extern u8            D_801455C3;
 extern u8            D_801455C4;
 extern u8            D_801455C5;
 /* The fairy village rooms, eight bytes each. */
 /* D_801457A8 */
 extern const u8      g_FairyRooms[];
-extern s32           D_80145EC4; /* 0x80145EC4 */
 extern u8            D_8014842D;
 extern u8            D_8014842E;
 extern u8            D_8014842F;
@@ -51,10 +48,8 @@ extern s8            D_80148600;
 extern u8            D_8014860A;
 extern u8            D_8014860B;
 extern u8            D_80148655;
-extern s8            D_8014865B;
 extern u8            D_8014865D;
 extern u8            D_80148661;
-extern u8            D_80148698;
 extern u8            D_8014869C;
 extern u8            D_8014869D;
 /* D_801EC628 */
@@ -75,11 +70,11 @@ extern u8            g_MenuLabelDefense[4];
 extern u8            g_MenuLabelIntelligence[4];
 
 /* D_801E5A24 (shop), D_801ECB40 (start) */
-extern UvRect      g_MenuClutStripCells[];
+extern UvRect      g_MenuClutStripCells[43];
 /* D_801E5AD0 (shop), D_801ECBEC (start) */
-extern u8          g_MenuClutStripEntries[];
+extern u8          g_MenuClutStripEntries[0x4C];
 /* D_801E5B1C (shop), D_801ECC38 (start) */
-extern u8          g_MenuClutStripPalettes[];
+extern u8          g_MenuClutStripPalettes[4];
 /* D_801E6074 (shop), D_801ED804 (start) */
 extern u8          g_SaveSlotFirst;
 /* D_801E6078 (shop), D_801ED808 (start) */
@@ -91,9 +86,6 @@ extern SaveSlotRow g_SaveSlots[];
 extern u8          g_Fairies[][9];
 /* The active village UI record the fairy scenes hand to one another. */
 extern u8*         D_801F2948;
-extern u8          D_801F294C;
-extern u8          D_801F294D;
-extern u8          D_801F294E;
 /* Bate and Shisu read scenario_id from the resident scenario record. */
 struct ScenarioState;
 

@@ -139,10 +139,6 @@ extern u8  D_8014402C[];
 extern u8  D_80144030[];
 extern u8  D_80144034[];
 extern s32 D_80146954;
-/* The start-menu panel: its value, its request flag and its step byte. */
-extern s8  D_8014865C;
-extern u8  D_80148698;
-extern u8  D_80148699;
 extern s16 D_801492DA;
 
 extern s16 D_801492DC;
@@ -165,9 +161,6 @@ extern s8       g_SceneRocketTremors[];
 extern u8       g_ScenePositions[];
 /* D_801FA230 */
 extern Callback g_ScenePositionDispatch[];
-
-/* The eight 16-byte path points the scene's quad draws from; Scene_BoxFillVertices stamps the box's eight corners into D_801FA240 and Scene_BoxDrawQuad draws them. */
-extern ScenePathPoint g_SceneLaserCorners[];
 
 /* func_801F6DD4 */
 void Scene_ExpandLaserBox(void);

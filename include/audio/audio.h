@@ -120,4 +120,10 @@ ASSERT_SIZE(SndVoiceMixer, 0xF0);
 
 /* D_80145029 */
 extern u8 g_SndBGMId; /* active row of the BGM selection table (g_BGMTracks) */
+/* D_80181E8C */
+#ifdef FAKE_DECL_BGM_TRACKS_NONCONST
+extern BGMTrack g_BGMTracks[BGM_TRACK_COUNT];
+#else
+extern const BGMTrack g_BGMTracks[BGM_TRACK_COUNT];
+#endif
 #endif

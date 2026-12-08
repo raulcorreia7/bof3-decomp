@@ -312,7 +312,7 @@ MATCH void func_801BD394(void) {
         flag = 1;
     }
     actor = SELF(Actor);
-    slot  = (Actor*)((u8*)g_Game.members + actor->vars[3] * BATTLE_PARTY_STRIDE);
+    slot  = (Actor*)&g_Game.members[actor->vars[3]];
     count = slot->timer;
     x     = slot->pos.x.fixed + slot->vel.x * count;
     y     = slot->pos.y.fixed + slot->vel.y * count;

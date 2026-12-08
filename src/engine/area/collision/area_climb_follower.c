@@ -94,7 +94,7 @@ MATCH void Area_QueuePartyDraw(void) {
     s32 off;
 
     for (index = g_PartySize - 1; index >= 0; index--) {
-        off = index * BATTLE_PARTY_STRIDE;
+        off = index * sizeof(PartyMember);
         if ((((u8*)g_Game.members)[off] & 0x40) == 0) {
             SELF_SET(((u8*)g_Game.members + off));
             if (g_GameRequest == GAME_REQUEST_BATTLE) {

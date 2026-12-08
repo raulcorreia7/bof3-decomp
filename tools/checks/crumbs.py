@@ -131,6 +131,7 @@ def classify(file: str, line: int, head: str, end: str) -> Stmt | None:
     cut = head.split("=")[0] if "=" in head else head
     cut = re.sub(r"__attribute__\s*\(\(.*?\)\)", " ", cut)
     cut = re.sub(r"\bALIGNED\s*\([^)]*\)", " ", cut)
+    cut = re.sub(r"\b(?:FAKE|PORT)\s*\([^)]*\)", " ", cut)
     words = set(re.findall(r"\b\w+\b", cut.split("(")[0]))
     extern = "extern" in words
     brace = "{}" in cut

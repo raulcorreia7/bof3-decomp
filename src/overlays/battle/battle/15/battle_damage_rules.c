@@ -318,7 +318,7 @@ MATCH void Battle_AddStatus(u8 battler_index, u16 status_mask) {
         merged                          = merged | g_Battle.pending_status;
         g_Game.members[slot].chr.status = merged;
     } else {
-        GFX_PaletteFreeFadeTarget(&((EnemyBattler*)g_BattleEnemies)[slot].header);
+        GFX_PaletteFreeFadeTarget(&ENEMY_COMBATANT(slot).header);
         merged                       = ENEMY_COMBATANT(slot).status | g_Battle.pending_status;
         ENEMY_COMBATANT(slot).status = merged;
     }
@@ -357,8 +357,8 @@ MATCH static u8 func_800A36BC(s32 battler_index, s32 compare_value) {
  * magic-defense bit changes, and restores the active work pointer. */
 /* func_800A36F0 */
 MATCH u16 Battle_CureStatus(u8 battler_index, u16 status_mask) {
-    u16 status;
-    u32 saved_work;
+    u16  status;
+    uptr saved_work;
 
     if (BATTLER_IS_PLAYER(battler_index)) {
         status = g_Game.members[battler_index].chr.status;
@@ -420,7 +420,7 @@ MATCH u16 Battle_CureStatus(u8 battler_index, u16 status_mask) {
         Battle_StartStatusFade(g_Game.members[battler_index].chr.status);
     } else {
         volatile u8* battler;
-        battler = (u8*)(&((EnemyBattler*)g_BattleEnemies)[battler_index]);
+        battler = (u8*)&ENEMY_COMBATANT(battler_index);
         GFX_PaletteFreeFadeTarget(battler);
         saved_work                            = g_BattleWorkCell;
         ENEMY_COMBATANT(battler_index).status = status;

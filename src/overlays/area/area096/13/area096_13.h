@@ -8,7 +8,7 @@
 
 /* The cell each of the payload's fifteen quads is drawn at. */
 /* D_801F3624 */
-extern AreaQuadCell g_AreaFloorTileCells[];
+extern AreaQuadCell g_AreaFloorTileCells[16];
 
 /* The payload's fifteen quad cells, three bytes each. */
 #define AREA_PAYLOAD_QUAD_COUNT 15
@@ -20,5 +20,14 @@ void Area_FloorTilesCountdown(void);
 void Area_FloorTilesStart(void);
 void Area_FloorTilesWait(void);
 void Area_SweepDepthStep(void);
+
+void func_801F3078(void);
+void func_801F3188(void);
+void func_801F32FC(void);
+void Area_StartDirectionalScript(Actor* actor);
+void Area_TurnAtCell(void);
+void Area_ToggleCellCode(void);
+void Area_FlipStoredActorFacingX(void);
+void Area_UpdateCameraHeight(void);
 
 #endif

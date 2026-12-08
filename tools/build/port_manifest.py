@@ -38,8 +38,9 @@ from build.emit_images import (
 SDK_PROTO = re.compile(r"\b([A-Za-z_]\w*)\s*\(")
 SDK_SOURCE = re.compile(r"\bLIB(API|C|C2|CARD|CD|ETC|GPU|GTE|GS|MATH|PRESS|SND|SPU)\b")
 ADDR_SYM = re.compile(r"\bD_([0-9A-F]{8})\b")
-BOSS_FUNC_SYM = re.compile(r"\b(func_([0-9A-F]{8}))\b")
-BOSS_IMPORT_CONSUMERS = frozenset({"emi/battle/battle/03", "emi/battle/battle/15"})
+FUNC_REF_SYM = re.compile(r"\b(func_([0-9A-F]{8}))\b")
+C_COMMENT_RE = re.compile(r"/\*.*?\*/|//[^\n]*", re.S)
+RESIDENT_IMAGES = frozenset({"exe/slus_004_22", "emi/etc/game/00"})
 DEFAULT_OUTPUT = Path("exports/port_manifest.json")
 SCHEMA_VERSION = "bof3.port-manifest/v1"
 
@@ -62,7 +63,7 @@ _GROWN_GLOBAL_SPECS: dict[str, tuple[str, int, str]] = {
     "g_SceneActorDefs": ("struct AreaActorDef*", 4, "exe/slus_004_22"),
     "g_SysSectorBuffer": ("void*", 4, "exe/slus_004_22"),
     "g_GfxUploadCursor": ("u8*", 4, "exe/slus_004_22"),
-    "g_PaletteFades": ("PaletteFade[16]", 0x180, "exe/slus_004_22"),
+    "g_PaletteFades": ("PaletteFade[32]", 32 * 0x0C, "exe/slus_004_22"),
     "g_PaletteAnimations": ("GraphicsPaletteAnimation[8]", 0x80, "exe/slus_004_22"),
     "g_Game": ("GameState", 0x41C, "exe/slus_004_22"),
     "g_Battle": ("BattleState", 0xFC, "exe/slus_004_22"),
@@ -70,7 +71,7 @@ _GROWN_GLOBAL_SPECS: dict[str, tuple[str, int, str]] = {
     "g_SceneFlags": ("u32*", 4, "exe/slus_004_22"),
     "g_CurrentActor": ("Actor*", 4, "exe/slus_004_22"),
     "g_Actors": ("Actor[34]", 34 * 0x98, "exe/slus_004_22"),
-    "D_80147CFC": ("PanelSortItem[65]", 65 * 0x0C, "exe/slus_004_22"),
+    "D_80147CFC": ("PanelSortItem[103]", 103 * 0x0C, "exe/slus_004_22"),
     "g_ScriptActor": ("Actor*", 4, "exe/slus_004_22"),
     "g_ScriptState": ("ScriptState*", 4, "exe/slus_004_22"),
     "g_AreaDrawActors": ("Actor*[30]", 30 * 4, "exe/slus_004_22"),
@@ -81,7 +82,7 @@ _GROWN_GLOBAL_SPECS: dict[str, tuple[str, int, str]] = {
     "g_AreaMap": ("AreaMap", 0x0C, "exe/slus_004_22"),
     "g_AreaCellDrawHandlers": ("CellDrawCallback[77]", 77 * 4, "exe/slus_004_22"),
     "g_BundleOpcodes": ("BundleOpcodeCallback[7]", 7 * 4, "exe/slus_004_22"),
-    "g_AreaLoads": ("void* const[200]", 200 * 4, "exe/slus_004_22"),
+    "g_AreaLoads": ("AreaLoad* const[200]", 200 * 4, "exe/slus_004_22"),
     "D_80181E40": ("ScriptList[15]", 15 * 8, "exe/slus_004_22"),
     "g_ScenarioHandlers": ("ScenarioHandlers*[20]", 20 * 4, "emi/etc/game/00"),
     "D_801CD4C0": ("Callback*[20]", 20 * 4, "emi/etc/game/00"),
@@ -93,6 +94,7 @@ _GROWN_GLOBAL_SPECS: dict[str, tuple[str, int, str]] = {
     "D_801EB4DC": ("BattleEventSlot*", 4, "emi/battle/battle/03"),
     "g_BattleEffectBattler": ("PartyMember*", 4, "emi/battle/battle/03"),
     "g_BattleCurrentEnemy": ("EnemyBattler*", 4, "emi/battle/battle/03"),
+    "g_BattleEventSlots": ("BattleEventSlot[8]", 8 * 0x0C, "emi/battle/battle/03"),
     "g_BattleEnemyBattlers": ("EnemyBattler[8]", 8 * 0x118, "emi/battle/battle/03"),
     "D_801EC2E0": ("BattleEffect*", 4, "emi/battle/battle/03"),
     "g_BattleEffects": ("BattleEffect[48]", 48 * 0x78, "emi/battle/battle/03"),
@@ -175,13 +177,13 @@ _ACTOR_TAIL_OFFSETS: dict[int, str] = {
 _SCROLL_SCRIPT_OFFSETS: dict[int, str] = {
     0x74: "script_state.flags",
     0x75: "script_state.wait_timer",
-    0x76: "script_state.unk_02",
+    0x76: "script_state.count",
     0x77: "script_state.script_index",
-    0x78: "script_state.speed",
+    0x78: "script_state.move_mode",
     0x79: "script_state.direction",
-    0x7A: "script_state.unk_06",
-    0x7B: "script_state.step_count",
-    0x7C: "script_state.unk_08",
+    0x7A: "script_state.callback_index",
+    0x7B: "script_state.steps",
+    0x7C: "script_state.message_id",
     0x7E: "script_state.cursor",
 }
 
@@ -237,13 +239,13 @@ _PARTY_MEMBER_OFFSETS: dict[int, str] = {
     0x00: "header.flags",
     0x01: "header.mode",
     0x02: "header.step",
-    0x03: "sub.raw",
-    0x04: "pick.raw",
+    0x03: "sub.vars",
+    0x04: "pick.vars",
     0x05: "slot",
     0x08: "facing",
-    0x09: "arg.raw",
+    0x09: "arg.vars",
     0x0A: "timer",
-    0x0B: "param.raw",
+    0x0B: "param.vars",
     0x2E: "screen_x.value",
     0x30: "screen_y.value",
     0x32: "depth",
@@ -254,18 +256,22 @@ _PARTY_MEMBER_OFFSETS: dict[int, str] = {
     0x58: "script_pc",
     0x5D: "tint.rgb.r",
     0x70: "speed",
-    0x74: "chr.character_id",
-    0x79: "chr.status",
-    0x80: "chr.hp",
-    0x88: "chr.stats.max_hp",
-    0x8A: "chr.stats.max_ap",
-    0x90: "chr.stats.pwr",
-    0x118: "u.field.type",
-    0x11A: "u.field.value",
-    0x120: "u.turn.damage",
-    0x122: "u.turn.hit_flags",
-    0x124: "u.turn.action_flags",
-    0x128: "u.turn.effect_flags",
+    0x74: "chr.name[0]",
+    0x79: "chr.character_id",
+    0x80: "chr.status",
+    0x88: "chr.hp",
+    0x8A: "chr.ap",
+    0x90: "chr.stats.max_hp",
+    0x92: "chr.stats.max_ap",
+    0x94: "chr.stats.power",
+    0x118: "u.field.flags",
+    0x11A: "u.turn.command.id",
+    0x11C: "u.turn.hp_change",
+    0x11E: "u.turn.ap_change",
+    0x120: "u.turn.target_flags",
+    0x122: "u.turn.choice",
+    0x124: "u.turn.damage_flags.value",
+    0x128: "u.turn.action_flags.value",
     0x12C: "status.stat_multipliers[0]",
     0x12D: "status.stat_multipliers[1]",
     0x12E: "status.stat_multipliers[2]",
@@ -286,12 +292,12 @@ _GAME_TAIL_OFFSETS: dict[int, str] = {
     0x3CA: "walk_flags",
     0x3CC: "input",
     0x3D0: "gather.active",
-    0x3D1: "gather.step",
-    0x3D2: "gather.timer",
-    0x3D4: "gather.target_x",
-    0x3D6: "gather.target_y",
-    0x3D8: "gather.step_x",
-    0x3DA: "gather.step_y",
+    0x3D1: "gather.mode",
+    0x3D2: "gather.member_index",
+    0x3D4: "gather.origin_x.part.fraction",
+    0x3D6: "gather.origin_x.part.integer",
+    0x3D8: "gather.origin_y.part.fraction",
+    0x3DA: "gather.origin_y.part.integer",
     0x3E7: "height_zone_flags",
     0x410: "base_x.fixed",
     0x414: "base_y.fixed",
@@ -332,11 +338,11 @@ _PANEL_TASK_OFFSETS: dict[int, str] = {
     0x03: "state",
     0x04: "pos.vx",
     0x06: "pos.vy",
-    0x08: "v.bytes[0]",
-    0x09: "v.bytes[1]",
-    0x0A: "v.bytes[2]",
-    0x0B: "v.bytes[3]",
-    0x0C: "v.bytes[4]",
+    0x08: "v.vars[0]",
+    0x09: "v.vars[1]",
+    0x0A: "v.vars[2]",
+    0x0B: "v.vars[3]",
+    0x0C: "v.vars[4]",
     0x0D: "flags",
     0x0E: "ap_extra_bar",
     0x0F: "layer",
@@ -519,8 +525,8 @@ def _resolve_grown_addr(addr: int) -> tuple[str, str, int | None] | None:
         if member is not None:
             return "g_Actors", f"g_Actors[{idx}].{member}", None
         return "g_Actors", f"((u8*)&g_Actors[{idx}])[{sub}]", None
-    # D_80147CFC PanelSortItem[65] (0x80147CFC..0x80148008)
-    if 0x80147CFC <= addr < 0x80148008:
+    # D_80147CFC PanelSortItem[103] (0x80147CFC..0x801481D0, stops before D_801481D8)
+    if 0x80147CFC <= addr < 0x801481D0:
         idx, sub = divmod(addr - 0x80147CFC, 0x0C)
         if sub == 0:
             return "D_80147CFC", f"D_80147CFC[{idx}]", None
@@ -674,7 +680,7 @@ def _grown_globals(tables: dict) -> list[dict[str, object]]:
 
 
 _PTR_ARRAY_DEF = re.compile(
-    r"^\s*(?:static\s+)?(?:const\s+)?(?:(?:[A-Za-z_]*Callback)|(?:(?:const\s+)?[A-Za-z_]\w*\s*\*))\s+([A-Za-z_]\w*)\s*\[(\d*)\]\s*(?:ALIGNED\(\d+\)\s*)?=",
+    r"^\s*(?:static\s+)?(?:(?:const|PORT\(\s*const\s*\))\s+)?(?:(?:[A-Za-z_]*Callback)|(?:(?:(?:const|PORT\(\s*const\s*\))\s+)?[A-Za-z_]\w*\s*\*))\s+([A-Za-z_]\w*)\s*\[(\d*)\]\s*(?:ALIGNED\(\d+\)\s*)?=",
     re.M,
 )
 
@@ -721,9 +727,14 @@ def _image_ptr_aliases(
     return sorted(out, key=lambda r: (int(r[0]), str(r[1])))
 
 
-def _code_trampolines(root: Path) -> list[list[int | str]]:
-    """Return ``[[addr, name], ...]`` for overlay code targets cast from data-named externs."""
+def _code_trampolines(
+    root: Path,
+    extra_funcs: dict[int, str] | None = None,
+) -> list[list[int | str]]:
+    """Return ``[[addr, name], ...]`` for overlay code targets cast from data-named externs or imported by address."""
     targets: dict[int, str] = {}
+    if extra_funcs:
+        targets.update(extra_funcs)
     sources = (
         ("src/engine/game/00/data.c", "g_SceneObjects"),
         ("src/engine/slus/actor_owner_run_data_2.c", "g_AreaCellDrawHandlers"),
@@ -740,6 +751,22 @@ def _code_trampolines(root: Path) -> list[list[int | str]]:
         for sym in re.findall(r"&(D_[0-9A-F]{8})\b", m.group(1)):
             targets[int(sym[2:], 16)] = sym
     return [[addr, name] for addr, name in sorted(targets.items())]
+
+
+def _addr_data_symbols(root: Path) -> list[list[int | str]]:
+    """Return ``[[addr, name], ...]`` for every ``D_<HEX>`` symbol referenced in ``src/`` or ``include/``."""
+    seen: dict[int, str] = {}
+    for base in (root / "src", root / "include"):
+        if not base.is_dir():
+            continue
+        for path in base.rglob("*"):
+            if path.suffix not in (".c", ".h") or not path.is_file():
+                continue
+            text = C_COMMENT_RE.sub("", path.read_text(errors="replace"))
+            for m in ADDR_SYM.finditer(text):
+                addr = int(m.group(1), 16)
+                seen.setdefault(addr, f"D_{addr:08X}")
+    return [[addr, name] for addr, name in sorted(seen.items())]
 
 
 def _check_grown_span_coverage(
@@ -886,7 +913,7 @@ def _sdk_names(root: Path) -> list[str]:
 
 _EMI_CONST_CACHE: dict[Path, dict[str, int]] = {}
 _FIRST_DATA_DEF = re.compile(
-    r"(?:^|\n)(?:(?:static|const|volatile)\s+)*([A-Za-z_]\w*)\s+([A-Za-z_]\w*)(?:\[[^\]]*\])?(?:\s+ALIGNED\(\d+\))?\s*=\s*(\{[^;]*|\S[^;]*);",
+    r"(?:^|\n)(?:(?:static|const|PORT\(\s*const\s*\)|volatile)\s+)*([A-Za-z_]\w*)\s+([A-Za-z_]\w*)(?:\[[^\]]*\])?(?:\s+ALIGNED\(\d+\))?\s*=\s*(\{[^;]*|\S[^;]*);",
     re.S,
 )
 _AREA_MODULE_ID = re.compile(
@@ -1079,25 +1106,34 @@ def _check_scenario_handlers(images: list[dict[str, object]]) -> None:
         raise ValueError("\n".join(errors))
 
 
-def _boss_overlay_imports(
+def _external_func_imports(
     root: Path,
     img: dict[str, object],
-    boss_funcs_by_addr: dict[int, list[str]],
+    all_funcs_by_addr: dict[int, list[str]],
 ) -> list[list[object]]:
-    """Return ``[[addr, name, providing_images], ...]`` for boss-overlay hooks referenced by ``img``."""
-    refs: dict[int, str] = {}
+    """Return ``[[addr, name, providing_images], ...]`` for external ``func_<HEX>`` refs in ``img``."""
+    img_id = str(img.get("id", ""))
+    own_addrs = {int(row[0]) for row in img.get("funcs", ())}  # type: ignore[union-attr]
+    refs: dict[int, tuple[str, list[str]]] = {}
     for unit in img.get("units", ()):  # type: ignore[union-attr]
         path = root / str(unit["file"])  # type: ignore[index]
         if not path.is_file():
             continue
-        text = path.read_text(errors="replace")
-        for match in BOSS_FUNC_SYM.finditer(text):
+        text = C_COMMENT_RE.sub("", path.read_text(errors="replace"))
+        for match in FUNC_REF_SYM.finditer(text):
             addr = int(match.group(2), 16)
-            if addr in boss_funcs_by_addr:
-                refs.setdefault(addr, match.group(1))
+            if addr in own_addrs or addr in refs:
+                continue
+            providers = [
+                pid for pid in all_funcs_by_addr.get(addr, ()) if pid != img_id
+            ]
+            if providers:
+                refs[addr] = (match.group(1), providers)
     return [
-        [addr, name, boss_funcs_by_addr[addr]]
-        for addr, name in sorted(refs.items(), key=lambda kv: (kv[0], kv[1]))
+        [addr, name, providers]
+        for addr, (name, providers) in sorted(
+            refs.items(), key=lambda kv: (kv[0], kv[1][0])
+        )
     ]
 
 
@@ -1114,41 +1150,49 @@ def build_manifest(root: Path) -> dict[str, object]:
     # Deduplicate overlay imports that are already present in any image's
     # exported funcs/data or in the resident images' imports.
     known: set[tuple[int, str]] = set()
-    boss_providers: dict[int, set[str]] = {}
+    func_providers: dict[int, set[str]] = {}
+    resident_exact_funcs: set[tuple[int, str]] = set()
     for img in images:
         img_id = str(img["id"])
-        is_boss = img_id.startswith("emi/boss/")
+        is_resident = img_id in RESIDENT_IMAGES
         for addr, _, name in img["funcs"]:  # type: ignore[union-attr]
             known.add((addr, name))
-            if is_boss:
-                boss_providers.setdefault(int(addr), set()).add(img_id)
+            func_providers.setdefault(int(addr), set()).add(img_id)
+            if is_resident:
+                resident_exact_funcs.add((int(addr), str(name)))
         for addr, name, _ in img["data"]:  # type: ignore[union-attr]
             known.add((addr, name))
-        if img_id in ("exe/slus_004_22", "emi/etc/game/00"):
+        if is_resident:
             for addr, name in img["imports"]:  # type: ignore[union-attr]
                 known.add((addr, name))
-    boss_funcs_by_addr = {addr: sorted(ids) for addr, ids in boss_providers.items()}
+    all_funcs_by_addr = {addr: sorted(ids) for addr, ids in func_providers.items()}
+    trampoline_funcs: dict[int, str] = {}
     for img in images:
         img_id = str(img["id"])
-        if img_id not in ("exe/slus_004_22", "emi/etc/game/00"):
+        if img_id not in RESIDENT_IMAGES:
             img["imports"] = [
                 pair
                 for pair in img["imports"]  # type: ignore[union-attr]
                 if (pair[0], pair[1]) not in known
             ]
-        if img_id in BOSS_IMPORT_CONSUMERS:
-            boss_imports = _boss_overlay_imports(root, img, boss_funcs_by_addr)
-            seen = {(int(row[0]), str(row[1])) for row in boss_imports}
+        ext_imports = _external_func_imports(root, img, all_funcs_by_addr)
+        if ext_imports:
+            for row in ext_imports:
+                r_addr, r_name = int(row[0]), str(row[1])
+                if (r_addr, r_name) not in resident_exact_funcs:
+                    trampoline_funcs.setdefault(r_addr, r_name)
+            seen = {(int(row[0]), str(row[1])) for row in ext_imports}
             merged: list[list[object]] = [
                 pair
                 for pair in img["imports"]  # type: ignore[union-attr]
                 if (int(pair[0]), str(pair[1])) not in seen
             ]
-            merged.extend(boss_imports)
+            merged.extend(ext_imports)
             img["imports"] = sorted(merged, key=lambda r: (int(r[0]), str(r[1])))
     return {
+        "addr_data_symbols": _addr_data_symbols(root),
         "aliases": _aliases(root, tables),
-        "code_trampolines": _code_trampolines(root),
+        "code_trampolines": _code_trampolines(root, trampoline_funcs),
         "grown_globals": _grown_globals(tables),
         "images": images,
         "schema": SCHEMA_VERSION,

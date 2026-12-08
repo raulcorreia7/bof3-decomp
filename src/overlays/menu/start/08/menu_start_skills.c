@@ -1036,7 +1036,7 @@ MATCH static void Menu_SkillsListOpenPanel(void) {
     g_UIPanelTasks[17].mode          = 0x14;
     g_UIPanelTasks[17].state         = 2;
     g_UIPanelTasks[17].active        = 1;
-    g_UIPanelTasks[17].pos.vx        = BATTLE_PARTY_STRIDE;
+    g_UIPanelTasks[17].pos.vx        = SCREEN_WIDTH;
     g_UIPanelTasks[17].pos.vy        = 62;
     g_BattleListCursor               = 0;
     g_UIPanelTasks[17].v.rows.first  = 0;

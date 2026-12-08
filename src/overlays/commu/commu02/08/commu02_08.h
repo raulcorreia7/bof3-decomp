@@ -8,8 +8,6 @@
 #include "audio/bgm.h"
 #include <stdio.h>
 
-extern const BGMTrack g_BGMTracks[BGM_TRACK_COUNT];
-
 #define FAIRY_WORD_PHRASE_TEXT(idx) ((u8*)AREA_MESSAGE_TABLE + MEM(u16, PSX_ARENA_TEXT + (256 + (idx)) * 2))
 
 extern u8 D_801457E8[][5];
