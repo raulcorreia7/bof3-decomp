@@ -7,7 +7,7 @@
 #include "sys/scene.h"
 #include "area/map.h"
 #include "sys/actor.h"
-#include "etc/overlay.h"
+#include "sys/emi.h"
 #include "menu/clock.h"
 #include "menu/draw.h"
 #include "menu/inventory.h"

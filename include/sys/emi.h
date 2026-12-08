@@ -54,6 +54,24 @@ typedef struct OverlayHeader {
 
 ASSERT_SIZE(OverlayHeader, 0x4);
 
+/* The ETC overlays load at 0x801D0C00 and share one payload prologue: a word
+ * equal to the archive TOC's cached first word (@source: wiki:formats/emi). */
+typedef enum OverlayId {
+    ETC_OVERLAY_START   = 18, /* START.EMI#8, start menu */
+    ETC_OVERLAY_SHOP    = 19, /* SHOP.EMI#0, shop program */
+    ETC_OVERLAY_BATE    = 20, /* BATE.EMI#0, draws an ability list (screen unconfirmed) */
+    ETC_OVERLAY_SHISU   = 21, /* SHISU.EMI#0, the scena11 shisu screen */
+    ETC_OVERLAY_COMMU00 = 24, /* COMMU00.EMI#0, fairy communication minigame */
+    ETC_OVERLAY_COMMU01 = 25, /* COMMU01.EMI#7 */
+    ETC_OVERLAY_COMMU02 = 26, /* COMMU02.EMI#8 */
+    ETC_OVERLAY_COMMU03 = 27, /* COMMU03.EMI#6 */
+    ETC_OVERLAY_COMMU04 = 28, /* COMMU04.EMI#6 */
+    ETC_OVERLAY_COMMU05 = 29, /* COMMU05.EMI#7 */
+    ETC_OVERLAY_GAME00  = 30, /* GAME.EMI#0, game frontend */
+    ETC_OVERLAY_SISYOU  = 31, /* SISYOU.EMI#0, master and skill menu */
+    ETC_OVERLAY_GAME01  = 32, /* GAME.EMI#1, title */
+} OverlayId;
+
 /* States the loader keeps in the type cell besides the entry types. */
 typedef enum EMILoaderState {
     EMI_LOADER_STATE_ARCHIVE_HEADER = 5,
