@@ -1,9 +1,6 @@
 #include "engine/slus/slus.h"
 #include <inline_c.h>
 
-#define SCRATCH_AT(type, off) ((type*)((u8*)&g_ScratchPad + (off)))
-#define SCRATCH(type, off)    (*SCRATCH_AT(type, off))
-
 /* Appends the packet to a list of the cell ordering table. */
 #define LINK_PACKET(row, list, pkt)                                                                              \
     (setaddr(g_AreaCellPacketLists[row][list].tail, pkt), g_AreaCellPacketLists[row][list].tail = (P_TAG*)(pkt))
@@ -60,50 +57,50 @@ MATCH void Area_CellDrawRing(void) {
     wrapped_col           = g_AreaTileOriginY;
     g_AreaCellPacketCount = 0;
     D_8014933A &= 0xFE;
-    angle_inset       = (0x160 - tilt) / 50;
-    SCRATCH(s32, 0xC) = angle_inset;
-    depth_threshold   = (g_AreaTargetCellX - value) + (g_AreaTargetCellY - wrapped_col) + 8;
-    base_inset        = 0;
+    angle_inset                             = (0x160 - tilt) / 50;
+    *(s32*)(g_ScratchPad.cells.bytes + 0xC) = angle_inset;
+    depth_threshold                         = (g_AreaTargetCellX - value) + (g_AreaTargetCellY - wrapped_col) + 8;
+    base_inset                              = 0;
     if (base_inset < angle_inset) {
         base_inset = angle_inset - 1;
     }
-    SCRATCH(s32, 0xC) = base_inset;
-    distance_steps    = (s16)g_AreaCameraOffsetZ / 650;
-    distance_inset    = 0;
+    *(s32*)(g_ScratchPad.cells.bytes + 0xC) = base_inset;
+    distance_steps                          = (s16)g_AreaCameraOffsetZ / 650;
+    distance_inset                          = 0;
     if (base_inset >= (s16)distance_steps) {
         distance_inset = base_inset - (s16)distance_steps;
     }
-    SCRATCH(s32, 0xC) = distance_inset;
+    *(s32*)(g_ScratchPad.cells.bytes + 0xC) = distance_inset;
     if (g_GameArea.request_flags & AREA_LOAD_FLAG_WORLD_MAP) {
         world_map_inset = 0;
         if (distance_inset >= 2) {
             world_map_inset = distance_inset - 2;
         }
-        SCRATCH(s32, 0xC) = world_map_inset;
+        *(s32*)(g_ScratchPad.cells.bytes + 0xC) = world_map_inset;
     }
     draw_row = 0;
     if (g_AreaSceneMode == 0x23) {
-        SCRATCH(s32, 0xC) = 0;
+        *(s32*)(g_ScratchPad.cells.bytes + 0xC) = 0;
     }
     map_width_ptr     = &AREA_MAP_BUNDLE->width;
     grid_row          = g_AreaGridRowCursor;
-    D_80149341        = SCRATCH(s32, 0xC);
-    min_corner_height = SCRATCH_AT(u8, 0);
+    D_80149341        = *(s32*)(g_ScratchPad.cells.bytes + 0xC);
+    min_corner_height = g_ScratchPad.cells.bytes;
     do {
         next_row = 0;
         if (grid_row != 0x37) {
             next_row = grid_row + 1;
         }
         grid_row    = next_row;
-        grid_col    = g_AreaGridColCursor + SCRATCH(s32, 0xC);
+        grid_col    = g_AreaGridColCursor + *(s32*)(g_ScratchPad.cells.bytes + 0xC);
         wrapped_col = grid_col;
         if (grid_col >= AREA_CELL_GRID_COLS) {
             wrapped_col = grid_col - AREA_CELL_GRID_COLS;
         }
         grid_col = wrapped_col;
-        for (draw_col = 0; draw_col < (0x1C - (SCRATCH(s32, 0xC) * 2)); draw_col++) {
+        for (draw_col = 0; draw_col < (0x1C - (*(s32*)(g_ScratchPad.cells.bytes + 0xC) * 2)); draw_col++) {
             screen_xy         = g_ScratchPad.screen;
-            remaining_corners = SCRATCH_AT(SVECTOR, 0x1C);
+            remaining_corners = &g_ScratchPad.vectors[1];
             next_col          = 0;
             if (grid_col != 27) {
                 next_col = grid_col + 1;

@@ -151,7 +151,7 @@ MATCH static void Area_ChimeraClearChips(void) {
     s32 i;
     s8* p;
 
-    p = (s8*)AREA_WORK;
+    p = AREA_WORK_AS(s8);
     i = 0;
     do {
         *p = 0;
@@ -165,7 +165,7 @@ MATCH static void Area_ChimeraInitChips(u16 start, u16 end, Vec3S32* from, Vec3S
     SparkParticle* particle;
     u16            slot;
 
-    particle = &((SparkParticle*)AREA_WORK)[start];
+    particle = &AREA_WORK_AS(SparkParticle)[start];
     for (slot = start; slot < end; slot++) {
         particle->pos.vx = ((RANDOM_MASK(0xFFF) << 8) % (to->x - from->x)) + from->x;
         particle->pos.vz = ((RANDOM_MASK(0xFFF) << 16) % (to->z - from->z)) + from->z;

@@ -166,10 +166,10 @@ MATCH static void Area_DrawRingCone(s32 tint) {
             SetPolyGT4(back);
             SetShadeTex(back, 0);
             PSX_SET_SEMI_TRANSPARENT(back);
-            *(long*)&back->x0 = *(long*)&quad->x0;
-            *(long*)&back->x1 = *(long*)&quad->x1;
-            *(long*)&back->x2 = *(long*)&quad->x2;
-            *(long*)&back->x3 = *(long*)&quad->x3;
+            *(s32*)&back->x0 = *(s32*)&quad->x0;
+            *(s32*)&back->x1 = *(s32*)&quad->x1;
+            *(s32*)&back->x2 = *(s32*)&quad->x2;
+            *(s32*)&back->x3 = *(s32*)&quad->x3;
             setUV4(back, 0xB0, 0x20, 0xCF, 0x20, 0xB0, 0x3F, 0xCF, 0x3F);
             back->tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256);
             back->clut  = getClut(0, 484);
@@ -191,16 +191,17 @@ MATCH static void Area_DrawRingCone(s32 tint) {
             g_ScratchPadVectors[2].vx = (u16)g_ScratchPad.screen[0] + (rsin(angle) >> 8) * D_801F4150[8];
             g_ScratchPadVectors[2].vy = (u16)g_ScratchPad.screen[1] + (rcos(angle) >> 8) * D_801F4150[8];
             g_ScratchPadVectors[2].vz = -(D_801F415C[8] << 5);
-            RotTransPers(&g_ScratchPadVectors[2], (long*)&g_ScratchPad.screen[6], &p, &flag);
+            RotTransPers(&g_ScratchPadVectors[2], &g_ScratchPad.rim_screen.word, &p, &flag);
             size = (abs(3 - ((g_FrameCount + row / 2) & 7)) + 0x10) * 0x1194;
             size = size / (g_AreaCameraOffsetZ + 0x1194) + (i << 3);
             quad = GFX_CURSOR(POLY_GT4);
             SetPolyFT4(((POLY_FT4*)quad));
             SetShadeTex(((POLY_FT4*)quad), 0);
-            setXY4(((POLY_FT4*)quad), (u16)g_ScratchPad.screen[6] - size, (u16)g_ScratchPad.screen[7] - size,
-                   (u16)g_ScratchPad.screen[6] + size, (u16)g_ScratchPad.screen[7] - size,
-                   (u16)g_ScratchPad.screen[6] - size, (u16)g_ScratchPad.screen[7] + size,
-                   (u16)g_ScratchPad.screen[6] + size, (u16)g_ScratchPad.screen[7] + size);
+            setXY4(((POLY_FT4*)quad), (u16)g_ScratchPad.rim_screen.xy[0] - size,
+                   (u16)g_ScratchPad.rim_screen.xy[1] - size, (u16)g_ScratchPad.rim_screen.xy[0] + size,
+                   (u16)g_ScratchPad.rim_screen.xy[1] - size, (u16)g_ScratchPad.rim_screen.xy[0] - size,
+                   (u16)g_ScratchPad.rim_screen.xy[1] + size, (u16)g_ScratchPad.rim_screen.xy[0] + size,
+                   (u16)g_ScratchPad.rim_screen.xy[1] + size);
             PSX_SET_SEMI_TRANSPARENT(((POLY_FT4*)quad));
             setUV4(((POLY_FT4*)quad), 0xE0, 0x30, 0xFF, 0x30, 0xE0, 0x4F, 0xFF, 0x4F);
             ((POLY_FT4*)quad)->tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 704, 256);

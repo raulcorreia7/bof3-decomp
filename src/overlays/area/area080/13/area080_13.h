@@ -40,7 +40,7 @@ ASSERT_OFFSET(AreaSparkSlot, pos_trail, 0x50);
 ASSERT_SIZE(AreaSparkSlot, 0x60);
 
 #define AREA_SPARK_SLOT_COUNT 8u
-#define g_AreaSparks          ((AreaSparkSlot*)(AREA_WORK + sizeof(AreaRing)))
+#define g_AreaSparks          MEM_PTR(AreaSparkSlot, AREA_WORK + sizeof(AreaRing))
 
 extern WorldPos       D_80146954;
 extern Callback       D_801F3DAC[];

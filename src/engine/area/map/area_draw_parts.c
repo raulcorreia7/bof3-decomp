@@ -467,8 +467,8 @@ MATCH void Area_PaletteApplyTint(s32 column_mask, s32 row_mask, s32 red, s32 gre
     u16  cell;
 
     plane = 3;
-    dest  = (u16*)(AREA_PALETTE_UPLOAD_ROW(3));
-    src   = (u16*)AREA_PALETTE_ARENA_33E00;
+    dest  = MEM_PTR(u16, AREA_PALETTE_UPLOAD_ROW(3));
+    src   = MEM_PTR(u16, AREA_PALETTE_ARENA_33E00);
     for (; plane < 15; plane++) {
         if (row_mask & 0x1) {
             row = 0;

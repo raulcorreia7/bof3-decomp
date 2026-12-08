@@ -45,9 +45,13 @@ typedef struct ScratchPad {
     /* 0x034 */ s16             screen[2];   /* the RotTransPers result: projected x and y */
     /* 0x038 */ s16             emit_extent; /* the area emit pair extent */
     /* 0x03A */ s16             emit_mode;   /* the area emit pair mode */
-    /* 0x03C */ u8              unk_3C[8];
-    /* 0x044 */ struct Self*    self;
-    /* 0x048 */ u8              unk_48[0x3B8];
+    /* 0x03C */ u8              unk_3C[4];
+    /* 0x040 */ union {
+        s16  xy[2];
+        long word;
+    } rim_screen; /* secondary RotTransPers projected x and y (long-sized so LP64 RotTransPers cannot touch self) */
+    /* 0x044 */ struct Self* self;
+    /* 0x048 */ u8           unk_48[0x3B8];
 } ScratchPad;
 
 ASSERT_OFFSET(ScratchPad, cells, 0x000);
