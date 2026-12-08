@@ -67,7 +67,7 @@ _GROWN_GLOBAL_SPECS: dict[str, tuple[str, int, str]] = {
     "g_EmiHeaderEntryCount": ("u32*", 4, "exe/slus_004_22"),
     "g_SceneFlags": ("u32*", 4, "exe/slus_004_22"),
     "g_CurrentActor": ("Actor*", 4, "exe/slus_004_22"),
-    "g_ActorPool": ("ActorPool", 34 * 0x98, "exe/slus_004_22"),
+    "g_Actors": ("Actor[34]", 34 * 0x98, "exe/slus_004_22"),
     "D_80147CFC": ("PanelSortItem[65]", 65 * 0x0C, "exe/slus_004_22"),
     "g_ScriptActor": ("Actor*", 4, "exe/slus_004_22"),
     "g_ScriptState": ("ScriptState*", 4, "exe/slus_004_22"),
@@ -508,13 +508,13 @@ def _resolve_grown_addr(addr: int) -> tuple[str, str, int | None] | None:
         if member is not None:
             return "g_Battle", f"g_Battle.{member}", None
         return "g_Battle", f"((u8*)&g_Battle)[{sub}]", None
-    # g_ActorPool (0x80146888..0x80147CB8, 34 * 0x98)
+    # g_Actors (0x80146888..0x80147CB8, 34 * 0x98)
     if 0x80146888 <= addr < 0x80147CB8:
         idx, sub = divmod(addr - 0x80146888, 0x98)
         member = _ACTOR_BASE_OFFSETS.get(sub) or _ACTOR_TAIL_OFFSETS.get(sub)
         if member is not None:
-            return "g_ActorPool", f"g_ActorPool.all[{idx}].{member}", None
-        return "g_ActorPool", f"((u8*)&g_ActorPool.all[{idx}])[{sub}]", None
+            return "g_Actors", f"g_Actors[{idx}].{member}", None
+        return "g_Actors", f"((u8*)&g_Actors[{idx}])[{sub}]", None
     # D_80147CFC PanelSortItem[65] (0x80147CFC..0x80148008)
     if 0x80147CFC <= addr < 0x80148008:
         idx, sub = divmod(addr - 0x80147CFC, 0x0C)

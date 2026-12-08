@@ -362,27 +362,12 @@ ASSERT_SIZE(ActorTurnRamp, 0x10);
 /* D_80146884 */
 extern Actor* g_CurrentActor; /* 0x80146884 */
 /* D_80146888 */
-extern Actor  g_Actors[ACTOR_COUNT];
-
-/* The four party rows that follow the actor table; scripts and overlays index them by party slot. */
 #define PARTY_ACTOR_COUNT 4
+extern Actor g_Actors[ACTOR_COUNT + PARTY_ACTOR_COUNT];
+
+/* The four party rows that follow the 30 field actor rows in g_Actors; scripts and overlays index them by party slot. */
 /* D_80147A58 */
 extern Actor g_PartyActors[PARTY_ACTOR_COUNT];
-
-/* The 34 contiguous actors in resident RAM (g_Actors[30] followed immediately by g_PartyActors[4]). */
-typedef union ActorPool {
-    Actor all[ACTOR_COUNT + PARTY_ACTOR_COUNT];
-
-    struct {
-        Actor area[ACTOR_COUNT];
-        Actor party[PARTY_ACTOR_COUNT];
-    } split;
-} ActorPool;
-
-ASSERT_SIZE(ActorPool, (ACTOR_COUNT + PARTY_ACTOR_COUNT) * ACTOR_SIZE);
-
-/* D_80146888 */
-extern ActorPool g_ActorPool;
 
 /* D_80147CB8 */
 extern ActorTurnRamp g_ActorTurnRamps[ACTOR_TURN_RAMP_COUNT];
