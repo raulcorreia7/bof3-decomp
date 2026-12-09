@@ -116,7 +116,7 @@ MATCH s32 Party_GetWalkType(void) {
     return result & BYTE_MASK;
 }
 
-#define STEP_TILE_X(n) ((((s16)SELF(Actor)->pos.x.part.integer + (n)) << 0x10) >> 1)
+#define STEP_TILE_X(n) ((((s16)COORD_INT(SELF(Actor)->pos.x) + (n)) << 0x10) >> 1)
 #define PAD_FLAG       g_ScratchPad.cells.bytes[0]
 #define PAD_A          g_ScratchPad.cells.bytes[8]
 #define PAD_B          g_ScratchPad.cells.bytes[9]
@@ -935,7 +935,7 @@ MATCH s32 func_801BB2B8(s32 x0, s32 y0, s32 x1, s32 y1) {
             return code1 & 0xFF;
         case 0x10:
             if ((code1 & 0xFF) == 0x11) {
-                if (g_Self == (void*)&D_8014626C)
+                if (g_Self == (void*)&g_Game.pad_3DC[0])
                     bit = g_Game.height_zone_flags & 1;
                 else
                     bit = g_GameState->status.field.flags.unsigned_value & 1;

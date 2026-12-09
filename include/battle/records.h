@@ -25,6 +25,7 @@
 #include "game/enemy.h"
 #include "game/records.h"
 #include "game/state.h"
+#include "menu/panel.h"
 #include "sys/actor.h"
 #include "types.h"
 #include "sys/task.h"
@@ -278,7 +279,7 @@ typedef struct BattlePanel {
     u8  w;       /* +0x06 frame width in 8-pixel tiles */
     u8  h;       /* +0x07 frame height in 8-pixel tiles */
     u8  battler; /* +0x08 the battler the entry belongs to */
-    u8  pad_09[0x1B];
+    u8  pad_09[sizeof(MenuPanelTask) - 0x09];
 } BattlePanel;
 
 ASSERT_OFFSET(BattlePanel, x_02, 0x02);
@@ -410,8 +411,8 @@ static inline void EnemyBattler_SetScript(EnemyBattler* enemy, u8* script, Enemy
  * (0x8014833A = 0x80148333 + 7, stride 0x24). Kept as its own name because the
  * units index it as an array; battle/battle/03 (func_801DA69C) names both walks. */
 typedef struct BattleOwner {
-    u8 type;         /* 0x00 - record +0x07 of the owner table */
-    u8 pad_01[0x23]; /* 0x01-0x23 */
+    u8 type;                              /* 0x00 - record +0x07 of the owner table */
+    u8 pad_01[sizeof(MenuPanelTask) - 1]; /* 0x01-0x23 */
 } BattleOwner;
 
 ASSERT_SIZE(BattleOwner, 0x24);
@@ -954,24 +955,16 @@ typedef enum BattleActionType {
     BATTLE_ACTION_ITEM    = 5, /* g_Battle.action_id is category << 8 | item id */
 } BattleActionType;
 
-extern u16           D_80146386;
-extern u16           D_8014638A;
 /* The selected battler's row (g_BattleSelectedActor), stored by func_801D3624. */
 /* FAKE: g_Battle.selected_actor as a global of its own; the sites that use it match only with a separate symbol. */
 extern PartyMember*  g_BattleSelectedActor;
-extern void*         D_80146390;
-extern void*         D_8014639C;
 extern u16           D_801463B2;
 /* FAKE: g_Battle.action_id as a global of its own; the sites that use it match only with a separate symbol. */
 extern volatile u16  g_BattleActionId;
 extern u16           D_801463C2;
-extern u8            D_801463C8;
 /* The slot that owns the pending panel: battle/battle/15 latches the selected slot
  * into it (func_8009FAE4), battle/battle/03 clears the 0x4000 event bit when the
  * active row's slot matches it (Battle_DefeatEnemy). */
-extern u8            D_801463CD;
-extern u8            D_8014845A;
-extern s16           D_801485D6;
 extern u16           g_BattleTurnPriorityMultipliers[6];
 /* D_801EAF88 */
 extern volatile u8   g_BattleLevelThresholds[12];

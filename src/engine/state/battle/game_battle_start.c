@@ -233,7 +233,7 @@ MATCH void Game_BattlePlaceMembers(void) {
             rec         = (u8*)g_Game.members + rec_off;
             g_GameState = rec;
             SELF_SET(rec);
-            key = rec[0x79];
+            key = ((PartyMember*)rec)->chr.character_id;
             while (1) {
                 if (g_PartyFieldOrder[i & BYTE_MASK] == key)
                     break;
@@ -303,7 +303,7 @@ MATCH bool Game_BattleIsPartyInPlace(void) {
         g_GameState = work;
         SELF_SET(work);
         for (j = 0; j < BATTLE_PARTY_CHARACTERS_COUNT; j++) {
-            if (g_PartyFieldOrder[j] == work[0x79]) {
+            if (g_PartyFieldOrder[j] == ((PartyMember*)work)->chr.character_id) {
                 break;
             }
         }
@@ -511,7 +511,7 @@ MATCH void Game_BattleStartEncounter(s32 origin_x, s32 origin_y, s32 scroll_mode
             record      = (u8*)g_Game.members + offset;
             g_GameState = record;
             SELF_SET(record);
-            key = record[0x79];
+            key = ((PartyMember*)record)->chr.character_id;
             while (1) {
                 if (g_PartyBattleOrder[type & BYTE_MASK] == key)
                     break;
@@ -621,8 +621,8 @@ MATCH void Game_SpawnParty(u32 entry_x, u32 entry_y, u32 entry_facing) {
             if (i < g_Game.party_size) {
                 addr  = (uptr)g_BattlePartyBattlers;
                 base  = (u8*)g_SaveData.characters;
-                order = base + 0x5F2;        /* party order field follows the records */
-                mask  = (u8*)(addr + 0x12C); /* row flag byte */
+                order = base + 0x5F2;                                       /* party order field follows the records */
+                mask  = (u8*)(addr + DECOMP_OFFSETOF(PartyMember, status)); /* row flag byte */
                 work  = (u8*)addr;
                 off   = 0;
                 do {

@@ -35,7 +35,7 @@ MATCH void Battle_CommandGridIconStart(void) {
     if (slot != GAME_NONE) {
         Script_Select(slot);
     }
-    D_801485FA        = *pair;
-    work              = SELF(volatile PartyMember);
-    work->header.mode = work->header.mode + 1;
+    g_UIPanelTasks[19].u.addr.unk_1E = *pair;
+    work                             = SELF(volatile PartyMember);
+    work->header.mode                = work->header.mode + 1;
 }

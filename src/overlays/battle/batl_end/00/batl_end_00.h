@@ -5,7 +5,6 @@
 #include "menu/save_data.h"
 #include <stdio.h>
 
-extern u16        D_801463B0;
 extern u16        D_801463B4;
 extern s16        D_80148628;
 extern u16        D_8014862A;

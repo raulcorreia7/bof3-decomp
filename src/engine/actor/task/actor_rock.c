@@ -696,7 +696,7 @@ MATCH void Actor_ProjectileTrailStart(void) {
     s32    index;
     s16    counter;
 
-    index = D_80145E9B;
+    index = g_Game.members[0].param.vars;
     SELF(Actor)->header.flags |= ACTOR_FLAG_SKIP_PALETTE_STAGE;
     SELF(Actor)->active_flags   = 1;
     record                      = (Actor*)&g_SpawnedActors[index];

@@ -53,7 +53,6 @@ static inline u8* Area_AdvanceRow(s32 actor_index) {
 
 /* The party position x the area compares its work position against. */
 extern u8    D_80146110;
-extern s32   D_80146144;
 extern u8    D_80146865;
 extern u8    D_80146866;
 extern Actor D_80146920;

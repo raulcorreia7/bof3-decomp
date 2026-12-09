@@ -79,14 +79,14 @@ MATCH void Battle_TurnSetupWait(void) {
 
     if (EMI_IsReady() != 0) {
         if ((g_Battle.flags & BATTLE_STATE_COMMAND_ARMED) == 0) {
-            count      = D_801463B0;
-            D_801463B0 = count - 1;
+            count                 = g_Battle.step_counter;
+            g_Battle.step_counter = count - 1;
             if (count != 0) {
                 return;
             }
         }
-        D_801463B0          = 0;
-        g_Battle.phase.step = 0;
+        g_Battle.step_counter = 0;
+        g_Battle.phase.step   = 0;
         g_Battle.phase.mode += 1;
     }
 }
@@ -258,7 +258,7 @@ MATCH void Battle_TurnEscapeStart(void) {
 
 /* func_801D3280 */
 MATCH void Battle_TurnEscapeWait(void) {
-    if (D_801463C2 == 0) {
+    if (g_Battle.pending_slot_flags == 0) {
         g_Battle.phase.step     = 3;
         g_Battle.phase.sub_step = 0;
         g_Battle.ui_step        = 0;

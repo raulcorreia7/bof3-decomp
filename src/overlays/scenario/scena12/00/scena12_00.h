@@ -6,8 +6,6 @@
 #include "overlays/scenario/scenario.h"
 #include <stdio.h>
 
-extern s32          D_80146144;
-extern u8           D_8014623B;
 extern u8           D_80146865;
 extern u8           D_80146866;
 extern u8           D_80146867;

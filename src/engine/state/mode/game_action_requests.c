@@ -104,7 +104,7 @@ MATCH bool Game_RequestInteract(void) {
     Actor* work;
     u8     sel;
 
-    if (D_80146256 != 0) {
+    if (g_Game.action_cooldown != 0) {
         return 0;
     }
     if ((g_PadStates[0].pressed & g_InputMasks[FIELD_INPUT_INTERACT]) == 0) {

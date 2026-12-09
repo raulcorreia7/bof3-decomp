@@ -363,7 +363,6 @@ extern GameState g_Game;
 /* FAKE: the members of g_Game as globals of their own. A function that touches one of them beside other globals
  * matches only when the compiler sees a separate symbol for it, and some sites read it through another width. */
 FAKE_ALIAS_DECL(PartyMember g_BattlePartyBattlers[3]);
-extern u8 D_80145E98;
 FAKE_ALIAS_DECL(PartyMember* g_GameState);
 FAKE_ALIAS_DECL(u8 g_PartySize);
 FAKE_ALIAS_DECL(u16 g_GameFlags);

@@ -22,7 +22,7 @@ MATCH void Battle_BuildTurnOrder(void) {
     total   = 0;
     maximum = 0;
     for (count = 0; count < PARTY_SLOT_COUNT; count++) {
-        if (D_801463BA == 0 ||
+        if (g_Battle.preemptive_turn_active == 0 ||
             (g_Game.members[count].u.turn.action_flags.volatile_value & BATTLER_ACTION_PREEMPTIVE_TURN)) {
             if (Battle_CanBattlerAct(count)) {
                 agility = g_Game.members[count].chr.stats.agility;
@@ -35,7 +35,7 @@ MATCH void Battle_BuildTurnOrder(void) {
     }
 
     for (count = (u8)total >> 8, index = 0; index < PARTY_SLOT_COUNT; index++) {
-        if (D_801463BA == 0 ||
+        if (g_Battle.preemptive_turn_active == 0 ||
             (g_Game.members[index].u.turn.action_flags.volatile_value & BATTLER_ACTION_PREEMPTIVE_TURN)) {
             if (Battle_CanBattlerAct(index)) {
                 D_801EB550[count].index = index;
@@ -66,7 +66,7 @@ MATCH void Battle_BuildTurnOrder(void) {
     }
 
     for (index = 3; index < 11; index++) {
-        if (D_801463BA == 0 ||
+        if (g_Battle.preemptive_turn_active == 0 ||
             (g_BattleEnemyBattlers[index - 3].turn.action_flags.value & BATTLER_ACTION_PREEMPTIVE_TURN)) {
             if (Battle_CanBattlerAct(index)) {
                 enemy_rank = Battle_FindLevelThreshold(g_BattleEnemyBattlers[index - 3].level, 0);

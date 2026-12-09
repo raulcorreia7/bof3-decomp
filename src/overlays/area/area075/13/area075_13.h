@@ -8,10 +8,6 @@
 #include <stdio.h>
 
 extern s32      D_80144ED8;
-extern s8       D_80146B81;
-extern s8       D_80146BF7;
-extern s8       D_80146BF8;
-extern s16      D_80146BFE;
 /* D_801F2C94 */
 extern const u8 g_AreaContestDistanceFormat[];
 /* D_801F4FD4 */

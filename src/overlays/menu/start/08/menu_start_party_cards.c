@@ -18,5 +18,5 @@ MATCH void Menu_StartCardsHighlight(void) {
     }
     g_UIPanelTasks[15].state = 1;
     g_BattleChoicePhase      = 1;
-    D_80148597               = 1;
+    g_UIPanelTasks[17].state = 1;
 }

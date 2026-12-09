@@ -26,8 +26,8 @@
     if (g_AreaMapBundle.height + 8 < COORD_INT(SELF(Actor)->pos.y)) {                                               \
         COORD_INT(SELF(Actor)->pos.y) = -8;                                                                         \
     }                                                                                                               \
-    if (abs(g_AreaCamera.scroll_x.part.integer - COORD_INT(SELF(Actor)->pos.x)) >= WORLDMAP_CLOUD_DRAW_RANGE &&     \
-        abs(g_AreaCamera.scroll_y.part.integer - COORD_INT(SELF(Actor)->pos.y)) >= WORLDMAP_CLOUD_DRAW_RANGE) {     \
+    if (abs(COORD_INT(g_AreaCamera.scroll_x) - COORD_INT(SELF(Actor)->pos.x)) >= WORLDMAP_CLOUD_DRAW_RANGE &&       \
+        abs(COORD_INT(g_AreaCamera.scroll_y) - COORD_INT(SELF(Actor)->pos.y)) >= WORLDMAP_CLOUD_DRAW_RANGE) {       \
         return;                                                                                                     \
     }                                                                                                               \
     prim = (POLY_FT4*)g_GfxPrimCursor;                                                                              \

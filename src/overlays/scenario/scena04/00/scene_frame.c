@@ -333,7 +333,7 @@ MATCH static void Scene_EmitRocketSmoke(void) {
     if ((g_FrameCount & 0x7) == 0) {
         particle = Scene_ParticleFindFree();
         if (particle != NULL) {
-            particle->pos.vx      = D_80146954;
+            particle->pos.vx      = g_Actors[1].pos.x.fixed;
             particle->pos.vy      = g_Actors[1].pos.y.fixed;
             height                = g_Actors[1].pos.z.fixed;
             particle->velocity.vx = 0;
@@ -359,7 +359,7 @@ MATCH void Scene_BurstRocketSmoke(void) {
     s32*           spot;
 
     i    = 0;
-    spot = &D_80146954;
+    spot = &g_Actors[1].pos.x.fixed;
     for (; i < 16; i++) {
         particle = Scene_ParticleFindFree();
         if (particle != NULL) {
