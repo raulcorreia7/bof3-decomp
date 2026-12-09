@@ -47,13 +47,20 @@ if(CMAKE_C_COMPILER AND EXISTS "${ROOT}/.venv/bin/python")
   target_compile_options(native_slots PRIVATE ${_native_errors})
   set_target_properties(native_slots PROPERTIES C_STANDARD 90 C_EXTENSIONS ON)
   add_library(native_stub OBJECT EXCLUDE_FROM_ALL "${BLD}/native/stub_platform.c")
-  target_compile_options(native_stub PRIVATE ${_native_errors})
+  target_compile_options(native_stub PRIVATE ${_native_errors}
+    $<$<NOT:$<C_COMPILER_ID:MSVC>>:-fno-builtin-csqrt>)
   set_target_properties(native_stub PROPERTIES C_STANDARD 90 C_EXTENSIONS ON)
   add_executable(native EXCLUDE_FROM_ALL)
   set_target_properties(native PROPERTIES OUTPUT_NAME "bof3-native")
   target_link_libraries(native PRIVATE native_game native_slots native_stub)
   file(GENERATE OUTPUT "${BLD}/native/objects.txt" CONTENT "$<JOIN:$<TARGET_OBJECTS:native_game>;$<TARGET_OBJECTS:native_slots>,\n>\n")
   file(GENERATE OUTPUT "${BLD}/native/stub-objects.txt" CONTENT "$<JOIN:$<TARGET_OBJECTS:native_stub>,\n>\n")
+  add_custom_target(native-smoke
+    COMMAND $<TARGET_FILE:native>
+    DEPENDS native
+    WORKING_DIRECTORY "${ROOT}"
+    VERBATIM
+  )
   add_custom_target(native-report
     COMMAND "${ROOT}/.venv/bin/python" "${TOOLS}/build/native.py" report --build-dir "${BLD}" --nm "${CMAKE_NM}" --cmake "${CMAKE_COMMAND}"
     DEPENDS native_stub

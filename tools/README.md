@@ -38,6 +38,7 @@ uncommitted changes fails before any check runs. `BASE_REF` defaults to the newe
 | `check`         | an image differs from its retail SHA-1                                                   | disc     |
 | `check-headers` | a public header does not compile alone                                                   | compiler |
 | `objdiff`       | a unit has no compiled object, or the objdiff project cannot be written                  | disc     |
+| `native`        | the native host program fails to compile, link, or boot to the first frame boundary      | none     |
 | `psx-plain`     | a source does not build as plain C or references a symbol with no row or definition      | compiler |
 | `check-tree`    | an added line breaks source-tree rules (asm labels, raw addresses, guards, K&R, enums)   | none     |
 | `check-asm`     | there are more `INCLUDE_ASM` or `extern` lines in `.c` files than at the base ref        | none     |
