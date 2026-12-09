@@ -432,3 +432,37 @@ def test_no_host_sdk_excludes_engine_sdk_units() -> None:
     ]
     assert not any(s.startswith(SDK_UNIT_PREFIX) for s in without_sdk)
     assert len(with_sdk) - len(without_sdk) == len(sdk_units)
+
+
+def test_dwarf_pointer_span_check_catches_missing_fnptr_table(tmp_path) -> None:
+    import subprocess
+
+    from checks.native_pointers import check_binary
+
+    src = tmp_path / "prog.c"
+    src.write_text(
+        "#include <stdio.h>\n"
+        "#include <string.h>\n"
+        "typedef void (*MyCb)(void);\n"
+        "struct Row { int id; MyCb cbs[2]; };\n"
+        "static void noop(void) {}\n"
+        "struct Row g_Row = { 1, { noop, noop } };\n"
+        "const int native_images[1] = { 0 };\n"
+        "int main(int argc, char** argv) {\n"
+        '    if (argc > 1 && strcmp(argv[1], "--dump-spans") == 0) {\n'
+        "        const char* ref = (const char*)&native_images[0];\n"
+        '        printf("R test g_Row %ld %lu\\n", (long)((const char*)&g_Row - ref), (unsigned long)sizeof(g_Row));\n'
+        "        return 0;\n"
+        "    }\n"
+        "    return 0;\n"
+        "}\n",
+        encoding="utf-8",
+    )
+    exe = tmp_path / "prog"
+    subprocess.run(["cc", "-g", "-std=gnu90", str(src), "-o", str(exe)], check=True)
+    total, missing, errors = check_binary(exe)
+    assert total == 1
+    assert missing == 1
+    assert len(errors) == 1
+    assert "g_Row" in errors[0]
+    assert "missing 2/2" in errors[0]

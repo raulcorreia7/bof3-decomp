@@ -234,45 +234,50 @@ _STATE_VAR_DECL = re.compile(
     r"(?:\s*ALIGNED\([^)]*\))?"
     r"\s*(=|;)"
 )
-_PSYQ_PRIM_TYPES = frozenset(
-    {
-        "POLY_FT4",
-        "POLY_G4",
-        "POLY_F4",
-        "POLY_GT4",
-        "POLY_FT3",
-        "POLY_G3",
-        "POLY_F3",
-        "DR_MODE",
-        "DR_TPAGE",
-        "DR_AREA",
-        "DR_OFFSET",
-        "DR_ENV",
-        "TILE",
-        "SPRT",
-        "SPRT_8",
-        "SPRT_16",
-        "LINE_F2",
-        "LINE_G2",
-        "LINE_F3",
-        "LINE_G3",
-        "LINE_F4",
-        "LINE_G4",
-    }
-)
-_PTR_TYPEDEFS = frozenset(
-    {
-        "Callback",
-        "CellDrawCallback",
-        "BundleOpcodeCallback",
-        "SceneActorCallback",
-        "OT_TYPE",
-        "O_TAG",
-        "uptr",
-        "sptr",
-    }
-)
-_TYPEDEF_RECORD = re.compile(r"typedef\s+(struct|union)\s*(\w*)\s*\{")
+_PSYQ_PRIM_TAG_PATHS: dict[str, str] = {
+    **dict.fromkeys(
+        (
+            "POLY_FT4",
+            "POLY_G4",
+            "POLY_F4",
+            "POLY_GT4",
+            "POLY_FT3",
+            "POLY_G3",
+            "POLY_F3",
+            "DR_MODE",
+            "DR_TPAGE",
+            "DR_AREA",
+            "DR_OFFSET",
+            "DR_ENV",
+            "TILE",
+            "SPRT",
+            "SPRT_8",
+            "SPRT_16",
+            "LINE_F2",
+            "LINE_G2",
+            "LINE_F3",
+            "LINE_G3",
+            "LINE_F4",
+            "LINE_G4",
+        ),
+        "tag",
+    ),
+    "DRAWENV": "dr_env.tag",
+}
+_BUILTIN_PTR_TYPEDEFS = frozenset({"Callback", "OT_TYPE", "O_TAG", "uptr", "sptr"})
+#: Typedefs that are pointers in standalone native builds (u8*) but 32-bit guest ints under -DBOF3_PORT.
+_CONDITIONAL_PTR_TYPEDEFS = frozenset({"PsxAddress"})
+_TYPEDEF_RECORD = re.compile(r"\btypedef\s+(struct|union)\s*(\w*)\s*\{")
+_BARE_RECORD = re.compile(r"\b(struct|union)\s+([A-Za-z_]\w*)\s*\{")
+_TYPEDEF_SIMPLE = re.compile(r"\btypedef\b([^;{}]+);")
+
+
+class TypeInfo(NamedTuple):
+    #: ``name -> (struct|union, body, is_bare_tag)``
+    structs: dict[str, tuple[str, str, bool]]
+    ptr_typedefs: frozenset[str]
+    #: ``name -> (elem_type, dim_expr)`` for array typedefs like ``typedef Callback InterruptCallbacks[2];``
+    array_typedefs: dict[str, tuple[str, str]]
 
 
 def _strip_blocks_at_depth0(raw: str) -> str:
@@ -425,26 +430,161 @@ def _unit_mutable_globals(root: Path, src: str) -> list[MutableVar]:
     return list(combined.values())
 
 
+def _parse_types_into(
+    raw: str,
+    structs: dict[str, tuple[str, str, bool]],
+    ptr_typedefs: set[str],
+    array_typedefs: dict[str, tuple[str, str]],
+    aliases: dict[str, str],
+) -> None:
+    """Extract struct/union definitions (typedef'd and bare tag) and pointer/array typedefs from C text."""
+    text = COMMENT.sub(" ", raw)
+    # 1. typedef struct/union [Tag] { ... } Name;
+    typedef_spans: list[tuple[int, int]] = []
+    for m in _TYPEDEF_RECORD.finditer(text):
+        depth, i = 1, m.end()
+        while depth and i < len(text):
+            depth += (text[i] == "{") - (text[i] == "}")
+            i += 1
+        body = text[m.end() : i - 1]
+        nm = re.match(r"\s*(\w+)\s*;", text[i:])
+        if nm:
+            structs[nm[1]] = (m[1], body, False)
+            typedef_spans.append((m.start(), i))
+            if m[2] and m[2] not in structs:
+                structs[m[2]] = (m[1], body, True)
+    # 2. Bare struct/union Tag { ... }; (not preceded by typedef)
+    for m in _BARE_RECORD.finditer(text):
+        if any(s <= m.start() < e for s, e in typedef_spans):
+            continue
+        pre = text[max(0, m.start() - 16) : m.start()].rstrip()
+        if pre.endswith("typedef"):
+            continue
+        depth, i = 1, m.end()
+        while depth and i < len(text):
+            depth += (text[i] == "{") - (text[i] == "}")
+            i += 1
+        # Only file-scope definitions followed by optional attributes and `;` (skip inline member structs).
+        if re.match(
+            r"\s*(?:(?:PACKED|ALIGNED\s*\([^)]*\)|__attribute__\s*\(\([^)]*\)\))\s*)*;",
+            text[i:],
+        ):
+            tag_name = m[2]
+            if tag_name not in structs or structs[tag_name][2]:
+                structs[tag_name] = (m[1], text[m.end() : i - 1], True)
+    # 3. Non-record typedefs: function pointers, data pointers, array typedefs, and simple aliases.
+    for m in _TYPEDEF_SIMPLE.finditer(text):
+        body = " ".join(m[1].split()).strip()
+        if not body:
+            continue
+        fm = re.search(r"\(\s*\*\s*([A-Za-z_]\w*)\s*\)\s*\(", body)
+        if fm:
+            ptr_typedefs.add(fm[1])
+            continue
+        am = re.match(
+            r"^(?:(?:const|volatile|struct|union|enum)\s+)*([A-Za-z_]\w*)\s*(\*+)?\s*([A-Za-z_]\w*)\s*\[([^\]]+)\]$",
+            body,
+        )
+        if am:
+            elem = am[1] + ("*" if am[2] else "")
+            array_typedefs[am[3]] = (elem, am[4].strip())
+            continue
+        if "*" in body:
+            pm = re.search(r"([A-Za-z_]\w*)\s*$", body)
+            if pm:
+                ptr_typedefs.add(pm[1])
+            continue
+        sm = re.match(
+            r"^(?:(?:const|volatile|struct|union|enum)\s+)*([A-Za-z_]\w*)\s+([A-Za-z_]\w*)$",
+            body,
+        )
+        if sm:
+            aliases[sm[2]] = sm[1]
+
+
+def _resolve_aliases(
+    structs: dict[str, tuple[str, str, bool]],
+    ptr_typedefs: set[str],
+    array_typedefs: dict[str, tuple[str, str]],
+    aliases: dict[str, str],
+) -> None:
+    for _ in range(4):
+        changed = False
+        for dst, src in aliases.items():
+            if src in ptr_typedefs and dst not in ptr_typedefs:
+                ptr_typedefs.add(dst)
+                changed = True
+            elif src in array_typedefs and dst not in array_typedefs:
+                array_typedefs[dst] = array_typedefs[src]
+                changed = True
+            elif src in structs and dst not in structs:
+                kind, body, _ = structs[src]
+                structs[dst] = (kind, body, False)
+                changed = True
+        if not changed:
+            break
+
+
 @functools.cache
-def _load_struct_defs(root: Path) -> dict[str, tuple[str, str]]:
-    """Return ``name -> (struct|union, body)`` for every typedef record in ``include/`` and ``src/``."""
-    out: dict[str, tuple[str, str]] = {}
+def _load_type_info(root: Path) -> TypeInfo:
+    """Scan all project headers for struct/union defs and pointer/array typedefs."""
+    structs: dict[str, tuple[str, str, bool]] = {}
+    ptr_typedefs: set[str] = set(_BUILTIN_PTR_TYPEDEFS)
+    array_typedefs: dict[str, tuple[str, str]] = {}
+    aliases: dict[str, str] = {}
     for base in (root / "include", root / "src"):
         if not base.is_dir():
             continue
         for p in sorted(base.rglob("*.h")):
             if "psyq" in p.parts:
                 continue
-            text = COMMENT.sub(" ", p.read_text(errors="replace"))
-            for m in _TYPEDEF_RECORD.finditer(text):
-                depth, i = 1, m.end()
-                while depth and i < len(text):
-                    depth += (text[i] == "{") - (text[i] == "}")
-                    i += 1
-                nm = re.match(r"\s*(\w+)\s*;", text[i:])
-                if nm:
-                    out[nm[1]] = (m[1], text[m.end() : i - 1])
-    return out
+            _parse_types_into(
+                p.read_text(errors="replace"),
+                structs,
+                ptr_typedefs,
+                array_typedefs,
+                aliases,
+            )
+    _resolve_aliases(structs, ptr_typedefs, array_typedefs, aliases)
+    return TypeInfo(structs, frozenset(ptr_typedefs), array_typedefs)
+
+
+def _unit_type_info(root: Path, src: str, base: TypeInfo) -> TypeInfo:
+    """Overlay any ``.c``-local struct/union/typedef definitions from ``src`` onto ``base``."""
+    path = (root / src).resolve()
+    if not path.is_file():
+        return base
+    files = [path, *_depth0_inc_c_paths(root, path)]
+    texts = [p.read_text(errors="replace") for p in files]
+    if not any("typedef" in t or "struct " in t or "union " in t for t in texts):
+        return base
+    structs = dict(base.structs)
+    ptr_typedefs = set(base.ptr_typedefs)
+    array_typedefs = dict(base.array_typedefs)
+    aliases: dict[str, str] = {}
+    for t in texts:
+        _parse_types_into(t, structs, ptr_typedefs, array_typedefs, aliases)
+    if (
+        len(structs) == len(base.structs)
+        and len(ptr_typedefs) == len(base.ptr_typedefs)
+        and len(array_typedefs) == len(base.array_typedefs)
+        and not aliases
+    ):
+        return base
+    _resolve_aliases(structs, ptr_typedefs, array_typedefs, aliases)
+    return TypeInfo(structs, frozenset(ptr_typedefs), array_typedefs)
+
+
+def _coerce_type_info(
+    types: TypeInfo | dict[str, tuple[str, str]],
+) -> TypeInfo:
+    if isinstance(types, TypeInfo):
+        return types
+    return TypeInfo(
+        {k: (v[0], v[1], False) for k, v in types.items()},
+        _BUILTIN_PTR_TYPEDEFS,
+        {},
+    )
 
 
 def _split_record_members(body: str) -> list[str]:
@@ -469,13 +609,13 @@ def _split_record_members(body: str) -> list[str]:
 
 
 def _pointer_paths_for_record(
-    structs: dict[str, tuple[str, str]],
+    types: TypeInfo,
     kind: str,
     body: str,
     seen: frozenset[str],
-) -> list[str]:
-    """Return member paths (e.g. ``script``, ``ot[8]``, ``members[3].linked``) for every pointer/tag field."""
-    results: list[str] = []
+) -> list[tuple[str, bool]]:
+    """Return ``(member_path, is_conditional_psx_addr)`` for every pointer/tag field in a record."""
+    results: list[tuple[str, bool]] = []
     for decl in _split_record_members(body):
         if decl.startswith("#"):
             continue
@@ -485,9 +625,9 @@ def _pointer_paths_for_record(
             re.S,
         )
         if nm:
-            sub = _pointer_paths_for_record(structs, nm[1], nm[2], seen)
-            for sp in sub:
-                results.append(f"{nm[3]}{nm[4]}.{sp}")
+            sub = _pointer_paths_for_record(types, nm[1], nm[2], seen)
+            for sp, cond in sub:
+                results.append((f"{nm[3]}{nm[4]}.{sp}", cond))
             if kind == "union" and sub:
                 break
             continue
@@ -495,7 +635,7 @@ def _pointer_paths_for_record(
             r"^.*\(\s*\*\s*([A-Za-z_]\w*)((?:\[[^\]]*\])*)\s*\)\s*\([^)]*\)$", decl
         )
         if fm:
-            results.append(f"{fm[1]}{fm[2]}")
+            results.append((f"{fm[1]}{fm[2]}", False))
             if kind == "union":
                 break
             continue
@@ -516,23 +656,48 @@ def _pointer_paths_for_record(
             if not pm:
                 continue
             stars, fname, fdims = pm[1].strip(), pm[2], pm[3]
-            if stars or base_ty in _PTR_TYPEDEFS:
-                results.append(f"{fname}{fdims}")
+            if stars or base_ty in types.ptr_typedefs:
+                is_cond = (not stars) and (base_ty in _CONDITIONAL_PTR_TYPEDEFS)
+                results.append((f"{fname}{fdims}", is_cond))
                 if kind == "union":
                     hit_union = True
                     break
-            elif base_ty in _PSYQ_PRIM_TYPES:
-                results.append(f"{fname}{fdims}.tag")
-                if kind == "union":
-                    hit_union = True
-                    break
-            elif base_ty in structs and base_ty not in seen:
-                sub_kind, sub_body = structs[base_ty]
-                sub = _pointer_paths_for_record(
-                    structs, sub_kind, sub_body, seen | {base_ty}
+            elif base_ty in _PSYQ_PRIM_TAG_PATHS:
+                results.append(
+                    (f"{fname}{fdims}.{_PSYQ_PRIM_TAG_PATHS[base_ty]}", False)
                 )
-                for sp in sub:
-                    results.append(f"{fname}{fdims}.{sp}")
+                if kind == "union":
+                    hit_union = True
+                    break
+            elif base_ty in types.array_typedefs:
+                elem_ty, dim_expr = types.array_typedefs[base_ty]
+                if "*" in elem_ty or elem_ty in types.ptr_typedefs:
+                    results.append(
+                        (
+                            f"{fname}{fdims}[{dim_expr}]",
+                            elem_ty in _CONDITIONAL_PTR_TYPEDEFS,
+                        )
+                    )
+                    if kind == "union":
+                        hit_union = True
+                        break
+                elif elem_ty in types.structs and elem_ty not in seen:
+                    sub_kind, sub_body, _ = types.structs[elem_ty]
+                    sub = _pointer_paths_for_record(
+                        types, sub_kind, sub_body, seen | {elem_ty}
+                    )
+                    for sp, cond in sub:
+                        results.append((f"{fname}{fdims}[{dim_expr}].{sp}", cond))
+                    if kind == "union" and sub:
+                        hit_union = True
+                        break
+            elif base_ty in types.structs and base_ty not in seen:
+                sub_kind, sub_body, _ = types.structs[base_ty]
+                sub = _pointer_paths_for_record(
+                    types, sub_kind, sub_body, seen | {base_ty}
+                )
+                for sp, cond in sub:
+                    results.append((f"{fname}{fdims}.{sp}", cond))
                 if kind == "union" and sub:
                     hit_union = True
                     break
@@ -541,76 +706,94 @@ def _pointer_paths_for_record(
     return results
 
 
-def _pointer_span_inits(
-    var: MutableVar, structs: dict[str, tuple[str, str]]
-) -> list[str]:
+def _wrap_count(expr: str, is_cond: bool) -> str:
+    if not is_cond:
+        return expr
+    return f"((sizeof(PsxAddress) == sizeof(void*)) ? ({expr}) : 0ul)"
+
+
+def _pointer_span_inits(var: MutableVar, types: TypeInfo) -> list[str]:
     """Return C initializer strings ``{ base, count, stride, field_offset }`` for ``var``."""
     ty = var.c_type
-    ndims = len(re.findall(r"\[[^\]]*\]", var.dims))
+    dims = var.dims
+    if ty in types.array_typedefs:
+        elem_ty, dim_expr = types.array_typedefs[ty]
+        ty = elem_ty
+        dims = f"{dims}[{dim_expr}]"
+    ndims = len(re.findall(r"\[[^\]]*\]", dims))
     elem0 = var.name + "[0]" * ndims
-    # Direct pointer or pointer-sized typedef (Callback, OT_TYPE, O_TAG, uptr, sptr).
-    if "*" in ty or ty in _PTR_TYPEDEFS:
+    # Direct pointer or pointer-sized typedef (Callback, ActorStepCallback, OT_TYPE, O_TAG, uptr, sptr, ...).
+    if "*" in ty or ty in types.ptr_typedefs:
+        is_cond = ("*" not in ty) and (ty in _CONDITIONAL_PTR_TYPEDEFS)
         if ndims == 0:
             return [
-                f"{{(void*)&{var.name}, 1ul, (unsigned long)sizeof({var.name}), 0ul}}"
+                f"{{(void*)&{var.name}, {_wrap_count('1ul', is_cond)}, (unsigned long)sizeof({var.name}), 0ul}}"
             ]
         return [
-            f"{{(void*)&{elem0}, (unsigned long)(sizeof({var.name}) / sizeof({elem0})), "
+            f"{{(void*)&{elem0}, {_wrap_count(f'(unsigned long)(sizeof({var.name}) / sizeof({elem0}))', is_cond)}, "
             f"(unsigned long)sizeof({elem0}), 0ul}}"
         ]
-    if ty in _PSYQ_PRIM_TYPES:
+    if ty in _PSYQ_PRIM_TAG_PATHS:
+        tag_path = _PSYQ_PRIM_TAG_PATHS[ty]
         if ndims == 0:
             return [
                 f"{{(void*)&{var.name}, 1ul, (unsigned long)sizeof({var.name}), "
-                f"NATIVE_OFFSETOF({ty}, tag)}}"
+                f"NATIVE_OFFSETOF({ty}, {tag_path})}}"
             ]
         return [
             f"{{(void*)&{elem0}, (unsigned long)(sizeof({var.name}) / sizeof({elem0})), "
-            f"(unsigned long)sizeof({elem0}), NATIVE_OFFSETOF({ty}, tag)}}"
+            f"(unsigned long)sizeof({elem0}), NATIVE_OFFSETOF({ty}, {tag_path})}}"
         ]
-    if ty not in structs:
+    if ty not in types.structs:
         return []
-    paths = _pointer_paths_for_record(structs, *structs[ty], frozenset({ty}))
+    rec_kind, rec_body, is_bare = types.structs[ty]
+    c_ty = f"{rec_kind} {ty}" if is_bare else ty
+    paths = _pointer_paths_for_record(types, rec_kind, rec_body, frozenset({ty}))
     if not paths:
         return []
     spans: list[str] = []
-    for path in paths:
+    for path, is_cond in paths:
         # Check for an array segment inside the struct path (e.g. `ot[8]` or `members[3].linked`).
         am = re.match(r"^([^.\[]+(?:\.[^.\[]+)*)\[([^\]]+)\](?:\.(.*))?$", path)
         if not am:
             if ndims == 0:
                 spans.append(
-                    f"{{(void*)&{var.name}, 1ul, (unsigned long)sizeof({var.name}), "
-                    f"NATIVE_OFFSETOF({ty}, {path})}}"
+                    f"{{(void*)&{var.name}, {_wrap_count('1ul', is_cond)}, (unsigned long)sizeof({var.name}), "
+                    f"NATIVE_OFFSETOF({c_ty}, {path})}}"
                 )
             else:
                 spans.append(
-                    f"{{(void*)&{elem0}, (unsigned long)(sizeof({var.name}) / sizeof({elem0})), "
-                    f"(unsigned long)sizeof({elem0}), NATIVE_OFFSETOF({ty}, {path})}}"
+                    f"{{(void*)&{elem0}, {_wrap_count(f'(unsigned long)(sizeof({var.name}) / sizeof({elem0}))', is_cond)}, "
+                    f"(unsigned long)sizeof({elem0}), NATIVE_OFFSETOF({c_ty}, {path})}}"
                 )
             continue
         arr_field, dim_expr, tail = am[1], am[2].strip(), am[3]
         if ndims == 0:
+            cnt = _wrap_count(
+                f"(unsigned long)(sizeof({var.name}.{arr_field}) / sizeof({var.name}.{arr_field}[0]))",
+                is_cond,
+            )
             if not tail:
                 spans.append(
-                    f"{{(void*)&{var.name}.{arr_field}[0], "
-                    f"(unsigned long)(sizeof({var.name}.{arr_field}) / sizeof({var.name}.{arr_field}[0])), "
+                    f"{{(void*)&{var.name}.{arr_field}[0], {cnt}, "
                     f"(unsigned long)sizeof({var.name}.{arr_field}[0]), 0ul}}"
                 )
             else:
                 spans.append(
-                    f"{{(void*)&{var.name}.{arr_field}[0], "
-                    f"(unsigned long)(sizeof({var.name}.{arr_field}) / sizeof({var.name}.{arr_field}[0])), "
+                    f"{{(void*)&{var.name}.{arr_field}[0], {cnt}, "
                     f"(unsigned long)sizeof({var.name}.{arr_field}[0]), "
-                    f"(unsigned long)((const char*)&((({ty}*)0)->{arr_field}[0].{tail}) - "
-                    f"(const char*)&((({ty}*)0)->{arr_field}[0]))}}"
+                    f"(unsigned long)((const char*)&((({c_ty}*)0)->{arr_field}[0].{tail}) - "
+                    f"(const char*)&((({c_ty}*)0)->{arr_field}[0]))}}"
                 )
         elif dim_expr.isdigit():
+            cnt = _wrap_count(
+                f"(unsigned long)(sizeof({var.name}) / sizeof({elem0}))", is_cond
+            )
             for k in range(int(dim_expr)):
                 member = f"{arr_field}[{k}].{tail}" if tail else f"{arr_field}[{k}]"
                 spans.append(
-                    f"{{(void*)&{elem0}, (unsigned long)(sizeof({var.name}) / sizeof({elem0})), "
-                    f"(unsigned long)sizeof({elem0}), NATIVE_OFFSETOF({ty}, {member})}}"
+                    f"{{(void*)&{elem0}, {cnt}, "
+                    f"(unsigned long)sizeof({elem0}), NATIVE_OFFSETOF({c_ty}, {member})}}"
                 )
     return spans
 
@@ -627,9 +810,10 @@ def state_and_pointer_lines(
     image: str,
     chunk_id: str,
     variables: list[MutableVar],
-    structs: dict[str, tuple[str, str]],
+    structs: TypeInfo | dict[str, tuple[str, str]],
 ) -> tuple[list[str], int, int]:
     """Return C definitions for one unit's ``NativeStateRegion[]`` and ``NativePointerSpan[]``."""
+    types = _coerce_type_info(structs)
     lines: list[str] = []
     state_count = len(variables)
     if variables:
@@ -645,7 +829,7 @@ def state_and_pointer_lines(
         lines.append("};")
     span_inits: list[str] = []
     for var in variables:
-        span_inits.extend(_pointer_span_inits(var, structs))
+        span_inits.extend(_pointer_span_inits(var, types))
     ptr_count = len(span_inits)
     if span_inits:
         psym = pointer_chunk_symbol(image, chunk_id)
@@ -918,7 +1102,7 @@ def data_text(
     calls: list[str] = [],  # noqa: B006
     slot_exports: list[SlotExport] = [],  # noqa: B006
     routed_data: set[str] = set(),  # noqa: B006
-    structs: dict[str, tuple[str, str]] | None = None,
+    structs: TypeInfo | dict[str, tuple[str, str]] | None = None,
     state_out: dict[str, int] | None = None,
 ) -> tuple[str, list[str]]:
     """Return an image's generated data unit and the rows it cannot define."""
@@ -1112,7 +1296,7 @@ def emit(
                 all_exports[image][("func", addr)] = SlotExport(
                     "func", addr, 0, n, source
                 )
-    structs = _load_struct_defs(root)
+    type_info = _load_type_info(root)
     state_chunks: dict[str, list[tuple[str, int]]] = defaultdict(list)
     ptr_chunks: dict[str, list[tuple[str, int]]] = defaultdict(list)
     unit_idx_by_image: dict[str, int] = defaultdict(int)
@@ -1132,7 +1316,8 @@ def emit(
         uid = f"u{unit_idx_by_image[image]}"
         unit_idx_by_image[image] += 1
         u_vars = _unit_mutable_globals(root, source)
-        state_block, sc, pc = state_and_pointer_lines(image, uid, u_vars, structs)
+        u_types = _unit_type_info(root, source, type_info)
+        state_block, sc, pc = state_and_pointer_lines(image, uid, u_vars, u_types)
         if sc:
             state_chunks[image].append((state_chunk_symbol(image, uid), sc))
         if pc:
@@ -1193,7 +1378,7 @@ def emit(
             calls[image],
             dc_exports,
             routed_data[image],
-            structs=structs,
+            structs=type_info,
             state_out=dc_counts,
         )
         if dc_counts.get("state"):
@@ -2571,11 +2756,11 @@ def stub_text(root: Path, images: list[str]) -> str:
             "",
             "#include <stdio.h>",
             "#include <stdlib.h>",
+            "#include <string.h>",
+            '#include "native_slots.h"',
             "",
             "extern unsigned int g_FrameCount;",
             "extern void SYS_Main(void);",
-            "extern void native_state_capture_init(void);",
-            "extern void native_state_reset_all(void);",
             "",
             "static unsigned char s_psx_ram[0x200000];",
             "/* 1 KiB scratchpad + margin for 64-bit ScratchPad pointer growth (sizeof == 0x408). */",
@@ -2609,7 +2794,33 @@ def stub_text(root: Path, images: list[str]) -> str:
             ),
             *(f"void {n}(void);\nvoid {n}(void) {{}}" for n in void_stubs),
             "",
-            "int main(void) {",
+            "static void dump_spans(void) {",
+            "    const char* ref = (const char*)&native_images[0];",
+            "    int i, c, k;",
+            "    for (i = 0; i < native_image_count; i++) {",
+            "        const NativeImage* img = &native_images[i];",
+            "        for (c = 0; c < img->state_chunk_count; c++) {",
+            "            const NativeStateChunk* sc = &img->state_chunks[c];",
+            "            for (k = 0; k < sc->count; k++) {",
+            "                const NativeStateRegion* r = &sc->regions[k];",
+            '                printf("R %s %s %ld %lu\\n", img->id, r->name, (long)((const char*)r->ptr - ref), r->size);',
+            "            }",
+            "        }",
+            "        for (c = 0; c < img->pointer_chunk_count; c++) {",
+            "            const NativePointerChunk* pc = &img->pointer_chunks[c];",
+            "            for (k = 0; k < pc->count; k++) {",
+            "                const NativePointerSpan* s = &pc->spans[k];",
+            '                printf("P %s %ld %lu %lu %lu\\n", img->id, (long)((const char*)s->base - ref), s->count, s->stride, s->field_offset);',
+            "            }",
+            "        }",
+            "    }",
+            "}",
+            "",
+            "int main(int argc, char** argv) {",
+            '    if (argc > 1 && strcmp(argv[1], "--dump-spans") == 0) {',
+            "        dump_spans();",
+            "        return 0;",
+            "    }",
             "    /* Exercise initial-state capture and full cold reset across all 427 images. */",
             "    native_state_capture_init();",
             "    native_state_reset_all();",

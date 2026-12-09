@@ -62,6 +62,7 @@ if(CMAKE_C_COMPILER AND DECOMP_PYTHON)
   else()
     # The SDK headers with the PS1's 32-bit long spelled for a host (native.py), ahead of the verbatim ones.
     target_include_directories(native_game SYSTEM PUBLIC "${BLD}/native/psyq" "${ROOT}/include/psyq")
+    target_compile_options(native_game PRIVATE $<$<NOT:$<C_COMPILER_ID:MSVC>>:-g>)
   endif()
   target_compile_definitions(native_game PUBLIC TARGET_PSX=0 LANGUAGE_C _LANGUAGE_C)
   target_compile_options(native_game PRIVATE ${_native_errors})
@@ -85,6 +86,7 @@ if(CMAKE_C_COMPILER AND DECOMP_PYTHON)
   target_compile_options(native_slots PRIVATE ${_native_errors})
   set_target_properties(native_slots PROPERTIES C_STANDARD 90 C_EXTENSIONS ON)
   add_library(native_stub OBJECT EXCLUDE_FROM_ALL "${BLD}/native/stub_platform.c")
+  target_include_directories(native_stub PRIVATE "${BLD}/native")
   target_compile_options(native_stub PRIVATE ${_native_errors}
     $<$<NOT:$<C_COMPILER_ID:MSVC>>:-fno-builtin-csqrt>)
   set_target_properties(native_stub PROPERTIES C_STANDARD 90 C_EXTENSIONS ON)
@@ -93,12 +95,22 @@ if(CMAKE_C_COMPILER AND DECOMP_PYTHON)
   target_link_libraries(native PRIVATE native_game native_slots native_stub)
   file(GENERATE OUTPUT "${BLD}/native/objects.txt" CONTENT "$<JOIN:$<TARGET_OBJECTS:native_game>;$<TARGET_OBJECTS:native_slots>,\n>\n")
   file(GENERATE OUTPUT "${BLD}/native/stub-objects.txt" CONTENT "$<JOIN:$<TARGET_OBJECTS:native_stub>,\n>\n")
-  add_custom_target(native-smoke
-    COMMAND $<TARGET_FILE:native>
-    DEPENDS native
-    WORKING_DIRECTORY "${ROOT}"
-    VERBATIM
-  )
+  if(NOT _native_custom_psyq AND NOT MSVC)
+    add_custom_target(native-smoke
+      COMMAND $<TARGET_FILE:native>
+      COMMAND "${DECOMP_PYTHON}" "${TOOLS}/checks/native_pointers.py" $<TARGET_FILE:native>
+      DEPENDS native
+      WORKING_DIRECTORY "${ROOT}"
+      VERBATIM
+    )
+  else()
+    add_custom_target(native-smoke
+      COMMAND $<TARGET_FILE:native>
+      DEPENDS native
+      WORKING_DIRECTORY "${ROOT}"
+      VERBATIM
+    )
+  endif()
   add_custom_target(native-report
     COMMAND "${DECOMP_PYTHON}" "${TOOLS}/build/native.py" report --build-dir "${BLD}" --nm "${CMAKE_NM}" --cmake "${CMAKE_COMMAND}"
     DEPENDS native_stub
