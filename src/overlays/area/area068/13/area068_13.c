@@ -14,7 +14,7 @@ MATCH static void Area_UpdateMode_801F2C04(void) {
 MATCH void func_801F2C48(void) {
     Actor* work;
 
-    work              = (Actor*)(*(volatile Actor**)&g_Self);
+    work              = (Actor*)SELF(volatile Actor);
     work->timer       = 0xB4;
     work              = SELF(Actor);
     work->header.mode = 1;

@@ -77,7 +77,7 @@ MATCH static void func_800AE438(void) {
     volatile u8* sp_byte;
 
     if (g_Battle.flags & BATTLE_STATE_EFFECT_PLAYING) {
-        sp_byte    = (*(volatile u8**)&g_Self);
+        sp_byte    = SELF(volatile u8);
         sp_byte[1] = sp_byte[1] + 1;
     }
 }

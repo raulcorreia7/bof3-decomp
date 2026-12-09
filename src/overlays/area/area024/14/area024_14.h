@@ -15,7 +15,7 @@
 #define WORLD00_AREA024_VERTEX_DEST    (AREA_WORK_AS(volatile u8) + 0x3C8)
 #define WORLD00_AREA024_PTR_7AA8       (*(u8* volatile*)&g_PartyActors[0].script)
 #define WORLD00_AREA024_PTR_7AAC       (*(u8* volatile*)&g_PartyActors[0].range_54.table)
-#define WORLD00_AREA024_SCRATCH_PTR    (*(volatile Actor**)&g_Self)
+#define WORLD00_AREA024_SCRATCH_PTR    SELF(volatile Actor)
 
 /* D_801F2C04 */
 extern VECTOR   g_AreaDebrisOrigin;
