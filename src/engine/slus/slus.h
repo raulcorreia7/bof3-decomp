@@ -75,78 +75,84 @@
         g_SndSELayer0SPUVoice = (se_records)[g_SndSERecord * 4 + 3]; \
         break;
 
+/* Retail SE records in bank 6 can carry program == 4, reading past g_VABProgramOffsets[4] into g_VABToneOffsets[0] (0x0000). */
+#define VAB_PROGRAM_OFFSET(prog)                                                                         \
+    (FAKE(g_VABProgramOffsets[(prog)])                                                                   \
+         PORT(((u32)(prog) < 4U) ? g_VABProgramOffsets[(prog)]                                           \
+                                 : (((u32)(prog) - 4U < 80U) ? g_VABToneOffsets[(prog) - 4U] : (u16)0)))
+
 /* Bank record reader: loads record g_SndSERecord of the bank's record table into layer 0 and fills one more layer on each next voice (wrapping at 24). */
-#define SLUS_READ_BANK_SE_HEAD(bank, se_records, tones)                                                               \
-    s32 record;                                                                                                       \
-    s16 program;                                                                                                      \
-    s16 tone;                                                                                                         \
-    s16 voice;                                                                                                        \
-                                                                                                                      \
-    g_SndSEVABId          = (bank);                                                                                   \
-    record                = g_SndSERecord * 4;                                                                        \
-    g_SndSEAliasBank      = (se_records)[record];                                                                     \
-    program               = (se_records)[record + 1] & EMI_SE_PROGRAM_MASK;                                           \
-    g_SndSELayer0Program  = program;                                                                                  \
-    g_SndSEUseVolume      = (se_records)[record + 1] & EMI_SE_USE_VOLUME_FLAG;                                        \
-    tone                  = (se_records)[record + 2] >> 4;                                                            \
-    g_SndSELayer0Tone     = tone;                                                                                     \
-    g_SndSERetrigger      = (se_records)[record + 2] & EMI_SE_COMPARE_MASK;                                           \
-    D_8018B40C            = g_VABProgramOffsets[program] + VAB_TONE_TABLE + g_VABToneOffsets[tone];                   \
-    g_SndSELayer0Note     = SE_TONE((tones))->min;                                                                    \
-    g_SndSELayer0Fine     = SE_TONE((tones))->shift;                                                                  \
-    g_SndSELayer0Pan      = SE_TONE((tones))->pan;                                                                    \
-    g_SndSELayer0VolumeL  = SE_TONE((tones))->vol;                                                                    \
-    g_SndSELayer0VolumeR  = SE_TONE((tones))->vol;                                                                    \
-    voice                 = (se_records)[record + 3] & EMI_SE_VOICE_MASK;                                             \
-    g_SndSELayer0SPUVoice = voice;                                                                                    \
-    g_SndSELayers         = (se_records)[record + 3] & EMI_SE_LAYER_MASK;                                             \
-    if (g_SndSELayers != 0) {                                                                                         \
-        g_SndSELayers = g_SndSELayers >> 5;                                                                           \
-        switch (g_SndSELayers) {                                                                                      \
-            case 3:                                                                                                   \
-                g_SndSELayer3Program = (se_records)[g_SndSERecord * 4 + 1] & EMI_SE_PROGRAM_MASK;                     \
-                g_SndSELayer3Tone    = g_SndSELayer0Tone + g_SndSELayers;                                             \
-                g_SndSELayer3Note    = g_SndSELayer0Note;                                                             \
-                g_SndSELayer3Fine    = g_SndSELayer0Fine;                                                             \
-                D_8018B40C =                                                                                          \
-                    g_VABProgramOffsets[g_SndSELayer3Program] + VAB_TONE_TABLE + g_VABToneOffsets[g_SndSELayer3Tone]; \
-                g_SndSELayer3VolumeL  = SE_TONE((tones))->vol;                                                        \
-                g_SndSELayer3VolumeR  = SE_TONE((tones))->vol;                                                        \
-                g_SndSELayer3Pan      = SE_TONE((tones))->pan;                                                        \
-                g_SndSELayer3SPUVoice = g_SndSELayer0SPUVoice + 3;                                                    \
-                if (g_SndSELayer3SPUVoice >= 24) {                                                                    \
-                    g_SndSELayer3SPUVoice = g_SndSELayer0SPUVoice + 3 - 24;                                           \
-                }                                                                                                     \
-            case 2:                                                                                                   \
-                g_SndSELayer2Program = (se_records)[g_SndSERecord * 4 + 1] & EMI_SE_PROGRAM_MASK;                     \
-                g_SndSELayer2Tone    = g_SndSELayer0Tone + g_SndSELayers;                                             \
-                g_SndSELayer2Note    = g_SndSELayer0Note;                                                             \
-                g_SndSELayer2Fine    = g_SndSELayer0Fine;                                                             \
-                D_8018B40C =                                                                                          \
-                    g_VABProgramOffsets[g_SndSELayer2Program] + VAB_TONE_TABLE + g_VABToneOffsets[g_SndSELayer2Tone]; \
-                g_SndSELayer2VolumeL  = SE_TONE((tones))->vol;                                                        \
-                g_SndSELayer2VolumeR  = SE_TONE((tones))->vol;                                                        \
-                g_SndSELayer2Pan      = SE_TONE((tones))->pan;                                                        \
-                g_SndSELayer2SPUVoice = g_SndSELayer0SPUVoice + 2;                                                    \
-                if (g_SndSELayer2SPUVoice >= 24) {                                                                    \
-                    g_SndSELayer2SPUVoice = g_SndSELayer0SPUVoice + 2 - 24;                                           \
-                }                                                                                                     \
-            case 1:                                                                                                   \
-                g_SndSELayer1Program = (se_records)[g_SndSERecord * 4 + 1] & EMI_SE_PROGRAM_MASK;                     \
-                g_SndSELayer1Tone    = g_SndSELayer0Tone + g_SndSELayers;                                             \
-                g_SndSELayer1Note    = g_SndSELayer0Note;                                                             \
-                g_SndSELayer1Fine    = g_SndSELayer0Fine;                                                             \
-                D_8018B40C =                                                                                          \
-                    g_VABProgramOffsets[g_SndSELayer1Program] + VAB_TONE_TABLE + g_VABToneOffsets[g_SndSELayer1Tone]; \
-                g_SndSELayer1VolumeL  = SE_TONE((tones))->vol;                                                        \
-                g_SndSELayer1VolumeR  = SE_TONE((tones))->vol;                                                        \
-                g_SndSELayer1Pan      = SE_TONE((tones))->pan;                                                        \
-                g_SndSELayer1SPUVoice = g_SndSELayer0SPUVoice + 1;                                                    \
-                if (g_SndSELayer1SPUVoice >= 24) {                                                                    \
-                    g_SndSELayer1SPUVoice = g_SndSELayer0SPUVoice + 1 - 24;                                           \
-                }                                                                                                     \
-                break;                                                                                                \
-        }                                                                                                             \
+#define SLUS_READ_BANK_SE_HEAD(bank, se_records, tones)                                                              \
+    s32 record;                                                                                                      \
+    s16 program;                                                                                                     \
+    s16 tone;                                                                                                        \
+    s16 voice;                                                                                                       \
+                                                                                                                     \
+    g_SndSEVABId          = (bank);                                                                                  \
+    record                = g_SndSERecord * 4;                                                                       \
+    g_SndSEAliasBank      = (se_records)[record];                                                                    \
+    program               = (se_records)[record + 1] & EMI_SE_PROGRAM_MASK;                                          \
+    g_SndSELayer0Program  = program;                                                                                 \
+    g_SndSEUseVolume      = (se_records)[record + 1] & EMI_SE_USE_VOLUME_FLAG;                                       \
+    tone                  = (se_records)[record + 2] >> 4;                                                           \
+    g_SndSELayer0Tone     = tone;                                                                                    \
+    g_SndSERetrigger      = (se_records)[record + 2] & EMI_SE_COMPARE_MASK;                                          \
+    D_8018B40C            = VAB_PROGRAM_OFFSET(program) + VAB_TONE_TABLE + g_VABToneOffsets[tone];                   \
+    g_SndSELayer0Note     = SE_TONE((tones))->min;                                                                   \
+    g_SndSELayer0Fine     = SE_TONE((tones))->shift;                                                                 \
+    g_SndSELayer0Pan      = SE_TONE((tones))->pan;                                                                   \
+    g_SndSELayer0VolumeL  = SE_TONE((tones))->vol;                                                                   \
+    g_SndSELayer0VolumeR  = SE_TONE((tones))->vol;                                                                   \
+    voice                 = (se_records)[record + 3] & EMI_SE_VOICE_MASK;                                            \
+    g_SndSELayer0SPUVoice = voice;                                                                                   \
+    g_SndSELayers         = (se_records)[record + 3] & EMI_SE_LAYER_MASK;                                            \
+    if (g_SndSELayers != 0) {                                                                                        \
+        g_SndSELayers = g_SndSELayers >> 5;                                                                          \
+        switch (g_SndSELayers) {                                                                                     \
+            case 3:                                                                                                  \
+                g_SndSELayer3Program = (se_records)[g_SndSERecord * 4 + 1] & EMI_SE_PROGRAM_MASK;                    \
+                g_SndSELayer3Tone    = g_SndSELayer0Tone + g_SndSELayers;                                            \
+                g_SndSELayer3Note    = g_SndSELayer0Note;                                                            \
+                g_SndSELayer3Fine    = g_SndSELayer0Fine;                                                            \
+                D_8018B40C =                                                                                         \
+                    VAB_PROGRAM_OFFSET(g_SndSELayer3Program) + VAB_TONE_TABLE + g_VABToneOffsets[g_SndSELayer3Tone]; \
+                g_SndSELayer3VolumeL  = SE_TONE((tones))->vol;                                                       \
+                g_SndSELayer3VolumeR  = SE_TONE((tones))->vol;                                                       \
+                g_SndSELayer3Pan      = SE_TONE((tones))->pan;                                                       \
+                g_SndSELayer3SPUVoice = g_SndSELayer0SPUVoice + 3;                                                   \
+                if (g_SndSELayer3SPUVoice >= 24) {                                                                   \
+                    g_SndSELayer3SPUVoice = g_SndSELayer0SPUVoice + 3 - 24;                                          \
+                }                                                                                                    \
+            case 2:                                                                                                  \
+                g_SndSELayer2Program = (se_records)[g_SndSERecord * 4 + 1] & EMI_SE_PROGRAM_MASK;                    \
+                g_SndSELayer2Tone    = g_SndSELayer0Tone + g_SndSELayers;                                            \
+                g_SndSELayer2Note    = g_SndSELayer0Note;                                                            \
+                g_SndSELayer2Fine    = g_SndSELayer0Fine;                                                            \
+                D_8018B40C =                                                                                         \
+                    VAB_PROGRAM_OFFSET(g_SndSELayer2Program) + VAB_TONE_TABLE + g_VABToneOffsets[g_SndSELayer2Tone]; \
+                g_SndSELayer2VolumeL  = SE_TONE((tones))->vol;                                                       \
+                g_SndSELayer2VolumeR  = SE_TONE((tones))->vol;                                                       \
+                g_SndSELayer2Pan      = SE_TONE((tones))->pan;                                                       \
+                g_SndSELayer2SPUVoice = g_SndSELayer0SPUVoice + 2;                                                   \
+                if (g_SndSELayer2SPUVoice >= 24) {                                                                   \
+                    g_SndSELayer2SPUVoice = g_SndSELayer0SPUVoice + 2 - 24;                                          \
+                }                                                                                                    \
+            case 1:                                                                                                  \
+                g_SndSELayer1Program = (se_records)[g_SndSERecord * 4 + 1] & EMI_SE_PROGRAM_MASK;                    \
+                g_SndSELayer1Tone    = g_SndSELayer0Tone + g_SndSELayers;                                            \
+                g_SndSELayer1Note    = g_SndSELayer0Note;                                                            \
+                g_SndSELayer1Fine    = g_SndSELayer0Fine;                                                            \
+                D_8018B40C =                                                                                         \
+                    VAB_PROGRAM_OFFSET(g_SndSELayer1Program) + VAB_TONE_TABLE + g_VABToneOffsets[g_SndSELayer1Tone]; \
+                g_SndSELayer1VolumeL  = SE_TONE((tones))->vol;                                                       \
+                g_SndSELayer1VolumeR  = SE_TONE((tones))->vol;                                                       \
+                g_SndSELayer1Pan      = SE_TONE((tones))->pan;                                                       \
+                g_SndSELayer1SPUVoice = g_SndSELayer0SPUVoice + 1;                                                   \
+                if (g_SndSELayer1SPUVoice >= 24) {                                                                   \
+                    g_SndSELayer1SPUVoice = g_SndSELayer0SPUVoice + 1 - 24;                                          \
+                }                                                                                                    \
+                break;                                                                                               \
+        }                                                                                                            \
     }
 
 #define SLUS_READ_BANK_SE(bank, se_records, tones)                    \
