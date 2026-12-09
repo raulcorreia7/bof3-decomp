@@ -829,7 +829,15 @@ MATCH static void Scene_DriftSteamLeft(void) {
 
     work = SELF(SceneEffect);
     work->origin.x -= 4;
+#ifdef AVOID_UB
+    /* Retail ticks 65 times (shade -128..0 by 2); on the final tick counter_09 == 64 overruns
+     * g_SceneSteamDriftY[16] into g_Scenario00Handlers right before Actor_Clear() discards it. */
+    if ((work->counter_09 >> 2) < (s32)ARRAY_COUNT(g_SceneSteamDriftY)) {
+        work->origin.y += g_SceneSteamDriftY[work->counter_09 >> 2];
+    }
+#else
     work->origin.y += g_SceneSteamDriftY[work->counter_09 >> 2];
+#endif
     shade = LOB(work->color.r);
 
     if (shade != 0) {
