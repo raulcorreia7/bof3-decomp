@@ -7,12 +7,26 @@
 #   native         native_game linked with the generated stub platform (native/stub_platform.c)
 #   native-report  builds what compiles, writes native-report.json (what blocks the link) and
 #                  prints the counts; `make native` runs it
+# Consumer opt-in overrides for native_game (e.g. a host port supplying its own PsyQ headers and
+# hook prelude). Leaving them empty keeps the standalone stub build (`native-smoke`).
+set(REBOF3_NATIVE_PSYQ_INCLUDE_DIRS "" CACHE STRING "Custom PsyQ include dirs for native_game (skips host SDK emit)")
+set(REBOF3_NATIVE_PSYQ_TARGET "" CACHE STRING "Custom PsyQ CMake target linked to native_game (skips host SDK emit)")
+set(REBOF3_NATIVE_PRELUDE "" CACHE FILEPATH "Header force-included before prefix.h on native_game")
+set(REBOF3_NATIVE_COMPILE_DEFS "" CACHE STRING "Extra compile definitions for native_game")
+set(REBOF3_NATIVE_COMPILE_OPTIONS "" CACHE STRING "Extra compile options for native_game")
+
 include(CheckLanguage)
 check_language(C)
 if(CMAKE_C_COMPILER AND DECOMP_PYTHON)
   enable_language(C)
+  set(_native_custom_psyq FALSE)
+  set(_native_emit_args emit --output-dir "${BLD}/native" --images-dir "${BLD}/images")
+  if(REBOF3_NATIVE_PSYQ_INCLUDE_DIRS OR REBOF3_NATIVE_PSYQ_TARGET)
+    set(_native_custom_psyq TRUE)
+    list(APPEND _native_emit_args --no-host-sdk)
+  endif()
   execute_process(
-    COMMAND "${DECOMP_PYTHON}" "${TOOLS}/build/native.py" emit --output-dir "${BLD}/native" --images-dir "${BLD}/images"
+    COMMAND "${DECOMP_PYTHON}" "${TOOLS}/build/native.py" ${_native_emit_args}
     WORKING_DIRECTORY "${ROOT}"
     RESULT_VARIABLE _native_rc
   )
@@ -37,10 +51,32 @@ if(CMAKE_C_COMPILER AND DECOMP_PYTHON)
     $<$<C_COMPILER_ID:MSVC>:/J>)
   add_library(native_game OBJECT EXCLUDE_FROM_ALL ${_native_sources})
   target_include_directories(native_game PUBLIC "${ROOT}/src" "${ROOT}/include")
-  # The SDK headers with the PS1's 32-bit long spelled for a host (native.py), ahead of the verbatim ones.
-  target_include_directories(native_game SYSTEM PUBLIC "${BLD}/native/psyq" "${ROOT}/include/psyq")
+  if(_native_custom_psyq)
+    if(REBOF3_NATIVE_PSYQ_INCLUDE_DIRS)
+      target_include_directories(native_game SYSTEM PUBLIC ${REBOF3_NATIVE_PSYQ_INCLUDE_DIRS})
+    endif()
+    if(REBOF3_NATIVE_PSYQ_TARGET)
+      target_link_libraries(native_game PUBLIC ${REBOF3_NATIVE_PSYQ_TARGET})
+    endif()
+  else()
+    # The SDK headers with the PS1's 32-bit long spelled for a host (native.py), ahead of the verbatim ones.
+    target_include_directories(native_game SYSTEM PUBLIC "${BLD}/native/psyq" "${ROOT}/include/psyq")
+  endif()
   target_compile_definitions(native_game PUBLIC TARGET_PSX=0 LANGUAGE_C _LANGUAGE_C)
   target_compile_options(native_game PRIVATE ${_native_errors})
+  if(REBOF3_NATIVE_PRELUDE)
+    if(MSVC)
+      target_compile_options(native_game PRIVATE "/FI${REBOF3_NATIVE_PRELUDE}")
+    else()
+      target_compile_options(native_game PRIVATE "SHELL:-include \"${REBOF3_NATIVE_PRELUDE}\"")
+    endif()
+  endif()
+  if(REBOF3_NATIVE_COMPILE_DEFS)
+    target_compile_definitions(native_game PRIVATE ${REBOF3_NATIVE_COMPILE_DEFS})
+  endif()
+  if(REBOF3_NATIVE_COMPILE_OPTIONS)
+    target_compile_options(native_game PRIVATE ${REBOF3_NATIVE_COMPILE_OPTIONS})
+  endif()
   set_target_properties(native_game PROPERTIES C_STANDARD 90 C_EXTENSIONS ON)
   # The slot runtime includes only the host C library: the game's include folders shadow <stdio.h>.
   add_library(native_slots OBJECT EXCLUDE_FROM_ALL "${BLD}/native/slots.c")

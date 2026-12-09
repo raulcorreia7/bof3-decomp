@@ -504,7 +504,9 @@ def data_text(
     return "\n".join([*head, "", *lines, "", *calls, *exports]) + "\n", left
 
 
-def emit(root: Path, out: Path, images_dir: Path | None) -> int:
+def emit(
+    root: Path, out: Path, images_dir: Path | None, *, host_sdk: bool = True
+) -> int:
     """Write each image's prefix header, one wrapper per unit and ``sources.tsv``."""
     units = unit_rows(root)
     images = native_images(root, sorted({image for image, _, _ in units}))
@@ -663,7 +665,8 @@ def emit(root: Path, out: Path, images_dir: Path | None) -> int:
             "#define DECOMP_PLAY_LOGO_MOVIE() native_play_logo_movie()\n"
             "#endif\n" + "".join(lines),
         )
-    emit_host_sdk(root, out / "psyq", shutil.which("clang"))
+    if host_sdk:
+        emit_host_sdk(root, out / "psyq", shutil.which("clang"))
     write_if_changed(out / "slots.c", slots_text(w, slot_table))
     write_if_changed(out / "stub_platform.c", stub_text(root, images))
     write_if_changed(out / "sources.tsv", "".join(listing))
@@ -1993,6 +1996,11 @@ def main() -> int:
     sub.add_argument(
         "--images-dir", type=Path, help="the emit_images headers (FUNC rows)"
     )
+    sub.add_argument(
+        "--no-host-sdk",
+        action="store_true",
+        help="skip emitting build/native/psyq (consumer supplies its own PsyQ headers)",
+    )
     sub = verbs.add_parser("report")
     sub.add_argument("--build-dir", type=Path, required=True)
     sub.add_argument("--nm", default="nm")
@@ -2001,7 +2009,12 @@ def main() -> int:
     args = parser.parse_args()
     root = repo_layout().root
     if args.verb == "emit":
-        return emit(root, args.output_dir.resolve(), args.images_dir)
+        return emit(
+            root,
+            args.output_dir.resolve(),
+            args.images_dir,
+            host_sdk=not args.no_host_sdk,
+        )
     build = args.build_dir.resolve()
     return report(
         root, build, args.nm, args.cmake, args.output or build / "native-report.json"
