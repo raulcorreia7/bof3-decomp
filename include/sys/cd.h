@@ -40,16 +40,17 @@ typedef struct EMIActiveLoad {
 ASSERT_OFFSET(EMIActiveLoad, entry, 0x04);
 ASSERT_SIZE(EMIActiveLoad, 0x14);
 
-/* The 12-byte CD-ROM Mode 2 sector header CD_OnReady reads via CdGetSector(..., 3):
- * 4-byte CdlLOC followed by the 8-byte XA subheader. */
+/* The 16-byte CD-ROM Mode 2 sector header slot CD_OnReady reads via CdGetSector(..., 3):
+ * 4-byte CdlLOC, 8-byte XA subheader, and 4 bytes of trailing COMMON alignment padding. */
 typedef struct EmiSectorHeader {
     CdlLOC loc;          /* 0x00 */
     u32    subheader[2]; /* 0x04 */
+    u32    pad_0C;       /* 0x0C */
 } EmiSectorHeader;
 
 ASSERT_OFFSET(EmiSectorHeader, loc, 0x00);
 ASSERT_OFFSET(EmiSectorHeader, subheader, 0x04);
-ASSERT_SIZE(EmiSectorHeader, 0x0C);
+ASSERT_SIZE(EmiSectorHeader, 0x10);
 
 /* The CD/EMI stream: the entry being transferred, its ring cursor, the CD callback state and the last sync result. */
 typedef struct EMIStream {

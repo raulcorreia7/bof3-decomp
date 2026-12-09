@@ -409,7 +409,6 @@ D_80148A50 = { addr = 0x80148A50, type = "u8", size = 0x560, source = "LIBSND se
 g_SndVABIds = { addr = 0x80148FB0, type = "s8", size = 0x7, source = "SND_Init seeds slot i with i and SND_Exit passes each to SsVabClose" }
 s_gap_80148FB7 = { addr = 0x80148FB7, type = "u8", size = 0x9, source = "Unreferenced retail BSS padding between g_SndVABIds and g_SelectionEffectVoices." }
 g_SelectionEffectVoices = { addr = 0x80148FC0, type = "s8", size = 0x7, source = "Voices of the selection sound effects." }
-s_gap_80148FC7 = { addr = 0x80148FC7, type = "u8", size = 0x1, source = "Unreferenced retail BSS padding between g_SelectionEffectVoices and g_SndVoiceVolume." }
 g_SndVoiceVolume = { addr = 0x80148FC8, type = "s8", size = 0x18, source = "SND_StartVolumeSweep passes [voice] to SsUtAutoVol as the start level and stores the target back" }
 D_80148FE0 = { addr = 0x80148FE0, type = "u8", size = 0x18, source = "Per-voice sound fade counters (24 bytes, slus.h)." }
 g_SndVoiceTargetVolume = { addr = 0x80148FF8, type = "u8", size = 0x18, source = "SND_StartVolumeSweep passes [voice] as the end level; SND_VoiceDecreaseTargetVolume lowers it clamped at zero" }
@@ -1596,7 +1595,7 @@ g_SndSELayer0VolumeL = { addr = 0x8018B324, type = "s16", size = 0x2, source = "
 g_SndSELayer0VolumeR = { addr = 0x8018B328, type = "s16", size = 0x2, source = "The right volume of the tone, passed to SsUtKeyOnV as `volr` for the first layer of the SE; SND_SEPlay first scales it by the pan when the record sets EMI_SE_USE_VOLUME_FLAG." }
 g_SndSELayer0Pan = { addr = 0x8018B32C, type = "s16", size = 0x2, source = "The pan of the tone for the first layer of the SE; SND_SEPlay splits the volumes with it as left x (0x80 - pan) / 0x80 and right x pan / 0x80 when the record sets EMI_SE_USE_VOLUME_FLAG." }
 g_SndSELayer1Program = { addr = 0x8018B330, type = "s16", size = 0x2, source = "The VAB program SND_SEPlay passes to SsUtKeyOnV as `prog` for the second layer of the SE." }
-s_gap_8018B334 = { addr = 0x8018B334, type = "u8", size = 0x4, source = "Unused layer-1 vab_id slot in SE staging area." }
+g_SndSELayer1VABId = { addr = 0x8018B334, type = "s16", size = 0x2, source = "Unused layer-1 VAB id slot in the 40-byte SE layer staging block (matches g_SndSEVABId at layer 0 + 0x04)." }
 g_SndSELayer1Tone = { addr = 0x8018B338, type = "s16", size = 0x2, source = "The tone SND_SEPlay passes to SsUtKeyOnV as `tone` for the second layer of the SE." }
 g_SndSELayer1Note = { addr = 0x8018B33C, type = "s16", size = 0x2, source = "The lowest key of the tone, passed to SsUtKeyOnV as `note` for the second layer of the SE." }
 g_SndSELayer1SPUVoice = { addr = 0x8018B340, type = "s16", size = 0x2, source = "The SPU voice SND_SEPlay passes to SsUtKeyOnV as `voice` for the second layer of the SE; each later layer takes the next voice, wrapping at 24." }
@@ -1606,7 +1605,7 @@ g_SndSELayer1VolumeL = { addr = 0x8018B34C, type = "s16", size = 0x2, source = "
 g_SndSELayer1VolumeR = { addr = 0x8018B350, type = "s16", size = 0x2, source = "The right volume of the tone, passed to SsUtKeyOnV as `volr` for the second layer of the SE; SND_SEPlay first scales it by the pan when the record sets EMI_SE_USE_VOLUME_FLAG." }
 g_SndSELayer1Pan = { addr = 0x8018B354, type = "s16", size = 0x2, source = "The pan of the tone for the second layer of the SE; SND_SEPlay splits the volumes with it as left x (0x80 - pan) / 0x80 and right x pan / 0x80 when the record sets EMI_SE_USE_VOLUME_FLAG." }
 g_SndSELayer2Program = { addr = 0x8018B358, type = "s16", size = 0x2, source = "The VAB program SND_SEPlay passes to SsUtKeyOnV as `prog` for the third layer of the SE." }
-s_gap_8018B35C = { addr = 0x8018B35C, type = "u8", size = 0x4, source = "Unused layer-2 vab_id slot in SE staging area." }
+g_SndSELayer2VABId = { addr = 0x8018B35C, type = "s16", size = 0x2, source = "Unused layer-2 VAB id slot in the 40-byte SE layer staging block (matches g_SndSEVABId at layer 0 + 0x04)." }
 g_SndSELayer2Tone = { addr = 0x8018B360, type = "s16", size = 0x2, source = "The tone SND_SEPlay passes to SsUtKeyOnV as `tone` for the third layer of the SE." }
 g_SndSELayer2Note = { addr = 0x8018B364, type = "s16", size = 0x2, source = "The lowest key of the tone, passed to SsUtKeyOnV as `note` for the third layer of the SE." }
 g_SndSELayer2SPUVoice = { addr = 0x8018B368, type = "s16", size = 0x2, source = "The SPU voice SND_SEPlay passes to SsUtKeyOnV as `voice` for the third layer of the SE; each later layer takes the next voice, wrapping at 24." }
@@ -1616,7 +1615,7 @@ g_SndSELayer2VolumeL = { addr = 0x8018B374, type = "s16", size = 0x2, source = "
 g_SndSELayer2VolumeR = { addr = 0x8018B378, type = "s16", size = 0x2, source = "The right volume of the tone, passed to SsUtKeyOnV as `volr` for the third layer of the SE; SND_SEPlay first scales it by the pan when the record sets EMI_SE_USE_VOLUME_FLAG." }
 g_SndSELayer2Pan = { addr = 0x8018B37C, type = "s16", size = 0x2, source = "The pan of the tone for the third layer of the SE; SND_SEPlay splits the volumes with it as left x (0x80 - pan) / 0x80 and right x pan / 0x80 when the record sets EMI_SE_USE_VOLUME_FLAG." }
 g_SndSELayer3Program = { addr = 0x8018B380, type = "s16", size = 0x2, source = "The VAB program SND_SEPlay passes to SsUtKeyOnV as `prog` for the fourth layer of the SE." }
-s_gap_8018B384 = { addr = 0x8018B384, type = "u8", size = 0x4, source = "Unused layer-3 vab_id slot in SE staging area." }
+g_SndSELayer3VABId = { addr = 0x8018B384, type = "s16", size = 0x2, source = "Unused layer-3 VAB id slot in the 40-byte SE layer staging block (matches g_SndSEVABId at layer 0 + 0x04)." }
 g_SndSELayer3Tone = { addr = 0x8018B388, type = "s16", size = 0x2, source = "The tone SND_SEPlay passes to SsUtKeyOnV as `tone` for the fourth layer of the SE." }
 g_SndSELayer3Note = { addr = 0x8018B38C, type = "s16", size = 0x2, source = "The lowest key of the tone, passed to SsUtKeyOnV as `note` for the fourth layer of the SE." }
 g_SndSELayer3SPUVoice = { addr = 0x8018B390, type = "s16", size = 0x2, source = "The SPU voice SND_SEPlay passes to SsUtKeyOnV as `voice` for the fourth layer of the SE; each later layer takes the next voice, wrapping at 24." }
@@ -1644,8 +1643,7 @@ D_8018B418 = { addr = 0x8018B418, type = "u16", size = 0x2, source = "Sound init
 D_8018B41A = { addr = 0x8018B41A, type = "u16", size = 0x2, source = "Sound init state halfword (slus.h)." }
 s_gap_8018B41C = { addr = 0x8018B41C, type = "u8", size = 0x34, source = "Unreferenced retail COMMON padding between D_8018B41A and g_SndReservedVoiceAttr." }
 g_SndReservedVoiceAttr = { addr = 0x8018B450, type = "SpuVoiceAttr", size = 0x40, source = "The attributes SND_Init sets on SPU voices 16 to 23 (SPU_16CH to SPU_23CH), set right after SND_Init calls SsSetReservedVoice(0x10); the PsyQ headers in the tree do not say what that call reserves." }
-g_EmiSectorPosition = { addr = 0x8018B490, type = "EmiSectorHeader", size = 0xC, source = "The 12-byte sector header (CdlLOC + 8-byte XA subheader) CD_OnReady reads via CdGetSector(..., 3) and compares with g_EmiSectorCursor." }
-s_gap_8018B49C = { addr = 0x8018B49C, type = "u8", size = 0x4, source = "Unreferenced retail COMMON padding between g_EmiSectorPosition and g_EmiVRAMType." }
+g_EmiSectorPosition = { addr = 0x8018B490, type = "EmiSectorHeader", size = 0x10, source = "The 16-byte sector header slot (CdlLOC + 8-byte XA subheader + 4B COMMON pad) CD_OnReady reads via CdGetSector(..., 3) and compares with g_EmiSectorCursor." }
 g_EmiVRAMType = { addr = 0x8018B4A0, type = "u8", size = 0x1, source = "The base type of the graphics strip EMI_LoadToVRAM unpacks from g_EmiLoadArg: added to the step in the top byte of each ring slot's entry." }
 g_EmiVRAMRow = { addr = 0x8018B4A4, type = "u8", size = 0x1, source = "The row of the graphics strip EMI_LoadToVRAM unpacks from g_EmiLoadArg; it advances when the step wraps at g_EmiVRAMEntryCount." }
 g_EmiVRAMEntryCount = { addr = 0x8018B4A8, type = "u8", size = 0x1, source = "The number of entries in one row of the graphics strip EMI_LoadToVRAM unpacks from g_EmiLoadArg." }
