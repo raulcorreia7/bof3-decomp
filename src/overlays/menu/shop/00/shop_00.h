@@ -398,8 +398,6 @@ extern s16                D_801E6100[];
 extern u8                 D_801E6108;
 extern u8                 D_801E610C;
 extern u8                 D_801E6110;
-extern u8                 D_801E6144[0x80];
-extern u8                 D_801E61C4[0x80];
 extern u8                 D_801E6244[];
 extern u8                 D_801E6248[];
 extern u8                 D_801E6249[];

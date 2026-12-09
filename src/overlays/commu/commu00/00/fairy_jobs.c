@@ -92,7 +92,7 @@ MATCH void Fairy_StartJobs(void) {
     u8* types;
 
     record = 7;
-    types  = (u8*)D_801F24FC_Data.variant_counter + 7;
+    types  = (u8*)D_801F2928 + 7;
     while (record >= 0) {
         *types = 0;
         types--;

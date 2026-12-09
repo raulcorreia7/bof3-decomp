@@ -2153,20 +2153,8 @@ file = "src/overlays/commu/commu00/00/commu00_00.h"
 name = "D_801F24FC_Data"
 
 [[kept]]
-file = "src/overlays/commu/commu00/00/fairy_events.c"
-name = "D_801F24FC_Data"
-
-[[kept]]
-file = "src/overlays/commu/commu00/00/fairy_jobs.c"
-name = "D_801F24FC_Data"
-
-[[kept]]
 file = "src/overlays/commu/commu00/00/fairy_village.c"
 name = "D_801F24FC_Data"
-
-[[kept]]
-file = "src/overlays/commu/commu00/00/fairy_village_rewards.c"
-name = "D_801EEC44_Data"
 
 [[kept]]
 file = "src/overlays/commu/commu00/00/fairy_village_tables.c"

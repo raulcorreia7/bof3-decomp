@@ -33,7 +33,7 @@
 
 /* The overlay's shared data block at 0x801F24FC..0x801F2950, read through the
  * symbol views in the data block. Each define is one member's row count. */
-#define FAIRY_VILLAGE_DATA_SIZE               0x454
+#define FAIRY_VILLAGE_DATA_SIZE               0x6C
 #define FAIRY_VILLAGE_RESOURCE_ID_COUNT       6
 #define FAIRY_CULTURE_LEVEL_COUNT             7
 #define FAIRY_VILLAGE_JOB_PROGRESS_CAP_COUNT  13
@@ -125,8 +125,8 @@ ASSERT_OFFSET(FairyVillageRewards, gifts, 0x04);
 ASSERT_OFFSET(FairyVillageRewards, rolls, 0x54);
 ASSERT_SIZE(FairyVillageRewards, FAIRY_VILLAGE_REWARDS_SIZE);
 
-/* The overlay's shared data block, read through the symbol views listed
- * beside each member. The step arrays are the scene step tables the village dispatches through. */
+/* The overlay's shared prefix block (0x801F24FC..0x801F2567), read through the
+ * symbol views beside each member. */
 typedef struct FairyVillage {
     u16 resource_ids[FAIRY_VILLAGE_RESOURCE_ID_COUNT]; /* 0x000 D_801F24FC; source_index % 6 */
     u8  unk_00C[12];                                   /* 0x00C; no static reader */
@@ -137,41 +137,12 @@ typedef struct FairyVillage {
                   [FAIRY_VILLAGE_COPY_CLASS_FIELD_COUNT];     /* 0x034 D_801F2530/D_801F2532/D_801F2534;
                                                      max price, battles, multiplier */
     u8  music_level_cap[FAIRY_VILLAGE_MUSIC_LEVEL_CAP_COUNT]; /* 0x064 D_801F2560; the level cap per culture */
-    u8  task_rows[FAIRY_VILLAGE_TASK_ROW_COUNT][FAIRY_VILLAGE_TASK_ROW_FIELD_COUNT]; /* 0x06C D_801F2568 */
-    u8  variant_rows[FAIRY_VILLAGE_VARIANT_ROW_COUNT][FAIRY_VILLAGE_VARIANT_ROW_FIELD_COUNT]
-                    [FAIRY_VILLAGE_VARIANT_VARIANT_COUNT];          /* 0x0A8 D_801F25A4 */
-    /* 0xF0 */ Callback commu01_steps[FAIRY_COMMU01_STEP_COUNT];    /* 0x0F0 g_FairyCommu01StepHandlers */
-    Callback            gift_steps[FAIRY_GIFT_STEP_COUNT];          /* 0x108 g_FairyGiftStepHandlers */
-    Callback explore_reward_steps[FAIRY_EXPLORE_REWARD_STEP_COUNT]; /* 0x114 g_FairyExploreRewardStepHandlers */
-    u8       unk_118[4];
-    FairyExploreReward explore_rewards[FAIRY_EXPLORE_COUNT];       /* 0x11C D_801F2618/D_801F2619 */
-    Callback           commu02_steps[FAIRY_COMMU02_STEP_COUNT];    /* 0x17C g_FairyCommu02StepHandlers */
-    const Callback     commu02_entries[FAIRY_COMMU02_ENTRY_COUNT]; /* 0x190 g_FairyCommu02Events */
-    Callback           commu03_steps[FAIRY_COMMU03_STEP_COUNT];    /* 0x1A0 g_FairyCommu03StepHandlers */
-    Callback           commu04_steps[FAIRY_COMMU04_STEP_COUNT];    /* 0x1B4 g_FairyCommu04StepHandlers */
-    u16                copy_item[FAIRY_VILLAGE_COPY_ITEM_COUNT];   /* 0x1D0 D_801F26CC/D_801F26CE/D_801F26D0 */
-    Callback           commu05_steps[FAIRY_COMMU05_STEP_COUNT];    /* 0x1F0 g_FairyCommu05StepHandlers */
-    Fairy              fairies[FAIRY_VILLAGE_COUNT]; /* 0x204 g_Fairies/D_801F2705/D_801F2706/D_801F2708 */
-    u8                 unk_420[12];                  /* 0x420; no static reader */
-    volatile u8        variant_counter[FAIRY_VILLAGE_VARIANT_COUNTER_COUNT];                   /* 0x42C D_801F2928 */
-    u16                labels[FAIRY_VILLAGE_LABEL_ROW_COUNT][FAIRY_VILLAGE_LABEL_FIELD_COUNT]; /* 0x434 D_801F2930 */
-    u8                 pad_446[2];
-    u8                 state_448[2]; /* 0x448 D_801F2944/D_801F2945 */
-    u8                 pad_44A[2];
-    void*              active_ui;    /* 0x44C D_801F2948 (FAIRY_VILLAGE_ACTIVE_UI) */
-    u8                 state_450[4]; /* 0x450 D_801F294C..D_801F294F */
 } FairyVillage;
 
 ASSERT_OFFSET(FairyVillage, culture_threshold, 0x018);
 ASSERT_OFFSET(FairyVillage, job_progress_cap, 0x027);
 ASSERT_OFFSET(FairyVillage, copy_class, 0x034);
 ASSERT_OFFSET(FairyVillage, music_level_cap, 0x064);
-ASSERT_OFFSET(FairyVillage, task_rows, 0x06C);
-ASSERT_OFFSET(FairyVillage, variant_rows, 0x0A8);
-ASSERT_OFFSET(FairyVillage, explore_rewards, 0x11C);
-ASSERT_OFFSET(FairyVillage, fairies, 0x204);
-ASSERT_OFFSET(FairyVillage, variant_counter, 0x42C);
-ASSERT_OFFSET(FairyVillage, labels, 0x434);
 ASSERT_SIZE(FairyVillage, FAIRY_VILLAGE_DATA_SIZE);
 
 /* Retail-address data symbols, in address order. */
@@ -194,35 +165,37 @@ extern u8 D_801457AB[];
 extern s32
     D_801457EC; /* end of the group table at 0x801457AC; Fairy_ProgressType5Rooms and Fairy_ProgressType11Rooms compare a row pointer
                            against it */
-extern u8        D_80145E30[];
-extern u8        D_80145E48[];
-extern u8        D_80145E60[];
-extern u8        D_80145E61[];
-extern ShopStock g_GameShopStock[SHOP_COUNT];
-extern s8        D_801EEC08[];
-extern char      D_801EEC44[];
+extern u8                    D_80145E30[];
+extern u8                    D_80145E48[];
+extern u8                    D_80145E60[];
+extern u8                    D_80145E61[];
+extern ShopStock             g_GameShopStock[SHOP_COUNT];
+extern s8                    D_801EEC08[];
+/* D_801EEC44 */
+extern const char            g_FairyRecordFormat[FAIRY_VILLAGE_FMT_SIZE];
 /* D_801EEC48 */
-extern u8        g_FairyGifts[];
-extern u8        D_801EEC98[];
-extern u8        D_801F2458[];
-extern u16       D_801F24FC[];
-extern u16       D_801F2514[];
-extern u8        D_801F2523[];
+extern const FairyGift       g_FairyGifts[FAIRY_GIFT_COUNT];
+extern const FairyRewardRoll D_801EEC98[FAIRY_EXPLORE_TRIP_COUNT];
+extern u8                    D_801F2458[];
+extern u16                   D_801F24FC[];
+extern u16                   D_801F2514[];
+extern u8                    D_801F2523[];
 /* The copy-class cells of the overlay's data block: each class's max price,
  * battle count and multiplier. The retail materializes every cell through its
  * own symbol and steps six bytes per class (Fairy_QueueCopyJobs). */
 extern u8 D_801F2560; /* the bar limit byte; Fairy_ProgressType11Rooms reads it with lbu at 0x801EFF14 and 0x801EFFE8 */
-extern u8 D_801F2568[][3];
-extern u8 D_801F25A4[][3][3];
+extern u8 D_801F2568[FAIRY_VILLAGE_TASK_ROW_COUNT][FAIRY_VILLAGE_TASK_ROW_FIELD_COUNT];
+extern u8 D_801F25A4[FAIRY_VILLAGE_VARIANT_ROW_COUNT][FAIRY_VILLAGE_VARIANT_ROW_FIELD_COUNT]
+                    [FAIRY_VILLAGE_VARIANT_VARIANT_COUNT];
 /* D_801F25EC */
-extern Callback     g_FairyCommu01StepHandlers[FAIRY_COMMU01_STEP_COUNT];
+extern Callback g_FairyCommu01StepHandlers[FAIRY_COMMU01_STEP_COUNT];
 /* D_801F2604 */
-extern Callback     g_FairyGiftStepHandlers[FAIRY_GIFT_STEP_COUNT];
+extern Callback g_FairyGiftStepHandlers[FAIRY_GIFT_STEP_COUNT];
 /* D_801F2610 */
-extern Callback     g_FairyExploreRewardStepHandlers[FAIRY_EXPLORE_REWARD_STEP_COUNT];
+extern Callback g_FairyExploreRewardStepHandlers[FAIRY_EXPLORE_REWARD_STEP_COUNT];
 /* D_801F2618 */
-extern u8           g_FairyExploreRewards[];
-extern u8           D_801F2619[];
+extern u8       g_FairyExploreRewards[FAIRY_EXPLORE_COUNT * 2];
+FAKE_ALIAS_DECL(u8 D_801F2619[]);
 /* D_801F2678 */
 extern Callback     g_FairyCommu02StepHandlers[FAIRY_COMMU02_STEP_COUNT];
 /* D_801F268C */
@@ -231,17 +204,19 @@ extern Callback     g_FairyCommu02Events[FAIRY_COMMU02_ENTRY_COUNT];
 extern Callback     g_FairyCommu03StepHandlers[FAIRY_COMMU03_STEP_COUNT];
 /* D_801F26B0 */
 extern Callback     g_FairyCommu04StepHandlers[FAIRY_COMMU04_STEP_COUNT];
-extern FairyVariant D_801F26CC[1];
+extern FairyVariant D_801F26CC[5];
 /* D_801F26EC */
 extern Callback     g_FairyCommu05StepHandlers[FAIRY_COMMU05_STEP_COUNT];
 extern u8           D_801F2706[][9];
 extern u8           D_801F2708[];
-extern volatile u8  D_801F2928[1];
+extern volatile u8  D_801F2928[FAIRY_VILLAGE_VARIANT_COUNTER_COUNT];
 /* Label table rows are the three age buckets; each row holds one entry per
  * record variant. */
-extern u16          D_801F2930[][3];
+extern u16          D_801F2930[FAIRY_VILLAGE_LABEL_ROW_COUNT][FAIRY_VILLAGE_LABEL_FIELD_COUNT];
 extern u8           D_801F2944;
 extern u8           D_801F2945;
+extern u8           D_801F294D;
+extern u8           D_801F294E;
 extern u8           D_801F294F;
 extern FairyVillage D_801F24FC_Data;
 

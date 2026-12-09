@@ -1408,7 +1408,7 @@ SysDeqIntRP = { addr = 0x8017F3AC, type = "func", source = "LIBAPI.LIB 16 bytes"
 EnablePAD = { addr = 0x8017F3BC, type = "func", size = 0x14, source = "LIBAPI patch.o EnablePAD - tail-dispatches the saved BIOS PAD entry" }
 DesablePAD = { addr = 0x8017F3D0, type = "func", source = "LIBAPI patch.o DesablePAD, words equal retail" }
 _patch_pad = { addr = 0x8017F3E4, type = "func", size = 0x90, source = "PsyQ LIBAPI library routine." }
-g_ExceptionNames = { addr = 0x8017F470, size = 0xCC, alias = true, source = "The 51 name cells of the executable's export strings: SYS_ShowException draws the first 37 as the register labels and g_ExceptionCauseNames views the cause names from the 39th." }
+g_ExceptionNames = { addr = 0x8017F470, size = 0x94, alias = true, source = "The 37 register name pointers of the executable's exception strings, read by SYS_ShowException." }
 g_ExceptionTitle = { addr = 0x8017F504, size = 0x4, source = "The EXCEPTION text pointer SYS_ShowException draws as its header." }
 g_ExceptionCauseNames = { addr = 0x8017F508, size = 0x34, source = "The INTERRRUPT text cells SYS_ShowException indexes by the exception code. Size: the gap to the next row, an upper bound." }
 g_SpriteSizes = { addr = 0x8017F53C, type = "u8", size = 0x20, source = "Sprite cell sizes by shape." }

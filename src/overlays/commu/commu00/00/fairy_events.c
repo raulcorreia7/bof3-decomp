@@ -116,7 +116,7 @@ MATCH void Fairy_SetLabelRoomType11(u8 task_index, u8 record_type_index) {
     u32 variant;
 
     SELF(Actor)->vars[3] = 1;
-    variant              = ((u8*)D_801F24FC_Data.variant_counter)[record_type_index];
+    variant              = ((u8*)D_801F2928)[record_type_index];
 
     if (variant == 0) {
         g_Actors[task_index].message_id = 0xC009;
@@ -161,11 +161,11 @@ MATCH static s32 Fairy_StockShopFromJob(volatile Actor* slot) {
 
 /* func_801F1318 */
 MATCH static s32 Fairy_ShowPlayRecordMessage(void) {
-    char* dest;
-    char* fmt;
+    char*       dest;
+    const char* fmt;
 
     dest = (char*)g_TextVariables;
-    fmt  = D_801EEC44;
+    fmt  = g_FairyRecordFormat;
     TEXT_Format(dest, fmt, g_PlayClock.hours);
     TEXT_Format(dest + 0x20, fmt, g_PlayClock.minutes);
     TEXT_Format(dest + 0x40, fmt, g_SaveData.battle_count);
@@ -176,11 +176,11 @@ MATCH static s32 Fairy_ShowPlayRecordMessage(void) {
 
 /* func_801F13B8 */
 MATCH static s32 Fairy_ShowDrawerRecordMessage(void) {
-    char* dest;
-    char* fmt;
+    char*       dest;
+    const char* fmt;
 
     dest = (char*)g_TextVariables;
-    fmt  = D_801EEC44;
+    fmt  = g_FairyRecordFormat;
     TEXT_Format(dest, fmt, D_80145034);
     TEXT_Format(dest + 0x20, fmt, D_80145038);
     TEXT_Format(dest + 0x40, fmt, D_8014503C);
@@ -459,7 +459,8 @@ MATCH void Fairy_RollExploreReward(void) {
         }
         i      = (i - 1) * 16;
         offset = (i + RANDOM_MASK(0xF)) * 2;
-        high   = D_801F2619[offset];
+        /* FAKE: retail indexes D_801F2619 (g_FairyExploreRewards + 1) directly. */
+        high   = (FAKE(D_801F2619) PORT(g_FairyExploreRewards + 1))[offset];
         low    = g_FairyExploreRewards[offset];
         if (!(Item_Add(high, low, 1, 0) & BYTE_MASK)) {
             UI_MessageStartArea(MSG_AREA175_EXPLORE_ITEMS_FULL);

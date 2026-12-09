@@ -30,6 +30,7 @@ static char D_801E5B9C[8] = "ARMOR";
 static char D_801E5BA4[8] = "OPTION";
 static char D_801E5BAC[8] = "VITAL";
 
-const char* D_801E5BB4[5] = {
-    D_801E5B8C, D_801E5B94, D_801E5B9C, D_801E5BA4, D_801E5BAC,
+/* D_801E5BB4 */
+u8* g_MenuEquipTitles[5] = {
+    (u8*)D_801E5B8C, (u8*)D_801E5B94, (u8*)D_801E5B9C, (u8*)D_801E5BA4, (u8*)D_801E5BAC,
 };

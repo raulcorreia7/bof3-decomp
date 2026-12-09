@@ -341,7 +341,7 @@ MATCH void Fairy_ProgressType5Rooms(void) {
                     if (g_SaveData.fairy_jobs[job].active != 0 &&
                         g_SaveData.fairy_jobs[job].type == record_group_number) {
                         active_job_count += 1;
-                        weighted_progress += D_801F24FC_Data.fairies[job].stats[2];
+                        weighted_progress += g_Fairies[job][7];
                     }
                 }
                 if ((u8)active_job_count != 0) {
