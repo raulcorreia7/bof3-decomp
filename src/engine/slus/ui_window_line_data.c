@@ -1,11 +1,11 @@
 #include "engine/slus/slus.h"
 
-const uptr g_UIModeLocals[21] = {
-    (uptr)GFX_FadeToBlack,       (uptr)GFX_FadeFromBlack,       (uptr)GFX_FadeToBlackFast,
-    (uptr)GFX_FadeFromBlackFast, (uptr)GFX_FadeToBlackSlow,     (uptr)GFX_FadeFromBlackSlow,
-    (uptr)GFX_FadeToBlackFront,  (uptr)GFX_FadeFromBlackFront,  (uptr)GFX_FadeToWhite,
-    (uptr)GFX_FadeFromWhite,     (uptr)GFX_ZoomToBlackSlow,     (uptr)GFX_ZoomFromBlackSlow,
-    (uptr)GFX_StartBlackFade,    (uptr)GFX_FadeToBlackSlower,   (uptr)GFX_FadeFromBlackSlower,
-    (uptr)GFX_FadeToWhiteSlower, (uptr)GFX_FadeFromWhiteSlower, (uptr)GFX_ZoomToBlackSlower,
-    (uptr)func_8014F2F0,         (uptr)GFX_FadeToBlackSlowest,  (uptr)GFX_SpinToBlack,
+const UIModeLocalHandlers g_UIModeLocals = {
+    {
+     GFX_FadeToBlack,         GFX_FadeFromBlack,     GFX_FadeToBlackFast,     GFX_FadeFromBlackFast,
+     GFX_FadeToBlackSlow,     GFX_FadeFromBlackSlow, GFX_FadeToBlackFront,    GFX_FadeFromBlackFront,
+     GFX_FadeToWhite,         GFX_FadeFromWhite,     GFX_ZoomToBlackSlow,     GFX_ZoomFromBlackSlow,
+     GFX_StartBlackFade,      GFX_FadeToBlackSlower, GFX_FadeFromBlackSlower, GFX_FadeToWhiteSlower,
+     GFX_FadeFromWhiteSlower, GFX_ZoomToBlackSlower, func_8014F2F0,           GFX_FadeToBlackSlowest,
+     GFX_SpinToBlack, }
 };

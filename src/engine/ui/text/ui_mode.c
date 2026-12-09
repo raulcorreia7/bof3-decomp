@@ -28,15 +28,11 @@ MATCH void UI_ModeSetWait(u16 local_mode) {
     }
 }
 
-typedef struct UIModeLocalHandlers {
-    Callback handlers[21];
-} UIModeLocalHandlers;
-
 /* Snapshots the 21-entry local-mode callback table at g_UIModeLocals to the stack and dispatches the entry selected by the current game-UI local mode. */
 /* func_8014ED6C */
 MATCH void UI_ModeDispatchLocal(void) {
     UIModeLocalHandlers table;
 
-    table = *(const UIModeLocalHandlers*)g_UIModeLocals;
+    table = g_UIModeLocals;
     table.handlers[g_UIModeLocal]();
 }
