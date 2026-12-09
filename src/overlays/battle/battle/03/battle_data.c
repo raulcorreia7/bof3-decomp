@@ -370,7 +370,6 @@ Callback g_BattlePartyModeHandlers[13] = {
     Battle_PartyRunItem,
 };
 
-/* 0x801EB154 */
 /* D_801EB154 */
 Callback g_BattlePartyMode3StepHandlers[2] = {
     Battle_PartyStartTargetFlash,
@@ -732,7 +731,6 @@ PartyMember* g_BattleEffectBattler = 0;
 
 /* 0x801EB4E4 */
 static u8     s_gap_801EB4E4[4]    = {0};
-/* 0x801EB4E8 */
 /* D_801EB4E8 */
 EnemyBattler* g_BattleCurrentEnemy = 0;
 static u8     s_gap_801EB4EC[4]    = {0};
