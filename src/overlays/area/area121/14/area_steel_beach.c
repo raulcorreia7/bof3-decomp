@@ -24,7 +24,7 @@ MATCH static void Area_UpdateStepGauge(void) {
 static bool Area_TestViewInput_801F55EC(void);
 
 /* func_801F4B4C */
-MATCH static void Area_SteelBeachWalkLeaderByPad(s32 input) {
+MATCH void Area_SteelBeachWalkLeaderByPad(s32 input) {
     AREA_WALK_BY_PAD(Area_TryFreeFacingStep, Area_TestViewInput_801F55EC, Area_InteractStep);
 }
 
@@ -61,7 +61,7 @@ MATCH static u8 Area_TurnToFreeFacing(s32 x, s32 y, u8 dir) {
 
 /* func_801F5268 */
 
-MATCH static void func_801F5324(void) {
+MATCH void func_801F5324(void) {
     u8     count;
     Actor* work;
 

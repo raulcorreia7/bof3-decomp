@@ -280,9 +280,11 @@ MATCH static void BMagic_SnapWaveDrawRingB(void) {
     MAGIC013_DRAW_WAVE_BAND(80);
 }
 
+static Callback s_BMagicSnapSlotModeHandlers[];
+
 /* func_801EFDB4 */
 MATCH static void BMagic_SnapSlotUpdate(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 7), mode, g_Self);
+    SYS_DISPATCH_TASK(s_BMagicSnapSlotModeHandlers, mode, g_Self);
 }
 
 /* func_801EFDF8 */
@@ -389,4 +391,7 @@ static Callback s_BMagicSnapWaveStepHandlers[5] = {BMagic_SnapWaveStart, Effect_
                                                    BMagic_SnapWaveBurst, BMagic_SnapWaveSwing, BMagic_SnapWaveEnd};
 
 /* D_801F03D4 */
-u8 g_BMagicSnapWaveAngles[8] = {16, 8, 0, 24, 248, 253, 30, 128};
+u8 g_BMagicSnapWaveAngles[4] = {16, 8, 0, 24};
+
+/* D_801F03D8 */
+static Callback s_BMagicSnapSlotModeHandlers[1] = {BMagic_SnapSparkUpdate};

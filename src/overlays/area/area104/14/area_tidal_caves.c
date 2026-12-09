@@ -24,7 +24,7 @@ MATCH void func_801F4238(void) {
 MATCH static void Area_UpdateStepGauge(void) {
     Actor* work = SELF(Actor);
 
-    ((Callback*)D_801F6B10)[work->header.step]();
+    D_801F6B10[work->header.step]();
     Area_UpdateRunGauge();
 }
 
@@ -36,7 +36,7 @@ static void func_801F6774(void);
 static void func_801F6368(void);
 
 /* func_801F4608 */
-MATCH static void Area_TidalCavesWalkLeaderByPad(s32 input) {
+MATCH void Area_TidalCavesWalkLeaderByPad(s32 input) {
     AREA_WALK_BY_PAD(Area_TryFreeFacingStep, Area_TestViewInput, Area_InteractStep);
 }
 
@@ -74,7 +74,7 @@ MATCH static u8 Area_TurnToFreeFacing(s32 x, s32 y, s32 dir) {
 
 /* func_801F4D24 */
 
-MATCH static void func_801F4DE0(void) {
+MATCH void func_801F4DE0(void) {
     u8 count;
 
     g_Game.current->u.field.mode.unsigned_value = 1;

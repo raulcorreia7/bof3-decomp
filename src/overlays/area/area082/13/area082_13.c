@@ -604,10 +604,10 @@ MATCH static void Area_AngelTowerDrawTrail(s32 turn, s32 count, s32 angle, s32 h
     for (i = turn; i < count; i++) {
         g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx = 0;
         ring_offset                                           = (i + 1) * 2;
-        g_ScratchPadVectors[2].vy                             = D_801F578A[ring_offset + 1] * height;
-        g_ScratchPadVectors[3].vy                             = D_801F578A[ring_offset + 3] * height;
-        g_ScratchPadVectors[2].vz                             = -D_801F578A[ring_offset] * 48;
-        g_ScratchPadVectors[3].vz                             = -D_801F578A[ring_offset + 2] * 48;
+        g_ScratchPadVectors[2].vy                             = ((s8*)D_801F578C)[ring_offset - 1] * height;
+        g_ScratchPadVectors[3].vy                             = ((s8*)D_801F578C)[ring_offset + 1] * height;
+        g_ScratchPadVectors[2].vz                             = -((s8*)D_801F578C)[ring_offset - 2] * 48;
+        g_ScratchPadVectors[3].vz                             = -((s8*)D_801F578C)[ring_offset] * 48;
 
         j    = 0;
         side = -1;

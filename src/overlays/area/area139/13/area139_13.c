@@ -32,7 +32,7 @@ MATCH void Area_LineEffectStart(void) {
 
 /* Sets the platform actor's start height and sweeps it up two steps, then raises the scene flag. */
 /* func_801F2CE0 */
-MATCH static void Area_LineEffectAlongZ(void) {
+MATCH void Area_LineEffectAlongZ(void) {
     u8 i;
 
     SELF(Actor)->vars[3] = 0;
@@ -68,7 +68,7 @@ MATCH static void Area_LineEffectAlongZ(void) {
 
 /* Sweeps the platform actor two steps from its start cell and raises the scene flag. */
 /* func_801F2E68 */
-MATCH static void Area_LineEffectAlongX(void) {
+MATCH void Area_LineEffectAlongX(void) {
     u8 i;
 
     SELF(Actor)->vars[3] = 0;
@@ -123,7 +123,7 @@ MATCH static void Area_LineEffectPushParty(s32 mode) {
     mode &= BYTE_MASK;
     if (mode == 0) {
         i     = 0;
-        table = &D_801F442C[0x14];
+        table = D_801F4440;
         do {
             SELF(Actor)->pos.x.fixed = 0x5C0000;
             SELF(Actor)->pos.y.fixed = TO_COORD((s32)table[(u8)i]);
@@ -142,7 +142,7 @@ MATCH static void Area_LineEffectPushParty(s32 mode) {
         } while ((u8)i < 4);
     } else if (mode == 1) {
         i     = 0;
-        table = &D_801F442C[0x18];
+        table = D_801F4444;
         do {
             SELF(Actor)->pos.x.fixed = TO_COORD((s32)table[(u8)i]);
             SELF(Actor)->pos.y.fixed = 0x440000;
@@ -256,7 +256,7 @@ MATCH static void func_801F3A7C(s32* first, s32* second) {
 
 #include "overlays/area/shared/func_801F2C48.inc.c"
 
-MATCH static void func_801F3AD0(void) {
+MATCH void func_801F3AD0(void) {
     Actor* work;
     Actor* cell;
     Actor* actor;
@@ -269,10 +269,10 @@ MATCH static void func_801F3AD0(void) {
     pair                   = entry * 2;
     work->direction        = COORD_INT(work->pos.y) == 0;
     cell                   = SELF(Actor);
-    COORD_INT(cell->pos.x) = AREA_PAYLOAD_FIELD(D_801F442C, u8, 0x38, pair);
-    COORD_INT(cell->pos.y) = AREA_PAYLOAD_FIELD(D_801F442C, u8, 0x39, pair);
-    COORD_INT(cell->pos.z) = AREA_PAYLOAD_FIELD(D_801F442C, u16, 0x30, pair);
-    cell->screen_x         = AREA_PAYLOAD_FIELD(D_801F442C, u16, 0x34, pair);
+    COORD_INT(cell->pos.x) = AREA_PAYLOAD_FIELD(D_801F445C, u8, 0x08, pair);
+    COORD_INT(cell->pos.y) = AREA_PAYLOAD_FIELD(D_801F445C, u8, 0x09, pair);
+    COORD_INT(cell->pos.z) = AREA_PAYLOAD_FIELD(D_801F445C, u16, 0x00, pair);
+    cell->screen_x         = AREA_PAYLOAD_FIELD(D_801F445C, u16, 0x04, pair);
     cell->screen_y         = 0;
     cell->header.step += 1;
     AREA_ENTRY_CELL_AWAY_STEP(-0x100, 1)

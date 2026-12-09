@@ -278,7 +278,7 @@ MATCH static void Area_AngelTowerGarrFightSelectScript(void) {
 /* func_801F3B5C */
 MATCH void Area_AngelTowerGarrFightStartPaletteAnimation(void) {
     GFX_PaletteFreeSlotOwner(SELF(Actor));
-    GFX_PaletteStartAnimation(SELF(u8), D_801F4330);
+    GFX_PaletteStartAnimation(SELF(u8), (u8*)D_801F4330);
     Script_Select(0);
 }
 
@@ -518,6 +518,7 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaAreaScripts,
                        Area_AngelTowerGarrFightFadePaletteDown};
 
-u8 D_801F4308[52] = {33,  42, 9,  3,  33, 51, 9,  3,   33, 60, 9,  3,   33, 69, 9,  3,   33, 78,
-                     9,   3,  33, 87, 9,  3,  33, 96,  9,  3,  33, 105, 9,  3,  33, 114, 9,  3,
-                     255, 9,  0,  0,  8,  67, 31, 128, 8,  67, 31, 128, 8,  67, 31, 128};
+u8 D_801F4308[40] = {33, 42, 9, 3, 33, 51, 9, 3, 33, 60,  9, 3, 33, 69,  9, 3, 33,  78, 9, 3,
+                     33, 87, 9, 3, 33, 96, 9, 3, 33, 105, 9, 3, 33, 114, 9, 3, 255, 9,  0, 0};
+
+u8* D_801F4330[3] = {D_801F4308, D_801F4308, D_801F4308};

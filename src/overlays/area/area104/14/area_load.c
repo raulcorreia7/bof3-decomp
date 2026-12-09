@@ -1,5 +1,7 @@
 #include "area104_14.h"
 
+void func_80117004(void);
+
 u8 g_AreaExits[60] = {62,  69, 121, 0,  0,  25, 0,   45, 0,   8,  7,   0,  69,  62, 121, 0,  0,  25, 0,   45,
                       1,   7,  7,   0,  23, 60, 101, 0,  128, 28, 0,   24, 0,   4,  5,   0,  23, 61, 101, 0,
                       128, 28, 0,   24, 0,  1,  5,   0,  26,  61, 101, 0,  128, 28, 0,   24, 1,  2,  5,   0};
@@ -11,7 +13,10 @@ u8 g_AreaSetupStream[68] = {224, 0,  0,   0,   0,   0,  0, 224, 24, 0,  20, 0,  
 
 u8* g_AreaScripts[1] = {g_AreaScripts};
 
-u8 D_801F6A08[16] = {36, 0, 0, 0, 4, 112, 17, 128, 36, 0, 0, 0, 4, 112, 17, 128};
+AreaDefRow D_801F6A08[2] = {
+    {{36, 0, 0, 0}, (PanelPiece*)func_80117004},
+    {{36, 0, 0, 0}, (PanelPiece*)func_80117004},
+};
 
 u8 g_AreaRoutePoints[8] = {0, 0, 240, 254, 208, 255, 0, 0};
 
@@ -36,15 +41,18 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,
                        Area_TidalCavesInit};
 
-Callback D_801F6A64[3] = {Area_SceneInitActor, func_801F31B0, Area_WidenActor};
+Callback D_801F6A64[5] = {Area_SceneInitActor, func_801F31B0, Area_WidenActor, Area_RequestRestartOnEntryChange,
+                          Area_ActorZoomOut};
 
-u8 D_801F6A70[12] = {100, 51, 31, 128, 36, 52, 31, 128, 36, 53, 31, 128};
+/* D_801F6A78 */
+Callback g_AreaModeHandlers[2] = {Area_ActorNextStep, Area_UpdateHUD};
 
-u8 D_801F6A7C[12] = {100, 53, 31, 128, 208, 53, 31, 128, 32, 54, 31, 128};
+/* D_801F6A80 */
+Callback g_AreaStepHandlers[4] = {Area_SlideScreenLeft, Area_SlideScreenX, Area_Update, Area_SlideHUDBannerLeft};
 
-u8 D_801F6A88[12] = {124, 54, 31, 128, 204, 54, 31, 128, 148, 55, 31, 128};
-
-u8 D_801F6A94[12] = {20, 56, 31, 128, 236, 56, 31, 128, 236, 57, 31, 128};
+/* D_801F6A90 */
+Callback g_AreaSubStepHandlers[4] = {Area_SetScreenBottom, Area_RaiseHUDBanner, Area_CountHUDBannerHold,
+                                     Area_StepHUDBannerDown};
 
 u8 D_801F6AA0[88] = {112, 48, 0,  0,  56, 16, 8,  80,  56, 8,  8,  96,  56, 16, 8,  104, 128, 24,  0,  56, 8,  24,
                      0,   80, 8,  8,  64, 80, 8,  8,   72, 80, 8,  8,   64, 88, 8,  8,   72,  88,  8,  8,  64, 96,
@@ -60,7 +68,7 @@ WorldMapMarker D_801F6AF8[6] = {
     {4,   18, 0}
 };
 
-u8 D_801F6B10[8] = {8, 70, 31, 128, 224, 77, 31, 128};
+Callback D_801F6B10[2] = {(Callback)Area_TidalCavesWalkLeaderByPad, func_801F4DE0};
 
 Callback D_801F6B18[4] = {Area_SpawnSpinEffect, Area_EndTurn, Area_UpdateTurn, func_801F5B24};
 

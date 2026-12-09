@@ -16,6 +16,8 @@ extern u8              D_801F6984[];
 extern Callback        D_801F6A64[];
 /* D_801F6A78 */
 extern Callback        g_AreaModeHandlers[];
+/* D_801F6A80 */
+extern Callback        g_AreaStepHandlers[];
 /* D_801F6A90 */
 extern Callback        g_AreaSubStepHandlers[];
 
@@ -24,7 +26,7 @@ extern u8 D_801F6AA0[];
 #define AREA_HUD_SPRITE_CELLS D_801F6AA0
 /* The word the torch flame's palette swap writes each eighth frame. */
 extern u16      D_800396C6;
-extern u8       D_801F6B10[];
+extern Callback D_801F6B10[];
 extern Callback D_801F6B18[];
 
 /* The three x then three y corners of each of the four triangles the torch flame draws. */
@@ -66,7 +68,19 @@ void Area_SpawnSpinEffect(void);
 void Area_TidalCavesInit(void);
 void Area_UpdateTurn(void);
 void Area_WidenActor(void);
+void Area_RequestRestartOnEntryChange(void);
+void Area_ActorZoomOut(void);
+void Area_UpdateHUD(void);
+void Area_SlideScreenLeft(void);
+void Area_SlideScreenX(void);
+void Area_SlideHUDBannerLeft(void);
+void Area_SetScreenBottom(void);
+void Area_RaiseHUDBanner(void);
+void Area_CountHUDBannerHold(void);
+void Area_StepHUDBannerDown(void);
+void Area_TidalCavesWalkLeaderByPad(s32 input);
 void func_801F31B0(void);
+void func_801F4DE0(void);
 void func_801F5B24(void);
 
 #endif

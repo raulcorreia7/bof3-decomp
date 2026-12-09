@@ -25,7 +25,7 @@ extern u8          D_801F4FD0[];
 /* The screen spread of the quad's far edge, a signed byte a sprite row, in the payload. */
 extern volatile u8 D_801F4FE4[];
 /* The palette callbacks this overlay animates. */
-extern Callback    D_801F66D4[17];
+extern u8*         D_801F66D4[17];
 /* The row table the step lookup reads through the load entry. */
 extern u8*         D_801F6748[];
 /* The signed per-step offsets the scripted move adds to x and subtracts from y, indexed by the 4-bit step. */

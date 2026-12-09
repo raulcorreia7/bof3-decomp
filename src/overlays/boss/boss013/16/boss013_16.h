@@ -8,37 +8,36 @@
 /* The scratchpad work area is a PartyMember record in this image. */
 
 /* D_800C25D8 */
-extern u8          g_BossBalioScripts[];
+extern u8       g_BossBalioScripts[];
 /* D_800C25E4 */
-extern u8          g_BossSunderScripts[];
+extern u8       g_BossSunderScripts[];
 /* D_800C25F0 */
-extern u8          g_BossNinaCaptiveScripts[];
+extern u8       g_BossNinaCaptiveScripts[];
 /* D_800C25FC */
-extern u8          g_BossNinaRevealedScripts[];
+extern u8       g_BossNinaRevealedScripts[];
 /* D_800C2608 */
-extern u16         g_BossBalioSoundIds[];
+extern u16      g_BossBalioSoundIds[];
 /* D_800C2610 */
-extern u16         g_BossSunderSoundIds[];
+extern u16      g_BossSunderSoundIds[];
 /* D_800C2618 */
-extern u16         g_BossNinaSoundIds[];
+extern u16      g_BossNinaSoundIds[];
 /* D_800C2650 */
-extern Callback    g_BossBalioScriptHandlers[];
+extern Callback g_BossBalioScriptHandlers[];
 /* D_800C265C */
-extern Callback    g_BossSunderModeHandlers[];
+extern Callback g_BossSunderModeHandlers[];
 /* D_800C268C */
-extern Callback    g_BossSunderScriptHandlers[];
+extern Callback g_BossSunderScriptHandlers[];
 /* D_800C2698 */
-extern Callback    g_BossNinaModeHandlers[];
+extern Callback g_BossNinaModeHandlers[];
 /* D_800C26C8 */
-extern Callback    g_BossNinaFleeStepHandlers[];
+extern Callback g_BossNinaFleeStepHandlers[];
 /* D_800C26D4 */
-extern Callback    g_BossNinaScriptHandlers[];
+extern Callback g_BossNinaScriptHandlers[];
 /* D_800C26E0 */
-extern u8          g_BossNinaEscapeTurns;
-extern u8          D_80146322;
+extern u8       g_BossNinaEscapeTurns;
+extern u8       D_80146322;
 /* The selection-type byte: battle/records.h names the cell as g_Battle.active_battler but declares only the 6375 byte. */
-extern u8          D_80181B11;
-extern PartyMember D_801EB860;
+extern u8       D_80181B11;
 
 /* The mode handler sets the image installs into the battle hooks; the addresses are in config/symbols/emi+boss+boss013+16.toml. */
 

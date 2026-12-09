@@ -1,5 +1,7 @@
 #include "area121_14.h"
 
+void func_80117004(void);
+
 u8 D_801F64E8[4] = {32, 43, 30, 0};
 
 u8 g_AreaExits[108] = {40, 24, 128, 0,  128, 31, 0,   57, 1,   1,  1,   0,  44, 24, 128, 0,  128, 31, 0,   57, 1,   2,
@@ -67,7 +69,10 @@ u8 g_AreaCameraScript1[12] = {244, 2, 136, 0, 161, 2, 244, 0, 0, 60, 239, 0};
 
 u8* g_AreaCameraScripts[2] = {g_AreaCameraScript0, g_AreaCameraScript1};
 
-u8 D_801F6750[16] = {45, 2, 2, 0, 4, 112, 17, 128, 36, 0, 0, 0, 12, 119, 17, 128};
+AreaDefRow D_801F6750[2] = {
+    {{45, 2, 2, 0}, (PanelPiece*)func_80117004               },
+    {{36, 0, 0, 0}, (PanelPiece*)((u8*)func_80117004 + 0x708)},
+};
 
 Callback g_AreaAreaScripts[3] = {Area_SteelBeachUpdateCamera, func_801F2D30, Area_SteelBeachSpawnEffectBA};
 
@@ -98,27 +103,41 @@ Callback D_801F67B4[2] = {func_801F2C80, Area_SteelBeachCameraApproach};
 
 u16 D_801F67BC[4] = {94, 130, 128, 104};
 
-Callback D_801F67C4[1] = {Area_SceneInitActor};
+Callback D_801F67C4[5] = {Area_SceneInitActor, func_801F3104, Area_WidenActor, Area_RequestRestartOnEntryChange,
+                          Area_NarrowActorOrClear};
 
-u8 D_801F67C8[12] = {4, 49, 31, 128, 60, 50, 31, 128, 184, 50, 31, 128};
+/* D_801F67D8 */
+Callback g_AreaModeHandlers[2] = {Area_ActorNextStep, Area_UpdateHUD};
 
-u8 D_801F67D4[12] = {120, 51, 31, 128, 120, 52, 31, 128, 184, 52, 31, 128};
+/* D_801F67E0 */
+Callback g_AreaStepHandlers[4] = {Area_SlideScreenLeft, Area_SlideScreenX, Area_Update, Area_SlideHUDBannerLeft};
 
-u8 D_801F67E0[12] = {36, 53, 31, 128, 116, 53, 31, 128, 208, 53, 31, 128};
+/* D_801F67F0 */
+Callback g_AreaSubStepHandlers[4] = {Area_SetScreenBottom, Area_RaiseHUDBanner, Area_CountHUDBannerHold,
+                                     Area_StepHUDBannerDown};
 
-u8 D_801F67EC[12] = {32, 54, 31, 128, 232, 54, 31, 128, 104, 55, 31, 128};
+u8 D_801F6800[88] = {112, 48, 0,  0,  56, 16, 8,  80,  56, 8,  8,  96,  56, 16, 8,  104, 128, 24,  0,  56, 8,  24,
+                     0,   80, 8,  8,  64, 80, 8,  8,   72, 80, 8,  8,   64, 88, 8,  8,   72,  88,  8,  8,  64, 96,
+                     8,   8,  72, 96, 8,  8,  64, 104, 8,  8,  72, 104, 8,  8,  80, 80,  8,   8,   88, 80, 8,  8,
+                     80,  88, 8,  8,  88, 88, 8,  8,   80, 96, 8,  8,   88, 96, 8,  8,   80,  104, 8,  8,  88, 104};
 
-u8 D_801F67F8[124] = {64,  56, 31,  128, 64, 57, 31, 128, 112, 48, 0,  0,   56, 16, 8,  80,  56,  8,   8,  96, 56,
-                      16,  8,  104, 128, 24, 0,  56, 8,   24,  0,  80, 8,   8,  64, 80, 8,   8,   72,  80, 8,  8,
-                      64,  88, 8,   8,   72, 88, 8,  8,   64,  96, 8,  8,   72, 96, 8,  8,   64,  104, 8,  8,  72,
-                      104, 8,  8,   80,  80, 8,  8,  88,  80,  8,  8,  80,  88, 8,  8,  88,  88,  8,   8,  80, 96,
-                      8,   8,  88,  96,  8,  8,  80, 104, 8,   8,  88, 104, 16, 0,  6,  0,   128, 0,   8,  0,  32,
-                      0,   10, 0,   64,  0,  12, 0,  8,   0,   14, 0,  4,   0,  18, 0,  208, 65,  31,  128};
+WorldMapMarker D_801F6858[6] = {
+    {16,  6,  0},
+    {128, 8,  0},
+    {32,  10, 0},
+    {64,  12, 0},
+    {8,   14, 0},
+    {4,   18, 0}
+};
 
-u8 D_801F6874[36] = {12, 67, 31, 128, 60, 69, 31, 128, 0, 0, 0, 224, 0, 224, 0,  0,  0,  0,
-                     0,  32, 0,  32,  0,  0,  0,  0,   0, 1, 1, 0,   1, 1,   36, 70, 31, 128};
+Callback D_801F6870[3] = {Area_ActorSpawnFlock, Area_ActorStartFlying, Area_ActorFly};
 
-u8 D_801F6898[12] = {84, 71, 31, 128, 76, 75, 31, 128, 36, 83, 31, 128};
+u8 D_801F687C[24] = {0, 0, 0, 224, 0, 224, 0, 0, 0, 0, 0, 32, 0, 32, 0, 0, 0, 0, 0, 1, 1, 0, 1, 1};
+
+Callback D_801F6894[2] = {func_801F4624, Area_StepStreamSetDrawMode};
+
+/* D_801F689C */
+Callback g_AreaStepGaugeStepHandlers[2] = {(Callback)Area_SteelBeachWalkLeaderByPad, func_801F5324};
 
 Callback D_801F68A4[4] = {Area_SpawnSpinEffect, Area_EndTurn, Area_UpdateTurn, func_801F6068};
 

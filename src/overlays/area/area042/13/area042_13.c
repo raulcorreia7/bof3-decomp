@@ -526,11 +526,33 @@ u8 D_801F52C4[12] = {0, 0, 128, 128, 0, 128, 128, 0, 0, 0, 0, 0};
 Callback g_AreaModeHandlers[4] = {Area_BeamBarrierStart, Area_BeamBarrierWaitFlag, Area_BeamBarrierRun,
                                   Area_ClearActor};
 
-u8 D_801F52E0[16] = {66, 67, 68, 69, 74, 75, 76, 77, 64, 54, 31, 128, 188, 54, 31, 128};
+u8 D_801F52E0[8] = {66, 67, 68, 69, 74, 75, 76, 77};
 
-u8 D_801F52F0[68] = {32, 55, 31, 128, 21, 18, 0,  23, 18, 0,  21, 20, 0,  23, 20, 0,  21, 22, 0,  23, 22, 0,  19,
-                     24, 3,  21, 24,  3,  23, 24, 3,  25, 24, 0,  19, 26, 2,  21, 26, 2,  23, 26, 2,  25, 26, 0,
-                     19, 28, 0,  21,  28, 0,  23, 28, 0,  25, 28, 0,  0,  0,  18, 19, 20, 21, 11, 0,  0,  0};
+/* D_801F52E8 */
+Callback g_AreaStepHandlers[3] = {func_801F3640, func_801F36BC, func_801F3720};
+
+AreaQuadCell D_801F52F4[18] = {
+    {21, 18, 0},
+    {23, 18, 0},
+    {21, 20, 0},
+    {23, 20, 0},
+    {21, 22, 0},
+    {23, 22, 0},
+    {19, 24, 3},
+    {21, 24, 3},
+    {23, 24, 3},
+    {25, 24, 0},
+    {19, 26, 2},
+    {21, 26, 2},
+    {23, 26, 2},
+    {25, 26, 0},
+    {19, 28, 0},
+    {21, 28, 0},
+    {23, 28, 0},
+    {25, 28, 0},
+};
+
+u8 D_801F532C[8] = {18, 19, 20, 21, 11, 0, 0, 0};
 
 Callback D_801F5334[6] = {Area_LightColumnStart, Area_LightColumnWaitLit, Area_LightColumnLightUp,
                           Area_LightColumnLit,   Area_LightColumnDimOut,  Area_LightColumnFlicker};

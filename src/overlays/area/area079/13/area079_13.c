@@ -826,6 +826,9 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaAreaScripts,
                        NULL};
 
-u16 D_801F4C70[10] = {65535, 65535, 65535, 65535, 65535, 65535, 11880, 32799, 11944, 32799};
+u16 D_801F4C70[6] = {65535, 65535, 65535, 65535, 65535, 65535};
+
+/* D_801F4C7C */
+Callback g_AreaSubStepHandlers[2] = {func_801F2E68, func_801F2EA8};
 
 s8 D_801F4C84[16] = {-1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0};

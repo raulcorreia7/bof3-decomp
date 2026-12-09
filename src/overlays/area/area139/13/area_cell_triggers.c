@@ -39,12 +39,21 @@ MATCH s32 Area_FactoryOutsideCellHook(s32 x, s32 y) {
     return 1;
 }
 
-u8 D_801F442C[16] = {128, 128, 0, 0, 72, 44, 31, 128, 224, 44, 31, 128, 104, 46, 31, 128};
+u8 D_801F442C[4] = {128, 128, 0, 0};
 
-u8 D_801F443C[20] = {240, 47, 31, 128, 10, 11, 12, 13, 62, 63, 64, 65, 208, 58, 31, 128, 104, 60, 31, 128};
+/* D_801F4430 */
+Callback g_AreaModeHandlers[4] = {Area_LineEffectStart, Area_LineEffectAlongZ, Area_LineEffectAlongX,
+                                  Area_LineEffectWatch};
 
-u8 D_801F4450[24] = {168, 61,  31,  128, 4,  62, 31, 128, 20, 63, 31, 128,
-                     128, 255, 128, 255, 50, 1,  50, 1,   88, 11, 63, 64};
+u8 D_801F4440[4] = {10, 11, 12, 13};
+
+u8 D_801F4444[4] = {62, 63, 64, 65};
+
+/* D_801F4448 */
+Callback g_AreaStepHandlers[5] = {func_801F3AD0, Area_ActorAdvanceWhenPartyNear, Area_SlideScreenOffBottom,
+                                  Area_ActorAdvanceWhenPartyAway, Area_SlideScreenUp};
+
+u8 D_801F445C[12] = {128, 255, 128, 255, 50, 1, 50, 1, 88, 11, 63, 64};
 
 u8 g_AreaExits[192] = {87, 44, 138, 0, 0,   31, 128, 16, 1, 2, 3, 0, 71, 6,  138, 0, 0,   44, 128, 11, 1, 2, 3, 0,
                        66, 2,  139, 0, 0,   34, 128, 70, 1, 2, 7, 0, 35, 70, 139, 0, 0,   67, 128, 2,  1, 2, 3, 0,

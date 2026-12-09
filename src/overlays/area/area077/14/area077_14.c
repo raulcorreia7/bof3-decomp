@@ -3,6 +3,8 @@
 #define Area_LighthouseDrawPanel Area_SharedVoidProto
 #include "area077_14.h"
 
+void func_80117004(void);
+
 /* D_801F2C00 */
 const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(77);
 
@@ -1231,7 +1233,11 @@ u8 g_AreaScript6[4] = {255, 0, 0, 0};
 u8* g_AreaScripts[7] = {g_AreaScript0, g_AreaScript1, g_AreaScript2, g_AreaScript3,
                         g_AreaScript4, g_AreaScript5, g_AreaScript6};
 
-u8 D_801F65C0[24] = {21, 1, 0, 208, 4, 112, 17, 128, 22, 1, 0, 208, 76, 115, 17, 128, 2, 1, 0, 144, 148, 118, 17, 128};
+AreaDefRow D_801F65C0[3] = {
+    {{21, 1, 0, 208}, (PanelPiece*)func_80117004               },
+    {{22, 1, 0, 208}, (PanelPiece*)((u8*)func_80117004 + 0x348)},
+    {{2, 1, 0, 144},  (PanelPiece*)((u8*)func_80117004 + 0x690)},
+};
 
 u8 g_AreaScript14_0[4] = {131, 0, 1, 2};
 

@@ -19,7 +19,6 @@ ASSERT_SIZE(EnemyStealRow, 0x118);
 
 extern EnemyStealRow          D_801EB6C8[];
 extern u8                     D_801EC2E4;
-extern BattleEffect           D_801EC330[];
 /* D_801EEC04 */
 extern BMagicRingStepHandlers g_BMagicOverlayModeHandlers;
 /* D_801EEC14 */

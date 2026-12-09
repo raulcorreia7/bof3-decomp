@@ -13,7 +13,7 @@ u8 g_AreaExits[164] = {
 
 u8 g_AreaExitCounts[4] = {1, 0, 0, 0};
 
-u8 g_AreaExitLists[4] = {148, 44, 31, 128};
+u8* g_AreaExitLists[1] = {g_AreaExits + 0x90};
 
 u8 g_AreaSetupStream[28] = {144, 0,  75, 0, 5,  74, 5,  45,  154, 33, 0, 0, 0,   144,
                             0,   75, 0,  5, 82, 5,  24, 155, 24,  3,  0, 0, 255, 0};
@@ -29,7 +29,7 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,
                        NULL,
                        g_AreaExits,
-                       g_AreaExitLists,
+                       (u8*)g_AreaExitLists,
                        g_AreaExitCounts,
                        NULL,
                        11,

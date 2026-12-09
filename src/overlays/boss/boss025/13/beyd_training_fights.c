@@ -543,7 +543,7 @@ MATCH static u8 Boss_RunZigDuelEvent(u32 mode) {
         case BOSS_EVENT_TURN_END:
             if (!(g_Battle.outcome.result & 4) && (g_Battle.boss_flags & 0x10)) {
                 g_Battle.boss_flags &= 0xEF;
-                SELF_SET(D_801EB748);
+                SELF_SET(&g_BattleEnemyBattlers[1]);
                 Script_Request(0xC);
                 g_Battle.boss_flags |= 8;
             }
@@ -584,7 +584,7 @@ MATCH static void Boss_EndZigDuelBattle(void) {
     }
     Battle_ShowActorEntry(1);
     if (g_Battle.boss_flags & 0x2) {
-        Battle_CopyActorEntry(2, (PartyMember*)D_801EB748, 0);
+        Battle_CopyActorEntry(2, (PartyMember*)&g_BattleEnemyBattlers[1], 0);
     }
     Battle_ShowActorEntry(2);
 }

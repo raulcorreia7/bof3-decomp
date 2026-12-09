@@ -310,4 +310,5 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaAreaScripts,
                        NULL};
 
-u8 D_801F3B00[8] = {212, 45, 31, 128, 32, 46, 31, 128};
+/* D_801F3B00 */
+Callback g_AreaModeHandlers[2] = {Area_ActorSnapToGround, Area_DrawActorLightPillar};
