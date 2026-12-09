@@ -15,7 +15,7 @@ Metrics, counted inside ``MATCH`` function bodies unless noted:
               member, so turning one into an ``unk_<OFF>`` member keeps the count; the
               per-function ratchet also counts raw width casts and constant indexes into a
               byte-pointer local (``panel[0x10]``) the same way
-- ``casts``   lines with a raw width cast: ``*(u8 *)p``, ``((u8 *)p)[n]``, ``(u8 *)p + 0x10``
+- ``casts``   lines with a raw width cast: ``*(u8 *)p``, ``((u8 *)p)[n]``, ``(u8 *)p + 0x10`` (``long`` is a width too)
 - ``harmful`` ``FAKE_REG``, ``FAKE_OPAQUE``, ``FAKE_USE``, ``FAKE_CLOBBER_*``
 - ``literal_args`` bare integer literals passed to a parameter that takes an enum: the roles in
               ``ENUM_ARGS`` (callee to argument positions) plus any prototype whose parameter is an
@@ -133,7 +133,7 @@ PROTOTYPE = re.compile(r"^[A-Za-z_][\w\s*]*?\b(\w+)\s*\(([^()]*)\)\s*;", re.M)
 PARAMS = re.compile(r"[^;{}]*\)\s*\{")
 ADDR_NAME = re.compile(r"func_[0-9A-Fa-f]{8}")
 PLACEHOLDER = re.compile(r"\b(?:D_[0-9A-Fa-f]{8}|unk_[0-9A-Fa-f]+|FIELD(?=\s*\())\b")
-WIDTH = r"(?:volatile\s+)?(?:u|s)(?:8|16|32)\s*\*\s*"
+WIDTH = r"(?:volatile\s+)?(?:(?:u|s)(?:8|16|32)|(?:unsigned\s+)?long)\s*\*\s*"
 RAW_CAST = re.compile(
     rf"\*\s*\(+\s*{WIDTH}\)"  # *(u8 *)p, *((u32 *)((u8 *)p + 4))
     rf"|\(\(\s*{WIDTH}\)[^()]*\)\s*\["  # ((u8 *)p)[n]
