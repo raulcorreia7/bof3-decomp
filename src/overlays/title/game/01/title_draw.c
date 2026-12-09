@@ -106,9 +106,7 @@ MATCH static void Title_DrawChoicePanels(u8 selected, u8 alpha) { /* func_801D12
         pulse_counter                           = g_SysThreads[1].tail.title_screen.pulse + 1u;
         g_SysThreads[1].tail.title_screen.pulse = pulse_counter;
         pulse = (pulse_counter & 0x20u) == 0u ? ((pulse_counter & 0x1Fu) << 2) : -128 - ((pulse_counter & 0x1Fu) << 2);
-        ((SPRT*)prim)->r0 = pulse;
-        ((SPRT*)prim)->g0 = pulse;
-        ((SPRT*)prim)->b0 = pulse;
+        setRGB0((SPRT*)prim, pulse, pulse, pulse);
     } else {
         g_SysThreads[1].tail.title_screen.pulse = 0u;
     }
@@ -185,9 +183,7 @@ MATCH static u8* Title_BuildGlyphPrim(s32 x, s32 y, s32 glyph, s32 palette, u8 f
  */
 /* func_801D18E8 */
 MATCH static void Title_SetPrimAlpha(u8* prim, u8 alpha) { /* func_801D18E8 */
-    ((SPRT*)prim)->r0 = alpha;
-    ((SPRT*)prim)->g0 = alpha;
-    ((SPRT*)prim)->b0 = alpha;
+    setRGB0((SPRT*)prim, alpha, alpha, alpha);
 }
 
 /* func_801D18F8 */
@@ -275,9 +271,7 @@ MATCH void Title_UpdateBannerFade(void) { /* func_801D18F8 */
 
         GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(DR_MODE));
         prim    = Title_BuildGlyphPrim((s16)x, 24, (u8)(i + 11), 2, 0);
-        ((SPRT*)prim)->r0 = *alpha;
-        ((SPRT*)prim)->g0 = *alpha;
-        ((SPRT*)prim)->b0 = *alpha;
+        setRGB0((SPRT*)prim, *alpha, *alpha, *alpha);
     }
 }
 
