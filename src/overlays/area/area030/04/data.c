@@ -485,7 +485,7 @@ s8 g_FishingSpawnCounts[392] = {
      0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  8,  4,  0,  0,  0,  0,  0,  0,  0,  2,  2,  0,  1,
      0,
 };
-/* 0x801E2F7C..0x801E3133: 55 fishing shop trade rows (8 bytes each), read by companion overlay 05. */
+/* 55 fishing shop trade rows (8 bytes each), read by companion overlay 05. */
 /* D_801E2F7C */
 FishingTrade g_FishingTrades[55] = {
     {{0x03, 0x02}, {{0x03, 0x02, 0xff}, {0x01, 0x01, 0x00}}},
