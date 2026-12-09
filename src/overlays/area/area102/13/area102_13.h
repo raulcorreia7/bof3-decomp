@@ -6,10 +6,10 @@
 
 #include "overlays/area/worlds/world02.h"
 
-extern u8       D_801F3944[];
-extern Callback D_801F3948[];
+extern u8            D_801F3944[];
+extern GuestCallback D_801F3948[];
 /* The countdowns the cell byte pair selects. */
-extern u8       D_801F395C[];
+extern u8            D_801F395C[];
 
 s32 func_801F3194(void);
 

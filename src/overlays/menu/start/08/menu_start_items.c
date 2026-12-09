@@ -27,7 +27,7 @@ MATCH void Menu_StatsClosePanels(void) {
 
 /* func_801D2DAC */
 MATCH void Menu_UpdateItems(void) {
-    SYS_DISPATCH_BYTE(g_MenuItemsSubStepHandlers, g_MenuStep.sub_step);
+    SYS_DISPATCH_BYTE_CELL(g_MenuItemsSubStepHandlers, g_MenuStep.sub_step);
 }
 
 /* func_801D2DE8 */
@@ -333,7 +333,7 @@ MATCH void Menu_ItemsClose(void) {
 
 /* func_801D3848 */
 MATCH void Menu_UpdateItemsSort(void) {
-    SYS_DISPATCH_BYTE(g_MenuItemsSortStepHandlers, g_MenuStep.state);
+    SYS_DISPATCH_BYTE_CELL(g_MenuItemsSortStepHandlers, g_MenuStep.state);
 }
 
 MATCH void func_801D3884(void) {
@@ -796,7 +796,7 @@ MATCH static void Menu_ItemsOpenPanels(void) {
 
 /* func_801D49F8 */
 MATCH static void Menu_UpdateStartSortStep(s32 step_index) {
-    g_MenuItemSortStepHandlers[step_index & BYTE_MASK]();
+    CALL_GUEST(g_MenuItemSortStepHandlers[step_index & BYTE_MASK])();
 }
 
 /* Shared code, placed here for link order. */
@@ -1040,7 +1040,7 @@ MATCH static void Menu_ItemsClosePanels(void) {
 
 /* func_801D52AC */
 MATCH void Menu_UpdateEquip(void) {
-    SYS_DISPATCH_BYTE(g_MenuEquipSubStepHandlers, g_MenuStep.sub_step);
+    SYS_DISPATCH_BYTE_CELL(g_MenuEquipSubStepHandlers, g_MenuStep.sub_step);
 }
 
 /* func_801D52E8 */
@@ -1811,5 +1811,5 @@ MATCH static void Menu_EquipClosePanels(void) {
 
 /* func_801D7204 */
 MATCH void Menu_UpdateSkills(void) {
-    SYS_DISPATCH_BYTE(g_MenuSkillsStepHandlers, g_MenuStep.sub_step);
+    SYS_DISPATCH_BYTE_CELL(g_MenuSkillsStepHandlers, g_MenuStep.sub_step);
 }

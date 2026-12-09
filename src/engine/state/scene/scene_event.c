@@ -26,7 +26,7 @@ MATCH void Scene_ResetEventState(void) {
 
 /* func_801A7CAC */
 MATCH void Scene_UpdateEvent(void) {
-    SYS_DISPATCH_BYTE(g_SceneEvents, g_SaveData.scene_event.mode);
+    SYS_DISPATCH_BYTE_CELL(g_SceneEvents, g_SaveData.scene_event.mode);
 }
 
 /* func_801A7CE8 */

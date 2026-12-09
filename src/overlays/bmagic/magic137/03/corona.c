@@ -1,7 +1,7 @@
 /* magic137: one source file; the bytes show no boundary inside this image. */
 #include "magic137_03.h"
 
-static Callback s_BMagicCoronaRayStepHandlers[];
+static GuestCallback s_BMagicCoronaRayStepHandlers[];
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
@@ -82,7 +82,7 @@ static void BMagic_CoronaFlashDraw(void);
 
 /* func_801EF018 */
 MATCH static void BMagic_CoronaRayUpdate(void) {
-    SYS_DISPATCH_BYTE(s_BMagicCoronaRayStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(s_BMagicCoronaRayStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         Effect_SetFacingMatrix();
         BMagic_CoronaRayDraw();
@@ -230,7 +230,7 @@ MATCH static void BMagic_CoronaRayDraw(void) {
 
 /* func_801EFC58 */
 MATCH static void BMagic_CoronaFlashUpdate(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 7), step, g_Self);
+    SYS_DISPATCH_TASK_CELL((g_BMagicEffectModeHandlers + 7), step, g_Self);
     if (SELF(PartyMember)->header.flags != 0) {
         BMagic_CoronaFlashDraw();
     }
@@ -290,8 +290,11 @@ MATCH void Effect_End(void) {
 }
 
 /* D_801F00F8 */
-Callback        g_BMagicEffectModeHandlers[3] = {BMagic_CoronaRayUpdate, BMagic_CoronaFlashUpdate, Effect_DispatchStep};
+GuestCallback g_BMagicEffectModeHandlers[3] = {GUEST_CELL(BMagic_CoronaRayUpdate), GUEST_CELL(BMagic_CoronaFlashUpdate),
+                                               GUEST_CELL(Effect_DispatchStep)};
 /* D_801F0104 */
-static Callback s_BMagicCoronaRayStepHandlers[8] = {
-    BMagic_CoronaRayStart,     BMagic_CoronaRayGrow,  BMagic_CoronaRayHold,    Effect_Drift,
-    Effect_ArmCounterNextStep, Effect_CountUpAndStep, Effect_CountDownAndStep, Effect_TickOnTimerZero};
+static GuestCallback s_BMagicCoronaRayStepHandlers[8] = {
+    GUEST_CELL(BMagic_CoronaRayStart),     GUEST_CELL(BMagic_CoronaRayGrow),
+    GUEST_CELL(BMagic_CoronaRayHold),      GUEST_CELL(Effect_Drift),
+    GUEST_CELL(Effect_ArmCounterNextStep), GUEST_CELL(Effect_CountUpAndStep),
+    GUEST_CELL(Effect_CountDownAndStep),   GUEST_CELL(Effect_TickOnTimerZero)};

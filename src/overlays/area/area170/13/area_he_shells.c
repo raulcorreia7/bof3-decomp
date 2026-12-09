@@ -5,7 +5,7 @@ static void Area_HeShellsDrawGate(s32 sample_height);
 
 /* func_801F44F8 */
 MATCH static void Area_HeShellsGateUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F58BC, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE_CELL(D_801F58BC, SELF(Actor)->header.step);
 }
 
 /* func_801F453C */
@@ -443,7 +443,8 @@ done:
     SELF_SET(work);
 }
 
-Callback D_801F57BC[4] = {Area_HeShellsDialStart, Area_HeShellsDialInput, func_801F2F48, Area_ClearActor};
+GuestCallback D_801F57BC[4] = {GUEST_CELL(Area_HeShellsDialStart), GUEST_CELL(Area_HeShellsDialInput),
+                               GUEST_CELL(func_801F2F48), GUEST_CELL(Area_ClearActor)};
 
 u8 D_801F57CC[2][7][9] = {
     {
@@ -476,14 +477,16 @@ u8 D_801F584C[7][9] = {
     {131, 131, 132, 133, 135, 135, 132, 130, 130},
 };
 
-Callback D_801F588C[5] = {Area_HeShellsLiftStart, Area_ActorAdvanceWhenPartyNear, Area_SlideScreenX,
-                          Area_ActorAdvanceOutsidePartyCell, Area_SlideScreenDown16};
+GuestCallback D_801F588C[5] = {GUEST_CELL(Area_HeShellsLiftStart), GUEST_CELL(Area_ActorAdvanceWhenPartyNear),
+                               GUEST_CELL(Area_SlideScreenX), GUEST_CELL(Area_ActorAdvanceOutsidePartyCell),
+                               GUEST_CELL(Area_SlideScreenDown16)};
 
 u8 D_801F58A0[24] = {128, 250, 128, 250, 128, 250, 128, 250, 0, 3, 0, 0, 2, 4, 14, 2, 30, 2, 44, 2, 1, 143, 0, 0};
 
 u8 D_801F58B8[4] = {1, 255, 0, 0};
 
-Callback D_801F58BC[3] = {Area_HeShellsGateStart, Area_HeShellsGateWaitFlag, Area_HeShellsGateRise};
+GuestCallback D_801F58BC[3] = {GUEST_CELL(Area_HeShellsGateStart), GUEST_CELL(Area_HeShellsGateWaitFlag),
+                               GUEST_CELL(Area_HeShellsGateRise)};
 
 u32 D_801F58C8[2] = {0x1278010Du, 0x12800123u};
 
@@ -796,8 +799,9 @@ AreaDefRow g_AreaDefRows[1] = {
 
 u8 g_AreaRoutePoints[20] = {0, 0, 192, 255, 192, 255, 176, 255, 96, 0, 192, 255, 80, 0, 96, 0, 192, 255, 0, 0};
 
-Callback g_AreaSteps[6] = {Area_StartEvent25Step5, Area_StartEvent25StepF,        Area_StartEvent25Step19,
-                           Area_AnswerPickStep,    Area_HeShellsSetGameFlags1010, Area_HeShellsClearGameFlags1010};
+GuestCallback g_AreaSteps[6] = {GUEST_CELL(Area_StartEvent25Step5),        GUEST_CELL(Area_StartEvent25StepF),
+                                GUEST_CELL(Area_StartEvent25Step19),       GUEST_CELL(Area_AnswerPickStep),
+                                GUEST_CELL(Area_HeShellsSetGameFlags1010), GUEST_CELL(Area_HeShellsClearGameFlags1010)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

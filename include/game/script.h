@@ -37,9 +37,11 @@ enum {
 #define SCRIPT_TEST_MASK 0x1F
 
 typedef u8 (*ScriptOpCallback)(u8** cursor);
+typedef GUEST_CELL_OF(ScriptOpCallback) ScriptOpCell;
 
 /* One actor script variable op: the opcode's operand bytes in, the operand length (or -1 to hold the cursor) out. */
 typedef s32 (*ScriptVarOpCallback)(u8* operand);
+typedef GUEST_CELL_OF(ScriptVarOpCallback) ScriptVarOpCell;
 
 /* The bytes of one actor script; an opcode and its operands are read at ScriptState.cursor. */
 typedef u8* ScriptStream;

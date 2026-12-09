@@ -1,18 +1,22 @@
 #include "sce15ef1_00.h"
 
 /* D_801D3954 */
-Callback g_Scenario15DissolveModes[6] = {Scene_Scenario15DissolveSpawnCopy,  Scene_Scenario15DissolveCapture,
-                                         Scene_Scenario15DissolveSampleDots, Scene_Scenario15DissolveScatterDots,
-                                         Scene_Scenario15DissolveStepDots,   Scene_ClearActor};
+GuestCallback g_Scenario15DissolveModes[6] = {
+    GUEST_CELL(Scene_Scenario15DissolveSpawnCopy),  GUEST_CELL(Scene_Scenario15DissolveCapture),
+    GUEST_CELL(Scene_Scenario15DissolveSampleDots), GUEST_CELL(Scene_Scenario15DissolveScatterDots),
+    GUEST_CELL(Scene_Scenario15DissolveStepDots),   GUEST_CELL(Scene_ClearActor)};
 /* D_801D396C */
-Callback g_Scenario15RingModes[4] = {Scene_Scenario15RingStart, Scene_Scenario15RingGrow, Scene_Scenario15RingRewind,
-                                     Scene_Scenario15RingShrink};
+GuestCallback g_Scenario15RingModes[4] = {GUEST_CELL(Scene_Scenario15RingStart), GUEST_CELL(Scene_Scenario15RingGrow),
+                                          GUEST_CELL(Scene_Scenario15RingRewind),
+                                          GUEST_CELL(Scene_Scenario15RingShrink)};
 
 /* D_801D397C */
-Callback g_Scenario15ReformModes[11] = {
-    Scene_Scenario15DissolveSpawnCopy,   Scene_Scenario15DissolveCapture,  Scene_Scenario15DissolveSampleDots,
-    Scene_Scenario15DissolveScatterDots, Scene_Scenario15DissolveStepDots, Scene_Scenario15ReformSpawnCopy,
-    Scene_Scenario15ReformCapture,       Scene_Scenario15ReformSampleDots, Scene_Scenario15ReformScatterDots,
-    Scene_Scenario15ReformGatherDots,    Scene_ClearActor_801D369C};
+GuestCallback g_Scenario15ReformModes[11] = {
+    GUEST_CELL(Scene_Scenario15DissolveSpawnCopy),  GUEST_CELL(Scene_Scenario15DissolveCapture),
+    GUEST_CELL(Scene_Scenario15DissolveSampleDots), GUEST_CELL(Scene_Scenario15DissolveScatterDots),
+    GUEST_CELL(Scene_Scenario15DissolveStepDots),   GUEST_CELL(Scene_Scenario15ReformSpawnCopy),
+    GUEST_CELL(Scene_Scenario15ReformCapture),      GUEST_CELL(Scene_Scenario15ReformSampleDots),
+    GUEST_CELL(Scene_Scenario15ReformScatterDots),  GUEST_CELL(Scene_Scenario15ReformGatherDots),
+    GUEST_CELL(Scene_ClearActor_801D369C)};
 
 AreaSpawnSlot D_801D39A8[16] = {0};

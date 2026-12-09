@@ -8,7 +8,7 @@ typedef struct BMagicTyphoonStepHandlers {
 static const BMagicTyphoonStepHandlers s_BMagicTyphoonStepHandlers;
 static u16                             s_BMagicTyphoonRingSeeds[];
 static u16                             s_BMagicTyphoonFacingPhases[];
-static Callback                        s_BMagicTyphoonSpiralStepHandlers[];
+static GuestCallback                   s_BMagicTyphoonSpiralStepHandlers[];
 
 static void BMagic_TyphoonDrawFan(void);
 static void BMagic_TyphoonSpiralDraw(void);
@@ -326,7 +326,7 @@ static const BMagicTyphoonStepHandlers s_BMagicTyphoonStepHandlers = {
 };
 
 /* D_801EFCBC */
-Callback g_BMagicEffectModeHandlers[1] = {BMagic_TyphoonSpiralRun};
+GuestCallback g_BMagicEffectModeHandlers[1] = {GUEST_CELL(BMagic_TyphoonSpiralRun)};
 
 /* D_801EFCC0 */
 static u16 s_BMagicTyphoonRingSeeds[16] = {0x0002, 0x0006, 0x000D, 0x000B, 0x0000, 0x0008, 0x0004, 0x000C,
@@ -336,6 +336,6 @@ static u16 s_BMagicTyphoonRingSeeds[16] = {0x0002, 0x0006, 0x000D, 0x000B, 0x000
 static u16 s_BMagicTyphoonFacingPhases[4] = {0x000F, 0x0000, 0x001F, 0x002F};
 
 /* D_801EFCE8 */
-static Callback s_BMagicTyphoonSpiralStepHandlers[5] = {BMagic_TyphoonSpiralStart, BMagic_TyphoonSpiralGrow,
-                                                        BMagic_TyphoonSpiralHold, BMagic_TyphoonSpiralSpin,
-                                                        BMagic_TyphoonSpiralFade};
+static GuestCallback s_BMagicTyphoonSpiralStepHandlers[5] = {
+    GUEST_CELL(BMagic_TyphoonSpiralStart), GUEST_CELL(BMagic_TyphoonSpiralGrow), GUEST_CELL(BMagic_TyphoonSpiralHold),
+    GUEST_CELL(BMagic_TyphoonSpiralSpin), GUEST_CELL(BMagic_TyphoonSpiralFade)};

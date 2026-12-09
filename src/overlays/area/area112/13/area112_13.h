@@ -21,7 +21,7 @@ extern AreaQuadPart        D_801F4294[];
 /* D_801F48FC */
 extern PartyMemberMessages g_PartyMemberMessages[1];
 /* D_801F493C */
-extern Callback            g_AreaModeHandlers[];
+extern GuestCallback       g_AreaModeHandlers[];
 
 /* The map bundle as the bytes its 4-byte-unit offsets count in. */
 typedef union AreaMapBundleBytes {
@@ -65,10 +65,10 @@ extern AreaCellRect D_801F492C[4];
 void Area_ActorSnapToGround(void);
 void Area_DrawActorLightPillar(void);
 
-extern u8*      D_801F485C[];
-extern u8       D_801F488C[];
-extern Callback D_801F48A0[];
-s32             Area_RelayStepTrigger(s32 entry_x, s32 entry_y);
-u8              Area_RelayCellHook(u8 x, u8 y);
+extern u8*           D_801F485C[];
+extern u8            D_801F488C[];
+extern GuestCallback D_801F48A0[];
+s32                  Area_RelayStepTrigger(s32 entry_x, s32 entry_y);
+u8                   Area_RelayCellHook(u8 x, u8 y);
 
 #endif

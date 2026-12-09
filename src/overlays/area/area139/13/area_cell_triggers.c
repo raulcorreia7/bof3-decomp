@@ -42,16 +42,17 @@ MATCH s32 Area_FactoryOutsideCellHook(s32 x, s32 y) {
 u8 D_801F442C[4] = {128, 128, 0, 0};
 
 /* D_801F4430 */
-Callback g_AreaModeHandlers[4] = {Area_LineEffectStart, Area_LineEffectAlongZ, Area_LineEffectAlongX,
-                                  Area_LineEffectWatch};
+GuestCallback g_AreaModeHandlers[4] = {GUEST_CELL(Area_LineEffectStart), GUEST_CELL(Area_LineEffectAlongZ),
+                                       GUEST_CELL(Area_LineEffectAlongX), GUEST_CELL(Area_LineEffectWatch)};
 
 u8 D_801F4440[4] = {10, 11, 12, 13};
 
 u8 D_801F4444[4] = {62, 63, 64, 65};
 
 /* D_801F4448 */
-Callback g_AreaStepHandlers[5] = {func_801F3AD0, Area_ActorAdvanceWhenPartyNear, Area_SlideScreenOffBottom,
-                                  Area_ActorAdvanceWhenPartyAway, Area_SlideScreenUp};
+GuestCallback g_AreaStepHandlers[5] = {GUEST_CELL(func_801F3AD0), GUEST_CELL(Area_ActorAdvanceWhenPartyNear),
+                                       GUEST_CELL(Area_SlideScreenOffBottom),
+                                       GUEST_CELL(Area_ActorAdvanceWhenPartyAway), GUEST_CELL(Area_SlideScreenUp)};
 
 u8 D_801F445C[12] = {128, 255, 128, 255, 50, 1, 50, 1, 88, 11, 63, 64};
 
@@ -74,7 +75,7 @@ u8 g_AreaScript0[8] = {244, 1, 0, 0, 202, 0, 255, 0};
 
 u8* g_AreaScripts[1] = {g_AreaScript0};
 
-Callback g_AreaAreaScripts[1] = {Area_SetFlagForMomoLeader};
+GuestCallback g_AreaAreaScripts[1] = {GUEST_CELL(Area_SetFlagForMomoLeader)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,

@@ -42,18 +42,18 @@ u8 D_801F25A4[FAIRY_VILLAGE_VARIANT_ROW_COUNT][FAIRY_VILLAGE_VARIANT_ROW_FIELD_C
 };
 
 /* D_801F25EC */
-Callback g_FairyCommu01StepHandlers[FAIRY_COMMU01_STEP_COUNT] = {
-    Fairy_AskHelpTopic, Fairy_LoadCommu01, Fairy_EndEventLoad, func_801D0C2C, Fairy_ReloadPartySprites, Fairy_EndCommu01,
+GuestCallback g_FairyCommu01StepHandlers[FAIRY_COMMU01_STEP_COUNT] = {
+    GUEST_CELL(Fairy_AskHelpTopic), GUEST_CELL(Fairy_LoadCommu01), GUEST_CELL(Fairy_EndEventLoad), GUEST_CELL(func_801D0C2C), GUEST_CELL(Fairy_ReloadPartySprites), GUEST_CELL(Fairy_EndCommu01),
 };
 
 /* D_801F2604 */
-Callback g_FairyGiftStepHandlers[FAIRY_GIFT_STEP_COUNT] = {
-    Fairy_GrantGift, Fairy_EndGiftScene, Fairy_WarnGiftItemsFull,
+GuestCallback g_FairyGiftStepHandlers[FAIRY_GIFT_STEP_COUNT] = {
+    GUEST_CELL(Fairy_GrantGift), GUEST_CELL(Fairy_EndGiftScene), GUEST_CELL(Fairy_WarnGiftItemsFull),
 };
 
 /* D_801F2610 */
-Callback g_FairyExploreRewardStepHandlers[FAIRY_EXPLORE_REWARD_STEP_COUNT] = {
-    Fairy_RollExploreReward,
+GuestCallback g_FairyExploreRewardStepHandlers[FAIRY_EXPLORE_REWARD_STEP_COUNT] = {
+    GUEST_CELL(Fairy_RollExploreReward),
 };
 
 static u8 s_FairyUnk118[4] = {0xFC, 0x1A, 0x1F, 0x80};
@@ -111,23 +111,23 @@ u8 g_FairyExploreRewards[FAIRY_EXPLORE_COUNT * 2] = {
 };
 
 /* D_801F2678 */
-Callback g_FairyCommu02StepHandlers[FAIRY_COMMU02_STEP_COUNT] = {
-    Fairy_LoadCommu02, Fairy_EndEventLoad, Fairy_UpdateCommu02Events, Fairy_ReloadPartySprites, Fairy_EndCommu02Load,
+GuestCallback g_FairyCommu02StepHandlers[FAIRY_COMMU02_STEP_COUNT] = {
+    GUEST_CELL(Fairy_LoadCommu02), GUEST_CELL(Fairy_EndEventLoad), GUEST_CELL(Fairy_UpdateCommu02Events), GUEST_CELL(Fairy_ReloadPartySprites), GUEST_CELL(Fairy_EndCommu02Load),
 };
 
 /* D_801F268C */
-Callback g_FairyCommu02Events[FAIRY_COMMU02_ENTRY_COUNT] = {
-    func_801D0C50, func_801D3568, func_801D5034, func_801D5D5C,
+GuestCallback g_FairyCommu02Events[FAIRY_COMMU02_ENTRY_COUNT] = {
+    GUEST_CELL(func_801D0C50), GUEST_CELL(func_801D3568), GUEST_CELL(func_801D5034), GUEST_CELL(func_801D5D5C),
 };
 
 /* D_801F269C */
-Callback g_FairyCommu03StepHandlers[FAIRY_COMMU03_STEP_COUNT] = {
-    Fairy_LoadCommu03, Fairy_EndEventLoad, func_801D0C44, Fairy_ReloadPartySprites, Fairy_EndCommu02Load,
+GuestCallback g_FairyCommu03StepHandlers[FAIRY_COMMU03_STEP_COUNT] = {
+    GUEST_CELL(Fairy_LoadCommu03), GUEST_CELL(Fairy_EndEventLoad), GUEST_CELL(func_801D0C44), GUEST_CELL(Fairy_ReloadPartySprites), GUEST_CELL(Fairy_EndCommu02Load),
 };
 
 /* D_801F26B0 */
-Callback g_FairyCommu04StepHandlers[FAIRY_COMMU04_STEP_COUNT] = {
-    Fairy_GrantCopyResult, Fairy_EndGiftScene, Fairy_LoadCommu04, Fairy_EndEventLoad, func_801D0C04, Fairy_ReloadPartySprites, Fairy_EndCommu02Load,
+GuestCallback g_FairyCommu04StepHandlers[FAIRY_COMMU04_STEP_COUNT] = {
+    GUEST_CELL(Fairy_GrantCopyResult), GUEST_CELL(Fairy_EndGiftScene), GUEST_CELL(Fairy_LoadCommu04), GUEST_CELL(Fairy_EndEventLoad), GUEST_CELL(func_801D0C04), GUEST_CELL(Fairy_ReloadPartySprites), GUEST_CELL(Fairy_EndCommu02Load),
 };
 
 FairyVariant D_801F26CC[5] = {
@@ -139,8 +139,8 @@ FairyVariant D_801F26CC[5] = {
 };
 
 /* D_801F26EC */
-Callback g_FairyCommu05StepHandlers[FAIRY_COMMU05_STEP_COUNT] = {
-    Fairy_LoadCommu05, Fairy_EndEventLoad, func_801D0C10, Fairy_ReloadPartySprites, Fairy_EndCommu05Load,
+GuestCallback g_FairyCommu05StepHandlers[FAIRY_COMMU05_STEP_COUNT] = {
+    GUEST_CELL(Fairy_LoadCommu05), GUEST_CELL(Fairy_EndEventLoad), GUEST_CELL(func_801D0C10), GUEST_CELL(Fairy_ReloadPartySprites), GUEST_CELL(Fairy_EndCommu05Load),
 };
 
 /* D_801F2700 */

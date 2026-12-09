@@ -56,7 +56,7 @@ MATCH static void Boss_DoNothing_800C19DC(void) {
 
 /* func_800C19E4 */
 MATCH static void Boss_RunGolemMode(void) {
-    SYS_DISPATCH_TASK(g_BossGolemModeHandlers, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_BossGolemModeHandlers, mode, g_Self);
 }
 
 /* func_800C1A28 */
@@ -66,7 +66,7 @@ MATCH static void Boss_InitGolemScript(void) {
 
 /* func_800C1A80 */
 MATCH static void Boss_RunGolemScript(s32 mode) {
-    g_BossGolemScriptHandlers[(u8)mode]();
+    CALL_GUEST(g_BossGolemScriptHandlers[(u8)mode])();
 }
 
 /* func_800C1AB8 */
@@ -140,31 +140,37 @@ u16 g_BossEnemyActions[4] = {0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
 u16 g_BossGolemSoundIds[4] = {0x0600, 0xFFFF, 0xFFFF, 0xFFFF};
 
 /* D_800C1CD8 */
-Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript,
-                                   Battle_EnemyDoNothing,
-                                   Battle_EnemyRequestStance,
-                                   Battle_EnemyUpdateIdle,
-                                   Battle_EnemyModeStartAction,
-                                   Battle_EnemyUpdateStrike,
-                                   Boss_RunStep,
-                                   Battle_EnemyUpdateCast,
-                                   Battle_EnemyUpdateAction,
-                                   Battle_EnemyRunEscapeStep,
-                                   Battle_EnemyDoNothing,
-                                   func_801E5288};
+GuestCallback g_BossModeHandlers[12] = {GUEST_CELL(Boss_InitEnemyScript),
+                                        GUEST_CELL(Battle_EnemyDoNothing),
+                                        GUEST_CELL(Battle_EnemyRequestStance),
+                                        GUEST_CELL(Battle_EnemyUpdateIdle),
+                                        GUEST_CELL(Battle_EnemyModeStartAction),
+                                        GUEST_CELL(Battle_EnemyUpdateStrike),
+                                        GUEST_CELL(Boss_RunStep),
+                                        GUEST_CELL(Battle_EnemyUpdateCast),
+                                        GUEST_CELL(Battle_EnemyUpdateAction),
+                                        GUEST_CELL(Battle_EnemyRunEscapeStep),
+                                        GUEST_CELL(Battle_EnemyDoNothing),
+                                        GUEST_CELL(func_801E5288)};
 
 /* D_800C1D08 */
-Callback g_BossStepHandlers[6] = {Battle_EnemyEnterStep1,   Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1,
-                                  Battle_EnemyUpdateRecoil, Boss_StartDeath,          Battle_EnemyRunHPChange};
+GuestCallback g_BossStepHandlers[6] = {GUEST_CELL(Battle_EnemyEnterStep1), GUEST_CELL(Battle_EnemyUpdateDamage),
+                                       GUEST_CELL(Battle_EnemyEnterStep1), GUEST_CELL(Battle_EnemyUpdateRecoil),
+                                       GUEST_CELL(Boss_StartDeath),        GUEST_CELL(Battle_EnemyRunHPChange)};
 
 /* D_800C1D20 */
-Callback g_BossEnemyScriptModeHandlers[3] = {Boss_EmitaiClearAction, Boss_DoNothing, Boss_DoNothing_800C19DC};
+GuestCallback g_BossEnemyScriptModeHandlers[3] = {GUEST_CELL(Boss_EmitaiClearAction), GUEST_CELL(Boss_DoNothing),
+                                                  GUEST_CELL(Boss_DoNothing_800C19DC)};
 
 /* D_800C1D2C */
-Callback g_BossGolemModeHandlers[12] = {
-    Boss_InitGolemScript,        Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
-    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
-    Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     func_801E5288};
+GuestCallback g_BossGolemModeHandlers[12] = {
+    GUEST_CELL(Boss_InitGolemScript),        GUEST_CELL(Battle_EnemyDoNothing),
+    GUEST_CELL(Battle_EnemyRequestStance),   GUEST_CELL(Battle_EnemyUpdateIdle),
+    GUEST_CELL(Battle_EnemyModeStartAction), GUEST_CELL(Battle_EnemyUpdateStrike),
+    GUEST_CELL(Battle_EnemyUpdateHit),       GUEST_CELL(Battle_EnemyUpdateCast),
+    GUEST_CELL(Battle_EnemyUpdateAction),    GUEST_CELL(Battle_EnemyRunEscapeStep),
+    GUEST_CELL(Battle_EnemyDoNothing),       GUEST_CELL(func_801E5288)};
 
 /* D_800C1D5C */
-Callback g_BossGolemScriptHandlers[3] = {Boss_DoNothing_800C1AB8, Boss_DoNothing_800C1AC0, Boss_DoNothing_800C1AC8};
+GuestCallback g_BossGolemScriptHandlers[3] = {GUEST_CELL(Boss_DoNothing_800C1AB8), GUEST_CELL(Boss_DoNothing_800C1AC0),
+                                              GUEST_CELL(Boss_DoNothing_800C1AC8)};

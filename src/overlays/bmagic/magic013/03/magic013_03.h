@@ -6,10 +6,10 @@
 #include "overlays/bmagic/bmagic.h"
 
 /* D_801F03C0 */
-extern u8           g_BMagicSnapWaveAngles[];
-extern Callback     g_BMagicSnapSparkStepHandlers[];
+extern u8            g_BMagicSnapWaveAngles[];
+extern GuestCallback g_BMagicSnapSparkStepHandlers[];
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
-extern BattleEffect g_BMagicSnapEffects[];
+extern BattleEffect  g_BMagicSnapEffects[];
 #define BMAGIC_EFFECT_SLOTS g_BMagicSnapEffects
 #define BMAGIC_EFFECT_COUNT 64
 /* func_800AED5C */

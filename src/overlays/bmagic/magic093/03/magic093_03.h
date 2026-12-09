@@ -8,9 +8,9 @@
 FAKE_ALIAS_DECL(u16 D_1F80000A);
 
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
-extern Callback     g_BMagicInfernoSparkStepHandlers[];
-extern BattleEffect g_BMagicInfernoEffects[];
-void                BMagic_InfernoEnd(void);
+extern GuestCallback g_BMagicInfernoSparkStepHandlers[];
+extern BattleEffect  g_BMagicInfernoEffects[];
+void                 BMagic_InfernoEnd(void);
 #define BMAGIC_EFFECT_SLOTS         g_BMagicInfernoEffects
 #define BMAGIC_EFFECT_COUNT         32
 #define BMAGIC_EFFECT_SETUP_HANDLER BMagic_InfernoStart

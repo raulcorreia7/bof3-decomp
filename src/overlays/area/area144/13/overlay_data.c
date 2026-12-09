@@ -15,16 +15,16 @@ u8 area144_13_payload[232] ALIGNED(4) = {
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x02, 0x04, 0x02, 0x05, 0x02, 0x00, 0x00};
 /* D_801F3E68 */
-Callback g_AreaDragnierPanesModeHandlers[9] ALIGNED(4) = {(Callback)Area_DragnierStart,
-                                                          (Callback)Area_DragnierFadeWhenSettled,
-                                                          (Callback)Area_DragnierWaitPanes,
-                                                          (Callback)Area_DragnierRestoreDrawFlags,
-                                                          (Callback)Area_AdvanceMode,
-                                                          (Callback)Area_AdvanceMode_801F2D90,
-                                                          (Callback)Area_AdvanceMode_801F2DB0,
-                                                          (Callback)Area_AdvanceMode_801F2DD0,
-                                                          (Callback)func_801F2DF0};
-u8       D_801F3E8C[1096] ALIGNED(4)                   = {
+GuestCallback g_AreaDragnierPanesModeHandlers[9] ALIGNED(4) = {GUEST_CELL(Area_DragnierStart),
+                                                               GUEST_CELL(Area_DragnierFadeWhenSettled),
+                                                               GUEST_CELL(Area_DragnierWaitPanes),
+                                                               GUEST_CELL(Area_DragnierRestoreDrawFlags),
+                                                               GUEST_CELL(Area_AdvanceMode),
+                                                               GUEST_CELL(Area_AdvanceMode_801F2D90),
+                                                               GUEST_CELL(Area_AdvanceMode_801F2DB0),
+                                                               GUEST_CELL(Area_AdvanceMode_801F2DD0),
+                                                               GUEST_CELL(func_801F2DF0)};
+u8            D_801F3E8C[1096] ALIGNED(4)                   = {
     0x18, 0x38, 0x8F, 0x00, 0x80, 0x2A, 0x00, 0x1E, 0x00, 0x02, 0x01, 0x00, 0x0A, 0x41, 0x90, 0x00, 0x00, 0x05, 0x80,
     0x26, 0x01, 0x02, 0x07, 0x00, 0x06, 0x26, 0x90, 0x00, 0x00, 0x0B, 0x80, 0x41, 0x01, 0x02, 0x03, 0x00, 0x03, 0x01,
     0x90, 0x00, 0x80, 0x24, 0x00, 0x05, 0x00, 0x02, 0x01, 0x00, 0x24, 0x06, 0x90, 0x00, 0x80, 0x03, 0x00, 0x02, 0x00,
@@ -168,19 +168,19 @@ u8* D_801F4828[30] = {
     (u8*)D_801F4310 + 0x31C, (u8*)D_801F4310 + 0x3A4, (u8*)D_801F4310 + 0x3CC, (u8*)D_801F4310 + 0x3D4,
     (u8*)D_801F4310 + 0x458, (u8*)D_801F4310 + 0x460, (u8*)D_801F4310 + 0x478, (u8*)D_801F4310 + 0x484,
     (u8*)D_801F4310 + 0x508, (u8*)D_801F4310 + 0x514};
-u8       D_801F48A0[44] ALIGNED(4) = {0xE8, 0x02, 0xA1, 0x01, 0x17, 0x17, 0xA2, 0xA1, 0x0C, 0x0D, 0x04,
-                                      0x00, 0x25, 0x00, 0xF4, 0x03, 0x80, 0x00, 0xE8, 0x01, 0xA1, 0x0D,
-                                      0xFA, 0x01, 0x3A, 0x03, 0x80, 0xA2, 0xA1, 0x0F, 0x0D, 0x24, 0x00,
-                                      0x1D, 0x80, 0xA1, 0x15, 0xD8, 0x00, 0x00, 0xEF, 0x00, 0x00, 0x00};
-u8*      D_801F48CC[2]             = {(u8*)D_801F48A0, (u8*)D_801F48A0 + 0x28};
-u8       D_801F48D4[32] ALIGNED(4) = {0xF1, 0x0B, 0x07, 0xF1, 0x0B, 0x00, 0xD0, 0x00, 0x00, 0x47, 0xFD,
-                                      0xD0, 0x00, 0x00, 0x48, 0xD0, 0x08, 0x80, 0x03, 0xFE, 0xFD, 0xD0,
-                                      0x00, 0x00, 0x48, 0xD0, 0x08, 0x80, 0x03, 0xFE, 0xFF, 0x00};
-u8*      D_801F48F4[1]             = {(u8*)D_801F48D4};
-Callback D_801F48F8[9] ALIGNED(4)  = {
-    (Callback)Area_PickSceneScript, (Callback)func_801F3A20,         (Callback)func_801F3AB4,
-    (Callback)func_801F3AEC,        (Callback)func_801F3B24,         (Callback)func_801F3BAC,
-    (Callback)func_801F3C78,        (Callback)Area_AnswerPickScript, (Callback)Area_AnswerDropIn};
+u8            D_801F48A0[44] ALIGNED(4) = {0xE8, 0x02, 0xA1, 0x01, 0x17, 0x17, 0xA2, 0xA1, 0x0C, 0x0D, 0x04,
+                                           0x00, 0x25, 0x00, 0xF4, 0x03, 0x80, 0x00, 0xE8, 0x01, 0xA1, 0x0D,
+                                           0xFA, 0x01, 0x3A, 0x03, 0x80, 0xA2, 0xA1, 0x0F, 0x0D, 0x24, 0x00,
+                                           0x1D, 0x80, 0xA1, 0x15, 0xD8, 0x00, 0x00, 0xEF, 0x00, 0x00, 0x00};
+u8*           D_801F48CC[2]             = {(u8*)D_801F48A0, (u8*)D_801F48A0 + 0x28};
+u8            D_801F48D4[32] ALIGNED(4) = {0xF1, 0x0B, 0x07, 0xF1, 0x0B, 0x00, 0xD0, 0x00, 0x00, 0x47, 0xFD,
+                                           0xD0, 0x00, 0x00, 0x48, 0xD0, 0x08, 0x80, 0x03, 0xFE, 0xFD, 0xD0,
+                                           0x00, 0x00, 0x48, 0xD0, 0x08, 0x80, 0x03, 0xFE, 0xFF, 0x00};
+u8*           D_801F48F4[1]             = {(u8*)D_801F48D4};
+GuestCallback D_801F48F8[9] ALIGNED(4)  = {
+    GUEST_CELL(Area_PickSceneScript), GUEST_CELL(func_801F3A20),         GUEST_CELL(func_801F3AB4),
+    GUEST_CELL(func_801F3AEC),        GUEST_CELL(func_801F3B24),         GUEST_CELL(func_801F3BAC),
+    GUEST_CELL(func_801F3C78),        GUEST_CELL(Area_AnswerPickScript), GUEST_CELL(Area_AnswerDropIn)};
 /* D_801F491C */
 AreaLoad g_AreaLoad = {
     D_801F3E8C + 0x94,

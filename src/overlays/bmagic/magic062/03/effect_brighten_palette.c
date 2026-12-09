@@ -1,8 +1,8 @@
 /* magic062: code that recurs in other battle magic overlays. */
 #include "magic062_03.h"
 
-static void     BMagic_CelerityAddStat(s32 stat);
-static Callback s_BMagicCelerityAuraStepHandlers[];
+static void          BMagic_CelerityAddStat(s32 stat);
+static GuestCallback s_BMagicCelerityAuraStepHandlers[];
 
 /* func_801EEF68 */
 #include "overlays/bmagic/shared/Effect_BrightenPalette.inc.c"
@@ -86,7 +86,7 @@ static void BMagic_CelerityAuraDrawRing(void);
 
 /* func_801EF508 */
 MATCH static void BMagic_CelerityAuraUpdate(void) {
-    SYS_DISPATCH_BYTE(s_BMagicCelerityAuraStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(s_BMagicCelerityAuraStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         Effect_SetActorMatrix();
         BMagic_CelerityAuraDrawSpokes();
@@ -182,7 +182,7 @@ MATCH static void BMagic_CelerityAuraDrawRing(void) {
 
 /* func_801EFBBC */
 MATCH static void BMagic_CeleritySpikeUpdate(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 5), step, g_Self);
+    SYS_DISPATCH_TASK_CELL((g_BMagicEffectModeHandlers + 5), step, g_Self);
 }
 
 /* Shared code, placed here for link order. */
@@ -204,9 +204,12 @@ MATCH static void BMagic_CeleritySpikeBounce(void) {
 }
 
 /* D_801F0C10 */
-Callback        g_BMagicEffectModeHandlers[2]       = {BMagic_CelerityAuraUpdate, BMagic_CeleritySpikeUpdate};
+GuestCallback        g_BMagicEffectModeHandlers[2]       = {GUEST_CELL(BMagic_CelerityAuraUpdate),
+                                                            GUEST_CELL(BMagic_CeleritySpikeUpdate)};
 /* D_801F0C18 */
-static Callback s_BMagicCelerityAuraStepHandlers[9] = {
-    Effect_CountUpAndStep,      Effect_StepWhileTickUnderThree, Effect_TickOnTimerZero,
-    Effect_CountDownAndStep,    Effect_LaunchFromRing,          BMagic_CeleritySpikeDrop,
-    BMagic_CeleritySpikeBounce, BMagic_BuffSpikeSpin,           BMagic_BuffSpikeOrbit};
+static GuestCallback s_BMagicCelerityAuraStepHandlers[9] = {
+    GUEST_CELL(Effect_CountUpAndStep),      GUEST_CELL(Effect_StepWhileTickUnderThree),
+    GUEST_CELL(Effect_TickOnTimerZero),     GUEST_CELL(Effect_CountDownAndStep),
+    GUEST_CELL(Effect_LaunchFromRing),      GUEST_CELL(BMagic_CeleritySpikeDrop),
+    GUEST_CELL(BMagic_CeleritySpikeBounce), GUEST_CELL(BMagic_BuffSpikeSpin),
+    GUEST_CELL(BMagic_BuffSpikeOrbit)};

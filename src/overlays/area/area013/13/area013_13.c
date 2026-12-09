@@ -385,9 +385,12 @@ AreaDefRow g_AreaDefRows[1] = {
     {{36, 2, 2, 0}, g_AreaDefTarget0}
 };
 
-Callback g_AreaSteps[6] = {
-    Area_AnswerPickMessageScript, Area_ClearCellCodes, Area_SkipScriptUnlessNina, Area_WalkToGateX, Area_WalkToExitY,
-    Area_RotateActorDirection};
+GuestCallback g_AreaSteps[6] = {GUEST_CELL(Area_AnswerPickMessageScript),
+                                GUEST_CELL(Area_ClearCellCodes),
+                                GUEST_CELL(Area_SkipScriptUnlessNina),
+                                GUEST_CELL(Area_WalkToGateX),
+                                GUEST_CELL(Area_WalkToExitY),
+                                GUEST_CELL(Area_RotateActorDirection)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

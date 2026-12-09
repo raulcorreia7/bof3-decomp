@@ -1,7 +1,7 @@
 /* magic167: code that recurs in other battle magic overlays. */
 #include "magic167_03.h"
 
-static Callback s_BMagicLastResortRingStepHandlers[];
+static GuestCallback s_BMagicLastResortRingStepHandlers[];
 
 #include "overlays/bmagic/shared/Effect_BrightenPalette.inc.c"
 
@@ -35,7 +35,7 @@ static void BMagic_LastResortBeamDrawSparks(s32 step);
 
 /* func_801EF31C */
 MATCH static void BMagic_LastResortRingUpdate(void) {
-    SYS_DISPATCH_BYTE(s_BMagicLastResortRingStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(s_BMagicLastResortRingStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         Effect_SetActorMatrix();
         g_ScratchPad.cells.words[1] = SELF(PartyMember)->arg.count * 5;
@@ -133,7 +133,7 @@ MATCH static void BMagic_LastResortRingDrawBand(void) {
 
 /* func_801EF9B8 */
 MATCH static void BMagic_LastResortBeamUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicLastResortBeamStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(g_BMagicLastResortBeamStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Effect_SetActorMatrix();
         if (SELF(PartyMember)->header.step < 3) {
@@ -423,11 +423,13 @@ MATCH static void BMagic_LastResortBeamDrawSparks(s32 step) {
 }
 
 /* D_801F08B0 */
-Callback g_BMagicEffectModeHandlers[2] = {BMagic_LastResortRingUpdate, BMagic_LastResortBeamUpdate};
+GuestCallback g_BMagicEffectModeHandlers[2] = {GUEST_CELL(BMagic_LastResortRingUpdate),
+                                               GUEST_CELL(BMagic_LastResortBeamUpdate)};
 
 /* D_801F08B8 */
-static Callback s_BMagicLastResortRingStepHandlers[3] = {Effect_CountUpAndStep, Effect_StepWhileTickUnderTwo,
-                                                         Effect_TickOnTimerZero};
+static GuestCallback s_BMagicLastResortRingStepHandlers[3] = {
+    GUEST_CELL(Effect_CountUpAndStep), GUEST_CELL(Effect_StepWhileTickUnderTwo), GUEST_CELL(Effect_TickOnTimerZero)};
 /* D_801F08C4 */
-Callback        g_BMagicLastResortBeamStepHandlers[4] = {BMagic_LastResortBeamWait, BMagic_LastResortBeamRise,
-                                                         BMagic_LastResortBeamShrink, BMagic_LastResortBeamEnd};
+GuestCallback g_BMagicLastResortBeamStepHandlers[4] = {
+    GUEST_CELL(BMagic_LastResortBeamWait), GUEST_CELL(BMagic_LastResortBeamRise),
+    GUEST_CELL(BMagic_LastResortBeamShrink), GUEST_CELL(BMagic_LastResortBeamEnd)};

@@ -138,7 +138,8 @@ MATCH u8 Script_OpsUpdateFlow(ScriptState* state, ScriptStream base, s32 seed) {
                     break;
             }
         } else if (group == ACTOR_SCRIPT_GROUP_VAR) {
-            operand_length = g_ScriptFlowOperandHandlers[base[state->cursor] & 3](base + state->cursor);
+            operand_length = CALL_GUEST_AS(ScriptVarOpCallback,
+                                           g_ScriptFlowOperandHandlers[base[state->cursor] & 3])(base + state->cursor);
             if (operand_length < 0)
                 break;
             state->cursor += operand_length + 1;

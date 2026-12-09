@@ -214,7 +214,9 @@ typedef struct EmiRingSteps {
 ASSERT_PSX_SIZE(EmiRingSteps, 0x18);
 
 typedef void (*BundleOpcodeCallback)(void* record);
+typedef GUEST_CELL_OF(BundleOpcodeCallback) BundleOpcodeCell;
 typedef void (*CellDrawCallback)(u8* record, s32 cell_x, s32 cell_y);
+typedef GUEST_CELL_OF(CellDrawCallback) CellDrawCell;
 
 /* Motion preset of the D_8017F5B8 message-choice table, read by UI_MessageRunScript opcode 0x0F. */
 typedef struct MessageChoiceMotion {
@@ -275,6 +277,7 @@ ASSERT_PSX_SIZE(OverlaySlotCursor, 0x4);
 
 typedef s8 (*ActorMovementCallback)(void* entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script,
                                     u8 flags);
+typedef GUEST_CELL_OF(ActorMovementCallback) ActorMovementCell;
 
 /* Data. */
 
@@ -492,7 +495,7 @@ extern const StepHandlers5         g_UIMessageChoiceStepHandlers;
 /* D_80149B64 */
 extern const StepHandlers5         g_UIMessagePresetStepHandlers;
 extern const VECTOR                D_80149BF0;
-extern const Callback              g_CDStateHandlers[CD_STATE_COUNT];
+extern const GuestCallback         g_CDStateHandlers[CD_STATE_COUNT];
 extern const EmiRingSteps          g_EmiRingSteps;
 extern const char                  D_80149F9C[];
 extern const char                  D_80149FAC[];
@@ -508,14 +511,14 @@ extern const MessageChoiceMotion   D_8017F5B8[26];
 /* D_8017F628 */
 extern const u16                   g_AnswerMessages[32];
 /* D_8017F668 */
-extern const CellDrawCallback      g_AreaCellDrawHandlers[77];
+extern const CellDrawCell          g_AreaCellDrawHandlers[77];
 extern const s16                   D_8017F7A8[54];
 extern const s16                   D_8017F814[54];
 extern const u16                   D_8017F880[10];
 /* D_8017F8E0 */
 extern const u32                   g_AreaCellSideParts[4];
 /* D_8017F8F0 */
-extern const BundleOpcodeCallback  g_BundleOpcodes[7];
+extern const BundleOpcodeCell      g_BundleOpcodes[7];
 extern u8                          D_8017F91C;
 extern u8                          D_8017F91D;
 extern const u16                   D_8017F92C[2];
@@ -556,9 +559,9 @@ extern u32                         g_SndXAStreamSlots[SND_XA_STREAM_COUNT];
 extern uptr                        g_SndXACues[SND_XA_STREAM_COUNT];
 extern uptr                        g_EmiEntryTypes[11];
 /* D_80183274 */
-extern Callback                    g_SndXAStateHandlers[SND_XA_STATE_COUNT];
+extern GuestCallback               g_SndXAStateHandlers[SND_XA_STATE_COUNT];
 extern uptr                        D_80183A1C[17];
-extern Callback                    D_80183A60[4];
+extern GuestCallback               D_80183A60[4];
 extern u16                         D_80183A70[];
 /* D_8018B2B8 */
 extern u32                         g_SysStartupReturn; /* start of the BSS stup2 clears */
@@ -682,7 +685,7 @@ extern u32                     D_80190C60; /* end of the BSS stup2 clears */
 extern u8                      D_801C839C[];
 extern u8                      D_801C839D[];
 /* D_801C83D8 */
-extern ActorModeCallback       g_ActorModeHandlers[ACTOR_MODE_COUNT];
+extern ActorModeCell           g_ActorModeHandlers[ACTOR_MODE_COUNT];
 extern u8*                     g_ItemCategoryIds[];
 extern u8*                     g_ItemCategoryCounts[];
 /* Ability elements and flags share a 16-bit mask in this image. */
@@ -977,7 +980,7 @@ extern void func_80167428(void);
 void        SND_QuitSPU(void);
 /* D_8017F8FC */
 FAKE_ALIAS_DECL(
-    const BundleOpcodeCallback g_BundleRecordOpcodes
+    const BundleOpcodeCell g_BundleRecordOpcodes
         []); /* interior of g_BundleOpcodes (index 3); a separate symbol keeps Area_BundleRunRecords matching */
 extern u8  D_8017F90D;
 /* func_801A17A0 */

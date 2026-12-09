@@ -14,7 +14,7 @@ void        func_801F2E14(void);
 MATCH static void Area_RunSceneMode(void) {
     Callback handler;
 
-    handler = D_801F44B8[g_AreaSceneMode];
+    handler = CALL_GUEST(D_801F44B8[g_AreaSceneMode]);
     handler();
     Area_DrawMemberTrails();
     Area_DrawLightPillar();
@@ -401,5 +401,7 @@ MATCH void Area_AnswerPickStep(void) {
     }
 }
 
-Callback D_801F44B8[7] = {
-    func_801F2C50, Area_EndSaveOverlaySlide, func_801F2CC0, func_801F2CE0, func_801F2D7C, func_801F2DE8, func_801F2E14};
+GuestCallback D_801F44B8[7] = {GUEST_CELL(func_801F2C50), GUEST_CELL(Area_EndSaveOverlaySlide),
+                               GUEST_CELL(func_801F2CC0), GUEST_CELL(func_801F2CE0),
+                               GUEST_CELL(func_801F2D7C), GUEST_CELL(func_801F2DE8),
+                               GUEST_CELL(func_801F2E14)};

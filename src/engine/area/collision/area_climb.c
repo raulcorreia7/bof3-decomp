@@ -2,6 +2,6 @@
 
 /* func_801B3260 */
 MATCH void Area_Climb(void) {
-    Callback handler = g_AreaClimbStepHandlers[SELF(Actor)->header.step];
+    Callback handler = CALL_GUEST(g_AreaClimbStepHandlers[SELF(Actor)->header.step]);
     handler();
 }

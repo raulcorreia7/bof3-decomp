@@ -7,7 +7,7 @@ static void Area_DrawMatrixLightPillar(s32* pos);
 
 /* func_801F2C30 */
 MATCH static void Area_DispatchMode(void) {
-    SYS_DISPATCH_BYTE(D_801F407C, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(D_801F407C, SELF(Actor)->header.mode);
 }
 
 /* func_801F2C74 */
@@ -16,7 +16,7 @@ MATCH static void Area_DoNothing(void) {
 
 /* func_801F2C7C */
 MATCH static void Area_DispatchMode_801F2C7C(void) {
-    SYS_DISPATCH_BYTE(D_801F407C, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(D_801F407C, SELF(Actor)->header.mode);
 }
 
 /* func_801F2CC0 */
@@ -253,11 +253,13 @@ MATCH static void Area_WyndiaBasementChoiceDestination(void) {
     }
 }
 
-Callback D_801F407C[2] = {Area_WyndiaBasementBeamStart, Area_DrawActorLightPillar_801F2D18};
+GuestCallback D_801F407C[2] = {GUEST_CELL(Area_WyndiaBasementBeamStart),
+                               GUEST_CELL(Area_DrawActorLightPillar_801F2D18)};
 
 /* D_801F4084 */
-Callback g_AreaModeHandlers[3] = {Area_WyndiaBasementBeamPlace, Area_WyndiaBasementBeamRise,
-                                  Area_WyndiaBasementBeamHold};
+GuestCallback g_AreaModeHandlers[3] = {GUEST_CELL(Area_WyndiaBasementBeamPlace),
+                                       GUEST_CELL(Area_WyndiaBasementBeamRise),
+                                       GUEST_CELL(Area_WyndiaBasementBeamHold)};
 
 u8 D_801F4090[720] = {
     0x22, 0x1A, 0x64, 0x00, 0x00, 0x4C, 0x00, 0x08, 0x01, 0x02, 0x07, 0x00, 0x4D, 0x07, 0x64, 0x00, 0x00, 0x23, 0x80,
@@ -474,9 +476,15 @@ AreaDefRow g_AreaDefRows[1] = {
     {{0x2A, 0x00, 0x00, 0x80}, (PanelPiece*)D_801F485C}
 };
 
-Callback D_801F4EF4[9] = {Area_WyndiaBasementChangeArea,  Area_ActorRunAreaStep,  Area_WyndiaBasementSetEventFlag69,
-                          Area_AddCameraOffsetY4,         Area_SubCameraOffsetY4, Area_ResetCameraOffsetY,
-                          Area_WyndiaBasementPillarSpawn, Area_SpawnActorB7,      Area_WyndiaBasementChoiceDestination};
+GuestCallback D_801F4EF4[9] = {GUEST_CELL(Area_WyndiaBasementChangeArea),
+                               GUEST_CELL(Area_ActorRunAreaStep),
+                               GUEST_CELL(Area_WyndiaBasementSetEventFlag69),
+                               GUEST_CELL(Area_AddCameraOffsetY4),
+                               GUEST_CELL(Area_SubCameraOffsetY4),
+                               GUEST_CELL(Area_ResetCameraOffsetY),
+                               GUEST_CELL(Area_WyndiaBasementPillarSpawn),
+                               GUEST_CELL(Area_SpawnActorB7),
+                               GUEST_CELL(Area_WyndiaBasementChoiceDestination)};
 
 /* D_801F4F18 */
 AreaLoad g_AreaLoad = {
@@ -502,8 +510,8 @@ AreaLoad g_AreaLoad = {
     Area_WyndiaBasementInitCells,
 };
 
-u16      D_801F4F5C[6] = {0x0004, 0x0005, 0x0006, 0x0008, 0xFFFF, 0x0000};
-Callback D_801F4F68[2] = {Area_ActorSnapToGround, Area_DrawActorLightPillar};
+u16           D_801F4F5C[6] = {0x0004, 0x0005, 0x0006, 0x0008, 0xFFFF, 0x0000};
+GuestCallback D_801F4F68[2] = {GUEST_CELL(Area_ActorSnapToGround), GUEST_CELL(Area_DrawActorLightPillar)};
 
 /* The 4 bytes from 0x801F2C18 to 0x801F2C1C (.rodata padding after jtbl_801F2C04). */
 /* D_801F2C18 */

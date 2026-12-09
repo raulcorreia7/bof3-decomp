@@ -6,7 +6,7 @@ MATCH s8 Scene_DispatchByPosition(s32 x, s32 y) {
 
     index = func_801A7AD8(g_ScenePositions, 1, x, y);
     if (index >= 0) {
-        SYS_DISPATCH_BYTE(g_ScenePositionDispatch, index);
+        SYS_DISPATCH_BYTE_CELL(g_ScenePositionDispatch, index);
         result = 1;
     } else {
         result = -1;

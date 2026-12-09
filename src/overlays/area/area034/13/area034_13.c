@@ -327,7 +327,8 @@ AreaDefRow g_AreaDefRows[2] = {
 u8 g_AreaRoutePoints[36] = {192, 255, 64,  0, 0, 0, 64, 0, 64, 0, 0, 0, 0,   0,   0, 0, 192, 253,
                             0,   0,   128, 0, 0, 0, 96, 0, 0,  0, 0, 0, 160, 255, 0, 0, 0,   0};
 
-Callback g_AreaSteps[3] = {func_801F2C04, Area_SkipScriptUnlessRyu, func_801F2D1C};
+GuestCallback g_AreaSteps[3] = {GUEST_CELL(func_801F2C04), GUEST_CELL(Area_SkipScriptUnlessRyu),
+                                GUEST_CELL(func_801F2D1C)};
 
 u8 g_AreaSetupChain0[12] = {208, 0, 0, 7, 208, 8, 128, 51, 255, 0, 0, 0};
 

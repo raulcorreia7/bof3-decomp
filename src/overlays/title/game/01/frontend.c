@@ -2,9 +2,15 @@
 
 /* The eight frontend state handlers are indexed by the state byte in
  * Title_Update. The table ends where the glyph geometry records begin. */
-static Callback s_TitleStepHandlers[8] = {
-    Title_Begin,     Title_WaitFade,           Title_AdvanceFade, Title_StartFade, Title_StartSelectedGame,
-    Title_WaitInput, Title_UpdateChoicePrompt, Title_Leave,
+static GuestCallback s_TitleStepHandlers[8] = {
+    GUEST_CELL(Title_Begin),
+    GUEST_CELL(Title_WaitFade),
+    GUEST_CELL(Title_AdvanceFade),
+    GUEST_CELL(Title_StartFade),
+    GUEST_CELL(Title_StartSelectedGame),
+    GUEST_CELL(Title_WaitInput),
+    GUEST_CELL(Title_UpdateChoicePrompt),
+    GUEST_CELL(Title_Leave),
 };
 
 /* Initializes the frontend overlay state, then runs its perpetual input,
@@ -18,7 +24,7 @@ MATCH static void Title_Update(void) { /* func_801D0C04 */
     for (;;) {
         SYS_ThreadWait(1);
         Title_UpdateStartButton();
-        s_TitleStepHandlers[g_SysThreads[1].tail.title_screen.state]();
+        CALL_GUEST(s_TitleStepHandlers[g_SysThreads[1].tail.title_screen.state])();
         Title_UpdateBannerFade();
         Title_UpdateWindowFade();
     }

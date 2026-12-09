@@ -1,4 +1,5 @@
 #include "scena03_00.h"
 
 /* D_801FCFD4 */
-Callback g_SceneFrameHandlers[3] = {Scene_InitWyndiaChapter, Scene_ModeEnterArea, Scene_ModeRun};
+GuestCallback g_SceneFrameHandlers[3] = {GUEST_CELL(Scene_InitWyndiaChapter), GUEST_CELL(Scene_ModeEnterArea),
+                                         GUEST_CELL(Scene_ModeRun)};

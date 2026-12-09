@@ -243,7 +243,8 @@ u8 g_AreaScript14_9[4] = {161, 99, 239, 0};
 u8* g_AreaScripts14[10] = {g_AreaScript14_0, g_AreaScript14_1, g_AreaScript14_2, g_AreaScript14_3, g_AreaScript14_4,
                            g_AreaScript14_5, g_AreaScript14_6, g_AreaScript14_7, g_AreaScript14_8, g_AreaScript14_9};
 
-Callback g_AreaAreaScripts[4] = {Area_ClearCellColumn, func_801F2C4C, func_801F2C94, func_801F2E60};
+GuestCallback g_AreaAreaScripts[4] = {GUEST_CELL(Area_ClearCellColumn), GUEST_CELL(func_801F2C4C),
+                                      GUEST_CELL(func_801F2C94), GUEST_CELL(func_801F2E60)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

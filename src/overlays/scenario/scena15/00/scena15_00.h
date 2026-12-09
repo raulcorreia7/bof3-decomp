@@ -24,11 +24,11 @@ s32  Scene_BandSpawn(s32 x, s32 y, s32 unk_06, s32 unk_07, u8 link);
 
 /* D_801FE57C */
 /* D_801FE5A0 */
-extern Callback g_GlowModeHandlers[];
+extern GuestCallback g_GlowModeHandlers[];
 /* D_801FE5B0 */
-extern Callback g_PartyDarkenHandlers[];
+extern GuestCallback g_PartyDarkenHandlers[];
 /* D_801FE5C0 */
-extern Callback g_MyriaDarkenHandlers[];
+extern GuestCallback g_MyriaDarkenHandlers[];
 
 /* One textured cell of the scene's sprite sheet. */
 typedef struct Scena15SpriteCell {
@@ -51,11 +51,11 @@ FAKE_ALIAS_DECL(u8 g_AreaScrollMode);
 FAKE_ALIAS_DECL(s16 D_801492DA);
 FAKE_ALIAS_DECL(s16 D_801492DC);
 /* D_801FE5CC */
-extern Callback g_BandModeHandlers[];
+extern GuestCallback g_BandModeHandlers[];
 /* D_801FE608 */
-extern u8       g_SampleEncounters[];
+extern u8            g_SampleEncounters[];
 /* D_801FE694 */
-extern u8       g_MyriaActorSpawns[];
+extern u8            g_MyriaActorSpawns[];
 
 /* D_801FE6C8 */
 extern u8      g_MyriaPartySpawns[];
@@ -122,8 +122,8 @@ void Scene_ModeIdle_801FE574(void);
 void                    Scene_RunFrame(void);
 extern ScenarioHandlers g_Scenario15Handlers;
 /* D_801FE724 */
-extern Callback         g_Scenario15RunHandlers[];
+extern GuestCallback    g_Scenario15RunHandlers[];
 /* D_801FE734 */
-extern Callback         g_Scenario15DispatchHandlers[];
+extern GuestCallback    g_Scenario15DispatchHandlers[];
 
 #endif

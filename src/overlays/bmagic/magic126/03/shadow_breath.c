@@ -1,12 +1,12 @@
 /* magic126: one source file; the bytes show no boundary inside this image. */
 #include "magic126_03.h"
 
-static Callback   s_BMagicShadowBreathGlowStepHandlers[];
-static Callback   s_BMagicShadowBreathPillarStepHandlers[];
-static Callback   s_BMagicShadowBreathOrbStepHandlers[];
-static BMagicTint s_BMagicShadowBreathOrbTints[];
-static Callback   s_BMagicShadowBreathMoteModeHandlers[];
-static Callback   s_BMagicShadowBreathMoteStepHandlers[];
+static GuestCallback s_BMagicShadowBreathGlowStepHandlers[];
+static GuestCallback s_BMagicShadowBreathPillarStepHandlers[];
+static GuestCallback s_BMagicShadowBreathOrbStepHandlers[];
+static BMagicTint    s_BMagicShadowBreathOrbTints[];
+static GuestCallback s_BMagicShadowBreathMoteModeHandlers[];
+static GuestCallback s_BMagicShadowBreathMoteStepHandlers[];
 
 static void BMagic_ShadowBreathInit(void);
 static void BMagic_ShadowBreathMoteDispatch(void);
@@ -79,7 +79,7 @@ MATCH static void BMagic_ShadowBreathInit(void) {
 
 /* func_801EEF14 */
 MATCH static void BMagic_ShadowBreathGlowUpdate(void) {
-    SYS_DISPATCH_BYTE(s_BMagicShadowBreathGlowStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(s_BMagicShadowBreathGlowStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Effect_SetActorMatrix();
         BMagic_DrawGlowRingOuter();
@@ -451,12 +451,12 @@ MATCH static void BMagic_ShadowBreathDrawOrb(void) {
 
 /* func_801F091C */
 MATCH static void BMagic_ShadowBreathMoteDispatch(void) {
-    SYS_DISPATCH_TASK(s_BMagicShadowBreathMoteModeHandlers, mode, g_BMagicShadowBreathMote);
+    SYS_DISPATCH_TASK_CELL(s_BMagicShadowBreathMoteModeHandlers, mode, g_BMagicShadowBreathMote);
 }
 
 /* func_801F0960 */
 MATCH static void BMagic_ShadowBreathMoteUpdate(void) {
-    SYS_DISPATCH_BYTE(s_BMagicShadowBreathMoteStepHandlers, g_BMagicShadowBreathMote->header.step);
+    SYS_DISPATCH_BYTE_CELL(s_BMagicShadowBreathMoteStepHandlers, g_BMagicShadowBreathMote->header.step);
     if (g_BMagicShadowBreathMote->header.flags != 0 && g_BMagicShadowBreathMote->header.step != 0) {
         BMagic_ShadowBreathMoteProject();
         BMagic_DrawMote();
@@ -617,21 +617,24 @@ MATCH static void BMagic_ShadowBreathMoteProject(void) {
 }
 
 /* D_801F125C */
-Callback g_BMagicEffectModeHandlers[3] = {BMagic_ShadowBreathGlowUpdate, BMagic_ShadowBreathPillarUpdate,
-                                          BMagic_ShadowBreathOrbUpdate};
+GuestCallback g_BMagicEffectModeHandlers[3] = {GUEST_CELL(BMagic_ShadowBreathGlowUpdate),
+                                               GUEST_CELL(BMagic_ShadowBreathPillarUpdate),
+                                               GUEST_CELL(BMagic_ShadowBreathOrbUpdate)};
 
 /* D_801F1268 */
-static Callback s_BMagicShadowBreathGlowStepHandlers[4] = {Effect_CopyBattlerCoords, BMagic_ShadowBreathGlowGrow,
-                                                           Effect_StepWhileTickUnderTwo, Effect_TickOnTimerZero};
+static GuestCallback s_BMagicShadowBreathGlowStepHandlers[4] = {
+    GUEST_CELL(Effect_CopyBattlerCoords), GUEST_CELL(BMagic_ShadowBreathGlowGrow),
+    GUEST_CELL(Effect_StepWhileTickUnderTwo), GUEST_CELL(Effect_TickOnTimerZero)};
 
 /* D_801F1278 */
-static Callback s_BMagicShadowBreathPillarStepHandlers[4] = {BMagic_ShadowBreathPillarStart,
-                                                             Effect_CountUpTimersAndStep, BMagic_ShadowBreathPillarRise,
-                                                             BMagic_ShadowBreathPillarEnd};
+static GuestCallback s_BMagicShadowBreathPillarStepHandlers[4] = {
+    GUEST_CELL(BMagic_ShadowBreathPillarStart), GUEST_CELL(Effect_CountUpTimersAndStep),
+    GUEST_CELL(BMagic_ShadowBreathPillarRise), GUEST_CELL(BMagic_ShadowBreathPillarEnd)};
 
 /* D_801F1288 */
-static Callback s_BMagicShadowBreathOrbStepHandlers[4] = {BMagic_ShadowBreathOrbStart, BMagic_ShadowBreathOrbSeek,
-                                                          BMagic_ShadowBreathOrbBurst, Effect_TickOnTimerNegative};
+static GuestCallback s_BMagicShadowBreathOrbStepHandlers[4] = {
+    GUEST_CELL(BMagic_ShadowBreathOrbStart), GUEST_CELL(BMagic_ShadowBreathOrbSeek),
+    GUEST_CELL(BMagic_ShadowBreathOrbBurst), GUEST_CELL(Effect_TickOnTimerNegative)};
 
 /* D_801F1298 */
 static BMagicTint s_BMagicShadowBreathOrbTints[8] = {
@@ -646,9 +649,9 @@ static BMagicTint s_BMagicShadowBreathOrbTints[8] = {
 };
 
 /* D_801F12A8 */
-static Callback s_BMagicShadowBreathMoteModeHandlers[1] = {BMagic_ShadowBreathMoteUpdate};
+static GuestCallback s_BMagicShadowBreathMoteModeHandlers[1] = {GUEST_CELL(BMagic_ShadowBreathMoteUpdate)};
 
 /* D_801F12AC */
-static Callback s_BMagicShadowBreathMoteStepHandlers[4] = {BMagic_ShadowBreathMoteStart, BMagic_ShadowBreathMoteRise,
-                                                           BMagic_ShadowBreathMoteAccelerate,
-                                                           BMagic_ShadowBreathMoteEnd};
+static GuestCallback s_BMagicShadowBreathMoteStepHandlers[4] = {
+    GUEST_CELL(BMagic_ShadowBreathMoteStart), GUEST_CELL(BMagic_ShadowBreathMoteRise),
+    GUEST_CELL(BMagic_ShadowBreathMoteAccelerate), GUEST_CELL(BMagic_ShadowBreathMoteEnd)};

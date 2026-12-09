@@ -32,9 +32,9 @@ extern char D_801F2C04[];
 /* D_80149340 */
 
 /* The state handler tables the dispatchers index. */
-extern Callback D_801F61F8[];
+extern GuestCallback D_801F61F8[];
 /* D_801F6200 */
-extern Callback g_AreaBlackShipMarkersModeHandlers[];
+extern GuestCallback g_AreaBlackShipMarkersModeHandlers[];
 
 /* The panel box words UI_WindowDrawPanelBox draws: x, y, width and height. */
 extern u16 D_801F6210;
@@ -47,16 +47,16 @@ extern u16 D_801F6216;
 /* Whether a party member stands at the cell. */
 
 /* D_801F6218 */
-extern Callback g_AreaBlackShipPanelModeHandlers[];
-extern RECT     D_801F6230[];
-extern u8       D_801F6248[][4];
+extern GuestCallback g_AreaBlackShipPanelModeHandlers[];
+extern RECT          D_801F6230[];
+extern u8            D_801F6248[][4];
 
 /* D_801F6258 */
-extern Callback g_AreaBlackShipGateStepHandlers[];
-extern u8       D_801F626C[];
-extern u8       D_801F69AF;
+extern GuestCallback g_AreaBlackShipGateStepHandlers[];
+extern u8            D_801F626C[];
+extern u8            D_801F69AF;
 /* D_801F6BC0 */
-extern u8       g_SceneActorSlot;
+extern u8            g_SceneActorSlot;
 /* The part words the box run's floor and wall quads are queued with: the tag in the high half and
  * the first tile of each face in the low. */
 #define AREA135_FLOOR_PART_WORD ((0x2350u << 16) | 0x0125u)
@@ -90,17 +90,17 @@ ASSERT_SIZE(Area135CameraPan, 0x7);
 extern Area135CameraPan D_801F6ABC[];
 
 /* D_801F6B34 */
-extern Callback g_AreaBlackShipQueueHandlers[];
-extern u8       D_801F6B3C[];
+extern GuestCallback g_AreaBlackShipQueueHandlers[];
+extern u8            D_801F6B3C[];
 /* The overlay's companion steps the wrappers enter. */
 
 /* D_801F6B40 */
-extern Callback g_AreaBlackShipWalkHandlers[];
+extern GuestCallback g_AreaBlackShipWalkHandlers[];
 /* D_801F6B48 */
-extern Callback g_AreaBlackShipLiftHandlers[];
+extern GuestCallback g_AreaBlackShipLiftHandlers[];
 /* D_801F6B6C */
-extern Callback g_AreaBlackShipSpawnHandlers[];
-extern u8       D_801F6B74[][13];
+extern GuestCallback g_AreaBlackShipSpawnHandlers[];
+extern u8            D_801F6B74[][13];
 
 /* func_80159B9C */
 /* No prototype: the retail callers pass the words unnarrowed. */

@@ -11,7 +11,7 @@ static void Area_HeShellsFillTriangle(s16 x0, s16 y0, s16 x1, s16 y1, s16 x2, s1
 
 /* func_801F2CF8 */
 MATCH static void Area_HeShellsDialUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F57BC, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(D_801F57BC, SELF(Actor)->header.mode);
 }
 
 /* func_801F2D3C */
@@ -257,7 +257,7 @@ MATCH void Area_HeShellsSetMap(void) {
 
 /* func_801F3BE8 */
 MATCH static void Area_HeShellsLiftUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F588C, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE_CELL(D_801F588C, SELF(Actor)->header.step);
 }
 
 /* Shared code, placed here for link order. */

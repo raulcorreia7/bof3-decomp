@@ -33,14 +33,14 @@ extern u16* g_BattleDragonArchives[26][2];
 /* D_801F1C14 */
 extern u8            g_BMagicRingUvRows[16];
 /* D_801F1C24 */
-extern Callback      g_BMagicKaiserBreathBeamStepHandlers[];
+extern GuestCallback g_BMagicKaiserBreathBeamStepHandlers[];
 /* D_801F1C30 */
-extern Callback      g_BMagicKaiserBreathParticleModeHandlers[];
+extern GuestCallback g_BMagicKaiserBreathParticleModeHandlers[];
 /* The orbit phase of each orb, by its index; the angle is the phase shifted left by 7. */
 /* D_801F1C38 */
 extern u8            g_BMagicKaiserBreathOrbPhases[];
 /* D_801F1C48 */
-extern Callback      g_BMagicKaiserBreathOrbStepHandlers[];
+extern GuestCallback g_BMagicKaiserBreathOrbStepHandlers[];
 /* The orbit phase of each spark, by its index; the angle is the phase shifted left by 6. */
 /* D_801F1C54 */
 extern u8            g_BMagicKaiserBreathSparkPhases[];
@@ -48,7 +48,7 @@ extern u8            g_BMagicKaiserBreathSparkPhases[];
 /* D_801F1C74 */
 extern u8            g_BMagicKaiserBreathSparkDepths[];
 /* D_801F1C94 */
-extern Callback      g_BMagicKaiserBreathSparkStepHandlers[];
+extern GuestCallback g_BMagicKaiserBreathSparkStepHandlers[];
 /* D_801F1CA0 */
 extern BMagicEffect  g_BMagicKaiserBreathParticles[BMAGIC_KAISER_BREATH_PARTICLE_COUNT];
 /* D_801F24E0 */

@@ -6,7 +6,7 @@ typedef struct BMagicBurnStepHandlers {
 } BMagicBurnStepHandlers;
 
 static const BMagicBurnStepHandlers s_BMagicBurnStepHandlers;
-static Callback                     s_BMagicUpdateBurnSpritesModeHandlers[];
+static GuestCallback                s_BMagicUpdateBurnSpritesModeHandlers[];
 
 static void BMagic_DrawBurnFlameQuads(void);
 static void BMagic_DrawBurnFlameTris(void);
@@ -84,7 +84,7 @@ MATCH static void BMagic_ApplyBurnDamage(void) {
 
 /* func_801EEF6C */
 MATCH static void BMagic_UpdateBurnSprites(void) {
-    SYS_DISPATCH_BYTE(s_BMagicUpdateBurnSpritesModeHandlers, SELF(PartyMember)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(s_BMagicUpdateBurnSpritesModeHandlers, SELF(PartyMember)->header.mode);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.mode != 0) {
         BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_DrawBurnSprites);
     }
@@ -290,5 +290,5 @@ static const BMagicBurnStepHandlers s_BMagicBurnStepHandlers = {
 };
 
 /* D_801EFCD4 */
-static Callback s_BMagicUpdateBurnSpritesModeHandlers[3] = {BMagic_BurnFlameStart, BMagic_BurnFlameRise,
-                                                            BMagic_BurnFlameFade};
+static GuestCallback s_BMagicUpdateBurnSpritesModeHandlers[3] = {
+    GUEST_CELL(BMagic_BurnFlameStart), GUEST_CELL(BMagic_BurnFlameRise), GUEST_CELL(BMagic_BurnFlameFade)};

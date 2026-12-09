@@ -3,7 +3,7 @@
 
 /* func_801B32D0 */
 MATCH void Area_ClimbMount(void) {
-    g_AreaClimbMountStepHandlers[SELF(Actor)->vars[0]]();
+    CALL_GUEST(g_AreaClimbMountStepHandlers[SELF(Actor)->vars[0]])();
 }
 
 /* func_801B3314 */
@@ -73,7 +73,7 @@ MATCH void Area_ClimbLadder(void) {
 
 /* func_801B3540 */
 MATCH void Area_ClimbDismount(void) {
-    Callback handler = g_AreaClimbDismountStepHandlers[SELF(Actor)->vars[0]];
+    Callback handler = CALL_GUEST(g_AreaClimbDismountStepHandlers[SELF(Actor)->vars[0]]);
     handler();
 }
 
@@ -117,7 +117,7 @@ MATCH void Area_PersonalActionUpdate(void) {
     u8 hint;
 
     hint = g_SaveData.emi_loaded_character_index;
-    g_PersonalActions[hint & 0x7F]();
+    CALL_GUEST(g_PersonalActions[hint & 0x7F])();
     if (g_Game.current->u.field.mode.unsigned_value == 0) {
         Script_Request(SELF(Actor)->direction);
         Party_BattlersClearState(CHAR_INDEX_RYU);
@@ -127,7 +127,7 @@ MATCH void Area_PersonalActionUpdate(void) {
 
 /* func_801B371C */
 MATCH void Area_SearchRun(void) {
-    Callback handler = g_AreaSearchStepHandlers[SELF(Actor)->header.step];
+    Callback handler = CALL_GUEST(g_AreaSearchStepHandlers[SELF(Actor)->header.step]);
 
     handler();
     Script_AnimStepLoop();

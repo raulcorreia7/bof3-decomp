@@ -466,15 +466,15 @@ u8* g_AreaSetupLists[19] = {g_AreaSetupChain0,  g_AreaSetupChain1,  g_AreaSetupC
                             g_AreaSetupChain12, g_AreaSetupChain13, g_AreaSetupChain14, g_AreaSetupChain15,
                             g_AreaSetupChain16, g_AreaSetupChain17, g_AreaSetupChain18};
 
-Callback g_AreaSteps[9] = {func_801F2C04,
-                           Area_DoNothing,
-                           Area_DoNothing_801F2C70,
-                           Area_AnswerSetChoiceResult,
-                           func_801F2CB8,
-                           Area_AnswerSetChoiceResult_801F2CF8,
-                           Area_AnswerSetChoiceResult_801F2D38,
-                           func_801F2D78,
-                           Area_ActorSpawn};
+GuestCallback g_AreaSteps[9] = {GUEST_CELL(func_801F2C04),
+                                GUEST_CELL(Area_DoNothing),
+                                GUEST_CELL(Area_DoNothing_801F2C70),
+                                GUEST_CELL(Area_AnswerSetChoiceResult),
+                                GUEST_CELL(func_801F2CB8),
+                                GUEST_CELL(Area_AnswerSetChoiceResult_801F2CF8),
+                                GUEST_CELL(Area_AnswerSetChoiceResult_801F2D38),
+                                GUEST_CELL(func_801F2D78),
+                                GUEST_CELL(Area_ActorSpawn)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

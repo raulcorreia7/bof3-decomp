@@ -33,11 +33,11 @@ extern u8            g_AreaFishingSpotFish[]; /* the record-selector byte at +1 
 /* D_801F50F4 */
 extern u8            g_AreaManilloName[12]; /* the "Manillo" text at +0x10 */
 /* D_801F5100 */
-extern Callback      g_AreaCellCodeStepHandlers[5];
+extern GuestCallback g_AreaCellCodeStepHandlers[5];
 /* D_801F5114 */
-extern Callback      g_AreaScreenModeHandlers[2];
+extern GuestCallback g_AreaScreenModeHandlers[2];
 /* D_801F512C */
-extern Callback      g_AreaSubStepHandlers[4];
+extern GuestCallback g_AreaSubStepHandlers[4];
 /* D_801F513C */
 extern u8            g_AreaHUDSpriteCells[88];
 #define AREA_HUD_SPRITE_CELLS g_AreaHUDSpriteCells
@@ -45,17 +45,17 @@ extern u8            g_AreaHUDSpriteCells[88];
 extern WorldMapMarker g_AreaHUDMarkers[6];
 #define AREA_HUD_MASK_TABLE g_AreaHUDMarkers
 /* D_801F51AC */
-extern Callback g_AreaFlockModeHandlers[3];
+extern GuestCallback g_AreaFlockModeHandlers[3];
 /* D_801F51B8 */
 /* D_801F51C8 */
 /* D_801F51D0 */
-extern Callback g_AreaMode2ModeHandlers[2];
+extern GuestCallback g_AreaMode2ModeHandlers[2];
 /* D_801F51D8 */
-extern u8       g_AreaCloudShadowU[4];
+extern u8            g_AreaCloudShadowU[4];
 /* D_801F51DC */
-extern u8       g_AreaCloudShadowV[4];
+extern u8            g_AreaCloudShadowV[4];
 /* D_801F51E0 */
-extern u8       g_AreaCloudShadowSteps[2];
+extern u8            g_AreaCloudShadowSteps[2];
 
 void UI_MessageClearOnCancel(void);
 void func_801F30EC(void);

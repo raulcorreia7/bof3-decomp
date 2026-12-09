@@ -1,7 +1,7 @@
 /* magic083: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic083_03.h"
 
-static Callback s_BMagicShieldBattlerStepHandlers[];
+static GuestCallback s_BMagicShieldBattlerStepHandlers[];
 
 static void BMagic_ShieldStart(void);
 static s32  BMagic_ShieldVariant(void);
@@ -90,7 +90,7 @@ MATCH static s32 BMagic_ShieldVariant(void) {
 
 /* func_801EF14C */
 MATCH void BMagic_ShieldBattlerUpdate(void) {
-    SYS_DISPATCH_BYTE(s_BMagicShieldBattlerStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(s_BMagicShieldBattlerStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Effect_SetActorMatrix();
         BMagic_ShieldDrawRing();
@@ -188,6 +188,6 @@ MATCH static void BMagic_ShieldBattlerRestore(void) {
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
 /* D_801F0EF0 */
-static Callback s_BMagicShieldBattlerStepHandlers[5] = {BMagic_ShieldBattlerStart, BMagic_ShieldBattlerGlow,
-                                                        Effect_StepOnZeroTick, BMagic_ShieldBattlerRestore,
-                                                        Effect_TickOnZeroTick};
+static GuestCallback s_BMagicShieldBattlerStepHandlers[5] = {
+    GUEST_CELL(BMagic_ShieldBattlerStart), GUEST_CELL(BMagic_ShieldBattlerGlow), GUEST_CELL(Effect_StepOnZeroTick),
+    GUEST_CELL(BMagic_ShieldBattlerRestore), GUEST_CELL(Effect_TickOnZeroTick)};

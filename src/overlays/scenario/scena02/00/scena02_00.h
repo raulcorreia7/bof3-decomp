@@ -6,13 +6,13 @@
 #include "overlays/scenario/scenario.h"
 
 /* D_801FE26C */
-extern u8                 g_PartySlotSelection[];
+extern u8               g_PartySlotSelection[];
 /* D_801FE274 */
-extern ScenarioHandlers   g_Scenario02Handlers;
+extern ScenarioHandlers g_Scenario02Handlers;
 /* D_801FE288 */
-extern Callback           g_SceneManorFrameHandlers[];
+extern GuestCallback    g_SceneManorFrameHandlers[];
 /* D_801FE304 */
-extern SceneActorCallback g_SceneManorActorHandlers[];
+extern SceneActorCell   g_SceneManorActorHandlers[];
 
 /* The party-in-range triggers of scenario_triggers.c: while g_GameCellType is 0, start Scene_ManorAreaPart2Begin when the party position (g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed) lies inside a window around g_Actors[actor_id]. Each macro is one window shape; the members differ only in the distances. */
 
@@ -185,8 +185,8 @@ void Scene_RemoveRei(void);
 void Scene_RemoveReiTeepo(void);
 
 /* D_801FE370 */
-extern Callback g_Scenario02RunHandlers[];
+extern GuestCallback g_Scenario02RunHandlers[];
 /* D_801FE374 */
-extern Callback g_Scenario02DispatchHandlers[];
+extern GuestCallback g_Scenario02DispatchHandlers[];
 
 #endif

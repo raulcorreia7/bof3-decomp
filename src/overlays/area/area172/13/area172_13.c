@@ -17,7 +17,7 @@ static void Area_TeepoDrawShade(s32 x, s32 y);
 
 /* func_801F2C04 */
 MATCH static void Area_TeepoFlashUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F507C, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(D_801F507C, SELF(Actor)->header.mode);
 }
 
 MATCH void func_801F2C48(void) {
@@ -117,7 +117,7 @@ MATCH static void Area_TeepoRedrawSprites(void) {
 
 /* func_801F2FF0 */
 MATCH static void Area_TeepoRingUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F5090, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(D_801F5090, SELF(Actor)->header.mode);
 }
 
 /* func_801F3034 */
@@ -221,7 +221,7 @@ MATCH static void Area_TeepoRingEnd(void) {
 
 /* func_801F33AC */
 MATCH static void Area_TeepoBurstUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F50A8, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(D_801F50A8, SELF(Actor)->header.mode);
 }
 
 /* func_801F33F0 */
@@ -543,7 +543,7 @@ MATCH static void Area_TeepoFightSkipScriptIfReiPresent(void) {
 
 /* func_801F43C8 */
 MATCH static void Area_TeepoFightUpdateFall(void) {
-    SYS_DISPATCH_BYTE(D_801F6770, SELF(Actor)->vars[1]);
+    SYS_DISPATCH_BYTE_CELL(D_801F6770, SELF(Actor)->vars[1]);
 }
 
 MATCH static void func_801F440C(void) {
@@ -602,7 +602,7 @@ MATCH static void Area_TeepoFightFallStep(void) {
 
 /* func_801F471C */
 MATCH static void Area_TeepoFightUpdateSlide(void) {
-    SYS_DISPATCH_BYTE(D_801F6778, SELF(Actor)->vars[1]);
+    SYS_DISPATCH_BYTE_CELL(D_801F6778, SELF(Actor)->vars[1]);
 }
 
 /* func_801F4760 */
@@ -753,7 +753,7 @@ MATCH static void Area_TeepoInitCell(void) {
 
 /* func_801F4D80 */
 MATCH static void Area_TeepoPanelUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F6790, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(D_801F6790, SELF(Actor)->header.mode);
 }
 
 MATCH static void func_801F4DC4(void) {
@@ -824,12 +824,15 @@ MATCH static void Area_TeepoDrawShade(s32 x, s32 y) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_G4));
 }
 
-Callback D_801F507C[5] = {func_801F2C48, func_801F2C84, Area_TeepoFlashHold, func_801F2D48, Area_TeepoFlashOut};
+GuestCallback D_801F507C[5] = {GUEST_CELL(func_801F2C48), GUEST_CELL(func_801F2C84), GUEST_CELL(Area_TeepoFlashHold),
+                               GUEST_CELL(func_801F2D48), GUEST_CELL(Area_TeepoFlashOut)};
 
-Callback D_801F5090[6] = {Area_TeepoRingStart, Area_TeepoRingGrow, Area_TeepoRingWaitCue,
-                          Area_TeepoRingBurst, Area_TeepoRingFade, Area_TeepoRingEnd};
+GuestCallback D_801F5090[6] = {GUEST_CELL(Area_TeepoRingStart),   GUEST_CELL(Area_TeepoRingGrow),
+                               GUEST_CELL(Area_TeepoRingWaitCue), GUEST_CELL(Area_TeepoRingBurst),
+                               GUEST_CELL(Area_TeepoRingFade),    GUEST_CELL(Area_TeepoRingEnd)};
 
-Callback D_801F50A8[4] = {Area_TeepoBurstStart, Area_TeepoBurstFlash, Area_TeepoBurstRise, Area_TeepoBurstFall};
+GuestCallback D_801F50A8[4] = {GUEST_CELL(Area_TeepoBurstStart), GUEST_CELL(Area_TeepoBurstFlash),
+                               GUEST_CELL(Area_TeepoBurstRise), GUEST_CELL(Area_TeepoBurstFall)};
 
 u8 g_AreaExits[12] = {33, 5, 171, 0, 0, 2, 128, 75, 1, 2, 3, 0};
 
@@ -1353,15 +1356,15 @@ AreaDefRow g_AreaDefRows[1] = {
 
 u8 g_AreaRoutePoints[20] = {0, 0, 192, 255, 224, 255, 176, 255, 96, 0, 224, 255, 80, 0, 96, 0, 224, 255, 0, 0};
 
-Callback g_AreaSteps[9] = {func_801F4B3C,
-                           Area_TeepoFightClearEventFlag78,
-                           Area_TeepoFightSkipScriptIfReiPresent,
-                           Area_TeepoFightUpdateFall,
-                           Area_TeepoFightUpdateSlide,
-                           Area_TeepoDrift,
-                           Area_TeepoFightSpawnEffect92,
-                           Area_TeepoFightTintOn,
-                           Area_TeepoFightTintOff};
+GuestCallback g_AreaSteps[9] = {GUEST_CELL(func_801F4B3C),
+                                GUEST_CELL(Area_TeepoFightClearEventFlag78),
+                                GUEST_CELL(Area_TeepoFightSkipScriptIfReiPresent),
+                                GUEST_CELL(Area_TeepoFightUpdateFall),
+                                GUEST_CELL(Area_TeepoFightUpdateSlide),
+                                GUEST_CELL(Area_TeepoDrift),
+                                GUEST_CELL(Area_TeepoFightSpawnEffect92),
+                                GUEST_CELL(Area_TeepoFightTintOn),
+                                GUEST_CELL(Area_TeepoFightTintOff)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,
@@ -1384,10 +1387,11 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        &g_AreaSteps[1],
                        Area_TeepoInitCell};
 
-Callback D_801F6770[2] = {func_801F440C, Area_TeepoFightFallStep};
+GuestCallback D_801F6770[2] = {GUEST_CELL(func_801F440C), GUEST_CELL(Area_TeepoFightFallStep)};
 
-Callback D_801F6778[2] = {Area_TeepoSlideStart, func_801F47F0};
+GuestCallback D_801F6778[2] = {GUEST_CELL(Area_TeepoSlideStart), GUEST_CELL(func_801F47F0)};
 
 s8 D_801F6780[16] = {-1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0};
 
-Callback D_801F6790[3] = {func_801F4DC4, Area_TeepoPanelGrow, Area_TeepoPanelHold};
+GuestCallback D_801F6790[3] = {GUEST_CELL(func_801F4DC4), GUEST_CELL(Area_TeepoPanelGrow),
+                               GUEST_CELL(Area_TeepoPanelHold)};

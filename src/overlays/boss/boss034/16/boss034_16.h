@@ -15,17 +15,17 @@ typedef enum Boss034Flags {
 } Boss034Flags;
 
 /* D_800C26B8 */
-extern u8       g_BossMikbaScripts[];
+extern u8            g_BossMikbaScripts[];
 /* D_800C26C4 */
-extern u16      g_BossMikbaSoundIds[];
+extern u16           g_BossMikbaSoundIds[];
 /* D_800C2714 */
-extern Callback g_BossSpinDefeatHandlers[];
+extern GuestCallback g_BossSpinDefeatHandlers[];
 /* D_800C273C */
-extern Callback g_BossSample3ModeHandlers[];
+extern GuestCallback g_BossSample3ModeHandlers[];
 /* D_800C276C */
-extern Callback g_BossSample3ScriptHandlers[];
-extern u8       D_800C2778;
-extern u8       D_80181B14;
+extern GuestCallback g_BossSample3ScriptHandlers[];
+extern u8            D_800C2778;
+extern u8            D_80181B14;
 
 void Boss_DoNothing(void);
 void Boss_StepScriptAnimation(void);

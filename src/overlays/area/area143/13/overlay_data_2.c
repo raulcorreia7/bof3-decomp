@@ -1086,26 +1086,26 @@ u8 D_801F5200[72] ALIGNED(4) = {
     0x01, 0x0F, 0xE8, 0x03, 0xA1, 0x03, 0xF2, 0x01, 0x1E, 0xA2, 0xE3, 0x0E, 0xF2, 0x07, 0x28, 0xA2, 0xA1, 0x08,
     0xF2, 0x07, 0x2A, 0xA2, 0xA1, 0x0A, 0xD8, 0x00, 0xA1, 0x01, 0xF4, 0x03, 0xC0, 0x20, 0xA1, 0x03, 0xF4, 0x01,
     0x00, 0x20, 0xEF, 0x00, 0x00, 0x00, 0xA1, 0x05, 0xF2, 0x03, 0x16, 0xE3, 0x3B, 0xF2, 0x07, 0x16, 0xA2, 0xEF};
-u8*      D_801F5248[4] = {(u8*)D_801F5200, (u8*)D_801F5200 + 0xC, (u8*)D_801F5200 + 0x2C, (u8*)D_801F5200 + 0x3C};
-u8       D_801F5258[36] ALIGNED(4) = {0xD0, 0x00, 0xFF, 0xFF, 0xD0, 0x08, 0x80, 0x02, 0xFF, 0x00, 0x00, 0x00,
-                                      0xD0, 0x00, 0xFF, 0xFF, 0xF0, 0x0B, 0x07, 0xD0, 0x08, 0x80, 0x32, 0xFD,
-                                      0xF0, 0x0B, 0x00, 0xD0, 0x08, 0x80, 0x32, 0xFE, 0xFE, 0xFF, 0x00, 0x00};
-u8*      D_801F527C[2]             = {(u8*)D_801F5258, (u8*)D_801F5258 + 0xC};
-Callback D_801F5284[13] ALIGNED(4) = {(Callback)Area_AnswerMasterTeachReady,
-                                      (Callback)Area_AnswerMasterSubStep3,
-                                      (Callback)Area_AnswerMasterSubStep5,
-                                      (Callback)Area_AnswerMasterFarewell,
-                                      (Callback)Area_AnswerMasterFarewell_801F3A88,
-                                      (Callback)UI_MessageAnswerSelect,
-                                      (Callback)func_801F3AF4,
-                                      (Callback)UI_MessageClearRequest,
-                                      (Callback)UI_MessageClear,
-                                      (Callback)Area_EnterRelayPointPortal,
-                                      (Callback)Area_ActorRunAreaStep,
-                                      (Callback)UI_MessageShowParty,
-                                      (Callback)Area_SkipScriptIfAdultRyu};
+u8*           D_801F5248[4] = {(u8*)D_801F5200, (u8*)D_801F5200 + 0xC, (u8*)D_801F5200 + 0x2C, (u8*)D_801F5200 + 0x3C};
+u8            D_801F5258[36] ALIGNED(4) = {0xD0, 0x00, 0xFF, 0xFF, 0xD0, 0x08, 0x80, 0x02, 0xFF, 0x00, 0x00, 0x00,
+                                           0xD0, 0x00, 0xFF, 0xFF, 0xF0, 0x0B, 0x07, 0xD0, 0x08, 0x80, 0x32, 0xFD,
+                                           0xF0, 0x0B, 0x00, 0xD0, 0x08, 0x80, 0x32, 0xFE, 0xFE, 0xFF, 0x00, 0x00};
+u8*           D_801F527C[2]             = {(u8*)D_801F5258, (u8*)D_801F5258 + 0xC};
+GuestCallback D_801F5284[13] ALIGNED(4) = {GUEST_CELL(Area_AnswerMasterTeachReady),
+                                           GUEST_CELL(Area_AnswerMasterSubStep3),
+                                           GUEST_CELL(Area_AnswerMasterSubStep5),
+                                           GUEST_CELL(Area_AnswerMasterFarewell),
+                                           GUEST_CELL(Area_AnswerMasterFarewell_801F3A88),
+                                           GUEST_CELL(UI_MessageAnswerSelect),
+                                           GUEST_CELL(func_801F3AF4),
+                                           GUEST_CELL(UI_MessageClearRequest),
+                                           GUEST_CELL(UI_MessageClear),
+                                           GUEST_CELL(Area_EnterRelayPointPortal),
+                                           GUEST_CELL(Area_ActorRunAreaStep),
+                                           GUEST_CELL(UI_MessageShowParty),
+                                           GUEST_CELL(Area_SkipScriptIfAdultRyu)};
 /* D_801F52B8 */
-AreaLoad g_AreaLoad                = {
+AreaLoad      g_AreaLoad                = {
     (u8*)D_801F4320 + 0xB4,
     D_801F527C,
     D_801F5284,

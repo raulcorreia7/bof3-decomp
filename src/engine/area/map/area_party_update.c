@@ -48,6 +48,7 @@ MATCH void func_8015A7E8(void) {
             Game_RunAreaAction();
             continue;
         }
-        g_ActorModeHandlers[SELF(Actor)->header.mode]((u8*)((i & BYTE_MASK) * sizeof(Actor) + (uptr)base));
+        CALL_GUEST_AS(ActorModeCallback, g_ActorModeHandlers[SELF(Actor)->header.mode])(
+            (u8*)((i & BYTE_MASK) * sizeof(Actor) + (uptr)base));
     }
 }

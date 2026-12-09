@@ -366,7 +366,7 @@ MATCH void Area_BundleRunOpcodes(void) {
     record     = AREA_MAP_BYTES + g_AreaMapBundle.opcode_list_offset * 4;
     D_8014933C = g_ScenarioState.flags_01 & 0x1;
     while (*(u32*)record != 0) {
-        g_BundleOpcodes[record[3] & 0x3F](record);
+        CALL_GUEST_AS(BundleOpcodeCallback, g_BundleOpcodes[record[3] & 0x3F])(record);
         record += record[2] * 4;
     }
     Area_PaletteCycle();
@@ -562,7 +562,7 @@ MATCH void Area_BundleRunRecords(void) {
     if ((g_AreaDrawFlags & AREA_DRAW_CELL_LAYERS) != 0) {
         record = AREA_MAP_BYTES + g_AreaMapBundle.record_list_offset * 4;
         while (*(u32*)record != 0) {
-            g_BundleRecordOpcodes[record[3] & 0x7F](record);
+            CALL_GUEST_AS(BundleOpcodeCallback, g_BundleRecordOpcodes[record[3] & 0x7F])(record);
             record += record[2] * 4;
         }
     }

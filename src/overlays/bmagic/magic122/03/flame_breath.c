@@ -1,7 +1,7 @@
 /* magic122: one source file; the bytes show no boundary inside this image. */
 #include "magic122_03.h"
 
-static Callback s_BMagicFlameBreathBeamStepHandlers[];
+static GuestCallback s_BMagicFlameBreathBeamStepHandlers[];
 
 static void BMagic_FlameBreathBeamDrawTextured(void);
 static void BMagic_FlameBreathStart(void);
@@ -76,7 +76,7 @@ static void BMagic_FlameBreathBeamDrawGlow(void);
 
 /* func_801EEEA0 */
 MATCH static void BMagic_FlameBreathBeamUpdate(void) {
-    SYS_DISPATCH_BYTE(s_BMagicFlameBreathBeamStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(s_BMagicFlameBreathBeamStepHandlers, SELF(PartyMember)->header.step);
     if (g_BattleEffectBattler->param.timer != 0xFF) {
         if (SELF(PartyMember)->header.step != 0) {
             BMagic_FlameBreathBeamDrawGlow();
@@ -344,9 +344,10 @@ MATCH static void BMagic_FlameBreathBeamDrawGlow(void) {
 }
 
 /* D_801F02CC */
-Callback g_BMagicEffectModeHandlers[1] = {BMagic_FlameBreathBeamUpdate};
+GuestCallback g_BMagicEffectModeHandlers[1] = {GUEST_CELL(BMagic_FlameBreathBeamUpdate)};
 
 /* D_801F02D0 */
-static Callback s_BMagicFlameBreathBeamStepHandlers[5] = {BMagic_FlameBreathBeamAim, BMagic_FlameBreathBeamWiden,
-                                                          Effect_CountUpTimerCallSelector, Effect_HoldBreathStream,
-                                                          Effect_FadeBreathStream};
+static GuestCallback s_BMagicFlameBreathBeamStepHandlers[5] = {
+    GUEST_CELL(BMagic_FlameBreathBeamAim), GUEST_CELL(BMagic_FlameBreathBeamWiden),
+    GUEST_CELL(Effect_CountUpTimerCallSelector), GUEST_CELL(Effect_HoldBreathStream),
+    GUEST_CELL(Effect_FadeBreathStream)};

@@ -24,7 +24,9 @@ BMagic_LeechPowerProjectLine = { addr = 0x801EFE14, type = "func", source = "Pro
 BMagic_LeechPowerMatrix = { addr = 0x801EFEB8, type = "func", source = "Sets the GTE model matrix for Leech Power orbs with optional roll." }
 BMagic_LeechPowerOrbTask = { addr = 0x801EFF84, type = "func", source = "LeechPower effect routine: orb task. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_LeechPowerWaitOwner = { addr = 0x801F00A0, type = "func", source = "Waits for the owner effect's ticker to be 1, then advances in magic078 (Leech Power)." }
+Effect_PlayCueAtTick = { addr = 0x801F00EC, type = "func" }
 Effect_ApproachTarget = { addr = 0x801F014C, type = "func", source = "Moves toward the battle effect target and raises z, advancing the step when arrival is reached." }
+Effect_PlayCueOnTimeout = { addr = 0x801F01D0, type = "func" }
 BMagic_LeechPowerOrbMerge = { addr = 0x801F0230, type = "func", source = "LeechPower effect routine: orb merge. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_LeechPowerOrbEnd = { addr = 0x801F02B4, type = "func", source = "LeechPower effect routine: orb end. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_LeechPowerOrbDrawRings = { addr = 0x801F02FC, type = "func", source = "LeechPower effect routine: orb draw rings. Role read from the body, with the port's routine at the same address as evidence." }

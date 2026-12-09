@@ -14,6 +14,7 @@ BMagic_FrostBreathSlotUpdate = { addr = 0x801EF108, type = "func", source = "dis
 BMagic_FrostBreathMoteLaunch = { addr = 0x801EF14C, type = "func", source = "FrostBreath effect routine: mote launch. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_FrostBreathMoteFly = { addr = 0x801EF28C, type = "func", source = "FrostBreath effect routine: mote fly. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_FrostBreathMoteFade = { addr = 0x801EF4AC, type = "func", source = "Draws a Frost Breath mote burst while counting down to clear." }
+Effect_ClearEffect = { addr = 0x801EF550, type = "func" }
 BMagic_FrostBreathMoteDrawHex = { addr = 0x801EF584, type = "func", source = "FrostBreath effect routine: mote draw hex. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_FrostBreathMoteDrawRing = { addr = 0x801EF750, type = "func", source = "FrostBreath effect routine: mote draw ring. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_FrostBreathMoteDrawBurst = { addr = 0x801EF9E0, type = "func", source = "FrostBreath effect routine: mote draw burst. Role read from the body, with the port's routine at the same address as evidence." }

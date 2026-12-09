@@ -5,7 +5,7 @@
 /* Runs the jump sub-step the actor's unk_03 selects. */
 /* func_801B73B0 */
 MATCH void Party_JumpUpdate(void) {
-    g_PartyJumpStepHandlers[SELF(Actor)->vars[0]]();
+    CALL_GUEST(g_PartyJumpStepHandlers[SELF(Actor)->vars[0]])();
 }
 
 /* func_801B73F4 */

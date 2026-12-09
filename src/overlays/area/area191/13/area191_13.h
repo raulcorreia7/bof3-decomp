@@ -12,11 +12,11 @@
 /* The scratchpad work row. */
 /* The state dispatch table in the trailing payload. */
 /* D_801F3C54 */
-extern Callback g_AreaDesertCampTintModeHandlers[];
+extern GuestCallback g_AreaDesertCampTintModeHandlers[];
 /* The selection record and its two step tables. */
-extern u8       D_801F41D0[];
-extern u8       D_801F41D1[];
-extern Callback D_801F41DC[];
+extern u8            D_801F41D0[];
+extern u8            D_801F41D1[];
+extern GuestCallback D_801F41DC[];
 
 /* Area_CampTalkMessage: the table of character ids has five entries; each message table
  * holds a row of nine entries per character, one per area column 0 to 8. */

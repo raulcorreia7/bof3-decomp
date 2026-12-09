@@ -6,7 +6,7 @@ static void Area_DrawEntryCellQuads(s32 sample_ground);
 
 /* func_801F2C5C */
 MATCH static void Area_RunStep(void) {
-    SYS_DISPATCH_BYTE(D_801F3F5C, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE_CELL(D_801F3F5C, SELF(Actor)->header.step);
 }
 
 /* func_801F2CA0 */

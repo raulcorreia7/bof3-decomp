@@ -2,18 +2,19 @@
 
 void func_80117004(void);
 
-Callback D_801F4ED4[6] = {Area_MyriaStationTilesStart,
-                          Area_MyriaStationTilesWait,
-                          Area_MyriaStationTilesStep,
-                          Area_MyriaStationTilesSet,
-                          func_801F2EF0,
-                          func_801F2FA8};
+GuestCallback D_801F4ED4[6] = {GUEST_CELL(Area_MyriaStationTilesStart),
+                               GUEST_CELL(Area_MyriaStationTilesWait),
+                               GUEST_CELL(Area_MyriaStationTilesStep),
+                               GUEST_CELL(Area_MyriaStationTilesSet),
+                               GUEST_CELL(func_801F2EF0),
+                               GUEST_CELL(func_801F2FA8)};
 
 u8 D_801F4EEC[8] = {0, 144, 96, 144, 192, 144, 96, 144};
 
-Callback D_801F4EF4[8] = {Area_MyriaStationDoorStart,  Area_MyriaStationDoorWait,      Area_MyriaStationDoorSlideOut,
-                          Area_MyriaStationDoorHold,   Area_MyriaStationDoorSlideWide, Area_MyriaStationDoorLift,
-                          Area_MyriaStationDoorReopen, Area_MyriaStationDoorClose};
+GuestCallback D_801F4EF4[8] = {GUEST_CELL(Area_MyriaStationDoorStart),     GUEST_CELL(Area_MyriaStationDoorWait),
+                               GUEST_CELL(Area_MyriaStationDoorSlideOut),  GUEST_CELL(Area_MyriaStationDoorHold),
+                               GUEST_CELL(Area_MyriaStationDoorSlideWide), GUEST_CELL(Area_MyriaStationDoorLift),
+                               GUEST_CELL(Area_MyriaStationDoorReopen),    GUEST_CELL(Area_MyriaStationDoorClose)};
 
 AreaPart D_801F4F14[49] = {
     {44, 113, {{0, 0, 5}, {1, 0, 6}, {0, 2, 5}, {1, 2, 6}}, {0, 0}, 0x1580012Au},
@@ -74,8 +75,9 @@ u8 D_801F52E8[4][2] = {
     {0,  0 }
 };
 
-Callback D_801F52F0[5] = {Area_MyriaStationPanelPlace, Area_MyriaStationPanelWaitNear, Area_MyriaStationPanelOpen,
-                          func_801F3E4C, Area_MyriaStationPanelClose};
+GuestCallback D_801F52F0[5] = {GUEST_CELL(Area_MyriaStationPanelPlace), GUEST_CELL(Area_MyriaStationPanelWaitNear),
+                               GUEST_CELL(Area_MyriaStationPanelOpen), GUEST_CELL(func_801F3E4C),
+                               GUEST_CELL(Area_MyriaStationPanelClose)};
 
 Cell2 D_801F5304[2] = {
     {48, 96},
@@ -104,8 +106,9 @@ u32 D_801F5358[2][2][3] = {
      },
 };
 
-Callback D_801F5388[5] = {func_801F4298, Area_MyriaStationGateWaitNear, Area_SlideScreenX, func_801F44B4,
-                          Area_SlideScreenDown16};
+GuestCallback D_801F5388[5] = {GUEST_CELL(func_801F4298), GUEST_CELL(Area_MyriaStationGateWaitNear),
+                               GUEST_CELL(Area_SlideScreenX), GUEST_CELL(func_801F44B4),
+                               GUEST_CELL(Area_SlideScreenDown16)};
 
 u8 D_801F539C[4] = {1, 255, 0, 0};
 
@@ -253,9 +256,10 @@ AreaDefRow D_801F5894[1] = {
 u8 g_AreaRoutePoints[24] = {0,  0, 192, 255, 224, 255, 176, 255, 96, 0, 224, 255,
                             80, 0, 96,  0,   224, 255, 0,   0,   96, 0, 224, 255};
 
-Callback g_AreaAreaScripts[7] = {Area_SetSceneMode1, UI_MessageShowParty, Area_MyriaStationShowPartyMessage,
-                                 func_801F4A4C,      Area_SkipIfGarr,     func_801F4ADC,
-                                 func_801F4BB0};
+GuestCallback g_AreaAreaScripts[7] = {
+    GUEST_CELL(Area_SetSceneMode1), GUEST_CELL(UI_MessageShowParty), GUEST_CELL(Area_MyriaStationShowPartyMessage),
+    GUEST_CELL(func_801F4A4C),      GUEST_CELL(Area_SkipIfGarr),     GUEST_CELL(func_801F4ADC),
+    GUEST_CELL(func_801F4BB0)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,

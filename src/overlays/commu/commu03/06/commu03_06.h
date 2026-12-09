@@ -15,23 +15,23 @@
 /* g_FairyRooms + 3: the selected room's cue count. */
 
 /* D_801D18C8 */
-extern Callback g_Commu03StepHandlers[COMMU03_STEP_COUNT];
+extern GuestCallback g_Commu03StepHandlers[COMMU03_STEP_COUNT];
 /* D_801D18D4 */
-extern Callback g_Commu03Step0StepHandlers[COMMU03_STEP0_COUNT];
+extern GuestCallback g_Commu03Step0StepHandlers[COMMU03_STEP0_COUNT];
 /* D_801D18DC */
-extern Callback g_Commu03Step1StepHandlers[COMMU03_STEP1_COUNT];
+extern GuestCallback g_Commu03Step1StepHandlers[COMMU03_STEP1_COUNT];
 /* D_801D18E4 */
-extern Callback g_Commu03Step2StepHandlers[COMMU03_STEP2_COUNT];
-extern u8       D_801D18F4[];
-extern u8       D_801D18F8[];
-extern u8       D_801D18FC[];
-extern u8*      D_801D1904;
-extern u8*      D_801D1908;
-extern u8*      D_801D190C;
-extern u8       D_801D1918[];
-extern s16      D_801D1940;
-extern u8       D_801D1944;
-extern u8       D_801D1948;
+extern GuestCallback g_Commu03Step2StepHandlers[COMMU03_STEP2_COUNT];
+extern u8            D_801D18F4[];
+extern u8            D_801D18F8[];
+extern u8            D_801D18FC[];
+extern u8*           D_801D1904;
+extern u8*           D_801D1908;
+extern u8*           D_801D190C;
+extern u8            D_801D1918[];
+extern s16           D_801D1940;
+extern u8            D_801D1944;
+extern u8            D_801D1948;
 
 /* func_801D0C80 */
 void Fairy_RunMusicRoomOpen(void);

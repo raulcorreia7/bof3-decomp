@@ -186,9 +186,10 @@ u8 g_AreaCameraScript3[12] = {13, 12, 0, 20, 0, 131, 160, 6, 239, 0, 0, 0};
 
 u8* g_AreaCameraScripts[4] = {g_AreaCameraScript0, g_AreaCameraScript1, g_AreaCameraScript2, g_AreaCameraScript3};
 
-Callback g_AreaAreaScripts[9] = {Area_PanSouthSlow,       Area_PanNorthSlow,       Area_PanSouthFast,
-                                 Area_PanNorthFast,       Area_LockVillageExits,   Area_StopSequence,
-                                 Area_SubCameraOffsetY10, Area_AddCameraOffsetY10, Area_ResetCameraOffsetY};
+GuestCallback g_AreaAreaScripts[9] = {
+    GUEST_CELL(Area_PanSouthSlow),       GUEST_CELL(Area_PanNorthSlow),       GUEST_CELL(Area_PanSouthFast),
+    GUEST_CELL(Area_PanNorthFast),       GUEST_CELL(Area_LockVillageExits),   GUEST_CELL(Area_StopSequence),
+    GUEST_CELL(Area_SubCameraOffsetY10), GUEST_CELL(Area_AddCameraOffsetY10), GUEST_CELL(Area_ResetCameraOffsetY)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

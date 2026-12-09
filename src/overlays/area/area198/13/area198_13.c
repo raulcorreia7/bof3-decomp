@@ -10,7 +10,7 @@ static void Area_MyriaFightFadePalette(s32 scale);
 
 /* func_801F2C04 */
 MATCH static void Area_MyriaFightFadeUpdate(void) {
-    SYS_DISPATCH_BYTE(g_AreaMyriaFightFadeStepHandlers, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE_CELL(g_AreaMyriaFightFadeStepHandlers, SELF(Actor)->header.step);
 }
 
 /* func_801F2C48 */
@@ -338,8 +338,8 @@ MATCH static void func_801F3B98(void) {
 #include "shared/Area_RoundSpriteCoordinate.inc.c"
 
 /* D_801F3DFC */
-Callback g_AreaMyriaFightFadeStepHandlers[3] = {Area_MyriaFightFadeStart, Area_MyriaFightFadeWait,
-                                                Area_MyriaFightFadeIn};
+GuestCallback g_AreaMyriaFightFadeStepHandlers[3] = {
+    GUEST_CELL(Area_MyriaFightFadeStart), GUEST_CELL(Area_MyriaFightFadeWait), GUEST_CELL(Area_MyriaFightFadeIn)};
 
 u8 g_AreaExits[12] = {9, 8, 23, 0, 0, 74, 128, 65, 0, 1, 7, 0};
 
@@ -439,18 +439,18 @@ u8* g_AreaScripts14[11] = {g_AreaScript14_0, g_AreaScript14_1, g_AreaScript14_2,
                            g_AreaScript14_4, g_AreaScript14_5, g_AreaScript14_6, g_AreaScript14_7,
                            g_AreaScript14_8, g_AreaScript14_9, g_AreaScript14_10};
 
-Callback g_AreaAreaScripts[12] = {Area_StartPaletteAnimation,
-                                  Area_ActorBeginScript,
-                                  Area_ActorBeginScriptAtStart,
-                                  Area_ActorFreePalette,
-                                  func_801F2FFC,
-                                  func_801F319C,
-                                  func_801F3388,
-                                  func_801F3528,
-                                  Area_PaletteFreeOnChange,
-                                  func_801F3600,
-                                  func_801F3854,
-                                  Area_StartPaletteAnimation_801F39B4};
+GuestCallback g_AreaAreaScripts[12] = {GUEST_CELL(Area_StartPaletteAnimation),
+                                       GUEST_CELL(Area_ActorBeginScript),
+                                       GUEST_CELL(Area_ActorBeginScriptAtStart),
+                                       GUEST_CELL(Area_ActorFreePalette),
+                                       GUEST_CELL(func_801F2FFC),
+                                       GUEST_CELL(func_801F319C),
+                                       GUEST_CELL(func_801F3388),
+                                       GUEST_CELL(func_801F3528),
+                                       GUEST_CELL(Area_PaletteFreeOnChange),
+                                       GUEST_CELL(func_801F3600),
+                                       GUEST_CELL(func_801F3854),
+                                       GUEST_CELL(Area_StartPaletteAnimation_801F39B4)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,
@@ -499,4 +499,4 @@ SpriteOffset D_801F43D4[3] = {
 };
 
 /* D_801F43EC */
-Callback g_AreaModeHandlers[2] = {func_801F3A68, func_801F3B98};
+GuestCallback g_AreaModeHandlers[2] = {GUEST_CELL(func_801F3A68), GUEST_CELL(func_801F3B98)};

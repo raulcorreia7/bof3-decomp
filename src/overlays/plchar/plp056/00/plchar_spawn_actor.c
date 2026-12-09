@@ -7,7 +7,7 @@
 
 /* func_801CF12C */
 MATCH void PlChar_UpdateMomoRouteMode(void) {
-    SYS_DISPATCH_TASK(g_PlCharMomoRouteStepHandlers, step, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_PlCharMomoRouteStepHandlers, step, g_Self);
 }
 
 #include "overlays/plchar/shared/PlChar_StartTurn.inc.c"

@@ -26,9 +26,9 @@ MATCH void Battle_UpdateEnemies(void) {
                 if (enemy->header.mode != BATTLE_ENEMY_MODE_INIT) {
                     enemy->script_handler(BOSS_SCRIPT_TICK);
                 }
-                D_801EB298[g_BattleCurrentEnemy->voice_bank_offset]();
+                CALL_GUEST(D_801EB298[g_BattleCurrentEnemy->voice_bank_offset])();
             } else {
-                g_BattleUpdateEnemiesHandlers[enemy->voice_bank_offset]();
+                CALL_GUEST(g_BattleUpdateEnemiesHandlers[enemy->voice_bank_offset])();
             }
         }
     }
@@ -428,7 +428,7 @@ MATCH u8 Battle_IsEnemyBlockedOnce(void) {
 
 /* func_801E31C8 */
 MATCH void Battle_DispatchEnemyMode(void) {
-    g_BattleEnemyModeHandlers[SELF(PartyMember)->header.mode]();
+    CALL_GUEST(g_BattleEnemyModeHandlers[SELF(PartyMember)->header.mode])();
 }
 
 /* func_801E320C */
@@ -444,12 +444,12 @@ MATCH void Battle_EnemyModeInit(void) {
 
 /* func_801E32AC */
 MATCH void Battle_EnemyRunEntrance(void) {
-    g_BattleEnemyEntranceStepHandlers[SELF(PartyMember)->header.step]();
+    CALL_GUEST(g_BattleEnemyEntranceStepHandlers[SELF(PartyMember)->header.step])();
 }
 
 /* func_801E32F0 */
 MATCH void Battle_EnemyRunAppear(void) {
-    g_BattleEnemyAppearStepHandlers[SELF(PartyMember)->sub.sub_step]();
+    CALL_GUEST(g_BattleEnemyAppearStepHandlers[SELF(PartyMember)->sub.sub_step])();
 }
 
 /* clears local work flag 0x40, selects enemy mode 0, then resets the
@@ -495,7 +495,7 @@ MATCH void Battle_EnemyGrowIn(void) {
 
 /* func_801E3438 */
 MATCH void Battle_EnemyRunEntryStep(void) {
-    g_BattleEnemyEntryMoveStepHandlers[SELF(PartyMember)->sub.sub_step]();
+    CALL_GUEST(g_BattleEnemyEntryMoveStepHandlers[SELF(PartyMember)->sub.sub_step])();
 }
 
 /* func_801E347C */
@@ -582,7 +582,7 @@ MATCH void Battle_EnemyRequestStance(void) {
 MATCH void Battle_EnemyUpdateIdle(void) {
     PartyMember* work;
 
-    g_BattleEnemyMode3StepHandlers[SELF(PartyMember)->header.step]();
+    CALL_GUEST(g_BattleEnemyMode3StepHandlers[SELF(PartyMember)->header.step])();
     if (g_BattleCurrentEnemy->status & STATUS_CONFUSED) {
         if (g_BattleCurrentEnemy->turn.damage_flags.value & BATTLER_DAMAGE_UNK_11) {
             if (++g_BattleEffects[SELF(PartyMember)->slot].arg.sway >= 12) {
@@ -655,7 +655,7 @@ MATCH void Battle_EnemyModeStartAction(void) {
 
 /* func_801E3A00 */
 MATCH void Battle_EnemyUpdateStrike(void) {
-    g_BattleEnemyStrikeStepHandlers[SELF(PartyMember)->header.step]();
+    CALL_GUEST(g_BattleEnemyStrikeStepHandlers[SELF(PartyMember)->header.step])();
 }
 
 /* func_801E3A44 */
@@ -689,7 +689,7 @@ MATCH void Battle_EnemyEndStrike(void) {
 
 /* func_801E3B68 */
 MATCH void Battle_EnemyUpdateHit(void) {
-    g_BattleEnemyHitStepHandlers[SELF(PartyMember)->header.step]();
+    CALL_GUEST(g_BattleEnemyHitStepHandlers[SELF(PartyMember)->header.step])();
 }
 
 /* func_801E3BAC */
@@ -700,7 +700,7 @@ MATCH void Battle_EnemyEnterStep1(void) {
 
 /* func_801E3BD0 */
 MATCH void Battle_EnemyUpdateDamage(void) {
-    g_BattleEnemyDamageStepHandlers[SELF(PartyMember)->sub.sub_step]();
+    CALL_GUEST(g_BattleEnemyDamageStepHandlers[SELF(PartyMember)->sub.sub_step])();
 }
 
 /* FAKE: a second symbol forces the separate %hi/%lo load retail has. */
@@ -890,7 +890,7 @@ MATCH static u8 Battle_CanEnemyReprisal(void) {
 
 /* func_801E4490 */
 MATCH void Battle_EnemyUpdateRecoil(void) {
-    g_BattleEnemyRecoilStepHandlers[SELF(PartyMember)->sub.sub_step]();
+    CALL_GUEST(g_BattleEnemyRecoilStepHandlers[SELF(PartyMember)->sub.sub_step])();
 }
 
 /* clears the current enemy's deferred halfword, resets the local work point pair, runs the mirror helper,
@@ -955,7 +955,7 @@ MATCH void Battle_EnemyRecoilWaitAnim(void) {
 
 /* func_801E4760 */
 MATCH void Battle_EnemyRunDefeat(void) {
-    g_BattleEnemyDefeatStepHandlers[SELF(PartyMember)->sub.sub_step]();
+    CALL_GUEST(g_BattleEnemyDefeatStepHandlers[SELF(PartyMember)->sub.sub_step])();
 }
 
 /* func_801E47A4 */
@@ -1026,7 +1026,7 @@ MATCH void Battle_EnemyShrinkDefeat(void) {
 
 /* func_801E4928 */
 MATCH void Battle_EnemyRunHPChange(void) {
-    g_BattleEnemyHPChangeStepHandlers[SELF(PartyMember)->sub.sub_step]();
+    CALL_GUEST(g_BattleEnemyHPChangeStepHandlers[SELF(PartyMember)->sub.sub_step])();
 }
 
 /* func_801E496C */
@@ -1071,7 +1071,7 @@ MATCH void Battle_EnemyEndHPChange(void) {
 
 /* func_801E4AE8 */
 MATCH void Battle_EnemyUpdateCast(void) {
-    g_BattleEnemyCastStepHandlers[SELF(PartyMember)->header.step]();
+    CALL_GUEST(g_BattleEnemyCastStepHandlers[SELF(PartyMember)->header.step])();
 }
 
 /* func_801E4B2C */
@@ -1138,7 +1138,7 @@ MATCH void Battle_EnemyAdvanceMode(void) {
 
 /* func_801E4D8C */
 MATCH void Battle_EnemyUpdateAction(void) {
-    g_BattleEnemyActionStepHandlers[SELF(PartyMember)->header.step]();
+    CALL_GUEST(g_BattleEnemyActionStepHandlers[SELF(PartyMember)->header.step])();
     Battle_EnemyResetWhenEffectPlaying();
 }
 
@@ -1193,7 +1193,7 @@ MATCH static void Battle_EnemyResetWhenEffectPlaying(void) {
 
 /* func_801E4F64 */
 MATCH void Battle_EnemyRunEscapeStep(void) {
-    g_BattleEnemyEscapeStepHandlers[SELF(PartyMember)->header.step]();
+    CALL_GUEST(g_BattleEnemyEscapeStepHandlers[SELF(PartyMember)->header.step])();
 }
 
 /* func_801E4FA8 */

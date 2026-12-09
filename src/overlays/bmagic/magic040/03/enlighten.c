@@ -233,4 +233,5 @@ static const BMagicEnlightenRaysStepHandlers s_BMagicEnlightenRayStepHandlers = 
 };
 
 /* D_801EFC6C */
-Callback g_BMagicEffectModeHandlers[2] = {BMagic_EnlightenRaysUpdate, BMagic_EnlightenRingUpdate};
+GuestCallback g_BMagicEffectModeHandlers[2] = {GUEST_CELL(BMagic_EnlightenRaysUpdate),
+                                               GUEST_CELL(BMagic_EnlightenRingUpdate)};

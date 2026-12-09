@@ -172,7 +172,7 @@ MATCH static s32 BMagic_MolassesActionIndex(void) {
 
 /* func_801EF524 */
 MATCH void BMagic_MolassesFanUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicMolassesFanStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(g_BMagicMolassesFanStepHandlers, SELF(PartyMember)->header.step);
     BMAGIC_DRAW_IF_ALIVE(BMagic_MolassesDrawFan);
 }
 
@@ -222,7 +222,7 @@ MATCH static void BMagic_MolassesDrawFan(void) {
 
 /* func_801EF900 */
 MATCH void BMagic_MolassesWaveUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicMolassesWaveStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(g_BMagicMolassesWaveStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Effect_SetActorMatrix();
         BMagic_MolassesWaveShift();

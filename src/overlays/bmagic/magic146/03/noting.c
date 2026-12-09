@@ -76,7 +76,7 @@ MATCH void BMagic_NotingStart(void) {
 
 /* func_801EF090 */
 MATCH void BMagic_NotingTargetUpdate(void) {
-    SYS_DISPATCH_TASK(g_BMagicNotingTargetStepHandlers, step, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_BMagicNotingTargetStepHandlers, step, g_Self);
 }
 
 /* func_801EF0D4 */
@@ -119,7 +119,7 @@ MATCH void BMagic_NotingTargetStart(void) {
 
 /* func_801EF2FC */
 MATCH static void BMagic_NotingQuadUpdate(void) {
-    SYS_DISPATCH_TASK(g_BMagicNotingQuadModeHandlers, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_BMagicNotingQuadModeHandlers, mode, g_Self);
 }
 
 /* func_801EF340 */

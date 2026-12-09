@@ -74,9 +74,10 @@ AreaDefRow D_801F6750[2] = {
     {{36, 0, 0, 0}, (PanelPiece*)((u8*)func_80117004 + 0x708)},
 };
 
-Callback g_AreaAreaScripts[3] = {Area_SteelBeachUpdateCamera, func_801F2D30, Area_SteelBeachSpawnEffectBA};
+GuestCallback g_AreaAreaScripts[3] = {GUEST_CELL(Area_SteelBeachUpdateCamera), GUEST_CELL(func_801F2D30),
+                                      GUEST_CELL(Area_SteelBeachSpawnEffectBA)};
 
-Callback g_AreaSteps[1] = {UI_MessageClearOnCancel};
+GuestCallback g_AreaSteps[1] = {GUEST_CELL(UI_MessageClearOnCancel)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,
@@ -99,22 +100,23 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaAreaScripts,
                        NULL};
 
-Callback D_801F67B4[2] = {func_801F2C80, Area_SteelBeachCameraApproach};
+GuestCallback D_801F67B4[2] = {GUEST_CELL(func_801F2C80), GUEST_CELL(Area_SteelBeachCameraApproach)};
 
 u16 D_801F67BC[4] = {94, 130, 128, 104};
 
-Callback D_801F67C4[5] = {Area_SceneInitActor, func_801F3104, Area_WidenActor, Area_RequestRestartOnEntryChange,
-                          Area_NarrowActorOrClear};
+GuestCallback D_801F67C4[5] = {GUEST_CELL(Area_SceneInitActor), GUEST_CELL(func_801F3104), GUEST_CELL(Area_WidenActor),
+                               GUEST_CELL(Area_RequestRestartOnEntryChange), GUEST_CELL(Area_NarrowActorOrClear)};
 
 /* D_801F67D8 */
-Callback g_AreaModeHandlers[2] = {Area_ActorNextStep, Area_UpdateHUD};
+GuestCallback g_AreaModeHandlers[2] = {GUEST_CELL(Area_ActorNextStep), GUEST_CELL(Area_UpdateHUD)};
 
 /* D_801F67E0 */
-Callback g_AreaStepHandlers[4] = {Area_SlideScreenLeft, Area_SlideScreenX, Area_Update, Area_SlideHUDBannerLeft};
+GuestCallback g_AreaStepHandlers[4] = {GUEST_CELL(Area_SlideScreenLeft), GUEST_CELL(Area_SlideScreenX),
+                                       GUEST_CELL(Area_Update), GUEST_CELL(Area_SlideHUDBannerLeft)};
 
 /* D_801F67F0 */
-Callback g_AreaSubStepHandlers[4] = {Area_SetScreenBottom, Area_RaiseHUDBanner, Area_CountHUDBannerHold,
-                                     Area_StepHUDBannerDown};
+GuestCallback g_AreaSubStepHandlers[4] = {GUEST_CELL(Area_SetScreenBottom), GUEST_CELL(Area_RaiseHUDBanner),
+                                          GUEST_CELL(Area_CountHUDBannerHold), GUEST_CELL(Area_StepHUDBannerDown)};
 
 u8 D_801F6800[88] = {112, 48, 0,  0,  56, 16, 8,  80,  56, 8,  8,  96,  56, 16, 8,  104, 128, 24,  0,  56, 8,  24,
                      0,   80, 8,  8,  64, 80, 8,  8,   72, 80, 8,  8,   64, 88, 8,  8,   72,  88,  8,  8,  64, 96,
@@ -130,16 +132,18 @@ WorldMapMarker D_801F6858[6] = {
     {4,   18, 0}
 };
 
-Callback D_801F6870[3] = {Area_ActorSpawnFlock, Area_ActorStartFlying, Area_ActorFly};
+GuestCallback D_801F6870[3] = {GUEST_CELL(Area_ActorSpawnFlock), GUEST_CELL(Area_ActorStartFlying),
+                               GUEST_CELL(Area_ActorFly)};
 
 u8 D_801F687C[24] = {0, 0, 0, 224, 0, 224, 0, 0, 0, 0, 0, 32, 0, 32, 0, 0, 0, 0, 0, 1, 1, 0, 1, 1};
 
-Callback D_801F6894[2] = {func_801F4624, Area_StepStreamSetDrawMode};
+GuestCallback D_801F6894[2] = {GUEST_CELL(func_801F4624), GUEST_CELL(Area_StepStreamSetDrawMode)};
 
 /* D_801F689C */
-Callback g_AreaStepGaugeStepHandlers[2] = {(Callback)Area_SteelBeachWalkLeaderByPad, func_801F5324};
+GuestCallback g_AreaStepGaugeStepHandlers[2] = {GUEST_CELL(Area_SteelBeachWalkLeaderByPad), GUEST_CELL(func_801F5324)};
 
-Callback D_801F68A4[4] = {Area_SpawnSpinEffect, Area_EndTurn, Area_UpdateTurn, func_801F6068};
+GuestCallback D_801F68A4[4] = {GUEST_CELL(Area_SpawnSpinEffect), GUEST_CELL(Area_EndTurn), GUEST_CELL(Area_UpdateTurn),
+                               GUEST_CELL(func_801F6068)};
 
 void (*D_801F68B4[1])(void*) = {Area_DrawRisingGroundQuad};
 

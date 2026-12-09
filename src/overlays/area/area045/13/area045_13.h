@@ -20,14 +20,14 @@ extern u8             D_801F531D[]; /* the record-selector byte at +1 */
 extern u8             D_801F532C[]; /* the "Manillo" text at +0x10 */
 /* The spawn step handler table indexed by the record's step byte. */
 /* D_801F5338 */
-extern Callback       g_AreaCellCodeStepHandlers[];
-extern Callback       D_801F534C[];
-extern Callback       D_801F5354[];
-extern Callback       D_801F5364[];
+extern GuestCallback  g_AreaCellCodeStepHandlers[];
+extern GuestCallback  D_801F534C[];
+extern GuestCallback  D_801F5354[];
+extern GuestCallback  D_801F5364[];
 extern u8             D_801F5374[88];
 extern WorldMapMarker D_801F53CC[6];
 /* D_801F53E4 */
-extern Callback       g_AreaModeHandlers[];
+extern GuestCallback  g_AreaModeHandlers[];
 
 /* The steppers that reload the cell after every store select the volatile
  * declaration. */
@@ -40,7 +40,7 @@ extern Callback       g_AreaModeHandlers[];
 /* D_801F53F0 */
 /* The script id and tile-mode byte tables indexed by twice the spawn row. */
 /* D_801F5400 */
-extern Callback D_801F5408[];
+extern GuestCallback D_801F5408[];
 #define AREA_HUD_MASK_TABLE D_801F53CC
 
 /* func_801F40C4 */

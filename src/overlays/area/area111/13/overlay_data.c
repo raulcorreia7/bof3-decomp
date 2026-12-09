@@ -1,10 +1,10 @@
 #include "area111_13.h"
 
 /* D_801F489C */
-Callback g_AreaRelayPlatformSlideStepHandlers[3] ALIGNED(4) = {(Callback)Area_RelayPlatformSlideStart,
-                                                               (Callback)Area_RelayPlatformSlideWaitFlag,
-                                                               (Callback)Area_RelayPlatformSlideMove};
-u8       D_801F48A8[408] ALIGNED(4)                         = {
+GuestCallback g_AreaRelayPlatformSlideStepHandlers[3] ALIGNED(4) = {GUEST_CELL(Area_RelayPlatformSlideStart),
+                                                                    GUEST_CELL(Area_RelayPlatformSlideWaitFlag),
+                                                                    GUEST_CELL(Area_RelayPlatformSlideMove)};
+u8            D_801F48A8[408] ALIGNED(4)                         = {
     0x0F, 0x06, 0x6F, 0x00, 0x00, 0x10, 0x80, 0x5E, 0x01, 0x02, 0x17, 0x00, 0x11, 0x5E, 0x6F, 0x00, 0x00, 0x10, 0x80,
     0x06, 0x01, 0x02, 0x03, 0x00, 0x10, 0x0C, 0x6F, 0x00, 0x00, 0x10, 0x80, 0x69, 0x01, 0x02, 0x17, 0x00, 0x11, 0x69,
     0x6F, 0x00, 0x00, 0x11, 0x80, 0x0C, 0x01, 0x02, 0x03, 0x00, 0x13, 0x06, 0x6F, 0x00, 0x00, 0x1C, 0x80, 0x33, 0x01,
@@ -269,21 +269,21 @@ AreaDefRow g_AreaDefRows[3] = {
     {{0x0C, 0x00, 0x02, 0x80}, (PanelPiece*)(D_801F4B10 + 0xE38)}
 };
 
-u8       D_801F5B40[24] ALIGNED(4) = {0x00, 0x00, 0xF0, 0xFF, 0xA0, 0xFF, 0x00, 0x00, 0x40, 0x00, 0xA0, 0xFF,
-                                      0xC0, 0xFF, 0xE0, 0xFF, 0xA0, 0xFF, 0x40, 0x00, 0xE0, 0xFF, 0xA0, 0xFF};
-Callback D_801F5B58[11] ALIGNED(4) = {(Callback)UI_MessageAnswerSelect,
-                                      (Callback)func_801F33F8,
-                                      (Callback)func_801F3448,
-                                      (Callback)Area_RelayPlatformMarkCell,
-                                      (Callback)Area_RelayPlatformAttachAtLeader,
-                                      (Callback)Area_RelayPlatformSetMemberBit,
-                                      (Callback)Area_RelayPlatformWaitMemberBit,
-                                      (Callback)Area_RelayPlatformPlaceMember,
-                                      (Callback)Area_RelayPlatformAttachAhead,
-                                      (Callback)Area_RelayPlatformSlideAhead,
-                                      (Callback)func_801F3D3C};
+u8            D_801F5B40[24] ALIGNED(4) = {0x00, 0x00, 0xF0, 0xFF, 0xA0, 0xFF, 0x00, 0x00, 0x40, 0x00, 0xA0, 0xFF,
+                                           0xC0, 0xFF, 0xE0, 0xFF, 0xA0, 0xFF, 0x40, 0x00, 0xE0, 0xFF, 0xA0, 0xFF};
+GuestCallback D_801F5B58[11] ALIGNED(4) = {GUEST_CELL(UI_MessageAnswerSelect),
+                                           GUEST_CELL(func_801F33F8),
+                                           GUEST_CELL(func_801F3448),
+                                           GUEST_CELL(Area_RelayPlatformMarkCell),
+                                           GUEST_CELL(Area_RelayPlatformAttachAtLeader),
+                                           GUEST_CELL(Area_RelayPlatformSetMemberBit),
+                                           GUEST_CELL(Area_RelayPlatformWaitMemberBit),
+                                           GUEST_CELL(Area_RelayPlatformPlaceMember),
+                                           GUEST_CELL(Area_RelayPlatformAttachAhead),
+                                           GUEST_CELL(Area_RelayPlatformSlideAhead),
+                                           GUEST_CELL(func_801F3D3C)};
 /* D_801F5B84 */
-AreaLoad g_AreaLoad                = {
+AreaLoad      g_AreaLoad                = {
     D_801F48A8 + 0xE4,
     D_801F4B0C,
     g_AreaDefRows,

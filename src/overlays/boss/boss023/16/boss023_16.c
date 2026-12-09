@@ -8,7 +8,7 @@ static void Boss_EndBattle(void);
 
 /* func_800C1804 */
 MATCH void Boss_RunMode(void) {
-    SYS_DISPATCH_TASK(g_BossModeHandlers, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_BossModeHandlers, mode, g_Self);
 }
 
 /* func_800C1848 */
@@ -54,19 +54,22 @@ MATCH static u8 Boss_RunBattleEvent(u32 mode) {
     return 0;
 }
 
-u8       D_800C1A40[12]         = {0x81, 0x01, 0x82, 0x02, 0x83, 0x03, 0x82, 0x02, 0x81, 0x01, 0x00, 0x00};
-u8       D_800C1A4C[12]         = {0x82, 0x02, 0x83, 0x03, 0x84, 0x04, 0x83, 0x03, 0x82, 0x02, 0x00, 0x00};
-u16      D_800C1A58[4]          = {0x0600, 0xFFFF, 0xFFFF, 0xFFFF};
-u16      D_800C1A60[4]          = {0x0601, 0xFFFF, 0xFFFF, 0xFFFF};
-u16      D_800C1A68[4]          = {0x0602, 0xFFFF, 0xFFFF, 0xFFFF};
-Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript,      Battle_EnemyDoNothing,       Battle_EnemyRequestStance,
-                                   Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
-                                   Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,      Battle_EnemyUpdateAction,
-                                   Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
+u8            D_800C1A40[12]         = {0x81, 0x01, 0x82, 0x02, 0x83, 0x03, 0x82, 0x02, 0x81, 0x01, 0x00, 0x00};
+u8            D_800C1A4C[12]         = {0x82, 0x02, 0x83, 0x03, 0x84, 0x04, 0x83, 0x03, 0x82, 0x02, 0x00, 0x00};
+u16           D_800C1A58[4]          = {0x0600, 0xFFFF, 0xFFFF, 0xFFFF};
+u16           D_800C1A60[4]          = {0x0601, 0xFFFF, 0xFFFF, 0xFFFF};
+u16           D_800C1A68[4]          = {0x0602, 0xFFFF, 0xFFFF, 0xFFFF};
+GuestCallback g_BossModeHandlers[12] = {GUEST_CELL(Boss_InitEnemyScript),        GUEST_CELL(Battle_EnemyDoNothing),
+                                        GUEST_CELL(Battle_EnemyRequestStance),   GUEST_CELL(Battle_EnemyUpdateIdle),
+                                        GUEST_CELL(Battle_EnemyModeStartAction), GUEST_CELL(Battle_EnemyUpdateStrike),
+                                        GUEST_CELL(Battle_EnemyUpdateHit),       GUEST_CELL(Battle_EnemyUpdateCast),
+                                        GUEST_CELL(Battle_EnemyUpdateAction),    GUEST_CELL(Battle_EnemyRunEscapeStep),
+                                        GUEST_CELL(Battle_EnemyDoNothing),       GUEST_CELL(func_801E5288)};
 /* Shared code, placed here for link order. */
 #include "overlays/boss/shared/Boss_ChooseBattleEndingSet3.inc.c"
 
 #include "overlays/boss/shared/Boss_EndBattleSet2.inc.c"
 
 /* D_800C1AA0 */
-Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C1974, Boss_DoNothing_800C197C};
+GuestCallback g_BossEnemyScriptModeHandlers[3] = {GUEST_CELL(Boss_DoNothing), GUEST_CELL(Boss_DoNothing_800C1974),
+                                                  GUEST_CELL(Boss_DoNothing_800C197C)};

@@ -3,12 +3,12 @@
 
 /* func_8009834C */
 MATCH void Battle_UpdateItemCommand(void) {
-    g_BattleItemCommandStepHandlers[g_Battle.ui_step]();
+    CALL_GUEST(g_BattleItemCommandStepHandlers[g_Battle.ui_step])();
 }
 
 /* func_80098388 */
 MATCH static void Battle_UpdateItemCommandMode(void) {
-    g_BattleItemCommandStepHandlers[g_Battle.ui_mode + 10]();
+    CALL_GUEST(g_BattleItemCommandStepHandlers[g_Battle.ui_mode + 10])();
 }
 
 /* func_800983C4 */
@@ -201,7 +201,7 @@ MATCH static void Battle_RouteItemTarget(void) {
 
 /* func_80098B08 */
 MATCH static void Battle_UpdateItemTargetMode(void) {
-    g_BattleItemTargetModeHandlers[g_Battle.ui_mode]();
+    CALL_GUEST(g_BattleItemTargetModeHandlers[g_Battle.ui_mode])();
 }
 
 /* func_80098B44 */
@@ -361,7 +361,7 @@ MATCH static void Battle_CancelItem(void) {
 
 /* func_80099178 */
 MATCH static void Battle_UpdateItemTargetSideMode(void) {
-    g_BattleItemTargetSideModeHandlers[g_Battle.ui_mode]();
+    CALL_GUEST(g_BattleItemTargetSideModeHandlers[g_Battle.ui_mode])();
 }
 
 /* func_800991B4 */
@@ -404,21 +404,26 @@ MATCH static void Battle_ToggleItemTargetSide(void) {
 
 /* func_80099328 */
 MATCH static void Battle_UpdateEquipChoiceMode(void) {
-    g_BattleEquipChoiceModeHandlers[g_Battle.ui_mode]();
+    CALL_GUEST(g_BattleEquipChoiceModeHandlers[g_Battle.ui_mode])();
 }
 
 /* D_800B4428 */
-Callback g_BattleItemCommandStepHandlers[12] = {
-    Battle_UpdateItemCommandMode,  Battle_SelectItem,           Battle_ResetItemSelection,
-    Battle_RouteItemTarget,        Battle_UpdateItemTargetMode, Battle_UpdateItemTargetSideMode,
-    Battle_UpdateEquipChoiceMode,  Battle_RouteEquipItem,       Battle_UpdateEquipItemMode,
-    Battle_UpdateEquipCommandMode, Battle_ShowItemMessage,      Battle_StartItemCommand};
+GuestCallback g_BattleItemCommandStepHandlers[12] = {
+    GUEST_CELL(Battle_UpdateItemCommandMode), GUEST_CELL(Battle_SelectItem),
+    GUEST_CELL(Battle_ResetItemSelection),    GUEST_CELL(Battle_RouteItemTarget),
+    GUEST_CELL(Battle_UpdateItemTargetMode),  GUEST_CELL(Battle_UpdateItemTargetSideMode),
+    GUEST_CELL(Battle_UpdateEquipChoiceMode), GUEST_CELL(Battle_RouteEquipItem),
+    GUEST_CELL(Battle_UpdateEquipItemMode),   GUEST_CELL(Battle_UpdateEquipCommandMode),
+    GUEST_CELL(Battle_ShowItemMessage),       GUEST_CELL(Battle_StartItemCommand)};
 /* D_800B4458 */
-Callback g_BattleItemTargetModeHandlers[5]     = {Battle_StartItemTarget, Battle_SelectItemEnemyTarget,
-                                                  Battle_SelectItemPartyTarget, Battle_ConfirmItem, Battle_CancelItem};
+GuestCallback g_BattleItemTargetModeHandlers[5] = {
+    GUEST_CELL(Battle_StartItemTarget), GUEST_CELL(Battle_SelectItemEnemyTarget),
+    GUEST_CELL(Battle_SelectItemPartyTarget), GUEST_CELL(Battle_ConfirmItem), GUEST_CELL(Battle_CancelItem)};
 /* D_800B446C */
-Callback g_BattleItemTargetSideModeHandlers[4] = {Battle_SetItemTargetSide, Battle_ToggleItemTargetSide,
-                                                  Battle_ConfirmItem, Battle_CancelItem};
+GuestCallback g_BattleItemTargetSideModeHandlers[4] = {GUEST_CELL(Battle_SetItemTargetSide),
+                                                       GUEST_CELL(Battle_ToggleItemTargetSide),
+                                                       GUEST_CELL(Battle_ConfirmItem), GUEST_CELL(Battle_CancelItem)};
 /* D_800B447C */
-Callback g_BattleEquipChoiceModeHandlers[4]    = {Battle_ChooseEquipAction, Battle_SelectEquipSlot,
-                                                  Battle_SelectEquipChoice, Battle_SelectEquipItem};
+GuestCallback g_BattleEquipChoiceModeHandlers[4]    = {
+    GUEST_CELL(Battle_ChooseEquipAction), GUEST_CELL(Battle_SelectEquipSlot), GUEST_CELL(Battle_SelectEquipChoice),
+    GUEST_CELL(Battle_SelectEquipItem)};

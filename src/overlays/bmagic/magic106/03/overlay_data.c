@@ -1,3 +1,3 @@
 #include "magic106_03.h"
 
-void (*D_801EF9C0[1])(void) ALIGNED(4) = {(void (*)(void))BMagic_DeathUpdateStep};
+GuestCallback D_801EF9C0[1] ALIGNED(4) = {GUEST_CELL(BMagic_DeathUpdateStep)};

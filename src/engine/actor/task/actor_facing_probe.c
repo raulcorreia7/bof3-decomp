@@ -5,7 +5,7 @@ static u8 Actor_FacingCheckHit(void);
 
 /* func_8019EAF4 */
 MATCH void Actor_FacingCheckRun(void) {
-    g_ActorFacingCheckModeHandlers[SELF(Actor)->header.mode]();
+    CALL_GUEST(g_ActorFacingCheckModeHandlers[SELF(Actor)->header.mode])();
 }
 
 /* func_8019EB38 */

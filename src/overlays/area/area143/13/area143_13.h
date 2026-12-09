@@ -24,13 +24,13 @@ extern s8 D_801F42E8[][2];
 
 /* The state handler tables the dispatchers index. */
 /* D_801F4308 */
-extern Callback g_AreaModeHandlers[];
+extern GuestCallback g_AreaModeHandlers[];
 
 /* The texture-coordinate base pair the beam's ring band picks by its flag. */
 extern u8                  D_801F4320[][2];
 /* D_801F52FC */
 extern PartyMemberMessages g_PartyMemberMessages[1];
-extern Callback            D_801F5308[];
+extern GuestCallback       D_801F5308[];
 
 /* The battle-step selector the handler tests. */
 /* The frame word the request compares. */

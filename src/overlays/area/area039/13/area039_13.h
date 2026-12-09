@@ -6,7 +6,7 @@
 
 #include "overlays/area/worlds/world01.h"
 
-extern Callback D_801F4C10[];
-extern s8       D_801F4C18[];
+extern GuestCallback D_801F4C10[];
+extern s8            D_801F4C18[];
 
 #endif

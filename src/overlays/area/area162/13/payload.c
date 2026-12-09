@@ -1,8 +1,9 @@
 #include "area/map.h"
 #include "area162_13.h"
 
-Callback D_801F3418[5] = {func_801F2C48, Area_ActorAdvanceWhenPartyNear, Area_SlideScreenOffBottom,
-                          Area_ActorAdvanceWhenPartyAway, Area_SlideScreenUp};
+GuestCallback D_801F3418[5] = {GUEST_CELL(func_801F2C48), GUEST_CELL(Area_ActorAdvanceWhenPartyNear),
+                               GUEST_CELL(Area_SlideScreenOffBottom), GUEST_CELL(Area_ActorAdvanceWhenPartyAway),
+                               GUEST_CELL(Area_SlideScreenUp)};
 
 u8 D_801F342C[8] = {4, 14, 28, 12, 1, 255, 48, 12};
 

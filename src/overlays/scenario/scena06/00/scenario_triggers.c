@@ -202,7 +202,8 @@ MATCH void Scene_InitBeydStats(void) {
 
 /* func_801FD34C */
 MATCH s8 Scene_StepJumpMove(void* entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, u8 flags) {
-    return g_SceneJumpCallbacks[SELF(Actor)->vars[1]](entry, dir_x, dir_y, vz_start, vz_delta, landing_script, flags);
+    return CALL_GUEST_AS(ActorMovementCallback, g_SceneJumpCallbacks[SELF(Actor)->vars[1]])(
+        entry, dir_x, dir_y, vz_start, vz_delta, landing_script, flags);
 }
 
 /* func_801FD3BC */

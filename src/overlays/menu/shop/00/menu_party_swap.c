@@ -12,12 +12,12 @@ static void Menu_PartySwapClearScreen(void);
 
 /* func_801DE188 */
 MATCH void Menu_UpdatePartySwap(void) {
-    SYS_DISPATCH_BYTE(g_PartySwapSubStepHandlers, g_MenuStep.sub_step);
+    SYS_DISPATCH_BYTE_CELL(g_PartySwapSubStepHandlers, g_MenuStep.sub_step);
 }
 
 /* func_801DE1C4 */
 MATCH static void Menu_UpdatePartySwapOpen(void) {
-    SYS_DISPATCH_BYTE(g_PartySwapOpenStepHandlers, g_MenuStep.state);
+    SYS_DISPATCH_BYTE_CELL(g_PartySwapOpenStepHandlers, g_MenuStep.state);
 }
 
 /* func_801DE200 */
@@ -255,7 +255,7 @@ MATCH static void Menu_PickPartyMember(void) {
 
 /* func_801DE850 */
 MATCH static void Menu_UpdatePartySwapReplace(void) {
-    SYS_DISPATCH_BYTE(g_PartySwapReplaceStepHandlers, g_MenuStep.state);
+    SYS_DISPATCH_BYTE_CELL(g_PartySwapReplaceStepHandlers, g_MenuStep.state);
 }
 
 /* func_801DE88C */
@@ -633,16 +633,18 @@ PartySwapCell D_801E5BC8[3][2] = {
 };
 
 /* D_801E5BEC */
-Callback g_PartySwapSubStepHandlers[PARTY_SWAP_STEP_COUNT] = {Menu_UpdatePartySwapOpen, Menu_PartySwapSlideIn,
-                                                              Menu_PickPartyMember, Menu_UpdatePartySwapReplace};
+GuestCallback g_PartySwapSubStepHandlers[PARTY_SWAP_STEP_COUNT] = {
+    GUEST_CELL(Menu_UpdatePartySwapOpen), GUEST_CELL(Menu_PartySwapSlideIn), GUEST_CELL(Menu_PickPartyMember),
+    GUEST_CELL(Menu_UpdatePartySwapReplace)};
 
 /* D_801E5BFC */
-Callback g_PartySwapOpenStepHandlers[PARTY_SWAP_SUB0_COUNT] = {Menu_PartySwapOpenInit, Menu_StartFadeIn,
-                                                               Menu_PartySwapOpenWait};
+GuestCallback g_PartySwapOpenStepHandlers[PARTY_SWAP_SUB0_COUNT] = {
+    GUEST_CELL(Menu_PartySwapOpenInit), GUEST_CELL(Menu_StartFadeIn), GUEST_CELL(Menu_PartySwapOpenWait)};
 
 /* D_801E5C08 */
-Callback g_PartySwapReplaceStepHandlers[PARTY_SWAP_SUB3_COUNT] = {
-    Menu_PartySwapReplaceOpen, Menu_PartySwapReplaceWait, Menu_PartySwapReplaceChoose, Menu_PartySwapReplaceEnd};
+GuestCallback g_PartySwapReplaceStepHandlers[PARTY_SWAP_SUB3_COUNT] = {
+    GUEST_CELL(Menu_PartySwapReplaceOpen), GUEST_CELL(Menu_PartySwapReplaceWait),
+    GUEST_CELL(Menu_PartySwapReplaceChoose), GUEST_CELL(Menu_PartySwapReplaceEnd)};
 
 /* Where the party stands on the boat after the Black Ship, one position per party slot; read by Menu_PartySwapReplaceChoose. */
 /* D_801E5C18 */
@@ -741,63 +743,65 @@ SpriteRunPart g_ShopSkillInkCaptionRight[4] = {
 static u8 s_gap_801E5CE4[4] = {0x12, 0x11, 0x07, 0x00};
 
 /* D_801E5CE8 */
-Callback g_SkillInkSubStepHandlers[SKILL_INK_STEP_COUNT] = {Menu_SkillInkOpen, Menu_SkillInkChooseCommand,
-                                                            Menu_UpdateSkillInkSub2, Menu_UpdateSkillInkSub3,
-                                                            Menu_SkillInkWaitClose};
+GuestCallback g_SkillInkSubStepHandlers[SKILL_INK_STEP_COUNT] = {
+    GUEST_CELL(Menu_SkillInkOpen), GUEST_CELL(Menu_SkillInkChooseCommand), GUEST_CELL(Menu_UpdateSkillInkSub2),
+    GUEST_CELL(Menu_UpdateSkillInkSub3), GUEST_CELL(Menu_SkillInkWaitClose)};
 
 /* D_801E5CFC */
-Callback g_SkillInkSub2StepHandlers[SKILL_INK_SUB2_COUNT] = {Menu_SkillInkSub2Step0, Menu_SkillInkSub2Step1,
-                                                             Menu_SkillInkSub2Step2, Menu_SkillInkSub2Step3,
-                                                             Menu_SkillInkSub2Step4};
+GuestCallback g_SkillInkSub2StepHandlers[SKILL_INK_SUB2_COUNT] = {
+    GUEST_CELL(Menu_SkillInkSub2Step0), GUEST_CELL(Menu_SkillInkSub2Step1), GUEST_CELL(Menu_SkillInkSub2Step2),
+    GUEST_CELL(Menu_SkillInkSub2Step3), GUEST_CELL(Menu_SkillInkSub2Step4)};
 
 /* D_801E5D10 */
-Callback g_SkillInkSub3StepHandlers[SKILL_INK_SUB3_COUNT] = {Menu_SkillInkSub3Step0, Menu_SkillInkSub3Step1,
-                                                             Menu_SkillInkSub3Step2};
+GuestCallback g_SkillInkSub3StepHandlers[SKILL_INK_SUB3_COUNT] = {
+    GUEST_CELL(Menu_SkillInkSub3Step0), GUEST_CELL(Menu_SkillInkSub3Step1), GUEST_CELL(Menu_SkillInkSub3Step2)};
 
 u8 D_801E5D1C[8] = "NOTE";
 u8 D_801E5D24[8] = "SKILL";
 
 /* D_801E5D2C */
-Callback g_AbilityStockCommands[3] = {Menu_PackAbilityStock, Menu_SortAbilityStockByCostDescending,
-                                      Menu_SortAbilityStockByCostAscending};
+GuestCallback g_AbilityStockCommands[3] = {GUEST_CELL(Menu_PackAbilityStock),
+                                           GUEST_CELL(Menu_SortAbilityStockByCostDescending),
+                                           GUEST_CELL(Menu_SortAbilityStockByCostAscending)};
 
 u8 D_801E5D38[] = "Ink";
 
 /* D_801E5D3C */
-Callback g_ShopStep9SubStepHandlers[SHOP_STEP9_COUNT] = {Shop_UpdateStep9Sub0, Shop_UpdateStep9Sub1,
-                                                         Shop_UpdateStep9Sub2};
+GuestCallback g_ShopStep9SubStepHandlers[SHOP_STEP9_COUNT] = {
+    GUEST_CELL(Shop_UpdateStep9Sub0), GUEST_CELL(Shop_UpdateStep9Sub1), GUEST_CELL(Shop_UpdateStep9Sub2)};
 
 /* D_801E5D48 */
-Callback g_ShopStep9Sub0StepHandlers[SHOP_STEP9_SUB0_COUNT] = {Shop_Step9Sub0Step0, Shop_Step9Sub0Step1};
+GuestCallback g_ShopStep9Sub0StepHandlers[SHOP_STEP9_SUB0_COUNT] = {GUEST_CELL(Shop_Step9Sub0Step0),
+                                                                    GUEST_CELL(Shop_Step9Sub0Step1)};
 
 /* D_801E5D50 */
-Callback g_ShopStep9Sub1StepHandlers[SHOP_STEP9_SUB1_COUNT] = {Shop_Step9Sub1Step0, Shop_Step9Sub1Step1,
-                                                               Shop_Step9Sub1Step2};
+GuestCallback g_ShopStep9Sub1StepHandlers[SHOP_STEP9_SUB1_COUNT] = {
+    GUEST_CELL(Shop_Step9Sub1Step0), GUEST_CELL(Shop_Step9Sub1Step1), GUEST_CELL(Shop_Step9Sub1Step2)};
 
 /* D_801E5D5C */
-Callback g_ShopStep9Sub2StepHandlers[SHOP_STEP9_SUB2_COUNT] = {Shop_Step9Sub2Step0, Shop_Step9Sub2Step1,
-                                                               Shop_Step9Sub2Step2};
+GuestCallback g_ShopStep9Sub2StepHandlers[SHOP_STEP9_SUB2_COUNT] = {
+    GUEST_CELL(Shop_Step9Sub2Step0), GUEST_CELL(Shop_Step9Sub2Step1), GUEST_CELL(Shop_Step9Sub2Step2)};
 
 /* clang-format off */
 /* D_801E5D68 */
-Callback g_ShopPanelModeHandlers[SHOP_MODE_COUNT] = {
-    Menu_MessagePanel,
-    Menu_ZennyPanel,
-    Menu_CommandsPanel,
-    UI_CursorDrawPanel,
-    Menu_CursorFramePanel,
-    Menu_EquipStatPanel,
-    Menu_EquipmentPanel,
-    Menu_ItemsPanel,
-    Shop_PanelMode8,
-    Menu_InventoryPanel,
-    Shop_PanelMode10,
-    Shop_AbilityStockPanel,
-    Shop_SkillListPanel,
-    Menu_CharacterPanel,
-    Shop_PanelMode14,
-    Shop_PanelMode15,
-    Shop_CuePanel,
-    Shop_PanelMode17,
-    Shop_SkillInkCountPanel,
+GuestCallback g_ShopPanelModeHandlers[SHOP_MODE_COUNT] = {
+    GUEST_CELL(Menu_MessagePanel),
+    GUEST_CELL(Menu_ZennyPanel),
+    GUEST_CELL(Menu_CommandsPanel),
+    GUEST_CELL(UI_CursorDrawPanel),
+    GUEST_CELL(Menu_CursorFramePanel),
+    GUEST_CELL(Menu_EquipStatPanel),
+    GUEST_CELL(Menu_EquipmentPanel),
+    GUEST_CELL(Menu_ItemsPanel),
+    GUEST_CELL(Shop_PanelMode8),
+    GUEST_CELL(Menu_InventoryPanel),
+    GUEST_CELL(Shop_PanelMode10),
+    GUEST_CELL(Shop_AbilityStockPanel),
+    GUEST_CELL(Shop_SkillListPanel),
+    GUEST_CELL(Menu_CharacterPanel),
+    GUEST_CELL(Shop_PanelMode14),
+    GUEST_CELL(Shop_PanelMode15),
+    GUEST_CELL(Shop_CuePanel),
+    GUEST_CELL(Shop_PanelMode17),
+    GUEST_CELL(Shop_SkillInkCountPanel),
 };

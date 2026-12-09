@@ -1,12 +1,14 @@
 #include "scena15_00.h"
 
 /* D_801FE66C */
-Callback g_SceneFrameHandlers[3] = {Scene_ModeStart, Scene_ModeEnterArea, Scene_ModeRun};
+GuestCallback g_SceneFrameHandlers[3] = {GUEST_CELL(Scene_ModeStart), GUEST_CELL(Scene_ModeEnterArea),
+                                         GUEST_CELL(Scene_ModeRun)};
 
 /* D_801FE678 */
-Callback g_SceneStateHandlers[7] = {Scene_ModeIdle,          Scene_RunDesertGuide,   Scene_RunSampleFight,
-                                    Scene_RunStationVisions, Scene_CharacterSwapRun, Scene_TeepoMyriaFightsRun,
-                                    Scene_RunMyriaBattle};
+GuestCallback g_SceneStateHandlers[7] = {GUEST_CELL(Scene_ModeIdle),         GUEST_CELL(Scene_RunDesertGuide),
+                                         GUEST_CELL(Scene_RunSampleFight),   GUEST_CELL(Scene_RunStationVisions),
+                                         GUEST_CELL(Scene_CharacterSwapRun), GUEST_CELL(Scene_TeepoMyriaFightsRun),
+                                         GUEST_CELL(Scene_RunMyriaBattle)};
 
 /* D_801FE694 */
 u8 g_MyriaActorSpawns[52] = {0x00, 0x03, 0x04, 0x00, 0x03, 0x03, 0x00, 0x32, 0x00, 0x29, 0x04, 0x02, 0x00,

@@ -25,6 +25,6 @@
 
 /* The per-actor 16-byte turn records. */
 
-extern Callback D_801F5750[];
+extern GuestCallback D_801F5750[];
 
 #endif

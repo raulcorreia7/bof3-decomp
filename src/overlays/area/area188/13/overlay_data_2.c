@@ -1,16 +1,16 @@
 #include "area188_13.h"
 
 /* D_801F4E04 */
-Callback g_AreaBlackShipLaunchHandlers[9] ALIGNED(4) = {(Callback)Area_BlackShipLaunchStart,
-                                                        (Callback)Area_BlackShipLaunchGrow,
-                                                        (Callback)Area_BlackShipLaunchHold,
-                                                        (Callback)Area_BlackShipLaunchRise,
-                                                        (Callback)Area_UpdateSpawn,
-                                                        (Callback)Area_BlackShipLaunchSparks,
-                                                        (Callback)Area_BlackShipLaunchFly,
-                                                        (Callback)Area_BlackShipLaunchFlyWait,
-                                                        (Callback)Area_ClearActor};
-u8       D_801F4E28[204] ALIGNED(4)                  = {
+GuestCallback g_AreaBlackShipLaunchHandlers[9] ALIGNED(4) = {GUEST_CELL(Area_BlackShipLaunchStart),
+                                                             GUEST_CELL(Area_BlackShipLaunchGrow),
+                                                             GUEST_CELL(Area_BlackShipLaunchHold),
+                                                             GUEST_CELL(Area_BlackShipLaunchRise),
+                                                             GUEST_CELL(Area_UpdateSpawn),
+                                                             GUEST_CELL(Area_BlackShipLaunchSparks),
+                                                             GUEST_CELL(Area_BlackShipLaunchFly),
+                                                             GUEST_CELL(Area_BlackShipLaunchFlyWait),
+                                                             GUEST_CELL(Area_ClearActor)};
+u8            D_801F4E28[204] ALIGNED(4)                  = {
     0x0C, 0x06, 0xBC, 0x00, 0x80, 0x2C, 0x00, 0x2B, 0x00, 0x02, 0x11, 0x00, 0x2C, 0x2C, 0xBC, 0x00, 0x80, 0x0C, 0x00,
     0x07, 0x00, 0x02, 0x05, 0x00, 0x14, 0x06, 0xBC, 0x00, 0x80, 0x34, 0x00, 0x2B, 0x00, 0x02, 0x11, 0x00, 0x34, 0x2C,
     0xBC, 0x00, 0x80, 0x14, 0x00, 0x07, 0x00, 0x02, 0x05, 0x00, 0x0C, 0x0C, 0xBC, 0x00, 0x80, 0x07, 0x00, 0x3C, 0x00,
@@ -373,23 +373,23 @@ u8  D_801F5FE0[1960] ALIGNED(4) = {
 AreaDefRow g_AreaDefRows[1] = {
     {{0x31, 0x00, 0x02, 0xA0}, (PanelPiece*)D_801F5FE0}
 };
-u8       D_801F6790[20] ALIGNED(4) = {0xC0, 0xFF, 0x60, 0x00, 0xDF, 0xFF, 0x60, 0x00, 0x60, 0x00,
-                                      0xDF, 0xFF, 0x00, 0x00, 0xA0, 0xFF, 0xDF, 0xFF, 0x00, 0x00};
-Callback D_801F67A4[14] ALIGNED(4) = {(Callback)Area_AnswerStartEvent,
-                                      (Callback)Area_AnswerStartEvent_801F4670,
-                                      (Callback)func_801F46CC,
-                                      (Callback)func_801F477C,
-                                      (Callback)Area_ActorWalkWhileWithinLimit,
-                                      (Callback)Area_AddCameraOffsetY2,
-                                      (Callback)Area_SubCameraOffsetY2,
-                                      (Callback)Area_ResetCameraOffsetY,
-                                      (Callback)Area_SetCellCodes,
-                                      (Callback)Area_SetCellCodes_801F49A4,
-                                      (Callback)Area_SetCellCodes_801F49FC,
-                                      (Callback)Area_SetCellCodes_801F4A54,
-                                      (Callback)Area_ClearCellCodes,
-                                      (Callback)Area_BlackShipSpawnLaunch};
-u8       D_801F67DC[88] ALIGNED(4) = {
+u8            D_801F6790[20] ALIGNED(4) = {0xC0, 0xFF, 0x60, 0x00, 0xDF, 0xFF, 0x60, 0x00, 0x60, 0x00,
+                                           0xDF, 0xFF, 0x00, 0x00, 0xA0, 0xFF, 0xDF, 0xFF, 0x00, 0x00};
+GuestCallback D_801F67A4[14] ALIGNED(4) = {GUEST_CELL(Area_AnswerStartEvent),
+                                           GUEST_CELL(Area_AnswerStartEvent_801F4670),
+                                           GUEST_CELL(func_801F46CC),
+                                           GUEST_CELL(func_801F477C),
+                                           GUEST_CELL(Area_ActorWalkWhileWithinLimit),
+                                           GUEST_CELL(Area_AddCameraOffsetY2),
+                                           GUEST_CELL(Area_SubCameraOffsetY2),
+                                           GUEST_CELL(Area_ResetCameraOffsetY),
+                                           GUEST_CELL(Area_SetCellCodes),
+                                           GUEST_CELL(Area_SetCellCodes_801F49A4),
+                                           GUEST_CELL(Area_SetCellCodes_801F49FC),
+                                           GUEST_CELL(Area_SetCellCodes_801F4A54),
+                                           GUEST_CELL(Area_ClearCellCodes),
+                                           GUEST_CELL(Area_BlackShipSpawnLaunch)};
+u8            D_801F67DC[88] ALIGNED(4) = {
     0xD0, 0x00, 0xFF, 0xFF, 0xD0, 0x08, 0x80, 0x0C, 0xFF, 0x00, 0x00, 0x00, 0xD0, 0x00, 0x00, 0x21, 0xFF, 0x00,
     0x00, 0x00, 0xD0, 0x00, 0xFF, 0xFF, 0xD0, 0x08, 0x80, 0x0D, 0xFF, 0x00, 0x00, 0x00, 0xF4, 0x0B, 0xF6, 0x02,
     0xF6, 0x07, 0xF6, 0x04, 0xF6, 0x06, 0xD0, 0x00, 0x00, 0x19, 0xF8, 0xF6, 0x08, 0xF6, 0x05, 0xD0, 0x00, 0x00,

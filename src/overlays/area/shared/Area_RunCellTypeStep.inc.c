@@ -25,4 +25,4 @@
     } else {                                                                                                        \
         SELF(Actor)->param.value = 0;                                                                               \
     }                                                                                                               \
-    HANDLERS[SELF(Actor)->header.mode]();
+    CALL_GUEST(HANDLERS[SELF(Actor)->header.mode])();

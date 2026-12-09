@@ -635,7 +635,7 @@ MATCH static void BMagic_WeretigerImageEnd(void) {
 
 /* func_801F0D64 */
 MATCH static void BMagic_DispatchEffectStep(void) {
-    SYS_DISPATCH_TASK(g_BMagicEffectModeHandlers, step, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_BMagicEffectModeHandlers, step, g_Self);
 }
 
 /* Shared code, placed here for link order. */

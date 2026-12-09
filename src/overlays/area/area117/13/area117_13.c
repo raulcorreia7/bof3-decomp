@@ -6,7 +6,7 @@ static void Area_FactoryEntranceDrawGate(void);
 
 /* func_801F2C1C */
 MATCH static void Area_FactoryEntranceGateUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F4624, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE_CELL(D_801F4624, SELF(Actor)->header.step);
 }
 
 /* func_801F2C60 */
@@ -117,7 +117,7 @@ MATCH static void Area_FactoryEntranceDrawGate(void) {
 
 /* func_801F33B4 */
 MATCH static void Area_FactoryEntrancePanelUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F4644, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE_CELL(D_801F4644, SELF(Actor)->header.step);
 }
 
 /* func_801F33F8 */
@@ -336,14 +336,16 @@ MATCH s32 func_801F4534(s32 x, s32 y) {
     AREA_TOGGLE_TRIGGER_SWITCH(x, y, D_801F55F0, D_801F55F1, D_801F55F2, D_801F55F3);
 }
 
-Callback D_801F4624[6] = {Area_FactoryEntranceGateStart,    Area_FactoryEntranceGateWait,
-                          Area_FactoryEntranceGateSlideOut, Area_FactoryEntranceGateOpen,
-                          Area_FactoryEntranceGateRaise,    Area_FactoryEntranceGateClosed};
+GuestCallback D_801F4624[6] = {
+    GUEST_CELL(Area_FactoryEntranceGateStart),    GUEST_CELL(Area_FactoryEntranceGateWait),
+    GUEST_CELL(Area_FactoryEntranceGateSlideOut), GUEST_CELL(Area_FactoryEntranceGateOpen),
+    GUEST_CELL(Area_FactoryEntranceGateRaise),    GUEST_CELL(Area_FactoryEntranceGateClosed)};
 
 u8 D_801F463C[8] = {0, 12, 13, 15, 12, 13, 15, 17};
 
-Callback D_801F4644[5] = {Area_FactoryEntrancePanelStart, Area_FactoryEntrancePanelShown, Area_FactoryEntrancePanelFall,
-                          Area_FactoryEntrancePanelHidden, Area_FactoryEntrancePanelRise};
+GuestCallback D_801F4644[5] = {GUEST_CELL(Area_FactoryEntrancePanelStart), GUEST_CELL(Area_FactoryEntrancePanelShown),
+                               GUEST_CELL(Area_FactoryEntrancePanelFall), GUEST_CELL(Area_FactoryEntrancePanelHidden),
+                               GUEST_CELL(Area_FactoryEntrancePanelRise)};
 
 u8 D_801F4658[44] = {84, 46, 84, 43, 81, 48, 81, 41, 0, 0, 40, 0, 40, 48, 28, 38, 38, 0,  0,  0, 0, 0,
                      40, 0,  38, 38, 18, 38, 38, 0,  0, 0, 0,  0, 40, 0,  38, 38, 18, 38, 38, 0, 0, 0};
@@ -689,10 +691,11 @@ AreaDefRow g_AreaDefRows[1] = {
     {{28, 0, 1, 128}, g_AreaDefTarget0}
 };
 
-Callback g_AreaAreaScripts[4] = {Area_ClaimPartySlot2Type3, Area_ClaimPartySlot2Type4, Area_ClaimPartySlot2Type5,
-                                 Area_ClaimPartySlot2Type2};
+GuestCallback g_AreaAreaScripts[4] = {GUEST_CELL(Area_ClaimPartySlot2Type3), GUEST_CELL(Area_ClaimPartySlot2Type4),
+                                      GUEST_CELL(Area_ClaimPartySlot2Type5), GUEST_CELL(Area_ClaimPartySlot2Type2)};
 
-Callback g_AreaSteps[4] = {UI_MessageClearRequest, Area_AnswerPickMessageScript, func_801F4048, UI_MessageClear};
+GuestCallback g_AreaSteps[4] = {GUEST_CELL(UI_MessageClearRequest), GUEST_CELL(Area_AnswerPickMessageScript),
+                                GUEST_CELL(func_801F4048), GUEST_CELL(UI_MessageClear)};
 
 u8 D_801F558C[8] = {38, 25, 39, 36, 1, 133, 0, 0};
 

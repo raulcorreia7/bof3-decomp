@@ -339,7 +339,8 @@ MATCH static bool Area_IsMemberNearBoxes(void) {
 #include "overlays/area/shared/Area_DrawLightPillar.inc.c"
 
 /* D_801F41F8 */
-Callback g_AreaStepHandlers[5] = {func_801F2C5C, func_801F2DA0, func_801F2E14, func_801F2DA0, func_801F2D18};
+GuestCallback g_AreaStepHandlers[5] = {GUEST_CELL(func_801F2C5C), GUEST_CELL(func_801F2DA0), GUEST_CELL(func_801F2E14),
+                                       GUEST_CELL(func_801F2DA0), GUEST_CELL(func_801F2D18)};
 
 u8 D_801F420C[1220] = {
     0x3C, 0x3E, 0x3D, 0x3F, 0x00, 0xFB, 0x80, 0xFC, 0x80, 0xFC, 0x80, 0xFC, 0x0C, 0x12, 0x0D, 0x19, 0x13, 0x0B, 0x1E,
@@ -443,8 +444,9 @@ u8 D_801F488C[16] = {
 
 u8* g_AreaScripts[1] = {D_801F488C};
 
-Callback D_801F48A0[6] = {Area_RelayChangeArea,        Area_ActorRunAreaStep,  UI_MessageShowParty,
-                          Area_RelayChoiceDestination, UI_MessageAnswerSelect, Area_RelayChoiceClearFlags};
+GuestCallback D_801F48A0[6] = {GUEST_CELL(Area_RelayChangeArea),   GUEST_CELL(Area_ActorRunAreaStep),
+                               GUEST_CELL(UI_MessageShowParty),    GUEST_CELL(Area_RelayChoiceDestination),
+                               GUEST_CELL(UI_MessageAnswerSelect), GUEST_CELL(Area_RelayChoiceClearFlags)};
 
 /* D_801F48B8 */
 AreaLoad g_AreaLoad = {
@@ -495,4 +497,4 @@ AreaCellRect D_801F492C[4] = {
     {0x0C, 0x12, 0x01, 0x06},
 };
 /* D_801F493C */
-Callback g_AreaModeHandlers[2] = {Area_ActorSnapToGround, Area_DrawActorLightPillar};
+GuestCallback g_AreaModeHandlers[2] = {GUEST_CELL(Area_ActorSnapToGround), GUEST_CELL(Area_DrawActorLightPillar)};

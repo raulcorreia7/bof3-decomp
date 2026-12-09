@@ -376,7 +376,7 @@ MATCH static void BMagic_AccessionSequenceEnd(void) {
 
 /* func_801EFE00 */
 MATCH void BMagic_AccessionDomeUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicAccessionDomeStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(g_BMagicAccessionDomeStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Effect_SetActorMatrix();
         BMagic_AccessionDrawDome();
@@ -583,7 +583,7 @@ MATCH static void BMagic_AccessionDrawFlare(void) {
 MATCH void BMagic_AccessionRayUpdate(void) {
     PartyMember* member;
 
-    SYS_DISPATCH_BYTE(g_BMagicAccessionRayStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(g_BMagicAccessionRayStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Effect_SetActorMatrix();
         member = SELF(PartyMember);
@@ -688,7 +688,7 @@ MATCH static void BMagic_AccessionDrawRay(u8 azimuth, u8 polar) {
 /* Runs the step's handler, projects the battle range and, once the effect is live, sets the rolled actor matrix and draws its three bands. */
 /* func_801F10E8 */
 MATCH void BMagic_AccessionBandUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicAccessionBandStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(g_BMagicAccessionBandStepHandlers, SELF(PartyMember)->header.step);
     Battle_ProjectRange();
     if (SELF(PartyMember)->header.step != 0 && SELF(PartyMember)->header.flags != 0) {
         Effect_SetActorMatrixQuarterRoll();

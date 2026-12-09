@@ -3,7 +3,7 @@
 
 /* func_801CE404 */
 MATCH void PlChar_UpdateTeepoRouteMode(void) {
-    g_PlCharTeepoRouteStepHandlers[SELF(Actor)->header.step]();
+    CALL_GUEST(g_PlCharTeepoRouteStepHandlers[SELF(Actor)->header.step])();
 }
 
 /* func_801CE448 */

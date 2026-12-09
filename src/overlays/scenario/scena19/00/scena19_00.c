@@ -3,7 +3,7 @@
 
 /* func_801F6C04 */
 MATCH void Scene_RunFrame(void) {
-    SYS_DISPATCH_BYTE(g_SceneFrameHandlers, SCENARIO_MODE);
+    SYS_DISPATCH_BYTE_CELL(g_SceneFrameHandlers, SCENARIO_MODE);
 }
 
 /* func_801F6C40 */
@@ -18,7 +18,7 @@ MATCH void Scene_ModeEnterArea(void) {
 
 /* func_801F6C68 */
 MATCH void Scene_ModeRun(void) {
-    SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.step);
+    SYS_DISPATCH_BYTE_CELL(g_SceneStateHandlers, g_ScenarioState.step);
 }
 
 MATCH void func_801F6CA4(void) {
@@ -60,4 +60,5 @@ MATCH void Scene_ModeIdle_801F6DB4(void) {
 }
 
 /* D_801F6DD0 */
-Callback g_SceneFrameHandlers[3] = {Scene_SelectFrameHandler1, Scene_ModeEnterArea, Scene_ModeRun};
+GuestCallback g_SceneFrameHandlers[3] = {GUEST_CELL(Scene_SelectFrameHandler1), GUEST_CELL(Scene_ModeEnterArea),
+                                         GUEST_CELL(Scene_ModeRun)};

@@ -335,7 +335,7 @@ MATCH void Battle_RouteEquipItem(void) {
 
 /* func_80099F90 */
 MATCH void Battle_UpdateEquipItemMode(void) {
-    g_BattleEquipItemModeHandlers[g_Battle.ui_mode]();
+    CALL_GUEST(g_BattleEquipItemModeHandlers[g_Battle.ui_mode])();
 }
 
 /* func_80099FCC */
@@ -486,7 +486,7 @@ MATCH static void Battle_CancelEquipItem(void) {
 
 /* func_8009A590 */
 MATCH void Battle_UpdateEquipCommandMode(void) {
-    g_BattleEquipCommandModeHandlers[g_Battle.ui_mode]();
+    CALL_GUEST(g_BattleEquipCommandModeHandlers[g_Battle.ui_mode])();
 }
 
 /* func_8009A5CC */
@@ -841,11 +841,13 @@ MATCH void Battle_ClearMenuPanels(void) {
 }
 
 /* D_800B448C */
-Callback g_BattleEquipItemModeHandlers[5]    = {Battle_SetEquipTarget, func_8009A0A4, func_8009A254,
-                                                Battle_ConfirmEquipItem, Battle_CancelEquipItem};
+GuestCallback g_BattleEquipItemModeHandlers[5]    = {GUEST_CELL(Battle_SetEquipTarget), GUEST_CELL(func_8009A0A4),
+                                                     GUEST_CELL(func_8009A254), GUEST_CELL(Battle_ConfirmEquipItem),
+                                                     GUEST_CELL(Battle_CancelEquipItem)};
 /* D_800B44A0 */
-Callback g_BattleEquipCommandModeHandlers[4] = {Battle_SetItemCommandTarget, func_8009A664, Battle_ConfirmEquipItem,
-                                                Battle_CancelEquipItem};
-u8       D_800B44B0[16]                      = {
+GuestCallback g_BattleEquipCommandModeHandlers[4] = {GUEST_CELL(Battle_SetItemCommandTarget), GUEST_CELL(func_8009A664),
+                                                     GUEST_CELL(Battle_ConfirmEquipItem),
+                                                     GUEST_CELL(Battle_CancelEquipItem)};
+u8            D_800B44B0[16]                      = {
     0x01, 0x02, 0x02, 0x02, 0x03, 0x03, 0x00, 0x00, 0x01, 0x02, 0x02, 0x02, 0x03, 0x03, 0x00, 0x00,
 };

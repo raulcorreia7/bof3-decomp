@@ -7,7 +7,7 @@ typedef struct BMagicMagmaBreathStepHandlers {
 
 static const BMagicMagmaBreathStepHandlers s_BMagicMagmaBreathStepHandlers;
 static u8                                  s_BMagicMagmaBreathDelays[];
-static Callback                            s_BMagicMagmaBreathRecordStepHandlers[];
+static GuestCallback                       s_BMagicMagmaBreathRecordStepHandlers[];
 
 static void BMagic_DispatchEffectMode(void);
 static void Effect_SetActiveActorMatrix(void);
@@ -96,7 +96,7 @@ static void BMagic_MagmaBreathRecordDrawGlow(void);
 /* func_801EF068 */
 MATCH static void BMagic_MagmaBreathRecordRun(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
-    SYS_DISPATCH_BYTE(s_BMagicMagmaBreathRecordStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(s_BMagicMagmaBreathRecordStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Area_AddGridActor();
         Effect_SetActiveActorMatrix();
@@ -275,8 +275,9 @@ static u8 s_BMagicMagmaBreathDelays[24] = {0x00, 0x08, 0x04, 0x00, 0x08, 0x04, 0
                                            0x0C, 0x0C, 0x10, 0x0C, 0x14, 0x18, 0x14, 0x18, 0x14, 0x18, 0x14, 0x18};
 
 /* D_801EFA00 */
-Callback g_BMagicEffectModeHandlers[1] = {BMagic_MagmaBreathRecordRun};
+GuestCallback g_BMagicEffectModeHandlers[1] = {GUEST_CELL(BMagic_MagmaBreathRecordRun)};
 
 /* D_801EFA04 */
-static Callback s_BMagicMagmaBreathRecordStepHandlers[4] = {BMagic_MagmaBreathRecordLaunch, BMagic_MagmaBreathRecordFly,
-                                                            BMagic_MagmaBreathRecordLand, BMagic_MagmaBreathFlareFade};
+static GuestCallback s_BMagicMagmaBreathRecordStepHandlers[4] = {
+    GUEST_CELL(BMagic_MagmaBreathRecordLaunch), GUEST_CELL(BMagic_MagmaBreathRecordFly),
+    GUEST_CELL(BMagic_MagmaBreathRecordLand), GUEST_CELL(BMagic_MagmaBreathFlareFade)};

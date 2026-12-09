@@ -1,38 +1,38 @@
 #include "scena10_00.h"
 
 /* D_801FE97C */
-SceneActorCallback g_SceneActorDispatch[10] ALIGNED(4) = {(SceneActorCallback)(void (*)(void))Scene_SetupDockParty,
-                                                          (SceneActorCallback)(void (*)(void))Scene_SetupPartsParty,
-                                                          (SceneActorCallback)(void (*)(void))Scene_BeginDeisMeeting,
-                                                          (SceneActorCallback)(void (*)(void))Scene_BeginDockBriefing,
-                                                          (SceneActorCallback)(void (*)(void))Scene_UnlockPartsHunt,
-                                                          (SceneActorCallback)(void (*)(void))Scene_PickUpItem,
-                                                          (SceneActorCallback)(void (*)(void))Scene_BeginShipLaunch,
-                                                          (SceneActorCallback)(void (*)(void))Scene_BeginShipReturn,
-                                                          (SceneActorCallback)(void (*)(void))Scene_AdvanceVoyageStep,
-                                                          (SceneActorCallback)(void (*)(void))Scene_MarkVoyageFlag};
-u8                 D_801FE9A4[4] ALIGNED(4)            = {0x00, 0x00, 0x00, 0x00};
-Callback           D_801FE9A8[2] ALIGNED(4)            = {
-    (Callback)Scene_BeginCaveTrigger,
-    (Callback)Scene_BeginGaistTalk,
+SceneActorCell g_SceneActorDispatch[10] ALIGNED(4) = {GUEST_CELL_AS(SceneActorCallback, Scene_SetupDockParty),
+                                                      GUEST_CELL_AS(SceneActorCallback, Scene_SetupPartsParty),
+                                                      GUEST_CELL_AS(SceneActorCallback, Scene_BeginDeisMeeting),
+                                                      GUEST_CELL_AS(SceneActorCallback, Scene_BeginDockBriefing),
+                                                      GUEST_CELL_AS(SceneActorCallback, Scene_UnlockPartsHunt),
+                                                      GUEST_CELL_AS(SceneActorCallback, Scene_PickUpItem),
+                                                      GUEST_CELL_AS(SceneActorCallback, Scene_BeginShipLaunch),
+                                                      GUEST_CELL_AS(SceneActorCallback, Scene_BeginShipReturn),
+                                                      GUEST_CELL_AS(SceneActorCallback, Scene_AdvanceVoyageStep),
+                                                      GUEST_CELL_AS(SceneActorCallback, Scene_MarkVoyageFlag)};
+u8             D_801FE9A4[4] ALIGNED(4)            = {0x00, 0x00, 0x00, 0x00};
+GuestCallback  D_801FE9A8[2] ALIGNED(4)            = {
+    GUEST_CELL(Scene_BeginCaveTrigger),
+    GUEST_CELL(Scene_BeginGaistTalk),
 };
 
 /* D_801FE9B0 */
-Callback g_Scenario10RunHandlers[6] = {
-    Scene_JoinPartyRyuAdultGarrNinaAdult,
-    Party_LoadRyuMomo,
-    Party_JoinNinaAdult,
-    Party_JoinMomo,
-    Party_RestoreSavedMembers,
-    Scene_RebuildRyuGarrParty,
+GuestCallback g_Scenario10RunHandlers[6] = {
+    GUEST_CELL(Scene_JoinPartyRyuAdultGarrNinaAdult),
+    GUEST_CELL(Party_LoadRyuMomo),
+    GUEST_CELL(Party_JoinNinaAdult),
+    GUEST_CELL(Party_JoinMomo),
+    GUEST_CELL(Party_RestoreSavedMembers),
+    GUEST_CELL(Scene_RebuildRyuGarrParty),
 };
 
 /* D_801FE9C8 */
-Callback g_Scenario10DispatchHandlers[4] = {
-    Party_RemoveMomo,
-    Scene_RemoveMomo,
-    Party_KeepOnlyRyuAdult,
-    Scene_StashPartyExceptRyuAdult,
+GuestCallback g_Scenario10DispatchHandlers[4] = {
+    GUEST_CELL(Party_RemoveMomo),
+    GUEST_CELL(Scene_RemoveMomo),
+    GUEST_CELL(Party_KeepOnlyRyuAdult),
+    GUEST_CELL(Scene_StashPartyExceptRyuAdult),
 };
 /* D_801FE9D8 */
 u8 g_SceneCameraActorSlot ALIGNED(4) = 0x00;

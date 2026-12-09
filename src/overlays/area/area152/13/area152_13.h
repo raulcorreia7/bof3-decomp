@@ -29,17 +29,17 @@ extern u8          D_801F4C48[];
 #define WORLD_MAP_MESSAGE_ROWS 3
 /* The message rows inside the payload data. */
 extern WorldMapMessageRow D_801F4CF8[WORLD_MAP_MESSAGE_ROWS];
-extern Callback           D_801F4D6C[];
-extern Callback           D_801F4D74[];
-extern Callback           D_801F4D84[];
+extern GuestCallback      D_801F4D6C[];
+extern GuestCallback      D_801F4D74[];
+extern GuestCallback      D_801F4D84[];
 /* D_801F4E10 */
 /* D_801F4E20 */
 
 /* The value of area update step in the shared Area_Update body. */
 
 extern WorldMapMarker D_801F4DEC[6];
-extern Callback       D_801F4E04[];
-extern Callback       D_801F4E28[];
+extern GuestCallback  D_801F4E04[];
+extern GuestCallback  D_801F4E28[];
 #define AREA_HUD_MASK_TABLE D_801F4DEC
 
 void UI_MessageClearOnCancel(void);

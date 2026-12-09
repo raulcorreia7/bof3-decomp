@@ -11,7 +11,7 @@ static void Area_DrawGradient(s32 colors);
 
 /* func_801F2C04 */
 MATCH static void Area_AngelTowerRingUpdate(void) {
-    SYS_DISPATCH_BYTE(g_AreaAngelTowerRingModeHandlers, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(g_AreaAngelTowerRingModeHandlers, SELF(Actor)->header.mode);
     if (SELF(Actor)->header.mode != 0) {
         Area_AngelTowerRingDraw();
     }
@@ -151,7 +151,7 @@ MATCH static void Area_AngelTowerRingDraw(void) {
 
 /* func_801F3304 */
 MATCH static void Area_AngelTowerSparkUpdate(void) {
-    D_801F5750[SELF(Actor)->header.mode]();
+    CALL_GUEST(D_801F5750[SELF(Actor)->header.mode])();
     if (SELF(Actor)->header.mode != 0) {
         Area_AngelTowerSparkDraw();
     }
@@ -291,7 +291,7 @@ MATCH static void Area_AngelTowerSparkDraw(void) {
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F3B5C */
 MATCH static void Area_AngelTowerSpinUpdate(void) {
-    SYS_DISPATCH_BYTE(g_AreaAngelTowerSpinStepHandlers, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE_CELL(g_AreaAngelTowerSpinStepHandlers, SELF(Actor)->header.step);
 }
 
 /* func_801F3BA0 */
@@ -639,7 +639,7 @@ MATCH static void Area_AngelTowerDrawTrail(s32 turn, s32 count, s32 angle, s32 h
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F49D4 */
 MATCH static void Area_AngelTowerSkyUpdate(void) {
-    SYS_DISPATCH_BYTE(g_AreaAngelTowerSkyStepHandlers, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE_CELL(g_AreaAngelTowerSkyStepHandlers, SELF(Actor)->header.step);
 }
 
 /* func_801F4A18 */
@@ -966,11 +966,13 @@ MATCH void Area_ShowEntryDenied(void) {
 }
 
 /* D_801F5734 */
-Callback g_AreaAngelTowerRingModeHandlers[7] = {
-    Area_AngelTowerRingStart,  Area_AngelTowerRingGrow, Area_AngelTowerRingWait, Area_AngelTowerRingRise,
-    Area_AngelTowerRingShrink, Area_AngelTowerRingAim,  Area_AngelTowerRingFall};
-Callback D_801F5750[5] = {Area_AngelTowerSparkStart, Area_AngelTowerSparkRise, Area_AngelTowerSparkEmit,
-                          Area_AngelTowerSparkSettle, Area_AngelTowerSparkShrink};
+GuestCallback g_AreaAngelTowerRingModeHandlers[7] = {
+    GUEST_CELL(Area_AngelTowerRingStart), GUEST_CELL(Area_AngelTowerRingGrow),   GUEST_CELL(Area_AngelTowerRingWait),
+    GUEST_CELL(Area_AngelTowerRingRise),  GUEST_CELL(Area_AngelTowerRingShrink), GUEST_CELL(Area_AngelTowerRingAim),
+    GUEST_CELL(Area_AngelTowerRingFall)};
+GuestCallback D_801F5750[5] = {GUEST_CELL(Area_AngelTowerSparkStart), GUEST_CELL(Area_AngelTowerSparkRise),
+                               GUEST_CELL(Area_AngelTowerSparkEmit), GUEST_CELL(Area_AngelTowerSparkSettle),
+                               GUEST_CELL(Area_AngelTowerSparkShrink)};
 
 Vec2S8 D_801F5764[4] = {
     {-1, -1},
@@ -980,6 +982,10 @@ Vec2S8 D_801F5764[4] = {
 };
 
 /* D_801F576C */
-Callback g_AreaAngelTowerSpinStepHandlers[7] = {
-    Area_AngelTowerSpinStart,     func_801F3C7C,          func_801F3D04, func_801F3D8C, Area_AngelTowerSpinTrailsIn,
-    Area_AngelTowerSpinTrailsOut, Area_AngelTowerSpinTurn};
+GuestCallback g_AreaAngelTowerSpinStepHandlers[7] = {GUEST_CELL(Area_AngelTowerSpinStart),
+                                                     GUEST_CELL(func_801F3C7C),
+                                                     GUEST_CELL(func_801F3D04),
+                                                     GUEST_CELL(func_801F3D8C),
+                                                     GUEST_CELL(Area_AngelTowerSpinTrailsIn),
+                                                     GUEST_CELL(Area_AngelTowerSpinTrailsOut),
+                                                     GUEST_CELL(Area_AngelTowerSpinTurn)};

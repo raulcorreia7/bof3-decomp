@@ -16,9 +16,9 @@ extern u16 D_800C1B3C[];
 /* The enemy-work mode dispatch each installer publishes at script_handler. */
 
 /* D_800C1B80 */
-extern Callback g_BossSample8ModeHandlers[];
+extern GuestCallback g_BossSample8ModeHandlers[];
 /* D_800C1BB0 */
-extern Callback g_BossSample8ScriptHandlers[];
+extern GuestCallback g_BossSample8ScriptHandlers[];
 
 void Boss_DoNothing(void);
 

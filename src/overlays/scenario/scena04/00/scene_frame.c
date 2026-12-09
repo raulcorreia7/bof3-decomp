@@ -311,7 +311,7 @@ MATCH static void Scene_ClearActor_801F7A64(void) {
 
 /* func_801F7A84 */
 MATCH static void Scene_UpdateActorMode_801F7A84(void) {
-    SYS_DISPATCH_TASK(g_SceneSmokeHandlers, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_SceneSmokeHandlers, mode, g_Self);
 }
 
 /* func_801F7AC8 */
@@ -532,7 +532,7 @@ MATCH static void Scene_AddTaggedPrim(s32 x, s32 y, s32 depth, s32 size, u32 tag
 
 /* func_801F8124 */
 MATCH void Scene_RunFrame(void) {
-    SYS_DISPATCH_BYTE(g_SceneFrameHandlers, D_80146872);
+    SYS_DISPATCH_BYTE_CELL(g_SceneFrameHandlers, D_80146872);
 }
 
 /* func_801F8160 */
@@ -653,7 +653,7 @@ MATCH static void Scene_MomoTowerHandOver(void) {
 
 /* func_801F863C */
 MATCH void Scene_ModeRun(void) {
-    SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.step);
+    SYS_DISPATCH_BYTE_CELL(g_SceneStateHandlers, g_ScenarioState.step);
 }
 
 /* func_801F8678 */
@@ -968,11 +968,13 @@ MATCH void Scene_RunTowerVisit(void) {
 }
 
 /* D_801FA180 */
-Callback g_SceneEntityDispatch[6] = {Scene_InitLaserBox, Scene_ExpandLaserBox, Scene_HoldLaserBox,
-                                     Scene_FadeLaserBox, Scene_LingerLaserBox, Scene_ClearActor};
+GuestCallback g_SceneEntityDispatch[6] = {GUEST_CELL(Scene_InitLaserBox),   GUEST_CELL(Scene_ExpandLaserBox),
+                                          GUEST_CELL(Scene_HoldLaserBox),   GUEST_CELL(Scene_FadeLaserBox),
+                                          GUEST_CELL(Scene_LingerLaserBox), GUEST_CELL(Scene_ClearActor)};
 
 /* D_801FA198 */
-Callback g_SceneActorModeHandlers[3] = {Scene_InitPlumePath, Scene_PathSpawnParticles, Scene_ClearActor_801F7A64};
+GuestCallback g_SceneActorModeHandlers[3] = {GUEST_CELL(Scene_InitPlumePath), GUEST_CELL(Scene_PathSpawnParticles),
+                                             GUEST_CELL(Scene_ClearActor_801F7A64)};
 
 /* D_801FA1A4 */
 s32 g_ScenePlumeOffsetsX[8] = {65536, -65536, 0, 0, 65536, -65536, 65536, -65536};
@@ -980,7 +982,8 @@ s32 g_ScenePlumeOffsetsX[8] = {65536, -65536, 0, 0, 65536, -65536, 65536, -65536
 s32 g_ScenePlumeOffsetsY[8] = {0, 0, 65536, -65536, 65536, 65536, -65536, -65536};
 
 /* D_801FA1E4 */
-Callback g_SceneSmokeHandlers[3] = {Scene_InitRocketSmoke, Scene_EmitRocketSmoke, Scene_BurstRocketSmoke};
+GuestCallback g_SceneSmokeHandlers[3] = {GUEST_CELL(Scene_InitRocketSmoke), GUEST_CELL(Scene_EmitRocketSmoke),
+                                         GUEST_CELL(Scene_BurstRocketSmoke)};
 
 /* D_801FA1F0 */
 ScenarioHandlers g_Scenario04Handlers = {
@@ -988,10 +991,12 @@ ScenarioHandlers g_Scenario04Handlers = {
 };
 
 /* D_801FA204 */
-Callback g_SceneFrameHandlers[3] = {Scene_InitTowerChapter, Scene_MomoTowerHandOver, Scene_ModeRun};
+GuestCallback g_SceneFrameHandlers[3] = {GUEST_CELL(Scene_InitTowerChapter), GUEST_CELL(Scene_MomoTowerHandOver),
+                                         GUEST_CELL(Scene_ModeRun)};
 
 /* D_801FA210 */
-Callback g_SceneStateHandlers[3] = {Scene_ModeIdle, Scene_RunTowerVisit, Scene_RunRocketLaunch};
+GuestCallback g_SceneStateHandlers[3] = {GUEST_CELL(Scene_ModeIdle), GUEST_CELL(Scene_RunTowerVisit),
+                                         GUEST_CELL(Scene_RunRocketLaunch)};
 
 /* D_801FA21C */
 s8 g_SceneBlastTremors[4]  = {0, 1, 0, -1};

@@ -6,11 +6,11 @@
 
 #include "overlays/area/worlds/world02.h"
 
-extern Callback D_801F407C[];
+extern GuestCallback D_801F407C[];
 /* D_801F4084 */
-extern Callback g_AreaModeHandlers[];
-extern u16      D_801F4F5C[];
-extern Callback D_801F4F68[];
+extern GuestCallback g_AreaModeHandlers[];
+extern u16           D_801F4F5C[];
+extern GuestCallback D_801F4F68[];
 
 void Area_ActorSnapToGround(void);
 void Area_DrawActorLightPillar(void);

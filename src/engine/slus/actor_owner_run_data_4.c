@@ -13,31 +13,31 @@ const u8 s_ScriptCopyBlock[16] = {
 };
 
 /* D_8018217C */
-const ScriptOpCallback g_AreaScriptTests[17] = {
-    (ScriptOpCallback)Game_IsScenarioEqual,
-    (ScriptOpCallback)Game_IsAreaEqual,
-    (ScriptOpCallback)Game_TestSceneFlag,
-    (ScriptOpCallback)Game_IsScriptVar0Equal,
-    (ScriptOpCallback)Game_IsScriptVar1Equal,
-    (ScriptOpCallback)Game_IsScriptVar2Equal,
-    (ScriptOpCallback)Game_IsScriptVar3Equal,
-    (ScriptOpCallback)Game_IsScenarioStateEqual,
-    (ScriptOpCallback)Game_IsCellTypeEqual,
-    (ScriptOpCallback)Game_TestScenarioFlag,
+const ScriptOpCell g_AreaScriptTests[17] = {
+    GUEST_CELL_AS(ScriptOpCallback, Game_IsScenarioEqual),
+    GUEST_CELL_AS(ScriptOpCallback, Game_IsAreaEqual),
+    GUEST_CELL_AS(ScriptOpCallback, Game_TestSceneFlag),
+    GUEST_CELL_AS(ScriptOpCallback, Game_IsScriptVar0Equal),
+    GUEST_CELL_AS(ScriptOpCallback, Game_IsScriptVar1Equal),
+    GUEST_CELL_AS(ScriptOpCallback, Game_IsScriptVar2Equal),
+    GUEST_CELL_AS(ScriptOpCallback, Game_IsScriptVar3Equal),
+    GUEST_CELL_AS(ScriptOpCallback, Game_IsScenarioStateEqual),
+    GUEST_CELL_AS(ScriptOpCallback, Game_IsCellTypeEqual),
+    GUEST_CELL_AS(ScriptOpCallback, Game_TestScenarioFlag),
     0,
-    (ScriptOpCallback)Game_IsLeaderEqual,
-    (ScriptOpCallback)Game_TestEventFlag,
-    (ScriptOpCallback)Game_HasVitalItem,
-    (ScriptOpCallback)Game_IsScenarioAtMost,
-    (ScriptOpCallback)Game_HasPartyFlag,
-    (ScriptOpCallback)Game_IsGeneFound,
+    GUEST_CELL_AS(ScriptOpCallback, Game_IsLeaderEqual),
+    GUEST_CELL_AS(ScriptOpCallback, Game_TestEventFlag),
+    GUEST_CELL_AS(ScriptOpCallback, Game_HasVitalItem),
+    GUEST_CELL_AS(ScriptOpCallback, Game_IsScenarioAtMost),
+    GUEST_CELL_AS(ScriptOpCallback, Game_HasPartyFlag),
+    GUEST_CELL_AS(ScriptOpCallback, Game_IsGeneFound),
 };
 
 /* The script variable ops by opcode & 3; the table g_AreaScriptTests ends where it begins. */
 /* D_801821C0 */
-const ScriptVarOpCallback g_ScriptFlowOperandHandlers[4] = {
-    Game_ScriptVarSet,
-    Game_ScriptVarIsEqual,
-    Game_ScriptVarInc,
-    Game_TestNever,
+const ScriptVarOpCell g_ScriptFlowOperandHandlers[4] = {
+    GUEST_CELL_AS(ScriptVarOpCallback, Game_ScriptVarSet),
+    GUEST_CELL_AS(ScriptVarOpCallback, Game_ScriptVarIsEqual),
+    GUEST_CELL_AS(ScriptVarOpCallback, Game_ScriptVarInc),
+    GUEST_CELL_AS(ScriptVarOpCallback, Game_TestNever),
 };

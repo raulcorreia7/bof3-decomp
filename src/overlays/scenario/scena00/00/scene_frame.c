@@ -48,29 +48,33 @@ static void Scene_EnterMineWorker(void);
 static void Scene_EnterMineWhelp(void);
 
 /* D_801FC980 */
-Callback g_SceneActorModeHandlers[2] = {
-    Scene_InitHoistCable,
-    Scene_DrawHoistCable,
+GuestCallback g_SceneActorModeHandlers[2] = {
+    GUEST_CELL(Scene_InitHoistCable),
+    GUEST_CELL(Scene_DrawHoistCable),
 };
 /* D_801FC988 */
-Callback g_SceneActorStepHandlers[5] = {
-    Scene_ChapterFadeStart, Scene_ChapterFadeIn, Scene_ChapterFadeHold, Scene_ChapterFadeHold, Scene_ChapterFadeOut,
+GuestCallback g_SceneActorStepHandlers[5] = {
+    GUEST_CELL(Scene_ChapterFadeStart), GUEST_CELL(Scene_ChapterFadeIn),  GUEST_CELL(Scene_ChapterFadeHold),
+    GUEST_CELL(Scene_ChapterFadeHold),  GUEST_CELL(Scene_ChapterFadeOut),
 };
 /* D_801FC99C */
-Callback g_SceneFuseStepHandlers[4] = {
-    Scene_InitFuseLine,
-    Scene_TraceGreyLineDraw,
-    Scene_TraceLinesDraw,
-    Scene_ClearActor,
+GuestCallback g_SceneFuseStepHandlers[4] = {
+    GUEST_CELL(Scene_InitFuseLine),
+    GUEST_CELL(Scene_TraceGreyLineDraw),
+    GUEST_CELL(Scene_TraceLinesDraw),
+    GUEST_CELL(Scene_ClearActor),
 };
 /* D_801FC9AC */
-Callback g_SceneBladesStepHandlers[10] = {
-    Scene_InitCrystalBlades, Scene_ExpandFirstRay, Scene_ExpandSecondRay,  Scene_ExpandThirdRay,  Scene_ExpandFourthRay,
-    Scene_ExpandFifthRay,    Scene_ExpandSixthRay, Scene_ExpandSeventhRay, Scene_ExpandEighthRay, Scene_BladesSpin,
+GuestCallback g_SceneBladesStepHandlers[10] = {
+    GUEST_CELL(Scene_InitCrystalBlades), GUEST_CELL(Scene_ExpandFirstRay),   GUEST_CELL(Scene_ExpandSecondRay),
+    GUEST_CELL(Scene_ExpandThirdRay),    GUEST_CELL(Scene_ExpandFourthRay),  GUEST_CELL(Scene_ExpandFifthRay),
+    GUEST_CELL(Scene_ExpandSixthRay),    GUEST_CELL(Scene_ExpandSeventhRay), GUEST_CELL(Scene_ExpandEighthRay),
+    GUEST_CELL(Scene_BladesSpin),
 };
 /* D_801FC9D4 */
-Callback g_SceneSteamModeHandlers[5] = {
-    Scene_InitSteamPuff, Scene_DriftSteamLeft, Scene_RiseSteamPuff, Scene_PlaceWorldSteam, Scene_RiseWorldSteam,
+GuestCallback g_SceneSteamModeHandlers[5] = {
+    GUEST_CELL(Scene_InitSteamPuff),   GUEST_CELL(Scene_DriftSteamLeft), GUEST_CELL(Scene_RiseSteamPuff),
+    GUEST_CELL(Scene_PlaceWorldSteam), GUEST_CELL(Scene_RiseWorldSteam),
 };
 s8               g_SceneSteamOffset[4]  = {0x0C, (s8)0xC8, 0, 0};
 /* D_801FC9EC */
@@ -80,16 +84,17 @@ ScenarioHandlers g_Scenario00Handlers   = {
     Scene_RunFrame, Scene_DispatchActor, Scene_TestStepTrigger, Scene_SkipMineTrigger, NULL,
 };
 /* D_801FCA10 */
-Callback g_SceneFrameHandlers[3] = {
-    Scene_ModeStart,
-    Scene_ModeEnterArea,
-    Scene_ModeRun,
+GuestCallback g_SceneFrameHandlers[3] = {
+    GUEST_CELL(Scene_ModeStart),
+    GUEST_CELL(Scene_ModeEnterArea),
+    GUEST_CELL(Scene_ModeRun),
 };
 /* D_801FCA1C */
-Callback g_SceneStateHandlers[12] = {
-    Scene_ModeIdle,          Scene_ModeIdle_801F9BDC, Scene_RunMinePrologue, Scene_RunTitleRailcar,
-    Scene_RunMineBlast,      Scene_RunWhelpAwakening, Scene_RunWhelpEscape,  Scene_RunWhelpCapture,
-    Scene_BeginMineBreakout, Scene_EnterCageDock,     Scene_RattleTrainCage, Scene_RunCageEscape,
+GuestCallback g_SceneStateHandlers[12] = {
+    GUEST_CELL(Scene_ModeIdle),        GUEST_CELL(Scene_ModeIdle_801F9BDC), GUEST_CELL(Scene_RunMinePrologue),
+    GUEST_CELL(Scene_RunTitleRailcar), GUEST_CELL(Scene_RunMineBlast),      GUEST_CELL(Scene_RunWhelpAwakening),
+    GUEST_CELL(Scene_RunWhelpEscape),  GUEST_CELL(Scene_RunWhelpCapture),   GUEST_CELL(Scene_BeginMineBreakout),
+    GUEST_CELL(Scene_EnterCageDock),   GUEST_CELL(Scene_RattleTrainCage),   GUEST_CELL(Scene_RunCageEscape),
 };
 /* D_801FCA4C */
 u8 g_SceneQuakeOffsets[16]    = {0xFF, 0x00, 0x01, 0x00, 0xFF, 0x00, 0x01, 0x00,
@@ -117,7 +122,7 @@ u8 g_SceneCagePadPairs[16][2] = {
 
 /* func_801F6DC0 */
 MATCH static void Scene_UpdateActorMode(void) {
-    g_SceneActorModeHandlers[SELF(Actor)->header.mode]();
+    CALL_GUEST(g_SceneActorModeHandlers[SELF(Actor)->header.mode])();
 }
 
 /* func_801F6E04 */
@@ -215,7 +220,7 @@ MATCH void Scene_RunActorStep(void) {
     SceneEffect* work;
 
     work = SELF(SceneEffect);
-    g_SceneActorStepHandlers[work->step]();
+    CALL_GUEST(g_SceneActorStepHandlers[work->step])();
 }
 
 /* func_801F7134 */
@@ -315,7 +320,7 @@ MATCH static void Scene_UpdateActorStep_801F7440(void) {
     SceneEffect* work;
 
     work = SELF(SceneEffect);
-    g_SceneFuseStepHandlers[work->step]();
+    CALL_GUEST(g_SceneFuseStepHandlers[work->step])();
 }
 
 /* func_801F7484 */
@@ -474,7 +479,7 @@ MATCH static void Scene_UpdateActorStep_801F7A18(void) {
     SceneEffect* work;
 
     work = SELF(SceneEffect);
-    g_SceneBladesStepHandlers[work->step]();
+    CALL_GUEST(g_SceneBladesStepHandlers[work->step])();
 }
 
 /* func_801F7A5C */
@@ -798,7 +803,7 @@ MATCH static void Scene_DrawTriangle(s32 size, s32 angle_x, s32 angle_y, s32 ang
 
 /* func_801F8748 */
 MATCH static void Scene_UpdateActorMode_801F8748(void) {
-    g_SceneSteamModeHandlers[SELF(Actor)->header.mode]();
+    CALL_GUEST(g_SceneSteamModeHandlers[SELF(Actor)->header.mode])();
 }
 
 /* func_801F878C */
@@ -1053,7 +1058,7 @@ MATCH static void Scene_DrawTetherCable(void) {
 
 /* func_801F913C */
 MATCH void Scene_RunFrame(void) {
-    SYS_DISPATCH_BYTE(g_SceneFrameHandlers, D_80146872);
+    SYS_DISPATCH_BYTE_CELL(g_SceneFrameHandlers, D_80146872);
 }
 
 /* func_801F9178 */
@@ -1303,7 +1308,7 @@ MATCH static void Scene_EnterMineWhelp(void) {
 
 /* func_801F9B98 */
 MATCH void Scene_ModeRun(void) {
-    SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.step);
+    SYS_DISPATCH_BYTE_CELL(g_SceneStateHandlers, g_ScenarioState.step);
 }
 
 /* func_801F9BD4 */

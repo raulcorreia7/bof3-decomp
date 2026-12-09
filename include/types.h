@@ -171,10 +171,14 @@ typedef double             f64;
 
 /* A handler-table cell: the function pointer on the PS1, and the function's 32-bit PS1 code address on hosts, so a
  * table has its PS1 layout on every target. Tables list GUEST_CELL(function) and call through CALL_GUEST (match.h). */
+/* GUEST_CELL_OF(type) is the cell of a table whose handlers have another signature: listed with GUEST_CELL_AS and
+ * called through CALL_GUEST_AS. */
 #if DECOMP_PSX_ABI
 typedef void (*GuestCallback)(void);
+#define GUEST_CELL_OF(type) type
 #else
 typedef u32 GuestCallback;
+#define GUEST_CELL_OF(type) u32
 #endif
 
 /* A halfword or word read or written through another object's storage (the LO and HI macros of common/util.h), and

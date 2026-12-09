@@ -736,7 +736,7 @@ MATCH s8 Scene_CheckWyndiaCell(s32 entry_x, s32 entry_y) {
 
     index = func_801A7AD8(g_SceneWyndiaCellTriggers, 1, entry_x, entry_y);
     if (index >= 0) {
-        SYS_DISPATCH_BYTE(g_SceneWyndiaCellHandlers, index);
+        SYS_DISPATCH_BYTE_CELL(g_SceneWyndiaCellHandlers, index);
         result = 1;
     } else {
         result = -1;

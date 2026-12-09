@@ -1,9 +1,11 @@
 #include "magic103_03.h"
 
 /* D_801F07C4 */
-Callback g_BMagicSimoonGlowStepHandlers[4] = {BMagic_SimoonGlowPlace, BMagic_SimoonGlowGrow, BMagic_SimoonGlowRise,
-                                              BMagic_SimoonGlowEnd};
+GuestCallback g_BMagicSimoonGlowStepHandlers[4] = {GUEST_CELL(BMagic_SimoonGlowPlace),
+                                                   GUEST_CELL(BMagic_SimoonGlowGrow), GUEST_CELL(BMagic_SimoonGlowRise),
+                                                   GUEST_CELL(BMagic_SimoonGlowEnd)};
 
 /* D_801F07D4 */
-Callback g_BMagicSimoonShadowStepHandlers[4] = {BMagic_SimoonShadowPlace, BMagic_SimoonShadowGrow,
-                                                Effect_HoldShadowStep, Effect_CountDownTimerCapped};
+GuestCallback g_BMagicSimoonShadowStepHandlers[4] = {
+    GUEST_CELL(BMagic_SimoonShadowPlace), GUEST_CELL(BMagic_SimoonShadowGrow), GUEST_CELL(Effect_HoldShadowStep),
+    GUEST_CELL(Effect_CountDownTimerCapped)};

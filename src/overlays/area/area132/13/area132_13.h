@@ -7,11 +7,11 @@
 #include "overlays/area/worlds/world03.h"
 
 /* D_801F3DD8 */
-extern Callback g_AreaModeHandlers[];
-extern Callback D_801F3DE4[];
-extern Callback D_801F3DF8[];
-extern Callback D_801F3E00[];
-extern u8*      D_801F4A88;
+extern GuestCallback g_AreaModeHandlers[];
+extern GuestCallback D_801F3DE4[];
+extern GuestCallback D_801F3DF8[];
+extern GuestCallback D_801F3E00[];
+extern u8*           D_801F4A88;
 
 /* The spawn slot's draw and step; the update passes the slot it advances. */
 void func_801F3560(AreaSpawnSlot* slot);

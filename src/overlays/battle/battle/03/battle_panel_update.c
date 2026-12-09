@@ -450,8 +450,8 @@ MATCH static void Battle_DispatchPanelTaskStep(void* panel_arg0, void* panel_arg
     BattlePanelTaskStepHandlers local;
 
     local = g_BattlePanelTaskForwarders;
-    local.steps[*selector](panel_arg0, panel_arg1, panel_arg2, panel_arg3, panel_arg4, panel_arg5, panel_arg6,
-                           selector);
+    CALL_GUEST_AS(BattlePanelTaskCallback, local.steps[*selector])(panel_arg0, panel_arg1, panel_arg2, panel_arg3,
+                                                                   panel_arg4, panel_arg5, panel_arg6, selector);
 }
 
 /* The bar's scale byte runs over this many steps of the 0x10-pixel bar. */

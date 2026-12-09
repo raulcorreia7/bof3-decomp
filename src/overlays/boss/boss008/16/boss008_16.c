@@ -33,12 +33,12 @@ MATCH static void Boss_InitTorastScript(void) {
 
 /* func_800C18E4 */
 MATCH static void Boss_RunDefeatSubStep(void) {
-    SYS_DISPATCH_TASK(g_BossDefeatSubStepHandlers, sub_step, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_BossDefeatSubStepHandlers, sub_step, g_Self);
 }
 
 /* func_800C1928 */
 MATCH static void Boss_RunDissolveStep(void) {
-    SYS_DISPATCH_TASK(g_BossDissolveStepHandlers, variant, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_BossDissolveStepHandlers, variant, g_Self);
 }
 
 /* func_800C196C */
@@ -135,7 +135,7 @@ MATCH void Boss_StepScriptAnimation(void) {
 
 /* func_800C1C88 */
 MATCH static void Boss_RunTorastScript(s32 mode) {
-    g_BossTorastScriptHandlers[(u8)mode]();
+    CALL_GUEST(g_BossTorastScriptHandlers[(u8)mode])();
 }
 
 /* func_800C1CC0 */
@@ -152,7 +152,7 @@ MATCH static void Boss_DoNothing_800C1CD0(void) {
 
 /* func_800C1CD8 */
 MATCH static void Boss_RunKassenMode(void) {
-    SYS_DISPATCH_TASK(g_BossKassenModeHandlers, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_BossKassenModeHandlers, mode, g_Self);
 }
 
 /* func_800C1D1C */
@@ -162,7 +162,7 @@ MATCH static void Boss_InitKassenScript(void) {
 
 /* func_800C1D74 */
 MATCH static void Boss_RunKassenScript(s32 mode) {
-    g_BossKassenScriptHandlers[(u8)mode]();
+    CALL_GUEST(g_BossKassenScriptHandlers[(u8)mode])();
 }
 
 /* func_800C1DAC */
@@ -179,7 +179,7 @@ MATCH static void Boss_DoNothing_800C1DBC(void) {
 
 /* func_800C1DC4 */
 MATCH static void Boss_RunGaltelMode(void) {
-    SYS_DISPATCH_TASK(g_BossGaltelModeHandlers, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_BossGaltelModeHandlers, mode, g_Self);
 }
 
 /* func_800C1E08 */
@@ -189,7 +189,7 @@ MATCH static void Boss_InitGaltelScript(void) {
 
 /* func_800C1E60 */
 MATCH static void Boss_RunGaltelScript(s32 mode) {
-    g_BossGaltelScriptHandlers[(u8)mode]();
+    CALL_GUEST(g_BossGaltelScriptHandlers[(u8)mode])();
 }
 
 /* func_800C1E98 */
@@ -206,7 +206,7 @@ MATCH static void Boss_DoNothing_800C1EA8(void) {
 
 /* func_800C1EB0 */
 MATCH static void Boss_RunDoksenMode(void) {
-    SYS_DISPATCH_TASK(g_BossDoksenModeHandlers, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_BossDoksenModeHandlers, mode, g_Self);
 }
 
 /* func_800C1EF4 */
@@ -216,7 +216,7 @@ MATCH static void Boss_InitDoksenScript(void) {
 
 /* func_800C1F4C */
 MATCH static void Boss_RunDoksenScript(s32 mode) {
-    g_BossDoksenScriptHandlers[(u8)mode]();
+    CALL_GUEST(g_BossDoksenScriptHandlers[(u8)mode])();
 }
 
 /* func_800C1F84 */
@@ -392,78 +392,83 @@ u8 g_BossElementalScripts[12] = {0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07,
 u16 g_BossElementalSoundIds[4] = {0x0600, 0x0600, 0xFFFF, 0xFFFF};
 
 /* D_800C2660 */
-Callback g_BossModeHandlers[12] = {Boss_InitTorastScript,
-                                   Battle_EnemyDoNothing,
-                                   Battle_EnemyRequestStance,
-                                   Battle_EnemyUpdateIdle,
-                                   Battle_EnemyModeStartAction,
-                                   Battle_EnemyUpdateStrike,
-                                   Boss_RunStep,
-                                   Battle_EnemyUpdateCast,
-                                   Battle_EnemyUpdateAction,
-                                   Battle_EnemyRunEscapeStep,
-                                   Battle_EnemyDoNothing,
-                                   func_801E5288};
+GuestCallback g_BossModeHandlers[12] = {GUEST_CELL(Boss_InitTorastScript),
+                                        GUEST_CELL(Battle_EnemyDoNothing),
+                                        GUEST_CELL(Battle_EnemyRequestStance),
+                                        GUEST_CELL(Battle_EnemyUpdateIdle),
+                                        GUEST_CELL(Battle_EnemyModeStartAction),
+                                        GUEST_CELL(Battle_EnemyUpdateStrike),
+                                        GUEST_CELL(Boss_RunStep),
+                                        GUEST_CELL(Battle_EnemyUpdateCast),
+                                        GUEST_CELL(Battle_EnemyUpdateAction),
+                                        GUEST_CELL(Battle_EnemyRunEscapeStep),
+                                        GUEST_CELL(Battle_EnemyDoNothing),
+                                        GUEST_CELL(func_801E5288)};
 
 /* D_800C2690 */
-Callback g_BossStepHandlers[6] = {Battle_EnemyEnterStep1,   Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1,
-                                  Battle_EnemyUpdateRecoil, Boss_RunDefeatSubStep,    Battle_EnemyRunHPChange};
+GuestCallback g_BossStepHandlers[6] = {GUEST_CELL(Battle_EnemyEnterStep1), GUEST_CELL(Battle_EnemyUpdateDamage),
+                                       GUEST_CELL(Battle_EnemyEnterStep1), GUEST_CELL(Battle_EnemyUpdateRecoil),
+                                       GUEST_CELL(Boss_RunDefeatSubStep),  GUEST_CELL(Battle_EnemyRunHPChange)};
 
 /* D_800C26A8 */
-Callback g_BossDefeatSubStepHandlers[2] = {Boss_RunDissolveStep, Boss_StepScriptAnimation};
+GuestCallback g_BossDefeatSubStepHandlers[2] = {GUEST_CELL(Boss_RunDissolveStep), GUEST_CELL(Boss_StepScriptAnimation)};
 /* D_800C26B0 */
-Callback g_BossDissolveStepHandlers[4]  = {Boss_StartDissolveFlash, Boss_FlashDissolveTint, Boss_ExpandGlowRing,
-                                           Boss_ShrinkDefeatBody};
+GuestCallback g_BossDissolveStepHandlers[4]  = {GUEST_CELL(Boss_StartDissolveFlash), GUEST_CELL(Boss_FlashDissolveTint),
+                                                GUEST_CELL(Boss_ExpandGlowRing), GUEST_CELL(Boss_ShrinkDefeatBody)};
 /* D_800C26C0 */
-Callback g_BossTorastScriptHandlers[3]  = {Boss_DoNothing, Boss_DoNothing_800C1CC8, Boss_DoNothing_800C1CD0};
+GuestCallback g_BossTorastScriptHandlers[3]  = {GUEST_CELL(Boss_DoNothing), GUEST_CELL(Boss_DoNothing_800C1CC8),
+                                                GUEST_CELL(Boss_DoNothing_800C1CD0)};
 
 /* D_800C26CC */
-Callback g_BossKassenModeHandlers[12] = {Boss_InitKassenScript,
-                                         Battle_EnemyDoNothing,
-                                         Battle_EnemyRequestStance,
-                                         Battle_EnemyUpdateIdle,
-                                         Battle_EnemyModeStartAction,
-                                         Battle_EnemyUpdateStrike,
-                                         Boss_RunStep,
-                                         Battle_EnemyUpdateCast,
-                                         Battle_EnemyUpdateAction,
-                                         Battle_EnemyRunEscapeStep,
-                                         Battle_EnemyDoNothing,
-                                         func_801E5288};
+GuestCallback g_BossKassenModeHandlers[12] = {GUEST_CELL(Boss_InitKassenScript),
+                                              GUEST_CELL(Battle_EnemyDoNothing),
+                                              GUEST_CELL(Battle_EnemyRequestStance),
+                                              GUEST_CELL(Battle_EnemyUpdateIdle),
+                                              GUEST_CELL(Battle_EnemyModeStartAction),
+                                              GUEST_CELL(Battle_EnemyUpdateStrike),
+                                              GUEST_CELL(Boss_RunStep),
+                                              GUEST_CELL(Battle_EnemyUpdateCast),
+                                              GUEST_CELL(Battle_EnemyUpdateAction),
+                                              GUEST_CELL(Battle_EnemyRunEscapeStep),
+                                              GUEST_CELL(Battle_EnemyDoNothing),
+                                              GUEST_CELL(func_801E5288)};
 
 /* D_800C26FC */
-Callback g_BossKassenScriptHandlers[3] = {Boss_DoNothing_800C1DAC, Boss_DoNothing_800C1DB4, Boss_DoNothing_800C1DBC};
+GuestCallback g_BossKassenScriptHandlers[3] = {GUEST_CELL(Boss_DoNothing_800C1DAC), GUEST_CELL(Boss_DoNothing_800C1DB4),
+                                               GUEST_CELL(Boss_DoNothing_800C1DBC)};
 
 /* D_800C2708 */
-Callback g_BossGaltelModeHandlers[12] = {Boss_InitGaltelScript,
-                                         Battle_EnemyDoNothing,
-                                         Battle_EnemyRequestStance,
-                                         Battle_EnemyUpdateIdle,
-                                         Battle_EnemyModeStartAction,
-                                         Battle_EnemyUpdateStrike,
-                                         Boss_RunStep,
-                                         Battle_EnemyUpdateCast,
-                                         Battle_EnemyUpdateAction,
-                                         Battle_EnemyRunEscapeStep,
-                                         Battle_EnemyDoNothing,
-                                         func_801E5288};
+GuestCallback g_BossGaltelModeHandlers[12] = {GUEST_CELL(Boss_InitGaltelScript),
+                                              GUEST_CELL(Battle_EnemyDoNothing),
+                                              GUEST_CELL(Battle_EnemyRequestStance),
+                                              GUEST_CELL(Battle_EnemyUpdateIdle),
+                                              GUEST_CELL(Battle_EnemyModeStartAction),
+                                              GUEST_CELL(Battle_EnemyUpdateStrike),
+                                              GUEST_CELL(Boss_RunStep),
+                                              GUEST_CELL(Battle_EnemyUpdateCast),
+                                              GUEST_CELL(Battle_EnemyUpdateAction),
+                                              GUEST_CELL(Battle_EnemyRunEscapeStep),
+                                              GUEST_CELL(Battle_EnemyDoNothing),
+                                              GUEST_CELL(func_801E5288)};
 
 /* D_800C2738 */
-Callback g_BossGaltelScriptHandlers[3] = {Boss_DoNothing_800C1E98, Boss_DoNothing_800C1EA0, Boss_DoNothing_800C1EA8};
+GuestCallback g_BossGaltelScriptHandlers[3] = {GUEST_CELL(Boss_DoNothing_800C1E98), GUEST_CELL(Boss_DoNothing_800C1EA0),
+                                               GUEST_CELL(Boss_DoNothing_800C1EA8)};
 
 /* D_800C2744 */
-Callback g_BossDoksenModeHandlers[12] = {Boss_InitDoksenScript,
-                                         Battle_EnemyDoNothing,
-                                         Battle_EnemyRequestStance,
-                                         Battle_EnemyUpdateIdle,
-                                         Battle_EnemyModeStartAction,
-                                         Battle_EnemyUpdateStrike,
-                                         Boss_RunStep,
-                                         Battle_EnemyUpdateCast,
-                                         Battle_EnemyUpdateAction,
-                                         Battle_EnemyRunEscapeStep,
-                                         Battle_EnemyDoNothing,
-                                         func_801E5288};
+GuestCallback g_BossDoksenModeHandlers[12] = {GUEST_CELL(Boss_InitDoksenScript),
+                                              GUEST_CELL(Battle_EnemyDoNothing),
+                                              GUEST_CELL(Battle_EnemyRequestStance),
+                                              GUEST_CELL(Battle_EnemyUpdateIdle),
+                                              GUEST_CELL(Battle_EnemyModeStartAction),
+                                              GUEST_CELL(Battle_EnemyUpdateStrike),
+                                              GUEST_CELL(Boss_RunStep),
+                                              GUEST_CELL(Battle_EnemyUpdateCast),
+                                              GUEST_CELL(Battle_EnemyUpdateAction),
+                                              GUEST_CELL(Battle_EnemyRunEscapeStep),
+                                              GUEST_CELL(Battle_EnemyDoNothing),
+                                              GUEST_CELL(func_801E5288)};
 
 /* D_800C2774 */
-Callback g_BossDoksenScriptHandlers[3] = {Boss_DoNothing_800C1F84, Boss_DoNothing_800C1F8C, Boss_DoNothing_800C1F94};
+GuestCallback g_BossDoksenScriptHandlers[3] = {GUEST_CELL(Boss_DoNothing_800C1F84), GUEST_CELL(Boss_DoNothing_800C1F8C),
+                                               GUEST_CELL(Boss_DoNothing_800C1F94)};

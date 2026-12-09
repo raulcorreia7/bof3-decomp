@@ -209,7 +209,7 @@ u8* g_AreaSetupLists[9] = {g_AreaSetupChain0, g_AreaSetupChain1, g_AreaSetupChai
                            g_AreaSetupChain3, g_AreaSetupChain4, g_AreaSetupChain5,
                            g_AreaSetupChain6, g_AreaSetupChain7, g_AreaSetupChain8};
 
-Callback g_AreaAreaScripts[1] = {Area_StartScrollRoute0};
+GuestCallback g_AreaAreaScripts[1] = {GUEST_CELL(Area_StartScrollRoute0)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

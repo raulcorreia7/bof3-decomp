@@ -13,11 +13,11 @@ FAKE_ALIAS_DECL(u8 D_80146871);
 
 /* g_SceneModeTasks */
 /* D_801FE26C */
-extern Callback           g_SceneModeTasks[];
+extern GuestCallback  g_SceneModeTasks[];
 /* D_801FE280 */
-extern u8                 g_ScenePartySeedIds[];
+extern u8             g_ScenePartySeedIds[];
 /* D_801FE308 */
-extern SceneActorCallback g_SceneWoodsActorHandlers[];
+extern SceneActorCell g_SceneWoodsActorHandlers[];
 
 /* D_801FE350 */
 extern u8 g_SceneWoodsCellTriggers[];
@@ -93,8 +93,8 @@ void                    Scene_RunFrame(void);
 extern ScenarioHandlers g_Scenario01Handlers;
 
 /* D_801FE364 */
-extern Callback g_Scenario01RunHandlers[];
+extern GuestCallback g_Scenario01RunHandlers[];
 /* D_801FE370 */
-extern Callback g_Scenario01DispatchHandlers[];
+extern GuestCallback g_Scenario01DispatchHandlers[];
 
 #endif

@@ -183,8 +183,8 @@ MATCH s32 Menu_Ability_Use(s32 character_index, s32 target_index, s32 ability_id
     }
 
     character = character_index & BYTE_MASK;
-    ability =
-        g_MenuAbilityUseHandlers[cost & BYTE_MASK](character, target_index & BYTE_MASK, use_battle_record & BYTE_MASK);
+    ability   = CALL_GUEST_AS(MenuAbilityCallback, g_MenuAbilityUseHandlers[cost & BYTE_MASK])(
+        character, target_index & BYTE_MASK, use_battle_record & BYTE_MASK);
     if ((ability & BYTE_MASK) == 1 || (ability & BYTE_MASK) == 5) {
         record->ap -= Char_AbilityGetCost(character, ability_id & BYTE_MASK, 0) & BYTE_MASK;
     }

@@ -145,7 +145,7 @@ u8 g_AreaCameraScript3[28] = {244, 9,   160, 0,   227, 42,  162, 161, 2,   95,  
 
 u8* g_AreaCameraScripts[4] = {g_AreaCameraScript0, g_AreaCameraScript1, g_AreaCameraScript2, g_AreaCameraScript3};
 
-Callback g_AreaAreaScripts[2] = {Area_StepCameraDistance, Area_SpawnEmotionIcon};
+GuestCallback g_AreaAreaScripts[2] = {GUEST_CELL(Area_StepCameraDistance), GUEST_CELL(Area_SpawnEmotionIcon)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,

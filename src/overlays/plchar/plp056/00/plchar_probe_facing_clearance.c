@@ -11,31 +11,38 @@
 /* func_801D0814 */
 
 /* D_801D0858 */
-Callback g_PlCharRyuRouteModeStepHandlers[3] = {PlChar_StartTurnRyu, PlChar_RunStepScriptRyu, Actor_EndRoute};
+GuestCallback g_PlCharRyuRouteModeStepHandlers[3] = {GUEST_CELL(PlChar_StartTurnRyu),
+                                                     GUEST_CELL(PlChar_RunStepScriptRyu), GUEST_CELL(Actor_EndRoute)};
 
 /* D_801D0864 */
-Callback g_PlCharWalkInteractStepHandlers[3] = {PlChar_StartFacingInteract, PlChar_RunFacingInteract,
-                                                PlChar_AdvanceScript};
+GuestCallback g_PlCharWalkInteractStepHandlers[3] = {
+    GUEST_CELL(PlChar_StartFacingInteract), GUEST_CELL(PlChar_RunFacingInteract), GUEST_CELL(PlChar_AdvanceScript)};
 
 /* D_801D0870 */
-Callback g_PlCharMomoRouteStepHandlers[3] = {PlChar_StartTurn, PlChar_AdvanceFacingTurn, Actor_EndRoute};
+GuestCallback g_PlCharMomoRouteStepHandlers[3] = {GUEST_CELL(PlChar_StartTurn), GUEST_CELL(PlChar_AdvanceFacingTurn),
+                                                  GUEST_CELL(Actor_EndRoute)};
 
 /* D_801D087C */
-Callback g_PlCharLinkSlotStepHandlers[3]  = {PlChar_StartFreeFacing, PlChar_ClaimLinkSlot, PlChar_PollScriptRequest};
+GuestCallback g_PlCharLinkSlotStepHandlers[3]  = {GUEST_CELL(PlChar_StartFreeFacing), GUEST_CELL(PlChar_ClaimLinkSlot),
+                                                  GUEST_CELL(PlChar_PollScriptRequest)};
 /* D_801D0888 */
-Callback g_PlCharPecoRouteStepHandlers[3] = {PlChar_StartTurnPeco, PlChar_RunStepScript, PlChar_RunAnimation};
+GuestCallback g_PlCharPecoRouteStepHandlers[3] = {GUEST_CELL(PlChar_StartTurnPeco), GUEST_CELL(PlChar_RunStepScript),
+                                                  GUEST_CELL(PlChar_RunAnimation)};
 /* D_801D0894 */
-Callback g_PlCharPersonalActionStepHandlers[2]    = {PlChar_RunPersonalActionSubMode, PlChar_RunFacingTurnSubMode};
+GuestCallback g_PlCharPersonalActionStepHandlers[2]    = {GUEST_CELL(PlChar_RunPersonalActionSubMode),
+                                                          GUEST_CELL(PlChar_RunFacingTurnSubMode)};
 /* D_801D089C */
-Callback g_PlCharPersonalActionSubStepHandlers[5] = {PlChar_FaceFreeDirection, PlChar_RunPersonalAction,
-                                                     PlChar_AdvancePaletteScript, PlChar_StartFacingScript,
-                                                     PlChar_ClearSlotRefIfUnused};
+GuestCallback g_PlCharPersonalActionSubStepHandlers[5] = {
+    GUEST_CELL(PlChar_FaceFreeDirection), GUEST_CELL(PlChar_RunPersonalAction), GUEST_CELL(PlChar_AdvancePaletteScript),
+    GUEST_CELL(PlChar_StartFacingScript), GUEST_CELL(PlChar_ClearSlotRefIfUnused)};
 /* D_801D08B0 */
-Callback g_PlCharFacingTurnSubStepHandlers[3]     = {PlChar_StartFacingTurn, PlChar_ReleaseSpawnedActor,
-                                                     PlChar_ClearModeIfUnused};
+GuestCallback g_PlCharFacingTurnSubStepHandlers[3] = {
+    GUEST_CELL(PlChar_StartFacingTurn), GUEST_CELL(PlChar_ReleaseSpawnedActor), GUEST_CELL(PlChar_ClearModeIfUnused)};
 /* D_801D08BC */
-Callback g_PlCharRouteModeHandlers[3]             = {PlChar_UpdateRyuRouteMode, PlChar_UpdateMomoRouteMode,
-                                                     PlChar_UpdatePecoRouteMode};
+GuestCallback g_PlCharRouteModeHandlers[3]     = {GUEST_CELL(PlChar_UpdateRyuRouteMode),
+                                                  GUEST_CELL(PlChar_UpdateMomoRouteMode),
+                                                  GUEST_CELL(PlChar_UpdatePecoRouteMode)};
 /* D_801D08C8 */
-Callback g_PlCharCharacterModeHandlers[3]         = {PlChar_RunWalkInteractMode, PlChar_UpdateLinkSlotMode,
-                                                     PlChar_RunPersonalActionMode};
+GuestCallback g_PlCharCharacterModeHandlers[3] = {GUEST_CELL(PlChar_RunWalkInteractMode),
+                                                  GUEST_CELL(PlChar_UpdateLinkSlotMode),
+                                                  GUEST_CELL(PlChar_RunPersonalActionMode)};

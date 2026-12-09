@@ -79,8 +79,8 @@ static inline void Boss_StartEnemyScriptAction(u8* script, EnemyScriptCallback h
 
 void Battle_EnemyRunHPChange(void);
 
-extern Callback g_BossStepHandlers[];
-extern Callback g_BossEnemyScriptModeHandlers[];
-extern Callback g_BossModeHandlers[];
+extern GuestCallback g_BossStepHandlers[];
+extern GuestCallback g_BossEnemyScriptModeHandlers[];
+extern GuestCallback g_BossModeHandlers[];
 
 #endif

@@ -8,29 +8,29 @@
 #include <memory.h>
 
 /* The disc's colour rows: one byte table per channel, indexed by the work record's byte 6. */
-extern u8       D_801F4D5D[];
-extern u8       D_801F4D5E[];
+extern u8            D_801F4D5D[];
+extern u8            D_801F4D5E[];
 /* D_801F4D68 */
-extern Callback g_AreaModeHandlers[];
-extern u8       D_801F4D78[];
-extern u8       D_801F4D79[];
-extern Callback D_801F4D80[];
+extern GuestCallback g_AreaModeHandlers[];
+extern u8            D_801F4D78[];
+extern u8            D_801F4D79[];
+extern GuestCallback D_801F4D80[];
 /* The vertex triplets the curtain projects: x, y and z bytes, four per quad. */
-extern s8       D_801F4D94[][4][3];
+extern s8            D_801F4D94[][4][3];
 /* The quad table the curtain walks: eight entries per variant, a word each. */
-extern u32      D_801F4DF4[][2];
+extern u32           D_801F4DF4[][2];
 
 extern s8 D_801F4E34[][2][2];
 
-extern Callback D_801F4E54[];
-extern u8       D_801F4E6C[];
-extern u8       D_801F4E70[];
-extern u8       D_801F4E74[];
+extern GuestCallback D_801F4E54[];
+extern u8            D_801F4E6C[];
+extern u8            D_801F4E70[];
+extern u8            D_801F4E74[];
 /* The ground patch tables Area_LightColumnDrawGlow samples by mode: cell x, cell y, height and radius. */
-extern u8       D_801F4E78[];
-extern u8       D_801F4E7C[];
-extern u8       D_801F4E80[];
-extern u8       D_801F4E84[];
+extern u8            D_801F4E78[];
+extern u8            D_801F4E7C[];
+extern u8            D_801F4E80[];
+extern u8            D_801F4E84[];
 
 /* func_801F41F0 */
 void Area_LightColumnCopyFrame(s32 page, s32 column);

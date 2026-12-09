@@ -7,15 +7,15 @@
 #include "overlays/area/worlds/world01.h"
 
 /* D_80146954 declared in sys/actor.h. */
-extern Callback g_AreaModeHandlers[];
-extern u8       D_801F4644[];
-extern u8       D_801F464C[];
-extern u8       D_801F4654[];
-extern u16      D_801F5384[];
-extern u16      D_801F5390[];
-extern u16      D_801F539C[];
-extern s32      D_801F53A0;
-extern s32      D_801F53A4;
+extern GuestCallback g_AreaModeHandlers[];
+extern u8            D_801F4644[];
+extern u8            D_801F464C[];
+extern u8            D_801F4654[];
+extern u16           D_801F5384[];
+extern u16           D_801F5390[];
+extern u16           D_801F539C[];
+extern s32           D_801F53A0;
+extern s32           D_801F53A4;
 
 /* The ring a mode draws: the screen origin, the radius and vertical span of its
  * quads, and the angle its points step by. It overlays the task's velocity

@@ -1,7 +1,7 @@
 /* magic166: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic166_03.h"
 
-static Callback s_BMagicMonopolizeStarStepHandlers[];
+static GuestCallback s_BMagicMonopolizeStarStepHandlers[];
 
 /* func_801EED04 */
 static void BMagic_SpawnHiddenEffects(void);
@@ -109,4 +109,5 @@ MATCH static void BMagic_MonopolizeStarDraw(void) {
 /* func_801EF69C */
 
 /* D_801EF71C */
-static Callback s_BMagicMonopolizeStarStepHandlers[2] = {BMagic_MonopolizeStarPlace, BMagic_MonopolizeStarDrift};
+static GuestCallback s_BMagicMonopolizeStarStepHandlers[2] = {GUEST_CELL(BMagic_MonopolizeStarPlace),
+                                                              GUEST_CELL(BMagic_MonopolizeStarDrift)};

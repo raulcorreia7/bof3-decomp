@@ -1,8 +1,9 @@
 #include "magic064_03.h"
 
 /* D_801F1394 */
-Callback g_BMagicEffectModeHandlers[4] = {Effect_ClearTimerNextStep, BMagic_WeretigerDimDown,
-                                          BMagic_WeretigerDimWaitOwner, BMagic_WeretigerDimUp};
+GuestCallback g_BMagicEffectModeHandlers[4] = {
+    GUEST_CELL(Effect_ClearTimerNextStep), GUEST_CELL(BMagic_WeretigerDimDown),
+    GUEST_CELL(BMagic_WeretigerDimWaitOwner), GUEST_CELL(BMagic_WeretigerDimUp)};
 
 /* D_801F13A4 */
 Vec2U16 g_BMagicWeretigerSpriteUVs[4] = {

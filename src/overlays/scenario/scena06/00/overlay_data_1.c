@@ -7,5 +7,5 @@ ScenarioHandlers g_Scenario06Handlers ALIGNED(4) = {
     Scene_RunFrame, Scene_DispatchActor, Scene_CheckRhapalaStep, Scene_CheckNever, Scene_CheckRhapalaCell,
 };
 /* D_801FE3D8 */
-Callback g_SceneRhapalaModes[3] ALIGNED(4) = {(Callback)Scene_InitRhapalaChapter, (Callback)Scene_ModeEnterArea,
-                                              (Callback)Scene_ModeRun};
+GuestCallback g_SceneRhapalaModes[3] ALIGNED(4) = {GUEST_CELL(Scene_InitRhapalaChapter),
+                                                   GUEST_CELL(Scene_ModeEnterArea), GUEST_CELL(Scene_ModeRun)};

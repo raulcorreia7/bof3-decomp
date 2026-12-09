@@ -14,5 +14,6 @@ u8 g_FlockScript[4][2] ALIGNED(4) = {
     {0x01, 0x00},
     {0x01, 0x01}
 };
-void (*g_AreaMode2ModeHandlers[2])(void)
-    ALIGNED(4) = {(void (*)(void))func_801F4544, (void (*)(void))Area_StepStreamSetDrawMode};
+/* D_801F5034 */
+GuestCallback g_AreaMode2ModeHandlers[2] ALIGNED(4) = {GUEST_CELL(func_801F4544),
+                                                       GUEST_CELL(Area_StepStreamSetDrawMode)};

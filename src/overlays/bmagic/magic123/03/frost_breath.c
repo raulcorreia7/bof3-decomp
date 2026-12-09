@@ -91,7 +91,7 @@ MATCH static void BMagic_FrostBreathStart(void) {
 
 /* func_801EF108 */
 MATCH void BMagic_FrostBreathSlotUpdate(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 2), step, g_Self);
+    SYS_DISPATCH_TASK_CELL((g_BMagicEffectModeHandlers + 2), step, g_Self);
 }
 
 /* func_801EF14C */
@@ -300,4 +300,5 @@ draw:
 #include "overlays/bmagic/shared/Actor_Clear.inc.c"
 
 /* D_801EFD54 */
-Callback g_BMagicEffectModeHandlers[2] = {BMagic_FrostBreathSlotUpdate, BMagic_FrostBreathSlotUpdate};
+GuestCallback g_BMagicEffectModeHandlers[2] = {GUEST_CELL(BMagic_FrostBreathSlotUpdate),
+                                               GUEST_CELL(BMagic_FrostBreathSlotUpdate)};

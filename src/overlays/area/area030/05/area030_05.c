@@ -30,10 +30,13 @@ static void Fishing_ShopDrawNeededWindow(u16 x, u16 y);
 static void Fishing_ShopDrawQuantityWindow(u16 x, u16 y);
 
 /* D_800F71F0 */
-static Callback s_ShopStepHandlers[11] = {
-    Fishing_ShopOpen,      Fishing_ShopChooseTrade,     Fishing_ShopConfirmAll,     Fishing_ShopInit,
-    Fishing_ShopWaitOpen,  Fishing_ShopChooseItem,      Fishing_ShopChooseQuantity, Fishing_ShopConfirm,
-    Fishing_ShopTooGreedy, Fishing_ShopConfirmAllInput, Fishing_ShopExit,
+static GuestCallback s_ShopStepHandlers[11] = {
+    GUEST_CELL(Fishing_ShopOpen),           GUEST_CELL(Fishing_ShopChooseTrade),
+    GUEST_CELL(Fishing_ShopConfirmAll),     GUEST_CELL(Fishing_ShopInit),
+    GUEST_CELL(Fishing_ShopWaitOpen),       GUEST_CELL(Fishing_ShopChooseItem),
+    GUEST_CELL(Fishing_ShopChooseQuantity), GUEST_CELL(Fishing_ShopConfirm),
+    GUEST_CELL(Fishing_ShopTooGreedy),      GUEST_CELL(Fishing_ShopConfirmAllInput),
+    GUEST_CELL(Fishing_ShopExit),
 };
 
 /* The 16-byte table after the dispatch pointers; no reader in this image. */
@@ -68,12 +71,12 @@ static u8 pad_800F724E = 0, pad_800F724F = 0;
 
 /* func_800F500C */
 MATCH void Fishing_ShopUpdate(void) {
-    s_ShopStepHandlers[s_ShopMode]();
+    CALL_GUEST(s_ShopStepHandlers[s_ShopMode])();
 }
 
 /* func_800F5048 */
 MATCH static void Fishing_ShopOpen(void) {
-    s_ShopStepHandlers[3 + g_FishingShopStep]();
+    CALL_GUEST(s_ShopStepHandlers[3 + g_FishingShopStep])();
     Fishing_DrawWindowFrame(MENU_HEADER_X, MENU_HEADER_Y, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, 0);
     Fishing_ShopDrawTradeList(0);
     Fishing_ShopDrawNeeded();
@@ -99,7 +102,7 @@ MATCH static void Fishing_ShopWaitOpen(void) {
 
 /* func_800F5138 */
 MATCH static void Fishing_ShopChooseTrade(void) {
-    s_ShopStepHandlers[5 + g_FishingShopStep]();
+    CALL_GUEST(s_ShopStepHandlers[5 + g_FishingShopStep])();
     Fishing_ShopDrawBackdrop();
     Fishing_ShopDrawNeeded();
     if (((s8)s_ListCursor & (FISHING_SHOP_CURSOR_CHOSEN | FISHING_SHOP_CURSOR_LOCKED)) == 0) {
@@ -318,7 +321,7 @@ MATCH static void Fishing_ShopTooGreedy(void) {
 
 /* func_800F5BA4 */
 MATCH static void Fishing_ShopConfirmAll(void) {
-    s_ShopStepHandlers[9 + g_FishingShopStep]();
+    CALL_GUEST(s_ShopStepHandlers[9 + g_FishingShopStep])();
 }
 
 /* func_800F5BE0 */

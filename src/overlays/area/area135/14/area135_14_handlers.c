@@ -1,6 +1,7 @@
 #include "area135_14.h"
 
-Callback D_801F61F8[2]                         = {func_801F2CD0, func_801F2D20};
+GuestCallback D_801F61F8[2]                         = {GUEST_CELL(func_801F2CD0), GUEST_CELL(func_801F2D20)};
 /* D_801F6200 */
-Callback g_AreaBlackShipMarkersModeHandlers[4] = {Area_BlackShipMarkersPlaceFirst, Area_BlackShipMarkersWait,
-                                                  Area_BlackShipMarkersStart, Area_BlackShipMarkersDraw};
+GuestCallback g_AreaBlackShipMarkersModeHandlers[4] = {
+    GUEST_CELL(Area_BlackShipMarkersPlaceFirst), GUEST_CELL(Area_BlackShipMarkersWait),
+    GUEST_CELL(Area_BlackShipMarkersStart), GUEST_CELL(Area_BlackShipMarkersDraw)};

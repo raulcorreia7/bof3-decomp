@@ -1,23 +1,24 @@
 #include "scena10_00.h"
 
 /* D_801FE8F4 */
-Callback g_SceneFrameHandlers[3] = {Scene_ModeStart, Scene_ModeEnterArea, Scene_ModeRun};
+GuestCallback g_SceneFrameHandlers[3] = {GUEST_CELL(Scene_ModeStart), GUEST_CELL(Scene_ModeEnterArea),
+                                         GUEST_CELL(Scene_ModeRun)};
 
 /* D_801FE900 */
-Callback g_SceneStateHandlers[14] = {Scene_ModeIdle,
-                                     Scene_RunGarrFlashback,
-                                     Scene_RunDeisMeeting,
-                                     Scene_RunGuildDock,
-                                     Scene_RunShipParts,
-                                     Scene_RunAnglerFight,
-                                     Scene_RunSeaVoyage,
-                                     Scene_RunZigVoyage,
-                                     0,
-                                     0,
-                                     Scene_RunCaveTrigger,
-                                     Scene_RunTowerEntry,
-                                     Scene_RunTidalCaves,
-                                     Scene_RunGaistDuel};
+GuestCallback g_SceneStateHandlers[14] = {GUEST_CELL(Scene_ModeIdle),
+                                          GUEST_CELL(Scene_RunGarrFlashback),
+                                          GUEST_CELL(Scene_RunDeisMeeting),
+                                          GUEST_CELL(Scene_RunGuildDock),
+                                          GUEST_CELL(Scene_RunShipParts),
+                                          GUEST_CELL(Scene_RunAnglerFight),
+                                          GUEST_CELL(Scene_RunSeaVoyage),
+                                          GUEST_CELL(Scene_RunZigVoyage),
+                                          0,
+                                          0,
+                                          GUEST_CELL(Scene_RunCaveTrigger),
+                                          GUEST_CELL(Scene_RunTowerEntry),
+                                          GUEST_CELL(Scene_RunTidalCaves),
+                                          GUEST_CELL(Scene_RunGaistDuel)};
 
 /* D_801FE938 */
 u8  g_SceneDockNpcSpawn[20]  = {0x01, 0x01, 0xEB, 0x00, 0x03, 0x03, 0x00, 0x55, 0x00, 0x08,

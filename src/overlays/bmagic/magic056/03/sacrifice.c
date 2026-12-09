@@ -6,8 +6,8 @@ typedef struct BMagicSacrificeCloneStepHandlers {
 } BMagicSacrificeCloneStepHandlers;
 
 static const BMagicSacrificeCloneStepHandlers s_BMagicSacrificeCloneStepHandlers;
-static Callback                               s_BMagicSacrificeDomeStepHandlers[];
-static Callback                               s_BMagicSacrificeShadowStepHandlers[];
+static GuestCallback                          s_BMagicSacrificeDomeStepHandlers[];
+static GuestCallback                          s_BMagicSacrificeShadowStepHandlers[];
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
@@ -427,13 +427,15 @@ static const BMagicSacrificeCloneStepHandlers s_BMagicSacrificeCloneStepHandlers
 };
 
 /* D_801F0744 */
-Callback g_BMagicEffectModeHandlers[4] = {BMagic_SacrificeDomeUpdate, BMagic_SacrificeDomeUpdate,
-                                          BMagic_SacrificeShadowUpdate, BMagic_SacrificeCloneUpdate};
+GuestCallback g_BMagicEffectModeHandlers[4] = {
+    GUEST_CELL(BMagic_SacrificeDomeUpdate), GUEST_CELL(BMagic_SacrificeDomeUpdate),
+    GUEST_CELL(BMagic_SacrificeShadowUpdate), GUEST_CELL(BMagic_SacrificeCloneUpdate)};
 
 /* D_801F0754 */
-static Callback s_BMagicSacrificeDomeStepHandlers[3] = {Effect_CopyBattlerCoords, BMagic_SacrificeDomeExpand,
-                                                        BMagic_SacrificeDomeEnd};
+static GuestCallback s_BMagicSacrificeDomeStepHandlers[3] = {
+    GUEST_CELL(Effect_CopyBattlerCoords), GUEST_CELL(BMagic_SacrificeDomeExpand), GUEST_CELL(BMagic_SacrificeDomeEnd)};
 
 /* D_801F0760 */
-static Callback s_BMagicSacrificeShadowStepHandlers[4] = {Effect_CopyBattlerCoords_801EFAD8, BMagic_SacrificeShadowGrow,
-                                                          Effect_HoldShadowStep, Effect_CountDownTimerCapped};
+static GuestCallback s_BMagicSacrificeShadowStepHandlers[4] = {
+    GUEST_CELL(Effect_CopyBattlerCoords_801EFAD8), GUEST_CELL(BMagic_SacrificeShadowGrow),
+    GUEST_CELL(Effect_HoldShadowStep), GUEST_CELL(Effect_CountDownTimerCapped)};

@@ -229,8 +229,10 @@ u8 g_AreaCameraScript6[24] = {232, 5,  160, 0,   243, 3,  58, 4,  0, 232, 2,   2
 u8* g_AreaCameraScripts[7] = {g_AreaCameraScript0, g_AreaCameraScript1, g_AreaCameraScript2, g_AreaCameraScript3,
                               g_AreaCameraScript4, g_AreaCameraScript5, g_AreaCameraScript6};
 
-Callback g_AreaSteps[7] = {UI_MessageClear,   UI_MessageClearRequest, Area_ClearCellCodes,    Area_SetCellCodes,
-                           Area_TiltCameraUp, Area_TiltCameraDown,    Area_ResetCameraOffsetY};
+GuestCallback g_AreaSteps[7] = {GUEST_CELL(UI_MessageClear),        GUEST_CELL(UI_MessageClearRequest),
+                                GUEST_CELL(Area_ClearCellCodes),    GUEST_CELL(Area_SetCellCodes),
+                                GUEST_CELL(Area_TiltCameraUp),      GUEST_CELL(Area_TiltCameraDown),
+                                GUEST_CELL(Area_ResetCameraOffsetY)};
 
 u8 g_AreaSetupChain0[8] = {208, 0, 0, 18, 255, 0, 0, 0};
 

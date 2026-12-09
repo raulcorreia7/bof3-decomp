@@ -39,29 +39,29 @@ ASSERT_SIZE(AreaPart, 0x14);
 /* The projected quad's origin: x then y. */
 
 /* The payload's first words: the per-state handler pointers. */
-extern Callback D_801F4ED4[];
-extern u8       D_801F4EEC[];
-extern Callback D_801F4EF4[];
+extern GuestCallback D_801F4ED4[];
+extern u8            D_801F4EEC[];
+extern GuestCallback D_801F4EF4[];
 
 /* The part rows: the cell pair, four vertex cells and the part word, 20 bytes each. */
 extern AreaPart D_801F4F14[];
 
 /* Each sweep frame's first and last cell row. */
-extern u8       D_801F52E8[][2];
-extern u8       D_801F52E9[][2];
-extern Callback D_801F52F0[];
+extern u8            D_801F52E8[][2];
+extern u8            D_801F52E9[][2];
+extern GuestCallback D_801F52F0[];
 
 /* The two boards Area_MyriaStationPanelDraw draws: the scroll factor of each mode, the
  * four corner vertex offsets of each of the three runs, and the texture word
  * of each part. */
-extern Cell2    D_801F5304[]; /* the cell a state lands on, in tile units */
-extern u8       D_801F5308[];
+extern Cell2         D_801F5304[]; /* the cell a state lands on, in tile units */
+extern u8            D_801F5308[];
 /* D_801F530C */
-extern u8       g_AreaMyriaStationPanelShifts[];
-extern Vec3S16  D_801F5310[3][4];
-extern u32      D_801F5358[][2][3];
-extern Callback D_801F5388[];
-extern u8       D_801F539C[];
+extern u8            g_AreaMyriaStationPanelShifts[];
+extern Vec3S16       D_801F5310[3][4];
+extern u32           D_801F5358[][2][3];
+extern GuestCallback D_801F5388[];
+extern u8            D_801F539C[];
 /* The cell pair a part draw stages, then the drawer's own x and z offsets, as unsigned halfwords. */
 /* D_1F800034 viewed unsigned via SPAD_SCREEN_U16 in sys/scratchpad.h. */
 

@@ -12,27 +12,27 @@
 
 /* The state handler tables the dispatchers index. */
 /* D_801F47E8 */
-extern Callback g_AreaRyuDreamTilesStepHandlers[];
+extern GuestCallback g_AreaRyuDreamTilesStepHandlers[];
 /* The angular speed of the marker ring's wave, one per row parity. */
-extern s8       D_801F47F4[];
-extern u8       D_801F4D94[];
+extern s8            D_801F47F4[];
+extern u8            D_801F4D94[];
 /* The 5-byte cell-run rows at rows 2, 4 and 6 of the D_801F4D94 table; the
  * 0x7A, 0x7B and 0x7C flags retire them. */
-extern u8       D_801F4D9E[];
-extern u8       D_801F4DA8[];
-extern u8       D_801F4DB2[];
-extern u8       D_801F4DBC[];
+extern u8            D_801F4D9E[];
+extern u8            D_801F4DA8[];
+extern u8            D_801F4DB2[];
+extern u8            D_801F4DBC[];
 /* D_801F4DC4 */
-extern Callback g_AreaRyuDreamShadeDownHandlers[];
+extern GuestCallback g_AreaRyuDreamShadeDownHandlers[];
 
 void func_801F390C(void);
 void func_801F3740(void);
 
 /* D_801F4DCC */
-extern Callback g_AreaRyuDreamShadeUpHandlers[];
-extern u8       D_801F4DDC[];
-extern u8       D_801F4E0C[];
-extern u8       D_801F4E2C[];
+extern GuestCallback g_AreaRyuDreamShadeUpHandlers[];
+extern u8            D_801F4DDC[];
+extern u8            D_801F4E0C[];
+extern u8            D_801F4E2C[];
 
 /* func_801F4300 */
 void Area_CellSetRun(u8* table, u8 arg);

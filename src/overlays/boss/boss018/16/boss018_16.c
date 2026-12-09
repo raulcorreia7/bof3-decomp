@@ -44,7 +44,7 @@ MATCH static void Boss_InitClawScript(void) {
 
 /* func_800C197C */
 MATCH static void Boss_RunClawScript(s32 mode) {
-    g_BossClawScriptHandlers[(u8)mode]();
+    CALL_GUEST(g_BossClawScriptHandlers[(u8)mode])();
 }
 
 /* func_800C19B4 */
@@ -64,7 +64,7 @@ MATCH void Boss_DoNothing_800C19E0(void) {
 
 /* func_800C19E8 */
 MATCH void Boss_RunCawerMode(void) {
-    SYS_DISPATCH_TASK(g_BossCawerModeHandlers, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_BossCawerModeHandlers, mode, g_Self);
 }
 
 /* func_800C1A2C */
@@ -93,7 +93,7 @@ MATCH static void Boss_EndCawerEntrance(void) {
 
 /* func_800C1B18 */
 MATCH static void Boss_RunCawerScript(s32 mode) {
-    g_BossCawerScriptHandlers[(u8)mode]();
+    CALL_GUEST(g_BossCawerScriptHandlers[(u8)mode])();
 }
 
 /* func_800C1B50 */
@@ -114,7 +114,7 @@ MATCH static void Boss_DoNothing_800C1B7C(void) {
 
 /* func_800C1B84 */
 MATCH static void Boss_RunPatrioMode(void) {
-    SYS_DISPATCH_TASK(g_BossPatrioModeHandlers, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_BossPatrioModeHandlers, mode, g_Self);
 }
 
 /* func_800C1BC8 */
@@ -134,7 +134,7 @@ MATCH static void Boss_InitPatrioScript(void) {
 
 /* func_800C1C6C */
 MATCH static void Boss_RunPatrioScript(s32 mode) {
-    g_BossPatrioScriptHandlers[(u8)mode]();
+    CALL_GUEST(g_BossPatrioScriptHandlers[(u8)mode])();
 }
 
 /* func_800C1CA4 */
@@ -167,7 +167,7 @@ MATCH void Boss_RunDodaiMode(void) {
             g_BattleCurrentEnemy->script = g_BossLeftDodaiScripts;
         }
     }
-    g_BossDodaiModeHandlers[SELF(Actor)->header.mode]();
+    CALL_GUEST(g_BossDodaiModeHandlers[SELF(Actor)->header.mode])();
 }
 
 /* func_800C1DC4 */
@@ -193,7 +193,7 @@ MATCH void Boss_InitDodaiScript(void) {
 
 /* func_800C1EE4 */
 MATCH static void Boss_RunDodaiHitStep(void) {
-    SYS_DISPATCH_TASK(g_BossDodaiHitStepHandlers, step, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_BossDodaiHitStepHandlers, step, g_Self);
 }
 
 /* func_800C1F28 */
@@ -216,7 +216,7 @@ MATCH static void Boss_CollapseDodai(void) {
 
 /* func_800C1FF8 */
 MATCH static void Boss_RunDodaiShakeStep(void) {
-    SYS_DISPATCH_TASK(g_BossDodaiShakeStepHandlers, step, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_BossDodaiShakeStepHandlers, step, g_Self);
 }
 
 /* func_800C203C */
@@ -237,7 +237,7 @@ MATCH static void Boss_DoNothing_800C206C(void) {
 
 /* func_800C2074 */
 MATCH static void Boss_RunDodaiScript(s32 mode) {
-    g_BossDodaiScriptHandlers[(u8)mode]();
+    CALL_GUEST(g_BossDodaiScriptHandlers[(u8)mode])();
 }
 
 /* func_800C20AC */
@@ -569,47 +569,64 @@ u16 g_BossPatrioSoundIds[4] = {0x0602, 0x0602, 0xFFFF, 0xFFFF};
 u16 g_BossDodaiSoundIds[4] = {0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
 
 /* D_800C2CAC */
-Callback g_BossModeHandlers[12] = {
-    Boss_InitClawScript,         Boss_EndEntrance,          Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
-    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
-    Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     func_801E5288};
+GuestCallback g_BossModeHandlers[12] = {GUEST_CELL(Boss_InitClawScript),         GUEST_CELL(Boss_EndEntrance),
+                                        GUEST_CELL(Battle_EnemyRequestStance),   GUEST_CELL(Battle_EnemyUpdateIdle),
+                                        GUEST_CELL(Battle_EnemyModeStartAction), GUEST_CELL(Battle_EnemyUpdateStrike),
+                                        GUEST_CELL(Battle_EnemyUpdateHit),       GUEST_CELL(Battle_EnemyUpdateCast),
+                                        GUEST_CELL(Battle_EnemyUpdateAction),    GUEST_CELL(Battle_EnemyRunEscapeStep),
+                                        GUEST_CELL(Battle_EnemyDoNothing),       GUEST_CELL(func_801E5288)};
 
 /* D_800C2CDC */
-Callback g_BossClawScriptHandlers[3] = {Boss_RedirectClawTarget, Boss_DoNothing, Boss_DoNothing_800C19E0};
+GuestCallback g_BossClawScriptHandlers[3] = {GUEST_CELL(Boss_RedirectClawTarget), GUEST_CELL(Boss_DoNothing),
+                                             GUEST_CELL(Boss_DoNothing_800C19E0)};
 
 /* D_800C2CE8 */
-Callback g_BossCawerModeHandlers[12] = {
-    Boss_InitCawerScript,        Boss_EndCawerEntrance,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
-    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
-    Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     func_801E5288};
+GuestCallback g_BossCawerModeHandlers[12] = {
+    GUEST_CELL(Boss_InitCawerScript),        GUEST_CELL(Boss_EndCawerEntrance),
+    GUEST_CELL(Battle_EnemyRequestStance),   GUEST_CELL(Battle_EnemyUpdateIdle),
+    GUEST_CELL(Battle_EnemyModeStartAction), GUEST_CELL(Battle_EnemyUpdateStrike),
+    GUEST_CELL(Battle_EnemyUpdateHit),       GUEST_CELL(Battle_EnemyUpdateCast),
+    GUEST_CELL(Battle_EnemyUpdateAction),    GUEST_CELL(Battle_EnemyRunEscapeStep),
+    GUEST_CELL(Battle_EnemyDoNothing),       GUEST_CELL(func_801E5288)};
 
 /* D_800C2D18 */
-Callback g_BossCawerScriptHandlers[3] = {Boss_RedirectCawerTarget, Boss_DoNothing_800C1B74, Boss_DoNothing_800C1B7C};
+GuestCallback g_BossCawerScriptHandlers[3] = {GUEST_CELL(Boss_RedirectCawerTarget), GUEST_CELL(Boss_DoNothing_800C1B74),
+                                              GUEST_CELL(Boss_DoNothing_800C1B7C)};
 
 /* D_800C2D24 */
-Callback g_BossPatrioModeHandlers[12] = {
-    Boss_InitPatrioScript,       Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
-    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
-    Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     func_801E5288};
+GuestCallback g_BossPatrioModeHandlers[12] = {
+    GUEST_CELL(Boss_InitPatrioScript),       GUEST_CELL(Battle_EnemyDoNothing),
+    GUEST_CELL(Battle_EnemyRequestStance),   GUEST_CELL(Battle_EnemyUpdateIdle),
+    GUEST_CELL(Battle_EnemyModeStartAction), GUEST_CELL(Battle_EnemyUpdateStrike),
+    GUEST_CELL(Battle_EnemyUpdateHit),       GUEST_CELL(Battle_EnemyUpdateCast),
+    GUEST_CELL(Battle_EnemyUpdateAction),    GUEST_CELL(Battle_EnemyRunEscapeStep),
+    GUEST_CELL(Battle_EnemyDoNothing),       GUEST_CELL(func_801E5288)};
 
 /* D_800C2D54 */
-Callback g_BossPatrioScriptHandlers[3] = {Boss_RedirectPatrioTarget, Boss_DoNothing_800C1CC8, Boss_DoNothing_800C1CD0};
+GuestCallback g_BossPatrioScriptHandlers[3] = {
+    GUEST_CELL(Boss_RedirectPatrioTarget), GUEST_CELL(Boss_DoNothing_800C1CC8), GUEST_CELL(Boss_DoNothing_800C1CD0)};
 
 /* D_800C2D60 */
-Callback g_BossDodaiModeHandlers[13] = {
-    Boss_InitDodaiScript,        Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
-    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Boss_RunDodaiHitStep,      Battle_EnemyUpdateCast,
-    Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     func_801E5288,
-    Boss_RunDodaiShakeStep};
+GuestCallback g_BossDodaiModeHandlers[13] = {
+    GUEST_CELL(Boss_InitDodaiScript),        GUEST_CELL(Battle_EnemyDoNothing),
+    GUEST_CELL(Battle_EnemyRequestStance),   GUEST_CELL(Battle_EnemyUpdateIdle),
+    GUEST_CELL(Battle_EnemyModeStartAction), GUEST_CELL(Battle_EnemyUpdateStrike),
+    GUEST_CELL(Boss_RunDodaiHitStep),        GUEST_CELL(Battle_EnemyUpdateCast),
+    GUEST_CELL(Battle_EnemyUpdateAction),    GUEST_CELL(Battle_EnemyRunEscapeStep),
+    GUEST_CELL(Battle_EnemyDoNothing),       GUEST_CELL(func_801E5288),
+    GUEST_CELL(Boss_RunDodaiShakeStep)};
 
 /* D_800C2D94 */
-Callback g_BossDodaiHitStepHandlers[6] = {Battle_EnemyEnterStep1,   Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1,
-                                          Battle_EnemyUpdateRecoil, Boss_CollapseDodai,       Battle_EnemyRunHPChange};
+GuestCallback g_BossDodaiHitStepHandlers[6] = {GUEST_CELL(Battle_EnemyEnterStep1), GUEST_CELL(Battle_EnemyUpdateDamage),
+                                               GUEST_CELL(Battle_EnemyEnterStep1), GUEST_CELL(Battle_EnemyUpdateRecoil),
+                                               GUEST_CELL(Boss_CollapseDodai),     GUEST_CELL(Battle_EnemyRunHPChange)};
 
 /* D_800C2DAC */
-Callback g_BossDodaiShakeStepHandlers[3] = {Boss_ShakeDodai, Boss_DoNothing_800C2064, Boss_DoNothing_800C206C};
+GuestCallback g_BossDodaiShakeStepHandlers[3] = {GUEST_CELL(Boss_ShakeDodai), GUEST_CELL(Boss_DoNothing_800C2064),
+                                                 GUEST_CELL(Boss_DoNothing_800C206C)};
 /* D_800C2DB8 */
-Callback g_BossDodaiScriptHandlers[3]    = {Boss_ClearAction, Boss_PlayDodaiHitSE, Boss_DoNothing_800C210C};
+GuestCallback g_BossDodaiScriptHandlers[3]    = {GUEST_CELL(Boss_ClearAction), GUEST_CELL(Boss_PlayDodaiHitSE),
+                                                 GUEST_CELL(Boss_DoNothing_800C210C)};
 
 /* D_800C2DC4 */
 Cell2 g_BossDodaiTileOrigins[2] = {

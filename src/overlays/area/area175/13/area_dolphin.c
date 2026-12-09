@@ -5,7 +5,7 @@
 
 /* func_801F31E4 */
 MATCH static void Area_DolphinFadeUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F45F8, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(D_801F45F8, SELF(Actor)->header.mode);
 }
 
 /* func_801F3228 */
@@ -73,7 +73,7 @@ MATCH void Area_DrawScreenTint(void) {
 
 /* func_801F352C */
 MATCH static void Area_UpdateMode_801F352C(void) {
-    SYS_DISPATCH_BYTE(D_801F460C, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(D_801F460C, SELF(Actor)->header.mode);
 }
 
 /* func_801F3570 */
@@ -212,7 +212,7 @@ MATCH void func_801F40AC(void) {
 
 /* func_801F4204 */
 MATCH void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(D_801F5370, SELF(Actor)->vars[1]);
+    SYS_DISPATCH_BYTE_CELL(D_801F5370, SELF(Actor)->vars[1]);
 }
 
 MATCH static void func_801F4248(void) {
@@ -312,13 +312,15 @@ MATCH void func_801F4594(Actor* actor) {
     g_ScriptVars[0] = 0;
 }
 
-Callback D_801F45EC[3] = {Area_FairyVillageDolphinInitSpins, Area_UpdateSpin, Area_ClearActor};
+GuestCallback D_801F45EC[3] = {GUEST_CELL(Area_FairyVillageDolphinInitSpins), GUEST_CELL(Area_UpdateSpin),
+                               GUEST_CELL(Area_ClearActor)};
 
-Callback D_801F45F8[5] = {Area_DolphinFadeStart, Area_DolphinFadeIn, Area_DolphinFadeWaitMessage,
-                          Area_FadeOutScreenTint, Area_ClearActor_801F3418};
+GuestCallback D_801F45F8[5] = {GUEST_CELL(Area_DolphinFadeStart), GUEST_CELL(Area_DolphinFadeIn),
+                               GUEST_CELL(Area_DolphinFadeWaitMessage), GUEST_CELL(Area_FadeOutScreenTint),
+                               GUEST_CELL(Area_ClearActor_801F3418)};
 
-Callback D_801F460C[4] = {Area_DolphinDiscStart, Area_DolphinDiscGrow, Area_DolphinDiscShrink,
-                          Area_ClearActor_801F36BC};
+GuestCallback D_801F460C[4] = {GUEST_CELL(Area_DolphinDiscStart), GUEST_CELL(Area_DolphinDiscGrow),
+                               GUEST_CELL(Area_DolphinDiscShrink), GUEST_CELL(Area_ClearActor_801F36BC)};
 
 u8 g_AreaExits[36] = {52, 10, 175, 0, 128, 45, 0,  96, 0,  2, 1, 0,  45, 97, 175, 0, 128, 52,
                       0,  11, 0,   2, 5,   0,  63, 25, 87, 0, 0, 38, 0,  38, 0,   2, 4,   0};
@@ -547,43 +549,43 @@ u8* g_AreaSetupLists[12] = {g_AreaSetupChain0, g_AreaSetupChain1, g_AreaSetupCha
                             g_AreaSetupChain4, g_AreaSetupChain5, g_AreaSetupChain6,  g_AreaSetupChain7,
                             g_AreaSetupChain8, g_AreaSetupChain9, g_AreaSetupChain10, g_AreaSetupChain11};
 
-Callback g_AreaSteps[37] = {Fairy_AnswerWaitForNightfall,
-                            Fairy_AnswerReplayScene,
-                            FairyMusician_AnswerPlaySongs,
-                            FairyCopyShop_AnswerGiveItem,
-                            FairyCopyShop_AnswerConfirmItem,
-                            FairyCopyShop_AnswerChooseOther,
-                            FairyCasino_AnswerPlayGames,
-                            FairyCasino_AnswerHighLowRulesKnown,
-                            FairyCasino_AnswerHighLowRulesUnderstood,
-                            FairyCasino_AnswerHighLowKeepPlaying,
-                            FairyCasino_AnswerGameChoice,
-                            FairyCasino_AnswerNumbersRulesNeeded,
-                            FairyCasino_AnswerNumbersRulesUnderstood,
-                            FairyCasino_AnswerNumbersGiveUp,
-                            FairyCasino_AnswerNumbersPlayAgain,
-                            FairyCasino_AnswerPickNumbersInvite,
-                            FairyCasino_AnswerPickNumbersRulesRemembered,
-                            FairyCasino_AnswerPickNumbersRulesUnderstood,
-                            FairyCasino_AnswerPickNumbersTryAgain,
-                            FairyFortuneTeller_AnswerPreviousLifeName,
-                            FairyCasino_AnswerHighLowPlayAgain,
-                            FairyNickname_AnswerHelpNicknames,
-                            FairyNickname_AnswerWhoGivesNicknames,
-                            FairyNickname_AnswerThinkNewNickname,
-                            FairyNickname_AnswerLikeNickname,
-                            FairyNickname_AnswerKeepMakingNicknames,
-                            Fairy_AnswerKnowsWhatToDo,
-                            UI_MessageAnswerSet,
-                            FairySinger_AnswerHearSong,
-                            Area_QueueSelectEffect,
-                            Area_PinActorToScrollX,
-                            Area_FairyVillageDolphinShakeDuringMessage,
-                            func_801F40AC,
-                            Area_RunSubStep,
-                            func_801F431C,
-                            func_801F439C,
-                            func_801F446C};
+GuestCallback g_AreaSteps[37] = {GUEST_CELL(Fairy_AnswerWaitForNightfall),
+                                 GUEST_CELL(Fairy_AnswerReplayScene),
+                                 GUEST_CELL(FairyMusician_AnswerPlaySongs),
+                                 GUEST_CELL(FairyCopyShop_AnswerGiveItem),
+                                 GUEST_CELL(FairyCopyShop_AnswerConfirmItem),
+                                 GUEST_CELL(FairyCopyShop_AnswerChooseOther),
+                                 GUEST_CELL(FairyCasino_AnswerPlayGames),
+                                 GUEST_CELL(FairyCasino_AnswerHighLowRulesKnown),
+                                 GUEST_CELL(FairyCasino_AnswerHighLowRulesUnderstood),
+                                 GUEST_CELL(FairyCasino_AnswerHighLowKeepPlaying),
+                                 GUEST_CELL(FairyCasino_AnswerGameChoice),
+                                 GUEST_CELL(FairyCasino_AnswerNumbersRulesNeeded),
+                                 GUEST_CELL(FairyCasino_AnswerNumbersRulesUnderstood),
+                                 GUEST_CELL(FairyCasino_AnswerNumbersGiveUp),
+                                 GUEST_CELL(FairyCasino_AnswerNumbersPlayAgain),
+                                 GUEST_CELL(FairyCasino_AnswerPickNumbersInvite),
+                                 GUEST_CELL(FairyCasino_AnswerPickNumbersRulesRemembered),
+                                 GUEST_CELL(FairyCasino_AnswerPickNumbersRulesUnderstood),
+                                 GUEST_CELL(FairyCasino_AnswerPickNumbersTryAgain),
+                                 GUEST_CELL(FairyFortuneTeller_AnswerPreviousLifeName),
+                                 GUEST_CELL(FairyCasino_AnswerHighLowPlayAgain),
+                                 GUEST_CELL(FairyNickname_AnswerHelpNicknames),
+                                 GUEST_CELL(FairyNickname_AnswerWhoGivesNicknames),
+                                 GUEST_CELL(FairyNickname_AnswerThinkNewNickname),
+                                 GUEST_CELL(FairyNickname_AnswerLikeNickname),
+                                 GUEST_CELL(FairyNickname_AnswerKeepMakingNicknames),
+                                 GUEST_CELL(Fairy_AnswerKnowsWhatToDo),
+                                 GUEST_CELL(UI_MessageAnswerSet),
+                                 GUEST_CELL(FairySinger_AnswerHearSong),
+                                 GUEST_CELL(Area_QueueSelectEffect),
+                                 GUEST_CELL(Area_PinActorToScrollX),
+                                 GUEST_CELL(Area_FairyVillageDolphinShakeDuringMessage),
+                                 GUEST_CELL(func_801F40AC),
+                                 GUEST_CELL(Area_RunSubStep),
+                                 GUEST_CELL(func_801F431C),
+                                 GUEST_CELL(func_801F439C),
+                                 GUEST_CELL(func_801F446C)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,
@@ -608,7 +610,7 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
 
 s8 D_801F5360[16] = {-1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0};
 
-Callback D_801F5370[2] = {func_801F4248, func_801F426C};
+GuestCallback D_801F5370[2] = {GUEST_CELL(func_801F4248), GUEST_CELL(func_801F426C)};
 
 s8 D_801F5378[16] = {-1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0};
 

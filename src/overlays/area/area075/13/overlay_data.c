@@ -113,23 +113,23 @@ u8  D_801F5680[152] ALIGNED(4) = {
     0x08, 0x80, 0x01, 0xFE, 0xFE, 0xFD, 0xD0, 0x00, 0x00, 0x29, 0xFE, 0xFF, 0x00, 0xD0, 0x00, 0xFF, 0xFF, 0xD0, 0x08,
     0x80, 0x05, 0xFF, 0x00, 0x00, 0x00, 0xF1, 0x0B, 0x07, 0xF1, 0x0B, 0x00, 0xD0, 0x00, 0x20, 0xF8, 0xFD, 0xD0, 0x00,
     0x20, 0xF9, 0xD0, 0x08, 0x80, 0x29, 0xFE, 0xFD, 0xD0, 0x00, 0x20, 0xF9, 0xD0, 0x08, 0x80, 0x29, 0xFE, 0xFF, 0x00};
-u8*      D_801F5718[6]             = {(u8*)D_801F5680,        (u8*)D_801F5680 + 0x18, (u8*)D_801F5680 + 0x28,
-                                      (u8*)D_801F5680 + 0x38, (u8*)D_801F5680 + 0x6C, (u8*)D_801F5680 + 0x78};
-Callback D_801F5730[10] ALIGNED(4) = {(Callback)Area_AnswerForemanStartTest,
-                                      (Callback)Area_AnswerForemanReady,
-                                      (Callback)func_801F317C,
-                                      (Callback)Area_StartEvent30,
-                                      (Callback)Area_MarkActorSlot,
-                                      (Callback)Area_MarkActorSlot_801F321C,
-                                      (Callback)Area_ShowSlotEffects,
-                                      (Callback)func_801F32C8,
-                                      (Callback)Area_SpawnFiveActors,
-                                      (Callback)Area_RunSubStep};
-Callback D_801F5758[2] ALIGNED(4)  = {(Callback)func_801FD734, (Callback)func_801FD814};
-Callback D_801F5760[3] ALIGNED(4)  = {(Callback)func_801F3530, (Callback)Area_RunSubStep_801F35F4,
-                                      (Callback)func_801F36DC};
+u8*           D_801F5718[6]             = {(u8*)D_801F5680,        (u8*)D_801F5680 + 0x18, (u8*)D_801F5680 + 0x28,
+                                           (u8*)D_801F5680 + 0x38, (u8*)D_801F5680 + 0x6C, (u8*)D_801F5680 + 0x78};
+GuestCallback D_801F5730[10] ALIGNED(4) = {GUEST_CELL(Area_AnswerForemanStartTest),
+                                           GUEST_CELL(Area_AnswerForemanReady),
+                                           GUEST_CELL(func_801F317C),
+                                           GUEST_CELL(Area_StartEvent30),
+                                           GUEST_CELL(Area_MarkActorSlot),
+                                           GUEST_CELL(Area_MarkActorSlot_801F321C),
+                                           GUEST_CELL(Area_ShowSlotEffects),
+                                           GUEST_CELL(func_801F32C8),
+                                           GUEST_CELL(Area_SpawnFiveActors),
+                                           GUEST_CELL(Area_RunSubStep)};
+GuestCallback D_801F5758[2] ALIGNED(4)  = {GUEST_CELL(func_801FD734), GUEST_CELL(func_801FD814)};
+GuestCallback D_801F5760[3] ALIGNED(4)  = {GUEST_CELL(func_801F3530), GUEST_CELL(Area_RunSubStep_801F35F4),
+                                           GUEST_CELL(func_801F36DC)};
 /* D_801F576C */
-AreaLoad g_AreaLoad                = {
+AreaLoad      g_AreaLoad                = {
     area075_13_payload + 0x30,
     D_801F5718,
     D_801F5730,
@@ -159,15 +159,15 @@ u8 D_801F57B0[5][0x11] ALIGNED(4) = {
     {0x00, 0x00, 0x67, 0x81, 0x03, 0x03, 0x00, 0x00, 0x00, 0x00, 0x04, 0x03, 0x00, 0x89, 0xFF, 0xFF, 0x0A}
 };
 /* D_801F5808 */
-Callback g_AreaSubStepHandlers[2] ALIGNED(4) = {(Callback)func_801F3414, (Callback)func_801F346C};
-u8       D_801F5810[8] ALIGNED(4)            = {0x12, 0x12, 0x12, 0x00, 0x00, 0x00, 0x00, 0x00};
-Callback D_801F5818[7] ALIGNED(4)            = {(Callback)func_801F3638,           (Callback)func_801F3680,
-                                                (Callback)Area_DoNothing,          (Callback)Area_DealPhase,
-                                                (Callback)Area_ContestPhasePlay,   (Callback)Area_ContestPhaseMissed,
-                                                (Callback)Area_ContestPhaseReached};
-u8       D_801F5834[36] ALIGNED(4)           = {0x01, 0x78, 0x04, 0x1E, 0x02, 0x78, 0x04, 0x1E, 0x02, 0x78, 0x04, 0x1E,
-                                                0x01, 0xF0, 0x04, 0x10, 0x02, 0x50, 0x04, 0x1E, 0x03, 0x78, 0x04, 0x10,
-                                                0x01, 0x50, 0x04, 0x10, 0x01, 0x50, 0x04, 0x10, 0x02, 0x78, 0x04, 0x1E};
+GuestCallback g_AreaSubStepHandlers[2] ALIGNED(4) = {GUEST_CELL(func_801F3414), GUEST_CELL(func_801F346C)};
+u8            D_801F5810[8] ALIGNED(4)            = {0x12, 0x12, 0x12, 0x00, 0x00, 0x00, 0x00, 0x00};
+GuestCallback D_801F5818[7] ALIGNED(4)  = {GUEST_CELL(func_801F3638),           GUEST_CELL(func_801F3680),
+                                           GUEST_CELL(Area_DoNothing),          GUEST_CELL(Area_DealPhase),
+                                           GUEST_CELL(Area_ContestPhasePlay),   GUEST_CELL(Area_ContestPhaseMissed),
+                                           GUEST_CELL(Area_ContestPhaseReached)};
+u8            D_801F5834[36] ALIGNED(4) = {0x01, 0x78, 0x04, 0x1E, 0x02, 0x78, 0x04, 0x1E, 0x02, 0x78, 0x04, 0x1E,
+                                           0x01, 0xF0, 0x04, 0x10, 0x02, 0x50, 0x04, 0x1E, 0x03, 0x78, 0x04, 0x10,
+                                           0x01, 0x50, 0x04, 0x10, 0x01, 0x50, 0x04, 0x10, 0x02, 0x78, 0x04, 0x1E};
 Area075PoseSequence D_801F5858[3] ALIGNED(4) = {
     {(u8*)D_801F57B0 + 0x84, 4, {0, 0, 0}},
     {(u8*)D_801F57B0 + 0x8C, 8, {0, 0, 0}},

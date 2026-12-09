@@ -299,8 +299,9 @@ u8 g_AreaSetupChain7[24] = {241, 2, 26, 208, 0,   0, 52, 253, 241, 2,   61,  208
 u8* g_AreaSetupLists[8] = {g_AreaSetupChain0, g_AreaSetupChain1, g_AreaSetupChain2, g_AreaSetupChain3,
                            g_AreaSetupChain4, g_AreaSetupChain5, g_AreaSetupChain6, g_AreaSetupChain7};
 
-Callback g_AreaSteps[5] = {func_801F2C04, Area_AnswerMasterSubStep3, Area_AnswerMasterSubStep5,
-                           Area_AnswerComeBackAnytime, Area_AnswerComeBackAnytime_801F2D04};
+GuestCallback g_AreaSteps[5] = {GUEST_CELL(func_801F2C04), GUEST_CELL(Area_AnswerMasterSubStep3),
+                                GUEST_CELL(Area_AnswerMasterSubStep5), GUEST_CELL(Area_AnswerComeBackAnytime),
+                                GUEST_CELL(Area_AnswerComeBackAnytime_801F2D04)};
 
 PanelPiece g_AreaDefTarget0[11] = {
     {9,
@@ -353,7 +354,7 @@ AreaDefRow g_AreaDefRows[1] = {
     {{11, 0, 0, 128}, g_AreaDefTarget0}
 };
 
-Callback g_AreaAreaScripts[1] = {Area_SetCellCodes};
+GuestCallback g_AreaAreaScripts[1] = {GUEST_CELL(Area_SetCellCodes)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

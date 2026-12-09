@@ -14,17 +14,17 @@
 
 /* The game-overlay state bytes the area request paths write. */
 
-extern u8       D_801F5724[];
+extern u8            D_801F5724[];
 /* The state handler tables the dispatchers index. */
 /* D_801F5744 */
-extern Callback g_AreaModeHandlers[];
-extern Callback D_801F57A4[];
-extern s32      D_801F5818;
-extern Callback D_801F581C[];
-extern Callback D_801F5828[];
-extern Callback D_801F5838[];
-extern s32      D_801F5848[];
-extern s32      D_801F5858[];
+extern GuestCallback g_AreaModeHandlers[];
+extern GuestCallback D_801F57A4[];
+extern s32           D_801F5818;
+extern GuestCallback D_801F581C[];
+extern GuestCallback D_801F5828[];
+extern GuestCallback D_801F5838[];
+extern s32           D_801F5848[];
+extern s32           D_801F5858[];
 
 /* The shared work-area reset; the executable map has no name for it yet. */
 

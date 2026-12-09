@@ -7,49 +7,62 @@ ScenarioHandlers g_Scenario02Handlers ALIGNED(4) = {
     Scene_RunFrame, Scene_DispatchManorActor, Scene_CheckManorStep, Scene_CheckNever, NULL,
 };
 /* D_801FE288 */
-Callback g_SceneManorFrameHandlers[3] ALIGNED(4) = {(Callback)Scene_InitManorChapter, (Callback)Scene_ModeEnterArea,
-                                                    (Callback)Scene_ModeRun};
+GuestCallback g_SceneManorFrameHandlers[3] ALIGNED(4) = {GUEST_CELL(Scene_InitManorChapter),
+                                                         GUEST_CELL(Scene_ModeEnterArea), GUEST_CELL(Scene_ModeRun)};
 /* D_801FE294 */
-Callback g_SceneStateHandlers[28] ALIGNED(4)     = {
-    (Callback)Scene_CheckCourtyardGuards, (Callback)Scene_ModeIdle,
-    (Callback)Scene_RunManorApproach,     (Callback)Scene_ModeIdle_801F8068,
-    (Callback)Scene_RunWallInfiltration,  (Callback)Scene_ShowManorBoundary,
-    (Callback)Scene_RunCourtyardRetreat,  (Callback)Scene_RunGuardCapture,
-    (Callback)Scene_RunCourtyardGate,     (Callback)Scene_RunManorEntry,
-    (Callback)Scene_RunHallAmbush,        (Callback)Scene_CedarWoodsHouseRun,
-    (Callback)Scene_RunManorFight,        (Callback)Scene_RunGalleryFight,
-    (Callback)Scene_RunUpperFight,        (Callback)Scene_ManorCutsceneRun,
-    (Callback)Scene_ManorRoofRun,         (Callback)Scene_RunMcneilHeist,
-    (Callback)Scene_RunFarmReturn,        (Callback)Scene_RunCabinAttack,
-    (Callback)Scene_ModeIdle_801FB0E8,    (Callback)Scene_RunBunyanRecovery,
-    (Callback)Scene_ModeIdle_801FB2F8,    (Callback)Scene_GrantManorZenny,
-    (Callback)Scene_RunGuardBribe,        (Callback)Scene_RunWalletEvent,
-    (Callback)Scene_RunManorAlarm,        (Callback)Scene_RunManorRest};
+GuestCallback g_SceneStateHandlers[28] ALIGNED(4)     = {
+    GUEST_CELL(Scene_CheckCourtyardGuards), GUEST_CELL(Scene_ModeIdle),
+    GUEST_CELL(Scene_RunManorApproach),     GUEST_CELL(Scene_ModeIdle_801F8068),
+    GUEST_CELL(Scene_RunWallInfiltration),  GUEST_CELL(Scene_ShowManorBoundary),
+    GUEST_CELL(Scene_RunCourtyardRetreat),  GUEST_CELL(Scene_RunGuardCapture),
+    GUEST_CELL(Scene_RunCourtyardGate),     GUEST_CELL(Scene_RunManorEntry),
+    GUEST_CELL(Scene_RunHallAmbush),        GUEST_CELL(Scene_CedarWoodsHouseRun),
+    GUEST_CELL(Scene_RunManorFight),        GUEST_CELL(Scene_RunGalleryFight),
+    GUEST_CELL(Scene_RunUpperFight),        GUEST_CELL(Scene_ManorCutsceneRun),
+    GUEST_CELL(Scene_ManorRoofRun),         GUEST_CELL(Scene_RunMcneilHeist),
+    GUEST_CELL(Scene_RunFarmReturn),        GUEST_CELL(Scene_RunCabinAttack),
+    GUEST_CELL(Scene_ModeIdle_801FB0E8),    GUEST_CELL(Scene_RunBunyanRecovery),
+    GUEST_CELL(Scene_ModeIdle_801FB2F8),    GUEST_CELL(Scene_GrantManorZenny),
+    GUEST_CELL(Scene_RunGuardBribe),        GUEST_CELL(Scene_RunWalletEvent),
+    GUEST_CELL(Scene_RunManorAlarm),        GUEST_CELL(Scene_RunManorRest)};
 /* D_801FE304 */
-SceneActorCallback g_SceneManorActorHandlers[27] ALIGNED(4) = {
-    (SceneActorCallback)Scene_ModeIdle_801FD0C4,  (SceneActorCallback)Scene_BeginManorShop,
-    (SceneActorCallback)Scene_BeginWoodsShop,     (SceneActorCallback)Scene_ModeIdle_801FD15C,
-    (SceneActorCallback)Scene_BeginWallClimb,     (SceneActorCallback)Scene_BeginSideClimb,
-    (SceneActorCallback)Scene_FlagFirstSwitch,    (SceneActorCallback)Scene_FlagSecondSwitch,
-    (SceneActorCallback)Scene_MarkGuardSignal,    (SceneActorCallback)Scene_MarkManorHall,
-    (SceneActorCallback)Scene_MarkManorVault,     (SceneActorCallback)Scene_BeginGuardCapture,
-    (SceneActorCallback)Scene_BeginWoodsRest,     (SceneActorCallback)Scene_BeginWoodsSleep,
-    (SceneActorCallback)Scene_EnterCourtyardGate, (SceneActorCallback)Scene_ManorCutsceneBegin,
-    (SceneActorCallback)Scene_OpenRoofHatch,      (SceneActorCallback)Scene_BeginFarmReturn,
-    (SceneActorCallback)Scene_ModeIdle_801FD4E4,  (SceneActorCallback)Scene_BeginManorCamp,
-    (SceneActorCallback)Scene_OpenManorShop,      (SceneActorCallback)Scene_BeginManorZenny,
-    (SceneActorCallback)Scene_ReturnManorWallet,  (SceneActorCallback)Scene_TakeManorWallet,
-    (SceneActorCallback)Scene_MarkAlarmCleared,   (SceneActorCallback)Scene_DistractManorGuard,
-    (SceneActorCallback)Scene_BeginManorRest,
+SceneActorCell g_SceneManorActorHandlers[27] ALIGNED(4) = {
+    GUEST_CELL_AS(SceneActorCallback, Scene_ModeIdle_801FD0C4),
+    GUEST_CELL_AS(SceneActorCallback, Scene_BeginManorShop),
+    GUEST_CELL_AS(SceneActorCallback, Scene_BeginWoodsShop),
+    GUEST_CELL_AS(SceneActorCallback, Scene_ModeIdle_801FD15C),
+    GUEST_CELL_AS(SceneActorCallback, Scene_BeginWallClimb),
+    GUEST_CELL_AS(SceneActorCallback, Scene_BeginSideClimb),
+    GUEST_CELL_AS(SceneActorCallback, Scene_FlagFirstSwitch),
+    GUEST_CELL_AS(SceneActorCallback, Scene_FlagSecondSwitch),
+    GUEST_CELL_AS(SceneActorCallback, Scene_MarkGuardSignal),
+    GUEST_CELL_AS(SceneActorCallback, Scene_MarkManorHall),
+    GUEST_CELL_AS(SceneActorCallback, Scene_MarkManorVault),
+    GUEST_CELL_AS(SceneActorCallback, Scene_BeginGuardCapture),
+    GUEST_CELL_AS(SceneActorCallback, Scene_BeginWoodsRest),
+    GUEST_CELL_AS(SceneActorCallback, Scene_BeginWoodsSleep),
+    GUEST_CELL_AS(SceneActorCallback, Scene_EnterCourtyardGate),
+    GUEST_CELL_AS(SceneActorCallback, Scene_ManorCutsceneBegin),
+    GUEST_CELL_AS(SceneActorCallback, Scene_OpenRoofHatch),
+    GUEST_CELL_AS(SceneActorCallback, Scene_BeginFarmReturn),
+    GUEST_CELL_AS(SceneActorCallback, Scene_ModeIdle_801FD4E4),
+    GUEST_CELL_AS(SceneActorCallback, Scene_BeginManorCamp),
+    GUEST_CELL_AS(SceneActorCallback, Scene_OpenManorShop),
+    GUEST_CELL_AS(SceneActorCallback, Scene_BeginManorZenny),
+    GUEST_CELL_AS(SceneActorCallback, Scene_ReturnManorWallet),
+    GUEST_CELL_AS(SceneActorCallback, Scene_TakeManorWallet),
+    GUEST_CELL_AS(SceneActorCallback, Scene_MarkAlarmCleared),
+    GUEST_CELL_AS(SceneActorCallback, Scene_DistractManorGuard),
+    GUEST_CELL_AS(SceneActorCallback, Scene_BeginManorRest),
 };
 
 /* D_801FE370 */
-Callback g_Scenario02RunHandlers[1] = {
-    Party_JoinRei,
+GuestCallback g_Scenario02RunHandlers[1] = {
+    GUEST_CELL(Party_JoinRei),
 };
 
 /* D_801FE374 */
-Callback g_Scenario02DispatchHandlers[2] = {
-    Scene_RemoveRei,
-    Scene_RemoveReiTeepo,
+GuestCallback g_Scenario02DispatchHandlers[2] = {
+    GUEST_CELL(Scene_RemoveRei),
+    GUEST_CELL(Scene_RemoveReiTeepo),
 };

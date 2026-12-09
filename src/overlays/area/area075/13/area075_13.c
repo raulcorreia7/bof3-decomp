@@ -206,7 +206,7 @@ MATCH void func_801F3530(void) {
 
 /* func_801F35F4 */
 MATCH void Area_RunSubStep_801F35F4(void) {
-    SYS_DISPATCH_BYTE(D_801F5818, SELF(Actor)->vars[1]);
+    SYS_DISPATCH_BYTE_CELL(D_801F5818, SELF(Actor)->vars[1]);
 }
 
 MATCH void func_801F3638(void) {
@@ -486,7 +486,7 @@ MATCH static void Area_ContestReset(void) {
 
 /* func_801F4080 */
 MATCH static void Area_ContestRunPhase(void) {
-    D_801F5820[D_801F58C0]();
+    CALL_GUEST(D_801F5820[D_801F58C0])();
     Area_ContestDrawCounters();
 }
 
@@ -701,10 +701,10 @@ MATCH void Area_DoNothing_801F4FCC(void) {
 }
 
 /* D_801F4FD4 */
-Callback g_AreaModeHandlers[] = {
-    func_801F2CE4,
-    func_801F2D88,
-    func_801F2DD8,
+GuestCallback g_AreaModeHandlers[] = {
+    GUEST_CELL(func_801F2CE4),
+    GUEST_CELL(func_801F2D88),
+    GUEST_CELL(func_801F2DD8),
 };
 
 /* D_801F2C94 */

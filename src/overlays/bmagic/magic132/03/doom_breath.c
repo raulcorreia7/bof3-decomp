@@ -1,7 +1,7 @@
 /* magic132: one source file; the bytes show no boundary inside this image. */
 #include "magic132_03.h"
 
-static Callback s_BMagicDoomBreathOrbStepHandlers[];
+static GuestCallback s_BMagicDoomBreathOrbStepHandlers[];
 
 #include "overlays/bmagic/shared/BMagic_UpdateTaskSteps.inc.c"
 
@@ -84,7 +84,7 @@ static void BMagic_DoomBreathOrbDrawGlow(void);
 
 /* func_801EF158 */
 MATCH static void BMagic_DoomBreathOrbUpdate(void) {
-    s_BMagicDoomBreathOrbStepHandlers[SELF(PartyMember)->header.step]();
+    CALL_GUEST(s_BMagicDoomBreathOrbStepHandlers[SELF(PartyMember)->header.step])();
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         if (SELF(PartyMember)->header.step >= 2) {
             SELF(PartyMember)->timer += 1;
@@ -314,9 +314,9 @@ MATCH static void BMagic_DoomBreathOrbDrawGlow(void) {
 }
 
 /* D_801EFD58 */
-Callback g_BMagicEffectModeHandlers[1] = {BMagic_DoomBreathOrbUpdate};
+GuestCallback g_BMagicEffectModeHandlers[1] = {GUEST_CELL(BMagic_DoomBreathOrbUpdate)};
 
 /* D_801EFD5C */
-static Callback s_BMagicDoomBreathOrbStepHandlers[5] = {BMagic_DoomBreathOrbLaunch, BMagic_DoomBreathOrbFly,
-                                                        BMagic_DoomBreathOrbGrow, BMagic_DoomBreathOrbShrink,
-                                                        BMagic_DoomBreathOrbEnd};
+static GuestCallback s_BMagicDoomBreathOrbStepHandlers[5] = {
+    GUEST_CELL(BMagic_DoomBreathOrbLaunch), GUEST_CELL(BMagic_DoomBreathOrbFly), GUEST_CELL(BMagic_DoomBreathOrbGrow),
+    GUEST_CELL(BMagic_DoomBreathOrbShrink), GUEST_CELL(BMagic_DoomBreathOrbEnd)};

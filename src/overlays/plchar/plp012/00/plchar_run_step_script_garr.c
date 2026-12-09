@@ -5,7 +5,7 @@
 
 /* func_801CF70C */
 MATCH void PlChar_UpdateGarrFieldTaskMode(void) {
-    SYS_DISPATCH_TASK(g_PlCharGarrFieldTaskStepHandlers, step, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_PlCharGarrFieldTaskStepHandlers, step, g_Self);
 }
 
 /* func_801CF750 */
@@ -41,26 +41,33 @@ MATCH void PlChar_RunGarrFieldTask(void) {
 /* func_801CFD3C */
 
 /* D_801CFD80 */
-Callback g_PlCharRyuRouteModeStepHandlers[3] = {PlChar_StartTurnRyu, PlChar_RunStepScriptRyu, Actor_EndRoute};
+GuestCallback g_PlCharRyuRouteModeStepHandlers[3] = {GUEST_CELL(PlChar_StartTurnRyu),
+                                                     GUEST_CELL(PlChar_RunStepScriptRyu), GUEST_CELL(Actor_EndRoute)};
 
 /* D_801CFD8C */
-Callback g_PlCharWalkInteractStepHandlers[3] = {PlChar_StartFacingInteract, PlChar_RunFacingInteract,
-                                                PlChar_AdvanceScript};
+GuestCallback g_PlCharWalkInteractStepHandlers[3] = {
+    GUEST_CELL(PlChar_StartFacingInteract), GUEST_CELL(PlChar_RunFacingInteract), GUEST_CELL(PlChar_AdvanceScript)};
 
 /* D_801CFD98 */
-Callback g_PlCharNinaRouteStepHandlers[3] = {PlChar_StartTurn, PlChar_RunStepScript, Actor_EndRoute};
+GuestCallback g_PlCharNinaRouteStepHandlers[3] = {GUEST_CELL(PlChar_StartTurn), GUEST_CELL(PlChar_RunStepScript),
+                                                  GUEST_CELL(Actor_EndRoute)};
 
 /* D_801CFDA4 */
-Callback g_PlCharSpawnedActorTurnStepHandlers[2] = {PlChar_StartSpawnedActorTurn, PlChar_ClearModeIfSlotFree};
+GuestCallback g_PlCharSpawnedActorTurnStepHandlers[2] = {GUEST_CELL(PlChar_StartSpawnedActorTurn),
+                                                         GUEST_CELL(PlChar_ClearModeIfSlotFree)};
 
 /* D_801CFDAC */
-Callback g_PlCharGarrRouteStepHandlers[3] = {PlChar_StartTurnGarr, PlChar_RunStepScriptGarr, Actor_EndRoute};
+GuestCallback g_PlCharGarrRouteStepHandlers[3] = {GUEST_CELL(PlChar_StartTurnGarr),
+                                                  GUEST_CELL(PlChar_RunStepScriptGarr), GUEST_CELL(Actor_EndRoute)};
 
 /* D_801CFDB8 */
-Callback g_PlCharGarrFieldTaskStepHandlers[2] = {PlChar_RunGarrFieldTask, PlChar_TickPauseTimer};
+GuestCallback g_PlCharGarrFieldTaskStepHandlers[2] = {GUEST_CELL(PlChar_RunGarrFieldTask),
+                                                      GUEST_CELL(PlChar_TickPauseTimer)};
 /* D_801CFDC0 */
-Callback g_PlCharRouteModeHandlers[3]         = {PlChar_UpdateRyuRouteMode, PlChar_UpdateNinaRouteMode,
-                                                 PlChar_UpdateGarrRouteMode};
+GuestCallback g_PlCharRouteModeHandlers[3]         = {GUEST_CELL(PlChar_UpdateRyuRouteMode),
+                                                      GUEST_CELL(PlChar_UpdateNinaRouteMode),
+                                                      GUEST_CELL(PlChar_UpdateGarrRouteMode)};
 /* D_801CFDCC */
-Callback g_PlCharCharacterModeHandlers[3]     = {PlChar_RunWalkInteractMode, PlChar_RunSpawnedActorTurnMode,
-                                                 PlChar_UpdateGarrFieldTaskMode};
+GuestCallback g_PlCharCharacterModeHandlers[3]     = {GUEST_CELL(PlChar_RunWalkInteractMode),
+                                                      GUEST_CELL(PlChar_RunSpawnedActorTurnMode),
+                                                      GUEST_CELL(PlChar_UpdateGarrFieldTaskMode)};

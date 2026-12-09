@@ -1,8 +1,8 @@
 /* magic110: one source file; the bytes show no boundary inside this image. */
 #include "magic110_03.h"
 
-static Callback s_BMagicRagnarokSpriteChildStepHandlers[];
-static Callback s_BMagicRagnarokSparkStepHandlers[];
+static GuestCallback s_BMagicRagnarokSpriteChildStepHandlers[];
+static GuestCallback s_BMagicRagnarokSparkStepHandlers[];
 
 #include "overlays/bmagic/shared/Effect_DispatchMode.inc.c"
 
@@ -156,7 +156,7 @@ MATCH static void BMagic_RagnarokDrawScreenTint(void) {
 /* func_801EF43C */
 MATCH static void BMagic_RagnarokSpriteChild(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
-    SYS_DISPATCH_BYTE(s_BMagicRagnarokSpriteChildStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(s_BMagicRagnarokSpriteChildStepHandlers, SELF(PartyMember)->header.step);
     if ((SELF(PartyMember)->header.flags & 0x1) && SELF(PartyMember)->header.step >= 2) {
         Area_AddGridActor();
     }
@@ -243,7 +243,7 @@ MATCH static void BMagic_RagnarokSpriteLeave(void) {
 
 /* func_801EF7B4 */
 MATCH static void BMagic_RagnarokRingUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicRagnarokRingStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(g_BMagicRagnarokRingStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Effect_SetActorMatrix();
         BMagic_RagnarokDrawDisc();
@@ -379,18 +379,20 @@ MATCH static void BMagic_RagnarokDrawSpark(void) {
 }
 
 /* D_801F046C */
-Callback g_BMagicEffectModeHandlers[3] = {BMagic_RagnarokSpriteChild, BMagic_RagnarokRingUpdate,
-                                          BMagic_RagnarokSparkRun};
+GuestCallback g_BMagicEffectModeHandlers[3] = {
+    GUEST_CELL(BMagic_RagnarokSpriteChild), GUEST_CELL(BMagic_RagnarokRingUpdate), GUEST_CELL(BMagic_RagnarokSparkRun)};
 
 /* D_801F0478 */
-static Callback s_BMagicRagnarokSpriteChildStepHandlers[5] = {Effect_CountDownTimerStep, BMagic_RagnarokSpriteInit,
-                                                              BMagic_RagnarokSpriteRise, BMagic_RagnarokSpriteClimb,
-                                                              BMagic_RagnarokSpriteLeave};
+static GuestCallback s_BMagicRagnarokSpriteChildStepHandlers[5] = {
+    GUEST_CELL(Effect_CountDownTimerStep), GUEST_CELL(BMagic_RagnarokSpriteInit), GUEST_CELL(BMagic_RagnarokSpriteRise),
+    GUEST_CELL(BMagic_RagnarokSpriteClimb), GUEST_CELL(BMagic_RagnarokSpriteLeave)};
 /* D_801F048C */
-Callback        g_BMagicRagnarokRingStepHandlers[4]        = {BMagic_RagnarokRingInit, BMagic_RagnarokRingGrow,
-                                                              Effect_StepWhileTickUnderThree, Effect_TickOnTimerZero};
+GuestCallback g_BMagicRagnarokRingStepHandlers[4] = {
+    GUEST_CELL(BMagic_RagnarokRingInit), GUEST_CELL(BMagic_RagnarokRingGrow),
+    GUEST_CELL(Effect_StepWhileTickUnderThree), GUEST_CELL(Effect_TickOnTimerZero)};
 /* D_801F049C */
-static Callback s_BMagicRagnarokSparkStepHandlers[2]       = {BMagic_RagnarokSparkInit, BMagic_RagnarokSparkFade};
+static GuestCallback s_BMagicRagnarokSparkStepHandlers[2] = {GUEST_CELL(BMagic_RagnarokSparkInit),
+                                                             GUEST_CELL(BMagic_RagnarokSparkFade)};
 
 /* D_801F04A4 */
 Offset2 g_BMagicRagnarokSparkOffsets[6] = {

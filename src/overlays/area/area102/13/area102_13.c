@@ -128,7 +128,7 @@ MATCH s32 func_801F3194(void) {
 
 /* func_801F3264 */
 MATCH static void Area_UpdateStep_801F3264(void) {
-    SYS_DISPATCH_BYTE(D_801F3948, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE_CELL(D_801F3948, SELF(Actor)->header.step);
 }
 
 MATCH static void func_801F32A8(void) {
@@ -287,13 +287,15 @@ loop:
 }
 
 /* D_801F3930 */
-Callback g_AreaStepHandlers[5] = {Area_PillarStart, Area_TickTaskTimer, Area_PillarRise, Area_PillarHold,
-                                  Area_PillarSink};
+GuestCallback g_AreaStepHandlers[5] = {GUEST_CELL(Area_PillarStart), GUEST_CELL(Area_TickTaskTimer),
+                                       GUEST_CELL(Area_PillarRise), GUEST_CELL(Area_PillarHold),
+                                       GUEST_CELL(Area_PillarSink)};
 
 u8 D_801F3944[4] = {0x55, 0x2D, 0x3C, 0x1E};
 
-Callback D_801F3948[5] = {func_801F32A8, Area_TickTaskTimer_801F3388, Area_DrawTimedStep, Area_LeaningPillarHurt,
-                          Area_LeaningPillarSink};
+GuestCallback D_801F3948[5] = {GUEST_CELL(func_801F32A8), GUEST_CELL(Area_TickTaskTimer_801F3388),
+                               GUEST_CELL(Area_DrawTimedStep), GUEST_CELL(Area_LeaningPillarHurt),
+                               GUEST_CELL(Area_LeaningPillarSink)};
 
 u8  D_801F395C[76]  = {0x73, 0x4B, 0x5A, 0x3C, 0x3D, 0x5F, 0x66, 0x00, 0x80, 0x06, 0x00, 0x27, 0x00, 0x02, 0x01, 0x00,
                        0x06, 0x28, 0x66, 0x00, 0x80, 0x3D, 0x00, 0x60, 0x00, 0x02, 0x05, 0x00, 0x43, 0x2E, 0x66, 0x00,

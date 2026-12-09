@@ -6,10 +6,10 @@
 #include "overlays/bmagic/bmagic.h"
 
 FAKE_ALIAS_DECL(u16 D_1F80000A);
-extern Callback     g_BMagicLavaburstSparkStepHandlers[];
-extern u8           g_BMagicLavaburstSlotDelays[];
+extern GuestCallback g_BMagicLavaburstSparkStepHandlers[];
+extern u8            g_BMagicLavaburstSlotDelays[];
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
-extern BattleEffect D_801F0578[];
+extern BattleEffect  D_801F0578[];
 #define BMAGIC_EFFECT_SLOTS D_801F0578
 #define BMAGIC_EFFECT_COUNT 32
 /* func_801EFD50 */
@@ -18,7 +18,7 @@ void BMagic_LavaburstSlotUpdate(void);
 void BMagic_LavaburstRecordDraw(void);
 
 /* D_801F0554 */
-extern Callback g_BMagicLavaburstChildStepHandlers[];
+extern GuestCallback g_BMagicLavaburstChildStepHandlers[];
 
 void Effect_RequestTargetOnTimerZero(void);
 void BMagic_LavaburstChildEnd(void);

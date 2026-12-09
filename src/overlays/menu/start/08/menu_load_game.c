@@ -3,7 +3,7 @@
 
 /* func_801E4ED4 */
 MATCH void Menu_UpdateLoadGame(void) {
-    SYS_DISPATCH_BYTE(g_MenuLoadGameStepHandlers, g_MenuCampStep);
+    SYS_DISPATCH_BYTE_CELL(g_MenuLoadGameStepHandlers, g_MenuCampStep);
 }
 
 /* func_801E4F10 */

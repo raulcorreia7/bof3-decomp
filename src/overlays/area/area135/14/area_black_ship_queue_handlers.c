@@ -1,4 +1,5 @@
 #include "area135_14.h"
 
 /* D_801F6B34 */
-Callback g_AreaBlackShipQueueHandlers[2] = {Area_BlackShipQueueMoveY, Area_BlackShipQueueMoveX};
+GuestCallback g_AreaBlackShipQueueHandlers[2] = {GUEST_CELL(Area_BlackShipQueueMoveY),
+                                                 GUEST_CELL(Area_BlackShipQueueMoveX)};

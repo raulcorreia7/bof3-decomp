@@ -6,7 +6,7 @@ typedef struct BMagicWardOfLightStepHandlers {
 } BMagicWardOfLightStepHandlers;
 
 static const BMagicWardOfLightStepHandlers s_BMagicWardOfLightStepHandlers;
-static Callback                            s_BMagicWardOfLightMoteStepHandlers[];
+static GuestCallback                       s_BMagicWardOfLightMoteStepHandlers[];
 static u16                                 s_BMagicWardOfLightAngles[];
 
 static void BMagic_DispatchEffectMode(void);
@@ -291,11 +291,12 @@ static const BMagicWardOfLightStepHandlers s_BMagicWardOfLightStepHandlers = {
 };
 
 /* D_801EFC88 */
-Callback g_BMagicEffectModeHandlers[1] = {BMagic_WardOfLightMoteRun};
+GuestCallback g_BMagicEffectModeHandlers[1] = {GUEST_CELL(BMagic_WardOfLightMoteRun)};
 
 /* D_801EFC8C */
-static Callback s_BMagicWardOfLightMoteStepHandlers[4] = {BMagic_WardOfLightMoteLaunch, BMagic_WardOfLightMoteGrow,
-                                                          BMagic_WardOfLightMoteFly, BMagic_WardOfLightMoteFade};
+static GuestCallback s_BMagicWardOfLightMoteStepHandlers[4] = {
+    GUEST_CELL(BMagic_WardOfLightMoteLaunch), GUEST_CELL(BMagic_WardOfLightMoteGrow),
+    GUEST_CELL(BMagic_WardOfLightMoteFly), GUEST_CELL(BMagic_WardOfLightMoteFade)};
 
 /* D_801EFC9C */
 static u16 s_BMagicWardOfLightAngles[4] = {0x0400, 0x0800, 0x0C00, 0x0000};

@@ -13,20 +13,20 @@
  * D_801F442C, green at D_801F442D, blue at D_801F442E), and behind it the
  * entry-cell payload func_801F3AD0 steps by, with the cell bytes at 0x38 and
  * 0x39 and the z and screen-x words at 0x30 and 0x34. */
-extern u8       D_801F442C[];
-extern u8       D_801F442D[];
-extern u8       D_801F442E[];
+extern u8            D_801F442C[];
+extern u8            D_801F442D[];
+extern u8            D_801F442E[];
 /* The state handler tables the dispatchers index. */
 /* D_801F4430 */
-extern Callback g_AreaModeHandlers[];
-extern u8       D_801F4440[];
-extern u8       D_801F4444[];
+extern GuestCallback g_AreaModeHandlers[];
+extern u8            D_801F4440[];
+extern u8            D_801F4444[];
 /* D_801F4448 */
-extern Callback g_AreaStepHandlers[];
-extern u8       D_801F445C[];
+extern GuestCallback g_AreaStepHandlers[];
+extern u8            D_801F445C[];
 /* The game mode the trigger records of this payload match. */
 /* Trigger records: two match bytes, a mode nibble and a flag bit. */
-extern u8       D_801F45E4[];
+extern u8            D_801F45E4[];
 
 /* The sprite-word fields above the floor quad's cell coordinate. */
 #define AREA_FLOOR_QUAD_PART ((0x150) << 16)

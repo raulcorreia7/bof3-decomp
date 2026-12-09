@@ -664,7 +664,8 @@ MATCH static void Area_StartGeneFoundEvent(void) {
 }
 
 /* D_801F4624 */
-Callback g_AreaModeHandlers[] = {
-    Area_RippleStart, Area_RippleSpin,  Area_RipplePause, Area_RippleOpen,
-    Area_RipplePour,  Area_RippleClose, Area_RippleLift,  Area_RippleEnd,
+GuestCallback g_AreaModeHandlers[] = {
+    GUEST_CELL(Area_RippleStart), GUEST_CELL(Area_RippleSpin), GUEST_CELL(Area_RipplePause),
+    GUEST_CELL(Area_RippleOpen),  GUEST_CELL(Area_RipplePour), GUEST_CELL(Area_RippleClose),
+    GUEST_CELL(Area_RippleLift),  GUEST_CELL(Area_RippleEnd),
 };

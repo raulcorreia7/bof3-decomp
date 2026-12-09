@@ -11,7 +11,7 @@ static void Area_HugeSlugDrawColumn(s32 steps);
 
 /* func_801F2C04 */
 MATCH static void Area_HugeSlugShakeUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F45CC, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(D_801F45CC, SELF(Actor)->header.mode);
 }
 
 /* func_801F2C48 */
@@ -133,7 +133,7 @@ MATCH static void Area_HugeSlugShakeRepeat(void) {
 
 /* func_801F2E98 */
 MATCH static void Area_HugeSlugSlideUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F45EC, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE_CELL(D_801F45EC, SELF(Actor)->header.step);
 }
 
 /* Clears the work halfword, routes the state by the overlay flag and the camera,
@@ -239,7 +239,7 @@ MATCH static void Area_HugeSlugDrawSlide(void) {
 
 /* func_801F358C */
 MATCH static void Area_HugeSlugRaysUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F4604, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE_CELL(D_801F4604, SELF(Actor)->header.step);
 }
 
 /* func_801F35D0 */
@@ -361,7 +361,7 @@ MATCH static void Area_HugeSlugDrawRays(s32 level) {
 
 /* func_801F3AFC */
 MATCH static void Area_HugeSlugSpawnUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F460C, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE_CELL(D_801F460C, SELF(Actor)->header.step);
 }
 
 /* func_801F3B40 */
@@ -400,7 +400,7 @@ MATCH static void Area_HugeSlugSpawnStep(void) {
 
 /* func_801F3D08 */
 MATCH static void Area_HugeSlugColumnUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F4634, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE_CELL(D_801F4634, SELF(Actor)->header.step);
 }
 
 /* func_801F3D4C */
@@ -564,16 +564,18 @@ MATCH static void Area_AnswerPickScript(void) {
 
 u8 D_801F45C4[8] = {1, 4, 4, 1, 1, 4, 4, 1};
 
-Callback D_801F45CC[8] = {Area_PickRandomMode,     Area_HugeSlugShakeNudgeY, Area_HugeSlugShakeHoldY,
-                          Area_HugeSlugShakeBackY, Area_HugeSlugShakeNudgeX, Area_HugeSlugShakeHoldX,
-                          Area_HugeSlugShakeBackX, Area_HugeSlugShakeRepeat};
+GuestCallback D_801F45CC[8] = {GUEST_CELL(Area_PickRandomMode),      GUEST_CELL(Area_HugeSlugShakeNudgeY),
+                               GUEST_CELL(Area_HugeSlugShakeHoldY),  GUEST_CELL(Area_HugeSlugShakeBackY),
+                               GUEST_CELL(Area_HugeSlugShakeNudgeX), GUEST_CELL(Area_HugeSlugShakeHoldX),
+                               GUEST_CELL(Area_HugeSlugShakeBackX),  GUEST_CELL(Area_HugeSlugShakeRepeat)};
 
-Callback D_801F45EC[6] = {Area_HugeSlugSlideStart, Area_HugeSlugSlideWait, Area_HugeSlugSlideOut,
-                          Area_HugeSlugSlideHold,  Area_HugeSlugSlideIn,   Area_HugeSlugSlideWaitFlag};
+GuestCallback D_801F45EC[6] = {GUEST_CELL(Area_HugeSlugSlideStart), GUEST_CELL(Area_HugeSlugSlideWait),
+                               GUEST_CELL(Area_HugeSlugSlideOut),   GUEST_CELL(Area_HugeSlugSlideHold),
+                               GUEST_CELL(Area_HugeSlugSlideIn),    GUEST_CELL(Area_HugeSlugSlideWaitFlag)};
 
-Callback D_801F4604[2] = {Area_HugeSlugRaysWait, Area_HugeSlugRaysStep};
+GuestCallback D_801F4604[2] = {GUEST_CELL(Area_HugeSlugRaysWait), GUEST_CELL(Area_HugeSlugRaysStep)};
 
-Callback D_801F460C[2] = {Area_HugeSlugSpawnStart, Area_HugeSlugSpawnStep};
+GuestCallback D_801F460C[2] = {GUEST_CELL(Area_HugeSlugSpawnStart), GUEST_CELL(Area_HugeSlugSpawnStep)};
 
 Vec2U16 D_801F4614[8] = {
     {112, 864},
@@ -586,8 +588,8 @@ Vec2U16 D_801F4614[8] = {
     {120, 832}
 };
 
-Callback D_801F4634[4] = {Area_HugeSlugColumnStart, Area_DrawTimedStep, Area_HugeSlugColumnHold,
-                          Area_HugeSlugColumnFade};
+GuestCallback D_801F4634[4] = {GUEST_CELL(Area_HugeSlugColumnStart), GUEST_CELL(Area_DrawTimedStep),
+                               GUEST_CELL(Area_HugeSlugColumnHold), GUEST_CELL(Area_HugeSlugColumnFade)};
 
 u8 D_801F4644[24] = {0, 0, 44, 0, 42, 34, 18, 30, 30, 0, 0, 0, 0, 0, 40, 0, 38, 40, 18, 38, 38, 0, 0, 0};
 
@@ -857,19 +859,19 @@ u8 g_AreaSetupChain2[12] = {208, 0, 0, 32, 208, 8, 128, 9, 255, 0, 0, 0};
 
 u8* g_AreaSetupLists[3] = {g_AreaSetupChain0, g_AreaSetupChain1, g_AreaSetupChain2};
 
-Callback g_AreaSteps[13] = {Area_AnswerPickScript,
-                            Area_ClaimPartySlot0Type1,
-                            Area_AddCameraOffsetY2,
-                            Area_SubCameraOffsetY2,
-                            Area_ResetCameraOffsetY,
-                            Area_ClaimPartySlot0Type4,
-                            Area_ClaimPartySlot0Type1_801F42A4,
-                            Area_ClaimPartySlot1Type1,
-                            Area_ClaimPartySlot2Type1,
-                            Area_ClaimPartySlot2Type3,
-                            Area_ClaimPartySlot2Type4,
-                            Area_HugeSlugSetSceneFlag60,
-                            Area_HugeSlugClearSceneFlag60};
+GuestCallback g_AreaSteps[13] = {GUEST_CELL(Area_AnswerPickScript),
+                                 GUEST_CELL(Area_ClaimPartySlot0Type1),
+                                 GUEST_CELL(Area_AddCameraOffsetY2),
+                                 GUEST_CELL(Area_SubCameraOffsetY2),
+                                 GUEST_CELL(Area_ResetCameraOffsetY),
+                                 GUEST_CELL(Area_ClaimPartySlot0Type4),
+                                 GUEST_CELL(Area_ClaimPartySlot0Type1_801F42A4),
+                                 GUEST_CELL(Area_ClaimPartySlot1Type1),
+                                 GUEST_CELL(Area_ClaimPartySlot2Type1),
+                                 GUEST_CELL(Area_ClaimPartySlot2Type3),
+                                 GUEST_CELL(Area_ClaimPartySlot2Type4),
+                                 GUEST_CELL(Area_HugeSlugSetSceneFlag60),
+                                 GUEST_CELL(Area_HugeSlugClearSceneFlag60)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

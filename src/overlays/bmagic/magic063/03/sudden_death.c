@@ -172,12 +172,12 @@ MATCH void BMagic_SuddenDeathBurstSpawn(void) {
 
 /* func_801EF340 */
 MATCH static void BMagic_SuddenDeathSlotUpdate(void) {
-    SYS_DISPATCH_TASK(g_BMagicEffectModeHandlers + 1, mode, g_BMagicOrbit);
+    SYS_DISPATCH_TASK_CELL(g_BMagicEffectModeHandlers + 1, mode, g_BMagicOrbit);
 }
 
 /* func_801EF384 */
 MATCH void BMagic_SuddenDeathBurstUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicSuddenDeathBurstStepHandlers, g_BMagicOrbit->header.step);
+    SYS_DISPATCH_BYTE_CELL(g_BMagicSuddenDeathBurstStepHandlers, g_BMagicOrbit->header.step);
     if (g_BMagicOrbit->header.flags != 0 && g_BMagicOrbit->header.step != 0) {
         Effect_SetOrbitModelMatrix();
         BMagic_SuddenDeathMoteDraw();

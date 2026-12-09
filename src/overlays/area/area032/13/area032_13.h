@@ -7,7 +7,7 @@
 
 /* D_801468E4 declared in sys/actor.h. */
 /* D_801F3F80 */
-extern Callback g_AreaModeHandlers[];
+extern GuestCallback g_AreaModeHandlers[];
 
 /* func_801F2EE4 */
 

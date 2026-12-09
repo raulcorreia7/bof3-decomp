@@ -77,7 +77,7 @@ u8 g_AreaSetupChain0[4] = {255, 0, 0, 0};
 
 u8* g_AreaSetupLists[1] = {g_AreaSetupChain0};
 
-Callback g_AreaAreaScripts[1] = {Area_WaitForSceneFlag};
+GuestCallback g_AreaAreaScripts[1] = {GUEST_CELL(Area_WaitForSceneFlag)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

@@ -1,7 +1,8 @@
 #include "area169_13.h"
 
-Callback D_801F3A90[5] = {func_801F2C48, Area_ActorAdvanceWhenPartyNear, Area_SlideScreenX,
-                          Area_ActorAdvanceWhenPartyAway, Area_SlideScreenDown16};
+GuestCallback D_801F3A90[5] = {GUEST_CELL(func_801F2C48), GUEST_CELL(Area_ActorAdvanceWhenPartyNear),
+                               GUEST_CELL(Area_SlideScreenX), GUEST_CELL(Area_ActorAdvanceWhenPartyAway),
+                               GUEST_CELL(Area_SlideScreenDown16)};
 
 u8 D_801F3AA4[16] = {128, 255, 128, 255, 5, 28, 1, 31, 1, 255, 0, 0, 0, 1, 2, 1};
 

@@ -1,8 +1,8 @@
 /* magic105: one source file; the bytes show no boundary inside this image. */
 #include "magic105_03.h"
 
-static void     BMagic_KyrieOrbSetMatrix(void);
-static Callback s_BMagicKyrieMoteStepHandlers[];
+static void          BMagic_KyrieOrbSetMatrix(void);
+static GuestCallback s_BMagicKyrieMoteStepHandlers[];
 
 static void BMagic_KyrieSlotUpdate(void);
 static void BMagic_KyrieMoteDraw(void);
@@ -217,13 +217,13 @@ MATCH static void BMagic_KyrieDrawOrb(void) {
 
 /* func_801EF880 */
 MATCH static void BMagic_KyrieSlotUpdate(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 11), mode, g_Self);
+    SYS_DISPATCH_TASK_CELL((g_BMagicEffectModeHandlers + 11), mode, g_Self);
 }
 
 /* func_801EF8C4 */
 MATCH void BMagic_KyrieMoteUpdate(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
-    SYS_DISPATCH_BYTE(s_BMagicKyrieMoteStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(s_BMagicKyrieMoteStepHandlers, SELF(PartyMember)->header.step);
     Battle_ProjectRange();
     g_Scripts = AREA_SCRIPT_TABLE;
 }
@@ -340,7 +340,8 @@ MATCH static void BMagic_KyrieMoteDraw(void) {
 }
 
 /* D_801F0078 */
-static Callback s_BMagicKyrieMoteStepHandlers[2] = {BMagic_KyrieMoteStart, BMagic_KyrieMoteDrift};
+static GuestCallback s_BMagicKyrieMoteStepHandlers[2] = {GUEST_CELL(BMagic_KyrieMoteStart),
+                                                         GUEST_CELL(BMagic_KyrieMoteDrift)};
 
 /* D_801F0080 */
 u8 g_BMagicKyrieSpriteSizes[16][2] = {

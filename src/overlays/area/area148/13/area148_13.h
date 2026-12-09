@@ -20,10 +20,10 @@ void Area_Update(s32 arg);
 
 /* The facing routes the projection reads, one Offset2 per spawn index. */
 /* D_80181AC0 */
-extern Offset2  g_FacingOffsets[];
+extern Offset2       g_FacingOffsets[];
 /* The state handler tables the dispatchers index. */
-extern Callback D_801F4FC4[];
-extern u8       D_801F4FD8[];
+extern GuestCallback D_801F4FC4[];
+extern u8            D_801F4FD8[];
 
 /* The part words Area_Update passes to Area_ApplyTileToQuad, one per unk_32 row;
  * the two low bytes of the first word scale the two floor-part quads it draws. */
@@ -45,7 +45,7 @@ extern u8                  D_801F6138[][3];
 extern PartyMemberMessages g_PartyMemberMessages[2];
 extern SceneTrigger        D_801F615C[];
 /* D_801F6160 */
-extern Callback            g_AreaLiftBeamModeHandlers[];
+extern GuestCallback       g_AreaLiftBeamModeHandlers[];
 /* The trail step of each follower per walk phase, and the cell offset of a
  * trail step by facing block: one winding around the walking leader. */
 /* D_801F616C */

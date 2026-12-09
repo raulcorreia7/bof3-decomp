@@ -84,7 +84,7 @@ u8 D_801F5108[88] = {
 
 u8* g_AreaCameraScripts[5] = {D_801F5108, D_801F5108 + 0xC, D_801F5108 + 0x2C, D_801F5108 + 0x38, D_801F5108 + 0x48};
 
-Callback g_AreaSteps[1] = {UI_MessageClearOnCancel};
+GuestCallback g_AreaSteps[1] = {GUEST_CELL(UI_MessageClearOnCancel)};
 
 /* D_801F5178 */
 AreaLoad g_AreaLoad = {
@@ -131,14 +131,17 @@ u8 D_801F531C[16] = {
 u8 D_801F532C[12] = "Manillo";
 
 /* D_801F5338 */
-Callback g_AreaCellCodeStepHandlers[5] = {func_801F3060, func_801F30EC, Area_WidenActor,
-                                          Area_RequestRestartOnEntryChange, Area_ActorZoomOut};
+GuestCallback g_AreaCellCodeStepHandlers[5] = {
+    GUEST_CELL(func_801F3060), GUEST_CELL(func_801F30EC), GUEST_CELL(Area_WidenActor),
+    GUEST_CELL(Area_RequestRestartOnEntryChange), GUEST_CELL(Area_ActorZoomOut)};
 
-Callback D_801F534C[2] = {Area_ActorNextStep, func_801F34A0};
+GuestCallback D_801F534C[2] = {GUEST_CELL(Area_ActorNextStep), GUEST_CELL(func_801F34A0)};
 
-Callback D_801F5354[4] = {Area_SlideScreenLeft, Area_SlideScreenX, Area_Update, Area_SlideHUDBannerLeft};
+GuestCallback D_801F5354[4] = {GUEST_CELL(Area_SlideScreenLeft), GUEST_CELL(Area_SlideScreenX), GUEST_CELL(Area_Update),
+                               GUEST_CELL(Area_SlideHUDBannerLeft)};
 
-Callback D_801F5364[4] = {Area_SetScreenBottom, func_801F3750, func_801F3828, func_801F3928};
+GuestCallback D_801F5364[4] = {GUEST_CELL(Area_SetScreenBottom), GUEST_CELL(func_801F3750), GUEST_CELL(func_801F3828),
+                               GUEST_CELL(func_801F3928)};
 
 u8 D_801F5374[88] = {
     0x70, 0x30, 0x00, 0x00, 0x38, 0x10, 0x08, 0x50, 0x38, 0x08, 0x08, 0x60, 0x38, 0x10, 0x08, 0x68, 0x80, 0x18,
@@ -158,7 +161,8 @@ WorldMapMarker D_801F53CC[6] = {
 };
 
 /* D_801F53E4 */
-Callback g_AreaModeHandlers[3] = {Area_ActorSpawnFlock, Area_ActorStartFlying, Area_ActorFly};
+GuestCallback g_AreaModeHandlers[3] = {GUEST_CELL(Area_ActorSpawnFlock), GUEST_CELL(Area_ActorStartFlying),
+                                       GUEST_CELL(Area_ActorFly)};
 
 /* D_801F53F0 */
 Vec2U16 g_FlockVelocity[4] = {
@@ -176,7 +180,7 @@ u8 g_FlockScript[4][2] = {
     {0x01, 0x01},
 };
 
-Callback D_801F5408[2] = {func_801F4610, Area_StepStreamSetDrawMode};
+GuestCallback D_801F5408[2] = {GUEST_CELL(func_801F4610), GUEST_CELL(Area_StepStreamSetDrawMode)};
 
 /* D_801F5410 */
 WorldCloudTexture g_WorldMapCloudTexture = {

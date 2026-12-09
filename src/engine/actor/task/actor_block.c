@@ -13,7 +13,7 @@ static void Actor_BlockClaimCells(void);
 /* Runs the mode of the current block actor. */
 /* func_8019CB94 */
 MATCH void Actor_BlockUpdate(void) {
-    g_ActorBlockModeHandlers[SELF(Actor)->header.mode]();
+    CALL_GUEST(g_ActorBlockModeHandlers[SELF(Actor)->header.mode])();
 }
 
 /* func_8019CBD8 */

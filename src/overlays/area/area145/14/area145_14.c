@@ -38,7 +38,7 @@ MATCH void func_801F2D44(void) {
         SELF(Actor)->args[1] = (D_801F543C[i].y_end << 16) | 0x8000;
         func_801F2F30(&SELF(Actor)->vel.x, &SELF(Actor)->args[0]);
     }
-    D_801F544C[SELF(Actor)->header.step]();
+    CALL_GUEST(D_801F544C[SELF(Actor)->header.step])();
 }
 
 MATCH void func_801F2E2C(void) {
@@ -59,7 +59,7 @@ MATCH void Area_PlaySEOnAreaChange(void) {
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F2E88 */
 MATCH static void Area_UpdateMode_801F2E88(void) {
-    SYS_DISPATCH_BYTE(D_801F5454, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(D_801F5454, SELF(Actor)->header.mode);
 }
 
 /* Area_BeamBarrierStart */
@@ -236,7 +236,7 @@ MATCH static void Area_BeamBarrierDrawSides(s16 x1, s16 y1, s16 radius1, u16 ang
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F389C */
 MATCH static void Area_UpdateMode_801F389C(void) {
-    SYS_DISPATCH_BYTE(D_801F545C, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(D_801F545C, SELF(Actor)->header.mode);
 }
 
 MATCH void func_801F38E0(void) {
@@ -808,4 +808,4 @@ MATCH static void Area_ColonyDrawGradient(void) {
 }
 
 /* D_801F5434 */
-Callback g_AreaModeHandlers[2] = {func_801F2CD4, func_801F2D44};
+GuestCallback g_AreaModeHandlers[2] = {GUEST_CELL(func_801F2CD4), GUEST_CELL(func_801F2D44)};

@@ -137,7 +137,7 @@ static void BMagic_BonebreakMoteDrawRing(void);
 
 /* func_801EF578 */
 MATCH void BMagic_BonebreakMoteUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicBonebreakMoteHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(g_BMagicBonebreakMoteHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Battle_ProjectRange();
         BMagic_BonebreakMoteDrawFan();

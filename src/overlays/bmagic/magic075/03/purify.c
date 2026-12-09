@@ -176,4 +176,5 @@ MATCH static void BMagic_PurifyDrawRing(s32 outer, s32 inner) {
 }
 
 /* D_801EF7A0 */
-Callback g_BMagicEffectModeHandlers[3] = {BMagic_PurifyMoteTask, BMagic_PurifyMotePlace, BMagic_PurifyMoteEnd};
+GuestCallback g_BMagicEffectModeHandlers[3] = {GUEST_CELL(BMagic_PurifyMoteTask), GUEST_CELL(BMagic_PurifyMotePlace),
+                                               GUEST_CELL(BMagic_PurifyMoteEnd)};

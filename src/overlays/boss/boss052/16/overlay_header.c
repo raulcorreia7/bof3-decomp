@@ -2,4 +2,5 @@
 
 /* D_800C1800 */
 OverlayHeader g_EmiOverlayHeader = {0x13E};
-Callback      D_800C1804[3]      = {Boss_InitCastOverlay, Boss_StepCastOverlay, Boss_ResetEffect};
+GuestCallback D_800C1804[3]      = {GUEST_CELL(Boss_InitCastOverlay), GUEST_CELL(Boss_StepCastOverlay),
+                                    GUEST_CELL(Boss_ResetEffect)};

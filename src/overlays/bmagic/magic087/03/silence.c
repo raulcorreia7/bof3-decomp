@@ -1,8 +1,8 @@
 /* magic087: one source file; the bytes show no boundary inside this image. */
 #include "magic087_03.h"
 
-static Callback s_BMagicSilenceOrbitStepHandlers[];
-static Callback s_BMagicSilenceRiseStepHandlers[];
+static GuestCallback s_BMagicSilenceOrbitStepHandlers[];
+static GuestCallback s_BMagicSilenceRiseStepHandlers[];
 
 static void BMagic_SilenceDrawColumn(s32 phase);
 /* func_801EFF50 */
@@ -65,7 +65,7 @@ MATCH void BMagic_SilenceStart(void) {
 
 /* func_801EF0EC */
 MATCH void BMagic_SilenceChildPhase(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 1), step, g_Self);
+    SYS_DISPATCH_TASK_CELL((g_BMagicEffectModeHandlers + 1), step, g_Self);
 }
 
 /* func_801EF130 */
@@ -230,12 +230,12 @@ MATCH static void BMagic_SilenceDrawColumn(s32 phase) {
 
 /* func_801EF958 */
 MATCH void BMagic_SilenceSlotUpdate(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 6), mode, g_Self);
+    SYS_DISPATCH_TASK_CELL((g_BMagicEffectModeHandlers + 6), mode, g_Self);
 }
 
 /* func_801EF99C */
 MATCH void BMagic_SilenceOrbitUpdate(void) {
-    SYS_DISPATCH_BYTE(s_BMagicSilenceOrbitStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(s_BMagicSilenceOrbitStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         if (SELF(PartyMember)->header.step != 0 && SELF(PartyMember)->header.step != 3) {
             BMagic_SilenceTriangleMatrix();
@@ -444,10 +444,12 @@ MATCH static void BMagic_SilenceDrawTriangle(void) {
 #include "overlays/bmagic/shared/BMagic_AllocEffect.inc.c"
 
 /* D_801F0530 */
-static Callback s_BMagicSilenceOrbitStepHandlers[4] = {BMagic_SilenceOrbitStart, BMagic_SilenceOrbitSpin,
-                                                       BMagic_SilenceOrbitWait, BMagic_SilenceOrbitEnd};
+static GuestCallback s_BMagicSilenceOrbitStepHandlers[4] = {
+    GUEST_CELL(BMagic_SilenceOrbitStart), GUEST_CELL(BMagic_SilenceOrbitSpin), GUEST_CELL(BMagic_SilenceOrbitWait),
+    GUEST_CELL(BMagic_SilenceOrbitEnd)};
 /* D_801F0540 */
-static Callback s_BMagicSilenceRiseStepHandlers[2]  = {BMagic_SilenceRiseStart, BMagic_SilenceTriangleRise};
+static GuestCallback s_BMagicSilenceRiseStepHandlers[2] = {GUEST_CELL(BMagic_SilenceRiseStart),
+                                                           GUEST_CELL(BMagic_SilenceTriangleRise)};
 
 /* D_801F0548 */
 u8 g_BMagicSilenceRadiusScales[4] = {6, 4, 3, 2};

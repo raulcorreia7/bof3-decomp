@@ -11,23 +11,23 @@ FAKE_ALIAS_DECL(u8 D_8014490B[]);
 /* D_801468E4 and D_80147B5C declared in sys/actor.h. */
 
 /* D_801FBEF0 */
-extern Callback g_SceneEntityDispatch[];
+extern GuestCallback g_SceneEntityDispatch[];
 
 /* D_801FBF10 */
-extern Callback g_SceneSpiritModeHandlers[];
+extern GuestCallback g_SceneSpiritModeHandlers[];
 
 /* D_801FBF20 */
-extern u8                 g_SceneSpiritSpawn[];
-extern ScenarioHandlers   g_Scenario13Handlers;
+extern u8               g_SceneSpiritSpawn[];
+extern ScenarioHandlers g_Scenario13Handlers;
 /* D_801FBF78 */
-extern u8                 g_SceneCampIntroSpawns[];
+extern u8               g_SceneCampIntroSpawns[];
 /* D_801FBF98 */
-extern u8                 g_SceneCampNightSpawns[];
+extern u8               g_SceneCampNightSpawns[];
 /* D_801FBFB8 */
-extern SceneActorCallback g_SceneActorDispatch[];
+extern SceneActorCell   g_SceneActorDispatch[];
 /* Active spawned actor slot used across Scenario 13 cutscenes. */
 /* D_801FBFEC */
-extern u8                 g_SceneActorSlot;
+extern u8               g_SceneActorSlot;
 
 /* Reserve two actor slots and start the same pair of scripts on them; the second script sits 0x10 bytes after the first. */
 #define SCENE_START_SCRIPT_PAIR(script)                                 \
@@ -74,26 +74,26 @@ void Scene_RunElderFight(void);
 void Scene_RunDragnierExit(void);
 void Scene_ModeIdle(void);
 
-s8              Scene_Scenario13TestArriveTrigger(s32 x, s32 y);
-s8              Scene_Scenario13TestStepTrigger(s32 x, s32 y);
-void            Scene_DispatchActor(Actor* entity);
-void            Scene_AdvanceActor(Actor* entity);
-void            Scene_BeginColonyTalk(void);
-void            Scene_BeginDragnierReunion(void);
-void            Scene_BeginElderEvent(void);
-void            Scene_JoinPartyRyuAdultPecoMomo(void);
-void            Party_SwapToRyuReiNina(void);
-void            Scene_LoadPartyRyuAdult(void);
-void            Party_RestoreSavedParty(void);
-void            Scene_SetPartyRyuAdultMomoNinaAdult(void);
-void            Party_ReplaceWithRyuReiGarr(void);
-void            Scene_JoinRei(void);
-void            Scene_JoinGarr(void);
-void            Scene_ModeIdle_801FBEE8(void);
+s8                   Scene_Scenario13TestArriveTrigger(s32 x, s32 y);
+s8                   Scene_Scenario13TestStepTrigger(s32 x, s32 y);
+void                 Scene_DispatchActor(Actor* entity);
+void                 Scene_AdvanceActor(Actor* entity);
+void                 Scene_BeginColonyTalk(void);
+void                 Scene_BeginDragnierReunion(void);
+void                 Scene_BeginElderEvent(void);
+void                 Scene_JoinPartyRyuAdultPecoMomo(void);
+void                 Party_SwapToRyuReiNina(void);
+void                 Scene_LoadPartyRyuAdult(void);
+void                 Party_RestoreSavedParty(void);
+void                 Scene_SetPartyRyuAdultMomoNinaAdult(void);
+void                 Party_ReplaceWithRyuReiGarr(void);
+void                 Scene_JoinRei(void);
+void                 Scene_JoinGarr(void);
+void                 Scene_ModeIdle_801FBEE8(void);
 /* D_801FBFC8 */
-extern Callback g_Scenario13RunHandlers[];
+extern GuestCallback g_Scenario13RunHandlers[];
 /* D_801FBFE8 */
-extern Callback g_Scenario13DispatchHandlers[];
+extern GuestCallback g_Scenario13DispatchHandlers[];
 
 #endif
 

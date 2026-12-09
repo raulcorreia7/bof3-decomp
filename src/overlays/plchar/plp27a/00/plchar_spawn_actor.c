@@ -24,17 +24,22 @@ MATCH static void func_801CF868(void) {
 /* func_801CF8BC */
 
 /* D_801CF900 */
-Callback g_PlCharGarrRouteStepHandlers[3] = {PlChar_StartTurn, PlChar_RunStepScriptGarr, Actor_EndRoute};
+GuestCallback g_PlCharGarrRouteStepHandlers[3] = {GUEST_CELL(PlChar_StartTurn), GUEST_CELL(PlChar_RunStepScriptGarr),
+                                                  GUEST_CELL(Actor_EndRoute)};
 
-Callback D_801CF90C[2] = {PlChar_RunGarrFieldTask, PlChar_TickPauseTimer};
+GuestCallback D_801CF90C[2] = {GUEST_CELL(PlChar_RunGarrFieldTask), GUEST_CELL(PlChar_TickPauseTimer)};
 
 /* D_801CF914 */
-Callback g_PlCharRyuAdultRouteStepHandlers[3] = {PlChar_StartFacingTurn, PlChar_RunStepScript, Actor_EndRoute};
+GuestCallback g_PlCharRyuAdultRouteStepHandlers[3] = {GUEST_CELL(PlChar_StartFacingTurn),
+                                                      GUEST_CELL(PlChar_RunStepScript), GUEST_CELL(Actor_EndRoute)};
 
 /* D_801CF920 */
-Callback g_PlCharWalkInteractStepHandlers[3] = {PlChar_WalkStep, PlChar_RunFacingInteract, PlChar_AdvanceScript};
+GuestCallback g_PlCharWalkInteractStepHandlers[3] = {GUEST_CELL(PlChar_WalkStep), GUEST_CELL(PlChar_RunFacingInteract),
+                                                     GUEST_CELL(PlChar_AdvanceScript)};
 /* D_801CF92C */
-Callback g_PlCharRouteModeHandlers[3]        = {PlChar_UpdateGarrRouteMode, PlChar_UpdateRyuAdultRouteMode,
-                                                PlChar_ClearFieldMode};
+GuestCallback g_PlCharRouteModeHandlers[3]        = {GUEST_CELL(PlChar_UpdateGarrRouteMode),
+                                                     GUEST_CELL(PlChar_UpdateRyuAdultRouteMode),
+                                                     GUEST_CELL(PlChar_ClearFieldMode)};
 /* D_801CF938 */
-Callback g_PlCharCharacterModeHandlers[3] = {PlChar_UpdateGarrFieldTaskMode, PlChar_RunWalkInteractMode, func_801CF868};
+GuestCallback g_PlCharCharacterModeHandlers[3]    = {GUEST_CELL(PlChar_UpdateGarrFieldTaskMode),
+                                                     GUEST_CELL(PlChar_RunWalkInteractMode), GUEST_CELL(func_801CF868)};

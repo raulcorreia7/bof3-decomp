@@ -254,7 +254,7 @@ MATCH static void Scene_DrawDarkenLayer(void) {
 
 /* func_801F7AA8 */
 MATCH static void Scene_UpdateActorMode_801F7AA8(void) {
-    SYS_DISPATCH_TASK(g_GlowModeHandlers, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_GlowModeHandlers, mode, g_Self);
 }
 
 void Scene_GlowFollow(void);
@@ -436,7 +436,7 @@ MATCH static void Scene_GlowProject(Vec2U16* out) {
 
 /* func_801F8488 */
 MATCH static void Scene_UpdateActorMode_801F8488(void) {
-    SYS_DISPATCH_TASK(g_PartyDarkenHandlers, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_PartyDarkenHandlers, mode, g_Self);
 }
 
 /* The statements of Scene_PartySetup and Scene_MyriaDarkenStart, byte-identical twins: set +0x29 of every party battler row to 3, clear the three tint bytes of the current work and move it to step 1. */
@@ -525,7 +525,7 @@ MATCH static void Scene_TintPartyExceptRyu(void) {
 
 /* func_801F87B4 */
 MATCH static void Scene_UpdateActorMode_801F87B4(void) {
-    SYS_DISPATCH_TASK(g_MyriaDarkenHandlers, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_MyriaDarkenHandlers, mode, g_Self);
 }
 
 /* func_801F87F8 */
@@ -590,7 +590,7 @@ MATCH static void Scene_HighlightMyriaActors(void) {
 
 /* func_801F8A5C */
 MATCH static void Scene_UpdateActorMode_801F8A5C(void) {
-    SYS_DISPATCH_TASK(g_BandModeHandlers, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_BandModeHandlers, mode, g_Self);
 }
 
 /* func_801F8AA0 */
@@ -1197,7 +1197,7 @@ MATCH bool Scene_SpawnActor(u8 type, s16 angle_x, s16 angle_y, s16 angle_z, u8 l
 
 /* func_801FA998 */
 MATCH void Scene_ModeRun(void) {
-    SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.step);
+    SYS_DISPATCH_BYTE_CELL(g_SceneStateHandlers, g_ScenarioState.step);
 }
 
 /* func_801FA9D4 */
@@ -1599,19 +1599,23 @@ MATCH void Scene_RunStationVisions(void) {
 }
 
 /* D_801FE57C */
-Callback g_SceneEntityDispatch[5] = {Scene_InitTaskArea, Scene_LightPillarGrow, Scene_LightPillarHold,
-                                     Scene_LightPillarFade, Scene_LightPillarEnd};
+GuestCallback g_SceneEntityDispatch[5] = {GUEST_CELL(Scene_InitTaskArea), GUEST_CELL(Scene_LightPillarGrow),
+                                          GUEST_CELL(Scene_LightPillarHold), GUEST_CELL(Scene_LightPillarFade),
+                                          GUEST_CELL(Scene_LightPillarEnd)};
 
 /* D_801FE590 */
-Callback g_SceneActorModeHandlers[4] = {Scene_DarkenStart, Scene_DarkenRun, Scene_TintFadeOutStep,
-                                        Scene_ModeIdle_801F79BC};
+GuestCallback g_SceneActorModeHandlers[4] = {GUEST_CELL(Scene_DarkenStart), GUEST_CELL(Scene_DarkenRun),
+                                             GUEST_CELL(Scene_TintFadeOutStep), GUEST_CELL(Scene_ModeIdle_801F79BC)};
 /* D_801FE5A0 */
-Callback g_GlowModeHandlers[4]       = {Scene_GlowStart, Scene_GlowFollow, Scene_GlowFadeIn, Scene_GlowFadeOut};
+GuestCallback g_GlowModeHandlers[4]       = {GUEST_CELL(Scene_GlowStart), GUEST_CELL(Scene_GlowFollow),
+                                             GUEST_CELL(Scene_GlowFadeIn), GUEST_CELL(Scene_GlowFadeOut)};
 /* D_801FE5B0 */
-Callback g_PartyDarkenHandlers[4]    = {Scene_PartySetup, Scene_TintFadeInStep, Scene_DarkenPartyRun,
-                                        Scene_DarkenPartyEnd};
+GuestCallback g_PartyDarkenHandlers[4]    = {GUEST_CELL(Scene_PartySetup), GUEST_CELL(Scene_TintFadeInStep),
+                                             GUEST_CELL(Scene_DarkenPartyRun), GUEST_CELL(Scene_DarkenPartyEnd)};
 /* D_801FE5C0 */
-Callback g_MyriaDarkenHandlers[3]    = {Scene_MyriaDarkenStart, Scene_MyriaDarkenGrow, Scene_MyriaDarkenHold};
+GuestCallback g_MyriaDarkenHandlers[3]    = {GUEST_CELL(Scene_MyriaDarkenStart), GUEST_CELL(Scene_MyriaDarkenGrow),
+                                             GUEST_CELL(Scene_MyriaDarkenHold)};
 /* D_801FE5CC */
-Callback g_BandModeHandlers[7]       = {Scene_BandStart, Scene_BandGrow,   Scene_BandFlash, Scene_BandHold,
-                                        Scene_BandClose, Scene_BandShrink, Scene_ClearActor};
+GuestCallback g_BandModeHandlers[7]       = {
+    GUEST_CELL(Scene_BandStart), GUEST_CELL(Scene_BandGrow),   GUEST_CELL(Scene_BandFlash), GUEST_CELL(Scene_BandHold),
+    GUEST_CELL(Scene_BandClose), GUEST_CELL(Scene_BandShrink), GUEST_CELL(Scene_ClearActor)};

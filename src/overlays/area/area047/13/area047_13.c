@@ -342,11 +342,11 @@ MATCH static void func_801F396C(void) {
 }
 
 /* D_801F39C8 */
-Callback g_AreaModeHandlers[] = {
-    Area_RingEffectStart,
-    Area_RingEffectWait,
-    Area_RingEffectGlow,
-    Area_RingEffectFade,
+GuestCallback g_AreaModeHandlers[] = {
+    GUEST_CELL(Area_RingEffectStart),
+    GUEST_CELL(Area_RingEffectWait),
+    GUEST_CELL(Area_RingEffectGlow),
+    GUEST_CELL(Area_RingEffectFade),
 };
 
 u8 g_AreaExits[48] = {92,  11, 47, 0, 0,   130, 128, 54, 1, 2, 7, 0, 131, 54, 47, 0, 0, 93, 128, 11, 1, 2, 3, 0,
@@ -430,7 +430,7 @@ u8 g_AreaCameraScript0[24] = {161, 10, 244, 6,   0,   0,   161, 11,  222, 0,   1
 
 u8* g_AreaCameraScripts[1] = {g_AreaCameraScript0};
 
-Callback g_AreaAreaScripts[2] = {Area_PlaceAtStart, func_801F396C};
+GuestCallback g_AreaAreaScripts[2] = {GUEST_CELL(Area_PlaceAtStart), GUEST_CELL(func_801F396C)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,

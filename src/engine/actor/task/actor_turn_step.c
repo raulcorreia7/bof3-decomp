@@ -28,7 +28,7 @@ MATCH void Actor_EndRoute(void) {
 
 /* func_801B2D90 */
 MATCH void Actor_LeaderExamineRun(void) {
-    Callback handler = g_ActorLeaderExamineStepHandlers[SELF(Actor)->header.step];
+    Callback handler = CALL_GUEST(g_ActorLeaderExamineStepHandlers[SELF(Actor)->header.step]);
 
     handler();
     Script_AnimStepLoop();

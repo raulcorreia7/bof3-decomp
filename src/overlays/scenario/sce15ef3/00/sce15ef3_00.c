@@ -76,7 +76,7 @@ MATCH void Scene_Scenario15RedGradientFadeOut(void) {
 
 /* func_801D0EAC */
 MATCH static void Scene_Scenario15PillarUpdate(void) {
-    SYS_DISPATCH_TASK(g_SceneScenario15PillarModeHandlers, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_SceneScenario15PillarModeHandlers, mode, g_Self);
 }
 
 /* func_801D0EF0 */
@@ -121,7 +121,7 @@ MATCH static void Scene_ClearActor_801D1048(void) {
 
 /* func_801D1068 */
 MATCH static void Scene_Scenario15BeamUpdate(void) {
-    SYS_DISPATCH_TASK(g_SceneScenario15BeamModeHandlers, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_SceneScenario15BeamModeHandlers, mode, g_Self);
 }
 
 /* func_801D10AC */
@@ -209,7 +209,7 @@ MATCH static void Scene_Scenario15BeamShrink(void) {
 
 /* func_801D13DC */
 MATCH static void Scene_Scenario15RedFadeUpdate(void) {
-    SYS_DISPATCH_TASK(g_SceneScenario15RedFadeModeHandlers, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_SceneScenario15RedFadeModeHandlers, mode, g_Self);
 }
 
 /* func_801D1420 */
@@ -470,18 +470,21 @@ MATCH static void Scene_DrawRedFade(u8 red) {
 #include "overlays/scenario/shared/Scene_ScanBars.inc.c"
 
 /* D_801D27CC */
-Callback g_SceneScenario15RedGradientModeHandlers[3] = {
-    Scene_Scenario15RedGradientStart, Scene_Scenario15RedGradientFadeIn, Scene_Scenario15RedGradientFadeOut};
+GuestCallback g_SceneScenario15RedGradientModeHandlers[3] = {GUEST_CELL(Scene_Scenario15RedGradientStart),
+                                                             GUEST_CELL(Scene_Scenario15RedGradientFadeIn),
+                                                             GUEST_CELL(Scene_Scenario15RedGradientFadeOut)};
 /* D_801D27D8 */
-Callback g_SceneScenario15PillarModeHandlers[5]  = {Scene_Scenario15PillarStart, Scene_Scenario15PillarRise,
-                                                    Scene_StepAdvanceActorMode, func_801D1028,
-                                                    Scene_ClearActor_801D1048};
+GuestCallback g_SceneScenario15PillarModeHandlers[5]      = {
+    GUEST_CELL(Scene_Scenario15PillarStart), GUEST_CELL(Scene_Scenario15PillarRise),
+    GUEST_CELL(Scene_StepAdvanceActorMode), GUEST_CELL(func_801D1028), GUEST_CELL(Scene_ClearActor_801D1048)};
 /* D_801D27EC */
-Callback g_SceneScenario15BeamModeHandlers[5]    = {Scene_Scenario15BeamStart, Scene_Scenario15BeamDrop,
-                                                    Scene_Scenario15BeamOpen, Scene_Scenario15BeamClose,
-                                                    Scene_Scenario15BeamShrink};
+GuestCallback g_SceneScenario15BeamModeHandlers[5] = {
+    GUEST_CELL(Scene_Scenario15BeamStart), GUEST_CELL(Scene_Scenario15BeamDrop), GUEST_CELL(Scene_Scenario15BeamOpen),
+    GUEST_CELL(Scene_Scenario15BeamClose), GUEST_CELL(Scene_Scenario15BeamShrink)};
 /* D_801D2800 */
-Callback g_SceneScenario15RedFadeModeHandlers[3] = {Scene_Scenario15RedFadeStart, Scene_Scenario15RedFadeIn,
-                                                    Scene_Scenario15RedFadeOut};
+GuestCallback g_SceneScenario15RedFadeModeHandlers[3] = {GUEST_CELL(Scene_Scenario15RedFadeStart),
+                                                         GUEST_CELL(Scene_Scenario15RedFadeIn),
+                                                         GUEST_CELL(Scene_Scenario15RedFadeOut)};
 /* D_801D280C */
-Callback g_SceneScenario15ScanModeHandlers[3] = {Scene_EndScan, Scene_Scenario15ScanSpawn, Scene_ClearActor_801D16BC};
+GuestCallback g_SceneScenario15ScanModeHandlers[3] = {GUEST_CELL(Scene_EndScan), GUEST_CELL(Scene_Scenario15ScanSpawn),
+                                                      GUEST_CELL(Scene_ClearActor_801D16BC)};

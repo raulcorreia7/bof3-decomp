@@ -5,7 +5,7 @@
 
 /* func_801CF868 */
 MATCH void PlChar_RunSpawnedActorTurnMode(void) {
-    SYS_DISPATCH_TASK(g_PlCharSpawnedActorTurnStepHandlers, step, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_PlCharSpawnedActorTurnStepHandlers, step, g_Self);
 }
 
 /* func_801CF8AC */
@@ -21,25 +21,33 @@ MATCH void PlChar_RunSpawnedActorTurnMode(void) {
 /* func_801CFA74 */
 
 /* D_801CFAB8 */
-Callback g_PlCharMomoRouteStepHandlers[3] = {PlChar_StartTurnMomo, PlChar_RunStepScriptMomo, Actor_EndRoute};
+GuestCallback g_PlCharMomoRouteStepHandlers[3] = {GUEST_CELL(PlChar_StartTurnMomo),
+                                                  GUEST_CELL(PlChar_RunStepScriptMomo), GUEST_CELL(Actor_EndRoute)};
 
 /* D_801CFAC4 */
-Callback g_PlCharLinkSlotStepHandlers[3] = {PlChar_StartFreeFacing, PlChar_ClaimLinkSlot, PlChar_PollScriptRequest};
+GuestCallback g_PlCharLinkSlotStepHandlers[3] = {GUEST_CELL(PlChar_StartFreeFacing), GUEST_CELL(PlChar_ClaimLinkSlot),
+                                                 GUEST_CELL(PlChar_PollScriptRequest)};
 
 /* D_801CFAD0 */
-Callback g_PlCharRyuAdultRouteStepHandlers[3] = {PlChar_StartFacingTurn, PlChar_RunStepScript, Actor_EndRoute};
+GuestCallback g_PlCharRyuAdultRouteStepHandlers[3] = {GUEST_CELL(PlChar_StartFacingTurn),
+                                                      GUEST_CELL(PlChar_RunStepScript), GUEST_CELL(Actor_EndRoute)};
 
 /* D_801CFADC */
-Callback g_PlCharWalkInteractStepHandlers[3] = {PlChar_WalkStep, PlChar_RunFacingInteract, PlChar_AdvanceScript};
+GuestCallback g_PlCharWalkInteractStepHandlers[3] = {GUEST_CELL(PlChar_WalkStep), GUEST_CELL(PlChar_RunFacingInteract),
+                                                     GUEST_CELL(PlChar_AdvanceScript)};
 
 /* D_801CFAE8 */
-Callback g_PlCharNinaAdultRouteStepHandlers[3] = {PlChar_StartTurn, PlChar_RunStepScriptNinaAdult, Actor_EndRoute};
+GuestCallback g_PlCharNinaAdultRouteStepHandlers[3] = {
+    GUEST_CELL(PlChar_StartTurn), GUEST_CELL(PlChar_RunStepScriptNinaAdult), GUEST_CELL(Actor_EndRoute)};
 
 /* D_801CFAF4 */
-Callback g_PlCharSpawnedActorTurnStepHandlers[2] = {PlChar_StartSpawnedActorTurn, PlChar_ClearModeIfSlotFree};
+GuestCallback g_PlCharSpawnedActorTurnStepHandlers[2] = {GUEST_CELL(PlChar_StartSpawnedActorTurn),
+                                                         GUEST_CELL(PlChar_ClearModeIfSlotFree)};
 /* D_801CFAFC */
-Callback g_PlCharRouteModeHandlers[3]            = {PlChar_UpdateMomoRouteMode, PlChar_UpdateRyuAdultRouteMode,
-                                                    PlChar_UpdateNinaAdultRouteMode};
+GuestCallback g_PlCharRouteModeHandlers[3]            = {GUEST_CELL(PlChar_UpdateMomoRouteMode),
+                                                         GUEST_CELL(PlChar_UpdateRyuAdultRouteMode),
+                                                         GUEST_CELL(PlChar_UpdateNinaAdultRouteMode)};
 /* D_801CFB08 */
-Callback g_PlCharCharacterModeHandlers[3]        = {PlChar_UpdateLinkSlotMode, PlChar_RunWalkInteractMode,
-                                                    PlChar_RunSpawnedActorTurnMode};
+GuestCallback g_PlCharCharacterModeHandlers[3]        = {GUEST_CELL(PlChar_UpdateLinkSlotMode),
+                                                         GUEST_CELL(PlChar_RunWalkInteractMode),
+                                                         GUEST_CELL(PlChar_RunSpawnedActorTurnMode)};

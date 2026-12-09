@@ -15,7 +15,7 @@ MATCH void Party_UpdateLeader(void) {
         D_80146256 = countdown - 1;
     }
     func_801BDBC4();
-    g_PartyLeaderModeHandlers[SELF(Actor)->header.mode]();
+    CALL_GUEST(g_PartyLeaderModeHandlers[SELF(Actor)->header.mode])();
 }
 
 /* func_801B016C */
@@ -59,7 +59,7 @@ MATCH void Party_LeaderStart(void) {
 
 /* func_801B0320 */
 MATCH void Party_LeaderRun(void) {
-    Callback handler = g_PartyLeaderStepHandlers[SELF(Actor)->header.step];
+    Callback handler = CALL_GUEST(g_PartyLeaderStepHandlers[SELF(Actor)->header.step]);
     handler();
     Script_AnimStepLoop();
 }

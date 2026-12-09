@@ -68,7 +68,7 @@ MATCH static void Boss_EnterIdleMode(void) {
 
 /* func_800C1A48 */
 MATCH static void Boss_RunStrikeSubStep(void) {
-    SYS_DISPATCH_TASK(g_BossStrikeSubStepHandlers, step, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_BossStrikeSubStepHandlers, step, g_Self);
 }
 
 /* func_800C1A8C */
@@ -95,7 +95,7 @@ MATCH static void Boss_TickStrikeSound(void) {
 
 /* func_800C1B6C */
 MATCH static void Boss_RunStrikeStep(void) {
-    SYS_DISPATCH_TASK(D_800C35AC, step, g_Self);
+    SYS_DISPATCH_TASK_CELL(D_800C35AC, step, g_Self);
 }
 
 /* func_800C1BB0 */
@@ -109,7 +109,7 @@ MATCH static void Boss_MarkStrikeTarget(void) {
 
 /* func_800C1C40 */
 MATCH static void Boss_RunHitStep(void) {
-    SYS_DISPATCH_TASK(D_800C35B4, step, g_Self);
+    SYS_DISPATCH_TASK_CELL(D_800C35B4, step, g_Self);
 }
 
 /* func_800C1C84 */
@@ -138,7 +138,7 @@ MATCH static void Boss_StartDeath(void) {
 
 /* func_800C1D8C */
 MATCH static void Boss_RunCastStep(void) {
-    SYS_DISPATCH_TASK(D_800C35CC, step, g_Self);
+    SYS_DISPATCH_TASK_CELL(D_800C35CC, step, g_Self);
 }
 
 /* func_800C1DD0 */
@@ -215,7 +215,7 @@ MATCH static void Boss_WaitCastAnim(void) {
 
 /* func_800C20A4 */
 MATCH static void Boss_RunMagicAction(void) {
-    D_800C35D8[SELF(PartyMember)->header.step]();
+    CALL_GUEST(D_800C35D8[SELF(PartyMember)->header.step])();
     if (SELF(PartyMember)->header.mode == 8 && SELF(PartyMember)->header.step < 3) {
         Boss_CheckMagicDone();
     }
@@ -275,7 +275,7 @@ MATCH static void Boss_CheckMagicDone(void) {
 
 /* func_800C22F0 */
 MATCH static void Boss_EnemyScriptMode(s32 mode) {
-    g_BossEnemyScriptModeHandlers[(u8)mode]();
+    CALL_GUEST(g_BossEnemyScriptModeHandlers[(u8)mode])();
 }
 
 /* func_800C2328 */
@@ -346,7 +346,7 @@ MATCH static void Boss_EndBattle(void) {
 /* func_800C26D4 */
 MATCH static void Boss_UpdateEffectMode(void) {
     g_BattleCurrentEnemy = g_BattleEnemyBattlers;
-    g_BossEffectModeHandlers[SELF(PartyMember)->header.mode]();
+    CALL_GUEST(g_BossEffectModeHandlers[SELF(PartyMember)->header.mode])();
 }
 
 /* func_800C2728 */
@@ -642,23 +642,29 @@ u8* D_800C352C[16] = {(u8*)&D_800C34FC[4],  (u8*)&D_800C34FC[4],  (u8*)&D_800C34
                       (u8*)&D_800C34FC[4],  (u8*)&D_800C34FC[20], (u8*)&D_800C34FC[20], (u8*)&D_800C34FC[20],
                       (u8*)&D_800C34FC[20], (u8*)&D_800C34FC[20], (u8*)&D_800C34FC[20], (u8*)&D_800C34FC[20]};
 /* D_800C356C */
-Callback g_BossModeHandlers[12]         = {Boss_InitEnemyScript,      Battle_EnemyDoNothing, Boss_RunStep,
-                                           Battle_EnemyUpdateIdle,    Boss_RunStrikeSubStep, Boss_RunStrikeStep,
-                                           Boss_RunHitStep,           Boss_RunCastStep,      Boss_RunMagicAction,
-                                           Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing, func_801E5288};
+GuestCallback g_BossModeHandlers[12] = {
+    GUEST_CELL(Boss_InitEnemyScript),      GUEST_CELL(Battle_EnemyDoNothing), GUEST_CELL(Boss_RunStep),
+    GUEST_CELL(Battle_EnemyUpdateIdle),    GUEST_CELL(Boss_RunStrikeSubStep), GUEST_CELL(Boss_RunStrikeStep),
+    GUEST_CELL(Boss_RunHitStep),           GUEST_CELL(Boss_RunCastStep),      GUEST_CELL(Boss_RunMagicAction),
+    GUEST_CELL(Battle_EnemyRunEscapeStep), GUEST_CELL(Battle_EnemyDoNothing), GUEST_CELL(func_801E5288)};
 /* D_800C359C */
-Callback g_BossStepHandlers[2]          = {Boss_StartStance, Boss_EnterIdleMode};
+GuestCallback g_BossStepHandlers[2]          = {GUEST_CELL(Boss_StartStance), GUEST_CELL(Boss_EnterIdleMode)};
 /* D_800C35A4 */
-Callback g_BossStrikeSubStepHandlers[2] = {Boss_StartStrikeOverlay, Boss_TickStrikeSound};
-Callback D_800C35AC[2]                  = {Boss_MarkStrikeTarget, Boss_RaiseEffectPlaying};
-Callback D_800C35B4[6]                  = {Boss_StartHitReact,       Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1,
-                                           Battle_EnemyUpdateRecoil, Boss_StartDeath,          Battle_EnemyRunHPChange};
-Callback D_800C35CC[3]                  = {Boss_StartCastAction, Boss_TickCastSound, Boss_WaitCastAnim};
-Callback D_800C35D8[5] = {Boss_StepMagicAnim, Boss_ConsumeMagicAP, Boss_WaitMagicEffect, Boss_ClearPartSync,
-                          Boss_EndHolocaustAction};
+GuestCallback g_BossStrikeSubStepHandlers[2] = {GUEST_CELL(Boss_StartStrikeOverlay), GUEST_CELL(Boss_TickStrikeSound)};
+GuestCallback D_800C35AC[2]                  = {GUEST_CELL(Boss_MarkStrikeTarget), GUEST_CELL(Boss_RaiseEffectPlaying)};
+GuestCallback D_800C35B4[6] = {GUEST_CELL(Boss_StartHitReact),     GUEST_CELL(Battle_EnemyUpdateDamage),
+                               GUEST_CELL(Battle_EnemyEnterStep1), GUEST_CELL(Battle_EnemyUpdateRecoil),
+                               GUEST_CELL(Boss_StartDeath),        GUEST_CELL(Battle_EnemyRunHPChange)};
+GuestCallback D_800C35CC[3] = {GUEST_CELL(Boss_StartCastAction), GUEST_CELL(Boss_TickCastSound),
+                               GUEST_CELL(Boss_WaitCastAnim)};
+GuestCallback D_800C35D8[5] = {GUEST_CELL(Boss_StepMagicAnim), GUEST_CELL(Boss_ConsumeMagicAP),
+                               GUEST_CELL(Boss_WaitMagicEffect), GUEST_CELL(Boss_ClearPartSync),
+                               GUEST_CELL(Boss_EndHolocaustAction)};
 /* D_800C35EC */
-Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C2330, Boss_DoNothing_800C2338};
+GuestCallback g_BossEnemyScriptModeHandlers[3] = {GUEST_CELL(Boss_DoNothing), GUEST_CELL(Boss_DoNothing_800C2330),
+                                                  GUEST_CELL(Boss_DoNothing_800C2338)};
 /* D_800C35F8 */
-Callback g_BossEffectModeHandlers[7]      = {Boss_RunLowerLayer,      Boss_RunUpperLayer,    Boss_RunCoreLayer,
-                                             Boss_RunCastOverlay,     Boss_RunStrikeOverlay, Boss_RunReactOverlay,
-                                             Boss_RunHolocaustOverlay};
+GuestCallback g_BossEffectModeHandlers[7]      = {GUEST_CELL(Boss_RunLowerLayer),      GUEST_CELL(Boss_RunUpperLayer),
+                                                  GUEST_CELL(Boss_RunCoreLayer),       GUEST_CELL(Boss_RunCastOverlay),
+                                                  GUEST_CELL(Boss_RunStrikeOverlay),   GUEST_CELL(Boss_RunReactOverlay),
+                                                  GUEST_CELL(Boss_RunHolocaustOverlay)};

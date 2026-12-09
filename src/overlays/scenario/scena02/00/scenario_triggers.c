@@ -550,7 +550,7 @@ MATCH
 
 /* func_801FD084 */
 MATCH void Scene_DispatchManorActor(Actor* record) {
-    g_SceneManorActorHandlers[record->callback_index](record, &g_Scenario2Flags);
+    CALL_GUEST_AS(SceneActorCallback, g_SceneManorActorHandlers[record->callback_index])(record, &g_Scenario2Flags);
 }
 
 /* func_801FD0C4 */

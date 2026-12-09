@@ -67,7 +67,7 @@ MATCH static void BMagic_DragonBreathStart(void) {
 
 /* func_801EEEAC */
 MATCH static void BMagic_UpdateDragonBreath(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 1), step, g_Self);
+    SYS_DISPATCH_TASK_CELL((g_BMagicEffectModeHandlers + 1), step, g_Self);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         if ((g_FrameCount & 0x7) == 0) {
             SELF(PartyMember)->tint.rgb.r = RANDOM_MASK(1);
@@ -376,7 +376,8 @@ MATCH static void BMagic_DragonBreathDrawRightBolt(u8 count) {
 }
 
 /* D_801F0C38 */
-Callback g_BMagicEffectModeHandlers[8] = {BMagic_UpdateDragonBreath,     BMagic_DragonBreathBeamAim,
-                                          BMagic_DragonBreathBeamWiden,  BMagic_DragonBreathBeamHit,
-                                          Effect_CountUpWorkByteAndStep, BMagic_DragonBreathBeamHold,
-                                          BMagic_DragonBreathBeamWait,   BMagic_DragonBreathBeamEnd};
+GuestCallback g_BMagicEffectModeHandlers[8] = {
+    GUEST_CELL(BMagic_UpdateDragonBreath),     GUEST_CELL(BMagic_DragonBreathBeamAim),
+    GUEST_CELL(BMagic_DragonBreathBeamWiden),  GUEST_CELL(BMagic_DragonBreathBeamHit),
+    GUEST_CELL(Effect_CountUpWorkByteAndStep), GUEST_CELL(BMagic_DragonBreathBeamHold),
+    GUEST_CELL(BMagic_DragonBreathBeamWait),   GUEST_CELL(BMagic_DragonBreathBeamEnd)};

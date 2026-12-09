@@ -90,7 +90,7 @@ MATCH static void BMagic_BlitzRecoil(void) {
 
 /* func_801EF03C */
 MATCH static void BMagic_BlitzBoltUpdate(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 1), step, g_Self);
+    SYS_DISPATCH_TASK_CELL((g_BMagicEffectModeHandlers + 1), step, g_Self);
 }
 
 /* func_801EF080 */
@@ -276,8 +276,9 @@ MATCH static void BMagic_BlitzBoltDraw(u8 unused, s32 semi) {
 }
 
 /* D_801EFBB0 */
-Callback g_BMagicEffectModeHandlers[13] = {BMagic_BlitzBoltUpdate, BMagic_BlitzBoltStart, BMagic_BlitzBoltSeek,
-                                           BMagic_BlitzBoltBounce, BMagic_BlitzBoltNext,  BMagic_BlitzBoltSeek,
-                                           BMagic_BlitzBoltBounce, BMagic_BlitzBoltNext,  BMagic_BlitzBoltSeek,
-                                           BMagic_BlitzBoltBounce, BMagic_BlitzBoltNext,  Effect_TickDownAndClear,
-                                           BMagic_BlitzBoltDrift};
+GuestCallback g_BMagicEffectModeHandlers[13] = {
+    GUEST_CELL(BMagic_BlitzBoltUpdate), GUEST_CELL(BMagic_BlitzBoltStart), GUEST_CELL(BMagic_BlitzBoltSeek),
+    GUEST_CELL(BMagic_BlitzBoltBounce), GUEST_CELL(BMagic_BlitzBoltNext),  GUEST_CELL(BMagic_BlitzBoltSeek),
+    GUEST_CELL(BMagic_BlitzBoltBounce), GUEST_CELL(BMagic_BlitzBoltNext),  GUEST_CELL(BMagic_BlitzBoltSeek),
+    GUEST_CELL(BMagic_BlitzBoltBounce), GUEST_CELL(BMagic_BlitzBoltNext),  GUEST_CELL(Effect_TickDownAndClear),
+    GUEST_CELL(BMagic_BlitzBoltDrift)};

@@ -1,9 +1,9 @@
 /* magic222: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic222_03.h"
 
-static Callback s_BMagicCombustionActorStepHandlers[];
-static Callback s_BMagicCombustionShadowStepHandlers[];
-static Callback s_BMagicCombustionSparkStepHandlers[];
+static GuestCallback s_BMagicCombustionActorStepHandlers[];
+static GuestCallback s_BMagicCombustionShadowStepHandlers[];
+static GuestCallback s_BMagicCombustionSparkStepHandlers[];
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
@@ -61,7 +61,7 @@ MATCH void BMagic_CombustionInit(void) {
 /* func_801EEF24 */
 MATCH void BMagic_CombustionActorUpdate(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
-    SYS_DISPATCH_BYTE(s_BMagicCombustionActorStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(s_BMagicCombustionActorStepHandlers, SELF(PartyMember)->header.step);
     if ((SELF(PartyMember)->header.flags & 0x1) && SELF(PartyMember)->header.step != 0) {
         Battle_ProjectRange();
         Area_AddGridActor();
@@ -173,7 +173,7 @@ MATCH static void BMagic_CombustionActorFade(void) {
 
 /* func_801EF5A4 */
 MATCH void BMagic_CombustionShadowUpdate(void) {
-    SYS_DISPATCH_BYTE(s_BMagicCombustionShadowStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(s_BMagicCombustionShadowStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Effect_SetActorMatrix();
         BMagic_CombustionDrawShadow();
@@ -243,19 +243,23 @@ MATCH void BMagic_CombustionSparkUpdate(void) {
 }
 
 /* D_801F0D64 */
-static Callback s_BMagicCombustionActorStepHandlers[6] = {
-    BMagic_CombustionActorPlace,     BMagic_CombustionActorFall, Effect_SwingCameraAngle,
-    BMagic_CombustionActorSpawnWave, Effect_StartTint,           BMagic_CombustionActorFade};
+static GuestCallback s_BMagicCombustionActorStepHandlers[6] = {GUEST_CELL(BMagic_CombustionActorPlace),
+                                                               GUEST_CELL(BMagic_CombustionActorFall),
+                                                               GUEST_CELL(Effect_SwingCameraAngle),
+                                                               GUEST_CELL(BMagic_CombustionActorSpawnWave),
+                                                               GUEST_CELL(Effect_StartTint),
+                                                               GUEST_CELL(BMagic_CombustionActorFade)};
 
 /* D_801F0D7C */
-static Callback s_BMagicCombustionShadowStepHandlers[4] = {BMagic_CombustionShadowPlace, BMagic_CombustionShadowGrow,
-                                                           Effect_CountDownAndStep, Effect_TickOnTimerZero};
+static GuestCallback s_BMagicCombustionShadowStepHandlers[4] = {
+    GUEST_CELL(BMagic_CombustionShadowPlace), GUEST_CELL(BMagic_CombustionShadowGrow),
+    GUEST_CELL(Effect_CountDownAndStep), GUEST_CELL(Effect_TickOnTimerZero)};
 
 /* D_801F0D8C */
-static Callback s_BMagicCombustionSparkStepHandlers[3] = {BMagic_FireSparkPlace, BMagic_CombustionSparkFly,
-                                                          BMagic_CombustionSparkEnd};
+static GuestCallback s_BMagicCombustionSparkStepHandlers[3] = {
+    GUEST_CELL(BMagic_FireSparkPlace), GUEST_CELL(BMagic_CombustionSparkFly), GUEST_CELL(BMagic_CombustionSparkEnd)};
 
 /* D_801F0D98 */
-Callback g_BMagicCombustionWaveStepHandlers[5] = {BMagic_CombustionWavePlace, Effect_CountUpByTwoAndStep,
-                                                  BMagic_CombustionWaveWait, BMagic_CombustionWaveRise,
-                                                  BMagic_CombustionWaveEnd};
+GuestCallback g_BMagicCombustionWaveStepHandlers[5] = {
+    GUEST_CELL(BMagic_CombustionWavePlace), GUEST_CELL(Effect_CountUpByTwoAndStep),
+    GUEST_CELL(BMagic_CombustionWaveWait), GUEST_CELL(BMagic_CombustionWaveRise), GUEST_CELL(BMagic_CombustionWaveEnd)};

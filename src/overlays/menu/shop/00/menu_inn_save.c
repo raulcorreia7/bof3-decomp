@@ -5,7 +5,7 @@
 
 /* func_801D39BC */
 MATCH void Menu_UpdateInn(void) {
-    SYS_DISPATCH_BYTE(g_InnSubStepHandlers, g_MenuStep.sub_step);
+    SYS_DISPATCH_BYTE_CELL(g_InnSubStepHandlers, g_MenuStep.sub_step);
 }
 
 /* func_801D39F8 */
@@ -35,7 +35,7 @@ MATCH void Menu_InnOpen(void) {
 
 /* func_801D3AA8 */
 MATCH void Menu_UpdateInnMenu(void) {
-    SYS_DISPATCH_BYTE(g_InnMenuStepHandlers, g_MenuStep.state);
+    SYS_DISPATCH_BYTE_CELL(g_InnMenuStepHandlers, g_MenuStep.state);
 }
 
 /* func_801D3AE4 */
@@ -213,7 +213,7 @@ MATCH void Menu_InnMenuChoiceOut(void) {
 
 /* func_801D41B0 */
 MATCH void Menu_UpdateInnRest(void) {
-    SYS_DISPATCH_BYTE(g_InnRestStepHandlers, g_MenuStep.state);
+    SYS_DISPATCH_BYTE_CELL(g_InnRestStepHandlers, g_MenuStep.state);
 }
 
 /* File-local declarations: shared fill-style byte, shop selection byte, the 4-entry result table and helpers owned by this target or the executable overlay. */
@@ -335,7 +335,7 @@ MATCH void Menu_InnRestEnd(void) {
 
 /* func_801D46A4 */
 MATCH void SAVE_DispatchState(void) {
-    SYS_DISPATCH_BYTE(g_SaveStepHandlers, g_MenuStep.state);
+    SYS_DISPATCH_BYTE_CELL(g_SaveStepHandlers, g_MenuStep.state);
 }
 
 /* func_801D46E0 */

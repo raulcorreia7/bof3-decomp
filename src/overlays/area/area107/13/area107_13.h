@@ -7,7 +7,7 @@
 #include "overlays/area/worlds/world02.h"
 
 /* D_801F2E44 */
-extern Callback g_AreaModeHandlers[5];
-extern u8       D_801F2E58[4];
+extern GuestCallback g_AreaModeHandlers[5];
+extern u8            D_801F2E58[4];
 
 #endif

@@ -20,7 +20,8 @@ Boss055ScriptIds D_800C1834 ALIGNED(4) = {
 Boss055ScriptIds D_800C1840 ALIGNED(4) = {
     {0, 0, 0, 0, 4, 0, 0, 2, 0, 3}
 };
-Callback D_800C184C[3] = {Boss_InitHolocaustOverlay, Boss_WaitHolocaustOverlay, Boss_EndHolocaustOverlay};
+GuestCallback D_800C184C[3]            = {GUEST_CELL(Boss_InitHolocaustOverlay), GUEST_CELL(Boss_WaitHolocaustOverlay),
+                                          GUEST_CELL(Boss_EndHolocaustOverlay)};
 Boss055ScriptIds D_800C1858 ALIGNED(4) = {
     {0, 0, 0, 0, 0, 0, 0, 2, 1, 3}
 };

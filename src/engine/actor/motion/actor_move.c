@@ -12,7 +12,7 @@ MATCH void Actor_Move(void) {
 
 /* func_801C57F4 */
 MATCH void Actor_UpdateScrollMode(void) {
-    SYS_DISPATCH_BYTE(g_AreaScrollModeHandlers, g_AreaScrollMode);
+    SYS_DISPATCH_BYTE_CELL(g_AreaScrollModeHandlers, g_AreaScrollMode);
 }
 
 /* func_801C5830 */
@@ -21,7 +21,7 @@ MATCH void Actor_ScrollModeIdle(void) {
 
 /* func_801C5838 */
 MATCH void Actor_UpdateScrollStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaScrollStepHandlers, g_AreaScrollStep);
+    SYS_DISPATCH_BYTE_CELL(g_AreaScrollStepHandlers, g_AreaScrollStep);
 }
 
 /* func_801C5874 */

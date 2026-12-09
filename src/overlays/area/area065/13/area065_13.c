@@ -66,7 +66,7 @@ static void Area_RunSubStep(void); /* extern */
 
 /* func_801F3500 */
 MATCH void Area_RunStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaStepHandlers, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE_CELL(g_AreaStepHandlers, SELF(Actor)->header.step);
 }
 
 /* Shared code, placed here for link order. */
@@ -78,7 +78,7 @@ MATCH void Area_RunStep(void) {
 
 /* func_801F36C4 */
 MATCH void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaSubStepHandlers, SELF(Actor)->vars[0]);
+    SYS_DISPATCH_BYTE_CELL(g_AreaSubStepHandlers, SELF(Actor)->vars[0]);
 }
 
 /* Shared code, placed here for link order. */
@@ -189,7 +189,7 @@ u8 D_801F506C[48] = {
 u8* g_AreaScripts14[6] = {D_801F506C,       D_801F506C + 0x4,  D_801F506C + 0x8,
                           D_801F506C + 0xC, D_801F506C + 0x18, D_801F506C + 0x24};
 
-Callback g_AreaSteps[1] = {UI_MessageClearOnCancel};
+GuestCallback g_AreaSteps[1] = {GUEST_CELL(UI_MessageClearOnCancel)};
 
 /* D_801F50B8 */
 AreaLoad g_AreaLoad = {
@@ -239,17 +239,19 @@ u8 D_801F5268[12] = {
 };
 
 /* D_801F5274 */
-Callback g_AreaCellTypeStepHandlers[5] = {func_801F3098, func_801F3124, Area_WidenActor,
-                                          Area_RequestRestartOnEntryChange, Area_ActorZoomOut};
+GuestCallback g_AreaCellTypeStepHandlers[5] = {
+    GUEST_CELL(func_801F3098), GUEST_CELL(func_801F3124), GUEST_CELL(Area_WidenActor),
+    GUEST_CELL(Area_RequestRestartOnEntryChange), GUEST_CELL(Area_ActorZoomOut)};
 
 /* D_801F5288 */
-Callback g_AreaModeHandlers[2] = {Area_ActorNextStep, Area_UpdateHUD};
+GuestCallback g_AreaModeHandlers[2] = {GUEST_CELL(Area_ActorNextStep), GUEST_CELL(Area_UpdateHUD)};
 
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/g_AreaStepHandlers.inc.c"
 
 /* D_801F52A0 */
-Callback g_AreaSubStepHandlers[4] = {Area_SetScreenBottom, Area_HUDBoxSlideIn, Area_HUDBoxHold, Area_HUDBoxSlideOut};
+GuestCallback g_AreaSubStepHandlers[4] = {GUEST_CELL(Area_SetScreenBottom), GUEST_CELL(Area_HUDBoxSlideIn),
+                                          GUEST_CELL(Area_HUDBoxHold), GUEST_CELL(Area_HUDBoxSlideOut)};
 
 u8 D_801F52B0[112] = {
     0x70, 0x30, 0x00, 0x00, 0x38, 0x10, 0x08, 0x50, 0x38, 0x08, 0x08, 0x60, 0x38, 0x10, 0x08, 0x68, 0x80, 0x18, 0x00,

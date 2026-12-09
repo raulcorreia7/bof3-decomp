@@ -147,15 +147,15 @@ AreaDefRow g_AreaDefRows[1] = {
     {{0x26, 0x00, 0x01, 0xA0}, (PanelPiece*)D_801F3840},
 };
 
-Callback g_AreaAreaScripts[8] = {
-    func_801F30E8,
-    func_801F31F8,
-    func_801F336C,
-    (Callback)Area_StartDirectionalScript,
-    Area_TurnAtCell,
-    Area_ToggleCellCode,
-    Area_FlipStoredActorFacingX,
-    Area_UpdateCameraHeight,
+GuestCallback g_AreaAreaScripts[8] = {
+    GUEST_CELL(func_801F30E8),
+    GUEST_CELL(func_801F31F8),
+    GUEST_CELL(func_801F336C),
+    GUEST_CELL(Area_StartDirectionalScript),
+    GUEST_CELL(Area_TurnAtCell),
+    GUEST_CELL(Area_ToggleCellCode),
+    GUEST_CELL(Area_FlipStoredActorFacingX),
+    GUEST_CELL(Area_UpdateCameraHeight),
 };
 
 /* D_801F3E58 */

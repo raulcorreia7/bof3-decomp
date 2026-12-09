@@ -336,7 +336,7 @@ static const BMagicFirebreathMoteStepHandlers s_BMagicFirebreathMoteStepHandlers
 };
 
 /* D_801EFF34 */
-Callback g_BMagicEffectModeHandlers[2] = {BMagic_FirebreathUpdate, Effect_DispatchStep};
+GuestCallback g_BMagicEffectModeHandlers[2] = {GUEST_CELL(BMagic_FirebreathUpdate), GUEST_CELL(Effect_DispatchStep)};
 
 /* D_801EFF3C */
 BattleEffect g_BMagicFirebreathEffects[48] = {0};

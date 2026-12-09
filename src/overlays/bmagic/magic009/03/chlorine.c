@@ -6,7 +6,7 @@ typedef struct BMagicChlorineCopyStepHandlers {
 } BMagicChlorineCopyStepHandlers;
 
 static const BMagicChlorineCopyStepHandlers s_BMagicChlorineCopyStepHandlers;
-static Callback                             s_BMagicChlorineCloudStepHandlers[];
+static GuestCallback                        s_BMagicChlorineCloudStepHandlers[];
 
 #include "overlays/bmagic/shared/BMagic_UpdateEffectSteps.inc.c"
 
@@ -223,8 +223,10 @@ static const BMagicChlorineCopyStepHandlers s_BMagicChlorineCopyStepHandlers = {
 };
 
 /* D_801EF89C */
-Callback g_BMagicEffectModeHandlers[2] = {BMagic_ChlorineCloudUpdate, BMagic_ChlorineCopyTask};
+GuestCallback g_BMagicEffectModeHandlers[2] = {GUEST_CELL(BMagic_ChlorineCloudUpdate),
+                                               GUEST_CELL(BMagic_ChlorineCopyTask)};
 
 /* D_801EF8A4 */
-static Callback s_BMagicChlorineCloudStepHandlers[3] = {BMagic_ChlorineCloudStart, Effect_CountUpTimersByTwoNextStep,
-                                                        Effect_CountDownTimer};
+static GuestCallback s_BMagicChlorineCloudStepHandlers[3] = {GUEST_CELL(BMagic_ChlorineCloudStart),
+                                                             GUEST_CELL(Effect_CountUpTimersByTwoNextStep),
+                                                             GUEST_CELL(Effect_CountDownTimer)};

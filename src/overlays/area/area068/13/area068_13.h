@@ -41,34 +41,34 @@ enum WellMode {
 #define WELL_CUE_LOWER_END_REPEAT EMI_SE_ID(SND_BANK_AREA, 1)
 #define WELL_CUE_SWISH            EMI_SE_ID(SND_BANK_AREA, 2)
 
-extern u8       g_WellTimeLimits[WELL_TIME_LIMIT_COUNT];
-extern Callback D_801F3FF4[];
+extern u8            g_WellTimeLimits[WELL_TIME_LIMIT_COUNT];
+extern GuestCallback D_801F3FF4[];
 /* D_801F4004 */
-extern Callback g_AreaModeHandlers[];
-extern u8       D_801F4060[];
-extern u8       D_801F406C[];
+extern GuestCallback g_AreaModeHandlers[];
+extern u8            D_801F4060[];
+extern u8            D_801F406C[];
 /* D_801F4D64 */
-extern u16      g_AreaAnswerScriptMessages[];
-extern u16      D_801F4D68[];
-extern Callback D_801F4DCC[];
-extern s8       D_801F4DD4[];
+extern u16           g_AreaAnswerScriptMessages[];
+extern u16           D_801F4D68[];
+extern GuestCallback D_801F4DCC[];
+extern s8            D_801F4DD4[];
 
-extern Callback D_801F4DE4[];
-extern s8       D_801F4DEC[];
+extern GuestCallback D_801F4DE4[];
+extern s8            D_801F4DEC[];
 /* D_801F4DFC */
-extern u8       g_WellLowerTimer;
+extern u8            g_WellLowerTimer;
 /* D_801F4E00 */
-extern u8       g_WellRaiseTimer;
+extern u8            g_WellRaiseTimer;
 /* D_801F4E04 */
-extern u16      g_WellPressCount;
+extern u16           g_WellPressCount;
 /* D_801F4E08 */
-extern u16      g_WellLowerCount;
+extern u16           g_WellLowerCount;
 /* D_801F4E0C */
-extern u8       g_WellIdleFrames;
+extern u8            g_WellIdleFrames;
 /* D_801F4E10 */
-extern u8       g_WellSwishStep;
+extern u8            g_WellSwishStep;
 /* D_801F4E14 */
-extern u16      g_WellSwishButtons;
+extern u16           g_WellSwishButtons;
 
 /* One tick of the lowering timer: running out stores the press count and ends the phase; a press counts
  * and takes press_mode, otherwise idle_mode. */

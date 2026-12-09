@@ -154,24 +154,24 @@ AreaDefRow g_AreaDefRows[1] = {
     {{0x27, 0x00, 0x00, 0x80}, (PanelPiece*)D_801F5D14}
 };
 
-Callback D_801F6334[16] ALIGNED(4) = {(Callback)Area_SpawnType4AtLeader,
-                                      (Callback)Area_AddCameraOffsetX2,
-                                      (Callback)Area_SubCameraOffsetX2,
-                                      (Callback)Area_ResetCameraOffsetX,
-                                      (Callback)Area_SpawnType1AtLeader,
-                                      (Callback)Area_AddCameraOffsetY8,
-                                      (Callback)Area_SubCameraOffsetY8,
-                                      (Callback)Area_SpawnType3AtMember1,
-                                      (Callback)Area_SpawnType3AtMember2,
-                                      (Callback)Area_ResetCameraOffsetY,
-                                      (Callback)Area_SpawnType1AtMember1,
-                                      (Callback)Area_SpawnType1AtMember2,
-                                      (Callback)Area_BlackShipAmmoniteSpawnActorAtFocus,
-                                      (Callback)Area_BlackShipAmmoniteSpawnSecondActorAtFocus,
-                                      (Callback)Area_SpawnType93AtFocus,
-                                      (Callback)Area_SpawnType99AtFocus};
+GuestCallback D_801F6334[16] ALIGNED(4) = {GUEST_CELL(Area_SpawnType4AtLeader),
+                                           GUEST_CELL(Area_AddCameraOffsetX2),
+                                           GUEST_CELL(Area_SubCameraOffsetX2),
+                                           GUEST_CELL(Area_ResetCameraOffsetX),
+                                           GUEST_CELL(Area_SpawnType1AtLeader),
+                                           GUEST_CELL(Area_AddCameraOffsetY8),
+                                           GUEST_CELL(Area_SubCameraOffsetY8),
+                                           GUEST_CELL(Area_SpawnType3AtMember1),
+                                           GUEST_CELL(Area_SpawnType3AtMember2),
+                                           GUEST_CELL(Area_ResetCameraOffsetY),
+                                           GUEST_CELL(Area_SpawnType1AtMember1),
+                                           GUEST_CELL(Area_SpawnType1AtMember2),
+                                           GUEST_CELL(Area_BlackShipAmmoniteSpawnActorAtFocus),
+                                           GUEST_CELL(Area_BlackShipAmmoniteSpawnSecondActorAtFocus),
+                                           GUEST_CELL(Area_SpawnType93AtFocus),
+                                           GUEST_CELL(Area_SpawnType99AtFocus)};
 /* D_801F6374 */
-AreaLoad g_AreaLoad                = {
+AreaLoad      g_AreaLoad                = {
     (u8*)D_801F5858 + 0x58,
     NULL,
     g_AreaDefRows,

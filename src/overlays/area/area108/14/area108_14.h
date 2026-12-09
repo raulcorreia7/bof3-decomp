@@ -70,13 +70,13 @@ ASSERT_SIZE(AreaPosEntry, 0x04);
 
 /* The game-overlay state bytes the cancel path resets. */
 /* D_801F56E8 */
-extern Callback g_AreaZombieDragonShardsModeHandlers[];
-extern Callback D_801F56F4[];
+extern GuestCallback g_AreaZombieDragonShardsModeHandlers[];
+extern GuestCallback D_801F56F4[];
 /* D_801F56FC */
-extern Callback g_AreaZombieDragonDiscModeHandlers[];
+extern GuestCallback g_AreaZombieDragonDiscModeHandlers[];
 /* D_801F63C4 */
-extern Callback g_AreaSubStepHandlers[];
-extern Pos2     D_801F63DC[];
+extern GuestCallback g_AreaSubStepHandlers[];
+extern Pos2          D_801F63DC[];
 
 extern u8* D_801F63EC;
 

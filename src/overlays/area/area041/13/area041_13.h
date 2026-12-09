@@ -11,23 +11,23 @@
 /* Area_SlideDrawTop */
 /* Area_SlideDrawTop */
 
-extern u8       D_801F42C8[];
-extern u8       D_801F42CC[];
-extern u8       D_801F42D0[];
-extern u32      D_801F42D4[];
-extern Callback D_801F42DC[];
-extern u8       D_801F4308[];
-extern u8       D_801F4334[];
-extern u8       D_801F4344[];
-extern s8       D_801F4354[];
+extern u8            D_801F42C8[];
+extern u8            D_801F42CC[];
+extern u8            D_801F42D0[];
+extern u32           D_801F42D4[];
+extern GuestCallback D_801F42DC[];
+extern u8            D_801F4308[];
+extern u8            D_801F4334[];
+extern u8            D_801F4344[];
+extern s8            D_801F4354[];
 /* The six-row sprite's cell pairs: row n's x is the byte at 2n and its y the byte one after. */
-extern u8       D_801F4364[];
+extern u8            D_801F4364[];
 /* The six sprite words' low bytes, one per row. */
-extern u8       D_801F4370[];
-extern u16      D_801F5678[];
+extern u8            D_801F4370[];
+extern u16           D_801F5678[];
 /* D_801F567C */
-extern Callback g_AreaSubStepHandlers[];
-extern u8       D_801F568C[2];
+extern GuestCallback g_AreaSubStepHandlers[];
+extern u8            D_801F568C[2];
 
 /* Area_ToppleDrawTilted */
 /* Area_ToppleDrawTilted */

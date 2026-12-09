@@ -150,7 +150,7 @@ MATCH void Shop_DrawSkillList(MenuPanelTask* task) {
 
 /* func_801E1B80 */
 MATCH void Menu_UpdateAbilityStockSort(s32 cursor_row) {
-    g_AbilityStockCommands[cursor_row & BYTE_MASK]();
+    CALL_GUEST(g_AbilityStockCommands[cursor_row & BYTE_MASK])();
 }
 
 /* func_801E1BB8 */

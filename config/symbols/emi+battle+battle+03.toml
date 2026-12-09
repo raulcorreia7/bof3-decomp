@@ -164,8 +164,12 @@ Battle_RunResultDefeat = { addr = 0x801D6DE4, type = "func", source = "dispatche
 Battle_ResultDefeatStart = { addr = 0x801D6E20, type = "func", source = "slot 0 of the result step 2 sub-step table" }
 Battle_ResultDefeatWait = { addr = 0x801D6EAC, type = "func", source = "slot 1 of the result step 2 sub-step table; waits for EMI" }
 Battle_RunResultReload = { addr = 0x801D6EEC, type = "func", source = "dispatches the sub-step table by phase.sub_step; slot 3 of Battle_UpdateResult" }
+Battle_ReloadPartySprites = { addr = 0x801D6F28, type = "func" }
+Battle_ReloadAreaAudio = { addr = 0x801D7108, type = "func" }
 Battle_WaitAreaReload = { addr = 0x801D716C, type = "func", source = "Step after Battle_ReloadAreaAudio in the g_BattleCommandStepHandlers table: when EMI_IsReady, moves the battle phase to step 4 with sub_step 0." }
 Battle_RunResultWriteBack = { addr = 0x801D71A4, type = "func", source = "dispatches the sub-step table by phase.sub_step; slot 4 of Battle_UpdateResult" }
+Battle_ReloadFieldText = { addr = 0x801D71E0, type = "func" }
+Battle_ReloadMusicBank = { addr = 0x801D7234, type = "func" }
 Battle_WriteBackParty = { addr = 0x801D7350, type = "func", source = "Copies the party's battle state back to the field characters." }
 Battle_ResultWaitWindow = { addr = 0x801D74D4, type = "func", source = "slot 3 of the result step 4 sub-step table" }
 Battle_DrawPartyPanel = { addr = 0x801D750C, type = "func", source = "Draws the party panel, one cell per party member." }

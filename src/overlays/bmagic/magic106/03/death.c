@@ -69,12 +69,12 @@ MATCH static void BMagic_DeathUpdateMode(void) {
     BMagicOrbit* work;
 
     work = g_BMagicOrbit;
-    D_801EF9C0[work->header.mode]();
+    CALL_GUEST(D_801EF9C0[work->header.mode])();
 }
 
 /* func_801EEF24 */
 MATCH void BMagic_DeathUpdateStep(void) {
-    SYS_DISPATCH_BYTE(g_BMagicDeathSparkStepHandlers, g_BMagicOrbit->header.step);
+    SYS_DISPATCH_BYTE_CELL(g_BMagicDeathSparkStepHandlers, g_BMagicOrbit->header.step);
     if (g_BMagicOrbit->header.flags != 0 && g_BMagicOrbit->header.step != 0) {
         Effect_SetOrbitModelMatrix();
         BMagic_DeathDrawSpark();

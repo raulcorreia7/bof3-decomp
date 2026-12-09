@@ -7,17 +7,17 @@
 #include "overlays/area/worlds/world03.h"
 #include "battle/records.h"
 
-extern u8       D_801F43B8[];
-extern Callback D_801F43C0[];
-extern Callback D_801F43D0[];
+extern u8            D_801F43B8[];
+extern GuestCallback D_801F43C0[];
+extern GuestCallback D_801F43D0[];
 
 /* The captured image is 80 x 72 pixels (0x2D00 bytes of work memory). */
 #define AREA_GAIST_PIXELS  80 * 72
 #define AREA_GAIST_SPARKS  AREA_WORK_AS(AreaEffect)
 #define AREA120_IMAGE_RECT ((RectU16*)D_801F43B8)
 
-extern u8       D_801F43E4;
-extern Callback D_801F43E8[];
+extern u8            D_801F43E4;
+extern GuestCallback D_801F43E8[];
 
 extern u16 D_801F4FD4;
 

@@ -7,12 +7,12 @@
 #include "overlays/area/worlds/world02.h"
 
 /* D_801F4988 */
-extern Callback g_AreaRiseHandlers[];
+extern GuestCallback g_AreaRiseHandlers[];
 
 extern s8 D_801F4990[];
 
 /* D_801F49A0 */
-extern Callback g_AreaHopHandlers[];
+extern GuestCallback g_AreaHopHandlers[];
 
 void Area_RiseStart(void);
 void Area_RiseStep(void);

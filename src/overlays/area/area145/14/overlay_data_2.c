@@ -1,8 +1,8 @@
 #include "area145_14.h"
 
-void     func_80117004(void);
-Callback D_801F545C[2] ALIGNED(4)   = {(Callback)func_801F38E0, (Callback)Area_DrawActorLightPillar};
-u8       D_801F5464[560] ALIGNED(4) = {
+void          func_80117004(void);
+GuestCallback D_801F545C[2] ALIGNED(4)   = {GUEST_CELL(func_801F38E0), GUEST_CELL(Area_DrawActorLightPillar)};
+u8            D_801F5464[560] ALIGNED(4) = {
     0x14, 0x62, 0x91, 0x00, 0x00, 0x0E, 0x80, 0x10, 0x01, 0x03, 0x03, 0x00, 0x0D, 0x10, 0x91, 0x00, 0x00, 0x13, 0x00,
     0x63, 0x01, 0x02, 0x07, 0x00, 0x1F, 0x16, 0x91, 0x00, 0x80, 0x40, 0x00, 0x6A, 0x00, 0x02, 0x01, 0x00, 0x40, 0x6B,
     0x91, 0x00, 0x80, 0x1F, 0x00, 0x17, 0x00, 0x02, 0x05, 0x00, 0x23, 0x16, 0x91, 0x00, 0x80, 0x05, 0x00, 0x4C, 0x00,
@@ -126,14 +126,14 @@ SceneSampleSet D_801F5C00[3]  = {
 u8 D_801F5C18[8] = {
     0x00, 0x00, 0xF0, 0xFF, 0x70, 0xFF, 0x00, 0x00,
 };
-Callback D_801F5C20[12] ALIGNED(4) = {(Callback)func_801F3C90,          (Callback)func_801F3CE4,
-                                      (Callback)Area_RunSubStep,        (Callback)Area_EnterRelayPointPortal,
-                                      (Callback)Area_ActorRunAreaStep,  (Callback)UI_MessageShowParty,
-                                      (Callback)Area_ShowPartyMessage1, (Callback)Area_ShowPartyMessage2,
-                                      (Callback)Area_ShowFoundKeyItem,  (Callback)Area_SkipIfHasKey,
-                                      (Callback)Area_PauseBGM,          (Callback)Area_ResumeBGM};
+GuestCallback D_801F5C20[12] ALIGNED(4) = {GUEST_CELL(func_801F3C90),          GUEST_CELL(func_801F3CE4),
+                                           GUEST_CELL(Area_RunSubStep),        GUEST_CELL(Area_EnterRelayPointPortal),
+                                           GUEST_CELL(Area_ActorRunAreaStep),  GUEST_CELL(UI_MessageShowParty),
+                                           GUEST_CELL(Area_ShowPartyMessage1), GUEST_CELL(Area_ShowPartyMessage2),
+                                           GUEST_CELL(Area_ShowFoundKeyItem),  GUEST_CELL(Area_SkipIfHasKey),
+                                           GUEST_CELL(Area_PauseBGM),          GUEST_CELL(Area_ResumeBGM)};
 /* D_801F5C50 */
-AreaLoad g_AreaLoad                = {
+AreaLoad      g_AreaLoad                = {
     D_801F5464 + 0xCC,
     D_801F5BF4,
     D_801F5C00,

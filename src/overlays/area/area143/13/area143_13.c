@@ -497,7 +497,7 @@ MATCH void func_801F3E60(s32 shift) {
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F3F04 */
 MATCH static void Area_UpdateMode_801F3F04(void) {
-    SYS_DISPATCH_BYTE(D_801F5308, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(D_801F5308, SELF(Actor)->header.mode);
 }
 
 #include "overlays/area/shared/Area_ActorSnapToGround.inc.c"

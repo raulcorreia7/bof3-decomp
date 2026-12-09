@@ -93,42 +93,42 @@ u8 D_801EC214[20][16] = {
 /* D_801EC354 */
 u8 s_CampMenuPanelIds[8] = {0x02, 0x01, 0x00, 0x0A, 0x08, 0x13, 0x09, 0x00};
 /* D_801EC35C */
-Callback g_MenuStartStepHandlers[MENU_START_STEP_COUNT] = {Menu_StartInit, Menu_RunStartMain, Menu_UpdateItems, Menu_UpdateSkills, Menu_UpdateEquip, Menu_UpdatePartyScreen, Menu_RunStats, Menu_UpdateConfig, Menu_StartStep8};
+GuestCallback g_MenuStartStepHandlers[MENU_START_STEP_COUNT] = {GUEST_CELL(Menu_StartInit), GUEST_CELL(Menu_RunStartMain), GUEST_CELL(Menu_UpdateItems), GUEST_CELL(Menu_UpdateSkills), GUEST_CELL(Menu_UpdateEquip), GUEST_CELL(Menu_UpdatePartyScreen), GUEST_CELL(Menu_RunStats), GUEST_CELL(Menu_UpdateConfig), GUEST_CELL(Menu_StartStep8)};
 /* D_801EC380 */
-Callback g_MenuStartMainSubStepHandlers[3] = {Menu_StartChooseCampIcon, Menu_StartEnterCommand, func_801D1FB4};
+GuestCallback g_MenuStartMainSubStepHandlers[3] = {GUEST_CELL(Menu_StartChooseCampIcon), GUEST_CELL(Menu_StartEnterCommand), GUEST_CELL(func_801D1FB4)};
 u8 D_801EC38C[8] = {
     0x09, 0x0B, 0x0A, 0x0C, 0x08, 0x0D, 0x0E, 0x00,
 };
 /* D_801EC394 */
-Callback g_MenuStatsSubStepHandlers[MENU_START_STEP6_COUNT] = {Menu_StatsOpen, Menu_StatsOpenWait, Menu_StatsChooseMember, Menu_StatsShowMember, Menu_StatsClose};
+GuestCallback g_MenuStatsSubStepHandlers[MENU_START_STEP6_COUNT] = {GUEST_CELL(Menu_StatsOpen), GUEST_CELL(Menu_StatsOpenWait), GUEST_CELL(Menu_StatsChooseMember), GUEST_CELL(Menu_StatsShowMember), GUEST_CELL(Menu_StatsClose)};
 /* D_801EC3A8 */
-Callback g_MenuItemsSubStepHandlers[MENU_START_STEP2_COUNT] = {Menu_ItemsOpen, Menu_ItemsOpenWait, Menu_ItemsChooseCommand, Menu_ItemsChooseItem, Menu_ItemsClose, Menu_UpdateItemsSort, Menu_ItemsConfirmDiscard, Menu_ItemsChooseTarget, Menu_ItemsIdle, Menu_ItemsBrowseVital, Menu_ItemsWaitUse};
+GuestCallback g_MenuItemsSubStepHandlers[MENU_START_STEP2_COUNT] = {GUEST_CELL(Menu_ItemsOpen), GUEST_CELL(Menu_ItemsOpenWait), GUEST_CELL(Menu_ItemsChooseCommand), GUEST_CELL(Menu_ItemsChooseItem), GUEST_CELL(Menu_ItemsClose), GUEST_CELL(Menu_UpdateItemsSort), GUEST_CELL(Menu_ItemsConfirmDiscard), GUEST_CELL(Menu_ItemsChooseTarget), GUEST_CELL(Menu_ItemsIdle), GUEST_CELL(Menu_ItemsBrowseVital), GUEST_CELL(Menu_ItemsWaitUse)};
 /* D_801EC3D4 */
-Callback g_MenuItemsSortStepHandlers[3] = {func_801D3884, func_801D3A98, func_801D3D00};
+GuestCallback g_MenuItemsSortStepHandlers[3] = {GUEST_CELL(func_801D3884), GUEST_CELL(func_801D3A98), GUEST_CELL(func_801D3D00)};
 u8 D_801EC3E0[32] = {
     0x03, 0x00, 0x01, 0x02, 0x00, 0x00, 0x02, 0x00, 0x03, 0x00, 0x00, 0x00, 0x03, 0x00, 0x04, 0x05,
     0x00, 0x00, 0x02, 0x00, 0x05, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
 /* D_801EC400 */
-Callback g_MenuItemSortStepHandlers[7] = {Menu_ItemSortPack, Menu_ItemSortAllTargetsFirst, Menu_ItemSortSelectableFirst, Menu_ItemSortWeaponsByPower, Menu_ItemSortArmorsByPower, Menu_ItemSortAccessoriesByIcon, Menu_ItemSortEquippableFirst};
+GuestCallback g_MenuItemSortStepHandlers[7] = {GUEST_CELL(Menu_ItemSortPack), GUEST_CELL(Menu_ItemSortAllTargetsFirst), GUEST_CELL(Menu_ItemSortSelectableFirst), GUEST_CELL(Menu_ItemSortWeaponsByPower), GUEST_CELL(Menu_ItemSortArmorsByPower), GUEST_CELL(Menu_ItemSortAccessoriesByIcon), GUEST_CELL(Menu_ItemSortEquippableFirst)};
 /* D_801EC41C */
-Callback g_MenuEquipSubStepHandlers[9] = {Menu_EquipOpen, Menu_EquipOpenWait, Menu_EquipChooseCommand, Menu_StartChooseMember, func_801D59C4, func_801D5A28, func_801D5E90, func_801D62AC, func_801D639C};
+GuestCallback g_MenuEquipSubStepHandlers[9] = {GUEST_CELL(Menu_EquipOpen), GUEST_CELL(Menu_EquipOpenWait), GUEST_CELL(Menu_EquipChooseCommand), GUEST_CELL(Menu_StartChooseMember), GUEST_CELL(func_801D59C4), GUEST_CELL(func_801D5A28), GUEST_CELL(func_801D5E90), GUEST_CELL(func_801D62AC), GUEST_CELL(func_801D639C)};
 u16 D_801EC440[12] = {0x0022, 0x0023, 0x0029, 0x002a, 0x0024, 0x0025, 0x002b, 0x001e, 0x0001, 0x0000, 0x0000, 0x0001};
 /* D_801EC458 */
 u8 s_EquipSlotCategories[8] = {0x01, 0x02, 0x02, 0x02, 0x03, 0x03, 0x46, 0x5F};
 /* D_801EC460 */
-Callback g_MenuSkillsStepHandlers[10] = {Menu_StartCursorReset, Menu_SkillsOpenWait, Menu_SkillsChooseCommand, Menu_SkillOrderPickMember, func_801D78FC, func_801D7E4C, func_801D8188, Menu_UpdateSkillsSubStep, func_801D8BA0, Menu_UpdateStartSkillsListStep};
+GuestCallback g_MenuSkillsStepHandlers[10] = {GUEST_CELL(Menu_StartCursorReset), GUEST_CELL(Menu_SkillsOpenWait), GUEST_CELL(Menu_SkillsChooseCommand), GUEST_CELL(Menu_SkillOrderPickMember), GUEST_CELL(func_801D78FC), GUEST_CELL(func_801D7E4C), GUEST_CELL(func_801D8188), GUEST_CELL(Menu_UpdateSkillsSubStep), GUEST_CELL(func_801D8BA0), GUEST_CELL(Menu_UpdateStartSkillsListStep)};
 s32        D_801EC488         = 44;
 static s32 s_gap_801EC48C[3]  = {45, 46, 38};
 /* D_801EC498 */
-Callback g_MenuSkillsSubStepHandlers[3] = {func_801D8390, func_801D8680, Menu_ReorderSkills};
+GuestCallback g_MenuSkillsSubStepHandlers[3] = {GUEST_CELL(func_801D8390), GUEST_CELL(func_801D8680), GUEST_CELL(Menu_ReorderSkills)};
 u8 D_801EC4A4[12] = {
     0x03, 0x00, 0x01, 0x02, 0x00, 0x00, 0x03, 0x00, 0x01, 0x02, 0x00, 0x00,
 };
 /* D_801EC4B0 */
-Callback g_MenuSkillsListStepHandlers[5] = {Menu_SkillsListOpen, Menu_SkillsListSlideIn, Menu_SkillsListChoose, Menu_SkillsListSlideOut, Menu_SkillsListClose};
+GuestCallback g_MenuSkillsListStepHandlers[5] = {GUEST_CELL(Menu_SkillsListOpen), GUEST_CELL(Menu_SkillsListSlideIn), GUEST_CELL(Menu_SkillsListChoose), GUEST_CELL(Menu_SkillsListSlideOut), GUEST_CELL(Menu_SkillsListClose)};
 /* D_801EC4C4 */
-Callback g_MenuSkillsSortHandlers[3] = {Menu_PackSkills, Menu_SortSkillsDescending, Menu_SortSkillsAscending};
+GuestCallback g_MenuSkillsSortHandlers[3] = {GUEST_CELL(Menu_PackSkills), GUEST_CELL(Menu_SortSkillsDescending), GUEST_CELL(Menu_SortSkillsAscending)};
 Start08Rotation D_801EC4D0[9] = {
     {0x0011, 0x003e, 0},
     {0x009a, 0x003e, 1},
@@ -141,23 +141,23 @@ Start08Rotation D_801EC4D0[9] = {
     {0x00e5, 0x00aa, 1},
 };
 /* D_801EC518 */
-Callback g_MenuPartySubStepHandlers[MENU_PARTY_STEP_COUNT] = {Menu_OpenPartyScreen, Menu_ChoosePartyCommand, Menu_RunFormation, Menu_RunPartyChange, Menu_ClosePartyScreen, Menu_OpenFormationScreen};
+GuestCallback g_MenuPartySubStepHandlers[MENU_PARTY_STEP_COUNT] = {GUEST_CELL(Menu_OpenPartyScreen), GUEST_CELL(Menu_ChoosePartyCommand), GUEST_CELL(Menu_RunFormation), GUEST_CELL(Menu_RunPartyChange), GUEST_CELL(Menu_ClosePartyScreen), GUEST_CELL(Menu_OpenFormationScreen)};
 /* D_801EC530 */
-Callback g_MenuFormationStepHandlers[MENU_FORMATION_STEP_COUNT] = {Menu_FormationOpen, Menu_UpdateFormation, Menu_FormationClose};
+GuestCallback g_MenuFormationStepHandlers[MENU_FORMATION_STEP_COUNT] = {GUEST_CELL(Menu_FormationOpen), GUEST_CELL(Menu_UpdateFormation), GUEST_CELL(Menu_FormationClose)};
 /* D_801EC53C */
-Callback g_MenuPartyChangeStepHandlers[3] = {func_801DA35C, Menu_UpdatePartyChange, func_801DA8E0};
+GuestCallback g_MenuPartyChangeStepHandlers[3] = {GUEST_CELL(func_801DA35C), GUEST_CELL(Menu_UpdatePartyChange), GUEST_CELL(func_801DA8E0)};
 PartyChangeCell D_801EC548[3][2] = {
     {{17, 62, 1}, {157, 65, 3}},
     {{17, 116, 1}, {157, 117, 3}},
     {{17, 170, 1}, {157, 169, 3}},
 };
 /* D_801EC578 */
-Callback g_MenuStartStep8SubStepHandlers[4] = {Menu_DoNothing, Menu_DoNothing_801DB594, Menu_DoNothing_801DB59C, Menu_DoNothing_801DB5A4};
+GuestCallback g_MenuStartStep8SubStepHandlers[4] = {GUEST_CELL(Menu_DoNothing), GUEST_CELL(Menu_DoNothing_801DB594), GUEST_CELL(Menu_DoNothing_801DB59C), GUEST_CELL(Menu_DoNothing_801DB5A4)};
 static u8 s_gap_801EC588[4] = {
     0x0A, 0x0B, 0x00, 0x00,
 };
 /* D_801EC58C */
-Callback g_MenuConfigScreenSubStepHandlers[3] = {func_801DB5E8, func_801DB65C, func_801DB67C};
+GuestCallback g_MenuConfigScreenSubStepHandlers[3] = {GUEST_CELL(func_801DB5E8), GUEST_CELL(func_801DB65C), GUEST_CELL(func_801DB67C)};
 /* D_801EC598 */
 SpriteRunPart g_MenuCharacterFrameSprites[47] = {
     {0, 0, 0}, {0, 2, 2}, {3, 0, 1}, {3, 2, 3},
@@ -459,27 +459,29 @@ static u8 s_AbilityTitleAssist[8]    = "ASSIST" T_END;
 static u8 s_AbilityTitleAttack[8]    = "ATTACK" T_END;
 static u8 s_AbilityTitleSkill[8]     = "SKILL" T_END;
 /* D_801ECC98 */
-u8* g_MenuAbilityListNames[4]   = {s_AbilityTitleHeal, s_AbilityTitleAssist, s_AbilityTitleAttack, s_AbilityTitleSkill};
-static u8 s_EquipTitleItem[8]   = "ITEM" T_END;
-static u8 s_EquipTitleWeapon[8] = "WEAPON" T_END;
-static u8 s_EquipTitleArmor[8]  = "ARMOR" T_END;
-static u8 s_EquipTitleOption[8] = "OPTION" T_END;
-static u8 s_EquipTitleVital[8]  = "VITAL" T_END;
+u8* g_MenuAbilityListNames[4] = {s_AbilityTitleHeal, s_AbilityTitleAssist, s_AbilityTitleAttack, s_AbilityTitleSkill};
+static u8     s_EquipTitleItem[8]   = "ITEM" T_END;
+static u8     s_EquipTitleWeapon[8] = "WEAPON" T_END;
+static u8     s_EquipTitleArmor[8]  = "ARMOR" T_END;
+static u8     s_EquipTitleOption[8] = "OPTION" T_END;
+static u8     s_EquipTitleVital[8]  = "VITAL" T_END;
 /* D_801ECCD0 */
-u8*       g_MenuEquipTitles[5]  = {s_EquipTitleItem, s_EquipTitleWeapon, s_EquipTitleArmor, s_EquipTitleOption,
-                                   s_EquipTitleVital};
-Callback  g_MenuConfigStepHandlers[5]     = {Menu_ConfigOpen, Menu_ConfigChooseHeader, Menu_ConfigChooseOption,
-                                             Menu_ConfigChooseButtons, Menu_ConfigClose};
+u8*           g_MenuEquipTitles[5]  = {s_EquipTitleItem, s_EquipTitleWeapon, s_EquipTitleArmor, s_EquipTitleOption,
+                                       s_EquipTitleVital};
+GuestCallback g_MenuConfigStepHandlers[5] = {GUEST_CELL(Menu_ConfigOpen), GUEST_CELL(Menu_ConfigChooseHeader),
+                                             GUEST_CELL(Menu_ConfigChooseOption), GUEST_CELL(Menu_ConfigChooseButtons),
+                                             GUEST_CELL(Menu_ConfigClose)};
 /* D_801ECCF8 */
-Callback  g_MenuConfigOpenStepHandlers[3] = {Menu_ConfigFadeIn, Menu_ConfigShow, Menu_ConfigSlideIn};
-static u8 s_gap_801ECD04[24]              = {
+GuestCallback g_MenuConfigOpenStepHandlers[3] = {GUEST_CELL(Menu_ConfigFadeIn), GUEST_CELL(Menu_ConfigShow),
+                                                 GUEST_CELL(Menu_ConfigSlideIn)};
+static u8     s_gap_801ECD04[24]              = {
     0xBE, 0x00, 0x00, 0x00, 0xC7, 0x00, 0x00, 0x00, 0xBD, 0x00, 0x00, 0x00,
     0xBC, 0x00, 0x00, 0x00, 0x00, 0x01, 0x06, 0x02, 0x03, 0x04, 0x00, 0x00,
 };
 /* D_801ECD1C */
-Callback   g_MenuConfigCloseStepHandlers[2] = {Menu_ConfigSlideOut, Menu_StartNewGame};
+GuestCallback g_MenuConfigCloseStepHandlers[2] = {GUEST_CELL(Menu_ConfigSlideOut), GUEST_CELL(Menu_StartNewGame)};
 /* D_801ECD24 */
-StartLabel g_MenuConfigLabels[17]           = {
+StartLabel    g_MenuConfigLabels[17]           = {
     {4, 0x1E, "Fast"  },
     {4, 0x42, "Med>"  },
     {4, 0x66, "Slow"  },
@@ -726,21 +728,28 @@ SpriteRunPart g_NameEntryControlsFrame[54] = {
     {0,  0, SPRITE_RUN_END},
 };
 /* D_801ED100 */
-u8       s_CampMenuState[8]              = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00};
-Callback g_MenuCampStepHandlers[5]       = {Menu_CampInit, Menu_UpdateCampChoice, Menu_UpdateCamp, Menu_UpdateLoadGame,
-                                            Menu_ExitCamp};
+u8            s_CampMenuState[8]              = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00};
+GuestCallback g_MenuCampStepHandlers[5]       = {GUEST_CELL(Menu_CampInit), GUEST_CELL(Menu_UpdateCampChoice),
+                                                 GUEST_CELL(Menu_UpdateCamp), GUEST_CELL(Menu_UpdateLoadGame),
+                                                 GUEST_CELL(Menu_ExitCamp)};
 /* D_801ED11C */
-Callback g_MenuCampChoiceStepHandlers[7] = {Menu_CampChoiceBegin,      Menu_CampChoiceDelay,   Menu_CampChoiceScanCards,
-                                            Menu_CampChoiceSetupSlide, Menu_CampChoiceSlideIn, Menu_CampChoicePick,
-                                            Menu_CampChoiceEnd};
-Callback D_801ED138[4] = {Menu_NameEntryInit, Menu_NameEntryFadeIn, Menu_NameEntryPick, Menu_NameEntryEnd};
+GuestCallback g_MenuCampChoiceStepHandlers[7] = {
+    GUEST_CELL(Menu_CampChoiceBegin),      GUEST_CELL(Menu_CampChoiceDelay),   GUEST_CELL(Menu_CampChoiceScanCards),
+    GUEST_CELL(Menu_CampChoiceSetupSlide), GUEST_CELL(Menu_CampChoiceSlideIn), GUEST_CELL(Menu_CampChoicePick),
+    GUEST_CELL(Menu_CampChoiceEnd)};
+GuestCallback D_801ED138[4]                  = {GUEST_CELL(Menu_NameEntryInit), GUEST_CELL(Menu_NameEntryFadeIn),
+                                                GUEST_CELL(Menu_NameEntryPick), GUEST_CELL(Menu_NameEntryEnd)};
 /* D_801ED148 */
-Callback g_MenuLoadGameStepHandlers[17] = {
-    Menu_LoadGameFadeIn,      Menu_LoadGameHeaderIn,     Menu_LoadGameShowChecking,  Menu_LoadGameScanCards,
-    Menu_LoadGameCardPanelIn, Menu_LoadGameChooseCard,   Menu_LoadGameReadDirectory, Menu_LoadGameCardPanelOut,
-    Menu_LoadGameSlotsIn,     Menu_LoadGameChooseSlot,   Menu_LoadGameConfirm,       SAVE_RunLoadVerify,
-    Menu_LoadGameSlotsOut,    Menu_LoadGameReportStatus, Menu_LoadGameShowMessage,   Menu_LoadGameFadeOut,
-    SAVE_RunLoadRestore};
+GuestCallback g_MenuLoadGameStepHandlers[17] = {
+    GUEST_CELL(Menu_LoadGameFadeIn),        GUEST_CELL(Menu_LoadGameHeaderIn),
+    GUEST_CELL(Menu_LoadGameShowChecking),  GUEST_CELL(Menu_LoadGameScanCards),
+    GUEST_CELL(Menu_LoadGameCardPanelIn),   GUEST_CELL(Menu_LoadGameChooseCard),
+    GUEST_CELL(Menu_LoadGameReadDirectory), GUEST_CELL(Menu_LoadGameCardPanelOut),
+    GUEST_CELL(Menu_LoadGameSlotsIn),       GUEST_CELL(Menu_LoadGameChooseSlot),
+    GUEST_CELL(Menu_LoadGameConfirm),       GUEST_CELL(SAVE_RunLoadVerify),
+    GUEST_CELL(Menu_LoadGameSlotsOut),      GUEST_CELL(Menu_LoadGameReportStatus),
+    GUEST_CELL(Menu_LoadGameShowMessage),   GUEST_CELL(Menu_LoadGameFadeOut),
+    GUEST_CELL(SAVE_RunLoadRestore)};
 u8        D_801ED18C                  = 0x00;
 static u8 s_gap_801ED18D              = 0x00;
 static u8 s_gap_801ED18E              = 0x00;
@@ -771,125 +780,131 @@ u8  s_PanelIconValues[52]    = {
     0xE0, 0x00, 0x80, 0x00, 0xE4, 0x01, 0x00, 0x00, 0x80, 0x00, 0x60, 0x00, 0x80, 0x00, 0xE4, 0x01,
 };
 /* D_801ED224 */
-MenuAbilityCallback g_MenuAbilityUseHandlers[10] = {func_801E792C,
-                                                    Menu_Ability_RestoreHPByInt20,
-                                                    Menu_Ability_RestoreHPByInt40,
-                                                    Menu_Ability_RestoreHPFull,
-                                                    Menu_Ability_RestoreHPByInt40Party,
-                                                    Menu_Ability_RestoreHPByInt120Party,
-                                                    Menu_Ability_CurePoison,
-                                                    func_801E7C70,
-                                                    Menu_Ability_CureConfusionPoison,
-                                                    Menu_Ability_RestoreHPFullCureConfusionPoison};
+MenuAbilityCell g_MenuAbilityUseHandlers[10] = {
+    GUEST_CELL_AS(MenuAbilityCallback, func_801E792C),
+    GUEST_CELL_AS(MenuAbilityCallback, Menu_Ability_RestoreHPByInt20),
+    GUEST_CELL_AS(MenuAbilityCallback, Menu_Ability_RestoreHPByInt40),
+    GUEST_CELL_AS(MenuAbilityCallback, Menu_Ability_RestoreHPFull),
+    GUEST_CELL_AS(MenuAbilityCallback, Menu_Ability_RestoreHPByInt40Party),
+    GUEST_CELL_AS(MenuAbilityCallback, Menu_Ability_RestoreHPByInt120Party),
+    GUEST_CELL_AS(MenuAbilityCallback, Menu_Ability_CurePoison),
+    GUEST_CELL_AS(MenuAbilityCallback, func_801E7C70),
+    GUEST_CELL_AS(MenuAbilityCallback, Menu_Ability_CureConfusionPoison),
+    GUEST_CELL_AS(MenuAbilityCallback, Menu_Ability_RestoreHPFullCureConfusionPoison)};
 /* D_801ED24C */
-MenuItemCallback    g_MenuItemUseHandlers[34]    = {func_801E7EB4,
-                                                    func_801E7EBC,
-                                                    Menu_Item_RestoreHP40,
-                                                    Menu_Item_RestoreHP100,
-                                                    Menu_Item_RestoreHPFull,
-                                                    Menu_Item_RestoreHP100Party,
-                                                    Menu_Item_RestoreAP20,
-                                                    Menu_Item_RestoreAP100,
-                                                    Menu_Item_RestoreHP5CureStatusChance,
-                                                    Item_CurePoison,
-                                                    Item_CureBlind,
-                                                    Menu_Item_CurePetrify,
-                                                    Menu_Item_CureConfusionPoison,
-                                                    Item_Revive,
-                                                    Menu_Item_RestoreHPFullCureStatusParty,
-                                                    Item_AddMaxHP,
-                                                    Item_AddMaxAP,
-                                                    Item_AddPower,
-                                                    Item_AddDefense,
-                                                    Item_AddAgility,
-                                                    Item_AddIntelligence,
-                                                    Item_AddWillpower,
-                                                    Menu_Item_AddFatigueFullHP,
-                                                    Menu_Item_RestoreHP1,
-                                                    Menu_Item_RestoreAP5,
-                                                    Menu_Item_RestoreHP80,
-                                                    Menu_Item_RestoreHP80Party,
-                                                    Menu_Item_RestoreHP240Party,
-                                                    Item_CurePoisonParty,
-                                                    Menu_Item_RestoreAP40,
-                                                    Menu_Item_RestoreAP5_801E8B38,
-                                                    Menu_Item_RestoreHP5,
-                                                    func_801E8BA0,
-                                                    Menu_Item_SetDesertReserve};
+MenuItemCell g_MenuItemUseHandlers[34]    = {GUEST_CELL_AS(MenuItemCallback, func_801E7EB4),
+                                             GUEST_CELL_AS(MenuItemCallback, func_801E7EBC),
+                                             GUEST_CELL_AS(MenuItemCallback, Menu_Item_RestoreHP40),
+                                             GUEST_CELL_AS(MenuItemCallback, Menu_Item_RestoreHP100),
+                                             GUEST_CELL_AS(MenuItemCallback, Menu_Item_RestoreHPFull),
+                                             GUEST_CELL_AS(MenuItemCallback, Menu_Item_RestoreHP100Party),
+                                             GUEST_CELL_AS(MenuItemCallback, Menu_Item_RestoreAP20),
+                                             GUEST_CELL_AS(MenuItemCallback, Menu_Item_RestoreAP100),
+                                             GUEST_CELL_AS(MenuItemCallback, Menu_Item_RestoreHP5CureStatusChance),
+                                             GUEST_CELL_AS(MenuItemCallback, Item_CurePoison),
+                                             GUEST_CELL_AS(MenuItemCallback, Item_CureBlind),
+                                             GUEST_CELL_AS(MenuItemCallback, Menu_Item_CurePetrify),
+                                             GUEST_CELL_AS(MenuItemCallback, Menu_Item_CureConfusionPoison),
+                                             GUEST_CELL_AS(MenuItemCallback, Item_Revive),
+                                             GUEST_CELL_AS(MenuItemCallback, Menu_Item_RestoreHPFullCureStatusParty),
+                                             GUEST_CELL_AS(MenuItemCallback, Item_AddMaxHP),
+                                             GUEST_CELL_AS(MenuItemCallback, Item_AddMaxAP),
+                                             GUEST_CELL_AS(MenuItemCallback, Item_AddPower),
+                                             GUEST_CELL_AS(MenuItemCallback, Item_AddDefense),
+                                             GUEST_CELL_AS(MenuItemCallback, Item_AddAgility),
+                                             GUEST_CELL_AS(MenuItemCallback, Item_AddIntelligence),
+                                             GUEST_CELL_AS(MenuItemCallback, Item_AddWillpower),
+                                             GUEST_CELL_AS(MenuItemCallback, Menu_Item_AddFatigueFullHP),
+                                             GUEST_CELL_AS(MenuItemCallback, Menu_Item_RestoreHP1),
+                                             GUEST_CELL_AS(MenuItemCallback, Menu_Item_RestoreAP5),
+                                             GUEST_CELL_AS(MenuItemCallback, Menu_Item_RestoreHP80),
+                                             GUEST_CELL_AS(MenuItemCallback, Menu_Item_RestoreHP80Party),
+                                             GUEST_CELL_AS(MenuItemCallback, Menu_Item_RestoreHP240Party),
+                                             GUEST_CELL_AS(MenuItemCallback, Item_CurePoisonParty),
+                                             GUEST_CELL_AS(MenuItemCallback, Menu_Item_RestoreAP40),
+                                             GUEST_CELL_AS(MenuItemCallback, Menu_Item_RestoreAP5_801E8B38),
+                                             GUEST_CELL_AS(MenuItemCallback, Menu_Item_RestoreHP5),
+                                             GUEST_CELL_AS(MenuItemCallback, func_801E8BA0),
+                                             GUEST_CELL_AS(MenuItemCallback, Menu_Item_SetDesertReserve)};
 /* D_801ED2D4 */
-u8                  g_SaveRecordTypeCommands[92] = {
+u8           g_SaveRecordTypeCommands[92] = {
     0x00, 0x01, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0A, 0x0B, 0x0C, 0x0D, 0x0E, 0x00, 0x00, 0x00,
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x0F, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x00, 0x00, 0x00, 0x1F, 0x08, 0x00,
     0x00, 0x03, 0x01, 0x1F, 0x16, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x17,
     0x01, 0x00, 0x02, 0x1E, 0x00, 0x19, 0x00, 0x1A, 0x1B, 0x17, 0x01, 0x1C, 0x1E, 0x19, 0x06, 0x00, 0x00, 0x00, 0x1B,
     0x0E, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x1F, 0x20, 0x00, 0x00, 0x03, 0x21};
 /* D_801ED330 */
-Callback g_MenuStartPanelModeHandlers[MENU_START_MODE_COUNT] = {
-    Menu_CharacterPanel,   Menu_ZennyPanel,        Menu_PlayTimePanel,   Menu_CampIconsPanel,      Menu_TitlePanel,
-    Menu_StatsPanel,       Menu_EquipmentPanel,    Menu_ExperiencePanel, Menu_ExperienceNextPanel, Menu_MessagePanel,
-    Menu_CursorFramePanel, Menu_FormationPanel,    Menu_InventoryPanel,  Menu_CommandsPanel,       UI_CursorDrawPanel,
-    Menu_SortPanel,        Menu_EquipComparePanel, Menu_AbilitiesPanel,  Menu_EquipChoicePanel,    Menu_PartyListPanel,
-    Menu_GenePanel};
+GuestCallback g_MenuStartPanelModeHandlers[MENU_START_MODE_COUNT] = {
+    GUEST_CELL(Menu_CharacterPanel),   GUEST_CELL(Menu_ZennyPanel),        GUEST_CELL(Menu_PlayTimePanel),
+    GUEST_CELL(Menu_CampIconsPanel),   GUEST_CELL(Menu_TitlePanel),        GUEST_CELL(Menu_StatsPanel),
+    GUEST_CELL(Menu_EquipmentPanel),   GUEST_CELL(Menu_ExperiencePanel),   GUEST_CELL(Menu_ExperienceNextPanel),
+    GUEST_CELL(Menu_MessagePanel),     GUEST_CELL(Menu_CursorFramePanel),  GUEST_CELL(Menu_FormationPanel),
+    GUEST_CELL(Menu_InventoryPanel),   GUEST_CELL(Menu_CommandsPanel),     GUEST_CELL(UI_CursorDrawPanel),
+    GUEST_CELL(Menu_SortPanel),        GUEST_CELL(Menu_EquipComparePanel), GUEST_CELL(Menu_AbilitiesPanel),
+    GUEST_CELL(Menu_EquipChoicePanel), GUEST_CELL(Menu_PartyListPanel),    GUEST_CELL(Menu_GenePanel)};
 /* D_801ED384 */
-Callback g_MenuStartCharacterStepHandlers[MENU_START_PANEL0_STATE_COUNT] = {Menu_PanelIdle,
-                                                                            Menu_CharacterPanelSlideRight,
-                                                                            Menu_CharacterPanelSlideEdge,
-                                                                            Menu_CharacterPanelSlideLeft,
-                                                                            Menu_CharacterPanelSlideRight2,
-                                                                            Menu_CharacterPanelSlideUp,
-                                                                            Menu_CharacterPanelAdvanceY,
-                                                                            Menu_CharacterPanelSlideOut,
-                                                                            Menu_CharacterPanelClamp,
-                                                                            Menu_CharacterPanelSlideOutRight,
-                                                                            Menu_CharacterPanelSlideLeft2};
+GuestCallback g_MenuStartCharacterStepHandlers[MENU_START_PANEL0_STATE_COUNT] = {
+    GUEST_CELL(Menu_PanelIdle),
+    GUEST_CELL(Menu_CharacterPanelSlideRight),
+    GUEST_CELL(Menu_CharacterPanelSlideEdge),
+    GUEST_CELL(Menu_CharacterPanelSlideLeft),
+    GUEST_CELL(Menu_CharacterPanelSlideRight2),
+    GUEST_CELL(Menu_CharacterPanelSlideUp),
+    GUEST_CELL(Menu_CharacterPanelAdvanceY),
+    GUEST_CELL(Menu_CharacterPanelSlideOut),
+    GUEST_CELL(Menu_CharacterPanelClamp),
+    GUEST_CELL(Menu_CharacterPanelSlideOutRight),
+    GUEST_CELL(Menu_CharacterPanelSlideLeft2)};
 /* D_801ED3B0 */
-Callback g_MenuStartZennyStepHandlers[MENU_START_PANEL1_STATE_COUNT]     = {Menu_PanelIdle, Menu_ZennyPanelSlideOut,
-                                                                            Menu_ZennyPanelSlideLeft};
+GuestCallback g_MenuStartZennyStepHandlers[MENU_START_PANEL1_STATE_COUNT] = {
+    GUEST_CELL(Menu_PanelIdle), GUEST_CELL(Menu_ZennyPanelSlideOut), GUEST_CELL(Menu_ZennyPanelSlideLeft)};
 /* D_801ED3BC */
-Callback g_MenuStartPlayTimeStepHandlers[MENU_START_PANEL2_STATE_COUNT]  = {Menu_PanelIdle, Menu_PlayTimePanelSlideOut,
-                                                                            Menu_PlayTimePanelClamp};
+GuestCallback g_MenuStartPlayTimeStepHandlers[MENU_START_PANEL2_STATE_COUNT] = {
+    GUEST_CELL(Menu_PanelIdle), GUEST_CELL(Menu_PlayTimePanelSlideOut), GUEST_CELL(Menu_PlayTimePanelClamp)};
 /* D_801ED3C8 */
-Callback g_MenuStartCampIconsStepHandlers[MENU_START_PANEL3_STATE_COUNT] = {Menu_PanelIdle, Menu_CampIconsPanelSlideOut,
-                                                                            Menu_CampIconsPanelSlideDown};
+GuestCallback g_MenuStartCampIconsStepHandlers[MENU_START_PANEL3_STATE_COUNT] = {
+    GUEST_CELL(Menu_PanelIdle), GUEST_CELL(Menu_CampIconsPanelSlideOut), GUEST_CELL(Menu_CampIconsPanelSlideDown)};
 /* D_801ED3D4 */
-Callback g_MenuStartTitleStepHandlers[MENU_START_PANEL4_STATE_COUNT]     = {Menu_PanelIdle, Menu_TitlePanelSlideOut,
-                                                                            Menu_TitlePanelSlideIn};
+GuestCallback g_MenuStartTitleStepHandlers[MENU_START_PANEL4_STATE_COUNT] = {
+    GUEST_CELL(Menu_PanelIdle), GUEST_CELL(Menu_TitlePanelSlideOut), GUEST_CELL(Menu_TitlePanelSlideIn)};
 /* D_801ED3E0 */
-Callback g_MenuStartStatsStepHandlers[MENU_START_PANEL5_STATE_COUNT]     = {
-    Menu_PanelIdle,          Menu_StatsPanelSlideOut,  Menu_StatsPanelSlideToCard, Menu_StatsPanelSlideUp,
-    Menu_StatsPanelAdvanceY, Menu_StatsPanelSlideLeft, Menu_StatsPanelSlideRight};
+GuestCallback g_MenuStartStatsStepHandlers[MENU_START_PANEL5_STATE_COUNT] = {
+    GUEST_CELL(Menu_PanelIdle),           GUEST_CELL(Menu_StatsPanelSlideOut), GUEST_CELL(Menu_StatsPanelSlideToCard),
+    GUEST_CELL(Menu_StatsPanelSlideUp),   GUEST_CELL(Menu_StatsPanelAdvanceY), GUEST_CELL(Menu_StatsPanelSlideLeft),
+    GUEST_CELL(Menu_StatsPanelSlideRight)};
 /* D_801ED3FC */
-Callback g_MenuStartEquipmentStepHandlers[MENU_START_PANEL6_STATE_COUNT] = {Menu_PanelIdle, Menu_EquipmentPanelSlideOut,
-                                                                            Menu_EquipmentPanelSlideLeft};
+GuestCallback g_MenuStartEquipmentStepHandlers[MENU_START_PANEL6_STATE_COUNT] = {
+    GUEST_CELL(Menu_PanelIdle), GUEST_CELL(Menu_EquipmentPanelSlideOut), GUEST_CELL(Menu_EquipmentPanelSlideLeft)};
 /* D_801ED408 */
-Callback g_MenuExperienceStepHandlers[MENU_START_PANEL7_STATE_COUNT] = {Menu_PanelIdle, Menu_ExperiencePanelSlideLeft,
-                                                                        Menu_ExperiencePanelSlideRight};
+GuestCallback g_MenuExperienceStepHandlers[MENU_START_PANEL7_STATE_COUNT] = {
+    GUEST_CELL(Menu_PanelIdle), GUEST_CELL(Menu_ExperiencePanelSlideLeft), GUEST_CELL(Menu_ExperiencePanelSlideRight)};
 /* D_801ED414 */
-Callback g_MenuExperienceNextStepHandlers[MENU_START_PANEL8_STATE_COUNT] = {
-    Menu_PanelIdle, Menu_ExperienceNextPanelSlideOut, Menu_ExperienceNextPanelSlideRight};
+GuestCallback g_MenuExperienceNextStepHandlers[MENU_START_PANEL8_STATE_COUNT] = {
+    GUEST_CELL(Menu_PanelIdle), GUEST_CELL(Menu_ExperienceNextPanelSlideOut),
+    GUEST_CELL(Menu_ExperienceNextPanelSlideRight)};
 /* D_801ED420 */
-Callback g_MenuStartMessageStepHandlers[MENU_START_PANEL9_STATE_COUNT] = {Menu_PanelIdle, Menu_MessagePanelSlideOut,
-                                                                          Menu_MessagePanelSlideIn};
+GuestCallback g_MenuStartMessageStepHandlers[MENU_START_PANEL9_STATE_COUNT] = {
+    GUEST_CELL(Menu_PanelIdle), GUEST_CELL(Menu_MessagePanelSlideOut), GUEST_CELL(Menu_MessagePanelSlideIn)};
 /* The width and height of the frame the cursor-frame panel draws, by its frame type (panel task byte 0x0A). */
 /* D_801ED42C */
-Vec2U16  g_MenuStartCursorFrames[4]                                    = {
+Vec2U16 g_MenuStartCursorFrames[4] = {
     {0x0110, 0x34},
     {0x80,   0x34},
     {0x44,   0x34},
     {0x80,   0x30}
 };
 /* D_801ED43C */
-Callback g_MenuFormationPanelStepHandlers[MENU_START_PANEL11_STATE_COUNT] = {
-    Menu_PanelIdle, Menu_FormationPanelSlideOut, Menu_FormationPanelSlideIn};
+GuestCallback g_MenuFormationPanelStepHandlers[MENU_START_PANEL11_STATE_COUNT] = {
+    GUEST_CELL(Menu_PanelIdle), GUEST_CELL(Menu_FormationPanelSlideOut), GUEST_CELL(Menu_FormationPanelSlideIn)};
 /* D_801ED448 */
-Callback g_MenuStartInventoryStepHandlers[MENU_START_PANEL12_STATE_COUNT] = {
-    Menu_PanelIdle, Menu_InventoryPanelSlideOut, Menu_InventoryPanelSlideRight, Menu_InventoryPanelSlideOutRight,
-    UI_PanelSlideLeft};
+GuestCallback g_MenuStartInventoryStepHandlers[MENU_START_PANEL12_STATE_COUNT] = {
+    GUEST_CELL(Menu_PanelIdle), GUEST_CELL(Menu_InventoryPanelSlideOut), GUEST_CELL(Menu_InventoryPanelSlideRight),
+    GUEST_CELL(Menu_InventoryPanelSlideOutRight), GUEST_CELL(UI_PanelSlideLeft)};
 /* D_801ED45C */
-Callback g_MenuStartCommandsStepHandlers[MENU_START_PANEL13_STATE_COUNT] = {Menu_PanelIdle, Menu_CommandsPanelSlideOut,
-                                                                            Menu_AdvancePanelY};
+GuestCallback g_MenuStartCommandsStepHandlers[MENU_START_PANEL13_STATE_COUNT] = {
+    GUEST_CELL(Menu_PanelIdle), GUEST_CELL(Menu_CommandsPanelSlideOut), GUEST_CELL(Menu_AdvancePanelY)};
 /* D_801ED468 */
-SpriteRunPart g_MenuSortWindowHeader[12]                                 = {
+SpriteRunPart g_MenuSortWindowHeader[12] = {
     {0,  0, 11            },
     {1,  0, 12            },
     {4,  0, 1             },
@@ -957,28 +972,28 @@ u8        g_MenuSortLists[7][6]   = {
     {3, 1, 7, 8, 0, 0},
 };
 /* D_801ED58C */
-Callback g_MenuStartEquipCompareStepHandlers[MENU_START_PANEL16_STATE_COUNT] = {
-    Menu_PanelIdle, Menu_EquipComparePanelSlideOut, Menu_EquipComparePanelSlideLeft, Menu_EquipComparePanelSlideEdge,
-    Menu_EquipComparePanelSlideRight};
+GuestCallback g_MenuStartEquipCompareStepHandlers[MENU_START_PANEL16_STATE_COUNT] = {
+    GUEST_CELL(Menu_PanelIdle), GUEST_CELL(Menu_EquipComparePanelSlideOut), GUEST_CELL(Menu_EquipComparePanelSlideLeft),
+    GUEST_CELL(Menu_EquipComparePanelSlideEdge), GUEST_CELL(Menu_EquipComparePanelSlideRight)};
 /* D_801ED5A0 */
-Callback g_MenuStartAbilitiesStepHandlers[MENU_START_PANEL17_STATE_COUNT] = {
-    Menu_PanelIdle, Menu_AbilitiesPanelSlideOut, Menu_AbilitiesPanelSlideLeft, Menu_AbilitiesPanelSlideRight,
-    Menu_AbilitiesPanelSlideEdge};
+GuestCallback g_MenuStartAbilitiesStepHandlers[MENU_START_PANEL17_STATE_COUNT] = {
+    GUEST_CELL(Menu_PanelIdle), GUEST_CELL(Menu_AbilitiesPanelSlideOut), GUEST_CELL(Menu_AbilitiesPanelSlideLeft),
+    GUEST_CELL(Menu_AbilitiesPanelSlideRight), GUEST_CELL(Menu_AbilitiesPanelSlideEdge)};
 /* D_801ED5B4 */
-Callback g_MenuEquipChoiceStepHandlers[MENU_START_PANEL18_STATE_COUNT] = {
-    Menu_PanelIdle, Menu_EquipChoicePanelSlideOut, Menu_EquipChoicePanelSlideRight, Menu_EquipChoicePanelSlideOutRight,
-    Menu_MasterPanelSlideLeft};
+GuestCallback g_MenuEquipChoiceStepHandlers[MENU_START_PANEL18_STATE_COUNT] = {
+    GUEST_CELL(Menu_PanelIdle), GUEST_CELL(Menu_EquipChoicePanelSlideOut), GUEST_CELL(Menu_EquipChoicePanelSlideRight),
+    GUEST_CELL(Menu_EquipChoicePanelSlideOutRight), GUEST_CELL(Menu_MasterPanelSlideLeft)};
 /* D_801ED5C8 */
-Callback g_MenuPartyListStepHandlers[MENU_START_PANEL19_STATE_COUNT] = {Menu_PanelIdle, Menu_PartyListPanelSlideOut,
-                                                                        Menu_PartyListPanelSlideLeft};
-u8       D_801ED5D4[16]                                              = {
+GuestCallback g_MenuPartyListStepHandlers[MENU_START_PANEL19_STATE_COUNT] = {
+    GUEST_CELL(Menu_PanelIdle), GUEST_CELL(Menu_PartyListPanelSlideOut), GUEST_CELL(Menu_PartyListPanelSlideLeft)};
+u8 D_801ED5D4[16] = {
     0xFF, 0xFF, 0xA0, 0x62, 0x00, 0x00, 0x00, 0x00, 0x64, 0x88, 0x81, 0x88, 0x00, 0x00, 0x00, 0x00,
 };
 /* D_801ED5E4 */
-Callback      g_MenuGeneStepHandlers[MENU_START_PANEL20_STATE_COUNT] = {Menu_PanelIdle, Menu_GenePanelSlideOut,
-                                                                        Menu_GenePanelSlideLeft};
+GuestCallback g_MenuGeneStepHandlers[MENU_START_PANEL20_STATE_COUNT] = {
+    GUEST_CELL(Menu_PanelIdle), GUEST_CELL(Menu_GenePanelSlideOut), GUEST_CELL(Menu_GenePanelSlideLeft)};
 /* D_801ED5F0 */
-SpriteRunPart g_MenuGeneBarLeft[4]                                   = {
+SpriteRunPart g_MenuGeneBarLeft[4] = {
     {0, 0, 11            },
     {1, 0, 20            },
     {2, 0, 12            },

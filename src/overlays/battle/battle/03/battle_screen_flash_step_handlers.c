@@ -88,11 +88,11 @@ StepHandlers3 D_801D0FC4 = {
 
 /* 0x801D0FD0 */
 /* D_801D0FD0 */
-Callback g_BattleEnemyPanelStepHandlers[4] = {
-    Battle_StartEnemyPanel,
-    Battle_ShowEnemyPanel,
-    Battle_PlaceEnemyPanel,
-    Battle_DoNothing,
+GuestCallback g_BattleEnemyPanelStepHandlers[4] = {
+    GUEST_CELL(Battle_StartEnemyPanel),
+    GUEST_CELL(Battle_ShowEnemyPanel),
+    GUEST_CELL(Battle_PlaceEnemyPanel),
+    GUEST_CELL(Battle_DoNothing),
 };
 
 /* 0x801D0FE0 */
@@ -106,9 +106,9 @@ StepHandlers3 g_BattleMemberPanelStepHandlers = {
 /* 0x801D0FEC */
 /* D_801D0FEC */
 BattlePanelTaskStepHandlers g_BattlePanelTaskForwarders = {
-    (BattlePanelTaskCallback)Battle_StepGaugeScale,
-    (BattlePanelTaskCallback)func_801EA530,
-    (BattlePanelTaskCallback)func_801EA59C,
+    GUEST_CELL_AS(BattlePanelTaskCallback, Battle_StepGaugeScale),
+    GUEST_CELL_AS(BattlePanelTaskCallback, func_801EA530),
+    GUEST_CELL_AS(BattlePanelTaskCallback, func_801EA59C),
 };
 
 /* 0x801D0FF8 */

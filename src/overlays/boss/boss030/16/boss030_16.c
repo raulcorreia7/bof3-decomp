@@ -34,7 +34,7 @@ MATCH void Boss_DoNothing_800C18E8(void) {
 
 /* func_800C18F0 */
 MATCH void Boss_RunScyllaCharybdisMode(void) {
-    SYS_DISPATCH_TASK(g_BossScyllaCharybdisModeHandlers, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_BossScyllaCharybdisModeHandlers, mode, g_Self);
 }
 
 /* func_800C1934 */
@@ -44,7 +44,7 @@ MATCH static void Boss_InitScyllaCharybdisScript(void) {
 
 /* func_800C198C */
 MATCH static void Boss_RunScyllaCharybdisScript(s32 mode) {
-    g_BossScyllaCharybdisScriptHandlers[(u8)mode]();
+    CALL_GUEST(g_BossScyllaCharybdisScriptHandlers[(u8)mode])();
 }
 
 /* Boss_DoNothing_800C19C4 */
@@ -99,20 +99,26 @@ u16 g_BossEnemyActions[4] = {0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
 u16 g_BossScyllaCharybdisSoundIds[4] = {0x0600, 0xFFFF, 0xFFFF, 0xFFFF};
 
 /* D_800C1ADC */
-Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript,      Battle_EnemyDoNothing,       Battle_EnemyRequestStance,
-                                   Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
-                                   Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,      Battle_EnemyUpdateAction,
-                                   Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
+GuestCallback g_BossModeHandlers[12] = {GUEST_CELL(Boss_InitEnemyScript),        GUEST_CELL(Battle_EnemyDoNothing),
+                                        GUEST_CELL(Battle_EnemyRequestStance),   GUEST_CELL(Battle_EnemyUpdateIdle),
+                                        GUEST_CELL(Battle_EnemyModeStartAction), GUEST_CELL(Battle_EnemyUpdateStrike),
+                                        GUEST_CELL(Battle_EnemyUpdateHit),       GUEST_CELL(Battle_EnemyUpdateCast),
+                                        GUEST_CELL(Battle_EnemyUpdateAction),    GUEST_CELL(Battle_EnemyRunEscapeStep),
+                                        GUEST_CELL(Battle_EnemyDoNothing),       GUEST_CELL(func_801E5288)};
 
 /* D_800C1B0C */
-Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C18E0, Boss_DoNothing_800C18E8};
+GuestCallback g_BossEnemyScriptModeHandlers[3] = {GUEST_CELL(Boss_DoNothing), GUEST_CELL(Boss_DoNothing_800C18E0),
+                                                  GUEST_CELL(Boss_DoNothing_800C18E8)};
 
 /* D_800C1B18 */
-Callback g_BossScyllaCharybdisModeHandlers[12] = {
-    Boss_InitScyllaCharybdisScript, Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
-    Battle_EnemyModeStartAction,    Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
-    Battle_EnemyUpdateAction,       Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     func_801E5288};
+GuestCallback g_BossScyllaCharybdisModeHandlers[12] = {
+    GUEST_CELL(Boss_InitScyllaCharybdisScript), GUEST_CELL(Battle_EnemyDoNothing),
+    GUEST_CELL(Battle_EnemyRequestStance),      GUEST_CELL(Battle_EnemyUpdateIdle),
+    GUEST_CELL(Battle_EnemyModeStartAction),    GUEST_CELL(Battle_EnemyUpdateStrike),
+    GUEST_CELL(Battle_EnemyUpdateHit),          GUEST_CELL(Battle_EnemyUpdateCast),
+    GUEST_CELL(Battle_EnemyUpdateAction),       GUEST_CELL(Battle_EnemyRunEscapeStep),
+    GUEST_CELL(Battle_EnemyDoNothing),          GUEST_CELL(func_801E5288)};
 
 /* D_800C1B48 */
-Callback g_BossScyllaCharybdisScriptHandlers[3] = {Boss_DoNothing_800C19C4, Boss_DoNothing_800C19CC,
-                                                   Boss_DoNothing_800C19D4};
+GuestCallback g_BossScyllaCharybdisScriptHandlers[3] = {
+    GUEST_CELL(Boss_DoNothing_800C19C4), GUEST_CELL(Boss_DoNothing_800C19CC), GUEST_CELL(Boss_DoNothing_800C19D4)};

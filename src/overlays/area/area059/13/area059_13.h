@@ -11,7 +11,7 @@
 #define g_ScriptActor ((Actor*)g_ScriptActor)
 
 /* D_801F3824 */
-extern Callback g_AreaModeHandlers[];
+extern GuestCallback g_AreaModeHandlers[];
 
 /* The first row of the trigger band in the shared Area_TestStepTrigger body. */
 

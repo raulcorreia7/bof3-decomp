@@ -14,12 +14,12 @@
 /* The party position in 16.16 fixed point. */
 /* The scratchpad cell holding this mode's work pointer. */
 /* The payload's first words: the per-state handler pointers and its entry coordinate pairs. */
-extern Callback D_801F3594[];
-extern u8       D_801F35A8[];
-extern Callback D_801F35B0[];
+extern GuestCallback D_801F3594[];
+extern u8            D_801F35A8[];
+extern GuestCallback D_801F35B0[];
 /* The destination pair tables the step pass reads. */
-extern u8       D_801F35C0[];
-extern u8       D_801F35C1[];
+extern u8            D_801F35C0[];
+extern u8            D_801F35C1[];
 
 /* The overlay's frame handler. */
 void Area_ActorAdvanceWhenPartyNear(void);

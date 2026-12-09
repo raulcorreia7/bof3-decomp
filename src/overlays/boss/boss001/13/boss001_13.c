@@ -26,7 +26,7 @@ MATCH static void Boss_EndGaryDefeat(void) {
 
 /* func_800C1980 */
 MATCH static void Boss_RunGaryCollapse(void) {
-    SYS_DISPATCH_TASK(g_BossGaryCollapseStepHandlers, step, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_BossGaryCollapseStepHandlers, step, g_Self);
 }
 
 /* func_800C19C4 */
@@ -63,7 +63,7 @@ MATCH static void Boss_StepScriptAnimation(void) {
 
 /* func_800C1AF0 */
 MATCH static void Boss_RunGaryScript(s32 mode) {
-    g_BossGaryScriptHandlers[(u8)mode]();
+    CALL_GUEST(g_BossGaryScriptHandlers[(u8)mode])();
 }
 
 /* func_800C1B28 */
@@ -80,7 +80,7 @@ MATCH static void Boss_DoNothing_800C1B38(void) {
 
 /* func_800C1B40 */
 MATCH void Boss_RunMoguMode(void) {
-    SYS_DISPATCH_TASK(g_BossMoguModeHandlers, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_BossMoguModeHandlers, mode, g_Self);
 }
 
 /* func_800C1B84 */
@@ -90,7 +90,7 @@ MATCH static void Boss_InitMoguScript(void) {
 
 /* func_800C1BDC */
 MATCH static void Boss_RunMoguHitStep(void) {
-    SYS_DISPATCH_TASK(g_BossMoguHitStepHandlers, step, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_BossMoguHitStepHandlers, step, g_Self);
 }
 
 /* func_800C1C20 */
@@ -100,7 +100,7 @@ MATCH static void Boss_EndMoguDefeat(void) {
 
 /* func_800C1CA0 */
 MATCH static void Boss_RunMoguCollapse(void) {
-    SYS_DISPATCH_TASK(g_BossMoguCollapseStepHandlers, step, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_BossMoguCollapseStepHandlers, step, g_Self);
 }
 
 /* func_800C1CE4 */
@@ -142,7 +142,7 @@ MATCH static void Boss_LoopMoguAnim(void) {
 
 /* func_800C1E00 */
 MATCH static void Boss_RunMoguScript(s32 mode) {
-    g_BossMoguScriptHandlers[(u8)mode]();
+    CALL_GUEST(g_BossMoguScriptHandlers[(u8)mode])();
 }
 
 /* func_800C1E38 */
@@ -256,39 +256,48 @@ u16 g_BossGarySoundIds[4] = {0x0600, 0xFFFF, 0xFFFF, 0xFFFF};
 u16 g_BossMoguSoundIds[4] = {0x0601, 0xFFFF, 0xFFFF, 0xFFFF};
 
 /* D_800C21BC */
-Callback g_BossModeHandlers[12] = {Boss_InitGaryScript,
-                                   Battle_EnemyDoNothing,
-                                   Battle_EnemyRequestStance,
-                                   Battle_EnemyUpdateIdle,
-                                   Battle_EnemyModeStartAction,
-                                   Battle_EnemyUpdateStrike,
-                                   Boss_RunStep,
-                                   Battle_EnemyUpdateCast,
-                                   Battle_EnemyUpdateAction,
-                                   Battle_EnemyRunEscapeStep,
-                                   Battle_EnemyDoNothing,
-                                   Boss_RunGaryCollapse};
+GuestCallback g_BossModeHandlers[12] = {GUEST_CELL(Boss_InitGaryScript),
+                                        GUEST_CELL(Battle_EnemyDoNothing),
+                                        GUEST_CELL(Battle_EnemyRequestStance),
+                                        GUEST_CELL(Battle_EnemyUpdateIdle),
+                                        GUEST_CELL(Battle_EnemyModeStartAction),
+                                        GUEST_CELL(Battle_EnemyUpdateStrike),
+                                        GUEST_CELL(Boss_RunStep),
+                                        GUEST_CELL(Battle_EnemyUpdateCast),
+                                        GUEST_CELL(Battle_EnemyUpdateAction),
+                                        GUEST_CELL(Battle_EnemyRunEscapeStep),
+                                        GUEST_CELL(Battle_EnemyDoNothing),
+                                        GUEST_CELL(Boss_RunGaryCollapse)};
 
 /* D_800C21EC */
-Callback g_BossStepHandlers[6] = {Battle_EnemyEnterStep1,   Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1,
-                                  Battle_EnemyUpdateRecoil, Boss_EndGaryDefeat,       Battle_EnemyRunHPChange};
+GuestCallback g_BossStepHandlers[6] = {GUEST_CELL(Battle_EnemyEnterStep1), GUEST_CELL(Battle_EnemyUpdateDamage),
+                                       GUEST_CELL(Battle_EnemyEnterStep1), GUEST_CELL(Battle_EnemyUpdateRecoil),
+                                       GUEST_CELL(Boss_EndGaryDefeat),     GUEST_CELL(Battle_EnemyRunHPChange)};
 
 /* D_800C2204 */
-Callback g_BossGaryCollapseStepHandlers[3] = {Boss_StartCharCollapse, Boss_DropCharredBody, Boss_StepScriptAnimation};
+GuestCallback g_BossGaryCollapseStepHandlers[3] = {GUEST_CELL(Boss_StartCharCollapse), GUEST_CELL(Boss_DropCharredBody),
+                                                   GUEST_CELL(Boss_StepScriptAnimation)};
 /* D_800C2210 */
-Callback g_BossGaryScriptHandlers[3]       = {Boss_DoNothing, Boss_DoNothing_800C1B30, Boss_DoNothing_800C1B38};
+GuestCallback g_BossGaryScriptHandlers[3]       = {GUEST_CELL(Boss_DoNothing), GUEST_CELL(Boss_DoNothing_800C1B30),
+                                                   GUEST_CELL(Boss_DoNothing_800C1B38)};
 
 /* D_800C221C */
-Callback g_BossMoguModeHandlers[12] = {
-    Boss_InitMoguScript,         Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
-    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Boss_RunMoguHitStep,       Battle_EnemyUpdateCast,
-    Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Boss_RunMoguCollapse};
+GuestCallback g_BossMoguModeHandlers[12] = {
+    GUEST_CELL(Boss_InitMoguScript),         GUEST_CELL(Battle_EnemyDoNothing),
+    GUEST_CELL(Battle_EnemyRequestStance),   GUEST_CELL(Battle_EnemyUpdateIdle),
+    GUEST_CELL(Battle_EnemyModeStartAction), GUEST_CELL(Battle_EnemyUpdateStrike),
+    GUEST_CELL(Boss_RunMoguHitStep),         GUEST_CELL(Battle_EnemyUpdateCast),
+    GUEST_CELL(Battle_EnemyUpdateAction),    GUEST_CELL(Battle_EnemyRunEscapeStep),
+    GUEST_CELL(Battle_EnemyDoNothing),       GUEST_CELL(Boss_RunMoguCollapse)};
 
 /* D_800C224C */
-Callback g_BossMoguHitStepHandlers[6] = {Battle_EnemyEnterStep1,   Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1,
-                                         Battle_EnemyUpdateRecoil, Boss_EndMoguDefeat,       Battle_EnemyRunHPChange};
+GuestCallback g_BossMoguHitStepHandlers[6] = {GUEST_CELL(Battle_EnemyEnterStep1), GUEST_CELL(Battle_EnemyUpdateDamage),
+                                              GUEST_CELL(Battle_EnemyEnterStep1), GUEST_CELL(Battle_EnemyUpdateRecoil),
+                                              GUEST_CELL(Boss_EndMoguDefeat),     GUEST_CELL(Battle_EnemyRunHPChange)};
 
 /* D_800C2264 */
-Callback g_BossMoguCollapseStepHandlers[3] = {Boss_StartCharTimer, Boss_DropMoguBody, Boss_LoopMoguAnim};
+GuestCallback g_BossMoguCollapseStepHandlers[3] = {GUEST_CELL(Boss_StartCharTimer), GUEST_CELL(Boss_DropMoguBody),
+                                                   GUEST_CELL(Boss_LoopMoguAnim)};
 /* D_800C2270 */
-Callback g_BossMoguScriptHandlers[3] = {Boss_DoNothing_800C1E38, Boss_DoNothing_800C1E40, Boss_DoNothing_800C1E48};
+GuestCallback g_BossMoguScriptHandlers[3] = {GUEST_CELL(Boss_DoNothing_800C1E38), GUEST_CELL(Boss_DoNothing_800C1E40),
+                                             GUEST_CELL(Boss_DoNothing_800C1E48)};

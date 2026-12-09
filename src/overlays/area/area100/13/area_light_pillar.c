@@ -99,7 +99,7 @@ MATCH void Area_WyndiaBasementInitCells(void) {
 
 /* func_801F3C98 */
 MATCH static void Area_UpdateMode_801F3C98(void) {
-    SYS_DISPATCH_BYTE(D_801F4F68, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(D_801F4F68, SELF(Actor)->header.mode);
 }
 
 #include "overlays/area/shared/Area_ActorSnapToGround.inc.c"

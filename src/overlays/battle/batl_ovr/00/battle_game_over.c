@@ -14,7 +14,7 @@ static void func_801EF3B4(s32 shade);
 
 /* func_801EEC04 */
 MATCH void Battle_DispatchGameOverStep(void) {
-    SYS_DISPATCH_BYTE(g_BattleGameOverStepHandlers, g_Battle.ui_step);
+    SYS_DISPATCH_BYTE_CELL(g_BattleGameOverStepHandlers, g_Battle.ui_step);
 }
 
 /* GFX_PaletteCopy(0x1A) copies palette row 26 (0x80036C00), the BATL_OVR bank, into the
@@ -258,8 +258,9 @@ MATCH static void func_801EF47C(s32 x) {
 }
 
 /* D_801EF5F8 */
-Callback g_BattleGameOverStepHandlers[5] = {Battle_StartGameOver, Battle_PlaceGameOverParty, func_801EEEB8,
-                                            Battle_RunDefeatFade, Battle_UpdateGameOver};
+GuestCallback g_BattleGameOverStepHandlers[5] = {GUEST_CELL(Battle_StartGameOver),
+                                                 GUEST_CELL(Battle_PlaceGameOverParty), GUEST_CELL(func_801EEEB8),
+                                                 GUEST_CELL(Battle_RunDefeatFade), GUEST_CELL(Battle_UpdateGameOver)};
 
 /* D_801EF60C */
 s32 g_BattleGameOverPartyPositions[3][3][2] = {

@@ -7,7 +7,7 @@
 #include "overlays/area/worlds/world00.h"
 
 /* Step tables the step bytes selects. */
-extern void (*g_AreaModeHandlers[])(void);
+extern GuestCallback g_AreaModeHandlers[];
 
 /* The scratchpad work object's loader hook. */
 

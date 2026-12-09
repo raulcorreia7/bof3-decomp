@@ -1,23 +1,23 @@
 #include "scena04_00.h"
 
 /* D_801FA224 */
-SceneActorCallback g_SceneActorDispatch[1] ALIGNED(4)    = {(SceneActorCallback)(void (*)(void))Scene_MarkTowerIntro};
+SceneActorCell g_SceneActorDispatch[1] ALIGNED(4)    = {GUEST_CELL_AS(SceneActorCallback, Scene_MarkTowerIntro)};
 /* D_801FA228 */
-u8                 g_ScenePositions[8] ALIGNED(4)        = {0x30, 0x83, 0x06, 0x05, 0x02, 0x00, 0x00, 0x00};
+u8             g_ScenePositions[8] ALIGNED(4)        = {0x30, 0x83, 0x06, 0x05, 0x02, 0x00, 0x00, 0x00};
 /* D_801FA230 */
-Callback           g_ScenePositionDispatch[1] ALIGNED(4) = {
-    (Callback)Scene_BeginRocketLaunch,
+GuestCallback  g_ScenePositionDispatch[1] ALIGNED(4) = {
+    GUEST_CELL(Scene_BeginRocketLaunch),
 };
 
 /* D_801FA234 */
-Callback g_Scenario04RunHandlers[2] = {
-    Party_ResetToRyuNinaYoung,
-    Scene_SetPartyRyuYoungNinaYoungMomo,
+GuestCallback g_Scenario04RunHandlers[2] = {
+    GUEST_CELL(Party_ResetToRyuNinaYoung),
+    GUEST_CELL(Scene_SetPartyRyuYoungNinaYoungMomo),
 };
 
 /* D_801FA23C */
-Callback g_Scenario04DispatchHandlers[1] = {
-    Scene_ModeIdle_801FA178,
+GuestCallback g_Scenario04DispatchHandlers[1] = {
+    GUEST_CELL(Scene_ModeIdle_801FA178),
 };
 /* D_801FA240 */
 ScenePathPoint             g_SceneLaserCorners[8] ALIGNED(4) = {{0}};

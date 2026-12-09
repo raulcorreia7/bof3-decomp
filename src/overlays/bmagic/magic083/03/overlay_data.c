@@ -29,4 +29,4 @@ RGBU8 g_BMagicShieldRingTints[4] ALIGNED(4) = {
     {5, 5, 1}
 };
 /* D_801F0EEC */
-Callback g_BMagicEffectModeHandlers[1] ALIGNED(4) = {(Callback)BMagic_ShieldBattlerUpdate};
+GuestCallback g_BMagicEffectModeHandlers[1] ALIGNED(4) = {GUEST_CELL(BMagic_ShieldBattlerUpdate)};

@@ -1,4 +1,4 @@
 #include "magic146_03.h"
 
-Callback noting_data[3] ALIGNED(4) = {(Callback)BMagic_NotingStart, (Callback)Effect_NextStepOnZeroTick,
-                                      (Callback)Effect_PlayOnce};
+GuestCallback noting_data[3] ALIGNED(4) = {GUEST_CELL(BMagic_NotingStart), GUEST_CELL(Effect_NextStepOnZeroTick),
+                                           GUEST_CELL(Effect_PlayOnce)};

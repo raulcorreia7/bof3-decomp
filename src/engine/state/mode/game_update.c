@@ -3,7 +3,7 @@
 
 /* func_80196F78 */
 MATCH void Game_UpdateCampMenu(void) {
-    const Callback* callbacks;
+    const GuestCallback* callbacks;
 
     g_GameMode          = GAME_MODE_NEW_GAME;
     g_GameEntrySubstate = 0u;
@@ -13,7 +13,7 @@ MATCH void Game_UpdateCampMenu(void) {
     while (1) {
         callbacks = g_GameCampMenuLoad;
         SYS_ThreadWait(1u);
-        callbacks[g_GameMode]();
+        CALL_GUEST(callbacks[g_GameMode])();
         UI_PanelUpdateTasks();
     }
 }
@@ -44,7 +44,7 @@ MATCH void Game_LoadCampMenu(void) {
 
 /* func_80197068 */
 MATCH void Game_UpdateMain(void) {
-    const Callback* callbacks;
+    const GuestCallback* callbacks;
 
     g_GameMode          = 0u;
     g_GameEntrySubstate = 0u;
@@ -53,7 +53,7 @@ MATCH void Game_UpdateMain(void) {
 
     while (1) {
         callbacks = g_GameModeHandlers;
-        callbacks[g_GameMode]();
+        CALL_GUEST(callbacks[g_GameMode])();
         Game_UpdateClock();
         SYS_ThreadWait(1u);
     }
@@ -238,12 +238,12 @@ MATCH void Game_UpdateField(void) {
 
 /* func_801975E4 */
 MATCH void Game_MenuUpdate(void) {
-    Callback* handlers;
-    u16       state;
+    GuestCallback* handlers;
+    u16            state;
 
-    handlers = (Callback*)g_GameMenuStepHandlers;
+    handlers = g_GameMenuStepHandlers;
     state    = g_GameEntrySubstate;
-    handlers[state]();
+    CALL_GUEST(handlers[state])();
 }
 
 /* func_80197620 */
@@ -353,10 +353,10 @@ MATCH void Game_MessageUpdate(void) {
 
 /* func_80197A24 */
 MATCH void Game_UpdateBattle(void) {
-    Callback* handlers;
-    u16       state;
+    GuestCallback* handlers;
+    u16            state;
 
-    handlers = (Callback*)g_GameBattleStepHandlers;
+    handlers = g_GameBattleStepHandlers;
     state    = g_GameEntrySubstate;
-    handlers[state]();
+    CALL_GUEST(handlers[state])();
 }

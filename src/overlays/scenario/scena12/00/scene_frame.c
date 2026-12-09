@@ -9,7 +9,7 @@ static void Scene_DrawBeamLine(s32* pos_a, s32* pos_b, u8 shade);
 
 /* func_801F71B8 */
 MATCH void Scene_RunActorStep(void) {
-    SYS_DISPATCH_TASK(g_SceneActorStepHandlers, step, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_SceneActorStepHandlers, step, g_Self);
 }
 
 /* func_801F71FC */
@@ -74,7 +74,7 @@ MATCH void Scene_StartScript(void) {
 
 /* func_801F73CC */
 MATCH void Scene_RunActorStep_801F73CC(void) {
-    SYS_DISPATCH_TASK(g_SceneCounterStepHandlers, step, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_SceneCounterStepHandlers, step, g_Self);
 }
 
 /* func_801F7410 */
@@ -179,7 +179,7 @@ MATCH static void Scene_DrawBeamLine(s32* pos_a, s32* pos_b, u8 shade) {
 
 /* func_801F7F28 */
 MATCH void Scene_RunFrame(void) {
-    SYS_DISPATCH_BYTE(g_SceneFrameHandlers, D_80146872);
+    SYS_DISPATCH_BYTE_CELL(g_SceneFrameHandlers, D_80146872);
 }
 
 /* func_801F7F64 */
@@ -441,7 +441,7 @@ MATCH void Scene_ModeEnterArea(void) {
 
 /* func_801F886C */
 MATCH void Scene_ModeRun(void) {
-    SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.step);
+    SYS_DISPATCH_BYTE_CELL(g_SceneStateHandlers, g_ScenarioState.step);
 }
 
 /* func_801F88A8 */

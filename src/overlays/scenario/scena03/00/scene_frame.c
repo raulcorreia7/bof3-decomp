@@ -16,7 +16,7 @@ MATCH void Scene_FreePaletteFades(void) {
 
 /* func_801F7A9C */
 MATCH static void Scene_UpdateActorMode_801F7A9C(void) {
-    SYS_DISPATCH_TASK(g_SceneBurstArmHandlers, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_SceneBurstArmHandlers, mode, g_Self);
 }
 
 /* func_801F7AE0 */
@@ -122,7 +122,7 @@ MATCH void Scene_CollapseBurstArm(void) {
 
 /* func_801F7DF0 */
 MATCH static void Scene_UpdateActorMode_801F7DF0(void) {
-    SYS_DISPATCH_TASK(g_SceneBurstHandlers, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_SceneBurstHandlers, mode, g_Self);
 }
 
 /* func_801F7E34 */
@@ -264,7 +264,7 @@ MATCH static void Scene_ArmDrawTriangle(s32* vertices, s32 v0, s32 v1, s32 v2) {
 
 /* func_801F82E4 */
 MATCH static void Scene_UpdateActorMode_801F82E4(void) {
-    SYS_DISPATCH_TASK(g_SceneEmitterHandlers, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_SceneEmitterHandlers, mode, g_Self);
 }
 
 /* func_801F8328 */
@@ -302,7 +302,7 @@ MATCH void Scene_ClearActor(void) {
 
 /* func_801F844C */
 MATCH static void Scene_UpdateActorMode_801F844C(void) {
-    SYS_DISPATCH_TASK(g_SceneRayHandlers, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_SceneRayHandlers, mode, g_Self);
 }
 
 /* func_801F8490 */
@@ -355,7 +355,7 @@ MATCH void Scene_ClearActor_801F85DC(void) {
 
 /* func_801F85FC */
 MATCH static void Scene_UpdateActorMode_801F85FC(void) {
-    SYS_DISPATCH_TASK(g_SceneDiscHandlers, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_SceneDiscHandlers, mode, g_Self);
 }
 
 /* Shared code, placed here for link order. */
@@ -552,7 +552,7 @@ MATCH void Scene_ModeEnterArea(void) {
 
 /* func_801F92F4 */
 MATCH void Scene_ModeRun(void) {
-    SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.step);
+    SYS_DISPATCH_BYTE_CELL(g_SceneStateHandlers, g_ScenarioState.step);
 }
 
 /* func_801F9330 */

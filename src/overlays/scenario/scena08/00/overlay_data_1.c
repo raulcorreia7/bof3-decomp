@@ -1,40 +1,41 @@
 #include "scena08_00.h"
 
 /* D_801FE894 */
-Callback g_SceneEntityDispatch[3] ALIGNED(4) = {
-    (Callback)Scene_BillboardEmitterInit, (Callback)Scene_BillboardEmitterRun, (Callback)Scene_BillboardEmitterEnd};
+GuestCallback g_SceneEntityDispatch[3] ALIGNED(4)     = {GUEST_CELL(Scene_BillboardEmitterInit),
+                                                         GUEST_CELL(Scene_BillboardEmitterRun),
+                                                         GUEST_CELL(Scene_BillboardEmitterEnd)};
 /* D_801FE8A0 */
-Callback g_SceneActorModeHandlers[12] ALIGNED(4) = {
-    (Callback)Scene_SparkleStart,       (Callback)Scene_SparkleGrow,
-    (Callback)Scene_SparkleWait,        (Callback)Scene_SparkleShrink,
-    (Callback)Scene_SparkleRingTighten, (Callback)Scene_SparkleRingGrow,
-    (Callback)Scene_SmallSparkleStart,  (Callback)Scene_SmallSparkleGrow,
-    (Callback)Scene_SmallSparkleWait,   (Callback)Scene_SmallSparkleRingTighten,
-    (Callback)Scene_StartRippleDisc,    (Callback)Scene_SparkleRingShrink};
+GuestCallback g_SceneActorModeHandlers[12] ALIGNED(4) = {
+    GUEST_CELL(Scene_SparkleStart),       GUEST_CELL(Scene_SparkleGrow),
+    GUEST_CELL(Scene_SparkleWait),        GUEST_CELL(Scene_SparkleShrink),
+    GUEST_CELL(Scene_SparkleRingTighten), GUEST_CELL(Scene_SparkleRingGrow),
+    GUEST_CELL(Scene_SmallSparkleStart),  GUEST_CELL(Scene_SmallSparkleGrow),
+    GUEST_CELL(Scene_SmallSparkleWait),   GUEST_CELL(Scene_SmallSparkleRingTighten),
+    GUEST_CELL(Scene_StartRippleDisc),    GUEST_CELL(Scene_SparkleRingShrink)};
 /* D_801FE8D0 */
-Callback g_SceneBillboardModes[2] ALIGNED(4)    = {(Callback)Scene_RunActorStep, (Callback)Scene_StepSweepTrail};
+GuestCallback g_SceneBillboardModes[2] ALIGNED(4) = {GUEST_CELL(Scene_RunActorStep), GUEST_CELL(Scene_StepSweepTrail)};
 /* D_801FE8D8 */
-Callback g_SceneActorStepHandlers[3] ALIGNED(4) = {(Callback)Scene_SparkEmitterInit, (Callback)Scene_SparkEmitterRun,
-                                                   (Callback)Scene_SparkEmitterEnd};
+GuestCallback g_SceneActorStepHandlers[3] ALIGNED(4) = {
+    GUEST_CELL(Scene_SparkEmitterInit), GUEST_CELL(Scene_SparkEmitterRun), GUEST_CELL(Scene_SparkEmitterEnd)};
 /* D_801FE8E4 */
-Callback g_SceneSweepTrailSteps[6] ALIGNED(4)   = {(Callback)Scene_StartTrailSweep, (Callback)Scene_AdvanceTrailSweep,
-                                                   (Callback)Scene_ResetTrailSweep, (Callback)Scene_RetractTrailSweep,
-                                                   (Callback)Scene_HoldTrailSweep,  (Callback)Scene_FadeTrailSweep};
+GuestCallback g_SceneSweepTrailSteps[6] ALIGNED(4) = {
+    GUEST_CELL(Scene_StartTrailSweep),   GUEST_CELL(Scene_AdvanceTrailSweep), GUEST_CELL(Scene_ResetTrailSweep),
+    GUEST_CELL(Scene_RetractTrailSweep), GUEST_CELL(Scene_HoldTrailSweep),    GUEST_CELL(Scene_FadeTrailSweep)};
 void (*g_SceneAdultSparkSteps[3])(FallingSpark* spark)
     ALIGNED(4) = {(void (*)(FallingSpark* spark))Scene_SparkStepGlow, (void (*)(FallingSpark* spark))Actor_Wait,
                   (void (*)(FallingSpark* spark))Scene_SparkStepFly};
 /* D_801FE908 */
-Callback g_SceneVignetteModes[2] ALIGNED(4)    = {(Callback)Scene_HoldMineVignette, (Callback)Scene_ClearActor};
+GuestCallback g_SceneVignetteModes[2] ALIGNED(4) = {GUEST_CELL(Scene_HoldMineVignette), GUEST_CELL(Scene_ClearActor)};
 /* D_801FE910 */
-Callback g_SceneShadowLeapModes[10] ALIGNED(4) = {(Callback)Scene_WaitShadowLeap,   (Callback)Scene_StartShadowArc,
-                                                  (Callback)Scene_StepShadowWest,   (Callback)Scene_StepShadowSouth,
-                                                  (Callback)Scene_StartShadowExit,  (Callback)Scene_StepShadowExit,
-                                                  (Callback)Scene_StartFarmShadow,  (Callback)Scene_StepFarmShadow,
-                                                  (Callback)Scene_StartMikbaShadow, (Callback)Scene_StepMikbaShadow};
+GuestCallback g_SceneShadowLeapModes[10] ALIGNED(4) = {
+    GUEST_CELL(Scene_WaitShadowLeap),  GUEST_CELL(Scene_StartShadowArc),  GUEST_CELL(Scene_StepShadowWest),
+    GUEST_CELL(Scene_StepShadowSouth), GUEST_CELL(Scene_StartShadowExit), GUEST_CELL(Scene_StepShadowExit),
+    GUEST_CELL(Scene_StartFarmShadow), GUEST_CELL(Scene_StepFarmShadow),  GUEST_CELL(Scene_StartMikbaShadow),
+    GUEST_CELL(Scene_StepMikbaShadow)};
 /* D_801FE938 */
-Callback g_SceneSlashLineModes[6] ALIGNED(4)   = {(Callback)Scene_InitSlashLine,  (Callback)Scene_SweepSlashLine,
-                                                  (Callback)Scene_CloseSlashLine, (Callback)Scene_StepAdvanceActorMode,
-                                                  (Callback)Scene_EndSlashLine,   (Callback)Scene_ClearActor_801F9F6C};
+GuestCallback g_SceneSlashLineModes[6] ALIGNED(4) = {
+    GUEST_CELL(Scene_InitSlashLine),        GUEST_CELL(Scene_SweepSlashLine), GUEST_CELL(Scene_CloseSlashLine),
+    GUEST_CELL(Scene_StepAdvanceActorMode), GUEST_CELL(Scene_EndSlashLine),   GUEST_CELL(Scene_ClearActor_801F9F6C)};
 /* D_801FE950 */
 ScenarioHandlers g_Scenario08Handlers ALIGNED(4) = {
     Scene_RunFrame, Scene_DispatchActor, Scene_CheckAdultStep, Scene_CheckAdultArrive, NULL,

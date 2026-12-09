@@ -7,33 +7,33 @@
 #include "overlays/area/worlds/world03.h"
 
 FAKE_ALIAS_DECL(u8 D_80144ED0[]);
-extern u8       D_801F511C[];
-extern Callback D_801F5124[];
-extern Callback D_801F5130[];
-extern u8       D_801F5138[];
-extern u16      D_801F513C[];
-extern u16      D_801F514C[];
-extern u8       D_801F515C[];
-extern u8       D_801F515D[];
-extern Callback D_801F516C[];
-extern Callback D_801F5184[];
-extern u8       D_801F5198[];
-extern Callback D_801F519C[];
+extern u8            D_801F511C[];
+extern GuestCallback D_801F5124[];
+extern GuestCallback D_801F5130[];
+extern u8            D_801F5138[];
+extern u16           D_801F513C[];
+extern u16           D_801F514C[];
+extern u8            D_801F515C[];
+extern u8            D_801F515D[];
+extern GuestCallback D_801F516C[];
+extern GuestCallback D_801F5184[];
+extern u8            D_801F5198[];
+extern GuestCallback D_801F519C[];
 /* The cell coordinate byte pairs and the half distances of the slots the seed
  * step indexes: the pair at D_801F51B0[slot * 2], the half distance at D_801F51B4[slot]. */
-extern u8       D_801F51B0[];
-extern u8       D_801F51B1[];
-extern u16      D_801F51B4[];
-extern u8       D_801F5994[];
-extern u8       D_801F5998[];
-extern u8       D_801F5999[];
-extern u8       D_801F59E0[];
-extern u8       D_801F59E1[];
-extern u8       D_801F59E2[];
-extern u8       D_801F59E3[];
-extern u16      D_801F59E4;
-extern u8       D_801F59E8;
-extern u8       D_801F59EC;
+extern u8            D_801F51B0[];
+extern u8            D_801F51B1[];
+extern u16           D_801F51B4[];
+extern u8            D_801F5994[];
+extern u8            D_801F5998[];
+extern u8            D_801F5999[];
+extern u8            D_801F59E0[];
+extern u8            D_801F59E1[];
+extern u8            D_801F59E2[];
+extern u8            D_801F59E3[];
+extern u16           D_801F59E4;
+extern u8            D_801F59E8;
+extern u8            D_801F59EC;
 
 /* The work bound lookup of the party row's trigger box. */
 void func_801F4CD0(void);

@@ -13,7 +13,7 @@ FAKE_ALIAS_DECL(u8 D_80144F5F);
 FAKE_ALIAS_DECL(u8 D_80146871);
 
 /* D_801FC418 */
-extern Callback         g_SceneFrameHandlers[];
+extern GuestCallback    g_SceneFrameHandlers[];
 extern ScenarioHandlers g_Scenario14Handlers;
 
 /* D_801FC44C */
@@ -85,8 +85,8 @@ void Party_JoinRyuReiSavedCompanion(void);
 void Party_KeepOnlyRyuAdult(void);
 
 /* D_801FC488 */
-extern Callback g_Scenario14RunHandlers[];
+extern GuestCallback g_Scenario14RunHandlers[];
 /* D_801FC4BC */
-extern Callback g_Scenario14DispatchHandlers[];
+extern GuestCallback g_Scenario14DispatchHandlers[];
 
 #endif

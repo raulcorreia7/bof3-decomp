@@ -110,7 +110,7 @@ MATCH void SND_XAUpdate(void) {
     s8* mode;
 
     mode = &g_SndXA.emi_service_state;
-    g_SndXAStateHandlers[*mode]();
+    CALL_GUEST(g_SndXAStateHandlers[*mode])();
     g_SndXA.wait_frames++;
 
     if (g_SndXA.stop_requested != 0 && *mode < SND_XA_STATE_PAUSE) {

@@ -9,15 +9,17 @@ u8 g_BMagicMolassesWaveBandColors[4][6][3] = {
 };
 
 /* D_801F0028 */
-Callback g_BMagicEffectModeHandlers[2] = {BMagic_MolassesFanUpdate, BMagic_MolassesWaveUpdate};
+GuestCallback g_BMagicEffectModeHandlers[2] = {GUEST_CELL(BMagic_MolassesFanUpdate),
+                                               GUEST_CELL(BMagic_MolassesWaveUpdate)};
 
 /* D_801F0030 */
-Callback g_BMagicMolassesFanStepHandlers[3] = {Effect_CountUpAndStep, Effect_StepWhileTickUnderTwo,
-                                               Effect_TickOnTimerZero};
+GuestCallback g_BMagicMolassesFanStepHandlers[3] = {
+    GUEST_CELL(Effect_CountUpAndStep), GUEST_CELL(Effect_StepWhileTickUnderTwo), GUEST_CELL(Effect_TickOnTimerZero)};
 
 /* D_801F003C */
 s32 g_BMagicMolassesBandPhases[8] = {0, 0, 8, 8, 16, 16, 0, 0};
 
 /* D_801F005C */
-Callback g_BMagicMolassesWaveStepHandlers[4] = {Effect_CountDownTimerStep, Effect_HoldWaveStep, BMagic_MolassesWaveWait,
-                                                BMagic_MolassesWaveEnd};
+GuestCallback g_BMagicMolassesWaveStepHandlers[4] = {
+    GUEST_CELL(Effect_CountDownTimerStep), GUEST_CELL(Effect_HoldWaveStep), GUEST_CELL(BMagic_MolassesWaveWait),
+    GUEST_CELL(BMagic_MolassesWaveEnd)};

@@ -1,7 +1,7 @@
 #include "magic060_00.h"
 
-static Callback s_BMagicIdentifyDimStepHandlers[];
-static Callback s_BMagicIdentifySquareStepHandlers[];
+static GuestCallback s_BMagicIdentifyDimStepHandlers[];
+static GuestCallback s_BMagicIdentifySquareStepHandlers[];
 
 /* func_801EFF44 */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
@@ -131,7 +131,7 @@ MATCH static void BMagic_IdentifySquareDraw(void) {
 
 /* func_801F07E8 */
 MATCH static void BMagic_IdentifyFadeUpdate(void) {
-    SYS_DISPATCH_TASK(g_BMagicEffectModeHandlers + 11, step, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_BMagicEffectModeHandlers + 11, step, g_Self);
 }
 
 /* func_801F082C */
@@ -176,11 +176,14 @@ MATCH void BMagic_IdentifyFadeDown(void) {
 }
 
 /* D_801F0BB0 */
-Callback        g_BMagicEffectModeHandlers[3]         = {BMagic_IdentifyDimUpdate, BMagic_IdentifySquareUpdate,
-                                                         BMagic_IdentifyFadeUpdate};
+GuestCallback        g_BMagicEffectModeHandlers[3]      = {GUEST_CELL(BMagic_IdentifyDimUpdate),
+                                                           GUEST_CELL(BMagic_IdentifySquareUpdate),
+                                                           GUEST_CELL(BMagic_IdentifyFadeUpdate)};
 /* D_801F0BBC */
-static Callback s_BMagicIdentifyDimStepHandlers[4]    = {Effect_ClearTimerNextStep, BMagic_IdentifyDimIn,
-                                                         BMagic_IdentifyDimHold, Effect_TickOnTimerZero};
+static GuestCallback s_BMagicIdentifyDimStepHandlers[4] = {
+    GUEST_CELL(Effect_ClearTimerNextStep), GUEST_CELL(BMagic_IdentifyDimIn), GUEST_CELL(BMagic_IdentifyDimHold),
+    GUEST_CELL(Effect_TickOnTimerZero)};
 /* D_801F0BCC */
-static Callback s_BMagicIdentifySquareStepHandlers[4] = {BMagic_IdentifySquareWait, BMagic_IdentifySquareSpin,
-                                                         BMagic_IdentifySquareHold, BMagic_IdentifyEffectEnd};
+static GuestCallback s_BMagicIdentifySquareStepHandlers[4] = {
+    GUEST_CELL(BMagic_IdentifySquareWait), GUEST_CELL(BMagic_IdentifySquareSpin), GUEST_CELL(BMagic_IdentifySquareHold),
+    GUEST_CELL(BMagic_IdentifyEffectEnd)};

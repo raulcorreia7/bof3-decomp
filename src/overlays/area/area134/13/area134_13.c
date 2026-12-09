@@ -272,7 +272,7 @@ MATCH static void func_801F34DC(void) {
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F3560 */
 MATCH static void Area_UpdateMode_801F3560(void) {
-    SYS_DISPATCH_BYTE(D_801F57A4, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(D_801F57A4, SELF(Actor)->header.mode);
 }
 
 /* func_801F35A4 */
@@ -620,7 +620,7 @@ MATCH static void Area_ClearActor_801F41B0(void) {
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F41D0 */
 MATCH static void Area_UpdateMode_801F41D0(void) {
-    SYS_DISPATCH_BYTE(D_801F581C, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(D_801F581C, SELF(Actor)->header.mode);
 }
 
 /* func_801F4214 */
@@ -661,7 +661,7 @@ MATCH static void Area_QuadEmitterEnd(void) {
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F4344 */
 MATCH static void Area_UpdateMode_801F4344(void) {
-    SYS_DISPATCH_BYTE(D_801F5828, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(D_801F5828, SELF(Actor)->header.mode);
 }
 
 /* func_801F4388 */
@@ -707,7 +707,7 @@ MATCH static void Area_ClearActor_801F453C(void) {
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F455C */
 MATCH static void Area_UpdateMode_801F455C(void) {
-    SYS_DISPATCH_BYTE(D_801F5838, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(D_801F5838, SELF(Actor)->header.mode);
 }
 
 /* func_801F45A0 */
@@ -923,59 +923,62 @@ u8 D_801F5724[32] = {0x03, 0x04, 0x04, 0x05, 0x03, 0x05, 0x04, 0x04, 0x04, 0x03,
                      0x1E, 0x1E, 0x3C, 0x3C, 0x3C, 0x3C, 0x1E, 0x1E, 0x1E, 0x3C, 0x3C, 0x3C, 0x28, 0x28, 0x28, 0x28};
 
 /* D_801F5744 */
-Callback g_AreaModeHandlers[24] = {Area_BlackShipAmmoniteEnterMode1,
-                                   func_801F2C78,
-                                   Area_Row0AdvanceMode3,
-                                   Area_Row0TestCaughtMode4,
-                                   Area_Row0AdvanceMode5,
-                                   Area_Row0TestCaughtMode6,
-                                   Area_Row0AdvanceMode7,
-                                   Area_Row0TestCaughtMode8,
-                                   Area_Row0AdvanceMode9,
-                                   Area_Row0TestCaughtMode10,
-                                   Area_Row0AdvanceMode11,
-                                   Area_Row0TestCaughtMode12,
-                                   Area_ChaserRestart,
-                                   Area_BlackShipAmmoniteRow0StepDownToMode14,
-                                   Area_Row0HoldThenMode15,
-                                   Area_BlackShipAmmoniteRow0StepUpToMode16,
-                                   Area_Row0HoldThenMode17,
-                                   Area_BlackShipAmmoniteRow0StepDownToMode18,
-                                   Area_Row0CountSteps,
-                                   Area_DoNothing,
-                                   Area_ChaserRetry,
-                                   Area_ClearActor,
-                                   func_801F3440,
-                                   func_801F34DC};
-Callback D_801F57A4[24]         = {Area_BlackShipAmmoniteRow1EnterMode1,
-                                   Area_StepSceneModes_801F35D4,
-                                   Area_Row1AdvanceMode3,
-                                   Area_Row1TestCaughtMode4,
-                                   Area_Row1AdvanceMode5,
-                                   Area_Row1TestCaughtMode6,
-                                   Area_Row1AdvanceMode7,
-                                   Area_Row1TestCaughtMode8,
-                                   Area_Row1AdvanceMode9,
-                                   Area_Row1TestCaughtMode10,
-                                   Area_Row1AdvanceMode11,
-                                   Area_Row1TestCaughtMode12,
-                                   Area_ClearMode,
-                                   Area_BlackShipAmmoniteRow1StepDownToMode14,
-                                   Area_Row1HoldThenMode15,
-                                   Area_BlackShipAmmoniteRow1StepUpToMode16,
-                                   Area_Row1HoldThenMode17,
-                                   Area_BlackShipAmmoniteRow1StepDownToMode18,
-                                   Area_Row1CountSteps,
-                                   Area_DoNothing_801F3D38,
-                                   Area_DoNothing_801F3D40,
-                                   Area_ClearActor_801F3D48,
-                                   Area_ClearActor_801F3D68,
-                                   func_801F3D88};
-Callback D_801F5804[5] = {Area_WaitPressRight, func_801F3E8C, func_801F3F78, func_801F40C8, Area_ClearActor_801F41B0};
+GuestCallback g_AreaModeHandlers[24] = {GUEST_CELL(Area_BlackShipAmmoniteEnterMode1),
+                                        GUEST_CELL(func_801F2C78),
+                                        GUEST_CELL(Area_Row0AdvanceMode3),
+                                        GUEST_CELL(Area_Row0TestCaughtMode4),
+                                        GUEST_CELL(Area_Row0AdvanceMode5),
+                                        GUEST_CELL(Area_Row0TestCaughtMode6),
+                                        GUEST_CELL(Area_Row0AdvanceMode7),
+                                        GUEST_CELL(Area_Row0TestCaughtMode8),
+                                        GUEST_CELL(Area_Row0AdvanceMode9),
+                                        GUEST_CELL(Area_Row0TestCaughtMode10),
+                                        GUEST_CELL(Area_Row0AdvanceMode11),
+                                        GUEST_CELL(Area_Row0TestCaughtMode12),
+                                        GUEST_CELL(Area_ChaserRestart),
+                                        GUEST_CELL(Area_BlackShipAmmoniteRow0StepDownToMode14),
+                                        GUEST_CELL(Area_Row0HoldThenMode15),
+                                        GUEST_CELL(Area_BlackShipAmmoniteRow0StepUpToMode16),
+                                        GUEST_CELL(Area_Row0HoldThenMode17),
+                                        GUEST_CELL(Area_BlackShipAmmoniteRow0StepDownToMode18),
+                                        GUEST_CELL(Area_Row0CountSteps),
+                                        GUEST_CELL(Area_DoNothing),
+                                        GUEST_CELL(Area_ChaserRetry),
+                                        GUEST_CELL(Area_ClearActor),
+                                        GUEST_CELL(func_801F3440),
+                                        GUEST_CELL(func_801F34DC)};
+GuestCallback D_801F57A4[24]         = {GUEST_CELL(Area_BlackShipAmmoniteRow1EnterMode1),
+                                        GUEST_CELL(Area_StepSceneModes_801F35D4),
+                                        GUEST_CELL(Area_Row1AdvanceMode3),
+                                        GUEST_CELL(Area_Row1TestCaughtMode4),
+                                        GUEST_CELL(Area_Row1AdvanceMode5),
+                                        GUEST_CELL(Area_Row1TestCaughtMode6),
+                                        GUEST_CELL(Area_Row1AdvanceMode7),
+                                        GUEST_CELL(Area_Row1TestCaughtMode8),
+                                        GUEST_CELL(Area_Row1AdvanceMode9),
+                                        GUEST_CELL(Area_Row1TestCaughtMode10),
+                                        GUEST_CELL(Area_Row1AdvanceMode11),
+                                        GUEST_CELL(Area_Row1TestCaughtMode12),
+                                        GUEST_CELL(Area_ClearMode),
+                                        GUEST_CELL(Area_BlackShipAmmoniteRow1StepDownToMode14),
+                                        GUEST_CELL(Area_Row1HoldThenMode15),
+                                        GUEST_CELL(Area_BlackShipAmmoniteRow1StepUpToMode16),
+                                        GUEST_CELL(Area_Row1HoldThenMode17),
+                                        GUEST_CELL(Area_BlackShipAmmoniteRow1StepDownToMode18),
+                                        GUEST_CELL(Area_Row1CountSteps),
+                                        GUEST_CELL(Area_DoNothing_801F3D38),
+                                        GUEST_CELL(Area_DoNothing_801F3D40),
+                                        GUEST_CELL(Area_ClearActor_801F3D48),
+                                        GUEST_CELL(Area_ClearActor_801F3D68),
+                                        GUEST_CELL(func_801F3D88)};
+GuestCallback D_801F5804[5] = {GUEST_CELL(Area_WaitPressRight), GUEST_CELL(func_801F3E8C), GUEST_CELL(func_801F3F78),
+                               GUEST_CELL(func_801F40C8), GUEST_CELL(Area_ClearActor_801F41B0)};
 
 s32 D_801F5818 = 0;
 
-Callback D_801F581C[3] = {Area_QuadEmitterInit, Area_QuadEmitterRun, Area_QuadEmitterEnd};
-Callback D_801F5828[4] = {Area_ZubloRingStart, Area_ZubloRingGrow, Area_ZubloRingFade, Area_ClearActor_801F453C};
-Callback D_801F5838[4] = {Area_BlackShipAmmoniteSeedVelocity, Area_TurnSpinEffect, Area_ClearActor_801F46AC,
-                          Area_ClearActor_801F46CC};
+GuestCallback D_801F581C[3] = {GUEST_CELL(Area_QuadEmitterInit), GUEST_CELL(Area_QuadEmitterRun),
+                               GUEST_CELL(Area_QuadEmitterEnd)};
+GuestCallback D_801F5828[4] = {GUEST_CELL(Area_ZubloRingStart), GUEST_CELL(Area_ZubloRingGrow),
+                               GUEST_CELL(Area_ZubloRingFade), GUEST_CELL(Area_ClearActor_801F453C)};
+GuestCallback D_801F5838[4] = {GUEST_CELL(Area_BlackShipAmmoniteSeedVelocity), GUEST_CELL(Area_TurnSpinEffect),
+                               GUEST_CELL(Area_ClearActor_801F46AC), GUEST_CELL(Area_ClearActor_801F46CC)};

@@ -12,11 +12,11 @@
 #define AREA_SPIN_FADE       0x40
 
 /* D_801D3954 */
-extern Callback g_Scenario15DissolveModes[];
+extern GuestCallback g_Scenario15DissolveModes[];
 /* D_801D396C */
-extern Callback g_Scenario15RingModes[];
+extern GuestCallback g_Scenario15RingModes[];
 /* D_801D397C */
-extern Callback g_Scenario15ReformModes[];
+extern GuestCallback g_Scenario15ReformModes[];
 
 /* One of the sixteen effect slots at D_801D39A8. */
 #define EFFECT_SLOT_COUNT 16

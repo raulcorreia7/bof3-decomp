@@ -14,9 +14,9 @@
 FAKE_ALIAS_DECL(u8 D_80144EC8[]);
 /* D_801FE894 */
 /* D_801FE8D0 */
-extern Callback g_SceneBillboardModes[];
+extern GuestCallback g_SceneBillboardModes[];
 /* D_801FE8E4 */
-extern Callback g_SceneSweepTrailSteps[];
+extern GuestCallback g_SceneSweepTrailSteps[];
 
 /* A billboard row of the sprite work table: the world point it stands on, its shade and its size word. */
 typedef struct Scena08Billboard {
@@ -41,28 +41,28 @@ ASSERT_SIZE(Scena08Billboard, 0x28);
 extern void (*g_SceneAdultSparkSteps[])(FallingSpark* spark);
 
 /* D_801FE908 */
-extern Callback g_SceneVignetteModes[];
+extern GuestCallback g_SceneVignetteModes[];
 /* D_801FE910 */
-extern Callback g_SceneShadowLeapModes[];
+extern GuestCallback g_SceneShadowLeapModes[];
 
 /* D_801FE938 */
-extern Callback g_SceneSlashLineModes[];
+extern GuestCallback g_SceneSlashLineModes[];
 /* D_801FE9A0 */
-extern u8       g_SceneReunionRecords[];
+extern u8            g_SceneReunionRecords[];
 /* D_801FE9C0 */
 /* D_801FE9EC */
-extern u16      g_SceneRippleWaves[];
+extern u16           g_SceneRippleWaves[];
 /* D_801FEA6C */
-extern u8       g_SceneActiveCamSlot;
+extern u8            g_SceneActiveCamSlot;
 /* D_801FEA70 */
-extern u8       g_SceneSavedFacing;
+extern u8            g_SceneSavedFacing;
 /* D_801FEA74 */
-extern s32      g_SceneSavedPosX;
+extern s32           g_SceneSavedPosX;
 /* D_801FEA78 */
-extern s32      g_SceneSavedPosY;
+extern s32           g_SceneSavedPosY;
 /* The party battle order the transition restores when it ends. */
 /* D_801FEA7C */
-extern u8       g_SceneReunionOrder[2];
+extern u8            g_SceneReunionOrder[2];
 
 /* func_801F8D98 */
 void Area_TrailUpdate(Trail* trail);
@@ -193,8 +193,8 @@ void                    Scene_RunActorStep(void);
 void                    Scene_RunFrame(void);
 extern ScenarioHandlers g_Scenario08Handlers;
 /* D_801FE9CC */
-extern Callback         g_Scenario08RunHandlers[];
+extern GuestCallback    g_Scenario08RunHandlers[];
 /* D_801FE9E8 */
-extern Callback         g_Scenario08DispatchHandlers[];
+extern GuestCallback    g_Scenario08DispatchHandlers[];
 
 #endif

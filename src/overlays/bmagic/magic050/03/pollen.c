@@ -1,7 +1,7 @@
 /* magic050: one source file; the bytes show no boundary inside this image. */
 #include "magic050_03.h"
 
-static Callback s_BMagicPollenMoteStepHandlers[];
+static GuestCallback s_BMagicPollenMoteStepHandlers[];
 
 /* func_801EEC10 */
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
@@ -84,7 +84,7 @@ static void BMagic_PollenMoteDrawSparks(void);
 
 /* func_801EEF4C */
 MATCH void BMagic_PollenMoteUpdate(void) {
-    SYS_DISPATCH_BYTE(s_BMagicPollenMoteStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(s_BMagicPollenMoteStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.step != 0 && SELF(PartyMember)->header.flags != 0) {
         Battle_ProjectRange();
         BMagic_PollenMoteDrawFan();
@@ -249,5 +249,5 @@ MATCH static void BMagic_PollenMoteDrawSparks(void) {
 }
 
 /* D_801EFAF0 */
-static Callback s_BMagicPollenMoteStepHandlers[3] = {BMagic_PollenMoteStart, Effect_CountUpTimerByTwoAndStep,
-                                                     BMagic_PollenMoteFade};
+static GuestCallback s_BMagicPollenMoteStepHandlers[3] = {
+    GUEST_CELL(BMagic_PollenMoteStart), GUEST_CELL(Effect_CountUpTimerByTwoAndStep), GUEST_CELL(BMagic_PollenMoteFade)};

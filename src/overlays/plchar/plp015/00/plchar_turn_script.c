@@ -4,7 +4,7 @@
 
 /* func_801CE404 */
 MATCH void PlChar_UpdateRyuRouteMode(void) {
-    g_PlCharRyuRouteModeStepHandlers[SELF(Actor)->header.step]();
+    CALL_GUEST(g_PlCharRyuRouteModeStepHandlers[SELF(Actor)->header.step])();
 }
 
 /* Shared code, placed here for link order. */
@@ -12,7 +12,7 @@ MATCH void PlChar_UpdateRyuRouteMode(void) {
 
 /* func_801CE72C */
 MATCH void PlChar_RunWalkInteractMode(void) {
-    SYS_DISPATCH_TASK(g_PlCharWalkInteractStepHandlers, step, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_PlCharWalkInteractStepHandlers, step, g_Self);
 }
 
 #include "overlays/plchar/shared/PlChar_StartFacingInteract.inc.c"

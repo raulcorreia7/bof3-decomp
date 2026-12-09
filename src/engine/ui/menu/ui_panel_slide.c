@@ -5,7 +5,7 @@
 /* Runs the option panel step of its state, then draws it. */
 /* func_801996A8 */
 MATCH void UI_PanelUpdateOption(void) {
-    g_MenuOptionStepHandlers[g_UIPanelCurrent->state]();
+    CALL_GUEST(g_MenuOptionStepHandlers[g_UIPanelCurrent->state])();
     func_801D7AD0(g_UIPanelCurrent);
 }
 
@@ -30,7 +30,7 @@ MATCH void UI_PanelSlideLeft(void) {
 MATCH void UI_PanelUpdateAction(void) {
     MenuPanelTask* task;
 
-    g_MenuActionStepHandlers[((MenuPanelTask*)g_UIPanelCurrent)->state]();
+    CALL_GUEST(g_MenuActionStepHandlers[((MenuPanelTask*)g_UIPanelCurrent)->state])();
     task = (MenuPanelTask*)g_UIPanelCurrent;
     func_801D5634(7, task->pos.vx, task->pos.vy, (u8*)task->item_table, task->flags, task);
 }
@@ -55,7 +55,7 @@ MATCH void UI_PanelUpdateTask(void) {
     s16 message_id;
     u8* color;
 
-    g_UIPanelTaskStepHandlers[g_UIPanelCurrent->state]();
+    CALL_GUEST(g_UIPanelTaskStepHandlers[g_UIPanelCurrent->state])();
     func_801D50E8(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, (s16)g_UIPanelCurrent->u.message.w, 0x13,
                   (s32)GAME_WINDOW_STYLE);
     message_id = g_UIPanelCurrent->u.message.id;

@@ -75,7 +75,8 @@ u8 g_AreaCameraScript0[12] = {232, 2, 161, 3, 13, 63, 0, 55, 0, 131, 239, 0};
 
 u8* g_AreaCameraScripts[1] = {g_AreaCameraScript0};
 
-Callback g_AreaAreaScripts[4] = {Area_StartChoice1, Area_StartChoice2, Area_StartChoice3, func_801F2D54};
+GuestCallback g_AreaAreaScripts[4] = {GUEST_CELL(Area_StartChoice1), GUEST_CELL(Area_StartChoice2),
+                                      GUEST_CELL(Area_StartChoice3), GUEST_CELL(func_801F2D54)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,

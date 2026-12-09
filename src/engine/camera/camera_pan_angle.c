@@ -3,7 +3,7 @@
 
 /* func_8019A8B4 */
 MATCH void Camera_PanAngleUpdate(void) {
-    g_CameraAnglePanModeHandlers[SELF(Actor)->header.mode]();
+    CALL_GUEST(g_CameraAnglePanModeHandlers[SELF(Actor)->header.mode])();
     g_AreaCameraRefreshCount = 2;
 }
 

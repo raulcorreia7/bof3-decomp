@@ -138,10 +138,11 @@ u8 g_AreaSetupChain3[12] = {208, 0, 255, 255, 208, 8, 128, 22, 255, 0, 0, 0};
 
 u8* g_AreaSetupLists[4] = {g_AreaSetupChain0, g_AreaSetupChain1, g_AreaSetupChain2, g_AreaSetupChain3};
 
-Callback g_AreaAreaScripts[2] = {Area_ClearCellCodes, Area_SetCellCodes};
+GuestCallback g_AreaAreaScripts[2] = {GUEST_CELL(Area_ClearCellCodes), GUEST_CELL(Area_SetCellCodes)};
 
-Callback g_AreaSteps[5] = {UI_MessageAnswerOpen, Area_AnswerMasterSubStep3, Area_AnswerMasterSubStep5,
-                           Area_AnswerMasterComeBackStronger, Area_AnswerMasterComeBackStronger_801F2CEC};
+GuestCallback g_AreaSteps[5] = {GUEST_CELL(UI_MessageAnswerOpen), GUEST_CELL(Area_AnswerMasterSubStep3),
+                                GUEST_CELL(Area_AnswerMasterSubStep5), GUEST_CELL(Area_AnswerMasterComeBackStronger),
+                                GUEST_CELL(Area_AnswerMasterComeBackStronger_801F2CEC)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

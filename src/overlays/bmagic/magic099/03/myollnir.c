@@ -1,10 +1,10 @@
 /* magic099: one source file; the bytes show no boundary inside this image. */
 #include "magic099_03.h"
 
-static void     BMagic_MyollnirDrawBand(s16 band_height, s16 radius, s16 jitter_mask);
-static Callback s_BMagicMyollnirBoltStepHandlers[4];
-static Callback s_BMagicMyollnirOrbStepHandlers[4];
-static Callback s_BMagicMyollnirRingStepHandlers[4];
+static void          BMagic_MyollnirDrawBand(s16 band_height, s16 radius, s16 jitter_mask);
+static GuestCallback s_BMagicMyollnirBoltStepHandlers[4];
+static GuestCallback s_BMagicMyollnirOrbStepHandlers[4];
+static GuestCallback s_BMagicMyollnirRingStepHandlers[4];
 
 #include "overlays/bmagic/shared/BMagic_UpdateTaskSteps.inc.c"
 
@@ -90,7 +90,7 @@ MATCH void BMagic_MyollnirEnd(void) {
 
 /* func_801EF264 */
 MATCH static void BMagic_MyollnirBoltUpdate(void) {
-    s_BMagicMyollnirBoltStepHandlers[SELF(PartyMember)->header.step]();
+    CALL_GUEST(s_BMagicMyollnirBoltStepHandlers[SELF(PartyMember)->header.step])();
     Battle_ProjectRange();
     if (SELF(PartyMember)->header.step != 0) {
         Effect_SetActorMatrixRolled();
@@ -143,7 +143,7 @@ MATCH static void BMagic_MyollnirOrbUpdate(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
-    s_BMagicMyollnirOrbStepHandlers[work->header.step]();
+    CALL_GUEST(s_BMagicMyollnirOrbStepHandlers[work->header.step])();
     Battle_ProjectRange();
     if (SELF(PartyMember)->header.flags != 0) {
         Effect_SetActorMatrixRolled();
@@ -344,7 +344,7 @@ MATCH static void BMagic_MyollnirDrawBand(s16 band_height, s16 radius, s16 jitte
 
 /* func_801F0008 */
 MATCH static void BMagic_MyollnirRingUpdate(void) {
-    s_BMagicMyollnirRingStepHandlers[SELF(PartyMember)->header.step]();
+    CALL_GUEST(s_BMagicMyollnirRingStepHandlers[SELF(PartyMember)->header.step])();
     Battle_ProjectRange();
     if (SELF(PartyMember)->header.step != 0) {
         Effect_SetActorMatrixRolled();
@@ -473,15 +473,18 @@ MATCH static void BMagic_MyollnirDrawFlash(void) {
 }
 
 /* D_801F0994 */
-Callback g_BMagicEffectModeHandlers[3] = {BMagic_MyollnirBoltUpdate, BMagic_MyollnirOrbUpdate,
-                                          BMagic_MyollnirRingUpdate};
+GuestCallback g_BMagicEffectModeHandlers[3] = {
+    GUEST_CELL(BMagic_MyollnirBoltUpdate), GUEST_CELL(BMagic_MyollnirOrbUpdate), GUEST_CELL(BMagic_MyollnirRingUpdate)};
 
 /* D_801F09A0 */
-static Callback s_BMagicMyollnirBoltStepHandlers[4] = {BMagic_MyollnirBoltStart, BMagic_MyollnirGrowHold, Effect_Wait,
-                                                       BMagic_MyollnirBoltEnd};
+static GuestCallback s_BMagicMyollnirBoltStepHandlers[4] = {
+    GUEST_CELL(BMagic_MyollnirBoltStart), GUEST_CELL(BMagic_MyollnirGrowHold), GUEST_CELL(Effect_Wait),
+    GUEST_CELL(BMagic_MyollnirBoltEnd)};
 /* D_801F09B0 */
-static Callback s_BMagicMyollnirOrbStepHandlers[4]  = {BMagic_MyollnirOrbStart, BMagic_MyollnirOrbWait,
-                                                       BMagic_MyollnirOrbCircle, BMagic_MyollnirOrbEnd};
+static GuestCallback s_BMagicMyollnirOrbStepHandlers[4] = {
+    GUEST_CELL(BMagic_MyollnirOrbStart), GUEST_CELL(BMagic_MyollnirOrbWait), GUEST_CELL(BMagic_MyollnirOrbCircle),
+    GUEST_CELL(BMagic_MyollnirOrbEnd)};
 /* D_801F09C0 */
-static Callback s_BMagicMyollnirRingStepHandlers[4] = {BMagic_MyollnirRingStart, BMagic_MyollnirRingGrow,
-                                                       BMagic_MyollnirRingCircle, BMagic_MyollnirRingEnd};
+static GuestCallback s_BMagicMyollnirRingStepHandlers[4] = {
+    GUEST_CELL(BMagic_MyollnirRingStart), GUEST_CELL(BMagic_MyollnirRingGrow), GUEST_CELL(BMagic_MyollnirRingCircle),
+    GUEST_CELL(BMagic_MyollnirRingEnd)};

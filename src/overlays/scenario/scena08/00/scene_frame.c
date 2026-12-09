@@ -229,7 +229,7 @@ MATCH static void Scene_DrawRedBillboard(Scena08Billboard* sprite) {
 
 /* func_801F7928 */
 MATCH static void Scene_UpdateActorMode_801F7928(void) {
-    SYS_DISPATCH_TASK(g_SceneBillboardModes, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_SceneBillboardModes, mode, g_Self);
 }
 
 /* func_801F796C */
@@ -271,7 +271,7 @@ MATCH void Scene_SparkEmitterRun(void) {
 
 /* func_801F7AD0 */
 MATCH void Scene_StepSweepTrail(void) {
-    SYS_DISPATCH_TASK(g_SceneSweepTrailSteps, step, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_SceneSweepTrailSteps, step, g_Self);
     Area_TrailUpdate(SCENA08_TRAIL);
     Area_TrailDraw(SCENA08_TRAIL);
 }
@@ -755,7 +755,7 @@ MATCH void Scene_SparkStepFly(FallingSpark* spark) {
 
 /* func_801F95D4 */
 MATCH static void Scene_UpdateActorMode_801F95D4(void) {
-    SYS_DISPATCH_TASK(g_SceneVignetteModes, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_SceneVignetteModes, mode, g_Self);
 }
 
 /* func_801F9618 */
@@ -813,7 +813,7 @@ MATCH static void Scene_DrawMineVignette(void) {
 
 /* func_801F986C */
 MATCH static void Scene_UpdateActorMode_801F986C(void) {
-    SYS_DISPATCH_TASK(g_SceneShadowLeapModes, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_SceneShadowLeapModes, mode, g_Self);
 }
 
 /* Stores 60 in timer and increments mode of the current task. */
@@ -943,7 +943,7 @@ MATCH void Scene_StepMikbaShadow(void) {
 
 /* func_801F9DBC */
 MATCH static void Scene_UpdateActorMode_801F9DBC(void) {
-    SYS_DISPATCH_TASK(g_SceneSlashLineModes, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_SceneSlashLineModes, mode, g_Self);
 }
 
 /* func_801F9E00 */
@@ -1225,7 +1225,7 @@ MATCH void Scene_ModeEnterArea(void) {
 
 /* func_801FAB5C */
 MATCH void Scene_ModeRun(void) {
-    SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.step);
+    SYS_DISPATCH_BYTE_CELL(g_SceneStateHandlers, g_ScenarioState.step);
 }
 
 /* func_801FAB98 */
@@ -1410,4 +1410,5 @@ MATCH void Scene_EnterDaunaMine(void) {
 }
 
 /* D_801FE964 */
-Callback g_SceneFrameHandlers[3] = {Scene_ModeStart, Scene_ModeEnterArea, Scene_ModeRun};
+GuestCallback g_SceneFrameHandlers[3] = {GUEST_CELL(Scene_ModeStart), GUEST_CELL(Scene_ModeEnterArea),
+                                         GUEST_CELL(Scene_ModeRun)};

@@ -18,9 +18,9 @@ extern BMagicTemptationModeHandlers g_BMagicTemptationModeHandlers;
 /* D_801F038C */
 extern RGBU8                        g_BMagicTemptationGlowColors[];
 /* D_801F0398 */
-extern Callback                     g_BMagicTemptationFlashStepHandlers[];
+extern GuestCallback                g_BMagicTemptationFlashStepHandlers[];
 /* D_801F03AC */
-extern Callback                     g_BMagicTemptationActorStepHandlers[];
+extern GuestCallback                g_BMagicTemptationActorStepHandlers[];
 /* D_801F03BC: the effect slot table BMagic_AllocEffect scans, and its row count. */
 extern BattleEffect                 g_BMagicTemptationActors[];
 #define BMAGIC_EFFECT_SLOTS g_BMagicTemptationActors

@@ -1,14 +1,15 @@
 #include "area048_13.h"
 
-u8       area048_13_payload[12] ALIGNED(4) = {0x00, 0x00, 0x80, 0x80, 0x00, 0x80, 0x80, 0x00, 0x00, 0x00, 0x00, 0x00};
+u8 area048_13_payload[12] ALIGNED(4) = {0x00, 0x00, 0x80, 0x80, 0x00, 0x80, 0x80, 0x00, 0x00, 0x00, 0x00, 0x00};
 /* D_801F4D68 */
-Callback g_AreaModeHandlers[4] ALIGNED(4)  = {(Callback)Area_BeamBarrierStart, (Callback)Area_BeamBarrierOneBeam,
-                                              (Callback)Area_BeamBarrierTwoBeams, (Callback)Area_ClearActor};
-u8       D_801F4D78[8] ALIGNED(4)          = {0x0D, 0x07, 0x11, 0x04, 0x15, 0x02, 0x80, 0x96};
-Callback D_801F4D80[5] ALIGNED(4)          = {(Callback)Area_DoorPairShut, (Callback)Area_DoorPairSwing,
-                                              (Callback)Area_DoorPairHold, (Callback)Area_DoorPairSlide,
-                                              (Callback)Area_DoorPairOpen};
-s8       D_801F4D94[16][4][3] ALIGNED(4)   = {
+GuestCallback g_AreaModeHandlers[4] ALIGNED(4) = {GUEST_CELL(Area_BeamBarrierStart),
+                                                  GUEST_CELL(Area_BeamBarrierOneBeam),
+                                                  GUEST_CELL(Area_BeamBarrierTwoBeams), GUEST_CELL(Area_ClearActor)};
+u8            D_801F4D78[8] ALIGNED(4)         = {0x0D, 0x07, 0x11, 0x04, 0x15, 0x02, 0x80, 0x96};
+GuestCallback D_801F4D80[5] ALIGNED(4)         = {GUEST_CELL(Area_DoorPairShut), GUEST_CELL(Area_DoorPairSwing),
+                                                  GUEST_CELL(Area_DoorPairHold), GUEST_CELL(Area_DoorPairSlide),
+                                                  GUEST_CELL(Area_DoorPairOpen)};
+s8            D_801F4D94[16][4][3] ALIGNED(4)  = {
     {{1, 0, 1},     {0, 0, 1},   {1, 0, 0},      {0, 0, 0}    },
     {{0, 1, 1},     {1, 1, 1},   {0, 1, 0},      {1, 1, 0}    },
     {{0, 0, 1},     {0, 1, 1},   {0, 0, 0},      {0, 1, 0}    },
@@ -26,10 +27,10 @@ s8       D_801F4D94[16][4][3] ALIGNED(4)   = {
     {{1, 0, -1},    {0, 3, 2},   {1, 2, 2},      {1, -2, -2}  },
     {{2, 0, -2},    {-1, 2, 1},  {-2, -1, 4},    {3, 0, 1}    }
 };
-Callback D_801F4E54[6] ALIGNED(4)   = {(Callback)Area_LightColumnStart,   (Callback)Area_LightColumnWaitLit,
-                                       (Callback)Area_LightColumnLightUp, (Callback)Area_LightColumnLit,
-                                       (Callback)Area_LightColumnDimOut,  (Callback)Area_LightColumnFlicker};
-u8       D_801F4E6C[812] ALIGNED(4) = {
+GuestCallback D_801F4E54[6] ALIGNED(4)   = {GUEST_CELL(Area_LightColumnStart),   GUEST_CELL(Area_LightColumnWaitLit),
+                                            GUEST_CELL(Area_LightColumnLightUp), GUEST_CELL(Area_LightColumnLit),
+                                            GUEST_CELL(Area_LightColumnDimOut),  GUEST_CELL(Area_LightColumnFlicker)};
+u8            D_801F4E6C[812] ALIGNED(4) = {
     0x01, 0x02, 0x03, 0x00, 0x01, 0x00, 0x00, 0x00, 0x04, 0x05, 0x06, 0x03, 0x66, 0x08, 0x00, 0x00, 0x14, 0x02, 0x00,
     0x00, 0x20, 0x64, 0x00, 0x00, 0x19, 0x20, 0x00, 0x00, 0x03, 0x19, 0x30, 0x00, 0x00, 0x47, 0x00, 0x2B, 0x01, 0x03,
     0x07, 0x00, 0x48, 0x2A, 0x30, 0x00, 0x00, 0x04, 0x00, 0x1A, 0x01, 0x03, 0x03, 0x00, 0x4F, 0x1D, 0x30, 0x00, 0x00,
@@ -329,15 +330,15 @@ AreaDefRow g_AreaDefRows[3] = {
     {{0x43, 0xFF, 0x00, 0x00}, (PanelPiece*)(D_801F5754 + 0x190)}
 };
 
-u8       D_801F6374[36] ALIGNED(4) = {0x00, 0x00, 0x40, 0x00, 0xBF, 0xFF, 0xC0, 0xFF, 0xE0, 0xFF, 0xBF, 0xFF,
-                                      0x40, 0x00, 0xE0, 0xFF, 0xBF, 0xFF, 0x50, 0x00, 0x20, 0x00, 0x50, 0xFF,
-                                      0xB0, 0xFF, 0x20, 0x00, 0x50, 0xFF, 0x00, 0x00, 0x50, 0x00, 0x50, 0xFF};
-Callback D_801F6398[7] ALIGNED(4)  = {(Callback)func_801F4790,       (Callback)Area_ToggleLightFlag,
-                                      (Callback)Area_LightCountBump, (Callback)Area_StartMoveDown,
-                                      (Callback)Area_StartMoveUp,    (Callback)Area_PoseByLightCount,
-                                      (Callback)Area_LightCountReset};
+u8            D_801F6374[36] ALIGNED(4) = {0x00, 0x00, 0x40, 0x00, 0xBF, 0xFF, 0xC0, 0xFF, 0xE0, 0xFF, 0xBF, 0xFF,
+                                           0x40, 0x00, 0xE0, 0xFF, 0xBF, 0xFF, 0x50, 0x00, 0x20, 0x00, 0x50, 0xFF,
+                                           0xB0, 0xFF, 0x20, 0x00, 0x50, 0xFF, 0x00, 0x00, 0x50, 0x00, 0x50, 0xFF};
+GuestCallback D_801F6398[7] ALIGNED(4)  = {GUEST_CELL(func_801F4790),       GUEST_CELL(Area_ToggleLightFlag),
+                                           GUEST_CELL(Area_LightCountBump), GUEST_CELL(Area_StartMoveDown),
+                                           GUEST_CELL(Area_StartMoveUp),    GUEST_CELL(Area_PoseByLightCount),
+                                           GUEST_CELL(Area_LightCountReset)};
 /* D_801F63B4 */
-AreaLoad g_AreaLoad                = {
+AreaLoad      g_AreaLoad                = {
     D_801F4E84 + 0xF8,
     NULL,
     g_AreaDefRows,

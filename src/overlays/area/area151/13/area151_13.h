@@ -20,22 +20,22 @@ extern u8          D_801F4D04[];
 
 /* Seed rows matched against g_GameEntryAreaId; column 0 is the seed, the
  * g_ScenarioState.scenario_id column is the message id. */
-extern u16      D_801F5338[7][16];
+extern u16           D_801F5338[7][16];
 /* The fish ids the pond keeper shows, ended by GAME_NONE, and the "Manillo"
  * item text at +0x7. */
-extern u8       D_801F5419[];
-extern u8       D_801F5420[];
+extern u8            D_801F5419[];
+extern u8            D_801F5420[];
 /* The request selector and the area request slot. */
-extern Callback D_801F542C[];
+extern GuestCallback D_801F542C[];
 /* The state handler tables the dispatchers index. */
 /* D_801F5440 */
-extern Callback g_AreaModeHandlers[];
+extern GuestCallback g_AreaModeHandlers[];
 /* D_801F5458 */
-extern Callback g_AreaSubStepHandlers[];
-extern Callback D_801F54D8[];
+extern GuestCallback g_AreaSubStepHandlers[];
+extern GuestCallback D_801F54D8[];
 /* D_801F54E4 */
 /* D_801F54F4 */
-extern Callback D_801F54FC[];
+extern GuestCallback D_801F54FC[];
 
 /* The work-mode steps the request wrapper runs. */
 

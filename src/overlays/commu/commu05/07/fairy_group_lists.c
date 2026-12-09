@@ -104,12 +104,13 @@ MATCH void Fairy_DrawReportFrame(u16 x, u16 y) {
 }
 
 /* D_801D1950 */
-Callback g_Commu05StepHandlers[3] = {Fairy_CountReportPages, Fairy_BrowseReport, Fairy_EndVillageReport};
-u8       D_801D195C[]             = "faeries";
-u8       D_801D1964[8]            = "faery";
-u8       D_801D196C[]             = "faeries";
-u8       D_801D1974[8]            = "faery";
-u16      D_801D197C[8][2]         = {
+GuestCallback g_Commu05StepHandlers[3] = {GUEST_CELL(Fairy_CountReportPages), GUEST_CELL(Fairy_BrowseReport),
+                                          GUEST_CELL(Fairy_EndVillageReport)};
+u8            D_801D195C[]             = "faeries";
+u8            D_801D1964[8]            = "faery";
+u8            D_801D196C[]             = "faeries";
+u8            D_801D1974[8]            = "faery";
+u16           D_801D197C[8][2]         = {
     {0x00D9, 0x0001},
     {0x00DA, 0x0001},
     {0x00DB, 0x0001},

@@ -24,22 +24,27 @@ MATCH static void func_801CF554(void) {
 /* func_801CF5A8 */
 
 /* D_801CF5EC */
-Callback g_PlCharTeepoRouteStepHandlers[3] = {PlChar_StartTurnTeepo, PlChar_RunStepScriptTeepo, Actor_EndRoute};
+GuestCallback g_PlCharTeepoRouteStepHandlers[3] = {GUEST_CELL(PlChar_StartTurnTeepo),
+                                                   GUEST_CELL(PlChar_RunStepScriptTeepo), GUEST_CELL(Actor_EndRoute)};
 
 /* D_801CF5F8 */
-Callback g_PlCharPersonalActionStepHandlers[2]    = {PlChar_RunPersonalActionSubMode, PlChar_RunFacingTurnSubMode};
+GuestCallback g_PlCharPersonalActionStepHandlers[2]    = {GUEST_CELL(PlChar_RunPersonalActionSubMode),
+                                                          GUEST_CELL(PlChar_RunFacingTurnSubMode)};
 /* D_801CF600 */
-Callback g_PlCharPersonalActionSubStepHandlers[5] = {func_801CE698, PlChar_RunPersonalAction,
-                                                     PlChar_AdvancePaletteScript, PlChar_StartFacingScript,
-                                                     PlChar_ClearSlotRefIfUnused};
+GuestCallback g_PlCharPersonalActionSubStepHandlers[5] = {
+    GUEST_CELL(func_801CE698), GUEST_CELL(PlChar_RunPersonalAction), GUEST_CELL(PlChar_AdvancePaletteScript),
+    GUEST_CELL(PlChar_StartFacingScript), GUEST_CELL(PlChar_ClearSlotRefIfUnused)};
 /* D_801CF614 */
-Callback g_PlCharFacingTurnSubStepHandlers[3]     = {func_801CEF54, PlChar_UpdateLinkedFacing,
-                                                     PlChar_ClearPanelModeIfUnused};
+GuestCallback g_PlCharFacingTurnSubStepHandlers[3] = {GUEST_CELL(func_801CEF54), GUEST_CELL(PlChar_UpdateLinkedFacing),
+                                                      GUEST_CELL(PlChar_ClearPanelModeIfUnused)};
 
 /* D_801CF620 */
-Callback g_PlCharReiRouteStepHandlers[3] = {PlChar_StartTurn, PlChar_RunStepScript, Actor_EndRoute};
+GuestCallback g_PlCharReiRouteStepHandlers[3] = {GUEST_CELL(PlChar_StartTurn), GUEST_CELL(PlChar_RunStepScript),
+                                                 GUEST_CELL(Actor_EndRoute)};
 
 /* D_801CF62C */
-Callback g_PlCharRouteModeHandlers[3]     = {PlChar_UpdateTeepoRouteMode, PlChar_UpdateReiRouteMode, func_801CF544};
+GuestCallback g_PlCharRouteModeHandlers[3]     = {GUEST_CELL(PlChar_UpdateTeepoRouteMode),
+                                                  GUEST_CELL(PlChar_UpdateReiRouteMode), GUEST_CELL(func_801CF544)};
 /* D_801CF638 */
-Callback g_PlCharCharacterModeHandlers[3] = {PlChar_RunPersonalActionMode, PlChar_ClearFieldMode, func_801CF554};
+GuestCallback g_PlCharCharacterModeHandlers[3] = {GUEST_CELL(PlChar_RunPersonalActionMode),
+                                                  GUEST_CELL(PlChar_ClearFieldMode), GUEST_CELL(func_801CF554)};

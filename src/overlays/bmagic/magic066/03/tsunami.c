@@ -1,7 +1,7 @@
 /* magic066: one source file; the bytes show no boundary inside this image. */
 #include "magic066_03.h"
 
-static Callback s_BMagicTsunamiWaveStepHandlers[];
+static GuestCallback s_BMagicTsunamiWaveStepHandlers[];
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
@@ -74,7 +74,7 @@ static void BMagic_TsunamiWaveDraw(void);
 
 /* func_801EEF00 */
 MATCH static void BMagic_TsunamiWaveUpdate(void) {
-    SYS_DISPATCH_BYTE(s_BMagicTsunamiWaveStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(s_BMagicTsunamiWaveStepHandlers, SELF(PartyMember)->header.step);
     if (g_BattleEffectBattler->param.timer != 0xFF) {
         BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_TsunamiWaveDraw);
     }
@@ -250,7 +250,7 @@ static void BMagic_TsunamiRingDrawQuads(void);
 
 /* func_801EF834 */
 MATCH static void BMagic_TsunamiRingsUpdate(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 7), step, g_Self);
+    SYS_DISPATCH_TASK_CELL((g_BMagicEffectModeHandlers + 7), step, g_Self);
 }
 
 /* func_801EF878 */
@@ -393,8 +393,9 @@ MATCH static void BMagic_TsunamiRingSetMatrix(void) {
 }
 
 /* D_801F0064 */
-Callback        g_BMagicEffectModeHandlers[2]      = {BMagic_TsunamiWaveUpdate, BMagic_TsunamiRingsUpdate};
+GuestCallback        g_BMagicEffectModeHandlers[2]      = {GUEST_CELL(BMagic_TsunamiWaveUpdate),
+                                                           GUEST_CELL(BMagic_TsunamiRingsUpdate)};
 /* D_801F006C */
-static Callback s_BMagicTsunamiWaveStepHandlers[5] = {BMagic_TsunamiWaveStart, BMagic_TsunamiWaveRise,
-                                                      BMagic_TsunamiWaveGrow, BMagic_TsunamiWaveShrink,
-                                                      BMagic_TsunamiWaveEnd};
+static GuestCallback s_BMagicTsunamiWaveStepHandlers[5] = {
+    GUEST_CELL(BMagic_TsunamiWaveStart), GUEST_CELL(BMagic_TsunamiWaveRise), GUEST_CELL(BMagic_TsunamiWaveGrow),
+    GUEST_CELL(BMagic_TsunamiWaveShrink), GUEST_CELL(BMagic_TsunamiWaveEnd)};

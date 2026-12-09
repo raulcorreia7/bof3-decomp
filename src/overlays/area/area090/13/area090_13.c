@@ -245,7 +245,7 @@ u8 g_AreaScript2[24] = {253, 95, 95, 95, 10, 0, 14, 1, 0, 0, 253, 14, 4, 0, 0, 2
 
 u8* g_AreaScripts[3] = {g_AreaScript0, g_AreaScript1, g_AreaScript2};
 
-Callback g_AreaSteps[1] = {func_801F2C04};
+GuestCallback g_AreaSteps[1] = {GUEST_CELL(func_801F2C04)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,

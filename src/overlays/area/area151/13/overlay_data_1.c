@@ -87,7 +87,7 @@ AreaDefRow g_AreaDefRows[1] = {
     {{0x20, 0x02, 0x00, 0x00}, (PanelPiece*)D_801F4DE8},
 };
 
-Callback g_AreaSteps[1] = {UI_MessageClearOnCancel};
+GuestCallback g_AreaSteps[1] = {GUEST_CELL(UI_MessageClearOnCancel)};
 
 /* D_801F52F4 */
 AreaLoad g_AreaLoad = {

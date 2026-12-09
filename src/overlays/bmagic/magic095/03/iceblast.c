@@ -1,7 +1,7 @@
 /* magic095: one source file; the bytes show no boundary inside this image. */
 #include "magic095_03.h"
 
-static Callback s_BMagicIceblastShardModeHandlers[];
+static GuestCallback s_BMagicIceblastShardModeHandlers[];
 
 static void BMagic_IceblastDrawDisc(void);
 static void BMagic_IceblastDrawSpires(void);
@@ -344,7 +344,7 @@ MATCH static void BMagic_IceblastDrawDisc(void) {
 /* func_801F0018 */
 MATCH void BMagic_IceblastShardUpdate(void) {
     Effect_SetActorMatrix();
-    s_BMagicIceblastShardModeHandlers[SELF(PartyMember)->header.mode]();
+    CALL_GUEST(s_BMagicIceblastShardModeHandlers[SELF(PartyMember)->header.mode])();
     PopMatrix();
 }
 
@@ -446,7 +446,8 @@ MATCH static void BMagic_IceblastIceShardDraw(void) {
 }
 
 /* D_801F0654 */
-static Callback s_BMagicIceblastShardModeHandlers[2] = {BMagic_IceblastShardWait, BMagic_IceblastIceShardRun};
+static GuestCallback s_BMagicIceblastShardModeHandlers[2] = {GUEST_CELL(BMagic_IceblastShardWait),
+                                                             GUEST_CELL(BMagic_IceblastIceShardRun)};
 
 /* D_801F065C */
 s8 g_BMagicIceblastVertexJitter[60] = {0};

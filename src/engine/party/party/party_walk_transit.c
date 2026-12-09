@@ -6,7 +6,7 @@
 /* func_801B8234 */
 MATCH void Party_WalkTransitUpdate(void) {
     g_Game.current->u.field.mode.unsigned_value = 2;
-    g_PartyWalkTransitStepHandlers[SELF(Actor)->vars[0]]();
+    CALL_GUEST(g_PartyWalkTransitStepHandlers[SELF(Actor)->vars[0]])();
 }
 
 /* func_801B828C */

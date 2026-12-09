@@ -12,7 +12,7 @@ static void Scene_Scenario15EllipseDraw(s16 half_width, s16 half_height, u8 shad
 
 /* func_801D0C04 */
 MATCH static void Scene_Scenario15GlowUpdate(void) {
-    g_SceneEntityDispatch[SELF(Actor)->header.mode]();
+    CALL_GUEST(g_SceneEntityDispatch[SELF(Actor)->header.mode])();
     if (SELF(Actor)->header.mode != 0) {
         Scene_Scenario15GlowDraw(&SELF(Actor)->pos, (s16)SELF(Actor)->vel.x, 7);
     }
@@ -101,7 +101,7 @@ MATCH void Scene_Scenario15ScanDrain(void) {
 
 /* func_801D0EF8 */
 MATCH static void Scene_Scenario15EllipseUpdate(void) {
-    SYS_DISPATCH_TASK(g_SceneScenario15EllipseModeHandlers, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_SceneScenario15EllipseModeHandlers, mode, g_Self);
     if (SELF(Actor)->header.mode != 0) {
         Scene_Scenario15EllipseDraw((s16)SELF(Actor)->screen_x, SELF(Actor)->screen_y, 0x80);
     }
@@ -268,13 +268,16 @@ MATCH static void Scene_Scenario15EllipseDraw(s16 half_width, s16 half_height, u
 #include "overlays/scenario/shared/Scene_DrawRedGradient.inc.c"
 
 /* D_801D1B1C */
-Callback g_SceneEntityDispatch[4] = {Scene_Scenario15GlowStart, Scene_Scenario15GlowGrow, Scene_Scenario15GlowHold,
-                                     Scene_Scenario15GlowShrink};
+GuestCallback g_SceneEntityDispatch[4] = {GUEST_CELL(Scene_Scenario15GlowStart), GUEST_CELL(Scene_Scenario15GlowGrow),
+                                          GUEST_CELL(Scene_Scenario15GlowHold), GUEST_CELL(Scene_Scenario15GlowShrink)};
 /* D_801D1B2C */
-Callback g_SceneScenario15ScanModeHandlers[3] = {Scene_EndScan, Scene_Scenario15ScanSpawn, Scene_Scenario15ScanDrain};
+GuestCallback g_SceneScenario15ScanModeHandlers[3] = {GUEST_CELL(Scene_EndScan), GUEST_CELL(Scene_Scenario15ScanSpawn),
+                                                      GUEST_CELL(Scene_Scenario15ScanDrain)};
 /* D_801D1B38 */
-Callback g_SceneScenario15EllipseModeHandlers[4]     = {Scene_Scenario15EllipseStart, Scene_Scenario15EllipseGrow,
-                                                        Scene_Scenario15EllipseHold, Scene_Scenario15EllipseShrink};
+GuestCallback g_SceneScenario15EllipseModeHandlers[4] = {
+    GUEST_CELL(Scene_Scenario15EllipseStart), GUEST_CELL(Scene_Scenario15EllipseGrow),
+    GUEST_CELL(Scene_Scenario15EllipseHold), GUEST_CELL(Scene_Scenario15EllipseShrink)};
 /* D_801D1B48 */
-Callback g_SceneScenario15RedGradientModeHandlers[3] = {
-    Scene_Scenario15RedGradientStart, Scene_Scenario15RedGradientFadeIn, Scene_Scenario15RedGradientFadeOut};
+GuestCallback g_SceneScenario15RedGradientModeHandlers[3] = {GUEST_CELL(Scene_Scenario15RedGradientStart),
+                                                             GUEST_CELL(Scene_Scenario15RedGradientFadeIn),
+                                                             GUEST_CELL(Scene_Scenario15RedGradientFadeOut)};

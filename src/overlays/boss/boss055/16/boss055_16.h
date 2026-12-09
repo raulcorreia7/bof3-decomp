@@ -23,20 +23,20 @@ extern Boss055ScriptIds D_800C181C;
 extern Boss055ScriptIds D_800C1828;
 extern Boss055ScriptIds D_800C1834;
 extern Boss055ScriptIds D_800C1840;
-extern Callback         D_800C184C[];
+extern GuestCallback    D_800C184C[];
 extern Boss055ScriptIds D_800C1858;
 extern Pos2             D_800C34D4[];
 extern u8               D_800C34F0[];
 extern u16              D_800C34FC[];
 extern u8*              D_800C352C[];
 /* D_800C35A4 */
-extern Callback         g_BossStrikeSubStepHandlers[];
-extern Callback         D_800C35AC[];
-extern Callback         D_800C35B4[];
-extern Callback         D_800C35CC[];
-extern Callback         D_800C35D8[];
+extern GuestCallback    g_BossStrikeSubStepHandlers[];
+extern GuestCallback    D_800C35AC[];
+extern GuestCallback    D_800C35B4[];
+extern GuestCallback    D_800C35CC[];
+extern GuestCallback    D_800C35D8[];
 /* D_800C35F8 */
-extern Callback         g_BossEffectModeHandlers[];
+extern GuestCallback    g_BossEffectModeHandlers[];
 /* D_801EB630 */
 
 u8 Battle_IsEnemyBlocked(void);

@@ -1,8 +1,8 @@
 /* magic059: one source file; the bytes show no boundary inside this image. */
 #include "magic059_03.h"
 
-static void     BMagic_TornadoStart(void);
-static Callback s_BMagicTornadoMoteTaskStepHandlers[];
+static void          BMagic_TornadoStart(void);
+static GuestCallback s_BMagicTornadoMoteTaskStepHandlers[];
 
 /* func_801EF118 */
 static void BMagic_TornadoOrbitWait(void);
@@ -127,7 +127,7 @@ MATCH static void BMagic_TornadoOrbitWait(void) {
 
 /* func_801EF224 */
 MATCH static void BMagic_TornadoFunnelUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicTornadoFunnelStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(g_BMagicTornadoFunnelStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         BMagic_TornadoFunnelMatrix();
         BMagic_TornadoFunnelDrawBand(-SELF(PartyMember)->arg.count & 0x3F, 0x20);
@@ -311,14 +311,14 @@ MATCH static void BMagic_TornadoFunnelDrawBand(s32 phase, s32 radius) {
 
 /* func_801EFE48 */
 MATCH static void BMagic_TornadoSlotUpdate(void) {
-    SYS_DISPATCH_TASK(g_BMagicEffectModeHandlers + 5, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_BMagicEffectModeHandlers + 5, mode, g_Self);
 }
 
 /* func_801EFE8C */
 MATCH static void BMagic_TornadoMoteTask(void) {
     s16* angle;
 
-    SYS_DISPATCH_BYTE(s_BMagicTornadoMoteTaskStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(s_BMagicTornadoMoteTaskStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         angle                        = &g_ScratchPad.cells.halves[7];
         *angle                       = ((SELF(PartyMember)->arg.count * 3) & 0x3F) << 6;
@@ -443,16 +443,17 @@ MATCH static void BMagic_TornadoMeanZ(void) {
 u32 g_BMagicTornadoFacingPhases[4] = {128, 64, 0, 192};
 
 /* D_801F066C */
-Callback g_BMagicEffectModeHandlers[1] = {BMagic_TornadoFunnelUpdate};
+GuestCallback g_BMagicEffectModeHandlers[1] = {GUEST_CELL(BMagic_TornadoFunnelUpdate)};
 
 /* D_801F0670 */
-Callback g_BMagicTornadoFunnelStepHandlers[5] = {BMagic_TornadoFunnelStart, BMagic_TornadoFunnelGrow,
-                                                 BMagic_TornadoHold_801EF570, Effect_CountDownTimer,
-                                                 BMagic_TornadoMoteTask};
+GuestCallback g_BMagicTornadoFunnelStepHandlers[5] = {
+    GUEST_CELL(BMagic_TornadoFunnelStart), GUEST_CELL(BMagic_TornadoFunnelGrow),
+    GUEST_CELL(BMagic_TornadoHold_801EF570), GUEST_CELL(Effect_CountDownTimer), GUEST_CELL(BMagic_TornadoMoteTask)};
 
 /* D_801F0684 */
-static Callback s_BMagicTornadoMoteTaskStepHandlers[4] = {BMagic_TornadoMoteStart, BMagic_TornadoMoteRise,
-                                                          BMagic_TornadoHold, BMagic_TornadoMoteFade};
+static GuestCallback s_BMagicTornadoMoteTaskStepHandlers[4] = {
+    GUEST_CELL(BMagic_TornadoMoteStart), GUEST_CELL(BMagic_TornadoMoteRise), GUEST_CELL(BMagic_TornadoHold),
+    GUEST_CELL(BMagic_TornadoMoteFade)};
 
 /* D_801F0694 */
 BattleEffect g_BMagicTornadoEffects[24] = {0};

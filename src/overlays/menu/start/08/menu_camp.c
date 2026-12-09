@@ -3,7 +3,7 @@
 
 /* func_801E3E88 */
 MATCH void Menu_UpdateCampStep(void) {
-    g_MenuCampStepHandlers[g_GameEntrySubstate]();
+    CALL_GUEST(g_MenuCampStepHandlers[g_GameEntrySubstate])();
 }
 
 /* func_801E3EC4 */
@@ -44,7 +44,7 @@ MATCH void Menu_CampInit(void) {
 
 /* func_801E4024 */
 MATCH void Menu_UpdateCampChoice(void) {
-    SYS_DISPATCH_BYTE(g_MenuCampChoiceStepHandlers, g_MenuCampStep);
+    SYS_DISPATCH_BYTE_CELL(g_MenuCampChoiceStepHandlers, g_MenuCampStep);
 }
 
 /* func_801E4060 */
@@ -180,6 +180,6 @@ MATCH void Menu_CampChoiceEnd(void) {
 
 /* func_801E462C */
 MATCH void Menu_UpdateCamp(void) {
-    D_801ED138[g_MenuCampStep]();
+    CALL_GUEST(D_801ED138[g_MenuCampStep])();
     Area_SceneDraw();
 }

@@ -24,10 +24,16 @@ static void Area_ClearMessage_801F41EC(void);
 
 /* Dispatch handlers, indexed by the scratch dispatch byte. */
 /* D_801F4200 */
-static Callback g_AreaModeHandlers[9] = {
-    Area_DebrisStart,      Area_DebrisGlow,         Area_DebrisBurst,
-    Area_DebrisHideLeader, Area_ClearActor,         Area_ExpandSpriteStep,
-    Area_DriftSpriteStep,  Area_AdvanceSpriteStage, Area_AdvanceSpriteStage_801F32F4,
+static GuestCallback g_AreaModeHandlers[9] = {
+    GUEST_CELL(Area_DebrisStart),
+    GUEST_CELL(Area_DebrisGlow),
+    GUEST_CELL(Area_DebrisBurst),
+    GUEST_CELL(Area_DebrisHideLeader),
+    GUEST_CELL(Area_ClearActor),
+    GUEST_CELL(Area_ExpandSpriteStep),
+    GUEST_CELL(Area_DriftSpriteStep),
+    GUEST_CELL(Area_AdvanceSpriteStage),
+    GUEST_CELL(Area_AdvanceSpriteStage_801F32F4),
 };
 
 /* Variable-length script records; no reader names a field, so the block stays a byte array. */
@@ -507,9 +513,9 @@ static u8 g_AreaRoutePoints[56] = {0x00, 0x01, 0x80, 0xFF, 0xF0, 0xFF, 0xB8, 0x0
                                    0xF0, 0xFF, 0x45, 0xFF, 0x45, 0xFF, 0xF0, 0xFF, 0x00, 0xFF, 0x80, 0xFF, 0xF0, 0xFF,
                                    0x00, 0xFF, 0x00, 0x00, 0xF8, 0xFF, 0x00, 0xFF, 0x80, 0x00, 0x00, 0x00, 0x00, 0x00};
 /* D_801F5AB4 */
-static Callback g_AreaSteps[2]  = {Area_ClearMessage, Area_ClearMessage_801F41EC};
+static GuestCallback g_AreaSteps[2] = {GUEST_CELL(Area_ClearMessage), GUEST_CELL(Area_ClearMessage_801F41EC)};
 /* D_801F5ABC */
-AreaLoad        g_AreaLoad      = {
+AreaLoad             g_AreaLoad     = {
     g_AreaSetupStream,
     NULL,
     g_AreaDefRows,
@@ -538,7 +544,7 @@ static volatile AreaSprite* s_AreaCurrentShard = 0;
 
 /* func_801F2C14 */
 MATCH static void Area_RunMode(void) {
-    SYS_DISPATCH_BYTE(g_AreaModeHandlers, WORLD00_AREA024_SCRATCH_PTR->header.mode);
+    SYS_DISPATCH_BYTE_CELL(g_AreaModeHandlers, WORLD00_AREA024_SCRATCH_PTR->header.mode);
 }
 
 /* func_801F2C58 */
@@ -629,7 +635,7 @@ MATCH static s32 Area_DebrisShardsDraw(void) {
 
     do {
         if (s_AreaCurrentShard->flags != 0u) {
-            g_AreaShardStepHandlers[s_AreaCurrentShard->stage]();
+            CALL_GUEST(g_AreaShardStepHandlers[s_AreaCurrentShard->stage])();
             Area_DebrisDrawShard((AreaSprite*)s_AreaCurrentShard);
             result = 1;
         }

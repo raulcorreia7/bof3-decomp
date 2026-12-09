@@ -38,7 +38,7 @@ void func_800B0118(void);
 extern u8 D_801EB66E[];
 
 /* D_801F0CC4 */
-extern Callback BMagic_StepHandlers[];
+extern GuestCallback BMagic_StepHandlers[];
 
 void BMagic_WhelpBreathInit(void);
 void BMagic_WhelpBreathWaitGrown(void);

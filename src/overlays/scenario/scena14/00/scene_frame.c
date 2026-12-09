@@ -4,7 +4,7 @@
 
 /* func_801F6FD8 */
 MATCH void Scene_RunFrame(void) {
-    SYS_DISPATCH_BYTE(g_SceneFrameHandlers, SCENARIO_MODE);
+    SYS_DISPATCH_BYTE_CELL(g_SceneFrameHandlers, SCENARIO_MODE);
 }
 
 /* func_801F7014 */
@@ -221,7 +221,7 @@ MATCH bool Scene_SpawnActor(u8 type, s16 angle_x, s16 angle_y, s16 angle_z, u8 l
 
 /* func_801F7B5C */
 MATCH void Scene_ModeRun(void) {
-    SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.step);
+    SYS_DISPATCH_BYTE_CELL(g_SceneStateHandlers, g_ScenarioState.step);
 }
 
 /* func_801F7B98 */
@@ -604,12 +604,15 @@ MATCH static void Scene_BeginManmoFight(void) {
 }
 
 /* D_801FC418 */
-Callback g_SceneFrameHandlers[3] = {Scene_ModeStart, Scene_ModeEnterArea, Scene_ModeRun};
+GuestCallback g_SceneFrameHandlers[3] = {GUEST_CELL(Scene_ModeStart), GUEST_CELL(Scene_ModeEnterArea),
+                                         GUEST_CELL(Scene_ModeRun)};
 
 /* D_801FC424 */
-Callback g_SceneStateHandlers[10] = {
-    Scene_ModeIdle,        Scene_RunDesertGuide,   Scene_RunManmoFight, Scene_OasisRun, Scene_CaerXhanLiftRun,
-    Scene_RunMyriaStation, Scene_RunEdenFlashback, Scene_RunTeepoFight, Scene_ModeIdle, Scene_ModeIdle_801FB374};
+GuestCallback g_SceneStateHandlers[10] = {GUEST_CELL(Scene_ModeIdle),         GUEST_CELL(Scene_RunDesertGuide),
+                                          GUEST_CELL(Scene_RunManmoFight),    GUEST_CELL(Scene_OasisRun),
+                                          GUEST_CELL(Scene_CaerXhanLiftRun),  GUEST_CELL(Scene_RunMyriaStation),
+                                          GUEST_CELL(Scene_RunEdenFlashback), GUEST_CELL(Scene_RunTeepoFight),
+                                          GUEST_CELL(Scene_ModeIdle),         GUEST_CELL(Scene_ModeIdle_801FB374)};
 
 /* D_801FC44C */
 s8 g_SceneShakeOffsets[4] = {0, 1, 0, -1};

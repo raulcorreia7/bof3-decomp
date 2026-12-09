@@ -15,7 +15,7 @@ u8 g_BMagicFocusAuraRingColors[2][3] ALIGNED(4) = {
     {0x0C, 0x03, 0x03},
     {0x0C, 0x0C, 0x03}
 };
-u8       D_801F041C[8] ALIGNED(4)                 = {0x00, 0x0C, 0x03, 0x0F, 0x06, 0x12, 0x09, 0x15};
+u8            D_801F041C[8] ALIGNED(4)                 = {0x00, 0x0C, 0x03, 0x0F, 0x06, 0x12, 0x09, 0x15};
 /* D_801F0424 */
-Callback g_BMagicEffectModeHandlers[2] ALIGNED(4) = {(Callback)BMagic_FocusAuraUpdate,
-                                                     (Callback)BMagic_FocusMoteUpdate};
+GuestCallback g_BMagicEffectModeHandlers[2] ALIGNED(4) = {GUEST_CELL(BMagic_FocusAuraUpdate),
+                                                          GUEST_CELL(BMagic_FocusMoteUpdate)};

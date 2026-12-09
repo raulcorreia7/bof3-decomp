@@ -123,7 +123,7 @@ MATCH void BMagic_AccessionDrawBand(s16 band_height, s16 radius, u16 jitter_mask
 
 /* func_801F1C3C */
 MATCH static void BMagic_AccessionGlowUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicAccessionGlowStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(g_BMagicAccessionGlowStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Effect_SetActorMatrix_801F1DC0();
         BMagic_DrawGlowRingInner();
@@ -258,14 +258,16 @@ MATCH static void BMagic_DrawGlowRingOuter(void) {
 }
 
 /* D_801F24A4 */
-Callback g_BMagicEffectModeHandlers[5] = {BMagic_AccessionDomeUpdate, BMagic_AccessionRayUpdate,
-                                          BMagic_AccessionBandUpdate, BMagic_AccessionGlowUpdate,
-                                          BMagic_AccessionSequenceUpdate};
+GuestCallback g_BMagicEffectModeHandlers[5] = {
+    GUEST_CELL(BMagic_AccessionDomeUpdate), GUEST_CELL(BMagic_AccessionRayUpdate),
+    GUEST_CELL(BMagic_AccessionBandUpdate), GUEST_CELL(BMagic_AccessionGlowUpdate),
+    GUEST_CELL(BMagic_AccessionSequenceUpdate)};
 
 /* D_801F24B8 */
-Callback g_BMagicAccessionDomeStepHandlers[6] = {BMagic_AccessionDomeStart,     BMagic_AccessionDomeGrow,
-                                                 BMagic_AccessionDomeSpawnRays, Effect_StepOnZeroTick,
-                                                 BMagic_AccessionDomeDim,       BMagic_AccessionDomeEnd};
+GuestCallback g_BMagicAccessionDomeStepHandlers[6] = {
+    GUEST_CELL(BMagic_AccessionDomeStart),     GUEST_CELL(BMagic_AccessionDomeGrow),
+    GUEST_CELL(BMagic_AccessionDomeSpawnRays), GUEST_CELL(Effect_StepOnZeroTick),
+    GUEST_CELL(BMagic_AccessionDomeDim),       GUEST_CELL(BMagic_AccessionDomeEnd)};
 
 /* D_801F24D0 */
 u8 g_BMagicAccessionRayAngles[16][2] = {

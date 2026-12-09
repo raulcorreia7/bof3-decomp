@@ -6,7 +6,7 @@
 #include "overlays/bmagic/bmagic.h"
 
 /* D_801F0A2C */
-extern Callback         g_BMagicEvilEyeSparkStepHandlers[];
+extern GuestCallback    g_BMagicEvilEyeSparkStepHandlers[];
 /* D_801F0A38 */
 extern BMagicTrailPoint BMagic_Trail[][BMAGIC_TRAIL_LENGTH];
 

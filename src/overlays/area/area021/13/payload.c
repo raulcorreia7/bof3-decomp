@@ -119,8 +119,9 @@ AreaDefRow g_AreaDefRows[1] = {
     {{6, 0, 0, 0}, g_AreaDefTarget0}
 };
 
-Callback g_AreaSteps[5] = {Area_DoNothing, Area_AnswerPayZenny, UI_MessageAnswerSetFromAnswerMessages,
-                           Area_AnswerSellHerb, Area_AnswerSellHerb};
+GuestCallback g_AreaSteps[5] = {GUEST_CELL(Area_DoNothing), GUEST_CELL(Area_AnswerPayZenny),
+                                GUEST_CELL(UI_MessageAnswerSetFromAnswerMessages), GUEST_CELL(Area_AnswerSellHerb),
+                                GUEST_CELL(Area_AnswerSellHerb)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

@@ -24,12 +24,12 @@ static inline void Game_RunMapLoadHandshake(void) {
 
 /* func_80198234 */
 MATCH void Game_ShopUpdate(void) {
-    Callback* handlers;
-    u16       state;
+    GuestCallback* handlers;
+    u16            state;
 
-    handlers = (Callback*)g_GameShopStepHandlers;
+    handlers = g_GameShopStepHandlers;
     state    = g_GameEntrySubstate;
-    handlers[state]();
+    CALL_GUEST(handlers[state])();
 }
 
 /* func_80198270 */
@@ -92,12 +92,12 @@ MATCH void Game_ShopReturn(void) {
 
 /* func_801984AC */
 MATCH void Game_FishingUpdate(void) {
-    Callback* handlers;
-    u16       state;
+    GuestCallback* handlers;
+    u16            state;
 
-    handlers = (Callback*)g_GameFishingStepHandlers;
+    handlers = g_GameFishingStepHandlers;
     state    = g_GameEntrySubstate;
-    handlers[state]();
+    CALL_GUEST(handlers[state])();
 }
 
 /* func_801984E8 */
@@ -161,12 +161,12 @@ MATCH void Game_FishingReturn(void) {
 
 /* func_80198744 */
 MATCH void Game_AbilityMenuUpdate(void) {
-    Callback* handlers;
-    u16       state;
+    GuestCallback* handlers;
+    u16            state;
 
-    handlers = (Callback*)g_MenuAbilityOpen;
+    handlers = g_MenuAbilityOpen;
     state    = g_GameEntrySubstate;
-    handlers[state]();
+    CALL_GUEST(handlers[state])();
 }
 
 /* func_80198780 */
@@ -184,12 +184,12 @@ MATCH void Game_AbilityMenuReturn(void) {
 
 /* func_80198904 */
 MATCH void Game_ShisuUpdate(void) {
-    Callback* handlers;
-    u16       state;
+    GuestCallback* handlers;
+    u16            state;
 
-    handlers = (Callback*)g_GameShisuStepHandlers;
+    handlers = g_GameShisuStepHandlers;
     state    = g_GameEntrySubstate;
-    handlers[state]();
+    CALL_GUEST(handlers[state])();
 }
 
 /* func_80198940 */

@@ -167,7 +167,7 @@ static void BMagic_TemptationDrawGlow(s32 x, s32 y, s32 radius, s32 color);
 /* func_801EF31C */
 MATCH void BMagic_TemptationFlashUpdate(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
-    SYS_DISPATCH_BYTE(g_BMagicTemptationFlashStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(g_BMagicTemptationFlashStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         BMagic_TemptationDrawFlash();
         BMagic_TemptationDrawGlow(0x30, 0x10, 0x52, 0);
@@ -295,7 +295,7 @@ MATCH static void BMagic_TemptationDrawFlash(void) {
 
 /* func_801EFE0C */
 MATCH static void BMagic_TemptationSlotUpdate(void) {
-    SYS_DISPATCH_TASK(g_BMagicTemptationActorStepHandlers, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_BMagicTemptationActorStepHandlers, mode, g_Self);
 }
 
 /* func_801EFE50 */

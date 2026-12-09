@@ -1,9 +1,9 @@
 /* magic092: code that recurs in other battle magic overlays. */
 #include "magic092_03.h"
 
-static Callback s_BMagicFireblastSlotModeHandlers[];
-static Callback s_BMagicFireblastFlameStepHandlers[];
-static Callback s_BMagicFireblastGlowStepHandlers[];
+static GuestCallback s_BMagicFireblastSlotModeHandlers[];
+static GuestCallback s_BMagicFireblastFlameStepHandlers[];
+static GuestCallback s_BMagicFireblastGlowStepHandlers[];
 
 static void Effect_DrawFlameColumn(void);
 static void BMagic_FireblastDrawGlow(void);
@@ -51,7 +51,7 @@ MATCH void BMagic_FireblastDrawShadow(void) {
 
 /* func_801EF7FC */
 MATCH void BMagic_FireblastSlotUpdate(void) {
-    SYS_DISPATCH_TASK(s_BMagicFireblastSlotModeHandlers, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(s_BMagicFireblastSlotModeHandlers, mode, g_Self);
 }
 
 /* func_801EF840 */
@@ -77,7 +77,7 @@ MATCH static void BMagic_FireblastGlowUpdate(void) {
     u16          x;
     u16          y;
 
-    SYS_DISPATCH_BYTE(s_BMagicFireblastGlowStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(s_BMagicFireblastGlowStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Battle_ProjectRange();
         work = SELF(PartyMember);
@@ -138,19 +138,23 @@ MATCH static void BMagic_FireblastDrawGlow(void) {
 /* func_801F0758 */
 
 /* D_801F07C0 */
-Callback g_BMagicFireblastTargetStepHandlers[4] = {BMagic_FireblastTargetSpawn, BMagic_FireblastTargetHit,
-                                                   Effect_StepOnOwnTickFlag, BMagic_FireblastTargetEnd};
+GuestCallback g_BMagicFireblastTargetStepHandlers[4] = {
+    GUEST_CELL(BMagic_FireblastTargetSpawn), GUEST_CELL(BMagic_FireblastTargetHit),
+    GUEST_CELL(Effect_StepOnOwnTickFlag), GUEST_CELL(BMagic_FireblastTargetEnd)};
 
 /* D_801F07D0 */
-static Callback s_BMagicFireblastSlotModeHandlers[2] = {BMagic_FireblastFlameUpdate, BMagic_FireblastGlowUpdate};
+static GuestCallback s_BMagicFireblastSlotModeHandlers[2] = {GUEST_CELL(BMagic_FireblastFlameUpdate),
+                                                             GUEST_CELL(BMagic_FireblastGlowUpdate)};
 
 /* D_801F07D8 */
-static Callback s_BMagicFireblastFlameStepHandlers[4] = {Effect_StartAtTarget, BMagic_FireblastFlameGrow,
-                                                         Effect_FlameColumnRise, Effect_CountDownByTwoEndAtOne};
+static GuestCallback s_BMagicFireblastFlameStepHandlers[4] = {
+    GUEST_CELL(Effect_StartAtTarget), GUEST_CELL(BMagic_FireblastFlameGrow), GUEST_CELL(Effect_FlameColumnRise),
+    GUEST_CELL(Effect_CountDownByTwoEndAtOne)};
 
 /* D_801F07E8 */
-static Callback s_BMagicFireblastGlowStepHandlers[4] = {Effect_AppearAtTarget, BMagic_FireblastGlowGrow,
-                                                        Effect_StepOnTickFlag, Effect_TickCounter};
+static GuestCallback s_BMagicFireblastGlowStepHandlers[4] = {
+    GUEST_CELL(Effect_AppearAtTarget), GUEST_CELL(BMagic_FireblastGlowGrow), GUEST_CELL(Effect_StepOnTickFlag),
+    GUEST_CELL(Effect_TickCounter)};
 
 /* D_801F07F8 */
 BattleEffect g_BMagicFireblastEffects[48] = {0};

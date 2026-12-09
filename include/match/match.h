@@ -170,9 +170,12 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #define SCRATCH_PAD_WORD3                               (*(s32*)&D_1F80000C)
 
 /* A handler-table cell (GuestCallback, types.h) and the call through it. On the PS1 the cell is the function pointer
- * itself, so GUEST_CELL converts the function to it and CALL_GUEST is the plain call. */
+ * itself, so GUEST_CELL converts the function to it and CALL_GUEST is the plain call. GUEST_CELL_AS and CALL_GUEST_AS
+ * do the same for a GUEST_CELL_OF(type) cell. */
 #define GUEST_CELL(function)                            ((GuestCallback)(function))
 #define CALL_GUEST(cell)                                (cell)
+#define GUEST_CELL_AS(type, function)                   ((type)(function))
+#define CALL_GUEST_AS(type, cell)                       (cell)
 
 /* Native host runtime hooks: compiled out in matching PS1 builds. */
 #define DECOMP_ON_FRAME_BOUNDARY()                      ((void)0)
@@ -864,8 +867,10 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #ifndef DECOMP_GUEST_CALLBACK
 #define DECOMP_GUEST_CALLBACK(addr) ((void (*)(void))0)
 #endif
-#define GUEST_CELL(function) DECOMP_GUEST_ADDR(function)
-#define CALL_GUEST(cell)     DECOMP_GUEST_CALLBACK(cell)
+#define GUEST_CELL(function)          DECOMP_GUEST_ADDR(function)
+#define CALL_GUEST(cell)              DECOMP_GUEST_CALLBACK(cell)
+#define GUEST_CELL_AS(type, function) DECOMP_GUEST_ADDR(function)
+#define CALL_GUEST_AS(type, cell)     ((type)DECOMP_GUEST_CALLBACK(cell))
 #ifndef DECOMP_WORLD_MAP_REF
 #define DECOMP_WORLD_MAP_REF(id, sym) (&(sym))
 #endif

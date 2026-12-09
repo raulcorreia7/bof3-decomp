@@ -11,26 +11,26 @@
  * address, so a reader keeps the name the retail code used. */
 
 /* D_801E1CD4 */
-Callback g_FishingHUDStepHandlers[5] = {
-    Fishing_HUDInit, Area_DoNothing, Fishing_HUDSlideIn, Fishing_HUDUpdateMode, Fishing_HUDSlideOut,
+GuestCallback g_FishingHUDStepHandlers[5] = {
+    GUEST_CELL(Fishing_HUDInit), GUEST_CELL(Area_DoNothing), GUEST_CELL(Fishing_HUDSlideIn), GUEST_CELL(Fishing_HUDUpdateMode), GUEST_CELL(Fishing_HUDSlideOut),
 };
 /* D_801E1CE8 */
-Callback g_FishingHUDModeHandlers[4] = {
-    Area_DoNothing,
-    Fishing_UpdateSubStep,
-    Fishing_CopyPlayerAnim,
-    Fishing_UpdateHUDInitStep,
+GuestCallback g_FishingHUDModeHandlers[4] = {
+    GUEST_CELL(Area_DoNothing),
+    GUEST_CELL(Fishing_UpdateSubStep),
+    GUEST_CELL(Fishing_CopyPlayerAnim),
+    GUEST_CELL(Fishing_UpdateHUDInitStep),
 };
 /* D_801E1CF8 */
-Callback g_FishingSubStepHandlers[2] = {
-    Fishing_LoadAreaClut,
-    Fishing_HUDTintBrighten,
+GuestCallback g_FishingSubStepHandlers[2] = {
+    GUEST_CELL(Fishing_LoadAreaClut),
+    GUEST_CELL(Fishing_HUDTintBrighten),
 };
 /* D_801E1D00 */
-Callback g_FishingHUDInitStepHandlers[3] = {
-    Fishing_InitHUDClut,
-    Fishing_HUDTintDarken,
-    Fishing_SelectHUDMode,
+GuestCallback g_FishingHUDInitStepHandlers[3] = {
+    GUEST_CELL(Fishing_InitHUDClut),
+    GUEST_CELL(Fishing_HUDTintDarken),
+    GUEST_CELL(Fishing_SelectHUDMode),
 };
 /* D_801E1D0C */
 u8 g_FishingMarkerFrames[4] = {
@@ -40,15 +40,15 @@ u8 g_FishingMarkerFrames[4] = {
     0xD0,
 };
 /* D_801E1D10 */
-Callback g_FishingCastGaugeStepHandlers[4] = {
-    Area_DoNothing,
-    Fishing_CastGaugeInit,
-    Fishing_CastGaugeSweep,
-    Fishing_CastGaugeShowGear,
+GuestCallback g_FishingCastGaugeStepHandlers[4] = {
+    GUEST_CELL(Area_DoNothing),
+    GUEST_CELL(Fishing_CastGaugeInit),
+    GUEST_CELL(Fishing_CastGaugeSweep),
+    GUEST_CELL(Fishing_CastGaugeShowGear),
 };
 /* D_801E1D20 */
-Callback g_FishingLureStepHandlers[6] = {
-    Area_DoNothing, Fishing_LureCast, Fishing_LureFly, Fishing_LureSettle, Fishing_LureFloat, Fishing_LureHooked,
+GuestCallback g_FishingLureStepHandlers[6] = {
+    GUEST_CELL(Area_DoNothing), GUEST_CELL(Fishing_LureCast), GUEST_CELL(Fishing_LureFly), GUEST_CELL(Fishing_LureSettle), GUEST_CELL(Fishing_LureFloat), GUEST_CELL(Fishing_LureHooked),
 };
 /* D_801E1D38 */
 FishingCastStep g_FishingLureCastSteps[4] = {
@@ -66,19 +66,19 @@ FishingCueStep g_FishingLureFlyCueSteps[4] = {
     {0xd8000, -0x8000},
 };
 /* D_801E1D78 */
-Callback g_FishingActorRunHandlers[2] = {
-    Fishing_ActorInit,
-    Fishing_ActorFollow,
+GuestCallback g_FishingActorRunHandlers[2] = {
+    GUEST_CELL(Fishing_ActorInit),
+    GUEST_CELL(Fishing_ActorFollow),
 };
 /* D_801E1D80 */
-Callback g_FishingReelGaugeStepHandlers[3] = {
-    Area_DoNothing,
-    Fishing_ReelGaugeInit,
-    Fishing_ReelGaugeUpdate,
+GuestCallback g_FishingReelGaugeStepHandlers[3] = {
+    GUEST_CELL(Area_DoNothing),
+    GUEST_CELL(Fishing_ReelGaugeInit),
+    GUEST_CELL(Fishing_ReelGaugeUpdate),
 };
 /* D_801E1D8C */
-Callback g_FishingPopupModeHandlers[5] = {
-    Area_DoNothing, Fishing_PopupInit, Fishing_PopupSlideIn, Fishing_PopupHold, Fishing_PopupSlideOut,
+GuestCallback g_FishingPopupModeHandlers[5] = {
+    GUEST_CELL(Area_DoNothing), GUEST_CELL(Fishing_PopupInit), GUEST_CELL(Fishing_PopupSlideIn), GUEST_CELL(Fishing_PopupHold), GUEST_CELL(Fishing_PopupSlideOut),
 };
 /* D_801E1DA0 */
 u16 g_FishingPopupScenes[6] = {
@@ -121,23 +121,23 @@ u8 g_FishingPromptSets[9][4] = {
     {0x0A, 0xFF, 0xFF, 0x00}, {0x0C, 0x0B, 0x02, 0x01}, {0x0D, 0xFF, 0xFF, 0x00}, {0x0E, 0xFF, 0xFF, 0x00},
 };
 /* D_801E1F44 */
-Callback g_FishingPromptStepHandlers[13] = {
-    Area_DoNothing,         Fishing_PromptInit,     Fishing_PromptSlideIn,    Fishing_PromptSpawnIcon,  Fishing_PromptDrawTitle,    Fishing_PromptHoldTitle,    Fishing_DrawPanelHeader,
-    Fishing_PromptSlideOut, Fishing_PromptPickText, Fishing_PromptScrollText, Fishing_PromptGrowGlyphs, Fishing_PromptScrollGlyphs, Fishing_PromptShrinkGlyphs,
+GuestCallback g_FishingPromptStepHandlers[13] = {
+    GUEST_CELL(Area_DoNothing),         GUEST_CELL(Fishing_PromptInit),     GUEST_CELL(Fishing_PromptSlideIn),    GUEST_CELL(Fishing_PromptSpawnIcon),  GUEST_CELL(Fishing_PromptDrawTitle),    GUEST_CELL(Fishing_PromptHoldTitle),    GUEST_CELL(Fishing_DrawPanelHeader),
+    GUEST_CELL(Fishing_PromptSlideOut), GUEST_CELL(Fishing_PromptPickText), GUEST_CELL(Fishing_PromptScrollText), GUEST_CELL(Fishing_PromptGrowGlyphs), GUEST_CELL(Fishing_PromptScrollGlyphs), GUEST_CELL(Fishing_PromptShrinkGlyphs),
 };
 /* D_801E1F78 */
-Callback g_FishingStepHandlers[17] = {
-    Area_DoNothing,        Fishing_InitCursor,       Fishing_StepPanelBack, Fishing_DrawRodPage,      Fishing_DrawLurePage,        Fishing_ShopPageSlideIn,
-    Fishing_CatchPageNext, Fishing_CatchPageSlideIn, Fishing_CatchPageShow, Fishing_CatchPageIconOut, Fishing_CatchPageIconIn,     Fishing_CatchPageSlideOut,
-    Fishing_RecordInit,    Fishing_RecordSlideIn,    Fishing_RecordShow,    Fishing_RecordSlideOut,   Fishing_UpdateSubStepByMode,
+GuestCallback g_FishingStepHandlers[17] = {
+    GUEST_CELL(Area_DoNothing),        GUEST_CELL(Fishing_InitCursor),       GUEST_CELL(Fishing_StepPanelBack), GUEST_CELL(Fishing_DrawRodPage),      GUEST_CELL(Fishing_DrawLurePage),        GUEST_CELL(Fishing_ShopPageSlideIn),
+    GUEST_CELL(Fishing_CatchPageNext), GUEST_CELL(Fishing_CatchPageSlideIn), GUEST_CELL(Fishing_CatchPageShow), GUEST_CELL(Fishing_CatchPageIconOut), GUEST_CELL(Fishing_CatchPageIconIn),     GUEST_CELL(Fishing_CatchPageSlideOut),
+    GUEST_CELL(Fishing_RecordInit),    GUEST_CELL(Fishing_RecordSlideIn),    GUEST_CELL(Fishing_RecordShow),    GUEST_CELL(Fishing_RecordSlideOut),   GUEST_CELL(Fishing_UpdateSubStepByMode),
 };
 /* D_801E1FBC */
-Callback g_FishingModeModeHandlers[6] = {
-    Fishing_UpdateSubStep_801D576C, Fishing_RunSubStep_801D5C48, Fishing_RunSubStep_801D6000, Fishing_RunSubStep_801D6554, Fishing_RunSubStep_801D69E8, Fishing_RunSubStep_801D6EC4,
+GuestCallback g_FishingModeModeHandlers[6] = {
+    GUEST_CELL(Fishing_UpdateSubStep_801D576C), GUEST_CELL(Fishing_RunSubStep_801D5C48), GUEST_CELL(Fishing_RunSubStep_801D6000), GUEST_CELL(Fishing_RunSubStep_801D6554), GUEST_CELL(Fishing_RunSubStep_801D69E8), GUEST_CELL(Fishing_RunSubStep_801D6EC4),
 };
 /* D_801E1FD4 */
-Callback g_FishingGuideIntroHandlers[5] = {
-    Fishing_GuideRyuInit, Fishing_GuideRyuStep, Fishing_GuideFishInit, Fishing_GuideStepActor, Fishing_GuideCastInit,
+GuestCallback g_FishingGuideIntroHandlers[5] = {
+    GUEST_CELL(Fishing_GuideRyuInit), GUEST_CELL(Fishing_GuideRyuStep), GUEST_CELL(Fishing_GuideFishInit), GUEST_CELL(Fishing_GuideStepActor), GUEST_CELL(Fishing_GuideCastInit),
 };
 /* Step rows: a sound byte, a state byte, the handler table and two more
  * byte columns, all read with the same row index. */
@@ -151,11 +151,11 @@ struct FishingStepRows g_FishingStepRows = {
     {0x00, 0x02, 0x1E, 0x01, 0x03, 0x3C, 0x02, 0xFF, 0x00, 0x00},
 };
 /* D_801E2014 */
-Callback g_FishingGuideDepthHandlers[4] = {
-    Fishing_GuideDepthInit,
-    Fishing_ScrollTitleBanner,
-    Fishing_GuideBiteInit,
-    Fishing_BlinkUntilTimeout,
+GuestCallback g_FishingGuideDepthHandlers[4] = {
+    GUEST_CELL(Fishing_GuideDepthInit),
+    GUEST_CELL(Fishing_ScrollTitleBanner),
+    GUEST_CELL(Fishing_GuideBiteInit),
+    GUEST_CELL(Fishing_BlinkUntilTimeout),
 };
 /* D_801E2024 */
 struct FishingBannerRows g_FishingBannerRows = {
@@ -166,9 +166,9 @@ struct FishingBannerRows g_FishingBannerRows = {
     },
 };
 /* D_801E2048 */
-Callback g_FishingGuideTechHandlers[2] = {
-    Fishing_GuideTechInit,
-    Fishing_GuideTechStep,
+GuestCallback g_FishingGuideTechHandlers[2] = {
+    GUEST_CELL(Fishing_GuideTechInit),
+    GUEST_CELL(Fishing_GuideTechStep),
 };
 /* D_801E2050 */
 u8 g_FishingCells[4][8] = {
@@ -180,9 +180,9 @@ u8 g_FishingCells[4][8] = {
 /* D_801E2070 */
 u8       g_FishingTechGlyphs[][2]      = {{0x92, 0x00}, {0x81, 0x00}};
 /* D_801E2074 */
-Callback g_FishingGuideReelHandlers[2] = {
-    Fishing_GuideReelInit,
-    Fishing_GuideReelStep,
+GuestCallback g_FishingGuideReelHandlers[2] = {
+    GUEST_CELL(Fishing_GuideReelInit),
+    GUEST_CELL(Fishing_GuideReelStep),
 };
 /* D_801E207C */
 FishingAnimationStep g_FishingGuideReelSteps[] = {
@@ -190,9 +190,9 @@ FishingAnimationStep g_FishingGuideReelSteps[] = {
     {5, 8, -1, -1},  {-121, 8, 0, 0}, {0, 16, 2, 1},  {-121, 8, 0, 0}, {0, 8, 2, 1},  {8, 8, -2, -2},   {7, 8, -1, -1}, {5, 8, -1, -1}, {-1, 0, 0, 0},
 };
 /* D_801E20C4 */
-Callback g_FishingGuideTensionHandlers[2] = {
-    Fishing_GuideTensionInit,
-    Fishing_GuideTensionStep,
+GuestCallback g_FishingGuideTensionHandlers[2] = {
+    GUEST_CELL(Fishing_GuideTensionInit),
+    GUEST_CELL(Fishing_GuideTensionStep),
 };
 /* D_801E20CC */
 FishingAnimationStep g_FishingGuideTensionSteps[] = {
@@ -227,121 +227,121 @@ struct FishingMenuLabels g_FishingMenuLabels   = {
     "GUIDE",
 };
 /* D_801E21E0 */
-Callback g_FishingSceneModeHandlers[12] = {
-    Fishing_EntryRun,
-    Fishing_ReadyRun,
-    Fishing_CastRun,
-    Fishing_WaitRun,
-    Fishing_HookedRun,
-    Fishing_RunFailStep,
-    Fishing_RunSubStep_801DC590,
-    Fishing_RunSubStep_801DC64C,
-    Fishing_RunSubStep_801DC708,
-    Fishing_MenuRun,
-    Fishing_RunSubStep_801DD95C,
-    Fishing_RunExitStep,
+GuestCallback g_FishingSceneModeHandlers[12] = {
+    GUEST_CELL(Fishing_EntryRun),
+    GUEST_CELL(Fishing_ReadyRun),
+    GUEST_CELL(Fishing_CastRun),
+    GUEST_CELL(Fishing_WaitRun),
+    GUEST_CELL(Fishing_HookedRun),
+    GUEST_CELL(Fishing_RunFailStep),
+    GUEST_CELL(Fishing_RunSubStep_801DC590),
+    GUEST_CELL(Fishing_RunSubStep_801DC64C),
+    GUEST_CELL(Fishing_RunSubStep_801DC708),
+    GUEST_CELL(Fishing_MenuRun),
+    GUEST_CELL(Fishing_RunSubStep_801DD95C),
+    GUEST_CELL(Fishing_RunExitStep),
 };
 /* D_801E2210 */
-Callback g_FishingEntryStepHandlers[3] = {
-    Fishing_EntryBegin,
-    Fishing_EntryWait,
-    Fishing_EntryDone,
+GuestCallback g_FishingEntryStepHandlers[3] = {
+    GUEST_CELL(Fishing_EntryBegin),
+    GUEST_CELL(Fishing_EntryWait),
+    GUEST_CELL(Fishing_EntryDone),
 };
 /* D_801E221C */
-Callback g_FishingReadyStepHandlers[11] = {
-    Fishing_ReadyBegin,   Fishing_ReadyWait,   Fishing_ChooseAction,   Fishing_ReadyPrompt,  Fishing_QuitSlideIn,     Fishing_QuitInput,
-    Fishing_QuitSlideOut, Fishing_ReadyPrompt, Fishing_CautionSlideIn, Fishing_CautionInput, Fishing_CautionSlideOut,
+GuestCallback g_FishingReadyStepHandlers[11] = {
+    GUEST_CELL(Fishing_ReadyBegin),   GUEST_CELL(Fishing_ReadyWait),   GUEST_CELL(Fishing_ChooseAction),   GUEST_CELL(Fishing_ReadyPrompt),  GUEST_CELL(Fishing_QuitSlideIn),     GUEST_CELL(Fishing_QuitInput),
+    GUEST_CELL(Fishing_QuitSlideOut), GUEST_CELL(Fishing_ReadyPrompt), GUEST_CELL(Fishing_CautionSlideIn), GUEST_CELL(Fishing_CautionInput), GUEST_CELL(Fishing_CautionSlideOut),
 };
 /* D_801E2248 */
-Callback g_FishingCastStepHandlers[4] = {
-    Fishing_CastStart,
-    Fishing_CastInput,
-    Fishing_CastWaitAnim,
-    Fishing_CastSteerLure,
+GuestCallback g_FishingCastStepHandlers[4] = {
+    GUEST_CELL(Fishing_CastStart),
+    GUEST_CELL(Fishing_CastInput),
+    GUEST_CELL(Fishing_CastWaitAnim),
+    GUEST_CELL(Fishing_CastSteerLure),
 };
 /* D_801E2258 */
-Callback g_FishingWaitStepHandlers[4] = {
-    Fishing_WaitStart,
-    Fishing_WaitInput,
-    Fishing_WaitCameraBack,
-    Fishing_WaitEnd,
+GuestCallback g_FishingWaitStepHandlers[4] = {
+    GUEST_CELL(Fishing_WaitStart),
+    GUEST_CELL(Fishing_WaitInput),
+    GUEST_CELL(Fishing_WaitCameraBack),
+    GUEST_CELL(Fishing_WaitEnd),
 };
 /* D_801E2268 */
-Callback g_FishingHookedStepHandlers[15] = {
-    Fishing_HookedStart,        Fishing_HookedWaitBanner, Fishing_HookedReel,         Fishing_CatchRecord,      Fishing_CatchBarSlideIn,
-    Fishing_CatchIconSlideIn,   Fishing_CatchRowSlideIn,  Fishing_CatchCountLength,   Fishing_CatchRankSlideIn, Fishing_CatchPage,
-    Fishing_CatchPromptSlideIn, Fishing_CatchWaitConfirm, Fishing_CatchWaitAnyButton, Fishing_CatchChoose,      Fishing_CatchSlideOut,
+GuestCallback g_FishingHookedStepHandlers[15] = {
+    GUEST_CELL(Fishing_HookedStart),        GUEST_CELL(Fishing_HookedWaitBanner), GUEST_CELL(Fishing_HookedReel),         GUEST_CELL(Fishing_CatchRecord),      GUEST_CELL(Fishing_CatchBarSlideIn),
+    GUEST_CELL(Fishing_CatchIconSlideIn),   GUEST_CELL(Fishing_CatchRowSlideIn),  GUEST_CELL(Fishing_CatchCountLength),   GUEST_CELL(Fishing_CatchRankSlideIn), GUEST_CELL(Fishing_CatchPage),
+    GUEST_CELL(Fishing_CatchPromptSlideIn), GUEST_CELL(Fishing_CatchWaitConfirm), GUEST_CELL(Fishing_CatchWaitAnyButton), GUEST_CELL(Fishing_CatchChoose),      GUEST_CELL(Fishing_CatchSlideOut),
 };
 /* D_801E22A4 */
-Callback g_FishingFailStepHandlers[3] = {
-    Fishing_LureConsume,
-    Fishing_FailWaitBanner,
-    Fishing_EndWait,
+GuestCallback g_FishingFailStepHandlers[3] = {
+    GUEST_CELL(Fishing_LureConsume),
+    GUEST_CELL(Fishing_FailWaitBanner),
+    GUEST_CELL(Fishing_EndWait),
 };
 /* D_801E22B0 */
-Callback g_FishingLineBrokeHandlers[3] = {
-    Fishing_LureConsume,
-    Fishing_ShowLineBroke,
-    Fishing_EndWait,
+GuestCallback g_FishingLineBrokeHandlers[3] = {
+    GUEST_CELL(Fishing_LureConsume),
+    GUEST_CELL(Fishing_ShowLineBroke),
+    GUEST_CELL(Fishing_EndWait),
 };
 /* D_801E22BC */
-Callback g_FishingEscapedHandlers[3] = {
-    Fishing_FailStart,
-    Fishing_ShowCatchEscaped,
-    Fishing_EndWait,
+GuestCallback g_FishingEscapedHandlers[3] = {
+    GUEST_CELL(Fishing_FailStart),
+    GUEST_CELL(Fishing_ShowCatchEscaped),
+    GUEST_CELL(Fishing_EndWait),
 };
 /* D_801E22C8 */
-Callback g_FishingResetHandlers[2] = {
-    Fishing_EntryStart,
-    Fishing_EntryEnd,
+GuestCallback g_FishingResetHandlers[2] = {
+    GUEST_CELL(Fishing_EntryStart),
+    GUEST_CELL(Fishing_EntryEnd),
 };
 /* D_801E22D0 */
-Callback g_FishingMenuStepHandlers[5] = {
-    Fishing_MenuOpen, Fishing_MenuWaitOpen, Fishing_MenuTabSelect, Fishing_MenuTabUpdate, Fishing_MenuClose,
+GuestCallback g_FishingMenuStepHandlers[5] = {
+    GUEST_CELL(Fishing_MenuOpen), GUEST_CELL(Fishing_MenuWaitOpen), GUEST_CELL(Fishing_MenuTabSelect), GUEST_CELL(Fishing_MenuTabUpdate), GUEST_CELL(Fishing_MenuClose),
 };
 /* D_801E22E4 */
-Callback g_FishingMenuTabHandlers[3] = {
-    Fishing_MenuEquipRun,
-    Fishing_MenuRecordPage,
-    Fishing_MenuHowToPage,
+GuestCallback g_FishingMenuTabHandlers[3] = {
+    GUEST_CELL(Fishing_MenuEquipRun),
+    GUEST_CELL(Fishing_MenuRecordPage),
+    GUEST_CELL(Fishing_MenuHowToPage),
 };
 /* D_801E22F0 */
-Callback g_FishingMenuEquipStepHandlers[3] = {
-    Fishing_MenuEquipCategory,
-    Fishing_MenuEquipList,
-    Fishing_MenuEquipConfirm,
+GuestCallback g_FishingMenuEquipStepHandlers[3] = {
+    GUEST_CELL(Fishing_MenuEquipCategory),
+    GUEST_CELL(Fishing_MenuEquipList),
+    GUEST_CELL(Fishing_MenuEquipConfirm),
 };
 /* D_801E22FC */
-Callback g_FishingSurveyHandlers[2] = {
-    Fishing_SurveyPond,
-    Fishing_ResumeWhenCameraStops,
+GuestCallback g_FishingSurveyHandlers[2] = {
+    GUEST_CELL(Fishing_SurveyPond),
+    GUEST_CELL(Fishing_ResumeWhenCameraStops),
 };
 /* D_801E2304 */
-Callback g_FishingExitStepHandlers[4] = {
-    Fishing_StartFadeOut,
-    Fishing_ExitToEntry,
-    Fishing_FadeInScene,
-    Fishing_ResumeWhenWindowIdle,
+GuestCallback g_FishingExitStepHandlers[4] = {
+    GUEST_CELL(Fishing_StartFadeOut),
+    GUEST_CELL(Fishing_ExitToEntry),
+    GUEST_CELL(Fishing_FadeInScene),
+    GUEST_CELL(Fishing_ResumeWhenWindowIdle),
 };
 /* D_801E2314 */
-Callback g_FishingFishStepHandlers[7] = {
-    (Callback)Fishing_FishAppear, (Callback)Fishing_FishSwim,        (Callback)Fishing_FishTurn,   (Callback)Fishing_FishChase,
-    (Callback)Fishing_FishFight,  (Callback)Fishing_RunCellSnapStep, (Callback)Fishing_RunCueStep,
+GuestCallback g_FishingFishStepHandlers[7] = {
+    GUEST_CELL(Fishing_FishAppear), GUEST_CELL(Fishing_FishSwim),        GUEST_CELL(Fishing_FishTurn),   GUEST_CELL(Fishing_FishChase),
+    GUEST_CELL(Fishing_FishFight),  GUEST_CELL(Fishing_RunCellSnapStep), GUEST_CELL(Fishing_RunCueStep),
 };
 /* D_801E2330 */
 struct FishingPanelRows g_FishingPanelRows = {
     {{0x04, 0x00}, {0x03, 0x00}, {0x02, 0x00}, {0x01, 0x00}, {0x00, 0x00}, {0x01, 0x01}, {0x02, 0x01}, {0x03, 0x01}},
 };
 /* D_801E2340 */
-Callback g_FishingCellSnapStepHandlers[2] = {
-    Fishing_StartCellSnap,
-    Fishing_StepCellSnap,
+GuestCallback g_FishingCellSnapStepHandlers[2] = {
+    GUEST_CELL(Fishing_StartCellSnap),
+    GUEST_CELL(Fishing_StepCellSnap),
 };
 /* D_801E2348 */
-Callback g_FishingCueStepHandlers[3] = {
-    Fishing_StartCueScene,
-    Fishing_WaitCueFlags,
-    Fishing_CueClear,
+GuestCallback g_FishingCueStepHandlers[3] = {
+    GUEST_CELL(Fishing_StartCueScene),
+    GUEST_CELL(Fishing_WaitCueFlags),
+    GUEST_CELL(Fishing_CueClear),
 };
 /* D_801E2354 */
 u16 g_FishingCueEndFlags[24] = {

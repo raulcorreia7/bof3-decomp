@@ -33,7 +33,7 @@ typedef struct Area199CellSprite {
 ASSERT_SIZE(Area199CellSprite, 0xE);
 
 /* The step handler bank. */
-extern Callback          D_801F44B8[];
+extern GuestCallback     D_801F44B8[];
 extern Area199CellSprite D_801F44D4[];
 /* The trail part words and row offsets of the two members; their cells are in
  * g_Area199TrailCells. */

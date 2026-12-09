@@ -1,13 +1,14 @@
 #include "magic151_03.h"
 
 /* D_801F24F0 */
-Callback g_BMagicAccessionRayStepHandlers[3] = {BMagic_AccessionRayStart, BMagic_AccessionRayGrow,
-                                                BMagic_AccessionRayFade};
+GuestCallback g_BMagicAccessionRayStepHandlers[3] = {
+    GUEST_CELL(BMagic_AccessionRayStart), GUEST_CELL(BMagic_AccessionRayGrow), GUEST_CELL(BMagic_AccessionRayFade)};
 
 /* D_801F24FC */
-Callback g_BMagicAccessionBandStepHandlers[4] = {BMagic_AccessionBandStart, BMagic_AccessionBandGrow, Effect_Wait,
-                                                 Effect_CountDownByTwoAndEnd};
+GuestCallback g_BMagicAccessionBandStepHandlers[4] = {GUEST_CELL(BMagic_AccessionBandStart),
+                                                      GUEST_CELL(BMagic_AccessionBandGrow), GUEST_CELL(Effect_Wait),
+                                                      GUEST_CELL(Effect_CountDownByTwoAndEnd)};
 
 /* D_801F250C */
-Callback g_BMagicAccessionGlowStepHandlers[3] = {BMagic_AccessionGlowStart, BMagic_AccessionGlowGrow,
-                                                 Effect_RiseUntilTimerZero};
+GuestCallback g_BMagicAccessionGlowStepHandlers[3] = {
+    GUEST_CELL(BMagic_AccessionGlowStart), GUEST_CELL(BMagic_AccessionGlowGrow), GUEST_CELL(Effect_RiseUntilTimerZero)};

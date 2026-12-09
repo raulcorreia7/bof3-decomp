@@ -6,7 +6,7 @@ typedef struct BMagicHolocaustStepHandlers {
 } BMagicHolocaustStepHandlers;
 
 static const BMagicHolocaustStepHandlers s_BMagicHolocaustStepHandlers;
-static Callback                          s_BMagicHolocaustBeamStepHandlers[];
+static GuestCallback                     s_BMagicHolocaustBeamStepHandlers[];
 
 static void BMagic_HolocaustSlotUpdate(void);
 static void BMagic_HolocaustSparkDraw(void);
@@ -66,7 +66,7 @@ static void BMagic_HolocaustBeamDraw(void);
 
 /* func_801EEFC4 */
 MATCH static void BMagic_HolocaustBeamUpdate(void) {
-    SYS_DISPATCH_BYTE(s_BMagicHolocaustBeamStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(s_BMagicHolocaustBeamStepHandlers, SELF(PartyMember)->header.step);
     SELF(PartyMember)->param.timer += 1;
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         BMagic_HolocaustBeamDraw();
@@ -308,14 +308,14 @@ MATCH static void BMagic_HolocaustBeamDraw(void) {
 
 /* func_801EFF40 */
 MATCH static void BMagic_HolocaustSlotUpdate(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 5), mode, g_Self);
+    SYS_DISPATCH_TASK_CELL((g_BMagicEffectModeHandlers + 5), mode, g_Self);
 }
 
 /* func_801EFF84 */
 MATCH static void BMagic_HolocaustSparkUpdate(void) {
     s32 tpage;
 
-    SYS_DISPATCH_BYTE((g_BMagicEffectModeHandlers + 6), SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL((g_BMagicEffectModeHandlers + 6), SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
         SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
@@ -427,13 +427,14 @@ static const BMagicHolocaustStepHandlers s_BMagicHolocaustStepHandlers = {
 };
 
 /* D_801F05B4 */
-Callback g_BMagicEffectModeHandlers[1] = {BMagic_HolocaustBeamUpdate};
+GuestCallback g_BMagicEffectModeHandlers[1] = {GUEST_CELL(BMagic_HolocaustBeamUpdate)};
 
 /* D_801F05B8 */
-static Callback s_BMagicHolocaustBeamStepHandlers[8] = {
-    BMagic_HolocaustBeamAim,   Effect_CountUpTimerByTwoAndStep, BMagic_HolocaustBeamSpawnSparks,
-    BMagic_HolocaustBeamEnd,   BMagic_HolocaustSparkUpdate,     BMagic_HolocaustSparkPlace,
-    BMagic_HolocaustSparkRise, BMagic_HolocaustSparkEnd};
+static GuestCallback s_BMagicHolocaustBeamStepHandlers[8] = {
+    GUEST_CELL(BMagic_HolocaustBeamAim),         GUEST_CELL(Effect_CountUpTimerByTwoAndStep),
+    GUEST_CELL(BMagic_HolocaustBeamSpawnSparks), GUEST_CELL(BMagic_HolocaustBeamEnd),
+    GUEST_CELL(BMagic_HolocaustSparkUpdate),     GUEST_CELL(BMagic_HolocaustSparkPlace),
+    GUEST_CELL(BMagic_HolocaustSparkRise),       GUEST_CELL(BMagic_HolocaustSparkEnd)};
 
 /* D_801F05D8 */
 BattleEffect g_BMagicHolocaustEffects[64] = {0};

@@ -6,7 +6,7 @@
 /* func_801BBE48 */
 MATCH void Party_UpdateFollower(void) {
     func_801C3154();
-    g_PartyFollowerModeHandlers[SELF(Actor)->header.mode]();
+    CALL_GUEST(g_PartyFollowerModeHandlers[SELF(Actor)->header.mode])();
 }
 
 /* func_801BBE98 */
@@ -51,7 +51,7 @@ MATCH void Party_FollowerStart(void) {
 
 /* func_801BBFB4 */
 MATCH void Party_FollowerRun(void) {
-    Callback handler = g_PartyFollowerStepHandlers[SELF(Actor)->header.step];
+    Callback handler = CALL_GUEST(g_PartyFollowerStepHandlers[SELF(Actor)->header.step]);
     handler();
     Script_AnimStepLoop();
 }

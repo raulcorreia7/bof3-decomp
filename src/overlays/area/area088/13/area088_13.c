@@ -149,7 +149,7 @@ MATCH void func_801F3C50(void) {
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F3F80 */
 MATCH static void Area_UpdateMode_801F3F80(void) {
-    SYS_DISPATCH_BYTE(D_801F61B4, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(D_801F61B4, SELF(Actor)->header.mode);
 }
 
 /* Shared code, placed here for link order. */
@@ -184,16 +184,16 @@ MATCH static void Area_UpdateMode_801F3F80(void) {
 #include "overlays/area/shared/Area_DrawHUDParts.inc.c"
 
 /* D_801F58DC */
-Callback g_AreaModeHandlers[9] = {
-    Area_TrailStart,
-    Area_TrailRise,
-    Area_TrailHold,
-    Area_TrailFade,
-    Area_AdvanceMode,
-    Area_AdvanceMode_801F2EA8,
-    Area_AdvanceMode_801F2EC8,
-    Area_AdvanceMode_801F2EE8,
-    Area_ClearActor,
+GuestCallback g_AreaModeHandlers[9] = {
+    GUEST_CELL(Area_TrailStart),
+    GUEST_CELL(Area_TrailRise),
+    GUEST_CELL(Area_TrailHold),
+    GUEST_CELL(Area_TrailFade),
+    GUEST_CELL(Area_AdvanceMode),
+    GUEST_CELL(Area_AdvanceMode_801F2EA8),
+    GUEST_CELL(Area_AdvanceMode_801F2EC8),
+    GUEST_CELL(Area_AdvanceMode_801F2EE8),
+    GUEST_CELL(Area_ClearActor),
 };
 
 /* The world-map entry keys: g_GameEntryAreaId and the script mode it selects. */

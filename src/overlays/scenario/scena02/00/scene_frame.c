@@ -5,7 +5,7 @@
 
 /* func_801F719C */
 MATCH void Scene_RunFrame(void) {
-    SYS_DISPATCH_BYTE(g_SceneManorFrameHandlers, SCENARIO_MODE);
+    SYS_DISPATCH_BYTE_CELL(g_SceneManorFrameHandlers, SCENARIO_MODE);
 }
 
 /* func_801F71D8 */

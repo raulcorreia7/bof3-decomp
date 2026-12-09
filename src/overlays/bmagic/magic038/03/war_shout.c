@@ -234,7 +234,7 @@ MATCH void BMagic_WarShoutMoteFade(void) {
 
 /* func_801EF8B8 */
 MATCH void BMagic_WarShoutSlotUpdate(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 11), step, g_Self);
+    SYS_DISPATCH_TASK_CELL((g_BMagicEffectModeHandlers + 11), step, g_Self);
 }
 
 #include "overlays/bmagic/shared/Effect_QueueEntry.inc.c"

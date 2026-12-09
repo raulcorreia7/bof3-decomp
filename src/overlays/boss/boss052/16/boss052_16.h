@@ -5,13 +5,13 @@
 
 #include "overlays/boss/boss.h"
 
-extern Callback D_800C1804[];
-extern u8       D_800C1F3C[];
-extern u16      D_800C1F48[];
-extern u8       g_BossEnemyScript[];
-extern u16      g_BossEnemyActions[];
+extern GuestCallback D_800C1804[];
+extern u8            D_800C1F3C[];
+extern u16           D_800C1F48[];
+extern u8            g_BossEnemyScript[];
+extern u16           g_BossEnemyActions[];
 /* D_800C1FA4 */
-extern Callback g_BossCastOverlayModeHandlers[];
+extern GuestCallback g_BossCastOverlayModeHandlers[];
 
 void Boss_InitCastOverlay(void);
 void Boss_ResetEffect(void);

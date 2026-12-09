@@ -134,8 +134,10 @@ u8 g_AreaCameraScript5[16] = {161, 1, 244, 0, 16, 40, 161, 2, 244, 3, 192, 40, 2
 u8* g_AreaCameraScripts[6] = {g_AreaCameraScript0, g_AreaCameraScript1, g_AreaCameraScript2,
                               g_AreaCameraScript3, g_AreaCameraScript4, g_AreaCameraScript5};
 
-Callback g_AreaAreaScripts[8] = {Area_PushCameraOut, Area_PullCameraIn, Area_PanRoadForward,   Area_PanRoadBack,
-                                 Area_PanRoadLeft,   Area_PanRoadRight, Area_UnblockYraalRoad, Area_StopSequence};
+GuestCallback g_AreaAreaScripts[8] = {GUEST_CELL(Area_PushCameraOut),    GUEST_CELL(Area_PullCameraIn),
+                                      GUEST_CELL(Area_PanRoadForward),   GUEST_CELL(Area_PanRoadBack),
+                                      GUEST_CELL(Area_PanRoadLeft),      GUEST_CELL(Area_PanRoadRight),
+                                      GUEST_CELL(Area_UnblockYraalRoad), GUEST_CELL(Area_StopSequence)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

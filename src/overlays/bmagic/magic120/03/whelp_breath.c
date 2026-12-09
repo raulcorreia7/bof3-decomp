@@ -1,7 +1,7 @@
 /* magic120: one source file; the bytes show no boundary inside this image. */
 #include "magic120_03.h"
 
-static Callback s_BMagicWhelpBreathStreamStepHandlers[];
+static GuestCallback s_BMagicWhelpBreathStreamStepHandlers[];
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
@@ -114,7 +114,7 @@ static void BMagic_WhelpBreathDrawShadeWedge(void);
 /* Runs the stream step that header.step selects and draws the stream once it has started, until the task's byte 0x0B is 0xFF. */
 /* func_801EF054 */
 MATCH void BMagic_WhelpBreathStreamUpdate(void) {
-    SYS_DISPATCH_BYTE(s_BMagicWhelpBreathStreamStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(s_BMagicWhelpBreathStreamStepHandlers, SELF(PartyMember)->header.step);
     if (g_BattleEffectBattler->param.timer != 0xFF) {
         if (SELF(PartyMember)->header.step != 0) {
             BMagic_WhelpBreathDrawStream();
@@ -578,12 +578,14 @@ MATCH static void BMagic_WhelpBreathDrawShadeWedge(void) {
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
 /* D_801F0CB0 */
-static Callback s_BMagicWhelpBreathStreamStepHandlers[5] = {BMagic_WhelpBreathStreamStart, BMagic_WhelpBreathStreamGrow,
-                                                            Effect_CountUpTimerCallSelector, Effect_HoldBreathStream,
-                                                            Effect_FadeBreathStream};
+static GuestCallback s_BMagicWhelpBreathStreamStepHandlers[5] = {
+    GUEST_CELL(BMagic_WhelpBreathStreamStart), GUEST_CELL(BMagic_WhelpBreathStreamGrow),
+    GUEST_CELL(Effect_CountUpTimerCallSelector), GUEST_CELL(Effect_HoldBreathStream),
+    GUEST_CELL(Effect_FadeBreathStream)};
 
 /* D_801F0CC4 */
-Callback BMagic_StepHandlers[8] = {BMagic_WhelpBreathActorStart, BMagic_WhelpBreathActorPlay,
-                                   BMagic_WhelpBreathActorLoop,  BMagic_WhelpBreathPuffsLoop,
-                                   BMagic_WhelpBreathPuffsEnd,   BMagic_WhelpBreathShadeFadeIn,
-                                   BMagic_WhelpBreathShadeHold,  BMagic_WhelpBreathShadeFadeOut};
+GuestCallback BMagic_StepHandlers[8] = {
+    GUEST_CELL(BMagic_WhelpBreathActorStart), GUEST_CELL(BMagic_WhelpBreathActorPlay),
+    GUEST_CELL(BMagic_WhelpBreathActorLoop),  GUEST_CELL(BMagic_WhelpBreathPuffsLoop),
+    GUEST_CELL(BMagic_WhelpBreathPuffsEnd),   GUEST_CELL(BMagic_WhelpBreathShadeFadeIn),
+    GUEST_CELL(BMagic_WhelpBreathShadeHold),  GUEST_CELL(BMagic_WhelpBreathShadeFadeOut)};

@@ -12,7 +12,7 @@ static void Area_ChimeraDrawFloor(s32 shade, s32 rise);
 
 /* func_801F2C04 */
 MATCH static void Area_ChimeraShardsUpdate(void) {
-    SYS_DISPATCH_BYTE(g_AreaChimeraShardsModeHandlers, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(g_AreaChimeraShardsModeHandlers, SELF(Actor)->header.mode);
 }
 
 MATCH void func_801F2C48(void) {
@@ -281,7 +281,7 @@ MATCH static void Area_ChimeraInitDots(u16 start, u16 end, Vec3S32* from, Vec3S3
 
 /* func_801F3628 */
 MATCH static void Area_ChimeraFloorUpdate(void) {
-    SYS_DISPATCH_BYTE(g_AreaChimeraFloorStepHandlers, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE_CELL(g_AreaChimeraFloorStepHandlers, SELF(Actor)->header.step);
 }
 
 /* func_801F366C */
@@ -469,7 +469,8 @@ MATCH s32 Area_MyriaChimeraStepHook(s32 entry_x, s32 entry_y) {
 }
 
 /* D_801F431C */
-Callback g_AreaChimeraShardsModeHandlers[3] = {func_801F2C48, Area_ChimeraShardsFall, Area_ClearActor};
+GuestCallback g_AreaChimeraShardsModeHandlers[3] = {GUEST_CELL(func_801F2C48), GUEST_CELL(Area_ChimeraShardsFall),
+                                                    GUEST_CELL(Area_ClearActor)};
 
 TriangleOffset D_801F4328[8] = {
     {0xFFFD, 0x0004, 0x0003, 0x0006},
@@ -483,7 +484,8 @@ TriangleOffset D_801F4328[8] = {
 };
 
 /* D_801F4368 */
-Callback g_AreaChimeraFloorStepHandlers[3] = {Area_AdvanceActorStepOp, Area_ChimeraFloorWait, Area_ChimeraFloorFade};
+GuestCallback g_AreaChimeraFloorStepHandlers[3] = {
+    GUEST_CELL(Area_AdvanceActorStepOp), GUEST_CELL(Area_ChimeraFloorWait), GUEST_CELL(Area_ChimeraFloorFade)};
 
 u8 g_AreaExits[24] = {
     0x0E, 0x71, 0xAA, 0x00, 0x00, 0x02, 0x80, 0x8F, 0x01, 0x02, 0x03, 0x00,
@@ -611,11 +613,11 @@ u8 g_AreaRoutePoints[20] = {
     0xC0, 0xFF, 0x50, 0x00, 0x60, 0x00, 0xC0, 0xFF, 0x00, 0x00,
 };
 
-Callback g_AreaAreaScripts[10] = {
-    UI_MessageShowParty,       Area_ShowPartyMessage1, Area_ShowPartyMessage2,
-    Area_ShowPartyMessage3,    Area_ShowPartyMessage4, func_801F3DB4,
-    Area_ShowPartyMessage6,    Area_RunSubStep,        func_801F4050,
-    Area_SkipScriptIfAdultRyu,
+GuestCallback g_AreaAreaScripts[10] = {
+    GUEST_CELL(UI_MessageShowParty),       GUEST_CELL(Area_ShowPartyMessage1), GUEST_CELL(Area_ShowPartyMessage2),
+    GUEST_CELL(Area_ShowPartyMessage3),    GUEST_CELL(Area_ShowPartyMessage4), GUEST_CELL(func_801F3DB4),
+    GUEST_CELL(Area_ShowPartyMessage6),    GUEST_CELL(Area_RunSubStep),        GUEST_CELL(func_801F4050),
+    GUEST_CELL(Area_SkipScriptIfAdultRyu),
 };
 
 /* D_801F49E8 */
@@ -654,6 +656,6 @@ PartyMemberMessages g_PartyMemberMessages[7] = {
 };
 
 /* D_801F4A80 */
-Callback g_AreaSubStepHandlers[2] = {func_801F3F80, func_801F3FC0};
+GuestCallback g_AreaSubStepHandlers[2] = {GUEST_CELL(func_801F3F80), GUEST_CELL(func_801F3FC0)};
 
 s8 D_801F4A88[16] = {-1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0};

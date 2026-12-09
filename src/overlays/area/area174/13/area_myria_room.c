@@ -274,11 +274,12 @@ MATCH s32 func_801F4FA4(void) {
     return 0;
 }
 
-Callback D_801F4FAC[4] = {Area_MyriaRoomParticlesStop, Area_MyriaRoomParticlesEmit, Area_MyriaRoomParticlesEmitOn,
-                          Area_MyriaRoomShotsRun};
+GuestCallback D_801F4FAC[4] = {GUEST_CELL(Area_MyriaRoomParticlesStop), GUEST_CELL(Area_MyriaRoomParticlesEmit),
+                               GUEST_CELL(Area_MyriaRoomParticlesEmitOn), GUEST_CELL(Area_MyriaRoomShotsRun)};
 
-Callback D_801F4FBC[5] = {Area_MyriaRoomCellLiftPlace, Area_ActorAdvanceWhenPartyNear, Area_SlideScreenX,
-                          Area_ActorAdvanceWhenPartyAway, Area_SlideScreenDown16};
+GuestCallback D_801F4FBC[5] = {GUEST_CELL(Area_MyriaRoomCellLiftPlace), GUEST_CELL(Area_ActorAdvanceWhenPartyNear),
+                               GUEST_CELL(Area_SlideScreenX), GUEST_CELL(Area_ActorAdvanceWhenPartyAway),
+                               GUEST_CELL(Area_SlideScreenDown16)};
 
 u8 D_801F4FD0[24] = {128, 253, 128, 252, 0, 2, 128, 1, 29, 1, 128, 1, 9, 1, 96, 21, 51, 1, 15, 39, 1, 255, 194, 206};
 
@@ -759,29 +760,29 @@ AreaDefRow g_AreaDefRows[1] = {
 
 u8 g_AreaRoutePoints[20] = {0, 0, 64, 0, 128, 255, 80, 0, 192, 255, 128, 255, 160, 255, 192, 255, 128, 255, 0, 0};
 
-Callback g_AreaAreaScripts[21] = {Area_StartPaletteAnimation,
-                                  Area_PaletteFreeOnChange,
-                                  Area_MyriaRoomWaitWhileAreaChange,
-                                  Area_MyriaRoomSpawnEffect9DVariant0,
-                                  Area_MyriaRoomSpawnEffect9DVariant1,
-                                  func_801F3F4C,
-                                  Area_MyriaRoomSinkAndBrighten,
-                                  Area_ActorBeginScript,
-                                  Area_ActorBeginScriptAtStart,
-                                  Area_MyriaRoomSpawnAheadActor0,
-                                  Area_MyriaRoomSpawnLinkedActorA1,
-                                  Area_MyriaRoomStepByScript,
-                                  Area_MyriaRoomSpawnAheadActor2,
-                                  Area_MyriaRoomTurnRightStep,
-                                  Area_MyriaRoomTurnLeftStep,
-                                  Area_MyriaRoomFaceAwayFromLeader,
-                                  Area_MyriaRoomUpdateFade,
-                                  Area_PaletteFreeOnAreaChange,
-                                  func_801F4D54,
-                                  Area_MyriaRoomSpawnLinkedActorA3,
-                                  Area_WaitEMI};
+GuestCallback g_AreaAreaScripts[21] = {GUEST_CELL(Area_StartPaletteAnimation),
+                                       GUEST_CELL(Area_PaletteFreeOnChange),
+                                       GUEST_CELL(Area_MyriaRoomWaitWhileAreaChange),
+                                       GUEST_CELL(Area_MyriaRoomSpawnEffect9DVariant0),
+                                       GUEST_CELL(Area_MyriaRoomSpawnEffect9DVariant1),
+                                       GUEST_CELL(func_801F3F4C),
+                                       GUEST_CELL(Area_MyriaRoomSinkAndBrighten),
+                                       GUEST_CELL(Area_ActorBeginScript),
+                                       GUEST_CELL(Area_ActorBeginScriptAtStart),
+                                       GUEST_CELL(Area_MyriaRoomSpawnAheadActor0),
+                                       GUEST_CELL(Area_MyriaRoomSpawnLinkedActorA1),
+                                       GUEST_CELL(Area_MyriaRoomStepByScript),
+                                       GUEST_CELL(Area_MyriaRoomSpawnAheadActor2),
+                                       GUEST_CELL(Area_MyriaRoomTurnRightStep),
+                                       GUEST_CELL(Area_MyriaRoomTurnLeftStep),
+                                       GUEST_CELL(Area_MyriaRoomFaceAwayFromLeader),
+                                       GUEST_CELL(Area_MyriaRoomUpdateFade),
+                                       GUEST_CELL(Area_PaletteFreeOnAreaChange),
+                                       GUEST_CELL(func_801F4D54),
+                                       GUEST_CELL(Area_MyriaRoomSpawnLinkedActorA3),
+                                       GUEST_CELL(Area_WaitEMI)};
 
-Callback g_AreaSteps[1] = {Area_AnswerPickStep};
+GuestCallback g_AreaSteps[1] = {GUEST_CELL(Area_AnswerPickStep)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

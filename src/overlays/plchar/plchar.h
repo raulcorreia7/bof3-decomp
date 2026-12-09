@@ -163,8 +163,8 @@ void PlChar_SpawnActor(u8 type, s32 x, s32 y);
 
 #define CHAR_LAUNCH_SCRIPT_PC 10
 
-extern Callback D_801CF900[];
-extern Callback D_801CF90C[];
+extern GuestCallback D_801CF900[];
+extern GuestCallback D_801CF90C[];
 
 /* func_801CF148 (plp478), func_801CF528 (plp578), func_801CF724 (plp278), func_801CF724 (plp27a), func_801CF744
    (plp457), func_801CF940 (plp247), func_801CFD20 (plp257), func_801CFFD4 (plp678), func_801D01F0 (plp467),
@@ -187,23 +187,23 @@ s32 PlChar_PickUpCell(s16 x, s16 y);
         return 0;                                                                                               \
     }
 
-extern Callback g_PlCharRyuRouteModeStepHandlers[];
-extern Callback g_PlCharWalkInteractStepHandlers[];
-extern Callback g_PlCharNinaRouteStepHandlers[];
-extern Callback g_PlCharSpawnedActorTurnStepHandlers[];
-extern Callback g_PlCharGarrRouteStepHandlers[];
-extern Callback g_PlCharGarrFieldTaskStepHandlers[];
-extern Callback g_PlCharRouteModeHandlers[];
-extern Callback g_PlCharCharacterModeHandlers[];
-extern Callback g_PlCharMomoRouteStepHandlers[];
-extern Callback g_PlCharLinkSlotStepHandlers[];
-extern Callback g_PlCharPecoRouteStepHandlers[];
-extern Callback g_PlCharPersonalActionStepHandlers[];
-extern Callback g_PlCharPersonalActionSubStepHandlers[];
-extern Callback g_PlCharFacingTurnSubStepHandlers[];
-extern Callback g_PlCharReiRouteStepHandlers[];
-extern Callback g_PlCharRyuAdultRouteStepHandlers[];
-extern Callback g_PlCharNinaAdultRouteStepHandlers[];
+extern GuestCallback g_PlCharRyuRouteModeStepHandlers[];
+extern GuestCallback g_PlCharWalkInteractStepHandlers[];
+extern GuestCallback g_PlCharNinaRouteStepHandlers[];
+extern GuestCallback g_PlCharSpawnedActorTurnStepHandlers[];
+extern GuestCallback g_PlCharGarrRouteStepHandlers[];
+extern GuestCallback g_PlCharGarrFieldTaskStepHandlers[];
+extern GuestCallback g_PlCharRouteModeHandlers[];
+extern GuestCallback g_PlCharCharacterModeHandlers[];
+extern GuestCallback g_PlCharMomoRouteStepHandlers[];
+extern GuestCallback g_PlCharLinkSlotStepHandlers[];
+extern GuestCallback g_PlCharPecoRouteStepHandlers[];
+extern GuestCallback g_PlCharPersonalActionStepHandlers[];
+extern GuestCallback g_PlCharPersonalActionSubStepHandlers[];
+extern GuestCallback g_PlCharFacingTurnSubStepHandlers[];
+extern GuestCallback g_PlCharReiRouteStepHandlers[];
+extern GuestCallback g_PlCharRyuAdultRouteStepHandlers[];
+extern GuestCallback g_PlCharNinaAdultRouteStepHandlers[];
 
 /* The retail caller passes the cue word unmasked (the delay slot holds the add, not a zero-extend), so this unit sees the resident dispatcher's argument as a full word. */
 

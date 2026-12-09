@@ -12,7 +12,7 @@ static void Area_DimPalette(s32 scale);
 
 /* func_80117004 */
 MATCH void Area_SparkUpdateMode(void) {
-    SYS_DISPATCH_TASK(D_8011818C, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(D_8011818C, mode, g_Self);
 }
 
 /* func_80117048 */
@@ -126,7 +126,7 @@ MATCH static u8 Area_SparksDraw(void) {
 
     do {
         if (D_801181DC->flags != 0) {
-            D_80118194[D_801181DC->stage]();
+            CALL_GUEST(D_80118194[D_801181DC->stage])();
             Area_SparkDraw(D_801181DC);
             result = 1;
         }
@@ -169,7 +169,7 @@ MATCH static void Area_SparkDrift(void) {
 
 /* func_80117610 */
 MATCH static void Area_ShardsUpdate(void) {
-    SYS_DISPATCH_TASK(D_8011819C, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(D_8011819C, mode, g_Self);
     Area_ShardsDraw();
 }
 
@@ -351,7 +351,7 @@ MATCH static void Area_DimPalette(s32 scale) {
 
 /* func_80117BF4 */
 MATCH static void Area_UpdateStep2(void) {
-    SYS_DISPATCH_BYTE(g_AreaStep2StepHandlers, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE_CELL(g_AreaStep2StepHandlers, SELF(Actor)->header.step);
 }
 
 /* func_80117C38 */
@@ -453,12 +453,14 @@ MATCH static void Area_GlowDraw(s32 brightness, s32 unused) {
     } while (++row < D_801181D4[COORD_INT(actor->pos.x)][3]);
 }
 
-Callback D_8011818C[2] = {Area_SparkStart, Area_SparkRun};
-Callback D_80118194[2] = {Area_SparkFly, Area_SparkDrift};
-Callback D_8011819C[4] = {Area_ShardsStart, Area_ShardsEmit, Area_ShardsEmitSlower, Area_ShardsFade};
+GuestCallback D_8011818C[2] = {GUEST_CELL(Area_SparkStart), GUEST_CELL(Area_SparkRun)};
+GuestCallback D_80118194[2] = {GUEST_CELL(Area_SparkFly), GUEST_CELL(Area_SparkDrift)};
+GuestCallback D_8011819C[4] = {GUEST_CELL(Area_ShardsStart), GUEST_CELL(Area_ShardsEmit),
+                               GUEST_CELL(Area_ShardsEmitSlower), GUEST_CELL(Area_ShardsFade)};
 
 /* D_801181AC */
-Callback g_AreaStepHandlers[2] = {Area_DimPaletteStart, Area_DimPaletteFade};
+GuestCallback g_AreaStepHandlers[2] = {GUEST_CELL(Area_DimPaletteStart), GUEST_CELL(Area_DimPaletteFade)};
 
 /* D_801181B4 */
-Callback g_AreaStep2StepHandlers[3] = {Area_AdvanceActorStepOp, Area_SpawnShardsOnFlag, Area_GlowFadeOut};
+GuestCallback g_AreaStep2StepHandlers[3] = {GUEST_CELL(Area_AdvanceActorStepOp), GUEST_CELL(Area_SpawnShardsOnFlag),
+                                            GUEST_CELL(Area_GlowFadeOut)};

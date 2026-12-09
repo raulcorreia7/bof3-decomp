@@ -6,21 +6,21 @@
 #include "overlays/boss/boss.h"
 
 /* D_800C1D04 */
-extern u8       g_BossGaistScripts[];
+extern u8            g_BossGaistScripts[];
 /* D_800C1D10 */
-extern u8       g_BossTorchScripts[];
+extern u8            g_BossTorchScripts[];
 /* D_800C1D1C */
-extern u16      g_BossGaistSoundIds[];
+extern u16           g_BossGaistSoundIds[];
 /* D_800C1D24 */
-extern u16      g_BossTorchSoundIds[];
+extern u16           g_BossTorchSoundIds[];
 /* D_800C1D68 */
-extern Callback g_BossTorchModeHandlers[];
+extern GuestCallback g_BossTorchModeHandlers[];
 /* D_800C1D98 */
-extern Callback g_BossTorchScriptHandlers[];
+extern GuestCallback g_BossTorchScriptHandlers[];
 /* D_800C1DA4 */
-extern Callback g_BossSample9ModeHandlers[];
+extern GuestCallback g_BossSample9ModeHandlers[];
 /* D_800C1DD4 */
-extern Callback g_BossSample9ScriptHandlers[];
+extern GuestCallback g_BossSample9ScriptHandlers[];
 
 void Boss_DoNothing(void);
 void Boss_DoNothing_800C18FC(void);

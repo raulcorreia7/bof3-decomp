@@ -7,7 +7,7 @@ static void Area_ParchRingDraw(s16 x, s16 y, s16 radius_x, s16 radius_y);
 
 /* func_801F31E8 */
 MATCH static void Area_UpdateMode_801F31E8(void) {
-    SYS_DISPATCH_BYTE(D_801F3EE4, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(D_801F3EE4, SELF(Actor)->header.mode);
 }
 
 /* func_801F322C */
@@ -266,9 +266,10 @@ MATCH void Area_ParchGiveItemEvent(void) {
     }
 }
 
-Callback D_801F3ED8[3] = {func_801F2C60, Area_UpdateSpin, Area_ClearActor};
+GuestCallback D_801F3ED8[3] = {GUEST_CELL(func_801F2C60), GUEST_CELL(Area_UpdateSpin), GUEST_CELL(Area_ClearActor)};
 
-Callback D_801F3EE4[4] = {Area_ParchRingStart, Area_ParchRingGrow, func_801F333C, Area_ParchRingEnd};
+GuestCallback D_801F3EE4[4] = {GUEST_CELL(Area_ParchRingStart), GUEST_CELL(Area_ParchRingGrow),
+                               GUEST_CELL(func_801F333C), GUEST_CELL(Area_ParchRingEnd)};
 
 u8 D_801F3EF4[36] = {0,  0,  40, 0, 44, 38, 18, 32, 32, 0, 0,  0,  0,  0,  44, 0, 40, 38,
                      18, 38, 38, 0, 0,  0,  0,  0,  44, 0, 40, 38, 18, 32, 34, 0, 0,  0};
@@ -645,24 +646,24 @@ AreaDefRow g_AreaDefRows[2] = {
     {{21, 1, 0, 16}, g_AreaDefTarget1}
 };
 
-Callback g_AreaAreaScripts[16] = {Area_ParchSpawnType4AtMember0,
-                                  Area_ParchSpawnType3AtMember0,
-                                  Area_StopSequence,
-                                  Area_PlaySequence,
-                                  Area_FadeOutSequence,
-                                  Area_PlayBGM,
-                                  Area_ParchSpawnType3AtMember1,
-                                  Area_ParchSpawnType3AtMember2,
-                                  Area_ParchSpawnEffect78,
-                                  Area_ParchSpawnType1AtMember1,
-                                  Area_ParchSpawnType1AtMember2,
-                                  Area_ParchSpawnType4AtMember1,
-                                  Area_ParchSpawnType4AtMember2,
-                                  Area_ParchSpawnType5AtMember1,
-                                  Area_ParchSpawnType5AtMember2,
-                                  Area_GiveSeaCharts};
+GuestCallback g_AreaAreaScripts[16] = {GUEST_CELL(Area_ParchSpawnType4AtMember0),
+                                       GUEST_CELL(Area_ParchSpawnType3AtMember0),
+                                       GUEST_CELL(Area_StopSequence),
+                                       GUEST_CELL(Area_PlaySequence),
+                                       GUEST_CELL(Area_FadeOutSequence),
+                                       GUEST_CELL(Area_PlayBGM),
+                                       GUEST_CELL(Area_ParchSpawnType3AtMember1),
+                                       GUEST_CELL(Area_ParchSpawnType3AtMember2),
+                                       GUEST_CELL(Area_ParchSpawnEffect78),
+                                       GUEST_CELL(Area_ParchSpawnType1AtMember1),
+                                       GUEST_CELL(Area_ParchSpawnType1AtMember2),
+                                       GUEST_CELL(Area_ParchSpawnType4AtMember1),
+                                       GUEST_CELL(Area_ParchSpawnType4AtMember2),
+                                       GUEST_CELL(Area_ParchSpawnType5AtMember1),
+                                       GUEST_CELL(Area_ParchSpawnType5AtMember2),
+                                       GUEST_CELL(Area_GiveSeaCharts)};
 
-Callback g_AreaSteps[1] = {func_801F35B0};
+GuestCallback g_AreaSteps[1] = {GUEST_CELL(func_801F35B0)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

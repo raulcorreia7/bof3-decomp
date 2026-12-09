@@ -666,7 +666,7 @@ MATCH static void Battle_DrawSelectionFrame(s32 x_in, s32 y_in, s32 width, s32 h
 
 /* func_800B2088 */
 MATCH void Battle_UpdatePanelMode(void) {
-    g_BattlePanelModeHandlers[g_UIPanelCurrent->mode]();
+    CALL_GUEST(g_BattlePanelModeHandlers[g_UIPanelCurrent->mode])();
 }
 
 /* func_800B20CC */
@@ -680,7 +680,7 @@ MATCH void UI_CursorDrawPanel(void) {
 
 /* func_800B2104 */
 MATCH static void Battle_DrawInventoryPanel(void) {
-    g_BattleInventoryPanelStepHandlers[g_UIPanelCurrent->state]();
+    CALL_GUEST(g_BattleInventoryPanelStepHandlers[g_UIPanelCurrent->state])();
     Menu_DrawInventoryWindow(g_UIPanelCurrent);
 }
 
@@ -727,7 +727,7 @@ MATCH static void Battle_PanelSlideOutOption(void) {
 
 /* func_800B2258 */
 MATCH static void Battle_UpdateAbilityListPanel(void) {
-    g_BattleAbilityListPanelStepHandlers[g_UIPanelCurrent->state]();
+    CALL_GUEST(g_BattleAbilityListPanelStepHandlers[g_UIPanelCurrent->state])();
     func_800B2C90(g_UIPanelCurrent);
 }
 
@@ -754,7 +754,7 @@ MATCH static void Battle_AbilityListPanelSlideIn(void) {
  */
 /* func_800B232C */
 MATCH static void Battle_UpdateEquipComparePanel(void) {
-    g_BattleEquipComparePanelStepHandlers[BATTLE_PANEL_TASK->state]();
+    CALL_GUEST(g_BattleEquipComparePanelStepHandlers[BATTLE_PANEL_TASK->state])();
     /* FAKE: retail reads g_CharSlot as u8[]. */
     Battle_DrawEquipCompareWindow(
         ((u8*)g_CharSlot)[g_SaveData.party.order[PARTY_ORDER_BATTLE][g_UIPanelCurrent->v.selection.member]],
@@ -788,7 +788,7 @@ MATCH static void Battle_EquipComparePanelSlideIn(void) {
 
 /* func_800B2478 */
 MATCH static void Battle_UpdateEquipChoicePanel(void) {
-    g_BattleEquipChoicePanelStepHandlers[g_UIPanelCurrent->state]();
+    CALL_GUEST(g_BattleEquipChoicePanelStepHandlers[g_UIPanelCurrent->state])();
     Menu_DrawEquipChoiceWindow(g_UIPanelCurrent);
 }
 
@@ -1448,35 +1448,39 @@ SpriteRunPart s_BattlePanelValueRun[14] = {
     {15, 0, 3             },
     {0,  0, SPRITE_RUN_END},
 };
-static u8 s_gap_800B6E06_0                         = 0x00;
-static u8 s_gap_800B6E06_1                         = 0x00;
+static u8     s_gap_800B6E06_0                      = 0x00;
+static u8     s_gap_800B6E06_1                      = 0x00;
 /* D_800B6E08 */
-Callback  g_BattlePanelModeHandlers[6]             = {UI_CursorDrawPanel,
-                                                      Battle_DrawInventoryPanel,
-                                                      Battle_UpdateAbilityListPanel,
-                                                      Battle_UpdateEquipComparePanel,
-                                                      Battle_UpdateEquipChoicePanel,
-                                                      Battle_RunUseEquipPanel};
+GuestCallback g_BattlePanelModeHandlers[6]          = {GUEST_CELL(UI_CursorDrawPanel),
+                                                       GUEST_CELL(Battle_DrawInventoryPanel),
+                                                       GUEST_CELL(Battle_UpdateAbilityListPanel),
+                                                       GUEST_CELL(Battle_UpdateEquipComparePanel),
+                                                       GUEST_CELL(Battle_UpdateEquipChoicePanel),
+                                                       GUEST_CELL(Battle_RunUseEquipPanel)};
 /* D_800B6E20 */
-Callback  g_BattleInventoryPanelStepHandlers[5]    = {Battle_DoNothing_800B20CC, Battle_PanelSlideLeft,
-                                                      Battle_InventoryPanelSlideRight, Battle_InventoryPanelSlideSettle,
-                                                      Battle_PanelSlideOutOption};
+GuestCallback g_BattleInventoryPanelStepHandlers[5] = {
+    GUEST_CELL(Battle_DoNothing_800B20CC), GUEST_CELL(Battle_PanelSlideLeft),
+    GUEST_CELL(Battle_InventoryPanelSlideRight), GUEST_CELL(Battle_InventoryPanelSlideSettle),
+    GUEST_CELL(Battle_PanelSlideOutOption)};
 /* D_800B6E34 */
-Callback  g_BattleAbilityListPanelStepHandlers[3]  = {Battle_DoNothing_800B20CC, Battle_PanelSlideOutOption_800B22AC,
-                                                      Battle_AbilityListPanelSlideIn};
+GuestCallback g_BattleAbilityListPanelStepHandlers[3]  = {GUEST_CELL(Battle_DoNothing_800B20CC),
+                                                          GUEST_CELL(Battle_PanelSlideOutOption_800B22AC),
+                                                          GUEST_CELL(Battle_AbilityListPanelSlideIn)};
 /* D_800B6E40 */
-Callback  g_BattleEquipComparePanelStepHandlers[4] = {Battle_DoNothing_800B20CC, Battle_PanelSlideOutMenu,
-                                                      Menu_SetPosX_800B23F8, Battle_EquipComparePanelSlideIn};
+GuestCallback g_BattleEquipComparePanelStepHandlers[4] = {
+    GUEST_CELL(Battle_DoNothing_800B20CC), GUEST_CELL(Battle_PanelSlideOutMenu), GUEST_CELL(Menu_SetPosX_800B23F8),
+    GUEST_CELL(Battle_EquipComparePanelSlideIn)};
 /* D_800B6E50 */
-Callback  g_BattleEquipChoicePanelStepHandlers[4]  = {Battle_DoNothing_800B20CC, Battle_EquipChoicePanelSlideIn,
-                                                      Battle_PanelSlideOutOption_800B250C, UI_PanelSlideLeft};
-static u8 s_BattleInvTitleItem[8]                  = "ITEM";
-static u8 s_BattleInvTitleWeapon[8]                = "WEAPON";
-static u8 s_BattleInvTitleArmor[8]                 = "ARMOR";
-static u8 s_BattleInvTitleOption[8]                = "OPTION";
-static u8 s_BattleInvTitleVital[8]                 = "VITAL";
+GuestCallback g_BattleEquipChoicePanelStepHandlers[4] = {
+    GUEST_CELL(Battle_DoNothing_800B20CC), GUEST_CELL(Battle_EquipChoicePanelSlideIn),
+    GUEST_CELL(Battle_PanelSlideOutOption_800B250C), GUEST_CELL(UI_PanelSlideLeft)};
+static u8 s_BattleInvTitleItem[8]   = "ITEM";
+static u8 s_BattleInvTitleWeapon[8] = "WEAPON";
+static u8 s_BattleInvTitleArmor[8]  = "ARMOR";
+static u8 s_BattleInvTitleOption[8] = "OPTION";
+static u8 s_BattleInvTitleVital[8]  = "VITAL";
 /* D_800B6E88 */
-u8*       g_MenuInventoryTitles[5]                 = {
+u8*       g_MenuInventoryTitles[5]  = {
     s_BattleInvTitleItem, s_BattleInvTitleWeapon, s_BattleInvTitleArmor, s_BattleInvTitleOption, s_BattleInvTitleVital,
 };
 static char s_BattleAbilTitleHeal[8]   = "HEAL";

@@ -3,7 +3,7 @@
 
 /* func_801D2740 */
 MATCH void Battle_UpdateTurnSetup(void) {
-    g_BattleTurnSetupStepHandlers[g_Battle.phase.step]();
+    CALL_GUEST(g_BattleTurnSetupStepHandlers[g_Battle.phase.step])();
 }
 
 /* func_801D277C */
@@ -93,7 +93,7 @@ MATCH void Battle_TurnSetupWait(void) {
 
 /* func_801D2AA8 */
 MATCH void Battle_UpdateTurns(void) {
-    g_BattleTurnsStepHandlers[g_Battle.phase.step]();
+    CALL_GUEST(g_BattleTurnsStepHandlers[g_Battle.phase.step])();
     if ((g_PadStates[0].held & g_InputMasks[BATTLE_INPUT_CANCEL]) != 0u) {
         g_Battle.flags &= ~BATTLE_STATE_COMMAND_ARMED;
     }
@@ -101,7 +101,7 @@ MATCH void Battle_UpdateTurns(void) {
 
 /* func_801D2B1C */
 MATCH void Battle_RunTurnNext(void) {
-    g_BattleTurnNextSubStepHandlers[g_Battle.phase.sub_step]();
+    CALL_GUEST(g_BattleTurnNextSubStepHandlers[g_Battle.phase.sub_step])();
 }
 
 /* Advances the battle actor: takes the next actor from the turn table, writes the panel rows of
@@ -207,7 +207,7 @@ MATCH void Battle_TurnNextStart(void) {
 
 /* func_801D3014 */
 MATCH void Battle_RunTurnAction(void) {
-    g_BattleTurnActionSubStepHandlers[g_Battle.phase.sub_step]();
+    CALL_GUEST(g_BattleTurnActionSubStepHandlers[g_Battle.phase.sub_step])();
 }
 
 /* func_801D3050 */
@@ -248,7 +248,7 @@ MATCH void Battle_TurnActionAttack(void) {
 
 /* func_801D31C0 */
 MATCH void Battle_RunTurnActionEscape(void) {
-    g_BattleTurnEscapeStepHandlers[g_Battle.ui_step]();
+    CALL_GUEST(g_BattleTurnEscapeStepHandlers[g_Battle.ui_step])();
 }
 
 /* func_801D31FC */
@@ -273,5 +273,5 @@ MATCH void Battle_TurnEscapeWait(void) {
 
 /* func_801D32C8 */
 MATCH void Battle_RunTurnActionAbility(void) {
-    g_BattleTurnAbilityStepHandlers[g_Battle.ui_step]();
+    CALL_GUEST(g_BattleTurnAbilityStepHandlers[g_Battle.ui_step])();
 }

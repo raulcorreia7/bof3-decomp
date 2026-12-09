@@ -6,7 +6,7 @@ static void BMagic_FrostRingDraw(void);
 /* func_801EF710 */
 static void BMagic_FrostDrawStarburst(void);
 
-static Callback s_BMagicFrostRingTaskModeHandlers[];
+static GuestCallback s_BMagicFrostRingTaskModeHandlers[];
 
 static void BMagic_FrostWait(void);
 static void BMagic_FrostStart(void);
@@ -54,7 +54,7 @@ MATCH static void BMagic_FrostWait(void) {
 
 /* func_801EEE4C */
 MATCH static void BMagic_FrostRingTask(void) {
-    SYS_DISPATCH_BYTE(s_BMagicFrostRingTaskModeHandlers, SELF(PartyMember)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(s_BMagicFrostRingTaskModeHandlers, SELF(PartyMember)->header.mode);
     if (g_BattleEffectBattler->param.timer != 0xFF) {
         BMagic_FrostRingSetMatrix();
         BMagic_FrostRingDraw();
@@ -262,5 +262,6 @@ MATCH static void BMagic_FrostDrawStarburst(void) {
 }
 
 /* D_801EF988 */
-static Callback s_BMagicFrostRingTaskModeHandlers[4] = {BMagic_FrostRingHit, BMagic_FrostRingGrow, BMagic_FrostRingSpin,
-                                                        BMagic_FrostRingFade};
+static GuestCallback s_BMagicFrostRingTaskModeHandlers[4] = {
+    GUEST_CELL(BMagic_FrostRingHit), GUEST_CELL(BMagic_FrostRingGrow), GUEST_CELL(BMagic_FrostRingSpin),
+    GUEST_CELL(BMagic_FrostRingFade)};

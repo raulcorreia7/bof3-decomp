@@ -332,5 +332,7 @@ MATCH s32 Menu_Item_Use(u8 save_slot, u8 item_id, u8 record_value) {
     if (g_Items[item_id].flags == 0) {
         return 2;
     }
-    return g_MenuItemUseHandlers[g_SaveRecordTypeCommands[item_id]](save_slot, record_value) & BYTE_MASK;
+    return CALL_GUEST_AS(MenuItemCallback, g_MenuItemUseHandlers[g_SaveRecordTypeCommands[item_id]])(save_slot,
+                                                                                                     record_value) &
+           BYTE_MASK;
 }

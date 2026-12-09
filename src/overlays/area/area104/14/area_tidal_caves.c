@@ -24,7 +24,7 @@ MATCH void func_801F4238(void) {
 MATCH static void Area_UpdateStepGauge(void) {
     Actor* work = SELF(Actor);
 
-    D_801F6B10[work->header.step]();
+    CALL_GUEST(D_801F6B10[work->header.step])();
     Area_UpdateRunGauge();
 }
 
@@ -116,7 +116,7 @@ MATCH static bool Area_TestViewInput(void) {
 
 /* func_801F53D4 */
 MATCH static void Area_UpdateMode_801F53D4(void) {
-    SYS_DISPATCH_BYTE(D_801F6B18, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(D_801F6B18, SELF(Actor)->header.mode);
 }
 
 /* Shared code, placed here for link order. */

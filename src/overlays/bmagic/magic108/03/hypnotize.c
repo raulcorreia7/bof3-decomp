@@ -1,7 +1,7 @@
 /* magic108: one source file; the bytes show no boundary inside this image. */
 #include "magic108_03.h"
 
-static Callback s_BMagicHypnotizeChildModeHandlers[];
+static GuestCallback s_BMagicHypnotizeChildModeHandlers[];
 
 /* func_801EEC5C */
 static void BMagic_HypnotizeStart(void);
@@ -39,7 +39,7 @@ MATCH static void BMagic_HypnotizeStart(void) {
 
 /* func_801EED7C */
 MATCH static void BMagic_HypnotizeChild(void) {
-    SYS_DISPATCH_BYTE(s_BMagicHypnotizeChildModeHandlers, SELF(PartyMember)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(s_BMagicHypnotizeChildModeHandlers, SELF(PartyMember)->header.mode);
     if (SELF(PartyMember)->header.flags != 0) {
         BMagic_HypnotizeForwardMatrix();
         BMagic_HypnotizeDrawQuads();
@@ -313,6 +313,7 @@ MATCH static void BMagic_HypnotizeDrawQuads(void) {
 }
 
 /* D_801EFC9C */
-static Callback s_BMagicHypnotizeChildModeHandlers[6] = {BMagic_HypnotizeChildInit,  BMagic_HypnotizeChildFly,
-                                                         BMagic_HypnotizeChildChime, Effect_AdvanceOnTick,
-                                                         BMagic_HypnotizeChildHold,  BMagic_HypnotizeChildEnd};
+static GuestCallback s_BMagicHypnotizeChildModeHandlers[6] = {
+    GUEST_CELL(BMagic_HypnotizeChildInit),  GUEST_CELL(BMagic_HypnotizeChildFly),
+    GUEST_CELL(BMagic_HypnotizeChildChime), GUEST_CELL(Effect_AdvanceOnTick),
+    GUEST_CELL(BMagic_HypnotizeChildHold),  GUEST_CELL(BMagic_HypnotizeChildEnd)};

@@ -5,7 +5,7 @@ static void Actor_DrawValueDigits(s16 x, s16 y, u8 unused, u8 palette);
 
 /* func_8019F2CC */
 MATCH void Actor_ValuePopupRun(void) {
-    g_ActorValuePopupModeHandlers[SELF(Actor)->header.mode]();
+    CALL_GUEST(g_ActorValuePopupModeHandlers[SELF(Actor)->header.mode])();
 }
 
 /* func_8019F310 */
@@ -202,7 +202,7 @@ MATCH void func_8019F840(void) {
 
 /* func_8019F98C */
 MATCH void Actor_DispatchTaskMode(void) {
-    g_TaskModeHandlers[SELF(Actor)->header.mode]();
+    CALL_GUEST(g_TaskModeHandlers[SELF(Actor)->header.mode])();
 }
 
 /* func_8019F9D0 */

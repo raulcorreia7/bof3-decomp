@@ -35,7 +35,7 @@ MATCH static void Boss_AmalgamInitEnemyScript(void) {
 
 /* func_800C18F8 */
 MATCH static void Boss_AmalgamUpdateDeathStep(void) {
-    SYS_DISPATCH_TASK(g_BossAmalgamDeathStepHandlers, sub_step, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_BossAmalgamDeathStepHandlers, sub_step, g_Self);
 }
 
 /* func_800C193C */
@@ -176,33 +176,36 @@ MATCH static void Boss_AmalgamDeathDrawFade(s32 shade) {
 }
 
 /* D_800C1E14 */
-u8       g_BossAmalgamEnemyScript[12]     = {0x00, 0x80, 0x01, 0x81, 0x02, 0x82, 0x01, 0x81, 0x00, 0x80, 0x00, 0x00};
+u8  g_BossAmalgamEnemyScript[12]     = {0x00, 0x80, 0x01, 0x81, 0x02, 0x82, 0x01, 0x81, 0x00, 0x80, 0x00, 0x00};
 /* D_800C1E20 */
-u16      g_BossAmalgamEnemyActions[34]    = {0x0600, 0x0600, 0xFFFF, 0x0601, 0x8401, 0x031E, 0x2018, 0x0307, 0x2718,
-                                             0x0307, 0x2E18, 0x0307, 0x3518, 0x0307, 0x3C18, 0x0307, 0x4318, 0x0307,
-                                             0x4A18, 0x0307, 0x08FF, 0,      0x8401, 0x031E, 0x5118, 0x0307, 0x5818,
-                                             0x0307, 0x5F18, 0x1707, 0x6601, 0x0A1E, 0x01FF, 0};
+u16 g_BossAmalgamEnemyActions[34]    = {0x0600, 0x0600, 0xFFFF, 0x0601, 0x8401, 0x031E, 0x2018, 0x0307, 0x2718,
+                                        0x0307, 0x2E18, 0x0307, 0x3518, 0x0307, 0x3C18, 0x0307, 0x4318, 0x0307,
+                                        0x4A18, 0x0307, 0x08FF, 0,      0x8401, 0x031E, 0x5118, 0x0307, 0x5818,
+                                        0x0307, 0x5F18, 0x1707, 0x6601, 0x0A1E, 0x01FF, 0};
 /* D_800C1E64 */
-u8*      g_BossAmalgamPaletteAnimation[4] = {(u8*)&g_BossAmalgamEnemyActions[4], (u8*)&g_BossAmalgamEnemyActions[22],
-                                             (u8*)&g_BossAmalgamEnemyActions[4], (u8*)&g_BossAmalgamEnemyActions[22]};
+u8* g_BossAmalgamPaletteAnimation[4] = {(u8*)&g_BossAmalgamEnemyActions[4], (u8*)&g_BossAmalgamEnemyActions[22],
+                                        (u8*)&g_BossAmalgamEnemyActions[4], (u8*)&g_BossAmalgamEnemyActions[22]};
 /* D_800C1E74 */
-Callback g_BossModeHandlers[12]           = {Boss_AmalgamInitEnemyScript,
-                                             Battle_EnemyDoNothing,
-                                             Battle_EnemyRequestStance,
-                                             Battle_EnemyUpdateIdle,
-                                             Battle_EnemyModeStartAction,
-                                             Battle_EnemyUpdateStrike,
-                                             Boss_RunStep,
-                                             Battle_EnemyUpdateCast,
-                                             Battle_EnemyUpdateAction,
-                                             Battle_EnemyRunEscapeStep,
-                                             Battle_EnemyDoNothing,
-                                             func_801E5288};
+GuestCallback g_BossModeHandlers[12] = {GUEST_CELL(Boss_AmalgamInitEnemyScript),
+                                        GUEST_CELL(Battle_EnemyDoNothing),
+                                        GUEST_CELL(Battle_EnemyRequestStance),
+                                        GUEST_CELL(Battle_EnemyUpdateIdle),
+                                        GUEST_CELL(Battle_EnemyModeStartAction),
+                                        GUEST_CELL(Battle_EnemyUpdateStrike),
+                                        GUEST_CELL(Boss_RunStep),
+                                        GUEST_CELL(Battle_EnemyUpdateCast),
+                                        GUEST_CELL(Battle_EnemyUpdateAction),
+                                        GUEST_CELL(Battle_EnemyRunEscapeStep),
+                                        GUEST_CELL(Battle_EnemyDoNothing),
+                                        GUEST_CELL(func_801E5288)};
 /* D_800C1EA4 */
-Callback g_BossStepHandlers[6] = {Battle_EnemyEnterStep1,   Battle_EnemyUpdateDamage,    Battle_EnemyEnterStep1,
-                                  Battle_EnemyUpdateRecoil, Boss_AmalgamUpdateDeathStep, Battle_EnemyRunHPChange};
+GuestCallback g_BossStepHandlers[6]  = {GUEST_CELL(Battle_EnemyEnterStep1),      GUEST_CELL(Battle_EnemyUpdateDamage),
+                                        GUEST_CELL(Battle_EnemyEnterStep1),      GUEST_CELL(Battle_EnemyUpdateRecoil),
+                                        GUEST_CELL(Boss_AmalgamUpdateDeathStep), GUEST_CELL(Battle_EnemyRunHPChange)};
 /* D_800C1EBC */
-Callback g_BossAmalgamDeathStepHandlers[4] = {Boss_AmalgamDeathWait, Boss_AmalgamDeathStart, Boss_AmalgamDeathWipe,
-                                              Boss_AmalgamDeathEnd};
+GuestCallback g_BossAmalgamDeathStepHandlers[4] = {GUEST_CELL(Boss_AmalgamDeathWait),
+                                                   GUEST_CELL(Boss_AmalgamDeathStart),
+                                                   GUEST_CELL(Boss_AmalgamDeathWipe), GUEST_CELL(Boss_AmalgamDeathEnd)};
 /* D_800C1ECC */
-Callback g_BossEnemyScriptModeHandlers[3]  = {Boss_DoNothing, Boss_DoNothing_800C1B58, Boss_DoNothing_800C1B60};
+GuestCallback g_BossEnemyScriptModeHandlers[3]  = {GUEST_CELL(Boss_DoNothing), GUEST_CELL(Boss_DoNothing_800C1B58),
+                                                   GUEST_CELL(Boss_DoNothing_800C1B60)};

@@ -1,13 +1,14 @@
 #include "area088_13.h"
 
-Callback D_801F61A0[5]            = {func_801F3BC4, func_801F3C50, Area_WidenActor, Area_RequestRestartOnEntryChange,
-                                     Area_ActorZoomOut};
-Callback D_801F61B4[2]            = {Area_ActorNextStep, Area_UpdateHUD};
+GuestCallback D_801F61A0[5] = {GUEST_CELL(func_801F3BC4), GUEST_CELL(func_801F3C50), GUEST_CELL(Area_WidenActor),
+                               GUEST_CELL(Area_RequestRestartOnEntryChange), GUEST_CELL(Area_ActorZoomOut)};
+GuestCallback D_801F61B4[2] = {GUEST_CELL(Area_ActorNextStep), GUEST_CELL(Area_UpdateHUD)};
 /* D_801F61BC */
-Callback g_AreaStepHandlers[4]    = {Area_SlideScreenLeft, Area_SlideScreenX, Area_Update, Area_SlideHUDBannerLeft};
+GuestCallback g_AreaStepHandlers[4]    = {GUEST_CELL(Area_SlideScreenLeft), GUEST_CELL(Area_SlideScreenX),
+                                          GUEST_CELL(Area_Update), GUEST_CELL(Area_SlideHUDBannerLeft)};
 /* D_801F61CC */
-Callback g_AreaSubStepHandlers[4] = {Area_SetScreenBottom, Area_RaiseHUDBanner, Area_CountHUDBannerHold,
-                                     Area_StepHUDBannerDown};
+GuestCallback g_AreaSubStepHandlers[4] = {GUEST_CELL(Area_SetScreenBottom), GUEST_CELL(Area_RaiseHUDBanner),
+                                          GUEST_CELL(Area_CountHUDBannerHold), GUEST_CELL(Area_StepHUDBannerDown)};
 
 u8 D_801F61DC[112] = {0x70, 0x30, 0x00, 0x00, 0x38, 0x10, 0x08, 0x50, 0x38, 0x08, 0x08, 0x60, 0x38, 0x10, 0x08, 0x68,
                       0x80, 0x18, 0x00, 0x38, 0x08, 0x18, 0x00, 0x50, 0x08, 0x08, 0x40, 0x50, 0x08, 0x08, 0x48, 0x50,
@@ -17,4 +18,5 @@ u8 D_801F61DC[112] = {0x70, 0x30, 0x00, 0x00, 0x38, 0x10, 0x08, 0x50, 0x38, 0x08
                       0x08, 0x08, 0x50, 0x68, 0x08, 0x08, 0x58, 0x68, 0x10, 0x00, 0x06, 0x00, 0x80, 0x00, 0x08, 0x00,
                       0x20, 0x00, 0x0A, 0x00, 0x40, 0x00, 0x0C, 0x00, 0x08, 0x00, 0x0E, 0x00, 0x04, 0x00, 0x12, 0x00};
 
-Callback D_801F624C[3] = {Area_ActorSpawnFlock, Area_ActorStartFlying, Area_ActorFly};
+GuestCallback D_801F624C[3] = {GUEST_CELL(Area_ActorSpawnFlock), GUEST_CELL(Area_ActorStartFlying),
+                               GUEST_CELL(Area_ActorFly)};

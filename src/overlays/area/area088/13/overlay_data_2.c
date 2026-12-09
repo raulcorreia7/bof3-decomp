@@ -15,4 +15,5 @@ u8 g_FlockScript[4][2] ALIGNED(4) = {
     {0x01, 0x01}
 };
 /* D_801F6270 */
-Callback g_AreaDispatchModeHandlers[2] ALIGNED(4) = {(Callback)func_801F5170, (Callback)Area_StepStreamSetDrawMode};
+GuestCallback g_AreaDispatchModeHandlers[2] ALIGNED(4) = {GUEST_CELL(func_801F5170),
+                                                          GUEST_CELL(Area_StepStreamSetDrawMode)};

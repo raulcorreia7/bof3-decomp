@@ -10,7 +10,7 @@ static void Area_GarrFightRedrawSprites(void);
 
 /* func_801F2C04 */
 MATCH static void Area_GarrFightFlashUpdate(void) {
-    SYS_DISPATCH_BYTE(g_AreaGarrFightFlashModeHandlers, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(g_AreaGarrFightFlashModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F2C48 */
@@ -114,7 +114,7 @@ MATCH static void Area_GarrFightRedrawSprites(void) {
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F309C */
 MATCH static void Area_GarrFightBlinkUpdate(void) {
-    SYS_DISPATCH_BYTE(g_AreaGarrFightBlinkModeHandlers, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(g_AreaGarrFightBlinkModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* Spawns two actors from D_801F3D4C and starts the script D_801F3D70 picks for the party's selector. */
@@ -355,13 +355,13 @@ MATCH static void Area_AngelTowerGarrFightFadePalette(s32 delta) {
 }
 
 /* D_801F3D2C */
-Callback g_AreaGarrFightFlashModeHandlers[5] = {Area_AngelTowerGarrFightFadeStart, Area_GarrFightFlashFadeIn,
-                                                Area_AngelTowerGarrFightFadeStep, Area_GarrFightFlashCount,
-                                                Area_DrawGarrFight};
+GuestCallback g_AreaGarrFightFlashModeHandlers[5] = {
+    GUEST_CELL(Area_AngelTowerGarrFightFadeStart), GUEST_CELL(Area_GarrFightFlashFadeIn),
+    GUEST_CELL(Area_AngelTowerGarrFightFadeStep), GUEST_CELL(Area_GarrFightFlashCount), GUEST_CELL(Area_DrawGarrFight)};
 
 /* D_801F3D40 */
-Callback g_AreaGarrFightBlinkModeHandlers[3] = {Area_GarrFightBlinkStart, Area_GarrFightBlinkStep,
-                                                Actor_FreePaletteFades};
+GuestCallback g_AreaGarrFightBlinkModeHandlers[3] = {
+    GUEST_CELL(Area_GarrFightBlinkStart), GUEST_CELL(Area_GarrFightBlinkStep), GUEST_CELL(Actor_FreePaletteFades)};
 
 u8 D_801F3D4C[0x24] = {2, 1,   170, 0, 3, 3, 1,  37, 0,  65, 4, 2, 0,   104, 255, 255, 9, 1,
                        1, 130, 0,   3, 3, 1, 37, 0,  65, 6,  2, 0, 104, 255, 255, 0,   0, 0};
@@ -486,16 +486,16 @@ u8* g_AreaScripts14[12] = {g_AreaScript14_0, g_AreaScript14_1, g_AreaScript14_2,
                            g_AreaScript14_4, g_AreaScript14_5, g_AreaScript14_6,  g_AreaScript14_7,
                            g_AreaScript14_8, g_AreaScript14_9, g_AreaScript14_10, g_AreaScript14_11};
 
-Callback g_AreaAreaScripts[10] = {func_801F373C,
-                                  func_801F37C0,
-                                  func_801F38D0,
-                                  func_801F38F0,
-                                  func_801F39F4,
-                                  Area_AngelTowerGarrFightSelectScript,
-                                  Area_AngelTowerGarrFightStartPaletteAnimation,
-                                  Area_ActorFreePalette,
-                                  func_801F3BCC,
-                                  Area_AngelTowerGarrFightPlaySound};
+GuestCallback g_AreaAreaScripts[10] = {GUEST_CELL(func_801F373C),
+                                       GUEST_CELL(func_801F37C0),
+                                       GUEST_CELL(func_801F38D0),
+                                       GUEST_CELL(func_801F38F0),
+                                       GUEST_CELL(func_801F39F4),
+                                       GUEST_CELL(Area_AngelTowerGarrFightSelectScript),
+                                       GUEST_CELL(Area_AngelTowerGarrFightStartPaletteAnimation),
+                                       GUEST_CELL(Area_ActorFreePalette),
+                                       GUEST_CELL(func_801F3BCC),
+                                       GUEST_CELL(Area_AngelTowerGarrFightPlaySound)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,

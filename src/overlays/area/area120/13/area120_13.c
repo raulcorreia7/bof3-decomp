@@ -8,7 +8,7 @@ static void Area_GaistDrawPulse(s32 part, s32 span, s32 phase_step, s32 offset);
 
 /* func_801F2C18 */
 MATCH static void Area_GaistSparksUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F43C0, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(D_801F43C0, SELF(Actor)->header.mode);
 }
 
 /* func_801F2C5C */
@@ -60,7 +60,7 @@ MATCH void func_801F2DB0(void) {
 
 /* func_801F2DE4 */
 MATCH static void Area_GaistTilesUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F43D0, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(D_801F43D0, SELF(Actor)->header.mode);
 }
 
 /* Spawns a copy of the g_Actors[2] row in a free actor slot and advances the current task's mode. */
@@ -350,7 +350,7 @@ MATCH static u8 Area_GaistRunSparks(void) {
 
 /* func_801F3A38 */
 MATCH static void Area_GaistPulseUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F43E8, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE_CELL(D_801F43E8, SELF(Actor)->header.step);
 }
 
 /* func_801F3A7C */

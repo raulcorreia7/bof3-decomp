@@ -334,7 +334,7 @@ MATCH void func_801BD394(void) {
     if ((g_Game.walk_flags & (AREA_WALK_LEADER_SWITCH_ACTIVE | AREA_WALK_MENU_ACTIVE | AREA_WALK_TRANSITION)) || flag) {
         g_Game.current->u.field.mode.unsigned_value = 0;
     } else {
-        D_801CD1D8[g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK]();
+        CALL_GUEST(D_801CD1D8[g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK])();
     }
     if (g_Game.current->u.field.mode.unsigned_value == 0) {
         Script_Request(SELF(Actor)->direction);

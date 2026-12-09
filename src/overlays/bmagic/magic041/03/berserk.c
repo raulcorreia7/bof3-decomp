@@ -287,4 +287,5 @@ static const BMagicBerserkGlowStepHandlers s_BMagicBerserkGlowStepHandlers = {
 };
 
 /* D_801EFD8C */
-Callback g_BMagicEffectModeHandlers[2] = {BMagic_BerserkRingUpdate, BMagic_BerserkGlowUpdate};
+GuestCallback g_BMagicEffectModeHandlers[2] = {GUEST_CELL(BMagic_BerserkRingUpdate),
+                                               GUEST_CELL(BMagic_BerserkGlowUpdate)};

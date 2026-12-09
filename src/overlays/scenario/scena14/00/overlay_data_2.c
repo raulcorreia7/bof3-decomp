@@ -1,37 +1,33 @@
 #include "scena14_00.h"
 
 /* D_801FC468 */
-SceneActorCallback g_SceneActorDispatch[8] ALIGNED(4) = {
-    (SceneActorCallback)(void (*)(void))Scene_TalkNinaCamp,
-    (SceneActorCallback)(void (*)(void))Scene_TalkReiCamp,
-    (SceneActorCallback)(void (*)(void))Scene_TalkGarrCamp,
-    (SceneActorCallback)(void (*)(void))Scene_TalkMomoCamp,
-    (SceneActorCallback)(void (*)(void))Scene_TalkPecoCamp,
-    (SceneActorCallback)(void (*)(void))Scene_BeginStationScroll,
-    (SceneActorCallback)(void (*)(void))Scene_BeginCardKeyB,
-    (SceneActorCallback)(void (*)(void))Scene_BeginCardKeyA,
+SceneActorCell g_SceneActorDispatch[8] ALIGNED(4) = {
+    GUEST_CELL_AS(SceneActorCallback, Scene_TalkNinaCamp),  GUEST_CELL_AS(SceneActorCallback, Scene_TalkReiCamp),
+    GUEST_CELL_AS(SceneActorCallback, Scene_TalkGarrCamp),  GUEST_CELL_AS(SceneActorCallback, Scene_TalkMomoCamp),
+    GUEST_CELL_AS(SceneActorCallback, Scene_TalkPecoCamp),  GUEST_CELL_AS(SceneActorCallback, Scene_BeginStationScroll),
+    GUEST_CELL_AS(SceneActorCallback, Scene_BeginCardKeyB), GUEST_CELL_AS(SceneActorCallback, Scene_BeginCardKeyA),
 };
 
 /* D_801FC488 */
-Callback g_Scenario14RunHandlers[13] = {
-    Scene_JoinPartyRyuAdultReiNinaAdult,
-    Scene_SetPartyRyuAdultReiPeco,
-    Scene_SetPartyRyuAdultMomoPeco,
-    Party_SwapToWhelp,
-    Party_JoinRyuReiNinaAdult,
-    Party_JoinRyuNinaMomoYoung,
-    Scene_SetPartyRyuAdultGarrPeco,
-    Scene_SetPartyRyuAdultGarrNinaAdult,
-    Party_JoinRyuReiSaved,
-    Party_SwapToRyuNinaRei,
-    Party_LoadRyuGarrPecoAdult,
-    Scene_SetPartyRyuAdultNinaAdultRei,
-    Party_JoinRyuReiSavedCompanion,
+GuestCallback g_Scenario14RunHandlers[13] = {
+    GUEST_CELL(Scene_JoinPartyRyuAdultReiNinaAdult),
+    GUEST_CELL(Scene_SetPartyRyuAdultReiPeco),
+    GUEST_CELL(Scene_SetPartyRyuAdultMomoPeco),
+    GUEST_CELL(Party_SwapToWhelp),
+    GUEST_CELL(Party_JoinRyuReiNinaAdult),
+    GUEST_CELL(Party_JoinRyuNinaMomoYoung),
+    GUEST_CELL(Scene_SetPartyRyuAdultGarrPeco),
+    GUEST_CELL(Scene_SetPartyRyuAdultGarrNinaAdult),
+    GUEST_CELL(Party_JoinRyuReiSaved),
+    GUEST_CELL(Party_SwapToRyuNinaRei),
+    GUEST_CELL(Party_LoadRyuGarrPecoAdult),
+    GUEST_CELL(Scene_SetPartyRyuAdultNinaAdultRei),
+    GUEST_CELL(Party_JoinRyuReiSavedCompanion),
 };
 
 /* D_801FC4BC */
-Callback g_Scenario14DispatchHandlers[1] = {
-    Party_KeepOnlyRyuAdult,
+GuestCallback g_Scenario14DispatchHandlers[1] = {
+    GUEST_CELL(Party_KeepOnlyRyuAdult),
 };
 /* D_801FC4C0 */
 u8 g_SceneActorSlot ALIGNED(4) = 0x00;

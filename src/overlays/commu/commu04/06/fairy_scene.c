@@ -6,7 +6,7 @@ static void Fairy_SetupCopyItemPanel(void);
  * then the menu panels refresh while the game state is still zero. */
 /* func_801D0C04 */
 MATCH static void Fairy_UpdateCopyShop(void) {
-    g_Commu04StepHandlers[D_801F294C]();
+    CALL_GUEST(g_Commu04StepHandlers[D_801F294C])();
     if (g_GameRequest == GAME_REQUEST_IDLE) {
         UI_PanelUpdateTasks();
     }
@@ -14,7 +14,7 @@ MATCH static void Fairy_UpdateCopyShop(void) {
 
 /* func_801D0C5C */
 MATCH static void Fairy_UpdateCopyShopSteps(void) {
-    SYS_DISPATCH_BYTE(g_Commu04Step0StepHandlers, D_801F294D);
+    SYS_DISPATCH_BYTE_CELL(g_Commu04Step0StepHandlers, D_801F294D);
 }
 
 /* func_801D0C98 */
@@ -280,9 +280,10 @@ void Fairy_StartCopyJob(void);
 void Fairy_AskChooseOtherItem(void);
 
 /* D_801D1750 */
-Callback g_Commu04StepHandlers[2]      = {Fairy_UpdateCopyShopSteps, Fairy_EndCommuScene};
+GuestCallback g_Commu04StepHandlers[2]      = {GUEST_CELL(Fairy_UpdateCopyShopSteps), GUEST_CELL(Fairy_EndCommuScene)};
 /* D_801D1758 */
-Callback g_Commu04Step0StepHandlers[7] = {Fairy_AskCopyItem,        Fairy_OpenCopyItemPanel, Fairy_PickCopyItem,
-                                          Fairy_CloseCopyItemPanel, Fairy_ConfirmCopyItem,   Fairy_StartCopyJob,
-                                          Fairy_AskChooseOtherItem};
-u8       D_801D1774                    = 0x00;
+GuestCallback g_Commu04Step0StepHandlers[7] = {
+    GUEST_CELL(Fairy_AskCopyItem),        GUEST_CELL(Fairy_OpenCopyItemPanel), GUEST_CELL(Fairy_PickCopyItem),
+    GUEST_CELL(Fairy_CloseCopyItemPanel), GUEST_CELL(Fairy_ConfirmCopyItem),   GUEST_CELL(Fairy_StartCopyJob),
+    GUEST_CELL(Fairy_AskChooseOtherItem)};
+u8 D_801D1774 = 0x00;

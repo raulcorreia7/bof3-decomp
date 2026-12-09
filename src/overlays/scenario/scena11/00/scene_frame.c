@@ -10,7 +10,7 @@ MATCH static void Scene_BoatSwayUpdate(void) {
     entity = SELF(u8);
 #endif
 
-    g_SceneEntityTypeHandlers[entity[1]]();
+    CALL_GUEST(g_SceneEntityTypeHandlers[entity[1]])();
     g_AreaCameraRefreshCount = 2;
 }
 
@@ -247,7 +247,7 @@ MATCH void Scene_ModeEnterArea(void) {
 
 /* func_801F7748 */
 MATCH void Scene_ModeRun(void) {
-    SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.step);
+    SYS_DISPATCH_BYTE_CELL(g_SceneStateHandlers, g_ScenarioState.step);
 }
 
 /* func_801F7784 */
@@ -255,7 +255,8 @@ MATCH void Scene_ModeIdle(void) {
 }
 
 /* D_801FAEC0 */
-Callback g_SceneEntityTypeHandlers[3] = {Scene_BoatSwayInit, Scene_BoatSwayRight, Scene_BoatSwayLeft};
+GuestCallback g_SceneEntityTypeHandlers[3] = {GUEST_CELL(Scene_BoatSwayInit), GUEST_CELL(Scene_BoatSwayRight),
+                                              GUEST_CELL(Scene_BoatSwayLeft)};
 
 /* D_801FAECC */
 u8 g_SceneTreeDropModes[16] = {0x00, 0x00, 0x02, 0x02, 0x02, 0x04, 0x04, 0x04,
@@ -271,8 +272,11 @@ ScenarioHandlers g_Scenario11Handlers = {
 };
 
 /* D_801FAEF0 */
-Callback g_SceneFrameHandlers[3]  = {Scene_ModeStart, Scene_ModeEnterArea, Scene_ModeRun};
+GuestCallback g_SceneFrameHandlers[3]  = {GUEST_CELL(Scene_ModeStart), GUEST_CELL(Scene_ModeEnterArea),
+                                          GUEST_CELL(Scene_ModeRun)};
 /* D_801FAEFC */
-Callback g_SceneStateHandlers[10] = {
-    Scene_ModeIdle, Scene_RunBoatVoyage, Scene_RunBoatArrival,    Scene_ShisuIngredientsRun, Scene_IngredientHuntRun,
-    Scene_CafeRun,  Scene_RunParchShisu, Scene_ModeIdle_801F917C, Scene_RunMarinerVoyage,    Scene_RunVoyageEnd};
+GuestCallback g_SceneStateHandlers[10] = {GUEST_CELL(Scene_ModeIdle),          GUEST_CELL(Scene_RunBoatVoyage),
+                                          GUEST_CELL(Scene_RunBoatArrival),    GUEST_CELL(Scene_ShisuIngredientsRun),
+                                          GUEST_CELL(Scene_IngredientHuntRun), GUEST_CELL(Scene_CafeRun),
+                                          GUEST_CELL(Scene_RunParchShisu),     GUEST_CELL(Scene_ModeIdle_801F917C),
+                                          GUEST_CELL(Scene_RunMarinerVoyage),  GUEST_CELL(Scene_RunVoyageEnd)};

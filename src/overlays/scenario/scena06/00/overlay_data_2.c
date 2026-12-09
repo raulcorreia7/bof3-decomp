@@ -1,30 +1,30 @@
 #include "scena06_00.h"
 
 /* D_801FE42C */
-SceneActorCallback g_SceneActorDispatch[14] ALIGNED(4) = {(SceneActorCallback)(void (*)(void))Scene_ModeIdle_801FCE10,
-                                                          (SceneActorCallback)(void (*)(void))Scene_WyndiaCastleBegin,
-                                                          (SceneActorCallback)(void (*)(void))Scene_BeginWyndiaCourt,
-                                                          (SceneActorCallback)(void (*)(void))Scene_BeginCourtWalk,
-                                                          (SceneActorCallback)(void (*)(void))Scene_BeginCourtLook,
-                                                          (SceneActorCallback)(void (*)(void))Scene_MarkDockVisited,
-                                                          (SceneActorCallback)(void (*)(void))Scene_BeginDockArrival,
-                                                          (SceneActorCallback)(void (*)(void))Scene_BeginDockWarn,
-                                                          (SceneActorCallback)(void (*)(void))Scene_BeginShisuDock,
-                                                          (SceneActorCallback)(void (*)(void))Scene_BeginDockPay,
-                                                          (SceneActorCallback)(void (*)(void))Scene_BeginBeydReward,
-                                                          (SceneActorCallback)(void (*)(void))Scene_BeginLighthouseTalk,
-                                                          (SceneActorCallback)(void (*)(void))Scene_BeginWeaponLoot,
-                                                          (SceneActorCallback)(void (*)(void))Scene_BeginArmorLoot};
+SceneActorCell    g_SceneActorDispatch[14] ALIGNED(4) = {GUEST_CELL_AS(SceneActorCallback, Scene_ModeIdle_801FCE10),
+                                                         GUEST_CELL_AS(SceneActorCallback, Scene_WyndiaCastleBegin),
+                                                         GUEST_CELL_AS(SceneActorCallback, Scene_BeginWyndiaCourt),
+                                                         GUEST_CELL_AS(SceneActorCallback, Scene_BeginCourtWalk),
+                                                         GUEST_CELL_AS(SceneActorCallback, Scene_BeginCourtLook),
+                                                         GUEST_CELL_AS(SceneActorCallback, Scene_MarkDockVisited),
+                                                         GUEST_CELL_AS(SceneActorCallback, Scene_BeginDockArrival),
+                                                         GUEST_CELL_AS(SceneActorCallback, Scene_BeginDockWarn),
+                                                         GUEST_CELL_AS(SceneActorCallback, Scene_BeginShisuDock),
+                                                         GUEST_CELL_AS(SceneActorCallback, Scene_BeginDockPay),
+                                                         GUEST_CELL_AS(SceneActorCallback, Scene_BeginBeydReward),
+                                                         GUEST_CELL_AS(SceneActorCallback, Scene_BeginLighthouseTalk),
+                                                         GUEST_CELL_AS(SceneActorCallback, Scene_BeginWeaponLoot),
+                                                         GUEST_CELL_AS(SceneActorCallback, Scene_BeginArmorLoot)};
 /* D_801FE464 */
-u8                 g_SceneBeydStats[8] ALIGNED(4)      = {0x32, 0x32, 0x1E, 0x18, 0x00, 0x0C, 0x00, 0x00};
+u8                g_SceneBeydStats[8] ALIGNED(4)      = {0x32, 0x32, 0x1E, 0x18, 0x00, 0x0C, 0x00, 0x00};
 /* D_801FE46C */
-ActorMovementCallback g_SceneJumpCallbacks[3] ALIGNED(4) = {(ActorMovementCallback)(void (*)(void))Scene_InitJumpMove,
-                                                            (ActorMovementCallback)(void (*)(void))Scene_FlyJumpMove,
-                                                            (ActorMovementCallback)(void (*)(void))Scene_LandJumpMove};
+ActorMovementCell g_SceneJumpCallbacks[3] ALIGNED(4)  = {GUEST_CELL_AS(ActorMovementCallback, Scene_InitJumpMove),
+                                                         GUEST_CELL_AS(ActorMovementCallback, Scene_FlyJumpMove),
+                                                         GUEST_CELL_AS(ActorMovementCallback, Scene_LandJumpMove)};
 /* D_801FE478 */
-u8                    g_SceneRhapalaCells[20] ALIGNED(4) = {0x4D, 0x5D, 0x34, 0x01, 0x02, 0x4D, 0x5E, 0x34, 0x01, 0x02,
-                                                            0x4D, 0x5D, 0x2E, 0x01, 0x02, 0x4D, 0x74, 0x06, 0x01, 0x02};
-s8 (*g_SceneRhapalaHooks[4])(void) ALIGNED(4)            = {
+u8                g_SceneRhapalaCells[20] ALIGNED(4)  = {0x4D, 0x5D, 0x34, 0x01, 0x02, 0x4D, 0x5E, 0x34, 0x01, 0x02,
+                                                         0x4D, 0x5D, 0x2E, 0x01, 0x02, 0x4D, 0x74, 0x06, 0x01, 0x02};
+s8 (*g_SceneRhapalaHooks[4])(void) ALIGNED(4)         = {
     (s8 (*)(void))(void (*)(void))Scene_CheckFlameChrysm,
     (s8 (*)(void))(void (*)(void))Scene_ModeIdle_801FDE2C,
     (s8 (*)(void))(void (*)(void))Scene_TriggerGenerator,
@@ -32,15 +32,18 @@ s8 (*g_SceneRhapalaHooks[4])(void) ALIGNED(4)            = {
 };
 
 /* D_801FE49C */
-Callback g_Scenario06RunHandlers[10] = {
-    Party_LoadRyuMomo, Party_LoadMomo, Party_LoadNinaYoung, Party_LoadNinaMomo,      Party_JoinMomo,
-    Party_JoinPeco,    Scene_JoinNina, Party_LoadGarr,      Scene_JoinNina_801FE1D4, Party_LoadNinaGarr,
+GuestCallback g_Scenario06RunHandlers[10] = {
+    GUEST_CELL(Party_LoadRyuMomo),  GUEST_CELL(Party_LoadMomo), GUEST_CELL(Party_LoadNinaYoung),
+    GUEST_CELL(Party_LoadNinaMomo), GUEST_CELL(Party_JoinMomo), GUEST_CELL(Party_JoinPeco),
+    GUEST_CELL(Scene_JoinNina),     GUEST_CELL(Party_LoadGarr), GUEST_CELL(Scene_JoinNina_801FE1D4),
+    GUEST_CELL(Party_LoadNinaGarr),
 };
 
 /* D_801FE4C4 */
-Callback g_Scenario06DispatchHandlers[8] = {
-    Scene_RemoveRyuGarr, Scene_RemoveRyuMomo,  Scene_RemoveRyuPeco, Scene_RemoveGarr,
-    Scene_RemovePeco,    Scene_RemovePecoGarr, Scene_RemoveMomo,    Scene_RemoveMomoPeco,
+GuestCallback g_Scenario06DispatchHandlers[8] = {
+    GUEST_CELL(Scene_RemoveRyuGarr), GUEST_CELL(Scene_RemoveRyuMomo),  GUEST_CELL(Scene_RemoveRyuPeco),
+    GUEST_CELL(Scene_RemoveGarr),    GUEST_CELL(Scene_RemovePeco),     GUEST_CELL(Scene_RemovePecoGarr),
+    GUEST_CELL(Scene_RemoveMomo),    GUEST_CELL(Scene_RemoveMomoPeco),
 };
 /* D_801FE4E4 */
 u8 g_SceneSavedPartySize ALIGNED(4)                            = 0x00;

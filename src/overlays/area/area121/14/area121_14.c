@@ -5,7 +5,7 @@
 
 /* func_801F2C3C */
 MATCH void Area_SteelBeachUpdateCamera(void) {
-    SYS_DISPATCH_BYTE(D_801F67B4, SELF(Actor)->vars[1]);
+    SYS_DISPATCH_BYTE_CELL(D_801F67B4, SELF(Actor)->vars[1]);
 }
 
 MATCH void func_801F2C80(void) {

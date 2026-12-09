@@ -13,7 +13,7 @@ static bool Party_CanClimbStep(s32 pos_x, s32 pos_y, s16* distance_out, s32 prob
 MATCH void Party_CellWalkUpdate(void) {
     /* INFERRED: g_Game.current is an untyped work record in this TU. Offset 0x12B is a u8 flag (also written by Area_ClimbDismountExit). Promotion to a named field needs a proven struct owner/layout from callers, strides, and field accesses. */
     g_Game.current->u.field.mode.unsigned_value = 5;
-    g_PartyCellWalkStepHandlers[SELF(Actor)->vars[0]]();
+    CALL_GUEST(g_PartyCellWalkStepHandlers[SELF(Actor)->vars[0]])();
     Script_AnimStepLoop();
 }
 
@@ -275,7 +275,7 @@ MATCH static bool func_801B8D18(void) {
 /* func_801B9048 */
 MATCH void Party_FallThroughUpdate(void) {
     g_Game.current->u.field.mode.unsigned_value = 6;
-    g_PartyFallThroughStepHandlers[SELF(Actor)->vars[0]]();
+    CALL_GUEST(g_PartyFallThroughStepHandlers[SELF(Actor)->vars[0]])();
 }
 
 /* func_801B90A0 */

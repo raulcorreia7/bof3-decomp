@@ -72,7 +72,7 @@ extern u8            g_SaveCardPortLabelSecond[];
 
 /* The overlay's step and sub-step handler pools; the tables are views into one callback run, selected by the shared menu step bytes. */
 /* D_801D86E0 */
-extern Callback           g_MenuBateStepHandlers[MENU_BATE_STEP_COUNT];
+extern GuestCallback      g_MenuBateStepHandlers[MENU_BATE_STEP_COUNT];
 extern s8                 D_801D86F0[];
 extern u8                 g_MenuLabelAgility[];
 extern u8                 D_801D8B18[];
@@ -88,7 +88,7 @@ extern u8                 g_MenuLabelNext[];
 extern MenuPortraitSprite g_MenuPortraitAtlas[12];
 extern u8                 g_MenuStatLabels[24];
 /* D_801D8700 */
-extern Callback           g_MenuBateStep2SubStepHandlers[MENU_BATE_STEP2_COUNT];
+extern GuestCallback      g_MenuBateStep2SubStepHandlers[MENU_BATE_STEP2_COUNT];
 extern u8                 g_MenuCaptionIcon[];
 extern u8                 g_MenuClockColon[];
 extern u8*                g_MenuCommandLabels[];
@@ -96,15 +96,15 @@ extern u8                 g_MenuCommandRows[][5];
 extern u8*                g_ItemCategoryIds[];
 extern u8*                g_ItemCategoryCounts[];
 /* D_801D870C */
-extern Callback           g_MenuBateStep2Sub0StepHandlers[MENU_BATE_STEP2_SUB0_COUNT];
+extern GuestCallback      g_MenuBateStep2Sub0StepHandlers[MENU_BATE_STEP2_SUB0_COUNT];
 /* D_801D8718 */
-extern Callback           g_MenuBateStep2Sub1StepHandlers[MENU_BATE_STEP2_SUB1_COUNT];
+extern GuestCallback      g_MenuBateStep2Sub1StepHandlers[MENU_BATE_STEP2_SUB1_COUNT];
 /* D_801D8720 */
-extern Callback           g_MenuBateStep2Sub2StepHandlers[MENU_BATE_STEP2_SUB2_COUNT];
+extern GuestCallback      g_MenuBateStep2Sub2StepHandlers[MENU_BATE_STEP2_SUB2_COUNT];
 /* D_801D8764 */
-extern Callback           g_MenuBateStep3StepHandlers[MENU_BATE_STEP3_COUNT];
+extern GuestCallback      g_MenuBateStep3StepHandlers[MENU_BATE_STEP3_COUNT];
 /* D_801D8770 */
-extern Callback           g_MenuBateStep3Sub0StepHandlers[MENU_BATE_STEP3_SUB0_COUNT];
+extern GuestCallback      g_MenuBateStep3Sub0StepHandlers[MENU_BATE_STEP3_SUB0_COUNT];
 extern u8                 D_801D8778[];
 /* D_801D893C */
 extern SpriteRunPart      g_MenuListTab2OffSprites[4];

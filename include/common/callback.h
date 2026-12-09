@@ -3,10 +3,13 @@
 
 #include "types.h"
 
-/* Callback is the plain void(void) entry used by dispatch tables and engine registrations. */
+/* Callback is the plain void(void) entry of engine registrations; dispatch tables hold GuestCallback cells (types.h).
+ * A table of another signature holds its <Role>Cell cells. */
 typedef void (*Callback)(void);
 typedef void (*SceneActorCallback)(void* entity, void* scene_flags);
+typedef GUEST_CELL_OF(SceneActorCallback) SceneActorCell;
 typedef void (*ActorModeCallback)(void* actor);
+typedef GUEST_CELL_OF(ActorModeCallback) ActorModeCell;
 ASSERT_PSX_SIZE(Callback, 4);
 ASSERT_PSX_SIZE(ActorModeCallback, 4);
 

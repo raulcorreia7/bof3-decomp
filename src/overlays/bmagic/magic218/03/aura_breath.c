@@ -1,7 +1,7 @@
 /* magic218: one source file; the bytes show no boundary inside this image. */
 #include "magic218_03.h"
 
-static Callback s_BMagicAuraBreathDomeStepHandlers[];
+static GuestCallback s_BMagicAuraBreathDomeStepHandlers[];
 
 /* func_801EEC5C */
 static void BMagic_AuraBreathStart(void);
@@ -213,7 +213,8 @@ MATCH static bool BMagic_AuraBreathInRadius(EnemyBattler* enemy) {
 }
 
 /* D_801EF770 */
-Callback g_BMagicEffectModeHandlers[1] = {BMagic_AuraBreathDomeRun};
+GuestCallback g_BMagicEffectModeHandlers[1] = {GUEST_CELL(BMagic_AuraBreathDomeRun)};
 
 /* D_801EF774 */
-static Callback s_BMagicAuraBreathDomeStepHandlers[2] = {BMagic_AuraBreathDomeStart, BMagic_AuraBreathDomeGrowHit};
+static GuestCallback s_BMagicAuraBreathDomeStepHandlers[2] = {GUEST_CELL(BMagic_AuraBreathDomeStart),
+                                                              GUEST_CELL(BMagic_AuraBreathDomeGrowHit)};

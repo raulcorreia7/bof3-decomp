@@ -66,10 +66,14 @@ Game_NewGame = { addr = 0x801970EC, type = "func", source = "Game state loop ste
 Game_UpdateAreaLoad = { addr = 0x801971E8, type = "func", source = "Game state 1: loads the requested area, then sets g_GameMode to 8 when g_GameRequestFlags bit 3 is set, else to 2." }
 Game_UpdateField = { addr = 0x80197378, type = "func", source = "Game state 2: runs Game_ScenarioUpdate and Area_RunFrame, then maps g_GameRequest to the next g_GameMode." }
 Game_MenuUpdate = { addr = 0x801975E4, type = "func", source = "Game state 3: runs the g_GameMenuStepHandlers entry selected by g_GameEntrySubstate." }
+Game_MenuLoad = { addr = 0x80197620, type = "func" }
+Game_MenuReturn = { addr = 0x801976EC, type = "func" }
 Game_MessageUpdate = { addr = 0x801979D4, type = "func", source = "Slot 4 of g_GameModeHandlers, GAME_MODE_MESSAGE; on the confirm flag it returns the game to field mode, then runs Area_RunScenarioFrame." }
 Game_UpdateBattle = { addr = 0x80197A24, type = "func", source = "Game state 5: runs the g_GameBattleStepHandlers entry selected by g_GameEntrySubstate." }
 Game_BattleTurnToEncounter = { addr = 0x80197A60, type = "func", source = "Step 0 of g_GameBattleStepHandlers: runs the encounter turn, the loading frame, and advances the entry substate." }
+Game_BattleLoadPartySprites = { addr = 0x80197AA4, type = "func" }
 Game_BattleWalkToEncounter = { addr = 0x80197C1C, type = "func", source = "Step 2 of g_GameBattleStepHandlers: runs the walk-in until every member is in place, the battle archive is streamed and the area camera is idle." }
+Game_BattleLoadArchive = { addr = 0x80197C94, type = "func" }
 Game_BattleBeginEntrance = { addr = 0x80197E54, type = "func", source = "Step 4 of g_GameBattleStepHandlers: once the party is in place, clears the camera and outcome state, sets the battle phase to BATTLE_MODE_ENTRANCE and counts the battle party order." }
 Game_ScrollToParty = { addr = 0x80197EFC, type = "func", source = "Step 6 of g_GameBattleStepHandlers: after the battle, restores the members' positions, scrolls the camera back to the leader and steps their anims." }
 Game_ReturnFromBattle = { addr = 0x80197F48, type = "func", source = "Step 7 of g_GameBattleStepHandlers: once the camera is idle and the stream ready, restores the field draw mode, rebuilds the field battlers, places the members, restarts the area BGM and returns the game to the field. Mirrors Game_MenuReturn and Game_ShopReturn." }
@@ -77,11 +81,16 @@ Game_CameraLookUpdate = { addr = 0x80198170, type = "func", source = "Game state
 Game_CameraLookEnd = { addr = 0x801981D4, type = "func", source = "Ends the camera look once the area camera angle reaches its resting pitch -682 and ANGLE_45 yaw: returns the game request to idle. Called by Game_CameraLookUpdate." }
 Game_ShopUpdate = { addr = 0x80198234, type = "func", source = "Game state 7: runs the g_GameShopStepHandlers entry selected by g_GameEntrySubstate, which stream SHOP and run the shop and save screens." }
 Game_ShopLoadOverlay = { addr = 0x80198270, type = "func", source = "Shop substate 0: streams the SHOP overlay slot with EMI_ArchiveLoad and copies palettes 1 and 2." }
+Game_ShopReturn = { addr = 0x801983D8, type = "func" }
 Game_FishingUpdate = { addr = 0x801984AC, type = "func", source = "Game state 8: runs the g_GameFishingStepHandlers entry selected by g_GameEntrySubstate." }
 Game_FishingEnd = { addr = 0x801984E8, type = "func", source = "Step 0 of g_GameFishingStepHandlers: slides the pond view away with a display move, sets the UI mode, clears the encounter counter and hands the return to the loader step." }
 Game_FishingReturn = { addr = 0x801985C8, type = "func", source = "Step 2 of g_GameFishingStepHandlers: waits the character archive, fades the pond BGM out and requests the area change back to the last field position." }
 Game_AbilityMenuUpdate = { addr = 0x80198744, type = "func", source = "Game state 9: runs the g_MenuAbilityOpen entry selected by g_GameEntrySubstate." }
+Game_AbilityMenuLoad = { addr = 0x80198780, type = "func" }
+Game_AbilityMenuReturn = { addr = 0x8019883C, type = "func" }
 Game_ShisuUpdate = { addr = 0x80198904, type = "func", source = "Game state 10: runs the g_GameShisuStepHandlers entry selected by g_GameEntrySubstate." }
+Game_ShisuLoad = { addr = 0x80198940, type = "func" }
+Game_ShisuReturn = { addr = 0x801989FC, type = "func" }
 Game_SceneCameraUpdate = { addr = 0x80198AC4, type = "func", source = "Game state 11: runs the g_GameSceneCameraStepHandlers entry selected by g_GameEntrySubstate, which dispatch the scene, drive the camera angle and return to state 2." }
 Game_RunScene = { addr = 0x80198B00, type = "func", source = "Step 0 of g_GameSceneCameraStepHandlers: dispatches the scene record and the frame, and returns the game to the field once the request goes idle." }
 Game_SceneCameraOrbit = { addr = 0x80198B44, type = "func", source = "Step 1 of g_GameSceneCameraStepHandlers: runs the camera orbit driver while the view button is held." }
@@ -119,6 +128,11 @@ UI_PanelSlideInTaskLow = { addr = 0x801999B8, type = "func", source = "Moves the
 Actor_DispatchAll = { addr = 0x8019A0E4, type = "func", source = "Runs g_ActorTypes[type] for each of the g_SpawnedActors entries whose header.flags is set." }
 WorldMap_FindRegion = { addr = 0x8019A194, type = "func", source = "Returns the index of the WorldMapRegion whose area id equals g_GameAreaId, or WORLD_MAP_REGION_COUNT (11) when none matches." }
 WorldMap_GetPoints = { addr = 0x8019A1D4, type = "func", source = "Returns map_points of the current world map region (g_WorldMapRegions indexed by WorldMap_FindRegion); Game_SetEntryFromWorldMapPoint searches those rows by actor cell." }
+WorldMap_StepWalk = { addr = 0x8019A210, type = "func" }
+WorldMap_StepEntry = { addr = 0x8019A258, type = "func" }
+WorldMap_StepFlock = { addr = 0x8019A2A0, type = "func" }
+WorldMap_StepScript = { addr = 0x8019A2E8, type = "func" }
+WorldMap_DrawClouds = { addr = 0x8019A370, type = "func" }
 Actor_ScreenSpriteUpdate = { addr = 0x8019A3B8, type = "func", source = "Runs the screen sprite by its mode." }
 Actor_ScreenSpriteStart = { addr = 0x8019A3FC, type = "func", source = "Sets the screen sprite's position, tint, timer and animation by its type." }
 Actor_ScreenSpriteTypeUpdate = { addr = 0x8019A53C, type = "func", source = "Runs the screen sprite's mode handler by its type." }

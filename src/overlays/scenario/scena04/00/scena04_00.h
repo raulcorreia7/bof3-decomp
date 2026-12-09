@@ -144,18 +144,18 @@ extern s32              g_ScenePlumeOffsetsX[];
 /* D_801FA1C4 */
 extern s32              g_ScenePlumeOffsetsY[];
 /* D_801FA1E4 */
-extern Callback         g_SceneSmokeHandlers[];
+extern GuestCallback    g_SceneSmokeHandlers[];
 extern ScenarioHandlers g_Scenario04Handlers;
 
 /* D_801FA21C */
-extern s8       g_SceneBlastTremors[];
+extern s8            g_SceneBlastTremors[];
 /* D_801FA220 */
-extern s8       g_SceneRocketTremors[];
+extern s8            g_SceneRocketTremors[];
 /* D_801FA224 */
 /* D_801FA228 */
-extern u8       g_ScenePositions[];
+extern u8            g_ScenePositions[];
 /* D_801FA230 */
-extern Callback g_ScenePositionDispatch[];
+extern GuestCallback g_ScenePositionDispatch[];
 
 /* func_801F6DD4 */
 void Scene_ExpandLaserBox(void);
@@ -180,8 +180,8 @@ void Scene_SetPartyRyuYoungNinaYoungMomo(void);
 void Scene_ModeIdle_801FA178(void);
 
 /* D_801FA234 */
-extern Callback g_Scenario04RunHandlers[];
+extern GuestCallback g_Scenario04RunHandlers[];
 /* D_801FA23C */
-extern Callback g_Scenario04DispatchHandlers[];
+extern GuestCallback g_Scenario04DispatchHandlers[];
 
 #endif

@@ -8,24 +8,24 @@
 #include "overlays/area/shared/world_cloud.h"
 
 /* D_801F58DC */
-extern Callback    g_AreaModeHandlers[9];
+extern GuestCallback g_AreaModeHandlers[9];
 /* The world-map entry keys WORLD_MAP_SELECT_KEY_SCRIPT scans. */
-extern WorldMapKey D_801F5900[7];
-extern u8          D_801F591C[];
-extern u8          D_801F591D[];
-extern Callback    D_801F61A0[];
-extern Callback    D_801F61B4[];
+extern WorldMapKey   D_801F5900[7];
+extern u8            D_801F591C[];
+extern u8            D_801F591D[];
+extern GuestCallback D_801F61A0[];
+extern GuestCallback D_801F61B4[];
 /* D_801F61CC */
-extern Callback    g_AreaSubStepHandlers[];
-extern u8          D_801F61DC[];
+extern GuestCallback g_AreaSubStepHandlers[];
+extern u8            D_801F61DC[];
 #define AREA_HUD_SPRITE_CELLS D_801F61DC
-extern Callback D_801F624C[];
+extern GuestCallback D_801F624C[];
 /* The signed spawn focus offsets, one (x, y) pair per spawn row. */
 /* D_801F6258 */
 /* The script id and tile-mode byte tables indexed by twice the spawn row. */
 /* D_801F6268 */
 /* D_801F6270 */
-extern Callback g_AreaDispatchModeHandlers[];
+extern GuestCallback g_AreaDispatchModeHandlers[];
 
 /* func_801F411C */
 void Area_Update(void);

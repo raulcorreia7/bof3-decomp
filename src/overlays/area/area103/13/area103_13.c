@@ -16,7 +16,7 @@ static u8   Area_FindTaggedPartySlot(void);
 
 /* func_801F2C04 */
 MATCH static void Area_ZubloSpiralUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F5934, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(D_801F5934, SELF(Actor)->header.mode);
 }
 
 MATCH void func_801F2C48(void) {
@@ -230,7 +230,7 @@ MATCH static void Area_ZubloDrawGlow(s32* pos, s16 radius, u8 center_shade, u8 r
 
 /* func_801F36D4 */
 MATCH static void Area_ZubloRingUpdate(void) {
-    SYS_DISPATCH_BYTE(g_AreaZubloRingModeHandlers, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(g_AreaZubloRingModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F3718 */
@@ -339,7 +339,7 @@ MATCH static void Area_ZubloDrawRing(void) {
 
 /* func_801F3BD0 */
 MATCH static void Area_ZubloSceneUpdate(void) {
-    SYS_DISPATCH_BYTE(g_AreaZubloSceneStepHandlers, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE_CELL(g_AreaZubloSceneStepHandlers, SELF(Actor)->header.step);
 }
 
 /* func_801F3C14 */
@@ -956,22 +956,25 @@ MATCH static void Area_ZubloStartEvent2CSelection8(void) {
     g_SaveData.scene_event.selection = 8;
 }
 
-Callback D_801F5934[4] = {func_801F2C48, Area_ZubloSpiralRise, Area_ZubloSpiralFade, Area_ClearActor};
+GuestCallback D_801F5934[4] = {GUEST_CELL(func_801F2C48), GUEST_CELL(Area_ZubloSpiralRise),
+                               GUEST_CELL(Area_ZubloSpiralFade), GUEST_CELL(Area_ClearActor)};
 
 u8 D_801F5944[4] = {0, 0, 0, 0};
 
 /* D_801F5948 */
-Callback g_AreaZubloRingModeHandlers[3] = {Area_ZubloRingStart, Area_ZubloRingGrow, Area_ZubloRingFade};
+GuestCallback g_AreaZubloRingModeHandlers[3] = {GUEST_CELL(Area_ZubloRingStart), GUEST_CELL(Area_ZubloRingGrow),
+                                                GUEST_CELL(Area_ZubloRingFade)};
 
 /* D_801F5954 */
-Callback g_AreaZubloSceneStepHandlers[16] = {Area_ZubloSceneStart,  Area_ZubloSceneWaitCue,
-                                             func_801F3D68,         func_801F3E10,
-                                             func_801F3EB4,         func_801F3F60,
-                                             Area_ZubloSceneCount,  Area_ZubloSceneWaitBattle,
-                                             Area_ZubloSceneSettle, Area_ZubloSceneEnd,
-                                             Area_ZubloBeatStart,   Area_ZubloBeatWaitCue,
-                                             Area_ZubloBeatCount,   Area_ZubloBeatWaitBattle,
-                                             Area_ZubloBeatSettle,  Area_ZubloSceneClose};
+GuestCallback g_AreaZubloSceneStepHandlers[16] = {
+    GUEST_CELL(Area_ZubloSceneStart),  GUEST_CELL(Area_ZubloSceneWaitCue),
+    GUEST_CELL(func_801F3D68),         GUEST_CELL(func_801F3E10),
+    GUEST_CELL(func_801F3EB4),         GUEST_CELL(func_801F3F60),
+    GUEST_CELL(Area_ZubloSceneCount),  GUEST_CELL(Area_ZubloSceneWaitBattle),
+    GUEST_CELL(Area_ZubloSceneSettle), GUEST_CELL(Area_ZubloSceneEnd),
+    GUEST_CELL(Area_ZubloBeatStart),   GUEST_CELL(Area_ZubloBeatWaitCue),
+    GUEST_CELL(Area_ZubloBeatCount),   GUEST_CELL(Area_ZubloBeatWaitBattle),
+    GUEST_CELL(Area_ZubloBeatSettle),  GUEST_CELL(Area_ZubloSceneClose)};
 
 LightPillarQuad D_801F5994[16] = {
     {{0, 0, 0, 64},    1, {4, 0},   6 },
@@ -995,7 +998,8 @@ LightPillarQuad D_801F5994[16] = {
 u8 D_801F5A14[20] = {0, 64, 32, 64, 64, 64, 96, 64, 0, 128, 32, 128, 64, 128, 96, 128, 0, 192, 32, 192};
 
 /* D_801F5A28 */
-Callback g_AreaStepHandlers[4] = {Area_ColumnGrow, Area_ColumnHold, Area_ColumnShrink, Area_ColumnWaitEnd};
+GuestCallback g_AreaStepHandlers[4] = {GUEST_CELL(Area_ColumnGrow), GUEST_CELL(Area_ColumnHold),
+                                       GUEST_CELL(Area_ColumnShrink), GUEST_CELL(Area_ColumnWaitEnd)};
 
 u8 g_AreaExits[48] = {28, 68, 102, 0, 128, 28, 0, 5,  0, 2, 5, 0, 5, 25, 103, 0, 128, 76, 0, 13, 0, 2, 5, 0,
                       76, 12, 103, 0, 128, 5,  0, 24, 0, 2, 1, 0, 7, 6,  88,  0, 0,   55, 0, 56, 0, 2, 4, 0};
@@ -1062,8 +1066,10 @@ u8 g_AreaSetupChain0[32] = {241, 11,  7,  241, 11,  0,   208, 0,  32,  248, 253,
 
 u8* g_AreaSetupLists[1] = {g_AreaSetupChain0};
 
-Callback g_AreaAreaScripts[6] = {Area_StartTaggedMemberMessage, Area_SkipScriptUnlessRyuYoung, Area_CountYoungRyuLeader,
-                                 Area_ZubloShakeCameraHeight,   Area_ActorSetGroundHeight,     Area_SpawnType4DAtActor};
+GuestCallback g_AreaAreaScripts[6] = {
+    GUEST_CELL(Area_StartTaggedMemberMessage), GUEST_CELL(Area_SkipScriptUnlessRyuYoung),
+    GUEST_CELL(Area_CountYoungRyuLeader),      GUEST_CELL(Area_ZubloShakeCameraHeight),
+    GUEST_CELL(Area_ActorSetGroundHeight),     GUEST_CELL(Area_SpawnType4DAtActor)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

@@ -89,7 +89,7 @@ MATCH static void Boss_DoNothing_800C1AA0(void) {
 
 /* func_800C1AA8 */
 MATCH static void Boss_RunNueCaveMode(void) {
-    SYS_DISPATCH_TASK(g_BossNueCaveModeHandlers, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_BossNueCaveModeHandlers, mode, g_Self);
 }
 
 /* func_800C1AEC */
@@ -99,7 +99,7 @@ MATCH static void Boss_InitNueCaveScript(void) {
 
 /* func_800C1B44 */
 MATCH static void Boss_RunNueCaveHitStep(void) {
-    SYS_DISPATCH_TASK(g_BossNueCaveHitStepHandlers, step, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_BossNueCaveHitStepHandlers, step, g_Self);
 }
 
 /* func_800C1B88 */
@@ -109,7 +109,7 @@ MATCH static void Boss_EndDefeat(void) {
 
 /* func_800C1C08 */
 MATCH static void Boss_RunNueCaveScript(s32 mode) {
-    g_BossNueCaveScriptHandlers[(u8)mode]();
+    CALL_GUEST(g_BossNueCaveScriptHandlers[(u8)mode])();
 }
 
 /* func_800C1C40 */
@@ -126,7 +126,7 @@ MATCH static void Boss_DoNothing_800C1C50(void) {
 
 /* func_800C1C58 */
 MATCH static void Boss_RunSample1Mode(void) {
-    SYS_DISPATCH_TASK(g_BossSample1ModeHandlers, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_BossSample1ModeHandlers, mode, g_Self);
 }
 
 /* func_800C1C9C */
@@ -136,7 +136,7 @@ MATCH static void Boss_InitSample1Script(void) {
 
 /* func_800C1D00 */
 MATCH static void Boss_RunSample1Script(s32 mode) {
-    g_BossSample1ScriptHandlers[(u8)mode]();
+    CALL_GUEST(g_BossSample1ScriptHandlers[(u8)mode])();
 }
 
 /* func_800C1D38 */
@@ -245,35 +245,45 @@ u16 g_BossNueSoundIds[4] = {0x0600, 0x0600, 0xFFFF, 0x0601};
 u16 g_BossSample1SoundIds[4] = {0x0600, 0x0600, 0xFFFF, 0xFFFF};
 
 /* D_800C1FBC */
-Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript,   Battle_EnemyDoNothing,       Battle_EnemyRequestStance,
-                                   Battle_EnemyUpdateIdle, Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
-                                   Battle_EnemyUpdateHit,  Battle_EnemyUpdateCast,      Battle_EnemyUpdateAction,
-                                   Boss_RunStep,           Battle_EnemyDoNothing,       func_801E5288};
+GuestCallback g_BossModeHandlers[12] = {
+    GUEST_CELL(Boss_InitEnemyScript),   GUEST_CELL(Battle_EnemyDoNothing),       GUEST_CELL(Battle_EnemyRequestStance),
+    GUEST_CELL(Battle_EnemyUpdateIdle), GUEST_CELL(Battle_EnemyModeStartAction), GUEST_CELL(Battle_EnemyUpdateStrike),
+    GUEST_CELL(Battle_EnemyUpdateHit),  GUEST_CELL(Battle_EnemyUpdateCast),      GUEST_CELL(Battle_EnemyUpdateAction),
+    GUEST_CELL(Boss_RunStep),           GUEST_CELL(Battle_EnemyDoNothing),       GUEST_CELL(func_801E5288)};
 
 /* D_800C1FEC */
-Callback g_BossStepHandlers[2]            = {Boss_StartFleeAnim, Boss_EndFleeAnim};
+GuestCallback g_BossStepHandlers[2]            = {GUEST_CELL(Boss_StartFleeAnim), GUEST_CELL(Boss_EndFleeAnim)};
 /* D_800C1FF4 */
-Callback g_BossEnemyScriptModeHandlers[3] = {Boss_TriggerRetreat, Boss_CheckRetreatHP, Boss_DoNothing_800C1AA0};
+GuestCallback g_BossEnemyScriptModeHandlers[3] = {GUEST_CELL(Boss_TriggerRetreat), GUEST_CELL(Boss_CheckRetreatHP),
+                                                  GUEST_CELL(Boss_DoNothing_800C1AA0)};
 
 /* D_800C2000 */
-Callback g_BossNueCaveModeHandlers[12] = {
-    Boss_InitNueCaveScript,      Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
-    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Boss_RunNueCaveHitStep,    Battle_EnemyUpdateCast,
-    Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     func_801E5288};
+GuestCallback g_BossNueCaveModeHandlers[12] = {
+    GUEST_CELL(Boss_InitNueCaveScript),      GUEST_CELL(Battle_EnemyDoNothing),
+    GUEST_CELL(Battle_EnemyRequestStance),   GUEST_CELL(Battle_EnemyUpdateIdle),
+    GUEST_CELL(Battle_EnemyModeStartAction), GUEST_CELL(Battle_EnemyUpdateStrike),
+    GUEST_CELL(Boss_RunNueCaveHitStep),      GUEST_CELL(Battle_EnemyUpdateCast),
+    GUEST_CELL(Battle_EnemyUpdateAction),    GUEST_CELL(Battle_EnemyRunEscapeStep),
+    GUEST_CELL(Battle_EnemyDoNothing),       GUEST_CELL(func_801E5288)};
 
 /* D_800C2030 */
-Callback g_BossNueCaveHitStepHandlers[6] = {Battle_EnemyEnterStep1, Battle_EnemyUpdateDamage,
-                                            Battle_EnemyEnterStep1, Battle_EnemyUpdateRecoil,
-                                            Boss_EndDefeat,         Battle_EnemyRunHPChange};
+GuestCallback g_BossNueCaveHitStepHandlers[6] = {
+    GUEST_CELL(Battle_EnemyEnterStep1),   GUEST_CELL(Battle_EnemyUpdateDamage), GUEST_CELL(Battle_EnemyEnterStep1),
+    GUEST_CELL(Battle_EnemyUpdateRecoil), GUEST_CELL(Boss_EndDefeat),           GUEST_CELL(Battle_EnemyRunHPChange)};
 
 /* D_800C2048 */
-Callback g_BossNueCaveScriptHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C1C48, Boss_DoNothing_800C1C50};
+GuestCallback g_BossNueCaveScriptHandlers[3] = {GUEST_CELL(Boss_DoNothing), GUEST_CELL(Boss_DoNothing_800C1C48),
+                                                GUEST_CELL(Boss_DoNothing_800C1C50)};
 
 /* D_800C2054 */
-Callback g_BossSample1ModeHandlers[12] = {
-    Boss_InitSample1Script,      Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
-    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
-    Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     func_801E5288};
+GuestCallback g_BossSample1ModeHandlers[12] = {
+    GUEST_CELL(Boss_InitSample1Script),      GUEST_CELL(Battle_EnemyDoNothing),
+    GUEST_CELL(Battle_EnemyRequestStance),   GUEST_CELL(Battle_EnemyUpdateIdle),
+    GUEST_CELL(Battle_EnemyModeStartAction), GUEST_CELL(Battle_EnemyUpdateStrike),
+    GUEST_CELL(Battle_EnemyUpdateHit),       GUEST_CELL(Battle_EnemyUpdateCast),
+    GUEST_CELL(Battle_EnemyUpdateAction),    GUEST_CELL(Battle_EnemyRunEscapeStep),
+    GUEST_CELL(Battle_EnemyDoNothing),       GUEST_CELL(func_801E5288)};
 
 /* D_800C2084 */
-Callback g_BossSample1ScriptHandlers[3] = {Boss_DoNothing_800C1D38, Boss_DoNothing_800C1D40, Boss_DoNothing_800C1D48};
+GuestCallback g_BossSample1ScriptHandlers[3] = {
+    GUEST_CELL(Boss_DoNothing_800C1D38), GUEST_CELL(Boss_DoNothing_800C1D40), GUEST_CELL(Boss_DoNothing_800C1D48)};

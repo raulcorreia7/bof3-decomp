@@ -98,5 +98,5 @@ MATCH void func_801F2FB0(void) {
         SELF(Actor)->param.value = 0;
     }
 
-    D_801F6A64[SELF(Actor)->header.mode]();
+    CALL_GUEST(D_801F6A64[SELF(Actor)->header.mode])();
 }

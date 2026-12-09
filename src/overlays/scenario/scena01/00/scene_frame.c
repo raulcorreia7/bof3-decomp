@@ -45,7 +45,7 @@ MATCH void Scene_DrawSkyShade(void) {
 
 /* func_801F73B8 */
 MATCH static void Scene_UpdateActorMode(void) {
-    SYS_DISPATCH_TASK(g_SceneModeTasks, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_SceneModeTasks, mode, g_Self);
 }
 
 /* func_801F73FC */
@@ -524,7 +524,7 @@ MATCH static void Scene_EnterCedarRegion(void) {
 
 /* func_801F8AA0 */
 MATCH void Scene_ModeRun(void) {
-    SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.step);
+    SYS_DISPATCH_BYTE_CELL(g_SceneStateHandlers, g_ScenarioState.step);
 }
 
 /* func_801F8ADC */
@@ -833,4 +833,5 @@ MATCH void Scene_ModeIdle_801F986C(void) {
 }
 
 /* D_801FE29C */
-Callback g_SceneFrameHandlers[3] = {Scene_EnterCedarWoods, Scene_EnterCedarRegion, Scene_ModeRun};
+GuestCallback g_SceneFrameHandlers[3] = {GUEST_CELL(Scene_EnterCedarWoods), GUEST_CELL(Scene_EnterCedarRegion),
+                                         GUEST_CELL(Scene_ModeRun)};

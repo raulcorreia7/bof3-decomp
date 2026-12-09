@@ -9,15 +9,15 @@
 
 FAKE_ALIAS_DECL(s32 D_80144ED8);
 /* D_801F2C94 */
-extern const u8 g_AreaContestDistanceFormat[];
+extern const u8      g_AreaContestDistanceFormat[];
 /* D_801F4FD4 */
-extern Callback g_AreaModeHandlers[];
-extern u8       D_801F57B0[][0x11];
+extern GuestCallback g_AreaModeHandlers[];
+extern u8            D_801F57B0[][0x11];
 /* D_801F5808 */
-extern Callback g_AreaSubStepHandlers[];
-extern u8       D_801F5810[];
-extern Callback D_801F5818[];
-extern Callback D_801F5820[];
+extern GuestCallback g_AreaSubStepHandlers[];
+extern u8            D_801F5810[];
+extern GuestCallback D_801F5818[];
+extern GuestCallback D_801F5820[];
 
 /* A pose sequence: step and duration pairs, and how many the sequence holds. */
 typedef struct Area075PoseSequence {

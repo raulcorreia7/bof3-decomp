@@ -130,11 +130,11 @@ ASSERT_SIZE(SceneSampleEffect, 0x10E0);
 /* D_801F6C04 */
 extern const RGBU8       g_SceneFuseLineColor;
 /* D_801FC99C */
-extern Callback          g_SceneFuseStepHandlers[];
+extern GuestCallback     g_SceneFuseStepHandlers[];
 /* D_801FC9AC */
-extern Callback          g_SceneBladesStepHandlers[];
+extern GuestCallback     g_SceneBladesStepHandlers[];
 /* D_801FC9D4 */
-extern Callback          g_SceneSteamModeHandlers[];
+extern GuestCallback     g_SceneSteamModeHandlers[];
 /* D_801FC9E8 */
 extern s8                g_SceneSteamOffset[4];
 /* D_801FC9EC */
@@ -173,6 +173,6 @@ s8   Scene_SkipMineTrigger(s32 x, s32 y);
 extern ScenarioHandlers g_Scenario00Handlers;
 
 /* D_801FCA88 */
-extern Callback g_Scenario00RunHandlers[];
+extern GuestCallback g_Scenario00RunHandlers[];
 
 #endif

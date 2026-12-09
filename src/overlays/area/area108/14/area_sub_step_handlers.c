@@ -1,7 +1,7 @@
 #include "area108_14.h"
 
 /* D_801F63C4 */
-Callback g_AreaSubStepHandlers[2] = {Area_FadeActorInit, func_801F4C28};
+GuestCallback g_AreaSubStepHandlers[2] = {GUEST_CELL(Area_FadeActorInit), GUEST_CELL(func_801F4C28)};
 
 SceneTrigger D_801F63CC[9] = {
     {0x2E, 0x51, 0x07, 0x18},

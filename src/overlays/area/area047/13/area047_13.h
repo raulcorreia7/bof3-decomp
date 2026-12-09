@@ -7,7 +7,7 @@
 #include "overlays/area/worlds/world01.h"
 
 /* D_801F39C8 */
-extern Callback g_AreaModeHandlers[];
+extern GuestCallback g_AreaModeHandlers[];
 
 /* The work window's sixteen ring effects, as the byte walks read them. */
 #define AREA_RING_COUNT       16

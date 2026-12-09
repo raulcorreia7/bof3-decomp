@@ -18,10 +18,10 @@
 
 /* The party position in 16.16 fixed point. */
 /* The payload's first words: the per-state handler pointers. */
-extern Callback D_801F38CC[];
-extern u8       D_801F38E0[];
-extern Callback D_801F3924[];
-extern u8       D_801F3938[];
+extern GuestCallback D_801F38CC[];
+extern u8            D_801F38E0[];
+extern GuestCallback D_801F3924[];
+extern u8            D_801F3938[];
 
 void Area_ActorAdvanceWhenPartyNear(void);
 void Area_SlideScreenX(void);

@@ -6,7 +6,7 @@ PLCHAR_DEFINE_CHECK_FACING_BLOCKED(func_801CF184);
 
 /* func_801CF328 */
 MATCH void PlChar_UpdateReiRouteMode(void) {
-    SYS_DISPATCH_TASK(g_PlCharReiRouteStepHandlers, step, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_PlCharReiRouteStepHandlers, step, g_Self);
 }
 
 #include "overlays/plchar/shared/PlChar_StartTurn.inc.c"

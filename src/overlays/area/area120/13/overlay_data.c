@@ -1,18 +1,18 @@
 #include "area120_13.h"
 
-u8       area120_13_payload[8] ALIGNED(4) = {0x30, 0x00, 0x36, 0x00, 0x50, 0x00, 0x48, 0x00};
-Callback D_801F43C0[9] ALIGNED(4)         = {
-    (Callback)Area_GaistSparksStart,  (Callback)Area_GaistSparksGather, (Callback)Area_GaistSparksWait,
-    (Callback)func_801F2DB0,          (Callback)Area_GaistTilesCapture, (Callback)func_801F2F84,
-    (Callback)Area_GaistTilesScatter, (Callback)func_801F3224,          (Callback)Area_GaistTilesFall};
+u8            area120_13_payload[8] ALIGNED(4) = {0x30, 0x00, 0x36, 0x00, 0x50, 0x00, 0x48, 0x00};
+GuestCallback D_801F43C0[9] ALIGNED(4)         = {
+    GUEST_CELL(Area_GaistSparksStart),  GUEST_CELL(Area_GaistSparksGather), GUEST_CELL(Area_GaistSparksWait),
+    GUEST_CELL(func_801F2DB0),          GUEST_CELL(Area_GaistTilesCapture), GUEST_CELL(func_801F2F84),
+    GUEST_CELL(Area_GaistTilesScatter), GUEST_CELL(func_801F3224),          GUEST_CELL(Area_GaistTilesFall)};
 u8 D_801F43E4 ALIGNED(4)                  = 0x00;
 static u8     s_gap_801F43E5              = 0x2E;
 static u8     s_gap_801F43E6              = 0x65;
 static u8     s_gap_801F43E7              = 0x6F;
-Callback      D_801F43E8[7] ALIGNED(4)    = {(Callback)Area_GaistPulsePlace, (Callback)Area_GaistPulseWaitBattle,
-                                             (Callback)func_801F3B84,        (Callback)func_801F3D14,
-                                             (Callback)func_801F3D94,        (Callback)Area_GaistPulseStep,
-                                             (Callback)func_801F3E7C};
+GuestCallback D_801F43E8[7] ALIGNED(4)    = {GUEST_CELL(Area_GaistPulsePlace), GUEST_CELL(Area_GaistPulseWaitBattle),
+                                             GUEST_CELL(func_801F3B84),        GUEST_CELL(func_801F3D14),
+                                             GUEST_CELL(func_801F3D94),        GUEST_CELL(Area_GaistPulseStep),
+                                             GUEST_CELL(func_801F3E7C)};
 u8            D_801F4404[1092] ALIGNED(4) = {
     0x25, 0x72, 0x25, 0x77, 0x05, 0x11, 0x78, 0x00, 0x00, 0x2F, 0x80, 0x74, 0x01, 0x02, 0x07, 0x00, 0x30, 0x74, 0x78,
     0x00, 0x00, 0x06, 0x80, 0x11, 0x01, 0x02, 0x03, 0x00, 0x22, 0x0C, 0x78, 0x00, 0x80, 0x0C, 0x00, 0x59, 0x00, 0x02,
@@ -171,10 +171,10 @@ u8* D_801F4EB8[2]             = {(u8*)D_801F4E98, (u8*)D_801F4E98 + 0x10};
 u8  D_801F4EC0[28] ALIGNED(4) = {0xF0, 0x0B, 0x02, 0xD0, 0x00, 0x00, 0x0B, 0xFD, 0xD0, 0x00, 0x00, 0x05, 0xFE, 0xFF,
                                  0x00, 0x00, 0xD0, 0x00, 0xFF, 0xFF, 0xD0, 0x08, 0x80, 0x0C, 0xFF, 0x00, 0x00, 0x00};
 u8* D_801F4EDC[2]             = {(u8*)D_801F4EC0, (u8*)D_801F4EC0 + 0x10};
-Callback D_801F4EE4[3] ALIGNED(4) = {(Callback)Area_AnswerPickScript, (Callback)Area_AnswerPickScript_801F4320,
-                                     (Callback)Area_AnswerTakeYourTime};
+GuestCallback D_801F4EE4[3] ALIGNED(4) = {GUEST_CELL(Area_AnswerPickScript), GUEST_CELL(Area_AnswerPickScript_801F4320),
+                                          GUEST_CELL(Area_AnswerTakeYourTime)};
 /* D_801F4EF0 */
-AreaLoad g_AreaLoad               = {
+AreaLoad      g_AreaLoad               = {
     D_801F4405 + 0x87,
     D_801F4EDC,
     D_801F4EE4,

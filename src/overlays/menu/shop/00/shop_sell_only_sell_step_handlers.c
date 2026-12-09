@@ -2,12 +2,12 @@
 
 /* clang-format off */
 /* D_801E51D4 */
-Callback g_ShopSellOnlySellStepHandlers[SHOP_STEP8_SUB2_COUNT] = {
-    Shop_SellOpen,
-    Shop_SellChooseItem,
-    Shop_SellChooseCount,
-    Shop_SellConfirm,
-    Shop_SellEnd,
+GuestCallback g_ShopSellOnlySellStepHandlers[SHOP_STEP8_SUB2_COUNT] = {
+    GUEST_CELL(Shop_SellOpen),
+    GUEST_CELL(Shop_SellChooseItem),
+    GUEST_CELL(Shop_SellChooseCount),
+    GUEST_CELL(Shop_SellConfirm),
+    GUEST_CELL(Shop_SellEnd),
 };
 
 u8 D_801E51E8[0xDC] = {

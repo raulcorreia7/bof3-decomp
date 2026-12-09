@@ -3,7 +3,7 @@
 
 /* func_801F2C04 */
 MATCH void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(D_801F4C10, SELF(Actor)->vars[1]);
+    SYS_DISPATCH_BYTE_CELL(D_801F4C10, SELF(Actor)->vars[1]);
 }
 
 MATCH void func_801F2C48(void) {
@@ -625,21 +625,21 @@ AreaDefRow g_AreaDefRows[3] = {
 
 u8 g_AreaRoutePoints[8] = {252, 255, 252, 255, 0, 0, 0, 0};
 
-Callback g_AreaAreaScripts[15] = {Area_RunSubStep,
-                                  Area_SetCameraZOffset,
-                                  Area_ResetCameraOffsetZ,
-                                  func_801F2D54,
-                                  Area_ClearCellCodes,
-                                  Area_SetCellCodes,
-                                  Area_SetCellCodes_801F2E54,
-                                  Area_DoNothing,
-                                  Area_DoNothing_801F2E94,
-                                  Area_PauseBGM,
-                                  Area_PlayMusic,
-                                  Area_LockScroll,
-                                  Area_GivePassport,
-                                  Area_FadeOutMusic,
-                                  func_801F2F94};
+GuestCallback g_AreaAreaScripts[15] = {GUEST_CELL(Area_RunSubStep),
+                                       GUEST_CELL(Area_SetCameraZOffset),
+                                       GUEST_CELL(Area_ResetCameraOffsetZ),
+                                       GUEST_CELL(func_801F2D54),
+                                       GUEST_CELL(Area_ClearCellCodes),
+                                       GUEST_CELL(Area_SetCellCodes),
+                                       GUEST_CELL(Area_SetCellCodes_801F2E54),
+                                       GUEST_CELL(Area_DoNothing),
+                                       GUEST_CELL(Area_DoNothing_801F2E94),
+                                       GUEST_CELL(Area_PauseBGM),
+                                       GUEST_CELL(Area_PlayMusic),
+                                       GUEST_CELL(Area_LockScroll),
+                                       GUEST_CELL(Area_GivePassport),
+                                       GUEST_CELL(Area_FadeOutMusic),
+                                       GUEST_CELL(func_801F2F94)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,
@@ -662,6 +662,6 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaAreaScripts,
                        NULL};
 
-Callback D_801F4C10[2] = {func_801F2C48, func_801F2C88};
+GuestCallback D_801F4C10[2] = {GUEST_CELL(func_801F2C48), GUEST_CELL(func_801F2C88)};
 
 s8 D_801F4C18[16] = {-1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0};

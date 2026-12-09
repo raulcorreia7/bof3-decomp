@@ -13,8 +13,8 @@ typedef struct BMagicGridActorStepHandlers {
 static const BMagicGridActorStepHandlers s_BMagicPrismActorStepHandlers = {
     {GUEST_CELL(BMagic_PrismActorShow), GUEST_CELL(BMagic_PrismActorWait), GUEST_CELL(Effect_End)}
 };
-static Callback s_BMagicPrismWaveStepHandlers[];
-static Callback s_BMagicPrismFlashStepHandlers[];
+static GuestCallback s_BMagicPrismWaveStepHandlers[];
+static GuestCallback s_BMagicPrismFlashStepHandlers[];
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
@@ -105,7 +105,7 @@ MATCH static void Effect_End(void) {
 
 /* func_801EF158 */
 MATCH void BMagic_PrismWaveUpdate(void) {
-    SYS_DISPATCH_BYTE(s_BMagicPrismWaveStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(s_BMagicPrismWaveStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         SELF(PartyMember)->vars[0]++;
         SELF(PartyMember)->vars[1]++;
@@ -214,11 +214,14 @@ MATCH static void BMagic_PrismDrawFlash(void) {
 }
 
 /* D_801EFA9C */
-Callback g_BMagicEffectModeHandlers[3] = {BMagic_PrismActorUpdate, BMagic_PrismWaveUpdate, BMagic_PrismFlashUpdate};
+GuestCallback g_BMagicEffectModeHandlers[3] = {GUEST_CELL(BMagic_PrismActorUpdate), GUEST_CELL(BMagic_PrismWaveUpdate),
+                                               GUEST_CELL(BMagic_PrismFlashUpdate)};
 
 /* D_801EFAA8 */
-static Callback s_BMagicPrismWaveStepHandlers[4]  = {BMagic_PrismWaveStart, Effect_CountUpAndStep,
-                                                     Effect_CountDownAndStep, Effect_TickOnTimerZero};
+static GuestCallback s_BMagicPrismWaveStepHandlers[4] = {
+    GUEST_CELL(BMagic_PrismWaveStart), GUEST_CELL(Effect_CountUpAndStep), GUEST_CELL(Effect_CountDownAndStep),
+    GUEST_CELL(Effect_TickOnTimerZero)};
 /* D_801EFAB8 */
-static Callback s_BMagicPrismFlashStepHandlers[3] = {BMagic_PrismFlashWait, Effect_CountUpByTwoAndStep,
-                                                     Effect_TickOnTimerZero_801EF914};
+static GuestCallback s_BMagicPrismFlashStepHandlers[3] = {GUEST_CELL(BMagic_PrismFlashWait),
+                                                          GUEST_CELL(Effect_CountUpByTwoAndStep),
+                                                          GUEST_CELL(Effect_TickOnTimerZero_801EF914)};

@@ -20,7 +20,7 @@ MATCH void Area_DrawHUDValue(s16 x, s16 y) {
 
 /* func_801F4178 */
 MATCH static void Area_RunMode(void) {
-    SYS_DISPATCH_BYTE(g_AreaFlockModeHandlers, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(g_AreaFlockModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* Shared code, placed here for link order. */

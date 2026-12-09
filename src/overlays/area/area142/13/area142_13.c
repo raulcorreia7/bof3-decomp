@@ -4,7 +4,7 @@
 static void func_801F2CB0(s32 timer);
 
 MATCH void func_801F2C04(void) {
-    SYS_DISPATCH_BYTE(D_801F3554, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE_CELL(D_801F3554, SELF(Actor)->header.step);
     func_801F2CB0(SELF(Actor)->timer);
 }
 
@@ -189,7 +189,7 @@ MATCH static void func_801F34D0(void) {
     g_ScriptState->cursor -= 2;
 }
 
-Callback D_801F3554[2] = {Effect_ClearTimerNextStep, func_801F2C90};
+GuestCallback D_801F3554[2] = {GUEST_CELL(Effect_ClearTimerNextStep), GUEST_CELL(func_801F2C90)};
 
 s8 D_801F355C[4]    = {0x01, 0xFF, 0x01, 0x02};
 /* D_801F3560 */
@@ -304,36 +304,36 @@ s8  g_AreaActorIndexScript3[84] = {0x48, 0xA1, 0x15, 0x0D, 0x2C, 0x80, 0x27, 0x8
 /* D_801F3B00 */
 u8* g_AreaScripts14[4] = {g_AreaScripts14Entry0, g_AreaScripts14Entry1, g_AreaScripts14Entry2, g_AreaScripts14Entry3};
 /* D_801F3B10 */
-u8* g_AreaActorIndices[4]     = {g_AreaActorIndexScript0, g_AreaActorIndexScript1, g_AreaActorIndexScript2,
-                                 g_AreaActorIndexScript3};
+u8* g_AreaActorIndices[4]          = {g_AreaActorIndexScript0, g_AreaActorIndexScript1, g_AreaActorIndexScript2,
+                                      g_AreaActorIndexScript3};
 /* D_801F3B20 */
-s8  g_AreaCameraScript0[16]   = {0x0D, 0x23, 0x80, 0x27, 0x00, 0x83, 0xA0, 0x15,
-                                 0xE8, 0x02, 0xA1, 0x16, 0x2F, 0x2C, 0xEF, 0x00};
+s8  g_AreaCameraScript0[16]        = {0x0D, 0x23, 0x80, 0x27, 0x00, 0x83, 0xA0, 0x15,
+                                      0xE8, 0x02, 0xA1, 0x16, 0x2F, 0x2C, 0xEF, 0x00};
 /* D_801F3B30 */
-u8* g_AreaCameraScripts[1]    = {g_AreaCameraScript0};
+u8* g_AreaCameraScripts[1]         = {g_AreaCameraScript0};
 /* D_801F3B34 */
-Callback g_AreaAreaScripts[1] = {Area_RunSubStep};
+GuestCallback g_AreaAreaScripts[1] = {GUEST_CELL(Area_RunSubStep)};
 /* g_AreaLoad */
-AreaLoad g_AreaLoad           = {g_AreaSetupStream,
-                                 NULL,
-                                 (u8*)g_AreaAreaScripts,
-                                 NULL,
-                                 (u8*)g_AreaScripts,
-                                 g_AreaScripts14,
-                                 (u32*)g_AreaActorIndices,
-                                 g_AreaCameraScripts,
-                                 g_AreaExits,
-                                 NULL,
-                                 NULL,
-                                 NULL,
-                                 59,
-                                 0,
-                                 0,
-                                 0,
-                                 NULL,
-                                 NULL,
-                                 g_AreaAreaScripts,
-                                 NULL};
+AreaLoad      g_AreaLoad           = {g_AreaSetupStream,
+                                      NULL,
+                                      (u8*)g_AreaAreaScripts,
+                                      NULL,
+                                      (u8*)g_AreaScripts,
+                                      g_AreaScripts14,
+                                      (u32*)g_AreaActorIndices,
+                                      g_AreaCameraScripts,
+                                      g_AreaExits,
+                                      NULL,
+                                      NULL,
+                                      NULL,
+                                      59,
+                                      0,
+                                      0,
+                                      0,
+                                      NULL,
+                                      NULL,
+                                      g_AreaAreaScripts,
+                                      NULL};
 
 /* D_801F3B7C */
-Callback g_AreaSubStepHandlers[2] = {func_801F3458, func_801F34D0};
+GuestCallback g_AreaSubStepHandlers[2] = {GUEST_CELL(func_801F3458), GUEST_CELL(func_801F34D0)};

@@ -3,7 +3,7 @@
 
 /* func_801F35E0 */
 MATCH static void Area_MyriaWorkersCueLiftUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F4AA0, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE_CELL(D_801F4AA0, SELF(Actor)->header.step);
 }
 
 /* func_801F3624 */
@@ -48,7 +48,7 @@ MATCH static void Area_MyriaWorkersCueLiftWaitCue(void) {
 
 /* func_801F3764 */
 MATCH static void Area_MyriaWorkersCueFlagUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F4AB0, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE_CELL(D_801F4AB0, SELF(Actor)->header.step);
 }
 
 /* func_801F37A8 */
@@ -546,16 +546,18 @@ MATCH static void Area_MyriaWorkersInit(void) {
 u8 D_801F4A68[32] = {0,  254, 192, 253, 64, 254, 192, 255, 12, 1,  80, 20, 8,  1,   80, 20,
                      48, 1,   80,  1,   50, 1,   80,  1,   8,  37, 26, 84, 10, 105, 35, 90};
 
-Callback D_801F4A88[5] = {Area_MyriaWorkersLiftStart, Area_ActorAdvanceWhenPartyNear, Area_SlideScreenX,
-                          Area_ActorAdvanceWhenPartyAway, Area_SlideScreenDown16};
+GuestCallback D_801F4A88[5] = {GUEST_CELL(Area_MyriaWorkersLiftStart), GUEST_CELL(Area_ActorAdvanceWhenPartyNear),
+                               GUEST_CELL(Area_SlideScreenX), GUEST_CELL(Area_ActorAdvanceWhenPartyAway),
+                               GUEST_CELL(Area_SlideScreenDown16)};
 
 u8 D_801F4A9C[4] = {1, 255, 0, 0};
 
-Callback D_801F4AA0[4] = {Area_MyriaWorkersCueLiftStart, Area_MyriaWorkersCueLiftWaitCue, Area_SlideScreenX,
-                          Area_Update};
+GuestCallback D_801F4AA0[4] = {GUEST_CELL(Area_MyriaWorkersCueLiftStart), GUEST_CELL(Area_MyriaWorkersCueLiftWaitCue),
+                               GUEST_CELL(Area_SlideScreenX), GUEST_CELL(Area_Update)};
 
-Callback D_801F4AB0[5] = {Area_MyriaWorkersLiftStart, Area_MyriaWorkersCueFlagWaitCue, Area_SlideScreenX, func_801F38F0,
-                          Area_SlideScreenDown16};
+GuestCallback D_801F4AB0[5] = {GUEST_CELL(Area_MyriaWorkersLiftStart), GUEST_CELL(Area_MyriaWorkersCueFlagWaitCue),
+                               GUEST_CELL(Area_SlideScreenX), GUEST_CELL(func_801F38F0),
+                               GUEST_CELL(Area_SlideScreenDown16)};
 
 u8 D_801F4AC4[2][2] = {
     {0,  115},
@@ -1298,22 +1300,22 @@ u8 g_AreaRoutePoints[56] = {0,   0,   96,  0,   240, 254, 160, 255, 240, 255, 24
                             0,   192, 255, 240, 254, 160, 255, 96,  0,   240, 254, 96,  0,  96, 0,   240, 254, 0,   0,
                             192, 255, 224, 255, 176, 255, 96,  0,   224, 255, 80,  0,   96, 0,  224, 255, 0,   0};
 
-Callback g_AreaSteps[16] = {func_801F3CE0,
-                            func_801F3D54,
-                            func_801F3DD4,
-                            Area_AnswerStartScript,
-                            Area_AnswerStartScript_801F3EB4,
-                            Area_MyriaWorkersSetSceneMode2,
-                            Area_EndCutscene,
-                            func_801F3F58,
-                            func_801F4080,
-                            Area_MyriaWorkersSkipScriptUnlessFlag75,
-                            func_801F4140,
-                            func_801F42C4,
-                            Area_MyriaStationWorkersSkipByCellType,
-                            Area_ActorPlaceAtFocus,
-                            Area_SetSceneMode1,
-                            Area_MyriaWorkersSetSceneMode16};
+GuestCallback g_AreaSteps[16] = {GUEST_CELL(func_801F3CE0),
+                                 GUEST_CELL(func_801F3D54),
+                                 GUEST_CELL(func_801F3DD4),
+                                 GUEST_CELL(Area_AnswerStartScript),
+                                 GUEST_CELL(Area_AnswerStartScript_801F3EB4),
+                                 GUEST_CELL(Area_MyriaWorkersSetSceneMode2),
+                                 GUEST_CELL(Area_EndCutscene),
+                                 GUEST_CELL(func_801F3F58),
+                                 GUEST_CELL(func_801F4080),
+                                 GUEST_CELL(Area_MyriaWorkersSkipScriptUnlessFlag75),
+                                 GUEST_CELL(func_801F4140),
+                                 GUEST_CELL(func_801F42C4),
+                                 GUEST_CELL(Area_MyriaStationWorkersSkipByCellType),
+                                 GUEST_CELL(Area_ActorPlaceAtFocus),
+                                 GUEST_CELL(Area_SetSceneMode1),
+                                 GUEST_CELL(Area_MyriaWorkersSetSceneMode16)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

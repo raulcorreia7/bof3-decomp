@@ -10,8 +10,8 @@ typedef struct BMagicChillEnemyStepHandlers {
 
 static const BMagicChillStepHandlers      s_BMagicChillStepHandlers;
 static const BMagicChillEnemyStepHandlers s_BMagicChillEnemyStepHandlers;
-static Callback                           s_BMagicChillRayStepHandlers[];
-static Callback                           s_BMagicChillFlashStepHandlers[];
+static GuestCallback                      s_BMagicChillRayStepHandlers[];
+static GuestCallback                      s_BMagicChillFlashStepHandlers[];
 
 /* func_801EEC24 */
 MATCH static void BMagic_ChillTask(void) {
@@ -151,7 +151,7 @@ static void BMagic_ChillFlashDraw(void);
 
 /* func_801EF314 */
 MATCH static void BMagic_ChillRayRun(void) {
-    SYS_DISPATCH_BYTE(s_BMagicChillRayStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(s_BMagicChillRayStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         Effect_SetFacingMatrix();
         BMagic_ChillRayDraw();
@@ -293,7 +293,7 @@ MATCH static void BMagic_ChillRayDraw(void) {
 
 /* func_801EFF24 */
 MATCH static void BMagic_ChillFlashRun(void) {
-    s_BMagicChillFlashStepHandlers[SELF(PartyMember)->header.step]();
+    CALL_GUEST(s_BMagicChillFlashStepHandlers[SELF(PartyMember)->header.step])();
     if (SELF(PartyMember)->header.flags != 0) {
         BMagic_ChillFlashDraw();
     }
@@ -333,7 +333,7 @@ MATCH static void BMagic_ChillFlashDraw(void) {
 
 /* func_801F02A0 */
 MATCH static void BMagic_ChillShardUpdate(void) {
-    SYS_DISPATCH_TASK(g_BMagicEffectModeHandlers + 12, step, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_BMagicEffectModeHandlers + 12, step, g_Self);
 }
 
 /* Shared code, placed here for link order. */
@@ -376,12 +376,13 @@ static const BMagicChillEnemyStepHandlers s_BMagicChillEnemyStepHandlers = {
 };
 
 /* D_801F04B8 */
-Callback        g_BMagicEffectModeHandlers[4]     = {BMagic_ChillRayRun, BMagic_ChillFlashRun, BMagic_ChillShardUpdate,
-                                                     BMagic_ChillEnemyRun};
+GuestCallback g_BMagicEffectModeHandlers[4] = {GUEST_CELL(BMagic_ChillRayRun), GUEST_CELL(BMagic_ChillFlashRun),
+                                               GUEST_CELL(BMagic_ChillShardUpdate), GUEST_CELL(BMagic_ChillEnemyRun)};
 /* D_801F04C8 */
-static Callback s_BMagicChillRayStepHandlers[4]   = {BMagic_ChillRayStart, BMagic_ChillRayGrow, BMagic_ChillRayHold,
-                                                     Effect_Drift};
+static GuestCallback s_BMagicChillRayStepHandlers[4]   = {GUEST_CELL(BMagic_ChillRayStart),
+                                                          GUEST_CELL(BMagic_ChillRayGrow),
+                                                          GUEST_CELL(BMagic_ChillRayHold), GUEST_CELL(Effect_Drift)};
 /* D_801F04D8 */
-static Callback s_BMagicChillFlashStepHandlers[6] = {Effect_ArmCounterNextStep, Effect_CountUpAndStep,
-                                                     Effect_CountDownAndStep,   Effect_TickOnTimerZero,
-                                                     Effect_QueueEntry,         Effect_TickOnZeroTick};
+static GuestCallback s_BMagicChillFlashStepHandlers[6] = {
+    GUEST_CELL(Effect_ArmCounterNextStep), GUEST_CELL(Effect_CountUpAndStep), GUEST_CELL(Effect_CountDownAndStep),
+    GUEST_CELL(Effect_TickOnTimerZero),    GUEST_CELL(Effect_QueueEntry),     GUEST_CELL(Effect_TickOnZeroTick)};

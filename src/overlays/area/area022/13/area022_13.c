@@ -287,7 +287,8 @@ u8 g_AreaCameraScript1[8] = {13, 67, 0, 11, 0, 131, 239, 0};
 
 u8* g_AreaCameraScripts[2] = {g_AreaCameraScript0, g_AreaCameraScript1};
 
-Callback g_AreaSteps[3] = {Area_AnswerSelectValue, Area_AnswerSelectValue_801F2C44, Area_AnswerSelectValue_801F2C84};
+GuestCallback g_AreaSteps[3] = {GUEST_CELL(Area_AnswerSelectValue), GUEST_CELL(Area_AnswerSelectValue_801F2C44),
+                                GUEST_CELL(Area_AnswerSelectValue_801F2C84)};
 
 u8 g_AreaSetupChain0[12] = {208, 0, 0, 21, 208, 8, 128, 1, 255, 0, 0, 0};
 
@@ -295,7 +296,7 @@ u8 g_AreaSetupChain1[12] = {208, 0, 0, 20, 208, 8, 128, 14, 255, 0, 0, 0};
 
 u8* g_AreaSetupLists[2] = {g_AreaSetupChain0, g_AreaSetupChain1};
 
-Callback g_AreaAreaScripts[1] = {Area_ClearCellCodes};
+GuestCallback g_AreaAreaScripts[1] = {GUEST_CELL(Area_ClearCellCodes)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

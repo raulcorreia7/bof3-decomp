@@ -6,10 +6,10 @@
 #include "overlays/bmagic/bmagic.h"
 
 /* The ring angles the leech bands step through. */
-extern s32      g_BMagicLeechPowerRingAngles[];
-extern Callback g_BMagicLeechPowerOrbStepHandlers[];
+extern s32           g_BMagicLeechPowerRingAngles[];
+extern GuestCallback g_BMagicLeechPowerOrbStepHandlers[];
 /* D_801F08B8 */
-extern s32      g_BMagicLeechPowerBandAngles[];
+extern s32           g_BMagicLeechPowerBandAngles[];
 
 /* func_800AF0F8 */
 void Battle_CellAddPrims(s32 pos_x, s32 pos_y, s32* values, u8* base, u8 count, u8 size, u8 seed);

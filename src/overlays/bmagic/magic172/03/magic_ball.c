@@ -1,8 +1,8 @@
 /* magic172: one source file; the bytes show no boundary inside this image. */
 #include "magic172_03.h"
 
-static Callback s_BMagicMagicBallCoreStepHandlers[];
-static Callback s_BMagicMagicBallTrailStepHandlers[];
+static GuestCallback s_BMagicMagicBallCoreStepHandlers[];
+static GuestCallback s_BMagicMagicBallTrailStepHandlers[];
 
 static void BMagic_MagicBallInit(void);
 static void BMagic_MagicBallDrawBoltWide(s32 angle, s32 spread);
@@ -62,7 +62,7 @@ MATCH static void BMagic_MagicBallInit(void) {
 
 /* func_801EEE7C */
 MATCH static void BMagic_MagicBallCoreUpdate(void) {
-    SYS_DISPATCH_BYTE(s_BMagicMagicBallCoreStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(s_BMagicMagicBallCoreStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         switch (SELF(PartyMember)->header.step) {
             /* FAKE: retail compare tree needs a third case below 2 on the default body; the bytes do not say which step. */
@@ -202,7 +202,7 @@ MATCH static void BMagic_MagicBallCoreFade(void) {
 
 /* func_801EF518 */
 MATCH static void BMagic_MagicBallTrailUpdate(void) {
-    s_BMagicMagicBallTrailStepHandlers[SELF(PartyMember)->header.step]();
+    CALL_GUEST(s_BMagicMagicBallTrailStepHandlers[SELF(PartyMember)->header.step])();
     if (SELF(PartyMember)->header.flags & SELF(PartyMember)->header.step) {
         Battle_ProjectRange();
         BMagic_MagicBallDrawTrail();
@@ -464,15 +464,17 @@ MATCH static void BMagic_MagicBallDrawTrail(void) {
 }
 
 /* D_801F0B74 */
-Callback g_BMagicEffectModeHandlers[2] = {BMagic_MagicBallCoreUpdate, BMagic_MagicBallTrailUpdate};
+GuestCallback g_BMagicEffectModeHandlers[2] = {GUEST_CELL(BMagic_MagicBallCoreUpdate),
+                                               GUEST_CELL(BMagic_MagicBallTrailUpdate)};
 
 /* D_801F0B7C */
-static Callback s_BMagicMagicBallCoreStepHandlers[5]  = {BMagic_MagicBallCorePlace, BMagic_MagicBallCoreFly,
-                                                         BMagic_MagicBallCoreBurst, BMagic_MagicBallCoreFade,
-                                                         Effect_TickOnTimerZero};
+static GuestCallback s_BMagicMagicBallCoreStepHandlers[5] = {
+    GUEST_CELL(BMagic_MagicBallCorePlace), GUEST_CELL(BMagic_MagicBallCoreFly), GUEST_CELL(BMagic_MagicBallCoreBurst),
+    GUEST_CELL(BMagic_MagicBallCoreFade), GUEST_CELL(Effect_TickOnTimerZero)};
 /* D_801F0B90 */
-static Callback s_BMagicMagicBallTrailStepHandlers[3] = {BMagic_MagicBallTrailPlace, BMagic_MagicBallTrailFly,
-                                                         Effect_TickOnTimerNegative};
+static GuestCallback s_BMagicMagicBallTrailStepHandlers[3] = {GUEST_CELL(BMagic_MagicBallTrailPlace),
+                                                              GUEST_CELL(BMagic_MagicBallTrailFly),
+                                                              GUEST_CELL(Effect_TickOnTimerNegative)};
 
 /* D_801F0B9C */
 BMagicTint g_BMagicMagicBallTrailTints[8] = {

@@ -3,7 +3,7 @@
 
 /* func_801CE404 */
 MATCH void PlChar_UpdateReiRouteMode(void) {
-    D_801CF900[SELF(Actor)->header.step]();
+    CALL_GUEST(D_801CF900[SELF(Actor)->header.step])();
 }
 
 #include "overlays/plchar/shared/PlChar_StartTurn.inc.c"

@@ -184,7 +184,7 @@ MATCH static void func_801F37A8(s32 depth, s32 color) {
 
 /* func_801F3944 */
 MATCH static void Area_UpdateStep2(void) {
-    SYS_DISPATCH_BYTE(D_801F5334, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE_CELL(D_801F5334, SELF(Actor)->header.step);
 }
 
 /* func_801F3988 */
@@ -523,13 +523,13 @@ MATCH static void func_801F5088(void) {
 u8 D_801F52C4[12] = {0, 0, 128, 128, 0, 128, 128, 0, 0, 0, 0, 0};
 
 /* D_801F52D0 */
-Callback g_AreaModeHandlers[4] = {Area_BeamBarrierStart, Area_BeamBarrierWaitFlag, Area_BeamBarrierRun,
-                                  Area_ClearActor};
+GuestCallback g_AreaModeHandlers[4] = {GUEST_CELL(Area_BeamBarrierStart), GUEST_CELL(Area_BeamBarrierWaitFlag),
+                                       GUEST_CELL(Area_BeamBarrierRun), GUEST_CELL(Area_ClearActor)};
 
 u8 D_801F52E0[8] = {66, 67, 68, 69, 74, 75, 76, 77};
 
 /* D_801F52E8 */
-Callback g_AreaStepHandlers[3] = {func_801F3640, func_801F36BC, func_801F3720};
+GuestCallback g_AreaStepHandlers[3] = {GUEST_CELL(func_801F3640), GUEST_CELL(func_801F36BC), GUEST_CELL(func_801F3720)};
 
 AreaQuadCell D_801F52F4[18] = {
     {21, 18, 0},
@@ -554,8 +554,9 @@ AreaQuadCell D_801F52F4[18] = {
 
 u8 D_801F532C[8] = {18, 19, 20, 21, 11, 0, 0, 0};
 
-Callback D_801F5334[6] = {Area_LightColumnStart, Area_LightColumnWaitLit, Area_LightColumnLightUp,
-                          Area_LightColumnLit,   Area_LightColumnDimOut,  Area_LightColumnFlicker};
+GuestCallback D_801F5334[6] = {GUEST_CELL(Area_LightColumnStart),   GUEST_CELL(Area_LightColumnWaitLit),
+                               GUEST_CELL(Area_LightColumnLightUp), GUEST_CELL(Area_LightColumnLit),
+                               GUEST_CELL(Area_LightColumnDimOut),  GUEST_CELL(Area_LightColumnFlicker)};
 
 u8 D_801F534C[20] = {1, 2, 3, 0, 1, 0, 0, 0, 4, 5, 6, 3, 0, 64, 72, 80, 88, 96, 11, 67};
 
@@ -619,10 +620,11 @@ u8 g_AreaSetupChain0[20] = {241, 2, 0, 208, 0, 0, 3, 208, 8, 128, 0, 253, 208, 0
 
 u8* g_AreaSetupLists[1] = {g_AreaSetupChain0};
 
-Callback g_AreaAreaScripts[6] = {Area_StartTimer,    Area_ClearMemberFlag, Area_PressSwitch18,
-                                 Area_PressSwitch19, Area_PressSwitch20,   Area_PressSwitch21};
+GuestCallback g_AreaAreaScripts[6] = {GUEST_CELL(Area_StartTimer),    GUEST_CELL(Area_ClearMemberFlag),
+                                      GUEST_CELL(Area_PressSwitch18), GUEST_CELL(Area_PressSwitch19),
+                                      GUEST_CELL(Area_PressSwitch20), GUEST_CELL(Area_PressSwitch21)};
 
-Callback g_AreaSteps[1] = {UI_MessageAnswerSetFromAnswerMessages};
+GuestCallback g_AreaSteps[1] = {GUEST_CELL(UI_MessageAnswerSetFromAnswerMessages)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

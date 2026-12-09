@@ -91,7 +91,7 @@ MATCH void BMagic_MightyChopEnd(void) {
 MATCH static void BMagic_MightyChopBladeUpdate(void) {
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256));
     g_Scripts = BMAGIC_SCRIPT_TABLE;
-    SYS_DISPATCH_BYTE(g_BMagicEffectModeHandlers + 2, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(g_BMagicEffectModeHandlers + 2, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Area_AddGridActor();
     }
@@ -221,6 +221,7 @@ static const BMagicMightyChopCopyStepHandlers s_BMagicMightyChopCopyStepHandlers
 };
 
 /* D_801EF6CC */
-Callback g_BMagicEffectModeHandlers[6] = {BMagic_MightyChopBladeUpdate, BMagic_MightyChopCopyUpdate,
-                                          BMagic_MightyChopBladeStart,  BMagic_MightyChopBladeGrow,
-                                          BMagic_MightyChopBladeShrink, BMagic_MightyChopBladeFade};
+GuestCallback g_BMagicEffectModeHandlers[6] = {
+    GUEST_CELL(BMagic_MightyChopBladeUpdate), GUEST_CELL(BMagic_MightyChopCopyUpdate),
+    GUEST_CELL(BMagic_MightyChopBladeStart),  GUEST_CELL(BMagic_MightyChopBladeGrow),
+    GUEST_CELL(BMagic_MightyChopBladeShrink), GUEST_CELL(BMagic_MightyChopBladeFade)};

@@ -14,7 +14,7 @@ static void Scene_RunSaveMenu(void);
 
 /* func_801F7714 */
 MATCH void Scene_RunFrame(void) {
-    SYS_DISPATCH_BYTE(g_SceneEndingStartHandlers, SCENARIO_MODE);
+    SYS_DISPATCH_BYTE_CELL(g_SceneEndingStartHandlers, SCENARIO_MODE);
 }
 
 /* func_801F7750 */
@@ -52,7 +52,7 @@ MATCH void Scene_EndingSaveSnapshot(void) {
 
 /* func_801F789C */
 MATCH void Scene_EndingRunStage(void) {
-    SYS_DISPATCH_BYTE(g_SceneEndingStageHandlers, D_80146873);
+    SYS_DISPATCH_BYTE_CELL(g_SceneEndingStageHandlers, D_80146873);
 }
 
 /* func_801F78D8 */
@@ -61,7 +61,7 @@ MATCH void Scene_ModeIdle_801F78D8(void) {
 
 /* func_801F78E0 */
 MATCH void Scene_EndingRunFlyover(void) {
-    SYS_DISPATCH_BYTE(g_EndingFlyoverSteps, (s8)g_ScenarioState.step);
+    SYS_DISPATCH_BYTE_CELL(g_EndingFlyoverSteps, (s8)g_ScenarioState.step);
     Scene_EndingDrawTopBar();
 }
 
@@ -300,7 +300,7 @@ MATCH void Scene_EndingEndFlyover(void) {
 
 /* func_801F8088 */
 MATCH void Scene_EndingRunCredits(void) {
-    SYS_DISPATCH_BYTE(g_EndingCreditsSteps, (s8)g_ScenarioState.step);
+    SYS_DISPATCH_BYTE_CELL(g_EndingCreditsSteps, (s8)g_ScenarioState.step);
     Scene_EndingDrawTopBar();
 }
 
@@ -343,7 +343,7 @@ MATCH void Scene_EndingRollRun(void) {
 
 /* func_801F81BC */
 MATCH void Scene_ModeRun(void) {
-    SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.step);
+    SYS_DISPATCH_BYTE_CELL(g_SceneStateHandlers, g_ScenarioState.step);
 }
 
 /* func_801F81F8 */
@@ -819,7 +819,7 @@ MATCH static void Scene_RunSaveMenu(void) {
     SYS_ClearCurrentThread();
     UI_PanelResetTasks();
     while (1) {
-        SYS_DISPATCH_BYTE(g_SceneSaveMenuStepHandlers, g_GameEntrySubstate);
+        SYS_DISPATCH_BYTE_CELL(g_SceneSaveMenuStepHandlers, g_GameEntrySubstate);
         SYS_ThreadWait(1);
     }
 }

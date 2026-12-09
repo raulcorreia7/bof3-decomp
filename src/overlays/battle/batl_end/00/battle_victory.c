@@ -6,12 +6,12 @@ static s32 Battle_HasMidasStone(void);
 
 /* func_801EEC58 */
 MATCH void Battle_DispatchVictoryStep(void) {
-    SYS_DISPATCH_BYTE(g_BattleVictoryStepHandlers, g_Battle.ui_step);
+    SYS_DISPATCH_BYTE_CELL(g_BattleVictoryStepHandlers, g_Battle.ui_step);
 }
 
 /* func_801EEC94 */
 MATCH static void Battle_DispatchVictoryExp(void) {
-    g_BattleVictoryExpModeHandlers[g_Battle.ui_mode]();
+    CALL_GUEST(g_BattleVictoryExpModeHandlers[g_Battle.ui_mode])();
 }
 
 /* func_801EECD0 */
@@ -103,7 +103,7 @@ MATCH static void Battle_WaitVictoryLoad(void) {
 
 /* func_801EF018 */
 MATCH static void Battle_DispatchVictoryLevelUp(void) {
-    g_BattleVictoryLevelUpModeHandlers[g_Battle.ui_mode]();
+    CALL_GUEST(g_BattleVictoryLevelUpModeHandlers[g_Battle.ui_mode])();
 }
 
 /* Steps g_Battle.selection over the party members, asking Battle_GetLevelUpGain about each member's id. On
@@ -182,7 +182,7 @@ MATCH static void Battle_OpenLevelUpPanel(void) {
 
 /* func_801EF30C */
 MATCH static void Battle_DispatchVictoryRewards(void) {
-    g_BattleVictoryRewardsModeHandlers[g_Battle.ui_mode]();
+    CALL_GUEST(g_BattleVictoryRewardsModeHandlers[g_Battle.ui_mode])();
 }
 
 /* Ends the battle on the victory screen: applies each member's level-ups, pays out the reward zenny
@@ -311,17 +311,20 @@ MATCH static void Battle_GrantQueuedItems(void) {
 }
 
 /* D_801F0C98 */
-Callback g_BattleVictoryStepHandlers[3]        = {Battle_DispatchVictoryExp, Battle_DispatchVictoryLevelUp,
-                                                  Battle_DispatchVictoryRewards};
+GuestCallback g_BattleVictoryStepHandlers[3]    = {GUEST_CELL(Battle_DispatchVictoryExp),
+                                                   GUEST_CELL(Battle_DispatchVictoryLevelUp),
+                                                   GUEST_CELL(Battle_DispatchVictoryRewards)};
 /* D_801F0CA4 */
-Callback g_BattleVictoryExpModeHandlers[5]     = {Battle_VictoryExpSplit, Battle_VictoryExpPanel,
-                                                  Battle_AdvanceUIModeOnPress, Battle_VictoryExpGive,
-                                                  Battle_WaitVictoryLoad};
+GuestCallback g_BattleVictoryExpModeHandlers[5] = {
+    GUEST_CELL(Battle_VictoryExpSplit), GUEST_CELL(Battle_VictoryExpPanel), GUEST_CELL(Battle_AdvanceUIModeOnPress),
+    GUEST_CELL(Battle_VictoryExpGive), GUEST_CELL(Battle_WaitVictoryLoad)};
 /* D_801F0CB8 */
-Callback g_BattleVictoryLevelUpModeHandlers[2] = {Battle_NextLevelUpMember, Battle_OpenLevelUpPanel};
+GuestCallback g_BattleVictoryLevelUpModeHandlers[2] = {GUEST_CELL(Battle_NextLevelUpMember),
+                                                       GUEST_CELL(Battle_OpenLevelUpPanel)};
 /* D_801F0CC0 */
-Callback g_BattleVictoryRewardsModeHandlers[4] = {Battle_EndVictoryScreen, Battle_VictoryRewardsWait,
-                                                  Battle_PayRewardZenny, Battle_GrantQueuedItems};
+GuestCallback g_BattleVictoryRewardsModeHandlers[4] = {
+    GUEST_CELL(Battle_EndVictoryScreen), GUEST_CELL(Battle_VictoryRewardsWait), GUEST_CELL(Battle_PayRewardZenny),
+    GUEST_CELL(Battle_GrantQueuedItems)};
 
 /* D_801F0CD0 */
 char g_BattleZennyUnitText[4] = "`";

@@ -7,30 +7,30 @@
 #include "overlays/area/worlds/world03.h"
 
 /* The world-map entry keys WORLD_MAP_SELECT_KEY_SCRIPT scans. */
-extern WorldMapKey D_801F64D8[4];
-extern u8          D_801F64E8[];
-extern u8          D_801F64E9[]; /* the y byte of each D_801F64E8 row */
-extern Callback    D_801F67B4[];
+extern WorldMapKey   D_801F64D8[4];
+extern u8            D_801F64E8[];
+extern u8            D_801F64E9[]; /* the y byte of each D_801F64E8 row */
+extern GuestCallback D_801F67B4[];
 /* The area ids the message step looks the current area up in. */
-extern u16         D_801F67BC[4];
-extern Callback    D_801F67C4[];
+extern u16           D_801F67BC[4];
+extern GuestCallback D_801F67C4[];
 /* D_801F67D8 */
-extern Callback    g_AreaModeHandlers[];
+extern GuestCallback g_AreaModeHandlers[];
 /* D_801F67E0 */
-extern Callback    g_AreaStepHandlers[];
+extern GuestCallback g_AreaStepHandlers[];
 /* D_801F67F0 */
-extern Callback    g_AreaSubStepHandlers[];
-extern u8          D_801F6800[]; /* one four-byte sprite cell per id: w, h, u0, v0 */
+extern GuestCallback g_AreaSubStepHandlers[];
+extern u8            D_801F6800[]; /* one four-byte sprite cell per id: w, h, u0, v0 */
 #define AREA_HUD_SPRITE_CELLS D_801F6800
 extern WorldMapMarker D_801F6858[6];
 #define AREA_HUD_MASK_TABLE D_801F6858
 
 /* The two 2-byte cells of the torch gauge bar texture. */
 extern TorchGaugeCells D_801F2C04;
-extern Callback        D_801F6870[];
-extern Callback        D_801F6894[];
+extern GuestCallback   D_801F6870[];
+extern GuestCallback   D_801F6894[];
 /* D_801F689C */
-extern Callback        g_AreaStepGaugeStepHandlers[];
+extern GuestCallback   g_AreaStepGaugeStepHandlers[];
 
 /* sig-kept: the retail walk step tests the result unextended; the engine's s8 return adds an sll/sra. */
 /* func_801A79A4 */
@@ -44,8 +44,8 @@ void Area_Update(void);
 /* func_801F60F4 */
 void Area_DrawRisingGroundQuad(void* actor);
 
-extern Callback D_801F68A4[];
-extern u8       D_801F68B8[];
+extern GuestCallback D_801F68A4[];
+extern u8            D_801F68B8[];
 
 void Area_EndTurn(void);
 void Area_SceneInitActor(void);

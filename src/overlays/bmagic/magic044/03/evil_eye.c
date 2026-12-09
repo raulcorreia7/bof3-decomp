@@ -1,7 +1,7 @@
 /* magic044: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic044_03.h"
 
-static Callback s_BMagicEvilEyeBeamStepHandlers[];
+static GuestCallback s_BMagicEvilEyeBeamStepHandlers[];
 
 static void BMagic_EvilEyeStart(void);
 static void Effect_RecordTrail(void);
@@ -57,7 +57,7 @@ static void BMagic_EvilEyeBeamDrawWide(void);
 
 /* func_801EEE44 */
 MATCH void BMagic_EvilEyeBeamUpdate(void) {
-    SYS_DISPATCH_BYTE(s_BMagicEvilEyeBeamStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(s_BMagicEvilEyeBeamStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->pick.variant != 0) {
         if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
             BMagic_EvilEyeBeamDrawThin();
@@ -372,12 +372,13 @@ MATCH static void BMagic_EvilEyeBeamDrawWide(void) {
 /* func_801F0390 */
 
 /* D_801F0A1C */
-static Callback s_BMagicEvilEyeBeamStepHandlers[4] = {BMagic_EvilEyeBeamAim, BMagic_EvilEyeBeamSeek,
-                                                      BMagic_EvilEyeBeamTrail, Effect_EndTrail};
+static GuestCallback s_BMagicEvilEyeBeamStepHandlers[4] = {
+    GUEST_CELL(BMagic_EvilEyeBeamAim), GUEST_CELL(BMagic_EvilEyeBeamSeek), GUEST_CELL(BMagic_EvilEyeBeamTrail),
+    GUEST_CELL(Effect_EndTrail)};
 
 /* D_801F0A2C */
-Callback g_BMagicEvilEyeSparkStepHandlers[3] = {BMagic_EvilEyeSparkStart, BMagic_EvilEyeSparkGrow,
-                                                BMagic_EvilEyeSparkFade};
+GuestCallback g_BMagicEvilEyeSparkStepHandlers[3] = {
+    GUEST_CELL(BMagic_EvilEyeSparkStart), GUEST_CELL(BMagic_EvilEyeSparkGrow), GUEST_CELL(BMagic_EvilEyeSparkFade)};
 
 /* D_801F0A38 */
 BMagicTrailPoint BMagic_Trail[2][32] = {0};

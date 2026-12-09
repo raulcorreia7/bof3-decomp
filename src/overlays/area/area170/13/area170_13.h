@@ -21,19 +21,19 @@
 
 /* The party position in 16.16 fixed point. */
 /* The payload includes the per-state handler tables. */
-extern Callback D_801F57BC[];
+extern GuestCallback D_801F57BC[];
 
 /* The per-cell tile bytes and the cell primitives. */
-extern u8       D_801F57CC[2][7][9];
-extern u8       D_801F584C[7][9];
-extern Callback D_801F588C[];
-extern u8       D_801F58A0[];
+extern u8            D_801F57CC[2][7][9];
+extern u8            D_801F584C[7][9];
+extern GuestCallback D_801F588C[];
+extern u8            D_801F58A0[];
 /* The row scale bytes the floor quad multiplies by. */
-extern u8       D_801F58B8[];
-extern Callback D_801F58BC[];
-extern u32      D_801F58C8[];
-extern s8       D_801F58D0[3][7][9];
-extern u8       D_801F5990[];
+extern u8            D_801F58B8[];
+extern GuestCallback D_801F58BC[];
+extern u32           D_801F58C8[];
+extern s8            D_801F58D0[3][7][9];
+extern u8            D_801F5990[];
 
 extern u8 D_801F64B8[];
 

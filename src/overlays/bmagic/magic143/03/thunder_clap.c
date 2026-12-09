@@ -40,7 +40,7 @@ static void BMagic_ThunderClapBoltDrawFlash(void);
 
 /* func_801EEDB4 */
 MATCH static void BMagic_ThunderClapBoltUpdate(void) {
-    SYS_DISPATCH_BYTE((g_BMagicEffectModeHandlers + 1), SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL((g_BMagicEffectModeHandlers + 1), SELF(PartyMember)->header.step);
     Battle_ProjectRange();
     if (SELF(PartyMember)->header.step != 0 && SELF(PartyMember)->header.flags != 0) {
         Effect_SetActorMatrixRolled();
@@ -253,6 +253,7 @@ MATCH static void BMagic_ThunderClapBoltDrawFlash(void) {
 }
 
 /* D_801EFEE8 */
-Callback g_BMagicEffectModeHandlers[5] = {BMagic_ThunderClapBoltUpdate, BMagic_ThunderClapBoltStart,
-                                          BMagic_ThunderClapBoltRise, BMagic_ThunderClapBoltFade,
-                                          Effect_CountDownByTwoAndEnd};
+GuestCallback g_BMagicEffectModeHandlers[5] = {
+    GUEST_CELL(BMagic_ThunderClapBoltUpdate), GUEST_CELL(BMagic_ThunderClapBoltStart),
+    GUEST_CELL(BMagic_ThunderClapBoltRise), GUEST_CELL(BMagic_ThunderClapBoltFade),
+    GUEST_CELL(Effect_CountDownByTwoAndEnd)};

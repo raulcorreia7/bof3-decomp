@@ -6,7 +6,7 @@ typedef struct BMagicThunderBreathStepHandlers {
 } BMagicThunderBreathStepHandlers;
 
 static const BMagicThunderBreathStepHandlers s_BMagicThunderBreathStepHandlers;
-static Callback                              s_BMagicThunderBreathSparkStepHandlers[];
+static GuestCallback                         s_BMagicThunderBreathSparkStepHandlers[];
 
 static void BMagic_DispatchEffectMode(void);
 static void BMagic_ThunderBreathDrawOrb(void);
@@ -123,7 +123,7 @@ MATCH static void BMagic_ThunderBreathBoltTask(void) {
     u8           slot;
     PartyMember* battler;
 
-    SYS_DISPATCH_TASK(g_BMagicEffectModeHandlers + 2, step, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_BMagicEffectModeHandlers + 2, step, g_Self);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         SELF(PartyMember)->param.timer++;
         BMagic_ThunderBreathBoltDraw();
@@ -337,7 +337,7 @@ MATCH static void BMagic_ThunderBreathBoltDraw(void) {
 
 /* func_801F020C */
 MATCH static void BMagic_ThunderBreathSparkUpdate(void) {
-    SYS_DISPATCH_BYTE(s_BMagicThunderBreathSparkStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(s_BMagicThunderBreathSparkStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         BMagic_ThunderBreathSparkDrawFan();
         BMagic_ThunderBreathSparkDrawRing();
@@ -468,12 +468,14 @@ static const BMagicThunderBreathStepHandlers s_BMagicThunderBreathStepHandlers =
 };
 
 /* D_801F08DC */
-Callback        g_BMagicEffectModeHandlers[6] = {BMagic_ThunderBreathBoltTask, BMagic_ThunderBreathSparkUpdate,
-                                                 BMagic_ThunderBreathBoltAim,  BMagic_ThunderBreathBoltGrow,
-                                                 BMagic_ThunderBreathBoltHold, BMagic_ThunderBreathBoltEnd};
+GuestCallback g_BMagicEffectModeHandlers[6] = {
+    GUEST_CELL(BMagic_ThunderBreathBoltTask), GUEST_CELL(BMagic_ThunderBreathSparkUpdate),
+    GUEST_CELL(BMagic_ThunderBreathBoltAim),  GUEST_CELL(BMagic_ThunderBreathBoltGrow),
+    GUEST_CELL(BMagic_ThunderBreathBoltHold), GUEST_CELL(BMagic_ThunderBreathBoltEnd)};
 /* D_801F08F4 */
-static Callback s_BMagicThunderBreathSparkStepHandlers[3] = {
-    BMagic_ThunderBreathSparkStart, BMagic_ThunderBreathSparkGrow, BMagic_ThunderBreathSparkFade};
+static GuestCallback s_BMagicThunderBreathSparkStepHandlers[3] = {GUEST_CELL(BMagic_ThunderBreathSparkStart),
+                                                                  GUEST_CELL(BMagic_ThunderBreathSparkGrow),
+                                                                  GUEST_CELL(BMagic_ThunderBreathSparkFade)};
 
 /* D_801F0900 */
 BattleEffect g_BMagicThunderBreathEffects[64] = {0};

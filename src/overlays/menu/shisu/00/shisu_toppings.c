@@ -55,7 +55,7 @@ MATCH static void Shisu_UpdateToppingScale(void) {
 
 /* func_801D2C0C */
 MATCH void Shisu_UpdateBase(void) {
-    SYS_DISPATCH_BYTE(g_ShisuBaseModeHandlers, D_801DA048.header.mode);
+    SYS_DISPATCH_BYTE_CELL(g_ShisuBaseModeHandlers, D_801DA048.header.mode);
 }
 
 /* func_801D2C48 */
@@ -108,7 +108,7 @@ MATCH void Shisu_BaseHold(void) {
 
 /* func_801D2DA8 */
 MATCH void Shisu_UpdateTopping(void) {
-    SYS_DISPATCH_BYTE(g_ShisuToppingModeHandlers, D_801DA0C0.header.mode);
+    SYS_DISPATCH_BYTE_CELL(g_ShisuToppingModeHandlers, D_801DA0C0.header.mode);
 }
 
 /* func_801D2DE4 */
@@ -172,7 +172,7 @@ MATCH void Shisu_TurnToppingRight(void) {
 
 /* func_801D2F9C */
 MATCH void Menu_UpdateShisuTask(void) {
-    SYS_DISPATCH_TASK(g_ShisuTaskStepHandlers, step, g_UIPanelCurrent);
+    SYS_DISPATCH_TASK_CELL(g_ShisuTaskStepHandlers, step, g_UIPanelCurrent);
 }
 
 /* func_801D2FE0 */
@@ -188,7 +188,7 @@ MATCH void UI_CursorDrawPanel(void) {
 MATCH void Menu_UpdateShisuTask1(void) {
     s16 id;
 
-    g_ShisuTask1StepHandlers[g_UIPanelCurrent->state]();
+    CALL_GUEST(g_ShisuTask1StepHandlers[g_UIPanelCurrent->state])();
     Menu_DrawHeaderBar((u16)g_UIPanelCurrent->pos.vx, (u16)g_UIPanelCurrent->pos.vy, MENU_HEADER_WIDTH,
                        MENU_HEADER_HEIGHT, g_SaveData.window_style);
     id = g_UIPanelCurrent->u.message.id;
@@ -217,7 +217,7 @@ MATCH void Shisu_Task1PanelSlideIn(void) {
 
 /* func_801D3164 */
 MATCH void Shisu_UpdateCommandPanel(void) {
-    g_ShisuTask2StepHandlers[g_UIPanelCurrent->state]();
+    CALL_GUEST(g_ShisuTask2StepHandlers[g_UIPanelCurrent->state])();
     Menu_DrawCommandRow(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, g_UIPanelCurrent->v.commands.row,
                         g_UIPanelCurrent->v.commands.selected, 0);
 }
@@ -241,7 +241,7 @@ MATCH void Menu_AdvancePanelY(void) {
 
 /* func_801D324C */
 MATCH void Menu_UpdateShisuTask3(void) {
-    g_ShisuTask3StepHandlers[g_UIPanelCurrent->state]();
+    CALL_GUEST(g_ShisuTask3StepHandlers[g_UIPanelCurrent->state])();
     func_801D3320(g_UIPanelCurrent);
 }
 

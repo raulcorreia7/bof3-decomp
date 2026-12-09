@@ -79,8 +79,9 @@ MATCH void BMagic_SuddenDeathMoteDraw(void) {
 }
 
 /* D_801F040C */
-Callback g_BMagicSuddenDeathBurstStepHandlers[4] = {Effect_StartOrbit, BMagic_SuddenDeathBurstClose, Effect_StepOrbit,
-                                                    BMagic_SuddenDeathBurstEnd};
+GuestCallback g_BMagicSuddenDeathBurstStepHandlers[4] = {
+    GUEST_CELL(Effect_StartOrbit), GUEST_CELL(BMagic_SuddenDeathBurstClose), GUEST_CELL(Effect_StepOrbit),
+    GUEST_CELL(BMagic_SuddenDeathBurstEnd)};
 
 /* D_801F041C */
 s16 g_BMagicSuddenDeathWedgeInner[4] = {96, 48, 96, 48};

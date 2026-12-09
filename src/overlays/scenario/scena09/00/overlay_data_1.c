@@ -1,7 +1,7 @@
 #include "scena09_00.h"
 
 /* D_801FE384 */
-Callback       g_SceneEntityDispatch[2] ALIGNED(4) = {(Callback)Scene_SparkInit, (Callback)Scene_SparkUpdate};
+GuestCallback  g_SceneEntityDispatch[2] ALIGNED(4) = {GUEST_CELL(Scene_SparkInit), GUEST_CELL(Scene_SparkUpdate)};
 /* D_801FE38C */
 TriangleOffset g_SceneSparkOffsets[8] ALIGNED(4)   = {
     {65534, 3, 4,     3},

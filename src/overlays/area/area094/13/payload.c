@@ -572,14 +572,18 @@ u8* g_AreaSetupLists[43] = {
     g_AreaSetupChain35, g_AreaSetupChain36, g_AreaSetupChain37, g_AreaSetupChain38, g_AreaSetupChain39,
     g_AreaSetupChain40, g_AreaSetupChain41, g_AreaSetupChain42};
 
-Callback g_AreaAreaScripts[13] = {
-    Area_ClaimPartySlot0Type2, Area_ClaimPartySlot1Type3,    Area_ClaimPartySlot2Type3,    func_801F3050,
-    Area_RhapalaClearCells,    Area_ClaimSlotType1AtMember1, Area_ClaimSlotType1AtMember2, Area_SaveLeaderFacing,
-    Area_ClaimPartySlot0Type3, Area_ClaimSlotType4AtMember1, Area_ClaimSlotType4AtMember2, Area_RhapalaGiveGuildBadge,
-    Area_ClaimPartySlot0Type4};
+GuestCallback g_AreaAreaScripts[13] = {
+    GUEST_CELL(Area_ClaimPartySlot0Type2),    GUEST_CELL(Area_ClaimPartySlot1Type3),
+    GUEST_CELL(Area_ClaimPartySlot2Type3),    GUEST_CELL(func_801F3050),
+    GUEST_CELL(Area_RhapalaClearCells),       GUEST_CELL(Area_ClaimSlotType1AtMember1),
+    GUEST_CELL(Area_ClaimSlotType1AtMember2), GUEST_CELL(Area_SaveLeaderFacing),
+    GUEST_CELL(Area_ClaimPartySlot0Type3),    GUEST_CELL(Area_ClaimSlotType4AtMember1),
+    GUEST_CELL(Area_ClaimSlotType4AtMember2), GUEST_CELL(Area_RhapalaGiveGuildBadge),
+    GUEST_CELL(Area_ClaimPartySlot0Type4)};
 
-Callback g_AreaSteps[5] = {Area_AnswerPickMessage, Area_AnswerRhapalaPickMessage, Area_AnswerSetFlag21,
-                           Area_AnswerRunByFlags22And26, Area_AnswerRunByFlag32};
+GuestCallback g_AreaSteps[5] = {GUEST_CELL(Area_AnswerPickMessage), GUEST_CELL(Area_AnswerRhapalaPickMessage),
+                                GUEST_CELL(Area_AnswerSetFlag21), GUEST_CELL(Area_AnswerRunByFlags22And26),
+                                GUEST_CELL(Area_AnswerRunByFlag32)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

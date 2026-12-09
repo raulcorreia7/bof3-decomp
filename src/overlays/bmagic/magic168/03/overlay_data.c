@@ -58,7 +58,7 @@ u8                            g_BMagicSparkleDelays[8] ALIGNED(4) = {0x05, 0x04,
 /* D_801F01A4 */
 u8                            g_BMagicSparkleRises[8] ALIGNED(4)  = {0x06, 0x09, 0x0F, 0x0C, 0x0C, 0x00, 0x00, 0x00};
 /* D_801F01AC */
-Callback                      g_BMagicSparkleRecordModeHandlers[1] ALIGNED(4) = {(Callback)Effect_SparkleStep};
+GuestCallback                 g_BMagicSparkleRecordModeHandlers[1] ALIGNED(4) = {GUEST_CELL(Effect_SparkleStep)};
 /* D_801F01B0 */
 BMagicEffect                  g_BMagicSparkles[128] ALIGNED(4)                = {{0}};
 /* D_801F17B0 */

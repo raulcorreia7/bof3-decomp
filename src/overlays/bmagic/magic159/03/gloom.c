@@ -1,7 +1,7 @@
 /* magic159: one source file; the bytes show no boundary inside this image. */
 #include "magic159_03.h"
 
-static Callback s_BMagicGloomFlareStepHandlers[];
+static GuestCallback s_BMagicGloomFlareStepHandlers[];
 
 static void BMagic_GloomInit(void);
 
@@ -49,7 +49,7 @@ static void BMagic_GloomDrawFlare(void);
 
 /* func_801EEE28 */
 MATCH static void BMagic_GloomFlareUpdate(void) {
-    SYS_DISPATCH_BYTE(s_BMagicGloomFlareStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(s_BMagicGloomFlareStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Battle_ProjectRange();
         SELF(PartyMember)->screen_x.value += 8;
@@ -151,8 +151,9 @@ MATCH static void BMagic_GloomDrawFlare(void) {
 }
 
 /* D_801EF420 */
-Callback g_BMagicEffectModeHandlers[1] = {BMagic_GloomFlareUpdate};
+GuestCallback g_BMagicEffectModeHandlers[1] = {GUEST_CELL(BMagic_GloomFlareUpdate)};
 
 /* D_801EF424 */
-static Callback s_BMagicGloomFlareStepHandlers[4] = {BMagic_GloomFlareWait, BMagic_GloomFlareGrow,
-                                                     BMagic_GloomFlareHold, BMagic_GloomFlareEnd};
+static GuestCallback s_BMagicGloomFlareStepHandlers[4] = {
+    GUEST_CELL(BMagic_GloomFlareWait), GUEST_CELL(BMagic_GloomFlareGrow), GUEST_CELL(BMagic_GloomFlareHold),
+    GUEST_CELL(BMagic_GloomFlareEnd)};

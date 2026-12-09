@@ -77,16 +77,16 @@ u8  D_801F6424[128] ALIGNED(4) = {
     0xD0, 0x00, 0x00, 0x2E, 0xF8, 0xF6, 0x0D, 0xD0, 0x00, 0x00, 0x2D, 0xF8, 0xF6, 0x0E, 0xF1, 0x02, 0x0C, 0xD0, 0x00,
     0x00, 0x2C, 0xFD, 0xF1, 0x0C, 0x90, 0xD0, 0x00, 0x00, 0x2B, 0xFD, 0xD0, 0x00, 0x00, 0x2A, 0xFE, 0xFE, 0xF8, 0xF6,
     0x0F, 0xD0, 0x00, 0x00, 0x2A, 0xF8, 0xF7, 0xD0, 0x00, 0xFF, 0xFF, 0xF8, 0xF5, 0xFF};
-u8*      D_801F64A4[3]            = {(u8*)D_801F6424, (u8*)D_801F6424 + 0x38, (u8*)D_801F6424 + 0x44};
-Callback D_801F64B0[7] ALIGNED(4) = {(Callback)Area_DeisSpawnType37,
-                                     (Callback)Area_AnswerSetFlag9,
-                                     (Callback)Area_AnswerMasterSubStep3,
-                                     (Callback)Area_AnswerMasterSubStep5,
-                                     (Callback)Area_AnswerDeisComeBackSometime,
-                                     (Callback)Area_AnswerComeBackSometime,
-                                     (Callback)Area_StartEvent2D};
+u8*           D_801F64A4[3]            = {(u8*)D_801F6424, (u8*)D_801F6424 + 0x38, (u8*)D_801F6424 + 0x44};
+GuestCallback D_801F64B0[7] ALIGNED(4) = {GUEST_CELL(Area_DeisSpawnType37),
+                                          GUEST_CELL(Area_AnswerSetFlag9),
+                                          GUEST_CELL(Area_AnswerMasterSubStep3),
+                                          GUEST_CELL(Area_AnswerMasterSubStep5),
+                                          GUEST_CELL(Area_AnswerDeisComeBackSometime),
+                                          GUEST_CELL(Area_AnswerComeBackSometime),
+                                          GUEST_CELL(Area_StartEvent2D)};
 /* D_801F64CC */
-AreaLoad g_AreaLoad               = {
+AreaLoad      g_AreaLoad               = {
     D_801F5FF0 + 0x8,
     D_801F64A4,
     D_801F64B0,

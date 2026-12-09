@@ -156,7 +156,7 @@ MATCH static void Area_BeamBarrierDrawSides(s16 x1, s16 y1, s16 radius1, u16 ang
 
 /* func_801F37B0 */
 MATCH static void Area_RunStep(void) {
-    SYS_DISPATCH_BYTE(D_801F4D80, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE_CELL(D_801F4D80, SELF(Actor)->header.step);
 }
 
 /* func_801F37F4 */
@@ -259,7 +259,7 @@ MATCH static void Area_DoorPairDrawLeaf(u16 angle, s32 pos, s32 variant) {
 
 /* func_801F3D60 */
 MATCH static void Area_UpdateStep_801F3D60(void) {
-    SYS_DISPATCH_BYTE(D_801F4E54, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE_CELL(D_801F4E54, SELF(Actor)->header.step);
 }
 
 /* func_801F3DA4 */

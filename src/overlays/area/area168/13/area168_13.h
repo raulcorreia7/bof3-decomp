@@ -46,15 +46,15 @@ extern LineEndpoints D_801F4B44[];
 #define AREA168_ENTRY_TABLE(type, offset, index) AREA_PAYLOAD_FIELD(D_801F4B2C, type, offset, index)
 /* The payload's data after the last function; the per-state handler tables
  * start at 0xC. */
-extern u8       D_801F4B2C[];
+extern u8            D_801F4B2C[];
 /* The green and blue bytes of the line colour entry that starts at D_801F4B2C. */
-extern u8       D_801F4B2D[];
-extern u8       D_801F4B2E[];
-extern u8       D_801F4B30[];
-extern Callback D_801F4B38[];
-extern Callback D_801F4B88[];
-extern Callback D_801F4BA0[];
-extern Callback D_801F4BB8[];
+extern u8            D_801F4B2D[];
+extern u8            D_801F4B2E[];
+extern u8            D_801F4B30[];
+extern GuestCallback D_801F4B38[];
+extern GuestCallback D_801F4B88[];
+extern GuestCallback D_801F4BA0[];
+extern GuestCallback D_801F4BB8[];
 
 /* The per-sprite-row screen scale of the quad's far edge: a signed byte a row. */
 #define AREA_ROW_SCALE_OFFSET 0x70

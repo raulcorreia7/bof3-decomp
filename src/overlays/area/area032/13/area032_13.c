@@ -13,9 +13,10 @@ void        Area_DiscGrow(void);
 u32 D_801F2C00 = 84;
 
 /* Work-state handlers; Area_RunMode enters the same table at its sixth entry (g_AreaModeHandlers). */
-static const Callback s_MarkerModeHandlers[8] = {
-    Actor_TrackFocus,         Area_DiscGrow, Area_DiscGlow,          Area_ShrinkDisc, Area_ClearActor,
-    Area_StartRecordFadePair, Actor_Reveal,  Actor_FreePaletteFades,
+static const GuestCallback s_MarkerModeHandlers[8] = {
+    GUEST_CELL(Actor_TrackFocus), GUEST_CELL(Area_DiscGrow),          GUEST_CELL(Area_DiscGlow),
+    GUEST_CELL(Area_ShrinkDisc),  GUEST_CELL(Area_ClearActor),        GUEST_CELL(Area_StartRecordFadePair),
+    GUEST_CELL(Actor_Reveal),     GUEST_CELL(Actor_FreePaletteFades),
 };
 
 /* Variable-length script records; no reader names a field, so the block stays a byte array. */
@@ -170,7 +171,7 @@ const AreaDefRow g_AreaDefRows[1] = {
 
 /* func_801F2C04 */
 MATCH static void Area_UpdateMarker(void) {
-    SYS_DISPATCH_BYTE(s_MarkerModeHandlers, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(s_MarkerModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* Shared code, placed here for link order. */

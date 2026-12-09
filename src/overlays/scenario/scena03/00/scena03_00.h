@@ -53,26 +53,26 @@ extern s16              g_SceneGlyphBlitY;
 /* D_801FCF5C */
 extern u8               g_SceneFadePairSetup[];
 /* D_801FCF70 */
-extern Callback         g_SceneBurstArmHandlers[];
+extern GuestCallback    g_SceneBurstArmHandlers[];
 /* D_801FCF88 */
-extern Callback         g_SceneBurstHandlers[];
+extern GuestCallback    g_SceneBurstHandlers[];
 /* D_801FCF94 */
-extern Callback         g_SceneEmitterHandlers[];
+extern GuestCallback    g_SceneEmitterHandlers[];
 /* D_801FCFA0 */
-extern Callback         g_SceneRayHandlers[];
+extern GuestCallback    g_SceneRayHandlers[];
 /* D_801FCFAC */
-extern Callback         g_SceneDiscHandlers[];
+extern GuestCallback    g_SceneDiscHandlers[];
 extern ScenarioHandlers g_Scenario03Handlers;
 
 /* D_801FD004 */
-extern s8       g_SceneSlowTremorSteps[4];
+extern s8            g_SceneSlowTremorSteps[4];
 /* D_801FD008 */
-extern s8       g_SceneFastTremorSteps[2];
+extern s8            g_SceneFastTremorSteps[2];
 /* D_801FD00C */
 /* D_801FD030 */
-extern u8       g_SceneWyndiaCellTriggers[];
+extern u8            g_SceneWyndiaCellTriggers[];
 /* D_801FD038 */
-extern Callback g_SceneWyndiaCellHandlers[];
+extern GuestCallback g_SceneWyndiaCellHandlers[];
 
 /* The camera nudges of 270.c: step the scroll words by the table entry picked with the low bits of the facing counter. They differ only in table and mask. */
 #define SCENA03_NUDGE_SCROLL(table, mask)                   \
@@ -143,8 +143,8 @@ s32  Scene_BeginBoumoreClimb(void);
 s32  Scene_BeginBoumoreBurst(void);
 
 /* D_801FD03C */
-extern Callback g_Scenario03RunHandlers[];
+extern GuestCallback g_Scenario03RunHandlers[];
 /* D_801FD044 */
-extern Callback g_Scenario03DispatchHandlers[];
+extern GuestCallback g_Scenario03DispatchHandlers[];
 
 #endif

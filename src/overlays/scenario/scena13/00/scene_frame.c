@@ -185,7 +185,7 @@ MATCH static void Scene_MonologueDrawPair(void) {
 
 /* func_801F75F8 */
 MATCH static void Scene_UpdateActorMode_801F75F8(void) {
-    SYS_DISPATCH_TASK(g_SceneSpiritModeHandlers, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_SceneSpiritModeHandlers, mode, g_Self);
 }
 
 /* func_801F763C */
@@ -402,7 +402,7 @@ MATCH void Scene_ModeEnterArea(void) {
 
 /* func_801F8474 */
 MATCH void Scene_ModeRun(void) {
-    SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.step);
+    SYS_DISPATCH_BYTE_CELL(g_SceneStateHandlers, g_ScenarioState.step);
 }
 
 /* func_801F84B0 */
@@ -751,13 +751,16 @@ MATCH void Scene_RunColonyPortal(void) {
 }
 
 /* D_801FBEF0 */
-Callback g_SceneEntityDispatch[3] = {Scene_DarkenInit, Scene_DarkenFade, Scene_DarkenHold};
+GuestCallback g_SceneEntityDispatch[3] = {GUEST_CELL(Scene_DarkenInit), GUEST_CELL(Scene_DarkenFade),
+                                          GUEST_CELL(Scene_DarkenHold)};
 
 /* D_801FBEFC */
-Callback g_SceneActorModeHandlers[5]  = {Scene_MonologueInit, Scene_MonologueWait, Scene_MonologueFade,
-                                         Scene_MonologueNext, Scene_MonologueHold};
+GuestCallback g_SceneActorModeHandlers[5]  = {GUEST_CELL(Scene_MonologueInit), GUEST_CELL(Scene_MonologueWait),
+                                              GUEST_CELL(Scene_MonologueFade), GUEST_CELL(Scene_MonologueNext),
+                                              GUEST_CELL(Scene_MonologueHold)};
 /* D_801FBF10 */
-Callback g_SceneSpiritModeHandlers[4] = {Scene_SpiritSpawn, Scene_SpiritMerge, Scene_SpiritFlash, Scene_ReleaseActors};
+GuestCallback g_SceneSpiritModeHandlers[4] = {GUEST_CELL(Scene_SpiritSpawn), GUEST_CELL(Scene_SpiritMerge),
+                                              GUEST_CELL(Scene_SpiritFlash), GUEST_CELL(Scene_ReleaseActors)};
 
 /* D_801FBF20 */
 u8 g_SceneSpiritSpawn[20] = {0x00, 0x02, 0xA7, 0x00, 0x03, 0x03, 0x05, 0x21, 0x05, 0x1D,
@@ -769,12 +772,14 @@ ScenarioHandlers g_Scenario13Handlers = {
 };
 
 /* D_801FBF48 */
-Callback g_SceneFrameHandlers[3] = {Scene_ModeStart, Scene_ModeEnterArea, Scene_ModeRun};
+GuestCallback g_SceneFrameHandlers[3] = {GUEST_CELL(Scene_ModeStart), GUEST_CELL(Scene_ModeEnterArea),
+                                         GUEST_CELL(Scene_ModeRun)};
 
 /* D_801FBF54 */
-Callback g_SceneStateHandlers[9] = {Scene_ModeIdle,           Scene_RunKombinatArrival,  Scene_RunKombinatCamp,
-                                    Scene_RunColonyPortal,    Scene_RunFreighterArrival, Scene_RunRadioTuning,
-                                    Scene_DragnierSurfaceRun, Scene_RunElderFight,       Scene_RunDragnierExit};
+GuestCallback g_SceneStateHandlers[9] = {
+    GUEST_CELL(Scene_ModeIdle),           GUEST_CELL(Scene_RunKombinatArrival),  GUEST_CELL(Scene_RunKombinatCamp),
+    GUEST_CELL(Scene_RunColonyPortal),    GUEST_CELL(Scene_RunFreighterArrival), GUEST_CELL(Scene_RunRadioTuning),
+    GUEST_CELL(Scene_DragnierSurfaceRun), GUEST_CELL(Scene_RunElderFight),       GUEST_CELL(Scene_RunDragnierExit)};
 
 /* D_801FBF78 */
 u8 g_SceneCampIntroSpawns[32] = {0x65, 0x04, 0x01, 0x01, 0x00, 0x12, 0x00, 0x14, 0x04, 0x02, 0x00,

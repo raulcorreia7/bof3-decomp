@@ -13,7 +13,7 @@ FAKE_ALIAS_DECL(u8 D_80146867);
 
 /* D_801FD178 */
 /* D_801FD190 */
-extern Callback g_SceneCounterStepHandlers[];
+extern GuestCallback g_SceneCounterStepHandlers[];
 /* D_801FD1EC */
 
 typedef union SceneBoostCounter {
@@ -110,10 +110,10 @@ void Scene_RemovePeco(void);
 void Scene_RemoveMomo(void);
 void Scene_RemoveAdultNina(void);
 
-void            Scene_JoinMomoWithGarr(void);
+void                 Scene_JoinMomoWithGarr(void);
 /* D_801FD24C */
-extern Callback g_Scenario12RunHandlers[];
+extern GuestCallback g_Scenario12RunHandlers[];
 /* D_801FD274 */
-extern Callback g_Scenario12DispatchHandlers[];
+extern GuestCallback g_Scenario12DispatchHandlers[];
 
 #endif

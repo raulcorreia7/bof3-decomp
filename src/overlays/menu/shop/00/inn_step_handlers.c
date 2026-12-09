@@ -1,36 +1,44 @@
 #include "shop_00.h"
 
 /* D_801E52C4 */
-Callback g_InnSubStepHandlers[INN_STEP_COUNT] = {
-    Menu_InnOpen, Menu_UpdateInnMenu, Menu_UpdateInnRest, SAVE_DispatchState, Menu_InnClose,
+GuestCallback g_InnSubStepHandlers[INN_STEP_COUNT] = {
+    GUEST_CELL(Menu_InnOpen),       GUEST_CELL(Menu_UpdateInnMenu), GUEST_CELL(Menu_UpdateInnRest),
+    GUEST_CELL(SAVE_DispatchState), GUEST_CELL(Menu_InnClose),
 };
 
 /* D_801E52D8 */
-Callback g_InnMenuStepHandlers[INN_MENU_STATE_COUNT] = {
-    Menu_InnMenuHeaderIn,   Menu_InnMenuAskStay, Menu_InnMenuChoiceIn,
-    Menu_InnMenuChooseStay, Menu_InnMenuNoMoney, Menu_InnMenuChoiceOut,
+GuestCallback g_InnMenuStepHandlers[INN_MENU_STATE_COUNT] = {
+    GUEST_CELL(Menu_InnMenuHeaderIn),   GUEST_CELL(Menu_InnMenuAskStay), GUEST_CELL(Menu_InnMenuChoiceIn),
+    GUEST_CELL(Menu_InnMenuChooseStay), GUEST_CELL(Menu_InnMenuNoMoney), GUEST_CELL(Menu_InnMenuChoiceOut),
 };
 
 /* D_801E52F0 */
-Callback g_InnRestStepHandlers[INN_REST_STATE_COUNT] = {
-    Menu_InnRestFadeOut, Menu_InnRestWaitFade,       Menu_InnRestPlayJingle, Menu_InnRestWaitJingle,
-    Menu_InnRestAskSave, Menu_InnRestWaitSaveAnswer, Menu_InnRestEnd,
+GuestCallback g_InnRestStepHandlers[INN_REST_STATE_COUNT] = {
+    GUEST_CELL(Menu_InnRestFadeOut),    GUEST_CELL(Menu_InnRestWaitFade), GUEST_CELL(Menu_InnRestPlayJingle),
+    GUEST_CELL(Menu_InnRestWaitJingle), GUEST_CELL(Menu_InnRestAskSave),  GUEST_CELL(Menu_InnRestWaitSaveAnswer),
+    GUEST_CELL(Menu_InnRestEnd),
 };
 
 /* D_801E530C */
-Callback g_SaveStepHandlers[SAVE_STATE_COUNT] = {
-    Menu_SaveBegin,         Menu_SaveWaitCardCheck,    Menu_SaveCheckCards,    Menu_SavePortTabsIn,
-    Menu_SaveChoosePort,    Menu_SaveScanPort,         Menu_SavePortTabsOut,   Menu_SaveSlotsIn,
-    Menu_SaveChooseSlot,    Menu_SaveConfirmOverwrite, Menu_SaveOverwriteSlot, Menu_SaveSlotsOut,
-    Menu_SaveReportResult,  Menu_SaveConfirmCreate,    Menu_SaveCreateSlot,    Menu_SaveAskFormat,
-    Menu_SaveConfirmFormat, Menu_SaveFormatCard,       Menu_SaveAskNext,       Menu_SaveWaitMessage,
-    Menu_SaveWaitAnswer,
+GuestCallback g_SaveStepHandlers[SAVE_STATE_COUNT] = {
+    GUEST_CELL(Menu_SaveBegin),         GUEST_CELL(Menu_SaveWaitCardCheck),
+    GUEST_CELL(Menu_SaveCheckCards),    GUEST_CELL(Menu_SavePortTabsIn),
+    GUEST_CELL(Menu_SaveChoosePort),    GUEST_CELL(Menu_SaveScanPort),
+    GUEST_CELL(Menu_SavePortTabsOut),   GUEST_CELL(Menu_SaveSlotsIn),
+    GUEST_CELL(Menu_SaveChooseSlot),    GUEST_CELL(Menu_SaveConfirmOverwrite),
+    GUEST_CELL(Menu_SaveOverwriteSlot), GUEST_CELL(Menu_SaveSlotsOut),
+    GUEST_CELL(Menu_SaveReportResult),  GUEST_CELL(Menu_SaveConfirmCreate),
+    GUEST_CELL(Menu_SaveCreateSlot),    GUEST_CELL(Menu_SaveAskFormat),
+    GUEST_CELL(Menu_SaveConfirmFormat), GUEST_CELL(Menu_SaveFormatCard),
+    GUEST_CELL(Menu_SaveAskNext),       GUEST_CELL(Menu_SaveWaitMessage),
+    GUEST_CELL(Menu_SaveWaitAnswer),
 };
 
 /* D_801E5360 */
-Callback g_ShopCampRestSubStepHandlers[SHOP_STEP10_COUNT] = {
-    Shop_CampRestPauseMusic, Shop_CampRestRestoreArea, Shop_CampRestPlayJingle,  Shop_CampRestWaitJingle,
-    Shop_CampRestWaitFade,   Shop_CampRestDone,        Shop_CampRestWaitMessage,
+GuestCallback g_ShopCampRestSubStepHandlers[SHOP_STEP10_COUNT] = {
+    GUEST_CELL(Shop_CampRestPauseMusic),  GUEST_CELL(Shop_CampRestRestoreArea), GUEST_CELL(Shop_CampRestPlayJingle),
+    GUEST_CELL(Shop_CampRestWaitJingle),  GUEST_CELL(Shop_CampRestWaitFade),    GUEST_CELL(Shop_CampRestDone),
+    GUEST_CELL(Shop_CampRestWaitMessage),
 };
 
 ShopCampSpawnPos D_801E537C[3][3] = {

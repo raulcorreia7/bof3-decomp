@@ -16,7 +16,7 @@ static void Area_UpdateSubStepByWork0(void);
 
 /* func_801F341C */
 MATCH static void Area_UpdateMode_801F341C(void) {
-    SYS_DISPATCH_BYTE(g_AreaScreenModeHandlers, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(g_AreaScreenModeHandlers, SELF(Actor)->header.mode);
 }
 
 #include "overlays/area/shared/Area_ActorNextStep.inc.c"

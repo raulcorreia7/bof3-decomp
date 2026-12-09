@@ -59,7 +59,7 @@ MATCH static void Battle_EffectWaitPending(void) {
 
 /* func_800A8540 */
 MATCH void Battle_UpdateJumpAttack(void) {
-    g_BattleJumpAttackModeHandlers[SELF(PartyMember)->header.mode]();
+    CALL_GUEST(g_BattleJumpAttackModeHandlers[SELF(PartyMember)->header.mode])();
     if (SELF(PartyMember)->header.flags != 0) {
         Area_AddGridActor();
     }
@@ -224,7 +224,7 @@ MATCH static void Battle_JumpAttackEnd(void) {
 }
 
 MATCH void func_800A8C60(void) {
-    D_800B50CC[SELF(PartyMember)->header.mode]();
+    CALL_GUEST(D_800B50CC[SELF(PartyMember)->header.mode])();
     if (SELF(PartyMember)->header.flags != 0) {
         Area_AddGridActor();
     }
@@ -250,7 +250,7 @@ MATCH static void func_800A8D3C(void) {
 
 /* func_800A8D80 */
 MATCH void Battle_UpdateAfterimage(void) {
-    g_BattleUpdateAfterimageModeHandlers[SELF(PartyMember)->header.mode]();
+    CALL_GUEST(g_BattleUpdateAfterimageModeHandlers[SELF(PartyMember)->header.mode])();
     if (SELF(PartyMember)->header.flags != 0) {
         Area_AddGridActor();
     }
@@ -278,14 +278,17 @@ MATCH static void Battle_AfterimageStart(void) {
 }
 
 /* D_800B50B0 */
-Callback g_BattleJumpAttackModeHandlers[7] = {
-    Battle_JumpAttackTakeOff,     Battle_JumpAttackWaitTakeOff, Battle_JumpAttackAscend, Battle_JumpAttackStrike,
-    Battle_JumpAttackReturnStart, Battle_JumpAttackReturnArc,   Battle_JumpAttackEnd};
-Callback D_800B50CC[2]                           = {func_800A8CC8, func_800A8D3C};
+GuestCallback g_BattleJumpAttackModeHandlers[7] = {
+    GUEST_CELL(Battle_JumpAttackTakeOff),     GUEST_CELL(Battle_JumpAttackWaitTakeOff),
+    GUEST_CELL(Battle_JumpAttackAscend),      GUEST_CELL(Battle_JumpAttackStrike),
+    GUEST_CELL(Battle_JumpAttackReturnStart), GUEST_CELL(Battle_JumpAttackReturnArc),
+    GUEST_CELL(Battle_JumpAttackEnd)};
+GuestCallback D_800B50CC[2]                           = {GUEST_CELL(func_800A8CC8), GUEST_CELL(func_800A8D3C)};
 /* D_800B50D4 */
-Callback g_BattleUpdateAfterimageModeHandlers[2] = {Battle_AfterimageStart, Effect_ShakeScreen};
+GuestCallback g_BattleUpdateAfterimageModeHandlers[2] = {GUEST_CELL(Battle_AfterimageStart),
+                                                         GUEST_CELL(Effect_ShakeScreen)};
 /* D_800B50DC */
-u8       g_BattleLearnOdds[44]                   = {
+u8            g_BattleLearnOdds[44]                   = {
     0x01, 0x02, 0x04, 0x08, 0x0C, 0x10, 0x18, 0x30, 0x01, 0x02, 0x03, 0x06, 0x08, 0x0C, 0x12,
     0x24, 0x02, 0x02, 0x00, 0x02, 0x00, 0x02, 0x00, 0x02, 0x02, 0x02, 0x02, 0x02, 0x00, 0x02,
     0x03, 0x02, 0x01, 0x02, 0x01, 0x02, 0x01, 0x02, 0x03, 0x02, 0x03, 0x02, 0x01, 0x02,

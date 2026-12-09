@@ -6,7 +6,7 @@
 
 /* func_801F4178 */
 MATCH static void Area_UpdateMode_801F4178(void) {
-    SYS_DISPATCH_BYTE(g_AreaFlockModeHandlers, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(g_AreaFlockModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* Shared code, placed here for link order. */
@@ -14,7 +14,7 @@ MATCH static void Area_UpdateMode_801F4178(void) {
 
 /* func_801F45CC */
 MATCH static void Area_UpdateMode_801F45CC(void) {
-    SYS_DISPATCH_BYTE(g_AreaMode2ModeHandlers, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(g_AreaMode2ModeHandlers, SELF(Actor)->header.mode);
 }
 
 #include "overlays/area/shared/Area_StartCellActor.inc.c"
@@ -46,7 +46,7 @@ u8 g_FlockScript[4][2] = {
 };
 
 /* D_801F5018 */
-Callback g_AreaMode2ModeHandlers[2] = {func_801F4610, Area_StepStreamSetDrawMode};
+GuestCallback g_AreaMode2ModeHandlers[2] = {GUEST_CELL(func_801F4610), GUEST_CELL(Area_StepStreamSetDrawMode)};
 
 /* D_801F5020 */
 WorldCloudTexture g_WorldMapCloudTexture = {

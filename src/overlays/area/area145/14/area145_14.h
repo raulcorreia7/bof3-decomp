@@ -18,9 +18,9 @@ extern s8 D_80181B00[][2];
 
 /* The state handler tables the dispatchers index. */
 /* D_801F5434 */
-extern Callback     g_AreaModeHandlers[];
-extern AreaCellSpan D_801F543C[4];
-extern Callback     D_801F544C[];
+extern GuestCallback g_AreaModeHandlers[];
+extern AreaCellSpan  D_801F543C[4];
+extern GuestCallback D_801F544C[];
 
 /* The selected win entry and the cue wrappers that act on it. */
 
@@ -36,10 +36,10 @@ extern Callback     D_801F544C[];
 
 /* Claims an actor slot of type 0x3F, seeds its two points and returns 1 when no slot is free. */
 
-extern Callback            D_801F5454[];
-extern Callback            D_801F545C[];
+extern GuestCallback       D_801F5454[];
+extern GuestCallback       D_801F545C[];
 /* D_801F5C94 */
-extern Callback            g_AreaSubStepHandlers[];
+extern GuestCallback       g_AreaSubStepHandlers[];
 /* D_801F5C9C */
 extern PartyMemberMessages g_PartyMemberMessages[3];
 /* D_801F5CC0 */

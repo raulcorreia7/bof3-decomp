@@ -12,7 +12,7 @@ typedef struct BMagicReviveStepHandlers {
 ASSERT_SIZE(BMagicReviveStepHandlers, 0x18);
 
 extern BMagicReviveStepHandlers g_BMagicReviveModeHandlers;
-extern Callback                 g_BMagicRevivePillarStepHandlers[];
+extern GuestCallback            g_BMagicRevivePillarStepHandlers[];
 /* The number of effects each type spawns. */
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
 extern BattleEffect             g_BMagicReviveEffects[];

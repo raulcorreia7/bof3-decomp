@@ -56,7 +56,7 @@ MATCH static void Boss_StepLungeAttack(void) {
 
 /* func_800C1A54 */
 MATCH static void Boss_RunLungeRetreatStep(void) {
-    SYS_DISPATCH_TASK(g_BossLungeRetreatStepHandlers, step, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_BossLungeRetreatStepHandlers, step, g_Self);
 }
 
 /* func_800C1A98 */
@@ -124,7 +124,7 @@ MATCH void Boss_SpawnCastOverlay(void) {
 
 /* func_800C1C98 */
 MATCH static void Boss_RunSample5Mode(void) {
-    SYS_DISPATCH_TASK(g_BossSample5ModeHandlers, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_BossSample5ModeHandlers, mode, g_Self);
 }
 
 /* func_800C1CDC */
@@ -134,7 +134,7 @@ MATCH static void Boss_InitSample5Script(void) {
 
 /* func_800C1D40 */
 MATCH static void Boss_RunSample5Script(s32 mode) {
-    g_BossSample5ScriptHandlers[(u8)mode]();
+    CALL_GUEST(g_BossSample5ScriptHandlers[(u8)mode])();
 }
 
 /* func_800C1D78 */
@@ -182,7 +182,7 @@ MATCH static void Boss_EndSample5Battle(void) {
 
 /* func_800C1EA0 */
 MATCH static void Boss_RunCastOverlayMode(void) {
-    SYS_DISPATCH_TASK(g_BossCastOverlayModeHandlers, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_BossCastOverlayModeHandlers, mode, g_Self);
 }
 
 #include "overlays/boss/shared/Boss_UpdateSubStep.inc.c"
@@ -218,26 +218,30 @@ u8 g_BossLungeScripts[12] = {0x00, 0x00, 0x04, 0x04, 0x03, 0x03, 0x02, 0x02, 0x0
 u16 g_BossLungeSoundIds[4] = {0x0600, 0x0601, 0xFFFF, 0xFFFF};
 
 /* D_800C2034 */
-Callback g_BossModeHandlers[12] = {Boss_InitAnglerScript,     Battle_EnemyDoNothing,  Battle_EnemyRequestStance,
-                                   Battle_EnemyUpdateIdle,    Boss_RunStep,           Boss_RunLungeRetreatStep,
-                                   Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,
-                                   Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,  func_801E5288};
+GuestCallback g_BossModeHandlers[12] = {
+    GUEST_CELL(Boss_InitAnglerScript),     GUEST_CELL(Battle_EnemyDoNothing),  GUEST_CELL(Battle_EnemyRequestStance),
+    GUEST_CELL(Battle_EnemyUpdateIdle),    GUEST_CELL(Boss_RunStep),           GUEST_CELL(Boss_RunLungeRetreatStep),
+    GUEST_CELL(Battle_EnemyUpdateHit),     GUEST_CELL(Battle_EnemyUpdateCast), GUEST_CELL(Battle_EnemyUpdateAction),
+    GUEST_CELL(Battle_EnemyRunEscapeStep), GUEST_CELL(Battle_EnemyDoNothing),  GUEST_CELL(func_801E5288)};
 
 /* D_800C2064 */
-Callback g_BossStepHandlers[2]             = {Boss_StartLungeAttack, Boss_StepLungeAttack};
+GuestCallback g_BossStepHandlers[2]             = {GUEST_CELL(Boss_StartLungeAttack), GUEST_CELL(Boss_StepLungeAttack)};
 /* D_800C206C */
-Callback g_BossLungeRetreatStepHandlers[2] = {Boss_RetreatFromLunge, Boss_EndLungeAttack};
+GuestCallback g_BossLungeRetreatStepHandlers[2] = {GUEST_CELL(Boss_RetreatFromLunge), GUEST_CELL(Boss_EndLungeAttack)};
 /* D_800C2074 */
-Callback g_BossEnemyScriptModeHandlers[3]  = {Boss_DoNothing, Boss_DoNothing_800C1B64, Boss_SpawnCastOverlay};
+GuestCallback g_BossEnemyScriptModeHandlers[3]  = {GUEST_CELL(Boss_DoNothing), GUEST_CELL(Boss_DoNothing_800C1B64),
+                                                   GUEST_CELL(Boss_SpawnCastOverlay)};
 
 /* D_800C2080 */
-Callback g_BossSample5ModeHandlers[12] = {Boss_InitSample5Script,    Battle_EnemyDoNothing,  Battle_EnemyRequestStance,
-                                          Battle_EnemyUpdateIdle,    Boss_RunStep,           Boss_RunLungeRetreatStep,
-                                          Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,
-                                          Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,  func_801E5288};
+GuestCallback g_BossSample5ModeHandlers[12] = {
+    GUEST_CELL(Boss_InitSample5Script),    GUEST_CELL(Battle_EnemyDoNothing),  GUEST_CELL(Battle_EnemyRequestStance),
+    GUEST_CELL(Battle_EnemyUpdateIdle),    GUEST_CELL(Boss_RunStep),           GUEST_CELL(Boss_RunLungeRetreatStep),
+    GUEST_CELL(Battle_EnemyUpdateHit),     GUEST_CELL(Battle_EnemyUpdateCast), GUEST_CELL(Battle_EnemyUpdateAction),
+    GUEST_CELL(Battle_EnemyRunEscapeStep), GUEST_CELL(Battle_EnemyDoNothing),  GUEST_CELL(func_801E5288)};
 
 /* D_800C20B0 */
-Callback g_BossSample5ScriptHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C1B64, Boss_SpawnCastOverlay};
+GuestCallback g_BossSample5ScriptHandlers[3] = {GUEST_CELL(Boss_DoNothing), GUEST_CELL(Boss_DoNothing_800C1B64),
+                                                GUEST_CELL(Boss_SpawnCastOverlay)};
 
 /* D_800C20BC */
-Callback g_BossCastOverlayModeHandlers[1] = {Boss_UpdateSubStep};
+GuestCallback g_BossCastOverlayModeHandlers[1] = {GUEST_CELL(Boss_UpdateSubStep)};

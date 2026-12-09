@@ -1,8 +1,8 @@
 /* magic076: code that recurs in other battle magic overlays. */
 #include "magic076_03.h"
 
-static u8       s_BMagicReviveSparkCounts[];
-static Callback s_BMagicReviveSlotModeHandlers[];
+static u8            s_BMagicReviveSparkCounts[];
+static GuestCallback s_BMagicReviveSlotModeHandlers[];
 
 #include "overlays/bmagic/shared/Effect_BrightenPalette.inc.c"
 
@@ -140,7 +140,7 @@ MATCH static void BMagic_RevivePillarDraw(void) {
 
 /* func_801EF8A8 */
 MATCH void BMagic_ReviveSlotUpdate(void) {
-    SYS_DISPATCH_TASK(s_BMagicReviveSlotModeHandlers, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(s_BMagicReviveSlotModeHandlers, mode, g_Self);
 }
 
 /* Shared code, placed here for link order. */
@@ -187,17 +187,18 @@ MATCH void BMagic_ReviveSparkLaunch(void) {
 /* func_801EFD60 */
 
 /* D_801F0488 */
-Callback g_BMagicEffectModeHandlers[1] = {BMagic_RevivePillarUpdate};
+GuestCallback g_BMagicEffectModeHandlers[1] = {GUEST_CELL(BMagic_RevivePillarUpdate)};
 
 /* D_801F048C */
-Callback g_BMagicRevivePillarStepHandlers[4] = {BMagic_RevivePillarPlace, BMagic_RevivePillarSpawnSparks,
-                                                Effect_CountDownAndStep, Effect_TickOnTimerZero};
+GuestCallback g_BMagicRevivePillarStepHandlers[4] = {
+    GUEST_CELL(BMagic_RevivePillarPlace), GUEST_CELL(BMagic_RevivePillarSpawnSparks),
+    GUEST_CELL(Effect_CountDownAndStep), GUEST_CELL(Effect_TickOnTimerZero)};
 
 /* D_801F049C */
 static u8 s_BMagicReviveSparkCounts[4] = {0x10, 0x18, 0x00, 0x00};
 
 /* D_801F04A0 */
-static Callback s_BMagicReviveSlotModeHandlers[1] = {Effect_DrawRings};
+static GuestCallback s_BMagicReviveSlotModeHandlers[1] = {GUEST_CELL(Effect_DrawRings)};
 
 /* D_801F04A4 */
 BattleEffect g_BMagicReviveEffects[64] = {0};

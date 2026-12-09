@@ -595,8 +595,10 @@ MATCH static void Scene_RunShisuDock(void) {
 }
 
 /* D_801FE3E4 */
-Callback g_SceneStateHandlers[18] = {
-    Scene_ModeIdle,       Scene_WyndiaCastleRun, Scene_RunWyndiaCourt,  Scene_RunHoneyBalcony, Scene_RunDockArrival,
-    Scene_RunRhapalaCamp, Scene_RunShisuDock,    Scene_BeydTrainingRun, Scene_RunBeydSparring, Scene_RunZigDuel,
-    Scene_RunBeydReward,  Scene_RunFlameChrysm,  Scene_RunMaekyssGorge, Scene_RunGenerator,    Scene_RunLighthouseBoss,
-    Scene_RunBeaconLight, Scene_RunBeydGearLoot, Scene_RunCheckpoint};
+GuestCallback g_SceneStateHandlers[18] = {
+    GUEST_CELL(Scene_ModeIdle),        GUEST_CELL(Scene_WyndiaCastleRun), GUEST_CELL(Scene_RunWyndiaCourt),
+    GUEST_CELL(Scene_RunHoneyBalcony), GUEST_CELL(Scene_RunDockArrival),  GUEST_CELL(Scene_RunRhapalaCamp),
+    GUEST_CELL(Scene_RunShisuDock),    GUEST_CELL(Scene_BeydTrainingRun), GUEST_CELL(Scene_RunBeydSparring),
+    GUEST_CELL(Scene_RunZigDuel),      GUEST_CELL(Scene_RunBeydReward),   GUEST_CELL(Scene_RunFlameChrysm),
+    GUEST_CELL(Scene_RunMaekyssGorge), GUEST_CELL(Scene_RunGenerator),    GUEST_CELL(Scene_RunLighthouseBoss),
+    GUEST_CELL(Scene_RunBeaconLight),  GUEST_CELL(Scene_RunBeydGearLoot), GUEST_CELL(Scene_RunCheckpoint)};

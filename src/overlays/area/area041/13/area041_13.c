@@ -10,7 +10,7 @@ static void Area_TintUp(void);
 
 /* func_801F2C04 */
 MATCH static void Area_UpdateStep_801F2C04(void) {
-    SYS_DISPATCH_BYTE(D_801F42DC, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE_CELL(D_801F42DC, SELF(Actor)->header.step);
 }
 
 /* Area_SlideStart */

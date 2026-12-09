@@ -95,7 +95,7 @@ MATCH void BMagic_InfernoEnd(void) {
 /* BMagic_InfernoScorchUpdate */
 /* func_801EF0C4 */
 MATCH static void BMagic_InfernoScorchUpdate(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 1), step, g_Self);
+    SYS_DISPATCH_TASK_CELL((g_BMagicEffectModeHandlers + 1), step, g_Self);
 }
 
 /* func_801EF108 */
@@ -145,12 +145,12 @@ MATCH static void BMagic_InfernoScorchEnd(void) {
 
 /* func_801EF3D8 */
 MATCH static void BMagic_InfernoSlotUpdate(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 4), mode, g_Self);
+    SYS_DISPATCH_TASK_CELL((g_BMagicEffectModeHandlers + 4), mode, g_Self);
 }
 
 /* func_801EF41C */
 MATCH static void BMagic_InfernoFlameColumnUpdate(void) {
-    SYS_DISPATCH_BYTE((g_BMagicEffectModeHandlers + 6), SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL((g_BMagicEffectModeHandlers + 6), SELF(PartyMember)->header.step);
     SELF(PartyMember)->param.timer += 1;
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Effect_SetActorMatrix();
@@ -495,14 +495,16 @@ MATCH static void BMagic_InfernoTargetCenter(void) {
 }
 
 /* D_801F089C */
-Callback g_BMagicEffectModeHandlers[10]      = {BMagic_InfernoScorchUpdate,      BMagic_InfernoScorchStart,
-                                                BMagic_InfernoScorchHit,         BMagic_InfernoScorchEnd,
-                                                BMagic_InfernoFlameColumnUpdate, BMagic_InfernoFlameSparkTask,
-                                                BMagic_InfernoFlameColumnStart,  BMagic_InfernoFlameColumnPlace,
-                                                BMagic_InfernoFlameColumnHold,   BMagic_InfernoFlameColumnEnd};
+GuestCallback g_BMagicEffectModeHandlers[10] = {
+    GUEST_CELL(BMagic_InfernoScorchUpdate),      GUEST_CELL(BMagic_InfernoScorchStart),
+    GUEST_CELL(BMagic_InfernoScorchHit),         GUEST_CELL(BMagic_InfernoScorchEnd),
+    GUEST_CELL(BMagic_InfernoFlameColumnUpdate), GUEST_CELL(BMagic_InfernoFlameSparkTask),
+    GUEST_CELL(BMagic_InfernoFlameColumnStart),  GUEST_CELL(BMagic_InfernoFlameColumnPlace),
+    GUEST_CELL(BMagic_InfernoFlameColumnHold),   GUEST_CELL(BMagic_InfernoFlameColumnEnd)};
 /* D_801F08C4 */
-Callback g_BMagicInfernoSparkStepHandlers[4] = {BMagic_InfernoFlameSparkStart, BMagic_InfernoFlameSparkGrow,
-                                                BMagic_InfernoFlameSparkStretch, BMagic_InfernoFlameSparkEnd};
+GuestCallback g_BMagicInfernoSparkStepHandlers[4] = {
+    GUEST_CELL(BMagic_InfernoFlameSparkStart), GUEST_CELL(BMagic_InfernoFlameSparkGrow),
+    GUEST_CELL(BMagic_InfernoFlameSparkStretch), GUEST_CELL(BMagic_InfernoFlameSparkEnd)};
 
 /* D_801F08D4 */
 BattleEffect g_BMagicInfernoEffects[32] = {0};

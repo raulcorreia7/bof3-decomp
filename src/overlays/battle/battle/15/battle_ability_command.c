@@ -6,12 +6,12 @@ static bool Battle_IsAbilityLocked(void);
 
 /* func_80096F00 */
 MATCH void Battle_UpdateAbilityCommand(void) {
-    g_BattleAbilityCommandStepHandlers[g_Battle.ui_step]();
+    CALL_GUEST(g_BattleAbilityCommandStepHandlers[g_Battle.ui_step])();
 }
 
 /* func_80096F3C */
 MATCH static void Battle_UpdateAbilityCommandMode(void) {
-    g_BattleAbilityCommandStepHandlers[g_Battle.ui_mode + 6u]();
+    CALL_GUEST(g_BattleAbilityCommandStepHandlers[g_Battle.ui_mode + 6u])();
 }
 
 /* func_80096F78 */
@@ -234,7 +234,7 @@ MATCH static void Battle_RouteAbilityTarget(void) {
 
 /* func_8009773C */
 MATCH static void Battle_UpdateAbilityCommandSubstate(void) {
-    g_BattleAbilityCommandStepHandlers[g_Battle.ui_mode + 8u]();
+    CALL_GUEST(g_BattleAbilityCommandStepHandlers[g_Battle.ui_mode + 8u])();
 }
 
 /* func_80097778 */
@@ -379,7 +379,7 @@ MATCH static void Battle_SetPhaseStep(void) {
 
 /* func_80097D1C */
 MATCH static void Battle_UpdateExamineCommandMode(void) {
-    g_BattleAbilityCommandStepHandlers[g_Battle.ui_mode + 13]();
+    CALL_GUEST(g_BattleAbilityCommandStepHandlers[g_Battle.ui_mode + 13])();
 }
 
 /* func_80097D58 */
@@ -501,20 +501,20 @@ MATCH void Battle_OpenChoicePanel(void) {
 }
 
 /* D_800B43D4 */
-Callback g_BattleAbilityCommandStepHandlers[17] = {Battle_UpdateAbilityCommandMode,
-                                                   Battle_ChooseAbility,
-                                                   Battle_ResetAbilitySelection,
-                                                   Battle_RouteAbilityTarget,
-                                                   Battle_UpdateAbilityCommandSubstate,
-                                                   Battle_UpdateExamineCommandMode,
-                                                   Battle_ShowAbilityMessage,
-                                                   Battle_SetCommandType,
-                                                   Battle_SetCommandId,
-                                                   Battle_SelectAbilityEnemyTarget,
-                                                   Battle_SelectAbilityPartyTarget,
-                                                   Battle_ResetSelectionLatch,
-                                                   Battle_SetPhaseStep,
-                                                   Battle_SetAbilityTargetSide,
-                                                   Battle_ToggleAbilityTargetSide,
-                                                   Battle_ResetSelectionLatch,
-                                                   Battle_SetPhaseStep};
+GuestCallback g_BattleAbilityCommandStepHandlers[17] = {GUEST_CELL(Battle_UpdateAbilityCommandMode),
+                                                        GUEST_CELL(Battle_ChooseAbility),
+                                                        GUEST_CELL(Battle_ResetAbilitySelection),
+                                                        GUEST_CELL(Battle_RouteAbilityTarget),
+                                                        GUEST_CELL(Battle_UpdateAbilityCommandSubstate),
+                                                        GUEST_CELL(Battle_UpdateExamineCommandMode),
+                                                        GUEST_CELL(Battle_ShowAbilityMessage),
+                                                        GUEST_CELL(Battle_SetCommandType),
+                                                        GUEST_CELL(Battle_SetCommandId),
+                                                        GUEST_CELL(Battle_SelectAbilityEnemyTarget),
+                                                        GUEST_CELL(Battle_SelectAbilityPartyTarget),
+                                                        GUEST_CELL(Battle_ResetSelectionLatch),
+                                                        GUEST_CELL(Battle_SetPhaseStep),
+                                                        GUEST_CELL(Battle_SetAbilityTargetSide),
+                                                        GUEST_CELL(Battle_ToggleAbilityTargetSide),
+                                                        GUEST_CELL(Battle_ResetSelectionLatch),
+                                                        GUEST_CELL(Battle_SetPhaseStep)};

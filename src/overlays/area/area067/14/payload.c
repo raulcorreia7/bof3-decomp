@@ -259,25 +259,25 @@ AreaDefRow D_801F5240[4] = {
     {{72, 0, 3, 128}, (PanelPiece*)((u8*)func_80117004 + 0xC08)},
 };
 
-Callback g_AreaAreaScripts[19] = {func_801F3EC4,
-                                  Area_Actor0StepRight,
-                                  Area_SpawnType2DAtFocus,
-                                  func_801F3F80,
-                                  func_801F400C,
-                                  func_801F4098,
-                                  Area_ClaimPartySlot0Type3,
-                                  Area_ClaimPartySlot1Type3,
-                                  Area_ClaimPartySlot2Type3,
-                                  Area_ClaimPartySlot0Type1,
-                                  Area_ClaimPartySlot1Type1,
-                                  Area_ClaimPartySlot2Type1,
-                                  Area_Actor0StepLeft,
-                                  Area_Actor1StepRight,
-                                  Area_Actor1StepLeft,
-                                  Area_StopSequence,
-                                  Area_ClaimPartySlot0Type4,
-                                  func_801F451C,
-                                  func_801F45BC};
+GuestCallback g_AreaAreaScripts[19] = {GUEST_CELL(func_801F3EC4),
+                                       GUEST_CELL(Area_Actor0StepRight),
+                                       GUEST_CELL(Area_SpawnType2DAtFocus),
+                                       GUEST_CELL(func_801F3F80),
+                                       GUEST_CELL(func_801F400C),
+                                       GUEST_CELL(func_801F4098),
+                                       GUEST_CELL(Area_ClaimPartySlot0Type3),
+                                       GUEST_CELL(Area_ClaimPartySlot1Type3),
+                                       GUEST_CELL(Area_ClaimPartySlot2Type3),
+                                       GUEST_CELL(Area_ClaimPartySlot0Type1),
+                                       GUEST_CELL(Area_ClaimPartySlot1Type1),
+                                       GUEST_CELL(Area_ClaimPartySlot2Type1),
+                                       GUEST_CELL(Area_Actor0StepLeft),
+                                       GUEST_CELL(Area_Actor1StepRight),
+                                       GUEST_CELL(Area_Actor1StepLeft),
+                                       GUEST_CELL(Area_StopSequence),
+                                       GUEST_CELL(Area_ClaimPartySlot0Type4),
+                                       GUEST_CELL(func_801F451C),
+                                       GUEST_CELL(func_801F45BC)};
 
 u8 g_AreaSetupChain0[16] = {241, 2, 5, 208, 0, 0, 34, 253, 208, 0, 0, 38, 254, 255, 0, 0};
 
@@ -295,7 +295,8 @@ u8 g_AreaSetupChain5[32] = {241, 11,  7,  241, 11,  0,   208, 0,  32,  248, 253,
 u8* g_AreaSetupLists[6] = {g_AreaSetupChain0, g_AreaSetupChain1, g_AreaSetupChain2,
                            g_AreaSetupChain3, g_AreaSetupChain4, g_AreaSetupChain5};
 
-Callback g_AreaSteps[3] = {Area_AnswerPickMessageScript, UI_MessageAnswerSet, Area_AnswerPickMessageScript_801F3E7C};
+GuestCallback g_AreaSteps[3] = {GUEST_CELL(Area_AnswerPickMessageScript), GUEST_CELL(UI_MessageAnswerSet),
+                                GUEST_CELL(Area_AnswerPickMessageScript_801F3E7C)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

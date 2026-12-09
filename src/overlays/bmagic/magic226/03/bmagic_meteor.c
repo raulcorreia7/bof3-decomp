@@ -1,10 +1,10 @@
 /* magic226: code that recurs in other battle magic overlays. */
 #include "magic226_03.h"
 
-static Callback s_BMagicMeteorStrikeSlotModeHandlers[];
-static s32      s_BMagicMeteorStrikeFragmentRiseSpeeds[];
-static Callback s_BMagicMeteorStrikeFragmentStepHandlers[];
-static Callback s_BMagicMeteorStrikeRingStepHandlers[];
+static GuestCallback s_BMagicMeteorStrikeSlotModeHandlers[];
+static s32           s_BMagicMeteorStrikeFragmentRiseSpeeds[];
+static GuestCallback s_BMagicMeteorStrikeFragmentStepHandlers[];
+static GuestCallback s_BMagicMeteorStrikeRingStepHandlers[];
 
 /* func_801EF814 */
 #include "overlays/bmagic/shared/BMagic_DrawDiscs.inc.c"
@@ -14,7 +14,7 @@ static void BMagic_MeteorStrikeDrawRing(void);
 
 /* func_801EFD84 */
 MATCH void BMagic_MeteorStrikeSlotUpdate(void) {
-    SYS_DISPATCH_TASK(s_BMagicMeteorStrikeSlotModeHandlers, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(s_BMagicMeteorStrikeSlotModeHandlers, mode, g_Self);
 }
 
 /* func_801EFDC8 */
@@ -243,11 +243,12 @@ MATCH static void BMagic_MeteorStrikeDrawRing(void) {
 #include "overlays/bmagic/shared/Actor_Clear.inc.c"
 
 /* D_801F0C40 */
-Callback g_BMagicEffectModeHandlers[1] = {BMagic_MeteorStrikeUpdate};
+GuestCallback g_BMagicEffectModeHandlers[1] = {GUEST_CELL(BMagic_MeteorStrikeUpdate)};
 
 /* D_801F0C44 */
-Callback g_BMagicMeteorStrikeStepHandlers[5] = {BMagic_MeteorStrikeStart, BMagic_MeteorStrikeFall,
-                                                Effect_SwingCameraAngle, Effect_StartTint, BMagic_MeteorStrikeEnd};
+GuestCallback g_BMagicMeteorStrikeStepHandlers[5] = {
+    GUEST_CELL(BMagic_MeteorStrikeStart), GUEST_CELL(BMagic_MeteorStrikeFall), GUEST_CELL(Effect_SwingCameraAngle),
+    GUEST_CELL(Effect_StartTint), GUEST_CELL(BMagic_MeteorStrikeEnd)};
 
 /* D_801F0C58 */
 u8 g_BMagicMeteorStrikeFragmentTints[4] = {0x60, 0x40, 0x20, 0x10};
@@ -256,16 +257,18 @@ u8 g_BMagicMeteorStrikeFragmentTints[4] = {0x60, 0x40, 0x20, 0x10};
 u8 g_BMagicMeteorWaveTimers[4] = {0x20, 0x24, 0x28, 0x2C};
 
 /* D_801F0C60 */
-static Callback s_BMagicMeteorStrikeSlotModeHandlers[2] = {BMagic_MeteorStrikeFragmentUpdate,
-                                                           BMagic_MeteorStrikeRingUpdate};
+static GuestCallback s_BMagicMeteorStrikeSlotModeHandlers[2] = {GUEST_CELL(BMagic_MeteorStrikeFragmentUpdate),
+                                                                GUEST_CELL(BMagic_MeteorStrikeRingUpdate)};
 
 /* D_801F0C68 */
 static s32 s_BMagicMeteorStrikeFragmentRiseSpeeds[4] = {3145728, 4194304, 2097152, 5242880};
 
 /* D_801F0C78 */
-static Callback s_BMagicMeteorStrikeFragmentStepHandlers[3] = {
-    BMagic_MeteorStrikeFragmentLaunch, BMagic_MeteorStrikeFragmentRise, BMagic_MeteorStrikeFragmentFall};
+static GuestCallback s_BMagicMeteorStrikeFragmentStepHandlers[3] = {GUEST_CELL(BMagic_MeteorStrikeFragmentLaunch),
+                                                                    GUEST_CELL(BMagic_MeteorStrikeFragmentRise),
+                                                                    GUEST_CELL(BMagic_MeteorStrikeFragmentFall)};
 
 /* D_801F0C84 */
-static Callback s_BMagicMeteorStrikeRingStepHandlers[3] = {BMagic_MeteorStrikeRingPlace, BMagic_MeteorStrikeRingRise,
-                                                           BMagic_MeteorStrikeRingFade};
+static GuestCallback s_BMagicMeteorStrikeRingStepHandlers[3] = {GUEST_CELL(BMagic_MeteorStrikeRingPlace),
+                                                                GUEST_CELL(BMagic_MeteorStrikeRingRise),
+                                                                GUEST_CELL(BMagic_MeteorStrikeRingFade)};

@@ -365,9 +365,10 @@ u8* g_AreaSetupLists[55] = {
     g_AreaSetupChain45, g_AreaSetupChain46, g_AreaSetupChain47, g_AreaSetupChain48, g_AreaSetupChain49,
     g_AreaSetupChain50, g_AreaSetupChain51, g_AreaSetupChain52, g_AreaSetupChain53, g_AreaSetupChain54};
 
-Callback g_AreaAreaScripts[4] = {Area_ClaimPartySlot0Type2, Area_ClaimPartySlot0Type4, Area_PauseBGM, Area_ResumeBGM};
+GuestCallback g_AreaAreaScripts[4] = {GUEST_CELL(Area_ClaimPartySlot0Type2), GUEST_CELL(Area_ClaimPartySlot0Type4),
+                                      GUEST_CELL(Area_PauseBGM), GUEST_CELL(Area_ResumeBGM)};
 
-Callback g_AreaSteps[1] = {UI_MessageAnswerSetFromAnswerMessages};
+GuestCallback g_AreaSteps[1] = {GUEST_CELL(UI_MessageAnswerSetFromAnswerMessages)};
 
 PanelPiece g_AreaDefTarget0[17] = {
     {7,

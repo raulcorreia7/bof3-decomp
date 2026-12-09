@@ -498,7 +498,8 @@ AreaDefRow g_AreaDefRows[5] = {
 u8 g_AreaRoutePoints[36] = {0, 0, 176, 255, 208, 255, 0, 0, 0, 0, 64,  255, 0, 0, 96,  1, 160, 254,
                             8, 0, 0,   0,   0,   0,   0, 0, 0, 0, 192, 255, 0, 0, 112, 0, 64,  255};
 
-Callback g_AreaSteps[4] = {UI_MessageClear, UI_MessageClearRequest, Area_SetScriptActorSlot, Area_SpawnMineSpark};
+GuestCallback g_AreaSteps[4] = {GUEST_CELL(UI_MessageClear), GUEST_CELL(UI_MessageClearRequest),
+                                GUEST_CELL(Area_SetScriptActorSlot), GUEST_CELL(Area_SpawnMineSpark)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,

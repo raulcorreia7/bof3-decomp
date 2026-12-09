@@ -13,18 +13,19 @@ static void Scene_EnterTitleIntro(void);
 static void GFX_PaletteCopyCapped(u32 intensity);
 
 typedef void (*SceneEventCallback)(void* record, u32* flags);
+typedef GUEST_CELL_OF(SceneEventCallback) SceneEventCell;
 
 /* Declared here for the handlers below; defined at their addresses after them. */
-static Callback           s_SceneFrameHandlers[3];
-static Callback           s_SceneStateHandlers[5];
-static SceneEventCallback s_SceneEventHandlers[1];
+static GuestCallback  s_SceneFrameHandlers[3];
+static GuestCallback  s_SceneStateHandlers[5];
+static SceneEventCell s_SceneEventHandlers[1];
 
 /* func_801F6C90 */
 MATCH void Scene_RunFrame(void) {
     s8 mode;
 
     mode = D_80146872;
-    s_SceneFrameHandlers[mode]();
+    CALL_GUEST(s_SceneFrameHandlers[mode])();
 }
 
 /* func_801F6CCC */
@@ -154,7 +155,7 @@ MATCH void Scene_ModeRun(void) {
     s8 state;
 
     state = g_ScenarioState.step;
-    s_SceneStateHandlers[state]();
+    CALL_GUEST(s_SceneStateHandlers[state])();
 }
 
 /* func_801F7180 */
@@ -704,7 +705,7 @@ MATCH static void Scene_DispatchIntroActor(Actor* record) {
     u8 callback_index;
 
     callback_index = ((Actor*)record)->callback_index;
-    s_SceneEventHandlers[callback_index](record, g_SceneFlags);
+    CALL_GUEST_AS(SceneEventCallback, s_SceneEventHandlers[callback_index])(record, g_SceneFlags);
 }
 
 /* func_801F8398 */
@@ -751,28 +752,29 @@ ScenarioHandlers g_Scenario16Handlers = {
 };
 
 /* D_801F854C */
-static Callback s_SceneFrameHandlers[3] = {
-    Scene_ModeStart,
-    Scene_ModeEnterArea,
-    Scene_ModeRun,
+static GuestCallback s_SceneFrameHandlers[3] = {
+    GUEST_CELL(Scene_ModeStart),
+    GUEST_CELL(Scene_ModeEnterArea),
+    GUEST_CELL(Scene_ModeRun),
 };
 
 /* D_801F8558 */
-static Callback s_SceneStateHandlers[5] = {
-    Scene_ModeIdle_801F7180, Scene_ExitTitleIntro, Scene_RunMineIntro, Scene_RunTitleIntro, Scene_RunMineDiscovery,
+static GuestCallback s_SceneStateHandlers[5] = {
+    GUEST_CELL(Scene_ModeIdle_801F7180), GUEST_CELL(Scene_ExitTitleIntro),   GUEST_CELL(Scene_RunMineIntro),
+    GUEST_CELL(Scene_RunTitleIntro),     GUEST_CELL(Scene_RunMineDiscovery),
 };
 
 /* D_801F856C */
-static SceneEventCallback s_SceneEventHandlers[1] = {
-    (SceneEventCallback)(Callback)Scene_CheckNever,
+static SceneEventCell s_SceneEventHandlers[1] = {
+    GUEST_CELL_AS(SceneEventCallback, Scene_CheckNever),
 };
 
 /* D_801F8570 */
-Callback g_Scenario16RunHandlers[1] = {
-    Scene_ClearParty,
+GuestCallback g_Scenario16RunHandlers[1] = {
+    GUEST_CELL(Scene_ClearParty),
 };
 
 /* D_801F8574 */
-Callback g_Scenario16DispatchHandlers[1] = {
-    Scene_ModeIdle_801F8530,
+GuestCallback g_Scenario16DispatchHandlers[1] = {
+    GUEST_CELL(Scene_ModeIdle_801F8530),
 };

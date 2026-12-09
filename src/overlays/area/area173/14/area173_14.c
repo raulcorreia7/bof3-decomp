@@ -9,7 +9,7 @@ static void Area_MyriaStationPanelDraw(s32 half, s32 value);
 
 /* func_801F2C48 */
 MATCH static void Area_RunStep(void) {
-    SYS_DISPATCH_BYTE(D_801F4ED4, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE_CELL(D_801F4ED4, SELF(Actor)->header.step);
 }
 
 /* func_801F2C8C */
@@ -107,7 +107,7 @@ MATCH static void Area_MyriaStationCopyRect(s32 source_y, s32 dest_y) {
 
 /* func_801F3380 */
 MATCH static void Area_MyriaStationDoorUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F4EF4, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE_CELL(D_801F4EF4, SELF(Actor)->header.step);
 }
 
 /* func_801F33C4 */
@@ -269,7 +269,7 @@ MATCH static void Area_MyriaStationDoorDrawPart(s32 frame) {
 
 /* func_801F3B94 */
 MATCH static void Area_MyriaStationPanelUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F52F0, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE_CELL(D_801F52F0, SELF(Actor)->header.step);
 }
 
 /* func_801F3BD8 */
@@ -407,7 +407,7 @@ MATCH static void Area_MyriaStationPanelDraw(s32 half, s32 value) {
 
 /* func_801F4254 */
 MATCH static void Area_MyriaStationGateUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F5388, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE_CELL(D_801F5388, SELF(Actor)->header.step);
 }
 
 MATCH void func_801F4298(void) {

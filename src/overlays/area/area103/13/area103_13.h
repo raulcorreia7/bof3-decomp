@@ -42,16 +42,16 @@ void Area_ZubloSceneCopyFrame(s32 frame);
  * step. */
 extern u16 D_801EB7CA;
 
-extern Callback D_801F5934[];
-extern u8       D_801F5944[];
+extern GuestCallback D_801F5934[];
+extern u8            D_801F5944[];
 /* D_801F5948 */
-extern Callback g_AreaZubloRingModeHandlers[];
+extern GuestCallback g_AreaZubloRingModeHandlers[];
 /* D_801F5954 */
-extern Callback g_AreaZubloSceneStepHandlers[];
-extern u8       D_801F5A14[];
-extern u8       D_801F5A15[];
-extern u8       D_801F5D64[];
-extern s8       D_801F5D68[];
+extern GuestCallback g_AreaZubloSceneStepHandlers[];
+extern u8            D_801F5A14[];
+extern u8            D_801F5A15[];
+extern u8            D_801F5D64[];
+extern s8            D_801F5D68[];
 
 /* One of the three spinning effects the area program keeps at the work window;
  * they are 0x4BC bytes apart and Area_ZubloInitSpirals seeds the first 0x16 bytes. */

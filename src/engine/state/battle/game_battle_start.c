@@ -784,7 +784,7 @@ MATCH static void func_801C090C(s32 anchor_x, s32 anchor_y, s32 anchor_index) {
 
 MATCH void func_801C0A68(void) {
     if (g_Game.gather.active != 0) {
-        D_801CD49C[g_Game.gather.mode]();
+        CALL_GUEST(D_801CD49C[g_Game.gather.mode])();
     }
 }
 

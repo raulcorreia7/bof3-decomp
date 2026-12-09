@@ -7,10 +7,10 @@
 #include "overlays/area/worlds/world02.h"
 
 /* D_801F3D2C */
-extern Callback g_AreaGarrFightFlashModeHandlers[];
+extern GuestCallback g_AreaGarrFightFlashModeHandlers[];
 /* D_801F3D40 */
-extern Callback g_AreaGarrFightBlinkModeHandlers[];
-extern u8       D_801F3D4C[0x24];
+extern GuestCallback g_AreaGarrFightBlinkModeHandlers[];
+extern u8            D_801F3D4C[0x24];
 
 /* One row of D_801F3D70: an actor script selector, its script id and start position. */
 typedef struct Area085ScriptPick {

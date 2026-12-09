@@ -13,7 +13,7 @@ static void Area_DragnierFadePanes(void);
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F2C04 */
 MATCH static void Area_DragnierPanesUpdate(void) {
-    SYS_DISPATCH_BYTE(g_AreaDragnierPanesModeHandlers, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(g_AreaDragnierPanesModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F2C48 */

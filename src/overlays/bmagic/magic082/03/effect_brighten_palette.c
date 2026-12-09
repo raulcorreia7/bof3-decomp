@@ -1,7 +1,7 @@
 /* magic082: code that recurs in other battle magic overlays. */
 #include "magic082_03.h"
 
-static Callback s_BMagicSteroidsRingStepHandlers[];
+static GuestCallback s_BMagicSteroidsRingStepHandlers[];
 
 #include "overlays/bmagic/shared/Effect_BrightenPalette.inc.c"
 
@@ -104,7 +104,7 @@ static void BMagic_SteroidsRingDrawDisc(void);
 
 /* func_801EF5B0 */
 MATCH static void BMagic_SteroidsRingUpdate(void) {
-    SYS_DISPATCH_BYTE(s_BMagicSteroidsRingStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(s_BMagicSteroidsRingStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         Effect_SetActorMatrix();
         BMagic_SteroidsRingDrawBand();
@@ -218,7 +218,7 @@ MATCH static void BMagic_SteroidsRingDrawBand(void) {
 
 /* func_801EFD30 */
 MATCH static void BMagic_SteroidsSpikeUpdate(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 5), step, g_Self);
+    SYS_DISPATCH_TASK_CELL((g_BMagicEffectModeHandlers + 5), step, g_Self);
 }
 
 /* Shared code, placed here for link order. */
@@ -240,7 +240,8 @@ MATCH void BMagic_SteroidsSpikeBounce(void) {
 }
 
 /* D_801F0D14 */
-Callback        g_BMagicEffectModeHandlers[2]       = {BMagic_SteroidsRingUpdate, BMagic_SteroidsSpikeUpdate};
+GuestCallback        g_BMagicEffectModeHandlers[2]       = {GUEST_CELL(BMagic_SteroidsRingUpdate),
+                                                            GUEST_CELL(BMagic_SteroidsSpikeUpdate)};
 /* D_801F0D1C */
-static Callback s_BMagicSteroidsRingStepHandlers[3] = {Effect_CountUpAndStep, Effect_StepWhileTickUnderThree,
-                                                       Effect_TickOnTimerZero};
+static GuestCallback s_BMagicSteroidsRingStepHandlers[3] = {
+    GUEST_CELL(Effect_CountUpAndStep), GUEST_CELL(Effect_StepWhileTickUnderThree), GUEST_CELL(Effect_TickOnTimerZero)};

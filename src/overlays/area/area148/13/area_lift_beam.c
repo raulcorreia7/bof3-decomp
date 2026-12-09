@@ -6,7 +6,7 @@ static void Area_LiftBeamDraw(s32 mode, s32 value);
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F35D8 */
 MATCH static void Area_UpdateStep_801F35D8(void) {
-    SYS_DISPATCH_BYTE(g_AreaStepHandlers, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE_CELL(g_AreaStepHandlers, SELF(Actor)->header.step);
 }
 
 /* func_801F361C */
@@ -271,7 +271,7 @@ MATCH static void Area_DoNothing(void) {
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F427C */
 MATCH static void Area_LiftBeamUpdate(void) {
-    SYS_DISPATCH_BYTE(g_AreaLiftBeamModeHandlers, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(g_AreaLiftBeamModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F42C0 */
@@ -490,8 +490,9 @@ MATCH static void Area_LiftBeamDrawFan(s32 x, s32 y, s16 radius, u16 angle) {
     } while (i < 8);
 }
 
-Callback D_801F4FC4[5] = {func_801F2CA0, Area_WorldMapAdvanceAreaWhenPartyNear, Area_SlideScreenToEdge,
-                          Area_ActorAdvanceOutsidePartyCell, Area_AdvanceCountdown};
+GuestCallback D_801F4FC4[5] = {GUEST_CELL(func_801F2CA0), GUEST_CELL(Area_WorldMapAdvanceAreaWhenPartyNear),
+                               GUEST_CELL(Area_SlideScreenToEdge), GUEST_CELL(Area_ActorAdvanceOutsidePartyCell),
+                               GUEST_CELL(Area_AdvanceCountdown)};
 
 u8 D_801F4FD8[76] = {0xC0, 0xFE, 0xC0, 0xFE, 0xC0, 0xFE, 0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x80, 0x01, 0x80, 0x01,
                      0x80, 0x01, 0x40, 0x01, 0x80, 0x01, 0x00, 0x00, 0x0C, 0x01, 0x50, 0x14, 0x0C, 0x01, 0x50, 0x14,
@@ -500,7 +501,8 @@ u8 D_801F4FD8[76] = {0xC0, 0xFE, 0xC0, 0xFE, 0xC0, 0xFE, 0x00, 0x00, 0x00, 0x03,
                      0x01, 0xFF, 0x00, 0x00, 0x09, 0x01, 0x70, 0x14, 0x41, 0x01, 0x70, 0x13};
 
 /* D_801F5024 */
-Callback g_AreaStepHandlers[4] = {Area_LiftBeamArm, Area_LiftBeamWaitFlag, Area_LiftBeamOpen, Area_LiftBeamHold};
+GuestCallback g_AreaStepHandlers[4] = {GUEST_CELL(Area_LiftBeamArm), GUEST_CELL(Area_LiftBeamWaitFlag),
+                                       GUEST_CELL(Area_LiftBeamOpen), GUEST_CELL(Area_LiftBeamHold)};
 
 u8 D_801F5034[648] = {
     0x01, 0xFF, 0x00, 0x00, 0xC0, 0xF2, 0xA0, 0xDA, 0x20, 0x02, 0x40, 0xF3, 0xA0, 0xDA, 0x20, 0x02, 0xC0, 0xF2, 0xA0,
@@ -746,9 +748,10 @@ u8 D_801F60B0[36] = {0x00, 0x00, 0x60, 0x00, 0xF0, 0xFE, 0xA0, 0xFF, 0xF0, 0xFF,
                      0x60, 0x00, 0xF0, 0xFF, 0xF0, 0xFE, 0x00, 0x00, 0xC0, 0xFF, 0xF0, 0xFE,
                      0xA0, 0xFF, 0x60, 0x00, 0xF0, 0xFE, 0x60, 0x00, 0x60, 0x00, 0xF0, 0xFE};
 
-Callback D_801F60D4[8] = {UI_MessageAnswerSelect, Area_AnswerLiftNormalMode, Area_SetSceneMode1,
-                          Area_EndCutscene,       Area_ActorPlaceAtFocus,    Area_SetSceneMode2,
-                          UI_MessageShowParty,    Area_ShowPartyMessage1};
+GuestCallback D_801F60D4[8] = {GUEST_CELL(UI_MessageAnswerSelect), GUEST_CELL(Area_AnswerLiftNormalMode),
+                               GUEST_CELL(Area_SetSceneMode1),     GUEST_CELL(Area_EndCutscene),
+                               GUEST_CELL(Area_ActorPlaceAtFocus), GUEST_CELL(Area_SetSceneMode2),
+                               GUEST_CELL(UI_MessageShowParty),    GUEST_CELL(Area_ShowPartyMessage1)};
 
 /* D_801F60F4 */
 AreaLoad g_AreaLoad = {
@@ -791,4 +794,5 @@ SceneTrigger D_801F615C[1] = {
     {0x4A, 0x37, 0x01, 0x14}
 };
 /* D_801F6160 */
-Callback g_AreaLiftBeamModeHandlers[3] = {Area_LiftBeamStart, Area_LiftBeamSweep, Area_LiftBeamPause};
+GuestCallback g_AreaLiftBeamModeHandlers[3] = {GUEST_CELL(Area_LiftBeamStart), GUEST_CELL(Area_LiftBeamSweep),
+                                               GUEST_CELL(Area_LiftBeamPause)};

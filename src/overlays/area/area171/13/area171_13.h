@@ -9,8 +9,8 @@
 /* The scratchpad cell holding this mode's work pointer. */
 
 /* The payload's per-state handler table. */
-extern Callback D_801F3F5C[];
-extern u8       D_801F3F70[];
+extern GuestCallback D_801F3F5C[];
+extern u8            D_801F3F70[];
 
 /* The signed step scale the quad's height sample uses. */
 extern u8         D_801F3F84[];

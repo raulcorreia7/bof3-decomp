@@ -1,9 +1,9 @@
 /* magic220: one source file; the bytes show no boundary inside this image. */
 #include "magic220_03.h"
 
-static Callback s_BMagicGeoBreathChildStepHandlers[];
-static Callback s_BMagicGeoBreathRecordModeHandlers[];
-static Callback s_BMagicGeoBreathSpiralStepHandlers[];
+static GuestCallback s_BMagicGeoBreathChildStepHandlers[];
+static GuestCallback s_BMagicGeoBreathRecordModeHandlers[];
+static GuestCallback s_BMagicGeoBreathSpiralStepHandlers[];
 
 #include "overlays/bmagic/shared/Effect_RunSlots.inc.c"
 
@@ -54,7 +54,7 @@ static void BMagic_GeoBreathChildDrawGlow(void);
 /* func_801EEFBC */
 MATCH static void BMagic_GeoBreathChildUpdate(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
-    SYS_DISPATCH_BYTE(s_BMagicGeoBreathChildStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(s_BMagicGeoBreathChildStepHandlers, SELF(PartyMember)->header.step);
     if ((SELF(PartyMember)->header.flags & BMAGIC_EFFECT_IN_USE) != 0 && SELF(PartyMember)->header.step != 0) {
         Area_AddGridActor();
         Effect_SetActiveActorMatrix();
@@ -269,7 +269,7 @@ MATCH void BMagic_DrawDarkRing(void) {
 
 /* func_801EFF60 */
 MATCH void BMagic_GeoBreathRecordTask(void) {
-    SYS_DISPATCH_TASK(s_BMagicGeoBreathRecordModeHandlers, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(s_BMagicGeoBreathRecordModeHandlers, mode, g_Self);
 }
 
 /* BMagic_GeoBreathRecordRun */
@@ -376,19 +376,22 @@ MATCH static void BMagic_GeoBreathRecordDraw(void) {
 #include "overlays/bmagic/shared/Actor_Clear.inc.c"
 
 /* D_801F06DC */
-Callback g_BMagicEffectModeHandlers[1] = {BMagic_GeoBreathChildUpdate};
+GuestCallback g_BMagicEffectModeHandlers[1] = {GUEST_CELL(BMagic_GeoBreathChildUpdate)};
 
 /* D_801F06E0 */
-static Callback s_BMagicGeoBreathChildStepHandlers[8] = {
-    BMagic_GeoBreathChildStart, BMagic_GeoBreathChildSwirl,  BMagic_GeoBreathChildBurst,     BMagic_GeoBreathChildJolt,
-    BMagic_GeoBreathChildQuake, BMagic_GeoBreathChildSettle, Effect_StepWhileTickUnderThree, BMagic_GeoBreathChildEnd};
+static GuestCallback s_BMagicGeoBreathChildStepHandlers[8] = {
+    GUEST_CELL(BMagic_GeoBreathChildStart),     GUEST_CELL(BMagic_GeoBreathChildSwirl),
+    GUEST_CELL(BMagic_GeoBreathChildBurst),     GUEST_CELL(BMagic_GeoBreathChildJolt),
+    GUEST_CELL(BMagic_GeoBreathChildQuake),     GUEST_CELL(BMagic_GeoBreathChildSettle),
+    GUEST_CELL(Effect_StepWhileTickUnderThree), GUEST_CELL(BMagic_GeoBreathChildEnd)};
 
 /* D_801F0700 */
-static Callback s_BMagicGeoBreathRecordModeHandlers[1] = {BMagic_GeoBreathRecordRun};
+static GuestCallback s_BMagicGeoBreathRecordModeHandlers[1] = {GUEST_CELL(BMagic_GeoBreathRecordRun)};
 
 /* D_801F0704 */
-static Callback s_BMagicGeoBreathSpiralStepHandlers[3] = {BMagic_GeoBreathRecordStart, BMagic_GeoBreathRecordSpiralFast,
-                                                          BMagic_GeoBreathRecordSpiralSlow};
+static GuestCallback s_BMagicGeoBreathSpiralStepHandlers[3] = {GUEST_CELL(BMagic_GeoBreathRecordStart),
+                                                               GUEST_CELL(BMagic_GeoBreathRecordSpiralFast),
+                                                               GUEST_CELL(BMagic_GeoBreathRecordSpiralSlow)};
 
 /* D_801F0710 */
 BattleEffect g_BMagicGeoBreathEffects[64] = {0};

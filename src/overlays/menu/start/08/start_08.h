@@ -5,7 +5,9 @@
 #include <stdio.h>
 
 typedef s32 (*MenuAbilityCallback)(s32 caster_index, s32 target_index, s32 use_battle_record);
+typedef GUEST_CELL_OF(MenuAbilityCallback) MenuAbilityCell;
 typedef s32 (*MenuItemCallback)(s32 save_slot, s32 record_value);
+typedef GUEST_CELL_OF(MenuItemCallback) MenuItemCell;
 
 /* The start-menu units read the party cursor at both widths, so each function declares the one it needs. */
 FAKE_EXTERN_VIEW_DECL(u8, D_80148656, PartyCursor);
@@ -305,101 +307,101 @@ typedef enum MenuStartStep {
 #define MENU_START_PANEL20_STATE_COUNT 3
 
 /* D_801EC35C */
-extern Callback            g_MenuStartStepHandlers[MENU_START_STEP_COUNT];
+extern GuestCallback   g_MenuStartStepHandlers[MENU_START_STEP_COUNT];
 /* D_801EC380 */
-extern Callback            g_MenuStartMainSubStepHandlers[3];
-extern u8                  D_801EC38C[];
+extern GuestCallback   g_MenuStartMainSubStepHandlers[3];
+extern u8              D_801EC38C[];
 /* D_801EC394 */
-extern Callback            g_MenuStatsSubStepHandlers[MENU_START_STEP6_COUNT];
+extern GuestCallback   g_MenuStatsSubStepHandlers[MENU_START_STEP6_COUNT];
 /* D_801EC3A8 */
-extern Callback            g_MenuItemsSubStepHandlers[MENU_START_STEP2_COUNT];
+extern GuestCallback   g_MenuItemsSubStepHandlers[MENU_START_STEP2_COUNT];
 /* D_801EC3D4 */
-extern Callback            g_MenuItemsSortStepHandlers[3];
+extern GuestCallback   g_MenuItemsSortStepHandlers[3];
 /* D_801EC400 */
-extern Callback            g_MenuItemSortStepHandlers[7];
+extern GuestCallback   g_MenuItemSortStepHandlers[7];
 /* D_801EC41C */
-extern Callback            g_MenuEquipSubStepHandlers[9];
-extern u16                 D_801EC440[];
-extern u16                 D_801EC448[];
-extern u16                 D_801EC450[];
-extern u8                  s_EquipSlotCategories[8];
+extern GuestCallback   g_MenuEquipSubStepHandlers[9];
+extern u16             D_801EC440[];
+extern u16             D_801EC448[];
+extern u16             D_801EC450[];
+extern u8              s_EquipSlotCategories[8];
 /* D_801EC460 */
-extern Callback            g_MenuSkillsStepHandlers[10];
-extern Callback            g_MenuSkillsSubStepHandlers[3];
+extern GuestCallback   g_MenuSkillsStepHandlers[10];
+extern GuestCallback   g_MenuSkillsSubStepHandlers[3];
 /* D_801EC4B0 */
-extern Callback            g_MenuSkillsListStepHandlers[5];
-extern Callback            g_MenuSkillsSortHandlers[3];
+extern GuestCallback   g_MenuSkillsListStepHandlers[5];
+extern GuestCallback   g_MenuSkillsSortHandlers[3];
 /* D_801EC518 */
-extern Callback            g_MenuPartySubStepHandlers[MENU_PARTY_STEP_COUNT];
+extern GuestCallback   g_MenuPartySubStepHandlers[MENU_PARTY_STEP_COUNT];
 /* D_801EC530 */
-extern Callback            g_MenuFormationStepHandlers[MENU_FORMATION_STEP_COUNT];
+extern GuestCallback   g_MenuFormationStepHandlers[MENU_FORMATION_STEP_COUNT];
 /* D_801EC53C */
-extern Callback            g_MenuPartyChangeStepHandlers[3];
+extern GuestCallback   g_MenuPartyChangeStepHandlers[3];
 /* D_801EC578 */
-extern Callback            g_MenuStartStep8SubStepHandlers[4];
+extern GuestCallback   g_MenuStartStep8SubStepHandlers[4];
 /* D_801EC58C */
-extern Callback            g_MenuConfigScreenSubStepHandlers[3];
+extern GuestCallback   g_MenuConfigScreenSubStepHandlers[3];
 /* A glyph row is a run of 3-byte records {s8 dx, s8 dy, u8 glyph} in 8-pixel units that UI_SpriteDrawRun draws until glyph 0xFF; g_MenuCaptionRight packs several such runs and the label strings in one row. */
-extern SpriteRunPart       g_MenuCaptionRight[4];
+extern SpriteRunPart   g_MenuCaptionRight[4];
 /* D_801EC754 */
-extern SpriteRunPart       g_MenuListTab2OffSprites[4];
+extern SpriteRunPart   g_MenuListTab2OffSprites[4];
 /* D_801EC76C */
-extern SpriteRunPart       g_MenuListTab2OnSprites[4];
-extern char                g_MenuInventoryCountFormat[];
+extern SpriteRunPart   g_MenuListTab2OnSprites[4];
+extern char            g_MenuInventoryCountFormat[];
 /* D_801EC784 */
-extern SpriteRunPart       g_MenuListTab1OffSprites[4];
+extern SpriteRunPart   g_MenuListTab1OffSprites[4];
 /* D_801EC790 */
-extern SpriteRunPart       g_MenuListTab1OnSprites[4];
-extern SpriteRunPart       g_MenuExperienceSprites[30];
-extern u8                  g_MenuLabelAgility[4];
-extern u8                  g_MenuEquipRowIcons[8]; /* equipment-row sprites. @source: read:Menu_DrawEquipmentPanel */
-extern u8                  g_MenuLabelEquip[8]; /* the equipment panel caption. @source: read:Menu_DrawEquipmentPanel */
-extern u8                  g_MenuPortraitAtlas[48];
-extern u8                  g_MenuStatLabels[24];
-extern u8                  g_MenuLabelExp[4];
-extern u8                  g_MenuLabelNext[8];
-extern u8                  g_MenuCaptionIcon[4];
-extern u8*                 g_MenuAbilityListNames[];
+extern SpriteRunPart   g_MenuListTab1OnSprites[4];
+extern SpriteRunPart   g_MenuExperienceSprites[30];
+extern u8              g_MenuLabelAgility[4];
+extern u8              g_MenuEquipRowIcons[8]; /* equipment-row sprites. @source: read:Menu_DrawEquipmentPanel */
+extern u8              g_MenuLabelEquip[8];    /* the equipment panel caption. @source: read:Menu_DrawEquipmentPanel */
+extern u8              g_MenuPortraitAtlas[48];
+extern u8              g_MenuStatLabels[24];
+extern u8              g_MenuLabelExp[4];
+extern u8              g_MenuLabelNext[8];
+extern u8              g_MenuCaptionIcon[4];
+extern u8*             g_MenuAbilityListNames[];
 /* D_801ECCF8 */
-extern Callback            g_MenuConfigOpenStepHandlers[3];
+extern GuestCallback   g_MenuConfigOpenStepHandlers[3];
 /* D_801ECD1C */
-extern Callback            g_MenuConfigCloseStepHandlers[2];
-extern u8                  s_CampMenuState[8];
+extern GuestCallback   g_MenuConfigCloseStepHandlers[2];
+extern u8              s_CampMenuState[8];
 /* D_801ED11C */
-extern Callback            g_MenuCampChoiceStepHandlers[7];
-extern Callback            D_801ED138[4];
+extern GuestCallback   g_MenuCampChoiceStepHandlers[7];
+extern GuestCallback   D_801ED138[4];
 /* D_801ED148 */
-extern Callback            g_MenuLoadGameStepHandlers[17];
-extern u8                  D_801ED18C;
-extern u8                  s_PanelIconSelectors[24];
-extern u8                  s_PanelIconValues[52];
+extern GuestCallback   g_MenuLoadGameStepHandlers[17];
+extern u8              D_801ED18C;
+extern u8              s_PanelIconSelectors[24];
+extern u8              s_PanelIconValues[52];
 /* D_801ED224 */
-extern MenuAbilityCallback g_MenuAbilityUseHandlers[10];
+extern MenuAbilityCell g_MenuAbilityUseHandlers[10];
 /* D_801ED24C */
-extern MenuItemCallback    g_MenuItemUseHandlers[];
-extern u8                  g_SaveRecordTypeCommands[92];
+extern MenuItemCell    g_MenuItemUseHandlers[];
+extern u8              g_SaveRecordTypeCommands[92];
 /* D_801ED330 */
-extern Callback            g_MenuStartPanelModeHandlers[MENU_START_MODE_COUNT];
+extern GuestCallback   g_MenuStartPanelModeHandlers[MENU_START_MODE_COUNT];
 /* D_801ED384 */
-extern Callback            g_MenuStartCharacterStepHandlers[MENU_START_PANEL0_STATE_COUNT];
+extern GuestCallback   g_MenuStartCharacterStepHandlers[MENU_START_PANEL0_STATE_COUNT];
 /* D_801ED3B0 */
-extern Callback            g_MenuStartZennyStepHandlers[MENU_START_PANEL1_STATE_COUNT];
+extern GuestCallback   g_MenuStartZennyStepHandlers[MENU_START_PANEL1_STATE_COUNT];
 /* D_801ED3BC */
-extern Callback            g_MenuStartPlayTimeStepHandlers[MENU_START_PANEL2_STATE_COUNT];
+extern GuestCallback   g_MenuStartPlayTimeStepHandlers[MENU_START_PANEL2_STATE_COUNT];
 /* D_801ED3C8 */
-extern Callback            g_MenuStartCampIconsStepHandlers[MENU_START_PANEL3_STATE_COUNT];
+extern GuestCallback   g_MenuStartCampIconsStepHandlers[MENU_START_PANEL3_STATE_COUNT];
 /* D_801ED3D4 */
-extern Callback            g_MenuStartTitleStepHandlers[MENU_START_PANEL4_STATE_COUNT];
+extern GuestCallback   g_MenuStartTitleStepHandlers[MENU_START_PANEL4_STATE_COUNT];
 /* D_801ED3E0 */
-extern Callback            g_MenuStartStatsStepHandlers[MENU_START_PANEL5_STATE_COUNT];
+extern GuestCallback   g_MenuStartStatsStepHandlers[MENU_START_PANEL5_STATE_COUNT];
 /* D_801ED3FC */
-extern Callback            g_MenuStartEquipmentStepHandlers[MENU_START_PANEL6_STATE_COUNT];
+extern GuestCallback   g_MenuStartEquipmentStepHandlers[MENU_START_PANEL6_STATE_COUNT];
 /* D_801ED408 */
-extern Callback            g_MenuExperienceStepHandlers[MENU_START_PANEL7_STATE_COUNT];
+extern GuestCallback   g_MenuExperienceStepHandlers[MENU_START_PANEL7_STATE_COUNT];
 /* D_801ED414 */
-extern Callback            g_MenuExperienceNextStepHandlers[MENU_START_PANEL8_STATE_COUNT];
+extern GuestCallback   g_MenuExperienceNextStepHandlers[MENU_START_PANEL8_STATE_COUNT];
 /* D_801ED420 */
-extern Callback            g_MenuStartMessageStepHandlers[MENU_START_PANEL9_STATE_COUNT];
+extern GuestCallback   g_MenuStartMessageStepHandlers[MENU_START_PANEL9_STATE_COUNT];
 
 typedef struct PartyChangeCell {
     u16 x;     /* 0x00 */
@@ -411,26 +413,26 @@ ASSERT_SIZE(PartyChangeCell, 8);
 
 extern Vec2U16       g_MenuStartCursorFrames[4];
 /* D_801ED43C */
-extern Callback      g_MenuFormationPanelStepHandlers[MENU_START_PANEL11_STATE_COUNT];
+extern GuestCallback g_MenuFormationPanelStepHandlers[MENU_START_PANEL11_STATE_COUNT];
 /* D_801ED448 */
-extern Callback      g_MenuStartInventoryStepHandlers[MENU_START_PANEL12_STATE_COUNT];
+extern GuestCallback g_MenuStartInventoryStepHandlers[MENU_START_PANEL12_STATE_COUNT];
 /* D_801ED45C */
-extern Callback      g_MenuStartCommandsStepHandlers[MENU_START_PANEL13_STATE_COUNT];
+extern GuestCallback g_MenuStartCommandsStepHandlers[MENU_START_PANEL13_STATE_COUNT];
 extern SpriteRunPart g_MenuSortWindowHeader[12];
 extern SpriteRunPart g_MenuSortRowFrame[3];
 extern SpriteRunPart g_MenuSortWindowFooter[15];
 extern u8*           g_MenuSortLabels[11];
 extern u8            g_MenuSortLists[7][6];
 /* D_801ED58C */
-extern Callback      g_MenuStartEquipCompareStepHandlers[MENU_START_PANEL16_STATE_COUNT];
+extern GuestCallback g_MenuStartEquipCompareStepHandlers[MENU_START_PANEL16_STATE_COUNT];
 /* D_801ED5A0 */
-extern Callback      g_MenuStartAbilitiesStepHandlers[MENU_START_PANEL17_STATE_COUNT];
+extern GuestCallback g_MenuStartAbilitiesStepHandlers[MENU_START_PANEL17_STATE_COUNT];
 /* D_801ED5B4 */
-extern Callback      g_MenuEquipChoiceStepHandlers[MENU_START_PANEL18_STATE_COUNT];
+extern GuestCallback g_MenuEquipChoiceStepHandlers[MENU_START_PANEL18_STATE_COUNT];
 /* D_801ED5C8 */
-extern Callback      g_MenuPartyListStepHandlers[MENU_START_PANEL19_STATE_COUNT];
+extern GuestCallback g_MenuPartyListStepHandlers[MENU_START_PANEL19_STATE_COUNT];
 /* D_801ED5E4 */
-extern Callback      g_MenuGeneStepHandlers[MENU_START_PANEL20_STATE_COUNT];
+extern GuestCallback g_MenuGeneStepHandlers[MENU_START_PANEL20_STATE_COUNT];
 extern u8            s_PartyCharacterIds[2][3];
 extern s8            D_801ED618;
 extern u8            D_801ED620;
@@ -471,8 +473,8 @@ FAKE_ALIAS_DECL(u8 g_SndMono_nv);
 extern u8            s_SkillOrderCursors[4][4];
 extern u8            s_SkillOrderGroups[4][6];
 extern u8            s_SkillOrderTypes[3][6];
-extern Callback      g_MenuConfigStepHandlers[5];
-extern Callback      g_MenuCampStepHandlers[5];
+extern GuestCallback g_MenuConfigStepHandlers[5];
+extern GuestCallback g_MenuCampStepHandlers[5];
 /* D_801ED05C */
 extern SpriteRunPart g_NameEntryControlsFrame[54];
 

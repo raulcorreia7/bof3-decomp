@@ -238,12 +238,12 @@ MATCH void Actor_ShatterRunDust(void) {
 
 /* func_8019DDCC */
 MATCH void Actor_DebrisUpdate(void) {
-    g_ActorDebrisModeHandlers[SELF(Actor)->header.mode]();
+    CALL_GUEST(g_ActorDebrisModeHandlers[SELF(Actor)->header.mode])();
 }
 
 /* func_8019DE10 */
 MATCH void Actor_DebrisBurstUpdate(void) {
-    g_ActorDebrisBurstStepHandlers[SELF(Actor)->header.step]();
+    CALL_GUEST(g_ActorDebrisBurstStepHandlers[SELF(Actor)->header.step])();
 }
 
 /* K&R call keeps a0 undisturbed; the callee ignores its mode argument. */
@@ -389,7 +389,7 @@ MATCH void Actor_DebrisPieceFly(void) {
 
 /* func_8019E264 */
 MATCH void Actor_DebrisHopUpdate(void) {
-    g_ActorDebrisHopStepHandlers[SELF(Actor)->header.step]();
+    CALL_GUEST(g_ActorDebrisHopStepHandlers[SELF(Actor)->header.step])();
 }
 
 /* func_8019E2A8 */
@@ -440,7 +440,7 @@ MATCH void Actor_DebrisHopFall(void) {
 
 /* func_8019E424 */
 MATCH void Actor_DebrisRainUpdate(void) {
-    g_ActorDebrisRainStepHandlers[SELF(Actor)->header.step]();
+    CALL_GUEST(g_ActorDebrisRainStepHandlers[SELF(Actor)->header.step])();
 }
 
 /* func_8019E468 */
@@ -536,7 +536,7 @@ MATCH void Actor_DebrisRainPieceFall(void) {
 
 /* func_8019E780 */
 MATCH void Actor_DebrisFallUpdate(void) {
-    g_ActorDebrisFallStepHandlers[SELF(Actor)->header.step]();
+    CALL_GUEST(g_ActorDebrisFallStepHandlers[SELF(Actor)->header.step])();
 }
 
 /* func_8019E7C4 */
@@ -585,7 +585,7 @@ MATCH void Actor_DebrisFallDrop(void) {
 
 /* func_8019E918 */
 MATCH void Actor_DebrisDriftRun(void) {
-    Callback handler = g_ActorDebrisDriftStepHandlers[SELF(Actor)->header.step];
+    Callback handler = CALL_GUEST(g_ActorDebrisDriftStepHandlers[SELF(Actor)->header.step]);
     handler();
 }
 

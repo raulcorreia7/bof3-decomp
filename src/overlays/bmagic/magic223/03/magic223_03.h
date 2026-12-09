@@ -6,9 +6,9 @@
 #include "overlays/bmagic/bmagic.h"
 
 /* D_801EFC40 */
-extern Callback g_BMagicTempestGustModeHandlers[];
+extern GuestCallback g_BMagicTempestGustModeHandlers[];
 /* D_801EFC44 */
-extern Callback g_BMagicTempestGustStepHandlers[];
+extern GuestCallback g_BMagicTempestGustStepHandlers[];
 
 /* The four facing angle offsets the wind sway adds to the phase. */
 extern s32          g_BMagicTempestFacingAngles[];

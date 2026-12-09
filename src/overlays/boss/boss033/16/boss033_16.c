@@ -75,7 +75,7 @@ MATCH static void Boss_DoNothing(void) {
 
 /* func_800C1B58 */
 MATCH static void Boss_RunRetreatStep(void) {
-    SYS_DISPATCH_TASK(g_BossRetreatStepHandlers, step, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_BossRetreatStepHandlers, step, g_Self);
 }
 
 /* func_800C1B9C */
@@ -160,12 +160,12 @@ MATCH static void Boss_EndBattle(void) {
 
 /* func_800C1E2C */
 MATCH static void Boss_RunDiveEffectMode(void) {
-    SYS_DISPATCH_TASK(g_BossDiveEffectModeHandlers, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_BossDiveEffectModeHandlers, mode, g_Self);
 }
 
 /* func_800C1E70 */
 MATCH static void Boss_UpdateDiveEffect(void) {
-    g_BossDiveStepHandlers[SELF(Actor)->header.step]();
+    CALL_GUEST(g_BossDiveStepHandlers[SELF(Actor)->header.step])();
     if (SELF(Actor)->header.flags != 0) {
         Area_AddGridActor();
     }
@@ -330,7 +330,7 @@ MATCH static void Boss_EndDiveEffect(void) {
 
 /* func_800C256C */
 MATCH static void Boss_UpdateAfterimage(void) {
-    g_BossAfterimageStepHandlers[SELF(Actor)->header.step]();
+    CALL_GUEST(g_BossAfterimageStepHandlers[SELF(Actor)->header.step])();
     if (SELF(Actor)->header.flags != 0) {
         Area_AddGridActor();
     }
@@ -358,29 +358,33 @@ MATCH static void Boss_InitAfterimage(void) {
 }
 
 /* D_800C2744 */
-BossEnemyScriptByte g_BossEnemyScript[12] = {0x80, 0x00, 0x86, 0x06, 0x81, 0x01, 0x86, 0x06, 0x80, 0x00, 0x00, 0x00};
+BossEnemyScriptByte g_BossEnemyScript[12]  = {0x80, 0x00, 0x86, 0x06, 0x81, 0x01, 0x86, 0x06, 0x80, 0x00, 0x00, 0x00};
 /* D_800C2750 */
-u16                 g_BossEnemyActions[6] = {0x0602, 0x0605, 0x0600, 0x0601, 0x0604, 0};
+u16                 g_BossEnemyActions[6]  = {0x0602, 0x0605, 0x0600, 0x0601, 0x0604, 0};
 /* D_800C275C */
-Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript,      Battle_EnemyDoNothing,  Battle_EnemyRequestStance,
-                                   Battle_EnemyUpdateIdle,    Boss_RunStep,           Boss_DoNothing,
-                                   Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,
-                                   Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,  func_801E5288};
+GuestCallback       g_BossModeHandlers[12] = {
+    GUEST_CELL(Boss_InitEnemyScript),      GUEST_CELL(Battle_EnemyDoNothing),  GUEST_CELL(Battle_EnemyRequestStance),
+    GUEST_CELL(Battle_EnemyUpdateIdle),    GUEST_CELL(Boss_RunStep),           GUEST_CELL(Boss_DoNothing),
+    GUEST_CELL(Battle_EnemyUpdateHit),     GUEST_CELL(Battle_EnemyUpdateCast), GUEST_CELL(Battle_EnemyUpdateAction),
+    GUEST_CELL(Battle_EnemyRunEscapeStep), GUEST_CELL(Battle_EnemyDoNothing),  GUEST_CELL(func_801E5288)};
 
 /* Shared code, placed here for link order. */
 #include "shared/Effect_ShakeScreen.inc.c"
 
 /* D_800C278C */
-Callback g_BossStepHandlers[3]            = {Boss_SpawnDiveEffect, Boss_PlayDiveSounds, Boss_EndDiveAttack};
+GuestCallback g_BossStepHandlers[3]            = {GUEST_CELL(Boss_SpawnDiveEffect), GUEST_CELL(Boss_PlayDiveSounds),
+                                                  GUEST_CELL(Boss_EndDiveAttack)};
 /* D_800C2798 */
-Callback g_BossRetreatStepHandlers[2]     = {Boss_StartFleeAnim, Boss_EndFleeAnim};
+GuestCallback g_BossRetreatStepHandlers[2]     = {GUEST_CELL(Boss_StartFleeAnim), GUEST_CELL(Boss_EndFleeAnim)};
 /* D_800C27A0 */
-Callback g_BossEnemyScriptModeHandlers[3] = {Boss_TriggerRetreat, Boss_CheckRetreatHP, Boss_DoNothing_800C1D68};
+GuestCallback g_BossEnemyScriptModeHandlers[3] = {GUEST_CELL(Boss_TriggerRetreat), GUEST_CELL(Boss_CheckRetreatHP),
+                                                  GUEST_CELL(Boss_DoNothing_800C1D68)};
 /* D_800C27AC */
-Callback g_BossDiveEffectModeHandlers[2]  = {Boss_UpdateDiveEffect, Boss_UpdateAfterimage};
+GuestCallback g_BossDiveEffectModeHandlers[2]  = {GUEST_CELL(Boss_UpdateDiveEffect), GUEST_CELL(Boss_UpdateAfterimage)};
 /* D_800C27B4 */
-Callback g_BossDiveStepHandlers[7]        = {Boss_InitDiveEffect, Boss_WaitDiveWindup,  Boss_AscendDiveEffect,
-                                             Boss_StepDiveCharge, Boss_StartDiveReturn, Boss_ArcDiveReturn,
-                                             Boss_EndDiveEffect};
+GuestCallback g_BossDiveStepHandlers[7]        = {GUEST_CELL(Boss_InitDiveEffect),   GUEST_CELL(Boss_WaitDiveWindup),
+                                                  GUEST_CELL(Boss_AscendDiveEffect), GUEST_CELL(Boss_StepDiveCharge),
+                                                  GUEST_CELL(Boss_StartDiveReturn),  GUEST_CELL(Boss_ArcDiveReturn),
+                                                  GUEST_CELL(Boss_EndDiveEffect)};
 /* D_800C27D0 */
-Callback g_BossAfterimageStepHandlers[2]  = {Boss_InitAfterimage, Effect_ShakeScreen};
+GuestCallback g_BossAfterimageStepHandlers[2]  = {GUEST_CELL(Boss_InitAfterimage), GUEST_CELL(Effect_ShakeScreen)};

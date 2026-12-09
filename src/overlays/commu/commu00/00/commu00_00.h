@@ -182,38 +182,38 @@ extern u8 D_801F2568[FAIRY_VILLAGE_TASK_ROW_COUNT][FAIRY_VILLAGE_TASK_ROW_FIELD_
 extern u8 D_801F25A4[FAIRY_VILLAGE_VARIANT_ROW_COUNT][FAIRY_VILLAGE_VARIANT_ROW_FIELD_COUNT]
                     [FAIRY_VILLAGE_VARIANT_VARIANT_COUNT];
 /* D_801F25EC */
-extern Callback g_FairyCommu01StepHandlers[FAIRY_COMMU01_STEP_COUNT];
+extern GuestCallback g_FairyCommu01StepHandlers[FAIRY_COMMU01_STEP_COUNT];
 /* D_801F2604 */
-extern Callback g_FairyGiftStepHandlers[FAIRY_GIFT_STEP_COUNT];
+extern GuestCallback g_FairyGiftStepHandlers[FAIRY_GIFT_STEP_COUNT];
 /* D_801F2610 */
-extern Callback g_FairyExploreRewardStepHandlers[FAIRY_EXPLORE_REWARD_STEP_COUNT];
+extern GuestCallback g_FairyExploreRewardStepHandlers[FAIRY_EXPLORE_REWARD_STEP_COUNT];
 /* D_801F2618 */
-extern u8       g_FairyExploreRewards[FAIRY_EXPLORE_COUNT * 2];
+extern u8            g_FairyExploreRewards[FAIRY_EXPLORE_COUNT * 2];
 FAKE_ALIAS_DECL(u8 D_801F2619[]);
 /* D_801F2678 */
-extern Callback     g_FairyCommu02StepHandlers[FAIRY_COMMU02_STEP_COUNT];
+extern GuestCallback g_FairyCommu02StepHandlers[FAIRY_COMMU02_STEP_COUNT];
 /* D_801F268C */
-extern Callback     g_FairyCommu02Events[FAIRY_COMMU02_ENTRY_COUNT];
+extern GuestCallback g_FairyCommu02Events[FAIRY_COMMU02_ENTRY_COUNT];
 /* D_801F269C */
-extern Callback     g_FairyCommu03StepHandlers[FAIRY_COMMU03_STEP_COUNT];
+extern GuestCallback g_FairyCommu03StepHandlers[FAIRY_COMMU03_STEP_COUNT];
 /* D_801F26B0 */
-extern Callback     g_FairyCommu04StepHandlers[FAIRY_COMMU04_STEP_COUNT];
-extern FairyVariant D_801F26CC[5];
+extern GuestCallback g_FairyCommu04StepHandlers[FAIRY_COMMU04_STEP_COUNT];
+extern FairyVariant  D_801F26CC[5];
 /* D_801F26EC */
-extern Callback     g_FairyCommu05StepHandlers[FAIRY_COMMU05_STEP_COUNT];
-extern u8           D_801F2706[][9];
-extern u8           D_801F2708[];
+extern GuestCallback g_FairyCommu05StepHandlers[FAIRY_COMMU05_STEP_COUNT];
+extern u8            D_801F2706[][9];
+extern u8            D_801F2708[];
 /* D_801F2928 */
-extern volatile u8  g_FairyRoomTypeCounts[FAIRY_VILLAGE_VARIANT_COUNTER_COUNT];
+extern volatile u8   g_FairyRoomTypeCounts[FAIRY_VILLAGE_VARIANT_COUNTER_COUNT];
 /* Label table rows are the three age buckets; each row holds one entry per
  * record variant. */
-extern u16          D_801F2930[FAIRY_VILLAGE_LABEL_ROW_COUNT][FAIRY_VILLAGE_LABEL_FIELD_COUNT];
-extern u8           D_801F2944;
-extern u8           D_801F2945;
-extern u8           D_801F294D;
-extern u8           D_801F294E;
-extern u8           D_801F294F;
-extern FairyVillage D_801F24FC_Data;
+extern u16           D_801F2930[FAIRY_VILLAGE_LABEL_ROW_COUNT][FAIRY_VILLAGE_LABEL_FIELD_COUNT];
+extern u8            D_801F2944;
+extern u8            D_801F2945;
+extern u8            D_801F294D;
+extern u8            D_801F294E;
+extern u8            D_801F294F;
+extern FairyVillage  D_801F24FC_Data;
 
 /* The scratchpad work pointer; each overlay types the pointee for its mode. */
 

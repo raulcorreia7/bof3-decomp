@@ -79,7 +79,7 @@ u8 g_AreaScript2[20] = {160, 0, 244, 8, 0, 0, 161, 10, 14, 1, 0, 1, 232, 5, 250,
 
 u8* g_AreaScripts[3] = {g_AreaScript0, g_AreaScript1, g_AreaScript2};
 
-Callback g_AreaAreaScripts[1] = {Area_StartPecoEvent};
+GuestCallback g_AreaAreaScripts[1] = {GUEST_CELL(Area_StartPecoEvent)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,

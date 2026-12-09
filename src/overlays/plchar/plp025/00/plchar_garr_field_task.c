@@ -10,7 +10,7 @@ MATCH void PlChar_RunStepScript(void) {
 
 /* func_801CF338 */
 MATCH void PlChar_UpdateGarrFieldTaskMode(void) {
-    SYS_DISPATCH_TASK(g_PlCharGarrFieldTaskStepHandlers, step, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_PlCharGarrFieldTaskStepHandlers, step, g_Self);
 }
 
 /* func_801CF37C */
@@ -40,7 +40,7 @@ MATCH void PlChar_RunGarrFieldTask(void) {
 
 /* func_801CF924 */
 MATCH void PlChar_UpdateMomoRouteMode(void) {
-    SYS_DISPATCH_TASK(g_PlCharMomoRouteStepHandlers, step, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_PlCharMomoRouteStepHandlers, step, g_Self);
 }
 
 #include "overlays/plchar/shared/PlChar_StartTurnMomo.inc.c"

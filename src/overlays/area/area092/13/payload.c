@@ -204,10 +204,18 @@ u8 g_AreaCameraScript2[12] = {161, 1, 13, 25, 0, 61, 0, 131, 162, 239, 0, 0};
 
 u8* g_AreaCameraScripts[3] = {g_AreaCameraScript0, g_AreaCameraScript1, g_AreaCameraScript2};
 
-Callback g_AreaSteps[12] = {Area_AnswerSetScenarioStep,   Area_AnswerRunStep0,          func_801F2D54,
-                            Area_AnswerRunByFlag27,       Area_BeydSpawnType4AtMember0, Area_BeydSpawnType3AtMember0,
-                            Area_BeydSpawnType3AtMember1, Area_BeydSpawnType3AtMember2, Area_BeydSpawnType1AtMember0,
-                            Area_BeydSpawnType1AtMember1, Area_BeydSpawnType1AtMember2, Area_BeydPlayBGM3D};
+GuestCallback g_AreaSteps[12] = {GUEST_CELL(Area_AnswerSetScenarioStep),
+                                 GUEST_CELL(Area_AnswerRunStep0),
+                                 GUEST_CELL(func_801F2D54),
+                                 GUEST_CELL(Area_AnswerRunByFlag27),
+                                 GUEST_CELL(Area_BeydSpawnType4AtMember0),
+                                 GUEST_CELL(Area_BeydSpawnType3AtMember0),
+                                 GUEST_CELL(Area_BeydSpawnType3AtMember1),
+                                 GUEST_CELL(Area_BeydSpawnType3AtMember2),
+                                 GUEST_CELL(Area_BeydSpawnType1AtMember0),
+                                 GUEST_CELL(Area_BeydSpawnType1AtMember1),
+                                 GUEST_CELL(Area_BeydSpawnType1AtMember2),
+                                 GUEST_CELL(Area_BeydPlayBGM3D)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,

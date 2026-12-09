@@ -16,7 +16,7 @@ MATCH s32 PlChar_SpawnLinkedFromCell(s16 x, s16 y) {
 
 /* func_801CF51C */
 MATCH void PlChar_RunFacingTurnSubMode(void) {
-    SYS_DISPATCH_TASK(g_PlCharFacingTurnSubStepHandlers, sub_step, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_PlCharFacingTurnSubStepHandlers, sub_step, g_Self);
 }
 
 /* func_801CF560 */

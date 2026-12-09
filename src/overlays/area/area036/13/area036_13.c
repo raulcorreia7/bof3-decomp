@@ -62,7 +62,7 @@ u8 g_AreaScript14_7[52] = {13, 70, 128, 37, 0,   244, 6,   0,   0,   40,  192, 0
 u8* g_AreaScripts14[8] = {g_AreaScript14_0, g_AreaScript14_1, g_AreaScript14_2, g_AreaScript14_3,
                           g_AreaScript14_4, g_AreaScript14_5, g_AreaScript14_6, g_AreaScript14_7};
 
-Callback g_AreaAreaScripts[2] = {Area_EnterWyndiaTeleporter, Area_ActorRunAreaStep};
+GuestCallback g_AreaAreaScripts[2] = {GUEST_CELL(Area_EnterWyndiaTeleporter), GUEST_CELL(Area_ActorRunAreaStep)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,
@@ -86,4 +86,4 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL};
 
 /* D_801F3304 */
-Callback g_AreaModeHandlers[2] = {Area_ActorSnapToGround, Area_DrawLinkedLightPillar};
+GuestCallback g_AreaModeHandlers[2] = {GUEST_CELL(Area_ActorSnapToGround), GUEST_CELL(Area_DrawLinkedLightPillar)};

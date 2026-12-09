@@ -14,7 +14,7 @@
 
 /* The state handler table the dispatcher indexes. */
 /* D_801F3B00 */
-extern Callback g_AreaModeHandlers[];
+extern GuestCallback g_AreaModeHandlers[];
 
 /* The selection-arm and work-reset calls shared with the field. */
 

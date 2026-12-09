@@ -1,8 +1,9 @@
 #include "magic003_03.h"
 
 /* D_801F0AD8 */
-Callback g_BMagicSuperComboModeHandlers[10] = {BMagic_SuperComboInit,         BMagic_SuperComboShowReady,
-                                               BMagic_SuperComboShowGo,       BMagic_SuperComboPickButton,
-                                               BMagic_SuperComboReadButton,   BMagic_SuperComboWaitResult,
-                                               BMagic_SuperComboShowHitCount, BMagic_SuperComboStartAttack,
-                                               BMagic_SuperComboEndAttack,    BMagic_SuperComboEnd};
+GuestCallback g_BMagicSuperComboModeHandlers[10] = {
+    GUEST_CELL(BMagic_SuperComboInit),         GUEST_CELL(BMagic_SuperComboShowReady),
+    GUEST_CELL(BMagic_SuperComboShowGo),       GUEST_CELL(BMagic_SuperComboPickButton),
+    GUEST_CELL(BMagic_SuperComboReadButton),   GUEST_CELL(BMagic_SuperComboWaitResult),
+    GUEST_CELL(BMagic_SuperComboShowHitCount), GUEST_CELL(BMagic_SuperComboStartAttack),
+    GUEST_CELL(BMagic_SuperComboEndAttack),    GUEST_CELL(BMagic_SuperComboEnd)};

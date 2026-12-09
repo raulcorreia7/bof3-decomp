@@ -12,14 +12,14 @@
 #define SCRATCH_COLUMN_COUNT  0x80
 
 /* D_801F5734 */
-extern Callback g_AreaAngelTowerRingModeHandlers[];
+extern GuestCallback g_AreaAngelTowerRingModeHandlers[];
 
 /* One ring point: the x and y byte offsets from the effect origin. */
-extern Vec2S8   D_801F5764[];
+extern Vec2S8        D_801F5764[];
 /* D_801F576C */
-extern Callback g_AreaAngelTowerSpinStepHandlers[];
+extern GuestCallback g_AreaAngelTowerSpinStepHandlers[];
 /* The same ring table's byte base: the spark effect reads its rows as s8 pairs. */
-extern s8       D_801F578C[];
+extern s8            D_801F578C[];
 
 u8 Area_StepSparks(void);
 
@@ -28,7 +28,7 @@ u8 Area_StepSparks(void);
 /* Set while the ramp reaches its end colour. */
 
 /* D_801F57D0 */
-extern Callback g_AreaAngelTowerSkyStepHandlers[];
+extern GuestCallback g_AreaAngelTowerSkyStepHandlers[];
 
 /* func_801F393C */
 void Area_AddSpark(void);

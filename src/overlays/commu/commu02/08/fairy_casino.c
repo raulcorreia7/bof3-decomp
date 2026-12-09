@@ -64,7 +64,7 @@ MATCH void FairyCasino_HighLowSlideOutBetWindows(void) {
 
 /* func_801D14D0 */
 MATCH void FairyCasino_HighLowUpdateCards(void) {
-    SYS_DISPATCH_BYTE(g_Commu02Event0Step1Sub3StepHandlers, D_801F294E);
+    SYS_DISPATCH_BYTE_CELL(g_Commu02Event0Step1Sub3StepHandlers, D_801F294E);
 }
 
 /* func_801D150C */
@@ -758,12 +758,12 @@ MATCH void FairyCasino_DrawValueWindow(s32 x, s32 y, u8 mode) {
 
 /* func_801D3568 */
 MATCH static void FairyCasino_UpdateNumbers(void) {
-    SYS_DISPATCH_BYTE(g_Commu02Event1StepHandlers, D_801F294C);
+    SYS_DISPATCH_BYTE_CELL(g_Commu02Event1StepHandlers, D_801F294C);
 }
 
 /* func_801D35A4 */
 MATCH void FairyCasino_NumbersUpdateStart(void) {
-    SYS_DISPATCH_BYTE(g_Commu02Event1Step0StepHandlers, D_801F294D);
+    SYS_DISPATCH_BYTE_CELL(g_Commu02Event1Step0StepHandlers, D_801F294D);
 }
 
 /* func_801D35E0 */
@@ -819,12 +819,12 @@ MATCH void FairyCasino_NumbersSlideInPanels(void) {
 
 /* func_801D37EC */
 MATCH void FairyCasino_NumbersUpdateRound(void) {
-    SYS_DISPATCH_BYTE(g_Commu02Event1Step1StepHandlers, D_801F294D);
+    SYS_DISPATCH_BYTE_CELL(g_Commu02Event1Step1StepHandlers, D_801F294D);
 }
 
 /* func_801D3828 */
 MATCH void FairyCasino_NumbersUpdateDeal(void) {
-    SYS_DISPATCH_BYTE(g_Commu02Event1Step1Sub0StepHandlers, D_801F294E);
+    SYS_DISPATCH_BYTE_CELL(g_Commu02Event1Step1Sub0StepHandlers, D_801F294E);
 }
 
 /* func_801D3864 */
@@ -1313,12 +1313,12 @@ MATCH static void FairyCasino_DrawAnswerTiles(s32 x, s32 y, s32 show_values) {
 
 /* func_801D5034 */
 MATCH static void Fairy_UpdateWordPhraseEvent(void) {
-    SYS_DISPATCH_BYTE(g_Commu02Event2StepHandlers, D_801F294C);
+    SYS_DISPATCH_BYTE_CELL(g_Commu02Event2StepHandlers, D_801F294C);
 }
 
 /* func_801D5070 */
 MATCH void Fairy_UpdateWordPhraseStart(void) {
-    SYS_DISPATCH_BYTE(g_Commu02Event2Step0StepHandlers, D_801F294D);
+    SYS_DISPATCH_BYTE_CELL(g_Commu02Event2Step0StepHandlers, D_801F294D);
 }
 
 /* func_801D50AC */
@@ -1353,7 +1353,7 @@ MATCH void Fairy_StartWordPhraseBGM(void) {
 
 /* func_801D5194 */
 MATCH void Fairy_UpdateWordPhraseShow(void) {
-    SYS_DISPATCH_BYTE(g_Commu02Event2Step1StepHandlers, D_801F294D);
+    SYS_DISPATCH_BYTE_CELL(g_Commu02Event2Step1StepHandlers, D_801F294D);
 }
 
 /* Deals a numbers board round: fills four per-digit rows of the board with the
@@ -1614,7 +1614,7 @@ MATCH static void Fairy_DrawWordPhrase(void) {
 
 /* func_801D5D5C */
 MATCH static void Fairy_UpdateNickname(void) {
-    SYS_DISPATCH_BYTE(g_Commu02Event3StepHandlers, D_801F294C);
+    SYS_DISPATCH_BYTE_CELL(g_Commu02Event3StepHandlers, D_801F294C);
 }
 
 /* func_801D5D98 */
@@ -1630,7 +1630,7 @@ MATCH void Fairy_StartEventMessage(void) {
 
 /* func_801D5DF4 */
 MATCH void Fairy_UpdateNameFairy(void) {
-    SYS_DISPATCH_BYTE(g_Commu02Event3Step1StepHandlers, D_801F294D);
+    SYS_DISPATCH_BYTE_CELL(g_Commu02Event3Step1StepHandlers, D_801F294D);
 }
 
 /* func_801D5E30 */
@@ -1765,7 +1765,7 @@ MATCH void Fairy_NameFairyWaitPickAnswer(void) {
 
 /* func_801D640C */
 MATCH void Fairy_UpdateNameFairyConfirm(void) {
-    SYS_DISPATCH_BYTE(g_Commu02Event3Step1Sub6StepHandlers, D_801F294E);
+    SYS_DISPATCH_BYTE_CELL(g_Commu02Event3Step1Sub6StepHandlers, D_801F294E);
 }
 
 /* func_801D6448 */
@@ -1806,7 +1806,7 @@ MATCH void Fairy_NameFairyApplyGenerated(void) {
 
 /* func_801D65F8 */
 MATCH void Fairy_UpdateNameFairyEntry(void) {
-    SYS_DISPATCH_BYTE(g_Commu02Event3Step1Sub7StepHandlers, D_801F294E);
+    SYS_DISPATCH_BYTE_CELL(g_Commu02Event3Step1Sub7StepHandlers, D_801F294E);
 }
 
 /* func_801D6634 */
@@ -1923,7 +1923,7 @@ MATCH void Fairy_NameFairyQuit(void) {
 
 /* func_801D6CDC */
 MATCH void Fairy_UpdateNameMember(void) {
-    SYS_DISPATCH_BYTE(g_Commu02Event3Step2StepHandlers, D_801F294D);
+    SYS_DISPATCH_BYTE_CELL(g_Commu02Event3Step2StepHandlers, D_801F294D);
 }
 
 /* func_801D6D18 */
@@ -2097,7 +2097,7 @@ MATCH void Fairy_NameMemberWaitPickAnswer(void) {
 
 /* func_801D7474 */
 MATCH void Fairy_UpdateNameMemberConfirm(void) {
-    SYS_DISPATCH_BYTE(g_Commu02Event3Step2Sub6StepHandlers, D_801F294E);
+    SYS_DISPATCH_BYTE_CELL(g_Commu02Event3Step2Sub6StepHandlers, D_801F294E);
 }
 
 /* func_801D74B0 */
@@ -2139,7 +2139,7 @@ MATCH void Fairy_NameMemberApplyGenerated(void) {
 
 /* func_801D7660 */
 MATCH void Fairy_UpdateNameMemberEntry(void) {
-    SYS_DISPATCH_BYTE(g_Commu02Event3Step2Sub7StepHandlers, D_801F294E);
+    SYS_DISPATCH_BYTE_CELL(g_Commu02Event3Step2Sub7StepHandlers, D_801F294E);
 }
 
 /* func_801D769C */

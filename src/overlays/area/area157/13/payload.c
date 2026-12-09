@@ -1,15 +1,17 @@
 #include "area/map.h"
 #include "area157_13.h"
 
-Callback D_801F38CC[5] = {func_801F2C48, Area_ActorAdvanceWhenPartyNear, Area_SlideScreenX,
-                          Area_ActorAdvanceWhenPartyAway, Area_SlideScreenDown};
+GuestCallback D_801F38CC[5] = {GUEST_CELL(func_801F2C48), GUEST_CELL(Area_ActorAdvanceWhenPartyNear),
+                               GUEST_CELL(Area_SlideScreenX), GUEST_CELL(Area_ActorAdvanceWhenPartyAway),
+                               GUEST_CELL(Area_SlideScreenDown)};
 
 u8 D_801F38E0[68] = {48,  60,  42,  62,  16,  60,  34,  50,  32,  52,  28,  50,  24, 52,  16,  40,  40,
                      37,  42,  32,  38,  32,  36,  34,  46,  18,  32,  18,  27,  24, 0,   0,   128, 255,
                      128, 255, 128, 255, 128, 255, 128, 255, 0,   254, 0,   254, 0,  254, 128, 255, 128,
                      255, 0,   254, 0,   254, 128, 255, 0,   254, 0,   254, 0,   0,  1,   255, 0,   0};
 
-Callback D_801F3924[5] = {func_801F3484, func_801F35E0, func_801F3718, func_801F3760, func_801F3864};
+GuestCallback D_801F3924[5] = {GUEST_CELL(func_801F3484), GUEST_CELL(func_801F35E0), GUEST_CELL(func_801F3718),
+                               GUEST_CELL(func_801F3760), GUEST_CELL(func_801F3864)};
 
 u8 D_801F3938[20] = {33, 62, 34, 57, 43, 52, 16, 51, 25, 42, 46, 51, 48, 25, 22, 33, 28, 33, 33, 30};
 

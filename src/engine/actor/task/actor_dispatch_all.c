@@ -10,7 +10,7 @@ MATCH void Actor_DispatchAll(void) {
         if (g_SpawnedActors[count & BYTE_MASK].header.flags != 0) {
             slot = &g_SpawnedActors[count & BYTE_MASK];
             SELF_SET(slot);
-            g_ActorTypes[slot->type]();
+            CALL_GUEST(g_ActorTypes[slot->type])();
         }
         count++;
     } while ((u32)(count & BYTE_MASK) < ACTOR_SLOT_COUNT);

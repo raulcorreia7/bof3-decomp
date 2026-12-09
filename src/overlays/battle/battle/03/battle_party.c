@@ -88,7 +88,7 @@ MATCH static void Battle_DispatchPartyMode(void) {
     volatile PartyMember* work = SELF(PartyMember);
 
     if (ACTOR_IN_USE(*work)) {
-        g_BattlePartyModeHandlers[work->header.mode]();
+        CALL_GUEST(g_BattlePartyModeHandlers[work->header.mode])();
     }
 }
 
@@ -251,7 +251,7 @@ MATCH void Battle_PartyRunIdle(void) {
     {
         PartyMember* work = SELF(PartyMember);
 
-        g_BattlePartyMode3StepHandlers[work->header.step]();
+        CALL_GUEST(g_BattlePartyMode3StepHandlers[work->header.step])();
     }
     {
         PartyMember* work = SELF(PartyMember);
@@ -376,9 +376,9 @@ MATCH void Battle_PartyRunCharacterStep(void) {
     Callback     handler;
 
     if ((battle_work->u.turn.action_flags.volatile_value & BATTLER_ACTION_DRAGON_FORM_QUEUED) != 0u) {
-        handler = g_BattlePartyDragonFormCharacterHandlers[0];
+        handler = CALL_GUEST(g_BattlePartyDragonFormCharacterHandlers[0]);
     } else {
-        handler = g_BattlePartyCharacterStepHandlers[battle_work->chr.character_id];
+        handler = CALL_GUEST(g_BattlePartyCharacterStepHandlers[battle_work->chr.character_id]);
     }
 
     handler();
@@ -411,7 +411,7 @@ MATCH void Battle_PartyStartCharacterAnim(void) {
 
 /* func_801DFA1C */
 MATCH void Battle_PartyRunTaskStep(void) {
-    SYS_DISPATCH_TASK(g_BattleTaskStepHandlers, step, SELF(void));
+    SYS_DISPATCH_TASK_CELL(g_BattleTaskStepHandlers, step, SELF(void));
 }
 
 /* func_801DFA60 */
@@ -462,7 +462,7 @@ MATCH void Battle_PartyEndStrike(void) {
 
 /* func_801DFBDC */
 MATCH void Battle_PartyRunHit(void) {
-    g_BattlePartyHitStepHandlers[SELF(PartyMember)->header.step]();
+    CALL_GUEST(g_BattlePartyHitStepHandlers[SELF(PartyMember)->header.step])();
 }
 
 MATCH void func_801DFC20(void) {
@@ -479,7 +479,7 @@ MATCH void func_801DFC20(void) {
 
 /* func_801DFC70 */
 MATCH void Battle_PartyRunDamage(void) {
-    g_BattlePartyDamageStepHandlers[SELF(PartyMember)->sub.sub_step]();
+    CALL_GUEST(g_BattlePartyDamageStepHandlers[SELF(PartyMember)->sub.sub_step])();
 }
 
 /* FAKE: a second symbol forces the separate %hi/%lo load retail has. */
@@ -673,7 +673,7 @@ MATCH void Battle_PartyDamageEnd(void) {
 
 /* func_801E046C */
 MATCH void Battle_PartyRunRecoil(void) {
-    (*g_BattlePartyRecoilStepHandlers[SELF(PartyMember)->sub.sub_step])();
+    CALL_GUEST(g_BattlePartyRecoilStepHandlers[SELF(PartyMember)->sub.sub_step])();
 }
 
 /* func_801E04B0 */
@@ -770,7 +770,7 @@ MATCH void Battle_PartyRecoilWaitAnim(void) {
 
 /* func_801E0744 */
 MATCH void Battle_PartyRunKnockout(void) {
-    g_BattlePartyKnockoutStepHandlers[SELF(PartyMember)->sub.sub_step]();
+    CALL_GUEST(g_BattlePartyKnockoutStepHandlers[SELF(PartyMember)->sub.sub_step])();
 }
 
 /* func_801E0788 */
@@ -1048,7 +1048,7 @@ MATCH void Battle_PartyKnockoutBreakGear(void) {
 
 /* func_801E1298 */
 MATCH void Battle_PartyRunKnockoutPhase(void) {
-    (*g_BattlePartyKnockoutPhaseHandlers[SELF(PartyMember)->pick.variant])();
+    CALL_GUEST(g_BattlePartyKnockoutPhaseHandlers[SELF(PartyMember)->pick.variant])();
 }
 
 /* when no active local damage row carries the 0x2000 flag, marks the local work word, records the work
@@ -1108,7 +1108,7 @@ MATCH void Battle_PartyKnockoutRelease(void) {
 
 /* func_801E1450 */
 MATCH void Battle_PartyRunHPChange(void) {
-    (*g_BattlePartyHPChangeStepHandlers[SELF(PartyMember)->sub.sub_step])();
+    CALL_GUEST(g_BattlePartyHPChangeStepHandlers[SELF(PartyMember)->sub.sub_step])();
 }
 
 /* consumes the signed counter at +0x11C against the bar at +0x88: a counter not above the bar re-arms the
@@ -1171,7 +1171,7 @@ MATCH void Battle_PartyEndHPChange(void) {
 
 /* func_801E1670 */
 MATCH void Battle_PartyRunCast(void) {
-    (*g_BattlePartyCastStepHandlers[SELF(PartyMember)->header.step])();
+    CALL_GUEST(g_BattlePartyCastStepHandlers[SELF(PartyMember)->header.step])();
 }
 
 /* func_801E16B4 */
@@ -1246,7 +1246,7 @@ MATCH void Battle_PartyAdvanceMode(void) {
 
 /* func_801E1990 */
 MATCH void Battle_PartyRunAction(void) {
-    (*g_BattlePartyActionStepHandlers[SELF(PartyMember)->header.step])();
+    CALL_GUEST(g_BattlePartyActionStepHandlers[SELF(PartyMember)->header.step])();
     Battle_PartyResetWhenEffectPlaying();
 }
 
@@ -1314,7 +1314,7 @@ MATCH void Battle_PartyDoNothing_801E1B5C(void) {
 
 /* func_801E1B64 */
 MATCH void Battle_PartyRunMode10(void) {
-    (*g_BattlePartyMode10StepHandlers[SELF(PartyMember)->header.step])();
+    CALL_GUEST(g_BattlePartyMode10StepHandlers[SELF(PartyMember)->header.step])();
 }
 
 MATCH void func_801E1BA8(void) {
@@ -1355,7 +1355,7 @@ MATCH void func_801E1C78(void) {
 
 /* func_801E1CD8 */
 MATCH void Battle_PartyRunItem(void) {
-    g_BattlePartyItemStepHandlers[SELF(PartyMember)->header.step]();
+    CALL_GUEST(g_BattlePartyItemStepHandlers[SELF(PartyMember)->header.step])();
 }
 
 /* func_801E1D1C */
@@ -1393,7 +1393,7 @@ MATCH static void Battle_PartyResetToMode2(void) {
 
 /* func_801E1E7C */
 MATCH void Battle_PartyRunDragonFormStep(void) {
-    g_BattlePartyDragonFormStepHandlers[SELF(PartyMember)->header.step]();
+    CALL_GUEST(g_BattlePartyDragonFormStepHandlers[SELF(PartyMember)->header.step])();
 }
 
 /* func_801E1EC0 */

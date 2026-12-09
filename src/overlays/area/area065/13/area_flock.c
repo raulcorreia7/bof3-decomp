@@ -5,7 +5,7 @@
 
 /* func_801F41B0 */
 MATCH static void Area_UpdateMode_801F41B0(void) {
-    SYS_DISPATCH_BYTE(g_AreaFlockModeHandlers, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(g_AreaFlockModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* Shared code, placed here for link order. */
@@ -45,7 +45,7 @@ u8 g_FlockScript[4][2] = {
 };
 
 /* D_801F5344 */
-Callback g_AreaMode2ModeHandlers[2] = {func_801F4648, Area_StepStreamSetDrawMode};
+GuestCallback g_AreaMode2ModeHandlers[2] = {GUEST_CELL(func_801F4648), GUEST_CELL(Area_StepStreamSetDrawMode)};
 
 /* D_801F534C */
 WorldCloudTexture g_WorldMapCloudTexture = {

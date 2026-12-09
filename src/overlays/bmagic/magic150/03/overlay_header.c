@@ -2,7 +2,7 @@
 
 static EMIModuleId s_BMagicModuleId                          = 0x1A9;
 /* D_801EEC04 */
-Callback           g_BMagicOverlayModeHandlers[7] ALIGNED(4) = {
-    (Callback)BMagic_EyeBeamStart, (Callback)BMagic_EyeBeamCharge, (Callback)BMagic_EyeBeamWaitSparks,
-    (Callback)BMagic_EyeBeamWiden, (Callback)BMagic_EyeBeamFire,   (Callback)BMagic_EyeBeamShrink,
-    (Callback)Effect_StartPlaying};
+GuestCallback      g_BMagicOverlayModeHandlers[7] ALIGNED(4) = {
+    GUEST_CELL(BMagic_EyeBeamStart), GUEST_CELL(BMagic_EyeBeamCharge), GUEST_CELL(BMagic_EyeBeamWaitSparks),
+    GUEST_CELL(BMagic_EyeBeamWiden), GUEST_CELL(BMagic_EyeBeamFire),   GUEST_CELL(BMagic_EyeBeamShrink),
+    GUEST_CELL(Effect_StartPlaying)};

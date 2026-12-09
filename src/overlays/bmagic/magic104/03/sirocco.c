@@ -1,8 +1,8 @@
 /* magic104: one source file; the bytes show no boundary inside this image. */
 #include "magic104_03.h"
 
-static Callback s_BMagicSiroccoWhirlStepHandlers[];
-static Callback s_BMagicSiroccoBurstStepHandlers[];
+static GuestCallback s_BMagicSiroccoWhirlStepHandlers[];
+static GuestCallback s_BMagicSiroccoBurstStepHandlers[];
 
 #include "overlays/bmagic/shared/BMagic_UpdateStepHandlers.inc.c"
 
@@ -102,7 +102,7 @@ static void BMagic_SiroccoDrawSphere(void);
 
 /* func_801EF0E0 */
 MATCH void BMagic_SiroccoWhirl(void) {
-    SYS_DISPATCH_BYTE(s_BMagicSiroccoWhirlStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(s_BMagicSiroccoWhirlStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         BMagic_SiroccoMatrix();
         BMagic_SiroccoDrawRing();
@@ -376,7 +376,7 @@ MATCH static void BMagic_SiroccoDrawRing(void) {
 /* func_801F020C */
 MATCH void BMagic_SiroccoBurst(void) {
     GFX_AddDitheredDrawMode(GFX_LAYER_BATTLE_SCENE, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256));
-    SYS_DISPATCH_BYTE(s_BMagicSiroccoBurstStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(s_BMagicSiroccoBurstStepHandlers, SELF(PartyMember)->header.step);
     GFX_AddDitheredDrawMode(GFX_LAYER_BATTLE_SCENE, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256));
 }
 
@@ -468,7 +468,9 @@ MATCH static void BMagic_SiroccoDrawSphere(void) {
 }
 
 /* D_801F08F0 */
-static Callback s_BMagicSiroccoWhirlStepHandlers[4] = {BMagic_SiroccoWhirlWait, BMagic_SiroccoWhirlGrow,
-                                                       BMagic_SiroccoWhirlSpin, BMagic_SiroccoWhirlEnd};
+static GuestCallback s_BMagicSiroccoWhirlStepHandlers[4] = {
+    GUEST_CELL(BMagic_SiroccoWhirlWait), GUEST_CELL(BMagic_SiroccoWhirlGrow), GUEST_CELL(BMagic_SiroccoWhirlSpin),
+    GUEST_CELL(BMagic_SiroccoWhirlEnd)};
 /* D_801F0900 */
-static Callback s_BMagicSiroccoBurstStepHandlers[2] = {BMagic_SiroccoBurstDelay, BMagic_SiroccoBurstDrop};
+static GuestCallback s_BMagicSiroccoBurstStepHandlers[2] = {GUEST_CELL(BMagic_SiroccoBurstDelay),
+                                                            GUEST_CELL(BMagic_SiroccoBurstDrop)};

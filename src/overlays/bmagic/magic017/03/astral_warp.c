@@ -279,4 +279,4 @@ MATCH static void Effect_End(void) {
 }
 
 /* D_801EF990 */
-Callback g_BMagicEffectModeHandlers[1] = {BMagic_AstralWarpImageRun};
+GuestCallback g_BMagicEffectModeHandlers[1] = {GUEST_CELL(BMagic_AstralWarpImageRun)};

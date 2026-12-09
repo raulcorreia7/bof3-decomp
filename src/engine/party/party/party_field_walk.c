@@ -16,7 +16,7 @@ static bool func_801BB6F0(s32 command);
 /* Runs the floor damage sub-step the actor's unk_03 selects. */
 /* func_801B91CC */
 MATCH void Party_FloorDamageRun(void) {
-    g_PartyFloorDamageStepHandlers[SELF(Actor)->vars[0]]();
+    CALL_GUEST(g_PartyFloorDamageStepHandlers[SELF(Actor)->vars[0]])();
 }
 
 /* func_801B9210 */

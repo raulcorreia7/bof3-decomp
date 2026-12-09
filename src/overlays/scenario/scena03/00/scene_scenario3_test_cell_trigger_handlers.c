@@ -1,17 +1,17 @@
 #include "scena03_00.h"
 
 /* D_801FD038 */
-Callback g_SceneWyndiaCellHandlers[1] = {
-    Scene_PromptBoumoreBurst,
+GuestCallback g_SceneWyndiaCellHandlers[1] = {
+    GUEST_CELL(Scene_PromptBoumoreBurst),
 };
 
 /* D_801FD03C */
-Callback g_Scenario03RunHandlers[2] = {
-    Party_ResetToRyuYoung,
-    Party_JoinNinaYoung,
+GuestCallback g_Scenario03RunHandlers[2] = {
+    GUEST_CELL(Party_ResetToRyuYoung),
+    GUEST_CELL(Party_JoinNinaYoung),
 };
 
 /* D_801FD044 */
-Callback g_Scenario03DispatchHandlers[1] = {
-    Scene_RemoveNina,
+GuestCallback g_Scenario03DispatchHandlers[1] = {
+    GUEST_CELL(Scene_RemoveNina),
 };

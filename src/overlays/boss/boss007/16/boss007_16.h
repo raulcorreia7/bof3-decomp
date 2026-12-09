@@ -5,16 +5,16 @@
 
 #include "overlays/boss/boss.h"
 
-extern u8       g_BossEnemyScript[];
+extern u8            g_BossEnemyScript[];
 /* D_800C1D84 */
-extern u8       g_BossOperatorScripts[];
-extern u16      g_BossEnemyActions[];
+extern u8            g_BossOperatorScripts[];
+extern u16           g_BossEnemyActions[];
 /* D_800C1D98 */
-extern u16      g_BossOperatorSoundIds[];
+extern u16           g_BossOperatorSoundIds[];
 /* D_800C1DDC */
-extern Callback g_BossOperatorModeHandlers[];
+extern GuestCallback g_BossOperatorModeHandlers[];
 /* D_800C1E0C */
-extern Callback g_BossOperatorScriptHandlers[];
+extern GuestCallback g_BossOperatorScriptHandlers[];
 /* The text buffer SYS_CopyString fills with an ability name. */
 /* The battle cell base is declared by src/overlays/battle/battle.h; this overlay only clears the halfword at +0x4. */
 

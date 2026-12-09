@@ -29,7 +29,7 @@ static void Area_DrawGradientDiamond(s16 x, s16 y);
 
 /* func_801F341C */
 MATCH static void Area_UpdateMode_801F341C(void) {
-    SYS_DISPATCH_BYTE(D_801F534C, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(D_801F534C, SELF(Actor)->header.mode);
 }
 
 /* Shared code, placed here for link order. */
@@ -41,7 +41,7 @@ static void Area_UpdateSubStepByWork0(void);
 
 /* func_801F34C8 */
 MATCH static void Area_RunStep(void) {
-    SYS_DISPATCH_BYTE(D_801F5354, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE_CELL(D_801F5354, SELF(Actor)->header.step);
 }
 
 /* Shared code, placed here for link order. */
@@ -53,7 +53,7 @@ MATCH static void Area_RunStep(void) {
 
 /* func_801F368C */
 MATCH static void Area_UpdateSubStepByWork0(void) {
-    SYS_DISPATCH_BYTE(D_801F5364, SELF(Actor)->vars[0]);
+    SYS_DISPATCH_BYTE_CELL(D_801F5364, SELF(Actor)->vars[0]);
 }
 
 #include "overlays/area/shared/Area_SetScreenBottom.inc.c"

@@ -11,7 +11,7 @@ u32 D_801D0C00 = 19;
 
 /* func_801D0EA0 */
 MATCH void Menu_DispatchScreen(void) {
-    SYS_DISPATCH_BYTE(g_MenuScreenStepHandlers, g_MenuStep.step);
+    SYS_DISPATCH_BYTE_CELL(g_MenuScreenStepHandlers, g_MenuStep.step);
 }
 
 /* Globals the shop target's include chain does not reach; the etc/game/00 overlay owns them (src/engine/game/00/game_00.h). */
@@ -90,14 +90,14 @@ MATCH void Menu_ScreenStep1(void) {
 
 /* func_801D10E4 */
 MATCH void Shop_RunScreen(void) {
-    SYS_DISPATCH_BYTE(g_ShopScreenStepHandlers, g_MenuStep.sub_step);
+    SYS_DISPATCH_BYTE_CELL(g_ShopScreenStepHandlers, g_MenuStep.sub_step);
 }
 
 /* Step table dispatched by the shop state counter. */
 
 /* func_801D1120 */
 MATCH void Shop_RunOpen(void) {
-    SYS_DISPATCH_BYTE(g_ShopOpenStepHandlers, g_MenuStep.state);
+    SYS_DISPATCH_BYTE_CELL(g_ShopOpenStepHandlers, g_MenuStep.state);
 }
 
 /* func_801D115C */
@@ -143,7 +143,7 @@ MATCH void Shop_OpenWait(void) {
 
 /* func_801D12C0 */
 MATCH void Shop_RunCommandChoice(void) {
-    SYS_DISPATCH_BYTE(g_ShopCommandChoiceStepHandlers, g_MenuStep.state);
+    SYS_DISPATCH_BYTE_CELL(g_ShopCommandChoiceStepHandlers, g_MenuStep.state);
 }
 
 MATCH void func_801D12FC(void) {
@@ -185,7 +185,7 @@ MATCH void func_801D12FC(void) {
 
 /* func_801D14B0 */
 MATCH void Shop_RunBuy(void) {
-    SYS_DISPATCH_BYTE(g_ShopBuyStepHandlers, g_MenuStep.state);
+    SYS_DISPATCH_BYTE_CELL(g_ShopBuyStepHandlers, g_MenuStep.state);
 }
 
 /* func_801D14EC */
@@ -625,7 +625,7 @@ MATCH void Shop_BuyEquipMessage(void) {
 
 /* func_801D27EC */
 MATCH void Shop_RunSell(void) {
-    SYS_DISPATCH_BYTE(g_ShopSellStepHandlers, g_MenuStep.state);
+    SYS_DISPATCH_BYTE_CELL(g_ShopSellStepHandlers, g_MenuStep.state);
 }
 
 /* File-local declarations: shop panel configuration bytes and halfwords. */
@@ -909,7 +909,7 @@ MATCH void Shop_WaitClose(void) {
 
 /* func_801D3310 */
 MATCH void Master_PickQuitter(void) {
-    SYS_DISPATCH_BYTE(g_ShopSellOnlyStepHandlers, g_MenuStep.sub_step);
+    SYS_DISPATCH_BYTE_CELL(g_ShopSellOnlyStepHandlers, g_MenuStep.sub_step);
 }
 
 /* func_801D334C */
@@ -974,7 +974,7 @@ MATCH void Shop_SellOnlySlideIn(void) {
 
 /* func_801D34F0 */
 MATCH void Shop_RunSellOnlySell(void) {
-    SYS_DISPATCH_BYTE(g_ShopSellOnlySellStepHandlers, g_MenuStep.state);
+    SYS_DISPATCH_BYTE_CELL(g_ShopSellOnlySellStepHandlers, g_MenuStep.state);
 }
 
 /* func_801D352C */

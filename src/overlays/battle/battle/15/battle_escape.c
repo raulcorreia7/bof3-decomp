@@ -5,7 +5,7 @@ static u8 Battle_CalcEscapeChance(s32 diff);
 
 /* func_8009B274 */
 MATCH void Battle_RunEscapeCommand(void) {
-    g_BattleEscapeCommandStepHandlers[g_Battle.ui_step]();
+    CALL_GUEST(g_BattleEscapeCommandStepHandlers[g_Battle.ui_step])();
 }
 
 /* Non-volatile alias for the battler count at 0x801462F0, read as the player
@@ -64,7 +64,7 @@ MATCH static void Battle_TryEscape(void) {
 }
 
 MATCH static void func_8009B44C(void) {
-    D_800B44D4[g_Battle.ui_mode]();
+    CALL_GUEST(D_800B44D4[g_Battle.ui_mode])();
 }
 
 /* Seeds the battle work rows for the next phase: resets the scratch markers, folds the speed table into the
@@ -204,7 +204,7 @@ MATCH static void Battle_FailEscape(void) {
 }
 
 MATCH static void func_8009B964(void) {
-    g_BattleEscapeScrollModeHandlers[g_Battle.ui_mode]();
+    CALL_GUEST(g_BattleEscapeScrollModeHandlers[g_Battle.ui_mode])();
 }
 
 /* func_8009B9A0 */
@@ -283,12 +283,15 @@ BattleScrollDelta g_BattleScrollDeltas[4] = {
     {0,  4 }
 };
 /* D_800B44C8 */
-Callback g_BattleEscapeCommandStepHandlers[3] = {Battle_TryEscape, func_8009B44C, func_8009B964};
-Callback D_800B44D4[4] = {Battle_StartEscapeScroll, Battle_ScrollEscapeOut, Battle_ScrollEscapeBack, Battle_FailEscape};
+GuestCallback g_BattleEscapeCommandStepHandlers[3] = {GUEST_CELL(Battle_TryEscape), GUEST_CELL(func_8009B44C),
+                                                      GUEST_CELL(func_8009B964)};
+GuestCallback D_800B44D4[4] = {GUEST_CELL(Battle_StartEscapeScroll), GUEST_CELL(Battle_ScrollEscapeOut),
+                               GUEST_CELL(Battle_ScrollEscapeBack), GUEST_CELL(Battle_FailEscape)};
 /* D_800B44E4 */
-Callback g_BattleEscapeScrollModeHandlers[3] = {Battle_StartEscapeScroll, Battle_SucceedEscape, Battle_EndEscape};
+GuestCallback g_BattleEscapeScrollModeHandlers[3] = {GUEST_CELL(Battle_StartEscapeScroll),
+                                                     GUEST_CELL(Battle_SucceedEscape), GUEST_CELL(Battle_EndEscape)};
 /* D_800B44F0 */
-u8       g_BattleEscapeThresholds[8]         = {
+u8            g_BattleEscapeThresholds[8]         = {
     0x20, 0x24, 0x28, 0x2C, 0x30, 0x34, 0x00, 0x00,
 };
 /* D_800B44F8 */

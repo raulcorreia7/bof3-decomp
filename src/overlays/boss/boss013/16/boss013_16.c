@@ -32,7 +32,7 @@ MATCH void Boss_InitBalioScript(void) {
 
 /* func_800C18FC */
 MATCH void Boss_RunBalioScript(s32 mode) {
-    g_BossBalioScriptHandlers[(u8)mode]();
+    CALL_GUEST(g_BossBalioScriptHandlers[(u8)mode])();
 }
 
 /* func_800C1934 */
@@ -77,7 +77,7 @@ MATCH void Boss_DoNothing(void) {
 
 /* func_800C1A34 */
 MATCH static void Boss_RunSunderMode(void) {
-    SYS_DISPATCH_TASK(g_BossSunderModeHandlers, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_BossSunderModeHandlers, mode, g_Self);
 }
 
 /* func_800C1A78 */
@@ -98,7 +98,7 @@ MATCH static void Boss_InitSunderScript(void) {
 
 /* func_800C1B14 */
 MATCH static void Boss_RunSunderScript(s32 mode) {
-    g_BossSunderScriptHandlers[(u8)mode]();
+    CALL_GUEST(g_BossSunderScriptHandlers[(u8)mode])();
 }
 
 /* func_800C1B4C */
@@ -156,7 +156,7 @@ MATCH static void Boss_DoNothing_800C1CBC(void) {
 
 /* func_800C1CC4 */
 MATCH static void Boss_RunNinaMode(void) {
-    SYS_DISPATCH_TASK(g_BossNinaModeHandlers, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_BossNinaModeHandlers, mode, g_Self);
 }
 
 /* func_800C1D08 */
@@ -173,7 +173,7 @@ MATCH static void Boss_InitNinaScript(void) {
 
 /* func_800C1D58 */
 MATCH static void Boss_RunNinaFleeStep(void) {
-    SYS_DISPATCH_TASK(g_BossNinaFleeStepHandlers, step, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_BossNinaFleeStepHandlers, step, g_Self);
 }
 
 /* func_800C1D9C */
@@ -200,7 +200,7 @@ MATCH static void Boss_MoveNinaFlee(void) {
 
 /* func_800C1E58 */
 MATCH static void Boss_RunNinaScript(s32 mode) {
-    g_BossNinaScriptHandlers[(u8)mode]();
+    CALL_GUEST(g_BossNinaScriptHandlers[(u8)mode])();
 }
 
 /* func_800C1E90 */
@@ -400,34 +400,44 @@ u16 g_BossSunderSoundIds[4] = {0x0600, 0x0600, 0x0603, 0xFFFF};
 u16 g_BossNinaSoundIds[4] = {0x0601, 0x0601, 0x0400, 0xFFFF};
 
 /* D_800C2620 */
-Callback g_BossModeHandlers[12] = {Boss_InitBalioScript,      Battle_EnemyDoNothing,       Battle_EnemyRequestStance,
-                                   Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
-                                   Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,      Battle_EnemyUpdateAction,
-                                   Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
+GuestCallback g_BossModeHandlers[12] = {GUEST_CELL(Boss_InitBalioScript),        GUEST_CELL(Battle_EnemyDoNothing),
+                                        GUEST_CELL(Battle_EnemyRequestStance),   GUEST_CELL(Battle_EnemyUpdateIdle),
+                                        GUEST_CELL(Battle_EnemyModeStartAction), GUEST_CELL(Battle_EnemyUpdateStrike),
+                                        GUEST_CELL(Battle_EnemyUpdateHit),       GUEST_CELL(Battle_EnemyUpdateCast),
+                                        GUEST_CELL(Battle_EnemyUpdateAction),    GUEST_CELL(Battle_EnemyRunEscapeStep),
+                                        GUEST_CELL(Battle_EnemyDoNothing),       GUEST_CELL(func_801E5288)};
 
 /* D_800C2650 */
-Callback g_BossBalioScriptHandlers[3] = {Boss_SpeakBalioLines, Boss_KeepBalioAlive, Boss_DoNothing};
+GuestCallback g_BossBalioScriptHandlers[3] = {GUEST_CELL(Boss_SpeakBalioLines), GUEST_CELL(Boss_KeepBalioAlive),
+                                              GUEST_CELL(Boss_DoNothing)};
 
 /* D_800C265C */
-Callback g_BossSunderModeHandlers[12] = {
-    Boss_InitSunderScript,       Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
-    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
-    Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     func_801E5288};
+GuestCallback g_BossSunderModeHandlers[12] = {
+    GUEST_CELL(Boss_InitSunderScript),       GUEST_CELL(Battle_EnemyDoNothing),
+    GUEST_CELL(Battle_EnemyRequestStance),   GUEST_CELL(Battle_EnemyUpdateIdle),
+    GUEST_CELL(Battle_EnemyModeStartAction), GUEST_CELL(Battle_EnemyUpdateStrike),
+    GUEST_CELL(Battle_EnemyUpdateHit),       GUEST_CELL(Battle_EnemyUpdateCast),
+    GUEST_CELL(Battle_EnemyUpdateAction),    GUEST_CELL(Battle_EnemyRunEscapeStep),
+    GUEST_CELL(Battle_EnemyDoNothing),       GUEST_CELL(func_801E5288)};
 
 /* D_800C268C */
-Callback g_BossSunderScriptHandlers[3] = {Boss_SpeakSunderLines, Boss_ClampSunderHP, Boss_DoNothing_800C1CBC};
+GuestCallback g_BossSunderScriptHandlers[3] = {GUEST_CELL(Boss_SpeakSunderLines), GUEST_CELL(Boss_ClampSunderHP),
+                                               GUEST_CELL(Boss_DoNothing_800C1CBC)};
 
 /* D_800C2698 */
-Callback g_BossNinaModeHandlers[12] = {Boss_InitNinaScript,    Battle_EnemyDoNothing,       Battle_EnemyRequestStance,
-                                       Battle_EnemyUpdateIdle, Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
-                                       Battle_EnemyUpdateHit,  Battle_EnemyUpdateCast,      Battle_EnemyUpdateAction,
-                                       Boss_RunNinaFleeStep,   Battle_EnemyDoNothing,       func_801E5288};
+GuestCallback g_BossNinaModeHandlers[12] = {
+    GUEST_CELL(Boss_InitNinaScript),    GUEST_CELL(Battle_EnemyDoNothing),       GUEST_CELL(Battle_EnemyRequestStance),
+    GUEST_CELL(Battle_EnemyUpdateIdle), GUEST_CELL(Battle_EnemyModeStartAction), GUEST_CELL(Battle_EnemyUpdateStrike),
+    GUEST_CELL(Battle_EnemyUpdateHit),  GUEST_CELL(Battle_EnemyUpdateCast),      GUEST_CELL(Battle_EnemyUpdateAction),
+    GUEST_CELL(Boss_RunNinaFleeStep),   GUEST_CELL(Battle_EnemyDoNothing),       GUEST_CELL(func_801E5288)};
 
 /* D_800C26C8 */
-Callback g_BossNinaFleeStepHandlers[3] = {Boss_StartNinaFlee, Boss_MoveNinaFlee, Battle_EnemyEndEscape};
+GuestCallback g_BossNinaFleeStepHandlers[3] = {GUEST_CELL(Boss_StartNinaFlee), GUEST_CELL(Boss_MoveNinaFlee),
+                                               GUEST_CELL(Battle_EnemyEndEscape)};
 
 /* D_800C26D4 */
-Callback g_BossNinaScriptHandlers[3] = {Boss_UpdateNinaTurn, Boss_RevealNinaSprite, Boss_DoNothing_800C2004};
+GuestCallback g_BossNinaScriptHandlers[3] = {GUEST_CELL(Boss_UpdateNinaTurn), GUEST_CELL(Boss_RevealNinaSprite),
+                                             GUEST_CELL(Boss_DoNothing_800C2004)};
 
 /* D_800C26E0 */
 u8 g_BossNinaEscapeTurns = 0x00;

@@ -3,7 +3,7 @@
 
 /* func_801F2C80 */
 MATCH static void Area_DesertCampTintUpdate(void) {
-    SYS_DISPATCH_BYTE(g_AreaDesertCampTintModeHandlers, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(g_AreaDesertCampTintModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F2CC4 */
@@ -115,7 +115,7 @@ MATCH static void func_801F3130(void) {
 
 /* func_801F31A0 */
 MATCH void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(D_801F41DC, SELF(Actor)->vars[1]);
+    SYS_DISPATCH_BYTE_CELL(D_801F41DC, SELF(Actor)->vars[1]);
 }
 
 MATCH void func_801F31E4(void) {
@@ -404,8 +404,9 @@ MATCH void func_801F3BE0(void) {
 }
 
 /* D_801F3C54 */
-Callback g_AreaDesertCampTintModeHandlers[4] = {Area_DesertCampTintStart, Area_DesertCampTintBrighten,
-                                                Area_DesertCampTintWaitMessage, Area_DrawScreenTintOp};
+GuestCallback g_AreaDesertCampTintModeHandlers[4] = {
+    GUEST_CELL(Area_DesertCampTintStart), GUEST_CELL(Area_DesertCampTintBrighten),
+    GUEST_CELL(Area_DesertCampTintWaitMessage), GUEST_CELL(Area_DrawScreenTintOp)};
 
 u8 g_AreaExits[24] = {30, 19, 191, 0, 0, 73, 0, 16, 0, 2, 1, 0, 72, 17, 191, 0, 128, 30, 0, 20, 0, 3, 5, 0};
 
@@ -525,15 +526,15 @@ u8 g_AreaSetupChain6[16] = {249, 14, 241, 2, 10, 208, 0, 0, 103, 253, 208, 0, 0,
 u8* g_AreaSetupLists[7] = {g_AreaSetupChain0, g_AreaSetupChain1, g_AreaSetupChain2, g_AreaSetupChain3,
                            g_AreaSetupChain4, g_AreaSetupChain5, g_AreaSetupChain6};
 
-Callback g_AreaSteps[9] = {Area_AnswerSelectMessage,
-                           Area_SceneResumeAfterMessage,
-                           Area_AnswerPickRecordPair,
-                           Area_AnswerSelectMessage_801F2FEC,
-                           Area_RunSelectEventStep,
-                           Area_AnswerBreakCamp,
-                           Area_CloseTalk,
-                           func_801F3130,
-                           Area_RunSubStep};
+GuestCallback g_AreaSteps[9] = {GUEST_CELL(Area_AnswerSelectMessage),
+                                GUEST_CELL(Area_SceneResumeAfterMessage),
+                                GUEST_CELL(Area_AnswerPickRecordPair),
+                                GUEST_CELL(Area_AnswerSelectMessage_801F2FEC),
+                                GUEST_CELL(Area_RunSelectEventStep),
+                                GUEST_CELL(Area_AnswerBreakCamp),
+                                GUEST_CELL(Area_CloseTalk),
+                                GUEST_CELL(func_801F3130),
+                                GUEST_CELL(Area_RunSubStep)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,
@@ -558,7 +559,7 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
 
 u8 D_801F41D0[12] = {8, 0, 1, 0, 4, 0, 5, 0, 7, 0, 9, 0};
 
-Callback D_801F41DC[3] = {func_801F31E4, func_801F3278, func_801F3320};
+GuestCallback D_801F41DC[3] = {GUEST_CELL(func_801F31E4), GUEST_CELL(func_801F3278), GUEST_CELL(func_801F3320)};
 
 u8 D_801F41E8[496] = {
     1,   9,   14,  22,  27,  33,  38,  42,  47,  3,   10,  16,  23,  29,  34,  39,  43,  48,  4,   12,  17,  25,  30,

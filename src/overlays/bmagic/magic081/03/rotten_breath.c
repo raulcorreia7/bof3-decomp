@@ -308,7 +308,8 @@ static const BMagicRottenBreathStepHandlers s_BMagicRottenBreathMoteStepHandlers
 };
 
 /* D_801EFA84 */
-Callback g_BMagicEffectModeHandlers[2] = {BMagic_RottenBreathCloudUpdate, BMagic_RottenBreathAimRun};
+GuestCallback g_BMagicEffectModeHandlers[2] = {GUEST_CELL(BMagic_RottenBreathCloudUpdate),
+                                               GUEST_CELL(BMagic_RottenBreathAimRun)};
 
 /* D_801EFA8C */
 BattleEffect g_BMagicRottenBreathEffects[48] = {0};

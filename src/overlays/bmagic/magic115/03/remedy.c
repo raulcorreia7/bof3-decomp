@@ -1,8 +1,8 @@
 /* magic115: one source file; the bytes show no boundary inside this image. */
 #include "magic115_03.h"
 
-static Callback s_BMagicRemedyOrbitHandlers[];
-static Callback s_BMagicRemedyMoteHandlers[];
+static GuestCallback s_BMagicRemedyOrbitHandlers[];
+static GuestCallback s_BMagicRemedyMoteHandlers[];
 
 #include "overlays/bmagic/shared/BMagic_UpdateStepHandlers.inc.c"
 
@@ -212,11 +212,13 @@ MATCH static void Effect_TickDownAndClear_801EF888(void) {
 }
 
 /* D_801EF8BC */
-Callback g_BMagicEffectModeHandlers[1] = {BMagic_RemedyOrbitUpdate};
+GuestCallback g_BMagicEffectModeHandlers[1] = {GUEST_CELL(BMagic_RemedyOrbitUpdate)};
 
 /* D_801EF8C0 */
-static Callback s_BMagicRemedyOrbitHandlers[4] = {BMagic_RemedyMoteUpdate, BMagic_RemedyOrbitStart, BMagic_RemedyOrbit,
-                                                  BMagic_RemedyOrbitFade};
+static GuestCallback s_BMagicRemedyOrbitHandlers[4] = {
+    GUEST_CELL(BMagic_RemedyMoteUpdate), GUEST_CELL(BMagic_RemedyOrbitStart), GUEST_CELL(BMagic_RemedyOrbit),
+    GUEST_CELL(BMagic_RemedyOrbitFade)};
 /* D_801EF8D0 */
-static Callback s_BMagicRemedyMoteHandlers[5] = {Effect_TickDownAndClear, BMagic_RemedyMoteStart, BMagic_RemedyMoteTick,
-                                                 BMagic_RemedyMoteDim, Effect_TickDownAndClear_801EF888};
+static GuestCallback s_BMagicRemedyMoteHandlers[5] = {
+    GUEST_CELL(Effect_TickDownAndClear), GUEST_CELL(BMagic_RemedyMoteStart), GUEST_CELL(BMagic_RemedyMoteTick),
+    GUEST_CELL(BMagic_RemedyMoteDim), GUEST_CELL(Effect_TickDownAndClear_801EF888)};

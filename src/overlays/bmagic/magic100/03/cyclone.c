@@ -1,7 +1,7 @@
 /* magic100: one source file; the bytes show no boundary inside this image. */
 #include "magic100_03.h"
 
-static Callback s_BMagicCycloneFunnelTaskStepHandlers[];
+static GuestCallback s_BMagicCycloneFunnelTaskStepHandlers[];
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
@@ -65,7 +65,7 @@ static void BMagic_CycloneFunnelDrawGround(void);
 
 /* func_801EEE9C */
 MATCH static void BMagic_CycloneFunnelTask(void) {
-    SYS_DISPATCH_BYTE(s_BMagicCycloneFunnelTaskStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(s_BMagicCycloneFunnelTaskStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         BMagic_CycloneUpperMatrix();
         BMagic_CycloneFunnelDraw();
@@ -333,8 +333,9 @@ MATCH static void BMagic_CycloneFunnelDrawGround(void) {
 }
 
 /* D_801EFDCC */
-Callback g_BMagicEffectModeHandlers[1] = {BMagic_CycloneFunnelTask};
+GuestCallback g_BMagicEffectModeHandlers[1] = {GUEST_CELL(BMagic_CycloneFunnelTask)};
 
 /* D_801EFDD0 */
-static Callback s_BMagicCycloneFunnelTaskStepHandlers[4] = {BMagic_CycloneFunnelWait, BMagic_CycloneFunnelApproach,
-                                                            BMagic_CycloneFunnelOrbit, BMagic_CycloneFunnelRise};
+static GuestCallback s_BMagicCycloneFunnelTaskStepHandlers[4] = {
+    GUEST_CELL(BMagic_CycloneFunnelWait), GUEST_CELL(BMagic_CycloneFunnelApproach),
+    GUEST_CELL(BMagic_CycloneFunnelOrbit), GUEST_CELL(BMagic_CycloneFunnelRise)};

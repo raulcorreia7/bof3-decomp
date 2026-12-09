@@ -13,18 +13,18 @@ extern WorldMapPoint      D_801F4D90[];
 extern u16                D_801F4E90[5][16];
 extern FishingLocationRow D_801F4F30[2];
 extern u8                 D_801F4F3C[]; /* the "Manillo" text at +0x10 */
-extern Callback           g_AreaCellTypeStepHandlers[5];
+extern GuestCallback      g_AreaCellTypeStepHandlers[5];
 /* D_801F4F5C */
-extern Callback           g_AreaModeHandlers[2];
+extern GuestCallback      g_AreaModeHandlers[2];
 /* D_801F4F74 */
-extern Callback           g_AreaStepHandlers[4];
-extern Callback           g_AreaSubStepHandlers[4];
+extern GuestCallback      g_AreaStepHandlers[4];
+extern GuestCallback      g_AreaSubStepHandlers[4];
 extern u8                 D_801F4F84[112]; /* one four-byte sprite cell per id: w, h, u0, v0 */
 #define AREA_HUD_SPRITE_CELLS D_801F4F84
 extern WorldMapMarker D_801F4FDC[6];
 #define AREA_HUD_MASK_TABLE D_801F4FDC
-extern Callback g_AreaFlockModeHandlers[3];
-extern Callback g_AreaMode2ModeHandlers[2];
+extern GuestCallback g_AreaFlockModeHandlers[3];
+extern GuestCallback g_AreaMode2ModeHandlers[2];
 
 /* func_801F35BC */
 void Area_Update(void);

@@ -55,7 +55,7 @@ static void Scene_EffectRowStart(u8* effect);
 
 /* func_801F6F48 */
 MATCH void Scene_StepAreaTint(void) {
-    SYS_DISPATCH_TASK(g_SceneAreaTintSteps, step, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_SceneAreaTintSteps, step, g_Self);
 }
 
 /* func_801F6F8C */
@@ -78,7 +78,7 @@ MATCH void Scene_FadeAreaTint(void) {
 
 /* func_801F700C */
 MATCH void Scene_UpdateActorStep_801F700C(void) {
-    SYS_DISPATCH_TASK(g_SceneDropTrailSteps, step, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_SceneDropTrailSteps, step, g_Self);
 }
 
 /* func_801F7050 */
@@ -157,7 +157,7 @@ MATCH void Scene_ClearActor(void) {
 
 /* func_801F73C4 */
 MATCH void Scene_UpdateActorStep_801F73C4(void) {
-    SYS_DISPATCH_TASK(g_SceneStreakSteps, step, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_SceneStreakSteps, step, g_Self);
 }
 
 /* func_801F7408 */
@@ -207,7 +207,7 @@ MATCH void Scene_EffectEmitterEnd(void) {
 
 /* func_801F75F4 */
 MATCH void Scene_UpdateActorStep_801F75F4(void) {
-    SYS_DISPATCH_TASK(g_SceneColumnSteps, step, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_SceneColumnSteps, step, g_Self);
 }
 
 /* func_801F7638 */
@@ -266,7 +266,7 @@ MATCH void Scene_BurstColumnLift(void) {
 
 /* func_801F786C */
 MATCH void Scene_UpdateActorStep_801F786C(void) {
-    SYS_DISPATCH_TASK(g_SceneRightRingSteps, step, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_SceneRightRingSteps, step, g_Self);
 }
 
 /* func_801F78B0 */
@@ -295,7 +295,7 @@ MATCH void Scene_TurnBurstRight(void) {
 
 /* func_801F79EC */
 MATCH void Scene_UpdateActorStep_801F79EC(void) {
-    SYS_DISPATCH_TASK(g_SceneRingSparkSteps, step, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_SceneRingSparkSteps, step, g_Self);
 }
 
 /* func_801F7A30 */
@@ -337,7 +337,7 @@ MATCH void Scene_RunSparksThenClear(void) {
 
 /* func_801F7B9C */
 MATCH void Scene_UpdateActorStep_801F7B9C(void) {
-    SYS_DISPATCH_TASK(g_SceneLeftRingSteps, step, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_SceneLeftRingSteps, step, g_Self);
 }
 
 /* func_801F7BE0 */
@@ -370,7 +370,7 @@ MATCH void Scene_TurnBurstLeft(void) {
 
 /* func_801F7D28 */
 MATCH void Scene_UpdateActorStep_801F7D28(void) {
-    SYS_DISPATCH_TASK(g_SceneSphereSteps, step, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_SceneSphereSteps, step, g_Self);
 }
 
 /* func_801F7D6C */
@@ -392,7 +392,7 @@ MATCH void Scene_StepLightSphere(void) {
 
 /* func_801F7E24 */
 MATCH void Scene_UpdateActorStep_801F7E24(void) {
-    SYS_DISPATCH_TASK(g_SceneGlideTrailSteps, step, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_SceneGlideTrailSteps, step, g_Self);
 }
 
 /* func_801F7E68 */
@@ -1152,7 +1152,7 @@ MATCH void Scene_ModeEnterArea(void) {
 
 /* func_801FAA2C */
 MATCH void Scene_ModeRun(void) {
-    SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.step);
+    SYS_DISPATCH_BYTE_CELL(g_SceneStateHandlers, g_ScenarioState.step);
 }
 
 /* func_801FAA68 */
@@ -1410,4 +1410,5 @@ MATCH void Scene_RunDolphinBattle(void) {
 }
 
 /* D_801FDE10 */
-Callback g_SceneFrameHandlers[3] = {Scene_InitAngelChapter, Scene_ModeEnterArea, Scene_ModeRun};
+GuestCallback g_SceneFrameHandlers[3] = {GUEST_CELL(Scene_InitAngelChapter), GUEST_CELL(Scene_ModeEnterArea),
+                                         GUEST_CELL(Scene_ModeRun)};

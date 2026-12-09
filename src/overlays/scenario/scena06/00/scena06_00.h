@@ -12,15 +12,15 @@
 void Scene_InitBeydStats(void);
 
 /* D_801FE3BC */
-extern u8                    g_PartySlotSelection[];
-extern ScenarioHandlers      g_Scenario06Handlers;
+extern u8                g_PartySlotSelection[];
+extern ScenarioHandlers  g_Scenario06Handlers;
 /* D_801FE3D8 */
-extern Callback              g_SceneRhapalaModes[];
+extern GuestCallback     g_SceneRhapalaModes[];
 /* D_801FE42C */
 /* D_801FE464 */
-extern u8                    g_SceneBeydStats[8];
+extern u8                g_SceneBeydStats[8];
 /* D_801FE46C */
-extern ActorMovementCallback g_SceneJumpCallbacks[];
+extern ActorMovementCell g_SceneJumpCallbacks[];
 
 /* D_801FE478 */
 extern u8 g_SceneRhapalaCells[];
@@ -100,8 +100,8 @@ void Scene_ModeRun(void);
 s8   Scene_StepJumpMove(void* entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, u8 flags);
 
 /* D_801FE49C */
-extern Callback g_Scenario06RunHandlers[];
+extern GuestCallback g_Scenario06RunHandlers[];
 /* D_801FE4C4 */
-extern Callback g_Scenario06DispatchHandlers[];
+extern GuestCallback g_Scenario06DispatchHandlers[];
 
 #endif

@@ -14,6 +14,7 @@ Effect_MarkDamagedOnZeroTick = { addr = 0x801EEE60, type = "func", source = "Whe
 BMagic_DispatchEffectMode = { addr = 0x801EEEC0, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic125." }
 BMagic_DivineBreathBeamUpdate = { addr = 0x801EEF04, type = "func", source = "Runs the beam's step handler and flickers its tint on even frames in magic125 (Divine Breath)." }
 BMagic_DivineBreathBeamPlace = { addr = 0x801EEFF8, type = "func", source = "After its delay puts the beam at the effect battler in magic125 (Divine Breath)." }
+Effect_Rise = { addr = 0x801EF0F8, type = "func" }
 Effect_RiseUntilTimerZero = { addr = 0x801EF148, type = "func", source = "Raises the effect by 0x20 per frame and counts byte 0x09 down; at zero decrements the battler's byte 0x0B and clears the actor." }
 Effect_SetActorMatrix = { addr = 0x801EF1A8, type = "func", source = "Sets the actor's GTE matrix from its coordinates and half its vertical span, times the camera in magic125 (DivineBreath)." }
 BMagic_DivineBreathBeamDrawDisc = { addr = 0x801EF258, type = "func", source = "DivineBreath effect routine: beam draw disc. Role read from the body, with the port's routine at the same address as evidence." }

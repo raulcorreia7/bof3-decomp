@@ -8,7 +8,7 @@
 
 FAKE_ALIAS_DECL(s16 D_801492DA);
 /* D_801FAEC0 */
-extern Callback g_SceneEntityTypeHandlers[];
+extern GuestCallback g_SceneEntityTypeHandlers[];
 /* D_801FAF24 */
 
 /* D_801FAECC */
@@ -65,10 +65,10 @@ void Scene_RemovePeco(void);
 void Scene_RemoveMomo(void);
 void Scene_RemoveAdultNina(void);
 
-void            Scene_JoinMomoWithGarr(void);
+void                 Scene_JoinMomoWithGarr(void);
 /* D_801FAF60 */
-extern Callback g_Scenario11RunHandlers[];
+extern GuestCallback g_Scenario11RunHandlers[];
 /* D_801FAF84 */
-extern Callback g_Scenario11DispatchHandlers[];
+extern GuestCallback g_Scenario11DispatchHandlers[];
 
 #endif

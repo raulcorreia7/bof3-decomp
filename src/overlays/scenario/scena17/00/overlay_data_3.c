@@ -1,7 +1,7 @@
 #include "scena17_00.h"
 
 /* D_801F97D8 */
-SceneActorCallback g_SceneActorDispatch[1] ALIGNED(4) = {(SceneActorCallback)(void (*)(void))Scene_CheckNever};
+SceneActorCell g_SceneActorDispatch[1] ALIGNED(4) = {GUEST_CELL_AS(SceneActorCallback, Scene_CheckNever)};
 /* D_801F97DC */
 u8  g_EndingGlyphWidth[64] ALIGNED(4) = {0x0C, 0x0B, 0x0C, 0x0D, 0x0B, 0x0B, 0x0D, 0x0C, 0x08, 0x0A, 0x0C, 0x0B, 0x0E,
                                          0x0C, 0x0C, 0x0A, 0x0C, 0x0B, 0x0A, 0x0B, 0x0C, 0x0D, 0x10, 0x0B, 0x0C, 0x0C,

@@ -1,9 +1,9 @@
 /* magic144: code that recurs in other battle magic overlays. */
 #include "magic144_03.h"
 
-static Callback s_BMagicWallOfFireSlotModeHandlers[];
-static Callback s_BMagicWallOfFireFlameStepHandlers[];
-static Callback s_BMagicWallOfFireGlowStepHandlers[];
+static GuestCallback s_BMagicWallOfFireSlotModeHandlers[];
+static GuestCallback s_BMagicWallOfFireFlameStepHandlers[];
+static GuestCallback s_BMagicWallOfFireGlowStepHandlers[];
 
 static void Effect_DrawFlameColumn(void);
 static void BMagic_WallOfFireDrawGlow(void);
@@ -51,7 +51,7 @@ MATCH void BMagic_WallOfFireDrawShadow(void) {
 
 /* func_801EF510 */
 MATCH void BMagic_WallOfFireSlotUpdate(void) {
-    SYS_DISPATCH_TASK(s_BMagicWallOfFireSlotModeHandlers, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(s_BMagicWallOfFireSlotModeHandlers, mode, g_Self);
 }
 
 /* func_801EF554 */
@@ -77,7 +77,7 @@ MATCH static void BMagic_WallOfFireGlowUpdate(void) {
     u16          x;
     u16          y;
 
-    SYS_DISPATCH_BYTE(s_BMagicWallOfFireGlowStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(s_BMagicWallOfFireGlowStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Battle_ProjectRange();
         work = SELF(PartyMember);
@@ -136,19 +136,23 @@ MATCH static void BMagic_WallOfFireDrawGlow(void) {
 /* func_801F046C */
 
 /* D_801F04D4 */
-Callback g_BMagicWallOfFireTargetStepHandlers[4] = {BMagic_WallOfFireTargetSpawn, BMagic_WallOfFireTargetHit,
-                                                    Effect_StepOnOwnTickFlag, BMagic_WallOfFireTargetEnd};
+GuestCallback g_BMagicWallOfFireTargetStepHandlers[4] = {
+    GUEST_CELL(BMagic_WallOfFireTargetSpawn), GUEST_CELL(BMagic_WallOfFireTargetHit),
+    GUEST_CELL(Effect_StepOnOwnTickFlag), GUEST_CELL(BMagic_WallOfFireTargetEnd)};
 
 /* D_801F04E4 */
-static Callback s_BMagicWallOfFireSlotModeHandlers[2] = {BMagic_WallOfFireFlameUpdate, BMagic_WallOfFireGlowUpdate};
+static GuestCallback s_BMagicWallOfFireSlotModeHandlers[2] = {GUEST_CELL(BMagic_WallOfFireFlameUpdate),
+                                                              GUEST_CELL(BMagic_WallOfFireGlowUpdate)};
 
 /* D_801F04EC */
-static Callback s_BMagicWallOfFireFlameStepHandlers[4] = {Effect_StartAtTarget, BMagic_WallOfFireFlameGrow,
-                                                          Effect_FlameColumnRise, Effect_CountDownByTwoEndAtOne};
+static GuestCallback s_BMagicWallOfFireFlameStepHandlers[4] = {
+    GUEST_CELL(Effect_StartAtTarget), GUEST_CELL(BMagic_WallOfFireFlameGrow), GUEST_CELL(Effect_FlameColumnRise),
+    GUEST_CELL(Effect_CountDownByTwoEndAtOne)};
 
 /* D_801F04FC */
-static Callback s_BMagicWallOfFireGlowStepHandlers[4] = {Effect_AppearAtTarget, BMagic_WallOfFireGlowGrow,
-                                                         Effect_StepOnTickFlag, Effect_TickCounter};
+static GuestCallback s_BMagicWallOfFireGlowStepHandlers[4] = {
+    GUEST_CELL(Effect_AppearAtTarget), GUEST_CELL(BMagic_WallOfFireGlowGrow), GUEST_CELL(Effect_StepOnTickFlag),
+    GUEST_CELL(Effect_TickCounter)};
 
 /* D_801F050C */
 BattleEffect g_BMagicWallOfFireEffects[48] = {0};

@@ -348,10 +348,11 @@ AreaDefRow g_AreaDefRows[1] = {
     {{14, 0, 1, 128}, g_AreaDefTarget0}
 };
 
-Callback g_AreaAreaScripts[2] = {func_801F2D48, func_801F2E74};
+GuestCallback g_AreaAreaScripts[2] = {GUEST_CELL(func_801F2D48), GUEST_CELL(func_801F2E74)};
 
-Callback g_AreaSteps[5] = {Area_AnswerMasterApprentice, Area_AnswerMasterSubStep3, Area_AnswerMasterSubStep5,
-                           Area_AnswerMasterFarewell, Area_AnswerMasterFarewell_801F2D04};
+GuestCallback g_AreaSteps[5] = {GUEST_CELL(Area_AnswerMasterApprentice), GUEST_CELL(Area_AnswerMasterSubStep3),
+                                GUEST_CELL(Area_AnswerMasterSubStep5), GUEST_CELL(Area_AnswerMasterFarewell),
+                                GUEST_CELL(Area_AnswerMasterFarewell_801F2D04)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

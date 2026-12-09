@@ -113,7 +113,7 @@ u8 g_AreaSetupChain2[24] = {241, 2, 15, 208, 0,   0, 27, 253, 240, 11,  8,   208
 
 u8* g_AreaSetupLists[3] = {g_AreaSetupChain0, g_AreaSetupChain1, g_AreaSetupChain2};
 
-Callback g_AreaAreaScripts[2] = {Area_SkipScriptUnlessGarr, Area_UnblockYraalRoad};
+GuestCallback g_AreaAreaScripts[2] = {GUEST_CELL(Area_SkipScriptUnlessGarr), GUEST_CELL(Area_UnblockYraalRoad)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

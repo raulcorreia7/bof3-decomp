@@ -115,8 +115,8 @@ void Scene_RemoveRyuAdult(void);
 void                    Scene_RunFrame(void);
 extern ScenarioHandlers g_Scenario09Handlers;
 /* D_801FE4F4 */
-extern Callback         g_Scenario09RunHandlers[];
+extern GuestCallback    g_Scenario09RunHandlers[];
 /* D_801FE52C */
-extern Callback         g_Scenario09DispatchHandlers[];
+extern GuestCallback    g_Scenario09DispatchHandlers[];
 
 #endif

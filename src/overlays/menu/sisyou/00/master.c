@@ -1,15 +1,15 @@
 /* The master menu steps: the offer, the farewell and the skill lessons. */
 #include "sisyou_00.h"
 
-static MasterSkill s_MenuMasterSkills[MASTER_COUNT][MASTER_SKILL_COUNT];
-static MasterStats s_MenuMasterStats[MASTER_COUNT];
-static s16         s_MenuMasterMessageIds[MASTER_MENU_MESSAGE_ID_COUNT];
-static Callback    g_MasterGreetingStepHandlers[MASTER_MENU_SUBSTEP_COUNT];
-static Callback    s_MasterOfferSubStepHandlers[SISYOU_SUB2_HANDLER_COUNT];
-static Callback    s_MasterEnrollSubStepHandlers[SISYOU_SUB3_HANDLER_COUNT];
-static Callback    s_MasterQuitSubStepHandlers[SISYOU_SUB4_HANDLER_COUNT];
-static Callback    s_MasterLessonSubStepHandlers[SISYOU_SUB5_HANDLER_COUNT];
-static u8          s_MenuMasterActorModes[MASTER_ACTOR_MODE_COUNT];
+static MasterSkill   s_MenuMasterSkills[MASTER_COUNT][MASTER_SKILL_COUNT];
+static MasterStats   s_MenuMasterStats[MASTER_COUNT];
+static s16           s_MenuMasterMessageIds[MASTER_MENU_MESSAGE_ID_COUNT];
+static GuestCallback g_MasterGreetingStepHandlers[MASTER_MENU_SUBSTEP_COUNT];
+static GuestCallback s_MasterOfferSubStepHandlers[SISYOU_SUB2_HANDLER_COUNT];
+static GuestCallback s_MasterEnrollSubStepHandlers[SISYOU_SUB3_HANDLER_COUNT];
+static GuestCallback s_MasterQuitSubStepHandlers[SISYOU_SUB4_HANDLER_COUNT];
+static GuestCallback s_MasterLessonSubStepHandlers[SISYOU_SUB5_HANDLER_COUNT];
+static u8            s_MenuMasterActorModes[MASTER_ACTOR_MODE_COUNT];
 
 /* Request the active master's panel message once, then latch the UI state. */
 static inline void Master_RunActivePanelMessage(u8* state) {
@@ -35,7 +35,7 @@ static inline void Master_RequestMasterMessage(u8* state, s32 offset) {
 
 /* func_801D25D8 */
 MATCH static void Menu_UpdateMaster(void) {
-    SYS_DISPATCH_BYTE(g_MasterMenuStepHandlers, g_MenuMasterStep);
+    SYS_DISPATCH_BYTE_CELL(g_MasterMenuStepHandlers, g_MenuMasterStep);
 }
 
 /* Panel-lock flag owned by the main executable. */
@@ -60,7 +60,7 @@ MATCH static void Master_Start(void) {
 
 /* func_801D2688 */
 MATCH static void Master_UpdateGreeting(void) {
-    SYS_DISPATCH_BYTE(g_MasterGreetingStepHandlers, g_MenuMasterSubStep);
+    SYS_DISPATCH_BYTE_CELL(g_MasterGreetingStepHandlers, g_MenuMasterSubStep);
 }
 
 /* Bit-array base owned by the main executable; only its address is taken. */
@@ -91,7 +91,7 @@ MATCH static void Master_GreetingEnd(void) {
 
 /* func_801D278C */
 MATCH static void Master_UpdateOffer(void) {
-    SYS_DISPATCH_BYTE(s_MasterOfferSubStepHandlers, g_MenuMasterSubStep);
+    SYS_DISPATCH_BYTE_CELL(s_MasterOfferSubStepHandlers, g_MenuMasterSubStep);
 }
 
 /* Panel-lock flag owned by the main executable. */
@@ -181,7 +181,7 @@ MATCH static void Master_StartFarewell(void) {
 
 /* func_801D2BE8 */
 MATCH static void Master_UpdateEnroll(void) {
-    SYS_DISPATCH_BYTE(s_MasterEnrollSubStepHandlers, g_MenuMasterSubStep);
+    SYS_DISPATCH_BYTE_CELL(s_MasterEnrollSubStepHandlers, g_MenuMasterSubStep);
 }
 
 /* func_801D2C24 */
@@ -278,7 +278,7 @@ MATCH static void Master_WaitEnrollMessage(void) {
 
 /* func_801D32D4 */
 MATCH static void Master_UpdateQuit(void) {
-    SYS_DISPATCH_BYTE(s_MasterQuitSubStepHandlers, g_MenuMasterSubStep);
+    SYS_DISPATCH_BYTE_CELL(s_MasterQuitSubStepHandlers, g_MenuMasterSubStep);
 }
 
 /* func_801D3310 */
@@ -364,7 +364,7 @@ MATCH static void Master_WaitQuitMessage(void) {
 
 /* func_801D3924 */
 MATCH static void Master_UpdateLesson(void) {
-    SYS_DISPATCH_BYTE(s_MasterLessonSubStepHandlers, g_MenuMasterSubStep);
+    SYS_DISPATCH_BYTE_CELL(s_MasterLessonSubStepHandlers, g_MenuMasterSubStep);
 }
 
 /* Panel-lock flag owned by the main executable. */
@@ -787,39 +787,42 @@ static s16 s_MenuMasterMessageIds[MASTER_MENU_MESSAGE_ID_COUNT] = {
 };
 
 /* Step and sub-step handlers. */
-Callback g_MasterMenuStepHandlers[MASTER_MENU_STEP_COUNT] = {
-    Master_Start,      Master_UpdateGreeting, Master_UpdateOffer,   Master_UpdateEnroll,
-    Master_UpdateQuit, Master_UpdateLesson,   Menu_ApplyMasterMode,
+GuestCallback g_MasterMenuStepHandlers[MASTER_MENU_STEP_COUNT] = {
+    GUEST_CELL(Master_Start),         GUEST_CELL(Master_UpdateGreeting), GUEST_CELL(Master_UpdateOffer),
+    GUEST_CELL(Master_UpdateEnroll),  GUEST_CELL(Master_UpdateQuit),     GUEST_CELL(Master_UpdateLesson),
+    GUEST_CELL(Menu_ApplyMasterMode),
 };
 
-static Callback g_MasterGreetingStepHandlers[MASTER_MENU_SUBSTEP_COUNT] = {
-    Master_GreetingStart,
-    Master_GreetingEnd,
+static GuestCallback g_MasterGreetingStepHandlers[MASTER_MENU_SUBSTEP_COUNT] = {
+    GUEST_CELL(Master_GreetingStart),
+    GUEST_CELL(Master_GreetingEnd),
 };
 
 /* D_801D4204 */
-static Callback s_MasterOfferSubStepHandlers[SISYOU_SUB2_HANDLER_COUNT] = {
-    Master_StartOffer,           Master_WaitOfferReply, Master_TestAllEnrolled,
-    Master_WaitAllEnrolledReply, Master_TestPupils,     Master_StartFarewell,
+static GuestCallback s_MasterOfferSubStepHandlers[SISYOU_SUB2_HANDLER_COUNT] = {
+    GUEST_CELL(Master_StartOffer),           GUEST_CELL(Master_WaitOfferReply), GUEST_CELL(Master_TestAllEnrolled),
+    GUEST_CELL(Master_WaitAllEnrolledReply), GUEST_CELL(Master_TestPupils),     GUEST_CELL(Master_StartFarewell),
 };
 
 /* D_801D421C */
-static Callback s_MasterEnrollSubStepHandlers[SISYOU_SUB3_HANDLER_COUNT] = {
-    Master_PartyListOpen, Master_PartyListSlideIn, Master_PickApprentice, Master_ConfirmEnroll,     func_801D12FC,
-    Master_Enroll,        Master_WaitEnrollReply,  Master_NextEnroll,     Master_WaitEnrollMessage,
+static GuestCallback s_MasterEnrollSubStepHandlers[SISYOU_SUB3_HANDLER_COUNT] = {
+    GUEST_CELL(Master_PartyListOpen),   GUEST_CELL(Master_PartyListSlideIn), GUEST_CELL(Master_PickApprentice),
+    GUEST_CELL(Master_ConfirmEnroll),   GUEST_CELL(func_801D12FC),           GUEST_CELL(Master_Enroll),
+    GUEST_CELL(Master_WaitEnrollReply), GUEST_CELL(Master_NextEnroll),       GUEST_CELL(Master_WaitEnrollMessage),
 };
 
 /* D_801D4240 */
-static Callback s_MasterQuitSubStepHandlers[SISYOU_SUB4_HANDLER_COUNT] = {
-    Master_PartyListOpen, Master_PartyListSlideIn, Master_PickQuitter, Master_ConfirmQuit,     func_801D12FC,
-    Master_Quit,          Master_WaitQuitReply,    Master_NextQuit,    Master_WaitQuitMessage,
+static GuestCallback s_MasterQuitSubStepHandlers[SISYOU_SUB4_HANDLER_COUNT] = {
+    GUEST_CELL(Master_PartyListOpen), GUEST_CELL(Master_PartyListSlideIn), GUEST_CELL(Master_PickQuitter),
+    GUEST_CELL(Master_ConfirmQuit),   GUEST_CELL(func_801D12FC),           GUEST_CELL(Master_Quit),
+    GUEST_CELL(Master_WaitQuitReply), GUEST_CELL(Master_NextQuit),         GUEST_CELL(Master_WaitQuitMessage),
 };
 
 /* D_801D4264 */
-static Callback s_MasterLessonSubStepHandlers[SISYOU_SUB5_HANDLER_COUNT] = {
-    Master_LessonStart,
-    Master_LessonGrant,
-    Master_LessonNext,
+static GuestCallback s_MasterLessonSubStepHandlers[SISYOU_SUB5_HANDLER_COUNT] = {
+    GUEST_CELL(Master_LessonStart),
+    GUEST_CELL(Master_LessonGrant),
+    GUEST_CELL(Master_LessonNext),
 };
 
 /* D_801D4270 */

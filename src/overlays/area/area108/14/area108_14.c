@@ -12,7 +12,7 @@ static void Area_SetCellsRaised(u8 raise);
 
 /* func_801F2C44 */
 MATCH static void Area_ZombieDragonShardsUpdate(void) {
-    SYS_DISPATCH_BYTE(g_AreaZombieDragonShardsModeHandlers, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(g_AreaZombieDragonShardsModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F2C88 */
@@ -81,7 +81,7 @@ MATCH static s32 Area_ZombieDragonDrawShards(void) {
 
     do {
         if (D_801F63EC[0] != 0u) {
-            D_801F56F4[D_801F63EC[1]]();
+            CALL_GUEST(D_801F56F4[D_801F63EC[1]])();
             Area_ZombieDragonDrawShard(D_801F63EC);
             result = 1;
         }
@@ -236,7 +236,7 @@ MATCH static void Area_ZombieDragonTurnPiece(u8* dest, u8* src, AreaTransform* s
 
 /* func_801F36A4 */
 MATCH static void Area_ZombieDragonDiscUpdate(void) {
-    SYS_DISPATCH_BYTE(g_AreaZombieDragonDiscModeHandlers, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(g_AreaZombieDragonDiscModeHandlers, SELF(Actor)->header.mode);
 }
 
 MATCH void func_801F36E8(void) {
@@ -981,14 +981,15 @@ MATCH void Area_DoNothing(void) {
 }
 
 /* D_801F56E8 */
-Callback g_AreaZombieDragonShardsModeHandlers[3] = {Area_ZombieDragonShardsStart, Area_ZombieDragonShardsBurst,
-                                                    Area_ZombieDragonShardsEnd};
-Callback D_801F56F4[2]                           = {Area_ZombieDragonShardFly, Area_ZombieDragonShardDrift};
+GuestCallback g_AreaZombieDragonShardsModeHandlers[3] = {GUEST_CELL(Area_ZombieDragonShardsStart),
+                                                         GUEST_CELL(Area_ZombieDragonShardsBurst),
+                                                         GUEST_CELL(Area_ZombieDragonShardsEnd)};
+GuestCallback D_801F56F4[2] = {GUEST_CELL(Area_ZombieDragonShardFly), GUEST_CELL(Area_ZombieDragonShardDrift)};
 /* D_801F56FC */
-Callback g_AreaZombieDragonDiscModeHandlers[7]   = {func_801F36E8,
-                                                    Area_ZombieDragonDiscGrow,
-                                                    Area_ZombieDragonDiscHold,
-                                                    Area_ZombieDragonDiscShrink,
-                                                    Area_ZombieDragonDiscWaitCue,
-                                                    Area_ZombieDragonDiscFade,
-                                                    Area_ZombieDragonDiscEnd};
+GuestCallback g_AreaZombieDragonDiscModeHandlers[7] = {GUEST_CELL(func_801F36E8),
+                                                       GUEST_CELL(Area_ZombieDragonDiscGrow),
+                                                       GUEST_CELL(Area_ZombieDragonDiscHold),
+                                                       GUEST_CELL(Area_ZombieDragonDiscShrink),
+                                                       GUEST_CELL(Area_ZombieDragonDiscWaitCue),
+                                                       GUEST_CELL(Area_ZombieDragonDiscFade),
+                                                       GUEST_CELL(Area_ZombieDragonDiscEnd)};

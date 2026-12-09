@@ -30,7 +30,7 @@ static void Area_LighthouseDrawPanel(s16 x, s16 y);
 
 /* func_801F2C04 */
 MATCH static void Area_LighthouseTraceUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F6250, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(D_801F6250, SELF(Actor)->header.mode);
 }
 
 MATCH void func_801F2C48(void) {
@@ -382,7 +382,7 @@ MATCH static void Area_LighthouseFillRect(s16 x, s16 y, s16 w, s16 h) {
 
 /* func_801F3C74 */
 MATCH static void Area_LighthouseTrailUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F6260, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(D_801F6260, SELF(Actor)->header.mode);
 }
 
 /* func_801F3CB8 */
@@ -418,7 +418,7 @@ MATCH static void Area_LighthouseTrailFollow(void) {
 
 /* func_801F3E04 */
 MATCH static void Area_LighthouseScatterUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F6268, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(D_801F6268, SELF(Actor)->header.mode);
 }
 
 /* func_801F3E48 */
@@ -484,7 +484,7 @@ MATCH static void Area_LighthouseScatterSpread(void) {
 
 /* func_801F4034 */
 MATCH static void Area_DispatchMode(void) {
-    SYS_DISPATCH_BYTE(D_801F6270, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(D_801F6270, SELF(Actor)->header.mode);
 }
 
 MATCH static void func_801F4078(void) {
@@ -705,7 +705,7 @@ MATCH static void Area_LighthouseDrawSpark(void) {
 
 /* func_801F4CDC */
 MATCH static void Area_LighthousePaletteUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F6284, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE_CELL(D_801F6284, SELF(Actor)->header.step);
 }
 
 /* func_801F4D20 */
@@ -835,7 +835,7 @@ MATCH static void Area_PaletteCopyRow(s32 src_x, s32 src_y, s32 dest_x, s32 dest
 
 /* func_801F52F8 */
 MATCH static void Area_LighthouseSlideUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F62A8, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE_CELL(D_801F62A8, SELF(Actor)->header.step);
 }
 
 /* func_801F533C */
@@ -915,7 +915,7 @@ MATCH static void Area_LighthouseSlideDraw(void) {
 
 /* func_801F5608 */
 MATCH static void Area_LighthouseGlowUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F62BC, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE_CELL(D_801F62BC, SELF(Actor)->header.step);
 }
 
 /* func_801F564C */
@@ -1156,26 +1156,29 @@ MATCH static void Area_ActorInitSlot(s32 type) {
     }
 }
 
-Callback D_801F6250[4] = {func_801F2C48, Area_LighthouseTraceTune, Area_LighthouseTraceAim, Area_LighthouseTraceEnd};
+GuestCallback D_801F6250[4] = {GUEST_CELL(func_801F2C48), GUEST_CELL(Area_LighthouseTraceTune),
+                               GUEST_CELL(Area_LighthouseTraceAim), GUEST_CELL(Area_LighthouseTraceEnd)};
 
-Callback D_801F6260[2] = {Area_LighthouseTrailStart, Area_LighthouseTrailFollow};
+GuestCallback D_801F6260[2] = {GUEST_CELL(Area_LighthouseTrailStart), GUEST_CELL(Area_LighthouseTrailFollow)};
 
-Callback D_801F6268[2] = {Area_LighthouseScatterStart, Area_LighthouseScatterSpread};
+GuestCallback D_801F6268[2] = {GUEST_CELL(Area_LighthouseScatterStart), GUEST_CELL(Area_LighthouseScatterSpread)};
 
-Callback D_801F6270[2] = {func_801F4078, Area_LighthouseCrackle};
+GuestCallback D_801F6270[2] = {GUEST_CELL(func_801F4078), GUEST_CELL(Area_LighthouseCrackle)};
 
 u8 D_801F6278[12] = {5, 11, 12, 13, 14, 6, 7, 8, 9, 10, 0, 0};
 
-Callback D_801F6284[5] = {Area_LighthousePaletteStart, Area_LighthousePaletteIdle, Area_LighthousePaletteFadeIn,
-                          Area_LighthousePalettePulse, Area_LighthousePaletteFadeOut};
+GuestCallback D_801F6284[5] = {GUEST_CELL(Area_LighthousePaletteStart), GUEST_CELL(Area_LighthousePaletteIdle),
+                               GUEST_CELL(Area_LighthousePaletteFadeIn), GUEST_CELL(Area_LighthousePalettePulse),
+                               GUEST_CELL(Area_LighthousePaletteFadeOut)};
 
 u8 D_801F6298[16] = {2, 3, 4, 5, 4, 3, 0, 0, 9, 10, 11, 12, 1, 0, 0, 0};
 
-Callback D_801F62A8[5] = {Area_LighthouseSlideStart, Area_LighthouseSlideWaitScene, Area_LighthouseSlideOut,
-                          Area_LighthouseSlideWaitSceneEnd, Area_LighthouseSlideBack};
+GuestCallback D_801F62A8[5] = {GUEST_CELL(Area_LighthouseSlideStart), GUEST_CELL(Area_LighthouseSlideWaitScene),
+                               GUEST_CELL(Area_LighthouseSlideOut), GUEST_CELL(Area_LighthouseSlideWaitSceneEnd),
+                               GUEST_CELL(Area_LighthouseSlideBack)};
 
-Callback D_801F62BC[4] = {Area_LighthouseGlowStart, Area_LighthouseGlowWait, Area_LighthouseGlowBrighten,
-                          Area_LighthouseGlowCycle};
+GuestCallback D_801F62BC[4] = {GUEST_CELL(Area_LighthouseGlowStart), GUEST_CELL(Area_LighthouseGlowWait),
+                               GUEST_CELL(Area_LighthouseGlowBrighten), GUEST_CELL(Area_LighthouseGlowCycle)};
 
 s32 D_801F62CC[4] = {9, 10, 11, 10};
 
@@ -1360,29 +1363,29 @@ u8 g_AreaSetupChain2[32] = {241, 11,  7,  241, 11,  0,   208, 0,  32,  248, 253,
 
 u8* g_AreaSetupLists[3] = {g_AreaSetupChain0, g_AreaSetupChain1, g_AreaSetupChain2};
 
-Callback g_AreaSteps[23] = {UI_MessageAnswerSetFromAnswerMessages,
-                            Area_AnswerPickScript,
-                            Area_LighthouseEnableSceneMode,
-                            Area_LighthouseDisableSceneMode,
-                            Area_LighthouseSpawnType3AtMember0,
-                            Area_LighthouseSpawnType4AtMember0,
-                            Area_TakeFlameChrysm,
-                            Area_LighthouseSetSceneEventFlag4,
-                            Area_LighthouseSpawnType2AtMember0,
-                            Area_LighthouseSpawnType3AtMember1,
-                            Area_LighthouseSpawnType3AtMember2,
-                            Area_LighthouseLowerCameraWithSound,
-                            Area_AddCameraOffsetY20,
-                            Area_ResetCameraOffsetY,
-                            Area_LighthouseSpawnType4AtMember1,
-                            Area_LighthouseSpawnType4AtMember2,
-                            Area_LighthouseSpawnType4AtMember0_801F5F04,
-                            Area_LighthouseSpawnType1AtMember0,
-                            Area_LighthouseSpawnType3AtMember0_801F6004,
-                            Area_LighthouseInitActor4A,
-                            Area_LighthouseInitActor4C,
-                            func_801F60C4,
-                            Area_SetSceneMode2};
+GuestCallback g_AreaSteps[23] = {GUEST_CELL(UI_MessageAnswerSetFromAnswerMessages),
+                                 GUEST_CELL(Area_AnswerPickScript),
+                                 GUEST_CELL(Area_LighthouseEnableSceneMode),
+                                 GUEST_CELL(Area_LighthouseDisableSceneMode),
+                                 GUEST_CELL(Area_LighthouseSpawnType3AtMember0),
+                                 GUEST_CELL(Area_LighthouseSpawnType4AtMember0),
+                                 GUEST_CELL(Area_TakeFlameChrysm),
+                                 GUEST_CELL(Area_LighthouseSetSceneEventFlag4),
+                                 GUEST_CELL(Area_LighthouseSpawnType2AtMember0),
+                                 GUEST_CELL(Area_LighthouseSpawnType3AtMember1),
+                                 GUEST_CELL(Area_LighthouseSpawnType3AtMember2),
+                                 GUEST_CELL(Area_LighthouseLowerCameraWithSound),
+                                 GUEST_CELL(Area_AddCameraOffsetY20),
+                                 GUEST_CELL(Area_ResetCameraOffsetY),
+                                 GUEST_CELL(Area_LighthouseSpawnType4AtMember1),
+                                 GUEST_CELL(Area_LighthouseSpawnType4AtMember2),
+                                 GUEST_CELL(Area_LighthouseSpawnType4AtMember0_801F5F04),
+                                 GUEST_CELL(Area_LighthouseSpawnType1AtMember0),
+                                 GUEST_CELL(Area_LighthouseSpawnType3AtMember0_801F6004),
+                                 GUEST_CELL(Area_LighthouseInitActor4A),
+                                 GUEST_CELL(Area_LighthouseInitActor4C),
+                                 GUEST_CELL(func_801F60C4),
+                                 GUEST_CELL(Area_SetSceneMode2)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

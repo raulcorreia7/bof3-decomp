@@ -429,7 +429,7 @@ MATCH void Area_CellDrawLayer(s32 layer) {
                 cell_x = (header >> 8) & BYTE_MASK;
                 cell_y = header & BYTE_MASK;
                 while (record != end) {
-                    g_AreaCellDrawHandlers[record[3]](record, cell_x, cell_y);
+                    CALL_GUEST_AS(CellDrawCallback, g_AreaCellDrawHandlers[record[3]])(record, cell_x, cell_y);
                     record += record[2] * 4;
                 }
             }

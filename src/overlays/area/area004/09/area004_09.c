@@ -318,7 +318,7 @@ u8 g_AreaScript14_7[24] = {248, 7, 1, 10, 0, 40, 173, 48, 248, 4, 14, 11, 0, 1, 
 u8* g_AreaScripts14[8] = {g_AreaScript14_0, g_AreaScript14_1, g_AreaScript14_2, g_AreaScript14_3,
                           g_AreaScript14_4, g_AreaScript14_5, g_AreaScript14_6, g_AreaScript14_7};
 
-Callback g_AreaSteps[1] = {Area_AnswerMineIntro};
+GuestCallback g_AreaSteps[1] = {GUEST_CELL(Area_AnswerMineIntro)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,

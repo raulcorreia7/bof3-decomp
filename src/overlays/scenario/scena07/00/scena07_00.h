@@ -11,23 +11,23 @@ void func_801F3C3C(s32 value);
 /* D_800E4C1E declared in area/area.h. */
 FAKE_ALIAS_DECL(s8 D_80144EC0);
 /* D_801FDD48 */
-extern Callback g_SceneAreaTintSteps[];
+extern GuestCallback g_SceneAreaTintSteps[];
 /* D_801FDD50 */
-extern Callback g_SceneDropTrailSteps[];
+extern GuestCallback g_SceneDropTrailSteps[];
 /* D_801FDD70 */
-extern Callback g_SceneStreakSteps[];
+extern GuestCallback g_SceneStreakSteps[];
 /* D_801FDD8C */
-extern Callback g_SceneColumnSteps[];
+extern GuestCallback g_SceneColumnSteps[];
 /* D_801FDDAC */
-extern Callback g_SceneRightRingSteps[];
+extern GuestCallback g_SceneRightRingSteps[];
 /* D_801FDDB4 */
-extern Callback g_SceneRingSparkSteps[];
+extern GuestCallback g_SceneRingSparkSteps[];
 /* D_801FDDC0 */
-extern Callback g_SceneLeftRingSteps[];
+extern GuestCallback g_SceneLeftRingSteps[];
 /* D_801FDDC8 */
-extern Callback g_SceneSphereSteps[];
+extern GuestCallback g_SceneSphereSteps[];
 /* D_801FDDD0 */
-extern Callback g_SceneGlideTrailSteps[];
+extern GuestCallback g_SceneGlideTrailSteps[];
 /* D_801FDDF0 */
 extern void (*g_SceneSparkCallbacks[])(FallingSpark* spark);
 
@@ -206,9 +206,9 @@ extern u8 g_SceneSparkRisePlayed;
 FAKE_ALIAS_DECL(u8 D_80144EB8[]);
 FAKE_ALIAS_DECL(u16 D_80146258);
 /* D_801FDFA0 */
-extern u8       g_ScenePositions[];
+extern u8            g_ScenePositions[];
 /* D_801FDFA8 */
-extern Callback g_ScenePositionDispatch[];
+extern GuestCallback g_ScenePositionDispatch[];
 
 void Scene_ModeEnterArea(void);
 void Scene_ModeRun(void);
@@ -293,8 +293,8 @@ void                    Scene_SparkEmitterEnd(void);
 void                    Scene_RunFrame(void);
 extern ScenarioHandlers g_Scenario07Handlers;
 /* D_801FDFAC */
-extern Callback         g_Scenario07RunHandlers[];
+extern GuestCallback    g_Scenario07RunHandlers[];
 /* D_801FDFB4 */
-extern Callback         g_Scenario07DispatchHandlers[];
+extern GuestCallback    g_Scenario07DispatchHandlers[];
 
 #endif

@@ -510,8 +510,9 @@ u8 g_AreaSetupChain0[20] = {241, 11, 6, 208, 0, 0, 21, 253, 208, 0, 255, 255, 20
 
 u8* g_AreaSetupLists[1] = {g_AreaSetupChain0};
 
-Callback g_AreaSteps[5] = {Area_AnswerMasterWisdomFruit, Area_AnswerMasterSubStep3, Area_AnswerMasterSubStep5,
-                           Area_AnswerMasterFarewell, Area_AnswerMasterFarewell_801F2D2C};
+GuestCallback g_AreaSteps[5] = {GUEST_CELL(Area_AnswerMasterWisdomFruit), GUEST_CELL(Area_AnswerMasterSubStep3),
+                                GUEST_CELL(Area_AnswerMasterSubStep5), GUEST_CELL(Area_AnswerMasterFarewell),
+                                GUEST_CELL(Area_AnswerMasterFarewell_801F2D2C)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

@@ -291,4 +291,5 @@ MATCH void Area_LiftRideInit(void) {
 }
 
 /* D_801F4580 */
-Callback g_AreaSubStepHandlers[4] = {func_801F2F40, func_801F2FC4, func_801F3068, func_801F3108};
+GuestCallback g_AreaSubStepHandlers[4] = {GUEST_CELL(func_801F2F40), GUEST_CELL(func_801F2FC4),
+                                          GUEST_CELL(func_801F3068), GUEST_CELL(func_801F3108)};

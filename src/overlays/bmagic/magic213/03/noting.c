@@ -1,8 +1,8 @@
 /* magic213: one source file; the bytes show no boundary inside this image. */
 #include "magic213_03.h"
 
-static Callback g_BMagicNotingTargetStepHandlers[];
-static Callback s_BMagicNotingSparkleStepHandlers[];
+static GuestCallback g_BMagicNotingTargetStepHandlers[];
+static GuestCallback s_BMagicNotingSparkleStepHandlers[];
 
 static void BMagic_NotingStart(void);
 static void BMagic_NotingSparkleUpdate(void);
@@ -63,7 +63,7 @@ MATCH static void BMagic_NotingStart(void) {
 
 /* func_801EF004 */
 MATCH static void BMagic_NotingTargetUpdate(void) {
-    SYS_DISPATCH_TASK(g_BMagicNotingTargetStepHandlers, step, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_BMagicNotingTargetStepHandlers, step, g_Self);
 }
 
 /* func_801EF048 */
@@ -133,7 +133,7 @@ MATCH static void BMagic_NotingTargetFadeDown(void) {
 
 /* func_801EF4E0 */
 MATCH static void BMagic_NotingSparkleUpdate(void) {
-    SYS_DISPATCH_TASK(s_BMagicNotingSparkleStepHandlers, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(s_BMagicNotingSparkleStepHandlers, mode, g_Self);
 }
 
 /* func_801EF524 */
@@ -193,14 +193,15 @@ MATCH static void BMagic_NotingSparkleEnd(void) {
 #include "overlays/bmagic/shared/Actor_Clear.inc.c"
 
 /* D_801EF8A0 */
-Callback g_BMagicEffectModeHandlers[1] = {BMagic_NotingTargetUpdate};
+GuestCallback g_BMagicEffectModeHandlers[1] = {GUEST_CELL(BMagic_NotingTargetUpdate)};
 
 /* D_801EF8A4 */
-static Callback g_BMagicNotingTargetStepHandlers[4]  = {BMagic_NotingTargetStart, BMagic_NotingTargetFadeUp,
-                                                        BMagic_NotingTargetFadeDown, Effect_TickOnZeroTick};
+static GuestCallback g_BMagicNotingTargetStepHandlers[4] = {
+    GUEST_CELL(BMagic_NotingTargetStart), GUEST_CELL(BMagic_NotingTargetFadeUp),
+    GUEST_CELL(BMagic_NotingTargetFadeDown), GUEST_CELL(Effect_TickOnZeroTick)};
 /* D_801EF8B4 */
-static Callback s_BMagicNotingSparkleStepHandlers[3] = {BMagic_NotingSparkleDraw, BMagic_NotingSparklePlace,
-                                                        BMagic_NotingSparkleEnd};
+static GuestCallback s_BMagicNotingSparkleStepHandlers[3] = {
+    GUEST_CELL(BMagic_NotingSparkleDraw), GUEST_CELL(BMagic_NotingSparklePlace), GUEST_CELL(BMagic_NotingSparkleEnd)};
 
 /* D_801EF8C0 */
 BattleEffect g_BMagicNotingEffects[64] = {0};

@@ -14,7 +14,7 @@ MATCH void Area_WorldMapDrawHUD(s16 x, s16 y) {
 
 /* func_801F40AC */
 MATCH static void Area_UpdateMode_801F40AC(void) {
-    SYS_DISPATCH_BYTE(D_801F5010, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(D_801F5010, SELF(Actor)->header.mode);
 }
 
 /* Shared code, placed here for link order. */

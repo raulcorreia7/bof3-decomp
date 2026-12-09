@@ -5,7 +5,7 @@
 
 /* func_801CE610 */
 MATCH void PlChar_UpdateGarrFieldTaskMode(void) {
-    SYS_DISPATCH_TASK(g_PlCharGarrFieldTaskStepHandlers, step, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_PlCharGarrFieldTaskStepHandlers, step, g_Self);
 }
 
 /* func_801CE654 */
@@ -34,7 +34,7 @@ MATCH void PlChar_RunGarrFieldTask(void) {
 
 /* func_801CEBFC */
 MATCH void PlChar_UpdateReiRouteMode(void) {
-    SYS_DISPATCH_TASK(g_PlCharReiRouteStepHandlers, step, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_PlCharReiRouteStepHandlers, step, g_Self);
 }
 
 #include "overlays/plchar/shared/PlChar_StartTurn.inc.c"

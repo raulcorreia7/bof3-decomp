@@ -37,7 +37,7 @@ MATCH static void BMagic_SuperComboUpdate(void) {
     PartyMember* saved_battler;
     u8           i;
 
-    SYS_DISPATCH_BYTE(g_BMagicSuperComboModeHandlers, SELF(PartyMember)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(g_BMagicSuperComboModeHandlers, SELF(PartyMember)->header.mode);
 
     BMAGIC_RUN_EFFECT_SLOTS(BMAGIC_EFFECT_SLOTS, BMagic_DispatchEffectMode);
 }

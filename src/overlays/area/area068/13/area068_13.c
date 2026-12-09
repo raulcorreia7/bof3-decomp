@@ -8,7 +8,7 @@ u8 g_WellTimeLimits[WELL_TIME_LIMIT_COUNT] = {
 
 /* func_801F2C04 */
 MATCH static void Area_UpdateMode_801F2C04(void) {
-    SYS_DISPATCH_BYTE(D_801F3FF4, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(D_801F3FF4, SELF(Actor)->header.mode);
 }
 
 MATCH void func_801F2C48(void) {
@@ -448,7 +448,7 @@ MATCH static void Area_ClaimPartySlot2Type4(void) {
 
 /* func_801F3B18 */
 MATCH void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(D_801F4DCC, SELF(Actor)->vars[1]);
+    SYS_DISPATCH_BYTE_CELL(D_801F4DCC, SELF(Actor)->vars[1]);
 }
 
 MATCH void func_801F3B5C(void) {
@@ -466,7 +466,7 @@ MATCH void func_801F3B9C(void) {
 
 /* func_801F3C2C */
 MATCH static void Area_UpdateSubStep_801F3C2C(void) {
-    SYS_DISPATCH_BYTE(D_801F4DE4, SELF(Actor)->vars[1]);
+    SYS_DISPATCH_BYTE_CELL(D_801F4DE4, SELF(Actor)->vars[1]);
 }
 
 MATCH static void func_801F3C70(void) {
@@ -550,38 +550,38 @@ MATCH s32 func_801F3F48(void) {
     return 0;
 }
 
-Callback D_801F3FF4[] = {
-    func_801F2C48,
-    func_801F2C6C,
-    func_801F2CF8,
-    func_801F2D88,
+GuestCallback D_801F3FF4[] = {
+    GUEST_CELL(func_801F2C48),
+    GUEST_CELL(func_801F2C6C),
+    GUEST_CELL(func_801F2CF8),
+    GUEST_CELL(func_801F2D88),
 };
 
 /* D_801F4004 */
-Callback g_AreaModeHandlers[] = {
-    Well_Begin,
-    Well_LowerReady,
-    Area_DoNothing,
-    Well_LowerCount,
-    Well_LowerRepeat,
-    Area_DoNothing_801F304C,
-    Area_DoNothing_801F3054,
-    Area_DoNothing_801F305C,
-    Area_DoNothing_801F3064,
-    Area_DoNothing_801F306C,
-    Well_EndLowering,
-    Well_ReadSwishInput,
-    func_801F32CC,
-    Well_StepSwish,
-    Area_DoNothing_801F3530,
-    Well_BeginRaise,
-    Well_RaiseReady,
-    Well_RaiseCount,
-    Well_RaiseRepeat,
-    Area_DoNothing_801F375C,
-    Well_TestRaiseCount,
-    Well_EndPass,
-    Well_EndFail,
+GuestCallback g_AreaModeHandlers[] = {
+    GUEST_CELL(Well_Begin),
+    GUEST_CELL(Well_LowerReady),
+    GUEST_CELL(Area_DoNothing),
+    GUEST_CELL(Well_LowerCount),
+    GUEST_CELL(Well_LowerRepeat),
+    GUEST_CELL(Area_DoNothing_801F304C),
+    GUEST_CELL(Area_DoNothing_801F3054),
+    GUEST_CELL(Area_DoNothing_801F305C),
+    GUEST_CELL(Area_DoNothing_801F3064),
+    GUEST_CELL(Area_DoNothing_801F306C),
+    GUEST_CELL(Well_EndLowering),
+    GUEST_CELL(Well_ReadSwishInput),
+    GUEST_CELL(func_801F32CC),
+    GUEST_CELL(Well_StepSwish),
+    GUEST_CELL(Area_DoNothing_801F3530),
+    GUEST_CELL(Well_BeginRaise),
+    GUEST_CELL(Well_RaiseReady),
+    GUEST_CELL(Well_RaiseCount),
+    GUEST_CELL(Well_RaiseRepeat),
+    GUEST_CELL(Area_DoNothing_801F375C),
+    GUEST_CELL(Well_TestRaiseCount),
+    GUEST_CELL(Well_EndPass),
+    GUEST_CELL(Well_EndFail),
 };
 
 u8 D_801F4060[24] = {0, 0, 40, 0, 40, 38, 18, 32, 32, 0, 0, 0, 0, 0, 40, 0, 48, 40, 20, 40, 40, 0, 0, 0};
@@ -841,16 +841,19 @@ AreaDefRow g_AreaDefRows[1] = {
     {{8, 0, 0, 0}, g_AreaDefTarget0}
 };
 
-Callback g_AreaAreaScripts[9] = {Area_ClaimPartySlot1Type4,   Area_ClaimPartySlot2Type4, Area_RunSubStep,
-                                 Area_UpdateSubStep_801F3C2C, Area_ClaimPartySlot1Type1, Area_ClaimPartySlot2Type1,
-                                 Area_DoNothing_801F3E40,     Area_ClaimPartySlot1Type3, Area_ClaimPartySlot2Type3};
+GuestCallback g_AreaAreaScripts[9] = {GUEST_CELL(Area_ClaimPartySlot1Type4), GUEST_CELL(Area_ClaimPartySlot2Type4),
+                                      GUEST_CELL(Area_RunSubStep),           GUEST_CELL(Area_UpdateSubStep_801F3C2C),
+                                      GUEST_CELL(Area_ClaimPartySlot1Type1), GUEST_CELL(Area_ClaimPartySlot2Type1),
+                                      GUEST_CELL(Area_DoNothing_801F3E40),   GUEST_CELL(Area_ClaimPartySlot1Type3),
+                                      GUEST_CELL(Area_ClaimPartySlot2Type3)};
 
 u8 D_801F4D64[8] = {39, 0, 255, 255, 255, 255, 49, 0};
 
-Callback g_AreaSteps[7] = {Area_AnswerPickMessageScript,      Area_AnswerPickMessageScript_801F386C,
-                           Area_AnswerMasterApprentice,       Area_AnswerMasterSubStep3,
-                           Area_AnswerMasterSubStep5,         Area_AnswerMasterFarewell,
-                           Area_AnswerMasterFarewell_801F39D4};
+GuestCallback g_AreaSteps[7] = {
+    GUEST_CELL(Area_AnswerPickMessageScript),      GUEST_CELL(Area_AnswerPickMessageScript_801F386C),
+    GUEST_CELL(Area_AnswerMasterApprentice),       GUEST_CELL(Area_AnswerMasterSubStep3),
+    GUEST_CELL(Area_AnswerMasterSubStep5),         GUEST_CELL(Area_AnswerMasterFarewell),
+    GUEST_CELL(Area_AnswerMasterFarewell_801F39D4)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,
@@ -873,11 +876,11 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaAreaScripts,
                        NULL};
 
-Callback D_801F4DCC[2] = {func_801F3B5C, func_801F3B9C};
+GuestCallback D_801F4DCC[2] = {GUEST_CELL(func_801F3B5C), GUEST_CELL(func_801F3B9C)};
 
 s8 D_801F4DD4[16] = {-1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0};
 
-Callback D_801F4DE4[2] = {func_801F3C70, func_801F3CB0};
+GuestCallback D_801F4DE4[2] = {GUEST_CELL(func_801F3C70), GUEST_CELL(func_801F3CB0)};
 
 s8 D_801F4DEC[16] = {-2, 0, 2, 0, -2, 0, 2, 0, -2, 0, 2, 0, -2, 0, 2, 0};
 

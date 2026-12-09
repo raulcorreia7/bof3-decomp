@@ -432,13 +432,15 @@ MATCH static void Scene_ModeIdle_801F937C(void) {
 }
 
 /* D_801FD5DC */
-Callback g_SceneFrameHandlers[3]  = {Scene_InitContestChapter, Scene_ModeEnterArea, Scene_ModeRun};
+GuestCallback g_SceneFrameHandlers[3]  = {GUEST_CELL(Scene_InitContestChapter), GUEST_CELL(Scene_ModeEnterArea),
+                                          GUEST_CELL(Scene_ModeRun)};
 /* D_801FD5E8 */
-Callback g_SceneStateHandlers[23] = {Scene_ModeIdle,          Scene_RunCafeVisit,         Scene_ModeIdle_801F8554,
-                                     Scene_ModeIdle_801F855C, Scene_RunDumpBattle,        Scene_RunPecoBirth,
-                                     Scene_EndPlantReturn,    Scene_ShowPlantWarning,     Scene_RunPlantRest,
-                                     Scene_RunContestTravel,  Scene_RunContestCheckin,    Scene_ShowGorgeWarning,
-                                     Scene_ModeIdle_801F937C, Scene_SwapArenaPartner,     Scene_PromptArenaEntry,
-                                     Scene_ModeIdle_801F989C, Scene_ContestFirstFightRun, Scene_EmitaiFightRun,
-                                     Scene_RunGarrMatch,      Scene_ShowGarrPrompt,       Scene_RunContestEnding,
-                                     Scene_RunArenaPan,       Scene_ShowArenaClosed};
+GuestCallback g_SceneStateHandlers[23] = {
+    GUEST_CELL(Scene_ModeIdle),          GUEST_CELL(Scene_RunCafeVisit),         GUEST_CELL(Scene_ModeIdle_801F8554),
+    GUEST_CELL(Scene_ModeIdle_801F855C), GUEST_CELL(Scene_RunDumpBattle),        GUEST_CELL(Scene_RunPecoBirth),
+    GUEST_CELL(Scene_EndPlantReturn),    GUEST_CELL(Scene_ShowPlantWarning),     GUEST_CELL(Scene_RunPlantRest),
+    GUEST_CELL(Scene_RunContestTravel),  GUEST_CELL(Scene_RunContestCheckin),    GUEST_CELL(Scene_ShowGorgeWarning),
+    GUEST_CELL(Scene_ModeIdle_801F937C), GUEST_CELL(Scene_SwapArenaPartner),     GUEST_CELL(Scene_PromptArenaEntry),
+    GUEST_CELL(Scene_ModeIdle_801F989C), GUEST_CELL(Scene_ContestFirstFightRun), GUEST_CELL(Scene_EmitaiFightRun),
+    GUEST_CELL(Scene_RunGarrMatch),      GUEST_CELL(Scene_ShowGarrPrompt),       GUEST_CELL(Scene_RunContestEnding),
+    GUEST_CELL(Scene_RunArenaPan),       GUEST_CELL(Scene_ShowArenaClosed)};

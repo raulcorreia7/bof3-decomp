@@ -1,18 +1,18 @@
 #include "scena19_00.h"
 
 /* D_801F6DDC */
-Callback           g_SceneStateHandlers[1] ALIGNED(4) = {(Callback)func_801F6CA4};
+GuestCallback  g_SceneStateHandlers[1] ALIGNED(4) = {GUEST_CELL(func_801F6CA4)};
 /* D_801F6DE0 */
-SceneActorCallback g_SceneActorDispatch[1] ALIGNED(4) = {
-    (SceneActorCallback)Scene_ModeIdle_801F6D50,
+SceneActorCell g_SceneActorDispatch[1] ALIGNED(4) = {
+    GUEST_CELL_AS(SceneActorCallback, Scene_ModeIdle_801F6D50),
 };
 
 /* D_801F6DE4 */
-Callback g_Scenario19RunHandlers[1] = {
-    Scene_SetPartyRyuYoungTeepoRei,
+GuestCallback g_Scenario19RunHandlers[1] = {
+    GUEST_CELL(Scene_SetPartyRyuYoungTeepoRei),
 };
 
 /* D_801F6DE8 */
-Callback g_Scenario19DispatchHandlers[1] = {
-    Scene_ModeIdle_801F6DB4,
+GuestCallback g_Scenario19DispatchHandlers[1] = {
+    GUEST_CELL(Scene_ModeIdle_801F6DB4),
 };

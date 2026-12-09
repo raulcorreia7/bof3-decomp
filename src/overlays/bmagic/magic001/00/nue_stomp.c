@@ -45,10 +45,11 @@ static void BMagic_NueStompJumpChildReturn(void);
 static void BMagic_NueStompJumpChildRise(void);
 
 /* D_801EEC48 */
-static const Callback s_BMagicNueStompJumpChildStepHandlers[7] = {
-    BMagic_NueStompJumpChildBegin,  BMagic_NueStompJumpChildRise,  BMagic_NueStompJumpChildHover,
-    BMagic_NueStompJumpChildReturn, Effect_PrimeTintOnScriptReady, BMagic_NueStompJumpChildDim,
-    BMagic_NueStompJumpChildFade};
+static const GuestCallback s_BMagicNueStompJumpChildStepHandlers[7] = {
+    GUEST_CELL(BMagic_NueStompJumpChildBegin), GUEST_CELL(BMagic_NueStompJumpChildRise),
+    GUEST_CELL(BMagic_NueStompJumpChildHover), GUEST_CELL(BMagic_NueStompJumpChildReturn),
+    GUEST_CELL(Effect_PrimeTintOnScriptReady), GUEST_CELL(BMagic_NueStompJumpChildDim),
+    GUEST_CELL(BMagic_NueStompJumpChildFade)};
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
@@ -522,4 +523,5 @@ MATCH static void BMagic_NueStompJumpChildDrawShadow(void) {
 }
 
 /* D_801F04B4 */
-Callback g_BMagicEffectModeHandlers[2] = {BMagic_NueStompChildRun, BMagic_NueStompJumpChildRun};
+GuestCallback g_BMagicEffectModeHandlers[2] = {GUEST_CELL(BMagic_NueStompChildRun),
+                                               GUEST_CELL(BMagic_NueStompJumpChildRun)};

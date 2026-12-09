@@ -10,7 +10,7 @@ FAKE_ALIAS_DECL(u8 D_80146871);
 extern EncounterZone* g_EncounterZones[]; /* the exe declares the lists const; these writers patch a rate */
 /* Step tables the step bytes select. */
 /* D_801F40F0 */
-extern Callback       g_AreaSubStepHandlers[];
+extern GuestCallback  g_AreaSubStepHandlers[];
 
 /* D_801F40F8 */
 extern u8 g_AreaGuardLookAnims[];
@@ -18,6 +18,6 @@ extern u8 g_AreaGuardLookAnims[];
 extern u8 g_AreaGuardLookMirrors[];
 
 /* D_801F40FC */
-extern Callback g_AreaPatrolStepHandlers[];
+extern GuestCallback g_AreaPatrolStepHandlers[];
 
 #endif

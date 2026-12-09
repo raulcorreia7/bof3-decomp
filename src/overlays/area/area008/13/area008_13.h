@@ -9,26 +9,26 @@
 
 FAKE_ALIAS_DECL(u16 D_80146876[]);
 /* D_801F2C14 */
-extern char        g_AreaScoreFormat[3];
+extern char          g_AreaScoreFormat[3];
 /* D_801F4674 */
-extern u8          g_AreaCueDelays[12];
+extern u8            g_AreaCueDelays[12];
 /* D_801F4680 */
-extern u8          g_AreaCooldownDelays[8];
+extern u8            g_AreaCooldownDelays[8];
 /* D_801F46B0 */
-extern Callback    g_AreaTargetModeHandlers[15];
+extern GuestCallback g_AreaTargetModeHandlers[15];
 /* D_801F46EC */
-extern Callback    g_AreaMode2ModeHandlers[3];
-extern u8          D_801F46F8[3320];
+extern GuestCallback g_AreaMode2ModeHandlers[3];
+extern u8            D_801F46F8[3320];
 /* D_801F53F0 */
-extern u16         g_AreaAnswerScriptMessages[2];
+extern u16           g_AreaAnswerScriptMessages[2];
 /* D_801F53F4 */
-extern volatile u8 g_AreaTrialDelay;
-extern u8          D_801F53F5;
-extern u8          D_801F53F6;
-extern u8          D_801F53F7;
-extern char        WORLD00_AREA008_D_801F2C04[];
-extern char        WORLD00_AREA008_D_801F2C10[];
-extern Callback    g_AreaModeHandlers[10];
+extern volatile u8   g_AreaTrialDelay;
+extern u8            D_801F53F5;
+extern u8            D_801F53F6;
+extern u8            D_801F53F7;
+extern char          WORLD00_AREA008_D_801F2C04[];
+extern char          WORLD00_AREA008_D_801F2C10[];
+extern GuestCallback g_AreaModeHandlers[10];
 
 /* func_801F3654 */
 void Area_DoNothing(void);

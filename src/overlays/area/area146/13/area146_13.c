@@ -287,7 +287,8 @@ AreaDefRow g_AreaDefRows[2] = {
     {{12, 0, 0, 0}, g_AreaDefTarget1}
 };
 
-Callback g_AreaAreaScripts[3] = {Area_EnterRelayPointPortal, Area_ActorRunAreaStep, func_801F2C68};
+GuestCallback g_AreaAreaScripts[3] = {GUEST_CELL(Area_EnterRelayPointPortal), GUEST_CELL(Area_ActorRunAreaStep),
+                                      GUEST_CELL(func_801F2C68)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,
@@ -311,4 +312,4 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL};
 
 /* D_801F3B00 */
-Callback g_AreaModeHandlers[2] = {Area_ActorSnapToGround, Area_DrawActorLightPillar};
+GuestCallback g_AreaModeHandlers[2] = {GUEST_CELL(Area_ActorSnapToGround), GUEST_CELL(Area_DrawActorLightPillar)};

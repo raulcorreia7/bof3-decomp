@@ -344,8 +344,9 @@ AreaDefRow g_AreaDefRows[2] = {
     {{7, 1, 1, 0},    g_AreaDefTarget1}
 };
 
-Callback g_AreaSteps[6] = {UI_MessageAnswerSetFromAnswerMessages, func_801F2C9C, Area_RefillWaterJugs,
-                           Area_AnswerPickRecordPair_801F2D70,    func_801F2DC8, func_801F2E38};
+GuestCallback g_AreaSteps[6] = {
+    GUEST_CELL(UI_MessageAnswerSetFromAnswerMessages), GUEST_CELL(func_801F2C9C), GUEST_CELL(Area_RefillWaterJugs),
+    GUEST_CELL(Area_AnswerPickRecordPair_801F2D70),    GUEST_CELL(func_801F2DC8), GUEST_CELL(func_801F2E38)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,

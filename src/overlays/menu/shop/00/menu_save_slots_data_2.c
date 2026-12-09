@@ -26,9 +26,11 @@ const char* D_801E5434[10] = {
 };
 
 /* D_801E545C */
-Callback g_InoculationSubStepHandlers[INOCULATION_STEP_COUNT] = {
-    Menu_InoculationSlideIn,  Menu_InoculationChooseMember, Menu_InoculationChooseType,  Menu_InoculationConfirm,
-    Menu_InoculationSlideOut, Menu_InoculationDoneMessage,  Menu_InoculationQuitMessage, Menu_InoculationRefuseMessage,
+GuestCallback g_InoculationSubStepHandlers[INOCULATION_STEP_COUNT] = {
+    GUEST_CELL(Menu_InoculationSlideIn),     GUEST_CELL(Menu_InoculationChooseMember),
+    GUEST_CELL(Menu_InoculationChooseType),  GUEST_CELL(Menu_InoculationConfirm),
+    GUEST_CELL(Menu_InoculationSlideOut),    GUEST_CELL(Menu_InoculationDoneMessage),
+    GUEST_CELL(Menu_InoculationQuitMessage), GUEST_CELL(Menu_InoculationRefuseMessage),
 };
 
 /* D_801E547C */

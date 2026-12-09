@@ -35,78 +35,78 @@ extern u8 g_NameEntryPage;
 #define COMMU02_EVENT3_STEP2_SUB7_COUNT 5
 
 /* D_801DABCC */
-extern Callback g_Commu02Event0StepHandlers[COMMU02_EVENT0_STEP_COUNT];
+extern GuestCallback g_Commu02Event0StepHandlers[COMMU02_EVENT0_STEP_COUNT];
 /* D_801DABD8 */
-extern Callback g_Commu02Event0Step0StepHandlers[COMMU02_EVENT0_STEP0_COUNT];
+extern GuestCallback g_Commu02Event0Step0StepHandlers[COMMU02_EVENT0_STEP0_COUNT];
 /* D_801DABE0 */
-extern Callback g_Commu02Event0Step1StepHandlers[COMMU02_EVENT0_STEP1_COUNT];
+extern GuestCallback g_Commu02Event0Step1StepHandlers[COMMU02_EVENT0_STEP1_COUNT];
 /* D_801DAC14 */
-extern Callback g_Commu02Event0Step1Sub2StepHandlers[COMMU02_EVENT0_STEP1_SUB2_COUNT];
+extern GuestCallback g_Commu02Event0Step1Sub2StepHandlers[COMMU02_EVENT0_STEP1_SUB2_COUNT];
 /* D_801DAC20 */
-extern Callback g_Commu02Event0Step1Sub3StepHandlers[COMMU02_EVENT0_STEP1_SUB3_COUNT];
+extern GuestCallback g_Commu02Event0Step1Sub3StepHandlers[COMMU02_EVENT0_STEP1_SUB3_COUNT];
 /* D_801DACB8 */
-extern Callback g_Commu02Event1StepHandlers[COMMU02_EVENT1_STEP_COUNT];
+extern GuestCallback g_Commu02Event1StepHandlers[COMMU02_EVENT1_STEP_COUNT];
 /* D_801DACC4 */
-extern Callback g_Commu02Event1Step0StepHandlers[COMMU02_EVENT1_STEP0_COUNT];
+extern GuestCallback g_Commu02Event1Step0StepHandlers[COMMU02_EVENT1_STEP0_COUNT];
 /* D_801DACD4 */
-extern Callback g_Commu02Event1Step1StepHandlers[COMMU02_EVENT1_STEP1_COUNT];
+extern GuestCallback g_Commu02Event1Step1StepHandlers[COMMU02_EVENT1_STEP1_COUNT];
 /* D_801DACF8 */
-extern Callback g_Commu02Event1Step1Sub0StepHandlers[COMMU02_EVENT1_STEP1_SUB0_COUNT];
+extern GuestCallback g_Commu02Event1Step1Sub0StepHandlers[COMMU02_EVENT1_STEP1_SUB0_COUNT];
 /* D_801DAD68 */
-extern Callback g_Commu02Event2StepHandlers[COMMU02_EVENT2_STEP_COUNT];
+extern GuestCallback g_Commu02Event2StepHandlers[COMMU02_EVENT2_STEP_COUNT];
 /* D_801DAD74 */
-extern Callback g_Commu02Event2Step0StepHandlers[COMMU02_EVENT2_STEP0_COUNT];
+extern GuestCallback g_Commu02Event2Step0StepHandlers[COMMU02_EVENT2_STEP0_COUNT];
 /* D_801DAD7C */
-extern Callback g_Commu02Event2Step1StepHandlers[COMMU02_EVENT2_STEP1_COUNT];
+extern GuestCallback g_Commu02Event2Step1StepHandlers[COMMU02_EVENT2_STEP1_COUNT];
 /* D_801DADEC */
-extern Callback g_Commu02Event3StepHandlers[COMMU02_EVENT3_STEP_COUNT];
+extern GuestCallback g_Commu02Event3StepHandlers[COMMU02_EVENT3_STEP_COUNT];
 /* D_801DAE00 */
-extern Callback g_Commu02Event3Step1StepHandlers[COMMU02_EVENT3_STEP1_COUNT];
+extern GuestCallback g_Commu02Event3Step1StepHandlers[COMMU02_EVENT3_STEP1_COUNT];
 /* D_801DAE24 */
-extern Callback g_Commu02Event3Step1Sub6StepHandlers[COMMU02_EVENT3_STEP1_SUB6_COUNT];
+extern GuestCallback g_Commu02Event3Step1Sub6StepHandlers[COMMU02_EVENT3_STEP1_SUB6_COUNT];
 /* D_801DAE30 */
-extern Callback g_Commu02Event3Step1Sub7StepHandlers[COMMU02_EVENT3_STEP1_SUB7_COUNT];
+extern GuestCallback g_Commu02Event3Step1Sub7StepHandlers[COMMU02_EVENT3_STEP1_SUB7_COUNT];
 /* D_801DAE44 */
-extern Callback g_Commu02Event3Step2StepHandlers[COMMU02_EVENT3_STEP2_COUNT];
+extern GuestCallback g_Commu02Event3Step2StepHandlers[COMMU02_EVENT3_STEP2_COUNT];
 /* D_801DAE68 */
-extern Callback g_Commu02Event3Step2Sub6StepHandlers[COMMU02_EVENT3_STEP2_SUB6_COUNT];
-extern u8       g_MenuPortraitAtlas[];
+extern GuestCallback g_Commu02Event3Step2Sub6StepHandlers[COMMU02_EVENT3_STEP2_SUB6_COUNT];
+extern u8            g_MenuPortraitAtlas[];
 /* g_CasinoPayoutSet */
-extern u8       g_CasinoPayoutSet;
-extern char     D_801D0C04[];
-extern char     D_801D0C08[];
-extern char     D_801D0C10[];
-extern char     D_801D0C18[];
-extern char     D_801D0C20[];
-extern char     D_801D0C24[];
-extern char     D_801D0C2C[];
-extern u8       D_801D0C30[12];
-extern u8       D_801D0C3C[];
-extern u8       D_801DAAAC[][8][12]; /* name entry grid: pages of 8 rows by 12 cells */
-extern u16      D_801DAC34[2][8];
+extern u8            g_CasinoPayoutSet;
+extern char          D_801D0C04[];
+extern char          D_801D0C08[];
+extern char          D_801D0C10[];
+extern char          D_801D0C18[];
+extern char          D_801D0C20[];
+extern char          D_801D0C24[];
+extern char          D_801D0C2C[];
+extern u8            D_801D0C30[12];
+extern u8            D_801D0C3C[];
+extern u8            D_801DAAAC[][8][12]; /* name entry grid: pages of 8 rows by 12 cells */
+extern u16           D_801DAC34[2][8];
 /* The three 4-byte column labels drawn by FairyCasino_DrawColumnPanel. */
-extern u8       D_801DAC54[3][4];
-extern u8       D_801DAC60[];
-extern u8       D_801DACA8[];
-extern u8       D_801DACAC[];
-extern u8       D_801DACB0[];
-extern u8       D_801DACB4[];
-extern u8       D_801DAD00[48][2];
-extern u8       D_801DAD60[];
-extern u8       D_801DAD64[];
+extern u8            D_801DAC54[3][4];
+extern u8            D_801DAC60[];
+extern u8            D_801DACA8[];
+extern u8            D_801DACAC[];
+extern u8            D_801DACB0[];
+extern u8            D_801DACB4[];
+extern u8            D_801DAD00[48][2];
+extern u8            D_801DAD60[];
+extern u8            D_801DAD64[];
 /* The eight board layouts: up to nine digit rows each, a 9 ends the layout. */
-extern u8       D_801DAD90[8][9];
+extern u8            D_801DAD90[8][9];
 /* The numbers board's four digits, a message-run base byte then the limit the
  * round picks under. */
-extern u8       D_801DADD8[4][2];
+extern u8            D_801DADD8[4][2];
 /* The four board rounds: the weight the random pick compares, then the two digit
  * rows the round shows. 0xFF in the second row means the round shows one digit. */
-extern u8       D_801DADE0[4][3];
+extern u8            D_801DADE0[4][3];
 
 /* D_801DAE74 */
-extern Callback  g_Commu02Event3Step2Sub7StepHandlers[COMMU02_EVENT3_STEP2_SUB7_COUNT];
-extern u8        D_801DAE88[][6];
-extern const u8* D_801DB038[];
+extern GuestCallback g_Commu02Event3Step2Sub7StepHandlers[COMMU02_EVENT3_STEP2_SUB7_COUNT];
+extern u8            D_801DAE88[][6];
+extern const u8*     D_801DB038[];
 extern const u8* volatile D_801DB054;
 extern u8  D_801DB058[][5];
 /* g_CasinoStake */

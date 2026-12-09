@@ -12,7 +12,7 @@ MATCH void AreaAction_Run(s32 step_index) {
     if (index != 127) {
         handler = ((AreaActionCallback*)((AreaLoad*)g_AreaLoads[g_GameArea.area_id])->area_scripts)[index];
     } else {
-        handler = g_AreaActions[(s16)step_index];
+        handler = CALL_GUEST_AS(AreaActionCallback, g_AreaActions[(s16)step_index]);
     }
     handler(step_index, index);
 }

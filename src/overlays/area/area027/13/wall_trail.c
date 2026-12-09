@@ -13,15 +13,15 @@ static void      Area_WallTrailDraw(const void* trail);
 static POLY_FT4* Area_DrawDoorPanel(const Vec3S16* point, s32 angle, u32 texture);
 
 /* Dispatch handlers, indexed by work byte +0x01. */
-static Callback s_WallTrailModeHandlers[6] = {
-    Area_WallTrailStart, Area_WallTrailSpin,  Area_WallTrailArm,
-    Area_WallTrailShut,  Area_WallTrailSwing, Area_WallTrailOpen,
+static GuestCallback s_WallTrailModeHandlers[6] = {
+    GUEST_CELL(Area_WallTrailStart), GUEST_CELL(Area_WallTrailSpin),  GUEST_CELL(Area_WallTrailArm),
+    GUEST_CELL(Area_WallTrailShut),  GUEST_CELL(Area_WallTrailSwing), GUEST_CELL(Area_WallTrailOpen),
 };
 /* Variable-length script records; no reader names a field, so the block stays a byte array. */
 
 /* func_801F2C30 */
 MATCH static void Area_RunMode(void) {
-    SYS_DISPATCH_BYTE(s_WallTrailModeHandlers, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(s_WallTrailModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F2C74 */
@@ -880,13 +880,13 @@ AreaDefRow g_AreaDefRows[1] = {
 u8 g_AreaRoutePoints[24] = {160, 255, 227, 255, 223, 255, 60, 0, 227, 255, 223, 255,
                             0,   0,   84,  0,   223, 255, 0,  0, 0,   0,   192, 253};
 
-Callback g_AreaSteps[7] = {Area_AnswerDropEast,
-                           Area_AnswerDropWest,
-                           Area_AnswerPickScript,
-                           Area_AnswerPickScript_801F3690,
-                           Area_AnswerPickScript_801F36D0,
-                           Area_SpawnWallTrail,
-                           Area_ClearCellCodes};
+GuestCallback g_AreaSteps[7] = {GUEST_CELL(Area_AnswerDropEast),
+                                GUEST_CELL(Area_AnswerDropWest),
+                                GUEST_CELL(Area_AnswerPickScript),
+                                GUEST_CELL(Area_AnswerPickScript_801F3690),
+                                GUEST_CELL(Area_AnswerPickScript_801F36D0),
+                                GUEST_CELL(Area_SpawnWallTrail),
+                                GUEST_CELL(Area_ClearCellCodes)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

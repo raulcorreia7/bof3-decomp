@@ -50,7 +50,7 @@ u8                       D_801F0548[4] ALIGNED(4)                 = {0x14, 0x14,
 u8                       D_801F054C[4] ALIGNED(4)                 = {0x05, 0x04, 0x00, 0x00};
 u8                       D_801F0550[4] ALIGNED(4)                 = {0x06, 0x0C, 0x00, 0x00};
 /* D_801F0554 */
-Callback                 g_BMagicEffectModeHandlers[1] ALIGNED(4) = {(Callback)BMagic_VigorRunStep};
-Callback                 D_801F0558[1] ALIGNED(4)                 = {(Callback)BMagic_VigorSparkleUpdate};
+GuestCallback            g_BMagicEffectModeHandlers[1] ALIGNED(4) = {GUEST_CELL(BMagic_VigorRunStep)};
+GuestCallback            D_801F0558[1] ALIGNED(4)                 = {GUEST_CELL(BMagic_VigorSparkleUpdate)};
 BMagicEffect             D_801F055C[160] ALIGNED(4)               = {{0}};
 BMagicEffect* D_801F20DC ALIGNED(4)                               = NULL;

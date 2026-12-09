@@ -120,7 +120,7 @@ u8 g_AreaSetupStream[88] = {
 
 u8* g_AreaScripts[1] = {(u8*)g_AreaScripts};
 
-Callback g_AreaSteps[1] = {UI_MessageClearOnCancel};
+GuestCallback g_AreaSteps[1] = {GUEST_CELL(UI_MessageClearOnCancel)};
 
 /* D_801F4E4C */
 AreaLoad g_AreaLoad = {
@@ -164,18 +164,19 @@ u8 D_801F4F3C[12] = {
 };
 
 /* D_801F4F48 */
-Callback g_AreaCellTypeStepHandlers[5] = {func_801F3064, func_801F30F0, Area_WidenActor,
-                                          Area_RequestRestartOnEntryChange, Area_NarrowActorOrClear};
+GuestCallback g_AreaCellTypeStepHandlers[5] = {
+    GUEST_CELL(func_801F3064), GUEST_CELL(func_801F30F0), GUEST_CELL(Area_WidenActor),
+    GUEST_CELL(Area_RequestRestartOnEntryChange), GUEST_CELL(Area_NarrowActorOrClear)};
 
 /* D_801F4F5C */
-Callback g_AreaModeHandlers[2] = {Area_ActorNextStep, Area_UpdateHUD};
+GuestCallback g_AreaModeHandlers[2] = {GUEST_CELL(Area_ActorNextStep), GUEST_CELL(Area_UpdateHUD)};
 
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/g_AreaStepHandlers.inc.c"
 
 /* D_801F4F74 */
-Callback g_AreaSubStepHandlers[4] = {Area_SetScreenBottom, Area_RaiseHUDBanner, Area_CountHUDBannerHold,
-                                     Area_StepHUDBannerDown};
+GuestCallback g_AreaSubStepHandlers[4] = {GUEST_CELL(Area_SetScreenBottom), GUEST_CELL(Area_RaiseHUDBanner),
+                                          GUEST_CELL(Area_CountHUDBannerHold), GUEST_CELL(Area_StepHUDBannerDown)};
 
 u8 D_801F4F84[112] = {
     0x70, 0x30, 0x00, 0x00, 0x38, 0x10, 0x08, 0x50, 0x38, 0x08, 0x08, 0x60, 0x38, 0x10, 0x08, 0x68, 0x80, 0x18, 0x00,

@@ -101,5 +101,5 @@ MATCH static void BMagic_DeathSparkClear(void) {
 }
 
 /* D_801EF9C4 */
-Callback g_BMagicDeathSparkStepHandlers[4] = {Effect_StartOrbit, BMagic_DeathSparkConverge, Effect_StepOrbit,
-                                              BMagic_DeathSparkRun};
+GuestCallback g_BMagicDeathSparkStepHandlers[4] = {GUEST_CELL(Effect_StartOrbit), GUEST_CELL(BMagic_DeathSparkConverge),
+                                                   GUEST_CELL(Effect_StepOrbit), GUEST_CELL(BMagic_DeathSparkRun)};

@@ -1,10 +1,10 @@
 #include "sce15ef1_00.h"
 
 /* D_801D3918 */
-Callback g_SceneEntityDispatch[9] ALIGNED(4) = {
-    (Callback)Scene_Scenario15OrbStart, (Callback)Scene_Scenario15OrbGrow,    (Callback)Scene_Scenario15OrbHold,
-    (Callback)Scene_Scenario15OrbRise,  (Callback)Scene_Scenario15OrbSparkle, (Callback)Scene_Scenario15OrbLaunch,
-    (Callback)Scene_Scenario15OrbFly,   (Callback)Scene_Scenario15OrbFlyWait, (Callback)Scene_Scenario15OrbFade};
+GuestCallback g_SceneEntityDispatch[9] ALIGNED(4) = {
+    GUEST_CELL(Scene_Scenario15OrbStart), GUEST_CELL(Scene_Scenario15OrbGrow),    GUEST_CELL(Scene_Scenario15OrbHold),
+    GUEST_CELL(Scene_Scenario15OrbRise),  GUEST_CELL(Scene_Scenario15OrbSparkle), GUEST_CELL(Scene_Scenario15OrbLaunch),
+    GUEST_CELL(Scene_Scenario15OrbFly),   GUEST_CELL(Scene_Scenario15OrbFlyWait), GUEST_CELL(Scene_Scenario15OrbFade)};
 RECT D_801D393C[3] ALIGNED(4) = {
     {16, 40,  32, 48 },
     {48, 100, 96, 120},

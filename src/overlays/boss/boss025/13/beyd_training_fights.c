@@ -73,7 +73,7 @@ MATCH static void Boss_StartDeath(void) {
 
 /* func_800C1A68 */
 MATCH static void Boss_EnemyScriptMode(s32 index) {
-    g_BossBeydEnemyScriptModeHandlers[(u8)index]();
+    CALL_GUEST(g_BossBeydEnemyScriptModeHandlers[(u8)index])();
 }
 
 /* func_800C1AA0 */
@@ -103,7 +103,7 @@ MATCH static void Boss_BeydShowActorEntry(void) {
 
 /* func_800C1B6C */
 MATCH static void Boss_RunBeydDuelMode(void) {
-    SYS_DISPATCH_TASK(g_BossBeydDuelModeHandlers, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_BossBeydDuelModeHandlers, mode, g_Self);
 }
 
 /* func_800C1BB0 */
@@ -139,7 +139,7 @@ MATCH static void Boss_InitBeydDuelScript(void) {
 
 /* func_800C1C6C */
 MATCH static void Boss_RunBeydDuelHitStep(void) {
-    SYS_DISPATCH_TASK(g_BossBeydDuelHitStepHandlers, step, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_BossBeydDuelHitStepHandlers, step, g_Self);
 }
 
 /* func_800C1CB0 */
@@ -156,7 +156,7 @@ MATCH static void Boss_StartBeydDuelDeath(void) {
 
 /* func_800C1D2C */
 MATCH static void Boss_RunBeydDuelScript(s32 mode) {
-    g_BossBeydDuelScriptHandlers[(u8)mode]();
+    CALL_GUEST(g_BossBeydDuelScriptHandlers[(u8)mode])();
 }
 
 /* func_800C1D64 */
@@ -175,7 +175,7 @@ MATCH static void Boss_DoNothing_800C1D80(void) {
 
 /* func_800C1D88 */
 MATCH static void Boss_RunZigMode(void) {
-    SYS_DISPATCH_TASK(g_BossZigModeHandlers, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_BossZigModeHandlers, mode, g_Self);
 }
 
 /* func_800C1DCC */
@@ -208,7 +208,7 @@ MATCH static void Boss_ZigPickEnemyScript(void) {
 
 /* func_800C1EC8 */
 MATCH static void Boss_RunZigStrikeStep(void) {
-    SYS_DISPATCH_TASK(g_BossZigStrikeStepHandlers, step, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_BossZigStrikeStepHandlers, step, g_Self);
 }
 
 /* func_800C1F0C */
@@ -240,7 +240,7 @@ MATCH static void Boss_ZigApplyHit(void) {
 
 /* func_800C2030 */
 MATCH static void Boss_RunZigHitStep(void) {
-    SYS_DISPATCH_TASK(g_BossZigHitStepHandlers, step, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_BossZigHitStepHandlers, step, g_Self);
 }
 
 /* func_800C2074 */
@@ -257,7 +257,7 @@ MATCH static void Boss_StartZigDeath(void) {
 
 /* func_800C20F0 */
 MATCH static void Boss_RunZigScript(s32 mode) {
-    g_BossZigScriptHandlers[(u8)mode]();
+    CALL_GUEST(g_BossZigScriptHandlers[(u8)mode])();
 }
 
 /* func_800C2128 */
@@ -591,7 +591,7 @@ MATCH static void Boss_EndZigDuelBattle(void) {
 
 /* func_800C2FF4 */
 MATCH static void Boss_RunTurnCounterMode(void) {
-    SYS_DISPATCH_TASK(g_BossTurnCounterModeHandlers, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_BossTurnCounterModeHandlers, mode, g_Self);
 }
 
 /* func_800C3038 */
@@ -632,57 +632,68 @@ u16 g_BossBeydEnemyActions[4] = {0x0600, 0x0600, 0x0601, 0x0601};
 u16 g_BossZigSoundIds[4] = {0x0602, 0x0602, 0x0603, 0x0603};
 
 /* D_800C319C */
-Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript,
-                                   Battle_EnemyDoNothing,
-                                   Battle_EnemyRequestStance,
-                                   Battle_EnemyUpdateIdle,
-                                   Battle_EnemyModeStartAction,
-                                   Battle_EnemyUpdateStrike,
-                                   Boss_RunStep,
-                                   Battle_EnemyUpdateCast,
-                                   Battle_EnemyUpdateAction,
-                                   Battle_EnemyRunEscapeStep,
-                                   Battle_EnemyDoNothing,
-                                   func_801E5288};
+GuestCallback g_BossModeHandlers[12] = {GUEST_CELL(Boss_InitEnemyScript),
+                                        GUEST_CELL(Battle_EnemyDoNothing),
+                                        GUEST_CELL(Battle_EnemyRequestStance),
+                                        GUEST_CELL(Battle_EnemyUpdateIdle),
+                                        GUEST_CELL(Battle_EnemyModeStartAction),
+                                        GUEST_CELL(Battle_EnemyUpdateStrike),
+                                        GUEST_CELL(Boss_RunStep),
+                                        GUEST_CELL(Battle_EnemyUpdateCast),
+                                        GUEST_CELL(Battle_EnemyUpdateAction),
+                                        GUEST_CELL(Battle_EnemyRunEscapeStep),
+                                        GUEST_CELL(Battle_EnemyDoNothing),
+                                        GUEST_CELL(func_801E5288)};
 
 /* D_800C31CC */
-Callback g_BossStepHandlers[6] = {Battle_EnemyEnterStep1,   Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1,
-                                  Battle_EnemyUpdateRecoil, Boss_StartDeath,          Battle_EnemyRunHPChange};
+GuestCallback g_BossStepHandlers[6] = {GUEST_CELL(Battle_EnemyEnterStep1), GUEST_CELL(Battle_EnemyUpdateDamage),
+                                       GUEST_CELL(Battle_EnemyEnterStep1), GUEST_CELL(Battle_EnemyUpdateRecoil),
+                                       GUEST_CELL(Boss_StartDeath),        GUEST_CELL(Battle_EnemyRunHPChange)};
 
 /* D_800C31E4 */
-Callback g_BossBeydEnemyScriptModeHandlers[3] = {Boss_BeydForceAttack, Boss_DoNothing, Boss_BeydShowActorEntry};
+GuestCallback g_BossBeydEnemyScriptModeHandlers[3] = {GUEST_CELL(Boss_BeydForceAttack), GUEST_CELL(Boss_DoNothing),
+                                                      GUEST_CELL(Boss_BeydShowActorEntry)};
 
 /* D_800C31F0 */
-Callback g_BossBeydDuelModeHandlers[12] = {
-    Boss_InitBeydDuelScript,     Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
-    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Boss_RunBeydDuelHitStep,   Battle_EnemyUpdateCast,
-    Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     func_801E5288};
+GuestCallback g_BossBeydDuelModeHandlers[12] = {
+    GUEST_CELL(Boss_InitBeydDuelScript),     GUEST_CELL(Battle_EnemyDoNothing),
+    GUEST_CELL(Battle_EnemyRequestStance),   GUEST_CELL(Battle_EnemyUpdateIdle),
+    GUEST_CELL(Battle_EnemyModeStartAction), GUEST_CELL(Battle_EnemyUpdateStrike),
+    GUEST_CELL(Boss_RunBeydDuelHitStep),     GUEST_CELL(Battle_EnemyUpdateCast),
+    GUEST_CELL(Battle_EnemyUpdateAction),    GUEST_CELL(Battle_EnemyRunEscapeStep),
+    GUEST_CELL(Battle_EnemyDoNothing),       GUEST_CELL(func_801E5288)};
 
 /* D_800C3220 */
-Callback g_BossBeydDuelHitStepHandlers[6] = {Battle_EnemyEnterStep1,  Battle_EnemyUpdateDamage,
-                                             Battle_EnemyEnterStep1,  Battle_EnemyUpdateRecoil,
-                                             Boss_StartBeydDuelDeath, Battle_EnemyRunHPChange};
+GuestCallback g_BossBeydDuelHitStepHandlers[6] = {
+    GUEST_CELL(Battle_EnemyEnterStep1),   GUEST_CELL(Battle_EnemyUpdateDamage), GUEST_CELL(Battle_EnemyEnterStep1),
+    GUEST_CELL(Battle_EnemyUpdateRecoil), GUEST_CELL(Boss_StartBeydDuelDeath),  GUEST_CELL(Battle_EnemyRunHPChange)};
 
 /* D_800C3238 */
-Callback g_BossBeydDuelScriptHandlers[3] = {Boss_BeydSelectTarget, Boss_DoNothing_800C1D78, Boss_DoNothing_800C1D80};
+GuestCallback g_BossBeydDuelScriptHandlers[3] = {GUEST_CELL(Boss_BeydSelectTarget), GUEST_CELL(Boss_DoNothing_800C1D78),
+                                                 GUEST_CELL(Boss_DoNothing_800C1D80)};
 
 /* D_800C3244 */
-Callback g_BossZigModeHandlers[12] = {Boss_InitZigScript,        Battle_EnemyDoNothing,       Boss_ZigPickEnemyScript,
-                                      Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Boss_RunZigStrikeStep,
-                                      Boss_RunZigHitStep,        Battle_EnemyUpdateCast,      Battle_EnemyUpdateAction,
-                                      Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
+GuestCallback g_BossZigModeHandlers[12] = {
+    GUEST_CELL(Boss_InitZigScript),          GUEST_CELL(Battle_EnemyDoNothing),
+    GUEST_CELL(Boss_ZigPickEnemyScript),     GUEST_CELL(Battle_EnemyUpdateIdle),
+    GUEST_CELL(Battle_EnemyModeStartAction), GUEST_CELL(Boss_RunZigStrikeStep),
+    GUEST_CELL(Boss_RunZigHitStep),          GUEST_CELL(Battle_EnemyUpdateCast),
+    GUEST_CELL(Battle_EnemyUpdateAction),    GUEST_CELL(Battle_EnemyRunEscapeStep),
+    GUEST_CELL(Battle_EnemyDoNothing),       GUEST_CELL(func_801E5288)};
 
 /* D_800C3274 */
-Callback g_BossZigStrikeStepHandlers[2] = {Boss_ZigWaitAttackSE, Boss_ZigApplyHit};
+GuestCallback g_BossZigStrikeStepHandlers[2] = {GUEST_CELL(Boss_ZigWaitAttackSE), GUEST_CELL(Boss_ZigApplyHit)};
 
 /* D_800C327C */
-Callback g_BossZigHitStepHandlers[6] = {Battle_EnemyEnterStep1,   Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1,
-                                        Battle_EnemyUpdateRecoil, Boss_StartZigDeath,       Battle_EnemyRunHPChange};
+GuestCallback g_BossZigHitStepHandlers[6] = {GUEST_CELL(Battle_EnemyEnterStep1), GUEST_CELL(Battle_EnemyUpdateDamage),
+                                             GUEST_CELL(Battle_EnemyEnterStep1), GUEST_CELL(Battle_EnemyUpdateRecoil),
+                                             GUEST_CELL(Boss_StartZigDeath),     GUEST_CELL(Battle_EnemyRunHPChange)};
 
 /* D_800C3294 */
-Callback g_BossZigScriptHandlers[3]       = {Boss_ZigSelectTarget, Boss_MarkZigStruck, Boss_DoNothing_800C217C};
+GuestCallback g_BossZigScriptHandlers[3]       = {GUEST_CELL(Boss_ZigSelectTarget), GUEST_CELL(Boss_MarkZigStruck),
+                                                  GUEST_CELL(Boss_DoNothing_800C217C)};
 /* D_800C32A0 */
-Callback g_BossTurnCounterModeHandlers[2] = {Boss_BeydWaitPanel, Boss_BeydDrawTurnCounter};
+GuestCallback g_BossTurnCounterModeHandlers[2] = {GUEST_CELL(Boss_BeydWaitPanel), GUEST_CELL(Boss_BeydDrawTurnCounter)};
 
 /* D_800C32A8 */
 u8 g_BossTurnsLeftText[12] = {0x74, 0x75, 0x72, 0x6E, 0x73, 0xFF, 0x6C, 0x65, 0x66, 0x74, 0x00, 0x00};

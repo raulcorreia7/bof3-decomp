@@ -17,6 +17,7 @@ Area_EnablePatrolWatchX = { addr = 0x801F314C, type = "func", source = "Enables 
 Area_DisablePatrolWatchX = { addr = 0x801F3174, type = "func", source = "Disables the inner manor patrol guard's X-axis sight check." }
 Area_EnablePatrolWatchY = { addr = 0x801F319C, type = "func", source = "Enables the inner manor patrol guard's Y-axis sight check." }
 Area_DisablePatrolWatchY = { addr = 0x801F31C4, type = "func", source = "Disables the inner manor patrol guard's Y-axis sight check." }
+Area_GiveEgg = { addr = 0x801F31EC, type = "func" }
 Area_SubCameraOffsetY20 = { addr = 0x801F3230, type = "func", source = "Subtracts 0x14 from g_AreaCameraOffsetY, the Y shift Camera_SetMatrix adds to the projected camera translation, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_AddCameraOffsetY20 = { addr = 0x801F3258, type = "func", source = "Adds 0x14 to g_AreaCameraOffsetY, the Y shift Camera_SetMatrix adds to the projected camera translation, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_ResetCameraBGM = { addr = 0x801F3280, type = "func", source = "Resets the camera Y offset and stops the current BGM sequence." }

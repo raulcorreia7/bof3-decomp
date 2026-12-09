@@ -103,7 +103,7 @@ MATCH static void Area_RingGrowDraw(void* position, s32 radius1, s32 radius2) {
 
 /* func_801F30EC */
 MATCH static void Area_RelayPlatformSlideUpdate(void) {
-    SYS_DISPATCH_BYTE(g_AreaRelayPlatformSlideStepHandlers, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE_CELL(g_AreaRelayPlatformSlideStepHandlers, SELF(Actor)->header.step);
 }
 
 /* func_801F3130 */
@@ -621,4 +621,5 @@ MATCH void Area_RelayPlatformInit(void) {
 }
 
 /* D_801F4890 */
-Callback g_AreaModeHandlers[3] = {Area_RingGrowStart, Area_RingGrowRun, Area_ClearActor};
+GuestCallback g_AreaModeHandlers[3] = {GUEST_CELL(Area_RingGrowStart), GUEST_CELL(Area_RingGrowRun),
+                                       GUEST_CELL(Area_ClearActor)};

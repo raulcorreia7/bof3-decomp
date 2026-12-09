@@ -11,9 +11,9 @@
 /* The flag that gates the camera step. */
 /* The state handler tables the dispatchers index. */
 /* D_801F3E68 */
-extern Callback g_AreaDragnierPanesModeHandlers[];
+extern GuestCallback g_AreaDragnierPanesModeHandlers[];
 /* The palette-dirty byte the setup step clears. */
-extern u8       D_801F4960;
+extern u8            D_801F4960;
 
 /* The palette row clear the setup step enters. */
 

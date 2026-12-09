@@ -795,15 +795,16 @@ u8 g_AreaCameraScript2[24] = {232, 2, 244, 5,  0,   120, 178, 10, 227, 69, 95, 9
 
 u8* g_AreaCameraScripts[3] = {g_AreaCameraScript0, g_AreaCameraScript1, g_AreaCameraScript2};
 
-Callback g_AreaSteps[6] = {Area_AnswerSetChoiceResult,     Area_AnswerSetChoiceResult_801F2C74,
-                           Area_AnswerPickScript,          func_801F2D20,
-                           Area_AnswerPickScript_801F2DA4, Area_AnswerPickScript_801F2DE4};
+GuestCallback g_AreaSteps[6] = {
+    GUEST_CELL(Area_AnswerSetChoiceResult),     GUEST_CELL(Area_AnswerSetChoiceResult_801F2C74),
+    GUEST_CELL(Area_AnswerPickScript),          GUEST_CELL(func_801F2D20),
+    GUEST_CELL(Area_AnswerPickScript_801F2DA4), GUEST_CELL(Area_AnswerPickScript_801F2DE4)};
 
 u8 g_AreaSetupChain0[12] = {208, 0, 0, 35, 208, 8, 128, 5, 255, 0, 0, 0};
 
 u8* g_AreaSetupLists[1] = {g_AreaSetupChain0};
 
-Callback g_AreaAreaScripts[1] = {Area_RunSubStep};
+GuestCallback g_AreaAreaScripts[1] = {GUEST_CELL(Area_RunSubStep)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,
@@ -829,6 +830,6 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
 u16 D_801F4C70[6] = {65535, 65535, 65535, 65535, 65535, 65535};
 
 /* D_801F4C7C */
-Callback g_AreaSubStepHandlers[2] = {func_801F2E68, func_801F2EA8};
+GuestCallback g_AreaSubStepHandlers[2] = {GUEST_CELL(func_801F2E68), GUEST_CELL(func_801F2EA8)};
 
 s8 D_801F4C84[16] = {-1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0};

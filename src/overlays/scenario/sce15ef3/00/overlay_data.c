@@ -12,5 +12,5 @@ s8 g_SceneSparkEmitterOffsets[8][2] ALIGNED(4) = {
     {22, 20}
 };
 /* D_801D27C0 */
-Callback g_SceneEntityDispatch[3] ALIGNED(4) = {(Callback)Scene_Scenario15SparksStart,
-                                                (Callback)Scene_Scenario15SparksRun, (Callback)Scene_ClearActor};
+GuestCallback g_SceneEntityDispatch[3] ALIGNED(4) = {
+    GUEST_CELL(Scene_Scenario15SparksStart), GUEST_CELL(Scene_Scenario15SparksRun), GUEST_CELL(Scene_ClearActor)};

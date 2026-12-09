@@ -108,8 +108,8 @@ void Scene_RemoveRyuYoung(void);
 void                    Scene_RunFrame(void);
 extern ScenarioHandlers g_Scenario05Handlers;
 /* D_801FD67C */
-extern Callback         g_Scenario05RunHandlers[];
+extern GuestCallback    g_Scenario05RunHandlers[];
 /* D_801FD6A8 */
-extern Callback         g_Scenario05DispatchHandlers[];
+extern GuestCallback    g_Scenario05DispatchHandlers[];
 
 #endif

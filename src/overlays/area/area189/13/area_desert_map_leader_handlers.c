@@ -1,5 +1,6 @@
 #include "area189_13.h"
 
 /* D_801F62F4 */
-Callback g_AreaDesertMapLeaderStepHandlers[5] = {Area_DesertMapLeaderStart, Area_DesertMapLeaderProject,
-                                                 Area_DesertMapLeaderControl, func_801F53E4, Area_DesertMapLeaderTurn};
+GuestCallback g_AreaDesertMapLeaderStepHandlers[5] = {
+    GUEST_CELL(Area_DesertMapLeaderStart), GUEST_CELL(Area_DesertMapLeaderProject),
+    GUEST_CELL(Area_DesertMapLeaderControl), GUEST_CELL(func_801F53E4), GUEST_CELL(Area_DesertMapLeaderTurn)};

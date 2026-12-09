@@ -226,7 +226,7 @@ MATCH void BMagic_BenedictionMemberEnd(void) {
 
 /* func_801EF860 */
 MATCH static void BMagic_BenedictionMemberUpdate(void) {
-    SYS_DISPATCH_TASK(g_BMagicBenedictionMemberModeHandlers, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_BMagicBenedictionMemberModeHandlers, mode, g_Self);
 }
 
 /* Shared code, placed here for link order. */

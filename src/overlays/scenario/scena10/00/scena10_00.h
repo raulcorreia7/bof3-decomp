@@ -170,8 +170,8 @@ void Scene_StashPartyExceptRyuAdult(void);
 void                    Scene_RunFrame(void);
 extern ScenarioHandlers g_Scenario10Handlers;
 /* D_801FE9B0 */
-extern Callback         g_Scenario10RunHandlers[];
+extern GuestCallback    g_Scenario10RunHandlers[];
 /* D_801FE9C8 */
-extern Callback         g_Scenario10DispatchHandlers[];
+extern GuestCallback    g_Scenario10DispatchHandlers[];
 
 #endif

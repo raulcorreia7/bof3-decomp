@@ -360,9 +360,9 @@ u8* g_AreaSetupLists[12] = {g_AreaSetupList0, g_AreaSetupList1, g_AreaSetupList2
                             g_AreaSetupList4, g_AreaSetupList5, g_AreaSetupList6,  g_AreaSetupList7,
                             g_AreaSetupList8, g_AreaSetupList9, g_AreaSetupList10, g_AreaSetupList11};
 
-Callback g_AreaSteps[2] = {Area_AnswerPickScript, UI_MessageAnswerSelectValue};
+GuestCallback g_AreaSteps[2] = {GUEST_CELL(Area_AnswerPickScript), GUEST_CELL(UI_MessageAnswerSelectValue)};
 
-Callback g_AreaAreaScripts[2] = {Area_DispatchActorFacing, Area_StartActorRoute};
+GuestCallback g_AreaAreaScripts[2] = {GUEST_CELL(Area_DispatchActorFacing), GUEST_CELL(Area_StartActorRoute)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

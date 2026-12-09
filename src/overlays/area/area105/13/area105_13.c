@@ -155,4 +155,5 @@ MATCH void func_801F32B0(void) {
 }
 
 /* D_801F3320 */
-Callback g_AreaStepHandlers[4] = {func_801F2C48, func_801F2C94, func_801F2CDC, func_801F2D38};
+GuestCallback g_AreaStepHandlers[4] = {GUEST_CELL(func_801F2C48), GUEST_CELL(func_801F2C94), GUEST_CELL(func_801F2CDC),
+                                       GUEST_CELL(func_801F2D38)};

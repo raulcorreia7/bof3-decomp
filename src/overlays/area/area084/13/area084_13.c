@@ -117,7 +117,7 @@ AreaDefRow g_AreaDefRows[1] = {
     {{24, 0, 1, 128}, g_AreaDefTarget0}
 };
 
-Callback g_AreaAreaScripts[1] = {func_801F2C04};
+GuestCallback g_AreaAreaScripts[1] = {GUEST_CELL(func_801F2C04)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,

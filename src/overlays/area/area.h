@@ -169,53 +169,53 @@ ASSERT_OFFSET(TorchGaugeCells, rows, 0x00);
 
 /* D_80143F06 */
 FAKE_ALIAS_DECL(u8 g_GameLastCellType);
-void            func_801F2C18(void);
-void            func_801F2C30(void);
+void                 func_801F2C18(void);
+void                 func_801F2C30(void);
 /* func_801F2C38 */
-void            func_801F2C48(void);
-void            func_801F2C5C(void);
-void            func_801F2C88(void);
-void            func_801F2C8C(void);
-void            func_801F2D18(void);
+void                 func_801F2C48(void);
+void                 func_801F2C5C(void);
+void                 func_801F2C88(void);
+void                 func_801F2C8C(void);
+void                 func_801F2D18(void);
 /* D_801D4285 */
-extern u8       g_MenuMasterStep;
-void            func_801F2E1C(void);
-void            func_801F2ED8(void);
-void            func_801F2EEC(void);
-void            func_801F2F24(void);
-void            func_801F309C(void);
-void            func_801F3120(void);
-void            func_801F314C(void);
-void            func_801F31EC(void);
-void            func_801F3244(void);
-void            func_801F3264(void);
+extern u8            g_MenuMasterStep;
+void                 func_801F2E1C(void);
+void                 func_801F2ED8(void);
+void                 func_801F2EEC(void);
+void                 func_801F2F24(void);
+void                 func_801F309C(void);
+void                 func_801F3120(void);
+void                 func_801F314C(void);
+void                 func_801F31EC(void);
+void                 func_801F3244(void);
+void                 func_801F3264(void);
 /* func_801F3360 */
-void            Area_ActorZoomOut(void);
-s32             Actor_StartMessage(ScriptState* entry_record);
-void            func_801F34E0(void);
-void            func_801F35FC(void);
-void            func_801F3690(void);
-void            func_801F36A4(void);
-void            func_801F3750(void);
-void            func_801F385C(void);
-void            func_801F38DC(void);
-void            func_801F39BC(void);
-void            func_801F39D8(s32 x, s32 y, u32 sprite_id);
-void            Area_DrawHUDSprite(s32 x, s32 y, u32 sprite_id);
-void            func_801F3A64(void);
-void            func_801F3A78(void);
-void            func_801F3D28(void);
-void            Area_DrawHUDBanner(s16 x, s16 y);
-void            func_801F4178(void);
-void            func_801F41D8(void);
-void            func_801F455C(void);
-void            func_801F45CC(void);
-void            func_801F4768(void);
-void            func_801F34C8(void);
-void            func_801F368C(void);
-extern Callback D_801F4F64[];
+void                 Area_ActorZoomOut(void);
+s32                  Actor_StartMessage(ScriptState* entry_record);
+void                 func_801F34E0(void);
+void                 func_801F35FC(void);
+void                 func_801F3690(void);
+void                 func_801F36A4(void);
+void                 func_801F3750(void);
+void                 func_801F385C(void);
+void                 func_801F38DC(void);
+void                 func_801F39BC(void);
+void                 func_801F39D8(s32 x, s32 y, u32 sprite_id);
+void                 Area_DrawHUDSprite(s32 x, s32 y, u32 sprite_id);
+void                 func_801F3A64(void);
+void                 func_801F3A78(void);
+void                 func_801F3D28(void);
+void                 Area_DrawHUDBanner(s16 x, s16 y);
+void                 func_801F4178(void);
+void                 func_801F41D8(void);
+void                 func_801F455C(void);
+void                 func_801F45CC(void);
+void                 func_801F4768(void);
+void                 func_801F34C8(void);
+void                 func_801F368C(void);
+extern GuestCallback D_801F4F64[];
 
-extern Callback D_801F5804[];
+extern GuestCallback D_801F5804[];
 
 /* Ask Actor_ClaimSlot what the party battler in `slot` finds at its position: aim the task at the battler, look the party slot's selection up in `table`, run the probe of `type`, and store a found result in the battler's unk_0B. */
 static inline void Area_ClaimPartyActor(s32 slot, const u8* table, s32 type) {
@@ -325,7 +325,7 @@ static inline s32 Area_StepIntoTrigger(s32 x, s32 y, s32 first_row) {
             SELF(Actor)->param.value = 0;                                                                          \
         }                                                                                                          \
                                                                                                                    \
-        steps[SELF(Actor)->header.mode]();                                                                         \
+        CALL_GUEST(steps[SELF(Actor)->header.mode])();                                                             \
     }
 
 /* Write the actor index of `record` (its distance from the actor table `base`) in script variable 3 as its own block; `part` and `step` are the caller's pinned temporaries. */
@@ -347,12 +347,12 @@ void Area_ClaimSpawnSlot(void);
 s32  Area_UpdateSpawnSlots(void);
 void Area_DrawSpawnSlot(AreaSpawnSlot* slot);
 
-void            Area_EncounterRollThreshold(u32 keep_armed);
-s8              Area_FindOverlappingActor(void);
-u8              Area_StartActorWalkTo(s32 pos_x, s32 pos_y, s32 step_count, ScriptState* deltas);
-extern Callback g_AreaStepHandlers[];
+void                 Area_EncounterRollThreshold(u32 keep_armed);
+s8                   Area_FindOverlappingActor(void);
+u8                   Area_StartActorWalkTo(s32 pos_x, s32 pos_y, s32 step_count, ScriptState* deltas);
+extern GuestCallback g_AreaStepHandlers[];
 /* D_801F33B4 (area021), D_801F362C (area010), D_801F3808 (area150), D_801F39FC (area193), D_801F3AD4 (area005), D_801F4AFC (area057), D_801F533C (area094), D_801F56C4 (area042), D_801F5CD8 (area049/14), D_801F6B1C (area077) */
-extern u16      g_AreaAnswerMessages[];
+extern u16           g_AreaAnswerMessages[];
 
 bool Game_RequestInteract(void);
 

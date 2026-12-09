@@ -4,5 +4,5 @@ MATCH void Effect_SparkleUpdateMode(void) {
     BMagicEffect* work;
 
     work = g_BMagicSparkle;
-    g_BMagicSparkleRecordModeHandlers[work->header.mode]();
+    CALL_GUEST(g_BMagicSparkleRecordModeHandlers[work->header.mode])();
 }

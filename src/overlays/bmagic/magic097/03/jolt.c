@@ -28,7 +28,7 @@ MATCH static void BMagic_JoltStart(void) {
 
 /* func_801EEFC8 */
 MATCH static void BMagic_JoltBoltUpdate(void) {
-    SYS_DISPATCH_BYTE((g_BMagicEffectModeHandlers + 1), SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL((g_BMagicEffectModeHandlers + 1), SELF(PartyMember)->header.step);
     Battle_ProjectRange();
     if (SELF(PartyMember)->header.step != 0 && SELF(PartyMember)->header.flags != 0) {
         Effect_SetActorMatrixRolled();
@@ -78,5 +78,6 @@ MATCH static void BMagic_JoltBoltRise(void) {
 #include "overlays/bmagic/shared/Effect_ReleaseTarget.inc.c"
 
 /* D_801F0AC0 */
-Callback g_BMagicEffectModeHandlers[5] = {BMagic_JoltBoltUpdate, Effect_CountDownAndPickRandom, BMagic_JoltBoltRise,
-                                          Effect_ReleaseTarget, Effect_CountDownByTwoAndEnd};
+GuestCallback g_BMagicEffectModeHandlers[5] = {
+    GUEST_CELL(BMagic_JoltBoltUpdate), GUEST_CELL(Effect_CountDownAndPickRandom), GUEST_CELL(BMagic_JoltBoltRise),
+    GUEST_CELL(Effect_ReleaseTarget), GUEST_CELL(Effect_CountDownByTwoAndEnd)};

@@ -3,7 +3,7 @@
 
 /* func_800980A8 */
 MATCH void Battle_UpdateExamineCommand(void) {
-    g_BattleExamineStepHandlers[g_Battle.ui_step]();
+    CALL_GUEST(g_BattleExamineStepHandlers[g_Battle.ui_step])();
 }
 
 /* func_800980E4 */
@@ -78,5 +78,6 @@ MATCH static void Battle_CancelExamine(void) {
 }
 
 /* D_800B4418 */
-Callback g_BattleExamineStepHandlers[4] = {Battle_StartExamineTarget, Battle_SelectExamineEnemyTarget,
-                                           Battle_ConfirmExamine, Battle_CancelExamine};
+GuestCallback g_BattleExamineStepHandlers[4] = {GUEST_CELL(Battle_StartExamineTarget),
+                                                GUEST_CELL(Battle_SelectExamineEnemyTarget),
+                                                GUEST_CELL(Battle_ConfirmExamine), GUEST_CELL(Battle_CancelExamine)};

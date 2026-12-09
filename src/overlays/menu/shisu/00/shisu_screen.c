@@ -10,7 +10,7 @@ static u8   Shisu_ScoreDish(void);
 /* The shisu overlay entry: the shared menu step byte selects the handler. */
 /* func_801D0D80 */
 MATCH void Menu_UpdateShisuStep(void) {
-    SYS_DISPATCH_BYTE(g_ShisuStepHandlers, g_MenuStep.step);
+    SYS_DISPATCH_BYTE_CELL(g_ShisuStepHandlers, g_MenuStep.step);
 }
 
 /* func_801D0DBC */
@@ -37,7 +37,7 @@ MATCH void Shisu_Begin(void) {
 
 /* func_801D0E4C */
 MATCH void Menu_UpdateShisuStep1(void) {
-    SYS_DISPATCH_BYTE(g_ShisuStep1SubStepHandlers, g_MenuStep.sub_step);
+    SYS_DISPATCH_BYTE_CELL(g_ShisuStep1SubStepHandlers, g_MenuStep.sub_step);
 }
 
 /* func_801D0E88 */
@@ -64,7 +64,7 @@ MATCH void Shisu_FadeInWait(void) {
 
 /* func_801D0F24 */
 MATCH void Menu_UpdateShisuStep3(void) {
-    SYS_DISPATCH_BYTE(g_ShisuStep3SubStepHandlers, g_MenuStep.sub_step);
+    SYS_DISPATCH_BYTE_CELL(g_ShisuStep3SubStepHandlers, g_MenuStep.sub_step);
 }
 
 /* func_801D0F60 */
@@ -135,7 +135,7 @@ MATCH void Shisu_End(void) {
 /* func_801D11A4 */
 MATCH void Menu_UpdateShisuStep2(void) {
     Menu_DrawClutStrip(g_SaveData.window_clut);
-    g_ShisuStep2SubStepHandlers[g_MenuStep.sub_step]();
+    CALL_GUEST(g_ShisuStep2SubStepHandlers[g_MenuStep.sub_step])();
 }
 
 /* Reads the command row input: left and right flip mix or leave, up and down open the ingredient list. */
@@ -320,7 +320,7 @@ MATCH void Shisu_RunIngredientMenu(void) {
 MATCH void Menu_RunShisuStep2Sub2(void) {
     Callback handler;
 
-    handler = g_ShisuStep2Sub2StepHandlers[g_MenuStep.state];
+    handler = CALL_GUEST(g_ShisuStep2Sub2StepHandlers[g_MenuStep.state]);
     handler();
     Shisu_UpdateBase();
     Shisu_UpdateTopping();

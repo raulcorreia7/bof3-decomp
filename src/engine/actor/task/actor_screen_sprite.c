@@ -3,7 +3,7 @@
 
 /* func_8019A3B8 */
 MATCH void Actor_ScreenSpriteUpdate(void) {
-    g_ActorScreenSpriteModeHandlers[SELF(Actor)->header.mode]();
+    CALL_GUEST(g_ActorScreenSpriteModeHandlers[SELF(Actor)->header.mode])();
 }
 
 /* The retail leaves the work pointer in $a1 at this call. */
@@ -63,7 +63,7 @@ MATCH void Actor_ScreenSpriteStart(void) {
 
 /* func_8019A53C */
 MATCH void Actor_ScreenSpriteTypeUpdate(void) {
-    g_ActorScreenSpriteTypeHandlers[SELF(Actor)->vars[3]]();
+    CALL_GUEST(g_ActorScreenSpriteTypeHandlers[SELF(Actor)->vars[3]])();
 }
 
 /* func_8019A580 */
@@ -147,14 +147,14 @@ MATCH void Actor_ScreenSpriteEnd(void) {
 
 /* func_8019A804 */
 MATCH void Actor_ScreenSpriteDriftUpdate(void) {
-    g_ActorScreenSpriteDriftModeHandlers[SELF(Actor)->header.mode]();
+    CALL_GUEST(g_ActorScreenSpriteDriftModeHandlers[SELF(Actor)->header.mode])();
 }
 
 /* func_8019A848 */
 MATCH void Actor_ScreenSpriteDriftTypeUpdate(void) {
     Actor* work;
 
-    g_ActorScreenSpriteDriftTypeHandlers[SELF(Actor)->vars[3]]();
+    CALL_GUEST(g_ActorScreenSpriteDriftTypeHandlers[SELF(Actor)->vars[3]])();
 
     work = SELF(Actor);
     work->screen_x += work->vel.x;

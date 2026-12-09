@@ -62,7 +62,7 @@ MATCH void BMagic_TimedBlowWait(void) {
 
 /* func_801EEF3C */
 MATCH void BMagic_TimedBlowModeRun(void) {
-    SYS_DISPATCH_BYTE(g_BMagicEffectModeHandlers, SELF(PartyMember)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(g_BMagicEffectModeHandlers, SELF(PartyMember)->header.mode);
 }
 
 /* func_801EEF80 */
@@ -152,4 +152,4 @@ static const BMagicTimedBlowCopyStepHandlers s_BMagicTimedBlowCopyStepHandlers =
 };
 
 /* D_801EF3E8 */
-Callback g_BMagicEffectModeHandlers[1] = {BMagic_TimedBlowCopyUpdate};
+GuestCallback g_BMagicEffectModeHandlers[1] = {GUEST_CELL(BMagic_TimedBlowCopyUpdate)};

@@ -9,7 +9,7 @@ void* D_801F4C88[1] ALIGNED(4)          = {(void*)D_801F4C88};
 u8    D_801F4C8C[24] ALIGNED(4)         = {0x31, 0x07, 0x00, 0x00, 0xEB, 0xDA, 0xE3, 0x05, 0xA1, 0x0E, 0xA0, 0x00,
                                            0xFF, 0x00, 0x00, 0x00, 0xE8, 0x02, 0xF2, 0x01, 0x22, 0xA2, 0xEF, 0x00};
 u8*   D_801F4CA4[3] ALIGNED(4)          = {D_801F4C8C, D_801F4C8C + 0x4, D_801F4C8C + 0x10};
-Callback g_AreaSteps[1]                 = {UI_MessageClearOnCancel};
+GuestCallback g_AreaSteps[1]            = {GUEST_CELL(UI_MessageClearOnCancel)};
 
 /* D_801F4CB4 */
 AreaLoad g_AreaLoad = {
@@ -34,28 +34,29 @@ AreaLoad g_AreaLoad = {
     NULL,
     Area_Init,
 };
-WorldMapMessageRow D_801F4CF8[3] ALIGNED(4) = {{{150, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}},
-                                               {{146, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2}},
-                                               {{147, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3}}};
-Callback D_801F4D58[15] ALIGNED(4)  = {(Callback)Area_WorldMapStartScene, (Callback)func_801F2FB0,
-                                       (Callback)Area_WidenActor,         (Callback)Area_RequestRestartOnEntryChange,
-                                       (Callback)Area_ActorZoomOut,       (Callback)Area_ActorNextStep,
-                                       (Callback)Area_UpdateHUD,          (Callback)Area_SlideScreenLeft,
-                                       (Callback)Area_SlideScreenX,       (Callback)Area_Update,
-                                       (Callback)Area_SlideHUDBannerLeft, (Callback)Area_SetScreenBottom,
-                                       (Callback)Area_RaiseHUDBanner,     (Callback)Area_CountHUDBannerHold,
-                                       (Callback)Area_StepHUDBannerDown};
-u8       D_801F4D94[112] ALIGNED(4) = {
+WorldMapMessageRow D_801F4CF8[3] ALIGNED(4)  = {{{150, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}},
+                                                {{146, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2}},
+                                                {{147, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3}}};
+GuestCallback      D_801F4D58[15] ALIGNED(4) = {
+    GUEST_CELL(Area_WorldMapStartScene), GUEST_CELL(func_801F2FB0),
+    GUEST_CELL(Area_WidenActor),         GUEST_CELL(Area_RequestRestartOnEntryChange),
+    GUEST_CELL(Area_ActorZoomOut),       GUEST_CELL(Area_ActorNextStep),
+    GUEST_CELL(Area_UpdateHUD),          GUEST_CELL(Area_SlideScreenLeft),
+    GUEST_CELL(Area_SlideScreenX),       GUEST_CELL(Area_Update),
+    GUEST_CELL(Area_SlideHUDBannerLeft), GUEST_CELL(Area_SetScreenBottom),
+    GUEST_CELL(Area_RaiseHUDBanner),     GUEST_CELL(Area_CountHUDBannerHold),
+    GUEST_CELL(Area_StepHUDBannerDown)};
+u8 D_801F4D94[112] ALIGNED(4) = {
     0x70, 0x30, 0x00, 0x00, 0x38, 0x10, 0x08, 0x50, 0x38, 0x08, 0x08, 0x60, 0x38, 0x10, 0x08, 0x68, 0x80, 0x18, 0x00,
     0x38, 0x08, 0x18, 0x00, 0x50, 0x08, 0x08, 0x40, 0x50, 0x08, 0x08, 0x48, 0x50, 0x08, 0x08, 0x40, 0x58, 0x08, 0x08,
     0x48, 0x58, 0x08, 0x08, 0x40, 0x60, 0x08, 0x08, 0x48, 0x60, 0x08, 0x08, 0x40, 0x68, 0x08, 0x08, 0x48, 0x68, 0x08,
     0x08, 0x50, 0x50, 0x08, 0x08, 0x58, 0x50, 0x08, 0x08, 0x50, 0x58, 0x08, 0x08, 0x58, 0x58, 0x08, 0x08, 0x50, 0x60,
     0x08, 0x08, 0x58, 0x60, 0x08, 0x08, 0x50, 0x68, 0x08, 0x08, 0x58, 0x68, 0x10, 0x00, 0x06, 0x00, 0x80, 0x00, 0x08,
     0x00, 0x20, 0x00, 0x0A, 0x00, 0x40, 0x00, 0x0C, 0x00, 0x08, 0x00, 0x0E, 0x00, 0x04, 0x00, 0x12, 0x00};
-Callback D_801F4E04[3] ALIGNED(4)      = {(Callback)Area_ActorSpawnFlock, (Callback)Area_ActorStartFlying,
-                                          (Callback)Area_ActorFly};
+GuestCallback D_801F4E04[3] ALIGNED(4)      = {GUEST_CELL(Area_ActorSpawnFlock), GUEST_CELL(Area_ActorStartFlying),
+                                               GUEST_CELL(Area_ActorFly)};
 /* D_801F4E10 */
-Vec2U16  g_FlockVelocity[4] ALIGNED(4) = {
+Vec2U16       g_FlockVelocity[4] ALIGNED(4) = {
     {0,     57344},
     {57344, 0    },
     {0,     8192 },
@@ -68,4 +69,4 @@ u8 g_FlockScript[4][2] ALIGNED(4) = {
     {0x01, 0x00},
     {0x01, 0x01}
 };
-Callback D_801F4E28[2] ALIGNED(4) = {(Callback)func_801F44D0, (Callback)Area_StepStreamSetDrawMode};
+GuestCallback D_801F4E28[2] ALIGNED(4) = {GUEST_CELL(func_801F44D0), GUEST_CELL(Area_StepStreamSetDrawMode)};

@@ -705,10 +705,11 @@ u8 g_AreaSetupChain3[16] = {249, 4, 241, 2, 11, 208, 0, 0, 53, 253, 208, 0, 0, 5
 
 u8* g_AreaSetupLists[4] = {g_AreaSetupChain0, g_AreaSetupChain1, g_AreaSetupChain2, g_AreaSetupChain3};
 
-Callback g_AreaSteps[10] = {Area_ChoiceSetGateFlag5, Area_ChoiceSetGateFlag11, Area_ChoiceSetGateFlag10,
-                            Area_ChoiceSetGateFlag9, Area_ChoiceSetGateFlag8,  Area_AnswerStartPuzzle,
-                            UI_MessageClearRequest,  UI_MessageClear,          Area_SpawnActorFromRecord,
-                            Area_NudgeActorX};
+GuestCallback g_AreaSteps[10] = {GUEST_CELL(Area_ChoiceSetGateFlag5),   GUEST_CELL(Area_ChoiceSetGateFlag11),
+                                 GUEST_CELL(Area_ChoiceSetGateFlag10),  GUEST_CELL(Area_ChoiceSetGateFlag9),
+                                 GUEST_CELL(Area_ChoiceSetGateFlag8),   GUEST_CELL(Area_AnswerStartPuzzle),
+                                 GUEST_CELL(UI_MessageClearRequest),    GUEST_CELL(UI_MessageClear),
+                                 GUEST_CELL(Area_SpawnActorFromRecord), GUEST_CELL(Area_NudgeActorX)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

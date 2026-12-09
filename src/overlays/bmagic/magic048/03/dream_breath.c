@@ -1,7 +1,7 @@
 /* magic048: one source file; the bytes show no boundary inside this image. */
 #include "magic048_03.h"
 
-static Callback s_BMagicDreamBreathMoteStepHandlers[];
+static GuestCallback s_BMagicDreamBreathMoteStepHandlers[];
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
@@ -44,7 +44,7 @@ static void BMagic_DreamBreathTargetMeanZ(void);
 
 /* func_801EEEB4 */
 MATCH static void BMagic_DreamBreathMoteUpdate(void) {
-    SYS_DISPATCH_BYTE(s_BMagicDreamBreathMoteStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(s_BMagicDreamBreathMoteStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.step != 0 && SELF(PartyMember)->header.flags != 0) {
         BMagic_DreamBreathMotePushMatrix();
         BMagic_DreamBreathMoteDraw();
@@ -215,8 +215,9 @@ MATCH static void BMagic_DreamBreathTargetMeanZ(void) {
 }
 
 /* D_801EF818 */
-Callback g_BMagicEffectModeHandlers[1] = {BMagic_DreamBreathMoteUpdate};
+GuestCallback g_BMagicEffectModeHandlers[1] = {GUEST_CELL(BMagic_DreamBreathMoteUpdate)};
 
 /* D_801EF81C */
-static Callback s_BMagicDreamBreathMoteStepHandlers[3] = {BMagic_DreamBreathMoteStart, BMagic_DreamBreathMoteFly,
-                                                          BMagic_DreamBreathMoteFade};
+static GuestCallback s_BMagicDreamBreathMoteStepHandlers[3] = {GUEST_CELL(BMagic_DreamBreathMoteStart),
+                                                               GUEST_CELL(BMagic_DreamBreathMoteFly),
+                                                               GUEST_CELL(BMagic_DreamBreathMoteFade)};

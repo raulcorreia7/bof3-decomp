@@ -3,7 +3,7 @@
 
 /* func_801A86D4 */
 MATCH void Scene_DispatchObject(Actor* record) {
-    g_SceneObjects[record->callback_index](record, &g_SaveData.scene_event_flags);
+    CALL_GUEST_AS(SceneActorCallback, g_SceneObjects[record->callback_index])(record, &g_SaveData.scene_event_flags);
 }
 
 MATCH s32 func_801A8714(void) {

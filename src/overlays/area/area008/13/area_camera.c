@@ -336,11 +336,13 @@ u8 g_AreaCameraScript2[16] = {232, 2, 161, 14, 13, 52, 0, 16, 5, 131, 160, 15, 2
 
 u8* g_AreaCameraScripts[3] = {g_AreaCameraScript0, g_AreaCameraScript1, g_AreaCameraScript2};
 
-Callback g_AreaSteps[14] = {Area_AnswerPickMessageScript, Area_SetCellCodes,       Area_ShowMasterTestFailed,
-                            Area_ShowMasterTestPassed,    Area_SpawnTrialTarget,   Area_PanCameraRight,
-                            Area_PanCameraLeft,           Area_ResetCameraOffsetX, Area_AddCameraOffsetY20,
-                            Area_SubCameraOffsetY20,      Area_ResetCameraOffsetY, Area_StepChopperRight,
-                            Area_StepChopperLeft,         Area_ClearCellCodes};
+GuestCallback g_AreaSteps[14] = {GUEST_CELL(Area_AnswerPickMessageScript), GUEST_CELL(Area_SetCellCodes),
+                                 GUEST_CELL(Area_ShowMasterTestFailed),    GUEST_CELL(Area_ShowMasterTestPassed),
+                                 GUEST_CELL(Area_SpawnTrialTarget),        GUEST_CELL(Area_PanCameraRight),
+                                 GUEST_CELL(Area_PanCameraLeft),           GUEST_CELL(Area_ResetCameraOffsetX),
+                                 GUEST_CELL(Area_AddCameraOffsetY20),      GUEST_CELL(Area_SubCameraOffsetY20),
+                                 GUEST_CELL(Area_ResetCameraOffsetY),      GUEST_CELL(Area_StepChopperRight),
+                                 GUEST_CELL(Area_StepChopperLeft),         GUEST_CELL(Area_ClearCellCodes)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

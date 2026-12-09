@@ -267,22 +267,22 @@ u8 g_AreaScript14_2[48] = {14, 59, 0,  1,  222, 0,   14,  57,  0,   0,   162, 25
 
 u8* g_AreaScripts14[3] = {g_AreaScript14_0, g_AreaScript14_1, g_AreaScript14_2};
 
-Callback g_AreaSteps[16] = {Area_ChoiceSetFlag8,
-                            Area_ChoiceSetFlag9,
-                            Area_ChoiceSetFlag10,
-                            func_801F2DFC,
-                            Area_ChoiceSetFlag12,
-                            func_801F2F50,
-                            Area_ChoiceSetFlag14,
-                            Area_AnswerSelectMessage,
-                            Area_AnswerSelectMessage_801F30CC,
-                            Area_AnswerSelectMessage_801F30F4,
-                            Area_AnswerSelectMessage_801F311C,
-                            Area_AnswerSelectMessage_801F3144,
-                            Area_AnswerSelectMessage_801F316C,
-                            func_801F3194,
-                            func_801F3200,
-                            Area_RunSubStep};
+GuestCallback g_AreaSteps[16] = {GUEST_CELL(Area_ChoiceSetFlag8),
+                                 GUEST_CELL(Area_ChoiceSetFlag9),
+                                 GUEST_CELL(Area_ChoiceSetFlag10),
+                                 GUEST_CELL(func_801F2DFC),
+                                 GUEST_CELL(Area_ChoiceSetFlag12),
+                                 GUEST_CELL(func_801F2F50),
+                                 GUEST_CELL(Area_ChoiceSetFlag14),
+                                 GUEST_CELL(Area_AnswerSelectMessage),
+                                 GUEST_CELL(Area_AnswerSelectMessage_801F30CC),
+                                 GUEST_CELL(Area_AnswerSelectMessage_801F30F4),
+                                 GUEST_CELL(Area_AnswerSelectMessage_801F311C),
+                                 GUEST_CELL(Area_AnswerSelectMessage_801F3144),
+                                 GUEST_CELL(Area_AnswerSelectMessage_801F316C),
+                                 GUEST_CELL(func_801F3194),
+                                 GUEST_CELL(func_801F3200),
+                                 GUEST_CELL(Area_RunSubStep)};
 
 u8 g_AreaSetupChain0[12] = {208, 0, 0, 22, 208, 8, 128, 52, 255, 0, 0, 0};
 
@@ -310,4 +310,5 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        Area_DoNothing};
 
 /* D_801F3898 */
-Callback g_AreaSubStepHandlers[3] = {func_801F32C8, func_801F3354, func_801F3440};
+GuestCallback g_AreaSubStepHandlers[3] = {GUEST_CELL(func_801F32C8), GUEST_CELL(func_801F3354),
+                                          GUEST_CELL(func_801F3440)};

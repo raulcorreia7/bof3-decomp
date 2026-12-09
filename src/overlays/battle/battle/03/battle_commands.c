@@ -3,7 +3,7 @@
 
 /* func_801D1C54 */
 MATCH void Battle_UpdateCommands(void) {
-    g_BattleCommandStepHandlers[g_Battle.phase.step]();
+    CALL_GUEST(g_BattleCommandStepHandlers[g_Battle.phase.step])();
 }
 
 /* func_801D1C90 */
@@ -164,7 +164,7 @@ MATCH void Battle_ReadCommandMenu(void) {
 
 /* func_801D22AC */
 MATCH void Battle_UpdateCommandPanel(void) {
-    g_BattleCommandPanelSubStepHandlers[g_Battle.phase.sub_step]();
+    CALL_GUEST(g_BattleCommandPanelSubStepHandlers[g_Battle.phase.sub_step])();
 }
 
 /* func_801D22E8 */
@@ -227,7 +227,7 @@ MATCH void Battle_GrowCommandPanel(void) {
 /* func_801D24D4 */
 MATCH void Battle_RunCommand(void) {
     Battle_UpdateBlink();
-    g_BattleRunCommandSubStepHandlers[g_Battle.phase.sub_step]();
+    CALL_GUEST(g_BattleRunCommandSubStepHandlers[g_Battle.phase.sub_step])();
 }
 
 /* func_801D251C */

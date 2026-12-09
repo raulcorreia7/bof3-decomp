@@ -1,3 +1,4 @@
 #include "area151_13.h"
 
-Callback D_801F54D8[3] = {Area_ActorSpawnFlock, Area_ActorStartFlying, Area_ActorFly};
+GuestCallback D_801F54D8[3] = {GUEST_CELL(Area_ActorSpawnFlock), GUEST_CELL(Area_ActorStartFlying),
+                               GUEST_CELL(Area_ActorFly)};

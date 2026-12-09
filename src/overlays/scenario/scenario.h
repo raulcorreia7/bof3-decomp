@@ -115,12 +115,12 @@ FallingSpark* func_801F8394(void);
 s32           func_801FC8F4(void);
 
 /* The dispatch tables the scenario step code indexes. */
-extern SceneActorCallback g_SceneActorDispatch[];
-extern Callback           g_SceneEntityDispatch[];
-extern Callback           g_SceneActorModeHandlers[];
-extern Callback           g_SceneActorStepHandlers[];
-extern Callback           g_SceneFrameHandlers[];
-extern Callback           g_SceneStateHandlers[];
+extern SceneActorCell g_SceneActorDispatch[];
+extern GuestCallback  g_SceneEntityDispatch[];
+extern GuestCallback  g_SceneActorModeHandlers[];
+extern GuestCallback  g_SceneActorStepHandlers[];
+extern GuestCallback  g_SceneFrameHandlers[];
+extern GuestCallback  g_SceneStateHandlers[];
 
 void Game_ScenarioDispatch(s32 handler_index);
 

@@ -1,11 +1,12 @@
 #include "scena07_00.h"
 
 /* D_801FDE1C */
-Callback g_SceneStateHandlers[9] ALIGNED(4) = {(Callback)Scene_ModeIdle,         (Callback)Scene_RunDolphinIntro,
-                                               (Callback)Scene_RunDolphinBattle, (Callback)Scene_FairyVillageDolphinRun,
-                                               (Callback)Scene_RunGisshanBattle, (Callback)Scene_RunUrkanCamp,
-                                               (Callback)Scene_RunAngelTower,    (Callback)Scene_RunLoanedGear,
-                                               (Callback)Scene_WaitTidalNotice};
+GuestCallback g_SceneStateHandlers[9] ALIGNED(4) = {
+    GUEST_CELL(Scene_ModeIdle),         GUEST_CELL(Scene_RunDolphinIntro),
+    GUEST_CELL(Scene_RunDolphinBattle), GUEST_CELL(Scene_FairyVillageDolphinRun),
+    GUEST_CELL(Scene_RunGisshanBattle), GUEST_CELL(Scene_RunUrkanCamp),
+    GUEST_CELL(Scene_RunAngelTower),    GUEST_CELL(Scene_RunLoanedGear),
+    GUEST_CELL(Scene_WaitTidalNotice)};
 /* D_801FDE40 */
 SceneTimerSpawn g_SceneVolcanoSpawns[12] ALIGNED(4) = {
     {89, 21, 32 },
@@ -39,31 +40,31 @@ u8 g_SceneRubbleRecords[240] ALIGNED(4) = {
     0x03, 0x00, 0x1C, 0x00, 0x3F, 0x04, 0x02, 0x00, 0x08, 0xFF, 0xFF, 0x06, 0x00, 0x00, 0x2C, 0x00, 0x03, 0x03, 0x00,
     0x2A, 0x00, 0x42, 0x04, 0x02, 0x00, 0x08, 0xFF, 0xFF, 0x06, 0x00, 0x00};
 /* D_801FDF7C */
-u8                 g_SceneRubbleDelays[16] ALIGNED(4)    = {0x00, 0x00, 0x00, 0x10, 0x10, 0x10, 0x20, 0x20,
-                                                            0x30, 0x30, 0x40, 0x40, 0x50, 0x50, 0x00, 0x00};
+u8             g_SceneRubbleDelays[16] ALIGNED(4)    = {0x00, 0x00, 0x00, 0x10, 0x10, 0x10, 0x20, 0x20,
+                                                        0x30, 0x30, 0x40, 0x40, 0x50, 0x50, 0x00, 0x00};
 /* D_801FDF8C */
-SceneActorCallback g_SceneActorDispatch[5] ALIGNED(4)    = {(SceneActorCallback)(void (*)(void))Scene_TriggerUrkanTalk,
-                                                            (SceneActorCallback)(void (*)(void))Scene_GrantGuildLetter,
-                                                            (SceneActorCallback)(void (*)(void))Scene_TriggerTowerDoor,
-                                                            (SceneActorCallback)(void (*)(void))Scene_BeginLoanWeapon,
-                                                            (SceneActorCallback)(void (*)(void))Scene_BeginLoanArmor};
+SceneActorCell g_SceneActorDispatch[5] ALIGNED(4)    = {GUEST_CELL_AS(SceneActorCallback, Scene_TriggerUrkanTalk),
+                                                        GUEST_CELL_AS(SceneActorCallback, Scene_GrantGuildLetter),
+                                                        GUEST_CELL_AS(SceneActorCallback, Scene_TriggerTowerDoor),
+                                                        GUEST_CELL_AS(SceneActorCallback, Scene_BeginLoanWeapon),
+                                                        GUEST_CELL_AS(SceneActorCallback, Scene_BeginLoanArmor)};
 /* D_801FDFA0 */
-u8                 g_ScenePositions[8] ALIGNED(4)        = {0x55, 0x25, 0x3D, 0x01, 0x02, 0x00, 0x00, 0x00};
+u8             g_ScenePositions[8] ALIGNED(4)        = {0x55, 0x25, 0x3D, 0x01, 0x02, 0x00, 0x00, 0x00};
 /* D_801FDFA8 */
-Callback           g_ScenePositionDispatch[1] ALIGNED(4) = {
-    (Callback)Scene_BeginAngelTower,
+GuestCallback  g_ScenePositionDispatch[1] ALIGNED(4) = {
+    GUEST_CELL(Scene_BeginAngelTower),
 };
 
 /* D_801FDFAC */
-Callback g_Scenario07RunHandlers[2] = {
-    Scene_SetPartyRyuYoungNinaYoungMomo,
-    Scene_SetPartyRyuYoungNinaYoungGarr,
+GuestCallback g_Scenario07RunHandlers[2] = {
+    GUEST_CELL(Scene_SetPartyRyuYoungNinaYoungMomo),
+    GUEST_CELL(Scene_SetPartyRyuYoungNinaYoungGarr),
 };
 
 /* D_801FDFB4 */
-Callback g_Scenario07DispatchHandlers[2] = {
-    Party_RemoveThirdMember,
-    Party_RemoveCompanions,
+GuestCallback g_Scenario07DispatchHandlers[2] = {
+    GUEST_CELL(Party_RemoveThirdMember),
+    GUEST_CELL(Party_RemoveCompanions),
 };
 /* D_801FDFBC */
 Scena07Burst* g_SceneBurstRecord       ALIGNED(4) = NULL;

@@ -197,4 +197,4 @@ static const BMagicPilferCloneStepHandlers s_BMagicPilferCloneStepHandlers = {
 s8 g_BMagicPilferOddsScale[8] = {0, 1, 3, 6, 12, 16, 32, 32};
 
 /* D_801EF510 */
-Callback g_BMagicEffectModeHandlers[1] = {BMagic_PilferCloneTask};
+GuestCallback g_BMagicEffectModeHandlers[1] = {GUEST_CELL(BMagic_PilferCloneTask)};

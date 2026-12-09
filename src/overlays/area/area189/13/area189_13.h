@@ -31,28 +31,28 @@ FAKE_ALIAS_DECL(u16 D_801492DC);
 
 /* The camera view rotation the refresh compares against. */
 /* The number of words in the cell packet list. */
-extern u8       g_AreaCellPacketCount;
+extern u8            g_AreaCellPacketCount;
 /* The eight facing rows of the band scan: origin, column and row steps. */
-extern u8       D_801F6108[];
+extern u8            D_801F6108[];
 /* The 16 x 16 block table the height query maps a cell to. */
-extern u8       D_801F6138[];
+extern u8            D_801F6138[];
 /* The key-state word and its mask partner (gameui.h names it g_PadStates[0].pressed). */
 /* The state handler banks the step dispatchers index. */
 /* D_801F6238 */
-extern Callback g_AreaDesertMapSkyStepHandlers[];
+extern GuestCallback g_AreaDesertMapSkyStepHandlers[];
 /* The x of the five edges between the four marker quads, and the bottom y at each edge. */
-extern u16      D_801F6240[];
-extern u8       D_801F624C[];
+extern u16           D_801F6240[];
+extern u8            D_801F624C[];
 /* The palette tint triple per phase that Area_DesertMapSkyDraw applies past phase 0x390. */
-extern s8       D_801F6254[][3];
-extern s8       D_801F6284[];
-extern s8       D_801F6285[];
-extern u8       D_801F62F0[];
+extern s8            D_801F6254[][3];
+extern s8            D_801F6284[];
+extern s8            D_801F6285[];
+extern u8            D_801F62F0[];
 
 /* D_801F62F4 */
-extern Callback g_AreaDesertMapLeaderStepHandlers[];
+extern GuestCallback g_AreaDesertMapLeaderStepHandlers[];
 /* The eight-direction unit step table: the x and y words of the entry, 1/16 of a tile per unit. */
-extern Offset2  D_801F6308[];
+extern Offset2       D_801F6308[];
 
 /* The per-facing entry seeds: the area id and the entry tile's x and y high
  * halves, one byte each, plus the four facing jitters Area_DesertMapExitButton adds. */

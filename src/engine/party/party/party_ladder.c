@@ -6,14 +6,14 @@
 /* func_801B78B4 */
 MATCH void Party_LadderTransitUpdate(void) {
     g_Game.current->u.field.mode.unsigned_value = 3;
-    g_PartyLadderTransits[SELF(Actor)->vars[0]]();
+    CALL_GUEST(g_PartyLadderTransits[SELF(Actor)->vars[0]])();
 }
 
 /* func_801B790C */
 /* Runs the up-ladder sub-step the actor's unk_04 selects. */
 /* func_801B790C */
 MATCH void Party_LadderUpRun(void) {
-    Callback handler = g_PartyLadderUpStepHandlers[SELF(Actor)->vars[1]];
+    Callback handler = CALL_GUEST(g_PartyLadderUpStepHandlers[SELF(Actor)->vars[1]]);
     handler();
 }
 
@@ -116,7 +116,7 @@ MATCH void Party_LadderUpExit(void) {
 /* Runs the down-ladder sub-step the actor's unk_04 selects. */
 /* func_801B7D00 */
 MATCH void Party_LadderDownUpdate(void) {
-    g_PartyLadderDownStepHandlers[SELF(Actor)->vars[1]]();
+    CALL_GUEST(g_PartyLadderDownStepHandlers[SELF(Actor)->vars[1]])();
 }
 
 /* func_801B7D44 */

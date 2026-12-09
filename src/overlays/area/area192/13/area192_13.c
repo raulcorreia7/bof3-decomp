@@ -244,13 +244,13 @@ u8* g_AreaSetupLists[7] = {g_AreaSetupChain0,     g_AreaSetupChain1, g_AreaSetup
                            g_AreaSetupChain3,     g_AreaSetupChain4, NULL,
                            &g_AreaSetupChain4[12]};
 
-Callback g_AreaSteps[7] = {Area_AnswerSelectMessage,
-                           Area_SceneResumeAfterMessage,
-                           Area_AnswerPickRecordPair_801F2CFC,
-                           Area_AnswerSelectMessage_801F2D54,
-                           Area_RunSelectEventStep,
-                           func_801F2DBC,
-                           Area_CloseTalk};
+GuestCallback g_AreaSteps[7] = {GUEST_CELL(Area_AnswerSelectMessage),
+                                GUEST_CELL(Area_SceneResumeAfterMessage),
+                                GUEST_CELL(Area_AnswerPickRecordPair_801F2CFC),
+                                GUEST_CELL(Area_AnswerSelectMessage_801F2D54),
+                                GUEST_CELL(Area_RunSelectEventStep),
+                                GUEST_CELL(func_801F2DBC),
+                                GUEST_CELL(Area_CloseTalk)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

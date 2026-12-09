@@ -1,13 +1,13 @@
 /* magic079: one source file; the bytes show no boundary inside this image. */
 #include "magic079_03.h"
 
-static Callback s_BMagicDrainOrbAStepHandlers[];
-static Callback s_BMagicDrainOrbBStepHandlers[];
-static s32      s_BMagicDrainOrbBrightPulse[];
-static s32      s_BMagicDrainOrbDimPulse[];
-static Callback s_BMagicDrainOrbCStepHandlers[];
-static Callback s_BMagicDrainOrbDiscStepHandlers[];
-static s32      s_BMagicDrainDiscShades[];
+static GuestCallback s_BMagicDrainOrbAStepHandlers[];
+static GuestCallback s_BMagicDrainOrbBStepHandlers[];
+static s32           s_BMagicDrainOrbBrightPulse[];
+static s32           s_BMagicDrainOrbDimPulse[];
+static GuestCallback s_BMagicDrainOrbCStepHandlers[];
+static GuestCallback s_BMagicDrainOrbDiscStepHandlers[];
+static s32           s_BMagicDrainDiscShades[];
 
 static void BMagic_DrainStart(void);
 
@@ -469,16 +469,19 @@ MATCH static void BMagic_DrainOrbDrawDisc(void) {
 }
 
 /* D_801F02A4 */
-Callback g_BMagicEffectModeHandlers[4] = {BMagic_DrainOrbATask, BMagic_DrainOrbRun, BMagic_DrainOrbDiscRun,
-                                          BMagic_DrainOrbDiscRun_801EFE00};
+GuestCallback g_BMagicEffectModeHandlers[4] = {GUEST_CELL(BMagic_DrainOrbATask), GUEST_CELL(BMagic_DrainOrbRun),
+                                               GUEST_CELL(BMagic_DrainOrbDiscRun),
+                                               GUEST_CELL(BMagic_DrainOrbDiscRun_801EFE00)};
 
 /* D_801F02B4 */
-static Callback s_BMagicDrainOrbAStepHandlers[5] = {BMagic_DrainOrbAPlace, BMagic_DrainOrbASink, BMagic_DrainOrbARun,
-                                                    BMagic_DrainOrbASignal, BMagic_DrainOrbAEnd};
+static GuestCallback s_BMagicDrainOrbAStepHandlers[5] = {
+    GUEST_CELL(BMagic_DrainOrbAPlace), GUEST_CELL(BMagic_DrainOrbASink), GUEST_CELL(BMagic_DrainOrbARun),
+    GUEST_CELL(BMagic_DrainOrbASignal), GUEST_CELL(BMagic_DrainOrbAEnd)};
 
 /* D_801F02C8 */
-static Callback s_BMagicDrainOrbBStepHandlers[5] = {BMagic_DrainOrbBPlace, BMagic_DrainOrbBDrop, BMagic_DrainOrbBRun,
-                                                    BMagic_DrainOrbBWait, BMagic_DrainOrbBEnd};
+static GuestCallback s_BMagicDrainOrbBStepHandlers[5] = {
+    GUEST_CELL(BMagic_DrainOrbBPlace), GUEST_CELL(BMagic_DrainOrbBDrop), GUEST_CELL(BMagic_DrainOrbBRun),
+    GUEST_CELL(BMagic_DrainOrbBWait), GUEST_CELL(BMagic_DrainOrbBEnd)};
 
 /* D_801F02DC */
 static s32 s_BMagicDrainOrbBrightPulse[16] = {96, 128, 160, 192, 192, 160, 128, 96, 64, 32, 16, 8, 8, 16, 32, 64};
@@ -487,12 +490,14 @@ static s32 s_BMagicDrainOrbBrightPulse[16] = {96, 128, 160, 192, 192, 160, 128, 
 static s32 s_BMagicDrainOrbDimPulse[16] = {64, 32, 16, 8, 8, 16, 32, 64, 64, 32, 16, 8, 8, 16, 32, 64};
 
 /* D_801F035C */
-static Callback s_BMagicDrainOrbCStepHandlers[4] = {BMagic_DrainOrbCPlace, Effect_CountUpAndStep, BMagic_DrainOrbCWait,
-                                                    BMagic_DrainOrbCEnd};
+static GuestCallback s_BMagicDrainOrbCStepHandlers[4] = {
+    GUEST_CELL(BMagic_DrainOrbCPlace), GUEST_CELL(Effect_CountUpAndStep), GUEST_CELL(BMagic_DrainOrbCWait),
+    GUEST_CELL(BMagic_DrainOrbCEnd)};
 
 /* D_801F036C */
-static Callback s_BMagicDrainOrbDiscStepHandlers[4] = {BMagic_DrainOrbDiscPlace, Effect_CountUpAndStep_801EFF08,
-                                                       BMagic_DrainOrbDiscWait, BMagic_DrainOrbDiscEnd};
+static GuestCallback s_BMagicDrainOrbDiscStepHandlers[4] = {
+    GUEST_CELL(BMagic_DrainOrbDiscPlace), GUEST_CELL(Effect_CountUpAndStep_801EFF08),
+    GUEST_CELL(BMagic_DrainOrbDiscWait), GUEST_CELL(BMagic_DrainOrbDiscEnd)};
 
 /* D_801F037C */
 static s32 s_BMagicDrainDiscShades[16] = {96, 64, 32, 16, 16, 32, 64, 96, 128, 160, 192, 224, 224, 192, 160, 128};

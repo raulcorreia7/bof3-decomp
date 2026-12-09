@@ -41,15 +41,15 @@ extern u8 D_801D0C0C[];
 
 /* g_EmiOverlayHeader */
 /* D_801D1950 */
-extern Callback g_Commu05StepHandlers[COMMU05_STEP_COUNT];
-extern u8       D_801D195C[];
-extern u8       D_801D1964[];
-extern u8       D_801D196C[];
-extern u8       D_801D1974[];
-extern u16      D_801D197C[][2];
-extern u8       D_801D199C[][2];
-extern u8       D_801D19BC[][2];
-extern u8       D_801D19DC[][2];
+extern GuestCallback g_Commu05StepHandlers[COMMU05_STEP_COUNT];
+extern u8            D_801D195C[];
+extern u8            D_801D1964[];
+extern u8            D_801D196C[];
+extern u8            D_801D1974[];
+extern u16           D_801D197C[][2];
+extern u8            D_801D199C[][2];
+extern u8            D_801D19BC[][2];
+extern u8            D_801D19DC[][2];
 
 /* func_801D0C4C */
 void Fairy_CountReportPages(void);

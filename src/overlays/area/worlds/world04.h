@@ -19,12 +19,12 @@ FAKE_ALIAS_DECL(u8 D_80144F56);
 FAKE_ALIAS_DECL(u8 D_801455C7);
 /* The battle record rows whose first byte is a slot tag. */
 /* The global state byte the area update gates on. */
-extern u8       D_801F2944;
-extern u8       D_801F2945;
-extern u8       D_801F294F;
+extern u8            D_801F2944;
+extern u8            D_801F2945;
+extern u8            D_801F294F;
 /* The payload's handler pointers, then its entry coordinate pairs. */
-extern Callback D_801F3418[];
-extern u8       D_801F342C[];
+extern GuestCallback D_801F3418[];
+extern u8            D_801F342C[];
 
 /* The scenario state byte the request writes. */
 

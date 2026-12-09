@@ -1,11 +1,11 @@
 /* magic063: code that recurs in other battle magic overlays. */
 #include "magic063_03.h"
 
-static Callback s_BMagicSuddenDeathOrbitStepHandlers[];
+static GuestCallback s_BMagicSuddenDeathOrbitStepHandlers[];
 
 /* func_801EFD7C */
 MATCH void BMagic_SuddenDeathOrbitUpdate(void) {
-    SYS_DISPATCH_BYTE(s_BMagicSuddenDeathOrbitStepHandlers, g_BMagicOrbit->header.step);
+    SYS_DISPATCH_BYTE_CELL(s_BMagicSuddenDeathOrbitStepHandlers, g_BMagicOrbit->header.step);
     if (g_BMagicOrbit->header.flags != 0 && g_BMagicOrbit->header.step != 0) {
         Effect_SetOrbitModelMatrix();
         BMagic_SuddenDeathMoteDraw();
@@ -109,9 +109,10 @@ MATCH void BMagic_SuddenDeathOrbitClear(void) {
 }
 
 /* D_801F0440 */
-static Callback s_BMagicSuddenDeathOrbitStepHandlers[5] = {
-    BMagic_SuddenDeathOrbitStart, BMagic_SuddenDeathOrbitBrighten, BMagic_SuddenDeathOrbitCircle,
-    BMagic_SuddenDeathOrbitSpin, BMagic_SuddenDeathOrbitFade};
+static GuestCallback s_BMagicSuddenDeathOrbitStepHandlers[5] = {
+    GUEST_CELL(BMagic_SuddenDeathOrbitStart), GUEST_CELL(BMagic_SuddenDeathOrbitBrighten),
+    GUEST_CELL(BMagic_SuddenDeathOrbitCircle), GUEST_CELL(BMagic_SuddenDeathOrbitSpin),
+    GUEST_CELL(BMagic_SuddenDeathOrbitFade)};
 
 /* D_801F0454 */
 u8 g_BMagicSuddenDeathOrbits[4] = {0x00, 0x00, 0x00, 0x00};

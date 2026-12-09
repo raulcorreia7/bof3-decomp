@@ -9,13 +9,13 @@
 extern u8                  D_800C2744[];
 extern u16                 D_800C2750[];
 /* D_800C2798 */
-extern Callback            g_BossRetreatStepHandlers[];
+extern GuestCallback       g_BossRetreatStepHandlers[];
 /* D_800C27AC */
-extern Callback            g_BossDiveEffectModeHandlers[];
+extern GuestCallback       g_BossDiveEffectModeHandlers[];
 /* D_800C27B4 */
-extern Callback            g_BossDiveStepHandlers[];
+extern GuestCallback       g_BossDiveStepHandlers[];
 /* D_800C27D0 */
-extern Callback            g_BossAfterimageStepHandlers[];
+extern GuestCallback       g_BossAfterimageStepHandlers[];
 extern u16                 g_BossEnemyActions[];
 extern BossEnemyScriptByte g_BossEnemyScript[];
 

@@ -65,8 +65,9 @@ MATCH static void Area_EndMessage(void) {
 }
 
 /* D_801F2E44 */
-Callback g_AreaModeHandlers[5] = {Area_WaitForBattle, Area_CheckBattleCount, Area_WaitInputToggleTide, func_801F2D4C,
-                                  Area_EndMessage};
+GuestCallback g_AreaModeHandlers[5] = {GUEST_CELL(Area_WaitForBattle), GUEST_CELL(Area_CheckBattleCount),
+                                       GUEST_CELL(Area_WaitInputToggleTide), GUEST_CELL(func_801F2D4C),
+                                       GUEST_CELL(Area_EndMessage)};
 
 u8       D_801F2E58[4]   = {0x00, 0x01, 0x00, 0xFF};
 /* D_801F2E5C */

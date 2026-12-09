@@ -15,9 +15,9 @@
 extern u8 D_80181B00[][2];
 
 /* The state handler tables the dispatchers index. */
-extern Callback D_801F47C4[];
+extern GuestCallback D_801F47C4[];
 /* D_801F47DC */
-extern Callback g_AreaBlockRoomLiftStepHandlers[];
+extern GuestCallback g_AreaBlockRoomLiftStepHandlers[];
 
 /* Start cell, facing and initial parameter byte (step) for each block-room actor. */
 extern SceneTrigger D_801F47F4[];
@@ -34,10 +34,10 @@ extern u16 D_801F4854[];
 extern u8  D_801F4858[];
 
 /* The script index and the mirror flag of each facing pair, read by func_801F3E30. */
-extern u8       D_801F4A6C[];
-extern u8       D_801F4A6D[];
+extern u8            D_801F4A6C[];
+extern u8            D_801F4A6D[];
 /* D_801F4AC4 */
-extern Callback g_AreaBlockRoomCountdownModeHandlers[];
+extern GuestCallback g_AreaBlockRoomCountdownModeHandlers[];
 
 /* Draws the six semi-transparent quads of a facing around the task, lowered by height. */
 

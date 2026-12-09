@@ -7,7 +7,7 @@ MATCH void UI_MessageDispatchAnswerStep(void) {
 
     id = g_UIMessageWindow.step_id;
     if (id < 0x80u) {
-        ((AreaLoad*)g_AreaLoads[g_GameArea.area_id])->steps[id]();
+        CALL_GUEST(((AreaLoad*)g_AreaLoads[g_GameArea.area_id])->steps[id])();
     } else {
         UI_MessageDispatchStep();
     }

@@ -38,9 +38,9 @@ BattleEffectStepHandlers D_800969AC                   = {GUEST_CELL(func_800ADA4
 BattleEffectStepHandlers g_BattleCommandGridIconStepHandlers = {GUEST_CELL(Battle_CommandGridIconStart),
                                                                 GUEST_CELL(Battle_CommandGridIconUpdate),
                                                                 GUEST_CELL(Battle_EndEffect_800ADF9C)};
-Callback                 D_800969C4[8]                       = {
-    func_800AE574, func_800AE640, func_800AE6C8, func_800AE728,
-    func_800AE82C, func_800AE640, func_800AE6C8, func_800AE728,
+GuestCallback            D_800969C4[8]                       = {
+    GUEST_CELL(func_800AE574), GUEST_CELL(func_800AE640), GUEST_CELL(func_800AE6C8), GUEST_CELL(func_800AE728),
+    GUEST_CELL(func_800AE82C), GUEST_CELL(func_800AE640), GUEST_CELL(func_800AE6C8), GUEST_CELL(func_800AE728),
 };
 /* D_800969E4 */
 BattleChoicePanelModeHandlers g_BattleChoicePanelModeHandlers = {

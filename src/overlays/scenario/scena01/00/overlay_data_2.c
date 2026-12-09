@@ -1,35 +1,34 @@
 #include "scena01_00.h"
 
 /* D_801FE2A8 */
-Callback g_SceneStateHandlers[24] ALIGNED(4) = {
-    (Callback)Scene_ModeIdle,          (Callback)Scene_RunWoodsArrival,   (Callback)Scene_RunWakingCabin,
-    (Callback)Scene_RunYraallAmbush,   (Callback)Scene_ModeIdle_801F986C, (Callback)Scene_BunyanPlateRun,
-    (Callback)Scene_RunBunyanRaid,     (Callback)Scene_ModeIdle_801FA244, (Callback)Scene_RooftopConfrontationRun,
-    (Callback)Scene_RunNueHunt,        (Callback)Scene_RunNueExit,        (Callback)Scene_RunMcneilArrival,
-    (Callback)Scene_RunCabinMorning,   (Callback)Scene_McneilRun,         (Callback)Scene_RunManorDeparture,
-    (Callback)Scene_RunFarmRest,       (Callback)Scene_ModeIdle_801FC890, (Callback)Scene_RunHouseRest,
-    (Callback)Scene_RunCubsScene,      (Callback)Scene_ModeIdle_801FCCF4, (Callback)Scene_ShowHouseWarning,
-    (Callback)Scene_ShowBunyanWarning, (Callback)Scene_ShowWoodsWarning,  (Callback)Scene_RunCabinRest};
+GuestCallback g_SceneStateHandlers[24] ALIGNED(4) = {
+    GUEST_CELL(Scene_ModeIdle),          GUEST_CELL(Scene_RunWoodsArrival),   GUEST_CELL(Scene_RunWakingCabin),
+    GUEST_CELL(Scene_RunYraallAmbush),   GUEST_CELL(Scene_ModeIdle_801F986C), GUEST_CELL(Scene_BunyanPlateRun),
+    GUEST_CELL(Scene_RunBunyanRaid),     GUEST_CELL(Scene_ModeIdle_801FA244), GUEST_CELL(Scene_RooftopConfrontationRun),
+    GUEST_CELL(Scene_RunNueHunt),        GUEST_CELL(Scene_RunNueExit),        GUEST_CELL(Scene_RunMcneilArrival),
+    GUEST_CELL(Scene_RunCabinMorning),   GUEST_CELL(Scene_McneilRun),         GUEST_CELL(Scene_RunManorDeparture),
+    GUEST_CELL(Scene_RunFarmRest),       GUEST_CELL(Scene_ModeIdle_801FC890), GUEST_CELL(Scene_RunHouseRest),
+    GUEST_CELL(Scene_RunCubsScene),      GUEST_CELL(Scene_ModeIdle_801FCCF4), GUEST_CELL(Scene_ShowHouseWarning),
+    GUEST_CELL(Scene_ShowBunyanWarning), GUEST_CELL(Scene_ShowWoodsWarning),  GUEST_CELL(Scene_RunCabinRest)};
 /* D_801FE308 */
-SceneActorCallback g_SceneWoodsActorHandlers[18] ALIGNED(4) = {
-    (SceneActorCallback)(void (*)(void))Scene_ModeIdle_801FD484,
-    (SceneActorCallback)(void (*)(void))Scene_BeginCubsScene,
-    (SceneActorCallback)(void (*)(void))Scene_BeginCabinRest,
-    (SceneActorCallback)(void (*)(void))Scene_BeginNightRest,
-    (SceneActorCallback)(void (*)(void))Scene_BeginCabinShop,
-    (SceneActorCallback)(void (*)(void))Scene_BeginHouseShop,
-    (SceneActorCallback)(void (*)(void))Scene_StartMcneilTalk,
-    (SceneActorCallback)(void (*)(void))Scene_PromptMcneilTalk,
-    (SceneActorCallback)(void (*)(void))Scene_StartGuardTalk,
-    (SceneActorCallback)(void (*)(void))Scene_ResumeGuardTalk,
-    (SceneActorCallback)(void (*)(void))Scene_SelectConfirmChoice,
-    (SceneActorCallback)(void (*)(void))Scene_SelectSecondChoice,
-    (SceneActorCallback)(void (*)(void))Scene_SelectThirdChoice,
-    (SceneActorCallback)(void (*)(void))Scene_SelectFourthChoice,
-    (SceneActorCallback)(void (*)(void))Scene_EnterInnerCave,
-    (SceneActorCallback)(void (*)(void))Scene_BeginHouseRest,
-    (SceneActorCallback)(void (*)(void))Scene_BeginShopRest,
-    (SceneActorCallback)(void (*)(void))Scene_DepartToFarm};
+SceneActorCell g_SceneWoodsActorHandlers[18] ALIGNED(4) = {GUEST_CELL_AS(SceneActorCallback, Scene_ModeIdle_801FD484),
+                                                           GUEST_CELL_AS(SceneActorCallback, Scene_BeginCubsScene),
+                                                           GUEST_CELL_AS(SceneActorCallback, Scene_BeginCabinRest),
+                                                           GUEST_CELL_AS(SceneActorCallback, Scene_BeginNightRest),
+                                                           GUEST_CELL_AS(SceneActorCallback, Scene_BeginCabinShop),
+                                                           GUEST_CELL_AS(SceneActorCallback, Scene_BeginHouseShop),
+                                                           GUEST_CELL_AS(SceneActorCallback, Scene_StartMcneilTalk),
+                                                           GUEST_CELL_AS(SceneActorCallback, Scene_PromptMcneilTalk),
+                                                           GUEST_CELL_AS(SceneActorCallback, Scene_StartGuardTalk),
+                                                           GUEST_CELL_AS(SceneActorCallback, Scene_ResumeGuardTalk),
+                                                           GUEST_CELL_AS(SceneActorCallback, Scene_SelectConfirmChoice),
+                                                           GUEST_CELL_AS(SceneActorCallback, Scene_SelectSecondChoice),
+                                                           GUEST_CELL_AS(SceneActorCallback, Scene_SelectThirdChoice),
+                                                           GUEST_CELL_AS(SceneActorCallback, Scene_SelectFourthChoice),
+                                                           GUEST_CELL_AS(SceneActorCallback, Scene_EnterInnerCave),
+                                                           GUEST_CELL_AS(SceneActorCallback, Scene_BeginHouseRest),
+                                                           GUEST_CELL_AS(SceneActorCallback, Scene_BeginShopRest),
+                                                           GUEST_CELL_AS(SceneActorCallback, Scene_DepartToFarm)};
 /* D_801FE350 */
 u8 g_SceneWoodsCellTriggers[12] ALIGNED(4) = {0x08, 0x32, 0x16, 0x07, 0x02, 0x08, 0x32, 0x16, 0x07, 0x02, 0x00, 0x00};
 s8 (*g_SceneWoodsCellHandlers[2])(void) ALIGNED(4) = {
@@ -38,13 +37,13 @@ s8 (*g_SceneWoodsCellHandlers[2])(void) ALIGNED(4) = {
 };
 
 /* D_801FE364 */
-Callback g_Scenario01RunHandlers[3] = {
-    Scene_InitOpeningParty,
-    Scene_SetPartyRyuTeepoRei,
-    Party_JoinRei,
+GuestCallback g_Scenario01RunHandlers[3] = {
+    GUEST_CELL(Scene_InitOpeningParty),
+    GUEST_CELL(Scene_SetPartyRyuTeepoRei),
+    GUEST_CELL(Party_JoinRei),
 };
 
 /* D_801FE370 */
-Callback g_Scenario01DispatchHandlers[1] = {
-    Scene_RemoveRei,
+GuestCallback g_Scenario01DispatchHandlers[1] = {
+    GUEST_CELL(Scene_RemoveRei),
 };

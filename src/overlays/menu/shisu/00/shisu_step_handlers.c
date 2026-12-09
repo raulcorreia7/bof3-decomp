@@ -1,30 +1,38 @@
 #include "shisu_00.h"
 
 /* D_801D96DC */
-Callback g_ShisuStepHandlers[5] = {Shisu_Begin, Menu_UpdateShisuStep1, Menu_UpdateShisuStep2, Menu_UpdateShisuStep3,
-                                   Shisu_End};
+GuestCallback g_ShisuStepHandlers[5]          = {GUEST_CELL(Shisu_Begin), GUEST_CELL(Menu_UpdateShisuStep1),
+                                                 GUEST_CELL(Menu_UpdateShisuStep2), GUEST_CELL(Menu_UpdateShisuStep3),
+                                                 GUEST_CELL(Shisu_End)};
 /* D_801D96F0 */
-Callback g_ShisuStep1SubStepHandlers[2]  = {Shisu_FadeInStart, Shisu_FadeInWait};
+GuestCallback g_ShisuStep1SubStepHandlers[2]  = {GUEST_CELL(Shisu_FadeInStart), GUEST_CELL(Shisu_FadeInWait)};
 /* D_801D96F8 */
-Callback g_ShisuStep3SubStepHandlers[2]  = {Shisu_FadeOutStart, Shisu_FadeOutWait};
+GuestCallback g_ShisuStep3SubStepHandlers[2]  = {GUEST_CELL(Shisu_FadeOutStart), GUEST_CELL(Shisu_FadeOutWait)};
 /* D_801D9700 */
-Callback g_ShisuStep2SubStepHandlers[3]  = {Shisu_RunCommandMenu, Shisu_RunIngredientMenu, Menu_RunShisuStep2Sub2};
+GuestCallback g_ShisuStep2SubStepHandlers[3]  = {GUEST_CELL(Shisu_RunCommandMenu), GUEST_CELL(Shisu_RunIngredientMenu),
+                                                 GUEST_CELL(Menu_RunShisuStep2Sub2)};
 /* D_801D970C */
-Callback g_ShisuStep2Sub2StepHandlers[5] = {Menu_SetState, func_801D1910, Shisu_StartColorFade, func_801D1A20,
-                                            Shisu_StepColorFade};
+GuestCallback g_ShisuStep2Sub2StepHandlers[5] = {GUEST_CELL(Menu_SetState), GUEST_CELL(func_801D1910),
+                                                 GUEST_CELL(Shisu_StartColorFade), GUEST_CELL(func_801D1A20),
+                                                 GUEST_CELL(Shisu_StepColorFade)};
 /* D_801D9720 */
-Callback g_ShisuBaseModeHandlers[5]      = {Menu_DoNothing, Shisu_TurnBaseRight, Shisu_TurnBaseStep, Shisu_DropBase,
-                                            Shisu_BaseHold};
+GuestCallback g_ShisuBaseModeHandlers[5]      = {GUEST_CELL(Menu_DoNothing), GUEST_CELL(Shisu_TurnBaseRight),
+                                                 GUEST_CELL(Shisu_TurnBaseStep), GUEST_CELL(Shisu_DropBase),
+                                                 GUEST_CELL(Shisu_BaseHold)};
 /* D_801D9734 */
-Callback g_ShisuToppingModeHandlers[6]   = {Menu_DoNothing_801D2DE4, Shisu_TurnToppingLeft, Shisu_TurnToppingStep,
-                                            Shisu_ToppingFall,       Shisu_ToppingHold,     Shisu_TurnToppingRight};
+GuestCallback g_ShisuToppingModeHandlers[6] = {GUEST_CELL(Menu_DoNothing_801D2DE4), GUEST_CELL(Shisu_TurnToppingLeft),
+                                               GUEST_CELL(Shisu_TurnToppingStep),   GUEST_CELL(Shisu_ToppingFall),
+                                               GUEST_CELL(Shisu_ToppingHold),       GUEST_CELL(Shisu_TurnToppingRight)};
 /* D_801D974C */
-Callback g_ShisuTaskStepHandlers[4]      = {UI_CursorDrawPanel, Menu_UpdateShisuTask1, Shisu_UpdateCommandPanel,
-                                            Menu_UpdateShisuTask3};
+GuestCallback g_ShisuTaskStepHandlers[4]    = {GUEST_CELL(UI_CursorDrawPanel), GUEST_CELL(Menu_UpdateShisuTask1),
+                                               GUEST_CELL(Shisu_UpdateCommandPanel), GUEST_CELL(Menu_UpdateShisuTask3)};
 /* D_801D975C */
-Callback g_ShisuTask1StepHandlers[3]     = {Menu_DoNothing_801D2FE0, Shisu_Task1PanelSlideOut, Shisu_Task1PanelSlideIn};
+GuestCallback g_ShisuTask1StepHandlers[3] = {GUEST_CELL(Menu_DoNothing_801D2FE0), GUEST_CELL(Shisu_Task1PanelSlideOut),
+                                             GUEST_CELL(Shisu_Task1PanelSlideIn)};
 /* D_801D9768 */
-Callback g_ShisuTask2StepHandlers[3]     = {Menu_DoNothing_801D2FE0, Shisu_Task2PanelSlideOut, Menu_AdvancePanelY};
+GuestCallback g_ShisuTask2StepHandlers[3] = {GUEST_CELL(Menu_DoNothing_801D2FE0), GUEST_CELL(Shisu_Task2PanelSlideOut),
+                                             GUEST_CELL(Menu_AdvancePanelY)};
 
 /* D_801D9774 */
-Callback g_ShisuTask3StepHandlers[3] = {Menu_DoNothing_801D2FE0, func_801D32A0, Shisu_Task3PanelSetPosX};
+GuestCallback g_ShisuTask3StepHandlers[3] = {GUEST_CELL(Menu_DoNothing_801D2FE0), GUEST_CELL(func_801D32A0),
+                                             GUEST_CELL(Shisu_Task3PanelSetPosX)};

@@ -49,7 +49,7 @@ MATCH void Area_DoNothing(void) {
  * overlay's handler table. */
 /* func_801D0C98 */
 MATCH void Fishing_UpdateHUDStep(void) {
-    g_FishingHUDStepHandlers[SELF(FishingState)->handler_index]();
+    CALL_GUEST(g_FishingHUDStepHandlers[SELF(FishingState)->handler_index])();
 }
 
 /* Copies the four AREA030 entry bytes into the scratch record and
@@ -105,7 +105,7 @@ MATCH void Fishing_HUDSlideIn(void) {
  * 0x02, then opens dialog 0xC at the work area's halfword 0x10. */
 /* func_801D0E40 */
 MATCH void Fishing_HUDUpdateMode(void) {
-    g_FishingHUDModeHandlers[SELF(FishingState)->mode_index]();
+    CALL_GUEST(g_FishingHUDModeHandlers[SELF(FishingState)->mode_index])();
     Fishing_DrawHUD(12, SELF(FishingState)->cursor_10);
 }
 
@@ -135,7 +135,7 @@ MATCH void Fishing_HUDSlideOut(void) {
  * overlay's handler table. */
 /* func_801D0F18 */
 MATCH void Fishing_UpdateSubStep(void) {
-    g_FishingSubStepHandlers[SELF(FishingState)->sub_index]();
+    CALL_GUEST(g_FishingSubStepHandlers[SELF(FishingState)->sub_index])();
 }
 
 /* Fills the area's 32-entry CLUT working copy from the palette
@@ -238,7 +238,7 @@ MATCH void Fishing_CopyPlayerAnim(void) {
  * jump table. */
 /* func_801D12C8 */
 MATCH void Fishing_UpdateHUDInitStep(void) {
-    g_FishingHUDInitStepHandlers[SELF(FishingState)->sub_index]();
+    CALL_GUEST(g_FishingHUDInitStepHandlers[SELF(FishingState)->sub_index])();
 }
 
 /* Fills area palette entries 1-30 from the selected CLUT block,
@@ -471,7 +471,7 @@ MATCH static void Fishing_DrawDepthGauge(s16 panel_x, s16 panel_y) {
  * jump table. */
 /* func_801D1B10 */
 MATCH static void Fishing_CastGaugeUpdate(void) {
-    g_FishingCastGaugeStepHandlers[SELF(FishingState)->handler_index]();
+    CALL_GUEST(g_FishingCastGaugeStepHandlers[SELF(FishingState)->handler_index])();
 }
 
 /* Seeds the AREA030 scratchpad record for the next state and advances
@@ -645,7 +645,7 @@ MATCH static void Fishing_DrawIconStrip(s16 strip_x, s16 strip_y, u8 icon_mode, 
  * the overlay's jump table. */
 /* func_801D20C8 */
 MATCH static void Fishing_LureUpdate(void) {
-    g_FishingLureStepHandlers[SELF(FishingState)->handler_index]();
+    CALL_GUEST(g_FishingLureStepHandlers[SELF(FishingState)->handler_index])();
 }
 
 /* Starts the lure cast and positions the camera over its travel height. */
@@ -881,7 +881,7 @@ MATCH void Fishing_LureHooked(void) {
  * jump table. */
 /* func_801D2978 */
 MATCH void Fishing_ActorUpdate(void) {
-    g_FishingActorRunHandlers[SELF(FishingState)->handler_index]();
+    CALL_GUEST(g_FishingActorRunHandlers[SELF(FishingState)->handler_index])();
 }
 
 /* Initialises the AREA030 scratch work record: copies the five world
@@ -962,7 +962,7 @@ MATCH void Fishing_ActorFollow(void) {
 MATCH static void Fishing_ReelGaugeRun(void) {
     Callback handler;
 
-    handler = g_FishingReelGaugeStepHandlers[SELF(Actor)->header.mode];
+    handler = CALL_GUEST(g_FishingReelGaugeStepHandlers[SELF(Actor)->header.mode]);
     handler();
 }
 
@@ -1167,7 +1167,7 @@ MATCH static void Fishing_DrawReelCursor(s16 panel_x, s16 panel_y, u8 panel_widt
  * jump table. */
 /* func_801D3358 */
 MATCH static void Fishing_UpdateMode(void) {
-    g_FishingPopupModeHandlers[SELF(Actor)->header.mode]();
+    CALL_GUEST(g_FishingPopupModeHandlers[SELF(Actor)->header.mode])();
 }
 
 /* Declared file-locally: this module's shared header omits the callee. */
@@ -1283,7 +1283,7 @@ MATCH static void Fishing_PromptUpdate(void) {
         Actor_Clear();
         return;
     }
-    g_FishingPromptStepHandlers[SELF(FishingState)->handler_index]();
+    CALL_GUEST(g_FishingPromptStepHandlers[SELF(FishingState)->handler_index])();
 }
 
 /* Resets the AREA030 scratchpad panel: it clears the state flag byte,
@@ -1648,7 +1648,7 @@ MATCH void Fishing_PromptShrinkGlyphs(void) {
  * jump table. */
 /* func_801D42A0 */
 MATCH static void Fishing_CatchPageUpdate(void) {
-    g_FishingStepHandlers[SELF(FishingState)->handler_index]();
+    CALL_GUEST(g_FishingStepHandlers[SELF(FishingState)->handler_index])();
 }
 
 /* Resets the AREA030 scratchpad record for the next state: clears the
@@ -2193,14 +2193,14 @@ MATCH void Fishing_UpdateSubStepByMode(void) {
         return;
     }
     record = SELF(FishingState);
-    g_FishingModeModeHandlers[record->mode_index]();
+    CALL_GUEST(g_FishingModeModeHandlers[record->mode_index])();
 }
 
 /* Dispatches the AREA030 scratchpad state byte through the overlay's
  * jump table. */
 /* func_801D576C */
 MATCH void Fishing_UpdateSubStep_801D576C(void) {
-    g_FishingGuideIntroHandlers[SELF(FishingState)->sub_index]();
+    CALL_GUEST(g_FishingGuideIntroHandlers[SELF(FishingState)->sub_index])();
 }
 
 /* Claims up to two free AREA030 entry rows for the running scene, then
@@ -2380,7 +2380,7 @@ MATCH void Fishing_GuideCastInit(void) {
 /* Fishing_RunSubStep_801D5C48 */
 /* func_801D5C48 */
 MATCH void Fishing_RunSubStep_801D5C48(void) {
-    Callback handler = D_801E2000[SELF(Actor)->vars[0]];
+    Callback handler = CALL_GUEST(D_801E2000[SELF(Actor)->vars[0]]);
     handler();
 }
 
@@ -2483,7 +2483,7 @@ MATCH void Fishing_ScrollBanner(void) {
 /* Fishing_RunSubStep_801D6000 */
 /* func_801D6000 */
 MATCH void Fishing_RunSubStep_801D6000(void) {
-    Callback handler = g_FishingGuideDepthHandlers[SELF(Actor)->vars[0]];
+    Callback handler = CALL_GUEST(g_FishingGuideDepthHandlers[SELF(Actor)->vars[0]]);
     handler();
 }
 
@@ -2653,7 +2653,7 @@ MATCH void Fishing_BlinkUntilTimeout(void) {
 /* Fishing_RunSubStep_801D6554 */
 /* func_801D6554 */
 MATCH void Fishing_RunSubStep_801D6554(void) {
-    Callback handler = g_FishingGuideTechHandlers[SELF(Actor)->vars[0]];
+    Callback handler = CALL_GUEST(g_FishingGuideTechHandlers[SELF(Actor)->vars[0]]);
     handler();
 }
 
@@ -2752,7 +2752,7 @@ MATCH void Fishing_GuideTechStep(void) {
 /* Fishing_RunSubStep_801D69E8 */
 /* func_801D69E8 */
 MATCH void Fishing_RunSubStep_801D69E8(void) {
-    Callback handler = g_FishingGuideReelHandlers[SELF(Actor)->vars[0]];
+    Callback handler = CALL_GUEST(g_FishingGuideReelHandlers[SELF(Actor)->vars[0]]);
     handler();
 }
 
@@ -2893,7 +2893,7 @@ MATCH void Fishing_GuideReelStep(void) {
 /* Fishing_RunSubStep_801D6EC4 */
 /* func_801D6EC4 */
 MATCH void Fishing_RunSubStep_801D6EC4(void) {
-    Callback handler = g_FishingGuideTensionHandlers[SELF(Actor)->vars[0]];
+    Callback handler = CALL_GUEST(g_FishingGuideTensionHandlers[SELF(Actor)->vars[0]]);
     handler();
 }
 
@@ -3760,7 +3760,7 @@ MATCH static void Fishing_DrawGlyph(u8 color, u8* pixels, u8 mask, s16 value) {
 
 /* func_801D9B14 */
 MATCH static void Fishing_SceneRun(void) {
-    Callback handler = g_FishingSceneModeHandlers[SELF(Actor)->header.step];
+    Callback handler = CALL_GUEST(g_FishingSceneModeHandlers[SELF(Actor)->header.step]);
     handler();
 }
 
@@ -3770,7 +3770,7 @@ MATCH static void Fishing_SceneRun(void) {
 
 /* func_801D9B58 */
 MATCH void Fishing_EntryRun(void) {
-    Callback handler = g_FishingEntryStepHandlers[SELF(Actor)->vars[0]];
+    Callback handler = CALL_GUEST(g_FishingEntryStepHandlers[SELF(Actor)->vars[0]]);
     handler();
 }
 
@@ -3840,7 +3840,7 @@ MATCH void Fishing_EntryDone(void) {
 
 /* func_801D9CF4 */
 MATCH void Fishing_ReadyRun(void) {
-    Callback handler = g_FishingReadyStepHandlers[SELF(Actor)->vars[0]];
+    Callback handler = CALL_GUEST(g_FishingReadyStepHandlers[SELF(Actor)->vars[0]]);
     handler();
 }
 
@@ -4102,7 +4102,7 @@ MATCH void Fishing_CautionSlideOut(void) {
 
 /* func_801DA5B4 */
 MATCH void Fishing_CastRun(void) {
-    Callback handler = g_FishingCastStepHandlers[SELF(Actor)->vars[0]];
+    Callback handler = CALL_GUEST(g_FishingCastStepHandlers[SELF(Actor)->vars[0]]);
     handler();
 }
 
@@ -4223,7 +4223,7 @@ MATCH void Fishing_CastSteerLure(void) {
 /* Fishing_WaitRun */
 /* func_801DA8E8 */
 MATCH void Fishing_WaitRun(void) {
-    Callback handler = g_FishingWaitStepHandlers[SELF(Actor)->vars[0]];
+    Callback handler = CALL_GUEST(g_FishingWaitStepHandlers[SELF(Actor)->vars[0]]);
     handler();
 }
 
@@ -4412,7 +4412,7 @@ MATCH void Fishing_WaitEnd(void) {
 
 /* func_801DAED4 */
 MATCH void Fishing_HookedRun(void) {
-    Callback handler = g_FishingHookedStepHandlers[SELF(Actor)->vars[0]];
+    Callback handler = CALL_GUEST(g_FishingHookedStepHandlers[SELF(Actor)->vars[0]]);
     handler();
 }
 
@@ -4956,7 +4956,7 @@ MATCH void Fishing_CatchSlideOut(void) {
 /* Fishing_RunFailStep */
 /* func_801DC474 */
 MATCH void Fishing_RunFailStep(void) {
-    Callback handler = g_FishingFailStepHandlers[SELF(Actor)->vars[0]];
+    Callback handler = CALL_GUEST(g_FishingFailStepHandlers[SELF(Actor)->vars[0]]);
     handler();
 }
 
@@ -5002,7 +5002,7 @@ MATCH void Fishing_EndWait(void) {
 /* Fishing_RunSubStep_801DC590 */
 /* func_801DC590 */
 MATCH void Fishing_RunSubStep_801DC590(void) {
-    Callback handler = g_FishingLineBrokeHandlers[SELF(Actor)->vars[0]];
+    Callback handler = CALL_GUEST(g_FishingLineBrokeHandlers[SELF(Actor)->vars[0]]);
     handler();
 }
 
@@ -5019,7 +5019,7 @@ MATCH void Fishing_ShowLineBroke(void) {
 /* Fishing_RunSubStep_801DC64C */
 /* func_801DC64C */
 MATCH void Fishing_RunSubStep_801DC64C(void) {
-    Callback handler = g_FishingEscapedHandlers[SELF(Actor)->vars[0]];
+    Callback handler = CALL_GUEST(g_FishingEscapedHandlers[SELF(Actor)->vars[0]]);
     handler();
 }
 
@@ -5036,7 +5036,7 @@ MATCH void Fishing_ShowCatchEscaped(void) {
 /* Fishing_RunSubStep_801DC708 */
 /* func_801DC708 */
 MATCH void Fishing_RunSubStep_801DC708(void) {
-    Callback handler = g_FishingResetHandlers[SELF(Actor)->vars[0]];
+    Callback handler = CALL_GUEST(g_FishingResetHandlers[SELF(Actor)->vars[0]]);
     handler();
 }
 
@@ -5079,7 +5079,7 @@ MATCH void Fishing_MenuRun(void) {
     Callback handler;
 
     Fishing_DrawDimScreen();
-    handler = g_FishingMenuStepHandlers[SELF(Actor)->vars[0]];
+    handler = CALL_GUEST(g_FishingMenuStepHandlers[SELF(Actor)->vars[0]]);
     handler();
 }
 
@@ -5186,7 +5186,7 @@ MATCH void Fishing_MenuTabSelect(void) {
  * slot 6's state index byte. */
 /* func_801DCC74 */
 MATCH void Fishing_MenuTabUpdate(void) {
-    g_FishingMenuTabHandlers[g_SpawnedActors[6].area_slot]();
+    CALL_GUEST(g_FishingMenuTabHandlers[g_SpawnedActors[6].area_slot])();
 }
 
 /* Reads the byte at offset 0x04 of the scratchpad work object
@@ -5197,7 +5197,7 @@ MATCH void Fishing_MenuTabUpdate(void) {
 /* Fishing_MenuEquipRun */
 /* func_801DCCB0 */
 MATCH void Fishing_MenuEquipRun(void) {
-    Callback handler = g_FishingMenuEquipStepHandlers[SELF(Actor)->vars[1]];
+    Callback handler = CALL_GUEST(g_FishingMenuEquipStepHandlers[SELF(Actor)->vars[1]]);
     handler();
 }
 
@@ -5541,7 +5541,7 @@ MATCH void Fishing_MenuClose(void) {
 MATCH void Fishing_RunSubStep_801DD95C(void) {
     Callback handler;
 
-    handler = g_FishingSurveyHandlers[SELF(Actor)->vars[0]];
+    handler = CALL_GUEST(g_FishingSurveyHandlers[SELF(Actor)->vars[0]]);
     handler();
 }
 
@@ -5623,7 +5623,7 @@ MATCH void Fishing_ResumeWhenCameraStops(void) {
 MATCH void Fishing_RunExitStep(void) {
     Callback handler;
 
-    handler = g_FishingExitStepHandlers[SELF(Actor)->vars[0]];
+    handler = CALL_GUEST(g_FishingExitStepHandlers[SELF(Actor)->vars[0]]);
     handler();
 }
 
@@ -5975,10 +5975,10 @@ MATCH void Fishing_SpawnFish(void) {
  * 0x5F. */
 /* func_801DE4AC */
 MATCH static void Fishing_UpdateFish(void) {
-    Callback* table;
-    s32       i;
-    s32       off;
-    s32       base;
+    GuestCallback* table;
+    s32            i;
+    s32            off;
+    s32            base;
 
     i     = 0;
     table = g_FishingFishStepHandlers;
@@ -5997,7 +5997,7 @@ MATCH static void Fishing_UpdateFish(void) {
         current = &((u8*)g_Actors)[off];
         SELF_SET(current);
         g_CurrentActor = (Actor*)current;
-        table[current[1]]();
+        CALL_GUEST(table[current[1]])();
 
         record = SELF(FishingState);
         if ((record->flags & ACTOR_FLAG_SEMI_TRANSPARENT) != 0) {
@@ -6601,7 +6601,7 @@ MATCH void Fishing_FishFight(void) {
 MATCH void Fishing_RunCellSnapStep(void) {
     Callback handler;
 
-    handler = g_FishingCellSnapStepHandlers[SELF(Actor)->header.step];
+    handler = CALL_GUEST(g_FishingCellSnapStepHandlers[SELF(Actor)->header.step]);
     handler();
 }
 
@@ -6670,7 +6670,7 @@ MATCH void Fishing_StepCellSnap(void) {
 MATCH void Fishing_RunCueStep(void) {
     Callback handler;
 
-    handler = g_FishingCueStepHandlers[SELF(Actor)->header.step];
+    handler = CALL_GUEST(g_FishingCueStepHandlers[SELF(Actor)->header.step]);
     handler();
 }
 

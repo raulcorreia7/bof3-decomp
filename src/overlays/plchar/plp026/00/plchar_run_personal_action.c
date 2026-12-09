@@ -14,12 +14,12 @@ MATCH void PlChar_RunAnimation(void) {
 
 /* func_801CFB50 */
 MATCH void PlChar_RunPersonalActionMode(void) {
-    SYS_DISPATCH_TASK(g_PlCharPersonalActionStepHandlers, step, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_PlCharPersonalActionStepHandlers, step, g_Self);
 }
 
 /* func_801CFB94 */
 MATCH void PlChar_RunPersonalActionSubMode(void) {
-    SYS_DISPATCH_TASK(g_PlCharPersonalActionSubStepHandlers, sub_step, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_PlCharPersonalActionSubStepHandlers, sub_step, g_Self);
 }
 
 /* func_801CFBD8 */

@@ -28,7 +28,7 @@ MATCH static void BMagic_LightningStart(void) {
 
 /* func_801EEFC8 */
 MATCH static void BMagic_LightningBoltUpdate(void) {
-    SYS_DISPATCH_BYTE((g_BMagicEffectModeHandlers + 1), SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL((g_BMagicEffectModeHandlers + 1), SELF(PartyMember)->header.step);
     Battle_ProjectRange();
     if (SELF(PartyMember)->header.step != 0 && SELF(PartyMember)->header.flags != 0) {
         Effect_SetActorMatrixRolled();
@@ -80,5 +80,6 @@ MATCH static void BMagic_LightningBoltRise(void) {
 #include "overlays/bmagic/shared/Effect_ReleaseTarget.inc.c"
 
 /* D_801F0340 */
-Callback g_BMagicEffectModeHandlers[5] = {BMagic_LightningBoltUpdate, Effect_CountDownAndPickRandom,
-                                          BMagic_LightningBoltRise, Effect_ReleaseTarget, Effect_CountDownByTwoAndEnd};
+GuestCallback g_BMagicEffectModeHandlers[5] = {
+    GUEST_CELL(BMagic_LightningBoltUpdate), GUEST_CELL(Effect_CountDownAndPickRandom),
+    GUEST_CELL(BMagic_LightningBoltRise), GUEST_CELL(Effect_ReleaseTarget), GUEST_CELL(Effect_CountDownByTwoAndEnd)};

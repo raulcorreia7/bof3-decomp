@@ -5,7 +5,7 @@
 /* Runs the toss mode of the current type 0x32 actor. */
 /* func_8019ADA4 */
 MATCH void Actor_TossRun(void) {
-    g_ActorTossModeHandlers[SELF(Actor)->header.mode]();
+    CALL_GUEST(g_ActorTossModeHandlers[SELF(Actor)->header.mode])();
 }
 
 /* func_8019ADE8 */
@@ -93,7 +93,7 @@ MATCH void Actor_ClearSelf(void) {
 
 /* func_8019B10C */
 MATCH void Actor_AnimOnceUpdate(void) {
-    g_ActorAnimOnceModeHandlers[SELF(Actor)->header.mode]();
+    CALL_GUEST(g_ActorAnimOnceModeHandlers[SELF(Actor)->header.mode])();
 }
 
 /* func_8019B150 */

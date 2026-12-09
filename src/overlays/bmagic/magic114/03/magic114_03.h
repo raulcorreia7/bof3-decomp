@@ -6,8 +6,8 @@
 #include "overlays/bmagic/bmagic.h"
 
 /* D_801EEC04 */
-extern Callback g_BMagicFireWhipModeHandlers[];
-extern s32      g_BMagicFireWhipDirs[][2];
+extern GuestCallback g_BMagicFireWhipModeHandlers[];
+extern s32           g_BMagicFireWhipDirs[][2];
 
 /* func_800AF0F8 */
 void Battle_CellAddPrims(s32 pos_x, s32 pos_y, s32* values, u8* base, u8 count, u8 size, u8 seed);

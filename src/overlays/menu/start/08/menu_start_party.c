@@ -9,7 +9,7 @@ static void func_801DB510(void);
 
 /* func_801D970C */
 MATCH void Menu_UpdatePartyScreen(void) {
-    SYS_DISPATCH_BYTE(g_MenuPartySubStepHandlers, g_MenuStep.sub_step);
+    SYS_DISPATCH_BYTE_CELL(g_MenuPartySubStepHandlers, g_MenuStep.sub_step);
 }
 
 /* func_801D9748 */
@@ -110,7 +110,7 @@ MATCH void Menu_ChoosePartyCommand(void) {
 
 /* func_801D9AF0 */
 MATCH void Menu_RunFormation(void) {
-    SYS_DISPATCH_BYTE(g_MenuFormationStepHandlers, g_MenuStep.state);
+    SYS_DISPATCH_BYTE_CELL(g_MenuFormationStepHandlers, g_MenuStep.state);
 }
 
 /* func_801D9B2C */
@@ -306,7 +306,7 @@ MATCH void Menu_FormationClose(void) {
 
 /* func_801DA320 */
 MATCH void Menu_RunPartyChange(void) {
-    SYS_DISPATCH_BYTE(g_MenuPartyChangeStepHandlers, g_MenuStep.state);
+    SYS_DISPATCH_BYTE_CELL(g_MenuPartyChangeStepHandlers, g_MenuStep.state);
 }
 
 MATCH void func_801DA35C(void) {
@@ -774,7 +774,7 @@ MATCH static void func_801DB510(void) {
 
 /* func_801DB550 */
 MATCH void Menu_StartStep8(void) {
-    SYS_DISPATCH_BYTE(g_MenuStartStep8SubStepHandlers, g_MenuStep.sub_step);
+    SYS_DISPATCH_BYTE_CELL(g_MenuStartStep8SubStepHandlers, g_MenuStep.sub_step);
 }
 
 /* func_801DB58C */
@@ -795,7 +795,7 @@ MATCH void Menu_DoNothing_801DB5A4(void) {
 
 /* func_801DB5AC */
 MATCH void Menu_UpdateConfig(void) {
-    SYS_DISPATCH_BYTE(g_MenuConfigScreenSubStepHandlers, g_MenuStep.sub_step);
+    SYS_DISPATCH_BYTE_CELL(g_MenuConfigScreenSubStepHandlers, g_MenuStep.sub_step);
 }
 
 MATCH void func_801DB5E8(void) {

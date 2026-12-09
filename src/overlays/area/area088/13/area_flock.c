@@ -6,7 +6,7 @@
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F4CD8 */
 MATCH static void Area_UpdateMode_801F4CD8(void) {
-    SYS_DISPATCH_BYTE(D_801F624C, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(D_801F624C, SELF(Actor)->header.mode);
 }
 
 /* Shared code, placed here for link order. */
@@ -15,7 +15,7 @@ MATCH static void Area_UpdateMode_801F4CD8(void) {
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F512C */
 MATCH static void Area_DispatchMode(void) {
-    SYS_DISPATCH_BYTE(g_AreaDispatchModeHandlers, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(g_AreaDispatchModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* Each access reloads the work cell: the stores go through its pointer, which

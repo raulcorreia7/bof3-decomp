@@ -18,7 +18,7 @@ MATCH void Menu_IdleStep(void) {
 
 /* func_801E2808 */
 MATCH void Menu_MessagePanel(void) {
-    g_ShopMessageStepHandlers[g_UIPanelCurrent->state]();
+    CALL_GUEST(g_ShopMessageStepHandlers[g_UIPanelCurrent->state])();
     Menu_DrawHeaderBar((u16)g_UIPanelCurrent->pos.vx, (u16)g_UIPanelCurrent->pos.vy, MENU_HEADER_WIDTH,
                        MENU_HEADER_HEIGHT, g_SaveData.window_style);
     if (g_UIPanelCurrent->u.message.id != 0) {
@@ -43,7 +43,7 @@ MATCH void UI_PanelSlideInTaskTop_801E2988(void) {
 
 /* func_801E29C8 */
 MATCH void Menu_CommandsPanel(void) {
-    g_ShopCommandsStepHandlers[g_UIPanelCurrent->state]();
+    CALL_GUEST(g_ShopCommandsStepHandlers[g_UIPanelCurrent->state])();
     Menu_DrawCommandRow(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, g_UIPanelCurrent->v.commands.row,
                         g_UIPanelCurrent->v.commands.selected, 0);
 }
@@ -60,7 +60,7 @@ MATCH void Menu_AdvancePanelY(void) {
 
 /* func_801E2AB0 */
 MATCH void Menu_ZennyPanel(void) {
-    g_ShopZennyStepHandlers[g_UIPanelCurrent->state]();
+    CALL_GUEST(g_ShopZennyStepHandlers[g_UIPanelCurrent->state])();
     Menu_DrawZennyWindow((u16)g_UIPanelCurrent->pos.vx, (u16)g_UIPanelCurrent->pos.vy, 0, g_SaveData.zenny);
 }
 
@@ -102,7 +102,7 @@ MATCH void Menu_CursorFramePanel(void) {
 
 /* func_801E2C18 */
 MATCH void Menu_EquipStatPanel(void) {
-    g_ShopEquipStatStepHandlers[g_UIPanelCurrent->state]();
+    CALL_GUEST(g_ShopEquipStatStepHandlers[g_UIPanelCurrent->state])();
     /* FAKE: retail reads g_CharSlot as u8[]. */
     Menu_DrawEquipStatWindow(
         g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy,
@@ -152,7 +152,7 @@ MATCH void Shop_EquipStatPanelSlideToMember(void) {
 
 /* func_801E2DB4 */
 MATCH void Menu_EquipmentPanel(void) {
-    g_ShopEquipmentStepHandlers[g_UIPanelCurrent->state]();
+    CALL_GUEST(g_ShopEquipmentStepHandlers[g_UIPanelCurrent->state])();
     Menu_DrawEquipmentPanel(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy,
                             g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][g_UIPanelCurrent->v.member.order]]);
 }
@@ -169,7 +169,7 @@ MATCH void Shop_EquipmentPanelSlideRight(void) {
 
 /* func_801E2EB0 */
 MATCH void Menu_ItemsPanel(void) {
-    g_ShopItemsStepHandlers[g_UIPanelCurrent->state]();
+    CALL_GUEST(g_ShopItemsStepHandlers[g_UIPanelCurrent->state])();
     Shop_DrawItems((MenuListPanel*)g_UIPanelCurrent);
 }
 
@@ -370,7 +370,7 @@ MATCH void Shop_PanelMode8(void) {
 
 /* func_801E3720 */
 MATCH void Menu_InventoryPanel(void) {
-    g_ShopInventoryStepHandlers[g_UIPanelCurrent->state]();
+    CALL_GUEST(g_ShopInventoryStepHandlers[g_UIPanelCurrent->state])();
     Menu_DrawInventoryWindow(g_UIPanelCurrent);
 }
 
@@ -464,7 +464,7 @@ MATCH void Shop_PanelMode10(void) {
 
 /* func_801E3BA4 */
 MATCH void Shop_AbilityStockPanel(void) {
-    g_ShopAbilityStockStepHandlers[g_UIPanelCurrent->state]();
+    CALL_GUEST(g_ShopAbilityStockStepHandlers[g_UIPanelCurrent->state])();
     Shop_DrawAbilityStock(g_UIPanelCurrent);
 }
 
@@ -490,7 +490,7 @@ MATCH void UI_PanelSlideLeft(void) {
 
 /* func_801E3CF8 */
 MATCH void Shop_SkillListPanel(void) {
-    g_ShopSkillListStepHandlers[g_UIPanelCurrent->state]();
+    CALL_GUEST(g_ShopSkillListStepHandlers[g_UIPanelCurrent->state])();
     Shop_DrawSkillList(g_UIPanelCurrent);
 }
 
@@ -518,7 +518,7 @@ MATCH void Shop_SkillListPanelSlideRight(void) {
 
 /* func_801E3E4C */
 MATCH void Menu_CharacterPanel(void) {
-    g_ShopCharacterStepHandlers[g_UIPanelCurrent->state]();
+    CALL_GUEST(g_ShopCharacterStepHandlers[g_UIPanelCurrent->state])();
     Menu_DrawCharacterWindow((u16)g_UIPanelCurrent->pos.vx, (u16)g_UIPanelCurrent->pos.vy,
                              g_UIPanelCurrent->v.member.order, 0, 0);
 }
@@ -586,7 +586,7 @@ MATCH static void Shop_DrawSortWindow(MenuPanelTask* panel) {
 
 /* func_801E4224 */
 MATCH void Shop_PanelMode15(void) {
-    g_ShopPanel15StepHandlers[g_UIPanelCurrent->state]();
+    CALL_GUEST(g_ShopPanel15StepHandlers[g_UIPanelCurrent->state])();
     Shop_DrawTypeList(g_UIPanelCurrent);
 }
 
@@ -618,7 +618,7 @@ MATCH void Shop_Panel15SlideLeft(void) {
 
 /* func_801E4338 */
 MATCH void Shop_CuePanel(void) {
-    g_ShopCueStepHandlers[g_UIPanelCurrent->state]();
+    CALL_GUEST(g_ShopCueStepHandlers[g_UIPanelCurrent->state])();
     Menu_DrawCuePanel(g_UIPanelCurrent);
 }
 
@@ -634,7 +634,7 @@ MATCH void Shop_CuePanelSlideLeft(void) {
 
 /* func_801E440C */
 MATCH void Shop_PanelMode17(void) {
-    g_ShopPanel17StepHandlers[g_UIPanelCurrent->state]();
+    CALL_GUEST(g_ShopPanel17StepHandlers[g_UIPanelCurrent->state])();
     Shop_DrawPortraitPanel(g_UIPanelCurrent);
 }
 
@@ -659,7 +659,7 @@ MATCH void Shop_Panel17Step2(void) {
 
 /* func_801E44E0 */
 MATCH void Shop_SkillInkCountPanel(void) {
-    g_ShopSkillInkCountStepHandlers[g_UIPanelCurrent->state]();
+    CALL_GUEST(g_ShopSkillInkCountStepHandlers[g_UIPanelCurrent->state])();
     Shop_DrawSkillInkCount(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy);
 }
 

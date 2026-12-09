@@ -238,9 +238,10 @@ u8 g_AreaCameraScript1[24] = {244, 4, 0, 20, 95, 95, 95, 250, 0, 8, 4, 0, 162, 2
 
 u8* g_AreaCameraScripts[2] = {g_AreaCameraScript0, g_AreaCameraScript1};
 
-Callback g_AreaAreaScripts[4] = {func_801F2CEC, Area_SubCameraOffsetY4, Area_AddCameraOffsetY4, Area_SaveLeaderFacing};
+GuestCallback g_AreaAreaScripts[4] = {GUEST_CELL(func_801F2CEC), GUEST_CELL(Area_SubCameraOffsetY4),
+                                      GUEST_CELL(Area_AddCameraOffsetY4), GUEST_CELL(Area_SaveLeaderFacing)};
 
-Callback g_AreaSteps[1] = {func_801F2C1C};
+GuestCallback g_AreaSteps[1] = {GUEST_CELL(func_801F2C1C)};
 
 PanelPiece g_AreaDefTarget0[39] = {
     {5,

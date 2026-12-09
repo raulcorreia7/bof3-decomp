@@ -1,7 +1,8 @@
 #include "engine/slus/slus.h"
 
-const Callback g_CDStateHandlers[CD_STATE_COUNT] = {
-    CD_Idle, CD_SetSpeed, CD_Seek, CD_OnSeek, CD_Read, CD_OnRead, CD_Pause, CD_OnPause, CD_Idle,
+const GuestCallback g_CDStateHandlers[CD_STATE_COUNT] = {
+    GUEST_CELL(CD_Idle),   GUEST_CELL(CD_SetSpeed), GUEST_CELL(CD_Seek),    GUEST_CELL(CD_OnSeek), GUEST_CELL(CD_Read),
+    GUEST_CELL(CD_OnRead), GUEST_CELL(CD_Pause),    GUEST_CELL(CD_OnPause), GUEST_CELL(CD_Idle),
 };
 
 const EmiRingSteps g_EmiRingSteps = {

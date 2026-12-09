@@ -5,15 +5,15 @@ static void Area_DrawSpinRing(s32* center, s32 radius);
 static void Area_ZubloRingDrawSegment(s32* center, s32 radius, u16 angle, s32 offset_x, s32 offset_y);
 
 /* Defined at their addresses after the functions. */
-static const Callback s_SpinEffectModeHandlers[4];
-static const s32      s_AreaRingSignsX[4];
-static const s32      s_AreaRingSignsY[4];
-static u16            g_AreaAnswerScriptMessages[2];
-static u8             s_AreaEmotionHeights[4];
+static const GuestCallback s_SpinEffectModeHandlers[4];
+static const s32           s_AreaRingSignsX[4];
+static const s32           s_AreaRingSignsY[4];
+static u16                 g_AreaAnswerScriptMessages[2];
+static u8                  s_AreaEmotionHeights[4];
 
 /* func_801F2C04 */
 MATCH static void Area_UpdateSpinEffect(void) {
-    SYS_DISPATCH_BYTE(s_SpinEffectModeHandlers, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(s_SpinEffectModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* `work2` re-reads the slot so each site emits its own address load;
@@ -227,11 +227,11 @@ MATCH void Area_SpawnSpinEffect(void) {
 }
 
 /* Dispatch handlers, indexed by work byte +0x01. */
-static const Callback s_SpinEffectModeHandlers[4] = {
-    Area_StartSpinEffect,
-    Area_TurnSpinEffect,
-    Area_ClearActor,
-    Area_ClearActor_801F2D3C,
+static const GuestCallback s_SpinEffectModeHandlers[4] = {
+    GUEST_CELL(Area_StartSpinEffect),
+    GUEST_CELL(Area_TurnSpinEffect),
+    GUEST_CELL(Area_ClearActor),
+    GUEST_CELL(Area_ClearActor_801F2D3C),
 };
 
 /* Per-effect signed deltas passed to Area_ZubloRingDrawSegment. */

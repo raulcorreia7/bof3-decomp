@@ -5,10 +5,10 @@
 /* Runs the branch of the first holding test of a 0xF4 chain. */
 /* func_801A4518 */
 MATCH u8* Area_RunSetupIfChain(u8* script) {
-    const ScriptOpCallback* handler;
-    s8                      flag;
-    s32                     lead;
-    u8                      op;
+    const ScriptOpCell* handler;
+    s8                  flag;
+    s32                 lead;
+    u8                  op;
 
     flag    = 1;
     lead    = (u8)*script++;
@@ -21,7 +21,7 @@ MATCH u8* Area_RunSetupIfChain(u8* script) {
         if (op == AREA_SETUP_CONTROL_CHAIN_ELSE_IF) {
             script += 1;
             if (flag != 0) {
-                if ((*handler)(&script) != 0) {
+                if (CALL_GUEST_AS(ScriptOpCallback, *handler)(&script) != 0) {
                     flag = 0;
                     script += 1;
                     script = Area_RunSetupChainBody(script);

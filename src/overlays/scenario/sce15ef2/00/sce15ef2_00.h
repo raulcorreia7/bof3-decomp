@@ -8,13 +8,13 @@
 #define g_ScanBars AREA_WORK_AS(ScanBar)
 
 /* D_801D1B1C */
-extern Callback g_SceneEntityDispatch[];
+extern GuestCallback g_SceneEntityDispatch[];
 /* D_801D1B2C */
-extern Callback g_SceneScenario15ScanModeHandlers[];
+extern GuestCallback g_SceneScenario15ScanModeHandlers[];
 /* D_801D1B38 */
-extern Callback g_SceneScenario15EllipseModeHandlers[];
+extern GuestCallback g_SceneScenario15EllipseModeHandlers[];
 /* D_801D1B48 */
-extern Callback g_SceneScenario15RedGradientModeHandlers[];
+extern GuestCallback g_SceneScenario15RedGradientModeHandlers[];
 
 void Scene_EndScan(void);
 void Scene_Scenario15EllipseGrow(void);

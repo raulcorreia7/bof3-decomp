@@ -10,11 +10,11 @@ typedef struct BMagicNotingStepHandlers {
 
 static const BMagicNotingStepHandlers s_BMagicNotingStepHandlers;
 static s32                            s_BMagicNotingRingRadii[];
-static Callback                       s_BMagicNotingRingStepHandlers[];
+static GuestCallback                  s_BMagicNotingRingStepHandlers[];
 static s8                             s_BMagicNotingStarCorners[];
-static Callback                       s_BMagicNotingStarStepHandlers[];
-static Callback                       s_BMagicNotingWallStepHandlers[];
-static Callback                       s_BMagicNotingActorStepHandlers[];
+static GuestCallback                  s_BMagicNotingStarStepHandlers[];
+static GuestCallback                  s_BMagicNotingWallStepHandlers[];
+static GuestCallback                  s_BMagicNotingActorStepHandlers[];
 
 /* func_801EEC24 */
 MATCH static void BMagic_NotingUpdate(void) {
@@ -214,7 +214,7 @@ static void BMagic_NotingDrawWall(void);
 
 /* func_801EF7A0 */
 MATCH static void BMagic_NotingRingUpdate(void) {
-    SYS_DISPATCH_BYTE(s_BMagicNotingRingStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(s_BMagicNotingRingStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         Effect_SetActorMatrix();
         s_BMagicNotingRadius = s_BMagicNotingRingRadii[SELF(PartyMember)->param.timer];
@@ -285,7 +285,7 @@ MATCH static void BMagic_NotingDrawRing(void) {
 
 /* func_801EFC28 */
 MATCH static void BMagic_NotingStarUpdate(void) {
-    SYS_DISPATCH_BYTE(s_BMagicNotingStarStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(s_BMagicNotingStarStepHandlers, SELF(PartyMember)->header.step);
     BMAGIC_DRAW_IF_ALIVE(BMagic_NotingDrawStar);
 }
 
@@ -363,7 +363,7 @@ MATCH static void BMagic_NotingDrawStar(void) {
 
 /* func_801F0140 */
 MATCH static void BMagic_NotingWallUpdate(void) {
-    SYS_DISPATCH_BYTE(s_BMagicNotingWallStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(s_BMagicNotingWallStepHandlers, SELF(PartyMember)->header.step);
     BMAGIC_DRAW_IF_ALIVE(BMagic_NotingDrawWall);
 }
 
@@ -469,7 +469,7 @@ MATCH static void BMagic_NotingDrawWall(void) {
 MATCH static void BMagic_NotingActorUpdate(void) {
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256));
     g_Scripts = BMAGIC_SCRIPT_TABLE;
-    SYS_DISPATCH_BYTE(s_BMagicNotingActorStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(s_BMagicNotingActorStepHandlers, SELF(PartyMember)->header.step);
     g_Scripts = AREA_SCRIPT_TABLE;
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256));
 }
@@ -550,27 +550,28 @@ static const BMagicNotingStepHandlers s_BMagicNotingStepHandlers = {
 };
 
 /* D_801F0B94 */
-Callback g_BMagicEffectModeHandlers[4] = {BMagic_NotingRingUpdate, BMagic_NotingStarUpdate, BMagic_NotingWallUpdate,
-                                          BMagic_NotingActorUpdate};
+GuestCallback g_BMagicEffectModeHandlers[4] = {GUEST_CELL(BMagic_NotingRingUpdate), GUEST_CELL(BMagic_NotingStarUpdate),
+                                               GUEST_CELL(BMagic_NotingWallUpdate),
+                                               GUEST_CELL(BMagic_NotingActorUpdate)};
 
 /* D_801F0BA4 */
 static s32 s_BMagicNotingRingRadii[2] = {288, 304};
 
 /* D_801F0BAC */
-static Callback s_BMagicNotingRingStepHandlers[3] = {BMagic_NotingRingGrow, BMagic_NotingRingHold,
-                                                     BMagic_NotingRingFade};
+static GuestCallback s_BMagicNotingRingStepHandlers[3] = {
+    GUEST_CELL(BMagic_NotingRingGrow), GUEST_CELL(BMagic_NotingRingHold), GUEST_CELL(BMagic_NotingRingFade)};
 
 /* D_801F0BB8 */
 static s8 s_BMagicNotingStarCorners[8] = {12, 3, 9, 0, 6, 12, 0, 0};
 
 /* D_801F0BC0 */
-static Callback s_BMagicNotingStarStepHandlers[3] = {BMagic_NotingStarGrow, BMagic_NotingStarHold,
-                                                     BMagic_NotingStarFade};
+static GuestCallback s_BMagicNotingStarStepHandlers[3] = {
+    GUEST_CELL(BMagic_NotingStarGrow), GUEST_CELL(BMagic_NotingStarHold), GUEST_CELL(BMagic_NotingStarFade)};
 
 /* D_801F0BCC */
-static Callback s_BMagicNotingWallStepHandlers[3] = {BMagic_NotingWallRise, BMagic_NotingWallHold,
-                                                     BMagic_NotingWallFade};
+static GuestCallback s_BMagicNotingWallStepHandlers[3] = {
+    GUEST_CELL(BMagic_NotingWallRise), GUEST_CELL(BMagic_NotingWallHold), GUEST_CELL(BMagic_NotingWallFade)};
 
 /* D_801F0BD8 */
-static Callback s_BMagicNotingActorStepHandlers[3] = {Effect_CountDownTimerStep, BMagic_NotingActorPlace,
-                                                      BMagic_NotingActorPlay};
+static GuestCallback s_BMagicNotingActorStepHandlers[3] = {
+    GUEST_CELL(Effect_CountDownTimerStep), GUEST_CELL(BMagic_NotingActorPlace), GUEST_CELL(BMagic_NotingActorPlay)};

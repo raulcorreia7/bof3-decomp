@@ -1,7 +1,7 @@
 /* Shared by 2 units; verify every image after a change. */
 /* func_801D0DA4 (sce15ef2), func_801D1588 (sce15ef3) */
 MATCH static void Scene_Scenario15ScanUpdate(void) {
-    SYS_DISPATCH_TASK(g_SceneScenario15ScanModeHandlers, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_SceneScenario15ScanModeHandlers, mode, g_Self);
 }
 
 /* Loads the work x coordinate with 300 and clears its timer, removes the scan bars and steps the handler. */

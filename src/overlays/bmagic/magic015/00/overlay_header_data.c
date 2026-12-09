@@ -28,14 +28,14 @@ BMagicChargeTrailStepHandlers g_BMagicChargeTrailStepHandlers ALIGNED(4) = {
      GUEST_CELL(Effect_TickDownAndClear)}
 };
 /* D_801EEC68 */
-Callback g_BMagicChargeImageStepHandlers[7] ALIGNED(4) = {
-    (Callback)BMagic_ChargeImageStart,  (Callback)BMagic_ChargeImageRise,
-    (Callback)BMagic_ChargeImageStrike, (Callback)BMagic_ChargeImageFall,
-    (Callback)BMagic_ChargeImageRejoin, (Callback)BMagic_FlyingKickImageRejoin_801F0A94,
-    (Callback)BMagic_ChargeImageFade};
+GuestCallback g_BMagicChargeImageStepHandlers[7] ALIGNED(4) = {
+    GUEST_CELL(BMagic_ChargeImageStart),  GUEST_CELL(BMagic_ChargeImageRise),
+    GUEST_CELL(BMagic_ChargeImageStrike), GUEST_CELL(BMagic_ChargeImageFall),
+    GUEST_CELL(BMagic_ChargeImageRejoin), GUEST_CELL(BMagic_FlyingKickImageRejoin_801F0A94),
+    GUEST_CELL(BMagic_ChargeImageFade)};
 /* D_801EEC84 */
-Callback g_BMagicFlyingKickImageStepHandlers[7] ALIGNED(4) = {
-    (Callback)BMagic_FlyingKickImageStart,  (Callback)BMagic_FlyingKickImageRise,
-    (Callback)BMagic_FlyingKickImageStrike, (Callback)BMagic_FlyingKickImageFall,
-    (Callback)BMagic_FlyingKickImageRejoin, (Callback)BMagic_FlyingKickImageFade,
-    (Callback)Effect_End_801F1230};
+GuestCallback g_BMagicFlyingKickImageStepHandlers[7] ALIGNED(4) = {
+    GUEST_CELL(BMagic_FlyingKickImageStart),  GUEST_CELL(BMagic_FlyingKickImageRise),
+    GUEST_CELL(BMagic_FlyingKickImageStrike), GUEST_CELL(BMagic_FlyingKickImageFall),
+    GUEST_CELL(BMagic_FlyingKickImageRejoin), GUEST_CELL(BMagic_FlyingKickImageFade),
+    GUEST_CELL(Effect_End_801F1230)};

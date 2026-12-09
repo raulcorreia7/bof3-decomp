@@ -25,7 +25,7 @@ MATCH static void Boss_InitEnemyScript(void) {
 
 /* func_800C18FC */
 MATCH void Boss_RunDefeatSubStep(void) {
-    SYS_DISPATCH_TASK(g_BossSpinDefeatHandlers, sub_step, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_BossSpinDefeatHandlers, sub_step, g_Self);
 }
 
 /* func_800C1940 */
@@ -145,7 +145,7 @@ MATCH static void Boss_DoNothing_800C1DA8(void) {
 
 /* func_800C1DB0 */
 MATCH static void Boss_RunSample3Mode(void) {
-    SYS_DISPATCH_TASK(g_BossSample3ModeHandlers, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_BossSample3ModeHandlers, mode, g_Self);
 }
 
 /* func_800C1DF4 */
@@ -155,7 +155,7 @@ MATCH static void Boss_InitSample3Script(void) {
 
 /* func_800C1E58 */
 MATCH static void Boss_RunSample3Script(s32 mode) {
-    g_BossSample3ScriptHandlers[(u8)mode]();
+    CALL_GUEST(g_BossSample3ScriptHandlers[(u8)mode])();
 }
 
 /* func_800C1E90 */
@@ -329,37 +329,44 @@ u8 g_BossMikbaScripts[12] = {0x00, 0x00, 0x01, 0x01, 0x02, 0x02, 0x01, 0x01, 0x0
 u16 g_BossMikbaSoundIds[4] = {0x0600, 0x0600, 0xFFFF, 0xFFFF};
 
 /* D_800C26CC */
-Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript,
-                                   Battle_EnemyDoNothing,
-                                   Battle_EnemyRequestStance,
-                                   Battle_EnemyUpdateIdle,
-                                   Battle_EnemyModeStartAction,
-                                   Battle_EnemyUpdateStrike,
-                                   Boss_RunStep,
-                                   Battle_EnemyUpdateCast,
-                                   Battle_EnemyUpdateAction,
-                                   Battle_EnemyRunEscapeStep,
-                                   Battle_EnemyDoNothing,
-                                   func_801E5288};
+GuestCallback g_BossModeHandlers[12] = {GUEST_CELL(Boss_InitEnemyScript),
+                                        GUEST_CELL(Battle_EnemyDoNothing),
+                                        GUEST_CELL(Battle_EnemyRequestStance),
+                                        GUEST_CELL(Battle_EnemyUpdateIdle),
+                                        GUEST_CELL(Battle_EnemyModeStartAction),
+                                        GUEST_CELL(Battle_EnemyUpdateStrike),
+                                        GUEST_CELL(Boss_RunStep),
+                                        GUEST_CELL(Battle_EnemyUpdateCast),
+                                        GUEST_CELL(Battle_EnemyUpdateAction),
+                                        GUEST_CELL(Battle_EnemyRunEscapeStep),
+                                        GUEST_CELL(Battle_EnemyDoNothing),
+                                        GUEST_CELL(func_801E5288)};
 
 /* D_800C26FC */
-Callback g_BossStepHandlers[6] = {Battle_EnemyEnterStep1,   Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1,
-                                  Battle_EnemyUpdateRecoil, Boss_RunDefeatSubStep,    Battle_EnemyRunHPChange};
+GuestCallback g_BossStepHandlers[6] = {GUEST_CELL(Battle_EnemyEnterStep1), GUEST_CELL(Battle_EnemyUpdateDamage),
+                                       GUEST_CELL(Battle_EnemyEnterStep1), GUEST_CELL(Battle_EnemyUpdateRecoil),
+                                       GUEST_CELL(Boss_RunDefeatSubStep),  GUEST_CELL(Battle_EnemyRunHPChange)};
 
 /* D_800C2714 */
-Callback g_BossSpinDefeatHandlers[7]      = {Boss_WaitDefeatAnim,     Boss_TickDefeatSpinDelay, Boss_StartSpinEffect,
-                                             Boss_StepSpinEffect,     Boss_StartHumanForm,      Boss_EndMikbaDefeat,
-                                             Boss_StepScriptAnimation};
+GuestCallback g_BossSpinDefeatHandlers[7] = {GUEST_CELL(Boss_WaitDefeatAnim),     GUEST_CELL(Boss_TickDefeatSpinDelay),
+                                             GUEST_CELL(Boss_StartSpinEffect),    GUEST_CELL(Boss_StepSpinEffect),
+                                             GUEST_CELL(Boss_StartHumanForm),     GUEST_CELL(Boss_EndMikbaDefeat),
+                                             GUEST_CELL(Boss_StepScriptAnimation)};
 /* D_800C2730 */
-Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing_800C1D98, Boss_DoNothing, Boss_DoNothing_800C1DA8};
+GuestCallback g_BossEnemyScriptModeHandlers[3] = {GUEST_CELL(Boss_DoNothing_800C1D98), GUEST_CELL(Boss_DoNothing),
+                                                  GUEST_CELL(Boss_DoNothing_800C1DA8)};
 
 /* D_800C273C */
-Callback g_BossSample3ModeHandlers[12] = {
-    Boss_InitSample3Script,      Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
-    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
-    Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     func_801E5288};
+GuestCallback g_BossSample3ModeHandlers[12] = {
+    GUEST_CELL(Boss_InitSample3Script),      GUEST_CELL(Battle_EnemyDoNothing),
+    GUEST_CELL(Battle_EnemyRequestStance),   GUEST_CELL(Battle_EnemyUpdateIdle),
+    GUEST_CELL(Battle_EnemyModeStartAction), GUEST_CELL(Battle_EnemyUpdateStrike),
+    GUEST_CELL(Battle_EnemyUpdateHit),       GUEST_CELL(Battle_EnemyUpdateCast),
+    GUEST_CELL(Battle_EnemyUpdateAction),    GUEST_CELL(Battle_EnemyRunEscapeStep),
+    GUEST_CELL(Battle_EnemyDoNothing),       GUEST_CELL(func_801E5288)};
 
 /* D_800C276C */
-Callback g_BossSample3ScriptHandlers[3] = {Boss_DoNothing_800C1E90, Boss_DoNothing_800C1E98, Boss_DoNothing_800C1EA0};
+GuestCallback g_BossSample3ScriptHandlers[3] = {
+    GUEST_CELL(Boss_DoNothing_800C1E90), GUEST_CELL(Boss_DoNothing_800C1E98), GUEST_CELL(Boss_DoNothing_800C1EA0)};
 
 u8 D_800C2778 ALIGNED(4) = 0;

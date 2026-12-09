@@ -3,12 +3,12 @@
 /* The commu02 overlay entry: the shared commu step byte selects the handler. */
 /* func_801D0C50 */
 MATCH static void FairyCasino_UpdateHighLow(void) {
-    SYS_DISPATCH_BYTE(g_Commu02Event0StepHandlers, D_801F294C);
+    SYS_DISPATCH_BYTE_CELL(g_Commu02Event0StepHandlers, D_801F294C);
 }
 
 /* func_801D0C8C */
 MATCH void FairyCasino_HighLowUpdateStart(void) {
-    SYS_DISPATCH_BYTE(g_Commu02Event0Step0StepHandlers, D_801F294D);
+    SYS_DISPATCH_BYTE_CELL(g_Commu02Event0Step0StepHandlers, D_801F294D);
 }
 
 /* func_801D0CC8 */
@@ -44,7 +44,7 @@ MATCH void FairyCasino_PlayBGM(void) {
 
 /* func_801D0DA4 */
 MATCH void FairyCasino_HighLowUpdateRound(void) {
-    SYS_DISPATCH_BYTE(g_Commu02Event0Step1StepHandlers, D_801F294D);
+    SYS_DISPATCH_BYTE_CELL(g_Commu02Event0Step1StepHandlers, D_801F294D);
 }
 
 /* func_801D0DE0 */
@@ -83,5 +83,5 @@ MATCH void FairyCasino_HighLowWaitBetMessage(void) {
 
 /* func_801D0F4C */
 MATCH void FairyCasino_HighLowUpdateBet(void) {
-    SYS_DISPATCH_BYTE(g_Commu02Event0Step1Sub2StepHandlers, D_801F294E);
+    SYS_DISPATCH_BYTE_CELL(g_Commu02Event0Step1Sub2StepHandlers, D_801F294E);
 }

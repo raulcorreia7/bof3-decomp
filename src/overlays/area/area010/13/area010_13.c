@@ -225,8 +225,9 @@ u8* g_AreaScripts14[32] = {
     g_AreaScript14_24, g_AreaScript14_25, g_AreaScript14_26, g_AreaScript14_27, g_AreaScript14_28, g_AreaScript14_29,
     g_AreaScript14_30, g_AreaScript14_31};
 
-Callback g_AreaSteps[5] = {Area_AnswerSelectValue, Area_AnswerSelectValue_801F2C44, Area_AnswerPickMessage,
-                           Area_AnswerPickReply, Area_SpawnSparkColumn};
+GuestCallback g_AreaSteps[5] = {GUEST_CELL(Area_AnswerSelectValue), GUEST_CELL(Area_AnswerSelectValue_801F2C44),
+                                GUEST_CELL(Area_AnswerPickMessage), GUEST_CELL(Area_AnswerPickReply),
+                                GUEST_CELL(Area_SpawnSparkColumn)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

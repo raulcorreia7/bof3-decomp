@@ -89,7 +89,7 @@ u8 g_AreaCameraScript0[52] = {161, 2,   232, 3,  242, 5,   22, 162, 161, 4,   13
 
 u8* g_AreaCameraScripts[1] = {g_AreaCameraScript0};
 
-Callback g_AreaAreaScripts[2] = {Area_SpawnLinkedEffect, func_801F2CF4};
+GuestCallback g_AreaAreaScripts[2] = {GUEST_CELL(Area_SpawnLinkedEffect), GUEST_CELL(func_801F2CF4)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,

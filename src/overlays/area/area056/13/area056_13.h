@@ -8,6 +8,6 @@
 
 FAKE_ALIAS_DECL(u8 D_80144EA1);
 /* D_801F3898 */
-extern Callback g_AreaSubStepHandlers[];
+extern GuestCallback g_AreaSubStepHandlers[];
 
 #endif

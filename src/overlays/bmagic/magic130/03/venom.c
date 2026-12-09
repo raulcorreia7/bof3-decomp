@@ -1,8 +1,8 @@
 /* magic130: one source file; the bytes show no boundary inside this image. */
 #include "magic130_03.h"
 
-static Callback s_BMagicVenomSpriteStepHandlers[];
-static Callback s_BMagicVenomRingStepHandlers[];
+static GuestCallback s_BMagicVenomSpriteStepHandlers[];
+static GuestCallback s_BMagicVenomRingStepHandlers[];
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
@@ -53,7 +53,7 @@ MATCH void BMagic_VenomStart(void) {
 /* func_801EEF18 */
 MATCH static void BMagic_VenomSpriteUpdate(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
-    s_BMagicVenomSpriteStepHandlers[SELF(PartyMember)->header.step]();
+    CALL_GUEST(s_BMagicVenomSpriteStepHandlers[SELF(PartyMember)->header.step])();
     if ((SELF(PartyMember)->header.flags & ACTOR_FLAG_IN_USE) && (SELF(PartyMember)->header.step != 0)) {
         Area_AddGridActor();
     }
@@ -130,7 +130,7 @@ MATCH void BMagic_VenomSpriteFade(void) {
 
 /* func_801EF284 */
 MATCH static void BMagic_VenomRingUpdate(void) {
-    SYS_DISPATCH_BYTE(s_BMagicVenomRingStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(s_BMagicVenomRingStepHandlers, SELF(PartyMember)->header.step);
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_FOREGROUND, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256));
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         BMagic_VenomRingDrawFan();
@@ -232,14 +232,17 @@ MATCH static void BMagic_VenomRingDrawBand(void) {
 }
 
 /* D_801EFA44 */
-Callback g_BMagicEffectModeHandlers[2] = {BMagic_VenomSpriteUpdate, BMagic_VenomRingUpdate};
+GuestCallback g_BMagicEffectModeHandlers[2] = {GUEST_CELL(BMagic_VenomSpriteUpdate),
+                                               GUEST_CELL(BMagic_VenomRingUpdate)};
 
 /* D_801EFA4C */
-static Callback s_BMagicVenomSpriteStepHandlers[4] = {BMagic_VenomSpriteStart, BMagic_VenomSpriteShadeUp,
-                                                      Effect_CountDownTimerStep, BMagic_VenomSpriteFade};
+static GuestCallback s_BMagicVenomSpriteStepHandlers[4] = {
+    GUEST_CELL(BMagic_VenomSpriteStart), GUEST_CELL(BMagic_VenomSpriteShadeUp), GUEST_CELL(Effect_CountDownTimerStep),
+    GUEST_CELL(BMagic_VenomSpriteFade)};
 /* D_801EFA5C */
-static Callback s_BMagicVenomRingStepHandlers[4]   = {BMagic_VenomRingStart, BMagic_VenomRingGrow,
-                                                      Effect_CountDownTimerStep_801EF42C, Effect_WaitThenEnd};
+static GuestCallback s_BMagicVenomRingStepHandlers[4] = {
+    GUEST_CELL(BMagic_VenomRingStart), GUEST_CELL(BMagic_VenomRingGrow), GUEST_CELL(Effect_CountDownTimerStep_801EF42C),
+    GUEST_CELL(Effect_WaitThenEnd)};
 
 /* D_801EFA6C */
 u16 g_BMagicVenomSpriteWidths[6] = {100, 108, 116, 116, 108, 100};

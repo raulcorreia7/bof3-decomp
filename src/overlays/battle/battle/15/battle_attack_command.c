@@ -3,7 +3,7 @@
 
 /* func_80096A74 */
 MATCH void Battle_UpdateAttackCommand(void) {
-    g_BattleAttackCommandStepHandlers[g_Battle.ui_step]();
+    CALL_GUEST(g_BattleAttackCommandStepHandlers[g_Battle.ui_step])();
 }
 
 /* func_80096AB0 */
@@ -14,7 +14,7 @@ MATCH static void Battle_ShowAttackName(void) {
 
 /* func_80096AE8 */
 MATCH static void Battle_UpdateAttackCommandMode(void) {
-    g_BattleAttackCommandStepHandlers[g_Battle.ui_mode + 2]();
+    CALL_GUEST(g_BattleAttackCommandStepHandlers[g_Battle.ui_mode + 2])();
 }
 
 /* func_80096B24 */
@@ -126,10 +126,10 @@ MATCH static void Battle_CancelAttack(void) {
 }
 
 /* D_800B43B8 */
-Callback g_BattleAttackCommandStepHandlers[7] = {Battle_ShowAttackName,
-                                                 Battle_UpdateAttackCommandMode,
-                                                 Battle_StartAttackTarget,
-                                                 Battle_SelectAttackEnemyTarget,
-                                                 Battle_SelectAttackPartyTarget,
-                                                 Battle_ConfirmAttack,
-                                                 Battle_CancelAttack};
+GuestCallback g_BattleAttackCommandStepHandlers[7] = {GUEST_CELL(Battle_ShowAttackName),
+                                                      GUEST_CELL(Battle_UpdateAttackCommandMode),
+                                                      GUEST_CELL(Battle_StartAttackTarget),
+                                                      GUEST_CELL(Battle_SelectAttackEnemyTarget),
+                                                      GUEST_CELL(Battle_SelectAttackPartyTarget),
+                                                      GUEST_CELL(Battle_ConfirmAttack),
+                                                      GUEST_CELL(Battle_CancelAttack)};

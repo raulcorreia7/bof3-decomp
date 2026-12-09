@@ -363,8 +363,9 @@ static const BMagicDisembowelShadowStepHandlers s_BMagicDisembowelShadowStepHand
 };
 
 /* D_801EFEB8 */
-Callback g_BMagicEffectModeHandlers[3] = {BMagic_DisembowelLeadUpdate, BMagic_DisembowelShadowUpdate,
-                                          BMagic_DisembowelSlashRun};
+GuestCallback g_BMagicEffectModeHandlers[3] = {GUEST_CELL(BMagic_DisembowelLeadUpdate),
+                                               GUEST_CELL(BMagic_DisembowelShadowUpdate),
+                                               GUEST_CELL(BMagic_DisembowelSlashRun)};
 
 /* D_801EFEC4 */
 u8 g_BMagicDisembowelSlashSheets[8] = {0, 1, 1, 2, 3, 4, 5, 5};

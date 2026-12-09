@@ -12,12 +12,12 @@ void Fairy_DrawFontText(s16 x, s16 y, u32 clut, u8* text);
 /* The commu03 overlay entry: the shared commu step byte selects the handler. */
 /* func_801D0C44 */
 MATCH static void Fairy_RunMusicRoom(void) {
-    SYS_DISPATCH_BYTE(g_Commu03StepHandlers, D_801F294C);
+    SYS_DISPATCH_BYTE_CELL(g_Commu03StepHandlers, D_801F294C);
 }
 
 /* func_801D0C80 */
 MATCH void Fairy_RunMusicRoomOpen(void) {
-    SYS_DISPATCH_BYTE(g_Commu03Step0StepHandlers, D_801F294D);
+    SYS_DISPATCH_BYTE_CELL(g_Commu03Step0StepHandlers, D_801F294D);
 }
 
 /* func_801D0CBC */
@@ -52,7 +52,7 @@ MATCH void Fairy_SlideInMusicRoom(void) {
 
 /* func_801D0DEC */
 MATCH void Fairy_RunMusicRoomSelect(void) {
-    SYS_DISPATCH_BYTE(g_Commu03Step1StepHandlers, D_801F294D);
+    SYS_DISPATCH_BYTE_CELL(g_Commu03Step1StepHandlers, D_801F294D);
 }
 
 /* func_801D0E28 */
@@ -117,7 +117,7 @@ MATCH void Fairy_PlayMusicTrack(void) {
 
 /* func_801D1058 */
 MATCH void Fairy_RunMusicRoomClose(void) {
-    SYS_DISPATCH_BYTE(g_Commu03Step2StepHandlers, D_801F294D);
+    SYS_DISPATCH_BYTE_CELL(g_Commu03Step2StepHandlers, D_801F294D);
 }
 
 /* func_801D1094 */
@@ -289,16 +289,17 @@ static const char s_gap_801D0C3C[8]  = "TITLE";
 void Fairy_EndCommuScene(void);
 
 /* D_801D18C8 */
-Callback g_Commu03StepHandlers[3]      = {Fairy_RunMusicRoomOpen, Fairy_RunMusicRoomSelect, Fairy_RunMusicRoomClose};
+GuestCallback g_Commu03StepHandlers[3]      = {GUEST_CELL(Fairy_RunMusicRoomOpen), GUEST_CELL(Fairy_RunMusicRoomSelect),
+                                               GUEST_CELL(Fairy_RunMusicRoomClose)};
 /* D_801D18D4 */
-Callback g_Commu03Step0StepHandlers[2] = {Fairy_InitMusicRoom, Fairy_SlideInMusicRoom};
+GuestCallback g_Commu03Step0StepHandlers[2] = {GUEST_CELL(Fairy_InitMusicRoom), GUEST_CELL(Fairy_SlideInMusicRoom)};
 /* D_801D18DC */
-Callback g_Commu03Step1StepHandlers[2] = {Fairy_SelectMusicTrack, Fairy_PlayMusicTrack};
+GuestCallback g_Commu03Step1StepHandlers[2] = {GUEST_CELL(Fairy_SelectMusicTrack), GUEST_CELL(Fairy_PlayMusicTrack)};
 /* D_801D18E4 */
-Callback g_Commu03Step2StepHandlers[4] = {Fairy_RestoreMusicRoomBGM, Fairy_PlayRestoredBGM, Fairy_SlideOutMusicRoom,
-                                          Fairy_EndCommuScene};
-u8       D_801D18F4[]                  = ">>>";
-u8       D_801D18F8[8]                 = {
+GuestCallback g_Commu03Step2StepHandlers[4] = {GUEST_CELL(Fairy_RestoreMusicRoomBGM), GUEST_CELL(Fairy_PlayRestoredBGM),
+                                               GUEST_CELL(Fairy_SlideOutMusicRoom), GUEST_CELL(Fairy_EndCommuScene)};
+u8            D_801D18F4[]                  = ">>>";
+u8            D_801D18F8[8]                 = {
     0x81, 0x00, 0x00, 0x00, 0x82, 0x00, 0x00, 0x00,
 };
 static u8* s_gap_801D1900 = (u8*)s_gap_801D0C3C;

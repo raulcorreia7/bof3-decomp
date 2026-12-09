@@ -198,16 +198,16 @@ uptr g_EmiEntryTypes[11] = {
 
 /* The handler of each XA state, in XAState order. */
 /* D_80183274 */
-Callback g_SndXAStateHandlers[SND_XA_STATE_COUNT] = {
-    SND_XAStateIdle,
-    SND_XAStateSeek,
-    SND_XAStateSeekResult,
-    SND_XAStateRead,
-    SND_XAStateReadProgress,
-    SND_XAStateReadResult,
-    SND_XAStatePause,
-    SND_XAStatePauseResult,
-    SND_XAStateWaitSync,
+GuestCallback g_SndXAStateHandlers[SND_XA_STATE_COUNT] = {
+    GUEST_CELL(SND_XAStateIdle),
+    GUEST_CELL(SND_XAStateSeek),
+    GUEST_CELL(SND_XAStateSeekResult),
+    GUEST_CELL(SND_XAStateRead),
+    GUEST_CELL(SND_XAStateReadProgress),
+    GUEST_CELL(SND_XAStateReadResult),
+    GUEST_CELL(SND_XAStatePause),
+    GUEST_CELL(SND_XAStatePauseResult),
+    GUEST_CELL(SND_XAStateWaitSync),
 };
 
 /* Cue sector offsets of XA stream 2; a value with bit 15 set ends a group. */
@@ -313,11 +313,11 @@ uptr D_80183A1C[17] = {
     0x00000000, 0x00000000,           0x00000000,           (uptr)&D_801839EC[9], (uptr)&D_801839EC[11],
 };
 
-Callback D_80183A60[4] = {
-    Area_SceneInit,
-    func_80167428,
-    Area_SceneStepTimer,
-    Area_HeightSyncScroll,
+GuestCallback D_80183A60[4] = {
+    GUEST_CELL(Area_SceneInit),
+    GUEST_CELL(func_80167428),
+    GUEST_CELL(Area_SceneStepTimer),
+    GUEST_CELL(Area_HeightSyncScroll),
 };
 
 u16 D_80183A70[32] = {

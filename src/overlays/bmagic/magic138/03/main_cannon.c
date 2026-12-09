@@ -256,4 +256,5 @@ static const BMagicMainCannonStepHandlers s_BMagicMainCannonBlastStepHandlers = 
 };
 
 /* D_801EF72C */
-Callback g_BMagicEffectModeHandlers[2] = {BMagic_MainCannonShellUpdate, BMagic_MainCannonBlastUpdate};
+GuestCallback g_BMagicEffectModeHandlers[2] = {GUEST_CELL(BMagic_MainCannonShellUpdate),
+                                               GUEST_CELL(BMagic_MainCannonBlastUpdate)};

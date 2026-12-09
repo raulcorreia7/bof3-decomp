@@ -47,7 +47,7 @@ MATCH static void Boss_DoNothing_800C1A08(void) {
 
 /* func_800C1A10 */
 MATCH static void Boss_RunDropHitStep(void) {
-    SYS_DISPATCH_TASK(g_BossDropHitStepHandlers, step, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_BossDropHitStepHandlers, step, g_Self);
 }
 
 /* func_800C1A54 */
@@ -103,12 +103,12 @@ MATCH static void Boss_EndBattle(void) {
 
 /* func_800C1BEC */
 MATCH static void Boss_RunDropEffectMode(void) {
-    SYS_DISPATCH_TASK(g_BossDropEffectModeHandlers, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_BossDropEffectModeHandlers, mode, g_Self);
 }
 
 /* func_800C1C30 */
 MATCH static void Boss_UpdateDropEffect(void) {
-    g_BossDropStepHandlers[SELF(Actor)->header.step]();
+    CALL_GUEST(g_BossDropStepHandlers[SELF(Actor)->header.step])();
     if (SELF(Actor)->header.flags & 0x1) {
         Area_AddGridActor();
     }
@@ -199,7 +199,7 @@ MATCH static void Boss_RiseDropEffect(void) {
 
 /* func_800C1FB8 */
 MATCH static void Boss_UpdateDropShadow(void) {
-    g_BossShadowStepHandlers[SELF(Actor)->header.step]();
+    CALL_GUEST(g_BossShadowStepHandlers[SELF(Actor)->header.step])();
     if (SELF(Actor)->header.flags & 0x1) {
         Area_AddGridActor();
     }
@@ -236,28 +236,32 @@ MATCH static void Boss_ResetEffect(void) {
 }
 
 /* D_800C2140 */
-u8       g_BossEnemyScript[12]  = {0x00, 0x80, 0x01, 0x81, 0x03, 0x83, 0x00, 0x80, 0x00, 0x80, 0x00, 0x00};
+u8            g_BossEnemyScript[12]  = {0x00, 0x80, 0x01, 0x81, 0x03, 0x83, 0x00, 0x80, 0x00, 0x80, 0x00, 0x00};
 /* D_800C214C */
-u16      g_BossEnemyActions[4]  = {0x0601, 0xFFFF, 0xFFFF, 0xFFFF};
+u16           g_BossEnemyActions[4]  = {0x0601, 0xFFFF, 0xFFFF, 0xFFFF};
 /* D_800C2154 */
-Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript,      Battle_EnemyDoNothing,  Battle_EnemyRequestStance,
-                                   Battle_EnemyUpdateIdle,    Boss_RunStep,           Boss_RunDropHitStep,
-                                   Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,
-                                   Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,  func_801E5288};
+GuestCallback g_BossModeHandlers[12] = {
+    GUEST_CELL(Boss_InitEnemyScript),      GUEST_CELL(Battle_EnemyDoNothing),  GUEST_CELL(Battle_EnemyRequestStance),
+    GUEST_CELL(Battle_EnemyUpdateIdle),    GUEST_CELL(Boss_RunStep),           GUEST_CELL(Boss_RunDropHitStep),
+    GUEST_CELL(Battle_EnemyUpdateHit),     GUEST_CELL(Battle_EnemyUpdateCast), GUEST_CELL(Battle_EnemyUpdateAction),
+    GUEST_CELL(Battle_EnemyRunEscapeStep), GUEST_CELL(Battle_EnemyDoNothing),  GUEST_CELL(func_801E5288)};
 
 /* D_800C2184 */
-Callback g_BossStepHandlers[3]            = {Boss_StartDropAttack, Boss_SpawnDropEffect, Boss_DoNothing_800C1A08};
+GuestCallback g_BossStepHandlers[3]            = {GUEST_CELL(Boss_StartDropAttack), GUEST_CELL(Boss_SpawnDropEffect),
+                                                  GUEST_CELL(Boss_DoNothing_800C1A08)};
 /* D_800C2190 */
-Callback g_BossDropHitStepHandlers[2]     = {Boss_ApplyPartyHit, Boss_RaiseEffectPlaying};
+GuestCallback g_BossDropHitStepHandlers[2]     = {GUEST_CELL(Boss_ApplyPartyHit), GUEST_CELL(Boss_RaiseEffectPlaying)};
 /* D_800C2198 */
-Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C1B30, Boss_DoNothing_800C1B38};
+GuestCallback g_BossEnemyScriptModeHandlers[3] = {GUEST_CELL(Boss_DoNothing), GUEST_CELL(Boss_DoNothing_800C1B30),
+                                                  GUEST_CELL(Boss_DoNothing_800C1B38)};
 
 /* D_800C21A4 */
-Callback g_BossDropEffectModeHandlers[2] = {Boss_UpdateDropEffect, Boss_UpdateDropShadow};
+GuestCallback g_BossDropEffectModeHandlers[2] = {GUEST_CELL(Boss_UpdateDropEffect), GUEST_CELL(Boss_UpdateDropShadow)};
 
 /* D_800C21AC */
-Callback g_BossDropStepHandlers[4] = {Boss_InitDropEffect, Boss_FallDropEffect, Boss_BounceDropEffect,
-                                      Boss_RiseDropEffect};
+GuestCallback g_BossDropStepHandlers[4] = {GUEST_CELL(Boss_InitDropEffect), GUEST_CELL(Boss_FallDropEffect),
+                                           GUEST_CELL(Boss_BounceDropEffect), GUEST_CELL(Boss_RiseDropEffect)};
 
 /* D_800C21BC */
-Callback g_BossShadowStepHandlers[3] = {Boss_InitDropShadow, Boss_LoopDropShadow, Boss_ResetEffect};
+GuestCallback g_BossShadowStepHandlers[3] = {GUEST_CELL(Boss_InitDropShadow), GUEST_CELL(Boss_LoopDropShadow),
+                                             GUEST_CELL(Boss_ResetEffect)};

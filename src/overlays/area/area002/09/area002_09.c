@@ -363,7 +363,7 @@ u8* g_AreaScripts14[19] = {g_AreaScript14_0,  g_AreaScript14_1,  g_AreaScript14_
                            g_AreaScript14_12, g_AreaScript14_13, g_AreaScript14_14, g_AreaScript14_15,
                            g_AreaScript14_16, g_AreaScript14_17, g_AreaScript14_18};
 
-Callback g_AreaSteps[1] = {Area_AnswerMineWorker};
+GuestCallback g_AreaSteps[1] = {GUEST_CELL(Area_AnswerMineWorker)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,

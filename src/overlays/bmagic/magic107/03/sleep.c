@@ -1,7 +1,7 @@
 /* magic107: one source file; the bytes show no boundary inside this image. */
 #include "magic107_03.h"
 
-static Callback s_BMagicSleepChildModeHandlers[];
+static GuestCallback s_BMagicSleepChildModeHandlers[];
 
 static void BMagic_SleepStart(void);
 
@@ -45,7 +45,7 @@ static void BMagic_SleepDrawTrailLines(void);
 
 /* func_801EEDA0 */
 MATCH static void BMagic_SleepChild(void) {
-    SYS_DISPATCH_BYTE(s_BMagicSleepChildModeHandlers, SELF(PartyMember)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(s_BMagicSleepChildModeHandlers, SELF(PartyMember)->header.mode);
     if (SELF(PartyMember)->header.flags != 0) {
         BMagic_SleepWaveMatrix();
         BMagic_SleepDrawStem();
@@ -400,5 +400,6 @@ MATCH static void BMagic_SleepDrawShadowFan(void) {
 }
 
 /* D_801F048C */
-static Callback s_BMagicSleepChildModeHandlers[4] = {BMagic_SleepChildStart, BMagic_SleepChildGrow,
-                                                     Effect_AdvanceOnTick, BMagic_SleepChildFade};
+static GuestCallback s_BMagicSleepChildModeHandlers[4] = {
+    GUEST_CELL(BMagic_SleepChildStart), GUEST_CELL(BMagic_SleepChildGrow), GUEST_CELL(Effect_AdvanceOnTick),
+    GUEST_CELL(BMagic_SleepChildFade)};

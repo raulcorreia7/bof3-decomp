@@ -3,7 +3,7 @@
 
 /* func_801F7298 */
 MATCH void Scene_RunFrame(void) {
-    SYS_DISPATCH_BYTE(g_SceneRhapalaModes, SCENARIO_MODE);
+    SYS_DISPATCH_BYTE_CELL(g_SceneRhapalaModes, SCENARIO_MODE);
 }
 
 /* func_801F72D4 */

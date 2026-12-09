@@ -160,19 +160,21 @@ MATCH void Boss_EndStrikeEffect(void) {
 }
 
 /* D_800C1DB0 */
-u8       g_BossEnemyScript[12]  = {0x00, 0x00, 0x01, 0x01, 0x03, 0x03, 0x01, 0x01, 0x00, 0x00, 0x00, 0x00};
+u8            g_BossEnemyScript[12]  = {0x00, 0x00, 0x01, 0x01, 0x03, 0x03, 0x01, 0x01, 0x00, 0x00, 0x00, 0x00};
 /* D_800C1DBC */
-u16      g_BossEnemyActions[4]  = {0x0601, 0x0600, 0x0602, 0xFFFF};
+u16           g_BossEnemyActions[4]  = {0x0601, 0x0600, 0x0602, 0xFFFF};
 /* D_800C1DC4 */
-Callback g_BossModeHandlers[12] = {Boss_SetEnemyScript,       Battle_EnemyDoNothing,  Battle_EnemyRequestStance,
-                                   Battle_EnemyUpdateIdle,    Boss_RunStep,           Boss_EndStrikeHit,
-                                   Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,
-                                   Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,  func_801E5288};
+GuestCallback g_BossModeHandlers[12] = {
+    GUEST_CELL(Boss_SetEnemyScript),       GUEST_CELL(Battle_EnemyDoNothing),  GUEST_CELL(Battle_EnemyRequestStance),
+    GUEST_CELL(Battle_EnemyUpdateIdle),    GUEST_CELL(Boss_RunStep),           GUEST_CELL(Boss_EndStrikeHit),
+    GUEST_CELL(Battle_EnemyUpdateHit),     GUEST_CELL(Battle_EnemyUpdateCast), GUEST_CELL(Battle_EnemyUpdateAction),
+    GUEST_CELL(Battle_EnemyRunEscapeStep), GUEST_CELL(Battle_EnemyDoNothing),  GUEST_CELL(func_801E5288)};
 
 /* Shared code, placed here for link order. */
 #include "shared/Effect_StartPlaying.inc.c"
 
 /* D_800C1DF4 */
-Callback g_BossStepHandlers[2]            = {Boss_SpawnStrikeEffect, Boss_DoNothing_800C1984};
+GuestCallback g_BossStepHandlers[2] = {GUEST_CELL(Boss_SpawnStrikeEffect), GUEST_CELL(Boss_DoNothing_800C1984)};
 /* D_800C1DFC */
-Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C1A04, Boss_DoNothing_800C1A0C};
+GuestCallback g_BossEnemyScriptModeHandlers[3] = {GUEST_CELL(Boss_DoNothing), GUEST_CELL(Boss_DoNothing_800C1A04),
+                                                  GUEST_CELL(Boss_DoNothing_800C1A0C)};

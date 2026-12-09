@@ -71,7 +71,7 @@ FUNC_ROW = re.compile(r"^FUNC\(0x([0-9A-F]+), 0x[0-9A-F]+, (\w+)\)$", re.MULTILI
 DEFINED = re.compile(r"^\w[\w \t*]*\bfunc_([0-9A-F]{8})\s*\([^;]*?\)\s*\{", re.M)
 CALL = re.compile(r"\bfunc_([0-9A-F]{8})\b")
 DATA_REF = re.compile(r"\bD_([0-9A-F]{8})\b")
-GUEST_CELL_REF = re.compile(r"\bGUEST_CELL\(\s*(\w+)\s*\)")
+GUEST_CELL_REF = re.compile(r"\bGUEST_CELL(?:\(|_AS\(\s*\w+\s*,)\s*(\w+)\s*\)")
 EXTERN_DATA = re.compile(
     r"(?:^|[;}])[ \t\n]*extern[ \t]+([^;{}()]*?)\b([A-Za-z_]\w*)[ \t]*((?:\[[^;{}\]]*\])*)[ \t\n]*;",
     re.M,
@@ -1312,8 +1312,8 @@ def emit(
         image: guest_functions(root, w, image, by_image[image]) for image in images
     }
     for refs in guests.values():
-        for owner, addr in refs.values():
-            called[addr].add(owner)
+        for held, addr in refs.values():
+            called[addr].update(held)
     inventory = data_inventory(root, w, by_image)
     unit_data_macros: dict[tuple[str, str], list[tuple[str, str]]] = {}
     unit_data_decls: dict[tuple[str, str], list[str]] = {}
@@ -1723,11 +1723,13 @@ def export_lines(
 
 def guest_functions(
     root: Path, w: World, image: str, sources: list[str]
-) -> dict[str, tuple[str, int]]:
-    """Return each function a ``GUEST_CELL`` in the image's units names, with its owning image and address.
+) -> dict[str, tuple[tuple[str, ...], int]]:
+    """Return each function a ``GUEST_CELL`` in the image's units names, with its owning images and address.
 
-    A handler-table cell holds the function's PS1 code address on hosts too; the owner exports the
-    function so ``native_guest_fn`` can find it in the loaded images.
+    A handler-table cell holds the function's PS1 code address on hosts too; the owners export the
+    function so ``native_guest_fn`` can find it in the loaded images. A cell naming an address in
+    the shared overlay slot is owned by every image that holds a function there; an address name
+    no image holds keeps its address, and native_guest_fn traps if it is called.
     """
     names = {
         m[1]
@@ -1738,28 +1740,29 @@ def guest_functions(
     if not names:
         return {}
     mine = owners(root, w, image)
+    holders = _holders(w)
     out = {}
     for name in sorted(names):
         owner = mine.get(name)
-        addr = next(
-            (e.addr for e in w.tables.get(owner, ()) if e.name == name and not e.alias),
-            None,
+        found = tuple(
+            e.addr for e in w.tables.get(owner, ()) if e.name == name and not e.alias
         )
-        if addr is None and ADDRESS_FUNC.match(name):
+        addr = found[0] if found else None
+        held: tuple[str, ...] = (owner,) if owner is not None else ()
+        if addr is None and (ADDRESS_FUNC.match(name) or ADDRESS_DATA.match(name)):
             addr = int(name[-8:], 16)
-            owner = next(
-                (
-                    o
-                    for o in link_owners(root, image)
-                    if o in w.ranges and w.ranges[o][0] <= addr < w.ranges[o][1]
-                ),
-                None,
-            )
-        if owner is None or addr is None:
+            held = tuple(
+                o
+                for o in link_owners(root, image)
+                if o in w.ranges and w.ranges[o][0] <= addr < w.ranges[o][1]
+            )[:1] or tuple(holders.get(addr, ()))
+        if addr is None or not (
+            held or ADDRESS_FUNC.match(name) or ADDRESS_DATA.match(name)
+        ):
             raise SystemExit(
                 f"native: GUEST_CELL({name}) in {image} names no function row"
             )
-        out[name] = (owner, addr)
+        out[name] = (held, addr)
     return out
 
 

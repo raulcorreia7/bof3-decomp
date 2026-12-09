@@ -1,8 +1,8 @@
 /* magic045: one source file; the bytes show no boundary inside this image. */
 #include "magic045_00.h"
 
-static Callback s_BMagicBoneDartShaftHandlers[];
-static Callback s_BMagicBoneDartShadowHandlers[];
+static GuestCallback s_BMagicBoneDartShaftHandlers[];
+static GuestCallback s_BMagicBoneDartShadowHandlers[];
 
 static void BMagic_BoneDartStart(void);
 
@@ -231,12 +231,14 @@ MATCH static void Effect_TickDownAndClear_801EF8A4(void) {
 }
 
 /* D_801EF8D8 */
-Callback g_BMagicEffectModeHandlers[1] = {BMagic_BoneDartShaftUpdate};
+GuestCallback g_BMagicEffectModeHandlers[1] = {GUEST_CELL(BMagic_BoneDartShaftUpdate)};
 
 /* D_801EF8DC */
-static Callback s_BMagicBoneDartShaftHandlers[4]  = {BMagic_BoneDartShadowUpdate, BMagic_BoneDartShaftStart,
-                                                     BMagic_BoneDartShaftFly, BMagic_BoneDartShaftBounce};
+static GuestCallback s_BMagicBoneDartShaftHandlers[4] = {
+    GUEST_CELL(BMagic_BoneDartShadowUpdate), GUEST_CELL(BMagic_BoneDartShaftStart), GUEST_CELL(BMagic_BoneDartShaftFly),
+    GUEST_CELL(BMagic_BoneDartShaftBounce)};
 /* D_801EF8EC */
-static Callback s_BMagicBoneDartShadowHandlers[5] = {Effect_TickDownAndClear, BMagic_BoneDartShadowStart,
-                                                     BMagic_BoneDartShadowFollow, BMagic_BoneDartShadowFade,
-                                                     Effect_TickDownAndClear_801EF8A4};
+static GuestCallback s_BMagicBoneDartShadowHandlers[5] = {
+    GUEST_CELL(Effect_TickDownAndClear), GUEST_CELL(BMagic_BoneDartShadowStart),
+    GUEST_CELL(BMagic_BoneDartShadowFollow), GUEST_CELL(BMagic_BoneDartShadowFade),
+    GUEST_CELL(Effect_TickDownAndClear_801EF8A4)};

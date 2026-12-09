@@ -5,7 +5,7 @@ static void Area_TimerDrawCount(void);
 
 /* func_801F2C18 */
 MATCH static void Area_UpdateMode_801F2C18(void) {
-    SYS_DISPATCH_BYTE(g_AreaModeHandlers, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(g_AreaModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F2C5C */
@@ -175,7 +175,7 @@ MATCH static void Area_TrialEnd(void) {
 
 /* func_801F3244 */
 MATCH static void Area_RunMode(void) {
-    SYS_DISPATCH_BYTE(g_AreaTargetModeHandlers, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(g_AreaTargetModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F3288 */
@@ -457,19 +457,23 @@ MATCH static void Area_TimerDrawCount(void) {
 /* Shared code, placed here for link order. */
 #include "shared/Menu_DrawHeaderBar.inc.c"
 
-Callback g_AreaModeHandlers[10] = {
-    Area_TrialStart,    Area_TrialBegin, Area_TrialWaitReady, Area_TrialCountdown,          Area_DrawSelectMode,
-    Area_TrialCooldown, Area_TrialHit,   Area_TrialWaitSwing, Area_DrawSelectMode_801F317C, Area_TrialEnd,
+GuestCallback g_AreaModeHandlers[10] = {
+    GUEST_CELL(Area_TrialStart),     GUEST_CELL(Area_TrialBegin),     GUEST_CELL(Area_TrialWaitReady),
+    GUEST_CELL(Area_TrialCountdown), GUEST_CELL(Area_DrawSelectMode), GUEST_CELL(Area_TrialCooldown),
+    GUEST_CELL(Area_TrialHit),       GUEST_CELL(Area_TrialWaitSwing), GUEST_CELL(Area_DrawSelectMode_801F317C),
+    GUEST_CELL(Area_TrialEnd),
 };
 /* D_801F46B0 */
-Callback g_AreaTargetModeHandlers[15] = {
-    Area_TargetStart,  Area_TargetArm,        Area_TargetCue,         Area_TargetStrike,       Area_TargetWaitMiss,
-    Area_TargetRearm,  Area_DoNothing,        Area_TargetWaitSplit,   Area_TargetResetSplit,   Area_DoNothing_801F37B4,
-    Area_TargetRecoil, Area_TargetWaitRecoil, Area_TargetResetRecoil, Area_DoNothing_801F39B4, Area_TargetEnd,
+GuestCallback g_AreaTargetModeHandlers[15] = {
+    GUEST_CELL(Area_TargetStart),        GUEST_CELL(Area_TargetArm),          GUEST_CELL(Area_TargetCue),
+    GUEST_CELL(Area_TargetStrike),       GUEST_CELL(Area_TargetWaitMiss),     GUEST_CELL(Area_TargetRearm),
+    GUEST_CELL(Area_DoNothing),          GUEST_CELL(Area_TargetWaitSplit),    GUEST_CELL(Area_TargetResetSplit),
+    GUEST_CELL(Area_DoNothing_801F37B4), GUEST_CELL(Area_TargetRecoil),       GUEST_CELL(Area_TargetWaitRecoil),
+    GUEST_CELL(Area_TargetResetRecoil),  GUEST_CELL(Area_DoNothing_801F39B4), GUEST_CELL(Area_TargetEnd),
 };
 /* D_801F46EC */
-Callback g_AreaMode2ModeHandlers[3] = {
-    Area_TimerStart,
-    Area_TimerTick,
-    Area_TimerEnd,
+GuestCallback g_AreaMode2ModeHandlers[3] = {
+    GUEST_CELL(Area_TimerStart),
+    GUEST_CELL(Area_TimerTick),
+    GUEST_CELL(Area_TimerEnd),
 };

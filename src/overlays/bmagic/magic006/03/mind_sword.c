@@ -524,8 +524,9 @@ static const BMagicMindSwordFlashStepHandlers s_BMagicMindSwordFlashStepHandlers
 };
 
 /* D_801F0A24 */
-Callback g_BMagicEffectModeHandlers[3] = {BMagic_MindSwordBladeUpdate, BMagic_MindSwordSparkUpdate,
-                                          BMagic_MindSwordFlashUpdate};
+GuestCallback g_BMagicEffectModeHandlers[3] = {GUEST_CELL(BMagic_MindSwordBladeUpdate),
+                                               GUEST_CELL(BMagic_MindSwordSparkUpdate),
+                                               GUEST_CELL(BMagic_MindSwordFlashUpdate)};
 
 /* D_801F0A30 */
 s16 g_BMagicMindSwordWidths[4] = {0, 16, 24, 16};

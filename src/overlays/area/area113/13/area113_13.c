@@ -73,9 +73,12 @@ u8 g_AreaSetupChain0[12] = {
 
 u8* g_AreaSetupLists[1] = {g_AreaSetupChain0};
 
-Callback g_AreaSteps[5] = {
-    (Callback)func_801F2C04,   Area_AnswerMasterSubStep3,          Area_AnswerMasterSubStep5,
-    Area_AnswerMasterFarewell, Area_AnswerMasterFarewell_801F2D04,
+GuestCallback g_AreaSteps[5] = {
+    GUEST_CELL(func_801F2C04),
+    GUEST_CELL(Area_AnswerMasterSubStep3),
+    GUEST_CELL(Area_AnswerMasterSubStep5),
+    GUEST_CELL(Area_AnswerMasterFarewell),
+    GUEST_CELL(Area_AnswerMasterFarewell_801F2D04),
 };
 
 /* D_801F2DCC */

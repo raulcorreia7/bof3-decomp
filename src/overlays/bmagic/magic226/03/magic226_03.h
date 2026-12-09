@@ -8,7 +8,7 @@
 /* The scratch angle cell the meteor arc sets and reads. */
 
 /* D_801F0C44 */
-extern Callback g_BMagicMeteorStrikeStepHandlers[];
+extern GuestCallback g_BMagicMeteorStrikeStepHandlers[];
 
 /* The per-row bytes the meteor copies into each effect slot it spawns. */
 /* D_801F0C58 */

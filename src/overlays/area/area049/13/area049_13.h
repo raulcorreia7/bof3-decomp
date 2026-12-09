@@ -12,12 +12,12 @@
 #define SCRATCH_ROW_OFFSET 0x00
 #define SCRATCH_ROW_STRIDE 0x28
 
-extern u32      D_80117000;
-extern Callback D_8011818C[];
-extern Callback D_80118194[];
-extern Callback D_8011819C[];
+extern u32           D_80117000;
+extern GuestCallback D_8011818C[];
+extern GuestCallback D_80118194[];
+extern GuestCallback D_8011819C[];
 /* D_801181B4 */
-extern Callback g_AreaStep2StepHandlers[];
+extern GuestCallback g_AreaStep2StepHandlers[];
 
 /* The fixed x/y pair and the flag bit a scene spawns its helper actors with,
  * both indexed by the task's cell column. */

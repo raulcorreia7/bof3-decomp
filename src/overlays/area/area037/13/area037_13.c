@@ -601,34 +601,34 @@ u8* g_AreaSetupLists[31] = {g_AreaSetupChain0,  g_AreaSetupChain1,  g_AreaSetupC
                             g_AreaSetupChain24, g_AreaSetupChain25, g_AreaSetupChain26, g_AreaSetupChain27,
                             g_AreaSetupChain28, g_AreaSetupChain29, g_AreaSetupChain30};
 
-Callback g_AreaSteps[22] = {Area_AnswerFollowMe,
-                            Area_AnswerMasterSubStep3,
-                            Area_AnswerMasterSubStep5,
-                            Area_AnswerDeclinedComeBack,
-                            Area_AnswerDeclinedComeBack_801F354C,
-                            Area_AnswerAskSure,
-                            Area_AnswerMasterSubStep3,
-                            Area_AnswerMasterSubStep5,
-                            Area_AnswerDeclinedLetMeKnow,
-                            Area_AnswerDeclinedLetMeKnow_801F3618,
-                            Area_AnswerThanksGoodLuck,
-                            Area_AnswerMasterSubStep3,
-                            Area_AnswerMasterSubStep5,
-                            Area_AnswerDeclinedSeeYou,
-                            Area_AnswerDeclinedSeeYou_801F36E4,
-                            Area_AnswerAcceptedGoodLuck,
-                            Area_AnswerMasterSubStep3,
-                            Area_AnswerMasterSubStep5,
-                            Area_AnswerDeclinedSeeAround,
-                            Area_AnswerDeclinedSeeAround_801F37B0,
-                            Area_AnswerGameInvitation,
-                            func_801F3854};
+GuestCallback g_AreaSteps[22] = {GUEST_CELL(Area_AnswerFollowMe),
+                                 GUEST_CELL(Area_AnswerMasterSubStep3),
+                                 GUEST_CELL(Area_AnswerMasterSubStep5),
+                                 GUEST_CELL(Area_AnswerDeclinedComeBack),
+                                 GUEST_CELL(Area_AnswerDeclinedComeBack_801F354C),
+                                 GUEST_CELL(Area_AnswerAskSure),
+                                 GUEST_CELL(Area_AnswerMasterSubStep3),
+                                 GUEST_CELL(Area_AnswerMasterSubStep5),
+                                 GUEST_CELL(Area_AnswerDeclinedLetMeKnow),
+                                 GUEST_CELL(Area_AnswerDeclinedLetMeKnow_801F3618),
+                                 GUEST_CELL(Area_AnswerThanksGoodLuck),
+                                 GUEST_CELL(Area_AnswerMasterSubStep3),
+                                 GUEST_CELL(Area_AnswerMasterSubStep5),
+                                 GUEST_CELL(Area_AnswerDeclinedSeeYou),
+                                 GUEST_CELL(Area_AnswerDeclinedSeeYou_801F36E4),
+                                 GUEST_CELL(Area_AnswerAcceptedGoodLuck),
+                                 GUEST_CELL(Area_AnswerMasterSubStep3),
+                                 GUEST_CELL(Area_AnswerMasterSubStep5),
+                                 GUEST_CELL(Area_AnswerDeclinedSeeAround),
+                                 GUEST_CELL(Area_AnswerDeclinedSeeAround_801F37B0),
+                                 GUEST_CELL(Area_AnswerGameInvitation),
+                                 GUEST_CELL(func_801F3854)};
 
 u8 g_AreaCameraScript0[12] = {13, 32, 0, 57, 0, 131, 160, 1, 239, 0, 0, 0};
 
 u8* g_AreaCameraScripts[1] = {g_AreaCameraScript0};
 
-Callback g_AreaAreaScripts[1] = {Area_ToggleScrollLock};
+GuestCallback g_AreaAreaScripts[1] = {GUEST_CELL(Area_ToggleScrollLock)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

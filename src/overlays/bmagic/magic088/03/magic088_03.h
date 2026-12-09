@@ -7,16 +7,16 @@
 #include "overlays/battle/battle/15/battle_15.h"
 
 /* D_801EEC04 */
-extern Callback g_BMagicOverlayModeHandlers[];
+extern GuestCallback g_BMagicOverlayModeHandlers[];
 
 /* The red, green and blue weight of each of the six bands, one table per effect index (byte 0x04). */
 /* D_801EFFE0 */
-extern u8       g_BMagicMolassesWaveBandColors[][6][3];
+extern u8            g_BMagicMolassesWaveBandColors[][6][3];
 /* D_801F0030 */
-extern Callback g_BMagicMolassesFanStepHandlers[];
-extern s32      g_BMagicMolassesBandPhases[];
+extern GuestCallback g_BMagicMolassesFanStepHandlers[];
+extern s32           g_BMagicMolassesBandPhases[];
 /* D_801F005C */
-extern Callback g_BMagicMolassesWaveStepHandlers[];
+extern GuestCallback g_BMagicMolassesWaveStepHandlers[];
 
 void Effect_CountUpAndStep(void);
 void Effect_StepWhileTickUnderTwo(void);

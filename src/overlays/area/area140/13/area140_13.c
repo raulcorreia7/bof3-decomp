@@ -11,7 +11,7 @@ static bool func_801F4058(s16 x, s16 y);
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F2C34 */
 MATCH static void Area_BlockRoomGateUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F47C4, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE_CELL(D_801F47C4, SELF(Actor)->header.step);
 }
 
 /* func_801F2C78 */
@@ -148,7 +148,7 @@ MATCH static void Area_BlockRoomDrawGate(void) {
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F32DC */
 MATCH static void Area_BlockRoomLiftUpdate(void) {
-    SYS_DISPATCH_BYTE(g_AreaBlockRoomLiftStepHandlers, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE_CELL(g_AreaBlockRoomLiftStepHandlers, SELF(Actor)->header.step);
 }
 
 /* func_801F3320 */
@@ -570,7 +570,7 @@ MATCH void func_801F4674(void) {
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F46A0 */
 MATCH static void Area_BlockRoomCountdownUpdate(void) {
-    SYS_DISPATCH_BYTE(g_AreaBlockRoomCountdownModeHandlers, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(g_AreaBlockRoomCountdownModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F46E4 */
@@ -604,13 +604,15 @@ MATCH static void Area_BlockRoomCountdownEnd(void) {
     Actor_Clear();
 }
 
-Callback D_801F47C4[6] = {Area_BlockRoomGateStart, Area_BlockRoomGateWaitNear, func_801F2E64,
-                          func_801F2EC0,           Area_BlockRoomGateClose,    Area_BlockRoomGateWaitFlag};
+GuestCallback D_801F47C4[6] = {GUEST_CELL(Area_BlockRoomGateStart), GUEST_CELL(Area_BlockRoomGateWaitNear),
+                               GUEST_CELL(func_801F2E64),           GUEST_CELL(func_801F2EC0),
+                               GUEST_CELL(Area_BlockRoomGateClose), GUEST_CELL(Area_BlockRoomGateWaitFlag)};
 
 /* D_801F47DC */
-Callback g_AreaBlockRoomLiftStepHandlers[6] = {Area_BlockRoomLiftStart,        Area_BlockRoomLiftWaitFlag,
-                                               Area_BlockRoomLiftRaise,        func_801F35B0,
-                                               Area_BlockRoomLiftWaitFlagBack, Area_BlockRoomLiftLower};
+GuestCallback g_AreaBlockRoomLiftStepHandlers[6] = {
+    GUEST_CELL(Area_BlockRoomLiftStart),        GUEST_CELL(Area_BlockRoomLiftWaitFlag),
+    GUEST_CELL(Area_BlockRoomLiftRaise),        GUEST_CELL(func_801F35B0),
+    GUEST_CELL(Area_BlockRoomLiftWaitFlagBack), GUEST_CELL(Area_BlockRoomLiftLower)};
 
 SceneTrigger D_801F47F4[3] = {
     {72, 29, 1, 95},
@@ -674,9 +676,9 @@ u8 g_AreaSetupChain1[16] = {241, 12, 84, 208, 0, 0, 8, 253, 208, 0, 0, 9, 254, 2
 
 u8* g_AreaSetupLists[2] = {g_AreaSetupChain0, g_AreaSetupChain1};
 
-Callback g_AreaAreaScripts[2] = {func_801F3DAC, func_801F3E30};
+GuestCallback g_AreaAreaScripts[2] = {GUEST_CELL(func_801F3DAC), GUEST_CELL(func_801F3E30)};
 
-Callback g_AreaSteps[1] = {func_801F3D4C};
+GuestCallback g_AreaSteps[1] = {GUEST_CELL(func_801F3D4C)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,
@@ -705,5 +707,6 @@ u8 D_801F4A6C[88] = {8,  0,  7,  0,   7,  1,  8, 1,  0,  3,  6,  3,  12, 0,  6, 
                      70, 8,  7,  101, 0,  0,  0, 0,  0,  0,  78, 0,  29, 0,  72, 0,  29, 0,  88, 0,   10, 0};
 
 /* D_801F4AC4 */
-Callback g_AreaBlockRoomCountdownModeHandlers[3] = {Area_BlockRoomCountdownStart, Area_BlockRoomCountdownTick,
-                                                    Area_BlockRoomCountdownEnd};
+GuestCallback g_AreaBlockRoomCountdownModeHandlers[3] = {GUEST_CELL(Area_BlockRoomCountdownStart),
+                                                         GUEST_CELL(Area_BlockRoomCountdownTick),
+                                                         GUEST_CELL(Area_BlockRoomCountdownEnd)};

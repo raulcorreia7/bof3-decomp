@@ -8,27 +8,27 @@
 /* The scratchpad work area is a PartyMember record in this image. */
 
 /* D_800C264C */
-extern u8       g_BossElementalScripts[];
+extern u8            g_BossElementalScripts[];
 /* D_800C2658 */
-extern u16      g_BossElementalSoundIds[];
+extern u16           g_BossElementalSoundIds[];
 /* D_800C26A8 */
-extern Callback g_BossDefeatSubStepHandlers[];
+extern GuestCallback g_BossDefeatSubStepHandlers[];
 /* D_800C26B0 */
-extern Callback g_BossDissolveStepHandlers[];
+extern GuestCallback g_BossDissolveStepHandlers[];
 /* D_800C26C0 */
-extern Callback g_BossTorastScriptHandlers[];
+extern GuestCallback g_BossTorastScriptHandlers[];
 /* D_800C26CC */
-extern Callback g_BossKassenModeHandlers[];
+extern GuestCallback g_BossKassenModeHandlers[];
 /* D_800C26FC */
-extern Callback g_BossKassenScriptHandlers[];
+extern GuestCallback g_BossKassenScriptHandlers[];
 /* D_800C2708 */
-extern Callback g_BossGaltelModeHandlers[];
+extern GuestCallback g_BossGaltelModeHandlers[];
 /* D_800C2738 */
-extern Callback g_BossGaltelScriptHandlers[];
+extern GuestCallback g_BossGaltelScriptHandlers[];
 /* D_800C2744 */
-extern Callback g_BossDoksenModeHandlers[];
+extern GuestCallback g_BossDoksenModeHandlers[];
 /* D_800C2774 */
-extern Callback g_BossDoksenScriptHandlers[];
+extern GuestCallback g_BossDoksenScriptHandlers[];
 
 /* The enemy-work mode dispatch each installer publishes at script_handler. */
 /* The mode handler sets the image installs into the battle hooks; the addresses are in config/symbols/emi+boss+boss008+16.toml. */

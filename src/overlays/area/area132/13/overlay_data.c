@@ -1,8 +1,8 @@
 #include "area132_13.h"
 
-Callback D_801F3E00[3] ALIGNED(4)    = {(Callback)Area_ZubloRingStart, (Callback)Area_ZubloRingGrow,
-                                        (Callback)Area_ZubloRingFade};
-u8       D_801F3E0C[1008] ALIGNED(4) = {
+GuestCallback D_801F3E00[3] ALIGNED(4)    = {GUEST_CELL(Area_ZubloRingStart), GUEST_CELL(Area_ZubloRingGrow),
+                                             GUEST_CELL(Area_ZubloRingFade)};
+u8            D_801F3E0C[1008] ALIGNED(4) = {
     0x2D, 0x2E, 0x84, 0x00, 0x00, 0x24, 0x80, 0x48, 0x01, 0x02, 0x17, 0x00, 0x25, 0x48, 0x84, 0x00, 0x00, 0x2E, 0x80,
     0x2E, 0x01, 0x02, 0x03, 0x00, 0x08, 0x46, 0x84, 0x00, 0x00, 0x21, 0x80, 0x4A, 0x01, 0x02, 0x03, 0x00, 0x20, 0x4A,
     0x84, 0x00, 0x00, 0x07, 0x80, 0x46, 0x01, 0x02, 0x07, 0x00, 0x19, 0x4B, 0x84, 0x00, 0x80, 0x50, 0x00, 0x49, 0x00,
@@ -184,11 +184,11 @@ AreaDefRow g_AreaDefRows[1] = {
     {{0x27, 0x00, 0x00, 0x80}, (PanelPiece*)D_801F4410}
 };
 
-Callback D_801F4A30[5] ALIGNED(4) = {(Callback)Area_PickAnimByDirection, (Callback)Area_SpawnType73,
-                                     (Callback)Area_SpawnType73Pair, (Callback)Area_SpawnType74,
-                                     (Callback)Area_JunkBoatDisableSceneMode};
+GuestCallback D_801F4A30[5] ALIGNED(4) = {GUEST_CELL(Area_PickAnimByDirection), GUEST_CELL(Area_SpawnType73),
+                                          GUEST_CELL(Area_SpawnType73Pair), GUEST_CELL(Area_SpawnType74),
+                                          GUEST_CELL(Area_JunkBoatDisableSceneMode)};
 /* D_801F4A44 */
-AreaLoad g_AreaLoad               = {
+AreaLoad      g_AreaLoad               = {
     D_801F3E0C + 0x48,
     D_801F440C,
     g_AreaDefRows,

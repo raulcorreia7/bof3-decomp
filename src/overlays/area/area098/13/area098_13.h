@@ -22,13 +22,13 @@
 #define AREA_SPIN_FADE        0x20
 
 /* D_801F5F68 */
-extern Callback g_AreaDeisDissolveModeHandlers[];
+extern GuestCallback g_AreaDeisDissolveModeHandlers[];
 /* D_801F5F7C */
-extern Callback g_AreaDeisRayModeHandlers[];
+extern GuestCallback g_AreaDeisRayModeHandlers[];
 /* D_801F5F88 */
-extern Callback g_AreaDeisBurstModeHandlers[];
+extern GuestCallback g_AreaDeisBurstModeHandlers[];
 /* D_801F5FAC */
-extern Callback g_AreaDeisMoteModeHandlers[];
+extern GuestCallback g_AreaDeisMoteModeHandlers[];
 extern void (*D_801F5FBC[])(void* slot);
 
 /* One 0x38-byte slot of the ray effect: a streak drawn between two points; the effect keeps 24 of them. */

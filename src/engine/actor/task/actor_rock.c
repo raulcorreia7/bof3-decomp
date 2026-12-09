@@ -24,7 +24,7 @@ typedef enum ActorRockBlockState {
 /* Runs the mode of the current type 0x17 rock actor. */
 /* func_8019B364 */
 MATCH void Actor_RockUpdate(void) {
-    g_ActorRockModeHandlers[SELF(Actor)->header.mode]();
+    CALL_GUEST(g_ActorRockModeHandlers[SELF(Actor)->header.mode])();
 }
 
 /* func_8019B3A8 */
@@ -618,7 +618,7 @@ MATCH s32 Actor_RockIsCellBlocked(s32 raw_x, s32 raw_y, s32 stale_a2, s32 stale_
 
 /* func_8019C620 */
 MATCH void Actor_ProjectileUpdate(void) {
-    g_ActorProjectileModeHandlers[SELF(Actor)->header.mode]();
+    CALL_GUEST(g_ActorProjectileModeHandlers[SELF(Actor)->header.mode])();
 }
 
 /* func_8019C664 */

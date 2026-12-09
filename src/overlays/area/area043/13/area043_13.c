@@ -3,7 +3,7 @@
 
 /* func_801F2C04 */
 MATCH static void Area_UpdateActorStep(void) {
-    SYS_DISPATCH_BYTE(g_AreaActorStepHandlers, SELF(Actor)->vars[1]);
+    SYS_DISPATCH_BYTE_CELL(g_AreaActorStepHandlers, SELF(Actor)->vars[1]);
 }
 
 MATCH void func_801F2C48(void) {
@@ -242,7 +242,8 @@ u8 g_AreaSetupChain2[20] = {241, 11, 4, 208, 0, 0, 42, 253, 208, 0, 255, 255, 20
 
 u8* g_AreaSetupLists[3] = {g_AreaSetupChain0, g_AreaSetupChain1, g_AreaSetupChain2};
 
-Callback g_AreaAreaScripts[3] = {Area_UpdateActorStep, func_801F2E28, func_801F2FBC};
+GuestCallback g_AreaAreaScripts[3] = {GUEST_CELL(Area_UpdateActorStep), GUEST_CELL(func_801F2E28),
+                                      GUEST_CELL(func_801F2FBC)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,
@@ -266,4 +267,4 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL};
 
 /* D_801F37F8 */
-Callback g_AreaActorStepHandlers[2] = {func_801F2C48, func_801F2D0C};
+GuestCallback g_AreaActorStepHandlers[2] = {GUEST_CELL(func_801F2C48), GUEST_CELL(func_801F2D0C)};

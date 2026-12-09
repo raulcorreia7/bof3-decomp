@@ -38,5 +38,6 @@ Area_MyriaRoomUpdateFade = { addr = 0x801F4AB4, type = "func", source = "area174
 Area_MyriaRoomFadeTintUp = { addr = 0x801F4B0C, type = "func", source = "area174 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_PaletteFreeOnAreaChange = { addr = 0x801F4D1C, type = "func", source = "Frees the palette slots of the task through GFX_PaletteFreeSlotOwner when g_GameRequest is GAME_REQUEST_AREA_CHANGE; no C caller, it is reached through the area174 tables." }
 Area_MyriaRoomSpawnLinkedActorA3 = { addr = 0x801F4D90, type = "func", source = "area174 routine; role read from the body, the PC port routine at the same address agrees" }
+Area_WaitEMI = { addr = 0x801F4F28, type = "func" }
 Area_AnswerPickStep = { addr = 0x801F4F6C, type = "func", source = "armed selection picks the scenario step" }
 Area_DoNothing = { addr = 0x801F4F9C, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }

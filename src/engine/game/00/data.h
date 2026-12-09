@@ -96,19 +96,21 @@ typedef struct WorldMapRegion {
 ASSERT_PSX_SIZE(WorldMapRegion, 0x1C);
 
 typedef u8 (*ActorStepCallback)(Actor* entity, u8 param, s32 phase);
+typedef GUEST_CELL_OF(ActorStepCallback) ActorStepCell;
 typedef void (*AreaActionCallback)(s32 character_id, s32 index);
+typedef GUEST_CELL_OF(AreaActionCallback) AreaActionCell;
 
 /* D_801C7B74 */
 extern Step2                s_BattleScrollCellSteps[4];
 extern WorldMapRegion       g_WorldMapRegions[WORLD_MAP_REGION_COUNT];
 /* D_801C83BC */
-extern ActorStepCallback    g_ActorPaceStepHandlers[ACTOR_PACE_COUNT];
+extern ActorStepCell        g_ActorPaceStepHandlers[ACTOR_PACE_COUNT];
 /* D_801C83D8 */
-extern ActorModeCallback    g_ActorModeHandlers[ACTOR_MODE_COUNT];
+extern ActorModeCell        g_ActorModeHandlers[ACTOR_MODE_COUNT];
 extern ScenarioHandlers*    g_ScenarioHandlers[20];
 extern AreaHooks            g_AreaHooks;
 /* D_801C890C */
-extern AreaActionCallback   g_AreaActions[11];
+extern AreaActionCell       g_AreaActions[11];
 extern u8*                  g_ItemCategoryIds[5];
 extern u8*                  g_ItemCategoryCounts[5];
 extern ShopStock            g_GameShopStock[SHOP_COUNT];

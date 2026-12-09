@@ -290,14 +290,14 @@ u8* g_AreaScripts14[52] = {
     g_AreaScript14_42, g_AreaScript14_43, g_AreaScript14_44, g_AreaScript14_45, g_AreaScript14_46, g_AreaScript14_47,
     g_AreaScript14_48, g_AreaScript14_49, g_AreaScript14_50, g_AreaScript14_51};
 
-Callback g_AreaSteps[2] = {Area_AnswerPickScript, Area_AnswerPickMessageScript};
+GuestCallback g_AreaSteps[2] = {GUEST_CELL(Area_AnswerPickScript), GUEST_CELL(Area_AnswerPickMessageScript)};
 
 u8 g_AreaSetupChain0[12] = {208, 0, 0, 31, 208, 8, 128, 6, 255, 0, 0, 0};
 
 u8* g_AreaSetupLists[1] = {g_AreaSetupChain0};
 
-Callback g_AreaAreaScripts[4] = {Area_SpawnEffectAtActor, Area_ContestSubCameraOffsetY15,
-                                 Area_ContestAddCameraOffsetY15, Area_ResetCameraOffsetY};
+GuestCallback g_AreaAreaScripts[4] = {GUEST_CELL(Area_SpawnEffectAtActor), GUEST_CELL(Area_ContestSubCameraOffsetY15),
+                                      GUEST_CELL(Area_ContestAddCameraOffsetY15), GUEST_CELL(Area_ResetCameraOffsetY)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

@@ -36,7 +36,7 @@ extern BMagicSparkleModeHandlers g_BMagicSparkleModeHandlers;
 /* D_801EEC1C */
 extern BMagicSparkleStepHandlers g_BMagicSparkleStepHandlers;
 /* D_801F01B0 (magic070, magic071, magic072), D_801F01AC (magic162, magic168) */
-extern Callback                  g_BMagicSparkleRecordModeHandlers[];
+extern GuestCallback             g_BMagicSparkleRecordModeHandlers[];
 /* D_801F00BC (magic070, magic071, magic072), D_801F00B8 (magic162, magic168): the launch offset of each sparkle row from the screen point of the battler. */
 extern Pos2                      g_BMagicSparkleOffsets[];
 /* D_801F015C (magic070, magic071, magic072), D_801F0158 (magic162, magic168): the four colour rows of each type. */

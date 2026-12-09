@@ -15,12 +15,12 @@ static u8   Battle_HasGene(u8 selection_id);
 
 /* func_800A4688 */
 MATCH void Battle_UpdateGeneStep(void) {
-    g_BattleGeneStepHandlers[g_Battle.ui_step]();
+    CALL_GUEST(g_BattleGeneStepHandlers[g_Battle.ui_step])();
 }
 
 /* func_800A46C4 */
 MATCH static void Battle_UpdateGeneLoad(void) {
-    g_BattleGeneLoadModeHandlers[g_Battle.ui_mode]();
+    CALL_GUEST(g_BattleGeneLoadModeHandlers[g_Battle.ui_mode])();
 }
 
 /* func_800A4700 */
@@ -91,7 +91,7 @@ MATCH static void Battle_OpenMenu(void) {
 
 /* func_800A4900 */
 MATCH static void Battle_UpdateGeneChoice(void) {
-    g_BattleGeneChoiceModeHandlers[g_Battle.ui_mode]();
+    CALL_GUEST(g_BattleGeneChoiceModeHandlers[g_Battle.ui_mode])();
 }
 
 /* func_800A493C */
@@ -192,7 +192,7 @@ MATCH static void Battle_EndRe2Load(void) {
 
 /* func_800A4C08 */
 MATCH static void Battle_UpdateGeneLeftList(void) {
-    g_BattleGeneLeftListModeHandlers[g_Battle.ui_mode]();
+    CALL_GUEST(g_BattleGeneLeftListModeHandlers[g_Battle.ui_mode])();
 }
 
 /* Sets g_UIPanelTasks[21].state to 2, clears g_UIPanelTasks[21].v.selection.cursor and increments g_Battle.ui_mode. */
@@ -424,7 +424,7 @@ MATCH static void Battle_GeneLeftListQuit(void) {
 
 /* func_800A52C4 */
 MATCH static void Battle_UpdateGeneGrid(void) {
-    g_BattleGeneGridModeHandlers[g_Battle.ui_mode]();
+    CALL_GUEST(g_BattleGeneGridModeHandlers[g_Battle.ui_mode])();
 }
 
 /* Sets g_UIPanelTasks[17].state to 2, g_BattleMessageState to 1 and increments g_Battle.ui_mode. */
@@ -611,7 +611,7 @@ MATCH static void Battle_GeneGridEnd(void) {
 
 /* func_800A59AC */
 MATCH static void Battle_UpdateGeneRightList(void) {
-    g_BattleGeneRightListModeHandlers[g_Battle.ui_mode]();
+    CALL_GUEST(g_BattleGeneRightListModeHandlers[g_Battle.ui_mode])();
 }
 
 /* Sets g_UIPanelTasks[21].state to 2, g_UIPanelTasks[21].v.selection.cursor to 1 and increments g_Battle.ui_mode. */
@@ -843,7 +843,7 @@ MATCH static void Battle_GeneRightListQuit(void) {
 
 /* func_800A5FF0 */
 MATCH static void Battle_UpdateGeneStep6(void) {
-    g_BattleGeneStep6ModeHandlers[g_Battle.ui_mode]();
+    CALL_GUEST(g_BattleGeneStep6ModeHandlers[g_Battle.ui_mode])();
 }
 
 /* func_800A602C */
@@ -1878,29 +1878,38 @@ u8 g_GeneAPCosts[GENE_ID_COUNT + 2] = {0x05, 0x05, 0x05, 0x05, 0x05, 0x08, 0x08,
 u8 g_DragonFormMessageIds[28] = {0x67, 0x6D, 0x6E, 0x6F, 0x64, 0x65, 0x66, 0x64, 0x64, 0x67, 0x6C, 0x68, 0x69, 0x6A,
                                  0x6B, 0x6C, 0x6C, 0x6C, 0x6C, 0x6C, 0x6C, 0x6C, 0x6C, 0x6C, 0x6C, 0x00, 0x00, 0x00};
 /* D_800B4CAC */
-Callback g_BattleGeneStepHandlers[7] = {Battle_UpdateGeneLoad,     Battle_OpenMenu,       Battle_UpdateGeneChoice,
-                                        Battle_UpdateGeneLeftList, Battle_UpdateGeneGrid, Battle_UpdateGeneRightList,
-                                        Battle_UpdateGeneStep6};
+GuestCallback g_BattleGeneStepHandlers[7] = {
+    GUEST_CELL(Battle_UpdateGeneLoad),     GUEST_CELL(Battle_OpenMenu),       GUEST_CELL(Battle_UpdateGeneChoice),
+    GUEST_CELL(Battle_UpdateGeneLeftList), GUEST_CELL(Battle_UpdateGeneGrid), GUEST_CELL(Battle_UpdateGeneRightList),
+    GUEST_CELL(Battle_UpdateGeneStep6)};
 /* D_800B4CC8 */
-Callback g_BattleGeneLoadModeHandlers[2]     = {Battle_LoadDraArchive, Battle_EndDraLoad};
+GuestCallback g_BattleGeneLoadModeHandlers[2]   = {GUEST_CELL(Battle_LoadDraArchive), GUEST_CELL(Battle_EndDraLoad)};
 /* D_800B4CD0 */
-Callback g_BattleGeneChoiceModeHandlers[5]   = {Battle_GeneChoicePick, Battle_GeneChoiceEnter, Battle_GeneChoiceClose,
-                                                Battle_LoadRe2Archive, Battle_EndRe2Load};
+GuestCallback g_BattleGeneChoiceModeHandlers[5] = {
+    GUEST_CELL(Battle_GeneChoicePick), GUEST_CELL(Battle_GeneChoiceEnter), GUEST_CELL(Battle_GeneChoiceClose),
+    GUEST_CELL(Battle_LoadRe2Archive), GUEST_CELL(Battle_EndRe2Load)};
 /* D_800B4CE4 */
-Callback g_BattleGeneLeftListModeHandlers[7] = {
-    Battle_GeneLeftListBegin,  Battle_GeneLeftListOpen,  Battle_GeneLeftListPick, Battle_GeneLeftListOpenConfirm,
-    Battle_GeneLeftListReturn, Battle_GeneLeftListApply, Battle_GeneLeftListQuit};
+GuestCallback g_BattleGeneLeftListModeHandlers[7] = {
+    GUEST_CELL(Battle_GeneLeftListBegin),  GUEST_CELL(Battle_GeneLeftListOpen),
+    GUEST_CELL(Battle_GeneLeftListPick),   GUEST_CELL(Battle_GeneLeftListOpenConfirm),
+    GUEST_CELL(Battle_GeneLeftListReturn), GUEST_CELL(Battle_GeneLeftListApply),
+    GUEST_CELL(Battle_GeneLeftListQuit)};
 /* D_800B4D00 */
-Callback g_BattleGeneGridModeHandlers[5]      = {Battle_GeneGridBegin, Battle_GeneGridPick, Battle_StartAbilityPose,
-                                                 Battle_GeneGridQuit, Battle_GeneGridEnd};
+GuestCallback g_BattleGeneGridModeHandlers[5] = {GUEST_CELL(Battle_GeneGridBegin), GUEST_CELL(Battle_GeneGridPick),
+                                                 GUEST_CELL(Battle_StartAbilityPose), GUEST_CELL(Battle_GeneGridQuit),
+                                                 GUEST_CELL(Battle_GeneGridEnd)};
 /* D_800B4D14 */
-Callback g_BattleGeneRightListModeHandlers[7] = {
-    Battle_GeneRightListBegin,  Battle_GeneRightListOpen,  Battle_GeneRightListPick, Battle_GeneRightListOpenConfirm,
-    Battle_GeneRightListReturn, Battle_GeneRightListApply, Battle_GeneRightListQuit};
+GuestCallback g_BattleGeneRightListModeHandlers[7] = {
+    GUEST_CELL(Battle_GeneRightListBegin),  GUEST_CELL(Battle_GeneRightListOpen),
+    GUEST_CELL(Battle_GeneRightListPick),   GUEST_CELL(Battle_GeneRightListOpenConfirm),
+    GUEST_CELL(Battle_GeneRightListReturn), GUEST_CELL(Battle_GeneRightListApply),
+    GUEST_CELL(Battle_GeneRightListQuit)};
 /* D_800B4D30 */
-Callback g_BattleGeneStep6ModeHandlers[7] = {
-    Battle_GeneEditOpen,    Battle_GeneEditWaitSlide,    func_800A60DC,       Battle_GeneEditConfirmPrompt,
-    Battle_GeneEditCopyRow, Battle_GeneEditLeftListPick, Battle_GeneEditClose};
+GuestCallback g_BattleGeneStep6ModeHandlers[7] = {
+    GUEST_CELL(Battle_GeneEditOpen),    GUEST_CELL(Battle_GeneEditWaitSlide),
+    GUEST_CELL(func_800A60DC),          GUEST_CELL(Battle_GeneEditConfirmPrompt),
+    GUEST_CELL(Battle_GeneEditCopyRow), GUEST_CELL(Battle_GeneEditLeftListPick),
+    GUEST_CELL(Battle_GeneEditClose)};
 u8 D_800B4D4C[11] = {
     0x00, 0x07, 0x07, 0x00, 0x00, 0x00, 0x00, 0x00, 0x07, 0x07, 0x00,
 };

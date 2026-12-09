@@ -41,18 +41,19 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,
                        Area_TidalCavesInit};
 
-Callback D_801F6A64[5] = {Area_SceneInitActor, func_801F31B0, Area_WidenActor, Area_RequestRestartOnEntryChange,
-                          Area_ActorZoomOut};
+GuestCallback D_801F6A64[5] = {GUEST_CELL(Area_SceneInitActor), GUEST_CELL(func_801F31B0), GUEST_CELL(Area_WidenActor),
+                               GUEST_CELL(Area_RequestRestartOnEntryChange), GUEST_CELL(Area_ActorZoomOut)};
 
 /* D_801F6A78 */
-Callback g_AreaModeHandlers[2] = {Area_ActorNextStep, Area_UpdateHUD};
+GuestCallback g_AreaModeHandlers[2] = {GUEST_CELL(Area_ActorNextStep), GUEST_CELL(Area_UpdateHUD)};
 
 /* D_801F6A80 */
-Callback g_AreaStepHandlers[4] = {Area_SlideScreenLeft, Area_SlideScreenX, Area_Update, Area_SlideHUDBannerLeft};
+GuestCallback g_AreaStepHandlers[4] = {GUEST_CELL(Area_SlideScreenLeft), GUEST_CELL(Area_SlideScreenX),
+                                       GUEST_CELL(Area_Update), GUEST_CELL(Area_SlideHUDBannerLeft)};
 
 /* D_801F6A90 */
-Callback g_AreaSubStepHandlers[4] = {Area_SetScreenBottom, Area_RaiseHUDBanner, Area_CountHUDBannerHold,
-                                     Area_StepHUDBannerDown};
+GuestCallback g_AreaSubStepHandlers[4] = {GUEST_CELL(Area_SetScreenBottom), GUEST_CELL(Area_RaiseHUDBanner),
+                                          GUEST_CELL(Area_CountHUDBannerHold), GUEST_CELL(Area_StepHUDBannerDown)};
 
 u8 D_801F6AA0[88] = {112, 48, 0,  0,  56, 16, 8,  80,  56, 8,  8,  96,  56, 16, 8,  104, 128, 24,  0,  56, 8,  24,
                      0,   80, 8,  8,  64, 80, 8,  8,   72, 80, 8,  8,   64, 88, 8,  8,   72,  88,  8,  8,  64, 96,
@@ -68,9 +69,10 @@ WorldMapMarker D_801F6AF8[6] = {
     {4,   18, 0}
 };
 
-Callback D_801F6B10[2] = {(Callback)Area_TidalCavesWalkLeaderByPad, func_801F4DE0};
+GuestCallback D_801F6B10[2] = {GUEST_CELL(Area_TidalCavesWalkLeaderByPad), GUEST_CELL(func_801F4DE0)};
 
-Callback D_801F6B18[4] = {Area_SpawnSpinEffect, Area_EndTurn, Area_UpdateTurn, func_801F5B24};
+GuestCallback D_801F6B18[4] = {GUEST_CELL(Area_SpawnSpinEffect), GUEST_CELL(Area_EndTurn), GUEST_CELL(Area_UpdateTurn),
+                               GUEST_CELL(func_801F5B24)};
 
 void (*D_801F6B28[1])(void*) = {Area_DrawRisingGroundQuad};
 

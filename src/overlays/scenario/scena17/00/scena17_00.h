@@ -8,17 +8,17 @@
 void func_801D0EA0(void);
 FAKE_ALIAS_DECL(s8 D_80146873);
 /* D_801F973C */
-extern Callback g_SceneEndingStartHandlers[];
+extern GuestCallback g_SceneEndingStartHandlers[];
 /* D_801F9748 */
-extern Callback g_SceneEndingStageHandlers[];
+extern GuestCallback g_SceneEndingStageHandlers[];
 /* D_801F9758 */
-extern Callback g_EndingFlyoverSteps[];
+extern GuestCallback g_EndingFlyoverSteps[];
 /* D_801F9798 */
-extern Callback g_EndingCreditsSteps[];
+extern GuestCallback g_EndingCreditsSteps[];
 
 /* D_801F97D8 */
 /* D_801F9DBC */
-extern Callback g_SceneSaveMenuStepHandlers[];
+extern GuestCallback g_SceneSaveMenuStepHandlers[];
 
 /* D_801F97DC */
 extern u8  g_EndingGlyphWidth[];
@@ -114,8 +114,8 @@ s32                     Scene_CheckNever(void);
 extern u8 g_CreditsText[];
 
 /* D_801F9DC8 */
-extern Callback g_Scenario17RunHandlers[];
+extern GuestCallback g_Scenario17RunHandlers[];
 /* D_801F9DCC */
-extern Callback g_Scenario17DispatchHandlers[];
+extern GuestCallback g_Scenario17DispatchHandlers[];
 
 #endif

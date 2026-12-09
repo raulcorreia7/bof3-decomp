@@ -102,7 +102,7 @@ MATCH void Menu_BateEquipChooseItem(void) {
 
 /* func_801D153C */
 MATCH void Menu_RunBateStep2Sub2(void) {
-    SYS_DISPATCH_BYTE(g_MenuBateStep2Sub2StepHandlers, D_80148652);
+    SYS_DISPATCH_BYTE_CELL(g_MenuBateStep2Sub2StepHandlers, D_80148652);
 }
 
 /* func_801D1578 */
@@ -355,12 +355,12 @@ MATCH static void Menu_BateSetEquipability(void) {
 
 /* func_801D2070 */
 MATCH void Menu_RunBateStep3(void) {
-    SYS_DISPATCH_BYTE(g_MenuBateStep3StepHandlers, D_80148651);
+    SYS_DISPATCH_BYTE_CELL(g_MenuBateStep3StepHandlers, D_80148651);
 }
 
 /* func_801D20AC */
 MATCH void Menu_RunBateStep3Sub0(void) {
-    SYS_DISPATCH_BYTE(g_MenuBateStep3Sub0StepHandlers, D_80148652);
+    SYS_DISPATCH_BYTE_CELL(g_MenuBateStep3Sub0StepHandlers, D_80148652);
 }
 
 /* func_801D20E8 */

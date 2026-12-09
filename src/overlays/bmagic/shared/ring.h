@@ -25,7 +25,7 @@ ASSERT_SIZE(BMagicRingModeHandlers, 0x0C);
 /* D_801EEC04 */
 extern BMagicRingModeHandlers g_BMagicRingModeHandlers;
 /* D_801EFC64 */
-extern Callback               g_BMagicRingBandModeHandlers[];
+extern GuestCallback          g_BMagicRingBandModeHandlers[];
 
 /* func_801EF7B0 */
 void BMagic_RingDrawDisc(void);

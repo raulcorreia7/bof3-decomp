@@ -60,7 +60,7 @@ MATCH static void Area_GuardLookWait(void) {
 
 /* func_801F2EE8 */
 MATCH static void Area_UpdateSubStep_801F2EE8(void) {
-    SYS_DISPATCH_BYTE(g_AreaPatrolStepHandlers, SELF(Actor)->vars[1]);
+    SYS_DISPATCH_BYTE_CELL(g_AreaPatrolStepHandlers, SELF(Actor)->vars[1]);
 }
 
 /* func_801F2F2C */
@@ -423,10 +423,11 @@ u8* g_AreaSetupLists[19] = {g_AreaSetupChain0,  g_AreaSetupChain1,  g_AreaSetupC
                             g_AreaSetupChain12, g_AreaSetupChain13, g_AreaSetupChain14, g_AreaSetupChain15,
                             g_AreaSetupChain16, g_AreaSetupChain17, g_AreaSetupChain18};
 
-Callback g_AreaAreaScripts[6] = {Area_EnableAllDrawFlags, Area_SubCameraOffsetY20, Area_AddCameraOffsetY20,
-                                 Area_ResetCameraOffsetY, Area_RunSubStep,         Area_UpdateSubStep_801F2EE8};
+GuestCallback g_AreaAreaScripts[6] = {GUEST_CELL(Area_EnableAllDrawFlags), GUEST_CELL(Area_SubCameraOffsetY20),
+                                      GUEST_CELL(Area_AddCameraOffsetY20), GUEST_CELL(Area_ResetCameraOffsetY),
+                                      GUEST_CELL(Area_RunSubStep),         GUEST_CELL(Area_UpdateSubStep_801F2EE8)};
 
-Callback g_AreaSteps[1] = {UI_MessageAnswerSelectValue};
+GuestCallback g_AreaSteps[1] = {GUEST_CELL(UI_MessageAnswerSelectValue)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,
@@ -450,10 +451,10 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        Area_SetEncounterRatesByFlag};
 
 /* D_801F40F0 */
-Callback g_AreaSubStepHandlers[2]    = {Area_GuardLookStart, Area_GuardLookWait};
+GuestCallback g_AreaSubStepHandlers[2]    = {GUEST_CELL(Area_GuardLookStart), GUEST_CELL(Area_GuardLookWait)};
 /* D_801F40F8 */
-u8       g_AreaGuardLookAnims[4]     = {1, 1, 0, 1};
+u8            g_AreaGuardLookAnims[4]     = {1, 1, 0, 1};
 /* D_801F40FC */
-Callback g_AreaPatrolStepHandlers[2] = {Area_PatrolLookStart, Area_GuardLookWait};
+GuestCallback g_AreaPatrolStepHandlers[2] = {GUEST_CELL(Area_PatrolLookStart), GUEST_CELL(Area_GuardLookWait)};
 /* D_801F4104 */
-u8       g_AreaPatrolLookAnims[4]    = {1, 1, 0, 1};
+u8            g_AreaPatrolLookAnims[4]    = {1, 1, 0, 1};

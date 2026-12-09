@@ -3,7 +3,7 @@
 
 /* func_801F2C04 */
 MATCH static void Area_UpdateGlideStep(void) {
-    SYS_DISPATCH_BYTE(D_801F3DF0, SELF(Actor)->vars[1]);
+    SYS_DISPATCH_BYTE_CELL(D_801F3DF0, SELF(Actor)->vars[1]);
 }
 
 MATCH void func_801F2C48(void) {
@@ -426,7 +426,7 @@ AreaDefRow g_AreaDefRows[1] = {
 
 u8 g_AreaRoutePoints[8] = {0, 0, 96, 0, 0, 0, 0, 0};
 
-Callback g_AreaAreaScripts[1] = {Area_UpdateGlideStep};
+GuestCallback g_AreaAreaScripts[1] = {GUEST_CELL(Area_UpdateGlideStep)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,
@@ -449,6 +449,6 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaAreaScripts,
                        NULL};
 
-Callback D_801F3DF0[2] = {func_801F2C48, func_801F2C88};
+GuestCallback D_801F3DF0[2] = {GUEST_CELL(func_801F2C48), GUEST_CELL(func_801F2C88)};
 
 s8 D_801F3DF8[16] = {-1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0};

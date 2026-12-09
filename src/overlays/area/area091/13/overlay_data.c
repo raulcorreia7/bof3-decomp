@@ -23,13 +23,14 @@ void* D_801F3B0C[5] ALIGNED(4)  = {(void*)D_801F3AD8, (void*)((u8*)D_801F3AD8 + 
                                    (void*)((u8*)D_801F3AD8 + 0x28), (void*)((u8*)D_801F3AD8 + 0x30)};
 u8    D_801F3B20[12] ALIGNED(4) = {0xD0, 0x00, 0xFF, 0xFF, 0xD0, 0x08, 0x80, 0x31, 0xFF, 0x00, 0x00, 0x00};
 u8*   D_801F3B2C[1]             = {(u8*)D_801F3B20};
-Callback D_801F3B30[5] ALIGNED(4) = {(Callback)Area_AnswerMasterFlowerJewel, (Callback)Area_AnswerMasterSubStep3,
-                                     (Callback)Area_AnswerMasterSubStep5, (Callback)Area_AnswerMasterFarewell,
-                                     (Callback)Area_AnswerMasterFarewell_801F2D28};
+GuestCallback D_801F3B30[5] ALIGNED(4) = {GUEST_CELL(Area_AnswerMasterFlowerJewel),
+                                          GUEST_CELL(Area_AnswerMasterSubStep3), GUEST_CELL(Area_AnswerMasterSubStep5),
+                                          GUEST_CELL(Area_AnswerMasterFarewell),
+                                          GUEST_CELL(Area_AnswerMasterFarewell_801F2D28)};
 /* D_801F3B44 */
-Callback g_AreaSubStepHandlers[7] ALIGNED(4) = {
-    (Callback)func_801F2DB0, (Callback)func_801F2E6C, (Callback)func_801F312C,  (Callback)func_801F3228,
-    (Callback)func_801F3318, (Callback)func_801F3504, (Callback)Area_RunSubStep};
+GuestCallback g_AreaSubStepHandlers[7] ALIGNED(4) = {
+    GUEST_CELL(func_801F2DB0), GUEST_CELL(func_801F2E6C), GUEST_CELL(func_801F312C),  GUEST_CELL(func_801F3228),
+    GUEST_CELL(func_801F3318), GUEST_CELL(func_801F3504), GUEST_CELL(Area_RunSubStep)};
 /* D_801F3B60 */
 AreaLoad g_AreaLoad = {
     area091_13_payload + 0x24,

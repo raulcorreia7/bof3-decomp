@@ -5,7 +5,7 @@ static void Area_MainHallPanelDraw(s32 index, s32 row);
 
 /* func_801F3D6C */
 MATCH static void Area_MainHallPanelUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F4BA0, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE_CELL(D_801F4BA0, SELF(Actor)->header.step);
 }
 
 /* func_801F3DB0 */
@@ -152,7 +152,7 @@ MATCH static void Area_MainHallPanelDraw(s32 index, s32 row) {
 
 /* func_801F44B0 */
 MATCH static void Area_MainHallCondLiftUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F4BB8, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE_CELL(D_801F4BB8, SELF(Actor)->header.step);
 }
 
 /* func_801F44F4 */

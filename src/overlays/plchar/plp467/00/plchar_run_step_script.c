@@ -10,7 +10,7 @@ MATCH void PlChar_ClearFieldMode(void) {
 
 /* func_801CE620 */
 MATCH void PlChar_UpdatePecoRouteMode(void) {
-    SYS_DISPATCH_TASK(g_PlCharPecoRouteStepHandlers, step, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_PlCharPecoRouteStepHandlers, step, g_Self);
 }
 
 #include "overlays/plchar/shared/PlChar_StartTurnPeco.inc.c"

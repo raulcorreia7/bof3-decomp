@@ -331,7 +331,7 @@ u8 g_AreaRoutePoints[44] = {0,   0,   176, 255, 208, 255, 0, 0,   0,   0,   192,
                             0,   0,   0,   0,   0,   0,   0, 192, 255, 160, 255, 96,  0, 255, 255,
                             160, 255, 160, 255, 0,   0,   0, 0,   112, 0,   64,  255, 0, 0};
 
-Callback g_AreaAreaScripts[1] = {Area_SpawnPeriodicEffect};
+GuestCallback g_AreaAreaScripts[1] = {GUEST_CELL(Area_SpawnPeriodicEffect)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,

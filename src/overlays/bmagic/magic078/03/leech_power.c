@@ -74,7 +74,7 @@ MATCH static void BMagic_LeechPowerShellTask(void) {
         }
     }
 
-    SYS_DISPATCH_BYTE((g_BMagicEffectModeHandlers + 2), SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL((g_BMagicEffectModeHandlers + 2), SELF(PartyMember)->header.step);
 
     if (g_BattleEffectBattler->param.timer != 0xFF) {
         BMagic_LeechPowerMatrix();
@@ -359,7 +359,7 @@ MATCH static void BMagic_LeechPowerOrbTask(void) {
         BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_LeechPowerOrbDrawRings);
     }
 
-    SYS_DISPATCH_BYTE(g_BMagicLeechPowerOrbStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(g_BMagicLeechPowerOrbStepHandlers, SELF(PartyMember)->header.step);
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_BATTLE_SCENE, tpage);
@@ -501,7 +501,9 @@ MATCH static void BMagic_LeechPowerOrbDrawRings(void) {
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
 /* D_801F0878 */
-Callback g_BMagicEffectModeHandlers[9] = {
-    BMagic_LeechPowerShellTask,    BMagic_LeechPowerOrbTask,  BMagic_LeechPowerShellGrow,
-    Effect_CountDownAndStep,       BMagic_LeechPowerShellAim, BMagic_LeechPowerSignal,
-    BMagic_LeechPowerShellWaitOrb, BMagic_LeechPowerRamp,     BMagic_LeechPowerShellEnd};
+GuestCallback g_BMagicEffectModeHandlers[9] = {
+    GUEST_CELL(BMagic_LeechPowerShellTask),    GUEST_CELL(BMagic_LeechPowerOrbTask),
+    GUEST_CELL(BMagic_LeechPowerShellGrow),    GUEST_CELL(Effect_CountDownAndStep),
+    GUEST_CELL(BMagic_LeechPowerShellAim),     GUEST_CELL(BMagic_LeechPowerSignal),
+    GUEST_CELL(BMagic_LeechPowerShellWaitOrb), GUEST_CELL(BMagic_LeechPowerRamp),
+    GUEST_CELL(BMagic_LeechPowerShellEnd)};

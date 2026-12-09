@@ -2,50 +2,50 @@
 
 /* clang-format off */
 /* D_801E5DB4 */
-Callback g_ShopMessageStepHandlers[SHOP_PANEL0_STATE_COUNT] = {
-    Menu_IdleStep,
-    UI_PanelSlideOutTask_801E2948,
-    UI_PanelSlideInTaskTop_801E2988,
+GuestCallback g_ShopMessageStepHandlers[SHOP_PANEL0_STATE_COUNT] = {
+    GUEST_CELL(Menu_IdleStep),
+    GUEST_CELL(UI_PanelSlideOutTask_801E2948),
+    GUEST_CELL(UI_PanelSlideInTaskTop_801E2988),
 };
 
 /* D_801E5DC0 */
-Callback g_ShopCommandsStepHandlers[SHOP_PANEL2_STATE_COUNT] = {
-    Menu_IdleStep,
-    Shop_CommandsPanelSlideOut,
-    Menu_AdvancePanelY,
+GuestCallback g_ShopCommandsStepHandlers[SHOP_PANEL2_STATE_COUNT] = {
+    GUEST_CELL(Menu_IdleStep),
+    GUEST_CELL(Shop_CommandsPanelSlideOut),
+    GUEST_CELL(Menu_AdvancePanelY),
 };
 
 /* D_801E5DCC */
-Callback g_ShopZennyStepHandlers[SHOP_PANEL1_STATE_COUNT] = {
-    Menu_IdleStep,
-    Shop_ZennyPanelSlideOut,
-    Shop_ZennyPanelAdvanceY,
+GuestCallback g_ShopZennyStepHandlers[SHOP_PANEL1_STATE_COUNT] = {
+    GUEST_CELL(Menu_IdleStep),
+    GUEST_CELL(Shop_ZennyPanelSlideOut),
+    GUEST_CELL(Shop_ZennyPanelAdvanceY),
 };
 
 u16 D_801E5DD8[2] = { 0x0070, 0x0000 };
 
 /* D_801E5DDC */
-Callback g_ShopEquipStatStepHandlers[SHOP_PANEL5_STATE_COUNT] = {
-    Menu_IdleStep,
-    Shop_EquipStatPanelRetreatX,
-    Shop_EquipStatPanelSlideRight,
-    Shop_EquipStatPanelSlideUp,
-    Shop_EquipStatPanelSlideToMember,
+GuestCallback g_ShopEquipStatStepHandlers[SHOP_PANEL5_STATE_COUNT] = {
+    GUEST_CELL(Menu_IdleStep),
+    GUEST_CELL(Shop_EquipStatPanelRetreatX),
+    GUEST_CELL(Shop_EquipStatPanelSlideRight),
+    GUEST_CELL(Shop_EquipStatPanelSlideUp),
+    GUEST_CELL(Shop_EquipStatPanelSlideToMember),
 };
 
 /* D_801E5DF0 */
-Callback g_ShopEquipmentStepHandlers[SHOP_PANEL6_STATE_COUNT] = {
-    Menu_IdleStep,
-    Menu_RetreatPanelX,
-    Shop_EquipmentPanelSlideRight,
+GuestCallback g_ShopEquipmentStepHandlers[SHOP_PANEL6_STATE_COUNT] = {
+    GUEST_CELL(Menu_IdleStep),
+    GUEST_CELL(Menu_RetreatPanelX),
+    GUEST_CELL(Shop_EquipmentPanelSlideRight),
 };
 
 /* D_801E5DFC */
-Callback g_ShopItemsStepHandlers[SHOP_PANEL7_STATE_COUNT] = {
-    Menu_IdleStep,
-    Shop_ItemsPanelSlideOut,
-    Shop_ItemsPanelSlideLeft,
-    Shop_ItemsPanelSlideLeft2,
+GuestCallback g_ShopItemsStepHandlers[SHOP_PANEL7_STATE_COUNT] = {
+    GUEST_CELL(Menu_IdleStep),
+    GUEST_CELL(Shop_ItemsPanelSlideOut),
+    GUEST_CELL(Shop_ItemsPanelSlideLeft),
+    GUEST_CELL(Shop_ItemsPanelSlideLeft2),
 };
 
 u8 D_801E5E0C[0x10] = {
@@ -59,10 +59,10 @@ u8 D_801E5E1C[0x10] = {
 };
 
 /* D_801E5E2C */
-Callback g_ShopInventoryStepHandlers[SHOP_PANEL9_STATE_COUNT] = {
-    Menu_IdleStep,
-    Shop_InventoryPanelSlideOut,
-    Shop_InventoryPanelSlideLeft,
+GuestCallback g_ShopInventoryStepHandlers[SHOP_PANEL9_STATE_COUNT] = {
+    GUEST_CELL(Menu_IdleStep),
+    GUEST_CELL(Shop_InventoryPanelSlideOut),
+    GUEST_CELL(Shop_InventoryPanelSlideLeft),
 };
 
 u8 D_801E5E38[0x10] = {
@@ -71,28 +71,28 @@ u8 D_801E5E38[0x10] = {
 };
 
 /* D_801E5E48 */
-Callback g_ShopAbilityStockStepHandlers[SHOP_PANEL11_STATE_COUNT] = {
-    Menu_IdleStep,
-    Shop_AbilityStockPanelSlideOut,
-    Shop_AbilityStockPanelSlideLeft,
-    Shop_AbilityStockPanelSlideRight,
-    UI_PanelSlideLeft,
+GuestCallback g_ShopAbilityStockStepHandlers[SHOP_PANEL11_STATE_COUNT] = {
+    GUEST_CELL(Menu_IdleStep),
+    GUEST_CELL(Shop_AbilityStockPanelSlideOut),
+    GUEST_CELL(Shop_AbilityStockPanelSlideLeft),
+    GUEST_CELL(Shop_AbilityStockPanelSlideRight),
+    GUEST_CELL(UI_PanelSlideLeft),
 };
 
 /* D_801E5E5C */
-Callback g_ShopSkillListStepHandlers[SHOP_PANEL12_STATE_COUNT] = {
-    Menu_IdleStep,
-    Shop_SkillListPanelSlideOut,
-    Shop_SkillListPanelSlideLeft,
-    Shop_SkillListPanelSlideEdge,
-    Shop_SkillListPanelSlideRight,
+GuestCallback g_ShopSkillListStepHandlers[SHOP_PANEL12_STATE_COUNT] = {
+    GUEST_CELL(Menu_IdleStep),
+    GUEST_CELL(Shop_SkillListPanelSlideOut),
+    GUEST_CELL(Shop_SkillListPanelSlideLeft),
+    GUEST_CELL(Shop_SkillListPanelSlideEdge),
+    GUEST_CELL(Shop_SkillListPanelSlideRight),
 };
 
 /* D_801E5E70 */
-Callback g_ShopCharacterStepHandlers[SHOP_PANEL13_STATE_COUNT] = {
-    Menu_IdleStep,
-    Shop_CharacterPanelRetreatX,
-    Shop_CharacterPanelSlideRight,
+GuestCallback g_ShopCharacterStepHandlers[SHOP_PANEL13_STATE_COUNT] = {
+    GUEST_CELL(Menu_IdleStep),
+    GUEST_CELL(Shop_CharacterPanelRetreatX),
+    GUEST_CELL(Shop_CharacterPanelSlideRight),
 };
 
 /* D_801E5E7C */
@@ -137,32 +137,32 @@ ShopSortLabels g_ShopSortLabels = {
 };
 
 /* D_801E5F14 */
-Callback g_ShopPanel15StepHandlers[SHOP_PANEL15_STATE_COUNT] = {
-    Menu_IdleStep,
-    Shop_Panel15Step1,
-    Shop_Panel15SlideRight,
-    Shop_Panel15SlideLeft,
+GuestCallback g_ShopPanel15StepHandlers[SHOP_PANEL15_STATE_COUNT] = {
+    GUEST_CELL(Menu_IdleStep),
+    GUEST_CELL(Shop_Panel15Step1),
+    GUEST_CELL(Shop_Panel15SlideRight),
+    GUEST_CELL(Shop_Panel15SlideLeft),
 };
 
 /* D_801E5F24 */
-Callback g_ShopCueStepHandlers[SHOP_PANEL16_STATE_COUNT] = {
-    Menu_IdleStep,
-    Shop_CuePanelSlideOut,
-    Shop_CuePanelSlideLeft,
+GuestCallback g_ShopCueStepHandlers[SHOP_PANEL16_STATE_COUNT] = {
+    GUEST_CELL(Menu_IdleStep),
+    GUEST_CELL(Shop_CuePanelSlideOut),
+    GUEST_CELL(Shop_CuePanelSlideLeft),
 };
 
 /* D_801E5F30 */
-Callback g_ShopPanel17StepHandlers[SHOP_PANEL17_STATE_COUNT] = {
-    Menu_IdleStep,
-    Shop_Panel17SlideDown,
-    Shop_Panel17Step2,
+GuestCallback g_ShopPanel17StepHandlers[SHOP_PANEL17_STATE_COUNT] = {
+    GUEST_CELL(Menu_IdleStep),
+    GUEST_CELL(Shop_Panel17SlideDown),
+    GUEST_CELL(Shop_Panel17Step2),
 };
 
 /* D_801E5F3C */
-Callback g_ShopSkillInkCountStepHandlers[SHOP_PANEL18_STATE_COUNT] = {
-    Menu_IdleStep,
-    Shop_SkillInkCountPanelSlideOut,
-    Shop_SkillInkCountPanelSlideLeft,
+GuestCallback g_ShopSkillInkCountStepHandlers[SHOP_PANEL18_STATE_COUNT] = {
+    GUEST_CELL(Menu_IdleStep),
+    GUEST_CELL(Shop_SkillInkCountPanelSlideOut),
+    GUEST_CELL(Shop_SkillInkCountPanelSlideLeft),
 };
 
 /* D_801E5F48 */

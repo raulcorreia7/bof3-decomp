@@ -16,7 +16,7 @@ static void* Area_FindFreeSpark(void);
 
 /* func_801F2C04 */
 MATCH static void Area_RunMode(void) {
-    SYS_DISPATCH_BYTE(D_801F3DAC, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(D_801F3DAC, SELF(Actor)->header.mode);
 }
 
 /* func_801F2C48 */
@@ -428,8 +428,9 @@ MATCH static void Area_AnswerPickMessageScript_801F3C94(void) {
 
 #include "overlays/area/shared/Area_ActorSpawn.inc.c"
 
-Callback D_801F3DAC[6] = {Area_ContestRingStart, Area_ContestRingFadeIn, Area_ContestRingSparks,
-                          Area_ContestRingWiden, Area_ContestRingFollow, Area_ContestRingFadeOut};
+GuestCallback D_801F3DAC[6] = {GUEST_CELL(Area_ContestRingStart),  GUEST_CELL(Area_ContestRingFadeIn),
+                               GUEST_CELL(Area_ContestRingSparks), GUEST_CELL(Area_ContestRingWiden),
+                               GUEST_CELL(Area_ContestRingFollow), GUEST_CELL(Area_ContestRingFadeOut)};
 
 CVECTOR D_801F3DC4[8] = {
     {64, 0,  0,  0},
@@ -577,13 +578,13 @@ u8 g_AreaCameraScript0[48] = {232, 4,  45, 45, 45,  45, 160, 3,   161, 4,  79,  
 
 u8* g_AreaCameraScripts[1] = {g_AreaCameraScript0};
 
-Callback g_AreaSteps[7] = {Area_AnswerPickMessageScript,
-                           Area_AnswerPickMessageScript_801F3C44,
-                           Area_AnswerPickMessageScript_801F3C94,
-                           Area_SubCameraOffsetY20,
-                           Area_AddCameraOffsetY20,
-                           Area_ResetCameraOffsetY,
-                           Area_ActorSpawn};
+GuestCallback g_AreaSteps[7] = {GUEST_CELL(Area_AnswerPickMessageScript),
+                                GUEST_CELL(Area_AnswerPickMessageScript_801F3C44),
+                                GUEST_CELL(Area_AnswerPickMessageScript_801F3C94),
+                                GUEST_CELL(Area_SubCameraOffsetY20),
+                                GUEST_CELL(Area_AddCameraOffsetY20),
+                                GUEST_CELL(Area_ResetCameraOffsetY),
+                                GUEST_CELL(Area_ActorSpawn)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

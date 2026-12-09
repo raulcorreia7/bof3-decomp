@@ -20,7 +20,7 @@ extern u8  g_BMagicElementalStrikePlaceStepHandlers[];
 extern u16 g_BMagicElementalStrikeHitCues[];
 
 /* D_801EFE60 */
-extern Callback BMagic_StepHandlers[];
+extern GuestCallback BMagic_StepHandlers[];
 
 void Effect_LowerTickerStepOnReady(void);
 void Effect_SetDuration(void);

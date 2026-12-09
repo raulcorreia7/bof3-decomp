@@ -12,9 +12,9 @@
 
 /* 0x801EABB8 */
 /* D_801EABB8 */
-Callback g_BattleCommandStepHandlers[5] = {
-    Battle_StartCommands,      Battle_NextCommandMember, Battle_ReadCommandMenu,
-    Battle_UpdateCommandPanel, Battle_RunCommand,
+GuestCallback g_BattleCommandStepHandlers[5] = {
+    GUEST_CELL(Battle_StartCommands),      GUEST_CELL(Battle_NextCommandMember), GUEST_CELL(Battle_ReadCommandMenu),
+    GUEST_CELL(Battle_UpdateCommandPanel), GUEST_CELL(Battle_RunCommand),
 };
 
 /* 0x801EABCC */
@@ -24,60 +24,64 @@ u16 D_801EABCC[6] = {
 
 /* 0x801EABD8 */
 /* D_801EABD8 */
-Callback g_BattleCommandPanelSubStepHandlers[3] = {
-    Battle_ShrinkCommandPanel,
-    Battle_DrawEntrances,
-    Battle_GrowCommandPanel,
+GuestCallback g_BattleCommandPanelSubStepHandlers[3] = {
+    GUEST_CELL(Battle_ShrinkCommandPanel),
+    GUEST_CELL(Battle_DrawEntrances),
+    GUEST_CELL(Battle_GrowCommandPanel),
 };
 
 /* 0x801EABE4 */
 /* D_801EABE4 */
-Callback g_BattleRunCommandSubStepHandlers[8] = {
-    Battle_UpdateAttackCommand, Battle_UpdateAbilityCommand, Battle_UpdateItemCommand, Battle_UpdateExamineCommand,
-    Battle_StartDefend,         Battle_ArmCommands,          Battle_RunEscapeCommand,  Battle_UpdateGeneStep,
+GuestCallback g_BattleRunCommandSubStepHandlers[8] = {
+    GUEST_CELL(Battle_UpdateAttackCommand), GUEST_CELL(Battle_UpdateAbilityCommand),
+    GUEST_CELL(Battle_UpdateItemCommand),   GUEST_CELL(Battle_UpdateExamineCommand),
+    GUEST_CELL(Battle_StartDefend),         GUEST_CELL(Battle_ArmCommands),
+    GUEST_CELL(Battle_RunEscapeCommand),    GUEST_CELL(Battle_UpdateGeneStep),
 };
 
 /* 0x801EAC04 */
 /* D_801EAC04 */
-Callback g_BattleTurnSetupStepHandlers[3] = {
-    Battle_TurnSetupBegin,
-    Battle_TurnSetupEnemyMessages,
-    Battle_TurnSetupWait,
+GuestCallback g_BattleTurnSetupStepHandlers[3] = {
+    GUEST_CELL(Battle_TurnSetupBegin),
+    GUEST_CELL(Battle_TurnSetupEnemyMessages),
+    GUEST_CELL(Battle_TurnSetupWait),
 };
 
 /* 0x801EAC10 */
 /* D_801EAC10 */
-Callback g_BattleTurnsStepHandlers[5] = {
-    Battle_RunTurnNext, Battle_RunTurnAction, Battle_RunTurnEffect, Battle_RunTurnLearn, Battle_TurnEnd,
+GuestCallback g_BattleTurnsStepHandlers[5] = {
+    GUEST_CELL(Battle_RunTurnNext),  GUEST_CELL(Battle_RunTurnAction), GUEST_CELL(Battle_RunTurnEffect),
+    GUEST_CELL(Battle_RunTurnLearn), GUEST_CELL(Battle_TurnEnd),
 };
 
 /* 0x801EAC24 */
 /* D_801EAC24 */
-Callback g_BattleTurnNextSubStepHandlers[2] = {
-    Battle_TurnNextPick,
-    Battle_TurnNextStart,
+GuestCallback g_BattleTurnNextSubStepHandlers[2] = {
+    GUEST_CELL(Battle_TurnNextPick),
+    GUEST_CELL(Battle_TurnNextStart),
 };
 
 /* 0x801EAC2C */
 /* D_801EAC2C */
-Callback g_BattleTurnActionSubStepHandlers[6] = {
-    Battle_TurnActionPass,      Battle_TurnActionAttack,     Battle_TurnActionPass,
-    Battle_RunTurnActionEscape, Battle_RunTurnActionAbility, Battle_RunTurnActionItem,
+GuestCallback g_BattleTurnActionSubStepHandlers[6] = {
+    GUEST_CELL(Battle_TurnActionPass),       GUEST_CELL(Battle_TurnActionAttack),
+    GUEST_CELL(Battle_TurnActionPass),       GUEST_CELL(Battle_RunTurnActionEscape),
+    GUEST_CELL(Battle_RunTurnActionAbility), GUEST_CELL(Battle_RunTurnActionItem),
 };
 
 /* 0x801EAC44 */
 /* D_801EAC44 */
-Callback g_BattleTurnEscapeStepHandlers[2] = {
-    Battle_TurnEscapeStart,
-    Battle_TurnEscapeWait,
+GuestCallback g_BattleTurnEscapeStepHandlers[2] = {
+    GUEST_CELL(Battle_TurnEscapeStart),
+    GUEST_CELL(Battle_TurnEscapeWait),
 };
 
 /* 0x801EAC4C */
 /* D_801EAC4C */
-Callback g_BattleTurnAbilityStepHandlers[3] = {
-    Battle_SelectAbility,
-    Battle_TurnAbilityLoad,
-    Battle_TurnAbilityStart,
+GuestCallback g_BattleTurnAbilityStepHandlers[3] = {
+    GUEST_CELL(Battle_SelectAbility),
+    GUEST_CELL(Battle_TurnAbilityLoad),
+    GUEST_CELL(Battle_TurnAbilityStart),
 };
 
 /* 0x801EAC58: the abilities `Recall` (ability 36 in GAME.EMI) casts at random.
@@ -102,89 +106,89 @@ volatile u8 g_BattleMagicShuffleAbilities[32] = {
 
 /* 0x801EAC98 */
 /* D_801EAC98 */
-Callback g_BattleTurnItemStepHandlers[3] = {
-    Battle_TurnItemName,
-    Battle_TurnItemLoad,
-    Battle_TurnItemStart,
+GuestCallback g_BattleTurnItemStepHandlers[3] = {
+    GUEST_CELL(Battle_TurnItemName),
+    GUEST_CELL(Battle_TurnItemLoad),
+    GUEST_CELL(Battle_TurnItemStart),
 };
 
 /* 0x801EACA4 */
 /* D_801EACA4 */
-Callback g_BattleTurnEffectSubStepHandlers[3] = {
-    Battle_TurnEffectPlay,
-    Battle_TurnEffectKeyOff,
-    Battle_EndEffectLoad,
+GuestCallback g_BattleTurnEffectSubStepHandlers[3] = {
+    GUEST_CELL(Battle_TurnEffectPlay),
+    GUEST_CELL(Battle_TurnEffectKeyOff),
+    GUEST_CELL(Battle_EndEffectLoad),
 };
 
 /* 0x801EACB0 */
 /* D_801EACB0 */
-Callback g_BattleTurnLearnSubStepHandlers[3] = {
-    Battle_TurnLearnTest,
-    Battle_TurnLearnMessage,
-    Battle_TurnEnemyMessages,
+GuestCallback g_BattleTurnLearnSubStepHandlers[3] = {
+    GUEST_CELL(Battle_TurnLearnTest),
+    GUEST_CELL(Battle_TurnLearnMessage),
+    GUEST_CELL(Battle_TurnEnemyMessages),
 };
 
 /* 0x801EACBC */
 /* D_801EACBC */
-Callback g_BattleRoundEndStepHandlers[3] = {
-    Battle_RunRoundEndBegin,
-    Battle_RoundEndStatuses,
-    Battle_WaitVoiceSlots,
+GuestCallback g_BattleRoundEndStepHandlers[3] = {
+    GUEST_CELL(Battle_RunRoundEndBegin),
+    GUEST_CELL(Battle_RoundEndStatuses),
+    GUEST_CELL(Battle_WaitVoiceSlots),
 };
 
 /* 0x801EACC8 */
 /* D_801EACC8 */
-Callback g_BattleRoundEndBeginSubStepHandlers[3] = {
-    Battle_RoundEndStartRound,
-    Battle_RoundEndAdvance,
-    Battle_WaitVoiceSlots,
+GuestCallback g_BattleRoundEndBeginSubStepHandlers[3] = {
+    GUEST_CELL(Battle_RoundEndStartRound),
+    GUEST_CELL(Battle_RoundEndAdvance),
+    GUEST_CELL(Battle_WaitVoiceSlots),
 };
 
 /* 0x801EACD4 */
 /* D_801EACD4 */
-Callback g_BattleResultStepHandlers[5] = {
-    Battle_RunResultFormEnd, Battle_RunResultVictory,   Battle_RunResultDefeat,
-    Battle_RunResultReload,  Battle_RunResultWriteBack,
+GuestCallback g_BattleResultStepHandlers[5] = {
+    GUEST_CELL(Battle_RunResultFormEnd), GUEST_CELL(Battle_RunResultVictory),   GUEST_CELL(Battle_RunResultDefeat),
+    GUEST_CELL(Battle_RunResultReload),  GUEST_CELL(Battle_RunResultWriteBack),
 };
 
 /* 0x801EACE8 */
 /* D_801EACE8 */
-Callback g_BattleResultFormEndSubStepHandlers[3] = {
-    Battle_ResultFormEndBegin,
-    Battle_ResultFormEndSpawn,
-    Battle_LoadEndOverlay,
+GuestCallback g_BattleResultFormEndSubStepHandlers[3] = {
+    GUEST_CELL(Battle_ResultFormEndBegin),
+    GUEST_CELL(Battle_ResultFormEndSpawn),
+    GUEST_CELL(Battle_LoadEndOverlay),
 };
 
 /* 0x801EACF4 */
 /* D_801EACF4 */
-Callback g_BattleResultVictorySubStepHandlers[3] = {
-    Battle_ResultVictoryStart,
-    Battle_ResultVictoryWait,
-    func_801EEC58,
+GuestCallback g_BattleResultVictorySubStepHandlers[3] = {
+    GUEST_CELL(Battle_ResultVictoryStart),
+    GUEST_CELL(Battle_ResultVictoryWait),
+    GUEST_CELL(func_801EEC58),
 };
 
 /* 0x801EAD00 */
 /* D_801EAD00 */
-Callback g_BattleResultDefeatSubStepHandlers[3] = {
-    Battle_ResultDefeatStart,
-    Battle_ResultDefeatWait,
-    func_801EEC04,
+GuestCallback g_BattleResultDefeatSubStepHandlers[3] = {
+    GUEST_CELL(Battle_ResultDefeatStart),
+    GUEST_CELL(Battle_ResultDefeatWait),
+    GUEST_CELL(func_801EEC04),
 };
 
 /* 0x801EAD0C */
 /* D_801EAD0C */
-Callback g_BattleResultReloadSubStepHandlers[5] = {
-    Battle_ResultFormEndBegin, Battle_ResultFormEndSpawn, Battle_ReloadPartySprites,
-    Battle_ReloadAreaAudio,    Battle_WaitAreaReload,
+GuestCallback g_BattleResultReloadSubStepHandlers[5] = {
+    GUEST_CELL(Battle_ResultFormEndBegin), GUEST_CELL(Battle_ResultFormEndSpawn), GUEST_CELL(Battle_ReloadPartySprites),
+    GUEST_CELL(Battle_ReloadAreaAudio),    GUEST_CELL(Battle_WaitAreaReload),
 };
 
 /* 0x801EAD20 */
 /* D_801EAD20 */
-Callback g_BattleResultWriteBackSubStepHandlers[4] = {
-    Battle_ReloadFieldText,
-    Battle_ReloadMusicBank,
-    Battle_WriteBackParty,
-    Battle_ResultWaitWindow,
+GuestCallback g_BattleResultWriteBackSubStepHandlers[4] = {
+    GUEST_CELL(Battle_ReloadFieldText),
+    GUEST_CELL(Battle_ReloadMusicBank),
+    GUEST_CELL(Battle_WriteBackParty),
+    GUEST_CELL(Battle_ResultWaitWindow),
 };
 
 /* 0x801EAD30 */
@@ -363,32 +367,43 @@ static u8 s_gap_801EB11C[4] = {0};
 
 /* 0x801EB120 */
 /* D_801EB120 */
-Callback g_BattlePartyModeHandlers[13] = {
-    Battle_PartyModeInit,         Battle_PartyDoNothing,          func_801DF3B8,         Battle_PartyRunIdle,
-    Battle_PartyRunCharacterStep, Battle_PartyRunTaskStep,        Battle_PartyRunHit,    Battle_PartyRunCast,
-    Battle_PartyRunAction,        Battle_PartyDoNothing_801E1B5C, Battle_PartyRunMode10, func_801E1C78,
-    Battle_PartyRunItem,
+GuestCallback g_BattlePartyModeHandlers[13] = {
+    GUEST_CELL(Battle_PartyModeInit),
+    GUEST_CELL(Battle_PartyDoNothing),
+    GUEST_CELL(func_801DF3B8),
+    GUEST_CELL(Battle_PartyRunIdle),
+    GUEST_CELL(Battle_PartyRunCharacterStep),
+    GUEST_CELL(Battle_PartyRunTaskStep),
+    GUEST_CELL(Battle_PartyRunHit),
+    GUEST_CELL(Battle_PartyRunCast),
+    GUEST_CELL(Battle_PartyRunAction),
+    GUEST_CELL(Battle_PartyDoNothing_801E1B5C),
+    GUEST_CELL(Battle_PartyRunMode10),
+    GUEST_CELL(func_801E1C78),
+    GUEST_CELL(Battle_PartyRunItem),
 };
 
 /* D_801EB154 */
-Callback g_BattlePartyMode3StepHandlers[2] = {
-    Battle_PartyStartTargetFlash,
-    Battle_PartyRunTargetFlash,
+GuestCallback g_BattlePartyMode3StepHandlers[2] = {
+    GUEST_CELL(Battle_PartyStartTargetFlash),
+    GUEST_CELL(Battle_PartyRunTargetFlash),
 };
 
 /* 0x801EB15C */
 /* D_801EB15C */
-Callback g_BattlePartyCharacterStepHandlers[11] = {
-    Battle_PartyStartCharacterAnim, Battle_PartyStartCharacterAnim, Battle_PartyStartCharacterAnim,
-    Battle_PartyStartCharacterAnim, Battle_PartyStartCharacterAnim, Battle_PartyStartCharacterAnim,
-    Battle_PartyStartCharacterAnim, Battle_PartyStartCharacterAnim, Battle_PartyStartCharacterAnim,
-    Battle_PartyStartCharacterAnim, Battle_PartyStartCharacterAnim,
+GuestCallback g_BattlePartyCharacterStepHandlers[11] = {
+    GUEST_CELL(Battle_PartyStartCharacterAnim), GUEST_CELL(Battle_PartyStartCharacterAnim),
+    GUEST_CELL(Battle_PartyStartCharacterAnim), GUEST_CELL(Battle_PartyStartCharacterAnim),
+    GUEST_CELL(Battle_PartyStartCharacterAnim), GUEST_CELL(Battle_PartyStartCharacterAnim),
+    GUEST_CELL(Battle_PartyStartCharacterAnim), GUEST_CELL(Battle_PartyStartCharacterAnim),
+    GUEST_CELL(Battle_PartyStartCharacterAnim), GUEST_CELL(Battle_PartyStartCharacterAnim),
+    GUEST_CELL(Battle_PartyStartCharacterAnim),
 };
 
 /* 0x801EB188 */
 /* D_801EB188 */
-Callback g_BattlePartyDragonFormCharacterHandlers[1] = {
-    Battle_PartyRunDragonFormStep,
+GuestCallback g_BattlePartyDragonFormCharacterHandlers[1] = {
+    GUEST_CELL(Battle_PartyRunDragonFormStep),
 };
 
 /* 0x801EB18C */
@@ -401,62 +416,63 @@ u8 s_BattleCharacterSprites[0x28] = {
 
 /* 0x801EB1B4 */
 /* D_801EB1B4 */
-Callback g_BattleTaskStepHandlers[2] = {
-    Battle_PartyPlayStrikeSEAfterAnim,
-    Battle_PartyEndStrike,
+GuestCallback g_BattleTaskStepHandlers[2] = {
+    GUEST_CELL(Battle_PartyPlayStrikeSEAfterAnim),
+    GUEST_CELL(Battle_PartyEndStrike),
 };
 
 /* 0x801EB1BC */
 /* D_801EB1BC */
-Callback g_BattlePartyHitStepHandlers[6] = {
-    func_801DFC20,         Battle_PartyRunDamage,   func_801DFC20,
-    Battle_PartyRunRecoil, Battle_PartyRunKnockout, Battle_PartyRunHPChange,
+GuestCallback g_BattlePartyHitStepHandlers[6] = {
+    GUEST_CELL(func_801DFC20),         GUEST_CELL(Battle_PartyRunDamage),   GUEST_CELL(func_801DFC20),
+    GUEST_CELL(Battle_PartyRunRecoil), GUEST_CELL(Battle_PartyRunKnockout), GUEST_CELL(Battle_PartyRunHPChange),
 };
 
 /* 0x801EB1D4 */
 /* D_801EB1D4 */
-Callback g_BattlePartyDamageStepHandlers[3] = {
-    Battle_PartyDamageStart,
-    Battle_PartyWaitHitAnim,
-    Battle_PartyDamageEnd,
+GuestCallback g_BattlePartyDamageStepHandlers[3] = {
+    GUEST_CELL(Battle_PartyDamageStart),
+    GUEST_CELL(Battle_PartyWaitHitAnim),
+    GUEST_CELL(Battle_PartyDamageEnd),
 };
 
 /* 0x801EB1E0 */
 /* D_801EB1E0 */
-Callback g_BattlePartyRecoilStepHandlers[5] = {
-    Battle_PartyRecoilStart,    Battle_PartyRecoilSlide, Battle_PartyRecoilApply,
-    Battle_PartyRecoilWaitAnim, Battle_PartyDamageEnd,
+GuestCallback g_BattlePartyRecoilStepHandlers[5] = {
+    GUEST_CELL(Battle_PartyRecoilStart),    GUEST_CELL(Battle_PartyRecoilSlide), GUEST_CELL(Battle_PartyRecoilApply),
+    GUEST_CELL(Battle_PartyRecoilWaitAnim), GUEST_CELL(Battle_PartyDamageEnd),
 };
 
 /* 0x801EB1F4 */
 /* D_801EB1F4 */
-Callback g_BattlePartyKnockoutStepHandlers[7] = {
-    Battle_PartyKnockoutStart,     Battle_PartySurviveWithOneHP, Battle_PartyEnterMode3,
-    Battle_PartyKnockoutBreakGear, Battle_PartyRunKnockoutPhase, Battle_PartyKnockoutBreakGear,
-    Battle_PartyKnockoutBreakGear,
+GuestCallback g_BattlePartyKnockoutStepHandlers[7] = {
+    GUEST_CELL(Battle_PartyKnockoutStart),     GUEST_CELL(Battle_PartySurviveWithOneHP),
+    GUEST_CELL(Battle_PartyEnterMode3),        GUEST_CELL(Battle_PartyKnockoutBreakGear),
+    GUEST_CELL(Battle_PartyRunKnockoutPhase),  GUEST_CELL(Battle_PartyKnockoutBreakGear),
+    GUEST_CELL(Battle_PartyKnockoutBreakGear),
 };
 
 /* 0x801EB210 */
 /* D_801EB210 */
-Callback g_BattlePartyKnockoutPhaseHandlers[2] = {
-    Battle_PartyKnockoutFormEnd,
-    Battle_PartyKnockoutRelease,
+GuestCallback g_BattlePartyKnockoutPhaseHandlers[2] = {
+    GUEST_CELL(Battle_PartyKnockoutFormEnd),
+    GUEST_CELL(Battle_PartyKnockoutRelease),
 };
 
 /* 0x801EB218 */
 /* D_801EB218 */
-Callback g_BattlePartyHPChangeStepHandlers[3] = {
-    Battle_PartyApplyHPChange,
-    Battle_PartyWaitHitAnim,
-    Battle_PartyEndHPChange,
+GuestCallback g_BattlePartyHPChangeStepHandlers[3] = {
+    GUEST_CELL(Battle_PartyApplyHPChange),
+    GUEST_CELL(Battle_PartyWaitHitAnim),
+    GUEST_CELL(Battle_PartyEndHPChange),
 };
 
 /* 0x801EB224 */
 /* D_801EB224 */
-Callback g_BattlePartyCastStepHandlers[3] = {
-    Battle_PartyStartCast,
-    Battle_PartyPlayCastSE,
-    Battle_PartyAdvanceMode,
+GuestCallback g_BattlePartyCastStepHandlers[3] = {
+    GUEST_CELL(Battle_PartyStartCast),
+    GUEST_CELL(Battle_PartyPlayCastSE),
+    GUEST_CELL(Battle_PartyAdvanceMode),
 };
 
 /* 0x801EB230 */
@@ -469,31 +485,32 @@ u8 g_BattleCharacterStepIds[0x28] = {
 
 /* 0x801EB258 */
 /* D_801EB258 */
-Callback g_BattlePartyActionStepHandlers[5] = {
-    Battle_PartyWaitAnimNextStep, Battle_PartyPayCommandAP, Battle_PartyDoNothing_801E1ADC,
-    Battle_PartyStepAnim,         Battle_PartySetBlocked,
+GuestCallback g_BattlePartyActionStepHandlers[5] = {
+    GUEST_CELL(Battle_PartyWaitAnimNextStep),   GUEST_CELL(Battle_PartyPayCommandAP),
+    GUEST_CELL(Battle_PartyDoNothing_801E1ADC), GUEST_CELL(Battle_PartyStepAnim),
+    GUEST_CELL(Battle_PartySetBlocked),
 };
 
 /* 0x801EB26C */
 /* D_801EB26C */
-Callback g_BattlePartyMode10StepHandlers[2] = {
-    func_801E1BA8,
-    Battle_PartyEnterMode2,
+GuestCallback g_BattlePartyMode10StepHandlers[2] = {
+    GUEST_CELL(func_801E1BA8),
+    GUEST_CELL(Battle_PartyEnterMode2),
 };
 
 /* 0x801EB274 */
 /* D_801EB274 */
-Callback g_BattlePartyItemStepHandlers[2] = {
-    Battle_PartyStartItemAnim,
-    Battle_PartyEnterAction,
+GuestCallback g_BattlePartyItemStepHandlers[2] = {
+    GUEST_CELL(Battle_PartyStartItemAnim),
+    GUEST_CELL(Battle_PartyEnterAction),
 };
 
 /* 0x801EB27C */
 /* D_801EB27C */
-Callback g_BattlePartyDragonFormStepHandlers[3] = {
-    Battle_PartyStartFormEffect,
-    Battle_PartyPlayStrikeSE,
-    Battle_PartyEndFormEffect,
+GuestCallback g_BattlePartyDragonFormStepHandlers[3] = {
+    GUEST_CELL(Battle_PartyStartFormEffect),
+    GUEST_CELL(Battle_PartyPlayStrikeSE),
+    GUEST_CELL(Battle_PartyEndFormEffect),
 };
 
 /* 0x801EB288 */
@@ -503,75 +520,75 @@ u8 g_BattleDesertScript[12] = {
 
 /* 0x801EB294 */
 /* D_801EB294 */
-Callback g_BattleUpdateEnemiesHandlers[1] = {
-    Battle_DispatchEnemyMode,
+GuestCallback g_BattleUpdateEnemiesHandlers[1] = {
+    GUEST_CELL(Battle_DispatchEnemyMode),
 };
 
 /* 0x801EB298 */
-Callback D_801EB298[63] = {
+GuestCallback D_801EB298[63] = {
     0,
-    func_800C1804,
-    func_800C1AA8,
-    func_800C1860,
-    func_800C1820,
-    func_800C190C,
-    func_800C1820,
-    func_800C1B40,
-    func_800C1804,
-    func_800C1CD8,
-    func_800C1DC4,
-    func_800C1EB0,
-    func_800C1804,
-    func_800C181C,
-    func_800C1A34,
-    func_800C1804,
-    func_800C1804,
-    func_800C1CC4,
-    func_800C1804,
-    func_800C19B4,
-    func_800C19BC,
-    func_800C184C,
-    func_800C19E8,
-    func_800C1B84,
-    func_800C181C,
-    func_800C19E4,
-    func_800C1CD8,
-    func_800C1804,
-    func_800C1804,
-    func_800C1804,
-    func_800C1850,
-    func_800C1B6C,
-    func_800C1D88,
-    func_800C1804,
-    func_800C1804,
-    func_800C1804,
-    func_800C18F0,
-    func_800C1804,
-    func_800C1804,
-    func_800C1804,
-    func_800C181C,
-    func_800C181C,
-    func_800C1950,
-    func_800C1810,
-    func_800C1804,
-    func_800C1804,
-    func_800C1C58,
-    func_800C1804,
-    func_800C1DB0,
-    func_800C1804,
-    func_800C1C98,
-    func_800C193C,
-    func_800C1804,
-    func_800C18F0,
-    func_800C1A54,
-    func_800C18F0,
-    func_800C18FC,
-    func_800C1810,
-    func_800C1814,
-    func_800C1810,
-    func_800C18FC,
-    func_800C1838,
-    func_800C1864,
+    GUEST_CELL(func_800C1804),
+    GUEST_CELL(func_800C1AA8),
+    GUEST_CELL(func_800C1860),
+    GUEST_CELL(func_800C1820),
+    GUEST_CELL(func_800C190C),
+    GUEST_CELL(func_800C1820),
+    GUEST_CELL(func_800C1B40),
+    GUEST_CELL(func_800C1804),
+    GUEST_CELL(func_800C1CD8),
+    GUEST_CELL(func_800C1DC4),
+    GUEST_CELL(func_800C1EB0),
+    GUEST_CELL(func_800C1804),
+    GUEST_CELL(func_800C181C),
+    GUEST_CELL(func_800C1A34),
+    GUEST_CELL(func_800C1804),
+    GUEST_CELL(func_800C1804),
+    GUEST_CELL(func_800C1CC4),
+    GUEST_CELL(func_800C1804),
+    GUEST_CELL(func_800C19B4),
+    GUEST_CELL(func_800C19BC),
+    GUEST_CELL(func_800C184C),
+    GUEST_CELL(func_800C19E8),
+    GUEST_CELL(func_800C1B84),
+    GUEST_CELL(func_800C181C),
+    GUEST_CELL(func_800C19E4),
+    GUEST_CELL(func_800C1CD8),
+    GUEST_CELL(func_800C1804),
+    GUEST_CELL(func_800C1804),
+    GUEST_CELL(func_800C1804),
+    GUEST_CELL(func_800C1850),
+    GUEST_CELL(func_800C1B6C),
+    GUEST_CELL(func_800C1D88),
+    GUEST_CELL(func_800C1804),
+    GUEST_CELL(func_800C1804),
+    GUEST_CELL(func_800C1804),
+    GUEST_CELL(func_800C18F0),
+    GUEST_CELL(func_800C1804),
+    GUEST_CELL(func_800C1804),
+    GUEST_CELL(func_800C1804),
+    GUEST_CELL(func_800C181C),
+    GUEST_CELL(func_800C181C),
+    GUEST_CELL(func_800C1950),
+    GUEST_CELL(func_800C1810),
+    GUEST_CELL(func_800C1804),
+    GUEST_CELL(func_800C1804),
+    GUEST_CELL(func_800C1C58),
+    GUEST_CELL(func_800C1804),
+    GUEST_CELL(func_800C1DB0),
+    GUEST_CELL(func_800C1804),
+    GUEST_CELL(func_800C1C98),
+    GUEST_CELL(func_800C193C),
+    GUEST_CELL(func_800C1804),
+    GUEST_CELL(func_800C18F0),
+    GUEST_CELL(func_800C1A54),
+    GUEST_CELL(func_800C18F0),
+    GUEST_CELL(func_800C18FC),
+    GUEST_CELL(func_800C1810),
+    GUEST_CELL(func_800C1814),
+    GUEST_CELL(func_800C1810),
+    GUEST_CELL(func_800C18FC),
+    GUEST_CELL(func_800C1838),
+    GUEST_CELL(func_800C1864),
 };
 
 /* 0x801EB394 */
@@ -595,10 +612,13 @@ u8 s_BattleFullPartyTargetWeights[6][3] = {
 
 /* 0x801EB3B0 */
 /* D_801EB3B0 */
-Callback g_BattleEnemyModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {
-    Battle_EnemyModeInit,        Battle_EnemyRunEntrance,   Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
-    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
-    Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     func_801E5288,
+GuestCallback g_BattleEnemyModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {
+    GUEST_CELL(Battle_EnemyModeInit),        GUEST_CELL(Battle_EnemyRunEntrance),
+    GUEST_CELL(Battle_EnemyRequestStance),   GUEST_CELL(Battle_EnemyUpdateIdle),
+    GUEST_CELL(Battle_EnemyModeStartAction), GUEST_CELL(Battle_EnemyUpdateStrike),
+    GUEST_CELL(Battle_EnemyUpdateHit),       GUEST_CELL(Battle_EnemyUpdateCast),
+    GUEST_CELL(Battle_EnemyUpdateAction),    GUEST_CELL(Battle_EnemyRunEscapeStep),
+    GUEST_CELL(Battle_EnemyDoNothing),       GUEST_CELL(func_801E5288),
 };
 
 /* 0x801EB3E0 */
@@ -606,100 +626,100 @@ static u8 s_gap_801EB3E0[4] = {0};
 
 /* 0x801EB3E4 */
 /* D_801EB3E4 */
-Callback g_BattleEnemyEntranceStepHandlers[2] = {
-    Battle_EnemyRunAppear,
-    Battle_EnemyRunEntryStep,
+GuestCallback g_BattleEnemyEntranceStepHandlers[2] = {
+    GUEST_CELL(Battle_EnemyRunAppear),
+    GUEST_CELL(Battle_EnemyRunEntryStep),
 };
 
 /* 0x801EB3EC */
 /* D_801EB3EC */
-Callback g_BattleEnemyAppearStepHandlers[2] = {
-    Battle_EnemyStartAppear,
-    Battle_EnemyGrowIn,
+GuestCallback g_BattleEnemyAppearStepHandlers[2] = {
+    GUEST_CELL(Battle_EnemyStartAppear),
+    GUEST_CELL(Battle_EnemyGrowIn),
 };
 
 /* 0x801EB3F4 */
 /* D_801EB3F4 */
-Callback g_BattleEnemyEntryMoveStepHandlers[2] = {
-    Battle_EnemyStartEntryMove,
-    Battle_EnemyRunEntryMove,
+GuestCallback g_BattleEnemyEntryMoveStepHandlers[2] = {
+    GUEST_CELL(Battle_EnemyStartEntryMove),
+    GUEST_CELL(Battle_EnemyRunEntryMove),
 };
 
 /* 0x801EB3FC */
 /* D_801EB3FC */
-Callback g_BattleEnemyMode3StepHandlers[2] = {
-    Battle_EnemyStartTargetFlash,
-    Battle_EnemyRunTargetFlash,
+GuestCallback g_BattleEnemyMode3StepHandlers[2] = {
+    GUEST_CELL(Battle_EnemyStartTargetFlash),
+    GUEST_CELL(Battle_EnemyRunTargetFlash),
 };
 
 /* 0x801EB404 */
 /* D_801EB404 */
-Callback g_BattleEnemyStrikeStepHandlers[2] = {
-    Battle_EnemyPlayStrikeSEAfterAnim,
-    Battle_EnemyEndStrike,
+GuestCallback g_BattleEnemyStrikeStepHandlers[2] = {
+    GUEST_CELL(Battle_EnemyPlayStrikeSEAfterAnim),
+    GUEST_CELL(Battle_EnemyEndStrike),
 };
 
 /* 0x801EB40C */
 /* D_801EB40C */
-Callback g_BattleEnemyHitStepHandlers[6] = {
-    Battle_EnemyEnterStep1,   Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1,
-    Battle_EnemyUpdateRecoil, Battle_EnemyRunDefeat,    Battle_EnemyRunHPChange,
+GuestCallback g_BattleEnemyHitStepHandlers[6] = {
+    GUEST_CELL(Battle_EnemyEnterStep1),   GUEST_CELL(Battle_EnemyUpdateDamage), GUEST_CELL(Battle_EnemyEnterStep1),
+    GUEST_CELL(Battle_EnemyUpdateRecoil), GUEST_CELL(Battle_EnemyRunDefeat),    GUEST_CELL(Battle_EnemyRunHPChange),
 };
 
 /* 0x801EB424 */
 /* D_801EB424 */
-Callback g_BattleEnemyDamageStepHandlers[3] = {
-    Battle_EnemyDamageStart,
-    Battle_EnemyNextSubStepAfterAnim,
-    Battle_EnemyDamageEnd,
+GuestCallback g_BattleEnemyDamageStepHandlers[3] = {
+    GUEST_CELL(Battle_EnemyDamageStart),
+    GUEST_CELL(Battle_EnemyNextSubStepAfterAnim),
+    GUEST_CELL(Battle_EnemyDamageEnd),
 };
 
 /* 0x801EB430 */
 /* D_801EB430 */
-Callback g_BattleEnemyRecoilStepHandlers[5] = {
-    Battle_EnemyRecoilStart,    Battle_EnemyRecoilSlide, Battle_EnemyRecoilApply,
-    Battle_EnemyRecoilWaitAnim, Battle_EnemyDamageEnd,
+GuestCallback g_BattleEnemyRecoilStepHandlers[5] = {
+    GUEST_CELL(Battle_EnemyRecoilStart),    GUEST_CELL(Battle_EnemyRecoilSlide), GUEST_CELL(Battle_EnemyRecoilApply),
+    GUEST_CELL(Battle_EnemyRecoilWaitAnim), GUEST_CELL(Battle_EnemyDamageEnd),
 };
 
 /* 0x801EB444 */
 /* D_801EB444 */
-Callback g_BattleEnemyDefeatStepHandlers[4] = {
-    Battle_EnemyStartDefeatEffect,
-    Battle_EnemyGrowDefeat,
-    Battle_EnemyFlashDefeat,
-    Battle_EnemyShrinkDefeat,
+GuestCallback g_BattleEnemyDefeatStepHandlers[4] = {
+    GUEST_CELL(Battle_EnemyStartDefeatEffect),
+    GUEST_CELL(Battle_EnemyGrowDefeat),
+    GUEST_CELL(Battle_EnemyFlashDefeat),
+    GUEST_CELL(Battle_EnemyShrinkDefeat),
 };
 
 /* 0x801EB454 */
 /* D_801EB454 */
-Callback g_BattleEnemyHPChangeStepHandlers[3] = {
-    Battle_EnemyApplyHPChange,
-    Battle_EnemyNextSubStepAfterAnim,
-    Battle_EnemyEndHPChange,
+GuestCallback g_BattleEnemyHPChangeStepHandlers[3] = {
+    GUEST_CELL(Battle_EnemyApplyHPChange),
+    GUEST_CELL(Battle_EnemyNextSubStepAfterAnim),
+    GUEST_CELL(Battle_EnemyEndHPChange),
 };
 
 /* 0x801EB460 */
 /* D_801EB460 */
-Callback g_BattleEnemyCastStepHandlers[3] = {
-    Battle_EnemyStartCast,
-    Battle_EnemyPlayCastSE,
-    Battle_EnemyAdvanceMode,
+GuestCallback g_BattleEnemyCastStepHandlers[3] = {
+    GUEST_CELL(Battle_EnemyStartCast),
+    GUEST_CELL(Battle_EnemyPlayCastSE),
+    GUEST_CELL(Battle_EnemyAdvanceMode),
 };
 
 /* 0x801EB46C */
 /* D_801EB46C */
-Callback g_BattleEnemyActionStepHandlers[3] = {
-    Battle_EnemyWaitAnimNextStep,
-    Battle_EnemyPayCommandAP,
-    func_801E4ECC,
+GuestCallback g_BattleEnemyActionStepHandlers[3] = {
+    GUEST_CELL(Battle_EnemyWaitAnimNextStep),
+    GUEST_CELL(Battle_EnemyPayCommandAP),
+    GUEST_CELL(func_801E4ECC),
 };
 
 /* 0x801EB478 */
 /* D_801EB478 */
-Callback g_BattleEnemyEscapeStepHandlers[3] = {
-    Battle_EnemyStartEscape,
-    func_801E50C0,
-    Battle_EnemyEndEscape,
+GuestCallback g_BattleEnemyEscapeStepHandlers[3] = {
+    GUEST_CELL(Battle_EnemyStartEscape),
+    GUEST_CELL(func_801E50C0),
+    GUEST_CELL(Battle_EnemyEndEscape),
 };
 
 /* 0x801EB484 */

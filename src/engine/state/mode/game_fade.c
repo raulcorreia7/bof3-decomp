@@ -3,7 +3,7 @@
 
 /* func_801A3594 */
 MATCH void Game_FadeDispatchWhite(void) {
-    g_GameFadeWhiteStepHandlers[SELF(Actor)->vars[1]]();
+    CALL_GUEST(g_GameFadeWhiteStepHandlers[SELF(Actor)->vars[1]])();
 }
 
 /* func_801A35D8 */
@@ -41,7 +41,7 @@ MATCH void Game_FadeWhiteUpdate(void) {
 
 /* func_801A37D4 */
 MATCH void Game_FadeDispatchBlack(void) {
-    g_GameFadeBlackStepHandlers[SELF(Actor)->vars[1]]();
+    CALL_GUEST(g_GameFadeBlackStepHandlers[SELF(Actor)->vars[1]])();
 }
 
 /* func_801A3818 */

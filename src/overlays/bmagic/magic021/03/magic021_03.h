@@ -6,9 +6,9 @@
 #include "overlays/bmagic/bmagic.h"
 
 /* D_801EFE08 */
-extern Callback     g_BMagicBonebreakMoteHandlers[];
+extern GuestCallback g_BMagicBonebreakMoteHandlers[];
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
-extern BattleEffect D_801EFE14[];
+extern BattleEffect  D_801EFE14[];
 #define BMAGIC_EFFECT_SLOTS D_801EFE14
 #define BMAGIC_EFFECT_COUNT 64
 

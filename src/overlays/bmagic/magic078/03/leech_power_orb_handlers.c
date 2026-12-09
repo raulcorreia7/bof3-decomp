@@ -4,6 +4,6 @@
 s32 g_BMagicLeechPowerRingAngles[10] = {384, 1024, 1664, 2432, 3072, 3712, 384, 384, 1024, 1664};
 
 /* D_801F08C4 */
-Callback g_BMagicLeechPowerOrbStepHandlers[6] = {BMagic_LeechPowerWaitOwner, Effect_PlayCueAtTick,
-                                                 Effect_ApproachTarget,      Effect_PlayCueOnTimeout,
-                                                 BMagic_LeechPowerOrbMerge,  BMagic_LeechPowerOrbEnd};
+GuestCallback g_BMagicLeechPowerOrbStepHandlers[6] = {
+    GUEST_CELL(BMagic_LeechPowerWaitOwner), GUEST_CELL(Effect_PlayCueAtTick),      GUEST_CELL(Effect_ApproachTarget),
+    GUEST_CELL(Effect_PlayCueOnTimeout),    GUEST_CELL(BMagic_LeechPowerOrbMerge), GUEST_CELL(BMagic_LeechPowerOrbEnd)};

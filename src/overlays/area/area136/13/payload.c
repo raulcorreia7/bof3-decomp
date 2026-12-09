@@ -360,21 +360,21 @@ AreaDefRow g_AreaDefRows[1] = {
 
 u8 g_AreaRoutePoints[20] = {192, 255, 96, 0, 223, 255, 96, 0, 96, 0, 223, 255, 0, 0, 160, 255, 223, 255, 0, 0};
 
-Callback g_AreaSteps[15] = {Area_AnswerStartEvent_801F2C3C,
-                            Area_AnswerStartEvent,
-                            Area_AnswerPickMessageScript,
-                            Area_AnswerPickMessageScript_801F2D2C,
-                            Area_ActorWalkWhileWithinLimit,
-                            Area_BoostCounterSetCellCode51,
-                            Area_SpawnMember1Effect2,
-                            Area_SpawnMember2Effect2,
-                            Area_SpawnMember1Effect1,
-                            Area_BoostCounterSetCellCode10,
-                            func_801F3018,
-                            Area_SpawnMember1Effect3,
-                            Area_SpawnLeaderEffect1,
-                            Area_SubCameraOffsetY2,
-                            Area_AddCameraOffsetY2};
+GuestCallback g_AreaSteps[15] = {GUEST_CELL(Area_AnswerStartEvent_801F2C3C),
+                                 GUEST_CELL(Area_AnswerStartEvent),
+                                 GUEST_CELL(Area_AnswerPickMessageScript),
+                                 GUEST_CELL(Area_AnswerPickMessageScript_801F2D2C),
+                                 GUEST_CELL(Area_ActorWalkWhileWithinLimit),
+                                 GUEST_CELL(Area_BoostCounterSetCellCode51),
+                                 GUEST_CELL(Area_SpawnMember1Effect2),
+                                 GUEST_CELL(Area_SpawnMember2Effect2),
+                                 GUEST_CELL(Area_SpawnMember1Effect1),
+                                 GUEST_CELL(Area_BoostCounterSetCellCode10),
+                                 GUEST_CELL(func_801F3018),
+                                 GUEST_CELL(Area_SpawnMember1Effect3),
+                                 GUEST_CELL(Area_SpawnLeaderEffect1),
+                                 GUEST_CELL(Area_SubCameraOffsetY2),
+                                 GUEST_CELL(Area_AddCameraOffsetY2)};
 
 u8 g_AreaCameraScript0[12] = {250, 4, 14, 2, 0, 227, 6, 160, 10, 239, 0, 0};
 

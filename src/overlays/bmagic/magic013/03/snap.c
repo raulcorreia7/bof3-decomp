@@ -6,7 +6,7 @@ typedef struct BMagicSnapStepHandlers {
 } BMagicSnapStepHandlers;
 
 static const BMagicSnapStepHandlers s_BMagicSnapStepHandlers;
-static Callback                     s_BMagicSnapWaveStepHandlers[];
+static GuestCallback                s_BMagicSnapWaveStepHandlers[];
 
 static void BMagic_SnapSlotUpdate(void);
 /* func_801EF4F0 */
@@ -88,7 +88,7 @@ MATCH static void BMagic_SnapBuff(void) {
 
 /* func_801EF014 */
 MATCH static void BMagic_SnapWaveUpdate(void) {
-    SYS_DISPATCH_BYTE(s_BMagicSnapWaveStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(s_BMagicSnapWaveStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         BMagic_SnapUpperMatrix();
         BMagic_SnapWaveDrawRingA();
@@ -280,16 +280,16 @@ MATCH static void BMagic_SnapWaveDrawRingB(void) {
     MAGIC013_DRAW_WAVE_BAND(80);
 }
 
-static Callback s_BMagicSnapSlotModeHandlers[];
+static GuestCallback s_BMagicSnapSlotModeHandlers[];
 
 /* func_801EFDB4 */
 MATCH static void BMagic_SnapSlotUpdate(void) {
-    SYS_DISPATCH_TASK(s_BMagicSnapSlotModeHandlers, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(s_BMagicSnapSlotModeHandlers, mode, g_Self);
 }
 
 /* func_801EFDF8 */
 MATCH static void BMagic_SnapSparkUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicSnapSparkStepHandlers, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(g_BMagicSnapSparkStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->arg.count != 0) {
         BMagic_SnapSparkMatrix();
         BMagic_SnapSparkDraw();
@@ -385,14 +385,15 @@ static const BMagicSnapStepHandlers s_BMagicSnapStepHandlers = {
 };
 
 /* D_801F03BC */
-Callback g_BMagicEffectModeHandlers[1] = {BMagic_SnapWaveUpdate};
+GuestCallback g_BMagicEffectModeHandlers[1] = {GUEST_CELL(BMagic_SnapWaveUpdate)};
 
 /* D_801F03C0 */
-static Callback s_BMagicSnapWaveStepHandlers[5] = {BMagic_SnapWaveStart, Effect_CountUpWorkByteAndStep,
-                                                   BMagic_SnapWaveBurst, BMagic_SnapWaveSwing, BMagic_SnapWaveEnd};
+static GuestCallback s_BMagicSnapWaveStepHandlers[5] = {
+    GUEST_CELL(BMagic_SnapWaveStart), GUEST_CELL(Effect_CountUpWorkByteAndStep), GUEST_CELL(BMagic_SnapWaveBurst),
+    GUEST_CELL(BMagic_SnapWaveSwing), GUEST_CELL(BMagic_SnapWaveEnd)};
 
 /* D_801F03D4 */
 u8 g_BMagicSnapWaveAngles[4] = {16, 8, 0, 24};
 
 /* D_801F03D8 */
-static Callback s_BMagicSnapSlotModeHandlers[1] = {BMagic_SnapSparkUpdate};
+static GuestCallback s_BMagicSnapSlotModeHandlers[1] = {GUEST_CELL(BMagic_SnapSparkUpdate)};

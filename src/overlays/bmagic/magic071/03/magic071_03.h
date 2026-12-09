@@ -9,7 +9,7 @@
 #include "overlays/bmagic/shared/sparkle.h"
 
 /* D_801F01B0 */
-extern Callback g_BMagicSparkleRecordModeHandlers[];
+extern GuestCallback g_BMagicSparkleRecordModeHandlers[];
 
 void BMagic_SparkleInit(void);
 void Effect_ReplacePaletteFade(void);

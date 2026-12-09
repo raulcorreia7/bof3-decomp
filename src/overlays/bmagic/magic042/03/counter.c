@@ -217,4 +217,4 @@ static const BMagicCounterFlareStepHandlers s_BMagicCounterFlareStepHandlers = {
 };
 
 /* D_801EFB70 */
-Callback g_BMagicEffectModeHandlers[1] = {BMagic_CounterFlareUpdate};
+GuestCallback g_BMagicEffectModeHandlers[1] = {GUEST_CELL(BMagic_CounterFlareUpdate)};

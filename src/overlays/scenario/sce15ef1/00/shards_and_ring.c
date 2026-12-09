@@ -216,7 +216,7 @@ MATCH void Scene_SwapWords(s32* first, s32* second) {
 
 /* func_801D2170 */
 MATCH static void Scene_Scenario15DissolveUpdate(void) {
-    SYS_DISPATCH_TASK(g_Scenario15DissolveModes, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_Scenario15DissolveModes, mode, g_Self);
 }
 
 /* Spawn an actor from the current one's record, start its script when it is drawn, and advance the mode. */
@@ -392,7 +392,7 @@ MATCH void Scene_ClearActor(void) {
 
 /* func_801D2B64 */
 MATCH static void Scene_Scenario15RingUpdate(void) {
-    SYS_DISPATCH_TASK(g_Scenario15RingModes, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_Scenario15RingModes, mode, g_Self);
 }
 
 /* func_801D2BA8 */
@@ -481,7 +481,7 @@ MATCH void Scene_Scenario15RingShrink(void) {
 
 /* func_801D2DEC */
 MATCH static void Scene_Scenario15ReformUpdate(void) {
-    SYS_DISPATCH_TASK(g_Scenario15ReformModes, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_Scenario15ReformModes, mode, g_Self);
 }
 
 /* At script value 0x29 spawn an actor from the current one's record and run its script, then advance the mode. */

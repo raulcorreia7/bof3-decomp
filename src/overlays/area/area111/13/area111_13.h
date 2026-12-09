@@ -7,16 +7,16 @@
 #include "overlays/area/worlds/world02.h"
 
 /* The facing step bytes the cell walk advances by: x and y, one byte per facing. */
-extern s8       D_80181B00[][2];
+extern s8            D_80181B00[][2];
 /* D_801F4890 */
-extern Callback g_AreaModeHandlers[];
+extern GuestCallback g_AreaModeHandlers[];
 /* D_801F489C */
-extern Callback g_AreaRelayPlatformSlideStepHandlers[];
+extern GuestCallback g_AreaRelayPlatformSlideStepHandlers[];
 /* One byte per cell of the 7x7 cell grid, read by Area_RelayPlatformInit. */
-extern u8       D_801F5BC8[7][7];
-extern u8       D_801F5BFC[][4];
+extern u8            D_801F5BC8[7][7];
+extern u8            D_801F5BFC[][4];
 /* The cell grid's nibble table: four bytes per row, one nibble per cell. */
-extern u8       D_801F5C18[][4];
+extern u8            D_801F5C18[][4];
 /* g_SceneEventStep read unsigned: func_801F3EE8 switches on a byte load. */
 FAKE_ALIAS_DECL(u8 g_SceneEventStep_u8[]);
 

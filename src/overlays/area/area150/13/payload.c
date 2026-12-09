@@ -154,7 +154,8 @@ u8* g_AreaScripts14[25] = {
     g_AreaScript14_15, g_AreaScript14_16, g_AreaScript14_17, g_AreaScript14_18, g_AreaScript14_19,
     g_AreaScript14_20, g_AreaScript14_21, g_AreaScript14_22, g_AreaScript14_23, g_AreaScript14_24};
 
-Callback g_AreaSteps[3] = {func_801F2C38, UI_MessageAnswerSetFromAnswerMessages, Area_AnswerPickStep};
+GuestCallback g_AreaSteps[3] = {GUEST_CELL(func_801F2C38), GUEST_CELL(UI_MessageAnswerSetFromAnswerMessages),
+                                GUEST_CELL(Area_AnswerPickStep)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,

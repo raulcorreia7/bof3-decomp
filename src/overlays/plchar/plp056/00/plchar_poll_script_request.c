@@ -8,7 +8,7 @@
 
 /* func_801CF338 */
 MATCH void PlChar_UpdateLinkSlotMode(void) {
-    SYS_DISPATCH_TASK(g_PlCharLinkSlotStepHandlers, step, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_PlCharLinkSlotStepHandlers, step, g_Self);
 }
 
 /* func_801CF37C */
@@ -21,7 +21,7 @@ MATCH void PlChar_StartFreeFacing(void) {
 
 /* func_801CF728 */
 MATCH void PlChar_UpdatePecoRouteMode(void) {
-    SYS_DISPATCH_TASK(g_PlCharPecoRouteStepHandlers, step, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_PlCharPecoRouteStepHandlers, step, g_Self);
 }
 
 #include "overlays/plchar/shared/PlChar_StartTurnPeco.inc.c"

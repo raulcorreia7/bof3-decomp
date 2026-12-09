@@ -7,7 +7,7 @@
 #include "overlays/scenario/scenario.h"
 
 /* D_801F6D6C */
-extern Callback g_SceneFrameHandlers[];
+extern GuestCallback g_SceneFrameHandlers[];
 
 /* D_801F6D7C */
 
@@ -27,8 +27,8 @@ void Scene_ModeIdle_801F6D50(void);
 extern ScenarioHandlers g_Scenario18Handlers;
 
 /* D_801F6D80 */
-extern Callback g_Scenario18RunHandlers[];
+extern GuestCallback g_Scenario18RunHandlers[];
 /* D_801F6D84 */
-extern Callback g_Scenario18DispatchHandlers[];
+extern GuestCallback g_Scenario18DispatchHandlers[];
 
 #endif

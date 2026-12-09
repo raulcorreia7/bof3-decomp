@@ -4,5 +4,5 @@
 /* Runs the location guide of the world map region the leader stands in. */
 /* func_801A839C */
 MATCH void WorldMap_UpdateLocationGuide(void) {
-    g_WorldMapGuides[WorldMap_FindRegion() & BYTE_MASK]();
+    CALL_GUEST(g_WorldMapGuides[WorldMap_FindRegion() & BYTE_MASK])();
 }

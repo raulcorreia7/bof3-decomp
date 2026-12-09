@@ -455,7 +455,7 @@ MATCH void func_801D8188(void) {
 
 /* func_801D8354 */
 MATCH void Menu_UpdateSkillsSubStep(void) {
-    SYS_DISPATCH_BYTE(g_MenuSkillsSubStepHandlers, g_MenuStep.state);
+    SYS_DISPATCH_BYTE_CELL(g_MenuSkillsSubStepHandlers, g_MenuStep.state);
 }
 
 MATCH void func_801D8390(void) {
@@ -697,7 +697,7 @@ MATCH void func_801D8BA0(void) {
 
 /* func_801D8C8C */
 MATCH void Menu_UpdateStartSkillsListStep(void) {
-    SYS_DISPATCH_BYTE(g_MenuSkillsListStepHandlers, g_MenuStep.state);
+    SYS_DISPATCH_BYTE_CELL(g_MenuSkillsListStepHandlers, g_MenuStep.state);
 }
 
 /* func_801D8CC8 */
@@ -925,7 +925,7 @@ MATCH static u8* func_801D9274(const u8* name, u8 mode) {
 }
 
 MATCH static void func_801D9304(s32 step_index) {
-    g_MenuSkillsSortHandlers[step_index & BYTE_MASK]();
+    CALL_GUEST(g_MenuSkillsSortHandlers[step_index & BYTE_MASK])();
 }
 
 /* func_801D933C */

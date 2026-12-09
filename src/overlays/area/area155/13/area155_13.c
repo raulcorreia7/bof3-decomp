@@ -64,7 +64,7 @@ u8 g_AreaSetupChain0[16] = {249, 13, 241, 2, 1, 208, 0, 0, 8, 253, 208, 0, 0, 9,
 
 u8* g_AreaSetupLists[1] = {g_AreaSetupChain0};
 
-Callback g_AreaSteps[1] = {func_801F2C04};
+GuestCallback g_AreaSteps[1] = {GUEST_CELL(func_801F2C04)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

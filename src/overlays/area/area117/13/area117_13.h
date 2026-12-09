@@ -8,26 +8,26 @@
 
 /* The event-flag table the step checks. */
 FAKE_ALIAS_DECL(u8 D_80144ED0[]);
-extern Callback D_801F4624[];
-extern u8       D_801F463C[];
-extern u8       D_801F4640[];
-extern Callback D_801F4644[];
+extern GuestCallback D_801F4624[];
+extern u8            D_801F463C[];
+extern u8            D_801F4640[];
+extern GuestCallback D_801F4644[];
 /* The x/y byte pairs of the cell table indexed by the actor param. */
-extern u8       D_801F4658[];
-extern u8       D_801F4659[];
-extern u8       D_801F558C[];
+extern u8            D_801F4658[];
+extern u8            D_801F4659[];
+extern u8            D_801F558C[];
 /* The facing byte at +4 and the walk-flag byte at +5 of the record D_801F558C
  * indexes. */
-extern u8       D_801F5590[];
-extern u8       D_801F5591[];
+extern u8            D_801F5590[];
+extern u8            D_801F5591[];
 /* The party position in 16.16 fixed point. */
-extern u16      D_801F55D8[];
-extern u16      D_801F55E4[];
+extern u16           D_801F55D8[];
+extern u16           D_801F55E4[];
 /* The trigger cells the area entry step tests: x, y, facing and the flag it toggles. */
-extern u8       D_801F55F0[];
-extern u8       D_801F55F1[];
-extern u8       D_801F55F2[];
-extern u8       D_801F55F3[];
+extern u8            D_801F55F0[];
+extern u8            D_801F55F1[];
+extern u8            D_801F55F2[];
+extern u8            D_801F55F3[];
 
 s32 func_801F4534(s32 x, s32 y);
 

@@ -230,9 +230,9 @@ AreaDefRow g_AreaDefRows[1] = {
     {{0x5A, 0x00, 0x00, 0x80}, (PanelPiece*)D_801F4670}
 };
 
-Callback D_801F5488[1] ALIGNED(4) = {(Callback)Area_AnswerPickStep};
+GuestCallback D_801F5488[1] ALIGNED(4) = {GUEST_CELL(Area_AnswerPickStep)};
 /* D_801F548C */
-AreaLoad g_AreaLoad               = {
+AreaLoad      g_AreaLoad               = {
     D_801F4548 + 0x10, NULL, g_AreaDefRows, NULL, D_801F465C, NULL, NULL, NULL,
     D_801F4548 + 0x4,  NULL, NULL,          NULL, 0,          0,    0,    0,
     D_801F5488,        NULL, NULL,          NULL,

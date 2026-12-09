@@ -8,7 +8,7 @@ static void Area_DeisDrawRing(WorldPos* pos, s32 orange_radius, s32 black_radius
 
 /* func_801F2C04 */
 MATCH static void Area_DeisDissolveUpdate(void) {
-    SYS_DISPATCH_BYTE(g_AreaDeisDissolveModeHandlers, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(g_AreaDeisDissolveModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* Spawns the capture probe actor from the party member the task points at. */
@@ -184,7 +184,7 @@ MATCH static void Area_DeisDissolveTwinkle(void) {
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F34FC */
 MATCH static void Area_DeisRayUpdate(void) {
-    SYS_DISPATCH_BYTE(g_AreaDeisRayModeHandlers, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(g_AreaDeisRayModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F3540 */
@@ -255,7 +255,7 @@ MATCH static void Area_DeisRayBlast(void) {
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F37D0 */
 MATCH static void Area_DeisBurstUpdate(void) {
-    SYS_DISPATCH_BYTE(g_AreaDeisBurstModeHandlers, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(g_AreaDeisBurstModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F3814 */
@@ -370,7 +370,7 @@ MATCH static void Area_DeisBurstFade(void) {
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F3E20 */
 MATCH static void Area_DeisMoteUpdate(void) {
-    SYS_DISPATCH_BYTE(g_AreaDeisMoteModeHandlers, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(g_AreaDeisMoteModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F3E64 */
@@ -607,14 +607,17 @@ MATCH static void Area_DeisDrawRing(WorldPos* pos, s32 orange_radius, s32 black_
 }
 
 /* D_801F5F68 */
-Callback g_AreaDeisDissolveModeHandlers[5] = {func_801F2C48, Area_DeisDissolveCopyImage, Area_DeisDissolveScatter,
-                                              Area_DeisDissolveShuffle, Area_DeisDissolveTwinkle};
+GuestCallback g_AreaDeisDissolveModeHandlers[5] = {
+    GUEST_CELL(func_801F2C48), GUEST_CELL(Area_DeisDissolveCopyImage), GUEST_CELL(Area_DeisDissolveScatter),
+    GUEST_CELL(Area_DeisDissolveShuffle), GUEST_CELL(Area_DeisDissolveTwinkle)};
 /* D_801F5F7C */
-Callback g_AreaDeisRayModeHandlers[3]      = {Area_DeisRayStart, func_801F35B0, Area_DeisRayBlast};
+GuestCallback g_AreaDeisRayModeHandlers[3]   = {GUEST_CELL(Area_DeisRayStart), GUEST_CELL(func_801F35B0),
+                                                GUEST_CELL(Area_DeisRayBlast)};
 /* D_801F5F88 */
-Callback g_AreaDeisBurstModeHandlers[9]    = {Area_DeisBurstStart, Area_DeisBurstGrow,    Area_DeisGlowHold,
-                                              Area_DeisBurstRise,  Area_UpdateSpawn,      Area_DeisBurstLaunch,
-                                              Area_DeisBurstFly,   Area_DeisBurstFlyWait, Area_DeisBurstFade};
+GuestCallback g_AreaDeisBurstModeHandlers[9] = {
+    GUEST_CELL(Area_DeisBurstStart), GUEST_CELL(Area_DeisBurstGrow),    GUEST_CELL(Area_DeisGlowHold),
+    GUEST_CELL(Area_DeisBurstRise),  GUEST_CELL(Area_UpdateSpawn),      GUEST_CELL(Area_DeisBurstLaunch),
+    GUEST_CELL(Area_DeisBurstFly),   GUEST_CELL(Area_DeisBurstFlyWait), GUEST_CELL(Area_DeisBurstFade)};
 /* D_801F5FAC */
-Callback g_AreaDeisMoteModeHandlers[4]     = {Area_DeisMoteStart, Area_DeisMoteRise, Area_DeisMoteWall,
-                                              Area_DeisMoteWallFade};
+GuestCallback g_AreaDeisMoteModeHandlers[4] = {GUEST_CELL(Area_DeisMoteStart), GUEST_CELL(Area_DeisMoteRise),
+                                               GUEST_CELL(Area_DeisMoteWall), GUEST_CELL(Area_DeisMoteWallFade)};

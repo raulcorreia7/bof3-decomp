@@ -59,7 +59,7 @@ u8 g_AreaSetupStream[168] = {
 
 u8* g_AreaScripts[1] = {(u8*)g_AreaScripts};
 
-Callback g_AreaSteps[1] = {UI_MessageClearOnCancel};
+GuestCallback g_AreaSteps[1] = {GUEST_CELL(UI_MessageClearOnCancel)};
 
 /* D_801F4F80 */
 AreaLoad g_AreaLoad = {
@@ -110,25 +110,27 @@ u8 g_AreaManilloName[12] = "Manillo";
 
 /* Step handlers. */
 /* D_801F5100 */
-Callback g_AreaCellCodeStepHandlers[5] = {
-    func_801F3060, func_801F30EC, Area_WidenActor, Area_RequestRestartOnEntryChange, Area_ActorZoomOut,
+GuestCallback g_AreaCellCodeStepHandlers[5] = {
+    GUEST_CELL(func_801F3060),     GUEST_CELL(func_801F30EC),
+    GUEST_CELL(Area_WidenActor),   GUEST_CELL(Area_RequestRestartOnEntryChange),
+    GUEST_CELL(Area_ActorZoomOut),
 };
 
 /* D_801F5114 */
-Callback g_AreaScreenModeHandlers[2] = {
-    Area_ActorNextStep,
-    func_801F34A0,
+GuestCallback g_AreaScreenModeHandlers[2] = {
+    GUEST_CELL(Area_ActorNextStep),
+    GUEST_CELL(func_801F34A0),
 };
 
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/g_AreaStepHandlers.inc.c"
 
 /* D_801F512C */
-Callback g_AreaSubStepHandlers[4] = {
-    Area_SetScreenBottom,
-    func_801F3750,
-    func_801F3828,
-    func_801F3928,
+GuestCallback g_AreaSubStepHandlers[4] = {
+    GUEST_CELL(Area_SetScreenBottom),
+    GUEST_CELL(func_801F3750),
+    GUEST_CELL(func_801F3828),
+    GUEST_CELL(func_801F3928),
 };
 
 /* Sprite cells: w, h, u0, v0 per sprite id. */
@@ -174,9 +176,9 @@ u8 g_FlockScript[4][2] = {
 };
 
 /* D_801F51D0 */
-Callback g_AreaMode2ModeHandlers[2] = {
-    Area_InitMapMarker,
-    Area_StepStreamSetDrawMode,
+GuestCallback g_AreaMode2ModeHandlers[2] = {
+    GUEST_CELL(Area_InitMapMarker),
+    GUEST_CELL(Area_StepStreamSetDrawMode),
 };
 
 /* D_801F51D8 */

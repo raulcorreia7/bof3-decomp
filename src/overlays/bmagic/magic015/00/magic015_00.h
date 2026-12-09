@@ -43,7 +43,7 @@ extern BMagicChargeLeadStepHandlers  g_BMagicChargeLeadStepHandlers;
 /* D_801EEC54 */
 extern BMagicChargeTrailStepHandlers g_BMagicChargeTrailStepHandlers;
 /* D_801EEC68 */
-extern Callback                      g_BMagicChargeImageStepHandlers[];
+extern GuestCallback                 g_BMagicChargeImageStepHandlers[];
 /* Per-strength tint steps of the magic015 landing effect: the red step, then the green and blue step. */
 extern u8                            D_801F1640[][2];
 /* The battle/battle/15 sprite-cell routines, called with a battler or the effect work record. */
@@ -52,7 +52,7 @@ u32                                  Battle_CopyCellPalette(PartyMember* record)
 /* func_800AFAB8 */
 void                                 Battle_ClearCellPaletteEntry(PartyMember* record);
 /* D_801EEC84 */
-extern Callback                      g_BMagicFlyingKickImageStepHandlers[];
+extern GuestCallback                 g_BMagicFlyingKickImageStepHandlers[];
 
 /* Fades the tint down to -0x80, then once the effect battler's param is 1 and the fade is done, moves the effect onto that battler and advances. Needs a local `s8 tint`. */
 #define EFFECT_APPEAR_AT_BATTLER()                                                                   \

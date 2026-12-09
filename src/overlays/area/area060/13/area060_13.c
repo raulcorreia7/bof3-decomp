@@ -5,7 +5,7 @@ static void Area_ReservePrimBytes(u8 size);
 
 /* func_801F2C04 */
 MATCH static void Area_RunStep(void) {
-    SYS_DISPATCH_BYTE(D_801F3330, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE_CELL(D_801F3330, SELF(Actor)->header.step);
 }
 
 MATCH void func_801F2C48(void) {
@@ -135,7 +135,7 @@ MATCH static void func_801F3310(void) {
     g_GameFlags |= 0x2000;
 }
 
-Callback D_801F3330[2] = {func_801F2C48, func_801F2C90};
+GuestCallback D_801F3330[2] = {GUEST_CELL(func_801F2C48), GUEST_CELL(func_801F2C90)};
 
 u16 D_801F3338[6] = {0, 60, 160, 260, 320, 0};
 

@@ -1,8 +1,8 @@
 /* magic158: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic158_03.h"
 
-static void     BMagic_CharmMoteSetMatrix(void);
-static Callback s_BMagicCharmMoteStepHandlers[];
+static void          BMagic_CharmMoteSetMatrix(void);
+static GuestCallback s_BMagicCharmMoteStepHandlers[];
 
 /* func_801EED04 */
 static void BMagic_SpawnHiddenEffects(void);
@@ -114,5 +114,5 @@ MATCH static void BMagic_CharmMoteDraw(void) {
 /* func_801EF708 */
 
 /* D_801EF788 */
-static Callback s_BMagicCharmMoteStepHandlers[3] = {BMagic_CharmMoteStart, BMagic_CharmMoteToOwner,
-                                                    BMagic_CharmMoteDrift};
+static GuestCallback s_BMagicCharmMoteStepHandlers[3] = {
+    GUEST_CELL(BMagic_CharmMoteStart), GUEST_CELL(BMagic_CharmMoteToOwner), GUEST_CELL(BMagic_CharmMoteDrift)};

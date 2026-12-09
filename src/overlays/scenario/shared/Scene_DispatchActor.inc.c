@@ -9,6 +9,6 @@ MATCH void Scene_DispatchActor(Actor* entity) {
     u8                 index;
 
     index   = entity->callback_index;
-    handler = g_SceneActorDispatch[index];
+    handler = CALL_GUEST_AS(SceneActorCallback, g_SceneActorDispatch[index]);
     handler(entity, g_SceneFlags);
 }

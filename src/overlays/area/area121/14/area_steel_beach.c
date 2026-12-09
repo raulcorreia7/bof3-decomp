@@ -14,7 +14,7 @@ static void Area_UpdatePanelRun(void);
 
 /* func_801F4B00 */
 MATCH static void Area_UpdateStepGauge(void) {
-    (*g_AreaStepGaugeStepHandlers[SELF(Actor)->header.step])();
+    CALL_GUEST(g_AreaStepGaugeStepHandlers[SELF(Actor)->header.step])();
     Area_UpdateRunGauge();
 }
 
@@ -105,7 +105,7 @@ MATCH static bool Area_TestViewInput_801F55EC(void) {
 
 /* func_801F5918 */
 MATCH static void Area_UpdateMode_801F5918(void) {
-    SYS_DISPATCH_BYTE(D_801F68A4, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(D_801F68A4, SELF(Actor)->header.mode);
 }
 
 /* Shared code, placed here for link order. */

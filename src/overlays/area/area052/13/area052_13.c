@@ -587,10 +587,10 @@ MATCH static void Area_BlockShiftXBack(void) {
 }
 
 /* D_801F44B8 */
-Callback g_AreaModeHandlers[] = {
-    func_801F2D08,
-    Area_EffectBurstRun,
-    Area_EffectRowsEnd,
+GuestCallback g_AreaModeHandlers[] = {
+    GUEST_CELL(func_801F2D08),
+    GUEST_CELL(Area_EffectBurstRun),
+    GUEST_CELL(Area_EffectRowsEnd),
 };
 
 u8 g_AreaExits[60] = {8,   40, 52, 0,  128, 95, 0,  6, 0,   2,   5,  0, 95, 5,  52, 0,  128, 8, 0,  39,
@@ -864,9 +864,15 @@ AreaDefRow g_AreaDefRows[2] = {
     {{6, 1, 1, 128},   g_AreaDefTarget1}
 };
 
-Callback g_AreaAreaScripts[9] = {
-    Area_BlockCellsUnderActor, Area_BlockShiftZ, func_801F35A0, Area_StepPartyToBridge, Area_StepPartyToBridge_801F3894,
-    Area_ClearSceneFlag37,     func_801F4290,    func_801F431C, Area_BlockShiftXBack};
+GuestCallback g_AreaAreaScripts[9] = {GUEST_CELL(Area_BlockCellsUnderActor),
+                                      GUEST_CELL(Area_BlockShiftZ),
+                                      GUEST_CELL(func_801F35A0),
+                                      GUEST_CELL(Area_StepPartyToBridge),
+                                      GUEST_CELL(Area_StepPartyToBridge_801F3894),
+                                      GUEST_CELL(Area_ClearSceneFlag37),
+                                      GUEST_CELL(func_801F4290),
+                                      GUEST_CELL(func_801F431C),
+                                      GUEST_CELL(Area_BlockShiftXBack)};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,

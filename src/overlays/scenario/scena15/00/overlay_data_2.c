@@ -1,31 +1,31 @@
 #include "scena15_00.h"
 
 /* D_801FE6EC */
-SceneActorCallback g_SceneActorDispatch[12] ALIGNED(4) = {(SceneActorCallback)(void (*)(void))Scene_ShowEntityMessage,
-                                                          (SceneActorCallback)(void (*)(void))Scene_ShowEntityMessage,
-                                                          (SceneActorCallback)(void (*)(void))Scene_ShowEntityMessage,
-                                                          (SceneActorCallback)(void (*)(void))Scene_ShowEntityMessage,
-                                                          (SceneActorCallback)(void (*)(void))Scene_ShowEntityMessage,
-                                                          (SceneActorCallback)(void (*)(void))Scene_BeginDaunaVision,
-                                                          (SceneActorCallback)(void (*)(void))Scene_TalkReiRoom,
-                                                          (SceneActorCallback)(void (*)(void))Scene_TalkGarrRoom,
-                                                          (SceneActorCallback)(void (*)(void))Scene_TalkNinaRoom,
-                                                          (SceneActorCallback)(void (*)(void))Scene_TalkMomoRoom,
-                                                          (SceneActorCallback)(void (*)(void))Scene_TalkPecoRoom,
-                                                          (SceneActorCallback)(void (*)(void))Scene_AdvanceActorScript};
+SceneActorCell g_SceneActorDispatch[12] ALIGNED(4) = {GUEST_CELL_AS(SceneActorCallback, Scene_ShowEntityMessage),
+                                                      GUEST_CELL_AS(SceneActorCallback, Scene_ShowEntityMessage),
+                                                      GUEST_CELL_AS(SceneActorCallback, Scene_ShowEntityMessage),
+                                                      GUEST_CELL_AS(SceneActorCallback, Scene_ShowEntityMessage),
+                                                      GUEST_CELL_AS(SceneActorCallback, Scene_ShowEntityMessage),
+                                                      GUEST_CELL_AS(SceneActorCallback, Scene_BeginDaunaVision),
+                                                      GUEST_CELL_AS(SceneActorCallback, Scene_TalkReiRoom),
+                                                      GUEST_CELL_AS(SceneActorCallback, Scene_TalkGarrRoom),
+                                                      GUEST_CELL_AS(SceneActorCallback, Scene_TalkNinaRoom),
+                                                      GUEST_CELL_AS(SceneActorCallback, Scene_TalkMomoRoom),
+                                                      GUEST_CELL_AS(SceneActorCallback, Scene_TalkPecoRoom),
+                                                      GUEST_CELL_AS(SceneActorCallback, Scene_AdvanceActorScript)};
 /* D_801FE71C */
-u8                 g_CampCharacterIds[8] ALIGNED(4)    = {0x08, 0x04, 0x02, 0x05, 0x06, 0x0A, 0x0A, 0x0A};
+u8             g_CampCharacterIds[8] ALIGNED(4)    = {0x08, 0x04, 0x02, 0x05, 0x06, 0x0A, 0x0A, 0x0A};
 /* D_801FE724 */
-Callback           g_Scenario15RunHandlers[4]          = {
-    Party_ReplaceWithRyuReiGarr,
-    Party_JoinReiGarr,
-    Scene_SetPartyRyuAdultNinaAdultGarr,
-    Scene_SetPartyRyuAdultNinaAdultRei,
+GuestCallback  g_Scenario15RunHandlers[4]          = {
+    GUEST_CELL(Party_ReplaceWithRyuReiGarr),
+    GUEST_CELL(Party_JoinReiGarr),
+    GUEST_CELL(Scene_SetPartyRyuAdultNinaAdultGarr),
+    GUEST_CELL(Scene_SetPartyRyuAdultNinaAdultRei),
 };
 
 /* D_801FE734 */
-Callback g_Scenario15DispatchHandlers[1] = {
-    Scene_ModeIdle_801FE574,
+GuestCallback g_Scenario15DispatchHandlers[1] = {
+    GUEST_CELL(Scene_ModeIdle_801FE574),
 };
 /* D_801FE738 */
 Vec3S32 g_SceneBandVelocity ALIGNED(4)        = {0, 0, 0};

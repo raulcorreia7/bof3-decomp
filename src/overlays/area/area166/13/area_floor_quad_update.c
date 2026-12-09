@@ -10,7 +10,7 @@ MATCH void Area_Update(void) {
 
 /* func_801F3418 */
 MATCH static void Area_UpdateStep_801F3418(void) {
-    SYS_DISPATCH_BYTE(D_801F3738, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE_CELL(D_801F3738, SELF(Actor)->header.step);
 }
 
 MATCH void func_801F345C(void) {

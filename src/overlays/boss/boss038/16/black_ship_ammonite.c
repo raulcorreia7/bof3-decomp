@@ -30,7 +30,7 @@ MATCH static void Boss_InitAmmoniteScript(void) {
 
 /* func_800C18EC */
 MATCH static void Boss_RunAmmoniteScript(s32 index) {
-    g_BossAmmoniteScriptHandlers[(u8)index]();
+    CALL_GUEST(g_BossAmmoniteScriptHandlers[(u8)index])();
 }
 
 /* func_800C1924 */
@@ -47,7 +47,7 @@ MATCH static void Boss_DoNothing_800C1934(void) {
 
 /* func_800C193C */
 MATCH void Boss_RunSample6Mode(void) {
-    SYS_DISPATCH_TASK(g_BossSample6ModeHandlers, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_BossSample6ModeHandlers, mode, g_Self);
 }
 
 /* func_800C1980 */
@@ -57,7 +57,7 @@ MATCH static void Boss_InitSample6Script(void) {
 
 /* func_800C19E4 */
 MATCH static void Boss_RunSample6Script(s32 mode) {
-    g_BossSample6ScriptHandlers[(u8)mode]();
+    CALL_GUEST(g_BossSample6ScriptHandlers[(u8)mode])();
 }
 
 /* func_800C1A1C */
@@ -134,19 +134,26 @@ u8 g_BossEnemyScript[12] = {0x00, 0x00, 0x01, 0x01, 0x02, 0x02, 0x03, 0x03, 0x00
 u16 g_BossEnemyActions[4] = {0x0600, 0x0602, 0x0601, 0xFFFF};
 
 /* D_800C1C24 */
-Callback g_BossModeHandlers[12] = {Boss_InitAmmoniteScript,   Battle_EnemyDoNothing,       Battle_EnemyRequestStance,
-                                   Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
-                                   Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,      Battle_EnemyUpdateAction,
-                                   Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
+GuestCallback g_BossModeHandlers[12] = {GUEST_CELL(Boss_InitAmmoniteScript),     GUEST_CELL(Battle_EnemyDoNothing),
+                                        GUEST_CELL(Battle_EnemyRequestStance),   GUEST_CELL(Battle_EnemyUpdateIdle),
+                                        GUEST_CELL(Battle_EnemyModeStartAction), GUEST_CELL(Battle_EnemyUpdateStrike),
+                                        GUEST_CELL(Battle_EnemyUpdateHit),       GUEST_CELL(Battle_EnemyUpdateCast),
+                                        GUEST_CELL(Battle_EnemyUpdateAction),    GUEST_CELL(Battle_EnemyRunEscapeStep),
+                                        GUEST_CELL(Battle_EnemyDoNothing),       GUEST_CELL(func_801E5288)};
 
 /* D_800C1C54 */
-Callback g_BossAmmoniteScriptHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C192C, Boss_DoNothing_800C1934};
+GuestCallback g_BossAmmoniteScriptHandlers[3] = {GUEST_CELL(Boss_DoNothing), GUEST_CELL(Boss_DoNothing_800C192C),
+                                                 GUEST_CELL(Boss_DoNothing_800C1934)};
 
 /* D_800C1C60 */
-Callback g_BossSample6ModeHandlers[12] = {
-    Boss_InitSample6Script,      Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
-    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
-    Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     func_801E5288};
+GuestCallback g_BossSample6ModeHandlers[12] = {
+    GUEST_CELL(Boss_InitSample6Script),      GUEST_CELL(Battle_EnemyDoNothing),
+    GUEST_CELL(Battle_EnemyRequestStance),   GUEST_CELL(Battle_EnemyUpdateIdle),
+    GUEST_CELL(Battle_EnemyModeStartAction), GUEST_CELL(Battle_EnemyUpdateStrike),
+    GUEST_CELL(Battle_EnemyUpdateHit),       GUEST_CELL(Battle_EnemyUpdateCast),
+    GUEST_CELL(Battle_EnemyUpdateAction),    GUEST_CELL(Battle_EnemyRunEscapeStep),
+    GUEST_CELL(Battle_EnemyDoNothing),       GUEST_CELL(func_801E5288)};
 
 /* D_800C1C90 */
-Callback g_BossSample6ScriptHandlers[3] = {Boss_DoNothing_800C1A1C, Boss_DoNothing_800C1A24, Boss_DoNothing_800C1A2C};
+GuestCallback g_BossSample6ScriptHandlers[3] = {
+    GUEST_CELL(Boss_DoNothing_800C1A1C), GUEST_CELL(Boss_DoNothing_800C1A24), GUEST_CELL(Boss_DoNothing_800C1A2C)};

@@ -10,7 +10,7 @@
 
 /* func_801CFB30 */
 MATCH void PlChar_UpdateLinkSlotMode(void) {
-    SYS_DISPATCH_TASK(g_PlCharLinkSlotStepHandlers, step, g_Self);
+    SYS_DISPATCH_TASK_CELL(g_PlCharLinkSlotStepHandlers, step, g_Self);
 }
 
 /* func_801CFB74 */
@@ -28,26 +28,33 @@ MATCH void PlChar_StartFreeFacing(void) {
 /* func_801CFF64 */
 
 /* D_801CFFA8 */
-Callback g_PlCharRyuRouteModeStepHandlers[3] = {PlChar_StartTurnRyu, PlChar_RunStepScriptRyu, Actor_EndRoute};
+GuestCallback g_PlCharRyuRouteModeStepHandlers[3] = {GUEST_CELL(PlChar_StartTurnRyu),
+                                                     GUEST_CELL(PlChar_RunStepScriptRyu), GUEST_CELL(Actor_EndRoute)};
 
 /* D_801CFFB4 */
-Callback g_PlCharWalkInteractStepHandlers[3] = {PlChar_StartFacingInteract, PlChar_RunFacingInteract,
-                                                PlChar_AdvanceScript};
+GuestCallback g_PlCharWalkInteractStepHandlers[3] = {
+    GUEST_CELL(PlChar_StartFacingInteract), GUEST_CELL(PlChar_RunFacingInteract), GUEST_CELL(PlChar_AdvanceScript)};
 
 /* D_801CFFC0 */
-Callback g_PlCharGarrRouteStepHandlers[3] = {PlChar_StartTurn, PlChar_RunStepScript, Actor_EndRoute};
+GuestCallback g_PlCharGarrRouteStepHandlers[3] = {GUEST_CELL(PlChar_StartTurn), GUEST_CELL(PlChar_RunStepScript),
+                                                  GUEST_CELL(Actor_EndRoute)};
 
 /* D_801CFFCC */
-Callback g_PlCharGarrFieldTaskStepHandlers[2] = {PlChar_RunGarrFieldTask, PlChar_TickPauseTimer};
+GuestCallback g_PlCharGarrFieldTaskStepHandlers[2] = {GUEST_CELL(PlChar_RunGarrFieldTask),
+                                                      GUEST_CELL(PlChar_TickPauseTimer)};
 
 /* D_801CFFD4 */
-Callback g_PlCharMomoRouteStepHandlers[3] = {PlChar_StartTurnMomo, PlChar_AdvanceFacingTurn, Actor_EndRoute};
+GuestCallback g_PlCharMomoRouteStepHandlers[3] = {GUEST_CELL(PlChar_StartTurnMomo),
+                                                  GUEST_CELL(PlChar_AdvanceFacingTurn), GUEST_CELL(Actor_EndRoute)};
 
 /* D_801CFFE0 */
-Callback g_PlCharLinkSlotStepHandlers[3]  = {PlChar_StartFreeFacing, PlChar_ClaimLinkSlot, PlChar_PollScriptRequest};
+GuestCallback g_PlCharLinkSlotStepHandlers[3]  = {GUEST_CELL(PlChar_StartFreeFacing), GUEST_CELL(PlChar_ClaimLinkSlot),
+                                                  GUEST_CELL(PlChar_PollScriptRequest)};
 /* D_801CFFEC */
-Callback g_PlCharRouteModeHandlers[3]     = {PlChar_UpdateRyuRouteMode, PlChar_UpdateGarrRouteMode,
-                                             PlChar_UpdateMomoRouteMode};
+GuestCallback g_PlCharRouteModeHandlers[3]     = {GUEST_CELL(PlChar_UpdateRyuRouteMode),
+                                                  GUEST_CELL(PlChar_UpdateGarrRouteMode),
+                                                  GUEST_CELL(PlChar_UpdateMomoRouteMode)};
 /* D_801CFFF8 */
-Callback g_PlCharCharacterModeHandlers[3] = {PlChar_RunWalkInteractMode, PlChar_UpdateGarrFieldTaskMode,
-                                             PlChar_UpdateLinkSlotMode};
+GuestCallback g_PlCharCharacterModeHandlers[3] = {GUEST_CELL(PlChar_RunWalkInteractMode),
+                                                  GUEST_CELL(PlChar_UpdateGarrFieldTaskMode),
+                                                  GUEST_CELL(PlChar_UpdateLinkSlotMode)};

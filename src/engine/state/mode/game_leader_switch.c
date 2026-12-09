@@ -3,7 +3,7 @@
 
 /* func_801B1AE8 */
 MATCH void Game_LeaderSwitchUpdate(void) {
-    g_GameLeaderSwitchStepHandlers[SELF(Actor)->header.step]();
+    CALL_GUEST(g_GameLeaderSwitchStepHandlers[SELF(Actor)->header.step])();
 }
 
 MATCH static s32 func_801B1B2C(s32 x, s32 y, s32 probe_type, s32 flags) {
@@ -339,7 +339,7 @@ MATCH void Game_LeaderSwitchEnd(void) {
 
 /* func_801B29BC */
 MATCH void Game_MenuRun(void) {
-    g_GameMenuRunStepHandlers[SELF(Actor)->header.step]();
+    CALL_GUEST(g_GameMenuRunStepHandlers[SELF(Actor)->header.step])();
 }
 
 /* func_801B2A00 */
@@ -359,7 +359,7 @@ MATCH void Game_MenuWaitClose(void) {
 
 /* func_801B2A70 */
 MATCH void Game_BattleGatherUpdate(void) {
-    g_GameBattleGatherStepHandlers[SELF(Actor)->header.step]();
+    CALL_GUEST(g_GameBattleGatherStepHandlers[SELF(Actor)->header.step])();
 }
 
 /* func_801B2AB4 */
@@ -406,7 +406,7 @@ MATCH void func_801B2C38(void) {
     if (g_Game.input != 0) {
         g_Game.current->u.field.mode.unsigned_value = 0U;
     } else {
-        D_801CD1D8[g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK]();
+        CALL_GUEST(D_801CD1D8[g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK])();
     }
     if (g_Game.current->u.field.mode.unsigned_value == 0) {
         Script_Request(SELF(Actor)->direction);

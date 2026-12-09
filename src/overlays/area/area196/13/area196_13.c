@@ -329,5 +329,6 @@ MATCH void Area_SetSceneMode1(void) {
 }
 
 /* D_801F4138 */
-Callback g_AreaStepHandlers[6] = {func_801F2C48, func_801F2CA4, Area_RingRise,
-                                  Area_RingHold, Area_RingFade, Area_RingClose};
+GuestCallback g_AreaStepHandlers[6] = {GUEST_CELL(func_801F2C48), GUEST_CELL(func_801F2CA4),
+                                       GUEST_CELL(Area_RingRise), GUEST_CELL(Area_RingHold),
+                                       GUEST_CELL(Area_RingFade), GUEST_CELL(Area_RingClose)};
