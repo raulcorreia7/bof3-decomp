@@ -109,7 +109,8 @@ FAKE_ALIAS_DECL(volatile u8 D_80148627);
 /* D_80148654 */
 extern u8 g_ConfigSelect[2];
 /* D_80148656 */
-extern u8 g_InoculationState[6];
+extern u8 g_InoculationState[8];
+FAKE_ALIAS_DECL(s8 D_80148658);
 FAKE_ALIAS_DECL(s8 D_8014865B);
 extern u8         D_80148698;
 /* D_801492D8 */

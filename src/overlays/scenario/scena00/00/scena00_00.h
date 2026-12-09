@@ -125,7 +125,7 @@ extern s16* volatile D_1F800010;
 /* D_801448FF */
 /* D_80144900 */
 /* D_80144904 */
-extern u8                D_80145518[][4];
+#define GENE_COMBO_ROWS ((u8(*)[4])D_80145518)
 extern s32               D_801468A4;
 extern u32               D_80147B28;
 /* D_801F6C04 */

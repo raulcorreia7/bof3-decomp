@@ -760,7 +760,19 @@ typedef enum BattleResultFlags {
     BATTLE_RESULT_NO_BGM  = 1 << 3,
 } BattleResultFlags;
 
-extern uptr         D_801459E8;
+/* One four-byte target-row or gene-combo entry in g_SaveData. */
+typedef struct BattleSlot {
+    u8 slot_00;
+    u8 slot_01;
+    u8 slot_02;
+    u8 gate_03;
+} BattleSlot;
+
+ASSERT_SIZE(BattleSlot, 0x4);
+
+FAKE_ALIAS_DECL(BattleSlot g_BattleTargetRows[]);
+FAKE_ALIAS_DECL(BattleSlot D_80145518[]);
+FAKE_ALIAS_DECL(uptr D_801459E8);
 /* Pointer to the active animation-stream bank (area, battle or battle magic). */
 /* D_801459F0 */
 extern volatile u32 g_Scripts;

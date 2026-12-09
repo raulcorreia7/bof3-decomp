@@ -85,7 +85,7 @@ MATCH static void Scene_EnterTitleIntro(void) {
     g_AreaCameraAngle.vx = 256;
     g_AreaCameraAngle.vz = 0;
     g_AreaCameraAngle.vy = 0;
-    SCENA16_D_8014932C   = 0x100;
+    g_AreaCameraOffsetZ  = 0x100;
     Party_BattlersHide();
 
     if (SYS_TestFlag(g_SceneFlags, 1) == 0) {
@@ -138,14 +138,14 @@ MATCH static void Scene_EnterMineWorker(void) {
         }
 
         Party_BattlersHide();
-        SCENA16_D_80145EC4 = 0x330000u;
-        SCENA16_D_80145EC8 = 0x400000u;
+        g_Game.members[0].pos.x.fixed = 0x330000;
+        g_Game.members[0].pos.y.fixed = 0x400000;
         SYS_SetFlag(g_SceneFlags, 2);
     } else if (SYS_TestFlag(g_SceneFlags, 10) == 0) {
         SYS_SetFlag(g_SceneFlags, 10);
         Scene_SetupParty(0u);
-        SCENA16_D_80149308 = 0x260000u;
-        SCENA16_D_8014930C = 0x1B8000u;
+        g_AreaCamera.scroll_x.fixed = 0x260000;
+        g_AreaCamera.scroll_y.fixed = 0x1B8000;
     }
 }
 
@@ -168,8 +168,8 @@ MATCH static void Scene_ExitTitleIntro(void) {
     u32 selection_offset;
 
     if (WINDOW_EFFECT_IDLE()) {
-        SCENA16_D_80143C30 = 0u;
-        g_AreaDrawFlags    = 0u;
+        g_SysThreads[1].tail.title_screen.popup.bytes.pending = 0u;
+        g_AreaDrawFlags                                       = 0u;
         Scene_RestorePalette();
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 19));
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 20));
@@ -204,10 +204,10 @@ MATCH static void Scene_RunMineIntro(void) {
                 SND_BGMPlay(6u, 0x50, BGM_CUE_SHAPE_DEFAULT);
                 next  = &g_ScenarioState.sub_step;
                 step  = *next;
-                flags = SCENA16_D_80146258;
+                flags = g_GameFlags;
                 step++;
-                SCENA16_D_80146258 = flags | 0x80u;
-                *next              = step;
+                g_GameFlags = flags | 0x80u;
+                *next       = step;
             }
             break;
         }
@@ -347,7 +347,7 @@ MATCH static void Scene_RunMineIntro(void) {
         case 11:
             if (g_ScriptVars[3] == 0x60u) {
                 Game_RequestAreaChange(AREA_ID_TITLE_INTRO, TO_COORD(7), TO_COORD(20), FACING_UP_LEFT);
-                SCENA16_D_80143F1D = 0xFFu;
+                g_GameArea.request_type = 0xFFu;
                 SND_BGMFadeOut(6u, 0x50, 0x40);
                 g_ScriptVars[2]          = 0u;
                 g_ScenarioState.step     = 3;
@@ -480,18 +480,18 @@ MATCH static void Scene_RunTitleIntro(void) {
             break;
     }
 
-    if (SCENA16_D_80149314 == 0x4400u) {
+    if (g_AreaCameraY == 0x4400u) {
         s32* pos;
         s32* other;
         s32* plane;
         /* FAKE: the mode constant ties with the pointer at v0/v1. */
         FAKE_REG(u32, mode, "v1");
-        mode               = 0x6200u;
-        SCENA16_D_80149314 = mode;
-        pos                = &SCENA16_D_8014930C;
-        other              = &g_AreaFocus.y.fixed;
-        plane              = &SCENA16_D_80143F80;
-        SCENA16_D_80149322 = (SCENA16_D_80149322 - 0x1Eu);
+        mode              = 0x6200u;
+        g_AreaCameraY     = mode;
+        pos               = &g_AreaScrollTargetY;
+        other             = &g_AreaFocus.y.fixed;
+        plane             = &g_ScrollActor.base.pos.y.fixed;
+        g_AreaTileOriginY = (g_AreaTileOriginY - 0x1Eu);
         *pos += -0x1E0000;
         *other += -0x1E0000;
         *plane += -0x1E0000;
@@ -581,8 +581,8 @@ MATCH static void Scene_RunMineDiscovery(void) {
                 break;
             }
 
-            *timer             = (*timer - 1u);
-            SCENA16_D_8014932C = ((((0x130u - *timer)) * 0x57943u) >> 16);
+            *timer              = (*timer - 1u);
+            g_AreaCameraOffsetZ = ((((0x130u - *timer)) * 0x57943u) >> 16);
             return;
         }
 
@@ -631,7 +631,7 @@ MATCH static void Scene_RunMineDiscovery(void) {
                 break;
             }
 
-            SCENA16_D_8014932C = ((*timer * 0xDu) >> 2);
+            g_AreaCameraOffsetZ = ((*timer * 0xDu) >> 2);
             (*timer)--;
             return;
         }
@@ -724,7 +724,7 @@ MATCH static void Scene_RestorePalette(void) {
         g_GraphicsPaletteDest[i] = SCENA16_PALETTE_SRC[i];
         i++;
     } while (i < 16);
-    SCENA16_D_80145988 = (SCENA16_D_80145988 + 1u);
+    g_GfxPalettePending = (g_GfxPalettePending + 1u);
 }
 
 /* Shared code, placed here for link order. */

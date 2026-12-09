@@ -294,7 +294,7 @@ extern u32           g_AreaCellPackets[];
 /* D_80143E70 */
 extern struct XF_HDR g_LogoHeader;
 FAKE_ALIAS_DECL(s16 g_ScrollHeight[]); /* low half (+2) of the big-endian 0x80143F84 scroll word */
-extern s32 D_80144967;
+FAKE_ALIAS_DECL(s32 D_80144967);
 /* Retail data D_80145000-D_80146FFF (one declaration each). */
 FAKE_ALIAS_DECL(s32 D_80145030);
 /* D_80145990 */
@@ -454,9 +454,9 @@ FAKE_ALIAS_DECL(u8 g_UIMessageChoiceStep);
 /* D_801490AC */
 FAKE_ALIAS_DECL(u8* g_UIMessageScript);
 
-extern u8 D_801490B8[]; /* base form: UI_TextDrawGlyph takes its address and reads [0] */
-extern s8 D_801490BA[];
-extern u8 D_801490BB[];
+FAKE_ALIAS_DECL(u8 D_801490B8[]); /* base form: UI_TextDrawGlyph takes its address and reads [0] */
+FAKE_ALIAS_DECL(s8 D_801490BA[]);
+FAKE_ALIAS_DECL(u8 D_801490BB[]);
 /* D_801490BC */
 FAKE_ALIAS_DECL(MenuState g_UIMessageWindow);
 FAKE_ALIAS_DECL(s16 D_801490C8); /* cue counter; reads sign at the < 9 test and zero-extends elsewhere */

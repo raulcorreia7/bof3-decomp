@@ -56,9 +56,6 @@ ASSERT_SIZE(CommuTypeRows, 0x2);
 FAKE_ALIAS_DECL(s8 D_801455C2);
 /* The commu request slot run's byte columns: the type grid line, the cursor box
  * row and the byte the commit clears, each at the run's eight-byte row stride. */
-extern u8             D_801457A9[][8];
-extern u8             D_801457AA[][8];
-extern u8             D_801457AB[][8];
 /* D_801D0C04 */
 extern u8             g_FairyChannelColors[12];
 extern char           D_801D0C10[];

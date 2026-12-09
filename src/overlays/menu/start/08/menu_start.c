@@ -116,13 +116,15 @@ MATCH void func_801D0F2C(u8 start) {
         }
     }
     for (i = 0; i < 6; i++) {
+        u8* p = &g_BattleTargetRows[i].slot_00;
         for (j = 0; j < 4; j++) {
-            g_BattleTargetRows[i][j] = 0xFF;
+            p[j] = 0xFF;
         }
     }
     for (i = 0; i < 0xC; i++) {
+        u8* p = &D_80145518[i].slot_00;
         for (j = 0; j < 4; j++) {
-            D_80145518[i][j] = 0xFF;
+            p[j] = 0xFF;
         }
     }
     g_SaveData.found_genes = D_801EBA44[start].unk_58;

@@ -7,7 +7,7 @@
 #include "overlays/area/worlds/world01.h"
 #include <stdio.h>
 
-extern s32      D_80144ED8;
+FAKE_ALIAS_DECL(s32 D_80144ED8);
 /* D_801F2C94 */
 extern const u8 g_AreaContestDistanceFormat[];
 /* D_801F4FD4 */

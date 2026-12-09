@@ -521,8 +521,8 @@ MATCH static void Fairy_Commu01ConfirmRoom(void) {
             D_801F294D     = g_FairyReturnStep;
         } else {
             index = g_SaveData.scene_event.selection - 1;
-            if (g_FairyRooms[index * 8] != (s8)D_801D4E28 + 4 || D_801457A9[index][0] != (s8)D_801D4E2C ||
-                D_801457AA[index][0] != (s8)D_801D4E30) {
+            if (g_FairyRooms[index * 8] != (s8)D_801D4E28 + 4 || D_801457A9[index * 8] != (s8)D_801D4E2C ||
+                D_801457AA[index * 8] != (s8)D_801D4E30) {
                 stale = 1;
             }
             if (stale) {
@@ -537,18 +537,17 @@ MATCH static void Fairy_Commu01ConfirmRoom(void) {
                 }
                 sel                      = &g_SaveData.scene_event.selection;
                 index                    = *sel - 1;
-                D_801457AB[index][0]     = 0;
+                D_801457AB[index * 8]    = 0;
                 index                    = *sel - 1;
                 (&D_801457AC)[index * 2] = g_SaveData.battle_count;
             }
-            cursor                      = &g_SaveData.scene_event.selection;
-            /* The room-type byte leads the row the grid-line column starts. */
-            D_801457A9[*cursor - 1][-1] = D_801D4E28 + 4;
-            D_801457A9[*cursor - 1][0]  = D_801D4E2C;
-            D_801457AA[*cursor - 1][0]  = D_801D4E30;
-            g_FairyCursorColumn         = g_FairySavedCursorColumn;
-            g_FairyCursorGridRow        = g_FairySavedCursorGridRow;
-            g_FairyCursorZone           = g_FairySavedCursorZone;
+            cursor                                       = &g_SaveData.scene_event.selection;
+            g_SaveData.fairy_rooms[(*cursor - 1) * 2][0] = D_801D4E28 + 4;
+            D_801457A9[(*cursor - 1) << 3]               = D_801D4E2C;
+            D_801457AA[(*cursor - 1) << 3]               = D_801D4E30;
+            g_FairyCursorColumn                          = g_FairySavedCursorColumn;
+            g_FairyCursorGridRow                         = g_FairySavedCursorGridRow;
+            g_FairyCursorZone                            = g_FairySavedCursorZone;
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
             g_FairyMessage = 0xB5;
             D_801F294C     = D_801F294C - 1;
@@ -808,7 +807,7 @@ MATCH static void Fairy_DrawOverview(void) {
                                        g_FairyRoomIcons[room_type]);
                 } else {
                     Fairy_DrawRoomIcon(FAIRY_OVERVIEW_ROOM_X(i) + 0x22, FAIRY_OVERVIEW_ROOM_Y(i) + 0x6C,
-                                       g_FairyRoomIcons[5] + D_801457A9[i][0]);
+                                       g_FairyRoomIcons[5] + D_801457A9[i * 8]);
                 }
             }
             active = Fairy_CountActiveJobs(i + 1);

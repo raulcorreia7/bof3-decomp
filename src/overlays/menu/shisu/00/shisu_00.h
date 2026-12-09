@@ -150,7 +150,7 @@ typedef struct ShisuIngredients {
 ASSERT_OFFSET(ShisuIngredients, used, 0x04);
 ASSERT_SIZE(ShisuIngredients, 12);
 
-extern s8 D_80144E5E;
+FAKE_ALIAS_DECL(s8 D_80144E5E);
 
 FAKE_ALIAS_DECL(u8 D_80144FF9);
 FAKE_ALIAS_DECL(s16 D_80148364);

@@ -20,7 +20,6 @@ extern char          g_MenuExperienceFormat[];
 extern char          g_MenuExperienceBlank[];
 extern char          g_MenuZennyFormat[];
 extern u8            D_80148656;
-extern s8            D_80148658;
 /* D_801D0C48 */
 extern char          g_MenuClockFormat[];
 /* g_EmiOverlayHeader */

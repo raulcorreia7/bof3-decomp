@@ -1073,8 +1073,9 @@ MATCH static void Scene_ModeStart(void) {
         }
     }
     for (i = 0; i < 12; i++) {
+        u8(*combos)[4] = GENE_COMBO_ROWS;
         for (j = 0; j < 4; j++) {
-            D_80145518[i][j] = 0xFF;
+            combos[i][j] = 0xFF;
         }
     }
     g_GameFlags |= GAME_FLAG_MENU_LOCK;

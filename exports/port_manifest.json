@@ -15688,7 +15688,6 @@
         [2148828752,"g_MenuStep"],
         [2148828756,"g_ConfigSelect"],
         [2148828758,"g_InoculationState"],
-        [2148828764,"D_8014865C"],
         [2148828832,"g_SndBankSE"],
         [2148829720,"g_SndBankHeaders"],
         [2148829748,"g_SndBankSequences"],
@@ -26505,7 +26504,6 @@
     {
       "code":[2149526528,2149528712],
       "data":[
-        [2148806548,"g_AreaCellPacketTails",0],
         [2149526528,"g_AreaModuleId",4]
       ],
       "disc_id":"BIN/WORLD01/AREA060.EMI#13",
@@ -30736,7 +30734,6 @@
     {
       "code":[2149526528,2149533072],
       "data":[
-        [2148813038,"D_801448EE_U16",2],
         [2149526528,"g_AreaModuleId",4],
         [2149529552,"g_AreaModeHandlers",3436],
         [2149532988,"g_AreaLoad",68],
@@ -32828,7 +32825,6 @@
     {
       "code":[2149526528,2149540750],
       "data":[
-        [2148807988,"g_AreaCellPacketTails",0],
         [2149526528,"g_AreaModuleId",4],
         [2149540408,"g_AreaDesertMapSkyStepHandlers",8],
         [2149540524,"g_AreaLoad",68],
@@ -33603,7 +33599,7 @@
         [2148828753,"D_80148651",1],
         [2148828754,"D_80148652",1],
         [2148828756,"g_ConfigSelect",2],
-        [2148828758,"g_InoculationState",6],
+        [2148828758,"g_InoculationState",8],
         [2148828758,"g_PartyCursor",1],
         [2148828764,"D_8014865C",1],
         [2148828832,"g_SndBankSE",868],

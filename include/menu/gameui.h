@@ -348,7 +348,7 @@ FAKE_ALIAS_DECL(u16 D_80145A7C);
 
 extern u16 D_80145ACE;
 extern u8  D_80145AD0;
-extern u8  D_80145AE5;
+FAKE_ALIAS_DECL(u8 D_80145AE5);
 FAKE_ALIAS_DECL(u16 D_801481DA);
 /* D_80148210 */
 extern ScriptState* g_ScriptState;

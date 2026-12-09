@@ -158,11 +158,8 @@ FAKE_ALIAS_DECL(s32 D_801455BC);
 FAKE_ALIAS_DECL(u16 D_801455C0);
 FAKE_ALIAS_DECL(s8 D_801455C2);
 FAKE_ALIAS_DECL(u8 D_801455C6);
-extern u8 D_801457A9[];
-extern u8 D_801457AA[];
-extern u8 D_801457AB[];
-extern s32
-    D_801457EC; /* end of the group table at 0x801457AC; Fairy_ProgressType5Rooms and Fairy_ProgressType11Rooms compare a row pointer
+FAKE_ALIAS_DECL(
+    s32 D_801457EC); /* end of the group table at 0x801457AC; Fairy_ProgressType5Rooms and Fairy_ProgressType11Rooms compare a row pointer
                            against it */
 #define FAIRY_UPDATES_BYTES ((u8*)D_80145E60)
 

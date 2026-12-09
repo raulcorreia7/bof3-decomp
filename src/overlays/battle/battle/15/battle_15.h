@@ -192,15 +192,6 @@ ASSERT_SIZE(BattleLocalOffsets, 0x10);
 /* Declarations and record types this target owns; the units below carried
  * the same text in their own file-local copies.
  * Evidence: tasks/types-all/decl-census.tsv, tasks/types-all/inventory.tsv. */
-typedef struct BattleSlot {
-    u8 slot_00;
-    u8 slot_01;
-    u8 slot_02;
-    u8 gate_03;
-} BattleSlot;
-
-ASSERT_SIZE(BattleSlot, 0x4);
-
 typedef struct BattleTargetSelection {
     u8   sel;
     u8   unk_01[0x0B];
@@ -559,8 +550,6 @@ FAKE_ALIAS_DECL(u8 D_801454FD); /* plain: Battle_SelectItem stores it outside th
 FAKE_ALIAS_DECL(volatile u8 D_801454FE);
 FAKE_ALIAS_DECL(volatile u8 D_801454FF);
 /* D_80145500 */
-extern BattleSlot g_BattleTargetRows[];
-extern BattleSlot D_80145518[];
 FAKE_ALIAS_DECL(u8 D_8014551B);
 /* Battler base halfwords, one u16 per 0x140-byte player record. */
 extern volatile BattlePlayerDamageStatus D_80145FB4[];
@@ -569,7 +558,7 @@ extern BattleSelectionPlayer             D_80145FB8[];
 /* FAKE: g_Battle.ui_step as a global of its own; the sites that use it match only with a separate symbol. */
 FAKE_ALIAS_DECL(volatile u8 g_BattleUIStep);
 
-extern BattleSelectionState D_801462F0_state;
+FAKE_ALIAS_DECL(BattleSelectionState D_801462F0_state);
 /* FAKE: g_Battle.active_battler as a global of its own; the sites that use it match only with a separate symbol. */
 FAKE_ALIAS_DECL(volatile u8 g_BattleActiveBattler);
 /* Per-access views of a symbol at the same address, named by an `alias = true` row in config/symbols/<image>.toml (this image's

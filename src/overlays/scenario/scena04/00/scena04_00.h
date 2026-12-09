@@ -65,7 +65,6 @@ ASSERT_OFFSET(SceneParticlePathWork, path, 0x1400);
 ASSERT_SIZE(SceneParticlePathWork, 0x1490);
 
 #define SCENE_PARTICLE_PATH_WORK AREA_WORK_AS(SceneParticlePathWork)
-extern s8 D_80144EA8;
 
 /* The eight 16-byte path points the scene's quad draws from: Scene_BoxFillVertices stamps the box's eight corners into D_801FA240 and Scene_BoxDrawQuad draws them. */
 extern ScenePathPoint g_SceneLaserCorners[];
@@ -126,15 +125,14 @@ extern s32 g_SceneRayFifthEndZ;
 FAKE_ALIAS_DECL(u8 g_PartyFieldOrder);
 FAKE_ALIAS_DECL(u8 D_80144F5B);
 FAKE_ALIAS_DECL(u8 D_80144F5C);
-extern u8 D_80144F5E;
 FAKE_ALIAS_DECL(u8 D_80144F5F);
 /* kept: the four script-variable bytes as one word; the byte view makes a store reload the area id, and the g_ScriptVarsWord global of game/script.h shifts the image. */
 #define g_ScriptVarsWord (*(s32*)&g_ScriptVars)
 
 /* The spawned-actor row fields Scene_MomoTowerHandOver stamps: the flag byte, the type byte, the camera angle and the layer, one record each 0x74 bytes apart. */
-extern u8  D_80143FC8[];
-extern u8  D_80143FCD[];
-extern u8  D_80143FD1[];
+FAKE_ALIAS_DECL(u8 D_80143FC8[]);
+FAKE_ALIAS_DECL(u8 D_80143FCD[]);
+FAKE_ALIAS_DECL(u8 D_80143FD1[]);
 extern s32 D_80146954;
 FAKE_ALIAS_DECL(s16 D_801492DA);
 

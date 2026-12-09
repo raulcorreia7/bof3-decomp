@@ -11,8 +11,8 @@ extern s8* D_1F800010;
 FAKE_ALIAS_DECL(SVECTOR D_1F80001C);
 /* The cell ordering-table rows: six 8-byte lists per grid row, head then tail. */
 /* The per-buffer ordering-table heads, one 8-byte entry per slot. */
-/* D_80143534 */
-extern u32* g_AreaCellPacketTails[][2];
+/* D_80143534: g_AreaCellPacketLists row 45 tail. */
+#define AREA_RESERVE_PACKET_ROW 45
 
 /* The character work record, viewed as bytes here. */
 

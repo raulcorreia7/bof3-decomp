@@ -582,8 +582,8 @@ extern MenuPanelTask  g_UIPanelTasks[MENU_PANEL_COUNT];
 /* Panel-task block bytes 0x80148648..0x80148652; read by etc/game/00 and etc/shop/00. */
 /* D_80148648 */
 extern MenuPanelTask* g_UIPanelCurrent;
-extern s8             D_8014865C;
-extern u8             D_80148699;
+FAKE_ALIAS_DECL(s8 D_8014865C);
+extern u8 D_80148699;
 
 /* Draw the panel's icon through the PsyQ 8x8 sprite primitive. The panel writes
  * the sprite fields itself at the primitive cursor; SetSprt8 only tags it. */

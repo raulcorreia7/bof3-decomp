@@ -7237,8 +7237,8 @@ MATCH static void Fishing_DrawRank(s16 x, s16 y) {
         index++;
     }
 
-    record        = &icons.records[index];
-    D_801454EC[0] = index;
+    record     = &icons.records[index];
+    D_801454EC = index;
     Fishing_DrawSprite(record->icon, GFX_LAYER_UI, (x + 29), (y + 29));
     if (record->first != 0) {
         Fishing_DrawSprite(72, GFX_LAYER_UI, (record->offset + 29 + x), (y + 33));

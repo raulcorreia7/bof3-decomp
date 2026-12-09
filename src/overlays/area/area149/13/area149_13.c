@@ -213,7 +213,7 @@ MATCH static void Area_SceneRunEvent(void) {
                 *focus += TO_COORD(20);
                 COORD_INT(g_AreaFocus.z) = Area_HeightSample(*focus, g_AreaFocus.y.fixed);
             }
-            if (TIMER_EXPIRED(D_801448EE_U16)) {
+            if (TIMER_EXPIRED(g_SaveData.scene_event_timer)) {
                 *step = 2;
             }
             break;
@@ -244,7 +244,7 @@ MATCH static void Area_SceneRunEvent(void) {
                 *focus -= TO_COORD(20);
                 COORD_INT(g_AreaFocus.z) = Area_HeightSample(*focus, g_AreaFocus.y.fixed);
             }
-            if (TIMER_EXPIRED(D_801448EE_U16)) {
+            if (TIMER_EXPIRED(g_SaveData.scene_event_timer)) {
                 *step = 12;
             }
             break;

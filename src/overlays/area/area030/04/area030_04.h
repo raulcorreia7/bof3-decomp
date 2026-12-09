@@ -343,7 +343,6 @@ FAKE_ALIAS_DECL(u8 D_80144216);
 FAKE_ALIAS_DECL(s32 D_8014421C);
 FAKE_ALIAS_DECL(u16 D_801442AC);
 FAKE_ALIAS_DECL(u16 D_801442BE);
-extern u8                    D_801454EC[];
 extern FishingSelectionState D_801468A4[];
 /* Removed D_80146918: use g_Actors[i].roll_90 directly. */
 /* D_80181AC0 */

@@ -760,7 +760,7 @@ MATCH void Party_ResetToRyuYoung(void) {
     D_80144F5B                                    = 255;
     D_80144F5C                                    = 255;
     g_SaveData.party.order[PARTY_ORDER_BATTLE][0] = GAME_NONE;
-    D_80144F5E[0]                                 = 255;
+    D_80144F5E                                    = 255;
     D_80144F5F                                    = 255;
     g_Game.party_size                             = 0;
     Party_MemberJoin(CHAR_ID_RYU_YOUNG);

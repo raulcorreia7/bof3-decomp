@@ -31,9 +31,9 @@ from bof3.link.symbols import load
 CLANG = os.environ.get("CHECK_ALIAS_CLANG", "clang")
 SKIP_PREFIXES = ("DECOMP_", "FAKE_", "AVOID_", "USE_", "TARGET_", "MATCH")
 MACRO_RE = re.compile(r"^[ \t]*#[ \t]*define[ \t]+([A-Za-z_]\w*)([ \t]+)(.+)$", re.M)
-ADDR_NAME_RE = re.compile(r"^D_([0-9A-F]{8})$")
+ADDR_NAME_RE = re.compile(r"^(?:[A-Z0-9]+_)?D_([0-9A-F]{8})(?:_\w+)?$")
 IDENT_RE = re.compile(r"\b[A-Za-z_]\w*\b")
-PTR_CAST_RE = re.compile(r"^\([A-Za-z_][\w\s]*\*\)")
+PTR_CAST_RE = re.compile(r"^\([A-Za-z_][\w\s]*(?:\(\s*\*\s*\)\s*\[[^\]]*\]|\*)\)")
 
 
 class AliasSpec(NamedTuple):
@@ -158,6 +158,7 @@ def check_aliases(
         '#include "engine/slus/slus.h"',
         '#include "engine/game/00/data.h"',
         "extern u8 g_BattleEventSlots[8][0x24];",
+        "extern u8 g_SaveCardDirectory[0x168];",
         *extra_defines,
     ]
     for i, spec in enumerate(aliases):

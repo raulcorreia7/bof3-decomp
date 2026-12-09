@@ -103,9 +103,7 @@ extern u8 D_80181B18;
 extern NewGameStart D_801EBA44[];
 extern u8           D_801EC174[SCENARIO_COUNT][SCENE_FLAG_ROW_BYTES];
 extern u8           D_801EC214[][0x10];
-extern u8           g_BattleTargetRows[][4];
 FAKE_ALIAS_DECL(u8 D_801454FF);
-extern u8 D_80145518[][4];
 
 /* The start overlay's step counter at 0x80143B92. Menu_CampInit takes its address before the increment (lui/addiu of the base, then lhu/shu through it), so that unit needs the one-element table view. */
 typedef union CampMenuStepCounter {
@@ -245,7 +243,6 @@ FAKE_ALIAS_DECL(u8 D_80148654);
 #endif
 /* D_80148656, the party cursor, has no declaration here: its readers split between lb and lbu, so each unit keeps its own view. */
 FAKE_ALIAS_DECL(s8 g_PartyCursor);
-extern s8   D_80148658[6];
 /* The save/card probe's result word; the start rows read its low byte with LOBU, and etc/start/09 and etc/shop/00 test and store the whole word. */
 /* D_8018E990 */
 extern u8   g_SaveCardDirectory[];

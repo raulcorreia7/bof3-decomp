@@ -20,7 +20,7 @@
 #include "common/facing.h"
 #include <strings.h>
 
-extern s8 D_801448EA[1];
+FAKE_ALIAS_DECL(s8 D_801448EA[1]);
 /* The game state the overlay tests. */
 FAKE_ALIAS_DECL(u32 D_80145034); /* 0x80145034 */
 FAKE_ALIAS_DECL(u32 D_80145038);
@@ -129,11 +129,11 @@ void Fairy_RunCommu04Scene(void);
 /* func_801F228C */
 void Fairy_RunCommu05Scene(void);
 
-extern s32 D_801457AC;
+FAKE_ALIAS_DECL(s32 D_801457AC);
 
-extern u8 D_8018E9A1;
+FAKE_ALIAS_DECL(u8 D_8018E9A1);
 
-extern s32 D_8018E9A4;
+FAKE_ALIAS_DECL(s32 D_8018E9A4);
 
 void func_801F23A4(void);
 

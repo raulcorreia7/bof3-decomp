@@ -537,7 +537,7 @@ MATCH void Scene_RunFrame(void) {
 
 /* func_801F8160 */
 MATCH static void Scene_InitTowerChapter(void) {
-    SCENE_INIT_CHAPTER_FLAGS(D_80144EA8);
+    SCENE_INIT_CHAPTER_FLAGS(D_80144EA8[0]);
 }
 
 /* Momo Tower First Floor: run the scene hand-over for area 0x28, then the area 0x2A, 0x30, 0x36 and 0x41 tail. */
@@ -622,21 +622,28 @@ MATCH static void Scene_MomoTowerHandOver(void) {
                 index = Actor_FindFreeSpawned();
                 *slot = index;
                 if (index != 0xFF) {
-                    D_80143FC8[*slot * 0x74u]             = 1;
-                    D_80143FCD[*slot * 0x74u]             = 0x13;
+                    /* FAKE: retail indexes D_80143FC8/CD/D1 by 0x74-byte PS1 stride; host uses typed g_SpawnedActors. */
+                    FAKE(D_80143FC8[*slot * 0x74u] = 1;)
+                    PORT(g_SpawnedActors[*slot].header.flags = 1;)
+                    FAKE(D_80143FCD[*slot * 0x74u] = 0x13;)
+                    PORT(g_SpawnedActors[*slot].type = 0x13;)
                     g_SpawnedActors[*slot].camera_angle.x = -0xC6;
                     FAKE_BARRIER();
                     g_SpawnedActors[*slot].camera_angle.y = D_801492DA;
                     FAKE_BARRIER();
                     g_SpawnedActors[*slot].camera_angle.z = D_801492DC;
                     FAKE_BARRIER();
-                    D_80143FD1[*slot * 0x74u] = 0x40;
+                    FAKE(D_80143FD1[*slot * 0x74u] = 0x40;)
+                    PORT(g_SpawnedActors[*slot].layer = 0x40;)
                 }
                 index = Actor_FindFreeSpawned();
                 *slot = index;
                 if (index != 0xFF) {
-                    D_80143FC8[*slot * 0x74u] = 1;
-                    D_80143FCD[*slot * 0x74u] = 0x2E;
+                    /* FAKE: retail indexes D_80143FC8/CD by 0x74-byte PS1 stride; host uses typed g_SpawnedActors. */
+                    FAKE(D_80143FC8[*slot * 0x74u] = 1;)
+                    PORT(g_SpawnedActors[*slot].header.flags = 1;)
+                    FAKE(D_80143FCD[*slot * 0x74u] = 0x2E;)
+                    PORT(g_SpawnedActors[*slot].type = 0x2E;)
                 }
             }
         }

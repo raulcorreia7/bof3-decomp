@@ -10,7 +10,6 @@
 
 #define FAIRY_WORD_PHRASE_TEXT(idx) ((u8*)AREA_MESSAGE_TABLE + MEM(u16, PSX_ARENA_TEXT + (256 + (idx)) * 2))
 
-extern u8 D_801457E8[][5];
 /* g_EmiOverlayHeader */
 /* D_801DAAA8 */
 extern u8 g_NameEntryPage;

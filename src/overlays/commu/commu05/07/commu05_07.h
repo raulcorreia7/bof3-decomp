@@ -33,7 +33,6 @@ void        Fairy_DrawBirthPage(s16 x, s16 y, u8 group);
 void        Fairy_DrawUpdatePage(s16 x, s16 y, u8 group);
 /* func_801D1724 */
 void        Fairy_DrawReportFrame(u16 x, u16 y);
-extern u8   D_801457E8[][5];
 extern char D_801D0C04[];
 
 /* The background panel's cell origins, a u and a v byte per tile:

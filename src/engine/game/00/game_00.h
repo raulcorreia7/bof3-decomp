@@ -256,9 +256,9 @@ FAKE_ALIAS_DECL(u8 g_GameLastCellType); /* 0x80143F06 */
 FAKE_ALIAS_DECL(volatile u32 g_GameLastX); /* 0x80143F08 */
 /* D_80143F0C */
 FAKE_ALIAS_DECL(volatile u32 g_GameLastY); /* 0x80143F0C */
-extern s16 D_80143F16;                     /* 0x80143F16; signed high halfword of the context bundle */
-extern s16 D_80143F1A;                     /* 0x80143F1A */
-extern s16 D_80143F2A;                     /* integer half of g_EncounterOriginY */
+FAKE_ALIAS_DECL(s16 D_80143F16);           /* 0x80143F16; signed high halfword of the context bundle */
+FAKE_ALIAS_DECL(s16 D_80143F1A);           /* 0x80143F1A */
+FAKE_ALIAS_DECL(s16 D_80143F2A);           /* integer half of g_EncounterOriginY */
 /* Scene step byte, countdown halfword and the slot index cached in the scratchpad byte at 0x1F800000. */
 /* D_80143F49 */
 FAKE_ALIAS_DECL(u8 g_AreaScrollMode);
@@ -269,12 +269,10 @@ extern s8          D_80143F4E; /* 0x80143F4E */
 /* D_80143F86 */
 FAKE_ALIAS_DECL(s16 g_ScrollHeight); /* the exe declares it as an array; the scalar keeps these bytes */
 FAKE_ALIAS_DECL(s8 D_801448E8);      /* 0x801448E8 */
-extern s16 D_801448F0;               /* 0x801448F0 */
-extern u8  D_80144F5E[];             /* 0x80144F5E */
+FAKE_ALIAS_DECL(s16 D_801448F0);     /* 0x801448F0 */
 FAKE_ALIAS_DECL(u8 D_80144FC4[]);    /* 0x80144FC4; per-slot spawn-gate flag bytes */
 FAKE_ALIAS_DECL(u8 D_80145004[]);    /* 0x80145004 */
 FAKE_ALIAS_DECL(s32 D_8014503C);     /* 0x8014503C */
-extern u8 D_801457AB;
 extern u8 D_80145E9B;
 FAKE_ALIAS_DECL(u8 D_80145F00); /* 0x80145F00 */
 extern u16 D_80145FB8;          /* 0x80145FB8 */
@@ -291,8 +289,8 @@ extern u8 D_801468BE[];          /* 0x801468BE */
 extern u8 D_801468C2[];          /* 0x801468C2 */
 /* D_80147A58 */
 FAKE_ALIAS_DECL(s8 D_80148654);      /* 0x80148654 */
-extern s8        D_80148656;         /* 0x80148656 */
-extern s8        D_801490E0;         /* 0x801490E0 */
+extern s8 D_80148656;                /* 0x80148656 */
+FAKE_ALIAS_DECL(s8 D_801490E0);      /* 0x801490E0 */
 extern u8*       g_EncounterZones[]; /* the exe declares it as const EncounterZone lists; these units walk the bytes */
 extern Offset2   g_FacingOffsets[];  /* 0x80181AC0 */
 extern s8        D_80181B00[][2];    /* the x and y cell step of each facing */

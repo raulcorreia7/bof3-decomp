@@ -299,7 +299,7 @@ MATCH void func_801D78FC(void) {
             g_BattleChoicePhase       = 4;
             D_80148624                = 1;
             g_UIPanelTasks[19].active = 0;
-            D_80148658[0]             = 0;
+            D_80148658                = 0;
             D_8014857D                = D_8014857C;
             D_80148651++;
         } else if (Char_CanUseAbility(panel->v.abilities.type, panel->v.abilities.member, ability_id) != 0) {
@@ -341,7 +341,7 @@ MATCH void func_801D7E4C(void) {
     *flag = 0;
     if (state == 0) {
         x                                                           = g_UIPanelTasks[MENU_START_PANEL_ITEMS].pos.vx;
-        y                                                           = D_80148658[0] * 0x36;
+        y                                                           = D_80148658 * 0x36;
         *latch                                                      = 1;
         g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].v.frame.color = 1;
         g_UIPanelTasks[19].pos.vx                                   = x;
@@ -351,7 +351,7 @@ MATCH void func_801D7E4C(void) {
     }
     buttons = INPUT_REPEATED(g_PadStates[0].pressed, INPUT_DIRECTIONAL);
     count   = Party_CountOrder(PARTY_ORDER_FIELD);
-    cursor  = D_80148658;
+    cursor  = &D_80148658;
     old     = *cursor;
     if (buttons & PADLup) {
         *cursor -= 1;
@@ -364,7 +364,7 @@ MATCH void func_801D7E4C(void) {
             *cursor = 0;
         }
     }
-    sel = (s8*)D_80148658;
+    sel = &D_80148658;
     if ((s8)old != *sel) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
     }

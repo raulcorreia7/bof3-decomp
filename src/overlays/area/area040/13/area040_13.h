@@ -13,7 +13,6 @@
 
 /* The game-overlay state bytes the cancel path resets. */
 
-extern u8 D_80144EA8[];
 FAKE_ALIAS_DECL(u8 D_80144EA9);
 extern s8 D_80181B00[][2];
 
