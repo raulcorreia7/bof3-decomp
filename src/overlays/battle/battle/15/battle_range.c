@@ -98,13 +98,14 @@ MATCH static void Battle_DrawScreenGradient(void) {
     prim = GFX_CURSOR(POLY_G4);
     SetPolyG4(prim);
     if (g_BattleEffectBattler->facing & 0x1) {
-        setXY4(prim, 0, 0, 319, 0, 0, 239, 319, 239);
+        setXY4(prim, DECOMP_WS_FULLSCREEN_X(), 0, DECOMP_WS_FULLSCREEN_RIGHT() - 1, 0, DECOMP_WS_FULLSCREEN_X(), 239,
+               DECOMP_WS_FULLSCREEN_RIGHT() - 1, 239);
     } else {
-        prim->x2 = 319;
+        prim->x2 = DECOMP_WS_FULLSCREEN_RIGHT() - 1;
         prim->y1 = 0;
-        setXY0(prim, 319, 0);
-        prim->x3 = 0;
-        prim->x1 = 0;
+        setXY0(prim, DECOMP_WS_FULLSCREEN_RIGHT() - 1, 0);
+        prim->x3 = DECOMP_WS_FULLSCREEN_X();
+        prim->x1 = DECOMP_WS_FULLSCREEN_X();
         prim->y3 = 239;
         prim->y2 = 239;
     }

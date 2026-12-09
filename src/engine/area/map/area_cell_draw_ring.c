@@ -72,13 +72,13 @@ MATCH void Area_CellDrawRing(void) {
     if (base_inset >= (s16)distance_steps) {
         distance_inset = base_inset - (s16)distance_steps;
     }
-    RING_INSET = distance_inset;
+    RING_INSET = DECOMP_WS_RING_INSET(distance_inset);
     if (g_GameArea.request_flags & AREA_LOAD_FLAG_WORLD_MAP) {
         world_map_inset = 0;
         if (distance_inset >= 2) {
             world_map_inset = distance_inset - 2;
         }
-        RING_INSET = world_map_inset;
+        RING_INSET = DECOMP_WS_RING_INSET(world_map_inset);
     }
     draw_row = 0;
     if (g_AreaSceneMode == 0x23) {
@@ -126,7 +126,7 @@ MATCH void Area_CellDrawRing(void) {
                 gte_ldv0(&g_ScratchPadVectors[0]);
                 gte_rtps();
                 gte_stsxy(screen_xy);
-                if (((u16)(screen_xy[0] + 0x32) >= 0x1A5U) || ((u16)(screen_xy[1] + 0xC8) >= 0x1EBU)) {
+                if (DECOMP_WS_CELL_CULL_X(screen_xy[0]) || ((u16)(screen_xy[1] + 0xC8) >= 0x1EBU)) {
                     Area_CellReleasePrims(cell);
                 } else {
                     prim_slot = cell->prim_slot & AREA_CELL_PRIM_MASK;

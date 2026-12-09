@@ -404,8 +404,8 @@ MATCH static void Fishing_ShopDrawBackdrop(void) {
         cursor = g_GfxPrimCursor;
         SetPolyFT4((POLY_FT4*)cursor);
         quad_tpage                 = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256);
-        ((POLY_FT4*)cursor)->x1    = i * SCREEN_HALF_WIDTH + SCREEN_HALF_WIDTH;
-        ((POLY_FT4*)cursor)->x0    = i * SCREEN_HALF_WIDTH;
+        ((POLY_FT4*)cursor)->x1    = DECOMP_WS_RIGHT_IF(i == 1, i * SCREEN_HALF_WIDTH + SCREEN_HALF_WIDTH);
+        ((POLY_FT4*)cursor)->x0    = DECOMP_WS_LEFT_IF(i == 0, i * SCREEN_HALF_WIDTH);
         ((POLY_FT4*)cursor)->tpage = quad_tpage;
         ((POLY_FT4*)cursor)->clut  = getClut(0, 490);
         ((POLY_FT4*)cursor)->y0    = 0;

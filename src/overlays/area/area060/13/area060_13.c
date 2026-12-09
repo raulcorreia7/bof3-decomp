@@ -46,7 +46,8 @@ MATCH void func_801F2C90(void) {
     poly = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(poly);
     SetShadeTex(poly, 1);
-    setXY4(poly, 0, 0x38, 0x140, 0x38, 0, 0x58, 0x140, 0x58);
+    setXY4(poly, DECOMP_WS_FULLSCREEN_X(), 0x38, DECOMP_WS_FULLSCREEN_RIGHT(), 0x38, DECOMP_WS_FULLSCREEN_X(), 0x58,
+           DECOMP_WS_FULLSCREEN_RIGHT(), 0x58);
     setUV4(poly, 0, 0, 0xFF, 0, 0, 0x40, 0xFF, 0x40);
     poly->tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256);
     poly->clut  = getClut(0, 484);
@@ -60,7 +61,7 @@ MATCH void func_801F2C90(void) {
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256), rect);
     GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(DR_MODE));
 
-    for (i = 0; i < 3; i++) {
+    for (i = DECOMP_WS_CLOUD_START(); i < 3; i++) {
         poly = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(poly);
         SetShadeTex(poly, 1);
@@ -92,8 +93,9 @@ MATCH void func_801F2C90(void) {
         quad = &quads[i];
         SetPolyG4(quad);
         PSX_SET_SEMI_TRANSPARENT(quad);
-        setXY4(quad, x_stops[i], 0x40, x_next[i], 0x40, x_stops[i], D_801F3344[i] + band_offset, x_next[i],
-               D_801F3344[1 + i] + band_offset);
+        setXY4(quad, DECOMP_WS_LEFT_IF(i == 0, x_stops[i]), 0x40, DECOMP_WS_RIGHT_IF(i == 3, x_next[i]), 0x40,
+               DECOMP_WS_LEFT_IF(i == 0, x_stops[i]), D_801F3344[i] + band_offset,
+               DECOMP_WS_RIGHT_IF(i == 3, x_next[i]), D_801F3344[1 + i] + band_offset);
         setRGB0(quad, 0xFF, 0xFF, 0xFF);
         setRGB1(quad, 0xFF, 0xFF, 0xFF);
         setRGB2(quad, 0, 0, 0);

@@ -127,7 +127,7 @@ MATCH static void Area_DrawBackdrop(s32 y_offset) {
     prim = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
     SetShadeTex(prim, 1);
-    setXY4(prim, 0, 0, 0x100, 0, 0, 0x100, 0x100, 0x100);
+    setXY4(prim, DECOMP_WS_FULLSCREEN_X(), 0, 0x100, 0, DECOMP_WS_FULLSCREEN_X(), 0x100, 0x100, 0x100);
     setUV4(prim, 0, 0, 0xFF, 0, 0, 0xFF, 0xFF, 0xFF);
     prim->tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 576, 256);
     prim->clut  = getClut(0, 487);
@@ -136,7 +136,7 @@ MATCH static void Area_DrawBackdrop(s32 y_offset) {
     prim = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
     SetShadeTex(prim, 1);
-    setXY4(prim, 0x100, 0, 0x140, 0, 0x100, 0x100, 0x140, 0x100);
+    setXY4(prim, 0x100, 0, DECOMP_WS_FULLSCREEN_RIGHT(), 0, 0x100, 0x100, DECOMP_WS_FULLSCREEN_RIGHT(), 0x100);
     setUV4(prim, 0, 0, 0x40, 0, 0, 0xFF, 0x40, 0xFF);
     prim->tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 576, 256);
     prim->clut  = getClut(0, 487);

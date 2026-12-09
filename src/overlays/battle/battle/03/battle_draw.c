@@ -91,7 +91,7 @@ MATCH void Battle_DrawDimOverlay(void) {
     tile = GFX_CURSOR(TILE);
     SetTile(tile);
     setWH(tile, 960, SCREEN_HEIGHT);
-    setXY0(tile, 0, 0);
+    setXY0(tile, DECOMP_WS_FULLSCREEN_X(), 0);
     setRGB0(tile, 40, 40, 40);
     PSX_SET_SEMI_TRANSPARENT(tile);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(TILE));
@@ -106,6 +106,7 @@ MATCH void Battle_DrawFadeTile(s16 x, s16 y, u8 size_index) {
     SetTile(tile);
     setXY0(tile, x, y);
     LOHU(tile->w) = D_801EAE50[size_index * 2];
+    DECOMP_WS_EXPAND_TILE(tile);
     LOHU(tile->h) = D_801EAE52[size_index * 2];
     setRGB0(tile, g_ScratchPad.cells.bytes[0], g_ScratchPad.cells.bytes[1], g_ScratchPad.cells.bytes[2]);
     PSX_SET_SEMI_TRANSPARENT(tile);
@@ -165,8 +166,9 @@ MATCH void Battle_DrawTile(s16 x, s16 y, u8 template_index, u16 packed_color, u8
     SetTile(tile);
     setXY0(tile, x, y);
     tile->w = D_801EAE50[template_index * 2];
-    color   = packed_color;
-    height  = D_801EAE52[template_index * 2];
+    DECOMP_WS_EXPAND_TILE(tile);
+    color  = packed_color;
+    height = D_801EAE52[template_index * 2];
     setRGB0(tile, (color >> 7) & 0xF8, (color >> 2) & 0xF8, PSX_COLOR_R(packed_color) * 8);
     tile->h = height;
     SetSemiTrans(tile, semi_trans);
