@@ -27,7 +27,7 @@
 #include "sys/task.h"
 
 /* The record's size, its stride in the table and the table's row count. */
-#define ACTOR_SIZE            DECOMP_SIZEOF(Actor, 0x98)
+#define ACTOR_SIZE            sizeof(Actor)
 #define ACTOR_COUNT           30
 
 /* Ask whether a work row is live: the update walks only rows with the in-use bit set. */
@@ -275,7 +275,7 @@ ASSERT_OFFSET(Actor, walk_dest_y, 0x84);
 ASSERT_OFFSET(Actor, best_dist_sq, 0x88);
 ASSERT_OFFSET(Actor, ext, 0x8C);
 ASSERT_OFFSET(Actor, fish_row, 0x92);
-ASSERT_SIZE(Actor, ACTOR_SIZE);
+ASSERT_SIZE(Actor, 0x98);
 
 /* The shared 0x74-byte actor prefix used by Actor and ScrollActor. */
 typedef struct ActorBase {

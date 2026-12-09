@@ -22,7 +22,7 @@
 #define MENU_PANEL_HIDDEN_X    (-150)
 #define MENU_PANEL_HIDDEN_Y    (-20)
 
-#define MENU_PANEL_TASK_SIZE   DECOMP_SIZEOF(MenuPanelTask, 0x24)
+#define MENU_PANEL_TASK_SIZE   sizeof(MenuPanelTask)
 #define MENU_CHOICE_PANEL_SIZE MENU_PANEL_TASK_SIZE
 
 /* One panel animation body: the panel moves along the member in fixed pixel
@@ -103,7 +103,7 @@ ASSERT_OFFSET(MenuChoicePanel, group_first, 0x0B);
 ASSERT_OFFSET(MenuChoicePanel, group_cursor, 0x0C);
 ASSERT_OFFSET(MenuChoicePanel, drawn_cursor, 0x0D);
 ASSERT_OFFSET(MenuChoicePanel, confirm_timer, 0x12);
-ASSERT_SIZE(MenuChoicePanel, MENU_CHOICE_PANEL_SIZE);
+ASSERT_SIZE(MenuChoicePanel, 0x24);
 
 /* What a list panel lists: the shop's item list reads a price discount (and
  * dims the whole list when it is set), the ability lists read whose abilities
@@ -564,7 +564,7 @@ ASSERT_OFFSET(MenuPanelTask, ap_extra_bar, 0x0E);
 ASSERT_OFFSET(MenuPanelTask, layer, 0x0F);
 ASSERT_OFFSET(MenuPanelTask, u, 0x10);
 ASSERT_OFFSET(MenuPanelTask, item_table, 0x20);
-ASSERT_SIZE(MenuPanelTask, MENU_PANEL_TASK_SIZE);
+ASSERT_SIZE(MenuPanelTask, 0x24);
 
 /* The shop's choice panel is slot 7 of g_UIPanelTasks (0x8014842C), built by
  * `emi/etc/shop/00@0x801D2828` and `@0x801D334C`. Its retail symbol is
