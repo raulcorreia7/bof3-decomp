@@ -49,7 +49,7 @@ jobs:
               files=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename') || files=
               file_count=$(printf '%s\n' "$files" | grep -c . || true)
               if [ "$file_count" -gt 0 ] && [ "$file_count" -lt 300 ] && \
-                 ! printf '%s\n' "$files" | grep -qE '^(include/|tools/(checks/[^/]+\.py|setup\.sh))$'; then
+                 ! printf '%s\n' "$files" | grep -E '^(include/|tools/(checks/[^/]+\.py|setup\.sh))$' >/dev/null; then
                 skip=true
               fi
             fi
@@ -81,8 +81,8 @@ jobs:
             # The base commit and every commit of the pull request are in the clone (fetch-depth: 0).
             files=$(git diff --name-only "${{ github.event.pull_request.base.sha }}...HEAD") || files=unknown
             code=false
-            if printf '%s\n' "$files" | grep -qvE '^(.*\.md|docs/.*|LICENSE[^/]*|NOTICE|\.github/ISSUE_TEMPLATE/.*)$'; then code=true; fi
-            if printf '%s\n' "$files" | grep -qE '^\.github/workflows/'; then code=true; fi
+            if printf '%s\n' "$files" | grep -vE '^(.*\.md|docs/.*|LICENSE[^/]*|NOTICE|\.github/ISSUE_TEMPLATE/.*)$' >/dev/null; then code=true; fi
+            if printf '%s\n' "$files" | grep -E '^\.github/workflows/' >/dev/null; then code=true; fi
           fi
           echo "code=$code" >> "$GITHUB_OUTPUT"
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
