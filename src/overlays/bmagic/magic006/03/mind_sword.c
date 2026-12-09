@@ -2,15 +2,15 @@
 #include "magic006_03.h"
 
 typedef struct BMagicMindSwordBladeStepHandlers {
-    Callback steps[6];
+    GuestCallback steps[6];
 } BMagicMindSwordBladeStepHandlers;
 
 typedef struct BMagicMindSwordSparkStepHandlers {
-    Callback steps[3];
+    GuestCallback steps[3];
 } BMagicMindSwordSparkStepHandlers;
 
 typedef struct BMagicMindSwordFlashStepHandlers {
-    Callback steps[4];
+    GuestCallback steps[4];
 } BMagicMindSwordFlashStepHandlers;
 
 static const BMagicMindSwordBladeStepHandlers s_BMagicMindSwordBladeStepHandlers;
@@ -60,7 +60,7 @@ MATCH static void BMagic_MindSwordBladeUpdate(void) {
     BMagicMindSwordBladeStepHandlers handlers;
 
     handlers = s_BMagicMindSwordBladeStepHandlers;
-    SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Battle_ProjectRange();
         if (SELF(PartyMember)->param.timer != 0) {
@@ -355,7 +355,7 @@ MATCH static void BMagic_MindSwordSparkUpdate(void) {
     BMagicMindSwordSparkStepHandlers handlers;
 
     handlers = s_BMagicMindSwordSparkStepHandlers;
-    SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Battle_ProjectRange();
         BMagic_MindSwordSparkDraw();
@@ -438,7 +438,7 @@ MATCH static void BMagic_MindSwordFlashUpdate(void) {
     BMagicMindSwordFlashStepHandlers handlers;
 
     handlers = s_BMagicMindSwordFlashStepHandlers;
-    SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(handlers.steps, SELF(PartyMember)->header.step);
     BMAGIC_DRAW_IF_RUNNING(BMagic_MindSwordFlashDraw);
 }
 
@@ -510,17 +510,17 @@ MATCH static void BMagic_MindSwordFlashDraw(void) {
 
 /* D_801EEC04 */
 static const BMagicMindSwordBladeStepHandlers s_BMagicMindSwordBladeStepHandlers = {
-    {BMagic_MindSwordBladeAppear, BMagic_MindSwordBladeSpin, BMagic_MindSwordCharge, BMagic_MindSwordBladeFly,
-     BMagic_MindSwordBladeBurst, Effect_TickOnTimerZero}
+    {GUEST_FN(BMagic_MindSwordBladeAppear), GUEST_FN(BMagic_MindSwordBladeSpin), GUEST_FN(BMagic_MindSwordCharge),
+     GUEST_FN(BMagic_MindSwordBladeFly), GUEST_FN(BMagic_MindSwordBladeBurst), GUEST_FN(Effect_TickOnTimerZero)}
 };
 /* D_801EEC1C */
 static const BMagicMindSwordSparkStepHandlers s_BMagicMindSwordSparkStepHandlers = {
-    {BMagic_MindSwordSparkStart, BMagic_MindSwordSparkGrow, Effect_CountDownTimer}
+    {GUEST_FN(BMagic_MindSwordSparkStart), GUEST_FN(BMagic_MindSwordSparkGrow), GUEST_FN(Effect_CountDownTimer)}
 };
 /* D_801EEC28 */
 static const BMagicMindSwordFlashStepHandlers s_BMagicMindSwordFlashStepHandlers = {
-    {BMagic_MindSwordFlashPlace, BMagic_MindSwordFlashGrow, Effect_NextStepOnLastTick,
-     Effect_TickOnTimerZero_801F0684}
+    {GUEST_FN(BMagic_MindSwordFlashPlace), GUEST_FN(BMagic_MindSwordFlashGrow), GUEST_FN(Effect_NextStepOnLastTick),
+     GUEST_FN(Effect_TickOnTimerZero_801F0684)}
 };
 
 /* D_801F0A24 */

@@ -3,6 +3,6 @@
 static EMIModuleId                                   s_BMagicModuleId = 0x18B;
 /* D_801EEC04 */
 BMagicKyrieOrbStepHandlers g_BMagicKyrieModeHandlers ALIGNED(4)       = {
-    {(Callback)BMagic_KyrieOrbPlace, (Callback)BMagic_KyrieOrbEmit, (Callback)BMagic_KyrieOrbHold,
-     (Callback)Effect_TickOnZeroTick}
+    {GUEST_FN(BMagic_KyrieOrbPlace), GUEST_FN(BMagic_KyrieOrbEmit), GUEST_FN(BMagic_KyrieOrbHold),
+     GUEST_FN(Effect_TickOnZeroTick)}
 };

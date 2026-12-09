@@ -11,4 +11,9 @@
  * byte with lbu. */
 #define SYS_DISPATCH_BYTE(handlers, byte)         (handlers)[(byte)]()
 
+/* The same two dispatches through a handler table of GuestCallback cells. */
+#define SYS_DISPATCH_TASK_CELL(handlers, member, work)                          \
+    CALL_GUEST((handlers)[((u8*)(work))[DECOMP_OFFSETOF(TaskBytes, member)]])()
+#define SYS_DISPATCH_BYTE_CELL(handlers, byte) CALL_GUEST((handlers)[(byte)])()
+
 #endif

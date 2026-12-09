@@ -4,7 +4,7 @@
 static void Effect_SetActiveActorMatrix(void);
 
 typedef struct BMagicLavaburstStepHandlers {
-    Callback steps[3];
+    GuestCallback steps[3];
 } BMagicLavaburstStepHandlers;
 
 static const BMagicLavaburstStepHandlers s_BMagicLavaburstStepHandlers;
@@ -16,7 +16,7 @@ MATCH static void BMagic_LavaburstTask(void) {
     PartyMember*                saved_battler;
     u8                          i;
 
-    SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(handlers.steps, SELF(PartyMember)->header.mode);
 
     BMAGIC_RUN_EFFECT_SLOTS(D_801F0578, BMagic_LavaburstSlotUpdate);
 }
@@ -242,5 +242,6 @@ MATCH void BMagic_LavaburstChildEnd(void) {
 
 /* D_801EEC04 */
 static const BMagicLavaburstStepHandlers s_BMagicLavaburstStepHandlers = {
-    {BMagic_LavaburstStart, Effect_RequestTargetOnTimerZero, Effect_MarkDamagedOnZeroTick}
+    {GUEST_FN(BMagic_LavaburstStart), GUEST_FN(Effect_RequestTargetOnTimerZero),
+     GUEST_FN(Effect_MarkDamagedOnZeroTick)}
 };

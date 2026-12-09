@@ -2,7 +2,7 @@
 #include "magic096_03.h"
 
 typedef struct BMagicBlizzardShardStepHandlers {
-    Callback steps[5];
+    GuestCallback steps[5];
 } BMagicBlizzardShardStepHandlers;
 
 static const BMagicBlizzardShardStepHandlers s_BMagicBlizzardShardStepHandlers;
@@ -68,7 +68,7 @@ static void BMagic_BlizzardShardDrawFan(void);
 MATCH void BMagic_BlizzardShardUpdate(void) {
     BMagicBlizzardShardStepHandlers handlers = s_BMagicBlizzardShardStepHandlers;
 
-    SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         BMagic_BlizzardShardSetMatrix();
         BMagic_BlizzardShardDrawCrystal();
@@ -358,8 +358,8 @@ MATCH static void BMagic_BlizzardTargetCenter(void) {
 
 /* D_801EEC10 */
 static const BMagicBlizzardShardStepHandlers s_BMagicBlizzardShardStepHandlers = {
-    {BMagic_BlizzardShardStart, BMagic_BlizzardShardGrow, Effect_CountDownTickerAndStep, Effect_CountDownTimerStep,
-     Effect_WaitThenEnd}
+    {GUEST_FN(BMagic_BlizzardShardStart), GUEST_FN(BMagic_BlizzardShardGrow), GUEST_FN(Effect_CountDownTickerAndStep),
+     GUEST_FN(Effect_CountDownTimerStep), GUEST_FN(Effect_WaitThenEnd)}
 };
 
 /* D_801F0408 */

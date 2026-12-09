@@ -2,11 +2,11 @@
 
 /* D_801EEC04 */
 BMagicBonebreakStepHandlers g_BMagicBonebreakStepHandlers ALIGNED(4) = {
-    {(Callback)BMagic_BonebreakStart, (Callback)Effect_ReleaseActiveBattlerOnTickerZero,
-     (Callback)Effect_StartPlaying}
+    {GUEST_FN(BMagic_BonebreakStart), GUEST_FN(Effect_ReleaseActiveBattlerOnTickerZero),
+     GUEST_FN(Effect_StartPlaying)}
 };
 /* D_801EEC10 */
 BMagicBonebreakSequenceStepHandlers g_BMagicBonebreakHitStepHandlers ALIGNED(4) = {
-    {(Callback)Effect_SetDuration, (Callback)BMagic_BonebreakSpawn, (Callback)BMagic_BonebreakWaitScript,
-     (Callback)BMagic_BonebreakFade, (Callback)BMagic_BonebreakWaitTick, (Callback)Effect_End}
+    {GUEST_FN(Effect_SetDuration), GUEST_FN(BMagic_BonebreakSpawn), GUEST_FN(BMagic_BonebreakWaitScript),
+     GUEST_FN(BMagic_BonebreakFade), GUEST_FN(BMagic_BonebreakWaitTick), GUEST_FN(Effect_End)}
 };

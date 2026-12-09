@@ -2,13 +2,13 @@
 
 /* D_801EEC04 */
 BMagicSanctuaryStepHandlers g_BMagicSanctuaryStepHandlers ALIGNED(4) = {
-    {(Callback)BMagic_SanctuaryStart, (Callback)BMagic_SanctuaryMessage, (Callback)BMagic_SanctuaryEnd}
+    {GUEST_FN(BMagic_SanctuaryStart), GUEST_FN(BMagic_SanctuaryMessage), GUEST_FN(BMagic_SanctuaryEnd)}
 };
 /* D_801EEC10 */
 const BMagicSanctuaryStepHandlers g_BMagicSanctuaryWaveStepHandlers ALIGNED(4) = {
-    {(Callback)BMagic_SanctuaryRingStart, (Callback)BMagic_SanctuaryWaveExpand, (Callback)Effect_TickDownAndClear}
+    {GUEST_FN(BMagic_SanctuaryRingStart), GUEST_FN(BMagic_SanctuaryWaveExpand), GUEST_FN(Effect_TickDownAndClear)}
 };
 /* D_801EEC1C */
 const BMagicSanctuaryStepHandlers g_BMagicSanctuaryRippleStepHandlers ALIGNED(4) = {
-    {(Callback)BMagic_SanctuaryMoteWait, (Callback)BMagic_SanctuaryMoteSlow, (Callback)BMagic_SanctuaryRippleFade}
+    {GUEST_FN(BMagic_SanctuaryMoteWait), GUEST_FN(BMagic_SanctuaryMoteSlow), GUEST_FN(BMagic_SanctuaryRippleFade)}
 };

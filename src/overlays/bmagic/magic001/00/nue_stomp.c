@@ -15,25 +15,27 @@ static void BMagic_NueStompChildStomp(void);
 static void BMagic_NueStompFall(void);
 
 typedef struct BMagicNueStompChildStepHandlers {
-    Callback steps[11];
+    GuestCallback steps[11];
 } BMagicNueStompChildStepHandlers;
 
 typedef struct BMagicNueStompJumpStepHandlers {
-    Callback steps[3];
+    GuestCallback steps[3];
 } BMagicNueStompJumpStepHandlers;
 
 /* D_801EEC10 */
 static const BMagicNueStompChildStepHandlers s_BMagicNueStompChildStepHandlers = {
-    {BMagic_NueStompChildBegin, BMagic_NueStompChildLeap, BMagic_NueStompChildRise, BMagic_NueStompChildDrop,
-     BMagic_NueStompChildCrouch, BMagic_NueStompChildBounce, BMagic_NueStompFall, BMagic_NueStompChildStomp,
-     BMagic_NueStompChildLand, BMagic_NueStompChildDim, BMagic_NueStompChildFade}
+    {GUEST_FN(BMagic_NueStompChildBegin), GUEST_FN(BMagic_NueStompChildLeap), GUEST_FN(BMagic_NueStompChildRise),
+     GUEST_FN(BMagic_NueStompChildDrop), GUEST_FN(BMagic_NueStompChildCrouch), GUEST_FN(BMagic_NueStompChildBounce),
+     GUEST_FN(BMagic_NueStompFall), GUEST_FN(BMagic_NueStompChildStomp), GUEST_FN(BMagic_NueStompChildLand),
+     GUEST_FN(BMagic_NueStompChildDim), GUEST_FN(BMagic_NueStompChildFade)}
 };
 static void BMagic_NueStompEndWhenChildDone_801EFA14(void);
 static void BMagic_NueStompJumpStart(void);
 
 /* D_801EEC3C */
 static const BMagicNueStompJumpStepHandlers s_BMagicNueStompJumpStepHandlers = {
-    {BMagic_NueStompJumpStart, BMagic_NueStompEndWhenChildDone_801EFA14, Effect_StartPlaying_801EFA84}
+    {GUEST_FN(BMagic_NueStompJumpStart), GUEST_FN(BMagic_NueStompEndWhenChildDone_801EFA14),
+     GUEST_FN(Effect_StartPlaying_801EFA84)}
 };
 static void BMagic_NueStompJumpChildBegin(void);
 static void BMagic_NueStompJumpChildDim(void);
@@ -266,7 +268,7 @@ MATCH static void BMagic_NueStompJumpTask(void) {
     BMagicNueStompJumpStepHandlers handlers;
 
     handlers = s_BMagicNueStompJumpStepHandlers;
-    SYS_DISPATCH_TASK(handlers.steps, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(handlers.steps, mode, g_Self);
 }
 
 /* Copy the active battler into a new effect as BMagic_NueStompStart does. */

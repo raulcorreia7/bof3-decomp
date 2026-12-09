@@ -2,5 +2,5 @@
 
 /* D_801EEC1C */
 BMagicDrawRingsStepHandlers BMagic_EffectStepHandlers ALIGNED(4) = {
-    {(Callback)BMagic_ReviveSparkLaunch, (Callback)Effect_RingSpreadRise, (Callback)Effect_RingSpreadFade}
+    {GUEST_FN(BMagic_ReviveSparkLaunch), GUEST_FN(Effect_RingSpreadRise), GUEST_FN(Effect_RingSpreadFade)}
 };

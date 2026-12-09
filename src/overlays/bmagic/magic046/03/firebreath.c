@@ -2,7 +2,7 @@
 #include "magic046_03.h"
 
 typedef struct BMagicFirebreathMoteStepHandlers {
-    Callback steps[3];
+    GuestCallback steps[3];
 } BMagicFirebreathMoteStepHandlers;
 
 static const BMagicFirebreathMoteStepHandlers s_BMagicFirebreathMoteStepHandlers;
@@ -143,7 +143,7 @@ MATCH static void BMagic_FirebreathMoteUpdate(void) {
     BMagicFirebreathMoteStepHandlers handlers;
 
     handlers = s_BMagicFirebreathMoteStepHandlers;
-    SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         BMagic_FirebreathMoteSetMatrix();
         BMagic_FirebreathMoteDrawFlare();
@@ -331,7 +331,7 @@ MATCH static void BMagic_FirebreathMoteDrawFlare(void) {
 
 /* D_801EEC1C */
 static const BMagicFirebreathMoteStepHandlers s_BMagicFirebreathMoteStepHandlers = {
-    {BMagic_FirebreathMoteStart, BMagic_FirebreathMoteFlow, BMagic_FirebreathMoteFade}
+    {GUEST_FN(BMagic_FirebreathMoteStart), GUEST_FN(BMagic_FirebreathMoteFlow), GUEST_FN(BMagic_FirebreathMoteFade)}
 };
 
 /* D_801EFF34 */

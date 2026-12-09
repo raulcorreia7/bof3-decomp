@@ -2,5 +2,5 @@
 
 /* D_801EEC04 */
 BMagicRingModeHandlers g_BMagicRingModeHandlers ALIGNED(4) = {
-    {(Callback)BMagic_RingStart, (Callback)BMagic_RingExpand, (Callback)BMagic_RingEnd}
+    {GUEST_FN(BMagic_RingStart), GUEST_FN(BMagic_RingExpand), GUEST_FN(BMagic_RingEnd)}
 };

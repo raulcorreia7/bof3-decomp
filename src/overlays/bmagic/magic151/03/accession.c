@@ -3,11 +3,11 @@
 #include "menu/save_data.h"
 
 typedef struct BMagicAccessionCastStepHandlers {
-    Callback steps[5];
+    GuestCallback steps[5];
 } BMagicAccessionCastStepHandlers;
 
 typedef struct BMagicAccessionSequenceStepHandlers {
-    Callback steps[6];
+    GuestCallback steps[6];
 } BMagicAccessionSequenceStepHandlers;
 
 static const BMagicAccessionCastStepHandlers     s_BMagicAccessionSoloStepHandlers;
@@ -55,7 +55,7 @@ MATCH static void BMagic_AccessionSoloUpdate(void) {
     BMagicAccessionCastStepHandlers handlers;
 
     handlers = s_BMagicAccessionSoloStepHandlers;
-    SYS_DISPATCH_TASK(handlers.steps, sub_step, g_Self);
+    SYS_DISPATCH_TASK_CELL(handlers.steps, sub_step, g_Self);
 }
 
 /* func_801EEEA8 */
@@ -165,7 +165,7 @@ MATCH static void BMagic_AccessionMergeUpdate(void) {
     BMagicAccessionCastStepHandlers handlers;
 
     handlers = s_BMagicAccessionMergeStepHandlers;
-    SYS_DISPATCH_TASK(handlers.steps, sub_step, g_Self);
+    SYS_DISPATCH_TASK_CELL(handlers.steps, sub_step, g_Self);
 }
 
 /* Once the sequence has marked the task ready (byte 0x0B is 1), marks every party member's handler busy and loads the dragon-form archive the battler's facing selects. */
@@ -736,18 +736,19 @@ MATCH void BMagic_AccessionBandGrow(void) {
 
 /* D_801EEC10 */
 static const BMagicAccessionCastStepHandlers s_BMagicAccessionSoloStepHandlers = {
-    {BMagic_AccessionCastStart, BMagic_AccessionCastWait, BMagic_AccessionSoloLoad, BMagic_AccessionSoloShow,
-     BMagic_AccessionTransformEnd}
+    {GUEST_FN(BMagic_AccessionCastStart), GUEST_FN(BMagic_AccessionCastWait), GUEST_FN(BMagic_AccessionSoloLoad),
+     GUEST_FN(BMagic_AccessionSoloShow), GUEST_FN(BMagic_AccessionTransformEnd)}
 };
 
 /* D_801EEC24 */
 static const BMagicAccessionCastStepHandlers s_BMagicAccessionMergeStepHandlers = {
-    {BMagic_AccessionCastStart, BMagic_AccessionCastWait, BMagic_AccessionMergeLoad, BMagic_AccessionMerge,
-     BMagic_AccessionTransformEnd}
+    {GUEST_FN(BMagic_AccessionCastStart), GUEST_FN(BMagic_AccessionCastWait), GUEST_FN(BMagic_AccessionMergeLoad),
+     GUEST_FN(BMagic_AccessionMerge), GUEST_FN(BMagic_AccessionTransformEnd)}
 };
 
 /* D_801EEC38 */
 static const BMagicAccessionSequenceStepHandlers s_BMagicAccessionSequenceStepHandlers = {
-    {BMagic_AccessionSequenceSpawnBand, BMagic_AccessionSequenceSpawnGlow, BMagic_AccessionSequenceSpawnDome,
-     BMagic_AccessionSequenceWait, BMagic_AccessionWaitPhase, BMagic_AccessionSequenceEnd}
+    {GUEST_FN(BMagic_AccessionSequenceSpawnBand), GUEST_FN(BMagic_AccessionSequenceSpawnGlow),
+     GUEST_FN(BMagic_AccessionSequenceSpawnDome), GUEST_FN(BMagic_AccessionSequenceWait),
+     GUEST_FN(BMagic_AccessionWaitPhase), GUEST_FN(BMagic_AccessionSequenceEnd)}
 };

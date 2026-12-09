@@ -17,10 +17,10 @@
 #define BMAGIC_RING_BAND_SHRINK_LIMIT 0x10
 
 typedef struct BMagicRingModeHandlers {
-    Callback steps[3];
+    GuestCallback steps[3];
 } BMagicRingModeHandlers;
 
-ASSERT_PSX_SIZE(BMagicRingModeHandlers, 0x0C);
+ASSERT_SIZE(BMagicRingModeHandlers, 0x0C);
 
 /* D_801EEC04 */
 extern BMagicRingModeHandlers g_BMagicRingModeHandlers;

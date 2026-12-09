@@ -2,10 +2,10 @@
 
 /* D_801EEC04 */
 BMagicSparkleModeHandlers g_BMagicSparkleModeHandlers ALIGNED(4) = {
-    {(Callback)BMagic_SparkleInitQueueSound, (Callback)Effect_ReplacePaletteFade, (Callback)Effect_BrightenPalette,
-     (Callback)Effect_SparkleWait, (Callback)Effect_FadePaletteOut, (Callback)Effect_MarkDamagedOnZeroTick}
+    {GUEST_FN(BMagic_SparkleInitQueueSound), GUEST_FN(Effect_ReplacePaletteFade), GUEST_FN(Effect_BrightenPalette),
+     GUEST_FN(Effect_SparkleWait), GUEST_FN(Effect_FadePaletteOut), GUEST_FN(Effect_MarkDamagedOnZeroTick)}
 };
 /* D_801EEC1C */
 BMagicSparkleStepHandlers g_BMagicSparkleStepHandlers ALIGNED(4) = {
-    {(Callback)Effect_SparkleLaunch, (Callback)Effect_SparkleGrow, (Callback)Effect_SparkleFade}
+    {GUEST_FN(Effect_SparkleLaunch), GUEST_FN(Effect_SparkleGrow), GUEST_FN(Effect_SparkleFade)}
 };

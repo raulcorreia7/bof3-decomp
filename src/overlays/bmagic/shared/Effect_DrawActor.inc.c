@@ -5,7 +5,7 @@
 MATCH void Effect_DrawActor(void) {
     BMagicRingModeHandlers handlers = g_BMagicRingModeHandlers;
 
-    SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(handlers.steps, SELF(PartyMember)->header.mode);
     if (SELF(PartyMember)->header.flags != 0) {
         Battle_ProjectRange();
         SELF(PartyMember)->screen_y.value -= 0x10;

@@ -2,29 +2,29 @@
 
 /* D_801EEC04 */
 BMagicFlyingKickModeHandlers g_BMagicChargeTaskModeHandlers ALIGNED(4) = {
-    {(Callback)BMagic_ChargeInit, (Callback)BMagic_ChargeEnd, (Callback)Effect_StartPlaying,
-     (Callback)Effect_PlayOnce}
+    {GUEST_FN(BMagic_ChargeInit), GUEST_FN(BMagic_ChargeEnd), GUEST_FN(Effect_StartPlaying),
+     GUEST_FN(Effect_PlayOnce)}
 };
 /* D_801EEC14 */
 BMagicFlyingKickModeHandlers g_BMagicAirRaidModeHandlers ALIGNED(4) = {
-    {(Callback)BMagic_ChargeCopyBattler, (Callback)BMagic_ChargeEnd_801EF594, (Callback)Effect_StartPlaying_801EF610,
-     (Callback)Effect_PlayOnce}
+    {GUEST_FN(BMagic_ChargeCopyBattler), GUEST_FN(BMagic_ChargeEnd_801EF594), GUEST_FN(Effect_StartPlaying_801EF610),
+     GUEST_FN(Effect_PlayOnce)}
 };
 /* D_801EEC24 */
 BMagicFlyingKickModeHandlers g_BMagicFlyingKickTaskModeHandlers ALIGNED(4) = {
-    {(Callback)BMagic_FlyingKickInit, (Callback)BMagic_FlyingKickEnd, (Callback)Effect_StartPlaying_801EF9B0,
-     (Callback)Effect_PlayOnce}
+    {GUEST_FN(BMagic_FlyingKickInit), GUEST_FN(BMagic_FlyingKickEnd), GUEST_FN(Effect_StartPlaying_801EF9B0),
+     GUEST_FN(Effect_PlayOnce)}
 };
 /* D_801EEC34 */
 BMagicChargeLeadStepHandlers g_BMagicChargeLeadStepHandlers ALIGNED(4) = {
-    {(Callback)BMagic_ChargeLeadStart, (Callback)BMagic_ChargeLeadWaitAnim, (Callback)BMagic_ChargeLeadStrike,
-     (Callback)BMagic_ChargeLeadReturn, (Callback)BMagic_ChargeLeadWaitTrail, (Callback)BMagic_ChargeLeadStretch,
-     (Callback)BMagic_ChargeLeadRestore, (Callback)Effect_End}
+    {GUEST_FN(BMagic_ChargeLeadStart), GUEST_FN(BMagic_ChargeLeadWaitAnim), GUEST_FN(BMagic_ChargeLeadStrike),
+     GUEST_FN(BMagic_ChargeLeadReturn), GUEST_FN(BMagic_ChargeLeadWaitTrail), GUEST_FN(BMagic_ChargeLeadStretch),
+     GUEST_FN(BMagic_ChargeLeadRestore), GUEST_FN(Effect_End)}
 };
 /* D_801EEC54 */
 BMagicChargeTrailStepHandlers g_BMagicChargeTrailStepHandlers ALIGNED(4) = {
-    {(Callback)BMagic_ChargeTrailStart, (Callback)BMagic_ChargeTrailWaitAnim, (Callback)BMagic_ChargeTrailApproach,
-     (Callback)BMagic_ChargeTrailReturn, (Callback)Effect_TickDownAndClear}
+    {GUEST_FN(BMagic_ChargeTrailStart), GUEST_FN(BMagic_ChargeTrailWaitAnim), GUEST_FN(BMagic_ChargeTrailApproach),
+     GUEST_FN(BMagic_ChargeTrailReturn), GUEST_FN(Effect_TickDownAndClear)}
 };
 /* D_801EEC68 */
 Callback g_BMagicChargeImageStepHandlers[7] ALIGNED(4) = {

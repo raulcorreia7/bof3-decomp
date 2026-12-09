@@ -2,6 +2,6 @@
 
 /* D_801EEC04 */
 BMagicTemptationModeHandlers g_BMagicTemptationModeHandlers ALIGNED(4) = {
-    {(Callback)BMagic_TemptationInit, (Callback)BMagic_TemptationSpawnActors,
-     (Callback)BMagic_TemptationSpawnTargetEffects, (Callback)Effect_MarkDamagedOnZeroTick}
+    {GUEST_FN(BMagic_TemptationInit), GUEST_FN(BMagic_TemptationSpawnActors),
+     GUEST_FN(BMagic_TemptationSpawnTargetEffects), GUEST_FN(Effect_MarkDamagedOnZeroTick)}
 };

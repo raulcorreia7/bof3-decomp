@@ -2,7 +2,7 @@
 #include "magic040_03.h"
 
 typedef struct BMagicEnlightenRaysStepHandlers {
-    Callback steps[4];
+    GuestCallback steps[4];
 } BMagicEnlightenRaysStepHandlers;
 
 static const BMagicEnlightenRaysStepHandlers s_BMagicEnlightenRayStepHandlers;
@@ -94,7 +94,7 @@ MATCH static void BMagic_EnlightenRaysUpdate(void) {
     BMagicEnlightenRaysStepHandlers handlers = s_BMagicEnlightenRayStepHandlers;
     u8                              next_09;
 
-    SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(handlers.steps, SELF(PartyMember)->header.step);
     if ((SELF(PartyMember)->header.flags & BMAGIC_EFFECT_IN_USE) != 0 && SELF(PartyMember)->header.step != 0) {
         BMagic_EnlightenRaysDrawDisc();
         BMagic_EnlightenRaysDrawLines(SELF(PartyMember)->arg.count, SELF(PartyMember)->timer * 3);
@@ -228,7 +228,8 @@ MATCH static void BMagic_DrawShrinkingRing(void) {
 
 /* D_801EEC10 */
 static const BMagicEnlightenRaysStepHandlers s_BMagicEnlightenRayStepHandlers = {
-    {BMagic_EnlightenRaysPlace, Effect_CountUpTimersAndStep, Effect_HoldWaveStep, Effect_CountDownTimer}
+    {GUEST_FN(BMagic_EnlightenRaysPlace), GUEST_FN(Effect_CountUpTimersAndStep), GUEST_FN(Effect_HoldWaveStep),
+     GUEST_FN(Effect_CountDownTimer)}
 };
 
 /* D_801EFC6C */

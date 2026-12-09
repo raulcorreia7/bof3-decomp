@@ -2,7 +2,7 @@
 #include "magic219_03.h"
 
 typedef struct BMagicMagmaBreathStepHandlers {
-    Callback steps[4];
+    GuestCallback steps[4];
 } BMagicMagmaBreathStepHandlers;
 
 static const BMagicMagmaBreathStepHandlers s_BMagicMagmaBreathStepHandlers;
@@ -19,7 +19,7 @@ MATCH static void BMagic_MagmaBreathTask(void) {
     PartyMember*                  saved_battler;
     u8                            i;
 
-    SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(handlers.steps, SELF(PartyMember)->header.mode);
 
     BMAGIC_RUN_EFFECT_SLOTS(D_801EFA14, BMagic_DispatchEffectMode);
 }
@@ -266,7 +266,8 @@ MATCH static void BMagic_MagmaBreathRecordDrawGlow(void) {
 
 /* D_801EEC04 */
 static const BMagicMagmaBreathStepHandlers s_BMagicMagmaBreathStepHandlers = {
-    {BMagic_MagmaBreathStart, BMagic_MagmaBreathSpawn, BMagic_MagmaBreathImpact, Effect_MarkDamagedOnZeroTick}
+    {GUEST_FN(BMagic_MagmaBreathStart), GUEST_FN(BMagic_MagmaBreathSpawn), GUEST_FN(BMagic_MagmaBreathImpact),
+     GUEST_FN(Effect_MarkDamagedOnZeroTick)}
 };
 
 /* D_801EF9E8 */

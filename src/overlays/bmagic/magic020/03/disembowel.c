@@ -2,11 +2,11 @@
 #include "magic020_03.h"
 
 typedef struct BMagicDisembowelLeadStepHandlers {
-    Callback steps[8];
+    GuestCallback steps[8];
 } BMagicDisembowelLeadStepHandlers;
 
 typedef struct BMagicDisembowelShadowStepHandlers {
-    Callback steps[3];
+    GuestCallback steps[3];
 } BMagicDisembowelShadowStepHandlers;
 
 static const BMagicDisembowelLeadStepHandlers   s_BMagicDisembowelLeadStepHandlers;
@@ -126,7 +126,7 @@ MATCH void BMagic_DisembowelEnd(void) {
 MATCH static void BMagic_DisembowelLeadUpdate(void) {
     BMagicDisembowelLeadStepHandlers handlers = s_BMagicDisembowelLeadStepHandlers;
 
-    SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Area_AddGridActor();
     }
@@ -351,13 +351,13 @@ MATCH static void BMagic_DisembowelDrawFlash(void) {
 
 /* D_801EEC1C */
 static const BMagicDisembowelLeadStepHandlers s_BMagicDisembowelLeadStepHandlers = {
-    {BMagic_DisembowelLeadStart, BMagic_DisembowelLeadApproach, BMagic_DisembowelLeadPose,
-     BMagic_DisembowelLeadWaitSlashes, BMagic_DisembowelLeadDim, BMagic_DisembowelLeadFade,
-     BMagic_DisembowelLeadBrighten, Effect_End}
+    {GUEST_FN(BMagic_DisembowelLeadStart), GUEST_FN(BMagic_DisembowelLeadApproach), GUEST_FN(BMagic_DisembowelLeadPose),
+     GUEST_FN(BMagic_DisembowelLeadWaitSlashes), GUEST_FN(BMagic_DisembowelLeadDim),
+     GUEST_FN(BMagic_DisembowelLeadFade), GUEST_FN(BMagic_DisembowelLeadBrighten), GUEST_FN(Effect_End)}
 };
 /* D_801EEC3C */
 static const BMagicDisembowelShadowStepHandlers s_BMagicDisembowelShadowStepHandlers = {
-    {BMagic_DisembowelShadowStart, BMagic_DisembowelShadowApproach, Effect_End_801EFAD4}
+    {GUEST_FN(BMagic_DisembowelShadowStart), GUEST_FN(BMagic_DisembowelShadowApproach), GUEST_FN(Effect_End_801EFAD4)}
 };
 
 /* D_801EFEB8 */

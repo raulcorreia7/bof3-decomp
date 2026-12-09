@@ -6,5 +6,5 @@ MagicModule g_BMagicModule = {
     {{(Callback)BMagic_FirebreathPlace, (Callback)BMagic_FirebreathSpawnMotes, (Callback)Effect_TickOnZeroTick}}};
 /* D_801EEC10 */
 const BMagicBreathStepHandlers g_BMagicEffectStepHandlers ALIGNED(4) = {
-    {(Callback)BMagic_FirebreathEnemyStart, (Callback)Effect_AddActor, (Callback)Effect_End}
+    {GUEST_FN(BMagic_FirebreathEnemyStart), GUEST_FN(Effect_AddActor), GUEST_FN(Effect_End)}
 };

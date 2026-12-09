@@ -2,11 +2,11 @@
 
 /* D_801EEC04 */
 BMagicHowlingStepHandlers g_BMagicHowlingStepHandlers ALIGNED(4) = {
-    {(Callback)BMagic_HowlingStart, (Callback)Effect_Hit, (Callback)Effect_StartPlaying,
-     (Callback)Effect_WaitThenDamage}
+    {GUEST_FN(BMagic_HowlingStart), GUEST_FN(Effect_Hit), GUEST_FN(Effect_StartPlaying),
+     GUEST_FN(Effect_WaitThenDamage)}
 };
 /* D_801EEC14 */
 BMagicHowlingChildStepHandlers g_BMagicHowlingChildStepHandlers ALIGNED(4) = {
-    {(Callback)BMagic_HowlingChildStart, (Callback)BMagic_HowlingChildOut, (Callback)BMagic_HowlingChildHold,
-     (Callback)BMagic_HowlingChildBack, (Callback)BMagic_HowlingChildEnd, (Callback)Effect_TickDownAndClear}
+    {GUEST_FN(BMagic_HowlingChildStart), GUEST_FN(BMagic_HowlingChildOut), GUEST_FN(BMagic_HowlingChildHold),
+     GUEST_FN(BMagic_HowlingChildBack), GUEST_FN(BMagic_HowlingChildEnd), GUEST_FN(Effect_TickDownAndClear)}
 };

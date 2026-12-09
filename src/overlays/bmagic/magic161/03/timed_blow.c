@@ -2,7 +2,7 @@
 #include "magic161_03.h"
 
 typedef struct BMagicTimedBlowCopyStepHandlers {
-    Callback steps[5];
+    GuestCallback steps[5];
 } BMagicTimedBlowCopyStepHandlers;
 
 static const BMagicTimedBlowCopyStepHandlers s_BMagicTimedBlowCopyStepHandlers;
@@ -147,8 +147,8 @@ MATCH static void BMagic_TimedBlowDrawFlash(void) {
 
 /* D_801EEC10 */
 static const BMagicTimedBlowCopyStepHandlers s_BMagicTimedBlowCopyStepHandlers = {
-    {Effect_SetDuration, BMagic_TimedBlowCopyStrike, BMagic_TimedBlowCopyFlash, Effect_LowerTickerStepOnReady,
-     Effect_End}
+    {GUEST_FN(Effect_SetDuration), GUEST_FN(BMagic_TimedBlowCopyStrike), GUEST_FN(BMagic_TimedBlowCopyFlash),
+     GUEST_FN(Effect_LowerTickerStepOnReady), GUEST_FN(Effect_End)}
 };
 
 /* D_801EF3E8 */

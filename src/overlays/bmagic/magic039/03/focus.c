@@ -2,11 +2,11 @@
 #include "magic039_03.h"
 
 typedef struct BMagicFocusAuraStepHandlers {
-    Callback steps[6];
+    GuestCallback steps[6];
 } BMagicFocusAuraStepHandlers;
 
 typedef struct BMagicFocusMoteStepHandlers {
-    Callback steps[3];
+    GuestCallback steps[3];
 } BMagicFocusMoteStepHandlers;
 
 static const BMagicFocusAuraStepHandlers s_BMagicFocusAuraStepHandlers;
@@ -87,7 +87,7 @@ MATCH void BMagic_FocusAuraUpdate(void) {
     BMagicFocusAuraStepHandlers handlers;
 
     handlers = s_BMagicFocusAuraStepHandlers;
-    SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(handlers.steps, SELF(PartyMember)->header.step);
     if ((SELF(PartyMember)->header.flags & 0x1) && SELF(PartyMember)->header.step != 0) {
         Effect_SetActorMatrix();
         BMagic_FocusAuraDrawRing();
@@ -180,7 +180,7 @@ MATCH void BMagic_FocusMoteUpdate(void) {
     BMagicFocusMoteStepHandlers handlers;
 
     handlers = s_BMagicFocusMoteStepHandlers;
-    SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(handlers.steps, SELF(PartyMember)->header.step);
     if (ACTOR_IN_USE(*SELF(PartyMember)) && SELF(PartyMember)->header.step != 0) {
         Battle_ProjectRange();
         BMagic_FocusMoteDraw();
@@ -376,10 +376,10 @@ MATCH static void BMagic_FocusAuraDrawDisc(void) {
 
 /* D_801EEC10 */
 static const BMagicFocusAuraStepHandlers s_BMagicFocusAuraStepHandlers = {
-    {BMagic_FocusAuraStart, BMagic_FocusAuraGrow, BMagic_FocusAuraSwell, BMagic_FocusAuraBrighten, BMagic_FocusAuraFade,
-     BMagic_FocusAuraEnd}
+    {GUEST_FN(BMagic_FocusAuraStart), GUEST_FN(BMagic_FocusAuraGrow), GUEST_FN(BMagic_FocusAuraSwell),
+     GUEST_FN(BMagic_FocusAuraBrighten), GUEST_FN(BMagic_FocusAuraFade), GUEST_FN(BMagic_FocusAuraEnd)}
 };
 /* D_801EEC28 */
 static const BMagicFocusMoteStepHandlers s_BMagicFocusMoteStepHandlers = {
-    {BMagic_FocusMoteStart, BMagic_FocusMoteGrow, Effect_CountDownTimer}
+    {GUEST_FN(BMagic_FocusMoteStart), GUEST_FN(BMagic_FocusMoteGrow), GUEST_FN(Effect_CountDownTimer)}
 };

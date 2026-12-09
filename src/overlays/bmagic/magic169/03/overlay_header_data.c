@@ -2,16 +2,16 @@
 
 /* D_801EEC04 */
 BMagicBenedictionStepHandlers g_BMagicBenedictionStepHandlers ALIGNED(4) = {
-    {(Callback)BMagic_BenedictionStart, (Callback)BMagic_BenedictionSpawn, (Callback)BMagic_BenedictionWait,
-     (Callback)Effect_StartPlaying}
+    {GUEST_FN(BMagic_BenedictionStart), GUEST_FN(BMagic_BenedictionSpawn), GUEST_FN(BMagic_BenedictionWait),
+     GUEST_FN(Effect_StartPlaying)}
 };
 /* D_801EEC14 */
 BMagicBenedictionSequenceStepHandlers g_BMagicBenedictionRunStepHandlers ALIGNED(4) = {
-    {(Callback)BMagic_BenedictionChildStart, (Callback)BMagic_BenedictionMemberFadeStart,
-     (Callback)BMagic_BenedictionMemberFadeUp, (Callback)Effect_NextStepUnderTickLimit,
-     (Callback)BMagic_BenedictionChildFade, (Callback)BMagic_BenedictionMemberEnd}
+    {GUEST_FN(BMagic_BenedictionChildStart), GUEST_FN(BMagic_BenedictionMemberFadeStart),
+     GUEST_FN(BMagic_BenedictionMemberFadeUp), GUEST_FN(Effect_NextStepUnderTickLimit),
+     GUEST_FN(BMagic_BenedictionChildFade), GUEST_FN(BMagic_BenedictionMemberEnd)}
 };
 /* D_801EEC2C */
 BMagicDrawRingsStepHandlers BMagic_EffectStepHandlers ALIGNED(4) = {
-    {(Callback)BMagic_BenedictionMoteLaunch, (Callback)Effect_RingSpreadRise, (Callback)Effect_RingSpreadFade}
+    {GUEST_FN(BMagic_BenedictionMoteLaunch), GUEST_FN(Effect_RingSpreadRise), GUEST_FN(Effect_RingSpreadFade)}
 };

@@ -4,7 +4,7 @@
 static void BMagic_SetTextItemName(u8 item_id, u8 category);
 
 typedef struct BMagicPilferCloneStepHandlers {
-    Callback steps[4];
+    GuestCallback steps[4];
 } BMagicPilferCloneStepHandlers;
 
 static const BMagicPilferCloneStepHandlers s_BMagicPilferCloneStepHandlers;
@@ -189,7 +189,8 @@ MATCH static void BMagic_SetTextItemName(u8 item_id, u8 category) {
 
 /* D_801EEC14 */
 static const BMagicPilferCloneStepHandlers s_BMagicPilferCloneStepHandlers = {
-    {Effect_SetDuration, BMagic_PilferCloneRun, BMagic_PilferCloneMarkDamaged, Effect_End}
+    {GUEST_FN(Effect_SetDuration), GUEST_FN(BMagic_PilferCloneRun), GUEST_FN(BMagic_PilferCloneMarkDamaged),
+     GUEST_FN(Effect_End)}
 };
 
 /* D_801EF508 */

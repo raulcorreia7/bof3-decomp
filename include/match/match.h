@@ -170,9 +170,9 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #define SCRATCH_PAD_WORD3                             (*(s32*)&D_1F80000C)
 
 /* A handler-table cell: the code address a table holds and the call through it. On the PS1 the cell is the
- * function pointer itself, so GUEST_FN and CALL_GUEST are the plain name and call. */
+ * function pointer itself, so GUEST_FN converts the function to it and CALL_GUEST is the plain call. */
 typedef void (*GuestCallback)(void);
-#define GUEST_FN(fn)                                    fn
+#define GUEST_FN(fn)                                    ((GuestCallback)(fn))
 #define CALL_GUEST(cell)                                (cell)
 
 /* Native host runtime hooks: compiled out in matching PS1 builds. */

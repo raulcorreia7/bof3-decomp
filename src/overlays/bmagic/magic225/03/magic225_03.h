@@ -7,10 +7,10 @@
 #include "overlays/battle/battle/15/battle_15.h"
 
 typedef struct BMagicTemptationModeHandlers {
-    Callback modes[4];
+    GuestCallback modes[4];
 } BMagicTemptationModeHandlers;
 
-ASSERT_PSX_SIZE(BMagicTemptationModeHandlers, 0x10);
+ASSERT_SIZE(BMagicTemptationModeHandlers, 0x10);
 
 /* D_801EEC04: the task's handlers by header.mode */
 extern BMagicTemptationModeHandlers g_BMagicTemptationModeHandlers;

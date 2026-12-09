@@ -2,7 +2,7 @@
 #include "magic043_03.h"
 
 typedef struct BMagicWardOfLightStepHandlers {
-    Callback steps[5];
+    GuestCallback steps[5];
 } BMagicWardOfLightStepHandlers;
 
 static const BMagicWardOfLightStepHandlers s_BMagicWardOfLightStepHandlers;
@@ -20,7 +20,7 @@ MATCH static void BMagic_WardOfLightTask(void) {
     u8                            i;
 
     handlers = s_BMagicWardOfLightStepHandlers;
-    SYS_DISPATCH_TASK(handlers.steps, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(handlers.steps, mode, g_Self);
 
     BMAGIC_RUN_EFFECT_SLOTS(BMAGIC_EFFECT_SLOTS, BMagic_DispatchEffectMode);
 }
@@ -286,8 +286,8 @@ MATCH static void BMagic_WardOfLightMoteDraw(void) {
 
 /* D_801EEC04 */
 static const BMagicWardOfLightStepHandlers s_BMagicWardOfLightStepHandlers = {
-    {BMagic_WardOfLightStart, BMagic_WardOfLightArmFade, BMagic_WardOfLightBrighten, BMagic_WardOfLightFade,
-     Effect_MarkDamagedOnZeroTick}
+    {GUEST_FN(BMagic_WardOfLightStart), GUEST_FN(BMagic_WardOfLightArmFade), GUEST_FN(BMagic_WardOfLightBrighten),
+     GUEST_FN(BMagic_WardOfLightFade), GUEST_FN(Effect_MarkDamagedOnZeroTick)}
 };
 
 /* D_801EFC88 */

@@ -2,7 +2,7 @@
 #include "magic074_03.h"
 
 typedef struct BMagicVigorSparkleStepHandlers {
-    Callback steps[3];
+    GuestCallback steps[3];
 } BMagicVigorSparkleStepHandlers;
 
 static const BMagicVigorSparkleStepHandlers s_BMagicVigorSparkleStepHandlers;
@@ -75,11 +75,12 @@ MATCH static void BMagic_VigorSparkleSwayEnd(void) {
 
 /* D_801EEC04 */
 const BMagicVigorStepHandlers g_BMagicVigorRunStepHandlers = {
-    {BMagic_VigorActorStart, Effect_ReplaceSlotPaletteFade, Effect_FadePaletteIn, Effect_NextStepUnderTickLimit,
-     Effect_FadePoisonedBattlerPalette, Effect_EndRecovery}
+    {GUEST_FN(BMagic_VigorActorStart), GUEST_FN(Effect_ReplaceSlotPaletteFade), GUEST_FN(Effect_FadePaletteIn),
+     GUEST_FN(Effect_NextStepUnderTickLimit), GUEST_FN(Effect_FadePoisonedBattlerPalette),
+     GUEST_FN(Effect_EndRecovery)}
 };
 
 /* D_801EEC1C */
 static const BMagicVigorSparkleStepHandlers s_BMagicVigorSparkleStepHandlers = {
-    {Effect_SparkleLaunch, BMagic_VigorSparkleSway, BMagic_VigorSparkleSwayEnd}
+    {GUEST_FN(Effect_SparkleLaunch), GUEST_FN(BMagic_VigorSparkleSway), GUEST_FN(BMagic_VigorSparkleSwayEnd)}
 };

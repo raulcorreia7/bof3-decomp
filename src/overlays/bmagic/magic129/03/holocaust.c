@@ -2,7 +2,7 @@
 #include "magic129_03.h"
 
 typedef struct BMagicHolocaustStepHandlers {
-    Callback steps[3];
+    GuestCallback steps[3];
 } BMagicHolocaustStepHandlers;
 
 static const BMagicHolocaustStepHandlers s_BMagicHolocaustStepHandlers;
@@ -18,7 +18,7 @@ MATCH static void BMagic_HolocaustTask(void) {
     PartyMember*                saved_battler;
     u8                          i;
 
-    SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(handlers.steps, SELF(PartyMember)->header.mode);
 
     BMAGIC_RUN_EFFECT_SLOTS(g_BMagicHolocaustEffects, BMagic_HolocaustSlotUpdate);
 }
@@ -422,7 +422,8 @@ MATCH static void BMagic_HolocaustSparkDraw(void) {
 
 /* D_801EEC04 */
 static const BMagicHolocaustStepHandlers s_BMagicHolocaustStepHandlers = {
-    {BMagic_HolocaustStart, Effect_RequestTargetOnTimerZero, Effect_MarkDamagedOnZeroTick}
+    {GUEST_FN(BMagic_HolocaustStart), GUEST_FN(Effect_RequestTargetOnTimerZero),
+     GUEST_FN(Effect_MarkDamagedOnZeroTick)}
 };
 
 /* D_801F05B4 */

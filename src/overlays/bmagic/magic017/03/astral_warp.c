@@ -14,14 +14,15 @@ static void Effect_End(void);
 static void BMagic_AstralWarpFade(void);
 
 typedef struct BMagicAstralWarpImageStepHandlers {
-    Callback steps[10];
+    GuestCallback steps[10];
 } BMagicAstralWarpImageStepHandlers;
 
 /* D_801EEC10 */
 static const BMagicAstralWarpImageStepHandlers s_BMagicAstralWarpImageStepHandlers = {
-    {BMagic_AstralWarpImageStart, BMagic_AstralWarpImageApproach, BMagic_AstralWarpImageLeap,
-     BMagic_AstralWarpImageReturn, BMagic_AstralWarpImageStrike, BMagic_AstralWarpImageScript, BMagic_AstralWarpFade,
-     BMagic_AstralWarpImageDim, BMagic_AstralWarpImageBrighten, Effect_End}
+    {GUEST_FN(BMagic_AstralWarpImageStart), GUEST_FN(BMagic_AstralWarpImageApproach),
+     GUEST_FN(BMagic_AstralWarpImageLeap), GUEST_FN(BMagic_AstralWarpImageReturn),
+     GUEST_FN(BMagic_AstralWarpImageStrike), GUEST_FN(BMagic_AstralWarpImageScript), GUEST_FN(BMagic_AstralWarpFade),
+     GUEST_FN(BMagic_AstralWarpImageDim), GUEST_FN(BMagic_AstralWarpImageBrighten), GUEST_FN(Effect_End)}
 };
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"

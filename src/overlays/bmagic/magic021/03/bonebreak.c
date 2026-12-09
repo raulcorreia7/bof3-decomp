@@ -11,7 +11,7 @@ MATCH static void BMagic_BonebreakTask(void) {
     PartyMember*                saved_battler;
     u8                          i;
 
-    SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(handlers.steps, SELF(PartyMember)->header.mode);
 
     BMAGIC_RUN_EFFECT_SLOTS(D_801EFE14, BMagic_DispatchSlotMode);
 }

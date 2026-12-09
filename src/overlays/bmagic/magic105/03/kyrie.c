@@ -81,7 +81,7 @@ MATCH void BMagic_KyrieOrbUpdate(void) {
     BMagicKyrieOrbStepHandlers handlers;
 
     handlers = g_BMagicKyrieModeHandlers;
-    SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 3) {
         BMagic_KyrieOrbSetMatrix();
         BMagic_KyrieDrawOrb();
