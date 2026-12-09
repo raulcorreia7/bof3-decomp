@@ -443,7 +443,7 @@ MATCH void Battle_AddStatClamped(s16 delta, u8 stat_index) {
     s8  clamped;
 
     /* FAKE: volatile-drop cell read. */
-    record = *(s8**)&g_Battle.target_record + stat_index;
+    record = (s8*)g_Battle.target_record + stat_index;
     stat   = record[0x14];
     total  = stat + delta;
     if (total >= 51) {
