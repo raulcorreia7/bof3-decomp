@@ -1077,8 +1077,10 @@ def _check_c_field_paths(
         root / "include" / "game.h"
     ).is_file():
         return []
-    from checks.host_c32 import FLAGS_C64
+    from build.native import emit_host_psyq_headers
+    from checks.host_c32 import FLAGS_C64, HOST_PSYQ_DIR
 
+    emit_host_psyq_headers(root, HOST_PSYQ_DIR)
     cc = FLAGS_C64[0]
     if shutil.which(cc) is None:
         return [f"port-manifest: host compiler {cc!r} not found for field-path check"]

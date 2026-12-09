@@ -12,7 +12,7 @@ typedef struct InterruptHooks {
     s32                pad; /* cleared when SetPatchPad queues the pair, never read by game code */
 } InterruptHooks;
 
-ASSERT_SIZE(InterruptHooks, 0x0C);
+ASSERT_PSX_SIZE(InterruptHooks, 0x0C);
 
 /* The libetc interrupt dispatch table behind D_80185690. */
 typedef struct IntrDispatch {
@@ -25,11 +25,11 @@ typedef struct IntrDispatch {
 } IntrDispatch;
 
 ASSERT_OFFSET(IntrDispatch, reserved_00, 0x00);
-ASSERT_OFFSET(IntrDispatch, dma_callback, 0x04);
-ASSERT_OFFSET(IntrDispatch, interrupt_callback, 0x08);
-ASSERT_OFFSET(IntrDispatch, reset_callback, 0x0C);
-ASSERT_OFFSET(IntrDispatch, stop_callback, 0x10);
-ASSERT_OFFSET(IntrDispatch, vsync_callback, 0x14);
-ASSERT_SIZE(IntrDispatch, 0x18);
+ASSERT_PSX_OFFSET(IntrDispatch, dma_callback, 0x04);
+ASSERT_PSX_OFFSET(IntrDispatch, interrupt_callback, 0x08);
+ASSERT_PSX_OFFSET(IntrDispatch, reset_callback, 0x0C);
+ASSERT_PSX_OFFSET(IntrDispatch, stop_callback, 0x10);
+ASSERT_PSX_OFFSET(IntrDispatch, vsync_callback, 0x14);
+ASSERT_PSX_SIZE(IntrDispatch, 0x18);
 
 #endif
