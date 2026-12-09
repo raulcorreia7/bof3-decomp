@@ -115,6 +115,17 @@ HOSTED = frozenset(
 DEFINED_TYPES = frozenset("ABCDGRSTVW")
 #: PsyQ SDK .data/.rodata span in exe/slus_004_22 (_spu_RXX..g_GpuGp1); supplied by the PsyQ provider.
 SLUS_SDK_DATA_RANGE = (0x80183AB0, 0x8018B2B4)
+#: PS1 scratchpad and fixed low-RAM DMA arenas (include/psx/mem.h): must alias via PSX_ADDR, never standalone globals.
+FIXED_ARENA_RANGES = (
+    (0x1F800000, 0x1F800400),  # SCRATCH_PAD
+    (0x80010000, 0x80096800),  # text, gfx prim, area height, palettes, party sprites
+    (
+        0x800C3800,
+        0x800F5000,
+    ),  # bmagic/area scripts, scenes, encounter, area work, battle scripts
+    (0x80104000, 0x80117000),  # PSX_ARENA_MAP_BUNDLE
+    (0x8011A000, 0x8012C000),  # PSX_ARENA_SND_HEAP
+)
 
 
 def _is_sdk_data(image: str, addr: int) -> bool:
@@ -122,6 +133,10 @@ def _is_sdk_data(image: str, addr: int) -> bool:
         image == "exe/slus_004_22"
         and SLUS_SDK_DATA_RANGE[0] <= addr < SLUS_SDK_DATA_RANGE[1]
     )
+
+
+def is_fixed_arena_addr(addr: int) -> bool:
+    return any(lo <= addr < hi for lo, hi in FIXED_ARENA_RANGES)
 
 
 #: Layout rows whose bytes come from C (or are code): their rows need no generated definition.
@@ -435,6 +450,11 @@ def data_text(
         if spelled.get(e.name, e.name).split(SEPARATOR)[0] != e.name:
             continue
         if _is_sdk_data(image, e.addr):
+            continue
+        if is_fixed_arena_addr(e.addr):
+            left.append(
+                f"{image} {e.name}: fixed arena 0x{e.addr:08X} must be an alias"
+            )
             continue
         if any(start <= e.addr < end for start, end in spans):
             continue
@@ -1768,7 +1788,8 @@ def stub_text(root: Path, images: list[str]) -> str:
             "extern void SYS_Main(void);",
             "",
             "static unsigned char s_psx_ram[0x200000];",
-            "static unsigned char s_psx_spad[0x400];",
+            "/* 1 KiB scratchpad + margin for 64-bit ScratchPad pointer growth (sizeof == 0x408). */",
+            "static unsigned char s_psx_spad[0x440];",
             "",
             "void* native_psx_addr(unsigned int addr) {",
             "    if ((addr & 0xFFFFFC00u) == 0x1F800000u) {",

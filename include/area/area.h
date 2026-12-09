@@ -190,7 +190,7 @@ ASSERT_OFFSET(AreaMapBundle, opcode_list_offset, 0x20);
 ASSERT_OFFSET(AreaMapBundle, height_offset, 0x2A);
 
 /* D_80104000 */
-extern AreaMapBundle g_AreaMapBundle;
+FAKE_ALIAS_DECL(AreaMapBundle g_AreaMapBundle);
 
 /* The bundle at its load address; a section address built from it adds the base last, a local copy adds it first. */
 #define AREA_MAP_BUNDLE          MEM_PTR(AreaMapBundle, MAP_BUNDLE_BASE)

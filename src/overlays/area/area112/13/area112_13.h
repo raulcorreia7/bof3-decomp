@@ -54,7 +54,7 @@ ASSERT_SIZE(AnswerCell, 4);
 /* The height-table byte offset as the scalar retail reads: one lui per access.
  * Same cell as AreaMapBundle.height_offset. */
 /* D_8010402A */
-extern u16          g_AreaMapHeightOffset;
+FAKE_ALIAS_DECL(u16 g_AreaMapHeightOffset);
 /* The four answer cells of the area. */
 extern AnswerCell   D_801F4908[4];
 /* The first four answer flags, cleared by the low four mask bits and set by the high four. */

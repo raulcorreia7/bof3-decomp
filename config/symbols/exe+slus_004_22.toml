@@ -1,5 +1,5 @@
 ["exe/slus_004_22"]
-g_ScratchPad = { addr = 0x1F800000, type = "ScratchPad", source = "The PlayStation scratchpad at 0x1F800000 as one record: the work cells at 0x00 read as bytes, halfwords or words, the pointer cell at 0x10, the RotTransPers4 vectors at 0x14 and the task pointer at 0x44." }
+g_ScratchPad = { addr = 0x1F800000, type = "ScratchPad", alias = true, source = "The PlayStation scratchpad at 0x1F800000 as one record: the work cells at 0x00 read as bytes, halfwords or words, the pointer cell at 0x10, the RotTransPers4 vectors at 0x14 and the task pointer at 0x44." }
 g_ScratchPadHalves = { addr = 0x1F800000, type = "s16", size = 0x2, alias = true, field = "g_ScratchPad.cells.halves[0]", source = "ScratchPad.cells.halves[0] at 0x1F800000." }
 g_ScratchPadWords = { addr = 0x1F800000, type = "s32", alias = true, field = "g_ScratchPad.cells.words", source = "ScratchPad base at 0x1F800000 read as signed words." }
 D_1F800002 = { addr = 0x1F800002, alias = true, field = "g_ScratchPad.cells.halves[1]", source = "ScratchPad.cells.halves[1]: the spawn record's packed word and the area entity entry data (GAME_ENTITY_ENTRY_DATA)." }
@@ -18,9 +18,9 @@ D_1F800024 = { addr = 0x1F800024, type = "SVECTOR", alias = true, field = "g_Scr
 D_1F80002C = { addr = 0x1F80002C, type = "SVECTOR", size = 0x4, alias = true, field = "g_ScratchPad.vectors[3]", source = "ScratchPad.vectors[3]: the fourth corner vector RotTransPers4 projects, written on its own by the tile-ring draw (Area_CellDrawRing)." }
 g_Self = { addr = 0x1F800044, size = 0x4, field = "g_ScratchPad.self", source = "ScratchPad.task: the work record the current overlay runs; each header types it with a g_Self view." }
 g_TextArenaOffsets = { addr = 0x80010000, type = "u16", alias = true, source = "Loaded area/UI text offset table at PSX_ARENA_TEXT (0x80010000)." }
-jtbl_800327B0 = { addr = 0x800327B0, type = "Callback", source = "The switch table of LZ77_DecodeStep: the jump targets of its jr dispatch." }
-D_80033A08 = { addr = 0x80033A08, type = "u16", source = "Window colors, 0x40 bytes per window style." }
-g_AreaMapBundle = { addr = 0x80104000, type = "AreaMapBundle", size = 0x30, source = "Header of the area map bundle." }
+jtbl_800327B0 = { addr = 0x800327B0, type = "Callback", alias = true, source = "The switch table of LZ77_DecodeStep: the jump targets of its jr dispatch." }
+D_80033A08 = { addr = 0x80033A08, type = "u16", alias = true, source = "Window colors, 0x40 bytes per window style." }
+g_AreaMapBundle = { addr = 0x80104000, type = "AreaMapBundle", size = 0x30, alias = true, source = "Header of the area map bundle." }
 g_AreaCells = { addr = 0x8012C000, type = "AreaCell", size = 0x1880, source = "The area cells." }
 g_AreaCellPrims = { addr = 0x8012D880, type = "POLY_FT4", size = 0x14000, source = "The primitives of the area cells." }
 g_AreaCellGrid = { addr = 0x80141880, type = "u16", size = 0xC40, source = "The grid of area cells." }

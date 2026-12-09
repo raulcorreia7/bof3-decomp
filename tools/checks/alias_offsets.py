@@ -27,6 +27,8 @@ if _TOOLS not in sys.path:
 
 from bof3.core.paths import ROOT
 from bof3.link.symbols import load
+from build.emit_units import rows as unit_rows
+from build.native import is_fixed_arena_addr, native_images
 
 CLANG = os.environ.get("CHECK_ALIAS_CLANG", "clang")
 SKIP_PREFIXES = ("DECOMP_", "FAKE_", "AVOID_", "USE_", "TARGET_", "MATCH")
@@ -222,6 +224,23 @@ def check_aliases(
     return errors
 
 
+def check_no_standalone_arena_globals(root: Path) -> list[str]:
+    """Fail if any native image has a non-alias data row inside a fixed PS1 scratchpad/DMA arena."""
+    tables = load(root)
+    images = native_images(root, sorted({img for img, _, _ in unit_rows(root)}))
+    errors: list[str] = []
+    for image in images:
+        for e in sorted(tables.get(image, ()), key=lambda e: e.addr):
+            if e.alias or e.field or e.type == "func":
+                continue
+            if is_fixed_arena_addr(e.addr):
+                errors.append(
+                    f"{image} {e.name} (0x{e.addr:08X}): fixed PS1 arena symbol must have "
+                    "alias = true and route through PSX_ADDR via MEM/MEM_PTR on host"
+                )
+    return errors
+
+
 def main() -> int:
     match_h_path = ROOT / "include" / "match" / "match.h"
     if not match_h_path.is_file():
@@ -230,19 +249,20 @@ def main() -> int:
     addr_of = _symbol_addresses(ROOT)
     match_h = match_h_path.read_text(encoding="utf-8")
     aliases = parse_aliases(match_h, addr_of)
-    if not aliases:
-        print("alias-offsets: 0 interior aliases")
-        return 0
-    errors = check_aliases(ROOT, aliases)
+    errors = check_aliases(ROOT, aliases) if aliases else []
+    errors.extend(check_no_standalone_arena_globals(ROOT))
     if errors:
         for err in errors:
             print(f"alias-offsets: {err}", file=sys.stderr)
         print(
-            f"alias-offsets: {len(errors)} wrong of {len(aliases)} interior aliases",
+            f"alias-offsets: {len(errors)} error(s) across {len(aliases)} interior aliases",
             file=sys.stderr,
         )
         return 1
-    print(f"alias-offsets: all {len(aliases)} interior aliases match retail offsets")
+    print(
+        f"alias-offsets: all {len(aliases)} interior aliases match retail offsets "
+        "and 0 fixed-arena standalone globals"
+    )
     return 0
 
 

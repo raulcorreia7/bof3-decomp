@@ -1,5 +1,5 @@
 ["emi/world00/area028/13"]
-g_RingScreenPoints = { addr = 0x800E4A04, source = "Screen points of the area028 ring: 4 bytes per ring cell, whose halfwords place the cell on the screen." }
+g_RingScreenPoints = { addr = 0x800E4A04, alias = true, source = "Screen points of the area028 ring: 4 bytes per ring cell, whose halfwords place the cell on the screen." }
 g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_RunMode = { addr = 0x801F2C04, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_RingStart = { addr = 0x801F2C48, type = "func", source = "Clears the roof ring particle slots and starts the ring expansion." }

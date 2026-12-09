@@ -371,6 +371,7 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #define g_BattlePartyOrder                            (g_Game.battle_order)
 
 /* g_ScratchPad */
+#define g_ScratchPad                                  (*MEM_PTR(ScratchPad, SCRATCH_PAD))
 #define g_PartyStage                                  (g_ScratchPad.cells.bytes)
 #define g_ScratchPadHalves                            (g_ScratchPad.cells.halves[0])
 #define g_ScratchPadWords                             ((s32*)&g_ScratchPad)
@@ -500,16 +501,22 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #ifndef D_800327A0
 #define D_800327A0 (MEM_PTR(EMIDecodeContext, PSX_ARENA_AREA_HEIGHT + 0x7A0u))
 #endif
+#define D_80033A08            (MEM_PTR(u16, PSX_ARENA_PALETTE + 0x208u))
+#define D_80033C00            (MEM_PTR(u16, PSX_ARENA_PALETTE + 0x400u))
 #define D_80036C00            (MEM_PTR(u16, PSX_ARENA_PALETTE + 0x3400u))
+#define D_80037C00            (MEM_PTR(u16, PSX_ARENA_PALETTE_WORK + 0x400u))
 #define g_BattleEffectPalette (MEM_PTR(u16, PSX_ARENA_PALETTE_WORK + 0x3400u))
 #define D_800396C0            (MEM_PTR(u16, PSX_ARENA_PALETTE_WORK + 0x1EC0u))
 #define D_800396C6            (MEM(u16, PSX_ARENA_PALETTE_WORK + 0x1EC6u))
 #define D_800396FE            (MEM(s16, PSX_ARENA_PALETTE_WORK + 0x1EFEu))
 #define D_800E3800            (MEM(u8, PSX_ARENA_SCENES))
+#define g_BattleEnemyEvents   (MEM(u8, PSX_ARENA_ENCOUNTER + 0x7Cu))
 #define D_800E4800            (MEM(s16, PSX_ARENA_AREA_WORK))
 #define D_800E4A00            (MEM(DVECTOR, PSX_ARENA_AREA_WORK + 0x200u))
+#define g_RingScreenPoints    (MEM_PTR(DVECTOR, PSX_ARENA_AREA_WORK + 0x204u))
 #define D_800E4B3E            (MEM(u16, PSX_ARENA_AREA_WORK + 0x33Eu))
 #define D_800E4C1E            (MEM(u16, PSX_ARENA_AREA_WORK + 0x41Eu))
+#define D_800E4C24            (MEM_PTR(Scena07BurstBuffer, PSX_ARENA_AREA_WORK + 0x424u))
 #define D_800E4D40            (MEM(s8, PSX_ARENA_AREA_WORK + 0x540u))
 #define D_800E4D42            (MEM(s16, PSX_ARENA_AREA_WORK + 0x542u))
 #define D_800E5500            (MEM(u16, PSX_ARENA_AREA_WORK + 0xD00u))
@@ -517,6 +524,8 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #define D_800E81D8            (MEM(s32, PSX_ARENA_AREA_WORK + 0x39D8u))
 #define D_800E81DC            (MEM(s32, PSX_ARENA_AREA_WORK + 0x39DCu))
 #define D_800E81E0            (MEM(s32, PSX_ARENA_AREA_WORK + 0x39E0u))
+#define g_AreaMapBundle       (*MEM_PTR(AreaMapBundle, PSX_ARENA_MAP_BUNDLE))
+#define g_AreaMapHeightOffset (g_AreaMapBundle.height_offset)
 /* g_SpawnedActors */
 #define D_8014403D            (g_SpawnedActors[1].header.mode)
 #define D_80144125            (g_SpawnedActors[3].header.mode)
