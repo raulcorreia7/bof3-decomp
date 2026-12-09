@@ -39,8 +39,8 @@ reason = "EMI_NextEntry reads the header entry count through a pointer retail ha
 [[kept]]
 file = "src/engine/state/battle/game_battle_start.c"
 kind = "avoid-ub"
-count = 1
-reason = "Game_BattleStart indexes g_AreaEncounterPlacement.party[order] without guarding order == PARTY_SLOT_COUNT"
+count = 2
+reason = "Game_BattleStart indexes g_AreaEncounterPlacement.party[order] without guarding order == PARTY_SLOT_COUNT; func_801C0F9C shifts g_Game.flags by member_index - 1 when member_index == 0"
 
 [[kept]]
 file = "src/engine/ui/text/ui_list_draw.c"
@@ -89,3 +89,15 @@ file = "src/overlays/menu/shared/SAVE_DrawSlotRow.inc.c"
 kind = "avoid-ub"
 count = 1
 reason = "SAVE_DrawSlotRow reads slot->bytes.event_flag before the NULL test of slot"
+
+[[kept]]
+file = "src/engine/party/character/char_ability_get_cost.c"
+kind = "avoid-ub"
+count = 1
+reason = "Battle_StartAction passes enemy slot >= 3 to Char_AbilityGetCost(..., 1), reading past g_Game.members[3]"
+
+[[kept]]
+file = "src/overlays/scenario/scena00/00/scene_frame.c"
+kind = "avoid-ub"
+count = 1
+reason = "Scene_DriftSteamLeft indexes g_SceneSteamDriftY[16] on the final Actor_Clear() tick (counter_09 == 64), 1 byte past the 16-byte table"
