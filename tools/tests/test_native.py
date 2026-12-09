@@ -413,3 +413,22 @@ def test_state_regions_reset_data_and_bss_and_expose_pointer_spans(tmp_path) -> 
         check=True,
     )
     subprocess.run([str(exe)], check=True)
+
+
+def test_no_host_sdk_excludes_engine_sdk_units() -> None:
+    from build.native import SDK_UNIT_PREFIX, native_unit_rows
+
+    root = repo_layout().root
+    with_sdk = [src for _, src, _ in native_unit_rows(root, host_sdk=True)]
+    without_sdk = [src for _, src, _ in native_unit_rows(root, host_sdk=False)]
+    sdk_units = sorted(s for s in with_sdk if s.startswith(SDK_UNIT_PREFIX))
+    assert sdk_units == [
+        "src/engine/sdk/SpuInit.c",
+        "src/engine/sdk/SsSetAutoKeyOffMode.c",
+        "src/engine/sdk/SsUtAutoPan.c",
+        "src/engine/sdk/SsUtAutoVol.c",
+        "src/engine/sdk/SsUtReverbOff.c",
+        "src/engine/sdk/stup2.c",
+    ]
+    assert not any(s.startswith(SDK_UNIT_PREFIX) for s in without_sdk)
+    assert len(with_sdk) - len(without_sdk) == len(sdk_units)

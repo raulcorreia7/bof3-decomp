@@ -1032,11 +1032,24 @@ def data_text(
     )
 
 
+SDK_UNIT_PREFIX = "src/engine/sdk/"
+
+
+def native_unit_rows(
+    root: Path, *, host_sdk: bool = True
+) -> list[tuple[str, str, str]]:
+    """Return the C unit rows compiled into ``native_game`` (omitting PsyQ SDK units when ``host_sdk`` is False)."""
+    units = unit_rows(root)
+    if not host_sdk:
+        return [row for row in units if not row[1].startswith(SDK_UNIT_PREFIX)]
+    return units
+
+
 def emit(
     root: Path, out: Path, images_dir: Path | None, *, host_sdk: bool = True
 ) -> int:
     """Write each image's prefix header, one wrapper per unit and ``sources.tsv``."""
-    units = unit_rows(root)
+    units = native_unit_rows(root, host_sdk=host_sdk)
     images = native_images(root, sorted({image for image, _, _ in units}))
     by_image: dict[str, list[str]] = defaultdict(list)
     for image, source, _ in units:
@@ -2814,7 +2827,7 @@ def main() -> int:
     sub.add_argument(
         "--no-host-sdk",
         action="store_true",
-        help="skip emitting build/native/psyq (consumer supplies its own PsyQ headers)",
+        help="skip emitting build/native/psyq and src/engine/sdk/* units (consumer supplies its own PsyQ)",
     )
     sub = verbs.add_parser("report")
     sub.add_argument("--build-dir", type=Path, required=True)

@@ -9,8 +9,8 @@
 #                  prints the counts; `make native` runs it
 # Consumer opt-in overrides for native_game (e.g. a host port supplying its own PsyQ headers and
 # hook prelude). Leaving them empty keeps the standalone stub build (`native-smoke`).
-set(REBOF3_NATIVE_PSYQ_INCLUDE_DIRS "" CACHE STRING "Custom PsyQ include dirs for native_game (skips host SDK emit)")
-set(REBOF3_NATIVE_PSYQ_TARGET "" CACHE STRING "Custom PsyQ CMake target linked to native_game (skips host SDK emit)")
+set(REBOF3_NATIVE_PSYQ_INCLUDE_DIRS "" CACHE STRING "Custom PsyQ include dirs for native_game (skips host SDK emit and src/engine/sdk)")
+set(REBOF3_NATIVE_PSYQ_TARGET "" CACHE STRING "Custom PsyQ CMake target linked to native_game (skips host SDK emit and src/engine/sdk)")
 set(REBOF3_NATIVE_PRELUDE "" CACHE FILEPATH "Header force-included before prefix.h on native_game")
 set(REBOF3_NATIVE_COMPILE_DEFS "" CACHE STRING "Extra compile definitions for native_game")
 set(REBOF3_NATIVE_COMPILE_OPTIONS "" CACHE STRING "Extra compile options for native_game")
