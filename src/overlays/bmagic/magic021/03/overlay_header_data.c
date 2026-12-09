@@ -6,7 +6,6 @@ BMagicBonebreakStepHandlers g_BMagicBonebreakStepHandlers ALIGNED(4) = {
      (Callback)Effect_StartPlaying}
 };
 BMagicBonebreakSequenceStepHandlers g_BMagicBonebreakHitStepHandlers ALIGNED(4) = {
-    {(Callback)Effect_SetDuration,         (Callback)BMagic_BonebreakSpawn,
-     (Callback)BMagic_BonebreakWaitScript, (Callback)BMagic_BonebreakFade,
-     (Callback)BMagic_BonebreakWaitTick,   (Callback)Effect_End}
+    {(Callback)Effect_SetDuration, (Callback)BMagic_BonebreakSpawn, (Callback)BMagic_BonebreakWaitScript,
+     (Callback)BMagic_BonebreakFade, (Callback)BMagic_BonebreakWaitTick, (Callback)Effect_End}
 };

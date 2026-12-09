@@ -270,7 +270,7 @@ MATCH void Title_UpdateBannerFade(void) { /* func_801D18F8 */
         GFX_SET_DRAW_MODE(flags);
 
         GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(DR_MODE));
-        prim    = Title_BuildGlyphPrim((s16)x, 24, (u8)(i + 11), 2, 0);
+        prim = Title_BuildGlyphPrim((s16)x, 24, (u8)(i + 11), 2, 0);
         setRGB0((SPRT*)prim, *alpha, *alpha, *alpha);
     }
 }

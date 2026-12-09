@@ -35,11 +35,11 @@ MATCH void BMagic_HowlingStart(void) {
                 continue;
             }
             Battle_RequestScriptAsEnemyActor((u8)(i + 3), 4);
-            index                                      = func_801E590C(1, 0x2C);
-            image                                      = (Battler*)&g_BattleEnemyBattlers[i];
-            slot                                       = (Battler*)&g_BattleEffects[index & BYTE_MASK];
-            *slot                                      = *image;
-            work                                       = SELF(PartyMember);
+            index                                           = func_801E590C(1, 0x2C);
+            image                                           = (Battler*)&g_BattleEnemyBattlers[i];
+            slot                                            = (Battler*)&g_BattleEffects[index & BYTE_MASK];
+            *slot                                           = *image;
+            work                                            = SELF(PartyMember);
             g_BattleEffects[index & BYTE_MASK].slot_mode    = 1;
             g_BattleEffects[index & BYTE_MASK].header.mode  = 0;
             g_BattleEffects[index & BYTE_MASK].header.step  = 0;
@@ -64,11 +64,11 @@ MATCH void BMagic_HowlingStart(void) {
             Script_Select((u8)(member->facing + 0x10));
             SELF_SET(saved);
 
-            index                                      = func_801E590C(1, 0x2C);
-            image                                      = (Battler*)member;
-            slot                                       = (Battler*)&g_BattleEffects[index & BYTE_MASK];
-            *slot                                      = *image;
-            work                                       = SELF(PartyMember);
+            index                                           = func_801E590C(1, 0x2C);
+            image                                           = (Battler*)member;
+            slot                                            = (Battler*)&g_BattleEffects[index & BYTE_MASK];
+            *slot                                           = *image;
+            work                                            = SELF(PartyMember);
             g_BattleEffects[index & BYTE_MASK].slot_mode    = 1;
             g_BattleEffects[index & BYTE_MASK].header.mode  = 0;
             g_BattleEffects[index & BYTE_MASK].header.step  = 0;

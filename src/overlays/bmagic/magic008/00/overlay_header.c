@@ -30,8 +30,8 @@ BMagicSkillStrikeModeHandlers g_BMagicSkillStrikeModeHandlers ALIGNED(4) = {
 };
 /* D_801EEC58 */
 BMagicSkillStrikeSequenceStepHandlers g_BMagicSkillStrikeGrowStepHandlers ALIGNED(4) = {
-    {(Callback)BMagic_SkillStrikeGrowStart,     (Callback)BMagic_SkillStrikeGrowScaleUp,
-     (Callback)BMagic_SkillStrikeGrowStrike,    (Callback)BMagic_SkillStrikeGrowWait,
+    {(Callback)BMagic_SkillStrikeGrowStart, (Callback)BMagic_SkillStrikeGrowScaleUp,
+     (Callback)BMagic_SkillStrikeGrowStrike, (Callback)BMagic_SkillStrikeGrowWait,
      (Callback)BMagic_SkillStrikeGrowScaleDown, (Callback)Effect_End}
 };
 /* D_801EEC70 */
@@ -59,9 +59,9 @@ BMagicSkillStrikeTwoBlowsStepHandlers g_BMagicSkillStrikeTwoBlowsStepHandlers AL
 };
 /* D_801EECC8 */
 BMagicSkillStrikeThreeBlowsStepHandlers g_BMagicSkillStrikeComboStepHandlers ALIGNED(4) = {
-    {(Callback)Effect_SetDuration_801F17BC,        (Callback)BMagic_SkillStrikeThreeBlowsStrike,
-     (Callback)BMagic_SkillStrikeThreeBlowsWait,   (Callback)BMagic_SkillStrikeThreeBlowsHit,
+    {(Callback)Effect_SetDuration_801F17BC, (Callback)BMagic_SkillStrikeThreeBlowsStrike,
+     (Callback)BMagic_SkillStrikeThreeBlowsWait, (Callback)BMagic_SkillStrikeThreeBlowsHit,
      (Callback)BMagic_SkillStrikeThreeBlowsStrike, (Callback)BMagic_SkillStrikeThreeBlowsWait,
-     (Callback)BMagic_SkillStrikeThreeBlowsHit,    (Callback)BMagic_SkillStrikeThreeBlowsStrike,
-     (Callback)BMagic_SkillStrikeThreeBlowsWait,   (Callback)Effect_End_801F1BCC}
+     (Callback)BMagic_SkillStrikeThreeBlowsHit, (Callback)BMagic_SkillStrikeThreeBlowsStrike,
+     (Callback)BMagic_SkillStrikeThreeBlowsWait, (Callback)Effect_End_801F1BCC}
 };
