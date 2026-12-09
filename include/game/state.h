@@ -118,10 +118,18 @@ typedef struct FieldMode {
     u8           wait;          /* 0x07 shared wait countdown */
     u16          value;         /* 0x08 copied into the record's 0x7C */
     u16          slide_counter; /* 0x0A lowered by 2 per step (func_801F3B9C) */
+#if TARGET_PSX
     uptr         index;         /* 0x0C slot index passed to the selector */
     u8           pad_10[2];
     PanelCounter step; /* 0x12 */
     PanelCounter mode; /* 0x13 panel mode */
+#else
+    u8           pad_0C[4];
+    u8           pad_10[2]; /* 0x10 overlaps BattleTurn::action_flags (D_80145FB8) */
+    PanelCounter step;      /* 0x12 */
+    PanelCounter mode;      /* 0x13 panel mode */
+    uptr         index;     /* placed past +0x13 so 64-bit alignment cannot overlap +0x10 */
+#endif
 } FieldMode;
 
 ASSERT_OFFSET(FieldMode, counter, 0x04);
