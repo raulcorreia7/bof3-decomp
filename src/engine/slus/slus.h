@@ -288,7 +288,6 @@ extern EMIDecodeContext D_800327A0[];
 #endif
 extern u8 D_800E3800;
 
-extern u8            D_80142CC0[];
 /* D_80143740 */
 extern u32           g_AreaCellPackets[];
 /* SLUS-only state: overlays declare these addresses with their own views, so the registry does not emit them; g_SysThreads stays in sys/sched.h. */

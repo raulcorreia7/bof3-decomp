@@ -6,9 +6,6 @@
 #include "overlays/scenario/scenario.h"
 
 extern u8 D_80144908[];
-extern u8 D_80145F09;
-extern u8 D_801460FB;
-extern u8 D_8014623B;
 /* D_801FE384 */
 
 /* D_801FE38C */

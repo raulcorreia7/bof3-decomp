@@ -579,7 +579,6 @@ ASSERT_SIZE(MenuPanelTask, MENU_PANEL_TASK_SIZE);
 
 /* D_80148330 */
 extern MenuPanelTask  g_UIPanelTasks[MENU_PANEL_COUNT];
-extern s16            D_801485FA;
 /* Panel-task block bytes 0x80148648..0x80148652; read by etc/game/00 and etc/shop/00. */
 /* D_80148648 */
 extern MenuPanelTask* g_UIPanelCurrent;

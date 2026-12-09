@@ -222,7 +222,7 @@ MATCH static void func_801BCD60(s32 target_x, s32 target_y) {
     }
     if (abs(SELF(Actor)->pos.x.fixed - g_Game.members[0].pos.x.fixed) > 0x60000 ||
         abs(SELF(Actor)->pos.y.fixed - g_Game.members[0].pos.y.fixed) > 0x60000) {
-        if (Area_GetWidth(SELF(Actor)->pos.x.part.integer, SELF(Actor)->pos.y.part.integer) & BYTE_MASK) {
+        if (Area_GetWidth(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y)) & BYTE_MASK) {
             g_GameState->status.field.flags.unsigned_value &= 0xFE;
             SELF(Actor)->draw_layer = g_AreaDrawMode;
             SELF(Actor)->direction  = direction;
@@ -347,9 +347,9 @@ MATCH void func_801BD394(void) {
 }
 
 MATCH void func_801BD5A4(void) {
-    Actor* work;
-    Actor* tail;
-    u8*    ids;
+    Actor*       work;
+    Actor*       tail;
+    PartyMember* member;
 
     work = SELF(Actor);
     switch (work->header.step) {
@@ -366,9 +366,9 @@ MATCH void func_801BD5A4(void) {
                 g_SpawnedActors[SELF(Actor)->param.actor_slot].type         = 6;
                 g_SpawnedActors[SELF(Actor)->param.actor_slot].area_slot    = 1;
                 tail                                                        = SELF(Actor);
-                ids                                                         = (u8*)g_Game.current;
+                member                                                      = g_Game.current;
                 g_SpawnedActors[tail->param.actor_slot].vx                  = 0;
-                g_SpawnedActors[tail->param.actor_slot].selection           = D_80181B28[ids[0x79]];
+                g_SpawnedActors[tail->param.actor_slot].selection           = D_80181B28[member->chr.character_id];
                 g_SpawnedActors[tail->param.actor_slot].screen_x            = tail->screen_x;
                 g_SpawnedActors[tail->param.actor_slot].screen_y            = tail->screen_y;
                 tail->header.step                                           = 2;

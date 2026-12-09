@@ -497,7 +497,7 @@ MATCH void Scene_RunAmmonite(void) {
 
     switch (g_ScenarioState.sub_step) {
         case 0:
-            if (D_8014623B != 3) {
+            if (g_Game.members[2].u.field.mode.unsigned_value != 3) {
                 Scene_SetupParty(0);
                 g_ScenarioState.sub_step = 1;
             }
@@ -664,7 +664,7 @@ MATCH void Scene_RunAmmonite(void) {
             break;
         case 31:
             if (g_ScriptVars[0] == 1) {
-                Game_BattleStartEncounter(D_80146144 + 0x30000, 0x258000, 0x26);
+                Game_BattleStartEncounter(g_Game.members[2].pos.x.fixed + 0x30000, 0x258000, 0x26);
                 Game_BattleStartScripted(BATTLE_ENC_AMMONITE);
                 g_ScenarioState.sub_step = 0x20;
             }

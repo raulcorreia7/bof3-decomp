@@ -723,11 +723,11 @@ MATCH void Battle_EnemyDamageStart(void) {
     u16*          flags;
     s16*          pending;
 
-    D_801463DA                                                         = 0;
+    g_Battle.wake_cure_flags                                           = 0;
     g_Battle.pending_status                                            = 0;
     slot                                                               = SELF(PartyMember)->slot;
     self                                                               = g_BattleCurrentEnemy;
-    D_8014639C                                                         = g_Self;
+    g_Battle.actor_self                                                = g_Self;
     g_Battle.target_record                                             = &self->turn;
     g_Battle.target                                                    = slot;
     /* Plain pointer stores, not field stores: retail keeps each one ahead

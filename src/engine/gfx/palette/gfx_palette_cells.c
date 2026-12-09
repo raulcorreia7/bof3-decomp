@@ -179,7 +179,7 @@ MATCH u8 GFX_PaletteStartAnimation(u8* owner, u8* source_table) {
             g_PaletteAnimations[palette_slot].owner              = owner;
             g_PaletteAnimations[palette_slot].source_table       = source_table;
             g_PaletteAnimations[palette_slot].last_script_record = 0xFFu;
-            g_PaletteAnimations[palette_slot].clut_select        = owner[0x27];
+            g_PaletteAnimations[palette_slot].clut_select        = ((Actor*)owner)->clut_select;
             return palette_slot;
         }
     }
@@ -193,11 +193,11 @@ MATCH void GFX_PaletteStepAnimation(u8 palette_slot) {
     u8                        id;
 
     slot = &g_PaletteAnimations[palette_slot];
-    id   = slot->owner[0x4B];
+    id   = ((Actor*)slot->owner)->script_record;
     if (id != slot->last_script_record) {
         slot->current_entry      = ((PaletteAnimationStep**)slot->source_table)[id];
         slot->frames_left        = slot->current_entry->frames;
-        slot->last_script_record = slot->owner[0x4B];
+        slot->last_script_record = ((Actor*)slot->owner)->script_record;
     }
     if (slot->frames_left == 0) {
         PaletteAnimationStep* next;

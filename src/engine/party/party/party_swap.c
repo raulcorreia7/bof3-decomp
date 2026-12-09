@@ -82,7 +82,7 @@ MATCH void func_801BEBB0(void) {
     u8  id;
 
     count  = 0;
-    base   = &D_80145E9B;
+    base   = &g_Game.members[0].param.vars;
     *base  = 0xFF;
     slot   = 0;
     /* FAKE: a local holding 1 places li s4,1 after the slot init; pure-C best 96.32%. */
@@ -106,7 +106,7 @@ MATCH void func_801BEBB0(void) {
                     g_SpawnedActors[id].selection    = s_BattleStartOffsets[cell[0]][1];
                     /* FAKE: keeps the selection store ahead of the work record's id store (retail order). */
                     FAKE_ORDER_FENCE();
-                    D_80145E9B = id;
+                    g_Game.members[0].param.vars = id;
                 }
                 count++;
             }

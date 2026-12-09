@@ -460,10 +460,10 @@ MATCH s8 Scene_Scenario9TestStepTrigger(s32 x, s32 y) {
             return 1;
         }
         if ((u32)(FIX_INT(y) - 0x3C) < 5 && (u32)(FIX_INT(x) - 0x22) < 4) {
-            g_ScratchPad.cells.bytes[0] = D_80145E98;
+            g_ScratchPad.cells.bytes[0] = g_Game.members[0].facing;
             if (g_ScratchPad.cells.bytes[0] != 5 && g_ScratchPad.cells.bytes[0] != 6 &&
                 g_ScratchPad.cells.bytes[0] != 4) {
-                if (D_80145F09 != CHAR_ID_GARR) {
+                if (g_Game.members[0].chr.character_id != CHAR_ID_GARR) {
                     if (!SYS_TestFlag(g_SceneFlags, 0x20) || SYS_TestFlag(g_SceneFlags, 0x21)) {
                         g_ScriptVars[0] = 0x10;
                         Game_SetScriptActive();
@@ -493,7 +493,7 @@ MATCH s8 Scene_Scenario9TestCellTrigger(s32 x, s32 y) {
 
 /* func_801FD2E8 */
 MATCH s32 Scene_CheckFirstConsole(void) {
-    if (D_80145F09 == 5) {
+    if (g_Game.members[0].chr.character_id == 5) {
         if (SYS_TestFlag(g_SceneFlags, 0xC) == 0) {
             Game_SetScriptActive();
             g_ScenarioState.sub_step = 0x14;
@@ -514,7 +514,7 @@ MATCH s32 Scene_CheckFirstConsole(void) {
 
 /* func_801FD388 */
 MATCH s32 Scene_CheckSecondConsole(void) {
-    if (D_80145F09 == 5) {
+    if (g_Game.members[0].chr.character_id == 5) {
         if (SYS_TestFlag(g_SceneFlags, 0xC) == 0) {
             Game_SetScriptActive();
             g_ScenarioState.sub_step = 2;
@@ -546,7 +546,7 @@ MATCH s32 Scene_CheckSecondConsole(void) {
 
 /* func_801FD498 */
 MATCH s32 Scene_CheckThirdConsole(void) {
-    if (D_80145F09 == 5) {
+    if (g_Game.members[0].chr.character_id == 5) {
         if (SYS_TestFlag(g_SceneFlags, 0xE) == 0) {
             Game_SetScriptActive();
             g_ScenarioState.sub_step = 2;
@@ -578,7 +578,7 @@ MATCH s32 Scene_CheckThirdConsole(void) {
 
 /* func_801FD5A8 */
 MATCH s32 Scene_CheckFourthConsole(void) {
-    if (D_80145F09 == 5) {
+    if (g_Game.members[0].chr.character_id == 5) {
         if (SYS_TestFlag(g_SceneFlags, 0x10) == 0) {
             Game_SetScriptActive();
             g_ScenarioState.sub_step = 2;
@@ -616,7 +616,7 @@ MATCH s32 Scene_CheckFourthConsole(void) {
 
 /* func_801FD6F8 */
 MATCH s32 Scene_CheckUpperDoor(void) {
-    if (D_80145F09 == 5) {
+    if (g_Game.members[0].chr.character_id == 5) {
         if (SYS_TestFlag(g_SceneFlags, 0xC) == 0) {
             Game_SetScriptActive();
             g_ScenarioState.sub_step = 2;
@@ -646,7 +646,7 @@ MATCH s32 Scene_CheckUpperDoor(void) {
 
 /* func_801FD7F4 */
 MATCH s32 Scene_CheckLowerDoor(void) {
-    if (D_80145F09 == 5) {
+    if (g_Game.members[0].chr.character_id == 5) {
         if (SYS_TestFlag(g_SceneFlags, 0xD) == 0) {
             Game_SetScriptActive();
             g_ScenarioState.sub_step = 2;

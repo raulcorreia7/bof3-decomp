@@ -23,7 +23,7 @@ ASSERT_SIZE(AreaEntityCallbackRecord, 0x04);
 MATCH void Area_ScrollInitRoute(void* packed_selector) {
     AreaScrollRouteRecord* rec = (AreaScrollRouteRecord*)packed_selector;
 
-    D_80143F4E = (rec->flags >> 4);
+    g_ScrollActor.base.vars[3] = (rec->flags >> 4);
     ((void (*)(u8))Area_ScrollStartRoute)(rec->route_id);
 }
 

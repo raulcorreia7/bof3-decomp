@@ -70,14 +70,14 @@ MATCH static void Area_ZigBoatAddCameraOffsetY30(void) {
 MATCH static void func_801F2ED0(void) {
     s32* counter;
 
-    counter = (s32*)&D_801468BC;
+    counter = (s32*)&g_Actors[0].pos.x.fixed;
     *counter -= 0x800;
 }
 
 MATCH void func_801F2EEC(void) {
     s32* counter;
 
-    counter = (s32*)&D_801468BC;
+    counter = (s32*)&g_Actors[0].pos.x.fixed;
     *counter += 0x800;
 }
 

@@ -27,7 +27,7 @@ typedef struct BattleAbilityPanel {
     s16  first_row; /* 0x10: the first row shown */
     s16  scroll;    /* 0x12: 0xF0 or 0x10 while the list scrolls a row */
     u16  tab_switchable;
-    u8   pad_16[0x0E];
+    u8   pad_16[sizeof(MenuPanelTask) - 0x16];
 } BattleAbilityPanel;
 
 ASSERT_OFFSET(BattleAbilityPanel, member, 0x0A);
@@ -153,7 +153,7 @@ ASSERT_SIZE(BattleSelectionAction, 0x8);
  * record's +0x128 (the table's base symbol D_80145FB8). */
 typedef volatile struct BattleSelectionPlayer {
     volatile u32 flags; /* +0x128 */
-    u8           pad_04[0x13C];
+    u8           pad_04[sizeof(PartyMember) - 0x04];
 } BattleSelectionPlayer;
 
 ASSERT_SIZE(BattleSelectionPlayer, 0x140);
@@ -178,7 +178,7 @@ ASSERT_SIZE(BattleStatDisplayTemplate, 0x18);
 typedef struct BattlePlayerDamageStatus {
     volatile u32 flags;
     volatile u32 flags_04;
-    u8           pad_08[0x138];
+    u8           pad_08[sizeof(PartyMember) - 0x08];
 } BattlePlayerDamageStatus;
 
 ASSERT_SIZE(BattlePlayerDamageStatus, 0x140);
@@ -563,18 +563,9 @@ extern BattleSlot             g_BattleTargetRows[];
 extern BattleSlot             D_80145518[];
 extern u8                     D_8014551B;
 /* Battler base halfwords, one u16 per 0x140-byte player record. */
-extern u16                    D_80145FAA[];
-extern u8                     D_80145FB2;
 extern volatile BattlePlayerDamageStatus D_80145FB4[];
 /* Selection row table: player rows for slots 0-2, indexed by battler slot. */
 extern BattleSelectionPlayer             D_80145FB8[];
-extern s8                                D_80145FBD;
-extern s8                                D_80145FBE;
-extern s8                                D_80145FBF;
-extern s8                                D_80145FC0;
-extern s8                                D_80145FC1;
-extern s8                                D_80145FC2;
-extern s8                                D_80145FC3;
 /* FAKE: g_Battle.ui_step as a global of its own; the sites that use it match only with a separate symbol. */
 extern volatile u8                       g_BattleUIStep;
 
@@ -1073,7 +1064,6 @@ void func_801EFD30(void);
 void UI_ListDrawAbilityRow(s32 x, s32 y, u8 shade, u8 element, u8* name, u8 cost, u8 flags);
 
 extern u8 g_BattleUIStep_nv;
-extern u8 D_80145F20[];
 
 /* Store half the calculated damage and queue its animation. */
 static inline void Battle_ApplyHalfDamageAnim(s32 anim) {

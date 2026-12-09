@@ -6,7 +6,7 @@ MATCH s32 UI_MessageUpdateLayout(void) {
     u16 confirm;
 
     /* D_80148334/D_80148336 stay address symbols: a g_UIPanelTasks[0].pos view changes the code. */
-    g_UIMessageWindow.origin.x = (D_80148334 >> 4) + 10;
+    g_UIMessageWindow.origin.x = (g_UIPanelTasks[0].pos.vx >> 4) + 10;
     g_UIMessageWindow.origin.y = (g_UIPanelTasks[0].pos.vy >> 4) + 6;
     UI_MessageDispatchState();
     UI_MessageDispatchChoiceMode();

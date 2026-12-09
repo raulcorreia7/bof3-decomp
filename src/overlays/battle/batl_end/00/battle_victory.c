@@ -54,9 +54,9 @@ MATCH static void Battle_VictoryExpPanel(void) {
     g_UIPanelTasks[1].state           = 0;
     g_UIPanelTasks[1].v.result.height = g_Battle.party_count * 16 + 4;
     if (g_Battle.outcome.reward_exp < 30) {
-        D_801463B0 = 1;
+        g_Battle.step_counter = 1;
     } else {
-        D_801463B0 = g_Battle.outcome.reward_exp / 30;
+        g_Battle.step_counter = g_Battle.outcome.reward_exp / 30;
     }
     {
         /* Base held once for the read-modify-write, as in retail. */
@@ -82,9 +82,9 @@ MATCH static void Battle_VictoryExpGive(void) {
         Battle_GivePartyExp(g_Battle.outcome.reward_exp);
         g_Battle.outcome.reward_exp = 0;
         g_Battle.ui_mode += 1;
-    } else if ((s32)g_Battle.outcome.reward_exp - D_801463B0 > 0) {
-        Battle_GivePartyExp(D_801463B0);
-        g_Battle.outcome.reward_exp -= D_801463B0;
+    } else if ((s32)g_Battle.outcome.reward_exp - g_Battle.step_counter > 0) {
+        Battle_GivePartyExp(g_Battle.step_counter);
+        g_Battle.outcome.reward_exp -= g_Battle.step_counter;
     } else {
         Battle_GivePartyExp(g_Battle.outcome.reward_exp);
         g_Battle.outcome.reward_exp = 0;
@@ -215,9 +215,9 @@ MATCH static void Battle_EndVictoryScreen(void) {
     TEXT_Format(g_TextVariables, D_801EEC04, g_Battle.outcome.reward_zenny);
     g_BattleEventSlots[0].payload = UI_MessageGetText(6);
     if ((u32)g_Battle.outcome.reward_zenny < 30) {
-        D_801463B0 = 1;
+        g_Battle.step_counter = 1;
     } else {
-        D_801463B0 = (u32)g_Battle.outcome.reward_zenny / 30;
+        g_Battle.step_counter = (u32)g_Battle.outcome.reward_zenny / 30;
     }
     if (g_Battle.outcome.drop_count != 0) {
         UI_PanelOpenTask(0x15, 4);
@@ -282,9 +282,9 @@ MATCH static void Battle_PayRewardZenny(void) {
         Party_AddZenny(g_Battle.outcome.reward_zenny, 0);
         g_Battle.outcome.reward_zenny = 0;
         g_Battle.ui_mode += 1;
-    } else if (g_Battle.outcome.reward_zenny - D_801463B0 > 0) {
-        Party_AddZenny(D_801463B0, 0);
-        g_Battle.outcome.reward_zenny -= D_801463B0;
+    } else if (g_Battle.outcome.reward_zenny - g_Battle.step_counter > 0) {
+        Party_AddZenny(g_Battle.step_counter, 0);
+        g_Battle.outcome.reward_zenny -= g_Battle.step_counter;
     } else {
         Party_AddZenny(g_Battle.outcome.reward_zenny, 0);
         g_Battle.outcome.reward_zenny = 0;

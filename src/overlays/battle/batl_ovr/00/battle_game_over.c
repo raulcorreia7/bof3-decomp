@@ -80,7 +80,7 @@ MATCH static void func_801EEEB8(void) {
     func_801EF180(0x80);
 
     if (WINDOW_EFFECT_IDLE()) {
-        D_801463B0 = 0x2C;
+        g_Battle.step_counter = 0x2C;
         g_BattleUIStep += 1;
     }
 }
@@ -97,7 +97,7 @@ MATCH static void Battle_RunDefeatFade(void) {
     func_801EF180(128);
     func_801EF3B4(128);
 
-    fade = &D_801463B0;
+    fade = &g_Battle.step_counter;
     if (*fade < 244) {
         *fade += 4;
     }
