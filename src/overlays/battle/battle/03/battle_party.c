@@ -68,7 +68,7 @@ MATCH static u8 Battle_StepActorAnim(void) {
  * otherwise delegates to the second EXE-side readiness helper.
  */
 /* func_801DEE4C */
-MATCH static u8 Battle_IsPartyMemberBlocked(void) {
+MATCH u8 Battle_IsPartyMemberBlocked(void) {
     volatile PartyMember* battle_work = g_Game.current;
 
     if (HAS_STATUS(*battle_work, STATUS_PARALYZED)) {

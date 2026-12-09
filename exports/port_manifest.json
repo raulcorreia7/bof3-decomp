@@ -2736,10 +2736,12 @@
     "0x80181E8C":{"addr":2149064332,"field":"D_80181E40[9].count","parent":"D_80181E40","symbol":"D_80181E8C"}
   },
   "code_trampolines":[
+    [2148149984,"func_800A2AE0"],
     [2148174944,"func_800A8C60"],
     [2148177424,"func_800A9610"],
     [2148190036,"func_800AC754"],
     [2148192244,"func_800ACFF4"],
+    [2148192372,"func_800AD074"],
     [2148193948,"func_800AD69C"],
     [2148194764,"func_800AD9CC"],
     [2148197076,"func_800AE2D4"],
@@ -2844,6 +2846,7 @@
     [2148629492,"func_80117BF4"],
     [2149160280,"func_80199558"],
     [2149206976,"func_801A4BC0"],
+    [2149249936,"func_801AF390"],
     [2149252632,"func_801AFE18"],
     [2149381476,"func_801CF564"],
     [2149381544,"func_801CF5A8"],
@@ -4232,8 +4235,10 @@
       ],
       "id":"emi/battle/battle/03",
       "imports":[
+        [2148149984,"func_800A2AE0",["emi/battle/battle/15"]],
         [2148174944,"func_800A8C60",["emi/battle/battle/15"]],
         [2148192244,"func_800ACFF4",["emi/battle/battle/15"]],
+        [2148192372,"func_800AD074",["emi/battle/battle/15"]],
         [2148193948,"func_800AD69C",["emi/battle/battle/15"]],
         [2148194764,"func_800AD9CC",["emi/battle/battle/15"]],
         [2148197076,"func_800AE2D4",["emi/battle/battle/15"]],
@@ -5149,6 +5154,7 @@
         [2148280028,"func_800C26DC",["emi/boss/boss018/16"]],
         [2148280080,"func_800C2710",["emi/boss/boss025/13"]],
         [2148281184,"func_800C2B60",["emi/boss/boss025/13"]],
+        [2149249936,"func_801AF390",["emi/etc/game/00"]],
         [2149437772,"func_801DD14C",["emi/battle/battle/03"]],
         [2149441516,"func_801DDFEC",["emi/battle/battle/03","emi/etc/start/08"]],
         [2149442912,"func_801DE560",["emi/battle/battle/03"]],
@@ -14846,7 +14852,9 @@
         [2149427432,448,"Fairy_ApplyFairyName"]
       ],
       "id":"emi/etc/commu02/08",
-      "imports":[],
+      "imports":[
+        [2149249936,"func_801AF390",["emi/etc/game/00"]]
+      ],
       "load":2149387264,
       "module_id":26,
       "ptr_aliases":[],

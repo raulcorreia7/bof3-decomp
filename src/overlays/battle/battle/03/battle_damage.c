@@ -387,7 +387,7 @@ MATCH static u32 Battle_ScaleDamage(u32 unused, u8 battler_index, s32 damage_val
     flags   = *scratch;
     mask    = flags & 0x1Fu;
     if (mask != 0u) {
-        element = Battle_SumElementDamage(battler_index);
+        element = func_800A2AE0(battler_index);
         damage  = (damage * element) / PERCENT_FULL;
     }
     if ((*scratch & 0x20u) != 0u) {

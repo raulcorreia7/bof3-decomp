@@ -454,21 +454,24 @@ extern u8  D_801EC303;
 void        Battle_RunEnemyEvents(void);
 /* func_8009D198 */
 void        Battle_ApplyQueuedHit(void);
-u16         Battle_SumElementDamage(u8 battler_index);
+u16         func_800A2AE0(u8 battler_index);
 /* func_800A31E0 */
 void        Battle_AddStatus(u32 battler_index, u32 status_mask);
 /* func_800A36F0 */
 void        Battle_CureStatus(u32 battler_index, u32 status_mask);
+/* func_800A3DF8 */
 u8          Battle_RollStatusHit(u32 battler_index, u32 selection_type);
 /* func_800A8F58 */
 s32         Battle_RollDeathTouch(void);
 /* func_800AA368 */
 s32         Battle_PickLearner(void);
+/* func_800AB910 */
 void        Battle_StartHitEffect(void);
+/* func_800ABBA4 */
 s32         Battle_InitEncounter(void);
 /* func_800AC964 */
 void        Battle_PlaceEnemyPanels(void);
-void        Battle_SetEnemyDefeated(u8 bit_index);
+void        func_800AD074(u8 bit_index);
 s32         Battle_StartActionEffect(u8 battler_index, PartyMember* work_ptr);
 /* func_800AE1F8 */
 /* defined by the battle/battle/15 chain */
@@ -658,7 +661,6 @@ void        Battle_OpenPartyPanel(u8 index);
 void        func_801D9388(u8 index);
 void        func_801D93E4(u8 mode);
 void        func_801D9428(u8 index);
-void        Battle_OpenPanel(void);
 /* func_801D94D4 */
 void        Battle_DrawSmallNumber(s32 x, u32 y, s32 clut_index, s32 text_value);
 /* func_801D9684 */
@@ -681,7 +683,6 @@ void        Battle_DrawLine(s16 x0, s16 y0, s16 x1, s16 y1, u8 r, u8 g, u8 b);
 void        Battle_DrawBlendedLine(s16 x0, s16 y0, s16 x1, s16 y1, u8 r, u8 g, u8 b);
 void        Battle_DrawPanelLine(s16 x0, s16 y0, s16 x1, s16 y1, u8 r, u8 g, u8 b);
 u8          func_801DA69C(u32 enemy_index);
-void        Battle_BuildTurnOrder(void);
 void        Battle_BuildCommandOrder(void);
 u8          Battle_FlagPreemptiveTurns(void);
 /* func_801DB494 */
@@ -835,7 +836,9 @@ void        Battle_UpdateEnemies(void);
 /* func_801E2284 */
 void        Battle_UpdateEnemyActors(void);
 void        Battle_ChooseEnemyAction(u8 battler);
+/* func_801E30F8 */
 u8          Battle_IsEnemyBlocked(void);
+/* func_801E3160 */
 u8          Battle_IsEnemyBlockedOnce(void);
 /* func_801E31C8 */
 void        Battle_DispatchEnemyMode(void);

@@ -576,7 +576,6 @@ g_BattleTarget_nv = { addr = 0x80146394, type = "u8", size = 0x1, alias = true, 
 g_BattleSelectionHead = { addr = 0x80148570, alias = true, field = "g_UIPanelTasks[16]", source = "Folded into g_BattleChoicePanel.items.active (panel task 16)." }
 D_801485DD = { addr = 0x801485DD, size = 0x1, alias = true, field = "g_UIPanelTasks[19].panel", source = "Set to 8 when a battle selection starts." }
 D_80148656 = { addr = 0x80148656, type = "u8", size = 0x1, source = "Party slot of the battler whose message the battle shows; the field menu line draw also uses it as an index into g_PartyFieldOrder." }
-UI_SpriteDrawRun = { addr = 0x801AF390, type = "func", source = "Draws the (x offset, y offset, sprite id) triples of record_table from base_x, base_y through UI_SpriteDraw until the id 0xFF; bit 0 of flags picks the sprite page." }
 g_ItemCategoryIds = { addr = 0x801C893C, size = 0x14, source = "Pointers to the five item categories." }
 Battle_OpenPanel = { addr = 0x801D9484, type = "func", source = "writes g_UIPanelTasks through UI_PanelOpenTask from every battle end and ability path" }
 Battle_BuildTurnOrder = { addr = 0x801DAAE4, type = "func", source = "Builds the turn order: ranks every active battler by agility, command and a random value, sorts the BattleRank rows high to low and writes the battler indexes into g_BattleTurnOrder." }

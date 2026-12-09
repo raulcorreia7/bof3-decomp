@@ -213,25 +213,32 @@ void              Battle_UpdateItemCommand(void);
 /* func_8009B274 */
 void              Battle_RunEscapeCommand(void);
 void              Battle_TriggerEnemyEvents(void);
+/* func_800A4688 */
 void              Battle_UpdateGeneStep(void);
 void              Battle_UpdateJumpAttack(void);
 void              func_800A8C60(void);
 void              Battle_UpdateAfterimage(void);
+/* func_800A94A8 */
 u8                Battle_PickRandomLivingSlot(void);
 u8                Battle_PickRandomEnemySlot(void);
+/* func_800A99AC */
 s32               Battle_AnyDamagePending(void);
+/* func_800A9A84 */
 s32               Battle_CanUseAbilityOnTarget(void);
+/* func_800A9B44 */
 s32               Battle_CanUseItemOnTarget(void);
 /* func_800AA8FC */
 s32               Battle_LearnSkill(void);
 void              Battle_PlayActionSound(void);
 void              func_800AD69C(void);
 void              func_800AD9CC(void);
+/* func_800ADCC4 */
 void              Battle_RunCommandGridIcon(void);
 void              Battle_RunActionEffect(void);
 void              Battle_LoadSelectionEffect(s32 selection_index);
 void              Battle_AllocActionEffect(u16 selection, PartyMember* payload);
 void              func_800AE2D4(u32 selection);
+/* func_800AE34C */
 void              Battle_UpdateEffectMode(void);
 void              func_800AE4D0(void);
 void              func_800AE788(void);

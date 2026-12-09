@@ -866,6 +866,7 @@ u8          Battle_PickAbility(u8 battler_index, u8 selection_type);
 extern u8   Battle_RollElementHit(u8 battler_index, u8 selection_type, u16 input_mask);
 u8          Battle_RollKyrieHit(u8 battler_index, u8 selection_type);
 
+/* func_800A3DF8 */
 u8          Battle_RollStatusHit(u8 battler_index, u8 selection_type);
 void        Battle_MarkDamageApplied(void);
 /* func_800A403C */
@@ -878,9 +879,13 @@ u8          Battle_TryAddStatus(s32 status_mask);
 /* func_800A4294 */
 s16         Battle_RollHPDamage(s32 divisor);
 void        Battle_UpdateMemberActEffect(void);
+/* func_800A94A8 */
 u8          Battle_PickRandomLivingSlot(void);
+/* func_800A99AC */
 s32         Battle_AnyDamagePending(void);
+/* func_800A9A84 */
 s32         Battle_CanUseAbilityOnTarget(void);
+/* func_800A9B44 */
 s32         Battle_CanUseItemOnTarget(void);
 /* func_800ABBE0 */
 extern void Battle_LoadScriptedEncounter(void);
@@ -1019,6 +1024,7 @@ u8   Battle_RestoreItem(u32 counter_index, u32 packed_value);
  * argument, and every call site in this target passes two words, so the
  * helper takes two parameters. */
 /* Multiplies a permanent stat by its dragon form percentage. */
+/* func_801DE0F8 */
 s16  Battle_ScaleByPercent(s32 base, s32 percent);
 /* Multiplies its inputs and divides by 100. */
 s16  Battle_ScaleRate(s32 base, s32 percent);
@@ -1032,6 +1038,7 @@ void Battle_AddMessage(u32 index, u32 record_type, u8* text);
 /* func_801DE94C */
 /* func_801DEA64 */
 void Battle_ShowMessage(void* message_slot);
+/* func_801DEE4C */
 s32  Battle_IsPartyMemberBlocked(void);
 /* Battle effect overlay entry points referenced by g_BattleSelections. */
 void func_801EEC10(void);
