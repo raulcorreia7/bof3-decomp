@@ -359,7 +359,6 @@ extern RECT              g_EmiUploadRect;
 extern volatile u32      D_80146858;
 extern volatile u32      D_8014685C;
 /* Retail data D_80147000-D_8014FFFF (one declaration each). */
-extern PanelSortItem     D_80147CFC[];
 FAKE_ALIAS_DECL(u8 D_8014871C[]);
 FAKE_ALIAS_DECL(u8 D_80148798[]);
 FAKE_ALIAS_DECL(u8 D_80148814[]);
@@ -394,8 +393,8 @@ FAKE_ALIAS_DECL(s32 g_SndBank4Sequence);
 FAKE_ALIAS_DECL(s32 g_SndBank5Sequence);
 /* D_80148A4C */
 FAKE_ALIAS_DECL(s32 g_SndBank6Sequence);
-extern PanelSortItem  D_80147D08[100]; /* == &D_80147CFC[1] */
-extern PanelSortDepth D_80147D0C[];    /* == &D_80147CFC[1].z */
+extern PanelSortItem  D_80147D08[100];
+extern PanelSortDepth D_80147D0C[]; /* == &D_80147D08[0].z */
 
 static inline s32 PanelSort_GetDepth(s32 row) {
     if (sizeof(PanelSortItem) == 0xC) {
@@ -414,11 +413,11 @@ static inline void PanelSort_SetDepth(s32 row, s32 depth) {
 
 extern MATRIX D_801481B8;
 /* D_801481F0 */
-extern s32    g_CameraAngleStepValue;
+FAKE_ALIAS_DECL(s32 g_CameraAngleStepValue);
 /* D_801481F4 */
-extern s32    g_CameraAngleStepFrames;
+extern s32 g_CameraAngleStepFrames;
 /* D_80148200 */
-extern s32    g_CameraAngleStepDelta;
+FAKE_ALIAS_DECL(s32 g_CameraAngleStepDelta);
 /* The work-record table: Area_AddActor appends g_Self, Area_DrawActors sorts it by the s16 at +0x3E. */
 /* D_80148214 */
 extern Actor* g_AreaDrawActors[];

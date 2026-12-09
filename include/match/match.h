@@ -207,7 +207,7 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #define PARTY_MENU_FLAGS()             (PARTY_STATE_PTR->menu_flags)
 #define PARTY_FIELD_ORDER(i)           (PARTY_STATE_PTR->field_order[i])
 #define PARTY_BATTLE_ORDER(i)          (PARTY_STATE_PTR->battle_order[i])
-#define PARTY_STATE_BASE_PTR()         ((u8*)PARTY_STATE_PTR)
+#define PARTY_FAIRY_EVENT_BASE()       ((u8*)PARTY_STATE_PTR)
 #define PARTY_FAIRY_EVENT_COUNTER(ptr) ((ptr)[0x54F3])
 #define PARTY_LEADER_FACING_LIVE()     MEM(u8, 0x80145E98u)
 
@@ -412,6 +412,8 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #define g_SndBank6Sequence                            (g_SndBankSequences[6])
 #define g_PartyCursor                                 (*(s8*)&g_InoculationState[0])
 #define g_BattleEventSlotBytes                        ((u8*)g_BattleEventSlots)
+#define g_CameraAngleStepValue                        (D_801481E8.z)
+#define g_CameraAngleStepDelta                        (D_801481F8.z)
 
 /* g_SysThreads */
 #define g_GameEntryStateWord                          (*(u32*)&g_SysThreads[0].tail.game_entry.state)
@@ -828,7 +830,7 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #define PARTY_MENU_FLAGS()             (g_SaveData.party.menu_flags)
 #define PARTY_FIELD_ORDER(i)           (g_SaveData.party.order[PARTY_ORDER_FIELD][i])
 #define PARTY_BATTLE_ORDER(i)          (g_SaveData.party.order[PARTY_ORDER_BATTLE][i])
-#define PARTY_STATE_BASE_PTR()         (&g_SaveData.unk_C1B)
+#define PARTY_FAIRY_EVENT_BASE()       (&g_SaveData.unk_C1B)
 #define PARTY_FAIRY_EVENT_COUNTER(ptr) (*(ptr))
 #define PARTY_LEADER_FACING_LIVE()     (g_Game.members[0].facing)
 

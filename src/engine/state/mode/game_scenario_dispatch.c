@@ -89,7 +89,7 @@ MATCH void func_801C2018(void) {
 
     memcpy(selector_thresholds, s_FairyConstructionThresholds, sizeof(selector_thresholds));
     input_bits  = D_8014554C;
-    party_state = PARTY_STATE_BASE_PTR();
+    party_state = PARTY_FAIRY_EVENT_BASE();
     if ((SYS_TestFlag(input_bits, 4U) != 0) && (SYS_TestFlag(input_bits + 3, 4U) == 0) &&
         (PARTY_FAIRY_EVENT_COUNTER(party_state) < 30U)) {
         PARTY_FAIRY_EVENT_COUNTER(party_state) = (PARTY_FAIRY_EVENT_COUNTER(party_state) + 1);

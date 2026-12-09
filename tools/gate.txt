@@ -28,3 +28,4 @@ include-layers|none|par||python3 tools/checks/include_layers.py
 message-ids|none|par||python3 tools/build/message_ids.py --check
 port-manifest|none|par||python3 tools/build/port_manifest.py --check
 alias-offsets|none|par||python3 tools/checks/alias_offsets.py
+layout-ownership|none|par||python3 tools/checks/layout_ownership.py

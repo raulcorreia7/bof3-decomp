@@ -76,7 +76,7 @@ _GROWN_GLOBAL_SPECS: dict[str, tuple[str, int, str]] = {
     "g_SceneFlags": ("u32*", 4, "exe/slus_004_22"),
     "g_CurrentActor": ("Actor*", 4, "exe/slus_004_22"),
     "g_Actors": ("Actor[34]", 34 * 0x98, "exe/slus_004_22"),
-    "D_80147CFC": ("PanelSortItem[103]", 103 * 0x0C, "exe/slus_004_22"),
+    "D_80147D08": ("PanelSortItem[100]", 100 * 0x0C, "exe/slus_004_22"),
     "g_ScriptActor": ("Actor*", 4, "exe/slus_004_22"),
     "g_ScriptState": ("ScriptState*", 4, "exe/slus_004_22"),
     "g_AreaDrawActors": ("Actor*[30]", 30 * 4, "exe/slus_004_22"),
@@ -112,7 +112,6 @@ _GROWN_GLOBAL_SPECS: dict[str, tuple[str, int, str]] = {
 }
 
 _GROWN_FIXED_ADDRS: dict[str, int] = {
-    "D_80147CFC": 0x80147CFC,
     "D_80148A50": 0x80148A50,
     "D_80181E40": 0x80181E40,
     "D_8018E268": 0x8018E268,
@@ -455,7 +454,7 @@ _GROWN_ELEM_OFFSETS: dict[str, dict[int, str]] = {
     },
     "g_Battle": _BATTLE_STATE_OFFSETS,
     "g_Actors": {**_ACTOR_BASE_OFFSETS, **_ACTOR_TAIL_OFFSETS},
-    "D_80147CFC": {0x00: "primitive", 0x04: "z", 0x06: "tagged_z", 0x08: "work"},
+    "D_80147D08": {0x00: "primitive", 0x04: "z", 0x06: "tagged_z", 0x08: "work"},
     "g_UIPanelTasks": _PANEL_TASK_OFFSETS,
     "g_UIMessageState": _MESSAGE_STATE_OFFSETS,
     "g_AreaMap": _AREA_MAP_OFFSETS,
@@ -719,17 +718,17 @@ def _resolve_grown_addr(addr: int) -> tuple[str, str, int | None] | None:
         if member is not None:
             return "g_Actors", f"g_Actors[{idx}].{member}", None
         return "g_Actors", f"((u8*)&g_Actors[{idx}])[{sub}]", None
-    # D_80147CFC PanelSortItem[103] (0x80147CFC..0x801481D0, stops before D_801481D8)
-    if 0x80147CFC <= addr < 0x801481D0:
-        idx, sub = divmod(addr - 0x80147CFC, 0x0C)
+    # D_80147D08 PanelSortItem[100] (0x80147D08..0x801481B8, stops before D_801481B8 MATRIX)
+    if 0x80147D08 <= addr < 0x801481B8:
+        idx, sub = divmod(addr - 0x80147D08, 0x0C)
         if sub == 0:
-            return "D_80147CFC", f"D_80147CFC[{idx}]", None
+            return "D_80147D08", f"D_80147D08[{idx}]", None
         if sub == 4:
-            return "D_80147CFC", f"D_80147CFC[{idx}].z", None
+            return "D_80147D08", f"D_80147D08[{idx}].z", None
         if sub == 6:
-            return "D_80147CFC", f"D_80147CFC[{idx}].tagged_z", None
+            return "D_80147D08", f"D_80147D08[{idx}].tagged_z", None
         if sub == 8:
-            return "D_80147CFC", f"D_80147CFC[{idx}].work", None
+            return "D_80147D08", f"D_80147D08[{idx}].work", None
     # g_UIPanelTasks[22] (0x80148330..0x80148648)
     if 0x80148330 <= addr < 0x80148648:
         idx, sub = divmod(addr - 0x80148330, 0x24)
