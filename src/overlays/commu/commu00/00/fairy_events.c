@@ -336,7 +336,7 @@ MATCH void Fairy_ReloadPartySprites(void) {
 /* func_801F1874 */
 MATCH void Fairy_EndCommu01(void) {
     if (EMI_IsReady()) {
-        func_801F1684();
+        Scene_ClearEventState();
         Fairy_ResumeActiveActor();
         Fairy_SumClearBuildPower();
         Fairy_ProgressType5Rooms();
@@ -389,7 +389,7 @@ MATCH void Fairy_GrantGift(void) {
 /* func_801F1AFC */
 MATCH void Fairy_EndGiftScene(void) {
     if (g_GameRequest == GAME_REQUEST_IDLE) {
-        func_801F1684();
+        Scene_ClearEventState();
         Fairy_ResumeActiveActor();
     }
 }
@@ -509,7 +509,7 @@ MATCH void Fairy_UpdateCommu02Events(void) {
 MATCH void Fairy_EndCommu02Load(void) {
     if (EMI_IsReady() != 0) {
         g_AreaWalkFlags &= ~AREA_WALK_BUSY_ALL;
-        func_801F1684();
+        Scene_ClearEventState();
         Fairy_ResumeActiveActor();
     }
 }
@@ -609,7 +609,7 @@ MATCH void Fairy_LoadCommu05(void) {
 MATCH void Fairy_EndCommu05Load(void) {
     if (EMI_IsReady()) {
         g_AreaWalkFlags &= ~AREA_WALK_BUSY_ALL;
-        func_801F1684();
+        Scene_ClearEventState();
     }
 }
 
@@ -641,7 +641,7 @@ MATCH static void Fairy_RunFarewellStream(void) {
             if (g_GameRequest != *variant) {
                 SND_BGMPlay(D_801F2945, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
                 g_AreaWalkFlags &= ~AREA_WALK_BUSY_ALL;
-                func_801F1684();
+                Scene_ClearEventState();
                 Fairy_ResumeActiveActor();
             }
             break;

@@ -10,7 +10,7 @@ static void BMagic_DrawDragonBreath(void);
 
 /* func_801EEC04 */
 MATCH static void BMagic_DragonBreathTask(void) {
-    Callback handlers[2] = {BMagic_DragonBreathStart, func_801EEE08};
+    Callback handlers[2] = {BMagic_DragonBreathStart, Effect_PlayOnIdleTick};
     SYS_DISPATCH_TASK(handlers, mode, g_Self);
 }
 

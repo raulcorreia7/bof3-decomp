@@ -13,6 +13,6 @@ Area_PaletteFreeOnChange = { addr = 0x801F35A4, type = "func", source = "Frees t
 Area_StartPaletteAnimation_801F39B4 = { addr = 0x801F39B4, type = "func", source = "frees the palette slot and starts a palette animation" }
 Area_RunMode = { addr = 0x801F3A24, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_RoundSpriteCoordinate = { addr = 0x801F3DCC, type = "func", source = "Returns pair >> 16, rounded up by 1 when step is not negative and the low halfword of pair is nonzero." }
-Area_RoundSpriteCoordinate_801F3DCC = { addr = 0x801F3DCC, alias = true, source = "Link-only name for the area198 copy of Area_RoundSpriteCoordinate; the same body at 0x8014CE48 is visible to the area198 link." }
+Area_RoundSpriteCoordinate_801F3DCC = { addr = 0x801F3DCC, type = "func", alias = true, source = "Link-only name for the area198 copy of Area_RoundSpriteCoordinate; the same body at 0x8014CE48 is visible to the area198 link." }
 g_AreaMyriaFightFadeStepHandlers = { addr = 0x801F3DFC, type = "Callback", size = 0xC, source = "routine table dispatched by Area_MyriaFightFadeUpdate (Step byte)" }
 g_AreaModeHandlers = { addr = 0x801F43EC, type = "Callback", size = 0x8, source = "table of Area_RunMode" }

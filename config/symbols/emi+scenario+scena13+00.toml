@@ -9,7 +9,7 @@ jtbl_801F6D7C = { addr = 0x801F6D7C, type = "Callback", size = 0x80, source = "T
 jtbl_801F6DFC = { addr = 0x801F6DFC, type = "Callback", size = 0x78, source = "The switch table of func_801FA844: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
 jtbl_801F6E74 = { addr = 0x801F6E74, type = "Callback", size = 0x30, source = "The switch table of func_801FB1B4: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
 Scene_DispatchEntity = { addr = 0x801F6EA4, type = "func", source = "dispatches a scene entity by its callback index" }
-func_801F6EAC = { addr = 0x801F6EAC, alias = true, source = "Scene_DispatchEntity+0x8, after its g_Self load; the start the split used before the function was moved back to that load" }
+func_801F6EAC = { addr = 0x801F6EAC, type = "func", alias = true, source = "Scene_DispatchEntity+0x8, after its g_Self load; the start the split used before the function was moved back to that load" }
 Scene_DarkenInit = { addr = 0x801F6EE8, type = "func", source = "Initializes the screen-darken overlay tint and countdown timer." }
 Scene_DarkenFade = { addr = 0x801F6F24, type = "func", source = "Gradually darkens the screen tint while keeping highlighted actors visible." }
 Scene_DarkenHold = { addr = 0x801F6FD0, type = "func", source = "Holds the darkened screen tint and redraws highlighted actors." }

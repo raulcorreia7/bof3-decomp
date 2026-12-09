@@ -14,7 +14,7 @@ static void BMagic_HypnotizeDrawRays(void);
 
 /* func_801EEC04 */
 MATCH static void BMagic_HypnotizeTask(void) {
-    Callback handlers[2] = {BMagic_HypnotizeStart, func_801EED1C};
+    Callback handlers[2] = {BMagic_HypnotizeStart, Effect_PlayOnIdleTick};
     SYS_DISPATCH_TASK(handlers, mode, g_Self);
 }
 

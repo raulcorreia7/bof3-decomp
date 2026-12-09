@@ -257,15 +257,15 @@ EnablePAD = { addr = 0x801D7D44, type = "func", size = 0x14, source = "PsyQ LIBA
 DesablePAD = { addr = 0x801D7D58, type = "func", size = 0x14, source = "PsyQ LIBAPI library routine." }
 _patch_pad = { addr = 0x801D7D6C, type = "func", size = 0x68, source = "PsyQ LIBAPI library routine." }
 FlushCache = { addr = 0x801D7DD4, type = "func", source = "LIBAPI.LIB 16 bytes" }
-CD_cbsync = { addr = 0x801D9D64, alias = true, source = "PsyQ 3.7 LIBCD data symbol kept so the split accounts for the library data the game never names." }
-CD_cbready = { addr = 0x801D9D68, alias = true, source = "PsyQ 3.7 LIBCD data symbol kept so the split accounts for the library data the game never names." }
+CD_cbsync = { addr = 0x801D9D64, type = "func", alias = true, source = "PsyQ 3.7 LIBCD data symbol kept so the split accounts for the library data the game never names." }
+CD_cbready = { addr = 0x801D9D68, type = "func", alias = true, source = "PsyQ 3.7 LIBCD data symbol kept so the split accounts for the library data the game never names." }
 CD_debug = { addr = 0x801D9D70, alias = true, source = "PsyQ 3.7 LIBCD data symbol kept so the split accounts for the library data the game never names." }
-CD_status = { addr = 0x801D9D74, alias = true, source = "PsyQ 3.7 LIBCD data symbol kept so the split accounts for the library data the game never names." }
+CD_status = { addr = 0x801D9D74, type = "func", alias = true, source = "PsyQ 3.7 LIBCD data symbol kept so the split accounts for the library data the game never names." }
 CD_pos = { addr = 0x801D9D80, alias = true, source = "PsyQ 3.7 LIBCD data symbol kept so the split accounts for the library data the game never names." }
 CD_mode = { addr = 0x801D9D84, alias = true, source = "PsyQ 3.7 LIBCD data symbol kept so the split accounts for the library data the game never names." }
 CD_com = { addr = 0x801D9D85, alias = true, source = "PsyQ 3.7 LIBCD data symbol kept so the split accounts for the library data the game never names." }
-CD_comstr = { addr = 0x801D9D88, alias = true, source = "PsyQ 3.7 LIBCD data symbol kept so the split accounts for the library data the game never names." }
-CD_intstr = { addr = 0x801D9E08, alias = true, source = "PsyQ 3.7 LIBCD data symbol kept so the split accounts for the library data the game never names." }
+CD_comstr = { addr = 0x801D9D88, type = "func", alias = true, source = "PsyQ 3.7 LIBCD data symbol kept so the split accounts for the library data the game never names." }
+CD_intstr = { addr = 0x801D9E08, type = "func", alias = true, source = "PsyQ 3.7 LIBCD data symbol kept so the split accounts for the library data the game never names." }
 GPU_printf = { addr = 0x801DA1BC, size = 0x4, alias = true, source = "The libgpu debug printf hook GPU_printf (libgpu.h), a function pointer the GPU library calls." }
 DCL_DVLC = { addr = 0x801DA424, size = 0x400, source = "LIBPRESS table.o DCL_DVLC, 1024 bytes equal retail Size: the gap to the next row, an upper bound." }
 DCC_DVLC = { addr = 0x801DA824, size = 0x400, source = "LIBPRESS table.o DCC_DVLC, 1024 bytes equal retail Size: the gap to the next row, an upper bound." }

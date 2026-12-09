@@ -5,8 +5,6 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-void func_801EEE08(void);
-
 /* The two staged screen points: the target (+0x04) and the start (+0x00). */
 extern s16 D_1F800008[];
 

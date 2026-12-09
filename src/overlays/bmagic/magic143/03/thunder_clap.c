@@ -5,7 +5,7 @@ static void BMagic_ThunderClapStart(void);
 
 /* func_801EEC04 */
 MATCH static void BMagic_ThunderClapTask(void) {
-    Callback handlers[2] = {BMagic_ThunderClapStart, func_801EED24};
+    Callback handlers[2] = {BMagic_ThunderClapStart, Effect_StartOnZeroTick};
 
     SYS_DISPATCH_TASK(handlers, mode, g_Self);
 }

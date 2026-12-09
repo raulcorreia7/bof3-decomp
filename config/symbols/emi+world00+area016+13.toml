@@ -25,7 +25,7 @@ Area_ActorStartFlying = { addr = 0x801F42F8, type = "func", source = "Gives each
 Area_ActorFly = { addr = 0x801F4528, type = "func", source = "Flies the flock member by its velocity each frame and runs the area projection; frees it once header.flags bit 0x80 is set after it was seen clear (it has left the screen)." }
 Area_UpdateMode2 = { addr = 0x801F45CC, type = "func", source = "body runs the table the task mode or step selects" }
 Area_InitMapMarker = { addr = 0x801F4610, type = "func", source = "Places a world-map fishing or region marker on the map grid and starts its animation." }
-Area_StepStreamSetDrawMode = { addr = 0x801F4740, source = "Calls Script_AnimStepLoop, which counts the work record's delay byte down and advances its stream at zero, then Area_SetDrawMode, which stages g_AreaDrawMode into the work record." }
+Area_StepStreamSetDrawMode = { addr = 0x801F4740, type = "func", source = "Calls Script_AnimStepLoop, which counts the work record's delay byte down and advances its stream at zero, then Area_SetDrawMode, which stages g_AreaDrawMode into the work record." }
 Area_UpdateMapCloud = { addr = 0x801F4768, type = "func", source = "Drifts a world-map cloud and projects its sprite and ground shadow quads." }
 g_AreaMapPoints = { addr = 0x801F4DA0, type = "WorldMapPoint", size = 0xC, source = "World-map fishing spot coordinates and region points." }
 g_AreaLoad = { addr = 0x801F4F80, size = 0x44, source = "Area program header." }

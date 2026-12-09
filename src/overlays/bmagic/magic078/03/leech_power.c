@@ -1,7 +1,6 @@
 /* magic078: one source file; the bytes show no boundary inside this image. */
 #include "magic078_03.h"
 
-static void Effect_PlayOnIdleTick(void);
 static void BMagic_LeechPowerStart(void);
 /* func_801EFEB8 */
 static void BMagic_LeechPowerMatrix(void);

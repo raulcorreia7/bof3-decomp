@@ -40,19 +40,14 @@ typedef struct SpriteOffset {
 
 ASSERT_SIZE(SpriteOffset, 8);
 
+/* The setup callback table. */
+extern u8*          D_801F4324[17];
+/* The palette source bytes passed to the slot claim. */
+extern u8*          D_801F4368[17];
+/* The spark trail the spawn starts. */
+extern u8           D_801F43C0[];
 /* One sprite offset per actor type, indexed by SELF(Actor)->vars[3]. */
 extern SpriteOffset D_801F43D4[];
-
-/* This image's copy of the sprite coordinate rounding (link-only name: the slus copy shares it). */
-s32 Area_RoundSpriteCoordinate_801F3DCC(s32 pair, s32 step);
-
-/* The setup callback table. */
-extern u8* D_801F4324[17];
-/* The palette source bytes passed to the slot claim. */
-extern u8* D_801F4368[17];
-
-/* The spark trail the spawn starts. */
-extern u8 D_801F43C0[];
 
 /* The scene seeds, one per scene index. */
 extern AreaSceneSeed D_801F43D8[];

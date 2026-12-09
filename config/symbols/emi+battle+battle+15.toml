@@ -579,9 +579,9 @@ D_80148656 = { addr = 0x80148656, type = "u8", size = 0x1, source = "Party slot 
 g_ItemCategoryIds = { addr = 0x801C893C, size = 0x14, source = "Pointers to the five item categories." }
 Battle_OpenPanel = { addr = 0x801D9484, type = "func", source = "writes g_UIPanelTasks through UI_PanelOpenTask from every battle end and ability path" }
 Battle_BuildTurnOrder = { addr = 0x801DAAE4, type = "func", source = "Builds the turn order: ranks every active battler by agility, command and a random value, sorts the BattleRank rows high to low and writes the battler indexes into g_BattleTurnOrder." }
-Battle_PlayEffectSE = { addr = 0x801DD858, alias = true, source = "plays the SE of one battle effect for the current character from the effect SE table" }
+Battle_PlayEffectSE = { addr = 0x801DD858, type = "func", alias = true, source = "plays the SE of one battle effect for the current character from the effect SE table" }
 Battle_PickTopLevelEnemy = { addr = 0x801DD978, type = "func", source = "highest level over the live enemy rows" }
-Battle_RestoreItem = { addr = 0x801DDE7C, source = "battle/03's routine that gives a battler its item back; battle/15's escape code calls it." }
+Battle_RestoreItem = { addr = 0x801DDE7C, type = "func", source = "battle/03's routine that gives a battler its item back; battle/15's escape code calls it." }
 Battle_ScaleByPercent = { addr = 0x801DE0F8, type = "func", source = "base * percent / 100 clamped to 0..9999" }
 Battle_IsPartyMemberBlocked = { addr = 0x801DEE4C, type = "func", source = "returns 1 while the party member is paralyzed or suppressed, else steps its animation once" }
 g_BattleEnemies = { addr = 0x801EB2E8, type = "u8", source = "The enemy battlers." }

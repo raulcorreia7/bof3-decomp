@@ -1118,15 +1118,7 @@ name = "Area_AnswerPickRecordPair_801F2D70"
 
 [[kept]]
 file = "src/overlays/area/area198/13/area198_13.c"
-name = "Area_RoundSpriteCoordinate_801F3DCC"
-
-[[kept]]
-file = "src/overlays/area/area198/13/area198_13.c"
 name = "Area_StartPaletteAnimation_801F39B4"
-
-[[kept]]
-file = "src/overlays/area/area198/13/area198_13.h"
-name = "Area_RoundSpriteCoordinate_801F3DCC"
 
 [[kept]]
 file = "src/overlays/area/shared/Area_AnswerValue.inc.c"
@@ -1167,18 +1159,6 @@ name = "Battle_PartyDoNothing_801E1ADC"
 [[kept]]
 file = "src/overlays/battle/battle/03/battle_data.c"
 name = "Battle_PartyDoNothing_801E1B5C"
-
-[[kept]]
-file = "src/overlays/battle/battle/03/battle_draw.c"
-name = "func_801D99AC_decl_guard"
-
-[[kept]]
-file = "src/overlays/battle/battle/03/battle_draw.c"
-name = "func_801D9DBC_decl_guard"
-
-[[kept]]
-file = "src/overlays/battle/battle/03/battle_draw.c"
-name = "func_801DA078_decl_guard"
 
 [[kept]]
 file = "src/overlays/battle/battle/03/battle_drop_chances.c"

@@ -149,7 +149,7 @@ BattleMagicEffectStepHandlers g_BattleMagicEffectStepHandlers = {
     Battle_AdvanceUIModeOnPress,
     func_801EEF78,
     func_801EF330,
-    Effect_StartPlaying,
+    func_801EF00C,
     func_801EF114,
     func_801EF2D8,
     func_801EEED4,

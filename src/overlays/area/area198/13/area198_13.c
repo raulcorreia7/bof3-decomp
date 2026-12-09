@@ -325,15 +325,13 @@ MATCH static void func_801F3B98(void) {
     SELF(Actor)->screen_depth   = actor->screen_depth;
     SELF(Actor)->draw_layer     = 6;
     if (SELF(Actor)->scale_flag != 0) {
-        SELF(Actor)->screen_x += Area_RoundSpriteCoordinate_801F3DCC(
-            D_801F43D4[SELF(Actor)->vars[3]].x * SELF(Actor)->scale.x, SELF(Actor)->scale.x);
-        SELF(Actor)->screen_y += Area_RoundSpriteCoordinate_801F3DCC(
-            D_801F43D4[SELF(Actor)->vars[3]].y * SELF(Actor)->scale.y, SELF(Actor)->scale.y);
-    } else {
         SELF(Actor)->screen_x +=
-            Area_RoundSpriteCoordinate_801F3DCC(TO_COORD(D_801F43D4[SELF(Actor)->vars[3]].x), TO_COORD(1));
+            Area_RoundSpriteCoordinate(D_801F43D4[SELF(Actor)->vars[3]].x * SELF(Actor)->scale.x, SELF(Actor)->scale.x);
         SELF(Actor)->screen_y +=
-            Area_RoundSpriteCoordinate_801F3DCC(TO_COORD(D_801F43D4[SELF(Actor)->vars[3]].y), TO_COORD(1));
+            Area_RoundSpriteCoordinate(D_801F43D4[SELF(Actor)->vars[3]].y * SELF(Actor)->scale.y, SELF(Actor)->scale.y);
+    } else {
+        SELF(Actor)->screen_x += Area_RoundSpriteCoordinate(TO_COORD(D_801F43D4[SELF(Actor)->vars[3]].x), TO_COORD(1));
+        SELF(Actor)->screen_y += Area_RoundSpriteCoordinate(TO_COORD(D_801F43D4[SELF(Actor)->vars[3]].y), TO_COORD(1));
     }
 }
 

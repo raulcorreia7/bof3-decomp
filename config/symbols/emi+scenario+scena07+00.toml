@@ -9,7 +9,7 @@ jtbl_801F6C9C = { addr = 0x801F6C9C, type = "Callback", size = 0x38, source = "T
 jtbl_801F6CD4 = { addr = 0x801F6CD4, type = "Callback", size = 0xA0, source = "The switch table of func_801FC2D0: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
 jtbl_801F6D74 = { addr = 0x801F6D74, type = "Callback", size = 0x58, source = "The switch table of func_801FD0DC: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
 Scene_DispatchEntity = { addr = 0x801F6DCC, type = "func", source = "dispatches a scene entity by its callback index" }
-func_801F6DD4 = { addr = 0x801F6DD4, alias = true, source = "Scene_DispatchEntity+0x8, after its g_Self load; the start the split used before the function was moved back to that load" }
+func_801F6DD4 = { addr = 0x801F6DD4, type = "func", alias = true, source = "Scene_DispatchEntity+0x8, after its g_Self load; the start the split used before the function was moved back to that load" }
 Scene_RunActorStep = { addr = 0x801F6E10, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_SparkEmitterInit = { addr = 0x801F6E54, type = "func", source = "runs the actor event callback and starts the 0x40 frame countdown" }
 Scene_SparkEmitterRun = { addr = 0x801F6E90, type = "func", source = "every 8th frame takes a free spark and starts it" }

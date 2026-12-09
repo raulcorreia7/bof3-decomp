@@ -573,5 +573,5 @@ s_BattleBattlerTemplateTails = { addr = 0x801EC048, type = "PartyMember", size =
 g_BattleCalcStats = { addr = 0x801EC2E8, type = "Stats", size = 0x40, source = "Stats of the two battlers a damage calculation reads: Battle_CalcDamage and its roll helpers read both records." }
 g_BattleEffects = { addr = 0x801EC330, type = "BattleEffect", size = 0x1680, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
 Battle_AdvanceUIModeOnPress = { addr = 0x801EEEE0, type = "func", source = "Defined in a sibling battle image; called from here." }
-Effect_StartPlaying = { addr = 0x801EF00C, alias = true, source = "Raises BATTLE_STATE_EFFECT_PLAYING and clears the effect work record in magic150 (Eye Beam)." }
+Effect_StartPlaying = { addr = 0x801EF00C, type = "func", alias = true, source = "Raises BATTLE_STATE_EFFECT_PLAYING and clears the effect work record in magic150 (Eye Beam)." }
 Battle_NextLevelUpMember = { addr = 0x801EF054, type = "func", source = "Defined in a sibling battle image; called from here." }

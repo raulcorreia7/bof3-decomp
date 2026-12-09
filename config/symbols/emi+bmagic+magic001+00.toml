@@ -8,8 +8,8 @@ Battle_CopyCellPalette = { addr = 0x800AFB48, type = "func", source = "Copies th
 Battle_PlayActiveBattlerSE = { addr = 0x800AFC98, type = "func", alias = true, source = "Plays the active battler's SEs: a party member's two effect SEs, or the enemy SE and selection voice." }
 g_BattleSelectedActor = { addr = 0x8014638C, type = "PartyMember", size = 0x4, alias = true, field = "g_Battle.selected_actor", source = "The selected battle actor; the selected_actor member of g_Battle." }
 Effect_RotatePosition = { addr = 0x801DD350, type = "func", alias = true, source = "Integrates the effect velocity pairs the magic044 step reads; battle/03 owns the body." }
-Battle_RequestScriptForEnemy = { addr = 0x801E257C, alias = true }
-Battle_AllocEffect = { addr = 0x801E590C, alias = true, source = "Claims a free battle effect slot." }
+Battle_RequestScriptForEnemy = { addr = 0x801E257C, type = "func", alias = true }
+Battle_AllocEffect = { addr = 0x801E590C, type = "func", alias = true, source = "Claims a free battle effect slot." }
 Effect_Reset = { addr = 0x801E5988, type = "func", alias = true, source = "Clears every timer, state and flag byte of the shared BattleEffect work record; every effect countdown calls it first. battle/03 owns the body." }
 g_BattleEffectBattler = { addr = 0x801EB4E0, type = "PartyMember*", size = 0x4, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
 g_BattleEnemyBattlers = { addr = 0x801EB630, type = "EnemyBattler", alias = true, source = "The enemy battlers of the battle, indexed by slot minus BATTLE_PARTY_CHARACTERS_COUNT; Battle_DrawEnemyNamePanel draws the name of each one whose unk_7F is 1." }

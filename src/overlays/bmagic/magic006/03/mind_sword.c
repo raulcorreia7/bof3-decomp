@@ -23,7 +23,7 @@ static void BMagic_MindSwordFlashDraw(void);
 
 /* func_801EEC38 */
 MATCH static void BMagic_MindSwordTask(void) {
-    BMagic_DispatchTaskPair(BMagic_MindSwordStart, func_801EEDA4);
+    BMagic_DispatchTaskPair(BMagic_MindSwordStart, Effect_MarkDamagedOnZeroTick);
 }
 
 /* func_801EEC90 */

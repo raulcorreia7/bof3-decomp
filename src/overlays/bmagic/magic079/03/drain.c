@@ -13,7 +13,7 @@ static void BMagic_DrainStart(void);
 
 /* func_801EEC04 */
 MATCH static void BMagic_DrainTask(void) {
-    ACTOR_RUN_MODE_HANDLER(BMagic_DrainStart, func_801EED38);
+    ACTOR_RUN_MODE_HANDLER(BMagic_DrainStart, Effect_MarkDamagedOnZeroTick);
 }
 
 /* func_801EEC5C */

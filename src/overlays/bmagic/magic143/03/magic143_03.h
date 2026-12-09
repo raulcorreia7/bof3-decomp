@@ -18,6 +18,4 @@ extern s32 D_1F800004;
 extern s32 D_1F800008;
 extern s32 D_1F80000C;
 
-void func_801EED24(void);
-
 #endif

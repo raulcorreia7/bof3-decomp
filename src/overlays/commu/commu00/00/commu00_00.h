@@ -278,7 +278,7 @@ void Fairy_SetLabelRoomType11(u8 task_index, u8 record_type_index);
 void Fairy_SetLabelRoomType12(u8 task_index, u8 record_type_index);
 /* func_801F1254 */
 void Fairy_SetLabelRoomType13(u8 task_index);
-void func_801F1684(void);
+void Scene_ClearEventState(void);
 /* func_801F16F8 */
 void Fairy_AskHelpTopic(void);
 void Fairy_LoadCommu01(void);

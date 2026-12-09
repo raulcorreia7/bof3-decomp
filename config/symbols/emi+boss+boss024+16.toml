@@ -1,5 +1,5 @@
 ["emi/boss/boss024/16"]
-Battle_ClearActorEntry = { addr = 0x800AC934, alias = true }
+Battle_ClearActorEntry = { addr = 0x800AC934, type = "func", alias = true }
 g_EmiOverlayHeader = { addr = 0x800C1800, type = "OverlayHeader", size = 0x4, source = "the overlay prologue word every overlay starts with, as the menu and commu images" }
 Boss_RunMode = { addr = 0x800C1804, type = "func", source = "body runs the table the task mode byte selects" }
 Boss_InitStallionScript = { addr = 0x800C1848, type = "func", source = "body points the enemy at its script, mode handler and steps (Boss_StartEnemyScript)" }

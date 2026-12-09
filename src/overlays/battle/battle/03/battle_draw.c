@@ -1,11 +1,5 @@
 /* The battle drawing primitives: numbers, tiles, gauges and lines. */
-#define Battle_DrawFadeTile  func_801D99AC_decl_guard
-#define Battle_DrawTile      func_801D9DBC_decl_guard
-#define Battle_DrawStatLabel func_801DA078_decl_guard
 #include "battle_03.h"
-#undef Battle_DrawFadeTile
-#undef Battle_DrawTile
-#undef Battle_DrawStatLabel
 
 /* func_801D94D4 */
 MATCH void Battle_DrawSmallNumber(s32 x, u32 y, s32 clut_index, s32 text_value) {

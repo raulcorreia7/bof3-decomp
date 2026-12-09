@@ -7,7 +7,7 @@ static void BMagic_SleepStart(void);
 
 /* func_801EEC04 */
 MATCH static void BMagic_SleepTask(void) {
-    ACTOR_RUN_MODE_HANDLER(BMagic_SleepStart, func_801EED40);
+    ACTOR_RUN_MODE_HANDLER(BMagic_SleepStart, Effect_PlayOnIdleTick);
 }
 
 /* The g_Self base for the span read must be fetched before the pos.x store and the z member read kept in place; both inline reads or an early span local shift the reload. */

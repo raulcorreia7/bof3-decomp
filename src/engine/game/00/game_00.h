@@ -670,8 +670,7 @@ s32   func_801D0C18(void);
 void  func_801D0C98(void);
 void  func_801D0D38(void);
 void  func_801D0DA4(void);
-/* func_801D0EA0 */
-void  Shop_DispatchStep(void);
+void  func_801D0EA0(void);
 void  func_801D0EAC(void);
 void  func_801D0EF8(void);
 void  func_801D1014(void);

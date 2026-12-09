@@ -2894,6 +2894,7 @@
     [2149387648,"func_801D0D80"],
     [2149387676,"func_801D0D9C"],
     [2149387684,"func_801D0DA4"],
+    [2149387936,"func_801D0EA0"],
     [2149387948,"func_801D0EAC"],
     [2149388024,"func_801D0EF8"],
     [2149388308,"func_801D1014"],
@@ -3011,6 +3012,7 @@
     [2149511160,"func_801EEFF8"],
     [2149511168,"func_801EF000"],
     [2149511172,"func_801EF004"],
+    [2149511180,"func_801EF00C"],
     [2149511184,"func_801EF010"],
     [2149511188,"func_801EF014"],
     [2149511212,"func_801EF02C"],
@@ -3797,8 +3799,7 @@
         [2149498656,"s_BattleBattlerTemplates",960],
         [2149498952,"s_BattleBattlerTemplateTails",960],
         [2149499624,"g_BattleCalcStats",64],
-        [2149499696,"g_BattleEffects",5760],
-        [2149511180,"Effect_StartPlaying",0]
+        [2149499696,"g_BattleEffects",5760]
       ],
       "disc_id":"BIN/BATTLE/BATTLE.EMI#3",
       "funcs":[
@@ -4339,6 +4340,7 @@
         [2149511160,"func_801EEFF8",["emi/bmagic/magic012/00","emi/bmagic/magic041/03","emi/bmagic/magic064/03","emi/bmagic/magic066/03","emi/bmagic/magic111/03","emi/bmagic/magic125/03","emi/etc/start/09"]],
         [2149511168,"func_801EF000",["emi/bmagic/magic092/03","emi/bmagic/magic113/03","emi/bmagic/magic117/00","emi/bmagic/magic131/03"]],
         [2149511172,"func_801EF004",["emi/bmagic/magic053/03","emi/bmagic/magic146/03","emi/bmagic/magic213/03","emi/bmagic/magic226/03"]],
+        [2149511180,"func_801EF00C",["emi/bmagic/magic076/03","emi/bmagic/magic126/03","emi/bmagic/magic150/03","emi/bmagic/magic223/03"]],
         [2149511184,"func_801EF010",["emi/bmagic/magic008/00","emi/bmagic/magic067/03","emi/bmagic/magic120/03"]],
         [2149511188,"func_801EF014",["emi/bmagic/magic013/03","emi/bmagic/magic017/03","emi/bmagic/magic046/03","emi/bmagic/magic081/03","emi/bmagic/magic159/03"]],
         [2149511212,"func_801EF02C",["emi/bmagic/magic057/03","emi/bmagic/magic093/03"]],
@@ -4593,8 +4595,6 @@
         [2148828637,"D_801485DD",1],
         [2148828758,"D_80148656",1],
         [2149353788,"g_ItemCategoryIds",20],
-        [2149439576,"Battle_PlayEffectSE",0],
-        [2149441148,"Battle_RestoreItem",0],
         [2149495528,"g_BattleEnemies",0],
         [2149496024,"g_BattleActorTurn",4],
         [2149496032,"g_BattleEffectBattler",4],
@@ -5265,8 +5265,6 @@
       "code":[2149510144,2149516476],
       "data":[
         [2148819852,"g_BattleSelectedActor",4],
-        [2149459324,"Battle_RequestScriptForEnemy",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",0],
         [2149499696,"g_BattleEffects",0],
@@ -5330,7 +5328,6 @@
     {
       "code":[2149510144,2149514380],
       "data":[
-        [2148177952,"Battle_MarkDamaged",0],
         [2149499696,"g_BattleEffects",120],
         [2149499716,"D_801EC344",1],
         [2149499728,"D_801EC350",0],
@@ -5368,8 +5365,6 @@
     {
       "code":[2149510144,2149521976],
       "data":[
-        [2148202340,"Battle_ProjectRange",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",0],
         [2149499696,"g_BattleEffects",0],
@@ -5451,11 +5446,6 @@
     {
       "code":[2149510144,2149514860],
       "data":[
-        [2148177424,"Battle_ApplyDamageFlags",0],
-        [2149147932,"GFX_PaletteAllocFade",0],
-        [2149148440,"GFX_PaletteFreeFadeTarget",0],
-        [2149430564,"Battle_SlotIsBlocked",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149495528,"g_BattleEnemies",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",2240],
@@ -5511,10 +5501,6 @@
     {
       "code":[2149510144,2149517880],
       "data":[
-        [2148177424,"Battle_ApplyDamageFlags",0],
-        [2148177952,"Battle_MarkDamaged",0],
-        [2148202092,"Battle_IsInRange",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",0],
@@ -5573,9 +5559,6 @@
       "data":[
         [2148232176,"g_BattleStatChangeStats",0],
         [2148819844,"g_BattleTargetSelector",1],
-        [2149430564,"Battle_SlotIsBlocked",0],
-        [2149459324,"Battle_RequestScriptForEnemy",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",0],
         [2149499696,"g_BattleEffects",0],
@@ -5684,8 +5667,6 @@
     {
       "code":[2149510144,2149513428],
       "data":[
-        [2148202340,"Battle_ProjectRange",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",0],
         [2149499696,"g_BattleEffects",0],
@@ -5736,7 +5717,6 @@
     {
       "code":[2149510144,2149511072],
       "data":[
-        [2148177952,"Battle_MarkDamaged",0],
         [2148817876,"g_PaletteFades",384],
         [2149510144,"g_BMagicModule",0],
         [2149510148,"g_BMagicOverlayModeHandlers",16]
@@ -5766,10 +5746,6 @@
     {
       "code":[2149510144,2149514212],
       "data":[
-        [2148177952,"Battle_MarkDamaged",0],
-        [2148202092,"Battle_IsInRange",0],
-        [2149430564,"Battle_SlotIsBlocked",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",2240],
         [2149499696,"g_BattleEffects",0],
@@ -5809,10 +5785,6 @@
     {
       "code":[2149510144,2149523940],
       "data":[
-        [2148177424,"Battle_ApplyDamageFlags",0],
-        [2148177952,"Battle_MarkDamaged",0],
-        [2149430564,"Battle_SlotIsBlocked",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",0],
@@ -5870,11 +5842,6 @@
     {
       "code":[2149510144,2149520964],
       "data":[
-        [2148177952,"Battle_MarkDamaged",0],
-        [2148201632,"Battle_StepRangeTowardOffset",0],
-        [2148201980,"Battle_IsInRangeDepth",0],
-        [2148202092,"Battle_IsInRange",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",0],
         [2149499696,"g_BattleEffects",0],
@@ -5963,8 +5930,6 @@
     {
       "code":[2149510144,2149513620],
       "data":[
-        [2149459324,"Battle_RequestScriptForEnemy",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",0],
         [2149499696,"g_BattleEffects",0],
@@ -6013,9 +5978,6 @@
     {
       "code":[2149510144,2149514957],
       "data":[
-        [2148202092,"Battle_IsInRange",0],
-        [2148202340,"Battle_ProjectRange",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",0],
         [2149499696,"g_BattleEffects",0],
@@ -6080,7 +6042,6 @@
       "code":[2149510144,2149522452],
       "data":[
         [528482304,"g_ScratchPadHalves",2],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",0],
         [2149499696,"g_BattleEffects",0],
@@ -6136,11 +6097,6 @@
     {
       "code":[2149510144,2149513688],
       "data":[
-        [2148177952,"Battle_MarkDamaged",0],
-        [2148200136,"Battle_QueueModeEffect",0],
-        [2148203932,"Battle_CenterCamera",0],
-        [2149430564,"Battle_SlotIsBlocked",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",0],
         [2149499696,"g_BattleEffects",0],
@@ -6182,9 +6138,7 @@
     {
       "code":[2149510144,2149516332],
       "data":[
-        [2148177952,"Battle_MarkDamaged",0],
         [2148817876,"g_PaletteFades",384],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",16],
@@ -6239,8 +6193,6 @@
     {
       "code":[2149510144,2149514557],
       "data":[
-        [2148177952,"Battle_MarkDamaged",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",16],
@@ -6290,8 +6242,6 @@
     {
       "code":[2149510144,2149514644],
       "data":[
-        [2148177952,"Battle_MarkDamaged",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",0],
@@ -6342,8 +6292,6 @@
     {
       "code":[2149510144,2149514301],
       "data":[
-        [2148177952,"Battle_MarkDamaged",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",0],
@@ -6393,8 +6341,6 @@
     {
       "code":[2149510144,2149522084],
       "data":[
-        [2148177952,"Battle_MarkDamaged",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",0],
@@ -6441,12 +6387,8 @@
     {
       "code":[2149510144,2149518136],
       "data":[
-        [2148177424,"Battle_ApplyDamageFlags",0],
-        [2148177952,"Battle_MarkDamaged",0],
-        [2148202092,"Battle_IsInRange",0],
         [2148819828,"g_BattleActiveBattler",4],
         [2148819852,"g_BattleSelectedActor",4],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",0],
         [2149499696,"g_BattleEffects",0],
@@ -6499,9 +6441,6 @@
     {
       "code":[2149510144,2149513472],
       "data":[
-        [2148177952,"Battle_MarkDamaged",0],
-        [2148202092,"Battle_IsInRange",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",0],
         [2149499696,"g_BattleEffects",0],
@@ -6546,9 +6485,6 @@
     {
       "code":[2149510144,2149520828],
       "data":[
-        [2148177952,"Battle_MarkDamaged",0],
-        [2148203932,"Battle_CenterCamera",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149496040,"g_BattleCurrentEnemy",4],
         [2149496368,"g_BattleEnemyBattlers",0],
@@ -6602,9 +6538,6 @@
     {
       "code":[2149510144,2149513256],
       "data":[
-        [2148177952,"Battle_MarkDamaged",0],
-        [2149430564,"Battle_SlotIsBlocked",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",0],
         [2149499696,"g_BattleEffects",0],
@@ -6648,10 +6581,6 @@
     {
       "code":[2149510144,2149513980],
       "data":[
-        [2148177424,"Battle_ApplyDamageFlags",0],
-        [2148177952,"Battle_MarkDamaged",0],
-        [2148203932,"Battle_CenterCamera",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",16],
@@ -6693,7 +6622,6 @@
     {
       "code":[2149510144,2149511396],
       "data":[
-        [2149472524,"Battle_AllocEffect",0],
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",16],
         [2149510160,"s_BMagicOvumChildStepHandlers",12]
@@ -6728,9 +6656,6 @@
     {
       "code":[2149510144,2149520504],
       "data":[
-        [2148177424,"Battle_ApplyDamageFlags",0],
-        [2148177952,"Battle_MarkDamaged",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",0],
@@ -6795,8 +6720,6 @@
     {
       "code":[2149510144,2149512796],
       "data":[
-        [2148177952,"Battle_MarkDamaged",0],
-        [2149459192,"Battle_RequestScriptAsEnemyActor",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",2240],
         [2149499696,"g_BattleEffects",0],
@@ -6846,9 +6769,6 @@
     {
       "code":[2149510144,2149514356],
       "data":[
-        [2148177952,"Battle_MarkDamaged",0],
-        [2148202340,"Battle_ProjectRange",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",0],
@@ -6896,11 +6816,7 @@
     {
       "code":[2149510144,2149517168],
       "data":[
-        [2148177952,"Battle_MarkDamaged",0],
         [2148819536,"g_GameState",4],
-        [2149439576,"Battle_PlayEffectSE",0],
-        [2149459324,"Battle_RequestScriptForEnemy",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149495528,"g_BattleEnemies",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",2240],
@@ -6962,7 +6878,6 @@
     {
       "code":[2149510144,2149513951],
       "data":[
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149498656,"s_BattleBattlerTemplates",0],
         [2149499696,"g_BattleEffects",0],
@@ -7021,8 +6936,6 @@
       "code":[2149510144,2149519328],
       "data":[
         [528482304,"g_ScratchPadHalves",2],
-        [2149430564,"Battle_SlotIsBlocked",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",0],
         [2149499696,"g_BattleEffects",0],
@@ -7083,10 +6996,6 @@
       "data":[
         [2147707904,"D_80036C00",512],
         [2147724288,"g_BattleEffectPalette",512],
-        [2148177952,"Battle_MarkDamaged",0],
-        [2149430564,"Battle_SlotIsBlocked",0],
-        [2149438288,"Effect_RotatePosition",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",2240],
         [2149499696,"g_BattleEffects",0],
@@ -7140,10 +7049,8 @@
     {
       "code":[2149510144,2149518312],
       "data":[
-        [2148177952,"Battle_MarkDamaged",0],
         [2148814752,"g_IdentifiedEnemies",0],
         [2148819844,"g_BattleTargetSelector",1],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",0],
         [2149499696,"g_BattleEffects",0],
@@ -7229,12 +7136,9 @@
       "code":[2149510144,2149518396],
       "data":[
         [528482304,"g_ScratchPadHalves",2],
-        [2148177952,"Battle_MarkDamaged",0],
-        [2148178904,"Battle_RescaleStats",0],
         [2148232176,"g_BattleStatChangeStats",4],
         [2148819872,"g_BattleTargetRecord",0],
         [2149361420,"g_Abilities",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",0],
         [2149499696,"g_BattleEffects",0],
@@ -7301,9 +7205,6 @@
     {
       "code":[2149510144,2149519448],
       "data":[
-        [2148177952,"Battle_MarkDamaged",0],
-        [2149430564,"Battle_SlotIsBlocked",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149495528,"g_BattleEnemies",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",0],
@@ -7377,7 +7278,6 @@
     {
       "code":[2149510144,2149525688],
       "data":[
-        [2149440180,"Battle_StartStatusFade",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",16],
@@ -7508,9 +7408,6 @@
     {
       "code":[2149510144,2149515444],
       "data":[
-        [2148177952,"Battle_MarkDamaged",0],
-        [2149430564,"Battle_SlotIsBlocked",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",0],
         [2149499696,"g_BattleEffects",0],
@@ -7561,11 +7458,6 @@
     {
       "code":[2149510144,2149516528],
       "data":[
-        [2148177424,"Battle_ApplyDamageFlags",0],
-        [2148200136,"Battle_QueueModeEffect",0],
-        [2148203932,"Battle_CenterCamera",0],
-        [2149430564,"Battle_SlotIsBlocked",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",2240],
         [2149499696,"g_BattleEffects",0],
@@ -7625,9 +7517,6 @@
     {
       "code":[2149510144,2149514460],
       "data":[
-        [2148177952,"Battle_MarkDamaged",0],
-        [2149430564,"Battle_SlotIsBlocked",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",0],
         [2149499696,"g_BattleEffects",0],
@@ -7675,9 +7564,6 @@
     {
       "code":[2149510144,2149516600],
       "data":[
-        [2148177952,"Battle_MarkDamaged",0],
-        [2149430564,"Battle_SlotIsBlocked",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149495048,"s_BattlePanelYOffsets",0],
         [2149495528,"g_BattleEnemies",0],
         [2149496032,"g_BattleEffectBattler",4],
@@ -7736,8 +7622,6 @@
     {
       "code":[2149510144,2149521336],
       "data":[
-        [2148177952,"Battle_MarkDamaged",0],
-        [2148202340,"Battle_ProjectRange",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149510144,"g_BMagicModule",0],
         [2149510148,"g_BMagicSparkleModeHandlers",24],
@@ -7798,8 +7682,6 @@
     {
       "code":[2149510144,2149521336],
       "data":[
-        [2148177952,"Battle_MarkDamaged",0],
-        [2148202340,"Battle_ProjectRange",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149510144,"g_BMagicModule",0],
         [2149510148,"g_BMagicSparkleModeHandlers",24],
@@ -7860,8 +7742,6 @@
     {
       "code":[2149510144,2149521336],
       "data":[
-        [2148177952,"Battle_MarkDamaged",0],
-        [2148202340,"Battle_ProjectRange",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149510144,"g_BMagicModule",0],
         [2149510148,"g_BMagicSparkleModeHandlers",24],
@@ -7922,10 +7802,6 @@
     {
       "code":[2149510144,2149523956],
       "data":[
-        [2148177952,"Battle_MarkDamaged",0],
-        [2148202340,"Battle_ProjectRange",0],
-        [2149430564,"Battle_SlotIsBlocked",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149495528,"g_BattleEnemies",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",2240],
@@ -7985,10 +7861,6 @@
     {
       "code":[2149510144,2149523680],
       "data":[
-        [2148177952,"Battle_MarkDamaged",0],
-        [2148202340,"Battle_ProjectRange",0],
-        [2149430564,"Battle_SlotIsBlocked",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149495528,"g_BattleEnemies",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",2240],
@@ -8047,8 +7919,6 @@
     {
       "code":[2149510144,2149513132],
       "data":[
-        [2148177952,"Battle_MarkDamaged",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",16],
@@ -8085,8 +7955,6 @@
     {
       "code":[2149510144,2149524132],
       "data":[
-        [2148177952,"Battle_MarkDamaged",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",0],
@@ -8150,9 +8018,6 @@
     {
       "code":[2149510144,2149517532],
       "data":[
-        [2148177952,"Battle_MarkDamaged",0],
-        [2148201980,"Battle_IsInRangeDepth",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",0],
@@ -8210,8 +8075,6 @@
     {
       "code":[2149510144,2149516220],
       "data":[
-        [2148177952,"Battle_MarkDamaged",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",0],
@@ -8305,8 +8168,6 @@
       "data":[
         [2147707904,"D_80036C00",512],
         [2147724288,"g_BattleEffectPalette",512],
-        [2148914972,"SND_SEQueueSelection",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149499616,"D_801EC2E0",4],
         [2149499696,"g_BattleEffects",0],
@@ -8360,9 +8221,7 @@
       "code":[2149510144,2149518656],
       "data":[
         [528482304,"g_ScratchPadHalves",2],
-        [2148177952,"Battle_MarkDamaged",0],
         [2148232176,"g_BattleStatChangeStats",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",0],
@@ -8434,10 +8293,6 @@
       "code":[2149510144,2149522012],
       "data":[
         [528482304,"g_ScratchPadHalves",2],
-        [2148177952,"Battle_MarkDamaged",0],
-        [2148200136,"Battle_QueueModeEffect",0],
-        [2149430564,"Battle_SlotIsBlocked",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",2240],
         [2149499696,"g_BattleEffects",0],
@@ -8505,8 +8360,6 @@
       "code":[2149510144,2149516176],
       "data":[
         [528482304,"D_1F800000_WORD",0],
-        [2148177952,"Battle_MarkDamaged",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",0],
@@ -8565,9 +8418,6 @@
     {
       "code":[2149510144,2149526220],
       "data":[
-        [2148177952,"Battle_MarkDamaged",0],
-        [2149430564,"Battle_SlotIsBlocked",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",2240],
         [2149499696,"g_BattleEffects",0],
@@ -8625,9 +8475,7 @@
     {
       "code":[2149510144,2149515372],
       "data":[
-        [2148177952,"Battle_MarkDamaged",0],
         [2148232176,"g_BattleStatChangeStats",4],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",0],
@@ -8684,9 +8532,6 @@
       "code":[2149510144,2149514356],
       "data":[
         [2147724288,"g_BattleEffectPalette",0],
-        [2148177952,"Battle_MarkDamaged",0],
-        [2148202340,"Battle_ProjectRange",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",0],
@@ -8734,8 +8579,6 @@
     {
       "code":[2149510144,2149523064],
       "data":[
-        [2149430564,"Battle_SlotIsBlocked",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",2240],
         [2149499696,"g_BattleEffects",0],
@@ -8799,8 +8642,6 @@
     {
       "code":[2149510144,2149521364],
       "data":[
-        [2149430564,"Battle_SlotIsBlocked",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",2240],
         [2149499696,"g_BattleEffects",0],
@@ -8857,7 +8698,6 @@
       "code":[2149510144,2149513624],
       "data":[
         [528482304,"D_1F800000_WORD",0],
-        [2148177952,"Battle_MarkDamaged",0],
         [2149495528,"g_BattleEnemies",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",0],
@@ -8897,8 +8737,6 @@
     {
       "code":[2149510144,2149516952],
       "data":[
-        [2148177952,"Battle_MarkDamaged",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149495528,"g_BattleEnemies",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",0],
@@ -8945,10 +8783,6 @@
     {
       "code":[2149510144,2149516460],
       "data":[
-        [2148177952,"Battle_MarkDamaged",0],
-        [2148202340,"Battle_ProjectRange",0],
-        [2149430564,"Battle_SlotIsBlocked",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",0],
         [2149499696,"g_BattleEffects",0],
@@ -9002,10 +8836,6 @@
       "data":[
         [528482304,"g_ScratchPadHalves",0],
         [528482324,"g_ScratchPadVectorHalves",0],
-        [2148177952,"Battle_MarkDamaged",0],
-        [2148202340,"Battle_ProjectRange",0],
-        [2149430564,"Battle_SlotIsBlocked",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",2240],
         [2149499696,"g_BattleEffects",0],
@@ -9051,11 +8881,6 @@
       "data":[
         [528482304,"g_ScratchPadHalves",0],
         [528482324,"g_ScratchPadVectorHalves",0],
-        [2148177424,"Battle_ApplyDamageFlags",0],
-        [2148177952,"Battle_MarkDamaged",0],
-        [2148202340,"Battle_ProjectRange",0],
-        [2149430564,"Battle_SlotIsBlocked",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",2240],
         [2149499696,"g_BattleEffects",0],
@@ -9099,9 +8924,6 @@
       "code":[2149510144,2149517776],
       "data":[
         [528482324,"g_ScratchPadVectorHalves",0],
-        [2148178904,"Battle_RescaleStats",0],
-        [2148183176,"Battle_QueueAction",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",0],
@@ -9159,9 +8981,6 @@
     {
       "code":[2149510144,2149514720],
       "data":[
-        [2148177952,"Battle_MarkDamaged",0],
-        [2148201632,"Battle_StepRangeTowardOffset",0],
-        [2148202092,"Battle_IsInRange",0],
         [2149495528,"g_BattleEnemies",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",0],
@@ -9206,7 +9025,6 @@
     {
       "code":[2149510144,2149514492],
       "data":[
-        [2148177952,"Battle_MarkDamaged",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",0],
@@ -9256,8 +9074,6 @@
       "code":[2149510144,2149519200],
       "data":[
         [528482356,"D_1F800034_U16",4],
-        [2148177952,"Battle_MarkDamaged",0],
-        [2149430564,"Battle_SlotIsBlocked",0],
         [2149496368,"g_BattleEnemyBattlers",0],
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",0],
@@ -9296,8 +9112,6 @@
     {
       "code":[2149510144,2149517284],
       "data":[
-        [2148177952,"Battle_MarkDamaged",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",16],
@@ -9356,7 +9170,6 @@
     {
       "code":[2149510144,2149517576],
       "data":[
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",0],
@@ -9408,8 +9221,6 @@
     {
       "code":[2149510144,2149523104],
       "data":[
-        [2148177952,"Battle_MarkDamaged",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",0],
@@ -9461,8 +9272,6 @@
     {
       "code":[2149510144,2149516796],
       "data":[
-        [2148177424,"Battle_ApplyDamageFlags",0],
-        [2148177952,"Battle_MarkDamaged",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149510144,"g_BMagicModule",0],
         [2149513668,"g_BMagicDeathSparkStepHandlers",0],
@@ -9516,8 +9325,6 @@
     {
       "code":[2149510144,2149516444],
       "data":[
-        [2148177952,"Battle_MarkDamaged",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",0],
@@ -9560,8 +9367,6 @@
     {
       "code":[2149510144,2149514420],
       "data":[
-        [2148177952,"Battle_MarkDamaged",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149495528,"g_BattleEnemies",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",0],
@@ -9641,8 +9446,6 @@
     {
       "code":[2149510144,2149516500],
       "data":[
-        [2148177424,"Battle_ApplyDamageFlags",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",0],
@@ -9704,7 +9507,6 @@
       "code":[2149510144,2149513924],
       "data":[
         [528482304,"g_ScratchPadHalves",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",0],
         [2149499696,"g_BattleEffects",0],
@@ -9756,8 +9558,6 @@
     {
       "code":[2149510144,2149518308],
       "data":[
-        [2148177952,"Battle_MarkDamaged",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",0],
@@ -9827,9 +9627,6 @@
         [2147707904,"D_80036C00",512],
         [2147712000,"D_80037C00",512],
         [2147724288,"g_BattleEffectPalette",512],
-        [2148177952,"Battle_MarkDamaged",0],
-        [2148203932,"Battle_CenterCamera",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",0],
@@ -9892,8 +9689,6 @@
     {
       "code":[2149510144,2149513444],
       "data":[
-        [2148177952,"Battle_MarkDamaged",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",0],
@@ -9940,7 +9735,6 @@
     {
       "code":[2149510144,2149519528],
       "data":[
-        [2148177952,"Battle_MarkDamaged",0],
         [2149510144,"g_BMagicModule",0],
         [2149510148,"g_BMagicOverlayModeHandlers",16]
       ],
@@ -9979,7 +9773,6 @@
     {
       "code":[2149510144,2149512076],
       "data":[
-        [2148177952,"Battle_MarkDamaged",0],
         [2149510144,"g_BMagicModule",0],
         [2149510148,"g_BMagicOverlayModeHandlers",16],
         [2149510164,"g_BMagicRestTintStepHandlers",0]
@@ -10015,8 +9808,6 @@
     {
       "code":[2149510144,2149514464],
       "data":[
-        [2148177952,"Battle_MarkDamaged",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",0],
@@ -10059,12 +9850,6 @@
     {
       "code":[2149510144,2149518612],
       "data":[
-        [2148177424,"Battle_ApplyDamageFlags",0],
-        [2148177952,"Battle_MarkDamaged",0],
-        [2148202340,"Battle_ProjectRange",0],
-        [2148203932,"Battle_CenterCamera",0],
-        [2149430564,"Battle_SlotIsBlocked",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",2240],
         [2149499696,"g_BattleEffects",0],
@@ -10130,10 +9915,6 @@
     {
       "code":[2149510144,2149518424],
       "data":[
-        [2148177952,"Battle_MarkDamaged",0],
-        [2148202340,"Battle_ProjectRange",0],
-        [2148203932,"Battle_CenterCamera",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",0],
@@ -10177,9 +9958,6 @@
     {
       "code":[2149510144,2149516004],
       "data":[
-        [2148177424,"Battle_ApplyDamageFlags",0],
-        [2148177952,"Battle_MarkDamaged",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",0],
@@ -10222,10 +10000,6 @@
     {
       "code":[2149510144,2149525412],
       "data":[
-        [2148177424,"Battle_ApplyDamageFlags",0],
-        [2148177952,"Battle_MarkDamaged",0],
-        [2148202340,"Battle_ProjectRange",0],
-        [2148203932,"Battle_CenterCamera",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149510144,"g_BMagicModule",0],
         [2149514580,"g_BMagicEffectModeHandlers",8]
@@ -10269,8 +10043,6 @@
     {
       "code":[2149510144,2149525248],
       "data":[
-        [2148177424,"Battle_ApplyDamageFlags",0],
-        [2148177952,"Battle_MarkDamaged",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149510144,"g_BMagicModule",0],
         [2149510148,"s_BMagicThunderBreathStepHandlers",16],
@@ -10324,9 +10096,6 @@
     {
       "code":[2149510144,2149524484],
       "data":[
-        [2148177952,"Battle_MarkDamaged",0],
-        [2148202340,"Battle_ProjectRange",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",0],
@@ -10379,10 +10148,6 @@
       "code":[2149510144,2149524160],
       "data":[
         [528482304,"g_ScratchPadHalves",2],
-        [2148177424,"Battle_ApplyDamageFlags",0],
-        [2148177952,"Battle_MarkDamaged",0],
-        [2148202092,"Battle_IsInRange",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",0],
@@ -10456,11 +10221,6 @@
     {
       "code":[2149510144,2149524440],
       "data":[
-        [2148177424,"Battle_ApplyDamageFlags",0],
-        [2148177952,"Battle_MarkDamaged",0],
-        [2148202340,"Battle_ProjectRange",0],
-        [2148203932,"Battle_CenterCamera",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",0],
         [2149499696,"g_BattleEffects",0],
@@ -10511,10 +10271,6 @@
     {
       "code":[2149510144,2149513848],
       "data":[
-        [2148177424,"Battle_ApplyDamageFlags",0],
-        [2148177952,"Battle_MarkDamaged",0],
-        [2148203932,"Battle_CenterCamera",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",16],
@@ -10562,10 +10318,7 @@
     {
       "code":[2149510144,2149524708],
       "data":[
-        [2148177424,"Battle_ApplyDamageFlags",0],
         [2148223388,"g_BattleDragonArchives",208],
-        [2149430564,"Battle_SlotIsBlocked",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",0],
@@ -10665,11 +10418,6 @@
     {
       "code":[2149510144,2149514608],
       "data":[
-        [2148177424,"Battle_ApplyDamageFlags",0],
-        [2148203932,"Battle_CenterCamera",0],
-        [2149147932,"GFX_PaletteAllocFade",0],
-        [2149148440,"GFX_PaletteFreeFadeTarget",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",0],
@@ -10715,8 +10463,6 @@
     {
       "code":[2149510144,2149515556],
       "data":[
-        [2148177424,"Battle_ApplyDamageFlags",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",0],
         [2149499696,"g_BattleEffects",0],
@@ -10771,7 +10517,6 @@
       "data":[
         [2147707904,"D_80036C00",512],
         [2147724288,"g_BattleEffectPalette",512],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",0],
         [2149499696,"g_BattleEffects",0],
@@ -10816,9 +10561,6 @@
       "code":[2149510144,2149515004],
       "data":[
         [528482324,"g_ScratchPadVectorHalves",0],
-        [2148202340,"Battle_ProjectRange",0],
-        [2148914972,"SND_SEQueueSelection",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",0],
@@ -10858,7 +10600,6 @@
     {
       "code":[2149510144,2149522316],
       "data":[
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",0],
@@ -10921,10 +10662,6 @@
     {
       "code":[2149510144,2149512264],
       "data":[
-        [2148177424,"Battle_ApplyDamageFlags",0],
-        [2148177952,"Battle_MarkDamaged",0],
-        [2148202340,"Battle_ProjectRange",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",16],
@@ -10968,9 +10705,6 @@
     {
       "code":[2149510144,2149521396],
       "data":[
-        [2148177952,"Battle_MarkDamaged",0],
-        [2149430564,"Battle_SlotIsBlocked",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149495528,"g_BattleEnemies",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",0],
@@ -11073,11 +10807,8 @@
     {
       "code":[2149510144,2149524760],
       "data":[
-        [2148177952,"Battle_MarkDamaged",0],
         [2148223388,"g_BattleDragonArchives",208],
         [2148224144,"g_DragonFormMessageIds",0],
-        [2149440180,"Battle_StartStatusFade",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149498656,"s_BattleBattlerTemplates",960],
         [2149499696,"g_BattleEffects",0],
@@ -11174,8 +10905,6 @@
     {
       "code":[2149510144,2149512932],
       "data":[
-        [2148177952,"Battle_MarkDamaged",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",0],
         [2149499696,"g_BattleEffects",0],
@@ -11222,7 +10951,6 @@
     {
       "code":[2149510144,2149520788],
       "data":[
-        [2148177952,"Battle_MarkDamaged",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149510144,"g_BMagicModule",0],
         [2149513092,"g_BMagicEffectModeHandlers",4],
@@ -11266,9 +10994,6 @@
     {
       "code":[2149510144,2149512244],
       "data":[
-        [2148177424,"Battle_ApplyDamageFlags",0],
-        [2148177952,"Battle_MarkDamaged",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",0],
@@ -11307,7 +11032,6 @@
     {
       "code":[2149510144,2149512172],
       "data":[
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",0],
         [2149499696,"g_BattleEffects",0],
@@ -11349,8 +11073,6 @@
     {
       "code":[2149510144,2149521332],
       "data":[
-        [2148177952,"Battle_MarkDamaged",0],
-        [2148202340,"Battle_ProjectRange",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149510144,"g_BMagicModule",0],
         [2149510148,"g_BMagicSparkleModeHandlers",24],
@@ -11411,7 +11133,6 @@
     {
       "code":[2149510144,2149520676],
       "data":[
-        [2148177952,"Battle_MarkDamaged",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149510144,"g_BMagicModule",0],
         [2149512984,"g_BMagicEffectModeHandlers",4],
@@ -11454,8 +11175,6 @@
     {
       "code":[2149510144,2149517524],
       "data":[
-        [2148177952,"Battle_MarkDamaged",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",0],
@@ -11510,8 +11229,6 @@
     {
       "code":[2149510144,2149521332],
       "data":[
-        [2148177952,"Battle_MarkDamaged",0],
-        [2148202340,"Battle_ProjectRange",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149510144,"g_BMagicModule",0],
         [2149510148,"g_BMagicSparkleModeHandlers",24],
@@ -11572,9 +11289,6 @@
     {
       "code":[2149510144,2149525924],
       "data":[
-        [2148203932,"Battle_CenterCamera",0],
-        [2149430564,"Battle_SlotIsBlocked",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",0],
@@ -11635,10 +11349,6 @@
     {
       "code":[2149510144,2149518252],
       "data":[
-        [2148177424,"Battle_ApplyDamageFlags",0],
-        [2148177952,"Battle_MarkDamaged",0],
-        [2148202092,"Battle_IsInRange",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",0],
@@ -11690,10 +11400,6 @@
     {
       "code":[2149510144,2149518000],
       "data":[
-        [2148177424,"Battle_ApplyDamageFlags",0],
-        [2148177952,"Battle_MarkDamaged",0],
-        [2148202092,"Battle_IsInRange",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",0],
         [2149499696,"g_BattleEffects",0],
@@ -11745,11 +11451,6 @@
     {
       "code":[2149510144,2149521088],
       "data":[
-        [2148177952,"Battle_MarkDamaged",0],
-        [2149147932,"GFX_PaletteAllocFade",0],
-        [2149148440,"GFX_PaletteFreeFadeTarget",0],
-        [2149430564,"Battle_SlotIsBlocked",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",0],
         [2149499696,"g_BattleEffects",0],
@@ -11796,7 +11497,6 @@
     {
       "code":[2149510144,2149511296],
       "data":[
-        [2148177952,"Battle_MarkDamaged",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",2240],
         [2149510144,"g_BMagicModule",16]
@@ -11829,10 +11529,6 @@
     {
       "code":[2149510144,2149513112],
       "data":[
-        [2148177424,"Battle_ApplyDamageFlags",0],
-        [2148177952,"Battle_MarkDamaged",0],
-        [2149430564,"Battle_SlotIsBlocked",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",2240],
         [2149499696,"g_BattleEffects",0],
@@ -11877,7 +11573,6 @@
     {
       "code":[2149510144,2149517588],
       "data":[
-        [2148177952,"Battle_MarkDamaged",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149510144,"g_BMagicModule",0],
         [2149510148,"s_BMagicMagmaBreathStepHandlers",16],
@@ -11926,10 +11621,6 @@
     {
       "code":[2149510144,2149524752],
       "data":[
-        [2148177424,"Battle_ApplyDamageFlags",0],
-        [2148177952,"Battle_MarkDamaged",0],
-        [2148203932,"Battle_CenterCamera",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",0],
@@ -11987,10 +11678,6 @@
     {
       "code":[2149510144,2149518764],
       "data":[
-        [2148177424,"Battle_ApplyDamageFlags",0],
-        [2148177952,"Battle_MarkDamaged",0],
-        [2148203932,"Battle_CenterCamera",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",16],
@@ -12058,10 +11745,6 @@
     {
       "code":[2149510144,2149522016],
       "data":[
-        [2148177424,"Battle_ApplyDamageFlags",0],
-        [2148177952,"Battle_MarkDamaged",0],
-        [2148202340,"Battle_ProjectRange",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",0],
@@ -12115,10 +11798,7 @@
       "code":[2149510144,2149520060],
       "data":[
         [528482304,"D_1F800000_WORD",0],
-        [2148177952,"Battle_MarkDamaged",0],
         [2148232176,"g_BattleStatChangeStats",4],
-        [2149430564,"Battle_SlotIsBlocked",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",2240],
         [2149499696,"g_BattleEffects",0],
@@ -12175,10 +11855,6 @@
     {
       "code":[2149510144,2149524240],
       "data":[
-        [2148177424,"Battle_ApplyDamageFlags",0],
-        [2148177952,"Battle_MarkDamaged",0],
-        [2148203932,"Battle_CenterCamera",0],
-        [2149472524,"Battle_AllocEffect",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",0],
@@ -12315,7 +11991,6 @@
     {
       "code":[2148276224,2148278416],
       "data":[
-        [2148190516,"Battle_ClearActorEntry",0],
         [2148276224,"g_EmiOverlayHeader",4],
         [2148278172,"g_BossNueScripts",16],
         [2148278188,"g_BossNueSoundIds",8],
@@ -12716,7 +12391,6 @@
     {
       "code":[2148276224,2148277180],
       "data":[
-        [2148190516,"Battle_ClearActorEntry",0],
         [2148276224,"g_EmiOverlayHeader",4],
         [2148277032,"g_BossEnemyScripts",12],
         [2148277044,"g_BossEnemyActions",0],
@@ -12768,7 +12442,6 @@
     {
       "code":[2148276224,2148276716],
       "data":[
-        [2148190516,"Battle_ClearActorEntry",0],
         [2148276224,"g_EmiOverlayHeader",4],
         [2148276636,"g_BossEnemyScript",12],
         [2148276648,"g_BossEnemyActions",0],
@@ -12949,7 +12622,6 @@
     {
       "code":[2148276224,2148277608],
       "data":[
-        [2148190516,"Battle_ClearActorEntry",0],
         [2148276224,"g_EmiOverlayHeader",4],
         [2148276228,"jtbl_800C1804",24],
         [2148277424,"g_BossEmitaiEnemyScript",12],
@@ -13049,7 +12721,6 @@
     {
       "code":[2148276224,2148276908],
       "data":[
-        [2148190516,"Battle_ClearActorEntry",0],
         [2148276224,"g_EmiOverlayHeader",4],
         [2148276896,"g_BossEnemyScriptModeHandlers",12]
       ],
@@ -13086,7 +12757,6 @@
     {
       "code":[2148276224,2148277200],
       "data":[
-        [2148190516,"Battle_ClearActorEntry",0],
         [2148276224,"g_EmiOverlayHeader",4],
         [2148277060,"g_BossEnemyScripts",12],
         [2148277072,"g_BossEnemySoundIds",0],
@@ -13228,7 +12898,6 @@
     {
       "code":[2148276224,2148278728],
       "data":[
-        [2148190516,"Battle_ClearActorEntry",0],
         [2148276224,"g_EmiOverlayHeader",4],
         [2148278592,"g_BossEnemyScript",12],
         [2148278604,"g_BossEnemyActions",0],
@@ -13291,7 +12960,6 @@
     {
       "code":[2148276224,2148276728],
       "data":[
-        [2148190516,"Battle_ClearActorEntry",0],
         [2148276224,"g_EmiOverlayHeader",4],
         [2148276648,"g_BossEnemyScript",12],
         [2148276660,"g_BossEnemyActions",0],
@@ -13331,7 +12999,6 @@
     {
       "code":[2148276224,2148277076],
       "data":[
-        [2148190516,"Battle_ClearActorEntry",0],
         [2148276224,"g_EmiOverlayHeader",4],
         [2148276916,"g_BossEnemyScript",12],
         [2148276928,"g_BossScyllaCharybdisScripts",12],
@@ -13467,8 +13134,6 @@
     {
       "code":[2148276224,2148280280],
       "data":[
-        [2148190516,"Battle_ClearActorEntry",0],
-        [2148201980,"Battle_IsInRangeDepth",0],
         [2148222144,"g_BattleScrollDeltas",8],
         [2148276224,"g_EmiOverlayHeader",4],
         [2148280132,"g_BossEnemyScript",0],
@@ -13765,7 +13430,6 @@
     {
       "code":[2148276224,2148277404],
       "data":[
-        [2148203932,"Battle_CenterCamera",0],
         [2148276224,"g_EmiOverlayHeader",4],
         [2148277264,"g_BossEnemyScript",12],
         [2148277276,"g_BossEnemyActions",0],
@@ -13956,7 +13620,6 @@
     {
       "code":[2148276224,2148277128],
       "data":[
-        [2148177952,"Battle_MarkDamaged",0],
         [2148276224,"g_EmiOverlayHeader",4],
         [2148277044,"g_BossEnemyScript",12],
         [2148277056,"g_BossEnemyActions",12],
@@ -17263,6 +16926,7 @@
         [2149387676,"func_801D0D9C",["emi/etc/bate/00"]],
         [2149387684,"func_801D0DA4",["emi/etc/commu02/08","emi/scenario/sce15ef2/00"]],
         [2149387936,"Shop_DispatchStep"],
+        [2149387936,"func_801D0EA0",["emi/etc/shop/00"]],
         [2149387948,"func_801D0EAC",["emi/scenario/sce15ef3/00"]],
         [2149388024,"func_801D0EF8",["emi/scenario/sce15ef2/00"]],
         [2149388308,"func_801D1014",["emi/battle/battle/03"]],
@@ -18538,8 +18202,7 @@
         [2149474604,"g_MenuFormationSpots",24],
         [2149474628,"g_MenuEquipChoiceIds",128],
         [2149474756,"g_MenuEquipChoiceCounts",128],
-        [2149474884,"g_PartyStandby",40],
-        [2149514408,"SAVE_ScanDirectory",0]
+        [2149474884,"g_PartyStandby",40]
       ],
       "disc_id":"BIN/ETC/SHOP.EMI#0",
       "funcs":[
@@ -21864,7 +21527,6 @@
         [2149543276,"jtbl_801F6D6C",120],
         [2149543396,"jtbl_801F6DE4",56],
         [2149543452,"jtbl_801F6E1C",84],
-        [2149543544,"func_801F6E78",0],
         [2149568292,"g_SceneEntityDispatch",12],
         [2149568304,"g_SceneAfterimageSetup",16],
         [2149568320,"g_SceneGlyphBlitX",2],
@@ -21973,7 +21635,8 @@
       ],
       "id":"emi/scenario/scena03/00",
       "imports":[
-        [2149219032,"func_801A7AD8",["emi/etc/game/00"]]
+        [2149219032,"func_801A7AD8",["emi/etc/game/00"]],
+        [2149543544,"func_801F6E78"]
       ],
       "load":2149542912,
       "module_id":264,
@@ -22019,7 +21682,6 @@
         [2149542912,"g_SceneOverlayHeader",4],
         [2149542916,"jtbl_801F6C04",128],
         [2149543044,"jtbl_801F6C84",124],
-        [2149543176,"func_801F6D08",0],
         [2149556608,"g_SceneEntityDispatch",24],
         [2149556632,"g_SceneActorModeHandlers",12],
         [2149556644,"g_ScenePlumeOffsetsX",0],
@@ -22111,7 +21773,9 @@
         [2149556600,8,"Scene_ModeIdle_801FA178"]
       ],
       "id":"emi/scenario/scena04/00",
-      "imports":[],
+      "imports":[
+        [2149543176,"func_801F6D08"]
+      ],
       "load":2149542912,
       "module_id":265,
       "ptr_aliases":[],
@@ -22491,7 +22155,6 @@
         [2149543068,"jtbl_801F6C9C",56],
         [2149543124,"jtbl_801F6CD4",160],
         [2149543284,"jtbl_801F6D74",88],
-        [2149543380,"func_801F6DD4",0],
         [2149571860,"g_SceneEntityDispatch",40],
         [2149571900,"g_SceneActorStepHandlers",12],
         [2149571912,"g_SceneAreaTintSteps",8],
@@ -22635,7 +22298,8 @@
       ],
       "id":"emi/scenario/scena07/00",
       "imports":[
-        [2149530684,"func_801F3C3C",["emi/world02/area085/13"]]
+        [2149530684,"func_801F3C3C",["emi/world02/area085/13"]],
+        [2149543380,"func_801F6DD4"]
       ],
       "load":2149542912,
       "module_id":268,
@@ -23431,7 +23095,6 @@
         [2149543292,"jtbl_801F6D7C",128],
         [2149543420,"jtbl_801F6DFC",120],
         [2149543540,"jtbl_801F6E74",48],
-        [2149543596,"func_801F6EAC",0],
         [2149564144,"g_SceneEntityDispatch",12],
         [2149564156,"g_SceneActorModeHandlers",20],
         [2149564176,"g_SceneSpiritModeHandlers",16],
@@ -23505,7 +23168,8 @@
       ],
       "id":"emi/scenario/scena13/00",
       "imports":[
-        [2149531232,"func_801F3E60",["emi/world03/area143/13"]]
+        [2149531232,"func_801F3E60",["emi/world03/area143/13"]],
+        [2149543596,"func_801F6EAC"]
       ],
       "load":2149542912,
       "module_id":274,
@@ -23665,7 +23329,6 @@
         [2149543260,"jtbl_801F6D5C",104],
         [2149543364,"jtbl_801F6DC4",152],
         [2149543516,"jtbl_801F6E5C",220],
-        [2149543744,"func_801F6F40",0],
         [2149574012,"g_SceneEntityDispatch",20],
         [2149574032,"g_SceneActorModeHandlers",16],
         [2149574048,"g_GlowModeHandlers",16],
@@ -23780,7 +23443,8 @@
         [2149240476,"func_801ACE9C",["emi/etc/game/00"]],
         [2149528172,"func_801F326C",["emi/world04/area192/13"]],
         [2149528276,"func_801F32D4",["emi/world00/area024/14","emi/world02/area087/13","emi/world03/area149/13"]],
-        [2149529516,"func_801F37AC",["emi/world02/area100/13","emi/world04/area191/13"]]
+        [2149529516,"func_801F37AC",["emi/world02/area100/13","emi/world04/area191/13"]],
+        [2149543744,"func_801F6F40"]
       ],
       "load":2149542912,
       "module_id":276,
@@ -23951,6 +23615,7 @@
       ],
       "id":"emi/scenario/scena17/00",
       "imports":[
+        [2149387936,"func_801D0EA0",["emi/etc/shop/00"]],
         [2149545756,"func_801F771C"]
       ],
       "load":2149542912,
@@ -24560,7 +24225,6 @@
       "code":[2149526528,2149536226],
       "data":[
         [2149526528,"g_AreaModuleId",4],
-        [2149533504,"Area_StepStreamSetDrawMode",0],
         [2149535136,"g_AreaMapPoints",12],
         [2149535616,"g_AreaLoad",68],
         [2149535684,"g_AreaRegionMessages",288],
@@ -26247,7 +25911,6 @@
       "code":[2149526528,2149536794],
       "data":[
         [2149526528,"g_AreaModuleId",4],
-        [2149533504,"Area_StepStreamSetDrawMode",0],
         [2149536120,"g_AreaLoad",68],
         [2149536568,"g_AreaCellCodeStepHandlers",0],
         [2149536740,"g_AreaModeHandlers",12],
@@ -29345,7 +29008,6 @@
       "code":[2149526528,2149535786],
       "data":[
         [2149526528,"g_AreaModuleId",4],
-        [2149533504,"Area_StepStreamSetDrawMode",0],
         [2149535308,"g_AreaLoad",68],
         [2149535560,"g_AreaCellTypeStepHandlers",0],
         [2149535580,"g_AreaModeHandlers",8],
@@ -30445,8 +30107,6 @@
       "data":[
         [2149526528,"g_AreaModuleId",4],
         [2149526532,"jtbl_801F2C04",56],
-        [2149527880,"Area_SubCameraOffsetY2",0],
-        [2149527920,"Area_AddCameraOffsetY2",0],
         [2149532664,"g_AreaAnswerScriptMessages",10]
       ],
       "disc_id":"BIN/WORLD03/AREA136.EMI#13",
@@ -32436,7 +32096,6 @@
     {
       "code":[2149526528,2149529520],
       "data":[
-        [2149510308,"Fairy_InitVillage",0],
         [2149526528,"g_AreaModuleId",4],
         [2149526532,"jtbl_801F2C04",20],
         [2149529452,"g_AreaLoad",68]
@@ -32502,7 +32161,6 @@
     {
       "code":[2149526528,2149529544],
       "data":[
-        [2149510308,"Fairy_InitVillage",0],
         [2149526528,"g_AreaModuleId",4],
         [2149526532,"jtbl_801F2C04",20]
       ],
@@ -32566,7 +32224,6 @@
     {
       "code":[2149526528,2149529544],
       "data":[
-        [2149510308,"Fairy_InitVillage",0],
         [2149526528,"g_AreaModuleId",4],
         [2149526532,"jtbl_801F2C04",20]
       ],
@@ -32630,7 +32287,6 @@
     {
       "code":[2149526528,2149529544],
       "data":[
-        [2149510308,"Fairy_InitVillage",0],
         [2149526528,"g_AreaModuleId",4],
         [2149526532,"jtbl_801F2C04",20]
       ],
@@ -32694,7 +32350,6 @@
     {
       "code":[2149526528,2149529544],
       "data":[
-        [2149510308,"Fairy_InitVillage",0],
         [2149526528,"g_AreaModuleId",4],
         [2149526532,"jtbl_801F2C04",20]
       ],
@@ -32758,7 +32413,6 @@
     {
       "code":[2149526528,2149529544],
       "data":[
-        [2149510308,"Fairy_InitVillage",0],
         [2149526528,"g_AreaModuleId",4],
         [2149526532,"jtbl_801F2C04",20]
       ],
@@ -32822,7 +32476,6 @@
     {
       "code":[2149526528,2149529544],
       "data":[
-        [2149510308,"Fairy_InitVillage",0],
         [2149526528,"g_AreaModuleId",4],
         [2149526532,"jtbl_801F2C04",20]
       ],
@@ -32886,7 +32539,6 @@
     {
       "code":[2149526528,2149529568],
       "data":[
-        [2149510308,"Fairy_InitVillage",0],
         [2149526528,"g_AreaModuleId",4],
         [2149526532,"jtbl_801F2C04",20]
       ],
@@ -32950,7 +32602,6 @@
     {
       "code":[2149526528,2149529568],
       "data":[
-        [2149510308,"Fairy_InitVillage",0],
         [2149526528,"g_AreaModuleId",4],
         [2149526532,"jtbl_801F2C04",20]
       ],
@@ -33014,7 +32665,6 @@
     {
       "code":[2149526528,2149530248],
       "data":[
-        [2149510308,"Fairy_InitVillage",0],
         [2149526528,"g_AreaModuleId",4],
         [2149526532,"jtbl_801F2C04",20]
       ],
@@ -33575,7 +33225,6 @@
       "code":[2149526528,2149532660],
       "data":[
         [2149526528,"g_AreaModuleId",4],
-        [2149531084,"Area_RoundSpriteCoordinate_801F3DCC",0],
         [2149531132,"g_AreaMyriaFightFadeStepHandlers",12],
         [2149532652,"g_AreaModeHandlers",8]
       ],
@@ -33605,7 +33254,9 @@
         [2149531084,48,"Area_RoundSpriteCoordinate"]
       ],
       "id":"emi/world04/area198/13",
-      "imports":[],
+      "imports":[
+        [2149531084,"Area_RoundSpriteCoordinate_801F3DCC"]
+      ],
       "load":2149526528,
       "module_id":250,
       "ptr_aliases":[],

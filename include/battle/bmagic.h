@@ -78,6 +78,7 @@ void func_801EEFF4(void);
 void func_801EEFF8(void);
 void func_801EF000(void);
 void func_801EF004(void);
+void func_801EF00C(void);
 void Effect_StartPlaying(void);
 void func_801EF010(void);
 void func_801EF014(void);

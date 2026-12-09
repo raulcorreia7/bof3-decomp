@@ -7,7 +7,7 @@ jtbl_801F6D5C = { addr = 0x801F6D5C, type = "Callback", size = 0x68, source = "T
 jtbl_801F6DC4 = { addr = 0x801F6DC4, type = "Callback", size = 0x98, source = "The switch table of func_801FC1D8: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
 jtbl_801F6E5C = { addr = 0x801F6E5C, type = "Callback", size = 0xDC, source = "The switch table of func_801FCBAC: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
 Scene_DispatchEntity = { addr = 0x801F6F38, type = "func", source = "dispatches a scene entity by its callback index" }
-func_801F6F40 = { addr = 0x801F6F40, alias = true, source = "Scene_DispatchEntity+0x8, after its g_Self load; the start the split used before the function was moved back to that load" }
+func_801F6F40 = { addr = 0x801F6F40, type = "func", alias = true, source = "Scene_DispatchEntity+0x8, after its g_Self load; the start the split used before the function was moved back to that load" }
 Scene_InitTaskArea = { addr = 0x801F6F7C, type = "func", source = "sets the task screen position and timer, clears the work column and advances the task mode" }
 Scene_LightPillarGrow = { addr = 0x801F6FCC, type = "func", source = "draws the light pillar and sparks, timer up 4" }
 Scene_LightPillarHold = { addr = 0x801F7078, type = "func", source = "draws the light pillar at full strength with sparks" }

@@ -10,7 +10,7 @@ static bool BMagic_AuraBreathInRadius(EnemyBattler* enemy);
 
 /* func_801EEC04 */
 MATCH static void BMagic_AuraBreathTask(void) {
-    Callback handlers[2] = {BMagic_AuraBreathStart, func_801EEDB8};
+    Callback handlers[2] = {BMagic_AuraBreathStart, Effect_MarkDamagedOnZeroTick};
 
     SYS_DISPATCH_TASK(handlers, mode, g_Self);
 }

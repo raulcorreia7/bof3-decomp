@@ -5,7 +5,7 @@
 
 #include "overlays/scenario/scenario.h"
 
-void            Shop_DispatchStep(void);
+void            func_801D0EA0(void);
 extern s8       D_80146873;
 /* D_801F973C */
 extern Callback g_SceneEndingStartHandlers[];
