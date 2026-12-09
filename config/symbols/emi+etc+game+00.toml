@@ -1,9 +1,7 @@
 ["emi/etc/game/00"]
 g_AreaClimbHeightOffsets = { addr = 0x80181B70, type = "s16", source = "Per character id: how far the climbing actor's z sits from the ground height at the ladder; Area_ClimbMountLower holds that z and Area_ClimbUp ends the climb there." }
 g_AreaClimbRiseSteps = { addr = 0x80181B88, type = "u8", size = 0xC, source = "Per character id: the z step per frame of the ladder mount and dismount rise." }
-g_BGMTracks = { addr = 0x80181EB8, type = "BGMTrack", size = 0x294, source = "Music tracks: the BGM archive slot, SEP package and sequence of each track id." }
 g_ScriptFlowOperandHandlers = { addr = 0x801821C0, type = "ScriptVarOpCallback", source = "Script_OpsUpdateFlow calls the entry of opcode & 3 for the operand length" }
-g_ActorMovementHandlers = { addr = 0x801821D0, type = "ActorModeCallback", size = 0x2C, source = "Actor_DispatchMovement calls the entry of work[1] as an ActorMovementCallback" }
 jtbl_80195804 = { addr = 0x80195804, type = "Callback", size = 0x2C, source = "The switch table of GFX_PaletteMarkCells: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
 jtbl_80195830 = { addr = 0x80195830, type = "Callback", size = 0x30, source = "The switch table of Game_UpdateField: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
 g_ActorValueDigitsFormat = { addr = 0x80195860, type = "char", size = 0x4, source = "format string Actor_DrawValueDigits gives TEXT_Format with the actor's value" }
@@ -816,7 +814,6 @@ Fairy_RunCommu02Scene = { addr = 0x801F1E74, type = "func", source = "Runs the c
 Fairy_RunCommu03Scene = { addr = 0x801F1F9C, type = "func", source = "Runs the commu03 scene's steps: g_FairyCommu03StepHandlers indexed by g_SceneEventStep. Entry 24 of g_SceneEvents; the definition is in emi/etc/commu00/00." }
 Fairy_RunCommu04Scene = { addr = 0x801F2020, type = "func", source = "Runs the commu04 scene's steps: g_FairyCommu04StepHandlers indexed by g_SceneEventStep. Entry 25 of g_SceneEvents; the definition is in emi/etc/commu00/00." }
 Fairy_RunCommu05Scene = { addr = 0x801F228C, type = "func", source = "Runs the commu05 scene's steps: g_FairyCommu05StepHandlers indexed by g_SceneEventStep. Entry 26 of g_SceneEvents; the definition is in emi/etc/commu00/00." }
-Fishing_ShowLocation = { addr = 0x801F2C38, type = "func", source = "Prints the fish listed for the player position from g_FishingBestCatch with UI_MessageStartArea, steps D_801448EC from 0 to 1, and clears it when the message closes." }
 # Readable names live in the owning headers
 # (src/engine/game/00/game_00.h); a row exists only for a type:func
 # boundary or a sized data-table label.

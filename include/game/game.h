@@ -110,7 +110,8 @@ typedef struct GameAreaState {
     /* 0x02 */ u8  request_flags;
     /* 0x03 */ u8  cell_type;
     /* 0x04 */ u16 last_area_id;
-    /* 0x06 */ u16 last_cell_type;
+    /* 0x06 */ u8  last_cell_type;
+    /* 0x07 */ u8  unk_07;
     /* 0x08 */ u32 last_x;
     /* 0x0C */ u32 last_y;
     /* 0x10 */ u16 request_area_id;
@@ -147,9 +148,9 @@ FAKE_ALIAS_DECL(u16 g_GameLastAreaId);
 /* GAME.EMI#0 exports: the frontend's data and entry points, in address order. */
 
 /* D_80143F14 */
-extern u32 g_GameEntryPosX;
+FAKE_ALIAS_DECL(u32 g_GameEntryPosX);
 /* D_80143F18 */
-extern u32 g_GameEntryPosY;
+FAKE_ALIAS_DECL(u32 g_GameEntryPosY);
 /* D_80143F1F */
 FAKE_ALIAS_DECL(u8 g_GamePrevSelection);
 /* D_80195FE0 */

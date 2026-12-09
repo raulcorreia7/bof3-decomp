@@ -218,7 +218,7 @@ const ScriptList D_80181E40[15] = {
 };
 
 /* Selection rows indexed by id; SND_BGMRequest compares the halfword and SND_BGMPlay reads the two bytes (g_SelectionSepSlots, g_SelectionSequences). */
-
+/* D_80181EB8 */
 const BGMTrack g_BGMTracks[BGM_TRACK_COUNT] = {
     {EMI_SLOT_BGM,      0x00, 0x00},
     {EMI_SLOT_BGM,      0x00, 0x01},

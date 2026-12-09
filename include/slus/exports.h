@@ -112,34 +112,34 @@ extern s32       g_SysLastVSync;
 /* D_80143EFC */
 extern s32       g_SysDrawTime;
 /* D_80143F10 */
-extern u16       g_GameEntryAreaId;
+FAKE_ALIAS_DECL(u16 g_GameEntryAreaId);
 /* D_80143F1C */
-extern u8        g_GameEntryFacing;
+FAKE_ALIAS_DECL(u8 g_GameEntryFacing);
 /* D_80143F1D */
-extern u8        g_GameRequestType;
+FAKE_ALIAS_DECL(u8 g_GameRequestType);
 /* 0x80144xxx: party and menu state. */
-extern u16       D_80143F20;
+extern u16 D_80143F20;
 
 /* D_80143F44 */
-extern u8          g_SysResetHoldFrames;
-extern u8          D_801448D8;
-extern s8          D_801448E9;
+extern u8 g_SysResetHoldFrames;
+extern u8 D_801448D8;
+extern s8 D_801448E9;
 /* D_801448EB */
-extern s8          g_SceneEventMode;
+FAKE_ALIAS_DECL(s8 g_SceneEventMode);
 /* D_801448EC */
-extern s8          g_SceneEventStep;
+FAKE_ALIAS_DECL(s8 g_SceneEventStep);
 /* D_801448ED */
-extern u8          g_SceneEventSelection;
+FAKE_ALIAS_DECL(u8 g_SceneEventSelection);
 /* D_80144951 */
-extern volatile u8 g_SndMono;
+FAKE_ALIAS_DECL(volatile u8 g_SndMono);
 /* D_80144952 */
-extern u8          g_WindowStyle;
-extern u8          D_80144955;
+FAKE_ALIAS_DECL(u8 g_WindowStyle);
+extern u8 D_80144955;
 /* D_80144E98 */
-extern u8          g_Scenario2Flags[];
+FAKE_ALIAS_DECL(u8 g_Scenario2Flags[]);
 /* 0x80145xxx: pad state, shared text buffer and field words. */
 /* g_SaveData.return_point.area_id as a scalar. */
-extern u8          D_801454F2;
+extern u8 D_801454F2;
 struct AreaActorDef;
 /* D_801459F4 */
 extern struct AreaActorDef* g_SceneActorDefs;
@@ -225,14 +225,14 @@ extern s8 g_SelectionEffectVoices[SND_SLOT_COUNT];
 /* D_801490A1 */
 FAKE_ALIAS_DECL(u8 g_UIMessageStep);
 /* D_801490D8 */
-extern u8  g_TextVariables[16][0x20];
-extern u8  D_801490E4[];
-extern u8  D_801490F8[];
-extern u8  D_80149104;
+extern u8 g_TextVariables[16][0x20];
+extern u8 D_801490E4[];
+extern u8 D_801490F8[];
+extern u8 D_80149104;
 /* D_8014930A */
-extern s16 g_AreaTargetCellX;
+FAKE_ALIAS_DECL(s16 g_AreaTargetCellX);
 /* D_8014930E */
-extern s16 g_AreaTargetCellY;
+FAKE_ALIAS_DECL(s16 g_AreaTargetCellY);
 /* D_80149314 */
 FAKE_ALIAS_DECL(u32 g_AreaCameraY);
 /* D_8014931C */

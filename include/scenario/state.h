@@ -29,7 +29,7 @@ typedef struct SceneEventState {
 ASSERT_SIZE(SceneEventState, 3);
 
 /* The live scene event; the overlay entries set mode and selection and the handlers dispatch on step. */
-extern SceneEventState g_SceneEventState; /* g_SceneEventMode */
+FAKE_ALIAS_DECL(SceneEventState g_SceneEventState); /* g_SceneEventMode */
 
 typedef struct ScenarioState {
     s8  scenario_id;

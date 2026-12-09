@@ -242,64 +242,64 @@ typedef struct PaletteColors {
 
 ASSERT_SIZE(PaletteColors, 0x8);
 
-extern u16          D_1F800002; /* 0x1F800002; packed spawn record staging halfword */
-extern u16          D_1F800004; /* 0x1F800004 */
-extern s16          D_1F800008; /* 0x1F800008 */
-extern u16          D_1F80000A; /* 0x1F80000A */
-extern s16          D_1F80000C; /* 0x1F80000C */
-extern u16          D_1F80000E; /* 0x1F80000E */
-extern s8           D_800E4D40; /* 0x800E4D40 */
-extern s16          D_800E4D42; /* 0x800E4D42 */
+extern u16 D_1F800002; /* 0x1F800002; packed spawn record staging halfword */
+extern u16 D_1F800004; /* 0x1F800004 */
+extern s16 D_1F800008; /* 0x1F800008 */
+extern u16 D_1F80000A; /* 0x1F80000A */
+extern s16 D_1F80000C; /* 0x1F80000C */
+extern u16 D_1F80000E; /* 0x1F80000E */
+extern s8  D_800E4D40; /* 0x800E4D40 */
+extern s16 D_800E4D42; /* 0x800E4D42 */
 /* D_80143F06 */
-extern u8           g_GameLastCellType; /* 0x80143F06 */
+FAKE_ALIAS_DECL(u8 g_GameLastCellType); /* 0x80143F06 */
 /* D_80143F08 */
-extern volatile u32 g_GameLastX; /* 0x80143F08 */
+FAKE_ALIAS_DECL(volatile u32 g_GameLastX); /* 0x80143F08 */
 /* D_80143F0C */
-extern volatile u32 g_GameLastY; /* 0x80143F0C */
-extern s16          D_80143F16;  /* 0x80143F16; signed high halfword of the context bundle */
-extern s16          D_80143F1A;  /* 0x80143F1A */
-extern s16          D_80143F2A;  /* integer half of g_EncounterOriginY */
+FAKE_ALIAS_DECL(volatile u32 g_GameLastY); /* 0x80143F0C */
+extern s16         D_80143F16;             /* 0x80143F16; signed high halfword of the context bundle */
+extern s16         D_80143F1A;             /* 0x80143F1A */
+extern s16         D_80143F2A;             /* integer half of g_EncounterOriginY */
 /* Scene step byte, countdown halfword and the slot index cached in the scratchpad byte at 0x1F800000. */
 /* D_80143F49 */
-extern u8           g_AreaScrollMode;
+extern u8          g_AreaScrollMode;
 /* D_80143F4A */
-extern volatile u8  g_AreaScrollStep;
-extern volatile u8  D_80143F4B; /* 0x80143F4B */
-extern s8           D_80143F4E; /* 0x80143F4E */
+extern volatile u8 g_AreaScrollStep;
+extern volatile u8 D_80143F4B; /* 0x80143F4B */
+extern s8          D_80143F4E; /* 0x80143F4E */
 /* D_80143F86 */
-extern s16          g_ScrollHeight; /* the exe declares it as an array; the scalar keeps these bytes */
-extern s8           D_801448E8;     /* 0x801448E8 */
-extern s16          D_801448F0;     /* 0x801448F0 */
-extern u8           D_80144F5E[];   /* 0x80144F5E */
-extern u8           D_80144FC4[];   /* 0x80144FC4; per-slot spawn-gate flag bytes */
-extern u8           D_80145004[];   /* 0x80145004 */
-extern s32          D_8014503C;     /* 0x8014503C */
-extern u8           D_801457AB;
-extern u8           D_80145E9B;
-extern u8           D_80145F00; /* 0x80145F00 */
-extern u16          D_80145FB8; /* 0x80145FB8 */
-extern volatile u8  D_80146256;
-extern u8           D_80146260;
-extern u8           D_80146261;
-extern u8           D_80146262;
-extern s32          D_80146264; /* 0x80146264 */
-extern s16          D_80146266; /* 0x80146266 */
-extern s32          D_80146268; /* 0x80146268 */
-extern s16          D_8014626A; /* 0x8014626A */
-extern u8           D_8014626C;
-extern u8           D_80146855;
-extern u8           D_80146856;
-extern u8           D_80146893[]; /* 0x80146893 */
-extern u8           D_801468BE[]; /* 0x801468BE */
-extern u8           D_801468C2[]; /* 0x801468C2 */
+FAKE_ALIAS_DECL(s16 g_ScrollHeight); /* the exe declares it as an array; the scalar keeps these bytes */
+extern s8          D_801448E8;       /* 0x801448E8 */
+extern s16         D_801448F0;       /* 0x801448F0 */
+extern u8          D_80144F5E[];     /* 0x80144F5E */
+extern u8          D_80144FC4[];     /* 0x80144FC4; per-slot spawn-gate flag bytes */
+extern u8          D_80145004[];     /* 0x80145004 */
+extern s32         D_8014503C;       /* 0x8014503C */
+extern u8          D_801457AB;
+extern u8          D_80145E9B;
+extern u8          D_80145F00; /* 0x80145F00 */
+extern u16         D_80145FB8; /* 0x80145FB8 */
+extern volatile u8 D_80146256;
+extern u8          D_80146260;
+extern u8          D_80146261;
+extern u8          D_80146262;
+extern s32         D_80146264; /* 0x80146264 */
+extern s16         D_80146266; /* 0x80146266 */
+extern s32         D_80146268; /* 0x80146268 */
+extern s16         D_8014626A; /* 0x8014626A */
+extern u8          D_8014626C;
+extern u8          D_80146855;
+extern u8          D_80146856;
+extern u8          D_80146893[]; /* 0x80146893 */
+extern u8          D_801468BE[]; /* 0x801468BE */
+extern u8          D_801468C2[]; /* 0x801468C2 */
 /* D_80147A58 */
-extern u16          D_801481D8;
-extern Vec3S32      D_801481E8;      /* scene angle, 16.16 fixed point */
-extern Vec3S32      D_801481F8;      /* per-frame step of D_801481E8 */
-extern s16          D_8014820C;      /* 0x8014820C */
-extern s8           D_80148654;      /* 0x80148654 */
-extern s8           D_80148656;      /* 0x80148656 */
-extern s8           D_801490E0;      /* 0x801490E0 */
+extern u16         D_801481D8;
+extern Vec3S32     D_801481E8;       /* scene angle, 16.16 fixed point */
+extern Vec3S32     D_801481F8;       /* per-frame step of D_801481E8 */
+extern s16         D_8014820C;       /* 0x8014820C */
+extern s8          D_80148654;       /* 0x80148654 */
+extern s8          D_80148656;       /* 0x80148656 */
+extern s8          D_801490E0;       /* 0x801490E0 */
 extern u8*       g_EncounterZones[]; /* the exe declares it as const EncounterZone lists; these units walk the bytes */
 extern Offset2   g_FacingOffsets[];  /* 0x80181AC0 */
 extern s8        D_80181B00[][2];    /* the x and y cell step of each facing */
@@ -763,6 +763,7 @@ void  func_801F2C18(void);
 void  func_801F2C1C(void);
 void  func_801F2C30(void);
 void  func_801F2C34(void);
+void  func_801F2C38(void);
 void  func_801F2C40(void);
 void  func_801F2C44(void);
 void  func_801F2C48(void);

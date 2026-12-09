@@ -74,6 +74,10 @@ EXTERN_DATA = re.compile(
     r"(?:^|[;}])[ \t\n]*extern[ \t]+([^;{}()]*?)\b([A-Za-z_]\w*)[ \t]*((?:\[[^;{}\]]*\])*)[ \t\n]*;",
     re.M,
 )
+FAKE_DECL_IFDEF = re.compile(
+    r"^[ \t]*#[ \t]*ifdef[ \t]+FAKE_DECL_\w+.*?^[ \t]*#[ \t]*else\b(.*?)^[ \t]*#[ \t]*endif\b",
+    re.M | re.S,
+)
 FUNC_GLOBAL = re.compile(
     r"^(?!static\b)(?:(?:MATCH|extern|inline)\s+)*"
     r"(?:(?:const|volatile|struct|union|enum)\s+)*[A-Za-z_]\w*(?:\s*\*)*\s+"
@@ -311,7 +315,7 @@ def definition(e: Entry, decl: tuple[str, str] | None = None) -> str | None:
     if decl is not None:
         quals = []
         for word in decl[0].split():
-            if word in ("const", "volatile"):
+            if word in ("const", "volatile", "struct", "union", "enum"):
                 quals.append(word)
             else:
                 break
@@ -824,6 +828,7 @@ def slot_calls(
 
 def extern_data_declarations(text: str) -> dict[str, tuple[str, str]]:
     """Return ``(qual_and_type, dims)`` of the first ``extern`` data declaration of each name."""
+    text = FAKE_DECL_IFDEF.sub(r"\1", text)
     found: dict[str, tuple[str, str]] = {}
     for match in EXTERN_DATA.finditer(text):
         if match[2] in found:

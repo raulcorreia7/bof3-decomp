@@ -251,7 +251,7 @@ Callback g_ActorTypes[187] = {WorldMap_StepWalk,
                               (Callback)func_801F2C04,
                               (Callback)func_801F2C04,
                               func_801F77F8,
-                              Fishing_ShowLocation,
+                              func_801F2C38,
                               (Callback)func_801F2C04,
                               func_801F2DA4,
                               (Callback)func_801F2C04,
@@ -599,8 +599,8 @@ Callback g_SceneEvents[64] = {Scene_StepIdle,        func_801F37E4,          fun
 u8 s_ScenarioStateStepArgs[8] = {0x00, 0x00, 0x04, 0x04, 0x00, 0x00, 0x00, 0x00};
 
 /* D_801C85C4 */
-Callback g_WorldMapGuides[11] = {Fishing_ShowLocation, func_801F2D18,        Fishing_ShowLocation, func_801F2C6C,        func_801F2C6C, func_801F3798,
-                                 func_801F2F0C,        Fishing_ShowLocation, func_801F2E1C,        Fishing_ShowLocation, func_801F2CA8};
+Callback g_WorldMapGuides[11] = {func_801F2C38, func_801F2D18, func_801F2C38, func_801F2C6C, func_801F2C6C, func_801F3798,
+                                 func_801F2F0C, func_801F2C38, func_801F2E1C, func_801F2C38, func_801F2CA8};
 
 /* D_801C85F0 */
 SceneActorCallback g_SceneObjects[66] = {

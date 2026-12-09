@@ -168,7 +168,7 @@ ASSERT_SIZE(TorchGaugeCells, 0x04);
 ASSERT_OFFSET(TorchGaugeCells, rows, 0x00);
 
 /* D_80143F06 */
-extern u8       g_GameLastCellType;
+FAKE_ALIAS_DECL(u8 g_GameLastCellType);
 void            func_801F2C18(void);
 void            func_801F2C30(void);
 /* func_801F2C38 */

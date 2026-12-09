@@ -31,7 +31,7 @@ ASSERT_OFFSET(GameClock, thirtieths, 0x03);
 ASSERT_SIZE(GameClock, GAME_CLOCK_SIZE);
 
 /* D_80144FC0 */
-extern GameClock g_PlayClock;
+FAKE_ALIAS_DECL(GameClock g_PlayClock);
 /* The countdown timers of the celerity and bonebreak abilities. */
 
 #endif

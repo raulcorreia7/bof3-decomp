@@ -359,7 +359,7 @@ ASSERT_OFFSET(CharacterSpritesSection, palette_offset, 0x04);
 
 /* The party's character records, one per CHAR_INDEX_*. */
 /* D_80144968 */
-extern Character   g_Characters[CHAR_INDEX_COUNT];
+FAKE_ALIAS_DECL(Character g_Characters[CHAR_INDEX_COUNT]);
 /* D_801CB8DC */
 extern LevelGrowth g_LevelGrowth[LEVEL_GROWTH_CHARACTER_COUNT][LEVEL_GROWTH_LEVEL_COUNT];
 

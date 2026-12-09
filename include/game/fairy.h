@@ -78,7 +78,7 @@ ASSERT_OFFSET(FairyJob, progress_anchor, 0x04);
 ASSERT_SIZE(FairyJob, FAIRY_JOB_STRIDE);
 
 /* D_801455C8 */
-extern FairyJob g_FairyJobs[FAIRY_JOB_COUNT];
+FAKE_ALIAS_DECL(FairyJob g_FairyJobs[FAIRY_JOB_COUNT]);
 
 /* One queued fairy village update: its room type and the fairy it names. */
 typedef struct FairyVillageUpdate {

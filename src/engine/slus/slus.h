@@ -293,25 +293,25 @@ extern u32           g_AreaCellPackets[];
 /* SLUS-only state: overlays declare these addresses with their own views, so the registry does not emit them; g_SysThreads stays in sys/sched.h. */
 /* D_80143E70 */
 extern struct XF_HDR g_LogoHeader;
-extern s16           g_ScrollHeight[]; /* low half (+2) of the big-endian 0x80143F84 scroll word */
-extern s32           D_80144967;
+FAKE_ALIAS_DECL(s16 g_ScrollHeight[]); /* low half (+2) of the big-endian 0x80143F84 scroll word */
+extern s32      D_80144967;
 /* Retail data D_80145000-D_80146FFF (one declaration each). */
-extern s32           D_80145030;
+extern s32      D_80145030;
 /* D_80145990 */
-extern OT_TYPE       g_GfxLayerLinks[][GFX_LAYER_COUNT];
+extern OT_TYPE  g_GfxLayerLinks[][GFX_LAYER_COUNT];
 /* D_801459D0 */
-extern OT_TYPE*      g_GfxOTHeads[GFX_LAYER_COUNT];
+extern OT_TYPE* g_GfxOTHeads[GFX_LAYER_COUNT];
 /* D_801459F8 */
-extern void*         g_SysSectorBuffer;
+extern void*    g_SysSectorBuffer;
 /* D_801459FC */
-extern u8*           g_GfxUploadCursor;
-extern u16           D_80145A54[];
+extern u8*      g_GfxUploadCursor;
+extern u16      D_80145A54[];
 /* Pad repeat decoder state words; shop also reads them (func_801D5D98). */
 /* Text cursor cells: the draw-text entry seeds them and the line printer computes with them. */
-extern u16           D_80145ACA;
-extern u16           D_80145ACC;
-extern u8            D_80145E9B[];
-extern u8            D_8014626C[];
+extern u16      D_80145ACA;
+extern u16      D_80145ACC;
+extern u8       D_80145E9B[];
+extern u8       D_8014626C[];
 /* D_80146450 */
 FAKE_ALIAS_DECL(volatile u32 g_EmiStartSector);
 /* D_80146454 */
