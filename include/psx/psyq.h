@@ -24,6 +24,13 @@
 
 struct EXEC;
 
+/* The PS1 sizes of the SDK records the game's tables hold. */
+ASSERT_SIZE(SVECTOR, 8);
+ASSERT_SIZE(RECT, 8);
+ASSERT_SIZE(POLY_FT4, 40);
+ASSERT_SIZE(CdlLOC, 4);
+ASSERT_SIZE(SpuVoiceAttr, 64);
+
 /* Declarations the retail release provided that its 3.7 headers omit. Every
  * name here has a retail address and a reader; nothing else belongs here. */
 

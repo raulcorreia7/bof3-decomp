@@ -7,6 +7,8 @@
 typedef void (*Callback)(void);
 typedef void (*SceneActorCallback)(void* entity, void* scene_flags);
 typedef void (*ActorModeCallback)(void* actor);
+ASSERT_SIZE(Callback, 4);
+ASSERT_SIZE(ActorModeCallback, 4);
 
 /* Fixed-size callback dispatch tables copied onto the stack by retail handlers. */
 typedef struct StepHandlers3 {

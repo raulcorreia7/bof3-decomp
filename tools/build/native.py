@@ -222,7 +222,7 @@ def data_text(
     mine = owners(root, w, image)
     lines, left = [], []
     for e in sorted(w.tables.get(image, ()), key=lambda e: e.addr):
-        if e.alias or e.type == "func" or mine.get(e.name) != image:
+        if e.alias or e.field or e.type == "func" or mine.get(e.name) != image:
             continue
         if spelled.get(e.name, e.name).split(SEPARATOR)[0] != e.name:
             continue
