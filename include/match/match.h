@@ -416,7 +416,7 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #define g_CameraAngleStepDelta                        (D_801481F8.z)
 
 /* g_SysThreads */
-#define g_GameEntryStateWord                          (*(u32*)&g_SysThreads[0].tail.game_entry.state)
+#define g_GameEntryStateWord                          LOWU(g_SysThreads[0].tail.game_entry.state)
 #define g_GameEntrySubstate                           (g_SysThreads[0].tail.game_entry.substate)
 #define g_GameMode                                    (g_SysThreads[0].tail.game_entry.state)
 #define g_GameRequest                                 (g_SysThreads[0].tail.game_entry.request)
@@ -457,7 +457,7 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #define g_StartSkillWindow                            ((u8*)&g_UIPanelTasks[16].v)
 
 /* Scratchpad g_Self alias in battle_15 */
-#define g_BattleWorkCell                              (*(uptr*)&g_Self)
+#define g_BattleWorkCell                              (*(uptr_alias*)&g_Self)
 
 /* Address-named interior aliases resolved to their canonical resident struct fields. */
 /* g_Actors */
@@ -497,7 +497,7 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #define D_1F80000A                                    (g_ScratchPad.cells.halves[5])
 #define D_1F80000C                                    (g_ScratchPad.cells.halves[6])
 #define D_1F80000E                                    (*(u16*)&g_ScratchPad.cells.halves[7])
-#define D_1F800010                                    (*(s8**)(void*)&g_ScratchPad.area_load_record)
+#define D_1F800010                                    (*(s8_ptr_alias*)&g_ScratchPad.area_load_record)
 #define SCRATCH_PAD_WORD3                             (g_ScratchPad.cells.words[3])
 #define D_1F800016                                    (g_ScratchPad.vectors[0].vy)
 #define D_1F800018                                    (g_ScratchPad.vectors[0].vz)
@@ -753,7 +753,7 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #define D_801457AC                     (*(s32*)&g_SaveData.fairy_rooms[1][0])
 #define D_801457E8                     ((u8(*)[5])g_SaveData.unk_F10)
 #define D_801457EC                     (*(s32*)g_SaveData.fairy_names[0])
-#define D_801459E8                     (*(uptr*)&g_GfxOTHeads[6])
+#define D_801459E8                     (*(uptr_alias*)&g_GfxOTHeads[6])
 #define D_80145A7C                     (D_80145A54[20])
 #define D_80145AE5                     (g_UITextFormatBuffer[0x11])
 #define D_80145E91                     (&g_Game.members[0].header.mode)
@@ -764,7 +764,7 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #define D_80145EED                     (&g_Game.members[0].tint.rgb.r)
 #define D_80145F1A                     (&g_Game.members[0].chr.ap)
 #define D_80145FB4                     ((volatile BattlePlayerDamageStatus*)&g_Game.members[0].u.turn.damage_flags)
-#define D_80145FB8                     (*(u16*)&g_Game.members[0].u.turn.action_flags)
+#define D_80145FB8                     LOHU(g_Game.members[0].u.turn.action_flags)
 #define D_8014600E                     (*(u16*)&g_Game.members[1].pos.z.part.integer)
 #define D_801462F6                     (g_Battle.command_order)
 #define D_80146322                     (g_Battle.turn_cursor)
