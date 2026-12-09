@@ -656,7 +656,7 @@ extern u16                         D_8018B41A;
 /* D_8018B450 */
 extern SpuVoiceAttr                g_SndReservedVoiceAttr;
 /* D_8018B490 */
-extern CdlLOC                      g_EmiSectorPosition;
+extern EmiSectorHeader             g_EmiSectorPosition;
 /* D_8018B4A0 */
 extern u8                          g_EmiVRAMType;
 /* D_8018B4A4 */
