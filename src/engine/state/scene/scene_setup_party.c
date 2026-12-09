@@ -95,7 +95,7 @@ MATCH static void Scene_PlacePartyMembers(s32 count, u8* ids) {
         SELF(Actor)->header.mode        = 2;
         SELF(Actor)->option_flags       = 0;
         SELF(Actor)->timer              = 0;
-        g_Game.members[i].u.field.index = ((uptr*)((AreaLoad*)g_AreaLoads[g_GameAreaId])->actor_indices)[ids[i]];
+        g_Game.members[i].u.field.index = PSX_PACK_ADDR(((uptr*)((AreaLoad*)g_AreaLoads[g_GameAreaId])->actor_indices)[ids[i]]);
         Scene_ClearMemberState(
             (GameReset*)&((u8*)g_Game.members)[i * sizeof(PartyMember) + DECOMP_OFFSETOF(PartyMember, u.field)]);
         GFX_PaletteLoad((SELF(Actor)->vars[2] << 6) + GAME_PALETTE_STAGE, 0);

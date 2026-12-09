@@ -120,7 +120,7 @@ MATCH static void Area_MyriaRoomStepByScript(void) {
     Actor* other;
     u8*    record;
 
-    record = (u8*)(g_GameState->u.field.index);
+    record = PSX_UNPACK_ADDR(u8, g_GameState->u.field.index);
     record += g_ScriptState->cursor;
     if (g_ScriptVars[0] < record[2]) {
         work = SELF(Actor);
