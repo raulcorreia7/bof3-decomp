@@ -1,6 +1,6 @@
 #include "area030_04.h"
 
-/* Area 030/04's retail .data, 0x801E1CD4..0x801E31E0, in address order.
+/* Area 030/04's retail .data in address order.
  * Each pointer table and byte table is its own object; row tables use their
  * record types with direct brace initializers. A few retail rows start at an
  * offset the 4-byte object alignment cannot express (D_801E1F16, the
