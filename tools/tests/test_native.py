@@ -148,3 +148,45 @@ def test_the_host_sdk_spells_the_ps1_long_as_32_bits_and_keeps_tag_cells() -> No
     assert "O_TAG tag;" in text
     assert "extern psx_long_t RotTransPers(SVECTOR *v0, psx_long_t *sxy);" in text
     assert records(text) == {"V": False, "P": True}
+
+
+def test_data_by_address_routes_through_the_slot_runtime_except_static_inits() -> None:
+    from build.native import (
+        _static_init_data_refs,
+        data_declarations,
+        data_macro,
+        slots_text,
+    )
+
+    decls = data_declarations(
+        "extern u16 D_801FD6FC;\nextern u8 D_801FE4EC[];\nextern BattleEffect* volatile D_801EC2E0;\n"
+    )
+    assert decls == {
+        "D_801FD6FC": ("u16", False),
+        "D_801FE4EC": ("u8", True),
+        "D_801EC2E0": ("BattleEffect* volatile", False),
+    }
+    assert (
+        data_macro("D_801FD6FC", "emi/boss/boss018/16", *decls["D_801FD6FC"])
+        == '(*(u16*)native_slot_data(0x801FD6FCu, "D_801FD6FC", "emi/boss/boss018/16"))'
+    )
+    assert (
+        data_macro("D_801FE4EC", "emi/boss/boss025/13", *decls["D_801FE4EC"])
+        == '((u8*)native_slot_data(0x801FE4ECu, "D_801FE4EC", "emi/boss/boss025/13"))'
+    )
+    assert _static_init_data_refs(
+        "void* t[] = { &D_801F3FF8 }; void f(void) { D_801FD6FC = 1; }"
+    ) == {"D_801F3FF8"}
+    root = repo_layout().root
+    w = world(root, ["exe/slus_004_22", "emi/scenario/scena06/00"])
+    text = slots_text(
+        w,
+        {},
+        {
+            "emi/scenario/scena06/00": {
+                0x801FE4E4: (1, "g_SceneSavedPartySize", "src/a.c")
+            }
+        },
+    )
+    assert "native_data_export_801FE4E4__emi_scenario_scena06_00" in text
+    assert "void* native_slot_data(" in text

@@ -63,6 +63,21 @@ ADDRESS_DATA = re.compile(r"^(?:[A-Z][A-Z0-9]*_)*(?:D|jtbl)_[0-9A-Fa-f]{8}$")
 FUNC_ROW = re.compile(r"^FUNC\(0x([0-9A-F]+), 0x[0-9A-F]+, (\w+)\)$", re.MULTILINE)
 DEFINED = re.compile(r"^\w[\w \t*]*\bfunc_([0-9A-F]{8})\s*\([^;]*?\)\s*\{", re.M)
 CALL = re.compile(r"\bfunc_([0-9A-F]{8})\b")
+DATA_REF = re.compile(r"\bD_([0-9A-F]{8})\b")
+DATA_DECL = re.compile(
+    r"(?:^|[;}])[ \t\n]*extern[ \t]+([^;{}()]*?)\b(D_[0-9A-F]{8})\b[ \t]*(\[[^;{}]*\])?[ \t\n]*;",
+    re.M,
+)
+DATA_DEF = re.compile(
+    r"^(?:(?:static|const|volatile)\s+)*"
+    r"(?:(?:struct|union|enum)\s+)?([A-Za-z_]\w*(?:\s*\*)*(?:\s+(?:const|volatile))*)\s+"
+    r"([A-Za-z_]\w*)\s*((?:\[[^\]]*\])*)\s*(?:ALIGNED\([^)]*\)\s*)?(?:=|;)",
+    re.M,
+)
+DATA_CRUMB = re.compile(r"/\*\s*(?:D_|0x)([0-9A-F]{8})\s*\*/\s*$")
+DATA_ADDR_NAME = re.compile(
+    r"^(?:(?:D|jtbl)_([0-9A-F]{8})(?:_Data)?|(?:s_gap|pad)_([0-9A-F]{8}))$"
+)
 COMMENT = re.compile(r"/\*.*?\*/|//[^\n]*", re.S)
 FAILED = re.compile(r"^FAILED: (?:\[code=\d+\] )?(\S+)")
 ERROR = re.compile(r"^(\S+?):\d+(?::\d+)?: (?:fatal )?(?:error|Error): (.*)$")
@@ -235,13 +250,21 @@ def data_text(
     sources: list[str],
     spelled: dict[str, str],
     calls: list[str] = [],  # noqa: B006
+    data_exports: list[tuple[int, str]] = [],  # noqa: B006
+    routed_data: set[str] = set(),  # noqa: B006
 ) -> tuple[str, list[str]]:
     """Return an image's generated data unit and the rows it cannot define."""
     spans = c_spans(root, image)
     mine = owners(root, w, image)
     lines, left = [], []
     for e in sorted(w.tables.get(image, ()), key=lambda e: e.addr):
-        if e.alias or e.field or e.type == "func" or mine.get(e.name) != image:
+        if (
+            e.alias
+            or e.field
+            or e.type == "func"
+            or e.name in routed_data
+            or mine.get(e.name) != image
+        ):
             continue
         if spelled.get(e.name, e.name).split(SEPARATOR)[0] != e.name:
             continue
@@ -267,7 +290,19 @@ def data_text(
             "typedef void (*NativeFn)(void);",
             "NativeFn native_slot_find(unsigned long addr, const char* name, const char* caller);",
         ]
-    return "\n".join([*head, "", *lines, "", *calls]) + "\n", left
+    exports = (
+        [
+            "",
+            "/* The data other images access by address (native/slots.c). */",
+            *(
+                f"const void* const {data_export_name(addr, image)} = (const void*)&{name};"
+                for addr, name in data_exports
+            ),
+        ]
+        if data_exports
+        else []
+    )
+    return "\n".join([*head, "", *lines, "", *calls, *exports]) + "\n", left
 
 
 def emit(root: Path, out: Path, images_dir: Path | None) -> int:
@@ -288,6 +323,19 @@ def emit(root: Path, out: Path, images_dir: Path | None) -> int:
             spelled[image][f"func_{addr:08X}"] = (
                 f"func_{addr:08X}{SEPARATOR}{slug(image)}"
             )
+    inventory = data_inventory(root, w, by_image)
+    unit_data_macros: dict[tuple[str, str], list[tuple[str, str]]] = {}
+    routed_data: dict[str, set[str]] = defaultdict(set)
+    exported_data: dict[str, dict[int, tuple[int, str, str | None]]] = defaultdict(dict)
+    for image in images:
+        macros_by_unit, targets = slot_data(root, w, image, by_image[image], inventory)
+        for src, macros in macros_by_unit.items():
+            unit_data_macros[(image, src)] = macros
+            for name, _ in macros:
+                routed_data[image].add(name)
+                spelled[image].pop(name, None)
+        for target_image, target_addr, size, sym_name, sym_src in targets:
+            exported_data[target_image][target_addr] = (size, sym_name, sym_src)
     listing = []
     for image, source, _ in units:
         if image not in spelled:
@@ -300,16 +348,46 @@ def emit(root: Path, out: Path, images_dir: Path | None) -> int:
             for n in dict.fromkeys(n for n, _ in defined(root / source, root))
             if n in exported
         ]
+        d_exports = [
+            f"const void* const {data_export_name(addr, image)} = (const void*)&{sym_name};"
+            for addr, (_, sym_name, sym_src) in sorted(
+                exported_data.get(image, {}).items()
+            )
+            if sym_src == source
+        ]
+        macros = unit_data_macros.get((image, source), [])
+        pre_headers = (
+            "".join(
+                f'#include "{h.as_posix()}"\n'
+                for h in included_headers(root / source, root)
+            )
+            + "\n/* By-address data in other overlay slots (native/slots.c). */\n"
+            + "void* native_slot_data(unsigned long addr, const char* name, const char* caller);\n"
+            + "".join(f"#define {name} {expr}\n" for name, expr in macros)
+            if macros
+            else ""
+        )
+        undefs = "".join(f"#undef {name}\n" for name, _ in macros) if macros else ""
         folder = out / flat(image)
         wrapper = folder / source.removeprefix("src/").replace("/", "+")
         write_if_changed(
             wrapper,
             f"/* Generated by tools/build/native.py: one unit of {image}. */\n"
-            f'#include "prefix.h"\n#include "{(root / source).as_posix()}"\n'
+            f'#include "prefix.h"\n'
+            + pre_headers
+            + f'#include "{(root / source).as_posix()}"\n'
+            + undefs
             + (
                 "\n/* The functions other images call by address (native/slots.c). */\n"
                 "typedef void (*NativeFn)(void);\n" + "\n".join(exports) + "\n"
                 if exports
+                else ""
+            )
+            + (
+                "\n/* The data other images access by address (native/slots.c). */\n"
+                + "\n".join(d_exports)
+                + "\n"
+                if d_exports
                 else ""
             ),
         )
@@ -317,8 +395,22 @@ def emit(root: Path, out: Path, images_dir: Path | None) -> int:
             f"{wrapper.as_posix()}\t{(root / source).parent.as_posix()}\t{image}\n"
         )
     for image in images:
+        dc_exports = [
+            (addr, sym_name)
+            for addr, (_, sym_name, sym_src) in sorted(
+                exported_data.get(image, {}).items()
+            )
+            if sym_src is None
+        ]
         text, _ = data_text(
-            root, w, image, by_image[image], spelled[image], calls[image]
+            root,
+            w,
+            image,
+            by_image[image],
+            spelled[image],
+            calls[image],
+            dc_exports,
+            routed_data[image],
         )
         unit = out / flat(image) / "data.c"
         write_if_changed(unit, text)
@@ -332,7 +424,7 @@ def emit(root: Path, out: Path, images_dir: Path | None) -> int:
             + "".join(lines),
         )
     emit_host_sdk(root, out / "psyq", shutil.which("clang"))
-    write_if_changed(out / "slots.c", slots_text(w, called))
+    write_if_changed(out / "slots.c", slots_text(w, called, exported_data))
     write_if_changed(out / "stub_platform.c", stub_text(root, images))
     write_if_changed(out / "sources.tsv", "".join(listing))
     return 0
@@ -477,6 +569,11 @@ def export_name(addr: int, image: str) -> str:
     return f"native_export_{addr:08X}{SEPARATOR}{slug(image)}"
 
 
+def data_export_name(addr: int, image: str) -> str:
+    """Return the name of the object that holds an image's data pointer at an address for the slots."""
+    return f"native_data_export_{addr:08X}{SEPARATOR}{slug(image)}"
+
+
 def included(root: Path, sources: list[str]) -> list[Path]:
     """Return the units and every file they include, transitively, in first-include order."""
     seen: dict[Path, None] = {}
@@ -607,13 +704,241 @@ def slot_calls(
     return out, targets
 
 
-def slots_text(w: World, called: dict[int, set[str]]) -> str:
-    """Return the slot runtime: per image its exported functions, the slots and the lookup.
+def data_declarations(text: str) -> dict[str, tuple[str, bool]]:
+    """Return ``(type, is_array)`` of the first ``extern`` declaration of each ``D_XXXXXXXX`` in ``text``."""
+    found: dict[str, tuple[str, bool]] = {}
+    for match in DATA_DECL.finditer(text):
+        if match[2] in found:
+            continue
+        ty = " ".join(match[1].split())
+        if ty:
+            found[match[2]] = (ty, bool(match[3]))
+    return found
+
+
+def data_macro(name: str, image: str, ty: str, is_array: bool) -> str:
+    """Return the host expression for a by-address data access routed through ``native_slot_data``."""
+    call = f'native_slot_data(0x{name[2:]}u, "{name}", "{image}")'
+    return f"(({ty}*){call})" if is_array else f"(*({ty}*){call})"
+
+
+def _static_init_data_refs(text: str) -> set[str]:
+    """Return ``D_XXXXXXXX`` names referenced at file scope or inside a file-scope initializer."""
+    refs: set[str] = set()
+    depth = 0
+    in_init = False
+    in_func = False
+    for m in re.finditer(r"(\bD_[0-9A-F]{8}\b|[={};])", text):
+        tok = m[1]
+        if tok == "=":
+            if depth == 0:
+                in_init = True
+        elif tok == ";":
+            if depth == 0:
+                in_init = False
+        elif tok == "{":
+            if depth == 0:
+                in_func = not in_init
+            depth += 1
+        elif tok == "}":
+            depth = max(0, depth - 1)
+            if depth == 0:
+                in_func = False
+        elif not in_func:
+            refs.add(tok)
+    return refs
+
+
+def _c_data_definitions(
+    path: Path, table_by_name: dict[str, tuple[int, int]]
+) -> list[tuple[int, int, str]]:
+    """Return ``(addr, size, name)`` for data objects a C file defines whose address is known."""
+    if not path.is_file():
+        return []
+    raw = path.read_text(errors="replace")
+    found: list[tuple[int, int, str]] = []
+    seen_addrs: set[int] = set()
+    for m in DATA_DEF.finditer(raw):
+        ty, name, arr = m[1].strip(), m[2], m[3]
+        if ty in ("return", "extern", "typedef", "goto", "else", "case"):
+            continue
+        addr: int | None = None
+        size = 0
+        if name in table_by_name:
+            addr, size = table_by_name[name]
+        elif am := DATA_ADDR_NAME.match(name):
+            addr = int(am[1] or am[2], 16)
+        else:
+            pos = m.start()
+            for _ in range(2):
+                prev_nl = raw.rfind("\n", 0, pos)
+                if prev_nl < 0:
+                    break
+                prev_prev = raw.rfind("\n", 0, prev_nl)
+                line = raw[prev_prev + 1 : prev_nl].strip()
+                if cm := DATA_CRUMB.match(line):
+                    addr = int(cm[1], 16)
+                    break
+                pos = prev_nl
+        if addr is None:
+            continue
+        if not size:
+            base_ty = ty.replace("const", "").replace("volatile", "").strip()
+            width = 4 if base_ty.endswith("*") else SCALAR_SIZES.get(base_ty)
+            if width is not None:
+                dims = re.findall(r"\[([^\]]*)\]", arr)
+                total = 1
+                for d in dims:
+                    d = d.strip()
+                    if d.isdigit():
+                        total *= int(d)
+                    elif d.startswith(("0x", "0X")):
+                        try:
+                            total *= int(d, 16)
+                        except ValueError:
+                            total = 0
+                    else:
+                        total = 0
+                if total:
+                    size = width * total
+        found.append((addr, size, name))
+        seen_addrs.add(addr)
+    for m in re.finditer(r"\b((?:pad|s_gap)_([0-9A-F]{8}))\s*=", raw):
+        addr = int(m[2], 16)
+        if addr not in seen_addrs:
+            found.append((addr, 1, m[1]))
+            seen_addrs.add(addr)
+    return found
+
+
+def data_inventory(
+    root: Path, w: World, by_image: dict[str, list[str]]
+) -> dict[str, list[tuple[int, int, str, str | None]]]:
+    """Return, per non-resident image, its ``(addr, size, name, source_or_None)`` data objects."""
+    resident = {r["target"] for r in read_link(root).get("resident", ())}
+    out: dict[str, list[tuple[int, int, str, str | None]]] = {}
+    for image in w.images:
+        if image in resident:
+            continue
+        lo, hi = w.ranges[image]
+        spans = c_spans(root, image)
+        mine = owners(root, w, image)
+        tbl_map = {
+            e.name: (e.addr, e.size)
+            for e in w.tables.get(image, ())
+            if not e.alias
+            and not e.field
+            and e.type != "func"
+            and lo <= e.addr < hi
+            and mine.get(e.name) == image
+        }
+        entries: dict[int, tuple[int, str, str | None]] = {}
+        for src in by_image.get(image, ()):
+            for addr, size, name in _c_data_definitions(root / src, tbl_map):
+                if lo <= addr < hi:
+                    entries[addr] = (size, name, src)
+        for e in w.tables.get(image, ()):
+            if (
+                e.alias
+                or e.field
+                or e.type == "func"
+                or mine.get(e.name) != image
+                or not (lo <= e.addr < hi)
+                or any(start <= e.addr < end for start, end in spans)
+                or e.addr in entries
+            ):
+                continue
+            width = 4 if e.type.endswith("*") else SCALAR_SIZES.get(e.type, 1)
+            entries[e.addr] = (max(e.size or width, 1), e.name, None)
+        # Fill unsized C struct definitions from the gap to the next defined object or image end.
+        ordered = sorted(entries)
+        items: list[tuple[int, int, str, str | None]] = []
+        for idx, addr in enumerate(ordered):
+            size, name, src = entries[addr]
+            if not size:
+                next_addr = ordered[idx + 1] if idx + 1 < len(ordered) else hi
+                size = max(next_addr - addr, 1)
+            items.append((addr, size, name, src))
+        out[image] = items
+    return out
+
+
+def slot_data(
+    root: Path,
+    w: World,
+    image: str,
+    sources: list[str],
+    inventory: dict[str, list[tuple[int, int, str, str | None]]],
+) -> tuple[
+    dict[str, list[tuple[str, str]]],
+    list[tuple[str, int, int, str, str | None]],
+]:
+    """Return per-unit slot-data macros and the target ``(image, addr, size, name, src)`` exports."""
+    resident = {r["target"] for r in read_link(root).get("resident", ())}
+    lo, hi = w.ranges[image]
+    statically = set(link_owners(root, image))
+    files = included(root, sources)
+    declared = data_declarations("\n".join(_text(p) for p in files))
+    own_defs = {n for _, _, n, _ in inventory.get(image, ())}
+    by_slot: dict[int, list[tuple[str, int, int, str, str | None]]] = defaultdict(list)
+    for other, items in inventory.items():
+        if other == image:
+            continue
+        for a, sz, n, s in items:
+            by_slot[a].append((other, a, sz, n, s))
+    macros_by_unit: dict[str, list[tuple[str, str]]] = {}
+    exports: list[tuple[str, int, int, str, str | None]] = []
+    for src in sources:
+        txt = _text(root / src)
+        static_refs = _static_init_data_refs(txt)
+        unit_macros: list[tuple[str, str]] = []
+        for addr_hex in sorted(set(DATA_REF.findall(txt))):
+            addr, name = int(addr_hex, 16), f"D_{addr_hex}"
+            if name in own_defs or name in static_refs:
+                continue
+            if image not in resident and lo <= addr < hi:
+                continue
+            decl = declared.get(name)
+            if decl is None:
+                continue
+            exact = by_slot.get(addr, [])
+            if any(
+                o in statically and n == name and s is not None
+                for o, _, _, n, s in exact
+            ):
+                continue
+            hits = list(exact)
+            if not hits:
+                for other, items in inventory.items():
+                    if other == image:
+                        continue
+                    o_lo, o_hi = w.ranges[other]
+                    if not (o_lo <= addr < o_hi):
+                        continue
+                    for a, sz, n, s in items:
+                        if a <= addr < a + sz:
+                            hits.append((other, a, sz, n, s))
+                            break
+            if not hits:
+                continue
+            unit_macros.append((name, data_macro(name, image, *decl)))
+            exports.extend(hits)
+        if unit_macros:
+            macros_by_unit[src] = unit_macros
+    return macros_by_unit, exports
+
+
+def slots_text(
+    w: World,
+    called: dict[int, set[str]],
+    data_exported: dict[str, dict[int, tuple[int, str, str | None]]] = {},  # noqa: B006
+) -> str:
+    """Return the slot runtime: per image its exported functions and data, the slots and the lookup.
 
     A slot is a load address: the images that load there take turns in it, and the resident images
     each hold one of their own. ``native_slot_load`` (the EMI load hook) records which image a slot
-    holds; ``native_slot_find`` returns the export at an address in the loaded images and traps
-    with the address, the slots and the caller when none has one.
+    holds; ``native_slot_find`` and ``native_slot_data`` return the export at an address in the
+    loaded images and trap with the address, the slots and the caller when none has one.
     """
     resident = {i for i in w.images if i in ("exe/slus_004_22", "emi/etc/game/00")}
     slots = sorted({w.ranges[i][0] for i in w.images})
@@ -624,7 +949,8 @@ def slots_text(w: World, called: dict[int, set[str]]) -> str:
         "",
         "typedef void (*NativeFn)(void);",
         "typedef struct { unsigned long addr; const NativeFn* fn; } NativeExport;",
-        "typedef struct { const char* id; int slot; unsigned long lo, hi; const NativeExport* exports; int count; } NativeImage;",
+        "typedef struct { unsigned long addr, size; const void* const* ptr; } NativeDataExport;",
+        "typedef struct { const char* id; int slot; unsigned long lo, hi; const NativeExport* exports; int count; const NativeDataExport* data; int data_count; } NativeImage;",
         "",
     ]
     table = []
@@ -637,10 +963,30 @@ def slots_text(w: World, called: dict[int, set[str]]) -> str:
             lines.append(f"static const NativeExport native_exports_{index}[] = {{")
             lines += [f"    {{0x{a:08X}u, &{export_name(a, image)}}}," for a in exports]
             lines.append("};")
+        d_exports = sorted(data_exported.get(image, {}).items())
+        lines += [
+            f"extern const void* const {data_export_name(a, image)};"
+            for a, _ in d_exports
+        ]
+        if d_exports:
+            lines.append(
+                f"static const NativeDataExport native_data_exports_{index}[] = {{"
+            )
+            lines += [
+                f"    {{0x{a:08X}u, 0x{sz:X}u, &{data_export_name(a, image)}}},"
+                for a, (sz, _, _) in d_exports
+            ]
+            lines.append("};")
         lo, hi = w.ranges[image]
         table.append(
             f'    {{"{image}", {slots.index(lo)}, 0x{lo:08X}u, 0x{hi:08X}u, '
             + (f"native_exports_{index}, {len(exports)}" if exports else "0, 0")
+            + ", "
+            + (
+                f"native_data_exports_{index}, {len(d_exports)}"
+                if d_exports
+                else "0, 0"
+            )
             + "},"
         )
     current = ", ".join(
@@ -668,6 +1014,18 @@ def slots_text(w: World, called: dict[int, set[str]]) -> str:
         "    native_slot_current[native_images[image].slot] = image;",
         "}",
         "",
+        "static void native_slot_trap(const char* verb, unsigned long addr, const char* name, const char* caller) {",
+        "    int slot;",
+        '    fprintf(stderr, "native: %s (0x%08lX) %s by %s: no loaded image exports it; loaded:", name, addr, verb, caller);',
+        f"    for (slot = 0; slot < {len(slots)}; slot++) {{",
+        "        if (native_slot_current[slot] >= 0) {",
+        '            fprintf(stderr, " slot %d=%s", slot, native_images[native_slot_current[slot]].id);',
+        "        }",
+        "    }",
+        "    fputc('\\n', stderr);",
+        "    abort();",
+        "}",
+        "",
         "NativeFn native_slot_find(unsigned long addr, const char* name, const char* caller) {",
         "    int slot, k;",
         f"    for (slot = 0; slot < {len(slots)}; slot++) {{",
@@ -682,14 +1040,37 @@ def slots_text(w: World, called: dict[int, set[str]]) -> str:
         "            }",
         "        }",
         "    }",
-        '    fprintf(stderr, "native: %s (0x%08lX) called by %s: no loaded image exports it; loaded:", name, addr, caller);',
+        '    native_slot_trap("called", addr, name, caller);',
+        "    return 0;",
+        "}",
+        "",
+        "void* native_slot_data(unsigned long addr, const char* name, const char* caller) {",
+        "    int slot, k;",
         f"    for (slot = 0; slot < {len(slots)}; slot++) {{",
-        "        if (native_slot_current[slot] >= 0) {",
-        '            fprintf(stderr, " slot %d=%s", slot, native_images[native_slot_current[slot]].id);',
+        "        const NativeImage* image;",
+        "        if (native_slot_current[slot] < 0) {",
+        "            continue;",
+        "        }",
+        "        image = &native_images[native_slot_current[slot]];",
+        "        for (k = 0; k < image->data_count; k++) {",
+        "            if (image->data[k].addr == addr) {",
+        "                return (void*)*image->data[k].ptr;",
+        "            }",
         "        }",
         "    }",
-        "    fputc('\\n', stderr);",
-        "    abort();",
+        f"    for (slot = 0; slot < {len(slots)}; slot++) {{",
+        "        const NativeImage* image;",
+        "        if (native_slot_current[slot] < 0) {",
+        "            continue;",
+        "        }",
+        "        image = &native_images[native_slot_current[slot]];",
+        "        for (k = 0; k < image->data_count; k++) {",
+        "            if (image->data[k].addr <= addr && addr < image->data[k].addr + image->data[k].size) {",
+        "                return (unsigned char*)(*image->data[k].ptr) + (addr - image->data[k].addr);",
+        "            }",
+        "        }",
+        "    }",
+        '    native_slot_trap("read", addr, name, caller);',
         "    return 0;",
         "}",
         "",
@@ -741,6 +1122,8 @@ def symbol_kinds(tables: dict[str, list[Entry]]) -> dict[str, str]:
 
 
 def kind_of(name: str, kinds: dict[str, str], sdk: set[str]) -> str:
+    if name.startswith("native_data_export_"):
+        return "data"
     if ADDRESS_FUNC.match(name) or name in sdk or name.startswith("native_export_"):
         return "functions"
     if ADDRESS_DATA.match(name):
