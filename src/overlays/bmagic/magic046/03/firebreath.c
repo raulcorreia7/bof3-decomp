@@ -69,7 +69,7 @@ MATCH static void BMagic_FirebreathUpdate(void) {
     MagicModuleStepHandlers handlers;
 
     handlers = g_BMagicModule.steps;
-    SYS_DISPATCH_TASK(handlers.steps, step, g_Self);
+    SYS_DISPATCH_TASK_CELL(handlers.steps, step, g_Self);
 }
 
 /* func_801EF014 */

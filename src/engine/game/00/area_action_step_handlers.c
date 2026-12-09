@@ -2,7 +2,8 @@
 
 /* D_80195ED4 */
 AreaActionStepHandlers g_AreaActionStepHandlers = {
-    AreaAction_RollStep, AreaAction_ShowSmallZenny, AreaAction_ShowLargeZenny, AreaAction_End, AreaAction_WaitMessage,
+    GUEST_FN(AreaAction_RollStep), GUEST_FN(AreaAction_ShowSmallZenny), GUEST_FN(AreaAction_ShowLargeZenny),
+    GUEST_FN(AreaAction_End),      GUEST_FN(AreaAction_WaitMessage),
 };
 
 /* D_80195EE8 */

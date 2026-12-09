@@ -11,5 +11,5 @@ MATCH void BMagic_DispatchMode(void) {
     MagicModuleStepHandlers handlers;
 
     handlers = g_BMagicModule.steps;
-    handlers.steps[SELF(PartyMember)->header.mode]();
+    CALL_GUEST(handlers.steps[SELF(PartyMember)->header.mode])();
 }

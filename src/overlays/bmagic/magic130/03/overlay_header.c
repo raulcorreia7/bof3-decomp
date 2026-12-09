@@ -3,4 +3,4 @@
 /* D_801EEC00 */
 MagicModule g_BMagicModule = {
     0x1A0,
-    {{(Callback)BMagic_VenomStart, (Callback)Effect_RequestTargetOnTimerZero, (Callback)Effect_MarkDamagedOnZeroTick}}};
+    {{GUEST_FN(BMagic_VenomStart), GUEST_FN(Effect_RequestTargetOnTimerZero), GUEST_FN(Effect_MarkDamagedOnZeroTick)}}};

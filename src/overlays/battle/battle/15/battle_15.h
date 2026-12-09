@@ -12,34 +12,34 @@
 /* BattleAbilityPanel and BattleChoicePanel live in include/menu/panel.h. */
 
 typedef struct BattleEffectStepHandlers {
-    Callback steps[3];
+    GuestCallback steps[3];
 } BattleEffectStepHandlers;
 
-ASSERT_PSX_SIZE(BattleEffectStepHandlers, 0x0C);
+ASSERT_SIZE(BattleEffectStepHandlers, 0x0C);
 
 typedef struct BattleSelectionEffectModeHandlers {
-    Callback modes[4];
+    GuestCallback modes[4];
 } BattleSelectionEffectModeHandlers;
 
-ASSERT_PSX_SIZE(BattleSelectionEffectModeHandlers, 0x10);
+ASSERT_SIZE(BattleSelectionEffectModeHandlers, 0x10);
 
 typedef struct BattleChoicePanelModeHandlers {
-    Callback modes[5];
+    GuestCallback modes[5];
 } BattleChoicePanelModeHandlers;
 
-ASSERT_PSX_SIZE(BattleChoicePanelModeHandlers, 0x14);
+ASSERT_SIZE(BattleChoicePanelModeHandlers, 0x14);
 
 typedef struct BattleChoicePanelStepHandlers {
-    Callback steps[3];
+    GuestCallback steps[3];
 } BattleChoicePanelStepHandlers;
 
-ASSERT_PSX_SIZE(BattleChoicePanelStepHandlers, 0x0C);
+ASSERT_SIZE(BattleChoicePanelStepHandlers, 0x0C);
 
 typedef struct BattleGeneListStepHandlers {
-    Callback steps[5];
+    GuestCallback steps[5];
 } BattleGeneListStepHandlers;
 
-ASSERT_PSX_SIZE(BattleGeneListStepHandlers, 0x14);
+ASSERT_SIZE(BattleGeneListStepHandlers, 0x14);
 
 /* FAKE: the callers pass the counter as volatile and the delta as s32, which the real prototype (u16*, s16) lacks. */
 #define Char_AddStat                   ((s16 (*)(volatile u16*, s32))Char_AddStat)
@@ -1151,7 +1151,7 @@ static inline void BattleRunHandlerQuad(s32 offset) {
     PartyMember*                      work;
 
     handlers = *(BattleSelectionEffectModeHandlers*)((Callback*)&g_BattleCommandGridIconStepHandlers + offset);
-    handlers.modes[SELF(PartyMember)->header.mode]();
+    CALL_GUEST(handlers.modes[SELF(PartyMember)->header.mode])();
     work = SELF(PartyMember);
     if ((work->header.flags != 0u) && (work->header.mode != 0u)) {
         func_800AE9C4(work->pick.battler);

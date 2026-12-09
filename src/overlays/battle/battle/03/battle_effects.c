@@ -94,7 +94,7 @@ MATCH void Battle_DoNothing_801E5AEC(void) {
 MATCH void Battle_RunBattlerEffect(void) {
     BattleBattlerEffectStepHandlers table = g_BattleBattlerEffectStepHandlers;
 
-    table.steps[D_801EC2E0->effect_type]();
+    CALL_GUEST(table.steps[D_801EC2E0->effect_type])();
 }
 
 /* func_801E5B8C */
@@ -102,7 +102,7 @@ MATCH void Battle_RunMagicEffect(void) {
     BattleMagicEffectStepHandlers table;
 
     table = g_BattleMagicEffectStepHandlers;
-    table.steps[D_801EC2E0->effect_type]();
+    CALL_GUEST(table.steps[D_801EC2E0->effect_type])();
 }
 
 /* func_801E5C1C */

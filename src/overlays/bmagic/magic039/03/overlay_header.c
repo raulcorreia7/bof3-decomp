@@ -3,4 +3,4 @@
 /* D_801EEC00 */
 MagicModule g_BMagicModule = {
     0x153,
-    {{(Callback)BMagic_FocusStart, (Callback)Effect_NextStepOnZeroTick, (Callback)Effect_MarkDamagedOnZeroTick}}};
+    {{GUEST_FN(BMagic_FocusStart), GUEST_FN(Effect_NextStepOnZeroTick), GUEST_FN(Effect_MarkDamagedOnZeroTick)}}};

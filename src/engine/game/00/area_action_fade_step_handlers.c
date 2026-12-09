@@ -2,6 +2,6 @@
 
 /* D_80195F44 */
 AreaActionFadeStepHandlers g_AreaActionFadeStepHandlers = {
-    AreaAction_RollFade, AreaAction_ShowFind,        AreaAction_ShowFind,
-    AreaAction_ShowFind, AreaAction_WaitMessageFade, AreaAction_Fade,
+    GUEST_FN(AreaAction_RollFade), GUEST_FN(AreaAction_ShowFind),        GUEST_FN(AreaAction_ShowFind),
+    GUEST_FN(AreaAction_ShowFind), GUEST_FN(AreaAction_WaitMessageFade), GUEST_FN(AreaAction_Fade),
 };
