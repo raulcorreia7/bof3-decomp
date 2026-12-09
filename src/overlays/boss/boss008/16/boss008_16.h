@@ -48,8 +48,6 @@ extern Callback g_BossDoksenScriptHandlers[];
 /* One enemy type's colour, from type 8 up. */
 /* D_800C2640 */
 extern RGBU8 g_BossDissolveColors[];
-/* func_801D9DBC */
-void         Battle_DrawTile(s16 x, s16 y, u8 template_index, u16 packed_color, u8 semi_trans);
 
 void Boss_DoNothing(void);
 void Boss_StepScriptAnimation(void);
