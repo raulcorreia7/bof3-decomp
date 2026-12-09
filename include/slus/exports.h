@@ -279,13 +279,6 @@ extern const Vec2U8      g_UIPanelOrigins[UI_PANEL_ORIGIN_BANKS][UI_PANEL_ORIGIN
 FAKE_ALIAS_DECL(s32 g_FacingStepY[]);
 /* D_80183224 */
 extern char g_EmiHeaderTag[12];
-extern u8   D_801839F4;
-extern u8   D_801839F8;
-extern u8   D_80183A00;
-extern u8   D_80183A04;
-extern u8   D_80183A0C;
-extern u8   D_80183A10;
-extern u8   D_80183A18;
 /* D_8018B300 */
 extern u8   g_SysHardwareInitialized;
 /* D_8018E140 */

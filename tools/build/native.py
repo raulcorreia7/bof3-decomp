@@ -473,6 +473,18 @@ def emit(root: Path, out: Path, images_dir: Path | None) -> int:
     unit_uses_slot_data: set[tuple[str, str]] = set()
     routed_data: dict[str, set[str]] = defaultdict(set)
     all_exports: dict[str, dict[tuple[str, int], SlotExport]] = defaultdict(dict)
+    extra_unit_hdrs: dict[tuple[str, str], str] = {}
+    for binder in (
+        _area_load_bindings(root, w, by_image, spelled),
+        _world_map_bindings(root, w, inventory, spelled),
+    ):
+        u_key, u_hdr, u_exports = binder
+        if u_key is not None and u_hdr:
+            extra_unit_hdrs[u_key] = extra_unit_hdrs.get(u_key, "") + u_hdr
+        for target_image, target_addr, size, sym_name, sym_src in u_exports:
+            all_exports[target_image][("data", target_addr)] = SlotExport(
+                "data", target_addr, size, sym_name, sym_src
+            )
     for image in images:
         macros_by_unit, decls_by_unit, slot_units, targets = slot_data(
             root, w, image, by_image[image], inventory, spelled
@@ -487,18 +499,6 @@ def emit(root: Path, out: Path, images_dir: Path | None) -> int:
         for src in slot_units:
             unit_uses_slot_data.add((image, src))
         for target_image, target_addr, size, sym_name, sym_src in targets:
-            all_exports[target_image][("data", target_addr)] = SlotExport(
-                "data", target_addr, size, sym_name, sym_src
-            )
-    extra_unit_hdrs: dict[tuple[str, str], str] = {}
-    for binder in (
-        _area_load_bindings(root, w, by_image, spelled),
-        _world_map_bindings(root, w, inventory, spelled),
-    ):
-        u_key, u_hdr, u_exports = binder
-        if u_key is not None and u_hdr:
-            extra_unit_hdrs[u_key] = extra_unit_hdrs.get(u_key, "") + u_hdr
-        for target_image, target_addr, size, sym_name, sym_src in u_exports:
             all_exports[target_image][("data", target_addr)] = SlotExport(
                 "data", target_addr, size, sym_name, sym_src
             )
@@ -1100,16 +1100,16 @@ def _c_data_definitions(
 def data_inventory(
     root: Path, w: World, by_image: dict[str, list[str]]
 ) -> dict[str, list[DataObj]]:
-    """Return, per image (excluding SLUS), its ``DataObj`` records in address order."""
+    """Return, per image, its ``DataObj`` records in address order (for SLUS, only .rodata/.data)."""
     from bof3.resolve.layout import read_splat
     from bof3.resolve.registry import load_target_manifests
 
     manifests = load_target_manifests(root)
     out: dict[str, list[DataObj]] = {}
     for image in w.images:
-        if image == "exe/slus_004_22":
-            continue
         lo, hi = w.ranges[image]
+        if image == "exe/slus_004_22":
+            lo, hi = 0x8017F000, 0x8018B000
         spans = c_spans(root, image)
         mine = owners(root, w, image)
         tbl_map = {
@@ -1302,6 +1302,36 @@ def _find_owner_obj(items: list[DataObj], addr: int) -> DataObj | None:
     return best
 
 
+HEADER_MACRO = re.compile(
+    r"^[ \t]*#[ \t]*define[ \t]+([A-Za-z_]\w*)(?:\([^)]*\))?[ \t]+((?:[^\n]*\\\n)*[^\n]*)",
+    re.M,
+)
+
+
+def _expand_header_macros(txt: str, hdr_files: list[Path]) -> str:
+    """Return ``txt`` plus bodies of header ``#define`` macros transitively referenced by ``txt``."""
+    macros: dict[str, str] = {}
+    for p in hdr_files:
+        for m in HEADER_MACRO.finditer(_text(p)):
+            macros[m[1]] = m[2]
+    if not macros:
+        return txt
+    extra: list[str] = []
+    seen: set[str] = set()
+    frontier = txt
+    for _ in range(4):
+        added: list[str] = []
+        for ident in set(re.findall(r"\b[A-Za-z_]\w*\b", frontier)):
+            if ident in macros and ident not in seen:
+                seen.add(ident)
+                added.append(macros[ident])
+        if not added:
+            break
+        frontier = "\n".join(added)
+        extra.append(frontier)
+    return txt + ("\n" + "\n".join(extra) if extra else "")
+
+
 def slot_data(
     root: Path,
     w: World,
@@ -1319,7 +1349,7 @@ def slot_data(
     units using ``native_slot_data``, and target ``(image, addr, size, name, src)`` exports."""
     resident = {r["target"] for r in read_link(root).get("resident", ())}
     lo, hi = w.ranges[image]
-    statically = [o for o in link_owners(root, image) if o != "exe/slus_004_22"]
+    statically = list(link_owners(root, image))
     static_set = set(statically)
     files = included(root, sources)
     decls = extern_data_declarations(
@@ -1356,9 +1386,12 @@ def slot_data(
     exports: list[tuple[str, int, int, str, str | None]] = []
 
     for src in sources:
-        unit_files = [p for p in included(root, [src]) if p.suffix != ".h"]
-        txt = "\n".join(_text(p) for p in unit_files)
-        static_refs = _static_init_data_refs(txt)
+        inc = included(root, [src])
+        unit_files = [p for p in inc if p.suffix != ".h"]
+        hdr_files = [p for p in inc if p.suffix == ".h"]
+        raw_txt = "\n".join(_text(p) for p in unit_files)
+        txt = _expand_header_macros(raw_txt, hdr_files)
+        static_refs = _static_init_data_refs(raw_txt)
         candidates: dict[str, int] = {}
         for addr_hex in sorted(set(DATA_REF.findall(txt))):
             name = f"D_{addr_hex}"
@@ -1375,7 +1408,8 @@ def slot_data(
             # Leave SLUS BSS, scratchpad, and low-RAM arenas to Classes 3 and 4.
             if (
                 0x1F800000 <= addr < 0x1F800400
-                or 0x80140000 <= addr < 0x80190000
+                or 0x80140000 <= addr < 0x8017F000
+                or 0x8018B000 <= addr < 0x80198000
                 or (0x80010000 <= addr < 0x80096800)
                 or (0x800E0000 <= addr < 0x800F0000)
             ):

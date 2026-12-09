@@ -1140,15 +1140,16 @@ static inline u8 Battle_RollHitForSelection(u8 selection_type, s16 (*hit_rate)(u
     s16 temp;
     u8  ret;
 
-    roll_seed = *(u16*)&D_801EC312;
+    roll_seed = g_BattleCalcStats[1].intelligence;
     threshold = (roll_seed / 5) + BATTLE_HIT_THRESHOLD_BASE;
     if (threshold >= BATTLE_HIT_THRESHOLD_MAX + 1) {
         threshold = BATTLE_HIT_THRESHOLD_MAX;
     }
-    rate = *(u16*)&D_801EC2F2;
+    rate = g_BattleCalcStats[0].intelligence;
     rate = BATTLE_HIT_RATE_BASE - (rate / 5);
     CLAMP_MIN(rate, BATTLE_HIT_RATE_MIN);
-    temp = hit_rate((s32)(selection_type & BYTE_MASK), (s32)(D_801CA71C[g_Battle.action_id].mask & ELEM_ALL));
+    temp = hit_rate((s32)(selection_type & BYTE_MASK),
+                    (s32)((*(u16*)&g_Abilities[g_Battle.action_id].element) & ELEM_ALL));
     if (temp == -1) {
         ret = 0;
     } else {
