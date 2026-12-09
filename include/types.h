@@ -169,6 +169,14 @@ typedef float              f32;
 typedef double             f64;
 /* clang-format on */
 
+/* A word read or written through another object's storage (LOWU). Hosts mark it may_alias so the access is defined
+ * under strict aliasing; the PS1 compiler predates the attribute and sees a plain u32. */
+#if !DECOMP_PSX_ABI && (defined(__GNUC__) || defined(__clang__))
+typedef u32 __attribute__((__may_alias__)) u32_alias;
+#else
+typedef u32 u32_alias;
+#endif
+
 DECOMP_STATIC_ASSERT(s8_width, sizeof(s8) == 1);
 DECOMP_STATIC_ASSERT(s16_width, sizeof(s16) == 2);
 DECOMP_STATIC_ASSERT(s32_width, sizeof(s32) == 4);
