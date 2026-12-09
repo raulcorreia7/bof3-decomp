@@ -1606,3 +1606,7 @@ _svm_vab_start = { addr = 0x80190BD8, alias = true, source = "PsyQ 3.7 LIBSND da
 _svm_envx_hist = { addr = 0x80190C18, alias = true, source = "PsyQ 3.7 LIBSND data symbol kept so the split accounts for the library data the game never names." }
 _svm_okof1 = { addr = 0x80190C58, alias = true, source = "PsyQ 3.7 LIBSND data symbol kept so the split accounts for the library data the game never names." }
 _svm_okof2 = { addr = 0x80190C5A, alias = true, source = "PsyQ 3.7 LIBSND data symbol kept so the split accounts for the library data the game never names." }
+g_ActorFacingCheckModeHandlers = { addr = 0x801C81C0, type = "Callback", size = 0xC, alias = true, source = "routine table dispatched by Actor_FacingCheckRun (Mode byte, owned by emi/etc/game/00)" }
+g_ActorValuePopupModeHandlers = { addr = 0x801C81CC, type = "Callback", size = 0x10, alias = true, source = "routine table dispatched by Actor_ValuePopupRun (Mode byte, owned by emi/etc/game/00)" }
+g_GameFadeWhiteStepHandlers = { addr = 0x801C8434, type = "Callback", size = 0x8, alias = true, source = "routine table dispatched by Game_FadeDispatchWhite (Step byte, owned by emi/etc/game/00)" }
+g_GameFadeBlackStepHandlers = { addr = 0x801C843C, type = "Callback", size = 0x8, alias = true, source = "routine table dispatched by Game_FadeDispatchBlack (Step byte, owned by emi/etc/game/00)" }

@@ -3683,6 +3683,7 @@
         [2148819746,"g_BattleTurnCursor",1],
         [2148819747,"g_BattleTurnCount",1],
         [2148819829,"g_BattleActionType_nv",1],
+        [2149064376,"g_BGMTracks",660],
         [2149387268,"g_BattleModeHandlers",24],
         [2149387292,"g_BattleEntrances",16],
         [2149387308,"jtbl_801D0C2C",56],
@@ -14997,7 +14998,9 @@
       "data":[
         [2149063536,"g_AreaClimbHeightOffsets",0],
         [2149063560,"g_AreaClimbRiseSteps",12],
+        [2149064376,"g_BGMTracks",660],
         [2149065152,"g_ScriptFlowOperandHandlers",0],
+        [2149065168,"g_ActorMovementHandlers",44],
         [2149144580,"jtbl_80195804",44],
         [2149144624,"jtbl_80195830",48],
         [2149144672,"g_ActorValueDigitsFormat",4],
@@ -17316,6 +17319,7 @@
         [2149526556,"func_801F2C1C",["emi/world02/area092/13","emi/world03/area117/13","emi/world03/area130/13","emi/world03/area133/13"]],
         [2149526576,"func_801F2C30",["emi/world00/area027/13","emi/world00/area036/13","emi/world01/area057/13","emi/world02/area094/13","emi/world02/area100/13"]],
         [2149526580,"func_801F2C34",["emi/world02/area079/13","emi/world03/area140/13","emi/world03/area146/13"]],
+        [2149526584,"Fishing_ShowLocation"],
         [2149526584,"func_801F2C38",["emi/world00/area016/13","emi/world00/area033/13","emi/world01/area045/13","emi/world01/area065/13","emi/world02/area087/13","emi/world03/area115/13","emi/world03/area150/13","emi/world03/area151/13","emi/world04/area152/13","emi/world04/area168/13"]],
         [2149526588,"func_801F2C3C",["emi/world03/area121/14","emi/world03/area136/13","emi/world04/area188/13"]],
         [2149526592,"func_801F2C40",["emi/world01/area042/13","emi/world02/area099/13","emi/world03/area131/13"]],
@@ -34290,7 +34294,11 @@
         [2149125080,"_svm_vab_start",0],
         [2149125144,"_svm_envx_hist",0],
         [2149125208,"_svm_okof1",0],
-        [2149125210,"_svm_okof2",0]
+        [2149125210,"_svm_okof2",0],
+        [2149351872,"g_ActorFacingCheckModeHandlers",12],
+        [2149351884,"g_ActorValuePopupModeHandlers",16],
+        [2149352500,"g_GameFadeWhiteStepHandlers",8],
+        [2149352508,"g_GameFadeBlackStepHandlers",8]
       ],
       "disc_id":"SLUS_004.22",
       "funcs":[

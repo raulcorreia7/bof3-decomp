@@ -11,6 +11,7 @@
  * is 8 records of 0xA4 bytes). */
 
 #include "types.h"
+#include "match/match.h"
 #include "game/enemy.h"
 #include "game/records.h"
 

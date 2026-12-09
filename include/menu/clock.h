@@ -2,6 +2,7 @@
 #define MENU_CLOCK_H
 
 #include "types.h"
+#include "match/match.h"
 
 /* The play clock and the two countdown timers: hours, minutes, seconds and thirtieths of a second, one byte each.
  * The play clock stops at 99:59:59; the timers count down through the same fields. */

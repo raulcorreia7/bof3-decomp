@@ -5,6 +5,7 @@
 #include "game/character.h"
 #include "gfx/prim.h"
 #include "types.h"
+#include "match/match.h"
 
 #define PARTY_FLAGS             0x80144F59u
 

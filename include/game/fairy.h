@@ -2,6 +2,7 @@
 #define GAME_FAIRY_H
 
 #include "types.h"
+#include "match/match.h"
 #include "game/records.h"
 
 #define FAIRY_JOB_COUNT  60

@@ -2,6 +2,7 @@
 #define ETC_FAMILY_H
 
 #include "game.h"
+#include "match/match.h"
 #include "sys/cd.h"
 #include "sys/exe.h"
 #include "sys/scene.h"

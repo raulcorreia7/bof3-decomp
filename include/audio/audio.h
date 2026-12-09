@@ -1,6 +1,7 @@
 #ifndef AUDIO_AUDIO_H
 #define AUDIO_AUDIO_H
 
+#include "match/match.h"
 #include "audio/bank.h"
 #include "audio/bgm.h"
 #include "audio/se.h"

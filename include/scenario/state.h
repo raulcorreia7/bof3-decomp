@@ -3,6 +3,7 @@
 
 #include "common/callback.h"
 #include "types.h"
+#include "match/match.h"
 
 /* Copied whole from the save image 0x801448D8 by etc/start/08 SAVE_RunLoadRestore.
  * scenario_id selects the overlay and its handler table (func_801A782C); flags_01
