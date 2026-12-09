@@ -7,5 +7,5 @@ ModeHandlers10 D_800C1804         = {
      Boss_SpawnBarrageDrop, Boss_WaitBarrageHit, Boss_SpawnBarrageDrop, Boss_WaitBarrageHit, Effect_StartPlaying}
 };
 StepHandlers3 D_800C182C = {
-    {Boss_InitDropProjectile, Boss_FallDropProjectile, Boss_HitDropProjectile}
+    {GUEST_FN(Boss_InitDropProjectile), GUEST_FN(Boss_FallDropProjectile), GUEST_FN(Boss_HitDropProjectile)}
 };

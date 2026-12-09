@@ -9,7 +9,7 @@ MATCH void Battle_UpdateScreenFlash(void) {
     StepHandlers3 handlers;
 
     handlers = g_BattleScreenFlashStepHandlers;
-    handlers.steps[((u8*)(D_801EC2E0))[1]]();
+    CALL_GUEST(handlers.steps[((u8*)(D_801EC2E0))[1]])();
 }
 
 /* func_801E6420 */
@@ -130,7 +130,7 @@ MATCH void Battle_UpdateScreenFade(void) {
     StepHandlers3 handlers;
 
     handlers = g_BattleScreenFadeStepHandlers;
-    handlers.steps[((u8*)(D_801EC2E0))[1]]();
+    CALL_GUEST(handlers.steps[((u8*)(D_801EC2E0))[1]])();
 }
 
 /* func_801E6990 */
@@ -180,7 +180,7 @@ MATCH void Battle_DispatchScreenEffectMode(void) {
     StepHandlers3 handlers;
 
     handlers = g_BattleScreenEffectModeStepHandlers;
-    handlers.steps[SELF(PartyMember)->header.mode]();
+    CALL_GUEST(handlers.steps[SELF(PartyMember)->header.mode])();
     if (ACTOR_IN_USE(*SELF(PartyMember))) {
         Area_AddActor();
     }

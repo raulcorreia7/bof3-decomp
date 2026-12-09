@@ -6,25 +6,25 @@
 /* 0x801D0F20 */
 /* D_801D0F20 */
 StepHandlers3 g_BattleScreenFlashStepHandlers = {
-    Battle_StartScreenFlash,
-    Battle_RaiseScreenFlash,
-    Battle_LowerScreenFlash,
+    GUEST_FN(Battle_StartScreenFlash),
+    GUEST_FN(Battle_RaiseScreenFlash),
+    GUEST_FN(Battle_LowerScreenFlash),
 };
 
 /* 0x801D0F2C */
 /* D_801D0F2C */
 StepHandlers3 g_BattleScreenFadeStepHandlers = {
-    Battle_StartScreenFade,
-    Battle_RaiseScreenFade,
-    Battle_HoldScreenFade,
+    GUEST_FN(Battle_StartScreenFade),
+    GUEST_FN(Battle_RaiseScreenFade),
+    GUEST_FN(Battle_HoldScreenFade),
 };
 
 /* 0x801D0F38 */
 /* D_801D0F38 */
 StepHandlers3 g_BattleScreenEffectModeStepHandlers = {
-    func_801E6B28,
-    Battle_ScreenFlashWaitAnim,
-    Battle_ScreenFlashCountdown,
+    GUEST_FN(func_801E6B28),
+    GUEST_FN(Battle_ScreenFlashWaitAnim),
+    GUEST_FN(Battle_ScreenFlashCountdown),
 };
 
 /* 0x801D0F44 */
@@ -57,31 +57,31 @@ ModeHandlers8 g_BattlePanelModeHandlers = {
 /* 0x801D0FA0 */
 /* D_801D0FA0 */
 StepHandlers3 g_BattlePartyPanelStepHandlers = {
-    Battle_SlideInPartyPanel,
-    Battle_HoldPartyPanel,
-    Battle_DoNothing,
+    GUEST_FN(Battle_SlideInPartyPanel),
+    GUEST_FN(Battle_HoldPartyPanel),
+    GUEST_FN(Battle_DoNothing),
 };
 
 /* 0x801D0FAC */
 /* D_801D0FAC */
 StepHandlers3 g_BattleMenuRowsPanelStepHandlers = {
-    Battle_DrawMenuPanels,
-    Battle_AnimatePanels,
-    Battle_DoNothing,
+    GUEST_FN(Battle_DrawMenuPanels),
+    GUEST_FN(Battle_AnimatePanels),
+    GUEST_FN(Battle_DoNothing),
 };
 
 /* 0x801D0FB8 */
 StepHandlers3 D_801D0FB8 = {
-    Battle_DoNothing,
-    func_801E949C,
-    Battle_DoNothing,
+    GUEST_FN(Battle_DoNothing),
+    GUEST_FN(func_801E949C),
+    GUEST_FN(Battle_DoNothing),
 };
 
 /* 0x801D0FC4 */
 StepHandlers3 D_801D0FC4 = {
-    Battle_DoNothing_801E9530,
-    Battle_DrawEventPanelMessage,
-    Battle_DoNothing,
+    GUEST_FN(Battle_DoNothing_801E9530),
+    GUEST_FN(Battle_DrawEventPanelMessage),
+    GUEST_FN(Battle_DoNothing),
 };
 
 /* 0x801D0FD0 */
@@ -96,9 +96,9 @@ Callback g_BattleEnemyPanelStepHandlers[4] = {
 /* 0x801D0FE0 */
 /* D_801D0FE0 */
 StepHandlers3 g_BattleMemberPanelStepHandlers = {
-    Battle_SetPanelGauges,
-    Battle_ShowMemberPanel,
-    Battle_MovePanel,
+    GUEST_FN(Battle_SetPanelGauges),
+    GUEST_FN(Battle_ShowMemberPanel),
+    GUEST_FN(Battle_MovePanel),
 };
 
 /* 0x801D0FEC */
@@ -112,9 +112,9 @@ BattlePanelTaskStepHandlers g_BattlePanelTaskForwarders = {
 /* 0x801D0FF8 */
 /* D_801D0FF8 */
 StepHandlers3 g_BattleEventPanelStepHandlers = {
-    Battle_SlideInEventPanel,
-    Battle_DoNothing_801EA76C,
-    Battle_SlideOutEventPanel,
+    GUEST_FN(Battle_SlideInEventPanel),
+    GUEST_FN(Battle_DoNothing_801EA76C),
+    GUEST_FN(Battle_SlideOutEventPanel),
 };
 
 /* 0x801D1004 */

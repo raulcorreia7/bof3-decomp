@@ -2,6 +2,7 @@
 #define COMMON_CALLBACK_H
 
 #include "types.h"
+#include "match/match.h"
 
 /* Callback is the plain void(void) entry used by dispatch tables and engine registrations. */
 typedef void (*Callback)(void);
@@ -12,10 +13,10 @@ ASSERT_PSX_SIZE(ActorModeCallback, 4);
 
 /* Fixed-size callback dispatch tables copied onto the stack by retail handlers. */
 typedef struct StepHandlers3 {
-    Callback steps[3];
+    GuestCallback steps[3];
 } StepHandlers3;
 
-ASSERT_PSX_SIZE(StepHandlers3, 0x0C);
+ASSERT_SIZE(StepHandlers3, 0x0C);
 
 typedef struct StepHandlers4 {
     Callback steps[4];

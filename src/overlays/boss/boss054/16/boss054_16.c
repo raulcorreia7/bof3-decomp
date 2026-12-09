@@ -153,7 +153,7 @@ MATCH static void Boss_StepDropProjectile(void) {
     StepHandlers3 handlers;
 
     handlers = D_800C182C;
-    handlers.steps[SELF(PartyMember)->header.step]();
+    CALL_GUEST(handlers.steps[SELF(PartyMember)->header.step])();
     if (ACTOR_IN_USE(*SELF(PartyMember))) {
         Script_AnimStepLoop();
         Area_AddGridActor();

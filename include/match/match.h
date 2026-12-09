@@ -154,20 +154,26 @@ extern s8 D_801490BA_byte __asm__("D_801490BA");
 extern u8 D_801490BB_byte __asm__("D_801490BB");
 
 /* Parameter list omitted in matching builds so GCC 2.7.2 passes narrow arguments unnarrowed. */
-#define FAKE_OMIT_PROTO(params)                         ()
+#define FAKE_OMIT_PROTO(params)                       ()
 
 /* Block-scope view of a global whose retail callers redeclare it with conflicting signedness. */
-#define FAKE_EXTERN_VIEW_DECL(type, sym, view_tag)      typedef type view_tag
-#define FAKE_EXTERN_VIEW(type, sym, view_tag)           extern type sym
-#define FAKE_VIEW_REF(sym, view_tag)                    sym
+#define FAKE_EXTERN_VIEW_DECL(type, sym, view_tag)    typedef type view_tag
+#define FAKE_EXTERN_VIEW(type, sym, view_tag)         extern type sym
+#define FAKE_VIEW_REF(sym, view_tag)                  sym
 
 /* Call a function with an extra argument in matching builds to pin a register before the call. */
-#define FAKE_CALL_EXTRA_ARG(fn, ret, arg_type, arg)     (((ret (*)(arg_type))(void*)(fn))(arg))
-#define FAKE_CALL_EXTRA_ARG2(fn, ret, t1, a1, t2, a2)   (((ret (*)(t1, t2))(void*)(fn))((a1), (a2)))
+#define FAKE_CALL_EXTRA_ARG(fn, ret, arg_type, arg)   (((ret (*)(arg_type))(void*)(fn))(arg))
+#define FAKE_CALL_EXTRA_ARG2(fn, ret, t1, a1, t2, a2) (((ret (*)(t1, t2))(void*)(fn))((a1), (a2)))
 
 /* Overlapping BSS alias declaration: linker binds the alias symbol to its retail address. */
-#define FAKE_ALIAS_DECL(decl)                           extern decl
-#define SCRATCH_PAD_WORD3                               (*(s32*)&D_1F80000C)
+#define FAKE_ALIAS_DECL(decl)                         extern decl
+#define SCRATCH_PAD_WORD3                             (*(s32*)&D_1F80000C)
+
+/* A handler-table cell: the code address a table holds and the call through it. On the PS1 the cell is the
+ * function pointer itself, so GUEST_FN and CALL_GUEST are the plain name and call. */
+typedef void (*GuestCallback)(void);
+#define GUEST_FN(fn)                                    fn
+#define CALL_GUEST(cell)                                (cell)
 
 /* Native host runtime hooks: compiled out in matching PS1 builds. */
 #define DECOMP_ON_FRAME_BOUNDARY()                      ((void)0)
@@ -850,6 +856,18 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #ifndef DECOMP_AREA_LOAD_REF
 #define DECOMP_AREA_LOAD_REF(id, sym) ((void*)&(sym))
 #endif
+/* Handler-table cells hold the function's 32-bit PS1 code address on hosts too, so every table has its PS1 layout.
+ * The native build defines DECOMP_GUEST_ADDR (the address of a named function) and DECOMP_GUEST_CALLBACK (the
+ * loaded function at an address); a host build without that runtime only compiles the tables. */
+typedef u32 GuestCallback;
+#ifndef DECOMP_GUEST_ADDR
+#define DECOMP_GUEST_ADDR(fn) 0u
+#endif
+#ifndef DECOMP_GUEST_CALLBACK
+#define DECOMP_GUEST_CALLBACK(addr) ((void (*)(void))0)
+#endif
+#define GUEST_FN(fn)     DECOMP_GUEST_ADDR(fn)
+#define CALL_GUEST(cell) DECOMP_GUEST_CALLBACK(cell)
 #ifndef DECOMP_WORLD_MAP_REF
 #define DECOMP_WORLD_MAP_REF(id, sym) (&(sym))
 #endif
