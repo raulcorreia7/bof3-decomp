@@ -1,11 +1,10 @@
 #include "area082_13.h"
 
-Callback D_801F5788[1] ALIGNED(4) = {(Callback)Area_AngelTowerSpinFade};
-u8 D_801F578C[68] ALIGNED(4)      = {0x00, 0x00, 0x00, 0x01, 0x01, 0x00, 0x01, 0xFF, 0x01, 0xFE, 0x02, 0xFD, 0x02, 0xFF,
-                                     0x02, 0x00, 0x02, 0x01, 0x03, 0x03, 0x03, 0x02, 0x04, 0x01, 0x05, 0x01, 0x06, 0x00,
-                                     0x07, 0xFF, 0x08, 0xFF, 0x09, 0x00, 0x0A, 0x01, 0x0A, 0x00, 0x0A, 0x00, 0x0B, 0x00,
-                                     0x0B, 0xFF, 0x0C, 0xFF, 0x0C, 0xFF, 0x0C, 0x00, 0x0C, 0x01, 0x0D, 0x02, 0x0D, 0x02,
-                                     0x0E, 0x01, 0x0F, 0x01, 0x10, 0x00, 0x11, 0x00, 0x12, 0x00, 0x13, 0x00};
+Callback D_801F5788[1] ALIGNED(4)  = {(Callback)Area_AngelTowerSpinFade};
+s8       D_801F578C[68] ALIGNED(4) = {0,  0,  0,  1,  1,  0,  1,  -1, 1,  -2, 2,  -3, 2,  -1, 2,  0,  2,
+                                      1,  3,  3,  3,  2,  4,  1,  5,  1,  6,  0,  7,  -1, 8,  -1, 9,  0,
+                                      10, 1,  10, 0,  10, 0,  11, 0,  11, -1, 12, -1, 12, -1, 12, 0,  12,
+                                      1,  13, 2,  13, 2,  14, 1,  15, 1,  16, 0,  17, 0,  18, 0,  19, 0};
 /* D_801F57D0 */
 Callback g_AreaAngelTowerSkyStepHandlers[16] ALIGNED(4) = {
     (Callback)Area_AngelTowerSkyStart,        (Callback)Area_AngelTowerSkyWaitDim,

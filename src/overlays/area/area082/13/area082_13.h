@@ -19,7 +19,7 @@ extern Vec2S8   D_801F5764[];
 /* D_801F576C */
 extern Callback g_AreaAngelTowerSpinStepHandlers[];
 /* The same ring table's byte base: the spark effect reads its rows as s8 pairs. */
-extern u8       D_801F578C[];
+extern s8       D_801F578C[];
 
 u8 Area_StepSparks(void);
 

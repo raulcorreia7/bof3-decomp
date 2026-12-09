@@ -69,7 +69,6 @@ void Area_TidalCavesInit(void);
 void Area_UpdateTurn(void);
 void Area_WidenActor(void);
 void Area_RequestRestartOnEntryChange(void);
-void Area_ActorZoomOut(void);
 void Area_UpdateHUD(void);
 void Area_SlideScreenLeft(void);
 void Area_SlideScreenX(void);
