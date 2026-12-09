@@ -276,65 +276,49 @@ MenuPortraitSprite g_ShopPortraitAtlas[12] = {
     {80, 48, 208, 1},  {0, 0, 16, 2},    {120, 48, 224, 1}, {120, 0, 176, 2},  {0, 48, 224, 2},  {160, 48, 240, 1},
 };
 
-static struct {
-    u8 D_801E603C;
-    u8 pad_01[3];
-    u8 D_801E6040;
-    u8 pad_05[3];
-    s8 stock_index;
-    u8 pad_09[3];
-    u8 item_category;
-    u8 pad_0D[3];
-    u8 item_id;
-    u8 pad_11[3];
-    u8 item_count;
-    u8 pad_15[3];
-    u8 D_801E6054;
-    u8 pad_19[3];
-    u8 D_801E6058;
-    u8 pad_1D[3];
-    s32 item_count_max;
-    s32 item_price;
-    u16 price_percent;
-    u16 unk_2A[3];
-    u8 D_801E606C;
-    u8 unk_31[7];
-    u8 g_SaveSlotFirst;
-    u8 pad_39[3];
-    u8 g_SaveSlotCount;
-    u8 pad_3D[3];
-    u8 D_801E607C;
-    u8 pad_41[3];
-    u8 D_801E6080;
-    u8 unk_45[7];
-    u8 D_801E6088;
-    u8 pad_4D[3];
-    u8 D_801E608C;
-    u8 unk_51[7];
-    u8 D_801E6094;
-    u8 pad_59[3];
-} PACKED sShopState = { 0 };
+u8         D_801E603C ALIGNED(4)         = 0;
+u8         D_801E6040 ALIGNED(4)         = 0;
+/* D_801E6044 */
+s8         g_ShopStockIndex ALIGNED(4)   = 0;
+/* D_801E6048 */
+u8         g_ShopItemCategory ALIGNED(4) = 0;
+/* D_801E604C */
+u8         g_ShopItemId ALIGNED(4)       = 0;
+/* D_801E6050 */
+u8         g_ShopItemCount ALIGNED(4)    = 0;
+u8         D_801E6054 ALIGNED(4)         = 0;
+u8         D_801E6058 ALIGNED(4)         = 0;
+/* D_801E605C */
+s32        g_ShopItemCountMax            = 0;
+/* D_801E6060 */
+s32        g_ShopItemPrice               = 0;
+/* D_801E6064 */
+u16        g_ShopPricePercent ALIGNED(4) = 0;
+static u32 s_ShopPad0                    = 0;
+u8         D_801E606C ALIGNED(4)         = 0;
+static u32 s_ShopPad1                    = 0;
+/* D_801E6074 */
+u8         g_SaveSlotFirst ALIGNED(4)    = 0;
+/* D_801E6078 */
+u8         g_SaveSlotCount ALIGNED(4)    = 0;
+u8         D_801E607C ALIGNED(4)         = 0;
+u8         D_801E6080 ALIGNED(4)         = 0;
+static u32 s_ShopPad2                    = 0;
+u8         D_801E6088 ALIGNED(4)         = 0;
+u8         D_801E608C ALIGNED(4)         = 0;
+static u32 s_ShopPad3                    = 0;
+u8         D_801E6094 ALIGNED(4)         = 0;
 
 /* D_801E6098 */
-SaveSlotRow g_SaveSlots[3] = { 0 };
+SaveSlotRow g_SaveSlots[3] = {0};
 
-static struct {
-    u8 D_801E60EC;
-    u8 pad_01[3];
-    u8 D_801E60F0;
-    u8 pad_05[3];
-    u8 D_801E60F4;
-    u8 pad_09[3];
-    u8 D_801E60F8;
-    u8 pad_0D[3];
-    u8 D_801E60FC;
-    u8 pad_11[3];
-    s16 D_801E6100[4];
-    u8 D_801E6108;
-    u8 pad_1D[3];
-    u8 D_801E610C;
-    u8 pad_21[3];
-    u8 D_801E6110;
-    u8 pad_25[3];
-    u32 D_801E6114[12];
-} PACKED sShopTail = { 0 };
+u8  D_801E60EC ALIGNED(4) = 0;
+u8  D_801E60F0 ALIGNED(4) = 0;
+u8  D_801E60F4 ALIGNED(4) = 0;
+u8  D_801E60F8 ALIGNED(4) = 0;
+u8  D_801E60FC ALIGNED(4) = 0;
+s16 D_801E6100[4]         = {0};
+u8  D_801E6108 ALIGNED(4) = 0;
+u8  D_801E610C ALIGNED(4) = 0;
+u8  D_801E6110 ALIGNED(4) = 0;
+u32 D_801E6114[12]        = {0};

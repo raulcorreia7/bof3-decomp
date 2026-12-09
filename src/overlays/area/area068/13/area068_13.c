@@ -884,4 +884,17 @@ Callback D_801F4DE4[2] = {func_801F3C70, func_801F3CB0};
 
 s8 D_801F4DEC[16] = {-2, 0, 2, 0, -2, 0, 2, 0, -2, 0, 2, 0, -2, 0, 2, 0};
 
-u8 D_801F4DFC[28] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+/* D_801F4DFC */
+u8 g_WellLowerTimer    ALIGNED(4) = 0;
+/* D_801F4E00 */
+u8 g_WellRaiseTimer    ALIGNED(4) = 0;
+/* D_801F4E04 */
+u16 g_WellPressCount   ALIGNED(4) = 0;
+/* D_801F4E08 */
+u16 g_WellLowerCount   ALIGNED(4) = 0;
+/* D_801F4E0C */
+u8 g_WellIdleFrames    ALIGNED(4) = 0;
+/* D_801F4E10 */
+u8 g_WellSwishStep     ALIGNED(4) = 0;
+/* D_801F4E14 */
+u16 g_WellSwishButtons ALIGNED(4) = 0;
