@@ -24,6 +24,9 @@ if _TOOLS not in sys.path:
 
 from bof3.core.paths import ROOT
 from bof3.link.symbols import Entry, load
+from bof3.resolve.layout import read_splat
+from bof3.resolve.registry import load_target_manifests
+from build.emit_images import layout_rows
 from build.native import SLUS_SDK_DATA_RANGE, is_fixed_arena_addr
 
 #: Gated images and their owned contiguous (section_name, lo, hi, forced_common_align_or_None) spans.
@@ -37,6 +40,12 @@ GATED_SECTIONS: dict[str, tuple[tuple[str, int, int, int | None], ...]] = {
         ("data_bss", 0x801C7AC0, 0x801CD958, None),
     ),
 }
+
+#: Overlay target prefixes gated for zero missing sizes and zero overlapping non-alias own-range rows.
+GATED_OVERLAY_PREFIXES: tuple[str, ...] = (
+    "emi/battle/",
+    "emi/etc/",
+)
 
 #: Own-range bounds per gated image (for checking missing ``size`` on non-BSS data rows too).
 IMAGE_OWN_RANGES: dict[str, tuple[int, int]] = {
@@ -82,9 +91,13 @@ def _is_sdk_span(image: str, addr: int) -> bool:
     )
 
 
-def check_image(image: str, rows: list[Entry]) -> tuple[list[GapFinding], int]:
+def check_image(
+    image: str,
+    rows: list[Entry],
+    own_range: tuple[int, int] | None = None,
+) -> tuple[list[GapFinding], int]:
     """Check one gated image; returns ``(findings, checked_row_count)``."""
-    own_lo, own_hi = IMAGE_OWN_RANGES[image]
+    own_lo, own_hi = own_range if own_range is not None else IMAGE_OWN_RANGES[image]
     findings: list[GapFinding] = []
 
     own_data = [
@@ -103,37 +116,81 @@ def check_image(image: str, rows: list[Entry]) -> tuple[list[GapFinding], int]:
                 GapFinding(image, "own_data", "nosize", 0, e.addr, e.addr, e.name, "")
             )
 
-    checked = 0
-    for sec_name, lo, hi, forced_align in GATED_SECTIONS[image]:
-        sec_rows = [e for e in own_data if lo <= e.addr < hi]
-        checked += len(sec_rows)
-        for a, b in zip(sec_rows, sec_rows[1:], strict=False):
-            a_end = a.addr + (a.size or 0)
-            diff = b.addr - a_end
-            if diff < 0:
-                findings.append(
-                    GapFinding(
-                        image, sec_name, "overlap", -diff, b.addr, a_end, a.name, b.name
-                    )
-                )
-            elif diff > 0:
-                align = _row_alignment(b, forced_align)
-                is_align_pad = (b.addr % align == 0) and (diff < align)
-                if not is_align_pad:
+    if image in GATED_SECTIONS:
+        checked = 0
+        for sec_name, lo, hi, forced_align in GATED_SECTIONS[image]:
+            sec_rows = [e for e in own_data if lo <= e.addr < hi]
+            checked += len(sec_rows)
+            for a, b in zip(sec_rows, sec_rows[1:], strict=False):
+                a_end = a.addr + (a.size or 0)
+                diff = b.addr - a_end
+                if diff < 0:
                     findings.append(
                         GapFinding(
-                            image, sec_name, "gap", diff, a_end, b.addr, a.name, b.name
+                            image,
+                            sec_name,
+                            "overlap",
+                            -diff,
+                            b.addr,
+                            a_end,
+                            a.name,
+                            b.name,
                         )
                     )
-    return findings, checked
+                elif diff > 0:
+                    align = _row_alignment(b, forced_align)
+                    is_align_pad = (b.addr % align == 0) and (diff < align)
+                    if not is_align_pad:
+                        findings.append(
+                            GapFinding(
+                                image,
+                                sec_name,
+                                "gap",
+                                diff,
+                                a_end,
+                                b.addr,
+                                a.name,
+                                b.name,
+                            )
+                        )
+        return findings, checked
+
+    # Overlay image: C-compiled .rodata/.data verified by retail SHA1; enforce zero missing sizes & zero overlaps.
+    for a, b in zip(own_data, own_data[1:], strict=False):
+        a_end = a.addr + (a.size or 0)
+        if a_end > b.addr:
+            findings.append(
+                GapFinding(
+                    image,
+                    "own_data",
+                    "overlap",
+                    a_end - b.addr,
+                    b.addr,
+                    a_end,
+                    a.name,
+                    b.name,
+                )
+            )
+    return findings, len(own_data)
 
 
 def check_all(root: Path) -> tuple[list[GapFinding], dict[str, int]]:
     tables = load(root)
+    manifests = load_target_manifests(root)
     all_findings: list[GapFinding] = []
     counts: dict[str, int] = {}
     for image in GATED_SECTIONS:
         findings, checked = check_image(image, tables.get(image, []))
+        all_findings.extend(findings)
+        counts[image] = checked
+    for image in sorted(manifests):
+        if image in GATED_SECTIONS:
+            continue
+        if not image.startswith(GATED_OVERLAY_PREFIXES):
+            continue
+        srows = layout_rows(read_splat(root / manifests[image].splat)[1])
+        own_range = (srows[0][0], srows[-1][0])
+        findings, checked = check_image(image, tables.get(image, []), own_range)
         all_findings.extend(findings)
         counts[image] = checked
     return all_findings, counts
@@ -173,12 +230,14 @@ def main() -> int:
         n_ns = sum(1 for f in findings if f.kind == "nosize")
         print(
             f"layout-ownership: {n_gaps} unowned gap(s), {n_ov} overlap(s), {n_ns} missing-size row(s) "
-            f"across {', '.join(GATED_SECTIONS)}",
+            f"across {len(counts)} image(s)",
             file=sys.stderr,
         )
         return 1
-    summary = ", ".join(f"{img} ({n} rows)" for img, n in counts.items())
-    print(f"layout-ownership: 0 unowned gaps, 0 overlaps across {summary}")
+    total_rows = sum(counts.values())
+    print(
+        f"layout-ownership: 0 unowned gaps, 0 overlaps, 0 missing-size across {len(counts)} image(s) ({total_rows} rows)"
+    )
     return 0
 
 
