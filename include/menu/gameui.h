@@ -51,7 +51,8 @@ typedef struct MessageState {
     MenuState window;          /* 0x1C - aliases g_UIMessageWindow */
     u8        pad_2C[2];       /* 0x2C */
     u8        panel_placement; /* 0x2E - aliases g_UIPanelPlacement */
-    u8        pad_2F;          /* 0x2F */
+    u8        choice_row_y[8]; /* 0x2F - aliases D_801490CF (choice panel row Y coordinates) */
+    u8        pad_37;          /* 0x37 */
 } MessageState;
 
 ASSERT_OFFSET(MessageState, state, 0x00);
@@ -72,7 +73,8 @@ ASSERT_OFFSET(MessageState, dx, 0x1A);
 ASSERT_OFFSET(MessageState, dy, 0x1B);
 ASSERT_OFFSET(MessageState, window, 0x1C);
 ASSERT_OFFSET(MessageState, panel_placement, 0x2E);
-ASSERT_SIZE(MessageState, 0x30);
+ASSERT_OFFSET(MessageState, choice_row_y, 0x2F);
+ASSERT_SIZE(MessageState, 0x38);
 
 typedef struct AreaDrawState {
     u8 actor_count;

@@ -68,7 +68,7 @@ MATCH void UI_MessageDrawScript(void) {
                     p++;
                     saved = p;
                     count = 33;
-                    p     = (u8*)&D_801490D7 + (*p << 5);
+                    p     = ((u8*)&g_TextVariables[0][0] - 1) + (*p << 5);
                     break;
                 case STRING_GOTO:
                     flags |= 1;

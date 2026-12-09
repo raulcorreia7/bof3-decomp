@@ -36,6 +36,7 @@ MACRO_RE = re.compile(r"^[ \t]*#[ \t]*define[ \t]+([A-Za-z_]\w*)([ \t]+)(.+)$", 
 ADDR_NAME_RE = re.compile(r"^(?:[A-Z0-9]+_)?D_([0-9A-F]{8})(?:_\w+)?$")
 IDENT_RE = re.compile(r"\b[A-Za-z_]\w*\b")
 PTR_CAST_RE = re.compile(r"^\([A-Za-z_][\w\s]*(?:\(\s*\*\s*\)\s*\[[^\]]*\]|\*)\)")
+PAD_MEMBER_RE = re.compile(r"(?:\.|->)pad_\w+")
 
 
 class AliasSpec(NamedTuple):
@@ -241,6 +242,28 @@ def check_no_standalone_arena_globals(root: Path) -> list[str]:
     return errors
 
 
+def check_no_pad_alias_macros(root: Path) -> list[str]:
+    """Fail if any #define in include/ aliases a struct pad_* member (e.g. &obj.pad_2F)."""
+    errors: list[str] = []
+    inc = root / "include"
+    if not inc.is_dir():
+        return errors
+    for path in sorted(inc.rglob("*.h")):
+        text = path.read_text(encoding="utf-8", errors="replace")
+        for lineno, line in enumerate(text.splitlines(), 1):
+            m = MACRO_RE.match(line)
+            if not m:
+                continue
+            name, body = m[1], re.sub(r"/\*.*?\*/", "", m[3])
+            if pm := PAD_MEMBER_RE.search(body):
+                rel = path.relative_to(root).as_posix()
+                errors.append(
+                    f"{rel}:{lineno}: macro {name} references padding field '{pm[0]}' "
+                    "(recover a properly sized typed field instead of aliasing pad_*)"
+                )
+    return errors
+
+
 def main() -> int:
     match_h_path = ROOT / "include" / "match" / "match.h"
     if not match_h_path.is_file():
@@ -251,6 +274,7 @@ def main() -> int:
     aliases = parse_aliases(match_h, addr_of)
     errors = check_aliases(ROOT, aliases) if aliases else []
     errors.extend(check_no_standalone_arena_globals(ROOT))
+    errors.extend(check_no_pad_alias_macros(ROOT))
     if errors:
         for err in errors:
             print(f"alias-offsets: {err}", file=sys.stderr)
@@ -260,8 +284,8 @@ def main() -> int:
         )
         return 1
     print(
-        f"alias-offsets: all {len(aliases)} interior aliases match retail offsets "
-        "and 0 fixed-arena standalone globals"
+        f"alias-offsets: all {len(aliases)} interior aliases match retail offsets, "
+        "0 fixed-arena standalone globals, 0 pad_* alias macros"
     )
     return 0
 

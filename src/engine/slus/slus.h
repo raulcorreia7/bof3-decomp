@@ -455,7 +455,6 @@ FAKE_ALIAS_DECL(s16 D_801490C8); /* cue counter; reads sign at the < 9 test and 
 FAKE_ALIAS_DECL(s16 D_801490CA);
 /* D_801490CE */
 FAKE_ALIAS_DECL(u8 g_UIPanelPlacement);
-FAKE_ALIAS_DECL(s32 D_801490D7);
 extern s32                         D_801492FC;
 extern s32                         D_80149300;
 extern s32                         D_80149304;

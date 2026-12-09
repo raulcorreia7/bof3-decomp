@@ -112,7 +112,7 @@ MATCH void UI_MessageRunScript(void) {
                 CHAN_RETURN(chan)                   = next7;
                 block                               = *g_UIMessageState.cursor;
                 chan[MS_DELTA(flags, return_count)] = 0x21;
-                CHAN_CURSOR(chan)                   = (u8*)&D_801490D7 + (block << 5);
+                CHAN_CURSOR(chan)                   = ((u8*)&g_TextVariables[0][0] - 1) + (block << 5);
                 break;
             case STRING_GOTO:
                 CHAN_FLAGS(chan) |= FRONTEND_FLAG_TIMER_ACTIVE;

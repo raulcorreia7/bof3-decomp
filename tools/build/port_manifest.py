@@ -83,7 +83,7 @@ _GROWN_GLOBAL_SPECS: dict[str, tuple[str, int, str]] = {
     "g_AreaGridActors": ("sptr[40]", 40 * 4, "exe/slus_004_22"),
     "g_UIPanelTasks": ("MenuPanelTask[22]", 0x318, "exe/slus_004_22"),
     "g_UIPanelCurrent": ("MenuPanelTask*", 4, "exe/slus_004_22"),
-    "g_UIMessageState": ("MessageState", 0x30, "exe/slus_004_22"),
+    "g_UIMessageState": ("MessageState", 0x38, "exe/slus_004_22"),
     "g_AreaMap": ("AreaMap", 0x0C, "exe/slus_004_22"),
     "g_AreaCellDrawHandlers": ("CellDrawCallback[77]", 77 * 4, "exe/slus_004_22"),
     "g_BundleOpcodes": ("BundleOpcodeCallback[7]", 7 * 4, "exe/slus_004_22"),
@@ -399,7 +399,8 @@ _MESSAGE_STATE_OFFSETS: dict[int, str] = {
     0x28: "window.cue_counter",
     0x2A: "window.cue_timer",
     0x2E: "panel_placement",
-    0x2F: "pad_2F",
+    0x2F: "choice_row_y[0]",
+    0x37: "pad_37",
 }
 
 _SCRATCH_PAD_OFFSETS: dict[int, str] = {
@@ -747,14 +748,20 @@ def _resolve_grown_addr(addr: int) -> tuple[str, str, int | None] | None:
                 None,
             )
         return "g_UIPanelTasks", f"((u8*)&g_UIPanelTasks[{idx}])[{sub}]", None
-    # g_UIMessageState (0x801490A0..0x801490D0)
-    if 0x801490A0 <= addr < 0x801490D0:
+    # g_UIMessageState (0x801490A0..0x801490D8)
+    if 0x801490A0 <= addr < 0x801490D8:
         sub = addr - 0x801490A0
         member = _MESSAGE_STATE_OFFSETS.get(sub)
         if member is not None:
             return "g_UIMessageState", f"g_UIMessageState.{member}", None
         if 0x2C <= sub < 0x2E:
             return "g_UIMessageState", f"g_UIMessageState.pad_2C[{sub - 0x2C}]", None
+        if 0x2F <= sub < 0x37:
+            return (
+                "g_UIMessageState",
+                f"g_UIMessageState.choice_row_y[{sub - 0x2F}]",
+                None,
+            )
     # g_AreaDrawActors[30] (0x80148214..0x8014828C)
     if 0x80148214 <= addr < 0x8014828C and (addr - 0x80148214) % 4 == 0:
         idx = (addr - 0x80148214) // 4
