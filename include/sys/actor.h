@@ -137,8 +137,8 @@ typedef enum ActorOptionFlags {
 
 /* The word at +0x54: the range table pointer, or the same word copied as an integer. */
 typedef union ActorRange {
-    s8* table;
-    u32 raw;
+    s8*  table;
+    uptr raw;
 } ActorRange;
 
 ASSERT_SIZE(ActorRange, 0x04);

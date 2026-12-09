@@ -121,8 +121,8 @@ ASSERT_SIZE(FishingCastStep, 0x08);
 /* The item pointer at 0x50 and the message text pointer at 0x54 are stored as
  * words and dereferenced as bytes. */
 typedef union FishingItemPointer {
-    u8* pointer;
-    s32 raw;
+    u8*  pointer;
+    sptr raw;
 } FishingItemPointer;
 
 ASSERT_SIZE(FishingItemPointer, 0x4);

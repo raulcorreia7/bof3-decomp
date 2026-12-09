@@ -138,7 +138,7 @@ typedef union BattleEffectTarget {
     struct EnemyBattler* enemy;
     struct BattleEffect* effect;
     u8*                  bytes;
-    u32                  address;
+    uptr                 address;
 } BattleEffectTarget;
 
 ASSERT_SIZE(BattleEffectTarget, 0x4);
