@@ -165,11 +165,11 @@ MATCH void func_801F2DE0(void) {
 
             /* This draw buffer's packet of the pair. */
             prim                      = (POLY_FT4*)(g_GfxBufferIndex * sizeof(POLY_FT4) + (uptr)cells);
-            *(s32*)&prim->x0          = *(s32*)D_1F800034;
+            LOW(prim->x0)             = LOW(D_1F800034[0]);
             g_ScratchPadVectors[1].vx = (ux = g_ScratchPadVectors[0].vx) + 0x80;
             D_1F80001C.vy = uy = g_ScratchPadVectors[0].vy;
             corner             = D_1F800010;
-            D_1F80001C.vz      = -(((*(s32*)corner << 16) >> 24) * 16);
+            D_1F80001C.vz      = -(((LOW(corner[0]) << 16) >> 24) * 16);
             setVector(&g_ScratchPadVectors[2], ux, uy + 0x80, -(corner[2] * 16));
             /* The far corner reads the first corner's x again. */
             ux = g_ScratchPadVectors[0].vx;
