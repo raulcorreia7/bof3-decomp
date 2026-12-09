@@ -182,9 +182,9 @@ ASSERT_OFFSET(BattleEventSlot, text_style, 0x0A);
 ASSERT_SIZE(BattleEventSlot, 0xC);
 
 /* FAKE: g_Battle.ui_mode as a global of its own; the sites that use it match only with a separate symbol. */
-extern volatile u8                  g_BattleUIState;
+FAKE_ALIAS_DECL(volatile u8 g_BattleUIState);
 /* Main-executable battle-selection cell consumed by the countdown arm. */
-extern u8                           g_BattleActionType_nv;
+FAKE_ALIAS_DECL(u8 g_BattleActionType_nv);
 extern u8                           D_801463B8[];
 extern volatile BattleSelectionType D_801CA71C[];
 /* D_801EB0B0 */

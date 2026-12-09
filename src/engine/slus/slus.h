@@ -454,19 +454,19 @@ extern u16         g_SndVoiceTargetPan[];
 /* D_80149070 */
 extern u16         g_SndVoicePanPosition[];
 /* D_801490A3 */
-extern u8          g_UIMessageChoiceStep;
+FAKE_ALIAS_DECL(u8 g_UIMessageChoiceStep);
 /* D_801490AC */
-extern u8*         g_UIMessageScript;
+FAKE_ALIAS_DECL(u8* g_UIMessageScript);
 
-extern u8                          D_801490B8[]; /* base form: UI_TextDrawGlyph takes its address and reads [0] */
-extern s8                          D_801490BA[];
-extern u8                          D_801490BB[];
+extern u8 D_801490B8[]; /* base form: UI_TextDrawGlyph takes its address and reads [0] */
+extern s8 D_801490BA[];
+extern u8 D_801490BB[];
 /* D_801490BC */
-extern MenuState                   g_UIMessageWindow;
-extern s16                         D_801490C8; /* cue counter; reads sign at the < 9 test and zero-extends elsewhere */
-extern s16                         D_801490CA;
+FAKE_ALIAS_DECL(MenuState g_UIMessageWindow);
+extern s16 D_801490C8; /* cue counter; reads sign at the < 9 test and zero-extends elsewhere */
+extern s16 D_801490CA;
 /* D_801490CE */
-extern u8                          g_UIPanelPlacement;
+FAKE_ALIAS_DECL(u8 g_UIPanelPlacement);
 extern s32                         D_801490D7;
 extern s32                         D_801492FC;
 extern s32                         D_80149300;

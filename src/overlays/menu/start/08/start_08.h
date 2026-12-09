@@ -94,7 +94,7 @@ ASSERT_OFFSET(NewGameStart, items, 0x38);
 ASSERT_OFFSET(NewGameStart, vitals, 0x48);
 ASSERT_OFFSET(NewGameStart, unk_58, 0x58);
 ASSERT_SIZE(NewGameStart, 0x5C);
-extern u8 g_PartyStage[];
+FAKE_ALIAS_DECL(u8 g_PartyStage[]);
 extern u8 g_CharSlotView[];
 extern u8 D_80181B17;
 extern u8 D_80181B18;

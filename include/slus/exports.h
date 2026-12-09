@@ -65,29 +65,29 @@ ASSERT_SIZE(AreaCellPacketList, 0x8);
 /* D_80142CC0 as lists: six per grid row. */
 extern AreaCellPacketList g_AreaCellPacketLists[][6];
 /* D_80143B92 */
-extern u16                g_GameEntrySubstate;
+FAKE_ALIAS_DECL(u16 g_GameEntrySubstate);
 /* D_80143C10 */
-extern volatile u16       g_UITitleState;
+FAKE_ALIAS_DECL(volatile u16 g_UITitleState);
 /* D_80143C20 */
-extern u16                g_UITitleTimer;
+extern u16          g_UITitleTimer;
 /* D_80143C22 */
-extern volatile u16       g_UITitleBannerScroll;
+extern volatile u16 g_UITitleBannerScroll;
 /* D_80143C24 */
-extern volatile u16       g_UITitleBannerAlpha;
+extern volatile u16 g_UITitleBannerAlpha;
 /* D_80143C26 */
-extern volatile u16       g_UITitlePrimaryAlpha;
+FAKE_ALIAS_DECL(volatile u16 g_UITitlePrimaryAlpha);
 /* D_80143C28 */
-extern volatile u16       g_UITitleSecondaryAlpha;
+FAKE_ALIAS_DECL(volatile u16 g_UITitleSecondaryAlpha);
 /* D_80143C31 */
-extern volatile u8        g_UITitleFadePhase;
+FAKE_ALIAS_DECL(volatile u8 g_UITitleFadePhase);
 /* D_80143C32 */
-extern volatile u8        g_UITitleChoicePhase;
+FAKE_ALIAS_DECL(volatile u8 g_UITitleChoicePhase);
 /* D_80143C33 */
-extern u8                 g_UITitleInputGate;
+FAKE_ALIAS_DECL(u8 g_UITitleInputGate);
 /* D_80143D40 */
-extern Thread*            g_SysCurrentThread;
+extern Thread* g_SysCurrentThread;
 /* D_80143D44 */
-extern u8                 g_GfxBufferIndex;
+extern u8      g_GfxBufferIndex;
 
 /* The double-buffered display record: the display and draw environments and the eight ordering-table heads, 0x90 bytes per buffer. */
 typedef struct GfxFrame {
@@ -149,31 +149,31 @@ extern struct AreaActorDef* g_SceneActorDefs;
 #define PALETTE_MAP_COLUMNS 16
 /* The palette cell map: which palette cells are in use. */
 /* D_80145D54 */
-extern u8             g_PaletteCells[PALETTE_MAP_ROWS][PALETTE_MAP_COLUMNS];
+extern u8  g_PaletteCells[PALETTE_MAP_ROWS][PALETTE_MAP_COLUMNS];
 /* D_80145E14 */
-extern s32            g_SysCardSoftwareIoEvent;
+extern s32 g_SysCardSoftwareIoEvent;
 /* D_80145E18 */
-extern s32            g_SysCardSoftwareTimeoutEvent;
+extern s32 g_SysCardSoftwareTimeoutEvent;
 /* D_80145E1C */
-extern s32            g_SysCardSoftwareNewEvent;
+extern s32 g_SysCardSoftwareNewEvent;
 /* D_80145E20 */
-extern s32            g_SysCardSoftwareErrorEvent;
+extern s32 g_SysCardSoftwareErrorEvent;
 /* D_80145E24 */
-extern s32            g_SysCardHardwareIoEvent;
+extern s32 g_SysCardHardwareIoEvent;
 /* D_80145E28 */
-extern s32            g_SysCardHardwareTimeoutEvent;
+extern s32 g_SysCardHardwareTimeoutEvent;
 /* D_80145E2C */
-extern s32            g_SysCardHardwareErrorEvent;
+extern s32 g_SysCardHardwareErrorEvent;
 /* D_80145E5C */
-extern u8             g_FairyVillagePendingQueueCount;
+extern u8  g_FairyVillagePendingQueueCount;
 /* D_80145E5D */
-extern u8             g_FairyVillageUpdateCount;
-extern u8             D_80145E94[];
+extern u8  g_FairyVillageUpdateCount;
+extern u8  D_80145E94[];
 /* 0x80146xxx-0x80149xxx: UI buffers, area queries and shared tables. */
-extern u16            D_8014625C;
-extern u8             D_8014626D;
+extern u16 D_8014625C;
+extern u8  D_8014626D;
 /* FAKE: g_Battle.choose_ending_hook as a global of its own; the sites that use it match only with a separate symbol. */
-extern Callback       g_BattleChooseEndingHook;
+FAKE_ALIAS_DECL(Callback g_BattleChooseEndingHook);
 extern EncounterEnemy D_801463DC[];
 extern volatile u8    D_80146880;
 extern volatile u8    D_80146881;
@@ -197,33 +197,33 @@ extern u8             D_8014857C;
 extern u8             D_8014857D;
 extern s16            D_80148580;
 /* D_8014859F */
-extern u8             g_BattleListCursor;
+FAKE_ALIAS_DECL(u8 g_BattleListCursor);
 /* D_801485BB */
-extern volatile u8    g_BattlePanelMode;
+FAKE_ALIAS_DECL(volatile u8 g_BattlePanelMode);
 /* D_801485C2 */
-extern u8             g_BattleEquipSlot;
+FAKE_ALIAS_DECL(u8 g_BattleEquipSlot);
 /* D_801485C8 */
-extern s16            g_BattleTargetCursorCol;
-extern volatile u8    D_801485DC;
-extern volatile u16   D_801485E0;
-extern volatile u16   D_801485E2;
-extern volatile u8    D_8014862E;
+extern s16          g_BattleTargetCursorCol;
+extern volatile u8  D_801485DC;
+extern volatile u16 D_801485E0;
+extern volatile u16 D_801485E2;
+extern volatile u8  D_8014862E;
 /* D_8014864C */
-extern u8             g_UIPanelMode;
+extern u8           g_UIPanelMode;
 /* D_80148650 */
-extern MenuPhase      g_MenuStep;
+extern MenuPhase    g_MenuStep;
 /* FAKE: retail reads the three bytes as separate symbols; where the shared base
  * of g_MenuStep changes the code, the shop and start overlays keep these. */
-extern u8             D_80148650;
-extern u8             D_80148651;
-extern u8             D_80148652;
-extern u8             D_8014866C[];
+extern u8           D_80148650;
+extern u8           D_80148651;
+extern u8           D_80148652;
+extern u8           D_8014866C[];
 #define SND_SEQ_STATE_SIZE (2 * 4 * SS_SEQ_TABSIZ)
-extern u8  D_80148A50[SND_SEQ_STATE_SIZE];
+extern u8 D_80148A50[SND_SEQ_STATE_SIZE];
 /* D_80148FC0 */
-extern s8  g_SelectionEffectVoices[SND_SLOT_COUNT];
+extern s8 g_SelectionEffectVoices[SND_SLOT_COUNT];
 /* D_801490A1 */
-extern u8  g_UIMessageStep;
+FAKE_ALIAS_DECL(u8 g_UIMessageStep);
 /* D_801490D8 */
 extern u8  g_TextVariables[16][0x20];
 extern u8  D_801490E4[];

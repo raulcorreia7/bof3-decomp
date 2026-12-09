@@ -567,18 +567,18 @@ extern volatile BattlePlayerDamageStatus D_80145FB4[];
 /* Selection row table: player rows for slots 0-2, indexed by battler slot. */
 extern BattleSelectionPlayer             D_80145FB8[];
 /* FAKE: g_Battle.ui_step as a global of its own; the sites that use it match only with a separate symbol. */
-extern volatile u8                       g_BattleUIStep;
+FAKE_ALIAS_DECL(volatile u8 g_BattleUIStep);
 
-extern BattleSelectionState      D_801462F0_state;
+extern BattleSelectionState D_801462F0_state;
 /* FAKE: g_Battle.active_battler as a global of its own; the sites that use it match only with a separate symbol. */
-extern volatile u8               g_BattleActiveBattler;
+FAKE_ALIAS_DECL(volatile u8 g_BattleActiveBattler);
 /* Per-access views of a symbol at the same address, named by an `alias = true` row in config/symbols/<image>.toml (this image's
  * table or battle/battle/03's). Units that need retail's separate %hi/%lo pair for one cell use them; a cast of the
  * canonical symbol merges the pair and changes the bytes. */
-extern u8                        g_BattleActiveBattler_nv;
+FAKE_ALIAS_DECL(u8 g_BattleActiveBattler_nv);
 /* FAKE: g_Battle.target as a global of its own; the sites that use it match only with a separate symbol. */
-extern volatile u8               g_BattleTarget;
-extern u8                        g_BattleTarget_nv;
+FAKE_ALIAS_DECL(volatile u8 g_BattleTarget);
+FAKE_ALIAS_DECL(u8 g_BattleTarget_nv);
 extern u16                       D_801463B4;
 /* D_801463D8 */
 /* D_80148570: g_UIPanelTasks[16] under its own symbol, in the item mode or the ability mode. */
@@ -1063,7 +1063,7 @@ void func_801EFD30(void);
 /* func_801AF930 */
 void UI_ListDrawAbilityRow(s32 x, s32 y, u8 shade, u8 element, u8* name, u8 cost, u8 flags);
 
-extern u8 g_BattleUIStep_nv;
+FAKE_ALIAS_DECL(u8 g_BattleUIStep_nv);
 
 /* Store half the calculated damage and queue its animation. */
 static inline void Battle_ApplyHalfDamageAnim(s32 anim) {

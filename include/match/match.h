@@ -289,6 +289,64 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #define g_AreaGridColCursor                           (g_AreaMap.grid_column)
 #define g_AreaGridRowCursor                           (g_AreaMap.grid_row)
 
+/* Alias rows of config/symbols that name a field of their owner (`field`). */
+/* g_Battle */
+#define g_BattleActionId                              (g_Battle.action_id)
+#define g_BattleActionType_nv                         (g_Battle.action_type)
+#define g_BattleActiveBattler                         (g_Battle.active_battler)
+#define g_BattleActiveBattler_nv                      (g_Battle.active_battler)
+#define g_BattleBossFlags                             (g_Battle.boss_flags)
+#define g_BattleChooseEndingHook                      (g_Battle.choose_ending_hook)
+#define g_BattleLivingPartyCount                      (g_Battle.living_party_count)
+#define g_BattlePartyCount                            (g_Battle.party_count)
+#define g_BattleResult                                (g_Battle.outcome.result)
+#define g_BattleSelectedActor                         (g_Battle.selected_actor)
+#define g_BattleSelection                             (g_Battle.selection)
+#define g_BattleTarget                                (g_Battle.target)
+#define g_BattleTarget_nv                             (g_Battle.target)
+#define g_BattleUIState                               (g_Battle.ui_mode)
+#define g_BattleUIStep                                (g_Battle.ui_step)
+#define g_BattleUIStep_nv                             (g_Battle.ui_step)
+
+/* g_Game */
+#define g_BattlePartyOrder                            (g_Game.battle_order)
+
+/* g_ScratchPad */
+#define D_1F800034_S16                                (g_ScratchPad.screen[0])
+#define D_1F800036_S16                                (g_ScratchPad.screen[1])
+#define g_PartyStage                                  (g_ScratchPad.cells.bytes)
+
+/* g_SysThreads */
+#define g_GameEntrySubstate                           (g_SysThreads[0].tail.game_entry.substate)
+#define g_GameMode                                    (g_SysThreads[0].tail.game_entry.state)
+#define g_GameRequest                                 (g_SysThreads[0].tail.game_entry.request)
+#define g_UIModeLocal                                 (g_SysThreads[2].tail.screen_effect.mode)
+#define g_UITitleChoicePhase                          (g_SysThreads[1].tail.title_screen.popup.bytes.choice_phase)
+#define g_UITitleFadePhase                            (g_SysThreads[1].tail.title_screen.popup.bytes.fade_phase)
+#define g_UITitleInputGate                            (g_SysThreads[1].tail.title_screen.popup.bytes.input_gate)
+#define g_UITitlePrimaryAlpha                         (g_SysThreads[1].tail.title_screen.primary_alpha)
+#define g_UITitleSecondaryAlpha                       (g_SysThreads[1].tail.title_screen.secondary_alpha)
+#define g_UITitleState                                (g_SysThreads[1].tail.title_screen.state)
+#define g_UIWindowEffectBusy                          (g_SysThreads[2].state)
+
+/* g_UIMessageState */
+#define g_UIMessageChoice                             (g_UIMessageState.window.selection_index)
+#define g_UIMessageChoiceMode                         (g_UIMessageState.choice_mode)
+#define g_UIMessageChoiceStep                         (g_UIMessageState.choice_step)
+#define g_UIMessageChoiceTimer                        (g_UIMessageState.choice_timer)
+#define g_UIMessageScript                             (g_UIMessageState.entry)
+#define g_UIMessageStep                               (g_UIMessageState.step)
+#define g_UIMessageWindow                             (g_UIMessageState.window)
+#define g_UIPanelPlacement                            (g_UIMessageState.panel_placement)
+#define g_UIWindowChannel                             (g_UIMessageState.flags)
+
+/* g_UIPanelTasks */
+#define g_BattleChoicePhase                           (g_UIPanelTasks[16].state)
+#define g_BattleEquipSlot                             (g_UIPanelTasks[18].v.vars[2])
+#define g_BattleListCursor                            (g_UIPanelTasks[17].flags)
+#define g_BattleMessageState                          (g_UIPanelTasks[4].state)
+#define g_BattlePanelMode                             (g_UIPanelTasks[18].state)
+
 /* Scratchpad g_Self alias in battle_15 */
 #define g_BattleWorkCell                              (*(uptr*)&g_Self)
 

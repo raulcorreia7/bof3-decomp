@@ -99,16 +99,16 @@ extern u8            D_8014837B;
 extern u8            D_8014839F;
 extern s8            D_801484EA;
 /* D_80148573 */
-extern u8            g_BattleChoicePhase;
-extern volatile u8   D_80148597;
-extern u8            D_80148624;
-extern u8            D_80148625;
-extern u8            D_80148626;
-extern volatile u8   D_80148627;
-extern s8            D_8014865B;
-extern u8            D_80148698;
+FAKE_ALIAS_DECL(u8 g_BattleChoicePhase);
+extern volatile u8 D_80148597;
+extern u8          D_80148624;
+extern u8          D_80148625;
+extern u8          D_80148626;
+extern volatile u8 D_80148627;
+extern s8          D_8014865B;
+extern u8          D_80148698;
 /* D_801492D8 */
-extern AreaCamera    g_AreaCamera;
+extern AreaCamera  g_AreaCamera;
 /* D_801492E8 */
 FAKE_ALIAS_DECL(MATRIX g_CameraMatrix);
 

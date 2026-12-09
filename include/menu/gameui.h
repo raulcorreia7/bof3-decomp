@@ -205,7 +205,7 @@ ASSERT_SIZE(MessageTable, 0x2);
 /* The player's menu choice at 0x801490C7 (MenuState.selection_index): zero while no answer is selected, nonzero once the player picks one. */
 /* An alias byte of g_UIMessageWindow.selection_index: the area overlays read it as a plain byte, and the member access changes their code. */
 /* D_801490C7 */
-extern s8 g_UIMessageChoice;
+FAKE_ALIAS_DECL(s8 g_UIMessageChoice);
 #define MENU_SELECTION_IDLE()  (g_UIMessageChoice == 0)
 #define MENU_SELECTION_ARMED() (g_UIMessageChoice != 0)
 
@@ -296,10 +296,10 @@ typedef enum GameMode {
 
 /* The main state machine index, a GameMode value. */
 /* D_80143B90 */
-extern u16 g_GameMode;
+FAKE_ALIAS_DECL(u16 g_GameMode);
 /* The request code, a GameRequest value. */
 /* D_80143BB0 */
-extern u8  g_GameRequest;
+FAKE_ALIAS_DECL(u8 g_GameRequest);
 /* D_80143F02, a copy of the current AreaLoad.flags (AreaLoadFlags). A unit
  * that reads it as volatile (etc/game/00) defines FAKE_DECL_GAME_REQUEST_FLAGS_VOLATILE
  * before its first include. */
@@ -312,7 +312,7 @@ FAKE_ALIAS_DECL(u8 g_GameRequestFlags);
 
 /* Not volatile: the qualifier changes the generated order in the scena00 drawer. */
 /* D_80143C40 */
-extern u16 g_UIWindowEffectBusy;
+FAKE_ALIAS_DECL(u16 g_UIWindowEffectBusy);
 
 /* The screen effects UI_ModeSet starts, by index into g_UIModeLocals. Each
  * effect comes as an out/in pair: out takes the screen to black or white, in
@@ -336,7 +336,7 @@ typedef enum UIMode {
 } UIMode;
 
 /* D_80143C90 */
-extern u16 g_UIModeLocal;
+FAKE_ALIAS_DECL(u16 g_UIModeLocal);
 /* D_80143F1E */
 FAKE_ALIAS_DECL(u8 g_GameEntryMode);
 /* D_80145024 */
@@ -368,11 +368,11 @@ extern u8           D_801483A6;
 extern u8           D_801483A8;
 extern u8           D_801483A9;
 /* D_801483C3 */
-extern volatile u8  g_BattleMessageState;
-extern u16          D_801483C4;
-extern u16          D_801483C6;
-extern u8           D_801483CA;
-extern u8           D_801483CD;
+FAKE_ALIAS_DECL(volatile u8 g_BattleMessageState);
+extern u16 D_801483C4;
+extern u16 D_801483C6;
+extern u8  D_801483CA;
+extern u8  D_801483CD;
 /* The SPU has 24 voices; the sound system has 7 SEP/VAB slots. */
 #define SND_VOICE_COUNT 24
 #define SND_SLOT_COUNT  7
@@ -387,17 +387,17 @@ extern u8           g_SndVoiceTargetVolume[SND_VOICE_COUNT];
 /* D_801490A0 */
 extern MessageState g_UIMessageState;
 /* D_801490A2 */
-extern u8           g_UIMessageChoiceMode;
+FAKE_ALIAS_DECL(u8 g_UIMessageChoiceMode);
 /* Shared selection counter read by etc/game/00 and etc/shop/00. */
 /* D_801490A4 */
-extern volatile u16 g_UIWindowChannel;
+FAKE_ALIAS_DECL(volatile u16 g_UIWindowChannel);
 /* D_801490A6 */
-extern u8           g_UIMessageStateTimer[];
+extern u8 g_UIMessageStateTimer[];
 
 /* D_801490A8 */
-extern u16      g_UIMessageRequest;
+extern u16 g_UIMessageRequest;
 /* D_801490AA */
-extern u16      g_UIMessageChoiceTimer;
+FAKE_ALIAS_DECL(u16 g_UIMessageChoiceTimer);
 extern u8       D_801490CF[];
 /* D_80181D98 */
 extern const u8 s_LoaderSceneBytes[24];

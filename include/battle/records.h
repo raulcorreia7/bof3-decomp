@@ -770,13 +770,13 @@ extern u8           g_GfxTransferCount;
 extern s32          D_80145A04;
 extern s16          D_801462AA;
 /* FAKE: g_Battle.selection as a global of its own; the sites that use it match only with a separate symbol. */
-extern u8           g_BattleSelection;
+FAKE_ALIAS_DECL(u8 g_BattleSelection);
 /* FAKE: g_Battle.boss_flags as a global of its own; the sites that set a bit in it match only with a separate symbol. */
-extern u8           g_BattleBossFlags;
+FAKE_ALIAS_DECL(u8 g_BattleBossFlags);
 /* FAKE: g_Battle.party_count as a global of its own; the sites that use it match only with a separate symbol. */
-extern u8           g_BattlePartyCount;
+FAKE_ALIAS_DECL(u8 g_BattlePartyCount);
 /* FAKE: g_Battle.living_party_count as a global of its own; the sites that use it match only with a separate symbol. */
-extern u8           g_BattleLivingPartyCount;
+FAKE_ALIAS_DECL(u8 g_BattleLivingPartyCount);
 
 /* The Accession gene picker's cursor: row (GAME_NONE on the confirm line) and column. */
 typedef struct GeneCursor {
@@ -943,7 +943,7 @@ extern BattleState g_Battle;
 FAKE_ALIAS_DECL(BattleOutcome g_BattleOutcome);
 
 /* FAKE: g_Battle.outcome.result as a plain byte; the functions that set a bit in it (boss endings, func_801E51DC) match only with this base. */
-extern u8 g_BattleResult;
+FAKE_ALIAS_DECL(u8 g_BattleResult);
 
 /* The action the active battler runs (g_Battle.action_type); mirrors BattleCommandType. */
 typedef enum BattleActionType {
@@ -957,10 +957,10 @@ typedef enum BattleActionType {
 
 /* The selected battler's row (g_BattleSelectedActor), stored by func_801D3624. */
 /* FAKE: g_Battle.selected_actor as a global of its own; the sites that use it match only with a separate symbol. */
-extern PartyMember*  g_BattleSelectedActor;
-extern u16           D_801463B2;
+FAKE_ALIAS_DECL(PartyMember* g_BattleSelectedActor);
+extern u16 D_801463B2;
 /* FAKE: g_Battle.action_id as a global of its own; the sites that use it match only with a separate symbol. */
-extern volatile u16  g_BattleActionId;
+FAKE_ALIAS_DECL(volatile u16 g_BattleActionId);
 extern u16           D_801463C2;
 /* The slot that owns the pending panel: battle/battle/15 latches the selected slot
  * into it (func_8009FAE4), battle/battle/03 clears the 0x4000 event bit when the
