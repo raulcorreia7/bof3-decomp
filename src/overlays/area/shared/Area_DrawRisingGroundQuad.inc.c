@@ -35,7 +35,7 @@
             g_ScratchPadVectors[3].vx = g_ScratchPadVectors[2].vy = (u16)depth;                                        \
             SetPolyFT4(prim);                                                                                          \
             PSX_SET_SEMI_TRANSPARENT(prim);                                                                            \
-            prim->tpage = getTPage(0, 1, 704, 256);                                                                    \
+            prim->tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 704, 256);                                         \
             prim->u0    = 224;                                                                                         \
             prim->u1    = 254;                                                                                         \
             prim->clut  = getClut(160, 483);                                                                           \

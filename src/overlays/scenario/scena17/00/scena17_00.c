@@ -575,8 +575,7 @@ MATCH static void Scene_EndingDrawSnapshot(s32 semi, s32 color) {
         tpage = getTPage(TPAGE_DEPTH_15BIT, TPAGE_ABR_SUB, 704, 0);
         GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT_FRONT, tpage);
         tile = GFX_CURSOR(TILE);
-        setlen(tile, 3);
-        setcode(tile, 0x60);
+        setTile(tile);
         PSX_SET_SEMI_TRANSPARENT(tile);
         shade = color * 2;
         setRGB0(tile, shade, shade, shade);
