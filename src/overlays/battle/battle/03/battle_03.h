@@ -26,7 +26,7 @@
 /* Additional fixed-base tables and dispatch helpers. */
 #define BATTLE_ENDING_BYTES      ((volatile u8*)&g_Battle.phase)
 /* Single fixed-address globals (inline; no symbol binding required). */
-#define BATTLE_GLOBAL_WORD_598C  (*(uptr*)&g_GfxPrimCursor)
+#define BATTLE_GLOBAL_WORD_598C  (*(uptr_alias*)&g_GfxPrimCursor)
 /* D_80033A08 as a fixed address: retail indexes the window colour words as a literal (addu at,index,at). */
 #define BATTLE_GLOBAL_BYTES_3A08 ((u8*)&g_AreaPaletteArena[1][4])
 /* The same window color words read a halfword at a time: 32 per window style. */

@@ -209,7 +209,7 @@ MATCH static void Area_WallTrailSwing(void) {
     point[0] = 0xE340u;
     point[1] = 0xE3C0u;
     point[2] = 0;
-    Area_DrawDoorPanel((const Vec3S16*)point, *(s16*)&SELF(Actor)->vel.x, 0x13500126u);
+    Area_DrawDoorPanel((const Vec3S16*)point, LOH(SELF(Actor)->vel.x), 0x13500126u);
     Area_CellAddPrim(TO_COORD(70) + COORD_HALF, TO_COORD(71) + COORD_HALF, -1, 0x28);
 
     point[0] = 0xE340u;
