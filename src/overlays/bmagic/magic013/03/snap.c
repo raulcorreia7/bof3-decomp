@@ -380,7 +380,8 @@ MATCH static void BMagic_SnapSparkDraw(void) {
 
 /* D_801EEC04 */
 static const BMagicSnapStepHandlers s_BMagicSnapStepHandlers = {
-    {GUEST_FN(BMagic_SnapStart), GUEST_FN(Effect_Pause), GUEST_FN(BMagic_SnapBuff), GUEST_FN(Effect_StartOnZeroTick)}
+    {GUEST_CELL(BMagic_SnapStart), GUEST_CELL(Effect_Pause), GUEST_CELL(BMagic_SnapBuff),
+     GUEST_CELL(Effect_StartOnZeroTick)}
 };
 
 /* D_801F03BC */

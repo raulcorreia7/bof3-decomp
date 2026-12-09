@@ -130,5 +130,5 @@ MATCH static void Effect_End(void) {
 
 /* D_801EEC10 */
 static const BMagicOvumChildStepHandlers s_BMagicOvumChildStepHandlers = {
-    {GUEST_FN(BMagic_OvumChildStart), GUEST_FN(BMagic_OvumChildPlay), GUEST_FN(Effect_End)}
+    {GUEST_CELL(BMagic_OvumChildStart), GUEST_CELL(BMagic_OvumChildPlay), GUEST_CELL(Effect_End)}
 };

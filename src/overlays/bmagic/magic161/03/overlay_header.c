@@ -2,4 +2,4 @@
 
 /* D_801EEC00 */
 MagicModule g_BMagicModule = {
-    0x1AE, {{GUEST_FN(BMagic_TimedBlowStart), GUEST_FN(BMagic_TimedBlowWait), GUEST_FN(Effect_StartPlaying)}}};
+    0x1AE, {{GUEST_CELL(BMagic_TimedBlowStart), GUEST_CELL(BMagic_TimedBlowWait), GUEST_CELL(Effect_StartPlaying)}}};

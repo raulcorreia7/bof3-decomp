@@ -2,6 +2,6 @@
 
 /* D_801EEC04 */
 BMagicReviveStepHandlers g_BMagicReviveModeHandlers = {
-    {GUEST_FN(BMagic_ReviveStart), GUEST_FN(Effect_PreparePalette), GUEST_FN(Effect_BrightenPalette),
-     GUEST_FN(Effect_NextStep), GUEST_FN(Effect_DarkenPalette), GUEST_FN(Effect_MarkDamagedOnZeroTick)}
+    {GUEST_CELL(BMagic_ReviveStart), GUEST_CELL(Effect_PreparePalette), GUEST_CELL(Effect_BrightenPalette),
+     GUEST_CELL(Effect_NextStep), GUEST_CELL(Effect_DarkenPalette), GUEST_CELL(Effect_MarkDamagedOnZeroTick)}
 };

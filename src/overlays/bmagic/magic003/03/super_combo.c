@@ -645,15 +645,15 @@ MATCH static void BMagic_SuperComboDrawBox(s32 box_index) {
 
 /* D_801EEC04 */
 static const BMagicSuperComboStrikeStepHandlers s_BMagicSuperComboStrikeStepHandlers = {
-    {GUEST_FN(BMagic_SuperComboStrikeStart), GUEST_FN(BMagic_SuperComboStrikeJump),
-     GUEST_FN(BMagic_SuperComboStrikeHit), GUEST_FN(BMagic_SuperComboStrikeReturn),
-     GUEST_FN(BMagic_SuperComboStrikeEnd)}
+    {GUEST_CELL(BMagic_SuperComboStrikeStart), GUEST_CELL(BMagic_SuperComboStrikeJump),
+     GUEST_CELL(BMagic_SuperComboStrikeHit), GUEST_CELL(BMagic_SuperComboStrikeReturn),
+     GUEST_CELL(BMagic_SuperComboStrikeEnd)}
 };
 
 /* D_801EEC18 */
 static const BMagicSuperComboAfterimageStepHandlers s_BMagicSuperComboAfterimageStepHandlers = {
-    {GUEST_FN(BMagic_SuperComboAfterimageStart), GUEST_FN(BMagic_SuperComboAfterimageJump),
-     GUEST_FN(BMagic_SuperComboAfterimageTurn), GUEST_FN(BMagic_SuperComboAfterimageEnd)}
+    {GUEST_CELL(BMagic_SuperComboAfterimageStart), GUEST_CELL(BMagic_SuperComboAfterimageJump),
+     GUEST_CELL(BMagic_SuperComboAfterimageTurn), GUEST_CELL(BMagic_SuperComboAfterimageEnd)}
 };
 
 /* D_801F0A78 */

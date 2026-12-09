@@ -242,6 +242,6 @@ MATCH void BMagic_LavaburstChildEnd(void) {
 
 /* D_801EEC04 */
 static const BMagicLavaburstStepHandlers s_BMagicLavaburstStepHandlers = {
-    {GUEST_FN(BMagic_LavaburstStart), GUEST_FN(Effect_RequestTargetOnTimerZero),
-     GUEST_FN(Effect_MarkDamagedOnZeroTick)}
+    {GUEST_CELL(BMagic_LavaburstStart), GUEST_CELL(Effect_RequestTargetOnTimerZero),
+     GUEST_CELL(Effect_MarkDamagedOnZeroTick)}
 };

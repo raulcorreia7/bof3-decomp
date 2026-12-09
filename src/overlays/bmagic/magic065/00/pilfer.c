@@ -189,8 +189,8 @@ MATCH static void BMagic_SetTextItemName(u8 item_id, u8 category) {
 
 /* D_801EEC14 */
 static const BMagicPilferCloneStepHandlers s_BMagicPilferCloneStepHandlers = {
-    {GUEST_FN(Effect_SetDuration), GUEST_FN(BMagic_PilferCloneRun), GUEST_FN(BMagic_PilferCloneMarkDamaged),
-     GUEST_FN(Effect_End)}
+    {GUEST_CELL(Effect_SetDuration), GUEST_CELL(BMagic_PilferCloneRun), GUEST_CELL(BMagic_PilferCloneMarkDamaged),
+     GUEST_CELL(Effect_End)}
 };
 
 /* D_801EF508 */

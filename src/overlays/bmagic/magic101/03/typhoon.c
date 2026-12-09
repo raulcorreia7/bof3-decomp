@@ -321,8 +321,8 @@ MATCH static void BMagic_TyphoonSpiralDraw(void) {
 
 /* D_801EEC04 */
 static const BMagicTyphoonStepHandlers s_BMagicTyphoonStepHandlers = {
-    {GUEST_FN(BMagic_TyphoonStart), GUEST_FN(BMagic_TyphoonHit), GUEST_FN(Effect_CountDownTimerNextStep),
-     GUEST_FN(BMagic_TyphoonWait), GUEST_FN(Effect_MarkDamagedOnZeroTick)}
+    {GUEST_CELL(BMagic_TyphoonStart), GUEST_CELL(BMagic_TyphoonHit), GUEST_CELL(Effect_CountDownTimerNextStep),
+     GUEST_CELL(BMagic_TyphoonWait), GUEST_CELL(Effect_MarkDamagedOnZeroTick)}
 };
 
 /* D_801EFCBC */

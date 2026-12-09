@@ -2,5 +2,5 @@
 
 /* D_801EEC00 */
 MagicModule g_BMagicModule = {0x14E,
-                              {{GUEST_FN(BMagic_AstralWarpStart), GUEST_FN(Effect_ReleaseActiveBattlerOnTickerZero),
-                                GUEST_FN(BMagic_AstralWarpEnd)}}};
+                              {{GUEST_CELL(BMagic_AstralWarpStart), GUEST_CELL(Effect_ReleaseActiveBattlerOnTickerZero),
+                                GUEST_CELL(BMagic_AstralWarpEnd)}}};

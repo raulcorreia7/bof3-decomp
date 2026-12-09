@@ -2,4 +2,4 @@
 
 /* D_801EEC00 */
 MagicModule g_BMagicModule = {
-    0x1A4, {{GUEST_FN(BMagic_MainCannonStart), GUEST_FN(BMagic_MainCannonFire), GUEST_FN(BMagic_MainCannonEnd)}}};
+    0x1A4, {{GUEST_CELL(BMagic_MainCannonStart), GUEST_CELL(BMagic_MainCannonFire), GUEST_CELL(BMagic_MainCannonEnd)}}};

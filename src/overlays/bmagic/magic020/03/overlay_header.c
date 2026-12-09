@@ -3,6 +3,6 @@
 static EMIModuleId                                     s_BMagicModuleId = 0x150;
 /* D_801EEC04 */
 BMagicSequenceModeHandlers g_BMagicOverlayModeHandlers ALIGNED(4)       = {
-    {GUEST_FN(BMagic_DisembowelStart), GUEST_FN(BMagic_DisembowelDarken), GUEST_FN(BMagic_DisembowelFlashFade),
-     GUEST_FN(BMagic_DisembowelEnd), GUEST_FN(Effect_StartPlaying), GUEST_FN(Effect_PlayOnce)}
+    {GUEST_CELL(BMagic_DisembowelStart), GUEST_CELL(BMagic_DisembowelDarken), GUEST_CELL(BMagic_DisembowelFlashFade),
+     GUEST_CELL(BMagic_DisembowelEnd), GUEST_CELL(Effect_StartPlaying), GUEST_CELL(Effect_PlayOnce)}
 };

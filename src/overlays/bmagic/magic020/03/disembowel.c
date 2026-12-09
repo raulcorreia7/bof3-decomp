@@ -351,13 +351,15 @@ MATCH static void BMagic_DisembowelDrawFlash(void) {
 
 /* D_801EEC1C */
 static const BMagicDisembowelLeadStepHandlers s_BMagicDisembowelLeadStepHandlers = {
-    {GUEST_FN(BMagic_DisembowelLeadStart), GUEST_FN(BMagic_DisembowelLeadApproach), GUEST_FN(BMagic_DisembowelLeadPose),
-     GUEST_FN(BMagic_DisembowelLeadWaitSlashes), GUEST_FN(BMagic_DisembowelLeadDim),
-     GUEST_FN(BMagic_DisembowelLeadFade), GUEST_FN(BMagic_DisembowelLeadBrighten), GUEST_FN(Effect_End)}
+    {GUEST_CELL(BMagic_DisembowelLeadStart), GUEST_CELL(BMagic_DisembowelLeadApproach),
+     GUEST_CELL(BMagic_DisembowelLeadPose), GUEST_CELL(BMagic_DisembowelLeadWaitSlashes),
+     GUEST_CELL(BMagic_DisembowelLeadDim), GUEST_CELL(BMagic_DisembowelLeadFade),
+     GUEST_CELL(BMagic_DisembowelLeadBrighten), GUEST_CELL(Effect_End)}
 };
 /* D_801EEC3C */
 static const BMagicDisembowelShadowStepHandlers s_BMagicDisembowelShadowStepHandlers = {
-    {GUEST_FN(BMagic_DisembowelShadowStart), GUEST_FN(BMagic_DisembowelShadowApproach), GUEST_FN(Effect_End_801EFAD4)}
+    {GUEST_CELL(BMagic_DisembowelShadowStart), GUEST_CELL(BMagic_DisembowelShadowApproach),
+     GUEST_CELL(Effect_End_801EFAD4)}
 };
 
 /* D_801EFEB8 */

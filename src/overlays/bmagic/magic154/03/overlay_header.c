@@ -3,6 +3,6 @@
 static EMIModuleId                                 s_BMagicModuleId = 0x1AB;
 /* D_801EEC04 */
 BMagicRingStepHandlers g_BMagicOverlayModeHandlers ALIGNED(4)       = {
-    {GUEST_FN(BMagic_MightyChopStart), GUEST_FN(BMagic_MightyChopThrow), GUEST_FN(BMagic_MightyChopEnd),
-     GUEST_FN(Effect_MarkDamagedOnZeroTick)}
+    {GUEST_CELL(BMagic_MightyChopStart), GUEST_CELL(BMagic_MightyChopThrow), GUEST_CELL(BMagic_MightyChopEnd),
+     GUEST_CELL(Effect_MarkDamagedOnZeroTick)}
 };

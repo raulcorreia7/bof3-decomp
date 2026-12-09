@@ -24,18 +24,18 @@ typedef struct BMagicNueStompJumpStepHandlers {
 
 /* D_801EEC10 */
 static const BMagicNueStompChildStepHandlers s_BMagicNueStompChildStepHandlers = {
-    {GUEST_FN(BMagic_NueStompChildBegin), GUEST_FN(BMagic_NueStompChildLeap), GUEST_FN(BMagic_NueStompChildRise),
-     GUEST_FN(BMagic_NueStompChildDrop), GUEST_FN(BMagic_NueStompChildCrouch), GUEST_FN(BMagic_NueStompChildBounce),
-     GUEST_FN(BMagic_NueStompFall), GUEST_FN(BMagic_NueStompChildStomp), GUEST_FN(BMagic_NueStompChildLand),
-     GUEST_FN(BMagic_NueStompChildDim), GUEST_FN(BMagic_NueStompChildFade)}
+    {GUEST_CELL(BMagic_NueStompChildBegin), GUEST_CELL(BMagic_NueStompChildLeap), GUEST_CELL(BMagic_NueStompChildRise),
+     GUEST_CELL(BMagic_NueStompChildDrop), GUEST_CELL(BMagic_NueStompChildCrouch),
+     GUEST_CELL(BMagic_NueStompChildBounce), GUEST_CELL(BMagic_NueStompFall), GUEST_CELL(BMagic_NueStompChildStomp),
+     GUEST_CELL(BMagic_NueStompChildLand), GUEST_CELL(BMagic_NueStompChildDim), GUEST_CELL(BMagic_NueStompChildFade)}
 };
 static void BMagic_NueStompEndWhenChildDone_801EFA14(void);
 static void BMagic_NueStompJumpStart(void);
 
 /* D_801EEC3C */
 static const BMagicNueStompJumpStepHandlers s_BMagicNueStompJumpStepHandlers = {
-    {GUEST_FN(BMagic_NueStompJumpStart), GUEST_FN(BMagic_NueStompEndWhenChildDone_801EFA14),
-     GUEST_FN(Effect_StartPlaying_801EFA84)}
+    {GUEST_CELL(BMagic_NueStompJumpStart), GUEST_CELL(BMagic_NueStompEndWhenChildDone_801EFA14),
+     GUEST_CELL(Effect_StartPlaying_801EFA84)}
 };
 static void BMagic_NueStompJumpChildBegin(void);
 static void BMagic_NueStompJumpChildDim(void);

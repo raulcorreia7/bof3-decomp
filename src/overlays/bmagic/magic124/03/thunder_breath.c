@@ -463,8 +463,8 @@ MATCH static void BMagic_ThunderBreathSparkDrawRing(void) {
 
 /* D_801EEC04 */
 static const BMagicThunderBreathStepHandlers s_BMagicThunderBreathStepHandlers = {
-    {GUEST_FN(BMagic_ThunderBreathStart), GUEST_FN(Effect_RequestTargetOnTimerZero),
-     GUEST_FN(BMagic_ThunderBreathWaitBolts), GUEST_FN(Effect_MarkDamagedOnZeroTick)}
+    {GUEST_CELL(BMagic_ThunderBreathStart), GUEST_CELL(Effect_RequestTargetOnTimerZero),
+     GUEST_CELL(BMagic_ThunderBreathWaitBolts), GUEST_CELL(Effect_MarkDamagedOnZeroTick)}
 };
 
 /* D_801F08DC */

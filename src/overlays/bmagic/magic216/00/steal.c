@@ -8,7 +8,7 @@ static void BMagic_StealEndWhenIdle(void);
 
 /* D_801EEC00 */
 MagicModule g_BMagicModule = {
-    0x1B7, {{GUEST_FN(BMagic_StealStart), GUEST_FN(BMagic_StealRoll), GUEST_FN(BMagic_StealEndWhenIdle)}}};
+    0x1B7, {{GUEST_CELL(BMagic_StealStart), GUEST_CELL(BMagic_StealRoll), GUEST_CELL(BMagic_StealEndWhenIdle)}}};
 
 static void BMagic_SetTextItemName(s32 index, s32 category);
 

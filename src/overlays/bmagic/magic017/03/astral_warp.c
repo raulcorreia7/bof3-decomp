@@ -19,10 +19,11 @@ typedef struct BMagicAstralWarpImageStepHandlers {
 
 /* D_801EEC10 */
 static const BMagicAstralWarpImageStepHandlers s_BMagicAstralWarpImageStepHandlers = {
-    {GUEST_FN(BMagic_AstralWarpImageStart), GUEST_FN(BMagic_AstralWarpImageApproach),
-     GUEST_FN(BMagic_AstralWarpImageLeap), GUEST_FN(BMagic_AstralWarpImageReturn),
-     GUEST_FN(BMagic_AstralWarpImageStrike), GUEST_FN(BMagic_AstralWarpImageScript), GUEST_FN(BMagic_AstralWarpFade),
-     GUEST_FN(BMagic_AstralWarpImageDim), GUEST_FN(BMagic_AstralWarpImageBrighten), GUEST_FN(Effect_End)}
+    {GUEST_CELL(BMagic_AstralWarpImageStart), GUEST_CELL(BMagic_AstralWarpImageApproach),
+     GUEST_CELL(BMagic_AstralWarpImageLeap), GUEST_CELL(BMagic_AstralWarpImageReturn),
+     GUEST_CELL(BMagic_AstralWarpImageStrike), GUEST_CELL(BMagic_AstralWarpImageScript),
+     GUEST_CELL(BMagic_AstralWarpFade), GUEST_CELL(BMagic_AstralWarpImageDim),
+     GUEST_CELL(BMagic_AstralWarpImageBrighten), GUEST_CELL(Effect_End)}
 };
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"

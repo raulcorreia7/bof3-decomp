@@ -8,7 +8,7 @@ static void BMagic_WarShoutRally(void);
 
 /* D_801EEC00 */
 MagicModule g_BMagicModule = {
-    0x152, {{GUEST_FN(BMagic_WarShoutStart), GUEST_FN(BMagic_WarShoutRally), GUEST_FN(Effect_StartOnZeroTick)}}};
+    0x152, {{GUEST_CELL(BMagic_WarShoutStart), GUEST_CELL(BMagic_WarShoutRally), GUEST_CELL(Effect_StartOnZeroTick)}}};
 
 /* func_801EEC70 */
 MATCH static void BMagic_WarShoutStart(void) {

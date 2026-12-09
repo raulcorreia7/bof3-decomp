@@ -544,9 +544,9 @@ MATCH static void BMagic_NotingActorPlay(void) {
 
 /* D_801EEC04 */
 static const BMagicNotingStepHandlers s_BMagicNotingStepHandlers = {
-    {GUEST_FN(BMagic_NotingInit), GUEST_FN(BMagic_NotingSpawnRings), GUEST_FN(BMagic_NotingSpawnStar),
-     GUEST_FN(BMagic_NotingSpawnWall), GUEST_FN(BMagic_NotingSpawnActors), GUEST_FN(BMagic_NotingRelease),
-     GUEST_FN(BMagic_NotingWait), GUEST_FN(Effect_WaitThenDamage)}
+    {GUEST_CELL(BMagic_NotingInit), GUEST_CELL(BMagic_NotingSpawnRings), GUEST_CELL(BMagic_NotingSpawnStar),
+     GUEST_CELL(BMagic_NotingSpawnWall), GUEST_CELL(BMagic_NotingSpawnActors), GUEST_CELL(BMagic_NotingRelease),
+     GUEST_CELL(BMagic_NotingWait), GUEST_CELL(Effect_WaitThenDamage)}
 };
 
 /* D_801F0B94 */

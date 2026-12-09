@@ -278,12 +278,12 @@ MATCH static void BMagic_BerserkGlowDraw(void) {
 
 /* D_801EEC1C */
 static const BMagicBerserkRingStepHandlers s_BMagicBerserkRingStepHandlers = {
-    {GUEST_FN(BMagic_BerserkRingStart), GUEST_FN(BMagic_BerserkRingGrow), GUEST_FN(BMagic_BerserkRingFade)}
+    {GUEST_CELL(BMagic_BerserkRingStart), GUEST_CELL(BMagic_BerserkRingGrow), GUEST_CELL(BMagic_BerserkRingFade)}
 };
 /* D_801EEC28 */
 static const BMagicBerserkGlowStepHandlers s_BMagicBerserkGlowStepHandlers = {
-    {GUEST_FN(BMagic_BerserkGlowStart), GUEST_FN(Effect_CountUpByTwoAndStep), GUEST_FN(Effect_NextStepOnLastTick),
-     GUEST_FN(Effect_TickOnTimerZero)}
+    {GUEST_CELL(BMagic_BerserkGlowStart), GUEST_CELL(Effect_CountUpByTwoAndStep), GUEST_CELL(Effect_NextStepOnLastTick),
+     GUEST_CELL(Effect_TickOnTimerZero)}
 };
 
 /* D_801EFD8C */

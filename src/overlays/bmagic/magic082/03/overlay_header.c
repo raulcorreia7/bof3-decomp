@@ -3,6 +3,6 @@
 static EMIModuleId                                     s_BMagicModuleId = 0x178;
 /* D_801EEC04 */
 BMagicSequenceModeHandlers g_BMagicOverlayModeHandlers ALIGNED(4)       = {
-    {GUEST_FN(BMagic_SteroidsStart), GUEST_FN(Effect_ReplacePaletteFade), GUEST_FN(Effect_BrightenPalette),
-     GUEST_FN(Effect_NextStep), GUEST_FN(BMagic_SteroidsFade), GUEST_FN(Effect_StartOnZeroTick)}
+    {GUEST_CELL(BMagic_SteroidsStart), GUEST_CELL(Effect_ReplacePaletteFade), GUEST_CELL(Effect_BrightenPalette),
+     GUEST_CELL(Effect_NextStep), GUEST_CELL(BMagic_SteroidsFade), GUEST_CELL(Effect_StartOnZeroTick)}
 };

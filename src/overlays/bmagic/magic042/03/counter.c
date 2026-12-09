@@ -212,8 +212,8 @@ MATCH static void BMagic_CounterDrawGlow(void) {
 
 /* D_801EEC04 */
 static const BMagicCounterFlareStepHandlers s_BMagicCounterFlareStepHandlers = {
-    {GUEST_FN(BMagic_CounterFlareStart), GUEST_FN(BMagic_CounterFlareOpen), GUEST_FN(BMagic_CounterFlareLengthen),
-     GUEST_FN(BMagic_CounterFlareGrow), GUEST_FN(BMagic_CounterFlareEnd)}
+    {GUEST_CELL(BMagic_CounterFlareStart), GUEST_CELL(BMagic_CounterFlareOpen), GUEST_CELL(BMagic_CounterFlareLengthen),
+     GUEST_CELL(BMagic_CounterFlareGrow), GUEST_CELL(BMagic_CounterFlareEnd)}
 };
 
 /* D_801EFB70 */

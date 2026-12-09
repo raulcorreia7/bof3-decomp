@@ -75,12 +75,12 @@ MATCH static void BMagic_VigorSparkleSwayEnd(void) {
 
 /* D_801EEC04 */
 const BMagicVigorStepHandlers g_BMagicVigorRunStepHandlers = {
-    {GUEST_FN(BMagic_VigorActorStart), GUEST_FN(Effect_ReplaceSlotPaletteFade), GUEST_FN(Effect_FadePaletteIn),
-     GUEST_FN(Effect_NextStepUnderTickLimit), GUEST_FN(Effect_FadePoisonedBattlerPalette),
-     GUEST_FN(Effect_EndRecovery)}
+    {GUEST_CELL(BMagic_VigorActorStart), GUEST_CELL(Effect_ReplaceSlotPaletteFade), GUEST_CELL(Effect_FadePaletteIn),
+     GUEST_CELL(Effect_NextStepUnderTickLimit), GUEST_CELL(Effect_FadePoisonedBattlerPalette),
+     GUEST_CELL(Effect_EndRecovery)}
 };
 
 /* D_801EEC1C */
 static const BMagicVigorSparkleStepHandlers s_BMagicVigorSparkleStepHandlers = {
-    {GUEST_FN(Effect_SparkleLaunch), GUEST_FN(BMagic_VigorSparkleSway), GUEST_FN(BMagic_VigorSparkleSwayEnd)}
+    {GUEST_CELL(Effect_SparkleLaunch), GUEST_CELL(BMagic_VigorSparkleSway), GUEST_CELL(BMagic_VigorSparkleSwayEnd)}
 };

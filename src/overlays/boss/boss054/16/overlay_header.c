@@ -3,11 +3,11 @@
 /* D_800C1800 */
 OverlayHeader  g_EmiOverlayHeader = {0x13F};
 ModeHandlers10 D_800C1804         = {
-    {GUEST_FN(Boss_StartBarrageAnim), GUEST_FN(Boss_WaitBarrageSound), GUEST_FN(Boss_EndBarrageWindup),
-     GUEST_FN(Boss_SpawnBarrageDrop), GUEST_FN(Boss_WaitBarrageHit), GUEST_FN(Boss_SpawnBarrageDrop),
-     GUEST_FN(Boss_WaitBarrageHit), GUEST_FN(Boss_SpawnBarrageDrop), GUEST_FN(Boss_WaitBarrageHit),
-     GUEST_FN(Effect_StartPlaying)}
+    {GUEST_CELL(Boss_StartBarrageAnim), GUEST_CELL(Boss_WaitBarrageSound), GUEST_CELL(Boss_EndBarrageWindup),
+     GUEST_CELL(Boss_SpawnBarrageDrop), GUEST_CELL(Boss_WaitBarrageHit), GUEST_CELL(Boss_SpawnBarrageDrop),
+     GUEST_CELL(Boss_WaitBarrageHit), GUEST_CELL(Boss_SpawnBarrageDrop), GUEST_CELL(Boss_WaitBarrageHit),
+     GUEST_CELL(Effect_StartPlaying)}
 };
 StepHandlers3 D_800C182C = {
-    {GUEST_FN(Boss_InitDropProjectile), GUEST_FN(Boss_FallDropProjectile), GUEST_FN(Boss_HitDropProjectile)}
+    {GUEST_CELL(Boss_InitDropProjectile), GUEST_CELL(Boss_FallDropProjectile), GUEST_CELL(Boss_HitDropProjectile)}
 };

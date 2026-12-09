@@ -71,7 +71,7 @@ FUNC_ROW = re.compile(r"^FUNC\(0x([0-9A-F]+), 0x[0-9A-F]+, (\w+)\)$", re.MULTILI
 DEFINED = re.compile(r"^\w[\w \t*]*\bfunc_([0-9A-F]{8})\s*\([^;]*?\)\s*\{", re.M)
 CALL = re.compile(r"\bfunc_([0-9A-F]{8})\b")
 DATA_REF = re.compile(r"\bD_([0-9A-F]{8})\b")
-GUEST_FN_REF = re.compile(r"\bGUEST_FN\(\s*(\w+)\s*\)")
+GUEST_CELL_REF = re.compile(r"\bGUEST_CELL\(\s*(\w+)\s*\)")
 EXTERN_DATA = re.compile(
     r"(?:^|[;}])[ \t\n]*extern[ \t]+([^;{}()]*?)\b([A-Za-z_]\w*)[ \t]*((?:\[[^;{}\]]*\])*)[ \t\n]*;",
     re.M,
@@ -1311,7 +1311,7 @@ def emit(
     guests = {
         image: guest_functions(root, w, image, by_image[image]) for image in images
     }
-    for image, refs in guests.items():
+    for refs in guests.values():
         for owner, addr in refs.values():
             called[addr].add(owner)
     inventory = data_inventory(root, w, by_image)
@@ -1724,7 +1724,7 @@ def export_lines(
 def guest_functions(
     root: Path, w: World, image: str, sources: list[str]
 ) -> dict[str, tuple[str, int]]:
-    """Return each function a ``GUEST_FN`` in the image's units names, with its owning image and address.
+    """Return each function a ``GUEST_CELL`` in the image's units names, with its owning image and address.
 
     A handler-table cell holds the function's PS1 code address on hosts too; the owner exports the
     function so ``native_guest_fn`` can find it in the loaded images.
@@ -1732,8 +1732,8 @@ def guest_functions(
     names = {
         m[1]
         for path in included(root, sources)
-        for m in GUEST_FN_REF.finditer(_text(path))
-        if m[1] != "fn"
+        for m in GUEST_CELL_REF.finditer(_text(path))
+        if m[1] != "function"
     }
     if not names:
         return {}
@@ -1757,7 +1757,7 @@ def guest_functions(
             )
         if owner is None or addr is None:
             raise SystemExit(
-                f"native: GUEST_FN({name}) in {image} names no function row"
+                f"native: GUEST_CELL({name}) in {image} names no function row"
             )
         out[name] = (owner, addr)
     return out

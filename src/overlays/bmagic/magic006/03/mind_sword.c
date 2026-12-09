@@ -510,17 +510,17 @@ MATCH static void BMagic_MindSwordFlashDraw(void) {
 
 /* D_801EEC04 */
 static const BMagicMindSwordBladeStepHandlers s_BMagicMindSwordBladeStepHandlers = {
-    {GUEST_FN(BMagic_MindSwordBladeAppear), GUEST_FN(BMagic_MindSwordBladeSpin), GUEST_FN(BMagic_MindSwordCharge),
-     GUEST_FN(BMagic_MindSwordBladeFly), GUEST_FN(BMagic_MindSwordBladeBurst), GUEST_FN(Effect_TickOnTimerZero)}
+    {GUEST_CELL(BMagic_MindSwordBladeAppear), GUEST_CELL(BMagic_MindSwordBladeSpin), GUEST_CELL(BMagic_MindSwordCharge),
+     GUEST_CELL(BMagic_MindSwordBladeFly), GUEST_CELL(BMagic_MindSwordBladeBurst), GUEST_CELL(Effect_TickOnTimerZero)}
 };
 /* D_801EEC1C */
 static const BMagicMindSwordSparkStepHandlers s_BMagicMindSwordSparkStepHandlers = {
-    {GUEST_FN(BMagic_MindSwordSparkStart), GUEST_FN(BMagic_MindSwordSparkGrow), GUEST_FN(Effect_CountDownTimer)}
+    {GUEST_CELL(BMagic_MindSwordSparkStart), GUEST_CELL(BMagic_MindSwordSparkGrow), GUEST_CELL(Effect_CountDownTimer)}
 };
 /* D_801EEC28 */
 static const BMagicMindSwordFlashStepHandlers s_BMagicMindSwordFlashStepHandlers = {
-    {GUEST_FN(BMagic_MindSwordFlashPlace), GUEST_FN(BMagic_MindSwordFlashGrow), GUEST_FN(Effect_NextStepOnLastTick),
-     GUEST_FN(Effect_TickOnTimerZero_801F0684)}
+    {GUEST_CELL(BMagic_MindSwordFlashPlace), GUEST_CELL(BMagic_MindSwordFlashGrow),
+     GUEST_CELL(Effect_NextStepOnLastTick), GUEST_CELL(Effect_TickOnTimerZero_801F0684)}
 };
 
 /* D_801F0A24 */

@@ -2,12 +2,12 @@
 
 const UIModeLocalHandlers g_UIModeLocals = {
     {
-     GUEST_FN(GFX_FadeToBlack),       GUEST_FN(GFX_FadeFromBlack),       GUEST_FN(GFX_FadeToBlackFast),
-     GUEST_FN(GFX_FadeFromBlackFast), GUEST_FN(GFX_FadeToBlackSlow),     GUEST_FN(GFX_FadeFromBlackSlow),
-     GUEST_FN(GFX_FadeToBlackFront),  GUEST_FN(GFX_FadeFromBlackFront),  GUEST_FN(GFX_FadeToWhite),
-     GUEST_FN(GFX_FadeFromWhite),     GUEST_FN(GFX_ZoomToBlackSlow),     GUEST_FN(GFX_ZoomFromBlackSlow),
-     GUEST_FN(GFX_StartBlackFade),    GUEST_FN(GFX_FadeToBlackSlower),   GUEST_FN(GFX_FadeFromBlackSlower),
-     GUEST_FN(GFX_FadeToWhiteSlower), GUEST_FN(GFX_FadeFromWhiteSlower), GUEST_FN(GFX_ZoomToBlackSlower),
-     GUEST_FN(func_8014F2F0),         GUEST_FN(GFX_FadeToBlackSlowest),  GUEST_FN(GFX_SpinToBlack),
+     GUEST_CELL(GFX_FadeToBlack),       GUEST_CELL(GFX_FadeFromBlack),       GUEST_CELL(GFX_FadeToBlackFast),
+     GUEST_CELL(GFX_FadeFromBlackFast), GUEST_CELL(GFX_FadeToBlackSlow),     GUEST_CELL(GFX_FadeFromBlackSlow),
+     GUEST_CELL(GFX_FadeToBlackFront),  GUEST_CELL(GFX_FadeFromBlackFront),  GUEST_CELL(GFX_FadeToWhite),
+     GUEST_CELL(GFX_FadeFromWhite),     GUEST_CELL(GFX_ZoomToBlackSlow),     GUEST_CELL(GFX_ZoomFromBlackSlow),
+     GUEST_CELL(GFX_StartBlackFade),    GUEST_CELL(GFX_FadeToBlackSlower),   GUEST_CELL(GFX_FadeFromBlackSlower),
+     GUEST_CELL(GFX_FadeToWhiteSlower), GUEST_CELL(GFX_FadeFromWhiteSlower), GUEST_CELL(GFX_ZoomToBlackSlower),
+     GUEST_CELL(func_8014F2F0),         GUEST_CELL(GFX_FadeToBlackSlowest),  GUEST_CELL(GFX_SpinToBlack),
      }
 };

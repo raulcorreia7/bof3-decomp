@@ -789,31 +789,34 @@ MATCH static void BMagic_ProjectCell(s32 px, s32 py, AreaCell* out) {
 
 /* D_801EEC10 */
 static const BMagicWeretigerStepHandlers s_BMagicWeretigerStepHandlers = {
-    {GUEST_FN(BMagic_WeretigerPose), GUEST_FN(BMagic_WeretigerWaitPose), GUEST_FN(BMagic_WeretigerFocusActor),
-     GUEST_FN(BMagic_WeretigerBurst), GUEST_FN(BMagic_DoNothing), GUEST_FN(BMagic_WeretigerCopyAlloc),
-     GUEST_FN(BMagic_WeretigerFreeFadeTarget), GUEST_FN(BMagic_DoNothing_801EF29C), GUEST_FN(BMagic_WeretigerLoadForm),
-     GUEST_FN(BMagic_WeretigerFadeIn), GUEST_FN(BMagic_WeretigerWaitScript), GUEST_FN(BMagic_WeretigerReturn)}
+    {GUEST_CELL(BMagic_WeretigerPose), GUEST_CELL(BMagic_WeretigerWaitPose), GUEST_CELL(BMagic_WeretigerFocusActor),
+     GUEST_CELL(BMagic_WeretigerBurst), GUEST_CELL(BMagic_DoNothing), GUEST_CELL(BMagic_WeretigerCopyAlloc),
+     GUEST_CELL(BMagic_WeretigerFreeFadeTarget), GUEST_CELL(BMagic_DoNothing_801EF29C),
+     GUEST_CELL(BMagic_WeretigerLoadForm), GUEST_CELL(BMagic_WeretigerFadeIn), GUEST_CELL(BMagic_WeretigerWaitScript),
+     GUEST_CELL(BMagic_WeretigerReturn)}
 };
 
 /* D_801EEC40 */
 static const BMagicWeretigerChildStepHandlers s_BMagicWeretigerChildStepHandlers = {
-    {GUEST_FN(BMagic_WeretigerCopyUpdate), GUEST_FN(BMagic_WeretigerBurstUpdate), GUEST_FN(BMagic_WeretigerImageUpdate),
-     GUEST_FN(BMagic_DispatchEffectStep)}
+    {GUEST_CELL(BMagic_WeretigerCopyUpdate), GUEST_CELL(BMagic_WeretigerBurstUpdate),
+     GUEST_CELL(BMagic_WeretigerImageUpdate), GUEST_CELL(BMagic_DispatchEffectStep)}
 };
 
 /* D_801EEC50 */
 static const BMagicWeretigerCopyStepHandlers s_BMagicWeretigerCopyStepHandlers = {
-    {GUEST_FN(BMagic_WeretigerNextStep), GUEST_FN(BMagic_WeretigerCopyDispatch), GUEST_FN(Effect_End)}
+    {GUEST_CELL(BMagic_WeretigerNextStep), GUEST_CELL(BMagic_WeretigerCopyDispatch), GUEST_CELL(Effect_End)}
 };
 /* D_801EEC5C */
 static const BMagicWeretigerBurstStepHandlers s_BMagicWeretigerBurstStepHandlers = {
-    {GUEST_FN(BMagic_WeretigerBurstStart), GUEST_FN(BMagic_WeretigerBurstSpawn), GUEST_FN(BMagic_WeretigerBurstGrow),
-     GUEST_FN(BMagic_WeretigerBurstWaitOwner), GUEST_FN(BMagic_WeretigerBurstEnd)}
+    {GUEST_CELL(BMagic_WeretigerBurstStart), GUEST_CELL(BMagic_WeretigerBurstSpawn),
+     GUEST_CELL(BMagic_WeretigerBurstGrow), GUEST_CELL(BMagic_WeretigerBurstWaitOwner),
+     GUEST_CELL(BMagic_WeretigerBurstEnd)}
 };
 
 /* D_801EEC70 */
 static const BMagicWeretigerCopyStepHandlers s_BMagicWeretigerImageStepHandlers = {
-    {GUEST_FN(BMagic_WeretigerImagePlay), GUEST_FN(BMagic_WeretigerImageNext), GUEST_FN(BMagic_WeretigerImageEnd)}
+    {GUEST_CELL(BMagic_WeretigerImagePlay), GUEST_CELL(BMagic_WeretigerImageNext),
+     GUEST_CELL(BMagic_WeretigerImageEnd)}
 };
 
 /* D_801F138C */

@@ -3,4 +3,4 @@
 /* D_801EEC00 */
 MagicModule g_BMagicModule = {
     0x144,
-    {{GUEST_FN(BMagic_NueStompStart), GUEST_FN(BMagic_NueStompEndWhenChildDone), GUEST_FN(Effect_StartPlaying)}}};
+    {{GUEST_CELL(BMagic_NueStompStart), GUEST_CELL(BMagic_NueStompEndWhenChildDone), GUEST_CELL(Effect_StartPlaying)}}};

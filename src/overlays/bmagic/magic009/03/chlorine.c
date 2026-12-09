@@ -218,8 +218,8 @@ MATCH static void Effect_End(void) {
 
 /* D_801EEC18 */
 static const BMagicChlorineCopyStepHandlers s_BMagicChlorineCopyStepHandlers = {
-    {GUEST_FN(Effect_SetDuration), GUEST_FN(BMagic_ChlorineCopyPlay), GUEST_FN(BMagic_ChlorineCopyHold),
-     GUEST_FN(Effect_End)}
+    {GUEST_CELL(Effect_SetDuration), GUEST_CELL(BMagic_ChlorineCopyPlay), GUEST_CELL(BMagic_ChlorineCopyHold),
+     GUEST_CELL(Effect_End)}
 };
 
 /* D_801EF89C */

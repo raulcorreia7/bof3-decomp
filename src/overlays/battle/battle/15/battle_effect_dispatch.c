@@ -9,7 +9,7 @@ static inline void Battle_DispatchEffect(BattleEffectStepHandlers* table) {
     handlers  = *table;
     work      = SELF(PartyMember);
     g_Scripts = BATTLE_SCRIPT_TABLE;
-    ((Callback*)&handlers)[work->header.mode]();
+    CALL_GUEST(handlers.steps[work->header.mode])();
     g_Scripts = AREA_SCRIPT_TABLE;
 }
 
@@ -28,44 +28,45 @@ static void func_800ADB74(void);
 static void Battle_EndEffect_800ADCA4(void);
 
 /* D_80096994 */
-BattleEffectStepHandlers g_BattleGeneIconStepHandlers = {GUEST_FN(Battle_GeneIconStart), GUEST_FN(Battle_GeneIconRun),
-                                                         GUEST_FN(Battle_EndEffect)};
-BattleEffectStepHandlers D_800969A0                   = {GUEST_FN(func_800AD71C), GUEST_FN(func_800AD808),
-                                                         GUEST_FN(Battle_EndEffect_800AD9AC)};
-BattleEffectStepHandlers D_800969AC                   = {GUEST_FN(func_800ADA4C), GUEST_FN(func_800ADB74),
-                                                         GUEST_FN(Battle_EndEffect_800ADCA4)};
+BattleEffectStepHandlers g_BattleGeneIconStepHandlers = {GUEST_CELL(Battle_GeneIconStart),
+                                                         GUEST_CELL(Battle_GeneIconRun), GUEST_CELL(Battle_EndEffect)};
+BattleEffectStepHandlers D_800969A0                   = {GUEST_CELL(func_800AD71C), GUEST_CELL(func_800AD808),
+                                                         GUEST_CELL(Battle_EndEffect_800AD9AC)};
+BattleEffectStepHandlers D_800969AC                   = {GUEST_CELL(func_800ADA4C), GUEST_CELL(func_800ADB74),
+                                                         GUEST_CELL(Battle_EndEffect_800ADCA4)};
 /* D_800969B8 */
-BattleEffectStepHandlers g_BattleCommandGridIconStepHandlers = {
-    GUEST_FN(Battle_CommandGridIconStart), GUEST_FN(Battle_CommandGridIconUpdate), GUEST_FN(Battle_EndEffect_800ADF9C)};
-Callback D_800969C4[8] = {
+BattleEffectStepHandlers g_BattleCommandGridIconStepHandlers = {GUEST_CELL(Battle_CommandGridIconStart),
+                                                                GUEST_CELL(Battle_CommandGridIconUpdate),
+                                                                GUEST_CELL(Battle_EndEffect_800ADF9C)};
+Callback                 D_800969C4[8]                       = {
     func_800AE574, func_800AE640, func_800AE6C8, func_800AE728,
     func_800AE82C, func_800AE640, func_800AE6C8, func_800AE728,
 };
 /* D_800969E4 */
 BattleChoicePanelModeHandlers g_BattleChoicePanelModeHandlers = {
-    GUEST_FN(Battle_RunAPPanelStep), GUEST_FN(Battle_RunChoiceBoxesStep), GUEST_FN(Battle_RunGeneListStep),
-    GUEST_FN(Battle_RunCommandListStep), GUEST_FN(Battle_RunCommandGridStep)};
+    GUEST_CELL(Battle_RunAPPanelStep), GUEST_CELL(Battle_RunChoiceBoxesStep), GUEST_CELL(Battle_RunGeneListStep),
+    GUEST_CELL(Battle_RunCommandListStep), GUEST_CELL(Battle_RunCommandGridStep)};
 /* D_800969F8 */
 BattleChoicePanelStepHandlers g_BattleAPPanelStepHandlers = {
-    GUEST_FN(Battle_APPanelOpen), GUEST_FN(Battle_APPanelSlideIn), GUEST_FN(Battle_APPanelSlideOut)};
+    GUEST_CELL(Battle_APPanelOpen), GUEST_CELL(Battle_APPanelSlideIn), GUEST_CELL(Battle_APPanelSlideOut)};
 volatile u8                   D_80096A04[4]                   = "%2d";
 /* D_80096A08 */
 BattleChoicePanelStepHandlers g_BattleChoiceBoxesStepHandlers = {
-    GUEST_FN(Battle_ChoiceBoxesOpen), GUEST_FN(Battle_ChoiceBoxesSlideIn), GUEST_FN(Battle_ChoiceBoxesSlideOut)};
+    GUEST_CELL(Battle_ChoiceBoxesOpen), GUEST_CELL(Battle_ChoiceBoxesSlideIn), GUEST_CELL(Battle_ChoiceBoxesSlideOut)};
 /* D_80096A14 */
 BattleGeneListStepHandlers g_BattleGeneListStepHandlers = {
-    GUEST_FN(Battle_GeneListOpen), GUEST_FN(Battle_GeneListSlideIn), GUEST_FN(Battle_GeneListSlideOut),
-    GUEST_FN(Battle_GeneListSlideLeft), GUEST_FN(Battle_GeneListSlideRight)};
+    GUEST_CELL(Battle_GeneListOpen), GUEST_CELL(Battle_GeneListSlideIn), GUEST_CELL(Battle_GeneListSlideOut),
+    GUEST_CELL(Battle_GeneListSlideLeft), GUEST_CELL(Battle_GeneListSlideRight)};
 /* D_80096A28 */
 char                          g_BattleFormatCount[4]          = "%d";
 /* D_80096A2C */
 char                          g_BattleFormatAP[8]             = "AP%2d";
 /* D_80096A34 */
 BattleChoicePanelStepHandlers g_BattleCommandListStepHandlers = {
-    GUEST_FN(Battle_CommandListOpen), GUEST_FN(Battle_CommandListSlideIn), GUEST_FN(Battle_CommandListSlideOut)};
+    GUEST_CELL(Battle_CommandListOpen), GUEST_CELL(Battle_CommandListSlideIn), GUEST_CELL(Battle_CommandListSlideOut)};
 /* D_80096A40 */
 BattleChoicePanelStepHandlers g_BattleCommandGridStepHandlers = {
-    GUEST_FN(Battle_CommandGridOpen), GUEST_FN(Battle_CommandGridSlideIn), GUEST_FN(Battle_CommandGridSlideOut)};
+    GUEST_CELL(Battle_CommandGridOpen), GUEST_CELL(Battle_CommandGridSlideIn), GUEST_CELL(Battle_CommandGridSlideOut)};
 /* D_80096A4C */
 char g_MenuInventoryCountFormat[8] = "%3d/%3d";
 /* D_80096A54 */

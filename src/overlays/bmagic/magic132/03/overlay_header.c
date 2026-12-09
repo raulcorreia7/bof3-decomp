@@ -3,6 +3,6 @@
 static EMIModuleId                                   s_BMagicModuleId = 0x1A2;
 /* D_801EEC04 */
 BMagicEffectStepHandlers g_BMagicOverlayModeHandlers ALIGNED(4)       = {
-    {GUEST_FN(BMagic_DoomBreathStart), GUEST_FN(BMagic_DoomBreathBrighten), GUEST_FN(BMagic_DoomBreathFade),
-     GUEST_FN(Effect_RequestTargetOnTimerZero), GUEST_FN(BMagic_DoomBreathEnd)}
+    {GUEST_CELL(BMagic_DoomBreathStart), GUEST_CELL(BMagic_DoomBreathBrighten), GUEST_CELL(BMagic_DoomBreathFade),
+     GUEST_CELL(Effect_RequestTargetOnTimerZero), GUEST_CELL(BMagic_DoomBreathEnd)}
 };

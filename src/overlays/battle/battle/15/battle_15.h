@@ -1150,7 +1150,7 @@ static inline void BattleRunHandlerQuad(s32 offset) {
     BattleSelectionEffectModeHandlers handlers;
     PartyMember*                      work;
 
-    handlers = *(BattleSelectionEffectModeHandlers*)((Callback*)&g_BattleCommandGridIconStepHandlers + offset);
+    handlers = *(BattleSelectionEffectModeHandlers*)((GuestCallback*)&g_BattleCommandGridIconStepHandlers + offset);
     CALL_GUEST(handlers.modes[SELF(PartyMember)->header.mode])();
     work = SELF(PartyMember);
     if ((work->header.flags != 0u) && (work->header.mode != 0u)) {

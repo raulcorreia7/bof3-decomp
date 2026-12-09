@@ -29,7 +29,7 @@ ASSERT_SIZE(SceneBandEffectStepHandlers, 0x0C);
 
 /* The overlay's three entry points. @source: read:Scene_UpdateEffect@0x801D0C10 */
 static SceneBandEffectStepHandlers D_801D0C04 = {
-    {GUEST_FN(Scene_EffectBegin), GUEST_FN(Scene_EffectEnd), GUEST_FN(Scene_UpdateEffectState)},
+    {GUEST_CELL(Scene_EffectBegin), GUEST_CELL(Scene_EffectEnd), GUEST_CELL(Scene_UpdateEffectState)},
 };
 
 /* func_801D0C10 */

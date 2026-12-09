@@ -367,12 +367,12 @@ MATCH static void Effect_End(void) {
 
 /* D_801EEC04 */
 static const BMagicChillStepHandlers s_BMagicChillStepHandlers = {
-    {GUEST_FN(BMagic_ChillStart), GUEST_FN(Effect_CountDownTimerCallSelector), GUEST_FN(BMagic_ChillWaitChildren),
-     GUEST_FN(BMagic_ChillSpawnMarks), GUEST_FN(Effect_StartOnZeroTick)}
+    {GUEST_CELL(BMagic_ChillStart), GUEST_CELL(Effect_CountDownTimerCallSelector), GUEST_CELL(BMagic_ChillWaitChildren),
+     GUEST_CELL(BMagic_ChillSpawnMarks), GUEST_CELL(Effect_StartOnZeroTick)}
 };
 /* D_801EEC18 */
 static const BMagicChillEnemyStepHandlers s_BMagicChillEnemyStepHandlers = {
-    {GUEST_FN(BMagic_ChillEnemyStart), GUEST_FN(Effect_AddActor), GUEST_FN(Effect_End)}
+    {GUEST_CELL(BMagic_ChillEnemyStart), GUEST_CELL(Effect_AddActor), GUEST_CELL(Effect_End)}
 };
 
 /* D_801F04B8 */

@@ -285,8 +285,8 @@ MATCH static void BMagic_DrawBurnFlameTris(void) {
 
 /* D_801EEC04 */
 static const BMagicBurnStepHandlers s_BMagicBurnStepHandlers = {
-    {GUEST_FN(BMagic_SpawnBurnFlames), GUEST_FN(BMagic_ApplyBurnDamage), GUEST_FN(Effect_NextStepOnWorkLastTick),
-     GUEST_FN(Effect_CountDownTimerNextStep), GUEST_FN(Effect_MarkDamagedOnZeroTick)}
+    {GUEST_CELL(BMagic_SpawnBurnFlames), GUEST_CELL(BMagic_ApplyBurnDamage), GUEST_CELL(Effect_NextStepOnWorkLastTick),
+     GUEST_CELL(Effect_CountDownTimerNextStep), GUEST_CELL(Effect_MarkDamagedOnZeroTick)}
 };
 
 /* D_801EFCD4 */

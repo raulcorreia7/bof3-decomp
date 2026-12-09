@@ -2,4 +2,5 @@
 
 /* D_801EEC00 */
 MagicModule g_BMagicModule = {
-    0x154, {{GUEST_FN(BMagic_EnlightenStart), GUEST_FN(BMagic_EnlightenApply), GUEST_FN(Effect_StartOnZeroTick)}}};
+    0x154,
+    {{GUEST_CELL(BMagic_EnlightenStart), GUEST_CELL(BMagic_EnlightenApply), GUEST_CELL(Effect_StartOnZeroTick)}}};

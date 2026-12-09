@@ -422,8 +422,8 @@ MATCH static void BMagic_HolocaustSparkDraw(void) {
 
 /* D_801EEC04 */
 static const BMagicHolocaustStepHandlers s_BMagicHolocaustStepHandlers = {
-    {GUEST_FN(BMagic_HolocaustStart), GUEST_FN(Effect_RequestTargetOnTimerZero),
-     GUEST_FN(Effect_MarkDamagedOnZeroTick)}
+    {GUEST_CELL(BMagic_HolocaustStart), GUEST_CELL(Effect_RequestTargetOnTimerZero),
+     GUEST_CELL(Effect_MarkDamagedOnZeroTick)}
 };
 
 /* D_801F05B4 */

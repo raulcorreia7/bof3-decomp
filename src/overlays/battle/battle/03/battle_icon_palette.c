@@ -26,11 +26,11 @@ DamageSpread g_BattleDamageSpread = {
 /* 0x801D0C84 */
 /* D_801D0C84 */
 StepHandlers5 g_BattleEvents = {
-    GUEST_FN(Battle_DoNothing_801DE690),
-    GUEST_FN(func_801DE698),
-    GUEST_FN(func_801DE754),
-    GUEST_FN(Battle_DoNothing_801DE690),
-    GUEST_FN(Battle_DoNothing_801DE7FC),
+    GUEST_CELL(Battle_DoNothing_801DE690),
+    GUEST_CELL(func_801DE698),
+    GUEST_CELL(func_801DE754),
+    GUEST_CELL(Battle_DoNothing_801DE690),
+    GUEST_CELL(Battle_DoNothing_801DE7FC),
 };
 
 /* D_801D0C98 */

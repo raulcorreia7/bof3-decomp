@@ -378,23 +378,24 @@ MATCH static void Effect_End(void) {
 
 /* D_801EEC10 */
 static const BMagicBoneDanceTaskStepHandlers s_BMagicBoneDanceTaskStepHandlers = {
-    {GUEST_FN(BMagic_BoneDanceStart), GUEST_FN(BMagic_BoneDanceWaitShake), GUEST_FN(BMagic_BoneDanceSpawnBones),
-     GUEST_FN(BMagic_BoneDanceWaitBones)}
+    {GUEST_CELL(BMagic_BoneDanceStart), GUEST_CELL(BMagic_BoneDanceWaitShake), GUEST_CELL(BMagic_BoneDanceSpawnBones),
+     GUEST_CELL(BMagic_BoneDanceWaitBones)}
 };
 /* D_801EEC20 */
 static const BMagicBoneDanceStepHandlers s_BMagicBoneDanceEffectModeHandlers = {
-    {GUEST_FN(BMagic_BoneDanceBoneUpdate), GUEST_FN(BMagic_BoneDanceShakeUpdate),
-     GUEST_FN(BMagic_BoneDanceGroundUpdate)}
+    {GUEST_CELL(BMagic_BoneDanceBoneUpdate), GUEST_CELL(BMagic_BoneDanceShakeUpdate),
+     GUEST_CELL(BMagic_BoneDanceGroundUpdate)}
 };
 /* D_801EEC2C */
 static const BMagicBoneDanceStepHandlers s_BMagicBoneDanceBoneStepHandlers = {
-    {GUEST_FN(BMagic_BoneDanceBoneStart), GUEST_FN(BMagic_BoneDanceBoneBounce), GUEST_FN(BMagic_BoneDanceBoneEnd)}
+    {GUEST_CELL(BMagic_BoneDanceBoneStart), GUEST_CELL(BMagic_BoneDanceBoneBounce),
+     GUEST_CELL(BMagic_BoneDanceBoneEnd)}
 };
 /* D_801EEC38 */
 static const BMagicBoneDanceStepHandlers s_BMagicBoneDanceShakeStepHandlers = {
-    {GUEST_FN(BMagic_BoneDanceShakeStart), GUEST_FN(BMagic_BoneDanceShakeRun), GUEST_FN(Effect_End_801EF81C)}
+    {GUEST_CELL(BMagic_BoneDanceShakeStart), GUEST_CELL(BMagic_BoneDanceShakeRun), GUEST_CELL(Effect_End_801EF81C)}
 };
 /* D_801EEC44 */
 static const BMagicBoneDanceStepHandlers s_BMagicBoneDanceGroundStepHandlers = {
-    {GUEST_FN(BMagic_BoneDanceGroundStart), GUEST_FN(BMagic_BoneDanceGroundFollow), GUEST_FN(Effect_End)}
+    {GUEST_CELL(BMagic_BoneDanceGroundStart), GUEST_CELL(BMagic_BoneDanceGroundFollow), GUEST_CELL(Effect_End)}
 };

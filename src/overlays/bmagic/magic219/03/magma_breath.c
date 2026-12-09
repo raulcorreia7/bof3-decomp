@@ -266,8 +266,8 @@ MATCH static void BMagic_MagmaBreathRecordDrawGlow(void) {
 
 /* D_801EEC04 */
 static const BMagicMagmaBreathStepHandlers s_BMagicMagmaBreathStepHandlers = {
-    {GUEST_FN(BMagic_MagmaBreathStart), GUEST_FN(BMagic_MagmaBreathSpawn), GUEST_FN(BMagic_MagmaBreathImpact),
-     GUEST_FN(Effect_MarkDamagedOnZeroTick)}
+    {GUEST_CELL(BMagic_MagmaBreathStart), GUEST_CELL(BMagic_MagmaBreathSpawn), GUEST_CELL(BMagic_MagmaBreathImpact),
+     GUEST_CELL(Effect_MarkDamagedOnZeroTick)}
 };
 
 /* D_801EF9E8 */

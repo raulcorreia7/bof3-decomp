@@ -358,8 +358,8 @@ MATCH static void BMagic_BlizzardTargetCenter(void) {
 
 /* D_801EEC10 */
 static const BMagicBlizzardShardStepHandlers s_BMagicBlizzardShardStepHandlers = {
-    {GUEST_FN(BMagic_BlizzardShardStart), GUEST_FN(BMagic_BlizzardShardGrow), GUEST_FN(Effect_CountDownTickerAndStep),
-     GUEST_FN(Effect_CountDownTimerStep), GUEST_FN(Effect_WaitThenEnd)}
+    {GUEST_CELL(BMagic_BlizzardShardStart), GUEST_CELL(BMagic_BlizzardShardGrow),
+     GUEST_CELL(Effect_CountDownTickerAndStep), GUEST_CELL(Effect_CountDownTimerStep), GUEST_CELL(Effect_WaitThenEnd)}
 };
 
 /* D_801F0408 */

@@ -286,8 +286,8 @@ MATCH static void BMagic_WardOfLightMoteDraw(void) {
 
 /* D_801EEC04 */
 static const BMagicWardOfLightStepHandlers s_BMagicWardOfLightStepHandlers = {
-    {GUEST_FN(BMagic_WardOfLightStart), GUEST_FN(BMagic_WardOfLightArmFade), GUEST_FN(BMagic_WardOfLightBrighten),
-     GUEST_FN(BMagic_WardOfLightFade), GUEST_FN(Effect_MarkDamagedOnZeroTick)}
+    {GUEST_CELL(BMagic_WardOfLightStart), GUEST_CELL(BMagic_WardOfLightArmFade), GUEST_CELL(BMagic_WardOfLightBrighten),
+     GUEST_CELL(BMagic_WardOfLightFade), GUEST_CELL(Effect_MarkDamagedOnZeroTick)}
 };
 
 /* D_801EFC88 */

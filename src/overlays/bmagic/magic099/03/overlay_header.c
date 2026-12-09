@@ -3,6 +3,6 @@
 static EMIModuleId                                   s_BMagicModuleId = 0x185;
 /* D_801EEC04 */
 BMagicEffectStepHandlers g_BMagicOverlayModeHandlers ALIGNED(4)       = {
-    {GUEST_FN(BMagic_MyollnirStart), GUEST_FN(BMagic_MyollnirFadeOut), GUEST_FN(BMagic_MyollnirWaitChildren),
-     GUEST_FN(Effect_BrightenPalette), GUEST_FN(BMagic_MyollnirEnd)}
+    {GUEST_CELL(BMagic_MyollnirStart), GUEST_CELL(BMagic_MyollnirFadeOut), GUEST_CELL(BMagic_MyollnirWaitChildren),
+     GUEST_CELL(Effect_BrightenPalette), GUEST_CELL(BMagic_MyollnirEnd)}
 };

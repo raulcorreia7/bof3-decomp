@@ -301,6 +301,6 @@ MATCH void BMagic_ElementalStrikeBurst(void) {
 
 /* D_801EEC18 */
 static const BMagicElementalStrikeCopyStepHandlers s_BMagicElementalStrikeCopyStepHandlers = {
-    {GUEST_FN(Effect_SetDuration), GUEST_FN(BMagic_ElementalStrikeCopyPlay), GUEST_FN(Effect_LowerTickerStepOnReady),
-     GUEST_FN(Effect_End_801EFAD4)}
+    {GUEST_CELL(Effect_SetDuration), GUEST_CELL(BMagic_ElementalStrikeCopyPlay),
+     GUEST_CELL(Effect_LowerTickerStepOnReady), GUEST_CELL(Effect_End_801EFAD4)}
 };

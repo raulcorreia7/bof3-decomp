@@ -736,19 +736,19 @@ MATCH void BMagic_AccessionBandGrow(void) {
 
 /* D_801EEC10 */
 static const BMagicAccessionCastStepHandlers s_BMagicAccessionSoloStepHandlers = {
-    {GUEST_FN(BMagic_AccessionCastStart), GUEST_FN(BMagic_AccessionCastWait), GUEST_FN(BMagic_AccessionSoloLoad),
-     GUEST_FN(BMagic_AccessionSoloShow), GUEST_FN(BMagic_AccessionTransformEnd)}
+    {GUEST_CELL(BMagic_AccessionCastStart), GUEST_CELL(BMagic_AccessionCastWait), GUEST_CELL(BMagic_AccessionSoloLoad),
+     GUEST_CELL(BMagic_AccessionSoloShow), GUEST_CELL(BMagic_AccessionTransformEnd)}
 };
 
 /* D_801EEC24 */
 static const BMagicAccessionCastStepHandlers s_BMagicAccessionMergeStepHandlers = {
-    {GUEST_FN(BMagic_AccessionCastStart), GUEST_FN(BMagic_AccessionCastWait), GUEST_FN(BMagic_AccessionMergeLoad),
-     GUEST_FN(BMagic_AccessionMerge), GUEST_FN(BMagic_AccessionTransformEnd)}
+    {GUEST_CELL(BMagic_AccessionCastStart), GUEST_CELL(BMagic_AccessionCastWait), GUEST_CELL(BMagic_AccessionMergeLoad),
+     GUEST_CELL(BMagic_AccessionMerge), GUEST_CELL(BMagic_AccessionTransformEnd)}
 };
 
 /* D_801EEC38 */
 static const BMagicAccessionSequenceStepHandlers s_BMagicAccessionSequenceStepHandlers = {
-    {GUEST_FN(BMagic_AccessionSequenceSpawnBand), GUEST_FN(BMagic_AccessionSequenceSpawnGlow),
-     GUEST_FN(BMagic_AccessionSequenceSpawnDome), GUEST_FN(BMagic_AccessionSequenceWait),
-     GUEST_FN(BMagic_AccessionWaitPhase), GUEST_FN(BMagic_AccessionSequenceEnd)}
+    {GUEST_CELL(BMagic_AccessionSequenceSpawnBand), GUEST_CELL(BMagic_AccessionSequenceSpawnGlow),
+     GUEST_CELL(BMagic_AccessionSequenceSpawnDome), GUEST_CELL(BMagic_AccessionSequenceWait),
+     GUEST_CELL(BMagic_AccessionWaitPhase), GUEST_CELL(BMagic_AccessionSequenceEnd)}
 };

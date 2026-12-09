@@ -3,4 +3,4 @@
 /* D_801EEC00 */
 MagicModule g_BMagicModule = {
     0x198,
-    {{GUEST_FN(BMagic_WhelpBreathInit), GUEST_FN(BMagic_WhelpBreathWaitGrown), GUEST_FN(Effect_PlayOnIdleTick)}}};
+    {{GUEST_CELL(BMagic_WhelpBreathInit), GUEST_CELL(BMagic_WhelpBreathWaitGrown), GUEST_CELL(Effect_PlayOnIdleTick)}}};

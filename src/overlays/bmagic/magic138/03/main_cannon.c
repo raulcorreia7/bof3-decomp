@@ -247,11 +247,12 @@ MATCH static void BMagic_MainCannonBlastPlay(void) {
 
 /* D_801EEC10 */
 static const BMagicMainCannonStepHandlers s_BMagicMainCannonShellStepHandlers = {
-    {GUEST_FN(BMagic_MainCannonShellAim), GUEST_FN(BMagic_MainCannonShellFly), GUEST_FN(Effect_End)}
+    {GUEST_CELL(BMagic_MainCannonShellAim), GUEST_CELL(BMagic_MainCannonShellFly), GUEST_CELL(Effect_End)}
 };
 /* D_801EEC1C */
 static const BMagicMainCannonStepHandlers s_BMagicMainCannonBlastStepHandlers = {
-    {GUEST_FN(BMagic_MainCannonBlastStart), GUEST_FN(BMagic_MainCannonBlastPlay), GUEST_FN(Effect_TickDownAndClear)}
+    {GUEST_CELL(BMagic_MainCannonBlastStart), GUEST_CELL(BMagic_MainCannonBlastPlay),
+     GUEST_CELL(Effect_TickDownAndClear)}
 };
 
 /* D_801EF72C */

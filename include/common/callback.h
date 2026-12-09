@@ -2,7 +2,6 @@
 #define COMMON_CALLBACK_H
 
 #include "types.h"
-#include "match/match.h"
 
 /* Callback is the plain void(void) entry used by dispatch tables and engine registrations. */
 typedef void (*Callback)(void);

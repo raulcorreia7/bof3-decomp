@@ -2,6 +2,6 @@
 
 /* D_80195F44 */
 AreaActionFadeStepHandlers g_AreaActionFadeStepHandlers = {
-    GUEST_FN(AreaAction_RollFade), GUEST_FN(AreaAction_ShowFind),        GUEST_FN(AreaAction_ShowFind),
-    GUEST_FN(AreaAction_ShowFind), GUEST_FN(AreaAction_WaitMessageFade), GUEST_FN(AreaAction_Fade),
+    GUEST_CELL(AreaAction_RollFade), GUEST_CELL(AreaAction_ShowFind),        GUEST_CELL(AreaAction_ShowFind),
+    GUEST_CELL(AreaAction_ShowFind), GUEST_CELL(AreaAction_WaitMessageFade), GUEST_CELL(AreaAction_Fade),
 };

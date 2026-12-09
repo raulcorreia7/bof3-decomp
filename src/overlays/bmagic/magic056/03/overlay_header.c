@@ -2,4 +2,4 @@
 
 /* D_801EEC00 */
 MagicModule g_BMagicModule = {
-    0x161, {{GUEST_FN(BMagic_SacrificeInit), GUEST_FN(BMagic_SacrificeEnd), GUEST_FN(Effect_StartPlaying)}}};
+    0x161, {{GUEST_CELL(BMagic_SacrificeInit), GUEST_CELL(BMagic_SacrificeEnd), GUEST_CELL(Effect_StartPlaying)}}};

@@ -11,7 +11,7 @@ typedef struct BMagicGridActorStepHandlers {
 
 /* D_801EEC10 */
 static const BMagicGridActorStepHandlers s_BMagicPrismActorStepHandlers = {
-    {GUEST_FN(BMagic_PrismActorShow), GUEST_FN(BMagic_PrismActorWait), GUEST_FN(Effect_End)}
+    {GUEST_CELL(BMagic_PrismActorShow), GUEST_CELL(BMagic_PrismActorWait), GUEST_CELL(Effect_End)}
 };
 static Callback s_BMagicPrismWaveStepHandlers[];
 static Callback s_BMagicPrismFlashStepHandlers[];

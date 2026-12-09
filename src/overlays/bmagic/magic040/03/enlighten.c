@@ -228,8 +228,8 @@ MATCH static void BMagic_DrawShrinkingRing(void) {
 
 /* D_801EEC10 */
 static const BMagicEnlightenRaysStepHandlers s_BMagicEnlightenRayStepHandlers = {
-    {GUEST_FN(BMagic_EnlightenRaysPlace), GUEST_FN(Effect_CountUpTimersAndStep), GUEST_FN(Effect_HoldWaveStep),
-     GUEST_FN(Effect_CountDownTimer)}
+    {GUEST_CELL(BMagic_EnlightenRaysPlace), GUEST_CELL(Effect_CountUpTimersAndStep), GUEST_CELL(Effect_HoldWaveStep),
+     GUEST_CELL(Effect_CountDownTimer)}
 };
 
 /* D_801EFC6C */

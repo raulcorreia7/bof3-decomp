@@ -376,10 +376,10 @@ MATCH static void BMagic_FocusAuraDrawDisc(void) {
 
 /* D_801EEC10 */
 static const BMagicFocusAuraStepHandlers s_BMagicFocusAuraStepHandlers = {
-    {GUEST_FN(BMagic_FocusAuraStart), GUEST_FN(BMagic_FocusAuraGrow), GUEST_FN(BMagic_FocusAuraSwell),
-     GUEST_FN(BMagic_FocusAuraBrighten), GUEST_FN(BMagic_FocusAuraFade), GUEST_FN(BMagic_FocusAuraEnd)}
+    {GUEST_CELL(BMagic_FocusAuraStart), GUEST_CELL(BMagic_FocusAuraGrow), GUEST_CELL(BMagic_FocusAuraSwell),
+     GUEST_CELL(BMagic_FocusAuraBrighten), GUEST_CELL(BMagic_FocusAuraFade), GUEST_CELL(BMagic_FocusAuraEnd)}
 };
 /* D_801EEC28 */
 static const BMagicFocusMoteStepHandlers s_BMagicFocusMoteStepHandlers = {
-    {GUEST_FN(BMagic_FocusMoteStart), GUEST_FN(BMagic_FocusMoteGrow), GUEST_FN(Effect_CountDownTimer)}
+    {GUEST_CELL(BMagic_FocusMoteStart), GUEST_CELL(BMagic_FocusMoteGrow), GUEST_CELL(Effect_CountDownTimer)}
 };

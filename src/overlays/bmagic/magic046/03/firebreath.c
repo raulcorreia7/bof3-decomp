@@ -331,7 +331,8 @@ MATCH static void BMagic_FirebreathMoteDrawFlare(void) {
 
 /* D_801EEC1C */
 static const BMagicFirebreathMoteStepHandlers s_BMagicFirebreathMoteStepHandlers = {
-    {GUEST_FN(BMagic_FirebreathMoteStart), GUEST_FN(BMagic_FirebreathMoteFlow), GUEST_FN(BMagic_FirebreathMoteFade)}
+    {GUEST_CELL(BMagic_FirebreathMoteStart), GUEST_CELL(BMagic_FirebreathMoteFlow),
+     GUEST_CELL(BMagic_FirebreathMoteFade)}
 };
 
 /* D_801EFF34 */
