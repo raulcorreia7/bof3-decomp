@@ -274,6 +274,14 @@ PY
 		echo "$shared"
 		bad=1
 	fi
+	# A .c file gains no `extern` line (a declaration lives in a header; a shared `.inc.c` counts as its header).
+	externs='^[[:space:]]*extern[[:space:]]'
+	extern_now=$(git grep -hcE "$externs" -- 'src/*.c' ':!src/*.inc.c' | awk '{n += $1} END {print n + 0}')
+	extern_before=$(git grep -hcE "$externs" "$base" -- 'src/*.c' ':!src/*.inc.c' | awk '{n += $1} END {print n + 0}')
+	if [ "$extern_now" -gt "$extern_before" ]; then
+		echo "check-tree: $((extern_now - extern_before)) more extern lines in .c files than $base; declare the symbol in a header"
+		bad=1
+	fi
 	[ "$bad" = 0 ] || exit 1
 fi
 python3 tools/checks/sources.py

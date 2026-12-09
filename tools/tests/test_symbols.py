@@ -101,3 +101,29 @@ def test_merge_driver_unions_rows_in_address_order(tmp_path) -> None:
     ours = write("ours", one, three)
     assert merge_symbols.main(base, ours, write("theirs", one, two)) == 0
     assert (tmp_path / "ours").read_text() == f'["a/00"]\n{one}\n{two}\n{three}\n'
+
+
+def test_symtab_add_and_update_row_keep_address_and_key_order() -> None:
+    from bof3.symbols import symtab
+
+    text = "\n".join(
+        [
+            '["exe/a"]',
+            'A = { addr = 0x00000010, alias = true, source = "a view" }',
+            "C = { addr = 0x30 }",
+            "",
+            '["exe/c"]',
+            "Z = { addr = 0x1 }",
+            "",
+        ]
+    )
+    row = symtab.format_row("B", 0x20, type="func", size=8, source="seen at x")
+    out = symtab.add_row(text, "exe/a", "B", row, 0x20).split("\n")
+    assert [line[:1] for line in out[1:4]] == ["A", "B", "C"]
+    updated = symtab.update_row(text, "exe/a", "A", type="u16", size=4, field=None)
+    assert updated is not None
+    assert (
+        updated.split("\n")[1]
+        == 'A = { addr = 0x00000010, type = "u16", size = 0x4, alias = true, source = "a view" }'
+    )
+    assert symtab.update_row(text, "exe/a", "Z", size=4) is None

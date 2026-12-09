@@ -1,5 +1,5 @@
 # shellcheck shell=sh
-# Sourced by tools/pre_push.sh and tools/check_asm.sh: pick the ref a branch is compared with.
+# Sourced by tools/pre_push.sh: pick the ref a branch is compared with.
 
 # Print the newest of public/main, origin/main and main (the one the others are ancestors of); print nothing when none exists.
 # A ref at HEAD itself is skipped while another exists: work committed on main compares with the remote main, not with

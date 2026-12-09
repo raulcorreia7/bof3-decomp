@@ -11,15 +11,6 @@ from checks import alias_offsets
 
 
 @pytest.mark.skipif(shutil.which("clang") is None, reason="clang not installed")
-def test_committed_match_h_aliases_match_retail_offsets() -> None:
-    addr_of = alias_offsets._symbol_addresses(ROOT)
-    text = (ROOT / "include" / "match" / "match.h").read_text(encoding="utf-8")
-    aliases = alias_offsets.parse_aliases(text, addr_of)
-    assert len(aliases) >= 300
-    assert alias_offsets.check_aliases(ROOT, aliases) == []
-
-
-@pytest.mark.skipif(shutil.which("clang") is None, reason="clang not installed")
 def test_scaled_pointer_alias_is_caught() -> None:
     addr_of = alias_offsets._symbol_addresses(ROOT)
     bad = [

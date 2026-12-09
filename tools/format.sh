@@ -45,5 +45,16 @@ if [ -n "$check" ]; then
 	[ -x "$pyright" ] || pyright=$(command -v "${PYRIGHT:-pyright}" || true)
 	[ -n "$pyright" ] || { echo "format: no pyright; Pyright comes with tools/setup.sh --dev" >&2; exit 1; }
 	"$pyright" -p pyproject.toml >/dev/null || { "$pyright" -p pyproject.toml; exit 1; }
+	sh_files=$(git ls-files 'tools/*.sh' 'bin/*')
+	if [ -n "$sh_files" ]; then
+		for f in $sh_files; do sh -n "$f" || exit 1; done
+	fi
+	tool_sh=$(git ls-files 'tools/*.sh')
+	if [ -n "$tool_sh" ]; then
+		shellcheck=$(pick shellcheck "${SHELLCHECK:-}")
+		[ -n "$shellcheck" ] || { echo "format: no shellcheck; ShellCheck comes with tools/setup.sh --dev" >&2; exit 1; }
+		# shellcheck disable=SC2086
+		"$shellcheck" --severity=warning $tool_sh
+	fi
 fi
 if [ -n "$check" ]; then "$dprint" check; else "$dprint" fmt; fi
