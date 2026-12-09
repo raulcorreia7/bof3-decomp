@@ -5,18 +5,18 @@ score, a marker or a disassembler opinion is a lead.
 
 ## Route
 
-Every function is matched. To redo or polish one, start from its asm with [m2c](toolchain.md#m2c),
+Every function is matched. To redo or polish one, start from its asm with `m2c`,
 `tools/match.sh` and [diagnose](#diagnose).
 
 An `EXACT` draft still needs `check-<image>`, a name from evidence and the
-[shared-body](conventions.md#shared-bodies) treatment.
+[shared-body](layout.md#shared-code-incc) treatment.
 
 Fix causes before functions:
 
 - Group the open functions by cause (their `INCLUDE_ASM` rows). A shared fix that unblocks a
   group (header type, struct layout, prototype, data declaration, compiler flag) comes before
   per-function tries.
-- Reuse matched twins and idioms ([coddog](toolchain.md#coddog)); a matched twin is shared, not
+- Reuse matched twins and idioms (`bin/coddog`); a matched twin is shared, not
   lifted again. A cluster is worth a look only while one member is still `INCLUDE_ASM`:
   `bin/coddog cluster <target>` names the lead, `bin/coddog match <target> <lead> -t 0.99` lists
   the members. Every cluster in the 64 area images is fully matched, so the twin route is spent
@@ -27,49 +27,7 @@ Fix causes before functions:
   counted, never recovered as game source.
 
 Only the image link proves bytes. A new header, `hand/` file or `NON_MATCHING` marker changes the
-build graph ([reconfigure](toolchain.md#reconfigure)).
-
-## Gates
-
-`check-<image>` proves one image (`sha1sum -c` accepts the linked payload), `check` every image.
-Hygiene gates (`check-format`, `check-asm`, `markers`, `addrs`, `kept`) are listed in
-[tools: pre-push](../tools/README.md#pre-push). A failed build or an unsupported flag is a failure,
-never a match; a percentage only ranks work.
-
-## Markers and unmatched bodies
-
-Every function links from its `.c`. A function without C is one `INCLUDE_ASM(<row>);` line (splat's
-`create_c_files` writes it). Every lifted function carries one status marker at the start of its
-definition line, so `git grep -c '^MATCH '` counts the matched functions. The markers expand to
-nothing and take no `FAKE:` note.
-
-- `MATCH`: this C is the original and compiles to the retail bytes; a plain definition; a C match.
-- `NON_MATCHING`: a C draft; the split assembly builds until it matches; debt.
-- Hand-written assembly (`#if USE_ASM` / `#else`): the original was hand-written assembly (`asm/<target>/hand/`)
-  and the `#else` branch holds its plain (unmarked) C equivalent with the assembly's inputs, outputs and
-  effects plus a note on why C89 cannot express it. `USE_ASM` is derived automatically in `include/match/match.h`
-  (`1` under `-DTARGET_PSX=1` without `NON_MATCHING`; `0` under `-DTARGET_PSX=0` or `NON_MATCHING`).
-  `check_markers.py` requires a `#if USE_ASM` ... `#else` C model for every function in `asm/<target>/hand/`
-  and allows unmarked non-inline definitions nowhere else; counted apart, not debt.
-
-A draft builds only with `-DNON_MATCHING`; the matching build links the split assembly:
-
-```c
-#ifdef NON_MATCHING
-NON_MATCHING void func_<ADDR>(void) {
-    <body>
-}
-#else
-INCLUDE_ASM(func_<ADDR>);
-#endif
-```
-
-`check-markers` refuses a new draft: every function is matched.
-
-The build passes the image's asm folder as `-DASM_DIR="build/asm/<target>"` (`asm/<target>/hand`
-for authored assembly), so `INCLUDE_ASM` takes only the unit name. A match removes one
-`INCLUDE_ASM` line; `check-asm` fails when the tree has more than the merge base with
-`origin/main`.
+build graph ([reconfigure](toolchain.md#reconfigure-triggers)).
 
 ## Jump tables
 
@@ -106,40 +64,6 @@ no statics or data, so split the unit at the table functions:
 Examples: `scenario/scena06/00` unit `6A0`, `bmagic/magic060/00` unit `BMagic_Effect`. A table in a
 different segment from its function does not pair (`etc/start/08`): it needs the table bytes in the
 function's own C file until the switch is written.
-
-## Helpers
-
-Shared helpers, inline functions and macro forms: [helpers](conventions.md#helpers).
-
-### Address seams
-
-The only spellings that carry a literal address or offset; each is a seam to replace with a symbol
-or member once the evidence exists.
-
-- `MEM(type, addr)`, `MEM_PTR`: a fixed RAM address with no symbol yet.
-- `HW_REF(type, addr)`: a hardware register (`include/psx/hw.h` names them).
-- `SP*`: the scratchpad (`include/sys/scratchpad.h`).
-- `FAKE_VOLATILE(type, x)`: a volatile access the hardware or a shared buffer needs; not a fake helper.
-
-### Fake-match helpers
-
-Idiomatic C that matches comes first. A fake-match helper is a measured constraint for compiler
-behaviour C cannot express; `include/match/match.h` defines them and they are inert outside the
-matching build (`check-plain` proves the sources build that way). Try in order: correct types and
-signedness, the original control flow, temporary lifetimes and declaration order, casts and
-grouping, the unit's compiler profile, then a helper. Prefer benign over harmful: a pointer local,
-a recomputed address or a statement reorder usually moves the allocator before a pin does.
-
-- Benign: `FAKE_VOLATILE_PTR`, `FAKE_BARRIER`, `FAKE_ORDER_FENCE` (the empty boundary), `FAKE(...)` (a dead scheduling no-op compiled out on host), a bare
-  `do { ... } while (0)` block, `FAKE_STACK_PADS` (retail frame bytes nothing explains).
-- Harmful: `FAKE_REG` (register pin), `FAKE_CLOBBER_*`, `FAKE_OPAQUE`/`FAKE_USE`.
-
-Each use carries an adjacent `/* FAKE: <reason>. */`; a dummy local counts as one, and its note
-carries the best pure-C score. A statement run the scheduler must hold in place is a plain
-`do { ... } while (0)` block; one that stands in three or more functions becomes a named statement
-macro (`SYS_DISPATCH_INDEX`). Each block level adds to the loop weight of the
-values inside and can change register allocation; `quality.py` reports bare blocks by nest depth.
-A raw `__asm__`, a bare `register ... asm("reg")` or a `.word` is not source.
 
 ## Diagnose
 
@@ -606,52 +530,6 @@ Each rule below: what the pass does, then the symptom it explains.
 
 A register tie in cc1's own `.s` (`-S` before maspsx) is allocation, not assembler expansion. A cc1 flag (`-fno-strength-reduce`, `-fno-expensive-optimizations`, `-fno-rerun-cse-after-loop`, `-fno-cse-follow-jumps`, `-fno-schedule-insns`) did not replace a loop-offset pin, and the build has one `-O2` for every unit (`Fairy_ProgressType5Rooms`).
 
-## Polish
-
-Polish is part of every match: an exact function lands only after it reads the way its original
-programmer wrote it ([the rule](conventions.md#write-it-as-the-original-programmer-did)). It is the
-most human-accurate C that still byte-matches:
-
-- no cast the bytes do not need and no pointer math: real types and fields (`FIELD` at most);
-- no `temp_v0` or `var_s1` names; evidence-backed names ([names](naming.md#names)), the lint score
-  breaking the last tie;
-- `g_Self` and its members, not a `WORK` or `SP_PTR` view; `g_Game.members[i]`, not `D_801461xx`;
-- named constants ([values](conventions.md#how-a-value-is-written)); decimal for timers, sizes,
-  positions and colours; `sizeof` for sizes;
-- `for` with init, condition and step; a `do`-`while` or `goto` where the bytes need one;
-- `bin/coddog` before matching a function that may have twins.
-
-Style: [language and formatting](conventions.md#language-and-formatting).
-
-Within one function work in this order: symbols in `config/symbols/<image>.toml`, constants, types
-and fields in the headers, control flow, names, comments. Run `check-<image>` after every step and
-revert a step that breaks the match instead of compensating with a helper. A missing type or member
-is a `needs: type` line ([types](conventions.md#casts-become-member-access)). Stop when the image
-check passes and each remaining finding is `kept: <reason>`.
-
-A per-slot column (`u8 D_X[ENTITY_MAX][ACTOR_SIZE]`, `D_X[i * BATTLE_PARTY_STRIDE]`, `(&D_X)[off]`)
-becomes `g_Actors[i].member` or `g_Game.members[i].member` unless the function already holds
-another base for the same record: `tools/match.sh` then reports a shorter function, because the
-member form lets CSE merge the column's `lui` pair with the record's. Keep the column and its
-`FAKE:` note in that function and fold every other user.
-
-Across functions, collect every consumer's offsets, widths and strides, then place the type: in the
-image header when two or more consumers in one image use it, in `include/<subsystem>/` when proven
-across images. A union is only for one offset that holds different proven types.
-
-## Traps
-
-- a split failure with `Duplicate symbol detected` (two names for one address in a target's table) → search `config/symbols/<image>.toml` for `0xADDR`; keep one name, or mark the other `alias = true` (the link still reads it); then `make`
-- a clean diff against stale names (`asm/` split before a symbol edit) → `make`; the `.splat.stamp` records the config
-- a target looks complete but a function is unlifted (code inside a `T_*`/`bin` subsegment) → split the subsegment at the function offset, re-splat, lift
-- a function in a multi-function unit never matches (the byte gate compares the whole subsegment) → split at each `glabel`/`jr $ra` boundary
-- a `.rodata` placement fails after declaration (jump-table entries are code addresses) → fix code size first, then declare the placement
-- a duplicate looks shared across two overlays (equal addresses in independent images) → resolve against each caller's load base; consolidate only outside the image
-- a green score with a wrong symbol (relocations masked) → read `.rel`; search the symbol maps; only the image link proves
-- `kept` fails with `N name(s) lost or degraded` after a rename (the old name exists at the base ref; the gate reads commit messages) → add `Renamed: <old> -> <new>` (a rename), `Folded: <record> -> <generic>` (a record folded into a role typedef of the same size and layout) or `Kept-Removed: <name> <reason>` to the pull request body: the squash commit takes the body as its message, so a line only in a branch commit is lost at merge (`PR_BODY="$(cat body.md)" tools/pre_push.sh` checks it before you push)
-- `names` reports `arg0: an unnamed parameter` on lines the change did not write (the formatter realigns the whole declaration block, so old mechanical parameters count as added lines) → name the parameters in the header while it is open (`task` for a `MenuPanelTask*`)
-- `too many arguments` or `number of arguments doesn't match prototype` after completing a `()` shadow (one address has twins with different shapes: Area_ChimeraInitDots takes none in area016 and is called with two in area197, and func_800AF3A0 takes `VECTOR, s16` while magic108 passes five words) → keep `()` for that name, or document the caller's shape beside the prototype
-
 ## Known blockers
 
 What already failed or helped; read the lever before a long try.
@@ -676,7 +554,7 @@ What already failed or helped; read the lever before a long try.
 - a masked parameter in `v1` across an `if` in a loop → a local set from the mask before each use, set twice
 - an `s32` local from a table byte read only as a loop bound → retail's width (`u16 count`); retype one local at a time by script
 - a counted tile loop hoists a scratchpad address retail rebuilds per tile → walk the tile pointer with a label and a signed end comparison
-- a difference that looks like another GCC build, flag or ASPSX version → none: 25 GCC builds, 46 flags, 14 maspsx settings and 182 pairs brought no open draft within 3; a flag that frees one helper breaks its image ([chain](toolchain.md#compiler-chain))
+- a difference that looks like another GCC build, flag or ASPSX version → none: 25 GCC builds, 46 flags, 14 maspsx settings and 182 pairs brought no open draft within 3; a flag that frees one helper breaks its image ([chain](toolchain.md#compiler-chain-and-identity))
 - fixed-point arguments shifted in place after moving to saved registers, no local coordinate slots → `Coord` by value, integer half updated in place; separate union locals reserve extra frame bytes
 - a `volatile` sub-word load keeps the `andi 0xff` mask whatever the destination type, and a `volatile` pointer local is spilled: the frame grows 8 bytes
 - two arms that share a tail in retail but differ in the draft → GCC's `jump2` shares only identical tails, so make the arm tails differ enough that it cannot merge them; it never cross-jumps into another case body
