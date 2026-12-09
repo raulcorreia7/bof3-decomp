@@ -97,6 +97,20 @@ def test_definition_counts_ps1_elements_from_the_row() -> None:
     assert definition(Entry("g_F", 0, "", 0x6)) == "u8 g_F[0x6];"
     assert definition(Entry("g_G", 0)) is None
     assert definition(Entry("g_H", 0, "u32", 6)) is None
+    assert (
+        definition(Entry("g_I", 0, "AreaMap", 0x40), ("AreaMap", "")) == "AreaMap g_I;"
+    )
+    assert (
+        definition(Entry("g_J", 0, "u8", 0x364), ("u8", "[7][124]"))
+        == "u8 g_J[7][124];"
+    )
+    assert (
+        definition(Entry("g_K", 0, "POLY_FT4", 0x14000), ("POLY_FT4", "[][2]"))
+        == "POLY_FT4 g_K[(0x14000 / PSX_SIZEOF(POLY_FT4)) / (2)][2];"
+    )
+    assert (
+        definition(Entry("g_L", 0, "u8", 1), ("volatile u8", "")) == "volatile u8 g_L;"
+    )
 
 
 def test_every_native_image_gets_a_data_unit_that_includes_its_prefix() -> None:
@@ -143,15 +157,21 @@ def test_the_host_sdk_spells_the_ps1_long_as_32_bits_and_keeps_tag_cells() -> No
         "typedef struct { long vx; unsigned long mask; } V;\n"
         "typedef struct { u_long tag; u_char code; } P;\n"
         "extern long RotTransPers(SVECTOR *v0, long *sxy);\n"
+        '#define gte_ldv0( r0 ) __asm__ volatile ( \\\n\t"lwc2 $0, 0(%0)" : : "r"(r0))\n'
+        '#define gte_rtps() __asm__ volatile ( "nop" )\n'
     )
     assert "psx_long_t vx; psx_ulong_t mask;" in text
     assert "O_TAG tag;" in text
     assert "extern psx_long_t RotTransPers(SVECTOR *v0, psx_long_t *sxy);" in text
+    assert "#define gte_ldv0( r0 ) ((void)(r0))" in text
+    assert "#define gte_rtps() ((void)0)" in text
+    assert "__asm__" not in text
     assert records(text) == {"V": False, "P": True}
 
 
 def test_data_by_address_routes_through_the_slot_runtime_except_static_inits() -> None:
     from build.native import (
+        SlotExport,
         _static_init_data_refs,
         data_declarations,
         data_macro,
@@ -181,12 +201,14 @@ def test_data_by_address_routes_through_the_slot_runtime_except_static_inits() -
     w = world(root, ["exe/slus_004_22", "emi/scenario/scena06/00"])
     text = slots_text(
         w,
-        {},
         {
-            "emi/scenario/scena06/00": {
-                0x801FE4E4: (1, "g_SceneSavedPartySize", "src/a.c")
-            }
+            "emi/scenario/scena06/00": [
+                SlotExport("func", 0x801F7000, 0, "func_801F7000", "src/a.c"),
+                SlotExport("data", 0x801FE4E4, 1, "g_SceneSavedPartySize", "src/a.c"),
+            ]
         },
     )
+    assert "native_export_801F7000__emi_scenario_scena06_00" in text
     assert "native_data_export_801FE4E4__emi_scenario_scena06_00" in text
+    assert "native_slot_lookup(" in text
     assert "void* native_slot_data(" in text
