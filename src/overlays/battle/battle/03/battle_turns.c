@@ -173,16 +173,21 @@ MATCH void Battle_TurnNextPick(void) {
             dy                       = D_801EB0B1[(u16)index];
             g_Battle.target_screen_y = actor->screen_y.value + dy;
             g_Battle.target_screen_depth = actor->depth;
-        } else {
-            g_Battle.selected_actor      = (PartyMember*)&ENEMY_COMBATANT(target);
-            g_Battle.active_turn         = (BattleTurn*)&ENEMY_COMBATANT(target).turn.command.target;
-            target_enemy                 = target - 3;
-            actor                        = g_BattleSelectedActor;
-            g_Battle.target_screen_x     = actor->screen_x.value + g_BattleEnemyBattlers[target_enemy].panel_offset_x;
-            dy                           = g_BattleEnemyBattlers[target_enemy].panel_offset_y;
-            g_Battle.target_screen_y     = actor->screen_y.value + dy;
-            g_Battle.target_screen_depth = actor->depth;
-        }
+        } else
+#ifdef AVOID_UB
+            /* Retail indexes g_BattleEnemyBattlers[target - 3] even when target_selector carries a non-single-target flag (e.g. 0x40). */
+            if ((u32)(target - BATTLE_PARTY_CHARACTERS_COUNT) < 8U)
+#endif
+            {
+                g_Battle.selected_actor  = (PartyMember*)&ENEMY_COMBATANT(target);
+                g_Battle.active_turn     = (BattleTurn*)&ENEMY_COMBATANT(target).turn.command.target;
+                target_enemy             = target - 3;
+                actor                    = g_BattleSelectedActor;
+                g_Battle.target_screen_x = actor->screen_x.value + g_BattleEnemyBattlers[target_enemy].panel_offset_x;
+                dy                       = g_BattleEnemyBattlers[target_enemy].panel_offset_y;
+                g_Battle.target_screen_y = actor->screen_y.value + dy;
+                g_Battle.target_screen_depth = actor->depth;
+            }
         g_Battle.phase.sub_step++;
         g_Battle.turn_cursor++;
         return;
