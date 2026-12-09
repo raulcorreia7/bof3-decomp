@@ -130,11 +130,11 @@ MATCH void BMagic_FlyingKickInit(void) {
     PartyMember* work;
     u32          index;
 
-    SELF(PartyMember)->facing             = g_BattleEffectBattler->facing;
-    SELF(PartyMember)->pos.x.fixed        = g_BattleEffectBattler->pos.x.fixed;
-    SELF(PartyMember)->pos.y.fixed        = g_BattleEffectBattler->pos.y.fixed;
-    SELF(PartyMember)->pos.z.part.integer = g_BattleEffectBattler->pos.z.part.integer;
-    SELF(PartyMember)->param.timer        = 1;
+    SELF(PartyMember)->facing           = g_BattleEffectBattler->facing;
+    SELF(PartyMember)->pos.x.fixed      = g_BattleEffectBattler->pos.x.fixed;
+    SELF(PartyMember)->pos.y.fixed      = g_BattleEffectBattler->pos.y.fixed;
+    COORD_INT(SELF(PartyMember)->pos.z) = COORD_INT(g_BattleEffectBattler->pos.z);
+    SELF(PartyMember)->param.timer      = 1;
     Battle_SelectActiveBattlerScript(8, 0);
     index = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_CHARGE_FLYING_KICK);
     Effect_CopyActiveBattlerToSlot(index);

@@ -124,22 +124,22 @@ MATCH static void func_801F3274(void) {
     s32           corner;
     AreaQuadPart* quad;
 
-    part = D_801F4250[SELF(Actor)->pos.x.part.integer][0];
-    if (part < D_801F4250[SELF(Actor)->pos.x.part.integer][1]) {
+    part = D_801F4250[COORD_INT(SELF(Actor)->pos.x)][0];
+    if (part < D_801F4250[COORD_INT(SELF(Actor)->pos.x)][1]) {
         quad = &D_801F4294[part];
         do {
             prim = (POLY_FT4*)g_GfxPrimCursor;
             SetPolyFT4(prim);
             SetShadeTex(prim, 0);
-            x.part.integer = (((quad->cell.packed >> 24) - 0x80) << 7) + 0x40;
-            y.part.integer = ((((quad->cell.packed >> 16) & 0xFF) - 0x80) << 7) + 0x40;
+            COORD_INT(x) = (((quad->cell.packed >> 24) - 0x80) << 7) + 0x40;
+            COORD_INT(y) = ((((quad->cell.packed >> 16) & 0xFF) - 0x80) << 7) + 0x40;
             for (corner = 0; corner < 4; corner++) {
                 g_ScratchPadVectors[corner].vx =
-                    x.part.integer - (D_801F4258[(&D_801F4294[part])->cell.bytes[1]][corner][0] * 128);
+                    COORD_INT(x) - (D_801F4258[(&D_801F4294[part])->cell.bytes[1]][corner][0] * 128);
                 g_ScratchPadVectors[corner].vy =
-                    y.part.integer - (D_801F4258[(&D_801F4294[part])->cell.bytes[1]][corner][1] * 128);
+                    COORD_INT(y) - (D_801F4258[(&D_801F4294[part])->cell.bytes[1]][corner][1] * 128);
                 g_ScratchPadVectors[corner].vz =
-                    SELF(Actor)->pos.z.part.integer + (D_801F4258[(&D_801F4294[part])->cell.bytes[1]][corner][2] * 128);
+                    COORD_INT(SELF(Actor)->pos.z) + (D_801F4258[(&D_801F4294[part])->cell.bytes[1]][corner][2] * 128);
             }
             RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
                           &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2,
@@ -155,7 +155,7 @@ MATCH static void func_801F3274(void) {
             }
             part++;
             quad = &D_801F4294[part];
-        } while (part < D_801F4250[SELF(Actor)->pos.x.part.integer][1]);
+        } while (part < D_801F4250[COORD_INT(SELF(Actor)->pos.x)][1]);
     }
 }
 

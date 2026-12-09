@@ -41,16 +41,16 @@ MATCH void Actor_ScrollScriptStep(void) {
         return;
     }
     list   = ((AreaLoad*)g_AreaLoads[g_GameArea.area_id])->camera_scripts;
-    target = list[D_80143FBF];
+    target = list[g_ScrollActor.script_state.script_index];
     SELF_SET(&g_ScrollActor);
-    sel        = Script_Run(&g_ScrollActor.script_state, target);
-    D_80143F50 = sel;
+    sel                          = Script_Run(&g_ScrollActor.script_state, target);
+    g_ScrollActor.base.direction = sel;
     if (g_ScrollActor.script_state.flags & 0x8) {
         g_ScrollActor.script_state.flags &= 0xF7;
-        g_AreaScrollMode = 0;
-        g_AreaScrollStep = 0;
-        D_80143F4B       = 0;
-        D_80143FC0       = 3;
+        g_AreaScrollMode                     = 0;
+        g_AreaScrollStep                     = 0;
+        g_ScrollActor.base.vars[0]           = 0;
+        g_ScrollActor.script_state.move_mode = 3;
         return;
     }
     if (sel == GAME_NONE) {
@@ -65,22 +65,23 @@ MATCH void Actor_ScrollScriptStep(void) {
                 g_ScrollActor.script_state.flags &= 0xFB;
             } else {
                 range *= 2;
-                g_AreaCameraSpeed = (g_RouteSpeedScale[D_80143FC0] * 8);
-                step = (D_80143F84 - TO_COORD(Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY))) /
-                       ((0x80 / g_AreaCameraSpeed) * (range >> 16));
-                g_AreaCameraHeightDelta = 0;
-                g_AreaScrollStep        = 3;
-                g_ScrollHeight          = g_AreaCameraHeight;
-                *px                     = g_PartyX;
-                *py                     = g_PartyY;
-                D_80143F5C              = step;
+                g_AreaCameraSpeed        = (g_RouteSpeedScale[g_ScrollActor.script_state.move_mode] * 8);
+                step                     = (g_ScrollActor.base.pos.z.fixed -
+                                            TO_COORD(Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY))) /
+                                           ((0x80 / g_AreaCameraSpeed) * (range >> 16));
+                g_AreaCameraHeightDelta  = 0;
+                g_AreaScrollStep         = 3;
+                g_ScrollHeight           = g_AreaCameraHeight;
+                *px                      = g_PartyX;
+                *py                      = g_PartyY;
+                g_ScrollActor.base.vel.z = step;
                 return;
             }
         } else {
             g_AreaScrollTargetX = g_PartyX;
             g_AreaScrollTargetY = g_PartyY;
             Area_InitMapRenderer();
-            D_80143F50 = 0;
+            g_ScrollActor.base.direction = 0;
         }
     } else {
         if (g_ScrollActor.script_state.flags & 0x20) {
@@ -91,8 +92,8 @@ MATCH void Actor_ScrollScriptStep(void) {
             g_AreaScrollStep = 4;
             return;
         }
-        if (D_80143FC3 != 0) {
-            D_80143F84 += D_80143F5C;
+        if (g_ScrollActor.script_state.steps != 0) {
+            g_ScrollActor.base.pos.z.fixed += g_ScrollActor.base.vel.z;
             /* FAKE: barrier keeps argument load below the store. */
             FAKE_ORDER_FENCE();
             Area_ScrollAdvance(g_ScrollHeight);
@@ -109,17 +110,17 @@ MATCH void Actor_ScrollStepPan(void) {
     s32* pos_z;
 
     if (g_AreaCameraMoving == 0) {
-        flags = &D_80143FBC;
+        flags = &g_ScrollActor.script_state.flags;
         if ((*flags & 0x40) == 0) {
             Area_ScrollAdvance(Area_HeightSample(g_AreaCamera.scroll_x.fixed, g_AreaCamera.scroll_y.fixed));
         }
-        D_80143FC3       = 0;
-        g_AreaScrollStep = 0;
+        g_ScrollActor.script_state.steps = 0;
+        g_AreaScrollStep                 = 0;
         *flags &= 0xBF;
         Actor_ScrollScriptStep();
     } else {
         pos_z = &g_PartyPos.z.fixed;
-        *pos_z += D_80143F5C;
+        *pos_z += g_ScrollActor.base.vel.z;
         Area_ScrollAdvance(COORD_INT(g_PartyPos.z));
     }
 }
@@ -129,7 +130,7 @@ MATCH void Actor_ScrollStepWaitMessage(void) {
     u8* flags;
 
     if (g_GameRequest != GAME_REQUEST_MESSAGE) {
-        flags            = &D_80143FBC;
+        flags            = &g_ScrollActor.script_state.flags;
         g_AreaScrollStep = 0;
         *flags &= 0xDF;
     }
@@ -142,18 +143,18 @@ MATCH void Actor_ScrollStepRamp(void) {
 
     if (g_AreaCameraMoving == 0) {
         Area_ScrollAdvance(Area_HeightSample(g_AreaCamera.scroll_x.fixed, g_AreaCamera.scroll_y.fixed));
-        addr             = &D_80143FBC;
-        val              = *addr;
-        D_80143F5C       = 0;
-        D_80143F50       = 0;
-        g_AreaScrollStep = 0;
-        *addr            = (val & 0xFB);
+        addr                         = &g_ScrollActor.script_state.flags;
+        val                          = *addr;
+        g_ScrollActor.base.vel.z     = 0;
+        g_ScrollActor.base.direction = 0;
+        g_AreaScrollStep             = 0;
+        *addr                        = (val & 0xFB);
         return;
     }
-    if (D_80143F5C != 0) {
-        D_80143F84 += D_80143F5C;
+    if (g_ScrollActor.base.vel.z != 0) {
+        g_ScrollActor.base.pos.z.fixed += g_ScrollActor.base.vel.z;
         /* Overlap view: upper half of s32 D_80143F84; sibling TU uses both views. */
-        Area_ScrollAdvance(HIH(D_80143F84));
+        Area_ScrollAdvance(HIH(g_ScrollActor.base.pos.z.fixed));
     }
 }
 
@@ -162,14 +163,14 @@ MATCH void Actor_ScrollStepCount(void) {
     s16 height;
     u8* counter;
 
-    counter = &D_80143F51;
+    counter = &g_ScrollActor.base.timer;
     if (*counter != 0) {
-        height         = g_ScrollHeight + D_80143F5C;
+        height         = g_ScrollHeight + g_ScrollActor.base.vel.z;
         g_ScrollHeight = height;
         Area_ScrollAdvance(height);
         (*counter)--;
         return;
     }
     g_AreaScrollStep = 0;
-    D_80143FBC &= 0x7F;
+    g_ScrollActor.script_state.flags &= 0x7F;
 }

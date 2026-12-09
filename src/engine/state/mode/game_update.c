@@ -70,21 +70,21 @@ MATCH void Game_NewGame(void) {
     g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
     g_AreaDrawMode  = GFX_LAYER_FIELD_SCENE;
     Party_BattlersBuild(PARTY_ORDER_FIELD);
-    area_id                  = g_SaveAreaId;
-    g_GameAreaId             = 0xFFFFu;
-    world_flags              = g_AreaWalkFlags;
-    entry_x                  = g_SaveEntryX;
-    entry_y                  = g_SaveEntryY;
-    entry_facing             = g_SaveEntryFacing;
-    D_80146256               = 0u;
-    g_AreaScrollMode         = 0u;
-    g_AreaScrollStep         = 0u;
-    D_80143F4B               = 0u;
-    g_Battle.outcome.options = 0u;
-    g_Battle.encounter       = BATTLE_ENC_RANDOM;
-    D_80146880               = 0u;
-    D_80146881               = 0u;
-    g_Game.walk_flags        = world_flags | (0x4000u | AREA_WALK_ENTRY_PENDING);
+    area_id                    = g_SaveAreaId;
+    g_GameAreaId               = 0xFFFFu;
+    world_flags                = g_AreaWalkFlags;
+    entry_x                    = g_SaveEntryX;
+    entry_y                    = g_SaveEntryY;
+    entry_facing               = g_SaveEntryFacing;
+    g_Game.action_cooldown     = 0u;
+    g_AreaScrollMode           = 0u;
+    g_AreaScrollStep           = 0u;
+    g_ScrollActor.base.vars[0] = 0u;
+    g_Battle.outcome.options   = 0u;
+    g_Battle.encounter         = BATTLE_ENC_RANDOM;
+    D_80146880                 = 0u;
+    D_80146881                 = 0u;
+    g_Game.walk_flags          = world_flags | (0x4000u | AREA_WALK_ENTRY_PENDING);
     Game_RequestAreaChange(area_id, entry_x, entry_y, entry_facing);
 
     if (LOWU(g_SaveData.play_clock) != 0u) {
@@ -169,15 +169,15 @@ MATCH void Game_UpdateField(void) {
             g_GameMode = GAME_MODE_MESSAGE;
             break;
         case GAME_REQUEST_BATTLE:
-            g_Battle.phase.mode     = BATTLE_MODE_ENTRANCE;
-            g_Battle.phase.step     = 0;
-            g_Battle.phase.sub_step = 0;
-            D_80145E9B              = 0;
-            D_80145FDB              = 0;
-            D_8014611B              = 0;
-            counter                 = &g_SaveData.battle_count;
-            g_GameMode              = GAME_MODE_BATTLE;
-            g_GameEntrySubstate     = 0;
+            g_Battle.phase.mode          = BATTLE_MODE_ENTRANCE;
+            g_Battle.phase.step          = 0;
+            g_Battle.phase.sub_step      = 0;
+            g_Game.members[0].param.vars = 0;
+            g_Game.members[1].param.vars = 0;
+            g_Game.members[2].param.vars = 0;
+            counter                      = &g_SaveData.battle_count;
+            g_GameMode                   = GAME_MODE_BATTLE;
+            g_GameEntrySubstate          = 0;
             (*counter)++;
             break;
         case GAME_REQUEST_CAMERA_LOOK:
@@ -226,12 +226,12 @@ MATCH void Game_UpdateField(void) {
             g_MenuStep.state    = 0;
             break;
         case GAME_REQUEST_SCENE_CAMERA:
-            D_8014626C = 1;
-            D_8014626D = 0;
-            D_8014626E = 0;
-            D_8014626F = 0;
-            D_80146270 = 0;
-            g_GameMode = GAME_MODE_SCENE_CAMERA;
+            g_Game.pad_3DC[0] = 1;
+            g_Game.pad_3DC[1] = 0;
+            g_Game.pad_3DC[2] = 0;
+            g_Game.pad_3DC[3] = 0;
+            g_Game.pad_3DC[4] = 0;
+            g_GameMode        = GAME_MODE_SCENE_CAMERA;
             break;
     }
 }
@@ -343,7 +343,7 @@ MATCH void Game_MenuReturn(void) {
 /* func_801979D4 */
 MATCH void Game_MessageUpdate(void) {
     if ((g_UIMessageState.flags & FRONTEND_FLAG_CONFIRM) != 0u) {
-        D_80146256                              = 0x10u;
+        g_Game.action_cooldown                  = 0x10u;
         g_SysThreads[0].tail.game_entry.request = GAME_REQUEST_IDLE;
         g_SysThreads[0].tail.game_entry.state   = GAME_MODE_FIELD;
     }

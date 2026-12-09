@@ -390,7 +390,8 @@ MATCH void Battle_BuildCommandOrder(void) {
     total   = 0;
     maximum = 0;
     for (i = BATTLE_PARTY_CHARACTERS_COUNT; i < COMBATANT_COUNT; i++) {
-        if (D_801463BA == 0 || (ENEMY_COMBATANT(i).turn.action_flags.value & BATTLER_ACTION_PREEMPTIVE_TURN)) {
+        if (g_Battle.preemptive_turn_active == 0 ||
+            (ENEMY_COMBATANT(i).turn.action_flags.value & BATTLER_ACTION_PREEMPTIVE_TURN)) {
             if (Battle_CanBattlerAct(i)) {
                 agility = ENEMY_COMBATANT(i).stats.agility;
                 total += agility;
@@ -401,7 +402,8 @@ MATCH void Battle_BuildCommandOrder(void) {
         }
     }
     for (n = (u8)total >> 8, i = 0; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {
-        if (D_801463BA == 0 || (g_Game.members[i].u.turn.action_flags.value & BATTLER_ACTION_PREEMPTIVE_TURN)) {
+        if (g_Battle.preemptive_turn_active == 0 ||
+            (g_Game.members[i].u.turn.action_flags.value & BATTLER_ACTION_PREEMPTIVE_TURN)) {
             if (Battle_CanBattlerCommand(i)) {
                 entries[n].value = g_Game.members[i].chr.stats.agility;
                 entries[n].index = i;

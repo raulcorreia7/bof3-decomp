@@ -27,9 +27,9 @@ MATCH void Menu_BateEquipChooseItem(void) {
     u8* cursor;
 
     category                       = g_UIPanelTasks[0].v.equip.category;
-    cursor_x                       = (u16)D_80148334;
+    cursor_x                       = (u16)g_UIPanelTasks[0].pos.vx;
     row                            = g_UIPanelTasks[0].v.equip.cursor;
-    first                          = LOBU(D_8014833A);
+    first                          = LOBU(g_UIPanelTasks[0].v.vars[2]);
     g_UIPanelTasks[1].flags        = 0;
     g_UIPanelTasks[4].pos.vx       = cursor_x + 7;
     row_offset                     = row - first;
@@ -339,9 +339,9 @@ MATCH static void Menu_BateSetEquipability(void) {
 
     slot = g_UIPanelTasks[0].flags;
     if (Item_GetEquipability(g_UIPanelTasks[0].v.equip.category, slot) & 0x1) {
-        D_80148511 = 0;
+        g_UIPanelTasks[13].flags = 0;
     } else {
-        D_80148511 = 1;
+        g_UIPanelTasks[13].flags = 1;
     }
     D_801D8ED4.equipped_items[0]                                    = g_SaveData.characters[7].equip.weapon;
     D_801D8ED4.equipped_items[1]                                    = g_SaveData.characters[7].equip.shield;

@@ -251,10 +251,10 @@ MATCH void Area_RelayPlatformAttachAtLeader(void) {
         slot   = (u8)(g_GameState - g_Game.members + 1);
         cursor = g_ScriptState->cursor;
         Area_SetActorMode(g_ScriptState, 7, actor_index, slot, 16);
-        g_ScriptState->cursor  = cursor;
-        cell                   = g_PartyActors[actor_index].direction & 7;
-        SELF(Actor)->direction = cell;
-        D_80143F50             = cell;
+        g_ScriptState->cursor        = cursor;
+        cell                         = g_PartyActors[actor_index].direction & 7;
+        SELF(Actor)->direction       = cell;
+        g_ScrollActor.base.direction = cell;
     }
 }
 

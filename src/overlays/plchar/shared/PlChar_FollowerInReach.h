@@ -9,7 +9,7 @@ MATCH static s32 PlChar_FollowerInReach(u8 index) {
 
     for (i = 1; i < g_PartySize; i++) {
         if (Actor_IsInRange(g_SpawnedActors[index].pos.x.fixed, g_SpawnedActors[index].pos.y.fixed,
-                            g_SpawnedActors[index].pos.z.part.integer + 0x200, 1, (Actor*)&g_Game.members[i])) {
+                            COORD_INT(g_SpawnedActors[index].pos.z) + 0x200, 1, (Actor*)&g_Game.members[i])) {
             return 1;
         }
     }

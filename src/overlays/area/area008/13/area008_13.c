@@ -27,7 +27,7 @@ MATCH static void Area_TrialBegin(void) {
     previous                  = SELF(Actor);
     WORLD00_AREA008_STATE_PTR = (Actor*)&g_BattlePartyBattlers[1];
     SELF_SET(&g_BattlePartyBattlers[1]);
-    D_801460E8 |= 0x40;
+    g_Game.members[1].u.field.flags |= 0x40;
     Script_Select(0x10);
     g_ScriptVars[2]       = 1;
     g_Self                = previous;
@@ -127,7 +127,7 @@ MATCH static void Area_TrialHit(void) {
     previous                  = SELF(Actor);
     WORLD00_AREA008_STATE_PTR = (Actor*)&g_BattlePartyBattlers[1];
     SELF_SET(&g_BattlePartyBattlers[1]);
-    D_801460E8 |= 0x40;
+    g_Game.members[1].u.field.flags |= 0x40;
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 14));
     Script_Select(0x57);
     g_Self                = previous;

@@ -191,11 +191,11 @@ MATCH static void BMagic_BoneDartShadowFollow(void) {
     s32 y;
 
     Script_AnimStepLoop();
-    SELF(PartyMember)->pos.x.fixed        = g_BattleEffects[SELF(PartyMember)->param.timer].pos.x.fixed;
-    y                                     = g_BattleEffects[SELF(PartyMember)->param.timer].pos.y.fixed;
-    SELF(PartyMember)->pos.y.fixed        = y;
-    SELF(PartyMember)->pos.z.part.integer = Area_HeightSample(SELF(PartyMember)->pos.x.fixed, y);
-    if (g_BattleEffects[SELF(PartyMember)->param.timer].pos.z.part.integer < SELF(PartyMember)->pos.z.part.integer) {
+    SELF(PartyMember)->pos.x.fixed      = g_BattleEffects[SELF(PartyMember)->param.timer].pos.x.fixed;
+    y                                   = g_BattleEffects[SELF(PartyMember)->param.timer].pos.y.fixed;
+    SELF(PartyMember)->pos.y.fixed      = y;
+    COORD_INT(SELF(PartyMember)->pos.z) = Area_HeightSample(SELF(PartyMember)->pos.x.fixed, y);
+    if (COORD_INT(g_BattleEffects[SELF(PartyMember)->param.timer].pos.z) < COORD_INT(SELF(PartyMember)->pos.z)) {
         SELF(PartyMember)->pos.z.fixed = g_BattleEffects[SELF(PartyMember)->param.timer].pos.z.fixed;
     }
     if (g_BattleEffects[SELF(PartyMember)->param.timer].header.step == 2) {
@@ -217,7 +217,7 @@ MATCH static void BMagic_BoneDartShadowFade(void) {
     work->pos.x.fixed                   = g_BattleEffects[work->param.timer].pos.x.fixed;
     work->pos.y.fixed                   = g_BattleEffects[work->param.timer].pos.y.fixed;
     COORD_INT(SELF(PartyMember)->pos.z) = Area_HeightSample(work->pos.x.fixed, work->pos.y.fixed);
-    if (g_BattleEffects[SELF(PartyMember)->param.timer].pos.z.part.integer < COORD_INT(SELF(PartyMember)->pos.z)) {
+    if (COORD_INT(g_BattleEffects[SELF(PartyMember)->param.timer].pos.z) < COORD_INT(SELF(PartyMember)->pos.z)) {
         SELF(PartyMember)->pos.z.fixed = g_BattleEffects[SELF(PartyMember)->param.timer].pos.z.fixed;
     }
     if (g_BattleEffects[SELF(PartyMember)->param.timer].header.step == 3) {

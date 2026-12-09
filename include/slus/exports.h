@@ -53,7 +53,6 @@ typedef enum XAState {
 /* The area message table offset the HUD value text reads (AREA_MESSAGE_TABLE slot 4). */
 extern u16 D_80010008;
 /* 0x80143xxx: shared area and UI state. */
-extern u8  D_80142CC4[];
 
 /* One list of the cell ordering table: its first and its last packet. */
 typedef struct AreaCellPacketList {
@@ -123,8 +122,6 @@ extern u16       D_80143F20;
 
 /* D_80143F44 */
 extern u8          g_SysResetHoldFrames;
-extern u8          D_80143F50;
-extern u8          D_80143FC0;
 extern u8          D_801448D8;
 extern s8          D_801448E9;
 /* D_801448EB */

@@ -82,8 +82,8 @@ MATCH void Party_WalkEnterFadeWait(void) {
 /* Walks the actor in to its spot, then returns it to mode 1. */
 /* func_801B85C0 */
 MATCH void Party_WalkEnter(void) {
-    u8  delay;
-    u8* record;
+    u8           delay;
+    PartyMember* record;
 
     if (SELF(Actor)->timer == 0) {
         delay                = SELF(Actor)->counter - 1;
@@ -93,10 +93,10 @@ MATCH void Party_WalkEnter(void) {
                 g_AreaWalkFlags &= ~AREA_WALK_ENTRY_ACTIVE;
             }
             g_Game.current->u.field.counter.value = 3;
-            record                                = (u8*)g_Game.current;
+            record                                = g_Game.current;
             SELF(Actor)->vel.x                    = 0;
             SELF(Actor)->vel.y                    = 0;
-            record[0x12B]                         = 0;
+            record->u.field.mode.unsigned_value   = 0;
             SELF(Actor)->header.mode              = 1;
             ACTOR_CLEAR_STEP();
             SELF(Actor)->vars[0] = PARTY_WALK_TRANSIT_STEP_EXIT_BEGIN;
