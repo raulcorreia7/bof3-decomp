@@ -14,6 +14,10 @@ extern char          g_MenuStatFormat[];
 /* The value formats Menu_DrawCharacterWindow prints. */
 extern char          g_MenuCurrentValueFormat[];
 extern char          g_MenuMaxValueFormat[];
+/* D_801D0C18 */
+extern char          g_MenuExperienceFormat[];
+/* D_801D0C1C */
+extern char          g_MenuExperienceBlank[];
 extern SpriteRunPart g_MenuCharacterFrameSprites[47];
 extern u8            D_801D9B3C[];
 extern u8            D_801D9B44[];

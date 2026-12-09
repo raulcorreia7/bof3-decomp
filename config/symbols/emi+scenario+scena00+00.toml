@@ -77,7 +77,7 @@ g_SceneBladesStepHandlers = { addr = 0x801FC9AC, type = "Callback", size = 0x28,
 g_SceneSteamModeHandlers = { addr = 0x801FC9D4, type = "Callback", size = 0x14, source = "mode handler table for the mine steam puff effects" }
 g_SceneSteamOffsetX = { addr = 0x801FC9E8, type = "s8", alias = true, source = "horizontal screen offset for spawned mine steam puffs" }
 g_SceneSteamOffsetY = { addr = 0x801FC9E9, type = "s8", alias = true, source = "vertical screen offset for spawned mine steam puffs" }
-g_SceneSteamDriftY = { addr = 0x801FC9EC, type = "s8", size = 0x4, source = "vertical bobbing deltas for drifting mine steam puffs" }
+g_SceneSteamDriftY = { addr = 0x801FC9EC, type = "s8", size = 0x10, source = "vertical bobbing deltas for drifting mine steam puffs (16 entries indexed by counter_09 >> 2)" }
 g_Scenario00Handlers = { addr = 0x801FC9FC, type = "ScenarioHandlers", size = 0x14, source = "The ScenarioHandlers record of scenario 00: g_ScenarioHandlers[0] points at it." }
 g_SceneFrameHandlers = { addr = 0x801FCA10, type = "Callback", size = 0xC, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
 g_SceneStateHandlers = { addr = 0x801FCA1C, type = "Callback", size = 0x30, source = "table of Scene_ModeRun" }
