@@ -134,3 +134,17 @@ def test_a_call_by_address_dispatches_through_the_callers_own_declaration() -> N
         "    return ((NativeCall_func_800C1860*)native_slot_find(0x800C1860u,"
     )
     assert lines[2].endswith('"emi/battle/battle/03"))(a0, a1, a2);')
+
+
+def test_the_host_sdk_spells_the_ps1_long_as_32_bits_and_keeps_tag_cells() -> None:
+    from build.native import host_sdk_text, records
+
+    text = host_sdk_text(
+        "typedef struct { long vx; unsigned long mask; } V;\n"
+        "typedef struct { u_long tag; u_char code; } P;\n"
+        "extern long RotTransPers(SVECTOR *v0, long *sxy);\n"
+    )
+    assert "psx_long_t vx; psx_ulong_t mask;" in text
+    assert "O_TAG tag;" in text
+    assert "extern psx_long_t RotTransPers(SVECTOR *v0, psx_long_t *sxy);" in text
+    assert records(text) == {"V": False, "P": True}
