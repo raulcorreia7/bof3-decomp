@@ -2,4 +2,4 @@
 
 /* D_801EEC00 */
 MagicModule g_BMagicModule = {
-    0x1A7, {{(Callback)BMagic_NotingStart, (Callback)Effect_NextStepOnZeroTick, (Callback)Effect_PlayOnce}}};
+    0x1A7, {{GUEST_CELL(BMagic_NotingStart), GUEST_CELL(Effect_NextStepOnZeroTick), GUEST_CELL(Effect_PlayOnce)}}};

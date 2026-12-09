@@ -2,7 +2,7 @@
 #include "magic101_03.h"
 
 typedef struct BMagicTyphoonStepHandlers {
-    Callback steps[5];
+    GuestCallback steps[5];
 } BMagicTyphoonStepHandlers;
 
 static const BMagicTyphoonStepHandlers s_BMagicTyphoonStepHandlers;
@@ -18,7 +18,7 @@ MATCH static void BMagic_TyphoonTask(void) {
     BMagicTyphoonStepHandlers handlers;
 
     handlers = s_BMagicTyphoonStepHandlers;
-    SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(handlers.steps, SELF(PartyMember)->header.mode);
     if (SELF(PartyMember)->timer != 0 && SELF(PartyMember)->header.flags != 0) {
         BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_TyphoonDrawFan);
     }
@@ -321,8 +321,8 @@ MATCH static void BMagic_TyphoonSpiralDraw(void) {
 
 /* D_801EEC04 */
 static const BMagicTyphoonStepHandlers s_BMagicTyphoonStepHandlers = {
-    {BMagic_TyphoonStart, BMagic_TyphoonHit, Effect_CountDownTimerNextStep, BMagic_TyphoonWait,
-     Effect_MarkDamagedOnZeroTick}
+    {GUEST_CELL(BMagic_TyphoonStart), GUEST_CELL(BMagic_TyphoonHit), GUEST_CELL(Effect_CountDownTimerNextStep),
+     GUEST_CELL(BMagic_TyphoonWait), GUEST_CELL(Effect_MarkDamagedOnZeroTick)}
 };
 
 /* D_801EFCBC */

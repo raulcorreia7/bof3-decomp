@@ -5,7 +5,7 @@
 MATCH void BMagic_ChargeUpdate(void) {
     BMagicFlyingKickModeHandlers table = g_BMagicChargeTaskModeHandlers;
 
-    SYS_DISPATCH_TASK(table.steps, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(table.steps, mode, g_Self);
 }
 
 /* Shared code, placed here for link order. */
@@ -70,7 +70,7 @@ MATCH void BMagic_ChargeEnd(void) {
 MATCH void BMagic_AirRaidUpdate(void) {
     BMagicFlyingKickModeHandlers table = g_BMagicAirRaidModeHandlers;
 
-    SYS_DISPATCH_TASK(table.steps, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(table.steps, mode, g_Self);
 }
 
 /* func_801EF2B4 */
@@ -122,7 +122,7 @@ MATCH void Effect_StartPlaying_801EF610(void) {
 MATCH void BMagic_FlyingKickUpdate(void) {
     BMagicFlyingKickModeHandlers table = g_BMagicFlyingKickTaskModeHandlers;
 
-    SYS_DISPATCH_TASK(table.steps, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(table.steps, mode, g_Self);
 }
 
 /* func_801EF6B0 */
@@ -179,7 +179,7 @@ MATCH void Effect_StartPlaying_801EF9B0(void) {
 MATCH void BMagic_ChargeLeadUpdate(void) {
     BMagicChargeLeadStepHandlers handlers = g_BMagicChargeLeadStepHandlers;
 
-    SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Area_AddGridActor();
     }

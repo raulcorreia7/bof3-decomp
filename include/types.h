@@ -169,6 +169,14 @@ typedef float              f32;
 typedef double             f64;
 /* clang-format on */
 
+/* A handler-table cell: the function pointer on the PS1, and the function's 32-bit PS1 code address on hosts, so a
+ * table has its PS1 layout on every target. Tables list GUEST_CELL(function) and call through CALL_GUEST (match.h). */
+#if DECOMP_PSX_ABI
+typedef void (*GuestCallback)(void);
+#else
+typedef u32 GuestCallback;
+#endif
+
 /* A halfword or word read or written through another object's storage (the LO and HI macros of common/util.h), and
  * a pointer cell read as an address (uptr_alias) or as a byte cursor (s8_cursor_alias).
  * Hosts mark them may_alias so the access is defined under strict aliasing; the PS1 compiler predates the attribute

@@ -3,6 +3,6 @@
 static EMIModuleId                                     s_BMagicModuleId = 0x1B1;
 /* D_801EEC04 */
 BMagicSequenceModeHandlers g_BMagicOverlayModeHandlers ALIGNED(4)       = {
-    {(Callback)BMagic_LastResortStart, (Callback)Effect_PreparePalette, (Callback)Effect_BrightenPalette,
-     (Callback)Effect_Pause, (Callback)BMagic_LastResortFadeDown, (Callback)Effect_MarkDamagedOnZeroTick}
+    {GUEST_CELL(BMagic_LastResortStart), GUEST_CELL(Effect_PreparePalette), GUEST_CELL(Effect_BrightenPalette),
+     GUEST_CELL(Effect_Pause), GUEST_CELL(BMagic_LastResortFadeDown), GUEST_CELL(Effect_MarkDamagedOnZeroTick)}
 };

@@ -2,7 +2,7 @@
 #include "magic117_00.h"
 
 typedef struct BMagicRestFadeStepHandlers {
-    Callback steps[4];
+    GuestCallback steps[4];
 } BMagicRestFadeStepHandlers;
 
 static const BMagicRestFadeStepHandlers g_BMagicRestTintStepHandlers;
@@ -56,7 +56,7 @@ MATCH static void BMagic_RestTintTask(void) {
     BMagicRestFadeStepHandlers handlers;
 
     handlers = g_BMagicRestTintStepHandlers;
-    SYS_DISPATCH_TASK(handlers.steps, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(handlers.steps, mode, g_Self);
 }
 
 /* Shared code, placed here for link order. */
@@ -91,5 +91,6 @@ MATCH static void Effect_PlayOnce_801EF344(void) {
 
 /* D_801EEC14 */
 static const BMagicRestFadeStepHandlers g_BMagicRestTintStepHandlers = {
-    {Effect_StartPaletteFade, BMagic_RestDarken, BMagic_RestLighten, Effect_PlayOnce_801EF344}
+    {GUEST_CELL(Effect_StartPaletteFade), GUEST_CELL(BMagic_RestDarken), GUEST_CELL(BMagic_RestLighten),
+     GUEST_CELL(Effect_PlayOnce_801EF344)}
 };

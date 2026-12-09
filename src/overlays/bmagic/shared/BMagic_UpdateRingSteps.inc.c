@@ -5,5 +5,5 @@ MATCH static void BMagic_UpdateRingSteps(void) {
     BMagicRingStepHandlers table;
 
     table = g_BMagicOverlayModeHandlers;
-    SYS_DISPATCH_TASK(table.steps, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(table.steps, mode, g_Self);
 }

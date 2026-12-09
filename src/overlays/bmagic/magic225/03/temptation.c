@@ -11,7 +11,7 @@ MATCH static void BMagic_TemptationUpdate(void) {
     PartyMember*                 saved_battler;
     u8                           i;
 
-    SYS_DISPATCH_BYTE(handlers.modes, SELF(PartyMember)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(handlers.modes, SELF(PartyMember)->header.mode);
 
     BMAGIC_RUN_EFFECT_SLOTS(g_BMagicTemptationActors, BMagic_TemptationSlotUpdate);
 }

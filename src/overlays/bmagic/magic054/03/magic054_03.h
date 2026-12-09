@@ -6,16 +6,16 @@
 #include "overlays/bmagic/bmagic.h"
 
 typedef struct BMagicHowlingStepHandlers {
-    Callback steps[4];
+    GuestCallback steps[4];
 } BMagicHowlingStepHandlers;
 
-ASSERT_PSX_SIZE(BMagicHowlingStepHandlers, 0x10);
+ASSERT_SIZE(BMagicHowlingStepHandlers, 0x10);
 
 typedef struct BMagicHowlingChildStepHandlers {
-    Callback steps[6];
+    GuestCallback steps[6];
 } BMagicHowlingChildStepHandlers;
 
-ASSERT_PSX_SIZE(BMagicHowlingChildStepHandlers, 0x18);
+ASSERT_SIZE(BMagicHowlingChildStepHandlers, 0x18);
 
 /* D_801EEC04 */
 extern BMagicHowlingStepHandlers      g_BMagicHowlingStepHandlers;

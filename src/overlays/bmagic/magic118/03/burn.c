@@ -2,7 +2,7 @@
 #include "magic118_03.h"
 
 typedef struct BMagicBurnStepHandlers {
-    Callback steps[5];
+    GuestCallback steps[5];
 } BMagicBurnStepHandlers;
 
 static const BMagicBurnStepHandlers s_BMagicBurnStepHandlers;
@@ -17,7 +17,7 @@ MATCH static void BMagic_UpdateBurn(void) {
     BMagicBurnStepHandlers handlers;
 
     handlers = s_BMagicBurnStepHandlers;
-    SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(handlers.steps, SELF(PartyMember)->header.mode);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.mode != 0) {
         Effect_SetActorMatrix();
         BMagic_DrawBurnFlameQuads();
@@ -285,8 +285,8 @@ MATCH static void BMagic_DrawBurnFlameTris(void) {
 
 /* D_801EEC04 */
 static const BMagicBurnStepHandlers s_BMagicBurnStepHandlers = {
-    {BMagic_SpawnBurnFlames, BMagic_ApplyBurnDamage, Effect_NextStepOnWorkLastTick, Effect_CountDownTimerNextStep,
-     Effect_MarkDamagedOnZeroTick}
+    {GUEST_CELL(BMagic_SpawnBurnFlames), GUEST_CELL(BMagic_ApplyBurnDamage), GUEST_CELL(Effect_NextStepOnWorkLastTick),
+     GUEST_CELL(Effect_CountDownTimerNextStep), GUEST_CELL(Effect_MarkDamagedOnZeroTick)}
 };
 
 /* D_801EFCD4 */

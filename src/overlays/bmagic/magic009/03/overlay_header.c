@@ -3,6 +3,6 @@
 static EMIModuleId                                   s_BMagicModuleId = 0x149;
 /* D_801EEC04 */
 BMagicEffectStepHandlers g_BMagicOverlayModeHandlers ALIGNED(4)       = {
-    {(Callback)BMagic_ChlorineStart, (Callback)BMagic_ChlorineRelease, (Callback)Effect_CountDownTimerNextStep,
-     (Callback)Effect_NextStepOnZeroTick, (Callback)BMagic_ChlorineApply}
+    {GUEST_CELL(BMagic_ChlorineStart), GUEST_CELL(BMagic_ChlorineRelease), GUEST_CELL(Effect_CountDownTimerNextStep),
+     GUEST_CELL(Effect_NextStepOnZeroTick), GUEST_CELL(BMagic_ChlorineApply)}
 };

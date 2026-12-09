@@ -4,5 +4,5 @@ MATCH void Effect_DispatchStep(void) {
     BMagicBreathStepHandlers handlers;
 
     handlers = g_BMagicEffectStepHandlers;
-    SYS_DISPATCH_TASK(handlers.steps, step, g_Self);
+    SYS_DISPATCH_TASK_CELL(handlers.steps, step, g_Self);
 }

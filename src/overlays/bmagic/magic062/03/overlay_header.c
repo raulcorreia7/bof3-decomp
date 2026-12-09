@@ -3,6 +3,6 @@
 static EMIModuleId                                     s_BMagicModuleId = 0x166;
 /* D_801EEC04 */
 BMagicSequenceModeHandlers g_BMagicOverlayModeHandlers ALIGNED(4)       = {
-    {(Callback)BMagic_CelerityStart, (Callback)Effect_ReplacePaletteFade, (Callback)Effect_BrightenPalette,
-     (Callback)Effect_NextStep, (Callback)BMagic_CelerityApply, (Callback)BMagic_CelerityEnd}
+    {GUEST_CELL(BMagic_CelerityStart), GUEST_CELL(Effect_ReplacePaletteFade), GUEST_CELL(Effect_BrightenPalette),
+     GUEST_CELL(Effect_NextStep), GUEST_CELL(BMagic_CelerityApply), GUEST_CELL(BMagic_CelerityEnd)}
 };

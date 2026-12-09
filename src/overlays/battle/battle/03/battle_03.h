@@ -53,10 +53,10 @@ typedef void (*BattlePanelTaskCallback)(void* panel_arg0, void* panel_arg1, void
  * mode 1 (`g_BattleEffectModeHandlers` row 1); Battle_RunMagicEffect copies the
  * table and dispatches. */
 typedef struct {
-    Callback steps[110];
+    GuestCallback steps[110];
 } BattleMagicEffectStepHandlers;
 
-ASSERT_PSX_SIZE(BattleMagicEffectStepHandlers, 0x1B8);
+ASSERT_SIZE(BattleMagicEffectStepHandlers, 0x1B8);
 
 /* The eight random damage percentages Battle_CalcDamage copies to the stack. */
 typedef struct DamageSpread {
@@ -163,10 +163,10 @@ ASSERT_SIZE(BattleRank, 0x4);
  * 0 (`g_BattleEffectModeHandlers` row 0); Battle_RunBattlerEffect copies the table
  * and dispatches. */
 typedef struct {
-    Callback steps[19];
+    GuestCallback steps[19];
 } BattleBattlerEffectStepHandlers;
 
-ASSERT_PSX_SIZE(BattleBattlerEffectStepHandlers, 0x4C);
+ASSERT_SIZE(BattleBattlerEffectStepHandlers, 0x4C);
 
 /* The form change effect's five step handlers, at 0x801D0F6C. */
 

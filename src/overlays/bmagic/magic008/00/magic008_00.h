@@ -16,40 +16,40 @@
 extern u8 g_BattleStatChangeStats[];
 
 typedef struct BMagicSkillStrikeStepHandlers {
-    Callback steps[4];
+    GuestCallback steps[4];
 } BMagicSkillStrikeStepHandlers;
 
-ASSERT_PSX_SIZE(BMagicSkillStrikeStepHandlers, 0x10);
+ASSERT_SIZE(BMagicSkillStrikeStepHandlers, 0x10);
 
 typedef struct BMagicSkillStrikeModeHandlers {
-    Callback steps[3];
+    GuestCallback steps[3];
 } BMagicSkillStrikeModeHandlers;
 
-ASSERT_PSX_SIZE(BMagicSkillStrikeModeHandlers, 0x0C);
+ASSERT_SIZE(BMagicSkillStrikeModeHandlers, 0x0C);
 
 typedef struct BMagicSkillStrikeGlowStepHandlers {
-    Callback steps[5];
+    GuestCallback steps[5];
 } BMagicSkillStrikeGlowStepHandlers;
 
-ASSERT_PSX_SIZE(BMagicSkillStrikeGlowStepHandlers, 0x14);
+ASSERT_SIZE(BMagicSkillStrikeGlowStepHandlers, 0x14);
 
 typedef struct BMagicSkillStrikeSequenceStepHandlers {
-    Callback steps[6];
+    GuestCallback steps[6];
 } BMagicSkillStrikeSequenceStepHandlers;
 
-ASSERT_PSX_SIZE(BMagicSkillStrikeSequenceStepHandlers, 0x18);
+ASSERT_SIZE(BMagicSkillStrikeSequenceStepHandlers, 0x18);
 
 typedef struct BMagicSkillStrikeTwoBlowsStepHandlers {
-    Callback steps[7];
+    GuestCallback steps[7];
 } BMagicSkillStrikeTwoBlowsStepHandlers;
 
-ASSERT_PSX_SIZE(BMagicSkillStrikeTwoBlowsStepHandlers, 0x1C);
+ASSERT_SIZE(BMagicSkillStrikeTwoBlowsStepHandlers, 0x1C);
 
 typedef struct BMagicSkillStrikeThreeBlowsStepHandlers {
-    Callback steps[10];
+    GuestCallback steps[10];
 } BMagicSkillStrikeThreeBlowsStepHandlers;
 
-ASSERT_PSX_SIZE(BMagicSkillStrikeThreeBlowsStepHandlers, 0x28);
+ASSERT_SIZE(BMagicSkillStrikeThreeBlowsStepHandlers, 0x28);
 
 /* D_801EEC04 */
 extern BMagicSkillStrikeStepHandlers g_BMagicSkillStrikeGrowModeHandlers;

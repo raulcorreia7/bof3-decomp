@@ -2,7 +2,7 @@
 #include "magic042_03.h"
 
 typedef struct BMagicCounterFlareStepHandlers {
-    Callback steps[5];
+    GuestCallback steps[5];
 } BMagicCounterFlareStepHandlers;
 
 static const BMagicCounterFlareStepHandlers s_BMagicCounterFlareStepHandlers;
@@ -46,7 +46,7 @@ MATCH static void BMagic_CounterFlareUpdate(void) {
     BMagicCounterFlareStepHandlers handlers;
 
     handlers = s_BMagicCounterFlareStepHandlers;
-    SYS_DISPATCH_TASK(handlers.steps, step, g_Self);
+    SYS_DISPATCH_TASK_CELL(handlers.steps, step, g_Self);
     if (SELF(PartyMember)->header.flags & 0x1 && SELF(PartyMember)->header.step != 0) {
         BMagic_CounterDrawGlow();
         BMagic_CounterDrawRays(0, SELF(PartyMember)->arg.count);
@@ -212,8 +212,8 @@ MATCH static void BMagic_CounterDrawGlow(void) {
 
 /* D_801EEC04 */
 static const BMagicCounterFlareStepHandlers s_BMagicCounterFlareStepHandlers = {
-    {BMagic_CounterFlareStart, BMagic_CounterFlareOpen, BMagic_CounterFlareLengthen, BMagic_CounterFlareGrow,
-     BMagic_CounterFlareEnd}
+    {GUEST_CELL(BMagic_CounterFlareStart), GUEST_CELL(BMagic_CounterFlareOpen), GUEST_CELL(BMagic_CounterFlareLengthen),
+     GUEST_CELL(BMagic_CounterFlareGrow), GUEST_CELL(BMagic_CounterFlareEnd)}
 };
 
 /* D_801EFB70 */
