@@ -132,7 +132,7 @@ extern Pos2                g_CameraEncounterOffsets[5];
 extern PartySlot           D_801CD944[3];
 
 /* func_801A17A0 */
-u16 func_801ACE9C(s32 index);
+s32 func_801ACE9C(s32 index);
 /* func_801A79A4 */
 
 #endif

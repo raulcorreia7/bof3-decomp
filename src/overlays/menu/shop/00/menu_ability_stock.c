@@ -31,12 +31,13 @@ MATCH void Shop_DrawAbilityStock(MenuPanelTask* task) {
             shade   = (task->v.rows.first + i == task->v.rows.mark + offset) * 2;
             if (task->v.rows.first + i == task->v.rows.cursor + offset ||
                 task->v.rows.first + i == task->v.rows.mark + offset) {
-                UI_ListDrawAbilityRow((s16)(task->pos.vx + 7), (s16)(y + 0x1A), UI_TEXT_DIM, level, ability,
+                UI_ListDrawAbilityRow((s16)(task->pos.vx + 7), (s16)(y + 0x1A), UI_TEXT_DIM, level, (u8*)ability,
                                       ability->cost, 1);
-                UI_ListDrawAbilityRow((s16)(task->pos.vx + 7), (s16)(y + 0x18), shade, level, ability, ability->cost,
-                                      0);
+                UI_ListDrawAbilityRow((s16)(task->pos.vx + 7), (s16)(y + 0x18), shade, level, (u8*)ability,
+                                      ability->cost, 0);
             } else {
-                UI_ListDrawAbilityRow((s16)(task->pos.vx + 7), (s16)(y + 0x1A), 0, level, ability, ability->cost, 0);
+                UI_ListDrawAbilityRow((s16)(task->pos.vx + 7), (s16)(y + 0x1A), 0, level, (u8*)ability, ability->cost,
+                                      0);
             }
         }
         types++;
@@ -100,12 +101,13 @@ MATCH void Shop_DrawSkillList(MenuPanelTask* task) {
             shade   = (n == task->v.skills.mark) * 2;
             ability = (Ability*)&g_Abilities[*list];
             if (n == task->v.skills.cursor || n == task->v.skills.mark) {
-                UI_ListDrawAbilityRow((s16)(task->pos.vx + 7), (s16)(y + 0x1A), UI_TEXT_DIM, level, ability,
+                UI_ListDrawAbilityRow((s16)(task->pos.vx + 7), (s16)(y + 0x1A), UI_TEXT_DIM, level, (u8*)ability,
                                       ability->cost, 1);
-                UI_ListDrawAbilityRow((s16)(task->pos.vx + 7), (s16)(y + 0x18), shade, level, ability, ability->cost,
-                                      0);
+                UI_ListDrawAbilityRow((s16)(task->pos.vx + 7), (s16)(y + 0x18), shade, level, (u8*)ability,
+                                      ability->cost, 0);
             } else {
-                UI_ListDrawAbilityRow((s16)(task->pos.vx + 7), (s16)(y + 0x1A), 0, level, ability, ability->cost, 0);
+                UI_ListDrawAbilityRow((s16)(task->pos.vx + 7), (s16)(y + 0x1A), 0, level, (u8*)ability, ability->cost,
+                                      0);
             }
         }
         n++;

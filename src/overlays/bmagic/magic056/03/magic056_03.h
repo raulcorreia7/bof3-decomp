@@ -13,7 +13,7 @@ typedef enum BMagicSacrificeEffectMode {
 } BMagicSacrificeEffectMode;
 
 /* func_800AFB48 */
-u8 Battle_CopyCellPalette(PartyMember* battler);
+u32 Battle_CopyCellPalette(PaletteOwner* record);
 
 void Effect_PrimeTintOnScriptReady(void);
 void Effect_CopyBattlerCoords(void);

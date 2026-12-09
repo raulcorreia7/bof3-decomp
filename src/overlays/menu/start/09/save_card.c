@@ -14,7 +14,7 @@ static const CardNames s_CardNames = {
 };
 
 /* func_801EEC30 */
-MATCH s32 SAVE_AccessFile(u8 port, char* name, s32 mode, s32 size, s32 offset) {
+MATCH s8 SAVE_AccessFile(u8 port, char* name, s32 mode, s32 size, s32 offset) {
     u8  tries;
     u8  retry;
     u8  wait;

@@ -407,7 +407,7 @@ extern u8                 D_801E6264[];
 void Menu_DrawFormationPreview(u16 x, u16 y, u8 index, u8 blink, s32 angle);
 /* func_801AF494 */
 /* func_801AF930; sig-kept: the retail callers narrow x and y to s16 and pass the ability record. */
-void UI_ListDrawAbilityRow(s16 x, s16 y, u8 shade, u8 element, volatile Ability* ability, u8 cost, u8 flags);
+void UI_ListDrawAbilityRow(s32 x, s32 y, u8 shade, u8 element, u8* name, u8 cost, u8 flags);
 /* func_801D0EDC */
 void Menu_SelectScreen(void);
 /* func_801D1000 */
@@ -782,7 +782,7 @@ void Shop_SkillInkCountPanelSlideOut(void);
 /* func_801E4580 */
 void Shop_SkillInkCountPanelSlideLeft(void);
 /* Returns the save probe's signed byte result; its caller tests it against -1. */
-s8   SAVE_AccessFile(s32 port, char* name, s32 mode, s32 size, s32 offset);
+s8   SAVE_AccessFile(u8 port, char* name, s32 mode, s32 size, s32 offset);
 u32  func_801EF200(void);
 s32  func_801EF27C(s32 block_entry, s32 type, u8* title);
 

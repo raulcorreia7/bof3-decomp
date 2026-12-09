@@ -58,7 +58,7 @@ MATCH void BMagic_SacrificeInit(void) {
     *g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW]    = 0;
     g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW][16] = 0;
     g_GfxPalettePending                              = 1;
-    SELF(PartyMember)->clut_select                   = Battle_CopyCellPalette(g_BattleEffectBattler);
+    SELF(PartyMember)->clut_select                   = Battle_CopyCellPalette((PaletteOwner*)g_BattleEffectBattler);
     SELF(PartyMember)->palette_8bit                  = g_BattleEffectBattler->palette_8bit;
     SELF(PartyMember)->active_flags                  = g_BattleEffectBattler->active_flags;
     Battle_SetCellPaletteStp(SELF(PartyMember));

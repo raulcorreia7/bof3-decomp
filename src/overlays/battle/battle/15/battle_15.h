@@ -950,7 +950,7 @@ void func_800C26DC(void);
 void func_800C2710(void);
 void func_800C2B60(void);
 /* func_801DB5CC */
-u8   Battle_TargetNext(u32 start_slot);
+u32  Battle_TargetNext(u32 start_slot);
 /* func_801DB6F4 */
 s32  Battle_WrapTargetIndex(s32 max_index, s32 min_index, s32 index);
 /* func_801DD978 */
@@ -968,7 +968,7 @@ s16  Battle_ScaleRate(s32 base, s32 percent);
 
 void Battle_SetSlotEvent(u32 slot, u8 event_type, u8 event_value, u8 group, u8 timer, u8* payload);
 /* func_801DE8C0 */
-void Battle_AddMessage(u32 index, u32 record_type, u8* text);
+void Battle_AddMessage(u8 index, u8 record_type, u8* text);
 /* PsyQ SDK primitive setup helpers called by this target.
  * SetSprt8 / SetSemiTrans are declared by <libgpu.h> (via common.h);
  * GFX_AddPrim is a game primitive-append helper declared by gfx/prim.h. */
@@ -976,7 +976,7 @@ void Battle_AddMessage(u32 index, u32 record_type, u8* text);
 /* func_801DEA64 */
 void Battle_ShowMessage(void* message_slot);
 /* func_801DEE4C */
-s32  Battle_IsPartyMemberBlocked(void);
+u8   Battle_IsPartyMemberBlocked(void);
 /* Battle effect overlay entry points referenced by g_BattleSelections. */
 void func_801EEC10(void);
 void func_801EEC14(void);

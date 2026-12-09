@@ -7,14 +7,14 @@
 #include "scenario/runtime.h"
 
 /* sig-kept: the retail callers narrow x and y to u16; the callee masks them to u8. */
-s8 func_801A7AD8(u8* entry, u8 count, u16 x, u16 y);
+s8 func_801A7AD8(u8* entry, u8 count, u32 x, u32 y);
 
 /* The body of a scene's position probe. */
 #define SCENE_PROBE_POSITION(table, count, handlers)   \
     do {                                               \
         s8 index;                                      \
                                                        \
-        index = func_801A7AD8((table), (count), x, y); \
+        index = func_801A7AD8((table), (count), (u16)x, (u16)y); \
         if (index < 0) {                               \
             return -1;                                 \
         }                                              \

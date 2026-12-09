@@ -19,7 +19,7 @@ void Area_RiseStep(void);
 void Area_HopStart(void);
 void Area_HopStep(void);
 
-void D_801F2C04(void);
+extern u8 D_801F2C04[4];
 void Area_ResetCameraOffsetZ(void);
 void Area_StartTurnScript(void);
 void Area_RiseUpdate(void);

@@ -195,7 +195,7 @@ MATCH static u8 Battle_PickTarget(void) {
 /* func_801D39BC */
 MATCH void Battle_TurnAbilityStart(void) {
     if (EMI_IsReady() != 0) {
-        Battle_StartActionEffect(g_Battle.action->ability_id, g_BattleActiveActor);
+        Battle_StartActionEffect((u8)g_Battle.action->ability_id, g_BattleActiveActor);
         g_Battle.phase.mode     = BATTLE_MODE_TURNS;
         g_Battle.phase.step     = 2;
         g_Battle.phase.sub_step = 0;
