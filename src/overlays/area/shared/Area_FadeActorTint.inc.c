@@ -28,7 +28,7 @@
             SELF(Actor)->header.flags &= ~ACTOR_FLAG_SEMI_TRANSPARENT; \
             SELF(Actor)->tint.rgb.flags = 0;                           \
             {                                                          \
-                Actor* spad      = g_Self;                             \
+                Actor* spad      = SELF(Actor);                        \
                 spad->tint.rgb.b = 0;                                  \
                 spad->tint.rgb.g = 0;                                  \
                 spad->tint.rgb.r = 0;                                  \

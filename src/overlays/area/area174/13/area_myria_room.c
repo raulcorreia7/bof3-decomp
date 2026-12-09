@@ -143,9 +143,9 @@ MATCH static void Area_MyriaRoomSpawnAheadActor2(void) {
 
 /* func_801F4810 */
 MATCH static void Area_MyriaRoomTurnRightStep(void) {
-    u8* bank;
-    u8* table;
-    u8* row;
+    AreaLoad* bank;
+    u8*       table;
+    u8*       row;
 
     ACTOR_RUN_SCRIPT_ROW_STEP(SELF(Actor)->direction + 1);
 }
@@ -156,9 +156,9 @@ static void func_801F4C68(void);
 
 /* func_801F48EC */
 MATCH static void Area_MyriaRoomTurnLeftStep(void) {
-    u8* bank;
-    u8* table;
-    u8* row;
+    AreaLoad* bank;
+    u8*       table;
+    u8*       row;
 
     ACTOR_RUN_SCRIPT_ROW_STEP(SELF(Actor)->direction - 1);
 }

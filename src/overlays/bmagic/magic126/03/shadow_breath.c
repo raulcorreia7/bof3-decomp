@@ -31,7 +31,7 @@ MATCH static void BMagic_ShadowBreathUpdate(void) {
         if (g_BMagicShadowBreathMotes[(u8)i].header.flags & BMAGIC_EFFECT_IN_USE) {
             saved_battler            = g_BattleEffectBattler;
             mote_battler             = g_BMagicShadowBreathMotes[(u8)i].battler;
-            g_BMagicShadowBreathMote = &g_BMagicShadowBreathMotes[(u8)i];
+            g_BMagicShadowBreathMote = (PartyMember*)&g_BMagicShadowBreathMotes[(u8)i];
             g_BattleEffectBattler    = mote_battler;
             BMagic_ShadowBreathMoteDispatch();
             g_BattleEffectBattler = saved_battler;

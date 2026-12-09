@@ -36,6 +36,5 @@ Callback g_SceneDiscHandlers[5] ALIGNED(4)       = {(Callback)Actor_TrackFocus, 
                                                     (Callback)Scene_ClearActor_801F88DC};
 /* D_801FCFC0 */
 ScenarioHandlers g_Scenario03Handlers ALIGNED(4) = {
-    Scene_RunFrame,        (void (*)(void*))Scene_DispatchActor, Scene_CheckWyndiaStep, Scene_CheckWyndiaArrive,
-    Scene_CheckWyndiaCell,
+    Scene_RunFrame, Scene_DispatchActor, Scene_CheckWyndiaStep, Scene_CheckWyndiaArrive, Scene_CheckWyndiaCell,
 };

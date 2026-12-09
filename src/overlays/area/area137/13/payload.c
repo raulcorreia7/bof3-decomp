@@ -18,7 +18,7 @@ u8* g_AreaExitLists[1] = {g_AreaExits + 0x90};
 u8 g_AreaSetupStream[28] = {144, 0,  75, 0, 5,  74, 5,  45,  154, 33, 0, 0, 0,   144,
                             0,   75, 0,  5, 82, 5,  24, 155, 24,  3,  0, 0, 255, 0};
 
-u8* g_AreaScripts[1] = {g_AreaScripts};
+void* g_AreaScripts[1] = {g_AreaScripts};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,

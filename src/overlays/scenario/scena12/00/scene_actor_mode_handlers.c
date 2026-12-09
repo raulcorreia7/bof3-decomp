@@ -12,7 +12,7 @@ Callback         g_SceneActorModeHandlers[3] = {Scene_BeamStart, Scene_BeamUpdat
 /* D_801FD1A4 */
 ScenarioHandlers g_Scenario12Handlers        = {
     Scene_RunFrame,
-    (void (*)(void*))Scene_DispatchActor,
+    Scene_DispatchActor,
     Scene_Scenario12TestStepTrigger,
     Scene_Scenario12TestArriveTrigger,
     Scene_Scenario12TestCellTrigger,

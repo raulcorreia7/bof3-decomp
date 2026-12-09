@@ -39,7 +39,7 @@ MATCH static void func_801C1E88(s32 key, s32* counter) {
 }
 
 MATCH static void func_801C1F4C(s32 key) {
-    u8* counter;
+    s8* counter;
     s32 step;
     s32 outer;
     s32 next;
@@ -48,7 +48,7 @@ MATCH static void func_801C1F4C(s32 key) {
 
     outer = 0;
     key &= BYTE_MASK;
-    counter = &g_SaveData;
+    counter = &g_SaveData.scene_state.scenario_id;
     step    = 0;
     do {
         total = 0;

@@ -719,7 +719,7 @@ MATCH void Area_FadeActorInit(void) {
     g_CurrentActor->script_cursor = (g_CurrentActor->script_cursor - 2);
 }
 
-MATCH s32 func_801F4C28(void) {
+MATCH void func_801F4C28(void) {
     s8     tune_a;
     s8     tune_b;
     s8     tune_c;

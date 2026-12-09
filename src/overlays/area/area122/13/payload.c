@@ -6,7 +6,7 @@ u8 g_AreaExits[12] = {45, 17, 45, 0, 0, 18, 0, 48, 1, 5, 4, 0};
 
 u8 g_AreaSetupStream[16] = {183, 1, 16, 1, 18, 6, 0, 0, 0, 0, 0, 0, 128, 0, 255, 0};
 
-u8* g_AreaScripts[1] = {g_AreaScripts};
+void* g_AreaScripts[1] = {g_AreaScripts};
 
 u8 g_AreaSetupChain0[16] = {241, 11, 6, 208, 0, 0, 0, 253, 208, 0, 0, 1, 254, 255, 0, 0};
 

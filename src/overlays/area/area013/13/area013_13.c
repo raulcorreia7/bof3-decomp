@@ -2,7 +2,7 @@
 #include "area013_13.h"
 
 /* func_801F2C04 */
-MATCH static s32 Area_AnswerPickMessageScript(void) {
+MATCH static void Area_AnswerPickMessageScript(void) {
     s8 state;
 
     state                    = g_UIMessageChoice;

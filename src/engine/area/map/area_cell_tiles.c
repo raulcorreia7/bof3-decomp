@@ -800,7 +800,7 @@ MATCH void func_801569B8(u8* record, s32 cell_x, s32 cell_y) {
     z       = (s16)height - phase * 8;
     wave    = phase;
     for (; i < 8; i++) {
-        prim = g_GfxPrimCursor;
+        prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
         jitter = RANDOM_MASK(3);

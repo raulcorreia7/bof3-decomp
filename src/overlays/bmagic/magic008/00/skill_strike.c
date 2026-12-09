@@ -393,7 +393,7 @@ MATCH void BMagic_SkillStrikeGrowScaleDown(void) {
     Actor* work;
     u8     timer;
 
-    work          = SELF(PartyMember);
+    work          = SELF(Actor);
     timer         = work->timer - 1;
     work->timer   = timer;
     work->scale.x = work->scale.x - 0x800;

@@ -12,7 +12,7 @@
     } else {                                                    \
         color = 0xFF;                                           \
     }                                                           \
-    poly = g_GfxPrimCursor;                                     \
+    poly = GFX_CURSOR(POLY_F3);                                 \
     SetPolyF3(poly);                                            \
     setXY3(poly, (X), (Y), (X) - 4, (Y) - 4, (X) + 4, (Y) - 4); \
     setRGB0(poly, 0, color, 0);                                 \

@@ -11,7 +11,7 @@ u8 g_AreaSetupStream[68] = {224, 0,  0,   0,   0,   0,  0, 224, 24, 0,  20, 0,  
                             0,   27, 107, 14,  1,   0,  0, 144, 0,  75, 0,  0,   30, 0,  30,  108, 20,
                             2,   0,  0,   144, 0,   75, 0, 0,   43, 0,  67, 109, 59, 2,  0,   0,   255};
 
-u8* g_AreaScripts[1] = {g_AreaScripts};
+void* g_AreaScripts[1] = {g_AreaScripts};
 
 AreaDefRow D_801F6A08[2] = {
     {{36, 0, 0, 0}, (PanelPiece*)func_80117004},

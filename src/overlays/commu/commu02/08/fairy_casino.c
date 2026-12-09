@@ -490,7 +490,7 @@ MATCH static void FairyCasino_DrawCursorTriangle(s32 x, s32 y) {
     } else {
         color = ((~g_FrameCount & 6) << 5) | 0x3F;
     }
-    poly = g_GfxPrimCursor;
+    poly = GFX_CURSOR(POLY_F3);
     SetPolyF3(poly);
     setXY3(poly, x, y, x - 6, y - 6, x + 6, y - 6);
     setRGB0(poly, 0, color, 0);
@@ -661,7 +661,7 @@ MATCH void FairyCasino_DrawCellUnderline(s16 x, s16 y) {
 MATCH static void FairyCasino_DrawFramePiece(s32 x, s32 y, s32 index) {
     SPRT* sprt;
 
-    sprt = g_GfxPrimCursor;
+    sprt = GFX_CURSOR(SPRT);
     SetSprt(sprt);
     index = (u8)index * 4;
     setXY0(sprt, x, y);

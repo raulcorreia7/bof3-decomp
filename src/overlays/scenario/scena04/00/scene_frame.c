@@ -976,8 +976,7 @@ Callback g_SceneSmokeHandlers[3] = {Scene_InitRocketSmoke, Scene_EmitRocketSmoke
 
 /* D_801FA1F0 */
 ScenarioHandlers g_Scenario04Handlers = {
-    Scene_RunFrame,           (void (*)(void*))Scene_DispatchActor, Scene_CheckTowerStep, Scene_CheckNever,
-    Scene_DispatchByPosition,
+    Scene_RunFrame, Scene_DispatchActor, Scene_CheckTowerStep, Scene_CheckNever, Scene_DispatchByPosition,
 };
 
 /* D_801FA204 */

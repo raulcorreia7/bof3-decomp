@@ -78,7 +78,7 @@ s8               g_SceneSteamDriftY[4] = {-2, -1, -1, 1};
 static u8        s_SceneSpeed[12]      = {1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 1};
 /* D_801FC9FC */
 ScenarioHandlers g_Scenario00Handlers  = {
-    Scene_RunFrame, (void (*)(void*))Scene_DispatchActor, Scene_TestStepTrigger, Scene_SkipMineTrigger, NULL,
+    Scene_RunFrame, Scene_DispatchActor, Scene_TestStepTrigger, Scene_SkipMineTrigger, NULL,
 };
 /* D_801FCA10 */
 Callback g_SceneFrameHandlers[3] = {

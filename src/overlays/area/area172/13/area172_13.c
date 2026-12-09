@@ -77,7 +77,7 @@ MATCH void func_801F2D48(void) {
 MATCH static void Area_TeepoFlashOut(void) {
     PartyMember* work;
 
-    work            = SELF(Actor);
+    work            = SELF(PartyMember);
     work->arg.count = work->arg.count - 1;
     if (SELF(Actor)->timer == 0) {
         Actor_Clear();
@@ -239,8 +239,8 @@ MATCH static void Area_TeepoBurstStart(void) {
 
 /* func_801F342C */
 MATCH static void Area_TeepoBurstFlash(void) {
-    u8*    cell_1;
-    u8*    cell_2;
+    Actor* cell_1;
+    Actor* cell_2;
     Actor* scratch;
     Actor* check;
 
@@ -250,13 +250,13 @@ MATCH static void Area_TeepoBurstFlash(void) {
     /* FAKE: retail splits each re-read across a cell copy so the row stays
      * in one register. */
     cell_1  = SELF(Actor);
-    scratch = (Actor*)cell_1;
+    scratch = cell_1;
     scratch->timer--;
     if (scratch->timer != 0) {
         return;
     }
     cell_2            = SELF(Actor);
-    scratch           = (Actor*)cell_2;
+    scratch           = cell_2;
     scratch->sort_key = 0x140;
     scratch->timer    = 16;
     check             = SELF(Actor);

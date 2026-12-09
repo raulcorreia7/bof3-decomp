@@ -2,7 +2,7 @@
 #include "area055_13.h"
 
 /* func_801F2C04 */
-MATCH static s32 Area_AnswerMasterWisdomFruit(void) {
+MATCH static void Area_AnswerMasterWisdomFruit(void) {
     if (MENU_SELECTION_IDLE()) {
         if ((Item_Count(ITEM_CATEGORY_ITEM, ITEM_WISDOM_FRUIT, 0) & HALF_MASK) != 0) {
             Item_Remove(ITEM_CATEGORY_ITEM, ITEM_WISDOM_FRUIT, 1, 0);

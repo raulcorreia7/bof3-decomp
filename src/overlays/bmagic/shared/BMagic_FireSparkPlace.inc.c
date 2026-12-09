@@ -3,7 +3,7 @@
 MATCH void BMagic_FireSparkPlace(void) {
     s32  r;
     s32  direction;
-    s16* angle = &g_ScratchPad.cells.words[1];
+    s16* angle = &g_ScratchPad.cells.halves[2];
 
     r                              = rand();
     direction                      = SELF(PartyMember)->param.timer;

@@ -15,7 +15,7 @@ MATCH static void Scene_BoatSwayUpdate(void) {
 }
 
 /* func_801F7104 */
-MATCH static s32 Scene_BoatSwayInit(void) {
+MATCH static void Scene_BoatSwayInit(void) {
     s32 mode;
 
     D_801481F8.x             = 0;
@@ -27,7 +27,6 @@ MATCH static s32 Scene_BoatSwayInit(void) {
     g_AreaCameraRefreshCount = SELF(Actor)->timer;
     mode                     = 1;
     SELF(Actor)->header.mode = mode;
-    return mode;
 }
 
 /* func_801F7178 */
@@ -265,7 +264,7 @@ u8 g_SceneTreeDropModes[16] = {0x00, 0x00, 0x02, 0x02, 0x02, 0x04, 0x04, 0x04,
 /* D_801FAEDC */
 ScenarioHandlers g_Scenario11Handlers = {
     Scene_RunFrame,
-    (void (*)(void*))Scene_DispatchActor,
+    Scene_DispatchActor,
     Scene_CheckNever,
     Scene_Scenario11TestArriveTrigger,
     Scene_Scenario11TestCellTrigger,

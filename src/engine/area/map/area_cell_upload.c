@@ -165,7 +165,7 @@ MATCH void Area_BundleApplyObjects(void) {
 
 /* Pops the primitive-ring slot at the free ring index g_AreaCellPrimFreeIndex and advances it, returning 0 when the ring is empty. */
 /* func_8015456C */
-MATCH u16 Area_CellAllocPrimSlot(void) {
+MATCH s32 Area_CellAllocPrimSlot(void) {
     u16 index;
     u16 prim_slot;
 

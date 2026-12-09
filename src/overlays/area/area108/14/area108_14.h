@@ -108,7 +108,7 @@ extern SceneTrigger D_801F63CC[];
 
 void func_801F36E8(void);
 void Area_FadeActorInit(void);
-s32  func_801F4C28(void);
+void func_801F4C28(void);
 
 void Area_AdvanceActorStepOp(void);
 void Area_ExpandQuadRun(void);

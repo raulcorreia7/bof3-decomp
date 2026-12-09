@@ -56,6 +56,5 @@ void (*g_SceneSparkCallbacks[3])(FallingSpark* spark)
                                                     (void (*)(FallingSpark* spark))(void (*)(void))Scene_RiseSpark};
 /* D_801FDDFC */
 ScenarioHandlers g_Scenario07Handlers ALIGNED(4) = {
-    Scene_RunFrame,           (void (*)(void*))Scene_DispatchActor, Scene_CheckAngelStep, Scene_BeginGisshanFight,
-    Scene_DispatchByPosition,
+    Scene_RunFrame, Scene_DispatchActor, Scene_CheckAngelStep, Scene_BeginGisshanFight, Scene_DispatchByPosition,
 };

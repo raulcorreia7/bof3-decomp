@@ -341,16 +341,16 @@ extern FloorDamageColors          g_PartyFloorDamageColors;
 extern FloorDamages               g_PartyFloorDamages;
 /* D_80196014 */
 extern PaletteColors              g_PartyDamageColors;
-extern u8                         D_801F4C48; /* 0x801F4C48 */
-extern u8                         D_801F4CC8; /* 0x801F4CC8 */
-extern u8                         D_801F4D04; /* 0x801F4D04 */
-extern u8                         D_801F4D90; /* 0x801F4D90 */
-extern u8                         D_801F4DA0; /* 0x801F4DA0 */
-extern u8                         D_801F4DA4; /* 0x801F4DA4 */
-extern u8                         D_801F4DD4; /* 0x801F4DD4 */
-extern u8                         D_801F4DE0; /* 0x801F4DE0 */
-extern u8                         D_801F591C; /* 0x801F591C */
-extern u8                         D_801F64E8; /* 0x801F64E8 */
+extern WorldMapPoint              D_801F4C48; /* 0x801F4C48 */
+extern WorldMapPoint              D_801F4CC8; /* 0x801F4CC8 */
+extern WorldMapPoint              D_801F4D04; /* 0x801F4D04 */
+extern WorldMapPoint              D_801F4D90; /* 0x801F4D90 */
+extern WorldMapPoint              D_801F4DA0; /* 0x801F4DA0 */
+extern WorldMapPoint              D_801F4DA4; /* 0x801F4DA4 */
+extern WorldMapPoint              D_801F4DD4; /* 0x801F4DD4 */
+extern WorldMapPoint              D_801F4DE0; /* 0x801F4DE0 */
+extern WorldMapPoint              D_801F591C; /* 0x801F591C */
+extern WorldMapPoint              D_801F64E8; /* 0x801F64E8 */
 
 void func_80117004(void);
 void func_80117610(void);

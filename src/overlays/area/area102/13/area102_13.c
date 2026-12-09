@@ -85,7 +85,7 @@ MATCH static void Area_PillarDraw(s32 steps) {
     out     = g_ScratchPad.screen;
     order   = 0;
 loop:
-    prim = g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
     SetShadeTex(prim, 0);
     corners->vx               = x;
@@ -260,7 +260,7 @@ MATCH static void Area_LeaningPillarDraw(s32 steps) {
     out     = g_ScratchPad.screen;
     order   = 0;
 loop:
-    prim = g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
     SetShadeTex(prim, 0);
     rise                      = step + (order << 3);

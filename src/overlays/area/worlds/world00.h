@@ -12,7 +12,6 @@
 
 /* The variant byte the cancel path stores in the game-overlay state. */
 #define AREA_RESET_SELECTION     0xFF
-#define g_MenuMasterSubStep      (*(s8*)&g_MenuMasterSubStep)
 
 /* func_800F500C */
 void  Fishing_ShopUpdate(void);

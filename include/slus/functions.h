@@ -15,9 +15,9 @@
 #include "slus/ui.h"
 #include "engine/state/mode/mode.h"
 
-volatile u8* func_800AC754(u8 entry_id);
+Actor* func_800AC754(u8 entry_id);
 /* func_8015C214 */
-void         Actor_StartMemberFloorDamage(s32 slot, u8 value);
+void   Actor_StartMemberFloorDamage(s32 slot, u8 value);
 /* formats a game-text buffer; PsyQ declares sprintf on char, the game keeps its text as u8 */
 #define TEXT_Format(dest, fmt, args...) sprintf((char*)(dest), (char*)(fmt), ##args)
 #define TEXT_FormatLiteral(dest, fmt)   sprintf((char*)(dest), (char*)(fmt))

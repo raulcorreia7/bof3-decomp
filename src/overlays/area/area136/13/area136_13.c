@@ -52,12 +52,12 @@ MATCH void Area_BoostCounterSetCellCode51(void) {
 
 /* func_801F2E50 */
 MATCH void Area_SpawnMember1Effect2(void) {
-    u8* work;
-    u8  index;
-    s16 y;
-    s16 x;
-    u8  selection;
-    s32 result;
+    PartyMember* work;
+    u8           index;
+    s16          y;
+    s16          x;
+    u8           selection;
+    s32          result;
 
     SELF_SET((u8*)&g_Game.members[1]);
     index     = g_SaveData.party.order[PARTY_ORDER_FIELD][1];
@@ -66,19 +66,19 @@ MATCH void Area_SpawnMember1Effect2(void) {
     selection = D_801F3424[index];
     result    = Actor_ClaimSlot(2, 0, selection, x, y);
     if ((u8)result != 0xFF) {
-        work      = SELF(Actor);
-        work[0xB] = result;
+        work              = SELF(PartyMember);
+        work->param.timer = result;
     }
 }
 
 /* func_801F2ED0 */
 MATCH void Area_SpawnMember2Effect2(void) {
-    u8* work;
-    u8  index;
-    s16 y;
-    s16 x;
-    u8  selection;
-    s32 result;
+    PartyMember* work;
+    u8           index;
+    s16          y;
+    s16          x;
+    u8           selection;
+    s32          result;
 
     SELF_SET((u8*)&g_Game.members[2]);
     index     = g_SaveData.party.order[PARTY_ORDER_FIELD][2];
@@ -87,19 +87,19 @@ MATCH void Area_SpawnMember2Effect2(void) {
     selection = D_801F3424[index];
     result    = Actor_ClaimSlot(2, 0, selection, x, y);
     if ((u8)result != 0xFF) {
-        work      = SELF(Actor);
-        work[0xB] = result;
+        work              = SELF(PartyMember);
+        work->param.timer = result;
     }
 }
 
 /* func_801F2F50 */
 MATCH void Area_SpawnMember1Effect1(void) {
-    u8* work;
-    u8  index;
-    s16 y;
-    s16 x;
-    u8  selection;
-    s32 result;
+    PartyMember* work;
+    u8           index;
+    s16          y;
+    s16          x;
+    u8           selection;
+    s32          result;
 
     SELF_SET((u8*)&g_Game.members[1]);
     index     = g_SaveData.party.order[PARTY_ORDER_FIELD][1];
@@ -108,8 +108,8 @@ MATCH void Area_SpawnMember1Effect1(void) {
     selection = D_801F3424[0xCu + index];
     result    = Actor_ClaimSlot(1, 0, selection, x, y);
     if ((u8)result != 0xFF) {
-        work      = SELF(Actor);
-        work[0xB] = result;
+        work              = SELF(PartyMember);
+        work->param.timer = result;
     }
 }
 
@@ -133,12 +133,12 @@ MATCH void func_801F3018(void) {
 
 /* func_801F3048 */
 MATCH void Area_SpawnMember1Effect3(void) {
-    u8* work;
-    u8  index;
-    s16 y;
-    s16 x;
-    u8  selection;
-    s32 result;
+    PartyMember* work;
+    u8           index;
+    s16          y;
+    s16          x;
+    u8           selection;
+    s32          result;
 
     SELF_SET((u8*)&g_Game.members[1]);
     index     = g_SaveData.party.order[PARTY_ORDER_FIELD][1];
@@ -147,19 +147,19 @@ MATCH void Area_SpawnMember1Effect3(void) {
     selection = D_801F3424[0xCu + index];
     result    = Actor_ClaimSlot(3, 0, selection, x, y);
     if ((u8)result != 0xFF) {
-        work      = SELF(Actor);
-        work[0xB] = result;
+        work              = SELF(PartyMember);
+        work->param.timer = result;
     }
 }
 
 /* func_801F30C8 */
 MATCH void Area_SpawnLeaderEffect1(void) {
-    u8* work;
-    u8  index;
-    s16 y;
-    s16 x;
-    u8  selection;
-    s32 result;
+    PartyMember* work;
+    u8           index;
+    s16          y;
+    s16          x;
+    u8           selection;
+    s32          result;
 
     SELF_SET((u8*)g_Game.members);
     index     = g_SaveData.party.order[PARTY_ORDER_FIELD][1];
@@ -168,8 +168,8 @@ MATCH void Area_SpawnLeaderEffect1(void) {
     selection = D_801F3424[0xCu + index];
     result    = Actor_ClaimSlot(1, 0, selection, x, y);
     if ((u8)result != 0xFF) {
-        work      = SELF(Actor);
-        work[0xB] = result;
+        work              = SELF(PartyMember);
+        work->param.timer = result;
     }
 }
 

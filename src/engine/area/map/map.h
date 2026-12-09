@@ -232,14 +232,13 @@ void Area_AssignDrawLayers(void);
 
 void func_8015A7E8(void);
 
-void func_80167910(void);
+void       func_80167910(void);
+extern s32 Area_CellAllocPrimSlot(void);
 
 #endif
 
 /* Declarations of the executable and game/00 sources: an overlay that calls these without a prototype compiles the call differently, so they are visible only after ENGINE_LOCAL_DECLS. */
 #if defined(ENGINE_LOCAL_DECLS) && !defined(OVERLAY_AREA_MAP_H_LOCAL)
 #define OVERLAY_AREA_MAP_H_LOCAL
-
-extern u16 Area_CellAllocPrimSlot(void);
 
 #endif

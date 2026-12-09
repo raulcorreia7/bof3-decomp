@@ -83,7 +83,7 @@ MATCH static void BMagic_PurifyMotePlace(void) {
     SELF(PartyMember)->arg.count = count;
     if (count == 0) {
         angle                               = (SELF(PartyMember)->param.timer & 0x7) << 9;
-        angle_cell                          = &g_ScratchPad;
+        angle_cell                          = &g_ScratchPad.cells.words[0];
         *angle_cell                         = angle;
         SELF(PartyMember)->pos.x.fixed      = g_BattleEffectBattler->pos.x.fixed + FIXED_MUL(rsin(angle), 0xA000);
         SELF(PartyMember)->pos.y.fixed      = g_BattleEffectBattler->pos.y.fixed + FIXED_MUL(rcos(*angle_cell), 0xA000);

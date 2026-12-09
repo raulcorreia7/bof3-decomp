@@ -15,6 +15,9 @@ TriangleOffset g_SceneSparkOffsets[8] ALIGNED(4)   = {
 };
 /* D_801FE3CC */
 ScenarioHandlers g_Scenario09Handlers ALIGNED(4) = {
-    Scene_RunFrame,   (void (*)(void*))Scene_DispatchActor, Scene_Scenario9TestStepTrigger,
-    Scene_CheckNever, Scene_Scenario9TestCellTrigger,
+    Scene_RunFrame,
+    Scene_DispatchActor,
+    Scene_Scenario9TestStepTrigger,
+    Scene_CheckNever,
+    Scene_Scenario9TestCellTrigger,
 };

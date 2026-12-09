@@ -5,7 +5,7 @@
 
 static void Boss_AmalgamDeathDrawFade(s32 shade);
 
-static void Boss_AmalgamDeathStart(s32 mode);
+static void Boss_AmalgamDeathStart(void);
 static void Boss_EnemyScriptMode(s32 mode);
 static void Boss_AmalgamDeathDrawStrip(s32 mode);
 static u8   Boss_RunBattleEvent(u32 mode);
@@ -46,7 +46,7 @@ MATCH void Boss_AmalgamDeathWait(void) {
 }
 
 /* func_800C1978 */
-MATCH static void Boss_AmalgamDeathStart(s32 mode) {
+MATCH static void Boss_AmalgamDeathStart(void) {
     g_Battle.flags |= BATTLE_STATE_EFFECT_LOADING;
     Script_AnimStepOnce();
     GFX_ClearRect(832, 256, 128, 256);
@@ -140,7 +140,7 @@ MATCH static void Boss_AmalgamDeathDrawStrip(s32 mode) {
 
     sprt = GFX_CURSOR(SPRT);
     PSX_SET_NEUTRAL_RGB(sprt);
-    task     = SELF(PartyMember);
+    task     = SELF(Actor);
     sprt->x0 = task->args[0] - 0x28;
     y1       = task->args[1];
     y2       = task->gravity - 0x3C;
@@ -163,7 +163,7 @@ MATCH static void Boss_AmalgamDeathDrawFade(s32 shade) {
     poly        = GFX_CURSOR(POLY_FT4);
     poly->tpage = GetTPage(TPAGE_DEPTH_15BIT, TPAGE_ABR_HALF, 0x340, 0x100);
     PSX_SET_NEUTRAL_RGB(poly);
-    task = SELF(PartyMember);
+    task = SELF(Actor);
     setXY2(poly, task->args[0] - 0x28, 0, task->args[0] + 0x40, 0);
     poly->x2 = task->args[0] - 0x28;
     bottom   = task->gravity - 0x3C;

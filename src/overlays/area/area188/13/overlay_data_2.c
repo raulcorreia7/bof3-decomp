@@ -410,7 +410,7 @@ AreaLoad g_AreaLoad = {
     &D_801F5E54[22],
     D_801F5FCC,
     D_801F4E28,
-    D_801F4EF4,
+    (u8*)D_801F4EF4,
     D_801F4E28 + 0xC8,
     D_801F4EF8,
     14,

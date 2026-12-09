@@ -2,7 +2,7 @@
 #include "boss025_13.h"
 #include "menu/save_data.h"
 
-static void Boss_EnemyScriptMode(u8 index);
+static void Boss_EnemyScriptMode(s32 index);
 static void Boss_RunBeydDuelScript(s32 mode);
 static void Boss_RunZigScript(s32 mode);
 static void Boss_ChooseTraining1Ending(void);
@@ -72,8 +72,8 @@ MATCH static void Boss_StartDeath(void) {
 }
 
 /* func_800C1A68 */
-MATCH static void Boss_EnemyScriptMode(u8 index) {
-    g_BossBeydEnemyScriptModeHandlers[index]();
+MATCH static void Boss_EnemyScriptMode(s32 index) {
+    g_BossBeydEnemyScriptModeHandlers[(u8)index]();
 }
 
 /* func_800C1AA0 */

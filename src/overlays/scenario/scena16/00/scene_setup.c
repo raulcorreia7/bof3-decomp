@@ -80,7 +80,7 @@ MATCH static void Scene_ModeEnterArea(void) {
 
 /* func_801F6E30 */
 MATCH static void Scene_EnterTitleIntro(void) {
-    u8* state;
+    u32* state;
 
     g_AreaCameraAngle.vx = 256;
     g_AreaCameraAngle.vz = 0;
@@ -690,7 +690,7 @@ MATCH static void Scene_RunMineDiscovery(void) {
 }
 
 /* func_801F8358 */
-MATCH static void Scene_DispatchIntroActor(void* record) {
+MATCH static void Scene_DispatchIntroActor(Actor* record) {
     u8 callback_index;
 
     callback_index = ((Actor*)record)->callback_index;
@@ -737,7 +737,7 @@ MATCH static void Scene_ModeIdle_801F8530(void) {
 /* Handler tables for scenario 16: frame, state, actor event, run, and dispatch callbacks. */
 /* D_801F8538 */
 ScenarioHandlers g_Scenario16Handlers = {
-    Scene_RunFrame, (void (*)(void*))Scene_DispatchIntroActor, Scene_TestStepNone, Scene_TestArriveNone, NULL,
+    Scene_RunFrame, Scene_DispatchIntroActor, Scene_TestStepNone, Scene_TestArriveNone, NULL,
 };
 
 /* D_801F854C */

@@ -51,7 +51,7 @@ MATCH void Area_DrawYellowLine(s32* from, s32* to, u8 intensity) {
             break;
         }
         Camera_ProjectPoint(&current.x, &projected);
-        segment = (TILE*)g_GfxPrimCursor;
+        segment = (TILE_1*)g_GfxPrimCursor;
         SetTile1(segment);
         PSX_SET_SEMI_TRANSPARENT(segment);
         setXY0(segment, projected.vx, projected.vy);

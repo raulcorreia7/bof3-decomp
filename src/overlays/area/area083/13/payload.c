@@ -10,7 +10,7 @@ u8 g_AreaSetupStream[64] = {224, 48, 1, 48,  1,  52, 0,  224, 48, 1, 45, 1,   61
                             0,   75, 0, 0,   27, 0,  71, 65,  23, 0, 16, 0,   144, 0, 75,  0,  0,   60, 0, 87, 66, 88,
                             0,   16, 0, 144, 0,  75, 0,  0,   74, 0, 21, 147, 24,  3, 0,   0,  255, 0,  0, 0};
 
-u8* g_AreaScripts[1] = {g_AreaScripts};
+void* g_AreaScripts[1] = {g_AreaScripts};
 
 PanelPiece g_AreaDefTarget0[24] = {
     {5,

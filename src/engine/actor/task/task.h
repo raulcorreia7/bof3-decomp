@@ -47,15 +47,14 @@ s32  Actor_GetTurnStep(s32 target_facing);
 /* Actor_SetSemiTransparent */
 /* func_801C2438 */
 void Actor_SetSemiTransparent(void);
+s32  Actor_DispatchMovement(void* entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script,
+                            u8 landing_flags);
 
 #endif
 
 /* Declarations of the executable and game/00 sources: an overlay that calls these without a prototype compiles the call differently, so they are visible only after ENGINE_LOCAL_DECLS. */
 #if defined(ENGINE_LOCAL_DECLS) && !defined(OVERLAY_ACTOR_TASK_H_LOCAL)
 #define OVERLAY_ACTOR_TASK_H_LOCAL
-
-s8   Actor_DispatchMovement(void* entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script,
-                            u8 landing_flags);
 /* func_8015D820 */
 void Actor_PlayCueByDistance(u16 cue_id, u16 index);
 /* func_801A06D8 */

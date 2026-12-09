@@ -3781,7 +3781,7 @@ MATCH void Fishing_EntryRun(void) {
 MATCH void Fishing_EntryBegin(void) {
     FishingState* work;
     FishingState* state;
-    u8*           panel;
+    PartyMember*  panel;
     s16           distance;
     u8            flag;
 
@@ -5996,7 +5996,7 @@ MATCH static void Fishing_UpdateFish(void) {
         /* FAKE: retail reads g_Actors as u8[]. */
         current = &((u8*)g_Actors)[off];
         SELF_SET(current);
-        g_CurrentActor = current;
+        g_CurrentActor = (Actor*)current;
         table[current[1]]();
 
         record = SELF(FishingState);

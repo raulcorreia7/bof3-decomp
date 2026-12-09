@@ -37,5 +37,5 @@ Callback g_SceneSlashLineModes[6] ALIGNED(4)   = {(Callback)Scene_InitSlashLine,
                                                   (Callback)Scene_EndSlashLine,   (Callback)Scene_ClearActor_801F9F6C};
 /* D_801FE950 */
 ScenarioHandlers g_Scenario08Handlers ALIGNED(4) = {
-    Scene_RunFrame, (void (*)(void*))Scene_DispatchActor, Scene_CheckAdultStep, Scene_CheckAdultArrive, NULL,
+    Scene_RunFrame, Scene_DispatchActor, Scene_CheckAdultStep, Scene_CheckAdultArrive, NULL,
 };
