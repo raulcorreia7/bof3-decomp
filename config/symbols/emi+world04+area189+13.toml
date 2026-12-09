@@ -1,6 +1,6 @@
 ["emi/world04/area189/13"]
-g_AreaCellPacketTails = { addr = 0x80143534, source = "tail words of one grid row of the cell ordering lists (g_AreaCellPacketLists row 45, offset 4), indexed by the buffer plus 4" }
-g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
+g_AreaCellPacketTailsRow45 = { addr = 0x80143534, alias = true, field = "g_AreaCellPacketLists[45][0].tail", source = "tail words of row 45 of g_AreaCellPacketLists (offset 4), indexed by the buffer plus 4" }
+g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_CellSetTexture = { addr = 0x801F3378, type = "func", source = "Sets a cell primitive's clut, texture page, corner UVs and shade from the packed cell texture word." }
 Area_DesertMapSkyUpdate = { addr = 0x801F343C, type = "func", source = "Dispatches the sky effect's steps" }
 Area_DesertMapSkyStep = { addr = 0x801F34EC, type = "func", source = "Follows the camera, then draws the sky" }
@@ -28,6 +28,6 @@ Actor_ClearVelocity = { addr = 0x801F5F20, type = "func", source = "Zeroes the v
 Actor_ClearVelocity_801F5F20 = { addr = 0x801F5F20, type = "func", alias = true, source = "Link-only name for the area189 copy of Actor_ClearVelocity; the engine copy at 0x801C5798 is visible to the area189 link too, so a draft cannot resolve the bare name." }
 Area_DesertMapReadDirection = { addr = 0x801F5F3C, type = "func", source = "Returns the held direction and sets the script record; port routine as evidence" }
 Char_AddFatigue = { addr = 0x801F6024, type = "func", source = "Adds 1 to the fatigue of each of the seven g_Characters while it is below 9 and rebuilds that character's stats with Char_RebuildStats." }
-g_AreaDesertMapSkyStepHandlers = { addr = 0x801F6238, source = "table Area_DesertMapSkyUpdate dispatches by its mode, step or sub-step index" }
+g_AreaDesertMapSkyStepHandlers = { addr = 0x801F6238, type = "Callback", size = 0x8, source = "table Area_DesertMapSkyUpdate dispatches by its mode, step or sub-step index" }
 g_AreaLoad = { addr = 0x801F62AC, size = 0x44, source = "Area program header." }
-g_AreaDesertMapLeaderStepHandlers = { addr = 0x801F62F4, source = "table Area_DesertMapLeaderUpdate dispatches by its mode, step or sub-step index" }
+g_AreaDesertMapLeaderStepHandlers = { addr = 0x801F62F4, type = "Callback", size = 0x14, source = "table Area_DesertMapLeaderUpdate dispatches by its mode, step or sub-step index" }

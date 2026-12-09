@@ -63,7 +63,7 @@ MATCH u8* UI_TextDrawAt(s32 x, s32 y, u8* text) {
                 p++;
                 saved = p;
                 count = 32;
-                p     = (u8*)&D_801490D7 + (*p << 5);
+                p     = ((u8*)&g_TextVariables[0][0] - 1) + (*p << 5);
                 break;
             case STRING_GOTO:
                 flags |= 1;

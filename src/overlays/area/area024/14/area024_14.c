@@ -509,7 +509,7 @@ static u8 g_AreaRoutePoints[56] = {0x00, 0x01, 0x80, 0xFF, 0xF0, 0xFF, 0xB8, 0x0
 /* D_801F5AB4 */
 static Callback g_AreaSteps[2]  = {Area_ClearMessage, Area_ClearMessage_801F41EC};
 /* D_801F5ABC */
-static AreaLoad g_AreaLoad      = {
+AreaLoad        g_AreaLoad      = {
     g_AreaSetupStream,
     NULL,
     g_AreaDefRows,
@@ -764,8 +764,8 @@ MATCH static void Area_DebrisRotateQuad(void* vertices, const void* rotated, s16
     MATRIX         matrix;
     SVECTOR        vec;
     VECTOR         out;
-    long           flag;
-    long*          f;
+    s32            flag;
+    s32*           f;
     VECTOR*        o;
     SVECTOR*       v;
 
@@ -948,8 +948,8 @@ MATCH static void Area_DebrisDrawModel(u8 shade) {
     MATRIX          matrix;
     MATRIX          matrix2;
     MATRIX*         mtxp;
-    long            depth;
-    long            flag;
+    s32             depth;
+    s32             flag;
     u16             count;
     volatile Actor* saved;
     u16*            src;
@@ -986,10 +986,10 @@ MATCH static void Area_DebrisDrawModel(u8 shade) {
         setVector(&verts[3], *src++, *src++, *src);
         src += 8;
 
-        RotTransPers(&verts[0], (long*)&prim->x0, &depth, &flag);
-        RotTransPers(&verts[1], (long*)&prim->x1, &depth, &flag);
-        RotTransPers(&verts[2], (long*)&prim->x3, &depth, &flag);
-        RotTransPers(&verts[3], (long*)&prim->x2, &depth, &flag);
+        RotTransPers(&verts[0], (s32*)&prim->x0, &depth, &flag);
+        RotTransPers(&verts[1], (s32*)&prim->x1, &depth, &flag);
+        RotTransPers(&verts[2], (s32*)&prim->x3, &depth, &flag);
+        RotTransPers(&verts[3], (s32*)&prim->x2, &depth, &flag);
 
         if (Area_TriangleCross((DVECTOR*)&prim->x0, (DVECTOR*)&prim->x1, (DVECTOR*)&prim->x2) > 0 ||
             Area_TriangleCross((DVECTOR*)&prim->x2, (DVECTOR*)&prim->x3, (DVECTOR*)&prim->x0) > 0) {

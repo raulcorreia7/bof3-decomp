@@ -302,9 +302,9 @@ MATCH static void Area_DragnierSurfaceDrawRing(s32 height, s32 y, s32 flag) {
     s32       p;
     s32       otz;
 
-    g_ScratchPad.screen[0]   = -0x3A40;
-    g_ScratchPad.screen[1]   = -0x2F40;
-    g_ScratchPad.emit_extent = -0x3C0;
+    g_ScratchPad.screen[0] = -0x3A40;
+    g_ScratchPad.screen[1] = -0x2F40;
+    g_ScratchPad.screen[2] = -0x3C0;
 
     for (i = 0; i < 0x20; i++) {
         prim = GFX_CURSOR(POLY_FT4);
@@ -317,7 +317,7 @@ MATCH static void Area_DragnierSurfaceDrawRing(s32 height, s32 y, s32 flag) {
             angle <<= 7;
             g_ScratchPadVectors[j].vx = g_ScratchPad.screen[0];
             g_ScratchPadVectors[j].vy = g_ScratchPad.screen[1] - ((rsin(angle) * height) >> 13);
-            g_ScratchPadVectors[j].vz = g_ScratchPad.emit_extent + ((rcos(angle) * height) >> 13);
+            g_ScratchPadVectors[j].vz = g_ScratchPad.screen[2] + ((rcos(angle) * height) >> 13);
         }
 
         /* The rim at y. */
@@ -326,12 +326,12 @@ MATCH static void Area_DragnierSurfaceDrawRing(s32 height, s32 y, s32 flag) {
             angle <<= 7;
             g_ScratchPadVectors[j + 2].vx = g_ScratchPad.screen[0];
             g_ScratchPadVectors[j + 2].vy = g_ScratchPad.screen[1] - ((rsin(angle) * y) >> 13);
-            g_ScratchPadVectors[j + 2].vz = g_ScratchPad.emit_extent + ((rcos(angle) * y) >> 13);
+            g_ScratchPadVectors[j + 2].vz = g_ScratchPad.screen[2] + ((rcos(angle) * y) >> 13);
         }
 
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
-                      &p, &otz);
+                      &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3, &p,
+                      &otz);
 
         SetSemiTrans(prim, 0);
         /* The chained store writes b0 first, as retail does. */

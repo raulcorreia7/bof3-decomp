@@ -9,8 +9,8 @@ MATCH void Area_DrawParts(ScenePart* part_list, s32 x, s32 y) {
     SVECTOR   part_rotation;
     SVECTOR   uv[4];
     MATRIX    matrix;
-    long      flag;
-    long      p;
+    s32       flag;
+    s32       p;
     POLY_FT4* prim;
     s32       scale;
     s32       part_word_offset;
@@ -68,8 +68,8 @@ MATCH void Area_DrawParts(ScenePart* part_list, s32 x, s32 y) {
             }
         }
 
-        RotTransPers4(&uv[1], &uv[2], &uv[3], &uv[0], (long*)(&prim->x1), (long*)(&prim->x2), (long*)(&prim->x3),
-                      (long*)(&prim->x0), &p, &flag);
+        RotTransPers4(&uv[1], &uv[2], &uv[3], &uv[0], (s32*)(&prim->x1), (s32*)(&prim->x2), (s32*)(&prim->x3),
+                      (s32*)(&prim->x0), &p, &flag);
         Area_ApplyTileToQuad(part_list[part_word_offset + 5].raw, prim, 1);
         draw_mode = 6;
         if ((part_list[part_word_offset + 5].raw & 0x40000000) == 0) {
@@ -241,8 +241,8 @@ MATCH void Area_SceneDrawSprite(u8* record, s32 origin_x, s32 origin_y) {
     s32                   n;
     s32                   x;
     s32                   y;
-    long                  depth;
-    long                  flag;
+    s32                   depth;
+    s32                   flag;
 
     if ((Area_TestCondition(((AreaSceneSpriteRecord*)record)->condition) << 24) == 0) {
         return;
@@ -251,7 +251,7 @@ MATCH void Area_SceneDrawSprite(u8* record, s32 origin_x, s32 origin_y) {
               ((origin_y - 0x80) << 7) + ((AreaSceneSpriteRecord*)record)->origin.parts.dy * 2,
               ((AreaSceneSpriteRecord*)record)->origin.raw);
     /* FAKE: retail reads D_1F800034 as u16[]. */
-    z = RotTransPers(g_ScratchPadVectors, (long*)((u16*)g_ScratchPad.screen), &depth, &flag);
+    z = RotTransPers(g_ScratchPadVectors, (s32*)((u16*)g_ScratchPad.screen), &depth, &flag);
     if (((u32)(((u16*)g_ScratchPad.screen)[0] + 0x3C) & HALF_MASK) >= 0x1B9) {
         return;
     }
@@ -630,7 +630,8 @@ MATCH void Area_DrawGouraudQuad(u32* record) {
             tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256);
             GFX_AddDitheredDrawMode(GFX_LAYER_BACKDROP, tpage);
             prim = GFX_BeginPolyG4(0);
-            setXY4(prim, 0, 0, SCREEN_WIDTH, 0, 0, SCREEN_HEIGHT, SCREEN_WIDTH, SCREEN_HEIGHT);
+            setXY4(prim, DECOMP_WS_FULLSCREEN_X(), 0, DECOMP_WS_FULLSCREEN_RIGHT(), 0, DECOMP_WS_FULLSCREEN_X(),
+                   SCREEN_HEIGHT, DECOMP_WS_FULLSCREEN_RIGHT(), SCREEN_HEIGHT);
             if (D_8014933C != 0) {
                 src += 8;
             } else {
@@ -758,14 +759,14 @@ MATCH void func_80158940(void* obj) {
                 }
             }
         }
-        point_x = g_Game.base_x.fixed + COORD_HALF;
-        point_y = g_Game.base_y.fixed + COORD_HALF;
+        point_x = g_Game.indicator.pos.x.fixed + COORD_HALF;
+        point_y = g_Game.indicator.pos.y.fixed + COORD_HALF;
         if (FIX_INT(point_x) >= x && FIX_INT(point_x) < width + x && FIX_INT(point_y) >= y &&
             FIX_INT(point_y) < height + y) {
             if (cursor->rect & 1) {
-                g_Game.height_zone_flags |= 1;
+                g_Game.indicator.param.value |= 1;
             } else {
-                g_Game.height_zone_flags &= 0xFE;
+                g_Game.indicator.param.value &= 0xFE;
             }
         }
         cursor++;

@@ -10,9 +10,8 @@
 #define SCRATCH_ROW_STRIDE 0x28
 #define SCRATCH_ROW_OFFSET 0x00
 
-extern u16      D_800E4C1E;
-extern u8       D_80144EC8[];
-extern u8       D_80148660;
+/* D_800E4C1E declared in area/area.h. */
+FAKE_ALIAS_DECL(u8 D_80144EC8[]);
 /* D_801FE894 */
 /* D_801FE8D0 */
 extern Callback g_SceneBillboardModes[];
@@ -75,7 +74,7 @@ void Scene_ReplacePassportWithOldPassport(void);
 /* The two screen-effect steps of 348.c. */
 #define SCENA08_SCREEN_EFFECT_STEP(work, step)                                                           \
     Scene_DrawRippleDisc((s16)SELF(Actor)->screen_x, SELF(Actor)->screen_y, (s16)SELF(Actor)->sort_key); \
-    (work) = g_Self;                                                                                     \
+    (work) = SELF(Actor);                                                                                \
     (work)->sort_key += (step);                                                                          \
     if (--(work)->frame_cells == 0) {                                                                    \
         Actor_Clear();                                                                                   \

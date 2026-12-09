@@ -35,7 +35,7 @@ MATCH void Scene_BoostCounterInit(void) {
         }                                                                                           \
         high = (u16)g_SceneBoostCounter.half >> 0xF;                                                \
         if ((u32)(g_SceneBoostCounter.half & BYTE_MASK) >= 0xC8U) {                                 \
-            actor = g_Self;                                                                         \
+            actor = SELF(Actor);                                                                    \
             actor->header.step += 1;                                                                \
             return;                                                                                 \
         }                                                                                           \
@@ -97,9 +97,9 @@ MATCH void Scene_BoostCounterRun(void) {
 
 /* func_801F75EC */
 MATCH static void Scene_BoostCounterDraw(void) {
-    char* buffer;
-    char* fmt;
-    u8    value;
+    char*       buffer;
+    const char* fmt;
+    u8          value;
 
     buffer = (char*)g_UITextFormatBuffer;
     Menu_DrawHeaderBar(138, 30, 45, 20, 1u);
@@ -673,7 +673,7 @@ MATCH void Scene_RunShipBoarding(void) {
             if (g_GameRequest != GAME_REQUEST_IDLE) {
                 break;
             }
-            if (D_8014865F != 1) {
+            if ((s8)D_8014865F != 1) {
                 break;
             }
             g_ScenarioState.sub_step = 39;

@@ -86,7 +86,7 @@ typedef struct BattleActorSlot {
     BattleAction*       action;
 } BattleActorSlot;
 
-ASSERT_SIZE(BattleActorSlot, 0x10);
+ASSERT_PSX_SIZE(BattleActorSlot, 0x10);
 
 /* One entry of the candidate table at 0x801463DC: eight rows of 0x0C bytes
  * that the game overlay fills before a wild encounter and the battle overlay
@@ -138,10 +138,10 @@ typedef union BattleEffectTarget {
     struct EnemyBattler* enemy;
     struct BattleEffect* effect;
     u8*                  bytes;
-    u32                  address;
+    uptr                 address;
 } BattleEffectTarget;
 
-ASSERT_SIZE(BattleEffectTarget, 0x4);
+ASSERT_PSX_SIZE(BattleEffectTarget, 0x4);
 
 /* The byte at +0x07 of an effect slot: what a damage number slot draws, or the sound a hit slot plays. */
 typedef union BattleEffectDetail {
@@ -205,8 +205,8 @@ ASSERT_OFFSET(BattleEffect, active_flags, 0x24);
 ASSERT_OFFSET(BattleEffect, screen_x, 0x2E);
 ASSERT_OFFSET(BattleEffect, screen_y, 0x30);
 ASSERT_OFFSET(BattleEffect, depth, 0x32);
-ASSERT_OFFSET(BattleEffect, script_pc, 0x58);
-ASSERT_SIZE(BattleEffect, 0x78);
+ASSERT_PSX_OFFSET(BattleEffect, script_pc, 0x58);
+ASSERT_PSX_SIZE(BattleEffect, 0x78);
 DECOMP_STATIC_ASSERT(BattleEffect_script_parity,
                      DECOMP_OFFSETOF(BattleEffect, script) == DECOMP_OFFSETOF(Actor, script));
 DECOMP_STATIC_ASSERT(BattleEffect_tint_parity, DECOMP_OFFSETOF(BattleEffect, tint) == DECOMP_OFFSETOF(Actor, tint));
@@ -248,10 +248,10 @@ ASSERT_OFFSET(BattleEffect, effect_type, 0x05);
 ASSERT_OFFSET(BattleEffect, palette, 0x27);
 ASSERT_OFFSET(BattleEffect, action_step, 0x29);
 ASSERT_OFFSET(BattleEffect, cell_index, 0x4B);
-ASSERT_OFFSET(BattleEffect, linked, 0x4C);
-ASSERT_OFFSET(BattleEffect, tint, 0x5C);
-ASSERT_OFFSET(BattleEffect, target_index, 0x60);
-ASSERT_OFFSET(BattleEffect, target, 0x74);
+ASSERT_PSX_OFFSET(BattleEffect, linked, 0x4C);
+ASSERT_PSX_OFFSET(BattleEffect, tint, 0x5C);
+ASSERT_PSX_OFFSET(BattleEffect, target_index, 0x60);
+ASSERT_PSX_OFFSET(BattleEffect, target, 0x74);
 
 /* Stats of the two battlers a damage calculation reads. */
 /* D_801EC2E8 */
@@ -285,7 +285,7 @@ typedef struct BattlePanel {
 ASSERT_OFFSET(BattlePanel, x_02, 0x02);
 ASSERT_OFFSET(BattlePanel, y_04, 0x04);
 ASSERT_OFFSET(BattlePanel, battler, 0x08);
-ASSERT_SIZE(BattlePanel, 0x24);
+ASSERT_PSX_SIZE(BattlePanel, 0x24);
 
 /* The enemy script routine; mode 0, 1 or 2 selects the phase. */
 typedef void (*EnemyScriptCallback)(s32 mode);
@@ -376,28 +376,28 @@ ASSERT_OFFSET(EnemyBattler, depth, 0x32);
 ASSERT_OFFSET(EnemyBattler, pos, 0x34);
 ASSERT_OFFSET(EnemyBattler, scale_flag, 0x48);
 ASSERT_OFFSET(EnemyBattler, script_record, 0x4B);
-ASSERT_OFFSET(EnemyBattler, script_pc, 0x58);
-ASSERT_OFFSET(EnemyBattler, frame_cells, 0x5A);
-ASSERT_OFFSET(EnemyBattler, tint, 0x5C);
+ASSERT_PSX_OFFSET(EnemyBattler, script_pc, 0x58);
+ASSERT_PSX_OFFSET(EnemyBattler, frame_cells, 0x5A);
+ASSERT_PSX_OFFSET(EnemyBattler, tint, 0x5C);
 DECOMP_STATIC_ASSERT(EnemyBattler_anim_script_parity,
                      DECOMP_OFFSETOF(EnemyBattler, anim_script) == DECOMP_OFFSETOF(Actor, script));
 DECOMP_STATIC_ASSERT(EnemyBattler_tint_parity, DECOMP_OFFSETOF(EnemyBattler, tint) == DECOMP_OFFSETOF(Actor, tint));
 DECOMP_STATIC_ASSERT(EnemyBattler_name_parity,
                      DECOMP_OFFSETOF(EnemyBattler, name) == DECOMP_OFFSETOF(Actor, interaction_flags));
-ASSERT_OFFSET(EnemyBattler, enemy_id, 0x7C);
-ASSERT_OFFSET(EnemyBattler, choice_ai, 0x7E);
-ASSERT_OFFSET(EnemyBattler, status, 0x82);
-ASSERT_OFFSET(EnemyBattler, zenny, 0x84);
-ASSERT_OFFSET(EnemyBattler, exp, 0x86);
-ASSERT_OFFSET(EnemyBattler, scene_id, 0x8A);
-ASSERT_OFFSET(EnemyBattler, skills, 0x8C);
-ASSERT_OFFSET(EnemyBattler, hp, 0x94);
-ASSERT_OFFSET(EnemyBattler, stats, 0xA0);
-ASSERT_OFFSET(EnemyBattler, base, 0xC0);
-ASSERT_OFFSET(EnemyBattler, type, 0xE0);
-ASSERT_OFFSET(EnemyBattler, sound_ids, 0xE8);
-ASSERT_OFFSET(EnemyBattler, turn, 0xF4);
-ASSERT_SIZE(EnemyBattler, 0x118);
+ASSERT_PSX_OFFSET(EnemyBattler, enemy_id, 0x7C);
+ASSERT_PSX_OFFSET(EnemyBattler, choice_ai, 0x7E);
+ASSERT_PSX_OFFSET(EnemyBattler, status, 0x82);
+ASSERT_PSX_OFFSET(EnemyBattler, zenny, 0x84);
+ASSERT_PSX_OFFSET(EnemyBattler, exp, 0x86);
+ASSERT_PSX_OFFSET(EnemyBattler, scene_id, 0x8A);
+ASSERT_PSX_OFFSET(EnemyBattler, skills, 0x8C);
+ASSERT_PSX_OFFSET(EnemyBattler, hp, 0x94);
+ASSERT_PSX_OFFSET(EnemyBattler, stats, 0xA0);
+ASSERT_PSX_OFFSET(EnemyBattler, base, 0xC0);
+ASSERT_PSX_OFFSET(EnemyBattler, type, 0xE0);
+ASSERT_PSX_OFFSET(EnemyBattler, sound_ids, 0xE8);
+ASSERT_PSX_OFFSET(EnemyBattler, turn, 0xF4);
+ASSERT_PSX_SIZE(EnemyBattler, 0x118);
 
 /* Point a boss enemy at its script, event handler and step table. */
 static inline void EnemyBattler_SetScript(EnemyBattler* enemy, u8* script, EnemyScriptCallback handler,
@@ -415,10 +415,11 @@ typedef struct BattleOwner {
     u8 pad_01[sizeof(MenuPanelTask) - 1]; /* 0x01-0x23 */
 } BattleOwner;
 
-ASSERT_SIZE(BattleOwner, 0x24);
+ASSERT_PSX_SIZE(BattleOwner, 0x24);
 
 /* The mode byte of each 0x24-byte owner record; the type byte sits at +0x07. */
-extern BattleOwner D_8014833A[];
+FAKE_ALIAS_DECL(BattlePanel D_80148332[]);
+FAKE_ALIAS_DECL(BattleOwner D_8014833A[]);
 
 /* The damage/status word: `damage_flags` of the enemy row, `damage_flags` of the
  * player row. Bit 6 marks a marked damage target; bit 7 runs the popup digits
@@ -760,23 +761,34 @@ typedef enum BattleResultFlags {
     BATTLE_RESULT_NO_BGM  = 1 << 3,
 } BattleResultFlags;
 
-extern uptr         D_801459E8;
+/* One four-byte target-row or gene-combo entry in g_SaveData. */
+typedef struct BattleSlot {
+    u8 slot_00;
+    u8 slot_01;
+    u8 slot_02;
+    u8 gate_03;
+} BattleSlot;
+
+ASSERT_SIZE(BattleSlot, 0x4);
+
+FAKE_ALIAS_DECL(BattleSlot g_BattleTargetRows[]);
+FAKE_ALIAS_DECL(BattleSlot D_80145518[]);
+FAKE_ALIAS_DECL(uptr D_801459E8);
 /* Pointer to the active animation-stream bank (area, battle or battle magic). */
 /* D_801459F0 */
 extern volatile u32 g_Scripts;
 /* Count of queued VRAM transfers. */
 /* D_80145A00 */
 extern u8           g_GfxTransferCount;
-extern s32          D_80145A04;
-extern s16          D_801462AA;
+extern s32          D_80145A04[20];
 /* FAKE: g_Battle.selection as a global of its own; the sites that use it match only with a separate symbol. */
-extern u8           g_BattleSelection;
+FAKE_ALIAS_DECL(u8 g_BattleSelection);
 /* FAKE: g_Battle.boss_flags as a global of its own; the sites that set a bit in it match only with a separate symbol. */
-extern u8           g_BattleBossFlags;
+FAKE_ALIAS_DECL(u8 g_BattleBossFlags);
 /* FAKE: g_Battle.party_count as a global of its own; the sites that use it match only with a separate symbol. */
-extern u8           g_BattlePartyCount;
+FAKE_ALIAS_DECL(u8 g_BattlePartyCount);
 /* FAKE: g_Battle.living_party_count as a global of its own; the sites that use it match only with a separate symbol. */
-extern u8           g_BattleLivingPartyCount;
+FAKE_ALIAS_DECL(u8 g_BattleLivingPartyCount);
 
 /* The Accession gene picker's cursor: row (GAME_NONE on the confirm line) and column. */
 typedef struct GeneCursor {
@@ -890,31 +902,31 @@ ASSERT_OFFSET(BattleState, turn_order, 0x2C);
 ASSERT_OFFSET(BattleState, turn_cursor, 0x42);
 ASSERT_OFFSET(BattleState, outcome, 0x44);
 ASSERT_OFFSET(BattleState, active_battler, 0x94);
-ASSERT_OFFSET(BattleState, active_actor, 0x9C);
-ASSERT_OFFSET(BattleState, action, 0xA0);
-ASSERT_OFFSET(BattleState, target_selector, 0xA4);
-ASSERT_OFFSET(BattleState, target_screen_x, 0xA6);
-ASSERT_OFFSET(BattleState, target_screen_y, 0xA8);
-ASSERT_OFFSET(BattleState, target_screen_depth, 0xAA);
-ASSERT_OFFSET(BattleState, selected_actor, 0xAC);
-ASSERT_OFFSET(BattleState, active_turn, 0xB0);
-ASSERT_OFFSET(BattleState, target, 0xB4);
-ASSERT_OFFSET(BattleState, actor_self, 0xBC);
-ASSERT_OFFSET(BattleState, target_record, 0xC0);
-ASSERT_OFFSET(BattleState, choose_ending_hook, 0xC4);
-ASSERT_OFFSET(BattleState, boss_event_hook, 0xCC);
-ASSERT_OFFSET(BattleState, step_counter, 0xD0);
-ASSERT_OFFSET(BattleState, gene_ap_cost, 0xD8);
-ASSERT_OFFSET(BattleState, preemptive_turn_active, 0xDA);
-ASSERT_OFFSET(BattleState, action_id, 0xE0);
-ASSERT_OFFSET(BattleState, pending_slot_flags, 0xE2);
-ASSERT_OFFSET(BattleState, genes, 0xE4);
-ASSERT_OFFSET(BattleState, gene_count, 0xE7);
-ASSERT_OFFSET(BattleState, dragon_form, 0xE9);
-ASSERT_OFFSET(BattleState, action_lock, 0xEE);
-ASSERT_OFFSET(BattleState, pending_status, 0xF8);
-ASSERT_OFFSET(BattleState, wake_cure_flags, 0xFA);
-ASSERT_SIZE(BattleState, 0xFC);
+ASSERT_PSX_OFFSET(BattleState, active_actor, 0x9C);
+ASSERT_PSX_OFFSET(BattleState, action, 0xA0);
+ASSERT_PSX_OFFSET(BattleState, target_selector, 0xA4);
+ASSERT_PSX_OFFSET(BattleState, target_screen_x, 0xA6);
+ASSERT_PSX_OFFSET(BattleState, target_screen_y, 0xA8);
+ASSERT_PSX_OFFSET(BattleState, target_screen_depth, 0xAA);
+ASSERT_PSX_OFFSET(BattleState, selected_actor, 0xAC);
+ASSERT_PSX_OFFSET(BattleState, active_turn, 0xB0);
+ASSERT_PSX_OFFSET(BattleState, target, 0xB4);
+ASSERT_PSX_OFFSET(BattleState, actor_self, 0xBC);
+ASSERT_PSX_OFFSET(BattleState, target_record, 0xC0);
+ASSERT_PSX_OFFSET(BattleState, choose_ending_hook, 0xC4);
+ASSERT_PSX_OFFSET(BattleState, boss_event_hook, 0xCC);
+ASSERT_PSX_OFFSET(BattleState, step_counter, 0xD0);
+ASSERT_PSX_OFFSET(BattleState, gene_ap_cost, 0xD8);
+ASSERT_PSX_OFFSET(BattleState, preemptive_turn_active, 0xDA);
+ASSERT_PSX_OFFSET(BattleState, action_id, 0xE0);
+ASSERT_PSX_OFFSET(BattleState, pending_slot_flags, 0xE2);
+ASSERT_PSX_OFFSET(BattleState, genes, 0xE4);
+ASSERT_PSX_OFFSET(BattleState, gene_count, 0xE7);
+ASSERT_PSX_OFFSET(BattleState, dragon_form, 0xE9);
+ASSERT_PSX_OFFSET(BattleState, action_lock, 0xEE);
+ASSERT_PSX_OFFSET(BattleState, pending_status, 0xF8);
+ASSERT_PSX_OFFSET(BattleState, wake_cure_flags, 0xFA);
+ASSERT_PSX_SIZE(BattleState, 0xFC);
 
 /* Swap the active and target BattleActorSlot fields of `battle`. */
 /* FAKE: retail copies the two 16-byte spans via BattleActorSlot; native host swaps the fields explicitly because 64-bit pointer alignment pads active_battler..action differently from BattleActorSlot. */
@@ -943,7 +955,7 @@ extern BattleState g_Battle;
 FAKE_ALIAS_DECL(BattleOutcome g_BattleOutcome);
 
 /* FAKE: g_Battle.outcome.result as a plain byte; the functions that set a bit in it (boss endings, func_801E51DC) match only with this base. */
-extern u8 g_BattleResult;
+FAKE_ALIAS_DECL(u8 g_BattleResult);
 
 /* The action the active battler runs (g_Battle.action_type); mirrors BattleCommandType. */
 typedef enum BattleActionType {
@@ -957,27 +969,27 @@ typedef enum BattleActionType {
 
 /* The selected battler's row (g_BattleSelectedActor), stored by func_801D3624. */
 /* FAKE: g_Battle.selected_actor as a global of its own; the sites that use it match only with a separate symbol. */
-extern PartyMember*  g_BattleSelectedActor;
-extern u16           D_801463B2;
+FAKE_ALIAS_DECL(PartyMember* g_BattleSelectedActor);
+FAKE_ALIAS_DECL(u16 D_801463B2);
 /* FAKE: g_Battle.action_id as a global of its own; the sites that use it match only with a separate symbol. */
-extern volatile u16  g_BattleActionId;
-extern u16           D_801463C2;
+FAKE_ALIAS_DECL(volatile u16 g_BattleActionId);
+FAKE_ALIAS_DECL(u16 D_801463C2);
 /* The slot that owns the pending panel: battle/battle/15 latches the selected slot
  * into it (func_8009FAE4), battle/battle/03 clears the 0x4000 event bit when the
  * active row's slot matches it (Battle_DefeatEnemy). */
-extern u16           g_BattleTurnPriorityMultipliers[6];
+extern u16         g_BattleTurnPriorityMultipliers[6];
 /* D_801EAF88 */
-extern volatile u8   g_BattleLevelThresholds[12];
+extern volatile u8 g_BattleLevelThresholds[12];
 /* Enemy battler record base for both battle overlays. */
 /* D_801EB2E8 */
-extern u8            g_BattleEnemies[];
+FAKE_ALIAS_DECL(u8 g_BattleEnemies[]);
 /* The battler the running effect acts on: the pointer battle/battle/03 and the bmagic
  * overlays advance through the effect steps. It is a non-volatile view on
  * purpose: some retail stores rely on the plain form, for example the counter
  * store in the return-jump delay slot of Battle_EndFormRestore. */
-extern PartyMember*  g_BattleEffectBattler;
+extern PartyMember* g_BattleEffectBattler;
 /* The selection slot byte; battle/battle/15 re-reads it through a pointer. */
-extern volatile u8   D_801462E7;
+FAKE_ALIAS_DECL(volatile u8 D_801462E7);
 /* The current battler's enemy work row (the row at ENEMY_COMBATANT_BASE that
  * the battle mode is running). battle/battle/03 stores it when it arms a slot
  * (func_801E2170) and battle/battle/15 reads its cells (Battle_TriggerEnemyEvents). */

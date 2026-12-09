@@ -1,20 +1,20 @@
 ["emi/bmagic/magic062/03"]
-g_ScratchPadHalves = { addr = 0x1F800000, type = "s16", alias = true, field = "g_ScratchPad.cells.bytes", source = "The scratchpad base 0x1F800000 as signed halfwords; func_801F00EC stages the ring radius there for its rsin and rcos scaling." }
-Battle_MarkDamaged = { addr = 0x800A9820, alias = true, source = "Marks the selected battlers as damaged." }
-Battle_RescaleStats = { addr = 0x800A9BD8, alias = true, source = "Rescales one battler stats." }
+g_ScratchPadHalves = { addr = 0x1F800000, type = "s16", size = 0x2, alias = true, field = "g_ScratchPad.cells.bytes", source = "The scratchpad base 0x1F800000 as signed halfwords; func_801F00EC stages the ring radius there for its rsin and rcos scaling." }
+Battle_MarkDamaged = { addr = 0x800A9820, type = "func", alias = true, source = "Marks the selected battlers as damaged." }
+Battle_RescaleStats = { addr = 0x800A9BD8, type = "func", alias = true, source = "Rescales one battler stats." }
 Battle_CellAddPrims = { addr = 0x800AF0F8, type = "func", source = "Depth-sorts and links a batch of primitives into the battle cell at (pos_x, pos_y) with layer bias seed, or rolls back g_GfxPrimCursor when out of bounds; battle/15 owns the body." }
 Battle_ProjectRange = { addr = 0x800AF764, type = "func", source = "Projects the battle range to the screen." }
 Battle_FadePoisonedBattler = { addr = 0x800AF814, type = "func", alias = true, source = "Starts the palette fade of the battler at battler_index when it is poisoned: party members 0 to 2 from g_Game.members, enemies from g_BattleEnemies; does nothing for a blocked slot." }
-g_BattleStatChangeStats = { addr = 0x800B6BF0, source = "Defined in battle/battle/15; read from here: the stat each mode of the stat change effect changes." }
-g_BattleTargetRecord = { addr = 0x801463A0, alias = true, field = "g_Battle.target_record", source = "Result cells of the target battler; the target_record member of g_Battle." }
-g_Abilities = { addr = 0x801CA70C, alias = true, source = "The 228 Ability records of GAME.EMI." }
-Battle_AllocEffect = { addr = 0x801E590C, alias = true, source = "Claims a free battle effect slot." }
+g_BattleStatChangeStats = { addr = 0x800B6BF0, type = "u8", size = 0x4, source = "Defined in battle/battle/15; read from here: the stat each mode of the stat change effect changes." }
+g_BattleTargetRecord = { addr = 0x801463A0, type = "BattleSlot", alias = true, field = "g_Battle.target_record", source = "Result cells of the target battler; the target_record member of g_Battle." }
+g_Abilities = { addr = 0x801CA70C, type = "Ability", alias = true, source = "The 228 Ability records of GAME.EMI." }
+Battle_AllocEffect = { addr = 0x801E590C, type = "func", alias = true, source = "Claims a free battle effect slot." }
 Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer, state and flag byte of the shared BattleEffect work record; every effect countdown calls it first. battle/03 owns the body." }
-g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
-g_BattleEnemyBattlers = { addr = 0x801EB630, alias = true, source = "The enemy battlers of the battle." }
-g_BattleEffects = { addr = 0x801EC330, alias = true }
-g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
-g_BMagicOverlayModeHandlers = { addr = 0x801EEC04, source = "Overlay top-level mode handler table immediately following g_BMagicModule." }
+g_BattleEffectBattler = { addr = 0x801EB4E0, type = "PartyMember*", size = 0x4, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
+g_BattleEnemyBattlers = { addr = 0x801EB630, type = "EnemyBattler", alias = true, source = "The enemy battlers of the battle." }
+g_BattleEffects = { addr = 0x801EC330, type = "BattleEffect", alias = true }
+g_BMagicModule = { addr = 0x801EEC00, type = "EMIModuleId", size = 0x4, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
+g_BMagicOverlayModeHandlers = { addr = 0x801EEC04, type = "BMagicSequenceModeHandlers", size = 0x18, source = "Overlay top-level mode handler table immediately following g_BMagicModule." }
 Effect_DispatchMode = { addr = 0x801EEC1C, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the six-handler table at the module head in magic062 (Celerity)." }
 BMagic_CelerityStart = { addr = 0x801EEC94, type = "func", source = "Celerity effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_ReplacePaletteFade = { addr = 0x801EEEC0, type = "func", source = "When the effect timer (byte 0x09) reaches zero frees the selected actor's palette fade, allocates a new one (index in byte 0x0A), restarts the timer at 8 and advances header.mode (byte 0x01) in magic062 (Celerity)." }
@@ -40,8 +40,8 @@ BMagic_BuffSpikeSpin = { addr = 0x801EFF68, type = "func", source = "Draws the s
 BMagic_BuffSpikeOrbit = { addr = 0x801F00EC, type = "func", source = "Draws the spike and moves it around its orbit in magic062 (Celerity)." }
 BMagic_BuffSpikeDraw = { addr = 0x801F026C, type = "func", source = "Draws the spike star as Gouraud triangles with 16 depths in magic062 (Celerity)." }
 BMagic_BuffSpikeDrawGlow = { addr = 0x801F0910, type = "func", source = "Draws eight additive glow triangles shaded by the argument and the variant's colour in magic062 (Celerity)." }
-g_BMagicCelerityOuterColors = { addr = 0x801F0BA4, type = "u8", source = "Outer face RGB colors for Celerity spikes by buff type." }
-g_BMagicCelerityInnerColors = { addr = 0x801F0BD4, type = "u8", source = "Inner face RGB colors for Celerity spikes by buff type." }
-g_BMagicCelerityGlowColors = { addr = 0x801F0C04, type = "u8", source = "Glow tint RGB colors for Celerity spikes by buff type." }
-g_BMagicEffectModeHandlers = { addr = 0x801F0C10, source = "Handlers of magic062 (Celerity), run by header.mode (byte 0x01) and by header.step (byte 0x02) in its sub-effects." }
-s_BMagicCelerityAuraStepHandlers = { addr = 0x801F0C18, source = "Handlers that BMagic_CelerityAuraUpdate runs by the step byte (header.step) in magic062." }
+g_BMagicCelerityOuterColors = { addr = 0x801F0BA4, type = "u8", size = 0x30, source = "Outer face RGB colors for Celerity spikes by buff type." }
+g_BMagicCelerityInnerColors = { addr = 0x801F0BD4, type = "u8", size = 0x30, source = "Inner face RGB colors for Celerity spikes by buff type." }
+g_BMagicCelerityGlowColors = { addr = 0x801F0C04, type = "u8", size = 0xC, source = "Glow tint RGB colors for Celerity spikes by buff type." }
+g_BMagicEffectModeHandlers = { addr = 0x801F0C10, type = "Callback", size = 0x8, source = "Handlers of magic062 (Celerity), run by header.mode (byte 0x01) and by header.step (byte 0x02) in its sub-effects." }
+s_BMagicCelerityAuraStepHandlers = { addr = 0x801F0C18, type = "Callback", size = 0x24, source = "Handlers that BMagic_CelerityAuraUpdate runs by the step byte (header.step) in magic062." }

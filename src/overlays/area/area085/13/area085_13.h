@@ -22,6 +22,6 @@ typedef struct Area085ScriptPick {
 ASSERT_SIZE(Area085ScriptPick, 0x3);
 
 extern Area085ScriptPick D_801F3D70[5];
-extern u8                D_801F4330[];
+extern u8*               D_801F4330[];
 
 #endif

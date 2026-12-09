@@ -91,8 +91,8 @@ MATCH static void BMagic_HolocaustBeamAim(void) {
         }
         SELF(PartyMember)->pos.x.fixed += TO_COORD(1);
         Battle_ProjectRange();
-        D_1F800008[2] = SELF(PartyMember)->screen_x.value;
-        D_1F800008[3] = SELF(PartyMember)->screen_y.value;
+        g_ScratchPad.cells.halves[6] = SELF(PartyMember)->screen_x.value;
+        g_ScratchPad.cells.halves[7] = SELF(PartyMember)->screen_y.value;
         SELF(PartyMember)->pos.x.fixed =
             g_BattleEnemyBattlers[g_Battle.active_battler - BATTLE_PARTY_CHARACTERS_COUNT].pos.x.fixed;
         SELF(PartyMember)->pos.y.fixed =
@@ -102,11 +102,13 @@ MATCH static void BMagic_HolocaustBeamAim(void) {
         SELF(PartyMember)->pos.x.fixed -= TO_COORD(1);
         SELF(PartyMember)->pos.z.fixed += TO_COORD(0x360);
         Battle_ProjectRange();
-        D_1F800008[0]              = SELF(PartyMember)->screen_x.value;
-        D_1F800008[1]              = SELF(PartyMember)->screen_y.value;
-        SELF(PartyMember)->vars[0] = (D_1F800008[2] - D_1F800008[0]) / 16;
-        SELF(PartyMember)->vars[1] = (D_1F800008[3] - D_1F800008[1]) / 16;
-        SELF(PartyMember)->vars[2] = ratan2(D_1F800008[2] - D_1F800008[0], D_1F800008[3] - D_1F800008[1]) & ANGLE_MASK;
+        g_ScratchPad.cells.halves[4]  = SELF(PartyMember)->screen_x.value;
+        g_ScratchPad.cells.halves[5]  = SELF(PartyMember)->screen_y.value;
+        SELF(PartyMember)->vars[0]    = (g_ScratchPad.cells.halves[6] - g_ScratchPad.cells.halves[4]) / 16;
+        SELF(PartyMember)->vars[1]    = (g_ScratchPad.cells.halves[7] - g_ScratchPad.cells.halves[5]) / 16;
+        SELF(PartyMember)->vars[2]    = ratan2(g_ScratchPad.cells.halves[6] - g_ScratchPad.cells.halves[4],
+                                               g_ScratchPad.cells.halves[7] - g_ScratchPad.cells.halves[5]) &
+                                        ANGLE_MASK;
         SELF(PartyMember)->tint.rgb.r = 0x10;
         SELF(PartyMember)->arg.count  = 0x96;
         SELF(PartyMember)->timer      = 0;

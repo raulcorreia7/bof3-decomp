@@ -17,7 +17,7 @@ MATCH void Battle_SelectAbility(void) {
 
         battle_half  = (u16*)&g_Battle.action_id;
         *battle_half = g_Battle.action->ability_id;
-        if (func_800A9A84() & BYTE_MASK) {
+        if (Battle_CanUseAbilityOnTarget() & BYTE_MASK) {
             Battle_CancelTurn(g_Battle.active_battler);
             BATTLE_ACTIVE_PARTY.header.mode = 2;
             BATTLE_ACTIVE_PARTY.header.step = 0;
@@ -110,7 +110,7 @@ MATCH void Battle_TurnAbilityLoad(void) {
             work                    = &g_Game.members[type_index];
             g_Battle.selected_actor = work;
             /* Retail builds this pointer as base + 0x118 + row * 0x140. */
-            g_Battle.active_turn    = &g_Game.members[type_index].u.turn.command;
+            g_Battle.active_turn    = &g_Game.members[type_index].u.turn;
             g_Battle.target_screen_x =
                 work->screen_x.value +
                 g_BattlePanelOffsets[g_Game.members[type_index].chr.character_id][work->facing].x;
@@ -119,7 +119,7 @@ MATCH void Battle_TurnAbilityLoad(void) {
                 g_BattlePanelOffsets[g_Game.members[type_index].chr.character_id][work->facing].y;
         } else {
             work                     = (PartyMember*)&ENEMY_COMBATANT(type_index);
-            g_Battle.active_turn     = &ENEMY_COMBATANT(type_index).turn.command;
+            g_Battle.active_turn     = &ENEMY_COMBATANT(type_index).turn;
             g_Battle.selected_actor  = work;
             g_Battle.target_screen_x = work->screen_x.value + ENEMY_COMBATANT(type_index).panel_offset_x;
             g_Battle.target_screen_y = work->screen_y.value + ENEMY_COMBATANT(type_index).panel_offset_y;
@@ -186,7 +186,7 @@ MATCH static u8 Battle_PickTarget(void) {
         return Battle_PickRandomEnemySlot();
     }
 
-    return func_800A94A8();
+    return Battle_PickRandomLivingSlot();
 }
 
 /* once the overlay loader is ready, starts the selection sound from the pending slot's type byte and the
@@ -216,7 +216,7 @@ MATCH void Battle_TurnItemName(void) {
     u16 packed;
 
     g_Battle.action_id = g_Battle.action->ability_id;
-    if ((func_800A9B44() & BYTE_MASK) != 0) {
+    if ((Battle_CanUseItemOnTarget() & BYTE_MASK) != 0) {
         Battle_RestoreQueuedItem(g_Battle.active_battler);
         Battle_CancelTurn(g_Battle.active_battler);
         BATTLE_ACTIVE_PARTY.header.mode = 2;
@@ -289,7 +289,7 @@ MATCH void Battle_TurnEffectPlay(void) {
             Battle_SetSlotPending(i);
         }
     }
-    if (((func_800A99AC() & BYTE_MASK) == 0) && (g_Battle.pending_slot_flags == 0) &&
+    if (((Battle_AnyDamagePending() & BYTE_MASK) == 0) && (g_Battle.pending_slot_flags == 0) &&
         ((g_Battle.flags & BATTLE_STATE_EFFECT_PLAYING) != 0)) {
         g_Battle.phase.sub_step += 1;
     }

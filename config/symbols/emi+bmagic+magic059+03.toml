@@ -1,16 +1,16 @@
 ["emi/bmagic/magic059/03"]
 D_80036C00 = { addr = 0x80036C00, type = "u16", size = 0x200, alias = true, source = "Row 26 of the palette arena, the source palette this effect copies." }
 g_BattleEffectPalette = { addr = 0x8003AC00, type = "u16", size = 0x200, alias = true, source = "Row 26 of the working palette copy, the destination this effect stages." }
-Battle_MarkDamaged = { addr = 0x800A9820, alias = true, source = "Marks the selected battlers as damaged." }
+Battle_MarkDamaged = { addr = 0x800A9820, type = "func", alias = true, source = "Marks the selected battlers as damaged." }
 Battle_ProjectRange = { addr = 0x800AF764, type = "func", source = "Projects the battle range to the screen." }
-Battle_SlotIsBlocked = { addr = 0x801DB524, alias = true, source = "Tells whether a battler slot can not be selected." }
-Effect_RotatePosition = { addr = 0x801DD350, alias = true, source = "Integrates the effect velocity pairs read by effect steps; battle/battle/03 owns the body." }
-Battle_AllocEffect = { addr = 0x801E590C, alias = true, source = "Claims a free battle effect slot." }
+Battle_SlotIsBlocked = { addr = 0x801DB524, type = "func", alias = true, source = "Tells whether a battler slot can not be selected." }
+Effect_RotatePosition = { addr = 0x801DD350, type = "func", alias = true, source = "Integrates the effect velocity pairs read by effect steps; battle/battle/03 owns the body." }
+Battle_AllocEffect = { addr = 0x801E590C, type = "func", alias = true, source = "Claims a free battle effect slot." }
 Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer, state and flag byte of the shared BattleEffect work record; every effect countdown calls it first. battle/03 owns the body." }
-g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
-g_BattleEnemyBattlers = { addr = 0x801EB630, type = "EnemyBattler", size = 0x8C0, source = "The enemy battlers of the battle, indexed by slot minus BATTLE_PARTY_CHARACTERS_COUNT; Battle_DrawEnemyNamePanel draws the name of each one whose unk_7F is 1." }
-g_BattleEffects = { addr = 0x801EC330, alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
-g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
+g_BattleEffectBattler = { addr = 0x801EB4E0, type = "PartyMember*", size = 0x4, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
+g_BattleEnemyBattlers = { addr = 0x801EB630, type = "EnemyBattler", size = 0x8C0, alias = true, source = "The enemy battlers of the battle, indexed by slot minus BATTLE_PARTY_CHARACTERS_COUNT; Battle_DrawEnemyNamePanel draws the name of each one whose unk_7F is 1." }
+g_BattleEffects = { addr = 0x801EC330, type = "BattleEffect", alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
+g_BMagicModule = { addr = 0x801EEC00, size = 0x4, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
 BMagic_TornadoTask = { addr = 0x801EEC04, type = "func", source = "Tornado effect routine: task. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_TornadoStart = { addr = 0x801EED0C, type = "func", source = "Tornado effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_TornadoOrbitWait = { addr = 0x801EF118, type = "func", source = "Orbits the Tornado center while sub-effects run, then marks targets damaged." }
@@ -33,7 +33,7 @@ BMagic_AllocEffect = { addr = 0x801F0490, type = "func", source = "Claims the fi
 Actor_Clear = { addr = 0x801F04F4, type = "func", source = "Clears the effect work record: header flags, mode (byte 0x01), step (byte 0x02) and bytes 0x03 and 0x04." }
 BMagic_TornadoMeanZ = { addr = 0x801F0544, type = "func", source = "Sets the Tornado height to the mean Z of all active targets." }
 g_BMagicTornadoFacingPhases = { addr = 0x801F065C, type = "u32", size = 0x10, source = "The four-entry facing lookup that seeds the actor timer in magic059 (Tornado)." }
-g_BMagicEffectModeHandlers = { addr = 0x801F066C, source = "Handlers of magic059 (Tornado), run by header.mode (byte 0x01)." }
-g_BMagicTornadoFunnelStepHandlers = { addr = 0x801F0670, type = "Callback", source = "Step handlers for the Tornado funnel." }
-s_BMagicTornadoMoteTaskStepHandlers = { addr = 0x801F0684, source = "table BMagic_TornadoMoteTask dispatches by its mode, step or sub-step index" }
-g_BMagicTornadoEffects = { addr = 0x801F0694, type = "BattleEffect", source = "Effect slots allocated by Tornado." }
+g_BMagicEffectModeHandlers = { addr = 0x801F066C, type = "Callback", size = 0x4, source = "Handlers of magic059 (Tornado), run by header.mode (byte 0x01)." }
+g_BMagicTornadoFunnelStepHandlers = { addr = 0x801F0670, type = "Callback", size = 0x14, source = "Step handlers for the Tornado funnel." }
+s_BMagicTornadoMoteTaskStepHandlers = { addr = 0x801F0684, type = "Callback", size = 0x10, source = "table BMagic_TornadoMoteTask dispatches by its mode, step or sub-step index" }
+g_BMagicTornadoEffects = { addr = 0x801F0694, type = "BattleEffect", size = 0xB40, source = "Effect slots allocated by Tornado." }

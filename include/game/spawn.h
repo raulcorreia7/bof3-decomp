@@ -6,6 +6,6 @@
 
 /* The scratchpad base shared by the entity-spawn routines of the game and world overlays. */
 /* D_1F800000 */
-extern ScratchPad g_ScratchPad;
+FAKE_ALIAS_DECL(ScratchPad g_ScratchPad);
 
 #endif

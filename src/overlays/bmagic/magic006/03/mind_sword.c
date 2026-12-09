@@ -23,7 +23,7 @@ static void BMagic_MindSwordFlashDraw(void);
 
 /* func_801EEC38 */
 MATCH static void BMagic_MindSwordTask(void) {
-    BMagic_DispatchTaskPair(BMagic_MindSwordStart, func_801EEDA4);
+    BMagic_DispatchTaskPair(BMagic_MindSwordStart, Effect_MarkDamagedOnZeroTick);
 }
 
 /* func_801EEC90 */
@@ -477,8 +477,8 @@ MATCH static void Effect_TickOnTimerZero_801F0684(void) {
 /* func_801F0790 */
 MATCH static void BMagic_MindSwordFlashDraw(void) {
     POLY_G3* prim;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     s32      i;
     s32      tpage;
 
@@ -496,8 +496,8 @@ MATCH static void BMagic_MindSwordFlashDraw(void) {
     for (i = 1; i <= 16; i++) {
         prim = GFX_BeginPolyG3(1);
         GFX_STEP_TRIANGLE_FAN(i << 8, g_ScratchPad.cells.halves[0]);
-        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
-                      (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (s32*)&prim->x0,
+                      (s32*)&prim->x1, (s32*)&prim->x2, &depth, &flag);
         setRGB0(prim, g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[7]);
         setRGB1(prim, 1, 1, 1);
         setRGB2(prim, 1, 1, 1);

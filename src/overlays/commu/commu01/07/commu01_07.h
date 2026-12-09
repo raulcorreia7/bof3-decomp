@@ -53,19 +53,14 @@ ASSERT_OFFSET(CommuTypeRows, first, 0x0);
 ASSERT_OFFSET(CommuTypeRows, count, 0x1);
 ASSERT_SIZE(CommuTypeRows, 0x2);
 
-extern s8             D_801455C2;
+FAKE_ALIAS_DECL(s8 D_801455C2);
 /* The commu request slot run's byte columns: the type grid line, the cursor box
  * row and the byte the commit clears, each at the run's eight-byte row stride. */
-extern u8             D_801457A9[][8];
-extern u8             D_801457AA[][8];
-extern u8             D_801457AB[][8];
 /* D_801D0C04 */
 extern u8             g_FairyChannelColors[12];
 extern char           D_801D0C10[];
 extern char           D_801D0C14[];
 extern u16            D_801D0C18[9];
-/* D_801D4BB0 */
-extern u16            g_FairyRoomMessages[];
 /* D_801D4BB8 */
 extern u16            g_FairyListMessages[10];
 /* D_801D4BCC */
@@ -98,10 +93,10 @@ extern FairyPiece     g_FairyPieces[];
 extern u8             g_FairyMenuText[][8];
 /* D_801D4DD4 */
 extern CommuTypeRows  g_FairyOptionRows[];
-/* D_801D4DDA */
-extern u16            g_FairyJobMessages[];
 /* D_801D4DDC */
 extern Vec2U16        g_FairyJobSlots[];
+/* D_801D4DEC */
+extern u16            g_FairyJobMessageIds[4];
 /* D_801D4DF4 */
 extern u8             g_FairyCursorColumn;
 /* D_801D4DF8 */

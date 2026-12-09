@@ -486,8 +486,8 @@ MATCH void func_801F3E7C(void) {
 /* func_801F3F5C */
 MATCH static void Area_GaistDrawPulse(s32 part, s32 span, s32 phase_step, s32 offset) {
     POLY_FT4* prim;
-    long      depth;
-    long      flag;
+    s32       depth;
+    s32       flag;
     u32       part_words[2];
     s32       x;
     s32       y;
@@ -524,7 +524,7 @@ MATCH static void Area_GaistDrawPulse(s32 part, s32 span, s32 phase_step, s32 of
             -(s16)Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) / 2 - 0xC0;
 
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                      &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
                       &depth, &flag);
         Area_ApplyTileToQuad(part_words[i], prim, 1);
         Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, 0x28);

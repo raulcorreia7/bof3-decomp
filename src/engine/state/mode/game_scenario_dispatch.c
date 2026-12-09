@@ -39,7 +39,7 @@ MATCH static void func_801C1E88(s32 key, s32* counter) {
 }
 
 MATCH static void func_801C1F4C(s32 key) {
-    u8* counter;
+    s8* counter;
     s32 step;
     s32 outer;
     s32 next;
@@ -48,11 +48,11 @@ MATCH static void func_801C1F4C(s32 key) {
 
     outer = 0;
     key &= BYTE_MASK;
-    counter = &g_SaveData;
+    counter = &g_SaveData.scene_state.scenario_id;
     step    = 0;
     do {
         total = 0;
-        if ((g_FairyRooms[step] == key) && (*(&D_801457AB + step) != 0)) {
+        if ((g_FairyRooms[step] == key) && (D_801457AB[step] != 0)) {
             next  = outer + 1;
             inner = 0;
             do {
@@ -89,9 +89,10 @@ MATCH void func_801C2018(void) {
 
     memcpy(selector_thresholds, s_FairyConstructionThresholds, sizeof(selector_thresholds));
     input_bits  = D_8014554C;
-    party_state = (u8*)PARTY_STATE_PTR;
-    if ((SYS_TestFlag(input_bits, 4U) != 0) && (SYS_TestFlag(input_bits + 3, 4U) == 0) && (party_state[0x54F3] < 30U)) {
-        party_state[0x54F3] = (party_state[0x54F3] + 1);
+    party_state = PARTY_FAIRY_EVENT_BASE();
+    if ((SYS_TestFlag(input_bits, 4U) != 0) && (SYS_TestFlag(input_bits + 3, 4U) == 0) &&
+        (PARTY_FAIRY_EVENT_COUNTER(party_state) < 30U)) {
+        PARTY_FAIRY_EVENT_COUNTER(party_state) = (PARTY_FAIRY_EVENT_COUNTER(party_state) + 1);
     }
     if (g_ScenarioState.scenario_id >= SCENARIO_ADULT_DAUNA) {
         bit_index     = 246;
@@ -165,8 +166,8 @@ MATCH void Game_PartyFaceSceneCamera(void) {
         return;
     }
     work = SELF(Actor);
-    dx   = g_Game.base_x.fixed - work->pos.x.fixed;
-    dy   = g_Game.base_y.fixed - work->pos.y.fixed;
+    dx   = g_Game.indicator.pos.x.fixed - work->pos.x.fixed;
+    dy   = g_Game.indicator.pos.y.fixed - work->pos.y.fixed;
     if (dx < 0 && dy < 0) {
         work->direction = FACING_UP_LEFT;
     } else if (dx > 0 && dy > 0) {

@@ -1,7 +1,7 @@
 /* Lifts the HUD banner and starts the away step when the party already stands in the work's entry cell; `edge`
  * is the cell offset of the far side. The caller declares `actor` and `screen_y`. */
 #define AREA_ENTRY_CELL_AWAY_STEP(screen_y_value, edge)                                                           \
-    actor = g_Self;                                                                                               \
+    actor = SELF(Actor);                                                                                          \
     if (actor->direction != 0) {                                                                                  \
         if (abs(g_Game.members[0].pos.y.fixed - ((((s32)COORD_INT(actor->pos.y) + (edge)) << 16) | 0x8000)) <=    \
             COORD_HALF) {                                                                                         \
@@ -35,11 +35,11 @@
     s32    entry;                                                    \
     s32    pair;                                                     \
     s16    screen_y;                                                 \
-    work                   = g_Self;                                 \
+    work                   = SELF(Actor);                            \
     entry                  = COORD_INT(work->pos.x);                 \
     pair                   = entry * 2;                              \
     work->direction        = COORD_INT(work->pos.y) == 0;            \
-    cell                   = g_Self;                                 \
+    cell                   = SELF(Actor);                            \
     COORD_INT(cell->pos.x) = AREA_PAYLOAD_FIELD(cells, u8, 0, pair); \
     COORD_INT(cell->pos.y) = AREA_PAYLOAD_FIELD(cells, u8, 1, pair); \
     cell->screen_y         = 0;                                      \

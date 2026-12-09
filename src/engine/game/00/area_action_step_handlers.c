@@ -5,4 +5,5 @@ AreaActionStepHandlers g_AreaActionStepHandlers = {
     AreaAction_RollStep, AreaAction_ShowSmallZenny, AreaAction_ShowLargeZenny, AreaAction_End, AreaAction_WaitMessage,
 };
 
+/* D_80195EE8 */
 static u8 s_gap_80195EE8[4] = {0};

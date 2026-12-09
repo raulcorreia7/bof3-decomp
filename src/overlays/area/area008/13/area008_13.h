@@ -8,7 +8,7 @@
 
 /* The world overlay's reading of the shared field work row. */
 
-extern u16         D_80146876[];
+FAKE_ALIAS_DECL(u16 D_80146876[]);
 /* D_801F2C14 */
 extern char        g_AreaScoreFormat[3];
 /* D_801F4674 */
@@ -64,10 +64,10 @@ static inline void Area_FieldActivateActor(void) {
     index           = s->param.value;
     g_ScriptVars[2] = 3;
     e               = &g_Actors[index];
-    g_Self          = e;
+    SELF_SET(e);
     Script_Select(1);
     s->header.mode = 1;
-    g_Self         = s;
+    SELF_SET(s);
 }
 
 #endif

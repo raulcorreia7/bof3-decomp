@@ -3,7 +3,7 @@
 
 #include "overlays/area/shared/UI_MessageClearOnCancel.inc.c"
 
-MATCH static void func_801F2C38(void) {
+MATCH void func_801F2C38(void) {
     s8* state;
     u8* src;
     u8* dest;

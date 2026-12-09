@@ -78,10 +78,10 @@ extern s16 D_801F4F34[];
 /* Queues the effect's sprite at its 16.16 position. */
 
 /* g_GameMode and the byte after it, read as one word. */
-extern u32 g_GameEntryStateWord;
-extern u8  D_801EB748[];
-extern u8  D_801F4404[];
-extern u8  D_801F4405[];
+FAKE_ALIAS_DECL(u32 g_GameEntryStateWord);
+extern u8 D_801EB748[];
+extern u8 D_801F4404[];
+extern u8 D_801F4405[];
 
 void Area_GaistSparksStart(void);
 void Area_GaistSparksGather(void);

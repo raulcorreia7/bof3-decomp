@@ -76,8 +76,6 @@
 /* Actor_PaletteFadesApply */
 /* func_8019625C */
 void Actor_PaletteFadesApply(void);
-/* func_80199440 */
-void func_80199440(void);
 /* func_8019ABB0 */
 void Scene_StartToggleLock(s32 frames);
 /* func_8019F75C */
@@ -125,9 +123,9 @@ bool func_801B6610(s16 map_x, s16 map_y);
 /* func_801BDAB8 */
 void Area_QueuePartyDraw(void);
 /* func_801BFE34 */
-void func_801BFE34(s32 work_type, s32 work_index, s32 work_mode);
+void Game_BattleStartEncounter(s32 origin_x, s32 origin_y, s32 scroll_mode);
 /* func_801C1E3C */
-void func_801C1E3C(s32 step_index);
+void Game_ScenarioDispatch(s32 handler_index);
 void func_801C2538(void);
 void func_801C2710(void);
 /* Area_StepFadeOut */

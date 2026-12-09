@@ -42,7 +42,7 @@ typedef struct AreaHook {
     Callback handler;
 } AreaHook;
 
-ASSERT_SIZE(AreaHook, 0x8);
+ASSERT_PSX_SIZE(AreaHook, 0x8);
 
 /* Four-byte world routing row: a world id and the context seed it selects. */
 typedef struct WorldMapBattlefield {
@@ -59,7 +59,7 @@ typedef union AreaHooks {
     u8       bytes[224];
 } AreaHooks;
 
-ASSERT_SIZE(AreaHooks, 0xe0);
+ASSERT_PSX_SIZE(AreaHooks, 0xe0);
 
 typedef union WorldMapBattlefields {
     WorldMapBattlefield rows[10];
@@ -93,7 +93,7 @@ typedef struct WorldMapRegion {
 } WorldMapRegion;
 
 /* g_WorldMapRegions[11] spans 0x134 bytes up to g_ActorScreenSpriteModeHandlers. */
-ASSERT_SIZE(WorldMapRegion, 0x1C);
+ASSERT_PSX_SIZE(WorldMapRegion, 0x1C);
 
 typedef u8 (*ActorStepCallback)(Actor* entity, u8 param, s32 phase);
 typedef void (*AreaActionCallback)(s32 character_id, s32 index);

@@ -23,29 +23,6 @@ typedef enum FishingShopMessageId {
     FISHING_SHOP_MESSAGE_COUNT_PROMPT     = 78,
 } FishingShopMessageId;
 
-/* The trades the shop offers: the item the player gets for the fish it asks for. */
-#define FISHING_TRADE_FISH_COUNT 3
-
-/* The two bytes of FishingTrade.give. */
-typedef enum FishingTradeGive {
-    FISHING_TRADE_GIVE_ID,
-    FISHING_TRADE_GIVE_CATEGORY,
-} FishingTradeGive;
-
-/* The two runs of FishingTrade.need: the fish ids from ITEM_JELLYFISH (GAME_NONE after the last), then their counts. */
-typedef enum FishingTradeNeed {
-    FISHING_TRADE_NEED_FISH,
-    FISHING_TRADE_NEED_COUNT,
-} FishingTradeNeed;
-
-typedef struct FishingTrade {
-    /* 0x00 */ u8 give[2];
-    /* 0x02 */ u8 need[2][FISHING_TRADE_FISH_COUNT];
-} FishingTrade;
-
-ASSERT_OFFSET(FishingTrade, need, 0x02);
-ASSERT_SIZE(FishingTrade, 0x08);
-
 /* The most of one item the player can hold. */
 #define FISHING_SHOP_STACK_MAX     99
 /* The shop's list cursor: the row in the low bits, the flags above. CHOSEN while the quantity prompt is open,

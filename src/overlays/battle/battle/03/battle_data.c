@@ -34,7 +34,7 @@ Callback g_BattleCommandPanelSubStepHandlers[3] = {
 /* D_801EABE4 */
 Callback g_BattleRunCommandSubStepHandlers[8] = {
     Battle_UpdateAttackCommand, Battle_UpdateAbilityCommand, Battle_UpdateItemCommand, Battle_UpdateExamineCommand,
-    Battle_StartDefend,         Battle_ArmCommands,          Battle_RunEscapeCommand,  func_800A4688,
+    Battle_StartDefend,         Battle_ArmCommands,          Battle_RunEscapeCommand,  Battle_UpdateGeneStep,
 };
 
 /* 0x801EAC04 */
@@ -363,20 +363,15 @@ static u8 s_gap_801EB11C[4] = {0};
 
 /* 0x801EB120 */
 /* D_801EB120 */
-Callback g_BattlePartyModeHandlers[15] = {
-    Battle_PartyModeInit,
-    Battle_PartyDoNothing,
-    func_801DF3B8,
-    Battle_PartyRunIdle,
-    Battle_PartyRunCharacterStep,
-    Battle_PartyRunTaskStep,
-    Battle_PartyRunHit,
-    Battle_PartyRunCast,
-    Battle_PartyRunAction,
-    Battle_PartyDoNothing_801E1B5C,
-    Battle_PartyRunMode10,
-    func_801E1C78,
+Callback g_BattlePartyModeHandlers[13] = {
+    Battle_PartyModeInit,         Battle_PartyDoNothing,          func_801DF3B8,         Battle_PartyRunIdle,
+    Battle_PartyRunCharacterStep, Battle_PartyRunTaskStep,        Battle_PartyRunHit,    Battle_PartyRunCast,
+    Battle_PartyRunAction,        Battle_PartyDoNothing_801E1B5C, Battle_PartyRunMode10, func_801E1C78,
     Battle_PartyRunItem,
+};
+
+/* D_801EB154 */
+Callback g_BattlePartyMode3StepHandlers[2] = {
     Battle_PartyStartTargetFlash,
     Battle_PartyRunTargetFlash,
 };
@@ -735,7 +730,10 @@ BattleEventSlot* D_801EB4DC = 0;
 PartyMember* g_BattleEffectBattler = 0;
 
 /* 0x801EB4E4 */
-static u8 s_gap_801EB4E4[0x0C] = {0};
+static u8     s_gap_801EB4E4[4]    = {0};
+/* D_801EB4E8 */
+EnemyBattler* g_BattleCurrentEnemy = 0;
+static u8     s_gap_801EB4EC[4]    = {0};
 
 /* D_801EB4F0 */
 BattleEventSlot g_BattleEventSlots[8] = {0};

@@ -21,7 +21,7 @@ MATCH void CD_OnReady(u8 status, u8* result) {
     }
 
     if (CdReady(1, NULL) == callback_ready) {
-        current_pos = &g_EmiSectorPosition;
+        current_pos = &g_EmiSectorPosition.loc;
         CdGetSector(current_pos, 3);
         if (g_EmiSectorCursor != CdPosToInt(current_pos)) {
             goto fail;

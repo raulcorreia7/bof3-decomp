@@ -4,7 +4,7 @@ MATCH void Effect_SetActorMatrixQuarterRoll(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;
-    long    flags;
+    s32     flags;
 
     PushMatrix();
     setVector(&rot, 0, 0, 0);

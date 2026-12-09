@@ -26,7 +26,7 @@ MATCH void Actor_SelectSprite(u32 record_index) {
             D_80145A54[g_GfxTransferCount]    = level << 6;
             (&D_80145A7C)[g_GfxTransferCount] = work->sheet_row;
         }
-        (&D_80145A04)[g_GfxTransferCount] = (s32)PSX_GUEST_ADDR(base0 + ((u32*)base0)[entry[0]]);
+        D_80145A04[g_GfxTransferCount] = (s32)PSX_GUEST_ADDR(base0 + ((u32*)base0)[entry[0]]);
         g_GfxTransferCount++;
     }
     SELF(Actor)->mirror = entry[2];

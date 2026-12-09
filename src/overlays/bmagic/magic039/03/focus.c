@@ -262,8 +262,8 @@ MATCH static void BMagic_FocusMoteDraw(void) {
 /* func_801EFAA4 */
 MATCH static void BMagic_FocusAuraDrawRing(void) {
     POLY_G4* prim;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     s32      i;
     s32      x;
     s32      y;
@@ -324,7 +324,7 @@ MATCH static void BMagic_FocusAuraDrawRing(void) {
         setRGB2(prim, g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[1], g_ScratchPad.cells.halves[2]);
         setRGB3(prim, g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[1], g_ScratchPad.cells.halves[2]);
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                      &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
                       &depth, &flag);
         Area_CellAddPrim(x, y, 0, sizeof(POLY_G4));
     }
@@ -334,8 +334,8 @@ MATCH static void BMagic_FocusAuraDrawRing(void) {
 /* func_801F0054 */
 MATCH static void BMagic_FocusAuraDrawDisc(void) {
     POLY_G3* prim;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     s32      i;
     s32      tpage;
 
@@ -363,8 +363,8 @@ MATCH static void BMagic_FocusAuraDrawDisc(void) {
         SetPolyG3(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
         GFX_STEP_TRIANGLE_FAN(i << 8, g_ScratchPad.cells.halves[3]);
-        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
-                      (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (s32*)&prim->x0,
+                      (s32*)&prim->x1, (s32*)&prim->x2, &depth, &flag);
         setRGB0(prim, 1, 1, 1);
         setRGB1(prim, g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[1], g_ScratchPad.cells.halves[2]);
         setRGB2(prim, g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[1], g_ScratchPad.cells.halves[2]);

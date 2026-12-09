@@ -6,22 +6,20 @@
 #include "overlays/scenario/scenario.h"
 #include <stdio.h>
 
-extern u8           D_80146865;
-extern u8           D_80146866;
-extern u8           D_80146867;
-extern volatile s32 D_80147B28;
-extern s8           D_8014865F;
+FAKE_ALIAS_DECL(u8 D_80146865);
+FAKE_ALIAS_DECL(u8 D_80146866);
+FAKE_ALIAS_DECL(u8 D_80146867);
+/* D_80147B28 declared in sys/actor.h. */
 
 /* D_801FD178 */
 /* D_801FD190 */
 extern Callback g_SceneCounterStepHandlers[];
 /* D_801FD1EC */
 
-/* D_801FD288 */
-extern union {
-    u8  bytes[4];
+typedef union SceneBoostCounter {
+    u8  bytes[2];
     u16 half;
-} g_SceneBoostCounter;
+} SceneBoostCounter;
 
 /* D_801F6C04 */
 extern const char g_SceneCounterFormat[];
@@ -32,6 +30,8 @@ void Menu_DrawHeaderBar(s32 x, s32 y, s32 width, s32 height, u8 window_style);
 extern u8 g_SceneTriggerCells[];
 /* D_801FD23C */
 extern s8 (*g_SceneTriggerHandlers[])(void);
+/* D_801FD288 */
+extern SceneBoostCounter g_SceneBoostCounter;
 
 void                    Scene_ClearActor(void);
 void                    Scene_DispatchActor(Actor* entity);

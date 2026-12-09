@@ -5,10 +5,9 @@
 #include "menu/save_data.h"
 #include <stdio.h>
 
-extern u16        D_801463B4;
-extern s16        D_80148628;
-extern u16        D_8014862A;
-extern char       D_80149118[];
+FAKE_ALIAS_DECL(u16 D_801463B4);
+/* D_80148628 and D_8014862A declared in menu/panel.h. */
+FAKE_ALIAS_DECL(char D_80149118[]);
 extern const char D_801EEC04[];
 extern const char D_801EEC40[4];
 extern const char D_801EEC44[];

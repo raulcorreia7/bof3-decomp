@@ -34,9 +34,9 @@ MATCH void Fairy_SetLabelRoomType5(u8 task_index, u8 record_type_index) {
     u32 key_term;
     u32 field_term;
 
-    if (D_801F2928[record_type_index & BYTE_MASK] != 0) {
+    if (g_FairyRoomTypeCounts[record_type_index & BYTE_MASK] != 0) {
         SELF(Actor)->vars[3]                        = 1;
-        g_Actors[task_index & BYTE_MASK].message_id = (D_801F2928[record_type_index & BYTE_MASK] + 0xD1);
+        g_Actors[task_index & BYTE_MASK].message_id = (g_FairyRoomTypeCounts[record_type_index & BYTE_MASK] + 0xD1);
     } else {
         SELF(Actor)->vars[3]                        = 5;
         g_Actors[task_index & BYTE_MASK].message_id = 0xC008;
@@ -49,14 +49,14 @@ MATCH void Fairy_SetLabelRoomType5(u8 task_index, u8 record_type_index) {
 
 /* func_801F0E1C */
 MATCH void Fairy_SetLabelRoomType6(u8 task_index, u8 record_type_index) {
-    if (D_801F2928[record_type_index] == 0) {
+    if (g_FairyRoomTypeCounts[record_type_index] == 0) {
         SELF(Actor)->vars[3]                        = 5;
         SELF(Actor)->args[0]                        = 1;
         SELF(Actor)->args[1]                        = 1;
         g_Actors[task_index & BYTE_MASK].message_id = 0xCA;
     } else {
         SELF(Actor)->vars[3]                        = 1;
-        g_Actors[task_index & BYTE_MASK].message_id = (D_801F2928[record_type_index] | 0xC000);
+        g_Actors[task_index & BYTE_MASK].message_id = (g_FairyRoomTypeCounts[record_type_index] | 0xC000);
     }
 }
 
@@ -82,7 +82,7 @@ MATCH void Fairy_SetLabelRoomType8(u8 source_index, u8 task_index, u8 record_typ
         bucket = 2;
     }
 
-    g_Actors[task_index].message_id = D_801F2930[bucket][D_801F2928[record_type_index]];
+    g_Actors[task_index].message_id = D_801F2930[bucket][g_FairyRoomTypeCounts[record_type_index]];
 }
 
 /* func_801F0FBC */
@@ -100,9 +100,9 @@ MATCH void Fairy_SetLabelRoomType9(u8 source_index, u8 task_index, u8 record_typ
 
 /* func_801F1064 */
 MATCH void Fairy_SetLabelRoomType10(u8 task_index, u8 record_type_index) {
-    if (D_801F2928[record_type_index] != 0) {
+    if (g_FairyRoomTypeCounts[record_type_index] != 0) {
         SELF(Actor)->vars[3]                        = 1;
-        g_Actors[task_index & BYTE_MASK].message_id = (D_801F2928[record_type_index] + 0xCF);
+        g_Actors[task_index & BYTE_MASK].message_id = (g_FairyRoomTypeCounts[record_type_index] + 0xCF);
     } else {
         SELF(Actor)->vars[3]                        = 5;
         SELF(Actor)->args[0]                        = 6;
@@ -116,7 +116,7 @@ MATCH void Fairy_SetLabelRoomType11(u8 task_index, u8 record_type_index) {
     u32 variant;
 
     SELF(Actor)->vars[3] = 1;
-    variant              = ((u8*)D_801F24FC_Data.variant_counter)[record_type_index];
+    variant              = ((u8*)g_FairyRoomTypeCounts)[record_type_index];
 
     if (variant == 0) {
         g_Actors[task_index].message_id = 0xC009;
@@ -134,7 +134,7 @@ MATCH void Fairy_SetLabelRoomType11(u8 task_index, u8 record_type_index) {
 /* func_801F1204 */
 MATCH void Fairy_SetLabelRoomType12(u8 task_index, u8 record_type_index) {
     SELF(Actor)->vars[3]            = 1;
-    g_Actors[task_index].message_id = (D_801F2928[record_type_index] + 0xC005);
+    g_Actors[task_index].message_id = (g_FairyRoomTypeCounts[record_type_index] + 0xC005);
 }
 
 /* func_801F1254 */
@@ -161,11 +161,11 @@ MATCH static s32 Fairy_StockShopFromJob(volatile Actor* slot) {
 
 /* func_801F1318 */
 MATCH static s32 Fairy_ShowPlayRecordMessage(void) {
-    char* dest;
-    char* fmt;
+    char*       dest;
+    const char* fmt;
 
     dest = (char*)g_TextVariables;
-    fmt  = D_801EEC44;
+    fmt  = g_FairyRecordFormat;
     TEXT_Format(dest, fmt, g_PlayClock.hours);
     TEXT_Format(dest + 0x20, fmt, g_PlayClock.minutes);
     TEXT_Format(dest + 0x40, fmt, g_SaveData.battle_count);
@@ -176,11 +176,11 @@ MATCH static s32 Fairy_ShowPlayRecordMessage(void) {
 
 /* func_801F13B8 */
 MATCH static s32 Fairy_ShowDrawerRecordMessage(void) {
-    char* dest;
-    char* fmt;
+    char*       dest;
+    const char* fmt;
 
     dest = (char*)g_TextVariables;
-    fmt  = D_801EEC44;
+    fmt  = g_FairyRecordFormat;
     TEXT_Format(dest, fmt, D_80145034);
     TEXT_Format(dest + 0x20, fmt, D_80145038);
     TEXT_Format(dest + 0x40, fmt, D_8014503C);
@@ -336,7 +336,7 @@ MATCH void Fairy_ReloadPartySprites(void) {
 /* func_801F1874 */
 MATCH void Fairy_EndCommu01(void) {
     if (EMI_IsReady()) {
-        func_801F1684();
+        Scene_ClearEventState();
         Fairy_ResumeActiveActor();
         Fairy_SumClearBuildPower();
         Fairy_ProgressType5Rooms();
@@ -389,7 +389,7 @@ MATCH void Fairy_GrantGift(void) {
 /* func_801F1AFC */
 MATCH void Fairy_EndGiftScene(void) {
     if (g_GameRequest == GAME_REQUEST_IDLE) {
-        func_801F1684();
+        Scene_ClearEventState();
         Fairy_ResumeActiveActor();
     }
 }
@@ -459,7 +459,8 @@ MATCH void Fairy_RollExploreReward(void) {
         }
         i      = (i - 1) * 16;
         offset = (i + RANDOM_MASK(0xF)) * 2;
-        high   = D_801F2619[offset];
+        /* FAKE: retail indexes D_801F2619 (g_FairyExploreRewards + 1) directly. */
+        high   = (FAKE(D_801F2619) PORT(g_FairyExploreRewards + 1))[offset];
         low    = g_FairyExploreRewards[offset];
         if (!(Item_Add(high, low, 1, 0) & BYTE_MASK)) {
             UI_MessageStartArea(MSG_AREA175_EXPLORE_ITEMS_FULL);
@@ -509,7 +510,7 @@ MATCH void Fairy_UpdateCommu02Events(void) {
 MATCH void Fairy_EndCommu02Load(void) {
     if (EMI_IsReady() != 0) {
         g_AreaWalkFlags &= ~AREA_WALK_BUSY_ALL;
-        func_801F1684();
+        Scene_ClearEventState();
         Fairy_ResumeActiveActor();
     }
 }
@@ -609,7 +610,7 @@ MATCH void Fairy_LoadCommu05(void) {
 MATCH void Fairy_EndCommu05Load(void) {
     if (EMI_IsReady()) {
         g_AreaWalkFlags &= ~AREA_WALK_BUSY_ALL;
-        func_801F1684();
+        Scene_ClearEventState();
     }
 }
 
@@ -641,7 +642,7 @@ MATCH static void Fairy_RunFarewellStream(void) {
             if (g_GameRequest != *variant) {
                 SND_BGMPlay(D_801F2945, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
                 g_AreaWalkFlags &= ~AREA_WALK_BUSY_ALL;
-                func_801F1684();
+                Scene_ClearEventState();
                 Fairy_ResumeActiveActor();
             }
             break;

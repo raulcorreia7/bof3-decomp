@@ -490,7 +490,7 @@ MATCH static void FairyCasino_DrawCursorTriangle(s32 x, s32 y) {
     } else {
         color = ((~g_FrameCount & 6) << 5) | 0x3F;
     }
-    poly = g_GfxPrimCursor;
+    poly = GFX_CURSOR(POLY_F3);
     SetPolyF3(poly);
     setXY3(poly, x, y, x - 6, y - 6, x + 6, y - 6);
     setRGB0(poly, 0, color, 0);
@@ -661,7 +661,7 @@ MATCH void FairyCasino_DrawCellUnderline(s16 x, s16 y) {
 MATCH static void FairyCasino_DrawFramePiece(s32 x, s32 y, s32 index) {
     SPRT* sprt;
 
-    sprt = g_GfxPrimCursor;
+    sprt = GFX_CURSOR(SPRT);
     SetSprt(sprt);
     index = (u8)index * 4;
     setXY0(sprt, x, y);
@@ -773,8 +773,8 @@ MATCH void FairyCasino_StartBGM_801D35E0(void) {
     u8* sequences;
 
     g_Commu02SavedBGM = g_SaveData.snd_bgm_id;
-    cues              = g_SelectionSepSlots + g_SaveData.snd_bgm_id * 4;
-    sequences         = g_SelectionSequences + g_SaveData.snd_bgm_id * 4;
+    cues              = (u8*)g_SelectionSepSlots + g_SaveData.snd_bgm_id * 4;
+    sequences         = (u8*)g_SelectionSequences + g_SaveData.snd_bgm_id * 4;
     SND_SeqStop(*cues, *sequences);
     SND_BGMRequest(BGM_COMMU02);
     D_801F294D += 1;

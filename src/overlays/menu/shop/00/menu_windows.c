@@ -85,9 +85,12 @@ u8 g_MenuPortraitAtlas[48] = {
 /* D_801E5880 */
 u8 g_MenuStatLabels[24] = "Pwr" T_END3 "Def" T_END3 "Int" T_END3 "Agl";
 
-u32 D_801E5898 = 0;
-
-s32 D_801E589C[5] = {-12, -4, 12, 4, 12};
+/* D_801E5898 */
+s32 g_MenuFormationArrow[3][2] = {
+    {0,  -12},
+    {-4, 12 },
+    {4,  12 },
+};
 
 /* D_801E58B0 */
 u8 g_MenuCaptionIcon[4] = "`" T_END;

@@ -619,8 +619,8 @@ MATCH static void Scene_InitBurstRings(Scena07BurstBuffer* buffer) {
 
     Camera_SetMatrix(&camera);
     buffer->light_dir.vx = 0;
-    buffer->light_dir.vy = 0x1000;
-    buffer->light_dir.vz = 0x1000;
+    buffer->light_dir.vy = ONE;
+    buffer->light_dir.vz = ONE;
     VectorNormal(&buffer->light_dir, &buffer->light_dir);
     phase = 0;
     for (i = 0; i < 32; i++) {
@@ -632,7 +632,7 @@ MATCH static void Scene_InitBurstRings(Scena07BurstBuffer* buffer) {
             buffer->shade[0][i] = 0x70;
         } else {
             light = SquareRoot0(light);
-            if (light >= 0x1000) {
+            if (light >= ONE) {
                 light = 0xFFF;
             }
             buffer->shade[0][i] = ((light & 0xF00) >> 5) + 7;
@@ -680,7 +680,7 @@ MATCH void Scene_DrawBurstRings(Scena07BurstBuffer* buffer) {
             buffer->shade[0][row] = 7;
         } else {
             light = SquareRoot0(light);
-            if (light >= 0x1000) {
+            if (light >= ONE) {
                 light = 0xFFF;
             }
             buffer->shade[0][row] = ((light & 0xF00) >> 5) + 7;
@@ -947,7 +947,7 @@ MATCH static void Scene_BuildSphereMesh(void) {
     s32      dot;
 
     vertex = SCENE_SPHERE_WORK->vertices;
-    setVector(vertex, 0, 0, 0x1000);
+    setVector(vertex, 0, 0, ONE);
     vertex++;
     angle = 0;
     for (ring = 0; ring < 15; ring++) {
@@ -960,7 +960,7 @@ MATCH static void Scene_BuildSphereMesh(void) {
     }
     angle -= 0x80;
     quad = &SCENE_SPHERE_WORK->quads[0][0];
-    setVector(vertex, 0, 0, -0x1000);
+    setVector(vertex, 0, 0, -ONE);
     for (col = 0; col < 32; col++) {
         if (col + 1 < 32) {
             next = col + 1;
@@ -999,8 +999,8 @@ MATCH static void Scene_BuildSphereMesh(void) {
         quad += 4;
     }
     D_800E81D8 = 0;
-    D_800E81DC = 0x1000;
-    D_800E81E0 = 0x1000;
+    D_800E81DC = ONE;
+    D_800E81E0 = ONE;
     VectorNormal(&SCENE_SPHERE_WORK->normal, &SCENE_SPHERE_WORK->normal);
     shade  = SCENE_SPHERE_WORK->shade;
     vertex = SCENE_SPHERE_WORK->vertices;
@@ -1010,7 +1010,7 @@ MATCH static void Scene_BuildSphereMesh(void) {
             *shade = 0;
         } else {
             dot = SquareRoot0(dot);
-            if (dot >= 0x1000) {
+            if (dot >= ONE) {
                 dot = 0xFFF;
             }
             *shade = dot >> 7;
@@ -1387,7 +1387,7 @@ MATCH void Scene_RunDolphinBattle(void) {
         case 25:
             if (g_ScriptVars[0] == 0x45) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 12));
-                func_801BFE34(0x240000, 0x1C8000, 0x1D);
+                Game_BattleStartEncounter(0x240000, 0x1C8000, 0x1D);
                 g_ScenarioState.sub_step = 0x1A;
             }
             break;

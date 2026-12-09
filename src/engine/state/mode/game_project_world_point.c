@@ -5,7 +5,7 @@ MATCH void Game_ProjectWorldPoint(const void* world_position, void* screen_xy, v
     const WorldPos* pos = (const WorldPos*)world_position;
     VECTOR          projected;
     SVECTOR         rot;
-    long            flag;
+    s32             flag;
     s16*            in;
     s16*            out;
 

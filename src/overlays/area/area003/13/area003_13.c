@@ -56,7 +56,7 @@ u8 g_AreaExits[140] = {50, 21, 3,  0,  0,   84, 128, 28, 1, 2, 7, 0,  85, 28, 3,
 
 u8 g_AreaExitCounts[4] = {2, 0, 0, 0};
 
-u8 g_AreaExitLists[4] = {128, 46, 31, 128};
+u8* g_AreaExitLists[1] = {g_AreaExits + 0x6C};
 
 u8 g_AreaUnk2C[48] = {79, 49, 1,   2, 4,   39,  0, 0, 73, 29, 135, 2, 1,   128, 0, 0, 4,  9,  135, 1, 253, 128, 1, 0,
                       20, 4,  129, 1, 254, 128, 1, 0, 25, 56, 135, 1, 255, 128, 1, 0, 42, 45, 5,   1, 255, 9,   0, 0};
@@ -152,7 +152,7 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        &g_AreaScripts14[2],
                        g_AreaCameraScripts,
                        g_AreaExits,
-                       g_AreaExitLists,
+                       (u8*)g_AreaExitLists,
                        g_AreaExitCounts,
                        g_AreaUnk2C,
                        8,

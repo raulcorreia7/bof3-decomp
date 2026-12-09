@@ -2,6 +2,7 @@
 #define ETC_FAMILY_H
 
 #include "game.h"
+#include "match/match.h"
 #include "sys/cd.h"
 #include "sys/exe.h"
 #include "sys/scene.h"
@@ -19,35 +20,31 @@
 #include "common/facing.h"
 #include <strings.h>
 
-extern s8            D_801448EA[1];
+FAKE_ALIAS_DECL(s8 D_801448EA[1]);
 /* The game state the overlay tests. */
-extern u32           D_80145034; /* 0x80145034 */
-extern u32           D_80145038;
-extern u8            D_801455C3;
-extern u8            D_801455C4;
-extern u8            D_801455C5;
+FAKE_ALIAS_DECL(u32 D_80145034); /* 0x80145034 */
+FAKE_ALIAS_DECL(u32 D_80145038);
+FAKE_ALIAS_DECL(u8 D_801455C3);
+FAKE_ALIAS_DECL(u8 D_801455C4);
+FAKE_ALIAS_DECL(u8 D_801455C5);
 /* The fairy village rooms, eight bytes each. */
 /* D_801457A8 */
-extern const u8      g_FairyRooms[];
-extern u8            D_8014842D;
-extern u8            D_8014842E;
-extern u8            D_8014842F;
-extern u16           D_80148430;
-extern s16           D_80148432;
-extern s16           D_80148454;
-extern s16           D_80148456;
-extern s8            D_80148475;
-extern s8            D_8014847F;
-extern s8            D_80148499;
-extern s8            D_8014849A;
-extern s8            D_80148600;
-extern u8            D_8014860A;
-extern u8            D_8014860B;
-extern u8            D_80148655;
-extern u8            D_8014865D;
-extern u8            D_80148661;
-extern u8            D_8014869C;
-extern u8            D_8014869D;
+FAKE_ALIAS_DECL(const u8 g_FairyRooms[]);
+FAKE_ALIAS_DECL(u8 D_8014842D);
+FAKE_ALIAS_DECL(u8 D_8014842E);
+FAKE_ALIAS_DECL(u8 D_8014842F);
+FAKE_ALIAS_DECL(u16 D_80148430);
+FAKE_ALIAS_DECL(s16 D_80148432);
+FAKE_ALIAS_DECL(s16 D_80148454);
+FAKE_ALIAS_DECL(s16 D_80148456);
+FAKE_ALIAS_DECL(s8 D_80148475);
+FAKE_ALIAS_DECL(s8 D_8014847F);
+FAKE_ALIAS_DECL(s8 D_80148499);
+FAKE_ALIAS_DECL(s8 D_8014849A);
+FAKE_ALIAS_DECL(s8 D_80148600);
+FAKE_ALIAS_DECL(u8 D_8014860A);
+FAKE_ALIAS_DECL(u8 D_8014860B);
+FAKE_ALIAS_DECL(u8 D_80148655);
 /* D_801EC628 */
 extern SpriteRunPart g_MenuStatFrameLeft[14];
 /* D_801EC654 */
@@ -115,7 +112,7 @@ void Master_PickQuitter(void);
 void func_801E1680(void);
 void Menu_RunConfigStep(void);
 void func_801D9110(void);
-s32  SAVE_ScanDirectory(char* prefix, u8 length);
+s32  SAVE_ScanDirectory(const char* prefix, u8 length);
 void func_801F03D0(void);
 /* func_801F16BC */
 void Fairy_RunCommu01Scene(void);
@@ -132,11 +129,11 @@ void Fairy_RunCommu04Scene(void);
 /* func_801F228C */
 void Fairy_RunCommu05Scene(void);
 
-extern s32 D_801457AC;
+FAKE_ALIAS_DECL(s32 D_801457AC);
 
-extern u8 D_8018E9A1;
+FAKE_ALIAS_DECL(u8 D_8018E9A1);
 
-extern s32 D_8018E9A4;
+FAKE_ALIAS_DECL(s32 D_8018E9A4);
 
 void func_801F23A4(void);
 

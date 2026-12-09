@@ -1,6 +1,6 @@
 ["emi/boss/boss023/16"]
-Battle_ClearActorEntry = { addr = 0x800AC934, alias = true }
-g_EmiOverlayHeader = { addr = 0x800C1800, source = "the overlay prologue word every overlay starts with, as the menu and commu images" }
+Battle_ClearActorEntry = { addr = 0x800AC934, type = "func", alias = true }
+g_EmiOverlayHeader = { addr = 0x800C1800, type = "OverlayHeader", size = 0x4, source = "the overlay prologue word every overlay starts with, as the menu and commu images" }
 Boss_RunMode = { addr = 0x800C1804, type = "func", source = "Dispatches the boss's battle mode handlers." }
 Boss_InitEnemyScript = { addr = 0x800C1848, type = "func", source = "Assigns the per-slot script and sound ids and enters stance mode." }
 Boss_EnemyScriptMode = { addr = 0x800C1934, type = "func", source = "dispatches the enemy script mode table" }
@@ -11,4 +11,4 @@ Boss_InstallBattleHooks = { addr = 0x800C1984, type = "func", source = "Installs
 Boss_RunBattleEvent = { addr = 0x800C19BC, type = "func", source = "Handles the boss battle events of boss023: ignores every event mode and returns 0." }
 Boss_ChooseBattleEnding = { addr = 0x800C19C4, type = "func", source = "Chooses how the boss battle of boss023 ends (g_BattleChooseEndingHook). On victory sets script variable 0 to 0x0A, runs Battle_EndVictory; otherwise runs Battle_EndDefeat." }
 Boss_EndBattle = { addr = 0x800C1A10, type = "func", source = "Ends the boss battle of boss023 (g_BattleEndHook): runs func_800AC934 for battle slots 0, 1 and 2." }
-g_BossEnemyScriptModeHandlers = { addr = 0x800C1AA0, source = "table of Boss_EnemyScriptMode" }
+g_BossEnemyScriptModeHandlers = { addr = 0x800C1AA0, type = "Callback", size = 0xC, source = "table of Boss_EnemyScriptMode" }

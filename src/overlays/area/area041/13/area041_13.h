@@ -6,8 +6,6 @@
 
 #include "overlays/area/worlds/world01.h"
 
-extern u8 D_80144EA0[];
-
 /* Area_SlideDraw */
 /* Area_SlideDraw */
 /* Area_SlideDrawTop */

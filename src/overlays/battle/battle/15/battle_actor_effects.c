@@ -78,7 +78,7 @@ MATCH static void Battle_JumpAttackTakeOff(void) {
 
 /* func_800A8610 */
 MATCH static void Battle_JumpAttackWaitTakeOff(void) {
-    if (func_801DEE4C() & BYTE_MASK) {
+    if (Battle_IsPartyMemberBlocked() & BYTE_MASK) {
         Script_Select((SELF(PartyMember)->facing + 0x3C) & BYTE_MASK);
         SELF(PartyMember)->header.mode++;
     }
@@ -108,7 +108,7 @@ MATCH static void Battle_JumpAttackAscend(void) {
         Script_Select((SELF(PartyMember)->facing + 0x40) & BYTE_MASK);
         SELF(PartyMember)->header.mode++;
     }
-    func_801DEE4C();
+    Battle_IsPartyMemberBlocked();
 }
 
 /* Copies the battle work record into a queued slot and arms the active actor. */
@@ -121,7 +121,7 @@ MATCH static void Battle_JumpAttackStrike(void) {
 
     index = Battle_AllocEffect(BATTLE_EFFECT_MODE_BATTLER, 18);
     if ((index & BYTE_MASK) != GAME_NONE) {
-        slot                                            = &g_BattleEffects[index & BYTE_MASK];
+        slot                                            = (Battler*)&g_BattleEffects[index & BYTE_MASK];
         /* one struct copy (the 16-byte block-move loop), read through the non-volatile cell */
         *slot                                           = *(Battler*)g_BattleWorkCell;
         g_BattleEffects[index & BYTE_MASK].slot_mode    = 0;
@@ -155,7 +155,7 @@ MATCH static void Battle_JumpAttackStrike(void) {
             SELF(PartyMember)->header.mode++;
         }
     }
-    func_801DEE4C();
+    Battle_IsPartyMemberBlocked();
 }
 
 /* func_800A8A28 */
@@ -167,7 +167,7 @@ MATCH static void Battle_JumpAttackReturnStart(void) {
     s32          delta_y;
     s32          delta_z;
 
-    if ((func_801DEE4C() & BYTE_MASK) != 0) {
+    if ((Battle_IsPartyMemberBlocked() & BYTE_MASK) != 0) {
         battler = &g_Battle.active_battler;
         index   = *battler;
         member  = SELF(PartyMember);
@@ -189,7 +189,7 @@ MATCH static void Battle_JumpAttackReturnStart(void) {
         }
         member->vars[3] = delta_z >> 4;
         member->header.mode++;
-        func_801DEE4C();
+        Battle_IsPartyMemberBlocked();
     }
 }
 
@@ -206,7 +206,7 @@ MATCH static void Battle_JumpAttackReturnArc(void) {
     if (member->vars[2] == -0x40) {
         member->header.mode++;
     }
-    func_801DEE4C();
+    Battle_IsPartyMemberBlocked();
 }
 
 /* func_800A8BD0 */
@@ -232,7 +232,7 @@ MATCH void func_800A8C60(void) {
 
 MATCH static void func_800A8CC8(void) {
     Script_Select((SELF(PartyMember)->facing + 0x50) & BYTE_MASK);
-    func_801DEE4C();
+    Battle_IsPartyMemberBlocked();
     SELF(PartyMember)->draw_layer = 3;
     SELF(PartyMember)->arg.count  = 8;
     SELF(PartyMember)->header.mode++;
@@ -242,7 +242,7 @@ MATCH static void func_800A8CC8(void) {
 /* EXE-side pointer to the shared battle state record. */
 
 MATCH static void func_800A8D3C(void) {
-    func_801DEE4C();
+    Battle_IsPartyMemberBlocked();
     if (g_BattleEffectBattler->header.mode == 5) {
         Effect_Reset();
     }

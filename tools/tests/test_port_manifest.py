@@ -1,4 +1,4 @@
-"""Tests for tools/build/port_manifest.py external imports, trampolines, formatting, and module_id export."""
+"""Unit tests for tools/build/port_manifest.py (live manifest freshness is checked by the port-manifest gate)."""
 
 from __future__ import annotations
 
@@ -7,9 +7,8 @@ from pathlib import Path
 
 from bof3.core.io import repo_layout
 from build.port_manifest import (
-    DEFAULT_OUTPUT,
+    _check_c_field_paths,
     _external_func_imports,
-    build_manifest,
     format_manifest,
 )
 
@@ -48,51 +47,6 @@ def test_external_func_imports_extracts_strips_comments_and_sorts_refs(
     ]
 
 
-def test_checked_in_manifest_external_imports_trampolines_and_compat() -> None:
-    manifest = json.loads((ROOT / "exports/port_manifest.json").read_text())
-    by_id = {img["id"]: img for img in manifest["images"]}
-    func_addrs_by_img = {
-        img["id"]: {addr for addr, _, _ in img["funcs"]} for img in manifest["images"]
-    }
-
-    for target_id, min_count in (
-        ("exe/slus_004_22", 16),
-        ("emi/battle/battle/03", 150),
-        ("emi/battle/battle/15", 80),
-    ):
-        imports = by_id[target_id]["imports"]
-        ext = [row for row in imports if len(row) == 3]
-        assert len(ext) >= min_count
-        keys = [(row[0], row[1]) for row in imports]
-        assert keys == sorted(keys)
-        for addr, name, providers in ext:
-            assert isinstance(addr, int)
-            assert isinstance(name, str)
-            assert isinstance(providers, list) and providers
-            assert providers == sorted(set(providers))
-            for prov in providers:
-                assert prov != target_id
-                assert addr in func_addrs_by_img[prov]
-
-    # Backward compatibility: every image's imports rows expose (int addr, str name)
-    # at indices 0 and 1, and optional sorted providers list at index 2.
-    for img in manifest["images"]:
-        for row in img["imports"]:
-            assert len(row) in (2, 3)
-            assert isinstance(row[0], int)
-            assert isinstance(row[1], str)
-            if len(row) == 3:
-                assert isinstance(row[2], list) and row[2]
-
-    # Top-level code_trampolines and addr_data_symbols are present and sorted.
-    trampolines = manifest["code_trampolines"]
-    assert len(trampolines) >= 100
-    assert trampolines == sorted(trampolines, key=lambda r: (r[0], r[1]))
-    addr_data = manifest["addr_data_symbols"]
-    assert len(addr_data) >= 1000
-    assert addr_data == sorted(addr_data, key=lambda r: (r[0], r[1]))
-
-
 def test_format_manifest_is_multiline_deterministic_and_roundtrips() -> None:
     sample = {
         "schema": 1,
@@ -123,64 +77,12 @@ def test_format_manifest_is_multiline_deterministic_and_roundtrips() -> None:
     assert format_manifest(json.loads(rendered)) == rendered
 
 
-def test_committed_manifest_size_multiline_and_module_ids() -> None:
-    path = ROOT / DEFAULT_OUTPUT
-    raw = path.read_text()
-    assert path.stat().st_size < 4 * 1024 * 1024
-    assert raw.count("\n") > 1000
-    data = json.loads(raw)
-    assert format_manifest(data) == raw
-
-    images = data["images"]
-    by_id = {img["id"]: img for img in images}
-    assert by_id["exe/slus_004_22"]["module_id"] is None
-
-    seen: dict[tuple[int, int], str] = {}
-    code_emis = 0
-    for img in images:
-        mid = img["module_id"]
-        if mid is None:
-            continue
-        assert isinstance(mid, int)
-        code_emis += 1
-        key = (img["load"], mid)
-        assert key not in seen, f"collision on {key}: {seen[key]} vs {img['id']}"
-        seen[key] = img["id"]
-    assert code_emis >= 405
-    assert data == build_manifest(ROOT)
-
-
-def test_manifest_schema_v1_sections() -> None:
-    data = json.loads((ROOT / DEFAULT_OUTPUT).read_text())
-    assert data["schema"] == "bof3.port-manifest/v1"
-    assert "schema_version" not in data
-    assert "grown_globals" not in data
-
-    # data_only_overlays matches every image with zero functions.
-    expected_data_only = sorted(img["id"] for img in data["images"] if not img["funcs"])
-    got_data_only = [row["id"] for row in data["data_only_overlays"]]
-    assert got_data_only == expected_data_only
-    assert len(got_data_only) >= 20
-
-    # overlay_slots covers every non-resident image exactly once.
-    slot_ids = [row["id"] for rows in data["overlay_slots"].values() for row in rows]
-    expected_non_resident = sorted(
-        img["id"]
-        for img in data["images"]
-        if img["id"] not in ("exe/slus_004_22", "emi/etc/game/00")
-    )
-    assert sorted(slot_ids) == expected_non_resident
-
-    # grown_struct_layouts exposes kind/dims/elem_size/owner/fields for all grown globals.
-    layouts = data["grown_struct_layouts"]
-    assert len(layouts) >= 48
-    assert layouts["g_GfxOTHeads"]["type"] == "OT_TYPE*[8]"
-    assert layouts["g_Battle"]["kind"] == "struct"
-    assert layouts["g_Battle"]["elem_size"] == 0xFC
-    assert len(layouts["g_Battle"]["fields"]) >= 50
-    assert layouts["g_Actors"]["kind"] == "struct_array"
-    assert layouts["g_Actors"]["dims"] == [34]
-    assert layouts["g_Actors"]["elem_size"] == 0x98
-    assert layouts["g_AreaDrawActors"]["kind"] == "ptr_array"
-    assert layouts["g_AreaDrawActors"]["dims"] == [30]
-    assert layouts["g_SysCurrentThread"]["kind"] == "ptr"
+def test_c_field_paths_catches_removed_struct_member() -> None:
+    bad_layout = {
+        "g_Game": {
+            "type": "GameState",
+            "fields": [[0x3DC, "pad_3DC[0]"]],
+        }
+    }
+    errors = _check_c_field_paths(ROOT, bad_layout, {})
+    assert errors and any("pad_3DC" in line for line in errors)

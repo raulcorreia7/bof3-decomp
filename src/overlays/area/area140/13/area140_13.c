@@ -114,8 +114,8 @@ MATCH static void Area_BlockRoomGateWaitFlag(void) {
 /* func_801F3050 */
 MATCH static void Area_BlockRoomDrawGate(void) {
     POLY_FT4* prim;
-    long      depth;
-    long      flag;
+    s32       depth;
+    s32       flag;
     s32       y;
     s32       x;
     s32       y1;
@@ -140,7 +140,7 @@ MATCH static void Area_BlockRoomDrawGate(void) {
     g_ScratchPadVectors[1].vz = -Area_HeightSample(x1, y1) / 2 + 0x40;
     g_ScratchPadVectors[3].vz = -Area_HeightSample(x1, y1) / 2 + 0x180;
     RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3],
-                  (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &depth, &flag);
+                  (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3, &depth, &flag);
     Area_ApplyTileToQuad((0x178 << 16) | 0x119, prim, 1);
     GFX_AddPrim(GFX_LAYER_FIELD_SCENE, sizeof(POLY_FT4));
 }
@@ -291,8 +291,8 @@ MATCH static void Area_BlockRoomLiftLower(void) {
 /* func_801F3950 */
 MATCH static void Area_BlockRoomDrawLift(s32 facing, s32 height) {
     POLY_FT4* prim;
-    long      depth;
-    long      flag;
+    s32       depth;
+    s32       flag;
     s32       cell_x;
     s32       cell_y;
     s32       quad;
@@ -319,7 +319,7 @@ MATCH static void Area_BlockRoomDrawLift(s32 facing, s32 height) {
                 D_801F4854[facing] + D_801F4800[D_801F4824[facing][quad][2]][corner][2] * 128 - height;
         }
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                      &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
                       &depth, &flag);
         Area_ApplyTileToQuad(
             (0x12 << 24) + (D_801F4858[D_801F4824[facing][quad][2]] << 16) + D_801F4824[facing][quad][3], prim, 1);
@@ -699,8 +699,11 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaAreaScripts,
                        NULL};
 
-u8 D_801F4A6C[100] = {8,  0,  7,  0,   7,  1,  8,  1,  0,   3,   6,  3,   12, 0,  6,  0,   9,   9,  0,  0,
-                      12, 0,  0,  0,   83, 31, 7,  94, 1,   1,   74, 34,  7,  95, 1,  2,   80,  26, 7,  96,
-                      0,  0,  92, 16,  7,  97, 0,  0,  85,  7,   7,  98,  0,  3,  72, 13,  7,   99, 0,  0,
-                      70, 10, 7,  100, 0,  0,  70, 8,  7,   101, 0,  0,   0,  0,  0,  0,   78,  0,  29, 0,
-                      72, 0,  29, 0,   88, 0,  10, 0,  228, 70,  31, 128, 8,  71, 31, 128, 108, 71, 31, 128};
+u8 D_801F4A6C[88] = {8,  0,  7,  0,   7,  1,  8, 1,  0,  3,  6,  3,  12, 0,  6,  0,  9,  9,  0,  0,   12, 0,
+                     0,  0,  83, 31,  7,  94, 1, 1,  74, 34, 7,  95, 1,  2,  80, 26, 7,  96, 0,  0,   92, 16,
+                     7,  97, 0,  0,   85, 7,  7, 98, 0,  3,  72, 13, 7,  99, 0,  0,  70, 10, 7,  100, 0,  0,
+                     70, 8,  7,  101, 0,  0,  0, 0,  0,  0,  78, 0,  29, 0,  72, 0,  29, 0,  88, 0,   10, 0};
+
+/* D_801F4AC4 */
+Callback g_AreaBlockRoomCountdownModeHandlers[3] = {Area_BlockRoomCountdownStart, Area_BlockRoomCountdownTick,
+                                                    Area_BlockRoomCountdownEnd};

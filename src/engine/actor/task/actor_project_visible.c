@@ -63,12 +63,7 @@ MATCH void Actor_ProjectVisible(void) {
     actor->screen_y = sy;
     pad             = (actor->range_54.table[3] >> 1) & 4;
     x               = (s16)actor->screen_x;
-    if ((((&D_80182174)[pad] + SCREEN_WIDTH) < x) || (x < -(s32)(&D_80182175)[pad]) ||
-        (((&D_80182176)[pad] + SCREEN_HEIGHT) < (s16)sy) || ((s16)sy < -(s32)(&D_80182177)[pad])) {
-        SELF(Actor)->header.flags |= ACTOR_FLAG_OFFSCREEN;
-        return;
-    }
-    actor->header.flags &= ~ACTOR_FLAG_OFFSCREEN;
+    DECOMP_WS_ACTOR_CULL(actor, x, sy, (&D_80182174)[pad], (&D_80182175)[pad], (&D_80182176)[pad], (&D_80182177)[pad]);
     sum = g_AreaGridActorCount;
     if ((sum & BYTE_MASK) < 40u) {
         g_AreaGridActorCount              = sum + 1;

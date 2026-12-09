@@ -278,8 +278,8 @@ MATCH static void Area_FactoryGateClosed(void) {
 /* func_801F381C */
 MATCH static void Area_FactoryDrawGate(s32 sample_height) {
     POLY_FT4* prim;
-    long      depth;
-    long      flag;
+    s32       depth;
+    s32       flag;
     s32       x;
     s32       y;
     s32       x1;
@@ -321,7 +321,7 @@ MATCH static void Area_FactoryDrawGate(s32 sample_height) {
         g_ScratchPadVectors[2].vz = g_ScratchPadVectors[3].vz = (u16)SELF(Actor)->sort_key;
     }
     RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3],
-                  (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &depth, &flag);
+                  (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3, &depth, &flag);
     Area_ApplyTileToQuad((SELF(Actor)->direction * AREA118_FLOOR_QUAD_DIRECTION_STEP << 16) |
                              AREA118_FLOOR_QUAD_SPRITE_WORD | (s16)SELF(Actor)->screen_x,
                          prim, 1);
@@ -481,8 +481,8 @@ MATCH static void Area_FactoryWallFlash(void) {
 /* func_801F4634 */
 MATCH static void Area_FactoryDrawWall(s32 tile, s32 height) {
     POLY_FT4* prim;
-    long      depth;
-    long      flag;
+    s32       depth;
+    s32       flag;
     s32       x;
     s32       y;
     s32       x1;
@@ -505,8 +505,8 @@ MATCH static void Area_FactoryDrawWall(s32 tile, s32 height) {
     prim                          = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
     SetShadeTex(prim, 0);
-    RotTransPers4(&vectors[0], &vectors[1], &vectors[2], &vectors[3], (long*)&prim->x0, (long*)&prim->x1,
-                  (long*)&prim->x2, (long*)&prim->x3, &depth, &flag);
+    RotTransPers4(&vectors[0], &vectors[1], &vectors[2], &vectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2,
+                  (s32*)&prim->x3, &depth, &flag);
     Area_ApplyTileToQuad(((0x2850 << 16) | 0xF3) + tile, prim, 1);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(POLY_FT4));
 }
@@ -517,8 +517,8 @@ MATCH static void Area_FactoryDrawWall(s32 tile, s32 height) {
 /* func_801F48E0 */
 MATCH static void Area_FactoryDrawWallLine(void) {
     LINE_F2* prim;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     s32      shade;
     s32      tpage;
 
@@ -538,8 +538,8 @@ MATCH static void Area_FactoryDrawWallLine(void) {
     g_ScratchPadVectors[1].vz =
         -Area_HeightSample((g_ScratchPadVectors[1].vx + 0x4000) << 9, (g_ScratchPadVectors[1].vy + 0x4000) << 9) / 2 -
         COORD_INT(SELF(Actor)->pos.z) - 60 + (g_FrameCount % 48) * 2;
-    RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
-                  (long*)&prim->x1, (long*)g_ScratchPad.screen, &depth, &flag);
+    RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (s32*)&prim->x0,
+                  (s32*)&prim->x1, (s32*)g_ScratchPad.screen, &depth, &flag);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(LINE_F2));
 
     tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256);
@@ -653,16 +653,10 @@ u8 g_AreaCameraScript0[4] = {239, 0, 0, 0};
 u8* g_AreaCameraScripts[1] = {g_AreaCameraScript0};
 
 PanelPiece g_AreaDefTarget0[28] = {
-    {9,
-     {{64, 112, 0}, {64, -48, 0}, {64, 64, -112}, {64, 0, -112}},
-     {-4096, 10, -10},
-     {0xF65E, 0xF640, 0xD753, 0xD747}                                                                                              },
-    {9,
-     {{-48, 112, 0}, {-48, 64, -112}, {-48, -48, 0}, {-48, 0, -112}},
-     {4096, 0, 0},
-     {0xF65E, 0xD753, 0xF640, 0xD747}                                                                                              },
-    {9, {{64, -96, 0}, {64, -48, 0}, {-48, -96, 0}, {-48, -48, 0}},            {0, 0, -4096},      {0xD478, 0xD483, 0xF078, 0xF083}},
-    {9, {{-48, -96, 0}, {-48, -48, 0}, {-64, -96, 0}, {-96, -16, 0}},          {0, 0, -4096},      {0xF078, 0xF083, 0xF378, 0xFD86}},
+    {9, {{64, 112, 0}, {64, -48, 0}, {64, 64, -112}, {64, 0, -112}},           {-ONE, 10, -10},    {0xF65E, 0xF640, 0xD753, 0xD747}},
+    {9, {{-48, 112, 0}, {-48, 64, -112}, {-48, -48, 0}, {-48, 0, -112}},       {ONE, 0, 0},        {0xF65E, 0xD753, 0xF640, 0xD747}},
+    {9, {{64, -96, 0}, {64, -48, 0}, {-48, -96, 0}, {-48, -48, 0}},            {0, 0, -ONE},       {0xD478, 0xD483, 0xF078, 0xF083}},
+    {9, {{-48, -96, 0}, {-48, -48, 0}, {-64, -96, 0}, {-96, -16, 0}},          {0, 0, -ONE},       {0xF078, 0xF083, 0xF378, 0xFD86}},
     {9, {{64, -96, 0}, {64, -96, 0}, {64, -48, 0}, {96, -16, 0}},              {-188, 111, -4090}, {0xD478, 0xD178, 0xD483, 0xC886}},
     {9,
      {{64, -48, 0}, {96, -16, 0}, {64, 0, -112}, {96, 16, -112}},
@@ -678,7 +672,7 @@ PanelPiece g_AreaDefTarget0[28] = {
      {0xFC76, 0xFC60, 0xD876, 0xD860}                                                                                              },
     {9,
      {{-48, 32, -112}, {-48, 0, -112}, {64, 32, -112}, {64, 0, -112}},
-     {0, 0, -4096},
+     {0, 0, -ONE},
      {0x9E6F, 0x9E67, 0x7F6F, 0x7F67}                                                                                              },
     {9,
      {{-16, 352, -160}, {-16, 352, -176}, {16, 352, -160}, {16, 352, -176}},
@@ -686,11 +680,11 @@ PanelPiece g_AreaDefTarget0[28] = {
      {0xBE5E, 0xBE56, 0xAF5E, 0xAF56}                                                                                              },
     {9,
      {{96, 64, -112}, {64, 64, -112}, {96, 16, -112}, {64, 0, -112}},
-     {0, 0, -4096},
+     {0, 0, -ONE},
      {0xC79E, 0xD69E, 0xC794, 0xD690}                                                                                              },
     {9,
      {{-96, 64, -112}, {-96, 16, -112}, {-48, 64, -112}, {-48, 0, -112}},
-     {0, 0, -4096},
+     {0, 0, -ONE},
      {0xD69E, 0xD695, 0xC79E, 0xC791}                                                                                              },
     {9,
      {{96, 112, 0}, {64, 112, 0}, {96, 64, -112}, {64, 64, -112}},
@@ -700,10 +694,10 @@ PanelPiece g_AreaDefTarget0[28] = {
      {{-96, 112, 0}, {-96, 64, -112}, {-48, 112, 0}, {-48, 64, -112}},
      {15, 3712, -1731},
      {0xDDA0, 0xB7A0, 0xDDAF, 0xB7AF}                                                                                              },
-    {9, {{96, 112, 0}, {96, 64, -112}, {96, -16, 0}, {96, 16, -112}},          {4096, 0, 0},       {0xAE1F, 0x9012, 0xAE01, 0x900A}},
+    {9, {{96, 112, 0}, {96, 64, -112}, {96, -16, 0}, {96, 16, -112}},          {ONE, 0, 0},        {0xAE1F, 0x9012, 0xAE01, 0x900A}},
     {9,
      {{-96, 112, 0}, {-96, -16, 0}, {-96, 64, -112}, {-96, 16, -112}},
-     {-4096, -12, -4},
+     {-ONE, -12, -4},
      {0xAD1F, 0xAD00, 0x8E13, 0x8E0A}                                                                                              },
     {9,
      {{-16, 288, -192}, {-32, 32, -112}, {16, 288, -192}, {48, 32, -112}},
@@ -723,15 +717,15 @@ PanelPiece g_AreaDefTarget0[28] = {
      {0xAF56, 0xBE56, 0xAF47, 0xBE47}                                                                                              },
     {9,
      {{-16, 352, -176}, {-16, 352, -160}, {-16, 288, -192}, {-16, 288, -160}},
-     {-4096, 0, 0},
+     {-ONE, 0, 0},
      {0xC356, 0xC956, 0xBF47, 0xC947}                                                                                              },
     {9,
      {{16, 352, -176}, {16, 288, -192}, {16, 352, -160}, {16, 288, -160}},
-     {4096, 0, 0},
+     {ONE, 0, 0},
      {0xC356, 0xBF47, 0xC956, 0xC947}                                                                                              },
     {9,
      {{0, 352, -48}, {0, 288, -48}, {0, 352, -160}, {0, 288, -160}},
-     {-4096, -8, 0},
+     {-ONE, -8, 0},
      {0xCE6F, 0xCE60, 0xAF6F, 0xAF60}                                                                                              },
     {9,
      {{64, -96, -48}, {96, -16, -48}, {64, -96, 0}, {96, -16, 0}},
@@ -745,10 +739,10 @@ PanelPiece g_AreaDefTarget0[28] = {
      {{-48, 96, 0}, {-48, 32, -112}, {64, 96, 0}, {64, 32, -112}},
      {0, 3685, -1788},
      {0xF528, 0xCF28, 0xF53E, 0xCF3E}                                                                                              },
-    {9, {{-48, 112, 0}, {-48, 96, 0}, {64, 112, 0}, {64, 96, 0}},              {0, 0, -4096},      {0xD657, 0xCF57, 0xD640, 0xCF40}},
+    {9, {{-48, 112, 0}, {-48, 96, 0}, {64, 112, 0}, {64, 96, 0}},              {0, 0, -ONE},       {0xD657, 0xCF57, 0xD640, 0xCF40}},
     {9,
      {{-48, -96, -32}, {48, -96, -32}, {-48, -96, 0}, {64, -96, 0}},
-     {0, -4096, 36},
+     {0, -ONE, 36},
      {0xE0CF, 0xE0A8, 0xEFCF, 0xEFA8}                                                                                              },
 };
 

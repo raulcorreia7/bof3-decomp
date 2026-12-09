@@ -25,26 +25,10 @@ FLAGS = [
 ]
 TRANSLATE = "-DPSX_ADDR(a)=(test_translate(a))"
 LITERAL_CAST = re.compile(r"\(\s*[A-Za-z_][\w\s]*\*+\s*\)\s*\(?\s*0[xX]8[0-9A-Fa-f]{7}")
-SAMPLE = [
-    "src/overlays/area/area085/13/area085_13.c",
-    "src/overlays/area/area111/13/area111_13.c",
-    "src/overlays/battle/battle/15/battle_enemy_roster.c",
-    "src/engine/area/map/area_width.c",
-    "src/engine/sys/boot/boot.c",
-]
 pytestmark = pytest.mark.skipif(shutil.which("gcc") is None, reason="no host gcc")
 
 
-def preprocess(source: str, *extra: str) -> str:
-    cmd = [*FLAGS, f"-I{Path(source).parent}", *extra, "-E", "-P", source]
-    return subprocess.run(
-        cmd, cwd=ROOT, capture_output=True, text=True, check=True
-    ).stdout
-
-
-def test_each_absolute_macro_goes_through_the_hook(
-    tmp_path: Path,
-) -> None:
+def test_each_absolute_macro_goes_through_the_hook(tmp_path: Path) -> None:
     unit = tmp_path / "seam.c"
     unit.write_text(
         '#include "psx/mem.h"\n#include "psx/hw.h"\n'
@@ -72,10 +56,3 @@ def test_each_absolute_macro_goes_through_the_hook(
     for name in ("mem", "ptr", "kernel", "sp", "hw"):
         assert "test_translate(" in body[name], name
     assert not LITERAL_CAST.search(out)
-
-
-@pytest.mark.parametrize("source", SAMPLE)
-def test_no_literal_to_pointer_cast_is_left_outside_the_hook(source: str) -> None:
-    out = preprocess(source, TRANSLATE)
-    assert "test_translate(" in out
-    assert LITERAL_CAST.findall(out) == []

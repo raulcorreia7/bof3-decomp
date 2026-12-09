@@ -8,7 +8,7 @@ static void BMagic_BoneDartStart(void);
 
 /* func_801EEC04 */
 MATCH static void BMagic_BoneDartTask(void) {
-    ACTOR_RUN_MODE_HANDLER(BMagic_BoneDartStart, func_801EEE58);
+    ACTOR_RUN_MODE_HANDLER(BMagic_BoneDartStart, Effect_StartOnZeroTick);
 }
 
 /* func_801EEC5C */

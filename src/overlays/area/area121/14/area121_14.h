@@ -16,6 +16,8 @@ extern u16         D_801F67BC[4];
 extern Callback    D_801F67C4[];
 /* D_801F67D8 */
 extern Callback    g_AreaModeHandlers[];
+/* D_801F67E0 */
+extern Callback    g_AreaStepHandlers[];
 /* D_801F67F0 */
 extern Callback    g_AreaSubStepHandlers[];
 extern u8          D_801F6800[]; /* one four-byte sprite cell per id: w, h, u0, v0 */
@@ -52,9 +54,27 @@ void Area_SteelBeachCameraApproach(void);
 void Area_SteelBeachSpawnEffectBA(void);
 void Area_SteelBeachUpdateCamera(void);
 void Area_UpdateTurn(void);
+void Area_WidenActor(void);
+void Area_RequestRestartOnEntryChange(void);
+void Area_NarrowActorOrClear(void);
+void Area_UpdateHUD(void);
+void Area_SlideScreenLeft(void);
+void Area_SlideScreenX(void);
+void Area_SlideHUDBannerLeft(void);
+void Area_SetScreenBottom(void);
+void Area_RaiseHUDBanner(void);
+void Area_CountHUDBannerHold(void);
+void Area_StepHUDBannerDown(void);
+void Area_ActorSpawnFlock(void);
+void Area_ActorStartFlying(void);
+void Area_StepStreamSetDrawMode(void);
+void Area_SteelBeachWalkLeaderByPad(s32 input);
 void UI_MessageClearOnCancel(void);
 void func_801F2C80(void);
 void func_801F2D30(void);
+void func_801F3104(void);
+void func_801F4624(void);
+void func_801F5324(void);
 void func_801F6068(void);
 
 #endif

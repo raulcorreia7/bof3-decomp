@@ -1,6 +1,7 @@
 ["emi/world02/area111/13"]
 g_SceneEventStep_u8 = { addr = 0x801448EC, type = "u8", alias = true, source = "The scene event step byte (0x801448EC) as a u8 array; Fishing_ShowLocation and func_801F3EE8 read and step it." }
-g_AreaModuleId = { addr = 0x801F2C00, source = "the EMI module id word every area image starts with, as the named area images" }
+Area_CellSetCode = { addr = 0x801A4BC0, type = "func", source = "Writes the g_AreaCellCodes byte of the cell at (column, row); Area_CellGetCode reads the same index." }
+g_AreaModuleId = { addr = 0x801F2C00, type = "u32", size = 0x4, source = "the EMI module id word every area image starts with, as the named area images" }
 jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x60, source = "The switch table of func_801F3EE8: 24 jump targets of its jr dispatch." }
 Area_RunMode = { addr = 0x801F2C64, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_RingGrowStart = { addr = 0x801F2CA8, type = "func", source = "starts the ring effect: timer 40, radius start, sound" }
@@ -23,6 +24,6 @@ Area_RelayPlatformSlideAhead = { addr = 0x801F3BC0, type = "func", source = "sli
 Area_RelayPlatformArriveHook = { addr = 0x801F4140, type = "func", source = "starts the platform events on arrival" }
 Area_RelayPlatformArmEvent = { addr = 0x801F4510, type = "func", source = "arms the event from the grid nibble at the leader cell" }
 Area_RelayPlatformInit = { addr = 0x801F46A8, type = "func", source = "marks the grid cells on entry by cell type" }
-g_AreaModeHandlers = { addr = 0x801F4890, source = "routine table dispatched by Area_RunMode (Mode byte)" }
-g_AreaRelayPlatformSlideStepHandlers = { addr = 0x801F489C, source = "routine table dispatched by Area_RelayPlatformSlideUpdate (Step byte)" }
+g_AreaModeHandlers = { addr = 0x801F4890, type = "Callback", size = 0xC, source = "routine table dispatched by Area_RunMode (Mode byte)" }
+g_AreaRelayPlatformSlideStepHandlers = { addr = 0x801F489C, type = "Callback", size = 0xC, source = "routine table dispatched by Area_RelayPlatformSlideUpdate (Step byte)" }
 g_AreaLoad = { addr = 0x801F5B84, size = 0x44, source = "Area program header." }

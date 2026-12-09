@@ -6,7 +6,7 @@ MATCH void Effect_RingSpreadRise(void) {
     s16* angle_cell;
     u8   count;
 
-    angle_cell = &g_ScratchPad.cells.words[1];
+    angle_cell = &g_ScratchPad.cells.halves[2];
     phase      = SELF(PartyMember)->param.timer & 0xF;
     SELF(PartyMember)->vars[0] += 2;
     *angle_cell = phase << 8;
@@ -34,7 +34,7 @@ MATCH void Effect_RingSpreadFade(void) {
     s16* angle_cell;
     u8   count;
 
-    angle_cell = &g_ScratchPad.cells.words[1];
+    angle_cell = &g_ScratchPad.cells.halves[2];
     phase      = SELF(PartyMember)->param.timer & 0xF;
     SELF(PartyMember)->vars[0] += 1;
     *angle_cell = phase << 8;

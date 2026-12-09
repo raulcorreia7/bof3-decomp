@@ -13,7 +13,7 @@ MATCH u8 Char_CanUseAbility(s32 item_category, s32 character_index, s32 ability_
     u8       character;
 
     if ((u8)ability_type != 0) {
-        ability = &g_Abilities[(u8)ability_type];
+        ability = (Ability*)&g_Abilities[(u8)ability_type];
         switch ((u8)item_category) {
             case ABILITY_USE_CONTEXT_ANY:
                 return 1;

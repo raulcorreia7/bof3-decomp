@@ -10,7 +10,7 @@ MATCH static void Effect_DrawScreenFade(void) {
     PSX_SET_SEMI_TRANSPARENT(prim);
     setXY4(prim, 0, 0, 0x13F, 0, 0, 0x78, 0x13F, 0x78);
     PSX_SET_NEUTRAL_RGB(prim);
-    setRGB1(prim, 128, 128, 128);
+    setRGB1(prim, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
     setRGB2(prim, shade, shade, shade);
     setRGB3(prim, shade, shade, shade);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_G4));
@@ -20,8 +20,8 @@ MATCH static void Effect_DrawScreenFade(void) {
     setXY4(prim, 0, 0x78, 0x13F, 0x78, 0, 0x167, 0x13F, 0x167);
     setRGB0(prim, shade, shade, shade);
     setRGB1(prim, shade, shade, shade);
-    setRGB2(prim, 128, 128, 128);
-    setRGB3(prim, 128, 128, 128);
+    setRGB2(prim, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
+    setRGB3(prim, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_G4));
     GFX_AddDitheredDrawMode(GFX_LAYER_UI, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 256));
 }

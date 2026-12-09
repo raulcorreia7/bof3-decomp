@@ -5,8 +5,6 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-void func_801EEDB8(void);
-
 /* Per ring of BMagic_AuraBreathDomeDraw, indexed ring - 1: the texture row its band starts at, and the band height. */
 /* D_801EF780 */
 extern u8 g_BMagicAuraBreathRingStarts[];

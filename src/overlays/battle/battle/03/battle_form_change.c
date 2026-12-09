@@ -75,9 +75,9 @@ MATCH void Battle_StartCharacterLoad(void) {
             EMI_ArchiveLoad(g_SaveData.emi_loaded_character_index + EMI_SLOT_BPLU);
         }
     } else if (g_BattleEffectBattler->facing < 2) {
-        EMI_ArchiveLoad(D_800B4A64[g_SaveData.emi_loaded_character_index]);
+        EMI_ArchiveLoad(g_BattleDragonArchives[25][0][g_SaveData.emi_loaded_character_index]);
     } else {
-        EMI_ArchiveLoad(D_800B4A68[g_SaveData.emi_loaded_character_index]);
+        EMI_ArchiveLoad(g_BattleDragonArchives[25][1][g_SaveData.emi_loaded_character_index]);
     }
     SELF(PartyMember)->header.mode++;
 }

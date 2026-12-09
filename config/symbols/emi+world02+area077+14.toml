@@ -1,5 +1,5 @@
 ["emi/world02/area077/14"]
-g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
+g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_LighthouseTraceUpdate = { addr = 0x801F2C04, type = "func", source = "Dispatches the trace effect's mode routines; port routine at the same address as evidence" }
 Area_LighthouseTraceTune = { addr = 0x801F2D0C, type = "func", source = "Draws the panel and the trace while the player tunes; port routine as evidence" }
 Area_LighthouseTraceAim = { addr = 0x801F2EC0, type = "func", source = "Draws the panel and the trace until the aim is reached; port routine as evidence" }
@@ -71,4 +71,4 @@ Area_LighthouseInitActor4A = { addr = 0x801F6084, type = "func", source = "area0
 Area_LighthouseInitActor4C = { addr = 0x801F60A4, type = "func", source = "area077 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_SetSceneMode2 = { addr = 0x801F61DC, type = "func", source = "Sets g_AreaSceneMode to 2." }
 Area_ActorInitSlot = { addr = 0x801F61F0, type = "func", source = "finds a free actor slot and sets its flags and type (called by func_801F6084 and func_801F60A4)" }
-g_AreaAnswerMessages = { addr = 0x801F6B1C, source = "message id chosen by the answer in UI_MessageAnswerSetFromAnswerMessages" }
+g_AreaAnswerMessages = { addr = 0x801F6B1C, type = "u16", size = 0x5C, source = "message id chosen by the answer in UI_MessageAnswerSetFromAnswerMessages Size: the gap to the next row, an upper bound." }

@@ -6,7 +6,7 @@
 
 #include "overlays/area/worlds/world01.h"
 
-extern void*    D_80146954;
+/* D_80146954 declared in sys/actor.h. */
 extern Callback g_AreaModeHandlers[];
 extern u8       D_801F4644[];
 extern u8       D_801F464C[];

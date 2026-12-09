@@ -5,8 +5,6 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern s16 D_1F800004;
-
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
 extern BattleEffect g_BMagicGeoBreathEffects[];
 #define BMAGIC_EFFECT_SLOTS     g_BMagicGeoBreathEffects

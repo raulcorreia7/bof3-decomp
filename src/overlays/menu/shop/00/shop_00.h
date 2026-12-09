@@ -72,81 +72,76 @@ enum {
     SAVE_WAIT_SCAN       = 25,
 };
 
-extern s16         D_80148340;
-extern u8          D_80148355;
-extern u8          D_8014835F;
-extern u8          D_80148360;
-extern u8          D_80148361;
-extern u8          D_80148382;
-extern u8          D_80148383;
-extern u8          D_8014839C;
-extern u8          D_801483A7;
-extern u8          D_801483CB;
-extern u8          D_801483EF;
-extern u8          D_80148434;
-extern u8          D_80148435;
-extern u8          D_80148436;
-extern u8          D_80148437;
-extern u8          D_80148438;
-extern u8          D_80148439;
-extern u16         D_8014843C;
-extern u16         D_8014843E;
-extern u8*         D_80148470;
-extern s8          D_80148480;
-extern u8*         D_80148494;
-extern u8          D_80148601;
-extern u8          D_80148602;
-extern s16         D_80148628;
-extern s16         D_8014862A;
-extern u8*         D_80148644;
-extern u8          D_80148654;
-extern u8          D_80148656;
-extern u8          g_InoculationState[6];
-extern s8          D_80148658;
-extern s8          D_80148659;
-extern s8          D_8014865A;
-extern volatile u8 D_8014865F;
-extern u8*         D_8018E7CC;
+FAKE_ALIAS_DECL(s16 D_80148340);
+FAKE_ALIAS_DECL(u8 D_80148355);
+FAKE_ALIAS_DECL(u8 D_8014835F);
+FAKE_ALIAS_DECL(u8 D_80148360);
+FAKE_ALIAS_DECL(u8 D_80148361);
+FAKE_ALIAS_DECL(u8 D_80148382);
+FAKE_ALIAS_DECL(u8 D_80148383);
+FAKE_ALIAS_DECL(u8 D_8014839C);
+FAKE_ALIAS_DECL(u8 D_801483A7);
+FAKE_ALIAS_DECL(u8 D_801483CB);
+FAKE_ALIAS_DECL(u8 D_801483EF);
+FAKE_ALIAS_DECL(u8 D_80148434);
+FAKE_ALIAS_DECL(u8 D_80148435);
+FAKE_ALIAS_DECL(u8 D_80148436);
+FAKE_ALIAS_DECL(u8 D_80148437);
+FAKE_ALIAS_DECL(u8 D_80148438);
+FAKE_ALIAS_DECL(u8 D_80148439);
+FAKE_ALIAS_DECL(u16 D_8014843C);
+FAKE_ALIAS_DECL(u16 D_8014843E);
+FAKE_ALIAS_DECL(u8* D_80148470);
+/* D_80148480 declared in menu/panel.h. */
+FAKE_ALIAS_DECL(u8* D_80148494);
+FAKE_ALIAS_DECL(u8 D_80148601);
+FAKE_ALIAS_DECL(u8 D_80148602);
+/* D_80148628 and D_8014862A declared in menu/panel.h. */
+FAKE_ALIAS_DECL(u8* D_80148644);
+FAKE_ALIAS_DECL(u8 D_80148654);
+extern u8 D_80148656;
+FAKE_ALIAS_DECL(s8 D_80148659);
+FAKE_ALIAS_DECL(s8 D_8014865A);
 /* D_8018E990 */
-extern u8          g_SaveCardDirectory[];
-extern u8*         g_ItemCategoryIds[];
-extern u8*         g_ItemCategoryCounts[];
-extern ShopStock   g_GameShopStock[SHOP_COUNT];
-extern char        D_801D0C1C[];
-extern char        D_801D0C20[];
-extern char        D_801D0C68[];
-extern char        D_801D0C94[];
-extern char        D_801D0C98[];
-extern char        D_801D0CDC[];
-extern char        g_MenuStatFormat[];
+extern u8        g_SaveCardDirectory[];
+extern u8*       g_ItemCategoryIds[];
+extern u8*       g_ItemCategoryCounts[];
+extern ShopStock g_GameShopStock[SHOP_COUNT];
+extern char      D_801D0C1C[];
+extern char      D_801D0C20[];
+extern char      D_801D0C68[];
+extern char      D_801D0C94[];
+extern char      D_801D0C98[];
+extern char      D_801D0CDC[];
+extern char      g_MenuStatFormat[];
 /* D_801D0CE8 */
-extern char        g_MenuCurrentValueFormat[];
+extern char      g_MenuCurrentValueFormat[];
 /* D_801D0CF0 */
-extern char        g_MenuMaxValueFormat[];
+extern char      g_MenuMaxValueFormat[];
 /* D_801D0CF8 */
-extern char        g_MenuExperienceFormat[];
+extern char      g_MenuExperienceFormat[];
 /* D_801D0CFC */
-extern char        g_MenuExperienceBlank[];
-extern char        g_MenuZennyFormat[];
+extern char      g_MenuExperienceBlank[];
+extern char      g_MenuZennyFormat[];
 /* D_801D0D0C */
-extern char        g_MenuClockFormat[];
-extern char        g_SaveSlotLevelFormat[];
-extern char        g_SaveSlotTimeFormat[];
-extern char        g_SaveSlotTimeColon[];
+extern char      g_MenuClockFormat[];
+extern char      g_SaveSlotLevelFormat[];
+extern char      g_SaveSlotTimeFormat[];
+extern char      g_SaveSlotTimeColon[];
 /* D_801D0E58 */
-extern u8          g_SaveCardPortLabelFirst[];
+extern u8        g_SaveCardPortLabelFirst[];
 /* D_801D0E5C */
-extern u8          g_SaveCardPortLabelSecond[];
-extern char        D_801D0E60[];
-extern char        D_801D0E64[];
-extern char        D_801D0E68[];
-extern char        D_801D0E70[];
-extern char        D_801D0E78[];
-extern char        D_801D0E7C[];
-extern char        D_801D0E84[];
-extern char        D_801D0E88[];
-extern char        D_801D0E90[];
-extern char        D_801D0E98[];
+extern u8        g_SaveCardPortLabelSecond[];
+extern char      D_801D0E60[];
+extern char      D_801D0E64[];
+extern char      D_801D0E68[];
+extern char      D_801D0E70[];
+extern char      D_801D0E78[];
+extern char      D_801D0E7C[];
+extern char      D_801D0E84[];
+extern char      D_801D0E88[];
+extern char      D_801D0E90[];
+extern char      D_801D0E98[];
 /* Entries of the step handler tables. */
 #define MENU_SCREEN_COUNT        11
 #define SHOP_STEP2_COUNT         5
@@ -399,8 +394,6 @@ extern s16                D_801E6100[];
 extern u8                 D_801E6108;
 extern u8                 D_801E610C;
 extern u8                 D_801E6110;
-extern u8                 D_801E6144[0x80];
-extern u8                 D_801E61C4[0x80];
 extern u8                 D_801E6244[];
 extern u8                 D_801E6248[];
 extern u8                 D_801E6249[];

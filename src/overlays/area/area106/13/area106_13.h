@@ -39,8 +39,7 @@ extern u8 D_801F3F34[][4][3];
 #define AREA106_TILE_WORD_MASK (0xFFF8u << 16)
 
 /* The ring centre x and y func_801F33D4 keeps on the scratchpad, read back as unsigned halfwords. */
-extern s16 D_1F800034_S16;
-extern s16 D_1F800036_S16;
+/* D_1F800034[0..1] declared in sys/scratchpad.h. */
 
 void Area_TidalCavesInnerRingStart(void);
 void func_801F2CB4(void);

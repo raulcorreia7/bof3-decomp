@@ -10,9 +10,9 @@
 
 /* The camera words and the slot flags the reset path sets. */
 /* The integer half of the focus x, stepped by the scene trigger. */
-extern u16      D_80147A8E;
+FAKE_ALIAS_DECL(u16 D_80147A8E);
 /* The event countdown D_801448EE, stepped and tested unsigned. */
-extern u16      D_801448EE_U16;
+/* Area 149 local declarations. */
 /* The state handler tables the dispatchers index. */
 /* D_801F37D0 */
 extern Callback g_AreaModeHandlers[];

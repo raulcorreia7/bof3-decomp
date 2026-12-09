@@ -35,9 +35,9 @@ extern Callback g_BossDoksenScriptHandlers[];
 /* D_801EB630 */
 
 /* The end-of-battle setup of one enemy slot. */
-#define BOSS008_END_BATTLE_BEGIN(slot)          \
-    Battle_ShowActorEntry(slot);                \
-    g_Self = (PartyMember*)func_800AC754(slot); \
+#define BOSS008_END_BATTLE_BEGIN(slot)           \
+    Battle_ShowActorEntry(slot);                 \
+    SELF_SET((PartyMember*)func_800AC754(slot)); \
     Area_SceneSelectRecord(0x83)
 
 #define BOSS008_END_BATTLE_END()                                          \
@@ -48,7 +48,6 @@ extern Callback g_BossDoksenScriptHandlers[];
 /* One enemy type's colour, from type 8 up. */
 /* D_800C2640 */
 extern RGBU8 g_BossDissolveColors[];
-void         func_801D9DBC(s16 x, s16 y, u8 template_index, u16 packed_color, u8 semi_trans);
 
 void Boss_DoNothing(void);
 void Boss_StepScriptAnimation(void);

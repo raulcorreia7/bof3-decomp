@@ -65,9 +65,9 @@ MATCH static void BMagic_AccessionCastStart(void) {
 
     saved_work = SELF(PartyMember);
     battler    = &g_Game.members[g_Battle.active_battler];
-    g_Self     = battler;
+    SELF_SET(battler);
     Script_Request((battler->facing + 0x3C) & BYTE_MASK);
-    g_Self = saved_work;
+    SELF_SET(saved_work);
     saved_work->sub.sub_step += 1;
 }
 
@@ -88,14 +88,14 @@ MATCH static void BMagic_AccessionCastWait(void) {
         }
         SND_SEQueueSelection(cue);
     }
-    saved  = SELF(PartyMember);
-    g_Self = &g_Game.members[g_Battle.active_battler];
+    saved = SELF(PartyMember);
+    SELF_SET(&g_Game.members[g_Battle.active_battler]);
     if (!(Script_AnimStepOnce() & BYTE_MASK)) {
-        g_Self = saved;
+        SELF_SET(saved);
         return;
     }
     SELF(PartyMember)->header.flags |= PARTY_MEMBER_FLAG_HANDLER_BUSY;
-    g_Self                         = saved;
+    SELF_SET(saved);
     SELF(PartyMember)->param.timer = 0;
     slot                           = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_ACCESSION) & BYTE_MASK;
     work                           = SELF(PartyMember);
@@ -131,8 +131,8 @@ MATCH static void BMagic_AccessionSoloShow(void) {
                 g_Battle.flags &= ~BATTLE_STATE_INFLUENCE;
             }
         }
-        saved  = SELF(PartyMember);
-        g_Self = &g_Game.members[g_Battle.active_battler];
+        saved = SELF(PartyMember);
+        SELF_SET(&g_Game.members[g_Battle.active_battler]);
         GFX_PaletteFreeFadeTarget(g_Self);
         s_BattleBattlerTemplates[g_Battle.active_battler].clut_select =
             g_Game.members[g_Battle.active_battler].clut_select;
@@ -140,7 +140,7 @@ MATCH static void BMagic_AccessionSoloShow(void) {
         Battle_StartStatusFade(g_Game.members[g_Battle.active_battler].chr.status);
         GFX_PaletteUploadRows();
         Script_Request((SELF(PartyMember)->facing + 4) & BYTE_MASK);
-        g_Self = saved;
+        SELF_SET(saved);
         saved->sub.sub_step += 1;
     }
 }
@@ -152,9 +152,9 @@ MATCH static void BMagic_AccessionTransformEnd(void) {
 
     saved_work = SELF(PartyMember);
     battler    = &g_Game.members[g_Battle.active_battler];
-    g_Self     = battler;
+    SELF_SET(battler);
     battler->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
-    g_Self = saved_work;
+    SELF_SET(saved_work);
     saved_work->header.mode += 1;
     SELF(PartyMember)->header.step  = 0;
     SELF(PartyMember)->sub.sub_step = 0;
@@ -470,8 +470,8 @@ MATCH void BMagic_AccessionDomeEnd(void) {
 /* func_801F026C */
 MATCH static void BMagic_AccessionDrawDome(void) {
     POLY_F4* prim;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     s32      tpage;
     s32      x;
     s32      y;
@@ -514,8 +514,8 @@ MATCH static void BMagic_AccessionDrawDome(void) {
             SetPolyF4(prim);
             PSX_SET_SEMI_TRANSPARENT(prim);
             RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                          &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2,
-                          (long*)&prim->x3, &depth, &flag);
+                          &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
+                          &depth, &flag);
             setRGB0(prim, g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[5]);
             Area_CellAddPrim(x, y, 1, sizeof(POLY_F4));
         }
@@ -525,8 +525,8 @@ MATCH static void BMagic_AccessionDrawDome(void) {
 /* func_801F0648 */
 MATCH static void BMagic_AccessionDrawFlare(void) {
     POLY_G4* prim;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     s32      tpage;
     s32      x;
     s32      y;
@@ -568,7 +568,7 @@ MATCH static void BMagic_AccessionDrawFlare(void) {
         SetPolyG4(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                      &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
                       &depth, &flag);
         setRGB0(prim, 1, 1, 1);
         setRGB1(prim, 1, 1, 1);
@@ -644,8 +644,8 @@ MATCH void BMagic_AccessionRayFade(void) {
 /* func_801F0D0C */
 MATCH static void BMagic_AccessionDrawRay(u8 azimuth, u8 polar) {
     LINE_F2* prim;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     s32      tpage;
     s32      x;
     s32      y;
@@ -678,8 +678,8 @@ MATCH static void BMagic_AccessionDrawRay(u8 azimuth, u8 polar) {
         prim = GFX_CURSOR(LINE_F2);
         SetLineF2(prim);
         SetSemiTrans(prim, SELF(PartyMember)->param.timer);
-        RotTransPers(&g_ScratchPadVectors[0], (long*)&prim->x0, &depth, &flag);
-        RotTransPers(&g_ScratchPadVectors[1], (long*)&prim->x1, &depth, &flag);
+        RotTransPers(&g_ScratchPadVectors[0], (s32*)&prim->x0, &depth, &flag);
+        RotTransPers(&g_ScratchPadVectors[1], (s32*)&prim->x1, &depth, &flag);
         setRGB0(prim, g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[5]);
         Area_CellAddPrim(x, y, 2, sizeof(LINE_F2));
     }

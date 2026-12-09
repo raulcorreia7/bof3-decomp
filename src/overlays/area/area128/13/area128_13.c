@@ -9,8 +9,8 @@ MATCH void func_801F2C04(void) {
     POLY_G4* prim;
     s32      quad;
     s32      i;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
 
     g_AreaSceneMode = 1;
     GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_BATTLE_SCENE, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256));
@@ -33,7 +33,7 @@ MATCH void func_801F2C04(void) {
             g_ScratchPadVectors[i + 2].vz = D_801F3328[D_801F334C[quad] + i].z;
         }
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                      &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
                       &depth, &flag);
         prim->r0 = prim->g0 = prim->b0 = D_801F32E0[D_801F334C[quad]].shade;
         prim->r1 = prim->g1 = prim->b1 = D_801F32E0[D_801F334C[quad] + 1].shade;

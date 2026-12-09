@@ -7,7 +7,7 @@
 #include "overlays/area/worlds/world01.h"
 #include <stdio.h>
 
-extern s32      D_80144ED8;
+FAKE_ALIAS_DECL(s32 D_80144ED8);
 /* D_801F2C94 */
 extern const u8 g_AreaContestDistanceFormat[];
 /* D_801F4FD4 */
@@ -26,7 +26,7 @@ typedef struct Area075PoseSequence {
     u8  pad_05[3];
 } Area075PoseSequence;
 
-ASSERT_SIZE(Area075PoseSequence, 0x8);
+ASSERT_PSX_SIZE(Area075PoseSequence, 0x8);
 
 extern Area075PoseSequence D_801F5858[3];
 extern u8                  D_801F5870[16];

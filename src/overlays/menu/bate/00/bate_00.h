@@ -6,22 +6,20 @@
 #include "shared/etc.h"
 #include <stdio.h>
 
-extern u8  D_8014835F;
-extern u8  D_80148361;
-extern s16 D_80148388;
-extern s16 D_801483AC;
-extern u8  D_80148654;
+FAKE_ALIAS_DECL(u8 D_8014835F);
+FAKE_ALIAS_DECL(u8 D_80148361);
+FAKE_ALIAS_DECL(s16 D_80148388);
+FAKE_ALIAS_DECL(s16 D_801483AC);
+FAKE_ALIAS_DECL(u8 D_80148654);
 
 #define g_ScenarioState (*(struct ScenarioState*)&g_ScenarioState)
 
-extern char          D_80144DE4[5];
+FAKE_ALIAS_DECL(char D_80144DE4[5]);
 extern char          g_MenuStatFormat[];
 extern char          g_MenuExperienceFormat[];
 extern char          g_MenuExperienceBlank[];
 extern char          g_MenuZennyFormat[];
 extern u8            D_80148656;
-extern s8            D_80148658;
-extern u8            D_8018E244;
 /* D_801D0C48 */
 extern char          g_MenuClockFormat[];
 /* g_EmiOverlayHeader */
@@ -136,7 +134,7 @@ typedef struct BateState {
 
 ASSERT_SIZE(BateState, 0x12);
 
-extern s8        D_80148659;
+FAKE_ALIAS_DECL(s8 D_80148659);
 extern u8        D_801D86F8[];
 extern BateState D_801D8ED4;
 /* The stat tally: the six targets it counts to and the six shown counters. */

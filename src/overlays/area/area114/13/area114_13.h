@@ -6,8 +6,6 @@
 
 #include "overlays/area/worlds/world03.h"
 
-extern u8 D_801454EC;
-
 s32 func_801F2CA8(Actor* work);
 
 #endif

@@ -6,8 +6,8 @@
 
 #include "overlays/area/worlds/world01.h"
 
-/* D_80142F94 */
-extern u32* g_AreaCellPacketTails[][2];
+/* D_80142F94: g_AreaCellPacketLists row 15 tail. */
+#define AREA_RESERVE_PACKET_ROW 15
 
 extern Callback D_801F3330[];
 extern u16      D_801F3338[];

@@ -13,7 +13,7 @@ u8 g_AreaExits[168] = {4,  42, 108, 0, 128, 33, 0,   46, 0, 2, 5, 0, 24, 25, 109
 u8 g_AreaSetupStream[40] = {240, 8, 1, 224, 24,  0, 0, 0, 2, 9,  254, 144, 1,  2,  0, 0, 56, 0,   56, 74,
                             5,   3, 0, 0,   144, 1, 2, 0, 0, 71, 0,   55,  75, 28, 0, 0, 0,  255, 0,  0};
 
-u8* g_AreaScripts[1] = {g_AreaScripts};
+void* g_AreaScripts[1] = {g_AreaScripts};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,

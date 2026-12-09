@@ -140,7 +140,7 @@ loop_top:
         for (iter = 0; iter < 4; iter++) {
             index_copy = iter * 2 + 1;
             px         = &g_FacingStepOffsets[(index_copy & BYTE_MASK)].x;
-            py         = &g_FacingStepY[(index_copy & BYTE_MASK) * 2];
+            py         = (s32*)&g_FacingStepY[(index_copy & BYTE_MASK) * 2];
             if ((Party_CanClimbStep(SELF(Actor)->pos.x.fixed + *px, SELF(Actor)->pos.y.fixed + *py, &vals[found], 1) &
                  BYTE_MASK) != 0u) {
                 found++;

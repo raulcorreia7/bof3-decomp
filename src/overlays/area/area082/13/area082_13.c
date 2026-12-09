@@ -509,8 +509,8 @@ MATCH static void Area_AngelTowerSpinDrawImage(void) {
     SVECTOR   rot;
     SVECTOR   pos;
     MATRIX    matrix;
-    long      flag;
-    long      depth;
+    s32       flag;
+    s32       depth;
     POLY_FT4* prim;
     SVECTOR*  quad;
     s32       i;
@@ -560,8 +560,8 @@ MATCH static void Area_AngelTowerSpinDrawImage(void) {
         quad[3].vz = 0;
         quad[2].vz = 0;
 
-        RotTransPers4(&quad[0], &quad[1], &quad[2], &quad[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2,
-                      (long*)&prim->x3, &depth, &flag);
+        RotTransPers4(&quad[0], &quad[1], &quad[2], &quad[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2,
+                      (s32*)&prim->x3, &depth, &flag);
 
         screen_y = SELF(Actor)->screen_y;
         if (screen_y >= 0x41) {
@@ -582,8 +582,8 @@ MATCH static void Area_AngelTowerSpinDrawImage(void) {
 MATCH static void Area_AngelTowerDrawTrail(s32 turn, s32 count, s32 angle, s32 height) {
     MATRIX   matrix;
     POLY_G4* prim;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     s32      i;
     s32      j;
     s32      side;
@@ -604,10 +604,10 @@ MATCH static void Area_AngelTowerDrawTrail(s32 turn, s32 count, s32 angle, s32 h
     for (i = turn; i < count; i++) {
         g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx = 0;
         ring_offset                                           = (i + 1) * 2;
-        g_ScratchPadVectors[2].vy                             = D_801F578A[ring_offset + 1] * height;
-        g_ScratchPadVectors[3].vy                             = D_801F578A[ring_offset + 3] * height;
-        g_ScratchPadVectors[2].vz                             = -D_801F578A[ring_offset] * 48;
-        g_ScratchPadVectors[3].vz                             = -D_801F578A[ring_offset + 2] * 48;
+        g_ScratchPadVectors[2].vy                             = D_801F578C[ring_offset - 1] * height;
+        g_ScratchPadVectors[3].vy                             = D_801F578C[ring_offset + 1] * height;
+        g_ScratchPadVectors[2].vz                             = -D_801F578C[ring_offset - 2] * 48;
+        g_ScratchPadVectors[3].vz                             = -D_801F578C[ring_offset] * 48;
 
         j    = 0;
         side = -1;
@@ -615,8 +615,8 @@ MATCH static void Area_AngelTowerDrawTrail(s32 turn, s32 count, s32 angle, s32 h
             prim = GFX_CURSOR(POLY_G4);
             SetPolyG4(prim);
             PSX_SET_SEMI_TRANSPARENT(prim);
-            RotTransPers3(&g_ScratchPadVectors[2], &g_ScratchPadVectors[3], &g_ScratchPadVectors[0], (long*)&prim->x0,
-                          (long*)&prim->x1, (long*)g_ScratchPad.screen, &depth, &flag);
+            RotTransPers3(&g_ScratchPadVectors[2], &g_ScratchPadVectors[3], &g_ScratchPadVectors[0], (s32*)&prim->x0,
+                          (s32*)&prim->x1, (s32*)g_ScratchPad.screen, &depth, &flag);
             setRGB0(prim, 0xC8, 0xB4, 0x0A);
             setRGB1(prim, 0xC8, 0xB4, 0x0A);
             setRGB2(prim, 0, 0, 0);

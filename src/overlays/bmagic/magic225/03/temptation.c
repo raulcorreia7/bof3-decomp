@@ -240,37 +240,37 @@ MATCH static void BMagic_TemptationDrawGlow(s32 x, s32 y, s32 radius, s32 color)
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE((u8)SELF(PartyMember)->draw_layer, tpage);
-    D_1F800000_WORD[0] = (s16)radius;
-    D_1F800000_WORD[1] = (s16)radius + (s16)radius / 2;
-    D_1F800000_WORD[3] = SELF(PartyMember)->arg.count * 4;
-    D_1F800000_WORD[4] = g_BMagicTemptationGlowColors[color & BYTE_MASK].r * SELF(PartyMember)->arg.count;
-    D_1F800000_WORD[5] = g_BMagicTemptationGlowColors[color & BYTE_MASK].g * SELF(PartyMember)->arg.count;
-    D_1F800000_WORD[6] = g_BMagicTemptationGlowColors[color & BYTE_MASK].b * SELF(PartyMember)->arg.count;
+    SPAD_WORDS[0] = (s16)radius;
+    SPAD_WORDS[1] = (s16)radius + (s16)radius / 2;
+    SPAD_WORDS[3] = SELF(PartyMember)->arg.count * 4;
+    SPAD_WORDS[4] = g_BMagicTemptationGlowColors[color & BYTE_MASK].r * SELF(PartyMember)->arg.count;
+    SPAD_WORDS[5] = g_BMagicTemptationGlowColors[color & BYTE_MASK].g * SELF(PartyMember)->arg.count;
+    SPAD_WORDS[6] = g_BMagicTemptationGlowColors[color & BYTE_MASK].b * SELF(PartyMember)->arg.count;
     for (i = 0; (u32)(i & BYTE_MASK) < 32; i++) {
         prim = GFX_BeginPolyG3(1);
-        setXY3(prim, x, y, x + FIXED_MUL(rsin((i & BYTE_MASK) << 7), D_1F800000_WORD[0]),
-               y + FIXED_MUL(rcos((i & BYTE_MASK) << 7), D_1F800000_WORD[0]),
-               x + FIXED_MUL(rsin(((i & BYTE_MASK) + 1) << 7), D_1F800000_WORD[0]),
-               y + FIXED_MUL(rcos(((i & BYTE_MASK) + 1) << 7), D_1F800000_WORD[0]));
-        setRGB0(prim, D_1F800000_WORD[4], D_1F800000_WORD[5], D_1F800000_WORD[6]);
-        setRGB1(prim, D_1F800000_WORD[4], D_1F800000_WORD[5], D_1F800000_WORD[6]);
-        setRGB2(prim, D_1F800000_WORD[4], D_1F800000_WORD[5], D_1F800000_WORD[6]);
+        setXY3(prim, x, y, x + FIXED_MUL(rsin((i & BYTE_MASK) << 7), SPAD_WORDS[0]),
+               y + FIXED_MUL(rcos((i & BYTE_MASK) << 7), SPAD_WORDS[0]),
+               x + FIXED_MUL(rsin(((i & BYTE_MASK) + 1) << 7), SPAD_WORDS[0]),
+               y + FIXED_MUL(rcos(((i & BYTE_MASK) + 1) << 7), SPAD_WORDS[0]));
+        setRGB0(prim, SPAD_WORDS[4], SPAD_WORDS[5], SPAD_WORDS[6]);
+        setRGB1(prim, SPAD_WORDS[4], SPAD_WORDS[5], SPAD_WORDS[6]);
+        setRGB2(prim, SPAD_WORDS[4], SPAD_WORDS[5], SPAD_WORDS[6]);
         GFX_AddPrim((u8)SELF(PartyMember)->draw_layer, sizeof(POLY_G3));
     }
     for (i = 0; (u32)(i & BYTE_MASK) < 32; i++) {
         quad = GFX_BeginPolyG4(1);
-        setXY4(quad, x + FIXED_MUL(rsin((i & BYTE_MASK) << 7), D_1F800000_WORD[1]),
-               y + FIXED_MUL(rcos((i & BYTE_MASK) << 7), D_1F800000_WORD[1]),
-               x + FIXED_MUL(rsin(((i & BYTE_MASK) + 1) << 7), D_1F800000_WORD[1]),
-               y + FIXED_MUL(rcos(((i & BYTE_MASK) + 1) << 7), D_1F800000_WORD[1]),
-               x + FIXED_MUL(rsin((i & BYTE_MASK) << 7), D_1F800000_WORD[0]),
-               y + FIXED_MUL(rcos((i & BYTE_MASK) << 7), D_1F800000_WORD[0]),
-               x + FIXED_MUL(rsin(((i & BYTE_MASK) + 1) << 7), D_1F800000_WORD[0]),
-               y + FIXED_MUL(rcos(((i & BYTE_MASK) + 1) << 7), D_1F800000_WORD[0]));
+        setXY4(quad, x + FIXED_MUL(rsin((i & BYTE_MASK) << 7), SPAD_WORDS[1]),
+               y + FIXED_MUL(rcos((i & BYTE_MASK) << 7), SPAD_WORDS[1]),
+               x + FIXED_MUL(rsin(((i & BYTE_MASK) + 1) << 7), SPAD_WORDS[1]),
+               y + FIXED_MUL(rcos(((i & BYTE_MASK) + 1) << 7), SPAD_WORDS[1]),
+               x + FIXED_MUL(rsin((i & BYTE_MASK) << 7), SPAD_WORDS[0]),
+               y + FIXED_MUL(rcos((i & BYTE_MASK) << 7), SPAD_WORDS[0]),
+               x + FIXED_MUL(rsin(((i & BYTE_MASK) + 1) << 7), SPAD_WORDS[0]),
+               y + FIXED_MUL(rcos(((i & BYTE_MASK) + 1) << 7), SPAD_WORDS[0]));
         setRGB0(quad, 1, 1, 1);
         setRGB1(quad, 1, 1, 1);
-        setRGB2(quad, D_1F800000_WORD[4], D_1F800000_WORD[5], D_1F800000_WORD[6]);
-        setRGB3(quad, D_1F800000_WORD[4], D_1F800000_WORD[5], D_1F800000_WORD[6]);
+        setRGB2(quad, SPAD_WORDS[4], SPAD_WORDS[5], SPAD_WORDS[6]);
+        setRGB3(quad, SPAD_WORDS[4], SPAD_WORDS[5], SPAD_WORDS[6]);
         GFX_AddPrim((u8)SELF(PartyMember)->draw_layer, sizeof(POLY_G4));
     }
 }

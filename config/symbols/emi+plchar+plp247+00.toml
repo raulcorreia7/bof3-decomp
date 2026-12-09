@@ -1,6 +1,6 @@
 ["emi/plchar/plp247/00"]
 Actor_EndRoute = { addr = 0x801B2D54, type = "func", source = "a handler another image defines; its table here lists it" }
-g_PlCharModuleId = { addr = 0x801CE400, source = "the overlay prologue word every overlay starts with, as the menu and commu images" }
+g_PlCharModuleId = { addr = 0x801CE400, type = "u32", size = 0x4, source = "the overlay prologue word every overlay starts with, as the menu and commu images" }
 PlChar_UpdateGarrRouteMode = { addr = 0x801CE404, type = "func", source = "Runs the step table, selected by header.step, of the mode that moves Garr along its route: the turn toward the route facing, then the route script." }
 PlChar_StartTurnGarr = { addr = 0x801CE448, type = "func", source = "Starts the character turn: picks the farther of this image's two turn facings from direction, stores it in byte 0x03 and its Actor_GetTurnStep sign in param.turn_step, sets timer to 2 and advances header.step. It is the step-table copy of Garr, route 0 of this image's party row (the task's byte 0x2C selects the route)." }
 PlChar_RunStepScriptGarr = { addr = 0x801CE514, type = "func", source = "Runs one step of the character route script with this image's turn facings: selects the turn script of direction, or counts the step timer down and runs the next script. It is the step-table copy of Garr, route 0 of this image's party row (the task's byte 0x2C selects the route)." }
@@ -26,10 +26,10 @@ PlChar_SpawnActor = { addr = 0x801CF85C, type = "func", source = "Claims a free 
 PlChar_CheckFacingCell = { addr = 0x801CF940, type = "func", source = "Returns 1 when the cell two facing steps ahead of the character holds a record (Actor_FindInRange) or has map cell code 0xF2, also testing the next cell when the x or y fraction is nonzero." }
 PlChar_UpdateCharacterRouteMode = { addr = 0x801CFA74, type = "func", source = "indexed by the actor unk_2C over: PlChar_UpdateGarrRouteMode, PlChar_UpdateReiRouteMode, PlChar_UpdateRyuAdultRouteMode" }
 PlChar_UpdateCharacterMode = { addr = 0x801CFAB8, type = "func", source = "indexed by the actor unk_2C over: PlChar_UpdateGarrFieldTaskMode, func_801CEE08, PlChar_RunWalkInteractMode" }
-g_PlCharGarrRouteStepHandlers = { addr = 0x801CFAFC, source = "table PlChar_UpdateGarrRouteMode dispatches by its mode, step or sub-step index" }
-g_PlCharGarrFieldTaskStepHandlers = { addr = 0x801CFB08, source = "table PlChar_UpdateGarrFieldTaskMode dispatches by its mode, step or sub-step index" }
-g_PlCharReiRouteStepHandlers = { addr = 0x801CFB10, source = "table PlChar_UpdateReiRouteMode dispatches by its mode, step or sub-step index" }
-g_PlCharRyuAdultRouteStepHandlers = { addr = 0x801CFB1C, source = "table PlChar_UpdateRyuAdultRouteMode dispatches by its mode, step or sub-step index" }
-g_PlCharWalkInteractStepHandlers = { addr = 0x801CFB28, source = "table PlChar_RunWalkInteractMode dispatches by its mode, step or sub-step index" }
-g_PlCharRouteModeHandlers = { addr = 0x801CFB34, source = "table of PlChar_UpdateCharacterRouteMode" }
-g_PlCharCharacterModeHandlers = { addr = 0x801CFB40, source = "table of PlChar_UpdateCharacterMode" }
+g_PlCharGarrRouteStepHandlers = { addr = 0x801CFAFC, type = "Callback", size = 0xC, source = "table PlChar_UpdateGarrRouteMode dispatches by its mode, step or sub-step index" }
+g_PlCharGarrFieldTaskStepHandlers = { addr = 0x801CFB08, type = "Callback", size = 0x8, source = "table PlChar_UpdateGarrFieldTaskMode dispatches by its mode, step or sub-step index" }
+g_PlCharReiRouteStepHandlers = { addr = 0x801CFB10, type = "Callback", size = 0xC, source = "table PlChar_UpdateReiRouteMode dispatches by its mode, step or sub-step index" }
+g_PlCharRyuAdultRouteStepHandlers = { addr = 0x801CFB1C, type = "Callback", size = 0xC, source = "table PlChar_UpdateRyuAdultRouteMode dispatches by its mode, step or sub-step index" }
+g_PlCharWalkInteractStepHandlers = { addr = 0x801CFB28, type = "Callback", size = 0xC, source = "table PlChar_RunWalkInteractMode dispatches by its mode, step or sub-step index" }
+g_PlCharRouteModeHandlers = { addr = 0x801CFB34, type = "Callback", size = 0xC, source = "table of PlChar_UpdateCharacterRouteMode" }
+g_PlCharCharacterModeHandlers = { addr = 0x801CFB40, type = "Callback", size = 0xC, source = "table of PlChar_UpdateCharacterMode" }

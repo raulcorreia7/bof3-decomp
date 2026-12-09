@@ -49,11 +49,11 @@ MATCH static void BMagic_BoneDanceStart(void) {
 
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 2));
-    work   = SELF(PartyMember);
-    g_Self = D_801EC2E0->target.party;
+    work = SELF(PartyMember);
+    SELF_SET(D_801EC2E0->target.party);
     Script_Select(3U);
-    g_Self = work;
-    slot   = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_BONE_DANCE) & BYTE_MASK;
+    SELF_SET(work);
+    slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_BONE_DANCE) & BYTE_MASK;
     g_BattleEffects[slot].header.mode  = BMAGIC_BONE_DANCE_EFFECT_SHAKE;
     g_BattleEffects[slot].header.step  = 0;
     g_BattleEffects[slot].target.party = SELF(PartyMember);
@@ -65,10 +65,10 @@ MATCH static void BMagic_BoneDanceStart(void) {
 MATCH static void BMagic_BoneDanceWaitShake(void) {
     PartyMember* work;
 
-    work   = SELF(PartyMember);
-    g_Self = D_801EC2E0->target.party;
+    work = SELF(PartyMember);
+    SELF_SET(D_801EC2E0->target.party);
     Script_AnimStepOnce();
-    g_Self                   = work;
+    SELF_SET(work);
     work->arg.count          = 0;
     SELF(PartyMember)->timer = 0;
 }
@@ -116,7 +116,7 @@ MATCH void BMagic_BoneDanceEnd(void) {
 
     battle_flags = &g_BattleState;
     *battle_flags |= 4;
-    Battle_MarkDamaged(*(battle_flags = &g_Battle.target_selector));
+    Battle_MarkDamaged(g_Battle.target_selector);
     Effect_Reset();
 }
 

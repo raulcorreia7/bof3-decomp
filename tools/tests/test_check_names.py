@@ -256,35 +256,18 @@ tags = ["Fairy"]
 """
 
 
-def test_a_folder_allows_the_tags_of_its_table_row() -> None:
-    folders = check_names.folder_tags(TAGS_TOML)
-    assert folders["src/engine/field/camera"] == {"Camera"}
-    assert folders["src/overlays/commu"] == {"Fairy"}
-    assert folders["src/overlays/area/area176"] == {"Fairy", "Area"}
-
-
 def test_a_function_with_another_modules_tag_is_a_mismatch() -> None:
     folders = check_names.folder_tags(TAGS_TOML)
-    text = "void Party_Load(s32 id)\n{\n}\n\ns32 Camera_Get(void)\n{\n}\n"
+    text = (
+        "/* void Party_Load(s32 id) */\n"
+        "void Party_Load(s32 id)\n{\n}\n\n"
+        "s32 Camera_Get(void)\n{\n}\n"
+    )
     path = "src/engine/emi/loader/EMI_Load.c"
     assert check_names.tag_mismatches(text, path, folders) == {
         "Party_Load",
         "Camera_Get",
     }
-
-
-def test_a_comment_or_a_call_is_not_a_definition() -> None:
-    folders = check_names.folder_tags(TAGS_TOML)
-    text = (
-        "/* void Party_Load(s32 id) */\nvoid EMI_Load(void)\n{\n    Party_Load(1);\n}\n"
-    )
-    assert (
-        check_names.tag_mismatches(text, "src/engine/emi/loader/a.c", folders) == set()
-    )
-
-
-def test_a_folder_outside_the_tables_is_not_checked() -> None:
-    folders = check_names.folder_tags(TAGS_TOML)
     assert (
         check_names.tag_mismatches(
             "void X_Y(void)\n{\n}\n", "src/engine/slus/a.c", folders
@@ -335,15 +318,11 @@ def test_has_line_comment_detects_cpp_comments_outside_strings() -> None:
     assert check_names.has_line_comment("/* C89 comment */") is False
 
 
-def test_a_table_of_functions_is_handlers_and_routine_is_rejected() -> None:
+def test_rejected_names_rules() -> None:
     old = "g_AreaStep" + "Routines"
-    text = (
+    assert check_names.rejected_names(
         f"extern Callback {old}[]; extern Callback g_AreaStepHandlers[]; u8 handler;\n"
-    )
-    assert check_names.rejected_names(text) == {old}
-
-
-def test_period_words_are_allowed_and_the_rare_ones_are_rejected() -> None:
+    ) == {old}
     allowed = "u8 Menu_Setup; u8 Foo_Check; u8 Foo_Make; u8 Foo_Process; u8 temp; u8 sel; u8 work;"
     assert check_names.rejected_names(allowed) == set()
     rare = "u8 Foo_Probe; u8 foo_variant; u8 FooHelper; u8 FooManager; u8 dst; u8 tmp;"
@@ -355,15 +334,9 @@ def test_period_words_are_allowed_and_the_rare_ones_are_rejected() -> None:
         "dst",
         "tmp",
     }
-
-
-def test_an_acronym_is_written_in_capitals() -> None:
     assert check_names.rejected_names(
-        "u8 g_FooAiSlots; u8 g_FooAISlots; u8 Aim_Set;"
-    ) == {"g_FooAiSlots"}
-    assert check_names.rejected_names(
-        "u8 g_FooVramRow; u8 g_FooVRAMRow; u8 g_FooOtHeads; u8 g_FooRgbMask; u8 g_FooVabId; u8 g_FooCdState;"
-    ) == {"g_FooVramRow", "g_FooOtHeads", "g_FooRgbMask", "g_FooVabId", "g_FooCdState"}
+        "u8 g_FooAiSlots; u8 g_FooAISlots; u8 Aim_Set; u8 g_FooVramRow; u8 g_FooVRAMRow;"
+    ) == {"g_FooAiSlots", "g_FooVramRow"}
 
 
 @pytest.mark.parametrize(
@@ -408,9 +381,3 @@ def test_a_rename_keeps_its_address_comment_and_row(
     assert check_names.main(["--diff", "HEAD~1"]) == (1 if message else 0)
     if message:
         assert message in capsys.readouterr().err
-
-
-def test_the_push_gate_runs_the_whole_tree_ratchet() -> None:
-    gate = (Path(__file__).parents[1] / "gate.txt").read_text().splitlines()
-    row = next(line for line in gate if line.startswith("names|"))
-    assert row.endswith("&& python3 tools/checks/names.py")

@@ -63,7 +63,7 @@ MATCH static void Boss_FlashDissolveTint(void) {
         b1    = g_BossDissolveColors[index].g >> 3;
         b2    = g_BossDissolveColors[index].b >> 3;
         color = (b0 << 10) + (b1 << 5);
-        func_801D9DBC(0, 0, 11, b2 | color, 1);
+        Battle_DrawTile(0, 0, 11, b2 | color, 1);
         SELF(PartyMember)->timer >>= 1;
     } else {
         SELF(PartyMember)->arg.count -= 1;

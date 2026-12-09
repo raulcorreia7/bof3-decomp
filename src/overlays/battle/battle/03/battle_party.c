@@ -68,7 +68,7 @@ MATCH static u8 Battle_StepActorAnim(void) {
  * otherwise delegates to the second EXE-side readiness helper.
  */
 /* func_801DEE4C */
-MATCH static u8 Battle_IsPartyMemberBlocked(void) {
+MATCH u8 Battle_IsPartyMemberBlocked(void) {
     volatile PartyMember* battle_work = g_Game.current;
 
     if (HAS_STATUS(*battle_work, STATUS_PARALYZED)) {
@@ -508,7 +508,7 @@ MATCH void Battle_PartyDamageStart(void) {
     g_Battle.pending_status                                             = 0;
     slot                                                                = SELF(PartyMember)->slot;
     self                                                                = g_GameState;
-    g_Battle.actor_self                                                 = g_Self;
+    g_Battle.actor_self                                                 = SELF(PartyMember);
     g_Battle.target_record                                              = &self->u.turn;
     g_Battle.target                                                     = slot;
     /* Plain pointer stores, not field stores: retail keeps each one ahead
@@ -591,11 +591,11 @@ MATCH void Battle_PartyDamageStart(void) {
         action_type = g_BattleActionType_nv;
         if (action_type == BATTLE_ACTION_ATTACK) {
             Battle_PlayActionSound();
-            func_800AB910();
+            Battle_StartHitEffect();
         }
         if (g_BattleActionType_nv == BATTLE_ACTION_ABILITY && (D_801CA71C[g_Battle.action_id].mask & 0x800)) {
             Battle_PlayActionSound();
-            func_800AB910();
+            Battle_StartHitEffect();
         }
         flags = &g_Battle.flags;
         *flags &= ~0x80;

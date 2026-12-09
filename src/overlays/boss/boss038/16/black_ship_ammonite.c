@@ -5,7 +5,7 @@
 /* func_800C1804 */
 #include "overlays/boss/shared/Boss_RunMode.inc.c"
 
-static void Boss_RunAmmoniteScript(u8 index);
+static void Boss_RunAmmoniteScript(s32 index);
 static void Boss_RunSample6Script(s32 mode);
 static void Boss_ChooseAmmoniteEnding(void);
 static void Boss_EndAmmoniteBattle(void);
@@ -29,8 +29,8 @@ MATCH static void Boss_InitAmmoniteScript(void) {
 }
 
 /* func_800C18EC */
-MATCH static void Boss_RunAmmoniteScript(u8 index) {
-    g_BossAmmoniteScriptHandlers[index]();
+MATCH static void Boss_RunAmmoniteScript(s32 index) {
+    g_BossAmmoniteScriptHandlers[(u8)index]();
 }
 
 /* func_800C1924 */

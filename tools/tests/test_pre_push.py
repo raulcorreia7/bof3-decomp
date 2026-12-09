@@ -85,6 +85,7 @@ def env(tmp_path: Path) -> dict[str, str]:
         "RUFF": "true",
         "PYRIGHT": "true",
         "DPRINT": "true",
+        "SHELLCHECK": "true",
     }
 
 

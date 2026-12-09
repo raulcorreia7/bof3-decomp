@@ -63,8 +63,8 @@ MATCH static void Area_PillarDraw(s32 steps) {
     /* FAKE: retail keeps the scratchpad vector base in s7; a plain pointer or direct members move every saved register. */
     FAKE_REG(SVECTOR*, corners, "s7");
     s16* out;
-    long p;
-    long flag;
+    s32  p;
+    s32  flag;
     s32  height;
     s32  i;
     s32  order;
@@ -85,13 +85,13 @@ MATCH static void Area_PillarDraw(s32 steps) {
     out     = g_ScratchPad.screen;
     order   = 0;
 loop:
-    prim = g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
     SetShadeTex(prim, 0);
     corners->vx               = x;
     g_ScratchPadVectors[0].vz = height - step - (order << 3);
     g_ScratchPadVectors[0].vy = y;
-    RotTransPers(corners, (long*)g_ScratchPad.screen, &p, &flag);
+    RotTransPers(corners, (s32*)g_ScratchPad.screen, &p, &flag);
     spread   = step / 16 + 4 + ((i < 4) ? order / 2 : steps * 2);
     shade    = (7 - i) * 8 + 7;
     shade    = ((shade - phase) << 17) / (8 - steps);
@@ -109,17 +109,17 @@ loop:
 }
 
 MATCH s32 func_801F3194(void) {
-    s32  vx;
-    s32  vy;
-    s16  vz;
-    long depth;
-    long flag;
+    s32 vx;
+    s32 vy;
+    s16 vz;
+    s32 depth;
+    s32 flag;
 
     vx = (COORD_INT(SELF(Actor)->pos.x) - 0x80) << 7;
     vy = (COORD_INT(SELF(Actor)->pos.y) - 0x80) << 7;
     vz = -(COORD_INT(SELF(Actor)->pos.z) / 2);
     setVector(&g_ScratchPadVectors[0], vx, vy, vz);
-    RotTransPers(g_ScratchPadVectors, (long*)g_ScratchPad.screen, &depth, &flag);
+    RotTransPers(g_ScratchPadVectors, (s32*)g_ScratchPad.screen, &depth, &flag);
     if ((u16)(g_ScratchPad.screen[0] + 0x14) >= 0x169 || (u16)(g_ScratchPad.screen[1] + 0x14) >= 0x169) {
         return 0;
     }
@@ -237,8 +237,8 @@ MATCH static void Area_LeaningPillarDraw(s32 steps) {
     /* FAKE: retail keeps the scratchpad vector base in s7; a plain pointer or direct members move every saved register. */
     FAKE_REG(SVECTOR*, corners, "s7");
     s16* out;
-    long depth;
-    long flag;
+    s32  depth;
+    s32  flag;
     s32  height;
     s32  i;
     s32  order;
@@ -260,14 +260,14 @@ MATCH static void Area_LeaningPillarDraw(s32 steps) {
     out     = g_ScratchPad.screen;
     order   = 0;
 loop:
-    prim = g_GfxPrimCursor;
+    prim = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
     SetShadeTex(prim, 0);
     rise                      = step + (order << 3);
     corners->vx               = x + rise * SELF(Actor)->vel.x;
     g_ScratchPadVectors[0].vy = y + rise * SELF(Actor)->vel.y;
     g_ScratchPadVectors[0].vz = height;
-    RotTransPers(corners, (long*)g_ScratchPad.screen, &depth, &flag);
+    RotTransPers(corners, (s32*)g_ScratchPad.screen, &depth, &flag);
     spread   = step / 16 + 4 + ((i < 4) ? order / 2 : steps * 2);
     shade    = (7 - i) * 8 + 7;
     shade    = ((shade - phase) << 17) / (8 - steps);

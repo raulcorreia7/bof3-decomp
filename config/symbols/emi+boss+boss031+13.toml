@@ -1,6 +1,6 @@
 ["emi/boss/boss031/13"]
 Battle_ShowActorEntry = { addr = 0x800AC844, type = "func", alias = true, source = "Clears the hidden flag of the actor entry entry_id, which draws the battler again." }
-g_EmiOverlayHeader = { addr = 0x800C1800, source = "the overlay prologue word every overlay starts with, as the menu and commu images" }
+g_EmiOverlayHeader = { addr = 0x800C1800, type = "OverlayHeader", size = 0x4, source = "the overlay prologue word every overlay starts with, as the menu and commu images" }
 Boss_RunMode = { addr = 0x800C1804, type = "func", source = "body runs the table the task mode byte selects" }
 Boss_InitEnemyScript = { addr = 0x800C1848, type = "func", source = "body points the enemy at its script, mode handler and steps (Boss_StartEnemyScript)" }
 Boss_RunStep = { addr = 0x800C18A0, type = "func", source = "body runs the table the task step byte selects" }
@@ -13,10 +13,10 @@ Boss_InstallBattleHooks = { addr = 0x800C19C8, type = "func", source = "Installs
 Boss_RunBattleEvent = { addr = 0x800C1A00, type = "func", source = "Handles the boss battle events of boss031: ignores every event mode and returns 0." }
 Boss_ChooseBattleEnding = { addr = 0x800C1A08, type = "func", source = "Chooses how the boss battle of boss031 ends (g_BattleChooseEndingHook). On victory sets g_ScenarioState.step_05 to 0x14 and runs Battle_EndVictory; otherwise clears bit 0x40 of g_BattleOptions and runs Battle_EndDefeat." }
 Boss_EndBattle = { addr = 0x800C1A6C, type = "func", source = "Ends the boss battle of boss031: the battle-end hook (g_BattleEndHook) of this set, which runs Battle_ShowActorEntry(0) and func_800AC754(0)." }
-g_BossEnemyScript = { addr = 0x800C1AB8, source = "enemy script passed to Boss_StartEnemyScript" }
-g_BossEnemyActions = { addr = 0x800C1AC4, source = "enemy actions passed to Boss_StartEnemyScript" }
-g_BossModeHandlers = { addr = 0x800C1ACC, source = "table of Boss_RunMode" }
-g_BossStepHandlers = { addr = 0x800C1AFC, source = "table of Boss_RunStep" }
-g_BossEnemyScriptModeHandlers = { addr = 0x800C1B14, source = "table of Boss_EnemyScriptMode" }
+g_BossEnemyScript = { addr = 0x800C1AB8, type = "u8", size = 0xC, source = "enemy script passed to Boss_StartEnemyScript" }
+g_BossEnemyActions = { addr = 0x800C1AC4, size = 0x8, source = "enemy actions passed to Boss_StartEnemyScript" }
+g_BossModeHandlers = { addr = 0x800C1ACC, type = "Callback", size = 0x30, source = "table of Boss_RunMode" }
+g_BossStepHandlers = { addr = 0x800C1AFC, type = "Callback", size = 0x18, source = "table of Boss_RunStep" }
+g_BossEnemyScriptModeHandlers = { addr = 0x800C1B14, type = "Callback", size = 0xC, source = "table of Boss_EnemyScriptMode" }
 Battle_EndVictory = { addr = 0x801DDED8, type = "func", alias = true, source = "Ends the battle in victory: sets the battle phase to the result mode at step 1, which plays the victory sequence, poses the party and opens the result panel. Boss battles call it from their ending hook when the result is a victory." }
 Battle_EndDefeat = { addr = 0x801DDF00, type = "func", alias = true, source = "Ends the battle in defeat: sets the battle phase to the result mode at step 2, which plays the defeat sequence and shows the defeat message. Boss battles call it from their ending hook when the result is not a victory." }

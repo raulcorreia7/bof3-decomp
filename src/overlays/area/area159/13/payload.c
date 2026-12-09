@@ -28,9 +28,10 @@ u8  g_AreaActorIndexScript1[16] = {0xC6, 0x80, 0x80, 0x80, 0x83, 0xA1, 0x02, 0x8
 u8* g_AreaScripts14[1]          = {g_AreaScripts14Entry0};
 /* D_801F2C9C */
 u8* g_AreaActorIndices[2]       = {g_AreaActorIndexScript0, g_AreaActorIndexScript1};
-AreaLoad D_801F2CA4             = {g_AreaSetupStream,
+/* g_AreaLoad */
+AreaLoad g_AreaLoad             = {g_AreaSetupStream,
                                    NULL,
-                                   (u8*)&D_801F2CA4,
+                                   (u8*)&g_AreaLoad,
                                    NULL,
                                    (u8*)g_AreaScripts,
                                    g_AreaScripts14,

@@ -1,5 +1,7 @@
 #include "area067_14.h"
 
+void func_80117004(void);
+
 u8 D_801F4644[8] = {32, 32, 50, 30, 48, 44, 20, 0};
 
 u8 D_801F464C[8] = {28, 28, 48, 28, 48, 44, 20, 0};
@@ -250,9 +252,12 @@ u8 g_AreaCameraScript0[92] = {95, 95,  95,  31,  31,  31,  30,  160, 1,  95,  95
 
 u8* g_AreaCameraScripts[1] = {g_AreaCameraScript0};
 
-u8 D_801F5240[24] = {32, 0, 0, 0, 4, 112, 17, 128, 30, 0, 0, 0, 4, 117, 17, 128, 15, 0, 0, 0, 180, 121, 17, 128};
-
-u8 D_801F5258[8] = {72, 0, 3, 128, 12, 124, 17, 128};
+AreaDefRow D_801F5240[4] = {
+    {{32, 0, 0, 0},   (PanelPiece*)func_80117004               },
+    {{30, 0, 0, 0},   (PanelPiece*)((u8*)func_80117004 + 0x500)},
+    {{15, 0, 0, 0},   (PanelPiece*)((u8*)func_80117004 + 0x9B0)},
+    {{72, 0, 3, 128}, (PanelPiece*)((u8*)func_80117004 + 0xC08)},
+};
 
 Callback g_AreaAreaScripts[19] = {func_801F3EC4,
                                   Area_Actor0StepRight,

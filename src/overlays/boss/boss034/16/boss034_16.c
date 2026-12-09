@@ -273,7 +273,7 @@ MATCH static void Boss_DrawSpinningSprite(s32 angle) {
     SVECTOR   vec;
     VECTOR    out;
     MATRIX    matrix;
-    long      flag;
+    s32       flag;
     POLY_FT4* poly;
     s32       lift;
 

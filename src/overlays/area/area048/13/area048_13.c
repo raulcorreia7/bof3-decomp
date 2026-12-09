@@ -218,8 +218,8 @@ MATCH static void Area_DoorPairDrawLeaf(u16 angle, s32 pos, s32 variant) {
     SVECTOR   trans;
     SVECTOR   rot;
     MATRIX    matrix;
-    long      flag;
-    long      depth;
+    s32       flag;
+    s32       depth;
     POLY_FT4* prim;
     u32       word;
     s32       i;
@@ -244,8 +244,8 @@ MATCH static void Area_DoorPairDrawLeaf(u16 angle, s32 pos, s32 variant) {
                 g_ScratchPadVectors[j].vz = -(D_801F4D94[i][j][2] * 320);
             }
             RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                          &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2,
-                          (long*)&prim->x3, &depth, &flag);
+                          &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
+                          &depth, &flag);
             word = D_801F4DF4[i][variant & 1];
             if ((word & 0xF80000) == 0) {
                 word |= (((angle >> 5) & 0x38) + 0x50) << 16;
@@ -353,8 +353,8 @@ MATCH static void Area_LightColumnDrawGlow(s32 mode) {
     POLY_G3* prim;
     s16*     screen;
     s16*     screen_loop;
-    long     p;
-    long     flag;
+    s32      p;
+    s32      flag;
     s32      depth;
     s32      cell_x;
     s32      cell_y;
@@ -368,7 +368,7 @@ MATCH static void Area_LightColumnDrawGlow(s32 mode) {
     g_ScratchPadVectors[0].vz = -(D_801F4E80[mode] << 3);
     cell_x                    = D_801F4E78[mode] << 16;
     cell_y                    = D_801F4E7C[mode] << 16;
-    depth                     = RotTransPers(g_ScratchPadVectors, (long*)g_ScratchPad.screen, &p, &flag);
+    depth                     = RotTransPers(g_ScratchPadVectors, (s32*)g_ScratchPad.screen, &p, &flag);
     if (((u32)((u16)g_ScratchPad.screen[0] + 0x3C) & HALF_MASK) >= 0x1B9) {
         return;
     }

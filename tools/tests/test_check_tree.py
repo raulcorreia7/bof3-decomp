@@ -126,6 +126,42 @@ CASES = [
         {"src/overlays/test/arc/00/a.c": "u8 *p = ((u8 *)g_Self);\n"},
         "task read by offset",
     ),
+    (
+        "extern in c file",
+        {},
+        {"src/overlays/test/arc/00/a.c": "extern int g;\n"},
+        "more extern lines in .c files",
+    ),
+    (
+        "relative splat row",
+        {},
+        {
+            "config/emi/test/arc/01/splat.yaml": "segments:\n  - type: code\n    start: 0\n    subsegments:\n      - [0x0, c, ../sound/SND_Init]\n"
+        },
+        "relative splat rows",
+    ),
+    (
+        "redefine SELF_BYTES",
+        {"include/psx/mem.h": "#define A 1\n"},
+        {"include/psx/mem.h": "#define A 1\n#define SELF_BYTES ((u8*)g_Self)\n"},
+        "task read by offset",
+    ),
+    (
+        "redefine FIELD",
+        {"include/psx/mem.h": "#define A 1\n"},
+        {
+            "include/psx/mem.h": "#define A 1\n#define FIELD(type, base, off) (*(type*)((u8*)(base) + (u32)(off)))\n"
+        },
+        "removed offset macro",
+    ),
+    (
+        "redefine FIELD_PTR",
+        {"include/psx/mem.h": "#define A 1\n"},
+        {
+            "include/psx/mem.h": "#define A 1\n#define FIELD_PTR(type, base, off) ((type*)((u8*)(base) + (u32)(off)))\n"
+        },
+        "removed offset macro",
+    ),
 ]
 
 
@@ -143,45 +179,23 @@ def test_source_rules_on_added_lines(
     assert message in output, output
 
 
-ROW_LAYOUT = (
-    "segments:\n  - type: code\n    start: 0\n    subsegments:\n      - [0x0, c, {}]\n"
-)
-
-
-def test_a_relative_splat_row_fails(tmp_path: Path) -> None:
-    layout = {
-        "config/emi/test/arc/01/splat.yaml": ROW_LAYOUT.format("../sound/SND_Init")
-    }
-    result = run_tree(tmp_path, {}, layout)
-    output = result.stdout + result.stderr
-    assert result.returncode == 1 and "relative splat rows" in output, output
-
-
-def test_a_splat_row_named_from_src_passes(tmp_path: Path) -> None:
-    layout = {
-        "config/emi/test/arc/01/splat.yaml": ROW_LAYOUT.format("engine/sound/SND_Init")
-    }
-    result = run_tree(tmp_path, {}, layout)
-    assert result.returncode == 0, result.stdout + result.stderr
-
-
-def test_an_asm_statement_and_the_match_header_pass(tmp_path: Path) -> None:
+def test_allowed_source_patterns_pass(tmp_path: Path) -> None:
     files = {
+        "config/emi/test/arc/01/splat.yaml": (
+            "segments:\n  - type: code\n    start: 0\n"
+            "    subsegments:\n      - [0x0, c, engine/sound/SND_Init]\n"
+        ),
         "src/a/a.h": 'asm(".globl a\n");\n',
         "include/match/match.h": 'extern u8 x_byte __asm__("x");\n',
+        "src/overlays/test/arc/00/a.c": (
+            "MATCH void f(void)\n{\n    u32 x = 0x10101010;\n"
+            "    do { do { do { x = 1; } while (0); } while (0); } while (0);\n}\n"
+            "MATCH void g( void )\n{\n}\n"
+            "MATCH void (*h(void))(void)\n{\n}\n"
+            "ASSERT_SIZE(Task, size)\n"
+        ),
     }
     result = run_tree(tmp_path, {}, files)
-    assert result.returncode == 0, result.stdout + result.stderr
-
-
-def test_ansi_definitions_and_macro_lines_pass(tmp_path: Path) -> None:
-    body = (
-        "MATCH void f(void)\n{\n}\n"
-        "MATCH void g( void )\n{\n}\n"
-        "MATCH void (*h(void))(void)\n{\n}\n"
-        "ASSERT_SIZE(Task, size)\nextern s32 x;\n"
-    )
-    result = run_tree(tmp_path, {}, {"src/overlays/test/arc/00/a.c": body})
     assert result.returncode == 0, result.stdout + result.stderr
 
 
@@ -271,45 +285,6 @@ def test_new_task_use_fails(tmp_path: Path) -> None:
     )
 
 
-def test_redefining_self_bytes_fails(tmp_path: Path) -> None:
-    define = "#define SELF_BYTES ((u8*)g_Self)\n"
-    result = run_tree(
-        tmp_path,
-        {"include/psx/mem.h": "#define A 1\n"},
-        {"include/psx/mem.h": "#define A 1\n" + define},
-    )
-    assert (
-        result.returncode == 1
-        and "task read by offset" in result.stdout + result.stderr
-    )
-
-
-def test_redefining_field_fails(tmp_path: Path) -> None:
-    define = "#define FIELD(type, base, off) (*(type*)((u8*)(base) + (u32)(off)))\n"
-    result = run_tree(
-        tmp_path,
-        {"include/psx/mem.h": "#define A 1\n"},
-        {"include/psx/mem.h": "#define A 1\n" + define},
-    )
-    assert (
-        result.returncode == 1
-        and "removed offset macro" in result.stdout + result.stderr
-    )
-
-
-def test_redefining_field_ptr_fails(tmp_path: Path) -> None:
-    define = "#define FIELD_PTR(type, base, off) ((type*)((u8*)(base) + (u32)(off)))\n"
-    result = run_tree(
-        tmp_path,
-        {"include/psx/mem.h": "#define A 1\n"},
-        {"include/psx/mem.h": "#define A 1\n" + define},
-    )
-    assert (
-        result.returncode == 1
-        and "removed offset macro" in result.stdout + result.stderr
-    )
-
-
 def test_a_use_renamed_by_a_commit_line_passes(tmp_path: Path) -> None:
     old = (
         "void f(void) {\n    g_Actor->slot = GFX_PaletteAllocFade(TASK_BYTES, 1U);\n}\n"
@@ -319,18 +294,5 @@ def test_a_use_renamed_by_a_commit_line_passes(tmp_path: Path) -> None:
         {"src/overlays/test/arc/00/a.c": old},
         {"src/overlays/test/arc/00/a.c": old.replace("TASK_BYTES", "SELF_BYTES")},
         message="rename\n\nRenamed: TASK_BYTES -> SELF_BYTES",
-    )
-    assert result.returncode == 0, result.stdout + result.stderr
-
-
-def test_a_bare_block_three_deep_passes(tmp_path: Path) -> None:
-    body = "MATCH void f(void) {\n    do { do { do { x = 1; } while (0); } while (0); } while (0);\n}\n"
-    result = run_tree(tmp_path, {}, {"src/overlays/test/arc/00/a.c": body})
-    assert result.returncode == 0, result.stdout + result.stderr
-
-
-def test_wide_literal_that_is_not_an_address_passes(tmp_path: Path) -> None:
-    result = run_tree(
-        tmp_path, {}, {"src/overlays/test/arc/00/a.c": "u32 x = 0x10101010;\n"}
     )
     assert result.returncode == 0, result.stdout + result.stderr

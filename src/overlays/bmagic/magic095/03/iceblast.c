@@ -135,8 +135,8 @@ MATCH void BMagic_IceblastEnd(void) {
 /* func_801EF1FC */
 MATCH static void BMagic_IceblastDrawSpires(void) {
     LINE_G4* prim;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     s32      row;
     s32      i;
     s32      x;
@@ -190,8 +190,8 @@ MATCH static void BMagic_IceblastDrawSpires(void) {
             SetLineG4(prim);
             PSX_SET_SEMI_TRANSPARENT(prim);
             RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                          &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2,
-                          (long*)&prim->x3, &depth, &flag);
+                          &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
+                          &depth, &flag);
             fade = SELF(PartyMember)->arg.count - row * 7;
             if (fade > 0) {
                 g_ScratchPad.cells.words[2] = fade * 6;
@@ -223,8 +223,8 @@ MATCH static void BMagic_IceblastDrawSpires(void) {
 /* func_801EF804 */
 MATCH static void BMagic_IceblastDrawSpiresInner(void) {
     POLY_G4* prim;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     s32      row;
     s32      i;
     s32      x;
@@ -278,8 +278,8 @@ MATCH static void BMagic_IceblastDrawSpiresInner(void) {
             SetPolyG4(prim);
             PSX_SET_SEMI_TRANSPARENT(prim);
             RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                          &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2,
-                          (long*)&prim->x3, &depth, &flag);
+                          &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
+                          &depth, &flag);
             fade = SELF(PartyMember)->arg.count - row * 8;
             if (fade > 0) {
                 g_ScratchPad.cells.words[2] = fade;
@@ -311,8 +311,8 @@ MATCH static void BMagic_IceblastDrawSpiresInner(void) {
 /* func_801EFDDC */
 MATCH static void BMagic_IceblastDrawDisc(void) {
     POLY_G3* prim;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     s32      i;
 
     g_ScratchPad.cells.words[0] = 0x1C0;
@@ -335,8 +335,8 @@ MATCH static void BMagic_IceblastDrawDisc(void) {
         setRGB0(prim, g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2]);
         setRGB1(prim, 1, 1, 1);
         setRGB2(prim, 1, 1, 1);
-        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
-                      (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (s32*)&prim->x0,
+                      (s32*)&prim->x1, (s32*)&prim->x2, &depth, &flag);
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_G3));
     }
 }
@@ -378,8 +378,8 @@ MATCH static void BMagic_IceblastIceShardRun(void) {
 MATCH static void BMagic_IceblastIceShardDraw(void) {
     POLY_F3* prim;
     SVECTOR  center;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     s32      i;
     s32      row;
     s32      x;
@@ -439,8 +439,8 @@ MATCH static void BMagic_IceblastIceShardDraw(void) {
             }
         }
         setRGB0(prim, 0x40, 0x40, RANDOM_MASK(0x7F) + 0x40);
-        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
-                      (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (s32*)&prim->x0,
+                      (s32*)&prim->x1, (s32*)&prim->x2, &depth, &flag);
         Area_CellAddPrim(x, y, 0, sizeof(POLY_F3));
     }
 }

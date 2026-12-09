@@ -14,7 +14,10 @@ import argparse
 import bisect
 import json
 import re
+import shutil
+import subprocess
 import sys
+import tempfile
 import tomllib
 from pathlib import Path
 
@@ -25,6 +28,7 @@ if _TOOLS not in sys.path:
 from bof3.core.io import repo_layout, write_atomic
 from bof3.link.symbols import imported_map, load
 from bof3.resolve.layout import read_splat, source_stem
+from bof3.resolve.module_id import extract_module_id
 from bof3.resolve.registry import load_target_manifests
 from build.emit_images import (
     CODE_TYPES,
@@ -59,37 +63,44 @@ _GROWN_GLOBAL_SPECS: dict[str, tuple[str, int, str]] = {
     "g_ScrollActor": ("ScrollActor", 0x80, "exe/slus_004_22"),
     "g_SpawnedActors": ("SpawnedActor[20]", 20 * 0x74, "exe/slus_004_22"),
     "g_GfxOTHeads": ("OT_TYPE*[8]", 0x20, "exe/slus_004_22"),
+    "g_GfxLayerLinks": ("OT_TYPE[2][GFX_LAYER_COUNT]", 64, "exe/slus_004_22"),
     "g_GfxPrimCursor": ("u8*", 4, "exe/slus_004_22"),
     "g_SceneActorDefs": ("struct AreaActorDef*", 4, "exe/slus_004_22"),
     "g_SysSectorBuffer": ("void*", 4, "exe/slus_004_22"),
     "g_GfxUploadCursor": ("u8*", 4, "exe/slus_004_22"),
     "g_PaletteFades": ("PaletteFade[32]", 32 * 0x0C, "exe/slus_004_22"),
     "g_PaletteAnimations": ("GraphicsPaletteAnimation[8]", 0x80, "exe/slus_004_22"),
-    "g_Game": ("GameState", 0x41C, "exe/slus_004_22"),
+    "g_Game": ("GameState", 0x450, "exe/slus_004_22"),
     "g_Battle": ("BattleState", 0xFC, "exe/slus_004_22"),
     "g_EmiHeaderEntryCount": ("u32*", 4, "exe/slus_004_22"),
     "g_SceneFlags": ("u32*", 4, "exe/slus_004_22"),
     "g_CurrentActor": ("Actor*", 4, "exe/slus_004_22"),
     "g_Actors": ("Actor[34]", 34 * 0x98, "exe/slus_004_22"),
-    "D_80147CFC": ("PanelSortItem[103]", 103 * 0x0C, "exe/slus_004_22"),
+    "D_80147D08": ("PanelSortItem[100]", 100 * 0x0C, "exe/slus_004_22"),
     "g_ScriptActor": ("Actor*", 4, "exe/slus_004_22"),
     "g_ScriptState": ("ScriptState*", 4, "exe/slus_004_22"),
     "g_AreaDrawActors": ("Actor*[30]", 30 * 4, "exe/slus_004_22"),
     "g_AreaGridActors": ("sptr[40]", 40 * 4, "exe/slus_004_22"),
     "g_UIPanelTasks": ("MenuPanelTask[22]", 0x318, "exe/slus_004_22"),
     "g_UIPanelCurrent": ("MenuPanelTask*", 4, "exe/slus_004_22"),
-    "g_UIMessageState": ("MessageState", 0x30, "exe/slus_004_22"),
+    "g_UIMessageState": ("MessageState", 0x38, "exe/slus_004_22"),
     "g_AreaMap": ("AreaMap", 0x0C, "exe/slus_004_22"),
     "g_AreaCellDrawHandlers": ("CellDrawCallback[77]", 77 * 4, "exe/slus_004_22"),
     "g_BundleOpcodes": ("BundleOpcodeCallback[7]", 7 * 4, "exe/slus_004_22"),
     "g_AreaLoads": ("AreaLoad* const[200]", 200 * 4, "exe/slus_004_22"),
+    "g_EncounterZones": ("const EncounterZone* const[200]", 200 * 4, "exe/slus_004_22"),
     "D_80181E40": ("ScriptList[15]", 15 * 8, "exe/slus_004_22"),
     "g_ScenarioHandlers": ("ScenarioHandlers*[20]", 20 * 4, "emi/etc/game/00"),
     "D_801CD4C0": ("Callback*[20]", 20 * 4, "emi/etc/game/00"),
     "D_801CD510": ("Callback*[20]", 20 * 4, "emi/etc/game/00"),
     "g_SceneObjects": ("SceneActorCallback[66]", 66 * 4, "emi/etc/game/00"),
+    "D_801CD8D0": ("ActorBase", 0x74, "emi/etc/game/00"),
     "D_80148A50": ("u8[2 * 4 * SS_SEQ_TABSIZ]", 1376, "exe/slus_004_22"),
     "D_8018E268": ("u8[2 * 4 * SS_SEQ_TABSIZ]", 1376, "exe/slus_004_22"),
+    "D_8018E7CC": ("u8*", 4, "emi/etc/shop/00"),
+    "D_801DA048": ("Actor", 0x78, "emi/etc/shisu/00"),
+    "D_801DA0C0": ("Actor", 0x78, "emi/etc/shisu/00"),
+    "D_801F2948": ("u8*", 4, "emi/etc/commu00/00"),
     "g_BattleActorTurn": ("BattleTurn*", 4, "emi/battle/battle/03"),
     "D_801EB4DC": ("BattleEventSlot*", 4, "emi/battle/battle/03"),
     "g_BattleEffectBattler": ("PartyMember*", 4, "emi/battle/battle/03"),
@@ -101,12 +112,15 @@ _GROWN_GLOBAL_SPECS: dict[str, tuple[str, int, str]] = {
 }
 
 _GROWN_FIXED_ADDRS: dict[str, int] = {
-    "D_80147CFC": 0x80147CFC,
     "D_80148A50": 0x80148A50,
     "D_80181E40": 0x80181E40,
     "D_8018E268": 0x8018E268,
+    "D_8018E7CC": 0x8018E7CC,
+    "D_801DA048": 0x801DA048,
+    "D_801DA0C0": 0x801DA0C0,
     "D_801EB4DC": 0x801EB4DC,
     "D_801EC2E0": 0x801EC2E0,
+    "D_801F2948": 0x801F2948,
 }
 
 _ACTOR_BASE_OFFSETS: dict[int, str] = {
@@ -140,9 +154,13 @@ _ACTOR_BASE_OFFSETS: dict[int, str] = {
     0x3E: "pos.z.part.integer",
     0x40: "scale.x",
     0x44: "scale.y",
+    0x4A: "anim_delay",
+    0x4B: "script_record",
     0x4C: "sprite_section",
     0x50: "script",
     0x54: "range_54.raw",
+    0x58: "script_pc",
+    0x5A: "frame_cells",
     0x5C: "tint.rgb.flags",
     0x5D: "tint.rgb.r",
     0x5E: "tint.rgb.g",
@@ -298,11 +316,6 @@ _GAME_TAIL_OFFSETS: dict[int, str] = {
     0x3D6: "gather.origin_x.part.integer",
     0x3D8: "gather.origin_y.part.fraction",
     0x3DA: "gather.origin_y.part.integer",
-    0x3E7: "height_zone_flags",
-    0x410: "base_x.fixed",
-    0x414: "base_y.fixed",
-    0x418: "base_z.fixed",
-    0x41A: "base_z.part.integer",
 }
 
 _BATTLE_STATE_OFFSETS: dict[int, str] = {
@@ -385,7 +398,8 @@ _MESSAGE_STATE_OFFSETS: dict[int, str] = {
     0x28: "window.cue_counter",
     0x2A: "window.cue_timer",
     0x2E: "panel_placement",
-    0x2F: "pad_2F",
+    0x2F: "choice_row_y[0]",
+    0x37: "pad_37",
 }
 
 _SCRATCH_PAD_OFFSETS: dict[int, str] = {
@@ -393,9 +407,9 @@ _SCRATCH_PAD_OFFSETS: dict[int, str] = {
     0x10: "area_load_record",
     0x14: "vectors[0].vx",
     0x34: "screen[0]",
-    0x38: "emit_extent",
-    0x3A: "emit_mode",
-    0x3C: "unk_3C[0]",
+    0x38: "screen[2]",
+    0x3A: "screen[3]",
+    0x3C: "screen[4]",
     0x40: "rim_screen.xy[0]",
     0x44: "self",
     0x48: "unk_48[0]",
@@ -433,14 +447,19 @@ _GROWN_ELEM_OFFSETS: dict[str, dict[int, str]] = {
             for off, name in _PARTY_MEMBER_OFFSETS.items()
         },
         **_GAME_TAIL_OFFSETS,
+        **{
+            0x3DC + off: f"indicator.{name}"
+            for off, name in _ACTOR_BASE_OFFSETS.items()
+        },
     },
     "g_Battle": _BATTLE_STATE_OFFSETS,
     "g_Actors": {**_ACTOR_BASE_OFFSETS, **_ACTOR_TAIL_OFFSETS},
-    "D_80147CFC": {0x00: "actor", 0x04: "z", 0x06: "tagged_z", 0x08: "work"},
+    "D_80147D08": {0x00: "primitive", 0x04: "z", 0x06: "tagged_z", 0x08: "work"},
     "g_UIPanelTasks": _PANEL_TASK_OFFSETS,
     "g_UIMessageState": _MESSAGE_STATE_OFFSETS,
     "g_AreaMap": _AREA_MAP_OFFSETS,
     "D_80181E40": {0x00: "list", 0x04: "count"},
+    "D_801CD8D0": _ACTOR_BASE_OFFSETS,
 }
 
 _ARRAY_DIM_RE = re.compile(r"\[([^\]]+)\]")
@@ -586,15 +605,10 @@ def _resolve_grown_addr(addr: int) -> tuple[str, str, int | None] | None:
                 f"((u8*)&g_ScratchPad.vectors[{v_idx}])[{v_sub}]",
                 None,
             )
-        if 0x34 <= sub < 0x38:
+        if 0x34 <= sub < 0x40:
             if (sub - 0x34) % 2 == 0:
                 return "g_ScratchPad", f"g_ScratchPad.screen[{(sub - 0x34) // 2}]", None
-        if sub == 0x38:
-            return "g_ScratchPad", "g_ScratchPad.emit_extent", None
-        if sub == 0x3A:
-            return "g_ScratchPad", "g_ScratchPad.emit_mode", None
-        if 0x3C <= sub < 0x40:
-            return "g_ScratchPad", f"g_ScratchPad.unk_3C[{sub - 0x3C}]", None
+            return "g_ScratchPad", f"((u8*)g_ScratchPad.screen)[{sub - 0x34}]", None
         if 0x40 <= sub < 0x44:
             return (
                 "g_ScratchPad",
@@ -667,8 +681,8 @@ def _resolve_grown_addr(addr: int) -> tuple[str, str, int | None] | None:
     if 0x801459D0 <= addr < 0x801459F0 and (addr - 0x801459D0) % 4 == 0:
         idx = (addr - 0x801459D0) // 4
         return "g_GfxOTHeads", f"g_GfxOTHeads[{idx}]", idx
-    # g_Game (0x80145E90..0x801462AC)
-    if 0x80145E90 <= addr < 0x801462AC:
+    # g_Game (0x80145E90..0x801462E0)
+    if 0x80145E90 <= addr < 0x801462E0:
         sub = addr - 0x80145E90
         if sub < 0x3C0:
             m_idx, m_sub = divmod(sub, 0x140)
@@ -685,10 +699,11 @@ def _resolve_grown_addr(addr: int) -> tuple[str, str, int | None] | None:
         member = _GAME_TAIL_OFFSETS.get(sub)
         if member is not None:
             return "g_Game", f"g_Game.{member}", None
-        if 0x3DC <= sub < 0x3E7:
-            return "g_Game", f"g_Game.pad_3DC[{sub - 0x3DC}]", None
-        if 0x3E8 <= sub < 0x410:
-            return "g_Game", f"g_Game.pad_3E8[{sub - 0x3E8}]", None
+        if 0x3DC <= sub < 0x450:
+            member = _ACTOR_BASE_OFFSETS.get(sub - 0x3DC)
+            if member is not None:
+                return "g_Game", f"g_Game.indicator.{member}", None
+            return "g_Game", f"((u8*)&g_Game.indicator)[{sub - 0x3DC}]", None
     # g_Battle (0x801462E0..0x801463DC)
     if 0x801462E0 <= addr < 0x801463DC:
         sub = addr - 0x801462E0
@@ -703,17 +718,17 @@ def _resolve_grown_addr(addr: int) -> tuple[str, str, int | None] | None:
         if member is not None:
             return "g_Actors", f"g_Actors[{idx}].{member}", None
         return "g_Actors", f"((u8*)&g_Actors[{idx}])[{sub}]", None
-    # D_80147CFC PanelSortItem[103] (0x80147CFC..0x801481D0, stops before D_801481D8)
-    if 0x80147CFC <= addr < 0x801481D0:
-        idx, sub = divmod(addr - 0x80147CFC, 0x0C)
+    # D_80147D08 PanelSortItem[100] (0x80147D08..0x801481B8, stops before D_801481B8 MATRIX)
+    if 0x80147D08 <= addr < 0x801481B8:
+        idx, sub = divmod(addr - 0x80147D08, 0x0C)
         if sub == 0:
-            return "D_80147CFC", f"D_80147CFC[{idx}]", None
+            return "D_80147D08", f"D_80147D08[{idx}]", None
         if sub == 4:
-            return "D_80147CFC", f"D_80147CFC[{idx}].z", None
+            return "D_80147D08", f"D_80147D08[{idx}].z", None
         if sub == 6:
-            return "D_80147CFC", f"D_80147CFC[{idx}].tagged_z", None
+            return "D_80147D08", f"D_80147D08[{idx}].tagged_z", None
         if sub == 8:
-            return "D_80147CFC", f"D_80147CFC[{idx}].work", None
+            return "D_80147D08", f"D_80147D08[{idx}].work", None
     # g_UIPanelTasks[22] (0x80148330..0x80148648)
     if 0x80148330 <= addr < 0x80148648:
         idx, sub = divmod(addr - 0x80148330, 0x24)
@@ -727,14 +742,20 @@ def _resolve_grown_addr(addr: int) -> tuple[str, str, int | None] | None:
                 None,
             )
         return "g_UIPanelTasks", f"((u8*)&g_UIPanelTasks[{idx}])[{sub}]", None
-    # g_UIMessageState (0x801490A0..0x801490D0)
-    if 0x801490A0 <= addr < 0x801490D0:
+    # g_UIMessageState (0x801490A0..0x801490D8)
+    if 0x801490A0 <= addr < 0x801490D8:
         sub = addr - 0x801490A0
         member = _MESSAGE_STATE_OFFSETS.get(sub)
         if member is not None:
             return "g_UIMessageState", f"g_UIMessageState.{member}", None
         if 0x2C <= sub < 0x2E:
             return "g_UIMessageState", f"g_UIMessageState.pad_2C[{sub - 0x2C}]", None
+        if 0x2F <= sub < 0x37:
+            return (
+                "g_UIMessageState",
+                f"g_UIMessageState.choice_row_y[{sub - 0x2F}]",
+                None,
+            )
     # g_AreaDrawActors[30] (0x80148214..0x8014828C)
     if 0x80148214 <= addr < 0x8014828C and (addr - 0x80148214) % 4 == 0:
         idx = (addr - 0x80148214) // 4
@@ -754,6 +775,13 @@ def _resolve_grown_addr(addr: int) -> tuple[str, str, int | None] | None:
             return "D_80181E40", f"D_80181E40[{idx}].list", None
         if sub == 4:
             return "D_80181E40", f"D_80181E40[{idx}].count", None
+    # D_801CD8D0 ActorBase (0x801CD8D0..0x801CD944)
+    if 0x801CD8D0 <= addr < 0x801CD944:
+        sub = addr - 0x801CD8D0
+        member = _ACTOR_BASE_OFFSETS.get(sub)
+        if member is not None:
+            return "D_801CD8D0", f"D_801CD8D0.{member}", None
+        return "D_801CD8D0", f"((u8*)&D_801CD8D0)[{sub}]", None
     return None
 
 
@@ -989,6 +1017,112 @@ def _check_grown_span_coverage(
     return missing
 
 
+_GROWN_STRUCT_TYPES = frozenset(
+    {
+        "ActorBase",
+        "Actor",
+        "GameState",
+        "BattleState",
+        "ScrollActor",
+        "SpawnedActor",
+        "MenuPanelTask",
+        "MessageState",
+        "AreaMap",
+        "Thread",
+        "GfxFrame",
+        "PaletteFade",
+        "GraphicsPaletteAnimation",
+        "ScratchPad",
+        "PartyMember",
+        "EnemyBattler",
+        "BattleEffect",
+        "BattleEventSlot",
+        "AreaCellPacketList",
+        "PanelSortItem",
+        "ScriptList",
+    }
+)
+
+
+def _check_grown_types_registered(
+    root: Path,
+    grown_struct_layouts: dict[str, dict[str, object]],
+) -> list[str]:
+    """Fail if a non-alias resident row has a grown/pointer type missing from grown_struct_layouts."""
+    tables = load(root)
+    if not tables:
+        return []
+    registered = set(grown_struct_layouts)
+    errors: list[str] = []
+    for target in ("exe/slus_004_22", "emi/etc/game/00"):
+        for e in tables.get(target, ()):
+            if e.alias or e.field or e.type == "func":
+                continue
+            if (e.type in _GROWN_STRUCT_TYPES or e.type.endswith("*")) and (
+                e.name not in registered
+            ):
+                errors.append(
+                    f"port-manifest: {target} {e.name} (type={e.type}) is not in _GROWN_GLOBAL_SPECS"
+                )
+    return errors
+
+
+def _check_c_field_paths(
+    root: Path,
+    grown_struct_layouts: dict[str, dict[str, object]],
+    aliases: dict[str, dict[str, object]],
+) -> list[str]:
+    """Compile-check every manifest struct field and alias expression against the real C headers."""
+    if (not grown_struct_layouts and not aliases) or not (
+        root / "include" / "game.h"
+    ).is_file():
+        return []
+    from build.native import emit_host_psyq_headers
+    from checks.host_c32 import FLAGS_C64, HOST_PSYQ_DIR
+
+    emit_host_psyq_headers(root, HOST_PSYQ_DIR)
+    cc = FLAGS_C64[0]
+    if shutil.which(cc) is None:
+        return [f"port-manifest: host compiler {cc!r} not found for field-path check"]
+    lines = [
+        '#include "game.h"',
+        '#include "battle/records.h"',
+        '#include "engine/slus/slus.h"',
+        "static void check_port_manifest_fields(void) {",
+        "    uptr off = 0;",
+    ]
+    for name, layout in sorted(grown_struct_layouts.items()):
+        c_type = str(layout.get("type", ""))
+        base_type = _ARRAY_DIM_RE.sub("", c_type).strip()
+        for entry in layout.get("fields", ()):  # type: ignore[union-attr]
+            field_expr = str(entry[1])  # type: ignore[index]
+            lines.append(
+                f"    off += DECOMP_OFFSETOF({base_type}, {field_expr}); /* {name} */"
+            )
+    for key, entry in sorted(aliases.items()):
+        field_expr = str(entry.get("field", ""))
+        if field_expr:
+            lines.append(f"    (void)&({field_expr}); /* {key} */")
+    lines.append("    (void)off;")
+    lines.append("}")
+    with tempfile.TemporaryDirectory(prefix="port_manifest_check_") as tmp:
+        probe = Path(tmp) / "check_fields.c"
+        probe.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        run = subprocess.run(
+            [*FLAGS_C64, str(probe)],
+            cwd=root,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+    if run.returncode == 0:
+        return []
+    return [
+        "port-manifest: manifest field/alias paths failed C header check:",
+        *(line for line in run.stderr.splitlines()[:25] if line.strip()),
+    ]
+
+
 def _subsegments(document: dict) -> list[list[int | str]]:
     """Return ``[vram_start, vram_end, kind, stem]`` spans from a parsed splat document."""
     segments = document.get("segments", [])
@@ -1088,94 +1222,6 @@ def _sdk_names(root: Path) -> list[str]:
     return sorted(names)
 
 
-_EMI_CONST_CACHE: dict[Path, dict[str, int]] = {}
-_FIRST_DATA_DEF = re.compile(
-    r"(?:^|\n)(?:(?:static|const|PORT\(\s*const\s*\)|volatile)\s+)*([A-Za-z_]\w*)\s+([A-Za-z_]\w*)(?:\[[^\]]*\])?(?:\s+ALIGNED\(\d+\))?\s*=\s*(\{[^;]*|\S[^;]*);",
-    re.S,
-)
-_AREA_MODULE_ID = re.compile(
-    r"^\s*(?:\{\s*)*AREA_MODULE_ID\(\s*(0[xX][0-9A-Fa-f]+|\d+)\s*\)"
-)
-_LEADING_INT_OR_CONST = re.compile(
-    r"^\s*(?:\{\s*)*(0[xX][0-9A-Fa-f]+|\d+|[A-Z][A-Z0-9_]+)[uUlL]*\b"
-)
-_LEADING_4_BYTES = re.compile(
-    r"^\s*\{\s*(0[xX][0-9A-Fa-f]+|\d+)[uUlL]*\s*,\s*(0[xX][0-9A-Fa-f]+|\d+)[uUlL]*\s*,\s*(0[xX][0-9A-Fa-f]+|\d+)[uUlL]*\s*,\s*(0[xX][0-9A-Fa-f]+|\d+)[uUlL]*"
-)
-_NON_DATA_KEYWORDS = frozenset(
-    (
-        "return",
-        "typedef",
-        "enum",
-        "struct",
-        "union",
-        "if",
-        "while",
-        "for",
-        "switch",
-        "else",
-    )
-)
-
-
-def _emi_constants(root: Path) -> dict[str, int]:
-    """Read integer enum and macro constants from ``include/sys/emi.h``."""
-    cached = _EMI_CONST_CACHE.get(root)
-    if cached is not None:
-        return cached
-    consts: dict[str, int] = {}
-    emi_h = root / "include/sys/emi.h"
-    if emi_h.is_file():
-        text = emi_h.read_text(errors="replace")
-        for m in re.finditer(
-            r"\b([A-Z][A-Z0-9_]+)\s*=\s*(0[xX][0-9A-Fa-f]+|\d+)", text
-        ):
-            consts[m.group(1)] = int(m.group(2), 0)
-        for m in re.finditer(
-            r"#define\s+([A-Z][A-Z0-9_]+)\s+(0[xX][0-9A-Fa-f]+|\d+)", text
-        ):
-            consts[m.group(1)] = int(m.group(2), 0)
-    _EMI_CONST_CACHE[root] = consts
-    return consts
-
-
-def _extract_module_id(
-    root: Path, src_dir: str, rows: list[tuple[int, str, str]]
-) -> int | None:
-    """Extract the leading u32 module id from the first subsegment's C prologue."""
-    if not rows:
-        return None
-    _, kind0, name0 = rows[0]
-    if kind0 == "bin":
-        return None
-    cpath = root / f"{source_stem(src_dir, name0)}.c"
-    if not cpath.is_file():
-        return None
-    text = re.sub(r"/\*.*?\*/", "", cpath.read_text(errors="replace"), flags=re.S)
-    text = re.sub(r"//[^\n]*", "", text)
-    consts = _emi_constants(root)
-    for m in _FIRST_DATA_DEF.finditer(text):
-        typ, _, init = m.group(1), m.group(2), m.group(3)
-        if typ in _NON_DATA_KEYWORDS:
-            continue
-        am = _AREA_MODULE_ID.match(init)
-        if am:
-            return 52 + int(am.group(1), 0)
-        if typ in ("u8", "s8", "char"):
-            bm = _LEADING_4_BYTES.match(init)
-            if bm:
-                b = [int(bm.group(i), 0) & 0xFF for i in range(1, 5)]
-                return b[0] | (b[1] << 8) | (b[2] << 16) | (b[3] << 24)
-        vm = _LEADING_INT_OR_CONST.match(init)
-        if vm:
-            tok = vm.group(1)
-            if tok in consts:
-                return consts[tok]
-            if tok[0].isdigit():
-                return int(tok, 0)
-    return None
-
-
 def _describe_image(
     root: Path, target: str, manifest, tables: dict
 ) -> dict[str, object]:
@@ -1234,7 +1280,7 @@ def _describe_image(
         "id": target,
         "imports": imports,
         "load": rows[0][0],
-        "module_id": _extract_module_id(root, src_dir, rows),
+        "module_id": extract_module_id(root, src_dir, rows),
         "ptr_aliases": _image_ptr_aliases(root, units, data, imports),
         "subsegments": _subsegments(document),
         "units": units,
@@ -1493,21 +1539,35 @@ def main() -> int:
     manifest = build_manifest(root)
     text = format_manifest(manifest)
     if args.check:
-        missing = _check_grown_span_coverage(
-            root,
-            manifest["grown_struct_layouts"],  # type: ignore[arg-type]
-            manifest["aliases"],  # type: ignore[arg-type]
-        )
-        if missing:
-            for line in missing:
+        errors = [
+            *_check_grown_span_coverage(
+                root,
+                manifest["grown_struct_layouts"],  # type: ignore[arg-type]
+                manifest["aliases"],  # type: ignore[arg-type]
+            ),
+            *_check_grown_types_registered(
+                root,
+                manifest["grown_struct_layouts"],  # type: ignore[arg-type]
+            ),
+            *_check_c_field_paths(
+                root,
+                manifest["grown_struct_layouts"],  # type: ignore[arg-type]
+                manifest["aliases"],  # type: ignore[arg-type]
+            ),
+        ]
+        if errors:
+            for line in errors:
                 print(line, file=sys.stderr)
             return 1
-        if not output.is_file() or output.read_text() != text:
-            print(
-                f"port-manifest: {output.relative_to(root)} is stale; run python3 tools/build/port_manifest.py",
-                file=sys.stderr,
-            )
-            return 1
+        with tempfile.TemporaryDirectory(prefix="port_manifest_tmp_") as tmp:
+            regen = Path(tmp) / output.name
+            write_atomic(regen, text)
+            if not output.is_file() or output.read_text() != regen.read_text():
+                print(
+                    f"port-manifest: {output.relative_to(root)} is stale; run python3 tools/build/port_manifest.py",
+                    file=sys.stderr,
+                )
+                return 1
         return 0
     write_atomic(output, text)
     return 0

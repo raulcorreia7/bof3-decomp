@@ -1,5 +1,5 @@
 ["emi/scenario/sce15ef0/00"]
-g_SceneOverlayHeader = { addr = 0x801D0C00, source = "the overlay prologue every overlay starts with, as the menu and commu images" }
+g_SceneOverlayHeader = { addr = 0x801D0C00, type = "u32", size = 0x4, source = "the overlay prologue every overlay starts with, as the menu and commu images" }
 Scene_DispatchEntity = { addr = 0x801D0C04, type = "func", source = "dispatches a scene entity by its callback index" }
 func_801D0C0C = { addr = 0x801D0C0C, alias = true, source = "Scene_DispatchEntity+0x8, after its g_Self load; the start the split used before the function was moved back to that load" }
 Scene_Scenario15FanStart = { addr = 0x801D0C48, type = "func", source = "Entry 0 of the entity dispatch: places the fan at its fixed cell, sets its velocities and an 8 frame timer, and advances the mode." }
@@ -17,4 +17,4 @@ Scene_Scenario15FanDrawBeamSides = { addr = 0x801D1690, type = "func", source = 
 Scene_Scenario15FanDrawBeams = { addr = 0x801D1914, type = "func", source = "Draws the five beam spans of the fan between its fixed start and end points at the given width." }
 GFX_DrawColorFan = { addr = 0x801D1A20, type = "func", source = "Draws a ring of 32 semi-transparent triangles around a projected point, the radius the point projected at the given size plus the frame parity, the centre corner coloured by the low three bits of the flags; one body shared by sce15ef0 and area098." }
 Scene_Scenario15FanDrawTrail = { addr = 0x801D1C1C, type = "func", source = "Scenario 15 fan effect routine: DrawTrail. Role read from the body, with the port's routine at the same address as evidence." }
-g_SceneEntityDispatch = { addr = 0x801D1F88, source = "scenario entity dispatch table" }
+g_SceneEntityDispatch = { addr = 0x801D1F88, type = "Callback", size = 0x20, source = "scenario entity dispatch table" }

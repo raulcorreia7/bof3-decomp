@@ -130,7 +130,7 @@ MATCH void Scene_BurstStart(void) {
     Actor* work;
 
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 9));
-    work = g_ScratchPad.self;
+    work = (Actor*)g_ScratchPad.self;
     work->header.mode += 1;
 }
 
@@ -258,7 +258,7 @@ MATCH static void Scene_ArmDrawTriangle(s32* vertices, s32 v0, s32 v1, s32 v2) {
     Camera_ProjectPoint(point_2, (DVECTOR*)&prim->x2);
     setRGB0(prim, 0x40, 0x40, 0x40);
     setRGB1(prim, 0, 0, 0);
-    setRGB2(prim, 0x80, 0x80, 0x80);
+    setRGB2(prim, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_G3));
 }
 
@@ -453,7 +453,7 @@ MATCH static void Scene_RayDrawLine(Scena03Line* line) {
 
 /* func_801F8DE4 */
 MATCH void Scene_InitWyndiaChapter(void) {
-    SCENE_INIT_CHAPTER_FLAGS(D_80144EA0);
+    SCENE_INIT_CHAPTER_FLAGS(D_80144EA0[0]);
 }
 
 /* func_801F8E00 */

@@ -18,19 +18,19 @@ typedef struct BMagicFlyingKickModeHandlers {
     Callback steps[4];
 } BMagicFlyingKickModeHandlers;
 
-ASSERT_SIZE(BMagicFlyingKickModeHandlers, 0x10);
+ASSERT_PSX_SIZE(BMagicFlyingKickModeHandlers, 0x10);
 
 typedef struct BMagicChargeLeadStepHandlers {
     Callback steps[8];
 } BMagicChargeLeadStepHandlers;
 
-ASSERT_SIZE(BMagicChargeLeadStepHandlers, 0x20);
+ASSERT_PSX_SIZE(BMagicChargeLeadStepHandlers, 0x20);
 
 typedef struct BMagicChargeTrailStepHandlers {
     Callback steps[5];
 } BMagicChargeTrailStepHandlers;
 
-ASSERT_SIZE(BMagicChargeTrailStepHandlers, 0x14);
+ASSERT_PSX_SIZE(BMagicChargeTrailStepHandlers, 0x14);
 
 /* D_801EEC04 */
 extern BMagicFlyingKickModeHandlers  g_BMagicChargeTaskModeHandlers;

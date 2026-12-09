@@ -87,12 +87,6 @@ kind = "cast-function-type"
 reason = "plain SND_SEPlay call (u16 parameter) adds the mask: first differing instruction addiu a0,a0,256 moves out of the jal delay slot"
 
 [[kept]]
-file = "src/overlays/area/area140/13/area140_13.c"
-name = "func_801F35B0"
-kind = "implicit-declaration"
-reason = "plain Area_CellAllocPrimSlot prototype (u16 return) moves the mask onto v0: first differing instruction andi v1,v0,0xffff becomes andi v0,v0,0xffff"
-
-[[kept]]
 file = "src/overlays/area/area150/13/area150_13.h"
 name = "func_801F2C38"
 kind = "cast-function-type"
@@ -166,26 +160,21 @@ reason = "retail passes a fourth word to UI_CursorDraw (three parameters) and un
 
 [[kept]]
 file = "src/overlays/bmagic/magic086/03/barrier.c"
+name = "BMagic_BarrierRingUpdate"
 kind = "uninitialized"
 reason = "BMagic_BarrierRingDraw (inlined into BMagic_BarrierRingUpdate) passes x and y set in the matching else arm across RotTransPers4; initializing them grows BMagic_BarrierRingDraw from 0x658 to 0x660 (first difference at +0x4: sw s8,104(sp) for sw ra,108(sp))"
 
 [[kept]]
 file = "src/overlays/bmagic/magic086/03/barrier.c"
-name = "BMagic_BarrierRingUpdate"
+name = "BMagic_BarrierSparkDraw"
 kind = "uninitialized"
-reason = "BMagic_BarrierRingDraw (inlined into BMagic_BarrierRingUpdate) passes x and y set in the matching else arm across RotTransPers4; initializing them grows BMagic_BarrierRingDraw from 0x658 to 0x660 (first difference at +0x4: sw s8,104(sp) for sw ra,108(sp))"
+reason = "x and y are set and read under the same test ((i & 7) == spark or next, step 0 negated); the compiler cannot see the two tests agree, and since the SDK long became s32 it reports the read"
 
 [[kept]]
 file = "src/overlays/bmagic/magic150/03/eye_beam.c"
 name = "BMagic_EyeBeamDrawRing"
 kind = "cast-function-type"
 reason = "MATH_TriangleWinding returns s16 but the caller tests the whole register; a plain call adds sll (BMagic_EyeBeamDrawRing, first difference at +0x1C4: sll v0,v0,0x10 for bgez v0)"
-
-[[kept]]
-file = "src/overlays/boss/boss002/16/boss002_16.c"
-name = "Boss_EndFleeAnim"
-kind = "implicit-declaration"
-reason = "kept: a prototype of Actor_DispatchMovement (s8/u8 parameters) narrows the arguments; the image grows and no longer links"
 
 [[kept]]
 file = "src/overlays/boss/boss028/16/boss028_16.c"
@@ -204,12 +193,6 @@ file = "src/overlays/boss/boss028/16/boss028_16.c"
 name = "Boss_RiseDropEffect"
 kind = "cast-function-type"
 reason = "Area_HeightSample returns s16 but the caller adds to the whole register; a plain call adds sll (first difference +0x44: sll v0,v0,0x10 for addiu v0,v0,512)"
-
-[[kept]]
-file = "src/overlays/boss/boss033/16/boss033_16.c"
-name = "Boss_EndFleeAnim"
-kind = "implicit-declaration"
-reason = "kept: a prototype of Actor_DispatchMovement (s8/u8 parameters) narrows the arguments; the image grows and no longer links"
 
 [[kept]]
 file = "src/overlays/boss/boss054/16/boss054_16.c"

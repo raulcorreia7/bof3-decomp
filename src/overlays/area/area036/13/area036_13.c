@@ -29,7 +29,7 @@ u8 g_AreaUnk2C[16] = {65, 3, 135, 2, 29, 3, 0, 0, 68, 2, 1, 3, 4, 128, 0, 0};
 
 u8 g_AreaSetupStream[12] = {240, 12, 64, 224, 181, 0, 71, 0, 36, 0, 254, 255};
 
-u8* g_AreaScripts[1] = {g_AreaScripts};
+void* g_AreaScripts[1] = {g_AreaScripts};
 
 u8 g_AreaScript14_0[4] = {195, 0, 1, 2};
 
@@ -85,4 +85,5 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaAreaScripts,
                        NULL};
 
-u8 D_801F3304[8] = {92, 45, 31, 128, 168, 45, 31, 128};
+/* D_801F3304 */
+Callback g_AreaModeHandlers[2] = {Area_ActorSnapToGround, Area_DrawLinkedLightPillar};

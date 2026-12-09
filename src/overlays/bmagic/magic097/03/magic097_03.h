@@ -6,10 +6,6 @@
 #include "overlays/bmagic/bmagic.h"
 
 /* The scratch words g_ScratchPad read as halfwords: the bolt radius, angle, flicker and segment count. */
-extern s16 g_ScratchPadHalves[];
-extern s16 D_1F800002;
-extern s16 D_1F800004;
-extern s16 D_1F800008;
 /* The bolt point g_ScratchPadVectors, also read as halfwords. */
 
 /* The height in pixels of the band each bolt segment spans. */

@@ -1,8 +1,8 @@
 ["emi/world01/area072/13"]
-g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
+g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_SpawnWeightedActor = { addr = 0x801F2C04, type = "func", source = "Rolls rand() & 0x3F against eight weights to pick one of eight actor slots, clears header.flags of the others, places the picked actor at one of eight random coordinates with its height from Area_HeightSample, and sets g_EncounterSteps to D_80145FB8 - 5." }
 Area_SpawnWeightedActorOp = { addr = 0x801F2D2C, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
-g_AreaSetupStream = { addr = 0x801F2D4C, source = "Setup stream of the area program, run by Area_RunSetupStream when the area loads." }
-g_AreaScripts = { addr = 0x801F2DB8, source = "Table of the area actor scripts, indexed by ScriptState.script_index." }
-g_AreaSpawnPositions = { addr = 0x801F2DBC, source = "Positions for weighted actor spawns." }
-g_AreaSpawnWeights = { addr = 0x801F2DCC, source = "Weights for actor spawns." }
+g_AreaSetupStream = { addr = 0x801F2D4C, type = "u8", size = 0x6C, source = "Setup stream of the area program, run by Area_RunSetupStream when the area loads." }
+g_AreaScripts = { addr = 0x801F2DB8, size = 0x4, source = "Table of the area actor scripts, indexed by ScriptState.script_index." }
+g_AreaSpawnPositions = { addr = 0x801F2DBC, size = 0x10, source = "Positions for weighted actor spawns." }
+g_AreaSpawnWeights = { addr = 0x801F2DCC, type = "u8", size = 0x8, source = "Weights for actor spawns." }

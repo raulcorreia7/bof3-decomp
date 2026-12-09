@@ -1,8 +1,8 @@
 ["emi/world00/area021/13"]
-g_AreaModuleId = { addr = 0x801F2C00, source = "the EMI module id word every area image starts with, as the named area images" }
-g_AreaPriceFormat = { addr = 0x801F2C04, source = "Decimal format string for the Syn City herb sale price." }
+g_AreaModuleId = { addr = 0x801F2C00, type = "u32", size = 0x4, source = "the EMI module id word every area image starts with, as the named area images" }
+g_AreaPriceFormat = { addr = 0x801F2C04, type = "char", size = 0x4, source = "Decimal format string for the Syn City herb sale price." }
 Area_DoNothing = { addr = 0x801F2C08, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_AnswerPayZenny = { addr = 0x801F2C10, type = "func", source = "Party_SpendZenny on the yes choice" }
 UI_MessageAnswerSetFromAnswerMessages = { addr = 0x801F2C6C, type = "func", source = "Stores the message id the answer table g_AreaAnswerMessages holds for the menu choice g_UIMessageChoice in g_UIMessageRequest." }
 Area_AnswerSellHerb = { addr = 0x801F2C98, type = "func", source = "Handles haggling and selling a Healing Herb for escalating Zenny in Syn City." }
-g_AreaAnswerMessages = { addr = 0x801F33B4, source = "message id chosen by the answer in UI_MessageAnswerSetFromAnswerMessages" }
+g_AreaAnswerMessages = { addr = 0x801F33B4, type = "u16", size = 0xA, source = "message id chosen by the answer in UI_MessageAnswerSetFromAnswerMessages" }

@@ -148,8 +148,8 @@ MATCH void BMagic_BurnFlameFade(void) {
 /* func_801EF194 */
 MATCH static void BMagic_DrawBurnSprites(void) {
     POLY_GT4* prim;
-    long      depth;
-    long      flag;
+    s32       depth;
+    s32       flag;
     s32       i;
     s32       tpage;
     s32       x;
@@ -196,7 +196,7 @@ MATCH static void BMagic_DrawBurnSprites(void) {
         setUV4(prim, i << 3, SELF(PartyMember)->timer * 4 + 0x20, (i << 3) + 8, SELF(PartyMember)->timer * 4 + 0x20,
                i << 3, SELF(PartyMember)->timer * 4 + 0x28, (i << 3) + 8, SELF(PartyMember)->timer * 4 + 0x28);
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                      &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
                       &depth, &flag);
         Area_CellAddPrim(x, y, 2, sizeof(POLY_GT4));
     }
@@ -214,8 +214,8 @@ MATCH static void BMagic_DrawBurnSprites(void) {
 /* func_801EF6BC */
 MATCH static void BMagic_DrawBurnFlameQuads(void) {
     POLY_G4* prim;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     s32      i;
 
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_BEHIND_BATTLERS, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 320, 256));
@@ -239,7 +239,7 @@ MATCH static void BMagic_DrawBurnFlameQuads(void) {
         g_ScratchPadVectors[3].vx = FIXED_MUL(rsin(i << 7), DARK_RING_INNER);
         g_ScratchPadVectors[3].vy = FIXED_MUL(rcos(i << 7), DARK_RING_INNER);
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                      &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
                       &depth, &flag);
         setRGB0(prim, 1, 1, 1);
         setRGB1(prim, 1, 1, 1);
@@ -253,8 +253,8 @@ MATCH static void BMagic_DrawBurnFlameQuads(void) {
 /* func_801EFA1C */
 MATCH static void BMagic_DrawBurnFlameTris(void) {
     POLY_G3* prim;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     s32      i;
     s32      tpage;
 
@@ -271,8 +271,8 @@ MATCH static void BMagic_DrawBurnFlameTris(void) {
     for (i = 1; i <= 32; i++) {
         prim = GFX_BeginPolyG3(1);
         GFX_STEP_TRIANGLE_FAN(i << 7, g_ScratchPad.cells.halves[0]);
-        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
-                      (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (s32*)&prim->x0,
+                      (s32*)&prim->x1, (s32*)&prim->x2, &depth, &flag);
         setRGB0(prim, g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);
         setRGB1(prim, g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[6]);
         setRGB2(prim, g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[6]);

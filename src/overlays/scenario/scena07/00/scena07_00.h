@@ -7,9 +7,9 @@
 #include "overlays/scenario/scenario.h"
 #include <strings.h>
 
-void            func_801F3C3C(s32 value);
-extern u16      D_800E4C1E;
-extern s8       D_80144EC0;
+void func_801F3C3C(s32 value);
+/* D_800E4C1E declared in area/area.h. */
+FAKE_ALIAS_DECL(s8 D_80144EC0);
 /* D_801FDD48 */
 extern Callback g_SceneAreaTintSteps[];
 /* D_801FDD50 */
@@ -140,9 +140,7 @@ ASSERT_SIZE(SceneSphereWork, 0x39E8);
 
 #define SCENE_SPHERE_WORK MEM_PTR(SceneSphereWork, AREA_WORK)
 
-extern s32                 D_800E81D8;
-extern s32                 D_800E81DC;
-extern s32                 D_800E81E0;
+/* D_800E81D8..E0 declared in area/area.h. */
 /* D_801FDFC0 */
 extern Scena07BurstBuffer* g_SceneBurstBuffer;
 /* func_801F9330 */
@@ -205,8 +203,8 @@ extern u8 g_SceneSparkRisePlayed;
 
 /* D_801FDD14 */
 
-extern u8       D_80144EB8[];
-extern u16      D_80146258;
+FAKE_ALIAS_DECL(u8 D_80144EB8[]);
+FAKE_ALIAS_DECL(u16 D_80146258);
 /* D_801FDFA0 */
 extern u8       g_ScenePositions[];
 /* D_801FDFA8 */

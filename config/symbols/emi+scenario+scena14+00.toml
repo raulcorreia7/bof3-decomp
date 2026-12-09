@@ -1,12 +1,12 @@
 ["emi/scenario/scena14/00"]
-g_SceneOverlayHeader = { addr = 0x801F6C00, source = "the overlay prologue every overlay starts with, as the menu and commu images" }
-jtbl_801F6C04 = { addr = 0x801F6C04, type = "Callback", source = "The switch table of func_801F7BA0: the jump targets of its jr dispatch." }
-jtbl_801F6C6C = { addr = 0x801F6C6C, type = "Callback", source = "The switch table of func_801F7FB8: the jump targets of its jr dispatch." }
-jtbl_801F6D04 = { addr = 0x801F6D04, type = "Callback", source = "The switch table of func_801F88DC: the jump targets of its jr dispatch." }
-jtbl_801F6D3C = { addr = 0x801F6D3C, type = "Callback", source = "The switch table of func_801F8CE4: the jump targets of its jr dispatch." }
-jtbl_801F6DA4 = { addr = 0x801F6DA4, type = "Callback", source = "The switch table of func_801F9320: the jump targets of its jr dispatch." }
-jtbl_801F6E2C = { addr = 0x801F6E2C, type = "Callback", source = "The switch table of func_801F9834: the jump targets of its jr dispatch." }
-jtbl_801F6F54 = { addr = 0x801F6F54, type = "Callback", source = "The switch table of Scene_RunTeepoFight: the jump targets of its jr dispatch." }
+g_SceneOverlayHeader = { addr = 0x801F6C00, type = "u32", size = 0x4, source = "the overlay prologue every overlay starts with, as the menu and commu images" }
+jtbl_801F6C04 = { addr = 0x801F6C04, type = "Callback", size = 0x68, source = "The switch table of func_801F7BA0: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801F6C6C = { addr = 0x801F6C6C, type = "Callback", size = 0x98, source = "The switch table of func_801F7FB8: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801F6D04 = { addr = 0x801F6D04, type = "Callback", size = 0x38, source = "The switch table of func_801F88DC: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801F6D3C = { addr = 0x801F6D3C, type = "Callback", size = 0x68, source = "The switch table of func_801F8CE4: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801F6DA4 = { addr = 0x801F6DA4, type = "Callback", size = 0x88, source = "The switch table of func_801F9320: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801F6E2C = { addr = 0x801F6E2C, type = "Callback", size = 0x128, source = "The switch table of func_801F9834: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801F6F54 = { addr = 0x801F6F54, type = "Callback", size = 0x84, source = "The switch table of Scene_RunTeepoFight: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
 Scene_RunFrame = { addr = 0x801F6FD8, type = "func", source = "Dispatches the active scena14 frame mode handler from g_SceneFrameHandlers." }
 func_801F6FE0 = { addr = 0x801F6FE0, type = "func", alias = true, source = "Scene_RunFrame+0x8, after its D_80146872 load; the start the split used before the function was reunited" }
 Scene_ModeStart = { addr = 0x801F7014, type = "func", source = "Advances the scene frame mode from 0 to 1 on area entry." }
@@ -52,15 +52,15 @@ Party_LoadRyuGarrPecoAdult = { addr = 0x801FC1E8, type = "func", source = "Loads
 Scene_SetPartyRyuAdultNinaAdultRei = { addr = 0x801FC22C, type = "func", source = "Streams the EMI family for adult Ryu, adult Nina and Rei, empties g_Game.party_size, joins the three with Party_MemberJoin and restages the party palettes." }
 Party_JoinRyuReiSavedCompanion = { addr = 0x801FC280, type = "func", source = "Takes the saved member that is neither Ryu nor Rei, loads the archives and joins Ryu, Rei and that member." }
 Party_KeepOnlyRyuAdult = { addr = 0x801FC328, type = "func", source = "Counts the occupied party slots and removes every member but adult Ryu." }
-g_Scenario14Handlers = { addr = 0x801FC404, source = "The ScenarioHandlers record of scenario 14: g_ScenarioHandlers[14] points at it." }
-g_SceneFrameHandlers = { addr = 0x801FC418, source = "Top-level frame mode handler table for scena14." }
-g_SceneStateHandlers = { addr = 0x801FC424, source = "table of Scene_ModeRun" }
-g_SceneShakeOffsets = { addr = 0x801FC44C, source = "Four-step vertical camera shake offset pattern for Scene_ShakeCameraY." }
-g_EdenIntroOrder = { addr = 0x801FC450, source = "Party member priority order for the first Eden reaction message." }
-g_EdenReplyOrder = { addr = 0x801FC454, source = "Party member priority order for the second Eden reaction message." }
-g_EdenIntroMessages = { addr = 0x801FC458, source = "Area message IDs paired with g_EdenIntroOrder for the first Eden reaction." }
-g_EdenReplyMessages = { addr = 0x801FC460, source = "Area message IDs paired with g_EdenReplyOrder for the second Eden reaction." }
-g_SceneActorDispatch = { addr = 0x801FC468, source = "scenario actor dispatch table" }
-g_Scenario14RunHandlers = { addr = 0x801FC488, source = "The 13-entry run callback table of scenario 14: D_801CD4C0[14] points at it." }
-g_Scenario14DispatchHandlers = { addr = 0x801FC4BC, source = "The 1-entry dispatch callback table of scenario 14: D_801CD510[14] points at it." }
-g_SceneActorSlot = { addr = 0x801FC4C0, source = "Active spawned actor slot index tracked across scena14 cutscenes." }
+g_Scenario14Handlers = { addr = 0x801FC404, type = "ScenarioHandlers", size = 0x14, source = "The ScenarioHandlers record of scenario 14: g_ScenarioHandlers[14] points at it." }
+g_SceneFrameHandlers = { addr = 0x801FC418, type = "Callback", size = 0xC, source = "Top-level frame mode handler table for scena14." }
+g_SceneStateHandlers = { addr = 0x801FC424, type = "Callback", size = 0x28, source = "table of Scene_ModeRun" }
+g_SceneShakeOffsets = { addr = 0x801FC44C, type = "s8", size = 0x4, source = "Four-step vertical camera shake offset pattern for Scene_ShakeCameraY." }
+g_EdenIntroOrder = { addr = 0x801FC450, type = "u8", size = 0x4, source = "Party member priority order for the first Eden reaction message." }
+g_EdenReplyOrder = { addr = 0x801FC454, type = "u8", size = 0x4, source = "Party member priority order for the second Eden reaction message." }
+g_EdenIntroMessages = { addr = 0x801FC458, type = "u16", size = 0x8, source = "Area message IDs paired with g_EdenIntroOrder for the first Eden reaction." }
+g_EdenReplyMessages = { addr = 0x801FC460, type = "u16", size = 0x8, source = "Area message IDs paired with g_EdenReplyOrder for the second Eden reaction." }
+g_SceneActorDispatch = { addr = 0x801FC468, type = "SceneActorCallback", size = 0x20, source = "scenario actor dispatch table" }
+g_Scenario14RunHandlers = { addr = 0x801FC488, type = "Callback", size = 0x34, source = "The 13-entry run callback table of scenario 14: D_801CD4C0[14] points at it." }
+g_Scenario14DispatchHandlers = { addr = 0x801FC4BC, type = "Callback", size = 0x4, source = "The 1-entry dispatch callback table of scenario 14: D_801CD510[14] points at it." }
+g_SceneActorSlot = { addr = 0x801FC4C0, type = "u8", size = 0x1, source = "Active spawned actor slot index tracked across scena14 cutscenes." }

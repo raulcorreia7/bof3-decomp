@@ -52,11 +52,10 @@ static inline u8* Area_AdvanceRow(s32 actor_index) {
 }
 
 /* The party position x the area compares its work position against. */
-extern u8    D_80146110;
-extern u8    D_80146865;
-extern u8    D_80146866;
-extern Actor D_80146920;
-extern s32   D_80146954;
+FAKE_ALIAS_DECL(u8 D_80146110);
+FAKE_ALIAS_DECL(u8 D_80146865);
+FAKE_ALIAS_DECL(u8 D_80146866);
+/* D_80146920 and D_80146954 declared in sys/actor.h. */
 
 /* Returns the area task to the first step of mode 1. */
 static inline void Area_EnterMode1(void) {
@@ -69,12 +68,12 @@ static inline void Area_EnterMode1(void) {
  * dispatch visits. The party record goes into the cell through its untyped view, which keeps the write the
  * next one overwrites. A statement macro: the member declares Actor* work. */
 #define AREA_SET_MODE_OR_END(actor, bound, next_mode) \
-    work             = g_Self;                        \
-    g_Self           = (actor);                       \
-    g_GameState      = g_Game.members;                \
-    g_Self           = work;                          \
+    work = SELF(Actor);                               \
+    SELF_SET((actor));                                \
+    g_GameState = g_Game.members;                     \
+    SELF_SET(work);                                   \
     *(void**)&g_Self = g_Game.members;                \
-    g_Self           = work;                          \
+    SELF_SET(work);                                   \
     if ((bound) >= g_Game.members[0].pos.x.fixed) {   \
         work->header.mode  = 0xD;                     \
         SELF(Actor)->timer = 0;                       \

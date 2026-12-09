@@ -29,7 +29,7 @@ MATCH void Boss_StartLungeAttack(void) {
     type                        = g_BattleCurrentEnemy->type;
     SELF(PartyMember)->arg.vars = ENCOUNTER_ENEMIES[type].script_args[2];
     Battle_RequestEnemyScript(2);
-    func_801E30F8();
+    Battle_IsEnemyBlocked();
     SELF(PartyMember)->vars[0] = 0x4000;
     SELF(PartyMember)->vars[3] = SELF(PartyMember)->pos.x.fixed + 0x30000;
     SELF(PartyMember)->header.step++;
@@ -67,14 +67,14 @@ MATCH static void Boss_RetreatFromLunge(void) {
     if (work->pos.x.fixed == work->args[0]) {
         work->header.step++;
     }
-    func_801E30F8();
+    Battle_IsEnemyBlocked();
 }
 
 /* func_800C1AE8 */
 MATCH static void Boss_EndLungeAttack(void) {
     u16* flags;
 
-    func_801E30F8();
+    Battle_IsEnemyBlocked();
     BATTLE_RAISE_STATE(BATTLE_STATE_EFFECT_PLAYING);
     Battle_ResetEnemyTurn();
 }

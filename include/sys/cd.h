@@ -40,6 +40,18 @@ typedef struct EMIActiveLoad {
 ASSERT_OFFSET(EMIActiveLoad, entry, 0x04);
 ASSERT_SIZE(EMIActiveLoad, 0x14);
 
+/* The 16-byte CD-ROM Mode 2 sector header slot CD_OnReady reads via CdGetSector(..., 3):
+ * 4-byte CdlLOC, 8-byte XA subheader, and 4 bytes of trailing COMMON alignment padding. */
+typedef struct EmiSectorHeader {
+    CdlLOC loc;          /* 0x00 */
+    u32    subheader[2]; /* 0x04 */
+    u32    pad_0C;       /* 0x0C */
+} EmiSectorHeader;
+
+ASSERT_OFFSET(EmiSectorHeader, loc, 0x00);
+ASSERT_OFFSET(EmiSectorHeader, subheader, 0x04);
+ASSERT_SIZE(EmiSectorHeader, 0x10);
+
 /* The CD/EMI stream: the entry being transferred, its ring cursor, the CD callback state and the last sync result. */
 typedef struct EMIStream {
     /* 0x00 */ volatile u32 start_sector;
@@ -130,10 +142,10 @@ typedef struct EMILoaderControl {
     volatile u32 sector_1C;          /* 0x1C - D_8014685C */
 } EMILoaderControl;
 
-ASSERT_OFFSET(EMILoaderControl, header_entry_count, 0x08);
-ASSERT_OFFSET(EMILoaderControl, upload_rect, 0x0C);
-ASSERT_OFFSET(EMILoaderControl, stream_flags, 0x14);
-ASSERT_SIZE(EMILoaderControl, 0x20);
+ASSERT_PSX_OFFSET(EMILoaderControl, header_entry_count, 0x08);
+ASSERT_PSX_OFFSET(EMILoaderControl, upload_rect, 0x0C);
+ASSERT_PSX_OFFSET(EMILoaderControl, stream_flags, 0x14);
+ASSERT_PSX_SIZE(EMILoaderControl, 0x20);
 
 /* The EMI VRAM transfer state. */
 typedef struct EMIVRAMLoader {

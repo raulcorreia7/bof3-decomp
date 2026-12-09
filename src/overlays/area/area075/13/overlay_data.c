@@ -1,5 +1,8 @@
 #include "area075_13.h"
 
+void func_801FD734(void);
+void func_801FD814(void);
+
 u8 area075_13_payload[984] ALIGNED(4) = {
     0x02, 0x6B, 0x4B, 0x00, 0x00, 0x38, 0x80, 0x2C, 0x01, 0x04, 0x07, 0x00, 0x39, 0x2B, 0x4B, 0x00, 0x00, 0x03, 0x80,
     0x6C, 0x01, 0x04, 0x03, 0x00, 0x1A, 0x38, 0x56, 0x00, 0x00, 0x41, 0x80, 0x03, 0x01, 0x04, 0x07, 0x00, 0x1F, 0x6C,
@@ -122,7 +125,7 @@ Callback D_801F5730[10] ALIGNED(4) = {(Callback)Area_AnswerForemanStartTest,
                                       (Callback)func_801F32C8,
                                       (Callback)Area_SpawnFiveActors,
                                       (Callback)Area_RunSubStep};
-u8       D_801F5758[8] ALIGNED(4)  = {0x34, 0xD7, 0x1F, 0x80, 0x14, 0xD8, 0x1F, 0x80};
+Callback D_801F5758[2] ALIGNED(4)  = {(Callback)func_801FD734, (Callback)func_801FD814};
 Callback D_801F5760[3] ALIGNED(4)  = {(Callback)func_801F3530, (Callback)Area_RunSubStep_801F35F4,
                                       (Callback)func_801F36DC};
 /* D_801F576C */

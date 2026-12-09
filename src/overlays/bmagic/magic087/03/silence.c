@@ -375,7 +375,7 @@ MATCH static void BMagic_SilenceTriangleMatrix(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;
-    long    flags;
+    s32     flags;
 
     ;
     PushMatrix();
@@ -392,8 +392,8 @@ MATCH static void BMagic_SilenceTriangleMatrix(void) {
 MATCH static void BMagic_SilenceDrawTriangle(void) {
     LINE_G3* prim;
     s32      tpage;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
@@ -413,8 +413,8 @@ MATCH static void BMagic_SilenceDrawTriangle(void) {
               FIXED_MUL(rcos(0x600), g_ScratchPad.cells.words[0]), 0);
     setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(0xA00), g_ScratchPad.cells.words[0]),
               FIXED_MUL(rcos(0xA00), g_ScratchPad.cells.words[0]), 0);
-    RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
-                  (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+    RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (s32*)&prim->x0,
+                  (s32*)&prim->x1, (s32*)&prim->x2, &depth, &flag);
     g_ScratchPad.cells.words[2] =
         SELF(PartyMember)->timer * g_BMagicSilenceRadiusScales[SELF(PartyMember)->pick.variant];
     setRGB0(prim, g_ScratchPad.cells.words[2], 1, g_ScratchPad.cells.words[2]);
@@ -431,8 +431,8 @@ MATCH static void BMagic_SilenceDrawTriangle(void) {
               FIXED_MUL(rcos(0xE00), g_ScratchPad.cells.words[0]), 0);
     setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(ANGLE_45), g_ScratchPad.cells.words[0]),
               FIXED_MUL(rcos(ANGLE_45), g_ScratchPad.cells.words[0]), 0);
-    RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
-                  (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+    RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (s32*)&prim->x0,
+                  (s32*)&prim->x1, (s32*)&prim->x2, &depth, &flag);
     setRGB0(prim, g_ScratchPad.cells.words[2], 1, g_ScratchPad.cells.words[2]);
     setRGB1(prim, g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[2], 1);
     setRGB2(prim, g_ScratchPad.cells.words[2], 1, g_ScratchPad.cells.words[2]);

@@ -20,6 +20,7 @@
  * carries a FAKE comment. */
 
 #include "common/callback.h"
+#include "match/match.h"
 #include "psx/mem.h"
 #include "common/geometry.h"
 #include "common/color.h"
@@ -27,7 +28,7 @@
 #include "sys/task.h"
 
 /* The record's size, its stride in the table and the table's row count. */
-#define ACTOR_SIZE            0x98
+#define ACTOR_SIZE            sizeof(Actor)
 #define ACTOR_COUNT           30
 
 /* Ask whether a work row is live: the update walks only rows with the in-use bit set. */
@@ -137,11 +138,11 @@ typedef enum ActorOptionFlags {
 
 /* The word at +0x54: the range table pointer, or the same word copied as an integer. */
 typedef union ActorRange {
-    s8* table;
-    u32 raw;
+    s8*  table;
+    uptr raw;
 } ActorRange;
 
-ASSERT_SIZE(ActorRange, 0x04);
+ASSERT_PSX_SIZE(ActorRange, 0x04);
 
 /* The word at +0x70: the scene flag-table byte alone, or the whole word. The word
  * packs voice numbers above the byte (SND_SEQueueSelection ORs them in,
@@ -262,20 +263,20 @@ ASSERT_OFFSET(Actor, args, 0x18);
 ASSERT_OFFSET(Actor, gravity, 0x20);
 ASSERT_OFFSET(Actor, active_flags, 0x24);
 ASSERT_OFFSET(Actor, pos, 0x34);
-ASSERT_OFFSET(Actor, range_54, 0x54);
-ASSERT_OFFSET(Actor, tint, 0x5C);
-ASSERT_OFFSET(Actor, angle, 0x64);
-ASSERT_OFFSET(Actor, voice_flags, 0x70);
-ASSERT_OFFSET(Actor, interaction_flags, 0x74);
-ASSERT_OFFSET(Actor, script_index, 0x77);
-ASSERT_OFFSET(Actor, callback_index, 0x7A);
-ASSERT_OFFSET(Actor, message_id, 0x7C);
-ASSERT_OFFSET(Actor, walk_dest_x, 0x80);
-ASSERT_OFFSET(Actor, walk_dest_y, 0x84);
-ASSERT_OFFSET(Actor, best_dist_sq, 0x88);
-ASSERT_OFFSET(Actor, ext, 0x8C);
-ASSERT_OFFSET(Actor, fish_row, 0x92);
-ASSERT_SIZE(Actor, ACTOR_SIZE);
+ASSERT_PSX_OFFSET(Actor, range_54, 0x54);
+ASSERT_PSX_OFFSET(Actor, tint, 0x5C);
+ASSERT_PSX_OFFSET(Actor, angle, 0x64);
+ASSERT_PSX_OFFSET(Actor, voice_flags, 0x70);
+ASSERT_PSX_OFFSET(Actor, interaction_flags, 0x74);
+ASSERT_PSX_OFFSET(Actor, script_index, 0x77);
+ASSERT_PSX_OFFSET(Actor, callback_index, 0x7A);
+ASSERT_PSX_OFFSET(Actor, message_id, 0x7C);
+ASSERT_PSX_OFFSET(Actor, walk_dest_x, 0x80);
+ASSERT_PSX_OFFSET(Actor, walk_dest_y, 0x84);
+ASSERT_PSX_OFFSET(Actor, best_dist_sq, 0x88);
+ASSERT_PSX_OFFSET(Actor, ext, 0x8C);
+ASSERT_PSX_OFFSET(Actor, fish_row, 0x92);
+ASSERT_PSX_SIZE(Actor, 0x98);
 
 /* The shared 0x74-byte actor prefix used by Actor and ScrollActor. */
 typedef struct ActorBase {
@@ -321,9 +322,9 @@ typedef struct ActorBase {
 ASSERT_OFFSET(ActorBase, direction, 0x08);
 ASSERT_OFFSET(ActorBase, vel, 0x0C);
 ASSERT_OFFSET(ActorBase, pos, 0x34);
-ASSERT_OFFSET(ActorBase, tint, 0x5C);
-ASSERT_OFFSET(ActorBase, voice_flags, 0x70);
-ASSERT_SIZE(ActorBase, 0x74);
+ASSERT_PSX_OFFSET(ActorBase, tint, 0x5C);
+ASSERT_PSX_OFFSET(ActorBase, voice_flags, 0x70);
+ASSERT_PSX_SIZE(ActorBase, 0x74);
 DECOMP_STATIC_ASSERT(ActorBase_script_parity, DECOMP_OFFSETOF(ActorBase, script) == DECOMP_OFFSETOF(Actor, script));
 DECOMP_STATIC_ASSERT(ActorBase_tint_parity, DECOMP_OFFSETOF(ActorBase, tint) == DECOMP_OFFSETOF(Actor, tint));
 DECOMP_STATIC_ASSERT(ActorBase_angle_parity, DECOMP_OFFSETOF(ActorBase, angle) == DECOMP_OFFSETOF(Actor, angle));
@@ -338,8 +339,8 @@ typedef struct ScrollActor {
 } ScrollActor;
 
 ASSERT_OFFSET(ScrollActor, base, 0x00);
-ASSERT_OFFSET(ScrollActor, script_state, 0x74);
-ASSERT_SIZE(ScrollActor, 0x80);
+ASSERT_PSX_OFFSET(ScrollActor, script_state, 0x74);
+ASSERT_PSX_SIZE(ScrollActor, 0x80);
 
 /* D_80143F48: the actor the area scroll script runs on (Actor_ScrollScriptStep). */
 extern ScrollActor g_ScrollActor;
@@ -365,9 +366,26 @@ extern Actor* g_CurrentActor; /* 0x80146884 */
 /* D_80146888 */
 extern Actor g_Actors[ACTOR_COUNT + PARTY_ACTOR_COUNT];
 
+/* Stride-matched view of Actor.args[1] used by fishing selection loops. */
+typedef struct FishingSelectionState {
+    s32 state; /* 0x00 */
+    u8  pad[sizeof(Actor) - 0x04];
+} FishingSelectionState;
+
+ASSERT_PSX_SIZE(FishingSelectionState, 0x98);
+
 /* The four party rows that follow the 30 field actor rows in g_Actors; scripts and overlays index them by party slot. */
 /* D_80147A58 */
-extern Actor g_PartyActors[PARTY_ACTOR_COUNT];
+FAKE_ALIAS_DECL(Actor g_PartyActors[PARTY_ACTOR_COUNT]);
+FAKE_ALIAS_DECL(u8 D_80146889[]);
+FAKE_ALIAS_DECL(FishingSelectionState D_801468A4[]);
+FAKE_ALIAS_DECL(u8 D_801468BC[]);
+FAKE_ALIAS_DECL(u8 D_801468E4[]);
+FAKE_ALIAS_DECL(Actor D_80146920);
+FAKE_ALIAS_DECL(WorldPos D_80146954);
+FAKE_ALIAS_DECL(s16 D_80147B26[]);
+FAKE_ALIAS_DECL(u32 D_80147B28);
+FAKE_ALIAS_DECL(u32 D_80147B5C);
 
 /* D_80147CB8 */
 extern ActorTurnRamp g_ActorTurnRamps[ACTOR_TURN_RAMP_COUNT];

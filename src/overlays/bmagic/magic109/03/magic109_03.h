@@ -28,8 +28,8 @@ ASSERT_OFFSET(Magic109Task, timer, 0x0A);
 ASSERT_OFFSET(Magic109Task, twist_down, 0x0B);
 ASSERT_OFFSET(Magic109Task, screen_x, 0x2E);
 ASSERT_OFFSET(Magic109Task, screen_y, 0x30);
-ASSERT_OFFSET(Magic109Task, twist, 0x64);
-ASSERT_SIZE(Magic109Task, 0x68);
+ASSERT_PSX_OFFSET(Magic109Task, twist, 0x64);
+ASSERT_PSX_SIZE(Magic109Task, 0x68);
 DECOMP_STATIC_ASSERT(Magic109Task_script_parity,
                      DECOMP_OFFSETOF(Magic109Task, script) == DECOMP_OFFSETOF(Actor, script));
 DECOMP_STATIC_ASSERT(Magic109Task_twist_parity, DECOMP_OFFSETOF(Magic109Task, twist) == DECOMP_OFFSETOF(Actor, angle));

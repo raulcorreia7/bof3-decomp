@@ -26,10 +26,10 @@ MATCH static void Area_HugeSlugShakeNudgeY(void) {
     Actor* work;
     s32    i;
 
-    i      = 0;
-    work   = SELF(Actor);
-    g_Self = D_80146920;
-    actor  = (Actor*)D_80146920;
+    i    = 0;
+    work = SELF(Actor);
+    SELF_SET(&D_80146920);
+    actor = &D_80146920;
     do {
         actor->pos.y.fixed += 0x400;
         i++;
@@ -58,10 +58,10 @@ MATCH static void Area_HugeSlugShakeBackY(void) {
     Actor* work;
     s32    i;
 
-    i      = 0;
-    work   = SELF(Actor);
-    g_Self = D_80146920;
-    actor  = (Actor*)D_80146920;
+    i    = 0;
+    work = SELF(Actor);
+    SELF_SET(&D_80146920);
+    actor = &D_80146920;
     do {
         actor->pos.y.fixed -= 0x400;
         i++;
@@ -77,10 +77,10 @@ MATCH static void Area_HugeSlugShakeNudgeX(void) {
     Actor* work;
     s32    i;
 
-    i      = 0;
-    work   = SELF(Actor);
-    g_Self = D_80146920;
-    actor  = (Actor*)D_80146920;
+    i    = 0;
+    work = SELF(Actor);
+    SELF_SET(&D_80146920);
+    actor = &D_80146920;
     do {
         actor->pos.x.fixed += 0x400;
         i++;
@@ -109,10 +109,10 @@ MATCH static void Area_HugeSlugShakeBackX(void) {
     Actor* work;
     s32    i;
 
-    i      = 0;
-    work   = SELF(Actor);
-    g_Self = D_80146920;
-    actor  = (Actor*)D_80146920;
+    i    = 0;
+    work = SELF(Actor);
+    SELF_SET(&D_80146920);
+    actor = &D_80146920;
     do {
         actor->pos.x.fixed -= 0x400;
         i++;
@@ -270,8 +270,8 @@ MATCH static void Area_HugeSlugRaysStep(void) {
 /* func_801F369C */
 MATCH static void Area_HugeSlugDrawRays(s32 level) {
     POLY_FT4* prim;
-    long      depth;
-    long      flag;
+    s32       depth;
+    s32       flag;
     s32       i;
     s32       j;
     s32       phase;
@@ -318,8 +318,8 @@ MATCH static void Area_HugeSlugDrawRays(s32 level) {
             setVector(&g_ScratchPadVectors[2], x_lo, y_hi, z);
             setVector(&g_ScratchPadVectors[3], x_hi, y_hi, z);
             RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                          &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2,
-                          (long*)&prim->x3, &depth, &flag);
+                          &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
+                          &depth, &flag);
 
             setUV4(prim, 0xE0, 0x30, 0xFF, 0x30, 0xE0, 0x4F, 0xFF, 0x4F);
             prim->tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 704, 256);
@@ -335,7 +335,7 @@ MATCH static void Area_HugeSlugDrawRays(s32 level) {
         FAKE_BARRIER();
         FAKE_ORDER_FENCE();
         setVector(&g_ScratchPadVectors[0], center_x, band_y, glow_z);
-        RotTransPers(g_ScratchPadVectors, (long*)g_ScratchPad.screen, &depth, &flag);
+        RotTransPers(g_ScratchPadVectors, (s32*)g_ScratchPad.screen, &depth, &flag);
 
         half = abs(3 - ((g_FrameCount / 3 + i) & 7)) + 0x10;
         prim = (POLY_FT4*)g_GfxPrimCursor;
@@ -442,8 +442,8 @@ MATCH static void Area_HugeSlugColumnFade(void) {
 /* func_801F3F04 */
 MATCH static void Area_HugeSlugDrawColumn(s32 steps) {
     POLY_FT4* prim;
-    long      depth;
-    long      flag;
+    s32       depth;
+    s32       flag;
     s32       i;
     s32       phase;
     s32       step;
@@ -465,7 +465,7 @@ MATCH static void Area_HugeSlugDrawColumn(s32 steps) {
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
         setVector(&g_ScratchPadVectors[0], x, y, top - step - i * steps * 8);
-        RotTransPers(g_ScratchPadVectors, (long*)g_ScratchPad.screen, &depth, &flag);
+        RotTransPers(g_ScratchPadVectors, (s32*)g_ScratchPad.screen, &depth, &flag);
         spread   = step / 16 + 4 + ((i < 4) ? i * steps / 2 : steps * 2);
         band     = ((7 - i) * 8 + (7 - phase)) << 17;
         shade    = 8 - steps;

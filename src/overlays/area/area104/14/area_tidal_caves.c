@@ -24,7 +24,7 @@ MATCH void func_801F4238(void) {
 MATCH static void Area_UpdateStepGauge(void) {
     Actor* work = SELF(Actor);
 
-    ((Callback*)D_801F6B10)[work->header.step]();
+    D_801F6B10[work->header.step]();
     Area_UpdateRunGauge();
 }
 
@@ -36,7 +36,7 @@ static void func_801F6774(void);
 static void func_801F6368(void);
 
 /* func_801F4608 */
-MATCH static void Area_TidalCavesWalkLeaderByPad(s32 input) {
+MATCH void Area_TidalCavesWalkLeaderByPad(s32 input) {
     AREA_WALK_BY_PAD(Area_TryFreeFacingStep, Area_TestViewInput, Area_InteractStep);
 }
 
@@ -50,7 +50,7 @@ MATCH static u8 Area_TurnToFreeFacing(s32 x, s32 y, s32 dir) {
 
     if ((u8)dir != 0xFF) {
         tries                  = 0;
-        SELF(Actor)->direction = CALL_AS(s32 (*)(), Area_ActorFacingToward)();
+        SELF(Actor)->direction = Area_ActorFacingToward(x, y, dir);
         do {
             if (Actor_StepWalk() == 0 && Actor_FindInRange(x, y, 0) == -1) {
                 break;
@@ -74,7 +74,7 @@ MATCH static u8 Area_TurnToFreeFacing(s32 x, s32 y, s32 dir) {
 
 /* func_801F4D24 */
 
-MATCH static void func_801F4DE0(void) {
+MATCH void func_801F4DE0(void) {
     u8 count;
 
     g_Game.current->u.field.mode.unsigned_value = 1;
@@ -317,7 +317,7 @@ MATCH void Area_BuildMinimap(void) {
     }
     D_80145A54[g_GfxTransferCount]      = 0x380;
     D_80145A54[g_GfxTransferCount + 20] = 0x100;
-    (&D_80145A04)[g_GfxTransferCount]   = AREA_CODE_BASE;
+    D_80145A04[g_GfxTransferCount]      = AREA_CODE_BASE;
     g_GfxTransferCount++;
     D_800396C0[0] = 0xFE10;
     D_800396C0[1] = 0xDC00;

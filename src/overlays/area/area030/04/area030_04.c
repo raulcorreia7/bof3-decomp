@@ -169,7 +169,7 @@ MATCH void Fishing_LoadAreaClut(void) {
         dest += 2;
     } while (i < 31);
 
-    D_800396C0                 = 0;
+    D_800396C0[0]              = 0;
     D_800396FE                 = 0;
     g_GfxPalettePending        = 1;
     SELF(FishingState)->unk_5C = 1;
@@ -270,7 +270,7 @@ MATCH void Fishing_InitHUDClut(void) {
         dest += 1;
     } while (i < 31);
 
-    D_800396C0                      = 0;
+    D_800396C0[0]                   = 0;
     D_800396FE                      = 0;
     SELF(FishingState)->saved_index = SELF(FishingState)->saved_value_27;
     SELF(FishingState)->flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
@@ -3781,7 +3781,7 @@ MATCH void Fishing_EntryRun(void) {
 MATCH void Fishing_EntryBegin(void) {
     FishingState* work;
     FishingState* state;
-    u8*           panel;
+    PartyMember*  panel;
     s16           distance;
     u8            flag;
 
@@ -5550,11 +5550,11 @@ MATCH void Fishing_RunSubStep_801DD95C(void) {
 MATCH void Fishing_SurveyPond(void) {
     SVECTOR  pos;
     s16      sxy[4];
-    long     depth;
-    long     flag;
-    long*    flag_out;
-    long*    depth_out;
-    long*    sxy_out;
+    s32      depth;
+    s32      flag;
+    s32*     flag_out;
+    s32*     depth_out;
+    s32*     sxy_out;
     s32      y;
     s32      line_offset;
     s32      i;
@@ -5574,7 +5574,7 @@ MATCH void Fishing_SurveyPond(void) {
     }
     i = 1;
     if (0x4 & g_FrameCount) {
-        sxy_out     = (long*)sxy;
+        sxy_out     = (s32*)sxy;
         depth_out   = &depth;
         flag_out    = &flag;
         gray        = 0x80;
@@ -5984,7 +5984,7 @@ MATCH static void Fishing_UpdateFish(void) {
     table = g_FishingFishStepHandlers;
     base  = -0x40;
     off   = 0;
-    for (; i < 30; i++, off += 0x98) {
+    for (; i < 30; i++, off += sizeof(Actor)) {
         FishingState* record;
         u8*           current;
 
@@ -5994,9 +5994,9 @@ MATCH static void Fishing_UpdateFish(void) {
         }
 
         /* FAKE: retail reads g_Actors as u8[]. */
-        current        = &((u8*)g_Actors)[off];
-        g_Self         = current;
-        g_CurrentActor = current;
+        current = &((u8*)g_Actors)[off];
+        SELF_SET(current);
+        g_CurrentActor = (Actor*)current;
         table[current[1]]();
 
         record = SELF(FishingState);
@@ -7051,7 +7051,7 @@ MATCH static s32 Fishing_TotalScore(void) {
 /* Runs the AREA030 per-frame update chain. */
 /* func_801E0BD0 */
 MATCH void Fishing_RunFrame(void) {
-    func_80199440();
+    Party_RunFrame();
     Fishing_UpdateFish();
     Camera_Update();
     Area_QueuePartyDraw();
@@ -7237,8 +7237,8 @@ MATCH static void Fishing_DrawRank(s16 x, s16 y) {
         index++;
     }
 
-    record        = &icons.records[index];
-    D_801454EC[0] = index;
+    record     = &icons.records[index];
+    D_801454EC = index;
     Fishing_DrawSprite(record->icon, GFX_LAYER_UI, (x + 29), (y + 29));
     if (record->first != 0) {
         Fishing_DrawSprite(72, GFX_LAYER_UI, (record->offset + 29 + x), (y + 33));

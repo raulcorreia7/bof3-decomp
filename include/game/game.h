@@ -16,6 +16,7 @@
 #include "game/text.h"
 #include "gfx/vram.h"
 #include "common/callback.h"
+#include "sys/actor.h"
 #include "types.h"
 
 /* Rows in the palette fade table g_PaletteFades. */
@@ -58,7 +59,7 @@ typedef struct PaletteFade {
 } PaletteFade;
 
 ASSERT_OFFSET(PaletteFade, target, 0x08);
-ASSERT_SIZE(PaletteFade, 0x0C);
+ASSERT_PSX_SIZE(PaletteFade, 0x0C);
 
 /* One 4-byte step of a palette animation: the destination and source cell
  * columns, the cells to copy and the frames to hold. A step whose first byte is
@@ -88,10 +89,10 @@ typedef struct GraphicsPaletteAnimation {
 } GraphicsPaletteAnimation;
 
 ASSERT_OFFSET(GraphicsPaletteAnimation, flags, 0x00);
-ASSERT_OFFSET(GraphicsPaletteAnimation, source_table, 0x04);
-ASSERT_OFFSET(GraphicsPaletteAnimation, current_entry, 0x08);
-ASSERT_OFFSET(GraphicsPaletteAnimation, owner, 0x0C);
-ASSERT_SIZE(GraphicsPaletteAnimation, 0x10);
+ASSERT_PSX_OFFSET(GraphicsPaletteAnimation, source_table, 0x04);
+ASSERT_PSX_OFFSET(GraphicsPaletteAnimation, current_entry, 0x08);
+ASSERT_PSX_OFFSET(GraphicsPaletteAnimation, owner, 0x0C);
+ASSERT_PSX_SIZE(GraphicsPaletteAnimation, 0x10);
 
 /* D_80145BD4 */
 extern PaletteFade g_PaletteFades[PALETTE_FADE_COUNT];
@@ -110,7 +111,8 @@ typedef struct GameAreaState {
     /* 0x02 */ u8  request_flags;
     /* 0x03 */ u8  cell_type;
     /* 0x04 */ u16 last_area_id;
-    /* 0x06 */ u16 last_cell_type;
+    /* 0x06 */ u8  last_cell_type;
+    /* 0x07 */ u8  unk_07;
     /* 0x08 */ u32 last_x;
     /* 0x0C */ u32 last_y;
     /* 0x10 */ u16 request_area_id;
@@ -147,9 +149,9 @@ FAKE_ALIAS_DECL(u16 g_GameLastAreaId);
 /* GAME.EMI#0 exports: the frontend's data and entry points, in address order. */
 
 /* D_80143F14 */
-extern u32 g_GameEntryPosX;
+FAKE_ALIAS_DECL(u32 g_GameEntryPosX);
 /* D_80143F18 */
-extern u32 g_GameEntryPosY;
+FAKE_ALIAS_DECL(u32 g_GameEntryPosY);
 /* D_80143F1F */
 FAKE_ALIAS_DECL(u8 g_GamePrevSelection);
 /* D_80195FE0 */
@@ -212,23 +214,23 @@ extern Callback      g_UIPanelTaskStepHandlers[4];
 extern u8*           g_ItemCategoryLabelPointers[5];
 /* D_801C7C70 */
 extern Callback      g_ActorTypes[187];
-extern u8            D_801C7F74[];
+FAKE_ALIAS_DECL(u8 D_801C7F74[]);
 /* g_ActorScreenSpriteModeHandlers */
-extern Callback      g_ActorScreenSpriteModeHandlers[3];
+extern Callback g_ActorScreenSpriteModeHandlers[3];
 /* D_801C809C */
-extern u8            s_ActorScreenSpriteScripts[8];
+extern u8       s_ActorScreenSpriteScripts[8];
 /* g_ActorScreenSpriteTypeHandlers */
-extern Callback      g_ActorScreenSpriteTypeHandlers[6];
+extern Callback g_ActorScreenSpriteTypeHandlers[6];
 /* g_ActorScreenSpriteDriftModeHandlers */
-extern Callback      g_ActorScreenSpriteDriftModeHandlers[3];
+extern Callback g_ActorScreenSpriteDriftModeHandlers[3];
 /* g_ActorScreenSpriteDriftTypeHandlers */
-extern Callback      g_ActorScreenSpriteDriftTypeHandlers[6];
+extern Callback g_ActorScreenSpriteDriftTypeHandlers[6];
 /* D_801C80E0 */
-extern Callback      g_CameraAnglePanModeHandlers[3];
+extern Callback g_CameraAnglePanModeHandlers[3];
 /* D_801C80EC */
-extern Callback      g_CameraZoomPanModeHandlers[3];
+extern Callback g_CameraZoomPanModeHandlers[3];
 /* D_801C80F8 */
-extern Callback      g_ActorTossModeHandlers[4];
+extern Callback g_ActorTossModeHandlers[4];
 
 /* Launch of a tossed actor: initial vertical speed and the gravity pulling it back, both 16.16. */
 typedef struct ActorToss {
@@ -453,7 +455,7 @@ extern u8        D_801CD8C0;
 extern u8        D_801CD8C4;
 extern u8        D_801CD8C8;
 extern s32       D_801CD8CC;
-extern u8        D_801CD8D0[116];
+extern ActorBase D_801CD8D0;
 /* D_801CD950 */
 extern u8        s_PartySlotOrder[4];
 extern s32       D_801CD954;

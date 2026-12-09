@@ -82,8 +82,8 @@ MATCH void Area_DrawHUD(s16 x, s16 y) {
    func_801F3E3C (area151), func_801F3D90 (area152) */
 MATCH static void Area_DrawGradientDiamond(s16 x, s16 y) {
     MATRIX   matrix;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     POLY_G4* prim;
 
     PushMatrix();
@@ -102,7 +102,7 @@ MATCH static void Area_DrawGradientDiamond(s16 x, s16 y) {
 
     SetPolyG4(prim);
     RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3],
-                  (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &depth, &flag);
+                  (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3, &depth, &flag);
     setRGB0(prim, 0xFF, 0, 0);
     setRGB1(prim, 0x80, 0, 0x80);
     setRGB2(prim, 0x80, 0, 0x80);

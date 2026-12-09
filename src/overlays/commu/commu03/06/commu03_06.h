@@ -13,7 +13,6 @@
 #define COMMU03_STEP1_COUNT 2
 #define COMMU03_STEP2_COUNT 4
 /* g_FairyRooms + 3: the selected room's cue count. */
-extern u8 D_801457AB[];
 
 /* D_801D18C8 */
 extern Callback g_Commu03StepHandlers[COMMU03_STEP_COUNT];

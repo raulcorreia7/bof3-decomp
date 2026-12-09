@@ -6,7 +6,6 @@
 #include "overlays/bmagic/bmagic.h"
 
 /* D_1F800034 read unsigned: the screen x and y RotTransPers writes. */
-extern u16 D_1F800034_U16[2];
 
 /* D_801EEC04 */
 extern BMagicCastStepHandlers g_BMagicOverlayModeHandlers;

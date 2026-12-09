@@ -9,69 +9,37 @@
 #include <stdio.h>
 #include <strings.h>
 
-/* The battle choice panel (panel task 16) while it lists one member's abilities. The setup steps the
- * pointer three records on to the cursor frame (panel task 19). */
-typedef struct BattleAbilityPanel {
-    u8   active;
-    u8   panel;
-    u8   mode;
-    u8   state;
-    Pos2 pos;
-    u8   type; /* 0x08: as MenuChoicePanel.type */
-    u8   unk_09;
-    u8   member;       /* 0x0A: the party member; indexes D_801454F4 */
-    u8   ability_type; /* 0x0B: Party_GetAbilities' type */
-    u8   cursor;       /* 0x0C: the cursor's row */
-    u8   drawn_cursor; /* 0x0D: 0xFF when none */
-    u8   pad_0E[2];
-    s16  first_row; /* 0x10: the first row shown */
-    s16  scroll;    /* 0x12: 0xF0 or 0x10 while the list scrolls a row */
-    u16  tab_switchable;
-    u8   pad_16[sizeof(MenuPanelTask) - 0x16];
-} BattleAbilityPanel;
-
-ASSERT_OFFSET(BattleAbilityPanel, member, 0x0A);
-ASSERT_OFFSET(BattleAbilityPanel, first_row, 0x10);
-ASSERT_OFFSET(BattleAbilityPanel, tab_switchable, 0x14);
-ASSERT_SIZE(BattleAbilityPanel, MENU_PANEL_TASK_SIZE);
-
-/* Panel task 16 in its two modes. */
-typedef union BattleChoicePanel {
-    MenuChoicePanel    items;
-    BattleAbilityPanel abilities;
-} BattleChoicePanel;
-
-ASSERT_SIZE(BattleChoicePanel, 0x24);
+/* BattleAbilityPanel and BattleChoicePanel live in include/menu/panel.h. */
 
 typedef struct BattleEffectStepHandlers {
     Callback steps[3];
 } BattleEffectStepHandlers;
 
-ASSERT_SIZE(BattleEffectStepHandlers, 0x0C);
+ASSERT_PSX_SIZE(BattleEffectStepHandlers, 0x0C);
 
 typedef struct BattleSelectionEffectModeHandlers {
     Callback modes[4];
 } BattleSelectionEffectModeHandlers;
 
-ASSERT_SIZE(BattleSelectionEffectModeHandlers, 0x10);
+ASSERT_PSX_SIZE(BattleSelectionEffectModeHandlers, 0x10);
 
 typedef struct BattleChoicePanelModeHandlers {
     Callback modes[5];
 } BattleChoicePanelModeHandlers;
 
-ASSERT_SIZE(BattleChoicePanelModeHandlers, 0x14);
+ASSERT_PSX_SIZE(BattleChoicePanelModeHandlers, 0x14);
 
 typedef struct BattleChoicePanelStepHandlers {
     Callback steps[3];
 } BattleChoicePanelStepHandlers;
 
-ASSERT_SIZE(BattleChoicePanelStepHandlers, 0x0C);
+ASSERT_PSX_SIZE(BattleChoicePanelStepHandlers, 0x0C);
 
 typedef struct BattleGeneListStepHandlers {
     Callback steps[5];
 } BattleGeneListStepHandlers;
 
-ASSERT_SIZE(BattleGeneListStepHandlers, 0x14);
+ASSERT_PSX_SIZE(BattleGeneListStepHandlers, 0x14);
 
 /* FAKE: the callers pass the counter as volatile and the delta as s32, which the real prototype (u16*, s16) lacks. */
 #define Char_AddStat                   ((s16 (*)(volatile u16*, s32))Char_AddStat)
@@ -147,7 +115,7 @@ typedef struct BattleSelectionAction {
     u32      unk_04;
 } BattleSelectionAction;
 
-ASSERT_SIZE(BattleSelectionAction, 0x8);
+ASSERT_PSX_SIZE(BattleSelectionAction, 0x8);
 
 /* Player flag record of the selection table: stride 0x140, flag word at the
  * record's +0x128 (the table's base symbol D_80145FB8). */
@@ -156,7 +124,7 @@ typedef volatile struct BattleSelectionPlayer {
     u8           pad_04[sizeof(PartyMember) - 0x04];
 } BattleSelectionPlayer;
 
-ASSERT_SIZE(BattleSelectionPlayer, 0x140);
+ASSERT_PSX_SIZE(BattleSelectionPlayer, 0x140);
 
 typedef struct BattleStatDisplayTemplate {
     s16 max_hp;         /* 0x00 */
@@ -175,13 +143,7 @@ ASSERT_SIZE(BattleStatDisplayTemplate, 0x18);
  * widths, matching its exact twin func_800ADA4C). +0x120/+0x124/+0x128 alias
  * D_80145FB0 (u8), D_80145FB4[i].flags (u32) and D_80145FB8[i].flags
  * (u32); 0x9F..0xA3 is the element-slot byte run Battle_SumElementDamage reads. */
-typedef struct BattlePlayerDamageStatus {
-    volatile u32 flags;
-    volatile u32 flags_04;
-    u8           pad_08[sizeof(PartyMember) - 0x08];
-} BattlePlayerDamageStatus;
-
-ASSERT_SIZE(BattlePlayerDamageStatus, 0x140);
+/* BattlePlayerDamageStatus lives in include/game/state.h. */
 
 typedef struct BattleLocalOffsets {
     s16 values[4][2];
@@ -192,22 +154,13 @@ ASSERT_SIZE(BattleLocalOffsets, 0x10);
 /* Declarations and record types this target owns; the units below carried
  * the same text in their own file-local copies.
  * Evidence: tasks/types-all/decl-census.tsv, tasks/types-all/inventory.tsv. */
-typedef struct BattleSlot {
-    u8 slot_00;
-    u8 slot_01;
-    u8 slot_02;
-    u8 gate_03;
-} BattleSlot;
-
-ASSERT_SIZE(BattleSlot, 0x4);
-
 typedef struct BattleTargetSelection {
     u8   sel;
     u8   unk_01[0x0B];
     s16* record;
 } BattleTargetSelection;
 
-ASSERT_SIZE(BattleTargetSelection, 0x10);
+ASSERT_PSX_SIZE(BattleTargetSelection, 0x10);
 
 /* What a triggered event packet changes in the enemy (BattleEventPacket.effect_type). Battle_ApplyEnemyEvent
  * applies it, then always copies the packet's choice_ai and eight skills into the enemy, rescales its stats and
@@ -554,51 +507,35 @@ extern u8                     D_800B7088[][2]; /* Flag bytes cleared at a two-by
 extern u8                     D_800B70B8[];
 extern u16                    D_800E405E;
 /* Playable-character records are byte-addressed; each typed record is 0xA4 bytes. */
-extern volatile u32           D_80144F60[];
-extern u8                     D_801454FD; /* plain: Battle_SelectItem stores it outside the volatile order */
-extern volatile u8            D_801454FE;
-extern volatile u8            D_801454FF;
+FAKE_ALIAS_DECL(volatile u32 D_80144F60[]);
+FAKE_ALIAS_DECL(u8 D_801454FD); /* plain: Battle_SelectItem stores it outside the volatile order */
+FAKE_ALIAS_DECL(volatile u8 D_801454FE);
+FAKE_ALIAS_DECL(volatile u8 D_801454FF);
 /* D_80145500 */
-extern BattleSlot             g_BattleTargetRows[];
-extern BattleSlot             D_80145518[];
-extern u8                     D_8014551B;
-/* Battler base halfwords, one u16 per 0x140-byte player record. */
-extern volatile BattlePlayerDamageStatus D_80145FB4[];
-/* Selection row table: player rows for slots 0-2, indexed by battler slot. */
-extern BattleSelectionPlayer             D_80145FB8[];
+FAKE_ALIAS_DECL(u8 D_8014551B);
+/* D_80145FB4 and D_80145FB8 live in include/game/state.h. */
 /* FAKE: g_Battle.ui_step as a global of its own; the sites that use it match only with a separate symbol. */
-extern volatile u8                       g_BattleUIStep;
+FAKE_ALIAS_DECL(volatile u8 g_BattleUIStep);
 
-extern BattleSelectionState      D_801462F0_state;
+FAKE_ALIAS_DECL(BattleSelectionState D_801462F0_state);
 /* FAKE: g_Battle.active_battler as a global of its own; the sites that use it match only with a separate symbol. */
-extern volatile u8               g_BattleActiveBattler;
+FAKE_ALIAS_DECL(volatile u8 g_BattleActiveBattler);
 /* Per-access views of a symbol at the same address, named by an `alias = true` row in config/symbols/<image>.toml (this image's
  * table or battle/battle/03's). Units that need retail's separate %hi/%lo pair for one cell use them; a cast of the
  * canonical symbol merges the pair and changes the bytes. */
-extern u8                        g_BattleActiveBattler_nv;
+FAKE_ALIAS_DECL(u8 g_BattleActiveBattler_nv);
 /* FAKE: g_Battle.target as a global of its own; the sites that use it match only with a separate symbol. */
-extern volatile u8               g_BattleTarget;
-extern u8                        g_BattleTarget_nv;
-extern u16                       D_801463B4;
+FAKE_ALIAS_DECL(volatile u8 g_BattleTarget);
+FAKE_ALIAS_DECL(u8 g_BattleTarget_nv);
+FAKE_ALIAS_DECL(u16 D_801463B4);
 /* D_801463D8 */
-/* D_80148570: g_UIPanelTasks[16] under its own symbol, in the item mode or the ability mode. */
-extern BattleChoicePanel         g_BattleChoicePanel;
-extern u8                        D_80148594;
-extern u16                       D_80148598;
-extern u16                       D_8014859A;
-extern volatile u8               D_801485B8;
-extern s8                        D_801485B9;
-extern s8                        D_801485BA;
-extern s16                       D_801485BC;
-extern s16                       D_801485BE;
-extern s16                       D_801485CA;
-extern u8*                       D_801485D8;
-extern volatile u16              D_801485EC;
-extern s16                       D_801485EE;
-extern volatile s16              D_80148628;
-extern volatile u16              D_8014862A;
-extern volatile u8               D_8014862F;
-extern volatile u8               D_80148654;
+/* g_BattleChoicePanel and D_80148594..D_801485BE live in include/menu/panel.h. */
+FAKE_ALIAS_DECL(s16 D_801485CA);
+FAKE_ALIAS_DECL(u8* D_801485D8);
+FAKE_ALIAS_DECL(volatile u16 D_801485EC);
+FAKE_ALIAS_DECL(s16 D_801485EE);
+FAKE_ALIAS_DECL(volatile u8 D_8014862F);
+FAKE_ALIAS_DECL(volatile u8 D_80148654);
 extern u8                        D_80148656;
 /* Proven game-RAM base for battle state (0x80140000). Battle_ResetPartyStats already
  * references it through a local extern of this exact type. */
@@ -866,6 +803,7 @@ u8          Battle_PickAbility(u8 battler_index, u8 selection_type);
 extern u8   Battle_RollElementHit(u8 battler_index, u8 selection_type, u16 input_mask);
 u8          Battle_RollKyrieHit(u8 battler_index, u8 selection_type);
 
+/* func_800A3DF8 */
 u8          Battle_RollStatusHit(u8 battler_index, u8 selection_type);
 void        Battle_MarkDamageApplied(void);
 /* func_800A403C */
@@ -878,9 +816,13 @@ u8          Battle_TryAddStatus(s32 status_mask);
 /* func_800A4294 */
 s16         Battle_RollHPDamage(s32 divisor);
 void        Battle_UpdateMemberActEffect(void);
+/* func_800A94A8 */
 u8          Battle_PickRandomLivingSlot(void);
+/* func_800A99AC */
 s32         Battle_AnyDamagePending(void);
+/* func_800A9A84 */
 s32         Battle_CanUseAbilityOnTarget(void);
+/* func_800A9B44 */
 s32         Battle_CanUseItemOnTarget(void);
 /* func_800ABBE0 */
 extern void Battle_LoadScriptedEncounter(void);
@@ -1012,14 +954,15 @@ u8   Battle_TargetNext(u32 start_slot);
 /* func_801DB6F4 */
 s32  Battle_WrapTargetIndex(s32 max_index, s32 min_index, s32 index);
 /* func_801DD978 */
-void func_801DD978(void);
+void Battle_PickTopLevelEnemy(void);
 u8   Battle_RestoreItem(u32 counter_index, u32 packed_value);
 /* The panel scale helper lives in battle/battle/03 (src/overlays/battle/battle/03/
  * Battle_ScaleStat.c). Its retail body multiplies $a0 by $a1 and reads no other
  * argument, and every call site in this target passes two words, so the
  * helper takes two parameters. */
 /* Multiplies a permanent stat by its dragon form percentage. */
-s16  func_801DE0F8(s32 base, s32 percent);
+/* func_801DE0F8 */
+s16  Battle_ScaleByPercent(s32 base, s32 percent);
 /* Multiplies its inputs and divides by 100. */
 s16  Battle_ScaleRate(s32 base, s32 percent);
 
@@ -1032,7 +975,8 @@ void Battle_AddMessage(u32 index, u32 record_type, u8* text);
 /* func_801DE94C */
 /* func_801DEA64 */
 void Battle_ShowMessage(void* message_slot);
-s32  func_801DEE4C(void);
+/* func_801DEE4C */
+s32  Battle_IsPartyMemberBlocked(void);
 /* Battle effect overlay entry points referenced by g_BattleSelections. */
 void func_801EEC10(void);
 void func_801EEC14(void);
@@ -1063,7 +1007,7 @@ void func_801EFD30(void);
 /* func_801AF930 */
 void UI_ListDrawAbilityRow(s32 x, s32 y, u8 shade, u8 element, u8* name, u8 cost, u8 flags);
 
-extern u8 g_BattleUIStep_nv;
+FAKE_ALIAS_DECL(u8 g_BattleUIStep_nv);
 
 /* Store half the calculated damage and queue its animation. */
 static inline void Battle_ApplyHalfDamageAnim(s32 anim) {
@@ -1133,15 +1077,16 @@ static inline u8 Battle_RollHitForSelection(u8 selection_type, s16 (*hit_rate)(u
     s16 temp;
     u8  ret;
 
-    roll_seed = *(u16*)&D_801EC312;
+    roll_seed = g_BattleCalcStats[1].intelligence;
     threshold = (roll_seed / 5) + BATTLE_HIT_THRESHOLD_BASE;
     if (threshold >= BATTLE_HIT_THRESHOLD_MAX + 1) {
         threshold = BATTLE_HIT_THRESHOLD_MAX;
     }
-    rate = *(u16*)&D_801EC2F2;
+    rate = g_BattleCalcStats[0].intelligence;
     rate = BATTLE_HIT_RATE_BASE - (rate / 5);
     CLAMP_MIN(rate, BATTLE_HIT_RATE_MIN);
-    temp = hit_rate((s32)(selection_type & BYTE_MASK), (s32)(D_801CA71C[g_Battle.action_id].mask & ELEM_ALL));
+    temp = hit_rate((s32)(selection_type & BYTE_MASK),
+                    (s32)((*(u16*)&g_Abilities[g_Battle.action_id].element) & ELEM_ALL));
     if (temp == -1) {
         ret = 0;
     } else {

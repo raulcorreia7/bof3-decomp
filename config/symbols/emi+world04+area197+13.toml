@@ -1,5 +1,5 @@
 ["emi/world04/area197/13"]
-g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
+g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_ChimeraShardsUpdate = { addr = 0x801F2C04, type = "func", source = "Dispatches the shard effect's mode routines; port routine at the same address as evidence" }
 Area_ChimeraShardsFall = { addr = 0x801F2DA4, type = "func", source = "Moves the chips and dots while the effect falls; port routine as evidence" }
 Area_ClearActor = { addr = 0x801F2E54, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
@@ -26,8 +26,8 @@ Area_RunSubStep = { addr = 0x801F3F3C, type = "func", source = "dispatch table i
 Area_SkipScriptIfAdultRyu = { addr = 0x801F4124, type = "func", source = "Entry slot 9 of the 19-pointer area script-call table; adds 3 to the script cursor when g_Game.current chr.character_id is CHAR_ID_RYU_ADULT." }
 Area_ChimeraEvent = { addr = 0x801F4164, type = "func", source = "event tail with the Chimera steps" }
 Area_MyriaChimeraStepHook = { addr = 0x801F41F4, type = "func", source = "starts the event when stepping on the marked cells of cell type 4" }
-g_AreaChimeraShardsModeHandlers = { addr = 0x801F431C, source = "routine table dispatched by Area_ChimeraShardsUpdate (Mode byte)" }
-g_AreaChimeraFloorStepHandlers = { addr = 0x801F4368, source = "table Area_ChimeraFloorUpdate dispatches by its mode, step or sub-step index" }
+g_AreaChimeraShardsModeHandlers = { addr = 0x801F431C, type = "Callback", size = 0xC, source = "routine table dispatched by Area_ChimeraShardsUpdate (Mode byte)" }
+g_AreaChimeraFloorStepHandlers = { addr = 0x801F4368, size = 0xC, source = "table Area_ChimeraFloorUpdate dispatches by its mode, step or sub-step index" }
 g_AreaLoad = { addr = 0x801F49E8, size = 0x44, source = "Area program header." }
-g_PartyMemberMessages = { addr = 0x801F4A2C, size = 0x54, source = "Tag and message id pairs of the party member talk: UI_MessageShowParty matches each tags[i] against byte 0 of a party member row and starts messages[i] with UI_MessageStartArea." }
-g_AreaSubStepHandlers = { addr = 0x801F4A80, source = "table of Area_RunSubStep" }
+g_PartyMemberMessages = { addr = 0x801F4A2C, type = "PartyMemberMessages", size = 0x54, source = "Tag and message id pairs of the party member talk: UI_MessageShowParty matches each tags[i] against byte 0 of a party member row and starts messages[i] with UI_MessageStartArea." }
+g_AreaSubStepHandlers = { addr = 0x801F4A80, type = "Callback", size = 0x8, source = "table of Area_RunSubStep" }

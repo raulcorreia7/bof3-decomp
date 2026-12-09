@@ -1,5 +1,5 @@
 ["emi/world04/area174/13"]
-g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
+g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_MyriaRoomParticlesUpdate = { addr = 0x801F2C04, type = "func", source = "Dispatches the particle effect's mode routines; port routine at the same address as evidence" }
 Area_MyriaRoomParticlesStop = { addr = 0x801F2C48, type = "func", source = "clears the particles and advances the mode when work 3 is set" }
 Area_MyriaRoomParticlesEmit = { addr = 0x801F2CA8, type = "func", source = "Adds a free particle every eighth count; port routine as evidence" }

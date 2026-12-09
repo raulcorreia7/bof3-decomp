@@ -11,24 +11,8 @@
 /* D_801448FF */
 /* D_80144900 */
 /* D_80144904 */
-extern volatile u16 SCENA16_D_80010004;
-extern volatile u16 SCENA16_D_80010006;
-extern volatile u16 SCENA16_D_80010008;
-extern u16          SCENA16_D_80010020;
-extern volatile u16 SCENA16_D_80010022;
-extern volatile u8  SCENA16_D_80143C30;
-extern volatile u8  SCENA16_D_80143F03;
-extern u8           SCENA16_D_80143F1D;
-extern s32          SCENA16_D_80143F80;
-extern volatile u8  SCENA16_D_80145988;
-extern u32          SCENA16_D_80145EC4;
-extern u32          SCENA16_D_80145EC8;
-extern volatile u16 SCENA16_D_80146258;
-extern volatile u32 SCENA16_D_80149308;
-extern s32          SCENA16_D_8014930C;
-extern volatile u32 SCENA16_D_80149314;
-extern volatile u16 SCENA16_D_80149322;
-extern volatile u16 SCENA16_D_8014932C;
+/* PSX_ARENA_TEXT message-offset cells read via MEM() in scene_setup.c. */
+extern volatile u8 SCENA16_D_80143F03;
 
 /* Functions, in address order. */
 extern ScenarioHandlers g_Scenario16Handlers;

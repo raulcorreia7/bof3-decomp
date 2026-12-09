@@ -1,7 +1,7 @@
 ["emi/boss/boss001/13"]
 Battle_ShowActorEntry = { addr = 0x800AC844, type = "func", alias = true, source = "Clears the hidden flag of the actor entry entry_id, which draws the battler again." }
 Battle_CopyActorEntry = { addr = 0x800AC870, type = "func", alias = true, source = "Copies a record into the actor entry entry_id: mode 0 copies its state fields and marks the entry, mode 1 copies its position." }
-g_EmiOverlayHeader = { addr = 0x800C1800, source = "the overlay prologue word every overlay starts with, as the menu and commu images" }
+g_EmiOverlayHeader = { addr = 0x800C1800, type = "OverlayHeader", size = 0x4, source = "the overlay prologue word every overlay starts with, as the menu and commu images" }
 jtbl_800C1804 = { addr = 0x800C1804, type = "Callback", size = 0x1C, source = "The switch table of Boss_RunBattleEvent: 7 jump targets of its jr dispatch." }
 Boss_RunMode = { addr = 0x800C1820, type = "func", source = "body runs the table the task mode byte selects" }
 Boss_InitGaryScript = { addr = 0x800C1864, type = "func", source = "body points the enemy at its script, mode handler and steps (Boss_StartEnemyScript)" }
@@ -31,20 +31,20 @@ Boss_InstallBattleHooks = { addr = 0x800C1E50, type = "func", source = "Installs
 Boss_RunBattleEvent = { addr = 0x800C1E88, type = "func", source = "Handles the boss battle events of boss001: g_BossBattleEventHook calls it with the event mode (0 to 6) from the battle loop and tests its u8 result." }
 Boss_ChooseBattleEnding = { addr = 0x800C1FF8, type = "func", source = "Chooses how the boss battle of boss001 ends (g_BattleChooseEndingHook). On defeat sets g_ScenarioState.state_04 to 6 and step_05 to 0x32; otherwise advances g_ScenarioState.step_05. Then runs Battle_EndToArea." }
 Boss_EndBattle = { addr = 0x800C2060, type = "func", source = "Ends the boss battle of boss001 (g_BattleEndHook): for each of battle slots 6 and 7 runs Battle_ShowActorEntry and Battle_CopyActorEntry on the matching enemy battler, takes the actor func_800AC754 returns, finds scene record 0x5F, clears work bytes 0x2A and 0x48, selects script 1 for slot 6 and script 0 for slot 7, and copies the halfwords at bytes 0x58 and 0x5A of that enemy battler into it." }
-g_BossGaryScripts = { addr = 0x800C217C, source = "Animation script ids for the first miner." }
-g_BossGaryCharredScripts = { addr = 0x800C2188, source = "Charred pose script ids for the first miner." }
-g_BossMoguScripts = { addr = 0x800C2194, source = "Animation script ids for the second miner." }
-g_BossMoguCharredScripts = { addr = 0x800C21A0, source = "Charred pose script ids for the second miner." }
-g_BossGarySoundIds = { addr = 0x800C21AC, source = "Sound effect ids for the first miner." }
-g_BossMoguSoundIds = { addr = 0x800C21B4, source = "Sound effect ids for the second miner." }
-g_BossModeHandlers = { addr = 0x800C21BC, source = "table of Boss_RunMode" }
-g_BossStepHandlers = { addr = 0x800C21EC, source = "table Boss_RunStep dispatches by its mode, step or sub-step index" }
-g_BossGaryCollapseStepHandlers = { addr = 0x800C2204, source = "Step handlers for the first miner's charred collapse." }
-g_BossGaryScriptHandlers = { addr = 0x800C2210, source = "Script mode handlers for the first miner." }
-g_BossMoguModeHandlers = { addr = 0x800C221C, source = "Battle mode handlers for the second miner." }
-g_BossMoguHitStepHandlers = { addr = 0x800C224C, source = "table Boss_UpdateStep2 dispatches by its mode, step or sub-step index" }
-g_BossMoguCollapseStepHandlers = { addr = 0x800C2264, source = "Step handlers for the second miner's charred collapse." }
-g_BossMoguScriptHandlers = { addr = 0x800C2270, source = "table Boss_RunMoguScript dispatches by its mode, step or sub-step index" }
+g_BossGaryScripts = { addr = 0x800C217C, type = "u8", size = 0xC, source = "Animation script ids for the first miner." }
+g_BossGaryCharredScripts = { addr = 0x800C2188, type = "u8", size = 0xC, source = "Charred pose script ids for the first miner." }
+g_BossMoguScripts = { addr = 0x800C2194, type = "u8", size = 0xC, source = "Animation script ids for the second miner." }
+g_BossMoguCharredScripts = { addr = 0x800C21A0, type = "u8", size = 0xC, source = "Charred pose script ids for the second miner." }
+g_BossGarySoundIds = { addr = 0x800C21AC, type = "u16", size = 0x8, source = "Sound effect ids for the first miner." }
+g_BossMoguSoundIds = { addr = 0x800C21B4, type = "u16", size = 0x8, source = "Sound effect ids for the second miner." }
+g_BossModeHandlers = { addr = 0x800C21BC, type = "Callback", size = 0x30, source = "table of Boss_RunMode" }
+g_BossStepHandlers = { addr = 0x800C21EC, type = "Callback", size = 0x18, source = "table Boss_RunStep dispatches by its mode, step or sub-step index" }
+g_BossGaryCollapseStepHandlers = { addr = 0x800C2204, type = "Callback", size = 0xC, source = "Step handlers for the first miner's charred collapse." }
+g_BossGaryScriptHandlers = { addr = 0x800C2210, type = "Callback", size = 0xC, source = "Script mode handlers for the first miner." }
+g_BossMoguModeHandlers = { addr = 0x800C221C, type = "Callback", size = 0x30, source = "Battle mode handlers for the second miner." }
+g_BossMoguHitStepHandlers = { addr = 0x800C224C, type = "Callback", size = 0x18, source = "table Boss_UpdateStep2 dispatches by its mode, step or sub-step index" }
+g_BossMoguCollapseStepHandlers = { addr = 0x800C2264, type = "Callback", size = 0xC, source = "Step handlers for the second miner's charred collapse." }
+g_BossMoguScriptHandlers = { addr = 0x800C2270, type = "Callback", size = 0xC, source = "table Boss_RunMoguScript dispatches by its mode, step or sub-step index" }
 Battle_EndToArea = { addr = 0x801DDF28, type = "func", alias = true, source = "Ends the battle without a result panel: sets the battle phase to the result mode at step 3, which reloads the party sprites and the area audio and hands the scene back to its script." }
 Battle_RequestEnemyScript = { addr = 0x801E2314, type = "func", alias = true, source = "Requests the script at index script_index of the current enemy (g_BattleCurrentEnemy) for the task actor, by its facing; bit 0x80 of the script byte sets the actor flag unk_2A." }
 Battle_EnemyRequestStance = { addr = 0x801E35D8, type = "func", source = "script 0, or 8 when defending, then mode + 1" }

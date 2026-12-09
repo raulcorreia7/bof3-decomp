@@ -6,8 +6,6 @@
 #include "overlays/bmagic/bmagic.h"
 
 /* The two colour angles of the full-screen glow, kept as scratch halfwords. */
-extern s16 g_ScratchPadHalves[];
-extern s16 D_1F800002;
 
 void Effect_CountDownAndStep(void);
 void Effect_CountUpAndStep(void);

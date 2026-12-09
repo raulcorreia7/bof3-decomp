@@ -888,22 +888,22 @@ MATCH void SND_BGMResume(s32 cue_id) {
 /* fills the libsnd function table the sequence player dispatches through */
 /* func_80161DC8 */
 MATCH static void SND_SeqInstallFuncs(void) {
-    SsFCALL.noteon                 = _SsNoteOn;
-    SsFCALL.programchange          = _SsSetProgramChange;
-    SsFCALL.metaevent              = _SsGetMetaEvent;
-    SsFCALL.pitchbend              = _SsSetPitchBend;
-    SsFCALL.control[CC_NUMBER]     = _SsSetControlChange;
-    SsFCALL.control[CC_MAINVOL]    = _SsContMainVol;
-    SsFCALL.control[CC_PANPOT]     = _SsContPanpot;
-    SsFCALL.control[CC_DAMPER]     = _SsContDamper;
-    SsFCALL.control[CC_NRPN1]      = _SsContNrpn1;
-    SsFCALL.control[CC_NRPN2]      = _SsContNrpn2;
-    SsFCALL.control[CC_RPN1]       = _SsContRpn1;
-    SsFCALL.control[CC_RPN2]       = _SsContRpn2;
+    SsFCALL.noteon                 = (void (*)())_SsNoteOn;
+    SsFCALL.programchange          = (void (*)())_SsSetProgramChange;
+    SsFCALL.metaevent              = (void (*)())_SsGetMetaEvent;
+    SsFCALL.pitchbend              = (void (*)())_SsSetPitchBend;
+    SsFCALL.control[CC_NUMBER]     = (void (*)())_SsSetControlChange;
+    SsFCALL.control[CC_MAINVOL]    = (void (*)())_SsContMainVol;
+    SsFCALL.control[CC_PANPOT]     = (void (*)())_SsContPanpot;
+    SsFCALL.control[CC_DAMPER]     = (void (*)())_SsContDamper;
+    SsFCALL.control[CC_NRPN1]      = (void (*)())_SsContNrpn1;
+    SsFCALL.control[CC_NRPN2]      = (void (*)())_SsContNrpn2;
+    SsFCALL.control[CC_RPN1]       = (void (*)())_SsContRpn1;
+    SsFCALL.control[CC_RPN2]       = (void (*)())_SsContRpn2;
     SsFCALL.control[CC_BANKCHANGE] = 0;
     SsFCALL.control[CC_EXTERNAL]   = 0;
     SsFCALL.control[CC_RESETALL]   = 0;
-    SsFCALL.control[CC_DATAENTRY]  = _SsContDataEntry;
+    SsFCALL.control[CC_DATAENTRY]  = (void (*)())_SsContDataEntry;
     SsFCALL.ccentry[0]             = 0;
     SsFCALL.ccentry[1]             = 0;
     SsFCALL.ccentry[2]             = 0;

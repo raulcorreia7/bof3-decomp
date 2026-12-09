@@ -98,17 +98,17 @@ MATCH static void Area_GarrFightRedrawSprites(void) {
     i     = 0;
     do {
         record = &g_Actors[i & BYTE_MASK];
-        g_Self = record;
+        SELF_SET(record);
         if (record->header.flags & 0x1) {
             record->draw_layer = 5;
             Area_AddGridActor();
         }
         i += 1;
     } while ((i & BYTE_MASK) < 0x1EU);
-    g_Self                       = (Actor*)&g_Game;
+    SELF_SET((Actor*)&g_Game);
     g_Game.members[0].draw_layer = 5;
     Area_AddGridActor();
-    g_Self = actor;
+    SELF_SET(actor);
 }
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
@@ -138,7 +138,7 @@ MATCH static void Area_GarrFightBlinkStart(void) {
     }
 
     g_Actors[SELF(Actor)->vars[1]].header.flags = ACTOR_FLAG_IN_USE;
-    work                                        = g_Self;
+    work                                        = SELF(Actor);
     if (work->param.value != 0) {
         selector = g_Game.members[0].script_record;
     } else {
@@ -179,7 +179,7 @@ MATCH static void Area_GarrFightBlinkStep(void) {
     PartyMember* battler2;
 
     if (SELF(Actor)->timer != 0) {
-        battler = &g_Actors[2].header.flags;
+        battler = (PartyMember*)&g_Actors[2];
         if (SELF(Actor)->param.value != 0) {
             battler = g_Game.members;
         }
@@ -187,7 +187,7 @@ MATCH static void Area_GarrFightBlinkStep(void) {
         SELF(Actor)->timer -= 1;
         return;
     }
-    battler2 = &g_Actors[2].header.flags;
+    battler2 = (PartyMember*)&g_Actors[2];
     if (SELF(Actor)->param.value != 0) {
         battler2 = g_Game.members;
     }
@@ -278,7 +278,7 @@ MATCH static void Area_AngelTowerGarrFightSelectScript(void) {
 /* func_801F3B5C */
 MATCH void Area_AngelTowerGarrFightStartPaletteAnimation(void) {
     GFX_PaletteFreeSlotOwner(SELF(Actor));
-    GFX_PaletteStartAnimation(SELF(u8), D_801F4330);
+    GFX_PaletteStartAnimation(SELF(u8), (u8*)D_801F4330);
     Script_Select(0);
 }
 
@@ -518,6 +518,7 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaAreaScripts,
                        Area_AngelTowerGarrFightFadePaletteDown};
 
-u8 D_801F4308[52] = {33,  42, 9,  3,  33, 51, 9,  3,   33, 60, 9,  3,   33, 69, 9,  3,   33, 78,
-                     9,   3,  33, 87, 9,  3,  33, 96,  9,  3,  33, 105, 9,  3,  33, 114, 9,  3,
-                     255, 9,  0,  0,  8,  67, 31, 128, 8,  67, 31, 128, 8,  67, 31, 128};
+u8 D_801F4308[40] = {33, 42, 9, 3, 33, 51, 9, 3, 33, 60,  9, 3, 33, 69,  9, 3, 33,  78, 9, 3,
+                     33, 87, 9, 3, 33, 96, 9, 3, 33, 105, 9, 3, 33, 114, 9, 3, 255, 9,  0, 0};
+
+u8* D_801F4330[3] = {D_801F4308, D_801F4308, D_801F4308};

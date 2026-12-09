@@ -20,7 +20,7 @@ typedef struct BMagicRingModeHandlers {
     Callback steps[3];
 } BMagicRingModeHandlers;
 
-ASSERT_SIZE(BMagicRingModeHandlers, 0x0C);
+ASSERT_PSX_SIZE(BMagicRingModeHandlers, 0x0C);
 
 /* D_801EEC04 */
 extern BMagicRingModeHandlers g_BMagicRingModeHandlers;

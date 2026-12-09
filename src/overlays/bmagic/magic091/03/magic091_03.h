@@ -5,8 +5,6 @@
 
 #include "overlays/bmagic/shared/ring.h"
 
-extern u16 g_BattleEffectPalette[];
-
 void BMagic_RingStart(void);
 void BMagic_RingExpand(void);
 void BMagic_RingEnd(void);

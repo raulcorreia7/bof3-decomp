@@ -173,8 +173,8 @@ MATCH static void BMagic_NotingWait(void) {
 /* func_801EF4F0 */
 MATCH static void BMagic_NotingDrawShadow(void) {
     POLY_G3* prim;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     s32      i;
     s32      tpage;
 
@@ -193,8 +193,8 @@ MATCH static void BMagic_NotingDrawShadow(void) {
                   FIXED_MUL(rcos(i << 7), s_BMagicNotingRadius), 0);
         g_ScratchPadVectors[1].vz = 0;
         g_ScratchPadVectors[0].vz = 0;
-        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
-                      (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (s32*)&prim->x0,
+                      (s32*)&prim->x1, (s32*)&prim->x2, &depth, &flag);
         g_ScratchPad.cells.words[1] = SELF(PartyMember)->arg.count * 12;
         setRGB0(prim, g_ScratchPad.cells.words[1], g_ScratchPad.cells.words[1], g_ScratchPad.cells.words[1]);
         setRGB1(prim, 1, 1, 1);
@@ -251,8 +251,8 @@ MATCH static void BMagic_NotingRingFade(void) {
 /* func_801EF944 */
 MATCH static void BMagic_NotingDrawRing(void) {
     LINE_F2* prim;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     s32      i;
     s32      tpage;
 
@@ -267,10 +267,10 @@ MATCH static void BMagic_NotingDrawRing(void) {
             if (SELF(PartyMember)->header.step == 2) {
                 PSX_SET_SEMI_TRANSPARENT(prim);
             }
-            RotTransPers(&g_ScratchPadVectors[0], (long*)&prim->x0, &depth, &flag);
+            RotTransPers(&g_ScratchPadVectors[0], (s32*)&prim->x0, &depth, &flag);
             setVector(&g_ScratchPadVectors[0], FIXED_MUL(rsin(i << 7), s_BMagicNotingRadius),
                       FIXED_MUL(rcos(i << 7), s_BMagicNotingRadius), 0);
-            RotTransPers(&g_ScratchPadVectors[0], (long*)&prim->x1, &depth, &flag);
+            RotTransPers(&g_ScratchPadVectors[0], (s32*)&prim->x1, &depth, &flag);
             setRGB0(prim, 240, 170, 200);
             if (SELF(PartyMember)->header.step == 2) {
                 setRGB0(prim, 240 - SELF(PartyMember)->timer * 20, 170 - SELF(PartyMember)->timer * 14,
@@ -317,8 +317,8 @@ MATCH static void BMagic_NotingStarFade(void) {
 /* func_801EFDA0 */
 MATCH static void BMagic_NotingDrawStar(void) {
     LINE_F2* prim;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     s32      i;
     s32      length;
     s32      left;
@@ -341,14 +341,14 @@ MATCH static void BMagic_NotingDrawStar(void) {
             g_ScratchPadVectors[0].vx = FIXED_MUL(rsin(s_BMagicNotingStarCorners[i] * 273), 288);
             g_ScratchPadVectors[0].vy = FIXED_MUL(rcos(s_BMagicNotingStarCorners[i] * 273), 288);
             g_ScratchPadVectors[0].vz = 0;
-            RotTransPers(&g_ScratchPadVectors[0], (long*)&prim->x0, &depth, &flag);
+            RotTransPers(&g_ScratchPadVectors[0], (s32*)&prim->x0, &depth, &flag);
             g_ScratchPadVectors[1].vx = FIXED_MUL(rsin(s_BMagicNotingStarCorners[i + 1] * 273), 288);
             g_ScratchPadVectors[1].vy = FIXED_MUL(rcos(s_BMagicNotingStarCorners[i + 1] * 273), 288);
             setVector(
                 &g_ScratchPadVectors[1],
                 g_ScratchPadVectors[0].vx + ((g_ScratchPadVectors[1].vx - g_ScratchPadVectors[0].vx) / 8) * length,
                 g_ScratchPadVectors[0].vy + ((g_ScratchPadVectors[1].vy - g_ScratchPadVectors[0].vy) / 8) * length, 0);
-            RotTransPers(&g_ScratchPadVectors[1], (long*)&prim->x1, &depth, &flag);
+            RotTransPers(&g_ScratchPadVectors[1], (s32*)&prim->x1, &depth, &flag);
             setRGB0(prim, 240, 170, 200);
             if (SELF(PartyMember)->header.step == 2) {
                 setRGB0(prim, 240 - SELF(PartyMember)->timer * 20, 170 - SELF(PartyMember)->timer * 14,
@@ -404,8 +404,8 @@ MATCH static void BMagic_NotingWallFade(void) {
 /* func_801F02CC */
 MATCH static void BMagic_NotingDrawWall(void) {
     POLY_G4* prim;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     s32      i;
     s32      x;
     s32      y;
@@ -456,8 +456,8 @@ MATCH static void BMagic_NotingDrawWall(void) {
             setRGB3(prim, 192 - SELF(PartyMember)->timer * 12, g_ScratchPad.cells.words[1],
                     g_ScratchPad.cells.words[1]);
             RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                          &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2,
-                          (long*)&prim->x3, &depth, &flag);
+                          &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
+                          &depth, &flag);
             Area_CellAddPrim(x, y, 0, sizeof(POLY_G4));
         }
     }

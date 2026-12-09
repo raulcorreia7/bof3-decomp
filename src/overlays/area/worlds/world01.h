@@ -12,9 +12,6 @@
 /* The variant byte the cancel path stores in the game-overlay state. */
 #define AREA_RESET_SELECTION     0xFF
 
-/* The shop panel step the request sets. */
-#define g_MenuMasterSubStep      (*(s8*)&g_MenuMasterSubStep)
-
 /* Draws the ring of eight Gouraud triangles around (x, y) at the radius, one per angle step, its
  * colour row read from the three channel symbols. A bare statement macro, not `do { } while (0)`:
  * the wrapper steers register allocation. Each member declares `prim` and `i`; every change must

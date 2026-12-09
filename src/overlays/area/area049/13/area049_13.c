@@ -406,7 +406,7 @@ MATCH static void Area_GlowDraw(s32 brightness, s32 unused) {
     s32       half;
     s32       sum;
     /* FAKE: only the first two words of the 24-byte projection frame area are used. */
-    long      projection[6];
+    s32       projection[6];
 
     actor = SELF(Actor);
     row   = D_801181D4[COORD_INT(actor->pos.x)][1];
@@ -424,14 +424,14 @@ MATCH static void Area_GlowDraw(s32 brightness, s32 unused) {
                 sum = row + col;
                 if (sum & 1) {
                     setVector(corner, (col - 0x80) * 128 + 0x40, (row - 0x80) * 128 + 0x40, -0x340);
-                    RotTransPers(corner, (long*)D_1F800034_U16, &projection[0], &projection[1]);
+                    RotTransPers(corner, (s32*)SPAD_SCREEN_U16, &projection[0], &projection[1]);
                     prim = GFX_CURSOR(POLY_FT4);
                     half = abs(3 - ((g_FrameCount / 3 + sum) & 7)) + 24;
                     SetPolyFT4(prim);
                     SetShadeTex(prim, 0);
-                    setXY4(prim, D_1F800034_U16[0] - half, D_1F800034_U16[1] - half, D_1F800034_U16[0] + half,
-                           D_1F800034_U16[1] - half, D_1F800034_U16[0] - half, D_1F800034_U16[1] + half,
-                           D_1F800034_U16[0] + half, D_1F800034_U16[1] + half);
+                    setXY4(prim, SPAD_SCREEN_VU16[0] - half, SPAD_SCREEN_VU16[1] - half, SPAD_SCREEN_VU16[0] + half,
+                           SPAD_SCREEN_VU16[1] - half, SPAD_SCREEN_VU16[0] - half, SPAD_SCREEN_VU16[1] + half,
+                           SPAD_SCREEN_VU16[0] + half, SPAD_SCREEN_VU16[1] + half);
                     PSX_SET_SEMI_TRANSPARENT(prim);
                     setUV4(prim, 224, 48, 255, 48, 224, 79, 255, 79);
                     {

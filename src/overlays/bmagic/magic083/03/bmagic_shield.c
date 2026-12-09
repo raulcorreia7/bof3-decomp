@@ -6,8 +6,8 @@ MATCH void BMagic_ShieldDrawDisc(void) {
     POLY_G3* poly;
     s32      tpage;
     s32      i;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
@@ -31,8 +31,8 @@ MATCH void BMagic_ShieldDrawDisc(void) {
         poly                      = GFX_CURSOR(POLY_G3);
         SetPolyG3(poly);
         PSX_SET_SEMI_TRANSPARENT(poly);
-        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&poly->x0,
-                      (long*)&poly->x1, (long*)&poly->x2, &depth, &flag);
+        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (s32*)&poly->x0,
+                      (s32*)&poly->x1, (s32*)&poly->x2, &depth, &flag);
         setRGB0(poly, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);
         setRGB1(poly, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);
         setRGB2(poly, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);
@@ -47,8 +47,8 @@ MATCH void BMagic_ShieldDrawRing(void) {
     POLY_G4* poly;
     s32      tpage;
     s32      i;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
@@ -77,7 +77,7 @@ MATCH void BMagic_ShieldDrawRing(void) {
         SetPolyG4(poly);
         PSX_SET_SEMI_TRANSPARENT(poly);
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                      &g_ScratchPadVectors[3], (long*)&poly->x0, (long*)&poly->x1, (long*)&poly->x2, (long*)&poly->x3,
+                      &g_ScratchPadVectors[3], (s32*)&poly->x0, (s32*)&poly->x1, (s32*)&poly->x2, (s32*)&poly->x3,
                       &depth, &flag);
         setRGB0(poly, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);
         setRGB1(poly, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);
@@ -175,8 +175,8 @@ MATCH static void BMagic_ShieldDrawGem(void) {
     POLY_G3* prim;
     u8*      start;
     s32      depths[16];
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     s32      tpage;
     s32      i;
     s32      x;
@@ -214,8 +214,8 @@ MATCH static void BMagic_ShieldDrawGem(void) {
         SetPolyG3(prim);
         SetSemiTrans(prim, 0);
         depths[(i - SELF(PartyMember)->arg.count) / 8] =
-            RotAverage3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
-                        (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+            RotAverage3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (s32*)&prim->x0,
+                        (s32*)&prim->x1, (s32*)&prim->x2, &depth, &flag);
         setRGB0(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);
         setRGB1(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);
         setRGB2(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);
@@ -250,8 +250,8 @@ MATCH static void BMagic_ShieldDrawGem(void) {
         SetPolyG3(prim);
         SetSemiTrans(prim, 0);
         depths[(i - SELF(PartyMember)->arg.count) / 8] =
-            RotAverage3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
-                        (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+            RotAverage3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (s32*)&prim->x0,
+                        (s32*)&prim->x1, (s32*)&prim->x2, &depth, &flag);
         setRGB0(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);
         setRGB1(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);
         setRGB2(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);

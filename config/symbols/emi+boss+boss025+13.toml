@@ -4,11 +4,11 @@ Battle_LoadEnemyBattler = { addr = 0x800AC218, type = "func", source = "Loads th
 Battle_FindEnemySlotById = { addr = 0x800AC704, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_ShowActorEntry = { addr = 0x800AC844, type = "func", alias = true, source = "Clears the hidden flag of the actor entry entry_id, which draws the battler again." }
 Battle_CopyActorEntry = { addr = 0x800AC870, type = "func", alias = true, source = "Copies a record into the actor entry entry_id: mode 0 copies its state fields and marks the entry, mode 1 copies its position." }
-g_EmiOverlayHeader = { addr = 0x800C1800, source = "the overlay prologue word every overlay starts with, as the menu and commu images" }
+g_EmiOverlayHeader = { addr = 0x800C1800, type = "OverlayHeader", size = 0x4, source = "the overlay prologue word every overlay starts with, as the menu and commu images" }
 jtbl_800C1804 = { addr = 0x800C1804, type = "Callback", size = 0x18, source = "The switch table of func_800C2208: 6 jump targets of its jr dispatch." }
 jtbl_800C181C = { addr = 0x800C181C, type = "Callback", size = 0x18, source = "The switch table of Boss_RunBattleEventSet2: 6 jump targets of its jr dispatch." }
 jtbl_800C1834 = { addr = 0x800C1834, type = "Callback", size = 0x18, source = "The switch table of Boss_RunZigDuelEvent: 6 jump targets of its jr dispatch." }
-g_BossBeydTurnCounterFormat = { addr = 0x800C184C, source = "Format string of the turn counter that Boss_BeydDrawTurnCounter prints in boss025." }
+g_BossBeydTurnCounterFormat = { addr = 0x800C184C, type = "u8", size = 0x4, source = "Format string of the turn counter that Boss_BeydDrawTurnCounter prints in boss025." }
 Boss_RunMode = { addr = 0x800C1850, type = "func", source = "body runs the table the task mode byte selects" }
 Boss_InitEnemyScript = { addr = 0x800C1894, type = "func", source = "points the enemy at its script, mode routine and sound table, then mode 2" }
 Boss_RunStep = { addr = 0x800C197C, type = "func", source = "body runs the table the task step byte selects" }
@@ -52,24 +52,25 @@ Boss_EndZigDuelBattle = { addr = 0x800C2F74, type = "func", source = "Ends the b
 Boss_RunTurnCounterMode = { addr = 0x800C2FF4, type = "func", source = "body runs the table the task mode byte selects; it belongs to the boss's enemy 4, numbered by the image's run-mode routines in address order" }
 Boss_BeydWaitPanel = { addr = 0x800C3038, type = "func", source = "Steps the mode when the panel task and outcome event flag are idle in boss025." }
 Boss_BeydDrawTurnCounter = { addr = 0x800C3088, type = "func", source = "Draws the remaining turn count and its caption in boss025." }
-g_BossBeydEnemyScript = { addr = 0x800C3174, source = "Enemy script of the first enemy in boss025." }
-g_BossZigScripts = { addr = 0x800C3180, source = "Animation script ids for Beyd's rival." }
-g_BossBeydEnemyActions = { addr = 0x800C318C, source = "Action table of the first enemy in boss025." }
-g_BossZigSoundIds = { addr = 0x800C3194, source = "Sound effect ids for Beyd's rival." }
-g_BossModeHandlers = { addr = 0x800C319C, source = "table of Boss_RunMode" }
-g_BossStepHandlers = { addr = 0x800C31CC, source = "table of Boss_RunStep" }
-g_BossBeydEnemyScriptModeHandlers = { addr = 0x800C31E4, source = "table of Boss_EnemyScriptMode: the routine its mode runs" }
-g_BossBeydDuelModeHandlers = { addr = 0x800C31F0, source = "table Boss_UpdateModeEnemy2 dispatches by its mode, step or sub-step index" }
-g_BossBeydDuelHitStepHandlers = { addr = 0x800C3220, source = "table of Boss_UpdateStepEnemy2: the routine its step byte selects" }
-g_BossBeydDuelScriptHandlers = { addr = 0x800C3238, source = "table of Boss_EnemyScriptModeEnemy2: the routine its mode byte selects" }
-g_BossZigModeHandlers = { addr = 0x800C3244, source = "table of Boss_UpdateModeEnemy3: the routine its mode byte selects" }
-g_BossZigStrikeStepHandlers = { addr = 0x800C3274, source = "table of Boss_UpdateStepEnemy3: the routine its step byte selects" }
-g_BossZigHitStepHandlers = { addr = 0x800C327C, source = "Handlers that Boss_UpdateStep4 runs by the step in boss025." }
-g_BossZigScriptHandlers = { addr = 0x800C3294, source = "table of Boss_EnemyScriptModeEnemy3: the routine its mode byte selects" }
-g_BossTurnCounterModeHandlers = { addr = 0x800C32A0, source = "table of Boss_UpdateModeEnemy4: the routine its mode byte selects" }
-g_BossTurnsLeftText = { addr = 0x800C32A8, source = "Encoded 'turns left' label drawn beside the Beyd turn counter." }
+g_BossBeydEnemyScript = { addr = 0x800C3174, type = "u8", size = 0xC, source = "Enemy script of the first enemy in boss025." }
+g_BossZigScripts = { addr = 0x800C3180, type = "u8", size = 0xC, source = "Animation script ids for Beyd's rival." }
+g_BossBeydEnemyActions = { addr = 0x800C318C, type = "u16", size = 0x8, source = "Action table of the first enemy in boss025." }
+g_BossZigSoundIds = { addr = 0x800C3194, type = "u16", size = 0x8, source = "Sound effect ids for Beyd's rival." }
+g_BossModeHandlers = { addr = 0x800C319C, type = "Callback", size = 0x30, source = "table of Boss_RunMode" }
+g_BossStepHandlers = { addr = 0x800C31CC, type = "Callback", size = 0x18, source = "table of Boss_RunStep" }
+g_BossBeydEnemyScriptModeHandlers = { addr = 0x800C31E4, type = "Callback", size = 0xC, source = "table of Boss_EnemyScriptMode: the routine its mode runs" }
+g_BossBeydDuelModeHandlers = { addr = 0x800C31F0, type = "Callback", size = 0x30, source = "table Boss_UpdateModeEnemy2 dispatches by its mode, step or sub-step index" }
+g_BossBeydDuelHitStepHandlers = { addr = 0x800C3220, type = "Callback", size = 0x18, source = "table of Boss_UpdateStepEnemy2: the routine its step byte selects" }
+g_BossBeydDuelScriptHandlers = { addr = 0x800C3238, type = "Callback", size = 0xC, source = "table of Boss_EnemyScriptModeEnemy2: the routine its mode byte selects" }
+g_BossZigModeHandlers = { addr = 0x800C3244, type = "Callback", size = 0x30, source = "table of Boss_UpdateModeEnemy3: the routine its mode byte selects" }
+g_BossZigStrikeStepHandlers = { addr = 0x800C3274, type = "Callback", size = 0x8, source = "table of Boss_UpdateStepEnemy3: the routine its step byte selects" }
+g_BossZigHitStepHandlers = { addr = 0x800C327C, type = "Callback", size = 0x18, source = "Handlers that Boss_UpdateStep4 runs by the step in boss025." }
+g_BossZigScriptHandlers = { addr = 0x800C3294, type = "Callback", size = 0xC, source = "table of Boss_EnemyScriptModeEnemy3: the routine its mode byte selects" }
+g_BossTurnCounterModeHandlers = { addr = 0x800C32A0, type = "Callback", size = 0x8, source = "table of Boss_UpdateModeEnemy4: the routine its mode byte selects" }
+g_BossTurnsLeftText = { addr = 0x800C32A8, type = "u8", size = 0xC, source = "Encoded 'turns left' label drawn beside the Beyd turn counter." }
 Battle_EndToArea = { addr = 0x801DDF28, type = "func", alias = true, source = "Ends the battle without a result panel: sets the battle phase to the result mode at step 3, which reloads the party sprites and the area audio and hands the scene back to its script." }
 Battle_RequestEnemyScript = { addr = 0x801E2314, type = "func", alias = true, source = "Requests the script at index script_index of the current enemy (g_BattleCurrentEnemy) for the task actor, by its facing; bit 0x80 of the script byte sets the actor flag unk_2A." }
+Battle_IsEnemyBlocked = { addr = 0x801E30F8, type = "func", source = "returns 1 while the current enemy is paralyzed, sleeping or suppressed, else steps its animation loop" }
 Battle_EnemyRequestStance = { addr = 0x801E35D8, type = "func", source = "script 0, or 8 when defending, then mode + 1" }
 Battle_EnemyUpdateIdle = { addr = 0x801E3638, type = "func", source = "Enemy mode 3: target flash steps and the confused sway." }
 Battle_EnemyModeStartAction = { addr = 0x801E3980, type = "func", source = "requests script 2, loads the timer from the enemy type, mode + 1" }

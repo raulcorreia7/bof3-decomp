@@ -6,7 +6,6 @@
 #include "overlays/bmagic/bmagic.h"
 
 extern u8          g_DragonFormMessageIds[];
-extern u8          D_80149298[];
 extern PartyMember s_BattleBattlerTemplates[BATTLE_PARTY_CHARACTERS_COUNT];
 
 /* The effects the sequence spawns: header.mode picks the routine g_BMagicEffectModeHandlers runs. */
@@ -21,16 +20,16 @@ typedef enum BMagicAccessionEffectMode {
 /* The steps of a stage of the transformation. */
 
 /* The palette row the battle load copies. */
-extern BattlePanel D_80148332[];
+/* D_80148332 declared in battle/records.h. */
 /* The panel x offsets by scroll direction. */
-extern s8          D_801EAEA4[];
+extern s8  D_801EAEA4[];
 /* The panel x and y offsets of each battler facing, two bytes a facing. */
-extern s8          D_801EB0B0[];
-extern s8          D_801EB0B1[];
+extern s8  D_801EB0B0[];
+extern s8  D_801EB0B1[];
 /* The staged encounter origin and ground height. */
-extern s32         D_801EC364;
-extern s32         D_801EC368;
-extern s32         D_801EC36C;
+extern s32 D_801EC364;
+extern s32 D_801EC368;
+extern s32 D_801EC36C;
 
 /* func_800A68A4 */
 void Battle_EnterDragonForm(void);

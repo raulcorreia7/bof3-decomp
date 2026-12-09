@@ -72,13 +72,12 @@ Callback g_SceneBladesStepHandlers[10] = {
 Callback g_SceneSteamModeHandlers[5] = {
     Scene_InitSteamPuff, Scene_DriftSteamLeft, Scene_RiseSteamPuff, Scene_PlaceWorldSteam, Scene_RiseWorldSteam,
 };
-s8               g_SceneSteamOffset[4] = {0x0C, (s8)0xC8, 0, 0};
+s8               g_SceneSteamOffset[4]  = {0x0C, (s8)0xC8, 0, 0};
 /* D_801FC9EC */
-s8               g_SceneSteamDriftY[4] = {-2, -1, -1, 1};
-static u8        s_SceneSpeed[12]      = {1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 1};
+s8               g_SceneSteamDriftY[16] = {-2, -1, -1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 1};
 /* D_801FC9FC */
-ScenarioHandlers g_Scenario00Handlers  = {
-    Scene_RunFrame, (void (*)(void*))Scene_DispatchActor, Scene_TestStepTrigger, Scene_SkipMineTrigger, NULL,
+ScenarioHandlers g_Scenario00Handlers   = {
+    Scene_RunFrame, Scene_DispatchActor, Scene_TestStepTrigger, Scene_SkipMineTrigger, NULL,
 };
 /* D_801FCA10 */
 Callback g_SceneFrameHandlers[3] = {
@@ -144,8 +143,8 @@ MATCH static void Scene_DrawHoistCable(void) {
     POLY_FT4*    poly;
     s32          origin[3];
     SVECTOR      projection;
-    long         depth;
-    long         flag;
+    s32          depth;
+    s32          flag;
     u16          x;
     u16          x2;
     u16          y;
@@ -175,13 +174,13 @@ MATCH static void Scene_DrawHoistCable(void) {
               ((origin[1] + SELF(Actor)->pos.y.fixed) >> 9) - AREA_CELL_ORIGIN,
               -(origin[2] + COORD_INT(SELF(Actor)->pos.z)) / 2);
 
-    work_cell->projected = RotTransPers(&projection, (long*)&poly->x0, &depth, &flag);
+    work_cell->projected = RotTransPers(&projection, (s32*)&poly->x0, &depth, &flag);
 
     y        = poly->y0;
     x        = poly->x0;
     poly->y1 = 0;
     poly->y0 = 0;
-    g_Self   = work;
+    SELF_SET(work);
     x2       = poly->x0;
     poly->x1 = x + 8;
     poly->x3 = x + 8;
@@ -446,8 +445,8 @@ MATCH static void Scene_ClearActor(void) {
 MATCH static void Scene_DrawLine(volatile SceneLinePoint to, volatile SceneLinePoint from, RGBU8 color) {
     LINE_F2* prim;
     SVECTOR  vec;
-    long     p;
-    long     flag;
+    s32      p;
+    s32      flag;
     Coord*   point_z;
 
     prim = GFX_CURSOR(LINE_F2);
@@ -457,13 +456,13 @@ MATCH static void Scene_DrawLine(volatile SceneLinePoint to, volatile SceneLineP
     vec.vy  = ((from.y >> 9) - AREA_CELL_ORIGIN);
     point_z = (Coord*)&from.z;
     vec.vz  = (-point_z->part.integer / 2);
-    RotTransPers(&vec, (long*)&prim->x0, &p, &flag);
+    RotTransPers(&vec, (s32*)&prim->x0, &p, &flag);
 
     vec.vx  = ((to.x >> 9) - AREA_CELL_ORIGIN);
     vec.vy  = ((to.y >> 9) - AREA_CELL_ORIGIN);
     point_z = (Coord*)&to.z;
     vec.vz  = (-point_z->part.integer / 2);
-    RotTransPers(&vec, (long*)&prim->x1, &p, &flag);
+    RotTransPers(&vec, (s32*)&prim->x1, &p, &flag);
 
     setRGB0(prim, color.r, color.g, color.b);
 
@@ -690,8 +689,8 @@ MATCH static void Scene_BladesSpin(void) {
 MATCH static void Scene_BladesDraw(void) {
     MATRIX       matrix;
     SVECTOR      v[6];
-    long         depth;
-    long         flag;
+    s32          depth;
+    s32          flag;
     s32          angle;
     s32          size;
     s32          v2x;
@@ -728,9 +727,9 @@ MATCH static void Scene_BladesDraw(void) {
         Actor_BuildTransformMatrix(&matrix);
         Camera_ApplyMatrix(&matrix);
         if (i & 0x1) {
-            RotTransPers3(&v[0], &v[1], &v[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+            RotTransPers3(&v[0], &v[1], &v[2], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, &depth, &flag);
         } else {
-            RotTransPers3(&v[3], &v[4], &v[5], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+            RotTransPers3(&v[3], &v[4], &v[5], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, &depth, &flag);
         }
         shade = -(SELF(Actor)->timer << 1);
         setRGB0(prim, SELF(Actor)->tint.rgb.r, SELF(Actor)->tint.rgb.g, SELF(Actor)->tint.rgb.b);
@@ -760,8 +759,8 @@ MATCH static void Scene_DrawTriangle(s32 size, s32 angle_x, s32 angle_y, s32 ang
     MATRIX        matrix;
     SVECTOR       v[3];
     SceneRotation saved;
-    long          depth;
-    long          flag;
+    s32           depth;
+    s32           flag;
     SceneEffect*  work;
     POLY_G3*      prim;
     s32           v2x;
@@ -786,7 +785,7 @@ MATCH static void Scene_DrawTriangle(s32 size, s32 angle_x, s32 angle_y, s32 ang
     PushMatrix();
     Actor_BuildTransformMatrix(&matrix);
     Camera_ApplyMatrix(&matrix);
-    RotTransPers3(&v[0], &v[1], &v[2], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+    RotTransPers3(&v[0], &v[1], &v[2], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, &depth, &flag);
     setRGB0(prim, SCN_TRI_SHADE_V0, SCN_TRI_SHADE_V0, SCN_TRI_SHADE_V0);
     setRGB1(prim, SCN_TRI_SHADE_V1, SCN_TRI_SHADE_V1, SCN_TRI_SHADE_V1);
     setRGB2(prim, SCN_TRI_SHADE_V2, SCN_TRI_SHADE_V2, SCN_TRI_SHADE_V2);
@@ -830,7 +829,15 @@ MATCH static void Scene_DriftSteamLeft(void) {
 
     work = SELF(SceneEffect);
     work->origin.x -= 4;
+#ifdef AVOID_UB
+    /* Retail ticks 65 times (shade -128..0 by 2); on the final tick counter_09 == 64 overruns
+     * g_SceneSteamDriftY[16] into g_Scenario00Handlers right before Actor_Clear() discards it. */
+    if ((work->counter_09 >> 2) < (s32)ARRAY_COUNT(g_SceneSteamDriftY)) {
+        work->origin.y += g_SceneSteamDriftY[work->counter_09 >> 2];
+    }
+#else
     work->origin.y += g_SceneSteamDriftY[work->counter_09 >> 2];
+#endif
     shade = LOB(work->color.r);
 
     if (shade != 0) {
@@ -972,8 +979,8 @@ MATCH static void Scene_DrawTetherCable(void) {
     POLY_FT4*    poly;
     s32          origin[3];
     SVECTOR      projection;
-    long         depth;
-    long         flag;
+    s32          depth;
+    s32          flag;
 
     work      = SELF(u8);
     prim      = g_GfxPrimCursor;
@@ -1000,7 +1007,7 @@ MATCH static void Scene_DrawTetherCable(void) {
               ((origin[1] + SELF(Actor)->pos.y.fixed) >> 9) - AREA_CELL_ORIGIN,
               -(origin[2] + COORD_INT(SELF(Actor)->pos.z)) / 2);
 
-    work_cell->projected = RotTransPers(&projection, (long*)&poly->x0, &depth, &flag);
+    work_cell->projected = RotTransPers(&projection, (s32*)&poly->x0, &depth, &flag);
 
     poly->x1 = poly->x0 + 8;
     poly->x0 = poly->x0 - 8;
@@ -1014,12 +1021,12 @@ MATCH static void Scene_DrawTetherCable(void) {
               ((origin[1] + SELF(Actor)->pos.y.fixed) >> 9) - AREA_CELL_ORIGIN,
               -(origin[2] + COORD_INT(SELF(Actor)->pos.z)) / 2);
 
-    work_cell->projected = RotTransPers(&projection, (long*)&poly->x2, &depth, &flag);
+    work_cell->projected = RotTransPers(&projection, (s32*)&poly->x2, &depth, &flag);
 
     poly->x3 = poly->x2 + 8;
     poly->x2 = poly->x2 - 8;
     poly->y3 = poly->y2;
-    g_Self   = work;
+    SELF_SET(work);
 
     setClut(poly, 176, STAGE_PALETTE_Y + 3);
     poly->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 704, 256);
@@ -1074,8 +1081,9 @@ MATCH static void Scene_ModeStart(void) {
         }
     }
     for (i = 0; i < 12; i++) {
+        u8(*combos)[4] = GENE_COMBO_ROWS;
         for (j = 0; j < 4; j++) {
-            D_80145518[i][j] = 0xFF;
+            combos[i][j] = 0xFF;
         }
     }
     g_GameFlags |= GAME_FLAG_MENU_LOCK;

@@ -57,9 +57,9 @@ MATCH static void BMagic_WeretigerPose(void) {
 
     saved   = SELF(PartyMember);
     battler = &g_Game.members[g_Battle.active_battler];
-    g_Self  = battler;
+    SELF_SET(battler);
     Script_Request((battler->facing + 0x38) & BYTE_MASK);
-    g_Self = saved;
+    SELF_SET(saved);
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x00));
     SELF(PartyMember)->param.timer = 0;
     SELF(PartyMember)->header.step += 1;
@@ -70,13 +70,13 @@ MATCH static void BMagic_WeretigerWaitPose(void) {
     PartyMember* battler;
 
     battler = SELF(PartyMember);
-    g_Self  = &g_Game.members[g_Battle.active_battler];
+    SELF_SET(&g_Game.members[g_Battle.active_battler]);
     if (!(Script_AnimStepOnce() & BYTE_MASK)) {
-        g_Self             = battler;
+        SELF_SET(battler);
         battler->arg.count = 0x10;
         return;
     }
-    g_Self = battler;
+    SELF_SET(battler);
     battler->header.step += 1;
 }
 
@@ -184,12 +184,12 @@ MATCH static void BMagic_WeretigerLoadForm(void) {
     u32          value;
 
     battler = SELF(PartyMember);
-    g_Self  = &g_Game.members[g_Battle.active_battler];
+    SELF_SET(&g_Game.members[g_Battle.active_battler]);
     BMagic_WeretigerDrawSprite(1, 2, (0x80 - battler->arg.count) & BYTE_MASK);
     BMagic_WeretigerDrawSprite(0, 1, (0x80 - battler->arg.count) & BYTE_MASK);
     BMagic_WeretigerDrawSprite(3, 2, battler->arg.count);
     BMagic_WeretigerDrawSprite(2, 1, battler->arg.count);
-    g_Self = battler;
+    SELF_SET(battler);
     if (g_BattleEffectBattler->script_section.value == 0) {
         value = EMI_SLOT_RTU00;
         if (g_BattleEffectBattler->facing < 2U) {
@@ -210,7 +210,7 @@ MATCH static void BMagic_WeretigerFadeIn(void) {
     PartyMember* battler;
 
     battler = SELF(PartyMember);
-    g_Self  = &g_Game.members[g_Battle.active_battler];
+    SELF_SET(&g_Game.members[g_Battle.active_battler]);
     BMagic_WeretigerDrawSprite(1, 2, (0x80 - battler->arg.count) & BYTE_MASK);
     BMagic_WeretigerDrawSprite(0, 1, (0x80 - battler->arg.count) & BYTE_MASK);
     BMagic_WeretigerDrawSprite(3, 2, battler->arg.count);
@@ -227,7 +227,7 @@ MATCH static void BMagic_WeretigerFadeIn(void) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
         battler->header.step += 1;
     }
-    g_Self = battler;
+    SELF_SET(battler);
 }
 
 /* func_801EF570 */
@@ -235,12 +235,12 @@ MATCH static void BMagic_WeretigerWaitScript(void) {
     PartyMember* battler;
 
     battler = SELF(PartyMember);
-    g_Self  = &g_Game.members[g_Battle.active_battler];
+    SELF_SET(&g_Game.members[g_Battle.active_battler]);
     if (!(Script_AnimStepOnce() & BYTE_MASK)) {
-        g_Self = battler;
+        SELF_SET(battler);
         return;
     }
-    g_Self = battler;
+    SELF_SET(battler);
     battler->header.step += 1;
 }
 

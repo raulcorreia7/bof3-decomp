@@ -1,7 +1,7 @@
 ["emi/boss/boss004/13"]
 Battle_ShowActorEntry = { addr = 0x800AC844, type = "func", alias = true, source = "Clears the hidden flag of the actor entry entry_id, which draws the battler again." }
 Battle_CopyActorEntry = { addr = 0x800AC870, type = "func", alias = true, source = "Copies a record into the actor entry entry_id: mode 0 copies its state fields and marks the entry, mode 1 copies its position." }
-g_EmiOverlayHeader = { addr = 0x800C1800, source = "the overlay prologue word every overlay starts with, as the menu and commu images" }
+g_EmiOverlayHeader = { addr = 0x800C1800, type = "OverlayHeader", size = 0x4, source = "the overlay prologue word every overlay starts with, as the menu and commu images" }
 jtbl_800C1804 = { addr = 0x800C1804, type = "Callback", size = 0x1C, source = "The switch table of Boss_RunMinerEngineerEvent: 7 jump targets of its jr dispatch." }
 jtbl_800C1824 = { addr = 0x800C1824, type = "Callback", size = 0x1C, source = "The switch table of Boss_RunBattleEventSet2: 7 jump targets of its jr dispatch." }
 jtbl_800C1844 = { addr = 0x800C1844, type = "Callback", size = 0x1C, source = "The switch table of Boss_RunBattleEventSet3: 7 jump targets of its jr dispatch." }
@@ -29,10 +29,10 @@ Boss_InstallMinerForemanHooks = { addr = 0x800C234C, type = "func", source = "In
 Boss_RunMinerForemanEvent = { addr = 0x800C2384, type = "func", source = "Handles the boss battle events of boss004 (set 3): g_BossBattleEventHook calls it with the event mode (0 to 6) from the battle loop and tests its u8 result." }
 Boss_ChooseMinerForemanEnding = { addr = 0x800C2524, type = "func", source = "Chooses how the boss battle of boss004 (set 3) ends (g_BattleChooseEndingHook). On defeat sets g_Game.battle_order to 7, sets 0x80 in g_BattleOptions, runs Battle_EndToArea, sets g_ScenarioState.step_05 to 0x32; otherwise advances g_ScenarioState.step_05, runs Battle_EndToArea." }
 Boss_EndMinerForemanBattle = { addr = 0x800C25A4, type = "func", source = "Ends the boss battle of boss004 (set 3): the battle-end hook (g_BattleEndHook) of this set." }
-g_BossEnemyScript = { addr = 0x800C2720, source = "enemy script passed to Boss_StartEnemyScript" }
-g_BossEnemyActions = { addr = 0x800C2738, source = "enemy actions passed to Boss_StartEnemyScript" }
-g_BossModeHandlers = { addr = 0x800C2740, source = "table of Boss_RunMode" }
-g_BossStepHandlers = { addr = 0x800C2788, source = "table of Boss_RunStep" }
-g_BossEnemyScriptModeHandlers = { addr = 0x800C2794, source = "table of Boss_EnemyScriptMode" }
+g_BossEnemyScript = { addr = 0x800C2720, type = "u8", size = 0xC, source = "enemy script passed to Boss_StartEnemyScript" }
+g_BossEnemyActions = { addr = 0x800C2738, size = 0x8, source = "enemy actions passed to Boss_StartEnemyScript" }
+g_BossModeHandlers = { addr = 0x800C2740, type = "Callback", size = 0x30, source = "table of Boss_RunMode" }
+g_BossStepHandlers = { addr = 0x800C2788, type = "Callback", size = 0xC, source = "table of Boss_RunStep" }
+g_BossEnemyScriptModeHandlers = { addr = 0x800C2794, type = "Callback", size = 0xC, source = "table of Boss_EnemyScriptMode" }
 Battle_EndToArea = { addr = 0x801DDF28, type = "func", alias = true, source = "Ends the battle without a result panel: sets the battle phase to the result mode at step 3, which reloads the party sprites and the area audio and hands the scene back to its script." }
 Battle_RequestEnemyScript = { addr = 0x801E2314, type = "func", alias = true, source = "Requests the script at index script_index of the current enemy (g_BattleCurrentEnemy) for the task actor, by its facing; bit 0x80 of the script byte sets the actor flag unk_2A." }

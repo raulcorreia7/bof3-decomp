@@ -134,7 +134,7 @@ MATCH void Scene_RunMaekyssGorge(void) {
             }
             break;
         case 10:
-            if (D_8014865F != 0) {
+            if (LOB(D_8014865F) != 0) {
                 g_ScenarioState.sub_step = 11;
             }
             break;

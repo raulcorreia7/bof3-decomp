@@ -425,7 +425,8 @@ def scan(tree: Path, paths: list[str]) -> Entities:
         unit = unit_for(path, users)
         if unit:
             units[unit].add(path)
-    with ThreadPoolExecutor(max_workers=min(8, os.cpu_count() or 1)) as pool:
+    workers = int(os.environ.get("HEAVY_JOBS") or os.cpu_count() or 1)
+    with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
         for part in pool.map(
             lambda item: run_clang(tree, item[0], item[1]), units.items()
         ):

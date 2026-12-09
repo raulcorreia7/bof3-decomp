@@ -1,16 +1,16 @@
 ["emi/bmagic/magic012/00"]
-Battle_MarkDamaged = { addr = 0x800A9820, alias = true, source = "Marks the selected battlers as damaged." }
+Battle_MarkDamaged = { addr = 0x800A9820, type = "func", alias = true, source = "Marks the selected battlers as damaged." }
 Battle_StepRangeToward = { addr = 0x800AF3A0, type = "func", source = "Moves the battle range one step toward a point: the range's x and y axes and its vertical span each move by the step along the unit direction to the point. battle/15 owns the body." }
-Battle_IsInRange = { addr = 0x800AF66C, alias = true }
+Battle_IsInRange = { addr = 0x800AF66C, type = "func", alias = true }
 Battle_ProjectRange = { addr = 0x800AF764, type = "func", source = "Projects the battle range to the screen." }
-Battle_SlotIsBlocked = { addr = 0x801DB524, alias = true, source = "Tells whether a battler slot can not be selected." }
+Battle_SlotIsBlocked = { addr = 0x801DB524, type = "func", alias = true, source = "Tells whether a battler slot can not be selected." }
 Effect_RotatePosition = { addr = 0x801DD350, type = "func", source = "Integrates the effect velocity pairs the effect steps read; battle/03 owns the body." }
-Battle_AllocEffect = { addr = 0x801E590C, alias = true, source = "Claims a free battle effect slot." }
+Battle_AllocEffect = { addr = 0x801E590C, type = "func", alias = true, source = "Claims a free battle effect slot." }
 Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer, state and flag byte of the shared BattleEffect work record; every effect countdown calls it first. battle/03 owns the body." }
-g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
-g_BattleEnemyBattlers = { addr = 0x801EB630, type = "EnemyBattler", size = 0x8C0, source = "Battle enemy battlers, one per enemy slot." }
-g_BattleEffects = { addr = 0x801EC330, alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
-g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
+g_BattleEffectBattler = { addr = 0x801EB4E0, type = "PartyMember*", size = 0x4, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
+g_BattleEnemyBattlers = { addr = 0x801EB630, type = "EnemyBattler", size = 0x8C0, alias = true, source = "Battle enemy battlers, one per enemy slot." }
+g_BattleEffects = { addr = 0x801EC330, type = "BattleEffect", alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
+g_BMagicModule = { addr = 0x801EEC00, size = 0x4, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
 BMagic_BlitzTask = { addr = 0x801EEC04, type = "func", source = "Blitz effect routine: task. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_BlitzStart = { addr = 0x801EEC5C, type = "func", source = "Spawns staggered Blitz lightning bolts on each active target." }
 BMagic_BlitzRecoil = { addr = 0x801EEEAC, type = "func", source = "Halves the caster's HP after all Blitz bolts finish and ends the effect." }
@@ -23,4 +23,4 @@ BMagic_BlitzBoltNext = { addr = 0x801EF4B8, type = "func", source = "Blitz effec
 Effect_TickDownAndClear = { addr = 0x801EF670, type = "func", source = "Lowers the active battler's ticker (byte 0x0B) and clears the effect in magic012 (Blitz)." }
 BMagic_BlitzBoltDrift = { addr = 0x801EF6A4, type = "func", source = "Blitz effect routine: bolt drift. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_BlitzBoltDraw = { addr = 0x801EF79C, type = "func", source = "Blitz effect routine: bolt draw. Role read from the body, with the port's routine at the same address as evidence." }
-g_BMagicEffectModeHandlers = { addr = 0x801EFBB0, source = "Handlers of magic012 (Blitz), run by header.mode (byte 0x01) and by header.step (byte 0x02) in its sub-effects." }
+g_BMagicEffectModeHandlers = { addr = 0x801EFBB0, type = "Callback", size = 0x34, source = "Handlers of magic012 (Blitz), run by header.mode (byte 0x01) and by header.step (byte 0x02) in its sub-effects." }

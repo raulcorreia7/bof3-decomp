@@ -8,9 +8,6 @@
 /* D_801EEC04 */
 extern BMagicSequenceModeHandlers g_BMagicOverlayModeHandlers;
 
-extern s16 g_ScratchPadHalves;
-extern s16 D_1F800004;
-
 /* func_801EF3A0 */
 s32 BMagic_StatBuffSelectAbility(void);
 

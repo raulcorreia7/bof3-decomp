@@ -29,7 +29,7 @@ MATCH static void Effect_SetFacingMatrix(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;
-    long    flags;
+    s32     flags;
 
     PushMatrix();
     rot.vx = 0;

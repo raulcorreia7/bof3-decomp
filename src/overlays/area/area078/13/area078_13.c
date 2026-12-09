@@ -3,7 +3,7 @@
 
 /* area078's code in link order: one translation unit for the whole .text run. */
 
-MATCH s32 func_801F2C04(void) {
+MATCH void func_801F2C04(void) {
     s32 bit;
 
     MESSAGE_REQUEST_CLEAR();

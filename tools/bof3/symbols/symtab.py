@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import tomllib
 
 _ADDR = re.compile(r"\baddr = 0x([0-9A-Fa-f]+)")
 
@@ -112,5 +113,23 @@ def rename_row(text: str, image: str, old: str, new: str) -> str | None:
     for k in range(*span):
         if lines[k].startswith(old + " = "):
             lines[k] = new + lines[k][len(old) :]
+            return "\n".join(lines)
+    return None
+
+
+def update_row(text: str, image: str, name: str, **changes: object) -> str | None:
+    """Set keys of the row ``name`` of the image's table (a None value keeps the key); None when it has no such row."""
+    lines = text.split("\n")
+    span = _section(lines, image)
+    if span is None:
+        return None
+    for k in range(*span):
+        if lines[k].startswith(name + " = "):
+            row = tomllib.loads(lines[k])[name]
+            row.update(
+                {key: value for key, value in changes.items() if value is not None}
+            )
+            addr = row.pop("addr")
+            lines[k] = format_row(name, addr, **row)
             return "\n".join(lines)
     return None

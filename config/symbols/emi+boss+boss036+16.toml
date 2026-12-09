@@ -1,5 +1,5 @@
 ["emi/boss/boss036/16"]
-g_EmiOverlayHeader = { addr = 0x800C1800, source = "the overlay prologue word every overlay starts with, as the menu and commu images" }
+g_EmiOverlayHeader = { addr = 0x800C1800, type = "OverlayHeader", size = 0x4, source = "the overlay prologue word every overlay starts with, as the menu and commu images" }
 Boss_RunMode = { addr = 0x800C1810, type = "func", source = "body runs the table the task mode byte selects" }
 Boss_InitAnglerScript = { addr = 0x800C1854, type = "func", source = "body is Boss_StartEnemyScriptAction: the enemy script plus its own action mode" }
 Boss_RunStep = { addr = 0x800C18B8, type = "func", source = "body runs the table the task step byte selects" }
@@ -28,18 +28,19 @@ Boss_UpdateSubStep = { addr = 0x800C1EE4, type = "func", source = "Runs the sub-
 Boss_InitCastOverlay = { addr = 0x800C1F44, type = "func", source = "Selects script 1 for the cast overlay and queues its actor." }
 Boss_StepCastOverlay = { addr = 0x800C1FA4, type = "func", source = "Adds the effect's actor and advances header.step (byte 0x02) once BATTLE_STATE_EFFECT_PLAYING is set." }
 Boss_ResetEffect = { addr = 0x800C2000, type = "func", source = "calls Effect_Reset" }
-g_BossLungeScripts = { addr = 0x800C2020, source = "Animation script ids for the lunging boss." }
-g_BossLungeSoundIds = { addr = 0x800C202C, source = "Sound effect ids for the lunging boss." }
-g_BossModeHandlers = { addr = 0x800C2034, source = "table of Boss_RunMode" }
-g_BossStepHandlers = { addr = 0x800C2064, source = "table of Boss_RunStep" }
-g_BossLungeRetreatStepHandlers = { addr = 0x800C206C, source = "table Boss_UpdateStep2 dispatches by its mode, step or sub-step index" }
-g_BossEnemyScriptModeHandlers = { addr = 0x800C2074, source = "table of Boss_EnemyScriptMode" }
-g_BossSample5ModeHandlers = { addr = 0x800C2080, source = "table Boss_UpdateModeEnemy2 dispatches by its mode, step or sub-step index" }
-g_BossSample5ScriptHandlers = { addr = 0x800C20B0, source = "table of Boss_EnemyScriptModeEnemy2: the routine its mode byte selects" }
-g_BossCastOverlayModeHandlers = { addr = 0x800C20BC, source = "table of Boss_UpdateModeEnemy3: the routine its mode byte selects" }
+g_BossLungeScripts = { addr = 0x800C2020, type = "u8", size = 0xC, source = "Animation script ids for the lunging boss." }
+g_BossLungeSoundIds = { addr = 0x800C202C, type = "u16", size = 0x8, source = "Sound effect ids for the lunging boss." }
+g_BossModeHandlers = { addr = 0x800C2034, type = "Callback", size = 0x30, source = "table of Boss_RunMode" }
+g_BossStepHandlers = { addr = 0x800C2064, type = "Callback", size = 0x8, source = "table of Boss_RunStep" }
+g_BossLungeRetreatStepHandlers = { addr = 0x800C206C, type = "Callback", size = 0x8, source = "table Boss_UpdateStep2 dispatches by its mode, step or sub-step index" }
+g_BossEnemyScriptModeHandlers = { addr = 0x800C2074, type = "Callback", size = 0xC, source = "table of Boss_EnemyScriptMode" }
+g_BossSample5ModeHandlers = { addr = 0x800C2080, type = "Callback", size = 0x30, source = "table Boss_UpdateModeEnemy2 dispatches by its mode, step or sub-step index" }
+g_BossSample5ScriptHandlers = { addr = 0x800C20B0, type = "Callback", size = 0xC, source = "table of Boss_EnemyScriptModeEnemy2: the routine its mode byte selects" }
+g_BossCastOverlayModeHandlers = { addr = 0x800C20BC, type = "Callback", size = 0x4, source = "table of Boss_UpdateModeEnemy3: the routine its mode byte selects" }
 Battle_EndVictory = { addr = 0x801DDED8, type = "func", alias = true, source = "Ends the battle in victory: sets the battle phase to the result mode at step 1, which plays the victory sequence, poses the party and opens the result panel. Boss battles call it from their ending hook when the result is a victory." }
 Battle_EndDefeat = { addr = 0x801DDF00, type = "func", alias = true, source = "Ends the battle in defeat: sets the battle phase to the result mode at step 2, which plays the defeat sequence and shows the defeat message. Boss battles call it from their ending hook when the result is not a victory." }
 Battle_RequestEnemyScript = { addr = 0x801E2314, type = "func", alias = true, source = "Requests the script at index script_index of the current enemy (g_BattleCurrentEnemy) for the task actor, by its facing; bit 0x80 of the script byte sets the actor flag unk_2A." }
+Battle_IsEnemyBlocked = { addr = 0x801E30F8, type = "func", source = "returns 1 while the current enemy is paralyzed, sleeping or suppressed, else steps its animation loop" }
 Battle_EnemyRequestStance = { addr = 0x801E35D8, type = "func", source = "script 0, or 8 when defending, then mode + 1" }
 Battle_EnemyUpdateIdle = { addr = 0x801E3638, type = "func", source = "Enemy mode 3: target flash steps and the confused sway." }
 Battle_EnemyUpdateHit = { addr = 0x801E3B68, type = "func", source = "dispatches the mode 6 table by header.step" }

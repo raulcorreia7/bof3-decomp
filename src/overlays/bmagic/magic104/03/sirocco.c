@@ -175,8 +175,8 @@ MATCH static void BMagic_SiroccoWhirlEnd(void) {
 /* func_801EF370 */
 MATCH static void BMagic_SiroccoDrawFunnel(void) {
     POLY_G4* prim;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     s32      k;
     s32      i;
     s32      tpage;
@@ -219,8 +219,8 @@ MATCH static void BMagic_SiroccoDrawFunnel(void) {
             SetPolyG4(prim);
             PSX_SET_SEMI_TRANSPARENT(prim);
             RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                          &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2,
-                          (long*)&prim->x3, &depth, &flag);
+                          &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
+                          &depth, &flag);
             switch (SELF(PartyMember)->header.step) {
                 case 1:
                     if (i < 8) {
@@ -260,7 +260,7 @@ MATCH static void BMagic_SiroccoMatrix(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;
-    long    flags;
+    s32     flags;
 
     PushMatrix();
     setVector(&rot, 0, 0, 0);
@@ -273,8 +273,8 @@ MATCH static void BMagic_SiroccoMatrix(void) {
 /* func_801EFB2C */
 MATCH static void BMagic_SiroccoDrawDisc(void) {
     POLY_G3* prim;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     s32      i;
     s32      tpage;
     s32      x;
@@ -311,8 +311,8 @@ MATCH static void BMagic_SiroccoDrawDisc(void) {
         }
         setRGB1(prim, 1, 1, 1);
         setRGB2(prim, 1, 1, 1);
-        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
-                      (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (s32*)&prim->x0,
+                      (s32*)&prim->x1, (s32*)&prim->x2, &depth, &flag);
         Area_CellAddPrim(x, y, 2, sizeof(POLY_G3));
     }
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 256);
@@ -322,8 +322,8 @@ MATCH static void BMagic_SiroccoDrawDisc(void) {
 /* func_801EFE34 */
 MATCH static void BMagic_SiroccoDrawRing(void) {
     POLY_G4* prim;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     s32      i;
     s32      tpage;
     s32      radius;
@@ -365,7 +365,7 @@ MATCH static void BMagic_SiroccoDrawRing(void) {
         setRGB2(prim, 1, 1, 1);
         setRGB3(prim, 1, 1, 1);
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                      &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
                       &depth, &flag);
         GFX_AddPrim(BMAGIC_LAYER_BEHIND_BATTLERS, sizeof(POLY_G4));
     }
@@ -415,8 +415,8 @@ MATCH static void BMagic_SiroccoBurstDrop(void) {
 /* func_801F03C4 */
 MATCH static void BMagic_SiroccoDrawSphere(void) {
     POLY_G4* prim;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     s32      band;
     s32      i;
     s32      tpage;
@@ -455,8 +455,8 @@ MATCH static void BMagic_SiroccoDrawSphere(void) {
             SetPolyG4(prim);
             PSX_SET_SEMI_TRANSPARENT(prim);
             RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                          &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2,
-                          (long*)&prim->x3, &depth, &flag);
+                          &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
+                          &depth, &flag);
             setRGB0(prim, SELF(PartyMember)->arg.count * 24 + 1, SELF(PartyMember)->arg.count * 24 + 1,
                     SELF(PartyMember)->arg.count * 16 + 1);
             setRGB1(prim, prim->r0, prim->g0, prim->b0);

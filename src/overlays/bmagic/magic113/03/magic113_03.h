@@ -44,7 +44,7 @@ static inline void Effect_CountUpTimer(void) {
 /* Starts an effect of id 3 on the task, copies the task's position into it and advances the mode; MODE is the new effect's mode. */
 #define BMAGIC_NOTING_SPAWN_EFFECT(MODE)                                                              \
     slot                                   = Battle_AllocEffect(1, BMAGIC_EFFECT_NOTING) & BYTE_MASK; \
-    work                                   = g_Self;                                                  \
+    work                                   = SELF(PartyMember);                                       \
     g_BattleEffects[slot].header.mode      = (MODE);                                                  \
     g_BattleEffects[slot].target.party     = work;                                                    \
     facing                                 = g_BattleEffectBattler->facing;                           \

@@ -1,5 +1,5 @@
 ["emi/boss/boss012/16"]
-g_EmiOverlayHeader = { addr = 0x800C1800, source = "the overlay prologue word every overlay starts with, as the menu and commu images" }
+g_EmiOverlayHeader = { addr = 0x800C1800, type = "OverlayHeader", size = 0x4, source = "the overlay prologue word every overlay starts with, as the menu and commu images" }
 Boss_RunMode = { addr = 0x800C1804, type = "func", source = "body runs the table the task mode byte selects" }
 Boss_AmalgamInitEnemyScript = { addr = 0x800C1848, type = "func", source = "Sets the enemy script, starts the palette animation and enters mode 2 in boss012 (Amalgam)." }
 Boss_RunStep = { addr = 0x800C18B4, type = "func", source = "body runs the table the task step byte selects" }
@@ -18,12 +18,12 @@ Boss_ChooseBattleEnding = { addr = 0x800C1BA8, type = "func", source = "Chooses 
 Boss_EndBattle = { addr = 0x800C1C00, type = "func", source = "Ends the boss battle of boss012: the battle-end hook (g_BattleEndHook) of this set, which does nothing." }
 Boss_AmalgamDeathDrawStrip = { addr = 0x800C1C08, type = "func", source = "Draws the sprite strip of the defeat wipe in boss012." }
 Boss_AmalgamDeathDrawFade = { addr = 0x800C1CD8, type = "func", source = "Draws the shaded polygon of the defeat wipe in boss012." }
-g_BossAmalgamEnemyScript = { addr = 0x800C1E14, source = "Enemy script bytes that Boss_AmalgamInitEnemyScript hands to EnemyBattler_SetScript in boss012." }
-g_BossAmalgamEnemyActions = { addr = 0x800C1E20, source = "Action table that Boss_AmalgamInitEnemyScript hands to EnemyBattler_SetScript in boss012." }
-g_BossAmalgamPaletteAnimation = { addr = 0x800C1E64, source = "Palette animation that Boss_AmalgamInitEnemyScript starts in boss012." }
-g_BossModeHandlers = { addr = 0x800C1E74, source = "table of Boss_RunMode" }
-g_BossStepHandlers = { addr = 0x800C1EA4, source = "table of Boss_RunStep" }
-g_BossAmalgamDeathStepHandlers = { addr = 0x800C1EBC, source = "Handlers that Boss_AmalgamUpdateDeathStep runs by the step index in boss012." }
-g_BossEnemyScriptModeHandlers = { addr = 0x800C1ECC, source = "table of Boss_EnemyScriptMode" }
+g_BossAmalgamEnemyScript = { addr = 0x800C1E14, type = "u8", size = 0xC, source = "Enemy script bytes that Boss_AmalgamInitEnemyScript hands to EnemyBattler_SetScript in boss012." }
+g_BossAmalgamEnemyActions = { addr = 0x800C1E20, type = "u16", size = 0x44, source = "Action table that Boss_AmalgamInitEnemyScript hands to EnemyBattler_SetScript in boss012." }
+g_BossAmalgamPaletteAnimation = { addr = 0x800C1E64, size = 0x10, source = "Palette animation that Boss_AmalgamInitEnemyScript starts in boss012." }
+g_BossModeHandlers = { addr = 0x800C1E74, type = "Callback", size = 0x30, source = "table of Boss_RunMode" }
+g_BossStepHandlers = { addr = 0x800C1EA4, type = "Callback", size = 0x18, source = "table of Boss_RunStep" }
+g_BossAmalgamDeathStepHandlers = { addr = 0x800C1EBC, type = "Callback", size = 0x10, source = "Handlers that Boss_AmalgamUpdateDeathStep runs by the step index in boss012." }
+g_BossEnemyScriptModeHandlers = { addr = 0x800C1ECC, type = "Callback", size = 0xC, source = "table of Boss_EnemyScriptMode" }
 Battle_EndVictory = { addr = 0x801DDED8, type = "func", alias = true, source = "Ends the battle in victory: sets the battle phase to the result mode at step 1, which plays the victory sequence, poses the party and opens the result panel. Boss battles call it from their ending hook when the result is a victory." }
 Battle_EndDefeat = { addr = 0x801DDF00, type = "func", alias = true, source = "Ends the battle in defeat: sets the battle phase to the result mode at step 2, which plays the defeat sequence and shows the defeat message. Boss battles call it from their ending hook when the result is not a victory." }

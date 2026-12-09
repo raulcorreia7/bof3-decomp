@@ -2,6 +2,7 @@
 #define GAME_FAIRY_H
 
 #include "types.h"
+#include "match/match.h"
 #include "game/records.h"
 
 #define FAIRY_JOB_COUNT  60
@@ -78,7 +79,7 @@ ASSERT_OFFSET(FairyJob, progress_anchor, 0x04);
 ASSERT_SIZE(FairyJob, FAIRY_JOB_STRIDE);
 
 /* D_801455C8 */
-extern FairyJob g_FairyJobs[FAIRY_JOB_COUNT];
+FAKE_ALIAS_DECL(FairyJob g_FairyJobs[FAIRY_JOB_COUNT]);
 
 /* One queued fairy village update: its room type and the fairy it names. */
 typedef struct FairyVillageUpdate {
@@ -106,5 +107,9 @@ ASSERT_OFFSET(FairyVillageState, pending_queue_count, 0x2C);
 ASSERT_OFFSET(FairyVillageState, update_count, 0x2D);
 ASSERT_OFFSET(FairyVillageState, updates, 0x30);
 ASSERT_SIZE(FairyVillageState, 0x60);
+
+extern u8                 D_80145E30[0x14];
+extern u8                 D_80145E48[0x14];
+extern FairyVillageUpdate D_80145E60[24];
 
 #endif

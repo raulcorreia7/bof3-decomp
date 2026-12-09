@@ -65,15 +65,15 @@ MATCH u32 Battle_ApplyDamage(u8 attacker_slot, u8 target_slot) {
     }
     if (attacker_slot < 3 && g_Game.members[attacker_slot].character_index == 5 && damage != 0) {
         if (g_Game.members[attacker_slot].chr.equip.weapon == WEAPON_SLEEP_SHELLS &&
-            !func_800A3DF8(attacker_slot, target_slot)) {
+            !Battle_RollStatusHit(attacker_slot, target_slot)) {
             Battle_AddStatus(target_slot, STATUS_SLEEPING);
         }
         if (g_Game.members[attacker_slot].chr.equip.weapon == WEAPON_FLASH_SHELLS &&
-            !func_800A3DF8(attacker_slot, target_slot)) {
+            !Battle_RollStatusHit(attacker_slot, target_slot)) {
             Battle_AddStatus(target_slot, STATUS_BLIND);
         }
         if (g_Game.members[attacker_slot].chr.equip.weapon == WEAPON_GAS_SHELLS &&
-            !func_800A3DF8(attacker_slot, target_slot)) {
+            !Battle_RollStatusHit(attacker_slot, target_slot)) {
             Battle_AddStatus(target_slot, STATUS_CONFUSED);
         }
     }

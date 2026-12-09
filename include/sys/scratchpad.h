@@ -5,6 +5,7 @@
  * leaves its task in the cell at 0x44; the loader streams through the tail. */
 
 #include "common/geometry.h"
+#include "match/match.h"
 #include "common/color.h"
 #include "psx/mem.h"
 #include "psx/psyq.h"
@@ -40,12 +41,9 @@ ASSERT_SIZE(ScratchPadCells, SCRATCH_PAD_CELLS_SIZE);
 /* One scratchpad object for every mode. */
 typedef struct ScratchPad {
     /* 0x000 */ ScratchPadCells cells;
-    /* 0x010 */ s16*            area_load_record; /* the pointer cell a scene or draw pass walks */
-    /* 0x014 */ SVECTOR         vectors[4];
-    /* 0x034 */ s16             screen[2];   /* the RotTransPers result: projected x and y */
-    /* 0x038 */ s16             emit_extent; /* the area emit pair extent */
-    /* 0x03A */ s16             emit_mode;   /* the area emit pair mode */
-    /* 0x03C */ u8              unk_3C[4];
+    /* 0x010 */ s16* volatile area_load_record; /* the pointer cell a scene or draw pass walks */
+    /* 0x014 */ SVECTOR vectors[4];
+    /* 0x034 */ s16 screen[6]; /* D_1F800034: RotTransPers/RotTransPers3 XY pairs ([2]=emit_extent, [3]=emit_mode) */
     /* 0x040 */ union {
         s16 xy[2];
         s32 word;
@@ -56,14 +54,12 @@ typedef struct ScratchPad {
 
 ASSERT_OFFSET(ScratchPad, cells, 0x000);
 ASSERT_OFFSET(ScratchPad, area_load_record, 0x010);
-ASSERT_OFFSET(ScratchPad, vectors, 0x014);
-ASSERT_OFFSET(ScratchPad, screen, 0x034);
-ASSERT_OFFSET(ScratchPad, emit_extent, 0x038);
-ASSERT_OFFSET(ScratchPad, emit_mode, 0x03A);
-ASSERT_OFFSET(ScratchPad, unk_3C, 0x03C);
-ASSERT_OFFSET(ScratchPad, self, 0x044);
-ASSERT_OFFSET(ScratchPad, unk_48, 0x048);
-ASSERT_SIZE(ScratchPad, SCRATCH_PAD_SIZE);
+ASSERT_PSX_OFFSET(ScratchPad, vectors, 0x014);
+ASSERT_PSX_OFFSET(ScratchPad, screen, 0x034);
+ASSERT_PSX_OFFSET(ScratchPad, rim_screen, 0x040);
+ASSERT_PSX_OFFSET(ScratchPad, self, 0x044);
+ASSERT_PSX_OFFSET(ScratchPad, unk_48, 0x048);
+ASSERT_PSX_SIZE(ScratchPad, SCRATCH_PAD_SIZE);
 
 /* The scratchpad as a typed object at a byte offset: SPAD(0u)->cells.bytes[0]. The existing
  * SCRATCH_PAD/SP/SP_PTR/SP_REF helpers in psx/mem.h keep working. */
@@ -71,9 +67,9 @@ ASSERT_SIZE(ScratchPad, SCRATCH_PAD_SIZE);
 
 /* ScratchPad.vectors as the symbol the area, bmagic and scenario code names directly. */
 /* D_1F800014 */
-extern SVECTOR g_ScratchPadVectors[4];
+FAKE_ALIAS_DECL(SVECTOR g_ScratchPadVectors[4]);
 /* The same four vectors read a halfword at a time. */
-extern s16     g_ScratchPadVectorHalves[];
+FAKE_ALIAS_DECL(s16 g_ScratchPadVectorHalves[]);
 
 /* Advance the triangle fan on the scratchpad one step: vertex 0 stays at the origin, vertex 1 takes
  * the old rim point and vertex 2 moves to the rim point at `angle`, `radius` away. */
@@ -85,11 +81,28 @@ extern s16     g_ScratchPadVectorHalves[];
     g_ScratchPadVectors[2].vx = FIXED_MUL(rsin(angle), (radius)); \
     g_ScratchPadVectors[2].vy = FIXED_MUL(rcos(angle), (radius))
 
-extern s16 D_1F800016;
-extern s16 D_1F800018;
-extern s16 D_1F800034[6];
+/* ScratchPad.cells and screen aliases declared once here; bound in match.h on host. */
+FAKE_ALIAS_DECL(s16 g_ScratchPadHalves);
+FAKE_ALIAS_DECL(s32 g_ScratchPadWords[]);
+FAKE_ALIAS_DECL(s32 g_ScratchPadWord1);
+FAKE_ALIAS_DECL(s32 g_ScratchPadWord2);
+FAKE_ALIAS_DECL(s16 D_1F800002);
+FAKE_ALIAS_DECL(s16 D_1F800004);
+FAKE_ALIAS_DECL(s16 D_1F800008);
+FAKE_ALIAS_DECL(s16 D_1F80000C);
+FAKE_ALIAS_DECL(u16 D_1F80000E);
+FAKE_ALIAS_DECL(s8* D_1F800010);
+FAKE_ALIAS_DECL(s16 D_1F800016);
+FAKE_ALIAS_DECL(s16 D_1F800018);
+FAKE_ALIAS_DECL(s16 D_1F800034[6]);
 /* ScratchPad.emit_extent/emit_mode: the area emit pair extent and its mode. */
-extern s16 D_1F800038;
-extern s16 D_1F80003A;
+FAKE_ALIAS_DECL(s16 D_1F800038);
+FAKE_ALIAS_DECL(s16 D_1F80003A);
+
+/* Typed views of ScratchPad.screen as s16[] / u16[]. */
+#define SPAD_WORDS       g_ScratchPadWords
+#define SPAD_SCREEN      ((s16*)D_1F800034)
+#define SPAD_SCREEN_U16  ((u16*)D_1F800034)
+#define SPAD_SCREEN_VU16 ((volatile u16*)D_1F800034)
 
 #endif

@@ -1,12 +1,14 @@
 #include "engine/slus/slus.h"
 
 #define MS_DELTA(from, to) ((s32)DECOMP_OFFSETOF(MessageState, to) - (s32)DECOMP_OFFSETOF(MessageState, from))
-#define CHAN_CURSOR(base)  (*(u8**)((base) + MS_DELTA(flags, cursor)))
-#define CHAN_RETURN(base)  (*(u8**)((base) + MS_DELTA(flags, return_cursor)))
-#define CHAN_FLAGS(base)   (*(u16*)(base))
-#define CHAN_STATE(base)   ((base)[MS_DELTA(flags, state)])
+/* Host GCC UBSan checks alignment of the un-offset u8* base before adding MS_DELTA; access the aligned member directly on host. */
+#define CHAN_CURSOR(base)  (FAKE(*(u8**)((base) + MS_DELTA(flags, cursor))) PORT(g_UIMessageState.cursor))
+#define CHAN_RETURN(base)  (FAKE(*(u8**)((base) + MS_DELTA(flags, return_cursor))) PORT(g_UIMessageState.return_cursor))
+#define MS_CURSOR_AT(base, fld) (FAKE(*(u8**)((base) + MS_DELTA(fld, cursor))) PORT(g_UIMessageState.cursor))
+#define CHAN_FLAGS(base)        (*(u16*)(base))
+#define CHAN_STATE(base)        ((base)[MS_DELTA(flags, state)])
 /* the halfword at a byte offset from a script or channel byte pointer */
-#define HALF_AT(base, off) (*(u16*)((base) + (off)))
+#define HALF_AT(base, off)      (*(u16*)((base) + (off)))
 
 /* Runs the channel script at the cursor until an opcode ends the step: 0 returns or ends the step in state 2, 2 ends it in state 3, 3/4/7/8 call a sub-script (with its return cursor kept), 0xA queues a cue, 0xB ends the step in state 1, 0xF/0x14/0x16 load per-channel fields, 0x10/0x11 toggle bit 0x10. */
 /* func_8015083C */
@@ -72,11 +74,11 @@ MATCH void UI_MessageRunScript(void) {
                 }
                 break;
             case STRING_BOXEND:
-                step_cursor                           = *(u8**)(s4 + MS_DELTA(count, cursor));
-                loop                                  = 0;
-                *(u8**)(s4 + MS_DELTA(count, cursor)) = step_cursor + 1;
-                s4[0]                                 = step_cursor[1];
-                s4[MS_DELTA(count, state)]            = 7;
+                step_cursor                = MS_CURSOR_AT(s4, count);
+                loop                       = 0;
+                MS_CURSOR_AT(s4, count)    = step_cursor + 1;
+                s4[0]                      = step_cursor[1];
+                s4[MS_DELTA(count, state)] = 7;
                 break;
             case STRING_GAP:
                 loop                       = 0;
@@ -88,16 +90,16 @@ MATCH void UI_MessageRunScript(void) {
                 loop                   = 0;
                 break;
             case STRING_CHOICE:
-                pair_cursor                                    = *(u8**)(s2 + MS_DELTA(window.step_id, cursor));
-                *(u8**)(s2 + MS_DELTA(window.step_id, cursor)) = pair_cursor + 1;
-                count                                          = pair_cursor[1];
-                *(u8**)(s2 + MS_DELTA(window.step_id, cursor)) = pair_cursor + 3;
-                p                                              = g_UIMessageState.cursor;
-                s2[0]                                          = count;
-                s2[2]                                          = (*p & 0xF) - 1;
-                loop                                           = 0;
-                hi                                             = *p >> 4;
-                s2[1]                                          = hi;
+                pair_cursor                      = MS_CURSOR_AT(s2, window.step_id);
+                MS_CURSOR_AT(s2, window.step_id) = pair_cursor + 1;
+                count                            = pair_cursor[1];
+                MS_CURSOR_AT(s2, window.step_id) = pair_cursor + 3;
+                p                                = g_UIMessageState.cursor;
+                s2[0]                            = count;
+                s2[2]                            = (*p & 0xF) - 1;
+                loop                             = 0;
+                hi                               = *p >> 4;
+                s2[1]                            = hi;
                 if (hi == 0) {
                     s2[MS_DELTA(window.step_id, state)] = 5;
                 } else {
@@ -112,7 +114,7 @@ MATCH void UI_MessageRunScript(void) {
                 CHAN_RETURN(chan)                   = next7;
                 block                               = *g_UIMessageState.cursor;
                 chan[MS_DELTA(flags, return_count)] = 0x21;
-                CHAN_CURSOR(chan)                   = (u8*)&D_801490D7 + (block << 5);
+                CHAN_CURSOR(chan)                   = ((u8*)&g_TextVariables[0][0] - 1) + (block << 5);
                 break;
             case STRING_GOTO:
                 CHAN_FLAGS(chan) |= FRONTEND_FLAG_TIMER_ACTIVE;
@@ -133,8 +135,8 @@ MATCH void UI_MessageRunScript(void) {
                 CHAN_CURSOR(chan)                   = (u8*)&D_80144967 + idx * PARTY_RECORD_STRIDE;
                 break;
             case STRING_STYLE:
-                entry_cursor                                           = *(u8**)(s3 + MS_DELTA(choice_mode, cursor));
-                *(u8**)(s3 + MS_DELTA(choice_mode, cursor))            = entry_cursor + 1;
+                entry_cursor                                           = MS_CURSOR_AT(s3, choice_mode);
+                MS_CURSOR_AT(s3, choice_mode)                          = entry_cursor + 1;
                 p                                                      = g_UIMessageState.cursor;
                 entry                                                  = D_8017F5B8[entry_cursor[1]].mode;
                 s3[MS_DELTA(choice_mode, choice_step)]                 = 0;

@@ -1,6 +1,7 @@
 #ifndef AUDIO_AUDIO_H
 #define AUDIO_AUDIO_H
 
+#include "match/match.h"
 #include "audio/bank.h"
 #include "audio/bgm.h"
 #include "audio/se.h"
@@ -44,6 +45,7 @@ ASSERT_OFFSET(SndXAState, cd_result, 0x18);
 ASSERT_OFFSET(SndXAState, stop_requested, 0x20);
 ASSERT_OFFSET(SndXAState, filter_file, 0x28);
 ASSERT_OFFSET(SndXAState, filter_channel, 0x29);
+ASSERT_OFFSET(SndXAState, seek_pos, 0x2C);
 ASSERT_OFFSET(SndXAState, cd_mix, 0x30);
 ASSERT_SIZE(SndXAState, 0x34);
 
@@ -119,10 +121,10 @@ ASSERT_OFFSET(SndVoiceMixer, pan_pos, 0xC0);
 ASSERT_SIZE(SndVoiceMixer, 0xF0);
 
 /* D_80145029 */
-extern u8 g_SndBGMId; /* active row of the BGM selection table (g_BGMTracks) */
+FAKE_ALIAS_DECL(u8 g_SndBGMId); /* active row of the BGM selection table (g_BGMTracks) */
 /* D_80181E8C */
 #ifdef FAKE_DECL_BGM_TRACKS_NONCONST
-extern BGMTrack g_BGMTracks[BGM_TRACK_COUNT];
+extern PORT(const) BGMTrack g_BGMTracks[BGM_TRACK_COUNT];
 #else
 extern const BGMTrack g_BGMTracks[BGM_TRACK_COUNT];
 #endif

@@ -9,7 +9,7 @@ typedef struct BMagicSuddenDeathStepHandlers {
     Callback steps[5];
 } BMagicSuddenDeathStepHandlers;
 
-ASSERT_SIZE(BMagicSuddenDeathStepHandlers, 0x14);
+ASSERT_PSX_SIZE(BMagicSuddenDeathStepHandlers, 0x14);
 
 /* D_801EEC04 */
 extern BMagicSuddenDeathStepHandlers g_BMagicSuddenDeathStepHandlers;

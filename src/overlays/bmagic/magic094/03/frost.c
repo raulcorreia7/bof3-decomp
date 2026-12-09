@@ -128,8 +128,8 @@ MATCH static void BMagic_FrostRingFade(void) {
 /* func_801EF14C */
 MATCH static void BMagic_FrostRingDraw(void) {
     POLY_G3* prim;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     s32      half_step;
     s32      angle;
     s32      i;
@@ -143,36 +143,36 @@ MATCH static void BMagic_FrostRingDraw(void) {
         switch (SELF(PartyMember)->header.mode) {
             case 1:
             default:
-                D_1F800000_WORD[0] = (ring + 1) * 16;
-                D_1F800000_WORD[1] = ((ring + 1) << 2) * SELF(PartyMember)->arg.count;
-                depth_step         = ((ring ^ 7) + 1) * 5;
-                D_1F800000_WORD[2] = -(depth_step * SELF(PartyMember)->arg.count);
+                SPAD_WORDS[0] = (ring + 1) * 16;
+                SPAD_WORDS[1] = ((ring + 1) << 2) * SELF(PartyMember)->arg.count;
+                depth_step    = ((ring ^ 7) + 1) * 5;
+                SPAD_WORDS[2] = -(depth_step * SELF(PartyMember)->arg.count);
                 break;
             case 2:
-                D_1F800000_WORD[0] = (ring + 1) * 16;
-                D_1F800000_WORD[1] = (ring + 1) * 64;
-                D_1F800000_WORD[2] = -(((ring ^ 7) + 1) * 5 << 4);
+                SPAD_WORDS[0] = (ring + 1) * 16;
+                SPAD_WORDS[1] = (ring + 1) * 64;
+                SPAD_WORDS[2] = -(((ring ^ 7) + 1) * 5 << 4);
                 break;
             case 3:
-                D_1F800000_WORD[0] = (ring + 1) * 16;
-                D_1F800000_WORD[1] = (ring + 1) * 64 - SELF(PartyMember)->arg.count;
-                D_1F800000_WORD[2] = (SELF(PartyMember)->arg.count << 1) - (((ring ^ 7) + 1) * 5 << 4);
+                SPAD_WORDS[0] = (ring + 1) * 16;
+                SPAD_WORDS[1] = (ring + 1) * 64 - SELF(PartyMember)->arg.count;
+                SPAD_WORDS[2] = (SELF(PartyMember)->arg.count << 1) - (((ring ^ 7) + 1) * 5 << 4);
                 break;
         }
-        g_ScratchPadVectors[2].vx = FIXED_MUL(rcos(0), D_1F800000_WORD[0]);
-        g_ScratchPadVectors[2].vy = FIXED_MUL(rsin(0), D_1F800000_WORD[0]);
+        g_ScratchPadVectors[2].vx = FIXED_MUL(rcos(0), SPAD_WORDS[0]);
+        g_ScratchPadVectors[2].vy = FIXED_MUL(rsin(0), SPAD_WORDS[0]);
         g_ScratchPadVectors[2].vz = 0;
         for (i = 1, half_step = 1; i < 9; i++) {
             angle                     = half_step << 8;
-            g_ScratchPadVectors[0].vx = FIXED_MUL(rcos(angle), D_1F800000_WORD[1]);
-            g_ScratchPadVectors[0].vy = FIXED_MUL(rsin(angle), D_1F800000_WORD[1]);
+            g_ScratchPadVectors[0].vx = FIXED_MUL(rcos(angle), SPAD_WORDS[1]);
+            g_ScratchPadVectors[0].vy = FIXED_MUL(rsin(angle), SPAD_WORDS[1]);
             g_ScratchPadVectors[1].vz = 0;
-            g_ScratchPadVectors[0].vz = D_1F800000_WORD[2];
+            g_ScratchPadVectors[0].vz = SPAD_WORDS[2];
             g_ScratchPadVectors[1].vx = g_ScratchPadVectors[2].vx;
             g_ScratchPadVectors[1].vy = g_ScratchPadVectors[2].vy;
             angle                     = i << 9;
-            g_ScratchPadVectors[2].vx = FIXED_MUL(rcos(angle), D_1F800000_WORD[0]);
-            g_ScratchPadVectors[2].vy = FIXED_MUL(rsin(angle), D_1F800000_WORD[0]);
+            g_ScratchPadVectors[2].vx = FIXED_MUL(rcos(angle), SPAD_WORDS[0]);
+            g_ScratchPadVectors[2].vy = FIXED_MUL(rsin(angle), SPAD_WORDS[0]);
             g_ScratchPadVectors[2].vz = 0;
             x                         = (g_ScratchPadVectors[2].vx << 9) + SELF(PartyMember)->pos.x.fixed;
             y                         = (TO_COORD(g_ScratchPadVectors[2].vy) >> 7) + SELF(PartyMember)->pos.y.fixed;
@@ -183,23 +183,22 @@ MATCH static void BMagic_FrostRingDraw(void) {
             SetPolyG3(prim);
             PSX_SET_SEMI_TRANSPARENT(prim);
             if (SELF(PartyMember)->header.mode == 3) {
-                D_1F800000_WORD[3] = (ring + 1) * 16;
-                D_1F800000_WORD[3] =
-                    D_1F800000_WORD[3] - (D_1F800000_WORD[3] / 16) * (SELF(PartyMember)->arg.count >> 1);
-                if (D_1F800000_WORD[3] < 0) {
-                    D_1F800000_WORD[3] = 1;
+                SPAD_WORDS[3] = (ring + 1) * 16;
+                SPAD_WORDS[3] = SPAD_WORDS[3] - (SPAD_WORDS[3] / 16) * (SELF(PartyMember)->arg.count >> 1);
+                if (SPAD_WORDS[3] < 0) {
+                    SPAD_WORDS[3] = 1;
                 }
                 setRGB0(prim, 1, 1, 1);
-                setRGB1(prim, D_1F800000_WORD[3], D_1F800000_WORD[3], 0xC1 - SELF(PartyMember)->arg.count * 6);
+                setRGB1(prim, SPAD_WORDS[3], SPAD_WORDS[3], 0xC1 - SELF(PartyMember)->arg.count * 6);
                 setRGB2(prim, prim->r1, prim->g1, prim->b1);
             } else {
-                D_1F800000_WORD[3] = (ring + 1) * 16;
+                SPAD_WORDS[3] = (ring + 1) * 16;
                 setRGB0(prim, 1, 1, 1);
-                setRGB1(prim, D_1F800000_WORD[3], D_1F800000_WORD[3], 0xC0);
-                setRGB2(prim, D_1F800000_WORD[3], D_1F800000_WORD[3], 0xC0);
+                setRGB1(prim, SPAD_WORDS[3], SPAD_WORDS[3], 0xC0);
+                setRGB2(prim, SPAD_WORDS[3], SPAD_WORDS[3], 0xC0);
             }
-            RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
-                          (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+            RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (s32*)&prim->x0,
+                          (s32*)&prim->x1, (s32*)&prim->x2, &depth, &flag);
             Area_CellAddPrim(x, y, 2, sizeof(POLY_G3));
             half_step += 2;
         }
@@ -211,7 +210,7 @@ MATCH static void BMagic_FrostRingSetMatrix(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;
-    long    flags;
+    s32     flags;
 
     PushMatrix();
     setVector(&rot, 0, 0, SELF(PartyMember)->timer << 4);
@@ -230,13 +229,13 @@ MATCH static void BMagic_FrostDrawStarburst(void) {
         /* FAKE: retail compare tree needs a third case below 2 on the default body; the bytes do not say which mode. */
         case 1:
         default:
-            D_1F800000_WORD[0] = SELF(PartyMember)->arg.count * 3 + 16;
+            SPAD_WORDS[0] = SELF(PartyMember)->arg.count * 3 + 16;
             break;
         case 2:
-            D_1F800000_WORD[0] = 64;
+            SPAD_WORDS[0] = 64;
             break;
         case 3:
-            D_1F800000_WORD[0] = 64 - SELF(PartyMember)->arg.count * 2;
+            SPAD_WORDS[0] = 64 - SELF(PartyMember)->arg.count * 2;
             break;
     }
     i = 0;
@@ -249,11 +248,11 @@ MATCH static void BMagic_FrostDrawStarburst(void) {
         PSX_SET_SEMI_TRANSPARENT(prim);
         setXY0(prim, g_BattleEffectBattler->screen_x.value, g_BattleEffectBattler->screen_y.value);
         angle    = i << 7;
-        prim->x1 = g_BattleEffectBattler->screen_x.value + FIXED_MUL(rsin(angle), D_1F800000_WORD[0]);
-        prim->y1 = g_BattleEffectBattler->screen_y.value + FIXED_MUL(rcos(angle), D_1F800000_WORD[0]);
+        prim->x1 = g_BattleEffectBattler->screen_x.value + FIXED_MUL(rsin(angle), SPAD_WORDS[0]);
+        prim->y1 = g_BattleEffectBattler->screen_y.value + FIXED_MUL(rcos(angle), SPAD_WORDS[0]);
         next     = (i + 1) << 7;
-        prim->x2 = g_BattleEffectBattler->screen_x.value + FIXED_MUL(rsin(next), D_1F800000_WORD[0]);
-        prim->y2 = g_BattleEffectBattler->screen_y.value + FIXED_MUL(rcos(next), D_1F800000_WORD[0]);
+        prim->x2 = g_BattleEffectBattler->screen_x.value + FIXED_MUL(rsin(next), SPAD_WORDS[0]);
+        prim->y2 = g_BattleEffectBattler->screen_y.value + FIXED_MUL(rcos(next), SPAD_WORDS[0]);
         setRGB0(prim, 0x20, 0x20, 0xC0);
         setRGB1(prim, 1, 1, 1);
         setRGB2(prim, 1, 1, 1);

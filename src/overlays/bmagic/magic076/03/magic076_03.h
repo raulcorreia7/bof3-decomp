@@ -5,13 +5,11 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern s16 D_1F800004;
-
 typedef struct BMagicReviveStepHandlers {
     Callback steps[6];
 } BMagicReviveStepHandlers;
 
-ASSERT_SIZE(BMagicReviveStepHandlers, 0x18);
+ASSERT_PSX_SIZE(BMagicReviveStepHandlers, 0x18);
 
 extern BMagicReviveStepHandlers g_BMagicReviveModeHandlers;
 extern Callback                 g_BMagicRevivePillarStepHandlers[];

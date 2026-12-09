@@ -240,10 +240,9 @@ u8 g_AreaSetupChain3[12] = {208, 0, 255, 255, 208, 8, 128, 3, 255, 0, 0, 0};
 u8 g_AreaSetupChain4[28] = {208, 0, 255, 255, 208, 8, 128, 4,   255, 0, 0, 0,   249, 14,
                             241, 2, 10,  208, 0,   0, 103, 253, 208, 0, 0, 163, 254, 255};
 
-u8* g_AreaSetupLists[5] = {g_AreaSetupChain0, g_AreaSetupChain1, g_AreaSetupChain2, g_AreaSetupChain3,
-                           g_AreaSetupChain4};
-
-u8 D_801F37A4[8] = {0, 0, 0, 0, 128, 55, 31, 128};
+u8* g_AreaSetupLists[7] = {g_AreaSetupChain0,     g_AreaSetupChain1, g_AreaSetupChain2,
+                           g_AreaSetupChain3,     g_AreaSetupChain4, NULL,
+                           &g_AreaSetupChain4[12]};
 
 Callback g_AreaSteps[7] = {Area_AnswerSelectMessage,
                            Area_SceneResumeAfterMessage,
@@ -274,7 +273,7 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        &g_AreaSteps[6],
                        func_801F3424};
 
-u8 D_801F380C[520] = {
+u8 D_801F380C[508] = {
     8,   0,   1,   0,   4,   0,   5,   0,   7,   0,   9,   0,   2,   2,   15,  15,  28,  33,  38,  42,  47,  3,   11,
     11,  24,  29,  34,  39,  43,  48,  5,   5,   18,  25,  30,  35,  40,  44,  49,  7,   7,   20,  26,  31,  36,  41,
     45,  50,  8,   8,   21,  21,  32,  37,  32,  46,  51,  0,   0,   0,   2,   2,   15,  15,  28,  78,  83,  87,  92,
@@ -297,4 +296,6 @@ u8 D_801F380C[520] = {
     0,   5,   1,   138, 0,   3,   3,   5,   17,  5,   20,  4,   2,   0,   88,  128, 2,   0,   6,   2,   183, 0,   3,
     3,   5,   59,  5,   11,  4,   2,   0,   88,  128, 3,   0,   3,   2,   180, 0,   3,   3,   5,   14,  5,   23,  4,
     2,   0,   72,  128, 4,   0,   5,   2,   209, 0,   3,   3,   0,   25,  0,   21,  4,   2,   0,   66,  128, 6,   1,
-    0,   0,   208, 56,  31,  128, 56,  57,  31,  128, 160, 57,  31,  128};
+    0,   0};
+
+u8* D_801F3A08[3] = {&D_801F380C[0xC4], &D_801F380C[0x12C], &D_801F380C[0x194]};

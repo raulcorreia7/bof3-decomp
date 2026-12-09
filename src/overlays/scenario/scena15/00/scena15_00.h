@@ -45,12 +45,11 @@ ASSERT_SIZE(Scena15SpriteCell, 6);
 extern Scena15SpriteCell D_801FE5E8[];
 
 /* func_801F75D8 */
-void            Area_AddSpark(void);
+void Area_AddSpark(void);
 /* D_80143F49 */
-extern u8       g_AreaScrollMode;
-extern u8       D_80148660;
-extern s16      D_801492DA;
-extern s16      D_801492DC;
+FAKE_ALIAS_DECL(u8 g_AreaScrollMode);
+FAKE_ALIAS_DECL(s16 D_801492DA);
+FAKE_ALIAS_DECL(s16 D_801492DC);
 /* D_801FE5CC */
 extern Callback g_BandModeHandlers[];
 /* D_801FE608 */

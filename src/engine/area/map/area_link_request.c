@@ -1,15 +1,6 @@
 /* The area link request at a cell and the checks that follow it. */
 #include "engine/game/00/game_00.h"
 
-typedef struct {
-    u8                 pad_00[0x20]; /* 0x00-0x1F */
-    GameLocale*        entries;      /* 0x20 */
-    GameLocaleChoice** keys;         /* 0x24 */
-    u8*                counts;       /* 0x28 */
-    u8                 pad_2C[4];    /* 0x2C-0x2F */
-    u8                 outer;        /* 0x30 */
-} GameLocaleBank;
-
 /* Finds the area link at a map cell and makes its destination the pending area change; true when none. */
 /* func_801A0048 */
 MATCH bool Area_RequestLinkAtCell(s32 cell_x, s32 cell_y) {
@@ -18,13 +9,13 @@ MATCH bool Area_RequestLinkAtCell(s32 cell_x, s32 cell_y) {
     s32               n;
     s32               i;
     s32               count;
-    GameLocaleBank*   bank;
+    AreaLoad*         bank;
     u32               x;
     u32               y;
 
-    n = ((GameLocaleBank**)g_AreaLoads)[g_GameAreaId]->outer;
+    n = ((AreaLoad**)g_AreaLoads)[g_GameAreaId]->last_exit;
     for (; n >= 0; n--) {
-        link = &((GameLocaleBank**)g_AreaLoads)[g_GameAreaId]->entries[n];
+        link = &((GameLocale*)((AreaLoad**)g_AreaLoads)[g_GameAreaId]->exits)[n];
         for (i = link->span - 1; i >= 0; i--) {
             if (link->mode != 0) {
                 if ((cell_x & BYTE_MASK) == link->cx && (cell_y & BYTE_MASK) == link->cy + i) {
@@ -36,9 +27,9 @@ MATCH bool Area_RequestLinkAtCell(s32 cell_x, s32 cell_y) {
             continue;
         found:
             if (link->key == 0xFFFF) {
-                bank   = ((GameLocaleBank**)g_AreaLoads)[g_GameAreaId];
-                choice = bank->keys[link->index];
-                count  = bank->counts[link->index];
+                bank   = ((AreaLoad**)g_AreaLoads)[g_GameAreaId];
+                choice = ((GameLocaleChoice**)bank->exit_lists)[link->index];
+                count  = bank->exit_counts[link->index];
                 for (n = 0; n < count; n++, choice++) {
                     if (SYS_TestFlag(g_SaveData.scene_flag_rows[choice->flag_row], choice->flag_bit) != 0) {
                         break;

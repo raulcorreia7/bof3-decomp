@@ -1,9 +1,9 @@
 ["emi/scenario/scena04/00"]
-g_SceneOverlayHeader = { addr = 0x801F6C00, source = "the overlay prologue every overlay starts with, as the menu and commu images" }
-jtbl_801F6C04 = { addr = 0x801F6C04, type = "Callback", source = "The switch table of func_801F8680: the jump targets of its jr dispatch." }
-jtbl_801F6C84 = { addr = 0x801F6C84, type = "Callback", source = "The switch table of func_801F8F98: the jump targets of its jr dispatch." }
+g_SceneOverlayHeader = { addr = 0x801F6C00, type = "u32", size = 0x4, source = "the overlay prologue every overlay starts with, as the menu and commu images" }
+jtbl_801F6C04 = { addr = 0x801F6C04, type = "Callback", size = 0x80, source = "The switch table of func_801F8680: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801F6C84 = { addr = 0x801F6C84, type = "Callback", size = 0x7C, source = "The switch table of func_801F8F98: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
 Scene_DispatchEntity = { addr = 0x801F6D00, type = "func", source = "dispatches a scene entity by its callback index" }
-func_801F6D08 = { addr = 0x801F6D08, alias = true, source = "Scene_DispatchEntity+0x8, after its g_Self load; the start the split used before the function was moved back to that load" }
+func_801F6D08 = { addr = 0x801F6D08, type = "func", alias = true, source = "Scene_DispatchEntity+0x8, after its g_Self load; the start the split used before the function was moved back to that load" }
 Scene_InitLaserBox = { addr = 0x801F6D44, type = "func", source = "initializes Momo's tower door laser box and seeds its five rays" }
 Scene_ExpandLaserBox = { addr = 0x801F6DD4, type = "func", source = "expands the tower laser box and brightens its rays over eight frames" }
 Scene_HoldLaserBox = { addr = 0x801F6EA4, type = "func", source = "holds the tower laser box and rays at full brightness for sixty-four frames" }
@@ -47,45 +47,45 @@ Scene_BeginRocketLaunch = { addr = 0x801FA074, type = "func", source = "starts t
 Party_ResetToRyuNinaYoung = { addr = 0x801FA0B4, type = "func", source = "Loads the young Ryu, Nina and Momo archives, clears the orders and joins young Ryu and Nina." }
 Scene_SetPartyRyuYoungNinaYoungMomo = { addr = 0x801FA12C, type = "func", source = "Streams the EMI family for young Ryu, young Nina and Momo, empties g_Game.party_size and joins the three with Party_MemberJoin." }
 Scene_ModeIdle_801FA178 = { addr = 0x801FA178, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
-g_SceneEntityDispatch = { addr = 0x801FA180, source = "scenario entity dispatch table" }
-g_SceneActorModeHandlers = { addr = 0x801FA198, source = "table Scene_UpdateActorMode dispatches by its mode, step or sub-step index" }
-g_ScenePlumeOffsetsX = { addr = 0x801FA1A4, source = "horizontal offsets for the eight radial rocket plume target points" }
-g_ScenePlumeOffsetsY = { addr = 0x801FA1C4, source = "vertical offsets for the eight radial rocket plume target points" }
-g_SceneSmokeHandlers = { addr = 0x801FA1E4, source = "mode handler table for rocket exhaust smoke and tower entry hooks" }
-g_Scenario04Handlers = { addr = 0x801FA1F0, source = "The ScenarioHandlers record of scenario 04: g_ScenarioHandlers[4] points at it." }
-g_SceneFrameHandlers = { addr = 0x801FA204, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
-g_SceneStateHandlers = { addr = 0x801FA210, source = "table of Scene_ModeRun" }
-g_SceneBlastTremors = { addr = 0x801FA21C, source = "four-step camera tremor offsets for the tower door blast" }
-g_SceneRocketTremors = { addr = 0x801FA220, source = "four-step camera tremor offsets for the rocket liftoff" }
-g_SceneActorDispatch = { addr = 0x801FA224, source = "scenario actor dispatch table" }
-g_ScenePositions = { addr = 0x801FA228, source = "scene position lookup table" }
-g_ScenePositionDispatch = { addr = 0x801FA230, source = "scene position dispatch handlers" }
-g_Scenario04RunHandlers = { addr = 0x801FA234, source = "The 2-entry run callback table of scenario 04: D_801CD4C0[4] points at it." }
-g_Scenario04DispatchHandlers = { addr = 0x801FA23C, source = "The 1-entry dispatch callback table of scenario 04: D_801CD510[4] points at it." }
-g_SceneLaserCorners = { addr = 0x801FA240, source = "eight projected corner points of the tower laser beam box" }
-g_SceneLaserRays = { addr = 0x801FA2C0, source = "five start-and-end 3D segment keys for the tower laser rays" }
-g_SceneRayFirstStartY = { addr = 0x801FA2C4, source = "first tower laser ray start Y coordinate" }
-g_SceneRayFirstStartZ = { addr = 0x801FA2C8, source = "first tower laser ray start Z coordinate" }
-g_SceneRayFirstEndX = { addr = 0x801FA2D0, source = "first tower laser ray end X coordinate" }
-g_SceneRayFirstEndY = { addr = 0x801FA2D4, source = "first tower laser ray end Y coordinate" }
-g_SceneRayFirstEndZ = { addr = 0x801FA2D8, source = "first tower laser ray end Z coordinate" }
-g_SceneRaySecondStartY = { addr = 0x801FA2E4, source = "second tower laser ray start Y coordinate" }
-g_SceneRaySecondStartZ = { addr = 0x801FA2E8, source = "second tower laser ray start Z coordinate" }
-g_SceneRaySecondEndX = { addr = 0x801FA2F0, source = "second tower laser ray end X coordinate" }
-g_SceneRaySecondEndY = { addr = 0x801FA2F4, source = "second tower laser ray end Y coordinate" }
-g_SceneRaySecondEndZ = { addr = 0x801FA2F8, source = "second tower laser ray end Z coordinate" }
-g_SceneRayThirdStartY = { addr = 0x801FA304, source = "third tower laser ray start Y coordinate" }
-g_SceneRayThirdStartZ = { addr = 0x801FA308, source = "third tower laser ray start Z coordinate" }
-g_SceneRayThirdEndX = { addr = 0x801FA310, source = "third tower laser ray end X coordinate" }
-g_SceneRayThirdEndY = { addr = 0x801FA314, source = "third tower laser ray end Y coordinate" }
-g_SceneRayThirdEndZ = { addr = 0x801FA318, source = "third tower laser ray end Z coordinate" }
-g_SceneRayFourthStartY = { addr = 0x801FA324, source = "fourth tower laser ray start Y coordinate" }
-g_SceneRayFourthStartZ = { addr = 0x801FA328, source = "fourth tower laser ray start Z coordinate" }
-g_SceneRayFourthEndX = { addr = 0x801FA330, source = "fourth tower laser ray end X coordinate" }
-g_SceneRayFourthEndY = { addr = 0x801FA334, source = "fourth tower laser ray end Y coordinate" }
-g_SceneRayFourthEndZ = { addr = 0x801FA338, source = "fourth tower laser ray end Z coordinate" }
-g_SceneRayFifthStartY = { addr = 0x801FA344, source = "fifth tower laser ray start Y coordinate" }
-g_SceneRayFifthStartZ = { addr = 0x801FA348, source = "fifth tower laser ray start Z coordinate" }
-g_SceneRayFifthEndX = { addr = 0x801FA350, source = "fifth tower laser ray end X coordinate" }
-g_SceneRayFifthEndY = { addr = 0x801FA354, source = "fifth tower laser ray end Y coordinate" }
-g_SceneRayFifthEndZ = { addr = 0x801FA358, source = "fifth tower laser ray end Z coordinate" }
+g_SceneEntityDispatch = { addr = 0x801FA180, type = "Callback", size = 0x18, source = "scenario entity dispatch table" }
+g_SceneActorModeHandlers = { addr = 0x801FA198, type = "Callback", size = 0xC, source = "table Scene_UpdateActorMode dispatches by its mode, step or sub-step index" }
+g_ScenePlumeOffsetsX = { addr = 0x801FA1A4, type = "s32", size = 0x20, source = "horizontal offsets for the eight radial rocket plume target points" }
+g_ScenePlumeOffsetsY = { addr = 0x801FA1C4, type = "s32", size = 0x20, source = "vertical offsets for the eight radial rocket plume target points Size: the gap to the next row, an upper bound." }
+g_SceneSmokeHandlers = { addr = 0x801FA1E4, type = "Callback", size = 0xC, source = "mode handler table for rocket exhaust smoke and tower entry hooks" }
+g_Scenario04Handlers = { addr = 0x801FA1F0, type = "ScenarioHandlers", size = 0x14, source = "The ScenarioHandlers record of scenario 04: g_ScenarioHandlers[4] points at it." }
+g_SceneFrameHandlers = { addr = 0x801FA204, type = "Callback", size = 0xC, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
+g_SceneStateHandlers = { addr = 0x801FA210, type = "Callback", size = 0xC, source = "table of Scene_ModeRun" }
+g_SceneBlastTremors = { addr = 0x801FA21C, type = "s8", size = 0x4, source = "four-step camera tremor offsets for the tower door blast" }
+g_SceneRocketTremors = { addr = 0x801FA220, type = "s8", size = 0x4, source = "four-step camera tremor offsets for the rocket liftoff Size: the gap to the next row, an upper bound." }
+g_SceneActorDispatch = { addr = 0x801FA224, type = "SceneActorCallback", size = 0x4, source = "scenario actor dispatch table" }
+g_ScenePositions = { addr = 0x801FA228, type = "u8", size = 0x8, source = "scene position lookup table" }
+g_ScenePositionDispatch = { addr = 0x801FA230, type = "Callback", size = 0x4, source = "scene position dispatch handlers" }
+g_Scenario04RunHandlers = { addr = 0x801FA234, type = "Callback", size = 0x8, source = "The 2-entry run callback table of scenario 04: D_801CD4C0[4] points at it." }
+g_Scenario04DispatchHandlers = { addr = 0x801FA23C, type = "Callback", size = 0x4, source = "The 1-entry dispatch callback table of scenario 04: D_801CD510[4] points at it." }
+g_SceneLaserCorners = { addr = 0x801FA240, type = "ScenePathPoint", size = 0x80, source = "eight projected corner points of the tower laser beam box" }
+g_SceneLaserRays = { addr = 0x801FA2C0, type = "s32", size = 0x4, source = "five start-and-end 3D segment keys for the tower laser rays" }
+g_SceneRayFirstStartY = { addr = 0x801FA2C4, type = "s32", size = 0x4, source = "first tower laser ray start Y coordinate" }
+g_SceneRayFirstStartZ = { addr = 0x801FA2C8, type = "s32", size = 0x4, source = "first tower laser ray start Z coordinate" }
+g_SceneRayFirstEndX = { addr = 0x801FA2D0, type = "s32", size = 0x4, source = "first tower laser ray end X coordinate" }
+g_SceneRayFirstEndY = { addr = 0x801FA2D4, type = "s32", size = 0x4, source = "first tower laser ray end Y coordinate" }
+g_SceneRayFirstEndZ = { addr = 0x801FA2D8, type = "s32", size = 0x4, source = "first tower laser ray end Z coordinate" }
+g_SceneRaySecondStartY = { addr = 0x801FA2E4, type = "s32", size = 0x4, source = "second tower laser ray start Y coordinate" }
+g_SceneRaySecondStartZ = { addr = 0x801FA2E8, type = "s32", size = 0x4, source = "second tower laser ray start Z coordinate" }
+g_SceneRaySecondEndX = { addr = 0x801FA2F0, type = "s32", size = 0x4, source = "second tower laser ray end X coordinate" }
+g_SceneRaySecondEndY = { addr = 0x801FA2F4, type = "s32", size = 0x4, source = "second tower laser ray end Y coordinate" }
+g_SceneRaySecondEndZ = { addr = 0x801FA2F8, type = "s32", size = 0x4, source = "second tower laser ray end Z coordinate" }
+g_SceneRayThirdStartY = { addr = 0x801FA304, type = "s32", size = 0x4, source = "third tower laser ray start Y coordinate" }
+g_SceneRayThirdStartZ = { addr = 0x801FA308, type = "s32", size = 0x4, source = "third tower laser ray start Z coordinate" }
+g_SceneRayThirdEndX = { addr = 0x801FA310, type = "s32", size = 0x4, source = "third tower laser ray end X coordinate" }
+g_SceneRayThirdEndY = { addr = 0x801FA314, type = "s32", size = 0x4, source = "third tower laser ray end Y coordinate" }
+g_SceneRayThirdEndZ = { addr = 0x801FA318, type = "s32", size = 0x4, source = "third tower laser ray end Z coordinate" }
+g_SceneRayFourthStartY = { addr = 0x801FA324, type = "s32", size = 0x4, source = "fourth tower laser ray start Y coordinate" }
+g_SceneRayFourthStartZ = { addr = 0x801FA328, type = "s32", size = 0x4, source = "fourth tower laser ray start Z coordinate" }
+g_SceneRayFourthEndX = { addr = 0x801FA330, type = "s32", size = 0x4, source = "fourth tower laser ray end X coordinate" }
+g_SceneRayFourthEndY = { addr = 0x801FA334, type = "s32", size = 0x4, source = "fourth tower laser ray end Y coordinate" }
+g_SceneRayFourthEndZ = { addr = 0x801FA338, type = "s32", size = 0x4, source = "fourth tower laser ray end Z coordinate" }
+g_SceneRayFifthStartY = { addr = 0x801FA344, type = "s32", size = 0x4, source = "fifth tower laser ray start Y coordinate" }
+g_SceneRayFifthStartZ = { addr = 0x801FA348, type = "s32", size = 0x4, source = "fifth tower laser ray start Z coordinate" }
+g_SceneRayFifthEndX = { addr = 0x801FA350, type = "s32", size = 0x4, source = "fifth tower laser ray end X coordinate" }
+g_SceneRayFifthEndY = { addr = 0x801FA354, type = "s32", size = 0x4, source = "fifth tower laser ray end Y coordinate" }
+g_SceneRayFifthEndZ = { addr = 0x801FA358, type = "s32", size = 0x4, source = "fifth tower laser ray end Z coordinate" }

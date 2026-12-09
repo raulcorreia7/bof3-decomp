@@ -1,6 +1,6 @@
 ["emi/world00/area028/13"]
-g_RingScreenPoints = { addr = 0x800E4A04, source = "Screen points of the area028 ring: 4 bytes per ring cell, whose halfwords place the cell on the screen." }
-g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
+g_RingScreenPoints = { addr = 0x800E4A04, alias = true, source = "Screen points of the area028 ring: 4 bytes per ring cell, whose halfwords place the cell on the screen." }
+g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_RunMode = { addr = 0x801F2C04, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_RingStart = { addr = 0x801F2C48, type = "func", source = "Clears the roof ring particle slots and starts the ring expansion." }
 Area_RingUpdate = { addr = 0x801F2C80, type = "func", source = "Expands the roof ring radius and updates its glowing fan and particles." }
@@ -14,53 +14,53 @@ Area_RingDrawFan = { addr = 0x801F318C, type = "func", source = "Projects the 32
 Area_DoNothing = { addr = 0x801F3414, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_DoNothing_801F341C = { addr = 0x801F341C, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_SpawnRingEffect = { addr = 0x801F3424, type = "func", source = "Spawns the McNeil Manor roof ring effect actor at the rooftop point." }
-g_AreaExits = { addr = 0x801F34B4, source = "Exit records of the area program, 12 bytes each, read by Area_RequestLinkAtCell through AreaLoad.exits." }
-g_AreaUnk2C = { addr = 0x801F34F0, source = "AreaLoad.unk_2C records for McNeil Manor Roof." }
-g_AreaSetupStream = { addr = 0x801F3568, source = "Setup stream of the area program, run by Area_RunSetupStream when the area loads." }
-g_AreaScript0 = { addr = 0x801F363C, source = "Actor script 0, run by Script_Run through AreaLoad.scripts." }
-g_AreaScript1 = { addr = 0x801F36C4, source = "Actor script 1, run by Script_Run through AreaLoad.scripts." }
-g_AreaScript3 = { addr = 0x801F371C, source = "Actor script 3, run by Script_Run through AreaLoad.scripts." }
-g_AreaScript4 = { addr = 0x801F372C, source = "Actor script 4, run by Script_Run through AreaLoad.scripts." }
-g_AreaScript5 = { addr = 0x801F3740, source = "Actor script 5, run by Script_Run through AreaLoad.scripts." }
-g_AreaScript6 = { addr = 0x801F3750, source = "Actor script 6, run by Script_Run through AreaLoad.scripts." }
-g_AreaScript7 = { addr = 0x801F375C, source = "Actor script 7, run by Script_Run through AreaLoad.scripts." }
-g_AreaScript8 = { addr = 0x801F376C, source = "Actor script 8, run by Script_Run through AreaLoad.scripts." }
-g_AreaScript9 = { addr = 0x801F3780, source = "Actor script 9, run by Script_Run through AreaLoad.scripts." }
-g_AreaScript2 = { addr = 0x801F3788, source = "Actor script 2, run by Script_Run through AreaLoad.scripts." }
-g_AreaScripts = { addr = 0x801F378C, source = "Table of the area actor scripts, indexed by ScriptState.script_index." }
-g_AreaScripts14Entry0 = { addr = 0x801F37B4, source = "Actor script 0 of the AreaLoad.scripts_14 list; no reader found." }
-g_AreaScripts14Entry1 = { addr = 0x801F37BC, source = "Actor script 1 of the AreaLoad.scripts_14 list; no reader found." }
-g_AreaScripts14Entry2 = { addr = 0x801F37C4, source = "Actor script 2 of the AreaLoad.scripts_14 list; no reader found." }
-g_AreaScripts14Entry3 = { addr = 0x801F37C8, source = "Actor script 3 of the AreaLoad.scripts_14 list; no reader found." }
-g_AreaScripts14Entry4 = { addr = 0x801F37D0, source = "Actor script 4 of the AreaLoad.scripts_14 list; no reader found." }
-g_AreaScripts14Entry5 = { addr = 0x801F37D8, source = "Actor script 5 of the AreaLoad.scripts_14 list; no reader found." }
-g_AreaScripts14Entry6 = { addr = 0x801F37E0, source = "Actor script 6 of the AreaLoad.scripts_14 list; no reader found." }
-g_AreaActorIndexScript0 = { addr = 0x801F37E8, source = "Actor script 0 of the AreaLoad.actor_indices list." }
-g_AreaActorIndexScript1 = { addr = 0x801F3834, source = "Actor script 1 of the AreaLoad.actor_indices list." }
-g_AreaActorIndexScript2 = { addr = 0x801F3864, source = "Actor script 2 of the AreaLoad.actor_indices list." }
-g_AreaActorIndexScript3 = { addr = 0x801F3878, source = "Actor script 3 of the AreaLoad.actor_indices list." }
-g_AreaActorIndexScript4 = { addr = 0x801F3890, source = "Actor script 4 of the AreaLoad.actor_indices list." }
-g_AreaActorIndexScript5 = { addr = 0x801F38A0, source = "Actor script 5 of the AreaLoad.actor_indices list." }
-g_AreaActorIndexScript6 = { addr = 0x801F38A4, source = "Actor script 6 of the AreaLoad.actor_indices list." }
-g_AreaActorIndexScript7 = { addr = 0x801F3938, source = "Actor script 7 of the AreaLoad.actor_indices list." }
-g_AreaActorIndexScript8 = { addr = 0x801F3A40, source = "Actor script 8 of the AreaLoad.actor_indices list." }
-g_AreaActorIndexScript9 = { addr = 0x801F3A90, source = "Actor script 9 of the AreaLoad.actor_indices list." }
-g_AreaActorIndexScript10 = { addr = 0x801F3AE4, source = "Actor script 10 of the AreaLoad.actor_indices list." }
-g_AreaActorIndexScript11 = { addr = 0x801F3B30, source = "Actor script 11 of the AreaLoad.actor_indices list." }
-g_AreaActorIndexScript12 = { addr = 0x801F3B68, source = "Actor script 12 of the AreaLoad.actor_indices list." }
-g_AreaActorIndexScript13 = { addr = 0x801F3BB8, source = "Actor script 13 of the AreaLoad.actor_indices list." }
-g_AreaActorIndexScript14 = { addr = 0x801F3C00, source = "Actor script 14 of the AreaLoad.actor_indices list." }
-g_AreaActorIndexScript15 = { addr = 0x801F3C6C, source = "Actor script 15 of the AreaLoad.actor_indices list." }
-g_AreaActorIndexScript16 = { addr = 0x801F3C88, source = "Actor script 16 of the AreaLoad.actor_indices list." }
-g_AreaActorIndexScript17 = { addr = 0x801F3CB0, source = "Actor script 17 of the AreaLoad.actor_indices list." }
-g_AreaScripts14 = { addr = 0x801F3CE0, source = "Second actor script list of the area program (AreaLoad.scripts_14); no reader found." }
-g_AreaActorIndices = { addr = 0x801F3CFC, source = "Actor script list indexed by the SET_RECORD_INDEX operand and the party slot (AreaLoad.actor_indices)." }
-g_AreaCameraScript0 = { addr = 0x801F3D44, source = "Camera script 0 of the area program." }
-g_AreaCameraScript1 = { addr = 0x801F3D50, source = "Camera script 1 of the area program." }
-g_AreaCameraScript2 = { addr = 0x801F3D68, source = "Camera script 2 of the area program." }
-g_AreaCameraScripts = { addr = 0x801F3D94, source = "Table of the camera scripts of the area program, read by the actor move code through AreaLoad.camera_scripts." }
-g_AreaSetupChain0 = { addr = 0x801F3DA0, source = "Setup chain 0 of the area program, read by the actor turn and wander steps through AreaLoad.setup_lists." }
-g_AreaSetupLists = { addr = 0x801F3DAC, source = "Table of the area program setup chains, indexed by message id." }
-g_AreaAreaScripts = { addr = 0x801F3DB0, source = "Area script handlers of the area program, run by op CALL_AREA_SCRIPT (AreaLoad.area_scripts)." }
-g_AreaLoad = { addr = 0x801F3DBC, size = 0x44, source = "Area program record referenced by g_AreaLoads[AREA_MCNEIL_MANOR_ROOF]." }
-s_AreaRingSlot = { addr = 0x801F3E00, source = "Active ring particle slot pointer walked by the roof ring handlers." }
+g_AreaExits = { addr = 0x801F34B4, type = "u8", size = 0x3C, source = "Exit records of the area program, 12 bytes each, read by Area_RequestLinkAtCell through AreaLoad.exits." }
+g_AreaUnk2C = { addr = 0x801F34F0, type = "u8", size = 0x78, source = "AreaLoad.unk_2C records for McNeil Manor Roof." }
+g_AreaSetupStream = { addr = 0x801F3568, type = "u8", size = 0xD4, source = "Setup stream of the area program, run by Area_RunSetupStream when the area loads." }
+g_AreaScript0 = { addr = 0x801F363C, type = "u8", size = 0x88, source = "Actor script 0, run by Script_Run through AreaLoad.scripts." }
+g_AreaScript1 = { addr = 0x801F36C4, type = "u8", size = 0x58, source = "Actor script 1, run by Script_Run through AreaLoad.scripts." }
+g_AreaScript3 = { addr = 0x801F371C, type = "u8", size = 0x10, source = "Actor script 3, run by Script_Run through AreaLoad.scripts." }
+g_AreaScript4 = { addr = 0x801F372C, type = "u8", size = 0x14, source = "Actor script 4, run by Script_Run through AreaLoad.scripts." }
+g_AreaScript5 = { addr = 0x801F3740, type = "u8", size = 0x10, source = "Actor script 5, run by Script_Run through AreaLoad.scripts." }
+g_AreaScript6 = { addr = 0x801F3750, type = "u8", size = 0xC, source = "Actor script 6, run by Script_Run through AreaLoad.scripts." }
+g_AreaScript7 = { addr = 0x801F375C, type = "u8", size = 0x10, source = "Actor script 7, run by Script_Run through AreaLoad.scripts." }
+g_AreaScript8 = { addr = 0x801F376C, type = "u8", size = 0x14, source = "Actor script 8, run by Script_Run through AreaLoad.scripts." }
+g_AreaScript9 = { addr = 0x801F3780, type = "u8", size = 0x8, source = "Actor script 9, run by Script_Run through AreaLoad.scripts." }
+g_AreaScript2 = { addr = 0x801F3788, type = "u8", size = 0x4, source = "Actor script 2, run by Script_Run through AreaLoad.scripts." }
+g_AreaScripts = { addr = 0x801F378C, size = 0x28, source = "Table of the area actor scripts, indexed by ScriptState.script_index." }
+g_AreaScripts14Entry0 = { addr = 0x801F37B4, type = "u8", size = 0x8, source = "Actor script 0 of the AreaLoad.scripts_14 list; no reader found." }
+g_AreaScripts14Entry1 = { addr = 0x801F37BC, type = "u8", size = 0x8, source = "Actor script 1 of the AreaLoad.scripts_14 list; no reader found." }
+g_AreaScripts14Entry2 = { addr = 0x801F37C4, type = "u8", size = 0x4, source = "Actor script 2 of the AreaLoad.scripts_14 list; no reader found." }
+g_AreaScripts14Entry3 = { addr = 0x801F37C8, type = "u8", size = 0x8, source = "Actor script 3 of the AreaLoad.scripts_14 list; no reader found." }
+g_AreaScripts14Entry4 = { addr = 0x801F37D0, type = "u8", size = 0x8, source = "Actor script 4 of the AreaLoad.scripts_14 list; no reader found." }
+g_AreaScripts14Entry5 = { addr = 0x801F37D8, type = "u8", size = 0x8, source = "Actor script 5 of the AreaLoad.scripts_14 list; no reader found." }
+g_AreaScripts14Entry6 = { addr = 0x801F37E0, type = "u8", size = 0x8, source = "Actor script 6 of the AreaLoad.scripts_14 list; no reader found." }
+g_AreaActorIndexScript0 = { addr = 0x801F37E8, type = "u8", size = 0x4C, source = "Actor script 0 of the AreaLoad.actor_indices list." }
+g_AreaActorIndexScript1 = { addr = 0x801F3834, type = "u8", size = 0x30, source = "Actor script 1 of the AreaLoad.actor_indices list." }
+g_AreaActorIndexScript2 = { addr = 0x801F3864, type = "u8", size = 0x14, source = "Actor script 2 of the AreaLoad.actor_indices list." }
+g_AreaActorIndexScript3 = { addr = 0x801F3878, type = "u8", size = 0x18, source = "Actor script 3 of the AreaLoad.actor_indices list." }
+g_AreaActorIndexScript4 = { addr = 0x801F3890, type = "u8", size = 0x10, source = "Actor script 4 of the AreaLoad.actor_indices list." }
+g_AreaActorIndexScript5 = { addr = 0x801F38A0, type = "u8", size = 0x4, source = "Actor script 5 of the AreaLoad.actor_indices list." }
+g_AreaActorIndexScript6 = { addr = 0x801F38A4, type = "u8", size = 0x94, source = "Actor script 6 of the AreaLoad.actor_indices list." }
+g_AreaActorIndexScript7 = { addr = 0x801F3938, type = "u8", size = 0x108, source = "Actor script 7 of the AreaLoad.actor_indices list." }
+g_AreaActorIndexScript8 = { addr = 0x801F3A40, type = "u8", size = 0x50, source = "Actor script 8 of the AreaLoad.actor_indices list." }
+g_AreaActorIndexScript9 = { addr = 0x801F3A90, type = "u8", size = 0x54, source = "Actor script 9 of the AreaLoad.actor_indices list." }
+g_AreaActorIndexScript10 = { addr = 0x801F3AE4, type = "u8", size = 0x4C, source = "Actor script 10 of the AreaLoad.actor_indices list." }
+g_AreaActorIndexScript11 = { addr = 0x801F3B30, type = "u8", size = 0x38, source = "Actor script 11 of the AreaLoad.actor_indices list." }
+g_AreaActorIndexScript12 = { addr = 0x801F3B68, type = "u8", size = 0x50, source = "Actor script 12 of the AreaLoad.actor_indices list." }
+g_AreaActorIndexScript13 = { addr = 0x801F3BB8, type = "u8", size = 0x48, source = "Actor script 13 of the AreaLoad.actor_indices list." }
+g_AreaActorIndexScript14 = { addr = 0x801F3C00, type = "u8", size = 0x6C, source = "Actor script 14 of the AreaLoad.actor_indices list." }
+g_AreaActorIndexScript15 = { addr = 0x801F3C6C, type = "u8", size = 0x1C, source = "Actor script 15 of the AreaLoad.actor_indices list." }
+g_AreaActorIndexScript16 = { addr = 0x801F3C88, type = "u8", size = 0x28, source = "Actor script 16 of the AreaLoad.actor_indices list." }
+g_AreaActorIndexScript17 = { addr = 0x801F3CB0, type = "u8", size = 0x30, source = "Actor script 17 of the AreaLoad.actor_indices list." }
+g_AreaScripts14 = { addr = 0x801F3CE0, size = 0x1C, source = "Second actor script list of the area program (AreaLoad.scripts_14); no reader found." }
+g_AreaActorIndices = { addr = 0x801F3CFC, size = 0x48, source = "Actor script list indexed by the SET_RECORD_INDEX operand and the party slot (AreaLoad.actor_indices)." }
+g_AreaCameraScript0 = { addr = 0x801F3D44, type = "u8", size = 0xC, source = "Camera script 0 of the area program." }
+g_AreaCameraScript1 = { addr = 0x801F3D50, type = "u8", size = 0x18, source = "Camera script 1 of the area program." }
+g_AreaCameraScript2 = { addr = 0x801F3D68, type = "u8", size = 0x2C, source = "Camera script 2 of the area program." }
+g_AreaCameraScripts = { addr = 0x801F3D94, size = 0xC, source = "Table of the camera scripts of the area program, read by the actor move code through AreaLoad.camera_scripts." }
+g_AreaSetupChain0 = { addr = 0x801F3DA0, type = "u8", size = 0xC, source = "Setup chain 0 of the area program, read by the actor turn and wander steps through AreaLoad.setup_lists." }
+g_AreaSetupLists = { addr = 0x801F3DAC, size = 0x4, source = "Table of the area program setup chains, indexed by message id." }
+g_AreaAreaScripts = { addr = 0x801F3DB0, type = "Callback", size = 0xC, source = "Area script handlers of the area program, run by op CALL_AREA_SCRIPT (AreaLoad.area_scripts)." }
+g_AreaLoad = { addr = 0x801F3DBC, type = "AreaLoad", size = 0x44, source = "Area program record referenced by g_AreaLoads[AREA_MCNEIL_MANOR_ROOF]." }
+s_AreaRingSlot = { addr = 0x801F3E00, type = "AreaSlotWork*", size = 0x4, source = "Active ring particle slot pointer walked by the roof ring handlers." }

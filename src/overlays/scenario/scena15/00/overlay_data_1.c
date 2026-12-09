@@ -6,11 +6,7 @@ Scena15SpriteCell D_801FE5E8[2] ALIGNED(4) = {
 };
 /* D_801FE5F4 */
 ScenarioHandlers g_Scenario15Handlers ALIGNED(4) = {
-    Scene_RunFrame,
-    (void (*)(void*))Scene_DispatchActor,
-    Scene_Scenario15TestStepTrigger,
-    Scene_Scenario15TestArriveTrigger,
-    NULL,
+    Scene_RunFrame, Scene_DispatchActor, Scene_Scenario15TestStepTrigger, Scene_Scenario15TestArriveTrigger, NULL,
 };
 /* D_801FE608 */
 u8 g_SampleEncounters[100] ALIGNED(4) = {

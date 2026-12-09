@@ -51,7 +51,8 @@ typedef struct MessageState {
     MenuState window;          /* 0x1C - aliases g_UIMessageWindow */
     u8        pad_2C[2];       /* 0x2C */
     u8        panel_placement; /* 0x2E - aliases g_UIPanelPlacement */
-    u8        pad_2F;          /* 0x2F */
+    u8        choice_row_y[8]; /* 0x2F - aliases D_801490CF (choice panel row Y coordinates) */
+    u8        pad_37;          /* 0x37 */
 } MessageState;
 
 ASSERT_OFFSET(MessageState, state, 0x00);
@@ -63,16 +64,17 @@ ASSERT_OFFSET(MessageState, count, 0x06);
 ASSERT_OFFSET(MessageState, return_count, 0x07);
 ASSERT_OFFSET(MessageState, request, 0x08);
 ASSERT_OFFSET(MessageState, choice_timer, 0x0A);
-ASSERT_OFFSET(MessageState, entry, 0x0C);
-ASSERT_OFFSET(MessageState, cursor, 0x10);
-ASSERT_OFFSET(MessageState, return_cursor, 0x14);
-ASSERT_OFFSET(MessageState, phase, 0x18);
-ASSERT_OFFSET(MessageState, index, 0x19);
-ASSERT_OFFSET(MessageState, dx, 0x1A);
-ASSERT_OFFSET(MessageState, dy, 0x1B);
-ASSERT_OFFSET(MessageState, window, 0x1C);
-ASSERT_OFFSET(MessageState, panel_placement, 0x2E);
-ASSERT_SIZE(MessageState, 0x30);
+ASSERT_PSX_OFFSET(MessageState, entry, 0x0C);
+ASSERT_PSX_OFFSET(MessageState, cursor, 0x10);
+ASSERT_PSX_OFFSET(MessageState, return_cursor, 0x14);
+ASSERT_PSX_OFFSET(MessageState, phase, 0x18);
+ASSERT_PSX_OFFSET(MessageState, index, 0x19);
+ASSERT_PSX_OFFSET(MessageState, dx, 0x1A);
+ASSERT_PSX_OFFSET(MessageState, dy, 0x1B);
+ASSERT_PSX_OFFSET(MessageState, window, 0x1C);
+ASSERT_PSX_OFFSET(MessageState, panel_placement, 0x2E);
+ASSERT_PSX_OFFSET(MessageState, choice_row_y, 0x2F);
+ASSERT_PSX_SIZE(MessageState, 0x38);
 
 typedef struct AreaDrawState {
     u8 actor_count;
@@ -205,7 +207,7 @@ ASSERT_SIZE(MessageTable, 0x2);
 /* The player's menu choice at 0x801490C7 (MenuState.selection_index): zero while no answer is selected, nonzero once the player picks one. */
 /* An alias byte of g_UIMessageWindow.selection_index: the area overlays read it as a plain byte, and the member access changes their code. */
 /* D_801490C7 */
-extern s8 g_UIMessageChoice;
+FAKE_ALIAS_DECL(s8 g_UIMessageChoice);
 #define MENU_SELECTION_IDLE()  (g_UIMessageChoice == 0)
 #define MENU_SELECTION_ARMED() (g_UIMessageChoice != 0)
 
@@ -296,10 +298,10 @@ typedef enum GameMode {
 
 /* The main state machine index, a GameMode value. */
 /* D_80143B90 */
-extern u16 g_GameMode;
+FAKE_ALIAS_DECL(u16 g_GameMode);
 /* The request code, a GameRequest value. */
 /* D_80143BB0 */
-extern u8  g_GameRequest;
+FAKE_ALIAS_DECL(u8 g_GameRequest);
 /* D_80143F02, a copy of the current AreaLoad.flags (AreaLoadFlags). A unit
  * that reads it as volatile (etc/game/00) defines FAKE_DECL_GAME_REQUEST_FLAGS_VOLATILE
  * before its first include. */
@@ -312,7 +314,7 @@ FAKE_ALIAS_DECL(u8 g_GameRequestFlags);
 
 /* Not volatile: the qualifier changes the generated order in the scena00 drawer. */
 /* D_80143C40 */
-extern u16 g_UIWindowEffectBusy;
+FAKE_ALIAS_DECL(u16 g_UIWindowEffectBusy);
 
 /* The screen effects UI_ModeSet starts, by index into g_UIModeLocals. Each
  * effect comes as an out/in pair: out takes the screen to black or white, in
@@ -336,19 +338,20 @@ typedef enum UIMode {
 } UIMode;
 
 /* D_80143C90 */
-extern u16 g_UIModeLocal;
+FAKE_ALIAS_DECL(u16 g_UIModeLocal);
 /* D_80143F1E */
 FAKE_ALIAS_DECL(u8 g_GameEntryMode);
 /* D_80145024 */
 /* D_80145024 */
 FAKE_ALIAS_DECL(u8 g_EmiLoadedCharacterIndex);
-extern u8  D_80145025;
-extern u16 D_80145A7C;
+FAKE_ALIAS_DECL(u8 D_80145025);
+extern u16 D_80145A54[40];
+FAKE_ALIAS_DECL(u16 D_80145A7C);
 
-extern u16          D_80145ACE;
-extern u8           D_80145AD0;
-extern u8           D_80145AE5;
-extern u16          D_801481DA;
+extern u16 D_80145ACE;
+extern u8  D_80145AD0;
+FAKE_ALIAS_DECL(u8 D_80145AE5);
+FAKE_ALIAS_DECL(u16 D_801481DA);
 /* D_80148210 */
 extern ScriptState* g_ScriptState;
 /* D_8014832C */
@@ -357,22 +360,22 @@ extern u8           g_AreaDrawActorCount;
 extern u8           g_AreaGridActorCount;
 /* D_8014832E */
 extern u8           g_AreaDrawFlags;
-extern u8           D_80148357;
-extern u8           D_80148379;
-extern u8           D_8014837A;
-extern u8           D_8014839D;
-extern u8           D_8014839E;
-extern u16          D_801483A0;
-extern u16          D_801483A2;
-extern u8           D_801483A6;
-extern u8           D_801483A8;
-extern u8           D_801483A9;
+FAKE_ALIAS_DECL(u8 D_80148357);
+FAKE_ALIAS_DECL(u8 D_80148379);
+FAKE_ALIAS_DECL(u8 D_8014837A);
+FAKE_ALIAS_DECL(u8 D_8014839D);
+FAKE_ALIAS_DECL(u8 D_8014839E);
+FAKE_ALIAS_DECL(u16 D_801483A0);
+FAKE_ALIAS_DECL(u16 D_801483A2);
+FAKE_ALIAS_DECL(u8 D_801483A6);
+FAKE_ALIAS_DECL(u8 D_801483A8);
+FAKE_ALIAS_DECL(u8 D_801483A9);
 /* D_801483C3 */
-extern volatile u8  g_BattleMessageState;
-extern u16          D_801483C4;
-extern u16          D_801483C6;
-extern u8           D_801483CA;
-extern u8           D_801483CD;
+FAKE_ALIAS_DECL(volatile u8 g_BattleMessageState);
+FAKE_ALIAS_DECL(u16 D_801483C4);
+FAKE_ALIAS_DECL(u16 D_801483C6);
+FAKE_ALIAS_DECL(u8 D_801483CA);
+FAKE_ALIAS_DECL(u8 D_801483CD);
 /* The SPU has 24 voices; the sound system has 7 SEP/VAB slots. */
 #define SND_VOICE_COUNT 24
 #define SND_SLOT_COUNT  7
@@ -387,27 +390,27 @@ extern u8           g_SndVoiceTargetVolume[SND_VOICE_COUNT];
 /* D_801490A0 */
 extern MessageState g_UIMessageState;
 /* D_801490A2 */
-extern u8           g_UIMessageChoiceMode;
+FAKE_ALIAS_DECL(u8 g_UIMessageChoiceMode);
 /* Shared selection counter read by etc/game/00 and etc/shop/00. */
 /* D_801490A4 */
-extern volatile u16 g_UIWindowChannel;
+FAKE_ALIAS_DECL(volatile u16 g_UIWindowChannel);
 /* D_801490A6 */
-extern u8           g_UIMessageStateTimer[];
+FAKE_ALIAS_DECL(u8 g_UIMessageStateTimer[]);
 
 /* D_801490A8 */
-extern u16      g_UIMessageRequest;
+FAKE_ALIAS_DECL(u16 g_UIMessageRequest);
 /* D_801490AA */
-extern u16      g_UIMessageChoiceTimer;
-extern u8       D_801490CF[];
+FAKE_ALIAS_DECL(u16 g_UIMessageChoiceTimer);
+FAKE_ALIAS_DECL(u8 D_801490CF[]);
 /* D_80181D98 */
 extern const u8 s_LoaderSceneBytes[24];
 extern u8       D_80181D99;
 /* 0x80181EBA / 0x80181EBB: the sep_slot and sequence bytes of g_BGMTracks. Only the sites that share one
  * `id * 4` between calls or walk a byte offset keep them; typing those moves their bytes. */
 /* D_80181EBA */
-extern u8       g_SelectionSepSlots[];
+FAKE_ALIAS_DECL(u8 g_SelectionSepSlots[]);
 /* D_80181EBB */
-extern const u8 g_SelectionSequences[];
+FAKE_ALIAS_DECL(const u8 g_SelectionSequences[]);
 
 /* Resource and pad-input helpers the overlays call: resolve a resource id to
  * its data pointer, look up a group choice's resource id, and decode the

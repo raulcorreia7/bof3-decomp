@@ -44,7 +44,7 @@
         }                                                                                                              \
         saved_facing = SELF(Actor)->direction;                                                                         \
         if ((!(Area_ActorTurnByPad() & BYTE_MASK) && !(g_PadStates[0].held & g_InputMasks[WORLD_INPUT_RUN])) ||        \
-            (task = g_Self, task->param.value == 0x40)) {                                                              \
+            (task = SELF(Actor), task->param.value == 0x40)) {                                                         \
             SELF(Actor)->direction             = saved_facing;                                                         \
             g_Game.current->u.field.mode.value = 0;                                                                    \
             Area_ActorStopMoving();                                                                                    \
@@ -83,14 +83,14 @@
                 }                                                                                                      \
                 Area_UpdatePanelRun();                                                                                 \
                 if (g_Game.current->u.field.counter.unsigned_value == 4 &&                                             \
-                    (panel_task = g_Self, panel_task->direction != saved_facing)) {                                    \
+                    (panel_task = SELF(Actor), panel_task->direction != saved_facing)) {                               \
                     panel_task->direction              = saved_facing;                                                 \
                     g_Game.current->u.field.mode.value = 0;                                                            \
                     break;                                                                                             \
                 }                                                                                                      \
                 Area_RunWalk();                                                                                        \
                 func_801C4C48();                                                                                       \
-                moving_task = g_Self;                                                                                  \
+                moving_task = SELF(Actor);                                                                             \
                 moving_task->timer--;                                                                                  \
                 Actor_MovementUpdate();                                                                                \
                 g_Game.current->u.field.mode.value = 1;                                                                \

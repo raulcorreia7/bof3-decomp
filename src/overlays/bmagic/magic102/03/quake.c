@@ -331,8 +331,8 @@ MATCH static void BMagic_QuakeDrawTile(ScenePart* parts, s32 shift_x, s32 shift_
 /* func_801F016C */
 MATCH static void Effect_DrawShadedQuads(ScenePart* parts, s32 shift_x, s32 shift_y) {
     SVECTOR    verts[4];
-    long       flag;
-    long       p;
+    s32        flag;
+    s32        p;
     ScenePart* rec;
     POLY_G4*   prim;
     s32        n;
@@ -359,8 +359,8 @@ MATCH static void Effect_DrawShadedQuads(ScenePart* parts, s32 shift_x, s32 shif
                 verts[i].vy = shift_y + parts[n].vertex.y * 2;
                 verts[i].vz = BMagic_QuakeSampleWave(verts[i].vx, verts[i].vy) + parts[n].raw;
             }
-            RotTransPers4(&verts[1], &verts[2], &verts[3], &verts[0], (long*)&prim->x1, (long*)&prim->x2,
-                          (long*)&prim->x3, (long*)&prim->x0, &p, &flag);
+            RotTransPers4(&verts[1], &verts[2], &verts[3], &verts[0], (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
+                          (s32*)&prim->x0, &p, &flag);
             SetSemiTrans(prim, (rec[0].raw >> 31));
             setRGB0(prim, (rec[0].raw >> 16), (rec[0].raw >> 8), rec[0].raw);
             rec++;
@@ -385,8 +385,8 @@ MATCH static void BMagic_QuakeMapCellDrawSpinQuads(ScenePart* part_list, s32 x, 
     SVECTOR   part_rotation;
     SVECTOR   uv[4];
     MATRIX    matrix;
-    long      flag;
-    long      p;
+    s32       flag;
+    s32       p;
     POLY_FT4* prim;
     s32       scale;
     s32       part_word_offset;
@@ -442,8 +442,8 @@ MATCH static void BMagic_QuakeMapCellDrawSpinQuads(ScenePart* part_list, s32 x, 
             }
         }
 
-        RotTransPers4(&uv[1], &uv[2], &uv[3], &uv[0], (long*)(&prim->x1), (long*)(&prim->x2), (long*)(&prim->x3),
-                      (long*)(&prim->x0), &p, &flag);
+        RotTransPers4(&uv[1], &uv[2], &uv[3], &uv[0], (s32*)(&prim->x1), (s32*)(&prim->x2), (s32*)(&prim->x3),
+                      (s32*)(&prim->x0), &p, &flag);
         Area_ApplyTileToQuad(part_list[part_word_offset + 5].raw, prim, 1);
         GFX_AddPrim(g_AreaDrawMode, sizeof(*prim));
         PopMatrix();
@@ -495,8 +495,8 @@ MATCH static void BMagic_QuakeDrawGroundSprite(u8* record, s32 origin_x, s32 ori
     s32                n;
     s32                x;
     s32                y;
-    long               depth;
-    long               flag;
+    s32                depth;
+    s32                flag;
 
     if ((Area_TestCondition(((GroundSpriteRecord*)record)->condition) << 24) == 0) {
         return;
@@ -506,11 +506,11 @@ MATCH static void BMagic_QuakeDrawGroundSprite(u8* record, s32 origin_x, s32 ori
               -Area_HeightSample((g_ScratchPadVectors->vx + AREA_CELL_ORIGIN) << 9,
                                  (g_ScratchPadVectors->vy + AREA_CELL_ORIGIN) << 9) /
                   2);
-    z = RotTransPers(g_ScratchPadVectors, (long*)D_1F800034_U16, &depth, &flag);
-    if (((u32)(D_1F800034_U16[0] + 0x3C) & HALF_MASK) >= 0x1B9) {
+    z = RotTransPers(g_ScratchPadVectors, (s32*)SPAD_SCREEN_U16, &depth, &flag);
+    if (((u32)(SPAD_SCREEN_U16[0] + 0x3C) & HALF_MASK) >= 0x1B9) {
         return;
     }
-    if (((u32)(D_1F800034_U16[1] + 0x96) & HALF_MASK) >= 0x1C3) {
+    if (((u32)(SPAD_SCREEN_U16[1] + 0x96) & HALF_MASK) >= 0x1C3) {
         return;
     }
     i = 0;
@@ -530,11 +530,11 @@ MATCH static void BMagic_QuakeDrawGroundSprite(u8* record, s32 origin_x, s32 ori
     SetShadeTex(prim, 0);
     /* FAKE: integer address arithmetic keeps the retail add order and reuses the index register. */
     frame    = (GroundSpriteFrame*)((i << 3) + ((n << 2) + (sptr)record));
-    x        = D_1F800034_U16[0] - frame->box.parts.x_offset * 1125 / z;
+    x        = SPAD_SCREEN_U16[0] - frame->box.parts.x_offset * 1125 / z;
     prim->x0 = prim->x2 = x;
     x += (s8)(frame->box.raw >> 8) * 1125 / z;
     prim->x1 = prim->x3 = x;
-    y                   = D_1F800034_U16[1] - frame->box.parts.y_offset * 1125 / z;
+    y                   = SPAD_SCREEN_U16[1] - frame->box.parts.y_offset * 1125 / z;
     prim->y0 = prim->y1 = y;
     y += frame->box.parts.height * 1125 / z;
     prim->y2 = prim->y3 = y;

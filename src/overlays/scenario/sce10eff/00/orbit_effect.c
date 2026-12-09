@@ -3,13 +3,33 @@
 static void Scene_BandPart2Orbit(void);
 static void Scene_BandPart2OrbitFade(void);
 
-/* The state table Scene_UpdateEffectState dispatches through; the word after its last entry holds the work pointer Scene_EffectBegin publishes. */
+/* The state table Scene_UpdateEffectState dispatches through; the step tables follow, then the work pointer Scene_EffectBegin publishes. */
 /* D_801D2708 */
-Callback g_SceneBandEffectStates[15] = {
-    Scene_BandPart0Update, Scene_BandPart1Update, Scene_BandPart2Update,    Scene_BandPart0Place,
-    Scene_BandPart0Grow,   Scene_BandPart0Wait,   Scene_BandPart0Fade,      Scene_BandPart1Place,
-    Scene_BandPart1Grow,   Scene_BandPart1Orbit,  Scene_BandPart1OrbitFade, Scene_BandPart2Place,
-    Scene_BandPart2Grow,   Scene_BandPart2Orbit,  Scene_BandPart2OrbitFade,
+Callback g_SceneBandEffectStates[3] = {
+    Scene_BandPart0Update,
+    Scene_BandPart1Update,
+    Scene_BandPart2Update,
+};
+/* D_801D2714 */
+Callback g_SceneBandPart0Steps[4] = {
+    Scene_BandPart0Place,
+    Scene_BandPart0Grow,
+    Scene_BandPart0Wait,
+    Scene_BandPart0Fade,
+};
+/* D_801D2724 */
+Callback g_SceneBandPart1Steps[4] = {
+    Scene_BandPart1Place,
+    Scene_BandPart1Grow,
+    Scene_BandPart1Orbit,
+    Scene_BandPart1OrbitFade,
+};
+/* D_801D2734 */
+Callback g_SceneBandPart2Steps[4] = {
+    Scene_BandPart2Place,
+    Scene_BandPart2Grow,
+    Scene_BandPart2Orbit,
+    Scene_BandPart2OrbitFade,
 };
 
 /* D_801D2744 */
@@ -66,20 +86,20 @@ MATCH void Scene_DrawBandLines(void) {
     s32*     d;
     s32*     cell;
     s16*     vec;
-    long     p;
-    long     flag;
+    s32      p;
+    s32      flag;
     s32      page;
     s32      i;
 
     d                           = &g_ScratchPad.cells.words[0];
     vec                         = (s16*)g_ScratchPadVectors;
     d[0]                        = 0x40;
-    D_1F800004                  = ((SELF(SceneBandEffect)->ticker + 2) & 0xF) << 8;
+    g_ScratchPadWord1           = ((SELF(SceneBandEffect)->ticker + 2) & 0xF) << 8;
     g_ScratchPad.cells.words[3] = SELF(SceneBandEffect)->band;
     i                           = 1;
     g_ScratchPad.cells.words[2] = RANDOM_MASK(0x3F);
     vec[0]                      = 0;
-    g_ScratchPadVectors[0].vy   = FIXED_MUL(rsin(D_1F800004), d[0]);
+    g_ScratchPadVectors[0].vy   = FIXED_MUL(rsin(g_ScratchPadWord1), d[0]);
     g_ScratchPadVectors[0].vz   = 0;
     if (i < g_ScratchPad.cells.words[3]) {
         cell = d + 1;
@@ -88,7 +108,7 @@ MATCH void Scene_DrawBandLines(void) {
             prim = (LINE_G2*)g_GfxPrimCursor;
             SetLineG2(prim);
             PSX_SET_SEMI_TRANSPARENT(prim);
-            RotTransPers((SVECTOR*)g_ScratchPadVectors, (long*)&prim->x0, &p, &flag);
+            RotTransPers((SVECTOR*)g_ScratchPadVectors, (s32*)&prim->x0, &p, &flag);
             if RANDOM_MASK (1) {
                 g_ScratchPad.cells.words[0] = RANDOM_MASK(0x3F) + 0x80;
             } else {
@@ -99,7 +119,7 @@ MATCH void Scene_DrawBandLines(void) {
             cell[0] = page;
             vec[1]  = FIXED_MUL(rsin(page), cell[-1]);
             vec[2]  = -(i << 6);
-            RotTransPers((SVECTOR*)vec, (long*)&prim->x1, &p, &flag);
+            RotTransPers((SVECTOR*)vec, (s32*)&prim->x1, &p, &flag);
             setRGB0(prim, cell[1], cell[1], 32);
             cell[1] = (rand() + 0x40) & 0x3F;
             setRGB1(prim, cell[1], cell[1], 0x20);
@@ -152,7 +172,7 @@ MATCH void Scene_BandProjectOrigin(void) {
     vec[1] = (SELF(SceneBandEffect)->proj.y >> 9) - AREA_CELL_ORIGIN;
     vec[2] = -(SELF(SceneBandEffect)->proj_z / 2);
     SetTile1(prim);
-    RotTransPers((SVECTOR*)vec, (long*)&prim->x0, (long*)vec, (long*)&vec[2]);
+    RotTransPers((SVECTOR*)vec, (s32*)&prim->x0, (s32*)vec, (s32*)&vec[2]);
     SELF(SceneBandEffect)->origin.x = prim->x0;
     SELF(SceneBandEffect)->origin.y = prim->y0;
 }

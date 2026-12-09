@@ -13,7 +13,7 @@ MATCH void Effect_SetActorMatrix(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;
-    long    flags;
+    s32     flags;
 
     BMAGIC_SET_ACTOR_MATRIX();
 }

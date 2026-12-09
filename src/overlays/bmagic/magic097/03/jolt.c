@@ -6,7 +6,7 @@ static void BMagic_JoltStart(void);
 
 /* func_801EEC04 */
 MATCH static void BMagic_JoltTask(void) {
-    BMagic_DispatchTaskPair(BMagic_JoltStart, func_801EEF38);
+    BMagic_DispatchTaskPair(BMagic_JoltStart, Effect_StartOnZeroTick);
 }
 
 #include "overlays/bmagic/shared/BMagic_SpawnAtTargets.h"

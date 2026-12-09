@@ -8,8 +8,8 @@ MATCH void BMagic_BuffSpikeDraw(void) {
     s32      x;
     s32      y;
     s32      depths[16];
-    long     p;
-    long     flag;
+    s32      p;
+    s32      flag;
     s32      tpage;
     s32      i;
 
@@ -42,8 +42,8 @@ MATCH void BMagic_BuffSpikeDraw(void) {
         SetPolyG3(prim);
         SetSemiTrans(prim, 0);
         depths[(i - SELF(PartyMember)->arg.count) / 8] =
-            RotAverage3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
-                        (long*)&prim->x1, (long*)&prim->x2, &p, &flag);
+            RotAverage3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (s32*)&prim->x0,
+                        (s32*)&prim->x1, (s32*)&prim->x2, &p, &flag);
         setRGB0(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);
         setRGB1(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);
         setRGB2(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);
@@ -76,8 +76,8 @@ MATCH void BMagic_BuffSpikeDraw(void) {
         SetPolyG3(prim);
         SetSemiTrans(prim, 0);
         depths[(i - SELF(PartyMember)->arg.count) / 8] =
-            RotAverage3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
-                        (long*)&prim->x1, (long*)&prim->x2, &p, &flag);
+            RotAverage3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (s32*)&prim->x0,
+                        (s32*)&prim->x1, (s32*)&prim->x2, &p, &flag);
         setRGB0(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);
         setRGB1(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);
         setRGB2(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);

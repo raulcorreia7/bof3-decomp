@@ -13,7 +13,7 @@ static void BMagic_DrainStart(void);
 
 /* func_801EEC04 */
 MATCH static void BMagic_DrainTask(void) {
-    ACTOR_RUN_MODE_HANDLER(BMagic_DrainStart, func_801EED38);
+    ACTOR_RUN_MODE_HANDLER(BMagic_DrainStart, Effect_MarkDamagedOnZeroTick);
 }
 
 /* func_801EEC5C */
@@ -215,8 +215,8 @@ MATCH static void BMagic_DrainOrbDraw(void) {
     POLY_G4* prim;
     SVECTOR  sway;
     SVECTOR  sway2;
-    long     p;
-    long     flag;
+    s32      p;
+    s32      flag;
     s32      ring;
     s32      step;
     s32      hit;
@@ -322,8 +322,8 @@ MATCH static void BMagic_DrainOrbDraw(void) {
             setRGB3(prim, g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[5] / 3,
                     g_ScratchPad.cells.halves[5] / 2);
             RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                          &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2,
-                          (long*)&prim->x3, &p, &flag);
+                          &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
+                          &p, &flag);
             Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 0, sizeof(POLY_G4));
         }
     }
@@ -432,8 +432,8 @@ MATCH static void BMagic_DrainOrbDiscEnd(void) {
 /* func_801F002C */
 MATCH static void BMagic_DrainOrbDrawDisc(void) {
     POLY_G3* prim;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     s32      i;
     s32      tpage;
     s32      shade;
@@ -454,8 +454,8 @@ MATCH static void BMagic_DrainOrbDrawDisc(void) {
                   FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.halves[0]), 0);
         g_ScratchPadVectors[1].vz = 0;
         g_ScratchPadVectors[0].vz = 0;
-        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
-                      (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (s32*)&prim->x0,
+                      (s32*)&prim->x1, (s32*)&prim->x2, &depth, &flag);
         shade                        = s_BMagicDrainDiscShades[SELF(PartyMember)->timer & 0xF];
         g_ScratchPad.cells.halves[4] = shade;
         setRGB0(prim, shade, 240, 240);

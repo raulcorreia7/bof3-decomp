@@ -1,5 +1,5 @@
 ["emi/world04/area199/13"]
-g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
+g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_RunSceneMode = { addr = 0x801F2C04, type = "func", source = "dispatch table indexed by g_AreaSceneMode" }
 Area_EndSaveOverlaySlide = { addr = 0x801F2C7C, type = "func", source = "counts the overlay offset down every fourth frame and draws it" }
 Area_DrawBackdrop = { addr = 0x801F2E80, type = "func", source = "Draws the area backdrop: the two opening panels then the cell sprites of the payload table." }

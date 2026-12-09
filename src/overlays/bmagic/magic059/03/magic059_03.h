@@ -6,10 +6,8 @@
 #include "overlays/bmagic/bmagic.h"
 
 /* The orbit angle cell the effect path keeps in the scratchpad. */
-extern volatile s16 D_1F80000E;
 
 /* D_8003AC00 */
-extern u16 g_BattleEffectPalette[256];
 
 /* The facing lookup that seeds the actor's effect timer. */
 extern u32      g_BMagicTornadoFacingPhases[4];

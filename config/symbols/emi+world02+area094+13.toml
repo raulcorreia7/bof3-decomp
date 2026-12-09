@@ -1,5 +1,5 @@
 ["emi/world02/area094/13"]
-g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
+g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_AnswerPickMessage = { addr = 0x801F2C04, type = "func", source = "Sets the message request from a table indexed by the chosen answer; the port's area 94 chooses the message." }
 Area_AnswerRhapalaPickMessage = { addr = 0x801F2C30, type = "func", source = "area094 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_AnswerSetFlag21 = { addr = 0x801F2C5C, type = "func", source = "answer handler that sets flag 15 by the choice" }
@@ -18,4 +18,4 @@ Area_ClaimSlotType4AtMember2 = { addr = 0x801F3330, type = "func", source = "cla
 Area_RhapalaGiveGuildBadge = { addr = 0x801F33B0, type = "func", source = "area094 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_ClaimPartySlot0Type4 = { addr = 0x801F33E0, type = "func", source = "Area_ClaimPartyActor of that party slot and probe type" }
 Area_InitFromLastArea = { addr = 0x801F3460, type = "func", source = "entry init that patches the map when coming from area 0x79" }
-g_AreaAnswerMessages = { addr = 0x801F533C, source = "message id chosen by the answer in Area_AnswerPickMessage" }
+g_AreaAnswerMessages = { addr = 0x801F533C, type = "u16", size = 0x39, source = "message id chosen by the answer in Area_AnswerPickMessage Size: the gap to the next row, an upper bound." }

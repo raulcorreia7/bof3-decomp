@@ -101,7 +101,7 @@ MATCH void BMagic_ChlorineApply(void) {
 
     battle_flags = &g_BattleState;
     *battle_flags |= 0x2004;
-    Battle_MarkDamaged(*(battle_flags = &g_Battle.target_selector));
+    Battle_MarkDamaged(g_Battle.target_selector);
     Effect_Reset();
 }
 

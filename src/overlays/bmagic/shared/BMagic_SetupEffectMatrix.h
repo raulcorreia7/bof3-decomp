@@ -7,12 +7,12 @@
     SVECTOR      pos;                                                          \
     SVECTOR      rot;                                                          \
     MATRIX       matrix;                                                       \
-    long         flags;                                                        \
+    s32          flags;                                                        \
     PartyMember* work;                                                         \
     s32          roll;                                                         \
                                                                                \
     PushMatrix();                                                              \
-    work   = g_Self;                                                           \
+    work   = SELF(PartyMember);                                                \
     rot.vx = 0x400;                                                            \
     rot.vy = 0xE00;                                                            \
     if (work->param.timer & 1) {                                               \

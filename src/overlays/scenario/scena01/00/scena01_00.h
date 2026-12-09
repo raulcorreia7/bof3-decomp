@@ -6,10 +6,10 @@
 
 #include "overlays/scenario/scenario.h"
 
-extern u8 D_80144E90[];
-extern u8 D_80145004[];
+FAKE_ALIAS_DECL(u8 D_80144E90[]);
+FAKE_ALIAS_DECL(u8 D_80145004[]);
 
-extern u8 D_80146871;
+FAKE_ALIAS_DECL(u8 D_80146871);
 
 /* g_SceneModeTasks */
 /* D_801FE26C */

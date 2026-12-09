@@ -6,10 +6,9 @@
 #define FAKE_DECL_GRAPHICS_PALETTE_PENDING_VOLATILE
 #include "overlays/scenario/scenario.h"
 
-extern u8  D_80144908[];
-extern u8  D_8014490B[];
-extern u8  D_801468E4[];
-extern u32 D_80147B5C;
+FAKE_ALIAS_DECL(u8 D_80144908[]);
+FAKE_ALIAS_DECL(u8 D_8014490B[]);
+/* D_801468E4 and D_80147B5C declared in sys/actor.h. */
 
 /* D_801FBEF0 */
 extern Callback g_SceneEntityDispatch[];

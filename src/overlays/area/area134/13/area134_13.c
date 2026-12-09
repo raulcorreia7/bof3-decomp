@@ -31,7 +31,7 @@ MATCH static void Area_Row0AdvanceMode3(void) {
 
     work    = Area_AdvanceRow(0);
     work[1] = 3;
-    g_Self  = work;
+    SELF_SET(work);
 }
 
 /* func_801F2DE8 */
@@ -47,7 +47,7 @@ MATCH static void Area_Row0AdvanceMode5(void) {
 
     work    = Area_AdvanceRow(0);
     work[1] = 5;
-    g_Self  = work;
+    SELF_SET(work);
 }
 
 /* func_801F2EBC */
@@ -63,7 +63,7 @@ MATCH static void Area_Row0AdvanceMode7(void) {
 
     work    = Area_AdvanceRow(0);
     work[1] = 7;
-    g_Self  = work;
+    SELF_SET(work);
 }
 
 /* func_801F2F90 */
@@ -79,7 +79,7 @@ MATCH static void Area_Row0AdvanceMode9(void) {
 
     work    = Area_AdvanceRow(0);
     work[1] = 9;
-    g_Self  = work;
+    SELF_SET(work);
 }
 
 /* func_801F3064 */
@@ -95,7 +95,7 @@ MATCH static void Area_Row0AdvanceMode11(void) {
 
     work    = Area_AdvanceRow(0);
     work[1] = 0xB;
-    g_Self  = work;
+    SELF_SET(work);
 }
 
 /* func_801F3138 */
@@ -133,7 +133,7 @@ MATCH static void Area_BlackShipAmmoniteRow0StepDownToMode14(void) {
         i++;
     } while ((u8)i < 2);
     work[1] = 0xE;
-    g_Self  = work;
+    SELF_SET(work);
     work[9] = 8;
 }
 
@@ -160,7 +160,7 @@ MATCH static void Area_BlackShipAmmoniteRow0StepUpToMode16(void) {
         i++;
     } while ((u8)i < 4);
     work[1] = 0x10;
-    g_Self  = work;
+    SELF_SET(work);
     work[9] = 8;
 }
 
@@ -187,7 +187,7 @@ MATCH static void Area_BlackShipAmmoniteRow0StepDownToMode18(void) {
         i++;
     } while ((u8)i < 2);
     work[1] = 0x12;
-    g_Self  = work;
+    SELF_SET(work);
 }
 
 /* func_801F3370 */
@@ -255,15 +255,15 @@ MATCH static void func_801F34DC(void) {
     Actor* work;
     s32    edge;
 
-    work              = SELF(Actor);
-    edge              = g_Actors->pos.x.fixed;
-    g_Self            = g_Actors;
+    work = SELF(Actor);
+    edge = g_Actors->pos.x.fixed;
+    SELF_SET(g_Actors);
     g_GameState       = g_Game.members;
     work->pos.x.fixed = g_Game.members[0].pos.x.fixed - edge;
-    g_Self            = work;
+    SELF_SET(work);
     do {
         *(void**)&g_Self = g_Game.members;
-        g_Self           = work;
+        SELF_SET(work);
     } while (0);
     g_ScenarioState.sub_step = scene_step;
     Actor_Clear();
@@ -295,14 +295,14 @@ MATCH static void Area_Row1AdvanceMode3(void) {
 
     work    = Area_AdvanceRow(1);
     work[1] = 3;
-    g_Self  = work;
+    SELF_SET(work);
 }
 
 /* func_801F3744 */
 MATCH static void Area_Row1TestCaughtMode4(void) {
     Actor* work;
 
-    AREA_SET_MODE_OR_END(&D_80146920, D_80146954, 4);
+    AREA_SET_MODE_OR_END(&D_80146920, D_80146954.x.fixed, 4);
 }
 
 /* func_801F37C4 */
@@ -311,14 +311,14 @@ MATCH static void Area_Row1AdvanceMode5(void) {
 
     work    = Area_AdvanceRow(1);
     work[1] = 5;
-    g_Self  = work;
+    SELF_SET(work);
 }
 
 /* func_801F3818 */
 MATCH static void Area_Row1TestCaughtMode6(void) {
     Actor* work;
 
-    AREA_SET_MODE_OR_END(&D_80146920, D_80146954, 6);
+    AREA_SET_MODE_OR_END(&D_80146920, D_80146954.x.fixed, 6);
 }
 
 /* func_801F3898 */
@@ -327,14 +327,14 @@ MATCH static void Area_Row1AdvanceMode7(void) {
 
     work    = Area_AdvanceRow(1);
     work[1] = 7;
-    g_Self  = work;
+    SELF_SET(work);
 }
 
 /* func_801F38EC */
 MATCH static void Area_Row1TestCaughtMode8(void) {
     Actor* work;
 
-    AREA_SET_MODE_OR_END(&D_80146920, D_80146954, 8);
+    AREA_SET_MODE_OR_END(&D_80146920, D_80146954.x.fixed, 8);
 }
 
 /* func_801F396C */
@@ -343,14 +343,14 @@ MATCH static void Area_Row1AdvanceMode9(void) {
 
     work    = Area_AdvanceRow(1);
     work[1] = 9;
-    g_Self  = work;
+    SELF_SET(work);
 }
 
 /* func_801F39C0 */
 MATCH static void Area_Row1TestCaughtMode10(void) {
     Actor* work;
 
-    AREA_SET_MODE_OR_END(&D_80146920, D_80146954, 0xA);
+    AREA_SET_MODE_OR_END(&D_80146920, D_80146954.x.fixed, 0xA);
 }
 
 /* func_801F3A40 */
@@ -359,14 +359,14 @@ MATCH static void Area_Row1AdvanceMode11(void) {
 
     work    = Area_AdvanceRow(1);
     work[1] = 0xB;
-    g_Self  = work;
+    SELF_SET(work);
 }
 
 /* func_801F3A94 */
 MATCH static void Area_Row1TestCaughtMode12(void) {
     Actor* work;
 
-    AREA_SET_MODE_OR_END(&D_80146920, D_80146954, 0xC);
+    AREA_SET_MODE_OR_END(&D_80146920, D_80146954.x.fixed, 0xC);
 }
 
 /* func_801F3B14 */
@@ -389,7 +389,7 @@ MATCH static void Area_BlackShipAmmoniteRow1StepDownToMode14(void) {
         i++;
     } while ((u8)i < 2);
     work[1] = 0xE;
-    g_Self  = work;
+    SELF_SET(work);
     work[9] = 8;
 }
 
@@ -416,7 +416,7 @@ MATCH static void Area_BlackShipAmmoniteRow1StepUpToMode16(void) {
         i++;
     } while ((u8)i < 4);
     work[1] = 0x10;
-    g_Self  = work;
+    SELF_SET(work);
     work[9] = 8;
 }
 
@@ -443,7 +443,7 @@ MATCH static void Area_BlackShipAmmoniteRow1StepDownToMode18(void) {
         i++;
     } while ((u8)i < 2);
     work[1] = 0x12;
-    g_Self  = work;
+    SELF_SET(work);
 }
 
 /* func_801F3C98 */
@@ -492,17 +492,17 @@ MATCH static void func_801F3D88(void) {
     s32*   edge_address;
     s32    edge;
 
-    work                     = SELF(Actor);
-    address                  = D_801468BC;
-    edge_address             = address;
-    edge                     = edge_address[0];
-    g_Self                   = g_Actors;
-    address                  = g_Game.members;
-    g_GameState              = g_Game.members;
-    work->pos.x.fixed        = g_Game.members[0].pos.x.fixed - edge;
-    g_Self                   = work;
-    *(void**)&g_Self         = address;
-    g_Self                   = work;
+    work         = SELF(Actor);
+    address      = D_801468BC;
+    edge_address = address;
+    edge         = edge_address[0];
+    SELF_SET(g_Actors);
+    address           = g_Game.members;
+    g_GameState       = g_Game.members;
+    work->pos.x.fixed = g_Game.members[0].pos.x.fixed - edge;
+    SELF_SET(work);
+    *(void**)&g_Self = address;
+    SELF_SET(work);
     g_ScenarioState.sub_step = 0x1E;
     Actor_Clear();
 }

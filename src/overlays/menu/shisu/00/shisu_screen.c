@@ -598,8 +598,8 @@ MATCH void func_801D2308(void* record) {
     MATRIX         light;
     MATRIX         m;
     MATRIX         light_mtx;
-    long           depth;
-    long           flag;
+    s32            depth;
+    s32            flag;
     u8             abr;
     u16            i;
     u16            count;
@@ -650,10 +650,10 @@ MATCH void func_801D2308(void* record) {
             quad->halves.uv2 = piece->uv[2];
             quad->halves.uv3 = piece->uv[3];
 
-            RotTransPers(&g_ScratchPadVectors[0], (long*)&quad->ft4.x0, &depth, &flag);
-            RotTransPers(&g_ScratchPadVectors[1], (long*)&quad->ft4.x1, &depth, &flag);
-            RotTransPers(&g_ScratchPadVectors[2], (long*)&quad->ft4.x2, &depth, &flag);
-            RotTransPers(&g_ScratchPadVectors[3], (long*)&quad->ft4.x3, &depth, &flag);
+            RotTransPers(&g_ScratchPadVectors[0], (s32*)&quad->ft4.x0, &depth, &flag);
+            RotTransPers(&g_ScratchPadVectors[1], (s32*)&quad->ft4.x1, &depth, &flag);
+            RotTransPers(&g_ScratchPadVectors[2], (s32*)&quad->ft4.x2, &depth, &flag);
+            RotTransPers(&g_ScratchPadVectors[3], (s32*)&quad->ft4.x3, &depth, &flag);
 
             {
                 /* The panel's left edge as a fixed-point word; the top edge fits the bytes as well. */
@@ -709,7 +709,7 @@ MATCH static void Shisu_InitModels(void) {
     D_801DA098             = D_801DA09C[1];
     D_801DA048.header.mode = 0;
     D_801DA048.scale_flag  = 0;
-    D_801DA048.scale.x     = 0x1000;
+    D_801DA048.scale.x     = ONE;
     D_801DA048.angle.x     = 0;
     D_801DA048.angle.y     = 0;
     D_801DA048.angle.z     = 0;
@@ -724,7 +724,7 @@ MATCH static void Shisu_InitModels(void) {
     D_801DA110             = D_801DA114[1];
     D_801DA0C0.header.mode = 0;
     D_801DA0C0.scale_flag  = 0;
-    D_801DA0C0.scale.x     = 0x1000;
+    D_801DA0C0.scale.x     = ONE;
     D_801DA0C0.angle.x     = 0;
     D_801DA0C0.angle.y     = 0;
     D_801DA0C0.angle.z     = 0;

@@ -211,7 +211,7 @@ MATCH static void BMagic_KaiserBreathShowParty(void) {
                 g_Game.members[slot].header.flags = ACTOR_FLAG_IN_USE;
                 prev                              = SELF(PartyMember);
                 battler                           = &g_Game.members[slot];
-                g_Self                            = battler;
+                SELF_SET(battler);
                 Script_Select((battler->facing + 4) & BYTE_MASK);
                 if (g_Game.members[slot].chr.status & (STATUS_LOW_HP | STATUS_POISONED)) {
                     Script_Select((SELF(PartyMember)->facing + 0x18) & BYTE_MASK);
@@ -223,7 +223,7 @@ MATCH static void BMagic_KaiserBreathShowParty(void) {
                     Script_Select((SELF(PartyMember)->facing + 0x1C) & BYTE_MASK);
                 }
                 i++;
-                g_Self = prev;
+                SELF_SET(prev);
             } while ((u32)(i & BYTE_MASK) < g_PartySize);
         }
         SELF(PartyMember)->header.mode++;
@@ -585,8 +585,8 @@ MATCH void BMagic_KaiserBreathRingsEnd(void) {
 /* func_801F06B4 */
 MATCH static void BMagic_KaiserBreathDrawRings(void) {
     POLY_FT4* poly;
-    long      depth;
-    long      flag;
+    s32       depth;
+    s32       flag;
     s32       tpage;
     u8        ring;
     u8        i;
@@ -635,8 +635,8 @@ MATCH static void BMagic_KaiserBreathDrawRings(void) {
                    (((i & 1) + (ring - 1) / 4 * 2) << 6) + 0x3F,
                    g_BMagicRingUvRows[ring + 7] - 1 + g_BMagicRingUvRows[ring - 1]);
             RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                          &g_ScratchPadVectors[3], (long*)&poly->x0, (long*)&poly->x1, (long*)&poly->x2,
-                          (long*)&poly->x3, &depth, &flag);
+                          &g_ScratchPadVectors[3], (s32*)&poly->x0, (s32*)&poly->x1, (s32*)&poly->x2, (s32*)&poly->x3,
+                          &depth, &flag);
             setRGB0(poly, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);
             if ((u8)(i - 10) >= 2) {
                 GFX_AddPrim(GFX_LAYER_EFFECT, sizeof(POLY_FT4));
@@ -705,7 +705,7 @@ MATCH static void Effect_SetActorMatrix_801F0D44(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;
-    long    flags;
+    s32     flags;
 
     BMAGIC_SET_ACTOR_MATRIX();
 }
@@ -713,8 +713,8 @@ MATCH static void Effect_SetActorMatrix_801F0D44(void) {
 /* func_801F0DF4 */
 MATCH static void BMagic_KaiserBreathDrawBeam(void) {
     POLY_FT4* prim;
-    long      depth;
-    long      flag;
+    s32       depth;
+    s32       flag;
     s32       i;
     s32       tpage;
     s32       u;
@@ -749,7 +749,7 @@ MATCH static void BMagic_KaiserBreathDrawBeam(void) {
         setUV4(prim, u, 0, u + 63, 0, u, 191, u + 63, 191);
         setRGB0(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                      &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
                       &depth, &flag);
         if (i < 7 || i > 14) {
             GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(POLY_FT4));
@@ -929,7 +929,7 @@ MATCH static void BMagic_KaiserBreathProjectParticle(void) {
     vec[1] = (work->pos.y.fixed >> 9) - AREA_CELL_ORIGIN;
     vec[2] = -(COORD_INT(work->pos.z) / 2);
     SetTile1(prim);
-    RotTransPers((SVECTOR*)vec, (long*)&prim->x0, (long*)vec, (long*)&vec[2]);
+    RotTransPers((SVECTOR*)vec, (s32*)&prim->x0, (s32*)vec, (s32*)&vec[2]);
     g_BMagicKaiserBreathParticle->unk_20 = prim->x0;
     g_BMagicKaiserBreathParticle->unk_22 = prim->y0;
 }

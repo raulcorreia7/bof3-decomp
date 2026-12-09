@@ -36,9 +36,9 @@ Battle_DrawResultText = { addr = 0x801F07E0, type = "func", source = "draws the 
 Battle_DrawVictoryZenny = { addr = 0x801F09F4, type = "func", source = "Draws the zenny reward of the battle victory screen: formats g_Zenny with TEXT_Format and draws the amount and its caption; the second entry of the table in func_801F097C." }
 Battle_DrawResultDropRow = { addr = 0x801F0A74, type = "func", source = "draws one result drop row: item icon, item name and, for two or more, the amount" }
 Char_GetExpToNextLevel = { addr = 0x801F0BB0, type = "func", source = "Returns the experience a party member still needs for its next level; 0 once its exp already covers it." }
-g_BattleVictoryStepHandlers = { addr = 0x801F0C98, source = "dispatch table of the three victory steps; its slots 0 to 2 are Battle_DispatchVictoryExp, func_801EF018, func_801EF30C" }
-g_BattleVictoryExpModeHandlers = { addr = 0x801F0CA4, source = "five-slot table dispatched by g_Battle.ui_mode in Battle_DispatchVictoryExp (slot 0 of the step table)" }
-g_BattleVictoryLevelUpModeHandlers = { addr = 0x801F0CB8, source = "two-slot table dispatched by ui_mode in victory step 1" }
-g_BattleVictoryRewardsModeHandlers = { addr = 0x801F0CC0, source = "four-slot table dispatched by ui_mode in victory step 2" }
-g_BattleZennyUnitText = { addr = 0x801F0CD0, source = "one glyph drawn after the zenny amount in Battle_DrawVictoryZenny" }
-g_BattleItemIconTextures = { addr = 0x801F0CD4, source = "indexed by Item_GetIcon; comment in batl_end_00.h" }
+g_BattleVictoryStepHandlers = { addr = 0x801F0C98, type = "Callback", size = 0xC, source = "dispatch table of the three victory steps; its slots 0 to 2 are Battle_DispatchVictoryExp, func_801EF018, func_801EF30C" }
+g_BattleVictoryExpModeHandlers = { addr = 0x801F0CA4, type = "Callback", size = 0x14, source = "five-slot table dispatched by g_Battle.ui_mode in Battle_DispatchVictoryExp (slot 0 of the step table)" }
+g_BattleVictoryLevelUpModeHandlers = { addr = 0x801F0CB8, type = "Callback", size = 0x8, source = "two-slot table dispatched by ui_mode in victory step 1" }
+g_BattleVictoryRewardsModeHandlers = { addr = 0x801F0CC0, type = "Callback", size = 0x10, source = "four-slot table dispatched by ui_mode in victory step 2" }
+g_BattleZennyUnitText = { addr = 0x801F0CD0, type = "char", size = 0x4, source = "one glyph drawn after the zenny amount in Battle_DrawVictoryZenny" }
+g_BattleItemIconTextures = { addr = 0x801F0CD4, type = "u8", size = 0xC, source = "indexed by Item_GetIcon; comment in batl_end_00.h" }

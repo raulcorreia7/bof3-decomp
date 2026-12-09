@@ -2,7 +2,7 @@
 #include "boss025_13.h"
 #include "menu/save_data.h"
 
-static void Boss_EnemyScriptMode(u8 index);
+static void Boss_EnemyScriptMode(s32 index);
 static void Boss_RunBeydDuelScript(s32 mode);
 static void Boss_RunZigScript(s32 mode);
 static void Boss_ChooseTraining1Ending(void);
@@ -72,8 +72,8 @@ MATCH static void Boss_StartDeath(void) {
 }
 
 /* func_800C1A68 */
-MATCH static void Boss_EnemyScriptMode(u8 index) {
-    g_BossBeydEnemyScriptModeHandlers[index]();
+MATCH static void Boss_EnemyScriptMode(s32 index) {
+    g_BossBeydEnemyScriptModeHandlers[(u8)index]();
 }
 
 /* func_800C1AA0 */
@@ -202,7 +202,7 @@ MATCH static void Boss_ZigPickEnemyScript(void) {
     } else {
         Script_Request(0xC);
     }
-    func_801E30F8();
+    Battle_IsEnemyBlocked();
     SELF(PartyMember)->header.mode++;
 }
 
@@ -215,7 +215,7 @@ MATCH static void Boss_RunZigStrikeStep(void) {
 MATCH static void Boss_ZigWaitAttackSE(void) {
     u8 count;
 
-    func_801E30F8();
+    Battle_IsEnemyBlocked();
     count                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = count;
     if (!(count & BYTE_MASK)) {
@@ -226,7 +226,7 @@ MATCH static void Boss_ZigWaitAttackSE(void) {
 
 /* func_800C1F90 */
 MATCH static void Boss_ZigApplyHit(void) {
-    if (func_801E30F8()) {
+    if (Battle_IsEnemyBlocked()) {
         Battle_MarkDamaged(g_Battle.target_selector);
         if (RANDOM_MASK(3) == 0) {
             g_Battle.flags |= BATTLE_STATE_CRITICAL;
@@ -335,7 +335,7 @@ MATCH static u8 Boss_RunTraining1Event(u32 mode) {
                 UI_MessageStartArea(MSG_BOSS025_025);
                 g_Battle.boss_flags |= 1;
             } else if (!(g_Battle.boss_flags & 2)) {
-                g_Self = (PartyMember*)g_BattleEnemyBattlers;
+                SELF_SET((PartyMember*)g_BattleEnemyBattlers);
                 Battle_RequestEnemyScript(8);
                 g_Battle.boss_flags |= 2;
             } else if ((D_801462EC & 0x600) == 0x200) {
@@ -543,7 +543,7 @@ MATCH static u8 Boss_RunZigDuelEvent(u32 mode) {
         case BOSS_EVENT_TURN_END:
             if (!(g_Battle.outcome.result & 4) && (g_Battle.boss_flags & 0x10)) {
                 g_Battle.boss_flags &= 0xEF;
-                SELF_SET(D_801EB748);
+                SELF_SET(&g_BattleEnemyBattlers[1]);
                 Script_Request(0xC);
                 g_Battle.boss_flags |= 8;
             }
@@ -584,7 +584,7 @@ MATCH static void Boss_EndZigDuelBattle(void) {
     }
     Battle_ShowActorEntry(1);
     if (g_Battle.boss_flags & 0x2) {
-        Battle_CopyActorEntry(2, (PartyMember*)D_801EB748, 0);
+        Battle_CopyActorEntry(2, (PartyMember*)&g_BattleEnemyBattlers[1], 0);
     }
     Battle_ShowActorEntry(2);
 }

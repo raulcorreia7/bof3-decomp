@@ -5,8 +5,6 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern s32 D_1F800004;
-
 /* D_801F03C0 */
 extern u8           g_BMagicSnapWaveAngles[];
 extern Callback     g_BMagicSnapSparkStepHandlers[];
@@ -23,42 +21,42 @@ u8 Battle_TryStatChange(s32 stat_index, u32 battler_index);
 #define WAVE_SHADE  g_ScratchPad.cells.words[2]
 
 /* Draws the wave band of 16 shaded quads around the effect cell, turned by the facing table. */
-#define MAGIC013_DRAW_WAVE_BAND(lift)                                                                                  \
-    tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);                                                       \
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);                                                            \
-    Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));              \
-    WAVE_SHADE                = SELF(PartyMember)->pick.variant * 12;                                                  \
-    WAVE_HEIGHT               = FIXED_MUL(rsin(0), 64);                                                                \
-    WAVE_ANGLE                = g_BMagicSnapWaveAngles[SELF(PartyMember)->facing] << 7;                                \
-    g_ScratchPadVectors[3].vx = (u32)rsin(WAVE_ANGLE) >> 5;                                                            \
-    g_ScratchPadVectors[3].vy = (u32)rcos(WAVE_ANGLE) >> 5;                                                            \
-    g_ScratchPadVectors[3].vz = FIXED_MUL(rsin(0), WAVE_HEIGHT);                                                       \
-    for (i = 1; i <= 16; i++) {                                                                                        \
-        prim = (POLY_G4*)g_GfxPrimCursor;                                                                              \
-        SetPolyG4(prim);                                                                                               \
-        PSX_SET_SEMI_TRANSPARENT(prim);                                                                                \
-        WAVE_HEIGHT               = FIXED_MUL(rsin(i << 7), 64);                                                       \
-        WAVE_ANGLE                = ((g_BMagicSnapWaveAngles[SELF(PartyMember)->facing] + i) & 0x1F) << 7;             \
-        g_ScratchPadVectors[0].vx = g_ScratchPadVectors[3].vx;                                                         \
-        g_ScratchPadVectors[0].vy = g_ScratchPadVectors[3].vy;                                                         \
-        g_ScratchPadVectors[0].vz = g_ScratchPadVectors[3].vz + (lift);                                                \
-        g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx;                                                         \
-        g_ScratchPadVectors[2].vy = g_ScratchPadVectors[3].vy;                                                         \
-        g_ScratchPadVectors[2].vz = g_ScratchPadVectors[3].vz;                                                         \
-        g_ScratchPadVectors[3].vx = (u32)rsin(WAVE_ANGLE) >> 5;                                                        \
-        g_ScratchPadVectors[3].vy = (u32)rcos(WAVE_ANGLE) >> 5;                                                        \
-        g_ScratchPadVectors[3].vz = FIXED_MUL(rsin((i & 3) << 10), WAVE_HEIGHT);                                       \
-        g_ScratchPadVectors[1].vx = g_ScratchPadVectors[3].vx;                                                         \
-        g_ScratchPadVectors[1].vy = g_ScratchPadVectors[3].vy;                                                         \
-        g_ScratchPadVectors[1].vz = g_ScratchPadVectors[3].vz + (lift);                                                \
-        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],                       \
-                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, \
-                      &depth, &flag);                                                                                  \
-        setRGB0(prim, 1, 1, 1);                                                                                        \
-        setRGB1(prim, 1, 1, 1);                                                                                        \
-        setRGB2(prim, WAVE_SHADE, WAVE_SHADE, WAVE_SHADE);                                                             \
-        setRGB3(prim, WAVE_SHADE, WAVE_SHADE, WAVE_SHADE);                                                             \
-        Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_G4));          \
+#define MAGIC013_DRAW_WAVE_BAND(lift)                                                                              \
+    tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);                                                   \
+    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);                                                        \
+    Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));          \
+    WAVE_SHADE                = SELF(PartyMember)->pick.variant * 12;                                              \
+    WAVE_HEIGHT               = FIXED_MUL(rsin(0), 64);                                                            \
+    WAVE_ANGLE                = g_BMagicSnapWaveAngles[SELF(PartyMember)->facing] << 7;                            \
+    g_ScratchPadVectors[3].vx = (u32)rsin(WAVE_ANGLE) >> 5;                                                        \
+    g_ScratchPadVectors[3].vy = (u32)rcos(WAVE_ANGLE) >> 5;                                                        \
+    g_ScratchPadVectors[3].vz = FIXED_MUL(rsin(0), WAVE_HEIGHT);                                                   \
+    for (i = 1; i <= 16; i++) {                                                                                    \
+        prim = (POLY_G4*)g_GfxPrimCursor;                                                                          \
+        SetPolyG4(prim);                                                                                           \
+        PSX_SET_SEMI_TRANSPARENT(prim);                                                                            \
+        WAVE_HEIGHT               = FIXED_MUL(rsin(i << 7), 64);                                                   \
+        WAVE_ANGLE                = ((g_BMagicSnapWaveAngles[SELF(PartyMember)->facing] + i) & 0x1F) << 7;         \
+        g_ScratchPadVectors[0].vx = g_ScratchPadVectors[3].vx;                                                     \
+        g_ScratchPadVectors[0].vy = g_ScratchPadVectors[3].vy;                                                     \
+        g_ScratchPadVectors[0].vz = g_ScratchPadVectors[3].vz + (lift);                                            \
+        g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx;                                                     \
+        g_ScratchPadVectors[2].vy = g_ScratchPadVectors[3].vy;                                                     \
+        g_ScratchPadVectors[2].vz = g_ScratchPadVectors[3].vz;                                                     \
+        g_ScratchPadVectors[3].vx = (u32)rsin(WAVE_ANGLE) >> 5;                                                    \
+        g_ScratchPadVectors[3].vy = (u32)rcos(WAVE_ANGLE) >> 5;                                                    \
+        g_ScratchPadVectors[3].vz = FIXED_MUL(rsin((i & 3) << 10), WAVE_HEIGHT);                                   \
+        g_ScratchPadVectors[1].vx = g_ScratchPadVectors[3].vx;                                                     \
+        g_ScratchPadVectors[1].vy = g_ScratchPadVectors[3].vy;                                                     \
+        g_ScratchPadVectors[1].vz = g_ScratchPadVectors[3].vz + (lift);                                            \
+        RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],                   \
+                      &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3, \
+                      &depth, &flag);                                                                              \
+        setRGB0(prim, 1, 1, 1);                                                                                    \
+        setRGB1(prim, 1, 1, 1);                                                                                    \
+        setRGB2(prim, WAVE_SHADE, WAVE_SHADE, WAVE_SHADE);                                                         \
+        setRGB3(prim, WAVE_SHADE, WAVE_SHADE, WAVE_SHADE);                                                         \
+        Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_G4));      \
     }
 
 void Effect_Pause(void);

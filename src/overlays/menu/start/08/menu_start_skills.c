@@ -299,7 +299,7 @@ MATCH void func_801D78FC(void) {
             g_BattleChoicePhase       = 4;
             D_80148624                = 1;
             g_UIPanelTasks[19].active = 0;
-            D_80148658[0]             = 0;
+            D_80148658                = 0;
             D_8014857D                = D_8014857C;
             D_80148651++;
         } else if (Char_CanUseAbility(panel->v.abilities.type, panel->v.abilities.member, ability_id) != 0) {
@@ -341,7 +341,7 @@ MATCH void func_801D7E4C(void) {
     *flag = 0;
     if (state == 0) {
         x                                                           = g_UIPanelTasks[MENU_START_PANEL_ITEMS].pos.vx;
-        y                                                           = D_80148658[0] * 0x36;
+        y                                                           = D_80148658 * 0x36;
         *latch                                                      = 1;
         g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].v.frame.color = 1;
         g_UIPanelTasks[19].pos.vx                                   = x;
@@ -351,7 +351,7 @@ MATCH void func_801D7E4C(void) {
     }
     buttons = INPUT_REPEATED(g_PadStates[0].pressed, INPUT_DIRECTIONAL);
     count   = Party_CountOrder(PARTY_ORDER_FIELD);
-    cursor  = D_80148658;
+    cursor  = &D_80148658;
     old     = *cursor;
     if (buttons & PADLup) {
         *cursor -= 1;
@@ -364,7 +364,7 @@ MATCH void func_801D7E4C(void) {
             *cursor = 0;
         }
     }
-    sel = (s8*)D_80148658;
+    sel = &D_80148658;
     if ((s8)old != *sel) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
     }
@@ -677,12 +677,12 @@ MATCH void func_801D8BA0(void) {
     if (!(cell_value & BYTE_MASK)) {
         Menu_SkillsClosePanels();
         i   = 0;
-        off = 0x90;
+        off = 4 * sizeof(MenuPanelTask);
         while (i < (Party_CountOrder(PARTY_ORDER_FIELD) & BYTE_MASK)) {
             i++;
             cell_value                             = off;
             (&g_UIPanelTasks[0].state)[cell_value] = 4;
-            off += 0x24;
+            off += sizeof(MenuPanelTask);
         }
         g_UIPanelTasks[7].state  = 2;
         g_UIPanelTasks[8].state  = 2;
@@ -942,7 +942,7 @@ MATCH void Menu_PackSkills(void) {
     u8          j;
     s32         limit;
 
-    work = (SkillOrder*)g_BattleChoicePanel;
+    work = (SkillOrder*)&g_BattleChoicePanel;
     for (i = 0; i < 9; i++) {
         j         = 0;
         abilities = Party_GetAbilities(work->party_slot, work->ability_group, 0);
@@ -976,7 +976,7 @@ MATCH void Menu_SortSkillsDescending(void) {
     s32 n;
 
     Menu_PackSkills();
-    work = g_BattleChoicePanel;
+    work = START_SKILL_PANEL_BYTES;
     i    = 0;
     j    = 0;
     do {
@@ -1014,7 +1014,7 @@ MATCH void Menu_SortSkillsAscending(void) {
     u8  nxt;
 
     Menu_PackSkills();
-    work = g_BattleChoicePanel;
+    work = START_SKILL_PANEL_BYTES;
     for (i = 0; i < 9; i++) {
         abilities = Party_GetAbilities(work[0xA], work[0xB], 0);
         for (j = 0; j < 9 - i; j++) {
@@ -1043,9 +1043,6 @@ MATCH static void Menu_SkillsListOpenPanel(void) {
     g_UIPanelTasks[17].v.rows.mark   = 0;
     g_UIPanelTasks[17].v.rows.scroll = 0;
 }
-
-/* gcc 2.7.2 needs the declaration form to emit the direct symbol store this function matched with. */
-extern volatile u8 D_80148594; /* local: volatile access; the shared copy is plain */
 
 /* func_801D96D4 */
 MATCH static void Menu_SkillsClosePanels(void) {

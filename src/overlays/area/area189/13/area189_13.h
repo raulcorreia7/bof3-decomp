@@ -6,19 +6,19 @@
 
 #include "overlays/area/worlds/world04.h"
 /* The scratchpad work row the entry paths read. */
-extern s8*     D_1F800010;
+/* D_1F800010 declared in sys/scratchpad.h. */
 /* ScratchPad.vectors[1], the second corner the cell draw projects, as its own symbol. */
-extern SVECTOR D_1F80001C;
+FAKE_ALIAS_DECL(SVECTOR D_1F80001C);
 /* The cell ordering-table rows: six 8-byte lists per grid row, head then tail. */
 /* The per-buffer ordering-table heads, one 8-byte entry per slot. */
-/* D_80143534 */
-extern u32*    g_AreaCellPacketTails[][2];
+/* D_80143534: g_AreaCellPacketLists row 45 tail. */
+#define AREA_RESERVE_PACKET_ROW 45
 
 /* The character work record, viewed as bytes here. */
 
 /* The area-flag bit store and the global flag byte. */
 /* Steps until the next encounter, rolled by Area_EncounterRollThreshold. */
-extern u16  D_80145FB8;
+/* D_80145FB8 declared in game/state.h. */
 /* The sorted object pointer list and its count. */
 /* D_8014828C */
 extern sptr g_AreaGridActors[];
@@ -27,7 +27,7 @@ extern sptr g_AreaGridActors[];
 
 /* The game-overlay state bytes the cancel paths reset. */
 
-extern u16 D_801492DC;
+FAKE_ALIAS_DECL(u16 D_801492DC);
 
 /* The camera view rotation the refresh compares against. */
 /* The number of words in the cell packet list. */

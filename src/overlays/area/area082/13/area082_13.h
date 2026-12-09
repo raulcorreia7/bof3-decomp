@@ -19,11 +19,11 @@ extern Vec2S8   D_801F5764[];
 /* D_801F576C */
 extern Callback g_AreaAngelTowerSpinStepHandlers[];
 /* The same ring table's byte base: the spark effect reads its rows as s8 pairs. */
-extern s8       D_801F578A[];
+extern s8       D_801F578C[];
 
 u8 Area_StepSparks(void);
 
-extern u8 D_80145EED[3];
+/* D_80145EED declared in game/state.h. */
 
 /* Set while the ramp reaches its end colour. */
 

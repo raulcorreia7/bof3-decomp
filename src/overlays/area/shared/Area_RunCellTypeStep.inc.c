@@ -11,7 +11,7 @@
     scaled      = g_Game.members[0].vars[0] * g_Game.members[0].arg.count;                                          \
     x           = FIX_INT(g_Game.members[0].pos.x.fixed + scaled);                                                  \
     y           = FIX_INT(g_Game.members[0].pos.y.fixed + g_Game.members[0].vars[1] * g_Game.members[0].arg.count); \
-    work        = g_Self;                                                                                           \
+    work        = SELF(Actor);                                                                                      \
     work->vel.x = x;                                                                                                \
     work->vel.y = y;                                                                                                \
     if ((Area_CellGetCode(x, y) & BYTE_MASK) == 0xA1) {                                                             \

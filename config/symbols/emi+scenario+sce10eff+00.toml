@@ -1,5 +1,5 @@
 ["emi/scenario/sce10eff/00"]
-g_SceneOverlayHeader = { addr = 0x801D0C00, source = "the overlay prologue every overlay starts with, as the menu and commu images" }
+g_SceneOverlayHeader = { addr = 0x801D0C00, type = "OverlayHeader", size = 0x4, source = "the overlay prologue every overlay starts with, as the menu and commu images" }
 Scene_UpdateEffect = { addr = 0x801D0C10, type = "func", source = "SCE10EFF.EMI entry, runs the effect handler selected by the work byte" }
 Scene_EffectBegin = { addr = 0x801D0C70, type = "func", source = "Entry 0 of the sce10eff scene effect (D_801D0C04): publishes the work pointer, initialises the record slots with ids 1 and 2 and the batch index, and queues SE 0x203." }
 Scene_EffectEnd = { addr = 0x801D0E64, type = "func", source = "Entry 1 of the sce10eff scene effect (D_801D0C04): resets the work area when the ticker reaches 9." }
@@ -24,8 +24,8 @@ Scene_BandPart2OrbitFade = { addr = 0x801D2064, type = "func", source = "Advance
 Scene_DrawBandLines = { addr = 0x801D218C, type = "func", source = "Draws the fan of gradient lines of the part 2 band around its projected origin." }
 Scene_DrawBandGlow = { addr = 0x801D240C, type = "func", source = "Draws the additive gradient triangle glow around the projected origin of the band." }
 Scene_BandProjectOrigin = { addr = 0x801D2658, type = "func", source = "Projects the band position through RotTransPers into the screen origin used by the draw steps." }
-g_SceneBandEffectStates = { addr = 0x801D2708, source = "State table of the band effect that Scene_UpdateEffectState dispatches through." }
-g_SceneBandPart0Steps = { addr = 0x801D2714, source = "Step table of part 0 of the band effect: place, grow, wait and fade." }
-g_SceneBandPart1Steps = { addr = 0x801D2724, source = "Step table of part 1 of the band effect: place, grow, orbit and orbit fade." }
-g_SceneBandPart2Steps = { addr = 0x801D2734, source = "Step table of part 2 of the band effect: place, grow, orbit and orbit fade." }
-g_SceneBandParent = { addr = 0x801D2744, source = "The parent band effect that each part reads its origin from and notifies when it ends." }
+g_SceneBandEffectStates = { addr = 0x801D2708, type = "Callback", size = 0xC, source = "State table of the band effect that Scene_UpdateEffectState dispatches through." }
+g_SceneBandPart0Steps = { addr = 0x801D2714, type = "Callback", size = 0x10, source = "Step table of part 0 of the band effect: place, grow, wait and fade. Size: the gap to the next row, an upper bound." }
+g_SceneBandPart1Steps = { addr = 0x801D2724, type = "Callback", size = 0x10, source = "Step table of part 1 of the band effect: place, grow, orbit and orbit fade. Size: the gap to the next row, an upper bound." }
+g_SceneBandPart2Steps = { addr = 0x801D2734, type = "Callback", size = 0x10, source = "Step table of part 2 of the band effect: place, grow, orbit and orbit fade. Size: the gap to the next row, an upper bound." }
+g_SceneBandParent = { addr = 0x801D2744, type = "SceneBandEffect*", size = 0x4, source = "The parent band effect that each part reads its origin from and notifies when it ends." }

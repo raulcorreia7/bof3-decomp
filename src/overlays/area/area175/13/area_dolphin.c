@@ -218,9 +218,9 @@ MATCH void Area_RunSubStep(void) {
 MATCH static void func_801F4248(void) {
     Actor* work;
 
-    work          = (*(volatile Actor**)&g_Self);
+    work          = (Actor*)(*(volatile Actor**)&g_Self);
     work->counter = 0x20;
-    work          = g_Self;
+    work          = SELF(Actor);
     work->vars[1] = 1;
 }
 

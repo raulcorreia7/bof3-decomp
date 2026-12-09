@@ -12,6 +12,6 @@ extern u8  g_BossGarrEnemyScript[];
 /* D_800C1B24 */
 extern u16 g_BossGarrEnemyActions[];
 /* FAKE: g_Game.battle_order as a global of its own; the stores match only through a separate symbol. */
-extern u8  g_BattlePartyOrder;
+FAKE_ALIAS_DECL(u8 g_BattlePartyOrder);
 
 #endif

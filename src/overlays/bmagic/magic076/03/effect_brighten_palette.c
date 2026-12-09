@@ -1,7 +1,8 @@
 /* magic076: code that recurs in other battle magic overlays. */
 #include "magic076_03.h"
 
-static u8 s_BMagicReviveSparkCounts[];
+static u8       s_BMagicReviveSparkCounts[];
+static Callback s_BMagicReviveSlotModeHandlers[];
 
 #include "overlays/bmagic/shared/Effect_BrightenPalette.inc.c"
 
@@ -139,7 +140,7 @@ MATCH static void BMagic_RevivePillarDraw(void) {
 
 /* func_801EF8A8 */
 MATCH void BMagic_ReviveSlotUpdate(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 6), mode, g_Self);
+    SYS_DISPATCH_TASK(s_BMagicReviveSlotModeHandlers, mode, g_Self);
 }
 
 /* Shared code, placed here for link order. */
@@ -193,7 +194,10 @@ Callback g_BMagicRevivePillarStepHandlers[4] = {BMagic_RevivePillarPlace, BMagic
                                                 Effect_CountDownAndStep, Effect_TickOnTimerZero};
 
 /* D_801F049C */
-static u8 s_BMagicReviveSparkCounts[8] = {0x10, 0x18, 0x00, 0x00, 0xEC, 0xF8, 0x1E, 0x80};
+static u8 s_BMagicReviveSparkCounts[4] = {0x10, 0x18, 0x00, 0x00};
+
+/* D_801F04A0 */
+static Callback s_BMagicReviveSlotModeHandlers[1] = {Effect_DrawRings};
 
 /* D_801F04A4 */
 BattleEffect g_BMagicReviveEffects[64] = {0};

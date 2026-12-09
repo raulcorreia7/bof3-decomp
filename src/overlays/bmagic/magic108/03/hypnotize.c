@@ -14,7 +14,7 @@ static void BMagic_HypnotizeDrawRays(void);
 
 /* func_801EEC04 */
 MATCH static void BMagic_HypnotizeTask(void) {
-    Callback handlers[2] = {BMagic_HypnotizeStart, func_801EED1C};
+    Callback handlers[2] = {BMagic_HypnotizeStart, Effect_PlayOnIdleTick};
     SYS_DISPATCH_TASK(handlers, mode, g_Self);
 }
 
@@ -140,7 +140,7 @@ MATCH static void BMagic_HypnotizeReverseMatrix(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;
-    long    flags;
+    s32     flags;
 
     PushMatrix();
     switch (SELF(PartyMember)->facing) {
@@ -188,8 +188,8 @@ MATCH static void BMagic_HypnotizeReverseMatrix(void) {
 /* func_801EF2D4 */
 MATCH static void BMagic_HypnotizeDrawRays(void) {
     LINE_F2* prim;
-    long     p;
-    long     flag;
+    s32      p;
+    s32      flag;
     s32      semi;
     s32      tpage;
     s32      i;
@@ -205,7 +205,7 @@ MATCH static void BMagic_HypnotizeDrawRays(void) {
         prim = GFX_CURSOR(LINE_F2);
         SetLineF2(prim);
         SetSemiTrans(prim, semi);
-        RotTransPers(&g_ScratchPadVectors[0], (long*)&prim->x0, &p, &flag);
+        RotTransPers(&g_ScratchPadVectors[0], (s32*)&prim->x0, &p, &flag);
         if (i < SELF(PartyMember)->timer) {
             g_ScratchPadVectors[0].vx = SELF(PartyMember)->timer - i;
         } else {
@@ -213,7 +213,7 @@ MATCH static void BMagic_HypnotizeDrawRays(void) {
         }
         g_ScratchPadVectors[0].vy = FIXED_MUL(rcos(i << 7), g_ScratchPad.cells.words[0]);
         g_ScratchPadVectors[0].vz = FIXED_MUL(rsin(i << 7), g_ScratchPad.cells.words[0]);
-        RotTransPers(&g_ScratchPadVectors[0], (long*)&prim->x1, &p, &flag);
+        RotTransPers(&g_ScratchPadVectors[0], (s32*)&prim->x1, &p, &flag);
         if (SELF(PartyMember)->header.mode == 5) {
             g_ScratchPad.cells.words[1] = 0x60 - (SELF(PartyMember)->timer - 0x60) * 3;
             g_ScratchPad.cells.words[3] = 0x40 - (SELF(PartyMember)->timer - 0x60) * 2;
@@ -231,7 +231,7 @@ MATCH static void BMagic_HypnotizeForwardMatrix(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;
-    long    flags;
+    s32     flags;
     u8      angle;
 
     PushMatrix();
@@ -251,8 +251,8 @@ MATCH static void BMagic_HypnotizeForwardMatrix(void) {
 /* func_801EF6C0 */
 MATCH static void BMagic_HypnotizeDrawQuads(void) {
     POLY_G4* prim;
-    long     p;
-    long     flag;
+    s32      p;
+    s32      flag;
     s32      tpage;
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
@@ -278,7 +278,7 @@ MATCH static void BMagic_HypnotizeDrawQuads(void) {
     setVector(&g_ScratchPadVectors[3], 0, FIXED_MUL(rcos(0xA00), g_ScratchPad.cells.words[0]),
               FIXED_MUL(rsin(0xA00), g_ScratchPad.cells.words[0]));
     RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3],
-                  (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &p, &flag);
+                  (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3, &p, &flag);
     if (SELF(PartyMember)->header.mode == 5) {
         g_ScratchPad.cells.words[1] = 0x60 - (SELF(PartyMember)->timer - 0x60) * 3;
     } else {
@@ -304,7 +304,7 @@ MATCH static void BMagic_HypnotizeDrawQuads(void) {
     setVector(&g_ScratchPadVectors[3], 0, FIXED_MUL(rcos(ANGLE_180), g_ScratchPad.cells.words[0]),
               FIXED_MUL(rsin(ANGLE_180), g_ScratchPad.cells.words[0]));
     RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3],
-                  (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &p, &flag);
+                  (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3, &p, &flag);
     setRGB0(prim, g_ScratchPad.cells.words[1], 1, g_ScratchPad.cells.words[1]);
     setRGB1(prim, g_ScratchPad.cells.words[1], g_ScratchPad.cells.words[1], 1);
     setRGB2(prim, g_ScratchPad.cells.words[1], 1, g_ScratchPad.cells.words[1]);

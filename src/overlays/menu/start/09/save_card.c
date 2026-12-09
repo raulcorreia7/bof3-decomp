@@ -367,7 +367,7 @@ loop:
         goto check;
     }
 read_path:
-    lseek(fd, offset, 0);
+    lseek(fd, offset, SEEK_SET);
     if (read(fd, MEM_PTR(void, offset + file), size) != minus_one) {
         close(fd);
         return 0;
@@ -375,7 +375,7 @@ read_path:
     goto retry;
 
 write_path:
-    lseek(fd, offset, 0);
+    lseek(fd, offset, SEEK_SET);
     if (write(fd, MEM_PTR(void, offset + file), size) != minus_one) {
         close(fd);
         return 0;
@@ -403,7 +403,7 @@ check:
 
 /* Copies matching card-directory entries into the 15-slot table. */
 /* func_801EFCA8 */
-MATCH s32 SAVE_ScanDirectory(char* prefix, u8 length) { /* func_801EFCA8 */
+MATCH s32 SAVE_ScanDirectory(const char* prefix, u8 length) { /* func_801EFCA8 */
     struct DIRENTRY dir;
     char            pattern[128];
     u8              i;

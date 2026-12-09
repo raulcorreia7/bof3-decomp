@@ -5,8 +5,7 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern s16 D_1F800004;
-extern u16 D_1F80000A;
+FAKE_ALIAS_DECL(u16 D_1F80000A);
 
 /* func_801F0168 */
 void Effect_SetActorMatrix_801F0168(void);

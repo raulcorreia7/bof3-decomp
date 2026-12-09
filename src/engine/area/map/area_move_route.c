@@ -150,7 +150,7 @@ MATCH void Area_GetRoutePointOffset(s32* out, u8 selector) {
     SVECTOR rot;
     VECTOR  trans;
     MATRIX  matrix;
-    long    flags;
+    s32     flags;
     u16     world;
 
     PushMatrix();

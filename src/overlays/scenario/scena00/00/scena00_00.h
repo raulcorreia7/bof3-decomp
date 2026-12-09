@@ -12,7 +12,7 @@
 /* g_ScriptVars[2] in Scene_DaunaMineWhelpPart1Run: retail loads every access through its own `lui $r, %hi(D_80146866)`; the array
  * member shares one %hi across the accesses and the function grows by 12 bytes (an absolute address and a local
  * pointer also move bytes). */
-extern u8 D_80146866;
+FAKE_ALIAS_DECL(u8 D_80146866);
 
 #define g_AreaLoads               ((void**)g_AreaLoads)
 
@@ -68,12 +68,12 @@ typedef struct SceneEffect {
 ASSERT_OFFSET(SceneEffect, step, 0x01);
 ASSERT_OFFSET(SceneEffect, channel_18, 0x18);
 ASSERT_OFFSET(SceneEffect, pos, 0x34);
-ASSERT_SIZE(SceneEffect, 0x70);
+ASSERT_PSX_SIZE(SceneEffect, 0x70);
 DECOMP_STATIC_ASSERT(SceneEffect_pos_z, DECOMP_OFFSETOF(SceneEffect, pos.z) == 0x3C);
-ASSERT_OFFSET(SceneEffect, unk_54, 0x54);
-ASSERT_OFFSET(SceneEffect, color, 0x5D);
-ASSERT_OFFSET(SceneEffect, projected, 0x60);
-ASSERT_OFFSET(SceneEffect, angle, 0x64);
+ASSERT_PSX_OFFSET(SceneEffect, unk_54, 0x54);
+ASSERT_PSX_OFFSET(SceneEffect, color, 0x5D);
+ASSERT_PSX_OFFSET(SceneEffect, projected, 0x60);
+ASSERT_PSX_OFFSET(SceneEffect, angle, 0x64);
 DECOMP_STATIC_ASSERT(SceneEffect_script_parity, DECOMP_OFFSETOF(SceneEffect, script) == DECOMP_OFFSETOF(Actor, script));
 DECOMP_STATIC_ASSERT(SceneEffect_unk_54_parity,
                      DECOMP_OFFSETOF(SceneEffect, unk_54) == DECOMP_OFFSETOF(Actor, range_54));
@@ -120,14 +120,13 @@ ASSERT_SIZE(SceneSampleEffect, 0x10E0);
 
 /* One row of the per-slot effect arrays. */
 
-extern s16* volatile D_1F800010;
+/* D_1F800010 lives in ScratchPad.area_load_record. */
 /* D_801448FC */
 /* D_801448FF */
 /* D_80144900 */
 /* D_80144904 */
-extern u8                D_80145518[][4];
-extern s32               D_801468A4;
-extern u32               D_80147B28;
+#define GENE_COMBO_ROWS ((u8(*)[4])D_80145518)
+/* D_801468A4 and D_80147B28 declared in sys/actor.h. */
 /* D_801F6C04 */
 extern const RGBU8       g_SceneFuseLineColor;
 /* D_801FC99C */

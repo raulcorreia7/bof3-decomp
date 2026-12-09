@@ -39,8 +39,8 @@ MATCH static void func_801F2D44(void) {
     SVECTOR   rotation;
     MATRIX    matrix;
     POLY_GT4* quad;
-    long      depth;
-    long      flag;
+    s32       depth;
+    s32       flag;
     s32       i;
     s32       angle;
     s32       shade;
@@ -98,7 +98,7 @@ MATCH static void func_801F2D44(void) {
         g_ScratchPadVectors[0].vz = g_ScratchPadVectors[1].vz = -144;
         g_ScratchPadVectors[2].vz = g_ScratchPadVectors[3].vz = 0;
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                      &g_ScratchPadVectors[3], (long*)&quad->x0, (long*)&quad->x1, (long*)&quad->x2, (long*)&quad->x3,
+                      &g_ScratchPadVectors[3], (s32*)&quad->x0, (s32*)&quad->x1, (s32*)&quad->x2, (s32*)&quad->x3,
                       &depth, &flag);
         GFX_AddPrim(GFX_LAYER_BATTLE_SCENE, sizeof(POLY_GT4));
     }

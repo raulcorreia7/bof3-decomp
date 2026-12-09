@@ -444,7 +444,7 @@ MATCH void SAVE_RunLoadRestore(void) {
             s8* dest;
 
             src  = (u8*)&g_SaveData;
-            dest = &g_ScenarioState;
+            dest = &g_ScenarioState.scenario_id;
             memcpy(dest, src, 0x10);
             g_SceneFlags = (u32*)g_SaveData.scene_flag_rows[*dest];
         }

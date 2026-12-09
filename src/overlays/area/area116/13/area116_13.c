@@ -3,7 +3,7 @@
 
 /* area116's code in link order: one translation unit for the whole .text run. */
 
-MATCH s32 func_801F2C04(void) {
+MATCH void func_801F2C04(void) {
     s32  message;
     u32* zenny;
 
@@ -86,7 +86,7 @@ u8 g_AreaSetupStream[76] = {16, 2,  101, 0,  3,  3,   1, 74,  0,  10, 6,   0,   
                             0,  69, 0,   11, 3,  2,   1, 64,  0,  20, 16,  1,   35, 0,  3, 3,   0,  66,  1,
                             4,  6,  0,   0,  72, 192, 0, 240, 12, 64, 224, 184, 0,  71, 0, 52,  0,  254, 255};
 
-u8* g_AreaScripts[1] = {g_AreaScripts};
+void* g_AreaScripts[1] = {g_AreaScripts};
 
 u8 g_AreaScript14_0[4] = {195, 0, 1, 2};
 
@@ -149,4 +149,5 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaAreaScripts,
                        NULL};
 
-u8 D_801F34E8[8] = {228, 46, 31, 128, 48, 47, 31, 128};
+/* D_801F34E8 */
+Callback g_AreaModeHandlers[2] = {Area_ActorSnapToGround, Area_DrawActorLightPillar};

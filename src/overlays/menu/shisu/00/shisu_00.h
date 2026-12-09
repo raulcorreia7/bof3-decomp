@@ -14,6 +14,10 @@ extern char          g_MenuStatFormat[];
 /* The value formats Menu_DrawCharacterWindow prints. */
 extern char          g_MenuCurrentValueFormat[];
 extern char          g_MenuMaxValueFormat[];
+/* D_801D0C18 */
+extern char          g_MenuExperienceFormat[];
+/* D_801D0C1C */
+extern char          g_MenuExperienceBlank[];
 extern SpriteRunPart g_MenuCharacterFrameSprites[47];
 extern u8            D_801D9B3C[];
 extern u8            D_801D9B44[];
@@ -46,31 +50,31 @@ extern u8            g_SaveCardPortLabelSecond[];
 
 /* The overlay's step and sub-step handler pools; the tables are views into one callback run, selected by the shared menu step byte. */
 /* D_801D96DC */
-extern Callback           g_ShisuStepHandlers[SHISU_STEP_COUNT];
+extern Callback      g_ShisuStepHandlers[SHISU_STEP_COUNT];
 /* D_801D96F0 */
-extern Callback           g_ShisuStep1SubStepHandlers[SHISU_STEP1_COUNT];
+extern Callback      g_ShisuStep1SubStepHandlers[SHISU_STEP1_COUNT];
 /* D_801D96F8 */
-extern Callback           g_ShisuStep3SubStepHandlers[SHISU_STEP3_COUNT];
+extern Callback      g_ShisuStep3SubStepHandlers[SHISU_STEP3_COUNT];
 /* D_801D9700 */
-extern Callback           g_ShisuStep2SubStepHandlers[SHISU_STEP2_COUNT];
+extern Callback      g_ShisuStep2SubStepHandlers[SHISU_STEP2_COUNT];
 /* D_801D970C */
-extern Callback           g_ShisuStep2Sub2StepHandlers[SHISU_STEP2_SUB2_COUNT];
+extern Callback      g_ShisuStep2Sub2StepHandlers[SHISU_STEP2_SUB2_COUNT];
 /* D_801D9720 */
-extern Callback           g_ShisuBaseModeHandlers[];
+extern Callback      g_ShisuBaseModeHandlers[];
 /* D_801D9734 */
-extern Callback           g_ShisuToppingModeHandlers[];
-extern Callback           g_ShisuTaskStepHandlers[SHISU_TASK_COUNT];
+extern Callback      g_ShisuToppingModeHandlers[];
+extern Callback      g_ShisuTaskStepHandlers[SHISU_TASK_COUNT];
 /* D_801D975C */
-extern Callback           g_ShisuTask1StepHandlers[SHISU_TASK1_STATE_COUNT];
+extern Callback      g_ShisuTask1StepHandlers[SHISU_TASK1_STATE_COUNT];
 /* D_801D9768 */
-extern Callback           g_ShisuTask2StepHandlers[SHISU_TASK2_STATE_COUNT];
+extern Callback      g_ShisuTask2StepHandlers[SHISU_TASK2_STATE_COUNT];
 /* D_801D9774 */
-extern Callback           g_ShisuTask3StepHandlers[SHISU_TASK3_STATE_COUNT];
-extern SpriteRunPart      g_MenuCaptionRight[4];
-extern SpriteRunPart      g_MenuClockCaption[6];
-extern SpriteRunPart      g_MenuCommandFrame[8];
-extern SpriteRunPart      g_MenuCommandFrameSelected[8];
-extern u8                 D_80148654;
+extern Callback      g_ShisuTask3StepHandlers[SHISU_TASK3_STATE_COUNT];
+extern SpriteRunPart g_MenuCaptionRight[4];
+extern SpriteRunPart g_MenuClockCaption[6];
+extern SpriteRunPart g_MenuCommandFrame[8];
+extern SpriteRunPart g_MenuCommandFrameSelected[8];
+FAKE_ALIAS_DECL(u8 D_80148654);
 extern u8*                g_ItemCategoryIds[];
 extern u8*                g_ItemCategoryCounts[];
 /* D_801D9780 */
@@ -146,11 +150,11 @@ typedef struct ShisuIngredients {
 ASSERT_OFFSET(ShisuIngredients, used, 0x04);
 ASSERT_SIZE(ShisuIngredients, 12);
 
-extern s8 D_80144E5E;
+FAKE_ALIAS_DECL(s8 D_80144E5E);
 
-extern u8               D_80144FF9;
-extern s16              D_80148364;
-extern u8               D_8014839C;
+FAKE_ALIAS_DECL(u8 D_80144FF9);
+FAKE_ALIAS_DECL(s16 D_80148364);
+FAKE_ALIAS_DECL(u8 D_8014839C);
 /* Shisu_CountIngredients */
 extern void             func_801D2308(void* record);
 /* D_801DA028 */

@@ -1322,7 +1322,7 @@ MATCH static void Battle_RebuildFormAffinities(u8 value) {
 
     percent = D_800B4E78[D_800B6F58][0] + Battle_GetAffinityBonus(D_800B6F60[5]);
     if (percent > 0) {
-        g_BattleStatDisplayTemplate.max_hp = func_801DE0F8(character->base.max_hp, percent * 10);
+        g_BattleStatDisplayTemplate.max_hp = Battle_ScaleByPercent(character->base.max_hp, percent * 10);
     } else {
         g_BattleStatDisplayTemplate.max_hp = 1;
     }
@@ -1631,7 +1631,7 @@ MATCH static void Battle_ApplyFormStats(u8 slot) {
     character = &g_SaveData.characters[g_Game.members[g_Battle.active_battler].character_index];
 
     g_BattleStatDisplayTemplate.max_hp =
-        func_801DE0F8(character->base.max_hp, g_DragonFormStats[slot].multipliers[0] * 10);
+        Battle_ScaleByPercent(character->base.max_hp, g_DragonFormStats[slot].multipliers[0] * 10);
     max_hp = g_BattleStatDisplayTemplate.max_hp - ((g_BattleStatDisplayTemplate.max_hp * character->fatigue + 5) / 10);
     battler->base.max_hp  = max_hp;
     battler->stats.max_hp = max_hp;

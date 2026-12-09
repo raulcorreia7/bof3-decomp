@@ -1,5 +1,5 @@
 ["emi/world01/area047/13"]
-g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
+g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_RunMode = { addr = 0x801F2C04, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_RingEffectStart = { addr = 0x801F2C48, type = "func", source = "sets the 60-frame wait and advances the mode" }
 Area_RingEffectWait = { addr = 0x801F2C6C, type = "func", source = "counts down, then clears the rings and sets the glow time" }
@@ -12,4 +12,4 @@ Area_ClearEffectRows = { addr = 0x801F3298, type = "func", source = "clears the 
 Area_AllocRing = { addr = 0x801F32C4, type = "func", source = "first ring whose flag byte is zero is marked used" }
 Area_RingEffectStep = { addr = 0x801F330C, type = "func", source = "steps the ring table" }
 Area_PlaceAtStart = { addr = 0x801F38F4, type = "func", source = "puts the actor and the scroll at the start cell" }
-g_AreaModeHandlers = { addr = 0x801F39C8, source = "routine table dispatched by Area_RunMode (Mode byte)" }
+g_AreaModeHandlers = { addr = 0x801F39C8, type = "Callback", size = 0x10, source = "routine table dispatched by Area_RunMode (Mode byte)" }

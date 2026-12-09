@@ -23,7 +23,7 @@
         for (i = 0; i < EFFECT_SPARKLE_COUNTS[g_BattleEffectBattler->pick.variant]; i++) {     \
             slot = BMagic_AllocEffect();                                                       \
             if (slot != 0xFF) {                                                                \
-                BMAGIC_EFFECT_SLOTS[slot].battler     = g_Self;                                \
+                BMAGIC_EFFECT_SLOTS[slot].battler     = SELF(PartyMember);                     \
                 BMAGIC_EFFECT_SLOTS[slot].header.mode = 0;                                     \
                 BMAGIC_EFFECT_SLOTS[slot].header.step = 0;                                     \
                 BMAGIC_EFFECT_SLOTS[slot].unk_03      = rand() & 3;                            \

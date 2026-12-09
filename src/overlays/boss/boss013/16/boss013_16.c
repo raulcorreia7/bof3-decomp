@@ -225,7 +225,7 @@ MATCH static void Boss_UpdateNinaTurn(void) {
 MATCH static void Boss_RevealNinaSprite(void) {
     u8* flags;
 
-    func_801D9484();
+    Battle_OpenPanel();
     SYS_CopyString(*g_TextVariables, g_SaveData.characters[D_80181B11].name, 8);
     func_801DE560(2, 0, 0, 45, UI_MessageGetText(0x25U));
     g_BossNinaEscapeTurns = 0;
@@ -300,12 +300,12 @@ MATCH static u8 Boss_RunRescueEvent(u32 mode) {
             if ((*flags & 0x40) || g_BossNinaEscapeTurns) {
                 break;
             }
-            func_801D9484();
+            Battle_OpenPanel();
             SYS_CopyString(*g_TextVariables, g_SaveData.characters[D_80181B11].name, 8);
             func_801DE560(2, 0, 0, 0x2D, UI_MessageGetText(0x25U));
             g_BossNinaEscapeTurns = 0;
-            SELF_SET(&D_801EB860);
-            g_BattleCurrentEnemy = (EnemyBattler*)&D_801EB860;
+            SELF_SET(&g_BattleEnemyBattlers[2]);
+            g_BattleCurrentEnemy = &g_BattleEnemyBattlers[2];
             Party_MemberLoadSprite(1, 1);
             g_BattleCurrentEnemy->script  = g_BossNinaRevealedScripts;
             SELF(PartyMember)->draw_layer = 4;
@@ -328,7 +328,7 @@ MATCH static void Boss_ChooseRescueEnding(void) {
         Battle_EndVictory();
     } else {
         if (g_Battle.boss_flags & 0x40) {
-            g_Self = &D_801EB860;
+            SELF_SET(&g_BattleEnemyBattlers[2]);
             Area_SceneSelectRecord(0xF9);
             SELF(PartyMember)->active_flags &= 0xFE;
             SELF(PartyMember)->mirror = 1;

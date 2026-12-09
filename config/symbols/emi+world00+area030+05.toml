@@ -1,5 +1,5 @@
 ["emi/world00/area030/05"]
-g_FishingShopHeader = { addr = 0x800F5000, source = "Manillo fishing shop overlay header: module id and quantity format string." }
+g_FishingShopHeader = { addr = 0x800F5000, type = "FishingShopOverlayHeader", size = 0xC, source = "Manillo fishing shop overlay header: module id and quantity format string." }
 Fishing_ShopUpdate = { addr = 0x800F500C, type = "func", source = "Runs the shop's current state." }
 Fishing_ShopOpen = { addr = 0x800F5048, type = "func", source = "Runs the shop's open steps and draws the window." }
 Fishing_ShopInit = { addr = 0x800F50B4, type = "func", source = "Resets the trade cursor and counts the stock." }
@@ -23,15 +23,15 @@ Fishing_ShopDrawQuantity = { addr = 0x800F6C5C, type = "func", source = "Draws t
 Fishing_ShopDrawQuantityWindow = { addr = 0x800F6EE0, type = "func", source = "Draws the quantity prompt window." }
 Fishing_ShopDrawItemIcon = { addr = 0x800F7094, type = "func", source = "Draws a trade item's icon." }
 Fishing_ShopTakeTradeItems = { addr = 0x800F7100, type = "func", source = "Takes the traded quantities from the party." }
-s_ShopStepHandlers = { addr = 0x800F71F0, source = "The shop's state handlers." }
-s_ShopItemIcons = { addr = 0x800F722C, source = "Sprite id per trade item icon." }
-s_ShopItemCount = { addr = 0x800F7240, source = "Number of stock rows the shop shows." }
-s_ShopDeclined = { addr = 0x800F7248, source = "The confirm prompt's answer: 0 yes, 1 no." }
-s_ShopMode = { addr = 0x800F724C, source = "Index of the shop state." }
-g_FishingShopStep = { addr = 0x800F724D, source = "Sub-step index within the current fishing shop mode." }
+s_ShopStepHandlers = { addr = 0x800F71F0, type = "Callback", size = 0x2C, source = "The shop's state handlers." }
+s_ShopItemIcons = { addr = 0x800F722C, type = "u8", size = 0x10, source = "Sprite id per trade item icon." }
+s_ShopItemCount = { addr = 0x800F7240, type = "u8", size = 0x1, source = "Number of stock rows the shop shows." }
+s_ShopDeclined = { addr = 0x800F7248, type = "u8", size = 0x1, source = "The confirm prompt's answer: 0 yes, 1 no." }
+s_ShopMode = { addr = 0x800F724C, type = "u8", size = 0x1, source = "Index of the shop state." }
+g_FishingShopStep = { addr = 0x800F724D, type = "u8", size = 0x1, source = "Sub-step index within the current fishing shop mode." }
 Fishing_DrawWindowFill = { addr = 0x801D799C, type = "func", source = "Fills a fishing window with its interior texture." }
 Fishing_DrawWindowFrame = { addr = 0x801D9534, type = "func", source = "Draws a fishing window frame and its inset shadow." }
 Fishing_SetDrawMode = { addr = 0x801E0C80, type = "func", source = "Sets the draw mode of one fishing graphic." }
 Fishing_DrawSprite = { addr = 0x801E0DCC, type = "func", source = "Draws a fishing panel sprite at the given position." }
-g_FishingTrades = { addr = 0x801E2F7C, source = "The fishing shop trades of every pond, eight bytes each: the item given as id and category, then the fish asked for and their counts; they start inside g_FishingSpawnCounts and run on into the table at 0x801E3044." }
-g_FishingShopStock = { addr = 0x801E3134, source = "The trade ids each pond offers: ten per g_GameEntryFacing, GAME_NONE after the last; the area image owns them." }
+g_FishingTrades = { addr = 0x801E2F7C, type = "FishingTrade", size = 0x1B8, source = "The 55 fishing shop trades of every pond, eight bytes each: the item given as id and category, then the fish asked for and their counts; the area image 04 owns them." }
+g_FishingShopStock = { addr = 0x801E3134, type = "u8", source = "The trade ids each pond offers: ten per g_GameEntryFacing, GAME_NONE after the last; the area image owns them." }

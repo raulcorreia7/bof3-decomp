@@ -68,7 +68,7 @@ typedef union PanelQuadPrim {
     } halves;
 } PanelQuadPrim;
 
-ASSERT_SIZE(PanelQuadPrim, 0x28);
+ASSERT_PSX_SIZE(PanelQuadPrim, 0x28);
 
 /* A screen rectangle: the corner and the size, with PsyQ RECT and signed/unsigned views. */
 typedef union RectU16 {

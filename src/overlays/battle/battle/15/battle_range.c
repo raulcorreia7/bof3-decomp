@@ -98,13 +98,14 @@ MATCH static void Battle_DrawScreenGradient(void) {
     prim = GFX_CURSOR(POLY_G4);
     SetPolyG4(prim);
     if (g_BattleEffectBattler->facing & 0x1) {
-        setXY4(prim, 0, 0, 319, 0, 0, 239, 319, 239);
+        setXY4(prim, DECOMP_WS_FULLSCREEN_X(), 0, DECOMP_WS_FULLSCREEN_RIGHT() - 1, 0, DECOMP_WS_FULLSCREEN_X(), 239,
+               DECOMP_WS_FULLSCREEN_RIGHT() - 1, 239);
     } else {
-        prim->x2 = 319;
+        prim->x2 = DECOMP_WS_FULLSCREEN_RIGHT() - 1;
         prim->y1 = 0;
-        setXY0(prim, 319, 0);
-        prim->x3 = 0;
-        prim->x1 = 0;
+        setXY0(prim, DECOMP_WS_FULLSCREEN_RIGHT() - 1, 0);
+        prim->x3 = DECOMP_WS_FULLSCREEN_X();
+        prim->x1 = DECOMP_WS_FULLSCREEN_X();
         prim->y3 = 239;
         prim->y2 = 239;
     }
@@ -333,7 +334,7 @@ MATCH u32 func_800AF720(u32 start, u32 end, u32 value) {
 /* func_800AF764 */
 MATCH void Battle_ProjectRange(void) {
     SVECTOR      vec;
-    long         flags[2];
+    s32          flags[2];
     TILE_1*      prim;
     BattleRange* work;
     BattleRange* store;
@@ -344,7 +345,7 @@ MATCH void Battle_ProjectRange(void) {
     vec.vy = (work->range_y >> 9) - AREA_CELL_ORIGIN;
     vec.vz = -((s16)work->z_span / 2);
     SetTile1(prim);
-    RotTransPers(&vec, (long*)&prim->x0, &flags[0], &flags[1]);
+    RotTransPers(&vec, (s32*)&prim->x0, &flags[0], &flags[1]);
     store           = SELF(BattleRange);
     store->screen_x = prim->x0;
     store->screen_y = prim->y0;

@@ -112,8 +112,8 @@ MATCH void Area_PlantDoorClose(void) {
 /* func_801F3070 */
 MATCH static void Area_DrawEntryCellQuads(s32 sample_ground) {
     POLY_FT4* prim;
-    long      depth;
-    long      flag;
+    s32       depth;
+    s32       flag;
     void*     xy0;
     void*     xy1;
     void*     xy2;

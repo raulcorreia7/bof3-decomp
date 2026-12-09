@@ -31,7 +31,7 @@ MATCH static void BMagic_ShadowBreathUpdate(void) {
         if (g_BMagicShadowBreathMotes[(u8)i].header.flags & BMAGIC_EFFECT_IN_USE) {
             saved_battler            = g_BattleEffectBattler;
             mote_battler             = g_BMagicShadowBreathMotes[(u8)i].battler;
-            g_BMagicShadowBreathMote = &g_BMagicShadowBreathMotes[(u8)i];
+            g_BMagicShadowBreathMote = (PartyMember*)&g_BMagicShadowBreathMotes[(u8)i];
             g_BattleEffectBattler    = mote_battler;
             BMagic_ShadowBreathMoteDispatch();
             g_BattleEffectBattler = saved_battler;
@@ -118,8 +118,8 @@ MATCH static void BMagic_ShadowBreathGlowGrow(void) {
 /* func_801EF1C8 */
 MATCH static void BMagic_ShadowBreathDrawShadow(void) {
     POLY_G3* prim;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     s32      i;
     s32      tpage;
 
@@ -137,8 +137,8 @@ MATCH static void BMagic_ShadowBreathDrawShadow(void) {
         SetPolyG3(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
         GFX_STEP_TRIANGLE_FAN(i << 8, GLOW_RING_INNER);
-        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
-                      (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (s32*)&prim->x0,
+                      (s32*)&prim->x1, (s32*)&prim->x2, &depth, &flag);
         setRGB0(prim, GLOW_RING_RED, GLOW_RING_GREEN, GLOW_RING_BLUE);
         setRGB1(prim, 1, 1, 1);
         setRGB2(prim, 1, 1, 1);
@@ -150,8 +150,8 @@ MATCH static void BMagic_ShadowBreathDrawShadow(void) {
 /* func_801EF438 */
 MATCH static void BMagic_DrawGlowRingOuter(void) {
     POLY_G4* prim;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     s32      i;
 
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_BEHIND_BATTLERS, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256));
@@ -177,7 +177,7 @@ MATCH static void BMagic_DrawGlowRingOuter(void) {
         g_ScratchPadVectors[3].vx = FIXED_MUL(rsin(i << 8), GLOW_RING_INNER);
         g_ScratchPadVectors[3].vy = FIXED_MUL(rcos(i << 8), GLOW_RING_INNER);
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                      &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
                       &depth, &flag);
         setRGB0(prim, 1, 1, 1);
         setRGB1(prim, 1, 1, 1);
@@ -191,8 +191,8 @@ MATCH static void BMagic_DrawGlowRingOuter(void) {
 /* func_801EF7A4 */
 MATCH static void BMagic_DrawGlowRingInner(void) {
     POLY_G4* prim;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     s32      i;
 
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_BEHIND_BATTLERS, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256));
@@ -218,7 +218,7 @@ MATCH static void BMagic_DrawGlowRingInner(void) {
         g_ScratchPadVectors[3].vx = FIXED_MUL(rsin(i << 8), GLOW_RING_INNER);
         g_ScratchPadVectors[3].vy = FIXED_MUL(rcos(i << 8), GLOW_RING_INNER);
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                      &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
                       &depth, &flag);
         setRGB0(prim, GLOW_RING_RED, GLOW_RING_GREEN, GLOW_RING_BLUE);
         setRGB1(prim, GLOW_RING_RED, GLOW_RING_GREEN, GLOW_RING_BLUE);
@@ -611,7 +611,7 @@ MATCH static void BMagic_ShadowBreathMoteProject(void) {
     vec[1] = (work->vars[2] >> 9) - AREA_CELL_ORIGIN;
     vec[2] = -((s16)(*(u16*)((u8*)work + 0x1A)) / 2);
     SetTile1(prim);
-    RotTransPers((SVECTOR*)vec, (long*)&prim->x0, (long*)vec, (long*)&vec[2]);
+    RotTransPers((SVECTOR*)vec, (s32*)&prim->x0, (s32*)vec, (s32*)&vec[2]);
     ((s16*)&g_BMagicShadowBreathMote->vars[0])[0] = prim->x0;
     ((s16*)&g_BMagicShadowBreathMote->vars[0])[1] = prim->y0;
 }

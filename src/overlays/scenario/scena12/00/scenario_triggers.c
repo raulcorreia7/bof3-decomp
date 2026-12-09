@@ -311,7 +311,7 @@ MATCH void Scene_RunShipCabins(void) {
                 break;
             }
             g_AreaDrawFlags = 0;
-            if (D_8014865F != 1) {
+            if ((s8)D_8014865F != 1) {
                 break;
             }
             g_ScenarioState.sub_step = 0x15;

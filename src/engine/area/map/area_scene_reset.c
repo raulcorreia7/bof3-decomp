@@ -29,9 +29,9 @@ MATCH void func_80167910(void) {
     MATRIX    mtx;
     SVECTOR   pos;
     DVECTOR   sxy;
-    long      p;
-    long      flag;
-    long      sxy2;
+    s32       p;
+    s32       flag;
+    s32       sxy2;
     POLY_FT4* poly;
     POLY_G3*  prim;
     s16       sy;
@@ -40,13 +40,14 @@ MATCH void func_80167910(void) {
     s32       i;
     s32       mode;
 
-    SELF_SET(D_8014626C);
-    if (D_8014626C[0] & 0x40) {
+    SELF_SET(&g_Game.indicator);
+    if (g_Game.indicator.header.flags & 0x40) {
         return;
     }
-    setVector(&pos, (s16)((g_Game.base_x.fixed >> 9) - AREA_CELL_ORIGIN),
-              (s16)((g_Game.base_y.fixed >> 9) - AREA_CELL_ORIGIN), (s16)(-(D_801462AA + 0x80) / 2));
-    SELF(Actor)->screen_depth = RotTransPers(&pos, (long*)&sxy, &p, &flag);
+    setVector(&pos, (s16)((g_Game.indicator.pos.x.fixed >> 9) - AREA_CELL_ORIGIN),
+              (s16)((g_Game.indicator.pos.y.fixed >> 9) - AREA_CELL_ORIGIN),
+              (s16)(-(COORD_INT(g_Game.indicator.pos.z) + 0x80) / 2));
+    SELF(Actor)->screen_depth = RotTransPers(&pos, (s32*)&sxy, &p, &flag);
     SELF(Actor)->screen_x     = sxy.vx;
     SELF(Actor)->screen_y     = sxy.vy;
     poly                      = GFX_CURSOR(POLY_FT4);
@@ -112,8 +113,8 @@ MATCH void func_80167910(void) {
         prim                      = GFX_CURSOR(POLY_G3);
         setPolyG3(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
-        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
-                      (long*)&prim->x1, (long*)&prim->x2, &p, &sxy2);
+        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (s32*)&prim->x0,
+                      (s32*)&prim->x1, (s32*)&prim->x2, &p, &sxy2);
         PSX_SET_NEUTRAL_RGB(prim);
         setRGB1(prim, 0, 0, 0);
         setRGB2(prim, 0, 0, 0);

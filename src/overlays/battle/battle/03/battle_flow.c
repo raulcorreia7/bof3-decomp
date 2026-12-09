@@ -108,7 +108,7 @@ MATCH static void Battle_Reset(void) {
     g_Battle.selection_latch      = 0;
     g_Battle.dragon_form          = 0;
     g_AreaCameraHeightDelta       = 0;
-    func_800ABBA4();
+    Battle_InitEncounter();
     Battle_ClearEffectSlots();
     Battle_SpawnActorEffects();
     for (slot = 0; slot < PARTY_SLOT_COUNT; slot++) {

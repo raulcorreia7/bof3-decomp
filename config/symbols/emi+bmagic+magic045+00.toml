@@ -1,14 +1,14 @@
 ["emi/bmagic/magic045/00"]
-Battle_MarkDamaged = { addr = 0x800A9820, alias = true, source = "Marks the selected battlers as damaged." }
+Battle_MarkDamaged = { addr = 0x800A9820, type = "func", alias = true, source = "Marks the selected battlers as damaged." }
 Battle_StepRangeToward = { addr = 0x800AF3A0, type = "func", source = "Moves the battle range one step toward a point: the range's x and y axes and its vertical span each move by the step along the unit direction to the point. battle/15 owns the body." }
-Battle_IsInRange = { addr = 0x800AF66C, alias = true }
+Battle_IsInRange = { addr = 0x800AF66C, type = "func", alias = true }
 Effect_RotatePosition = { addr = 0x801DD350, type = "func", source = "Integrates the effect velocity pairs the effect steps read; battle/03 owns the body." }
-Battle_AllocEffect = { addr = 0x801E590C, alias = true, source = "Claims a free battle effect slot." }
+Battle_AllocEffect = { addr = 0x801E590C, type = "func", alias = true, source = "Claims a free battle effect slot." }
 Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer, state and flag byte of the shared BattleEffect work record; every effect countdown calls it first. battle/03 owns the body." }
-g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
-g_BattleEnemyBattlers = { addr = 0x801EB630, alias = true, source = "The enemy battlers of the battle, indexed by slot minus BATTLE_PARTY_CHARACTERS_COUNT." }
-g_BattleEffects = { addr = 0x801EC330, alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
-g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
+g_BattleEffectBattler = { addr = 0x801EB4E0, type = "PartyMember*", size = 0x4, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
+g_BattleEnemyBattlers = { addr = 0x801EB630, type = "EnemyBattler", alias = true, source = "The enemy battlers of the battle, indexed by slot minus BATTLE_PARTY_CHARACTERS_COUNT." }
+g_BattleEffects = { addr = 0x801EC330, type = "BattleEffect", alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
+g_BMagicModule = { addr = 0x801EEC00, size = 0x4, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
 BMagic_BoneDartTask = { addr = 0x801EEC04, type = "func", source = "BoneDart effect routine: task. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_BoneDartStart = { addr = 0x801EEC5C, type = "func", source = "BoneDart effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_StartOnZeroTick = { addr = 0x801EEE58, type = "func", source = "When the effect ticker (byte 0x0B) is zero raises BATTLE_STATE_EFFECT_PLAYING and clears the effect in magic045 (Bone Dart)." }
@@ -23,6 +23,6 @@ BMagic_BoneDartShadowStart = { addr = 0x801EF4A4, type = "func", source = "BoneD
 BMagic_BoneDartShadowFollow = { addr = 0x801EF608, type = "func", source = "BoneDart effect routine: shadow follow. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_BoneDartShadowFade = { addr = 0x801EF724, type = "func", source = "BoneDart effect routine: shadow fade. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_TickDownAndClear_801EF8A4 = { addr = 0x801EF8A4, type = "func", source = "Lowers the active battler's ticker (byte 0x0B) and clears the effect in magic045 (Bone Dart)." }
-g_BMagicEffectModeHandlers = { addr = 0x801EF8D8, source = "Handlers of magic045 (Bone Dart), run by header.mode (byte 0x01)." }
-s_BMagicBoneDartShaftHandlers = { addr = 0x801EF8DC, source = "table BMagic_BoneDartShaftUpdate dispatches by its mode, step or sub-step index" }
-s_BMagicBoneDartShadowHandlers = { addr = 0x801EF8EC, source = "table BMagic_BoneDartShadowUpdate dispatches by its mode, step or sub-step index" }
+g_BMagicEffectModeHandlers = { addr = 0x801EF8D8, type = "Callback", size = 0x4, source = "Handlers of magic045 (Bone Dart), run by header.mode (byte 0x01)." }
+s_BMagicBoneDartShaftHandlers = { addr = 0x801EF8DC, type = "Callback", size = 0x10, source = "table BMagic_BoneDartShaftUpdate dispatches by its mode, step or sub-step index" }
+s_BMagicBoneDartShadowHandlers = { addr = 0x801EF8EC, type = "Callback", size = 0x14, source = "table BMagic_BoneDartShadowUpdate dispatches by its mode, step or sub-step index" }

@@ -2,7 +2,7 @@
 const char g_LogoExePath[0x14] = "\\LOGO\\LOGO.EXE;1\0\0\0\0";
 
 /* Exception monitor labels and diagnostics. */
-const char D_80149814[0x184] =
+const char D_80149814[0x17C] =
     /* 0x000 */ "EXCEPTION\0\0\0"
                 /* 0x00C */ "CAUS\0\0\0\0"
                 /* 0x014 */ "SR\0\0"
@@ -51,5 +51,7 @@ const char D_80149814[0x184] =
                 /* 0x13C */ "ADDRESS ERROR ON STORE\0\0"
                 /* 0x154 */ "ADDRESS ERROR ON LOAD\0\0\0"
                 /* 0x16C */ "\0\0\0\0"
-                /* 0x170 */ "INTERRRUPT\0\0"
-                /* 0x17C */ "%08X\0\0\0";
+                /* 0x170 */ "INTERRRUPT\0";
+
+/* D_80149990 */
+const char g_ExceptionHexFormat[8] = "%08X\0\0\0";

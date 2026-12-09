@@ -122,12 +122,12 @@ typedef struct Thread {
 } Thread;
 
 ASSERT_OFFSET(Thread, state, 0x00);
-ASSERT_OFFSET(Thread, entry, 0x04);
-ASSERT_OFFSET(Thread, work, 0x0C);
-ASSERT_OFFSET(Thread, stack, 0x10);
-ASSERT_OFFSET(Thread, gp, 0x44);
-ASSERT_OFFSET(Thread, tail, 0x48);
-ASSERT_SIZE(Thread, SYS_THREAD_SIZE);
+ASSERT_PSX_OFFSET(Thread, entry, 0x04);
+ASSERT_PSX_OFFSET(Thread, work, 0x0C);
+ASSERT_PSX_OFFSET(Thread, stack, 0x10);
+ASSERT_PSX_OFFSET(Thread, gp, 0x44);
+ASSERT_PSX_OFFSET(Thread, tail, 0x48);
+ASSERT_PSX_SIZE(Thread, SYS_THREAD_SIZE);
 
 /* D_80143B40 */
 extern Thread g_SysThreads[]; /* four threads, 0x80 bytes each */

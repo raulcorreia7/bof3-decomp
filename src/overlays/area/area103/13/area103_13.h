@@ -7,7 +7,7 @@
 #include "overlays/area/worlds/world02.h"
 
 /* The projected cell, read unsigned: the primitives take it as a screen pixel. */
-extern u16 D_1F800034_U16[2];
+/* D_1F800034 viewed unsigned via SPAD_SCREEN_U16 in sys/scratchpad.h. */
 
 /* One light-pillar quad: the four corner depth scales, the texture-page bit and the two phase
  * tiles. */

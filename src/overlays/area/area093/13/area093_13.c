@@ -20,9 +20,10 @@ u8       g_AreaSetupChain0[32] = {0xF1, 0x0B, 0x07, 0xF1, 0x0B, 0x00, 0xD0, 0x00
                                   0x00, 0x20, 0xF9, 0xD0, 0x08, 0x80, 0x25, 0xFE, 0xFF, 0x00};
 /* D_801F2C90 */
 u8*      g_AreaSetupLists[1]   = {g_AreaSetupChain0};
-AreaLoad D_801F2C94            = {g_AreaSetupStream,
+/* g_AreaLoad */
+AreaLoad g_AreaLoad            = {g_AreaSetupStream,
                                   g_AreaSetupLists,
-                                  (u8*)&D_801F2C94,
+                                  (u8*)&g_AreaLoad,
                                   NULL,
                                   (u8*)g_AreaScripts,
                                   NULL,

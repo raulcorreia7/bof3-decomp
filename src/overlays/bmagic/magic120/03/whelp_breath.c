@@ -463,8 +463,8 @@ MATCH static void BMagic_WhelpBreathDrawPuffRows(void) {
 /* func_801F04B0 */
 MATCH static void BMagic_WhelpBreathDrawPuffs(void) {
     POLY_FT4* prim;
-    long      depth;
-    long      flag;
+    s32       depth;
+    s32       flag;
     s32       i;
     s32       z;
 
@@ -490,8 +490,8 @@ MATCH static void BMagic_WhelpBreathDrawPuffs(void) {
             g_ScratchPad.cells.halves[3] = 97 - g_BMagicWhelpBreathPuffAges[i] * 6;
             setRGB0(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);
             RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                          &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2,
-                          (long*)&prim->x3, &depth, &flag);
+                          &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
+                          &depth, &flag);
             GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(POLY_FT4));
         }
     }
@@ -503,7 +503,7 @@ MATCH static void BMagic_WhelpBreathSetEnemyMatrix(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;
-    long    flags;
+    s32     flags;
 
     PushMatrix();
     rot.vz = 0;
@@ -549,8 +549,8 @@ MATCH static void BMagic_WhelpBreathDrawShade(void) {
 /* func_801F0974 */
 MATCH static void BMagic_WhelpBreathDrawShadeWedge(void) {
     POLY_G3* prim;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     u32      phase;
     s32      tpage;
 
@@ -569,8 +569,8 @@ MATCH static void BMagic_WhelpBreathDrawShadeWedge(void) {
             SELF(PartyMember)->arg.count * 10 + 1);
     setRGB1(prim, 1, 1, 1);
     setRGB2(prim, 1, 1, 1);
-    RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
-                  (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+    RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (s32*)&prim->x0,
+                  (s32*)&prim->x1, (s32*)&prim->x2, &depth, &flag);
     GFX_AddPrim(BMAGIC_LAYER_BEHIND_BATTLERS, sizeof(POLY_G3));
 }
 

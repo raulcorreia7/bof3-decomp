@@ -1,5 +1,5 @@
 ["emi/battle/batl_ovr/00"]
-g_BattleEffectPalette = { addr = 0x8003AC00, type = "u16", size = 0x200, source = "The 256 halfword palette entries the battle overlay converts to grayscale." }
+g_BattleEffectPalette = { addr = 0x8003AC00, type = "u16", size = 0x200, alias = true, source = "The 256 halfword palette entries the battle overlay converts to grayscale." }
 Battle_ClearEnemyBattlers = { addr = 0x800ACF80, type = "func", source = "Defined in a sibling battle image; called from here." }
 Battle_ClearEffectSlots = { addr = 0x801E5A38, type = "func", source = "Defined in a sibling battle image; called from here." }
 Battle_DispatchGameOverStep = { addr = 0x801EEC04, type = "func", source = "dispatches g_BattleGameOverStepHandlers" }
@@ -9,5 +9,5 @@ Battle_PlaceGameOverParty = { addr = 0x801EEC7C, type = "func", source = "battle
 Battle_RunDefeatFade = { addr = 0x801EEF10, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_UpdateGameOver = { addr = 0x801EF0A8, type = "func", source = "Runs the game over screen." }
 Battle_DrawBlackScreen = { addr = 0x801EF318, type = "func", source = "battle routine; role read from the body and its callers" }
-g_BattleGameOverStepHandlers = { addr = 0x801EF5F8, source = "dispatched by index in func_801EEC0C, the game over step" }
-g_BattleGameOverPartyPositions = { addr = 0x801EF60C, source = "[3][3][2] screen x,y per party size and member, read by Battle_PlaceGameOverParty" }
+g_BattleGameOverStepHandlers = { addr = 0x801EF5F8, type = "Callback", size = 0x14, source = "dispatched by index in func_801EEC0C, the game over step" }
+g_BattleGameOverPartyPositions = { addr = 0x801EF60C, type = "s32", size = 0x48, source = "[3][3][2] screen x,y per party size and member, read by Battle_PlaceGameOverParty" }

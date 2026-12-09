@@ -19,37 +19,37 @@ typedef struct BMagicSkillStrikeStepHandlers {
     Callback steps[4];
 } BMagicSkillStrikeStepHandlers;
 
-ASSERT_SIZE(BMagicSkillStrikeStepHandlers, 0x10);
+ASSERT_PSX_SIZE(BMagicSkillStrikeStepHandlers, 0x10);
 
 typedef struct BMagicSkillStrikeModeHandlers {
     Callback steps[3];
 } BMagicSkillStrikeModeHandlers;
 
-ASSERT_SIZE(BMagicSkillStrikeModeHandlers, 0x0C);
+ASSERT_PSX_SIZE(BMagicSkillStrikeModeHandlers, 0x0C);
 
 typedef struct BMagicSkillStrikeGlowStepHandlers {
     Callback steps[5];
 } BMagicSkillStrikeGlowStepHandlers;
 
-ASSERT_SIZE(BMagicSkillStrikeGlowStepHandlers, 0x14);
+ASSERT_PSX_SIZE(BMagicSkillStrikeGlowStepHandlers, 0x14);
 
 typedef struct BMagicSkillStrikeSequenceStepHandlers {
     Callback steps[6];
 } BMagicSkillStrikeSequenceStepHandlers;
 
-ASSERT_SIZE(BMagicSkillStrikeSequenceStepHandlers, 0x18);
+ASSERT_PSX_SIZE(BMagicSkillStrikeSequenceStepHandlers, 0x18);
 
 typedef struct BMagicSkillStrikeTwoBlowsStepHandlers {
     Callback steps[7];
 } BMagicSkillStrikeTwoBlowsStepHandlers;
 
-ASSERT_SIZE(BMagicSkillStrikeTwoBlowsStepHandlers, 0x1C);
+ASSERT_PSX_SIZE(BMagicSkillStrikeTwoBlowsStepHandlers, 0x1C);
 
 typedef struct BMagicSkillStrikeThreeBlowsStepHandlers {
     Callback steps[10];
 } BMagicSkillStrikeThreeBlowsStepHandlers;
 
-ASSERT_SIZE(BMagicSkillStrikeThreeBlowsStepHandlers, 0x28);
+ASSERT_PSX_SIZE(BMagicSkillStrikeThreeBlowsStepHandlers, 0x28);
 
 /* D_801EEC04 */
 extern BMagicSkillStrikeStepHandlers g_BMagicSkillStrikeGrowModeHandlers;
@@ -86,8 +86,6 @@ u8                                             Battle_TryStatChange(s32 stat_ind
 u32                                            Battle_CopyCellPalette(PartyMember* record);
 /* func_800AFAB8 */
 void                                           Battle_ClearCellPaletteEntry(PartyMember* record);
-/* One halfword per entry of the sprite upload queue. */
-extern u16                                     D_80145A54[];
 
 /* Unless the target check fails, a target still standing makes the caster play its hit script (a party caster also drops its last queued sprite upload) and the effect advances; a failed check marks the battler and jumps to ABORT_STEP. A statement macro. */
 /* BMagic_SkillStrikeTwoBlowsHit, BMagic_SkillStrikeThreeBlowsHit */
@@ -98,7 +96,7 @@ extern u16                                     D_80145A54[];
                 if (g_Battle.active_battler < BATTLE_PARTY_CHARACTERS_COUNT) {                                      \
                     Script_Select(SELF(PartyMember)->facing + 12);                                                  \
                     count                = --g_GfxTransferCount;                                                    \
-                    (&D_80145A04)[count] = 0;                                                                       \
+                    D_80145A04[count]    = 0;                                                                       \
                     D_80145A54[count]    = 0;                                                                       \
                     (&D_80145A7C)[count] = 0;                                                                       \
                 } else {                                                                                            \
@@ -113,7 +111,7 @@ extern u16                                     D_80145A54[];
                 if (g_Battle.active_battler < BATTLE_PARTY_CHARACTERS_COUNT) {                                      \
                     Script_Select(SELF(PartyMember)->facing + 12);                                                  \
                     count                = --g_GfxTransferCount;                                                    \
-                    (&D_80145A04)[count] = 0;                                                                       \
+                    D_80145A04[count]    = 0;                                                                       \
                     D_80145A54[count]    = 0;                                                                       \
                     (&D_80145A7C)[count] = 0;                                                                       \
                 } else {                                                                                            \

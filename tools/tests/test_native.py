@@ -1,0 +1,499 @@
+from __future__ import annotations
+
+from bof3.core.io import repo_layout
+from build.native import (
+    failed_units,
+    kind_of,
+    namespaces,
+    native_images,
+    owner_of,
+    world,
+)
+
+
+def test_the_native_program_leaves_out_the_isolated_logo_player() -> None:
+    root = repo_layout().root
+    images = native_images(
+        root, ["exe/logo", "exe/slus_004_22", "emi/battle/battle/03"]
+    )
+    assert images == ["exe/slus_004_22", "emi/battle/battle/03"]
+
+
+def test_a_name_resolves_to_the_image_whose_range_holds_it() -> None:
+    root = repo_layout().root
+    images = [
+        "exe/slus_004_22",
+        "emi/etc/game/00",
+        "emi/battle/battle/03",
+        "emi/battle/battle/15",
+    ]
+    spelled = namespaces(root, world(root, images))
+    assert spelled["exe/slus_004_22"] == {} == spelled["emi/etc/game/00"]
+    # battle/03 and battle/15 both list Battle_AddStatus at 0x800A31E0, inside battle/15's range.
+    assert (
+        spelled["emi/battle/battle/03"]["Battle_AddStatus"]
+        == "Battle_AddStatus__emi_battle_battle_15"
+    )
+    assert (
+        spelled["emi/battle/battle/15"]["Battle_AddStatus"]
+        == "Battle_AddStatus__emi_battle_battle_15"
+    )
+
+
+def test_owner_of_reads_the_suffix_back() -> None:
+    resolve = {
+        "emi/battle/battle/03": {},
+        "exe/slus_004_22": {"g_Game": "exe/slus_004_22"},
+    }
+    assert owner_of("Foo__emi_battle_battle_03", "exe/slus_004_22", resolve) == (
+        "Foo",
+        "emi/battle/battle/03",
+    )
+    assert owner_of("g_Game", "exe/slus_004_22", resolve) == (
+        "g_Game",
+        "exe/slus_004_22",
+    )
+
+
+def test_kind_of_uses_the_address_name_then_the_row() -> None:
+    kinds = {"Battle_Update": "func", "g_Battle": "data"}
+    assert kind_of("func_801D0C00", kinds, set()) == "functions"
+    assert kind_of("D_801D0C00", kinds, set()) == "data"
+    assert kind_of("Battle_Update", kinds, set()) == "functions"
+    assert kind_of("g_Battle", kinds, set()) == "data"
+    assert kind_of("VSync", kinds, {"VSync"}) == "functions"
+    assert kind_of("g_Nowhere", kinds, set()) == "unknown"
+
+
+def test_failed_units_keeps_the_first_error_of_each_failed_object() -> None:
+    log = (
+        "[1/3] Building C object a.c.o\n"
+        "FAILED: [code=1] CMakeFiles/x.dir/b.c.o \n"
+        "/usr/bin/cc -c b.c\n"
+        "src/b.c:3:5: error: first\n"
+        "src/b.c:4:5: error: second\n"
+        "FAILED: c.c.o\n"
+        "/tmp/cc.s:9: Error: no such instruction: `lwc2'\n"
+        "ninja: build stopped\n"
+    )
+    assert failed_units(log) == {
+        "CMakeFiles/x.dir/b.c.o": "first",
+        "c.c.o": "no such instruction: `lwc2'",
+    }
+
+
+def test_definition_counts_ps1_elements_from_the_row() -> None:
+    from bof3.symbols import Entry
+    from build.native import definition
+
+    assert definition(Entry("g_A", 0, "u16", 0x10)) == "u16 g_A[0x8];"
+    assert definition(Entry("g_B", 0, "u32", 4)) == "u32 g_B;"
+    assert definition(Entry("g_C", 0, "Actor*", 0xC)) == "Actor* g_C[0x3];"
+    assert (
+        definition(Entry("g_D", 0, "Thread", 0x200))
+        == "Thread g_D[0x200 / PSX_SIZEOF(Thread)];"
+    )
+    assert definition(Entry("g_E", 0, "Thread")) == "Thread g_E;"
+    assert definition(Entry("g_F", 0, "", 0x6)) == "u8 g_F[0x6];"
+    assert definition(Entry("g_G", 0)) is None
+    assert definition(Entry("g_H", 0, "u32", 6)) is None
+    assert (
+        definition(Entry("g_I", 0, "AreaMap", 0x40), ("AreaMap", "")) == "AreaMap g_I;"
+    )
+    assert (
+        definition(Entry("g_J", 0, "u8", 0x364), ("u8", "[7][124]"))
+        == "u8 g_J[7][124];"
+    )
+    assert (
+        definition(Entry("g_K", 0, "POLY_FT4", 0x14000), ("POLY_FT4", "[][2]"))
+        == "POLY_FT4 g_K[(0x14000 / PSX_SIZEOF(POLY_FT4)) / (2)][2];"
+    )
+    assert (
+        definition(Entry("g_L", 0, "u8", 1), ("volatile u8", "")) == "volatile u8 g_L;"
+    )
+
+
+def test_every_native_image_gets_a_data_unit_that_includes_its_prefix() -> None:
+    from build.native import data_text
+
+    root = repo_layout().root
+    w = world(root, ["exe/slus_004_22", "emi/etc/game/00", "emi/battle/batl_end/00"])
+    text, _ = data_text(
+        root,
+        w,
+        "emi/battle/batl_end/00",
+        ["src/overlays/battle/batl_end/00/battle_victory.c"],
+        {},
+    )
+    lines = text.splitlines()
+    assert lines[1] == '#include "prefix.h"'
+    assert any(line.endswith('batl_end_00.h"') for line in lines)
+
+
+def test_a_call_by_address_dispatches_through_the_callers_own_declaration() -> None:
+    from build.native import dispatcher, prototypes
+
+    text = "extern s32 func_800C1860(u8* table, void (*done)(void), s16);\nvoid func_800C1864(void);"
+    found = prototypes(text)
+    assert found["func_800C1864"] == ("void", [])
+    ret, params = found["func_800C1860"]
+    lines = dispatcher(
+        "func_800C1860", "emi/battle/battle/03", ret, params
+    ).splitlines()
+    assert (
+        lines[0]
+        == "typedef s32 NativeCall_func_800C1860(u8* a0, void (*a1)(void), s16 a2);"
+    )
+    assert lines[2].startswith(
+        "    return ((NativeCall_func_800C1860*)native_slot_find(0x800C1860u,"
+    )
+    assert lines[2].endswith('"emi/battle/battle/03"))(a0, a1, a2);')
+
+
+def test_the_host_sdk_spells_the_ps1_long_as_32_bits_and_keeps_tag_cells() -> None:
+    from build.native import host_sdk_text, records
+
+    text = host_sdk_text(
+        "typedef struct { long vx; unsigned long mask; } V;\n"
+        "typedef struct { u_long tag; u_char code; } P;\n"
+        "extern long RotTransPers(SVECTOR *v0, long *sxy);\n"
+        '#define gte_ldv0( r0 ) __asm__ volatile ( \\\n\t"lwc2 $0, 0(%0)" : : "r"(r0))\n'
+        '#define gte_rtps() __asm__ volatile ( "nop" )\n'
+    )
+    assert "psx_long_t vx; psx_ulong_t mask;" in text
+    assert "O_TAG tag;" in text
+    assert "extern psx_long_t RotTransPers(SVECTOR *v0, psx_long_t *sxy);" in text
+    assert "#define gte_ldv0( r0 ) ((void)(r0))" in text
+    assert "#define gte_rtps() ((void)0)" in text
+    assert "__asm__" not in text
+    assert records(text) == {"V": False, "P": True}
+
+
+def test_data_by_address_routes_through_the_slot_runtime_except_static_inits() -> None:
+    from build.native import (
+        SlotExport,
+        _static_init_data_refs,
+        data_declarations,
+        data_macro,
+        slots_text,
+    )
+
+    decls = data_declarations(
+        "extern u16 D_801FD6FC;\nextern u8 D_801FE4EC[];\nextern BattleEffect* volatile D_801EC2E0;\n"
+    )
+    assert decls == {
+        "D_801FD6FC": ("u16", False),
+        "D_801FE4EC": ("u8", True),
+        "D_801EC2E0": ("BattleEffect* volatile", False),
+    }
+    assert (
+        data_macro("D_801FD6FC", "emi/boss/boss018/16", *decls["D_801FD6FC"])
+        == '(*(u16*)native_slot_data(0x801FD6FCu, "D_801FD6FC", "emi/boss/boss018/16"))'
+    )
+    assert (
+        data_macro("D_801FE4EC", "emi/boss/boss025/13", *decls["D_801FE4EC"])
+        == '((u8*)native_slot_data(0x801FE4ECu, "D_801FE4EC", "emi/boss/boss025/13"))'
+    )
+    assert _static_init_data_refs(
+        "void* t[] = { &D_801F3FF8 }; void f(void) { D_801FD6FC = 1; }"
+    ) == {"D_801F3FF8"}
+    root = repo_layout().root
+    w = world(root, ["exe/slus_004_22", "emi/scenario/scena06/00"])
+    text = slots_text(
+        w,
+        {
+            "emi/scenario/scena06/00": [
+                SlotExport("func", 0x801F7000, 0, "func_801F7000", "src/a.c"),
+                SlotExport("data", 0x801FE4E4, 1, "g_SceneSavedPartySize", "src/a.c"),
+            ]
+        },
+    )
+    assert "native_export_801F7000__emi_scenario_scena06_00" in text
+    assert "native_data_export_801FE4E4__emi_scenario_scena06_00" in text
+    assert "native_slot_lookup(" in text
+    assert "void* native_slot_data(" in text
+
+
+def test_slus_data_skips_psyq_sdk_symbols() -> None:
+    from build.native import data_text
+
+    root = repo_layout().root
+    w = world(root, ["exe/slus_004_22"])
+    text, _ = data_text(root, w, "exe/slus_004_22", ["src/engine/slus/slus.c"], {})
+    for sym in (
+        "_spu_RXX",
+        "_spu_IRQCallback",
+        "_spu_rev_startaddr",
+        "_spu_rev_workareasize",
+        "_spu_rev_param",
+        "SQRT",
+        "rsin_tbl",
+        "rcossin_tbl",
+        "g_CDIndex",
+        "g_GpuGp1",
+    ):
+        assert sym not in text
+    assert "g_SysStartupReturn" in text
+
+
+def test_slots_isolate_resident_images_and_support_lifecycle(tmp_path) -> None:
+    import subprocess
+
+    from build.native import slots_header_text, slots_text
+
+    root = repo_layout().root
+    images = [
+        "emi/battle/battle/15",
+        "emi/etc/game/00",
+        "exe/slus_004_22",
+    ]
+    w = world(root, images)
+    (tmp_path / "native_slots.h").write_text(slots_header_text(), encoding="utf-8")
+    (tmp_path / "slots.c").write_text(slots_text(w, {}), encoding="utf-8")
+    driver = tmp_path / "driver.c"
+    driver.write_text(
+        "#include <assert.h>\n"
+        "#include <string.h>\n"
+        '#include "native_slots.h"\n'
+        "int main(void) {\n"
+        "    int slus = -1, game = -1, b15 = -1, i;\n"
+        "    assert(native_image_count == 3);\n"
+        "    assert(native_slot_count == 3);\n"
+        "    for (i = 0; i < native_image_count; i++) {\n"
+        '        if (strcmp(native_images[i].id, "exe/slus_004_22") == 0) slus = i;\n'
+        '        if (strcmp(native_images[i].id, "emi/etc/game/00") == 0) game = i;\n'
+        '        if (strcmp(native_images[i].id, "emi/battle/battle/15") == 0) b15 = i;\n'
+        "    }\n"
+        "    assert(slus >= 0 && game >= 0 && b15 >= 0);\n"
+        "    /* Resident SLUS and overlay battle/15 share lo=0x80096800 but MUST hold separate slots. */\n"
+        "    assert(native_images[slus].slot != native_images[b15].slot);\n"
+        "    assert(native_images[slus].is_resident == 1);\n"
+        "    assert(native_images[game].is_resident == 1);\n"
+        "    assert(native_images[b15].is_resident == 0);\n"
+        "    assert(native_images[b15].module_id != NATIVE_MODULE_ID_NONE);\n"
+        "    assert(native_images[b15].disc_id[0] != '\\0');\n"
+        "    assert(native_slot_current[native_images[slus].slot] == slus);\n"
+        "    assert(native_slot_current[native_images[b15].slot] == -1);\n"
+        "    native_slot_load(b15);\n"
+        "    assert(native_slot_current[native_images[slus].slot] == slus);\n"
+        "    assert(native_slot_current[native_images[b15].slot] == b15);\n"
+        "    /* Unloading [0x80096800, 0x800B8000) evicts battle/15 but NEVER evicts resident SLUS. */\n"
+        "    native_slot_unload_range(0x80096800u, 0x800B8000u);\n"
+        "    assert(native_slot_current[native_images[slus].slot] == slus);\n"
+        "    assert(native_slot_current[native_images[b15].slot] == -1);\n"
+        "    native_slot_load(b15);\n"
+        "    native_slot_reset();\n"
+        "    assert(native_slot_current[native_images[slus].slot] == slus);\n"
+        "    assert(native_slot_current[native_images[game].slot] == game);\n"
+        "    assert(native_slot_current[native_images[b15].slot] == -1);\n"
+        "    return 0;\n"
+        "}\n",
+        encoding="utf-8",
+    )
+    exe = tmp_path / "test_slots"
+    subprocess.run(
+        [
+            "cc",
+            "-std=gnu90",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            f"-I{tmp_path}",
+            str(tmp_path / "slots.c"),
+            str(driver),
+            "-o",
+            str(exe),
+        ],
+        check=True,
+    )
+    subprocess.run([str(exe)], check=True)
+
+
+def test_state_regions_reset_data_and_bss_and_expose_pointer_spans(tmp_path) -> None:
+    import subprocess
+
+    from build.native import (
+        parse_mutable_globals,
+        pointer_chunk_symbol,
+        slots_header_text,
+        slots_text,
+        state_and_pointer_lines,
+        state_chunk_symbol,
+    )
+
+    sample = (
+        "typedef struct { int a; void* p; } Pair;\n"
+        "const int g_ReadOnly = 7;\n"
+        "PORT(const) int g_HostReadOnly = 9;\n"
+        "const char* g_MutPtrToConst = 0;\n"
+        "const char* const g_ConstPtr = 0;\n"
+        "static int s_Data = 42;\n"
+        "static int s_Bss;\n"
+        "static Pair s_Pairs[3] = {{1, 0}, {2, 0}, {3, 0}};\n"
+    )
+    vars_ = parse_mutable_globals(sample)
+    assert [(v.name, v.has_init) for v in vars_] == [
+        ("g_MutPtrToConst", True),
+        ("s_Data", True),
+        ("s_Bss", False),
+        ("s_Pairs", True),
+    ]
+    structs = {"Pair": ("struct", "int a; void* p;")}
+    image = "emi/battle/battle/15"
+    lines, sc, pc = state_and_pointer_lines(image, "u0", vars_, structs)
+    assert sc == 4
+    assert pc == 2
+    root = repo_layout().root
+    w = world(root, ["exe/slus_004_22", image])
+    (tmp_path / "native_slots.h").write_text(slots_header_text(), encoding="utf-8")
+    (tmp_path / "slots.c").write_text(
+        slots_text(
+            w,
+            {},
+            state_chunks={image: [(state_chunk_symbol(image, "u0"), sc)]},
+            ptr_chunks={image: [(pointer_chunk_symbol(image, "u0"), pc)]},
+        ),
+        encoding="utf-8",
+    )
+    (tmp_path / "unit.c").write_text(
+        '#include "native_slots.h"\n'
+        "#define PORT(x) x\n" + sample + "\n".join(lines) + "\n"
+        "void mutate_unit(void) { s_Data = 99; s_Bss = 123; s_Pairs[1].a = 77; s_Pairs[2].p = (void*)&s_Data; }\n"
+        "int check_unit_initial(void) { return s_Data == 42 && s_Bss == 0 && s_Pairs[1].a == 2 && s_Pairs[2].p == 0; }\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "driver.c").write_text(
+        "#include <assert.h>\n"
+        "#include <string.h>\n"
+        '#include "native_slots.h"\n'
+        "extern void mutate_unit(void);\n"
+        "extern int check_unit_initial(void);\n"
+        "int main(void) {\n"
+        "    int b15 = -1, i;\n"
+        "    for (i = 0; i < native_image_count; i++) {\n"
+        '        if (strcmp(native_images[i].id, "emi/battle/battle/15") == 0) b15 = i;\n'
+        "    }\n"
+        "    assert(b15 >= 0);\n"
+        "    assert(native_images[b15].state_chunk_count == 1);\n"
+        "    assert(native_images[b15].state_chunks[0].count == 4);\n"
+        "    assert(native_images[b15].pointer_chunk_count == 1);\n"
+        "    assert(native_images[b15].pointer_chunks[0].count == 2);\n"
+        "    assert(native_images[b15].pointer_chunks[0].spans[1].count == 3ul);\n"
+        "    assert(native_images[b15].pointer_chunks[0].spans[1].field_offset > 0ul);\n"
+        "    native_state_capture_init();\n"
+        "    assert(check_unit_initial());\n"
+        "    mutate_unit();\n"
+        "    assert(!check_unit_initial());\n"
+        "    native_image_reset(b15);\n"
+        "    assert(check_unit_initial());\n"
+        "    mutate_unit();\n"
+        "    native_slot_load(b15);\n"
+        "    native_state_reset_all();\n"
+        "    assert(check_unit_initial());\n"
+        "    assert(native_slot_current[native_images[b15].slot] == -1);\n"
+        "    return 0;\n"
+        "}\n",
+        encoding="utf-8",
+    )
+    exe = tmp_path / "test_state"
+    subprocess.run(
+        [
+            "cc",
+            "-std=gnu90",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            f"-I{tmp_path}",
+            str(tmp_path / "slots.c"),
+            str(tmp_path / "unit.c"),
+            str(tmp_path / "driver.c"),
+            "-o",
+            str(exe),
+        ],
+        check=True,
+    )
+    subprocess.run([str(exe)], check=True)
+
+
+def test_no_host_sdk_excludes_engine_sdk_units() -> None:
+    from build.native import SDK_UNIT_PREFIX, native_unit_rows
+
+    root = repo_layout().root
+    with_sdk = [src for _, src, _ in native_unit_rows(root, host_sdk=True)]
+    without_sdk = [src for _, src, _ in native_unit_rows(root, host_sdk=False)]
+    sdk_units = sorted(s for s in with_sdk if s.startswith(SDK_UNIT_PREFIX))
+    assert sdk_units == [
+        "src/engine/sdk/SpuInit.c",
+        "src/engine/sdk/SsSetAutoKeyOffMode.c",
+        "src/engine/sdk/SsUtAutoPan.c",
+        "src/engine/sdk/SsUtAutoVol.c",
+        "src/engine/sdk/SsUtReverbOff.c",
+        "src/engine/sdk/stup2.c",
+    ]
+    assert not any(s.startswith(SDK_UNIT_PREFIX) for s in without_sdk)
+    assert len(with_sdk) - len(without_sdk) == len(sdk_units)
+
+
+def test_dwarf_pointer_span_check_catches_missing_fnptr_table(tmp_path) -> None:
+    import subprocess
+
+    from checks.native_pointers import check_binary
+
+    src = tmp_path / "prog.c"
+    src.write_text(
+        "#include <stdio.h>\n"
+        "#include <string.h>\n"
+        "typedef void (*MyCb)(void);\n"
+        "struct Row { int id; MyCb cbs[2]; };\n"
+        "static void noop(void) {}\n"
+        "struct Row g_Row = { 1, { noop, noop } };\n"
+        "const int native_images[1] = { 0 };\n"
+        "int main(int argc, char** argv) {\n"
+        '    if (argc > 1 && strcmp(argv[1], "--dump-spans") == 0) {\n'
+        "        const char* ref = (const char*)&native_images[0];\n"
+        '        printf("R test g_Row %ld %lu\\n", (long)((const char*)&g_Row - ref), (unsigned long)sizeof(g_Row));\n'
+        "        return 0;\n"
+        "    }\n"
+        "    return 0;\n"
+        "}\n",
+        encoding="utf-8",
+    )
+    exe = tmp_path / "prog"
+    subprocess.run(["cc", "-g", "-std=gnu90", str(src), "-o", str(exe)], check=True)
+    total, missing, errors = check_binary(exe)
+    assert total == 1
+    assert missing == 1
+    assert len(errors) == 1
+    assert "g_Row" in errors[0]
+    assert "missing 2/2" in errors[0]
+
+
+def test_unsized_interior_alias_arrays_never_emit_length_one() -> None:
+    from build.native import _typed_lvalue, _unsized_array_count
+
+    ptrs = frozenset({"Callback"})
+    sizes = {"BattleSelectionType": 0x14, "FishingSceneCue": 0x24}
+
+    assert _unsized_array_count("u8", "", 32, ptrs, sizes) == 32
+    assert _unsized_array_count("u16", "[7]", 28, ptrs, sizes) == 2
+    assert (
+        _unsized_array_count(
+            "volatile BattleSelectionType", "", 228 * 0x14 - 0x10, ptrs, sizes
+        )
+        == 228
+    )
+    assert (
+        _unsized_array_count("u8", "[sizeof(FishingSceneCue)]", 808, ptrs, sizes) == 23
+    )
+    assert _unsized_array_count("u16", "", 2, ptrs, sizes) is None
+    assert _unsized_array_count("UnknownType", "", 64, ptrs, sizes) is None
+
+    assert _typed_lvalue("u8", "[]", "p + 1", count=32) == "(*(u8 (*)[32])(p + 1))"
+    assert (
+        _typed_lvalue("u16", "[][7]", "p + 16", count=2) == "(*(u16 (*)[2][7])(p + 16))"
+    )
+    assert _typed_lvalue("u8", "[]", "p + 1", count=None) == "((u8*)(p + 1))"
+    assert (
+        _typed_lvalue("u16", "[][7]", "p + 16", count=None) == "((u16 (*)[7])(p + 16))"
+    )
+    assert _typed_lvalue("u16", "[][7]", "p + 16", count=1) == "((u16 (*)[7])(p + 16))"

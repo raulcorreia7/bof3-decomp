@@ -94,8 +94,8 @@ ASSERT_OFFSET(NewGameStart, items, 0x38);
 ASSERT_OFFSET(NewGameStart, vitals, 0x48);
 ASSERT_OFFSET(NewGameStart, unk_58, 0x58);
 ASSERT_SIZE(NewGameStart, 0x5C);
-extern u8 g_PartyStage[];
-extern u8 g_CharSlotView[];
+FAKE_ALIAS_DECL(u8 g_PartyStage[]);
+FAKE_ALIAS_DECL(u8 g_CharSlotView[]);
 extern u8 D_80181B17;
 extern u8 D_80181B18;
 
@@ -103,9 +103,7 @@ extern u8 D_80181B18;
 extern NewGameStart D_801EBA44[];
 extern u8           D_801EC174[SCENARIO_COUNT][SCENE_FLAG_ROW_BYTES];
 extern u8           D_801EC214[][0x10];
-extern u8           g_BattleTargetRows[][4];
-extern u8           D_801454FF;
-extern u8           D_80145518[][4];
+FAKE_ALIAS_DECL(u8 D_801454FF);
 
 /* The start overlay's step counter at 0x80143B92. Menu_CampInit takes its address before the increment (lui/addiu of the base, then lhu/shu through it), so that unit needs the one-element table view. */
 typedef union CampMenuStepCounter {
@@ -202,66 +200,41 @@ typedef struct NameEntryLabels {
 
 ASSERT_SIZE(NameEntryLabels, 0x14);
 
-extern u16 D_80145594[];
+FAKE_ALIAS_DECL(u16 D_80145594[]);
 
-extern u8              D_80148480;
-extern u8              D_8014849B;
-extern s16             D_801484C0;
-extern s16             D_801484C2;
-extern s16             D_801484CC;
-extern s16             D_801484E4;
-extern s16             D_801484E6;
-extern u8              D_801484EB;
+FAKE_ALIAS_DECL(u8 D_8014849B);
+FAKE_ALIAS_DECL(s16 D_801484C0);
+FAKE_ALIAS_DECL(s16 D_801484C2);
+FAKE_ALIAS_DECL(s16 D_801484CC);
+FAKE_ALIAS_DECL(s16 D_801484E4);
+FAKE_ALIAS_DECL(s16 D_801484E6);
+FAKE_ALIAS_DECL(u8 D_801484EB);
 /* The start-menu panel: slot 13 of g_UIPanelTasks (0x80148504), the shared choice-list view. */
-extern u8*             D_80148500;
-extern MenuChoicePanel D_80148504;
-extern u8              g_NameEntryGrid[3][8][12]; /* name entry grid: pages of 8 rows by 12 cells */
-extern s16             D_80148508;                /* signed scalar view of the panel's x */
-extern u8              D_8014850E;                /* the panel's group */
-extern u8              D_80148510;                /* the panel's group cursor */
-extern s8              D_80148511;                /* signed scalar view of the panel's drawn cursor */
-extern u8*             D_80148524;
-extern u8              D_80148532;
-extern u8              D_80148533;
-extern s8              D_8014854C;
+FAKE_ALIAS_DECL(u8* D_80148500);
+extern u8 g_NameEntryGrid[3][8][12]; /* name entry grid: pages of 8 rows by 12 cells */
+FAKE_ALIAS_DECL(s16 D_80148508);     /* signed scalar view of the panel's x */
+FAKE_ALIAS_DECL(u8 D_8014850E);      /* the panel's group */
+FAKE_ALIAS_DECL(u8 D_80148510);      /* the panel's group cursor */
+extern s8 D_80148511;                /* signed scalar view of the panel's drawn cursor */
+FAKE_ALIAS_DECL(u8* D_80148524);
+FAKE_ALIAS_DECL(u8 D_80148532);
+FAKE_ALIAS_DECL(u8 D_80148533);
+FAKE_ALIAS_DECL(s8 D_8014854C);
 /* D_80148570: the battle choice panel record, also the skill-order work area. */
-extern u8              g_BattleChoicePanel[];
-extern s16             D_80148576;
-extern s16             D_80148598;
-extern s16             D_8014859A;
-extern u16             D_801485BC;
-extern u16             D_801485BE;
-extern u8              D_801485E7;
+#define START_SKILL_PANEL_BYTES ((u8*)&g_BattleChoicePanel)
+FAKE_ALIAS_DECL(s16 D_80148576);
+FAKE_ALIAS_DECL(u8 D_801485E7);
 /* Slots 11 to 21 of g_UIPanelTasks under a symbol of their own: the start menu steps through them from one pointer; a g_UIPanelTasks view would share the base of the slot stores. */
-extern MenuPanelTask   g_StartPanels[11];
-extern u8              g_StartSkillWindow[0x65];
-extern u8              g_StartSkillLatch[0x49];
-extern s16             D_80148628; /* the computed bar length; func_801D8188 stores it with sh */
-extern u16             D_8014862A; /* the second bar length; func_801D8188 stores it with sh */
-extern u8              D_80148653;
+FAKE_ALIAS_DECL(MenuPanelTask g_StartPanels[11]);
+FAKE_ALIAS_DECL(u8 g_StartSkillWindow[0x65]);
+FAKE_ALIAS_DECL(u8 g_StartSkillLatch[0x49]);
 #ifdef FAKE_DECL_START08_TIMER_VOLATILE
-extern volatile u8 D_80148654;
+FAKE_ALIAS_DECL(volatile u8 D_80148654);
 #else
-extern u8 D_80148654;
+FAKE_ALIAS_DECL(u8 D_80148654);
 #endif
-extern u8 g_ConfigSelect[2];
 /* D_80148656, the party cursor, has no declaration here: its readers split between lb and lbu, so each unit keeps its own view. */
-extern s8 g_PartyCursor;
-extern s8 D_80148658[6];
-extern u8 D_8014865F;
-extern u8 D_80148660;
-extern s8 D_80148662;
-extern u8 D_80148663;
-extern s8 D_80148664;
-#ifdef FAKE_DECL_START08_PENDING_CURSOR_VOLATILE
-extern volatile u8 D_80148665;
-#else
-extern u8 D_80148665;
-#endif
-extern s8   D_80148668[BATTLE_PARTY_CHARACTERS_COUNT];
-extern s8   D_80148669;
-extern s8   D_8014866A;
-extern u8   D_80148694;
+FAKE_ALIAS_DECL(s8 g_PartyCursor);
 /* The save/card probe's result word; the start rows read its low byte with LOBU, and etc/start/09 and etc/shop/00 test and store the whole word. */
 /* D_8018E990 */
 extern u8   g_SaveCardDirectory[];
@@ -469,40 +442,40 @@ extern u8            g_EquipPreview[EQUIP_SLOT_COUNT];
 extern s8            D_801ED648;
 /* The start overlay's slot rows (three bytes per slot) and its byte table; every reader indexes or walks them as bytes. */
 /* D_801ED680 */
-extern u8       g_FormationCells[][3]; /* the 3x3 formation grid: column 0 a member present, 1 and 2 a usable cell */
+extern u8  g_FormationCells[][3]; /* the 3x3 formation grid: column 0 a member present, 1 and 2 a usable cell */
 /* D_801ED68C */
-extern u8       g_MenuPartyCommand;
-extern u8       D_801ED690[];
-extern u8       D_801ED694[][2];
-extern u8       D_801ED6A0;
-extern u8*      D_801ED7D8;
-extern u8       D_801ED7DC;
-extern s8       D_801ED7E0;
-extern s8       D_801ED7E4;
-extern u8       D_801ED7E8;
-extern u8       D_801ED7EC;
+extern u8  g_MenuPartyCommand;
+extern u8  D_801ED690[];
+extern u8  D_801ED694[][2];
+extern u8  D_801ED6A0;
+extern u8* D_801ED7D8;
+extern u8  D_801ED7DC;
+extern s8  D_801ED7E0;
+extern s8  D_801ED7E4;
+extern u8  D_801ED7E8;
+extern u8  D_801ED7EC;
 /* D_801ED7F0 */
-extern s8       g_MenuStartTimer;
-extern u8       D_801ED7F4;
-extern u8       D_801ED7F8;
+extern s8  g_MenuStartTimer;
+extern u8  D_801ED7F4;
+extern u8  D_801ED7F8;
 /* D_801ED800 */
-extern u8       g_MenuStartReturnStep;
-extern u8       g_MenuCampStep;
-extern u8       D_801ED864;
-extern u8       D_801ED868;
-extern u8       D_801ED86C;
-extern u8       D_801ED870;
-extern u8       D_801ED890;
-extern u8       D_801ED891;
-extern u8       s_ChoiceMenuValues[8];
-extern u8       s_ChoiceMenuCursors[12];
+extern u8  g_MenuStartReturnStep;
+extern u8  g_MenuCampStep;
+extern u8  D_801ED864;
+extern u8  D_801ED868;
+extern u8  D_801ED86C;
+extern u8  D_801ED870;
+extern u8  D_801ED890;
+extern u8  D_801ED891;
+extern u8  s_ChoiceMenuValues[8];
+extern u8  s_ChoiceMenuCursors[12];
 /* The g_SndMono byte under a plain view of its own (an alias row); the settings step reads and writes it through one pointer. */
-extern u8       g_SndMono_nv;
-extern u8       s_SkillOrderCursors[4][4];
-extern u8       s_SkillOrderGroups[4][6];
-extern u8       s_SkillOrderTypes[3][6];
-extern Callback g_MenuConfigStepHandlers[5];
-extern Callback g_MenuCampStepHandlers[5];
+FAKE_ALIAS_DECL(u8 g_SndMono_nv);
+extern u8            s_SkillOrderCursors[4][4];
+extern u8            s_SkillOrderGroups[4][6];
+extern u8            s_SkillOrderTypes[3][6];
+extern Callback      g_MenuConfigStepHandlers[5];
+extern Callback      g_MenuCampStepHandlers[5];
 /* D_801ED05C */
 extern SpriteRunPart g_NameEntryControlsFrame[54];
 
@@ -872,11 +845,10 @@ static inline void Menu_AdvancePanelYField6(void) {
     }
 }
 
-s32         Char_GetExpForLevel(s32 character, s32 level);
-extern u8   D_801485B9;
-extern u8   D_801485BA;
-extern s8   D_80148659;
-extern u8   D_8014865A;
+s32 Char_GetExpForLevel(s32 character, s32 level);
+/* D_801485B9 and D_801485BA declared in menu/panel.h. */
+FAKE_ALIAS_DECL(s8 D_80148659);
+FAKE_ALIAS_DECL(u8 D_8014865A);
 extern u8   D_80181B1A;
 extern u8*  D_801C8940;
 extern u8*  D_801C8944;
@@ -933,7 +905,7 @@ extern u8              g_MenuLabelConfusion[8];
 extern u8              g_MenuClockColon[];
 extern u8*             g_MenuCommandLabels[];   /* label id -> button text */
 extern u8              g_MenuCommandRows[9][5]; /* button count, then four label ids */
-extern u8              D_801485B8;
+/* D_801485B8 declared in menu/panel.h. */
 extern u8              D_801ECD0C[];
 extern u8              D_801ECD14[];
 extern u8              g_MenuConfigGroupFirstLabels[8];

@@ -1,7 +1,7 @@
 ["emi/world02/area103/13"]
-D_1F800034_U16 = { addr = 0x1F800034, type = "u16", alias = true, field = "g_ScratchPad.screen[0]", source = "The projected screen coordinates at 0x1F800034 read as unsigned halfwords x and y, the output RotTransPers writes." }
+g_ScratchPadScreen = { addr = 0x1F800034, type = "u16", size = 0x4, alias = true, field = "g_ScratchPad.screen[0]", source = "The projected screen coordinates at 0x1F800034 read as unsigned halfwords x and y, the output RotTransPers writes." }
 g_GameEntryStateWord = { addr = 0x80143B90, alias = true, field = "g_SysThreads[0].tail.game_entry.state", source = "The game entry state word; func_801F3B28 tests it against 0x50005." }
-g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
+g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_ZubloSpiralUpdate = { addr = 0x801F2C04, type = "func", source = "Dispatches the spiral effect's mode routines; port routine as evidence" }
 Area_ZubloSpiralRise = { addr = 0x801F2CB0, type = "func", source = "Draws the glow and the three spirals while they rise; port routine as evidence" }
 Area_ZubloSpiralFade = { addr = 0x801F2E5C, type = "func", source = "Draws the glow and the spirals while they fade; port routine as evidence" }
@@ -45,6 +45,6 @@ Area_ZubloShakeCameraHeight = { addr = 0x801F57B4, type = "func", source = "area
 Area_ActorSetGroundHeight = { addr = 0x801F57FC, type = "func", source = "Stores the ground height Area_HeightSample returns at the task position in its Z; unlike Area_ActorSnapToGround it does not advance the mode. No C caller, it is reached through the area103 tables." }
 Area_SpawnType4DAtActor = { addr = 0x801F5834, type = "func", source = "spawns actor type 4D at the actor" }
 Area_ZubloStartEvent2CSelection8 = { addr = 0x801F58F4, type = "func", source = "area103 routine; role read from the body, the PC port routine at the same address agrees" }
-g_AreaZubloRingModeHandlers = { addr = 0x801F5948, source = "routine table dispatched by Area_ZubloRingUpdate (Mode byte)" }
-g_AreaZubloSceneStepHandlers = { addr = 0x801F5954, source = "routine table dispatched by Area_ZubloSceneUpdate (Step byte)" }
-g_AreaStepHandlers = { addr = 0x801F5A28, source = "table of Area_RunStep" }
+g_AreaZubloRingModeHandlers = { addr = 0x801F5948, type = "Callback", size = 0xC, source = "routine table dispatched by Area_ZubloRingUpdate (Mode byte)" }
+g_AreaZubloSceneStepHandlers = { addr = 0x801F5954, type = "Callback", size = 0x40, source = "routine table dispatched by Area_ZubloSceneUpdate (Step byte)" }
+g_AreaStepHandlers = { addr = 0x801F5A28, type = "Callback", size = 0x10, source = "table of Area_RunStep" }

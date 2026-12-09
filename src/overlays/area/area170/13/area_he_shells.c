@@ -42,8 +42,8 @@ MATCH static void Area_HeShellsGateRise(void) {
 /* func_801F4640 */
 MATCH static void Area_HeShellsDrawGate(s32 sample_height) {
     POLY_FT4* prim;
-    long      depth;
-    long      flag;
+    s32       depth;
+    s32       flag;
     s32       i;
     s32       x;
     s32       y;
@@ -73,7 +73,7 @@ MATCH static void Area_HeShellsDrawGate(s32 sample_height) {
             g_ScratchPadVectors[2].vz = g_ScratchPadVectors[3].vz = (i == 0) ? -0x300 : -0x480;
         }
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                      &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
                       &depth, &flag);
         Area_ApplyTileToQuad(D_801F58C8[i], prim, 1);
         Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 2, 0x28);
@@ -536,7 +536,7 @@ u8 g_AreaExits[292] = {
 
 u8 g_AreaExitCounts[4] = {1, 1, 0, 0};
 
-u8 g_AreaExitLists[8] = {144, 90, 31, 128, 164, 90, 31, 128};
+u8* g_AreaExitLists[2] = {g_AreaExits + 0xFC, g_AreaExits + 0x110};
 
 u8 g_AreaUnk2C[96] = {2,  131, 135, 2, 98, 29,  0, 0, 2,  154, 135, 2, 99, 14,  0, 0, 26, 154, 135, 2, 1, 128, 0, 0,
                       35, 141, 1,   1, 14, 128, 1, 0, 3,  59,  1,   1, 1,  128, 1, 0, 13, 87,  1,   1, 2, 128, 1, 0,
@@ -730,63 +730,63 @@ u8* g_AreaSetupLists[5] = {g_AreaSetupChain0, g_AreaSetupChain1, g_AreaSetupChai
 PanelPiece g_AreaDefTarget0[15] = {
     {4,
      {{64, -64, -80}, {64, -176, -80}, {176, -64, -80}, {176, -176, -80}},
-     {0, 0, -4096},
+     {0, 0, -ONE},
      {0xE00E, 0xEF0E, 0xE000, 0xEF00}},
     {4,
      {{64, -176, 0}, {176, -176, 0}, {64, -176, -80}, {176, -176, -80}},
-     {0, -4096, 0},
+     {0, -ONE, 0},
      {0xFB0D, 0xFB00, 0xF00D, 0xF000}},
     {4,
      {{-64, -64, -80}, {-176, -64, -80}, {-64, -176, -80}, {-176, -176, -80}},
-     {0, 0, -4096},
+     {0, 0, -ONE},
      {0xE020, 0xE02F, 0xEF20, 0xEF2F}},
     {4,
      {{-64, -176, 0}, {-64, -176, -80}, {-176, -176, 0}, {-176, -176, -80}},
-     {0, -4096, 0},
+     {0, -ONE, 0},
      {0xFB21, 0xF021, 0xFB2F, 0xF02F}},
     {4,
      {{-64, -64, -80}, {-64, -176, -80}, {64, -64, -80}, {64, -176, -80}},
-     {0, 0, -4096},
+     {0, 0, -ONE},
      {0xE020, 0xEF20, 0xE00E, 0xEF0E}},
     {4,
      {{176, 64, -80}, {64, 64, -80}, {176, -64, -80}, {64, -64, -80}},
-     {0, 0, -4096},
+     {0, 0, -ONE},
      {0xD000, 0xD00E, 0xE000, 0xE00E}},
     {4,
      {{-176, 64, -80}, {-176, -64, -80}, {-64, 64, -80}, {-64, -64, -80}},
-     {0, 0, -4096},
+     {0, 0, -ONE},
      {0xD02F, 0xE02F, 0xD020, 0xE020}},
     {4,
      {{-176, -176, 0}, {-176, -176, -80}, {-176, -64, 0}, {-176, -64, -80}},
-     {-4096, 0, 0},
+     {-ONE, 0, 0},
      {0xFB30, 0xF030, 0xFB3F, 0xF03F}},
     {4,
      {{-64, -176, 0}, {64, -176, 0}, {-64, -176, -80}, {64, -176, -80}},
-     {0, -4096, 0},
+     {0, -ONE, 0},
      {0xFB21, 0xFB0D, 0xF021, 0xF00D}},
     {4,
      {{64, 64, -80}, {-64, 64, -80}, {64, -64, -80}, {-64, -64, -80}},
-     {0, 0, -4096},
+     {0, 0, -ONE},
      {0xD00E, 0xD020, 0xE00E, 0xE020}},
     {4,
      {{-176, 64, 0}, {-176, -64, 0}, {-176, 64, -80}, {-176, -64, -80}},
-     {-4096, 0, 0},
+     {-ONE, 0, 0},
      {0xFB4F, 0xFB3F, 0xF04F, 0xF03F}},
     {4,
      {{64, 176, -80}, {64, 64, -80}, {176, 176, -80}, {176, 64, -80}},
-     {0, 0, -4096},
+     {0, 0, -ONE},
      {0xC00E, 0xD00E, 0xC000, 0xD000}},
     {4,
      {{-64, 176, -80}, {-176, 176, -80}, {-64, 64, -80}, {-176, 64, -80}},
-     {0, 0, -4096},
+     {0, 0, -ONE},
      {0xC020, 0xC02F, 0xD020, 0xD02F}},
     {4,
      {{-64, 176, -80}, {-64, 64, -80}, {64, 176, -80}, {64, 64, -80}},
-     {0, 0, -4096},
+     {0, 0, -ONE},
      {0xC020, 0xD020, 0xC00E, 0xD00E}},
     {4,
      {{-176, 64, 0}, {-176, 64, -80}, {-176, 176, 0}, {-176, 176, -80}},
-     {-4096, 0, 0},
+     {-ONE, 0, 0},
      {0xFB4F, 0xF04F, 0xFB5F, 0xF05F}},
 };
 
@@ -808,7 +808,7 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        &g_AreaScripts14[14],
                        NULL,
                        g_AreaExits,
-                       g_AreaExitLists,
+                       (u8*)g_AreaExitLists,
                        g_AreaExitCounts,
                        g_AreaUnk2C,
                        20,

@@ -2,6 +2,7 @@
 #define GAME_SCRIPT_H
 
 #include "types.h"
+#include "match/match.h"
 
 /* The operand bits that select one of the four script variables. */
 #define SCRIPT_VAR_MASK  0x0C
@@ -45,9 +46,9 @@ typedef u8* ScriptStream;
 
 /* The script variable bytes at 0x80146864. */
 /* D_80146864 */
-extern u8  g_ScriptVars[4];
+extern u8 g_ScriptVars[4];
 /* The same four bytes as one word. */
-extern u32 g_ScriptVarsWord;
+FAKE_ALIAS_DECL(u32 g_ScriptVarsWord);
 
 /* The four bytes and the word as one record: a store through it is a member store. */
 typedef union {

@@ -1,6 +1,8 @@
 #include "magic226_03.h"
 
-/* D_801EEC00 */
-MagicModule g_BMagicModule = {0x1BE,
-                              {{(Callback)BMagic_MeteorStrikeInit, (Callback)Effect_RequestTargetOnTimerZero,
-                                (Callback)Effect_MarkDamagedOnZeroTick}}};
+static EMIModuleId                                  s_BMagicModuleId = 0x1BE;
+/* D_801EEC04 */
+MagicModuleStepHandlers g_BMagicOverlayModeHandlers ALIGNED(4)       = {
+    {(Callback)BMagic_MeteorStrikeInit, (Callback)Effect_RequestTargetOnTimerZero,
+     (Callback)Effect_MarkDamagedOnZeroTick}
+};

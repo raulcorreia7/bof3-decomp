@@ -13,9 +13,9 @@
 #define AREA_SPIN_SCALE_BASE 8
 #define AREA_SPIN_FADE       0
 
-extern u8       D_80144F5B;
-extern u8       D_80144F5C;
-extern u8       D_80146110;
+FAKE_ALIAS_DECL(u8 D_80144F5B);
+FAKE_ALIAS_DECL(u8 D_80144F5C);
+FAKE_ALIAS_DECL(u8 D_80146110);
 extern Callback D_801F3ED8[];
 extern Callback D_801F3EE4[];
 extern u8       D_801F3EF4[];

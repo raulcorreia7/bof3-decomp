@@ -6,14 +6,14 @@
 /* rsin/rcos take 4096 (ONE) units per turn. */
 #define SCE10EFF_ORBIT_STEPS          128
 #define SCE10EFF_ORBIT_STEP_SHIFT     5
-#define SCN_EFFECT_STATE_STEP_COUNT   15
+#define SCN_EFFECT_STATE_STEP_COUNT   3
 #define SCE10EFF_ORBIT_ANGLE(counter) (((counter) & (SCE10EFF_ORBIT_STEPS - 1)) << SCE10EFF_ORBIT_STEP_SHIFT)
 
 /* Project the orbit step into the scratchpad pair and advance the position. Kept: as an inline the frame shrinks 4 bytes (ra at 16(sp), retail 20(sp)); the do/while form moves bytes. */
 #define SCENE_PROJECT_ORBIT_STEP(depth)                                              \
     SELF(SceneBandEffect)->ticker++;                                                 \
                                                                                      \
-    work                        = g_Self;                                            \
+    work                        = SELF(SceneBandEffect);                             \
     counter                     = work->orbit_counter + 1;                           \
     work->orbit_counter         = counter;                                           \
     angle                       = SCE10EFF_ORBIT_ANGLE(counter);                     \
@@ -22,7 +22,7 @@
     g_ScratchPad.cells.words[0] = (depth);                                           \
                                                                                      \
     velocity     = rcos(angle) * g_ScratchPad.cells.words[0];                        \
-    work         = g_Self;                                                           \
+    work         = SELF(SceneBandEffect);                                            \
     work->proj.x = g_SceneBandParent->proj.x + velocity;                             \
                                                                                      \
     velocity                      = rsin(*angle_cell) * g_ScratchPad.cells.words[0]; \
@@ -62,7 +62,7 @@ ASSERT_OFFSET(SceneBandEffect, proj_z, 0x3E);
 ASSERT_SIZE(SceneBandEffect, 0x40);
 
 /* Data, in address order. */
-extern s32              D_1F800004;
+/* D_1F800004 declared in sys/scratchpad.h. */
 /* D_801D2708 */
 extern Callback         g_SceneBandEffectStates[SCN_EFFECT_STATE_STEP_COUNT];
 /* D_801D2714 */

@@ -40,8 +40,10 @@ void Battle_EndToArea(void);
 void Battle_ClearSlotPending(u32 slot);
 /* func_801E2314 */
 void Battle_RequestEnemyScript(u32 script_index);
-u8   func_801E30F8(void);
-u8   func_801E3160(void);
+/* func_801E30F8 */
+u8   Battle_IsEnemyBlocked(void);
+/* func_801E3160 */
+u8   Battle_IsEnemyBlockedOnce(void);
 /* func_801E54EC */
 void Battle_DefeatEnemy(void);
 /* func_801E567C */

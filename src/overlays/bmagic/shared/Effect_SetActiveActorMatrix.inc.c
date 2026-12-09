@@ -4,7 +4,7 @@ MATCH static void Effect_SetActiveActorMatrix(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;
-    long    flags;
+    s32     flags;
 
     BMAGIC_SET_ACTOR_MATRIX_SPAN(g_BattleEffectBattler);
 }

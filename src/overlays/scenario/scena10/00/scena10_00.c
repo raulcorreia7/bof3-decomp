@@ -1078,7 +1078,7 @@ MATCH void Scene_RunGuildDock(void) {
         case 21:
             if (g_ScriptVars[0] == 0) {
                 Game_ClearScriptActive();
-                func_801C1E3C(0);
+                Game_ScenarioDispatch(0);
                 Scene_SpawnDockActor();
                 SYS_SetFlag(g_SceneFlags, 0xB);
                 g_ScenarioState.step     = 0;
@@ -1301,7 +1301,7 @@ MATCH void Scene_RunAnglerFight(void) {
             break;
         case 2:
             if (g_ScriptVars[0] == 0x20) {
-                func_801BFE34(0x220000, 0x1A8000, 0x24);
+                Game_BattleStartEncounter(0x220000, 0x1A8000, 0x24);
                 g_ScenarioState.sub_step = 3;
             }
             break;
@@ -1553,7 +1553,7 @@ MATCH void Scene_RunSeaVoyage(void) {
             if (g_ScriptVars[0] != 1) {
                 break;
             }
-            func_801C1E3C(1);
+            Game_ScenarioDispatch(1);
             Game_RequestAreaChange(AREA_ID_BOAT_FROM_JUNK_TOWN, 0x50000, 0x460000, AREA_ENTRY_MAP_LOADING);
             g_GameEntryMode          = 0;
             g_ScenarioState.sub_step = 0x13;
@@ -1982,7 +1982,7 @@ MATCH void Scene_RunZigVoyage(void) {
         case 2:
             if (WINDOW_EFFECT_IDLE()) {
                 g_AreaDrawFlags = 0;
-                func_801C1E3C(2);
+                Game_ScenarioDispatch(2);
                 g_ScenarioState.sub_step = 3;
             }
             break;
@@ -2218,7 +2218,7 @@ MATCH void Scene_RunGaistDuel(void) {
                 Game_SetScriptActive();
                 SYS_SetFlag(g_SceneFlags, 0x3B);
                 g_GameFlags &= ~0x10;
-                func_801C1E3C(3);
+                Game_ScenarioDispatch(3);
                 Scene_SetupParty(4);
                 g_ScenarioState.step     = 0;
                 g_ScenarioState.sub_step = 0;
@@ -2268,7 +2268,7 @@ MATCH void Scene_RunGaistDuel(void) {
             break;
         case 19:
             if (g_ScriptVars[0] == 0x13) {
-                func_801BFE34(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, 0x23);
+                Game_BattleStartEncounter(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, 0x23);
                 Game_BattleStartScripted(BATTLE_ENC_GAIST);
                 g_ScenarioState.sub_step = 20;
             }

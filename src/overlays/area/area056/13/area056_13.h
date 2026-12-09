@@ -6,8 +6,7 @@
 
 #include "overlays/area/worlds/world01.h"
 
-extern u8       D_80144EA0[];
-extern u8       D_80144EA1;
+FAKE_ALIAS_DECL(u8 D_80144EA1);
 /* D_801F3898 */
 extern Callback g_AreaSubStepHandlers[];
 

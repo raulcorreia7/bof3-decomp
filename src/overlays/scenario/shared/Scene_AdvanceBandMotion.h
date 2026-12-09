@@ -9,14 +9,14 @@
     Actor* actor;                                \
     u8     timer;                                \
                                                  \
-    work        = g_Self;                        \
+    work        = SELF(Actor);                   \
     work->vel.x = work->vel.x ADD work->args[0]; \
     work->vel.y = work->vel.y ADD work->args[1]; \
     work->vel.z = work->vel.z ADD work->gravity; \
                                                  \
     Camera_SetMatrix(&matrix);                   \
                                                  \
-    actor = g_Self;                              \
+    actor = SELF(Actor);                         \
     PROJECT(&actor->pos.x, &actor->vel.x);       \
                                                  \
     timer              = SELF(Actor)->timer - 1; \

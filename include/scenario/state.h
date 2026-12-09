@@ -3,6 +3,7 @@
 
 #include "common/callback.h"
 #include "types.h"
+#include "match/match.h"
 
 /* Copied whole from the save image 0x801448D8 by etc/start/08 SAVE_RunLoadRestore.
  * scenario_id selects the overlay and its handler table (func_801A782C); flags_01
@@ -29,7 +30,7 @@ typedef struct SceneEventState {
 ASSERT_SIZE(SceneEventState, 3);
 
 /* The live scene event; the overlay entries set mode and selection and the handlers dispatch on step. */
-extern SceneEventState g_SceneEventState; /* g_SceneEventMode */
+FAKE_ALIAS_DECL(SceneEventState g_SceneEventState); /* g_SceneEventMode */
 
 typedef struct ScenarioState {
     s8  scenario_id;
@@ -81,6 +82,6 @@ typedef struct ScenarioHandlers {
     s8 (*call)(s32, s32);
 } ScenarioHandlers;
 
-ASSERT_SIZE(ScenarioHandlers, 0x14);
+ASSERT_PSX_SIZE(ScenarioHandlers, 0x14);
 
 #endif

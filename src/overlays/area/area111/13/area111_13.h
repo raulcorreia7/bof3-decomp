@@ -18,11 +18,10 @@ extern u8       D_801F5BFC[][4];
 /* The cell grid's nibble table: four bytes per row, one nibble per cell. */
 extern u8       D_801F5C18[][4];
 /* g_SceneEventStep read unsigned: func_801F3EE8 switches on a byte load. */
-extern u8       g_SceneEventStep_u8[];
+FAKE_ALIAS_DECL(u8 g_SceneEventStep_u8[]);
 
 void func_801F4604(s32 cell_x, s32 cell_y, s32 tile_value);
 
-void func_801A4BC0(s32 column, s32 row, s32 code);
 /* sig-kept: the engine and this overlay share the 12-byte ScriptState record (once the engine's GameCursorState). */
 /* func_801AC768 */
 void Area_SetActorMode(ScriptState* cursor_state, s32 mode_byte, s32 value_18, s32 value_1C, s32 extra_value);

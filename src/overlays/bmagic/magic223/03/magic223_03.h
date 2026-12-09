@@ -5,10 +5,6 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern s32 D_1F800004;
-
-extern s32      D_1F800008;
-extern s32      D_1F80000C;
 /* D_801EFC40 */
 extern Callback g_BMagicTempestGustModeHandlers[];
 /* D_801EFC44 */

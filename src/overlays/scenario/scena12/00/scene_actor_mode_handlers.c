@@ -4,15 +4,16 @@
 Callback g_SceneEntityDispatch[3] = {Scene_RunActorStep, Scene_RunActorStep_801F73CC, Scene_BoostCounterRun};
 
 /* D_801FD184 */
-Callback g_SceneActorStepHandlers[5] = {Scene_BoostCounterInit, Scene_StepCounter, Scene_StartScript,
-                                        Scene_StepCounter_801F7410, Scene_StartScript_801F7518};
+Callback g_SceneActorStepHandlers[3]   = {Scene_BoostCounterInit, Scene_StepCounter, Scene_StartScript};
+/* D_801FD190 */
+Callback g_SceneCounterStepHandlers[2] = {Scene_StepCounter_801F7410, Scene_StartScript_801F7518};
 
 /* D_801FD198 */
 Callback         g_SceneActorModeHandlers[3] = {Scene_BeamStart, Scene_BeamUpdate, Scene_ClearActor};
 /* D_801FD1A4 */
 ScenarioHandlers g_Scenario12Handlers        = {
     Scene_RunFrame,
-    (void (*)(void*))Scene_DispatchActor,
+    Scene_DispatchActor,
     Scene_Scenario12TestStepTrigger,
     Scene_Scenario12TestArriveTrigger,
     Scene_Scenario12TestCellTrigger,

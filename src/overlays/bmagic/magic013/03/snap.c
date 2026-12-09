@@ -199,7 +199,7 @@ MATCH static void BMagic_SnapUpperMatrix(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;
-    long    flags;
+    s32     flags;
 
     PushMatrix();
     switch (SELF(PartyMember)->facing) {
@@ -233,7 +233,7 @@ MATCH static void BMagic_SnapLowerMatrix(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;
-    long    flags;
+    s32     flags;
 
     PushMatrix();
     switch (SELF(PartyMember)->facing) {
@@ -261,8 +261,8 @@ MATCH static void BMagic_SnapLowerMatrix(void) {
 /* func_801EF79C */
 MATCH static void BMagic_SnapWaveDrawRingA(void) {
     POLY_G4* prim;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     s32      i;
     s32      tpage;
 
@@ -272,17 +272,19 @@ MATCH static void BMagic_SnapWaveDrawRingA(void) {
 /* func_801EFAA8 */
 MATCH static void BMagic_SnapWaveDrawRingB(void) {
     POLY_G4* prim;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     s32      i;
     s32      tpage;
 
     MAGIC013_DRAW_WAVE_BAND(80);
 }
 
+static Callback s_BMagicSnapSlotModeHandlers[];
+
 /* func_801EFDB4 */
 MATCH static void BMagic_SnapSlotUpdate(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 7), mode, g_Self);
+    SYS_DISPATCH_TASK(s_BMagicSnapSlotModeHandlers, mode, g_Self);
 }
 
 /* func_801EFDF8 */
@@ -344,7 +346,7 @@ MATCH static void BMagic_SnapSparkMatrix(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;
-    long    flags;
+    s32     flags;
 
     PushMatrix();
     setVector(&rot, 0, 0, BMAGIC_PHASE_ANGLE(SELF(PartyMember)->arg.count));
@@ -354,8 +356,8 @@ MATCH static void BMagic_SnapSparkMatrix(void) {
 /* func_801F0164 */
 MATCH static void BMagic_SnapSparkDraw(void) {
     POLY_F3* prim;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
 
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256), NULL);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
@@ -365,8 +367,8 @@ MATCH static void BMagic_SnapSparkDraw(void) {
     setVector(&g_ScratchPadVectors[0], (u32)rsin(0) >> 8, (u32)rcos(0) >> 8, 0);
     setVector(&g_ScratchPadVectors[1], (u32)rsin(DEG(120)) >> 8, (u32)rcos(DEG(120)) >> 8, 0);
     setVector(&g_ScratchPadVectors[2], (u32)rsin(DEG(240)) >> 8, (u32)rcos(DEG(240)) >> 8, 0);
-    RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
-                  (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+    RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (s32*)&prim->x0,
+                  (s32*)&prim->x1, (s32*)&prim->x2, &depth, &flag);
     setRGB0(prim, RANDOM_MASK(0xF) * SELF(PartyMember)->arg.count, RANDOM_MASK(0xF) * SELF(PartyMember)->arg.count,
             RANDOM_MASK(0xF) * SELF(PartyMember)->arg.count);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_F3));
@@ -389,4 +391,7 @@ static Callback s_BMagicSnapWaveStepHandlers[5] = {BMagic_SnapWaveStart, Effect_
                                                    BMagic_SnapWaveBurst, BMagic_SnapWaveSwing, BMagic_SnapWaveEnd};
 
 /* D_801F03D4 */
-u8 g_BMagicSnapWaveAngles[8] = {16, 8, 0, 24, 248, 253, 30, 128};
+u8 g_BMagicSnapWaveAngles[4] = {16, 8, 0, 24};
+
+/* D_801F03D8 */
+static Callback s_BMagicSnapSlotModeHandlers[1] = {BMagic_SnapSparkUpdate};

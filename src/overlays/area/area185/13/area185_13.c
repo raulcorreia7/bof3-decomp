@@ -41,7 +41,7 @@ MATCH void func_801F3474(void) {
             g_ScratchPadVectors[0].vy =
                 g_ScratchPad.screen[1] + (((rcos(angle) * ((i << 4) + (g_FrameCount & 0xF)) * 5)) >> 16);
             g_ScratchPadVectors[0].vz = -0x340 - (rsin(((i << 4) + (g_FrameCount & 0xF)) * 5) >> 5);
-            RotTransPers(g_ScratchPadVectors, (long*)&tile->x0, (long*)&p, (long*)&flag);
+            RotTransPers(g_ScratchPadVectors, (s32*)&tile->x0, (s32*)&p, (s32*)&flag);
 
             Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(TILE_1));
         }

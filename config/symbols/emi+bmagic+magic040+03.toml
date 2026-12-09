@@ -1,13 +1,13 @@
 ["emi/bmagic/magic040/03"]
-Battle_MarkDamaged = { addr = 0x800A9820, alias = true, source = "Marks the selected battlers as damaged." }
+Battle_MarkDamaged = { addr = 0x800A9820, type = "func", alias = true, source = "Marks the selected battlers as damaged." }
 Battle_TryStatChange = { addr = 0x800AED5C, type = "func", source = "Changes the battler's stat multiplier stat_index (0 power, 1 defense, 2 agility, 3 intelligence) by the action's ability power: it makes the battler the current target, copies its stats to g_BattleCalcStats and calls Battle_AddAbilityStat, which skips the change when Battle_PickAbility's roll fails; restores the target and returns true when the change lands. battle/15 owns the body." }
 Battle_ProjectRange = { addr = 0x800AF764, type = "func", source = "Projects the battle range to the screen." }
-Battle_AllocEffect = { addr = 0x801E590C, alias = true, source = "Claims a free battle effect slot." }
+Battle_AllocEffect = { addr = 0x801E590C, type = "func", alias = true, source = "Claims a free battle effect slot." }
 Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer, state and flag byte of the shared BattleEffect work record; every effect countdown calls it first. battle/03 owns the body." }
-g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
-g_BattleEffects = { addr = 0x801EC330, alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
-g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
-s_BMagicEnlightenRayStepHandlers = { addr = 0x801EEC10, type = "Magic040StepHandlers", source = "Step handlers of magic040 (War Shout's sibling in this image), run by header.step (byte 0x02) from func_801EEF8C; the eight Callback slots are copied to a local table first." }
+g_BattleEffectBattler = { addr = 0x801EB4E0, type = "PartyMember*", size = 0x4, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
+g_BattleEffects = { addr = 0x801EC330, type = "BattleEffect", alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
+g_BMagicModule = { addr = 0x801EEC00, type = "MagicModule", size = 0x10, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
+s_BMagicEnlightenRayStepHandlers = { addr = 0x801EEC10, type = "Magic040StepHandlers", size = 0x10, source = "Step handlers of magic040 (War Shout's sibling in this image), run by header.step (byte 0x02) from func_801EEF8C; the eight Callback slots are copied to a local table first." }
 BMagic_DispatchMode = { addr = 0x801EEC20, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the module head's three callbacks in magic040 (Enlighten)." }
 BMagic_EnlightenStart = { addr = 0x801EEC80, type = "func", source = "Enlighten effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_EnlightenApply = { addr = 0x801EEDFC, type = "func", source = "Enlighten effect routine: apply. Role read from the body, with the port's routine at the same address as evidence." }
@@ -25,4 +25,4 @@ BMagic_EnlightenAnchorToActor = { addr = 0x801EF430, type = "func", source = "En
 BMagic_EnlightenRaysDrawLines = { addr = 0x801EF600, type = "func", source = "Enlighten effect routine: rays draw lines. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_EnlightenRaysDrawDisc = { addr = 0x801EF7FC, type = "func", source = "Enlighten effect routine: rays draw disc. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DrawShrinkingRing = { addr = 0x801EFA3C, type = "func", size = 0x230, source = "Draws 32 additive LINE_F2 segments in the shrinking gray ring around the effect in magic040 (Enlighten)." }
-g_BMagicEffectModeHandlers = { addr = 0x801EFC6C, source = "Handlers of magic040 (Enlighten), run by header.mode (byte 0x01)." }
+g_BMagicEffectModeHandlers = { addr = 0x801EFC6C, type = "Callback", size = 0x8, source = "Handlers of magic040 (Enlighten), run by header.mode (byte 0x01)." }

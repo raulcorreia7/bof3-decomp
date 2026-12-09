@@ -31,18 +31,13 @@
 #define SND_LAYOUT_COUNT      3                   /* layout rows of the bank tables */
 #define SND_XA_STREAM_COUNT   3                   /* XA streams, each with a slot and a cue table */
 #define WORD_SIGN_BIT         0x80000000u         /* the sign bit of a word */
-#if TARGET_PSX
-#define COPY_KERNEL_ENTRY ((uptr) & D_8016432C) /* resume entry of the stream copy kernel */
-#else
-#ifndef COPY_KERNEL_ENTRY
-#define COPY_KERNEL_ENTRY ((uptr)0)
-#endif
-#endif
-#define MAP_ZONE_COUNT      666 /* records in g_AreaEncounterZones */
-#define MAP_ZONE_LIST_COUNT 200 /* lists in g_EncounterZones, one per map index */
+/* Resume entry of the stream copy kernel on PS1; host default lives in match.h. */
+#define COPY_KERNEL_ENTRY     (FAKE((uptr) & D_8016432C) PORT(DECOMP_COPY_KERNEL_ENTRY))
+#define MAP_ZONE_COUNT        666 /* records in g_AreaEncounterZones */
+#define MAP_ZONE_LIST_COUNT   200 /* lists in g_EncounterZones, one per map index */
 /* The tone a record reader looked up last. */
-#define SE_TONE(vab_header) MEM_PTR(VagAtr, D_8018B40C + (vab_header))
-#define g_SceneRecord       (*(RecordKey*)&g_ScenarioState)
+#define SE_TONE(vab_header)   MEM_PTR(VagAtr, D_8018B40C + (vab_header))
+#define g_SceneRecord         (*(RecordKey*)&g_ScenarioState)
 
 /* Kept: as an inline the row literal folds into `addiu` where retail shifts first (instruction 4 differs in 4 of 4 members); the member also returns from inside. */
 #define SLUS_SELECT_ANSWER_MESSAGE(row, delay0, delay1)                                         \
@@ -80,78 +75,84 @@
         g_SndSELayer0SPUVoice = (se_records)[g_SndSERecord * 4 + 3]; \
         break;
 
+/* Retail SE records in bank 6 can carry program == 4, reading past g_VABProgramOffsets[4] into g_VABToneOffsets[0] (0x0000). */
+#define VAB_PROGRAM_OFFSET(prog)                                                                         \
+    (FAKE(g_VABProgramOffsets[(prog)])                                                                   \
+         PORT(((u32)(prog) < 4U) ? g_VABProgramOffsets[(prog)]                                           \
+                                 : (((u32)(prog) - 4U < 80U) ? g_VABToneOffsets[(prog) - 4U] : (u16)0)))
+
 /* Bank record reader: loads record g_SndSERecord of the bank's record table into layer 0 and fills one more layer on each next voice (wrapping at 24). */
-#define SLUS_READ_BANK_SE_HEAD(bank, se_records, tones)                                                               \
-    s32 record;                                                                                                       \
-    s16 program;                                                                                                      \
-    s16 tone;                                                                                                         \
-    s16 voice;                                                                                                        \
-                                                                                                                      \
-    g_SndSEVABId          = (bank);                                                                                   \
-    record                = g_SndSERecord * 4;                                                                        \
-    g_SndSEAliasBank      = (se_records)[record];                                                                     \
-    program               = (se_records)[record + 1] & EMI_SE_PROGRAM_MASK;                                           \
-    g_SndSELayer0Program  = program;                                                                                  \
-    g_SndSEUseVolume      = (se_records)[record + 1] & EMI_SE_USE_VOLUME_FLAG;                                        \
-    tone                  = (se_records)[record + 2] >> 4;                                                            \
-    g_SndSELayer0Tone     = tone;                                                                                     \
-    g_SndSERetrigger      = (se_records)[record + 2] & EMI_SE_COMPARE_MASK;                                           \
-    D_8018B40C            = g_VABProgramOffsets[program] + VAB_TONE_TABLE + g_VABToneOffsets[tone];                   \
-    g_SndSELayer0Note     = SE_TONE((tones))->min;                                                                    \
-    g_SndSELayer0Fine     = SE_TONE((tones))->shift;                                                                  \
-    g_SndSELayer0Pan      = SE_TONE((tones))->pan;                                                                    \
-    g_SndSELayer0VolumeL  = SE_TONE((tones))->vol;                                                                    \
-    g_SndSELayer0VolumeR  = SE_TONE((tones))->vol;                                                                    \
-    voice                 = (se_records)[record + 3] & EMI_SE_VOICE_MASK;                                             \
-    g_SndSELayer0SPUVoice = voice;                                                                                    \
-    g_SndSELayers         = (se_records)[record + 3] & EMI_SE_LAYER_MASK;                                             \
-    if (g_SndSELayers != 0) {                                                                                         \
-        g_SndSELayers = g_SndSELayers >> 5;                                                                           \
-        switch (g_SndSELayers) {                                                                                      \
-            case 3:                                                                                                   \
-                g_SndSELayer3Program = (se_records)[g_SndSERecord * 4 + 1] & EMI_SE_PROGRAM_MASK;                     \
-                g_SndSELayer3Tone    = g_SndSELayer0Tone + g_SndSELayers;                                             \
-                g_SndSELayer3Note    = g_SndSELayer0Note;                                                             \
-                g_SndSELayer3Fine    = g_SndSELayer0Fine;                                                             \
-                D_8018B40C =                                                                                          \
-                    g_VABProgramOffsets[g_SndSELayer3Program] + VAB_TONE_TABLE + g_VABToneOffsets[g_SndSELayer3Tone]; \
-                g_SndSELayer3VolumeL  = SE_TONE((tones))->vol;                                                        \
-                g_SndSELayer3VolumeR  = SE_TONE((tones))->vol;                                                        \
-                g_SndSELayer3Pan      = SE_TONE((tones))->pan;                                                        \
-                g_SndSELayer3SPUVoice = g_SndSELayer0SPUVoice + 3;                                                    \
-                if (g_SndSELayer3SPUVoice >= 24) {                                                                    \
-                    g_SndSELayer3SPUVoice = g_SndSELayer0SPUVoice + 3 - 24;                                           \
-                }                                                                                                     \
-            case 2:                                                                                                   \
-                g_SndSELayer2Program = (se_records)[g_SndSERecord * 4 + 1] & EMI_SE_PROGRAM_MASK;                     \
-                g_SndSELayer2Tone    = g_SndSELayer0Tone + g_SndSELayers;                                             \
-                g_SndSELayer2Note    = g_SndSELayer0Note;                                                             \
-                g_SndSELayer2Fine    = g_SndSELayer0Fine;                                                             \
-                D_8018B40C =                                                                                          \
-                    g_VABProgramOffsets[g_SndSELayer2Program] + VAB_TONE_TABLE + g_VABToneOffsets[g_SndSELayer2Tone]; \
-                g_SndSELayer2VolumeL  = SE_TONE((tones))->vol;                                                        \
-                g_SndSELayer2VolumeR  = SE_TONE((tones))->vol;                                                        \
-                g_SndSELayer2Pan      = SE_TONE((tones))->pan;                                                        \
-                g_SndSELayer2SPUVoice = g_SndSELayer0SPUVoice + 2;                                                    \
-                if (g_SndSELayer2SPUVoice >= 24) {                                                                    \
-                    g_SndSELayer2SPUVoice = g_SndSELayer0SPUVoice + 2 - 24;                                           \
-                }                                                                                                     \
-            case 1:                                                                                                   \
-                g_SndSELayer1Program = (se_records)[g_SndSERecord * 4 + 1] & EMI_SE_PROGRAM_MASK;                     \
-                g_SndSELayer1Tone    = g_SndSELayer0Tone + g_SndSELayers;                                             \
-                g_SndSELayer1Note    = g_SndSELayer0Note;                                                             \
-                g_SndSELayer1Fine    = g_SndSELayer0Fine;                                                             \
-                D_8018B40C =                                                                                          \
-                    g_VABProgramOffsets[g_SndSELayer1Program] + VAB_TONE_TABLE + g_VABToneOffsets[g_SndSELayer1Tone]; \
-                g_SndSELayer1VolumeL  = SE_TONE((tones))->vol;                                                        \
-                g_SndSELayer1VolumeR  = SE_TONE((tones))->vol;                                                        \
-                g_SndSELayer1Pan      = SE_TONE((tones))->pan;                                                        \
-                g_SndSELayer1SPUVoice = g_SndSELayer0SPUVoice + 1;                                                    \
-                if (g_SndSELayer1SPUVoice >= 24) {                                                                    \
-                    g_SndSELayer1SPUVoice = g_SndSELayer0SPUVoice + 1 - 24;                                           \
-                }                                                                                                     \
-                break;                                                                                                \
-        }                                                                                                             \
+#define SLUS_READ_BANK_SE_HEAD(bank, se_records, tones)                                                              \
+    s32 record;                                                                                                      \
+    s16 program;                                                                                                     \
+    s16 tone;                                                                                                        \
+    s16 voice;                                                                                                       \
+                                                                                                                     \
+    g_SndSEVABId          = (bank);                                                                                  \
+    record                = g_SndSERecord * 4;                                                                       \
+    g_SndSEAliasBank      = (se_records)[record];                                                                    \
+    program               = (se_records)[record + 1] & EMI_SE_PROGRAM_MASK;                                          \
+    g_SndSELayer0Program  = program;                                                                                 \
+    g_SndSEUseVolume      = (se_records)[record + 1] & EMI_SE_USE_VOLUME_FLAG;                                       \
+    tone                  = (se_records)[record + 2] >> 4;                                                           \
+    g_SndSELayer0Tone     = tone;                                                                                    \
+    g_SndSERetrigger      = (se_records)[record + 2] & EMI_SE_COMPARE_MASK;                                          \
+    D_8018B40C            = VAB_PROGRAM_OFFSET(program) + VAB_TONE_TABLE + g_VABToneOffsets[tone];                   \
+    g_SndSELayer0Note     = SE_TONE((tones))->min;                                                                   \
+    g_SndSELayer0Fine     = SE_TONE((tones))->shift;                                                                 \
+    g_SndSELayer0Pan      = SE_TONE((tones))->pan;                                                                   \
+    g_SndSELayer0VolumeL  = SE_TONE((tones))->vol;                                                                   \
+    g_SndSELayer0VolumeR  = SE_TONE((tones))->vol;                                                                   \
+    voice                 = (se_records)[record + 3] & EMI_SE_VOICE_MASK;                                            \
+    g_SndSELayer0SPUVoice = voice;                                                                                   \
+    g_SndSELayers         = (se_records)[record + 3] & EMI_SE_LAYER_MASK;                                            \
+    if (g_SndSELayers != 0) {                                                                                        \
+        g_SndSELayers = g_SndSELayers >> 5;                                                                          \
+        switch (g_SndSELayers) {                                                                                     \
+            case 3:                                                                                                  \
+                g_SndSELayer3Program = (se_records)[g_SndSERecord * 4 + 1] & EMI_SE_PROGRAM_MASK;                    \
+                g_SndSELayer3Tone    = g_SndSELayer0Tone + g_SndSELayers;                                            \
+                g_SndSELayer3Note    = g_SndSELayer0Note;                                                            \
+                g_SndSELayer3Fine    = g_SndSELayer0Fine;                                                            \
+                D_8018B40C =                                                                                         \
+                    VAB_PROGRAM_OFFSET(g_SndSELayer3Program) + VAB_TONE_TABLE + g_VABToneOffsets[g_SndSELayer3Tone]; \
+                g_SndSELayer3VolumeL  = SE_TONE((tones))->vol;                                                       \
+                g_SndSELayer3VolumeR  = SE_TONE((tones))->vol;                                                       \
+                g_SndSELayer3Pan      = SE_TONE((tones))->pan;                                                       \
+                g_SndSELayer3SPUVoice = g_SndSELayer0SPUVoice + 3;                                                   \
+                if (g_SndSELayer3SPUVoice >= 24) {                                                                   \
+                    g_SndSELayer3SPUVoice = g_SndSELayer0SPUVoice + 3 - 24;                                          \
+                }                                                                                                    \
+            case 2:                                                                                                  \
+                g_SndSELayer2Program = (se_records)[g_SndSERecord * 4 + 1] & EMI_SE_PROGRAM_MASK;                    \
+                g_SndSELayer2Tone    = g_SndSELayer0Tone + g_SndSELayers;                                            \
+                g_SndSELayer2Note    = g_SndSELayer0Note;                                                            \
+                g_SndSELayer2Fine    = g_SndSELayer0Fine;                                                            \
+                D_8018B40C =                                                                                         \
+                    VAB_PROGRAM_OFFSET(g_SndSELayer2Program) + VAB_TONE_TABLE + g_VABToneOffsets[g_SndSELayer2Tone]; \
+                g_SndSELayer2VolumeL  = SE_TONE((tones))->vol;                                                       \
+                g_SndSELayer2VolumeR  = SE_TONE((tones))->vol;                                                       \
+                g_SndSELayer2Pan      = SE_TONE((tones))->pan;                                                       \
+                g_SndSELayer2SPUVoice = g_SndSELayer0SPUVoice + 2;                                                   \
+                if (g_SndSELayer2SPUVoice >= 24) {                                                                   \
+                    g_SndSELayer2SPUVoice = g_SndSELayer0SPUVoice + 2 - 24;                                          \
+                }                                                                                                    \
+            case 1:                                                                                                  \
+                g_SndSELayer1Program = (se_records)[g_SndSERecord * 4 + 1] & EMI_SE_PROGRAM_MASK;                    \
+                g_SndSELayer1Tone    = g_SndSELayer0Tone + g_SndSELayers;                                            \
+                g_SndSELayer1Note    = g_SndSELayer0Note;                                                            \
+                g_SndSELayer1Fine    = g_SndSELayer0Fine;                                                            \
+                D_8018B40C =                                                                                         \
+                    VAB_PROGRAM_OFFSET(g_SndSELayer1Program) + VAB_TONE_TABLE + g_VABToneOffsets[g_SndSELayer1Tone]; \
+                g_SndSELayer1VolumeL  = SE_TONE((tones))->vol;                                                       \
+                g_SndSELayer1VolumeR  = SE_TONE((tones))->vol;                                                       \
+                g_SndSELayer1Pan      = SE_TONE((tones))->pan;                                                       \
+                g_SndSELayer1SPUVoice = g_SndSELayer0SPUVoice + 1;                                                   \
+                if (g_SndSELayer1SPUVoice >= 24) {                                                                   \
+                    g_SndSELayer1SPUVoice = g_SndSELayer0SPUVoice + 1 - 24;                                          \
+                }                                                                                                    \
+                break;                                                                                               \
+        }                                                                                                            \
     }
 
 #define SLUS_READ_BANK_SE(bank, se_records, tones)                    \
@@ -180,15 +181,15 @@ typedef struct EMIDecodeContext {
     u32        spill[8];   /* 0x20-0x3C outer caller s0-s7, reloaded by LZ77_RestoreRegisters */
 } EMIDecodeContext;
 
-ASSERT_OFFSET(EMIDecodeContext, spill, 0x20);
-ASSERT_SIZE(EMIDecodeContext, 0x40);
+ASSERT_PSX_OFFSET(EMIDecodeContext, spill, 0x20);
+ASSERT_PSX_SIZE(EMIDecodeContext, 0x40);
 
 typedef struct PanelSortDepth {
     s32 depth;                                       /* 0x00 - z and z0 as one word; bit 31 tags a live row */
     u8  pad_04[sizeof(PanelSortItem) - sizeof(s32)]; /* matches PanelSortItem stride on 32-bit and 64-bit */
 } PanelSortDepth;
 
-ASSERT_SIZE(PanelSortDepth, 0xC);
+ASSERT_PSX_SIZE(PanelSortDepth, 0xC);
 
 /* The SPU voice record the sound units index: _SsReadDeltaValue walks the byte stream through cursor at +0x04 and accumulates at +0x80, _SsVmSetSeqVol sets the rate byte at +0x12 and the volume/pan pair at +0x74/+0x76. */
 typedef struct SoundVoice {
@@ -204,13 +205,13 @@ typedef struct SoundVoice {
     u8  pad_84[0x28]; /* +0x84 */
 } SoundVoice;
 
-ASSERT_SIZE(SoundVoice, 0xac);
+ASSERT_PSX_SIZE(SoundVoice, 0xac);
 
 typedef struct EmiRingSteps {
     uptr steps[6];
 } EmiRingSteps;
 
-ASSERT_SIZE(EmiRingSteps, 0x18);
+ASSERT_PSX_SIZE(EmiRingSteps, 0x18);
 
 typedef void (*BundleOpcodeCallback)(void* record);
 typedef void (*CellDrawCallback)(u8* record, s32 cell_x, s32 cell_y);
@@ -270,48 +271,40 @@ typedef union OverlaySlotCursor {
     EMITocEntry* slots; /* 0x00 */
 } OverlaySlotCursor;
 
-ASSERT_SIZE(OverlaySlotCursor, 0x4);
+ASSERT_PSX_SIZE(OverlaySlotCursor, 0x4);
 
 typedef s8 (*ActorMovementCallback)(void* entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script,
                                     u8 flags);
 
 /* Data. */
 
-/* Retail data D_80180000-D_801DFFFF and scratchpad (one declaration each). */
-extern u8  D_1F800004;
-extern u32 D_1F80000C;
-
-/* Retail data below D_80145000 (one declaration each). */
-extern s32 D_80010004;
-#if TARGET_PSX || !defined(D_800327A0)
-extern EMIDecodeContext D_800327A0[];
-#endif
-extern u8 D_800E3800;
+/* Scratchpad and low-RAM arena aliases live in sys/scratchpad.h, slus/exports.h, and area/area.h. */
+FAKE_ALIAS_DECL(EMIDecodeContext D_800327A0[]);
 
 /* D_80143740 */
 extern u32           g_AreaCellPackets[];
 /* SLUS-only state: overlays declare these addresses with their own views, so the registry does not emit them; g_SysThreads stays in sys/sched.h. */
 /* D_80143E70 */
 extern struct XF_HDR g_LogoHeader;
-extern s16           g_ScrollHeight[]; /* low half (+2) of the big-endian 0x80143F84 scroll word */
-extern s32           D_80144967;
+FAKE_ALIAS_DECL(s16 g_ScrollHeight[]); /* low half (+2) of the big-endian 0x80143F84 scroll word */
+FAKE_ALIAS_DECL(s32 D_80144967);
 /* Retail data D_80145000-D_80146FFF (one declaration each). */
-extern s32           D_80145030;
+FAKE_ALIAS_DECL(s32 D_80145030);
 /* D_80145990 */
-extern OT_TYPE       g_GfxLayerLinks[][GFX_LAYER_COUNT];
+extern OT_TYPE  g_GfxLayerLinks[][GFX_LAYER_COUNT];
 /* D_801459D0 */
-extern OT_TYPE*      g_GfxOTHeads[GFX_LAYER_COUNT];
+extern OT_TYPE* g_GfxOTHeads[GFX_LAYER_COUNT];
 /* D_801459F8 */
-extern void*         g_SysSectorBuffer;
+extern void*    g_SysSectorBuffer;
 /* D_801459FC */
-extern u8*           g_GfxUploadCursor;
-extern u16           D_80145A54[];
+extern u8*      g_GfxUploadCursor;
 /* Pad repeat decoder state words; shop also reads them (func_801D5D98). */
 /* Text cursor cells: the draw-text entry seeds them and the line printer computes with them. */
-extern u16           D_80145ACA;
-extern u16           D_80145ACC;
-extern u8            D_80145E9B[];
-extern u8            D_8014626C[];
+extern u16      D_80145ACA;
+extern u16      D_80145ACC;
+/* D_80145E9B declared in game/state.h. */
+/* D_8014626C */
+FAKE_ALIAS_DECL(ActorBase D_8014626C);
 /* D_80146450 */
 FAKE_ALIAS_DECL(volatile u32 g_EmiStartSector);
 /* D_80146454 */
@@ -345,67 +338,64 @@ FAKE_ALIAS_DECL(volatile u8 g_EmiRingStates[]);
 /* D_80146678 */
 FAKE_ALIAS_DECL(u32 g_EmiSlotSectors[]);
 /* D_8014677C */
-extern EMIBank               g_EmiBanks[SND_BANK_COUNT];
+extern EMIBank g_EmiBanks[SND_BANK_COUNT];
 /* D_80146780 */
-extern volatile EMIAudioLink g_EmiBankLinks[];
+FAKE_ALIAS_DECL(volatile EMIAudioLink g_EmiBankLinks[]);
 /* D_80146808 */
-extern volatile u32          g_EmiSectorCursor;
+extern volatile u32 g_EmiSectorCursor;
 /* D_80146810 */
-extern s32                   g_SndXAEndSector;
+FAKE_ALIAS_DECL(s32 g_SndXAEndSector);
 /* D_80146814 */
-extern s32                   g_SndXACurrentSector;
-extern s16                   D_80146818;
-extern s8                    D_8014682F;
-extern s8                    D_80146832;
+FAKE_ALIAS_DECL(s32 g_SndXACurrentSector);
+FAKE_ALIAS_DECL(s16 D_80146818);
+FAKE_ALIAS_DECL(s8 D_8014682F);
+FAKE_ALIAS_DECL(s8 D_80146832);
 /* D_80146840 */
-extern u8                    g_EmiStreamMode;
-extern OverlaySlotCursor     D_80146844;
+extern u8                g_EmiStreamMode;
+extern OverlaySlotCursor D_80146844;
 /* D_80146848 */
-extern u32*                  g_EmiHeaderEntryCount;
+extern u32*              g_EmiHeaderEntryCount;
 /* D_8014684C */
-extern RECT                  g_EmiUploadRect;
-extern u8                    D_80146855;
-extern u8                    D_80146856;
-extern volatile u32          D_80146858;
-extern volatile u32          D_8014685C;
+extern RECT              g_EmiUploadRect;
+extern volatile u32      D_80146858;
+extern volatile u32      D_8014685C;
 /* Retail data D_80147000-D_8014FFFF (one declaration each). */
-extern PanelSortItem         D_80147CFC[];
-extern u8                    D_8014871C[];
-extern u8                    D_80148798[];
-extern u8                    D_80148814[];
-extern u8                    D_80148890[];
-extern u8                    D_8014890C[];
-extern u8                    D_80148988[];
+FAKE_ALIAS_DECL(u8 D_8014871C[]);
+FAKE_ALIAS_DECL(u8 D_80148798[]);
+FAKE_ALIAS_DECL(u8 D_80148814[]);
+FAKE_ALIAS_DECL(u8 D_80148890[]);
+FAKE_ALIAS_DECL(u8 D_8014890C[]);
+FAKE_ALIAS_DECL(u8 D_80148988[]);
 /* D_80148A18 */
-extern s32                   g_SndBank0Header;
+extern s32 g_SndBank0Header;
 /* D_80148A1C */
-extern s32                   g_SndBank1Header;
+extern s32 g_SndBank1Header;
 /* D_80148A20 */
-extern s32                   g_SndBank2Header;
+extern s32 g_SndBank2Header;
 /* D_80148A24 */
-extern s32                   g_SndBank3Header;
+extern s32 g_SndBank3Header;
 /* D_80148A28 */
-extern s32                   g_SndBank4Header;
+FAKE_ALIAS_DECL(s32 g_SndBank4Header);
 /* D_80148A2C */
-extern s32                   g_SndBank5Header;
+FAKE_ALIAS_DECL(s32 g_SndBank5Header);
 /* D_80148A30 */
-extern s32                   g_SndBank6Header;
+FAKE_ALIAS_DECL(s32 g_SndBank6Header);
 /* D_80148A34 */
-extern s32                   g_SndBank0Sequence;
+extern s32 g_SndBank0Sequence;
 /* D_80148A38 */
-extern s32                   g_SndBank1Sequence;
+extern s32 g_SndBank1Sequence;
 /* D_80148A3C */
-extern s32                   g_SndBank2Sequence;
+extern s32 g_SndBank2Sequence;
 /* D_80148A40 */
-extern s32                   g_SndBank3Sequence;
+extern s32 g_SndBank3Sequence;
 /* D_80148A44 */
-extern s32                   g_SndBank4Sequence;
+FAKE_ALIAS_DECL(s32 g_SndBank4Sequence);
 /* D_80148A48 */
-extern s32                   g_SndBank5Sequence;
+FAKE_ALIAS_DECL(s32 g_SndBank5Sequence);
 /* D_80148A4C */
-extern s32                   g_SndBank6Sequence;
-extern PanelSortItem         D_80147D08[]; /* == &D_80147CFC[1] */
-extern PanelSortDepth        D_80147D0C[]; /* == &D_80147CFC[1].z */
+FAKE_ALIAS_DECL(s32 g_SndBank6Sequence);
+extern PanelSortItem  D_80147D08[100];
+extern PanelSortDepth D_80147D0C[]; /* == &D_80147D08[0].z */
 
 static inline s32 PanelSort_GetDepth(s32 row) {
     if (sizeof(PanelSortItem) == 0xC) {
@@ -422,52 +412,49 @@ static inline void PanelSort_SetDepth(s32 row, s32 depth) {
     }
 }
 
-extern MATRIX      D_801481B8;
-extern CameraAngle D_801481D8;
+extern MATRIX D_801481B8;
 /* D_801481F0 */
-extern s32         g_CameraAngleStepValue;
+FAKE_ALIAS_DECL(s32 g_CameraAngleStepValue);
 /* D_801481F4 */
-extern s32         g_CameraAngleStepFrames;
+extern s32 g_CameraAngleStepFrames;
 /* D_80148200 */
-extern s32         g_CameraAngleStepDelta;
-extern u8          D_8014820C;
+FAKE_ALIAS_DECL(s32 g_CameraAngleStepDelta);
 /* The work-record table: Area_AddActor appends g_Self, Area_DrawActors sorts it by the s16 at +0x3E. */
 /* D_80148214 */
-extern Actor*      g_AreaDrawActors[];
+extern Actor* g_AreaDrawActors[];
 /* D_8014828C */
-extern sptr        g_AreaGridActors[];
-extern u8          D_80148332[];
+extern sptr   g_AreaGridActors[];
+/* D_80148332 declared in battle/records.h. */
 /* D_801486A0 */
-extern u8          g_SndBankSE[SND_BANK_COUNT][124];
-extern u16         D_80148A04;
-extern u16         D_80148A06;
-extern u16         D_80148A0C;
-extern u16         D_80148A0E;
+extern u8     g_SndBankSE[SND_BANK_COUNT][124];
+extern u16    D_80148A04;
+extern u16    D_80148A06;
+extern u16    D_80148A0C;
+extern u16    D_80148A0E;
 /* D_80148A18 */
-extern s32         g_SndBankHeaders[SND_BANK_COUNT];
+extern s32    g_SndBankHeaders[SND_BANK_COUNT];
 /* D_80148A34 */
-extern s32         g_SndBankSequences[SND_BANK_COUNT];
+extern s32    g_SndBankSequences[SND_BANK_COUNT];
 /* D_80149010 */
-extern u16         g_SndVoicePan[];
+extern u16    g_SndVoicePan[];
 /* D_80149040 */
-extern u16         g_SndVoiceTargetPan[];
+extern u16    g_SndVoiceTargetPan[];
 /* D_80149070 */
-extern u16         g_SndVoicePanPosition[];
+extern u16    g_SndVoicePanPosition[];
 /* D_801490A3 */
-extern u8          g_UIMessageChoiceStep;
+FAKE_ALIAS_DECL(u8 g_UIMessageChoiceStep);
 /* D_801490AC */
-extern u8*         g_UIMessageScript;
+FAKE_ALIAS_DECL(u8* g_UIMessageScript);
 
-extern u8                          D_801490B8[]; /* base form: UI_TextDrawGlyph takes its address and reads [0] */
-extern s8                          D_801490BA[];
-extern u8                          D_801490BB[];
+FAKE_ALIAS_DECL(u8 D_801490B8[]); /* base form: UI_TextDrawGlyph takes its address and reads [0] */
+FAKE_ALIAS_DECL(s8 D_801490BA[]);
+FAKE_ALIAS_DECL(u8 D_801490BB[]);
 /* D_801490BC */
-extern MenuState                   g_UIMessageWindow;
-extern s16                         D_801490C8; /* cue counter; reads sign at the < 9 test and zero-extends elsewhere */
-extern s16                         D_801490CA;
+FAKE_ALIAS_DECL(MenuState g_UIMessageWindow);
+FAKE_ALIAS_DECL(s16 D_801490C8); /* cue counter; reads sign at the < 9 test and zero-extends elsewhere */
+FAKE_ALIAS_DECL(s16 D_801490CA);
 /* D_801490CE */
-extern u8                          g_UIPanelPlacement;
-extern s32                         D_801490D7;
+FAKE_ALIAS_DECL(u8 g_UIPanelPlacement);
 extern s32                         D_801492FC;
 extern s32                         D_80149300;
 extern s32                         D_80149304;
@@ -669,7 +656,7 @@ extern u16                         D_8018B41A;
 /* D_8018B450 */
 extern SpuVoiceAttr                g_SndReservedVoiceAttr;
 /* D_8018B490 */
-extern CdlLOC                      g_EmiSectorPosition;
+extern EmiSectorHeader             g_EmiSectorPosition;
 /* D_8018B4A0 */
 extern u8                          g_EmiVRAMType;
 /* D_8018B4A4 */
@@ -877,111 +864,112 @@ extern u8                      D_801F6AD0;
 extern const CallbackHandlers9 g_UIPanels;
 
 /* Retail function prototypes (one declaration each). */
-s8                                Area_FindOverlappingActor(void);
+s8          Area_FindOverlappingActor(void);
 /* func_8014FB80 */
-extern void                       UI_TextQueueGlyph(s16 x, s16 y, u16 clut, u8 shade);
+extern void UI_TextQueueGlyph(s16 x, s16 y, u16 clut, u8 shade);
 /* func_80150E48 */
-void                              UI_MessageUpdateEnd(void);
+void        UI_MessageUpdateEnd(void);
 /* func_80150E98 */
-void                              UI_MessageWaitEndInput(void);
+void        UI_MessageWaitEndInput(void);
 /* func_80150F08 */
-void                              UI_MessageConfirmWhenClosed(void);
+void        UI_MessageConfirmWhenClosed(void);
 /* func_80150F3C */
-void                              UI_MessageUpdatePage(void);
+void        UI_MessageUpdatePage(void);
 /* func_80150F8C */
-void                              UI_MessageWaitInput(void);
+void        UI_MessageWaitInput(void);
 /* func_8015102C */
-void                              UI_MessagePhaseEnd(void);
+void        UI_MessagePhaseEnd(void);
 /* func_801510DC */
-void                              UI_MessageRunChoice(void);
+void        UI_MessageRunChoice(void);
 /* func_8015115C */
-void                              UI_MessageOpenChoice(void);
+void        UI_MessageOpenChoice(void);
 /* func_801511C8 */
-void                              UI_MessageWaitChoiceReady(void);
+void        UI_MessageWaitChoiceReady(void);
 /* func_80151334 */
-void                              UI_MessageToggleChoiceWindow(void);
+void        UI_MessageToggleChoiceWindow(void);
 /* func_80151480 */
-void                              UI_MessageEndAfterChoice(void);
+void        UI_MessageEndAfterChoice(void);
 /* func_80151538 */
-void                              UI_MessageUpdateScrollChoice(void);
+void        UI_MessageUpdateScrollChoice(void);
 /* func_801515F4 */
-void                              UI_MessageWaitChoiceOpen(void);
+void        UI_MessageWaitChoiceOpen(void);
 /* func_80151710 */
-void                              UI_MessageUpdateStepCloseChoice(void);
+void        UI_MessageUpdateStepCloseChoice(void);
 /* func_801517AC */
-void                              UI_MessageWaitChoiceClosed(void);
+void        UI_MessageWaitChoiceClosed(void);
 /* func_80151820 */
-void                              UI_MessageResumeScript(void);
+void        UI_MessageResumeScript(void);
 /* func_80151844 */
-void                              UI_MessageUpdateBoxEnd(void);
+void        UI_MessageUpdateBoxEnd(void);
 /* func_80151894 */
-void                              UI_MessageTickBoxEnd(void);
+void        UI_MessageTickBoxEnd(void);
 /* func_80151964 */
-void                              UI_MessageChoiceIdle(void);
+void        UI_MessageChoiceIdle(void);
 /* func_80151A98 */
-void                              UI_MessageChoiceRampUpdate(void);
+void        UI_MessageChoiceRampUpdate(void);
 /* func_80151B08 */
-extern void                       UI_MessageChoiceRampBegin(void);
+extern void UI_MessageChoiceRampBegin(void);
 /* func_80151B50 */
-extern void                       UI_MessageChoiceRampStep(void);
+extern void UI_MessageChoiceRampStep(void);
 /* func_80151C00 */
-void                              UI_MessageChoiceBob(void);
+void        UI_MessageChoiceBob(void);
 /* func_80151D3C */
-void                              UI_MessageChoiceShiftUpdate(void);
+void        UI_MessageChoiceShiftUpdate(void);
 /* func_80151D8C */
-void                              UI_MessageChoiceShiftBegin(void);
+void        UI_MessageChoiceShiftBegin(void);
 /* func_80151DCC */
-void                              UI_MessageChoiceShiftStep(void);
+void        UI_MessageChoiceShiftStep(void);
 /* func_80152370 */
-void                              UI_MessageAnswerSet0(void);
+void        UI_MessageAnswerSet0(void);
 /* func_801523D0 */
-void                              UI_MessageAnswerSet1(void);
+void        UI_MessageAnswerSet1(void);
 /* func_80152420 */
-void                              UI_MessageAnswerSet2(void);
+void        UI_MessageAnswerSet2(void);
 /* func_80152470 */
-void                              UI_MessageAnswerSet3(void);
+void        UI_MessageAnswerSet3(void);
 /* func_801524C0 */
-void                              UI_MessageAnswerSet4(void);
-void                              UI_MessageAnswerSet5(void);
-void                              UI_MessageAnswerSet6(void);
-void                              UI_MessageAnswerSet7(void);
-void                              UI_MessageAnswerSet8(void);
-void                              UI_MessageAnswerSet9(void);
-void                              UI_MessageAnswerSet10(void);
-void                              UI_MessageAnswerSet11(void);
-void                              UI_MessageAnswerSet12(void);
-void                              UI_MessageAnswerSet13(void);
-void                              UI_MessageAnswerSet14(void);
-void                              UI_MessageAnswerSet15(void);
+void        UI_MessageAnswerSet4(void);
+void        UI_MessageAnswerSet5(void);
+void        UI_MessageAnswerSet6(void);
+void        UI_MessageAnswerSet7(void);
+void        UI_MessageAnswerSet8(void);
+void        UI_MessageAnswerSet9(void);
+void        UI_MessageAnswerSet10(void);
+void        UI_MessageAnswerSet11(void);
+void        UI_MessageAnswerSet12(void);
+void        UI_MessageAnswerSet13(void);
+void        UI_MessageAnswerSet14(void);
+void        UI_MessageAnswerSet15(void);
 /* The cell record the tile-ring draw is working on. */
-extern s8*                        D_1F800010;
-void                              func_8015642C(u8* obj, s32 x, s32 y);
-void                              func_8015684C(u32* record, s32 cell_x, s32 cell_y);
-void                              func_801569B8(u8* record, s32 cell_x, s32 cell_y);
+/* D_1F800010 declared in sys/scratchpad.h. */
+void        func_8015642C(u8* obj, s32 x, s32 y);
+void        func_8015684C(u32* record, s32 cell_x, s32 cell_y);
+void        func_801569B8(u8* record, s32 cell_x, s32 cell_y);
 /* func_8015763C */
-void                              Area_CellDrawNone(void);
-void                              func_80157644(u32* record, s32 unused_x, s32 unused_y);
-void                              func_801576A0(u32* record, s32 unused_x, s32 unused_y);
-void                              func_801576FC(u8* record);
-void                              func_801583BC(void* obj);
-void                              func_80158830(void* obj);
-void                              func_80158940(void* obj);
+void        Area_CellDrawNone(void);
+void        func_80157644(u32* record, s32 unused_x, s32 unused_y);
+void        func_801576A0(u32* record, s32 unused_x, s32 unused_y);
+void        func_801576FC(u8* record);
+void        func_801583BC(void* obj);
+void        func_80158830(void* obj);
+void        func_80158940(void* obj);
 /* func_8015A9A4 */
-extern void                       Actor_ProjectVisible(void);
-s8                                func_8015AD00(PanelSortItem* sort_list);
-void                              func_8015B2AC(s16* out, s32* in);
+extern void Actor_ProjectVisible(void);
+s8          func_8015AD00(PanelSortItem* sort_list);
+void        func_8015B2AC(s16* out, s32* in);
 /* func_8015B83C */
-u8                                Game_IsGeneFound(u8** cursor);
+u8          Game_IsGeneFound(u8** cursor);
 /* func_80163698 */
-void                              EMI_DoNothing(void);
+void        EMI_DoNothing(void);
 /* func_801642F4 */
-u8*                               LZ77_CopyBytes(u8* dest, const u8* src, u32 count);
-extern void                       func_80167428(void);
+u8*         LZ77_CopyBytes(u8* dest, const u8* src, u32 count);
+extern void func_80167428(void);
 /* func_8016BA04 */
-void                              SND_QuitSPU(void);
+void        SND_QuitSPU(void);
 /* D_8017F8FC */
-extern const BundleOpcodeCallback g_BundleRecordOpcodes
-    []; /* interior of g_BundleOpcodes (index 3); a separate symbol keeps Area_BundleRunRecords matching */
+FAKE_ALIAS_DECL(
+    const BundleOpcodeCallback g_BundleRecordOpcodes
+        []); /* interior of g_BundleOpcodes (index 3); a separate symbol keeps Area_BundleRunRecords matching */
 extern u8  D_8017F90D;
 /* func_801A17A0 */
 s32        Actor_StartMessage(ScriptState* entry_record);

@@ -8,8 +8,6 @@
 
 #include "shared/Area_DrawDimQuad.inc.c"
 
-/* The shop panel byte the confirmed answer clears. */
-extern u8 D_8014865F;
 /* The two bytes of the answer pair table, one entry per choice. */
 extern u8 D_801F688C[];
 extern u8 D_801F688D[];
@@ -26,7 +24,7 @@ extern u8 D_801F6898[];
 
 /* The image payload as its byte view; its leading bytes are the fade ramp the
  * transition step walks. */
-extern u8 D_801F4DF0[];
+extern u8 area188_13_payload[];
 
 /* The scrolling halfword and the selection byte the store paths write. */
 
@@ -63,7 +61,7 @@ static inline void Area_DrawFadeQuad(void) {
     POLY_G4* prim;
 
     if (SELF(Actor)->timer++ >= 16) {
-        D_801F68A0         = D_801F4DF0[D_801F689C];
+        D_801F68A0         = area188_13_payload[D_801F689C];
         SELF(Actor)->timer = 0;
         if (D_801F689C++ != 0) {
             D_801F689C = 0;

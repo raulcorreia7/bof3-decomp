@@ -1,10 +1,10 @@
 ["emi/boss/boss033/16"]
 Battle_MarkDamaged = { addr = 0x800A9820, type = "func", source = "Marks the selected battlers as damaged." }
 Battle_FindActorByEntry = { addr = 0x800AC7D0, type = "func", source = "battle routine; role read from the body and its callers" }
-Battle_ClearActorEntry = { addr = 0x800AC934, alias = true }
-Battle_IsInRangeDepth = { addr = 0x800AF5FC, alias = true }
-g_BattleScrollDeltas = { addr = 0x800B44C0, alias = true, source = "The camera scroll step of each scroll direction." }
-g_EmiOverlayHeader = { addr = 0x800C1800, source = "the overlay prologue word every overlay starts with, as the menu and commu images" }
+Battle_ClearActorEntry = { addr = 0x800AC934, type = "func", alias = true }
+Battle_IsInRangeDepth = { addr = 0x800AF5FC, type = "func", alias = true }
+g_BattleScrollDeltas = { addr = 0x800B44C0, type = "BattleScrollDelta", size = 0x8, alias = true, source = "The camera scroll step of each scroll direction." }
+g_EmiOverlayHeader = { addr = 0x800C1800, type = "OverlayHeader", size = 0x4, source = "the overlay prologue word every overlay starts with, as the menu and commu images" }
 Boss_RunMode = { addr = 0x800C1804, type = "func", source = "body runs the table the task mode byte selects" }
 Boss_InitEnemyScript = { addr = 0x800C1848, type = "func", source = "body points the enemy at its script, mode handler and steps (Boss_StartEnemyScript)" }
 Boss_RunStep = { addr = 0x800C18A0, type = "func", source = "body runs the table the task step byte selects" }
@@ -35,15 +35,15 @@ Boss_EndDiveEffect = { addr = 0x800C24DC, type = "func", source = "Restores the 
 Boss_UpdateAfterimage = { addr = 0x800C256C, type = "func", source = "Dispatches the dive afterimage steps and queues its actor." }
 Boss_InitAfterimage = { addr = 0x800C25D4, type = "func", source = "Initializes the semi-transparent fading tint on a dive afterimage." }
 Effect_ShakeScreen = { addr = 0x800C26A4, type = "func", source = "Sets the three screen shake offsets (bytes 0x5D to 0x5F) to -16 times the effect ticker (byte 0x0B) and counts the effect timer (byte 0x09) down, clearing the effect at the wrap past zero in the boss033 battle." }
-g_BossEnemyScript = { addr = 0x800C2744, source = "enemy script passed to Boss_StartEnemyScript" }
-g_BossEnemyActions = { addr = 0x800C2750, source = "enemy actions passed to Boss_StartEnemyScript" }
-g_BossModeHandlers = { addr = 0x800C275C, source = "table of Boss_RunMode" }
-g_BossStepHandlers = { addr = 0x800C278C, source = "table of Boss_RunStep" }
-g_BossRetreatStepHandlers = { addr = 0x800C2798, source = "table Boss_UpdateStep2 dispatches by its mode, step or sub-step index" }
-g_BossEnemyScriptModeHandlers = { addr = 0x800C27A0, source = "table of Boss_EnemyScriptMode" }
-g_BossDiveEffectModeHandlers = { addr = 0x800C27AC, source = "table Boss_UpdateModeEnemy2 dispatches by its mode, step or sub-step index" }
-g_BossDiveStepHandlers = { addr = 0x800C27B4, source = "Step handlers for the swooping dive attack effect." }
-g_BossAfterimageStepHandlers = { addr = 0x800C27D0, source = "Step handlers for the fading dive afterimage effect." }
+g_BossEnemyScript = { addr = 0x800C2744, size = 0xC, source = "enemy script passed to Boss_StartEnemyScript" }
+g_BossEnemyActions = { addr = 0x800C2750, size = 0xC, source = "enemy actions passed to Boss_StartEnemyScript" }
+g_BossModeHandlers = { addr = 0x800C275C, type = "Callback", size = 0x30, source = "table of Boss_RunMode" }
+g_BossStepHandlers = { addr = 0x800C278C, type = "Callback", size = 0xC, source = "table of Boss_RunStep" }
+g_BossRetreatStepHandlers = { addr = 0x800C2798, type = "Callback", size = 0x8, source = "table Boss_UpdateStep2 dispatches by its mode, step or sub-step index" }
+g_BossEnemyScriptModeHandlers = { addr = 0x800C27A0, type = "Callback", size = 0xC, source = "table of Boss_EnemyScriptMode" }
+g_BossDiveEffectModeHandlers = { addr = 0x800C27AC, type = "Callback", size = 0x8, source = "table Boss_UpdateModeEnemy2 dispatches by its mode, step or sub-step index" }
+g_BossDiveStepHandlers = { addr = 0x800C27B4, type = "Callback", size = 0x1C, source = "Step handlers for the swooping dive attack effect." }
+g_BossAfterimageStepHandlers = { addr = 0x800C27D0, type = "Callback", size = 0x8, source = "Step handlers for the fading dive afterimage effect." }
 Battle_EndVictory = { addr = 0x801DDED8, type = "func", alias = true, source = "Ends the battle in victory: sets the battle phase to the result mode at step 1, which plays the victory sequence, poses the party and opens the result panel. Boss battles call it from their ending hook when the result is a victory." }
 Battle_EndDefeat = { addr = 0x801DDF00, type = "func", alias = true, source = "Ends the battle in defeat: sets the battle phase to the result mode at step 2, which plays the defeat sequence and shows the defeat message. Boss battles call it from their ending hook when the result is not a victory." }
-g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
+g_BattleEffectBattler = { addr = 0x801EB4E0, type = "PartyMember*", size = 0x4, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }

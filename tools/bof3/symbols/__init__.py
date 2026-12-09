@@ -13,6 +13,11 @@ SPLIT = f"{CONFIG}/symbols"
 _NAME = re.compile(r"^[A-Za-z_]\w*$")
 _TYPE = re.compile(r"^[A-Za-z_][\w*]*$")
 _KEYS = ("addr", "type", "size", "source", "alias", "field")
+#: Built-in symbol types spimdisasm accepts in Splat symbol files (plus any capitalized custom type).
+_SPLAT_TYPES = frozenset(
+    "func label alabel jtbl jtbl_label asciz char char* String Char Vec3f "
+    "u8 s8 vu8 vs8 u16 s16 vu16 vs16 u32 s32 vu32 vs32 u64 s64 vu64 vs64 f32 f64".split()
+)
 
 
 class LinkError(Exception):
@@ -34,7 +39,7 @@ class Entry(NamedTuple):
     def attributes(self) -> str:
         """The Splat attribute text of the row (no evidence, no link-only marks)."""
         parts = []
-        if self.type:
+        if self.type and (self.type in _SPLAT_TYPES or self.type[0].isupper()):
             parts.append(f"type:{self.type}")
         if self.size:
             parts.append(f"size:0x{self.size:X}")

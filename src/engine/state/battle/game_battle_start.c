@@ -114,7 +114,7 @@ phase2:
         phase2_base = (u8*)g_Game.members + off;
         FAKE_BARRIER(); /* FAKE: preserves the retail register allocation. */
         phase2_rec  = phase2_base;
-        g_GameState = phase2_rec;
+        g_GameState = (PartyMember*)phase2_rec;
         SELF_SET(phase2_rec);
         do {
             base               = (u8*)((phase2_rec[0x05] << 6) + (uptr)tbl);
@@ -231,7 +231,7 @@ MATCH void Game_BattlePlaceMembers(void) {
         do {
             i           = 0;
             rec         = (u8*)g_Game.members + rec_off;
-            g_GameState = rec;
+            g_GameState = (PartyMember*)rec;
             SELF_SET(rec);
             key = ((PartyMember*)rec)->chr.character_id;
             while (1) {
@@ -300,7 +300,7 @@ MATCH bool Game_BattleIsPartyInPlace(void) {
     }
     for (i = 0; i < g_Game.party_size; i++) {
         work        = (u8*)g_Game.members + i * sizeof(PartyMember);
-        g_GameState = work;
+        g_GameState = (PartyMember*)work;
         SELF_SET(work);
         for (j = 0; j < BATTLE_PARTY_CHARACTERS_COUNT; j++) {
             if (g_PartyFieldOrder[j] == ((PartyMember*)work)->chr.character_id) {
@@ -407,7 +407,7 @@ MATCH void Game_BattleRunPartyAnims(void) {
     i = 0;
     while (i < g_PartySize) {
         work        = (u8*)g_Game.members + i * sizeof(PartyMember);
-        g_GameState = work;
+        g_GameState = (PartyMember*)work;
         SELF_SET(work);
         Script_AnimStepLoop();
         i++;
@@ -509,7 +509,7 @@ MATCH void Game_BattleStartEncounter(s32 origin_x, s32 origin_y, s32 scroll_mode
         do {
             type        = 0;
             record      = (u8*)g_Game.members + offset;
-            g_GameState = record;
+            g_GameState = (PartyMember*)record;
             SELF_SET(record);
             key = ((PartyMember*)record)->chr.character_id;
             while (1) {
@@ -907,7 +907,7 @@ MATCH static s32 func_801C0E48(void) {
         next   = count + 1;
         record = &((u8*)g_Game.members)[count * sizeof(PartyMember)];
         SELF_SET(record);
-        g_Game.current = record;
+        g_Game.current = (PartyMember*)record;
         *state         = next;
         if (g_Game.party_size != 1) {
             if (next == g_Game.party_size) {
@@ -938,7 +938,12 @@ MATCH static s32 func_801C0F9C(u8 source_row) {
         }
     }
 check_prev:
+#ifdef AVOID_UB
+    /* Retail evaluates with member_index == 0; MIPS srav masks the shift count to 5 bits (-1 & 31 == 31). */
+    if ((((u32)g_Game.flags >> ((u32)(g_Game.gather.member_index - 0x1) & 0x1Fu)) & 1) == 0) {
+#else
     if (((g_Game.flags >> (g_Game.gather.member_index - 0x1)) & 1) == 0) {
+#endif
         goto reload_slot;
     }
 select_slot:

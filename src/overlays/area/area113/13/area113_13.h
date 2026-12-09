@@ -6,5 +6,4 @@
 
 #include "overlays/area/worlds/world02.h"
 
-extern u8 D_801454EC;
 #endif

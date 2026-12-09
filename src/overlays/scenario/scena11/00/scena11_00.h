@@ -6,7 +6,7 @@
 #include "overlays/scenario/scenario.h"
 #include <strings.h>
 
-extern s16      D_801492DA;
+FAKE_ALIAS_DECL(s16 D_801492DA);
 /* D_801FAEC0 */
 extern Callback g_SceneEntityTypeHandlers[];
 /* D_801FAF24 */
@@ -14,10 +14,7 @@ extern Callback g_SceneEntityTypeHandlers[];
 /* D_801FAECC */
 extern u8               g_SceneTreeDropModes[];
 extern ScenarioHandlers g_Scenario11Handlers;
-extern u16              g_AreaCameraOffsetZHalf;
-
-extern Vec3S32 D_801481E8;
-extern Vec3S32 D_801481F8;
+FAKE_ALIAS_DECL(u16 g_AreaCameraOffsetZHalf);
 
 void Scene_CafeRun(void);
 void Scene_IngredientHuntRun(void);

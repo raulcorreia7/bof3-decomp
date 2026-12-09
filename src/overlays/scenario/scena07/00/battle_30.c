@@ -36,7 +36,7 @@ MATCH void Scene_RunGisshanBattle(void) {
             if (g_ScriptVars[0] != 2) {
                 break;
             }
-            func_801BFE34(TO_COORD(74), TO_COORD(34), 0x1E);
+            Game_BattleStartEncounter(TO_COORD(74), TO_COORD(34), 0x1E);
             Scene_SetupParty(0);
             g_ScenarioState.sub_step = 3;
             break;

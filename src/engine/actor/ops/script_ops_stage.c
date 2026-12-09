@@ -80,7 +80,7 @@ MATCH u8 Script_OpsRunStage(ScriptState* state, ScriptStream table, u8 value) {
                 entry                      = g_AreaLoads[g_GameArea.area_id];
                 byte                       = SCRIPT_ARG8(table, state, 1);
                 list                       = entry->actor_indices;
-                g_GameState->u.field.index = list[byte];
+                g_GameState->u.field.index = PSX_PACK_ADDR(list[byte]);
             } else {
                 state->script_index = SCRIPT_ARG8(table, state, 1);
             }

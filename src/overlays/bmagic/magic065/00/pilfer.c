@@ -28,14 +28,14 @@ MATCH void BMagic_PilferStart(void) {
     SELF(PartyMember)->arg.count   = 0x1E;
     SELF(PartyMember)->header.mode += 1;
     Battle_SelectActiveBattlerScript(12, 2);
-    slot                                      = func_801E590C(1, 0x45);
-    D_801EC330[slot & BYTE_MASK].target.party = SELF(PartyMember);
-    row                                       = (Battler*)&g_Game.members[g_Battle.active_battler];
-    *(Battler*)&D_801EC330[slot & BYTE_MASK]  = *row;
-    D_801EC330[slot & BYTE_MASK].slot_mode    = 1;
-    D_801EC330[slot & BYTE_MASK].header.mode  = 0;
-    D_801EC330[slot & BYTE_MASK].header.step  = 0;
-    D_801EC330[slot & BYTE_MASK].effect_type  = 69;
+    slot                                           = func_801E590C(1, 0x45);
+    g_BattleEffects[slot & BYTE_MASK].target.party = SELF(PartyMember);
+    row                                            = (Battler*)&g_Game.members[g_Battle.active_battler];
+    *(Battler*)&g_BattleEffects[slot & BYTE_MASK]  = *row;
+    g_BattleEffects[slot & BYTE_MASK].slot_mode    = 1;
+    g_BattleEffects[slot & BYTE_MASK].header.mode  = 0;
+    g_BattleEffects[slot & BYTE_MASK].header.step  = 0;
+    g_BattleEffects[slot & BYTE_MASK].effect_type  = 69;
     SELF(PartyMember)->param.timer++;
     g_BattleEffectBattler->header.flags |= ACTOR_FLAG_HIDDEN;
 

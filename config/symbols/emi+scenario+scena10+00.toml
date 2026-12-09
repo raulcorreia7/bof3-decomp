@@ -1,18 +1,20 @@
 ["emi/scenario/scena10/00"]
 UI_WindowDrawPanelBox = { addr = 0x80159B9C, type = "func", source = "Draws a window panel box at x, y of w by h tiles: a dark translucent tile, the window texture in the current style over it, a grey outline and a darker line outside each edge. The resident image owns the body." }
-g_SceneOverlayHeader = { addr = 0x801F6C00, source = "the overlay prologue every overlay starts with, as the menu and commu images" }
-g_FormatString = { addr = 0x801F6C04, source = "Start of the scena10 string data: the %s format used to print an item name; the %02d and %2d formats follow." }
-g_SceneCountFormat = { addr = 0x801F6C08, source = "Two-digit decimal format string for item counts in the parts window." }
-g_ScenePartCountFormat = { addr = 0x801F6C10, source = "Prefix and two-digit format string for ship part counts on the parts board." }
-jtbl_801F6C18 = { addr = 0x801F6C18, type = "Callback", source = "The switch table of func_801F86D8: the jump targets of its jr dispatch." }
-jtbl_801F6C50 = { addr = 0x801F6C50, type = "Callback", source = "The switch table of func_801F8C00: the jump targets of its jr dispatch." }
-jtbl_801F6CB8 = { addr = 0x801F6CB8, type = "Callback", source = "The switch table of func_801F95B8: the jump targets of its jr dispatch." }
-jtbl_801F6D10 = { addr = 0x801F6D10, type = "Callback", source = "The switch table of func_801FA010: the jump targets of its jr dispatch." }
-jtbl_801F6D90 = { addr = 0x801F6D90, type = "Callback", source = "The switch table of func_801FA6BC: the jump targets of its jr dispatch." }
-jtbl_801F6DC0 = { addr = 0x801F6DC0, type = "Callback", source = "The switch table of func_801FA98C: the jump targets of its jr dispatch." }
-jtbl_801F6E90 = { addr = 0x801F6E90, type = "Callback", source = "The switch table of func_801FC280: the jump targets of its jr dispatch." }
-jtbl_801F6EE8 = { addr = 0x801F6EE8, type = "Callback", source = "The switch table of func_801FC900: the jump targets of its jr dispatch." }
-jtbl_801F6F00 = { addr = 0x801F6F00, type = "Callback", source = "The switch table of func_801FCD80: the jump targets of its jr dispatch." }
+Game_BattleStartEncounter = { addr = 0x801BFE34, type = "func", source = "Starts the encounter: records the formation origin the camera scrolls from, saves each member's position into g_AreaEncounterPlacement.party, sets the scroll direction from the mode row and faces every member along the route. Twenty-one encounter triggers call it." }
+Game_ScenarioDispatch = { addr = 0x801C1E3C, type = "func", source = "calls the scenario handler selected by scenario id and index" }
+g_SceneOverlayHeader = { addr = 0x801F6C00, type = "u32", size = 0x4, source = "the overlay prologue every overlay starts with, as the menu and commu images" }
+g_FormatString = { addr = 0x801F6C04, type = "char", size = 0x4, source = "Start of the scena10 string data: the %s format used to print an item name; the %02d and %2d formats follow." }
+g_SceneCountFormat = { addr = 0x801F6C08, type = "char", size = 0x8, source = "Two-digit decimal format string for item counts in the parts window." }
+g_ScenePartCountFormat = { addr = 0x801F6C10, type = "char", size = 0x8, source = "Prefix and two-digit format string for ship part counts on the parts board." }
+jtbl_801F6C18 = { addr = 0x801F6C18, type = "Callback", size = 0x38, source = "The switch table of func_801F86D8: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801F6C50 = { addr = 0x801F6C50, type = "Callback", size = 0x68, source = "The switch table of func_801F8C00: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801F6CB8 = { addr = 0x801F6CB8, type = "Callback", size = 0x58, source = "The switch table of func_801F95B8: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801F6D10 = { addr = 0x801F6D10, type = "Callback", size = 0x80, source = "The switch table of func_801FA010: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801F6D90 = { addr = 0x801F6D90, type = "Callback", size = 0x30, source = "The switch table of func_801FA6BC: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801F6DC0 = { addr = 0x801F6DC0, type = "Callback", size = 0xD0, source = "The switch table of func_801FA98C: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801F6E90 = { addr = 0x801F6E90, type = "Callback", size = 0x58, source = "The switch table of func_801FC280: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801F6EE8 = { addr = 0x801F6EE8, type = "Callback", size = 0x18, source = "The switch table of func_801FC900: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801F6F00 = { addr = 0x801F6F00, type = "Callback", size = 0x68, source = "The switch table of func_801FCD80: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
 Scene_DispatchEntity = { addr = 0x801F6F68, type = "func", source = "dispatches a scene entity by its callback index" }
 func_801F6F70 = { addr = 0x801F6F70, alias = true, source = "Scene_DispatchEntity+0x8, after its g_Self load; the start the split used before the function was moved back to that load" }
 Scene_PartsWindowsStart = { addr = 0x801F6FAC, type = "func", source = "selects animation bank 0x1EA, zero timer" }
@@ -81,27 +83,27 @@ Party_RemoveMomo = { addr = 0x801FE5B0, type = "func", source = "Clears Momo's j
 Scene_RemoveMomo = { addr = 0x801FE614, type = "func", source = "Removes character 5 (CHAR_ID_MOMO) from the party through Party_MemberRemove, which clears the id from the walking and battle orders and shrinks g_Game.party_size, then restages every party palette through Party_LoadPalettes." }
 Party_KeepOnlyRyuAdult = { addr = 0x801FE63C, type = "func", source = "Removes every member of the party but adult Ryu and loads the palettes." }
 Scene_StashPartyExceptRyuAdult = { addr = 0x801FE6F4, type = "func", source = "Copies the character ids of the party into D_80144908, removes every listed member except adult Ryu (7) and runs Party_LoadPalettes." }
-g_ItemWindowBoxes = { addr = 0x801FE7CC, source = "The window rectangles of the scena10 item scene: outlines, name rows and panels, read by the draw and grow handlers." }
-g_ScenePartSpriteOffset = { addr = 0x801FE804, source = "Screen x and y offset of the ship part preview sprite inside its panel." }
-g_ScenePartCursorPos = { addr = 0x801FE808, source = "Base screen x and y coordinates for the ship parts selection cursor." }
-g_SceneEntityDispatch = { addr = 0x801FE80C, source = "scenario entity dispatch table" }
-g_SceneActorModeHandlers = { addr = 0x801FE820, source = "table of Scene_UpdateActorMode" }
-g_ScenePartGlyphPos = { addr = 0x801FE848, source = "Board-relative positions of the installed ship part indicator glyphs." }
-g_ScenePartsTitle = { addr = 0x801FE874, source = "Title text drawn in the ship parts selection window." }
-g_Scenario10Handlers = { addr = 0x801FE880, source = "The ScenarioHandlers record of scenario 10: g_ScenarioHandlers[10] points at it." }
-g_ScenePartPickups = { addr = 0x801FE894, source = "Cell coordinates, flags, and scripts for the 16 hidden ship part pickups." }
-g_SceneFrameHandlers = { addr = 0x801FE8F4, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
-g_SceneStateHandlers = { addr = 0x801FE900, source = "table of Scene_ModeRun" }
-g_SceneDockNpcSpawn = { addr = 0x801FE938, source = "Spawn bytes and lookup payload for the Machine Guild dock NPC." }
-g_SceneShakeOffsets = { addr = 0x801FE94C, source = "Vertical camera shake offsets indexed by the frame counter." }
-g_SceneAnglerCharIds = { addr = 0x801FE950, source = "Party character priority order for the Steel Beach Angler dialogue." }
-g_SceneAnglerMessages = { addr = 0x801FE954, source = "Area message ids paired with each party member for the Angler encounter." }
-g_SceneDeisCharIds = { addr = 0x801FE95C, source = "Party character priority order for the Deis chamber dialogue." }
-g_SceneDeisMessages = { addr = 0x801FE964, source = "Area message ids paired with each party member for the Deis chamber." }
-g_SceneDockCharIds = { addr = 0x801FE970, source = "Party character priority order for the Machine Guild dock dialogue." }
-g_SceneDockMessages = { addr = 0x801FE974, source = "Area message ids paired with each party member at the Machine Guild dock." }
-g_SceneActorDispatch = { addr = 0x801FE97C, source = "scenario actor dispatch table" }
-g_Scenario10RunHandlers = { addr = 0x801FE9B0, source = "The 6-entry run callback table of scenario 10: D_801CD4C0[10] points at it." }
-g_Scenario10DispatchHandlers = { addr = 0x801FE9C8, source = "The 4-entry dispatch callback table of scenario 10: D_801CD510[10] points at it." }
-g_SceneCameraActorSlot = { addr = 0x801FE9D8, source = "Active spawned actor slot for Scenario 10 camera and UI sequences." }
-g_SceneCameraShaking = { addr = 0x801FE9DC, source = "Flag enabling vertical camera shake during boat and cave cutscenes." }
+g_ItemWindowBoxes = { addr = 0x801FE7CC, type = "RectU16", size = 0x38, source = "The window rectangles of the scena10 item scene: outlines, name rows and panels, read by the draw and grow handlers." }
+g_ScenePartSpriteOffset = { addr = 0x801FE804, type = "u8", size = 0x2, source = "Screen x and y offset of the ship part preview sprite inside its panel." }
+g_ScenePartCursorPos = { addr = 0x801FE808, type = "u8", size = 0x2, source = "Base screen x and y coordinates for the ship parts selection cursor." }
+g_SceneEntityDispatch = { addr = 0x801FE80C, type = "Callback", size = 0x14, source = "scenario entity dispatch table" }
+g_SceneActorModeHandlers = { addr = 0x801FE820, type = "Callback", size = 0x10, source = "table of Scene_UpdateActorMode" }
+g_ScenePartGlyphPos = { addr = 0x801FE848, type = "Pos2", size = 0x2C, source = "Board-relative positions of the installed ship part indicator glyphs." }
+g_ScenePartsTitle = { addr = 0x801FE874, type = "u8", size = 0xC, source = "Title text drawn in the ship parts selection window." }
+g_Scenario10Handlers = { addr = 0x801FE880, type = "ScenarioHandlers", size = 0x14, source = "The ScenarioHandlers record of scenario 10: g_ScenarioHandlers[10] points at it." }
+g_ScenePartPickups = { addr = 0x801FE894, type = "SceneTriggerRow", size = 0x60, source = "Cell coordinates, flags, and scripts for the 16 hidden ship part pickups." }
+g_SceneFrameHandlers = { addr = 0x801FE8F4, type = "Callback", size = 0xC, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
+g_SceneStateHandlers = { addr = 0x801FE900, type = "Callback", size = 0x38, source = "table of Scene_ModeRun" }
+g_SceneDockNpcSpawn = { addr = 0x801FE938, type = "u8", size = 0x14, source = "Spawn bytes and lookup payload for the Machine Guild dock NPC." }
+g_SceneShakeOffsets = { addr = 0x801FE94C, type = "s8", size = 0x4, source = "Vertical camera shake offsets indexed by the frame counter." }
+g_SceneAnglerCharIds = { addr = 0x801FE950, type = "u8", size = 0x4, source = "Party character priority order for the Steel Beach Angler dialogue." }
+g_SceneAnglerMessages = { addr = 0x801FE954, type = "u16", size = 0x8, source = "Area message ids paired with each party member for the Angler encounter." }
+g_SceneDeisCharIds = { addr = 0x801FE95C, type = "u8", size = 0x5, source = "Party character priority order for the Deis chamber dialogue." }
+g_SceneDeisMessages = { addr = 0x801FE964, type = "u16", size = 0xA, source = "Area message ids paired with each party member for the Deis chamber." }
+g_SceneDockCharIds = { addr = 0x801FE970, type = "u8", size = 0x3, source = "Party character priority order for the Machine Guild dock dialogue." }
+g_SceneDockMessages = { addr = 0x801FE974, type = "u16", size = 0x6, source = "Area message ids paired with each party member at the Machine Guild dock." }
+g_SceneActorDispatch = { addr = 0x801FE97C, type = "SceneActorCallback", size = 0x28, source = "scenario actor dispatch table" }
+g_Scenario10RunHandlers = { addr = 0x801FE9B0, type = "Callback", size = 0x18, source = "The 6-entry run callback table of scenario 10: D_801CD4C0[10] points at it." }
+g_Scenario10DispatchHandlers = { addr = 0x801FE9C8, type = "Callback", size = 0x10, source = "The 4-entry dispatch callback table of scenario 10: D_801CD510[10] points at it." }
+g_SceneCameraActorSlot = { addr = 0x801FE9D8, type = "u8", size = 0x1, source = "Active spawned actor slot for Scenario 10 camera and UI sequences." }
+g_SceneCameraShaking = { addr = 0x801FE9DC, type = "u8", size = 0x1, source = "Flag enabling vertical camera shake during boat and cave cutscenes." }

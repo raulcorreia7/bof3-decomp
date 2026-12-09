@@ -1,18 +1,18 @@
 ["emi/bmagic/magic067/03"]
-Battle_ApplyDamageFlags = { addr = 0x800A9610, alias = true, source = "Applies the damage flags to the selected battlers." }
+Battle_ApplyDamageFlags = { addr = 0x800A9610, type = "func", alias = true, source = "Applies the damage flags to the selected battlers." }
 Battle_MarkDamaged = { addr = 0x800A9820, type = "func", source = "Marks the selected battlers as damaged." }
-Battle_QueueModeEffect = { addr = 0x800AEEC8, alias = true }
-Battle_CenterCamera = { addr = 0x800AFD9C, alias = true }
-Battle_SlotIsBlocked = { addr = 0x801DB524, alias = true, source = "Tells whether a battler slot can not be selected." }
+Battle_QueueModeEffect = { addr = 0x800AEEC8, type = "func", alias = true }
+Battle_CenterCamera = { addr = 0x800AFD9C, type = "func", alias = true }
+Battle_SlotIsBlocked = { addr = 0x801DB524, type = "func", alias = true, source = "Tells whether a battler slot can not be selected." }
 Effect_RotatePosition = { addr = 0x801DD350, type = "func", source = "Integrates the effect velocity pairs the effect steps read; battle/03 owns the body." }
-Battle_AllocEffect = { addr = 0x801E590C, alias = true, source = "Claims a free battle effect slot." }
+Battle_AllocEffect = { addr = 0x801E590C, type = "func", alias = true, source = "Claims a free battle effect slot." }
 Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer, state and flag byte of the shared BattleEffect work record; every effect countdown calls it first. battle/03 owns the body." }
-g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
-g_BattleEnemyBattlers = { addr = 0x801EB630, type = "EnemyBattler", size = 0x8C0, source = "Battle enemy battlers, one per enemy slot." }
-g_BattleEffects = { addr = 0x801EC330, alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
-g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
-s_BMagicChillStepHandlers = { addr = 0x801EEC04, source = "table of BMagic_ChillTask: the routine its step byte selects" }
-s_BMagicChillEnemyStepHandlers = { addr = 0x801EEC18, source = "Step handlers for the Chill enemy frost overlay." }
+g_BattleEffectBattler = { addr = 0x801EB4E0, type = "PartyMember*", size = 0x4, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
+g_BattleEnemyBattlers = { addr = 0x801EB630, type = "EnemyBattler", size = 0x8C0, alias = true, source = "Battle enemy battlers, one per enemy slot." }
+g_BattleEffects = { addr = 0x801EC330, type = "BattleEffect", alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
+g_BMagicModule = { addr = 0x801EEC00, size = 0x4, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
+s_BMagicChillStepHandlers = { addr = 0x801EEC04, type = "BMagicChillStepHandlers", size = 0x14, source = "table of BMagic_ChillTask: the routine its step byte selects" }
+s_BMagicChillEnemyStepHandlers = { addr = 0x801EEC18, type = "BMagicChillEnemyStepHandlers", size = 0xC, source = "Step handlers for the Chill enemy frost overlay." }
 BMagic_ChillTask = { addr = 0x801EEC24, type = "func", source = "Chill effect routine: task. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_ChillStart = { addr = 0x801EEC94, type = "func", source = "Chill effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_CountDownTimerCallSelector = { addr = 0x801EEF3C, type = "func", source = "Counts the effect timer (byte 0x09) down; at zero asks the target selector for targets (Battle_ApplyDamageFlags with 0x20) and advances header.mode (byte 0x01) in magic067 (Chill)." }
@@ -40,6 +40,6 @@ BMagic_ChillEnemyRun = { addr = 0x801F038C, type = "func", source = "Runs the en
 BMagic_ChillEnemyStart = { addr = 0x801F03EC, type = "func", source = "Chill effect routine: enemy start. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_AddActor = { addr = 0x801F043C, type = "func", source = "Adds the effect's actor and advances header.step (byte 0x02) once BATTLE_STATE_EFFECT_PLAYING is set in magic067 (Chill)." }
 Effect_End = { addr = 0x801F0498, type = "func", source = "same body as emi/bmagic/magic057/03@0x801EFABC Effect_End" }
-g_BMagicEffectModeHandlers = { addr = 0x801F04B8, source = "Handlers of magic067 (Chill), run by header.mode (byte 0x01) and by header.step (byte 0x02) in its sub-effects." }
-s_BMagicChillRayStepHandlers = { addr = 0x801F04C8, source = "Handlers that BMagic_ChillRayRun runs by the step byte (header.step) in magic067." }
-s_BMagicChillFlashStepHandlers = { addr = 0x801F04D8, source = "Handlers that BMagic_ChillFlashRun runs by the step byte (header.step) in magic067." }
+g_BMagicEffectModeHandlers = { addr = 0x801F04B8, type = "Callback", size = 0x10, source = "Handlers of magic067 (Chill), run by header.mode (byte 0x01) and by header.step (byte 0x02) in its sub-effects." }
+s_BMagicChillRayStepHandlers = { addr = 0x801F04C8, type = "Callback", size = 0x10, source = "Handlers that BMagic_ChillRayRun runs by the step byte (header.step) in magic067." }
+s_BMagicChillFlashStepHandlers = { addr = 0x801F04D8, type = "Callback", size = 0x18, source = "Handlers that BMagic_ChillFlashRun runs by the step byte (header.step) in magic067." }

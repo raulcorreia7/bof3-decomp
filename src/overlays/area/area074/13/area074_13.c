@@ -2,7 +2,7 @@
 #include "area074_13.h"
 
 /* func_801F2C04 */
-MATCH static s32 Area_AnswerMasterApprentice(void) {
+MATCH static void Area_AnswerMasterApprentice(void) {
     s8  sel;
     s32 request;
 

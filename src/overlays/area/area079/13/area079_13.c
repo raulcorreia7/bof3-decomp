@@ -99,7 +99,7 @@ MATCH void func_801F2E68(void) {
 MATCH static void func_801F2EA8(void) {
     Actor* work;
 
-    work = g_Self;
+    work = SELF(Actor);
     if (work->counter != 0) {
         work->pos.x.fixed += D_801F4C84[work->counter & 0xF] << 11;
         work->pos.y.fixed -= D_801F4C84[work->counter & 0xF] << 11;
@@ -826,6 +826,9 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaAreaScripts,
                        NULL};
 
-u16 D_801F4C70[10] = {65535, 65535, 65535, 65535, 65535, 65535, 11880, 32799, 11944, 32799};
+u16 D_801F4C70[6] = {65535, 65535, 65535, 65535, 65535, 65535};
+
+/* D_801F4C7C */
+Callback g_AreaSubStepHandlers[2] = {func_801F2E68, func_801F2EA8};
 
 s8 D_801F4C84[16] = {-1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0};

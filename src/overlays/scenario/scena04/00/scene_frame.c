@@ -537,7 +537,7 @@ MATCH void Scene_RunFrame(void) {
 
 /* func_801F8160 */
 MATCH static void Scene_InitTowerChapter(void) {
-    SCENE_INIT_CHAPTER_FLAGS(D_80144EA8);
+    SCENE_INIT_CHAPTER_FLAGS(D_80144EA8[0]);
 }
 
 /* Momo Tower First Floor: run the scene hand-over for area 0x28, then the area 0x2A, 0x30, 0x36 and 0x41 tail. */
@@ -622,21 +622,28 @@ MATCH static void Scene_MomoTowerHandOver(void) {
                 index = Actor_FindFreeSpawned();
                 *slot = index;
                 if (index != 0xFF) {
-                    D_80143FC8[*slot * 0x74u]             = 1;
-                    D_80143FCD[*slot * 0x74u]             = 0x13;
+                    /* FAKE: retail indexes D_80143FC8/CD/D1 by 0x74-byte PS1 stride; host uses typed g_SpawnedActors. */
+                    FAKE(D_80143FC8[*slot * 0x74u] = 1;)
+                    PORT(g_SpawnedActors[*slot].header.flags = 1;)
+                    FAKE(D_80143FCD[*slot * 0x74u] = 0x13;)
+                    PORT(g_SpawnedActors[*slot].type = 0x13;)
                     g_SpawnedActors[*slot].camera_angle.x = -0xC6;
                     FAKE_BARRIER();
                     g_SpawnedActors[*slot].camera_angle.y = D_801492DA;
                     FAKE_BARRIER();
                     g_SpawnedActors[*slot].camera_angle.z = D_801492DC;
                     FAKE_BARRIER();
-                    D_80143FD1[*slot * 0x74u] = 0x40;
+                    FAKE(D_80143FD1[*slot * 0x74u] = 0x40;)
+                    PORT(g_SpawnedActors[*slot].layer = 0x40;)
                 }
                 index = Actor_FindFreeSpawned();
                 *slot = index;
                 if (index != 0xFF) {
-                    D_80143FC8[*slot * 0x74u] = 1;
-                    D_80143FCD[*slot * 0x74u] = 0x2E;
+                    /* FAKE: retail indexes D_80143FC8/CD by 0x74-byte PS1 stride; host uses typed g_SpawnedActors. */
+                    FAKE(D_80143FC8[*slot * 0x74u] = 1;)
+                    PORT(g_SpawnedActors[*slot].header.flags = 1;)
+                    FAKE(D_80143FCD[*slot * 0x74u] = 0x2E;)
+                    PORT(g_SpawnedActors[*slot].type = 0x2E;)
                 }
             }
         }
@@ -968,16 +975,16 @@ Callback g_SceneEntityDispatch[6] = {Scene_InitLaserBox, Scene_ExpandLaserBox, S
 Callback g_SceneActorModeHandlers[3] = {Scene_InitPlumePath, Scene_PathSpawnParticles, Scene_ClearActor_801F7A64};
 
 /* D_801FA1A4 */
-s32 g_ScenePlumeOffsetsX[16] = {65536, -65536, 0,     0,      65536, -65536, 65536,  -65536,
-                                0,     0,      65536, -65536, 65536, 65536,  -65536, -65536};
+s32 g_ScenePlumeOffsetsX[8] = {65536, -65536, 0, 0, 65536, -65536, 65536, -65536};
+/* D_801FA1C4 */
+s32 g_ScenePlumeOffsetsY[8] = {0, 0, 65536, -65536, 65536, 65536, -65536, -65536};
 
 /* D_801FA1E4 */
 Callback g_SceneSmokeHandlers[3] = {Scene_InitRocketSmoke, Scene_EmitRocketSmoke, Scene_BurstRocketSmoke};
 
 /* D_801FA1F0 */
 ScenarioHandlers g_Scenario04Handlers = {
-    Scene_RunFrame,           (void (*)(void*))Scene_DispatchActor, Scene_CheckTowerStep, Scene_CheckNever,
-    Scene_DispatchByPosition,
+    Scene_RunFrame, Scene_DispatchActor, Scene_CheckTowerStep, Scene_CheckNever, Scene_DispatchByPosition,
 };
 
 /* D_801FA204 */
@@ -987,4 +994,6 @@ Callback g_SceneFrameHandlers[3] = {Scene_InitTowerChapter, Scene_MomoTowerHandO
 Callback g_SceneStateHandlers[3] = {Scene_ModeIdle, Scene_RunTowerVisit, Scene_RunRocketLaunch};
 
 /* D_801FA21C */
-s8 g_SceneBlastTremors[8] = {0, 1, 0, -1, 0, 1, 0, -1};
+s8 g_SceneBlastTremors[4]  = {0, 1, 0, -1};
+/* D_801FA220 */
+s8 g_SceneRocketTremors[4] = {0, 1, 0, -1};

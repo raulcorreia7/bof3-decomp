@@ -1100,7 +1100,7 @@ MATCH void Party_JoinRyuNinaMomoYoung(void) {
     Party_MemberJoin(CHAR_ID_MOMO);
     Party_LoadPalettes();
     g_SaveData.party.order[PARTY_ORDER_BATTLE][0] = 7;
-    D_80144F5E[0]                                 = 8;
+    D_80144F5E                                    = 8;
     D_80144F5F                                    = 5;
 }
 

@@ -108,7 +108,7 @@ void func_801F7A18(void);
 void Area_ClearWorkColumn(void);
 
 /* Scene dispatch table indexed by the mode byte at D_80146872. */
-extern s8     D_80146872;
+FAKE_ALIAS_DECL(s8 D_80146872);
 /* Prototypes the images of this group share. */
 void          func_801D16DC(void);
 FallingSpark* func_801F8394(void);

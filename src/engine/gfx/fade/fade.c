@@ -420,8 +420,8 @@ MATCH static s32 GFX_FadeUpdateScreen(u16* level, s32 delta, char semi_trans, u3
     SetTile(sprite);
     mask      = semi_trans & BYTE_MASK;
     shade     = (*level >> 7);
-    sprite->w = SCREEN_WIDTH;
-    setXY0(sprite, 0, 0);
+    sprite->w = DECOMP_WS_FULLSCREEN_W();
+    setXY0(sprite, DECOMP_WS_FULLSCREEN_X(), 0);
     sprite->h  = SCREEN_HEIGHT;
     sprite->b0 = shade;
     sprite->g0 = shade;

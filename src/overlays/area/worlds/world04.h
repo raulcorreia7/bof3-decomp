@@ -14,9 +14,9 @@
 #define SCRATCH_COLUMN_STRIDE 0x18
 
 /* g_SaveData.desert.clock and .days, and g_SaveData.return_point.pending and .facing, as scalars. */
-extern u16      D_80144F54;
-extern u8       D_80144F56;
-extern u8       D_801455C7;
+FAKE_ALIAS_DECL(u16 D_80144F54);
+FAKE_ALIAS_DECL(u8 D_80144F56);
+FAKE_ALIAS_DECL(u8 D_801455C7);
 /* The battle record rows whose first byte is a slot tag. */
 /* The global state byte the area update gates on. */
 extern u8       D_801F2944;

@@ -1,5 +1,5 @@
 ["emi/world00/area026/13"]
-g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
+g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_UpdateSpinEffect = { addr = 0x801F2C04, type = "func", source = "Dispatches the actor's mode through the spin effect mode table; the port's area 26 runs effect type 33." }
 Area_StartSpinEffect = { addr = 0x801F2C48, type = "func", source = "Starts the spin effect: sets the timer to 10, zeroes the turn angle and advances the mode; the port's effect type 33 start." }
 Area_TurnSpinEffect = { addr = 0x801F2C94, type = "func", source = "Turns the spin effect by 0x1199 a frame until the timer ends, then plays area SE 13 and advances the mode; the port's effect type 33 grow." }
@@ -23,7 +23,7 @@ Area_ResetCameraBGM = { addr = 0x801F3280, type = "func", source = "Resets the c
 Area_SpawnEmotionIcon = { addr = 0x801F32B8, type = "func", source = "Spawns an emotion icon sprite above the party leader." }
 Area_DisableGateWatch = { addr = 0x801F3338, type = "func", source = "Marks the manor gate guard bypassed so his watch check stops." }
 Area_SpawnSpinEffect = { addr = 0x801F3360, type = "func", source = "Spawns the courtyard spin ring effect at the altar position." }
-s_AreaRingSignsX = { addr = 0x801F33FC, source = "X quadrant signs for the four spin ring segments." }
-s_AreaRingSignsY = { addr = 0x801F340C, source = "Y quadrant signs for the four spin ring segments." }
-g_AreaAnswerScriptMessages = { addr = 0x801F4CDC, source = "message id chosen by state in Area_AnswerPickMessageScript" }
-s_AreaEmotionHeights = { addr = 0x801F4CE0, source = "Vertical screen offsets for emotion icons indexed by party leader." }
+s_AreaRingSignsX = { addr = 0x801F33FC, type = "s32", size = 0x10, source = "X quadrant signs for the four spin ring segments." }
+s_AreaRingSignsY = { addr = 0x801F340C, type = "s32", size = 0x10, source = "Y quadrant signs for the four spin ring segments." }
+g_AreaAnswerScriptMessages = { addr = 0x801F4CDC, type = "u16", size = 0x4, source = "message id chosen by state in Area_AnswerPickMessageScript" }
+s_AreaEmotionHeights = { addr = 0x801F4CE0, type = "u8", size = 0x4, source = "Vertical screen offsets for emotion icons indexed by party leader." }

@@ -27,8 +27,8 @@ typedef struct BattleSelection {
 } BattleSelection;
 
 ASSERT_OFFSET(BattleSelection, id, 0x00);
-ASSERT_OFFSET(BattleSelection, callback, 0x04);
-ASSERT_SIZE(BattleSelection, 0x08);
+ASSERT_PSX_OFFSET(BattleSelection, callback, 0x04);
+ASSERT_PSX_SIZE(BattleSelection, 0x08);
 
 /* The byte view of a battle panel task's +0x12 and +0x14 cells. battle/battle/15
  * reads those cells as bytes (Battle_DrawCommandList, Battle_DrawGeneList) and as
@@ -155,8 +155,8 @@ typedef struct BattleMessageSlot {
 
 ASSERT_OFFSET(BattleMessageSlot, flags, 0x00);
 ASSERT_OFFSET(BattleMessageSlot, record_type, 0x01);
-ASSERT_OFFSET(BattleMessageSlot, text, 0x04);
-ASSERT_SIZE(BattleMessageSlot, 0x08);
+ASSERT_PSX_OFFSET(BattleMessageSlot, text, 0x04);
+ASSERT_PSX_SIZE(BattleMessageSlot, 0x08);
 
 extern BattleMessageSlot g_BattleMessages[16];
 
@@ -176,16 +176,16 @@ ASSERT_OFFSET(BattleEventSlot, active, 0x00);
 ASSERT_OFFSET(BattleEventSlot, event_type, 0x01);
 ASSERT_OFFSET(BattleEventSlot, value, 0x02);
 ASSERT_OFFSET(BattleEventSlot, group, 0x03);
-ASSERT_OFFSET(BattleEventSlot, payload, 0x04);
-ASSERT_OFFSET(BattleEventSlot, timer, 0x08);
-ASSERT_OFFSET(BattleEventSlot, text_style, 0x0A);
-ASSERT_SIZE(BattleEventSlot, 0xC);
+ASSERT_PSX_OFFSET(BattleEventSlot, payload, 0x04);
+ASSERT_PSX_OFFSET(BattleEventSlot, timer, 0x08);
+ASSERT_PSX_OFFSET(BattleEventSlot, text_style, 0x0A);
+ASSERT_PSX_SIZE(BattleEventSlot, 0xC);
 
 /* FAKE: g_Battle.ui_mode as a global of its own; the sites that use it match only with a separate symbol. */
-extern volatile u8                  g_BattleUIState;
+FAKE_ALIAS_DECL(volatile u8 g_BattleUIState);
 /* Main-executable battle-selection cell consumed by the countdown arm. */
-extern u8                           g_BattleActionType_nv;
-extern u8                           D_801463B8[];
+FAKE_ALIAS_DECL(u8 g_BattleActionType_nv);
+FAKE_ALIAS_DECL(u8 D_801463B8[]);
 extern volatile BattleSelectionType D_801CA71C[];
 /* D_801EB0B0 */
 extern Offset2S8                    g_BattlePanelOffsets[COMBATANT_COUNT][4];
@@ -193,11 +193,11 @@ extern BattleTurn*                  g_BattleActorTurn;
 /* D_801EB4F0 */
 extern BattleEventSlot              g_BattleEventSlots[8];
 /* A byte view of g_BattleEventSlots: Battle_SetSlotEvent reaches every field by byte offset. */
-extern u8                           g_BattleEventSlotBytes[];
-extern u8                           D_801EB5A8;
+FAKE_ALIAS_DECL(u8 g_BattleEventSlotBytes[]);
+extern u8  D_801EB5A8;
 /* D_801EBF08 */
-extern u8*                          g_BattleMessageSlot;
-extern u8                           D_801EC328;
+extern u8* g_BattleMessageSlot;
+extern u8  D_801EC328;
 /* Queued-slot records at g_BattleEffects (stride 0x78). */
 #define BATTLE_EFFECT_COUNT 48
 
@@ -213,26 +213,33 @@ void              Battle_UpdateItemCommand(void);
 /* func_8009B274 */
 void              Battle_RunEscapeCommand(void);
 void              Battle_TriggerEnemyEvents(void);
-void              func_800A4688(void);
+/* func_800A4688 */
+void              Battle_UpdateGeneStep(void);
 void              Battle_UpdateJumpAttack(void);
 void              func_800A8C60(void);
 void              Battle_UpdateAfterimage(void);
-u8                func_800A94A8(void);
+/* func_800A94A8 */
+u8                Battle_PickRandomLivingSlot(void);
 u8                Battle_PickRandomEnemySlot(void);
-s32               func_800A99AC(void);
-s32               func_800A9A84(void);
-s32               func_800A9B44(void);
+/* func_800A99AC */
+s32               Battle_AnyDamagePending(void);
+/* func_800A9A84 */
+s32               Battle_CanUseAbilityOnTarget(void);
+/* func_800A9B44 */
+s32               Battle_CanUseItemOnTarget(void);
 /* func_800AA8FC */
 s32               Battle_LearnSkill(void);
 void              Battle_PlayActionSound(void);
 void              func_800AD69C(void);
 void              func_800AD9CC(void);
-void              func_800ADCC4(void);
+/* func_800ADCC4 */
+void              Battle_RunCommandGridIcon(void);
 void              Battle_RunActionEffect(void);
 void              Battle_LoadSelectionEffect(s32 selection_index);
 void              Battle_AllocActionEffect(u16 selection, PartyMember* payload);
 void              func_800AE2D4(u32 selection);
-void              func_800AE34C(void);
+/* func_800AE34C */
+void              Battle_UpdateEffectMode(void);
 void              func_800AE4D0(void);
 void              func_800AE788(void);
 void              func_800C1814(void);

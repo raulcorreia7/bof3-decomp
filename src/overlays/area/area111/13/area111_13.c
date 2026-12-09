@@ -143,8 +143,8 @@ MATCH static void Area_RelayPlatformDrawSlide(void) {
     SVECTOR*  corner1;
     SVECTOR*  corner2;
     SVECTOR*  corner3;
-    long      depth;
-    long      flag;
+    s32       depth;
+    s32       flag;
 
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256), NULL);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0, sizeof(DR_MODE));
@@ -163,8 +163,8 @@ MATCH static void Area_RelayPlatformDrawSlide(void) {
     quad->vz = corner1->vz = 0x140;
     corner2->vz = corner3->vz = 0x280;
 
-    RotTransPers4(quad, corner1, corner2, corner3, (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2,
-                  (long*)&prim->x3, &depth, &flag);
+    RotTransPers4(quad, corner1, corner2, corner3, (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
+                  &depth, &flag);
 
     Area_ApplyTileToQuad((0x2378u << 16) | 0x013Du, prim, 1);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0, sizeof(POLY_FT4));
@@ -456,10 +456,10 @@ MATCH void func_801F3EE8(void) {
         case 21:
             if (g_AreaCameraMoving == 0) {
                 Area_CellSetPalette(0x11, 0xAD);
-                func_801A4BC0(0x11, 0xAD, 0xA1);
-                func_801A4BC0(0x12, 0xAD, 0xA1);
-                func_801A4BC0(0x11, 0xAE, 0xC0);
-                func_801A4BC0(0x12, 0xAE, 0xC0);
+                Area_CellSetCode(0x11, 0xAD, 0xA1);
+                Area_CellSetCode(0x12, 0xAD, 0xA1);
+                Area_CellSetCode(0x11, 0xAE, 0xC0);
+                Area_CellSetCode(0x12, 0xAE, 0xC0);
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 5));
                 SYS_SetFlag(g_SaveData.scene_event_flags, 0x28);
                 g_SaveData.scene_event_timer = 0x1E;
@@ -577,12 +577,12 @@ MATCH void func_801F4604(s32 cell_x, s32 cell_y, s32 tile_value) {
     y      = (cell_y << 0x10) >> 0xF;
     y_top  = y + 0xB1;
     value  = tile_value & BYTE_MASK;
-    func_801A4BC0(x_left, y_top, value);
+    Area_CellSetCode(x_left, y_top, value);
     x_right = x + 0xC;
-    func_801A4BC0(x_right, y_top, value);
+    Area_CellSetCode(x_right, y_top, value);
     y_bottom = y + 0xB2;
-    func_801A4BC0(x_left, y_bottom, value);
-    func_801A4BC0(x_right, y_bottom, value);
+    Area_CellSetCode(x_left, y_bottom, value);
+    Area_CellSetCode(x_right, y_bottom, value);
 }
 
 /* func_801F46A8 */
@@ -603,20 +603,20 @@ MATCH void Area_RelayPlatformInit(void) {
             LOW(D_801F5C18[j]) = LOW(D_801F5BFC[j]);
         }
         if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x28) == 0) {
-            func_801A4BC0(0x11, 0xAD, 0x50);
-            func_801A4BC0(0x12, 0xAD, 0x50);
-            func_801A4BC0(0x11, 0xAE, 0);
-            func_801A4BC0(0x12, 0xAE, 0);
+            Area_CellSetCode(0x11, 0xAD, 0x50);
+            Area_CellSetCode(0x12, 0xAD, 0x50);
+            Area_CellSetCode(0x11, 0xAE, 0);
+            Area_CellSetCode(0x12, 0xAE, 0);
         } else {
-            func_801A4BC0(0x11, 0xAD, 0xA1);
-            func_801A4BC0(0x12, 0xAD, 0xA1);
-            func_801A4BC0(0x11, 0xAE, 0xC0);
-            func_801A4BC0(0x12, 0xAE, 0xC0);
+            Area_CellSetCode(0x11, 0xAD, 0xA1);
+            Area_CellSetCode(0x12, 0xAD, 0xA1);
+            Area_CellSetCode(0x11, 0xAE, 0xC0);
+            Area_CellSetCode(0x12, 0xAE, 0xC0);
         }
     }
     if (g_GameCellType == 5) {
-        func_801A4BC0(0xA, 8, 0x50);
-        func_801A4BC0(0xB, 8, 0x50);
+        Area_CellSetCode(0xA, 8, 0x50);
+        Area_CellSetCode(0xB, 8, 0x50);
     }
 }
 

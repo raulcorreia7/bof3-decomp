@@ -42,8 +42,8 @@ MATCH void func_801F2D38(void) {
 MATCH static void func_801F2D9C(s32 phase) {
     POLY_FT4* prim;
     RECT*     tw;
-    long      depth;
-    long      flag;
+    s32       depth;
+    s32       flag;
     s32       i;
     s32       x;
     s32       y;
@@ -80,8 +80,8 @@ MATCH static void func_801F2D9C(s32 phase) {
         setUV4(prim, 0, 0, (g_Area105CellRows[i].w << 4) - 1, 0, 0, (g_Area105CellRows[i].h << 4) - 1,
                (g_Area105CellRows[i].w << 4) - 1, (g_Area105CellRows[i].h << 4) - 1);
         PSX_SET_NEUTRAL_RGB(prim);
-        RotTransPers4(corner, &corner[1], &corner[2], &corner[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2,
-                      (long*)&prim->x3, &depth, &flag);
+        RotTransPers4(corner, &corner[1], &corner[2], &corner[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2,
+                      (s32*)&prim->x3, &depth, &flag);
         GFX_AddPrim(GFX_LAYER_SCENE_BACK, sizeof(POLY_FT4));
     }
 

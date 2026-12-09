@@ -95,7 +95,7 @@ MATCH static void Boss_ChooseBattleEnding(void) {
 
 /* func_800C1D14 */
 MATCH static void Boss_EndBattle(void) {
-    volatile u8* entry;
+    Actor* entry;
 
     Battle_ShowActorEntry(0);
     entry          = func_800AC754(0);

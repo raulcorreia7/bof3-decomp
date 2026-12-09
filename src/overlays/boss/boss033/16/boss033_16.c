@@ -196,7 +196,7 @@ MATCH static void Boss_AscendDiveEffect(void) {
     u32    offset;
     u32    value;
 
-    work = SELF(PartyMember);
+    work = SELF(Actor);
     if (work->pos.z.fixed < work->gravity) {
         work->pos.z.fixed = work->pos.z.fixed + 0x01000000;
     } else {
@@ -206,7 +206,7 @@ MATCH static void Boss_AscendDiveEffect(void) {
         } else {
             work->direction ^= 2u;
             value             = g_AreaScrollTargetX + ((s8*)g_BattleScrollDeltas)[(g_Battle.scroll_dir ^ 0x2) * 2];
-            work              = SELF(PartyMember);
+            work              = SELF(Actor);
             work->pos.x.fixed = value;
             offset            = (g_Battle.scroll_dir ^ 0x2) * 2;
         }

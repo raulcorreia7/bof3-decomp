@@ -92,7 +92,7 @@ MATCH void Fairy_StartJobs(void) {
     u8* types;
 
     record = 7;
-    types  = (u8*)D_801F24FC_Data.variant_counter + 7;
+    types  = (u8*)&g_FairyRoomTypeCounts[7];
     while (record >= 0) {
         *types = 0;
         types--;
@@ -171,7 +171,7 @@ MATCH void Fairy_StartJobs(void) {
 MATCH static void Fairy_SetupJobActor(u8 source_index, u8 task_index) {
     s16 distance;
 
-    g_Self               = &g_Actors[task_index];
+    SELF_SET(&g_Actors[task_index]);
     SELF(Actor)->vars[3] = 1;
 
     if (D_801F2568[task_index][2] != 0) {
@@ -204,24 +204,24 @@ MATCH static void Fairy_SpawnWorker(u8 source_index, u8 task_index) {
     s32 record_index;
     u8  index;
     s16 distance;
-    record_index                   = g_SaveData.fairy_jobs[source_index].type - 1;
-    index                          = record_index;
-    g_Self                         = &g_Actors[task_index];
+    record_index = g_SaveData.fairy_jobs[source_index].type - 1;
+    index        = record_index;
+    SELF_SET(&g_Actors[task_index]);
     SELF(Actor)->vars[2]           = source_index;
     SELF(Actor)->header.mode       = 6;
     g_Actors[task_index].move_mode = 0;
     ACTOR_CLEAR_STEP();
     /* Each pair is written value half first, then the zero half the caller
      * reads back as one 32-bit coordinate word. */
-    COORD_INT(SELF(Actor)->pos.x)  = D_801F25A4[index][D_801F2928[index]][0];
+    COORD_INT(SELF(Actor)->pos.x)  = D_801F25A4[index][g_FairyRoomTypeCounts[index]][0];
     COORD_FRAC(SELF(Actor)->pos.x) = 0;
     variant_index                  = index;
-    COORD_INT(SELF(Actor)->pos.y)  = D_801F25A4[index][D_801F2928[index]][1];
+    COORD_INT(SELF(Actor)->pos.y)  = D_801F25A4[index][g_FairyRoomTypeCounts[index]][1];
     COORD_FRAC(SELF(Actor)->pos.y) = 0;
     distance =
         Area_HeightSample(*((u32*)(&COORD_FRAC(SELF(Actor)->pos.x))), *((u32*)(&COORD_FRAC(SELF(Actor)->pos.y))));
     COORD_INT(SELF(Actor)->pos.z) = distance;
-    SELF(Actor)->direction        = D_801F25A4[variant_index][D_801F2928[variant_index]][2];
+    SELF(Actor)->direction        = D_801F25A4[variant_index][g_FairyRoomTypeCounts[variant_index]][2];
     SELF(Actor)->scale_flag       = 0;
     Area_SceneSelectRecord(D_801F24FC[SELF(Actor)->vars[2] % 6]);
     Script_DispatchSelector(SELF(Actor)->direction);
@@ -271,5 +271,5 @@ MATCH static void Fairy_SpawnWorker(u8 source_index, u8 task_index) {
             break;
     }
 
-    D_801F2928[(u8)record_index] += 1;
+    g_FairyRoomTypeCounts[(u8)record_index] += 1;
 }

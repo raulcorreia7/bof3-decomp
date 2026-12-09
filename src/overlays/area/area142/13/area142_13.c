@@ -126,8 +126,8 @@ MATCH void func_801F3118(void) {
     s32     fade;
     s32     i;
     s32     j;
-    long    depth;
-    long    flag;
+    s32     depth;
+    s32     flag;
 
     if (abs(COORD_INT(g_AreaScrollTargetCoordX) - COORD_INT(SELF(Actor)->pos.x)) +
             abs(COORD_INT(g_AreaScrollTargetCoordY) - COORD_INT(SELF(Actor)->pos.y)) >=
@@ -155,7 +155,7 @@ MATCH void func_801F3118(void) {
                 (SELF(Actor)->pos.y.fixed >> 9) +
                 (s16)((rcos((j << 8) + (u8)(g_FrameCount << 4) * D_801F355C[i & 1]) >> 6) * 3 - 0x4000);
             g_ScratchPadVectors[0].vz = -0x180 - ((u8)(SELF(Actor)->timer - (i << 4)) << 1);
-            RotTransPers(g_ScratchPadVectors, (long*)&tile->x0, &depth, &flag);
+            RotTransPers(g_ScratchPadVectors, (s32*)&tile->x0, &depth, &flag);
 
             Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(TILE_1));
         }
@@ -313,7 +313,8 @@ s8  g_AreaCameraScript0[16]   = {0x0D, 0x23, 0x80, 0x27, 0x00, 0x83, 0xA0, 0x15,
 u8* g_AreaCameraScripts[1]    = {g_AreaCameraScript0};
 /* D_801F3B34 */
 Callback g_AreaAreaScripts[1] = {Area_RunSubStep};
-AreaLoad D_801F3B38           = {g_AreaSetupStream,
+/* g_AreaLoad */
+AreaLoad g_AreaLoad           = {g_AreaSetupStream,
                                  NULL,
                                  (u8*)g_AreaAreaScripts,
                                  NULL,

@@ -246,7 +246,7 @@ MATCH void Scene_Scenario15DissolveSpawnCopy(void) {
         }
         actor->active_flags |= 0x88;
         parent = SELF(Actor);
-        g_Self = actor;
+        SELF_SET(actor);
         if (actor->active_flags & 1) {
             if (actor->script_section == 0) {
                 Script_Begin(0x4D, 0x1C);
@@ -257,7 +257,7 @@ MATCH void Scene_Scenario15DissolveSpawnCopy(void) {
         }
         Area_AddGridActor();
         Actor_Clear();
-        g_Self        = parent;
+        SELF_SET(parent);
         parent->timer = 2;
     }
     SELF(Actor)->header.mode += 1;
@@ -510,11 +510,11 @@ MATCH void Scene_Scenario15ReformSpawnCopy(void) {
             actor->sheet_row    = 0x80;
             actor->active_flags |= 0x88;
             parent = SELF(Actor);
-            g_Self = actor;
+            SELF_SET(actor);
             Script_Select(7);
             Area_AddGridActor();
             Actor_Clear();
-            g_Self        = parent;
+            SELF_SET(parent);
             parent->timer = 2;
         }
         SELF(Actor)->header.mode += 1;

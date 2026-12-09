@@ -629,14 +629,14 @@ MATCH void Area_ZubloSceneDrawPatch(s32 phase) {
     LightPillarQuad* quad;
     u8               tile;
     u8               page;
-    long             depth;
-    long             flag;
+    s32              depth;
+    s32              flag;
 
     if ((g_AreaDrawFlags & AREA_DRAW_CELL_LAYERS) == 0) {
         return;
     }
-    D_1F800034_U16[0] = (SELF(Actor)->pos.x.fixed >> 9) - AREA_CELL_ORIGIN;
-    D_1F800034_U16[1] = (SELF(Actor)->pos.y.fixed >> 9) - AREA_CELL_ORIGIN;
+    SPAD_SCREEN_U16[0] = (SELF(Actor)->pos.x.fixed >> 9) - AREA_CELL_ORIGIN;
+    SPAD_SCREEN_U16[1] = (SELF(Actor)->pos.y.fixed >> 9) - AREA_CELL_ORIGIN;
     for (i = 0; i < 16; i++) {
         GFX_SET_DRAW_MODE(getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256));
         cell_y = i >> 2;
@@ -647,30 +647,30 @@ MATCH void Area_ZubloSceneDrawPatch(s32 phase) {
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
 
-        x                         = D_1F800034_U16[0] + cell_x * 128 - 0x40;
-        y                         = D_1F800034_U16[1] + cell_y * 128 - 0x40;
+        x                         = SPAD_SCREEN_U16[0] + cell_x * 128 - 0x40;
+        y                         = SPAD_SCREEN_U16[1] + cell_y * 128 - 0x40;
         g_ScratchPadVectors[0].vx = x;
         g_ScratchPadVectors[0].vy = y;
         height                    = Area_HeightSample((x + 0x4000) << 9, (y + 0x4000) << 9);
         g_ScratchPadVectors[0].vz = (-height / 2) - (D_801F5994[i].shade[0] * SELF(Actor)->sort_key) / 128;
 
-        x                         = D_1F800034_U16[0] + cell_x * 128 + 0x40;
-        y                         = D_1F800034_U16[1] + cell_y * 128 - 0x40;
+        x                         = SPAD_SCREEN_U16[0] + cell_x * 128 + 0x40;
+        y                         = SPAD_SCREEN_U16[1] + cell_y * 128 - 0x40;
         row_step                  = cell_y * 128;
         g_ScratchPadVectors[1].vx = x;
         g_ScratchPadVectors[1].vy = y;
         height                    = Area_HeightSample((x + 0x4000) << 9, (y + 0x4000) << 9);
         g_ScratchPadVectors[1].vz = (-height / 2) - (D_801F5994[i].shade[1] * SELF(Actor)->sort_key) / 128;
 
-        x                         = D_1F800034_U16[0] + cell_x * 128 - 0x40;
-        y                         = D_1F800034_U16[1] + cell_y * 128 + 0x40;
+        x                         = SPAD_SCREEN_U16[0] + cell_x * 128 - 0x40;
+        y                         = SPAD_SCREEN_U16[1] + cell_y * 128 + 0x40;
         g_ScratchPadVectors[2].vx = x;
         g_ScratchPadVectors[2].vy = y;
         height                    = Area_HeightSample((x + 0x4000) << 9, (y + 0x4000) << 9);
         g_ScratchPadVectors[2].vz = (-height / 2) - (D_801F5994[i].shade[2] * SELF(Actor)->sort_key) / 128;
 
-        x                         = D_1F800034_U16[0] + cell_x * 128 + 0x40;
-        y                         = D_1F800034_U16[1] + row_step + 0x40;
+        x                         = SPAD_SCREEN_U16[0] + cell_x * 128 + 0x40;
+        y                         = SPAD_SCREEN_U16[1] + row_step + 0x40;
         g_ScratchPadVectors[3].vx = x;
         g_ScratchPadVectors[3].vy = y;
         height                    = Area_HeightSample((x + 0x4000) << 9, (y + 0x4000) << 9);
@@ -678,12 +678,12 @@ MATCH void Area_ZubloSceneDrawPatch(s32 phase) {
 
         if (D_801F5994[i].page != 0) {
             RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                          &g_ScratchPadVectors[3], (long*)&prim->x1, (long*)&prim->x0, (long*)&prim->x3,
-                          (long*)&prim->x2, &depth, &flag);
+                          &g_ScratchPadVectors[3], (s32*)&prim->x1, (s32*)&prim->x0, (s32*)&prim->x3, (s32*)&prim->x2,
+                          &depth, &flag);
         } else {
             RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                          &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2,
-                          (long*)&prim->x3, &depth, &flag);
+                          &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
+                          &depth, &flag);
         }
         quad = &D_801F5994[i];
         tile = quad->tile[phase];
@@ -779,8 +779,8 @@ MATCH static void Area_ColumnWaitEnd(void) {
 MATCH static void Area_ColumnDraw(s32 steps, s32 radius) {
     POLY_FT4* prim;
     SVECTOR*  corners;
-    long      depth;
-    long      flag;
+    s32       depth;
+    s32       flag;
     s32       i;
     s32       offset;
     s32       x;
@@ -819,8 +819,8 @@ MATCH static void Area_ColumnDraw(s32 steps, s32 radius) {
         corners[3].vx          = x + size;
         SPAD(0)->vectors[3].vy = y + size;
         SPAD(0)->vectors[3].vz = z - offset * 8 - steps * 16;
-        RotTransPers4(&corners[1], &corners[2], &corners[3], &corners[0], (long*)&prim->x1, (long*)&prim->x2,
-                      (long*)&prim->x3, (long*)&prim->x0, &depth, &flag);
+        RotTransPers4(&corners[1], &corners[2], &corners[3], &corners[0], (s32*)&prim->x1, (s32*)&prim->x2,
+                      (s32*)&prim->x3, (s32*)&prim->x0, &depth, &flag);
         part   = (7 - i) * 8 + (7 - phase);
         radius = part * (radius << 18) / 128 & (0xF8 << 16);
         Area_ApplyTileToQuad((part / 4 << 19) | (0xBA00 << 16) | 0x9124, prim, 1);
@@ -842,15 +842,15 @@ MATCH static void Area_ColumnDrawRing(s32 radius) {
     s32     i;
     s32     offset;
     u16     tpage;
-    long    depth;
-    long    flag;
+    s32     depth;
+    s32     flag;
 
     x = (COORD_INT(SELF(Actor)->pos.x) - 0x80) << 7;
     y = (COORD_INT(SELF(Actor)->pos.y) - 0x80) << 7;
     z = (s16)Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) / 2;
     z = -z;
     setVector(&g_ScratchPadVectors[0], x, y, z);
-    RotTransPers(g_ScratchPadVectors, (long*)D_1F800034_U16, &depth, &flag);
+    RotTransPers(g_ScratchPadVectors, (s32*)SPAD_SCREEN_U16, &depth, &flag);
 
     tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256);
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, tpage, NULL);
@@ -861,9 +861,9 @@ MATCH static void Area_ColumnDrawRing(s32 radius) {
         tile = GFX_CURSOR(TILE_1);
         SetTile1(tile);
         PSX_SET_SEMI_TRANSPARENT(tile);
-        tile->x0  = D_1F800034_U16[0] + ((rsin(i << 7) * radius) >> 14);
+        tile->x0  = SPAD_SCREEN_U16[0] + ((rsin(i << 7) * radius) >> 14);
         offset    = ((rcos(i << 7) * radius) >> 15) + 8;
-        tile->y0  = D_1F800034_U16[1] + offset;
+        tile->y0  = SPAD_SCREEN_U16[1] + offset;
         shade     = radius ^ 0x3F;
         alternate = shade << 1;
         setRGB0(tile, alternate, alternate * (g_FrameCount & 1), shade * (g_FrameCount & 1));
@@ -992,10 +992,10 @@ LightPillarQuad D_801F5994[16] = {
     {{64, 0, 0, 0},    1, {21, 51}, 57},
 };
 
-u8 D_801F5A14[24] = {0,  64,  32, 64,  64, 64,  96, 64,  0,  128, 32, 128,
-                     64, 128, 96, 128, 0,  192, 32, 192, 68, 79,  31, 128};
+u8 D_801F5A14[20] = {0, 64, 32, 64, 64, 64, 96, 64, 0, 128, 32, 128, 64, 128, 96, 128, 0, 192, 32, 192};
 
-u8 D_801F5A2C[12] = {212, 79, 31, 128, 124, 80, 31, 128, 28, 81, 31, 128};
+/* D_801F5A28 */
+Callback g_AreaStepHandlers[4] = {Area_ColumnGrow, Area_ColumnHold, Area_ColumnShrink, Area_ColumnWaitEnd};
 
 u8 g_AreaExits[48] = {28, 68, 102, 0, 128, 28, 0, 5,  0, 2, 5, 0, 5, 25, 103, 0, 128, 76, 0, 13, 0, 2, 5, 0,
                       76, 12, 103, 0, 128, 5,  0, 24, 0, 2, 1, 0, 7, 6,  88,  0, 0,   55, 0, 56, 0, 2, 4, 0};

@@ -67,7 +67,7 @@ extern u32      D_801F5358[][2][3];
 extern Callback D_801F5388[];
 extern u8       D_801F539C[];
 /* The cell pair a part draw stages, then the drawer's own x and z offsets, as unsigned halfwords. */
-extern u16      D_1F800034_U16[4];
+/* D_1F800034 viewed unsigned via SPAD_SCREEN_U16 in sys/scratchpad.h. */
 
 /* D_801F5914 */
 extern PartyMemberMessages g_PartyMemberMessages[2];

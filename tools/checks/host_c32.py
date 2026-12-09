@@ -27,7 +27,10 @@ if _TOOLS not in sys.path:
 
 from bof3.adapters.git import ls_files
 from bof3.core.paths import ROOT
+from build.native import emit_host_psyq_headers
 from harness.kept_toml import entries
+
+HOST_PSYQ_DIR = ROOT / "build" / "host-psyq"
 
 KEPT = "config/kept/signature.toml"
 FLAGS = [
@@ -60,6 +63,8 @@ FLAGS_C64 = [
     "-D_LANGUAGE_C",
     "-Isrc",
     "-Iinclude",
+    "-isystem",
+    str(HOST_PSYQ_DIR),
     "-isystem",
     "include/psyq",
     "-fsyntax-only",
@@ -351,6 +356,7 @@ def main() -> int:
         ["gcc", "--version"], capture_output=True, text=True, check=False
     )
     compiler_id = ver.stdout.splitlines()[0] if ver.stdout else "gcc"
+    emit_host_psyq_headers(ROOT, HOST_PSYQ_DIR)
     every = units()
     with ThreadPoolExecutor(args.jobs) as pool:
         results = list(pool.map(lambda u: scan_unit(u, cache, compiler_id), every))

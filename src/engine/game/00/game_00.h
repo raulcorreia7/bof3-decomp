@@ -22,7 +22,6 @@
 
 /* Fixed retail addresses the units dereference. */
 #define ENCOUNTER_TABLE_BASE   PSX_ARENA_ENCOUNTER /* formations and enemy records (@source: wiki:formats/area) */
-#define GAME_AREA_ID_ADDR      0x80143F00          /* the u16 world id; MEM reads it non-volatile to match retail */
 #define AREA_MESSAGE_REQUEST   0xD8                /* the message UI_MessageRunArea starts */
 
 #define GAME_ENTITY_COUNTER    g_ScratchPad.cells.halves[0]
@@ -32,21 +31,21 @@
 
 /* The encounter staging scratch block in emi/etc/game/00. */
 typedef struct AreaEncounterScratch {
-    s32 enemy_count;         /* 0x00 - D_801CD8C0 */
-    s32 next_slot;           /* 0x04 - D_801CD8C4 */
-    s32 scroll_dir;          /* 0x08 - D_801CD8C8 */
-    s32 formation_row;       /* 0x0C - D_801CD8CC */
-    u8  task_block[0x74];    /* 0x10 - D_801CD8D0 */
-    s32 party_slots[3];      /* 0x84 - D_801CD944 */
-    u8  party_slot_order[4]; /* 0x90 - s_PartySlotOrder */
-    s32 average_height;      /* 0x94 - D_801CD954 */
+    s32       enemy_count;         /* 0x00 - D_801CD8C0 */
+    s32       next_slot;           /* 0x04 - D_801CD8C4 */
+    s32       scroll_dir;          /* 0x08 - D_801CD8C8 */
+    s32       formation_row;       /* 0x0C - D_801CD8CC */
+    ActorBase task_block;          /* 0x10 - D_801CD8D0 */
+    s32       party_slots[3];      /* 0x84 - D_801CD944 */
+    u8        party_slot_order[4]; /* 0x90 - s_PartySlotOrder */
+    s32       average_height;      /* 0x94 - D_801CD954 */
 } AreaEncounterScratch;
 
 ASSERT_OFFSET(AreaEncounterScratch, task_block, 0x10);
-ASSERT_OFFSET(AreaEncounterScratch, party_slots, 0x84);
-ASSERT_OFFSET(AreaEncounterScratch, party_slot_order, 0x90);
-ASSERT_OFFSET(AreaEncounterScratch, average_height, 0x94);
-ASSERT_SIZE(AreaEncounterScratch, 0x98);
+ASSERT_PSX_OFFSET(AreaEncounterScratch, party_slots, 0x84);
+ASSERT_PSX_OFFSET(AreaEncounterScratch, party_slot_order, 0x90);
+ASSERT_PSX_OFFSET(AreaEncounterScratch, average_height, 0x94);
+ASSERT_PSX_SIZE(AreaEncounterScratch, 0x98);
 
 /* NOTE: retail reads the window style byte at 0x80144952 signed (`lb`) in UI_PanelUpdateTask and UI_WindowDrawFrame and unsigned (`lbu`) in func_801999F8 and UI_WindowDrawOutline, so exports.h keeps u8 and only the signed readers view it as s8. */
 #define GAME_WINDOW_STYLE        ((s8)g_SaveData.window_style)
@@ -82,7 +81,7 @@ ASSERT_SIZE(AreaEncounterScratch, 0x98);
 
 /* Kept: `entry` is a member name of the scenario handler record, so it cannot be an argument without an indirect call; the do/while form moves bytes. */
 #define GAME_RUN_SCENARIO_ENTRY(entry)                                                         \
-    saved  = g_Self;                                                                           \
+    saved  = SELF(Actor);                                                                      \
     result = g_ScenarioHandlers[(s32)g_ScenarioState.scenario_id]->entry(handler_x, handler_y)
 
 /* Kept: it returns from the member and takes the flag value after a branch; tested as an inline, the bytes move. */
@@ -206,13 +205,13 @@ typedef struct AreaActionStepHandlers {
     Callback steps[AREA_ACTION_STEP_COUNT];
 } AreaActionStepHandlers;
 
-ASSERT_SIZE(AreaActionStepHandlers, 0x14);
+ASSERT_PSX_SIZE(AreaActionStepHandlers, 0x14);
 
 typedef struct AreaActionFadeStepHandlers {
     Callback steps[AREA_ACTION_FADE_STEP_COUNT];
 } AreaActionFadeStepHandlers;
 
-ASSERT_SIZE(AreaActionFadeStepHandlers, 0x18);
+ASSERT_PSX_SIZE(AreaActionFadeStepHandlers, 0x18);
 
 /* What one damage floor takes from the party member that steps on it. */
 typedef struct FloorDamage {
@@ -242,64 +241,48 @@ typedef struct PaletteColors {
 
 ASSERT_SIZE(PaletteColors, 0x8);
 
-extern u16          D_1F800002; /* 0x1F800002; packed spawn record staging halfword */
-extern u16          D_1F800004; /* 0x1F800004 */
-extern s16          D_1F800008; /* 0x1F800008 */
-extern u16          D_1F80000A; /* 0x1F80000A */
-extern s16          D_1F80000C; /* 0x1F80000C */
-extern u16          D_1F80000E; /* 0x1F80000E */
-extern s8           D_800E4D40; /* 0x800E4D40 */
-extern s16          D_800E4D42; /* 0x800E4D42 */
+FAKE_ALIAS_DECL(u16 D_1F80000A); /* 0x1F80000A */
 /* D_80143F06 */
-extern u8           g_GameLastCellType; /* 0x80143F06 */
+FAKE_ALIAS_DECL(u8 g_GameLastCellType); /* 0x80143F06 */
 /* D_80143F08 */
-extern volatile u32 g_GameLastX; /* 0x80143F08 */
+FAKE_ALIAS_DECL(volatile u32 g_GameLastX); /* 0x80143F08 */
 /* D_80143F0C */
-extern volatile u32 g_GameLastY; /* 0x80143F0C */
-extern s16          D_80143F16;  /* 0x80143F16; signed high halfword of the context bundle */
-extern s16          D_80143F1A;  /* 0x80143F1A */
-extern s16          D_80143F2A;  /* integer half of g_EncounterOriginY */
+FAKE_ALIAS_DECL(volatile u32 g_GameLastY); /* 0x80143F0C */
+FAKE_ALIAS_DECL(s16 D_80143F16);           /* 0x80143F16; signed high halfword of the context bundle */
+FAKE_ALIAS_DECL(s16 D_80143F1A);           /* 0x80143F1A */
+FAKE_ALIAS_DECL(s16 D_80143F2A);           /* integer half of g_EncounterOriginY */
 /* Scene step byte, countdown halfword and the slot index cached in the scratchpad byte at 0x1F800000. */
 /* D_80143F49 */
-extern u8           g_AreaScrollMode;
+FAKE_ALIAS_DECL(u8 g_AreaScrollMode);
 /* D_80143F4A */
-extern volatile u8  g_AreaScrollStep;
-extern volatile u8  D_80143F4B; /* 0x80143F4B */
-extern s8           D_80143F4E; /* 0x80143F4E */
+FAKE_ALIAS_DECL(volatile u8 g_AreaScrollStep);
+extern volatile u8 D_80143F4B; /* 0x80143F4B */
+extern s8          D_80143F4E; /* 0x80143F4E */
 /* D_80143F86 */
-extern s16          g_ScrollHeight; /* the exe declares it as an array; the scalar keeps these bytes */
-extern s8           D_801448E8;     /* 0x801448E8 */
-extern s16          D_801448F0;     /* 0x801448F0 */
-extern u8           D_80144F5E[];   /* 0x80144F5E */
-extern u8           D_80144FC4[];   /* 0x80144FC4; per-slot spawn-gate flag bytes */
-extern u8           D_80145004[];   /* 0x80145004 */
-extern s32          D_8014503C;     /* 0x8014503C */
-extern u8           D_801457AB;
-extern u8           D_80145E9B;
-extern u8           D_80145F00; /* 0x80145F00 */
-extern u16          D_80145FB8; /* 0x80145FB8 */
-extern volatile u8  D_80146256;
-extern u8           D_80146260;
-extern u8           D_80146261;
-extern u8           D_80146262;
-extern s32          D_80146264; /* 0x80146264 */
-extern s16          D_80146266; /* 0x80146266 */
-extern s32          D_80146268; /* 0x80146268 */
-extern s16          D_8014626A; /* 0x8014626A */
-extern u8           D_8014626C;
-extern u8           D_80146855;
-extern u8           D_80146856;
-extern u8           D_80146893[]; /* 0x80146893 */
-extern u8           D_801468BE[]; /* 0x801468BE */
-extern u8           D_801468C2[]; /* 0x801468C2 */
+FAKE_ALIAS_DECL(s16 g_ScrollHeight); /* the exe declares it as an array; the scalar keeps these bytes */
+FAKE_ALIAS_DECL(s8 D_801448E8);      /* 0x801448E8 */
+FAKE_ALIAS_DECL(s16 D_801448F0);     /* 0x801448F0 */
+FAKE_ALIAS_DECL(u8 D_80144FC4[]);    /* 0x80144FC4; per-slot spawn-gate flag bytes */
+FAKE_ALIAS_DECL(u8 D_80145004[]);    /* 0x80145004 */
+FAKE_ALIAS_DECL(s32 D_8014503C);     /* 0x8014503C */
+/* D_80145E9B declared in game/state.h. */
+FAKE_ALIAS_DECL(u8 D_80145F00); /* 0x80145F00 */
+/* D_80145FB8 declared in game/state.h. */
+FAKE_ALIAS_DECL(volatile u8 D_80146256);
+FAKE_ALIAS_DECL(u8 D_80146260);
+FAKE_ALIAS_DECL(u8 D_80146261);
+FAKE_ALIAS_DECL(u8 D_80146262);
+FAKE_ALIAS_DECL(s32 D_80146264); /* 0x80146264 */
+FAKE_ALIAS_DECL(s16 D_80146266); /* 0x80146266 */
+FAKE_ALIAS_DECL(s32 D_80146268); /* 0x80146268 */
+FAKE_ALIAS_DECL(s16 D_8014626A); /* 0x8014626A */
+extern u8 D_80146893[];          /* 0x80146893 */
+extern u8 D_801468BE[];          /* 0x801468BE */
+extern u8 D_801468C2[];          /* 0x801468C2 */
 /* D_80147A58 */
-extern u16          D_801481D8;
-extern Vec3S32      D_801481E8;      /* scene angle, 16.16 fixed point */
-extern Vec3S32      D_801481F8;      /* per-frame step of D_801481E8 */
-extern s16          D_8014820C;      /* 0x8014820C */
-extern s8           D_80148654;      /* 0x80148654 */
-extern s8           D_80148656;      /* 0x80148656 */
-extern s8           D_801490E0;      /* 0x801490E0 */
+FAKE_ALIAS_DECL(s8 D_80148654);      /* 0x80148654 */
+extern s8 D_80148656;                /* 0x80148656 */
+FAKE_ALIAS_DECL(s8 D_801490E0);      /* 0x801490E0 */
 extern u8*       g_EncounterZones[]; /* the exe declares it as const EncounterZone lists; these units walk the bytes */
 extern Offset2   g_FacingOffsets[];  /* 0x80181AC0 */
 extern s8        D_80181B00[][2];    /* the x and y cell step of each facing */
@@ -309,14 +292,12 @@ extern u8        D_80181B28[];       /* 0x80181B28 */
 /* D_80181B70 */
 extern s16       g_AreaClimbHeightOffsets[]; /* 0x80181B70 */
 extern const s32 D_80181CA8[30][2];
-extern const ScriptList           D_80181E40[15];        /* 0x80181E40 */
-extern u8                         D_8018214C[];          /* 0x8018214C */
-extern u8                         s_ScriptCopyBlock[16]; /* 0x8018216C */
+extern u8        D_8018214C[];          /* 0x8018214C */
+extern u8        s_ScriptCopyBlock[16]; /* 0x8018216C */
 /* D_8018217C */
 extern const ScriptOpCallback     g_AreaScriptTests[17]; /* 0x8018217C */
 /* D_801821C0 */
 extern ScriptVarOpCallback        g_ScriptFlowOperandHandlers[];
-extern u8                         D_8018E268[SND_SEQ_STATE_SIZE];
 extern char                       D_80195858[]; /* 0x80195858 */
 /* D_80195860 */
 extern char                       g_ActorValueDigitsFormat[]; /* 0x80195860 */
@@ -341,16 +322,16 @@ extern FloorDamageColors          g_PartyFloorDamageColors;
 extern FloorDamages               g_PartyFloorDamages;
 /* D_80196014 */
 extern PaletteColors              g_PartyDamageColors;
-extern u8                         D_801F4C48; /* 0x801F4C48 */
-extern u8                         D_801F4CC8; /* 0x801F4CC8 */
-extern u8                         D_801F4D04; /* 0x801F4D04 */
-extern u8                         D_801F4D90; /* 0x801F4D90 */
-extern u8                         D_801F4DA0; /* 0x801F4DA0 */
-extern u8                         D_801F4DA4; /* 0x801F4DA4 */
-extern u8                         D_801F4DD4; /* 0x801F4DD4 */
-extern u8                         D_801F4DE0; /* 0x801F4DE0 */
-extern u8                         D_801F591C; /* 0x801F591C */
-extern u8                         D_801F64E8; /* 0x801F64E8 */
+extern WorldMapPoint              D_801F4C48; /* 0x801F4C48 */
+extern WorldMapPoint              D_801F4CC8; /* 0x801F4CC8 */
+extern WorldMapPoint              D_801F4D04; /* 0x801F4D04 */
+extern WorldMapPoint              D_801F4D90; /* 0x801F4D90 */
+extern WorldMapPoint              D_801F4DA0; /* 0x801F4DA0 */
+extern WorldMapPoint              D_801F4DA4; /* 0x801F4DA4 */
+extern WorldMapPoint              D_801F4DD4; /* 0x801F4DD4 */
+extern WorldMapPoint              D_801F4DE0; /* 0x801F4DE0 */
+extern WorldMapPoint              D_801F591C; /* 0x801F591C */
+extern WorldMapPoint              D_801F64E8; /* 0x801F64E8 */
 
 void func_80117004(void);
 void func_80117610(void);
@@ -670,8 +651,7 @@ s32   func_801D0C18(void);
 void  func_801D0C98(void);
 void  func_801D0D38(void);
 void  func_801D0DA4(void);
-/* func_801D0EA0 */
-void  Shop_DispatchStep(void);
+void  func_801D0EA0(void);
 void  func_801D0EAC(void);
 void  func_801D0EF8(void);
 void  func_801D1014(void);
@@ -763,6 +743,7 @@ void  func_801F2C18(void);
 void  func_801F2C1C(void);
 void  func_801F2C30(void);
 void  func_801F2C34(void);
+void  func_801F2C38(void);
 void  func_801F2C40(void);
 void  func_801F2C44(void);
 void  func_801F2C48(void);

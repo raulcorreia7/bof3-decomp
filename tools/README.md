@@ -38,11 +38,10 @@ uncommitted changes fails before any check runs. `BASE_REF` defaults to the newe
 | `check`         | an image differs from its retail SHA-1                                                   | disc     |
 | `check-headers` | a public header does not compile alone                                                   | compiler |
 | `objdiff`       | a unit has no compiled object, or the objdiff project cannot be written                  | disc     |
+| `native`        | the native host program fails to compile, link, or boot to the first frame boundary      | none     |
 | `psx-plain`     | a source does not build as plain C or references a symbol with no row or definition      | compiler |
-| `check-tree`    | an added line breaks source-tree rules (asm labels, raw addresses, guards, K&R, enums)   | none     |
-| `check-asm`     | there are more `INCLUDE_ASM` or `extern` lines in `.c` files than at the base ref        | none     |
-| `check-format`  | C, Python, TOML or Markdown differs from the formatter                                   | none     |
-| `shell`         | a script in `tools/` or `bin/` has a syntax error or ShellCheck warning                  | none     |
+| `check-tree`    | an added line breaks source-tree rules (asm labels, raw addresses, guards, K&R, enums, `.c` externs) | none     |
+| `check-format`  | C, Python, TOML, Markdown or shell scripts fail formatting, type-checking or ShellCheck  | none     |
 | `test`          | a tool test fails                                                                        | none     |
 | `markers`       | a definition in `src/` lacks one status marker, or a change adds a `NON_MATCHING` draft  | none     |
 | `names`         | a new name carries an 8-digit address, a baseline name is gone, or `argN` is added       | none     |
@@ -59,6 +58,8 @@ uncommitted changes fails before any check runs. `BASE_REF` defaults to the newe
 | `include-layers` | a public header includes a higher/peer layer or a format header declares state/code      | none     |
 | `message-ids`    | `include/menu/message_ids.h` is stale or a message id is missing from `messages.def`     | none     |
 | `port-manifest` | `exports/port_manifest.json` is stale relative to the committed config and sources        | none     |
+| `alias-offsets`    | a host interior alias in `include/match/match.h` lands at the wrong retail byte offset     | none     |
+| `layout-ownership` | a gated image has an unowned data/BSS gap, overlap, or missing symbol size                 | none     |
 
 ## Layout
 
@@ -67,4 +68,4 @@ uncommitted changes fails before any check runs. `BASE_REF` defaults to the newe
 - `tools/build/`: build-time, manifest, and developer CLI entrypoints called by CMake and `Makefile`.
 - `tools/checks/`: gate and quality checkers listed in `tools/gate.txt`.
 - `tools/tests/`: unit tests run by `pytest`.
-- `tools/*.sh`: shell entrypoints (`pre_push.sh`, `format.sh`, `setup.sh`, `match.sh`, `worktree.sh`, `check_tree.sh`, `check_asm.sh`).
+- `tools/*.sh`: shell entrypoints (`pre_push.sh`, `format.sh`, `setup.sh`, `match.sh`, `worktree.sh`, `check_tree.sh`).

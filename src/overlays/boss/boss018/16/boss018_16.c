@@ -223,7 +223,7 @@ MATCH static void Boss_RunDodaiShakeStep(void) {
 MATCH static void Boss_ShakeDodai(void) {
     Actor* work;
 
-    work = g_Self;
+    work = SELF(Actor);
     work->pos.y.fixed += (g_FrameCount & 0x1) << 9;
 }
 

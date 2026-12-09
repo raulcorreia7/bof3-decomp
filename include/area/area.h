@@ -190,7 +190,7 @@ ASSERT_OFFSET(AreaMapBundle, opcode_list_offset, 0x20);
 ASSERT_OFFSET(AreaMapBundle, height_offset, 0x2A);
 
 /* D_80104000 */
-extern AreaMapBundle g_AreaMapBundle;
+FAKE_ALIAS_DECL(AreaMapBundle g_AreaMapBundle);
 
 /* The bundle at its load address; a section address built from it adds the base last, a local copy adds it first. */
 #define AREA_MAP_BUNDLE          MEM_PTR(AreaMapBundle, MAP_BUNDLE_BASE)
@@ -486,11 +486,11 @@ typedef struct AreaMap {
 } AreaMap;
 
 ASSERT_OFFSET(AreaMap, cell_codes, 0x00);
-ASSERT_OFFSET(AreaMap, tile_origin_x, 0x04);
-ASSERT_OFFSET(AreaMap, tile_origin_y, 0x06);
-ASSERT_OFFSET(AreaMap, grid_column, 0x08);
-ASSERT_OFFSET(AreaMap, grid_row, 0x0A);
-ASSERT_SIZE(AreaMap, 0x0C);
+ASSERT_PSX_OFFSET(AreaMap, tile_origin_x, 0x04);
+ASSERT_PSX_OFFSET(AreaMap, tile_origin_y, 0x06);
+ASSERT_PSX_OFFSET(AreaMap, grid_column, 0x08);
+ASSERT_PSX_OFFSET(AreaMap, grid_row, 0x0A);
+ASSERT_PSX_SIZE(AreaMap, 0x0C);
 
 /* The camera orbit work block. */
 typedef struct CameraOrbitState {
@@ -637,5 +637,22 @@ extern u8      g_FlockScript[4][2];
         index += 1;                        \
         row += 24;                         \
     } while ((index & HALF_MASK) < 0x100U)
+
+/* Low-RAM arena cell aliases (PSX_ARENA_PALETTE_WORK, PSX_ARENA_SCENES, PSX_ARENA_AREA_WORK). */
+FAKE_ALIAS_DECL(u16 D_800396C0[]);
+FAKE_ALIAS_DECL(u16 D_800396C6);
+FAKE_ALIAS_DECL(s16 D_800396FE);
+FAKE_ALIAS_DECL(u8 D_800E3800);
+FAKE_ALIAS_DECL(s16 D_800E4800);
+FAKE_ALIAS_DECL(DVECTOR D_800E4A00);
+FAKE_ALIAS_DECL(u16 D_800E4B3E);
+FAKE_ALIAS_DECL(u16 D_800E4C1E);
+FAKE_ALIAS_DECL(s8 D_800E4D40);
+FAKE_ALIAS_DECL(s16 D_800E4D42);
+FAKE_ALIAS_DECL(u16 D_800E5500);
+FAKE_ALIAS_DECL(u8 D_800E5502);
+FAKE_ALIAS_DECL(s32 D_800E81D8);
+FAKE_ALIAS_DECL(s32 D_800E81DC);
+FAKE_ALIAS_DECL(s32 D_800E81E0);
 
 #endif

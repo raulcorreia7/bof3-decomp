@@ -6,7 +6,7 @@ static void BMagic_LightningStart(void);
 
 /* func_801EEC04 */
 MATCH static void BMagic_LightningTask(void) {
-    BMagic_DispatchTaskPair(BMagic_LightningStart, func_801EEF38);
+    BMagic_DispatchTaskPair(BMagic_LightningStart, Effect_StartOnZeroTick);
 }
 
 #include "overlays/bmagic/shared/BMagic_SpawnAtTargets.h"

@@ -1,5 +1,5 @@
 ["emi/world01/area067/14"]
-g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
+g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_RunMode = { addr = 0x801F2C04, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_RippleStart = { addr = 0x801F2C48, type = "func", source = "sets up the ripple quad and its draw link" }
 Area_RippleSpin = { addr = 0x801F2DA0, type = "func", source = "radius grows while the rays spin" }
@@ -35,4 +35,4 @@ Area_Actor1StepLeft = { addr = 0x801F445C, type = "func", source = "actor 1 x - 
 Area_StopSequence = { addr = 0x801F4478, type = "func", source = "stops the sequence" }
 Area_ClaimPartySlot0Type4 = { addr = 0x801F449C, type = "func", source = "Area_ClaimPartyActor of that party slot and probe type" }
 Area_StartGeneFoundEvent = { addr = 0x801F45E4, type = "func", source = "Scene_StartEvent(44) is SCENE_EVENT_GENE_FOUND" }
-g_AreaModeHandlers = { addr = 0x801F4624, source = "routine table dispatched by Area_RunMode (Mode byte)" }
+g_AreaModeHandlers = { addr = 0x801F4624, type = "Callback", size = 0x20, source = "routine table dispatched by Area_RunMode (Mode byte)" }

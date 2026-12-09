@@ -345,7 +345,7 @@ MATCH static void Effect_SetActorMatrix_801F0138(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;
-    long    flags;
+    s32     flags;
 
     BMAGIC_SET_ACTOR_MATRIX();
 }
@@ -353,8 +353,8 @@ MATCH static void Effect_SetActorMatrix_801F0138(void) {
 /* func_801F01E8 */
 MATCH static void BMagic_RagnarokDrawSpark(void) {
     POLY_FT4* prim;
-    long      depth;
-    long      flag;
+    s32       depth;
+    s32       flag;
 
     prim = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
@@ -374,7 +374,7 @@ MATCH static void BMagic_RagnarokDrawSpark(void) {
     setUVWH(prim, 0, 128, 32, 32);
     setRGB0(prim, g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2]);
     RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3],
-                  (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &depth, &flag);
+                  (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3, &depth, &flag);
     GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(POLY_FT4));
 }
 

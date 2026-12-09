@@ -12,13 +12,13 @@ MATCH void Effect_RunSlotsWithSetup(void) {
 
     for (i = 0; i < BMAGIC_EFFECT_COUNT; i++) {
         if (BMAGIC_EFFECT_SLOTS[i].header.flags & BMAGIC_EFFECT_IN_USE) {
-            saved_task            = SELF(PartyMember);
-            saved_battler         = g_BattleEffectBattler;
-            g_Self                = (PartyMember*)&BMAGIC_EFFECT_SLOTS[i];
+            saved_task    = SELF(PartyMember);
+            saved_battler = g_BattleEffectBattler;
+            SELF_SET((PartyMember*)&BMAGIC_EFFECT_SLOTS[i]);
             g_BattleEffectBattler = BMAGIC_EFFECT_SLOTS[i].target.party;
             BMAGIC_EFFECT_SLOT_STEP();
             g_BattleEffectBattler = saved_battler;
-            g_Self                = saved_task;
+            SELF_SET(saved_task);
         }
     }
 }

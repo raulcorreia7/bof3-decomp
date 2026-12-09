@@ -8,7 +8,7 @@ static void BMagic_FlameBreathStart(void);
 
 /* func_801EEC04 */
 MATCH static void BMagic_FlameBreathTask(void) {
-    Callback handlers[2] = {BMagic_FlameBreathStart, func_801EEDFC};
+    Callback handlers[2] = {BMagic_FlameBreathStart, Effect_PlayOnIdleTick};
     SYS_DISPATCH_TASK(handlers, mode, g_Self);
 }
 

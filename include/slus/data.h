@@ -11,9 +11,10 @@
 #include "scenario/flags.h"
 #include "scenario/party.h"
 #include "menu/save_data.h"
+#include "sys/loader_tail.h"
 
 /* SLUS_004.22 data the overlays share, in address order. */
-extern u16 D_80033A08[];
+FAKE_ALIAS_DECL(u16 D_80033A08[]);
 /* Main-executable RAM state shared with overlays. */
 /* retail addresses */
 extern u16 D_800C1A70;
@@ -29,7 +30,7 @@ FAKE_ALIAS_DECL(u16 g_GameAreaId);
 #endif
 /* The party's field position, 16.16; g_ScrollHeight is the integer half of z. */
 /* D_80143F7C */
-extern Coord3 g_PartyPos;
+FAKE_ALIAS_DECL(Coord3 g_PartyPos);
 /* D_80143F7C */
 FAKE_ALIAS_DECL(s32 g_PartyX); /* 0x80143F7C */
 /* D_80143F80 */
@@ -42,7 +43,7 @@ FAKE_ALIAS_DECL(u8 g_SaveEntryFacing);
 FAKE_ALIAS_DECL(u32 g_SaveEntryX);
 /* D_80144904 */
 FAKE_ALIAS_DECL(u32 g_SaveEntryY);
-extern u8 D_80144954;
+FAKE_ALIAS_DECL(u8 D_80144954);
 /* D_80144F28 */
 FAKE_ALIAS_DECL(u8 g_SceneEventFlags[]);
 /* The battle order: one character id per party slot, FORMATION_SLOT_EMPTY for an empty one. */
@@ -50,25 +51,21 @@ FAKE_ALIAS_DECL(u8 g_SceneEventFlags[]);
 FAKE_ALIAS_DECL(u8 g_PartyBattleOrder[PARTY_SLOT_COUNT]);
 /* One bit per ability id: set once a party member has learned the ability, from a master or by watching an enemy. */
 FAKE_ALIAS_DECL(u32 g_LearnedAbilities[BIT_ARRAY_WORDS(BYTE_VALUE_COUNT)]);
-extern u8 D_8014554C[];
-extern u8 D_8014554F[];
+FAKE_ALIAS_DECL(u8 D_8014554C[]);
+FAKE_ALIAS_DECL(u8 D_8014554F[]);
 /* A unit that must re-read the cell after every store (etc/game/00) defines FAKE_DECL_GRAPHICS_PALETTE_PENDING_VOLATILE before its first include. */
 #ifdef FAKE_DECL_GRAPHICS_PALETTE_PENDING_VOLATILE
 /* D_80145988 */
-extern volatile u8 g_GfxPalettePending; /* 0x80145988 */
+extern FAKE(volatile) u8 g_GfxPalettePending; /* 0x80145988 */
 #else
 /* D_80145988 */
 extern u8 g_GfxPalettePending; /* 0x80145988 */
 #endif
-extern u8  D_80145E91[];
-extern u8  D_80145E92[];
-extern u8  D_80145E93[];
-extern s32 D_80145EC4;
-extern s32 D_80145EC8;
+FAKE_ALIAS_DECL(s32 D_80145EC4);
+FAKE_ALIAS_DECL(s32 D_80145EC8);
 /* Player battle-record copies (stride 0x140), selected by g_Battle.active_battler. */
-extern u8  D_80145F04[];
-extern u16 D_80145F1A[];
-extern s8  D_80145FBC;
+FAKE_ALIAS_DECL(u8 D_80145F04[]);
+FAKE_ALIAS_DECL(s8 D_80145FBC);
 /* FAKE: g_Battle.phase.mode as a global of its own; the sites that use it match only with a separate symbol. */
 FAKE_ALIAS_DECL(u8 g_BattleMode);
 /* FAKE: g_Battle.phase.step as a global of its own; the sites that use it match only with a separate symbol. */
@@ -82,33 +79,37 @@ FAKE_ALIAS_DECL(struct PartyMember* g_BattleActiveActor);
 /* FAKE: g_Battle.target_selector as a global of its own; the sites that use it match only with a separate symbol. */
 FAKE_ALIAS_DECL(volatile u8 g_BattleTargetSelector);
 /* D_80146854 */
-extern u8            g_EmiStreamFlags;
+extern u8   g_EmiStreamFlags;
 /* D_8014686C */
-extern u32*          g_SceneFlags; /* 0x8014686C */
-extern u8            D_801468BC[];
+extern u32* g_SceneFlags; /* 0x8014686C */
 /* The area's focus point, 16.16. */
 /* D_80147A8C */
-extern Coord3        g_AreaFocus;
-extern s32           D_80147A8C;
+FAKE_ALIAS_DECL(Coord3 g_AreaFocus);
+FAKE_ALIAS_DECL(s32 D_80147A8C);
 /* Per-slot effect work arrays at a 0x30-byte stride. */
 /* D_80148208 */
 extern struct Actor* g_ScriptActor;
-extern s16           D_80148334;
-extern u16           D_80148336;
-extern u8            D_8014837B;
-extern u8            D_8014839F;
-extern s8            D_801484EA;
+FAKE_ALIAS_DECL(s16 D_80148334);
+FAKE_ALIAS_DECL(u16 D_80148336);
+FAKE_ALIAS_DECL(u8 D_8014837B);
+FAKE_ALIAS_DECL(u8 D_8014839F);
+FAKE_ALIAS_DECL(s8 D_801484EA);
 /* D_80148573 */
-extern u8            g_BattleChoicePhase;
-extern volatile u8   D_80148597;
-extern u8            D_80148624;
-extern u8            D_80148625;
-extern u8            D_80148626;
-extern volatile u8   D_80148627;
-extern s8            D_8014865B;
-extern u8            D_80148698;
+FAKE_ALIAS_DECL(u8 g_BattleChoicePhase);
+FAKE_ALIAS_DECL(volatile u8 D_80148597);
+FAKE_ALIAS_DECL(u8 D_80148624);
+FAKE_ALIAS_DECL(u8 D_80148625);
+FAKE_ALIAS_DECL(u8 D_80148626);
+FAKE_ALIAS_DECL(volatile u8 D_80148627);
+/* D_80148654 */
+extern u8 g_ConfigSelect[2];
+/* D_80148656 */
+extern u8 g_InoculationState[8];
+FAKE_ALIAS_DECL(s8 D_80148658);
+FAKE_ALIAS_DECL(s8 D_8014865B);
+extern u8         D_80148698;
 /* D_801492D8 */
-extern AreaCamera    g_AreaCamera;
+extern AreaCamera g_AreaCamera;
 /* D_801492E8 */
 FAKE_ALIAS_DECL(MATRIX g_CameraMatrix);
 
@@ -176,9 +177,10 @@ extern AreaLoad* const g_AreaLoads[AREA_COUNT]; /* 0x8017F974 */
 extern const u8        D_80149C78[0x18]; /* clut row per icon cell */
 extern PORT(const) u8 g_CharSlot[12];
 /* D_80181B88 */
-extern const u8 g_AreaClimbRiseSteps[12];
+extern const u8         g_AreaClimbRiseSteps[12];
 /* D_80181BD4 */
-extern const u8 g_RouteSpeedScale[]; /* 0x80181BD4 */
+extern const u8         g_RouteSpeedScale[]; /* 0x80181BD4 */
+extern const ScriptList D_80181E40[15];      /* 0x80181E40 */
 
 /* D_80143F22 */
 extern s16      g_EncounterSteps;

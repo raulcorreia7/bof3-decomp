@@ -75,12 +75,12 @@ MATCH static void Fairy_AddRooms(void) {
                 type = D_801F2458[index];
                 if (type == 4) {
                     if (!(flags & 1)) {
-                        D_80145E60[g_FairyVillageUpdateCount << 1] = type;
+                        FAIRY_UPDATES_BYTES[g_FairyVillageUpdateCount << 1] = type;
                         flags |= 1;
                         g_FairyVillageUpdateCount += 1;
                     }
                 } else if (type == 5 && !(flags & 2)) {
-                    D_80145E60[g_FairyVillageUpdateCount << 1] = 5;
+                    FAIRY_UPDATES_BYTES[g_FairyVillageUpdateCount << 1] = 5;
                     flags |= 2;
                     g_FairyVillageUpdateCount += 1;
                 }
@@ -245,7 +245,7 @@ MATCH static void Fairy_RaiseType4SubtypeLevel(void) {
             if ((g_SaveData.battle_count - D_801455B8) >= wait) {
                 (*level) += 1;
                 D_801455B8 += wait;
-                D_80145E60[g_FairyVillageUpdateCount * 2] = 7;
+                D_80145E60[g_FairyVillageUpdateCount].type = 7;
                 g_FairyVillageUpdateCount += 1;
             }
         }
@@ -295,7 +295,7 @@ MATCH static void Fairy_RaiseType4BaseLevel(void) {
             if ((g_SaveData.battle_count - D_801455BC) >= amount && D_801455C4 >= D_801F2523[D_801455C3 & BYTE_MASK]) {
                 D_801455C3 += 1;
                 D_801455BC += amount;
-                D_80145E60[g_FairyVillageUpdateCount * 2] = 6;
+                D_80145E60[g_FairyVillageUpdateCount].type = 6;
                 g_FairyVillageUpdateCount += 1;
             }
         }
@@ -341,7 +341,7 @@ MATCH void Fairy_ProgressType5Rooms(void) {
                     if (g_SaveData.fairy_jobs[job].active != 0 &&
                         g_SaveData.fairy_jobs[job].type == record_group_number) {
                         active_job_count += 1;
-                        weighted_progress += D_801F24FC_Data.fairies[job].stats[2];
+                        weighted_progress += g_Fairies[job][7];
                     }
                 }
                 if ((u8)active_job_count != 0) {
@@ -362,7 +362,7 @@ MATCH void Fairy_ProgressType5Rooms(void) {
                         queue_group_number                            = group_number;
                         queue_offset                                  = g_FairyVillageUpdateCount * 2;
                         *(u32*)((u8*)&D_801457AC + group_byte_offset) = *battle_count_ptr;
-                        D_80145E60[queue_offset]                      = 0;
+                        D_80145E60[g_FairyVillageUpdateCount].type    = 0;
                         while (queue_record_index < FAIRY_VILLAGE_COUNT) {
                             if (g_SaveData.fairy_jobs[queue_record_index].active != 0 &&
                                 g_SaveData.fairy_jobs[queue_record_index].type == queue_group_number) {
@@ -370,8 +370,8 @@ MATCH void Fairy_ProgressType5Rooms(void) {
                             }
                             queue_record_index += 1;
                         }
-                        queue_entry_offset                 = g_FairyVillageUpdateCount * 2;
-                        D_80145E60[queue_entry_offset + 1] = queue_record_index;
+                        queue_entry_offset                          = g_FairyVillageUpdateCount * 2;
+                        D_80145E60[g_FairyVillageUpdateCount].fairy = queue_record_index;
                         g_FairyVillageUpdateCount += 1;
                     }
                 }
@@ -424,8 +424,8 @@ MATCH static void Fairy_ResolveExploreTrips(void) {
                             D_80145E44++;
                             continue;
                         }
-                        g_SaveData.fairy_jobs[index].record_state        = 3;
-                        D_80145E60[(u16)(g_FairyVillageUpdateCount * 2)] = 2;
+                        g_SaveData.fairy_jobs[index].record_state                 = 3;
+                        FAIRY_UPDATES_BYTES[(u16)(g_FairyVillageUpdateCount * 2)] = 2;
                     } else {
                         roll = RANDOM_MASK(0x7F);
                         if (roll > 100) {
@@ -436,9 +436,9 @@ MATCH static void Fairy_ResolveExploreTrips(void) {
                         } else {
                             g_SaveData.fairy_jobs[index].record_state = 2;
                         }
-                        D_80145E60[(u16)(g_FairyVillageUpdateCount * 2)] = 2;
+                        FAIRY_UPDATES_BYTES[(u16)(g_FairyVillageUpdateCount * 2)] = 2;
                     }
-                    D_80145E61[g_FairyVillageUpdateCount * 2] = index;
+                    D_80145E60[g_FairyVillageUpdateCount].fairy = index;
                     g_FairyVillageUpdateCount++;
                 }
             } else {
@@ -543,8 +543,8 @@ MATCH static void Fairy_QueueCopyJobs(void) {
                 }
             }
         queue:
-            D_80145E60[g_FairyVillageUpdateCount * 2] = 3;
-            D_80145E61[g_FairyVillageUpdateCount * 2] = job;
+            D_80145E60[g_FairyVillageUpdateCount].type  = 3;
+            D_80145E60[g_FairyVillageUpdateCount].fairy = job;
             g_FairyVillageUpdateCount += 1;
         }
     }
@@ -607,7 +607,7 @@ MATCH static s32 Fairy_ProgressType11Rooms(void) {
                         queue_scan_offset                             = 0;
                         *(u32*)((u8*)&D_801457AC + group_byte_offset) = save_window->battle_count;
                         queue_offset                                  = progress_or_queue_count * 2;
-                        D_80145E60[queue_offset]                      = 1;
+                        D_80145E60[progress_or_queue_count].type      = 1;
                     scan_queue:
                         if (((u8*)g_SaveData.fairy_jobs)[queue_scan_offset] == 0 ||
                             ((u8*)g_SaveData.fairy_jobs)[queue_scan_offset + 1] != queue_group_number) {
@@ -618,8 +618,8 @@ MATCH static s32 Fairy_ProgressType11Rooms(void) {
                                 goto scan_queue;
                             }
                         }
-                        queue_entry_offset                 = g_FairyVillageUpdateCount * 2;
-                        D_80145E60[queue_entry_offset + 1] = queue_record_index;
+                        queue_entry_offset                          = g_FairyVillageUpdateCount * 2;
+                        D_80145E60[g_FairyVillageUpdateCount].fairy = queue_record_index;
                         g_FairyVillageUpdateCount += 1;
                     }
                 }

@@ -246,17 +246,17 @@ static inline void BMagic_ResetLocalWork(void) {
     }
 
 /* Run a handler for each effect slot in use, with the slot as the task and its target as the effect battler. */
-#define BMAGIC_RUN_EFFECT_SLOTS(slots, handler)                \
-    for (i = 0; i < BMAGIC_EFFECT_COUNT; i++) {                \
-        if ((slots)[i].header.flags & BMAGIC_EFFECT_IN_USE) {  \
-            saved_task            = g_Self;                    \
-            saved_battler         = g_BattleEffectBattler;     \
-            g_Self                = (PartyMember*)&(slots)[i]; \
-            g_BattleEffectBattler = (slots)[i].target.party;   \
-            handler();                                         \
-            g_BattleEffectBattler = saved_battler;             \
-            g_Self                = saved_task;                \
-        }                                                      \
+#define BMAGIC_RUN_EFFECT_SLOTS(slots, handler)               \
+    for (i = 0; i < BMAGIC_EFFECT_COUNT; i++) {               \
+        if ((slots)[i].header.flags & BMAGIC_EFFECT_IN_USE) { \
+            saved_task    = SELF(PartyMember);                \
+            saved_battler = g_BattleEffectBattler;            \
+            SELF_SET((PartyMember*)&(slots)[i]);              \
+            g_BattleEffectBattler = (slots)[i].target.party;  \
+            handler();                                        \
+            g_BattleEffectBattler = saved_battler;            \
+            SELF_SET(saved_task);                             \
+        }                                                     \
     }
 
 /* Run the task handler the spad task byte selects. */
@@ -328,37 +328,37 @@ typedef struct BMagicDrawRingsStepHandlers {
     Callback steps[3];
 } BMagicDrawRingsStepHandlers;
 
-ASSERT_SIZE(BMagicDrawRingsStepHandlers, 0x0C);
+ASSERT_PSX_SIZE(BMagicDrawRingsStepHandlers, 0x0C);
 
 typedef struct BMagicBreathStepHandlers {
     Callback steps[3];
 } BMagicBreathStepHandlers;
 
-ASSERT_SIZE(BMagicBreathStepHandlers, 0x0C);
+ASSERT_PSX_SIZE(BMagicBreathStepHandlers, 0x0C);
 
 typedef struct BMagicRingStepHandlers {
     Callback steps[4];
 } BMagicRingStepHandlers;
 
-ASSERT_SIZE(BMagicRingStepHandlers, 0x10);
+ASSERT_PSX_SIZE(BMagicRingStepHandlers, 0x10);
 
 typedef struct BMagicCastStepHandlers {
     Callback steps[4];
 } BMagicCastStepHandlers;
 
-ASSERT_SIZE(BMagicCastStepHandlers, 0x10);
+ASSERT_PSX_SIZE(BMagicCastStepHandlers, 0x10);
 
 typedef struct BMagicEffectStepHandlers {
     Callback steps[5];
 } BMagicEffectStepHandlers;
 
-ASSERT_SIZE(BMagicEffectStepHandlers, 0x14);
+ASSERT_PSX_SIZE(BMagicEffectStepHandlers, 0x14);
 
 typedef struct BMagicSequenceModeHandlers {
     Callback steps[6];
 } BMagicSequenceModeHandlers;
 
-ASSERT_SIZE(BMagicSequenceModeHandlers, 0x18);
+ASSERT_PSX_SIZE(BMagicSequenceModeHandlers, 0x18);
 
 /* The step handlers Effect_DrawRings runs, indexed by header.step (byte 0x02). */
 /* D_801EEC1C (magic076), D_801EEC2C (magic169) */
@@ -401,7 +401,7 @@ ASSERT_OFFSET(BMagicEffect, unk_20, 0x20);
 ASSERT_OFFSET(BMagicEffect, unk_22, 0x22);
 ASSERT_OFFSET(BMagicEffect, unk_26, 0x26);
 ASSERT_OFFSET(BMagicEffect, battler, 0x28);
-ASSERT_SIZE(BMagicEffect, 0x2C);
+ASSERT_PSX_SIZE(BMagicEffect, 0x2C);
 
 /* The sparkle types of the healing overlays: each picks the sparkle count, launch delay, rise and shade rows, and is stored in byte 0x04 of a sparkle record. */
 typedef enum BMagicSparkleType {
@@ -455,7 +455,6 @@ extern BMagicOrbit* g_BMagicOrbit;
     }
 
 extern MagicModule g_BMagicModule;
-extern MagicModule D_801EEC00;
 /* D_801EF3E8 (magic161), D_801EF414 (magic145), D_801EF420 (magic159), D_801EF510 (magic065), D_801EF658 (magic054),
    D_801EF6CC (magic154), D_801EF718 (magic166), D_801EF72C (magic138), D_801EF770 (magic218), D_801EF784 (magic158),
    D_801EF7A0 (magic075), D_801EF818 (magic048), D_801EF89C (magic009), D_801EF8A0 (magic213), D_801EF8BC (magic115),
@@ -485,7 +484,8 @@ typedef struct BMagicTint {
 } BMagicTint;
 
 ASSERT_SIZE(BMagicTint, 0x2);
-extern u16 D_80036C00[256];
+FAKE_ALIAS_DECL(u16 D_80036C00[256]);
+FAKE_ALIAS_DECL(u16 g_BattleEffectPalette[256]);
 
 /* The four scratch vectors the effect draws project their corners from; the flat name keeps the retail bytes, the scratchpad view does not. */
 
@@ -499,6 +499,7 @@ void func_801EECE4(void);
 void func_801EED1C(void);
 void Effect_MarkDamagedOnZeroTick(void);
 void Effect_StartOnZeroTick(void);
+void Effect_PlayOnIdleTick(void);
 void func_801EEEC8(void);
 void func_801EEF38(void);
 void func_801EF240(void);

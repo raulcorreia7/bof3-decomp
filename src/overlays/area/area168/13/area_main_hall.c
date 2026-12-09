@@ -113,8 +113,8 @@ MATCH void Area_MainHallPanelClose(void) {
 /* func_801F4158 */
 MATCH static void Area_MainHallPanelDraw(s32 index, s32 row) {
     POLY_FT4* prim;
-    long      depth;
-    long      flag;
+    s32       depth;
+    s32       flag;
     s32       y;
     s32       x;
     s32       y1;
@@ -145,7 +145,7 @@ MATCH static void Area_MainHallPanelDraw(s32 index, s32 row) {
     SetPolyFT4(prim);
     SetShadeTex(prim, 0);
     RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3],
-                  (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &depth, &flag);
+                  (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3, &depth, &flag);
     Area_ApplyTileToQuad(SELF(Actor)->gravity + index, prim, 1);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, (s8)layer, sizeof(POLY_FT4));
 }
@@ -222,7 +222,7 @@ MATCH void Area_AnswerTestKeyCard_801F4848(void) {
 }
 
 /* func_801F48B4 */
-MATCH s32 Area_AnswerTestKeyCard_801F48B4(void) {
+MATCH void Area_AnswerTestKeyCard_801F48B4(void) {
     u16 message;
 
     if (g_UIMessageChoice == 0) {

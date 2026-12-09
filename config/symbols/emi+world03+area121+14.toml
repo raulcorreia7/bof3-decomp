@@ -1,5 +1,5 @@
 ["emi/world03/area121/14"]
-g_AreaModuleId = { addr = 0x801F2C00, source = "the EMI module id word every area image starts with, as the named area images" }
+g_AreaModuleId = { addr = 0x801F2C00, type = "u32", size = 0x4, source = "the EMI module id word every area image starts with, as the named area images" }
 UI_MessageClearOnCancel = { addr = 0x801F2C08, type = "func", source = "Sets g_SceneEventStep to 2 when the menu selection is idle, and clears the message request." }
 Area_SteelBeachUpdateCamera = { addr = 0x801F2C3C, type = "func", source = "area121 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_SteelBeachCameraApproach = { addr = 0x801F2CBC, type = "func", source = "area121 routine; role read from the body, the PC port routine at the same address agrees" }
@@ -55,9 +55,9 @@ Area_EndTurn = { addr = 0x801F5E2C, type = "func", source = "Stores direction in
 Area_StartTurn = { addr = 0x801F5ECC, type = "func", source = "Begins one turning step: when direction is within two steps of the stored direction D_80145E98, moves direction one step toward it, sets the turn velocity at +0x14 to -0x40 or +0x40, the 8-frame timer at +0x09 and state_01 to 2, stores the new direction in D_80145E98, runs Area_UpdateTurn once and returns 1, else returns 0; Area_EndTurn calls it for the direction and for its opposite (direction ^ 4)." }
 Area_UpdateTurn = { addr = 0x801F5FF8, type = "func", source = "Runs one frame of a turning step: adds the velocity at +0x14 to the angle at +0x6C (masked to 0xFFF), counts the timer at +0x09 down and, at zero, sets state_01 to 1 and calls Area_EndTurn, else calls the image's per-frame sync; Area_StartTurn calls it." }
 Area_DrawRisingGroundQuad = { addr = 0x801F60F4, type = "func", source = "rising ground quad" }
-g_AreaModeHandlers = { addr = 0x801F67D8, source = "table Area_RunMode dispatches by its mode, step or sub-step index" }
-g_AreaStepHandlers = { addr = 0x801F67E0, source = "table of Area_RunStep" }
-g_AreaSubStepHandlers = { addr = 0x801F67F0, source = "table of Area_RunSubStep" }
-g_FlockVelocity = { addr = 0x801F687C, source = "Velocity per facing of the world map flock (x, y), read by Area_ActorStartFlying." }
-g_FlockScript = { addr = 0x801F688C, source = "Script and script slot per facing of the world map flock, two bytes each; read by Area_ActorStartFlying." }
-g_AreaStepGaugeStepHandlers = { addr = 0x801F689C, source = "table Area_UpdateStepGauge dispatches by its mode, step or sub-step index" }
+g_AreaModeHandlers = { addr = 0x801F67D8, type = "Callback", size = 0x8, source = "table Area_RunMode dispatches by its mode, step or sub-step index" }
+g_AreaStepHandlers = { addr = 0x801F67E0, type = "Callback", size = 0x10, source = "table of Area_RunStep" }
+g_AreaSubStepHandlers = { addr = 0x801F67F0, type = "Callback", size = 0x10, source = "table of Area_RunSubStep" }
+g_FlockVelocity = { addr = 0x801F687C, type = "Vec2U16", size = 0x10, source = "Velocity per facing of the world map flock (x, y), read by Area_ActorStartFlying." }
+g_FlockScript = { addr = 0x801F688C, type = "u8", size = 0x8, source = "Script and script slot per facing of the world map flock, two bytes each; read by Area_ActorStartFlying." }
+g_AreaStepGaugeStepHandlers = { addr = 0x801F689C, type = "Callback", size = 0x8, source = "table Area_UpdateStepGauge dispatches by its mode, step or sub-step index" }

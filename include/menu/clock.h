@@ -2,6 +2,7 @@
 #define MENU_CLOCK_H
 
 #include "types.h"
+#include "match/match.h"
 
 /* The play clock and the two countdown timers: hours, minutes, seconds and thirtieths of a second, one byte each.
  * The play clock stops at 99:59:59; the timers count down through the same fields. */
@@ -31,7 +32,7 @@ ASSERT_OFFSET(GameClock, thirtieths, 0x03);
 ASSERT_SIZE(GameClock, GAME_CLOCK_SIZE);
 
 /* D_80144FC0 */
-extern GameClock g_PlayClock;
+FAKE_ALIAS_DECL(GameClock g_PlayClock);
 /* The countdown timers of the celerity and bonebreak abilities. */
 
 #endif

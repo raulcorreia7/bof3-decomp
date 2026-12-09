@@ -8,6 +8,7 @@
 #include "match/match.h"
 #include "common/geometry.h"
 #include "game/character.h"
+#include "psx/mem.h"
 #include "sys/actor.h"
 #include "sys/task.h"
 #include "types.h"
@@ -118,7 +119,7 @@ typedef struct FieldMode {
     u8           wait;          /* 0x07 shared wait countdown */
     u16          value;         /* 0x08 copied into the record's 0x7C */
     u16          slide_counter; /* 0x0A lowered by 2 per step (func_801F3B9C) */
-    uptr         index;         /* 0x0C slot index passed to the selector */
+    PsxAddress   index;         /* 0x0C script cursor passed to the selector */
     u8           pad_10[2];
     PanelCounter step; /* 0x12 */
     PanelCounter mode; /* 0x13 panel mode */
@@ -126,9 +127,9 @@ typedef struct FieldMode {
 
 ASSERT_OFFSET(FieldMode, counter, 0x04);
 ASSERT_OFFSET(FieldMode, value, 0x08);
-ASSERT_OFFSET(FieldMode, index, 0x0C);
-ASSERT_OFFSET(FieldMode, mode, 0x13);
-ASSERT_SIZE(FieldMode, 0x14);
+ASSERT_PSX_OFFSET(FieldMode, index, 0x0C);
+ASSERT_PSX_OFFSET(FieldMode, mode, 0x13);
+ASSERT_PSX_SIZE(FieldMode, 0x14);
 
 /* The field's view of the eight cells after the turn: the flags that gate the entry check and the entity slot. */
 typedef struct FieldEntryGate {
@@ -199,7 +200,7 @@ typedef struct Battler {
     u8                  pad_71[3];
 } Battler;
 
-ASSERT_SIZE(Battler, 0x74);
+ASSERT_PSX_SIZE(Battler, 0x74);
 DECOMP_STATIC_ASSERT(Battler_script_parity, DECOMP_OFFSETOF(Battler, script) == DECOMP_OFFSETOF(Actor, script));
 DECOMP_STATIC_ASSERT(Battler_tint_parity, DECOMP_OFFSETOF(Battler, tint) == DECOMP_OFFSETOF(Actor, tint));
 DECOMP_STATIC_ASSERT(Battler_unk_64_parity, DECOMP_OFFSETOF(Battler, unk_64) == DECOMP_OFFSETOF(Actor, angle));
@@ -283,16 +284,16 @@ ASSERT_OFFSET(PartyMember, draw_layer, 0x29);
 ASSERT_OFFSET(PartyMember, script_section, 0x2C);
 ASSERT_OFFSET(PartyMember, depth, 0x32);
 ASSERT_OFFSET(PartyMember, pos, 0x34);
-ASSERT_OFFSET(PartyMember, tint, 0x5C);
-ASSERT_OFFSET(PartyMember, rotation_angle, 0x60);
-ASSERT_OFFSET(PartyMember, speed, 0x70);
-ASSERT_OFFSET(PartyMember, chr, 0x74);
-ASSERT_OFFSET(PartyMember, u, 0x118);
-ASSERT_OFFSET(PartyMember, status, 0x12C);
-ASSERT_OFFSET(PartyMember, focus_counter, 0x138);
-ASSERT_OFFSET(PartyMember, unk_13A, 0x13A);
-ASSERT_OFFSET(PartyMember, character_index, 0x13C);
-ASSERT_SIZE(PartyMember, 0x140);
+ASSERT_PSX_OFFSET(PartyMember, tint, 0x5C);
+ASSERT_PSX_OFFSET(PartyMember, rotation_angle, 0x60);
+ASSERT_PSX_OFFSET(PartyMember, speed, 0x70);
+ASSERT_PSX_OFFSET(PartyMember, chr, 0x74);
+ASSERT_PSX_OFFSET(PartyMember, u, 0x118);
+ASSERT_PSX_OFFSET(PartyMember, status, 0x12C);
+ASSERT_PSX_OFFSET(PartyMember, focus_counter, 0x138);
+ASSERT_PSX_OFFSET(PartyMember, unk_13A, 0x13A);
+ASSERT_PSX_OFFSET(PartyMember, character_index, 0x13C);
+ASSERT_PSX_SIZE(PartyMember, 0x140);
 DECOMP_STATIC_ASSERT(PartyMember_script_parity, DECOMP_OFFSETOF(PartyMember, script) == DECOMP_OFFSETOF(Actor, script));
 DECOMP_STATIC_ASSERT(PartyMember_tint_parity, DECOMP_OFFSETOF(PartyMember, tint) == DECOMP_OFFSETOF(Actor, tint));
 DECOMP_STATIC_ASSERT(PartyMember_unk_64_parity, DECOMP_OFFSETOF(PartyMember, unk_64) == DECOMP_OFFSETOF(Actor, angle));
@@ -335,30 +336,31 @@ typedef struct GameState {
     /* 0x3CC */ u16 input; /* field pad state: g_PadStates[0].held, directions swapped while the lead is confused */
     /* 0x3CE */ u8  pad_3CE[2];
     /* 0x3D0 */ PartyGatherState gather;
-    /* 0x3DC */ u8               pad_3DC[0x0B];     /* D_8014626C indicator task prefix; +0x3E7 is param.value */
-    /* 0x3E7 */ u8               height_zone_flags; /* bit 0: the base point stands inside a flagged rectangle */
-    /* 0x3E8 */ u8               pad_3E8[0x28];
-    /* 0x410 */ Coord            base_x; /* the base point func_80158940 tests after the three members */
-    /* 0x414 */ Coord            base_y;
-    /* 0x418 */ Coord            base_z; /* integer half aliases D_801462AA */
+    /* 0x3DC */ ActorBase indicator; /* D_8014626C: view-mode / indicator actor (0x74 bytes, flush before g_Battle) */
 } GameState;
 
-ASSERT_OFFSET(GameState, current, 0x3C0);
-ASSERT_OFFSET(GameState, party_size, 0x3C4);
-ASSERT_OFFSET(GameState, battle_order, 0x3C5);
-ASSERT_OFFSET(GameState, action_cooldown, 0x3C6);
-ASSERT_OFFSET(GameState, flags, 0x3C8);
-ASSERT_OFFSET(GameState, walk_flags, 0x3CA);
-ASSERT_OFFSET(GameState, input, 0x3CC);
-ASSERT_OFFSET(GameState, gather, 0x3D0);
-ASSERT_OFFSET(GameState, height_zone_flags, 0x3E7);
-ASSERT_OFFSET(GameState, base_x, 0x410);
-ASSERT_OFFSET(GameState, base_y, 0x414);
-ASSERT_OFFSET(GameState, base_z, 0x418);
-ASSERT_SIZE(GameState, 0x41C);
+ASSERT_PSX_OFFSET(GameState, current, 0x3C0);
+ASSERT_PSX_OFFSET(GameState, party_size, 0x3C4);
+ASSERT_PSX_OFFSET(GameState, battle_order, 0x3C5);
+ASSERT_PSX_OFFSET(GameState, action_cooldown, 0x3C6);
+ASSERT_PSX_OFFSET(GameState, flags, 0x3C8);
+ASSERT_PSX_OFFSET(GameState, walk_flags, 0x3CA);
+ASSERT_PSX_OFFSET(GameState, input, 0x3CC);
+ASSERT_PSX_OFFSET(GameState, gather, 0x3D0);
+ASSERT_PSX_OFFSET(GameState, indicator, 0x3DC);
+ASSERT_PSX_SIZE(GameState, 0x450);
 
 /* D_80145E90 */
 extern GameState g_Game;
+
+/* Stride-matched view of PartyMember.u.turn.damage_flags for player damage/status flags. */
+typedef struct BattlePlayerDamageStatus {
+    volatile u32 flags;
+    volatile u32 flags_04;
+    u8           pad_08[sizeof(PartyMember) - 0x08];
+} BattlePlayerDamageStatus;
+
+ASSERT_PSX_SIZE(BattlePlayerDamageStatus, 0x140);
 
 /* FAKE: the members of g_Game as globals of their own. A function that touches one of them beside other globals
  * matches only when the compiler sees a separate symbol for it, and some sites read it through another width. */
@@ -367,5 +369,15 @@ FAKE_ALIAS_DECL(PartyMember* g_GameState);
 FAKE_ALIAS_DECL(u8 g_PartySize);
 FAKE_ALIAS_DECL(u16 g_GameFlags);
 FAKE_ALIAS_DECL(u16 g_AreaWalkFlags);
+FAKE_ALIAS_DECL(u8 D_80145E91[]);
+FAKE_ALIAS_DECL(u8 D_80145E92[]);
+FAKE_ALIAS_DECL(u8 D_80145E93[]);
+FAKE_ALIAS_DECL(u8 D_80145E94[]);
+FAKE_ALIAS_DECL(u8 D_80145E9B);
+FAKE_ALIAS_DECL(u8 D_80145EED[3]);
+FAKE_ALIAS_DECL(u16 D_80145F1A[]);
+FAKE_ALIAS_DECL(volatile BattlePlayerDamageStatus D_80145FB4[]);
+FAKE_ALIAS_DECL(u16 D_80145FB8);
+FAKE_ALIAS_DECL(u16 D_8014600E);
 
 #endif

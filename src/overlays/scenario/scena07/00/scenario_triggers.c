@@ -15,7 +15,7 @@ MATCH void Scene_RunAngelTower(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             if (g_ScriptVars[0] == 5) {
-                func_801C1E3C(0);
+                Game_ScenarioDispatch(0);
                 g_ScenarioState.sub_step = 1;
             }
             break;
@@ -49,7 +49,7 @@ MATCH void Scene_RunAngelTower(void) {
             break;
         case 11:
             if (g_GameRequest != GAME_REQUEST_MESSAGE) {
-                func_801C1E3C(1);
+                Game_ScenarioDispatch(1);
                 Scene_SetupParty(1);
                 g_ScenarioState.sub_step = 12;
             }
@@ -127,7 +127,7 @@ MATCH void Scene_RunAngelTower(void) {
         case 18:
             if (g_ScriptVars[0] == 0x13) {
                 g_GameFlags |= 0x80;
-                func_801BFE34(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, 0x1F);
+                Game_BattleStartEncounter(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, 0x1F);
                 Game_BattleStartScripted(BATTLE_ENC_GARR_ANGEL_TOWER);
                 g_ScenarioState.sub_step = 19;
             }

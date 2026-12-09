@@ -69,14 +69,14 @@ MATCH static void Scene_DarkenDrawActors(void) {
     i     = 0;
     do {
         actor2 = &g_Actors[i & BYTE_MASK];
-        g_Self = actor2;
+        SELF_SET(actor2);
         if ((actor2->header.flags & 0x1) && (actor2->vars[3] == 6)) {
             actor2->draw_layer = 5;
             Area_AddGridActor();
         }
         i += 1;
     } while ((i & BYTE_MASK) < 0x1EU);
-    g_Self = actor;
+    SELF_SET(actor);
 }
 
 /* func_801F7198 */
@@ -172,15 +172,15 @@ MATCH static void Scene_MonologueDrawPair(void) {
     Actor* work;
     Actor* actor;
 
-    work              = SELF(Actor);
-    actor             = &g_Actors[work->vars[3]];
-    g_Self            = actor;
+    work  = SELF(Actor);
+    actor = &g_Actors[work->vars[3]];
+    SELF_SET(actor);
     actor->draw_layer = 2;
     Area_AddGridActor();
     SELF_SET(g_Game.members);
     g_Game.members[0].draw_layer = 2;
     Area_AddGridActor();
-    g_Self = work;
+    SELF_SET(work);
 }
 
 /* func_801F75F8 */
@@ -765,11 +765,7 @@ u8 g_SceneSpiritSpawn[20] = {0x00, 0x02, 0xA7, 0x00, 0x03, 0x03, 0x05, 0x21, 0x0
 
 /* D_801FBF34 */
 ScenarioHandlers g_Scenario13Handlers = {
-    Scene_RunFrame,
-    (void (*)(void*))Scene_DispatchActor,
-    Scene_Scenario13TestStepTrigger,
-    Scene_Scenario13TestArriveTrigger,
-    NULL,
+    Scene_RunFrame, Scene_DispatchActor, Scene_Scenario13TestStepTrigger, Scene_Scenario13TestArriveTrigger, NULL,
 };
 
 /* D_801FBF48 */
@@ -781,8 +777,10 @@ Callback g_SceneStateHandlers[9] = {Scene_ModeIdle,           Scene_RunKombinatA
                                     Scene_DragnierSurfaceRun, Scene_RunElderFight,       Scene_RunDragnierExit};
 
 /* D_801FBF78 */
-u8 g_SceneCampIntroSpawns[64] = {0x65, 0x04, 0x01, 0x01, 0x00, 0x12, 0x00, 0x14, 0x04, 0x02, 0x00, 0x80, 0xFF,
-                                 0xFF, 0x03, 0x01, 0x65, 0x04, 0x01, 0x01, 0x00, 0x12, 0x00, 0x14, 0x04, 0x02,
-                                 0x00, 0x81, 0xFF, 0xFF, 0x04, 0x02, 0x63, 0x05, 0x01, 0x01, 0x05, 0x16, 0x05,
-                                 0x17, 0x04, 0x02, 0x00, 0x80, 0xFF, 0xFF, 0x09, 0x01, 0x63, 0x05, 0x01, 0x01,
-                                 0x05, 0x16, 0x05, 0x17, 0x04, 0x02, 0x00, 0x81, 0xFF, 0xFF, 0x0A, 0x02};
+u8 g_SceneCampIntroSpawns[32] = {0x65, 0x04, 0x01, 0x01, 0x00, 0x12, 0x00, 0x14, 0x04, 0x02, 0x00,
+                                 0x80, 0xFF, 0xFF, 0x03, 0x01, 0x65, 0x04, 0x01, 0x01, 0x00, 0x12,
+                                 0x00, 0x14, 0x04, 0x02, 0x00, 0x81, 0xFF, 0xFF, 0x04, 0x02};
+/* D_801FBF98 */
+u8 g_SceneCampNightSpawns[32] = {0x63, 0x05, 0x01, 0x01, 0x05, 0x16, 0x05, 0x17, 0x04, 0x02, 0x00,
+                                 0x80, 0xFF, 0xFF, 0x09, 0x01, 0x63, 0x05, 0x01, 0x01, 0x05, 0x16,
+                                 0x05, 0x17, 0x04, 0x02, 0x00, 0x81, 0xFF, 0xFF, 0x0A, 0x02};

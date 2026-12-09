@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from checks.linkage import RULES, analyze, drop_dead
+from checks.linkage import RULES, analyze, classify
 
 
 def hits(
@@ -10,6 +10,12 @@ def hits(
 ):
     found = analyze(files, rows or {}, {}, images or {})
     return {rule: len(found[rule]) for rule in RULES if found[rule]}
+
+
+def actions(files: dict[str, str], rows=None, images=None) -> dict[str, str]:
+    images = images or {name: "img" for name in files if name.endswith(".c")}
+    result = classify(files, rows or {}, {}, images)
+    return {r["function"]: r["action"] for r in result}
 
 
 def test_a_static_definition_with_an_extern_prototype_is_a_hit() -> None:
@@ -68,6 +74,37 @@ def test_a_function_body_in_a_header_is_a_hit_unless_it_is_inline() -> None:
     assert "header-body" not in hits({"src/a.h": "static inline void f(void) {\n}\n"})
 
 
-def test_an_if_zero_block_is_not_read() -> None:
-    assert "void f" not in drop_dead("a\n#if 0\nvoid f(void) {\n}\n#else\nb\n#endif\nc")
-    assert "b" in drop_dead("#if 0\nx\n#else\nb\n#endif\n")
+def test_classify_identifies_linkage_actions() -> None:
+    assert (
+        actions({"src/a.c": "void f(void) {\n}\nvoid g(void) {\n    f();\n}\n"})["f"]
+        == "should-be-static"
+    )
+    assert (
+        actions(
+            {
+                "src/a.c": "void f(void) {\n}\n",
+                "src/b.c": "void f(void);\nvoid g(void) {\n    f();\n}\n",
+            }
+        )["f"]
+        == "local-extern"
+    )
+    assert (
+        actions(
+            {
+                "src/a.h": "void f(void);\n",
+                "src/a.c": '#include "a.h"\nvoid f(void) {\n}\n',
+            }
+        )["f"]
+        == "unused-export"
+    )
+    assert actions({"src/a.c": "void f(void) {\n}\n"})["f"] == "unreferenced"
+    assert (
+        actions(
+            {
+                "src/a.h": "void f();\n",
+                "src/a.c": '#include "a.h"\nvoid f(void) {\n}\n',
+                "src/b.c": '#include "a.h"\nvoid g(void) {\n    f();\n}\n',
+            }
+        )["f"]
+        == "implicit-proto"
+    )

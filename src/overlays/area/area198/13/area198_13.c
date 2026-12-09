@@ -281,7 +281,7 @@ MATCH static void func_801F3854(void) {
 /* func_801F39B4 */
 MATCH static void Area_StartPaletteAnimation_801F39B4(void) {
     GFX_PaletteFreeSlotOwner(g_Self);
-    GFX_PaletteStartAnimation(SELF(u8), D_801F4368);
+    GFX_PaletteStartAnimation(SELF(u8), (u8*)D_801F4368);
     SELF(Actor)->mirror = 1;
     SELF(Actor)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
     Script_Select(0);
@@ -325,15 +325,13 @@ MATCH static void func_801F3B98(void) {
     SELF(Actor)->screen_depth   = actor->screen_depth;
     SELF(Actor)->draw_layer     = 6;
     if (SELF(Actor)->scale_flag != 0) {
-        SELF(Actor)->screen_x += Area_RoundSpriteCoordinate_801F3DCC(
-            D_801F43D4[SELF(Actor)->vars[3]].x * SELF(Actor)->scale.x, SELF(Actor)->scale.x);
-        SELF(Actor)->screen_y += Area_RoundSpriteCoordinate_801F3DCC(
-            D_801F43D4[SELF(Actor)->vars[3]].y * SELF(Actor)->scale.y, SELF(Actor)->scale.y);
-    } else {
         SELF(Actor)->screen_x +=
-            Area_RoundSpriteCoordinate_801F3DCC(TO_COORD(D_801F43D4[SELF(Actor)->vars[3]].x), TO_COORD(1));
+            Area_RoundSpriteCoordinate(D_801F43D4[SELF(Actor)->vars[3]].x * SELF(Actor)->scale.x, SELF(Actor)->scale.x);
         SELF(Actor)->screen_y +=
-            Area_RoundSpriteCoordinate_801F3DCC(TO_COORD(D_801F43D4[SELF(Actor)->vars[3]].y), TO_COORD(1));
+            Area_RoundSpriteCoordinate(D_801F43D4[SELF(Actor)->vars[3]].y * SELF(Actor)->scale.y, SELF(Actor)->scale.y);
+    } else {
+        SELF(Actor)->screen_x += Area_RoundSpriteCoordinate(TO_COORD(D_801F43D4[SELF(Actor)->vars[3]].x), TO_COORD(1));
+        SELF(Actor)->screen_y += Area_RoundSpriteCoordinate(TO_COORD(D_801F43D4[SELF(Actor)->vars[3]].y), TO_COORD(1));
     }
 }
 
@@ -475,32 +473,30 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaAreaScripts,
                        NULL};
 
-u8 D_801F42DC[84] = {8,  32, 7,  4,  8,  39,  7, 4,  8,  46,  7,  4,  8,   53,  7,  4,   8,   60,  7,  4,  8,
-                     67, 7,  4,  8,  74, 7,   4, 8,  81, 7,   4,  8,  88,  7,   4,  255, 9,   0,   0,  8,  33,
-                     7,  4,  8,  40, 7,  4,   8, 47, 7,  4,   8,  54, 7,   4,   8,  61,  7,   4,   8,  68, 7,
-                     4,  8,  75, 7,  4,  255, 7, 0,  0,  220, 66, 31, 128, 220, 66, 31,  128, 220, 66, 31, 128};
+u8 D_801F42DC[72] = {8, 32, 7, 4, 8, 39, 7, 4, 8, 46, 7, 4, 8,   53, 7, 4, 8, 60, 7, 4, 8,   67, 7, 4,
+                     8, 74, 7, 4, 8, 81, 7, 4, 8, 88, 7, 4, 255, 9,  0, 0, 8, 33, 7, 4, 8,   40, 7, 4,
+                     8, 47, 7, 4, 8, 54, 7, 4, 8, 61, 7, 4, 8,   68, 7, 4, 8, 75, 7, 4, 255, 7,  0, 0};
 
-u8* D_801F4330[3] = {D_801F42DC, D_801F42DC, D_801F42DC};
+u8* D_801F4324[17] = {D_801F42DC, D_801F42DC, D_801F42DC, D_801F42DC, D_801F42DC, D_801F42DC,
+                      D_801F42DC, D_801F42DC, D_801F42DC, D_801F42DC, D_801F42DC, D_801F42DC,
+                      D_801F42DC, D_801F42DC, D_801F42DC, D_801F42DC, D_801F42DC};
 
-u8* D_801F433C[3] = {D_801F42DC, D_801F42DC, D_801F42DC};
+u8* D_801F4368[17] = {&D_801F42DC[0x28], &D_801F42DC[0x28], &D_801F42DC[0x28], &D_801F42DC[0x28], &D_801F42DC[0x28],
+                      &D_801F42DC[0x28], &D_801F42DC[0x28], &D_801F42DC[0x28], &D_801F42DC[0x28], &D_801F42DC[0x28],
+                      &D_801F42DC[0x28], &D_801F42DC[0x28], &D_801F42DC[0x28], &D_801F42DC[0x28], &D_801F42DC[0x28],
+                      &D_801F42DC[0x28], &D_801F42DC[0x28]};
 
-u8* D_801F4348[3] = {D_801F42DC, D_801F42DC, D_801F42DC};
+u8 D_801F43AC[4] = {1, 0, 2, 0};
 
-u8* D_801F4354[3] = {D_801F42DC, D_801F42DC, D_801F42DC};
+s8 D_801F43B0[16] = {-1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0};
 
-u8* D_801F4360[3] = {D_801F42DC, D_801F42DC, &D_801F42DC[0x28]};
+u8 D_801F43C0[20] = {0, 2, 192, 0, 3, 3, 0, 34, 0, 62, 4, 2, 0, 8, 255, 255, 14, 0, 0, 0};
 
-u8* D_801F436C[3] = {&D_801F42DC[0x28], &D_801F42DC[0x28], &D_801F42DC[0x28]};
+SpriteOffset D_801F43D4[3] = {
+    {-60, -73, {12, 3, 1, 0}},
+    {-47, 41,  {13, 3, 0, 0}},
+    {0,   0,   {12, 3, 0, 0}},
+};
 
-u8* D_801F4378[3] = {&D_801F42DC[0x28], &D_801F42DC[0x28], &D_801F42DC[0x28]};
-
-u8* D_801F4384[3] = {&D_801F42DC[0x28], &D_801F42DC[0x28], &D_801F42DC[0x28]};
-
-u8* D_801F4390[3] = {&D_801F42DC[0x28], &D_801F42DC[0x28], &D_801F42DC[0x28]};
-
-u8* D_801F439C[3] = {&D_801F42DC[0x28], &D_801F42DC[0x28], &D_801F42DC[0x28]};
-
-u8 D_801F43A8[76] = {4,   67,  31, 128, 1, 0, 2,   0,   255, 0,   1,  0,   255, 0,  1,   0,   255, 0,  1,
-                     0,   255, 0,  1,   0, 0, 2,   192, 0,   3,   3,  0,   34,  0,  62,  4,   2,   0,  8,
-                     255, 255, 14, 0,   0, 0, 196, 255, 183, 255, 12, 3,   1,   0,  209, 255, 41,  0,  13,
-                     3,   0,   0,  0,   0, 0, 0,   12,  3,   0,   0,  104, 58,  31, 128, 152, 59,  31, 128};
+/* D_801F43EC */
+Callback g_AreaModeHandlers[2] = {func_801F3A68, func_801F3B98};

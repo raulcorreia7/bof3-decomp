@@ -393,14 +393,6 @@ file = "src/overlays/area/area048/13/area048_13.c"
 name = "Area_UpdateStep_801F3D60"
 
 [[kept]]
-file = "src/overlays/area/area049/13/area049_13.c"
-name = "D_1F800034_U16"
-
-[[kept]]
-file = "src/overlays/area/area049/13/area049_13.h"
-name = "D_1F800034_U16"
-
-[[kept]]
 file = "src/overlays/area/area049/14/area049_14.c"
 name = "Area_ClearCellCodes_801F35D4"
 
@@ -693,32 +685,8 @@ file = "src/overlays/area/area102/13/area102_13.c"
 name = "Area_UpdateStep_801F3264"
 
 [[kept]]
-file = "src/overlays/area/area103/13/area103_13.c"
-name = "D_1F800034_U16"
-
-[[kept]]
-file = "src/overlays/area/area103/13/area103_13.h"
-name = "D_1F800034_U16"
-
-[[kept]]
 file = "src/overlays/area/area104/14/area_tidal_caves.c"
 name = "Area_UpdateMode_801F53D4"
-
-[[kept]]
-file = "src/overlays/area/area106/13/area106_13.c"
-name = "D_1F800034_S16"
-
-[[kept]]
-file = "src/overlays/area/area106/13/area106_13.c"
-name = "D_1F800036_S16"
-
-[[kept]]
-file = "src/overlays/area/area106/13/area106_13.h"
-name = "D_1F800034_S16"
-
-[[kept]]
-file = "src/overlays/area/area106/13/area106_13.h"
-name = "D_1F800036_S16"
 
 [[kept]]
 file = "src/overlays/area/area108/14/area108_14.c"
@@ -969,14 +937,6 @@ file = "src/overlays/area/area148/13/area_lift_beam.c"
 name = "Area_UpdateStep_801F35D8"
 
 [[kept]]
-file = "src/overlays/area/area149/13/area149_13.c"
-name = "D_801448EE_U16"
-
-[[kept]]
-file = "src/overlays/area/area149/13/area149_13.h"
-name = "D_801448EE_U16"
-
-[[kept]]
 file = "src/overlays/area/area151/13/area_flock.c"
 name = "Area_UpdateMode_801F40E4"
 
@@ -1031,14 +991,6 @@ name = "Area_AnswerTestKeyCard_801F4848"
 [[kept]]
 file = "src/overlays/area/area168/13/overlay_data.c"
 name = "Area_AnswerTestKeyCard_801F48B4"
-
-[[kept]]
-file = "src/overlays/area/area173/14/area173_14.c"
-name = "D_1F800034_U16"
-
-[[kept]]
-file = "src/overlays/area/area173/14/area173_14.h"
-name = "D_1F800034_U16"
 
 [[kept]]
 file = "src/overlays/area/area175/13/area_dolphin.c"
@@ -1118,15 +1070,7 @@ name = "Area_AnswerPickRecordPair_801F2D70"
 
 [[kept]]
 file = "src/overlays/area/area198/13/area198_13.c"
-name = "Area_RoundSpriteCoordinate_801F3DCC"
-
-[[kept]]
-file = "src/overlays/area/area198/13/area198_13.c"
 name = "Area_StartPaletteAnimation_801F39B4"
-
-[[kept]]
-file = "src/overlays/area/area198/13/area198_13.h"
-name = "Area_RoundSpriteCoordinate_801F3DCC"
 
 [[kept]]
 file = "src/overlays/area/shared/Area_AnswerValue.inc.c"
@@ -1167,18 +1111,6 @@ name = "Battle_PartyDoNothing_801E1ADC"
 [[kept]]
 file = "src/overlays/battle/battle/03/battle_data.c"
 name = "Battle_PartyDoNothing_801E1B5C"
-
-[[kept]]
-file = "src/overlays/battle/battle/03/battle_draw.c"
-name = "func_801D99AC_decl_guard"
-
-[[kept]]
-file = "src/overlays/battle/battle/03/battle_draw.c"
-name = "func_801D9DBC_decl_guard"
-
-[[kept]]
-file = "src/overlays/battle/battle/03/battle_draw.c"
-name = "func_801DA078_decl_guard"
 
 [[kept]]
 file = "src/overlays/battle/battle/03/battle_drop_chances.c"
@@ -1493,30 +1425,6 @@ file = "src/overlays/bmagic/magic079/03/drain.c"
 name = "Effect_CountUpAndStep_801EFF08"
 
 [[kept]]
-file = "src/overlays/bmagic/magic086/03/barrier.c"
-name = "D_1F800000_WORD"
-
-[[kept]]
-file = "src/overlays/bmagic/magic086/03/magic086_03.h"
-name = "D_1F800000_WORD"
-
-[[kept]]
-file = "src/overlays/bmagic/magic094/03/frost.c"
-name = "D_1F800000_WORD"
-
-[[kept]]
-file = "src/overlays/bmagic/magic094/03/magic094_03.h"
-name = "D_1F800000_WORD"
-
-[[kept]]
-file = "src/overlays/bmagic/magic102/03/magic102_03.h"
-name = "D_1F800034_U16"
-
-[[kept]]
-file = "src/overlays/bmagic/magic102/03/quake.c"
-name = "D_1F800034_U16"
-
-[[kept]]
 file = "src/overlays/bmagic/magic110/03/ragnarok.c"
 name = "Effect_SetActorMatrix_801F0138"
 
@@ -1555,14 +1463,6 @@ name = "Effect_SetActorMatrix_801F0168"
 [[kept]]
 file = "src/overlays/bmagic/magic222/03/magic222_03.h"
 name = "Effect_SetActorMatrix_801F0168"
-
-[[kept]]
-file = "src/overlays/bmagic/magic225/03/magic225_03.h"
-name = "D_1F800000_WORD"
-
-[[kept]]
-file = "src/overlays/bmagic/magic225/03/temptation.c"
-name = "D_1F800000_WORD"
 
 [[kept]]
 file = "src/overlays/boss/boss001/13/boss001_13.c"
@@ -2173,20 +2073,8 @@ file = "src/overlays/commu/commu00/00/commu00_00.h"
 name = "D_801F24FC_Data"
 
 [[kept]]
-file = "src/overlays/commu/commu00/00/fairy_events.c"
-name = "D_801F24FC_Data"
-
-[[kept]]
-file = "src/overlays/commu/commu00/00/fairy_jobs.c"
-name = "D_801F24FC_Data"
-
-[[kept]]
 file = "src/overlays/commu/commu00/00/fairy_village.c"
 name = "D_801F24FC_Data"
-
-[[kept]]
-file = "src/overlays/commu/commu00/00/fairy_village_rewards.c"
-name = "D_801EEC44_Data"
 
 [[kept]]
 file = "src/overlays/commu/commu00/00/fairy_village_tables.c"
@@ -3242,143 +3130,7 @@ name = "Scene_UpdateActorMode_801F8A5C"
 
 [[kept]]
 file = "src/overlays/scenario/scena16/00/scena16_00.h"
-name = "SCENA16_D_80010004"
-
-[[kept]]
-file = "src/overlays/scenario/scena16/00/scena16_00.h"
-name = "SCENA16_D_80010006"
-
-[[kept]]
-file = "src/overlays/scenario/scena16/00/scena16_00.h"
-name = "SCENA16_D_80010008"
-
-[[kept]]
-file = "src/overlays/scenario/scena16/00/scena16_00.h"
-name = "SCENA16_D_80010020"
-
-[[kept]]
-file = "src/overlays/scenario/scena16/00/scena16_00.h"
-name = "SCENA16_D_80010022"
-
-[[kept]]
-file = "src/overlays/scenario/scena16/00/scena16_00.h"
-name = "SCENA16_D_80143C30"
-
-[[kept]]
-file = "src/overlays/scenario/scena16/00/scena16_00.h"
 name = "SCENA16_D_80143F03"
-
-[[kept]]
-file = "src/overlays/scenario/scena16/00/scena16_00.h"
-name = "SCENA16_D_80143F1D"
-
-[[kept]]
-file = "src/overlays/scenario/scena16/00/scena16_00.h"
-name = "SCENA16_D_80143F80"
-
-[[kept]]
-file = "src/overlays/scenario/scena16/00/scena16_00.h"
-name = "SCENA16_D_80145988"
-
-[[kept]]
-file = "src/overlays/scenario/scena16/00/scena16_00.h"
-name = "SCENA16_D_80145EC4"
-
-[[kept]]
-file = "src/overlays/scenario/scena16/00/scena16_00.h"
-name = "SCENA16_D_80145EC8"
-
-[[kept]]
-file = "src/overlays/scenario/scena16/00/scena16_00.h"
-name = "SCENA16_D_80146258"
-
-[[kept]]
-file = "src/overlays/scenario/scena16/00/scena16_00.h"
-name = "SCENA16_D_80149308"
-
-[[kept]]
-file = "src/overlays/scenario/scena16/00/scena16_00.h"
-name = "SCENA16_D_8014930C"
-
-[[kept]]
-file = "src/overlays/scenario/scena16/00/scena16_00.h"
-name = "SCENA16_D_80149314"
-
-[[kept]]
-file = "src/overlays/scenario/scena16/00/scena16_00.h"
-name = "SCENA16_D_80149322"
-
-[[kept]]
-file = "src/overlays/scenario/scena16/00/scena16_00.h"
-name = "SCENA16_D_8014932C"
-
-[[kept]]
-file = "src/overlays/scenario/scena16/00/scene_setup.c"
-name = "SCENA16_D_80010004"
-
-[[kept]]
-file = "src/overlays/scenario/scena16/00/scene_setup.c"
-name = "SCENA16_D_80010006"
-
-[[kept]]
-file = "src/overlays/scenario/scena16/00/scene_setup.c"
-name = "SCENA16_D_80010008"
-
-[[kept]]
-file = "src/overlays/scenario/scena16/00/scene_setup.c"
-name = "SCENA16_D_80010020"
-
-[[kept]]
-file = "src/overlays/scenario/scena16/00/scene_setup.c"
-name = "SCENA16_D_80010022"
-
-[[kept]]
-file = "src/overlays/scenario/scena16/00/scene_setup.c"
-name = "SCENA16_D_80143C30"
-
-[[kept]]
-file = "src/overlays/scenario/scena16/00/scene_setup.c"
-name = "SCENA16_D_80143F1D"
-
-[[kept]]
-file = "src/overlays/scenario/scena16/00/scene_setup.c"
-name = "SCENA16_D_80143F80"
-
-[[kept]]
-file = "src/overlays/scenario/scena16/00/scene_setup.c"
-name = "SCENA16_D_80145988"
-
-[[kept]]
-file = "src/overlays/scenario/scena16/00/scene_setup.c"
-name = "SCENA16_D_80145EC4"
-
-[[kept]]
-file = "src/overlays/scenario/scena16/00/scene_setup.c"
-name = "SCENA16_D_80145EC8"
-
-[[kept]]
-file = "src/overlays/scenario/scena16/00/scene_setup.c"
-name = "SCENA16_D_80146258"
-
-[[kept]]
-file = "src/overlays/scenario/scena16/00/scene_setup.c"
-name = "SCENA16_D_80149308"
-
-[[kept]]
-file = "src/overlays/scenario/scena16/00/scene_setup.c"
-name = "SCENA16_D_8014930C"
-
-[[kept]]
-file = "src/overlays/scenario/scena16/00/scene_setup.c"
-name = "SCENA16_D_80149314"
-
-[[kept]]
-file = "src/overlays/scenario/scena16/00/scene_setup.c"
-name = "SCENA16_D_80149322"
-
-[[kept]]
-file = "src/overlays/scenario/scena16/00/scene_setup.c"
-name = "SCENA16_D_8014932C"
 
 [[kept]]
 file = "src/overlays/scenario/scena16/00/scene_setup.c"

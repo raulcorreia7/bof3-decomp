@@ -58,7 +58,7 @@ u8 g_AreaSetupStream[540] = {
     0,   1,  1,   0,   88,  0,   67,  6,   0,   0,  66, 0,   17, 19,  2,  110, 0,   1,   1,   0,  88, 5,   68,  6,
     0,   0,  66,  0,   17,  254, 248, 245, 255, 0,  0,  0};
 
-u8* g_AreaScripts[1] = {g_AreaScripts};
+void* g_AreaScripts[1] = {g_AreaScripts};
 
 u8 g_AreaSetupChain0[16] = {249, 13, 241, 2, 1, 208, 0, 0, 8, 253, 208, 0, 0, 9, 254, 255};
 

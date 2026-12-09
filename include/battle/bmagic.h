@@ -13,14 +13,14 @@ typedef struct MagicModuleStepHandlers {
     Callback steps[3];
 } MagicModuleStepHandlers;
 
-ASSERT_SIZE(MagicModuleStepHandlers, 0x0C);
+ASSERT_PSX_SIZE(MagicModuleStepHandlers, 0x0C);
 
 typedef struct MagicModule {
     EMIModuleId             id;    /* 0x00; 0x144-0x1BF */
     MagicModuleStepHandlers steps; /* 0x04 */
 } MagicModule;
 
-ASSERT_SIZE(MagicModule, 0x10);
+ASSERT_PSX_SIZE(MagicModule, 0x10);
 
 /* The effect-module entry points, in address order: battle/battle/03 runs a module through these steps. */
 void func_801EEC04(void);
@@ -78,6 +78,7 @@ void func_801EEFF4(void);
 void func_801EEFF8(void);
 void func_801EF000(void);
 void func_801EF004(void);
+void func_801EF00C(void);
 void Effect_StartPlaying(void);
 void func_801EF010(void);
 void func_801EF014(void);

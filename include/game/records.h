@@ -133,9 +133,9 @@ ASSERT_OFFSET(SpawnedActor, selection, 0x10);
 ASSERT_OFFSET(SpawnedActor, gravity, 0x20);
 ASSERT_OFFSET(SpawnedActor, script_section, 0x2C);
 ASSERT_OFFSET(SpawnedActor, pos, 0x34);
-ASSERT_OFFSET(SpawnedActor, tint, 0x5C);
-ASSERT_OFFSET(SpawnedActor, camera_angle, 0x64);
-ASSERT_SIZE(SpawnedActor, ACTOR_SLOT_SIZE);
+ASSERT_PSX_OFFSET(SpawnedActor, tint, 0x5C);
+ASSERT_PSX_OFFSET(SpawnedActor, camera_angle, 0x64);
+ASSERT_PSX_SIZE(SpawnedActor, ACTOR_SLOT_SIZE);
 DECOMP_STATIC_ASSERT(SpawnedActor_script_parity,
                      DECOMP_OFFSETOF(SpawnedActor, script) == DECOMP_OFFSETOF(Actor, script));
 DECOMP_STATIC_ASSERT(SpawnedActor_tint_parity, DECOMP_OFFSETOF(SpawnedActor, tint) == DECOMP_OFFSETOF(Actor, tint));

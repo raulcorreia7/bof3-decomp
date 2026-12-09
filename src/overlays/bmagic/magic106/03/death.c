@@ -17,7 +17,7 @@ MATCH static void BMagic_DeathTask(void) {
         if (g_BMagicDeathOrbits[(u8)count << 5] & 0x1) {
             saved                 = g_BattleEffectBattler;
             swap                  = D_801EFA14[(u8)count].owner;
-            g_BMagicOrbit         = g_BMagicDeathOrbits + ((u8)count << 5);
+            g_BMagicOrbit         = (BMagicOrbit*)(g_BMagicDeathOrbits + ((u8)count << 5));
             g_BattleEffectBattler = swap;
             BMagic_DeathUpdateMode();
             g_BattleEffectBattler = saved;

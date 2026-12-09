@@ -36,9 +36,9 @@ void Area_Update(void);
 extern WorldMapMarker D_801F6234[6];
 #define AREA_HUD_MASK_TABLE D_801F6234
 
-extern u16 D_800E4B3E;
+/* D_800E4B3E declared in area/area.h. */
 /* g_SceneEventState.step read unsigned: Fishing_ShowLocation steps it with a byte load. */
-extern u8  g_SceneEventStep_u8[];
+FAKE_ALIAS_DECL(u8 g_SceneEventStep_u8[]);
 /* Key rows: column 0 is matched against g_GameEntryAreaId; column g_ScenarioState is the message Fishing_ShowLocation
  * starts. */
 extern u16 D_801F6090[7][16];

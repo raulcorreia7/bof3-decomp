@@ -9,7 +9,7 @@ static void Effect_ClearTrail(void);
 
 /* func_801EEC04 */
 MATCH static void BMagic_EvilEyeTask(void) {
-    BMagic_DispatchTaskPair(BMagic_EvilEyeStart, func_801EEDA0);
+    BMagic_DispatchTaskPair(BMagic_EvilEyeStart, Effect_MarkDamagedOnZeroTick);
 }
 
 /* func_801EEC5C */

@@ -393,7 +393,7 @@ MATCH void BMagic_SkillStrikeGrowScaleDown(void) {
     Actor* work;
     u8     timer;
 
-    work          = SELF(PartyMember);
+    work          = SELF(Actor);
     timer         = work->timer - 1;
     work->timer   = timer;
     work->scale.x = work->scale.x - 0x800;
@@ -427,7 +427,7 @@ MATCH void BMagic_SkillStrikeGlowStart(void) {
     SELF(PartyMember)->tint.rgb.r     = value;
     SELF(PartyMember)->tint.rgb.g     = value;
     SELF(PartyMember)->tint.rgb.b     = value;
-    work                              = g_Self;
+    work                              = SELF(PartyMember);
     work->pos.x.fixed                 = ((AreaScrollTarget*)&g_AreaScrollTargetX)->x;
     work->pos.y.fixed                 = ((AreaScrollTarget*)&g_AreaScrollTargetX)->y;
     work->pos.z.fixed                 = g_BattleEffectBattler->pos.z.fixed;

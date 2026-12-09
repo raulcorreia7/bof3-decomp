@@ -8,7 +8,7 @@ static void Area_DrawGradientDiamond(s16 x, s16 y);
 static void Area_RunStep(void);
 static void Area_UpdateSubStepByWork0(void);
 
-MATCH static void func_801F3104(void) {
+MATCH void func_801F3104(void) {
     Actor* scratch;
     s32    i;
     u32    key;

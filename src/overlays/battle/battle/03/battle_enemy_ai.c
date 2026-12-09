@@ -727,7 +727,7 @@ MATCH void Battle_EnemyDamageStart(void) {
     g_Battle.pending_status                                            = 0;
     slot                                                               = SELF(PartyMember)->slot;
     self                                                               = g_BattleCurrentEnemy;
-    g_Battle.actor_self                                                = g_Self;
+    g_Battle.actor_self                                                = SELF(PartyMember);
     g_Battle.target_record                                             = &self->turn;
     g_Battle.target                                                    = slot;
     /* Plain pointer stores, not field stores: retail keeps each one ahead
@@ -798,11 +798,11 @@ MATCH void Battle_EnemyDamageStart(void) {
         action_type = g_BattleActionType_nv;
         if (action_type == BATTLE_ACTION_ATTACK) {
             Battle_PlayActionSound();
-            func_800AB910();
+            Battle_StartHitEffect();
         }
         if (g_BattleActionType_nv == BATTLE_ACTION_ABILITY && (D_801CA71C[g_Battle.action_id].mask & 0x800)) {
             Battle_PlayActionSound();
-            func_800AB910();
+            Battle_StartHitEffect();
         }
     }
     flags = &g_Battle.flags;

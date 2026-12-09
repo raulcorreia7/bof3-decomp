@@ -1,3 +1,3 @@
 ["emi/world00/area025/13"]
-g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
+g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_SpawnPeriodicEffect = { addr = 0x801F2C04, type = "func", source = "Every fourth frame spawns effect actor type 0xB with a counter of 6; the port's area 25 spawns the effect." }
