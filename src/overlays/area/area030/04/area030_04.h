@@ -578,7 +578,8 @@ extern u8                       D_801E2AD8[];
 extern u8                       D_801E2ADA[];
 /* D_801E2DF4 */
 extern s8                       g_FishingSpawnCounts[];
-extern u8                       D_801E3044[30][8];
+/* D_801E2F7C */
+extern FishingTrade             g_FishingTrades[55];
 extern FishingCompanionCells    g_FishingShopStock;
 extern u8                       D_801E31E0[];
 extern u8                       D_801E31E3;

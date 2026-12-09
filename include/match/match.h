@@ -466,6 +466,7 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #define D_80145EC4                                    (g_Game.members[0].pos.x.fixed)
 #define D_80145EC8                                    (g_Game.members[0].pos.y.fixed)
 #define D_80145F00                                    (g_Game.members[0].speed)
+#define D_80145F04                                    ((u8*)&g_Game.members[0].chr)
 #define D_80145FBC                                    (g_Game.members[0].status.stat_multipliers[0])
 #define D_80146110                                    (g_Game.members[2].header.flags)
 #define D_80146256                                    (g_Game.action_cooldown)

@@ -977,12 +977,12 @@ FAKE_ALIAS_DECL(u16 D_801463C2);
 /* The slot that owns the pending panel: battle/battle/15 latches the selected slot
  * into it (func_8009FAE4), battle/battle/03 clears the 0x4000 event bit when the
  * active row's slot matches it (Battle_DefeatEnemy). */
-extern u16          g_BattleTurnPriorityMultipliers[6];
+extern u16         g_BattleTurnPriorityMultipliers[6];
 /* D_801EAF88 */
-extern volatile u8  g_BattleLevelThresholds[12];
+extern volatile u8 g_BattleLevelThresholds[12];
 /* Enemy battler record base for both battle overlays. */
 /* D_801EB2E8 */
-extern u8           g_BattleEnemies[];
+FAKE_ALIAS_DECL(u8 g_BattleEnemies[]);
 /* The battler the running effect acts on: the pointer battle/battle/03 and the bmagic
  * overlays advance through the effect steps. It is a non-volatile view on
  * purpose: some retail stores rely on the plain form, for example the counter

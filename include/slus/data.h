@@ -64,7 +64,7 @@ extern u8 g_GfxPalettePending; /* 0x80145988 */
 FAKE_ALIAS_DECL(s32 D_80145EC4);
 FAKE_ALIAS_DECL(s32 D_80145EC8);
 /* Player battle-record copies (stride 0x140), selected by g_Battle.active_battler. */
-extern u8 D_80145F04[];
+FAKE_ALIAS_DECL(u8 D_80145F04[]);
 FAKE_ALIAS_DECL(s8 D_80145FBC);
 /* FAKE: g_Battle.phase.mode as a global of its own; the sites that use it match only with a separate symbol. */
 FAKE_ALIAS_DECL(u8 g_BattleMode);

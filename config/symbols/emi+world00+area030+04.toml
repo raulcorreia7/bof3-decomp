@@ -320,7 +320,8 @@ g_FishingManilloLabel = { addr = 0x801E28C4, type = "u8", size = 0xC, source = "
 g_FishingUnknownLabel = { addr = 0x801E28D0, type = "u8", size = 0xC, source = "Question-mark placeholder drawn for uncaught fish species rows." }
 g_FishingPullPatterns = { addr = 0x801E2AB8, type = "u8", size = 0x10, source = "Pull-pattern odds rows indexed by fish species in Fishing_FishFight." }
 g_FishingSpecies = { addr = 0x801E2AC8, type = "u8", size = 0x32C, source = "fish species rows of 0x24 bytes indexed by fish id: scene id (+0), stamina (+0x0E), maximum length (+0x0F) and maximum score (+0x12); the item id of a catch is the fish id plus 0x38" }
-g_FishingSpawnCounts = { addr = 0x801E2DF4, type = "s8", size = 0x250, source = "how many fish of each species Fishing_SpawnFish puts in a pond: 0x17 bytes per pond, indexed by g_GameEntryFacing" }
+g_FishingSpawnCounts = { addr = 0x801E2DF4, type = "s8", size = 0x188, source = "how many fish of each species Fishing_SpawnFish puts in a pond: 0x17 bytes per pond, indexed by g_GameEntryFacing" }
+g_FishingTrades = { addr = 0x801E2F7C, type = "FishingTrade", size = 0x1B8, source = "The 55 fishing shop trades of every pond, eight bytes each: the item given as id and category, then the fish asked for and their counts; the shop overlay 05 reads them." }
 g_FishingShopStock = { addr = 0x801E3134, type = "FishingCompanionCells", size = 0xAC, source = "The trade ids each pond offers: ten per g_GameEntryFacing, GAME_NONE after the last; the shop overlay 05 reads them." }
 g_FishingTechTimers = { addr = 0x801E31E4, type = "u8", size = 0xC, source = "Per-slot dwell countdown timers for the four lure technique beat trackers." }
 g_FishingTechPressed = { addr = 0x801E31F0, type = "u8", size = 0x1, source = "Current frame button press flag for lure technique detection." }
