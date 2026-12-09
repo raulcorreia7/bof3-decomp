@@ -497,7 +497,7 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #define D_1F80000A                                    (g_ScratchPad.cells.halves[5])
 #define D_1F80000C                                    (g_ScratchPad.cells.halves[6])
 #define D_1F80000E                                    (*(u16*)&g_ScratchPad.cells.halves[7])
-#define D_1F800010                                    (*(s8_ptr_alias*)&g_ScratchPad.area_load_record)
+#define D_1F800010                                    (*(s8_cursor_alias*)&g_ScratchPad.area_load_record)
 #define SCRATCH_PAD_WORD3                             (g_ScratchPad.cells.words[3])
 #define D_1F800016                                    (g_ScratchPad.vectors[0].vy)
 #define D_1F800018                                    (g_ScratchPad.vectors[0].vz)
