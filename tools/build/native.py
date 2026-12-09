@@ -113,6 +113,17 @@ HOSTED = frozenset(
     " strncmp strncpy abort fprintf fputc stderr".split()
 )
 DEFINED_TYPES = frozenset("ABCDGRSTVW")
+#: PsyQ SDK .data/.rodata span in exe/slus_004_22 (_spu_RXX..g_GpuGp1); supplied by the PsyQ provider.
+SLUS_SDK_DATA_RANGE = (0x80183AB0, 0x8018B2B4)
+
+
+def _is_sdk_data(image: str, addr: int) -> bool:
+    return (
+        image == "exe/slus_004_22"
+        and SLUS_SDK_DATA_RANGE[0] <= addr < SLUS_SDK_DATA_RANGE[1]
+    )
+
+
 #: Layout rows whose bytes come from C (or are code): their rows need no generated definition.
 C_KINDS = frozenset({"c", ".data", ".rodata", "asm", "o"})
 #: The PS1 size of each scalar row type; a pointer type (``Actor*``) is 4 bytes.
@@ -422,6 +433,8 @@ def data_text(
         ):
             continue
         if spelled.get(e.name, e.name).split(SEPARATOR)[0] != e.name:
+            continue
+        if _is_sdk_data(image, e.addr):
             continue
         if any(start <= e.addr < end for start, end in spans):
             continue
@@ -1213,6 +1226,7 @@ def data_inventory(
                 or e.type == "func"
                 or mine.get(e.name) != image
                 or not (lo <= e.addr < hi)
+                or _is_sdk_data(image, e.addr)
                 or any(start <= e.addr < end for start, end in spans)
                 or e.addr in entries
             ):

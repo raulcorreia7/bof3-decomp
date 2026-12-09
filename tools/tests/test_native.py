@@ -212,3 +212,25 @@ def test_data_by_address_routes_through_the_slot_runtime_except_static_inits() -
     assert "native_data_export_801FE4E4__emi_scenario_scena06_00" in text
     assert "native_slot_lookup(" in text
     assert "void* native_slot_data(" in text
+
+
+def test_slus_data_skips_psyq_sdk_symbols() -> None:
+    from build.native import data_text
+
+    root = repo_layout().root
+    w = world(root, ["exe/slus_004_22"])
+    text, _ = data_text(root, w, "exe/slus_004_22", ["src/engine/slus/slus.c"], {})
+    for sym in (
+        "_spu_RXX",
+        "_spu_IRQCallback",
+        "_spu_rev_startaddr",
+        "_spu_rev_workareasize",
+        "_spu_rev_param",
+        "SQRT",
+        "rsin_tbl",
+        "rcossin_tbl",
+        "g_CDIndex",
+        "g_GpuGp1",
+    ):
+        assert sym not in text
+    assert "g_SysStartupReturn" in text
