@@ -5344,9 +5344,9 @@
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",0],
         [2149499696,"g_BattleEffects",0],
-        [2149510144,"g_BMagicModule",0],
-        [2149510148,"s_BMagicSuperComboStrikeStepHandlers",0],
-        [2149510168,"s_BMagicSuperComboAfterimageStepHandlers",0],
+        [2149510144,"g_BMagicModule",4],
+        [2149510148,"s_BMagicSuperComboStrikeStepHandlers",20],
+        [2149510168,"s_BMagicSuperComboAfterimageStepHandlers",16],
         [2149517944,"g_BMagicSuperComboAfterimageTints",12],
         [2149517956,"g_BMagicSuperComboPressTimes",20],
         [2149517976,"g_BMagicSuperComboButtonMasks",4],
@@ -5428,7 +5428,7 @@
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",4],
         [2149510148,"g_BMagicOverlayModeHandlers",20],
-        [2149510168,"s_BMagicElementalStrikeCopyStepHandlers",0],
+        [2149510168,"s_BMagicElementalStrikeCopyStepHandlers",16],
         [2149514769,"g_BMagicElementalStrikeTintG",1],
         [2149514770,"g_BMagicElementalStrikeTintB",34],
         [2149514804,"g_BMagicElementalStrikePlaceStepHandlers",12],
@@ -5479,7 +5479,7 @@
       "data":[
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149510148,"s_BMagicMindSwordBladeStepHandlers",24],
         [2149510172,"s_BMagicMindSwordSparkStepHandlers",12],
         [2149510184,"s_BMagicMindSwordFlashStepHandlers",16],
@@ -5725,7 +5725,7 @@
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",2240],
         [2149499696,"g_BattleEffects",0],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149514160,"g_BMagicEffectModeHandlers",52]
       ],
       "disc_id":"BIN/BMAGIC/MAGIC012.EMI#0",
@@ -5763,10 +5763,10 @@
       "data":[
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
-        [2149510144,"g_BMagicModule",0],
-        [2149510148,"s_BMagicSnapStepHandlers",0],
+        [2149510144,"g_BMagicModule",4],
+        [2149510148,"s_BMagicSnapStepHandlers",16],
         [2149516220,"g_BMagicEffectModeHandlers",4],
-        [2149516224,"s_BMagicSnapWaveStepHandlers",0],
+        [2149516224,"s_BMagicSnapWaveStepHandlers",20],
         [2149516244,"g_BMagicSnapWaveAngles",4],
         [2149516252,"g_BMagicSnapSparkStepHandlers",8],
         [2149516260,"g_BMagicSnapEffects",7680]
@@ -5821,7 +5821,7 @@
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",0],
         [2149499696,"g_BattleEffects",0],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149510148,"g_BMagicChargeTaskModeHandlers",16],
         [2149510164,"g_BMagicAirRaidModeHandlers",16],
         [2149510180,"g_BMagicFlyingKickTaskModeHandlers",16],
@@ -6021,7 +6021,7 @@
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",0],
         [2149499696,"g_BattleEffects",0],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149510148,"g_BMagicBonebreakStepHandlers",12],
         [2149510160,"g_BMagicBonebreakHitStepHandlers",24],
         [2149514752,"g_BMagicEffectModeHandlers",8],
@@ -6270,7 +6270,7 @@
       "data":[
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149510148,"s_BMagicCounterFlareStepHandlers",20],
         [2149514096,"g_BMagicEffectModeHandlers",4],
         [2149514100,"g_BMagicCounterCharacterOffsets",88],
@@ -6319,7 +6319,7 @@
       "data":[
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149510148,"s_BMagicWardOfLightStepHandlers",20],
         [2149514376,"g_BMagicEffectModeHandlers",4],
         [2149514380,"s_BMagicWardOfLightMoteStepHandlers",16],
@@ -6368,7 +6368,7 @@
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",0],
         [2149499696,"g_BattleEffects",0],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149517844,"g_BMagicEffectModeHandlers",8],
         [2149517852,"s_BMagicEvilEyeBeamStepHandlers",16],
         [2149517868,"g_BMagicEvilEyeSparkStepHandlers",12],
@@ -6420,7 +6420,7 @@
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",0],
         [2149499696,"g_BattleEffects",0],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149513432,"g_BMagicEffectModeHandlers",4],
         [2149513436,"s_BMagicBoneDartShaftHandlers",16],
         [2149513452,"s_BMagicBoneDartShadowHandlers",20]
@@ -6561,7 +6561,7 @@
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",16],
         [2149513884,"g_BMagicEffectModeHandlers",4],
-        [2149513968,"s_BMagicPollenMoteStepHandlers",0]
+        [2149513968,"s_BMagicPollenMoteStepHandlers",12]
       ],
       "disc_id":"BIN/BMAGIC/MAGIC050.EMI#3",
       "funcs":[
@@ -6634,7 +6634,7 @@
       "data":[
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149510148,"s_BMagicLavaburstStepHandlers",12],
         [2149516616,"g_BMagicLavaburstSlotDelays",8],
         [2149516624,"g_BMagicEffectModeHandlers",4],
@@ -6699,7 +6699,7 @@
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",2240],
         [2149499696,"g_BattleEffects",0],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149510148,"g_BMagicHowlingStepHandlers",16],
         [2149510164,"g_BMagicHowlingChildStepHandlers",24],
         [2149512792,"g_BMagicEffectModeHandlers",4]
@@ -6747,7 +6747,7 @@
       "data":[
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149510148,"g_BMagicRingModeHandlers",12],
         [2149514340,"g_BMagicRingBandModeHandlers",16]
       ],
@@ -6859,9 +6859,9 @@
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",16],
         [2149510160,"s_BMagicBoneDanceTaskStepHandlers",16],
-        [2149510176,"s_BMagicBoneDanceEffectModeHandlers",0],
+        [2149510176,"s_BMagicBoneDanceEffectModeHandlers",12],
         [2149510188,"s_BMagicBoneDanceBoneStepHandlers",12],
-        [2149510200,"s_BMagicBoneDanceShakeStepHandlers",0],
+        [2149510200,"s_BMagicBoneDanceShakeStepHandlers",12],
         [2149510212,"s_BMagicBoneDanceGroundStepHandlers",12],
         [2149513948,"g_BMagicBoneDanceShakeFrames",3]
       ],
@@ -6915,7 +6915,7 @@
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",0],
         [2149499696,"g_BattleEffects",0],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149510148,"g_BMagicSanctuaryStepHandlers",12],
         [2149510160,"g_BMagicSanctuaryWaveStepHandlers",12],
         [2149510172,"g_BMagicSanctuaryRippleStepHandlers",12],
@@ -6975,7 +6975,7 @@
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",2240],
         [2149499696,"g_BattleEffects",0],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149516892,"g_BMagicTornadoFacingPhases",16],
         [2149516908,"g_BMagicEffectModeHandlers",4],
         [2149516912,"g_BMagicTornadoFunnelStepHandlers",20],
@@ -7030,7 +7030,7 @@
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",0],
         [2149499696,"g_BattleEffects",0],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149510148,"g_BMagicIdentifyStepHandlers",20],
         [2149510172,"jtbl_801EEC1C",24],
         [2149518180,"g_BMagicIdentifyWeakText",8],
@@ -7042,8 +7042,8 @@
         [2149518220,"g_BMagicIdentifyMaskBar",12],
         [2149518232,"g_BMagicIdentifyResistanceCells",24],
         [2149518256,"g_BMagicEffectModeHandlers",12],
-        [2149518268,"s_BMagicIdentifyDimStepHandlers",0],
-        [2149518284,"s_BMagicIdentifySquareStepHandlers",0]
+        [2149518268,"s_BMagicIdentifyDimStepHandlers",16],
+        [2149518284,"s_BMagicIdentifySquareStepHandlers",16]
       ],
       "disc_id":"BIN/BMAGIC/MAGIC060.EMI#0",
       "funcs":[
@@ -7194,7 +7194,7 @@
         [2149516332,"g_BMagicSuddenDeathWedgeStartAngles",8],
         [2149516340,"g_BMagicSuddenDeathWedgeEndAngles",8],
         [2149516348,"g_BMagicSuddenDeathWedgePhases",4],
-        [2149516352,"s_BMagicSuddenDeathOrbitStepHandlers",0],
+        [2149516352,"s_BMagicSuddenDeathOrbitStepHandlers",20],
         [2149516372,"g_BMagicSuddenDeathOrbits",4],
         [2149519444,"g_BMagicOrbit",4]
       ],
@@ -7437,7 +7437,7 @@
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",2240],
         [2149499696,"g_BattleEffects",0],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149510148,"s_BMagicChillStepHandlers",20],
         [2149510168,"s_BMagicChillEnemyStepHandlers",12],
         [2149516472,"g_BMagicEffectModeHandlers",16],
@@ -7545,7 +7545,7 @@
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",0],
         [2149499696,"g_BattleEffects",0],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149516536,"g_BMagicEffectModeHandlers",12],
         [2149516548,"s_BMagicInfluenceRightRingStepHandlers",20],
         [2149516568,"s_BMagicInfluenceLeftRingStepHandlers",8],
@@ -7599,7 +7599,7 @@
       "code":[2149510144,2149521336],
       "data":[
         [2149496032,"g_BattleEffectBattler",4],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149510148,"g_BMagicSparkleModeHandlers",24],
         [2149510172,"g_BMagicSparkleStepHandlers",12],
         [2149515452,"g_BMagicSparkleOffsets",160],
@@ -7609,7 +7609,7 @@
         [2149515688,"g_BMagicSparkleRises",8],
         [2149515696,"g_BMagicSparkleRecordModeHandlers",4],
         [2149515700,"g_BMagicSparkles",5632],
-        [2149521332,"g_BMagicSparkle",0]
+        [2149521332,"g_BMagicSparkle",4]
       ],
       "disc_id":"BIN/BMAGIC/MAGIC070.EMI#3",
       "funcs":[
@@ -7659,7 +7659,7 @@
       "code":[2149510144,2149521336],
       "data":[
         [2149496032,"g_BattleEffectBattler",4],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149510148,"g_BMagicSparkleModeHandlers",24],
         [2149510172,"g_BMagicSparkleStepHandlers",12],
         [2149515452,"g_BMagicSparkleOffsets",160],
@@ -7669,7 +7669,7 @@
         [2149515688,"g_BMagicSparkleRises",8],
         [2149515696,"g_BMagicSparkleRecordModeHandlers",4],
         [2149515700,"g_BMagicSparkles",5632],
-        [2149521332,"g_BMagicSparkle",0]
+        [2149521332,"g_BMagicSparkle",4]
       ],
       "disc_id":"BIN/BMAGIC/MAGIC071.EMI#3",
       "funcs":[
@@ -7719,7 +7719,7 @@
       "code":[2149510144,2149521336],
       "data":[
         [2149496032,"g_BattleEffectBattler",4],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149510148,"g_BMagicSparkleModeHandlers",24],
         [2149510172,"g_BMagicSparkleStepHandlers",12],
         [2149515452,"g_BMagicSparkleOffsets",160],
@@ -7729,7 +7729,7 @@
         [2149515688,"g_BMagicSparkleRises",8],
         [2149515696,"g_BMagicSparkleRecordModeHandlers",4],
         [2149515700,"g_BMagicSparkles",5632],
-        [2149521332,"g_BMagicSparkle",0]
+        [2149521332,"g_BMagicSparkle",4]
       ],
       "disc_id":"BIN/BMAGIC/MAGIC072.EMI#3",
       "funcs":[
@@ -7782,9 +7782,9 @@
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",2240],
         [2149499696,"g_BattleEffects",0],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149510148,"g_BMagicVitalizeRunStepHandlers",24],
-        [2149510172,"s_BMagicVitalizeSparkleStepHandlers",0],
+        [2149510172,"s_BMagicVitalizeSparkleStepHandlers",12],
         [2149516904,"g_BMagicEffectModeHandlers",4],
         [2149523952,"D_801F21F0",4]
       ],
@@ -7841,9 +7841,9 @@
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",2240],
         [2149499696,"g_BattleEffects",0],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149510148,"g_BMagicVigorRunStepHandlers",24],
-        [2149510172,"s_BMagicVigorSparkleStepHandlers",0],
+        [2149510172,"s_BMagicVigorSparkleStepHandlers",12],
         [2149516628,"g_BMagicEffectModeHandlers",4],
         [2149523676,"D_801F20DC",4]
       ],
@@ -7933,12 +7933,12 @@
       "data":[
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149510148,"g_BMagicReviveModeHandlers",24],
         [2149510172,"BMagic_EffectStepHandlers",12],
         [2149516424,"g_BMagicEffectModeHandlers",4],
         [2149516428,"g_BMagicRevivePillarStepHandlers",16],
-        [2149516444,"s_BMagicReviveSparkCounts",0],
+        [2149516444,"s_BMagicReviveSparkCounts",4],
         [2149516452,"g_BMagicReviveEffects",7680]
       ],
       "disc_id":"BIN/BMAGIC/MAGIC076.EMI#3",
@@ -7996,9 +7996,9 @@
       "data":[
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149517432,"g_BMagicEffectModeHandlers",36],
-        [2149517468,"g_BMagicLeechPowerRingAngles",0],
+        [2149517468,"g_BMagicLeechPowerRingAngles",40],
         [2149517496,"g_BMagicLeechPowerBandAngles",12],
         [2149517508,"g_BMagicLeechPowerOrbStepHandlers",24]
       ],
@@ -8053,7 +8053,7 @@
       "data":[
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149515940,"g_BMagicEffectModeHandlers",16],
         [2149515956,"s_BMagicDrainOrbAStepHandlers",20],
         [2149515976,"s_BMagicDrainOrbBStepHandlers",20],
@@ -8113,7 +8113,7 @@
     {
       "code":[2149510144,2149511512],
       "data":[
-        [2149510144,"g_BMagicModule",0]
+        [2149510144,"g_BMagicModule",4]
       ],
       "disc_id":"BIN/BMAGIC/MAGIC080.EMI#0",
       "funcs":[
@@ -8147,7 +8147,7 @@
         [2149496032,"g_BattleEffectBattler",4],
         [2149499616,"D_801EC2E0",4],
         [2149499696,"g_BattleEffects",0],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149510148,"s_BMagicRottenBreathStepHandlers",16],
         [2149510164,"s_BMagicRottenBreathCloudStepHandlers",12],
         [2149510176,"s_BMagicRottenBreathMoteStepHandlers",16],
@@ -8207,7 +8207,7 @@
         [2149518588,"g_BMagicSteroidsRingColors",12],
         [2149518600,"g_BMagicSteroidsGlowColors",12],
         [2149518612,"g_BMagicEffectModeHandlers",8],
-        [2149518620,"s_BMagicSteroidsRingStepHandlers",0]
+        [2149518620,"s_BMagicSteroidsRingStepHandlers",12]
       ],
       "disc_id":"BIN/BMAGIC/MAGIC082.EMI#3",
       "funcs":[
@@ -8272,7 +8272,7 @@
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",2240],
         [2149499696,"g_BattleEffects",0],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149518964,"g_BMagicShieldGemUpperShades",48],
         [2149519012,"g_BMagicShieldGemLowerShades",48],
         [2149519060,"g_BMagicShieldDiscTints",12],
@@ -8397,7 +8397,7 @@
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",2240],
         [2149499696,"g_BattleEffects",0],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149516552,"g_BMagicEffectModeHandlers",4],
         [2149516592,"s_BMagicSilenceOrbitStepHandlers",16],
         [2149516608,"s_BMagicSilenceRiseStepHandlers",8],
@@ -8510,7 +8510,7 @@
         [2147724288,"g_BattleEffectPalette",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149510148,"g_BMagicRingModeHandlers",12],
         [2149514340,"g_BMagicRingBandModeHandlers",16]
       ],
@@ -8558,7 +8558,7 @@
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",2240],
         [2149499696,"g_BattleEffects",0],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149517244,"g_BMagicEffectModeHandlers",4],
         [2149517248,"g_BMagicFireblastTargetStepHandlers",16],
         [2149517264,"s_BMagicFireblastSlotModeHandlers",8],
@@ -8621,7 +8621,7 @@
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",2240],
         [2149499696,"g_BattleEffects",0],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149517468,"g_BMagicEffectModeHandlers",40],
         [2149517508,"g_BMagicInfernoSparkStepHandlers",16],
         [2149517524,"g_BMagicInfernoEffects",3840]
@@ -8678,7 +8678,7 @@
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",0],
         [2149499696,"g_BattleEffects",0],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149513608,"s_BMagicFrostRingTaskModeHandlers",16]
       ],
       "disc_id":"BIN/BMAGIC/MAGIC094.EMI#3",
@@ -8763,7 +8763,7 @@
         [2149496368,"g_BattleEnemyBattlers",0],
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",16],
-        [2149510160,"s_BMagicBlizzardShardStepHandlers",0],
+        [2149510160,"s_BMagicBlizzardShardStepHandlers",20],
         [2149516296,"g_BMagicBlizzardShardOffsets",128],
         [2149516424,"g_BMagicBlizzardShardGrowLimits",16],
         [2149516440,"g_BMagicBlizzardShardDelays",16],
@@ -8815,7 +8815,7 @@
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",2240],
         [2149499696,"g_BattleEffects",0],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149518016,"g_BMagicEffectModeHandlers",20]
       ],
       "disc_id":"BIN/BMAGIC/MAGIC097.EMI#3",
@@ -8860,7 +8860,7 @@
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",2240],
         [2149499696,"g_BattleEffects",0],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149516096,"g_BMagicEffectModeHandlers",20]
       ],
       "disc_id":"BIN/BMAGIC/MAGIC098.EMI#3",
@@ -9003,7 +9003,7 @@
       "data":[
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149510148,"s_BMagicTyphoonStepHandlers",20],
         [2149514428,"g_BMagicEffectModeHandlers",4],
         [2149514432,"s_BMagicTyphoonRingSeeds",32],
@@ -9092,7 +9092,7 @@
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",16],
         [2149517204,"g_BMagicEffectModeHandlers",12],
-        [2149517216,"s_BMagicSimoonDomeStepHandlers",0],
+        [2149517216,"s_BMagicSimoonDomeStepHandlers",12],
         [2149517228,"g_BMagicSimoonGlowOffsets",24],
         [2149517252,"g_BMagicSimoonGlowStepHandlers",16],
         [2149517268,"g_BMagicSimoonShadowStepHandlers",16]
@@ -9203,7 +9203,7 @@
         [2149510148,"g_BMagicKyrieModeHandlers",16],
         [2149515336,"g_BMagicEffectModeHandlers",4],
         [2149515342,"g_BMagicKyrieWaveOffsets",42],
-        [2149515384,"s_BMagicKyrieMoteStepHandlers",0],
+        [2149515384,"s_BMagicKyrieMoteStepHandlers",8],
         [2149515392,"g_BMagicKyrieSpriteSizes",32]
       ],
       "disc_id":"BIN/BMAGIC/MAGIC105.EMI#3",
@@ -9249,8 +9249,8 @@
       "code":[2149510144,2149516796],
       "data":[
         [2149496032,"g_BattleEffectBattler",4],
-        [2149510144,"g_BMagicModule",0],
-        [2149513668,"g_BMagicDeathSparkStepHandlers",0],
+        [2149510144,"g_BMagicModule",4],
+        [2149513668,"g_BMagicDeathSparkStepHandlers",16],
         [2149513684,"g_BMagicDeathWedgeInner",8],
         [2149513692,"g_BMagicDeathWedgeOuter",8],
         [2149513700,"g_BMagicDeathWedgeStartAngles",8],
@@ -9303,7 +9303,7 @@
       "data":[
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149516428,"s_BMagicSleepChildModeHandlers",16]
       ],
       "disc_id":"BIN/BMAGIC/MAGIC107.EMI#3",
@@ -9347,7 +9347,7 @@
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",0],
         [2149499696,"g_BattleEffects",0],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149514396,"s_BMagicHypnotizeChildModeHandlers",24]
       ],
       "disc_id":"BIN/BMAGIC/MAGIC108.EMI#3",
@@ -9487,7 +9487,7 @@
         [2149496368,"g_BattleEnemyBattlers",0],
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",16],
-        [2149510160,"s_BMagicPrismActorStepHandlers",0],
+        [2149510160,"s_BMagicPrismActorStepHandlers",12],
         [2149513884,"g_BMagicEffectModeHandlers",12],
         [2149513896,"s_BMagicPrismWaveStepHandlers",16],
         [2149513912,"s_BMagicPrismFlashStepHandlers",12]
@@ -9536,7 +9536,7 @@
       "data":[
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149510148,"s_BMagicNotingStepHandlers",32],
         [2149518228,"g_BMagicEffectModeHandlers",16],
         [2149518244,"s_BMagicNotingRingRadii",8],
@@ -9751,7 +9751,7 @@
       "data":[
         [2149510144,"g_BMagicModule",4],
         [2149510148,"g_BMagicOverlayModeHandlers",16],
-        [2149510164,"g_BMagicRestTintStepHandlers",0]
+        [2149510164,"g_BMagicRestTintStepHandlers",16]
       ],
       "disc_id":"BIN/BMAGIC/MAGIC117.EMI#0",
       "funcs":[
@@ -9786,7 +9786,7 @@
       "data":[
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149510148,"s_BMagicBurnStepHandlers",20],
         [2149514452,"s_BMagicUpdateBurnSpritesModeHandlers",12]
       ],
@@ -9831,7 +9831,7 @@
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",16],
         [2149518504,"g_BMagicEffectModeHandlers",8],
-        [2149518512,"s_BMagicWhelpBreathStreamStepHandlers",0],
+        [2149518512,"s_BMagicWhelpBreathStreamStepHandlers",20],
         [2149518532,"BMagic_StepHandlers",32],
         [2149518564,"g_BMagicWhelpBreathPuffOffsets",36],
         [2149518600,"g_BMagicWhelpBreathShadePhases",4],
@@ -9893,7 +9893,7 @@
       "data":[
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149518392,"g_BMagicEffectModeHandlers",32]
       ],
       "disc_id":"BIN/BMAGIC/MAGIC121.EMI#3",
@@ -9936,7 +9936,7 @@
       "data":[
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149515980,"g_BMagicEffectModeHandlers",4],
         [2149515984,"s_BMagicFlameBreathBeamStepHandlers",20]
       ],
@@ -9977,7 +9977,7 @@
       "code":[2149510144,2149525412],
       "data":[
         [2149496032,"g_BattleEffectBattler",4],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149514580,"g_BMagicEffectModeHandlers",8]
       ],
       "disc_id":"BIN/BMAGIC/MAGIC123.EMI#3",
@@ -10020,7 +10020,7 @@
       "code":[2149510144,2149525248],
       "data":[
         [2149496032,"g_BattleEffectBattler",4],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149510148,"s_BMagicThunderBreathStepHandlers",16],
         [2149517532,"g_BMagicEffectModeHandlers",24],
         [2149517556,"s_BMagicThunderBreathSparkStepHandlers",12],
@@ -10074,7 +10074,7 @@
       "data":[
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149516760,"g_BMagicEffectModeHandlers",20],
         [2149516780,"s_BMagicDivineBreathBeamStepHandlers",24],
         [2149516804,"g_BMagicDivineBreathEffects",7680]
@@ -10126,14 +10126,14 @@
         [528482304,"g_ScratchPadHalves",2],
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149519964,"g_BMagicEffectModeHandlers",12],
         [2149519976,"s_BMagicShadowBreathGlowStepHandlers",16],
         [2149519992,"s_BMagicShadowBreathPillarStepHandlers",16],
         [2149520008,"s_BMagicShadowBreathOrbStepHandlers",16],
         [2149520024,"s_BMagicShadowBreathOrbTints",16],
-        [2149520040,"s_BMagicShadowBreathMoteModeHandlers",0],
-        [2149520044,"s_BMagicShadowBreathMoteStepHandlers",0],
+        [2149520040,"s_BMagicShadowBreathMoteModeHandlers",4],
+        [2149520044,"s_BMagicShadowBreathMoteStepHandlers",16],
         [2149520060,"g_BMagicShadowBreathMotes",4096],
         [2149524156,"g_BMagicShadowBreathMote",4]
       ],
@@ -10200,7 +10200,7 @@
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",0],
         [2149499696,"g_BattleEffects",0],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149510148,"s_BMagicHolocaustStepHandlers",12],
         [2149516724,"g_BMagicEffectModeHandlers",4],
         [2149516728,"s_BMagicHolocaustBeamStepHandlers",32],
@@ -10297,8 +10297,8 @@
         [2148223388,"g_BattleDragonArchives",208],
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
-        [2149510144,"g_BMagicModule",0],
-        [2149510148,"s_BMagicKaiserBreathModeHandlers",0],
+        [2149510144,"g_BMagicModule",4],
+        [2149510148,"s_BMagicKaiserBreathModeHandlers",32],
         [2149522372,"g_BMagicEffectModeHandlers",16],
         [2149522388,"s_BMagicKaiserBreathDragonStepHandlers",32],
         [2149522420,"s_BMagicKaiserBreathFlashStepHandlers",20],
@@ -10539,7 +10539,7 @@
         [528482324,"g_ScratchPadVectorHalves",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149514984,"g_BMagicEffectModeHandlers",20]
       ],
       "disc_id":"BIN/BMAGIC/MAGIC143.EMI#3",
@@ -10578,7 +10578,7 @@
       "data":[
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149516496,"g_BMagicEffectModeHandlers",4],
         [2149516500,"g_BMagicWallOfFireTargetStepHandlers",16],
         [2149516516,"s_BMagicWallOfFireSlotModeHandlers",8],
@@ -10685,7 +10685,7 @@
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",0],
         [2149499696,"g_BattleEffects",0],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149510148,"g_BMagicNotingModeHandlers",12],
         [2149513652,"g_BMagicEffectModeHandlers",4],
         [2149513656,"g_BMagicNotingTargetStepHandlers",8],
@@ -10790,7 +10790,7 @@
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",16],
         [2149510160,"s_BMagicAccessionSoloStepHandlers",20],
-        [2149510180,"s_BMagicAccessionMergeStepHandlers",0],
+        [2149510180,"s_BMagicAccessionMergeStepHandlers",20],
         [2149510200,"s_BMagicAccessionSequenceStepHandlers",24],
         [2149524644,"g_BMagicEffectModeHandlers",20],
         [2149524664,"g_BMagicAccessionDomeStepHandlers",24],
@@ -10928,7 +10928,7 @@
       "code":[2149510144,2149520788],
       "data":[
         [2149496032,"g_BattleEffectBattler",4],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149513092,"g_BMagicEffectModeHandlers",4],
         [2149513096,"s_BMagicCharmMoteStepHandlers",12]
       ],
@@ -10972,7 +10972,7 @@
       "data":[
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149512224,"g_BMagicEffectModeHandlers",4],
         [2149512228,"s_BMagicGloomFlareStepHandlers",16]
       ],
@@ -11050,7 +11050,7 @@
       "code":[2149510144,2149521332],
       "data":[
         [2149496032,"g_BattleEffectBattler",4],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149510148,"g_BMagicSparkleModeHandlers",24],
         [2149510172,"g_BMagicSparkleStepHandlers",12],
         [2149515448,"g_BMagicSparkleOffsets",160],
@@ -11060,7 +11060,7 @@
         [2149515684,"g_BMagicSparkleRises",8],
         [2149515692,"g_BMagicSparkleRecordModeHandlers",4],
         [2149515696,"g_BMagicSparkles",5632],
-        [2149521328,"g_BMagicSparkle",0]
+        [2149521328,"g_BMagicSparkle",4]
       ],
       "disc_id":"BIN/BMAGIC/MAGIC162.EMI#3",
       "funcs":[
@@ -11110,7 +11110,7 @@
       "code":[2149510144,2149520676],
       "data":[
         [2149496032,"g_BattleEffectBattler",4],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149512984,"g_BMagicEffectModeHandlers",4],
         [2149512988,"s_BMagicMonopolizeStarStepHandlers",8]
       ],
@@ -11206,7 +11206,7 @@
       "code":[2149510144,2149521332],
       "data":[
         [2149496032,"g_BattleEffectBattler",4],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149510148,"g_BMagicSparkleModeHandlers",24],
         [2149510172,"g_BMagicSparkleStepHandlers",12],
         [2149515448,"g_BMagicSparkleOffsets",160],
@@ -11216,7 +11216,7 @@
         [2149515684,"g_BMagicSparkleRises",8],
         [2149515692,"g_BMagicSparkleRecordModeHandlers",4],
         [2149515696,"g_BMagicSparkles",5632],
-        [2149521328,"g_BMagicSparkle",0]
+        [2149521328,"g_BMagicSparkle",4]
       ],
       "disc_id":"BIN/BMAGIC/MAGIC168.EMI#3",
       "funcs":[
@@ -11267,7 +11267,7 @@
       "data":[
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149510148,"g_BMagicBenedictionStepHandlers",16],
         [2149510164,"g_BMagicBenedictionRunStepHandlers",24],
         [2149510188,"BMagic_EffectStepHandlers",12],
@@ -11327,7 +11327,7 @@
       "data":[
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149518196,"g_BMagicEffectModeHandlers",8],
         [2149518204,"s_BMagicMagicBallCoreStepHandlers",20],
         [2149518224,"s_BMagicMagicBallTrailStepHandlers",12],
@@ -11379,10 +11379,10 @@
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",0],
         [2149499696,"g_BattleEffects",0],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149517704,"g_BMagicEffectModeHandlers",8],
-        [2149517712,"s_BMagicIntimidateStreakStepHandlers",0],
-        [2149517728,"s_BMagicIntimidateImpactStepHandlers",0],
+        [2149517712,"s_BMagicIntimidateStreakStepHandlers",16],
+        [2149517728,"s_BMagicIntimidateImpactStepHandlers",16],
         [2149517744,"BMagic_Trail",256]
       ],
       "disc_id":"BIN/BMAGIC/MAGIC173.EMI#3",
@@ -11430,7 +11430,7 @@
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",0],
         [2149499696,"g_BattleEffects",0],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149513376,"g_BMagicEffectModeHandlers",4],
         [2149513380,"g_BMagicNotingTargetStepHandlers",16],
         [2149513396,"s_BMagicNotingSparkleStepHandlers",12],
@@ -11508,9 +11508,9 @@
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",2240],
         [2149499696,"g_BattleEffects",0],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149513072,"g_BMagicEffectModeHandlers",4],
-        [2149513076,"s_BMagicAuraBreathDomeStepHandlers",0],
+        [2149513076,"s_BMagicAuraBreathDomeStepHandlers",8],
         [2149513088,"g_BMagicAuraBreathRingStarts",8],
         [2149513096,"g_BMagicAuraBreathRingHeights",8]
       ],
@@ -11550,7 +11550,7 @@
       "code":[2149510144,2149517588],
       "data":[
         [2149496032,"g_BattleEffectBattler",4],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149510148,"s_BMagicMagmaBreathStepHandlers",16],
         [2149513704,"s_BMagicMagmaBreathDelays",24],
         [2149513728,"g_BMagicEffectModeHandlers",4],
@@ -11778,7 +11778,7 @@
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",2240],
         [2149499696,"g_BattleEffects",0],
-        [2149510144,"g_BMagicModule",0],
+        [2149510144,"g_BMagicModule",4],
         [2149510148,"g_BMagicTemptationModeHandlers",16],
         [2149516168,"g_BMagicEffectModeHandlers",4],
         [2149516172,"g_BMagicTemptationGlowColors",12],
@@ -11840,7 +11840,7 @@
         [2149518424,"g_BMagicMeteorStrikeFragmentTints",4],
         [2149518428,"g_BMagicMeteorWaveTimers",4],
         [2149518432,"s_BMagicMeteorStrikeSlotModeHandlers",8],
-        [2149518440,"s_BMagicMeteorStrikeFragmentRiseSpeeds",0],
+        [2149518440,"s_BMagicMeteorStrikeFragmentRiseSpeeds",16],
         [2149518456,"s_BMagicMeteorStrikeFragmentStepHandlers",12],
         [2149518468,"s_BMagicMeteorStrikeRingStepHandlers",12],
         [2149518480,"g_BMagicMeteorEffects",5760]
@@ -12044,7 +12044,7 @@
         [2148276260,"jtbl_800C1824",28],
         [2148276292,"jtbl_800C1844",28],
         [2148280096,"g_BossEnemyScript",12],
-        [2148280120,"g_BossEnemyActions",0],
+        [2148280120,"g_BossEnemyActions",8],
         [2148280128,"g_BossModeHandlers",48],
         [2148280200,"g_BossStepHandlers",12],
         [2148280212,"g_BossEnemyScriptModeHandlers",12]
@@ -12108,7 +12108,7 @@
         [2148276228,"jtbl_800C1804",28],
         [2148277624,"g_BossEnemyScript",12],
         [2148277636,"g_BossOperatorScripts",12],
-        [2148277648,"g_BossEnemyActions",0],
+        [2148277648,"g_BossEnemyActions",8],
         [2148277656,"g_BossOperatorSoundIds",8],
         [2148277664,"g_BossModeHandlers",48],
         [2148277712,"g_BossEnemyScriptModeHandlers",12],
@@ -12369,7 +12369,7 @@
       "data":[
         [2148276224,"g_EmiOverlayHeader",4],
         [2148277032,"g_BossEnemyScripts",12],
-        [2148277044,"g_BossEnemyActions",0],
+        [2148277044,"g_BossEnemyActions",16],
         [2148277060,"g_BossModeHandlers",48],
         [2148277108,"g_BossEnemyScriptModeHandlers",12],
         [2148277120,"g_BossSample8ModeHandlers",48],
@@ -12420,7 +12420,7 @@
       "data":[
         [2148276224,"g_EmiOverlayHeader",4],
         [2148276636,"g_BossEnemyScript",12],
-        [2148276648,"g_BossEnemyActions",0],
+        [2148276648,"g_BossEnemyActions",8],
         [2148276656,"g_BossModeHandlers",48],
         [2148276704,"g_BossEnemyScriptModeHandlers",12]
       ],
@@ -12602,7 +12602,7 @@
         [2148276228,"jtbl_800C1804",24],
         [2148277424,"g_BossEmitaiEnemyScript",12],
         [2148277436,"g_BossGolemScripts",12],
-        [2148277448,"g_BossEnemyActions",0],
+        [2148277448,"g_BossEnemyActions",8],
         [2148277456,"g_BossGolemSoundIds",8],
         [2148277464,"g_BossModeHandlers",48],
         [2148277512,"g_BossStepHandlers",24],
@@ -12735,7 +12735,7 @@
       "data":[
         [2148276224,"g_EmiOverlayHeader",4],
         [2148277060,"g_BossEnemyScripts",12],
-        [2148277072,"g_BossEnemySoundIds",0],
+        [2148277072,"g_BossEnemySoundIds",8],
         [2148277080,"g_BossModeHandlers",48],
         [2148277128,"g_BossEnemyScriptModeHandlers",12],
         [2148277140,"g_BossSample10ModeHandlers",48],
@@ -12876,7 +12876,7 @@
       "data":[
         [2148276224,"g_EmiOverlayHeader",4],
         [2148278592,"g_BossEnemyScript",12],
-        [2148278604,"g_BossEnemyActions",0],
+        [2148278604,"g_BossEnemyActions",8],
         [2148278612,"g_BossModeHandlers",48],
         [2148278660,"g_BossStepHandlers",12],
         [2148278672,"g_BossDropHitStepHandlers",8],
@@ -12938,7 +12938,7 @@
       "data":[
         [2148276224,"g_EmiOverlayHeader",4],
         [2148276648,"g_BossEnemyScript",12],
-        [2148276660,"g_BossEnemyActions",0],
+        [2148276660,"g_BossEnemyActions",8],
         [2148276668,"g_BossModeHandlers",48],
         [2148276716,"g_BossEnemyScriptModeHandlers",12]
       ],
@@ -12978,7 +12978,7 @@
         [2148276224,"g_EmiOverlayHeader",4],
         [2148276916,"g_BossEnemyScript",12],
         [2148276928,"g_BossScyllaCharybdisScripts",12],
-        [2148276940,"g_BossEnemyActions",0],
+        [2148276940,"g_BossEnemyActions",8],
         [2148276948,"g_BossScyllaCharybdisSoundIds",8],
         [2148276956,"g_BossModeHandlers",48],
         [2148277004,"g_BossEnemyScriptModeHandlers",12],
@@ -13026,7 +13026,7 @@
       "data":[
         [2148276224,"g_EmiOverlayHeader",4],
         [2148276920,"g_BossEnemyScript",12],
-        [2148276932,"g_BossEnemyActions",0],
+        [2148276932,"g_BossEnemyActions",8],
         [2148276940,"g_BossModeHandlers",48],
         [2148276988,"g_BossStepHandlers",24],
         [2148277012,"g_BossEnemyScriptModeHandlers",12]
@@ -13069,7 +13069,7 @@
       "data":[
         [2148276224,"g_EmiOverlayHeader",4],
         [2148277292,"g_BossEnemyScript",12],
-        [2148277304,"g_BossEnemyActions",0],
+        [2148277304,"g_BossEnemyActions",8],
         [2148277312,"g_BossModeHandlers",48],
         [2148277360,"g_BossStepHandlers",24],
         [2148277384,"g_BossEnemyScriptModeHandlers",12]
@@ -13112,8 +13112,8 @@
       "data":[
         [2148222144,"g_BattleScrollDeltas",8],
         [2148276224,"g_EmiOverlayHeader",4],
-        [2148280132,"g_BossEnemyScript",0],
-        [2148280144,"g_BossEnemyActions",0],
+        [2148280132,"g_BossEnemyScript",12],
+        [2148280144,"g_BossEnemyActions",12],
         [2148280156,"g_BossModeHandlers",48],
         [2148280204,"g_BossStepHandlers",12],
         [2148280216,"g_BossRetreatStepHandlers",8],
@@ -13408,7 +13408,7 @@
       "data":[
         [2148276224,"g_EmiOverlayHeader",4],
         [2148277264,"g_BossEnemyScript",12],
-        [2148277276,"g_BossEnemyActions",0],
+        [2148277276,"g_BossEnemyActions",8],
         [2148277284,"g_BossModeHandlers",48],
         [2148277332,"g_BossAmmoniteScriptHandlers",12],
         [2148277344,"g_BossSample6ModeHandlers",48],
@@ -13459,7 +13459,7 @@
       "data":[
         [2148276224,"g_EmiOverlayHeader",4],
         [2148277020,"g_BossEnemyScripts",12],
-        [2148277032,"g_BossEnemySoundIds",0],
+        [2148277032,"g_BossEnemySoundIds",8],
         [2148277040,"g_BossModeHandlers",48],
         [2148277088,"g_BossEnemyScriptModeHandlers",12],
         [2148277100,"g_BossHugeSlugModeHandlers",48],
@@ -13547,7 +13547,7 @@
       "data":[
         [2148276224,"g_EmiOverlayHeader",4],
         [2148277020,"g_BossEnemyScripts",12],
-        [2148277032,"g_BossEnemySoundIds",0],
+        [2148277032,"g_BossEnemySoundIds",8],
         [2148277040,"g_BossModeHandlers",48],
         [2148277088,"g_BossEnemyScriptModeHandlers",12],
         [2148277100,"g_BossManmoModeHandlers",48],
@@ -20755,7 +20755,7 @@
       "code":[2149387264,2149394248],
       "data":[
         [2149387264,"g_SceneOverlayHeader",4],
-        [2149394184,"g_SceneBandEffectStates",0],
+        [2149394184,"g_SceneBandEffectStates",12],
         [2149394196,"g_SceneBandPart0Steps",16],
         [2149394212,"g_SceneBandPart1Steps",16],
         [2149394228,"g_SceneBandPart2Steps",16],
@@ -21717,13 +21717,13 @@
         [2149543044,"jtbl_801F6C84",124],
         [2149556608,"g_SceneEntityDispatch",24],
         [2149556632,"g_SceneActorModeHandlers",12],
-        [2149556644,"g_ScenePlumeOffsetsX",0],
+        [2149556644,"g_ScenePlumeOffsetsX",32],
         [2149556676,"g_ScenePlumeOffsetsY",32],
         [2149556708,"g_SceneSmokeHandlers",12],
         [2149556720,"g_Scenario04Handlers",20],
         [2149556740,"g_SceneFrameHandlers",12],
         [2149556752,"g_SceneStateHandlers",12],
-        [2149556764,"g_SceneBlastTremors",0],
+        [2149556764,"g_SceneBlastTremors",4],
         [2149556768,"g_SceneRocketTremors",4],
         [2149556772,"g_SceneActorDispatch",4],
         [2149556776,"g_ScenePositions",8],
@@ -22747,7 +22747,7 @@
         [2149574804,"g_ScenePartPickups",96],
         [2149574900,"g_SceneFrameHandlers",12],
         [2149574912,"g_SceneStateHandlers",56],
-        [2149574968,"g_SceneDockNpcSpawn",0],
+        [2149574968,"g_SceneDockNpcSpawn",20],
         [2149574988,"g_SceneShakeOffsets",4],
         [2149574992,"g_SceneAnglerCharIds",4],
         [2149574996,"g_SceneAnglerMessages",8],
@@ -23005,7 +23005,7 @@
         [2149544116,"jtbl_801F70B4",192],
         [2149544316,"func_801F717C",0],
         [2149568888,"g_SceneEntityDispatch",12],
-        [2149568900,"g_SceneActorStepHandlers",0],
+        [2149568900,"g_SceneActorStepHandlers",12],
         [2149568912,"g_SceneCounterStepHandlers",8],
         [2149568920,"g_SceneActorModeHandlers",12],
         [2149568932,"g_Scenario12Handlers",20],
@@ -23133,7 +23133,7 @@
         [2149564212,"g_Scenario13Handlers",20],
         [2149564232,"g_SceneFrameHandlers",12],
         [2149564244,"g_SceneStateHandlers",36],
-        [2149564280,"g_SceneCampIntroSpawns",0],
+        [2149564280,"g_SceneCampIntroSpawns",32],
         [2149564312,"g_SceneCampNightSpawns",32],
         [2149564344,"g_SceneActorDispatch",16],
         [2149564360,"g_Scenario13RunHandlers",32],
@@ -23370,7 +23370,7 @@
         [2149574152,"g_SampleEncounters",100],
         [2149574252,"g_SceneFrameHandlers",12],
         [2149574264,"g_SceneStateHandlers",28],
-        [2149574292,"g_MyriaActorSpawns",0],
+        [2149574292,"g_MyriaActorSpawns",52],
         [2149574344,"g_MyriaPartySpawns",32],
         [2149574376,"g_SceneShakeOffsets",4],
         [2149574380,"g_SceneActorDispatch",48],
@@ -23979,10 +23979,10 @@
       "data":[
         [2149526528,"g_AreaModuleId",4],
         [2149526548,"g_AreaScoreFormat",3],
-        [2149533300,"g_AreaCueDelays",0],
+        [2149533300,"g_AreaCueDelays",12],
         [2149533312,"g_AreaCooldownDelays",8],
-        [2149533360,"g_AreaTargetModeHandlers",0],
-        [2149533420,"g_AreaMode2ModeHandlers",0],
+        [2149533360,"g_AreaTargetModeHandlers",60],
+        [2149533420,"g_AreaMode2ModeHandlers",12],
         [2149536752,"g_AreaAnswerScriptMessages",4],
         [2149536756,"g_AreaTrialDelay",1]
       ],
@@ -24220,7 +24220,7 @@
         [2149531888,"g_AreaSubStepHandlers",8],
         [2149531896,"g_AreaGuardLookAnims",4],
         [2149531897,"g_AreaGuardLookMirrors",0],
-        [2149531900,"g_AreaPatrolStepHandlers",0],
+        [2149531900,"g_AreaPatrolStepHandlers",8],
         [2149531908,"g_AreaPatrolLookAnims",4]
       ],
       "disc_id":"BIN/WORLD00/AREA015.EMI#13",
@@ -24262,7 +24262,7 @@
         [2149535972,"g_AreaFishingSpots",16],
         [2149535973,"g_AreaFishingSpotFish",0],
         [2149535988,"g_AreaManilloName",12],
-        [2149536000,"g_AreaCellCodeStepHandlers",0],
+        [2149536000,"g_AreaCellCodeStepHandlers",20],
         [2149536020,"g_AreaScreenModeHandlers",8],
         [2149536028,"g_AreaStepHandlers",16],
         [2149536044,"g_AreaSubStepHandlers",16],
@@ -24415,8 +24415,8 @@
         [2149526528,"g_AreaModuleId",4],
         [2149526860,"g_AreaSetupStream",108],
         [2149526968,"g_AreaScript0",4],
-        [2149526972,"g_AreaScripts",0],
-        [2149526976,"g_AreaSpawnPositions",0],
+        [2149526972,"g_AreaScripts",4],
+        [2149526976,"g_AreaSpawnPositions",16],
         [2149526992,"g_AreaSpawnWeights",8],
         [2149527000,"g_AreaLoad",68]
       ],
@@ -24885,8 +24885,8 @@
       "data":[
         [2149526528,"g_AreaModuleId",4],
         [2149526860,"g_AreaSetupStream",108],
-        [2149526968,"g_AreaScripts",0],
-        [2149526972,"g_AreaSpawnPositions",0],
+        [2149526968,"g_AreaScripts",4],
+        [2149526972,"g_AreaSpawnPositions",16],
         [2149526988,"g_AreaSpawnWeights",8],
         [2149526996,"g_AreaLoad",68]
       ],
@@ -25414,12 +25414,12 @@
       "data":[
         [2149526528,"g_AreaModuleId",4],
         [2149535328,"g_AreaLoad",68],
-        [2149535608,"g_AreaModeHandlers",0],
+        [2149535608,"g_AreaModeHandlers",8],
         [2149535616,"g_AreaStepHandlers",16],
-        [2149535632,"g_AreaSubStepHandlers",0],
+        [2149535632,"g_AreaSubStepHandlers",16],
         [2149535772,"g_FlockVelocity",16],
         [2149535788,"g_FlockScript",8],
-        [2149535796,"g_AreaMode2ModeHandlers",0],
+        [2149535796,"g_AreaMode2ModeHandlers",8],
         [2149535804,"g_WorldMapCloudTexture",10]
       ],
       "disc_id":"BIN/WORLD00/AREA033.EMI#13",
@@ -25876,7 +25876,7 @@
       "code":[2149526528,2149529600],
       "data":[
         [2149526528,"g_AreaModuleId",4],
-        [2149529592,"g_AreaActorStepHandlers",0]
+        [2149529592,"g_AreaActorStepHandlers",8]
       ],
       "disc_id":"BIN/WORLD01/AREA043.EMI#13",
       "funcs":[
@@ -25942,7 +25942,7 @@
       "data":[
         [2149526528,"g_AreaModuleId",4],
         [2149536120,"g_AreaLoad",68],
-        [2149536568,"g_AreaCellCodeStepHandlers",0],
+        [2149536568,"g_AreaCellCodeStepHandlers",20],
         [2149536740,"g_AreaModeHandlers",12],
         [2149536752,"g_FlockVelocity",16],
         [2149536768,"g_FlockScript",8],
@@ -26661,8 +26661,8 @@
       "data":[
         [2149526528,"g_AreaModuleId",4],
         [2149526860,"g_AreaSetupStream",108],
-        [2149526968,"g_AreaScripts",0],
-        [2149526972,"g_AreaSpawnPositions",0],
+        [2149526968,"g_AreaScripts",4],
+        [2149526972,"g_AreaSpawnPositions",16],
         [2149526988,"g_AreaSpawnWeights",8]
       ],
       "disc_id":"BIN/WORLD01/AREA063.EMI#13",
@@ -26690,8 +26690,8 @@
       "data":[
         [2149526528,"g_AreaModuleId",4],
         [2149526860,"g_AreaSetupStream",108],
-        [2149526968,"g_AreaScripts",0],
-        [2149526972,"g_AreaSpawnPositions",0],
+        [2149526968,"g_AreaScripts",4],
+        [2149526972,"g_AreaSpawnPositions",16],
         [2149526988,"g_AreaSpawnWeights",8]
       ],
       "disc_id":"BIN/WORLD01/AREA064.EMI#13",
@@ -26719,7 +26719,7 @@
       "data":[
         [2149526528,"g_AreaModuleId",4],
         [2149535928,"g_AreaLoad",68],
-        [2149536372,"g_AreaCellTypeStepHandlers",0],
+        [2149536372,"g_AreaCellTypeStepHandlers",20],
         [2149536392,"g_AreaModeHandlers",8],
         [2149536400,"g_AreaStepHandlers",16],
         [2149536416,"g_AreaSubStepHandlers",16],
@@ -27033,8 +27033,8 @@
       "data":[
         [2149526528,"g_AreaModuleId",4],
         [2149526860,"g_AreaSetupStream",108],
-        [2149526968,"g_AreaScripts",0],
-        [2149526972,"g_AreaSpawnPositions",0],
+        [2149526968,"g_AreaScripts",4],
+        [2149526972,"g_AreaSpawnPositions",16],
         [2149526988,"g_AreaSpawnWeights",8]
       ],
       "disc_id":"BIN/WORLD01/AREA072.EMI#13",
@@ -27062,8 +27062,8 @@
       "data":[
         [2149526528,"g_AreaModuleId",4],
         [2149526860,"g_AreaSetupStream",108],
-        [2149526968,"g_AreaScripts",0],
-        [2149526972,"g_AreaSpawnPositions",0],
+        [2149526968,"g_AreaScripts",4],
+        [2149526972,"g_AreaSpawnPositions",16],
         [2149526988,"g_AreaSpawnWeights",8]
       ],
       "disc_id":"BIN/WORLD01/AREA073.EMI#13",
@@ -27198,7 +27198,7 @@
         [2149526528,"g_AreaModuleId",4],
         [2149526584,"g_AreaExits",36],
         [2149526620,"g_AreaSetupStream",80],
-        [2149526700,"g_AreaScripts",0]
+        [2149526700,"g_AreaScripts",4]
       ],
       "disc_id":"BIN/WORLD02/AREA076.EMI#13",
       "funcs":[
@@ -27981,7 +27981,7 @@
         [2149526596,"g_AreaExits",12],
         [2149526608,"g_AreaSetupStream",24],
         [2149526632,"g_AreaScript0",4],
-        [2149526636,"g_AreaScripts",0],
+        [2149526636,"g_AreaScripts",4],
         [2149526640,"g_AreaSetupChain0",32],
         [2149526672,"g_AreaSetupLists",4]
       ],
@@ -28164,10 +28164,10 @@
         [2149401221,"g_MenuMasterStep",1],
         [2149401222,"g_MenuMasterSubStep",1],
         [2149526528,"g_AreaModuleId",4],
-        [2149539688,"g_AreaDeisDissolveModeHandlers",0],
-        [2149539708,"g_AreaDeisRayModeHandlers",0],
-        [2149539720,"g_AreaDeisBurstModeHandlers",0],
-        [2149539756,"g_AreaDeisMoteModeHandlers",0],
+        [2149539688,"g_AreaDeisDissolveModeHandlers",20],
+        [2149539708,"g_AreaDeisRayModeHandlers",12],
+        [2149539720,"g_AreaDeisBurstModeHandlers",36],
+        [2149539756,"g_AreaDeisMoteModeHandlers",16],
         [2149541068,"g_AreaLoad",68]
       ],
       "disc_id":"BIN/WORLD02/AREA098.EMI#13",
@@ -28683,7 +28683,7 @@
         [2149527108,"g_AreaModeHandlers",20],
         [2149527132,"g_AreaExits",60],
         [2149527192,"g_AreaSetupStream",40],
-        [2149527232,"g_AreaScripts",0]
+        [2149527232,"g_AreaScripts",4]
       ],
       "disc_id":"BIN/WORLD02/AREA107.EMI#13",
       "funcs":[
@@ -28833,8 +28833,8 @@
       "data":[
         [2149526528,"g_AreaModuleId",4],
         [2149526860,"g_AreaSetupStream",108],
-        [2149526968,"g_AreaScripts",0],
-        [2149526972,"g_AreaSpawnPositions",0],
+        [2149526968,"g_AreaScripts",4],
+        [2149526972,"g_AreaSpawnPositions",16],
         [2149526988,"g_AreaSpawnWeights",8]
       ],
       "disc_id":"BIN/WORLD02/AREA110.EMI#13",
@@ -29039,7 +29039,7 @@
       "data":[
         [2149526528,"g_AreaModuleId",4],
         [2149535308,"g_AreaLoad",68],
-        [2149535560,"g_AreaCellTypeStepHandlers",0],
+        [2149535560,"g_AreaCellTypeStepHandlers",20],
         [2149535580,"g_AreaModeHandlers",8],
         [2149535588,"g_AreaStepHandlers",16],
         [2149535604,"g_AreaSubStepHandlers",16],
@@ -29528,8 +29528,8 @@
         [2149526528,"g_AreaModuleId",4],
         [2149526860,"g_AreaExits",12],
         [2149526872,"g_AreaSetupStream",108],
-        [2149526980,"g_AreaScripts",0],
-        [2149526984,"g_AreaSpawnPositions",0],
+        [2149526980,"g_AreaScripts",4],
+        [2149526984,"g_AreaSpawnPositions",16],
         [2149527000,"g_AreaSpawnWeights",8]
       ],
       "disc_id":"BIN/WORLD03/AREA124.EMI#13",
@@ -29556,7 +29556,7 @@
       "code":[2149526528,2149529656],
       "data":[
         [2149526528,"g_AreaModuleId",4],
-        [2149529560,"g_AreaSpawnPositions",0],
+        [2149529560,"g_AreaSpawnPositions",16],
         [2149529576,"g_AreaSpawnWeights",8],
         [2149529584,"g_AreaLoad",68]
       ],
@@ -29620,7 +29620,7 @@
         [2149526644,"g_AreaExits",72],
         [2149526716,"g_AreaSetupStream",68],
         [2149526784,"g_AreaScript0",8],
-        [2149526792,"g_AreaScripts",0],
+        [2149526792,"g_AreaScripts",4],
         [2149526796,"g_AreaAreaScripts",4]
       ],
       "disc_id":"BIN/WORLD03/AREA127.EMI#13",
@@ -30403,7 +30403,7 @@
         [2149529872,"g_AreaScript3",80],
         [2149529952,"g_AreaScript4",116],
         [2149530068,"g_AreaScript5",8],
-        [2149530076,"g_AreaScripts",0],
+        [2149530076,"g_AreaScripts",24],
         [2149530100,"g_AreaScripts14Entry0",4],
         [2149530104,"g_AreaScripts14Entry1",4],
         [2149530108,"g_AreaScripts14Entry2",4],
@@ -30415,7 +30415,7 @@
         [2149530368,"g_AreaScripts14",16],
         [2149530384,"g_AreaActorIndices",16],
         [2149530400,"g_AreaCameraScript0",16],
-        [2149530416,"g_AreaCameraScripts",0],
+        [2149530416,"g_AreaCameraScripts",4],
         [2149530420,"g_AreaAreaScripts",4],
         [2149530492,"g_AreaSubStepHandlers",8]
       ],
@@ -31039,7 +31039,7 @@
       "code":[2149526528,2149530628],
       "data":[
         [2149526528,"g_AreaModuleId",4],
-        [2149530616,"D_801F3BF8",0],
+        [2149530616,"D_801F3BF8",12],
         [2149530617,"D_801F3BF9",11]
       ],
       "disc_id":"BIN/WORLD04/AREA153.EMI#13",
@@ -31066,7 +31066,7 @@
       "code":[2149526528,2149528028],
       "data":[
         [2149526528,"g_AreaModuleId",4],
-        [2149528016,"D_801F31D0",0],
+        [2149528016,"D_801F31D0",12],
         [2149528017,"D_801F31D1",11]
       ],
       "disc_id":"BIN/WORLD04/AREA154.EMI#13",
@@ -33197,7 +33197,7 @@
       "data":[
         [2149526528,"g_AreaModuleId",4],
         [2149532444,"g_AreaChimeraShardsModeHandlers",12],
-        [2149532520,"g_AreaChimeraFloorStepHandlers",0],
+        [2149532520,"g_AreaChimeraFloorStepHandlers",12],
         [2149534184,"g_AreaLoad",68],
         [2149534252,"g_PartyMemberMessages",84],
         [2149534336,"g_AreaSubStepHandlers",8]

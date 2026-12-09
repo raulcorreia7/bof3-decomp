@@ -7,9 +7,9 @@ s_BattleBattlerTemplates = { addr = 0x801EBF20, alias = true }
 g_BattleEffects = { addr = 0x801EC330, type = "BattleEffect", alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
 g_BMagicModule = { addr = 0x801EEC00, type = "MagicModule", size = 0x10, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
 s_BMagicBoneDanceTaskStepHandlers = { addr = 0x801EEC10, type = "Magic057StepHandlers", size = 0x10, source = "The task's step routines, run by header.step (byte 0x02)." }
-s_BMagicBoneDanceEffectModeHandlers = { addr = 0x801EEC20, type = "Magic057SecondStepHandlers", source = "The effect routines of Bone Dance (ability 0x39), run by header.mode (byte 0x01): bone, shake, ground." }
+s_BMagicBoneDanceEffectModeHandlers = { addr = 0x801EEC20, type = "Magic057SecondStepHandlers", size = 0xC, source = "The effect routines of Bone Dance (ability 0x39), run by header.mode (byte 0x01): bone, shake, ground." }
 s_BMagicBoneDanceBoneStepHandlers = { addr = 0x801EEC2C, type = "Magic057SecondStepHandlers", size = 0xC, source = "The step routines of a bone." }
-s_BMagicBoneDanceShakeStepHandlers = { addr = 0x801EEC38, type = "Magic057SecondStepHandlers", source = "The step routines of the shake." }
+s_BMagicBoneDanceShakeStepHandlers = { addr = 0x801EEC38, type = "Magic057SecondStepHandlers", size = 0xC, source = "The step routines of the shake." }
 s_BMagicBoneDanceGroundStepHandlers = { addr = 0x801EEC44, type = "Magic057SecondStepHandlers", size = 0xC, source = "The step routines of the ground actor." }
 BMagic_DispatchMode = { addr = 0x801EEC50, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the module head's three callbacks in magic057 (Bone Dance)." }
 BMagic_BoneDanceInit = { addr = 0x801EECB0, type = "func", source = "Places the task at the active battler, copies palette 26 and advances the task mode." }

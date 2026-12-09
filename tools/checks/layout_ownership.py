@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Verify data and BSS layout ownership for gated images: every byte between rows is owned by one object.
+"""Verify data and BSS layout ownership across all 428 targets.
 
-For every gated image (currently ``exe/slus_004_22`` and ``emi/etc/game/00``), checks that:
+For every target image, checks that:
 1. Every non-alias own-range data/BSS row (outside fixed PS1 arenas and PsyQ SDK spans) has a non-zero ``size``.
-2. Within every gated data/BSS section, no two non-alias rows overlap.
-3. No gap between a row's end and the next row's start exceeds natural alignment padding for the next row
-   (``gap < align`` with ``next.addr % align == 0``). Unreferenced gaps must be explicit ``s_gap_<ADDR>``
-   padding rows; real gaps must extend the owning object or declare the object living there.
+2. No two non-alias own-range data/BSS rows overlap.
+3. Within every explicit full-ownership section (``exe/slus_004_22`` ``bss1``/``bss2_game`` and
+   ``emi/etc/game/00`` ``rodata``/``data_bss``), no gap between a row's end and the next row's start exceeds
+   natural alignment padding for the next row (``gap < align`` with ``next.addr % align == 0``). Unreferenced
+   gaps must be explicit ``s_gap_<ADDR>`` padding rows; real gaps must extend the owning object or declare the
+   object living there.
 
 Usage: python3 tools/checks/layout_ownership.py [--report]
 """
@@ -40,12 +42,6 @@ GATED_SECTIONS: dict[str, tuple[tuple[str, int, int, int | None], ...]] = {
         ("data_bss", 0x801C7AC0, 0x801CD958, None),
     ),
 }
-
-#: Overlay target prefixes gated for zero missing sizes and zero overlapping non-alias own-range rows.
-GATED_OVERLAY_PREFIXES: tuple[str, ...] = (
-    "emi/battle/",
-    "emi/etc/",
-)
 
 #: Own-range bounds per gated image (for checking missing ``size`` on non-BSS data rows too).
 IMAGE_OWN_RANGES: dict[str, tuple[int, int]] = {
@@ -185,8 +181,6 @@ def check_all(root: Path) -> tuple[list[GapFinding], dict[str, int]]:
         counts[image] = checked
     for image in sorted(manifests):
         if image in GATED_SECTIONS:
-            continue
-        if not image.startswith(GATED_OVERLAY_PREFIXES):
             continue
         srows = layout_rows(read_splat(root / manifests[image].splat)[1])
         own_range = (srows[0][0], srows[-1][0])

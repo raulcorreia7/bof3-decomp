@@ -10,7 +10,7 @@ g_AreaScript2 = { addr = 0x801F38E8, type = "s8", size = 0x28, source = "Actor s
 g_AreaScript3 = { addr = 0x801F3910, type = "s8", size = 0x50, source = "Actor script 3, run by Script_Run through AreaLoad.scripts." }
 g_AreaScript4 = { addr = 0x801F3960, type = "s8", size = 0x74, source = "Actor script 4, run by Script_Run through AreaLoad.scripts." }
 g_AreaScript5 = { addr = 0x801F39D4, type = "s8", size = 0x8, source = "Actor script 5, run by Script_Run through AreaLoad.scripts." }
-g_AreaScripts = { addr = 0x801F39DC, source = "Table of the area actor scripts, indexed by ScriptState.script_index." }
+g_AreaScripts = { addr = 0x801F39DC, size = 0x18, source = "Table of the area actor scripts, indexed by ScriptState.script_index." }
 g_AreaScripts14Entry0 = { addr = 0x801F39F4, type = "s8", size = 0x4, source = "Actor script 0 of the AreaLoad.scripts_14 list; no reader found." }
 g_AreaScripts14Entry1 = { addr = 0x801F39F8, type = "s8", size = 0x4, source = "Actor script 1 of the AreaLoad.scripts_14 list; no reader found." }
 g_AreaScripts14Entry2 = { addr = 0x801F39FC, type = "s8", size = 0x4, source = "Actor script 2 of the AreaLoad.scripts_14 list; no reader found." }
@@ -22,6 +22,6 @@ g_AreaActorIndexScript3 = { addr = 0x801F3AAC, type = "s8", size = 0x54, source 
 g_AreaScripts14 = { addr = 0x801F3B00, size = 0x10, source = "Second actor script list of the area program (AreaLoad.scripts_14); no reader found." }
 g_AreaActorIndices = { addr = 0x801F3B10, size = 0x10, source = "Actor script list indexed by the SET_RECORD_INDEX operand and the party slot (AreaLoad.actor_indices)." }
 g_AreaCameraScript0 = { addr = 0x801F3B20, type = "s8", size = 0x10, source = "Camera script 0 of the area program." }
-g_AreaCameraScripts = { addr = 0x801F3B30, source = "Table of the camera scripts of the area program, read by the actor move code through AreaLoad.camera_scripts." }
+g_AreaCameraScripts = { addr = 0x801F3B30, size = 0x4, source = "Table of the camera scripts of the area program, read by the actor move code through AreaLoad.camera_scripts." }
 g_AreaAreaScripts = { addr = 0x801F3B34, type = "Callback", size = 0x4, source = "Area script handlers of the area program, run by op CALL_AREA_SCRIPT (AreaLoad.area_scripts)." }
 g_AreaSubStepHandlers = { addr = 0x801F3B7C, type = "Callback", size = 0x8, source = "table of Area_RunSubStep" }

@@ -3,7 +3,7 @@ Battle_ApplyDamageFlags = { addr = 0x800A9610, type = "func", alias = true, sour
 Battle_MarkDamaged = { addr = 0x800A9820, type = "func", alias = true, source = "Marks the selected battlers as damaged." }
 Effect_Reset = { addr = 0x801E5988, type = "func", alias = true, source = "Clears every timer, state and flag byte of the shared BattleEffect work record; every effect countdown calls it first. battle/03 owns the body." }
 g_BattleEffectBattler = { addr = 0x801EB4E0, type = "PartyMember*", size = 0x4, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
-g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
+g_BMagicModule = { addr = 0x801EEC00, size = 0x4, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
 BMagic_DeathTask = { addr = 0x801EEC04, type = "func", source = "Death effect routine: task. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DeathStart = { addr = 0x801EECE4, type = "func", source = "Death effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_MarkDamagedOnZeroTick = { addr = 0x801EEE80, type = "func", source = "When the effect ticker (byte 0x0B) is zero marks the battlers of the target selector damaged, raises BATTLE_STATE_EFFECT_PLAYING and resets the effect in magic106 (Death)." }
@@ -17,7 +17,7 @@ Effect_SetOrbitModelMatrix = { addr = 0x801EF52C, type = "func", source = "Sets 
 BMagic_DeathDrawSpark = { addr = 0x801EF5F4, type = "func", source = "Death effect routine: draw spark. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DeathSparkAlloc = { addr = 0x801EF914, type = "func", source = "Death effect routine: spark alloc. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DeathSparkClear = { addr = 0x801EF970, type = "func", source = "Zeroes the flags, mode, step and both state bytes of the orbiting spark in magic106 (Death)." }
-g_BMagicDeathSparkStepHandlers = { addr = 0x801EF9C4, type = "Callback", source = "Step handlers for Death orbiting sparks." }
+g_BMagicDeathSparkStepHandlers = { addr = 0x801EF9C4, type = "Callback", size = 0x10, source = "Step handlers for Death orbiting sparks." }
 g_BMagicDeathWedgeInner = { addr = 0x801EF9D4, type = "s16", size = 0x8, source = "Inner radii for the four Death sparkle wedges." }
 g_BMagicDeathWedgeOuter = { addr = 0x801EF9DC, type = "s16", size = 0x8, source = "Outer radii for the four Death sparkle wedges." }
 g_BMagicDeathWedgeStartAngles = { addr = 0x801EF9E4, type = "s16", size = 0x8, source = "Start angles for the four Death sparkle wedges." }

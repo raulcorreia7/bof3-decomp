@@ -6,7 +6,7 @@ Battle_AllocEffect = { addr = 0x801E590C, type = "func", alias = true, source = 
 Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer, state and flag byte of the shared BattleEffect work record; every effect countdown calls it first. battle/03 owns the body." }
 g_BattleEffectBattler = { addr = 0x801EB4E0, type = "PartyMember*", size = 0x4, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
 g_BattleEffects = { addr = 0x801EC330, type = "BattleEffect", alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
-g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
+g_BMagicModule = { addr = 0x801EEC00, size = 0x4, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
 BMagic_LeechPowerTask = { addr = 0x801EEC04, type = "func", source = "LeechPower effect routine: task. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_LeechPowerStart = { addr = 0x801EECFC, type = "func", source = "Mode 0 start of magic078 (Leech Power): spawns the shell effects around the active actor and the target." }
 Effect_PlayOnIdleTick = { addr = 0x801EEE84, type = "func", source = "When the effect ticker (byte 0x0B) is 0xFF marks the battlers of the target selector damaged, raises BATTLE_STATE_EFFECT_PLAYING and resets the effect in magic078 (Leech Power)." }
@@ -30,6 +30,6 @@ BMagic_LeechPowerOrbEnd = { addr = 0x801F02B4, type = "func", source = "LeechPow
 BMagic_LeechPowerOrbDrawRings = { addr = 0x801F02FC, type = "func", source = "LeechPower effect routine: orb draw rings. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_SetActorMatrix = { addr = 0x801F07C8, type = "func", source = "Sets the actor's GTE matrix from its coordinates and half its vertical span, times the camera in magic078 (Leech Power)." }
 g_BMagicEffectModeHandlers = { addr = 0x801F0878, type = "Callback", size = 0x24, source = "Handlers of magic078 (Leech Power), run by header.mode (byte 0x01)." }
-g_BMagicLeechPowerRingAngles = { addr = 0x801F089C, type = "s32", source = "Azimuth angles around the Leech Power energy sphere." }
-g_BMagicLeechPowerBandAngles = { addr = 0x801F08B8, type = "s32", size = 0xC, source = "Elevation angles for the Leech Power energy sphere rings. Size: the gap to the next row, an upper bound." }
+g_BMagicLeechPowerRingAngles = { addr = 0x801F089C, type = "s32", size = 0x28, source = "Azimuth angles around the Leech Power energy sphere." }
+g_BMagicLeechPowerBandAngles = { addr = 0x801F08B8, type = "s32", size = 0xC, alias = true, source = "Elevation angles for the Leech Power energy sphere rings; interior alias at g_BMagicLeechPowerRingAngles + 7." }
 g_BMagicLeechPowerOrbStepHandlers = { addr = 0x801F08C4, type = "Callback", size = 0x18, source = "Step handlers for Leech Power energy orbs." }
