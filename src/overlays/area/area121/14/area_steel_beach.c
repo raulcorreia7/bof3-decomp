@@ -37,7 +37,7 @@ MATCH static u8 Area_TurnToFreeFacing(s32 x, s32 y, u8 dir) {
 
     if (dir != 0xFF) {
         tries                  = 0;
-        SELF(Actor)->direction = CALL_AS(s32 (*)(), Area_ActorFacingToward)();
+        SELF(Actor)->direction = Area_ActorFacingToward(x, y, dir);
         do {
             if (Actor_StepWalk() == 0 && Actor_FindInRange(x, y, 0) == -1) {
                 break;
