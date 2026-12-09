@@ -1,12 +1,12 @@
 ["emi/scenario/scena03/00"]
-g_SceneOverlayHeader = { addr = 0x801F6C00, source = "the overlay prologue every overlay starts with, as the menu and commu images" }
-jtbl_801F6C04 = { addr = 0x801F6C04, type = "Callback", source = "The switch table of func_801F9338: the jump targets of its jr dispatch." }
-jtbl_801F6C24 = { addr = 0x801F6C24, type = "Callback", source = "The switch table of func_801F9880: the jump targets of its jr dispatch." }
-jtbl_801F6CF4 = { addr = 0x801F6CF4, type = "Callback", source = "The switch table of func_801FA0A4: the jump targets of its jr dispatch." }
-jtbl_801F6D24 = { addr = 0x801F6D24, type = "Callback", source = "The switch table of func_801FA34C: the jump targets of its jr dispatch." }
-jtbl_801F6D6C = { addr = 0x801F6D6C, type = "Callback", source = "The switch table of func_801FABA8: the jump targets of its jr dispatch." }
-jtbl_801F6DE4 = { addr = 0x801F6DE4, type = "Callback", source = "The switch table of func_801FB268: the jump targets of its jr dispatch." }
-jtbl_801F6E1C = { addr = 0x801F6E1C, type = "Callback", source = "The switch table of func_801FB8A4: the jump targets of its jr dispatch." }
+g_SceneOverlayHeader = { addr = 0x801F6C00, type = "u32", size = 0x4, source = "the overlay prologue every overlay starts with, as the menu and commu images" }
+jtbl_801F6C04 = { addr = 0x801F6C04, type = "Callback", size = 0x20, source = "The switch table of func_801F9338: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801F6C24 = { addr = 0x801F6C24, type = "Callback", size = 0xD0, source = "The switch table of func_801F9880: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801F6CF4 = { addr = 0x801F6CF4, type = "Callback", size = 0x30, source = "The switch table of func_801FA0A4: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801F6D24 = { addr = 0x801F6D24, type = "Callback", size = 0x48, source = "The switch table of func_801FA34C: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801F6D6C = { addr = 0x801F6D6C, type = "Callback", size = 0x78, source = "The switch table of func_801FABA8: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801F6DE4 = { addr = 0x801F6DE4, type = "Callback", size = 0x38, source = "The switch table of func_801FB268: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801F6E1C = { addr = 0x801F6E1C, type = "Callback", size = 0x54, source = "The switch table of func_801FB8A4: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
 Scene_DispatchEntity = { addr = 0x801F6E70, type = "func", source = "dispatches a scene entity by its callback index" }
 func_801F6E78 = { addr = 0x801F6E78, alias = true, source = "Scene_DispatchEntity+0x8, after its g_Self load; the start the split used before the function was moved back to that load" }
 Scene_SpawnAfterimages = { addr = 0x801F6EB4, type = "func", source = "spawns red and blue semi-transparent afterimage clones around the actor" }
@@ -89,24 +89,24 @@ Scene_PromptBoumoreBurst = { addr = 0x801FCE18, type = "func", source = "display
 Party_ResetToRyuYoung = { addr = 0x801FCE6C, type = "func", source = "Loads the young Ryu, Nina and Garr archives, clears the field and battle orders and joins young Ryu alone." }
 Party_JoinNinaYoung = { addr = 0x801FCEDC, type = "func", source = "Adds Nina Young to the party." }
 Scene_RemoveNina = { addr = 0x801FCEFC, type = "func", source = "Removes character 1 (CHAR_ID_NINA_YOUNG) from the party through Party_MemberRemove, which clears the id from the walking and battle orders and shrinks g_Game.party_size, then restages every party palette through Party_LoadPalettes." }
-g_SceneEntityDispatch = { addr = 0x801FCF24, source = "scenario entity dispatch table" }
-g_SceneAfterimageSetup = { addr = 0x801FCF30, source = "actor template bytes for spawning Wyndia afterimage clones" }
-g_SceneGlyphBlitX = { addr = 0x801FCF40, source = "VRAM X coordinates for the four-step glyph blit" }
-g_SceneGlyphBlitY = { addr = 0x801FCF42, source = "VRAM Y coordinates for the four-step glyph blit" }
-g_SceneActorModeHandlers = { addr = 0x801FCF50, source = "table Scene_UpdateActorMode dispatches by its mode, step or sub-step index" }
-g_SceneFadePairSetup = { addr = 0x801FCF5C, source = "actor template bytes for the paired palette fade effect" }
-g_SceneBurstArmHandlers = { addr = 0x801FCF70, source = "mode handler table for one starburst arm quad" }
-g_SceneBurstHandlers = { addr = 0x801FCF88, source = "mode handler table for the five-arm starburst spawner" }
-g_SceneEmitterHandlers = { addr = 0x801FCF94, source = "mode handler table for the teleporter ray emitter" }
-g_SceneRayHandlers = { addr = 0x801FCFA0, source = "mode handler table for one converging teleporter ray" }
-g_SceneDiscHandlers = { addr = 0x801FCFAC, source = "mode handler table for the pulsing shaded teleporter disc" }
-g_Scenario03Handlers = { addr = 0x801FCFC0, source = "The ScenarioHandlers record of scenario 03: g_ScenarioHandlers[3] points at it." }
-g_SceneFrameHandlers = { addr = 0x801FCFD4, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
-g_SceneStateHandlers = { addr = 0x801FCFE0, source = "table of Scene_ModeRun" }
-g_SceneSlowTremorSteps = { addr = 0x801FD004, source = "four-step vertical tremor offsets during teleporter warm-up" }
-g_SceneFastTremorSteps = { addr = 0x801FD008, source = "two-step vertical tremor offsets during teleporter launch" }
-g_SceneActorDispatch = { addr = 0x801FD00C, source = "scenario actor dispatch table" }
-g_SceneWyndiaCellTriggers = { addr = 0x801FD030, source = "cell coordinate trigger entry for the Wyndia chapter" }
-g_SceneWyndiaCellHandlers = { addr = 0x801FD038, source = "callback table for Wyndia chapter cell triggers" }
-g_Scenario03RunHandlers = { addr = 0x801FD03C, source = "The 2-entry run callback table of scenario 03: D_801CD4C0[3] points at it." }
-g_Scenario03DispatchHandlers = { addr = 0x801FD044, source = "The 1-entry dispatch callback table of scenario 03: D_801CD510[3] points at it." }
+g_SceneEntityDispatch = { addr = 0x801FCF24, type = "Callback", size = 0xC, source = "scenario entity dispatch table" }
+g_SceneAfterimageSetup = { addr = 0x801FCF30, type = "u8", size = 0x10, source = "actor template bytes for spawning Wyndia afterimage clones" }
+g_SceneGlyphBlitX = { addr = 0x801FCF40, type = "s16", size = 0x2, source = "VRAM X coordinates for the four-step glyph blit" }
+g_SceneGlyphBlitY = { addr = 0x801FCF42, type = "s16", size = 0x2, source = "VRAM Y coordinates for the four-step glyph blit" }
+g_SceneActorModeHandlers = { addr = 0x801FCF50, type = "Callback", size = 0xC, source = "table Scene_UpdateActorMode dispatches by its mode, step or sub-step index" }
+g_SceneFadePairSetup = { addr = 0x801FCF5C, type = "u8", size = 0x14, source = "actor template bytes for the paired palette fade effect" }
+g_SceneBurstArmHandlers = { addr = 0x801FCF70, type = "Callback", size = 0x18, source = "mode handler table for one starburst arm quad" }
+g_SceneBurstHandlers = { addr = 0x801FCF88, type = "Callback", size = 0xC, source = "mode handler table for the five-arm starburst spawner" }
+g_SceneEmitterHandlers = { addr = 0x801FCF94, type = "Callback", size = 0xC, source = "mode handler table for the teleporter ray emitter" }
+g_SceneRayHandlers = { addr = 0x801FCFA0, type = "Callback", size = 0xC, source = "mode handler table for one converging teleporter ray" }
+g_SceneDiscHandlers = { addr = 0x801FCFAC, type = "Callback", size = 0x14, source = "mode handler table for the pulsing shaded teleporter disc" }
+g_Scenario03Handlers = { addr = 0x801FCFC0, type = "ScenarioHandlers", size = 0x14, source = "The ScenarioHandlers record of scenario 03: g_ScenarioHandlers[3] points at it." }
+g_SceneFrameHandlers = { addr = 0x801FCFD4, type = "Callback", size = 0xC, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
+g_SceneStateHandlers = { addr = 0x801FCFE0, type = "Callback", size = 0x24, source = "table of Scene_ModeRun" }
+g_SceneSlowTremorSteps = { addr = 0x801FD004, type = "s8", size = 0x4, source = "four-step vertical tremor offsets during teleporter warm-up" }
+g_SceneFastTremorSteps = { addr = 0x801FD008, type = "s8", size = 0x2, source = "two-step vertical tremor offsets during teleporter launch" }
+g_SceneActorDispatch = { addr = 0x801FD00C, type = "SceneActorCallback", size = 0x24, source = "scenario actor dispatch table" }
+g_SceneWyndiaCellTriggers = { addr = 0x801FD030, type = "u8", size = 0x8, source = "cell coordinate trigger entry for the Wyndia chapter" }
+g_SceneWyndiaCellHandlers = { addr = 0x801FD038, type = "Callback", size = 0x4, source = "callback table for Wyndia chapter cell triggers" }
+g_Scenario03RunHandlers = { addr = 0x801FD03C, type = "Callback", size = 0x8, source = "The 2-entry run callback table of scenario 03: D_801CD4C0[3] points at it." }
+g_Scenario03DispatchHandlers = { addr = 0x801FD044, type = "Callback", size = 0x4, source = "The 1-entry dispatch callback table of scenario 03: D_801CD510[3] points at it." }

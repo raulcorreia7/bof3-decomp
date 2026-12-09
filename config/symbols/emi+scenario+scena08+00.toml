@@ -1,13 +1,13 @@
 ["emi/scenario/scena08/00"]
-g_SceneOverlayHeader = { addr = 0x801F6C00, source = "the overlay prologue every overlay starts with, as the menu and commu images" }
-jtbl_801F6C04 = { addr = 0x801F6C04, type = "Callback", source = "The switch table of func_801FABA0: the jump targets of its jr dispatch." }
-jtbl_801F6C3C = { addr = 0x801F6C3C, type = "Callback", source = "The switch table of func_801FB270: the jump targets of its jr dispatch." }
-jtbl_801F6C8C = { addr = 0x801F6C8C, type = "Callback", source = "The switch table of func_801FB8A0: the jump targets of its jr dispatch." }
-jtbl_801F6CBC = { addr = 0x801F6CBC, type = "Callback", source = "The switch table of func_801FBCA4: the jump targets of its jr dispatch." }
-jtbl_801F6CE4 = { addr = 0x801F6CE4, type = "Callback", source = "The switch table of func_801FC21C: the jump targets of its jr dispatch." }
-jtbl_801F6D24 = { addr = 0x801F6D24, type = "Callback", source = "The switch table of func_801FC45C: the jump targets of its jr dispatch." }
-jtbl_801F6D94 = { addr = 0x801F6D94, type = "Callback", source = "The switch table of func_801FD1A4: the jump targets of its jr dispatch." }
-jtbl_801F6DB4 = { addr = 0x801F6DB4, type = "Callback", source = "The switch table of func_801FD704: the jump targets of its jr dispatch." }
+g_SceneOverlayHeader = { addr = 0x801F6C00, type = "u32", size = 0x4, source = "the overlay prologue every overlay starts with, as the menu and commu images" }
+jtbl_801F6C04 = { addr = 0x801F6C04, type = "Callback", size = 0x38, source = "The switch table of func_801FABA0: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801F6C3C = { addr = 0x801F6C3C, type = "Callback", size = 0x50, source = "The switch table of func_801FB270: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801F6C8C = { addr = 0x801F6C8C, type = "Callback", size = 0x30, source = "The switch table of func_801FB8A0: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801F6CBC = { addr = 0x801F6CBC, type = "Callback", size = 0x28, source = "The switch table of func_801FBCA4: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801F6CE4 = { addr = 0x801F6CE4, type = "Callback", size = 0x40, source = "The switch table of func_801FC21C: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801F6D24 = { addr = 0x801F6D24, type = "Callback", size = 0x70, source = "The switch table of func_801FC45C: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801F6D94 = { addr = 0x801F6D94, type = "Callback", size = 0x20, source = "The switch table of func_801FD1A4: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801F6DB4 = { addr = 0x801F6DB4, type = "Callback", size = 0x194, source = "The switch table of func_801FD704: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
 Scene_DispatchEntity = { addr = 0x801F6F48, type = "func", source = "dispatches a scene entity by its callback index" }
 func_801F6F50 = { addr = 0x801F6F50, alias = true, source = "Scene_DispatchEntity+0x8, after its g_Self load; the start the split used before the function was moved back to that load" }
 Scene_BillboardEmitterInit = { addr = 0x801F6F8C, type = "func", source = "clears the billboards and starts the emitter" }
@@ -118,25 +118,25 @@ Scene_SetPartyRyuAdultGarrNinaAdult = { addr = 0x801FE7AC, type = "func", source
 Party_JoinRyuNinaReiAdult = { addr = 0x801FE800, type = "func", source = "Empties the party and joins adult Ryu, adult Nina and Rei." }
 Party_LoadRyuNinaRei = { addr = 0x801FE840, type = "func", source = "Loads the adult Ryu, Nina and Rei archives and joins them." }
 Party_RemoveGarr = { addr = 0x801FE874, type = "func", source = "Removes Garr from the party." }
-g_SceneEntityDispatch = { addr = 0x801FE894, source = "scenario entity dispatch table" }
-g_SceneActorModeHandlers = { addr = 0x801FE8A0, source = "table Scene_UpdateActorMode dispatches by its mode, step or sub-step index" }
-g_SceneBillboardModes = { addr = 0x801FE8D0, source = "mode dispatch table for the red billboard emitter actor" }
-g_SceneActorStepHandlers = { addr = 0x801FE8D8, source = "table of Scene_RunActorStep" }
-g_SceneSweepTrailSteps = { addr = 0x801FE8E4, source = "step dispatch table for the Dauna Mine two-sweep ribbon trail actor" }
-g_SceneAdultSparkSteps = { addr = 0x801FE8FC, source = "phase update callbacks for Dauna Mine falling sparks" }
-g_SceneVignetteModes = { addr = 0x801FE908, source = "mode dispatch table for the Dauna Mine ellipse vignette actor" }
-g_SceneShadowLeapModes = { addr = 0x801FE910, source = "mode dispatch table for Weretiger and Rei shadow leap silhouettes" }
-g_SceneSlashLineModes = { addr = 0x801FE938, source = "mode dispatch table for the Mikba Checkpoint sword-slash streak actor" }
-g_Scenario08Handlers = { addr = 0x801FE950, source = "The ScenarioHandlers record of scenario 08: g_ScenarioHandlers[8] points at it." }
-g_SceneFrameHandlers = { addr = 0x801FE964, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
-g_SceneStateHandlers = { addr = 0x801FE970, source = "table of Scene_ModeRun" }
-g_SceneReunionRecords = { addr = 0x801FE9A0, source = "two sixteen-byte party actor spawn records for the Cedar Woods reunion" }
-g_SceneActorDispatch = { addr = 0x801FE9C0, source = "scenario actor dispatch table" }
-g_Scenario08RunHandlers = { addr = 0x801FE9CC, source = "The 7-entry run callback table of scenario 08: D_801CD4C0[8] points at it." }
-g_Scenario08DispatchHandlers = { addr = 0x801FE9E8, source = "The 1-entry dispatch callback table of scenario 08: D_801CD510[8] points at it." }
-g_SceneRippleWaves = { addr = 0x801FE9EC, source = "sixty-five-entry wave ring buffer for the refractive ripple orb" }
+g_SceneEntityDispatch = { addr = 0x801FE894, type = "Callback", size = 0xC, source = "scenario entity dispatch table" }
+g_SceneActorModeHandlers = { addr = 0x801FE8A0, type = "Callback", size = 0x30, source = "table Scene_UpdateActorMode dispatches by its mode, step or sub-step index" }
+g_SceneBillboardModes = { addr = 0x801FE8D0, type = "Callback", size = 0x8, source = "mode dispatch table for the red billboard emitter actor" }
+g_SceneActorStepHandlers = { addr = 0x801FE8D8, type = "Callback", size = 0xC, source = "table of Scene_RunActorStep" }
+g_SceneSweepTrailSteps = { addr = 0x801FE8E4, type = "Callback", size = 0x18, source = "step dispatch table for the Dauna Mine two-sweep ribbon trail actor" }
+g_SceneAdultSparkSteps = { addr = 0x801FE8FC, size = 0xC, source = "phase update callbacks for Dauna Mine falling sparks" }
+g_SceneVignetteModes = { addr = 0x801FE908, type = "Callback", size = 0x8, source = "mode dispatch table for the Dauna Mine ellipse vignette actor" }
+g_SceneShadowLeapModes = { addr = 0x801FE910, type = "Callback", size = 0x28, source = "mode dispatch table for Weretiger and Rei shadow leap silhouettes" }
+g_SceneSlashLineModes = { addr = 0x801FE938, type = "Callback", size = 0x18, source = "mode dispatch table for the Mikba Checkpoint sword-slash streak actor" }
+g_Scenario08Handlers = { addr = 0x801FE950, type = "ScenarioHandlers", size = 0x14, source = "The ScenarioHandlers record of scenario 08: g_ScenarioHandlers[8] points at it." }
+g_SceneFrameHandlers = { addr = 0x801FE964, type = "Callback", size = 0xC, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
+g_SceneStateHandlers = { addr = 0x801FE970, type = "Callback", size = 0x30, source = "table of Scene_ModeRun" }
+g_SceneReunionRecords = { addr = 0x801FE9A0, type = "u8", size = 0x20, source = "two sixteen-byte party actor spawn records for the Cedar Woods reunion" }
+g_SceneActorDispatch = { addr = 0x801FE9C0, type = "SceneActorCallback", size = 0xC, source = "scenario actor dispatch table" }
+g_Scenario08RunHandlers = { addr = 0x801FE9CC, type = "Callback", size = 0x1C, source = "The 7-entry run callback table of scenario 08: D_801CD4C0[8] points at it." }
+g_Scenario08DispatchHandlers = { addr = 0x801FE9E8, type = "Callback", size = 0x4, source = "The 1-entry dispatch callback table of scenario 08: D_801CD510[8] points at it." }
+g_SceneRippleWaves = { addr = 0x801FE9EC, type = "u16", size = 0x80, source = "sixty-five-entry wave ring buffer for the refractive ripple orb" }
 g_SceneActiveCamSlot = { addr = 0x801FEA6C, type = "u8", size = 0x1, source = "spawned actor slot index tracked by camera pan steps" }
-g_SceneSavedFacing = { addr = 0x801FEA70, source = "saved player facing or actor slot index during the Cedar Woods house scene" }
-g_SceneSavedPosX = { addr = 0x801FEA74, source = "saved player X position or first companion actor slot during the Cedar Woods house scene" }
-g_SceneSavedPosY = { addr = 0x801FEA78, source = "saved player Y position or second companion actor slot during the Cedar Woods house scene" }
-g_SceneReunionOrder = { addr = 0x801FEA7C, source = "saved two-slot party battle order restored after the Cedar Woods reunion" }
+g_SceneSavedFacing = { addr = 0x801FEA70, type = "u8", size = 0x1, source = "saved player facing or actor slot index during the Cedar Woods house scene" }
+g_SceneSavedPosX = { addr = 0x801FEA74, type = "s32", size = 0x4, source = "saved player X position or first companion actor slot during the Cedar Woods house scene" }
+g_SceneSavedPosY = { addr = 0x801FEA78, type = "s32", size = 0x4, source = "saved player Y position or second companion actor slot during the Cedar Woods house scene" }
+g_SceneReunionOrder = { addr = 0x801FEA7C, type = "u8", size = 0x2, source = "saved two-slot party battle order restored after the Cedar Woods reunion" }

@@ -1,9 +1,9 @@
 ["emi/world00/area010/13"]
-g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
+g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_AnswerSelectValue = { addr = 0x801F2C04, type = "func", source = "Area_WorldMapSelectAnswerValue of the menu choice" }
 Area_AnswerSelectValue_801F2C44 = { addr = 0x801F2C44, type = "func", source = "Area_WorldMapSelectAnswerValue of the menu choice" }
 Area_AnswerPickMessage = { addr = 0x801F2C84, type = "func", source = "message request indexed by the menu choice" }
 Area_AnswerPickReply = { addr = 0x801F2CB0, type = "func", source = "Requests the reply message indexed by the player's answer choice." }
 Area_SpawnSparkColumn = { addr = 0x801F2CDC, type = "func", source = "Spawns the spark column effect at the current actor's position." }
-g_AreaAnswerMessages = { addr = 0x801F362C, source = "message id chosen by the answer in Area_AnswerPickMessage" }
-g_AreaAnswerReplies = { addr = 0x801F3634, source = "Reply message ids indexed by the answer choice in Area_AnswerPickReply." }
+g_AreaAnswerMessages = { addr = 0x801F362C, type = "u16", size = 0x8, source = "message id chosen by the answer in Area_AnswerPickMessage" }
+g_AreaAnswerReplies = { addr = 0x801F3634, type = "u16", size = 0x8, source = "Reply message ids indexed by the answer choice in Area_AnswerPickReply." }

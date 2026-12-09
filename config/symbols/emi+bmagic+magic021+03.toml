@@ -1,16 +1,16 @@
 ["emi/bmagic/magic021/03"]
-g_ScratchPadHalves = { addr = 0x1F800000, type = "s16", alias = true, field = "g_ScratchPad.cells.bytes" }
+g_ScratchPadHalves = { addr = 0x1F800000, type = "s16", size = 0x2, alias = true, field = "g_ScratchPad.cells.bytes" }
 Battle_MarkDamaged = { addr = 0x800A9820, type = "func", source = "Marks the selected battlers as damaged." }
 Battle_SelectActiveBattlerScript = { addr = 0x800AEF98, type = "func", alias = true, source = "Selects the active battler's actor script for a step and payload; a party member's facing offsets the step." }
 Battle_ProjectRange = { addr = 0x800AF764, type = "func", source = "Projects the battle range to the screen." }
 Battle_AllocEffect = { addr = 0x801E590C, alias = true, source = "Claims a free battle effect slot." }
 Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer, state and flag byte of the shared BattleEffect work record; every effect countdown calls it first. battle/03 owns the body." }
-g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
-g_BattleEnemyBattlers = { addr = 0x801EB630, alias = true, source = "The enemy battlers of the battle, indexed by slot minus BATTLE_PARTY_CHARACTERS_COUNT; Battle_DrawEnemyNamePanel draws the name of each one whose unk_7F is 1." }
-g_BattleEffects = { addr = 0x801EC330, alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
+g_BattleEffectBattler = { addr = 0x801EB4E0, type = "PartyMember*", size = 0x4, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
+g_BattleEnemyBattlers = { addr = 0x801EB630, type = "EnemyBattler", alias = true, source = "The enemy battlers of the battle, indexed by slot minus BATTLE_PARTY_CHARACTERS_COUNT; Battle_DrawEnemyNamePanel draws the name of each one whose unk_7F is 1." }
+g_BattleEffects = { addr = 0x801EC330, type = "BattleEffect", alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
-g_BMagicBonebreakStepHandlers = { addr = 0x801EEC04, type = "Magic021Steps", source = "table of BMagic_BonebreakTask: the routine its step byte selects" }
-g_BMagicBonebreakHitStepHandlers = { addr = 0x801EEC10, type = "BMagicEffectStepHandlers", source = "Six step handlers of magic021, run by header.step (byte 0x02) from func_801EF020." }
+g_BMagicBonebreakStepHandlers = { addr = 0x801EEC04, type = "Magic021Steps", size = 0xC, source = "table of BMagic_BonebreakTask: the routine its step byte selects" }
+g_BMagicBonebreakHitStepHandlers = { addr = 0x801EEC10, type = "BMagicEffectStepHandlers", size = 0x18, source = "Six step handlers of magic021, run by header.step (byte 0x02) from func_801EF020." }
 BMagic_BonebreakTask = { addr = 0x801EEC28, type = "func", source = "Bonebreak effect routine: task. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_BonebreakStart = { addr = 0x801EED30, type = "func", source = "Mode 0 start of magic021 (Bonebreak): clears the effects and selects the active battler's script." }
 Effect_ReleaseActiveBattlerOnTickerZero = { addr = 0x801EEF38, type = "func", source = "When the effect ticker (byte 0x0B) is zero advances the active battler's script (Battle_SelectActiveBattlerScript), clears its busy flag and advances header.mode (byte 0x01) in magic021 (Bonebreak)." }
@@ -33,5 +33,5 @@ BMagic_BonebreakMoteDrawFan = { addr = 0x801EF7FC, type = "func", source = "Bone
 BMagic_BonebreakMoteDrawRing = { addr = 0x801EFA48, type = "func", source = "Bonebreak effect routine: mote draw ring. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_AllocEffect = { addr = 0x801EFD4C, type = "func", source = "Claims the first free slot of the effect table (bit 0 of header.flags) and returns its index, or 0xFF when all 64 slots are in use in magic021 (Bonebreak)." }
 Actor_Clear = { addr = 0x801EFDB0, type = "func", source = "Clears the effect work record: header flags, mode (byte 0x01), step (byte 0x02) and bytes 0x03 and 0x04." }
-g_BMagicEffectModeHandlers = { addr = 0x801EFE00, source = "Handlers of magic021 (Bonebreak), run by header.mode (byte 0x01)." }
-g_BMagicBonebreakMoteHandlers = { addr = 0x801EFE08, source = "table BMagic_BonebreakMoteUpdate dispatches by its mode, step or sub-step index" }
+g_BMagicEffectModeHandlers = { addr = 0x801EFE00, type = "Callback", size = 0x8, source = "Handlers of magic021 (Bonebreak), run by header.mode (byte 0x01)." }
+g_BMagicBonebreakMoteHandlers = { addr = 0x801EFE08, type = "Callback", size = 0xC, source = "table BMagic_BonebreakMoteUpdate dispatches by its mode, step or sub-step index" }

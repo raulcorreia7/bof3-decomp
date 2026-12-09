@@ -10,17 +10,17 @@ Battle_CopyCellPalette = { addr = 0x800AFB48, type = "func", source = "Copies th
 Battle_PlayActiveBattlerSE = { addr = 0x800AFC98, type = "func", alias = true, source = "Plays the active battler's SEs: a party member's two effect SEs, or the enemy SE and selection voice." }
 Battle_AllocEffect = { addr = 0x801E590C, alias = true }
 Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer, state and flag byte of the shared BattleEffect work record; every effect countdown calls it first. battle/03 owns the body." }
-g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
-g_BattleEnemyBattlers = { addr = 0x801EB630, alias = true }
-g_BattleEffects = { addr = 0x801EC330, alias = true }
+g_BattleEffectBattler = { addr = 0x801EB4E0, type = "PartyMember*", size = 0x4, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
+g_BattleEnemyBattlers = { addr = 0x801EB630, type = "EnemyBattler", alias = true }
+g_BattleEffects = { addr = 0x801EC330, type = "BattleEffect", alias = true }
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
-g_BMagicChargeTaskModeHandlers = { addr = 0x801EEC04, source = "The task modes of Charge (g_BattleSelections row 4): init, end, start playing, play once." }
-g_BMagicAirRaidModeHandlers = { addr = 0x801EEC14, source = "table of BMagic_AirRaidUpdate: the routine its step byte selects" }
-g_BMagicFlyingKickTaskModeHandlers = { addr = 0x801EEC24, source = "The task modes of Flying Kick (g_BattleSelections row 55): init, end, start playing, play once." }
-g_BMagicChargeLeadStepHandlers = { addr = 0x801EEC34, type = "Magic015SecondStepHandlers", source = "The steps of the lead image of Charge, run by header.step (byte 0x02) from BMagic_ChargeLeadUpdate; the eight Callback slots are copied to a local table first." }
-g_BMagicChargeTrailStepHandlers = { addr = 0x801EEC54, source = "The steps of a trailing image of Charge, run by header.step from BMagic_ChargeTrailUpdate." }
-g_BMagicChargeImageStepHandlers = { addr = 0x801EEC68, type = "Callback", source = "Step handlers for the Charge battler afterimage." }
-g_BMagicFlyingKickImageStepHandlers = { addr = 0x801EEC84, source = "The steps of the kicker image of Flying Kick, run by header.step from BMagic_FlyingKickImageUpdate." }
+g_BMagicChargeTaskModeHandlers = { addr = 0x801EEC04, type = "BMagicFlyingKickModeHandlers", size = 0x10, source = "The task modes of Charge (g_BattleSelections row 4): init, end, start playing, play once." }
+g_BMagicAirRaidModeHandlers = { addr = 0x801EEC14, type = "BMagicFlyingKickModeHandlers", size = 0x10, source = "table of BMagic_AirRaidUpdate: the routine its step byte selects" }
+g_BMagicFlyingKickTaskModeHandlers = { addr = 0x801EEC24, type = "BMagicFlyingKickModeHandlers", size = 0x10, source = "The task modes of Flying Kick (g_BattleSelections row 55): init, end, start playing, play once." }
+g_BMagicChargeLeadStepHandlers = { addr = 0x801EEC34, type = "Magic015SecondStepHandlers", size = 0x20, source = "The steps of the lead image of Charge, run by header.step (byte 0x02) from BMagic_ChargeLeadUpdate; the eight Callback slots are copied to a local table first." }
+g_BMagicChargeTrailStepHandlers = { addr = 0x801EEC54, type = "BMagicChargeTrailStepHandlers", size = 0x14, source = "The steps of a trailing image of Charge, run by header.step from BMagic_ChargeTrailUpdate." }
+g_BMagicChargeImageStepHandlers = { addr = 0x801EEC68, type = "Callback", size = 0x1C, source = "Step handlers for the Charge battler afterimage." }
+g_BMagicFlyingKickImageStepHandlers = { addr = 0x801EEC84, type = "Callback", size = 0x1C, source = "The steps of the kicker image of Flying Kick, run by header.step from BMagic_FlyingKickImageUpdate." }
 BMagic_ChargeUpdate = { addr = 0x801EECA0, type = "func", source = "Runs the task mode of Charge, the callback of g_BattleSelections row 4." }
 BMagic_ChargeInit = { addr = 0x801EED0C, type = "func", source = "Starts the lead image and the four trailing images at the active battler and waits." }
 BMagic_ChargeEnd = { addr = 0x801EF150, type = "func", source = "Restores the palette and releases the active battler." }
@@ -69,4 +69,4 @@ Effect_End_801F1230 = { addr = 0x801F1230, type = "func", source = "Clears the i
 BMagic_PushGroundMatrix = { addr = 0x801F1250, type = "func", source = "Pushes the model matrix at the effect's position on the ground." }
 BMagic_PushTargetMatrix = { addr = 0x801F131C, type = "func", source = "Pushes the model matrix at the selected actor." }
 BMagic_DrawShadow = { addr = 0x801F13D4, type = "func", source = "Draws the shadow as a disc of eight subtractive triangles." }
-g_BMagicEffectModeHandlers = { addr = 0x801F1630, source = "Handlers of magic015 (Flying Kick, Charge), run by header.mode (byte 0x01)." }
+g_BMagicEffectModeHandlers = { addr = 0x801F1630, type = "Callback", size = 0x10, source = "Handlers of magic015 (Flying Kick, Charge), run by header.mode (byte 0x01)." }

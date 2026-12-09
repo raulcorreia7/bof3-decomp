@@ -1,5 +1,5 @@
 ["emi/world04/area170/13"]
-g_AreaModuleId = { addr = 0x801F2C00, source = "the EMI module id word every area image starts with, as the named area images" }
+g_AreaModuleId = { addr = 0x801F2C00, type = "u32", size = 0x4, source = "the EMI module id word every area image starts with, as the named area images" }
 jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0xF4, source = "The switch table of func_801F4B58: 61 jump targets of its jr dispatch." }
 Area_HeShellsDialUpdate = { addr = 0x801F2CF8, type = "func", source = "Dispatches the dial effect's mode routines; port routine at the same address as evidence" }
 Area_HeShellsDialStart = { addr = 0x801F2D3C, type = "func", source = "Sets the dial's cursor and map pointer; port routine as evidence" }

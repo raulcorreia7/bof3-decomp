@@ -3,10 +3,10 @@ Battle_MarkDamaged = { addr = 0x800A9820, alias = true, source = "Marks the sele
 Battle_ProjectRange = { addr = 0x800AF764, type = "func", source = "Projects the battle range to the screen." }
 Battle_AllocEffect = { addr = 0x801E590C, alias = true, source = "Claims a free battle effect slot." }
 Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer, state and flag byte of the shared BattleEffect work record; every effect countdown calls it first. battle/03 owns the body." }
-g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
-g_BattleEffects = { addr = 0x801EC330, alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
+g_BattleEffectBattler = { addr = 0x801EB4E0, type = "PartyMember*", size = 0x4, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
+g_BattleEffects = { addr = 0x801EC330, type = "BattleEffect", alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
-s_BMagicCounterFlareStepHandlers = { addr = 0x801EEC04, source = "The five steps of the flare: start, open, lengthen, grow, end." }
+s_BMagicCounterFlareStepHandlers = { addr = 0x801EEC04, type = "BMagicCounterFlareStepHandlers", size = 0x14, source = "The five steps of the flare: start, open, lengthen, grow, end." }
 BMagic_CounterUpdate = { addr = 0x801EEC18, type = "func", source = "Runs the task's mode: 0 the init, 1 the wait that ends the spell once the live-effect count is zero." }
 BMagic_CounterInit = { addr = 0x801EEC70, type = "func", source = "Takes the effect battler's facing and position, starts the flare effect on it, counts it as live and plays the sound." }
 Effect_MarkDamagedOnZeroTick = { addr = 0x801EED44, type = "func", source = "When the live-effect count (byte 0x0B) is zero marks the battlers of the target selector damaged, raises BATTLE_STATE_EFFECT_PLAYING and resets the effect in magic042 (Counter, Minds Eye)." }
@@ -21,7 +21,7 @@ BMagic_CounterFlareOffset = { addr = 0x801EF1B0, type = "func", source = "Projec
 BMagic_CounterDrawRays = { addr = 0x801EF380, type = "func", source = "Draws a bright ray of the full radius at each of two opposite angles, start and start + 16 of 32 round the circle, with a dimmer pair two thirds as long one pixel above and below each." }
 BMagic_CounterDrawSpokes = { addr = 0x801EF71C, type = "func", source = "Draws four yellow rays from the effect point at quarter turns, the first at angle start of 128 round the circle." }
 BMagic_CounterDrawGlow = { addr = 0x801EF920, type = "func", source = "Draws a sixteen-part additive fan of grey 0x60 round the effect point, its radius half the timer plus a random 0 to 3." }
-g_BMagicEffectModeHandlers = { addr = 0x801EFB70, source = "Handlers of magic042 (Counter, Minds Eye), run by header.mode (byte 0x01)." }
-g_BMagicCounterCharacterOffsets = { addr = 0x801EFB74, source = "The screen offset of the flare by character, for the two facing pairs; the offset step indexes it by character id." }
-g_BMagicCounterFormOffsets = { addr = 0x801EFBCC, source = "The screen offset of the flare by dragon-form type, for the two facing pairs." }
-g_BMagicCounterFormTypes = { addr = 0x801EFC24, source = "The offset row of each dragon form (0 to 10), indexed by g_Battle.dragon_form." }
+g_BMagicEffectModeHandlers = { addr = 0x801EFB70, type = "Callback", size = 0x4, source = "Handlers of magic042 (Counter, Minds Eye), run by header.mode (byte 0x01)." }
+g_BMagicCounterCharacterOffsets = { addr = 0x801EFB74, type = "Pos2", size = 0x58, source = "The screen offset of the flare by character, for the two facing pairs; the offset step indexes it by character id." }
+g_BMagicCounterFormOffsets = { addr = 0x801EFBCC, type = "Pos2", size = 0x58, source = "The screen offset of the flare by dragon-form type, for the two facing pairs." }
+g_BMagicCounterFormTypes = { addr = 0x801EFC24, type = "u8", size = 0x18, source = "The offset row of each dragon form (0 to 10), indexed by g_Battle.dragon_form." }

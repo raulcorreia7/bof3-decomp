@@ -1,5 +1,5 @@
 ["emi/world02/area092/13"]
-g_AreaModuleId = { addr = 0x801F2C00, source = "the EMI module id word every area image starts with, as the named area images" }
+g_AreaModuleId = { addr = 0x801F2C00, type = "u32", size = 0x4, source = "the EMI module id word every area image starts with, as the named area images" }
 jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x18, source = "The switch table of func_801F2C1C: 6 jump targets of its jr dispatch." }
 Area_AnswerSetScenarioStep = { addr = 0x801F2C1C, type = "func", source = "answer handler 0 by the choice step" }
 Area_AnswerRunStep0 = { addr = 0x801F2CD8, type = "func", source = "answer handler 1 that sets script flags on answer 0" }

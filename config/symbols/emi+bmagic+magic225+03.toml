@@ -3,16 +3,16 @@ D_1F800000_WORD = { addr = 0x1F800000, type = "s32", alias = true, field = "g_Sc
 Battle_MarkDamaged = { addr = 0x800A9820, alias = true, source = "Marks the selected battlers as damaged." }
 Battle_TryStatChange = { addr = 0x800AED5C, type = "func", source = "Changes the battler's stat multiplier stat_index (0 power, 1 defense, 2 agility, 3 intelligence) by the action's ability power: it makes the battler the current target, copies its stats to g_BattleCalcStats and calls Battle_AddAbilityStat, which skips the change when Battle_PickAbility's roll fails; restores the target and returns true when the change lands. battle/15 owns the body." }
 Battle_CenterCamera = { addr = 0x800AFD9C, type = "func", source = "Centres the battle camera on the living battlers." }
-g_BattleStatChangeStats = { addr = 0x800B6BF0, source = "Defined in battle/battle/15; read from here: the stat each mode of the stat change effect changes." }
+g_BattleStatChangeStats = { addr = 0x800B6BF0, type = "u8", size = 0x4, source = "Defined in battle/battle/15; read from here: the stat each mode of the stat change effect changes." }
 Battle_SlotIsBlocked = { addr = 0x801DB524, alias = true, source = "Tells whether a battler slot can not be selected." }
 Effect_RotatePosition = { addr = 0x801DD350, type = "func", source = "Integrates the effect velocity pairs the effect steps read; battle/03 owns the body." }
 Battle_AllocEffect = { addr = 0x801E590C, alias = true }
 Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer, state and flag byte of the shared BattleEffect work record; every effect countdown calls it first. battle/03 owns the body." }
-g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
+g_BattleEffectBattler = { addr = 0x801EB4E0, type = "PartyMember*", size = 0x4, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
 g_BattleEnemyBattlers = { addr = 0x801EB630, type = "EnemyBattler", size = 0x8C0, source = "Battle enemy battlers, one per enemy slot." }
-g_BattleEffects = { addr = 0x801EC330, alias = true }
+g_BattleEffects = { addr = 0x801EC330, type = "BattleEffect", alias = true }
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
-g_BMagicTemptationModeHandlers = { addr = 0x801EEC04, source = "The four handlers of the task by header.mode: init, spawn the actors, spawn the target effects, mark the targets damaged." }
+g_BMagicTemptationModeHandlers = { addr = 0x801EEC04, type = "BMagicTemptationModeHandlers", size = 0x10, source = "The four handlers of the task by header.mode: init, spawn the actors, spawn the target effects, mark the targets damaged." }
 BMagic_TemptationUpdate = { addr = 0x801EEC14, type = "func", source = "Runs the task's handler that header.mode selects, then every effect slot in use through BMagic_TemptationSlotUpdate." }
 BMagic_TemptationInit = { addr = 0x801EED28, type = "func", source = "Clears the 32 effect slots, centres the camera, loads the counter with 24, starts the flash effect and counts it as live, copies palette rows 2 and 26 of the arena to the work copy, flags the palette and plays the sound." }
 BMagic_TemptationSpawnActors = { addr = 0x801EEE8C, type = "func", source = "Counts the counter (byte 0x09) down; at zero plays the sound for each of 16 actors started in the effect slots, each with its index in byte 0x0B and a delay of 8 plus 4 per index, counts each as live and advances header.mode." }
@@ -34,8 +34,8 @@ BMagic_TemptationActorFly = { addr = 0x801F0140, type = "func", source = "Steps 
 BMagic_TemptationActorEnd = { addr = 0x801F021C, type = "func", source = "Steps the actor's script, grows it by 0x800 per frame and moves it along its heading at speed 4; when the counter has run out lowers the effect battler's live-effect count and clears the effect." }
 BMagic_AllocEffect = { addr = 0x801F02D4, type = "func", source = "Claims the first free slot of the effect table (bit 0 of header.flags) and returns its index, or 0xFF when all 32 slots are in use in magic225 (Temptation)." }
 Actor_Clear = { addr = 0x801F0338, type = "func", source = "Clears the effect work record: header flags, mode (byte 0x01), step (byte 0x02) and bytes 0x03 and 0x04." }
-g_BMagicEffectModeHandlers = { addr = 0x801F0388, source = "Handlers of magic225 (Temptation), run by header.mode (byte 0x01)." }
-g_BMagicTemptationGlowColors = { addr = 0x801F038C, source = "The red, green and blue weights of each of the four corner glows." }
-g_BMagicTemptationFlashStepHandlers = { addr = 0x801F0398, source = "The five steps of the flash: start, rise, count up, wait, end." }
-g_BMagicTemptationActorStepHandlers = { addr = 0x801F03AC, source = "Entry 0 is the actor slot's mode 0 handler; entries 1 to 3 are its steps: place, fly, end." }
-g_BMagicTemptationActors = { addr = 0x801F03BC, source = "The 32 effect slots of the actors, scanned by BMagic_AllocEffect and run by BMagic_TemptationUpdate." }
+g_BMagicEffectModeHandlers = { addr = 0x801F0388, type = "Callback", size = 0x4, source = "Handlers of magic225 (Temptation), run by header.mode (byte 0x01)." }
+g_BMagicTemptationGlowColors = { addr = 0x801F038C, type = "RGBU8", size = 0xC, source = "The red, green and blue weights of each of the four corner glows." }
+g_BMagicTemptationFlashStepHandlers = { addr = 0x801F0398, type = "Callback", size = 0x14, source = "The five steps of the flash: start, rise, count up, wait, end." }
+g_BMagicTemptationActorStepHandlers = { addr = 0x801F03AC, type = "Callback", size = 0x10, source = "Entry 0 is the actor slot's mode 0 handler; entries 1 to 3 are its steps: place, fly, end." }
+g_BMagicTemptationActors = { addr = 0x801F03BC, type = "BattleEffect", size = 0xF00, source = "The 32 effect slots of the actors, scanned by BMagic_AllocEffect and run by BMagic_TemptationUpdate." }

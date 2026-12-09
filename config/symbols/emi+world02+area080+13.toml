@@ -1,5 +1,5 @@
 ["emi/world02/area080/13"]
-g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
+g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_RunMode = { addr = 0x801F2C04, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_ContestRingStart = { addr = 0x801F2C48, type = "func", source = "copies the point and allocates the ring" }
 Area_ContestRingFadeIn = { addr = 0x801F2D34, type = "func", source = "raises the ring shade by 3 and draws it" }
@@ -22,4 +22,4 @@ Area_SubCameraOffsetY20 = { addr = 0x801F3CE4, type = "func", source = "Subtract
 Area_AddCameraOffsetY20 = { addr = 0x801F3D0C, type = "func", source = "Adds 0x14 to g_AreaCameraOffsetY, the Y shift Camera_SetMatrix adds to the projected camera translation, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_ResetCameraOffsetY = { addr = 0x801F3D34, type = "func", source = "Zeroes g_AreaCameraOffsetY, the Y shift of the camera, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_ActorSpawn = { addr = 0x801F3D50, type = "func", source = "Claims a free g_SpawnedActors entry, sets header.flags to 1 and type to 0x44; does nothing when no slot is free." }
-g_AreaAnswerScriptMessages = { addr = 0x801F4494, source = "message id chosen by the answer in Area_AnswerPickMessageScript" }
+g_AreaAnswerScriptMessages = { addr = 0x801F4494, type = "u16", size = 0x18, source = "message id chosen by the answer in Area_AnswerPickMessageScript Size: the gap to the next row, an upper bound." }

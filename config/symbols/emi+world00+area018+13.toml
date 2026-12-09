@@ -1,5 +1,5 @@
 ["emi/world00/area018/13"]
-g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
+g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_SetEncounterRateByScenario = { addr = 0x801F2C04, type = "func", source = "Sets the area's encounter zone 0 rate to 0 in scenario 8 and 2 otherwise; the port's area 18 writes the record byte." }
 Area_SkipScriptUnlessGarr = { addr = 0x801F2C68, type = "func", source = "skips script bytes unless CHAR_ID_GARR leads" }
 Area_UnblockYraalRoad = { addr = 0x801F2CA8, type = "func", source = "zeroes the cell code of eight cells" }

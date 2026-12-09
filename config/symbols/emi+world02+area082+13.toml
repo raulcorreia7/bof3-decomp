@@ -1,5 +1,5 @@
 ["emi/world02/area082/13"]
-g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
+g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_AngelTowerRingUpdate = { addr = 0x801F2C04, type = "func", source = "Dispatches the ring effect's mode routines, then draws it; port routine at the same address as evidence" }
 Area_AngelTowerRingStart = { addr = 0x801F2C6C, type = "func", source = "Sets the ring's timer and two radii; port routine as evidence" }
 Area_AngelTowerRingGrow = { addr = 0x801F2C9C, type = "func", source = "Widens both radii until the timer ends; port routine as evidence" }
@@ -47,7 +47,7 @@ Area_AngelTowerSkyWhiteOut = { addr = 0x801F52D8, type = "func", source = "Draws
 Area_AngelTowerShadePalette = { addr = 0x801F5388, type = "func", source = "Scales the 16-bit palette work area by a shade factor" }
 Area_DrawGradient = { addr = 0x801F5428, type = "func", source = "Draws a full-screen two-tone colour gradient quad." }
 Area_ShowEntryDenied = { addr = 0x801F56EC, type = "func", source = "Shows the holy-ground or permit message of the entry check" }
-g_AreaAngelTowerRingModeHandlers = { addr = 0x801F5734, source = "routine table dispatched by Area_AngelTowerRingUpdate (Mode byte)" }
-g_AreaAngelTowerSpinStepHandlers = { addr = 0x801F576C, source = "table Area_AngelTowerSpinUpdate dispatches by its mode, step or sub-step index" }
-g_AreaAngelTowerSkyStepHandlers = { addr = 0x801F57D0, source = "table Area_AngelTowerSkyUpdate dispatches by its mode, step or sub-step index" }
+g_AreaAngelTowerRingModeHandlers = { addr = 0x801F5734, type = "Callback", size = 0x1C, source = "routine table dispatched by Area_AngelTowerRingUpdate (Mode byte)" }
+g_AreaAngelTowerSpinStepHandlers = { addr = 0x801F576C, type = "Callback", size = 0x1C, source = "table Area_AngelTowerSpinUpdate dispatches by its mode, step or sub-step index" }
+g_AreaAngelTowerSkyStepHandlers = { addr = 0x801F57D0, type = "Callback", size = 0x40, source = "table Area_AngelTowerSkyUpdate dispatches by its mode, step or sub-step index" }
 g_AreaLoad = { addr = 0x801F62A8, size = 0x44, source = "Area program header." }

@@ -1,16 +1,16 @@
 ["emi/scenario/scena09/00"]
-g_SceneOverlayHeader = { addr = 0x801F6C00, source = "the overlay prologue every overlay starts with, as the menu and commu images" }
-jtbl_801F6C04 = { addr = 0x801F6C04, type = "Callback", source = "The switch table of func_801F7920: the jump targets of its jr dispatch." }
-jtbl_801F6C34 = { addr = 0x801F6C34, type = "Callback", source = "The switch table of func_801F7920: the jump targets of its jr dispatch." }
-jtbl_801F6C64 = { addr = 0x801F6C64, type = "Callback", source = "The switch table of func_801F8504: the jump targets of its jr dispatch." }
-jtbl_801F6C94 = { addr = 0x801F6C94, type = "Callback", source = "The switch table of func_801F8770: the jump targets of its jr dispatch." }
-jtbl_801F6CCC = { addr = 0x801F6CCC, type = "Callback", source = "The switch table of func_801F8D30: the jump targets of its jr dispatch." }
-jtbl_801F6D5C = { addr = 0x801F6D5C, type = "Callback", source = "The switch table of func_801F9498: the jump targets of its jr dispatch." }
-jtbl_801F6F04 = { addr = 0x801F6F04, type = "Callback", source = "The switch table of func_801FA1F0: the jump targets of its jr dispatch." }
-jtbl_801F6FAC = { addr = 0x801F6FAC, type = "Callback", source = "The switch table of func_801FA8B8: the jump targets of its jr dispatch." }
+g_SceneOverlayHeader = { addr = 0x801F6C00, type = "u32", size = 0x4, source = "the overlay prologue every overlay starts with, as the menu and commu images" }
+jtbl_801F6C04 = { addr = 0x801F6C04, type = "Callback", size = 0x30, source = "The switch table of func_801F7920: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801F6C34 = { addr = 0x801F6C34, type = "Callback", size = 0x30, source = "The switch table of func_801F7920: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801F6C64 = { addr = 0x801F6C64, type = "Callback", size = 0x30, source = "The switch table of func_801F8504: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801F6C94 = { addr = 0x801F6C94, type = "Callback", size = 0x38, source = "The switch table of func_801F8770: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801F6CCC = { addr = 0x801F6CCC, type = "Callback", size = 0x90, source = "The switch table of func_801F8D30: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801F6D5C = { addr = 0x801F6D5C, type = "Callback", size = 0x1A8, source = "The switch table of func_801F9498: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801F6F04 = { addr = 0x801F6F04, type = "Callback", size = 0xA8, source = "The switch table of func_801FA1F0: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801F6FAC = { addr = 0x801F6FAC, type = "Callback", size = 0x80, source = "The switch table of func_801FA8B8: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
 jtbl_801F702C = { addr = 0x801F702C, type = "Callback", size = 0x3C, source = "The switch table of func_801FAC88: 15 jump targets of its jr dispatch." }
-jtbl_801F706C = { addr = 0x801F706C, type = "Callback", source = "The switch table of func_801FAE0C: the jump targets of its jr dispatch." }
-jtbl_801F72CC = { addr = 0x801F72CC, type = "Callback", source = "The switch table of func_801FBD6C: the jump targets of its jr dispatch." }
+jtbl_801F706C = { addr = 0x801F706C, type = "Callback", size = 0x260, source = "The switch table of func_801FAE0C: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801F72CC = { addr = 0x801F72CC, type = "Callback", size = 0x90, source = "The switch table of func_801FBD6C: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
 Scene_DispatchEntity = { addr = 0x801F735C, type = "func", source = "dispatches a scene entity by its callback index" }
 func_801F7364 = { addr = 0x801F7364, alias = true, source = "Scene_DispatchEntity+0x8, after its g_Self load; the start the split used before the function was moved back to that load" }
 Scene_SparkInit = { addr = 0x801F73A0, type = "func", source = "Clears and spawns the scenario spark burst particles and advances the entity mode." }
@@ -99,15 +99,15 @@ Scene_StashPartyExceptRyuAdult = { addr = 0x801FE234, type = "func", source = "C
 Scene_RemoveMomo = { addr = 0x801FE30C, type = "func", source = "Removes character 5 (CHAR_ID_MOMO) from the party through Party_MemberRemove, which clears the id from the walking and battle orders and shrinks g_Game.party_size, then restages every party palette through Party_LoadPalettes." }
 Scene_RemovePeco = { addr = 0x801FE334, type = "func", source = "Removes character 6 (CHAR_ID_PECO) from the party through Party_MemberRemove, which clears the id from the walking and battle orders and shrinks g_Game.party_size, then restages every party palette through Party_LoadPalettes." }
 Scene_RemoveRyuAdult = { addr = 0x801FE35C, type = "func", source = "removes adult Ryu from the party and restages the party palettes" }
-g_SceneEntityDispatch = { addr = 0x801FE384, source = "scenario entity dispatch table" }
-g_SceneSparkOffsets = { addr = 0x801FE38C, source = "Triangle vertex offsets for each scenario spark particle frame." }
-g_Scenario09Handlers = { addr = 0x801FE3CC, source = "The ScenarioHandlers record of scenario 09: g_ScenarioHandlers[9] points at it." }
-g_SceneFrameHandlers = { addr = 0x801FE3E0, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
-g_SceneStateHandlers = { addr = 0x801FE3EC, source = "table of Scene_ModeRun" }
-g_SceneShakeOffsets = { addr = 0x801FE430, source = "Vertical camera shake offsets indexed by the scenario timer." }
-g_SceneActorDispatch = { addr = 0x801FE434, source = "scenario actor dispatch table" }
-g_SceneTriggerCells = { addr = 0x801FE474, source = "Area cell trigger coordinates checked by Scenario 9." }
-g_SceneTriggerHandlers = { addr = 0x801FE4BC, source = "Cell trigger callbacks matched to the Scenario 9 cell table." }
-g_Scenario09RunHandlers = { addr = 0x801FE4F4, source = "The 14-entry run callback table of scenario 09: D_801CD4C0[9] points at it." }
-g_Scenario09DispatchHandlers = { addr = 0x801FE52C, source = "The 10-entry dispatch callback table of scenario 09: D_801CD510[9] points at it." }
-g_SceneCameraActorSlot = { addr = 0x801FE554, source = "Active spawned actor slot for the Angel Tower camera sequence." }
+g_SceneEntityDispatch = { addr = 0x801FE384, type = "Callback", size = 0x8, source = "scenario entity dispatch table" }
+g_SceneSparkOffsets = { addr = 0x801FE38C, type = "TriangleOffset", size = 0x40, source = "Triangle vertex offsets for each scenario spark particle frame." }
+g_Scenario09Handlers = { addr = 0x801FE3CC, type = "ScenarioHandlers", size = 0x14, source = "The ScenarioHandlers record of scenario 09: g_ScenarioHandlers[9] points at it." }
+g_SceneFrameHandlers = { addr = 0x801FE3E0, type = "Callback", size = 0xC, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
+g_SceneStateHandlers = { addr = 0x801FE3EC, type = "Callback", size = 0x44, source = "table of Scene_ModeRun" }
+g_SceneShakeOffsets = { addr = 0x801FE430, type = "u8", size = 0x4, source = "Vertical camera shake offsets indexed by the scenario timer." }
+g_SceneActorDispatch = { addr = 0x801FE434, type = "SceneActorCallback", size = 0x40, source = "scenario actor dispatch table" }
+g_SceneTriggerCells = { addr = 0x801FE474, type = "u8", size = 0x48, source = "Area cell trigger coordinates checked by Scenario 9." }
+g_SceneTriggerHandlers = { addr = 0x801FE4BC, size = 0x38, source = "Cell trigger callbacks matched to the Scenario 9 cell table." }
+g_Scenario09RunHandlers = { addr = 0x801FE4F4, type = "Callback", size = 0x38, source = "The 14-entry run callback table of scenario 09: D_801CD4C0[9] points at it." }
+g_Scenario09DispatchHandlers = { addr = 0x801FE52C, type = "Callback", size = 0x28, source = "The 10-entry dispatch callback table of scenario 09: D_801CD510[9] points at it." }
+g_SceneCameraActorSlot = { addr = 0x801FE554, type = "u8", size = 0x1, source = "Active spawned actor slot for the Angel Tower camera sequence." }

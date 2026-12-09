@@ -4,11 +4,11 @@ Battle_MarkDamaged = { addr = 0x800A9820, type = "func", source = "Marks the sel
 Effect_RotatePosition = { addr = 0x801DD350, type = "func", source = "Integrates the effect velocity pairs the effect steps read; battle/03 owns the body." }
 Battle_AllocEffect = { addr = 0x801E590C, alias = true, source = "Claims a free battle effect slot." }
 Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer, state and flag byte of the shared BattleEffect work record; every effect countdown calls it first. battle/03 owns the body." }
-g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
-g_BattleEnemyBattlers = { addr = 0x801EB630, alias = true }
-g_BattleEffects = { addr = 0x801EC330, alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
-g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
-g_BMagicEffectStepHandlers = { addr = 0x801EEC10, type = "StepHandlers3", source = "Step handlers dispatched by Effect_DispatchStep." }
+g_BattleEffectBattler = { addr = 0x801EB4E0, type = "PartyMember*", size = 0x4, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
+g_BattleEnemyBattlers = { addr = 0x801EB630, type = "EnemyBattler", alias = true }
+g_BattleEffects = { addr = 0x801EC330, type = "BattleEffect", alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
+g_BMagicModule = { addr = 0x801EEC00, type = "MagicModule", size = 0x10, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
+g_BMagicEffectStepHandlers = { addr = 0x801EEC10, type = "StepHandlers3", size = 0xC, source = "Step handlers dispatched by Effect_DispatchStep." }
 BMagic_DispatchMode = { addr = 0x801EEC1C, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the module head's three callbacks in magic137 (Corona)." }
 BMagic_CoronaStart = { addr = 0x801EEC7C, type = "func", source = "Corona effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_CountDownTimerCallSelector = { addr = 0x801EEEFC, type = "func", source = "Counts the effect timer (byte 0x09) down; at zero asks the target selector for targets (Battle_ApplyDamageFlags with 0x20) and advances header.mode (byte 0x01) in magic137 (Corona)." }
@@ -31,5 +31,5 @@ Effect_DispatchStep = { addr = 0x801EFFBC, type = "func", source = "Runs the han
 BMagic_CoronaEnemyStart = { addr = 0x801F001C, type = "func", source = "Corona effect routine: enemy start. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_AddActor = { addr = 0x801F007C, type = "func", source = "Adds the effect's actor and advances header.step (byte 0x02) once BATTLE_STATE_EFFECT_PLAYING is set in magic137 (Corona)." }
 Effect_End = { addr = 0x801F00D8, type = "func", source = "same body as emi/bmagic/magic057/03@0x801EFABC Effect_End" }
-g_BMagicEffectModeHandlers = { addr = 0x801F00F8, source = "Handlers of magic137 (Corona), run by header.mode (byte 0x01) and by header.step (byte 0x02) in its sub-effects." }
-s_BMagicCoronaRayStepHandlers = { addr = 0x801F0104, source = "Step handlers for the Corona solar ray." }
+g_BMagicEffectModeHandlers = { addr = 0x801F00F8, type = "Callback", size = 0xC, source = "Handlers of magic137 (Corona), run by header.mode (byte 0x01) and by header.step (byte 0x02) in its sub-effects." }
+s_BMagicCoronaRayStepHandlers = { addr = 0x801F0104, type = "Callback", size = 0x20, source = "Step handlers for the Corona solar ray." }

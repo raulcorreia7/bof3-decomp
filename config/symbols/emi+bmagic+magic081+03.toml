@@ -7,13 +7,13 @@ Battle_CenterCamera = { addr = 0x800AFD9C, type = "func", source = "Centres the 
 SND_SEQueueSelection = { addr = 0x8015D71C, alias = true, source = "Marks the four effect voice slots free and queues the SE through SND_SEPlay." }
 Battle_AllocEffect = { addr = 0x801E590C, alias = true, source = "Claims a free battle effect slot." }
 Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer, state and flag byte of the shared BattleEffect work record; every effect countdown calls it first. battle/03 owns the body." }
-g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
-D_801EC2E0 = { addr = 0x801EC2E0, source = "Pointer to the battle effect the magic081 effect runs on; func_801EEE74 and func_801EEF88 read its target party record." }
-g_BattleEffects = { addr = 0x801EC330, alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
+g_BattleEffectBattler = { addr = 0x801EB4E0, type = "PartyMember*", size = 0x4, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
+D_801EC2E0 = { addr = 0x801EC2E0, type = "BattleEffect*", size = 0x4, source = "Pointer to the battle effect the magic081 effect runs on; func_801EEE74 and func_801EEF88 read its target party record." }
+g_BattleEffects = { addr = 0x801EC330, type = "BattleEffect", alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
-s_BMagicRottenBreathStepHandlers = { addr = 0x801EEC04, source = "table of BMagic_UpdateRottenBreath: the routine its step byte selects" }
-s_BMagicRottenBreathCloudStepHandlers = { addr = 0x801EEC14, source = "Step handlers for the Rotten Breath poison cloud." }
-s_BMagicRottenBreathMoteStepHandlers = { addr = 0x801EEC20, source = "table of BMagic_RottenBreathMoteUpdate: the routine its step byte selects" }
+s_BMagicRottenBreathStepHandlers = { addr = 0x801EEC04, type = "BMagicRottenBreathStepHandlers", size = 0x10, source = "table of BMagic_UpdateRottenBreath: the routine its step byte selects" }
+s_BMagicRottenBreathCloudStepHandlers = { addr = 0x801EEC14, type = "BMagicRottenBreathCloudStepHandlers", size = 0xC, source = "Step handlers for the Rotten Breath poison cloud." }
+s_BMagicRottenBreathMoteStepHandlers = { addr = 0x801EEC20, type = "BMagicRottenBreathStepHandlers", size = 0x10, source = "table of BMagic_RottenBreathMoteUpdate: the routine its step byte selects" }
 BMagic_UpdateRottenBreath = { addr = 0x801EEC30, type = "func", source = "Per-frame update of the magic081 effect (RottenBreath): runs the handler that header.mode (byte 0x01) selects, then runs func_801EF330 for each active slot of the effect table." }
 BMagic_RottenBreathStart = { addr = 0x801EED44, type = "func", source = "RottenBreath effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_RottenBreathWaitScript = { addr = 0x801EEE74, type = "func", source = "Steps the effect owner's script and advances the mode when it finishes in magic081 (Rotten Breath)." }
@@ -32,5 +32,5 @@ BMagic_RottenBreathMoteFly = { addr = 0x801EF57C, type = "func", source = "Rotte
 BMagic_RottenBreathMoteEnd = { addr = 0x801EF614, type = "func", source = "RottenBreath effect routine: mote end. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_RottenBreathMoteDraw = { addr = 0x801EF6A0, type = "func", source = "RottenBreath effect routine: mote draw. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_AllocEffect = { addr = 0x801EFA20, type = "func", source = "Claims the first free slot of the effect table (bit 0 of header.flags) and returns its index, or 0xFF when all effect slots are in use in magic081 (RottenBreath)." }
-g_BMagicEffectModeHandlers = { addr = 0x801EFA84, source = "Handlers of magic081 (RottenBreath), run by header.mode (byte 0x01)." }
-g_BMagicRottenBreathEffects = { addr = 0x801EFA8C, source = "Effect slot table of the magic081 effect, scanned by BMagic_AllocEffect." }
+g_BMagicEffectModeHandlers = { addr = 0x801EFA84, type = "Callback", size = 0x8, source = "Handlers of magic081 (RottenBreath), run by header.mode (byte 0x01)." }
+g_BMagicRottenBreathEffects = { addr = 0x801EFA8C, type = "BattleEffect", size = 0x1680, source = "Effect slot table of the magic081 effect, scanned by BMagic_AllocEffect." }

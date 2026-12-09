@@ -5,10 +5,10 @@ Battle_SlotIsBlocked = { addr = 0x801DB524, alias = true, source = "Tells whethe
 Effect_RotatePosition = { addr = 0x801DD350, type = "func", source = "Integrates the effect velocity pairs the effect steps read; battle/03 owns the body." }
 Battle_AllocEffect = { addr = 0x801E590C, alias = true }
 Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer, state and flag byte of the shared BattleEffect work record; every effect countdown calls it first. battle/03 owns the body." }
-g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
-g_BattleEnemyBattlers = { addr = 0x801EB630, alias = true, source = "The enemy battlers of the battle, indexed by slot minus BATTLE_PARTY_CHARACTERS_COUNT; Battle_DrawEnemyNamePanel draws the name of each one whose unk_7F is 1." }
-g_BattleEffects = { addr = 0x801EC330, alias = true }
-g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
+g_BattleEffectBattler = { addr = 0x801EB4E0, type = "PartyMember*", size = 0x4, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
+g_BattleEnemyBattlers = { addr = 0x801EB630, type = "EnemyBattler", alias = true, source = "The enemy battlers of the battle, indexed by slot minus BATTLE_PARTY_CHARACTERS_COUNT; Battle_DrawEnemyNamePanel draws the name of each one whose unk_7F is 1." }
+g_BattleEffects = { addr = 0x801EC330, type = "BattleEffect", alias = true }
+g_BMagicModule = { addr = 0x801EEC00, type = "MagicModule", size = 0x10, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
 BMagic_DispatchMode = { addr = 0x801EEC10, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the module head's three callbacks in magic048 (Dream Breath)." }
 BMagic_DreamBreathStart = { addr = 0x801EEC70, type = "func", source = "Mode 0 start of magic048 (Dream Breath): takes the effect battler's facing and position, spawns the motes." }
 Effect_CountDownTimerQueueEffect = { addr = 0x801EEDB0, type = "func", source = "Counts the effect timer (byte 0x09) down; at zero queues the selection sound (0x100) and advances header.mode (byte 0x01) in magic048 (Dream Breath)." }
@@ -21,5 +21,5 @@ BMagic_DreamBreathMoteFade = { addr = 0x801EF158, type = "func", source = "Drift
 BMagic_DreamBreathMoteDraw = { addr = 0x801EF234, type = "func", source = "DreamBreath effect routine: mote draw. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DreamBreathMotePushMatrix = { addr = 0x801EF5C8, type = "func", source = "DreamBreath effect routine: mote push matrix. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DreamBreathTargetMeanZ = { addr = 0x801EF6A0, type = "func", source = "Takes the mean z of the unblocked battlers on the targeted side for the effect in magic048 (Dream Breath)." }
-g_BMagicEffectModeHandlers = { addr = 0x801EF818, source = "Handlers of magic048 (Dream Breath), run by header.mode (byte 0x01)." }
-s_BMagicDreamBreathMoteStepHandlers = { addr = 0x801EF81C, source = "Handlers that BMagic_DreamBreathMoteUpdate runs by the step byte (header.step) in magic048." }
+g_BMagicEffectModeHandlers = { addr = 0x801EF818, type = "Callback", size = 0x4, source = "Handlers of magic048 (Dream Breath), run by header.mode (byte 0x01)." }
+s_BMagicDreamBreathMoteStepHandlers = { addr = 0x801EF81C, type = "Callback", size = 0xC, source = "Handlers that BMagic_DreamBreathMoteUpdate runs by the step byte (header.step) in magic048." }

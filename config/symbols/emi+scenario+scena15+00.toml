@@ -1,11 +1,11 @@
 ["emi/scenario/scena15/00"]
-g_SceneOverlayHeader = { addr = 0x801F6C00, source = "the overlay prologue every overlay starts with, as the menu and commu images" }
-jtbl_801F6C04 = { addr = 0x801F6C04, type = "Callback", source = "The switch table of func_801FA9DC: the jump targets of its jr dispatch." }
-jtbl_801F6C6C = { addr = 0x801F6C6C, type = "Callback", source = "The switch table of func_801FADFC: the jump targets of its jr dispatch." }
-jtbl_801F6C84 = { addr = 0x801F6C84, type = "Callback", source = "The switch table of func_801FAFA8: the jump targets of its jr dispatch." }
-jtbl_801F6D5C = { addr = 0x801F6D5C, type = "Callback", source = "The switch table of func_801FB788: the jump targets of its jr dispatch." }
-jtbl_801F6DC4 = { addr = 0x801F6DC4, type = "Callback", source = "The switch table of func_801FC1D8: the jump targets of its jr dispatch." }
-jtbl_801F6E5C = { addr = 0x801F6E5C, type = "Callback", source = "The switch table of func_801FCBAC: the jump targets of its jr dispatch." }
+g_SceneOverlayHeader = { addr = 0x801F6C00, type = "u32", size = 0x4, source = "the overlay prologue every overlay starts with, as the menu and commu images" }
+jtbl_801F6C04 = { addr = 0x801F6C04, type = "Callback", size = 0x68, source = "The switch table of func_801FA9DC: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801F6C6C = { addr = 0x801F6C6C, type = "Callback", size = 0x18, source = "The switch table of func_801FADFC: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801F6C84 = { addr = 0x801F6C84, type = "Callback", size = 0xD8, source = "The switch table of func_801FAFA8: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801F6D5C = { addr = 0x801F6D5C, type = "Callback", size = 0x68, source = "The switch table of func_801FB788: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801F6DC4 = { addr = 0x801F6DC4, type = "Callback", size = 0x98, source = "The switch table of func_801FC1D8: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801F6E5C = { addr = 0x801F6E5C, type = "Callback", size = 0xDC, source = "The switch table of func_801FCBAC: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
 Scene_DispatchEntity = { addr = 0x801F6F38, type = "func", source = "dispatches a scene entity by its callback index" }
 func_801F6F40 = { addr = 0x801F6F40, alias = true, source = "Scene_DispatchEntity+0x8, after its g_Self load; the start the split used before the function was moved back to that load" }
 Scene_InitTaskArea = { addr = 0x801F6F7C, type = "func", source = "sets the task screen position and timer, clears the work column and advances the task mode" }
@@ -90,25 +90,25 @@ Party_JoinReiGarr = { addr = 0x801FE49C, type = "func", source = "Joins Rei and 
 Scene_SetPartyRyuAdultNinaAdultGarr = { addr = 0x801FE4CC, type = "func", source = "Streams the EMI family for adult Ryu, adult Nina and Garr, empties g_Game.party_size, joins the three in that order with Party_MemberJoin and restages the party palettes." }
 Scene_SetPartyRyuAdultNinaAdultRei = { addr = 0x801FE520, type = "func", source = "Streams the EMI family for adult Ryu, adult Nina and Rei, empties g_Game.party_size, joins the three with Party_MemberJoin and restages the party palettes." }
 Scene_ModeIdle_801FE574 = { addr = 0x801FE574, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
-g_SceneEntityDispatch = { addr = 0x801FE57C, source = "scenario entity dispatch table" }
-g_SceneActorModeHandlers = { addr = 0x801FE590, source = "table Scene_UpdateActorMode dispatches by its mode, step or sub-step index" }
-g_GlowModeHandlers = { addr = 0x801FE5A0, source = "Mode dispatch table for the scena15 glow actor." }
-g_PartyDarkenHandlers = { addr = 0x801FE5B0, source = "Mode dispatch table for the scena15 party darken actor." }
-g_MyriaDarkenHandlers = { addr = 0x801FE5C0, source = "Mode dispatch table for the Myria room darken actor." }
-g_BandModeHandlers = { addr = 0x801FE5CC, source = "Mode dispatch table for the energy barrier band actor." }
-g_Scenario15Handlers = { addr = 0x801FE5F4, source = "The ScenarioHandlers record of scenario 15: g_ScenarioHandlers[15] points at it." }
-g_SampleEncounters = { addr = 0x801FE608, source = "Ten 10-byte specimen lookalike encounter entries inside D_801FE5E8." }
-g_SceneFrameHandlers = { addr = 0x801FE66C, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
-g_SceneStateHandlers = { addr = 0x801FE678, source = "table of Scene_ModeRun" }
-g_MyriaActorSpawns = { addr = 0x801FE694, source = "Spawn records for Nina, Momo, and Peco field actors in Myria's Room, followed by party spawns and shake offsets." }
-g_MyriaPartySpawns = { addr = 0x801FE6C8, source = "Spawn records for Rei and Garr party actors inside g_MyriaActorSpawns." }
-g_SceneShakeOffsets = { addr = 0x801FE6E8, source = "Four-step vertical camera shake offset pattern inside g_MyriaActorSpawns." }
-g_SceneActorDispatch = { addr = 0x801FE6EC, source = "scenario actor dispatch table" }
-g_CampCharacterIds = { addr = 0x801FE71C, source = "Character IDs indexed by actor callback_index for desert camp companion dialogue." }
-g_Scenario15RunHandlers = { addr = 0x801FE724, source = "The 4-entry run callback table of scenario 15: D_801CD4C0[15] points at it." }
-g_Scenario15DispatchHandlers = { addr = 0x801FE734, source = "The 1-entry dispatch callback table of scenario 15: D_801CD510[15] points at it." }
-g_SceneBandVelocity = { addr = 0x801FE738, source = "Active energy barrier band sweep velocity vector." }
-g_SceneActorSlot = { addr = 0x801FE748, source = "Active spawned actor slot index tracked across scena15 cutscenes." }
-g_ScenePulseTimer = { addr = 0x801FE74C, source = "Countdown timer for collapse flash pulses and saved character archive index during swap." }
-g_SceneShakeActive = { addr = 0x801FE750, source = "Non-zero while vertical camera shake is active in scena15." }
-g_SceneShakeShift = { addr = 0x801FE754, source = "Left-shift amplitude for Scene_ShakeCameraY." }
+g_SceneEntityDispatch = { addr = 0x801FE57C, type = "Callback", size = 0x14, source = "scenario entity dispatch table" }
+g_SceneActorModeHandlers = { addr = 0x801FE590, type = "Callback", size = 0x10, source = "table Scene_UpdateActorMode dispatches by its mode, step or sub-step index" }
+g_GlowModeHandlers = { addr = 0x801FE5A0, type = "Callback", size = 0x10, source = "Mode dispatch table for the scena15 glow actor." }
+g_PartyDarkenHandlers = { addr = 0x801FE5B0, type = "Callback", size = 0x10, source = "Mode dispatch table for the scena15 party darken actor." }
+g_MyriaDarkenHandlers = { addr = 0x801FE5C0, type = "Callback", size = 0xC, source = "Mode dispatch table for the Myria room darken actor." }
+g_BandModeHandlers = { addr = 0x801FE5CC, type = "Callback", size = 0x1C, source = "Mode dispatch table for the energy barrier band actor." }
+g_Scenario15Handlers = { addr = 0x801FE5F4, type = "ScenarioHandlers", size = 0x14, source = "The ScenarioHandlers record of scenario 15: g_ScenarioHandlers[15] points at it." }
+g_SampleEncounters = { addr = 0x801FE608, type = "u8", size = 0x64, source = "Ten 10-byte specimen lookalike encounter entries inside D_801FE5E8." }
+g_SceneFrameHandlers = { addr = 0x801FE66C, type = "Callback", size = 0xC, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
+g_SceneStateHandlers = { addr = 0x801FE678, type = "Callback", size = 0x1C, source = "table of Scene_ModeRun" }
+g_MyriaActorSpawns = { addr = 0x801FE694, type = "u8", source = "Spawn records for Nina, Momo, and Peco field actors in Myria's Room, followed by party spawns and shake offsets." }
+g_MyriaPartySpawns = { addr = 0x801FE6C8, type = "u8", size = 0x20, source = "Spawn records for Rei and Garr party actors inside g_MyriaActorSpawns. Size: the gap to the next row, an upper bound." }
+g_SceneShakeOffsets = { addr = 0x801FE6E8, type = "s8", size = 0x4, source = "Four-step vertical camera shake offset pattern inside g_MyriaActorSpawns. Size: the gap to the next row, an upper bound." }
+g_SceneActorDispatch = { addr = 0x801FE6EC, type = "SceneActorCallback", size = 0x30, source = "scenario actor dispatch table" }
+g_CampCharacterIds = { addr = 0x801FE71C, type = "u8", size = 0x8, source = "Character IDs indexed by actor callback_index for desert camp companion dialogue." }
+g_Scenario15RunHandlers = { addr = 0x801FE724, type = "Callback", size = 0x10, source = "The 4-entry run callback table of scenario 15: D_801CD4C0[15] points at it." }
+g_Scenario15DispatchHandlers = { addr = 0x801FE734, type = "Callback", size = 0x4, source = "The 1-entry dispatch callback table of scenario 15: D_801CD510[15] points at it." }
+g_SceneBandVelocity = { addr = 0x801FE738, type = "Vec3S32", size = 0xC, source = "Active energy barrier band sweep velocity vector." }
+g_SceneActorSlot = { addr = 0x801FE748, type = "u8", size = 0x1, source = "Active spawned actor slot index tracked across scena15 cutscenes." }
+g_ScenePulseTimer = { addr = 0x801FE74C, type = "u8", size = 0x1, source = "Countdown timer for collapse flash pulses and saved character archive index during swap." }
+g_SceneShakeActive = { addr = 0x801FE750, type = "u8", size = 0x1, source = "Non-zero while vertical camera shake is active in scena15." }
+g_SceneShakeShift = { addr = 0x801FE754, type = "u8", size = 0x1, source = "Left-shift amplitude for Scene_ShakeCameraY." }

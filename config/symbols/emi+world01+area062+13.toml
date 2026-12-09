@@ -1,3 +1,3 @@
 ["emi/world01/area062/13"]
-g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
+g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_StartPecoEvent = { addr = 0x801F2C04, type = "func", source = "When Peco leads, sets the script active and starts scene event mode 0x2A; the port's area 62 arms the item gift." }

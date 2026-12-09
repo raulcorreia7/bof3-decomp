@@ -1,9 +1,9 @@
 ["emi/world02/area081/13"]
-g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
+g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_AnswerPickScript = { addr = 0x801F2C04, type = "func", source = "choice selects the script variable value" }
 Area_AnswerPickMessageScript = { addr = 0x801F2C44, type = "func", source = "choice selects the message and script variable" }
 Area_SpawnEffectAtActor = { addr = 0x801F2C94, type = "func", source = "Spawns effect actor type 0x27 at the current actor's position; the port's area 81 spawns effect 27 at the object." }
 Area_ContestSubCameraOffsetY15 = { addr = 0x801F2D14, type = "func", source = "area081 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_ContestAddCameraOffsetY15 = { addr = 0x801F2D3C, type = "func", source = "area081 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_ResetCameraOffsetY = { addr = 0x801F2D64, type = "func", source = "Zeroes g_AreaCameraOffsetY, the Y shift of the camera, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
-g_AreaAnswerScriptMessages = { addr = 0x801F37FC, source = "message id chosen by the answer in Area_AnswerPickMessageScript" }
+g_AreaAnswerScriptMessages = { addr = 0x801F37FC, type = "u16", size = 0x4, source = "message id chosen by the answer in Area_AnswerPickMessageScript Size: the gap to the next row, an upper bound." }

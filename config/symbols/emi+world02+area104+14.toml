@@ -1,6 +1,6 @@
 ["emi/world02/area104/14"]
-g_BGMTracks = { addr = 0x80181EB8, size = 0x294, source = "Music tracks: the BGM archive slot, SEP package and sequence of each track id." }
-g_AreaModuleId = { addr = 0x801F2C00, source = "the EMI module id word every area image starts with, as the named area images" }
+g_BGMTracks = { addr = 0x80181EB8, type = "BGMTrack", size = 0x294, source = "Music tracks: the BGM archive slot, SEP package and sequence of each track id." }
+g_AreaModuleId = { addr = 0x801F2C00, type = "u32", size = 0x4, source = "the EMI module id word every area image starts with, as the named area images" }
 Area_TidalCavesInit = { addr = 0x801F2E8C, type = "func", source = "locks the menu and starts the entry event unless the sea charts are held" }
 UI_MessageRunArea = { addr = 0x801F2F0C, type = "func", source = "Starts message 4 with UI_MessageStartArea, waits until g_GameRequest leaves 2, then clears the script-active flag and the D_801448EB state." }
 Area_SceneInitActor = { addr = 0x801F3124, type = "func", source = "Sets active_flags to 0x80, looks up scene record 0x158, sets byte 0x29 to 5, clears byte 0x2A and the tint bytes and sets header.mode (byte 0x01) to 1." }
@@ -49,6 +49,6 @@ Area_StartTurn = { addr = 0x801F5988, type = "func", source = "Begins one turnin
 Area_UpdateTurn = { addr = 0x801F5AB4, type = "func", source = "Runs one frame of a turning step: adds the velocity at +0x14 to the angle at +0x6C (masked to 0xFFF), counts the timer at +0x09 down and, at zero, sets state_01 to 1 and calls Area_EndTurn, else calls the image's per-frame sync; Area_StartTurn calls it." }
 Area_DrawRisingGroundQuad = { addr = 0x801F5BB0, type = "func", source = "rising ground quad" }
 Area_BuildMinimap = { addr = 0x801F656C, type = "func", source = "Builds the 4-bit Tidal Caves minimap at AREA_CODE_BASE from map cells, queues its VRAM transfer to (896, 256) and writes its four-color palette; called when the party holds the Sea Charts." }
-g_AreaModeHandlers = { addr = 0x801F6A78, source = "same reads as g_AreaModeHandlers in emi/world01/area042/13" }
-g_AreaStepHandlers = { addr = 0x801F6A80, source = "table of Area_RunStep" }
-g_AreaSubStepHandlers = { addr = 0x801F6A90, source = "table of Area_RunSubStep" }
+g_AreaModeHandlers = { addr = 0x801F6A78, type = "Callback", size = 0x8, source = "same reads as g_AreaModeHandlers in emi/world01/area042/13" }
+g_AreaStepHandlers = { addr = 0x801F6A80, type = "Callback", size = 0x10, source = "table of Area_RunStep" }
+g_AreaSubStepHandlers = { addr = 0x801F6A90, type = "Callback", size = 0x10, source = "table of Area_RunSubStep" }

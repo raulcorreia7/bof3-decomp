@@ -1,5 +1,5 @@
 ["emi/scenario/sce15ef2/00"]
-g_SceneOverlayHeader = { addr = 0x801D0C00, source = "the overlay prologue every overlay starts with, as the menu and commu images" }
+g_SceneOverlayHeader = { addr = 0x801D0C00, type = "u32", size = 0x4, source = "the overlay prologue every overlay starts with, as the menu and commu images" }
 Scene_Scenario15GlowUpdate = { addr = 0x801D0C04, type = "func", source = "Runs the glow disc by mode and draws it at the actor position with the radius in vel.x." }
 func_801D0C0C = { addr = 0x801D0C0C, alias = true, source = "func_801D0C04+0x8, after its g_Self load; the start the split used before the function was moved back to that load" }
 Scene_Scenario15GlowStart = { addr = 0x801D0C70, type = "func", source = "Starts the glow disc: sets the mode timer to 0x10 and clears the radius word." }
@@ -26,7 +26,7 @@ Scene_ClaimScanBar = { addr = 0x801D15DC, type = "func", source = "Marks the fir
 Scene_UpdateScanBars = { addr = 0x801D1624, type = "func", source = "Steps and draws the 16 scan bars: state 0 sets half height 4 and y to the argument, state 1 waits, state 2 lowers y by 8 per call and frees the bar once y is negative; returns 1 when a bar is live." }
 Scene_Scenario15EllipseDraw = { addr = 0x801D17A0, type = "func", source = "Draws the shaded ellipse of triangles around the screen point 0xA0,0xF0." }
 Scene_DrawRedGradient = { addr = 0x801D19A8, type = "func", source = "Draws two red shaded polygons across the screen, with red at the center and black at the edges." }
-g_SceneEntityDispatch = { addr = 0x801D1B1C, source = "Mode table of the sce15ef2 scene effect: the entity handler calls the callback at the actor mode." }
-g_SceneScenario15ScanModeHandlers = { addr = 0x801D1B2C, source = "table Scene_Scenario15ScanUpdate dispatches by its mode, step or sub-step index" }
-g_SceneScenario15EllipseModeHandlers = { addr = 0x801D1B38, source = "table Scene_Scenario15EllipseUpdate dispatches by its mode, step or sub-step index" }
-g_SceneScenario15RedGradientModeHandlers = { addr = 0x801D1B48, source = "table Scene_Scenario15RedGradientUpdate dispatches by its mode, step or sub-step index" }
+g_SceneEntityDispatch = { addr = 0x801D1B1C, type = "Callback", size = 0x10, source = "Mode table of the sce15ef2 scene effect: the entity handler calls the callback at the actor mode." }
+g_SceneScenario15ScanModeHandlers = { addr = 0x801D1B2C, type = "Callback", size = 0xC, source = "table Scene_Scenario15ScanUpdate dispatches by its mode, step or sub-step index" }
+g_SceneScenario15EllipseModeHandlers = { addr = 0x801D1B38, type = "Callback", size = 0x10, source = "table Scene_Scenario15EllipseUpdate dispatches by its mode, step or sub-step index" }
+g_SceneScenario15RedGradientModeHandlers = { addr = 0x801D1B48, type = "Callback", size = 0xC, source = "table Scene_Scenario15RedGradientUpdate dispatches by its mode, step or sub-step index" }

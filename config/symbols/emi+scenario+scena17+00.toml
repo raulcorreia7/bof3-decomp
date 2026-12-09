@@ -1,6 +1,6 @@
 ["emi/scenario/scena17/00"]
-g_SceneOverlayHeader = { addr = 0x801F6C00, source = "the overlay prologue every overlay starts with, as the menu and commu images" }
-g_CreditsText = { addr = 0x801F6C04, source = "Start of the scena17 strings: the staff credits text lines that begin with Presented by." }
+g_SceneOverlayHeader = { addr = 0x801F6C00, type = "u32", size = 0x4, source = "the overlay prologue every overlay starts with, as the menu and commu images" }
+g_CreditsText = { addr = 0x801F6C04, type = "u8", size = 0xB10, source = "Start of the scena17 strings: the staff credits text lines that begin with Presented by." }
 Scene_RunFrame = { addr = 0x801F7714, type = "func", source = "Runs the routine of the current scenario mode byte: 0 start, 1 enter area, 2 run." }
 func_801F771C = { addr = 0x801F771C, type = "func", alias = true, source = "Scene_RunFrame+0x8, after its D_80146872 load; the start the split used before the function was reunited" }
 Scene_EnterSaveArea = { addr = 0x801F7750, type = "func", source = "resets the palette, enables area drawing and requests the end-game save area, then advances the scene mode" }
@@ -60,18 +60,18 @@ Scene_ExitToTitle = { addr = 0x801F967C, type = "func", source = "clears scene s
 Scene_Scenario17TestStepTrigger = { addr = 0x801F96CC, type = "func", source = "member of g_ScenarioNNHandlers (step_test or cell_test), returns 0" }
 Scene_SetPartyRyuYoungTeepoRei = { addr = 0x801F96D4, type = "func", source = "Streams the EMI family for young Ryu, Teepo and Rei, empties g_Game.party_size and joins the three with Party_MemberJoin." }
 Scene_ModeIdle_801F9720 = { addr = 0x801F9720, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
-g_Scenario17Handlers = { addr = 0x801F9728, source = "The ScenarioHandlers record of scenario 17: g_ScenarioHandlers[17] points at it." }
-g_SceneEndingStartHandlers = { addr = 0x801F973C, source = "Indexed by the start dispatcher." }
-g_SceneEndingStageHandlers = { addr = 0x801F9748, source = "Indexed by D_80146873." }
-g_EndingFlyoverSteps = { addr = 0x801F9758, source = "Step table for the ending desert flyover sequence." }
-g_EndingCreditsSteps = { addr = 0x801F9798, source = "Step table for the ending staff credits roll sequence." }
-g_SceneStateHandlers = { addr = 0x801F97A4, source = "table of Scene_ModeRun" }
-g_SceneActorDispatch = { addr = 0x801F97D8, source = "scenario actor dispatch table" }
-g_EndingGlyphWidth = { addr = 0x801F97DC, source = "ending roll lines set up by Scene_StartEndingXA and drawn as scrolling text: advance width per glyph" }
-g_EndingRollText = { addr = 0x801F981C, source = "ending roll lines set up by Scene_StartEndingXA and drawn as scrolling text: line text table, -1 ends it" }
-g_SceneSaveMenuStepHandlers = { addr = 0x801F9DBC, source = "table Scene_RunSaveMenu dispatches by its mode, step or sub-step index" }
-g_Scenario17RunHandlers = { addr = 0x801F9DC8, source = "The 1-entry run callback table of scenario 17: D_801CD4C0[17] points at it." }
-g_Scenario17DispatchHandlers = { addr = 0x801F9DCC, source = "The 1-entry dispatch callback table of scenario 17: D_801CD510[17] points at it." }
-g_EndingRollLine = { addr = 0x801F9DD0, source = "ending roll lines set up by Scene_StartEndingXA and drawn as scrolling text: first visible line" }
-g_EndingRollScroll = { addr = 0x801F9DD4, source = "ending roll lines set up by Scene_StartEndingXA and drawn as scrolling text: pixel offset within the line" }
-g_EndingInputPressed = { addr = 0x801F9DD8, source = "Set when the player presses confirm during the epilogue emblem hold." }
+g_Scenario17Handlers = { addr = 0x801F9728, type = "ScenarioHandlers", size = 0x14, source = "The ScenarioHandlers record of scenario 17: g_ScenarioHandlers[17] points at it." }
+g_SceneEndingStartHandlers = { addr = 0x801F973C, type = "Callback", size = 0xC, source = "Indexed by the start dispatcher." }
+g_SceneEndingStageHandlers = { addr = 0x801F9748, type = "Callback", size = 0x10, source = "Indexed by D_80146873." }
+g_EndingFlyoverSteps = { addr = 0x801F9758, type = "Callback", size = 0x40, source = "Step table for the ending desert flyover sequence." }
+g_EndingCreditsSteps = { addr = 0x801F9798, type = "Callback", size = 0xC, source = "Step table for the ending staff credits roll sequence." }
+g_SceneStateHandlers = { addr = 0x801F97A4, type = "Callback", size = 0x34, source = "table of Scene_ModeRun" }
+g_SceneActorDispatch = { addr = 0x801F97D8, type = "SceneActorCallback", size = 0x4, source = "scenario actor dispatch table" }
+g_EndingGlyphWidth = { addr = 0x801F97DC, type = "u8", size = 0x40, source = "ending roll lines set up by Scene_StartEndingXA and drawn as scrolling text: advance width per glyph" }
+g_EndingRollText = { addr = 0x801F981C, size = 0x5A0, source = "ending roll lines set up by Scene_StartEndingXA and drawn as scrolling text: line text table, -1 ends it" }
+g_SceneSaveMenuStepHandlers = { addr = 0x801F9DBC, type = "Callback", size = 0xC, source = "table Scene_RunSaveMenu dispatches by its mode, step or sub-step index" }
+g_Scenario17RunHandlers = { addr = 0x801F9DC8, type = "Callback", size = 0x4, source = "The 1-entry run callback table of scenario 17: D_801CD4C0[17] points at it." }
+g_Scenario17DispatchHandlers = { addr = 0x801F9DCC, type = "Callback", size = 0x4, source = "The 1-entry dispatch callback table of scenario 17: D_801CD510[17] points at it." }
+g_EndingRollLine = { addr = 0x801F9DD0, type = "u16", size = 0x2, source = "ending roll lines set up by Scene_StartEndingXA and drawn as scrolling text: first visible line" }
+g_EndingRollScroll = { addr = 0x801F9DD4, type = "u8", size = 0x1, source = "ending roll lines set up by Scene_StartEndingXA and drawn as scrolling text: pixel offset within the line" }
+g_EndingInputPressed = { addr = 0x801F9DD8, type = "u8", size = 0x1, source = "Set when the player presses confirm during the epilogue emblem hold." }

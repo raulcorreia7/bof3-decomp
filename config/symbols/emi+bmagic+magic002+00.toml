@@ -3,11 +3,11 @@ Battle_MarkDamaged = { addr = 0x800A9820, alias = true, source = "Marks the sele
 Battle_AllocEffect = { addr = 0x801E590C, type = "func", source = "Claims a free battle effect slot of the given size class and returns its index." }
 Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer, state and flag byte of the shared BattleEffect work record; every effect countdown calls it first. battle/03 owns the body." }
 g_BattleEffects = { addr = 0x801EC330, type = "BattleEffect", size = 0x78, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
-D_801EC344 = { addr = 0x801EC344, type = "BattleEffectWordColumn", alias = true, source = "g_BattleEffects+0x14" }
+D_801EC344 = { addr = 0x801EC344, type = "BattleEffectWordColumn", size = 0x1, alias = true, source = "g_BattleEffects+0x14" }
 D_801EC350 = { addr = 0x801EC350, type = "BattleEffectWordColumn", alias = true, source = "g_BattleEffects+0x20" }
-D_801EC388 = { addr = 0x801EC388, type = "BattleEffectHalfColumn", alias = true, source = "g_BattleEffects+0x58" }
-g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
-g_BMagicOrbLightVector = { addr = 0x801EEC10, type = "SVECTOR", source = "Light direction vector used to shade the 3D orb sphere." }
+D_801EC388 = { addr = 0x801EC388, type = "BattleEffectHalfColumn", size = 0x1, alias = true, source = "g_BattleEffects+0x58" }
+g_BMagicModule = { addr = 0x801EEC00, type = "MagicModule", size = 0x10, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
+g_BMagicOrbLightVector = { addr = 0x801EEC10, type = "SVECTOR", size = 0x8, source = "Light direction vector used to shade the 3D orb sphere." }
 BMagic_DispatchMode = { addr = 0x801EEC18, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the module head's three callbacks in magic002." }
 BMagic_OrbSpawn = { addr = 0x801EEC78, type = "func", source = "Spawns a lit orb flying from the lead party member to the target." }
 BMagic_OrbWait = { addr = 0x801EEDE4, type = "func", source = "Waits until the lit orb finishes its dissolve timer before advancing mode." }

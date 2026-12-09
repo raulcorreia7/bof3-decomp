@@ -1,6 +1,6 @@
 ["emi/world02/area112/13"]
-g_AreaMapHeightOffset = { addr = 0x8010402A, type = "u16", source = "Height-table byte offset read as a scalar by func_801F2EA8; it is the same cell as AreaMapBundle.height_offset at 0x8010402A." }
-g_AreaModuleId = { addr = 0x801F2C00, source = "the EMI module id word every area image starts with, as the named area images" }
+g_AreaMapHeightOffset = { addr = 0x8010402A, type = "u16", size = 0x2, source = "Height-table byte offset read as a scalar by func_801F2EA8; it is the same cell as AreaMapBundle.height_offset at 0x8010402A." }
+g_AreaModuleId = { addr = 0x801F2C00, type = "u32", size = 0x4, source = "the EMI module id word every area image starts with, as the named area images" }
 jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x14, source = "The switch table of func_801F3730: 5 jump targets of its jr dispatch." }
 Area_RunStep = { addr = 0x801F2C18, type = "func", source = "dispatch table indexed by the actor header.step" }
 Area_RelayChangeArea = { addr = 0x801F3558, type = "func", source = "picks the destination area from story flags 52 and 53" }
@@ -17,7 +17,7 @@ Area_RunMode = { addr = 0x801F3E14, type = "func", source = "dispatch table inde
 Area_ActorSnapToGround = { addr = 0x801F3E58, type = "func", source = "Stores the ground height Area_HeightSample returns at the actor position, shifted left 16, at byte 0x3C and adds 1 to header.mode (byte 0x01)." }
 Area_DrawActorLightPillar = { addr = 0x801F3EA4, type = "func", source = "draws a light pillar at the actor's position" }
 Area_DrawLightPillar = { addr = 0x801F3EEC, type = "func", source = "Draws a pillar of light at pos: sixteen semi-transparent Gouraud quads from a ring of radius 32 at pos to the same ring 0x800 units higher, shaded 0x20 or 0x24 by the frame parity and stepped by 4 per segment." }
-g_AreaStepHandlers = { addr = 0x801F41F8, source = "routine table dispatched by Area_RunStep (Step byte)" }
-g_AreaLoad = { addr = 0x801F48B8, size = 0x44, source = "Area program header." }
-g_PartyMemberMessages = { addr = 0x801F48FC, size = 0xC, source = "Tag and message id pairs of the party member talk: UI_MessageShowParty matches each tags[i] against byte 0 of a party member row and starts messages[i] with UI_MessageStartArea." }
-g_AreaModeHandlers = { addr = 0x801F493C, source = "table of Area_RunMode" }
+g_AreaStepHandlers = { addr = 0x801F41F8, type = "Callback", size = 0x14, source = "routine table dispatched by Area_RunStep (Step byte)" }
+g_AreaLoad = { addr = 0x801F48B8, type = "AreaLoad", size = 0x44, source = "Area program header." }
+g_PartyMemberMessages = { addr = 0x801F48FC, type = "PartyMemberMessages", size = 0xC, source = "Tag and message id pairs of the party member talk: UI_MessageShowParty matches each tags[i] against byte 0 of a party member row and starts messages[i] with UI_MessageStartArea." }
+g_AreaModeHandlers = { addr = 0x801F493C, type = "Callback", size = 0x8, source = "table of Area_RunMode" }

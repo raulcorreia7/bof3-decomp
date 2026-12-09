@@ -1,8 +1,8 @@
 ["emi/world02/area093/13"]
-g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
-g_AreaExits = { addr = 0x801F2C44, source = "Exit records of the area program, 12 bytes each, read by Area_RequestLinkAtCell through AreaLoad.exits." }
-g_AreaSetupStream = { addr = 0x801F2C50, source = "Setup stream of the area program, run by Area_RunSetupStream when the area loads." }
-g_AreaScript0 = { addr = 0x801F2C68, source = "Actor script 0, run by Script_Run through AreaLoad.scripts." }
+g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
+g_AreaExits = { addr = 0x801F2C44, type = "u8", size = 0xC, source = "Exit records of the area program, 12 bytes each, read by Area_RequestLinkAtCell through AreaLoad.exits." }
+g_AreaSetupStream = { addr = 0x801F2C50, type = "u8", size = 0x18, source = "Setup stream of the area program, run by Area_RunSetupStream when the area loads." }
+g_AreaScript0 = { addr = 0x801F2C68, type = "u8", size = 0x4, source = "Actor script 0, run by Script_Run through AreaLoad.scripts." }
 g_AreaScripts = { addr = 0x801F2C6C, source = "Table of the area actor scripts, indexed by ScriptState.script_index." }
-g_AreaSetupChain0 = { addr = 0x801F2C70, source = "Setup chain 0 of the area program, read by the actor turn and wander steps through AreaLoad.setup_lists." }
-g_AreaSetupLists = { addr = 0x801F2C90, source = "Table of the area program setup chains, indexed by message id." }
+g_AreaSetupChain0 = { addr = 0x801F2C70, type = "u8", size = 0x20, source = "Setup chain 0 of the area program, read by the actor turn and wander steps through AreaLoad.setup_lists." }
+g_AreaSetupLists = { addr = 0x801F2C90, size = 0x4, source = "Table of the area program setup chains, indexed by message id." }

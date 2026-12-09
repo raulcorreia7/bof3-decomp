@@ -1,6 +1,6 @@
 ["emi/world03/area149/13"]
 D_801448EE_U16 = { addr = 0x801448EE, type = "u16", size = 0x2, alias = true, source = "The scene event countdown D_801448EE stepped as an unsigned halfword." }
-g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
+g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_RunMode = { addr = 0x801F2C04, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_LiftCameraStart = { addr = 0x801F2C48, type = "func", source = "sets the camera distance and refresh count and marks the party records" }
 Area_DrawScreenTintOp = { addr = 0x801F2CB4, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
@@ -11,6 +11,6 @@ Area_RunSubStep = { addr = 0x801F2EFC, type = "func", source = "dispatch table i
 Area_LiftDustSpawn = { addr = 0x801F3140, type = "func", source = "spawns dust effects every fourth frame across a span" }
 Area_SceneRunEvent = { addr = 0x801F3460, type = "func", source = "Runs the area's scene event: pans the camera between the Caer Xhan and station edges, then requests the Myria Station or Caer Xhan lift area change." }
 Area_LiftRideInit = { addr = 0x801F36CC, type = "func", source = "sets the focus and offsets on entry from the previous area" }
-g_AreaModeHandlers = { addr = 0x801F37D0, source = "routine table dispatched by Area_RunMode (Mode byte)" }
+g_AreaModeHandlers = { addr = 0x801F37D0, type = "Callback", size = 0xD6C, source = "routine table dispatched by Area_RunMode (Mode byte) Size: the gap to the next row, an upper bound." }
 g_AreaLoad = { addr = 0x801F453C, size = 0x44, source = "Area program header." }
-g_AreaSubStepHandlers = { addr = 0x801F4580, source = "table of Area_RunSubStep" }
+g_AreaSubStepHandlers = { addr = 0x801F4580, type = "Callback", size = 0x10, source = "table of Area_RunSubStep" }

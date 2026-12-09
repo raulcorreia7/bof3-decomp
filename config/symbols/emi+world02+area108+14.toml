@@ -1,5 +1,5 @@
 ["emi/world02/area108/14"]
-g_AreaModuleId = { addr = 0x801F2C00, source = "the EMI module id word every area image starts with, as the named area images" }
+g_AreaModuleId = { addr = 0x801F2C00, type = "u32", size = 0x4, source = "the EMI module id word every area image starts with, as the named area images" }
 jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x18, source = "The switch table of func_801F4414: 6 jump targets of its jr dispatch." }
 jtbl_801F2C1C = { addr = 0x801F2C1C, type = "Callback", size = 0x28, source = "The switch table of func_801F50F0: 10 jump targets of its jr dispatch." }
 Area_ZombieDragonShardsUpdate = { addr = 0x801F2C44, type = "func", source = "Dispatches the shard effect's mode routines; port routine at the same address as evidence" }
@@ -53,8 +53,8 @@ Area_TestCellFacing = { addr = 0x801F4F60, type = "func", source = "finds the ce
 Area_ZombieDragonPlaceEvent = { addr = 0x801F50F0, type = "func", source = "event tail with the placement steps" }
 Area_SetCellsRaised = { addr = 0x801F55F0, type = "func", source = "raises or lowers the four listed cells by height and code" }
 Area_DoNothing = { addr = 0x801F56E0, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
-g_AreaZombieDragonShardsModeHandlers = { addr = 0x801F56E8, source = "routine table dispatched by Area_ZombieDragonShardsUpdate (Mode byte)" }
-g_AreaZombieDragonDiscModeHandlers = { addr = 0x801F56FC, source = "routine table dispatched by Area_ZombieDragonDiscUpdate (Mode byte)" }
-g_AreaStepHandlers = { addr = 0x801F5718, source = "table of Area_RunStep" }
+g_AreaZombieDragonShardsModeHandlers = { addr = 0x801F56E8, type = "Callback", size = 0xC, source = "routine table dispatched by Area_ZombieDragonShardsUpdate (Mode byte)" }
+g_AreaZombieDragonDiscModeHandlers = { addr = 0x801F56FC, type = "Callback", size = 0x1C, source = "routine table dispatched by Area_ZombieDragonDiscUpdate (Mode byte)" }
+g_AreaStepHandlers = { addr = 0x801F5718, type = "Callback", size = 0x10, source = "table of Area_RunStep" }
 g_AreaLoad = { addr = 0x801F6328, size = 0x44, source = "Area program header." }
-g_AreaSubStepHandlers = { addr = 0x801F63C4, source = "table of Area_RunSubStep" }
+g_AreaSubStepHandlers = { addr = 0x801F63C4, type = "Callback", size = 0x8, source = "table of Area_RunSubStep" }

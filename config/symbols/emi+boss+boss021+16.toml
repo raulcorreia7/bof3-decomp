@@ -1,7 +1,7 @@
 ["emi/boss/boss021/16"]
 Battle_ShowActorEntry = { addr = 0x800AC844, type = "func", alias = true, source = "Clears the hidden flag of the actor entry entry_id, which draws the battler again." }
 Battle_ClearActorEntry = { addr = 0x800AC934, alias = true }
-g_EmiOverlayHeader = { addr = 0x800C1800, source = "the overlay prologue word every overlay starts with, as the menu and commu images" }
+g_EmiOverlayHeader = { addr = 0x800C1800, type = "OverlayHeader", size = 0x4, source = "the overlay prologue word every overlay starts with, as the menu and commu images" }
 jtbl_800C1804 = { addr = 0x800C1804, type = "Callback", size = 0x18, source = "The switch table of Boss_RunBattleEvent: 6 jump targets of its jr dispatch." }
 Boss_RunMode = { addr = 0x800C181C, type = "func", source = "body runs the table the task mode byte selects" }
 Boss_InitEnemyScript = { addr = 0x800C1860, type = "func", source = "body points the enemy at its script, mode handler and steps (Boss_StartEnemyScript)" }
@@ -21,15 +21,15 @@ Boss_InstallBattleHooks = { addr = 0x800C1AD0, type = "func", source = "Installs
 Boss_RunBattleEvent = { addr = 0x800C1B08, type = "func", source = "Handles the boss battle events of boss021: g_BossBattleEventHook calls it with the event mode (0 to 6) from the battle loop and tests its u8 result." }
 Boss_ChooseBattleEnding = { addr = 0x800C1C18, type = "func", source = "Chooses how the boss battle of boss021 ends (g_BattleChooseEndingHook). On victory sets script variable 0 to 0x0A, runs Battle_EndVictory; otherwise runs Battle_EndDefeat." }
 Boss_EndBattle = { addr = 0x800C1C64, type = "func", source = "Ends the boss battle of boss021 (g_BattleEndHook): runs Battle_ShowActorEntry(0), clears work byte 0x2A of the actor func_800AC754(0) returns, selects its script 4 and runs func_800AC934 for slots 1 and 2." }
-g_BossEmitaiEnemyScript = { addr = 0x800C1CB0, source = "enemy script passed to Boss_StartEnemyScript" }
-g_BossGolemScripts = { addr = 0x800C1CBC, source = "Animation script ids for Emitai's companion." }
+g_BossEmitaiEnemyScript = { addr = 0x800C1CB0, type = "u8", size = 0xC, source = "enemy script passed to Boss_StartEnemyScript" }
+g_BossGolemScripts = { addr = 0x800C1CBC, type = "u8", size = 0xC, source = "Animation script ids for Emitai's companion." }
 g_BossEnemyActions = { addr = 0x800C1CC8, source = "enemy actions passed to Boss_StartEnemyScript" }
-g_BossGolemSoundIds = { addr = 0x800C1CD0, source = "Sound effect ids for Emitai's companion." }
-g_BossModeHandlers = { addr = 0x800C1CD8, source = "table of Boss_RunMode" }
-g_BossStepHandlers = { addr = 0x800C1D08, source = "table of Boss_RunStep" }
-g_BossEnemyScriptModeHandlers = { addr = 0x800C1D20, source = "table of Boss_EnemyScriptMode" }
-g_BossGolemModeHandlers = { addr = 0x800C1D2C, source = "table Boss_UpdateModeEnemy2 dispatches by its mode, step or sub-step index" }
-g_BossGolemScriptHandlers = { addr = 0x800C1D5C, source = "table Boss_EnemyScriptModeEnemy2 dispatches by its mode, step or sub-step index" }
+g_BossGolemSoundIds = { addr = 0x800C1CD0, type = "u16", size = 0x8, source = "Sound effect ids for Emitai's companion." }
+g_BossModeHandlers = { addr = 0x800C1CD8, type = "Callback", size = 0x30, source = "table of Boss_RunMode" }
+g_BossStepHandlers = { addr = 0x800C1D08, type = "Callback", size = 0x18, source = "table of Boss_RunStep" }
+g_BossEnemyScriptModeHandlers = { addr = 0x800C1D20, type = "Callback", size = 0xC, source = "table of Boss_EnemyScriptMode" }
+g_BossGolemModeHandlers = { addr = 0x800C1D2C, type = "Callback", size = 0x30, source = "table Boss_UpdateModeEnemy2 dispatches by its mode, step or sub-step index" }
+g_BossGolemScriptHandlers = { addr = 0x800C1D5C, type = "Callback", size = 0xC, source = "table Boss_EnemyScriptModeEnemy2 dispatches by its mode, step or sub-step index" }
 Battle_EnemyRequestStance = { addr = 0x801E35D8, type = "func", source = "script 0, or 8 when defending, then mode + 1" }
 Battle_EnemyUpdateIdle = { addr = 0x801E3638, type = "func", source = "Enemy mode 3: target flash steps and the confused sway." }
 Battle_EnemyModeStartAction = { addr = 0x801E3980, type = "func", source = "requests script 2, loads the timer from the enemy type, mode + 1" }

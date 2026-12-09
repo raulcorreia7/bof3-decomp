@@ -1,7 +1,7 @@
 ["emi/world02/area091/13"]
-g_MenuMasterStep = { addr = 0x801D4285, source = "Current step of the master menu (retail text Master), indexing the step handlers." }
-g_MenuMasterSubStep = { addr = 0x801D4286, source = "Current sub-step of the master menu that the step handlers advance." }
-g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
+g_MenuMasterStep = { addr = 0x801D4285, type = "u8", size = 0x1, source = "Current step of the master menu (retail text Master), indexing the step handlers." }
+g_MenuMasterSubStep = { addr = 0x801D4286, type = "u8", size = 0x1, source = "Current sub-step of the master menu that the step handlers advance." }
+g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_AnswerMasterFlowerJewel = { addr = 0x801F2C04, type = "func", source = "Answer callback: takes a Flower Jewel from the party and shows MSG_AREA091_MASTER_ACCEPT_APPRENTICE, or MSG_AREA091_MASTER_NO_ITEM without one, or the farewell." }
 Area_AnswerMasterSubStep3 = { addr = 0x801F2C84, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_AnswerMasterSubStep5 = { addr = 0x801F2CB4, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
@@ -9,5 +9,5 @@ Area_AnswerMasterFarewell = { addr = 0x801F2CE4, type = "func", source = "Answer
 Area_AnswerMasterFarewell_801F2D28 = { addr = 0x801F2D28, type = "func", source = "Second copy of the answer callback for MSG_AREA091_MASTER_FAREWELL." }
 Area_RunSubStep = { addr = 0x801F2D6C, type = "func", source = "dispatch table indexed by the actor unk_04" }
 Area_StartMasterEvent = { addr = 0x801F35BC, type = "func", source = "Scene event mode SCENE_EVENT_MASTER" }
-g_AreaSubStepHandlers = { addr = 0x801F3B44, source = "table of Area_RunSubStep" }
+g_AreaSubStepHandlers = { addr = 0x801F3B44, type = "Callback", size = 0x1C, source = "table of Area_RunSubStep" }
 g_AreaLoad = { addr = 0x801F3B60, size = 0x44, source = "Area program header." }

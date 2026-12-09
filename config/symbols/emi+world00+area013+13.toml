@@ -1,9 +1,9 @@
 ["emi/world00/area013/13"]
-g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
+g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_AnswerPickMessageScript = { addr = 0x801F2C04, type = "func", source = "choice selects the message and script variable" }
 Area_ClearCellCodes = { addr = 0x801F2C54, type = "func", source = "a run of Area_CellSetCode calls" }
 Area_SkipScriptUnlessNina = { addr = 0x801F2CAC, type = "func", source = "skips script bytes unless CHAR_ID_NINA_ADULT leads" }
 Area_WalkToGateX = { addr = 0x801F2CEC, type = "func", source = "Walks the actor horizontally toward the farm gate column." }
 Area_WalkToExitY = { addr = 0x801F2D88, type = "func", source = "Walks the actor north toward the farm exit row." }
 Area_RotateActorDirection = { addr = 0x801F2E18, type = "func", source = "direction + 1 modulo 8" }
-g_AreaAnswerMessages = { addr = 0x801F4344, source = "Message ids indexed by the player's answer choice." }
+g_AreaAnswerMessages = { addr = 0x801F4344, type = "u16", size = 0x4, source = "Message ids indexed by the player's answer choice." }

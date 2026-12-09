@@ -4,10 +4,10 @@ Battle_MarkDamaged = { addr = 0x800A9820, alias = true, source = "Marks the sele
 Battle_ProjectRange = { addr = 0x800AF764, alias = true, source = "Projects the battle range to the screen." }
 Battle_AllocEffect = { addr = 0x801E590C, alias = true, source = "Claims a free battle effect slot." }
 Effect_Reset = { addr = 0x801E5988, type = "func", alias = true, source = "Clears every timer, state and flag byte of the shared BattleEffect work record; every effect countdown calls it first. battle/03 owns the body." }
-g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
-g_BattleEffects = { addr = 0x801EC330, alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
+g_BattleEffectBattler = { addr = 0x801EB4E0, type = "PartyMember*", size = 0x4, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
+g_BattleEffects = { addr = 0x801EC330, type = "BattleEffect", alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
-g_BMagicRingModeHandlers = { addr = 0x801EEC04, type = "BMagicActorStepHandlers", source = "The routines of the task, run by header.mode: start, expand, finish." }
+g_BMagicRingModeHandlers = { addr = 0x801EEC04, type = "BMagicActorStepHandlers", size = 0xC, source = "The routines of the task, run by header.mode: start, expand, finish." }
 Effect_DrawActor = { addr = 0x801EEC10, type = "func", source = "The module entry: runs the task step that header.mode selects from g_BMagicRingModeHandlers, then, while the effect is flagged, draws the red disc, the actor matrix and the shade behind the battlers." }
 BMagic_RingStart = { addr = 0x801EECCC, type = "func", source = "Task mode 0: copies the selected actor's facing and position into the task, starts BMAGIC_RING_COUNT ring bands BMAGIC_RING_STAGGER frames apart, copies the battle palette with its high bit set, queues the selection sound and applies the damage flags." }
 BMagic_RingExpand = { addr = 0x801EEE3C, type = "func", source = "Task mode 1: raises the disc radius step (byte 0x09) and the shade level (byte 0x0A) by one per frame; at BMAGIC_RING_EXPAND_LIMIT advances header.mode." }
@@ -21,4 +21,4 @@ BMagic_RingBandDraw = { addr = 0x801EF240, type = "func", source = "Draws the ri
 Effect_SetActorMatrix = { addr = 0x801EF700, type = "func", source = "Sets the actor's GTE matrix from its coordinates and half its vertical span, times the camera in magic055 (Ebonfire)." }
 BMagic_RingDrawDisc = { addr = 0x801EF7B0, type = "func", source = "Draws the disc of 8 semi-transparent triangles around the task's screen point, the radius twice the radius step plus 32 and the centre red by the radius step times 10." }
 BMagic_RingDrawShade = { addr = 0x801EF9E4, type = "func", source = "Draws the shade: 8 semi-transparent triangles of radius 0x120 behind the battlers, subtractive, the centre shaded by the shade level (byte 0x0A) times 12." }
-g_BMagicRingBandModeHandlers = { addr = 0x801EFC64, source = "The routines of a ring band, run by header.mode: wait, shrink, end, and one that no mode reaches." }
+g_BMagicRingBandModeHandlers = { addr = 0x801EFC64, type = "Callback", size = 0x10, source = "The routines of a ring band, run by header.mode: wait, shrink, end, and one that no mode reaches." }

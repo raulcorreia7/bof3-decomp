@@ -1,5 +1,5 @@
 ["emi/world01/area052/13"]
-g_AreaModuleId = { addr = 0x801F2C00, source = "the EMI module id word every area image starts with, as the named area images" }
+g_AreaModuleId = { addr = 0x801F2C00, type = "u32", size = 0x4, source = "the EMI module id word every area image starts with, as the named area images" }
 jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0xC0, source = "The switch table of func_801F3F34: 48 jump targets of its jr dispatch." }
 Area_RunMode = { addr = 0x801F2CC4, type = "func", source = "body runs the table the task mode or step selects" }
 Area_EffectBurstRun = { addr = 0x801F2DCC, type = "func", source = "spawns a row burst every fourth frame up to its count while updating the rows" }
@@ -20,4 +20,4 @@ Area_BlockRestore = { addr = 0x801F3C4C, type = "func", source = "restores the b
 Area_IsPartyInRect = { addr = 0x801F3D44, type = "func", source = "true when any party member stands inside the rectangle picked by the scene step" }
 Area_ClearSceneFlag37 = { addr = 0x801F4268, type = "func", source = "clears scene flag 37" }
 Area_BlockShiftXBack = { addr = 0x801F43B0, type = "func", source = "shifts the block back along x" }
-g_AreaModeHandlers = { addr = 0x801F44B8, source = "routine table dispatched by Area_RunMode (Mode byte)" }
+g_AreaModeHandlers = { addr = 0x801F44B8, type = "Callback", size = 0xC, source = "routine table dispatched by Area_RunMode (Mode byte)" }

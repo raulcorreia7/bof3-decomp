@@ -1,12 +1,12 @@
 ["emi/bmagic/magic102/03"]
-D_1F800034_U16 = { addr = 0x1F800034, type = "u16", alias = true, field = "g_ScratchPad.screen[0]", source = "ScratchPad.unk_34 read as unsigned halfwords x and y: the output RotTransPers writes." }
+D_1F800034_U16 = { addr = 0x1F800034, type = "u16", size = 0x4, alias = true, field = "g_ScratchPad.screen[0]", source = "ScratchPad.unk_34 read as unsigned halfwords x and y: the output RotTransPers writes." }
 Battle_MarkDamaged = { addr = 0x800A9820, alias = true, source = "Marks the selected battlers as damaged." }
 Battle_SlotIsBlocked = { addr = 0x801DB524, alias = true, source = "Tells whether a battler slot can not be selected." }
 Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer, state and flag byte of the shared BattleEffect work record; every effect countdown calls it first. battle/03 owns the body." }
-g_BattleEnemyBattlers = { addr = 0x801EB630, alias = true }
-g_BattleEffects = { addr = 0x801EC330, alias = true }
-g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
-g_BMagicOverlayModeHandlers = { addr = 0x801EEC04, source = "Overlay top-level mode handler table immediately following g_BMagicModule." }
+g_BattleEnemyBattlers = { addr = 0x801EB630, type = "EnemyBattler", alias = true }
+g_BattleEffects = { addr = 0x801EC330, type = "BattleEffect", alias = true }
+g_BMagicModule = { addr = 0x801EEC00, type = "MagicModule", source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
+g_BMagicOverlayModeHandlers = { addr = 0x801EEC04, type = "BMagicCastStepHandlers", size = 0x10, source = "Overlay top-level mode handler table immediately following g_BMagicModule." }
 BMagic_UpdateStepHandlers = { addr = 0x801EEC14, type = "func", source = "Runs the handler that the active battler's mode selects from the module head's four-handler table." }
 BMagic_QuakeStart = { addr = 0x801EEC80, type = "func", source = "Quake effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_QuakeRumble = { addr = 0x801EF218, type = "func", source = "Quake effect routine: rumble. Role read from the body, with the port's routine at the same address as evidence." }
@@ -17,4 +17,4 @@ Effect_DrawShadedQuads = { addr = 0x801F016C, type = "func", source = "Draws the
 BMagic_QuakeMapCellDrawSpinQuads = { addr = 0x801F0488, type = "func", source = "Quake effect routine: map cell draw spin quads. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_QuakeDrawGroundSprite = { addr = 0x801F0778, type = "func", source = "Draws one sprite of a scene record as an FT4 primitive like Area_SceneDrawSprite, with its depth from Area_HeightSample under its origin, so the sprite stands on the ground." }
 BMagic_QuakeSampleWave = { addr = 0x801F0ADC, type = "func", source = "Samples the bilinearly interpolated Quake ripple height at a map coordinate." }
-g_BMagicQuakeOriginOffsets = { addr = 0x801F0C94, size = 0x8, source = "Eight bytes." }
+g_BMagicQuakeOriginOffsets = { addr = 0x801F0C94, type = "s8", size = 0x8, source = "Eight bytes." }

@@ -1,6 +1,6 @@
 ["emi/boss/boss008/16"]
 Battle_ShowActorEntry = { addr = 0x800AC844, type = "func", alias = true, source = "Clears the hidden flag of the actor entry entry_id, which draws the battler again." }
-g_EmiOverlayHeader = { addr = 0x800C1800, source = "the overlay prologue word every overlay starts with, as the menu and commu images" }
+g_EmiOverlayHeader = { addr = 0x800C1800, type = "OverlayHeader", size = 0x4, source = "the overlay prologue word every overlay starts with, as the menu and commu images" }
 Boss_RunMode = { addr = 0x800C1804, type = "func", source = "body runs the table the task mode byte selects" }
 Boss_InitTorastScript = { addr = 0x800C1848, type = "func", source = "body points the enemy at its script, mode handler and steps (Boss_StartEnemyScript)" }
 Boss_RunStep = { addr = 0x800C18A0, type = "func", source = "body runs the table the task step byte selects" }
@@ -50,20 +50,20 @@ Boss_RunDoksenEvent = { addr = 0x800C22B8, type = "func", source = "Handles the 
 Boss_ChooseDoksenEnding = { addr = 0x800C22C0, type = "func", source = "Chooses how the boss battle of boss008 (set 4) ends (g_BattleChooseEndingHook). On victory sets script variable 0 to 0x44, runs Battle_EndVictory; otherwise runs Battle_EndDefeat." }
 Boss_EndDoksenBattle = { addr = 0x800C230C, type = "func", source = "Ends the boss battle of boss008, set 4 (g_BattleEndHook): runs Battle_ShowActorEntry(3), takes the actor func_800AC754(3) returns, finds scene record 0x83, plays script 0 and copies the halfwords at bytes 0x58 and 0x5A of the first enemy battler into it." }
 Boss_DrawGlowRing = { addr = 0x800C236C, type = "func", source = "Draws the 64-triangle colored glow ring around the defeated boss." }
-g_BossDissolveColors = { addr = 0x800C2640, source = "Rim RGB colors for each of the four elemental bosses." }
-g_BossElementalScripts = { addr = 0x800C264C, source = "Animation script ids for the elemental bosses." }
-g_BossElementalSoundIds = { addr = 0x800C2658, source = "Sound effect ids for the elemental bosses." }
-g_BossModeHandlers = { addr = 0x800C2660, source = "table of Boss_RunMode" }
-g_BossStepHandlers = { addr = 0x800C2690, source = "table of Boss_RunStep" }
-g_BossDefeatSubStepHandlers = { addr = 0x800C26A8, source = "Sub-step handlers for the elemental defeat sequence." }
-g_BossDissolveStepHandlers = { addr = 0x800C26B0, source = "Phase handlers for the elemental flash and shrink dissolve." }
-g_BossTorastScriptHandlers = { addr = 0x800C26C0, source = "table of Boss_RunTorastScript" }
-g_BossKassenModeHandlers = { addr = 0x800C26CC, source = "table Boss_UpdateModeEnemy2 dispatches by its mode, step or sub-step index" }
-g_BossKassenScriptHandlers = { addr = 0x800C26FC, source = "table Boss_EnemyScriptModeEnemy2 dispatches by its mode, step or sub-step index" }
-g_BossGaltelModeHandlers = { addr = 0x800C2708, source = "table of Boss_UpdateModeEnemy3: the routine its mode byte selects" }
-g_BossGaltelScriptHandlers = { addr = 0x800C2738, source = "table of Boss_EnemyScriptModeEnemy3: the routine its mode byte selects" }
-g_BossDoksenModeHandlers = { addr = 0x800C2744, source = "table of Boss_UpdateModeEnemy4: the routine its mode byte selects" }
-g_BossDoksenScriptHandlers = { addr = 0x800C2774, source = "table of Boss_EnemyScriptModeEnemy4: the routine its mode byte selects" }
+g_BossDissolveColors = { addr = 0x800C2640, type = "RGBU8", size = 0xC, source = "Rim RGB colors for each of the four elemental bosses." }
+g_BossElementalScripts = { addr = 0x800C264C, type = "u8", size = 0xC, source = "Animation script ids for the elemental bosses." }
+g_BossElementalSoundIds = { addr = 0x800C2658, type = "u16", size = 0x8, source = "Sound effect ids for the elemental bosses." }
+g_BossModeHandlers = { addr = 0x800C2660, type = "Callback", size = 0x30, source = "table of Boss_RunMode" }
+g_BossStepHandlers = { addr = 0x800C2690, type = "Callback", size = 0x18, source = "table of Boss_RunStep" }
+g_BossDefeatSubStepHandlers = { addr = 0x800C26A8, type = "Callback", size = 0x8, source = "Sub-step handlers for the elemental defeat sequence." }
+g_BossDissolveStepHandlers = { addr = 0x800C26B0, type = "Callback", size = 0x10, source = "Phase handlers for the elemental flash and shrink dissolve." }
+g_BossTorastScriptHandlers = { addr = 0x800C26C0, type = "Callback", size = 0xC, source = "table of Boss_RunTorastScript" }
+g_BossKassenModeHandlers = { addr = 0x800C26CC, type = "Callback", size = 0x30, source = "table Boss_UpdateModeEnemy2 dispatches by its mode, step or sub-step index" }
+g_BossKassenScriptHandlers = { addr = 0x800C26FC, type = "Callback", size = 0xC, source = "table Boss_EnemyScriptModeEnemy2 dispatches by its mode, step or sub-step index" }
+g_BossGaltelModeHandlers = { addr = 0x800C2708, type = "Callback", size = 0x30, source = "table of Boss_UpdateModeEnemy3: the routine its mode byte selects" }
+g_BossGaltelScriptHandlers = { addr = 0x800C2738, type = "Callback", size = 0xC, source = "table of Boss_EnemyScriptModeEnemy3: the routine its mode byte selects" }
+g_BossDoksenModeHandlers = { addr = 0x800C2744, type = "Callback", size = 0x30, source = "table of Boss_UpdateModeEnemy4: the routine its mode byte selects" }
+g_BossDoksenScriptHandlers = { addr = 0x800C2774, type = "Callback", size = 0xC, source = "table of Boss_EnemyScriptModeEnemy4: the routine its mode byte selects" }
 Battle_EndVictory = { addr = 0x801DDED8, type = "func", alias = true, source = "Ends the battle in victory: sets the battle phase to the result mode at step 1, which plays the victory sequence, poses the party and opens the result panel. Boss battles call it from their ending hook when the result is a victory." }
 Battle_EndDefeat = { addr = 0x801DDF00, type = "func", alias = true, source = "Ends the battle in defeat: sets the battle phase to the result mode at step 2, which plays the defeat sequence and shows the defeat message. Boss battles call it from their ending hook when the result is not a victory." }
 Battle_EnemyRequestStance = { addr = 0x801E35D8, type = "func", source = "script 0, or 8 when defending, then mode + 1" }

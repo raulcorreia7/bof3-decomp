@@ -3,7 +3,7 @@ Battle_FindActorByEntry = { addr = 0x800AC7D0, type = "func", source = "battle r
 Battle_ShowActorEntry = { addr = 0x800AC844, type = "func", alias = true, source = "Clears the hidden flag of the actor entry entry_id, which draws the battler again." }
 Battle_CopyActorEntry = { addr = 0x800AC870, type = "func", alias = true, source = "Copies a record into the actor entry entry_id: mode 0 copies its state fields and marks the entry, mode 1 copies its position." }
 Battle_ClearActorEntry = { addr = 0x800AC934, alias = true }
-g_EmiOverlayHeader = { addr = 0x800C1800, source = "the overlay prologue word every overlay starts with, as the menu and commu images" }
+g_EmiOverlayHeader = { addr = 0x800C1800, type = "OverlayHeader", size = 0x4, source = "the overlay prologue word every overlay starts with, as the menu and commu images" }
 Boss_RunMode = { addr = 0x800C1804, type = "func", source = "body runs the table the task mode byte selects" }
 Boss_InitEnemyScript = { addr = 0x800C1848, type = "func", source = "body points the enemy at its script, mode handler and steps (Boss_StartEnemyScript)" }
 Boss_RunStep = { addr = 0x800C18A0, type = "func", source = "body runs the table the task step byte selects" }
@@ -39,17 +39,17 @@ Boss_InstallSample1Hooks = { addr = 0x800C1F08, type = "func", source = "Install
 Boss_RunSample1Event = { addr = 0x800C1F40, type = "func", source = "Handles the boss battle events of boss002 (set 3): ignores every event mode and returns 0." }
 Boss_ChooseSample1Ending = { addr = 0x800C1F48, type = "func", source = "Chooses how the boss battle of boss002 (set 3) ends (g_BattleChooseEndingHook). On victory sets g_ScenarioState.step_05 to 5, runs Battle_EndVictory; otherwise runs Battle_EndDefeat." }
 Boss_EndSample1Battle = { addr = 0x800C1F94, type = "func", source = "Ends the boss battle of boss002 (set 3): the battle-end hook (g_BattleEndHook) of this set, which does nothing." }
-g_BossNueScripts = { addr = 0x800C1F9C, source = "Animation script ids for Nue." }
-g_BossNueSoundIds = { addr = 0x800C1FAC, source = "Sound effect ids for Nue's forest and cave encounters." }
-g_BossSample1SoundIds = { addr = 0x800C1FB4, source = "Sound effect ids for Nue's rematch encounter." }
-g_BossModeHandlers = { addr = 0x800C1FBC, source = "table of Boss_RunMode" }
-g_BossStepHandlers = { addr = 0x800C1FEC, source = "table of Boss_RunStep" }
-g_BossEnemyScriptModeHandlers = { addr = 0x800C1FF4, source = "table of Boss_EnemyScriptMode" }
-g_BossNueCaveModeHandlers = { addr = 0x800C2000, source = "table Boss_UpdateModeEnemy2 dispatches by its mode, step or sub-step index" }
-g_BossNueCaveHitStepHandlers = { addr = 0x800C2030, source = "table of Boss_UpdateStepEnemy2: the routine its step byte selects" }
-g_BossNueCaveScriptHandlers = { addr = 0x800C2048, source = "table of Boss_EnemyScriptModeEnemy2: the routine its mode byte selects" }
-g_BossSample1ModeHandlers = { addr = 0x800C2054, source = "table of Boss_UpdateModeEnemy3: the routine its mode byte selects" }
-g_BossSample1ScriptHandlers = { addr = 0x800C2084, source = "table of Boss_EnemyScriptModeEnemy3: the routine its mode byte selects" }
+g_BossNueScripts = { addr = 0x800C1F9C, type = "u8", size = 0x10, source = "Animation script ids for Nue." }
+g_BossNueSoundIds = { addr = 0x800C1FAC, type = "u16", size = 0x8, source = "Sound effect ids for Nue's forest and cave encounters." }
+g_BossSample1SoundIds = { addr = 0x800C1FB4, type = "u16", size = 0x8, source = "Sound effect ids for Nue's rematch encounter." }
+g_BossModeHandlers = { addr = 0x800C1FBC, type = "Callback", size = 0x30, source = "table of Boss_RunMode" }
+g_BossStepHandlers = { addr = 0x800C1FEC, type = "Callback", size = 0x8, source = "table of Boss_RunStep" }
+g_BossEnemyScriptModeHandlers = { addr = 0x800C1FF4, type = "Callback", size = 0xC, source = "table of Boss_EnemyScriptMode" }
+g_BossNueCaveModeHandlers = { addr = 0x800C2000, type = "Callback", size = 0x30, source = "table Boss_UpdateModeEnemy2 dispatches by its mode, step or sub-step index" }
+g_BossNueCaveHitStepHandlers = { addr = 0x800C2030, type = "Callback", size = 0x18, source = "table of Boss_UpdateStepEnemy2: the routine its step byte selects" }
+g_BossNueCaveScriptHandlers = { addr = 0x800C2048, type = "Callback", size = 0xC, source = "table of Boss_EnemyScriptModeEnemy2: the routine its mode byte selects" }
+g_BossSample1ModeHandlers = { addr = 0x800C2054, type = "Callback", size = 0x30, source = "table of Boss_UpdateModeEnemy3: the routine its mode byte selects" }
+g_BossSample1ScriptHandlers = { addr = 0x800C2084, type = "Callback", size = 0xC, source = "table of Boss_EnemyScriptModeEnemy3: the routine its mode byte selects" }
 Battle_EndVictory = { addr = 0x801DDED8, type = "func", alias = true, source = "Ends the battle in victory: sets the battle phase to the result mode at step 1, which plays the victory sequence, poses the party and opens the result panel. Boss battles call it from their ending hook when the result is a victory." }
 Battle_EndDefeat = { addr = 0x801DDF00, type = "func", alias = true, source = "Ends the battle in defeat: sets the battle phase to the result mode at step 2, which plays the defeat sequence and shows the defeat message. Boss battles call it from their ending hook when the result is not a victory." }
 Battle_EnemyRequestStance = { addr = 0x801E35D8, type = "func", source = "script 0, or 8 when defending, then mode + 1" }

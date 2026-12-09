@@ -1,5 +1,5 @@
 ["emi/world04/area158/13"]
-g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
+g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_RunStep = { addr = 0x801F2C04, type = "func", source = "dispatch table indexed by the actor header.step" }
 Area_ActorAdvanceWhenPartyNear = { addr = 0x801F2DB8, type = "func", source = "Runs Area_Update after Area_WorldMapAdvanceWhenPartyNear, which adds 1 to header.step (byte 0x02) and plays SE EMI_SE_ID(2, 0) when g_GameRequest is 0, once the party is within half a cell of the work cell along one axis and within a cell of it along the other (axes by direction)." }
 Area_SlideScreenOffBottom = { addr = 0x801F2EF8, type = "func", source = "Subtracts 0x20 from the actor screen_y and adds 1 to header.step (byte 0x02) once it is below -0xFF; then runs Area_Update." }

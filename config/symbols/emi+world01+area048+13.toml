@@ -1,5 +1,5 @@
 ["emi/world01/area048/13"]
-g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
+g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_RunMode = { addr = 0x801F2C04, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_BeamBarrierStart = { addr = 0x801F2C48, type = "func", source = "picks one beam or two by scene flag 13" }
 Area_BeamBarrierOneBeam = { addr = 0x801F2CA4, type = "func", source = "one beam row; turns the party member in its cells" }
@@ -33,5 +33,5 @@ Area_PoseByLightCount = { addr = 0x801F4AB4, type = "func", source = "sets the a
 Area_LightCountReset = { addr = 0x801F4B40, type = "func", source = "zeroes the lamp count" }
 Area_TestArriveTrigger = { addr = 0x801F4C28, type = "func", source = "sets scene event mode 3 on three arrival cells" }
 Area_PlayCellTypeSound = { addr = 0x801F4D2C, type = "func", source = "plays SE 12 on cell type 5" }
-g_AreaModeHandlers = { addr = 0x801F4D68, source = "table of Area_RunMode" }
+g_AreaModeHandlers = { addr = 0x801F4D68, type = "Callback", size = 0x10, source = "table of Area_RunMode" }
 g_AreaLoad = { addr = 0x801F63B4, size = 0x44, source = "Area program header." }

@@ -1,6 +1,6 @@
 ["emi/plchar/plp567/00"]
 Actor_EndRoute = { addr = 0x801B2D54, type = "func", source = "a handler another image defines; its table here lists it" }
-g_PlCharModuleId = { addr = 0x801CE400, source = "the overlay prologue word every overlay starts with, as the menu and commu images" }
+g_PlCharModuleId = { addr = 0x801CE400, type = "u32", size = 0x4, source = "the overlay prologue word every overlay starts with, as the menu and commu images" }
 PlChar_UpdateMomoRouteMode = { addr = 0x801CE404, type = "func", source = "Runs the step table, selected by header.step, of the mode that moves Momo along its route: the turn toward the route facing, then the route script." }
 PlChar_StartTurn = { addr = 0x801CE448, type = "func", source = "Starts the character turn: picks the farther of this image's two turn facings from direction, stores it in byte 0x03 and its Actor_GetTurnStep sign in param.turn_step, sets timer to 2 and advances header.step." }
 PlChar_RunStepScriptMomo = { addr = 0x801CE514, type = "func", source = "Runs one step of the character route script with this image's turn facings: selects the turn script of direction, or counts the step timer down and runs the next script. It is the step-table copy of Momo, route 0 of this image's party row (the task's byte 0x2C selects the route)." }
@@ -38,13 +38,13 @@ PlChar_SpawnActor = { addr = 0x801D04EC, type = "func", source = "Claims a free 
 PlChar_CheckFacingCell = { addr = 0x801D05D0, type = "func", source = "Returns 1 when the cell two facing steps ahead of the character holds a record (Actor_FindInRange) or has map cell code 0xF2, also testing the next cell when the x or y fraction is nonzero." }
 PlChar_UpdateCharacterRouteMode = { addr = 0x801D0704, type = "func", source = "indexed by the actor unk_2C over: PlChar_UpdateMomoRouteMode, PlChar_UpdatePecoRouteMode, PlChar_UpdateRyuAdultRouteMode" }
 PlChar_UpdateCharacterMode = { addr = 0x801D0748, type = "func", source = "indexed by the actor unk_2C over: PlChar_UpdateLinkSlotMode, PlChar_RunPersonalActionMode, PlChar_RunWalkInteractMode" }
-g_PlCharMomoRouteStepHandlers = { addr = 0x801D078C, source = "table PlChar_UpdateMomoRouteMode dispatches by its mode, step or sub-step index" }
-g_PlCharLinkSlotStepHandlers = { addr = 0x801D0798, source = "table PlChar_UpdateLinkSlotMode dispatches by its mode, step or sub-step index" }
-g_PlCharPecoRouteStepHandlers = { addr = 0x801D07A4, source = "table PlChar_UpdatePecoRouteMode dispatches by its mode, step or sub-step index" }
-g_PlCharPersonalActionStepHandlers = { addr = 0x801D07B0, source = "table PlChar_RunPersonalActionMode dispatches by its mode, step or sub-step index" }
-g_PlCharPersonalActionSubStepHandlers = { addr = 0x801D07B8, source = "table of PlChar_RunPersonalActionSubMode" }
-g_PlCharFacingTurnSubStepHandlers = { addr = 0x801D07CC, source = "table of PlChar_RunFacingTurnSubMode" }
-g_PlCharRyuAdultRouteStepHandlers = { addr = 0x801D07D8, source = "table PlChar_UpdateRyuAdultRouteMode dispatches by its mode, step or sub-step index" }
-g_PlCharWalkInteractStepHandlers = { addr = 0x801D07E4, source = "table PlChar_RunWalkInteractMode dispatches by its mode, step or sub-step index" }
-g_PlCharRouteModeHandlers = { addr = 0x801D07F0, source = "table of PlChar_UpdateCharacterRouteMode" }
-g_PlCharCharacterModeHandlers = { addr = 0x801D07FC, source = "table of PlChar_UpdateCharacterMode" }
+g_PlCharMomoRouteStepHandlers = { addr = 0x801D078C, type = "Callback", size = 0xC, source = "table PlChar_UpdateMomoRouteMode dispatches by its mode, step or sub-step index" }
+g_PlCharLinkSlotStepHandlers = { addr = 0x801D0798, type = "Callback", size = 0xC, source = "table PlChar_UpdateLinkSlotMode dispatches by its mode, step or sub-step index" }
+g_PlCharPecoRouteStepHandlers = { addr = 0x801D07A4, type = "Callback", size = 0xC, source = "table PlChar_UpdatePecoRouteMode dispatches by its mode, step or sub-step index" }
+g_PlCharPersonalActionStepHandlers = { addr = 0x801D07B0, type = "Callback", size = 0x8, source = "table PlChar_RunPersonalActionMode dispatches by its mode, step or sub-step index" }
+g_PlCharPersonalActionSubStepHandlers = { addr = 0x801D07B8, type = "Callback", size = 0x14, source = "table of PlChar_RunPersonalActionSubMode" }
+g_PlCharFacingTurnSubStepHandlers = { addr = 0x801D07CC, type = "Callback", size = 0xC, source = "table of PlChar_RunFacingTurnSubMode" }
+g_PlCharRyuAdultRouteStepHandlers = { addr = 0x801D07D8, type = "Callback", size = 0xC, source = "table PlChar_UpdateRyuAdultRouteMode dispatches by its mode, step or sub-step index" }
+g_PlCharWalkInteractStepHandlers = { addr = 0x801D07E4, type = "Callback", size = 0xC, source = "table PlChar_RunWalkInteractMode dispatches by its mode, step or sub-step index" }
+g_PlCharRouteModeHandlers = { addr = 0x801D07F0, type = "Callback", size = 0xC, source = "table of PlChar_UpdateCharacterRouteMode" }
+g_PlCharCharacterModeHandlers = { addr = 0x801D07FC, type = "Callback", size = 0xC, source = "table of PlChar_UpdateCharacterMode" }

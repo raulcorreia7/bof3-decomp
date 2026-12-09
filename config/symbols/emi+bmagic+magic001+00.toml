@@ -6,18 +6,18 @@ Battle_SetCellPaletteStp = { addr = 0x800AF8F0, type = "func", source = "Sets bi
 Battle_ClearCellPaletteEntry = { addr = 0x800AFAB8, type = "func", source = "Zeroes one palette entry (index 0x1F) of the palette row of the battle sprite cell. battle/15 owns the body." }
 Battle_CopyCellPalette = { addr = 0x800AFB48, type = "func", source = "Copies the palette rows of the battle sprite cell into the second palette bank and returns the value the effect keeps in unk_27, from the row divisor. battle/15 owns the body." }
 Battle_PlayActiveBattlerSE = { addr = 0x800AFC98, type = "func", alias = true, source = "Plays the active battler's SEs: a party member's two effect SEs, or the enemy SE and selection voice." }
-g_BattleSelectedActor = { addr = 0x8014638C, type = "PartyMember", alias = true, field = "g_Battle.selected_actor", source = "The selected battle actor; the selected_actor member of g_Battle." }
+g_BattleSelectedActor = { addr = 0x8014638C, type = "PartyMember", size = 0x4, alias = true, field = "g_Battle.selected_actor", source = "The selected battle actor; the selected_actor member of g_Battle." }
 Effect_RotatePosition = { addr = 0x801DD350, type = "func", alias = true, source = "Integrates the effect velocity pairs the magic044 step reads; battle/03 owns the body." }
 Battle_RequestScriptForEnemy = { addr = 0x801E257C, alias = true }
 Battle_AllocEffect = { addr = 0x801E590C, alias = true, source = "Claims a free battle effect slot." }
 Effect_Reset = { addr = 0x801E5988, type = "func", alias = true, source = "Clears every timer, state and flag byte of the shared BattleEffect work record; every effect countdown calls it first. battle/03 owns the body." }
-g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
-g_BattleEnemyBattlers = { addr = 0x801EB630, alias = true, source = "The enemy battlers of the battle, indexed by slot minus BATTLE_PARTY_CHARACTERS_COUNT; Battle_DrawEnemyNamePanel draws the name of each one whose unk_7F is 1." }
-g_BattleEffects = { addr = 0x801EC330, alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
-g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
-s_BMagicNueStompChildStepHandlers = { addr = 0x801EEC10, type = "Magic001StepHandlers", source = "Eleven step handlers of magic001, copied to the stack and run by header.step (byte 0x02) from func_801EF01C." }
-s_BMagicNueStompJumpStepHandlers = { addr = 0x801EEC3C, source = "table of BMagic_NueStompJumpTask: the routine its step byte selects" }
-s_BMagicNueStompJumpChildStepHandlers = { addr = 0x801EEC48, source = "Step handlers for the secondary Nue Stomp jump animation." }
+g_BattleEffectBattler = { addr = 0x801EB4E0, type = "PartyMember*", size = 0x4, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
+g_BattleEnemyBattlers = { addr = 0x801EB630, type = "EnemyBattler", alias = true, source = "The enemy battlers of the battle, indexed by slot minus BATTLE_PARTY_CHARACTERS_COUNT; Battle_DrawEnemyNamePanel draws the name of each one whose unk_7F is 1." }
+g_BattleEffects = { addr = 0x801EC330, type = "BattleEffect", alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
+g_BMagicModule = { addr = 0x801EEC00, type = "MagicModule", size = 0x10, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
+s_BMagicNueStompChildStepHandlers = { addr = 0x801EEC10, type = "Magic001StepHandlers", size = 0x2C, source = "Eleven step handlers of magic001, copied to the stack and run by header.step (byte 0x02) from func_801EF01C." }
+s_BMagicNueStompJumpStepHandlers = { addr = 0x801EEC3C, type = "BMagicNueStompJumpStepHandlers", size = 0xC, source = "table of BMagic_NueStompJumpTask: the routine its step byte selects" }
+s_BMagicNueStompJumpChildStepHandlers = { addr = 0x801EEC48, type = "Callback", size = 0x1C, source = "Step handlers for the secondary Nue Stomp jump animation." }
 BMagic_DispatchMode = { addr = 0x801EEC64, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the module head's three callbacks in magic001 (Nue Stomp, Jump)." }
 BMagic_NueStompStart = { addr = 0x801EECC4, type = "func", source = "NueStomp effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_NueStompEndWhenChildDone = { addr = 0x801EEF34, type = "func", source = "NueStomp effect routine: end when child done. Role read from the body, with the port's routine at the same address as evidence." }
@@ -50,4 +50,4 @@ BMagic_NueStompJumpChildDim = { addr = 0x801EFFCC, type = "func", source = "Lowe
 BMagic_NueStompJumpChildFade = { addr = 0x801F00A8, type = "func", source = "Ramps the tint and ends the effect in magic001 (Nue Stomp, Jump)." }
 BMagic_NueStompMatrix = { addr = 0x801F014C, type = "func", source = "Sets the GTE model matrix for Nue Stomp relative to caster or target height." }
 BMagic_NueStompJumpChildDrawShadow = { addr = 0x801F0238, type = "func", source = "NueStomp effect routine: jump child draw shadow. Role read from the body, with the port's routine at the same address as evidence." }
-g_BMagicEffectModeHandlers = { addr = 0x801F04B4, source = "Handlers of magic001 (Nue Stomp, Jump), run by header.mode (byte 0x01)." }
+g_BMagicEffectModeHandlers = { addr = 0x801F04B4, type = "Callback", size = 0x8, source = "Handlers of magic001 (Nue Stomp, Jump), run by header.mode (byte 0x01)." }

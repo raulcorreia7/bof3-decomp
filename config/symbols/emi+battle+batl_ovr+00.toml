@@ -9,5 +9,5 @@ Battle_PlaceGameOverParty = { addr = 0x801EEC7C, type = "func", source = "battle
 Battle_RunDefeatFade = { addr = 0x801EEF10, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_UpdateGameOver = { addr = 0x801EF0A8, type = "func", source = "Runs the game over screen." }
 Battle_DrawBlackScreen = { addr = 0x801EF318, type = "func", source = "battle routine; role read from the body and its callers" }
-g_BattleGameOverStepHandlers = { addr = 0x801EF5F8, source = "dispatched by index in func_801EEC0C, the game over step" }
-g_BattleGameOverPartyPositions = { addr = 0x801EF60C, source = "[3][3][2] screen x,y per party size and member, read by Battle_PlaceGameOverParty" }
+g_BattleGameOverStepHandlers = { addr = 0x801EF5F8, type = "Callback", size = 0x14, source = "dispatched by index in func_801EEC0C, the game over step" }
+g_BattleGameOverPartyPositions = { addr = 0x801EF60C, type = "s32", size = 0x48, source = "[3][3][2] screen x,y per party size and member, read by Battle_PlaceGameOverParty" }

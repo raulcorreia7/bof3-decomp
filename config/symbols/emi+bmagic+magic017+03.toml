@@ -8,11 +8,11 @@ Effect_RotatePosition = { addr = 0x801DD350, type = "func", source = "Integrates
 Battle_RequestScriptForEnemy = { addr = 0x801E257C, alias = true }
 Battle_AllocEffect = { addr = 0x801E590C, alias = true }
 Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer, state and flag byte of the shared BattleEffect work record; every effect countdown calls it first. battle/03 owns the body." }
-g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
-g_BattleEnemyBattlers = { addr = 0x801EB630, alias = true }
-g_BattleEffects = { addr = 0x801EC330, alias = true }
-g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
-s_BMagicAstralWarpImageStepHandlers = { addr = 0x801EEC10, type = "Magic017StepHandlers", source = "Step handlers of magic017 (Astral Warp, Shadowwalk), run by header.step (byte 0x02) from func_801EF058; the eight Callback slots are copied to a local table first." }
+g_BattleEffectBattler = { addr = 0x801EB4E0, type = "PartyMember*", size = 0x4, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
+g_BattleEnemyBattlers = { addr = 0x801EB630, type = "EnemyBattler", alias = true }
+g_BattleEffects = { addr = 0x801EC330, type = "BattleEffect", alias = true }
+g_BMagicModule = { addr = 0x801EEC00, type = "MagicModule", size = 0x10, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
+s_BMagicAstralWarpImageStepHandlers = { addr = 0x801EEC10, type = "Magic017StepHandlers", size = 0x28, source = "Step handlers of magic017 (Astral Warp, Shadowwalk), run by header.step (byte 0x02) from func_801EF058; the eight Callback slots are copied to a local table first." }
 BMagic_DispatchMode = { addr = 0x801EEC38, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the module head's three callbacks in magic017 (Astral Warp, Shadowwalk)." }
 BMagic_AstralWarpStart = { addr = 0x801EEC98, type = "func", source = "AstralWarp effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_ReleaseActiveBattlerOnTickerZero = { addr = 0x801EEF68, type = "func", source = "When the effect ticker (byte 0x0B) is zero advances the active battler's script (Battle_SelectActiveBattlerScript), clears its busy flag and advances header.mode (byte 0x01) in magic017 (Astral Warp, Shadowwalk)." }
@@ -29,4 +29,4 @@ BMagic_AstralWarpFade = { addr = 0x801EF6EC, type = "func", source = "Counts dow
 BMagic_AstralWarpImageDim = { addr = 0x801EF7E0, type = "func", source = "Lowers the image's tint by eight a frame until the counter ends in magic017 (Astral Warp)." }
 BMagic_AstralWarpImageBrighten = { addr = 0x801EF8B4, type = "func", source = "Raises the image's tint by eight a frame until the counter ends in magic017 (Astral Warp)." }
 Effect_End = { addr = 0x801EF970, type = "func", source = "same body as emi/bmagic/magic057/03@0x801EFABC Effect_End" }
-g_BMagicEffectModeHandlers = { addr = 0x801EF990, source = "Handlers of magic017 (Astral Warp, Shadowwalk), run by header.mode (byte 0x01)." }
+g_BMagicEffectModeHandlers = { addr = 0x801EF990, type = "Callback", size = 0x4, source = "Handlers of magic017 (Astral Warp, Shadowwalk), run by header.mode (byte 0x01)." }

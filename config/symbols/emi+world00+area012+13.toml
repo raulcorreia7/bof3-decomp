@@ -1,3 +1,3 @@
 ["emi/world00/area012/13"]
-g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
+g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_WaitForSceneFlag = { addr = 0x801F2C04, type = "func", source = "Rewinds the script cursor by 2 until scene flag 14 is set; the port's area 12 waits on that flag." }

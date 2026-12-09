@@ -6,29 +6,29 @@ Battle_SetCellPaletteStp = { addr = 0x800AF8F0, type = "func", source = "Sets bi
 Battle_ClearCellPaletteEntry = { addr = 0x800AFAB8, type = "func", source = "Zeroes one palette entry (index 0x1F) of the palette row of the battle sprite cell. battle/15 owns the body." }
 Battle_CopyCellPalette = { addr = 0x800AFB48, type = "func", source = "Copies the palette rows of the battle sprite cell into the second palette bank and returns the value the effect keeps in unk_27, from the row divisor. battle/15 owns the body." }
 Battle_PlayActiveBattlerSE = { addr = 0x800AFC98, type = "func", alias = true, source = "Plays the active battler's SEs: a party member's two effect SEs, or the enemy SE and selection voice." }
-g_BattleStatChangeStats = { addr = 0x800B6BF0, source = "The stat multiplier each variant of the stat change effect changes (0 defense, 1 agility, 2 power, 3 intelligence); BMagic_SkillStrikeSpawnFollowUp passes the one its variant selects to Battle_TryStatChange. battle/15 owns the table." }
-g_BattleTargetSelector = { addr = 0x80146384, alias = true, field = "g_Battle.target_selector", source = "Target of the current action; the target_selector member of g_Battle." }
+g_BattleStatChangeStats = { addr = 0x800B6BF0, type = "u8", source = "The stat multiplier each variant of the stat change effect changes (0 defense, 1 agility, 2 power, 3 intelligence); BMagic_SkillStrikeSpawnFollowUp passes the one its variant selects to Battle_TryStatChange. battle/15 owns the table." }
+g_BattleTargetSelector = { addr = 0x80146384, type = "u8", size = 0x1, alias = true, field = "g_Battle.target_selector", source = "Target of the current action; the target_selector member of g_Battle." }
 Battle_SlotIsBlocked = { addr = 0x801DB524, alias = true, source = "Tells whether a battler slot can not be selected." }
 Effect_RotatePosition = { addr = 0x801DD350, type = "func", source = "Integrates the effect velocity pairs the effect steps read; battle/03 owns the body." }
 Battle_RequestScriptForEnemy = { addr = 0x801E257C, alias = true }
 Battle_AllocEffect = { addr = 0x801E590C, alias = true }
 Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer, state and flag byte of the shared BattleEffect work record; every effect countdown calls it first. battle/03 owns the body." }
-g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
-g_BattleEnemyBattlers = { addr = 0x801EB630, alias = true }
-g_BattleEffects = { addr = 0x801EC330, alias = true }
-g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
-g_BMagicSkillStrikeGrowModeHandlers = { addr = 0x801EEC04, type = "StepHandlers4", source = "Mode handlers for the Skill Strike growth phase." }
-g_BMagicSkillStrikeGlowModeHandlers = { addr = 0x801EEC14, type = "StepHandlers3", source = "Mode handlers for the Skill Strike glow phase." }
-g_BMagicSkillStrikeDashModeHandlers = { addr = 0x801EEC20, type = "StepHandlers4", source = "Mode handlers for the Skill Strike dash phase." }
-g_BMagicSkillStrikeSurgeModeHandlers = { addr = 0x801EEC30, type = "StepHandlers4", source = "Mode handlers for the Skill Strike surge phase." }
-g_BMagicSkillStrikeThreeBlowsStepHandlers = { addr = 0x801EEC40, source = "table of BMagic_SkillStrikeThreeBlowsUpdate: the routine its step byte selects" }
-g_BMagicSkillStrikeModeHandlers = { addr = 0x801EEC4C, source = "The mode routines of the skill strike task: Init, the wait for the strike effect and the follow-up launch, then the start-on-zero-tick end." }
-g_BMagicSkillStrikeGrowStepHandlers = { addr = 0x801EEC58, source = "Six step handlers of the magic008 effect, copied to the stack and run by header.step (byte 0x02) from func_801F0294." }
-g_BMagicSkillStrikeGlowStepHandlers = { addr = 0x801EEC70, type = "Magic008ThirdStepHandlers", source = "Five step handlers of the magic008 effect, copied to the stack and run by header.step (byte 0x02) from func_801F0568." }
-g_BMagicSkillStrikeStepHandlers = { addr = 0x801EEC84, source = "The step routines of the strike effect: Start, Swing, Hit, End." }
-g_BMagicSkillStrikeDashStepHandlers = { addr = 0x801EEC94, type = "StepHandlers6", source = "Step handlers for the Skill Strike dash task." }
-g_BMagicSkillStrikeTwoBlowsStepHandlers = { addr = 0x801EECAC, type = "Magic008EarlyStepHandlers", source = "table of BMagic_SkillStrikeTwoBlowsUpdate: the routine its step byte selects" }
-g_BMagicSkillStrikeComboStepHandlers = { addr = 0x801EECC8, type = "Magic008StepHandlers", source = "Ten step handlers of the magic008 effect, copied to the stack and run by header.step (byte 0x02) from func_801F1708." }
+g_BattleEffectBattler = { addr = 0x801EB4E0, type = "PartyMember*", size = 0x4, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
+g_BattleEnemyBattlers = { addr = 0x801EB630, type = "EnemyBattler", alias = true }
+g_BattleEffects = { addr = 0x801EC330, type = "BattleEffect", alias = true }
+g_BMagicModule = { addr = 0x801EEC00, type = "MagicModule", source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
+g_BMagicSkillStrikeGrowModeHandlers = { addr = 0x801EEC04, type = "StepHandlers4", size = 0x10, source = "Mode handlers for the Skill Strike growth phase." }
+g_BMagicSkillStrikeGlowModeHandlers = { addr = 0x801EEC14, type = "StepHandlers3", size = 0xC, source = "Mode handlers for the Skill Strike glow phase." }
+g_BMagicSkillStrikeDashModeHandlers = { addr = 0x801EEC20, type = "StepHandlers4", size = 0x10, source = "Mode handlers for the Skill Strike dash phase." }
+g_BMagicSkillStrikeSurgeModeHandlers = { addr = 0x801EEC30, type = "StepHandlers4", size = 0x10, source = "Mode handlers for the Skill Strike surge phase." }
+g_BMagicSkillStrikeThreeBlowsStepHandlers = { addr = 0x801EEC40, type = "BMagicSkillStrikeModeHandlers", size = 0xC, source = "table of BMagic_SkillStrikeThreeBlowsUpdate: the routine its step byte selects" }
+g_BMagicSkillStrikeModeHandlers = { addr = 0x801EEC4C, type = "BMagicSkillStrikeModeHandlers", size = 0xC, source = "The mode routines of the skill strike task: Init, the wait for the strike effect and the follow-up launch, then the start-on-zero-tick end." }
+g_BMagicSkillStrikeGrowStepHandlers = { addr = 0x801EEC58, type = "BMagicSkillStrikeSequenceStepHandlers", size = 0x18, source = "Six step handlers of the magic008 effect, copied to the stack and run by header.step (byte 0x02) from func_801F0294." }
+g_BMagicSkillStrikeGlowStepHandlers = { addr = 0x801EEC70, type = "Magic008ThirdStepHandlers", size = 0x14, source = "Five step handlers of the magic008 effect, copied to the stack and run by header.step (byte 0x02) from func_801F0568." }
+g_BMagicSkillStrikeStepHandlers = { addr = 0x801EEC84, type = "BMagicSkillStrikeStepHandlers", size = 0x10, source = "The step routines of the strike effect: Start, Swing, Hit, End." }
+g_BMagicSkillStrikeDashStepHandlers = { addr = 0x801EEC94, type = "StepHandlers6", size = 0x18, source = "Step handlers for the Skill Strike dash task." }
+g_BMagicSkillStrikeTwoBlowsStepHandlers = { addr = 0x801EECAC, type = "Magic008EarlyStepHandlers", size = 0x1C, source = "table of BMagic_SkillStrikeTwoBlowsUpdate: the routine its step byte selects" }
+g_BMagicSkillStrikeComboStepHandlers = { addr = 0x801EECC8, type = "Magic008StepHandlers", size = 0x28, source = "Ten step handlers of the magic008 effect, copied to the stack and run by header.step (byte 0x02) from func_801F1708." }
 BMagic_SkillStrikeGrowUpdate = { addr = 0x801EECF0, type = "func", source = "Runs the step routines of the grow variant of the skill strike on the caster." }
 BMagic_SkillStrikeGrowInit = { addr = 0x801EED5C, type = "func", source = "Starts the grow variant of the skill strike: places the caster, selects its battle script and spawns the grow effect." }
 BMagic_SkillStrikeRecover = { addr = 0x801EEF6C, type = "func", source = "Waits for Skill Strike sub-effects to end, restores battler pose, and clears busy flag." }
@@ -93,5 +93,5 @@ BMagic_SkillStrikeThreeBlowsStrike = { addr = 0x801F1804, type = "func", source 
 BMagic_SkillStrikeThreeBlowsWait = { addr = 0x801F1880, type = "func", source = "Waits for the three-blow strike effect's animation to end." }
 BMagic_SkillStrikeThreeBlowsHit = { addr = 0x801F18F4, type = "func", source = "Plays the hit on the target when it can be hit, else jumps to the final step." }
 Effect_End_801F1BCC = { addr = 0x801F1BCC, type = "func", source = "same body as emi/bmagic/magic057/03@0x801EFABC Effect_End" }
-g_BMagicEffectModeHandlers = { addr = 0x801F1BEC, source = "Handlers of magic008 (Gambit, Mind Flay, Blind…), run by header.mode (byte 0x01)." }
-g_BMagicSkillStrikeDashOffsets = { addr = 0x801F1C04, type = "Offset2", source = "Velocity pairs func_801F0E54 reads by the effect ticker (byte 0x0B): unk_0C takes x and unk_10 y before func_801DD350 integrates them." }
+g_BMagicEffectModeHandlers = { addr = 0x801F1BEC, type = "Callback", size = 0x18, source = "Handlers of magic008 (Gambit, Mind Flay, Blind…), run by header.mode (byte 0x01)." }
+g_BMagicSkillStrikeDashOffsets = { addr = 0x801F1C04, type = "Offset2", size = 0x18, source = "Velocity pairs func_801F0E54 reads by the effect ticker (byte 0x0B): unk_0C takes x and unk_10 y before func_801DD350 integrates them. Size: the gap to the next row, an upper bound." }

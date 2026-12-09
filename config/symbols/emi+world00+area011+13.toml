@@ -1,6 +1,6 @@
 ["emi/world00/area011/13"]
-g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
+g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_StepCameraDistance = { addr = 0x801F2C04, type = "func", source = "Lowers the camera offset Z by 0xA0 while above -0x13FF and refreshes the camera twice; the port's area 11 handler 0 steps the camera distance." }
 Area_SpawnEmotionIcon = { addr = 0x801F2C44, type = "func", source = "Spawns an emotion icon sprite above the party leader using the member's height offset." }
 Area_DimHouseLights = { addr = 0x801F2CC4, type = "func", source = "Darkens the house map lighting records during the Balio and Sunder raid." }
-g_AreaEmotionHeights = { addr = 0x801F2D78, source = "Vertical screen offsets for emotion icons indexed by party member." }
+g_AreaEmotionHeights = { addr = 0x801F2D78, type = "u8", size = 0x8, source = "Vertical screen offsets for emotion icons indexed by party member." }

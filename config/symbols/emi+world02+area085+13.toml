@@ -1,5 +1,5 @@
 ["emi/world02/area085/13"]
-g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
+g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_GarrFightFlashUpdate = { addr = 0x801F2C04, type = "func", source = "Dispatches the flash effect's mode routines; port routine at the same address as evidence" }
 Area_AngelTowerGarrFightFadeStart = { addr = 0x801F2C48, type = "func", source = "Sets a 12 tick timer, mode 1 and a black tint in area085 (ANGEL_TOWER_GARR_FIGHT, ident certain)." }
 Area_GarrFightFlashFadeIn = { addr = 0x801F2CB4, type = "func", source = "Fades the flash in over its timer; port routine as evidence" }
@@ -18,7 +18,7 @@ Area_ActorFreePalette = { addr = 0x801F3BA4, type = "func", source = "Frees the 
 Area_AngelTowerGarrFightPlaySound = { addr = 0x801F3BEC, type = "func", source = "Plays area sound 1 unless the area is changing in area085." }
 Area_AngelTowerGarrFightFadePaletteDown = { addr = 0x801F3C1C, type = "func", source = "Calls Area_AngelTowerGarrFightFadePalette with -8 in area085." }
 Area_AngelTowerGarrFightFadePalette = { addr = 0x801F3C3C, type = "func", source = "Copies the 0x80034400 palette to 0x80038400 with delta added to each colour in area085." }
-g_AreaGarrFightFlashModeHandlers = { addr = 0x801F3D2C, source = "routine table dispatched by Area_GarrFightFlashUpdate (Mode byte)" }
-g_AreaGarrFightBlinkModeHandlers = { addr = 0x801F3D40, source = "table Area_GarrFightBlinkUpdate dispatches by its mode, step or sub-step index" }
+g_AreaGarrFightFlashModeHandlers = { addr = 0x801F3D2C, type = "Callback", size = 0x14, source = "routine table dispatched by Area_GarrFightFlashUpdate (Mode byte)" }
+g_AreaGarrFightBlinkModeHandlers = { addr = 0x801F3D40, type = "Callback", size = 0xC, source = "table Area_GarrFightBlinkUpdate dispatches by its mode, step or sub-step index" }
 D_801F3D4C = { addr = 0x801F3D4C, type = "u8", size = 0x24, alias = true, source = "Holds the area actor scripts at D_801F3D2C+0x20." }
 D_801F3D70 = { addr = 0x801F3D70, type = "Area085ScriptPick", size = 0xF, alias = true, source = "Maps an actor script selector to its script id and start position at D_801F3D2C+0x44." }

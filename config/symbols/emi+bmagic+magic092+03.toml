@@ -6,9 +6,9 @@ Battle_FadePoisonedBattler = { addr = 0x800AF814, type = "func", alias = true, s
 Battle_SlotIsBlocked = { addr = 0x801DB524, alias = true, source = "Tells whether a battler slot can not be selected." }
 Battle_AllocEffect = { addr = 0x801E590C, alias = true, source = "Claims a free battle effect slot." }
 Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer, state and flag byte of the shared BattleEffect work record; every effect countdown calls it first. battle/03 owns the body." }
-g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
+g_BattleEffectBattler = { addr = 0x801EB4E0, type = "PartyMember*", size = 0x4, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
 g_BattleEnemyBattlers = { addr = 0x801EB630, type = "EnemyBattler", size = 0x8C0, source = "The enemy battlers of the battle, indexed by slot minus BATTLE_PARTY_CHARACTERS_COUNT; Battle_DrawEnemyNamePanel draws the name of each one whose unk_7F is 1." }
-g_BattleEffects = { addr = 0x801EC330, alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
+g_BattleEffects = { addr = 0x801EC330, type = "BattleEffect", alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
 BMagic_FireblastUpdate = { addr = 0x801EEC04, type = "func", source = "The module entry: runs the init, then Effect_StartOnZeroTick, then every effect slot in use through BMagic_FireblastSlotUpdate." }
 BMagic_FireblastInit = { addr = 0x801EED04, type = "func", source = "Spawns an effect at each selectable battler, the enemies when the target selector holds the enemy side and the party otherwise, each starting 16 frames after the one before; sets STP on colours 1 to 15 of the battle overlay palette row and steps." }
@@ -35,9 +35,9 @@ Effect_StepOnTickFlag = { addr = 0x801F03DC, type = "func", source = "Advances h
 Effect_TickCounter = { addr = 0x801F0420, type = "func", source = "Counts the effect timer (byte 0x09) down; at zero lowers the active battler's ticker (byte 0x0B) and clears the effect in magic092 (Fireblast)." }
 BMagic_FireblastDrawGlow = { addr = 0x801F04BC, type = "func", source = "Draws the glow as a fan of eight additive triangles around the effect's screen point, radius 64 to 79 picked once per draw, red at the centre with a fifth of it in green and blue." }
 BMagic_AllocEffect = { addr = 0x801F0758, type = "func", source = "Claims the first free slot of the effect table (bit 0 of header.flags) and returns its index, or 0xFF when all effect slots are in use in magic092 (Fireblast)." }
-g_BMagicEffectModeHandlers = { addr = 0x801F07BC, source = "Handlers of magic092 (Fireblast), run by header.mode (byte 0x01)." }
-g_BMagicFireblastTargetStepHandlers = { addr = 0x801F07C0, source = "The steps of the target effect: spawn, hit, wait for the 0x80 mark, end." }
-s_BMagicFireblastSlotModeHandlers = { addr = 0x801F07D0, source = "The handlers of the effect records, run by header.mode: flame and glow." }
-s_BMagicFireblastFlameStepHandlers = { addr = 0x801F07D8, source = "The steps of the flame: place, grow, hold, fade." }
-s_BMagicFireblastGlowStepHandlers = { addr = 0x801F07E8, source = "The steps of a glow: place, grow, wait for the 0x80 mark, count down." }
-g_BMagicFireblastEffects = { addr = 0x801F07F8, source = "The effect records of the overlay (BATTLE_EFFECT_COUNT rows) that BMagic_AllocEffect claims and the module entry runs while in use." }
+g_BMagicEffectModeHandlers = { addr = 0x801F07BC, type = "Callback", size = 0x4, source = "Handlers of magic092 (Fireblast), run by header.mode (byte 0x01)." }
+g_BMagicFireblastTargetStepHandlers = { addr = 0x801F07C0, type = "Callback", size = 0x10, source = "The steps of the target effect: spawn, hit, wait for the 0x80 mark, end." }
+s_BMagicFireblastSlotModeHandlers = { addr = 0x801F07D0, type = "Callback", size = 0x8, source = "The handlers of the effect records, run by header.mode: flame and glow." }
+s_BMagicFireblastFlameStepHandlers = { addr = 0x801F07D8, type = "Callback", size = 0x10, source = "The steps of the flame: place, grow, hold, fade." }
+s_BMagicFireblastGlowStepHandlers = { addr = 0x801F07E8, type = "Callback", size = 0x10, source = "The steps of a glow: place, grow, wait for the 0x80 mark, count down." }
+g_BMagicFireblastEffects = { addr = 0x801F07F8, type = "BattleEffect", size = 0x1680, source = "The effect records of the overlay (BATTLE_EFFECT_COUNT rows) that BMagic_AllocEffect claims and the module entry runs while in use." }

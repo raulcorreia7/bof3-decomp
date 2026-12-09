@@ -2,15 +2,15 @@
 Battle_MarkDamaged = { addr = 0x800A9820, type = "func", source = "Marks the selected battlers as damaged." }
 Battle_AllocEffect = { addr = 0x801E590C, alias = true, source = "Claims a free battle effect slot." }
 Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer, state and flag byte of the shared BattleEffect work record; every effect countdown calls it first. battle/03 owns the body." }
-g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
+g_BattleEffectBattler = { addr = 0x801EB4E0, type = "PartyMember*", size = 0x4, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
 s_BattleBattlerTemplates = { addr = 0x801EBF20, alias = true }
-g_BattleEffects = { addr = 0x801EC330, alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
-g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
-s_BMagicBoneDanceTaskStepHandlers = { addr = 0x801EEC10, type = "Magic057StepHandlers", source = "The task's step routines, run by header.step (byte 0x02)." }
+g_BattleEffects = { addr = 0x801EC330, type = "BattleEffect", alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
+g_BMagicModule = { addr = 0x801EEC00, type = "MagicModule", size = 0x10, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
+s_BMagicBoneDanceTaskStepHandlers = { addr = 0x801EEC10, type = "Magic057StepHandlers", size = 0x10, source = "The task's step routines, run by header.step (byte 0x02)." }
 s_BMagicBoneDanceEffectModeHandlers = { addr = 0x801EEC20, type = "Magic057SecondStepHandlers", source = "The effect routines of Bone Dance (ability 0x39), run by header.mode (byte 0x01): bone, shake, ground." }
-s_BMagicBoneDanceBoneStepHandlers = { addr = 0x801EEC2C, type = "Magic057SecondStepHandlers", source = "The step routines of a bone." }
+s_BMagicBoneDanceBoneStepHandlers = { addr = 0x801EEC2C, type = "Magic057SecondStepHandlers", size = 0xC, source = "The step routines of a bone." }
 s_BMagicBoneDanceShakeStepHandlers = { addr = 0x801EEC38, type = "Magic057SecondStepHandlers", source = "The step routines of the shake." }
-s_BMagicBoneDanceGroundStepHandlers = { addr = 0x801EEC44, type = "Magic057SecondStepHandlers", source = "The step routines of the ground actor." }
+s_BMagicBoneDanceGroundStepHandlers = { addr = 0x801EEC44, type = "Magic057SecondStepHandlers", size = 0xC, source = "The step routines of the ground actor." }
 BMagic_DispatchMode = { addr = 0x801EEC50, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the module head's three callbacks in magic057 (Bone Dance)." }
 BMagic_BoneDanceInit = { addr = 0x801EECB0, type = "func", source = "Places the task at the active battler, copies palette 26 and advances the task mode." }
 BMagic_BoneDanceTaskUpdate = { addr = 0x801EED2C, type = "func", source = "Runs the task step that header.step (byte 0x02) selects from s_BMagicBoneDanceTaskStepHandlers." }
@@ -34,4 +34,4 @@ BMagic_BoneDanceGroundUpdate = { addr = 0x801EF83C, type = "func", source = "Run
 BMagic_BoneDanceGroundStart = { addr = 0x801EF900, type = "func", source = "Ground step 0: places the actor on the ground height at the effect battler and starts script 0 dark." }
 BMagic_BoneDanceGroundFollow = { addr = 0x801EFA38, type = "func", source = "Ground step 1: keeps the actor on the ground height at the effect battler until that effect ends." }
 Effect_End = { addr = 0x801EFABC, type = "func", source = "Ground step 2: clears the effect." }
-g_BMagicBoneDanceShakeFrames = { addr = 0x801EFADC, source = "The frames each of the three shakes lasts." }
+g_BMagicBoneDanceShakeFrames = { addr = 0x801EFADC, type = "u8", size = 0x3, source = "The frames each of the three shakes lasts." }

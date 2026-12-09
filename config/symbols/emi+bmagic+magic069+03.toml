@@ -4,11 +4,11 @@ Battle_FadePoisonedBattler = { addr = 0x800AF814, type = "func", alias = true, s
 Battle_SlotIsBlocked = { addr = 0x801DB524, alias = true, source = "Tells whether a battler slot can not be selected." }
 Battle_AllocEffect = { addr = 0x801E590C, alias = true, source = "Claims a free battle effect slot." }
 Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer, state and flag byte of the shared BattleEffect work record; every effect countdown calls it first. battle/03 owns the body." }
-s_BattlePanelYOffsets = { addr = 0x801EB108, alias = true, source = "Battle panel vertical positions." }
-g_BattleEnemies = { addr = 0x801EB2E8, alias = true, source = "The enemy battlers." }
-g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
-g_BattleEnemyBattlers = { addr = 0x801EB630, alias = true, source = "The enemy battlers of the battle, indexed by slot minus BATTLE_PARTY_CHARACTERS_COUNT; Battle_DrawEnemyNamePanel draws the name of each one whose unk_7F is 1." }
-g_BattleEffects = { addr = 0x801EC330, alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
+s_BattlePanelYOffsets = { addr = 0x801EB108, type = "u8", alias = true, source = "Battle panel vertical positions." }
+g_BattleEnemies = { addr = 0x801EB2E8, type = "u8", alias = true, source = "The enemy battlers." }
+g_BattleEffectBattler = { addr = 0x801EB4E0, type = "PartyMember*", size = 0x4, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
+g_BattleEnemyBattlers = { addr = 0x801EB630, type = "EnemyBattler", alias = true, source = "The enemy battlers of the battle, indexed by slot minus BATTLE_PARTY_CHARACTERS_COUNT; Battle_DrawEnemyNamePanel draws the name of each one whose unk_7F is 1." }
+g_BattleEffects = { addr = 0x801EC330, type = "BattleEffect", alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
 g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
 BMagic_InfluenceUpdate = { addr = 0x801EEC04, type = "func", source = "The module entry: runs the init, then Effect_MarkDamagedOnZeroTick." }
 BMagic_InfluenceInit = { addr = 0x801EEC5C, type = "func", source = "Takes the selected actor's screen point, spawns 3 right rings and 3 left rings with delays of 1 to 3 frames, copies the palette and plays the sound." }
@@ -34,8 +34,8 @@ BMagic_InfluenceDrawFans = { addr = 0x801EFC00, type = "func", source = "Draws f
 BMagic_InfluenceDrawRing = { addr = 0x801EFF14, type = "func", source = "Draws a ring of 64 line segments round the effect's screen point, keeping the middle half of every sixteen." }
 BMagic_InfluenceDrawCross = { addr = 0x801F0104, type = "func", source = "Draws a cross of two 8 long lines at the effect's screen point." }
 BMagic_InfluenceSpawnMarks = { addr = 0x801F0274, type = "func", source = "Spawns a mark on every selectable battler other than the actor and the target that is confused, charging or has under 2 intelligence, and counts them in the effect battler's byte 0x0B." }
-g_BMagicEffectModeHandlers = { addr = 0x801F04F8, source = "Handlers of magic069 (Influence), run by header.mode (byte 0x01): right ring, left ring, mark." }
-s_BMagicInfluenceRightRingStepHandlers = { addr = 0x801F0504, source = "The step routines of a right ring." }
-s_BMagicInfluenceLeftRingStepHandlers = { addr = 0x801F0518, source = "The step routines of a left ring." }
-s_BMagicInfluenceMarkStepHandlers = { addr = 0x801F0520, source = "The step routines of a mark." }
-g_BMagicInfluenceFanPhases = { addr = 0x801F0534, source = "The edge phases of the three triangles of each fan, in 64ths of a turn." }
+g_BMagicEffectModeHandlers = { addr = 0x801F04F8, type = "Callback", size = 0xC, source = "Handlers of magic069 (Influence), run by header.mode (byte 0x01): right ring, left ring, mark." }
+s_BMagicInfluenceRightRingStepHandlers = { addr = 0x801F0504, type = "Callback", size = 0x14, source = "The step routines of a right ring." }
+s_BMagicInfluenceLeftRingStepHandlers = { addr = 0x801F0518, type = "Callback", size = 0x8, source = "The step routines of a left ring." }
+s_BMagicInfluenceMarkStepHandlers = { addr = 0x801F0520, type = "Callback", size = 0x14, source = "The step routines of a mark." }
+g_BMagicInfluenceFanPhases = { addr = 0x801F0534, type = "u8", size = 0x4, source = "The edge phases of the three triangles of each fan, in 64ths of a turn." }

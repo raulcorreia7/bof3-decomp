@@ -1,5 +1,5 @@
 ["emi/world03/area134/13"]
-g_AreaModuleId = { addr = 0x801F2C00, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
+g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_RunMode = { addr = 0x801F2C04, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_BlackShipAmmoniteEnterMode1 = { addr = 0x801F2C48, type = "func", source = "Calls Area_EnterMode1 for row 0 in area134 (BLACK_SHIP_AMMONITE, ident certain)." }
 Area_Row0AdvanceMode3 = { addr = 0x801F2D94, type = "func", source = "moves chaser row 0 on and sets mode 3" }
@@ -87,5 +87,5 @@ Area_BlackShipAmmoniteSpawnActorAtFocus = { addr = 0x801F54EC, type = "func", so
 Area_BlackShipAmmoniteSpawnSecondActorAtFocus = { addr = 0x801F557C, type = "func", source = "Calls Area_SpawnActorAtFocus in area134." }
 Area_SpawnType93AtFocus = { addr = 0x801F560C, type = "func", source = "spawns actor type 0x93" }
 Area_SpawnType99AtFocus = { addr = 0x801F5698, type = "func", source = "spawns actor type 0x99" }
-g_AreaModeHandlers = { addr = 0x801F5744, source = "table Area_RunMode dispatches by its mode, step or sub-step index" }
+g_AreaModeHandlers = { addr = 0x801F5744, type = "Callback", size = 0x60, source = "table Area_RunMode dispatches by its mode, step or sub-step index" }
 g_AreaLoad = { addr = 0x801F6374, size = 0x44, source = "Area program header." }

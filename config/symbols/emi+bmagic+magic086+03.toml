@@ -4,10 +4,10 @@ Battle_MarkDamaged = { addr = 0x800A9820, alias = true, source = "Marks the sele
 Battle_FadePoisonedBattler = { addr = 0x800AF814, type = "func", alias = true, source = "Starts the palette fade of the battler at battler_index when it is poisoned: party members 0 to 2 from g_Game.members, enemies from g_BattleEnemies; does nothing for a blocked slot." }
 Battle_AllocEffect = { addr = 0x801E590C, alias = true }
 Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer, state and flag byte of the shared BattleEffect work record; every effect countdown calls it first. battle/03 owns the body." }
-g_BattleEffectBattler = { addr = 0x801EB4E0, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
-g_BattleEffects = { addr = 0x801EC330, alias = true }
-g_BMagicModule = { addr = 0x801EEC00, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
-g_BMagicOverlayModeHandlers = { addr = 0x801EEC04, source = "Overlay top-level mode handler table immediately following g_BMagicModule." }
+g_BattleEffectBattler = { addr = 0x801EB4E0, type = "PartyMember*", size = 0x4, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
+g_BattleEffects = { addr = 0x801EC330, type = "BattleEffect", alias = true }
+g_BMagicModule = { addr = 0x801EEC00, type = "MagicModule", source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
+g_BMagicOverlayModeHandlers = { addr = 0x801EEC04, type = "BMagicSequenceModeHandlers", size = 0x18, source = "Overlay top-level mode handler table immediately following g_BMagicModule." }
 Effect_DispatchMode = { addr = 0x801EEC1C, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the six-handler table at the module head in magic086 (Barrier)." }
 BMagic_BarrierStart = { addr = 0x801EEC94, type = "func", source = "Barrier effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_BarrierTint = { addr = 0x801EEE44, type = "func", source = "Barrier effect routine: tint. Role read from the body, with the port's routine at the same address as evidence." }
@@ -35,7 +35,7 @@ Effect_NextStepOnLastTick = { addr = 0x801F00C0, type = "func", source = "Advanc
 BMagic_BarrierSparkWait = { addr = 0x801F0100, type = "func", source = "Counts down; at zero sets the fall speed and advances in magic086 (Barrier)." }
 BMagic_BarrierSparkFall = { addr = 0x801F0154, type = "func", source = "Moves the spark along z by its speed, clears the effect when it has gone far enough in magic086 (Barrier)." }
 BMagic_BarrierSparkDraw = { addr = 0x801F01A8, type = "func", source = "Draws the spark as one additive Gouraud line in magic086 (Barrier)." }
-g_BMagicEffectModeHandlers = { addr = 0x801F0354, source = "Handlers of magic086 (Barrier), run by header.mode (byte 0x01)." }
-s_BMagicBarrierDiscStepHandlers = { addr = 0x801F0360, source = "Handlers that BMagic_BarrierDiscUpdate runs by the step byte (header.step) in magic086." }
-s_BMagicBarrierRingStepHandlers = { addr = 0x801F036C, source = "Handlers that BMagic_BarrierRingUpdate runs by the step byte (header.step) in magic086." }
-s_BMagicBarrierSparkStepHandlers = { addr = 0x801F0384, source = "Step handlers for Barrier descending sparks." }
+g_BMagicEffectModeHandlers = { addr = 0x801F0354, type = "Callback", size = 0xC, source = "Handlers of magic086 (Barrier), run by header.mode (byte 0x01)." }
+s_BMagicBarrierDiscStepHandlers = { addr = 0x801F0360, type = "Callback", size = 0xC, source = "Handlers that BMagic_BarrierDiscUpdate runs by the step byte (header.step) in magic086." }
+s_BMagicBarrierRingStepHandlers = { addr = 0x801F036C, type = "Callback", size = 0x18, source = "Handlers that BMagic_BarrierRingUpdate runs by the step byte (header.step) in magic086." }
+s_BMagicBarrierSparkStepHandlers = { addr = 0x801F0384, type = "Callback", size = 0xC, source = "Step handlers for Barrier descending sparks." }

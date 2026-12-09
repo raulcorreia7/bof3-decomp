@@ -1,5 +1,5 @@
 ["emi/scenario/sce15ef1/00"]
-g_SceneOverlayHeader = { addr = 0x801D0C00, source = "the overlay prologue every overlay starts with, as the menu and commu images" }
+g_SceneOverlayHeader = { addr = 0x801D0C00, type = "u32", size = 0x4, source = "the overlay prologue every overlay starts with, as the menu and commu images" }
 Scene_DispatchEntity = { addr = 0x801D0C04, type = "func", source = "dispatches a scene entity by its callback index" }
 func_801D0C0C = { addr = 0x801D0C0C, alias = true, source = "Scene_DispatchEntity+0x8, after its g_Self load; the start the split used before the function was moved back to that load" }
 Scene_Scenario15OrbStart = { addr = 0x801D0C48, type = "func", source = "Scenario 15 orb effect routine: Start. Role read from the body, with the port's routine at the same address as evidence." }
@@ -41,8 +41,8 @@ Scene_Scenario15ReformScatterDots = { addr = 0x801D32F4, type = "func", source =
 Scene_Scenario15ReformGatherDots = { addr = 0x801D34F0, type = "func", source = "Moves every live dot back along its velocity, draws it, and sets script value 43 when the timer ends." }
 Scene_ClearActor_801D369C = { addr = 0x801D369C, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Scene_Scenario15RingDrawRing = { addr = 0x801D36BC, type = "func", source = "Scenario 15 ring effect routine: DrawRing. Role read from the body, with the port's routine at the same address as evidence." }
-g_SceneEntityDispatch = { addr = 0x801D3918, source = "scenario entity dispatch table" }
-g_Scenario15DissolveModes = { addr = 0x801D3954, source = "Mode table of the dissolve actor: spawn copy, capture, sample dots, scatter dots, step dots, clear." }
-g_Scenario15RingModes = { addr = 0x801D396C, source = "Mode table of the ring actor: start, grow, rewind, shrink." }
-g_Scenario15ReformModes = { addr = 0x801D397C, source = "Mode table of the reform actor: shared dissolve steps, then spawn copy, capture, sample dots, scatter dots, gather dots, clear." }
-g_WorldSpins = { addr = 0x801D3B28, source = "The 32 spin-effect records the scene sprite pass steps and draws." }
+g_SceneEntityDispatch = { addr = 0x801D3918, type = "Callback", size = 0x24, source = "scenario entity dispatch table" }
+g_Scenario15DissolveModes = { addr = 0x801D3954, type = "Callback", size = 0x18, source = "Mode table of the dissolve actor: spawn copy, capture, sample dots, scatter dots, step dots, clear." }
+g_Scenario15RingModes = { addr = 0x801D396C, type = "Callback", size = 0x10, source = "Mode table of the ring actor: start, grow, rewind, shrink." }
+g_Scenario15ReformModes = { addr = 0x801D397C, type = "Callback", size = 0x2C, source = "Mode table of the reform actor: shared dissolve steps, then spawn copy, capture, sample dots, scatter dots, gather dots, clear." }
+g_WorldSpins = { addr = 0x801D3B28, type = "SpinEffect", size = 0x580, source = "The 32 spin-effect records the scene sprite pass steps and draws." }
