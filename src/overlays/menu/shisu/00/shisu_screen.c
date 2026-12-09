@@ -709,7 +709,7 @@ MATCH static void Shisu_InitModels(void) {
     D_801DA098             = D_801DA09C[1];
     D_801DA048.header.mode = 0;
     D_801DA048.scale_flag  = 0;
-    D_801DA048.scale.x     = 0x1000;
+    D_801DA048.scale.x     = ONE;
     D_801DA048.angle.x     = 0;
     D_801DA048.angle.y     = 0;
     D_801DA048.angle.z     = 0;
@@ -724,7 +724,7 @@ MATCH static void Shisu_InitModels(void) {
     D_801DA110             = D_801DA114[1];
     D_801DA0C0.header.mode = 0;
     D_801DA0C0.scale_flag  = 0;
-    D_801DA0C0.scale.x     = 0x1000;
+    D_801DA0C0.scale.x     = ONE;
     D_801DA0C0.angle.x     = 0;
     D_801DA0C0.angle.y     = 0;
     D_801DA0C0.angle.z     = 0;
