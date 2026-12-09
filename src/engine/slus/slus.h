@@ -298,9 +298,9 @@ extern s32           D_80144967;
 /* Retail data D_80145000-D_80146FFF (one declaration each). */
 extern s32           D_80145030;
 /* D_80145990 */
-extern u32           g_GfxLayerLinks[][GFX_LAYER_COUNT];
+extern OT_TYPE       g_GfxLayerLinks[][GFX_LAYER_COUNT];
 /* D_801459D0 */
-extern u32*          g_GfxOTHeads[GFX_LAYER_COUNT];
+extern OT_TYPE*      g_GfxOTHeads[GFX_LAYER_COUNT];
 /* D_801459F8 */
 extern void*         g_SysSectorBuffer;
 /* D_801459FC */

@@ -131,9 +131,7 @@ MATCH void Battle_TurnEnemyMessages(void) {
  */
 /* func_801D43EC */
 MATCH void Battle_TurnEnd(void) {
-#if !(defined(BOF3_PORT) && BOF3_PORT)
     BattleActorSlot saved;
-#endif
     u16*            battle_flags;
     u8              index;
     s32             flags;

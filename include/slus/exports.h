@@ -93,7 +93,7 @@ extern u8                 g_GfxBufferIndex;
 typedef struct GfxFrame {
     DISPENV disp;  /* 0x00 */
     DRAWENV draw;  /* 0x14 */
-    u32     ot[8]; /* 0x70 */
+    OT_TYPE ot[8]; /* 0x70 */
 } GfxFrame;
 
 ASSERT_OFFSET(GfxFrame, draw, 0x14);

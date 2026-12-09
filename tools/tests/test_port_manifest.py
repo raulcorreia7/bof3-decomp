@@ -174,7 +174,7 @@ def test_manifest_schema_v1_sections() -> None:
     # grown_struct_layouts exposes kind/dims/elem_size/owner/fields for all grown globals.
     layouts = data["grown_struct_layouts"]
     assert len(layouts) >= 48
-    assert layouts["g_GfxOTHeads"]["type"] == "u32*[8]"
+    assert layouts["g_GfxOTHeads"]["type"] == "OT_TYPE*[8]"
     assert layouts["g_Battle"]["kind"] == "struct"
     assert layouts["g_Battle"]["elem_size"] == 0xFC
     assert len(layouts["g_Battle"]["fields"]) >= 50
