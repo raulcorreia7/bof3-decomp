@@ -2713,7 +2713,8 @@
     "0x8017F8FC":{"addr":2149054716,"field":"g_BundleOpcodes[3]","parent":"g_BundleOpcodes","symbol":"g_BundleRecordOpcodes"},
     "0x80181E40":{"addr":2149064256,"field":"D_80181E40[0].list","parent":"D_80181E40","symbol":"D_80181E40"},
     "0x80181E8C":{"addr":2149064332,"field":"D_80181E40[9].count","parent":"D_80181E40","symbol":"D_80181E8C"},
-    "0x801CD8D0":{"addr":2149374160,"field":"D_801CD8D0.header.flags","parent":"D_801CD8D0","symbol":"D_801CD8D0"}
+    "0x801CD8D0":{"addr":2149374160,"field":"D_801CD8D0.header.flags","parent":"D_801CD8D0","symbol":"D_801CD8D0"},
+    "0x801EB6DA":{"addr":2149496538,"field":"g_BattleEnemyBattlers[0].stats.intelligence","parent":"g_BattleEnemyBattlers","symbol":"D_801EB6DA"}
   },
   "code_trampolines":[
     [2148149984,"func_800A2AE0"],

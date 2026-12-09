@@ -112,7 +112,7 @@ g_IdentifiedEnemies = { addr = 0x80144FA0, size = 0x20, alias = true, field = "g
 g_PlayClock = { addr = 0x80144FC0, type = "GameClock", size = 0x4, alias = true, field = "g_SaveData.play_clock", source = "Play time." }
 g_FishingBestCatch = { addr = 0x80144FE4, size = 0x20, alias = true, field = "g_SaveData.fish_best_catch", source = "Best catch of each fish." }
 g_EmiLoadedCharacterIndex = { addr = 0x80145024, type = "u8", size = 0x1, alias = true, field = "g_SaveData.emi_loaded_character_index", source = "Index of the last loaded EMI character." }
-g_FishingEquipment = { addr = 0x80145026, size = 0x3, alias = true, field = "g_SaveData.fishing_equipment", source = "The equipped lure, the lures held and the equipped rod; Item_Count counts them with the held accessories." }
+g_FishingEquipment = { addr = 0x80145026, type = "FishingEquipment", size = 0x3, alias = true, field = "g_SaveData.fishing_equipment", source = "The equipped lure, the lures held and the equipped rod; Item_Count counts them with the held accessories." }
 g_FishingLureQty = { addr = 0x80145027, alias = true, field = "g_SaveData.fishing_equipment.lure_count", source = "g_FishingEquipment.lure_count: the lures held." }
 g_FishingRod = { addr = 0x80145028, alias = true, field = "g_SaveData.fishing_equipment.rod_id", source = "g_FishingEquipment.rod_id: the equipped rod's accessory id." }
 g_SndBGMId = { addr = 0x80145029, type = "u8", size = 0x1, alias = true, field = "g_SaveData.snd_bgm_id", source = "Id of the background music being played." }
