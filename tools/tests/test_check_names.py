@@ -242,32 +242,29 @@ def test_files_folded_into_one_unit_add_no_new_names_or_offsets(
     assert check_names.main(["--diff", "HEAD~1"]) == 0, capsys.readouterr().err
 
 
-NAMING = """\
-Engine modules (`src/engine/<module>`):
+TAGS_TOML = """\
+[folders]
+"src/engine/field/camera" = ["Camera"]
+"src/engine/emi/loader" = ["EMI"]
+"src/overlays/area" = ["Area"]
+"src/overlays/commu" = ["Fairy"]
 
-| Module | Tag | Folders |
-| --- | --- | --- |
-| camera | `Camera_` | `field/camera` |
-| archives | `EMI_` | `emi/loader` |
-
-Game parts (`src/overlays`, `src/logo`):
-
-| Part | Tag | Folder |
-| --- | --- | --- |
-| area | `Area_` | `overlays/area` |
-| fairy village | `Fairy_` | `overlays/commu`, `area175` to `area176` |
+[[area_ranges]]
+start = 175
+end = 176
+tags = ["Fairy"]
 """
 
 
 def test_a_folder_allows_the_tags_of_its_table_row() -> None:
-    folders = check_names.folder_tags(NAMING)
+    folders = check_names.folder_tags(TAGS_TOML)
     assert folders["src/engine/field/camera"] == {"Camera"}
     assert folders["src/overlays/commu"] == {"Fairy"}
     assert folders["src/overlays/area/area176"] == {"Fairy", "Area"}
 
 
 def test_a_function_with_another_modules_tag_is_a_mismatch() -> None:
-    folders = check_names.folder_tags(NAMING)
+    folders = check_names.folder_tags(TAGS_TOML)
     text = "void Party_Load(s32 id)\n{\n}\n\ns32 Camera_Get(void)\n{\n}\n"
     path = "src/engine/emi/loader/EMI_Load.c"
     assert check_names.tag_mismatches(text, path, folders) == {
@@ -277,7 +274,7 @@ def test_a_function_with_another_modules_tag_is_a_mismatch() -> None:
 
 
 def test_a_comment_or_a_call_is_not_a_definition() -> None:
-    folders = check_names.folder_tags(NAMING)
+    folders = check_names.folder_tags(TAGS_TOML)
     text = (
         "/* void Party_Load(s32 id) */\nvoid EMI_Load(void)\n{\n    Party_Load(1);\n}\n"
     )
@@ -287,7 +284,7 @@ def test_a_comment_or_a_call_is_not_a_definition() -> None:
 
 
 def test_a_folder_outside_the_tables_is_not_checked() -> None:
-    folders = check_names.folder_tags(NAMING)
+    folders = check_names.folder_tags(TAGS_TOML)
     assert (
         check_names.tag_mismatches(
             "void X_Y(void)\n{\n}\n", "src/engine/slus/a.c", folders
@@ -299,8 +296,8 @@ def test_a_folder_outside_the_tables_is_not_checked() -> None:
 def test_a_new_mismatch_fails_and_a_listed_one_passes(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    (tmp_path / "docs").mkdir()
-    (tmp_path / "docs/naming.md").write_text(NAMING)
+    (tmp_path / "config").mkdir()
+    (tmp_path / "config/naming_tags.toml").write_text(TAGS_TOML)
     folder = tmp_path / "src/engine/emi/loader"
     folder.mkdir(parents=True)
     (folder / "a.c").write_text("void Party_Load(void)\n{\n}\n")
@@ -313,6 +310,29 @@ def test_a_new_mismatch_fails_and_a_listed_one_passes(
     )
     (folder / "a.c").write_text("void EMI_Load(void)\n{\n}\n")
     assert check_names.check_tags() is False
+
+
+def test_alias_macro_rejects_address_aliases_only() -> None:
+    assert check_names.alias_macro("#define Foo_Bar func_80012345") == (
+        "Foo_Bar",
+        "func_80012345",
+    )
+    assert check_names.alias_macro("  # define LIMIT_TABLE D_801E2AD7") == (
+        "LIMIT_TABLE",
+        "D_801E2AD7",
+    )
+    assert check_names.alias_macro("#define LIMIT_TABLE g_LimitTable") is None
+    assert check_names.alias_macro("#define WEAPON_COUNT 32") is None
+
+
+def test_has_line_comment_detects_cpp_comments_outside_strings() -> None:
+    assert check_names.has_line_comment("int x = 0; // comment") is True
+    assert check_names.has_line_comment("// full line") is True
+    assert (
+        check_names.has_line_comment('const char *url = "http://example.com";') is False
+    )
+    assert check_names.has_line_comment("/* http://example.com */ int x = 1;") is False
+    assert check_names.has_line_comment("/* C89 comment */") is False
 
 
 def test_a_table_of_functions_is_handlers_and_routine_is_rejected() -> None:

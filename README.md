@@ -58,9 +58,8 @@ See [docs/portability.md](docs/portability.md) for the memory, type, and `AVOID_
   `.bin` tracks placed in `inputs/external/` ([sizes and hashes](inputs/README.md)).
 
 `make setup` downloads GCC 2.7.2 PSX, `maspsx`, MIPS binutils, and PsyQ 3.7 (each verified by
-SHA-256) and installs pinned Ninja, `clang-format`, and `ruff` into `.venv`
-([host tools](docs/toolchain.md#host-tools)). Without a disc, you can still edit code or docs and
-run the disc-free checks ([without a disc](docs/toolchain.md#without-a-disc)).
+SHA-256) and installs pinned Ninja, `clang-format`, and `ruff` into `.venv`. Without a disc, you
+can still edit code or docs and run the disc-free checks ([Contributing](CONTRIBUTING.md#quickstart)).
 
 ## Commands
 
@@ -91,8 +90,7 @@ files ([third-party tools](third_party/README.md)).
 
 ## Next steps
 
-- [Contributing](CONTRIBUTING.md#your-first-contribution): quickstart, workflow, and opening a pull
-  request.
+- [Contributing](CONTRIBUTING.md#workflow): quickstart, workflow, and opening a pull request.
 - [Documentation index](docs/README.md): toolchain, matching, naming, layout, portability, and
   subsystems.
 - [Tools reference](tools/README.md): routine commands and CMake targets.

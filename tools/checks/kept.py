@@ -929,8 +929,11 @@ def main(argv: list[str]) -> int:
         print(problem)
     if problems:
         print(
-            f"check-kept: {len(problems)} name(s) lost or degraded against {ref}; keep them, or add "
-            "a 'Kept-Removed: <name> <reason>' line to a commit message"
+            f"check-kept: {len(problems)} name(s) lost or degraded against {ref}; keep them, or add a commit trailer:\n"
+            "  Renamed: <old> -> <new>\n"
+            "  Folded: <record> -> <generic>\n"
+            "  Removed: <name> <reason>\n"
+            "  Kept-Removed: <name> <reason>"
         )
         return 1
     print(

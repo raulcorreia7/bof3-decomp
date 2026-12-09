@@ -25,5 +25,6 @@ kept|none|par||python3 tools/checks/kept.py $ref HEAD
 matches|none|par||python3 tools/checks/matches.py $ref HEAD
 quality|none|par||python3 tools/checks/quality.py --diff $ref
 order|none|par||python3 tools/checks/order.py --diff $ref
+include-layers|none|par||python3 tools/checks/include_layers.py
 message-ids|none|par||python3 tools/build/message_ids.py --check
 port-manifest|none|par||python3 tools/build/port_manifest.py --check
