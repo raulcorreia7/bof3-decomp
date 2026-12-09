@@ -312,8 +312,6 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #define g_BattlePartyOrder                            (g_Game.battle_order)
 
 /* g_ScratchPad */
-#define D_1F800034_S16                                (g_ScratchPad.screen[0])
-#define D_1F800036_S16                                (g_ScratchPad.screen[1])
 #define g_PartyStage                                  (g_ScratchPad.cells.bytes)
 
 /* g_SysThreads */
