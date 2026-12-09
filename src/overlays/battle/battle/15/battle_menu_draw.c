@@ -147,12 +147,12 @@ MATCH static void Battle_DrawAPPanel(void) {
 
     panel_count = -(BATTLE_ACTIVE_MEMBER->chr.ap < D_801463B8[0]) & 0x7;
     UI_TextDrawASCII((u16)(g_UIPanelCurrent->pos.vx + 136u), (u16)(g_UIPanelCurrent->pos.vy + 12u), panel_count,
-                     (const void*)(D_800B6D1C));
+                     (u8*)(D_800B6D1C));
 
     TEXT_Format(g_UITextFormatBuffer, D_80096A04, D_801463B8[0]);
 
     UI_TextDrawASCII((u16)(g_UIPanelCurrent->pos.vx + 160u), (u16)(g_UIPanelCurrent->pos.vy + 12u), panel_count,
-                     (const void*)(g_UITextFormatBuffer));
+                     (u8*)(g_UITextFormatBuffer));
 
     if (SEL_MODE == 4) {
         sel_substate = SEL_SUBSTATE;
@@ -973,7 +973,7 @@ MATCH static void func_800B2C90(MenuPanelTask* task) {
                 }
                 ability_type = Char_AbilityGetCost(D_80148656, *types, 1U);
                 ability_id   = (u8)(Char_AbilityGetElement((s32)*types));
-                ability_obj  = &g_Abilities[*types];
+                ability_obj  = (Ability*)&g_Abilities[*types];
                 icon_x       = (s16)task->u.battle.cursor + index;
                 if ((icon_x == task->flags) || (icon_x == task->v.abilities.cursor)) {
                     if (icon != 7) {

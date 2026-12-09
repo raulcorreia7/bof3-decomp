@@ -403,7 +403,7 @@ check:
 
 /* Copies matching card-directory entries into the 15-slot table. */
 /* func_801EFCA8 */
-MATCH s32 SAVE_ScanDirectory(char* prefix, u8 length) { /* func_801EFCA8 */
+MATCH s32 SAVE_ScanDirectory(const char* prefix, u8 length) { /* func_801EFCA8 */
     struct DIRENTRY dir;
     char            pattern[128];
     u8              i;

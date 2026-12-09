@@ -222,7 +222,7 @@ MATCH void Area_AnswerTestKeyCard_801F4848(void) {
 }
 
 /* func_801F48B4 */
-MATCH s32 Area_AnswerTestKeyCard_801F48B4(void) {
+MATCH void Area_AnswerTestKeyCard_801F48B4(void) {
     u16 message;
 
     if (g_UIMessageChoice == 0) {

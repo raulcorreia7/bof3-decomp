@@ -97,9 +97,9 @@ MATCH void Scene_BoostCounterRun(void) {
 
 /* func_801F75EC */
 MATCH static void Scene_BoostCounterDraw(void) {
-    char* buffer;
-    char* fmt;
-    u8    value;
+    char*       buffer;
+    const char* fmt;
+    u8          value;
 
     buffer = (char*)g_UITextFormatBuffer;
     Menu_DrawHeaderBar(138, 30, 45, 20, 1u);

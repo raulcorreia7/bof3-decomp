@@ -123,7 +123,7 @@ MATCH s32 Actor_PickFacingByLeaderDistance(Actor* entity, u8 route_step) {
             wy    = SELF(Actor)->pos.y.fixed;
             route &= 7;
             px = &g_FacingStepOffsets[route].x;
-            py = &g_FacingStepY[route * 2];
+            py = (s32*)&g_FacingStepY[route * 2];
             dx = wx + *px;
             dy = wy + *py;
             dx -= target_x;

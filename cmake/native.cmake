@@ -48,6 +48,8 @@ if(CMAKE_C_COMPILER AND DECOMP_PYTHON)
   set(_native_errors
     $<$<NOT:$<C_COMPILER_ID:MSVC>>:-funsigned-char -Werror=int-conversion
       -Werror=incompatible-pointer-types -Werror=return-type -Werror=implicit-function-declaration>
+    $<$<C_COMPILER_ID:GNU>:-Werror=discarded-qualifiers>
+    $<$<C_COMPILER_ID:Clang,AppleClang>:-Werror=incompatible-pointer-types-discards-qualifiers -Werror=return-mismatch>
     $<$<C_COMPILER_ID:MSVC>:/J>)
   add_library(native_game OBJECT EXCLUDE_FROM_ALL ${_native_sources})
   target_include_directories(native_game PUBLIC "${ROOT}/src" "${ROOT}/include")
@@ -99,6 +101,7 @@ if(CMAKE_C_COMPILER AND DECOMP_PYTHON)
     add_custom_target(native-smoke
       COMMAND $<TARGET_FILE:native>
       COMMAND "${DECOMP_PYTHON}" "${TOOLS}/checks/native_pointers.py" $<TARGET_FILE:native>
+      COMMAND "${DECOMP_PYTHON}" "${TOOLS}/checks/native_clang.py" "${BLD}"
       DEPENDS native
       WORKING_DIRECTORY "${ROOT}"
       VERBATIM

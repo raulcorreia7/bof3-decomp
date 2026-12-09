@@ -5,7 +5,7 @@
 const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(91);
 
 /* func_801F2C04 */
-MATCH s32 Area_AnswerMasterFlowerJewel(void) {
+MATCH void Area_AnswerMasterFlowerJewel(void) {
     if (MENU_SELECTION_IDLE()) {
         if (Item_Count(ITEM_CATEGORY_ITEM, ITEM_FLOWER_JEWEL, 0) != 0) {
             Item_Remove(ITEM_CATEGORY_ITEM, ITEM_FLOWER_JEWEL, 1, 0);

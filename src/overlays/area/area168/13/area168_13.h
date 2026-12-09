@@ -94,7 +94,7 @@ void Area_AnswerTestKeyCard(void);
 void func_801F4764(void);
 void UI_MessageClearRequest(void);
 void Area_AnswerTestKeyCard_801F4848(void);
-s32  Area_AnswerTestKeyCard_801F48B4(void);
+void Area_AnswerTestKeyCard_801F48B4(void);
 void func_801F4920(void);
 void Area_StartEvent3BStepA(void);
 void Area_AnswerNavigatorExplain(void);

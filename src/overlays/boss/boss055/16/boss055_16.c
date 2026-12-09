@@ -144,7 +144,7 @@ MATCH static void Boss_RunCastStep(void) {
 /* func_800C1DD0 */
 MATCH static void Boss_StartCastAction(void) {
     if (!EMI_IsReady()) {
-        return 4;
+        return;
     }
     if (g_BattleCurrentEnemy->turn.command.type == BATTLE_COMMAND_ABILITY) {
         if (BATTLE_IS_SCRIPTED()) {

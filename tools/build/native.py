@@ -1467,10 +1467,24 @@ def host_sdk_text(text: str) -> str:
     ``psx_long_t``/``psx_ulong_t`` (32-bit), except a primitive's ``tag`` cell, which links the
     ordering table and keeps the ``O_TAG`` seam (``include/types.h``). MIPS inline-asm macros
     (``inline_c.h``) become no-op expressions that still evaluate their arguments.
+    PsyQ's K&R-era string/format prototypes (``printf``, ``sprintf``, ``strncmp``) take ``const char *``
+    on a host so ``-Werror=incompatible-pointer-types-discards-qualifiers`` passes under Clang.
     """
     text = _strip_mips_asm(text)
     for pattern, spelled in HOST_LONG:
         text = pattern.sub(spelled, text)
+    text = text.replace(
+        "extern int printf(char *fmt, ...);",
+        "extern int printf(const char *fmt, ...);",
+    )
+    text = text.replace(
+        "extern int sprintf(char *buffer, char *fmt, ...);",
+        "extern int sprintf(char *buffer, const char *fmt, ...);",
+    )
+    text = text.replace(
+        "extern int   strncmp(char *, char *, int);",
+        "extern int   strncmp(const char *, const char *, int);",
+    )
     return '#include "psx_host_long.h"\n' + text
 
 
