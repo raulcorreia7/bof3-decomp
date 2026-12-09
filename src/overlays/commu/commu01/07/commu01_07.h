@@ -99,7 +99,7 @@ extern CommuTypeRows  g_FairyOptionRows[];
 /* D_801D4DDC */
 extern Vec2U16        g_FairyJobSlots[];
 /* D_801D4DEC */
-extern u16            g_FairyJobMessageTable[4];
+extern u16            g_FairyJobMessageIds[4];
 /* D_801D4DF4 */
 extern u8             g_FairyCursorColumn;
 /* D_801D4DF8 */

@@ -1330,7 +1330,7 @@ MATCH static void Fairy_ShowTargetMessage(u8* target) {
     } else if (row == 0) {
         text_id = 0x69;
     } else if (row >= FAIRY_JOB_HUNT) {
-        text_id = g_FairyJobMessageTable[row - FAIRY_JOB_HUNT];
+        text_id = g_FairyJobMessageIds[row - FAIRY_JOB_HUNT];
     } else {
         limit = D_801F286D[g_GameArea.area_id];
         if (limit < row) {
