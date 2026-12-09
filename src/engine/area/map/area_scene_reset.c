@@ -40,12 +40,13 @@ MATCH void func_80167910(void) {
     s32       i;
     s32       mode;
 
-    SELF_SET(D_8014626C);
-    if (D_8014626C[0] & 0x40) {
+    SELF_SET(&g_Game.indicator);
+    if (g_Game.indicator.header.flags & 0x40) {
         return;
     }
-    setVector(&pos, (s16)((g_Game.base_x.fixed >> 9) - AREA_CELL_ORIGIN),
-              (s16)((g_Game.base_y.fixed >> 9) - AREA_CELL_ORIGIN), (s16)(-(D_801462AA + 0x80) / 2));
+    setVector(&pos, (s16)((g_Game.indicator.pos.x.fixed >> 9) - AREA_CELL_ORIGIN),
+              (s16)((g_Game.indicator.pos.y.fixed >> 9) - AREA_CELL_ORIGIN),
+              (s16)(-(COORD_INT(g_Game.indicator.pos.z) + 0x80) / 2));
     SELF(Actor)->screen_depth = RotTransPers(&pos, (s32*)&sxy, &p, &flag);
     SELF(Actor)->screen_x     = sxy.vx;
     SELF(Actor)->screen_y     = sxy.vy;

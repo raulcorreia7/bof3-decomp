@@ -165,8 +165,8 @@ MATCH void Game_PartyFaceSceneCamera(void) {
         return;
     }
     work = SELF(Actor);
-    dx   = g_Game.base_x.fixed - work->pos.x.fixed;
-    dy   = g_Game.base_y.fixed - work->pos.y.fixed;
+    dx   = g_Game.indicator.pos.x.fixed - work->pos.x.fixed;
+    dy   = g_Game.indicator.pos.y.fixed - work->pos.y.fixed;
     if (dx < 0 && dy < 0) {
         work->direction = FACING_UP_LEFT;
     } else if (dx > 0 && dy > 0) {

@@ -149,7 +149,7 @@ g_SysCardHardwareTimeoutEvent = { addr = 0x80145E28, type = "s32", size = 0x4, s
 g_SysCardHardwareErrorEvent = { addr = 0x80145E2C, type = "s32", size = 0x4, source = "SYS_InitCard opens HwCARD EvSpERROR and save_card.c tests it" }
 g_FairyVillagePendingQueueCount = { addr = 0x80145E5C, type = "u8", size = 0x1, source = "Number of fairy village jobs waiting in the queue." }
 g_FairyVillageUpdateCount = { addr = 0x80145E5D, type = "u8", size = 0x1, source = "Number of fairy village updates." }
-g_Game = { addr = 0x80145E90, type = "GameState", size = 0x41C, source = "The game's party state: the three party members, the member the running mode points at, the party size and order, and the game and walk flags." }
+g_Game = { addr = 0x80145E90, type = "GameState", size = 0x450, source = "The game's party state: the three party members, the member the running mode points at, the party size and order, the game and walk flags, party-gather state, and the indicator ActorBase at +0x3DC." }
 g_BattlePartyBattlers = { addr = 0x80145E90, type = "PartyMember", size = 0x3C0, alias = true, field = "g_Game.members", source = "The three party members; the members of g_Game." }
 g_AreaPartySpeed = { addr = 0x80145FAC, alias = true, field = "g_Game.members[0].u.field.counter", source = "The speed level of each party member (u.field.counter), one per 0x140-byte member of g_Game; Area_EncounterCanStart reads member 0." }
 g_GameState = { addr = 0x80146250, type = "PartyMember*", size = 0x4, alias = true, field = "g_Game.current", source = "The member of g_Game that the running mode works on; the current member of g_Game." }

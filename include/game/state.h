@@ -336,12 +336,7 @@ typedef struct GameState {
     /* 0x3CC */ u16 input; /* field pad state: g_PadStates[0].held, directions swapped while the lead is confused */
     /* 0x3CE */ u8  pad_3CE[2];
     /* 0x3D0 */ PartyGatherState gather;
-    /* 0x3DC */ u8               pad_3DC[0x0B];     /* D_8014626C indicator task prefix; +0x3E7 is param.value */
-    /* 0x3E7 */ u8               height_zone_flags; /* bit 0: the base point stands inside a flagged rectangle */
-    /* 0x3E8 */ u8               pad_3E8[0x28];
-    /* 0x410 */ Coord            base_x; /* the base point func_80158940 tests after the three members */
-    /* 0x414 */ Coord            base_y;
-    /* 0x418 */ Coord            base_z; /* integer half aliases D_801462AA */
+    /* 0x3DC */ ActorBase indicator; /* D_8014626C: view-mode / indicator actor (0x74 bytes, flush before g_Battle) */
 } GameState;
 
 ASSERT_OFFSET(GameState, current, 0x3C0);
@@ -352,11 +347,8 @@ ASSERT_OFFSET(GameState, flags, 0x3C8);
 ASSERT_OFFSET(GameState, walk_flags, 0x3CA);
 ASSERT_OFFSET(GameState, input, 0x3CC);
 ASSERT_OFFSET(GameState, gather, 0x3D0);
-ASSERT_OFFSET(GameState, height_zone_flags, 0x3E7);
-ASSERT_OFFSET(GameState, base_x, 0x410);
-ASSERT_OFFSET(GameState, base_y, 0x414);
-ASSERT_OFFSET(GameState, base_z, 0x418);
-ASSERT_SIZE(GameState, 0x41C);
+ASSERT_OFFSET(GameState, indicator, 0x3DC);
+ASSERT_SIZE(GameState, 0x450);
 
 /* D_80145E90 */
 extern GameState g_Game;

@@ -13,6 +13,12 @@ count = 1
 reason = "uninitialized COORD_FRAC(to_x/to_y) read-modify-write before high-half mask clears it; no standard-C form keeps the bytes"
 
 [[kept]]
+file = "src/engine/actor/script/actor_script.c"
+kind = "avoid-ub"
+count = 1
+reason = "Script_AnimStageStep dereferences first_work->script and range_54.table without a NULL check when run on g_Game.indicator"
+
+[[kept]]
 file = "src/engine/area/map/area_move_route.c"
 kind = "avoid-ub"
 count = 1

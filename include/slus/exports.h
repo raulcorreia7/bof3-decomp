@@ -171,7 +171,7 @@ extern u8  g_FairyVillageUpdateCount;
 extern u8  D_80145E94[];
 /* 0x80146xxx-0x80149xxx: UI buffers, area queries and shared tables. */
 extern u16 D_8014625C;
-extern u8  D_8014626D;
+FAKE_ALIAS_DECL(u8 D_8014626D);
 /* FAKE: g_Battle.choose_ending_hook as a global of its own; the sites that use it match only with a separate symbol. */
 FAKE_ALIAS_DECL(Callback g_BattleChooseEndingHook);
 extern EncounterEnemy D_801463DC[];

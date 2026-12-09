@@ -311,7 +311,8 @@ extern u16      D_80145A54[];
 extern u16      D_80145ACA;
 extern u16      D_80145ACC;
 extern u8       D_80145E9B[];
-extern u8       D_8014626C[];
+/* D_8014626C */
+FAKE_ALIAS_DECL(ActorBase D_8014626C);
 /* D_80146450 */
 FAKE_ALIAS_DECL(volatile u32 g_EmiStartSector);
 /* D_80146454 */

@@ -768,7 +768,6 @@ extern volatile u32 g_Scripts;
 /* D_80145A00 */
 extern u8           g_GfxTransferCount;
 extern s32          D_80145A04;
-extern s16          D_801462AA;
 /* FAKE: g_Battle.selection as a global of its own; the sites that use it match only with a separate symbol. */
 FAKE_ALIAS_DECL(u8 g_BattleSelection);
 /* FAKE: g_Battle.boss_flags as a global of its own; the sites that set a bit in it match only with a separate symbol. */

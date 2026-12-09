@@ -262,6 +262,8 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #define g_PartySize                                   (g_Game.party_size)
 #define g_GameFlags                                   (g_Game.flags)
 #define g_AreaWalkFlags                               (g_Game.walk_flags)
+#define D_8014626C                                    (g_Game.indicator)
+#define D_8014626D                                    (g_Game.indicator.header.mode)
 
 /* g_Battle */
 #define g_BattleMode                                  (g_Battle.phase.mode)

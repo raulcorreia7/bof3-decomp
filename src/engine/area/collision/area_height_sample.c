@@ -225,8 +225,8 @@ MATCH s32 Area_HeightGet(s32 x, s32 y, u8 mode) {
 MATCH void Area_HeightEnableOffset(void) {
     s32 flag;
 
-    if (SELF(u8) == D_8014626C) {
-        flag = g_Game.height_zone_flags & 0x1;
+    if (SELF(ActorBase) == &g_Game.indicator) {
+        flag = g_Game.indicator.param.value & 0x1;
     } else {
         flag = g_Game.current->status.field.flags.unsigned_value & 0x1;
     }

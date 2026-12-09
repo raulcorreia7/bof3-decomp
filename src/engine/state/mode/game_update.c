@@ -226,12 +226,12 @@ MATCH void Game_UpdateField(void) {
             g_MenuStep.state    = 0;
             break;
         case GAME_REQUEST_SCENE_CAMERA:
-            g_Game.pad_3DC[0] = 1;
-            g_Game.pad_3DC[1] = 0;
-            g_Game.pad_3DC[2] = 0;
-            g_Game.pad_3DC[3] = 0;
-            g_Game.pad_3DC[4] = 0;
-            g_GameMode        = GAME_MODE_SCENE_CAMERA;
+            g_Game.indicator.header.flags = 1;
+            g_Game.indicator.header.mode  = 0;
+            g_Game.indicator.header.step  = 0;
+            g_Game.indicator.vars[0]      = 0;
+            g_Game.indicator.vars[1]      = 0;
+            g_GameMode                    = GAME_MODE_SCENE_CAMERA;
             break;
     }
 }

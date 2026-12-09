@@ -758,14 +758,14 @@ MATCH void func_80158940(void* obj) {
                 }
             }
         }
-        point_x = g_Game.base_x.fixed + COORD_HALF;
-        point_y = g_Game.base_y.fixed + COORD_HALF;
+        point_x = g_Game.indicator.pos.x.fixed + COORD_HALF;
+        point_y = g_Game.indicator.pos.y.fixed + COORD_HALF;
         if (FIX_INT(point_x) >= x && FIX_INT(point_x) < width + x && FIX_INT(point_y) >= y &&
             FIX_INT(point_y) < height + y) {
             if (cursor->rect & 1) {
-                g_Game.height_zone_flags |= 1;
+                g_Game.indicator.param.value |= 1;
             } else {
-                g_Game.height_zone_flags &= 0xFE;
+                g_Game.indicator.param.value &= 0xFE;
             }
         }
         cursor++;

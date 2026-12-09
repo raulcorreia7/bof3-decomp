@@ -935,8 +935,8 @@ MATCH s32 func_801BB2B8(s32 x0, s32 y0, s32 x1, s32 y1) {
             return code1 & 0xFF;
         case 0x10:
             if ((code1 & 0xFF) == 0x11) {
-                if (g_Self == (void*)&g_Game.pad_3DC[0])
-                    bit = g_Game.height_zone_flags & 1;
+                if (g_Self == (void*)&g_Game.indicator)
+                    bit = g_Game.indicator.param.value & 1;
                 else
                     bit = g_GameState->status.field.flags.unsigned_value & 1;
                 if (bit != 0)
