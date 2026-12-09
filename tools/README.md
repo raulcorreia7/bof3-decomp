@@ -59,6 +59,7 @@ uncommitted changes fails before any check runs. `BASE_REF` defaults to the newe
 | `include-layers` | a public header includes a higher/peer layer or a format header declares state/code      | none     |
 | `message-ids`    | `include/menu/message_ids.h` is stale or a message id is missing from `messages.def`     | none     |
 | `port-manifest` | `exports/port_manifest.json` is stale relative to the committed config and sources        | none     |
+| `alias-offsets` | a host interior alias in `include/match/match.h` lands at the wrong retail byte offset    | none     |
 
 ## Layout
 
