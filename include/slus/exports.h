@@ -177,7 +177,6 @@ extern s32 g_SysCardHardwareErrorEvent;
 extern u8  g_FairyVillagePendingQueueCount;
 /* D_80145E5D */
 extern u8  g_FairyVillageUpdateCount;
-extern u8  D_80145E94[];
 /* 0x80146xxx-0x80149xxx: UI buffers, area queries and shared tables. */
 FAKE_ALIAS_DECL(u16 D_8014625C);
 FAKE_ALIAS_DECL(u8 D_8014626D);
@@ -189,7 +188,6 @@ extern u8             D_80146856;
 extern u8             D_8014686B;
 extern volatile u8    D_80146880;
 extern volatile u8    D_80146881;
-extern u8             D_80146889[];
 extern CameraAngle    D_801481D8;
 FAKE_ALIAS_DECL(u16 D_801481DC);
 extern Vec3S32 D_801481E8;
@@ -200,7 +198,6 @@ FAKE_ALIAS_DECL(s16 D_80148358);
 FAKE_ALIAS_DECL(s16 D_8014835A);
 FAKE_ALIAS_DECL(u8 D_8014835C);
 FAKE_ALIAS_DECL(u8 D_8014835E);
-extern u8 D_80148378[];
 FAKE_ALIAS_DECL(s16 D_8014837C);
 FAKE_ALIAS_DECL(s16 D_8014837E);
 FAKE_ALIAS_DECL(u8 D_801483C0);

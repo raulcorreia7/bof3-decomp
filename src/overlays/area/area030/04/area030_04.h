@@ -226,12 +226,7 @@ ASSERT_SIZE(FishingSceneCue, 0x24);
 /* The world panel's selection state word at the head of each 0x98-byte field
  * work row; Fishing_HookedReel latches the pad state here and the byte at +1 is the
  * world mode. The rest of the row is the field work record. */
-typedef struct FishingSelectionState {
-    s32 state; /* 0x00 */
-    u8  pad[0x94];
-} FishingSelectionState;
-
-ASSERT_SIZE(FishingSelectionState, 0x98);
+/* FishingSelectionState lives in include/sys/actor.h. */
 
 /* One 0x10-byte panel icon row from D_801E2424: the CLUT origin, the quad
  * size and the U/V origin Fishing_DrawSprite copies into a sprite. */
@@ -343,55 +338,55 @@ FAKE_ALIAS_DECL(u8 D_80144216);
 FAKE_ALIAS_DECL(s32 D_8014421C);
 FAKE_ALIAS_DECL(u16 D_801442AC);
 FAKE_ALIAS_DECL(u16 D_801442BE);
-extern FishingSelectionState D_801468A4[];
+/* D_801468A4 declared in sys/actor.h. */
 /* Removed D_80146918: use g_Actors[i].roll_90 directly. */
 /* D_80181AC0 */
-extern Offset2               g_FacingOffsets[];
+extern Offset2          g_FacingOffsets[];
 /* D_801D0C04 */
-extern char                  g_FishingTwoDigitFormat[];
+extern char             g_FishingTwoDigitFormat[];
 /* D_801D0C08 */
-extern char                  g_FishingGuidePageFormat[];
+extern char             g_FishingGuidePageFormat[];
 /* D_801D0C10 */
-extern char                  g_FishingSpeciesCountText[];
+extern char             g_FishingSpeciesCountText[];
 /* D_801D0C14 */
-extern char                  g_FishingCountFormat[];
+extern char             g_FishingCountFormat[];
 /* D_801D0C30 */
-extern FishingAnchors        g_FishingCatchAnchors;
+extern FishingAnchors   g_FishingCatchAnchors;
 /* The format that prints a catch row's count and score. */
 /* D_801D0C38 */
-extern char                  g_FishingCatchRowFormat[];
+extern char             g_FishingCatchRowFormat[];
 /* D_801D0C3C */
-extern FishingIcons          g_FishingRankIcons;
+extern FishingIcons     g_FishingRankIcons;
 /* D_801D0C70 */
-extern FishingThreshold      g_FishingRankThresholds;
+extern FishingThreshold g_FishingRankThresholds;
 /* D_801D0C8C */
-extern char                  g_FishingPointsFormat[];
+extern char             g_FishingPointsFormat[];
 /* D_801E1CD4 */
-extern Callback              g_FishingHUDStepHandlers[];
+extern Callback         g_FishingHUDStepHandlers[];
 /* D_801E1CE8 */
-extern Callback              g_FishingHUDModeHandlers[];
+extern Callback         g_FishingHUDModeHandlers[];
 /* D_801E1CF8 */
-extern Callback              g_FishingSubStepHandlers[];
+extern Callback         g_FishingSubStepHandlers[];
 /* D_801E1D00 */
-extern Callback              g_FishingHUDInitStepHandlers[];
+extern Callback         g_FishingHUDInitStepHandlers[];
 /* D_801E1D0C */
-extern u8                    g_FishingMarkerFrames[];
+extern u8               g_FishingMarkerFrames[];
 /* D_801E1D10 */
-extern Callback              g_FishingCastGaugeStepHandlers[];
+extern Callback         g_FishingCastGaugeStepHandlers[];
 /* D_801E1D20 */
-extern Callback              g_FishingLureStepHandlers[];
+extern Callback         g_FishingLureStepHandlers[];
 /* D_801E1D38 */
-extern FishingCastStep       g_FishingLureCastSteps[];
+extern FishingCastStep  g_FishingLureCastSteps[];
 /* D_801E1D58 */
-extern FishingCueStep        g_FishingLureFlyCueSteps[];
+extern FishingCueStep   g_FishingLureFlyCueSteps[];
 /* D_801E1D78 */
-extern Callback              g_FishingActorRunHandlers[];
+extern Callback         g_FishingActorRunHandlers[];
 /* D_801E1D80 */
-extern Callback              g_FishingReelGaugeStepHandlers[];
+extern Callback         g_FishingReelGaugeStepHandlers[];
 /* D_801E1D8C */
-extern Callback              g_FishingPopupModeHandlers[];
+extern Callback         g_FishingPopupModeHandlers[];
 /* D_801E1DA0 */
-extern u16                   g_FishingPopupScenes[];
+extern u16              g_FishingPopupScenes[];
 
 /* One 12-byte fishing message row: the text length, the text pointer, the
  * palette index (0xFF for none) and the display duration reloaded when the

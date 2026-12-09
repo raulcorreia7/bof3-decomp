@@ -22,7 +22,7 @@ extern u8  D_800E5502;
 /* Main-RAM flag bank whose bit 0x2C gates the trigger search, and the scene mode byte
  * the trigger records are matched against. */
 FAKE_ALIAS_DECL(u8 D_80144EB8[]);
-extern WorldPos D_80146954;
+/* D_80146954 declared in sys/actor.h. */
 
 /* One of the 64 slots of AreaLighthouseTrailWork, 0x34 bytes each: the trail centre, its two
  * ribbon edges and the rotation angle. */

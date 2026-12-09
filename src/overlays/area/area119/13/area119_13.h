@@ -9,7 +9,7 @@
 FAKE_ALIAS_DECL(u8 D_80144ED0[]);
 /* The per-cell byte-code table the map bundle publishes. */
 /* The area camera position words the route tests. */
-extern u8       D_80146920[];
+/* D_80146920 declared in sys/actor.h. */
 extern u8       D_801F45C4[];
 extern Callback D_801F45CC[];
 extern Callback D_801F45EC[];

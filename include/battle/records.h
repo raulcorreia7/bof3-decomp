@@ -418,7 +418,8 @@ typedef struct BattleOwner {
 ASSERT_SIZE(BattleOwner, 0x24);
 
 /* The mode byte of each 0x24-byte owner record; the type byte sits at +0x07. */
-extern BattleOwner D_8014833A[];
+FAKE_ALIAS_DECL(BattlePanel D_80148332[]);
+FAKE_ALIAS_DECL(BattleOwner D_8014833A[]);
 
 /* The damage/status word: `damage_flags` of the enemy row, `damage_flags` of the
  * player row. Bit 6 marks a marked damage target; bit 7 runs the popup digits

@@ -9,39 +9,7 @@
 #include <stdio.h>
 #include <strings.h>
 
-/* The battle choice panel (panel task 16) while it lists one member's abilities. The setup steps the
- * pointer three records on to the cursor frame (panel task 19). */
-typedef struct BattleAbilityPanel {
-    u8   active;
-    u8   panel;
-    u8   mode;
-    u8   state;
-    Pos2 pos;
-    u8   type; /* 0x08: as MenuChoicePanel.type */
-    u8   unk_09;
-    u8   member;       /* 0x0A: the party member; indexes D_801454F4 */
-    u8   ability_type; /* 0x0B: Party_GetAbilities' type */
-    u8   cursor;       /* 0x0C: the cursor's row */
-    u8   drawn_cursor; /* 0x0D: 0xFF when none */
-    u8   pad_0E[2];
-    s16  first_row; /* 0x10: the first row shown */
-    s16  scroll;    /* 0x12: 0xF0 or 0x10 while the list scrolls a row */
-    u16  tab_switchable;
-    u8   pad_16[sizeof(MenuPanelTask) - 0x16];
-} BattleAbilityPanel;
-
-ASSERT_OFFSET(BattleAbilityPanel, member, 0x0A);
-ASSERT_OFFSET(BattleAbilityPanel, first_row, 0x10);
-ASSERT_OFFSET(BattleAbilityPanel, tab_switchable, 0x14);
-ASSERT_SIZE(BattleAbilityPanel, MENU_PANEL_TASK_SIZE);
-
-/* Panel task 16 in its two modes. */
-typedef union BattleChoicePanel {
-    MenuChoicePanel    items;
-    BattleAbilityPanel abilities;
-} BattleChoicePanel;
-
-ASSERT_SIZE(BattleChoicePanel, 0x24);
+/* BattleAbilityPanel and BattleChoicePanel live in include/menu/panel.h. */
 
 typedef struct BattleEffectStepHandlers {
     Callback steps[3];
@@ -175,13 +143,7 @@ ASSERT_SIZE(BattleStatDisplayTemplate, 0x18);
  * widths, matching its exact twin func_800ADA4C). +0x120/+0x124/+0x128 alias
  * D_80145FB0 (u8), D_80145FB4[i].flags (u32) and D_80145FB8[i].flags
  * (u32); 0x9F..0xA3 is the element-slot byte run Battle_SumElementDamage reads. */
-typedef struct BattlePlayerDamageStatus {
-    volatile u32 flags;
-    volatile u32 flags_04;
-    u8           pad_08[sizeof(PartyMember) - 0x08];
-} BattlePlayerDamageStatus;
-
-ASSERT_SIZE(BattlePlayerDamageStatus, 0x140);
+/* BattlePlayerDamageStatus lives in include/game/state.h. */
 
 typedef struct BattleLocalOffsets {
     s16 values[4][2];
@@ -551,10 +513,7 @@ FAKE_ALIAS_DECL(volatile u8 D_801454FE);
 FAKE_ALIAS_DECL(volatile u8 D_801454FF);
 /* D_80145500 */
 FAKE_ALIAS_DECL(u8 D_8014551B);
-/* Battler base halfwords, one u16 per 0x140-byte player record. */
-extern volatile BattlePlayerDamageStatus D_80145FB4[];
-/* Selection row table: player rows for slots 0-2, indexed by battler slot. */
-extern BattleSelectionPlayer             D_80145FB8[];
+/* D_80145FB4 and D_80145FB8 live in include/game/state.h. */
 /* FAKE: g_Battle.ui_step as a global of its own; the sites that use it match only with a separate symbol. */
 FAKE_ALIAS_DECL(volatile u8 g_BattleUIStep);
 
@@ -570,22 +529,11 @@ FAKE_ALIAS_DECL(volatile u8 g_BattleTarget);
 FAKE_ALIAS_DECL(u8 g_BattleTarget_nv);
 FAKE_ALIAS_DECL(u16 D_801463B4);
 /* D_801463D8 */
-/* D_80148570: g_UIPanelTasks[16] under its own symbol, in the item mode or the ability mode. */
-extern BattleChoicePanel g_BattleChoicePanel;
-extern u8                D_80148594;
-extern u16               D_80148598;
-extern u16               D_8014859A;
-extern volatile u8       D_801485B8;
-extern s8                D_801485B9;
-extern s8                D_801485BA;
-extern s16               D_801485BC;
-extern s16               D_801485BE;
+/* g_BattleChoicePanel and D_80148594..D_801485BE live in include/menu/panel.h. */
 FAKE_ALIAS_DECL(s16 D_801485CA);
 FAKE_ALIAS_DECL(u8* D_801485D8);
 FAKE_ALIAS_DECL(volatile u16 D_801485EC);
 FAKE_ALIAS_DECL(s16 D_801485EE);
-extern volatile s16 D_80148628;
-extern volatile u16 D_8014862A;
 FAKE_ALIAS_DECL(volatile u8 D_8014862F);
 FAKE_ALIAS_DECL(volatile u8 D_80148654);
 extern u8                        D_80148656;

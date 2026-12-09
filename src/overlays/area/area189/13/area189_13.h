@@ -18,7 +18,7 @@ FAKE_ALIAS_DECL(SVECTOR D_1F80001C);
 
 /* The area-flag bit store and the global flag byte. */
 /* Steps until the next encounter, rolled by Area_EncounterRollThreshold. */
-extern u16  D_80145FB8;
+/* D_80145FB8 declared in game/state.h. */
 /* The sorted object pointer list and its count. */
 /* D_8014828C */
 extern sptr g_AreaGridActors[];

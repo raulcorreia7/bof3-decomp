@@ -15,9 +15,6 @@ static void Menu_EquipLoadPreview(void);
 static void Menu_EquipClosePanels(void);
 static bool Menu_EquipClearSelectedSlot(void);
 
-/* gcc 2.7.2 needs the declaration form to emit the direct symbol store this function matched with. */
-extern volatile u8 D_80148594; /* local: volatile access; the shared copy is plain */
-
 /* func_801D2D74 */
 MATCH void Menu_StatsClosePanels(void) {
     g_UIPanelTasks[MENU_START_PANEL_COMMANDS].active = 0;

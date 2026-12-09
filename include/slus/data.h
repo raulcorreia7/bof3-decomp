@@ -61,14 +61,10 @@ extern volatile u8 g_GfxPalettePending; /* 0x80145988 */
 /* D_80145988 */
 extern u8 g_GfxPalettePending; /* 0x80145988 */
 #endif
-extern u8 D_80145E91[];
-extern u8 D_80145E92[];
-extern u8 D_80145E93[];
 FAKE_ALIAS_DECL(s32 D_80145EC4);
 FAKE_ALIAS_DECL(s32 D_80145EC8);
 /* Player battle-record copies (stride 0x140), selected by g_Battle.active_battler. */
-extern u8  D_80145F04[];
-extern u16 D_80145F1A[];
+extern u8 D_80145F04[];
 FAKE_ALIAS_DECL(s8 D_80145FBC);
 /* FAKE: g_Battle.phase.mode as a global of its own; the sites that use it match only with a separate symbol. */
 FAKE_ALIAS_DECL(u8 g_BattleMode);
@@ -86,7 +82,6 @@ FAKE_ALIAS_DECL(volatile u8 g_BattleTargetSelector);
 extern u8   g_EmiStreamFlags;
 /* D_8014686C */
 extern u32* g_SceneFlags; /* 0x8014686C */
-extern u8   D_801468BC[];
 /* The area's focus point, 16.16. */
 /* D_80147A8C */
 FAKE_ALIAS_DECL(Coord3 g_AreaFocus);

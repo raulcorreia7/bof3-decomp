@@ -353,6 +353,15 @@ ASSERT_SIZE(GameState, 0x450);
 /* D_80145E90 */
 extern GameState g_Game;
 
+/* Stride-matched view of PartyMember.u.turn.damage_flags for player damage/status flags. */
+typedef struct BattlePlayerDamageStatus {
+    volatile u32 flags;
+    volatile u32 flags_04;
+    u8           pad_08[sizeof(PartyMember) - 0x08];
+} BattlePlayerDamageStatus;
+
+ASSERT_SIZE(BattlePlayerDamageStatus, 0x140);
+
 /* FAKE: the members of g_Game as globals of their own. A function that touches one of them beside other globals
  * matches only when the compiler sees a separate symbol for it, and some sites read it through another width. */
 FAKE_ALIAS_DECL(PartyMember g_BattlePartyBattlers[3]);
@@ -360,5 +369,15 @@ FAKE_ALIAS_DECL(PartyMember* g_GameState);
 FAKE_ALIAS_DECL(u8 g_PartySize);
 FAKE_ALIAS_DECL(u16 g_GameFlags);
 FAKE_ALIAS_DECL(u16 g_AreaWalkFlags);
+FAKE_ALIAS_DECL(u8 D_80145E91[]);
+FAKE_ALIAS_DECL(u8 D_80145E92[]);
+FAKE_ALIAS_DECL(u8 D_80145E93[]);
+FAKE_ALIAS_DECL(u8 D_80145E94[]);
+FAKE_ALIAS_DECL(u8 D_80145E9B);
+FAKE_ALIAS_DECL(u8 D_80145EED[3]);
+FAKE_ALIAS_DECL(u16 D_80145F1A[]);
+FAKE_ALIAS_DECL(volatile BattlePlayerDamageStatus D_80145FB4[]);
+FAKE_ALIAS_DECL(u16 D_80145FB8);
+FAKE_ALIAS_DECL(u16 D_8014600E);
 
 #endif

@@ -366,9 +366,26 @@ extern Actor* g_CurrentActor; /* 0x80146884 */
 /* D_80146888 */
 extern Actor g_Actors[ACTOR_COUNT + PARTY_ACTOR_COUNT];
 
+/* Stride-matched view of Actor.args[1] used by fishing selection loops. */
+typedef struct FishingSelectionState {
+    s32 state; /* 0x00 */
+    u8  pad[sizeof(Actor) - 0x04];
+} FishingSelectionState;
+
+ASSERT_SIZE(FishingSelectionState, 0x98);
+
 /* The four party rows that follow the 30 field actor rows in g_Actors; scripts and overlays index them by party slot. */
 /* D_80147A58 */
 FAKE_ALIAS_DECL(Actor g_PartyActors[PARTY_ACTOR_COUNT]);
+FAKE_ALIAS_DECL(u8 D_80146889[]);
+FAKE_ALIAS_DECL(FishingSelectionState D_801468A4[]);
+FAKE_ALIAS_DECL(u8 D_801468BC[]);
+FAKE_ALIAS_DECL(u8 D_801468E4[]);
+FAKE_ALIAS_DECL(Actor D_80146920);
+FAKE_ALIAS_DECL(WorldPos D_80146954);
+FAKE_ALIAS_DECL(s16 D_80147B26[]);
+FAKE_ALIAS_DECL(u32 D_80147B28);
+FAKE_ALIAS_DECL(u32 D_80147B5C);
 
 /* D_80147CB8 */
 extern ActorTurnRamp g_ActorTurnRamps[ACTOR_TURN_RAMP_COUNT];

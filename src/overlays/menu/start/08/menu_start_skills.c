@@ -942,7 +942,7 @@ MATCH void Menu_PackSkills(void) {
     u8          j;
     s32         limit;
 
-    work = (SkillOrder*)g_BattleChoicePanel;
+    work = (SkillOrder*)&g_BattleChoicePanel;
     for (i = 0; i < 9; i++) {
         j         = 0;
         abilities = Party_GetAbilities(work->party_slot, work->ability_group, 0);
@@ -976,7 +976,7 @@ MATCH void Menu_SortSkillsDescending(void) {
     s32 n;
 
     Menu_PackSkills();
-    work = g_BattleChoicePanel;
+    work = START_SKILL_PANEL_BYTES;
     i    = 0;
     j    = 0;
     do {
@@ -1014,7 +1014,7 @@ MATCH void Menu_SortSkillsAscending(void) {
     u8  nxt;
 
     Menu_PackSkills();
-    work = g_BattleChoicePanel;
+    work = START_SKILL_PANEL_BYTES;
     for (i = 0; i < 9; i++) {
         abilities = Party_GetAbilities(work[0xA], work[0xB], 0);
         for (j = 0; j < 9 - i; j++) {
@@ -1043,9 +1043,6 @@ MATCH static void Menu_SkillsListOpenPanel(void) {
     g_UIPanelTasks[17].v.rows.mark   = 0;
     g_UIPanelTasks[17].v.rows.scroll = 0;
 }
-
-/* gcc 2.7.2 needs the declaration form to emit the direct symbol store this function matched with. */
-extern volatile u8 D_80148594; /* local: volatile access; the shared copy is plain */
 
 /* func_801D96D4 */
 MATCH static void Menu_SkillsClosePanels(void) {

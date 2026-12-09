@@ -612,18 +612,18 @@ MATCH void Area_Actor0StepLeft(void) {
 
 /* func_801F4440 */
 MATCH void Area_Actor1StepRight(void) {
-    void** slot;
+    s32* slot;
 
-    slot  = &D_80146954;
-    *slot = (u8*)*slot + 0x800;
+    slot  = &D_80146954.x.fixed;
+    *slot = *slot + 0x800;
 }
 
 /* func_801F445C */
 MATCH void Area_Actor1StepLeft(void) {
-    void** slot;
+    s32* slot;
 
-    slot  = &D_80146954;
-    *slot = (u8*)*slot - 0x800;
+    slot  = &D_80146954.x.fixed;
+    *slot = *slot - 0x800;
 }
 
 /* func_801F4478 */

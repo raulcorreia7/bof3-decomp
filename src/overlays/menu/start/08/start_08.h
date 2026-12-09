@@ -202,7 +202,6 @@ ASSERT_SIZE(NameEntryLabels, 0x14);
 
 FAKE_ALIAS_DECL(u16 D_80145594[]);
 
-extern u8 D_80148480;
 FAKE_ALIAS_DECL(u8 D_8014849B);
 FAKE_ALIAS_DECL(s16 D_801484C0);
 FAKE_ALIAS_DECL(s16 D_801484C2);
@@ -212,30 +211,23 @@ FAKE_ALIAS_DECL(s16 D_801484E6);
 FAKE_ALIAS_DECL(u8 D_801484EB);
 /* The start-menu panel: slot 13 of g_UIPanelTasks (0x80148504), the shared choice-list view. */
 FAKE_ALIAS_DECL(u8* D_80148500);
-extern MenuChoicePanel D_80148504;
-extern u8              g_NameEntryGrid[3][8][12]; /* name entry grid: pages of 8 rows by 12 cells */
-FAKE_ALIAS_DECL(s16 D_80148508);                  /* signed scalar view of the panel's x */
-FAKE_ALIAS_DECL(u8 D_8014850E);                   /* the panel's group */
-FAKE_ALIAS_DECL(u8 D_80148510);                   /* the panel's group cursor */
-extern s8 D_80148511;                             /* signed scalar view of the panel's drawn cursor */
+extern u8 g_NameEntryGrid[3][8][12]; /* name entry grid: pages of 8 rows by 12 cells */
+FAKE_ALIAS_DECL(s16 D_80148508);     /* signed scalar view of the panel's x */
+FAKE_ALIAS_DECL(u8 D_8014850E);      /* the panel's group */
+FAKE_ALIAS_DECL(u8 D_80148510);      /* the panel's group cursor */
+extern s8 D_80148511;                /* signed scalar view of the panel's drawn cursor */
 FAKE_ALIAS_DECL(u8* D_80148524);
 FAKE_ALIAS_DECL(u8 D_80148532);
 FAKE_ALIAS_DECL(u8 D_80148533);
 FAKE_ALIAS_DECL(s8 D_8014854C);
 /* D_80148570: the battle choice panel record, also the skill-order work area. */
-extern u8 g_BattleChoicePanel[];
+#define START_SKILL_PANEL_BYTES ((u8*)&g_BattleChoicePanel)
 FAKE_ALIAS_DECL(s16 D_80148576);
-extern s16 D_80148598;
-extern s16 D_8014859A;
-extern u16 D_801485BC;
-extern u16 D_801485BE;
 FAKE_ALIAS_DECL(u8 D_801485E7);
 /* Slots 11 to 21 of g_UIPanelTasks under a symbol of their own: the start menu steps through them from one pointer; a g_UIPanelTasks view would share the base of the slot stores. */
 FAKE_ALIAS_DECL(MenuPanelTask g_StartPanels[11]);
 FAKE_ALIAS_DECL(u8 g_StartSkillWindow[0x65]);
 FAKE_ALIAS_DECL(u8 g_StartSkillLatch[0x49]);
-extern s16 D_80148628; /* the computed bar length; func_801D8188 stores it with sh */
-extern u16 D_8014862A; /* the second bar length; func_801D8188 stores it with sh */
 #ifdef FAKE_DECL_START08_TIMER_VOLATILE
 FAKE_ALIAS_DECL(volatile u8 D_80148654);
 #else
@@ -853,9 +845,8 @@ static inline void Menu_AdvancePanelYField6(void) {
     }
 }
 
-s32       Char_GetExpForLevel(s32 character, s32 level);
-extern u8 D_801485B9;
-extern u8 D_801485BA;
+s32 Char_GetExpForLevel(s32 character, s32 level);
+/* D_801485B9 and D_801485BA declared in menu/panel.h. */
 FAKE_ALIAS_DECL(s8 D_80148659);
 FAKE_ALIAS_DECL(u8 D_8014865A);
 extern u8   D_80181B1A;
@@ -914,7 +905,7 @@ extern u8              g_MenuLabelConfusion[8];
 extern u8              g_MenuClockColon[];
 extern u8*             g_MenuCommandLabels[];   /* label id -> button text */
 extern u8              g_MenuCommandRows[9][5]; /* button count, then four label ids */
-extern u8              D_801485B8;
+/* D_801485B8 declared in menu/panel.h. */
 extern u8              D_801ECD0C[];
 extern u8              D_801ECD14[];
 extern u8              g_MenuConfigGroupFirstLabels[8];

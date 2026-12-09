@@ -9,7 +9,7 @@
 FAKE_ALIAS_DECL(u8 D_80146865);
 FAKE_ALIAS_DECL(u8 D_80146866);
 FAKE_ALIAS_DECL(u8 D_80146867);
-extern volatile s32 D_80147B28;
+/* D_80147B28 declared in sys/actor.h. */
 
 /* D_801FD178 */
 /* D_801FD190 */

@@ -309,7 +309,7 @@ extern u8*      g_GfxUploadCursor;
 /* Text cursor cells: the draw-text entry seeds them and the line printer computes with them. */
 extern u16      D_80145ACA;
 extern u16      D_80145ACC;
-extern u8       D_80145E9B[];
+/* D_80145E9B declared in game/state.h. */
 /* D_8014626C */
 FAKE_ALIAS_DECL(ActorBase D_8014626C);
 /* D_80146450 */
@@ -432,7 +432,7 @@ extern s32    g_CameraAngleStepDelta;
 extern Actor* g_AreaDrawActors[];
 /* D_8014828C */
 extern sptr   g_AreaGridActors[];
-extern u8     D_80148332[];
+/* D_80148332 declared in battle/records.h. */
 /* D_801486A0 */
 extern u8     g_SndBankSE[SND_BANK_COUNT][124];
 extern u16    D_80148A04;

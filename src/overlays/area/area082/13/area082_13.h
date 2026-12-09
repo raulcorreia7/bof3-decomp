@@ -23,7 +23,7 @@ extern s8       D_801F578C[];
 
 u8 Area_StepSparks(void);
 
-extern u8 D_80145EED[3];
+/* D_80145EED declared in game/state.h. */
 
 /* Set while the ramp reaches its end colour. */
 

@@ -31,7 +31,7 @@ ASSERT_SIZE(AreaZombieDragonWork, 0x1040);
 #define AREA108_STATE_OFFSET    ((u16*)&AREA_ZOMBIE_DRAGON_WORK->states[0].base_z)
 
 /* The cell the party leader's choice commits and the bit the event sets. */
-extern s16 D_80147B26[];
+/* D_80147B26 declared in sys/actor.h. */
 
 /* A map cell and a facing: the spots the leader stands on to pick a branch (Area_ZombieDragonPlaceScene). */
 typedef struct AreaFacingCell {

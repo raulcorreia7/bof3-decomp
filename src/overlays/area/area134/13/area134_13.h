@@ -55,8 +55,7 @@ static inline u8* Area_AdvanceRow(s32 actor_index) {
 FAKE_ALIAS_DECL(u8 D_80146110);
 FAKE_ALIAS_DECL(u8 D_80146865);
 FAKE_ALIAS_DECL(u8 D_80146866);
-extern Actor D_80146920;
-extern s32   D_80146954;
+/* D_80146920 and D_80146954 declared in sys/actor.h. */
 
 /* Returns the area task to the first step of mode 1. */
 static inline void Area_EnterMode1(void) {

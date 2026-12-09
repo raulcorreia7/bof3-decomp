@@ -566,6 +566,40 @@ ASSERT_OFFSET(MenuPanelTask, u, 0x10);
 ASSERT_OFFSET(MenuPanelTask, item_table, 0x20);
 ASSERT_SIZE(MenuPanelTask, 0x24);
 
+/* The battle choice panel (panel task 16) while it lists one member's abilities. The setup steps the
+ * pointer three records on to the cursor frame (panel task 19). */
+typedef struct BattleAbilityPanel {
+    u8   active;
+    u8   panel;
+    u8   mode;
+    u8   state;
+    Pos2 pos;
+    u8   type; /* 0x08: as MenuChoicePanel.type */
+    u8   unk_09;
+    u8   member;       /* 0x0A: the party member; indexes D_801454F4 */
+    u8   ability_type; /* 0x0B: Party_GetAbilities' type */
+    u8   cursor;       /* 0x0C: the cursor's row */
+    u8   drawn_cursor; /* 0x0D: 0xFF when none */
+    u8   pad_0E[2];
+    s16  first_row; /* 0x10: the first row shown */
+    s16  scroll;    /* 0x12: 0xF0 or 0x10 while the list scrolls a row */
+    u16  tab_switchable;
+    u8   pad_16[sizeof(MenuPanelTask) - 0x16];
+} BattleAbilityPanel;
+
+ASSERT_OFFSET(BattleAbilityPanel, member, 0x0A);
+ASSERT_OFFSET(BattleAbilityPanel, first_row, 0x10);
+ASSERT_OFFSET(BattleAbilityPanel, tab_switchable, 0x14);
+ASSERT_SIZE(BattleAbilityPanel, MENU_PANEL_TASK_SIZE);
+
+/* Panel task 16 in its two modes. */
+typedef union BattleChoicePanel {
+    MenuChoicePanel    items;
+    BattleAbilityPanel abilities;
+} BattleChoicePanel;
+
+ASSERT_SIZE(BattleChoicePanel, MENU_PANEL_TASK_SIZE);
+
 /* The shop's choice panel is slot 7 of g_UIPanelTasks (0x8014842C), built by
  * `emi/etc/shop/00@0x801D2828` and `@0x801D334C`. Its retail symbol is
  * declared in menu/gameui.h, because the same address holds a different byte
@@ -578,7 +612,22 @@ ASSERT_SIZE(MenuPanelTask, 0x24);
 #define MENU_PANEL_MEMBER_ROW_FIRST 0xD /* start menu: the second per-member group, set to state 9 on cancel */
 
 /* D_80148330 */
-extern MenuPanelTask  g_UIPanelTasks[MENU_PANEL_COUNT];
+extern MenuPanelTask g_UIPanelTasks[MENU_PANEL_COUNT];
+FAKE_ALIAS_DECL(MenuChoicePanel g_Commu04ItemPanel);
+FAKE_ALIAS_DECL(u8 D_80148378[]);
+FAKE_ALIAS_DECL(s8 D_80148480);
+FAKE_ALIAS_DECL(MenuChoicePanel D_80148504);
+FAKE_ALIAS_DECL(BattleChoicePanel g_BattleChoicePanel);
+FAKE_ALIAS_DECL(u8 D_80148594);
+FAKE_ALIAS_DECL(s16 D_80148598);
+FAKE_ALIAS_DECL(s16 D_8014859A);
+FAKE_ALIAS_DECL(u8 D_801485B8);
+FAKE_ALIAS_DECL(u8 D_801485B9);
+FAKE_ALIAS_DECL(u8 D_801485BA);
+FAKE_ALIAS_DECL(s16 D_801485BC);
+FAKE_ALIAS_DECL(s16 D_801485BE);
+FAKE_ALIAS_DECL(s16 D_80148628);
+FAKE_ALIAS_DECL(u16 D_8014862A);
 /* Panel-task block bytes 0x80148648..0x80148652; read by etc/game/00 and etc/shop/00. */
 /* D_80148648 */
 extern MenuPanelTask* g_UIPanelCurrent;

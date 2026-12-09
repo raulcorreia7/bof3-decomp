@@ -273,9 +273,9 @@ FAKE_ALIAS_DECL(s16 D_801448F0);     /* 0x801448F0 */
 FAKE_ALIAS_DECL(u8 D_80144FC4[]);    /* 0x80144FC4; per-slot spawn-gate flag bytes */
 FAKE_ALIAS_DECL(u8 D_80145004[]);    /* 0x80145004 */
 FAKE_ALIAS_DECL(s32 D_8014503C);     /* 0x8014503C */
-extern u8 D_80145E9B;
+/* D_80145E9B declared in game/state.h. */
 FAKE_ALIAS_DECL(u8 D_80145F00); /* 0x80145F00 */
-extern u16 D_80145FB8;          /* 0x80145FB8 */
+/* D_80145FB8 declared in game/state.h. */
 FAKE_ALIAS_DECL(volatile u8 D_80146256);
 FAKE_ALIAS_DECL(u8 D_80146260);
 FAKE_ALIAS_DECL(u8 D_80146261);

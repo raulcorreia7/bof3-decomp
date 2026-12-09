@@ -4,7 +4,7 @@ ASSERT_OFFSET(AreaSpawnCell, x, 0);
 ASSERT_OFFSET(AreaSpawnCell, y, 1);
 ASSERT_SIZE(AreaSpawnCell, 2);
 
-extern u16           D_80145FB8;
+/* D_80145FB8 declared in game/state.h. */
 extern AreaSpawnCell g_AreaSpawnPositions[];
 extern u8            g_AreaSpawnWeights[];
 
