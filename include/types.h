@@ -26,6 +26,7 @@
 
 #if DECOMP_PSX_ABI
 #define ASSERT_SIZE(type, expected_size) DECOMP_STATIC_ASSERT(type, sizeof(type) == (expected_size))
+#define DECOMP_SIZEOF(type, ps1_bytes)   (ps1_bytes)
 
 /* PsyQ 3.7's <stddef.h> shadows the compiler's and does not define offsetof. */
 #define DECOMP_OFFSETOF(type, member)    ((size_t)&((type*)0)->member)
@@ -62,6 +63,9 @@ typedef unsigned long      uptr;
 #else
 #ifndef ASSERT_SIZE
 #define ASSERT_SIZE(type, expected_size) DECOMP_STATIC_ASSERT(type, 1)
+#endif
+#ifndef DECOMP_SIZEOF
+#define DECOMP_SIZEOF(type, ps1_bytes) sizeof(type)
 #endif
 
 #ifndef DECOMP_OFFSETOF

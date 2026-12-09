@@ -27,7 +27,7 @@
 #include "sys/task.h"
 
 /* The record's size, its stride in the table and the table's row count. */
-#define ACTOR_SIZE            0x98
+#define ACTOR_SIZE            DECOMP_SIZEOF(Actor, 0x98)
 #define ACTOR_COUNT           30
 
 /* Ask whether a work row is live: the update walks only rows with the in-use bit set. */
