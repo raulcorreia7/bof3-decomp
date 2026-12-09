@@ -938,7 +938,12 @@ MATCH static s32 func_801C0F9C(u8 source_row) {
         }
     }
 check_prev:
+#ifdef AVOID_UB
+    /* Retail evaluates with member_index == 0; MIPS srav masks the shift count to 5 bits (-1 & 31 == 31). */
+    if ((((u32)g_Game.flags >> ((u32)(g_Game.gather.member_index - 0x1) & 0x1Fu)) & 1) == 0) {
+#else
     if (((g_Game.flags >> (g_Game.gather.member_index - 0x1)) & 1) == 0) {
+#endif
         goto reload_slot;
     }
 select_slot:
