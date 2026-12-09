@@ -16,6 +16,7 @@
 #include "game/text.h"
 #include "gfx/vram.h"
 #include "common/callback.h"
+#include "sys/actor.h"
 #include "types.h"
 
 /* Rows in the palette fade table g_PaletteFades. */
@@ -454,7 +455,7 @@ extern u8        D_801CD8C0;
 extern u8        D_801CD8C4;
 extern u8        D_801CD8C8;
 extern s32       D_801CD8CC;
-extern u8        D_801CD8D0[116];
+extern ActorBase D_801CD8D0;
 /* D_801CD950 */
 extern u8        s_PartySlotOrder[4];
 extern s32       D_801CD954;

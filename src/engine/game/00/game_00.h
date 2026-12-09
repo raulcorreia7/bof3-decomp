@@ -32,14 +32,14 @@
 
 /* The encounter staging scratch block in emi/etc/game/00. */
 typedef struct AreaEncounterScratch {
-    s32 enemy_count;         /* 0x00 - D_801CD8C0 */
-    s32 next_slot;           /* 0x04 - D_801CD8C4 */
-    s32 scroll_dir;          /* 0x08 - D_801CD8C8 */
-    s32 formation_row;       /* 0x0C - D_801CD8CC */
-    u8  task_block[0x74];    /* 0x10 - D_801CD8D0 */
-    s32 party_slots[3];      /* 0x84 - D_801CD944 */
-    u8  party_slot_order[4]; /* 0x90 - s_PartySlotOrder */
-    s32 average_height;      /* 0x94 - D_801CD954 */
+    s32       enemy_count;         /* 0x00 - D_801CD8C0 */
+    s32       next_slot;           /* 0x04 - D_801CD8C4 */
+    s32       scroll_dir;          /* 0x08 - D_801CD8C8 */
+    s32       formation_row;       /* 0x0C - D_801CD8CC */
+    ActorBase task_block;          /* 0x10 - D_801CD8D0 */
+    s32       party_slots[3];      /* 0x84 - D_801CD944 */
+    u8        party_slot_order[4]; /* 0x90 - s_PartySlotOrder */
+    s32       average_height;      /* 0x94 - D_801CD954 */
 } AreaEncounterScratch;
 
 ASSERT_OFFSET(AreaEncounterScratch, task_block, 0x10);
