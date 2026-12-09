@@ -37,6 +37,32 @@ ADDR_NAME_RE = re.compile(r"^(?:[A-Z0-9]+_)?D_([0-9A-F]{8})(?:_\w+)?$")
 IDENT_RE = re.compile(r"\b[A-Za-z_]\w*\b")
 PTR_CAST_RE = re.compile(r"^\([A-Za-z_][\w\s]*(?:\(\s*\*\s*\)\s*\[[^\]]*\]|\*)\)")
 PAD_MEMBER_RE = re.compile(r"(?:\.|->)pad_\w+")
+MEM_CALL_RE = re.compile(r"\b(?:MEM|MEM_PTR|PSX_ADDR)\s*\(([^)]+)\)")
+HEX_ADDR_RE = re.compile(r"\b0x([0-9A-Fa-f]{7,8})[uUlL]*\b")
+CONST_DEF_RE = re.compile(
+    r"^[ \t]*#[ \t]*define[ \t]+([A-Z_][A-Z0-9_]*)[ \t]+\(?((?:0x[0-9A-Fa-f]+|\d+)[uUlL]*)\)?[ \t]*(?:/\*.*\*/)?$"
+)
+ALIAS_DEF_RE = re.compile(
+    r"^[ \t]*#[ \t]*define[ \t]+([A-Z_][A-Z0-9_]*)[ \t]+\(?([A-Z_][A-Z0-9_]*)\)?[ \t]*(?:/\*.*\*/)?$"
+)
+PP_DIR_RE = re.compile(r"^[ \t]*#[ \t]*(if\w*|elif|else|endif)\b(.*)$")
+PSX_ONLY_COND_RE = re.compile(
+    r"^\s*(?:defined\s*\(\s*TARGET_PSX\s*\)\s*&&\s*)?TARGET_PSX\s*(?:==\s*1)?\s*$"
+)
+# Documented scratchpad, kernel RAM, and fixed PS1 low-RAM arenas legal under PSX_ADDR on host.
+# Any 0x80xxxxxx address outside these ranges lies in resident SLUS/game or overlay data/BSS.
+LEGAL_PSX_MEM_RANGES = (
+    (0x00000100, 0x00000400),  # BIOS kernel RAM (KERNEL_RAM)
+    (0x1F800000, 0x1F800400),  # Scratchpad (SCRATCH_PAD)
+    (
+        0x80010000,
+        0x80096800,
+    ),  # Low-RAM arenas (text, gfx prim, height, palettes, sprites)
+    (
+        0x800C1800,
+        0x8012C000,
+    ),  # Save buffers + script/scene/encounter/work/area-code/map/snd arenas
+)
 
 
 class AliasSpec(NamedTuple):
@@ -264,6 +290,105 @@ def check_no_pad_alias_macros(root: Path) -> list[str]:
     return errors
 
 
+def _is_legal_psx_mem_addr(addr: int) -> bool:
+    return any(lo <= addr < hi for lo, hi in LEGAL_PSX_MEM_RANGES)
+
+
+def _collect_psx_addr_constants(root: Path) -> dict[str, set[int]]:
+    """Collect constant macro definitions resolving to PS1 0x80xxxxxx / scratchpad addresses."""
+    consts: dict[str, set[int]] = {}
+    aliases: list[tuple[str, str]] = []
+    for base in (root / "include", root / "src"):
+        if not base.is_dir():
+            continue
+        for path in sorted(base.rglob("*")):
+            if path.suffix not in (".c", ".h") or not path.is_file():
+                continue
+            if "psyq" in path.parts:
+                continue
+            for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+                if m := CONST_DEF_RE.match(line):
+                    val = int(re.sub(r"[uUlL]+$", "", m[2]), 0)
+                    if val >= 0x80000000 or (0x1F800000 <= val < 0x1F800400):
+                        consts.setdefault(m[1], set()).add(val)
+                elif am := ALIAS_DEF_RE.match(line):
+                    aliases.append((am[1], am[2]))
+    for _ in range(4):
+        changed = False
+        for dst, src in aliases:
+            if src in consts:
+                before = len(consts.get(dst, ()))
+                consts.setdefault(dst, set()).update(consts[src])
+                if len(consts[dst]) != before:
+                    changed = True
+        if not changed:
+            break
+    return consts
+
+
+def check_no_resident_mem_addr(root: Path) -> list[str]:
+    """Fail if any MEM/MEM_PTR/PSX_ADDR active under TARGET_PSX==0 targets resident data/BSS."""
+    consts = _collect_psx_addr_constants(root)
+    errors: list[str] = []
+    for base in (root / "include", root / "src"):
+        if not base.is_dir():
+            continue
+        for path in sorted(base.rglob("*")):
+            if path.suffix not in (".c", ".h") or not path.is_file():
+                continue
+            if "psyq" in path.parts:
+                continue
+            text = path.read_text(encoding="utf-8", errors="replace")
+            # Track nested #if blocks; stack entries are True while inside a TARGET_PSX==1-only branch.
+            psx_stack: list[bool] = []
+            for lineno, raw_line in enumerate(text.splitlines(), 1):
+                line = re.sub(r"/\*.*?\*/", "", raw_line)
+                if dm := PP_DIR_RE.match(line):
+                    kw, rest = dm[1], dm[2]
+                    if kw == "if":
+                        psx_stack.append(bool(PSX_ONLY_COND_RE.match(rest)))
+                    elif kw in ("ifdef", "ifndef"):
+                        psx_stack.append(False)
+                    elif kw == "else":
+                        if psx_stack:
+                            psx_stack[-1] = False
+                    elif kw == "elif":
+                        if psx_stack:
+                            psx_stack[-1] = bool(PSX_ONLY_COND_RE.match(rest))
+                    elif kw == "endif":
+                        if psx_stack:
+                            psx_stack.pop()
+                    continue
+                if any(psx_stack):
+                    continue
+                stripped = line.lstrip()
+                if stripped.startswith(
+                    ("#define MEM(", "#define MEM_PTR(", "#define PSX_ADDR(")
+                ):
+                    continue
+                for cm in MEM_CALL_RE.finditer(line):
+                    args = cm[1]
+                    addrs: list[tuple[int, str]] = []
+                    for hm in HEX_ADDR_RE.finditer(args):
+                        val = int(hm[1], 16)
+                        if val >= 0x80000000:
+                            addrs.append((val, hm[0]))
+                    for im in IDENT_RE.finditer(args):
+                        name = im[0]
+                        if name in consts:
+                            for val in sorted(consts[name]):
+                                if val >= 0x80000000:
+                                    addrs.append((val, name))
+                    for val, tok in addrs:
+                        if not _is_legal_psx_mem_addr(val):
+                            rel = path.relative_to(root).as_posix()
+                            errors.append(
+                                f"{rel}:{lineno}: {cm[0]} targets resident address 0x{val:08X} ({tok}) "
+                                "under TARGET_PSX==0 (access the native C global directly on host)"
+                            )
+    return errors
+
+
 def main() -> int:
     match_h_path = ROOT / "include" / "match" / "match.h"
     if not match_h_path.is_file():
@@ -275,6 +400,7 @@ def main() -> int:
     errors = check_aliases(ROOT, aliases) if aliases else []
     errors.extend(check_no_standalone_arena_globals(ROOT))
     errors.extend(check_no_pad_alias_macros(ROOT))
+    errors.extend(check_no_resident_mem_addr(ROOT))
     if errors:
         for err in errors:
             print(f"alias-offsets: {err}", file=sys.stderr)
@@ -285,7 +411,7 @@ def main() -> int:
         return 1
     print(
         f"alias-offsets: all {len(aliases)} interior aliases match retail offsets, "
-        "0 fixed-arena standalone globals, 0 pad_* alias macros"
+        "0 fixed-arena standalone globals, 0 pad_* alias macros, 0 resident MEM/PSX_ADDR sites"
     )
     return 0
 

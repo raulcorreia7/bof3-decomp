@@ -22,7 +22,6 @@
 
 /* Fixed retail addresses the units dereference. */
 #define ENCOUNTER_TABLE_BASE   PSX_ARENA_ENCOUNTER /* formations and enemy records (@source: wiki:formats/area) */
-#define GAME_AREA_ID_ADDR      0x80143F00          /* the u16 world id; MEM reads it non-volatile to match retail */
 #define AREA_MESSAGE_REQUEST   0xD8                /* the message UI_MessageRunArea starts */
 
 #define GAME_ENTITY_COUNTER    g_ScratchPad.cells.halves[0]

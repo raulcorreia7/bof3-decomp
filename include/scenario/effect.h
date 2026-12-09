@@ -7,8 +7,6 @@
 
 #define PARTY_STATE_BASE 0x80140000u
 
-#define PARTY_STATE_PTR  MEM_PTR(volatile PartyState, PARTY_STATE_BASE)
-
 /* Game RAM at 0x80140000 that scenario overlays and battle also write; the
  * party state is the only part modelled here.
  *

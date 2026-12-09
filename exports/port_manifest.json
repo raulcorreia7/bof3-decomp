@@ -2419,7 +2419,6 @@
     "0x80145E92":{"addr":2148818578,"field":"g_Game.members[0].header.step","parent":"g_Game","symbol":"D_80145E92"},
     "0x80145E93":{"addr":2148818579,"field":"g_Game.members[0].sub.vars","parent":"g_Game","symbol":"D_80145E93"},
     "0x80145E94":{"addr":2148818580,"field":"g_Game.members[0].pick.vars","parent":"g_Game","symbol":"D_80145E94"},
-    "0x80145E98":{"addr":2148818584,"field":"g_Game.members[0].facing","parent":"g_Game","symbol":"D_80145E98"},
     "0x80145E9B":{"addr":2148818587,"field":"g_Game.members[0].param.vars","parent":"g_Game","symbol":"D_80145E9B"},
     "0x80145EC4":{"addr":2148818628,"field":"g_Game.members[0].pos.x.fixed","parent":"g_Game","symbol":"D_80145EC4"},
     "0x80145EC8":{"addr":2148818632,"field":"g_Game.members[0].pos.y.fixed","parent":"g_Game","symbol":"D_80145EC8"},

@@ -43,3 +43,23 @@ def test_pad_field_alias_macro_is_caught(tmp_path) -> None:
     assert len(errors) == 1
     assert "D_801490CF" in errors[0]
     assert ".pad_2F" in errors[0]
+
+
+def test_resident_mem_addr_is_caught(tmp_path) -> None:
+    inc = tmp_path / "include" / "scenario"
+    inc.mkdir(parents=True)
+    src = tmp_path / "src"
+    src.mkdir(parents=True)
+    (inc / "bad.h").write_text(
+        "#define RES_BASE 0x80140000u\n"
+        "#define BAD_PTR MEM_PTR(u8, RES_BASE)\n"
+        "#if defined(TARGET_PSX) && TARGET_PSX\n"
+        "#define PSX_ONLY_PTR MEM_PTR(u8, 0x80145E98u)\n"
+        "#else\n"
+        "#define OK_ARENA MEM_PTR(u8, 0x80010000u)\n"
+        "#endif\n",
+        encoding="utf-8",
+    )
+    errors = alias_offsets.check_no_resident_mem_addr(tmp_path)
+    assert len(errors) == 1
+    assert "0x80140000" in errors[0]

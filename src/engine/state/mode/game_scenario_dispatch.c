@@ -89,9 +89,10 @@ MATCH void func_801C2018(void) {
 
     memcpy(selector_thresholds, s_FairyConstructionThresholds, sizeof(selector_thresholds));
     input_bits  = D_8014554C;
-    party_state = (u8*)PARTY_STATE_PTR;
-    if ((SYS_TestFlag(input_bits, 4U) != 0) && (SYS_TestFlag(input_bits + 3, 4U) == 0) && (party_state[0x54F3] < 30U)) {
-        party_state[0x54F3] = (party_state[0x54F3] + 1);
+    party_state = PARTY_STATE_BASE_PTR();
+    if ((SYS_TestFlag(input_bits, 4U) != 0) && (SYS_TestFlag(input_bits + 3, 4U) == 0) &&
+        (PARTY_FAIRY_EVENT_COUNTER(party_state) < 30U)) {
+        PARTY_FAIRY_EVENT_COUNTER(party_state) = (PARTY_FAIRY_EVENT_COUNTER(party_state) + 1);
     }
     if (g_ScenarioState.scenario_id >= SCENARIO_ADULT_DAUNA) {
         bit_index     = 246;
