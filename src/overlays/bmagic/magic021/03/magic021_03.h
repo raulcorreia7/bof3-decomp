@@ -31,7 +31,7 @@ ASSERT_SIZE(BMagicBonebreakSequenceStepHandlers, 0x18);
 extern BMagicBonebreakStepHandlers g_BMagicBonebreakStepHandlers;
 
 /* D_801EEC10 */
-extern const BMagicBonebreakSequenceStepHandlers g_BMagicBonebreakHitStepHandlers;
+extern BMagicBonebreakSequenceStepHandlers g_BMagicBonebreakHitStepHandlers;
 
 void BMagic_BonebreakStart(void);
 void Effect_ReleaseActiveBattlerOnTickerZero(void);

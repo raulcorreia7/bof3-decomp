@@ -91,6 +91,10 @@ _GROWN_GLOBAL_SPECS: dict[str, tuple[str, int, str]] = {
     "g_SceneObjects": ("SceneActorCallback[66]", 66 * 4, "emi/etc/game/00"),
     "D_80148A50": ("u8[2 * 4 * SS_SEQ_TABSIZ]", 1376, "exe/slus_004_22"),
     "D_8018E268": ("u8[2 * 4 * SS_SEQ_TABSIZ]", 1376, "exe/slus_004_22"),
+    "D_8018E7CC": ("u8*", 4, "emi/etc/shop/00"),
+    "D_801DA048": ("Actor", 0x78, "emi/etc/shisu/00"),
+    "D_801DA0C0": ("Actor", 0x78, "emi/etc/shisu/00"),
+    "D_801F2948": ("u8*", 4, "emi/etc/commu00/00"),
     "g_BattleActorTurn": ("BattleTurn*", 4, "emi/battle/battle/03"),
     "D_801EB4DC": ("BattleEventSlot*", 4, "emi/battle/battle/03"),
     "g_BattleEffectBattler": ("PartyMember*", 4, "emi/battle/battle/03"),
@@ -106,8 +110,12 @@ _GROWN_FIXED_ADDRS: dict[str, int] = {
     "D_80148A50": 0x80148A50,
     "D_80181E40": 0x80181E40,
     "D_8018E268": 0x8018E268,
+    "D_8018E7CC": 0x8018E7CC,
+    "D_801DA048": 0x801DA048,
+    "D_801DA0C0": 0x801DA0C0,
     "D_801EB4DC": 0x801EB4DC,
     "D_801EC2E0": 0x801EC2E0,
+    "D_801F2948": 0x801F2948,
 }
 
 _ACTOR_BASE_OFFSETS: dict[int, str] = {

@@ -5,9 +5,6 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-/* The queued effect rows (stride 0x78) this target spawns into. */
-extern BattleEffect D_801EC330[];
-
 typedef struct BMagicHowlingStepHandlers {
     Callback steps[4];
 } BMagicHowlingStepHandlers;

@@ -13,6 +13,7 @@ Battle_AddStatus = { addr = 0x800A31E0, type = "func", source = "Adds the status
 Battle_CureStatus = { addr = 0x800A36F0, type = "func", source = "Cures the status bits of the mask on one battler: clears them from its status word, restores a confused battler's position and publishes the new status through the work cell." }
 Battle_ResetPartyStats = { addr = 0x800A4458, type = "func", source = "Defined in a sibling battle image; called from here." }
 Battle_UpdateJumpAttack = { addr = 0x800A8540, type = "func", alias = true, source = "Defined in battle/battle/15; type 15 battler effect; runs g_BattleJumpAttackModeHandlers" }
+g_BattleDragonArchives = { addr = 0x800B499C, alias = true, source = "Defined in battle/battle/15; per dragon form archive id rows." }
 Battle_UpdateAfterimage = { addr = 0x800A8D80, type = "func", alias = true, source = "Defined in battle/battle/15; type 18 battler effect; runs the afterimage step table" }
 Battle_RollDeathTouch = { addr = 0x800A8F58, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_CheckInfluenceTarget = { addr = 0x800A9304, type = "func", source = "Defined in battle/battle/15; called from here." }

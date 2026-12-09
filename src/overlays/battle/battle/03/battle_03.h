@@ -179,8 +179,8 @@ typedef struct {
 ASSERT_SIZE(BattlePanelTaskStepHandlers, 0x0C);
 
 /* Overlay data and routines the sources use; names are the retail addresses. */
-extern u16*              D_800B4A64;
-extern u16*              D_800B4A68;
+/* D_800B499C (defined in emi/battle/battle/15) */
+extern u16*              g_BattleDragonArchives[26][2];
 /* D_800B65F8 */
 extern BattleSelection   g_BattleSelections[];
 /* D_80143F00 */
