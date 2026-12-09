@@ -82,14 +82,14 @@ MATCH static void BMagic_HypnotizeChildInit(void) {
 
 /* func_801EEF48 */
 MATCH static void BMagic_HypnotizeChildFly(void) {
-    s32 vec[4];
+    VECTOR vec;
 
     SELF(PartyMember)->timer += 1;
-    vec[0] = (SELF(PartyMember)->vars[3] >> 9) - AREA_CELL_ORIGIN;
-    vec[1] = (SELF(PartyMember)->vars[4] >> 9) - AREA_CELL_ORIGIN;
-    vec[2] = SELF(PartyMember)->vars[5] >> 0x11;
-    /* The retail build passes the never-written slot after the vector. */
-    Battle_StepRangeToward(vec[0], vec[1], vec[2], vec[3], 0x20);
+    vec.vx = (SELF(PartyMember)->vars[3] >> 9) - AREA_CELL_ORIGIN;
+    vec.vy = (SELF(PartyMember)->vars[4] >> 9) - AREA_CELL_ORIGIN;
+    vec.vz = SELF(PartyMember)->vars[5] >> 0x11;
+    /* The retail build passes the never-written pad slot in the vector. */
+    Battle_StepRangeToward(vec, 0x20);
     if (func_800AF6B8(SELF(PartyMember)->vars[3], SELF(PartyMember)->vars[4], SELF(PartyMember)->vars[5], 0x8000) !=
         0) {
         SELF(PartyMember)->header.mode += 1;

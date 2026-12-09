@@ -401,14 +401,15 @@ static inline s32 PanelSort_GetDepth(s32 row) {
     if (sizeof(PanelSortItem) == 0xC) {
         return D_80147D0C[row].depth;
     }
-    return *(s32*)&D_80147D08[row].z;
+    return (s32)(D_80147D08[row].z | ((u32)D_80147D08[row].tagged_z << 16));
 }
 
 static inline void PanelSort_SetDepth(s32 row, s32 depth) {
     if (sizeof(PanelSortItem) == 0xC) {
         D_80147D0C[row].depth = depth;
     } else {
-        *(s32*)&D_80147D08[row].z = depth;
+        D_80147D08[row].z        = (u16)depth;
+        D_80147D08[row].tagged_z = (u16)((u32)depth >> 16);
     }
 }
 
@@ -455,16 +456,22 @@ FAKE_ALIAS_DECL(s16 D_801490C8); /* cue counter; reads sign at the < 9 test and 
 FAKE_ALIAS_DECL(s16 D_801490CA);
 /* D_801490CE */
 FAKE_ALIAS_DECL(u8 g_UIPanelPlacement);
-extern s32                         D_801492FC;
-extern s32                         D_80149300;
-extern s32                         D_80149304;
-extern u16                         D_80149336;
+extern s32        D_801492FC;
+extern s32        D_80149300;
+extern s32        D_80149304;
+extern u16        D_80149336;
 /* D_8014933D */
-extern u8                          g_AreaCellPacketCount;
+extern u8         g_AreaCellPacketCount;
 /* D_80149340 */
-extern u8                          D_80149341;
-extern const char                  g_ExceptionHexFormat[];
-extern const uptr                  g_UIModeLocals[];
+extern u8         D_80149341;
+extern const char g_ExceptionHexFormat[];
+
+/* The local UI modes (screen fades and wipes) UI_ModeDispatchLocal copies and runs, by local mode. */
+typedef struct UIModeLocalHandlers {
+    Callback handlers[21];
+} UIModeLocalHandlers;
+
+extern const UIModeLocalHandlers   g_UIModeLocals;
 /* D_80149A5C */
 extern const StepHandlers8         g_UIMessageStateStepHandlers;
 extern const StepHandlers8         g_UIMessageChoiceStateStepHandlers;

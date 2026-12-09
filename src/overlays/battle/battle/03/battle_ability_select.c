@@ -149,10 +149,10 @@ MATCH static u8 Battle_PickTarget(void) {
         type = g_BattleMagicShuffleAbilities[RANDOM_MASK(0x1Fu)];
     }
 
-    targeting_flags                          = g_Abilities[type].targeting_flags;
-    selected_type                            = type;
-    g_Battle.action_id                       = selected_type;
-    *(u16*)(((*(u8**)&g_Battle.action) + 2)) = selected_type;
+    targeting_flags             = g_Abilities[type].targeting_flags;
+    selected_type               = type;
+    g_Battle.action_id          = selected_type;
+    g_Battle.action->ability_id = selected_type;
 
     if (targeting_flags & ABILITY_TARGET_FLAG_ALL) {
         if (targeting_flags & ABILITY_TARGET_FLAG_BOTH_SIDES) {
@@ -195,7 +195,7 @@ MATCH static u8 Battle_PickTarget(void) {
 /* func_801D39BC */
 MATCH void Battle_TurnAbilityStart(void) {
     if (EMI_IsReady() != 0) {
-        Battle_StartActionEffect(g_Battle.action->ability_id, g_BattleActiveActor);
+        Battle_StartActionEffect((u8)g_Battle.action->ability_id, g_BattleActiveActor);
         g_Battle.phase.mode     = BATTLE_MODE_TURNS;
         g_Battle.phase.step     = 2;
         g_Battle.phase.sub_step = 0;

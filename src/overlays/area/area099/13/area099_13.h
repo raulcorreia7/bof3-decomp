@@ -19,12 +19,12 @@ void Area_RiseStep(void);
 void Area_HopStart(void);
 void Area_HopStep(void);
 
-void D_801F2C04(void);
-void Area_ResetCameraOffsetZ(void);
-void Area_StartTurnScript(void);
-void Area_RiseUpdate(void);
-void Area_HopUpdate(void);
-void Area_BoumoreToggleSceneFlag31(void);
-void Area_SetCellCodeFromFlags(void);
+extern u8 D_801F2C04[4];
+void      Area_ResetCameraOffsetZ(void);
+void      Area_StartTurnScript(void);
+void      Area_RiseUpdate(void);
+void      Area_HopUpdate(void);
+void      Area_BoumoreToggleSceneFlag31(void);
+void      Area_SetCellCodeFromFlags(void);
 
 #endif

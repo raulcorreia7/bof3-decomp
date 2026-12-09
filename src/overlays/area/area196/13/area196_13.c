@@ -1,7 +1,7 @@
 /* area196: one source file; the bytes show no boundary inside this image. */
 #include "area196_13.h"
 
-#define COPY_XY(dst, src) (*(s32*)&(dst) = *(s32*)&(src))
+#define COPY_XY(dst, src) (LOWU(dst) = LOWU(src))
 
 static void Area_DrawRingCone(s32 tint);
 static void func_801F3850(void);

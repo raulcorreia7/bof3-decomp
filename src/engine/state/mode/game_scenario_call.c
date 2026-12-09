@@ -24,11 +24,13 @@ MATCH s32 Game_ScenarioCall(u16 handler_arg0, u16 handler_arg1) {
     return result;
 }
 
-MATCH s8 func_801A7AD8(u8* entry, u8 count, u8 x, u8 y) {
+MATCH s8 func_801A7AD8(u8* entry, u8 count, u16 x, u16 y) {
     s32 i;
     s32 j;
     s32 type;
     u16 key;
+    u8  cell_x = x;
+    u8  cell_y = y;
 
     for (i = 0; i < count; i++, entry += 5) {
         key = LOHU(g_GameAreaId);
@@ -37,16 +39,16 @@ MATCH s8 func_801A7AD8(u8* entry, u8 count, u8 x, u8 y) {
                 break;
             }
             if (entry[3] & 0x80) {
-                if (x != entry[1]) {
+                if (cell_x != entry[1]) {
                     continue;
                 }
-                if (y == entry[2] + j) {
+                if (cell_y == entry[2] + j) {
                     /* Own branch to the type test: jump2 would merge a continue. */
                     goto found;
                 }
                 continue;
             }
-            if (x != entry[1] + j || y != entry[2]) {
+            if (cell_x != entry[1] + j || cell_y != entry[2]) {
                 continue;
             }
         found:

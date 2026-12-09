@@ -7,7 +7,7 @@
 
 /* The battle/battle/15 sprite-cell routines, called with a battler or the effect work record. */
 /* func_800AFB48 */
-u32 Battle_CopyCellPalette(PartyMember* record);
+u32 Battle_CopyCellPalette(PartyMember* battler);
 
 void BMagic_AstralWarpStart(void);
 void Effect_ReleaseActiveBattlerOnTickerZero(void);

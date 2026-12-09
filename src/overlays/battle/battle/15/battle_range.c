@@ -468,7 +468,7 @@ MATCH void Battle_ClearCellPaletteEntry(u8* record) {
 }
 
 /* func_800AFB48 */
-MATCH u32 Battle_CopyCellPalette(PaletteOwner* record) {
+MATCH u32 Battle_CopyCellPalette(PartyMember* battler) {
     u8  index;
     u32 quotient;
     u32 remainder;
@@ -479,22 +479,22 @@ MATCH u32 Battle_CopyCellPalette(PaletteOwner* record) {
     u32 i;
     u8* clut;
 
-    index     = record->palette_type;
-    dividend  = record->saved_byte;
+    index     = battler->palette_8bit;
+    dividend  = battler->clut_select;
     divisor   = s_BattleCellRowDivisor[index];
     quotient  = dividend / divisor;
     remainder = dividend % divisor;
     base      = quotient;
     product   = s_BattleCellRowScale[index] * remainder;
-    if (record->flags & 0x4) {
+    if (battler->active_flags & 0x4) {
         base = quotient + 0x10;
     }
-    for (i = 0; i < (s_BattleCellRowCount[record->palette_type] << 4); i++) {
+    for (i = 0; i < (s_BattleCellRowCount[battler->palette_8bit] << 4); i++) {
         clut                                          = (u8*)g_GraphicsPaletteDest + ((base & BYTE_MASK) << 9);
         g_AreaPaletteCopy[AREA_PALETTE_BMAGIC_ROW][i] = *(u16*)(clut + ((product & BYTE_MASK) + i) * 2);
     }
     g_GfxPalettePending = 1;
-    return (s_BattleCellRowDivisor[record->palette_type] * 2) & 0xFE;
+    return (s_BattleCellRowDivisor[battler->palette_8bit] * 2) & 0xFE;
 }
 
 /* func_800AFC54 */

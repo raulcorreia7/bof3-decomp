@@ -7,7 +7,7 @@
 
 /* battle/battle/15: the sprite cell of a battle record, and its copies into the cell rows. */
 /* func_800AFB48 */
-u32  Battle_CopyCellPalette(void* record);
+u32  Battle_CopyCellPalette(PartyMember* battler);
 /* func_800AFAB8 */
 void Battle_ClearCellPaletteEntry(void* record);
 

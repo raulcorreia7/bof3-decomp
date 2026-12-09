@@ -169,6 +169,26 @@ typedef float              f32;
 typedef double             f64;
 /* clang-format on */
 
+/* A halfword or word read or written through another object's storage (the LO and HI macros of common/util.h), and
+ * a pointer cell read as an address (uptr_alias) or as a byte cursor (s8_cursor_alias).
+ * Hosts mark them may_alias so the access is defined under strict aliasing; the PS1 compiler predates the attribute
+ * and sees plain integers. */
+#if !DECOMP_PSX_ABI && (defined(__GNUC__) || defined(__clang__))
+typedef s16 __attribute__((__may_alias__))  s16_alias;
+typedef u16 __attribute__((__may_alias__))  u16_alias;
+typedef s32 __attribute__((__may_alias__))  s32_alias;
+typedef u32 __attribute__((__may_alias__))  u32_alias;
+typedef uptr __attribute__((__may_alias__)) uptr_alias;
+typedef s8* __attribute__((__may_alias__))  s8_cursor_alias;
+#else
+typedef s16  s16_alias;
+typedef u16  u16_alias;
+typedef s32  s32_alias;
+typedef u32  u32_alias;
+typedef uptr uptr_alias;
+typedef s8*  s8_cursor_alias;
+#endif
+
 DECOMP_STATIC_ASSERT(s8_width, sizeof(s8) == 1);
 DECOMP_STATIC_ASSERT(s16_width, sizeof(s16) == 2);
 DECOMP_STATIC_ASSERT(s32_width, sizeof(s32) == 4);

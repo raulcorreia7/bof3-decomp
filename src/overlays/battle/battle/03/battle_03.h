@@ -26,7 +26,7 @@
 /* Additional fixed-base tables and dispatch helpers. */
 #define BATTLE_ENDING_BYTES      ((volatile u8*)&g_Battle.phase)
 /* Single fixed-address globals (inline; no symbol binding required). */
-#define BATTLE_GLOBAL_WORD_598C  (*(uptr*)&g_GfxPrimCursor)
+#define BATTLE_GLOBAL_WORD_598C  (*(uptr_alias*)&g_GfxPrimCursor)
 /* D_80033A08 as a fixed address: retail indexes the window colour words as a literal (addu at,index,at). */
 #define BATTLE_GLOBAL_BYTES_3A08 ((u8*)&g_AreaPaletteArena[1][4])
 /* The same window color words read a halfword at a time: 32 per window style. */
@@ -452,11 +452,11 @@ void        Battle_RunEnemyEvents(void);
 void        Battle_ApplyQueuedHit(void);
 u16         func_800A2AE0(u8 battler_index);
 /* func_800A31E0 */
-void        Battle_AddStatus(u32 battler_index, u32 status_mask);
+void        Battle_AddStatus(u8 battler_index, u16 status_mask);
 /* func_800A36F0 */
-void        Battle_CureStatus(u32 battler_index, u32 status_mask);
+u16         Battle_CureStatus(u8 battler_index, u16 status_mask);
 /* func_800A3DF8 */
-u8          Battle_RollStatusHit(u32 battler_index, u32 selection_type);
+u8          Battle_RollStatusHit(u8 battler_index, u8 selection_type);
 /* func_800A8F58 */
 s32         Battle_RollDeathTouch(void);
 /* func_800AA368 */
@@ -468,7 +468,7 @@ s32         Battle_InitEncounter(void);
 /* func_800AC964 */
 void        Battle_PlaceEnemyPanels(void);
 void        func_800AD074(u8 bit_index);
-s32         Battle_StartActionEffect(u8 battler_index, PartyMember* work_ptr);
+void        Battle_StartActionEffect(s32 battler_index, PartyMember* work_ptr);
 /* func_800AE1F8 */
 /* defined by the battle/battle/15 chain */
 /* D_80145FB4 declared in game/state.h. */
@@ -722,7 +722,7 @@ void        Battle_DoNothing_801DE7FC(void);
 /* func_801DE804 */
 void        Battle_ClearEventSlots(void);
 /* func_801DE8C0 */
-void        Battle_AddMessage(s8 index, s8 record_type, u8* text);
+void        Battle_AddMessage(u8 index, u8 record_type, u8* text);
 /* func_801DE92C */
 u8          Battle_HasPendingMessages(void);
 void        Battle_SetTextPartyName(u32 party_slot);

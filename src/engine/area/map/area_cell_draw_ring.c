@@ -162,11 +162,11 @@ MATCH void Area_CellDrawRing(void) {
                         }
                         prim[0].pad1 = value;
                     draw_cell:
-                        cell_packet             = (POLY_FT4*)(g_GfxBufferIndex * sizeof(POLY_FT4) + (uptr)prim);
-                        *(u32*)&cell_packet->x0 = *(u32*)screen_xy;
-                        corner_x                = SPAD(0u)->vectors[0].vx;
-                        corner_y                = SPAD(0u)->vectors[0].vy;
-                        corner_heights          = D_1F800010;
+                        cell_packet           = (POLY_FT4*)(g_GfxBufferIndex * sizeof(POLY_FT4) + (uptr)prim);
+                        LOWU(cell_packet->x0) = LOWU(*screen_xy);
+                        corner_x              = SPAD(0u)->vectors[0].vx;
+                        corner_y              = SPAD(0u)->vectors[0].vy;
+                        corner_heights        = D_1F800010;
                         setVector(&SPAD(0u)->vectors[1], corner_x + 0x80, corner_y,
                                   -(((*(s32*)corner_heights << 0x10) >> 0x18) * 0x10));
                         setVector(&SPAD(0u)->vectors[2], corner_x, corner_y + 0x80, -(corner_heights[2] * 0x10));
@@ -219,11 +219,11 @@ MATCH void Area_CellDrawRing(void) {
                             s32 wall_y;
                             s32 buffer_index;
 
-                            buffer_index            = g_GfxBufferIndex;
-                            wall_packet             = &g_AreaCellPrims[wall_slot][buffer_index];
-                            *(u32*)&wall_packet->x0 = *(u32*)&wall_top_source->x3;
-                            *(u32*)&wall_packet->x1 = *(u32*)&wall_top_source->x1;
-                            east_x                  = cell->tile_x;
+                            buffer_index          = g_GfxBufferIndex;
+                            wall_packet           = &g_AreaCellPrims[wall_slot][buffer_index];
+                            LOWU(wall_packet->x0) = LOWU(wall_top_source->x3);
+                            LOWU(wall_packet->x1) = LOWU(wall_top_source->x1);
+                            east_x                = cell->tile_x;
                             east_x <<= 7;
                             east_x -= AREA_CELL_ORIGIN - AREA_CELL_HALF;
                             g_ScratchPadVectors[0].vx = east_x;
@@ -255,11 +255,11 @@ MATCH void Area_CellDrawRing(void) {
                             s32 wall_x;
                             s32 buffer_index;
 
-                            buffer_index            = g_GfxBufferIndex;
-                            wall_packet             = &g_AreaCellPrims[wall_slot][buffer_index];
-                            *(u32*)&wall_packet->x0 = *(u32*)&wall_top_source->x2;
-                            *(u32*)&wall_packet->x1 = *(u32*)&wall_top_source->x3;
-                            wall_x                  = cell->tile_x;
+                            buffer_index          = g_GfxBufferIndex;
+                            wall_packet           = &g_AreaCellPrims[wall_slot][buffer_index];
+                            LOWU(wall_packet->x0) = LOWU(wall_top_source->x2);
+                            LOWU(wall_packet->x1) = LOWU(wall_top_source->x3);
+                            wall_x                = cell->tile_x;
                             wall_x -= 0x80;
                             wall_x <<= 7;
                             g_ScratchPadVectors[0].vx = wall_x - AREA_CELL_HALF;

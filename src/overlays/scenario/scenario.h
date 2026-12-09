@@ -6,7 +6,7 @@
 #include "scenario/effect.h"
 #include "scenario/runtime.h"
 
-/* sig-kept: the retail callers narrow x and y to u16; the callee masks them to u8. */
+/* The callers pass x and y as u16; the callee compares their low bytes. */
 s8 func_801A7AD8(u8* entry, u8 count, u16 x, u16 y);
 
 /* The body of a scene's position probe. */

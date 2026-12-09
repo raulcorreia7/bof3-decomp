@@ -58,10 +58,10 @@
  * argument stays addressable, so these are lvalues. */
 #define LOB(x)                                   (*(s8*)&(x))
 #define LOBU(x)                                  (*(u8*)&(x))
-#define LOH(x)                                   (*(s16*)&(x))
-#define LOHU(x)                                  (*(u16*)&(x))
-#define HIH(x)                                   (((s16*)&(x))[1])
-#define LOW(x)                                   (*(s32*)&(x))
-#define LOWU(x)                                  (*(u32*)&(x))
+#define LOH(x)                                   (*(s16_alias*)&(x))
+#define LOHU(x)                                  (*(u16_alias*)&(x))
+#define HIH(x)                                   (((s16_alias*)&(x))[1])
+#define LOW(x)                                   (*(s32_alias*)&(x))
+#define LOWU(x)                                  (*(u32_alias*)&(x))
 
 #endif

@@ -59,16 +59,16 @@ MATCH static void Menu_DrawAbilityList(MenuListPanel* panel) {
             cost = Char_AbilityGetCost(g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][(s8)D_80148656]], *list, 0);
             if (n == panel->selected || n == panel->cursor) {
                 if (shade != UI_TEXT_DIM) {
-                    UI_ListDrawAbilityRow(panel->pos.x + MENU_ABILITY_LIST_ICON_X,
-                                          y + MENU_ABILITY_LIST_ROW_Y + MENU_ABILITY_LIST_SHADOW_DY, UI_TEXT_DIM,
-                                          element, ability, cost, MENU_ABILITY_LIST_ICON_DIMMED);
+                    UI_ListDrawAbilityRow((s16)(panel->pos.x + MENU_ABILITY_LIST_ICON_X),
+                                          (s16)(y + MENU_ABILITY_LIST_ROW_Y + MENU_ABILITY_LIST_SHADOW_DY), UI_TEXT_DIM,
+                                          element, (u8*)ability, cost, MENU_ABILITY_LIST_ICON_DIMMED);
                 }
-                UI_ListDrawAbilityRow(panel->pos.x + MENU_ABILITY_LIST_ICON_X, y + MENU_ABILITY_LIST_ROW_Y, shade,
-                                      element, ability, cost, locked);
+                UI_ListDrawAbilityRow((s16)(panel->pos.x + MENU_ABILITY_LIST_ICON_X),
+                                      (s16)(y + MENU_ABILITY_LIST_ROW_Y), shade, element, (u8*)ability, cost, locked);
             } else {
-                UI_ListDrawAbilityRow(panel->pos.x + MENU_ABILITY_LIST_ICON_X,
-                                      y + MENU_ABILITY_LIST_ROW_Y + MENU_ABILITY_LIST_SHADOW_DY, shade, element,
-                                      ability, cost, locked);
+                UI_ListDrawAbilityRow((s16)(panel->pos.x + MENU_ABILITY_LIST_ICON_X),
+                                      (s16)(y + MENU_ABILITY_LIST_ROW_Y + MENU_ABILITY_LIST_SHADOW_DY), shade, element,
+                                      (u8*)ability, cost, locked);
             }
         }
         n++;
