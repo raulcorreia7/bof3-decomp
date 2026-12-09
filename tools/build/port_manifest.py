@@ -58,7 +58,7 @@ _GROWN_GLOBAL_SPECS: dict[str, tuple[str, int, str]] = {
     "g_GfxCurrentBuffer": ("GfxFrame*", 4, "exe/slus_004_22"),
     "g_ScrollActor": ("ScrollActor", 0x80, "exe/slus_004_22"),
     "g_SpawnedActors": ("SpawnedActor[20]", 20 * 0x74, "exe/slus_004_22"),
-    "g_GfxOTHeads": ("u32*[8]", 0x20, "exe/slus_004_22"),
+    "g_GfxOTHeads": ("OT_TYPE*[8]", 0x20, "exe/slus_004_22"),
     "g_GfxPrimCursor": ("u8*", 4, "exe/slus_004_22"),
     "g_SceneActorDefs": ("struct AreaActorDef*", 4, "exe/slus_004_22"),
     "g_SysSectorBuffer": ("void*", 4, "exe/slus_004_22"),

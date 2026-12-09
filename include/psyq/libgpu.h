@@ -715,8 +715,13 @@ extern int SetGraphReverse(int mode);
 extern int StoreImage(RECT *rect, u_long *p);
 extern int hankanjitrans(u_char scode);
 extern int kanjitrans(u_short scode);
-extern u_long *ClearOTag(u_long *ot, int n);
-extern u_long *ClearOTagR(u_long *ot, int n);
+#ifdef OT_TYPE
+#define LIBGPU_OT_TYPE OT_TYPE
+#else
+#define LIBGPU_OT_TYPE u_long
+#endif
+extern LIBGPU_OT_TYPE *ClearOTag(LIBGPU_OT_TYPE *ot, int n);
+extern LIBGPU_OT_TYPE *ClearOTagR(LIBGPU_OT_TYPE *ot, int n);
 extern u_long *FntFlush(int id);
 extern u_long *KanjiFntFlush(int id);
 extern u_long DrawSyncCallback(void (*func)());
@@ -729,14 +734,14 @@ extern void *NextPrim(void *p) ;
 extern void AddPrim(void *ot, void *p) ;
 extern void AddPrims(void *ot, void *p0, void *p1) ;
 extern void CatPrim(void *p0, void *p1) ;
-extern void DrawOTag(u_long *p);
-extern void DrawOTagIO(u_long *p);
-extern void DrawOTagEnv(u_long *p, DRAWENV *env);
+extern void DrawOTag(LIBGPU_OT_TYPE *p);
+extern void DrawOTagIO(LIBGPU_OT_TYPE *p);
+extern void DrawOTagEnv(LIBGPU_OT_TYPE *p, DRAWENV *env);
 extern void DrawPrim(void *p);
 extern void DumpClut(u_short clut) ;
 extern void DumpDispEnv(DISPENV *env);
 extern void DumpDrawEnv(DRAWENV *env);
-extern void DumpOTag(u_long *p);
+extern void DumpOTag(LIBGPU_OT_TYPE *p);
 extern void DumpTPage(u_short tpage) ;
 extern void FntLoad(int tx, int ty);
 extern void KanjiFntLoad(int tx, int ty);

@@ -50,20 +50,21 @@ ASSERT_OFFSET(PanelPiece, normal, 0x1A);
 ASSERT_OFFSET(PanelPiece, uv, 0x20);
 ASSERT_SIZE(PanelPiece, 0x28);
 
-/* One 0x28-byte textured quad, with a halves view over the uv pairs retail stores whole. */
+/* One textured quad, with a halves view over the uv pairs retail stores whole. */
 typedef union PanelQuadPrim {
     POLY_FT4 ft4;
 
     struct {
-        u8  pad_00[0x0C];
-        u16 uv0; /* 0x0C */
-        u8  pad_0E[0x06];
-        u16 uv1; /* 0x14 */
-        u8  pad_16[0x06];
-        u16 uv2; /* 0x1C */
-        u8  pad_1E[0x06];
-        u16 uv3; /* 0x24 */
-        u8  pad_26[0x02];
+        O_TAG tag;
+        u8    pad_04[0x08];
+        u16   uv0; /* 0x0C */
+        u8    pad_0E[0x06];
+        u16   uv1; /* 0x14 */
+        u8    pad_16[0x06];
+        u16   uv2; /* 0x1C */
+        u8    pad_1E[0x06];
+        u16   uv3; /* 0x24 */
+        u8    pad_26[0x02];
     } halves;
 } PanelQuadPrim;
 

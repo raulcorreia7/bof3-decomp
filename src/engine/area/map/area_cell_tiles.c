@@ -441,17 +441,17 @@ MATCH void Area_CellDrawLayer(s32 layer) {
 /* Chooses the draw mode for the current scene, appends a 12-byte primitive, then re-links the scene's cached packet into the ordering-table slot selected by g_AreaDrawMode when the scene entry is live. */
 /* func_80155D88 */
 MATCH void Area_SceneAddPrim(s32 scene) {
-    uptr*  slot;
-    u32*   packet;
-    P_TAG* entry;
-    s32    mode;
+    uptr*    slot;
+    OT_TYPE* packet;
+    P_TAG*   entry;
+    s32      mode;
 
     mode = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256);
     GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_FIELD_SCENE, mode);
     entry = g_AreaCellPacketLists[scene][g_GfxBufferIndex + 2].head;
     if (entry != NULL) {
         slot   = (uptr*)&g_GfxOTHeads[g_AreaDrawMode];
-        packet = (u32*)*slot;
+        packet = (OT_TYPE*)*slot;
         setaddr(packet, entry);
         *slot = (uptr)g_AreaCellPacketLists[scene][g_GfxBufferIndex + 2].tail;
     }

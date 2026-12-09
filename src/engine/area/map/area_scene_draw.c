@@ -171,10 +171,10 @@ MATCH void Area_DrawGridActors(void) {
         if (g_AreaDrawFlags & AREA_DRAW_APPEND_AREA_PRIMITIVES) {
             merged = g_AreaCellPacketLists[scene][g_GfxBufferIndex + 4].head;
             if (merged != NULL) {
-                u32** slot = &g_GfxOTHeads[g_AreaDrawMode];
-                u32*  head = *slot;
+                OT_TYPE** slot = &g_GfxOTHeads[g_AreaDrawMode];
+                OT_TYPE*  head = *slot;
                 setaddr(head, merged);
-                *slot = (u32*)g_AreaCellPacketLists[scene][g_GfxBufferIndex + 4].tail;
+                *slot = (OT_TYPE*)g_AreaCellPacketLists[scene][g_GfxBufferIndex + 4].tail;
             }
         }
         layer = scene;
@@ -204,7 +204,7 @@ MATCH void Area_DrawGridActors(void) {
                     CatPrim(g_GfxOTHeads[g_AreaDrawMode],
                             &g_AreaCellPrims[g_AreaCellPackets[cell] & 0xFFF][g_GfxBufferIndex]);
                     g_GfxOTHeads[g_AreaDrawMode] =
-                        (u32*)&g_AreaCellPrims[g_AreaCellPackets[cell] & 0xFFF][g_GfxBufferIndex];
+                        (OT_TYPE*)&g_AreaCellPrims[g_AreaCellPackets[cell] & 0xFFF][g_GfxBufferIndex];
                 }
                 packet_index += 1;
             }
@@ -276,7 +276,7 @@ MATCH void Area_DrawGridActors(void) {
                     } else if (g_AreaDrawFlags & AREA_DRAW_APPEND_ACTOR_PRIMITIVES) {
                         SELF_SET(D_80147D08[row].work);
                         CatPrim(g_GfxOTHeads[SELF(Actor)->draw_layer], D_80147D08[row].primitive);
-                        g_GfxOTHeads[SELF(Actor)->draw_layer] = (u32*)D_80147D08[row].primitive;
+                        g_GfxOTHeads[SELF(Actor)->draw_layer] = (OT_TYPE*)D_80147D08[row].primitive;
                     }
                     row++;
                 } while (row < limit);

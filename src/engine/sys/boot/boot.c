@@ -157,8 +157,8 @@ MATCH static void SYS_ResetDisplayFrame(struct GfxFrame* frame) {
 /* Loads and transfers control to LOGO.EXE, then restores the boot rendering path after the loaded executable returns. */
 /* func_8014AEE0 */
 MATCH static void SYS_StartLogo(void) {
-    u32* ordering_table;
-    u32* text_addr;
+    OT_TYPE* ordering_table;
+    u32*     text_addr;
 
     if (DECOMP_PLAY_LOGO_MOVIE() == 0) {
         SYS_LoadExe(g_LogoExePath);
@@ -221,10 +221,10 @@ MATCH static void SYS_UpdateKeyState(void) {
 /* Rebuilds the active boot-frame ordering-table and packet-pointer tables, then restores the two fixed packet arena bounds. */
 /* func_8014B020 */
 MATCH static void SYS_PrepareFrame(void) {
-    u8*   packet;
-    u32** ordering;
-    u8    buffer_index;
-    s32   index;
+    u8*       packet;
+    OT_TYPE** ordering;
+    u8        buffer_index;
+    s32       index;
 
     index           = 0;
     ordering        = g_GfxOTHeads;
@@ -234,10 +234,10 @@ MATCH static void SYS_PrepareFrame(void) {
     /* The paired no-op increments keep the counter live across the store; a plain while strength-reduces to a countdown and loses the retail shape. */
     while (index < 8) {
         FAKE(index++; index--);
-        *ordering = (u32*)((buffer_index << 5) + (uptr)packet);
+        *ordering = (OT_TYPE*)((buffer_index * GFX_LAYER_COUNT * sizeof(OT_TYPE)) + (uptr)packet);
         ordering++;
         index++;
-        packet += 4;
+        packet += sizeof(OT_TYPE);
     }
 
     index        = 0;
@@ -255,22 +255,22 @@ MATCH static void SYS_PrepareFrame(void) {
 /* Links the active frame's eight ordering-table heads to their packet chains with the PsyQ AddPrims helper. */
 /* func_8014B0F0 */
 MATCH static void SYS_LinkOT(void) {
-    s32   index;
-    u32** ordering_table;
-    u8*   packet;
-    s32   work_offset;
+    s32       index;
+    OT_TYPE** ordering_table;
+    u8*       packet;
+    s32       work_offset;
 
     index          = 0;
     ordering_table = g_GfxOTHeads;
     packet         = (u8*)g_GfxLayerLinks;
     work_offset    = DECOMP_OFFSETOF(GfxFrame, ot);
     do {
-        AddPrims((u32*)((u8*)g_GfxCurrentBuffer + work_offset), (void*)((g_GfxBufferIndex << 5) + (uptr)packet),
-                 *ordering_table);
+        AddPrims((OT_TYPE*)((u8*)g_GfxCurrentBuffer + work_offset),
+                 (void*)((g_GfxBufferIndex * GFX_LAYER_COUNT * sizeof(OT_TYPE)) + (uptr)packet), *ordering_table);
         ordering_table++;
         index++;
-        packet += 4;
-        work_offset += 4;
+        packet += sizeof(OT_TYPE);
+        work_offset += sizeof(OT_TYPE);
     } while (index < 8);
 }
 

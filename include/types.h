@@ -58,6 +58,15 @@ typedef unsigned long long u64;
 
 typedef signed long        sptr;
 typedef unsigned long      uptr;
+
+#ifndef OT_TYPE
+typedef u32                OT_TYPE;
+#define OT_TYPE OT_TYPE
+#endif
+#ifndef O_TAG
+typedef u32                O_TAG;
+#define O_TAG O_TAG
+#endif
 /* clang-format on */
 #else
 #ifndef ASSERT_SIZE
@@ -132,6 +141,17 @@ typedef uintptr_t          uptr;
 #endif
 
 /* clang-format off */
+#if !DECOMP_PSX_ABI
+#ifndef OT_TYPE
+typedef uptr               OT_TYPE;
+#define OT_TYPE OT_TYPE
+#endif
+#ifndef O_TAG
+typedef uptr               O_TAG;
+#define O_TAG O_TAG
+#endif
+#endif
+
 typedef float              f32;
 typedef double             f64;
 /* clang-format on */
