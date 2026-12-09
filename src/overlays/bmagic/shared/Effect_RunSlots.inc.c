@@ -7,7 +7,7 @@ MATCH static void Effect_RunSlots(void) {
     PartyMember*            saved_battler;
     u8                      i;
 
-    SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(handlers.steps, SELF(PartyMember)->header.mode);
 
     for (i = 0; i < BMAGIC_EFFECT_COUNT; i++) {
         if (BMAGIC_EFFECT_SLOTS[i].header.flags & BMAGIC_EFFECT_IN_USE) {

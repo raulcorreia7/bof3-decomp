@@ -73,7 +73,7 @@ MATCH void BMagic_SuddenDeathTargetRun(void) {
     BMagicSuddenDeathStepHandlers handlers;
 
     handlers = g_BMagicSuddenDeathStepHandlers;
-    SYS_DISPATCH_TASK(handlers.steps, step, g_Self);
+    SYS_DISPATCH_TASK_CELL(handlers.steps, step, g_Self);
 }
 
 /* func_801EEFE4 */

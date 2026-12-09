@@ -3,6 +3,6 @@
 static EMIModuleId                                   s_BMagicModuleId = 0x16C;
 /* D_801EEC04 */
 BMagicEffectStepHandlers g_BMagicOverlayModeHandlers ALIGNED(4)       = {
-    {(Callback)BMagic_ForetellStart, (Callback)BMagic_ForetellRead, (Callback)BMagic_ForetellReadWait,
-     (Callback)BMagic_ForetellShow, (Callback)BMagic_ForetellEnd}
+    {GUEST_CELL(BMagic_ForetellStart), GUEST_CELL(BMagic_ForetellRead), GUEST_CELL(BMagic_ForetellReadWait),
+     GUEST_CELL(BMagic_ForetellShow), GUEST_CELL(BMagic_ForetellEnd)}
 };

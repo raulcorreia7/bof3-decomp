@@ -34,7 +34,7 @@ MATCH static void Battle_UpdateChoicePanelMode(void) {
     BattleChoicePanelModeHandlers handlers;
 
     handlers = g_BattleChoicePanelModeHandlers;
-    handlers.modes[g_UIPanelCurrent->mode]();
+    CALL_GUEST(handlers.modes[g_UIPanelCurrent->mode])();
 }
 
 /* func_800B01F0 */
@@ -42,7 +42,7 @@ MATCH void Battle_RunAPPanelStep(void) {
     BattleChoicePanelStepHandlers handlers;
 
     handlers = g_BattleAPPanelStepHandlers;
-    handlers.steps[g_UIPanelCurrent->state]();
+    CALL_GUEST(handlers.steps[g_UIPanelCurrent->state])();
 }
 
 /* func_800B0250 */
@@ -210,7 +210,7 @@ MATCH void Battle_RunChoiceBoxesStep(void) {
     BattleChoicePanelStepHandlers handlers;
 
     handlers = g_BattleChoiceBoxesStepHandlers;
-    handlers.steps[g_UIPanelCurrent->state]();
+    CALL_GUEST(handlers.steps[g_UIPanelCurrent->state])();
 }
 
 /* func_800B0A2C */
@@ -282,7 +282,7 @@ MATCH void Battle_RunGeneListStep(void) {
     BattleGeneListStepHandlers handlers;
 
     handlers = g_BattleGeneListStepHandlers;
-    handlers.steps[g_UIPanelCurrent->state]();
+    CALL_GUEST(handlers.steps[g_UIPanelCurrent->state])();
 }
 
 /* func_800B0D54 */
@@ -412,7 +412,7 @@ MATCH void Battle_RunCommandListStep(void) {
     BattleChoicePanelStepHandlers handlers;
 
     handlers = g_BattleCommandListStepHandlers;
-    handlers.steps[g_UIPanelCurrent->state]();
+    CALL_GUEST(handlers.steps[g_UIPanelCurrent->state])();
 }
 
 /* func_800B13EC */
@@ -450,7 +450,7 @@ MATCH void Battle_RunCommandGridStep(void) {
     BattleChoicePanelStepHandlers handlers;
 
     handlers = g_BattleCommandGridStepHandlers;
-    handlers.steps[g_UIPanelCurrent->state]();
+    CALL_GUEST(handlers.steps[g_UIPanelCurrent->state])();
 }
 
 /* func_800B15BC */

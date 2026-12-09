@@ -48,7 +48,7 @@ MATCH static void Battle_DispatchMode(void) {
             g_Battle.boss_event_hook(BOSS_EVENT_TICK);
         }
     }
-    handlers.modes[g_Battle.phase.mode]();
+    CALL_GUEST(handlers.modes[g_Battle.phase.mode])();
 }
 
 /* func_801D11D8 */
@@ -178,7 +178,7 @@ MATCH static void Battle_DispatchEntrance(void) {
     StepHandlers4 handlers;
 
     handlers = g_BattleEntrances;
-    handlers.steps[g_Battle.phase.sub_step]();
+    CALL_GUEST(handlers.steps[g_Battle.phase.sub_step])();
 }
 
 /* Reserves the battle stage's selection panel entries and fills one ring record per active battler

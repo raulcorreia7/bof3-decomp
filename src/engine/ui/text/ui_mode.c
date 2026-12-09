@@ -34,5 +34,5 @@ MATCH void UI_ModeDispatchLocal(void) {
     UIModeLocalHandlers table;
 
     table = g_UIModeLocals;
-    table.handlers[g_UIModeLocal]();
+    CALL_GUEST(table.handlers[g_UIModeLocal])();
 }

@@ -16,7 +16,7 @@ MATCH static void BMagic_SanctuaryTask(void) {
     PartyMember*                saved_battler;
     u8                          i;
 
-    SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(handlers.steps, SELF(PartyMember)->header.mode);
 
     BMAGIC_RUN_EFFECT_SLOTS(BMAGIC_EFFECT_SLOTS, BMagic_DispatchSlotMode);
 }
@@ -75,7 +75,7 @@ MATCH void BMagic_SanctuaryWaveUpdate(void) {
     BMagicSanctuaryStepHandlers handlers;
 
     handlers = g_BMagicSanctuaryWaveStepHandlers;
-    SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(handlers.steps, SELF(PartyMember)->header.step);
     BMAGIC_DRAW_IF_ALIVE(BMagic_SanctuaryDrawWave);
 }
 
@@ -149,7 +149,7 @@ MATCH static void BMagic_SanctuaryRippleUpdate(void) {
     BMagicSanctuaryStepHandlers handlers;
 
     handlers = g_BMagicSanctuaryRippleStepHandlers;
-    SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(handlers.steps, SELF(PartyMember)->header.step);
     BMAGIC_DRAW_IF_RUNNING(BMagic_SanctuaryDrawRipple);
 }
 

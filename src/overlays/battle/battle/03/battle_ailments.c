@@ -10,7 +10,7 @@ MATCH void Battle_UpdateAilmentActor(void) {
     handlers = g_BattleAilmentActorStepHandlers;
     if (g_Battle.phase.mode != BATTLE_MODE_RESULT) {
         g_Scripts = BATTLE_SCRIPT_TABLE;
-        handlers.steps[SELF(PartyMember)->header.mode]();
+        CALL_GUEST(handlers.steps[SELF(PartyMember)->header.mode])();
         g_Scripts = AREA_SCRIPT_TABLE;
     }
 }
@@ -216,7 +216,7 @@ MATCH void Battle_DispatchAilmentMode(void) {
     StepHandlers5 handlers;
 
     handlers = g_BattleAilmentModeStepHandlers;
-    handlers.steps[SELF(PartyMember)->header.mode]();
+    CALL_GUEST(handlers.steps[SELF(PartyMember)->header.mode])();
 }
 
 /* func_801E7528 */

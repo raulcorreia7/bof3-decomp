@@ -3,7 +3,7 @@
     handlers_type handlers;                                                            \
     u8            radius;                                                              \
     handlers = (handlers_src);                                                         \
-    handlers.steps[(work)->header.step]();                                             \
+    CALL_GUEST(handlers.steps[(work)->header.step])();                                 \
     if (((work)->header.flags & (in_use_flag)) && (work)->header.step != 0) {          \
         Effect_SparkleDrawDisc();                                                      \
         if ((work)->phase_0C & 3) {                                                    \

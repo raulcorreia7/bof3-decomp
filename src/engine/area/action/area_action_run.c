@@ -28,5 +28,5 @@ MATCH void AreaAction_UpdateSteps(void) {
 
     actor = SELF(Actor);
     table = g_AreaActionStepHandlers;
-    table.steps[actor->vars[1]]();
+    CALL_GUEST(table.steps[actor->vars[1]])();
 }

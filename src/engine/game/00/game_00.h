@@ -202,16 +202,16 @@ typedef enum AreaActionFadeStep {
 typedef void (*AreaScriptCallback)(void* area);
 
 typedef struct AreaActionStepHandlers {
-    Callback steps[AREA_ACTION_STEP_COUNT];
+    GuestCallback steps[AREA_ACTION_STEP_COUNT];
 } AreaActionStepHandlers;
 
-ASSERT_PSX_SIZE(AreaActionStepHandlers, 0x14);
+ASSERT_SIZE(AreaActionStepHandlers, 0x14);
 
 typedef struct AreaActionFadeStepHandlers {
-    Callback steps[AREA_ACTION_FADE_STEP_COUNT];
+    GuestCallback steps[AREA_ACTION_FADE_STEP_COUNT];
 } AreaActionFadeStepHandlers;
 
-ASSERT_PSX_SIZE(AreaActionFadeStepHandlers, 0x18);
+ASSERT_SIZE(AreaActionFadeStepHandlers, 0x18);
 
 /* What one damage floor takes from the party member that steps on it. */
 typedef struct FloorDamage {

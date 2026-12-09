@@ -14,11 +14,11 @@ static void BMagic_SuperComboDrawHitCount(s32 hits);
 static void BMagic_SuperComboDrawBox(s32 box_index);
 
 typedef struct BMagicSuperComboStrikeStepHandlers {
-    Callback steps[5];
+    GuestCallback steps[5];
 } BMagicSuperComboStrikeStepHandlers;
 
 typedef struct BMagicSuperComboAfterimageStepHandlers {
-    Callback steps[4];
+    GuestCallback steps[4];
 } BMagicSuperComboAfterimageStepHandlers;
 
 static const BMagicSuperComboStrikeStepHandlers     s_BMagicSuperComboStrikeStepHandlers;
@@ -206,7 +206,7 @@ MATCH static void BMagic_SuperComboStrikeUpdate(void) {
     BMagicSuperComboStrikeStepHandlers handlers;
 
     handlers = s_BMagicSuperComboStrikeStepHandlers;
-    SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.step != 0 && SELF(PartyMember)->header.flags != 0) {
         Area_SetDrawMode();
     }
@@ -318,7 +318,7 @@ MATCH static void BMagic_SuperComboAfterimageUpdate(void) {
     BMagicSuperComboAfterimageStepHandlers handlers;
 
     handlers = s_BMagicSuperComboAfterimageStepHandlers;
-    SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.step != 0 && SELF(PartyMember)->header.flags != 0) {
         Area_SetDrawMode();
     }
@@ -645,14 +645,15 @@ MATCH static void BMagic_SuperComboDrawBox(s32 box_index) {
 
 /* D_801EEC04 */
 static const BMagicSuperComboStrikeStepHandlers s_BMagicSuperComboStrikeStepHandlers = {
-    {BMagic_SuperComboStrikeStart, BMagic_SuperComboStrikeJump, BMagic_SuperComboStrikeHit,
-     BMagic_SuperComboStrikeReturn, BMagic_SuperComboStrikeEnd}
+    {GUEST_CELL(BMagic_SuperComboStrikeStart), GUEST_CELL(BMagic_SuperComboStrikeJump),
+     GUEST_CELL(BMagic_SuperComboStrikeHit), GUEST_CELL(BMagic_SuperComboStrikeReturn),
+     GUEST_CELL(BMagic_SuperComboStrikeEnd)}
 };
 
 /* D_801EEC18 */
 static const BMagicSuperComboAfterimageStepHandlers s_BMagicSuperComboAfterimageStepHandlers = {
-    {BMagic_SuperComboAfterimageStart, BMagic_SuperComboAfterimageJump, BMagic_SuperComboAfterimageTurn,
-     BMagic_SuperComboAfterimageEnd}
+    {GUEST_CELL(BMagic_SuperComboAfterimageStart), GUEST_CELL(BMagic_SuperComboAfterimageJump),
+     GUEST_CELL(BMagic_SuperComboAfterimageTurn), GUEST_CELL(BMagic_SuperComboAfterimageEnd)}
 };
 
 /* D_801F0A78 */

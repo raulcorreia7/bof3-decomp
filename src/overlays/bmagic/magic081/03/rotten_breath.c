@@ -4,11 +4,11 @@
 static void BMagic_RottenBreathMoteUpdate(void);
 
 typedef struct BMagicRottenBreathStepHandlers {
-    Callback steps[4];
+    GuestCallback steps[4];
 } BMagicRottenBreathStepHandlers;
 
 typedef struct BMagicRottenBreathCloudStepHandlers {
-    Callback steps[3];
+    GuestCallback steps[3];
 } BMagicRottenBreathCloudStepHandlers;
 
 static const BMagicRottenBreathStepHandlers      s_BMagicRottenBreathStepHandlers;
@@ -22,7 +22,7 @@ MATCH static void BMagic_UpdateRottenBreath(void) {
     PartyMember*                   saved_battler;
     u8                             i;
 
-    SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(handlers.steps, SELF(PartyMember)->header.mode);
 
     BMAGIC_RUN_EFFECT_SLOTS(BMAGIC_EFFECT_SLOTS, BMagic_RottenBreathMoteUpdate);
 }
@@ -118,7 +118,7 @@ MATCH static void BMagic_RottenBreathCloudUpdate(void) {
     BMagicRottenBreathCloudStepHandlers handlers;
 
     handlers = s_BMagicRottenBreathCloudStepHandlers;
-    SYS_DISPATCH_TASK(handlers.steps, step, g_Self);
+    SYS_DISPATCH_TASK_CELL(handlers.steps, step, g_Self);
 }
 
 /* func_801EF0B8 */
@@ -185,7 +185,7 @@ MATCH static void BMagic_RottenBreathMoteUpdate(void) {
     BMagicRottenBreathStepHandlers handlers;
 
     handlers = s_BMagicRottenBreathMoteStepHandlers;
-    SYS_DISPATCH_TASK(handlers.steps, step, g_Self);
+    SYS_DISPATCH_TASK_CELL(handlers.steps, step, g_Self);
 }
 
 /* func_801EF39C */
@@ -292,17 +292,19 @@ MATCH static void BMagic_RottenBreathMoteDraw(void) {
 
 /* D_801EEC04 */
 static const BMagicRottenBreathStepHandlers s_BMagicRottenBreathStepHandlers = {
-    {BMagic_RottenBreathStart, BMagic_RottenBreathWaitScript, BMagic_RottenBreathCloudSpawn, BMagic_RottenBreathEnd}
+    {GUEST_CELL(BMagic_RottenBreathStart), GUEST_CELL(BMagic_RottenBreathWaitScript),
+     GUEST_CELL(BMagic_RottenBreathCloudSpawn), GUEST_CELL(BMagic_RottenBreathEnd)}
 };
 /* D_801EEC14 */
 static const BMagicRottenBreathCloudStepHandlers s_BMagicRottenBreathCloudStepHandlers = {
-    {BMagic_RottenBreathCloudStart, BMagic_RottenBreathCloudSpawnMotes, Effect_TickOnZeroTick}
+    {GUEST_CELL(BMagic_RottenBreathCloudStart), GUEST_CELL(BMagic_RottenBreathCloudSpawnMotes),
+     GUEST_CELL(Effect_TickOnZeroTick)}
 };
 
 /* D_801EEC20 */
 static const BMagicRottenBreathStepHandlers s_BMagicRottenBreathMoteStepHandlers = {
-    {BMagic_RottenBreathMoteStart, BMagic_RottenBreathMoteSwirl, BMagic_RottenBreathMoteFly,
-     BMagic_RottenBreathMoteEnd}
+    {GUEST_CELL(BMagic_RottenBreathMoteStart), GUEST_CELL(BMagic_RottenBreathMoteSwirl),
+     GUEST_CELL(BMagic_RottenBreathMoteFly), GUEST_CELL(BMagic_RottenBreathMoteEnd)}
 };
 
 /* D_801EFA84 */

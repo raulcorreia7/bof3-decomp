@@ -2,7 +2,7 @@
 #include "magic004_03.h"
 
 typedef struct BMagicElementalStrikeCopyStepHandlers {
-    Callback steps[4];
+    GuestCallback steps[4];
 } BMagicElementalStrikeCopyStepHandlers;
 
 static const BMagicElementalStrikeCopyStepHandlers s_BMagicElementalStrikeCopyStepHandlers;
@@ -301,5 +301,6 @@ MATCH void BMagic_ElementalStrikeBurst(void) {
 
 /* D_801EEC18 */
 static const BMagicElementalStrikeCopyStepHandlers s_BMagicElementalStrikeCopyStepHandlers = {
-    {Effect_SetDuration, BMagic_ElementalStrikeCopyPlay, Effect_LowerTickerStepOnReady, Effect_End_801EFAD4}
+    {GUEST_CELL(Effect_SetDuration), GUEST_CELL(BMagic_ElementalStrikeCopyPlay),
+     GUEST_CELL(Effect_LowerTickerStepOnReady), GUEST_CELL(Effect_End_801EFAD4)}
 };

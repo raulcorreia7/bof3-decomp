@@ -3,6 +3,6 @@
 static EMIModuleId                                 s_BMagicModuleId = 0x169;
 /* D_801EEC04 */
 BMagicRingStepHandlers g_BMagicOverlayModeHandlers ALIGNED(4)       = {
-    {(Callback)BMagic_PilferStart, (Callback)BMagic_PilferWait, (Callback)BMagic_PilferReport,
-     (Callback)BMagic_PilferEndWhenIdle}
+    {GUEST_CELL(BMagic_PilferStart), GUEST_CELL(BMagic_PilferWait), GUEST_CELL(BMagic_PilferReport),
+     GUEST_CELL(BMagic_PilferEndWhenIdle)}
 };

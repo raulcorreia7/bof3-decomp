@@ -2,7 +2,7 @@
 #include "magic052_03.h"
 
 typedef struct BMagicOvumChildStepHandlers {
-    Callback steps[3];
+    GuestCallback steps[3];
 } BMagicOvumChildStepHandlers;
 
 static const BMagicOvumChildStepHandlers s_BMagicOvumChildStepHandlers;
@@ -74,7 +74,7 @@ MATCH static void BMagic_OvumChildUpdate(void) {
     BMagicOvumChildStepHandlers handlers = s_BMagicOvumChildStepHandlers;
 
     g_Scripts = BATTLE_SCRIPT_TABLE;
-    SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_CELL(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         Area_AddGridActor();
     }
@@ -130,5 +130,5 @@ MATCH static void Effect_End(void) {
 
 /* D_801EEC10 */
 static const BMagicOvumChildStepHandlers s_BMagicOvumChildStepHandlers = {
-    {BMagic_OvumChildStart, BMagic_OvumChildPlay, Effect_End}
+    {GUEST_CELL(BMagic_OvumChildStart), GUEST_CELL(BMagic_OvumChildPlay), GUEST_CELL(Effect_End)}
 };

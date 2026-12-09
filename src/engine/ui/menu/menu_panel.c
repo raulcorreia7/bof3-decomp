@@ -5,7 +5,7 @@
 /* func_80158C80 */
 MATCH void UI_PanelUpdateTasks(void) {
     CallbackHandlers9 handlers;
-    Callback*         funcs;
+    GuestCallback*    funcs;
     u8*               task_base;
     u8*               task;
     s32               mode;
@@ -24,7 +24,7 @@ MATCH void UI_PanelUpdateTasks(void) {
             do {
                 if ((((u8*)g_UIPanelTasks)[offset] != 0) && (*((u8*)&g_UIPanelTasks[0].layer + offset) == mode)) {
                     g_UIPanelCurrent = (MenuPanelTask*)task;
-                    funcs[task[1]]();
+                    CALL_GUEST(funcs[task[1]])();
                 }
                 task += sizeof(MenuPanelTask);
                 i++;
@@ -98,7 +98,7 @@ MATCH void UI_MessageUpdatePanel(void) {
     ModeHandlers3 table;
 
     table = g_UIMessagePanelModeHandlers;
-    table.modes[g_UIPanelCurrent->mode]();
+    CALL_GUEST(table.modes[g_UIPanelCurrent->mode])();
 }
 
 /* Dispatches through a stack copy of the five-entry table using the menu panel task's state byte at +3. */
@@ -107,7 +107,7 @@ MATCH void UI_MessageUpdateWindow(void) {
     StepHandlers5 table;
 
     table = g_UIMessageWindowStepHandlers;
-    table.steps[g_UIPanelCurrent->state]();
+    CALL_GUEST(table.steps[g_UIPanelCurrent->state])();
 }
 
 /* Latches the pending flags into the panel flag byte, arms the two half-centres and 12.4 slide targets from the flag-keyed centre tables, clears both remaining distances, steps the panel state and derives each per-frame step as a fifth of its centre. */
@@ -318,7 +318,7 @@ MATCH void UI_MessageUpdateChoicePanel(void) {
     StepHandlers5 table;
 
     table = g_UIMessageChoiceStepHandlers;
-    table.steps[g_UIPanelCurrent->state]();
+    CALL_GUEST(table.steps[g_UIPanelCurrent->state])();
 }
 
 /* Calls UI_MessageLayoutChoicePanel, then increments the panel task's state byte. */
@@ -347,7 +347,7 @@ MATCH void UI_MessageUpdatePresetPanel(void) {
     StepHandlers5 table;
 
     table = g_UIMessagePresetStepHandlers;
-    table.steps[g_UIPanelCurrent->state]();
+    CALL_GUEST(table.steps[g_UIPanelCurrent->state])();
 }
 
 /* Sets the menu panel's position from the D_8017F944/D_8017F946 lookup keyed by the g_UIPanelPlacement byte, packs the panel's window fields and advances its state byte. */

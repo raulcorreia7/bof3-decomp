@@ -9,7 +9,7 @@ static void Battle_StartFormRestore(void);
 MATCH void Battle_UpdateFormChange(void) {
     StepHandlers5 table = g_BattleFormChangeStepHandlers;
 
-    table.steps[SELF(PartyMember)->header.mode]();
+    CALL_GUEST(table.steps[SELF(PartyMember)->header.mode])();
 }
 
 /* sets the selected local record flag, advances its state, and moves

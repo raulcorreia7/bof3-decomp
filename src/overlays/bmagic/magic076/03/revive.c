@@ -9,7 +9,7 @@ MATCH static void BMagic_ReviveUpdate(void) {
     u8                       i;
 
     handlers = g_BMagicReviveModeHandlers;
-    SYS_DISPATCH_TASK(handlers.steps, mode, g_Self);
+    SYS_DISPATCH_TASK_CELL(handlers.steps, mode, g_Self);
 
     BMAGIC_RUN_EFFECT_SLOTS(BMAGIC_EFFECT_SLOTS, BMagic_ReviveSlotUpdate);
 }

@@ -2,4 +2,5 @@
 
 /* D_801EEC00 */
 MagicModule g_BMagicModule = {
-    0x182, {{(Callback)BMagic_BlizzardStart, (Callback)BMagic_BlizzardHit, (Callback)Effect_MarkDamagedOnZeroTick}}};
+    0x182,
+    {{GUEST_CELL(BMagic_BlizzardStart), GUEST_CELL(BMagic_BlizzardHit), GUEST_CELL(Effect_MarkDamagedOnZeroTick)}}};

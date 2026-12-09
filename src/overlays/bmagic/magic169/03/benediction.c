@@ -14,7 +14,7 @@ MATCH static void BMagic_BenedictionTask(void) {
     u8                            i;
 
     handlers = g_BMagicBenedictionStepHandlers;
-    SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
+    SYS_DISPATCH_BYTE_CELL(handlers.steps, SELF(PartyMember)->header.mode);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.mode != 0) {
         func_800AF764();
         BMagic_BenedictionDrawHalo();
