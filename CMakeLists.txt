@@ -100,6 +100,9 @@ if(EXISTS "${ROOT}/.venv/bin/python")
   endif()
 endif()
 
+# The optional native build of the game C (cmake/native.cmake); the PS1 build below ignores it.
+include(cmake/native.cmake)
+
 # Compiler flags and header probes (available whenever the compiler is installed, even disc-free).
 set(HEADERS_LIST "")
 if(HAVE_COMPILER)

@@ -19,7 +19,7 @@ CTEST := ctest
 COMPILE = $(CMAKE) --build $(BLD) -j $(JOBS)
 
 .PHONY: help setup doctor build check gate pre-push test format clean distclean \
-  archives disc verify-disc checksums report match need-cmake need-payloads need-disc need-cli
+  archives disc verify-disc checksums report match native need-cmake need-payloads need-disc need-cli
 
 help: ## List the targets (default).
 	@echo "bof3-decomp: CMake + Ninja builds the images; make only names the steps."
@@ -76,6 +76,9 @@ report: need-payloads $(BLD)/build.ninja ## Write build/report.json, the status 
 match: need-payloads $(BLD)/build.ninja ## Compare one function with retail: make match FUNC=exe/slus_004_22@0x8015C9CC.
 	@[ -n "$(FUNC)" ] || { echo "make: set FUNC='<target>@0x<ADDR>' or FUNC='<target> <Name>'" >&2; exit 1; }
 	tools/match.sh $(FUNC)
+
+native: need-cmake $(BLD)/build.ninja ## Build the optional native (host C) program; print what blocks its link.
+	$(COMPILE) --target native-report
 
 test: need-cmake $(BLD)/build.ninja ## Run the tool tests (pytest, from setup --dev).
 	$(CTEST) --test-dir $(BLD) --output-on-failure

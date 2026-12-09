@@ -1,0 +1,78 @@
+from __future__ import annotations
+
+from bof3.core.io import repo_layout
+from bof3.link.symbols import load
+from build.native import failed_units, kind_of, namespaces, native_images, owner_of
+
+
+def test_the_native_program_leaves_out_the_isolated_logo_player() -> None:
+    root = repo_layout().root
+    images = native_images(
+        root, ["exe/logo", "exe/slus_004_22", "emi/battle/battle/03"]
+    )
+    assert images == ["exe/slus_004_22", "emi/battle/battle/03"]
+
+
+def test_a_name_resolves_to_its_owner_namespace_and_resident_names_keep_theirs() -> (
+    None
+):
+    root = repo_layout().root
+    images = [
+        "exe/slus_004_22",
+        "emi/etc/game/00",
+        "emi/battle/battle/03",
+        "emi/battle/battle/15",
+    ]
+    spelled = namespaces(root, load(root), images)
+    assert spelled["exe/slus_004_22"] == {} == spelled["emi/etc/game/00"]
+    # battle/15 links against battle/03, which owns Battle_AddStatus at the same address.
+    assert (
+        spelled["emi/battle/battle/15"]["Battle_AddStatus"]
+        == "Battle_AddStatus__emi_battle_battle_03"
+    )
+    assert all(
+        s.endswith("__emi_battle_battle_03")
+        for s in spelled["emi/battle/battle/03"].values()
+    )
+
+
+def test_owner_of_reads_the_suffix_back() -> None:
+    resolve = {
+        "emi/battle/battle/03": {},
+        "exe/slus_004_22": {"g_Game": "exe/slus_004_22"},
+    }
+    assert owner_of("Foo__emi_battle_battle_03", "exe/slus_004_22", resolve) == (
+        "Foo",
+        "emi/battle/battle/03",
+    )
+    assert owner_of("g_Game", "exe/slus_004_22", resolve) == (
+        "g_Game",
+        "exe/slus_004_22",
+    )
+
+
+def test_kind_of_uses_the_address_name_then_the_row() -> None:
+    kinds = {"Battle_Update": "func", "g_Battle": "data"}
+    assert kind_of("func_801D0C00", kinds, set()) == "functions"
+    assert kind_of("D_801D0C00", kinds, set()) == "data"
+    assert kind_of("Battle_Update", kinds, set()) == "functions"
+    assert kind_of("g_Battle", kinds, set()) == "data"
+    assert kind_of("VSync", kinds, {"VSync"}) == "functions"
+    assert kind_of("g_Nowhere", kinds, set()) == "unknown"
+
+
+def test_failed_units_keeps_the_first_error_of_each_failed_object() -> None:
+    log = (
+        "[1/3] Building C object a.c.o\n"
+        "FAILED: [code=1] CMakeFiles/x.dir/b.c.o \n"
+        "/usr/bin/cc -c b.c\n"
+        "src/b.c:3:5: error: first\n"
+        "src/b.c:4:5: error: second\n"
+        "FAILED: c.c.o\n"
+        "/tmp/cc.s:9: Error: no such instruction: `lwc2'\n"
+        "ninja: build stopped\n"
+    )
+    assert failed_units(log) == {
+        "CMakeFiles/x.dir/b.c.o": "first",
+        "c.c.o": "no such instruction: `lwc2'",
+    }

@@ -77,6 +77,7 @@ can still edit code or docs and run the disc-free checks ([Contributing](CONTRIB
 | `make disc`           | Rebuild the full disc image and verify all 887 files and both tracks    |
 | `make checksums`      | Verify every disc file and built image against `config/disc.toml`       |
 | `make test`           | Run Python tool tests via `ctest`                                       |
+| `make native`         | Optional: build the game C natively; print what blocks the link         |
 | `make format`         | Format C, Python, TOML, and Markdown (`CHECK=1` to verify only)         |
 | `make gate`           | Run the full pre-push verification suite                                |
 
