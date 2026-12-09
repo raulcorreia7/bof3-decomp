@@ -16,7 +16,7 @@
             battler = i + BATTLE_PARTY_CHARACTERS_COUNT;                                           \
             if (!Battle_SlotIsBlocked(battler)) {                                                  \
                 slot                               = Battle_AllocEffect(1, (handler)) & BYTE_MASK; \
-                g_BattleEffects[slot].target.party = g_Self;                                       \
+                g_BattleEffects[slot].target.party = SELF(PartyMember);                            \
                 g_BattleEffects[slot].header.mode  = 0;                                            \
                 g_BattleEffects[slot].pick.battler = battler;                                      \
                 g_BattleEffects[slot].arg.count    = count * 28 + 1;                               \
@@ -28,7 +28,7 @@
         for (i = 0; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {                                      \
             if (!Battle_SlotIsBlocked(i)) {                                                        \
                 slot                               = Battle_AllocEffect(1, (handler)) & BYTE_MASK; \
-                g_BattleEffects[slot].target.party = g_Self;                                       \
+                g_BattleEffects[slot].target.party = SELF(PartyMember);                            \
                 g_BattleEffects[slot].header.mode  = 0;                                            \
                 g_BattleEffects[slot].pick.battler = i;                                            \
                 g_BattleEffects[slot].arg.count    = count * 28 + 1;                               \

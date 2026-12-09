@@ -23,13 +23,13 @@ MATCH void BMagic_CoronaStart(void) {
     SELF(PartyMember)->arg.count   = 0x18;
     SELF(PartyMember)->header.mode += 1;
     slot                               = (u8)Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 0x4B);
-    g_BattleEffects[slot].target.party = g_Self;
+    g_BattleEffects[slot].target.party = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
     g_BattleEffects[slot].facing       = g_BattleEffectBattler->facing;
 
     SELF(PartyMember)->param.timer += 1;
     slot                               = (u8)Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 0x4B);
-    g_BattleEffects[slot].target.party = g_Self;
+    g_BattleEffects[slot].target.party = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 1;
 
     SELF(PartyMember)->param.timer += 1;

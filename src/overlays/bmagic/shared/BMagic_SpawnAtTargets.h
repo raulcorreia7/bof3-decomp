@@ -10,7 +10,7 @@
         for (i = 0; i < 8; i++) {                                                               \
             if (!(Battle_SlotIsBlocked((u8)(i + BATTLE_PARTY_CHARACTERS_COUNT)) & BYTE_MASK)) { \
                 slot                               = Battle_AllocEffect(1, (PART)) & BYTE_MASK; \
-                work                               = g_Self;                                    \
+                work                               = SELF(PartyMember);                         \
                 g_BattleEffects[slot].header.mode  = 0;                                         \
                 g_BattleEffects[slot].sub.battler  = i;                                         \
                 g_BattleEffects[slot].target.party = work;                                      \
@@ -25,7 +25,7 @@
         for (i = 0; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {                                   \
             if (!(Battle_SlotIsBlocked((u8)i) & BYTE_MASK)) {                                   \
                 slot                               = Battle_AllocEffect(1, (PART)) & BYTE_MASK; \
-                work                               = g_Self;                                    \
+                work                               = SELF(PartyMember);                         \
                 g_BattleEffects[slot].header.mode  = 0;                                         \
                 g_BattleEffects[slot].sub.battler  = i;                                         \
                 g_BattleEffects[slot].target.party = work;                                      \

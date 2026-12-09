@@ -29,7 +29,7 @@ MATCH static void BMagic_KyrieTask(void) {
             BMagic_KyrieSlotUpdate();
             BMagic_KyrieMoteDraw();
             g_BattleEffectBattler = saved_active;
-            g_Self                = saved_work;
+            SELF_SET(saved_work);
         }
         count += 1;
     } while ((u8)count < BMAGIC_EFFECT_COUNT);

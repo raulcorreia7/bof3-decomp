@@ -13,7 +13,7 @@
 #define SCENE_PROJECT_ORBIT_STEP(depth)                                              \
     SELF(SceneBandEffect)->ticker++;                                                 \
                                                                                      \
-    work                        = g_Self;                                            \
+    work                        = SELF(SceneBandEffect);                             \
     counter                     = work->orbit_counter + 1;                           \
     work->orbit_counter         = counter;                                           \
     angle                       = SCE10EFF_ORBIT_ANGLE(counter);                     \
@@ -22,7 +22,7 @@
     g_ScratchPad.cells.words[0] = (depth);                                           \
                                                                                      \
     velocity     = rcos(angle) * g_ScratchPad.cells.words[0];                        \
-    work         = g_Self;                                                           \
+    work         = SELF(SceneBandEffect);                                            \
     work->proj.x = g_SceneBandParent->proj.x + velocity;                             \
                                                                                      \
     velocity                      = rsin(*angle_cell) * g_ScratchPad.cells.words[0]; \

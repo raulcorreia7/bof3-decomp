@@ -65,9 +65,9 @@ MATCH static void BMagic_AccessionCastStart(void) {
 
     saved_work = SELF(PartyMember);
     battler    = &g_Game.members[g_Battle.active_battler];
-    g_Self     = battler;
+    SELF_SET(battler);
     Script_Request((battler->facing + 0x3C) & BYTE_MASK);
-    g_Self = saved_work;
+    SELF_SET(saved_work);
     saved_work->sub.sub_step += 1;
 }
 
@@ -88,14 +88,14 @@ MATCH static void BMagic_AccessionCastWait(void) {
         }
         SND_SEQueueSelection(cue);
     }
-    saved  = SELF(PartyMember);
-    g_Self = &g_Game.members[g_Battle.active_battler];
+    saved = SELF(PartyMember);
+    SELF_SET(&g_Game.members[g_Battle.active_battler]);
     if (!(Script_AnimStepOnce() & BYTE_MASK)) {
-        g_Self = saved;
+        SELF_SET(saved);
         return;
     }
     SELF(PartyMember)->header.flags |= PARTY_MEMBER_FLAG_HANDLER_BUSY;
-    g_Self                         = saved;
+    SELF_SET(saved);
     SELF(PartyMember)->param.timer = 0;
     slot                           = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_ACCESSION) & BYTE_MASK;
     work                           = SELF(PartyMember);
@@ -131,8 +131,8 @@ MATCH static void BMagic_AccessionSoloShow(void) {
                 g_Battle.flags &= ~BATTLE_STATE_INFLUENCE;
             }
         }
-        saved  = SELF(PartyMember);
-        g_Self = &g_Game.members[g_Battle.active_battler];
+        saved = SELF(PartyMember);
+        SELF_SET(&g_Game.members[g_Battle.active_battler]);
         GFX_PaletteFreeFadeTarget(g_Self);
         s_BattleBattlerTemplates[g_Battle.active_battler].clut_select =
             g_Game.members[g_Battle.active_battler].clut_select;
@@ -140,7 +140,7 @@ MATCH static void BMagic_AccessionSoloShow(void) {
         Battle_StartStatusFade(g_Game.members[g_Battle.active_battler].chr.status);
         GFX_PaletteUploadRows();
         Script_Request((SELF(PartyMember)->facing + 4) & BYTE_MASK);
-        g_Self = saved;
+        SELF_SET(saved);
         saved->sub.sub_step += 1;
     }
 }
@@ -152,9 +152,9 @@ MATCH static void BMagic_AccessionTransformEnd(void) {
 
     saved_work = SELF(PartyMember);
     battler    = &g_Game.members[g_Battle.active_battler];
-    g_Self     = battler;
+    SELF_SET(battler);
     battler->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
-    g_Self = saved_work;
+    SELF_SET(saved_work);
     saved_work->header.mode += 1;
     SELF(PartyMember)->header.step  = 0;
     SELF(PartyMember)->sub.sub_step = 0;

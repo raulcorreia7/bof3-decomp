@@ -64,10 +64,10 @@ static inline void Area_FieldActivateActor(void) {
     index           = s->param.value;
     g_ScriptVars[2] = 3;
     e               = &g_Actors[index];
-    g_Self          = e;
+    SELF_SET(e);
     Script_Select(1);
     s->header.mode = 1;
-    g_Self         = s;
+    SELF_SET(s);
 }
 
 #endif

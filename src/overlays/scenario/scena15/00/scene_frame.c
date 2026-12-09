@@ -212,7 +212,7 @@ MATCH static void Scene_DarkenStart(void) {
             i += 1;
         } while ((u32)(i & BYTE_MASK) < g_PartySize);
     }
-    g_Self                   = work;
+    SELF_SET(work);
     tint                     = -0x80;
     work->tint.rgb.b         = tint;
     work->tint.rgb.g         = tint;
@@ -441,11 +441,11 @@ MATCH static void Scene_UpdateActorMode_801F8488(void) {
 
 /* The statements of Scene_PartySetup and Scene_MyriaDarkenStart, byte-identical twins: set +0x29 of every party battler row to 3, clear the three tint bytes of the current work and move it to step 1. */
 #define SCENA15_PARTY_SETUP()             \
-    work = g_Self;                        \
+    work = SELF(Actor);                   \
     for (i = 0; i < g_PartySize; i++) {   \
         g_Game.members[i].draw_layer = 3; \
     }                                     \
-    g_Self                   = work;      \
+    SELF_SET(work);                       \
     work->tint.rgb.b         = 0;         \
     work->tint.rgb.g         = 0;         \
     work->tint.rgb.r         = 0;         \
@@ -573,19 +573,19 @@ MATCH static void Scene_HighlightMyriaActors(void) {
     actor = SELF(Actor);
     for (i = 0; i < ACTOR_COUNT; i++) {
         if (func_801ACE9C(g_Actors[i].script_section) == 0x261) {
-            work             = &g_Actors[i];
-            g_Self           = work;
+            work = &g_Actors[i];
+            SELF_SET(work);
             work->draw_layer = 3;
             Area_AddGridActor();
         }
         if (func_801ACE9C(g_Actors[i].script_section) == 0x308 && SYS_TestFlag(g_SceneFlags, 0x11)) {
-            work             = &g_Actors[i];
-            g_Self           = work;
+            work = &g_Actors[i];
+            SELF_SET(work);
             work->draw_layer = 3;
             Area_AddGridActor();
         }
     }
-    g_Self = actor;
+    SELF_SET(actor);
 }
 
 /* func_801F8A5C */

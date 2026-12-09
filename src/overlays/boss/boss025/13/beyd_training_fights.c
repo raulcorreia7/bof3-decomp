@@ -335,7 +335,7 @@ MATCH static u8 Boss_RunTraining1Event(u32 mode) {
                 UI_MessageStartArea(MSG_BOSS025_025);
                 g_Battle.boss_flags |= 1;
             } else if (!(g_Battle.boss_flags & 2)) {
-                g_Self = (PartyMember*)g_BattleEnemyBattlers;
+                SELF_SET((PartyMember*)g_BattleEnemyBattlers);
                 Battle_RequestEnemyScript(8);
                 g_Battle.boss_flags |= 2;
             } else if ((D_801462EC & 0x600) == 0x200) {

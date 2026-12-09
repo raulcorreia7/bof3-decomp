@@ -246,17 +246,17 @@ static inline void BMagic_ResetLocalWork(void) {
     }
 
 /* Run a handler for each effect slot in use, with the slot as the task and its target as the effect battler. */
-#define BMAGIC_RUN_EFFECT_SLOTS(slots, handler)                \
-    for (i = 0; i < BMAGIC_EFFECT_COUNT; i++) {                \
-        if ((slots)[i].header.flags & BMAGIC_EFFECT_IN_USE) {  \
-            saved_task            = g_Self;                    \
-            saved_battler         = g_BattleEffectBattler;     \
-            g_Self                = (PartyMember*)&(slots)[i]; \
-            g_BattleEffectBattler = (slots)[i].target.party;   \
-            handler();                                         \
-            g_BattleEffectBattler = saved_battler;             \
-            g_Self                = saved_task;                \
-        }                                                      \
+#define BMAGIC_RUN_EFFECT_SLOTS(slots, handler)               \
+    for (i = 0; i < BMAGIC_EFFECT_COUNT; i++) {               \
+        if ((slots)[i].header.flags & BMAGIC_EFFECT_IN_USE) { \
+            saved_task    = SELF(PartyMember);                \
+            saved_battler = g_BattleEffectBattler;            \
+            SELF_SET((PartyMember*)&(slots)[i]);              \
+            g_BattleEffectBattler = (slots)[i].target.party;  \
+            handler();                                        \
+            g_BattleEffectBattler = saved_battler;            \
+            SELF_SET(saved_task);                             \
+        }                                                     \
     }
 
 /* Run the task handler the spad task byte selects. */

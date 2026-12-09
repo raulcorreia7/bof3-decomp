@@ -389,9 +389,9 @@ MATCH static void BMagic_SacrificeCloneVanish(void) {
         work->pos.z.fixed = g_BattleActiveActor->pos.z.fixed;
         if (g_Battle.active_battler < BATTLE_PARTY_CHARACTERS_COUNT) {
             member = &g_Game.members[g_Battle.active_battler];
-            g_Self = member;
+            SELF_SET(member);
             Script_Select(member->facing + 0x1C);
-            g_Self = work;
+            SELF_SET(work);
             Script_Select(work->facing + 0x1C);
         } else {
             Battle_RequestScriptForEnemy(g_Battle.active_battler, 4);

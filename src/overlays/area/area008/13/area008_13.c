@@ -29,8 +29,8 @@ MATCH static void Area_TrialBegin(void) {
     SELF_SET(&g_BattlePartyBattlers[1]);
     g_Game.members[1].u.field.flags |= 0x40;
     Script_Select(0x10);
-    g_ScriptVars[2]       = 1;
-    g_Self                = previous;
+    g_ScriptVars[2] = 1;
+    SELF_SET(previous);
     previous->header.mode = 2;
 }
 
@@ -52,8 +52,8 @@ MATCH static void Area_TrialWaitReady(void) {
     WORLD00_AREA008_STATE_PTR = (Actor*)&g_BattlePartyBattlers[1];
     SELF_SET(&g_BattlePartyBattlers[1]);
     if (g_Game.members[1].script_pc == 4 && g_Game.members[1].anim_delay == 1) {
-        g_AreaTrialDelay      = g_AreaCueDelays[RANDOM_MASK(7)];
-        g_Self                = previous;
+        g_AreaTrialDelay = g_AreaCueDelays[RANDOM_MASK(7)];
+        SELF_SET(previous);
         previous->header.mode = 3;
     }
 }
@@ -81,8 +81,8 @@ MATCH static void Area_TrialCountdown(void) {
         WORLD00_AREA008_STATE_PTR = (Actor*)&g_BattlePartyBattlers[1];
         SELF_SET(&g_BattlePartyBattlers[1]);
         Script_Select(1);
-        g_AreaTrialDelay      = g_AreaCooldownDelays[RANDOM_MASK(3)];
-        g_Self                = previous;
+        g_AreaTrialDelay = g_AreaCooldownDelays[RANDOM_MASK(3)];
+        SELF_SET(previous);
         previous->header.mode = 4;
     }
 }
@@ -130,7 +130,7 @@ MATCH static void Area_TrialHit(void) {
     g_Game.members[1].u.field.flags |= 0x40;
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 14));
     Script_Select(0x57);
-    g_Self                = previous;
+    SELF_SET(previous);
     previous->header.mode = 7;
 }
 
@@ -147,8 +147,8 @@ MATCH static void Area_TrialWaitSwing(void) {
     SELF_SET(&g_BattlePartyBattlers[1]);
     if (g_Game.members[1].script_pc == 8 && g_Game.members[1].anim_delay == 1) {
         Script_Select(1);
-        g_AreaTrialDelay      = g_AreaCooldownDelays[RANDOM_MASK(3)];
-        g_Self                = previous;
+        g_AreaTrialDelay = g_AreaCooldownDelays[RANDOM_MASK(3)];
+        SELF_SET(previous);
         previous->header.mode = 8;
     }
 }
@@ -169,7 +169,7 @@ MATCH static void Area_TrialEnd(void) {
     Script_Select(1);
     table        = (u8*)g_GameState;
     table[0x118] = (table[0x118] & 0xBF);
-    g_Self       = previous;
+    SELF_SET(previous);
     Actor_Clear();
 }
 
@@ -219,7 +219,7 @@ MATCH static void Area_TargetCue(void) {
         Script_Select(3);
         s->header.mode = 0x0A;
     }
-    g_Self = s;
+    SELF_SET(s);
 }
 
 /* func_801F33F0 */
@@ -251,7 +251,7 @@ MATCH static void Area_TargetStrike(void) {
         Script_Select(4);
         s->header.mode = 4;
     }
-    g_Self = s;
+    SELF_SET(s);
 }
 
 /* func_801F34FC */
@@ -269,7 +269,7 @@ MATCH static void Area_TargetWaitMiss(void) {
     } else if ((e->script_pc == 2) && (e->anim_delay == 1)) {
         s->header.mode = 5;
     }
-    g_Self = s;
+    SELF_SET(s);
 }
 
 /* func_801F357C */
@@ -296,7 +296,7 @@ MATCH static void Area_TargetWaitSplit(void) {
     } else if ((e->script_pc == 8) && (e->anim_delay == 1)) {
         s->header.mode = 8;
     }
-    g_Self = s;
+    SELF_SET(s);
 }
 
 /* func_801F36DC */
@@ -324,7 +324,7 @@ MATCH static void Area_TargetRecoil(void) {
         Script_Select(4);
         s->header.mode = 0x0B;
     }
-    g_Self = s;
+    SELF_SET(s);
 }
 
 /* func_801F385C */
@@ -342,7 +342,7 @@ MATCH static void Area_TargetWaitRecoil(void) {
     } else if ((e->script_pc == 2) && (e->anim_delay == 1)) {
         s->header.mode = 12;
     }
-    g_Self = s;
+    SELF_SET(s);
 }
 
 /* func_801F38DC */
@@ -367,7 +367,7 @@ MATCH static void Area_TargetEnd(void) {
     e     = &g_Actors[index];
     SELF_SET(e);
     Script_Select(1);
-    g_Self = s;
+    SELF_SET(s);
     Actor_Clear();
 }
 

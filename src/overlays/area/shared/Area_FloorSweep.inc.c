@@ -18,7 +18,7 @@ MATCH void Area_FloorTilesCountdown(void) {
 #define AREA_DEPTH_SWEEP_STEP(DRAW)                                  \
     Actor* work;                                                     \
     DRAW(SELF(Actor)->pos.z.fixed, SELF(Actor)->param.value & 0xF8); \
-    work = g_Self;                                                   \
+    work = SELF(Actor);                                              \
     work->param.value -= 2;                                          \
     work->pos.z.fixed += 1;                                          \
     if (SELF(Actor)->pos.z.fixed >= -0xBF) {                         \

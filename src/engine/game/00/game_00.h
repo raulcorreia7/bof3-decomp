@@ -82,7 +82,7 @@ ASSERT_SIZE(AreaEncounterScratch, 0x98);
 
 /* Kept: `entry` is a member name of the scenario handler record, so it cannot be an argument without an indirect call; the do/while form moves bytes. */
 #define GAME_RUN_SCENARIO_ENTRY(entry)                                                         \
-    saved  = g_Self;                                                                           \
+    saved  = SELF(Actor);                                                                      \
     result = g_ScenarioHandlers[(s32)g_ScenarioState.scenario_id]->entry(handler_x, handler_y)
 
 /* Kept: it returns from the member and takes the flag value after a branch; tested as an inline, the bytes move. */

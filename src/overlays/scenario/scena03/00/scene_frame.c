@@ -130,7 +130,7 @@ MATCH void Scene_BurstStart(void) {
     Actor* work;
 
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 9));
-    work = g_ScratchPad.self;
+    work = (Actor*)g_ScratchPad.self;
     work->header.mode += 1;
 }
 

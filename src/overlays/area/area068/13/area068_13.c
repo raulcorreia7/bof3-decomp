@@ -29,7 +29,7 @@ MATCH void func_801F2C6C(void) {
         SELF_SET(g_Game.members);
         g_Game.members[0].u.turn.command.target |= 0x40;
         Script_Select(0x6FU);
-        g_Self = task;
+        SELF_SET(task);
         g_Game.members[0].fade.vars &= 0x11;
         task->header.mode = 2;
     }
@@ -46,7 +46,7 @@ MATCH void func_801F2CF8(void) {
     SELF_SET(g_Game.members);
     if (g_Game.members[0].script_pc == 0xC && g_Game.members[0].anim_delay == 1) {
         Script_Select(0x6E);
-        g_Self = actor;
+        SELF_SET(actor);
         g_Game.members[0].fade.vars &= 0x11;
         actor->header.mode = 3;
     }
@@ -158,7 +158,7 @@ MATCH static void Well_ReadSwishInput(void) {
                 g_GameState = g_Game.members;
                 SELF_SET(g_Game.members);
                 g_Game.members[0].pos.y.fixed -= 0x800;
-                g_Self = work;
+                SELF_SET(work);
                 break;
             case PADLright:
             case (PADLdown | PADLright):
@@ -166,7 +166,7 @@ MATCH static void Well_ReadSwishInput(void) {
                 g_GameState = g_Game.members;
                 SELF_SET(g_Game.members);
                 g_Game.members[0].pos.x.fixed += 0x800;
-                g_Self = work;
+                SELF_SET(work);
                 break;
             case PADLdown:
             case (PADLleft | PADLdown):
@@ -174,7 +174,7 @@ MATCH static void Well_ReadSwishInput(void) {
                 g_GameState = g_Game.members;
                 SELF_SET(g_Game.members);
                 g_Game.members[0].pos.y.fixed += 0x800;
-                g_Self = work;
+                SELF_SET(work);
                 break;
             case PADLleft:
             case (PADLleft | PADLup):
@@ -182,7 +182,7 @@ MATCH static void Well_ReadSwishInput(void) {
                 g_GameState = g_Game.members;
                 SELF_SET(g_Game.members);
                 g_Game.members[0].pos.x.fixed -= 0x800;
-                g_Self = work;
+                SELF_SET(work);
                 break;
         }
         SELF(Actor)->header.mode = WELL_MODE_SWISH_DELAY;
@@ -212,7 +212,7 @@ MATCH static void Well_StepSwish(void) {
         SELF_SET(g_Game.members);
         g_Game.members[0].pos.y.fixed &= 0xFFFFF000;
         g_Game.members[0].pos.x.fixed &= 0xFFFFF000;
-        g_Self            = work;
+        SELF_SET(work);
         work->header.mode = WELL_MODE_RAISE_BEGIN;
         g_WellPressCount  = 0;
         g_WellSwishStep   = 0;
@@ -224,7 +224,7 @@ MATCH static void Well_StepSwish(void) {
                 g_GameState = g_Game.members;
                 SELF_SET(g_Game.members);
                 g_Game.members[0].pos.y.fixed += 0x800;
-                g_Self = work;
+                SELF_SET(work);
                 break;
             case PADLright:
             case (PADLdown | PADLright):
@@ -232,7 +232,7 @@ MATCH static void Well_StepSwish(void) {
                 g_GameState = g_Game.members;
                 SELF_SET(g_Game.members);
                 g_Game.members[0].pos.x.fixed -= 0x800;
-                g_Self = work;
+                SELF_SET(work);
                 break;
             case PADLdown:
             case (PADLleft | PADLdown):
@@ -240,7 +240,7 @@ MATCH static void Well_StepSwish(void) {
                 g_GameState = g_Game.members;
                 SELF_SET(g_Game.members);
                 g_Game.members[0].pos.y.fixed -= 0x800;
-                g_Self = work;
+                SELF_SET(work);
                 break;
             case PADLleft:
             case (PADLleft | PADLup):
@@ -248,7 +248,7 @@ MATCH static void Well_StepSwish(void) {
                 g_GameState = g_Game.members;
                 SELF_SET(g_Game.members);
                 g_Game.members[0].pos.x.fixed += 0x800;
-                g_Self = work;
+                SELF_SET(work);
                 break;
         }
         SELF(Actor)->header.mode = WELL_MODE_SWISH_INPUT;

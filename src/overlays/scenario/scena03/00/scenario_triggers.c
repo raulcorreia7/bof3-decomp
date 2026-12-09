@@ -418,7 +418,7 @@ MATCH static s32 Scene_SpawnStandInAtMember(s32 member_index) {
     }
 
     actor             = &g_Actors[actor_index];
-    g_ScratchPad.self = actor;
+    g_ScratchPad.self = (void*)actor;
     g_CurrentActor    = actor;
     Actor_ResetMotion();
     Area_SceneSelectRecord(0x67);

@@ -297,10 +297,10 @@ MATCH static u8 Area_DragnierStepPanes(void) {
                 record->color.r -= 0x10;
                 record->color.b -= 0x10;
                 if (record->timer == 10) {
-                    task   = SELF(Actor);
-                    g_Self = (Actor*)&g_Game;
+                    task = SELF(Actor);
+                    SELF_SET((Actor*)&g_Game);
                     Script_Select(record->script);
-                    g_Self = task;
+                    SELF_SET(task);
                 }
                 if (--record->timer == 0) {
                     record->timer = 15;

@@ -18,9 +18,9 @@ MATCH void BMagic_UtmostAttackStart(void) {
     SELF(PartyMember)->pos.z.fixed = D_801EC2E0->target.party->pos.z.fixed + 0x01000000;
     BMagic_UtmostAttackClearStreaks();
     saved_work = SELF(PartyMember);
-    g_Self     = D_801EC2E0->target.party;
+    SELF_SET(D_801EC2E0->target.party);
     Script_Select(1U);
-    g_Self = saved_work;
+    SELF_SET(saved_work);
     saved_work->header.mode += 1;
 }
 
@@ -28,15 +28,15 @@ MATCH void BMagic_UtmostAttackStart(void) {
 MATCH void BMagic_UtmostAttackWaitCaster(void) {
     PartyMember* saved;
 
-    saved  = SELF(PartyMember);
-    g_Self = D_801EC2E0->target.party;
+    saved = SELF(PartyMember);
+    SELF_SET(D_801EC2E0->target.party);
     if (Script_AnimStepOnce() & BYTE_MASK) {
-        g_Self           = saved;
+        SELF_SET(saved);
         saved->arg.count = 0x78;
         SELF(PartyMember)->header.mode++;
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x00));
     }
-    g_Self = saved;
+    SELF_SET(saved);
 }
 
 /* func_801EEDB0 */

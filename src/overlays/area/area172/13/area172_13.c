@@ -101,7 +101,7 @@ MATCH static void Area_TeepoRedrawSprites(void) {
 
     saved = SELF(Actor);
     for (i = 0; i < 6; i++) {
-        g_Self                  = &g_Actors[i];
+        SELF_SET(&g_Actors[i]);
         SELF(Actor)->draw_layer = 2;
         Area_AddGridActor();
     }
@@ -112,7 +112,7 @@ MATCH static void Area_TeepoRedrawSprites(void) {
             Area_AddGridActor();
         }
     }
-    g_Self = saved;
+    SELF_SET(saved);
 }
 
 /* func_801F2FF0 */

@@ -352,7 +352,7 @@ MATCH static void Area_ZombieDragonDiscEnd(void) {
         SELF_SET(&g_Game.members[i]);
         SELF(Actor)->draw_layer = 6;
     }
-    g_Self = saved;
+    SELF_SET(saved);
     Actor_Clear();
 }
 

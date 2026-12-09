@@ -26,9 +26,9 @@ MATCH static void func_801F363C(void) {
     MESSAGE_REQUEST_CLEAR();
     if (g_UIMessageChoice == 1) {
         previous = SELF(u8);
-        g_Self   = g_Game.members;
+        SELF_SET(g_Game.members);
         Script_Select(0x80);
-        g_Self = previous;
+        SELF_SET(previous);
     }
 }
 

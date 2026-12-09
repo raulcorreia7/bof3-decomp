@@ -29,7 +29,7 @@ MATCH void BMagic_TempestStart(void) {
     SELF(PartyMember)->header.mode++;
 
     slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 99) & BYTE_MASK;
-    target                             = g_Self;
+    target                             = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
     g_BattleEffects[slot].target.party = target;
     SELF(PartyMember)->param.timer++;
@@ -39,7 +39,7 @@ MATCH void BMagic_TempestStart(void) {
         if (slot != BYTE_MASK) {
             PartyMember* target;
 
-            target                                 = g_Self;
+            target                                 = SELF(PartyMember);
             BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;
             BMAGIC_EFFECT_SLOTS[slot].param.timer  = i;
             BMAGIC_EFFECT_SLOTS[slot].target.party = target;

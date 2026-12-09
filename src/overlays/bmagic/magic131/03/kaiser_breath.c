@@ -211,7 +211,7 @@ MATCH static void BMagic_KaiserBreathShowParty(void) {
                 g_Game.members[slot].header.flags = ACTOR_FLAG_IN_USE;
                 prev                              = SELF(PartyMember);
                 battler                           = &g_Game.members[slot];
-                g_Self                            = battler;
+                SELF_SET(battler);
                 Script_Select((battler->facing + 4) & BYTE_MASK);
                 if (g_Game.members[slot].chr.status & (STATUS_LOW_HP | STATUS_POISONED)) {
                     Script_Select((SELF(PartyMember)->facing + 0x18) & BYTE_MASK);
@@ -223,7 +223,7 @@ MATCH static void BMagic_KaiserBreathShowParty(void) {
                     Script_Select((SELF(PartyMember)->facing + 0x1C) & BYTE_MASK);
                 }
                 i++;
-                g_Self = prev;
+                SELF_SET(prev);
             } while ((u32)(i & BYTE_MASK) < g_PartySize);
         }
         SELF(PartyMember)->header.mode++;

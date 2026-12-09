@@ -42,11 +42,11 @@ MATCH void func_801F2C48(void) {
         actor->sheet_row    = 0x80;
         actor->active_flags |= 0x88;
         parent = SELF(Actor);
-        g_Self = actor;
+        SELF_SET(actor);
         Script_Select(actor->direction);
         Area_AddGridActor();
         Actor_Clear();
-        g_Self        = parent;
+        SELF_SET(parent);
         parent->timer = 2;
     }
     SELF(Actor)->header.mode += 1;

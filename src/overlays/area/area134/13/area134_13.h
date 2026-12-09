@@ -69,12 +69,12 @@ static inline void Area_EnterMode1(void) {
  * dispatch visits. The party record goes into the cell through its untyped view, which keeps the write the
  * next one overwrites. A statement macro: the member declares Actor* work. */
 #define AREA_SET_MODE_OR_END(actor, bound, next_mode) \
-    work             = g_Self;                        \
-    g_Self           = (actor);                       \
-    g_GameState      = g_Game.members;                \
-    g_Self           = work;                          \
+    work = SELF(Actor);                               \
+    SELF_SET((actor));                                \
+    g_GameState = g_Game.members;                     \
+    SELF_SET(work);                                   \
     *(void**)&g_Self = g_Game.members;                \
-    g_Self           = work;                          \
+    SELF_SET(work);                                   \
     if ((bound) >= g_Game.members[0].pos.x.fixed) {   \
         work->header.mode  = 0xD;                     \
         SELF(Actor)->timer = 0;                       \

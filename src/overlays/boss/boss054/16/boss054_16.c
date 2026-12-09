@@ -65,10 +65,10 @@ MATCH static void Boss_RunBarrageEffect(void) {
 MATCH void Boss_StartBarrageAnim(void) {
     PartyMember* saved;
 
-    saved  = SELF(PartyMember);
-    g_Self = D_801EC2E0->target.party;
+    saved = SELF(PartyMember);
+    SELF_SET(D_801EC2E0->target.party);
     Script_Select(2);
-    g_Self         = saved;
+    SELF_SET(saved);
     saved->vars[0] = 8;
     saved->header.mode++;
 }

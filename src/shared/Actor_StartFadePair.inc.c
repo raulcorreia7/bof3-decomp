@@ -20,7 +20,7 @@
     scratch                                     = g_ScratchPad.cells.halves;    \
     data                                        = (u8*)DATA;                    \
     g_Actors[SELF(Actor)->vars[1]].header.flags = 1;                            \
-    work                                        = g_Self;                       \
+    work                                        = SELF(Actor);                  \
     *scratch                                    = work->vars[0];                \
     Actor_SpawnFromRecord(data);                                                \
     *scratch = work->vars[1];                                                   \
@@ -32,7 +32,7 @@
     g_Actors[work->vars[1]].pos.y.fixed -= ONE;                                 \
     g_Actors[work->vars[0]].header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;        \
     g_Actors[SELF(Actor)->vars[1]].header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT; \
-    cell                              = g_Self;                                 \
+    cell                              = SELF(Actor);                            \
     cell4                             = cell->vars[1];                          \
     cell3                             = cell->vars[0];                          \
     D_801468E4[cell4 * sizeof(Actor)] = 0;                                      \

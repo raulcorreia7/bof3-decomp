@@ -139,8 +139,8 @@ MATCH void func_801F312C(void) {
         Scene_SetupParty(value);
         g_AreaCamera.scroll_x.fixed = TO_COORD(31) + COORD_HALF;
         g_AreaCamera.scroll_y.fixed = TO_COORD(26);
-        g_Self                      = actor;
-        g_AreaCameraSpeed           = 0x20;
+        SELF_SET(actor);
+        g_AreaCameraSpeed = 0x20;
         actor->vars[1] += 1;
     }
     func_801F2ED4(SELF(Actor)->counter * 0xA, 0xFF);

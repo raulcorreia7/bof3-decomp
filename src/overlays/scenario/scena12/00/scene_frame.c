@@ -35,7 +35,7 @@ MATCH void Scene_BoostCounterInit(void) {
         }                                                                                           \
         high = (u16)g_SceneBoostCounter.half >> 0xF;                                                \
         if ((u32)(g_SceneBoostCounter.half & BYTE_MASK) >= 0xC8U) {                                 \
-            actor = g_Self;                                                                         \
+            actor = SELF(Actor);                                                                    \
             actor->header.step += 1;                                                                \
             return;                                                                                 \
         }                                                                                           \

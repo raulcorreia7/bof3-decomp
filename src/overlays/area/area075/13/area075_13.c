@@ -311,7 +311,7 @@ MATCH void Area_PressesEvent(void) {
                 D_801F58C3 = 0;
                 D_801F58C9 = 0;
                 *flags |= 8;
-                g_Self = &g_Actors[D_801F58D0];
+                SELF_SET(&g_Actors[D_801F58D0]);
                 Script_Request(2);
                 SELF(Actor)->mirror         = 1;
                 g_SaveData.scene_event.step = 6;
@@ -353,7 +353,7 @@ MATCH void Area_PressesEvent(void) {
                 D_801F58C0 = 2;
                 D_801F58C3 = 0;
                 D_801F58C9 = 0;
-                g_Self     = &g_Actors[D_801F58D0];
+                SELF_SET(&g_Actors[D_801F58D0]);
                 Script_Request(2);
                 SELF(Actor)->mirror         = 1;
                 g_SaveData.scene_event.step = 0xB;
@@ -391,10 +391,10 @@ MATCH void Area_PressesEvent(void) {
                 D_801F58C0 = 2;
                 D_801F58C3 = 0;
                 D_801F58C4 = 0x78;
-                g_Self     = &g_Actors[D_801F58D0];
+                SELF_SET(&g_Actors[D_801F58D0]);
                 Script_Request(2);
                 SELF(Actor)->mirror = 1;
-                g_Self              = &g_Actors[D_801F58D1];
+                SELF_SET(&g_Actors[D_801F58D1]);
                 Script_Request(2);
                 SELF(Actor)->mirror = 0;
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
@@ -508,7 +508,7 @@ MATCH void Area_DealPhase(void) {
     if (D_801F58CA < 0x1F5) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
         if (D_801F5890[index][2] != 0) {
-            g_Self = &g_Actors[D_801F58D1];
+            SELF_SET(&g_Actors[D_801F58D1]);
             Script_Request(D_801F5890[index][2]);
             SELF(Actor)->mirror = 0;
         }
@@ -530,7 +530,7 @@ MATCH void Area_DealPhase(void) {
         state[0]   = step;
         D_801F58C4 = D_801F5858[seq].steps[count * 2 + 1];
         if (D_801F5890[index][step] != 0) {
-            g_Self = &g_Actors[D_801F58D1];
+            SELF_SET(&g_Actors[D_801F58D1]);
             Script_Request(D_801F5890[index][step]);
             SELF(Actor)->mirror = 0;
         }

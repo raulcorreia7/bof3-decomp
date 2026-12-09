@@ -26,7 +26,7 @@ MATCH void BMagic_GeoBreathStart(void) {
     SELF(PartyMember)->header.mode += 1;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
     slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 97) & BYTE_MASK;
-    g_BattleEffects[slot].target.party = g_Self;
+    g_BattleEffects[slot].target.party = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
     SELF(PartyMember)->param.timer += 1;
     BMAGIC_BRIGHTEN_PALETTE_ROW(dest, src, i);

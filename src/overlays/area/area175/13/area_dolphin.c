@@ -220,7 +220,7 @@ MATCH static void func_801F4248(void) {
 
     work          = (*(volatile Actor**)&g_Self);
     work->counter = 0x20;
-    work          = g_Self;
+    work          = SELF(Actor);
     work->vars[1] = 1;
 }
 

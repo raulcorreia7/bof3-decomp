@@ -75,7 +75,7 @@ void Scene_ReplacePassportWithOldPassport(void);
 /* The two screen-effect steps of 348.c. */
 #define SCENA08_SCREEN_EFFECT_STEP(work, step)                                                           \
     Scene_DrawRippleDisc((s16)SELF(Actor)->screen_x, SELF(Actor)->screen_y, (s16)SELF(Actor)->sort_key); \
-    (work) = g_Self;                                                                                     \
+    (work) = SELF(Actor);                                                                                \
     (work)->sort_key += (step);                                                                          \
     if (--(work)->frame_cells == 0) {                                                                    \
         Actor_Clear();                                                                                   \

@@ -98,17 +98,17 @@ MATCH static void Area_GarrFightRedrawSprites(void) {
     i     = 0;
     do {
         record = &g_Actors[i & BYTE_MASK];
-        g_Self = record;
+        SELF_SET(record);
         if (record->header.flags & 0x1) {
             record->draw_layer = 5;
             Area_AddGridActor();
         }
         i += 1;
     } while ((i & BYTE_MASK) < 0x1EU);
-    g_Self                       = (Actor*)&g_Game;
+    SELF_SET((Actor*)&g_Game);
     g_Game.members[0].draw_layer = 5;
     Area_AddGridActor();
-    g_Self = actor;
+    SELF_SET(actor);
 }
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
@@ -138,7 +138,7 @@ MATCH static void Area_GarrFightBlinkStart(void) {
     }
 
     g_Actors[SELF(Actor)->vars[1]].header.flags = ACTOR_FLAG_IN_USE;
-    work                                        = g_Self;
+    work                                        = SELF(Actor);
     if (work->param.value != 0) {
         selector = g_Game.members[0].script_record;
     } else {

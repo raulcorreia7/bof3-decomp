@@ -181,7 +181,7 @@ MATCH static void Scene_DrawHoistCable(void) {
     x        = poly->x0;
     poly->y1 = 0;
     poly->y0 = 0;
-    g_Self   = work;
+    SELF_SET(work);
     x2       = poly->x0;
     poly->x1 = x + 8;
     poly->x3 = x + 8;
@@ -1019,7 +1019,7 @@ MATCH static void Scene_DrawTetherCable(void) {
     poly->x3 = poly->x2 + 8;
     poly->x2 = poly->x2 - 8;
     poly->y3 = poly->y2;
-    g_Self   = work;
+    SELF_SET(work);
 
     setClut(poly, 176, STAGE_PALETTE_Y + 3);
     poly->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 704, 256);

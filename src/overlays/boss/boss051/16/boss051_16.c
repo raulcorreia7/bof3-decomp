@@ -120,9 +120,9 @@ MATCH void Boss_StepStrikeEffect(void) {
     u8           value3;
 
     battler = SELF(PartyMember);
-    g_Self  = g_BattleEffectBattler;
+    SELF_SET(g_BattleEffectBattler);
     Script_AnimStepOnce();
-    g_Self = battler;
+    SELF_SET(battler);
     value2 = battler->arg.count;
     value  = value2 & BYTE_MASK;
     if (value != 0xFF) {
@@ -148,15 +148,15 @@ MATCH void Boss_StepStrikeEffect(void) {
 MATCH void Boss_EndStrikeEffect(void) {
     PartyMember* saved;
 
-    saved  = SELF(PartyMember);
-    g_Self = g_BattleEffectBattler;
+    saved = SELF(PartyMember);
+    SELF_SET(g_BattleEffectBattler);
     if (Script_AnimStepOnce() & BYTE_MASK) {
         Script_Select(0);
         SELF(Actor)->active_flags &= 0x7F;
         SELF(Actor)->draw_layer = 4;
         saved->header.mode++;
     }
-    g_Self = saved;
+    SELF_SET(saved);
 }
 
 /* D_800C1DB0 */

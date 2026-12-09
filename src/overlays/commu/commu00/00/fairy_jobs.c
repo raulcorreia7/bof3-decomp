@@ -171,7 +171,7 @@ MATCH void Fairy_StartJobs(void) {
 MATCH static void Fairy_SetupJobActor(u8 source_index, u8 task_index) {
     s16 distance;
 
-    g_Self               = &g_Actors[task_index];
+    SELF_SET(&g_Actors[task_index]);
     SELF(Actor)->vars[3] = 1;
 
     if (D_801F2568[task_index][2] != 0) {
@@ -204,9 +204,9 @@ MATCH static void Fairy_SpawnWorker(u8 source_index, u8 task_index) {
     s32 record_index;
     u8  index;
     s16 distance;
-    record_index                   = g_SaveData.fairy_jobs[source_index].type - 1;
-    index                          = record_index;
-    g_Self                         = &g_Actors[task_index];
+    record_index = g_SaveData.fairy_jobs[source_index].type - 1;
+    index        = record_index;
+    SELF_SET(&g_Actors[task_index]);
     SELF(Actor)->vars[2]           = source_index;
     SELF(Actor)->header.mode       = 6;
     g_Actors[task_index].move_mode = 0;

@@ -69,14 +69,14 @@ MATCH static void Scene_DarkenDrawActors(void) {
     i     = 0;
     do {
         actor2 = &g_Actors[i & BYTE_MASK];
-        g_Self = actor2;
+        SELF_SET(actor2);
         if ((actor2->header.flags & 0x1) && (actor2->vars[3] == 6)) {
             actor2->draw_layer = 5;
             Area_AddGridActor();
         }
         i += 1;
     } while ((i & BYTE_MASK) < 0x1EU);
-    g_Self = actor;
+    SELF_SET(actor);
 }
 
 /* func_801F7198 */
@@ -172,15 +172,15 @@ MATCH static void Scene_MonologueDrawPair(void) {
     Actor* work;
     Actor* actor;
 
-    work              = SELF(Actor);
-    actor             = &g_Actors[work->vars[3]];
-    g_Self            = actor;
+    work  = SELF(Actor);
+    actor = &g_Actors[work->vars[3]];
+    SELF_SET(actor);
     actor->draw_layer = 2;
     Area_AddGridActor();
     SELF_SET(g_Game.members);
     g_Game.members[0].draw_layer = 2;
     Area_AddGridActor();
-    g_Self = work;
+    SELF_SET(work);
 }
 
 /* func_801F75F8 */

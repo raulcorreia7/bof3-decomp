@@ -5994,8 +5994,8 @@ MATCH static void Fishing_UpdateFish(void) {
         }
 
         /* FAKE: retail reads g_Actors as u8[]. */
-        current        = &((u8*)g_Actors)[off];
-        g_Self         = current;
+        current = &((u8*)g_Actors)[off];
+        SELF_SET(current);
         g_CurrentActor = current;
         table[current[1]]();
 

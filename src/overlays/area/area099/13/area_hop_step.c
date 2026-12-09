@@ -14,7 +14,7 @@ MATCH void Area_HopStep(void) {
     s32 vy;
     s32 vz;
 
-    actor   = g_Self;
+    actor   = SELF(Actor);
     x       = actor->pos.x.fixed;
     counter = actor->counter;
     /* FAKE: the barrier keeps the counter load above the vx load. */
@@ -31,7 +31,7 @@ MATCH void Area_HopStep(void) {
     if (vz > 0 && SELF(Actor)->vel.z < 0) {
         Script_Request(0x51);
     }
-    task = g_Self;
+    task = SELF(Actor);
     if (task->counter == 0) {
         task->vars[1] = 0;
     } else {

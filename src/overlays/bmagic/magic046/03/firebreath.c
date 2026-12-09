@@ -121,7 +121,7 @@ MATCH void BMagic_FirebreathSpawnMotes(void) {
 
 /* func_801EF250 */
 MATCH void BMagic_FirebreathEnemyStart(void) {
-    g_Self                             = g_BattleEffectBattler;
+    SELF_SET(g_BattleEffectBattler);
     g_BattleEffectBattler->param.timer = 0;
     SELF(PartyMember)->arg.count       = 0;
     Script_Select(2U);

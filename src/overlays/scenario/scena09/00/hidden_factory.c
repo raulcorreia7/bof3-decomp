@@ -497,7 +497,7 @@ MATCH void Scene_RunFactorySlug(void) {
                 if (g_SaveData.party.order[PARTY_ORDER_FIELD][i] != CHAR_ID_RYU_ADULT) {
                     continue;
                 }
-                g_Self                        = (Actor*)&g_Game.members[i];
+                SELF_SET((Actor*)&g_Game.members[i]);
                 SELF(Actor)->param.actor_slot = Actor_FindFreeSpawned();
                 if (SELF(Actor)->param.actor_slot == GAME_NONE) {
                     continue;

@@ -23,7 +23,7 @@ MATCH s32 Game_ScenarioCall(u16 handler_arg0, u16 handler_arg1) {
     } else {
         result = 1;
     }
-    g_Self = saved;
+    SELF_SET(saved);
     return result;
 }
 

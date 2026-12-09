@@ -58,9 +58,9 @@ MATCH static void BMagic_RottenBreathStart(void) {
     effect                                          = D_801EC2E0;
     saved                                           = SELF(PartyMember);
     g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW][0] = g_AreaPaletteArena[AREA_PALETTE_BATL_OVR_ROW][0];
-    g_Self                                          = Effect_GetTarget(effect);
+    SELF_SET(Effect_GetTarget(effect));
     Script_Select(1);
-    g_Self = saved;
+    SELF_SET(saved);
     saved->header.mode++;
 }
 
@@ -68,12 +68,12 @@ MATCH static void BMagic_RottenBreathStart(void) {
 MATCH static void BMagic_RottenBreathWaitScript(void) {
     PartyMember* saved;
 
-    saved  = SELF(PartyMember);
-    g_Self = D_801EC2E0->target.party;
+    saved = SELF(PartyMember);
+    SELF_SET(D_801EC2E0->target.party);
     if (Script_AnimStepOnce() & BYTE_MASK) {
         saved->header.mode++;
     }
-    g_Self = saved;
+    SELF_SET(saved);
 }
 
 /* func_801EEEDC */
@@ -87,9 +87,9 @@ MATCH static void BMagic_RottenBreathCloudSpawn(void) {
     g_BattleEffects[index].header.mode  = 0;
     saved                               = SELF(PartyMember);
     g_BattleEffects[index].target.party = published;
-    g_Self                              = D_801EC2E0->target.party;
+    SELF_SET(D_801EC2E0->target.party);
     Script_AnimStepOnce();
-    g_Self             = saved;
+    SELF_SET(saved);
     saved->param.timer = 1;
     SELF(PartyMember)->header.mode++;
 }
@@ -99,9 +99,9 @@ MATCH static void BMagic_RottenBreathEnd(void) {
     PartyMember* saved_work;
 
     saved_work = SELF(PartyMember);
-    g_Self     = D_801EC2E0->target.party;
+    SELF_SET(D_801EC2E0->target.party);
     Script_AnimStepOnce();
-    g_Self = saved_work;
+    SELF_SET(saved_work);
     if (saved_work->param.timer == 0) {
         Battle_MarkDamaged(g_Battle.target_selector);
         g_Battle.flags |= BATTLE_STATE_EFFECT_PLAYING;

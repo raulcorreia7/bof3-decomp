@@ -9,7 +9,7 @@
     x                             = SELF(Actor)->pos.x.fixed + SELF(Actor)->vel.x * steps; \
     y                             = SELF(Actor)->pos.y.fixed + SELF(Actor)->vel.y * steps; \
     ground                        = Area_HeightSample(x, y);                               \
-    work                          = g_Self;                                                \
+    work                          = SELF(Actor);                                           \
     floor_height                  = COORD_INT(work->pos.z) - 224;                          \
     work->vel.z                   = (ground - floor_height) / work->timer;                 \
     g_ActorTurnRamps[0].frames_xy = work->timer;                                           \

@@ -7,18 +7,18 @@
         Actor* spad;                                                   \
         Actor* spad2;                                                  \
                                                                        \
-        spad = g_Self;                                                 \
+        spad = SELF(Actor);                                            \
         spad->pos.x.fixed += spad->vel.x;                              \
         spad->pos.y.fixed += spad->vel.y;                              \
         tintA = spad->tint.delta.r;                                    \
         if (tintA < -0x40) {                                           \
             spad->tint.delta.r = tintA + (increment);                  \
         }                                                              \
-        spad2 = g_Self;                                                \
+        spad2 = SELF(Actor);                                           \
         tintB = spad2->tint.delta.g;                                   \
         if (tintB < -0x40) {                                           \
             spad2->tint.delta.g = tintB + (increment);                 \
-            spad2               = g_Self;                              \
+            spad2               = SELF(Actor);                         \
         }                                                              \
         tintC = spad2->tint.delta.b;                                   \
         if (tintC < -0x40) {                                           \

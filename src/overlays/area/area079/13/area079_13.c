@@ -99,7 +99,7 @@ MATCH void func_801F2E68(void) {
 MATCH static void func_801F2EA8(void) {
     Actor* work;
 
-    work = g_Self;
+    work = SELF(Actor);
     if (work->counter != 0) {
         work->pos.x.fixed += D_801F4C84[work->counter & 0xF] << 11;
         work->pos.y.fixed -= D_801F4C84[work->counter & 0xF] << 11;
