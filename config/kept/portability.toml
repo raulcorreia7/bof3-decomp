@@ -65,3 +65,15 @@ file = "src/overlays/battle/battle/03/battle_03.h"
 kind = "conditional"
 count = 1
 reason = "BATTLE_HAS_PENDING_MESSAGES_BODY and BATTLE_ADVANCE_MESSAGE_BODY keep the PS1 shared-lui base under TARGET_PSX and read D_801EC328/D_801EBF04 directly on host"
+
+[[kept]]
+file = "src/overlays/menu/shared/SAVE_DrawSlot.inc.c"
+kind = "avoid-ub"
+count = 1
+reason = "SAVE_DrawSlot reads slot->bytes.event_flag before the NULL test of slot"
+
+[[kept]]
+file = "src/overlays/menu/shared/SAVE_DrawSlotRow.inc.c"
+kind = "avoid-ub"
+count = 1
+reason = "SAVE_DrawSlotRow reads slot->bytes.event_flag before the NULL test of slot"
