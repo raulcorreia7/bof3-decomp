@@ -243,7 +243,7 @@ static u8*      g_AreaSetupLists[1]     = {g_AreaSetupChain0};
 /* D_801F3DB0 */
 static Callback g_AreaAreaScripts[3]    = {Area_DoNothing, Area_DoNothing_801F341C, Area_SpawnRingEffect};
 /* D_801F3DBC */
-static AreaLoad g_AreaLoad              = {
+AreaLoad        g_AreaLoad              = {
     g_AreaSetupStream,
     g_AreaSetupLists,
     &g_AreaLoad,

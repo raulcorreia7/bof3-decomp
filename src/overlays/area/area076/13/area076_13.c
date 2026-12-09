@@ -28,9 +28,10 @@ u8       g_AreaSetupStream[80] = {0x90, 0x01, 0x02, 0x00, 0x00, 0x1F, 0x00, 0x4A
                                   0x18, 0x00, 0x35, 0x34, 0x2C, 0x03, 0x00, 0x00, 0xFF, 0x00};
 /* D_801F2CAC */
 u8*      g_AreaScripts[1]      = {(u8*)g_AreaScripts};
-AreaLoad D_801F2CB0            = {g_AreaSetupStream,
+/* g_AreaLoad */
+AreaLoad g_AreaLoad            = {g_AreaSetupStream,
                                   NULL,
-                                  (u8*)&D_801F2CB0,
+                                  (u8*)&g_AreaLoad,
                                   NULL,
                                   (u8*)g_AreaScripts,
                                   NULL,

@@ -452,6 +452,13 @@ def emit(root: Path, out: Path, images_dir: Path | None) -> int:
             all_exports[target_image][("data", target_addr)] = SlotExport(
                 "data", target_addr, size, sym_name, sym_src
             )
+    area_load_unit, area_load_hdr, area_load_exports = _area_load_bindings(
+        root, w, by_image, spelled
+    )
+    for target_image, target_addr, size, sym_name, sym_src in area_load_exports:
+        all_exports[target_image][("data", target_addr)] = SlotExport(
+            "data", target_addr, size, sym_name, sym_src
+        )
     for image, source, _ in units:
         if image not in spelled:
             continue
@@ -474,15 +481,21 @@ def emit(root: Path, out: Path, images_dir: Path | None) -> int:
             if ex.source == source
         ]
         macros = unit_data_macros.get((image, source), [])
+        extra_hdr = area_load_hdr if (image, source) == area_load_unit else ""
         pre_headers = (
             "".join(
                 f'#include "{h.as_posix()}"\n'
                 for h in included_headers(root / source, root)
             )
-            + "\n/* By-address data in other overlay slots (native/slots.c). */\n"
-            + "void* native_slot_data(unsigned long addr, const char* name, const char* caller);\n"
-            + "".join(f"#define {name} {expr}\n" for name, expr in macros)
-            if macros
+            + (
+                "\n/* By-address data in other overlay slots (native/slots.c). */\n"
+                + "void* native_slot_data(unsigned long addr, const char* name, const char* caller);\n"
+                + "".join(f"#define {name} {expr}\n" for name, expr in macros)
+                if macros
+                else ""
+            )
+            + extra_hdr
+            if (macros or extra_hdr)
             else ""
         )
         undefs = "".join(f"#undef {name}\n" for name, _ in macros) if macros else ""
@@ -1014,6 +1027,60 @@ def data_inventory(
             items.append((addr, size, name, src))
         out[image] = items
     return out
+
+
+def _area_load_bindings(
+    root: Path,
+    w: World,
+    by_image: dict[str, list[str]],
+    spelled: dict[str, dict[str, str]],
+) -> tuple[
+    tuple[str, str] | None,
+    str,
+    list[tuple[str, int, int, str, str | None]],
+]:
+    """Bind ``g_AreaLoads[0..199]`` in ``actor_owner_run_data_2.c`` to each area image's ``g_AreaLoad``."""
+    unit = ("exe/slus_004_22", "src/engine/slus/actor_owner_run_data_2.c")
+    path = root / unit[1]
+    if not path.is_file():
+        return None, "", []
+    refs = [
+        (int(aid), int(addr_hex, 16))
+        for aid, addr_hex in re.findall(
+            r"\bDECOMP_AREA_LOAD_REF\(\s*(\d+)\s*,\s*D_([0-9A-F]{8})\s*\)",
+            _text(path),
+        )
+    ]
+    if not refs:
+        return None, "", []
+    area_def: dict[int, tuple[str, str]] = {}
+    for image in w.images:
+        m = re.match(r"^emi/world0\d/area(\d{3})/", image)
+        if not m:
+            continue
+        aid = int(m[1])
+        for src in by_image.get(image, ()):
+            if re.search(
+                r"^\s*(?:const\s+)?AreaLoad\s+g_AreaLoad\b", _text(root / src), re.M
+            ):
+                area_def[aid] = (image, src)
+                break
+    lines = [
+        "",
+        "/* AreaLoad table entries bound to each area image's g_AreaLoad export. */",
+    ]
+    exports: list[tuple[str, int, int, str, str | None]] = []
+    for aid, addr in refs:
+        if aid not in area_def:
+            continue
+        area_img, src = area_def[aid]
+        sym = spelled.get(area_img, {}).get("g_AreaLoad", "g_AreaLoad")
+        lines.append(f"extern AreaLoad {sym};")
+        lines.append(f"#define native_area_load_{aid} (&{sym})")
+        exports.append((area_img, addr, 0x50, "g_AreaLoad", src))
+    lines.append("#undef DECOMP_AREA_LOAD_REF")
+    lines.append("#define DECOMP_AREA_LOAD_REF(id, sym) (native_area_load_##id)")
+    return unit, "\n".join(lines) + "\n", exports
 
 
 def slot_data(

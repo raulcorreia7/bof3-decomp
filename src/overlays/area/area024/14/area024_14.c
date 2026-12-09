@@ -509,7 +509,7 @@ static u8 g_AreaRoutePoints[56] = {0x00, 0x01, 0x80, 0xFF, 0xF0, 0xFF, 0xB8, 0x0
 /* D_801F5AB4 */
 static Callback g_AreaSteps[2]  = {Area_ClearMessage, Area_ClearMessage_801F41EC};
 /* D_801F5ABC */
-static AreaLoad g_AreaLoad      = {
+AreaLoad        g_AreaLoad      = {
     g_AreaSetupStream,
     NULL,
     g_AreaDefRows,

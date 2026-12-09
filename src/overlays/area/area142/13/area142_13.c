@@ -313,7 +313,8 @@ s8  g_AreaCameraScript0[16]   = {0x0D, 0x23, 0x80, 0x27, 0x00, 0x83, 0xA0, 0x15,
 u8* g_AreaCameraScripts[1]    = {g_AreaCameraScript0};
 /* D_801F3B34 */
 Callback g_AreaAreaScripts[1] = {Area_RunSubStep};
-AreaLoad D_801F3B38           = {g_AreaSetupStream,
+/* g_AreaLoad */
+AreaLoad g_AreaLoad           = {g_AreaSetupStream,
                                  NULL,
                                  (u8*)g_AreaAreaScripts,
                                  NULL,

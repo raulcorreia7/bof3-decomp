@@ -33,7 +33,8 @@ AreaSpawnCell g_AreaSpawnPositions[8] = {
 };
 /* D_801F2DCC */
 u8       g_AreaSpawnWeights[8] = {0x10, 0x0C, 0x0C, 0x08, 0x08, 0x04, 0x02, 0x02};
-AreaLoad D_801F2DD4            = {g_AreaSetupStream,
+/* g_AreaLoad */
+AreaLoad g_AreaLoad            = {g_AreaSetupStream,
                                   NULL,
                                   (u8*)g_AreaSpawnPositions,
                                   NULL,
