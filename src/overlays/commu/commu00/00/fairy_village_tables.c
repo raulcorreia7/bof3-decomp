@@ -210,7 +210,7 @@ u8 g_Fairies[FAIRY_VILLAGE_COUNT][9] = {
 static u8 s_FairyUnk420[12] = {0x01, 0x01, 0x02, 0x03, 0x03, 0x04, 0x05, 0x05, 0x06, 0x07, 0x08, 0x00};
 
 /* D_801F2928 */
-volatile u8 g_FairyVariantCounts[FAIRY_VILLAGE_VARIANT_COUNTER_COUNT] = {0, 0, 0, 0, 0, 0, 0, 0};
+volatile u8 g_FairyRoomTypeCounts[FAIRY_VILLAGE_VARIANT_COUNTER_COUNT] = {0, 0, 0, 0, 0, 0, 0, 0};
 
 u16 D_801F2930[FAIRY_VILLAGE_LABEL_ROW_COUNT][FAIRY_VILLAGE_LABEL_FIELD_COUNT] = {
     {0x0000, 0x0000, 0x0000},

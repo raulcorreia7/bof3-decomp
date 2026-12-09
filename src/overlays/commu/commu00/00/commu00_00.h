@@ -209,7 +209,7 @@ extern Callback     g_FairyCommu05StepHandlers[FAIRY_COMMU05_STEP_COUNT];
 extern u8           D_801F2706[][9];
 extern u8           D_801F2708[];
 /* D_801F2928 */
-extern volatile u8  g_FairyVariantCounts[FAIRY_VILLAGE_VARIANT_COUNTER_COUNT];
+extern volatile u8  g_FairyRoomTypeCounts[FAIRY_VILLAGE_VARIANT_COUNTER_COUNT];
 /* Label table rows are the three age buckets; each row holds one entry per
  * record variant. */
 extern u16          D_801F2930[FAIRY_VILLAGE_LABEL_ROW_COUNT][FAIRY_VILLAGE_LABEL_FIELD_COUNT];
