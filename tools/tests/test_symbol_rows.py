@@ -17,3 +17,17 @@ def test_a_row_lands_in_address_order() -> None:
     out = symtab.add_row(text, "exe/a", "B", row, 0x20).split("\n")
     assert [line[:1] for line in out[1:4]] == ["A", "B", "C"]
     assert out[-3:] == ['["exe/c"]', "Z = { addr = 0x1 }", ""]
+
+
+def test_update_row_sets_keys_in_canonical_order_and_keeps_the_rest() -> None:
+    text = table(
+        'A = { addr = 0x00000010, alias = true, source = "a view" }',
+        "C = { addr = 0x30 }",
+    )
+    out = symtab.update_row(text, "exe/a", "A", type="u16", size=4, field=None)
+    assert out is not None
+    assert (
+        out.split("\n")[1]
+        == 'A = { addr = 0x00000010, type = "u16", size = 0x4, alias = true, source = "a view" }'
+    )
+    assert symtab.update_row(text, "exe/a", "Z", size=4) is None
