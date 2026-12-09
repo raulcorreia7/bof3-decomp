@@ -169,11 +169,18 @@ typedef float              f32;
 typedef double             f64;
 /* clang-format on */
 
-/* A word read or written through another object's storage (LOWU). Hosts mark it may_alias so the access is defined
- * under strict aliasing; the PS1 compiler predates the attribute and sees a plain u32. */
+/* A halfword or word read or written through another object's storage (the LO and HI macros of common/util.h).
+ * Hosts mark them may_alias so the access is defined under strict aliasing; the PS1 compiler predates the attribute
+ * and sees plain integers. */
 #if !DECOMP_PSX_ABI && (defined(__GNUC__) || defined(__clang__))
+typedef s16 __attribute__((__may_alias__)) s16_alias;
+typedef u16 __attribute__((__may_alias__)) u16_alias;
+typedef s32 __attribute__((__may_alias__)) s32_alias;
 typedef u32 __attribute__((__may_alias__)) u32_alias;
 #else
+typedef s16 s16_alias;
+typedef u16 u16_alias;
+typedef s32 s32_alias;
 typedef u32 u32_alias;
 #endif
 
