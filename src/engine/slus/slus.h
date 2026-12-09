@@ -31,18 +31,13 @@
 #define SND_LAYOUT_COUNT      3                   /* layout rows of the bank tables */
 #define SND_XA_STREAM_COUNT   3                   /* XA streams, each with a slot and a cue table */
 #define WORD_SIGN_BIT         0x80000000u         /* the sign bit of a word */
-#if TARGET_PSX
-#define COPY_KERNEL_ENTRY ((uptr) & D_8016432C) /* resume entry of the stream copy kernel */
-#else
-#ifndef COPY_KERNEL_ENTRY
-#define COPY_KERNEL_ENTRY ((uptr)0)
-#endif
-#endif
-#define MAP_ZONE_COUNT      666 /* records in g_AreaEncounterZones */
-#define MAP_ZONE_LIST_COUNT 200 /* lists in g_EncounterZones, one per map index */
+/* Resume entry of the stream copy kernel on PS1; host default lives in match.h. */
+#define COPY_KERNEL_ENTRY     (FAKE((uptr) & D_8016432C) PORT(DECOMP_COPY_KERNEL_ENTRY))
+#define MAP_ZONE_COUNT        666 /* records in g_AreaEncounterZones */
+#define MAP_ZONE_LIST_COUNT   200 /* lists in g_EncounterZones, one per map index */
 /* The tone a record reader looked up last. */
-#define SE_TONE(vab_header) MEM_PTR(VagAtr, D_8018B40C + (vab_header))
-#define g_SceneRecord       (*(RecordKey*)&g_ScenarioState)
+#define SE_TONE(vab_header)   MEM_PTR(VagAtr, D_8018B40C + (vab_header))
+#define g_SceneRecord         (*(RecordKey*)&g_ScenarioState)
 
 /* Kept: as an inline the row literal folds into `addiu` where retail shifts first (instruction 4 differs in 4 of 4 members); the member also returns from inside. */
 #define SLUS_SELECT_ANSWER_MESSAGE(row, delay0, delay1)                                         \

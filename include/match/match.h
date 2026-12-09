@@ -853,6 +853,9 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #ifndef DECOMP_WORLD_MAP_REF
 #define DECOMP_WORLD_MAP_REF(id, sym) (&(sym))
 #endif
+#ifndef DECOMP_COPY_KERNEL_ENTRY
+#define DECOMP_COPY_KERNEL_ENTRY ((uptr)0)
+#endif
 /* Widescreen extent hook: extra horizontal columns per side beyond 320px (0 = retail 4:3).
  * All DECOMP_WS_* helpers below derive from this single hook. */
 #ifndef DECOMP_WIDESCREEN_EXTRA_COLS

@@ -56,7 +56,7 @@ FAKE_ALIAS_DECL(u8 D_8014554F[]);
 /* A unit that must re-read the cell after every store (etc/game/00) defines FAKE_DECL_GRAPHICS_PALETTE_PENDING_VOLATILE before its first include. */
 #ifdef FAKE_DECL_GRAPHICS_PALETTE_PENDING_VOLATILE
 /* D_80145988 */
-extern volatile u8 g_GfxPalettePending; /* 0x80145988 */
+extern FAKE(volatile) u8 g_GfxPalettePending; /* 0x80145988 */
 #else
 /* D_80145988 */
 extern u8 g_GfxPalettePending; /* 0x80145988 */

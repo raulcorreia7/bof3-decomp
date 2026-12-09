@@ -61,22 +61,10 @@ count = 1
 reason = "Scene_BoatSwayUpdate reads uninitialized local entity ($v0 holds g_Self from the caller)"
 
 [[kept]]
-file = "src/engine/slus/slus.h"
-kind = "conditional"
-count = 1
-reason = "COPY_KERNEL_ENTRY guards PS1 assembly copy-kernel symbol for native 64-bit C model builds"
-
-[[kept]]
 file = "src/overlays/battle/battle/03/battle_turns.c"
 kind = "avoid-ub"
 count = 1
 reason = "Battle_TurnNextPick indexes g_BattleEnemyBattlers[target - 3] even when g_Battle.target_selector carries a non-single-target flag (0x40)"
-
-[[kept]]
-file = "src/overlays/battle/battle/03/battle_03.h"
-kind = "conditional"
-count = 1
-reason = "BATTLE_HAS_PENDING_MESSAGES_BODY and BATTLE_ADVANCE_MESSAGE_BODY keep the PS1 shared-lui base under TARGET_PSX and read D_801EC328/D_801EBF04 directly on host"
 
 [[kept]]
 file = "src/overlays/menu/shared/SAVE_DrawSlot.inc.c"

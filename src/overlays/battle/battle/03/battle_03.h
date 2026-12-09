@@ -1055,30 +1055,15 @@ extern volatile u8 D_801F0000[];
 /* Under TARGET_PSX, D_801EC328 and D_801EBF04 share the D_801F0000 lui base
  * in Battle_HasPendingMessages and Battle_AdvanceMessage; on host, read the
  * symbols directly without OOB negative indexing. */
-#if TARGET_PSX
-#define BATTLE_HAS_PENDING_MESSAGES_BODY()         \
-    s16 target_offset = 0xC328u;                   \
-    s16 index_offset  = 0xBF04u;                   \
-    u8  target        = D_801F0000[target_offset]; \
-    u8  index         = D_801F0000[index_offset];  \
-    return index != target
-#define BATTLE_ADVANCE_MESSAGE_BODY()              \
-    u8* const base          = ((u8*)&D_801F0000);  \
-    s16       target_offset = 0xC328u;             \
-    s16       index_offset  = 0xBF04u;             \
-    u8        index         = base[index_offset];  \
-    u8        target        = base[target_offset]; \
-    index                   = (index + 1u) & 0xFu; \
-    base[index_offset]      = index;               \
-    return (target ^ index) == 0u
-#else
-#define BATTLE_HAS_PENDING_MESSAGES_BODY() return D_801EBF04 != D_801EC328
-#define BATTLE_ADVANCE_MESSAGE_BODY()      \
-    u8 index   = (D_801EBF04 + 1u) & 0xFu; \
-    u8 target  = D_801EC328;               \
-    D_801EBF04 = index;                    \
-    return (target ^ index) == 0u
-#endif
+#define BATTLE_HAS_PENDING_MESSAGES_BODY()                                                               \
+    FAKE(s16 target_offset = 0xC328u; s16 index_offset = 0xBF04u; u8 target = D_801F0000[target_offset]; \
+         u8 index = D_801F0000[index_offset]; return index != target)                                    \
+    PORT(return D_801EBF04 != D_801EC328)
+#define BATTLE_ADVANCE_MESSAGE_BODY()                                                                                  \
+    FAKE(u8* const base = ((u8*)&D_801F0000); s16 target_offset = 0xC328u; s16 index_offset = 0xBF04u;                 \
+         u8 index = base[index_offset]; u8 target = base[target_offset]; index = (index + 1u) & 0xFu;                  \
+         base[index_offset]                                                    = index; return (target ^ index) == 0u) \
+    PORT(u8 index = (D_801EBF04 + 1u) & 0xFu; u8 target = D_801EC328; D_801EBF04 = index; return (target ^ index) == 0u)
 /* The effect entry points this overlay calls by their fixed address. */
 void func_801EEEC8(void);
 

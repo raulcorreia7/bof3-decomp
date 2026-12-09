@@ -241,7 +241,7 @@ extern s8 D_80148662;
 extern u8 D_80148663;
 extern s8 D_80148664;
 #ifdef FAKE_DECL_START08_PENDING_CURSOR_VOLATILE
-extern volatile u8 D_80148665;
+extern FAKE(volatile) u8 D_80148665;
 #else
 extern u8 D_80148665;
 #endif

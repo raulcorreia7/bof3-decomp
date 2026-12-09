@@ -1,20 +1,14 @@
 #include "engine/slus/slus.h"
 
 #define MS_DELTA(from, to) ((s32)DECOMP_OFFSETOF(MessageState, to) - (s32)DECOMP_OFFSETOF(MessageState, from))
-#if TARGET_PSX
-#define CHAN_CURSOR(base)       (*(u8**)((base) + MS_DELTA(flags, cursor)))
-#define CHAN_RETURN(base)       (*(u8**)((base) + MS_DELTA(flags, return_cursor)))
-#define MS_CURSOR_AT(base, fld) (*(u8**)((base) + MS_DELTA(fld, cursor)))
-#else
-/* Host GCC UBSan checks alignment of the un-offset u8* base before adding MS_DELTA; access the aligned member directly. */
-#define CHAN_CURSOR(base)       g_UIMessageState.cursor
-#define CHAN_RETURN(base)       g_UIMessageState.return_cursor
-#define MS_CURSOR_AT(base, fld) g_UIMessageState.cursor
-#endif
-#define CHAN_FLAGS(base)   (*(u16*)(base))
-#define CHAN_STATE(base)   ((base)[MS_DELTA(flags, state)])
+/* Host GCC UBSan checks alignment of the un-offset u8* base before adding MS_DELTA; access the aligned member directly on host. */
+#define CHAN_CURSOR(base)  (FAKE(*(u8**)((base) + MS_DELTA(flags, cursor))) PORT(g_UIMessageState.cursor))
+#define CHAN_RETURN(base)  (FAKE(*(u8**)((base) + MS_DELTA(flags, return_cursor))) PORT(g_UIMessageState.return_cursor))
+#define MS_CURSOR_AT(base, fld) (FAKE(*(u8**)((base) + MS_DELTA(fld, cursor))) PORT(g_UIMessageState.cursor))
+#define CHAN_FLAGS(base)        (*(u16*)(base))
+#define CHAN_STATE(base)        ((base)[MS_DELTA(flags, state)])
 /* the halfword at a byte offset from a script or channel byte pointer */
-#define HALF_AT(base, off) (*(u16*)((base) + (off)))
+#define HALF_AT(base, off)      (*(u16*)((base) + (off)))
 
 /* Runs the channel script at the cursor until an opcode ends the step: 0 returns or ends the step in state 2, 2 ends it in state 3, 3/4/7/8 call a sub-script (with its return cursor kept), 0xA queues a cue, 0xB ends the step in state 1, 0xF/0x14/0x16 load per-channel fields, 0x10/0x11 toggle bit 0x10. */
 /* func_8015083C */
