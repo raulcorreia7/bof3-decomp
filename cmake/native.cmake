@@ -80,6 +80,7 @@ if(CMAKE_C_COMPILER AND DECOMP_PYTHON)
   set_target_properties(native_game PROPERTIES C_STANDARD 90 C_EXTENSIONS ON)
   # The slot runtime includes only the host C library: the game's include folders shadow <stdio.h>.
   add_library(native_slots OBJECT EXCLUDE_FROM_ALL "${BLD}/native/slots.c")
+  target_include_directories(native_slots PUBLIC "${BLD}/native")
   target_compile_options(native_slots PRIVATE ${_native_errors})
   set_target_properties(native_slots PROPERTIES C_STANDARD 90 C_EXTENSIONS ON)
   add_library(native_stub OBJECT EXCLUDE_FROM_ALL "${BLD}/native/stub_platform.c")

@@ -28,6 +28,7 @@ if _TOOLS not in sys.path:
 from bof3.core.io import repo_layout, write_atomic
 from bof3.link.symbols import imported_map, load
 from bof3.resolve.layout import read_splat, source_stem
+from bof3.resolve.module_id import extract_module_id
 from bof3.resolve.registry import load_target_manifests
 from build.emit_images import (
     CODE_TYPES,
@@ -1218,94 +1219,6 @@ def _sdk_names(root: Path) -> list[str]:
     return sorted(names)
 
 
-_EMI_CONST_CACHE: dict[Path, dict[str, int]] = {}
-_FIRST_DATA_DEF = re.compile(
-    r"(?:^|\n)(?:(?:static|const|PORT\(\s*const\s*\)|volatile)\s+)*([A-Za-z_]\w*)\s+([A-Za-z_]\w*)(?:\[[^\]]*\])?(?:\s+ALIGNED\(\d+\))?\s*=\s*(\{[^;]*|\S[^;]*);",
-    re.S,
-)
-_AREA_MODULE_ID = re.compile(
-    r"^\s*(?:\{\s*)*AREA_MODULE_ID\(\s*(0[xX][0-9A-Fa-f]+|\d+)\s*\)"
-)
-_LEADING_INT_OR_CONST = re.compile(
-    r"^\s*(?:\{\s*)*(0[xX][0-9A-Fa-f]+|\d+|[A-Z][A-Z0-9_]+)[uUlL]*\b"
-)
-_LEADING_4_BYTES = re.compile(
-    r"^\s*\{\s*(0[xX][0-9A-Fa-f]+|\d+)[uUlL]*\s*,\s*(0[xX][0-9A-Fa-f]+|\d+)[uUlL]*\s*,\s*(0[xX][0-9A-Fa-f]+|\d+)[uUlL]*\s*,\s*(0[xX][0-9A-Fa-f]+|\d+)[uUlL]*"
-)
-_NON_DATA_KEYWORDS = frozenset(
-    (
-        "return",
-        "typedef",
-        "enum",
-        "struct",
-        "union",
-        "if",
-        "while",
-        "for",
-        "switch",
-        "else",
-    )
-)
-
-
-def _emi_constants(root: Path) -> dict[str, int]:
-    """Read integer enum and macro constants from ``include/sys/emi.h``."""
-    cached = _EMI_CONST_CACHE.get(root)
-    if cached is not None:
-        return cached
-    consts: dict[str, int] = {}
-    emi_h = root / "include/sys/emi.h"
-    if emi_h.is_file():
-        text = emi_h.read_text(errors="replace")
-        for m in re.finditer(
-            r"\b([A-Z][A-Z0-9_]+)\s*=\s*(0[xX][0-9A-Fa-f]+|\d+)", text
-        ):
-            consts[m.group(1)] = int(m.group(2), 0)
-        for m in re.finditer(
-            r"#define\s+([A-Z][A-Z0-9_]+)\s+(0[xX][0-9A-Fa-f]+|\d+)", text
-        ):
-            consts[m.group(1)] = int(m.group(2), 0)
-    _EMI_CONST_CACHE[root] = consts
-    return consts
-
-
-def _extract_module_id(
-    root: Path, src_dir: str, rows: list[tuple[int, str, str]]
-) -> int | None:
-    """Extract the leading u32 module id from the first subsegment's C prologue."""
-    if not rows:
-        return None
-    _, kind0, name0 = rows[0]
-    if kind0 == "bin":
-        return None
-    cpath = root / f"{source_stem(src_dir, name0)}.c"
-    if not cpath.is_file():
-        return None
-    text = re.sub(r"/\*.*?\*/", "", cpath.read_text(errors="replace"), flags=re.S)
-    text = re.sub(r"//[^\n]*", "", text)
-    consts = _emi_constants(root)
-    for m in _FIRST_DATA_DEF.finditer(text):
-        typ, _, init = m.group(1), m.group(2), m.group(3)
-        if typ in _NON_DATA_KEYWORDS:
-            continue
-        am = _AREA_MODULE_ID.match(init)
-        if am:
-            return 52 + int(am.group(1), 0)
-        if typ in ("u8", "s8", "char"):
-            bm = _LEADING_4_BYTES.match(init)
-            if bm:
-                b = [int(bm.group(i), 0) & 0xFF for i in range(1, 5)]
-                return b[0] | (b[1] << 8) | (b[2] << 16) | (b[3] << 24)
-        vm = _LEADING_INT_OR_CONST.match(init)
-        if vm:
-            tok = vm.group(1)
-            if tok in consts:
-                return consts[tok]
-            if tok[0].isdigit():
-                return int(tok, 0)
-    return None
-
-
 def _describe_image(
     root: Path, target: str, manifest, tables: dict
 ) -> dict[str, object]:
@@ -1364,7 +1277,7 @@ def _describe_image(
         "id": target,
         "imports": imports,
         "load": rows[0][0],
-        "module_id": _extract_module_id(root, src_dir, rows),
+        "module_id": extract_module_id(root, src_dir, rows),
         "ptr_aliases": _image_ptr_aliases(root, units, data, imports),
         "subsegments": _subsegments(document),
         "units": units,

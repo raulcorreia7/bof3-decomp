@@ -234,3 +234,76 @@ def test_slus_data_skips_psyq_sdk_symbols() -> None:
     ):
         assert sym not in text
     assert "g_SysStartupReturn" in text
+
+
+def test_slots_isolate_resident_images_and_support_lifecycle(tmp_path) -> None:
+    import subprocess
+
+    from build.native import slots_header_text, slots_text
+
+    root = repo_layout().root
+    images = [
+        "emi/battle/battle/15",
+        "emi/etc/game/00",
+        "exe/slus_004_22",
+    ]
+    w = world(root, images)
+    (tmp_path / "native_slots.h").write_text(slots_header_text(), encoding="utf-8")
+    (tmp_path / "slots.c").write_text(slots_text(w, {}), encoding="utf-8")
+    driver = tmp_path / "driver.c"
+    driver.write_text(
+        "#include <assert.h>\n"
+        "#include <string.h>\n"
+        '#include "native_slots.h"\n'
+        "int main(void) {\n"
+        "    int slus = -1, game = -1, b15 = -1, i;\n"
+        "    assert(native_image_count == 3);\n"
+        "    assert(native_slot_count == 3);\n"
+        "    for (i = 0; i < native_image_count; i++) {\n"
+        '        if (strcmp(native_images[i].id, "exe/slus_004_22") == 0) slus = i;\n'
+        '        if (strcmp(native_images[i].id, "emi/etc/game/00") == 0) game = i;\n'
+        '        if (strcmp(native_images[i].id, "emi/battle/battle/15") == 0) b15 = i;\n'
+        "    }\n"
+        "    assert(slus >= 0 && game >= 0 && b15 >= 0);\n"
+        "    /* Resident SLUS and overlay battle/15 share lo=0x80096800 but MUST hold separate slots. */\n"
+        "    assert(native_images[slus].slot != native_images[b15].slot);\n"
+        "    assert(native_images[slus].is_resident == 1);\n"
+        "    assert(native_images[game].is_resident == 1);\n"
+        "    assert(native_images[b15].is_resident == 0);\n"
+        "    assert(native_images[b15].module_id != NATIVE_MODULE_ID_NONE);\n"
+        "    assert(native_images[b15].disc_id[0] != '\\0');\n"
+        "    assert(native_slot_current[native_images[slus].slot] == slus);\n"
+        "    assert(native_slot_current[native_images[b15].slot] == -1);\n"
+        "    native_slot_load(b15);\n"
+        "    assert(native_slot_current[native_images[slus].slot] == slus);\n"
+        "    assert(native_slot_current[native_images[b15].slot] == b15);\n"
+        "    /* Unloading [0x80096800, 0x800B8000) evicts battle/15 but NEVER evicts resident SLUS. */\n"
+        "    native_slot_unload_range(0x80096800u, 0x800B8000u);\n"
+        "    assert(native_slot_current[native_images[slus].slot] == slus);\n"
+        "    assert(native_slot_current[native_images[b15].slot] == -1);\n"
+        "    native_slot_load(b15);\n"
+        "    native_slot_reset();\n"
+        "    assert(native_slot_current[native_images[slus].slot] == slus);\n"
+        "    assert(native_slot_current[native_images[game].slot] == game);\n"
+        "    assert(native_slot_current[native_images[b15].slot] == -1);\n"
+        "    return 0;\n"
+        "}\n",
+        encoding="utf-8",
+    )
+    exe = tmp_path / "test_slots"
+    subprocess.run(
+        [
+            "cc",
+            "-std=gnu90",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            f"-I{tmp_path}",
+            str(tmp_path / "slots.c"),
+            str(driver),
+            "-o",
+            str(exe),
+        ],
+        check=True,
+    )
+    subprocess.run([str(exe)], check=True)
