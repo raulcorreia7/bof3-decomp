@@ -33,6 +33,7 @@ import subprocess
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
+from typing import NamedTuple
 
 _TOOLS = str(Path(__file__).resolve().parents[1])
 if _TOOLS not in sys.path:
@@ -48,13 +49,15 @@ from build.emit_units import rows as unit_rows
 SEPARATOR = "__"
 ADDRESS_FUNC = re.compile(r"^(?:[A-Z][A-Z0-9]*_)*func_[0-9A-Fa-f]{8}$")
 ADDRESS_DATA = re.compile(r"^(?:[A-Z][A-Z0-9]*_)*(?:D|jtbl)_[0-9A-Fa-f]{8}$")
+FUNC_ROW = re.compile(r"^FUNC\(0x([0-9A-F]+), 0x[0-9A-F]+, (\w+)\)$", re.MULTILINE)
 FAILED = re.compile(r"^FAILED: (?:\[code=\d+\] )?(\S+)")
 ERROR = re.compile(r"^(\S+?):\d+(?::\d+)?: (?:fatal )?(?:error|Error): (.*)$")
 #: Names the host compiler's runtime defines (``__stack_chk_fail``, the PIC offset table).
 RESERVED = re.compile(r"^(?:__|_GLOBAL_OFFSET_TABLE_$)")
-#: The ISO C library functions the game calls; the host C library defines them.
+#: The ISO C library functions PsyQ also links; the host C library defines them.
 HOSTED = frozenset(
-    "memcpy memmove memset rand sprintf strcat strcpy strlen strncmp strncpy".split()
+    "memchr memcpy memmove memset printf puts rand setjmp sprintf strcat strcmp strcpy strlen"
+    " strncmp strncpy".split()
 )
 DEFINED_TYPES = frozenset("ABCDGRSTVW")
 #: Layout rows whose bytes come from C (or are code): their rows need no generated definition.
@@ -87,41 +90,99 @@ def native_images(root: Path, images: list[str]) -> list[str]:
     ]
 
 
-def owners(root: Path, tables: dict[str, list[Entry]], image: str) -> dict[str, str]:
+class World(NamedTuple):
+    """What the generator reads once: the rows, the native images and where each image lies."""
+
+    tables: dict[str, list[Entry]]
+    images: list[str]
+    ranges: dict[str, tuple[int, int]]
+    holders: dict[str, list[tuple[str, int]]]
+    functions: dict[str, list[tuple[int, str]]]
+
+
+def world(root: Path, images: list[str], images_dir: Path | None = None) -> World:
+    """Read the rows, each image's address range and (from ``emit_images`` headers) its functions."""
+    from bof3.resolve.layout import read_splat
+    from bof3.resolve.registry import load_target_manifests
+
+    tables = load(root)
+    manifests = load_target_manifests(root)
+    ranges = {}
+    for image in images:
+        rows = layout_rows(read_splat(root / manifests[image].splat)[1])
+        ranges[image] = (rows[0][0], rows[-1][0])
+    holders: dict[str, list[tuple[str, int]]] = defaultdict(list)
+    for image in images:
+        for e in tables.get(image, ()):
+            if not e.alias:
+                holders[e.name].append((image, e.addr))
+    functions: dict[str, list[tuple[int, str]]] = {}
+    for image in images:
+        path = images_dir / f"{flat(image)}.image.h" if images_dir else None
+        text = path.read_text(encoding="utf-8") if path and path.is_file() else ""
+        functions[image] = [(int(a, 16), n) for a, n in FUNC_ROW.findall(text)]
+    return World(tables, images, ranges, holders, functions)
+
+
+def owners(root: Path, w: World, image: str) -> dict[str, str]:
     """Return the owning image of each name an image sees, as the PS1 link resolves it.
 
-    The image's own table comes first, then the resident tables, then its Splat owners; a row whose
-    address a later owner gives the same name is that owner's object.
+    The image's own table comes first, then the resident tables, then its Splat owners. Among the
+    owners that give the name the first owner's address, the one whose range holds the address owns
+    it, else the last. A row of the image's own table outside its own range is the object of the
+    native image that holds the same name at the same address inside its range.
     """
     found: dict[str, list[tuple[str, int]]] = defaultdict(list)
     for owner in link_owners(root, image):
-        for e in tables.get(owner, ()):
+        for e in w.tables.get(owner, ()):
             if not e.alias:
                 found[e.name].append((owner, e.addr))
-    return {
-        name: [o for o, addr in places if addr == places[0][1]][-1]
-        for name, places in found.items()
-    }
+    out = {}
+    lo, hi = w.ranges.get(image, (0, 0))
+    for name, places in found.items():
+        addr = places[0][1]
+        same = [o for o, at in places if at == addr]
+        inside = [
+            o for o in same if o in w.ranges and w.ranges[o][0] <= addr < w.ranges[o][1]
+        ]
+        owner = inside[0] if inside else same[-1]
+        if owner == image and not lo <= addr < hi:
+            owner = next(
+                (
+                    other
+                    for other, at in w.holders.get(name, ())
+                    if other != image
+                    and at == addr
+                    and w.ranges[other][0] <= addr < w.ranges[other][1]
+                ),
+                owner,
+            )
+        out[name] = owner
+    return out
 
 
-def namespaces(
-    root: Path, tables: dict[str, list[Entry]], images: list[str]
-) -> dict[str, dict[str, str]]:
+def namespaces(root: Path, w: World) -> dict[str, dict[str, str]]:
     """Return, per image, each name it sees that the native build spells with its owner's suffix."""
     resident = {r["target"] for r in read_link(root).get("resident", ())}
     held = Counter(
         name
-        for image in images
-        for name in {e.name for e in tables.get(image, ()) if not e.alias}
+        for image in w.images
+        for name in {e.name for e in w.tables.get(image, ()) if not e.alias}
     )
-    return {
-        image: {
-            name: f"{name}{SEPARATOR}{slug(owner)}"
-            for name, owner in owners(root, tables, image).items()
+
+    def spell(name: str, owner: str) -> str:
+        return (
+            f"{name}{SEPARATOR}{slug(owner)}"
             if owner not in resident and held[name] > 1
-        }
-        for image in images
-    }
+            else name
+        )
+
+    out = {}
+    for image in w.images:
+        mine = owners(root, w, image)
+        spelled = {n: spell(n, o) for n, o in mine.items() if spell(n, o) != n}
+        out[image] = spelled
+    return out
 
 
 def c_spans(root: Path, image: str) -> list[tuple[int, int]]:
@@ -154,14 +215,16 @@ def definition(e: Entry) -> str | None:
 
 
 def data_text(
-    root: Path, tables: dict[str, list[Entry]], image: str, sources: list[str]
+    root: Path, w: World, image: str, sources: list[str], spelled: dict[str, str]
 ) -> tuple[str, list[str]]:
     """Return an image's generated data unit and the rows it cannot define."""
     spans = c_spans(root, image)
-    mine = owners(root, tables, image)
+    mine = owners(root, w, image)
     lines, left = [], []
-    for e in sorted(tables.get(image, ()), key=lambda e: e.addr):
+    for e in sorted(w.tables.get(image, ()), key=lambda e: e.addr):
         if e.alias or e.type == "func" or mine.get(e.name) != image:
+            continue
+        if spelled.get(e.name, e.name).split(SEPARATOR)[0] != e.name:
             continue
         if any(start <= e.addr < end for start, end in spans):
             continue
@@ -181,12 +244,12 @@ def data_text(
     return "\n".join([*head, "", *lines]) + "\n", left
 
 
-def emit(root: Path, out: Path) -> int:
+def emit(root: Path, out: Path, images_dir: Path | None) -> int:
     """Write each image's prefix header, one wrapper per unit and ``sources.tsv``."""
-    tables = load(root)
     units = unit_rows(root)
     images = native_images(root, sorted({image for image, _, _ in units}))
-    spelled = namespaces(root, tables, images)
+    w = world(root, images, images_dir)
+    spelled = namespaces(root, w)
     listing = []
     for image, source, _ in units:
         if image not in spelled:
@@ -205,7 +268,7 @@ def emit(root: Path, out: Path) -> int:
     for image, source, _ in units:
         by_image[image].append(source)
     for image in images:
-        text, _ = data_text(root, tables, image, by_image[image])
+        text, _ = data_text(root, w, image, by_image[image], spelled[image])
         unit = out / flat(image) / "data.c"
         write_if_changed(unit, text)
         listing.append(
@@ -217,8 +280,40 @@ def emit(root: Path, out: Path) -> int:
             f"/* Generated by tools/build/native.py: the native names of {image}. */\n"
             + "".join(lines),
         )
+    write_if_changed(out / "stub_platform.c", stub_text(root, images))
     write_if_changed(out / "sources.tsv", "".join(listing))
     return 0
+
+
+def stub_text(root: Path, images: list[str]) -> str:
+    """Return the stub platform: an empty function per PsyQ symbol the native images link, and ``main``."""
+    names = set()
+    for line in (
+        (root / "config" / "sdk_units.jsonl").read_text(encoding="utf-8").splitlines()
+    ):
+        row = json.loads(line) if line.strip() else {}
+        name = str(row.get("symbol") or "")
+        if (
+            row.get("id", "").split("@")[0] in images
+            and name.isidentifier()
+            and name not in HOSTED
+        ):
+            names.add(name)
+    return "\n".join(
+        [
+            "/* Generated by tools/build/native.py from config/sdk_units.jsonl: the stub platform. Each",
+            " * PsyQ function the images link is an empty definition with no parameters, so this file",
+            " * includes no SDK header and never runs: `main` returns at once. A port links `native_game`",
+            " * with its own platform instead; the host C library supplies the ISO C functions. */",
+            "",
+            *(f"void {n}(void);\nvoid {n}(void) {{}}" for n in sorted(names)),
+            "",
+            "int main(void) {",
+            "    return 0;",
+            "}",
+            "",
+        ]
+    )
 
 
 def symbol_kinds(tables: dict[str, list[Entry]]) -> dict[str, str]:
@@ -295,15 +390,10 @@ def scoreboard(
     stub: set[str],
 ) -> dict[str, object]:
     """Return the report: what blocks the link, counted and grouped by image."""
-    tables = load(root)
     images = sorted({image for _, _, image in sources})
-    resolve = {}
-    for image in images:
-        seen: dict[str, str] = {}
-        for owner in link_owners(root, image):
-            for e in tables.get(owner, ()):
-                seen.setdefault(e.name, owner)
-        resolve[image] = seen
+    w = world(root, images)
+    tables = w.tables
+    resolve = {image: owners(root, w, image) for image in images}
     from build.port_manifest import _sdk_names
 
     sdk = set(_sdk_names(root))
@@ -408,6 +498,9 @@ def main() -> int:
     verbs = parser.add_subparsers(dest="verb", required=True)
     sub = verbs.add_parser("emit")
     sub.add_argument("--output-dir", type=Path, required=True)
+    sub.add_argument(
+        "--images-dir", type=Path, help="the emit_images headers (FUNC rows)"
+    )
     sub = verbs.add_parser("report")
     sub.add_argument("--build-dir", type=Path, required=True)
     sub.add_argument("--nm", default="nm")
@@ -416,7 +509,7 @@ def main() -> int:
     args = parser.parse_args()
     root = repo_layout().root
     if args.verb == "emit":
-        return emit(root, args.output_dir.resolve())
+        return emit(root, args.output_dir.resolve(), args.images_dir)
     build = args.build_dir.resolve()
     return report(
         root, build, args.nm, args.cmake, args.output or build / "native-report.json"

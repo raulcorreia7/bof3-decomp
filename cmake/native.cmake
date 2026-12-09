@@ -4,7 +4,7 @@
 #
 #   native_game    every C unit of the native images, each image in its own namespace; a port
 #                  links this with its own platform
-#   native         native_game linked with the stub platform (tools/native/stub_platform.c)
+#   native         native_game linked with the generated stub platform (native/stub_platform.c)
 #   native-report  builds what compiles, writes native-report.json (what blocks the link) and
 #                  prints the counts; `make native` runs it
 include(CheckLanguage)
@@ -12,7 +12,7 @@ check_language(C)
 if(CMAKE_C_COMPILER AND EXISTS "${ROOT}/.venv/bin/python")
   enable_language(C)
   execute_process(
-    COMMAND "${ROOT}/.venv/bin/python" "${TOOLS}/build/native.py" emit --output-dir "${BLD}/native"
+    COMMAND "${ROOT}/.venv/bin/python" "${TOOLS}/build/native.py" emit --output-dir "${BLD}/native" --images-dir "${BLD}/images"
     WORKING_DIRECTORY "${ROOT}"
     RESULT_VARIABLE _native_rc
   )
@@ -41,7 +41,7 @@ if(CMAKE_C_COMPILER AND EXISTS "${ROOT}/.venv/bin/python")
   target_compile_definitions(native_game PUBLIC TARGET_PSX=0 LANGUAGE_C _LANGUAGE_C)
   target_compile_options(native_game PRIVATE ${_native_errors})
   set_target_properties(native_game PROPERTIES C_STANDARD 90 C_EXTENSIONS ON)
-  add_library(native_stub OBJECT EXCLUDE_FROM_ALL "${TOOLS}/native/stub_platform.c")
+  add_library(native_stub OBJECT EXCLUDE_FROM_ALL "${BLD}/native/stub_platform.c")
   target_compile_options(native_stub PRIVATE ${_native_errors})
   set_target_properties(native_stub PROPERTIES C_STANDARD 90 C_EXTENSIONS ON)
   add_executable(native EXCLUDE_FROM_ALL)

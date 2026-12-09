@@ -1,8 +1,14 @@
 from __future__ import annotations
 
 from bof3.core.io import repo_layout
-from bof3.link.symbols import load
-from build.native import failed_units, kind_of, namespaces, native_images, owner_of
+from build.native import (
+    failed_units,
+    kind_of,
+    namespaces,
+    native_images,
+    owner_of,
+    world,
+)
 
 
 def test_the_native_program_leaves_out_the_isolated_logo_player() -> None:
@@ -13,9 +19,7 @@ def test_the_native_program_leaves_out_the_isolated_logo_player() -> None:
     assert images == ["exe/slus_004_22", "emi/battle/battle/03"]
 
 
-def test_a_name_resolves_to_its_owner_namespace_and_resident_names_keep_theirs() -> (
-    None
-):
+def test_a_name_resolves_to_the_image_whose_range_holds_it() -> None:
     root = repo_layout().root
     images = [
         "exe/slus_004_22",
@@ -23,16 +27,16 @@ def test_a_name_resolves_to_its_owner_namespace_and_resident_names_keep_theirs()
         "emi/battle/battle/03",
         "emi/battle/battle/15",
     ]
-    spelled = namespaces(root, load(root), images)
+    spelled = namespaces(root, world(root, images))
     assert spelled["exe/slus_004_22"] == {} == spelled["emi/etc/game/00"]
-    # battle/15 links against battle/03, which owns Battle_AddStatus at the same address.
+    # battle/03 and battle/15 both list Battle_AddStatus at 0x800A31E0, inside battle/15's range.
+    assert (
+        spelled["emi/battle/battle/03"]["Battle_AddStatus"]
+        == "Battle_AddStatus__emi_battle_battle_15"
+    )
     assert (
         spelled["emi/battle/battle/15"]["Battle_AddStatus"]
-        == "Battle_AddStatus__emi_battle_battle_03"
-    )
-    assert all(
-        s.endswith("__emi_battle_battle_03")
-        for s in spelled["emi/battle/battle/03"].values()
+        == "Battle_AddStatus__emi_battle_battle_15"
     )
 
 
@@ -99,11 +103,13 @@ def test_every_native_image_gets_a_data_unit_that_includes_its_prefix() -> None:
     from build.native import data_text
 
     root = repo_layout().root
+    w = world(root, ["exe/slus_004_22", "emi/etc/game/00", "emi/battle/batl_end/00"])
     text, _ = data_text(
         root,
-        load(root),
+        w,
         "emi/battle/batl_end/00",
         ["src/overlays/battle/batl_end/00/battle_victory.c"],
+        {},
     )
     lines = text.splitlines()
     assert lines[1] == '#include "prefix.h"'
