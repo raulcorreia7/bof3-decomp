@@ -64,6 +64,7 @@ g_BossGaltelModeHandlers = { addr = 0x800C2708, type = "Callback", size = 0x30, 
 g_BossGaltelScriptHandlers = { addr = 0x800C2738, type = "Callback", size = 0xC, source = "table of Boss_EnemyScriptModeEnemy3: the routine its mode byte selects" }
 g_BossDoksenModeHandlers = { addr = 0x800C2744, type = "Callback", size = 0x30, source = "table of Boss_UpdateModeEnemy4: the routine its mode byte selects" }
 g_BossDoksenScriptHandlers = { addr = 0x800C2774, type = "Callback", size = 0xC, source = "table of Boss_EnemyScriptModeEnemy4: the routine its mode byte selects" }
+Battle_DrawTile = { addr = 0x801D9DBC, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_EndVictory = { addr = 0x801DDED8, type = "func", alias = true, source = "Ends the battle in victory: sets the battle phase to the result mode at step 1, which plays the victory sequence, poses the party and opens the result panel. Boss battles call it from their ending hook when the result is a victory." }
 Battle_EndDefeat = { addr = 0x801DDF00, type = "func", alias = true, source = "Ends the battle in defeat: sets the battle phase to the result mode at step 2, which plays the defeat sequence and shows the defeat message. Boss battles call it from their ending hook when the result is not a victory." }
 Battle_EnemyRequestStance = { addr = 0x801E35D8, type = "func", source = "script 0, or 8 when defending, then mode + 1" }

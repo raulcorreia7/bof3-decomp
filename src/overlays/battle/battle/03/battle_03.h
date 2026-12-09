@@ -454,21 +454,21 @@ extern u8  D_801EC303;
 void        Battle_RunEnemyEvents(void);
 /* func_8009D198 */
 void        Battle_ApplyQueuedHit(void);
-u16         func_800A2AE0(u8 battler_index);
+u16         Battle_SumElementDamage(u8 battler_index);
 /* func_800A31E0 */
 void        Battle_AddStatus(u32 battler_index, u32 status_mask);
 /* func_800A36F0 */
 void        Battle_CureStatus(u32 battler_index, u32 status_mask);
-u8          func_800A3DF8(u32 battler_index, u32 selection_type);
+u8          Battle_RollStatusHit(u32 battler_index, u32 selection_type);
 /* func_800A8F58 */
 s32         Battle_RollDeathTouch(void);
 /* func_800AA368 */
 s32         Battle_PickLearner(void);
-void        func_800AB910(void);
-s32         func_800ABBA4(void);
+void        Battle_StartHitEffect(void);
+s32         Battle_InitEncounter(void);
 /* func_800AC964 */
 void        Battle_PlaceEnemyPanels(void);
-void        func_800AD074(u8 bit_index);
+void        Battle_SetEnemyDefeated(u8 bit_index);
 s32         Battle_StartActionEffect(u8 battler_index, PartyMember* work_ptr);
 /* func_800AE1F8 */
 /* defined by the battle/battle/15 chain */

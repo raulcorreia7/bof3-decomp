@@ -180,7 +180,7 @@ MATCH static void Battle_FailEscape(void) {
     u8 flags;
 
     if (g_AreaCameraMoving == 0) {
-        func_801DAAE4();
+        Battle_BuildTurnOrder();
         i = 0;
         while (i < g_Battle.party_count) {
             if (!Battle_SlotIsBlocked(i)) {
@@ -192,7 +192,7 @@ MATCH static void Battle_FailEscape(void) {
             }
             i++;
         }
-        func_801D9484();
+        Battle_OpenPanel();
         func_801DE560(2, 0, 0, 45, UI_MessageGetText(0xF));
         g_BattleMode    = BATTLE_MODE_TURNS;
         g_BattleStep    = 0;
@@ -222,7 +222,7 @@ MATCH static void Battle_SucceedEscape(void) {
             count++;
         } while ((count & BYTE_MASK) < 8U);
         Battle_ClearEnemyBattlers();
-        func_801D9484();
+        Battle_OpenPanel();
         func_801DE560(2u, 0u, 0u, 45u, UI_MessageGetText(0x10));
         cell = &g_Battle.ui_mode;
         cell[0] += 1;

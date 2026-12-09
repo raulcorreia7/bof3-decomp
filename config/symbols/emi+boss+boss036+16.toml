@@ -40,6 +40,7 @@ g_BossCastOverlayModeHandlers = { addr = 0x800C20BC, type = "Callback", size = 0
 Battle_EndVictory = { addr = 0x801DDED8, type = "func", alias = true, source = "Ends the battle in victory: sets the battle phase to the result mode at step 1, which plays the victory sequence, poses the party and opens the result panel. Boss battles call it from their ending hook when the result is a victory." }
 Battle_EndDefeat = { addr = 0x801DDF00, type = "func", alias = true, source = "Ends the battle in defeat: sets the battle phase to the result mode at step 2, which plays the defeat sequence and shows the defeat message. Boss battles call it from their ending hook when the result is not a victory." }
 Battle_RequestEnemyScript = { addr = 0x801E2314, type = "func", alias = true, source = "Requests the script at index script_index of the current enemy (g_BattleCurrentEnemy) for the task actor, by its facing; bit 0x80 of the script byte sets the actor flag unk_2A." }
+Battle_IsEnemyBlocked = { addr = 0x801E30F8, type = "func", source = "returns 1 while the current enemy is paralyzed, sleeping or suppressed, else steps its animation loop" }
 Battle_EnemyRequestStance = { addr = 0x801E35D8, type = "func", source = "script 0, or 8 when defending, then mode + 1" }
 Battle_EnemyUpdateIdle = { addr = 0x801E3638, type = "func", source = "Enemy mode 3: target flash steps and the confused sway." }
 Battle_EnemyUpdateHit = { addr = 0x801E3B68, type = "func", source = "dispatches the mode 6 table by header.step" }

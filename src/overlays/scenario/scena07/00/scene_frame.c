@@ -1387,7 +1387,7 @@ MATCH void Scene_RunDolphinBattle(void) {
         case 25:
             if (g_ScriptVars[0] == 0x45) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 12));
-                func_801BFE34(0x240000, 0x1C8000, 0x1D);
+                Game_BattleStartEncounter(0x240000, 0x1C8000, 0x1D);
                 g_ScenarioState.sub_step = 0x1A;
             }
             break;

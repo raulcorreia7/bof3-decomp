@@ -46,6 +46,7 @@ g_BossNinaModeHandlers = { addr = 0x800C2698, type = "Callback", size = 0x30, so
 g_BossNinaFleeStepHandlers = { addr = 0x800C26C8, type = "Callback", size = 0xC, source = "table of Boss_UpdateStepEnemy2: the routine its step byte selects" }
 g_BossNinaScriptHandlers = { addr = 0x800C26D4, type = "Callback", size = 0xC, source = "table of Boss_EnemyScriptModeEnemy2: the routine its mode byte selects" }
 g_BossNinaEscapeTurns = { addr = 0x800C26E0, type = "u8", size = 0x1, source = "Countdown of turns until captive Nina strikes and escapes." }
+Battle_OpenPanel = { addr = 0x801D9484, type = "func", source = "writes g_UIPanelTasks through UI_PanelOpenTask from every battle end and ability path" }
 Battle_EndVictory = { addr = 0x801DDED8, type = "func", alias = true, source = "Ends the battle in victory: sets the battle phase to the result mode at step 1, which plays the victory sequence, poses the party and opens the result panel. Boss battles call it from their ending hook when the result is a victory." }
 Battle_EndToArea = { addr = 0x801DDF28, type = "func", alias = true, source = "Ends the battle without a result panel: sets the battle phase to the result mode at step 3, which reloads the party sprites and the area audio and hands the scene back to its script." }
 Battle_EnemyRequestStance = { addr = 0x801E35D8, type = "func", source = "script 0, or 8 when defending, then mode + 1" }

@@ -9,15 +9,22 @@ Battle_RunEscapeCommand = { addr = 0x8009B274, type = "func", alias = true, sour
 Battle_TriggerEnemyEvents = { addr = 0x8009BBE8, type = "func", source = "Walks the four event packets of the current enemy and triggers each one whose condition holds, once per battle unless it is a repeating trigger." }
 Battle_RunEnemyEvents = { addr = 0x8009BFC4, type = "func", alias = true, source = "Defined in battle/battle/15; Runs the enemy event packets of the eight enemy slots, firing or clearing each by its condition." }
 Battle_ApplyQueuedHit = { addr = 0x8009D198, type = "func", source = "battle routine; role read from the body and its callers" }
+Battle_SumElementDamage = { addr = 0x800A2AE0, type = "func", source = "Adds up the damage percents of the battler's fire, frost, electric, earth and wind resistances for the elements of the mask." }
 Battle_AddStatus = { addr = 0x800A31E0, type = "func", source = "Adds the status bits of the mask to one battler (players below 3, enemies from 3): each bit goes into g_Battle.pending_status unless the battler already has it or a blocking status, then the merged word is stored back and published." }
 Battle_CureStatus = { addr = 0x800A36F0, type = "func", source = "Cures the status bits of the mask on one battler: clears them from its status word, restores a confused battler's position and publishes the new status through the work cell." }
+Battle_RollStatusHit = { addr = 0x800A3DF8, type = "func", source = "the same hit roll with the status element" }
 Battle_ResetPartyStats = { addr = 0x800A4458, type = "func", source = "Defined in a sibling battle image; called from here." }
+Battle_UpdateGeneStep = { addr = 0x800A4688, type = "func", source = "dispatches D_800B4CAC by g_Battle.ui_step; slot 7 of the run-command table" }
 Battle_UpdateJumpAttack = { addr = 0x800A8540, type = "func", alias = true, source = "Defined in battle/battle/15; type 15 battler effect; runs g_BattleJumpAttackModeHandlers" }
 Battle_UpdateAfterimage = { addr = 0x800A8D80, type = "func", alias = true, source = "Defined in battle/battle/15; type 18 battler effect; runs the afterimage step table" }
 Battle_RollDeathTouch = { addr = 0x800A8F58, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_CheckInfluenceTarget = { addr = 0x800A9304, type = "func", source = "Defined in battle/battle/15; called from here." }
+Battle_PickRandomLivingSlot = { addr = 0x800A94A8, type = "func", source = "picks a random unblocked party slot" }
 Battle_PickRandomEnemySlot = { addr = 0x800A955C, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_MarkDamaged = { addr = 0x800A9820, type = "func", source = "Marks the selected battlers as damaged." }
+Battle_AnyDamagePending = { addr = 0x800A99AC, type = "func", source = "true when a battler still has pending damage flags" }
+Battle_CanUseAbilityOnTarget = { addr = 0x800A9A84, type = "func", source = "checks the ability targeting against the selected slot" }
+Battle_CanUseItemOnTarget = { addr = 0x800A9B44, type = "func", source = "checks the item flags against the selected slot" }
 Battle_RescaleStats = { addr = 0x800A9BD8, type = "func", source = "Rescales one battler's stats." }
 Battle_PickLearner = { addr = 0x800AA368, type = "func", source = "Defined in battle/battle/15; called from here." }
 Battle_LearnSkill = { addr = 0x800AA8FC, type = "func", source = "Defined in battle/battle/15; called from here." }
@@ -26,12 +33,18 @@ Battle_QueueAction = { addr = 0x800AAC88, type = "func", source = "Queues one ba
 Battle_QueueActionEffect = { addr = 0x800AAEBC, type = "func", source = "Defined in a sibling battle image; called from here." }
 Battle_CommitCommand = { addr = 0x800AB0B8, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_PlayActionSound = { addr = 0x800AB834, type = "func", source = "Defined in a sibling battle image; called from here." }
+Battle_StartHitEffect = { addr = 0x800AB910, type = "func", source = "queues the hit effect for the active battler's weapon sound and copies the target offsets" }
+Battle_InitEncounter = { addr = 0x800ABBA4, type = "func", source = "loads the scripted encounter or the enemies" }
 Battle_PlaceEnemyPanels = { addr = 0x800AC964, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_ClearEnemyBattlers = { addr = 0x800ACF80, type = "func", source = "Defined in a sibling battle image; called from here." }
+Battle_SetEnemyDefeated = { addr = 0x800AD074, type = "func", source = "Sets the bit of an enemy type in the bit set D_80144F60; Battle_DefeatEnemy calls it and Battle_IsEnemyDefeated reads it." }
+Battle_RunGeneIcon = { addr = 0x800AD26C, type = "func", source = "runs the gene icon step handlers (start, run, end) through Battle_DispatchEffect" }
+Battle_RunCommandGridIcon = { addr = 0x800ADCC4, type = "func", source = "runs g_BattleCommandGridIconStepHandlers through Battle_DispatchEffect" }
 Battle_RunActionEffect = { addr = 0x800ADFBC, type = "func", alias = true, source = "Defined in battle/battle/15; mode 2 of g_BattleEffectModeHandlers; runs the action's handler once AP is paid" }
 Battle_StartActionEffect = { addr = 0x800AE108, type = "func", alias = true, source = "Defined in battle/battle/15; allocates the mode 2 action effect for the chosen action and its linked mode 1 effect" }
 Battle_LoadSelectionEffect = { addr = 0x800AE1F8, type = "func", alias = true, source = "Loads the effect module of a battle selection: the row of g_BattleSelections that the action selects gives the EMI slot, which the loader streams in." }
 Battle_AllocActionEffect = { addr = 0x800AE260, type = "func", alias = true, source = "sets the action id, allocates a battle action effect from the action table and stores its target" }
+Battle_UpdateEffectMode = { addr = 0x800AE34C, type = "func", source = "runs the effect routine of the actor mode" }
 g_BattleDragonArchives = { addr = 0x800B499C, size = 0xD0, alias = true, source = "Defined in battle/battle/15; per dragon form archive id rows." }
 g_BattleAIActionSlots = { addr = 0x800B51F8, type = "u8", size = 0x24, alias = true, source = "per enemy choice_ai, four 2-bit action types packed in a byte; the enemy AI picks one with a random 2-bit shift." }
 g_BattleVoiceLists = { addr = 0x800B6178, type = "BattleVoiceLine*", size = 0x364, alias = true, source = "the voice line list of each table index, null where none; Battle_PlayVoiceLine picks the list by table index." }

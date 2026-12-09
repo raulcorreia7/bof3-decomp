@@ -32,7 +32,7 @@ MATCH void Boss_SpawnDropEffect(void) {
     if (!timer) {
         Battle_PlayEnemySE(*g_BattleCurrentEnemy->sound_ids);
     }
-    if (func_801E30F8() != 0) {
+    if (Battle_IsEnemyBlocked() != 0) {
         index                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_BOSS, 2) & BYTE_MASK;
         g_BattleEffects[index].header.mode  = 0;
         g_BattleEffects[index].target.party = SELF(PartyMember);

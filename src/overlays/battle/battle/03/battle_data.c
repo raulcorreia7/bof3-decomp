@@ -34,7 +34,7 @@ Callback g_BattleCommandPanelSubStepHandlers[3] = {
 /* D_801EABE4 */
 Callback g_BattleRunCommandSubStepHandlers[8] = {
     Battle_UpdateAttackCommand, Battle_UpdateAbilityCommand, Battle_UpdateItemCommand, Battle_UpdateExamineCommand,
-    Battle_StartDefend,         Battle_ArmCommands,          Battle_RunEscapeCommand,  func_800A4688,
+    Battle_StartDefend,         Battle_ArmCommands,          Battle_RunEscapeCommand,  Battle_UpdateGeneStep,
 };
 
 /* 0x801EAC04 */

@@ -591,11 +591,11 @@ MATCH void Battle_PartyDamageStart(void) {
         action_type = g_BattleActionType_nv;
         if (action_type == BATTLE_ACTION_ATTACK) {
             Battle_PlayActionSound();
-            func_800AB910();
+            Battle_StartHitEffect();
         }
         if (g_BattleActionType_nv == BATTLE_ACTION_ABILITY && (D_801CA71C[g_Battle.action_id].mask & 0x800)) {
             Battle_PlayActionSound();
-            func_800AB910();
+            Battle_StartHitEffect();
         }
         flags = &g_Battle.flags;
         *flags &= ~0x80;

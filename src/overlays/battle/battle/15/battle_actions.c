@@ -142,7 +142,7 @@ after_retarget:
     }
     battle_flags = (u8*)&g_Battle.flags;
     if (*(u16*)battle_flags & BATTLE_STATE_COMMAND_ARMED) {
-        func_801DD978();
+        Battle_PickTopLevelEnemy();
         return;
     }
     target = turn->command.target;
@@ -184,7 +184,7 @@ after_retarget:
             return;
 
         reject_target:
-            func_801DD978();
+            Battle_PickTopLevelEnemy();
             return;
         case BATTLE_COMMAND_ITEM:
             if (Battle_SlotIsBlocked(target) == 0) {
@@ -195,7 +195,7 @@ after_retarget:
             }
             if (turn->command.target < BATTLE_PARTY_CHARACTERS_COUNT) {
                 if (Item_GetFlags(turn->command.id >> 8, turn->command.id & 0xFF) & ITEM_SHOW_NAME) {
-                    func_801DD978();
+                    Battle_PickTopLevelEnemy();
                     return;
                 }
                 if (turn->command.target < BATTLE_PARTY_CHARACTERS_COUNT) {

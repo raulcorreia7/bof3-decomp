@@ -1012,14 +1012,14 @@ u8   Battle_TargetNext(u32 start_slot);
 /* func_801DB6F4 */
 s32  Battle_WrapTargetIndex(s32 max_index, s32 min_index, s32 index);
 /* func_801DD978 */
-void func_801DD978(void);
+void Battle_PickTopLevelEnemy(void);
 u8   Battle_RestoreItem(u32 counter_index, u32 packed_value);
 /* The panel scale helper lives in battle/battle/03 (src/overlays/battle/battle/03/
  * Battle_ScaleStat.c). Its retail body multiplies $a0 by $a1 and reads no other
  * argument, and every call site in this target passes two words, so the
  * helper takes two parameters. */
 /* Multiplies a permanent stat by its dragon form percentage. */
-s16  func_801DE0F8(s32 base, s32 percent);
+s16  Battle_ScaleByPercent(s32 base, s32 percent);
 /* Multiplies its inputs and divides by 100. */
 s16  Battle_ScaleRate(s32 base, s32 percent);
 
@@ -1032,7 +1032,7 @@ void Battle_AddMessage(u32 index, u32 record_type, u8* text);
 /* func_801DE94C */
 /* func_801DEA64 */
 void Battle_ShowMessage(void* message_slot);
-s32  func_801DEE4C(void);
+s32  Battle_IsPartyMemberBlocked(void);
 /* Battle effect overlay entry points referenced by g_BattleSelections. */
 void func_801EEC10(void);
 void func_801EEC14(void);

@@ -77,7 +77,7 @@
 /* func_8019625C */
 void Actor_PaletteFadesApply(void);
 /* func_80199440 */
-void func_80199440(void);
+void Party_RunFrame(void);
 /* func_8019ABB0 */
 void Scene_StartToggleLock(s32 frames);
 /* func_8019F75C */
@@ -109,7 +109,6 @@ void Area_GetRoutePointOffset(s32* out, u8 selector);
 /* func_801AE214 */
 void UI_CursorDrawName(s32 line_x, s32 line_y, s32 line_length, s32 line_mode);
 /* func_801AF390 */
-s32  func_801AF390(s16 x, s16 y, u8* table, s32 flags);
 /* Char_CanUseAbility */
 u8   Char_CanUseAbility(s32 item_category, s32 character_index, s32 ability_type);
 /* func_801AFD10 */
@@ -125,9 +124,9 @@ bool func_801B6610(s16 map_x, s16 map_y);
 /* func_801BDAB8 */
 void Area_QueuePartyDraw(void);
 /* func_801BFE34 */
-void func_801BFE34(s32 work_type, s32 work_index, s32 work_mode);
+void Game_BattleStartEncounter(s32 work_type, s32 work_index, s32 work_mode);
 /* func_801C1E3C */
-void func_801C1E3C(s32 step_index);
+void Game_ScenarioDispatch(s32 step_index);
 void func_801C2538(void);
 void func_801C2710(void);
 /* Area_StepFadeOut */

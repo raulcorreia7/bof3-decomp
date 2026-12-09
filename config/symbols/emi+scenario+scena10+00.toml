@@ -1,5 +1,7 @@
 ["emi/scenario/scena10/00"]
 UI_WindowDrawPanelBox = { addr = 0x80159B9C, type = "func", source = "Draws a window panel box at x, y of w by h tiles: a dark translucent tile, the window texture in the current style over it, a grey outline and a darker line outside each edge. The resident image owns the body." }
+Game_BattleStartEncounter = { addr = 0x801BFE34, type = "func", source = "Starts the encounter: records the formation origin the camera scrolls from, saves each member's position into g_AreaEncounterPlacement.party, sets the scroll direction from the mode row and faces every member along the route. Twenty-one encounter triggers call it." }
+Game_ScenarioDispatch = { addr = 0x801C1E3C, type = "func", source = "calls the scenario handler selected by scenario id and index" }
 g_SceneOverlayHeader = { addr = 0x801F6C00, type = "u32", size = 0x4, source = "the overlay prologue every overlay starts with, as the menu and commu images" }
 g_FormatString = { addr = 0x801F6C04, type = "char", size = 0x4, source = "Start of the scena10 string data: the %s format used to print an item name; the %02d and %2d formats follow." }
 g_SceneCountFormat = { addr = 0x801F6C08, type = "char", size = 0x8, source = "Two-digit decimal format string for item counts in the parts window." }

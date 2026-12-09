@@ -6,6 +6,7 @@ g_FishingShopStep = { addr = 0x800F724D, type = "u8", size = 0x1, source = "Sub-
 g_FishingEquipment = { addr = 0x80145026, size = 0x3, source = "The equipped lure, the lures held and the equipped rod; its rows select the lure and rod table entries and Item_Count counts them." }
 g_FishingLureQty = { addr = 0x80145027, type = "FishingTarget*", size = 0x4, alias = true, source = "g_FishingEquipment.lure_count: the lures held." }
 g_FishingRod = { addr = 0x80145028, type = "FishingRod*", alias = true, source = "g_FishingEquipment.rod_id: the equipped rod's accessory id." }
+Party_RunFrame = { addr = 0x80199440, type = "func", source = "Runs each party member's per-frame step: the leader's step handler, then the followers', skipping any member its hold bit pins." }
 g_FishingModuleId = { addr = 0x801D0C00, type = "u32", size = 0x4, source = "Overlay module id for the fishing minigame (22)." }
 g_FishingTwoDigitFormat = { addr = 0x801D0C04, type = "char", size = 0x4, source = "Two-digit decimal format (%2d) for lure distance and guide counters." }
 g_FishingGuidePageFormat = { addr = 0x801D0C08, type = "char", size = 0x8, source = "Page counter format (%d/6) for the six-page fishing guide." }

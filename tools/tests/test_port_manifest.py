@@ -57,7 +57,7 @@ def test_checked_in_manifest_external_imports_trampolines_and_compat() -> None:
 
     for target_id, min_count in (
         ("exe/slus_004_22", 16),
-        ("emi/battle/battle/03", 150),
+        ("emi/battle/battle/03", 140),
         ("emi/battle/battle/15", 80),
     ):
         imports = by_id[target_id]["imports"]

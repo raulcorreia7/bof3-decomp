@@ -7051,7 +7051,7 @@ MATCH static s32 Fishing_TotalScore(void) {
 /* Runs the AREA030 per-frame update chain. */
 /* func_801E0BD0 */
 MATCH void Fishing_RunFrame(void) {
-    func_80199440();
+    Party_RunFrame();
     Fishing_UpdateFish();
     Camera_Update();
     Area_QueuePartyDraw();

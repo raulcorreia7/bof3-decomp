@@ -54,14 +54,14 @@ MATCH static void Boss_StartStance(void) {
     SELF(PartyMember)->param.timer = 1;
     g_Battle.work                  = 0;
     Battle_RequestEnemyScript(0);
-    func_801E30F8();
+    Battle_IsEnemyBlocked();
     SELF(PartyMember)->header.step++;
 }
 
 /* func_800C19FC */
 MATCH static void Boss_EnterIdleMode(void) {
     SELF(PartyMember)->param.timer = 0;
-    func_801E30F8();
+    Battle_IsEnemyBlocked();
     SELF(PartyMember)->header.mode++;
     SELF(PartyMember)->header.step = 0;
 }
@@ -182,7 +182,7 @@ MATCH static void Boss_StartCastAction(void) {
     } else {
         SELF(PartyMember)->header.mode++;
     }
-    func_801E3160();
+    Battle_IsEnemyBlockedOnce();
 }
 
 /* func_800C1FBC */
@@ -199,14 +199,14 @@ MATCH static void Boss_TickCastSound(void) {
     } else {
         SELF(PartyMember)->arg.count = count - 1;
     }
-    func_801E3160();
+    Battle_IsEnemyBlockedOnce();
 }
 
 /* func_800C204C */
 MATCH static void Boss_WaitCastAnim(void) {
     u8 result;
 
-    result = func_801E3160();
+    result = Battle_IsEnemyBlockedOnce();
     if (result != 0u) {
         SELF(EnemyBattler)->header.mode++;
         SELF(EnemyBattler)->header.step = 0u;
@@ -223,7 +223,7 @@ MATCH static void Boss_RunMagicAction(void) {
 
 /* func_800C2120 */
 MATCH static void Boss_StepMagicAnim(void) {
-    func_801E3160();
+    Battle_IsEnemyBlockedOnce();
     SELF(PartyMember)->header.step++;
 }
 
@@ -231,7 +231,7 @@ MATCH static void Boss_StepMagicAnim(void) {
 MATCH static void Boss_ConsumeMagicAP(void) {
     u16* state;
 
-    func_801E3160();
+    Battle_IsEnemyBlockedOnce();
     if (g_BattleCurrentEnemy->turn.command.type == BATTLE_COMMAND_ABILITY) {
         g_BattleCurrentEnemy->ap -= g_Battle.ap_cost;
     }
@@ -244,7 +244,7 @@ MATCH static void Boss_ConsumeMagicAP(void) {
 /* func_800C21E4 */
 MATCH static void Boss_WaitMagicEffect(void) {
     if ((D_801CA71C[g_Battle.action_id].mask & 0x800) == 0) {
-        func_801E3160();
+        Battle_IsEnemyBlockedOnce();
     }
 }
 
@@ -375,7 +375,7 @@ MATCH static void Boss_SyncLowerLayer(void) {
     if (g_BattleEffectBattler->param.timer != 0) {
         Script_Select(scripts.byte[g_Battle.work]);
     }
-    func_801E30F8();
+    Battle_IsEnemyBlocked();
     Area_AddActor();
     Boss_CopyEffectTransform();
 }
@@ -405,7 +405,7 @@ MATCH static void Boss_SyncUpperLayer(void) {
     if (g_BattleEffectBattler->param.timer != 0) {
         Script_Select(scripts.byte[g_Battle.work]);
     }
-    func_801E30F8();
+    Battle_IsEnemyBlocked();
     Area_AddActor();
     Boss_CopyEffectTransform();
 }
@@ -435,7 +435,7 @@ MATCH static void Boss_SyncCoreLayer(void) {
     if (g_BattleEffectBattler->param.timer != 0) {
         Script_Select(scripts.byte[g_Battle.work]);
     }
-    func_801E30F8();
+    Battle_IsEnemyBlocked();
     Area_AddActor();
     Boss_CopyEffectTransform();
 }
@@ -465,7 +465,7 @@ MATCH static void Boss_InitCastOverlay(void) {
 
 /* func_800C2C78 */
 MATCH static void Boss_StepCastOverlay(void) {
-    func_801E30F8();
+    Battle_IsEnemyBlocked();
     if (g_BattleEffectBattler->header.mode == 2) {
         Effect_Reset();
     } else {
@@ -499,7 +499,7 @@ MATCH static void Boss_InitStrikeOverlay(void) {
 
 /* func_800C2E04 */
 MATCH static void Boss_StepStrikeOverlay(void) {
-    if (func_801E3160() & BYTE_MASK) {
+    if (Battle_IsEnemyBlockedOnce() & BYTE_MASK) {
         g_BattleEffectBattler->header.mode += 1;
         g_BattleEffectBattler->header.step = 0;
         Effect_Reset();
@@ -537,7 +537,7 @@ MATCH static void Boss_StepReactOverlay(void) {
     if (g_BattleEffectBattler->header.mode == 2) {
         Effect_Reset();
     } else {
-        func_801E30F8();
+        Battle_IsEnemyBlocked();
         Area_AddActor();
         Boss_CopyEffectTransform();
     }
@@ -576,14 +576,14 @@ MATCH void Boss_WaitHolocaustOverlay(void) {
         Script_Select(scripts.byte[g_Battle.work]);
         SELF(PartyMember)->header.step++;
     }
-    func_801E30F8();
+    Battle_IsEnemyBlocked();
     Area_AddActor();
     Boss_CopyEffectTransform();
 }
 
 /* func_800C31F0 */
 MATCH void Boss_EndHolocaustOverlay(void) {
-    if (func_801E3160() & BYTE_MASK) {
+    if (Battle_IsEnemyBlockedOnce() & BYTE_MASK) {
         g_BattleEffectBattler->header.step += 1;
         Effect_Reset();
         return;

@@ -202,7 +202,7 @@ MATCH static void Boss_ZigPickEnemyScript(void) {
     } else {
         Script_Request(0xC);
     }
-    func_801E30F8();
+    Battle_IsEnemyBlocked();
     SELF(PartyMember)->header.mode++;
 }
 
@@ -215,7 +215,7 @@ MATCH static void Boss_RunZigStrikeStep(void) {
 MATCH static void Boss_ZigWaitAttackSE(void) {
     u8 count;
 
-    func_801E30F8();
+    Battle_IsEnemyBlocked();
     count                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = count;
     if (!(count & BYTE_MASK)) {
@@ -226,7 +226,7 @@ MATCH static void Boss_ZigWaitAttackSE(void) {
 
 /* func_800C1F90 */
 MATCH static void Boss_ZigApplyHit(void) {
-    if (func_801E30F8()) {
+    if (Battle_IsEnemyBlocked()) {
         Battle_MarkDamaged(g_Battle.target_selector);
         if (RANDOM_MASK(3) == 0) {
             g_Battle.flags |= BATTLE_STATE_CRITICAL;

@@ -38,7 +38,7 @@ void        Battle_CopyActorEntry(s32 entry_id, PartyMember* source_record, s32 
 void        Battle_ClearActorEntry(u8 entry_id);
 /* func_800ACF80 */
 extern void Battle_ClearEnemyBattlers(void);
-void        func_800AD26C(void);
+void        Battle_RunGeneIcon(void);
 /* func_800AEEC8 */
 void        Battle_QueueModeEffect(s32 effect_mode, u8 target_slot);
 /* func_800AEF98 */
@@ -63,10 +63,10 @@ u8          Battle_SlotIsBlocked(u32 slot);
 void        Battle_CenterCamera(void);
 u8          func_800AFF98(void);
 extern void func_801D8270(s32 x, s32 y);
-void        func_801D9484(void);
+void        Battle_OpenPanel(void);
 /* func_801D9DBC */
 void        Battle_DrawTile(s16 x, s16 y, u8 template_index, u16 packed_color, u8 semi_trans);
-void        func_801DAAE4(void);
+void        Battle_BuildTurnOrder(void);
 /* func_801DD350 */
 void        Effect_RotatePosition(PartyMember* work);
 /* func_801DD59C */
