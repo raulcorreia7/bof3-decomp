@@ -34,9 +34,9 @@ MATCH void Fairy_SetLabelRoomType5(u8 task_index, u8 record_type_index) {
     u32 key_term;
     u32 field_term;
 
-    if (D_801F2928[record_type_index & BYTE_MASK] != 0) {
+    if (g_FairyVariantCounts[record_type_index & BYTE_MASK] != 0) {
         SELF(Actor)->vars[3]                        = 1;
-        g_Actors[task_index & BYTE_MASK].message_id = (D_801F2928[record_type_index & BYTE_MASK] + 0xD1);
+        g_Actors[task_index & BYTE_MASK].message_id = (g_FairyVariantCounts[record_type_index & BYTE_MASK] + 0xD1);
     } else {
         SELF(Actor)->vars[3]                        = 5;
         g_Actors[task_index & BYTE_MASK].message_id = 0xC008;
@@ -49,14 +49,14 @@ MATCH void Fairy_SetLabelRoomType5(u8 task_index, u8 record_type_index) {
 
 /* func_801F0E1C */
 MATCH void Fairy_SetLabelRoomType6(u8 task_index, u8 record_type_index) {
-    if (D_801F2928[record_type_index] == 0) {
+    if (g_FairyVariantCounts[record_type_index] == 0) {
         SELF(Actor)->vars[3]                        = 5;
         SELF(Actor)->args[0]                        = 1;
         SELF(Actor)->args[1]                        = 1;
         g_Actors[task_index & BYTE_MASK].message_id = 0xCA;
     } else {
         SELF(Actor)->vars[3]                        = 1;
-        g_Actors[task_index & BYTE_MASK].message_id = (D_801F2928[record_type_index] | 0xC000);
+        g_Actors[task_index & BYTE_MASK].message_id = (g_FairyVariantCounts[record_type_index] | 0xC000);
     }
 }
 
@@ -82,7 +82,7 @@ MATCH void Fairy_SetLabelRoomType8(u8 source_index, u8 task_index, u8 record_typ
         bucket = 2;
     }
 
-    g_Actors[task_index].message_id = D_801F2930[bucket][D_801F2928[record_type_index]];
+    g_Actors[task_index].message_id = D_801F2930[bucket][g_FairyVariantCounts[record_type_index]];
 }
 
 /* func_801F0FBC */
@@ -100,9 +100,9 @@ MATCH void Fairy_SetLabelRoomType9(u8 source_index, u8 task_index, u8 record_typ
 
 /* func_801F1064 */
 MATCH void Fairy_SetLabelRoomType10(u8 task_index, u8 record_type_index) {
-    if (D_801F2928[record_type_index] != 0) {
+    if (g_FairyVariantCounts[record_type_index] != 0) {
         SELF(Actor)->vars[3]                        = 1;
-        g_Actors[task_index & BYTE_MASK].message_id = (D_801F2928[record_type_index] + 0xCF);
+        g_Actors[task_index & BYTE_MASK].message_id = (g_FairyVariantCounts[record_type_index] + 0xCF);
     } else {
         SELF(Actor)->vars[3]                        = 5;
         SELF(Actor)->args[0]                        = 6;
@@ -116,7 +116,7 @@ MATCH void Fairy_SetLabelRoomType11(u8 task_index, u8 record_type_index) {
     u32 variant;
 
     SELF(Actor)->vars[3] = 1;
-    variant              = ((u8*)D_801F2928)[record_type_index];
+    variant              = ((u8*)g_FairyVariantCounts)[record_type_index];
 
     if (variant == 0) {
         g_Actors[task_index].message_id = 0xC009;
@@ -134,7 +134,7 @@ MATCH void Fairy_SetLabelRoomType11(u8 task_index, u8 record_type_index) {
 /* func_801F1204 */
 MATCH void Fairy_SetLabelRoomType12(u8 task_index, u8 record_type_index) {
     SELF(Actor)->vars[3]            = 1;
-    g_Actors[task_index].message_id = (D_801F2928[record_type_index] + 0xC005);
+    g_Actors[task_index].message_id = (g_FairyVariantCounts[record_type_index] + 0xC005);
 }
 
 /* func_801F1254 */

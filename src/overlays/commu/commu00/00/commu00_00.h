@@ -125,8 +125,7 @@ ASSERT_OFFSET(FairyVillageRewards, gifts, 0x04);
 ASSERT_OFFSET(FairyVillageRewards, rolls, 0x54);
 ASSERT_SIZE(FairyVillageRewards, FAIRY_VILLAGE_REWARDS_SIZE);
 
-/* The overlay's shared prefix block (0x801F24FC..0x801F2567), read through the
- * symbol views beside each member. */
+/* The overlay's shared prefix block, read through the symbol views beside each member. */
 typedef struct FairyVillage {
     u16 resource_ids[FAIRY_VILLAGE_RESOURCE_ID_COUNT]; /* 0x000 D_801F24FC; source_index % 6 */
     u8  unk_00C[12];                                   /* 0x00C; no static reader */
@@ -209,7 +208,8 @@ extern FairyVariant D_801F26CC[5];
 extern Callback     g_FairyCommu05StepHandlers[FAIRY_COMMU05_STEP_COUNT];
 extern u8           D_801F2706[][9];
 extern u8           D_801F2708[];
-extern volatile u8  D_801F2928[FAIRY_VILLAGE_VARIANT_COUNTER_COUNT];
+/* D_801F2928 */
+extern volatile u8  g_FairyVariantCounts[FAIRY_VILLAGE_VARIANT_COUNTER_COUNT];
 /* Label table rows are the three age buckets; each row holds one entry per
  * record variant. */
 extern u16          D_801F2930[FAIRY_VILLAGE_LABEL_ROW_COUNT][FAIRY_VILLAGE_LABEL_FIELD_COUNT];
