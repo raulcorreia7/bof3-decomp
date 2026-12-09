@@ -6,7 +6,7 @@
 #include "overlays/scenario/scenario.h"
 #include <strings.h>
 
-extern s16      D_801492DA;
+FAKE_ALIAS_DECL(s16 D_801492DA);
 /* D_801FAEC0 */
 extern Callback g_SceneEntityTypeHandlers[];
 /* D_801FAF24 */

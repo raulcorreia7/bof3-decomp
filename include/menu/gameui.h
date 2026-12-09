@@ -342,7 +342,7 @@ FAKE_ALIAS_DECL(u8 g_GameEntryMode);
 /* D_80145024 */
 /* D_80145024 */
 FAKE_ALIAS_DECL(u8 g_EmiLoadedCharacterIndex);
-extern u8  D_80145025;
+FAKE_ALIAS_DECL(u8 D_80145025);
 extern u16 D_80145A7C;
 
 extern u16          D_80145ACE;
@@ -398,7 +398,7 @@ FAKE_ALIAS_DECL(u8 g_UIMessageStateTimer[]);
 FAKE_ALIAS_DECL(u16 g_UIMessageRequest);
 /* D_801490AA */
 FAKE_ALIAS_DECL(u16 g_UIMessageChoiceTimer);
-extern u8       D_801490CF[];
+FAKE_ALIAS_DECL(u8 D_801490CF[]);
 /* D_80181D98 */
 extern const u8 s_LoaderSceneBytes[24];
 extern u8       D_80181D99;

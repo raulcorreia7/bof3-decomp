@@ -5,7 +5,7 @@
 
 #include "overlays/scenario/scenario.h"
 
-extern u8 D_80144908[];
+FAKE_ALIAS_DECL(u8 D_80144908[]);
 /* D_801FE384 */
 
 /* D_801FE38C */

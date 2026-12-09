@@ -8,7 +8,7 @@
 
 /* The world overlay's reading of the shared field work row. */
 
-extern u16         D_80146876[];
+FAKE_ALIAS_DECL(u16 D_80146876[]);
 /* D_801F2C14 */
 extern char        g_AreaScoreFormat[3];
 /* D_801F4674 */

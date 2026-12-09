@@ -7,7 +7,7 @@
 #include "overlays/area/worlds/world02.h"
 
 /* The scenario flag byte the answer path tests. */
-extern u8 D_80144EF0[];
+FAKE_ALIAS_DECL(u8 D_80144EF0[]);
 
 /* The battle record rows whose first byte is the slot tag. */
 

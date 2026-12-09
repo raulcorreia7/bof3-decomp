@@ -38,7 +38,7 @@ extern u8       D_800C32B8;
 /* The word at g_Battle.scroll_dir: its bytes are the scroll direction, g_Battle.boss_flags, D_801462EE and g_Battle.selection_latch. Boss_ZigPickEnemyScript tests the boss flag bits 3 and 5 together through it. */
 FAKE_ALIAS_DECL(u16 D_801462E8);
 FAKE_ALIAS_DECL(u32 D_801462EC);
-extern volatile u8 D_80146322;
+FAKE_ALIAS_DECL(volatile u8 D_80146322);
 FAKE_ALIAS_DECL(u32 D_801463D0);
 
 extern u16 D_801EB6C4;

@@ -99,11 +99,11 @@ FAKE_ALIAS_DECL(u8 D_80148602);
 extern s16 D_80148628;
 extern s16 D_8014862A;
 FAKE_ALIAS_DECL(u8* D_80148644);
-extern u8          D_80148654;
-extern u8          D_80148656;
-extern s8          D_80148658;
-extern s8          D_80148659;
-extern s8          D_8014865A;
+FAKE_ALIAS_DECL(u8 D_80148654);
+extern u8 D_80148656;
+extern s8 D_80148658;
+FAKE_ALIAS_DECL(s8 D_80148659);
+FAKE_ALIAS_DECL(s8 D_8014865A);
 extern volatile u8 D_8014865F;
 extern u8*         D_8018E7CC;
 /* D_8018E990 */

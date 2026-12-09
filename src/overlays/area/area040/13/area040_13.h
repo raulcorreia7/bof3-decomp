@@ -14,7 +14,7 @@
 /* The game-overlay state bytes the cancel path resets. */
 
 extern u8 D_80144EA8[];
-extern u8 D_80144EA9;
+FAKE_ALIAS_DECL(u8 D_80144EA9);
 extern s8 D_80181B00[][2];
 
 /* The 4x4 cell palette Area_IsPuzzleSolved tests each cell's value against. */

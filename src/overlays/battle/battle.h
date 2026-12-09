@@ -185,7 +185,7 @@ ASSERT_SIZE(BattleEventSlot, 0xC);
 FAKE_ALIAS_DECL(volatile u8 g_BattleUIState);
 /* Main-executable battle-selection cell consumed by the countdown arm. */
 FAKE_ALIAS_DECL(u8 g_BattleActionType_nv);
-extern u8                           D_801463B8[];
+FAKE_ALIAS_DECL(u8 D_801463B8[]);
 extern volatile BattleSelectionType D_801CA71C[];
 /* D_801EB0B0 */
 extern Offset2S8                    g_BattlePanelOffsets[COMBATANT_COUNT][4];

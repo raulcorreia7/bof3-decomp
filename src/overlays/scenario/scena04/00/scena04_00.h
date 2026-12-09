@@ -124,10 +124,10 @@ extern s32 g_SceneRayFifthEndY;
 /* D_801FA358 */
 extern s32 g_SceneRayFifthEndZ;
 FAKE_ALIAS_DECL(u8 g_PartyFieldOrder);
-extern u8 D_80144F5B;
-extern u8 D_80144F5C;
+FAKE_ALIAS_DECL(u8 D_80144F5B);
+FAKE_ALIAS_DECL(u8 D_80144F5C);
 extern u8 D_80144F5E;
-extern u8 D_80144F5F;
+FAKE_ALIAS_DECL(u8 D_80144F5F);
 /* kept: the four script-variable bytes as one word; the byte view makes a store reload the area id, and the g_ScriptVarsWord global of game/script.h shifts the image. */
 #define g_ScriptVarsWord (*(s32*)&g_ScriptVars)
 
@@ -136,9 +136,9 @@ extern u8  D_80143FC8[];
 extern u8  D_80143FCD[];
 extern u8  D_80143FD1[];
 extern s32 D_80146954;
-extern s16 D_801492DA;
+FAKE_ALIAS_DECL(s16 D_801492DA);
 
-extern s16 D_801492DC;
+FAKE_ALIAS_DECL(s16 D_801492DC);
 
 /* D_801FA180 */
 /* D_801FA1A4 */

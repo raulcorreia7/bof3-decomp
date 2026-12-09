@@ -10,8 +10,8 @@
 #define SCRATCH_ROW_STRIDE 0x28
 #define SCRATCH_ROW_OFFSET 0x00
 
-extern u16      D_800E4C1E;
-extern u8       D_80144EC8[];
+extern u16 D_800E4C1E;
+FAKE_ALIAS_DECL(u8 D_80144EC8[]);
 extern u8       D_80148660;
 /* D_801FE894 */
 /* D_801FE8D0 */

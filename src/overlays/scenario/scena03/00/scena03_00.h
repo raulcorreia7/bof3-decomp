@@ -37,14 +37,14 @@ ASSERT_OFFSET(Scena03Quad, angle, 0x4C);
 ASSERT_OFFSET(Scena03Quad, length, 0x52);
 ASSERT_SIZE(Scena03Quad, 0x54);
 
-extern s8               D_80144EA0;
-extern u8               D_80144EA2;
-extern u8               D_80144F5B;
-extern u8               D_80144F5C;
-extern u8               D_80144F5F;
-extern u16              D_8014600E;
-extern u8               D_801468E4[];
-extern s16              D_801492DA;
+extern s8 D_80144EA0;
+FAKE_ALIAS_DECL(u8 D_80144EA2);
+FAKE_ALIAS_DECL(u8 D_80144F5B);
+FAKE_ALIAS_DECL(u8 D_80144F5C);
+FAKE_ALIAS_DECL(u8 D_80144F5F);
+extern u16 D_8014600E;
+extern u8  D_801468E4[];
+FAKE_ALIAS_DECL(s16 D_801492DA);
 /* D_801FCF24 */
 /* D_801FCF30 */
 extern u8               g_SceneAfterimageSetup[];

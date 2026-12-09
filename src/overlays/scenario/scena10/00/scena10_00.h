@@ -7,8 +7,8 @@
 #include <stdio.h>
 #include <strings.h>
 
-extern u8         D_80144908[];
-extern s16        D_801492DA;
+FAKE_ALIAS_DECL(u8 D_80144908[]);
+FAKE_ALIAS_DECL(s16 D_801492DA);
 extern u8         D_80181BD7;
 /* D_801F6C04 */
 extern const char g_FormatString[];

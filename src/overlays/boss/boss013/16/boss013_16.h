@@ -35,9 +35,9 @@ extern Callback g_BossNinaFleeStepHandlers[];
 extern Callback g_BossNinaScriptHandlers[];
 /* D_800C26E0 */
 extern u8       g_BossNinaEscapeTurns;
-extern u8       D_80146322;
+FAKE_ALIAS_DECL(u8 D_80146322);
 /* The selection-type byte: battle/records.h names the cell as g_Battle.active_battler but declares only the 6375 byte. */
-extern u8       D_80181B11;
+extern u8 D_80181B11;
 
 /* The mode handler sets the image installs into the battle hooks; the addresses are in config/symbols/emi+boss+boss013+16.toml. */
 

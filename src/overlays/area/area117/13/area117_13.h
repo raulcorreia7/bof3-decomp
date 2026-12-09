@@ -7,7 +7,7 @@
 #include "overlays/area/worlds/world03.h"
 
 /* The event-flag table the step checks. */
-extern u8       D_80144ED0[];
+FAKE_ALIAS_DECL(u8 D_80144ED0[]);
 extern Callback D_801F4624[];
 extern u8       D_801F463C[];
 extern u8       D_801F4640[];

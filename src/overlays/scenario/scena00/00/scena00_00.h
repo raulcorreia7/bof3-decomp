@@ -12,7 +12,7 @@
 /* g_ScriptVars[2] in Scene_DaunaMineWhelpPart1Run: retail loads every access through its own `lui $r, %hi(D_80146866)`; the array
  * member shares one %hi across the accesses and the function grows by 12 bytes (an absolute address and a local
  * pointer also move bytes). */
-extern u8 D_80146866;
+FAKE_ALIAS_DECL(u8 D_80146866);
 
 #define g_AreaLoads               ((void**)g_AreaLoads)
 

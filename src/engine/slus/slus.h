@@ -294,9 +294,9 @@ extern u32           g_AreaCellPackets[];
 /* D_80143E70 */
 extern struct XF_HDR g_LogoHeader;
 FAKE_ALIAS_DECL(s16 g_ScrollHeight[]); /* low half (+2) of the big-endian 0x80143F84 scroll word */
-extern s32      D_80144967;
+extern s32 D_80144967;
 /* Retail data D_80145000-D_80146FFF (one declaration each). */
-extern s32      D_80145030;
+FAKE_ALIAS_DECL(s32 D_80145030);
 /* D_80145990 */
 extern OT_TYPE  g_GfxLayerLinks[][GFX_LAYER_COUNT];
 /* D_801459D0 */
@@ -355,9 +355,9 @@ extern volatile u32 g_EmiSectorCursor;
 FAKE_ALIAS_DECL(s32 g_SndXAEndSector);
 /* D_80146814 */
 FAKE_ALIAS_DECL(s32 g_SndXACurrentSector);
-extern s16               D_80146818;
-extern s8                D_8014682F;
-extern s8                D_80146832;
+FAKE_ALIAS_DECL(s16 D_80146818);
+FAKE_ALIAS_DECL(s8 D_8014682F);
+FAKE_ALIAS_DECL(s8 D_80146832);
 /* D_80146840 */
 extern u8                g_EmiStreamMode;
 extern OverlaySlotCursor D_80146844;
@@ -371,20 +371,20 @@ extern volatile u32      D_80146858;
 extern volatile u32      D_8014685C;
 /* Retail data D_80147000-D_8014FFFF (one declaration each). */
 extern PanelSortItem     D_80147CFC[];
-extern u8                D_8014871C[];
-extern u8                D_80148798[];
-extern u8                D_80148814[];
-extern u8                D_80148890[];
-extern u8                D_8014890C[];
-extern u8                D_80148988[];
+FAKE_ALIAS_DECL(u8 D_8014871C[]);
+FAKE_ALIAS_DECL(u8 D_80148798[]);
+FAKE_ALIAS_DECL(u8 D_80148814[]);
+FAKE_ALIAS_DECL(u8 D_80148890[]);
+FAKE_ALIAS_DECL(u8 D_8014890C[]);
+FAKE_ALIAS_DECL(u8 D_80148988[]);
 /* D_80148A18 */
-extern s32               g_SndBank0Header;
+extern s32 g_SndBank0Header;
 /* D_80148A1C */
-extern s32               g_SndBank1Header;
+extern s32 g_SndBank1Header;
 /* D_80148A20 */
-extern s32               g_SndBank2Header;
+extern s32 g_SndBank2Header;
 /* D_80148A24 */
-extern s32               g_SndBank3Header;
+extern s32 g_SndBank3Header;
 /* D_80148A28 */
 FAKE_ALIAS_DECL(s32 g_SndBank4Header);
 /* D_80148A2C */

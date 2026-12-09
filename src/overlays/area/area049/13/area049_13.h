@@ -27,8 +27,8 @@ extern u8      D_801181D0[];
 /* The visible cell window per column: first row, first column, last row, last column. */
 extern u8          D_801181D4[][4];
 extern AreaSprite* D_801181DC;
-extern u8          D_80144ED0[];
-extern u16         D_1F800034_U16[2];
+FAKE_ALIAS_DECL(u8 D_80144ED0[]);
+extern u16 D_1F800034_U16[2];
 
 void Area_SparkUpdateMode(void);
 void Area_AdvanceActorStepOp(void);

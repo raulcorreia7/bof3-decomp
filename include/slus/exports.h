@@ -123,7 +123,7 @@ extern u16 D_80143F20;
 /* D_80143F44 */
 extern u8 g_SysResetHoldFrames;
 extern u8 D_801448D8;
-extern s8 D_801448E9;
+FAKE_ALIAS_DECL(s8 D_801448E9);
 /* D_801448EB */
 FAKE_ALIAS_DECL(s8 g_SceneEventMode);
 /* D_801448EC */
@@ -134,12 +134,12 @@ FAKE_ALIAS_DECL(u8 g_SceneEventSelection);
 FAKE_ALIAS_DECL(volatile u8 g_SndMono);
 /* D_80144952 */
 FAKE_ALIAS_DECL(u8 g_WindowStyle);
-extern u8 D_80144955;
+FAKE_ALIAS_DECL(u8 D_80144955);
 /* D_80144E98 */
 FAKE_ALIAS_DECL(u8 g_Scenario2Flags[]);
 /* 0x80145xxx: pad state, shared text buffer and field words. */
 /* g_SaveData.return_point.area_id as a scalar. */
-extern u8 D_801454F2;
+FAKE_ALIAS_DECL(u8 D_801454F2);
 struct AreaActorDef;
 /* D_801459F4 */
 extern struct AreaActorDef* g_SceneActorDefs;
@@ -214,10 +214,10 @@ extern u8        g_UIPanelMode;
 extern MenuPhase g_MenuStep;
 /* FAKE: retail reads the three bytes as separate symbols; where the shared base
  * of g_MenuStep changes the code, the shop and start overlays keep these. */
-extern u8        D_80148650;
-extern u8        D_80148651;
-extern u8        D_80148652;
-extern u8        D_8014866C[];
+FAKE_ALIAS_DECL(u8 D_80148650);
+FAKE_ALIAS_DECL(u8 D_80148651);
+FAKE_ALIAS_DECL(u8 D_80148652);
+extern u8 D_8014866C[];
 #define SND_SEQ_STATE_SIZE (2 * 4 * SS_SEQ_TABSIZ)
 extern u8 D_80148A50[SND_SEQ_STATE_SIZE];
 /* D_80148FC0 */
@@ -226,9 +226,9 @@ extern s8 g_SelectionEffectVoices[SND_SLOT_COUNT];
 FAKE_ALIAS_DECL(u8 g_UIMessageStep);
 /* D_801490D8 */
 extern u8 g_TextVariables[16][0x20];
-extern u8 D_801490E4[];
-extern u8 D_801490F8[];
-extern u8 D_80149104;
+FAKE_ALIAS_DECL(u8 D_801490E4[]);
+FAKE_ALIAS_DECL(u8 D_801490F8[]);
+FAKE_ALIAS_DECL(u8 D_80149104);
 /* D_8014930A */
 FAKE_ALIAS_DECL(s16 g_AreaTargetCellX);
 /* D_8014930E */

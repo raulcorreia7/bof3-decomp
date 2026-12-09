@@ -176,21 +176,21 @@ ASSERT_SIZE(FairyVillage, FAIRY_VILLAGE_DATA_SIZE);
 
 /* Retail-address data symbols, in address order. */
 /* D_801448F2 */
-extern u8  g_CasinoPayoutSet;
-extern s32 D_80145030;
-extern s32 D_8014503C;
-extern s32 D_801455A8;
-extern u32 D_801455AC;
-extern u32 D_801455B0;
-extern u32 D_801455B4;
-extern s32 D_801455B8;
-extern s32 D_801455BC;
-extern u16 D_801455C0;
-extern s8  D_801455C2;
-extern u8  D_801455C6;
-extern u8  D_801457A9[];
-extern u8  D_801457AA[];
-extern u8  D_801457AB[];
+extern u8 g_CasinoPayoutSet;
+FAKE_ALIAS_DECL(s32 D_80145030);
+FAKE_ALIAS_DECL(s32 D_8014503C);
+FAKE_ALIAS_DECL(s32 D_801455A8);
+FAKE_ALIAS_DECL(u32 D_801455AC);
+FAKE_ALIAS_DECL(u32 D_801455B0);
+FAKE_ALIAS_DECL(u32 D_801455B4);
+FAKE_ALIAS_DECL(s32 D_801455B8);
+FAKE_ALIAS_DECL(s32 D_801455BC);
+FAKE_ALIAS_DECL(u16 D_801455C0);
+FAKE_ALIAS_DECL(s8 D_801455C2);
+FAKE_ALIAS_DECL(u8 D_801455C6);
+extern u8 D_801457A9[];
+extern u8 D_801457AA[];
+extern u8 D_801457AB[];
 extern s32
     D_801457EC; /* end of the group table at 0x801457AC; Fairy_ProgressType5Rooms and Fairy_ProgressType11Rooms compare a row pointer
                            against it */

@@ -7,9 +7,9 @@
 #include "overlays/scenario/scenario.h"
 #include <strings.h>
 
-void            func_801F3C3C(s32 value);
-extern u16      D_800E4C1E;
-extern s8       D_80144EC0;
+void       func_801F3C3C(s32 value);
+extern u16 D_800E4C1E;
+FAKE_ALIAS_DECL(s8 D_80144EC0);
 /* D_801FDD48 */
 extern Callback g_SceneAreaTintSteps[];
 /* D_801FDD50 */
@@ -205,7 +205,7 @@ extern u8 g_SceneSparkRisePlayed;
 
 /* D_801FDD14 */
 
-extern u8 D_80144EB8[];
+FAKE_ALIAS_DECL(u8 D_80144EB8[]);
 FAKE_ALIAS_DECL(u16 D_80146258);
 /* D_801FDFA0 */
 extern u8       g_ScenePositions[];

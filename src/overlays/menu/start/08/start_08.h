@@ -104,8 +104,8 @@ extern NewGameStart D_801EBA44[];
 extern u8           D_801EC174[SCENARIO_COUNT][SCENE_FLAG_ROW_BYTES];
 extern u8           D_801EC214[][0x10];
 extern u8           g_BattleTargetRows[][4];
-extern u8           D_801454FF;
-extern u8           D_80145518[][4];
+FAKE_ALIAS_DECL(u8 D_801454FF);
+extern u8 D_80145518[][4];
 
 /* The start overlay's step counter at 0x80143B92. Menu_CampInit takes its address before the increment (lui/addiu of the base, then lhu/shu through it), so that unit needs the one-element table view. */
 typedef union CampMenuStepCounter {
@@ -202,7 +202,7 @@ typedef struct NameEntryLabels {
 
 ASSERT_SIZE(NameEntryLabels, 0x14);
 
-extern u16 D_80145594[];
+FAKE_ALIAS_DECL(u16 D_80145594[]);
 
 extern u8 D_80148480;
 FAKE_ALIAS_DECL(u8 D_8014849B);
@@ -240,9 +240,9 @@ extern s16 D_80148628; /* the computed bar length; func_801D8188 stores it with 
 extern u16 D_8014862A; /* the second bar length; func_801D8188 stores it with sh */
 extern u8  D_80148653;
 #ifdef FAKE_DECL_START08_TIMER_VOLATILE
-extern volatile u8 D_80148654;
+FAKE_ALIAS_DECL(volatile u8 D_80148654);
 #else
-extern u8 D_80148654;
+FAKE_ALIAS_DECL(u8 D_80148654);
 #endif
 /* D_80148656, the party cursor, has no declaration here: its readers split between lb and lbu, so each unit keeps its own view. */
 FAKE_ALIAS_DECL(s8 g_PartyCursor);
@@ -871,11 +871,11 @@ static inline void Menu_AdvancePanelYField6(void) {
     }
 }
 
-s32         Char_GetExpForLevel(s32 character, s32 level);
-extern u8   D_801485B9;
-extern u8   D_801485BA;
-extern s8   D_80148659;
-extern u8   D_8014865A;
+s32       Char_GetExpForLevel(s32 character, s32 level);
+extern u8 D_801485B9;
+extern u8 D_801485BA;
+FAKE_ALIAS_DECL(s8 D_80148659);
+FAKE_ALIAS_DECL(u8 D_8014865A);
 extern u8   D_80181B1A;
 extern u8*  D_801C8940;
 extern u8*  D_801C8944;

@@ -268,14 +268,14 @@ extern volatile u8 D_80143F4B; /* 0x80143F4B */
 extern s8          D_80143F4E; /* 0x80143F4E */
 /* D_80143F86 */
 FAKE_ALIAS_DECL(s16 g_ScrollHeight); /* the exe declares it as an array; the scalar keeps these bytes */
-extern s8  D_801448E8;               /* 0x801448E8 */
+FAKE_ALIAS_DECL(s8 D_801448E8);      /* 0x801448E8 */
 extern s16 D_801448F0;               /* 0x801448F0 */
 extern u8  D_80144F5E[];             /* 0x80144F5E */
-extern u8  D_80144FC4[];             /* 0x80144FC4; per-slot spawn-gate flag bytes */
-extern u8  D_80145004[];             /* 0x80145004 */
-extern s32 D_8014503C;               /* 0x8014503C */
-extern u8  D_801457AB;
-extern u8  D_80145E9B;
+FAKE_ALIAS_DECL(u8 D_80144FC4[]);    /* 0x80144FC4; per-slot spawn-gate flag bytes */
+FAKE_ALIAS_DECL(u8 D_80145004[]);    /* 0x80145004 */
+FAKE_ALIAS_DECL(s32 D_8014503C);     /* 0x8014503C */
+extern u8 D_801457AB;
+extern u8 D_80145E9B;
 FAKE_ALIAS_DECL(u8 D_80145F00); /* 0x80145F00 */
 extern u16 D_80145FB8;          /* 0x80145FB8 */
 FAKE_ALIAS_DECL(volatile u8 D_80146256);
@@ -286,17 +286,17 @@ FAKE_ALIAS_DECL(s32 D_80146264); /* 0x80146264 */
 FAKE_ALIAS_DECL(s16 D_80146266); /* 0x80146266 */
 FAKE_ALIAS_DECL(s32 D_80146268); /* 0x80146268 */
 FAKE_ALIAS_DECL(s16 D_8014626A); /* 0x8014626A */
-extern u8        D_80146855;
-extern u8        D_80146856;
-extern u8        D_80146893[]; /* 0x80146893 */
-extern u8        D_801468BE[]; /* 0x801468BE */
-extern u8        D_801468C2[]; /* 0x801468C2 */
+extern u8      D_80146855;
+extern u8      D_80146856;
+extern u8      D_80146893[]; /* 0x80146893 */
+extern u8      D_801468BE[]; /* 0x801468BE */
+extern u8      D_801468C2[]; /* 0x801468C2 */
 /* D_80147A58 */
-extern u16       D_801481D8;
-extern Vec3S32   D_801481E8;         /* scene angle, 16.16 fixed point */
-extern Vec3S32   D_801481F8;         /* per-frame step of D_801481E8 */
-extern s16       D_8014820C;         /* 0x8014820C */
-extern s8        D_80148654;         /* 0x80148654 */
+extern u16     D_801481D8;
+extern Vec3S32 D_801481E8;           /* scene angle, 16.16 fixed point */
+extern Vec3S32 D_801481F8;           /* per-frame step of D_801481E8 */
+extern s16     D_8014820C;           /* 0x8014820C */
+FAKE_ALIAS_DECL(s8 D_80148654);      /* 0x80148654 */
 extern s8        D_80148656;         /* 0x80148656 */
 extern s8        D_801490E0;         /* 0x801490E0 */
 extern u8*       g_EncounterZones[]; /* the exe declares it as const EncounterZone lists; these units walk the bytes */

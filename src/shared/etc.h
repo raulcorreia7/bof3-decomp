@@ -20,13 +20,13 @@
 #include "common/facing.h"
 #include <strings.h>
 
-extern s8  D_801448EA[1];
+extern s8 D_801448EA[1];
 /* The game state the overlay tests. */
-extern u32 D_80145034; /* 0x80145034 */
-extern u32 D_80145038;
-extern u8  D_801455C3;
-extern u8  D_801455C4;
-extern u8  D_801455C5;
+FAKE_ALIAS_DECL(u32 D_80145034); /* 0x80145034 */
+FAKE_ALIAS_DECL(u32 D_80145038);
+FAKE_ALIAS_DECL(u8 D_801455C3);
+FAKE_ALIAS_DECL(u8 D_801455C4);
+FAKE_ALIAS_DECL(u8 D_801455C5);
 /* The fairy village rooms, eight bytes each. */
 /* D_801457A8 */
 FAKE_ALIAS_DECL(const u8 g_FairyRooms[]);
@@ -44,7 +44,7 @@ FAKE_ALIAS_DECL(s8 D_8014849A);
 FAKE_ALIAS_DECL(s8 D_80148600);
 FAKE_ALIAS_DECL(u8 D_8014860A);
 FAKE_ALIAS_DECL(u8 D_8014860B);
-extern u8            D_80148655;
+FAKE_ALIAS_DECL(u8 D_80148655);
 extern u8            D_8014865D;
 extern u8            D_80148661;
 extern u8            D_8014869C;

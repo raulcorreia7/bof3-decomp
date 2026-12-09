@@ -33,7 +33,7 @@ extern u8 D_801F532C[];
 void Area_LightColumnCopyFrame(s32 column);
 
 /* One bit per spawn-gate flag byte. */
-extern u8       D_80144FC4[];
+FAKE_ALIAS_DECL(u8 D_80144FC4[]);
 extern Callback D_801F5334[];
 extern u8       D_801F534C[];
 extern u8       D_801F5350[];

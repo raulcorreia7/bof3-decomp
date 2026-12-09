@@ -554,14 +554,14 @@ extern u8                     D_800B7088[][2]; /* Flag bytes cleared at a two-by
 extern u8                     D_800B70B8[];
 extern u16                    D_800E405E;
 /* Playable-character records are byte-addressed; each typed record is 0xA4 bytes. */
-extern volatile u32           D_80144F60[];
-extern u8                     D_801454FD; /* plain: Battle_SelectItem stores it outside the volatile order */
-extern volatile u8            D_801454FE;
-extern volatile u8            D_801454FF;
+FAKE_ALIAS_DECL(volatile u32 D_80144F60[]);
+FAKE_ALIAS_DECL(u8 D_801454FD); /* plain: Battle_SelectItem stores it outside the volatile order */
+FAKE_ALIAS_DECL(volatile u8 D_801454FE);
+FAKE_ALIAS_DECL(volatile u8 D_801454FF);
 /* D_80145500 */
-extern BattleSlot             g_BattleTargetRows[];
-extern BattleSlot             D_80145518[];
-extern u8                     D_8014551B;
+extern BattleSlot g_BattleTargetRows[];
+extern BattleSlot D_80145518[];
+FAKE_ALIAS_DECL(u8 D_8014551B);
 /* Battler base halfwords, one u16 per 0x140-byte player record. */
 extern volatile BattlePlayerDamageStatus D_80145FB4[];
 /* Selection row table: player rows for slots 0-2, indexed by battler slot. */
@@ -598,7 +598,7 @@ FAKE_ALIAS_DECL(s16 D_801485EE);
 extern volatile s16 D_80148628;
 extern volatile u16 D_8014862A;
 FAKE_ALIAS_DECL(volatile u8 D_8014862F);
-extern volatile u8               D_80148654;
+FAKE_ALIAS_DECL(volatile u8 D_80148654);
 extern u8                        D_80148656;
 /* Proven game-RAM base for battle state (0x80140000). Battle_ResetPartyStats already
  * references it through a local extern of this exact type. */
