@@ -401,14 +401,15 @@ static inline s32 PanelSort_GetDepth(s32 row) {
     if (sizeof(PanelSortItem) == 0xC) {
         return D_80147D0C[row].depth;
     }
-    return *(s32*)&D_80147D08[row].z;
+    return (s32)(D_80147D08[row].z | ((u32)D_80147D08[row].tagged_z << 16));
 }
 
 static inline void PanelSort_SetDepth(s32 row, s32 depth) {
     if (sizeof(PanelSortItem) == 0xC) {
         D_80147D0C[row].depth = depth;
     } else {
-        *(s32*)&D_80147D08[row].z = depth;
+        D_80147D08[row].z        = (u16)depth;
+        D_80147D08[row].tagged_z = (u16)((u32)depth >> 16);
     }
 }
 
