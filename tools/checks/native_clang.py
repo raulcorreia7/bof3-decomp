@@ -68,7 +68,10 @@ def main(argv: list[str]) -> int:
         if not line.strip():
             continue
         wrapper, unit_dir = line.split("\t", 1)
-        units.append((wrapper, unit_dir))
+        wrapper_path = Path(wrapper)
+        if not wrapper_path.is_absolute():
+            wrapper_path = native_dir / wrapper_path
+        units.append((str(wrapper_path), unit_dir))
 
     def check_one(item: tuple[str, str]) -> tuple[str, str] | None:
         wrapper, unit_dir = item
