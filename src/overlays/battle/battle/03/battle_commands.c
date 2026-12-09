@@ -63,7 +63,7 @@ MATCH void Battle_NextCommandMember(void) {
         state[0]                 = 0;
         g_Battle.cursor.gene.row = 0;
         mode                     = state[-5];
-        D_801463B0               = 0xE;
+        g_Battle.step_counter    = 0xE;
         state[-4]                = 0;
         state[-5]                = mode + 1;
     }

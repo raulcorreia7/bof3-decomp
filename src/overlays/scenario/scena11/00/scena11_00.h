@@ -6,8 +6,6 @@
 #include "overlays/scenario/scenario.h"
 #include <strings.h>
 
-extern u8       D_80145F09;
-extern u8       D_80145FA8;
 extern s16      D_801492DA;
 /* D_801FAEC0 */
 extern Callback g_SceneEntityTypeHandlers[];

@@ -8,8 +8,6 @@
 
 extern u8  D_80144908[];
 extern u8  D_8014490B[];
-extern u8  D_801460FB;
-extern u8  D_8014623B;
 extern u8  D_801468E4[];
 extern u32 D_80147B5C;
 
@@ -101,4 +99,3 @@ extern Callback g_Scenario13DispatchHandlers[];
 #endif
 
 /* The character whose party setup the Dragonier elder event selects. */
-extern u8 D_80145F09;

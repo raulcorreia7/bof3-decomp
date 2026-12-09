@@ -19,14 +19,14 @@ MATCH static void BMagic_RecallStart(void) {
     s32*         channel;
     s32          y;
 
-    work                                  = SELF(PartyMember);
-    channel                               = &g_AreaScrollTargetX;
-    work->pos.x.fixed                     = channel[0];
-    y                                     = channel[1];
-    work->pos.y.fixed                     = y;
-    SELF(PartyMember)->pos.z.part.integer = Area_HeightSample(work->pos.x.fixed, y);
-    SELF(PartyMember)->param.timer        = RANDOM_MASK(0x3F);
-    SELF(PartyMember)->arg.count          = 0x30;
+    work                                = SELF(PartyMember);
+    channel                             = &g_AreaScrollTargetX;
+    work->pos.x.fixed                   = channel[0];
+    y                                   = channel[1];
+    work->pos.y.fixed                   = y;
+    COORD_INT(SELF(PartyMember)->pos.z) = Area_HeightSample(work->pos.x.fixed, y);
+    SELF(PartyMember)->param.timer      = RANDOM_MASK(0x3F);
+    SELF(PartyMember)->arg.count        = 0x30;
     SELF(PartyMember)->header.mode += 1;
 }
 

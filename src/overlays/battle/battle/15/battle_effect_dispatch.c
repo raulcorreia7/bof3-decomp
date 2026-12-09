@@ -309,16 +309,16 @@ MATCH static void func_800ADA4C(void) {
     work->script_record               = 0xFF;
     slotp                             = SELF(PartyMember);
     work->pos.z.fixed                 = 0;
-    pair                              = &D_801485CA;
+    pair                              = &g_UIPanelTasks[18].u.addr.unk_12;
     base                              = (u8*)g_BattleTargetRows;
     row                               = base + ((*pair + slotp->arg.count) * 4);
     slot                              = row[slotp->timer];
     if (slot != GAME_NONE) {
         Script_Select(slot);
     }
-    D_801485D6        = *pair;
-    work              = SELF(PartyMember);
-    work->header.mode = work->header.mode + 1;
+    g_UIPanelTasks[18].u.addr.unk_1E = *pair;
+    work                             = SELF(PartyMember);
+    work->header.mode                = work->header.mode + 1;
 }
 
 MATCH static void func_800ADB74(void) {

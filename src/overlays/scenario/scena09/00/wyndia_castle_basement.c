@@ -127,7 +127,7 @@ MATCH void Scene_RunWyndiaEscape(void) {
             SCENARIO_RETURN_TO_START();
             break;
         case 70:
-            if (D_801460FB == 3) {
+            if (g_Game.members[1].u.field.mode.unsigned_value == 3) {
                 break;
             }
             SCENARIO_MESSAGE_WAIT(0x87, 71);
@@ -306,7 +306,7 @@ MATCH void Scene_RunWyndiaEscape(void) {
             SCENARIO_RETURN_TO_START();
             break;
         case 110:
-            if (D_801460FB == 3) {
+            if (g_Game.members[1].u.field.mode.unsigned_value == 3) {
                 break;
             }
             SCENARIO_MESSAGE_WAIT(0x9C, 111);
@@ -338,7 +338,7 @@ MATCH void Scene_RunWyndiaEscape(void) {
             g_GameFlags ^= 8;
             break;
         case 120:
-            if (D_801460FB == 3) {
+            if (g_Game.members[1].u.field.mode.unsigned_value == 3) {
                 break;
             }
             g_ScriptVars[2]          = 0;

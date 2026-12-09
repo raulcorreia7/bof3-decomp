@@ -507,7 +507,7 @@ MATCH void Menu_OpenFormationScreen(void) {
     u8             i;
 
     record = &g_UIPanelTasks[11].active;
-    panels = (MenuPanelTask*)(record + 0x120);
+    panels = (MenuPanelTask*)(record + 8 * sizeof(MenuPanelTask));
     i      = 0;
     FAKE(record++; record--);
     g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].panel        = 6;

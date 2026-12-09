@@ -334,10 +334,7 @@ extern u8                    g_FishingShopStep;
 extern u8                    D_800F724E;
 extern u8                    D_800F724F;
 extern u8                    D_8014403D;
-extern u8                    D_80144124;
 extern u8                    D_80144125;
-extern u8                    D_8014412A;
-extern u8                    D_8014412B;
 extern u16                   D_80144154;
 extern u8                    D_80144199;
 extern u8                    D_8014419E;
@@ -347,8 +344,6 @@ extern s32                   D_8014421C;
 extern u16                   D_801442AC;
 extern u16                   D_801442BE;
 extern u8                    D_801454EC[];
-extern u8                    D_80145EDA;
-extern u16                   D_80145EE8;
 extern FishingSelectionState D_801468A4[];
 /* Removed D_80146918: use g_Actors[i].roll_90 directly. */
 /* D_80181AC0 */

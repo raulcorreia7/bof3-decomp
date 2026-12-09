@@ -362,7 +362,7 @@ MATCH static u8 Boss_RunTraining1Event(u32 mode) {
             }
             break;
         case BOSS_EVENT_RESTART_BEGIN:
-            D_801463D0 = (g_Battle.turn_cursor >> 1) + 1;
+            g_Battle.round = (g_Battle.turn_cursor >> 1) + 1;
             if (g_Battle.turn_cursor == 1) {
                 g_UIPanelMode = 2;
                 UI_MessageStartArea(MSG_BOSS025_027);
@@ -399,7 +399,7 @@ MATCH static u8 Boss_RunTraining1Event(u32 mode) {
 /* func_800C2634 */
 MATCH static void Boss_ChooseTraining1Ending(void) {
     g_ScenarioState.sub_step = 4;
-    D_80145F18               = D_800C32B4;
+    g_Game.members[0].chr.hp = D_800C32B4;
     D_80145F1A[0]            = D_800C32B8;
     Battle_EndToArea();
 }
@@ -466,7 +466,7 @@ MATCH static u8 Boss_RunTraining2Event(u32 mode) {
             g_BattleEnemyBattlers[0].turn.damage_flags.value |= BATTLER_DAMAGE_DEFENDING;
             break;
         case BOSS_EVENT_TURN_END:
-            if (D_801463D0 == 21) {
+            if (g_Battle.round == 21) {
                 g_BattleResult |= 4;
             }
             break;
@@ -607,7 +607,7 @@ MATCH static void Boss_BeydDrawTurnCounter(void) {
 
     func_801D8270(0x6B, 0x10);
     buf = D_801490F8;
-    sprintf((char*)buf, (char*)g_BossBeydTurnCounterFormat, 0x15 - D_801463D0);
+    sprintf((char*)buf, (char*)g_BossBeydTurnCounterFormat, 0x15 - g_Battle.round);
     UI_TextDrawASCII(0x70, 0x12, 4, buf);
     UI_TextDraw(128, 18, UI_TEXT_NORMAL, 10, g_BossTurnsLeftText);
 

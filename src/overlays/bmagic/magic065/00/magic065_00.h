@@ -12,7 +12,7 @@ typedef struct EnemyStealRow {
     u8  pad_03;
     u8  pad_04[0x0C];
     u16 agility;
-    u8  pad_12[0x106];
+    u8  pad_12[sizeof(EnemyBattler) - 0x12];
 } EnemyStealRow;
 
 ASSERT_SIZE(EnemyStealRow, 0x118);

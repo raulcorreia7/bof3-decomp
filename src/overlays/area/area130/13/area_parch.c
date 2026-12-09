@@ -31,7 +31,7 @@ MATCH static void Area_ParchRingGrow(void) {
     u16* cell;
     u8   timer;
 
-    cell = &D_801469EA;
+    cell = &g_Actors[2].sort_key;
     *cell += 0xF00;
     SELF(Actor)->vel.x += 15;
     SELF(Actor)->vel.y += 10;
@@ -47,7 +47,7 @@ MATCH static void func_801F333C(void) {
     u16* cell;
     u8   timer;
 
-    cell = &D_801469EA;
+    cell = &g_Actors[2].sort_key;
     *cell += 0xF00;
     Area_ParchRingDraw(SELF(Actor)->screen_x, SELF(Actor)->screen_y, SELF(Actor)->vel.x, SELF(Actor)->vel.y);
     ACTOR_COUNT_DOWN(SELF(Actor), timer, timer);

@@ -99,7 +99,7 @@ def test_format_manifest_is_multiline_deterministic_and_roundtrips() -> None:
         "sdk_names": ["DrawPrim", "SetSprt"],
         "aliases": {"0x80146888": {"symbol": "g_Actors", "addr": 0x80146888}},
         "code_trampolines": {"0x801D2F9C": ["emi/etc/start/08"]},
-        "grown_globals": {"g_Actors": {"type": "Actor[34]", "size": 34 * 0x98}},
+        "grown_struct_layouts": {"g_Actors": {"type": "Actor[34]", "size": 34 * 0x98}},
         "images": [
             {
                 "id": "emi/world00/area000/13",
@@ -150,10 +150,11 @@ def test_committed_manifest_size_multiline_and_module_ids() -> None:
     assert data == build_manifest(ROOT)
 
 
-def test_manifest_schema_v2_sections() -> None:
+def test_manifest_schema_v1_sections() -> None:
     data = json.loads((ROOT / DEFAULT_OUTPUT).read_text())
-    assert data["schema_version"] == 2
     assert data["schema"] == "bof3.port-manifest/v1"
+    assert "schema_version" not in data
+    assert "grown_globals" not in data
 
     # data_only_overlays matches every image with zero functions.
     expected_data_only = sorted(img["id"] for img in data["images"] if not img["funcs"])
@@ -170,9 +171,10 @@ def test_manifest_schema_v2_sections() -> None:
     )
     assert sorted(slot_ids) == expected_non_resident
 
-    # grown_struct_layouts covers every grown_globals entry with kind/dims/elem_size/owner/fields.
+    # grown_struct_layouts exposes kind/dims/elem_size/owner/fields for all grown globals.
     layouts = data["grown_struct_layouts"]
-    assert set(layouts) == {row["name"] for row in data["grown_globals"]}
+    assert len(layouts) >= 48
+    assert layouts["g_GfxOTHeads"]["type"] == "u32*[8]"
     assert layouts["g_Battle"]["kind"] == "struct"
     assert layouts["g_Battle"]["elem_size"] == 0xFC
     assert len(layouts["g_Battle"]["fields"]) >= 50

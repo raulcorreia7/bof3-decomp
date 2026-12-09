@@ -482,9 +482,9 @@ MATCH static void BMagic_NotingActorPlace(void) {
     PartyMember* task;
     s8           tint;
 
-    SELF(PartyMember)->pos.x.fixed        = SELF(PartyMember)->pos.x.fixed;
-    SELF(PartyMember)->pos.y.fixed        = SELF(PartyMember)->pos.y.fixed;
-    SELF(PartyMember)->pos.z.part.integer = (s16)SELF(PartyMember)->pos.z.part.integer;
+    SELF(PartyMember)->pos.x.fixed      = SELF(PartyMember)->pos.x.fixed;
+    SELF(PartyMember)->pos.y.fixed      = SELF(PartyMember)->pos.y.fixed;
+    COORD_INT(SELF(PartyMember)->pos.z) = (s16)COORD_INT(SELF(PartyMember)->pos.z);
     if (SELF(PartyMember)->param.timer == 2) {
         SELF(PartyMember)->pos.z.fixed += 0x01800000;
     }

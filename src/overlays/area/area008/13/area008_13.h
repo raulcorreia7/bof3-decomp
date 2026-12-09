@@ -8,7 +8,6 @@
 
 /* The world overlay's reading of the shared field work row. */
 
-extern volatile u8 D_801460E8;
 extern u16         D_80146876[];
 /* D_801F2C14 */
 extern char        g_AreaScoreFormat[3];

@@ -250,7 +250,6 @@ extern s16          D_1F80000C; /* 0x1F80000C */
 extern u16          D_1F80000E; /* 0x1F80000E */
 extern s8           D_800E4D40; /* 0x800E4D40 */
 extern s16          D_800E4D42; /* 0x800E4D42 */
-extern u8           D_80143BB1;
 /* D_80143F06 */
 extern u8           g_GameLastCellType; /* 0x80143F06 */
 /* D_80143F08 */
@@ -267,28 +266,18 @@ extern u8           g_AreaScrollMode;
 extern volatile u8  g_AreaScrollStep;
 extern volatile u8  D_80143F4B; /* 0x80143F4B */
 extern s8           D_80143F4E; /* 0x80143F4E */
-extern u8           D_80143F51;
-extern s32          D_80143F5C;
-extern s32          D_80143F84;
 /* D_80143F86 */
 extern s16          g_ScrollHeight; /* the exe declares it as an array; the scalar keeps these bytes */
-extern u8           D_80143FBC;
-extern u8           D_80143FBF;
-extern u8           D_80143FC1;
-extern u8           D_80143FC3;
-extern s8           D_801448E8;   /* 0x801448E8 */
-extern s16          D_801448F0;   /* 0x801448F0 */
-extern u8           D_80144F5E[]; /* 0x80144F5E */
-extern u8           D_80144FC4[]; /* 0x80144FC4; per-slot spawn-gate flag bytes */
-extern u8           D_80145004[]; /* 0x80145004 */
-extern s32          D_8014503C;   /* 0x8014503C */
+extern s8           D_801448E8;     /* 0x801448E8 */
+extern s16          D_801448F0;     /* 0x801448F0 */
+extern u8           D_80144F5E[];   /* 0x80144F5E */
+extern u8           D_80144FC4[];   /* 0x80144FC4; per-slot spawn-gate flag bytes */
+extern u8           D_80145004[];   /* 0x80145004 */
+extern s32          D_8014503C;     /* 0x8014503C */
 extern u8           D_801457AB;
 extern u8           D_80145E9B;
 extern u8           D_80145F00; /* 0x80145F00 */
 extern u16          D_80145FB8; /* 0x80145FB8 */
-extern u8           D_80145FDB;
-extern u8           D_8014611B;
-extern s32          D_80146144;
 extern volatile u8  D_80146256;
 extern u8           D_80146260;
 extern u8           D_80146261;
@@ -298,16 +287,11 @@ extern s16          D_80146266; /* 0x80146266 */
 extern s32          D_80146268; /* 0x80146268 */
 extern s16          D_8014626A; /* 0x8014626A */
 extern u8           D_8014626C;
-extern u8           D_8014626E;
-extern u8           D_8014626F;
-extern u8           D_80146270;
 extern u8           D_80146855;
 extern u8           D_80146856;
 extern u8           D_80146893[]; /* 0x80146893 */
 extern u8           D_801468BE[]; /* 0x801468BE */
 extern u8           D_801468C2[]; /* 0x801468C2 */
-extern u8           D_801468FF;
-extern u16          D_80146914;
 /* D_80147A58 */
 extern u16          D_801481D8;
 extern Vec3S32      D_801481E8;      /* scene angle, 16.16 fixed point */

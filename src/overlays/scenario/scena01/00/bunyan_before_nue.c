@@ -102,11 +102,11 @@ MATCH void Scene_RunBunyanRaid(void) {
                 g_GameState = &g_Game.members[0];
                 SELF_SET(&g_Game.members[0]);
                 g_ScenarioState.sub_step = 0x14;
-                D_80145FA8 &= 0xBF;
+                g_Game.members[0].u.field.flags &= 0xBF;
             } else if (g_ScriptVars[1] != 2 && g_PadStates[0].pressed == PADRup) {
                 g_GameState = &g_Game.members[0];
                 SELF_SET(&g_Game.members[0]);
-                D_80145FA8 |= 0x40;
+                g_Game.members[0].u.field.flags |= 0x40;
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 15));
                 Script_Select(0x44);
                 g_ScriptVars[1]          = 1;
@@ -154,8 +154,8 @@ MATCH void Scene_RunBunyanRaid(void) {
                 SELF_SET(&g_Game.members[0]);
                 g_GameState = &g_Game.members[1];
                 SELF_SET(&g_Game.members[1]);
-                D_80145FA8 |= 0x40;
-                D_801460E8 |= 0x40;
+                g_Game.members[0].u.field.flags |= 0x40;
+                g_Game.members[1].u.field.flags |= 0x40;
                 Scene_SetupParty(5);
                 g_ScenarioState.sub_step = 0x12;
             }

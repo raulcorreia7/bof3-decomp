@@ -49,7 +49,7 @@ MATCH void func_80167428(void) {
             dx = dy;
         }
         steps = (u32)dx >> 13;
-        rise  = player->pos.z.part.integer;
+        rise  = COORD_INT(player->pos.z);
         rise -= g_AreaCameraHeight;
         if (steps != 0) {
             g_AreaCameraHeightDelta = rise / steps;

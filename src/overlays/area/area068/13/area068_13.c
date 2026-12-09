@@ -44,7 +44,7 @@ MATCH void func_801F2CF8(void) {
     actor       = SELF(Actor);
     g_GameState = g_Game.members;
     SELF_SET(g_Game.members);
-    if (D_80145EE8 == 0xC && D_80145EDA == 1) {
+    if (g_Game.members[0].script_pc == 0xC && g_Game.members[0].anim_delay == 1) {
         Script_Select(0x6E);
         g_Self = actor;
         g_Game.members[0].fade.vars &= 0x11;

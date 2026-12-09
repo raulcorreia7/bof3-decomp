@@ -43,7 +43,6 @@ C_COMMENT_RE = re.compile(r"/\*.*?\*/|//[^\n]*", re.S)
 RESIDENT_IMAGES = frozenset({"exe/slus_004_22", "emi/etc/game/00"})
 DEFAULT_OUTPUT = Path("exports/port_manifest.json")
 SCHEMA_VERSION = "bof3.port-manifest/v1"
-SCHEMA_VERSION_NUM = 2
 
 _GROWN_GLOBAL_SPECS: dict[str, tuple[str, int, str]] = {
     # name -> (c_type, ps1_size_fallback, owning_target)
@@ -950,16 +949,15 @@ def _addr_data_symbols(root: Path) -> list[list[int | str]]:
 
 def _check_grown_span_coverage(
     root: Path,
-    grown_globals: list[dict[str, object]],
+    grown_struct_layouts: dict[str, dict[str, object]],
     aliases: dict[str, dict[str, object]],
 ) -> list[str]:
     """Return error messages for any D_<HEX> symbol inside a grown resident span lacking an alias."""
     spans = [
-        (str(g["name"]), int(g["addr"]), int(g["size"]))  # type: ignore[arg-type]
-        for g in grown_globals
+        (name, int(g["addr"]), int(g["size"]))  # type: ignore[arg-type]
+        for name, g in grown_struct_layouts.items()
         if int(g["size"]) > 0  # type: ignore[arg-type]
-        and _GROWN_GLOBAL_SPECS.get(str(g["name"]), ("", 0, ""))[2]
-        in ("exe/slus_004_22", "emi/etc/game/00")
+        and str(g.get("owner", "")) in ("exe/slus_004_22", "emi/etc/game/00")
     ]
     seen: set[int] = set()
     for base in (root / "src", root / "include"):
@@ -981,12 +979,12 @@ def _check_grown_span_coverage(
                     f"port-manifest: D_{addr:08X} lies inside grown global {name} (+0x{addr - start:X}) with no alias"
                 )
                 break
-    grown_names = {str(g["name"]) for g in grown_globals}
+    grown_names = set(grown_struct_layouts)
     for key, entry in sorted(aliases.items()):
         parent = str(entry.get("parent", ""))
         if parent and parent not in grown_names:
             missing.append(
-                f"port-manifest: alias {key} ({entry.get('symbol', '')}) references parent {parent!r} not in grown_globals"
+                f"port-manifest: alias {key} ({entry.get('symbol', '')}) references parent {parent!r} not in grown_struct_layouts"
             )
     return missing
 
@@ -1375,12 +1373,10 @@ def build_manifest(root: Path) -> dict[str, object]:
         "aliases": aliases,
         "code_trampolines": _code_trampolines(root, trampoline_funcs),
         "data_only_overlays": _data_only_overlays(images),
-        "grown_globals": grown_globals,
         "grown_struct_layouts": _grown_struct_layouts(grown_globals, aliases),
         "images": images,
         "overlay_slots": _overlay_slots(images),
         "schema": SCHEMA_VERSION,
-        "schema_version": SCHEMA_VERSION_NUM,
         "sdk_names": _sdk_names(root),
     }
 
@@ -1499,7 +1495,7 @@ def main() -> int:
     if args.check:
         missing = _check_grown_span_coverage(
             root,
-            manifest["grown_globals"],  # type: ignore[arg-type]
+            manifest["grown_struct_layouts"],  # type: ignore[arg-type]
             manifest["aliases"],  # type: ignore[arg-type]
         )
         if missing:

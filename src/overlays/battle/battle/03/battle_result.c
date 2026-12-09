@@ -294,8 +294,8 @@ MATCH void Battle_ReloadMusicBank(void) {
                 if ((flag & 0x10u) != 0u) {
                     g_EmiStreamFlags = state | 0x60u;
                 }
-                template_id = g_BGMTracks[action].bank_slot;
-                D_801463B0  = template_id;
+                template_id           = g_BGMTracks[action].bank_slot;
+                g_Battle.step_counter = template_id;
                 EMI_ArchiveLoad(template_id);
             } else {
                 g_Battle.outcome.result |= BATTLE_RESULT_NO_BGM;

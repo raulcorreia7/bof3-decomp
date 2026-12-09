@@ -184,19 +184,13 @@ extern u16*              D_800B4A68;
 /* D_800B65F8 */
 extern BattleSelection   g_BattleSelections[];
 /* D_80143F00 */
-extern volatile u8       D_80145F18[];
-extern u8                D_80145F20[];
 /* One-field views of the same records: the party records (stride 0x140) and the
  * enemy records (stride 0x118), each anchored at the field the retail symbol
  * names. */
-extern u8                D_80145FB2[];
 /* FAKE: Battle_RoundEndStartRound and Battle_GetActionLock only match with the flags cell as its own volatile word. */
 extern volatile u32      D_80145FB8[][80];
-extern u8                D_80145FCC[];
 extern u8                D_801462F6[];
-extern u16               D_80146388;
 /* The active record's 0x118 result cells. */
-extern volatile u16      D_801463B0;
 extern volatile u8       D_801463BA;
 extern u32               D_801463D0;
 /* D_801463D8 */

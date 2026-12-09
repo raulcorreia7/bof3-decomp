@@ -31,7 +31,7 @@ MATCH void BMagic_SilenceStart(void) {
                 g_BattleEffects[slot].pos.x.fixed  = g_BattleEnemyBattlers[i].pos.x.fixed;
                 g_BattleEffects[slot].pos.y.fixed  = g_BattleEnemyBattlers[i].pos.y.fixed;
                 g_BattleEffects[slot].pos.z.fixed  = g_BattleEnemyBattlers[i].pos.z.fixed + 0x800000;
-                g_BattleEffects[slot].pos.z.part.integer += ENCOUNTER_ENEMIES[g_BattleEnemyBattlers[i].type].height;
+                COORD_INT(g_BattleEffects[slot].pos.z) += ENCOUNTER_ENEMIES[g_BattleEnemyBattlers[i].type].height;
                 SELF(PartyMember)->param.timer += 1;
             }
         }

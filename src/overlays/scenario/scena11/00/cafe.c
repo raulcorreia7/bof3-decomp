@@ -70,13 +70,13 @@ MATCH void Scene_CafeRun(void) {
             g_GameState = &g_Game.members[0];
             SELF_SET(&g_Game.members[0]);
             g_ScenarioState.sub_step = 7;
-            D_80145FA8 |= 0x40;
+            g_Game.members[0].u.field.flags |= 0x40;
             break;
         }
         case 8:
             g_GameState = &g_Game.members[0];
             SELF_SET(&g_Game.members[0]);
-            D_80145FA8 &= 0xBF;
+            g_Game.members[0].u.field.flags &= 0xBF;
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
             SND_SeqFadeOut(0, 1, 4, 0x1E);
             g_ScenarioState.sub_step = 9;
@@ -127,7 +127,7 @@ MATCH void Scene_CafeRun(void) {
         case 0xF:
             g_GameState = &g_Game.members[0];
             SELF_SET(&g_Game.members[0]);
-            D_80145FA8 &= 0xBF;
+            g_Game.members[0].u.field.flags &= 0xBF;
             SND_SeqFadeOut(0, 1, 4, 0x1E);
             Scene_SetupParty(5);
             g_ScenarioState.sub_step = 0x10;
