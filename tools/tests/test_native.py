@@ -307,3 +307,109 @@ def test_slots_isolate_resident_images_and_support_lifecycle(tmp_path) -> None:
         check=True,
     )
     subprocess.run([str(exe)], check=True)
+
+
+def test_state_regions_reset_data_and_bss_and_expose_pointer_spans(tmp_path) -> None:
+    import subprocess
+
+    from build.native import (
+        parse_mutable_globals,
+        pointer_chunk_symbol,
+        slots_header_text,
+        slots_text,
+        state_and_pointer_lines,
+        state_chunk_symbol,
+    )
+
+    sample = (
+        "typedef struct { int a; void* p; } Pair;\n"
+        "const int g_ReadOnly = 7;\n"
+        "PORT(const) int g_HostReadOnly = 9;\n"
+        "const char* g_MutPtrToConst = 0;\n"
+        "const char* const g_ConstPtr = 0;\n"
+        "static int s_Data = 42;\n"
+        "static int s_Bss;\n"
+        "static Pair s_Pairs[3] = {{1, 0}, {2, 0}, {3, 0}};\n"
+    )
+    vars_ = parse_mutable_globals(sample)
+    assert [(v.name, v.has_init) for v in vars_] == [
+        ("g_MutPtrToConst", True),
+        ("s_Data", True),
+        ("s_Bss", False),
+        ("s_Pairs", True),
+    ]
+    structs = {"Pair": ("struct", "int a; void* p;")}
+    image = "emi/battle/battle/15"
+    lines, sc, pc = state_and_pointer_lines(image, "u0", vars_, structs)
+    assert sc == 4
+    assert pc == 2
+    root = repo_layout().root
+    w = world(root, ["exe/slus_004_22", image])
+    (tmp_path / "native_slots.h").write_text(slots_header_text(), encoding="utf-8")
+    (tmp_path / "slots.c").write_text(
+        slots_text(
+            w,
+            {},
+            state_chunks={image: [(state_chunk_symbol(image, "u0"), sc)]},
+            ptr_chunks={image: [(pointer_chunk_symbol(image, "u0"), pc)]},
+        ),
+        encoding="utf-8",
+    )
+    (tmp_path / "unit.c").write_text(
+        '#include "native_slots.h"\n'
+        "#define PORT(x) x\n" + sample + "\n".join(lines) + "\n"
+        "void mutate_unit(void) { s_Data = 99; s_Bss = 123; s_Pairs[1].a = 77; s_Pairs[2].p = (void*)&s_Data; }\n"
+        "int check_unit_initial(void) { return s_Data == 42 && s_Bss == 0 && s_Pairs[1].a == 2 && s_Pairs[2].p == 0; }\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "driver.c").write_text(
+        "#include <assert.h>\n"
+        "#include <string.h>\n"
+        '#include "native_slots.h"\n'
+        "extern void mutate_unit(void);\n"
+        "extern int check_unit_initial(void);\n"
+        "int main(void) {\n"
+        "    int b15 = -1, i;\n"
+        "    for (i = 0; i < native_image_count; i++) {\n"
+        '        if (strcmp(native_images[i].id, "emi/battle/battle/15") == 0) b15 = i;\n'
+        "    }\n"
+        "    assert(b15 >= 0);\n"
+        "    assert(native_images[b15].state_chunk_count == 1);\n"
+        "    assert(native_images[b15].state_chunks[0].count == 4);\n"
+        "    assert(native_images[b15].pointer_chunk_count == 1);\n"
+        "    assert(native_images[b15].pointer_chunks[0].count == 2);\n"
+        "    assert(native_images[b15].pointer_chunks[0].spans[1].count == 3ul);\n"
+        "    assert(native_images[b15].pointer_chunks[0].spans[1].field_offset > 0ul);\n"
+        "    native_state_capture_init();\n"
+        "    assert(check_unit_initial());\n"
+        "    mutate_unit();\n"
+        "    assert(!check_unit_initial());\n"
+        "    native_image_reset(b15);\n"
+        "    assert(check_unit_initial());\n"
+        "    mutate_unit();\n"
+        "    native_slot_load(b15);\n"
+        "    native_state_reset_all();\n"
+        "    assert(check_unit_initial());\n"
+        "    assert(native_slot_current[native_images[b15].slot] == -1);\n"
+        "    return 0;\n"
+        "}\n",
+        encoding="utf-8",
+    )
+    exe = tmp_path / "test_state"
+    subprocess.run(
+        [
+            "cc",
+            "-std=gnu90",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            f"-I{tmp_path}",
+            str(tmp_path / "slots.c"),
+            str(tmp_path / "unit.c"),
+            str(tmp_path / "driver.c"),
+            "-o",
+            str(exe),
+        ],
+        check=True,
+    )
+    subprocess.run([str(exe)], check=True)

@@ -192,6 +192,474 @@ class SlotExport(NamedTuple):
     source: str | None = None
 
 
+class MutableVar(NamedTuple):
+    """One file-scope mutable global variable (for state-reset and save-state metadata)."""
+
+    name: str
+    c_type: str
+    dims: str
+    has_init: bool
+
+
+_STATE_SKIP_KW = frozenset(
+    {
+        "return",
+        "extern",
+        "typedef",
+        "goto",
+        "else",
+        "case",
+        "default",
+        "break",
+        "continue",
+        "do",
+        "if",
+        "for",
+        "while",
+        "switch",
+        "ASSERT_SIZE",
+        "ASSERT_OFFSET",
+        "FAKE_ALIAS_DECL",
+    }
+)
+_STATE_VAR_DECL = re.compile(
+    r"^(?:(?:static|volatile|const|PORT\(\s*const\s*\))\s+)*"
+    r"(?:(?:struct|union|enum)\s+)?"
+    r"([A-Za-z_]\w*(?:\s*(?:\*|const|volatile|PORT\(\s*const\s*\)))*)"
+    r"(?:\s+|(?<=\*))"
+    r"(?:"
+    r"\(\s*\*\s*([A-Za-z_]\w*)\s*((?:\[[^\]]*\])*)\s*\)\s*\([^;{}]*\)"
+    r"|([A-Za-z_]\w*)\s*((?:\[[^\]]*\])*)"
+    r")"
+    r"(?:\s*ALIGNED\([^)]*\))?"
+    r"\s*(=|;)"
+)
+_PSYQ_PRIM_TYPES = frozenset(
+    {
+        "POLY_FT4",
+        "POLY_G4",
+        "POLY_F4",
+        "POLY_GT4",
+        "POLY_FT3",
+        "POLY_G3",
+        "POLY_F3",
+        "DR_MODE",
+        "DR_TPAGE",
+        "DR_AREA",
+        "DR_OFFSET",
+        "DR_ENV",
+        "TILE",
+        "SPRT",
+        "SPRT_8",
+        "SPRT_16",
+        "LINE_F2",
+        "LINE_G2",
+        "LINE_F3",
+        "LINE_G3",
+        "LINE_F4",
+        "LINE_G4",
+    }
+)
+_PTR_TYPEDEFS = frozenset(
+    {
+        "Callback",
+        "CellDrawCallback",
+        "BundleOpcodeCallback",
+        "SceneActorCallback",
+        "OT_TYPE",
+        "O_TAG",
+        "uptr",
+        "sptr",
+    }
+)
+_TYPEDEF_RECORD = re.compile(r"typedef\s+(struct|union)\s*(\w*)\s*\{")
+
+
+def _strip_blocks_at_depth0(raw: str) -> str:
+    """Strip comments and collapse ``{...}`` blocks at brace depth 0 to ``{}``."""
+    txt = COMMENT.sub(lambda m: "\n" * m.group(0).count("\n"), raw)
+    out: list[str] = []
+    depth = 0
+    in_str: str | None = None
+    i = 0
+    n = len(txt)
+    while i < n:
+        ch = txt[i]
+        if in_str:
+            if ch == "\\" and i + 1 < n:
+                i += 2
+                continue
+            if ch == in_str:
+                in_str = None
+            if depth == 0:
+                out.append(ch)
+            i += 1
+            continue
+        if ch in ('"', "'"):
+            in_str = ch
+            if depth == 0:
+                out.append(ch)
+            i += 1
+            continue
+        if ch == "{":
+            if depth == 0:
+                out.append("{}")
+            depth += 1
+            i += 1
+            continue
+        if ch == "}":
+            depth = max(0, depth - 1)
+            i += 1
+            continue
+        if depth == 0:
+            out.append(ch)
+        i += 1
+    return "".join(out)
+
+
+def _strip_preprocessor(txt: str) -> str:
+    lines: list[str] = []
+    in_pp = False
+    for line in txt.splitlines():
+        s = line.strip()
+        if in_pp:
+            in_pp = s.endswith("\\")
+            continue
+        if s.startswith("#"):
+            in_pp = s.endswith("\\")
+            continue
+        lines.append(line)
+    return "\n".join(lines)
+
+
+def _depth0_inc_c_paths(root: Path, path: Path) -> list[Path]:
+    """Return ``.inc.c`` files ``#include``d at file scope (brace depth 0) in ``path``."""
+    flat_txt = _strip_blocks_at_depth0(path.read_text(errors="replace"))
+    found: list[Path] = []
+    for name in INCLUDE.findall(flat_txt):
+        if not name.endswith(".inc.c"):
+            continue
+        for folder in (path.parent, root / "src", root / "include"):
+            cand = folder / name
+            if cand.is_file():
+                found.append(cand.resolve())
+                break
+    return found
+
+
+def parse_mutable_globals(text: str) -> list[MutableVar]:
+    """Return deduplicated file-scope non-``const`` variable definitions from C source ``text``."""
+    flat_txt = _strip_preprocessor(_strip_blocks_at_depth0(text))
+    by_name: dict[str, MutableVar] = {}
+    const_names: set[str] = set()
+    for stmt in re.split(r";|\{\}", flat_txt):
+        s = " ".join(stmt.split()).strip()
+        if not s or s.startswith(("extern ", "typedef ", "ASSERT_", "FAKE_ALIAS_DECL")):
+            continue
+        eq = s.find("=")
+        has_init = eq >= 0
+        head = s[: eq + 1] if has_init else s + ";"
+        # Ignore function prototypes (parens outside `(*name)` / `PORT(...)` / `ALIGNED(...)` / `[...]`).
+        no_brackets = re.sub(r"\[[^\]]*\]", "", head)
+        if (
+            "(" in no_brackets
+            and "(*" not in no_brackets
+            and "PORT(" not in no_brackets
+            and "ALIGNED(" not in no_brackets
+        ):
+            continue
+        m = _STATE_VAR_DECL.match(head)
+        if not m:
+            continue
+        is_fnptr = m[2] is not None
+        name = m[2] or m[4]
+        dims = m[3] if is_fnptr else m[5]
+        if name in _STATE_SKIP_KW:
+            continue
+        full_prefix = head[: m.start(2) if is_fnptr else m.start(4)]
+        if is_fnptr:
+            is_const = bool(
+                re.search(r"\(\s*\*\s*(?:const|PORT\(\s*const\s*\))\b", head)
+            )
+            ty = "Callback"
+        else:
+            last_star = full_prefix.rfind("*")
+            if last_star >= 0:
+                tail = full_prefix[last_star + 1 :]
+                is_const = bool(re.search(r"\bconst\b|PORT\(\s*const\s*\)", tail))
+            else:
+                is_const = bool(
+                    re.search(r"\bconst\b|PORT\(\s*const\s*\)", full_prefix)
+                )
+            ty = re.sub(
+                r"\b(?:static|const|volatile|struct|union|enum)\b|PORT\(\s*const\s*\)",
+                "",
+                full_prefix,
+            ).strip()
+            ty = " ".join(ty.split())
+        if is_const:
+            const_names.add(name)
+            by_name.pop(name, None)
+            continue
+        if name in const_names:
+            continue
+        prev = by_name.get(name)
+        if prev is None:
+            by_name[name] = MutableVar(name, ty, dims, has_init)
+        elif has_init and not prev.has_init:
+            by_name[name] = prev._replace(has_init=True)
+    return list(by_name.values())
+
+
+def _unit_mutable_globals(root: Path, src: str) -> list[MutableVar]:
+    """Return file-scope mutable globals defined in ``src`` and any file-scope ``.inc.c`` it includes."""
+    path = (root / src).resolve()
+    if not path.is_file():
+        return []
+    combined: dict[str, MutableVar] = {}
+    for p in [path, *_depth0_inc_c_paths(root, path)]:
+        for var in parse_mutable_globals(p.read_text(errors="replace")):
+            prev = combined.get(var.name)
+            if prev is None or (var.has_init and not prev.has_init):
+                combined[var.name] = var
+    return list(combined.values())
+
+
+@functools.cache
+def _load_struct_defs(root: Path) -> dict[str, tuple[str, str]]:
+    """Return ``name -> (struct|union, body)`` for every typedef record in ``include/`` and ``src/``."""
+    out: dict[str, tuple[str, str]] = {}
+    for base in (root / "include", root / "src"):
+        if not base.is_dir():
+            continue
+        for p in sorted(base.rglob("*.h")):
+            if "psyq" in p.parts:
+                continue
+            text = COMMENT.sub(" ", p.read_text(errors="replace"))
+            for m in _TYPEDEF_RECORD.finditer(text):
+                depth, i = 1, m.end()
+                while depth and i < len(text):
+                    depth += (text[i] == "{") - (text[i] == "}")
+                    i += 1
+                nm = re.match(r"\s*(\w+)\s*;", text[i:])
+                if nm:
+                    out[nm[1]] = (m[1], text[m.end() : i - 1])
+    return out
+
+
+def _split_record_members(body: str) -> list[str]:
+    out: list[str] = []
+    cur: list[str] = []
+    depth = 0
+    for ch in body:
+        if ch == "{":
+            depth += 1
+            cur.append(ch)
+        elif ch == "}":
+            depth = max(0, depth - 1)
+            cur.append(ch)
+        elif ch == ";" and depth == 0:
+            s = " ".join("".join(cur).split()).strip()
+            if s:
+                out.append(s)
+            cur = []
+        else:
+            cur.append(ch)
+    return out
+
+
+def _pointer_paths_for_record(
+    structs: dict[str, tuple[str, str]],
+    kind: str,
+    body: str,
+    seen: frozenset[str],
+) -> list[str]:
+    """Return member paths (e.g. ``script``, ``ot[8]``, ``members[3].linked``) for every pointer/tag field."""
+    results: list[str] = []
+    for decl in _split_record_members(body):
+        if decl.startswith("#"):
+            continue
+        nm = re.match(
+            r"^(struct|union)\s*(?:\w+\s*)?\{(.*)\}\s*([A-Za-z_]\w*)((?:\[[^\]]*\])*)$",
+            decl,
+            re.S,
+        )
+        if nm:
+            sub = _pointer_paths_for_record(structs, nm[1], nm[2], seen)
+            for sp in sub:
+                results.append(f"{nm[3]}{nm[4]}.{sp}")
+            if kind == "union" and sub:
+                break
+            continue
+        fm = re.match(
+            r"^.*\(\s*\*\s*([A-Za-z_]\w*)((?:\[[^\]]*\])*)\s*\)\s*\([^)]*\)$", decl
+        )
+        if fm:
+            results.append(f"{fm[1]}{fm[2]}")
+            if kind == "union":
+                break
+            continue
+        m = re.match(
+            r"^(?:(?:const|volatile|struct|union|enum)\s+)*([A-Za-z_]\w*)(\s*\*.*|\s+.*)$",
+            decl,
+        )
+        if not m:
+            continue
+        base_ty, rest = m[1], m[2].strip()
+        hit_union = False
+        for part in rest.split(","):
+            part = part.strip()
+            pm = re.match(
+                r"^((?:\*\s*(?:const|volatile)?\s*)*)([A-Za-z_]\w*)((?:\[[^\]]*\])*)$",
+                part,
+            )
+            if not pm:
+                continue
+            stars, fname, fdims = pm[1].strip(), pm[2], pm[3]
+            if stars or base_ty in _PTR_TYPEDEFS:
+                results.append(f"{fname}{fdims}")
+                if kind == "union":
+                    hit_union = True
+                    break
+            elif base_ty in _PSYQ_PRIM_TYPES:
+                results.append(f"{fname}{fdims}.tag")
+                if kind == "union":
+                    hit_union = True
+                    break
+            elif base_ty in structs and base_ty not in seen:
+                sub_kind, sub_body = structs[base_ty]
+                sub = _pointer_paths_for_record(
+                    structs, sub_kind, sub_body, seen | {base_ty}
+                )
+                for sp in sub:
+                    results.append(f"{fname}{fdims}.{sp}")
+                if kind == "union" and sub:
+                    hit_union = True
+                    break
+        if hit_union:
+            break
+    return results
+
+
+def _pointer_span_inits(
+    var: MutableVar, structs: dict[str, tuple[str, str]]
+) -> list[str]:
+    """Return C initializer strings ``{ base, count, stride, field_offset }`` for ``var``."""
+    ty = var.c_type
+    ndims = len(re.findall(r"\[[^\]]*\]", var.dims))
+    elem0 = var.name + "[0]" * ndims
+    # Direct pointer or pointer-sized typedef (Callback, OT_TYPE, O_TAG, uptr, sptr).
+    if "*" in ty or ty in _PTR_TYPEDEFS:
+        if ndims == 0:
+            return [
+                f"{{(void*)&{var.name}, 1ul, (unsigned long)sizeof({var.name}), 0ul}}"
+            ]
+        return [
+            f"{{(void*)&{elem0}, (unsigned long)(sizeof({var.name}) / sizeof({elem0})), "
+            f"(unsigned long)sizeof({elem0}), 0ul}}"
+        ]
+    if ty in _PSYQ_PRIM_TYPES:
+        if ndims == 0:
+            return [
+                f"{{(void*)&{var.name}, 1ul, (unsigned long)sizeof({var.name}), "
+                f"NATIVE_OFFSETOF({ty}, tag)}}"
+            ]
+        return [
+            f"{{(void*)&{elem0}, (unsigned long)(sizeof({var.name}) / sizeof({elem0})), "
+            f"(unsigned long)sizeof({elem0}), NATIVE_OFFSETOF({ty}, tag)}}"
+        ]
+    if ty not in structs:
+        return []
+    paths = _pointer_paths_for_record(structs, *structs[ty], frozenset({ty}))
+    if not paths:
+        return []
+    spans: list[str] = []
+    for path in paths:
+        # Check for an array segment inside the struct path (e.g. `ot[8]` or `members[3].linked`).
+        am = re.match(r"^([^.\[]+(?:\.[^.\[]+)*)\[([^\]]+)\](?:\.(.*))?$", path)
+        if not am:
+            if ndims == 0:
+                spans.append(
+                    f"{{(void*)&{var.name}, 1ul, (unsigned long)sizeof({var.name}), "
+                    f"NATIVE_OFFSETOF({ty}, {path})}}"
+                )
+            else:
+                spans.append(
+                    f"{{(void*)&{elem0}, (unsigned long)(sizeof({var.name}) / sizeof({elem0})), "
+                    f"(unsigned long)sizeof({elem0}), NATIVE_OFFSETOF({ty}, {path})}}"
+                )
+            continue
+        arr_field, dim_expr, tail = am[1], am[2].strip(), am[3]
+        if ndims == 0:
+            if not tail:
+                spans.append(
+                    f"{{(void*)&{var.name}.{arr_field}[0], "
+                    f"(unsigned long)(sizeof({var.name}.{arr_field}) / sizeof({var.name}.{arr_field}[0])), "
+                    f"(unsigned long)sizeof({var.name}.{arr_field}[0]), 0ul}}"
+                )
+            else:
+                spans.append(
+                    f"{{(void*)&{var.name}.{arr_field}[0], "
+                    f"(unsigned long)(sizeof({var.name}.{arr_field}) / sizeof({var.name}.{arr_field}[0])), "
+                    f"(unsigned long)sizeof({var.name}.{arr_field}[0]), "
+                    f"(unsigned long)((const char*)&((({ty}*)0)->{arr_field}[0].{tail}) - "
+                    f"(const char*)&((({ty}*)0)->{arr_field}[0]))}}"
+                )
+        elif dim_expr.isdigit():
+            for k in range(int(dim_expr)):
+                member = f"{arr_field}[{k}].{tail}" if tail else f"{arr_field}[{k}]"
+                spans.append(
+                    f"{{(void*)&{elem0}, (unsigned long)(sizeof({var.name}) / sizeof({elem0})), "
+                    f"(unsigned long)sizeof({elem0}), NATIVE_OFFSETOF({ty}, {member})}}"
+                )
+    return spans
+
+
+def state_chunk_symbol(image: str, chunk_id: str) -> str:
+    return f"native_state_{slug(image)}_{chunk_id}"
+
+
+def pointer_chunk_symbol(image: str, chunk_id: str) -> str:
+    return f"native_ptrs_{slug(image)}_{chunk_id}"
+
+
+def state_and_pointer_lines(
+    image: str,
+    chunk_id: str,
+    variables: list[MutableVar],
+    structs: dict[str, tuple[str, str]],
+) -> tuple[list[str], int, int]:
+    """Return C definitions for one unit's ``NativeStateRegion[]`` and ``NativePointerSpan[]``."""
+    lines: list[str] = []
+    state_count = len(variables)
+    if variables:
+        sym = state_chunk_symbol(image, chunk_id)
+        lines.append("")
+        lines.append("/* Mutable global state regions (native_slots.h). */")
+        lines.append(f"const NativeStateRegion {sym}[{state_count}] = {{")
+        for var in variables:
+            has_init = 1 if var.has_init else 0
+            lines.append(
+                f'    {{(void*)&{var.name}, (unsigned long)sizeof({var.name}), "{var.name}", {has_init}}},'
+            )
+        lines.append("};")
+    span_inits: list[str] = []
+    for var in variables:
+        span_inits.extend(_pointer_span_inits(var, structs))
+    ptr_count = len(span_inits)
+    if span_inits:
+        psym = pointer_chunk_symbol(image, chunk_id)
+        lines.append("")
+        lines.append(
+            "/* 64-bit pointer spans inside mutable globals (native_slots.h). */"
+        )
+        lines.append(f"const NativePointerSpan {psym}[{ptr_count}] = {{")
+        for init in span_inits:
+            lines.append(f"    {init},")
+        lines.append("};")
+    return lines, state_count, ptr_count
+
+
 def slug(image: str) -> str:
     """Return the identifier suffix of an image: ``emi/battle/battle/03`` -> ``emi_battle_battle_03``."""
     return re.sub(r"\W", "_", image)
@@ -450,6 +918,8 @@ def data_text(
     calls: list[str] = [],  # noqa: B006
     slot_exports: list[SlotExport] = [],  # noqa: B006
     routed_data: set[str] = set(),  # noqa: B006
+    structs: dict[str, tuple[str, str]] | None = None,
+    state_out: dict[str, int] | None = None,
 ) -> tuple[str, list[str]]:
     """Return an image's generated data unit and the rows it cannot define."""
     spans = c_spans(root, image)
@@ -541,20 +1011,25 @@ def data_text(
     included_list = list(
         dict.fromkeys(h for s in sources for h in included_headers(root / s, root))
     )
+    dc_vars = parse_mutable_globals("\n".join(lines))
+    state_block: list[str] = []
+    if dc_vars and structs is not None:
+        state_block, sc, pc = state_and_pointer_lines(image, "data", dc_vars, structs)
+        if state_out is not None:
+            state_out["state"] = sc
+            state_out["ptrs"] = pc
+    need_slots_hdr = bool(calls or slot_exports or state_block)
     head = [
         f"/* Generated by tools/build/native.py: the data of {image} that no C defines. */",
         '#include "prefix.h"',
+        *(('#include "native_slots.h"',) if need_slots_hdr else ()),
         *(f'#include "{h.as_posix()}"' for h in included_list),
     ]
-    if calls:
-        head += [
-            "",
-            "/* By-address calls into other images, through the slot runtime (native/slots.c). */",
-            "typedef void (*NativeFn)(void);",
-            "NativeFn native_slot_find(unsigned long addr, const char* name, const char* caller);",
-        ]
-    exports = export_lines(image, slot_exports, emit_typedef=not calls)
-    return "\n".join([*head, "", *lines, "", *calls, *exports]) + "\n", left
+    exports = export_lines(image, slot_exports, emit_typedef=False)
+    return (
+        "\n".join([*head, "", *lines, "", *calls, *exports, *state_block]) + "\n",
+        left,
+    )
 
 
 def emit(
@@ -624,6 +1099,10 @@ def emit(
                 all_exports[image][("func", addr)] = SlotExport(
                     "func", addr, 0, n, source
                 )
+    structs = _load_struct_defs(root)
+    state_chunks: dict[str, list[tuple[str, int]]] = defaultdict(list)
+    ptr_chunks: dict[str, list[tuple[str, int]]] = defaultdict(list)
+    unit_idx_by_image: dict[str, int] = defaultdict(int)
     listing = []
     for image, source, _ in units:
         if image not in spelled:
@@ -637,17 +1116,20 @@ def emit(
         dlines = unit_data_decls.get((image, source), [])
         uses_slot = (image, source) in unit_uses_slot_data
         extra_hdr = extra_unit_hdrs.get((image, source), "")
+        uid = f"u{unit_idx_by_image[image]}"
+        unit_idx_by_image[image] += 1
+        u_vars = _unit_mutable_globals(root, source)
+        state_block, sc, pc = state_and_pointer_lines(image, uid, u_vars, structs)
+        if sc:
+            state_chunks[image].append((state_chunk_symbol(image, uid), sc))
+        if pc:
+            ptr_chunks[image].append((pointer_chunk_symbol(image, uid), pc))
+        need_slots_hdr = bool(unit_exports or uses_slot or state_block)
         pre_headers = (
             "".join(
                 f'#include "{h.as_posix()}"\n'
                 for h in included_headers(root / source, root)
                 if h.suffix == ".h" and _has_include_guard(h)
-            )
-            + (
-                "\n/* By-address data in other overlay slots (native/slots.c). */\n"
-                + "void* native_slot_data(unsigned long addr, const char* name, const char* caller);\n"
-                if uses_slot
-                else ""
             )
             + (
                 "\n/* Interior-offset and owner data exports. */\n"
@@ -661,21 +1143,23 @@ def emit(
                 else ""
             )
             + extra_hdr
-            if (macros or dlines or uses_slot or extra_hdr)
+            if (macros or dlines or extra_hdr)
             else ""
         )
         undefs = "".join(f"#undef {name}\n" for name, _ in macros) if macros else ""
-        ex_block = export_lines(image, unit_exports)
+        ex_block = export_lines(image, unit_exports, emit_typedef=False)
         folder = out / flat(image)
         wrapper = folder / source.removeprefix("src/").replace("/", "+")
         write_if_changed(
             wrapper,
             f"/* Generated by tools/build/native.py: one unit of {image}. */\n"
             f'#include "prefix.h"\n'
+            + ('#include "native_slots.h"\n' if need_slots_hdr else "")
             + pre_headers
             + f'#include "{(root / source).as_posix()}"\n'
             + undefs
-            + ("\n".join(ex_block) + "\n" if ex_block else ""),
+            + ("\n".join(ex_block) + "\n" if ex_block else "")
+            + ("\n".join(state_block) + "\n" if state_block else ""),
         )
         listing.append(
             f"{wrapper.as_posix()}\t{(root / source).parent.as_posix()}\t{image}\n"
@@ -686,6 +1170,7 @@ def emit(
     }
     for image in images:
         dc_exports = [ex for ex in slot_table[image] if ex.source is None]
+        dc_counts: dict[str, int] = {}
         text, _ = data_text(
             root,
             w,
@@ -695,7 +1180,17 @@ def emit(
             calls[image],
             dc_exports,
             routed_data[image],
+            structs=structs,
+            state_out=dc_counts,
         )
+        if dc_counts.get("state"):
+            state_chunks[image].append(
+                (state_chunk_symbol(image, "data"), dc_counts["state"])
+            )
+        if dc_counts.get("ptrs"):
+            ptr_chunks[image].append(
+                (pointer_chunk_symbol(image, "data"), dc_counts["ptrs"])
+            )
         unit = out / flat(image) / "data.c"
         write_if_changed(unit, text)
         listing.append(
@@ -721,7 +1216,10 @@ def emit(
     if host_sdk:
         emit_host_sdk(root, out / "psyq", shutil.which("clang"))
     write_if_changed(out / "native_slots.h", slots_header_text())
-    write_if_changed(out / "slots.c", slots_text(w, slot_table))
+    write_if_changed(
+        out / "slots.c",
+        slots_text(w, slot_table, state_chunks=state_chunks, ptr_chunks=ptr_chunks),
+    )
     write_if_changed(out / "stub_platform.c", stub_text(root, images))
     write_if_changed(out / "sources.tsv", "".join(listing))
     return 0
@@ -1643,7 +2141,7 @@ def slot_data(
 
 
 def slots_header_text() -> str:
-    """Return the public header ``native_slots.h`` for the slot runtime."""
+    """Return the public header ``native_slots.h`` for the slot runtime and state metadata."""
     return "\n".join(
         [
             "/* Generated by tools/build/native.py: public interface to the native overlay slot runtime. */",
@@ -1655,6 +2153,8 @@ def slots_header_text() -> str:
             "#endif",
             "",
             "#define NATIVE_MODULE_ID_NONE 0u",
+            "#define NATIVE_OFFSETOF(type, member) \\",
+            "    ((unsigned long)((const char*)&(((type*)0)->member) - (const char*)0))",
             "",
             "typedef void (*NativeFn)(void);",
             "",
@@ -1665,16 +2165,44 @@ def slots_header_text() -> str:
             "    const void* const* data;",
             "} NativeExport;",
             "",
+            "typedef struct NativeStateRegion {",
+            "    void*         ptr;",
+            "    unsigned long size;",
+            "    const char*   name;",
+            "    int           has_init;",
+            "} NativeStateRegion;",
+            "",
+            "typedef struct NativeStateChunk {",
+            "    const NativeStateRegion* regions;",
+            "    int                      count;",
+            "} NativeStateChunk;",
+            "",
+            "typedef struct NativePointerSpan {",
+            "    void*         base;",
+            "    unsigned long count;",
+            "    unsigned long stride;",
+            "    unsigned long field_offset;",
+            "} NativePointerSpan;",
+            "",
+            "typedef struct NativePointerChunk {",
+            "    const NativePointerSpan* spans;",
+            "    int                      count;",
+            "} NativePointerChunk;",
+            "",
             "typedef struct NativeImage {",
-            "    const char*         id;",
-            "    const char*         disc_id;",
-            "    unsigned int        module_id;",
-            "    int                 slot;",
-            "    int                 is_resident;",
-            "    unsigned long       lo;",
-            "    unsigned long       hi;",
-            "    const NativeExport* exports;",
-            "    int                 count;",
+            "    const char*               id;",
+            "    const char*               disc_id;",
+            "    unsigned int              module_id;",
+            "    int                       slot;",
+            "    int                       is_resident;",
+            "    unsigned long             lo;",
+            "    unsigned long             hi;",
+            "    const NativeExport*       exports;",
+            "    int                       count;",
+            "    const NativeStateChunk*   state_chunks;",
+            "    int                       state_chunk_count;",
+            "    const NativePointerChunk* pointer_chunks;",
+            "    int                       pointer_chunk_count;",
             "} NativeImage;",
             "",
             "extern const NativeImage native_images[];",
@@ -1686,6 +2214,9 @@ def slots_header_text() -> str:
             "void     native_slot_unload(int image);",
             "void     native_slot_unload_range(unsigned long lo, unsigned long hi);",
             "void     native_slot_reset(void);",
+            "void     native_state_capture_init(void);",
+            "void     native_image_reset(int image);",
+            "void     native_state_reset_all(void);",
             "NativeFn native_slot_find(unsigned long addr, const char* name, const char* caller);",
             "void*    native_slot_data(unsigned long addr, const char* name, const char* caller);",
             "",
@@ -1699,14 +2230,23 @@ def slots_header_text() -> str:
     )
 
 
-def slots_text(w: World, exports_by_image: dict[str, list[SlotExport]]) -> str:
-    """Return the slot runtime: per image its exported functions and data, the slots and the lookup.
+def slots_text(
+    w: World,
+    exports_by_image: dict[str, list[SlotExport]],
+    state_chunks: dict[str, list[tuple[str, int]]] | None = None,
+    ptr_chunks: dict[str, list[tuple[str, int]]] | None = None,
+) -> str:
+    """Return the slot runtime: per image its exports, mutable state/pointer metadata, slots, and lookup.
 
     Resident images each hold a dedicated slot never shared with overlays; non-resident overlays
     share a slot per load address ``lo``. ``native_slot_load`` records which image holds its slot;
     ``native_slot_unload_range`` evicts non-resident overlays overlapping a transfer range;
     ``native_slot_reset`` restores resident slots and clears all overlay slots to ``-1``.
+    ``native_state_capture_init`` snapshots initial ``.data`` bytes once; ``native_image_reset``
+    and ``native_state_reset_all`` restore mutable ``.data`` and zero ``.bss``.
     """
+    state_chunks = state_chunks or {}
+    ptr_chunks = ptr_chunks or {}
     resident = w.resident or frozenset({"exe/slus_004_22", "emi/etc/game/00"})
     resident_images = [i for i in w.images if i in resident]
     overlay_addrs = sorted({w.ranges[i][0] for i in w.images if i not in resident})
@@ -1728,6 +2268,7 @@ def slots_text(w: World, exports_by_image: dict[str, list[SlotExport]]) -> str:
         "/* Generated by tools/build/native.py from config/symbols: the overlay slots. */",
         "#include <stdio.h>",
         "#include <stdlib.h>",
+        "#include <string.h>",
         '#include "native_slots.h"',
         "",
     ]
@@ -1751,6 +2292,26 @@ def slots_text(w: World, exports_by_image: dict[str, list[SlotExport]]) -> str:
                         f"    {{0x{ex.addr:08X}u, 0x{ex.size:X}u, 0, &{sym}}},"
                     )
             lines.append("};")
+        schunks = state_chunks.get(image, [])
+        for sym, cnt in schunks:
+            lines.append(f"extern const NativeStateRegion {sym}[{cnt}];")
+        if schunks:
+            lines.append(
+                f"static const NativeStateChunk native_state_chunks_{index}[] = {{"
+            )
+            for sym, cnt in schunks:
+                lines.append(f"    {{{sym}, {cnt}}},")
+            lines.append("};")
+        pchunks = ptr_chunks.get(image, [])
+        for sym, cnt in pchunks:
+            lines.append(f"extern const NativePointerSpan {sym}[{cnt}];")
+        if pchunks:
+            lines.append(
+                f"static const NativePointerChunk native_ptr_chunks_{index}[] = {{"
+            )
+            for sym, cnt in pchunks:
+                lines.append(f"    {{{sym}, {cnt}}},")
+            lines.append("};")
         lo, hi = w.ranges[image]
         disc_id = w.disc_ids.get(image, "")
         mod_id = w.module_ids.get(image)
@@ -1759,7 +2320,13 @@ def slots_text(w: World, exports_by_image: dict[str, list[SlotExport]]) -> str:
         table.append(
             f'    {{"{image}", "{disc_id}", {mod_lit}, {slot_of_image[image]}, {is_res}, '
             f"0x{lo:08X}u, 0x{hi:08X}u, "
-            + (f"native_exports_{index}, {len(items)}" if items else "0, 0")
+            + (f"native_exports_{index}, {len(items)}, " if items else "0, 0, ")
+            + (
+                f"native_state_chunks_{index}, {len(schunks)}, "
+                if schunks
+                else "0, 0, "
+            )
+            + (f"native_ptr_chunks_{index}, {len(pchunks)}" if pchunks else "0, 0")
             + "},"
         )
     current = ", ".join(str(x) for x in initial)
@@ -1772,6 +2339,95 @@ def slots_text(w: World, exports_by_image: dict[str, list[SlotExport]]) -> str:
         f"const int native_slot_count = {num_slots};",
         f"static const int native_slot_initial[{num_slots}] = {{{current}}};",
         f"int native_slot_current[{num_slots}] = {{{current}}};",
+        "",
+        "static unsigned char* native_init_snapshot = 0;",
+        f"static unsigned long  native_image_init_offset[{len(w.images)}];",
+        "static int            native_init_captured = 0;",
+        "",
+        "/* Capture initial bytes of every initialized mutable global once before SYS_Main runs. */",
+        "void native_state_capture_init(void) {",
+        "    unsigned long total = 0ul;",
+        "    unsigned long pos = 0ul;",
+        "    int i, c, r;",
+        "    if (native_init_captured) {",
+        "        return;",
+        "    }",
+        "    for (i = 0; i < native_image_count; i++) {",
+        "        const NativeImage* img = &native_images[i];",
+        "        native_image_init_offset[i] = total;",
+        "        for (c = 0; c < img->state_chunk_count; c++) {",
+        "            const NativeStateChunk* ch = &img->state_chunks[c];",
+        "            for (r = 0; r < ch->count; r++) {",
+        "                if (ch->regions[r].has_init) {",
+        "                    total += ch->regions[r].size;",
+        "                }",
+        "            }",
+        "        }",
+        "    }",
+        "    if (total > 0ul) {",
+        "        native_init_snapshot = (unsigned char*)malloc((size_t)total);",
+        "        if (native_init_snapshot == 0) {",
+        '            fprintf(stderr, "native: out of memory capturing %lu initial state bytes\\n", total);',
+        "            abort();",
+        "        }",
+        "        for (i = 0; i < native_image_count; i++) {",
+        "            const NativeImage* img = &native_images[i];",
+        "            for (c = 0; c < img->state_chunk_count; c++) {",
+        "                const NativeStateChunk* ch = &img->state_chunks[c];",
+        "                for (r = 0; r < ch->count; r++) {",
+        "                    const NativeStateRegion* reg = &ch->regions[r];",
+        "                    if (reg->has_init && reg->size > 0ul) {",
+        "                        memcpy(native_init_snapshot + pos, reg->ptr, (size_t)reg->size);",
+        "                        pos += reg->size;",
+        "                    }",
+        "                }",
+        "            }",
+        "        }",
+        "    }",
+        "    native_init_captured = 1;",
+        "}",
+        "",
+        "/* Restore one image's mutable .data to initial bytes and zero its .bss. */",
+        "void native_image_reset(int image) {",
+        "    const NativeImage* img;",
+        "    unsigned long pos;",
+        "    int c, r;",
+        "    if (image < 0 || image >= native_image_count) {",
+        "        return;",
+        "    }",
+        "    if (!native_init_captured) {",
+        "        native_state_capture_init();",
+        "    }",
+        "    img = &native_images[image];",
+        "    pos = native_image_init_offset[image];",
+        "    for (c = 0; c < img->state_chunk_count; c++) {",
+        "        const NativeStateChunk* ch = &img->state_chunks[c];",
+        "        for (r = 0; r < ch->count; r++) {",
+        "            const NativeStateRegion* reg = &ch->regions[r];",
+        "            if (reg->size == 0ul) {",
+        "                continue;",
+        "            }",
+        "            if (reg->has_init) {",
+        "                memcpy(reg->ptr, native_init_snapshot + pos, (size_t)reg->size);",
+        "                pos += reg->size;",
+        "            } else {",
+        "                memset(reg->ptr, 0, (size_t)reg->size);",
+        "            }",
+        "        }",
+        "    }",
+        "}",
+        "",
+        "/* Cold restart: restore all mutable globals across every image and reset slot state. */",
+        "void native_state_reset_all(void) {",
+        "    int i;",
+        "    if (!native_init_captured) {",
+        "        native_state_capture_init();",
+        "    }",
+        "    for (i = 0; i < native_image_count; i++) {",
+        "        native_image_reset(i);",
+        "    }",
+        "    native_slot_reset();",
+        "}",
         "",
         "/* The EMI load hook: the image (an index of native_images) now holds its slot. */",
         "void native_slot_load(int image) {",
@@ -1905,6 +2561,8 @@ def stub_text(root: Path, images: list[str]) -> str:
             "",
             "extern unsigned int g_FrameCount;",
             "extern void SYS_Main(void);",
+            "extern void native_state_capture_init(void);",
+            "extern void native_state_reset_all(void);",
             "",
             "static unsigned char s_psx_ram[0x200000];",
             "/* 1 KiB scratchpad + margin for 64-bit ScratchPad pointer growth (sizeof == 0x408). */",
@@ -1939,6 +2597,9 @@ def stub_text(root: Path, images: list[str]) -> str:
             *(f"void {n}(void);\nvoid {n}(void) {{}}" for n in void_stubs),
             "",
             "int main(void) {",
+            "    /* Exercise initial-state capture and full cold reset across all 427 images. */",
+            "    native_state_capture_init();",
+            "    native_state_reset_all();",
             "    /* Seed BIOS kernel TCB pointer at 0x0110 (read by SYS_ThreadInit). */",
             "    s_psx_ram[0x110] = 0x00u;",
             "    s_psx_ram[0x111] = 0x10u;",
