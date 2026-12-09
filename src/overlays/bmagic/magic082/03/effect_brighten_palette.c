@@ -124,8 +124,8 @@ MATCH static void BMagic_SteroidsRingUpdate(void) {
 /* func_801EF720 */
 MATCH static void BMagic_SteroidsRingDrawDisc(void) {
     POLY_G3* prim;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     s16*     shade;
     s32      i;
     s32      tpage;
@@ -155,8 +155,8 @@ MATCH static void BMagic_SteroidsRingDrawDisc(void) {
         g_ScratchPadVectors[0].vz = 0;
         SetPolyG3(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
-        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
-                      (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (s32*)&prim->x0,
+                      (s32*)&prim->x1, (s32*)&prim->x2, &depth, &flag);
         setRGB0(prim, shade[0], shade[0], shade[0]);
         setRGB1(prim, shade[1], shade[2], shade[3]);
         setRGB2(prim, shade[1], shade[2], shade[3]);
@@ -170,8 +170,8 @@ MATCH static void BMagic_SteroidsRingDrawDisc(void) {
 /* func_801EFA00 */
 MATCH static void BMagic_SteroidsRingDrawBand(void) {
     POLY_G4* prim;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     s32      i;
     s32      tpage;
 
@@ -204,7 +204,7 @@ MATCH static void BMagic_SteroidsRingDrawBand(void) {
         SetPolyG4(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                      &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
                       &depth, &flag);
         setRGB0(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);
         setRGB1(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);

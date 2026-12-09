@@ -238,8 +238,8 @@ MATCH static void Area_MyriaStationDoorDrawPart(s32 frame) {
     u16*      slot;
     s32       part;
     s32       i;
-    long      depth;
-    long      flag;
+    s32       depth;
+    s32       flag;
 
     part = D_801F52E8[frame][0];
     if (part >= D_801F52E9[frame][0]) {
@@ -258,7 +258,7 @@ MATCH static void Area_MyriaStationDoorDrawPart(s32 frame) {
             g_ScratchPadVectors[i].vz = slot[3] + 0x180 - D_801F4F14[part].cells[i][2] * 64;
         }
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                      &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
                       &depth, &flag);
         Area_ApplyTileToQuad(D_801F4F14[part].cell, prim, 1);
         Area_CellAddPrim(TO_COORD(D_801F4F14[part].x) + (D_1F800038 << 9), TO_COORD(D_801F4F14[part].y), 0,
@@ -375,8 +375,8 @@ MATCH static void Area_MyriaStationPanelDraw(s32 half, s32 value) {
     s32       i;
     s32       j;
     s8        factor;
-    long      p;
-    long      flag;
+    s32       p;
+    s32       flag;
 
     factor = g_AreaMyriaStationPanelShifts[half];
     g_ScratchPad.screen[0] =
@@ -397,8 +397,8 @@ MATCH static void Area_MyriaStationPanelDraw(s32 half, s32 value) {
             g_ScratchPadVectors[j].vz = D_801F5310[i][j].z;
         }
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
-                      &p, &flag);
+                      &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3, &p,
+                      &flag);
         Area_ApplyTileToQuad(D_801F5358[SELF(Actor)->param.value][half][i], prim, 1);
         i++;
         Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, (s8)value, sizeof(POLY_FT4));
@@ -473,8 +473,8 @@ call:
 /* func_801F45E0 */
 MATCH void Area_Update(void) {
     POLY_FT4* prim;
-    long      depth;
-    long      flag;
+    s32       depth;
+    s32       flag;
     s32       i;
     s32       y;
     s32       x;
@@ -505,7 +505,7 @@ MATCH void Area_Update(void) {
         g_ScratchPadVectors[1].vz = -Area_HeightSample(x1, y1) / 2;
         g_ScratchPadVectors[3].vz = -Area_HeightSample(x1, y1) / 2 + 0x180;
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                      &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
                       &depth, &flag);
         Area_ApplyTileToQuad((0x179 << 16) | (0x11D - i), prim, 1);
         GFX_AddPrim(GFX_LAYER_FIELD_SCENE, sizeof(POLY_FT4));

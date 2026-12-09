@@ -8,8 +8,8 @@
 /* func_801EF5D4 */
 MATCH void BMagic_LightningBoltDrawBand(s16 band_height, u16 radius, u16 jitter_mask) {
     POLY_G4* prim;
-    long     p;
-    long     flag;
+    s32      p;
+    s32      flag;
     s32      tpage;
     s32      i;
 
@@ -55,8 +55,8 @@ MATCH void BMagic_LightningBoltDrawBand(s16 band_height, u16 radius, u16 jitter_
             setRGB3(prim, 1, 1, 1);
         }
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
-                      &p, &flag);
+                      &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3, &p,
+                      &flag);
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_G4));
         prim = GFX_CURSOR(POLY_G4);
         g_ScratchPadVectors[0].vy -= g_ScratchPad.cells.halves[6] * 2;
@@ -74,8 +74,8 @@ MATCH void BMagic_LightningBoltDrawBand(s16 band_height, u16 radius, u16 jitter_
             setRGB3(prim, 1, 1, 1);
         }
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
-                      &p, &flag);
+                      &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3, &p,
+                      &flag);
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_G4));
         prim = GFX_CURSOR(POLY_G4);
         g_ScratchPadVectors[0].vy += g_ScratchPad.cells.halves[6] * 4;
@@ -93,8 +93,8 @@ MATCH void BMagic_LightningBoltDrawBand(s16 band_height, u16 radius, u16 jitter_
             setRGB3(prim, 1, 1, 1);
         }
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
-                      &p, &flag);
+                      &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3, &p,
+                      &flag);
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_G4));
         prim = GFX_CURSOR(POLY_G4);
         g_ScratchPadVectors[0].vy += g_ScratchPad.cells.halves[6];
@@ -112,8 +112,8 @@ MATCH void BMagic_LightningBoltDrawBand(s16 band_height, u16 radius, u16 jitter_
             setRGB3(prim, 1, 1, 1);
         }
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
-                      &p, &flag);
+                      &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3, &p,
+                      &flag);
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_G4));
         g_ScratchPadVectors[0].vy -= g_ScratchPad.cells.halves[6] * 3;
     }
@@ -126,8 +126,8 @@ MATCH void BMagic_LightningBoltDrawArcs(void) {
     s16*     d;
     s16*     cell;
     s16*     vec;
-    long     p;
-    long     flag;
+    s32      p;
+    s32      flag;
     u8       page;
     s32      tpage;
     s32      i;
@@ -151,7 +151,7 @@ MATCH void BMagic_LightningBoltDrawArcs(void) {
             prim = GFX_CURSOR(LINE_G2);
             SetLineG2(prim);
             PSX_SET_SEMI_TRANSPARENT(prim);
-            RotTransPers(g_ScratchPadVectors, (long*)&prim->x0, &p, &flag);
+            RotTransPers(g_ScratchPadVectors, (s32*)&prim->x0, &p, &flag);
             if RANDOM_MASK (1) {
                 g_ScratchPadHalves[0] = RANDOM_MASK(0x1F) + 0xA0;
             } else {
@@ -162,7 +162,7 @@ MATCH void BMagic_LightningBoltDrawArcs(void) {
             cell[0] = page << 8;
             vec[1]  = FIXED_MUL(rsin(page << 8), cell[-1]);
             vec[2]  = -(i << 6);
-            RotTransPers((SVECTOR*)vec, (long*)&prim->x1, &p, &flag);
+            RotTransPers((SVECTOR*)vec, (s32*)&prim->x1, &p, &flag);
             setRGB0(prim, cell[1], cell[1], 32);
             cell[1] = (rand() + 0x40) & 0x3F;
             setRGB1(prim, cell[1], cell[1], 32);

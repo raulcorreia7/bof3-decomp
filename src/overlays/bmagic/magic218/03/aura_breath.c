@@ -132,8 +132,8 @@ MATCH void BMagic_AuraBreathDomeFade(void) {
 /* func_801EF250 */
 MATCH static void BMagic_AuraBreathDomeDraw(void) {
     POLY_FT4* poly;
-    long      depth;
-    long      flag;
+    s32       depth;
+    s32       flag;
     s32       tpage;
     s32       x;
     s32       y;
@@ -187,8 +187,8 @@ MATCH static void BMagic_AuraBreathDomeDraw(void) {
                    (((i & 1) + (ring - 1) / 4 * 2) << 6) + 0x3F,
                    g_BMagicAuraBreathRingHeights[ring - 1] - 1 + g_BMagicAuraBreathRingStarts[ring - 1]);
             RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                          &g_ScratchPadVectors[3], (long*)&poly->x0, (long*)&poly->x1, (long*)&poly->x2,
-                          (long*)&poly->x3, &depth, &flag);
+                          &g_ScratchPadVectors[3], (s32*)&poly->x0, (s32*)&poly->x1, (s32*)&poly->x2, (s32*)&poly->x3,
+                          &depth, &flag);
             setRGB0(poly, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);
             Area_CellAddPrim(x, y, 1, sizeof(POLY_FT4));
         }

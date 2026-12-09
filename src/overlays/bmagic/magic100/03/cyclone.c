@@ -204,7 +204,7 @@ MATCH static void BMagic_CycloneUpperMatrix(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;
-    long    flags;
+    s32     flags;
 
     ;
     PushMatrix();
@@ -219,8 +219,8 @@ MATCH static void BMagic_CycloneUpperMatrix(void) {
 /* func_801EF4E8 */
 MATCH static void BMagic_CycloneFunnelDraw(void) {
     POLY_G4* prim;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     s32      tpage;
     s32      i;
     s16      phase;
@@ -259,7 +259,7 @@ MATCH static void BMagic_CycloneFunnelDraw(void) {
         setRGB2(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);
         setRGB3(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                      &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
                       &depth, &flag);
         Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_G4));
     }
@@ -270,7 +270,7 @@ MATCH static void BMagic_CycloneGroundMatrix(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;
-    long    flags;
+    s32     flags;
 
     PushMatrix();
     setVector(&rot, 0, 0, 0);
@@ -288,8 +288,8 @@ MATCH static void BMagic_CycloneGroundMatrix(void) {
 /* func_801EF9D4 */
 MATCH static void BMagic_CycloneFunnelDrawGround(void) {
     POLY_G4* prim;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     s32      tpage;
     s32      i;
     s16      phase;
@@ -324,7 +324,7 @@ MATCH static void BMagic_CycloneFunnelDrawGround(void) {
         setRGB2(prim, 1, 1, 1);
         setRGB3(prim, 1, 1, 1);
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                      &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
                       &depth, &flag);
         GFX_AddPrim(BMAGIC_LAYER_BEHIND_BATTLERS, sizeof(POLY_G4));
     }

@@ -5,7 +5,7 @@
 MATCH void Actor_BuildTransformMatrix(MATRIX* matrix) {
     SVECTOR vertex;
     SVECTOR rotation;
-    long    flag;
+    s32     flag;
     Actor*  work;
 
     work = SELF(Actor);

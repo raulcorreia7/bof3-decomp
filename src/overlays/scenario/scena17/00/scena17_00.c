@@ -613,9 +613,9 @@ MATCH static void Scene_EndingDrawIris(s32 scale, s32 shade) {
     SVECTOR  rot;
     SVECTOR  axis;
     MATRIX   mtx;
-    long     flag;
-    long     p;
-    long     sxy;
+    s32      flag;
+    s32      p;
+    s32      sxy;
     POLY_G3* tri;
     POLY_F4* quad;
     u16      radius;
@@ -650,8 +650,8 @@ MATCH static void Scene_EndingDrawIris(s32 scale, s32 shade) {
         tri = GFX_CURSOR(POLY_G3);
         setPolyG3(tri);
         PSX_SET_SEMI_TRANSPARENT(tri);
-        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&tri->x0,
-                      (long*)&tri->x1, (long*)&tri->x2, &p, &sxy);
+        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (s32*)&tri->x0,
+                      (s32*)&tri->x1, (s32*)&tri->x2, &p, &sxy);
         setRGB0(tri, 0, 0, 0);
         setRGB1(tri, col, col, col);
         setRGB2(tri, col, col, col);
@@ -662,8 +662,8 @@ MATCH static void Scene_EndingDrawIris(s32 scale, s32 shade) {
         quad = GFX_CURSOR(POLY_F4);
         setPolyF4(quad);
         PSX_SET_SEMI_TRANSPARENT(quad);
-        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&quad->x0,
-                      (long*)&quad->x2, (long*)&quad->x3, &p, &sxy);
+        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (s32*)&quad->x0,
+                      (s32*)&quad->x2, (s32*)&quad->x3, &p, &sxy);
         quad->x0 = tri->x1;
         quad->x1 = tri->x2;
         quad->y0 = tri->y1;

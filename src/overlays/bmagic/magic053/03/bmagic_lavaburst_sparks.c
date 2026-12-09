@@ -23,8 +23,8 @@ MATCH void BMagic_LavaburstSparkFade(void) {
 MATCH void BMagic_LavaburstRecordDraw(void) {
     POLY_FT4* prim;
     u16*      clut;
-    long      depth;
-    long      flag;
+    s32       depth;
+    s32       flag;
     s32       tpage;
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 320, 256);
@@ -48,7 +48,7 @@ MATCH void BMagic_LavaburstRecordDraw(void) {
     setUVWH(prim, 0, 128, 32, 32);
     setRGB0(prim, D_1F80000A, D_1F80000A, D_1F80000A);
     RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3],
-                  (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &depth, &flag);
+                  (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3, &depth, &flag);
     GFX_AddPrim(BMAGIC_LAYER_BEHIND_BATTLERS, sizeof(POLY_FT4));
 }
 

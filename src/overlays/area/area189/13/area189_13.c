@@ -165,11 +165,11 @@ MATCH void func_801F2DE0(void) {
 
             /* This draw buffer's packet of the pair. */
             prim                      = (POLY_FT4*)(g_GfxBufferIndex * sizeof(POLY_FT4) + (uptr)cells);
-            *(long*)&prim->x0         = *(long*)D_1F800034;
+            *(s32*)&prim->x0          = *(s32*)D_1F800034;
             g_ScratchPadVectors[1].vx = (ux = g_ScratchPadVectors[0].vx) + 0x80;
             D_1F80001C.vy = uy = g_ScratchPadVectors[0].vy;
             corner             = D_1F800010;
-            D_1F80001C.vz      = -(((*(long*)corner << 16) >> 24) * 16);
+            D_1F80001C.vz      = -(((*(s32*)corner << 16) >> 24) * 16);
             setVector(&g_ScratchPadVectors[2], ux, uy + 0x80, -(corner[2] * 16));
             /* The far corner reads the first corner's x again. */
             ux = g_ScratchPadVectors[0].vx;
@@ -223,8 +223,8 @@ MATCH static void Area_DesertMapSkyFollow(void) {
     SVECTOR* vertex;
     u16*     screen;
     TILE*    tile;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     s32      tpage;
     u8       count;
     u8*      script;
@@ -258,7 +258,7 @@ MATCH static void Area_DesertMapSkyFollow(void) {
     vertex->vx                = (s16)(((((g_AreaScrollTargetX - 1) & 0xFFFFFF) + 1) >> 9) - AREA_CELL_ORIGIN);
     g_ScratchPadVectors[0].vy = (s16)(((((g_AreaScrollTargetY - 1) & 0xFFFFFF) + 1) >> 9) - AREA_CELL_ORIGIN);
     g_ScratchPadVectors[0].vz = (s16)(-COORD_INT(g_Game.members[0].pos.z) / 2);
-    RotTransPers(vertex, (long*)screen, &depth, &flag);
+    RotTransPers(vertex, (s32*)screen, &depth, &flag);
 
     SELF(Actor)->screen_x = 0xA0;
     if (g_Game.members[0].vars[2] != 0) {
@@ -721,14 +721,14 @@ MATCH void Area_DesertMapLeaderStart(void) {
 /* Project the leader onto the screen, then pick its next step from the two scenario flags. */
 /* func_801F5038 */
 MATCH void Area_DesertMapLeaderProject(void) {
-    u8*  flags;
-    long depth;
-    long flag;
+    u8* flags;
+    s32 depth;
+    s32 flag;
 
     setVector(&g_ScratchPadVectors[0], (s16)(((((g_AreaScrollTargetX - 1) & 0xFFFFFF) + 1) >> 9) - AREA_CELL_ORIGIN),
               (s16)(((((g_AreaScrollTargetY - 1) & 0xFFFFFF) + 1) >> 9) - AREA_CELL_ORIGIN),
               -COORD_INT(SELF(Actor)->pos.z) / 2);
-    RotTransPers(&g_ScratchPadVectors[0], (long*)D_1F800034, &depth, &flag);
+    RotTransPers(&g_ScratchPadVectors[0], (s32*)D_1F800034, &depth, &flag);
 
     flags                 = g_SaveData.scene_flag_rows[SCENARIO_DESERT_OF_DEATH];
     SELF(Actor)->screen_y = D_1F800034[1];

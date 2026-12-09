@@ -696,7 +696,7 @@ MATCH static void BMagic_PushGroundMatrix(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;
-    long    flags;
+    s32     flags;
     s16     height;
 
     PushMatrix();
@@ -716,7 +716,7 @@ MATCH static void BMagic_PushTargetMatrix(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;
-    long    flags;
+    s32     flags;
 
     PushMatrix();
     rot.vz = 0;
@@ -728,8 +728,8 @@ MATCH static void BMagic_PushTargetMatrix(void) {
 /* func_801F13D4 */
 MATCH static void BMagic_DrawShadow(void) {
     POLY_G3* prim;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     s32      i;
     s32      tpage;
 
@@ -749,8 +749,8 @@ MATCH static void BMagic_DrawShadow(void) {
                   FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.halves[0]), 0);
         g_ScratchPadVectors[1].vz = 0;
         g_ScratchPadVectors[0].vz = 0;
-        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
-                      (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (s32*)&prim->x0,
+                      (s32*)&prim->x1, (s32*)&prim->x2, &depth, &flag);
         PSX_SET_NEUTRAL_RGB(prim);
         setRGB1(prim, 1, 1, 1);
         setRGB2(prim, 1, 1, 1);

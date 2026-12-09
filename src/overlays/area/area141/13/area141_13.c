@@ -93,8 +93,8 @@ MATCH void Area_RyuDreamTilesFade(void) {
 
 MATCH void func_801F3234(void) {
     TILE_1* tile;
-    long    depth;
-    long    flag;
+    s32     depth;
+    s32     flag;
     s32     shade;
     s32     i;
     s32     j;
@@ -127,7 +127,7 @@ MATCH void func_801F3234(void) {
             g_ScratchPadVectors[0].vy = (SELF(Actor)->pos.y.fixed >> 9) - AREA_CELL_ORIGIN +
                                         (rcos((j << 8) + (u8)(g_FrameCount << 4) * D_801F47F4[i & 1]) >> 6) * 3;
             g_ScratchPadVectors[0].vz = -SELF(Actor)->pos.z.fixed / 2 - (u8)(SELF(Actor)->timer - i * 16) * 2;
-            RotTransPers(&g_ScratchPadVectors[0], (long*)&tile->x0, &depth, &flag);
+            RotTransPers(&g_ScratchPadVectors[0], (s32*)&tile->x0, &depth, &flag);
             Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(TILE_1));
         }
     }

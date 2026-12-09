@@ -168,7 +168,7 @@ MATCH static void BMagic_BlizzardShardSetMatrix(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;
-    long    flags;
+    s32     flags;
 
     PushMatrix();
     setVector(&rot, SELF(PartyMember)->vars[3], SELF(PartyMember)->vars[4], 0);
@@ -179,8 +179,8 @@ MATCH static void BMagic_BlizzardShardSetMatrix(void) {
 MATCH static void BMagic_BlizzardShardDrawCrystal(void) {
     POLY_FT3* tri;
     POLY_FT4* quad;
-    long      depth;
-    long      flag;
+    s32       depth;
+    s32       flag;
     s32       j;
     s32       tpage;
     s32       x;
@@ -213,8 +213,8 @@ MATCH static void BMagic_BlizzardShardDrawCrystal(void) {
         setTPage(tri, TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 832, 256);
         setClut(tri, 0, 506);
         setUV3(tri, j * 64 + 32, 64, j * 64, 96, (j + 1) * 64 - 1, 96);
-        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&tri->x0,
-                      (long*)&tri->x1, (long*)&tri->x2, &depth, &flag);
+        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (s32*)&tri->x0,
+                      (s32*)&tri->x1, (s32*)&tri->x2, &depth, &flag);
         g_ScratchPad.cells.halves[7] = 128 - j * 16;
         setRGB0(tri, g_ScratchPad.cells.halves[7], g_ScratchPad.cells.halves[7], g_ScratchPad.cells.halves[7]);
         Area_CellAddPrim(x, y, 0, sizeof(POLY_FT3));
@@ -237,7 +237,7 @@ MATCH static void BMagic_BlizzardShardDrawCrystal(void) {
         setClut(quad, 0, 506);
         setUV4(quad, j * 64, 96, j * 64 + 152, 96, j * 64, 159, j * 64 + 152, 159);
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                      &g_ScratchPadVectors[3], (long*)&quad->x0, (long*)&quad->x1, (long*)&quad->x2, (long*)&quad->x3,
+                      &g_ScratchPadVectors[3], (s32*)&quad->x0, (s32*)&quad->x1, (s32*)&quad->x2, (s32*)&quad->x3,
                       &depth, &flag);
         setRGB0(quad, g_ScratchPad.cells.halves[7], g_ScratchPad.cells.halves[7], g_ScratchPad.cells.halves[7]);
         Area_CellAddPrim(x, y, 0, sizeof(POLY_FT4));
@@ -250,8 +250,8 @@ MATCH static void BMagic_BlizzardShardDrawCrystal(void) {
 /* func_801EFB3C */
 MATCH static void BMagic_BlizzardShardDrawFan(void) {
     POLY_G3* prim;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     s32      i;
     s32      tpage;
 
@@ -271,8 +271,8 @@ MATCH static void BMagic_BlizzardShardDrawFan(void) {
         SetPolyG3(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
         GFX_STEP_TRIANGLE_FAN(i << 9, g_ScratchPad.cells.halves[0]);
-        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
-                      (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (s32*)&prim->x0,
+                      (s32*)&prim->x1, (s32*)&prim->x2, &depth, &flag);
         setRGB0(prim, g_ScratchPad.cells.halves[7], g_ScratchPad.cells.halves[7], g_ScratchPad.cells.halves[5]);
         setRGB1(prim, g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[7], g_ScratchPad.cells.halves[6]);
         setRGB2(prim, g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[7], g_ScratchPad.cells.halves[6]);
@@ -289,8 +289,8 @@ MATCH static void BMagic_BlizzardShardDrawFan(void) {
 /* func_801EFDF4 */
 MATCH static void BMagic_DrawGlowRing(void) {
     POLY_G4* prim;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     s32      i;
 
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256), NULL);
@@ -317,7 +317,7 @@ MATCH static void BMagic_DrawGlowRing(void) {
         g_ScratchPadVectors[3].vx = FIXED_MUL(rsin(i << 9), GLOW_RING_INNER);
         g_ScratchPadVectors[3].vy = FIXED_MUL(rcos(i << 9), GLOW_RING_INNER);
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                      &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
                       &depth, &flag);
         setRGB0(prim, 1, 1, 1);
         setRGB1(prim, 1, 1, 1);

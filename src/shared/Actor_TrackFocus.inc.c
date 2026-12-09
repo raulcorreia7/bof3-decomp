@@ -3,9 +3,9 @@
 MATCH void Actor_TrackFocus(void) {
     SVECTOR* vertex;
     u16*     screen;
-    long     depth;
-    long     flag;
-    long     result;
+    s32      depth;
+    s32      flag;
+    s32      result;
     u16      other;
     Actor*   work;
     Actor*   item;
@@ -15,7 +15,7 @@ MATCH void Actor_TrackFocus(void) {
     vertex->vx                 = (s16)((g_Game.members[0].pos.x.fixed >> 9) - AREA_CELL_ORIGIN);
     g_ScratchPad.vectors[0].vy = (s16)((g_Game.members[0].pos.y.fixed >> 9) - AREA_CELL_ORIGIN);
     g_ScratchPad.vectors[0].vz = (s16)((-COORD_INT(g_Game.members[0].pos.z)) / 2);
-    result                     = RotTransPers(vertex, (long*)screen, &depth, &flag);
+    result                     = RotTransPers(vertex, (s32*)screen, &depth, &flag);
     work                       = SELF(Actor);
     work->screen_depth         = result;
     work->screen_x             = screen[0];

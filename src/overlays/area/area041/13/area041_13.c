@@ -71,8 +71,8 @@ MATCH void Area_SlideDraw(void) {
     POLY_FT4* prim;
     SVECTOR*  quad;
     s32       i;
-    long      depth;
-    long      flag;
+    s32       depth;
+    s32       flag;
 
     i    = 0;
     quad = g_ScratchPadVectors;
@@ -86,8 +86,8 @@ MATCH void Area_SlideDraw(void) {
         quad[0].vz = quad[1].vz = -0x200;
         quad[2].vz = quad[3].vz = -0x80;
 
-        RotTransPers4(&quad[0], &quad[1], &quad[2], &quad[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2,
-                      (long*)&prim->x3, &depth, &flag);
+        RotTransPers4(&quad[0], &quad[1], &quad[2], &quad[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2,
+                      (s32*)&prim->x3, &depth, &flag);
         Area_ApplyTileToQuad(D_801F42D4[i], prim, 1);
         Area_CellAddPrim((SELF(Actor)->pos.x.fixed + AREA_CELL_ORIGIN) << 9,
                          (SELF(Actor)->pos.y.fixed + (i << 7) + (AREA_CELL_ORIGIN + AREA_CELL_HALF)) << 9, 1,
@@ -106,8 +106,8 @@ MATCH static void Area_SlideDrawTop(void) {
     SVECTOR*  corner1;
     SVECTOR*  corner2;
     SVECTOR*  corner3;
-    long      depth;
-    long      flag;
+    s32       depth;
+    s32       flag;
 
     prim = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
@@ -124,8 +124,8 @@ MATCH static void Area_SlideDrawTop(void) {
     quad->vz = corner1->vz = -0x160;
     corner2->vz = corner3->vz = -0xE0;
 
-    RotTransPers4(quad, corner1, corner2, corner3, (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2,
-                  (long*)&prim->x3, &depth, &flag);
+    RotTransPers4(quad, corner1, corner2, corner3, (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
+                  &depth, &flag);
     Area_ApplyTileToQuad((0xBD50u << 16) | 0x00F9u, prim, 1);
     Area_CellAddPrim((SELF(Actor)->pos.x.fixed + AREA_CELL_ORIGIN) << 9, (SELF(Actor)->pos.y.fixed + 0x40C0) << 9, 1,
                      sizeof(POLY_FT4));
@@ -216,8 +216,8 @@ MATCH void Area_ToppleCrash(void) {
     POLY_FT4* prim;
     SVECTOR*  quad;
     u16*      sxy;
-    long      p;
-    long      flag;
+    s32       p;
+    s32       flag;
     s32       i;
 
     if (D_801F4334[SELF(Actor)->timer] != 0) {
@@ -235,7 +235,7 @@ MATCH void Area_ToppleCrash(void) {
         setVector(quad, SELF(Actor)->pos.x.fixed + D_801F4344[i] * 0x80 + (s8)D_801F4354[i] * SELF(Actor)->timer * 8,
                   SELF(Actor)->pos.y.fixed + D_801F4344[i + 1] * 0x80 + (s8)D_801F4354[i + 1] * SELF(Actor)->timer * 8,
                   COORD_INT(SELF(Actor)->pos.z));
-        RotTransPers(quad, (long*)sxy, &p, &flag);
+        RotTransPers(quad, (s32*)sxy, &p, &flag);
         prim->x0 = prim->x2 = sxy[0] - SELF(Actor)->timer;
         prim->y0 = prim->y1 = SPAD(0)->screen[1] - SELF(Actor)->timer;
         prim->x1 = prim->x3 = sxy[0] + SELF(Actor)->timer;
@@ -262,8 +262,8 @@ MATCH void Area_ToppleDrawFallen(void) {
     u8*       cell_x;
     s16       vz;
     s32       i;
-    long      depth;
-    long      flag;
+    s32       depth;
+    s32       flag;
 
     i      = 0;
     quad   = g_ScratchPadVectors;
@@ -280,8 +280,8 @@ MATCH void Area_ToppleDrawFallen(void) {
         quad[1].vy = quad[3].vy = (*cell_y << 7) - (AREA_CELL_ORIGIN + AREA_CELL_HALF);
         quad[0].vz = quad[1].vz = quad[2].vz = quad[3].vz = vz;
 
-        RotTransPers4(&quad[0], &quad[1], &quad[2], &quad[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2,
-                      (long*)&prim->x3, &depth, &flag);
+        RotTransPers4(&quad[0], &quad[1], &quad[2], &quad[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2,
+                      (s32*)&prim->x3, &depth, &flag);
         Area_ApplyTileToQuad((0xBD50u << 16) | D_801F4370[i], prim, 1);
         Area_CellAddPrim(*cell_x << 16, *cell_y << 16, 0, sizeof(POLY_FT4));
         cell_y += 2;
@@ -296,8 +296,8 @@ MATCH static void Area_ToppleDrawTilted(s32 angle) {
     SVECTOR   pos;
     SVECTOR   rot;
     MATRIX    matrix;
-    long      flag;
-    long      depth;
+    s32       flag;
+    s32       depth;
     POLY_FT4* prim;
     s32       i;
 
@@ -324,7 +324,7 @@ MATCH static void Area_ToppleDrawTilted(s32 angle) {
         g_ScratchPadVectors[0].vz = g_ScratchPadVectors[1].vz = -0x180;
         g_ScratchPadVectors[2].vz = g_ScratchPadVectors[3].vz = 0;
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                      &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
                       &depth, &flag);
         Area_ApplyTileToQuad(D_801F42D4[i], prim, 1);
         Area_CellAddPrim((SELF(Actor)->pos.x.fixed + AREA_CELL_ORIGIN) << 9,

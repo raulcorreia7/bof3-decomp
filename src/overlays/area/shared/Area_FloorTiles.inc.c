@@ -3,8 +3,8 @@
 MATCH static void Area_FloorTilesDraw(s32 depth, s32 height) {
     SVECTOR*  quad;
     POLY_FT4* prim;
-    long      p;
-    long      flag;
+    s32       p;
+    s32       flag;
     s32       i;
 
     i    = 0;
@@ -18,8 +18,8 @@ MATCH static void Area_FloorTilesDraw(s32 depth, s32 height) {
         quad[1].vx = quad[3].vx = ((g_AreaFloorTileCells[i].x - 0x80) << 7) | AREA_CELL_HALF;
         quad[2].vy = quad[3].vy = ((g_AreaFloorTileCells[i].y - 0x80) << 7) + (s16)(height - AREA_CELL_HALF);
         quad[0].vz = quad[1].vz = quad[2].vz = quad[3].vz = depth;
-        RotTransPers4(&quad[0], &quad[1], &quad[2], &quad[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2,
-                      (long*)&prim->x3, &p, &flag);
+        RotTransPers4(&quad[0], &quad[1], &quad[2], &quad[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2,
+                      (s32*)&prim->x3, &p, &flag);
         Area_ApplyTileToQuad(AREA_QUAD_PART_WORD | (height << 16), prim, 1);
         Area_CellAddPrim(TO_COORD(g_AreaFloorTileCells[i].x), TO_COORD(g_AreaFloorTileCells[i].y),
                          g_AreaFloorTileCells[i].z, sizeof(POLY_FT4));

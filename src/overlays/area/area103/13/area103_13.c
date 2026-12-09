@@ -629,8 +629,8 @@ MATCH void Area_ZubloSceneDrawPatch(s32 phase) {
     LightPillarQuad* quad;
     u8               tile;
     u8               page;
-    long             depth;
-    long             flag;
+    s32              depth;
+    s32              flag;
 
     if ((g_AreaDrawFlags & AREA_DRAW_CELL_LAYERS) == 0) {
         return;
@@ -678,12 +678,12 @@ MATCH void Area_ZubloSceneDrawPatch(s32 phase) {
 
         if (D_801F5994[i].page != 0) {
             RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                          &g_ScratchPadVectors[3], (long*)&prim->x1, (long*)&prim->x0, (long*)&prim->x3,
-                          (long*)&prim->x2, &depth, &flag);
+                          &g_ScratchPadVectors[3], (s32*)&prim->x1, (s32*)&prim->x0, (s32*)&prim->x3, (s32*)&prim->x2,
+                          &depth, &flag);
         } else {
             RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                          &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2,
-                          (long*)&prim->x3, &depth, &flag);
+                          &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
+                          &depth, &flag);
         }
         quad = &D_801F5994[i];
         tile = quad->tile[phase];
@@ -779,8 +779,8 @@ MATCH static void Area_ColumnWaitEnd(void) {
 MATCH static void Area_ColumnDraw(s32 steps, s32 radius) {
     POLY_FT4* prim;
     SVECTOR*  corners;
-    long      depth;
-    long      flag;
+    s32       depth;
+    s32       flag;
     s32       i;
     s32       offset;
     s32       x;
@@ -819,8 +819,8 @@ MATCH static void Area_ColumnDraw(s32 steps, s32 radius) {
         corners[3].vx          = x + size;
         SPAD(0)->vectors[3].vy = y + size;
         SPAD(0)->vectors[3].vz = z - offset * 8 - steps * 16;
-        RotTransPers4(&corners[1], &corners[2], &corners[3], &corners[0], (long*)&prim->x1, (long*)&prim->x2,
-                      (long*)&prim->x3, (long*)&prim->x0, &depth, &flag);
+        RotTransPers4(&corners[1], &corners[2], &corners[3], &corners[0], (s32*)&prim->x1, (s32*)&prim->x2,
+                      (s32*)&prim->x3, (s32*)&prim->x0, &depth, &flag);
         part   = (7 - i) * 8 + (7 - phase);
         radius = part * (radius << 18) / 128 & (0xF8 << 16);
         Area_ApplyTileToQuad((part / 4 << 19) | (0xBA00 << 16) | 0x9124, prim, 1);
@@ -842,15 +842,15 @@ MATCH static void Area_ColumnDrawRing(s32 radius) {
     s32     i;
     s32     offset;
     u16     tpage;
-    long    depth;
-    long    flag;
+    s32     depth;
+    s32     flag;
 
     x = (COORD_INT(SELF(Actor)->pos.x) - 0x80) << 7;
     y = (COORD_INT(SELF(Actor)->pos.y) - 0x80) << 7;
     z = (s16)Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) / 2;
     z = -z;
     setVector(&g_ScratchPadVectors[0], x, y, z);
-    RotTransPers(g_ScratchPadVectors, (long*)D_1F800034_U16, &depth, &flag);
+    RotTransPers(g_ScratchPadVectors, (s32*)D_1F800034_U16, &depth, &flag);
 
     tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256);
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, tpage, NULL);

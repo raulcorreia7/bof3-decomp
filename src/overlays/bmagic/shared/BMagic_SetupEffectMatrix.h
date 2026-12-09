@@ -7,7 +7,7 @@
     SVECTOR      pos;                                                          \
     SVECTOR      rot;                                                          \
     MATRIX       matrix;                                                       \
-    long         flags;                                                        \
+    s32          flags;                                                        \
     PartyMember* work;                                                         \
     s32          roll;                                                         \
                                                                                \

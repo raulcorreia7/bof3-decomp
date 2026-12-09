@@ -279,7 +279,7 @@ MATCH static void BMagic_FirebreathMoteSetMatrix(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;
-    long    flags;
+    s32     flags;
 
     PushMatrix();
     rot.vz = 0;
@@ -291,8 +291,8 @@ MATCH static void BMagic_FirebreathMoteSetMatrix(void) {
 /* func_801EFC48 */
 MATCH static void BMagic_FirebreathMoteDrawFlare(void) {
     POLY_G3* prim;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     s32      i;
     s32      tpage;
 
@@ -313,8 +313,8 @@ MATCH static void BMagic_FirebreathMoteDrawFlare(void) {
                   FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.halves[0]), 0);
         g_ScratchPadVectors[1].vz = 0;
         g_ScratchPadVectors[0].vz = 0;
-        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
-                      (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (s32*)&prim->x0,
+                      (s32*)&prim->x1, (s32*)&prim->x2, &depth, &flag);
         setRGB0(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[4]);
         setRGB1(prim, 1, 1, 1);
         setRGB2(prim, 1, 1, 1);

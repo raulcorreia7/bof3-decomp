@@ -4,7 +4,7 @@ MATCH void Effect_SetOrbitModelMatrix(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;
-    long    flags;
+    s32     flags;
     s32     off;
 
     PushMatrix();

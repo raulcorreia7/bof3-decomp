@@ -41,8 +41,8 @@ MATCH void func_801F2D20(void) {
     POLY_FT4* poly;
     s32       origin[3];
     SVECTOR   projection;
-    long      depth;
-    long      flag;
+    s32       depth;
+    s32       flag;
     s16       left;
     s16       right;
     s16       clut;
@@ -73,7 +73,7 @@ MATCH void func_801F2D20(void) {
               ((origin[1] + SELF(Actor)->pos.y.fixed) >> 9) - AREA_CELL_ORIGIN,
               -(origin[2] + COORD_INT(SELF(Actor)->pos.z)) / 2);
 
-    work->screen_depth = RotTransPers(&projection, (long*)&poly->x3, &depth, &flag);
+    work->screen_depth = RotTransPers(&projection, (s32*)&poly->x3, &depth, &flag);
 
     left     = poly->x3;
     poly->y0 = 0;
@@ -441,8 +441,8 @@ MATCH void Area_BlackShipGateRaise(void) {
 /* func_801F3CA8 */
 MATCH static void Area_BlackShipGateDraw(void) {
     POLY_FT4* prim;
-    long      depth;
-    long      flag;
+    s32       depth;
+    s32       flag;
     s32       i;
     s32       y_bottom;
     s32       y_top;
@@ -460,7 +460,7 @@ MATCH static void Area_BlackShipGateDraw(void) {
         g_ScratchPadVectors[0].vz = g_ScratchPadVectors[1].vz = COORD_FRAC(SELF(Actor)->pos.z);
         g_ScratchPadVectors[2].vz = g_ScratchPadVectors[3].vz = FIX_FRAC(SELF(Actor)->pos.z.fixed + 0x100);
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                      &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
                       &depth, &flag);
         Area_ApplyTileToQuad(AREA135_FLOOR_PART_WORD, prim, 1);
         Area_CellAddPrim(TO_COORD(44), TO_COORD(48 + i * 2), 0, sizeof(POLY_FT4));
@@ -471,7 +471,7 @@ MATCH static void Area_BlackShipGateDraw(void) {
         g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx = -0x2A40;
         g_ScratchPadVectors[2].vz = g_ScratchPadVectors[3].vz = COORD_FRAC(SELF(Actor)->pos.z);
         RotTransPers4(&g_ScratchPadVectors[3], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                      &g_ScratchPadVectors[0], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                      &g_ScratchPadVectors[0], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
                       &depth, &flag);
         Area_ApplyTileToQuad(AREA135_WALL_PART_WORD, prim, 1);
         Area_CellAddPrim(TO_COORD(44), TO_COORD(48 + i * 2), 0, sizeof(POLY_FT4));

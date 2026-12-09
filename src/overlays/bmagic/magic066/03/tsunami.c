@@ -145,8 +145,8 @@ MATCH static void BMagic_TsunamiWaveEnd(void) {
 MATCH static void BMagic_TsunamiWaveDraw(void) {
     POLY_FT4* poly;
     POLY_G4*  prim;
-    long      depth;
-    long      flag;
+    s32       depth;
+    s32       flag;
     s32       tpage;
     s32       i;
     s16       angle;
@@ -190,7 +190,7 @@ MATCH static void BMagic_TsunamiWaveDraw(void) {
         setUV4(poly, 0, g_ScratchPad.cells.halves[4], 0xF8, g_ScratchPad.cells.halves[4], 0,
                g_ScratchPad.cells.halves[4] + 0x10, 0xF8, g_ScratchPad.cells.halves[4] + 0x10);
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                      &g_ScratchPadVectors[3], (long*)&poly->x0, (long*)&poly->x1, (long*)&poly->x2, (long*)&poly->x3,
+                      &g_ScratchPadVectors[3], (s32*)&poly->x0, (s32*)&poly->x1, (s32*)&poly->x2, (s32*)&poly->x3,
                       &depth, &flag);
         GFX_AddPrim(BMAGIC_LAYER_FOREGROUND, sizeof(POLY_FT4));
     }
@@ -233,7 +233,7 @@ MATCH static void BMagic_TsunamiWaveDraw(void) {
             setRGB3(prim, 1, 1, 1);
         }
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                      &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
                       &depth, &flag);
         GFX_AddPrim(BMAGIC_LAYER_FOREGROUND, sizeof(POLY_G4));
     }
@@ -347,8 +347,8 @@ MATCH static void BMagic_TsunamiRingsDraw(void) {
 /* func_801EFCC8 */
 MATCH static void BMagic_TsunamiRingDrawQuads(void) {
     POLY_FT4* poly;
-    long      depth;
-    long      flag;
+    s32       depth;
+    s32       flag;
     s32       i;
 
     for (i = 0; i < 4; i++) {
@@ -373,8 +373,8 @@ MATCH static void BMagic_TsunamiRingDrawQuads(void) {
             g_ScratchPad.cells.halves[1] = 0x41 - (D_801F00B0[i] >> 1) * 4;
             setRGB0(poly, g_ScratchPad.cells.halves[1], g_ScratchPad.cells.halves[1], g_ScratchPad.cells.halves[1]);
             RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                          &g_ScratchPadVectors[3], (long*)&poly->x0, (long*)&poly->x1, (long*)&poly->x2,
-                          (long*)&poly->x3, &depth, &flag);
+                          &g_ScratchPadVectors[3], (s32*)&poly->x0, (s32*)&poly->x1, (s32*)&poly->x2, (s32*)&poly->x3,
+                          &depth, &flag);
             GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(POLY_FT4));
         }
     }
@@ -385,7 +385,7 @@ MATCH static void BMagic_TsunamiRingSetMatrix(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;
-    long    flags;
+    s32     flags;
 
     PushMatrix();
     setVector(&rot, 3072, 0, 0);

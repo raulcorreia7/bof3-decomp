@@ -214,8 +214,8 @@ MATCH void BMagic_SanctuaryRippleFade(void) {
 /* func_801EF74C */
 MATCH static void BMagic_SanctuaryDrawWave(void) {
     POLY_G4* prim;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     s32      i;
     s32      tpage;
 
@@ -243,7 +243,7 @@ MATCH static void BMagic_SanctuaryDrawWave(void) {
         setRGB2(prim, 1, 1, 1);
         setRGB3(prim, 1, 1, 1);
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                      &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
                       &depth, &flag);
         GFX_AddPrim(BMAGIC_LAYER_BEHIND_BATTLERS, sizeof(POLY_G4));
     }
@@ -255,8 +255,8 @@ MATCH static void BMagic_SanctuaryDrawWave(void) {
 /* func_801EFA78 */
 MATCH static void BMagic_SanctuaryDrawRipple(void) {
     POLY_G4* prim;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     s32      i;
     s32      tpage;
 
@@ -285,7 +285,7 @@ MATCH static void BMagic_SanctuaryDrawRipple(void) {
         setRGB2(prim, 1, 1, 1);
         setRGB3(prim, 1, 1, 1);
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                      &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
                       &depth, &flag);
         GFX_AddPrim(BMAGIC_LAYER_BEHIND_BATTLERS, sizeof(POLY_G4));
     }

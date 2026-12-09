@@ -240,8 +240,8 @@ MATCH static void Area_WallTrailOpen(void) {
 MATCH static POLY_FT4* Area_DrawDoorPanel(const Vec3S16* point, s32 angle, u32 texture) {
     SVECTOR   rotation;
     MATRIX    matrix;
-    long      depth;
-    long      flag;
+    s32       depth;
+    s32       flag;
     POLY_FT4* prim;
     SVECTOR*  quad;
     SVECTOR*  q1;
@@ -276,8 +276,8 @@ MATCH static POLY_FT4* Area_DrawDoorPanel(const Vec3S16* point, s32 angle, u32 t
     quad[1].vy = 0;
     quad[3].vz = 0;
     quad[2].vz = 0;
-    RotTransPers4(quad, quad + 1, quad + 2, quad + 3, (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2,
-                  (long*)&prim->x3, &depth, &flag);
+    RotTransPers4(quad, quad + 1, quad + 2, quad + 3, (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2,
+                  (s32*)&prim->x3, &depth, &flag);
 
     PopMatrix();
 

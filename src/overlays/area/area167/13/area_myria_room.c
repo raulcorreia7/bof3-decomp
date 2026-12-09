@@ -105,8 +105,8 @@ call:
 MATCH void Area_MyriaStationWorkersFallEffectDraw(void) {
     POLY_FT4* prim;
     SVECTOR*  quad;
-    long      depth;
-    long      flag;
+    s32       depth;
+    s32       flag;
     s32       x;
     s32       y;
     s32       layer;
@@ -164,8 +164,8 @@ MATCH void Area_MyriaStationWorkersFallEffectDraw(void) {
         quad[3].vx = x + size + x_high;
         quad[3].vz = z;
         quad[3].vy = y + size + y_high;
-        RotTransPers4(&quad[0], &quad[1], &quad[2], &quad[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2,
-                      (long*)&prim->x3, &depth, &flag);
+        RotTransPers4(&quad[0], &quad[1], &quad[2], &quad[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2,
+                      (s32*)&prim->x3, &depth, &flag);
         Area_ApplyTileToQuad(layer | AREA167_EFFECT_PART_WORD, prim, 1);
         GFX_AddPrim(GFX_LAYER_FIELD_SCENE, sizeof(POLY_FT4));
         top += 0x180;

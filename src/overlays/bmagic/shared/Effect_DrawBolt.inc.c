@@ -6,8 +6,8 @@ MATCH void Effect_DrawBolt(void) {
     s32*     cell;
     s16*     vec;
     s16*     point;
-    long     p;
-    long     flag;
+    s32      p;
+    s32      flag;
     s32      x;
     s32      y;
     s32      page;
@@ -34,7 +34,7 @@ MATCH void Effect_DrawBolt(void) {
             prim = (LINE_G2*)g_GfxPrimCursor;
             SetLineG2(prim);
             PSX_SET_SEMI_TRANSPARENT(prim);
-            RotTransPers(g_ScratchPadVectors, (long*)&prim->x0, &p, &flag);
+            RotTransPers(g_ScratchPadVectors, (s32*)&prim->x0, &p, &flag);
             if RANDOM_MASK (1) {
                 BOLT_FLICKER_CELL = RANDOM_MASK(BOLT_FLICKER_MASK) + BOLT_FLICKER_BASE;
             } else {
@@ -45,7 +45,7 @@ MATCH void Effect_DrawBolt(void) {
             cell[0]  = page;
             point[1] = FIXED_MUL(rsin(page), cell[-1]);
             point[2] = -(i << 6);
-            RotTransPers((SVECTOR*)point, (long*)&prim->x1, &p, &flag);
+            RotTransPers((SVECTOR*)point, (s32*)&prim->x1, &p, &flag);
             setRGB0(prim, cell[1], cell[1], 32);
             cell[1] = (rand() + 0x40) & 0x3F;
             setRGB1(prim, cell[1], cell[1], 32);

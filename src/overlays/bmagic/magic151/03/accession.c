@@ -470,8 +470,8 @@ MATCH void BMagic_AccessionDomeEnd(void) {
 /* func_801F026C */
 MATCH static void BMagic_AccessionDrawDome(void) {
     POLY_F4* prim;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     s32      tpage;
     s32      x;
     s32      y;
@@ -514,8 +514,8 @@ MATCH static void BMagic_AccessionDrawDome(void) {
             SetPolyF4(prim);
             PSX_SET_SEMI_TRANSPARENT(prim);
             RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                          &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2,
-                          (long*)&prim->x3, &depth, &flag);
+                          &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
+                          &depth, &flag);
             setRGB0(prim, g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[5]);
             Area_CellAddPrim(x, y, 1, sizeof(POLY_F4));
         }
@@ -525,8 +525,8 @@ MATCH static void BMagic_AccessionDrawDome(void) {
 /* func_801F0648 */
 MATCH static void BMagic_AccessionDrawFlare(void) {
     POLY_G4* prim;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     s32      tpage;
     s32      x;
     s32      y;
@@ -568,7 +568,7 @@ MATCH static void BMagic_AccessionDrawFlare(void) {
         SetPolyG4(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                      &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
                       &depth, &flag);
         setRGB0(prim, 1, 1, 1);
         setRGB1(prim, 1, 1, 1);
@@ -644,8 +644,8 @@ MATCH void BMagic_AccessionRayFade(void) {
 /* func_801F0D0C */
 MATCH static void BMagic_AccessionDrawRay(u8 azimuth, u8 polar) {
     LINE_F2* prim;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     s32      tpage;
     s32      x;
     s32      y;
@@ -678,8 +678,8 @@ MATCH static void BMagic_AccessionDrawRay(u8 azimuth, u8 polar) {
         prim = GFX_CURSOR(LINE_F2);
         SetLineF2(prim);
         SetSemiTrans(prim, SELF(PartyMember)->param.timer);
-        RotTransPers(&g_ScratchPadVectors[0], (long*)&prim->x0, &depth, &flag);
-        RotTransPers(&g_ScratchPadVectors[1], (long*)&prim->x1, &depth, &flag);
+        RotTransPers(&g_ScratchPadVectors[0], (s32*)&prim->x0, &depth, &flag);
+        RotTransPers(&g_ScratchPadVectors[1], (s32*)&prim->x1, &depth, &flag);
         setRGB0(prim, g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[5]);
         Area_CellAddPrim(x, y, 2, sizeof(LINE_F2));
     }

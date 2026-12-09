@@ -75,9 +75,9 @@ MATCH static void func_801F2ED4(u16 radius, u16 color) {
     SVECTOR  rot;
     MATRIX   matrix;
     POLY_G3* prim;
-    long     flag;
-    long     p;
-    long     otz;
+    s32      flag;
+    s32      p;
+    s32      otz;
     s32      cell_x;
     s32      cell_y;
     s32      angle;
@@ -113,8 +113,8 @@ MATCH static void func_801F2ED4(u16 radius, u16 color) {
         prim = GFX_CURSOR(POLY_G3);
         setPolyG3(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
-        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
-                      (long*)&prim->x1, (long*)&prim->x2, &p, &otz);
+        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (s32*)&prim->x0,
+                      (s32*)&prim->x1, (s32*)&prim->x2, &p, &otz);
         setRGB0(prim, color, color, 0);
         setRGB1(prim, 0, 0, 0);
         setRGB2(prim, 0, 0, 0);
@@ -265,8 +265,8 @@ MATCH static s32 Area_StartMasterEvent(void) {
 MATCH void func_801F35F4(void) {
     LINE_F2* line;
     TILE_1*  tile;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     s32      ring;
     s32      i;
     s32      radius;
@@ -279,7 +279,7 @@ MATCH void func_801F35F4(void) {
     g_ScratchPadVectors[0].vx = (SELF(Actor)->pos.x.fixed >> 9) - AREA_CELL_ORIGIN;
     D_1F800016                = (SELF(Actor)->pos.y.fixed >> 9) - AREA_CELL_ORIGIN;
     D_1F800018                = 0x80;
-    RotTransPers(g_ScratchPadVectors, (long*)g_ScratchPad.screen, &depth, &flag);
+    RotTransPers(g_ScratchPadVectors, (s32*)g_ScratchPad.screen, &depth, &flag);
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256), NULL);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 2, sizeof(DR_MODE));
     SELF(Actor)->timer += 4;

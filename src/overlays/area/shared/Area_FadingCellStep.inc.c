@@ -2,8 +2,8 @@
 #define AREA_FADING_CELL_STEP(FLAGS, SET_CORNERS, DRAW_OUTLINE)                                                       \
     POLY_F4* primitive;                                                                                               \
     s32      shade;                                                                                                   \
-    long     depth;                                                                                                   \
-    long     flag;                                                                                                    \
+    s32      depth;                                                                                                   \
+    s32      flag;                                                                                                    \
                                                                                                                       \
     SELF(Actor)->timer--;                                                                                             \
     if (SELF(Actor)->timer == 0) {                                                                                    \
@@ -21,7 +21,7 @@
     primitive->g0 = shade;                                                                                            \
     primitive->r0 = shade;                                                                                            \
     RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], \
-                  (long*)&primitive->x0, (long*)&primitive->x1, (long*)&primitive->x2, (long*)&primitive->x3, &depth, \
+                  (s32*)&primitive->x0, (s32*)&primitive->x1, (s32*)&primitive->x2, (s32*)&primitive->x3, &depth,     \
                   &flag);                                                                                             \
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(POLY_F4));                         \
     DRAW_OUTLINE();

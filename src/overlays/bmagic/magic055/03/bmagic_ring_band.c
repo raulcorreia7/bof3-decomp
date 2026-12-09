@@ -11,8 +11,8 @@ static void BMagic_RingBandDraw(void);
 /* func_801EF240 */
 MATCH static void BMagic_RingBandDraw(void) {
     POLY_GT4* prim;
-    long      depth;
-    long      flag;
+    s32       depth;
+    s32       flag;
     s32       i;
     s32       tpage;
     s32       x;

@@ -57,8 +57,8 @@ MATCH static void BMagic_LastResortRingDrawDisc(void) {
     POLY_G3* poly;
     s32      tpage;
     s32      i;
-    long     flag;
-    long     depth;
+    s32      flag;
+    s32      depth;
     s32*     shade;
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
@@ -76,8 +76,8 @@ MATCH static void BMagic_LastResortRingDrawDisc(void) {
         poly                      = GFX_CURSOR(POLY_G3);
         SetPolyG3(poly);
         PSX_SET_SEMI_TRANSPARENT(poly);
-        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&poly->x0,
-                      (long*)&poly->x1, (long*)&poly->x2, &depth, &flag);
+        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (s32*)&poly->x0,
+                      (s32*)&poly->x1, (s32*)&poly->x2, &depth, &flag);
         shade = &g_ScratchPad.cells.words[1];
         setRGB0(poly, *shade, *shade, *shade);
         setRGB1(poly, *shade, *shade / 2, 1);
@@ -93,8 +93,8 @@ MATCH static void BMagic_LastResortRingDrawBand(void) {
     POLY_G4* poly;
     s32      tpage;
     s32      i;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     s32*     shade;
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
@@ -118,7 +118,7 @@ MATCH static void BMagic_LastResortRingDrawBand(void) {
         SetPolyG4(poly);
         PSX_SET_SEMI_TRANSPARENT(poly);
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                      &g_ScratchPadVectors[3], (long*)&poly->x0, (long*)&poly->x1, (long*)&poly->x2, (long*)&poly->x3,
+                      &g_ScratchPadVectors[3], (s32*)&poly->x0, (s32*)&poly->x1, (s32*)&poly->x2, (s32*)&poly->x3,
                       &depth, &flag);
         shade = &g_ScratchPad.cells.words[1];
         setRGB0(poly, *shade, *shade / 2, 1);
@@ -200,8 +200,8 @@ MATCH static void BMagic_LastResortBeamEnd(void) {
 /* func_801EFC44 */
 MATCH static void BMagic_LastResortBeamDrawColumn(void) {
     POLY_G4* poly;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     SVECTOR  rim;
     s32      i;
     s32      join;
@@ -247,7 +247,7 @@ MATCH static void BMagic_LastResortBeamDrawColumn(void) {
         SetPolyG4(poly);
         PSX_SET_SEMI_TRANSPARENT(poly);
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                      &g_ScratchPadVectors[3], (long*)&poly->x0, (long*)&poly->x1, (long*)&poly->x2, (long*)&poly->x3,
+                      &g_ScratchPadVectors[3], (s32*)&poly->x0, (s32*)&poly->x1, (s32*)&poly->x2, (s32*)&poly->x3,
                       &depth, &flag);
         if (SELF(PartyMember)->header.step == 2) {
             shade                       = i - (24 - SELF(PartyMember)->arg.count);
@@ -288,7 +288,7 @@ MATCH static void BMagic_LastResortBeamDrawColumn(void) {
         SetPolyG4(poly);
         PSX_SET_SEMI_TRANSPARENT(poly);
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                      &g_ScratchPadVectors[3], (long*)&poly->x0, (long*)&poly->x1, (long*)&poly->x2, (long*)&poly->x3,
+                      &g_ScratchPadVectors[3], (s32*)&poly->x0, (s32*)&poly->x1, (s32*)&poly->x2, (s32*)&poly->x3,
                       &depth, &flag);
         setRGB0(poly, shade, g_ScratchPad.cells.words[1], g_ScratchPad.cells.words[1]);
         setRGB1(poly, shade, g_ScratchPad.cells.words[1], g_ScratchPad.cells.words[1]);
@@ -312,7 +312,7 @@ MATCH static void BMagic_LastResortBeamDrawColumn(void) {
         SetPolyG4(poly);
         PSX_SET_SEMI_TRANSPARENT(poly);
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                      &g_ScratchPadVectors[3], (long*)&poly->x0, (long*)&poly->x1, (long*)&poly->x2, (long*)&poly->x3,
+                      &g_ScratchPadVectors[3], (s32*)&poly->x0, (s32*)&poly->x1, (s32*)&poly->x2, (s32*)&poly->x3,
                       &depth, &flag);
         setRGB0(poly, shade, shade, shade);
         setRGB1(poly, shade, shade, shade);
@@ -343,7 +343,7 @@ MATCH static void BMagic_LastResortBeamDrawColumn(void) {
         SetPolyG4(poly);
         PSX_SET_SEMI_TRANSPARENT(poly);
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                      &g_ScratchPadVectors[3], (long*)&poly->x0, (long*)&poly->x1, (long*)&poly->x2, (long*)&poly->x3,
+                      &g_ScratchPadVectors[3], (s32*)&poly->x0, (s32*)&poly->x1, (s32*)&poly->x2, (s32*)&poly->x3,
                       &depth, &flag);
         if (i == 1) {
             setRGB1(poly, i, i, i);
@@ -371,8 +371,8 @@ MATCH static void BMagic_LastResortBeamDrawSparks(s32 step) {
     s32          jitter;
     s32          x;
     s32          y;
-    long         p;
-    long         flag;
+    s32          p;
+    s32          flag;
 
     /* The angle word sits three scratch words after the radius word; the depth word lies between them. */
     i     = 1;
@@ -414,7 +414,7 @@ MATCH static void BMagic_LastResortBeamDrawSparks(s32 step) {
         prim = GFX_CURSOR(TILE_1);
         SetTile1(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
-        RotTransPers(g_ScratchPadVectors, (long*)&prim->x0, &p, &flag);
+        RotTransPers(g_ScratchPadVectors, (s32*)&prim->x0, &p, &flag);
         shade = &g_ScratchPad.cells.words[1];
         setRGB0(prim, *shade, *shade, *shade);
         /* Retail advances the cell by 0x24 bytes here, more than the tile takes. */

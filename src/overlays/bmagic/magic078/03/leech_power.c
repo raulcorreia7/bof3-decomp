@@ -175,8 +175,8 @@ MATCH static void BMagic_LeechPowerShellDraw(void) {
     u8*      line_base;
     s32      values[16];
     s32      line_values[12];
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     LINE_F4* line;
     s32      seg;
     s32      tpage;
@@ -237,9 +237,9 @@ MATCH static void BMagic_LeechPowerShellDraw(void) {
             BMagic_LeechPowerProjectLine(line, &line_values[ring * 6 + (seg - 1)], g_ScratchPadVectors[0],
                                          g_ScratchPadVectors[1], g_ScratchPadVectors[3], g_ScratchPadVectors[2]);
             line++;
-            values[ring * 6 + seg - 1] = RotAverage4(
-                &g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3],
-                (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &depth, &flag);
+            values[ring * 6 + seg - 1] = RotAverage4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1],
+                                                     &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (s32*)&prim->x0,
+                                                     (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3, &depth, &flag);
 
             setRGB0(prim, 0x10, 0x10, 0x80);
             /* The flash brightens one segment per frame; from step 5 the segment fades with the timer. */
@@ -297,7 +297,7 @@ MATCH static void BMagic_LeechPowerShellDraw(void) {
 
             values[12 + (ring / 2) * 2 + seg / 3] = RotAverage4(
                 &g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3],
-                (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &depth, &flag);
+                (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3, &depth, &flag);
 
             setRGB0(prim, 1, 1, 0x80);
             if (SELF(PartyMember)->header.step >= 5) {
@@ -319,14 +319,14 @@ MATCH static void BMagic_LeechPowerShellDraw(void) {
 /* func_801EFE14 */
 MATCH static void BMagic_LeechPowerProjectLine(LINE_F4* prim, s32* out, SVECTOR v0, SVECTOR v1, SVECTOR v2,
                                                SVECTOR v3) {
-    long p;
-    long flag;
+    s32 p;
+    s32 flag;
 
     SetLineF4(prim);
     PSX_SET_SEMI_TRANSPARENT(prim);
     setRGB0(prim, 0x40, 0x40, 0xC0);
-    *out = RotAverage4(&v0, &v1, &v2, &v3, (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &p,
-                       &flag);
+    *out =
+        RotAverage4(&v0, &v1, &v2, &v3, (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3, &p, &flag);
 }
 
 /* func_801EFEB8 */
@@ -335,7 +335,7 @@ MATCH static void BMagic_LeechPowerMatrix(void) {
     SVECTOR      pos;
     SVECTOR      rot;
     MATRIX       matrix;
-    long         flags;
+    s32          flags;
 
     PushMatrix();
     member = SELF(PartyMember);
@@ -437,8 +437,8 @@ MATCH void BMagic_LeechPowerOrbEnd(void) {
 /* func_801F02FC */
 MATCH static void BMagic_LeechPowerOrbDrawRings(void) {
     POLY_F4* prim;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     s32      ring;
     s32      i;
     s32      angle;
@@ -484,8 +484,8 @@ MATCH static void BMagic_LeechPowerOrbDrawRings(void) {
             SetPolyF4(prim);
             PSX_SET_SEMI_TRANSPARENT(prim);
             RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                          &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2,
-                          (long*)&prim->x3, &depth, &flag);
+                          &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
+                          &depth, &flag);
             if (SELF(PartyMember)->header.step < 5) {
                 setRGB0(prim, 0x80, 0x10, 0x10);
             } else {

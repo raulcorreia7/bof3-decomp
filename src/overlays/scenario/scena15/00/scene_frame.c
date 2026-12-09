@@ -420,8 +420,8 @@ MATCH static void Scene_GlowDraw(s16 x, s16 y) {
 /* func_801F83AC */
 MATCH static void Scene_GlowProject(Vec2U16* out) {
     SVECTOR vec;
-    long    depth;
-    long    flag;
+    s32     depth;
+    s32     flag;
     u8      slot;
 
     slot                    = SELF(Actor)->param.actor_slot;
@@ -429,7 +429,7 @@ MATCH static void Scene_GlowProject(Vec2U16* out) {
     g_Actors[slot].screen_y = SELF(Actor)->screen_y;
     setVector(&vec, (SELF(Actor)->pos.x.fixed >> 9) - AREA_CELL_ORIGIN,
               (SELF(Actor)->pos.y.fixed >> 9) - AREA_CELL_ORIGIN, -COORD_INT(SELF(Actor)->pos.z) / 2);
-    SELF(Actor)->screen_depth = RotTransPers(&vec, (long*)out, &depth, &flag);
+    SELF(Actor)->screen_depth = RotTransPers(&vec, (s32*)out, &depth, &flag);
     out->x -= 12;
     out->y -= 37;
 }

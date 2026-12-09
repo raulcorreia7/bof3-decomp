@@ -106,7 +106,7 @@ MATCH void Actor_ShatterSpinShards(void) {
 MATCH static void Actor_ShatterWriteShard(ShatterShard* quad, s16* out) {
     MATRIX rot;
     VECTOR vtx;
-    long   flag;
+    s32    flag;
     s16*   dest;
     s32    index;
 

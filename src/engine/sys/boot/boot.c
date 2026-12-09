@@ -116,7 +116,7 @@ MATCH static void SYS_InitHardware(void) {
         SetVideoMode(MODE_NTSC);
         g_SysHardwareInitialized = 1;
         EnterCriticalSection();
-        EnableEvent(OpenEvent(HwCPU, EvSpTRAP, EvMdINTR, (long (*)())SYS_ShowException));
+        EnableEvent(OpenEvent(HwCPU, EvSpTRAP, EvMdINTR, (s32 (*)())SYS_ShowException));
         ExitCriticalSection();
     } else {
         VSync(0);
@@ -430,8 +430,8 @@ MATCH static void SYS_ThreadRun(void) {
             switch (g_SysCurrentThread->state) {
                 case SYS_THREAD_OPEN:
                     EnterCriticalSection();
-                    g_SysCurrentThread->thread_id = OpenTh((long (*)())g_SysCurrentThread->entry,
-                                                           g_SysCurrentThread->stack, g_SysCurrentThread->gp);
+                    g_SysCurrentThread->thread_id =
+                        OpenTh((s32 (*)())g_SysCurrentThread->entry, g_SysCurrentThread->stack, g_SysCurrentThread->gp);
                     ExitCriticalSection();
                     goto dispatch;
 

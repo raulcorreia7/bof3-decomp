@@ -66,8 +66,8 @@ MATCH void Scene_DrawBandLines(void) {
     s32*     d;
     s32*     cell;
     s16*     vec;
-    long     p;
-    long     flag;
+    s32      p;
+    s32      flag;
     s32      page;
     s32      i;
 
@@ -88,7 +88,7 @@ MATCH void Scene_DrawBandLines(void) {
             prim = (LINE_G2*)g_GfxPrimCursor;
             SetLineG2(prim);
             PSX_SET_SEMI_TRANSPARENT(prim);
-            RotTransPers((SVECTOR*)g_ScratchPadVectors, (long*)&prim->x0, &p, &flag);
+            RotTransPers((SVECTOR*)g_ScratchPadVectors, (s32*)&prim->x0, &p, &flag);
             if RANDOM_MASK (1) {
                 g_ScratchPad.cells.words[0] = RANDOM_MASK(0x3F) + 0x80;
             } else {
@@ -99,7 +99,7 @@ MATCH void Scene_DrawBandLines(void) {
             cell[0] = page;
             vec[1]  = FIXED_MUL(rsin(page), cell[-1]);
             vec[2]  = -(i << 6);
-            RotTransPers((SVECTOR*)vec, (long*)&prim->x1, &p, &flag);
+            RotTransPers((SVECTOR*)vec, (s32*)&prim->x1, &p, &flag);
             setRGB0(prim, cell[1], cell[1], 32);
             cell[1] = (rand() + 0x40) & 0x3F;
             setRGB1(prim, cell[1], cell[1], 0x20);
@@ -152,7 +152,7 @@ MATCH void Scene_BandProjectOrigin(void) {
     vec[1] = (SELF(SceneBandEffect)->proj.y >> 9) - AREA_CELL_ORIGIN;
     vec[2] = -(SELF(SceneBandEffect)->proj_z / 2);
     SetTile1(prim);
-    RotTransPers((SVECTOR*)vec, (long*)&prim->x0, (long*)vec, (long*)&vec[2]);
+    RotTransPers((SVECTOR*)vec, (s32*)&prim->x0, (s32*)vec, (s32*)&vec[2]);
     SELF(SceneBandEffect)->origin.x = prim->x0;
     SELF(SceneBandEffect)->origin.y = prim->y0;
 }

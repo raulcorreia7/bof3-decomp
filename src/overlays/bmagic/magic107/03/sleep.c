@@ -98,7 +98,7 @@ MATCH void BMagic_SleepWaveMatrix(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;
-    long    flags;
+    s32     flags;
     u8      angle;
 
     PushMatrix();
@@ -117,8 +117,8 @@ MATCH void BMagic_SleepWaveMatrix(void) {
 /* func_801EF0E4 */
 MATCH static void BMagic_SleepDrawStem(void) {
     LINE_G3* prim;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     s32      tpage;
     s32*     shade;
 
@@ -138,8 +138,8 @@ MATCH static void BMagic_SleepDrawStem(void) {
     g_ScratchPad.vectors[2].vy = 0;
     g_ScratchPadVectors[2].vx  = 0;
     g_ScratchPad.vectors[2].vz = 384;
-    RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
-                  (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+    RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (s32*)&prim->x0,
+                  (s32*)&prim->x1, (s32*)&prim->x2, &depth, &flag);
     shade  = &D_1F80000C;
     *shade = SELF(PartyMember)->timer * 6;
     setRGB0(prim, *shade, *shade, *shade);
@@ -151,8 +151,8 @@ MATCH static void BMagic_SleepDrawStem(void) {
 /* func_801EF290 */
 MATCH static void BMagic_SleepDrawFan(void) {
     POLY_F3* prim;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     s32      i;
     s32      semi;
     s32      tpage;
@@ -177,8 +177,8 @@ MATCH static void BMagic_SleepDrawFan(void) {
             prim = GFX_CURSOR(POLY_F3);
             SetPolyF3(prim);
             SetSemiTrans(prim, semi);
-            RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
-                          (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+            RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (s32*)&prim->x0,
+                          (s32*)&prim->x1, (s32*)&prim->x2, &depth, &flag);
             if (SELF(PartyMember)->header.mode & 1) {
                 setRGB0(prim, SELF(PartyMember)->timer * 6, 1, 1);
             } else {
@@ -197,8 +197,8 @@ MATCH static void BMagic_SleepDrawFan(void) {
 /* func_801EF544 */
 MATCH static void BMagic_SleepDrawDome(void) {
     POLY_F4* prim;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     s32      i;
     s32      row;
     s32      semi;
@@ -236,8 +236,8 @@ MATCH static void BMagic_SleepDrawDome(void) {
                 SetPolyF4(prim);
                 SetSemiTrans(prim, semi);
                 RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                              &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2,
-                              (long*)&prim->x3, &depth, &flag);
+                              &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2,
+                              (s32*)&prim->x3, &depth, &flag);
                 if (SELF(PartyMember)->header.mode & 1) {
                     setRGB0(prim, SELF(PartyMember)->timer * 6, 1, 1);
                 } else {
@@ -260,8 +260,8 @@ MATCH static void BMagic_SleepDrawDome(void) {
 /* func_801EFAE0 */
 MATCH static void BMagic_SleepDrawTrail(void) {
     POLY_G4* prim;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     s32      tpage;
     u32      span;
     u32      angle_index;
@@ -296,7 +296,7 @@ MATCH static void BMagic_SleepDrawTrail(void) {
         SetPolyG4(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                      &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
                       &depth, &flag);
         setRGB0(prim, g_ScratchPad.cells.words[3], 1, 1);
         setRGB1(prim, g_ScratchPad.cells.words[3], 1, 1);
@@ -309,8 +309,8 @@ MATCH static void BMagic_SleepDrawTrail(void) {
 /* func_801EFEA8 */
 MATCH static void BMagic_SleepDrawTrailLines(void) {
     LINE_G4* prim;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     s32      tpage;
     u32      count;
     u32      span;
@@ -341,7 +341,7 @@ MATCH static void BMagic_SleepDrawTrailLines(void) {
         SetLineG4(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                      &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
                       &depth, &flag);
         setRGB0(prim, 1, 1, 1);
         setRGB1(prim, g_ScratchPad.cells.words[3], g_ScratchPad.cells.words[3], g_ScratchPad.cells.words[3]);
@@ -359,8 +359,8 @@ MATCH static void BMagic_SleepDrawShadowFan(void) {
     s32      y;
     s16      centre;
     s32      i;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     s32      tpage;
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 320, 256);
@@ -387,8 +387,8 @@ MATCH static void BMagic_SleepDrawShadowFan(void) {
         prim                      = GFX_CURSOR(POLY_G3);
         SetPolyG3(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
-        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
-                      (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (s32*)&prim->x0,
+                      (s32*)&prim->x1, (s32*)&prim->x2, &depth, &flag);
         g_ScratchPad.cells.words[3] = SELF(PartyMember)->timer * 3;
         setRGB0(prim, g_ScratchPad.cells.words[3], g_ScratchPad.cells.words[3], g_ScratchPad.cells.words[3]);
         setRGB1(prim, 1, 1, 1);

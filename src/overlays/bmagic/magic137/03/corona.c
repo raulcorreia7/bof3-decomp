@@ -154,8 +154,8 @@ MATCH static void BMagic_CoronaRayHold(void) {
 /* func_801EF4C4 */
 MATCH static void BMagic_CoronaRayDraw(void) {
     POLY_GT4* prim;
-    long      depth;
-    long      flag;
+    s32       depth;
+    s32       flag;
     s32       i;
     s32       tpage;
 
@@ -220,7 +220,7 @@ MATCH static void BMagic_CoronaRayDraw(void) {
         setUV4(prim, 0, g_ScratchPad.cells.halves[7], 255, g_ScratchPad.cells.halves[7], 0,
                g_ScratchPad.cells.halves[7] + 4, 255, g_ScratchPad.cells.halves[7] + 4);
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                      &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
                       &depth, &flag);
         GFX_AddPrim(BMAGIC_LAYER_FOREGROUND, sizeof(POLY_GT4));
     }

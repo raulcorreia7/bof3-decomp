@@ -2,8 +2,8 @@
 /* func_801F31BC (area167), func_801F3914 (area168) */
 #define AREA_UPDATE_TERRAIN_PAIR(scale_src, init_z_stmt)                                                                 \
     POLY_FT4* prim;                                                                                                      \
-    long      depth;                                                                                                     \
-    long      flag;                                                                                                      \
+    s32       depth;                                                                                                     \
+    s32       flag;                                                                                                      \
     s32       i;                                                                                                         \
     s32       y;                                                                                                         \
     s32       x;                                                                                                         \
@@ -67,7 +67,7 @@
         g_ScratchPadVectors[1].vz = -Area_HeightSample(x1, y1) / 2 - (u16)COORD_INT(SELF(Actor)->pos.z) - 0x180;         \
         g_ScratchPadVectors[3].vz = -Area_HeightSample(x1, y1) / 2 - (u16)COORD_INT(SELF(Actor)->pos.z);                 \
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],                         \
-                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,   \
+                      &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,       \
                       &depth, &flag);                                                                                    \
         Area_ApplyTileToQuad((SELF(Actor)->direction << 21) | (SELF(Actor)->gravity + i), prim, 1);                      \
         Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, -1, sizeof(POLY_FT4));                      \

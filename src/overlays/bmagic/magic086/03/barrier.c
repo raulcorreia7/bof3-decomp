@@ -135,8 +135,8 @@ MATCH static void BMagic_BarrierDiscEnd(void) {
 /* func_801EF424 */
 MATCH static void BMagic_BarrierDiscDraw(void) {
     POLY_G3* prim;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     s32      i;
     s32      tpage;
 
@@ -156,8 +156,8 @@ MATCH static void BMagic_BarrierDiscDraw(void) {
         g_ScratchPadVectors[1].vz = 0;
         g_ScratchPadVectors[0].vz = 0;
         prim                      = GFX_BeginPolyG3(1);
-        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
-                      (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (s32*)&prim->x0,
+                      (s32*)&prim->x1, (s32*)&prim->x2, &depth, &flag);
         setRGB0(prim, SELF(PartyMember)->arg.count * 6, SELF(PartyMember)->arg.count * 6,
                 SELF(PartyMember)->arg.count * 4);
         setRGB1(prim, SELF(PartyMember)->arg.count * 4, SELF(PartyMember)->arg.count * 4,
@@ -233,8 +233,8 @@ MATCH static void BMagic_BarrierRingEnd(void) {
 /* func_801EF9E0 */
 MATCH static void BMagic_BarrierRingDraw(void) {
     POLY_G4* prim;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     s32      tpage;
     s32      i;
     s32      spark;
@@ -290,7 +290,7 @@ MATCH static void BMagic_BarrierRingDraw(void) {
         SetPolyG4(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                      &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
                       &depth, &flag);
         if ((i & 7) == spark || (i & 7) == next || SELF(PartyMember)->header.step == 0) {
             setRGB0(prim, 1, 1, 1);
@@ -349,8 +349,8 @@ MATCH static void BMagic_BarrierSparkFall(void) {
 MATCH static void BMagic_BarrierSparkDraw(void) {
     LINE_G3* prim;
     s32      tpage;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
 
     setVector(&g_ScratchPadVectors[0],
               g_ScratchPadVectors[1].vx = g_ScratchPadVectors[2].vx = rsin(SELF(PartyMember)->param.timer << 9) >> 5,
@@ -364,8 +364,8 @@ MATCH static void BMagic_BarrierSparkDraw(void) {
     prim = GFX_CURSOR(LINE_G3);
     SetLineG3(prim);
     PSX_SET_SEMI_TRANSPARENT(prim);
-    RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
-                  (long*)&prim->x1, (long*)&prim->x2, &depth, &flag);
+    RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (s32*)&prim->x0,
+                  (s32*)&prim->x1, (s32*)&prim->x2, &depth, &flag);
     setRGB0(prim, 0x40, 0x40, 0x40);
     setRGB1(prim, 0xC0, 0x80, 0x80);
     setRGB2(prim, 1, 1, 1);

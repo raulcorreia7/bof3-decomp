@@ -278,8 +278,8 @@ MATCH static void Area_FactoryGateClosed(void) {
 /* func_801F381C */
 MATCH static void Area_FactoryDrawGate(s32 sample_height) {
     POLY_FT4* prim;
-    long      depth;
-    long      flag;
+    s32       depth;
+    s32       flag;
     s32       x;
     s32       y;
     s32       x1;
@@ -321,7 +321,7 @@ MATCH static void Area_FactoryDrawGate(s32 sample_height) {
         g_ScratchPadVectors[2].vz = g_ScratchPadVectors[3].vz = (u16)SELF(Actor)->sort_key;
     }
     RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3],
-                  (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3, &depth, &flag);
+                  (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3, &depth, &flag);
     Area_ApplyTileToQuad((SELF(Actor)->direction * AREA118_FLOOR_QUAD_DIRECTION_STEP << 16) |
                              AREA118_FLOOR_QUAD_SPRITE_WORD | (s16)SELF(Actor)->screen_x,
                          prim, 1);
@@ -481,8 +481,8 @@ MATCH static void Area_FactoryWallFlash(void) {
 /* func_801F4634 */
 MATCH static void Area_FactoryDrawWall(s32 tile, s32 height) {
     POLY_FT4* prim;
-    long      depth;
-    long      flag;
+    s32       depth;
+    s32       flag;
     s32       x;
     s32       y;
     s32       x1;
@@ -505,8 +505,8 @@ MATCH static void Area_FactoryDrawWall(s32 tile, s32 height) {
     prim                          = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
     SetShadeTex(prim, 0);
-    RotTransPers4(&vectors[0], &vectors[1], &vectors[2], &vectors[3], (long*)&prim->x0, (long*)&prim->x1,
-                  (long*)&prim->x2, (long*)&prim->x3, &depth, &flag);
+    RotTransPers4(&vectors[0], &vectors[1], &vectors[2], &vectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2,
+                  (s32*)&prim->x3, &depth, &flag);
     Area_ApplyTileToQuad(((0x2850 << 16) | 0xF3) + tile, prim, 1);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(POLY_FT4));
 }
@@ -517,8 +517,8 @@ MATCH static void Area_FactoryDrawWall(s32 tile, s32 height) {
 /* func_801F48E0 */
 MATCH static void Area_FactoryDrawWallLine(void) {
     LINE_F2* prim;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
     s32      shade;
     s32      tpage;
 
@@ -538,8 +538,8 @@ MATCH static void Area_FactoryDrawWallLine(void) {
     g_ScratchPadVectors[1].vz =
         -Area_HeightSample((g_ScratchPadVectors[1].vx + 0x4000) << 9, (g_ScratchPadVectors[1].vy + 0x4000) << 9) / 2 -
         COORD_INT(SELF(Actor)->pos.z) - 60 + (g_FrameCount % 48) * 2;
-    RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (long*)&prim->x0,
-                  (long*)&prim->x1, (long*)g_ScratchPad.screen, &depth, &flag);
+    RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (s32*)&prim->x0,
+                  (s32*)&prim->x1, (s32*)g_ScratchPad.screen, &depth, &flag);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(LINE_F2));
 
     tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256);

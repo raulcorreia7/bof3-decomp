@@ -149,7 +149,7 @@ MATCH void func_8015B2AC(s16* out, s32* in) {
     MATRIX  matrix;
     VECTOR  vec;
     SVECTOR rot;
-    long    flag;
+    s32     flag;
 
     vec = D_80149BF0;
     setVector(&D_801481D8, g_AreaCameraBias.vx, g_AreaCameraBias.vy, g_AreaCameraBias.vz);

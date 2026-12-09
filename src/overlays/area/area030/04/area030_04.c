@@ -5550,11 +5550,11 @@ MATCH void Fishing_RunSubStep_801DD95C(void) {
 MATCH void Fishing_SurveyPond(void) {
     SVECTOR  pos;
     s16      sxy[4];
-    long     depth;
-    long     flag;
-    long*    flag_out;
-    long*    depth_out;
-    long*    sxy_out;
+    s32      depth;
+    s32      flag;
+    s32*     flag_out;
+    s32*     depth_out;
+    s32*     sxy_out;
     s32      y;
     s32      line_offset;
     s32      i;
@@ -5574,7 +5574,7 @@ MATCH void Fishing_SurveyPond(void) {
     }
     i = 1;
     if (0x4 & g_FrameCount) {
-        sxy_out     = (long*)sxy;
+        sxy_out     = (s32*)sxy;
         depth_out   = &depth;
         flag_out    = &flag;
         gray        = 0x80;

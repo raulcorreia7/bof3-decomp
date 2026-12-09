@@ -25,10 +25,10 @@ MATCH void* Camera_SetMatrix(void* out_matrix) {
 /* func_801AFF04 */
 MATCH void Camera_ProjectPoint(s32* pos, DVECTOR* screen_xy) {
     SVECTOR vec;
-    long    p;
-    long    flag;
+    s32     p;
+    s32     flag;
 
     setVector(&vec, (pos[0] >> 9) - AREA_CELL_ORIGIN, (pos[1] >> 9) - AREA_CELL_ORIGIN,
               (-(s16)(u16)COORD_INT(((WorldPos*)pos)->z) / 2));
-    RotTransPers(&vec, (long*)screen_xy, &p, &flag);
+    RotTransPers(&vec, (s32*)screen_xy, &p, &flag);
 }

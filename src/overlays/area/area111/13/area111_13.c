@@ -143,8 +143,8 @@ MATCH static void Area_RelayPlatformDrawSlide(void) {
     SVECTOR*  corner1;
     SVECTOR*  corner2;
     SVECTOR*  corner3;
-    long      depth;
-    long      flag;
+    s32       depth;
+    s32       flag;
 
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256), NULL);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0, sizeof(DR_MODE));
@@ -163,8 +163,8 @@ MATCH static void Area_RelayPlatformDrawSlide(void) {
     quad->vz = corner1->vz = 0x140;
     corner2->vz = corner3->vz = 0x280;
 
-    RotTransPers4(quad, corner1, corner2, corner3, (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2,
-                  (long*)&prim->x3, &depth, &flag);
+    RotTransPers4(quad, corner1, corner2, corner3, (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
+                  &depth, &flag);
 
     Area_ApplyTileToQuad((0x2378u << 16) | 0x013Du, prim, 1);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0, sizeof(POLY_FT4));

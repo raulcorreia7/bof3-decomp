@@ -9,8 +9,8 @@
 /* func_801F3958 */
 MATCH void Area_Update(void) {
     POLY_FT4*    prim;
-    long         depth;
-    long         flag;
+    s32          depth;
+    s32          flag;
     s32          i;
     s32          edge_x;
     s32          edge_y;
@@ -66,7 +66,7 @@ MATCH void Area_Update(void) {
             g_ScratchPadVectors[1].vy = g_ScratchPadVectors[3].vy = corner;
         }
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                      &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
                       &depth, &flag);
         Area_ApplyTileToQuad((SELF(Actor)->direction << 21) | (SELF(Actor)->gravity + i), prim, 1);
         Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, -1, sizeof(POLY_FT4));

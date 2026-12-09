@@ -166,14 +166,15 @@ reason = "retail passes a fourth word to UI_CursorDraw (three parameters) and un
 
 [[kept]]
 file = "src/overlays/bmagic/magic086/03/barrier.c"
+name = "BMagic_BarrierRingUpdate"
 kind = "uninitialized"
 reason = "BMagic_BarrierRingDraw (inlined into BMagic_BarrierRingUpdate) passes x and y set in the matching else arm across RotTransPers4; initializing them grows BMagic_BarrierRingDraw from 0x658 to 0x660 (first difference at +0x4: sw s8,104(sp) for sw ra,108(sp))"
 
 [[kept]]
 file = "src/overlays/bmagic/magic086/03/barrier.c"
-name = "BMagic_BarrierRingUpdate"
+name = "BMagic_BarrierSparkDraw"
 kind = "uninitialized"
-reason = "BMagic_BarrierRingDraw (inlined into BMagic_BarrierRingUpdate) passes x and y set in the matching else arm across RotTransPers4; initializing them grows BMagic_BarrierRingDraw from 0x658 to 0x660 (first difference at +0x4: sw s8,104(sp) for sw ra,108(sp))"
+reason = "x and y are set and read under the same test ((i & 7) == spark or next, step 0 negated); the compiler cannot see the two tests agree, and since the SDK long became s32 it reports the read"
 
 [[kept]]
 file = "src/overlays/bmagic/magic150/03/eye_beam.c"

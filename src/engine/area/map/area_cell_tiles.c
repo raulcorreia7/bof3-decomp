@@ -734,7 +734,7 @@ MATCH void func_8015684C(u32* record, s32 cell_x, s32 cell_y) {
     POLY_FT4*        prim;
     SVECTOR*         vert;
     SVECTOR          v[4];
-    long             flag;
+    s32              flag;
     s32              p;
     s32              x;
     s32              y;
@@ -775,8 +775,8 @@ MATCH void func_8015684C(u32* record, s32 cell_x, s32 cell_y) {
 
 /* Draws eight stacked quads over a cell, each wider and lower than the last, swaying with the frame count. */
 MATCH void func_801569B8(u8* record, s32 cell_x, s32 cell_y) {
-    long      p;
-    long      flag;
+    s32       p;
+    s32       flag;
     POLY_FT4* prim;
     s32       i;
     s32       phase;
@@ -821,8 +821,8 @@ MATCH void func_801569B8(u8* record, s32 cell_x, s32 cell_y) {
         SPAD(0)->vectors[2].vy = cell_y + spread - sway;
         corners[3].vx          = cell_x + spread + sway;
         SPAD(0)->vectors[3].vy = cell_y + spread - sway;
-        RotTransPers4(&corners[1], &corners[2], &corners[3], &corners[0], (long*)&prim->x1, (long*)&prim->x2,
-                      (long*)&prim->x3, (long*)&prim->x0, &p, &flag);
+        RotTransPers4(&corners[1], &corners[2], &corners[3], &corners[0], (s32*)&prim->x1, (s32*)&prim->x2,
+                      (s32*)&prim->x3, (s32*)&prim->x0, &p, &flag);
         Area_ApplyTileToQuad((((7 - i) * 8 + (7 - phase)) / 4) << 19 | 0xBA009124, prim, 1);
         GFX_AddPrim(g_AreaDrawMode, sizeof(POLY_FT4));
         z -= 0x40;
@@ -836,8 +836,8 @@ MATCH void Area_DrawPartAnimation(ScenePart* parts, s32 origin_x, s32 origin_y) 
     SVECTOR    verts[4];
     ScenePart* run;
     POLY_FT4*  prim;
-    long       depth;
-    long       flag;
+    s32        depth;
+    s32        flag;
     s32        i;
     s32        n;
     u32        skip;
@@ -857,8 +857,8 @@ MATCH void Area_DrawPartAnimation(ScenePart* parts, s32 origin_x, s32 origin_y) 
                 setVector(&verts[i], origin_x + parts[n].vertex.x * 2, origin_y + parts[n].vertex.y * 2, parts[n].raw);
                 n++;
             }
-            RotTransPers4(&verts[1], &verts[2], &verts[3], &verts[0], (long*)&prim->x1, (long*)&prim->x2,
-                          (long*)&prim->x3, (long*)&prim->x0, &depth, &flag);
+            RotTransPers4(&verts[1], &verts[2], &verts[3], &verts[0], (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
+                          (s32*)&prim->x0, &depth, &flag);
             i    = 0;
             skip = g_FrameCount % parts[n].pick.table;
             run  = &parts[n];
@@ -950,8 +950,8 @@ MATCH void Area_CellDrawQuad(s32 mask, s32 index) {
 MATCH void Area_DrawGouraudQuads(ScenePart* parts, s32 shift_x, s32 shift_y) {
     SVECTOR    verts[4];
     SVECTOR*   v;
-    long       flag;
-    long       p;
+    s32        flag;
+    s32        p;
     ScenePart* rec;
     POLY_G4*   prim;
     s32        n;
@@ -975,8 +975,8 @@ MATCH void Area_DrawGouraudQuads(ScenePart* parts, s32 shift_x, s32 shift_y) {
             for (i = 0; i < 4; i++, rec++, n++) {
                 setVector(&v[i], shift_x + parts[n].vertex.x * 2, shift_y + parts[n].vertex.y * 2, parts[n].raw);
             }
-            RotTransPers4(&verts[1], &verts[2], &verts[3], &verts[0], (long*)&prim->x1, (long*)&prim->x2,
-                          (long*)&prim->x3, (long*)&prim->x0, &p, &flag);
+            RotTransPers4(&verts[1], &verts[2], &verts[3], &verts[0], (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
+                          (s32*)&prim->x0, &p, &flag);
             SetSemiTrans(prim, (rec[0].raw >> 31));
             setRGB0(prim, (rec[0].raw >> 16), (rec[0].raw >> 8), rec[0].raw);
             rec++;

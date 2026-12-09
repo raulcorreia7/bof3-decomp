@@ -118,8 +118,8 @@ MATCH static void func_801F3274(void) {
     POLY_FT4*     prim;
     Coord         x;
     Coord         y;
-    long          depth;
-    long          flag;
+    s32           depth;
+    s32           flag;
     s32           part;
     s32           corner;
     AreaQuadPart* quad;
@@ -142,8 +142,8 @@ MATCH static void func_801F3274(void) {
                     COORD_INT(SELF(Actor)->pos.z) + (D_801F4258[(&D_801F4294[part])->cell.bytes[1]][corner][2] * 128);
             }
             RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                          &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2,
-                          (long*)&prim->x3, &depth, &flag);
+                          &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
+                          &depth, &flag);
             Area_ApplyTileToQuad(D_801F4294[part].tile, prim, 1);
             x.fixed = (quad->cell.packed >> 8) & 0xFF0000;
             y.fixed = quad->cell.packed & 0xFF0000;

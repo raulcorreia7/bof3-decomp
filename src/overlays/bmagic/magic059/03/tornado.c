@@ -189,7 +189,7 @@ MATCH static void BMagic_TornadoFunnelMatrix(void) {
     SVECTOR      pos;
     SVECTOR      rot;
     MATRIX       matrix;
-    long         flags;
+    s32          flags;
 
     PushMatrix();
     src = (PartyMember*)g_BattleEffectBattler;
@@ -210,8 +210,8 @@ MATCH static void BMagic_TornadoFunnelDrawBand(s32 phase, s32 radius) {
     SVECTOR  inner;
     SVECTOR  outer;
     SVECTOR  far;
-    long     p;
-    long     flag;
+    s32      p;
+    s32      flag;
     s32      tpage;
     s16      wave;
     s32      i;
@@ -277,8 +277,8 @@ MATCH static void BMagic_TornadoFunnelDrawBand(s32 phase, s32 radius) {
         SetPolyG4(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
-                      &p, &flag);
+                      &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3, &p,
+                      &flag);
         setRGB0(prim, 1, 1, 1);
         setRGB1(prim, 1, 1, 1);
         setRGB2(prim, g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[6]);
@@ -299,8 +299,8 @@ MATCH static void BMagic_TornadoFunnelDrawBand(s32 phase, s32 radius) {
         SetPolyG4(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
-                      &p, &flag);
+                      &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3, &p,
+                      &flag);
         setRGB0(prim, g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[6]);
         setRGB1(prim, g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[6], g_ScratchPad.cells.halves[6]);
         setRGB2(prim, 1, 1, 1);

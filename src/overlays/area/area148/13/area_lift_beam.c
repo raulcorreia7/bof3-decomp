@@ -66,8 +66,8 @@ MATCH static void Area_LiftBeamDraw(s32 mode, s32 value) {
     POLY_FT4* prim;
     s32       i;
     s32       j;
-    long      depth;
-    long      flag;
+    s32       depth;
+    s32       flag;
 
     i = 0;
     do {
@@ -83,7 +83,7 @@ MATCH static void Area_LiftBeamDraw(s32 mode, s32 value) {
             j++;
         } while (j < 4);
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
+                      &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
                       &depth, &flag);
         Area_ApplyTileToQuad(D_801F5080[mode][i], prim, 1);
         i++;

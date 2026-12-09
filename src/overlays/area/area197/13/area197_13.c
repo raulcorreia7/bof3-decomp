@@ -314,8 +314,8 @@ MATCH static void Area_ChimeraDrawFloor(s32 shade, s32 rise) {
     s32       row;
     s32       col;
     s32       size;
-    long      depth;
-    long      flag;
+    s32       depth;
+    s32       flag;
     s32       cell_x;
     s32       cell_y;
     s32       u;
@@ -327,7 +327,7 @@ MATCH static void Area_ChimeraDrawFloor(s32 shade, s32 rise) {
             }
             setVector(&SPAD(0u)->vectors[0], (col - 0x80) << 7, ((row - 0x80) << 7) - rise * 2,
                       ((row - 0x80) << 4) + 0x90);
-            RotTransPers(g_ScratchPadVectors, (long*)g_ScratchPad.screen, &depth, &flag);
+            RotTransPers(g_ScratchPadVectors, (s32*)g_ScratchPad.screen, &depth, &flag);
             prim = GFX_CURSOR(POLY_FT4);
             size = abs(3 - ((g_FrameCount / 3 + (row + col)) & 7)) + 0x18;
             SetPolyFT4(prim);

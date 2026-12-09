@@ -598,8 +598,8 @@ MATCH void func_801D2308(void* record) {
     MATRIX         light;
     MATRIX         m;
     MATRIX         light_mtx;
-    long           depth;
-    long           flag;
+    s32            depth;
+    s32            flag;
     u8             abr;
     u16            i;
     u16            count;
@@ -650,10 +650,10 @@ MATCH void func_801D2308(void* record) {
             quad->halves.uv2 = piece->uv[2];
             quad->halves.uv3 = piece->uv[3];
 
-            RotTransPers(&g_ScratchPadVectors[0], (long*)&quad->ft4.x0, &depth, &flag);
-            RotTransPers(&g_ScratchPadVectors[1], (long*)&quad->ft4.x1, &depth, &flag);
-            RotTransPers(&g_ScratchPadVectors[2], (long*)&quad->ft4.x2, &depth, &flag);
-            RotTransPers(&g_ScratchPadVectors[3], (long*)&quad->ft4.x3, &depth, &flag);
+            RotTransPers(&g_ScratchPadVectors[0], (s32*)&quad->ft4.x0, &depth, &flag);
+            RotTransPers(&g_ScratchPadVectors[1], (s32*)&quad->ft4.x1, &depth, &flag);
+            RotTransPers(&g_ScratchPadVectors[2], (s32*)&quad->ft4.x2, &depth, &flag);
+            RotTransPers(&g_ScratchPadVectors[3], (s32*)&quad->ft4.x3, &depth, &flag);
 
             {
                 /* The panel's left edge as a fixed-point word; the top edge fits the bytes as well. */

@@ -73,8 +73,8 @@ MATCH static void func_801F2F38(s32 index, s32 height) {
     SVECTOR   pos;
     SVECTOR   rot;
     MATRIX    matrix;
-    long      flag;
-    long      depth;
+    s32       flag;
+    s32       depth;
     POLY_FT4* prim;
     u8*       first_tile;
     u8*       tile_ids;
@@ -148,8 +148,8 @@ MATCH static void func_801F31DC(s32 depth, s32 height) {
     s32       x_base;
     s32       y_base;
     s32       z_base;
-    long      p;
-    long      flag;
+    s32       p;
+    s32       flag;
 
     tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256);
     GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_SCENE_BACK, tpage);
@@ -167,8 +167,8 @@ MATCH static void func_801F31DC(s32 depth, s32 height) {
             g_ScratchPadVectors[j].vz = z_base - D_801F3F34[i][j][2] * depth;
         }
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
-                      &g_ScratchPadVectors[3], (long*)&prim->x0, (long*)&prim->x1, (long*)&prim->x2, (long*)&prim->x3,
-                      &p, &flag);
+                      &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3, &p,
+                      &flag);
         Area_ApplyTileToQuad((height << 16) | AREA106_QUAD_PART_WORD, prim, 1);
         GFX_AddPrim(GFX_LAYER_SCENE_BACK, sizeof(POLY_FT4));
     }
@@ -184,8 +184,8 @@ MATCH static void func_801F33D4(s32 size) {
     s32      i;
     s32      rim;
     s32      fade;
-    long     depth;
-    long     flag;
+    s32      depth;
+    s32      flag;
 
     GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_SCENE_BACK, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256));
     g_ScratchPadVectors[0].vz = -0x3F8;
@@ -201,10 +201,10 @@ MATCH static void func_801F33D4(s32 size) {
         setRGB0(prim, shade / 2, shade / 2, shade);
         g_ScratchPadVectors[0].vx = -0x37C0;
         g_ScratchPadVectors[0].vy = ((radius << 12) >> 10) - 0x2CC0;
-        RotTransPers(&g_ScratchPadVectors[0], (long*)&prim->x0, &depth, &flag);
+        RotTransPers(&g_ScratchPadVectors[0], (s32*)&prim->x0, &depth, &flag);
         g_ScratchPadVectors[0].vx = -0x3640;
         D_1F800016                = ((radius << 12) >> 10) - 0x2CC0;
-        RotTransPers(&g_ScratchPadVectors[0], (long*)&prim->x1, &depth, &flag);
+        RotTransPers(&g_ScratchPadVectors[0], (s32*)&prim->x1, &depth, &flag);
         GFX_AddPrim(GFX_LAYER_SCENE_BACK, sizeof(LINE_F2));
         rim            = shade / 2;
         D_1F800034_S16 = -0x3640;
@@ -216,10 +216,10 @@ MATCH static void func_801F33D4(s32 size) {
             setRGB0(prim, rim, rim, rim);
             g_ScratchPadVectors[0].vx = (u16)D_1F800034_S16 + ((rsin(i * 64) * radius) >> 10);
             g_ScratchPadVectors[0].vy = (u16)D_1F800036_S16 + ((rcos(i * 64) * radius) >> 10);
-            RotTransPers(&g_ScratchPadVectors[0], (long*)&prim->x0, &depth, &flag);
+            RotTransPers(&g_ScratchPadVectors[0], (s32*)&prim->x0, &depth, &flag);
             g_ScratchPadVectors[0].vx = (u16)D_1F800034_S16 + ((rsin((i + 1) * 64) * radius) >> 10);
             D_1F800016                = (u16)D_1F800036_S16 + ((rcos((i + 1) * 64) * radius) >> 10);
-            RotTransPers(&g_ScratchPadVectors[0], (long*)&prim->x1, &depth, &flag);
+            RotTransPers(&g_ScratchPadVectors[0], (s32*)&prim->x1, &depth, &flag);
             GFX_AddPrim(GFX_LAYER_SCENE_BACK, sizeof(LINE_F2));
         }
 
@@ -229,10 +229,10 @@ MATCH static void func_801F33D4(s32 size) {
         setRGB0(prim, shade / 2, shade / 2, shade);
         g_ScratchPadVectors[0].vx = ((radius << 12) >> 10) - 0x3640;
         D_1F800016                = -0x2DC0;
-        RotTransPers(&g_ScratchPadVectors[0], (long*)&prim->x0, &depth, &flag);
+        RotTransPers(&g_ScratchPadVectors[0], (s32*)&prim->x0, &depth, &flag);
         g_ScratchPadVectors[0].vx = ((radius << 12) >> 10) - 0x3640;
         D_1F800016                = -0x2CC0;
-        RotTransPers(&g_ScratchPadVectors[0], (long*)&prim->x1, &depth, &flag);
+        RotTransPers(&g_ScratchPadVectors[0], (s32*)&prim->x1, &depth, &flag);
         GFX_AddPrim(GFX_LAYER_SCENE_BACK, sizeof(LINE_F2));
         fade           = shade / 2;
         D_1F800034_S16 = -0x3640;
@@ -244,10 +244,10 @@ MATCH static void func_801F33D4(s32 size) {
             setRGB0(prim, fade, fade, fade);
             g_ScratchPadVectors[0].vx = (u16)D_1F800034_S16 + ((rsin(i * 64) * radius) >> 10);
             g_ScratchPadVectors[0].vy = (u16)D_1F800036_S16 + ((rcos(i * 64) * radius) >> 10);
-            RotTransPers(&g_ScratchPadVectors[0], (long*)&prim->x0, &depth, &flag);
+            RotTransPers(&g_ScratchPadVectors[0], (s32*)&prim->x0, &depth, &flag);
             g_ScratchPadVectors[0].vx = (u16)D_1F800034_S16 + ((rsin((i + 1) * 64) * radius) >> 10);
             D_1F800016                = (u16)D_1F800036_S16 + ((rcos((i + 1) * 64) * radius) >> 10);
-            RotTransPers(&g_ScratchPadVectors[0], (long*)&prim->x1, &depth, &flag);
+            RotTransPers(&g_ScratchPadVectors[0], (s32*)&prim->x1, &depth, &flag);
             GFX_AddPrim(GFX_LAYER_SCENE_BACK, sizeof(LINE_F2));
         }
     }
