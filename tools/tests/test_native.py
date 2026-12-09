@@ -114,3 +114,23 @@ def test_every_native_image_gets_a_data_unit_that_includes_its_prefix() -> None:
     lines = text.splitlines()
     assert lines[1] == '#include "prefix.h"'
     assert any(line.endswith('batl_end_00.h"') for line in lines)
+
+
+def test_a_call_by_address_dispatches_through_the_callers_own_declaration() -> None:
+    from build.native import dispatcher, prototypes
+
+    text = "extern s32 func_800C1860(u8* table, void (*done)(void), s16);\nvoid func_800C1864(void);"
+    found = prototypes(text)
+    assert found["func_800C1864"] == ("void", [])
+    ret, params = found["func_800C1860"]
+    lines = dispatcher(
+        "func_800C1860", "emi/battle/battle/03", ret, params
+    ).splitlines()
+    assert (
+        lines[0]
+        == "typedef s32 NativeCall_func_800C1860(u8* a0, void (*a1)(void), s16 a2);"
+    )
+    assert lines[2].startswith(
+        "    return ((NativeCall_func_800C1860*)native_slot_find(0x800C1860u,"
+    )
+    assert lines[2].endswith('"emi/battle/battle/03"))(a0, a1, a2);')

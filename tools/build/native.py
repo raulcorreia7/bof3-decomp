@@ -18,6 +18,15 @@ size, after the headers the image's units include, so the compiler checks each d
 its declaration. A typedef row counts its PS1 elements with ``PSX_SIZEOF`` (``include/types.h``).
 ``DIR/sources.tsv`` lists ``WRAPPER UNIT_DIR IMAGE``.
 
+Overlays that load at one address take turns there: that address is a slot. A call by address name
+(``func_XXXXXXXX``) to a function of an image the caller does not link against goes through a
+dispatcher in the caller's ``data.c``, typed by the caller's own declaration, that asks the slot
+runtime ``DIR/slots.c`` for the function at that address in the images now loaded and calls it.
+Each image's functions that others call this way are exported by the wrapper of the unit that
+defines them (``native_export_ADDR__<image>``), so static functions need no change.
+``native_slot_load`` is the EMI load hook; a call no loaded image exports traps with its address,
+name, caller and the loaded slots.
+
 ``report`` builds the CMake target ``native_game`` with every unit it can compile, reads the
 objects with ``nm`` and writes ``DIR/native-report.json``: compile errors, undefined data,
 undefined functions, other undefined names and duplicate definitions, counted and grouped by the
@@ -27,6 +36,7 @@ image that owns each name. Then it tries the link (the target ``native``) and pr
 from __future__ import annotations
 
 import argparse
+import functools
 import json
 import re
 import subprocess
@@ -43,13 +53,16 @@ from bof3.adapters.config import read_link
 from bof3.core.io import repo_layout
 from bof3.link.inputs import write_if_changed
 from bof3.link.symbols import Entry, link_owners, load
-from build.emit_images import included_headers, layout_rows
+from build.emit_images import INCLUDE, defined, included_headers, layout_rows
 from build.emit_units import rows as unit_rows
 
 SEPARATOR = "__"
 ADDRESS_FUNC = re.compile(r"^(?:[A-Z][A-Z0-9]*_)*func_[0-9A-Fa-f]{8}$")
 ADDRESS_DATA = re.compile(r"^(?:[A-Z][A-Z0-9]*_)*(?:D|jtbl)_[0-9A-Fa-f]{8}$")
 FUNC_ROW = re.compile(r"^FUNC\(0x([0-9A-F]+), 0x[0-9A-F]+, (\w+)\)$", re.MULTILINE)
+DEFINED = re.compile(r"^\w[\w \t*]*\bfunc_([0-9A-F]{8})\s*\([^;]*?\)\s*\{", re.M)
+CALL = re.compile(r"\bfunc_([0-9A-F]{8})\b")
+COMMENT = re.compile(r"/\*.*?\*/|//[^\n]*", re.S)
 FAILED = re.compile(r"^FAILED: (?:\[code=\d+\] )?(\S+)")
 ERROR = re.compile(r"^(\S+?):\d+(?::\d+)?: (?:fatal )?(?:error|Error): (.*)$")
 #: Names the host compiler's runtime defines (``__stack_chk_fail``, the PIC offset table).
@@ -57,7 +70,7 @@ RESERVED = re.compile(r"^(?:__|_GLOBAL_OFFSET_TABLE_$)")
 #: The ISO C library functions PsyQ also links; the host C library defines them.
 HOSTED = frozenset(
     "memchr memcpy memmove memset printf puts rand setjmp sprintf strcat strcmp strcpy strlen"
-    " strncmp strncpy".split()
+    " strncmp strncpy abort fprintf fputc stderr".split()
 )
 DEFINED_TYPES = frozenset("ABCDGRSTVW")
 #: Layout rows whose bytes come from C (or are code): their rows need no generated definition.
@@ -215,7 +228,12 @@ def definition(e: Entry) -> str | None:
 
 
 def data_text(
-    root: Path, w: World, image: str, sources: list[str], spelled: dict[str, str]
+    root: Path,
+    w: World,
+    image: str,
+    sources: list[str],
+    spelled: dict[str, str],
+    calls: list[str] = [],  # noqa: B006
 ) -> tuple[str, list[str]]:
     """Return an image's generated data unit and the rows it cannot define."""
     spans = c_spans(root, image)
@@ -241,7 +259,14 @@ def data_text(
         '#include "prefix.h"',
         *(f'#include "{h.as_posix()}"' for h in included),
     ]
-    return "\n".join([*head, "", *lines]) + "\n", left
+    if calls:
+        head += [
+            "",
+            "/* By-address calls into other images, through the slot runtime (native/slots.c). */",
+            "typedef void (*NativeFn)(void);",
+            "NativeFn native_slot_find(unsigned long addr, const char* name, const char* caller);",
+        ]
+    return "\n".join([*head, "", *lines, "", *calls]) + "\n", left
 
 
 def emit(root: Path, out: Path, images_dir: Path | None) -> int:
@@ -250,25 +275,50 @@ def emit(root: Path, out: Path, images_dir: Path | None) -> int:
     images = native_images(root, sorted({image for image, _, _ in units}))
     w = world(root, images, images_dir)
     spelled = namespaces(root, w)
+    by_image: dict[str, list[str]] = defaultdict(list)
+    for image, source, _ in units:
+        by_image[image].append(source)
+    calls: dict[str, list[str]] = {}
+    called: dict[int, set[str]] = defaultdict(set)
+    for image in images:
+        calls[image], targets = slot_calls(root, w, image, by_image[image])
+        for addr, held in targets.items():
+            called[addr].update(held)
+            spelled[image][f"func_{addr:08X}"] = (
+                f"func_{addr:08X}{SEPARATOR}{slug(image)}"
+            )
     listing = []
     for image, source, _ in units:
         if image not in spelled:
             continue
+        exported = {
+            n: a for a, n in w.functions.get(image, ()) if image in called.get(a, ())
+        }
+        exports = [
+            f"const NativeFn {export_name(exported[n], image)} = (NativeFn){n};"
+            for n in dict.fromkeys(n for n, _ in defined(root / source, root))
+            if n in exported
+        ]
         folder = out / flat(image)
         wrapper = folder / source.removeprefix("src/").replace("/", "+")
         write_if_changed(
             wrapper,
             f"/* Generated by tools/build/native.py: one unit of {image}. */\n"
-            f'#include "prefix.h"\n#include "{(root / source).as_posix()}"\n',
+            f'#include "prefix.h"\n#include "{(root / source).as_posix()}"\n'
+            + (
+                "\n/* The functions other images call by address (native/slots.c). */\n"
+                "typedef void (*NativeFn)(void);\n" + "\n".join(exports) + "\n"
+                if exports
+                else ""
+            ),
         )
         listing.append(
             f"{wrapper.as_posix()}\t{(root / source).parent.as_posix()}\t{image}\n"
         )
-    by_image: dict[str, list[str]] = defaultdict(list)
-    for image, source, _ in units:
-        by_image[image].append(source)
     for image in images:
-        text, _ = data_text(root, w, image, by_image[image], spelled[image])
+        text, _ = data_text(
+            root, w, image, by_image[image], spelled[image], calls[image]
+        )
         unit = out / flat(image) / "data.c"
         write_if_changed(unit, text)
         listing.append(
@@ -280,9 +330,235 @@ def emit(root: Path, out: Path, images_dir: Path | None) -> int:
             f"/* Generated by tools/build/native.py: the native names of {image}. */\n"
             + "".join(lines),
         )
+    write_if_changed(out / "slots.c", slots_text(w, called))
     write_if_changed(out / "stub_platform.c", stub_text(root, images))
     write_if_changed(out / "sources.tsv", "".join(listing))
     return 0
+
+
+def export_name(addr: int, image: str) -> str:
+    """Return the name of the object that holds an image's function at an address for the slots."""
+    return f"native_export_{addr:08X}{SEPARATOR}{slug(image)}"
+
+
+def included(root: Path, sources: list[str]) -> list[Path]:
+    """Return the units and every file they include, transitively, in first-include order."""
+    seen: dict[Path, None] = {}
+    todo = [(root / s).resolve() for s in sources]
+    while todo:
+        path = todo.pop(0)
+        if path in seen or not path.is_file():
+            continue
+        seen[path] = None
+        for name in INCLUDE.findall(_text(path)):
+            for folder in (path.parent, root / "src", root / "include"):
+                if (folder / name).is_file():
+                    todo.append((folder / name).resolve())
+                    break
+    return list(seen)
+
+
+DECLARATION = re.compile(
+    r"(?:^|[;}])[ \t\n]*(?:extern[ \t]+)?([\w \t*]*?)\b(func_[0-9A-F]{8})[ \t]*\(([^;{}]*)\)[ \t\n]*;",
+    re.M,
+)
+
+
+def prototypes(text: str) -> dict[str, tuple[str, list[str]]]:
+    """Return the return type and parameters of the first declaration of each address name in ``text``."""
+    found: dict[str, tuple[str, list[str]]] = {}
+    for match in DECLARATION.finditer(text):
+        if match[2] in found:
+            continue
+        params, depth, start, raw = [], 0, 0, match[3]
+        for i, ch in enumerate(raw + ","):
+            depth += (ch == "(") - (ch == ")")
+            if ch == "," and depth == 0:
+                params.append(" ".join(raw[start:i].split()))
+                start = i + 1
+        ret = " ".join(match[1].split())
+        if ret and ret not in ("return", "else"):
+            found[match[2]] = (ret, [] if params in ([""], ["void"]) else params)
+    return found
+
+
+@functools.cache
+def _text(path: Path) -> str:
+    return COMMENT.sub(" ", path.read_text(errors="replace"))
+
+
+def named(param: str, index: int) -> str:
+    """Return a parameter declaration with its name replaced by ``a<index>`` (added if absent)."""
+    name = f"a{index}"
+    if "(*" in param:
+        return re.sub(r"\(\*\s*\w*\s*\)", f"(*{name})", param, count=1)
+    head, bracket, tail = param.partition("[")
+    words = re.match(r"^(.*?)(\w+)?\s*$", head)
+    assert words is not None
+    base, last = words[1], words[2]
+    if last and (
+        base.strip() and not base.rstrip().endswith(("struct", "union", "enum"))
+    ):
+        head = base
+    return f"{head.rstrip()} {name}{bracket}{tail}"
+
+
+def dispatcher(name: str, image: str, ret: str, params: list[str]) -> str:
+    """Return the definition of a by-address call: it looks the address up in the loaded images."""
+    decls = [named(p, i) for i, p in enumerate(params)] or ["void"]
+    args = ", ".join(f"a{i}" for i in range(len(params)))
+    call = f'((NativeCall_{name}*)native_slot_find(0x{name[5:]}u, "{name}", "{image}"))({args});'
+    return "\n".join(
+        [
+            f"typedef {ret} NativeCall_{name}({', '.join(decls)});",
+            f"{ret} {name}({', '.join(decls)}) {{",
+            f"    {'' if ret == 'void' else 'return '}{call}",
+            "}",
+        ]
+    )
+
+
+_HOLDERS: dict[int, dict[int, list[str]]] = {}
+_NAMED: dict[tuple[int, str], frozenset[tuple[int, str]]] = {}
+
+
+def _holders(w: World) -> dict[int, list[str]]:
+    if id(w) not in _HOLDERS:
+        holders: dict[int, list[str]] = defaultdict(list)
+        for other, rows in w.functions.items():
+            for addr, _ in rows:
+                holders[addr].append(other)
+        _HOLDERS[id(w)] = holders
+    return _HOLDERS[id(w)]
+
+
+def _named(w: World, image: str) -> frozenset[tuple[int, str]]:
+    if (id(w), image) not in _NAMED:
+        _NAMED[(id(w), image)] = frozenset(w.functions.get(image, ()))
+    return _NAMED[(id(w), image)]
+
+
+def slot_calls(
+    root: Path, w: World, image: str, sources: list[str]
+) -> tuple[list[str], dict[int, list[str]]]:
+    """Return an image's dispatchers and, per address, the images that hold a function there.
+
+    A call by address name to a function of another image that the image does not link against
+    statically (``owners``) goes through a dispatcher typed by the caller's own declaration.
+    """
+    lo, hi = w.ranges[image]
+    statically = set(link_owners(root, image))
+    files = included(root, sources)
+    text = "\n".join(_text(p) for p in files)
+    used = "\n".join(_text(p) for p in files if p.suffix != ".h")
+    declared = prototypes(text)
+    holders = _holders(w)
+    out, targets = [], {}
+    for addr_hex in sorted(set(CALL.findall(used)) - set(DEFINED.findall(used))):
+        addr, name = int(addr_hex, 16), f"func_{addr_hex}"
+        held = [o for o in holders.get(addr, ()) if o != image]
+        if (
+            lo <= addr < hi
+            or not held
+            or any(o in statically and (addr, name) in _named(w, o) for o in held)
+        ):
+            continue
+        proto = declared.get(name)
+        if proto is None:
+            continue
+        out.append(dispatcher(name, image, *proto))
+        targets[addr] = held
+    return out, targets
+
+
+def slots_text(w: World, called: dict[int, set[str]]) -> str:
+    """Return the slot runtime: per image its exported functions, the slots and the lookup.
+
+    A slot is a load address: the images that load there take turns in it, and the resident images
+    each hold one of their own. ``native_slot_load`` (the EMI load hook) records which image a slot
+    holds; ``native_slot_find`` returns the export at an address in the loaded images and traps
+    with the address, the slots and the caller when none has one.
+    """
+    resident = {i for i in w.images if i in ("exe/slus_004_22", "emi/etc/game/00")}
+    slots = sorted({w.ranges[i][0] for i in w.images})
+    lines = [
+        "/* Generated by tools/build/native.py from config/symbols: the overlay slots. */",
+        "#include <stdio.h>",
+        "#include <stdlib.h>",
+        "",
+        "typedef void (*NativeFn)(void);",
+        "typedef struct { unsigned long addr; const NativeFn* fn; } NativeExport;",
+        "typedef struct { const char* id; int slot; unsigned long lo, hi; const NativeExport* exports; int count; } NativeImage;",
+        "",
+    ]
+    table = []
+    for index, image in enumerate(w.images):
+        exports = sorted(
+            {a for a, _ in w.functions.get(image, ()) if image in called.get(a, ())}
+        )
+        lines += [f"extern const NativeFn {export_name(a, image)};" for a in exports]
+        if exports:
+            lines.append(f"static const NativeExport native_exports_{index}[] = {{")
+            lines += [f"    {{0x{a:08X}u, &{export_name(a, image)}}}," for a in exports]
+            lines.append("};")
+        lo, hi = w.ranges[image]
+        table.append(
+            f'    {{"{image}", {slots.index(lo)}, 0x{lo:08X}u, 0x{hi:08X}u, '
+            + (f"native_exports_{index}, {len(exports)}" if exports else "0, 0")
+            + "},"
+        )
+    current = ", ".join(
+        str(
+            next(
+                (
+                    i
+                    for i, im in enumerate(w.images)
+                    if im in resident and w.ranges[im][0] == s
+                ),
+                -1,
+            )
+        )
+        for s in slots
+    )
+    lines += [
+        "",
+        f"const NativeImage native_images[{len(w.images)}] = {{",
+        *table,
+        "};",
+        f"int native_slot_current[{len(slots)}] = {{{current}}};",
+        "",
+        "/* The EMI load hook: the image (an index of native_images) now holds its slot. */",
+        "void native_slot_load(int image) {",
+        "    native_slot_current[native_images[image].slot] = image;",
+        "}",
+        "",
+        "NativeFn native_slot_find(unsigned long addr, const char* name, const char* caller) {",
+        "    int slot, k;",
+        f"    for (slot = 0; slot < {len(slots)}; slot++) {{",
+        "        const NativeImage* image;",
+        "        if (native_slot_current[slot] < 0) {",
+        "            continue;",
+        "        }",
+        "        image = &native_images[native_slot_current[slot]];",
+        "        for (k = 0; k < image->count; k++) {",
+        "            if (image->exports[k].addr == addr) {",
+        "                return *image->exports[k].fn;",
+        "            }",
+        "        }",
+        "    }",
+        '    fprintf(stderr, "native: %s (0x%08lX) called by %s: no loaded image exports it; loaded:", name, addr, caller);',
+        f"    for (slot = 0; slot < {len(slots)}; slot++) {{",
+        "        if (native_slot_current[slot] >= 0) {",
+        '            fprintf(stderr, " slot %d=%s", slot, native_images[native_slot_current[slot]].id);',
+        "        }",
+        "    }",
+        "    fputc('\\n', stderr);",
+        "    abort();",
+        "    return 0;",
+        "}",
+        "",
+    ]
+    return "\n".join(lines)
 
 
 def stub_text(root: Path, images: list[str]) -> str:
@@ -329,7 +605,7 @@ def symbol_kinds(tables: dict[str, list[Entry]]) -> dict[str, str]:
 
 
 def kind_of(name: str, kinds: dict[str, str], sdk: set[str]) -> str:
-    if ADDRESS_FUNC.match(name) or name in sdk:
+    if ADDRESS_FUNC.match(name) or name in sdk or name.startswith("native_export_"):
         return "functions"
     if ADDRESS_DATA.match(name):
         return "data"
@@ -404,8 +680,8 @@ def scoreboard(
         image = objects.get(wrapper, "")
         groups[image]["compile_errors"].append({"unit": wrapper, "error": error})
     definers: dict[str, list[str]] = defaultdict(list)
-    for obj, (defined, _) in symbols.items():
-        for name in defined:
+    for obj, (held, _) in symbols.items():
+        for name in held:
             definers[name].append(objects.get(obj, "stub"))
     for name in stub:
         definers[name].append("stub")
@@ -450,7 +726,17 @@ def report(root: Path, build: Path, nm: str, cmake: str, output: Path) -> int:
         for line in (out / "sources.tsv").read_text().splitlines()
     ]
     run = subprocess.run(
-        [cmake, "--build", str(build), "--target", "native_game", "--", "-k", "0"],
+        [
+            cmake,
+            "--build",
+            str(build),
+            "--target",
+            "native_game",
+            "native_slots",
+            "--",
+            "-k",
+            "0",
+        ],
         capture_output=True,
         text=True,
         check=False,

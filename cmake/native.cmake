@@ -41,12 +41,16 @@ if(CMAKE_C_COMPILER AND EXISTS "${ROOT}/.venv/bin/python")
   target_compile_definitions(native_game PUBLIC TARGET_PSX=0 LANGUAGE_C _LANGUAGE_C)
   target_compile_options(native_game PRIVATE ${_native_errors})
   set_target_properties(native_game PROPERTIES C_STANDARD 90 C_EXTENSIONS ON)
+  # The slot runtime includes only the host C library: the game's include folders shadow <stdio.h>.
+  add_library(native_slots OBJECT EXCLUDE_FROM_ALL "${BLD}/native/slots.c")
+  target_compile_options(native_slots PRIVATE ${_native_errors})
+  set_target_properties(native_slots PROPERTIES C_STANDARD 90 C_EXTENSIONS ON)
   add_library(native_stub OBJECT EXCLUDE_FROM_ALL "${BLD}/native/stub_platform.c")
   target_compile_options(native_stub PRIVATE ${_native_errors})
   set_target_properties(native_stub PROPERTIES C_STANDARD 90 C_EXTENSIONS ON)
   add_executable(native EXCLUDE_FROM_ALL)
-  target_link_libraries(native PRIVATE native_game native_stub)
-  file(GENERATE OUTPUT "${BLD}/native/objects.txt" CONTENT "$<JOIN:$<TARGET_OBJECTS:native_game>,\n>\n")
+  target_link_libraries(native PRIVATE native_game native_slots native_stub)
+  file(GENERATE OUTPUT "${BLD}/native/objects.txt" CONTENT "$<JOIN:$<TARGET_OBJECTS:native_game>;$<TARGET_OBJECTS:native_slots>,\n>\n")
   file(GENERATE OUTPUT "${BLD}/native/stub-objects.txt" CONTENT "$<JOIN:$<TARGET_OBJECTS:native_stub>,\n>\n")
   add_custom_target(native-report
     COMMAND "${ROOT}/.venv/bin/python" "${TOOLS}/build/native.py" report --build-dir "${BLD}" --nm "${CMAKE_NM}" --cmake "${CMAKE_COMMAND}"

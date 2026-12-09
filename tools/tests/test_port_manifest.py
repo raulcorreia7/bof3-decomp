@@ -57,7 +57,9 @@ def test_checked_in_manifest_external_imports_trampolines_and_compat() -> None:
 
     for target_id, min_count in (
         ("exe/slus_004_22", 16),
-        ("emi/battle/battle/03", 140),
+        # battle/03 calls 145 functions of other images by address; the 13 battle/15 functions it
+        # calls by name since 0aa825f36c are rows of its own table, not address imports.
+        ("emi/battle/battle/03", 145),
         ("emi/battle/battle/15", 80),
     ):
         imports = by_id[target_id]["imports"]
