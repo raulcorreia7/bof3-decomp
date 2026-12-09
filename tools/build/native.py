@@ -127,6 +127,9 @@ FIXED_ARENA_RANGES = (
     (0x80104000, 0x80117000),  # PSX_ARENA_MAP_BUNDLE
     (0x8011A000, 0x8012C000),  # PSX_ARENA_SND_HEAP
 )
+#: PSX_ARENA_SAVE_IMAGE (include/menu/save.h SAVE_IMAGE): host code reaches it only through that accessor.
+#: Not a fixed arena: battle-time overlays (boss*/16) load over it, so their own rows may lie inside.
+SAVE_IMAGE_RANGE = (0x800C1A00, 0x800C3800)
 
 
 def _is_sdk_data(image: str, addr: int) -> bool:

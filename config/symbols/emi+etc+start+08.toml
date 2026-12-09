@@ -218,7 +218,7 @@ Menu_LoadGameCardPanelOut = { addr = 0x801E55B8, type = "func", source = "slides
 Menu_LoadGameSlotsIn = { addr = 0x801E5674, type = "func", source = "slides the save slot list in" }
 Menu_LoadGameChooseSlot = { addr = 0x801E5738, type = "func", source = "up/down moves g_SaveSlotFirst over the slots" }
 Menu_LoadGameConfirm = { addr = 0x801E590C, type = "func", source = "yes/no prompt before loading the chosen slot" }
-SAVE_RunLoadVerify = { addr = 0x801E5A00, type = "func", source = "Reads the save file through SAVE_AccessFile, copies the image to D_801448D8 and compares the masked byte sum with the stored word D_800C1A70." }
+SAVE_RunLoadVerify = { addr = 0x801E5A00, type = "func", source = "Reads the save file through SAVE_AccessFile, copies the image to D_801448D8 and compares the masked byte sum with the save image's checksum." }
 Menu_LoadGameSlotsOut = { addr = 0x801E5BCC, type = "func", source = "slides the slot list out and returns to step 2" }
 Menu_LoadGameReportStatus = { addr = 0x801E5C68, type = "func", source = "maps g_SaveCardStatus to the message index" }
 Menu_LoadGameShowMessage = { addr = 0x801E5E30, type = "func", source = "draws the queued message for D_801ED7FC" }

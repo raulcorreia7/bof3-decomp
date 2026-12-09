@@ -11,10 +11,6 @@
 #define ACTOR_SCREEN_X_STEP      0x10
 #define ACTOR_SCREEN_X_THRESHOLD 0xC0
 
-/* The map bundle's height and grid offset, and the cell table after it. */
-extern u8  D_80104001;
-extern u16 D_80104002;
-
 /* The scratchpad cell holding this mode's work pointer. */
 
 /* The overlay's flag word. */

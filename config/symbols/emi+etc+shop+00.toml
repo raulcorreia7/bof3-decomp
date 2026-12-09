@@ -1,5 +1,5 @@
 ["emi/etc/shop/00"]
-g_SaveBuffer = { addr = 0x800C1A00, source = "The resident save image in memory; the start overlay uses the same address as SAVE_IMAGE_ADDR." }
+g_SaveBuffer = { addr = 0x800C1A00, alias = true, source = "The resident save image, a SaveData at PSX_ARENA_SAVE_IMAGE that code reaches through SAVE_IMAGE." }
 g_InoculationState = { addr = 0x80148656, type = "u8", size = 0x6, alias = true, source = "The inoculation screens' bytes from D_80148656: the member row, then five bytes on to the yes/no toggle D_8014865B that Menu_InoculationDrawCursor reads at state + 5." }
 jtbl_801D0C04 = { addr = 0x801D0C04, type = "Callback", size = 0x38, source = "The switch table of Shop_Equip: the jump targets of its jr dispatch." }
 jtbl_801D0C3C = { addr = 0x801D0C3C, type = "Callback", size = 0x40, source = "The switch table of func_801D543C: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
@@ -105,7 +105,7 @@ Shop_CampRestDone = { addr = 0x801D66AC, type = "func", source = "Step 5 of g_Sh
 Shop_CampRestWaitMessage = { addr = 0x801D66C8, type = "func", source = "Step 6 of g_ShopCampRestSubStepHandlers, referenced nowhere else; its role is the index" }
 SAVE_DrawSlots = { addr = 0x801D67B0, type = "func", source = "Draws the visible rows of the shop stock list from g_SaveSlotFirst for g_SaveSlotCount rows, and the panel header." }
 Shop_RestoreParty = { addr = 0x801D68D0, type = "func", source = "restores HP and AP of the party slots, optionally resetting the slots" }
-SAVE_BuildSlotImage = { addr = 0x801D69E0, type = "func", source = "Builds the save image at D_801448D8: copies g_ScenarioState, the party order and the five-byte name, sums the image and stores the sum in D_800C1A70." }
+SAVE_BuildSlotImage = { addr = 0x801D69E0, type = "func", source = "Builds the save image at D_801448D8: copies g_ScenarioState, the party order and the five-byte name, sums the image and stores the sum in the save image's checksum." }
 Menu_SaveCopySlotRow = { addr = 0x801D6CE4, type = "func", source = "copies the save slot row from the source record" }
 Menu_InnDrawChoiceWindow = { addr = 0x801D6D6C, type = "func", source = "draws the window and frame of the inn choice at the strip position" }
 Shop_ClearScreenTile = { addr = 0x801D6E94, type = "func", source = "clears the screen tile after the inn or camp rest" }

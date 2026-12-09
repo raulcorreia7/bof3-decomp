@@ -63,3 +63,24 @@ def test_resident_mem_addr_is_caught(tmp_path) -> None:
     errors = alias_offsets.check_no_resident_mem_addr(tmp_path)
     assert len(errors) == 1
     assert "0x80140000" in errors[0]
+
+
+def test_arena_extern_is_caught(tmp_path) -> None:
+    inc = tmp_path / "include"
+    inc.mkdir(parents=True)
+    (tmp_path / "src").mkdir()
+    (inc / "bad.h").write_text(
+        "extern u16 D_800C1A70;\n"  # a save-image field no image defines
+        "/* D_80104001 */\n"
+        "extern u8 g_MapByte;\n"  # a map-bundle byte named through its breadcrumb
+        "extern u8 D_800C1A40[];\n"  # defined below by an overlay loaded over the save image
+        "#if defined(TARGET_PSX) && TARGET_PSX\n"
+        "extern u8 D_80104002;\n"
+        "#endif\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "src" / "boss.c").write_text(
+        "u8 D_800C1A40[12] = {0};\n", encoding="utf-8"
+    )
+    errors = alias_offsets.check_no_arena_externs(tmp_path)
+    assert [e.split(":")[1] for e in errors] == ["1", "3"]

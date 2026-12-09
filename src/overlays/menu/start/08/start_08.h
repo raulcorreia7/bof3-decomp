@@ -13,9 +13,6 @@ FAKE_EXTERN_VIEW_DECL(u8, D_80148656, PartyCursor);
 #define EXTERN_PARTY_CURSOR_U8        FAKE_EXTERN_VIEW(u8, D_80148656, PartyCursor)
 #define D_80148656                    FAKE_VIEW_REF(D_80148656, PartyCursor)
 
-/* The save-image buffer the card writer clears and then checksums. */
-#define SAVE_IMAGE_ADDR               0x800C1A00u
-
 /* Panel slots of the start menu, by the role the modes assigned to them give. */
 #define MENU_START_PANEL_DESCRIPTION  11 /* header bar with the selected entry's description */
 #define MENU_START_PANEL_COMMANDS     12 /* command row */

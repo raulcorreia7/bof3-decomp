@@ -276,17 +276,17 @@ MATCH void SAVE_RunLoadVerify(void) {
     if (g_SaveCardStatus != CARD_EVENT_OK) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
     } else {
-        clear = MEM_PTR(u32, SAVE_IMAGE_ADDR);
+        clear = (u32*)&SAVE_IMAGE;
         for (i = 0; i < 1792; i++) {
             *clear++ = 0;
         }
         TEXT_Format(g_UITextFormatBuffer, g_SaveFileNameFormat, g_SaveSlotFirst);
         if (SAVE_AccessFile(1, g_UITextFormatBuffer, 1, SAVE_FILE_SIZE, 0) != -1) {
-            stored     = D_800C1A70;
-            D_800C1A70 = 0;
-            sum        = 0;
-            src        = MEM_PTR(u8, SAVE_IMAGE_ADDR);
-            dest       = &D_801448D8;
+            stored              = SAVE_IMAGE.checksum;
+            SAVE_IMAGE.checksum = 0;
+            sum                 = 0;
+            src                 = (u8*)&SAVE_IMAGE;
+            dest                = &D_801448D8;
             for (i = 0; i < SAVE_CHECKSUM_LENGTH; i++) {
                 *dest = *src;
                 sum += *src++;
