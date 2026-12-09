@@ -28,7 +28,7 @@ typedef struct DeathSparkOwnerRow {
     u8           pad_04[0x1C];
 } DeathSparkOwnerRow;
 
-ASSERT_SIZE(DeathSparkOwnerRow, 0x20);
+ASSERT_PSX_SIZE(DeathSparkOwnerRow, 0x20);
 
 /* The battler column of the D_801EF9F8 rows, stride 0x20. */
 extern DeathSparkOwnerRow D_801EFA14[];

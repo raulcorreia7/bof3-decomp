@@ -56,7 +56,7 @@ typedef struct {
     Callback steps[110];
 } BattleMagicEffectStepHandlers;
 
-ASSERT_SIZE(BattleMagicEffectStepHandlers, 0x1B8);
+ASSERT_PSX_SIZE(BattleMagicEffectStepHandlers, 0x1B8);
 
 /* The eight random damage percentages Battle_CalcDamage copies to the stack. */
 typedef struct DamageSpread {
@@ -166,7 +166,7 @@ typedef struct {
     Callback steps[19];
 } BattleBattlerEffectStepHandlers;
 
-ASSERT_SIZE(BattleBattlerEffectStepHandlers, 0x4C);
+ASSERT_PSX_SIZE(BattleBattlerEffectStepHandlers, 0x4C);
 
 /* The form change effect's five step handlers, at 0x801D0F6C. */
 
@@ -176,7 +176,7 @@ typedef struct {
     BattlePanelTaskCallback steps[3];
 } BattlePanelTaskStepHandlers;
 
-ASSERT_SIZE(BattlePanelTaskStepHandlers, 0x0C);
+ASSERT_PSX_SIZE(BattlePanelTaskStepHandlers, 0x0C);
 
 /* Overlay data and routines the sources use; names are the retail addresses. */
 /* D_800B499C (defined in emi/battle/battle/15) */

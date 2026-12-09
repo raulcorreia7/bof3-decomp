@@ -86,7 +86,7 @@ typedef struct BattleActorSlot {
     BattleAction*       action;
 } BattleActorSlot;
 
-ASSERT_SIZE(BattleActorSlot, 0x10);
+ASSERT_PSX_SIZE(BattleActorSlot, 0x10);
 
 /* One entry of the candidate table at 0x801463DC: eight rows of 0x0C bytes
  * that the game overlay fills before a wild encounter and the battle overlay
@@ -141,7 +141,7 @@ typedef union BattleEffectTarget {
     uptr                 address;
 } BattleEffectTarget;
 
-ASSERT_SIZE(BattleEffectTarget, 0x4);
+ASSERT_PSX_SIZE(BattleEffectTarget, 0x4);
 
 /* The byte at +0x07 of an effect slot: what a damage number slot draws, or the sound a hit slot plays. */
 typedef union BattleEffectDetail {
@@ -205,8 +205,8 @@ ASSERT_OFFSET(BattleEffect, active_flags, 0x24);
 ASSERT_OFFSET(BattleEffect, screen_x, 0x2E);
 ASSERT_OFFSET(BattleEffect, screen_y, 0x30);
 ASSERT_OFFSET(BattleEffect, depth, 0x32);
-ASSERT_OFFSET(BattleEffect, script_pc, 0x58);
-ASSERT_SIZE(BattleEffect, 0x78);
+ASSERT_PSX_OFFSET(BattleEffect, script_pc, 0x58);
+ASSERT_PSX_SIZE(BattleEffect, 0x78);
 DECOMP_STATIC_ASSERT(BattleEffect_script_parity,
                      DECOMP_OFFSETOF(BattleEffect, script) == DECOMP_OFFSETOF(Actor, script));
 DECOMP_STATIC_ASSERT(BattleEffect_tint_parity, DECOMP_OFFSETOF(BattleEffect, tint) == DECOMP_OFFSETOF(Actor, tint));
@@ -248,10 +248,10 @@ ASSERT_OFFSET(BattleEffect, effect_type, 0x05);
 ASSERT_OFFSET(BattleEffect, palette, 0x27);
 ASSERT_OFFSET(BattleEffect, action_step, 0x29);
 ASSERT_OFFSET(BattleEffect, cell_index, 0x4B);
-ASSERT_OFFSET(BattleEffect, linked, 0x4C);
-ASSERT_OFFSET(BattleEffect, tint, 0x5C);
-ASSERT_OFFSET(BattleEffect, target_index, 0x60);
-ASSERT_OFFSET(BattleEffect, target, 0x74);
+ASSERT_PSX_OFFSET(BattleEffect, linked, 0x4C);
+ASSERT_PSX_OFFSET(BattleEffect, tint, 0x5C);
+ASSERT_PSX_OFFSET(BattleEffect, target_index, 0x60);
+ASSERT_PSX_OFFSET(BattleEffect, target, 0x74);
 
 /* Stats of the two battlers a damage calculation reads. */
 /* D_801EC2E8 */
@@ -285,7 +285,7 @@ typedef struct BattlePanel {
 ASSERT_OFFSET(BattlePanel, x_02, 0x02);
 ASSERT_OFFSET(BattlePanel, y_04, 0x04);
 ASSERT_OFFSET(BattlePanel, battler, 0x08);
-ASSERT_SIZE(BattlePanel, 0x24);
+ASSERT_PSX_SIZE(BattlePanel, 0x24);
 
 /* The enemy script routine; mode 0, 1 or 2 selects the phase. */
 typedef void (*EnemyScriptCallback)(s32 mode);
@@ -376,28 +376,28 @@ ASSERT_OFFSET(EnemyBattler, depth, 0x32);
 ASSERT_OFFSET(EnemyBattler, pos, 0x34);
 ASSERT_OFFSET(EnemyBattler, scale_flag, 0x48);
 ASSERT_OFFSET(EnemyBattler, script_record, 0x4B);
-ASSERT_OFFSET(EnemyBattler, script_pc, 0x58);
-ASSERT_OFFSET(EnemyBattler, frame_cells, 0x5A);
-ASSERT_OFFSET(EnemyBattler, tint, 0x5C);
+ASSERT_PSX_OFFSET(EnemyBattler, script_pc, 0x58);
+ASSERT_PSX_OFFSET(EnemyBattler, frame_cells, 0x5A);
+ASSERT_PSX_OFFSET(EnemyBattler, tint, 0x5C);
 DECOMP_STATIC_ASSERT(EnemyBattler_anim_script_parity,
                      DECOMP_OFFSETOF(EnemyBattler, anim_script) == DECOMP_OFFSETOF(Actor, script));
 DECOMP_STATIC_ASSERT(EnemyBattler_tint_parity, DECOMP_OFFSETOF(EnemyBattler, tint) == DECOMP_OFFSETOF(Actor, tint));
 DECOMP_STATIC_ASSERT(EnemyBattler_name_parity,
                      DECOMP_OFFSETOF(EnemyBattler, name) == DECOMP_OFFSETOF(Actor, interaction_flags));
-ASSERT_OFFSET(EnemyBattler, enemy_id, 0x7C);
-ASSERT_OFFSET(EnemyBattler, choice_ai, 0x7E);
-ASSERT_OFFSET(EnemyBattler, status, 0x82);
-ASSERT_OFFSET(EnemyBattler, zenny, 0x84);
-ASSERT_OFFSET(EnemyBattler, exp, 0x86);
-ASSERT_OFFSET(EnemyBattler, scene_id, 0x8A);
-ASSERT_OFFSET(EnemyBattler, skills, 0x8C);
-ASSERT_OFFSET(EnemyBattler, hp, 0x94);
-ASSERT_OFFSET(EnemyBattler, stats, 0xA0);
-ASSERT_OFFSET(EnemyBattler, base, 0xC0);
-ASSERT_OFFSET(EnemyBattler, type, 0xE0);
-ASSERT_OFFSET(EnemyBattler, sound_ids, 0xE8);
-ASSERT_OFFSET(EnemyBattler, turn, 0xF4);
-ASSERT_SIZE(EnemyBattler, 0x118);
+ASSERT_PSX_OFFSET(EnemyBattler, enemy_id, 0x7C);
+ASSERT_PSX_OFFSET(EnemyBattler, choice_ai, 0x7E);
+ASSERT_PSX_OFFSET(EnemyBattler, status, 0x82);
+ASSERT_PSX_OFFSET(EnemyBattler, zenny, 0x84);
+ASSERT_PSX_OFFSET(EnemyBattler, exp, 0x86);
+ASSERT_PSX_OFFSET(EnemyBattler, scene_id, 0x8A);
+ASSERT_PSX_OFFSET(EnemyBattler, skills, 0x8C);
+ASSERT_PSX_OFFSET(EnemyBattler, hp, 0x94);
+ASSERT_PSX_OFFSET(EnemyBattler, stats, 0xA0);
+ASSERT_PSX_OFFSET(EnemyBattler, base, 0xC0);
+ASSERT_PSX_OFFSET(EnemyBattler, type, 0xE0);
+ASSERT_PSX_OFFSET(EnemyBattler, sound_ids, 0xE8);
+ASSERT_PSX_OFFSET(EnemyBattler, turn, 0xF4);
+ASSERT_PSX_SIZE(EnemyBattler, 0x118);
 
 /* Point a boss enemy at its script, event handler and step table. */
 static inline void EnemyBattler_SetScript(EnemyBattler* enemy, u8* script, EnemyScriptCallback handler,
@@ -415,7 +415,7 @@ typedef struct BattleOwner {
     u8 pad_01[sizeof(MenuPanelTask) - 1]; /* 0x01-0x23 */
 } BattleOwner;
 
-ASSERT_SIZE(BattleOwner, 0x24);
+ASSERT_PSX_SIZE(BattleOwner, 0x24);
 
 /* The mode byte of each 0x24-byte owner record; the type byte sits at +0x07. */
 FAKE_ALIAS_DECL(BattlePanel D_80148332[]);
@@ -902,31 +902,31 @@ ASSERT_OFFSET(BattleState, turn_order, 0x2C);
 ASSERT_OFFSET(BattleState, turn_cursor, 0x42);
 ASSERT_OFFSET(BattleState, outcome, 0x44);
 ASSERT_OFFSET(BattleState, active_battler, 0x94);
-ASSERT_OFFSET(BattleState, active_actor, 0x9C);
-ASSERT_OFFSET(BattleState, action, 0xA0);
-ASSERT_OFFSET(BattleState, target_selector, 0xA4);
-ASSERT_OFFSET(BattleState, target_screen_x, 0xA6);
-ASSERT_OFFSET(BattleState, target_screen_y, 0xA8);
-ASSERT_OFFSET(BattleState, target_screen_depth, 0xAA);
-ASSERT_OFFSET(BattleState, selected_actor, 0xAC);
-ASSERT_OFFSET(BattleState, active_turn, 0xB0);
-ASSERT_OFFSET(BattleState, target, 0xB4);
-ASSERT_OFFSET(BattleState, actor_self, 0xBC);
-ASSERT_OFFSET(BattleState, target_record, 0xC0);
-ASSERT_OFFSET(BattleState, choose_ending_hook, 0xC4);
-ASSERT_OFFSET(BattleState, boss_event_hook, 0xCC);
-ASSERT_OFFSET(BattleState, step_counter, 0xD0);
-ASSERT_OFFSET(BattleState, gene_ap_cost, 0xD8);
-ASSERT_OFFSET(BattleState, preemptive_turn_active, 0xDA);
-ASSERT_OFFSET(BattleState, action_id, 0xE0);
-ASSERT_OFFSET(BattleState, pending_slot_flags, 0xE2);
-ASSERT_OFFSET(BattleState, genes, 0xE4);
-ASSERT_OFFSET(BattleState, gene_count, 0xE7);
-ASSERT_OFFSET(BattleState, dragon_form, 0xE9);
-ASSERT_OFFSET(BattleState, action_lock, 0xEE);
-ASSERT_OFFSET(BattleState, pending_status, 0xF8);
-ASSERT_OFFSET(BattleState, wake_cure_flags, 0xFA);
-ASSERT_SIZE(BattleState, 0xFC);
+ASSERT_PSX_OFFSET(BattleState, active_actor, 0x9C);
+ASSERT_PSX_OFFSET(BattleState, action, 0xA0);
+ASSERT_PSX_OFFSET(BattleState, target_selector, 0xA4);
+ASSERT_PSX_OFFSET(BattleState, target_screen_x, 0xA6);
+ASSERT_PSX_OFFSET(BattleState, target_screen_y, 0xA8);
+ASSERT_PSX_OFFSET(BattleState, target_screen_depth, 0xAA);
+ASSERT_PSX_OFFSET(BattleState, selected_actor, 0xAC);
+ASSERT_PSX_OFFSET(BattleState, active_turn, 0xB0);
+ASSERT_PSX_OFFSET(BattleState, target, 0xB4);
+ASSERT_PSX_OFFSET(BattleState, actor_self, 0xBC);
+ASSERT_PSX_OFFSET(BattleState, target_record, 0xC0);
+ASSERT_PSX_OFFSET(BattleState, choose_ending_hook, 0xC4);
+ASSERT_PSX_OFFSET(BattleState, boss_event_hook, 0xCC);
+ASSERT_PSX_OFFSET(BattleState, step_counter, 0xD0);
+ASSERT_PSX_OFFSET(BattleState, gene_ap_cost, 0xD8);
+ASSERT_PSX_OFFSET(BattleState, preemptive_turn_active, 0xDA);
+ASSERT_PSX_OFFSET(BattleState, action_id, 0xE0);
+ASSERT_PSX_OFFSET(BattleState, pending_slot_flags, 0xE2);
+ASSERT_PSX_OFFSET(BattleState, genes, 0xE4);
+ASSERT_PSX_OFFSET(BattleState, gene_count, 0xE7);
+ASSERT_PSX_OFFSET(BattleState, dragon_form, 0xE9);
+ASSERT_PSX_OFFSET(BattleState, action_lock, 0xEE);
+ASSERT_PSX_OFFSET(BattleState, pending_status, 0xF8);
+ASSERT_PSX_OFFSET(BattleState, wake_cure_flags, 0xFA);
+ASSERT_PSX_SIZE(BattleState, 0xFC);
 
 /* Swap the active and target BattleActorSlot fields of `battle`. */
 /* FAKE: retail copies the two 16-byte spans via BattleActorSlot; native host swaps the fields explicitly because 64-bit pointer alignment pads active_battler..action differently from BattleActorSlot. */

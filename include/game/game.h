@@ -59,7 +59,7 @@ typedef struct PaletteFade {
 } PaletteFade;
 
 ASSERT_OFFSET(PaletteFade, target, 0x08);
-ASSERT_SIZE(PaletteFade, 0x0C);
+ASSERT_PSX_SIZE(PaletteFade, 0x0C);
 
 /* One 4-byte step of a palette animation: the destination and source cell
  * columns, the cells to copy and the frames to hold. A step whose first byte is
@@ -89,10 +89,10 @@ typedef struct GraphicsPaletteAnimation {
 } GraphicsPaletteAnimation;
 
 ASSERT_OFFSET(GraphicsPaletteAnimation, flags, 0x00);
-ASSERT_OFFSET(GraphicsPaletteAnimation, source_table, 0x04);
-ASSERT_OFFSET(GraphicsPaletteAnimation, current_entry, 0x08);
-ASSERT_OFFSET(GraphicsPaletteAnimation, owner, 0x0C);
-ASSERT_SIZE(GraphicsPaletteAnimation, 0x10);
+ASSERT_PSX_OFFSET(GraphicsPaletteAnimation, source_table, 0x04);
+ASSERT_PSX_OFFSET(GraphicsPaletteAnimation, current_entry, 0x08);
+ASSERT_PSX_OFFSET(GraphicsPaletteAnimation, owner, 0x0C);
+ASSERT_PSX_SIZE(GraphicsPaletteAnimation, 0x10);
 
 /* D_80145BD4 */
 extern PaletteFade g_PaletteFades[PALETTE_FADE_COUNT];

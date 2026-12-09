@@ -170,7 +170,7 @@ ASSERT_OFFSET(MenuListPanel, cursor, 0x0C);
 ASSERT_OFFSET(MenuListPanel, selected, 0x0D);
 ASSERT_OFFSET(MenuListPanel, tabs, 0x10);
 ASSERT_OFFSET(MenuListPanel, names, 0x20);
-ASSERT_SIZE(MenuListPanel, 0x24);
+ASSERT_PSX_SIZE(MenuListPanel, 0x24);
 
 /* Views of MenuPanelTask cells 0x10..0x1F. */
 typedef struct MenuPanelGrow {
@@ -565,7 +565,7 @@ ASSERT_OFFSET(MenuPanelTask, ap_extra_bar, 0x0E);
 ASSERT_OFFSET(MenuPanelTask, layer, 0x0F);
 ASSERT_OFFSET(MenuPanelTask, u, 0x10);
 ASSERT_OFFSET(MenuPanelTask, item_table, 0x20);
-ASSERT_SIZE(MenuPanelTask, 0x24);
+ASSERT_PSX_SIZE(MenuPanelTask, 0x24);
 
 /* The battle choice panel (panel task 16) while it lists one member's abilities. The setup steps the
  * pointer three records on to the cursor frame (panel task 19). */

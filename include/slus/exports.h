@@ -63,7 +63,7 @@ typedef struct AreaCellPacketList {
     P_TAG* tail;
 } AreaCellPacketList;
 
-ASSERT_SIZE(AreaCellPacketList, 0x8);
+ASSERT_PSX_SIZE(AreaCellPacketList, 0x8);
 
 /* D_80142CC0 as lists: six per grid row. */
 extern AreaCellPacketList g_AreaCellPacketLists[][6];
@@ -99,9 +99,9 @@ typedef struct GfxFrame {
     OT_TYPE ot[8]; /* 0x70 */
 } GfxFrame;
 
-ASSERT_OFFSET(GfxFrame, draw, 0x14);
-ASSERT_OFFSET(GfxFrame, ot, 0x70);
-ASSERT_SIZE(GfxFrame, 0x90);
+ASSERT_PSX_OFFSET(GfxFrame, draw, 0x14);
+ASSERT_PSX_OFFSET(GfxFrame, ot, 0x70);
+ASSERT_PSX_SIZE(GfxFrame, 0x90);
 
 /* D_80143D48 */
 extern GfxFrame  g_GfxBuffers[2];

@@ -116,7 +116,11 @@ def scan(path: str, text: str) -> Counter[str]:
                 found["address"] += 1
     if not path.startswith(MEMORY_SEAM) and path not in SEAMS:
         for line in plain.splitlines():
-            if re.match(r"\s*#\s*define\b", line) or "ASSERT_SIZE" in line:
+            if (
+                re.match(r"\s*#\s*define\b", line)
+                or "ASSERT_SIZE" in line
+                or "ASSERT_PSX_SIZE" in line
+            ):
                 continue
             if STRIDE_MAGIC.search(line):
                 found["stride-magic"] += 1

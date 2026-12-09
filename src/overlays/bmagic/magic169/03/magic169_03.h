@@ -9,13 +9,13 @@ typedef struct BMagicBenedictionStepHandlers {
     Callback steps[4];
 } BMagicBenedictionStepHandlers;
 
-ASSERT_SIZE(BMagicBenedictionStepHandlers, 0x10);
+ASSERT_PSX_SIZE(BMagicBenedictionStepHandlers, 0x10);
 
 typedef struct BMagicBenedictionSequenceStepHandlers {
     Callback steps[6];
 } BMagicBenedictionSequenceStepHandlers;
 
-ASSERT_SIZE(BMagicBenedictionSequenceStepHandlers, 0x18);
+ASSERT_PSX_SIZE(BMagicBenedictionSequenceStepHandlers, 0x18);
 
 /* D_801EEC04 */
 extern BMagicBenedictionStepHandlers         g_BMagicBenedictionStepHandlers;

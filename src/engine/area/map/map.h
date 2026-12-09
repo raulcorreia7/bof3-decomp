@@ -26,7 +26,7 @@ typedef struct PanelSortItem {
     u8* work;      /* 0x08 */
 } PanelSortItem;
 
-ASSERT_SIZE(PanelSortItem, 0xC);
+ASSERT_PSX_SIZE(PanelSortItem, 0xC);
 
 /* The executable's area map, camera, cell and scene functions, in address order. */
 /* func_8014BA54 */

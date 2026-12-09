@@ -127,9 +127,9 @@ typedef struct FieldMode {
 
 ASSERT_OFFSET(FieldMode, counter, 0x04);
 ASSERT_OFFSET(FieldMode, value, 0x08);
-ASSERT_OFFSET(FieldMode, index, 0x0C);
-ASSERT_OFFSET(FieldMode, mode, 0x13);
-ASSERT_SIZE(FieldMode, 0x14);
+ASSERT_PSX_OFFSET(FieldMode, index, 0x0C);
+ASSERT_PSX_OFFSET(FieldMode, mode, 0x13);
+ASSERT_PSX_SIZE(FieldMode, 0x14);
 
 /* The field's view of the eight cells after the turn: the flags that gate the entry check and the entity slot. */
 typedef struct FieldEntryGate {
@@ -200,7 +200,7 @@ typedef struct Battler {
     u8                  pad_71[3];
 } Battler;
 
-ASSERT_SIZE(Battler, 0x74);
+ASSERT_PSX_SIZE(Battler, 0x74);
 DECOMP_STATIC_ASSERT(Battler_script_parity, DECOMP_OFFSETOF(Battler, script) == DECOMP_OFFSETOF(Actor, script));
 DECOMP_STATIC_ASSERT(Battler_tint_parity, DECOMP_OFFSETOF(Battler, tint) == DECOMP_OFFSETOF(Actor, tint));
 DECOMP_STATIC_ASSERT(Battler_unk_64_parity, DECOMP_OFFSETOF(Battler, unk_64) == DECOMP_OFFSETOF(Actor, angle));
@@ -284,16 +284,16 @@ ASSERT_OFFSET(PartyMember, draw_layer, 0x29);
 ASSERT_OFFSET(PartyMember, script_section, 0x2C);
 ASSERT_OFFSET(PartyMember, depth, 0x32);
 ASSERT_OFFSET(PartyMember, pos, 0x34);
-ASSERT_OFFSET(PartyMember, tint, 0x5C);
-ASSERT_OFFSET(PartyMember, rotation_angle, 0x60);
-ASSERT_OFFSET(PartyMember, speed, 0x70);
-ASSERT_OFFSET(PartyMember, chr, 0x74);
-ASSERT_OFFSET(PartyMember, u, 0x118);
-ASSERT_OFFSET(PartyMember, status, 0x12C);
-ASSERT_OFFSET(PartyMember, focus_counter, 0x138);
-ASSERT_OFFSET(PartyMember, unk_13A, 0x13A);
-ASSERT_OFFSET(PartyMember, character_index, 0x13C);
-ASSERT_SIZE(PartyMember, 0x140);
+ASSERT_PSX_OFFSET(PartyMember, tint, 0x5C);
+ASSERT_PSX_OFFSET(PartyMember, rotation_angle, 0x60);
+ASSERT_PSX_OFFSET(PartyMember, speed, 0x70);
+ASSERT_PSX_OFFSET(PartyMember, chr, 0x74);
+ASSERT_PSX_OFFSET(PartyMember, u, 0x118);
+ASSERT_PSX_OFFSET(PartyMember, status, 0x12C);
+ASSERT_PSX_OFFSET(PartyMember, focus_counter, 0x138);
+ASSERT_PSX_OFFSET(PartyMember, unk_13A, 0x13A);
+ASSERT_PSX_OFFSET(PartyMember, character_index, 0x13C);
+ASSERT_PSX_SIZE(PartyMember, 0x140);
 DECOMP_STATIC_ASSERT(PartyMember_script_parity, DECOMP_OFFSETOF(PartyMember, script) == DECOMP_OFFSETOF(Actor, script));
 DECOMP_STATIC_ASSERT(PartyMember_tint_parity, DECOMP_OFFSETOF(PartyMember, tint) == DECOMP_OFFSETOF(Actor, tint));
 DECOMP_STATIC_ASSERT(PartyMember_unk_64_parity, DECOMP_OFFSETOF(PartyMember, unk_64) == DECOMP_OFFSETOF(Actor, angle));
@@ -339,16 +339,16 @@ typedef struct GameState {
     /* 0x3DC */ ActorBase indicator; /* D_8014626C: view-mode / indicator actor (0x74 bytes, flush before g_Battle) */
 } GameState;
 
-ASSERT_OFFSET(GameState, current, 0x3C0);
-ASSERT_OFFSET(GameState, party_size, 0x3C4);
-ASSERT_OFFSET(GameState, battle_order, 0x3C5);
-ASSERT_OFFSET(GameState, action_cooldown, 0x3C6);
-ASSERT_OFFSET(GameState, flags, 0x3C8);
-ASSERT_OFFSET(GameState, walk_flags, 0x3CA);
-ASSERT_OFFSET(GameState, input, 0x3CC);
-ASSERT_OFFSET(GameState, gather, 0x3D0);
-ASSERT_OFFSET(GameState, indicator, 0x3DC);
-ASSERT_SIZE(GameState, 0x450);
+ASSERT_PSX_OFFSET(GameState, current, 0x3C0);
+ASSERT_PSX_OFFSET(GameState, party_size, 0x3C4);
+ASSERT_PSX_OFFSET(GameState, battle_order, 0x3C5);
+ASSERT_PSX_OFFSET(GameState, action_cooldown, 0x3C6);
+ASSERT_PSX_OFFSET(GameState, flags, 0x3C8);
+ASSERT_PSX_OFFSET(GameState, walk_flags, 0x3CA);
+ASSERT_PSX_OFFSET(GameState, input, 0x3CC);
+ASSERT_PSX_OFFSET(GameState, gather, 0x3D0);
+ASSERT_PSX_OFFSET(GameState, indicator, 0x3DC);
+ASSERT_PSX_SIZE(GameState, 0x450);
 
 /* D_80145E90 */
 extern GameState g_Game;
@@ -360,7 +360,7 @@ typedef struct BattlePlayerDamageStatus {
     u8           pad_08[sizeof(PartyMember) - 0x08];
 } BattlePlayerDamageStatus;
 
-ASSERT_SIZE(BattlePlayerDamageStatus, 0x140);
+ASSERT_PSX_SIZE(BattlePlayerDamageStatus, 0x140);
 
 /* FAKE: the members of g_Game as globals of their own. A function that touches one of them beside other globals
  * matches only when the compiler sees a separate symbol for it, and some sites read it through another width. */

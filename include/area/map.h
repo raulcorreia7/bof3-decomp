@@ -231,8 +231,8 @@ typedef struct AreaDefRow {
 } AreaDefRow;
 
 ASSERT_OFFSET(AreaDefRow, setup, 0x00);
-ASSERT_OFFSET(AreaDefRow, quads, 0x04);
-ASSERT_SIZE(AreaDefRow, 8);
+ASSERT_PSX_OFFSET(AreaDefRow, quads, 0x04);
+ASSERT_PSX_SIZE(AreaDefRow, 8);
 
 /* The area program record g_AreaLoads[area] points to, in the tail of the area's EMI image; every
  * pointer is an absolute address into that tail (docs/area-program.md). */
@@ -260,24 +260,24 @@ typedef struct AreaLoad {
 } AreaLoad;
 
 ASSERT_OFFSET(AreaLoad, setup_stream, 0x00);
-ASSERT_OFFSET(AreaLoad, setup_lists, 0x04);
-ASSERT_OFFSET(AreaLoad, def_rows, 0x08);
-ASSERT_OFFSET(AreaLoad, route_points, 0x0C);
-ASSERT_OFFSET(AreaLoad, scripts, 0x10);
-ASSERT_OFFSET(AreaLoad, scripts_14, 0x14);
-ASSERT_OFFSET(AreaLoad, actor_indices, 0x18);
-ASSERT_OFFSET(AreaLoad, camera_scripts, 0x1C);
-ASSERT_OFFSET(AreaLoad, exits, 0x20);
-ASSERT_OFFSET(AreaLoad, exit_lists, 0x24);
-ASSERT_OFFSET(AreaLoad, exit_counts, 0x28);
-ASSERT_OFFSET(AreaLoad, tile_runs, 0x2C);
-ASSERT_OFFSET(AreaLoad, last_exit, 0x30);
-ASSERT_OFFSET(AreaLoad, flags, 0x32);
-ASSERT_OFFSET(AreaLoad, steps, 0x34);
-ASSERT_OFFSET(AreaLoad, matrix, 0x38);
-ASSERT_OFFSET(AreaLoad, area_scripts, 0x3C);
-ASSERT_OFFSET(AreaLoad, callback, 0x40);
-ASSERT_SIZE(AreaLoad, GAME_TABLE_ENTRY_SIZE);
+ASSERT_PSX_OFFSET(AreaLoad, setup_lists, 0x04);
+ASSERT_PSX_OFFSET(AreaLoad, def_rows, 0x08);
+ASSERT_PSX_OFFSET(AreaLoad, route_points, 0x0C);
+ASSERT_PSX_OFFSET(AreaLoad, scripts, 0x10);
+ASSERT_PSX_OFFSET(AreaLoad, scripts_14, 0x14);
+ASSERT_PSX_OFFSET(AreaLoad, actor_indices, 0x18);
+ASSERT_PSX_OFFSET(AreaLoad, camera_scripts, 0x1C);
+ASSERT_PSX_OFFSET(AreaLoad, exits, 0x20);
+ASSERT_PSX_OFFSET(AreaLoad, exit_lists, 0x24);
+ASSERT_PSX_OFFSET(AreaLoad, exit_counts, 0x28);
+ASSERT_PSX_OFFSET(AreaLoad, tile_runs, 0x2C);
+ASSERT_PSX_OFFSET(AreaLoad, last_exit, 0x30);
+ASSERT_PSX_OFFSET(AreaLoad, flags, 0x32);
+ASSERT_PSX_OFFSET(AreaLoad, steps, 0x34);
+ASSERT_PSX_OFFSET(AreaLoad, matrix, 0x38);
+ASSERT_PSX_OFFSET(AreaLoad, area_scripts, 0x3C);
+ASSERT_PSX_OFFSET(AreaLoad, callback, 0x40);
+ASSERT_PSX_SIZE(AreaLoad, GAME_TABLE_ENTRY_SIZE);
 
 #define MAP_ZONE_SIZE 0x08
 

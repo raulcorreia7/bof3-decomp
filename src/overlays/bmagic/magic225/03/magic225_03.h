@@ -10,7 +10,7 @@ typedef struct BMagicTemptationModeHandlers {
     Callback modes[4];
 } BMagicTemptationModeHandlers;
 
-ASSERT_SIZE(BMagicTemptationModeHandlers, 0x10);
+ASSERT_PSX_SIZE(BMagicTemptationModeHandlers, 0x10);
 
 /* D_801EEC04: the task's handlers by header.mode */
 extern BMagicTemptationModeHandlers g_BMagicTemptationModeHandlers;

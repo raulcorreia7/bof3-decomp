@@ -9,13 +9,13 @@ typedef struct BMagicHowlingStepHandlers {
     Callback steps[4];
 } BMagicHowlingStepHandlers;
 
-ASSERT_SIZE(BMagicHowlingStepHandlers, 0x10);
+ASSERT_PSX_SIZE(BMagicHowlingStepHandlers, 0x10);
 
 typedef struct BMagicHowlingChildStepHandlers {
     Callback steps[6];
 } BMagicHowlingChildStepHandlers;
 
-ASSERT_SIZE(BMagicHowlingChildStepHandlers, 0x18);
+ASSERT_PSX_SIZE(BMagicHowlingChildStepHandlers, 0x18);
 
 /* D_801EEC04 */
 extern BMagicHowlingStepHandlers      g_BMagicHowlingStepHandlers;

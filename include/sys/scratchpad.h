@@ -54,12 +54,12 @@ typedef struct ScratchPad {
 
 ASSERT_OFFSET(ScratchPad, cells, 0x000);
 ASSERT_OFFSET(ScratchPad, area_load_record, 0x010);
-ASSERT_OFFSET(ScratchPad, vectors, 0x014);
-ASSERT_OFFSET(ScratchPad, screen, 0x034);
-ASSERT_OFFSET(ScratchPad, rim_screen, 0x040);
-ASSERT_OFFSET(ScratchPad, self, 0x044);
-ASSERT_OFFSET(ScratchPad, unk_48, 0x048);
-ASSERT_SIZE(ScratchPad, SCRATCH_PAD_SIZE);
+ASSERT_PSX_OFFSET(ScratchPad, vectors, 0x014);
+ASSERT_PSX_OFFSET(ScratchPad, screen, 0x034);
+ASSERT_PSX_OFFSET(ScratchPad, rim_screen, 0x040);
+ASSERT_PSX_OFFSET(ScratchPad, self, 0x044);
+ASSERT_PSX_OFFSET(ScratchPad, unk_48, 0x048);
+ASSERT_PSX_SIZE(ScratchPad, SCRATCH_PAD_SIZE);
 
 /* The scratchpad as a typed object at a byte offset: SPAD(0u)->cells.bytes[0]. The existing
  * SCRATCH_PAD/SP/SP_PTR/SP_REF helpers in psx/mem.h keep working. */

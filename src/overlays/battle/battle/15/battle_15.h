@@ -15,31 +15,31 @@ typedef struct BattleEffectStepHandlers {
     Callback steps[3];
 } BattleEffectStepHandlers;
 
-ASSERT_SIZE(BattleEffectStepHandlers, 0x0C);
+ASSERT_PSX_SIZE(BattleEffectStepHandlers, 0x0C);
 
 typedef struct BattleSelectionEffectModeHandlers {
     Callback modes[4];
 } BattleSelectionEffectModeHandlers;
 
-ASSERT_SIZE(BattleSelectionEffectModeHandlers, 0x10);
+ASSERT_PSX_SIZE(BattleSelectionEffectModeHandlers, 0x10);
 
 typedef struct BattleChoicePanelModeHandlers {
     Callback modes[5];
 } BattleChoicePanelModeHandlers;
 
-ASSERT_SIZE(BattleChoicePanelModeHandlers, 0x14);
+ASSERT_PSX_SIZE(BattleChoicePanelModeHandlers, 0x14);
 
 typedef struct BattleChoicePanelStepHandlers {
     Callback steps[3];
 } BattleChoicePanelStepHandlers;
 
-ASSERT_SIZE(BattleChoicePanelStepHandlers, 0x0C);
+ASSERT_PSX_SIZE(BattleChoicePanelStepHandlers, 0x0C);
 
 typedef struct BattleGeneListStepHandlers {
     Callback steps[5];
 } BattleGeneListStepHandlers;
 
-ASSERT_SIZE(BattleGeneListStepHandlers, 0x14);
+ASSERT_PSX_SIZE(BattleGeneListStepHandlers, 0x14);
 
 /* FAKE: the callers pass the counter as volatile and the delta as s32, which the real prototype (u16*, s16) lacks. */
 #define Char_AddStat                   ((s16 (*)(volatile u16*, s32))Char_AddStat)
@@ -115,7 +115,7 @@ typedef struct BattleSelectionAction {
     u32      unk_04;
 } BattleSelectionAction;
 
-ASSERT_SIZE(BattleSelectionAction, 0x8);
+ASSERT_PSX_SIZE(BattleSelectionAction, 0x8);
 
 /* Player flag record of the selection table: stride 0x140, flag word at the
  * record's +0x128 (the table's base symbol D_80145FB8). */
@@ -124,7 +124,7 @@ typedef volatile struct BattleSelectionPlayer {
     u8           pad_04[sizeof(PartyMember) - 0x04];
 } BattleSelectionPlayer;
 
-ASSERT_SIZE(BattleSelectionPlayer, 0x140);
+ASSERT_PSX_SIZE(BattleSelectionPlayer, 0x140);
 
 typedef struct BattleStatDisplayTemplate {
     s16 max_hp;         /* 0x00 */
@@ -160,7 +160,7 @@ typedef struct BattleTargetSelection {
     s16* record;
 } BattleTargetSelection;
 
-ASSERT_SIZE(BattleTargetSelection, 0x10);
+ASSERT_PSX_SIZE(BattleTargetSelection, 0x10);
 
 /* What a triggered event packet changes in the enemy (BattleEventPacket.effect_type). Battle_ApplyEnemyEvent
  * applies it, then always copies the packet's choice_ai and eight skills into the enemy, rescales its stats and

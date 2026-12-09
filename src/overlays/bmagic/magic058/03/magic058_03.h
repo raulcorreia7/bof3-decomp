@@ -12,7 +12,7 @@ typedef struct BMagicSanctuaryStepHandlers {
     Callback steps[3];
 } BMagicSanctuaryStepHandlers;
 
-ASSERT_SIZE(BMagicSanctuaryStepHandlers, 0x0C);
+ASSERT_PSX_SIZE(BMagicSanctuaryStepHandlers, 0x0C);
 
 /* D_801EEC04 */
 extern BMagicSanctuaryStepHandlers       g_BMagicSanctuaryStepHandlers;

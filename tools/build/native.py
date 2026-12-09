@@ -219,6 +219,8 @@ _STATE_SKIP_KW = frozenset(
         "switch",
         "ASSERT_SIZE",
         "ASSERT_OFFSET",
+        "ASSERT_PSX_SIZE",
+        "ASSERT_PSX_OFFSET",
         "FAKE_ALIAS_DECL",
     }
 )
@@ -1771,7 +1773,7 @@ def data_declarations(text: str) -> dict[str, tuple[str, bool]]:
     }
 
 
-_ASSERT_SIZE_RE = re.compile(r"ASSERT_SIZE\(\s*([A-Za-z_]\w*)\s*,\s*([^)]+)\)")
+_ASSERT_SIZE_RE = re.compile(r"ASSERT_(?:PSX_)?SIZE\(\s*([A-Za-z_]\w*)\s*,\s*([^)]+)\)")
 _SIZEOF_EXPR_RE = re.compile(r"sizeof\(\s*([^)]+?)\s*\)")
 
 

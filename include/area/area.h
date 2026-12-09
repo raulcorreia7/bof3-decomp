@@ -486,11 +486,11 @@ typedef struct AreaMap {
 } AreaMap;
 
 ASSERT_OFFSET(AreaMap, cell_codes, 0x00);
-ASSERT_OFFSET(AreaMap, tile_origin_x, 0x04);
-ASSERT_OFFSET(AreaMap, tile_origin_y, 0x06);
-ASSERT_OFFSET(AreaMap, grid_column, 0x08);
-ASSERT_OFFSET(AreaMap, grid_row, 0x0A);
-ASSERT_SIZE(AreaMap, 0x0C);
+ASSERT_PSX_OFFSET(AreaMap, tile_origin_x, 0x04);
+ASSERT_PSX_OFFSET(AreaMap, tile_origin_y, 0x06);
+ASSERT_PSX_OFFSET(AreaMap, grid_column, 0x08);
+ASSERT_PSX_OFFSET(AreaMap, grid_row, 0x0A);
+ASSERT_PSX_SIZE(AreaMap, 0x0C);
 
 /* The camera orbit work block. */
 typedef struct CameraOrbitState {

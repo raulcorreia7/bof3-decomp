@@ -16,13 +16,13 @@ typedef struct BMagicBonebreakStepHandlers {
     Callback steps[3];
 } BMagicBonebreakStepHandlers;
 
-ASSERT_SIZE(BMagicBonebreakStepHandlers, 0x0C);
+ASSERT_PSX_SIZE(BMagicBonebreakStepHandlers, 0x0C);
 
 typedef struct BMagicBonebreakSequenceStepHandlers {
     Callback steps[6];
 } BMagicBonebreakSequenceStepHandlers;
 
-ASSERT_SIZE(BMagicBonebreakSequenceStepHandlers, 0x18);
+ASSERT_PSX_SIZE(BMagicBonebreakSequenceStepHandlers, 0x18);
 
 /* D_801EEC04 */
 extern BMagicBonebreakStepHandlers g_BMagicBonebreakStepHandlers;

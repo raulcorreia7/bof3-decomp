@@ -82,6 +82,6 @@ typedef struct ScenarioHandlers {
     s8 (*call)(s32, s32);
 } ScenarioHandlers;
 
-ASSERT_SIZE(ScenarioHandlers, 0x14);
+ASSERT_PSX_SIZE(ScenarioHandlers, 0x14);
 
 #endif

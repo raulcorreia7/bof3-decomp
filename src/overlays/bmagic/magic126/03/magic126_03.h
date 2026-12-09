@@ -39,8 +39,8 @@ ASSERT_OFFSET(ShadowBreathMote, unk_0C, 0x0C);
 ASSERT_OFFSET(ShadowBreathMote, unk_0E, 0x0E);
 ASSERT_OFFSET(ShadowBreathMote, unk_10, 0x10);
 ASSERT_OFFSET(ShadowBreathMote, unk_14, 0x14);
-ASSERT_OFFSET(ShadowBreathMote, battler, 0x1C);
-ASSERT_SIZE(ShadowBreathMote, 0x20);
+ASSERT_PSX_OFFSET(ShadowBreathMote, battler, 0x1C);
+ASSERT_PSX_SIZE(ShadowBreathMote, 0x20);
 
 #define BMAGIC_EFFECT_SLOTS g_BMagicShadowBreathMotes
 #define BMAGIC_EFFECT_COUNT 128

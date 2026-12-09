@@ -142,7 +142,7 @@ typedef union ActorRange {
     uptr raw;
 } ActorRange;
 
-ASSERT_SIZE(ActorRange, 0x04);
+ASSERT_PSX_SIZE(ActorRange, 0x04);
 
 /* The word at +0x70: the scene flag-table byte alone, or the whole word. The word
  * packs voice numbers above the byte (SND_SEQueueSelection ORs them in,
@@ -263,20 +263,20 @@ ASSERT_OFFSET(Actor, args, 0x18);
 ASSERT_OFFSET(Actor, gravity, 0x20);
 ASSERT_OFFSET(Actor, active_flags, 0x24);
 ASSERT_OFFSET(Actor, pos, 0x34);
-ASSERT_OFFSET(Actor, range_54, 0x54);
-ASSERT_OFFSET(Actor, tint, 0x5C);
-ASSERT_OFFSET(Actor, angle, 0x64);
-ASSERT_OFFSET(Actor, voice_flags, 0x70);
-ASSERT_OFFSET(Actor, interaction_flags, 0x74);
-ASSERT_OFFSET(Actor, script_index, 0x77);
-ASSERT_OFFSET(Actor, callback_index, 0x7A);
-ASSERT_OFFSET(Actor, message_id, 0x7C);
-ASSERT_OFFSET(Actor, walk_dest_x, 0x80);
-ASSERT_OFFSET(Actor, walk_dest_y, 0x84);
-ASSERT_OFFSET(Actor, best_dist_sq, 0x88);
-ASSERT_OFFSET(Actor, ext, 0x8C);
-ASSERT_OFFSET(Actor, fish_row, 0x92);
-ASSERT_SIZE(Actor, 0x98);
+ASSERT_PSX_OFFSET(Actor, range_54, 0x54);
+ASSERT_PSX_OFFSET(Actor, tint, 0x5C);
+ASSERT_PSX_OFFSET(Actor, angle, 0x64);
+ASSERT_PSX_OFFSET(Actor, voice_flags, 0x70);
+ASSERT_PSX_OFFSET(Actor, interaction_flags, 0x74);
+ASSERT_PSX_OFFSET(Actor, script_index, 0x77);
+ASSERT_PSX_OFFSET(Actor, callback_index, 0x7A);
+ASSERT_PSX_OFFSET(Actor, message_id, 0x7C);
+ASSERT_PSX_OFFSET(Actor, walk_dest_x, 0x80);
+ASSERT_PSX_OFFSET(Actor, walk_dest_y, 0x84);
+ASSERT_PSX_OFFSET(Actor, best_dist_sq, 0x88);
+ASSERT_PSX_OFFSET(Actor, ext, 0x8C);
+ASSERT_PSX_OFFSET(Actor, fish_row, 0x92);
+ASSERT_PSX_SIZE(Actor, 0x98);
 
 /* The shared 0x74-byte actor prefix used by Actor and ScrollActor. */
 typedef struct ActorBase {
@@ -322,9 +322,9 @@ typedef struct ActorBase {
 ASSERT_OFFSET(ActorBase, direction, 0x08);
 ASSERT_OFFSET(ActorBase, vel, 0x0C);
 ASSERT_OFFSET(ActorBase, pos, 0x34);
-ASSERT_OFFSET(ActorBase, tint, 0x5C);
-ASSERT_OFFSET(ActorBase, voice_flags, 0x70);
-ASSERT_SIZE(ActorBase, 0x74);
+ASSERT_PSX_OFFSET(ActorBase, tint, 0x5C);
+ASSERT_PSX_OFFSET(ActorBase, voice_flags, 0x70);
+ASSERT_PSX_SIZE(ActorBase, 0x74);
 DECOMP_STATIC_ASSERT(ActorBase_script_parity, DECOMP_OFFSETOF(ActorBase, script) == DECOMP_OFFSETOF(Actor, script));
 DECOMP_STATIC_ASSERT(ActorBase_tint_parity, DECOMP_OFFSETOF(ActorBase, tint) == DECOMP_OFFSETOF(Actor, tint));
 DECOMP_STATIC_ASSERT(ActorBase_angle_parity, DECOMP_OFFSETOF(ActorBase, angle) == DECOMP_OFFSETOF(Actor, angle));
@@ -339,8 +339,8 @@ typedef struct ScrollActor {
 } ScrollActor;
 
 ASSERT_OFFSET(ScrollActor, base, 0x00);
-ASSERT_OFFSET(ScrollActor, script_state, 0x74);
-ASSERT_SIZE(ScrollActor, 0x80);
+ASSERT_PSX_OFFSET(ScrollActor, script_state, 0x74);
+ASSERT_PSX_SIZE(ScrollActor, 0x80);
 
 /* D_80143F48: the actor the area scroll script runs on (Actor_ScrollScriptStep). */
 extern ScrollActor g_ScrollActor;
@@ -372,7 +372,7 @@ typedef struct FishingSelectionState {
     u8  pad[sizeof(Actor) - 0x04];
 } FishingSelectionState;
 
-ASSERT_SIZE(FishingSelectionState, 0x98);
+ASSERT_PSX_SIZE(FishingSelectionState, 0x98);
 
 /* The four party rows that follow the 30 field actor rows in g_Actors; scripts and overlays index them by party slot. */
 /* D_80147A58 */

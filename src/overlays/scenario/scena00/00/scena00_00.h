@@ -68,12 +68,12 @@ typedef struct SceneEffect {
 ASSERT_OFFSET(SceneEffect, step, 0x01);
 ASSERT_OFFSET(SceneEffect, channel_18, 0x18);
 ASSERT_OFFSET(SceneEffect, pos, 0x34);
-ASSERT_SIZE(SceneEffect, 0x70);
+ASSERT_PSX_SIZE(SceneEffect, 0x70);
 DECOMP_STATIC_ASSERT(SceneEffect_pos_z, DECOMP_OFFSETOF(SceneEffect, pos.z) == 0x3C);
-ASSERT_OFFSET(SceneEffect, unk_54, 0x54);
-ASSERT_OFFSET(SceneEffect, color, 0x5D);
-ASSERT_OFFSET(SceneEffect, projected, 0x60);
-ASSERT_OFFSET(SceneEffect, angle, 0x64);
+ASSERT_PSX_OFFSET(SceneEffect, unk_54, 0x54);
+ASSERT_PSX_OFFSET(SceneEffect, color, 0x5D);
+ASSERT_PSX_OFFSET(SceneEffect, projected, 0x60);
+ASSERT_PSX_OFFSET(SceneEffect, angle, 0x64);
 DECOMP_STATIC_ASSERT(SceneEffect_script_parity, DECOMP_OFFSETOF(SceneEffect, script) == DECOMP_OFFSETOF(Actor, script));
 DECOMP_STATIC_ASSERT(SceneEffect_unk_54_parity,
                      DECOMP_OFFSETOF(SceneEffect, unk_54) == DECOMP_OFFSETOF(Actor, range_54));

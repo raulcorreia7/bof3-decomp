@@ -15,7 +15,7 @@ typedef struct EnemyStealRow {
     u8  pad_12[sizeof(EnemyBattler) - 0x12];
 } EnemyStealRow;
 
-ASSERT_SIZE(EnemyStealRow, 0x118);
+ASSERT_PSX_SIZE(EnemyStealRow, 0x118);
 
 extern EnemyStealRow          D_801EB6C8[];
 extern u8                     D_801EC2E4;

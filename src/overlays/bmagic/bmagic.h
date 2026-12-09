@@ -328,37 +328,37 @@ typedef struct BMagicDrawRingsStepHandlers {
     Callback steps[3];
 } BMagicDrawRingsStepHandlers;
 
-ASSERT_SIZE(BMagicDrawRingsStepHandlers, 0x0C);
+ASSERT_PSX_SIZE(BMagicDrawRingsStepHandlers, 0x0C);
 
 typedef struct BMagicBreathStepHandlers {
     Callback steps[3];
 } BMagicBreathStepHandlers;
 
-ASSERT_SIZE(BMagicBreathStepHandlers, 0x0C);
+ASSERT_PSX_SIZE(BMagicBreathStepHandlers, 0x0C);
 
 typedef struct BMagicRingStepHandlers {
     Callback steps[4];
 } BMagicRingStepHandlers;
 
-ASSERT_SIZE(BMagicRingStepHandlers, 0x10);
+ASSERT_PSX_SIZE(BMagicRingStepHandlers, 0x10);
 
 typedef struct BMagicCastStepHandlers {
     Callback steps[4];
 } BMagicCastStepHandlers;
 
-ASSERT_SIZE(BMagicCastStepHandlers, 0x10);
+ASSERT_PSX_SIZE(BMagicCastStepHandlers, 0x10);
 
 typedef struct BMagicEffectStepHandlers {
     Callback steps[5];
 } BMagicEffectStepHandlers;
 
-ASSERT_SIZE(BMagicEffectStepHandlers, 0x14);
+ASSERT_PSX_SIZE(BMagicEffectStepHandlers, 0x14);
 
 typedef struct BMagicSequenceModeHandlers {
     Callback steps[6];
 } BMagicSequenceModeHandlers;
 
-ASSERT_SIZE(BMagicSequenceModeHandlers, 0x18);
+ASSERT_PSX_SIZE(BMagicSequenceModeHandlers, 0x18);
 
 /* The step handlers Effect_DrawRings runs, indexed by header.step (byte 0x02). */
 /* D_801EEC1C (magic076), D_801EEC2C (magic169) */
@@ -401,7 +401,7 @@ ASSERT_OFFSET(BMagicEffect, unk_20, 0x20);
 ASSERT_OFFSET(BMagicEffect, unk_22, 0x22);
 ASSERT_OFFSET(BMagicEffect, unk_26, 0x26);
 ASSERT_OFFSET(BMagicEffect, battler, 0x28);
-ASSERT_SIZE(BMagicEffect, 0x2C);
+ASSERT_PSX_SIZE(BMagicEffect, 0x2C);
 
 /* The sparkle types of the healing overlays: each picks the sparkle count, launch delay, rise and shade rows, and is stored in byte 0x04 of a sparkle record. */
 typedef enum BMagicSparkleType {

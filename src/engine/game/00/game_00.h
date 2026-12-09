@@ -42,10 +42,10 @@ typedef struct AreaEncounterScratch {
 } AreaEncounterScratch;
 
 ASSERT_OFFSET(AreaEncounterScratch, task_block, 0x10);
-ASSERT_OFFSET(AreaEncounterScratch, party_slots, 0x84);
-ASSERT_OFFSET(AreaEncounterScratch, party_slot_order, 0x90);
-ASSERT_OFFSET(AreaEncounterScratch, average_height, 0x94);
-ASSERT_SIZE(AreaEncounterScratch, 0x98);
+ASSERT_PSX_OFFSET(AreaEncounterScratch, party_slots, 0x84);
+ASSERT_PSX_OFFSET(AreaEncounterScratch, party_slot_order, 0x90);
+ASSERT_PSX_OFFSET(AreaEncounterScratch, average_height, 0x94);
+ASSERT_PSX_SIZE(AreaEncounterScratch, 0x98);
 
 /* NOTE: retail reads the window style byte at 0x80144952 signed (`lb`) in UI_PanelUpdateTask and UI_WindowDrawFrame and unsigned (`lbu`) in func_801999F8 and UI_WindowDrawOutline, so exports.h keeps u8 and only the signed readers view it as s8. */
 #define GAME_WINDOW_STYLE        ((s8)g_SaveData.window_style)
@@ -205,13 +205,13 @@ typedef struct AreaActionStepHandlers {
     Callback steps[AREA_ACTION_STEP_COUNT];
 } AreaActionStepHandlers;
 
-ASSERT_SIZE(AreaActionStepHandlers, 0x14);
+ASSERT_PSX_SIZE(AreaActionStepHandlers, 0x14);
 
 typedef struct AreaActionFadeStepHandlers {
     Callback steps[AREA_ACTION_FADE_STEP_COUNT];
 } AreaActionFadeStepHandlers;
 
-ASSERT_SIZE(AreaActionFadeStepHandlers, 0x18);
+ASSERT_PSX_SIZE(AreaActionFadeStepHandlers, 0x18);
 
 /* What one damage floor takes from the party member that steps on it. */
 typedef struct FloorDamage {

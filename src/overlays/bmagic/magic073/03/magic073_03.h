@@ -9,7 +9,7 @@ typedef struct BMagicVitalizeStepHandlers {
     Callback steps[6];
 } BMagicVitalizeStepHandlers;
 
-ASSERT_SIZE(BMagicVitalizeStepHandlers, 0x18);
+ASSERT_PSX_SIZE(BMagicVitalizeStepHandlers, 0x18);
 
 /* D_801EEC04 */
 extern const BMagicVitalizeStepHandlers g_BMagicVitalizeRunStepHandlers;

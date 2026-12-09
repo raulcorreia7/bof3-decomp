@@ -27,8 +27,8 @@ typedef struct BattleSelection {
 } BattleSelection;
 
 ASSERT_OFFSET(BattleSelection, id, 0x00);
-ASSERT_OFFSET(BattleSelection, callback, 0x04);
-ASSERT_SIZE(BattleSelection, 0x08);
+ASSERT_PSX_OFFSET(BattleSelection, callback, 0x04);
+ASSERT_PSX_SIZE(BattleSelection, 0x08);
 
 /* The byte view of a battle panel task's +0x12 and +0x14 cells. battle/battle/15
  * reads those cells as bytes (Battle_DrawCommandList, Battle_DrawGeneList) and as
@@ -155,8 +155,8 @@ typedef struct BattleMessageSlot {
 
 ASSERT_OFFSET(BattleMessageSlot, flags, 0x00);
 ASSERT_OFFSET(BattleMessageSlot, record_type, 0x01);
-ASSERT_OFFSET(BattleMessageSlot, text, 0x04);
-ASSERT_SIZE(BattleMessageSlot, 0x08);
+ASSERT_PSX_OFFSET(BattleMessageSlot, text, 0x04);
+ASSERT_PSX_SIZE(BattleMessageSlot, 0x08);
 
 extern BattleMessageSlot g_BattleMessages[16];
 
@@ -176,10 +176,10 @@ ASSERT_OFFSET(BattleEventSlot, active, 0x00);
 ASSERT_OFFSET(BattleEventSlot, event_type, 0x01);
 ASSERT_OFFSET(BattleEventSlot, value, 0x02);
 ASSERT_OFFSET(BattleEventSlot, group, 0x03);
-ASSERT_OFFSET(BattleEventSlot, payload, 0x04);
-ASSERT_OFFSET(BattleEventSlot, timer, 0x08);
-ASSERT_OFFSET(BattleEventSlot, text_style, 0x0A);
-ASSERT_SIZE(BattleEventSlot, 0xC);
+ASSERT_PSX_OFFSET(BattleEventSlot, payload, 0x04);
+ASSERT_PSX_OFFSET(BattleEventSlot, timer, 0x08);
+ASSERT_PSX_OFFSET(BattleEventSlot, text_style, 0x0A);
+ASSERT_PSX_SIZE(BattleEventSlot, 0xC);
 
 /* FAKE: g_Battle.ui_mode as a global of its own; the sites that use it match only with a separate symbol. */
 FAKE_ALIAS_DECL(volatile u8 g_BattleUIState);

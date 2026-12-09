@@ -30,6 +30,6 @@ typedef struct ScriptList {
     u32       count;
 } ScriptList;
 
-ASSERT_SIZE(ScriptList, 0x08);
+ASSERT_PSX_SIZE(ScriptList, 0x08);
 
 #endif

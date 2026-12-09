@@ -100,7 +100,7 @@ typedef struct SceneSampleSet {
 } SceneSampleSet;
 
 ASSERT_OFFSET(SceneSampleSet, flags, 0x03);
-ASSERT_OFFSET(SceneSampleSet, tracks, 0x04);
-ASSERT_SIZE(SceneSampleSet, 0x8);
+ASSERT_PSX_OFFSET(SceneSampleSet, tracks, 0x04);
+ASSERT_PSX_SIZE(SceneSampleSet, 0x8);
 
 #endif

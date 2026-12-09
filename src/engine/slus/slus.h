@@ -180,15 +180,15 @@ typedef struct EMIDecodeContext {
     u32        spill[8];   /* 0x20-0x3C outer caller s0-s7, reloaded by LZ77_RestoreRegisters */
 } EMIDecodeContext;
 
-ASSERT_OFFSET(EMIDecodeContext, spill, 0x20);
-ASSERT_SIZE(EMIDecodeContext, 0x40);
+ASSERT_PSX_OFFSET(EMIDecodeContext, spill, 0x20);
+ASSERT_PSX_SIZE(EMIDecodeContext, 0x40);
 
 typedef struct PanelSortDepth {
     s32 depth;                                       /* 0x00 - z and z0 as one word; bit 31 tags a live row */
     u8  pad_04[sizeof(PanelSortItem) - sizeof(s32)]; /* matches PanelSortItem stride on 32-bit and 64-bit */
 } PanelSortDepth;
 
-ASSERT_SIZE(PanelSortDepth, 0xC);
+ASSERT_PSX_SIZE(PanelSortDepth, 0xC);
 
 /* The SPU voice record the sound units index: _SsReadDeltaValue walks the byte stream through cursor at +0x04 and accumulates at +0x80, _SsVmSetSeqVol sets the rate byte at +0x12 and the volume/pan pair at +0x74/+0x76. */
 typedef struct SoundVoice {
@@ -204,13 +204,13 @@ typedef struct SoundVoice {
     u8  pad_84[0x28]; /* +0x84 */
 } SoundVoice;
 
-ASSERT_SIZE(SoundVoice, 0xac);
+ASSERT_PSX_SIZE(SoundVoice, 0xac);
 
 typedef struct EmiRingSteps {
     uptr steps[6];
 } EmiRingSteps;
 
-ASSERT_SIZE(EmiRingSteps, 0x18);
+ASSERT_PSX_SIZE(EmiRingSteps, 0x18);
 
 typedef void (*BundleOpcodeCallback)(void* record);
 typedef void (*CellDrawCallback)(u8* record, s32 cell_x, s32 cell_y);
@@ -270,7 +270,7 @@ typedef union OverlaySlotCursor {
     EMITocEntry* slots; /* 0x00 */
 } OverlaySlotCursor;
 
-ASSERT_SIZE(OverlaySlotCursor, 0x4);
+ASSERT_PSX_SIZE(OverlaySlotCursor, 0x4);
 
 typedef s8 (*ActorMovementCallback)(void* entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script,
                                     u8 flags);

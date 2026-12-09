@@ -64,17 +64,17 @@ ASSERT_OFFSET(MessageState, count, 0x06);
 ASSERT_OFFSET(MessageState, return_count, 0x07);
 ASSERT_OFFSET(MessageState, request, 0x08);
 ASSERT_OFFSET(MessageState, choice_timer, 0x0A);
-ASSERT_OFFSET(MessageState, entry, 0x0C);
-ASSERT_OFFSET(MessageState, cursor, 0x10);
-ASSERT_OFFSET(MessageState, return_cursor, 0x14);
-ASSERT_OFFSET(MessageState, phase, 0x18);
-ASSERT_OFFSET(MessageState, index, 0x19);
-ASSERT_OFFSET(MessageState, dx, 0x1A);
-ASSERT_OFFSET(MessageState, dy, 0x1B);
-ASSERT_OFFSET(MessageState, window, 0x1C);
-ASSERT_OFFSET(MessageState, panel_placement, 0x2E);
-ASSERT_OFFSET(MessageState, choice_row_y, 0x2F);
-ASSERT_SIZE(MessageState, 0x38);
+ASSERT_PSX_OFFSET(MessageState, entry, 0x0C);
+ASSERT_PSX_OFFSET(MessageState, cursor, 0x10);
+ASSERT_PSX_OFFSET(MessageState, return_cursor, 0x14);
+ASSERT_PSX_OFFSET(MessageState, phase, 0x18);
+ASSERT_PSX_OFFSET(MessageState, index, 0x19);
+ASSERT_PSX_OFFSET(MessageState, dx, 0x1A);
+ASSERT_PSX_OFFSET(MessageState, dy, 0x1B);
+ASSERT_PSX_OFFSET(MessageState, window, 0x1C);
+ASSERT_PSX_OFFSET(MessageState, panel_placement, 0x2E);
+ASSERT_PSX_OFFSET(MessageState, choice_row_y, 0x2F);
+ASSERT_PSX_SIZE(MessageState, 0x38);
 
 typedef struct AreaDrawState {
     u8 actor_count;

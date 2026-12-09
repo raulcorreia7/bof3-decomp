@@ -32,8 +32,8 @@ typedef struct LightRow {
     /* 0x1B */ u8       layer;
 } LightRow;
 
-ASSERT_OFFSET(LightRow, color, 0x14);
-ASSERT_SIZE(LightRow, 0x1C);
+ASSERT_PSX_OFFSET(LightRow, color, 0x14);
+ASSERT_PSX_SIZE(LightRow, 0x1C);
 
 #define LIGHT_ROW_COUNT 6
 

@@ -125,7 +125,7 @@ typedef union FishingItemPointer {
     sptr raw;
 } FishingItemPointer;
 
-ASSERT_SIZE(FishingItemPointer, 0x4);
+ASSERT_PSX_SIZE(FishingItemPointer, 0x4);
 
 /* One fishing animation step: the animation func_8014D8D4 plays (bit 7 ends
  * the sequence), the next step index and the x/y deltas applied to the rod
@@ -194,8 +194,8 @@ typedef struct FishingState {
 } FishingState;
 
 ASSERT_OFFSET(FishingState, y_38, 0x38);
-ASSERT_OFFSET(FishingState, tint, 0x5D);
-ASSERT_SIZE(FishingState, 0x70);
+ASSERT_PSX_OFFSET(FishingState, tint, 0x5D);
+ASSERT_PSX_SIZE(FishingState, 0x70);
 DECOMP_STATIC_ASSERT(FishingState_slot_3A, DECOMP_OFFSETOF(FishingState, y_38.slot.slot) == 0x3A);
 DECOMP_STATIC_ASSERT(FishingState_item_parity, DECOMP_OFFSETOF(FishingState, item) == DECOMP_OFFSETOF(Actor, script));
 DECOMP_STATIC_ASSERT(FishingState_tint_parity,
@@ -399,7 +399,7 @@ typedef struct {
     u8  pad_0A[2];
 } FishingMessage;
 
-ASSERT_SIZE(FishingMessage, 0xC);
+ASSERT_PSX_SIZE(FishingMessage, 0xC);
 
 /* One 8-byte lure label slot: the frame string Fishing_StepLabelSlots steps and the
  * signed growth byte it folds into the bar. */
@@ -409,7 +409,7 @@ typedef struct {
     u8  pad_05[3];
 } FishingLureLabel;
 
-ASSERT_SIZE(FishingLureLabel, 0x8);
+ASSERT_PSX_SIZE(FishingLureLabel, 0x8);
 
 extern FishingMessage g_FishingMessages[];
 extern u8             D_801E1E78[];

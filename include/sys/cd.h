@@ -141,10 +141,10 @@ typedef struct EMILoaderControl {
     volatile u32 sector_1C;          /* 0x1C - D_8014685C */
 } EMILoaderControl;
 
-ASSERT_OFFSET(EMILoaderControl, header_entry_count, 0x08);
-ASSERT_OFFSET(EMILoaderControl, upload_rect, 0x0C);
-ASSERT_OFFSET(EMILoaderControl, stream_flags, 0x14);
-ASSERT_SIZE(EMILoaderControl, 0x20);
+ASSERT_PSX_OFFSET(EMILoaderControl, header_entry_count, 0x08);
+ASSERT_PSX_OFFSET(EMILoaderControl, upload_rect, 0x0C);
+ASSERT_PSX_OFFSET(EMILoaderControl, stream_flags, 0x14);
+ASSERT_PSX_SIZE(EMILoaderControl, 0x20);
 
 /* The EMI VRAM transfer state. */
 typedef struct EMIVRAMLoader {
