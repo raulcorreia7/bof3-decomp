@@ -256,14 +256,14 @@ FAKE_ALIAS_DECL(u8 g_GameLastCellType); /* 0x80143F06 */
 FAKE_ALIAS_DECL(volatile u32 g_GameLastX); /* 0x80143F08 */
 /* D_80143F0C */
 FAKE_ALIAS_DECL(volatile u32 g_GameLastY); /* 0x80143F0C */
-extern s16         D_80143F16;             /* 0x80143F16; signed high halfword of the context bundle */
-extern s16         D_80143F1A;             /* 0x80143F1A */
-extern s16         D_80143F2A;             /* integer half of g_EncounterOriginY */
+extern s16 D_80143F16;                     /* 0x80143F16; signed high halfword of the context bundle */
+extern s16 D_80143F1A;                     /* 0x80143F1A */
+extern s16 D_80143F2A;                     /* integer half of g_EncounterOriginY */
 /* Scene step byte, countdown halfword and the slot index cached in the scratchpad byte at 0x1F800000. */
 /* D_80143F49 */
-extern u8          g_AreaScrollMode;
+FAKE_ALIAS_DECL(u8 g_AreaScrollMode);
 /* D_80143F4A */
-extern volatile u8 g_AreaScrollStep;
+FAKE_ALIAS_DECL(volatile u8 g_AreaScrollStep);
 extern volatile u8 D_80143F4B; /* 0x80143F4B */
 extern s8          D_80143F4E; /* 0x80143F4E */
 /* D_80143F86 */

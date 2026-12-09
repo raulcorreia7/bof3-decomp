@@ -346,67 +346,67 @@ FAKE_ALIAS_DECL(volatile u8 g_EmiRingStates[]);
 /* D_80146678 */
 FAKE_ALIAS_DECL(u32 g_EmiSlotSectors[]);
 /* D_8014677C */
-extern EMIBank               g_EmiBanks[SND_BANK_COUNT];
+extern EMIBank g_EmiBanks[SND_BANK_COUNT];
 /* D_80146780 */
-extern volatile EMIAudioLink g_EmiBankLinks[];
+FAKE_ALIAS_DECL(volatile EMIAudioLink g_EmiBankLinks[]);
 /* D_80146808 */
-extern volatile u32          g_EmiSectorCursor;
+extern volatile u32 g_EmiSectorCursor;
 /* D_80146810 */
-extern s32                   g_SndXAEndSector;
+FAKE_ALIAS_DECL(s32 g_SndXAEndSector);
 /* D_80146814 */
-extern s32                   g_SndXACurrentSector;
-extern s16                   D_80146818;
-extern s8                    D_8014682F;
-extern s8                    D_80146832;
+FAKE_ALIAS_DECL(s32 g_SndXACurrentSector);
+extern s16               D_80146818;
+extern s8                D_8014682F;
+extern s8                D_80146832;
 /* D_80146840 */
-extern u8                    g_EmiStreamMode;
-extern OverlaySlotCursor     D_80146844;
+extern u8                g_EmiStreamMode;
+extern OverlaySlotCursor D_80146844;
 /* D_80146848 */
-extern u32*                  g_EmiHeaderEntryCount;
+extern u32*              g_EmiHeaderEntryCount;
 /* D_8014684C */
-extern RECT                  g_EmiUploadRect;
-extern u8                    D_80146855;
-extern u8                    D_80146856;
-extern volatile u32          D_80146858;
-extern volatile u32          D_8014685C;
+extern RECT              g_EmiUploadRect;
+extern u8                D_80146855;
+extern u8                D_80146856;
+extern volatile u32      D_80146858;
+extern volatile u32      D_8014685C;
 /* Retail data D_80147000-D_8014FFFF (one declaration each). */
-extern PanelSortItem         D_80147CFC[];
-extern u8                    D_8014871C[];
-extern u8                    D_80148798[];
-extern u8                    D_80148814[];
-extern u8                    D_80148890[];
-extern u8                    D_8014890C[];
-extern u8                    D_80148988[];
+extern PanelSortItem     D_80147CFC[];
+extern u8                D_8014871C[];
+extern u8                D_80148798[];
+extern u8                D_80148814[];
+extern u8                D_80148890[];
+extern u8                D_8014890C[];
+extern u8                D_80148988[];
 /* D_80148A18 */
-extern s32                   g_SndBank0Header;
+extern s32               g_SndBank0Header;
 /* D_80148A1C */
-extern s32                   g_SndBank1Header;
+extern s32               g_SndBank1Header;
 /* D_80148A20 */
-extern s32                   g_SndBank2Header;
+extern s32               g_SndBank2Header;
 /* D_80148A24 */
-extern s32                   g_SndBank3Header;
+extern s32               g_SndBank3Header;
 /* D_80148A28 */
-extern s32                   g_SndBank4Header;
+FAKE_ALIAS_DECL(s32 g_SndBank4Header);
 /* D_80148A2C */
-extern s32                   g_SndBank5Header;
+FAKE_ALIAS_DECL(s32 g_SndBank5Header);
 /* D_80148A30 */
-extern s32                   g_SndBank6Header;
+FAKE_ALIAS_DECL(s32 g_SndBank6Header);
 /* D_80148A34 */
-extern s32                   g_SndBank0Sequence;
+extern s32 g_SndBank0Sequence;
 /* D_80148A38 */
-extern s32                   g_SndBank1Sequence;
+extern s32 g_SndBank1Sequence;
 /* D_80148A3C */
-extern s32                   g_SndBank2Sequence;
+extern s32 g_SndBank2Sequence;
 /* D_80148A40 */
-extern s32                   g_SndBank3Sequence;
+extern s32 g_SndBank3Sequence;
 /* D_80148A44 */
-extern s32                   g_SndBank4Sequence;
+FAKE_ALIAS_DECL(s32 g_SndBank4Sequence);
 /* D_80148A48 */
-extern s32                   g_SndBank5Sequence;
+FAKE_ALIAS_DECL(s32 g_SndBank5Sequence);
 /* D_80148A4C */
-extern s32                   g_SndBank6Sequence;
-extern PanelSortItem         D_80147D08[]; /* == &D_80147CFC[1] */
-extern PanelSortDepth        D_80147D0C[]; /* == &D_80147CFC[1].z */
+FAKE_ALIAS_DECL(s32 g_SndBank6Sequence);
+extern PanelSortItem  D_80147D08[]; /* == &D_80147CFC[1] */
+extern PanelSortDepth D_80147D0C[]; /* == &D_80147CFC[1].z */
 
 static inline s32 PanelSort_GetDepth(s32 row) {
     if (sizeof(PanelSortItem) == 0xC) {

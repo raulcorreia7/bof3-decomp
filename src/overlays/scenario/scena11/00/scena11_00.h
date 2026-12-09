@@ -14,7 +14,7 @@ extern Callback g_SceneEntityTypeHandlers[];
 /* D_801FAECC */
 extern u8               g_SceneTreeDropModes[];
 extern ScenarioHandlers g_Scenario11Handlers;
-extern u16              g_AreaCameraOffsetZHalf;
+FAKE_ALIAS_DECL(u16 g_AreaCameraOffsetZHalf);
 
 extern Vec3S32 D_801481E8;
 extern Vec3S32 D_801481F8;

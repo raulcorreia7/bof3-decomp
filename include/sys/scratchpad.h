@@ -5,6 +5,7 @@
  * leaves its task in the cell at 0x44; the loader streams through the tail. */
 
 #include "common/geometry.h"
+#include "match/match.h"
 #include "common/color.h"
 #include "psx/mem.h"
 #include "psx/psyq.h"
@@ -71,9 +72,9 @@ ASSERT_SIZE(ScratchPad, SCRATCH_PAD_SIZE);
 
 /* ScratchPad.vectors as the symbol the area, bmagic and scenario code names directly. */
 /* D_1F800014 */
-extern SVECTOR g_ScratchPadVectors[4];
+FAKE_ALIAS_DECL(SVECTOR g_ScratchPadVectors[4]);
 /* The same four vectors read a halfword at a time. */
-extern s16     g_ScratchPadVectorHalves[];
+FAKE_ALIAS_DECL(s16 g_ScratchPadVectorHalves[]);
 
 /* Advance the triangle fan on the scratchpad one step: vertex 0 stays at the origin, vertex 1 takes
  * the old rim point and vertex 2 moves to the rim point at `angle`, `radius` away. */

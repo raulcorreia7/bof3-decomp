@@ -227,10 +227,13 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #define g_EncounterOriginX                            (g_AreaEncounterPlacement.origin.x.fixed)
 #define g_EncounterOriginY                            (g_AreaEncounterPlacement.origin.y.fixed)
 
-/* g_PartyPos */
-#define g_PartyX                                      (g_PartyPos.x.fixed)
-#define g_PartyY                                      (g_PartyPos.y.fixed)
-#define g_ScrollHeight                                (g_PartyPos.z.part.integer)
+/* g_ScrollActor / g_PartyPos */
+#define g_AreaScrollMode                              (g_ScrollActor.base.header.mode)
+#define g_AreaScrollStep                              (g_ScrollActor.base.header.step)
+#define g_PartyPos                                    (g_ScrollActor.base.pos)
+#define g_PartyX                                      (g_ScrollActor.base.pos.x.fixed)
+#define g_PartyY                                      (g_ScrollActor.base.pos.y.fixed)
+#define g_ScrollHeight                                (g_ScrollActor.base.pos.z.part.integer)
 
 /* g_SaveData */
 #define g_SceneEventMode                              (g_SaveData.scene_event.mode)
@@ -340,16 +343,42 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 
 /* g_ScratchPad */
 #define g_PartyStage                                  (g_ScratchPad.cells.bytes)
+#define g_ScratchPadVectors                           (g_ScratchPad.vectors)
+#define g_ScratchPadVectorHalves                      (&g_ScratchPad.vectors[0].vx)
 
-/* g_BundleOpcodes / g_FacingStepOffsets */
+/* g_BundleOpcodes / g_FacingStepOffsets / g_BGMTracks / g_CharSlot */
 #define g_BundleRecordOpcodes                         (g_BundleOpcodes + 3)
 #define g_FacingStepY                                 (&g_FacingStepOffsets[0].y)
+#define g_SelectionSepSlots                           (&g_BGMTracks[0].sep_slot)
+#define g_SelectionSequences                          (&g_BGMTracks[0].sequence)
+#define g_CharSlotView                                (g_CharSlot)
+#define g_SndMono_nv                                  (g_SaveData.snd_mono)
+#define g_SceneEventStep_u8                           (&g_SaveData.scene_event.step)
+#define g_PartyActors                                 (&g_Actors[30])
+#define g_AreaFocus                                   (g_Actors[30].pos)
+#define g_ScriptVarsWord                              (*(u32*)g_ScriptVars)
+#define g_AreaCameraOffsetZHalf                       (*(u16*)&g_AreaCameraOffsetZ)
+#define g_EmiBankLinks                                ((volatile EMIAudioLink*)&g_EmiBanks[0].vab_header)
+#define g_SndXAEndSector                              (g_SndXA.end_sector)
+#define g_SndXACurrentSector                          (g_SndXA.current_sector)
+#define g_SndBank4Header                              (g_SndBankHeaders[4])
+#define g_SndBank5Header                              (g_SndBankHeaders[5])
+#define g_SndBank6Header                              (g_SndBankHeaders[6])
+#define g_SndBank4Sequence                            (g_SndBankSequences[4])
+#define g_SndBank5Sequence                            (g_SndBankSequences[5])
+#define g_SndBank6Sequence                            (g_SndBankSequences[6])
+#define g_PartyCursor                                 (*(s8*)&g_InoculationState[0])
+#define g_BattleEventSlotBytes                        ((u8*)g_BattleEventSlots)
 
 /* g_SysThreads */
+#define g_GameEntryStateWord                          (*(u32*)&g_SysThreads[0].tail.game_entry.state)
 #define g_GameEntrySubstate                           (g_SysThreads[0].tail.game_entry.substate)
 #define g_GameMode                                    (g_SysThreads[0].tail.game_entry.state)
 #define g_GameRequest                                 (g_SysThreads[0].tail.game_entry.request)
 #define g_UIModeLocal                                 (g_SysThreads[2].tail.screen_effect.mode)
+#define g_UITitleTimer                                (g_SysThreads[1].tail.title_screen.timer)
+#define g_UITitleBannerScroll                         (g_SysThreads[1].tail.title_screen.banner_scroll)
+#define g_UITitleBannerAlpha                          (g_SysThreads[1].tail.title_screen.banner_alpha)
 #define g_UITitleChoicePhase                          (g_SysThreads[1].tail.title_screen.popup.bytes.choice_phase)
 #define g_UITitleFadePhase                            (g_SysThreads[1].tail.title_screen.popup.bytes.fade_phase)
 #define g_UITitleInputGate                            (g_SysThreads[1].tail.title_screen.popup.bytes.input_gate)
@@ -363,7 +392,9 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #define g_UIMessageChoiceMode                         (g_UIMessageState.choice_mode)
 #define g_UIMessageChoiceStep                         (g_UIMessageState.choice_step)
 #define g_UIMessageChoiceTimer                        (g_UIMessageState.choice_timer)
+#define g_UIMessageRequest                            (g_UIMessageState.request)
 #define g_UIMessageScript                             (g_UIMessageState.entry)
+#define g_UIMessageStateTimer                         (&g_UIMessageState.count)
 #define g_UIMessageStep                               (g_UIMessageState.step)
 #define g_UIMessageWindow                             (g_UIMessageState.window)
 #define g_UIPanelPlacement                            (g_UIMessageState.panel_placement)
@@ -375,6 +406,10 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #define g_BattleListCursor                            (g_UIPanelTasks[17].flags)
 #define g_BattleMessageState                          (g_UIPanelTasks[4].state)
 #define g_BattlePanelMode                             (g_UIPanelTasks[18].state)
+#define g_BattleTargetCursorCol                       (g_UIPanelTasks[18].u.addr.unk_10)
+#define g_StartPanels                                 (&g_UIPanelTasks[11])
+#define g_StartSkillLatch                             ((u8*)&g_UIPanelTasks[19])
+#define g_StartSkillWindow                            ((u8*)&g_UIPanelTasks[16].v)
 
 /* Scratchpad g_Self alias in battle_15 */
 #define g_BattleWorkCell                              (*(uptr*)&g_Self)

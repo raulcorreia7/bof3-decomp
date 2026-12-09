@@ -20,6 +20,7 @@
  * carries a FAKE comment. */
 
 #include "common/callback.h"
+#include "match/match.h"
 #include "psx/mem.h"
 #include "common/geometry.h"
 #include "common/color.h"
@@ -367,7 +368,7 @@ extern Actor g_Actors[ACTOR_COUNT + PARTY_ACTOR_COUNT];
 
 /* The four party rows that follow the 30 field actor rows in g_Actors; scripts and overlays index them by party slot. */
 /* D_80147A58 */
-extern Actor g_PartyActors[PARTY_ACTOR_COUNT];
+FAKE_ALIAS_DECL(Actor g_PartyActors[PARTY_ACTOR_COUNT]);
 
 /* D_80147CB8 */
 extern ActorTurnRamp g_ActorTurnRamps[ACTOR_TURN_RAMP_COUNT];

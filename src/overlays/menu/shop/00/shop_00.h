@@ -101,7 +101,6 @@ extern s16         D_8014862A;
 extern u8*         D_80148644;
 extern u8          D_80148654;
 extern u8          D_80148656;
-extern u8          g_InoculationState[6];
 extern s8          D_80148658;
 extern s8          D_80148659;
 extern s8          D_8014865A;

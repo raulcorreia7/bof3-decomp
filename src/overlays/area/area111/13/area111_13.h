@@ -18,7 +18,7 @@ extern u8       D_801F5BFC[][4];
 /* The cell grid's nibble table: four bytes per row, one nibble per cell. */
 extern u8       D_801F5C18[][4];
 /* g_SceneEventStep read unsigned: func_801F3EE8 switches on a byte load. */
-extern u8       g_SceneEventStep_u8[];
+FAKE_ALIAS_DECL(u8 g_SceneEventStep_u8[]);
 
 void func_801F4604(s32 cell_x, s32 cell_y, s32 tile_value);
 

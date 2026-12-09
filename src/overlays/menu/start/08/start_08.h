@@ -95,7 +95,7 @@ ASSERT_OFFSET(NewGameStart, vitals, 0x48);
 ASSERT_OFFSET(NewGameStart, unk_58, 0x58);
 ASSERT_SIZE(NewGameStart, 0x5C);
 FAKE_ALIAS_DECL(u8 g_PartyStage[]);
-extern u8 g_CharSlotView[];
+FAKE_ALIAS_DECL(u8 g_CharSlotView[]);
 extern u8 D_80181B17;
 extern u8 D_80181B18;
 
@@ -233,20 +233,19 @@ extern u16             D_801485BC;
 extern u16             D_801485BE;
 extern u8              D_801485E7;
 /* Slots 11 to 21 of g_UIPanelTasks under a symbol of their own: the start menu steps through them from one pointer; a g_UIPanelTasks view would share the base of the slot stores. */
-extern MenuPanelTask   g_StartPanels[11];
-extern u8              g_StartSkillWindow[0x65];
-extern u8              g_StartSkillLatch[0x49];
-extern s16             D_80148628; /* the computed bar length; func_801D8188 stores it with sh */
-extern u16             D_8014862A; /* the second bar length; func_801D8188 stores it with sh */
-extern u8              D_80148653;
+FAKE_ALIAS_DECL(MenuPanelTask g_StartPanels[11]);
+FAKE_ALIAS_DECL(u8 g_StartSkillWindow[0x65]);
+FAKE_ALIAS_DECL(u8 g_StartSkillLatch[0x49]);
+extern s16 D_80148628; /* the computed bar length; func_801D8188 stores it with sh */
+extern u16 D_8014862A; /* the second bar length; func_801D8188 stores it with sh */
+extern u8  D_80148653;
 #ifdef FAKE_DECL_START08_TIMER_VOLATILE
 extern volatile u8 D_80148654;
 #else
 extern u8 D_80148654;
 #endif
-extern u8 g_ConfigSelect[2];
 /* D_80148656, the party cursor, has no declaration here: its readers split between lb and lbu, so each unit keeps its own view. */
-extern s8 g_PartyCursor;
+FAKE_ALIAS_DECL(s8 g_PartyCursor);
 extern s8 D_80148658[6];
 extern u8 D_8014865F;
 extern u8 D_80148660;
@@ -469,40 +468,40 @@ extern u8            g_EquipPreview[EQUIP_SLOT_COUNT];
 extern s8            D_801ED648;
 /* The start overlay's slot rows (three bytes per slot) and its byte table; every reader indexes or walks them as bytes. */
 /* D_801ED680 */
-extern u8       g_FormationCells[][3]; /* the 3x3 formation grid: column 0 a member present, 1 and 2 a usable cell */
+extern u8  g_FormationCells[][3]; /* the 3x3 formation grid: column 0 a member present, 1 and 2 a usable cell */
 /* D_801ED68C */
-extern u8       g_MenuPartyCommand;
-extern u8       D_801ED690[];
-extern u8       D_801ED694[][2];
-extern u8       D_801ED6A0;
-extern u8*      D_801ED7D8;
-extern u8       D_801ED7DC;
-extern s8       D_801ED7E0;
-extern s8       D_801ED7E4;
-extern u8       D_801ED7E8;
-extern u8       D_801ED7EC;
+extern u8  g_MenuPartyCommand;
+extern u8  D_801ED690[];
+extern u8  D_801ED694[][2];
+extern u8  D_801ED6A0;
+extern u8* D_801ED7D8;
+extern u8  D_801ED7DC;
+extern s8  D_801ED7E0;
+extern s8  D_801ED7E4;
+extern u8  D_801ED7E8;
+extern u8  D_801ED7EC;
 /* D_801ED7F0 */
-extern s8       g_MenuStartTimer;
-extern u8       D_801ED7F4;
-extern u8       D_801ED7F8;
+extern s8  g_MenuStartTimer;
+extern u8  D_801ED7F4;
+extern u8  D_801ED7F8;
 /* D_801ED800 */
-extern u8       g_MenuStartReturnStep;
-extern u8       g_MenuCampStep;
-extern u8       D_801ED864;
-extern u8       D_801ED868;
-extern u8       D_801ED86C;
-extern u8       D_801ED870;
-extern u8       D_801ED890;
-extern u8       D_801ED891;
-extern u8       s_ChoiceMenuValues[8];
-extern u8       s_ChoiceMenuCursors[12];
+extern u8  g_MenuStartReturnStep;
+extern u8  g_MenuCampStep;
+extern u8  D_801ED864;
+extern u8  D_801ED868;
+extern u8  D_801ED86C;
+extern u8  D_801ED870;
+extern u8  D_801ED890;
+extern u8  D_801ED891;
+extern u8  s_ChoiceMenuValues[8];
+extern u8  s_ChoiceMenuCursors[12];
 /* The g_SndMono byte under a plain view of its own (an alias row); the settings step reads and writes it through one pointer. */
-extern u8       g_SndMono_nv;
-extern u8       s_SkillOrderCursors[4][4];
-extern u8       s_SkillOrderGroups[4][6];
-extern u8       s_SkillOrderTypes[3][6];
-extern Callback g_MenuConfigStepHandlers[5];
-extern Callback g_MenuCampStepHandlers[5];
+FAKE_ALIAS_DECL(u8 g_SndMono_nv);
+extern u8            s_SkillOrderCursors[4][4];
+extern u8            s_SkillOrderGroups[4][6];
+extern u8            s_SkillOrderTypes[3][6];
+extern Callback      g_MenuConfigStepHandlers[5];
+extern Callback      g_MenuCampStepHandlers[5];
 /* D_801ED05C */
 extern SpriteRunPart g_NameEntryControlsFrame[54];
 

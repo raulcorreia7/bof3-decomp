@@ -193,11 +193,11 @@ extern BattleTurn*                  g_BattleActorTurn;
 /* D_801EB4F0 */
 extern BattleEventSlot              g_BattleEventSlots[8];
 /* A byte view of g_BattleEventSlots: Battle_SetSlotEvent reaches every field by byte offset. */
-extern u8                           g_BattleEventSlotBytes[];
-extern u8                           D_801EB5A8;
+FAKE_ALIAS_DECL(u8 g_BattleEventSlotBytes[]);
+extern u8  D_801EB5A8;
 /* D_801EBF08 */
-extern u8*                          g_BattleMessageSlot;
-extern u8                           D_801EC328;
+extern u8* g_BattleMessageSlot;
+extern u8  D_801EC328;
 /* Queued-slot records at g_BattleEffects (stride 0x78). */
 #define BATTLE_EFFECT_COUNT 48
 

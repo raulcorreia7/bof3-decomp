@@ -30,7 +30,7 @@ FAKE_ALIAS_DECL(u16 g_GameAreaId);
 #endif
 /* The party's field position, 16.16; g_ScrollHeight is the integer half of z. */
 /* D_80143F7C */
-extern Coord3 g_PartyPos;
+FAKE_ALIAS_DECL(Coord3 g_PartyPos);
 /* D_80143F7C */
 FAKE_ALIAS_DECL(s32 g_PartyX); /* 0x80143F7C */
 /* D_80143F80 */
@@ -83,13 +83,13 @@ FAKE_ALIAS_DECL(struct PartyMember* g_BattleActiveActor);
 /* FAKE: g_Battle.target_selector as a global of its own; the sites that use it match only with a separate symbol. */
 FAKE_ALIAS_DECL(volatile u8 g_BattleTargetSelector);
 /* D_80146854 */
-extern u8            g_EmiStreamFlags;
+extern u8   g_EmiStreamFlags;
 /* D_8014686C */
-extern u32*          g_SceneFlags; /* 0x8014686C */
-extern u8            D_801468BC[];
+extern u32* g_SceneFlags; /* 0x8014686C */
+extern u8   D_801468BC[];
 /* The area's focus point, 16.16. */
 /* D_80147A8C */
-extern Coord3        g_AreaFocus;
+FAKE_ALIAS_DECL(Coord3 g_AreaFocus);
 extern s32           D_80147A8C;
 /* Per-slot effect work arrays at a 0x30-byte stride. */
 /* D_80148208 */
@@ -106,6 +106,10 @@ extern u8          D_80148624;
 extern u8          D_80148625;
 extern u8          D_80148626;
 extern volatile u8 D_80148627;
+/* D_80148654 */
+extern u8          g_ConfigSelect[2];
+/* D_80148656 */
+extern u8          g_InoculationState[6];
 extern s8          D_8014865B;
 extern u8          D_80148698;
 /* D_801492D8 */

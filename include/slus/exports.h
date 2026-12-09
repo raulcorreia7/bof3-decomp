@@ -69,11 +69,11 @@ FAKE_ALIAS_DECL(u16 g_GameEntrySubstate);
 /* D_80143C10 */
 FAKE_ALIAS_DECL(volatile u16 g_UITitleState);
 /* D_80143C20 */
-extern u16          g_UITitleTimer;
+FAKE_ALIAS_DECL(u16 g_UITitleTimer);
 /* D_80143C22 */
-extern volatile u16 g_UITitleBannerScroll;
+FAKE_ALIAS_DECL(volatile u16 g_UITitleBannerScroll);
 /* D_80143C24 */
-extern volatile u16 g_UITitleBannerAlpha;
+FAKE_ALIAS_DECL(volatile u16 g_UITitleBannerAlpha);
 /* D_80143C26 */
 FAKE_ALIAS_DECL(volatile u16 g_UITitlePrimaryAlpha);
 /* D_80143C28 */
@@ -203,7 +203,7 @@ FAKE_ALIAS_DECL(volatile u8 g_BattlePanelMode);
 /* D_801485C2 */
 FAKE_ALIAS_DECL(u8 g_BattleEquipSlot);
 /* D_801485C8 */
-extern s16          g_BattleTargetCursorCol;
+FAKE_ALIAS_DECL(s16 g_BattleTargetCursorCol);
 extern volatile u8  D_801485DC;
 extern volatile u16 D_801485E0;
 extern volatile u16 D_801485E2;

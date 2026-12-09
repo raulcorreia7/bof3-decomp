@@ -392,10 +392,10 @@ FAKE_ALIAS_DECL(u8 g_UIMessageChoiceMode);
 /* D_801490A4 */
 FAKE_ALIAS_DECL(volatile u16 g_UIWindowChannel);
 /* D_801490A6 */
-extern u8 g_UIMessageStateTimer[];
+FAKE_ALIAS_DECL(u8 g_UIMessageStateTimer[]);
 
 /* D_801490A8 */
-extern u16 g_UIMessageRequest;
+FAKE_ALIAS_DECL(u16 g_UIMessageRequest);
 /* D_801490AA */
 FAKE_ALIAS_DECL(u16 g_UIMessageChoiceTimer);
 extern u8       D_801490CF[];
@@ -405,9 +405,9 @@ extern u8       D_80181D99;
 /* 0x80181EBA / 0x80181EBB: the sep_slot and sequence bytes of g_BGMTracks. Only the sites that share one
  * `id * 4` between calls or walk a byte offset keep them; typing those moves their bytes. */
 /* D_80181EBA */
-extern u8       g_SelectionSepSlots[];
+FAKE_ALIAS_DECL(u8 g_SelectionSepSlots[]);
 /* D_80181EBB */
-extern const u8 g_SelectionSequences[];
+FAKE_ALIAS_DECL(const u8 g_SelectionSequences[]);
 
 /* Resource and pad-input helpers the overlays call: resolve a resource id to
  * its data pointer, look up a group choice's resource id, and decode the
