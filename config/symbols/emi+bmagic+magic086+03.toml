@@ -6,7 +6,7 @@ Battle_AllocEffect = { addr = 0x801E590C, type = "func", alias = true }
 Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer, state and flag byte of the shared BattleEffect work record; every effect countdown calls it first. battle/03 owns the body." }
 g_BattleEffectBattler = { addr = 0x801EB4E0, type = "PartyMember*", size = 0x4, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
 g_BattleEffects = { addr = 0x801EC330, type = "BattleEffect", alias = true }
-g_BMagicModule = { addr = 0x801EEC00, type = "MagicModule", source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
+g_BMagicModule = { addr = 0x801EEC00, type = "EMIModuleId", size = 0x4, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
 g_BMagicOverlayModeHandlers = { addr = 0x801EEC04, type = "BMagicSequenceModeHandlers", size = 0x18, source = "Overlay top-level mode handler table immediately following g_BMagicModule." }
 Effect_DispatchMode = { addr = 0x801EEC1C, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the six-handler table at the module head in magic086 (Barrier)." }
 BMagic_BarrierStart = { addr = 0x801EEC94, type = "func", source = "Barrier effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }

@@ -865,8 +865,8 @@ g_Scenario01RunHandlers = { addr = 0x801FE364, type = "Callback", source = "The 
 g_Scenario01DispatchHandlers = { addr = 0x801FE370, type = "Callback", source = "The 1-entry dispatch callback table of scenario 01: D_801CD510[1] points at it." }
 g_Scenario02RunHandlers = { addr = 0x801FE370, type = "Callback", alias = true, source = "The 1-entry run callback table of scenario 02: D_801CD4C0[2] points at it." }
 g_Scenario02DispatchHandlers = { addr = 0x801FE374, type = "Callback", source = "The 2-entry dispatch callback table of scenario 02: D_801CD510[2] points at it." }
-g_Scenario06Handlers = { addr = 0x801FE3C4, type = "ScenarioHandlers", source = "The ScenarioHandlers record of scenario 06: g_ScenarioHandlers[6] points at it." }
-g_Scenario09Handlers = { addr = 0x801FE3CC, type = "ScenarioHandlers", size = 0x14, source = "The ScenarioHandlers record of scenario 09: g_ScenarioHandlers[9] points at it." }
+g_Scenario06Handlers = { addr = 0x801FE3C4, type = "ScenarioHandlers", alias = true, source = "The ScenarioHandlers record of scenario 06: g_ScenarioHandlers[6] points at it." }
+g_Scenario09Handlers = { addr = 0x801FE3CC, type = "ScenarioHandlers", size = 0x14, alias = true, source = "The ScenarioHandlers record of scenario 09: g_ScenarioHandlers[9] points at it." }
 g_Scenario06RunHandlers = { addr = 0x801FE49C, type = "Callback", source = "The 10-entry run callback table of scenario 06: D_801CD4C0[6] points at it." }
 g_Scenario06DispatchHandlers = { addr = 0x801FE4C4, type = "Callback", source = "The 8-entry dispatch callback table of scenario 06: D_801CD510[6] points at it." }
 g_Scenario09RunHandlers = { addr = 0x801FE4F4, type = "Callback", source = "The 14-entry run callback table of scenario 09: D_801CD4C0[9] points at it." }

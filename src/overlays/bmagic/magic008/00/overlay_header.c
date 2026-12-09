@@ -1,10 +1,11 @@
 #include "magic008_00.h"
 
-/* D_801EEC00 */
-MagicModule g_BMagicModule = {
-    0x14F,
-    {{(Callback)BMagic_SkillStrikeGrowInit, (Callback)BMagic_SkillStrikeRecover, (Callback)Effect_StartPlaying}}};
-Callback D_801EEC10[1] ALIGNED(4)                                            = {(Callback)Effect_PlayOnce};
+static EMIModuleId                                                s_BMagicModuleId = 0x14F;
+/* D_801EEC04 */
+BMagicSkillStrikeStepHandlers g_BMagicSkillStrikeGrowModeHandlers ALIGNED(4)       = {
+    {(Callback)BMagic_SkillStrikeGrowInit, (Callback)BMagic_SkillStrikeRecover, (Callback)Effect_StartPlaying,
+     (Callback)Effect_PlayOnce}
+};
 /* D_801EEC14 */
 BMagicSkillStrikeModeHandlers g_BMagicSkillStrikeGlowModeHandlers ALIGNED(4) = {
     {(Callback)BMagic_SkillStrikeGlowInit, (Callback)BMagic_SkillStrikeGlowEnd, (Callback)Effect_PlayOnce}

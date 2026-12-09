@@ -86,11 +86,11 @@ ASSERT_SIZE(MasterSkill, MASTER_SKILL_SIZE);
 /* Retail addresses. */
 
 /* Data, in address order. */
-extern u8                 D_801D0C04[];
+extern const u8           D_801D0C04[];
 /* D_801D0C08 */
-extern u8                 g_MenuCurrentValueFormat[];
+extern const u8           g_MenuCurrentValueFormat[];
 /* D_801D0C10 */
-extern u8                 g_MenuMaxValueFormat[];
+extern const u8           g_MenuMaxValueFormat[];
 extern SpriteRunPart      g_MenuCharacterFrameSprites[47];
 /* D_801D4044 */
 extern u8                 g_MenuLabelAgility[MASTER_MENU_LABEL_SIZE];

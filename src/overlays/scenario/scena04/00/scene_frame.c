@@ -968,8 +968,9 @@ Callback g_SceneEntityDispatch[6] = {Scene_InitLaserBox, Scene_ExpandLaserBox, S
 Callback g_SceneActorModeHandlers[3] = {Scene_InitPlumePath, Scene_PathSpawnParticles, Scene_ClearActor_801F7A64};
 
 /* D_801FA1A4 */
-s32 g_ScenePlumeOffsetsX[16] = {65536, -65536, 0,     0,      65536, -65536, 65536,  -65536,
-                                0,     0,      65536, -65536, 65536, 65536,  -65536, -65536};
+s32 g_ScenePlumeOffsetsX[8] = {65536, -65536, 0, 0, 65536, -65536, 65536, -65536};
+/* D_801FA1C4 */
+s32 g_ScenePlumeOffsetsY[8] = {0, 0, 65536, -65536, 65536, 65536, -65536, -65536};
 
 /* D_801FA1E4 */
 Callback g_SceneSmokeHandlers[3] = {Scene_InitRocketSmoke, Scene_EmitRocketSmoke, Scene_BurstRocketSmoke};
@@ -986,4 +987,6 @@ Callback g_SceneFrameHandlers[3] = {Scene_InitTowerChapter, Scene_MomoTowerHandO
 Callback g_SceneStateHandlers[3] = {Scene_ModeIdle, Scene_RunTowerVisit, Scene_RunRocketLaunch};
 
 /* D_801FA21C */
-s8 g_SceneBlastTremors[8] = {0, 1, 0, -1, 0, 1, 0, -1};
+s8 g_SceneBlastTremors[4]  = {0, 1, 0, -1};
+/* D_801FA220 */
+s8 g_SceneRocketTremors[4] = {0, 1, 0, -1};

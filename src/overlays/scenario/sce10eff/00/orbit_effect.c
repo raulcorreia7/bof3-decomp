@@ -3,13 +3,33 @@
 static void Scene_BandPart2Orbit(void);
 static void Scene_BandPart2OrbitFade(void);
 
-/* The state table Scene_UpdateEffectState dispatches through; the word after its last entry holds the work pointer Scene_EffectBegin publishes. */
+/* The state table Scene_UpdateEffectState dispatches through; the step tables follow, then the work pointer Scene_EffectBegin publishes. */
 /* D_801D2708 */
-Callback g_SceneBandEffectStates[15] = {
-    Scene_BandPart0Update, Scene_BandPart1Update, Scene_BandPart2Update,    Scene_BandPart0Place,
-    Scene_BandPart0Grow,   Scene_BandPart0Wait,   Scene_BandPart0Fade,      Scene_BandPart1Place,
-    Scene_BandPart1Grow,   Scene_BandPart1Orbit,  Scene_BandPart1OrbitFade, Scene_BandPart2Place,
-    Scene_BandPart2Grow,   Scene_BandPart2Orbit,  Scene_BandPart2OrbitFade,
+Callback g_SceneBandEffectStates[3] = {
+    Scene_BandPart0Update,
+    Scene_BandPart1Update,
+    Scene_BandPart2Update,
+};
+/* D_801D2714 */
+Callback g_SceneBandPart0Steps[4] = {
+    Scene_BandPart0Place,
+    Scene_BandPart0Grow,
+    Scene_BandPart0Wait,
+    Scene_BandPart0Fade,
+};
+/* D_801D2724 */
+Callback g_SceneBandPart1Steps[4] = {
+    Scene_BandPart1Place,
+    Scene_BandPart1Grow,
+    Scene_BandPart1Orbit,
+    Scene_BandPart1OrbitFade,
+};
+/* D_801D2734 */
+Callback g_SceneBandPart2Steps[4] = {
+    Scene_BandPart2Place,
+    Scene_BandPart2Grow,
+    Scene_BandPart2Orbit,
+    Scene_BandPart2OrbitFade,
 };
 
 /* D_801D2744 */

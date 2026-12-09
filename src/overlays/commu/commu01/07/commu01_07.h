@@ -64,8 +64,6 @@ extern u8             g_FairyChannelColors[12];
 extern char           D_801D0C10[];
 extern char           D_801D0C14[];
 extern u16            D_801D0C18[9];
-/* D_801D4BB0 */
-extern u16            g_FairyRoomMessages[];
 /* D_801D4BB8 */
 extern u16            g_FairyListMessages[10];
 /* D_801D4BCC */
@@ -98,10 +96,10 @@ extern FairyPiece     g_FairyPieces[];
 extern u8             g_FairyMenuText[][8];
 /* D_801D4DD4 */
 extern CommuTypeRows  g_FairyOptionRows[];
-/* D_801D4DDA */
-extern u16            g_FairyJobMessages[];
 /* D_801D4DDC */
 extern Vec2U16        g_FairyJobSlots[];
+/* D_801D4DEC */
+extern u16            g_FairyJobMessageTable[4];
 /* D_801D4DF4 */
 extern u8             g_FairyCursorColumn;
 /* D_801D4DF8 */

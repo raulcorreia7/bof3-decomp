@@ -328,32 +328,32 @@ extern volatile u8                     D_801EAF2E[];
 extern volatile u8                     D_801EAF2F[];
 extern volatile s8                     D_801EAF48[4][16]; /* the enemy turn-order agility roll per level rank */
 /* D_801EAF94 */
-extern u8           s_BattleDamageBandDivisors[12]; /* nine damage divisor bytes, then three pad bytes */
-extern s32          D_801EAFA0[8];                  /* melee damage multipliers */
-extern s16          D_801EAFC0[8];                  /* offensive-holy multipliers */
-extern u16          D_801EAFD0[]; /* Effect id triplets indexed by the local work's pending-effect halfword. */
+extern u8               s_BattleDamageBandDivisors[12]; /* nine damage divisor bytes, then three pad bytes */
+extern s32              D_801EAFA0[8];                  /* melee damage multipliers */
+extern s16              D_801EAFC0[8];                  /* offensive-holy multipliers */
+extern u16              D_801EAFD0[]; /* Effect id triplets indexed by the local work's pending-effect halfword. */
 /* D_801EAFF4 */
-extern u8           s_BattleStatusRecoveryPenalties[];
+extern u8               s_BattleStatusRecoveryPenalties[];
 /* D_801EAFFC */
-extern u8           s_BattleStatusRecoveryChances[];
+extern u8               s_BattleStatusRecoveryChances[];
 /* D_801EB000 */
-extern u8           s_BattleActionNames[12][13];
-extern u8           D_801EB00D[];
-extern s32          D_801EB04E;
-extern u8           D_801EB05B[];
-extern u8           D_801EB068[];
-extern u8           D_801EB075[];
-extern u8           D_801EB082[];
-extern s32          D_801EB08F;
-extern volatile u16 D_801EB09C[][10]; /* Event-script records (10 halfwords each) in high RAM. */
+extern u8               s_BattleActionNames[12][13];
+extern u8               D_801EB00D[];
+extern s32              D_801EB04E;
+extern u8               D_801EB05B[];
+extern u8               D_801EB068[];
+extern u8               D_801EB075[];
+extern u8               D_801EB082[];
+extern s32              D_801EB08F;
+extern volatile u16     D_801EB09C[][10]; /* Event-script records (10 halfwords each) in high RAM. */
 /* g_BattlePanelOffsets + 1: Battle_TurnAbilityLoad only, the sum changes its bytes */
-extern s8           D_801EB0B1[];
+extern s8               D_801EB0B1[];
 /* D_801EB108 */
-extern u8           s_BattlePanelYOffsets[];
-extern u8           D_801EB109[];
+extern u8               s_BattlePanelYOffsets[];
+extern u8               D_801EB109[];
 /* D_801EB120 */
-extern Callback     g_BattlePartyModeHandlers[];
-extern void (*g_BattlePartyMode3StepHandlers[])();
+extern Callback         g_BattlePartyModeHandlers[];
+extern Callback         g_BattlePartyMode3StepHandlers[];
 /* D_801EB15C */
 extern Callback         g_BattlePartyCharacterStepHandlers[]; /* Local-state dispatch tables in high RAM. */
 /* D_801EB188 */

@@ -341,6 +341,10 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 /* g_ScratchPad */
 #define g_PartyStage                                  (g_ScratchPad.cells.bytes)
 
+/* g_BundleOpcodes / g_FacingStepOffsets */
+#define g_BundleRecordOpcodes                         (g_BundleOpcodes + 3)
+#define g_FacingStepY                                 (&g_FacingStepOffsets[0].y)
+
 /* g_SysThreads */
 #define g_GameEntrySubstate                           (g_SysThreads[0].tail.game_entry.substate)
 #define g_GameMode                                    (g_SysThreads[0].tail.game_entry.state)

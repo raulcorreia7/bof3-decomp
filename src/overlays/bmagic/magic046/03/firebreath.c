@@ -68,7 +68,7 @@ MATCH static void BMagic_FirebreathUpdate(void) {
     /* Retail dispatches a stack copy of the handlers. */
     MagicModuleStepHandlers handlers;
 
-    handlers = D_801EEC00.steps;
+    handlers = g_BMagicModule.steps;
     SYS_DISPATCH_TASK(handlers.steps, step, g_Self);
 }
 

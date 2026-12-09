@@ -10,6 +10,6 @@
 MATCH void BMagic_DispatchMode(void) {
     MagicModuleStepHandlers handlers;
 
-    handlers = D_801EEC00.steps;
+    handlers = g_BMagicModule.steps;
     handlers.steps[SELF(PartyMember)->header.mode]();
 }

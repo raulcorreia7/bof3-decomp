@@ -7,8 +7,9 @@
 #include "overlays/area/worlds/world04.h"
 
 #define AREA_SELECTION_FIRST  D_801F31D0
-#define AREA_SELECTION_SECOND D_801F31D1
+/* FAKE: retail folds &D_801F31D0[1] to symbol D_801F31D1; adding + 1 in C grows func_801F2C04. */
+#define AREA_SELECTION_SECOND (FAKE(D_801F31D1) PORT(D_801F31D0 + 1))
 
 extern u8 D_801F31D0[];
-extern u8 D_801F31D1[];
+FAKE_ALIAS_DECL(u8 D_801F31D1[]);
 #endif

@@ -29,4 +29,6 @@ u8* g_MenuEquipTitles[5] = {s_EquipTitleItem, s_EquipTitleWeapon, s_EquipTitleAr
                             s_EquipTitleVital};
 
 /* D_801D8ECC */
-u16 g_BateEquipPreviewStats[38] = {0};
+u16 g_BateEquipPreviewStats[26] = {0};
+/* D_801D8F00 */
+s32 g_BateTrainingShown[6]      = {0};

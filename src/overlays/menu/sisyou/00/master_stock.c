@@ -226,4 +226,10 @@ MATCH void func_801D12FC(void) {
 }
 
 /* D_801D0C00 */
-static const MasterMenuOverlayHeader s_MasterMenuOverlayHeader = {{0x1F}, "%3d", "%3d/   ", "   /%3d"};
+static const OverlayHeader s_MasterMenuOverlayHeader   = {0x1F};
+/* D_801D0C04 */
+const u8                   D_801D0C04[4]               = "%3d";
+/* D_801D0C08 */
+const u8                   g_MenuCurrentValueFormat[8] = "%3d/   ";
+/* D_801D0C10 */
+const u8                   g_MenuMaxValueFormat[8]     = "   /%3d";

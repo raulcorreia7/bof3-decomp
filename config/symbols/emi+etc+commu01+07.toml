@@ -54,8 +54,9 @@ g_FairyIconCluts = { addr = 0x801D4CD4, type = "u8", size = 0xC, source = "The p
 g_FairyPieces = { addr = 0x801D4CE0, type = "u8", size = 0x54, source = "The pieces the fairy screens draw: texture position, size and palette, six bytes each." }
 g_FairyMenuText = { addr = 0x801D4D34, type = "u8", size = 0xA0, source = "The eight-byte captions of the room type list, then of the option lists." }
 g_FairyOptionRows = { addr = 0x801D4DD4, type = "CommuTypeRows", source = "By option list: the first caption row and the number of rows." }
-g_FairyJobMessages = { addr = 0x801D4DDA, type = "u16", size = 0x2, source = "The message each job type shows on top, by job type. Size: the gap to the next row, an upper bound." }
-g_FairyJobSlots = { addr = 0x801D4DDC, type = "Pos2u", size = 0x18, source = "The screen offsets of the job markers inside a room cell." }
+g_FairyJobMessages = { addr = 0x801D4DDA, type = "u16", size = 0x2, alias = true, source = "Base-shifted alias of g_FairyJobMessageTable (-9 halfwords)." }
+g_FairyJobSlots = { addr = 0x801D4DDC, type = "Pos2u", size = 0x10, source = "The screen offsets of the job markers inside a room cell." }
+g_FairyJobMessageTable = { addr = 0x801D4DEC, type = "u16", size = 0x8, source = "The message each job type shows on top, indexed by row minus FAIRY_JOB_HUNT." }
 g_FairyCursorColumn = { addr = 0x801D4DF4, type = "u8", size = 0x1, source = "The column (1 to 4) of the cell cursor in a row of the room grid." }
 g_FairyCursorGridRow = { addr = 0x801D4DF8, type = "u8", size = 0x1, source = "The row (0 or 1) of the cell cursor in the room grid." }
 g_FairyCursorZone = { addr = 0x801D4DFC, type = "u8", size = 0x1, source = "Where the cell cursor is: 0 the idle fairies, 1 the room grid, 2 the job types hunt, clear and build." }

@@ -878,111 +878,112 @@ extern u8                      D_801F6AD0;
 extern const CallbackHandlers9 g_UIPanels;
 
 /* Retail function prototypes (one declaration each). */
-s8                                Area_FindOverlappingActor(void);
+s8          Area_FindOverlappingActor(void);
 /* func_8014FB80 */
-extern void                       UI_TextQueueGlyph(s16 x, s16 y, u16 clut, u8 shade);
+extern void UI_TextQueueGlyph(s16 x, s16 y, u16 clut, u8 shade);
 /* func_80150E48 */
-void                              UI_MessageUpdateEnd(void);
+void        UI_MessageUpdateEnd(void);
 /* func_80150E98 */
-void                              UI_MessageWaitEndInput(void);
+void        UI_MessageWaitEndInput(void);
 /* func_80150F08 */
-void                              UI_MessageConfirmWhenClosed(void);
+void        UI_MessageConfirmWhenClosed(void);
 /* func_80150F3C */
-void                              UI_MessageUpdatePage(void);
+void        UI_MessageUpdatePage(void);
 /* func_80150F8C */
-void                              UI_MessageWaitInput(void);
+void        UI_MessageWaitInput(void);
 /* func_8015102C */
-void                              UI_MessagePhaseEnd(void);
+void        UI_MessagePhaseEnd(void);
 /* func_801510DC */
-void                              UI_MessageRunChoice(void);
+void        UI_MessageRunChoice(void);
 /* func_8015115C */
-void                              UI_MessageOpenChoice(void);
+void        UI_MessageOpenChoice(void);
 /* func_801511C8 */
-void                              UI_MessageWaitChoiceReady(void);
+void        UI_MessageWaitChoiceReady(void);
 /* func_80151334 */
-void                              UI_MessageToggleChoiceWindow(void);
+void        UI_MessageToggleChoiceWindow(void);
 /* func_80151480 */
-void                              UI_MessageEndAfterChoice(void);
+void        UI_MessageEndAfterChoice(void);
 /* func_80151538 */
-void                              UI_MessageUpdateScrollChoice(void);
+void        UI_MessageUpdateScrollChoice(void);
 /* func_801515F4 */
-void                              UI_MessageWaitChoiceOpen(void);
+void        UI_MessageWaitChoiceOpen(void);
 /* func_80151710 */
-void                              UI_MessageUpdateStepCloseChoice(void);
+void        UI_MessageUpdateStepCloseChoice(void);
 /* func_801517AC */
-void                              UI_MessageWaitChoiceClosed(void);
+void        UI_MessageWaitChoiceClosed(void);
 /* func_80151820 */
-void                              UI_MessageResumeScript(void);
+void        UI_MessageResumeScript(void);
 /* func_80151844 */
-void                              UI_MessageUpdateBoxEnd(void);
+void        UI_MessageUpdateBoxEnd(void);
 /* func_80151894 */
-void                              UI_MessageTickBoxEnd(void);
+void        UI_MessageTickBoxEnd(void);
 /* func_80151964 */
-void                              UI_MessageChoiceIdle(void);
+void        UI_MessageChoiceIdle(void);
 /* func_80151A98 */
-void                              UI_MessageChoiceRampUpdate(void);
+void        UI_MessageChoiceRampUpdate(void);
 /* func_80151B08 */
-extern void                       UI_MessageChoiceRampBegin(void);
+extern void UI_MessageChoiceRampBegin(void);
 /* func_80151B50 */
-extern void                       UI_MessageChoiceRampStep(void);
+extern void UI_MessageChoiceRampStep(void);
 /* func_80151C00 */
-void                              UI_MessageChoiceBob(void);
+void        UI_MessageChoiceBob(void);
 /* func_80151D3C */
-void                              UI_MessageChoiceShiftUpdate(void);
+void        UI_MessageChoiceShiftUpdate(void);
 /* func_80151D8C */
-void                              UI_MessageChoiceShiftBegin(void);
+void        UI_MessageChoiceShiftBegin(void);
 /* func_80151DCC */
-void                              UI_MessageChoiceShiftStep(void);
+void        UI_MessageChoiceShiftStep(void);
 /* func_80152370 */
-void                              UI_MessageAnswerSet0(void);
+void        UI_MessageAnswerSet0(void);
 /* func_801523D0 */
-void                              UI_MessageAnswerSet1(void);
+void        UI_MessageAnswerSet1(void);
 /* func_80152420 */
-void                              UI_MessageAnswerSet2(void);
+void        UI_MessageAnswerSet2(void);
 /* func_80152470 */
-void                              UI_MessageAnswerSet3(void);
+void        UI_MessageAnswerSet3(void);
 /* func_801524C0 */
-void                              UI_MessageAnswerSet4(void);
-void                              UI_MessageAnswerSet5(void);
-void                              UI_MessageAnswerSet6(void);
-void                              UI_MessageAnswerSet7(void);
-void                              UI_MessageAnswerSet8(void);
-void                              UI_MessageAnswerSet9(void);
-void                              UI_MessageAnswerSet10(void);
-void                              UI_MessageAnswerSet11(void);
-void                              UI_MessageAnswerSet12(void);
-void                              UI_MessageAnswerSet13(void);
-void                              UI_MessageAnswerSet14(void);
-void                              UI_MessageAnswerSet15(void);
+void        UI_MessageAnswerSet4(void);
+void        UI_MessageAnswerSet5(void);
+void        UI_MessageAnswerSet6(void);
+void        UI_MessageAnswerSet7(void);
+void        UI_MessageAnswerSet8(void);
+void        UI_MessageAnswerSet9(void);
+void        UI_MessageAnswerSet10(void);
+void        UI_MessageAnswerSet11(void);
+void        UI_MessageAnswerSet12(void);
+void        UI_MessageAnswerSet13(void);
+void        UI_MessageAnswerSet14(void);
+void        UI_MessageAnswerSet15(void);
 /* The cell record the tile-ring draw is working on. */
-extern s8*                        D_1F800010;
-void                              func_8015642C(u8* obj, s32 x, s32 y);
-void                              func_8015684C(u32* record, s32 cell_x, s32 cell_y);
-void                              func_801569B8(u8* record, s32 cell_x, s32 cell_y);
+extern s8*  D_1F800010;
+void        func_8015642C(u8* obj, s32 x, s32 y);
+void        func_8015684C(u32* record, s32 cell_x, s32 cell_y);
+void        func_801569B8(u8* record, s32 cell_x, s32 cell_y);
 /* func_8015763C */
-void                              Area_CellDrawNone(void);
-void                              func_80157644(u32* record, s32 unused_x, s32 unused_y);
-void                              func_801576A0(u32* record, s32 unused_x, s32 unused_y);
-void                              func_801576FC(u8* record);
-void                              func_801583BC(void* obj);
-void                              func_80158830(void* obj);
-void                              func_80158940(void* obj);
+void        Area_CellDrawNone(void);
+void        func_80157644(u32* record, s32 unused_x, s32 unused_y);
+void        func_801576A0(u32* record, s32 unused_x, s32 unused_y);
+void        func_801576FC(u8* record);
+void        func_801583BC(void* obj);
+void        func_80158830(void* obj);
+void        func_80158940(void* obj);
 /* func_8015A9A4 */
-extern void                       Actor_ProjectVisible(void);
-s8                                func_8015AD00(PanelSortItem* sort_list);
-void                              func_8015B2AC(s16* out, s32* in);
+extern void Actor_ProjectVisible(void);
+s8          func_8015AD00(PanelSortItem* sort_list);
+void        func_8015B2AC(s16* out, s32* in);
 /* func_8015B83C */
-u8                                Game_IsGeneFound(u8** cursor);
+u8          Game_IsGeneFound(u8** cursor);
 /* func_80163698 */
-void                              EMI_DoNothing(void);
+void        EMI_DoNothing(void);
 /* func_801642F4 */
-u8*                               LZ77_CopyBytes(u8* dest, const u8* src, u32 count);
-extern void                       func_80167428(void);
+u8*         LZ77_CopyBytes(u8* dest, const u8* src, u32 count);
+extern void func_80167428(void);
 /* func_8016BA04 */
-void                              SND_QuitSPU(void);
+void        SND_QuitSPU(void);
 /* D_8017F8FC */
-extern const BundleOpcodeCallback g_BundleRecordOpcodes
-    []; /* interior of g_BundleOpcodes (index 3); a separate symbol keeps Area_BundleRunRecords matching */
+FAKE_ALIAS_DECL(
+    const BundleOpcodeCallback g_BundleRecordOpcodes
+        []); /* interior of g_BundleOpcodes (index 3); a separate symbol keeps Area_BundleRunRecords matching */
 extern u8  D_8017F90D;
 /* func_801A17A0 */
 s32        Actor_StartMessage(ScriptState* entry_record);
