@@ -5,17 +5,17 @@ as `+`. The CMake targets run as `cmake --build <build-dir> --target <name>`.
 
 ## Tasks
 
-- Set up: `tools/setup.sh --dev` (`--matching`, `--no-payloads`, `--no-sdk`) ([toolchain: setup](../docs/toolchain.md#setup))
-- Check the disc, extracted files, images: `tools/build/disc.py verify` ([toolchain: disc](../docs/toolchain.md#disc-manifest))
-- Build and check every image: `cmake --build build/cmake --target check` ([toolchain: commands](../docs/toolchain.md#commands))
+- Set up: `tools/setup.sh --dev` (`--matching`, `--no-payloads`, `--no-sdk`)
+- Check the disc, extracted files, images: `tools/build/disc.py verify`
+- Build and check every image: `cmake --build build/cmake --target check`
 - Check one image: `cmake --build build/cmake --target check-<image>`
 - List every image's C sources with no disc: `tools/build/emit_units.py [--output FILE]`
 - Describe every image with no disc: `tools/build/emit_images.py --output-dir DIR`
 - Export or verify the port manifest: `tools/build/port_manifest.py --check`
 - Run every check before a push: `cmake --build build/cmake --target pre-push` ([pre-push](#pre-push))
-- Compare one function with retail: `tools/match.sh <target>@0x<ADDR>` ([match.sh](../docs/toolchain.md#matchsh))
-- Rename a function or global everywhere: `tools/build/symbol.py rename OLD NEW` ([rename steps](../docs/naming.md#rename-steps))
-- Generate or check the message-id header: `tools/build/message_ids.py` (`--check`, `--rewrite`, `--seed`, `--list`) ([messages](../docs/conventions.md#message-ids))
+- Compare one function with retail: `tools/match.sh <target>@0x<ADDR>`
+- Rename a function or global everywhere: `tools/build/symbol.py rename OLD NEW` ([naming](../docs/naming.md))
+- Generate or check the message-id header: `tools/build/message_ids.py` (`--check`, `--rewrite`, `--seed`, `--list`)
 - Count readability debt, gate touched files: `tools/checks/quality.py`, `--queue`, `--diff BASE`, `--markdown [--update]`
 - Check, list or write address breadcrumbs: `tools/checks/crumbs.py`, `--tsv PATH`, `--fix`
 - Check function linkage: `tools/checks/linkage.py [--count]`
@@ -55,8 +55,9 @@ uncommitted changes fails before any check runs. `BASE_REF` defaults to the newe
 | `kept`          | a named helper, define, global, type, member or function is lost or degraded             | none     |
 | `matches`       | a `MATCH` function at base is no longer inside `MATCH` C; prints the count at HEAD        | none     |
 | `quality`       | a touched file gains casts, fake helpers, `func_`/`D_` names or pasted bodies            | none     |
-| `order`         | declarations or symbols in a changed file are out of their recorded order                | none     |
-| `message-ids`   | `include/menu/message_ids.h` is stale or a message id is missing from `messages.def`     | none     |
+| `order`          | declarations or symbols in a changed file are out of their recorded order                | none     |
+| `include-layers` | a public header includes a higher/peer layer or a format header declares state/code      | none     |
+| `message-ids`    | `include/menu/message_ids.h` is stale or a message id is missing from `messages.def`     | none     |
 | `port-manifest` | `exports/port_manifest.json` is stale relative to the committed config and sources        | none     |
 
 ## Layout

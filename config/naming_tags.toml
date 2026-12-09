@@ -1,0 +1,95 @@
+# Allowed function name prefixes per source folder.
+# Checked by tools/checks/names.py.
+
+[folders]
+"src/engine/actor/motion" = ["Actor"]
+"src/engine/actor/ops" = ["Script"]
+"src/engine/actor/script" = ["Script"]
+"src/engine/actor/task" = ["Actor"]
+"src/engine/area" = ["Area", "AreaAction"]
+"src/engine/camera" = ["Camera"]
+"src/engine/cd/drive" = ["CD"]
+"src/engine/cd/lz77" = ["LZ77"]
+"src/engine/emi/loader" = ["EMI"]
+"src/engine/game/00" = []
+"src/engine/gfx" = ["GFX"]
+"src/engine/input/pad" = ["INPUT"]
+"src/engine/party" = ["Char", "Item", "Party"]
+"src/engine/sound" = ["SND"]
+"src/engine/state/battle" = ["Game"]
+"src/engine/state/mode" = ["Game"]
+"src/engine/state/progress" = ["Game"]
+"src/engine/state/scene" = ["Scene"]
+"src/engine/sys/boot" = ["SYS"]
+"src/engine/sys/flags" = ["SYS"]
+"src/engine/sys/math" = ["MATH"]
+"src/engine/ui/list" = ["UI"]
+"src/engine/ui/menu" = ["UI"]
+"src/engine/ui/message" = ["UI"]
+"src/engine/ui/message_answers" = ["UI"]
+"src/engine/ui/panel" = ["UI"]
+"src/engine/ui/sprite" = ["UI"]
+"src/engine/ui/text" = ["UI"]
+"src/engine/ui/window" = ["UI"]
+"src/engine/worldmap" = ["WorldMap"]
+"src/logo" = ["Logo"]
+"src/overlays/area" = [
+  "Area",
+  "Char",
+  "Effect",
+  "Fairy",
+  "FairyCasino",
+  "FairyCopyShop",
+  "FairyFortuneTeller",
+  "FairyMusician",
+  "FairyNickname",
+  "FairySinger",
+  "Fishing",
+  "GFX",
+  "UI",
+  "Well",
+]
+"src/overlays/battle" = ["Actor", "Battle", "Char", "Effect", "Menu", "UI"]
+"src/overlays/bmagic" = ["Actor", "Area", "BMagic", "Effect"]
+"src/overlays/boss" = ["Boss", "Effect"]
+"src/overlays/commu" = [
+  "Fairy",
+  "FairyCasino",
+  "FairyCopyShop",
+  "FairyFortuneTeller",
+  "FairyMusician",
+  "FairyNickname",
+  "FairySinger",
+  "Menu",
+  "Party",
+]
+"src/overlays/menu" = [
+  "Char",
+  "Item",
+  "Master",
+  "Menu",
+  "Party",
+  "SAVE",
+  "Shisu",
+  "Shop",
+  "UI",
+]
+"src/overlays/menu/shared" = ["Char", "Item", "Menu", "SAVE"]
+"src/overlays/plchar" = ["PlChar"]
+"src/overlays/scenario" = ["Actor", "Area", "GFX", "Party", "Scene"]
+"src/overlays/title" = ["Title"]
+
+[[area_ranges]]
+start = 175
+end = 185
+tags = [
+  "Fairy",
+  "FairyCasino",
+  "FairyCopyShop",
+  "FairyFortuneTeller",
+  "FairyMusician",
+  "FairyNickname",
+  "FairySinger",
+  "Menu",
+  "Party",
+]

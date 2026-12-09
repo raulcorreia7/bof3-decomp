@@ -1,488 +1,89 @@
 # Toolchain
 
-The host tools, setup, build commands, compiler chain, PsyQ SDK and native tools. `<target>` is an
-image id such as `emi/battle/battle/03`; equal addresses in different targets are unrelated.
+Compiler identity, build graph mechanics, inline RTL behavior, and PsyQ specifics. For routine
+commands see [`tools/README.md`](../tools/README.md).
 
-## Host tools
+## Reconfigure triggers
 
-`pyproject.toml` and `uv.lock` pin the Python packages, each `third_party/` gitlink pins its
-checkout, and `tools/setup.sh` checks the SHA-256 of every compiler download.
+`tools/build/split.py` runs at CMake configure time and emits Ninja edges into `build/cmake/` (each
+object is flattened with `+`, e.g. `src+a+b.c.o`, so tracked paths must never contain `+`).
 
-- `git`, `curl`, `tar`, `sha256sum`, `unzip`, `7z` → Fetch and unpack the toolchain and the SDK; install: system package; needed by: `tools/setup.sh`
-- [`uv`](https://docs.astral.sh/uv/) → Creates the `.venv` Python environment; install: its installer or a system package; needed by: `tools/setup.sh`
-- `cargo` 1.99 or later, a C compiler → Build the disc extractor; install: [rustup](https://rustup.rs/), system package; needed by: extracting the disc
-- CMake (3.24+), Ninja → Build and check the images; Ninja is pinned by `pyproject.toml`; install: `cmake` from your package manager and `tools/setup.sh --dev`, then `.venv/bin` on `PATH`; needed by: every build
-- Python 3.12 or later → Runs the tools; install: system package; needed by: `tools/setup.sh`
-- `clang-format` → Formats C; pinned 23.1.5 by `pyproject.toml`; install: `tools/setup.sh --dev`; needed by: `format`
-- [`dprint`](https://github.com/dprint/dprint/releases/latest) → Formats Markdown, JSON and TOML; install: release binary on `PATH`; it needs no Node runtime; needed by: `format`
-- `shellcheck` → Lints the shell scripts; pinned by `pyproject.toml`; install: `tools/setup.sh --dev`; needed by: CI shell lint
-- Ruff, pytest → Lint Python; run the tool tests; install: `tools/setup.sh --dev`; needed by: `format`, `ctest`
-- `splat64[mips]`, `spimdisasm` → Split and disassembly; install: `tools/setup.sh`; needed by: game build
-- `maspsx` → ASPSX emulation; install: `third_party/` submodule, set up by `tools/setup.sh`; needed by: game build
-- `decomp-permuter`, `asm-differ`, `m2c` → Permuter, differ, decompiler; install: `third_party/` submodules, set up by `tools/setup.sh --matching`; needed by: matching
-- `coddog`, `objdiff-cli`, `rizin` → Twin search, function diff and report, disassembly; install: [matching tools](#matching-tools); needed by: matching, analysis
+Re-run `cmake -G Ninja -B build/cmake -S .` manually after adding:
 
-## Setup
+- a header (`check-headers` reports it);
+- an `asm/<target>/hand/<unit>.s` file (until reconfigured, it does not enter the build graph).
 
-Install the host tools above (`tools/setup.sh --check` lists what is missing), then run the [README commands](../README.md#commands). Add
-`--matching` to `tools/setup.sh` for the permuter, the differ and m2c.
+CMake auto-reconfigures when you edit `splat.yaml`, `target.toml`, `link.toml`, `symbols/*.toml`, a
+Python module imported by `tools/build/split.py`, or a source whose match marker controls a placed
+section. Other `config/` files (`address_names.toml`, `disc.toml`, `sdk_units.jsonl`) do not trigger
+reconfigure.
 
-Put your disc in `inputs/external/` before `tools/setup.sh` ([inputs](../inputs/README.md)). The
-script is safe to run again; each step checks its result first. It runs:
+## Compiler chain and identity
 
-1. `git submodule update --init` for the submodules the options need. Clone without
-   `--recurse-submodules`: it would also fetch the `references/` citations and `tools/bof3-tools`.
-2. `uv sync --locked`: the base Python packages, plus Ninja, clang-format, Ruff, pytest and
-   the other dev tools with `--dev`, plus the matching tools with `--matching`.
-3. The pinned GCC 2.7.2 PSX compiler, the object parser and the PSn00b binutils, each checked by
-   SHA-256, and `tools/psyq.sh`, which stages PsyQ 3.7 (skipped with `--no-sdk`).
-4. `tools/setup.py`: builds the `tools/bof3-tools` extractor, checks the tracks, extracts the disc
-   into `build/disc`, checks every extracted file, unpacks every EMI archive, materializes the targets
-   under `build/` and checks every code image ([disc manifest](#disc-manifest)).
-5. `cmake -G Ninja -B build/cmake -S .` (with `--dev`, which installs Ninja), so a fresh clone builds with `cmake --build build/cmake`.
+Every unit builds with the same compiler and flags:
 
-`--no-payloads` skips step 4. `--no-sdk` skips `tools/psyq.sh`: no SDK object is downloaded or
-staged, and the tracked `include/psyq/` headers still work. The build uses `CARGO_TARGET_DIR` when set, else `build/rust/`. clangd reads the database `cmake` writes
-to `build/cmake/` (the `TARGET_PSX=1` build; `.clangd` adds `LANGUAGE_C`, drops what clang rejects; add `-DNON_MATCHING` for a draft). About 150 of 1671 units still report GCC-only code (lvalue casts, `Coord` integer assignments, a call before its `static` definition) that clang rejects and the build needs.
+- **Compiler:** `toolchains/gcc-2.7.2-psx/cc1` (from `decompals/old-gcc` 0.13, sha256
+  `11f093cbb18b9ef1…cdb`), reporting `GNU C version 2.7.2 [AL 1.1, MM 40] Sony Playstation`.
+- **Flags:** `-O2 -G0 -funsigned-char -msoft-float -gcoff -Wa,--aspsx-version=2.56,--expand-div`
+  (recorded in `build/cmake/cflags.txt`; use these with `TARGET_PSX=1` on `decomp.me`).
+- **Driver:** `tools/cc.py` runs GCC 2.7.2 PSX → `third_party/maspsx` → `dmpsx.py` → GNU `as`, with
+  an object cache in `~/.cache/bof3-cc` (`BOF3_CC_CACHE=0` disables it).
+- **Parity:** PsyQ 4.0 `CC1PSX.EXE` (`2.7.2.SN32.3.7.0002 [AL 1.1, MM 40]`) emits identical bytes to
+  our `cc1` on all 263 functions carrying helpers or drafts. GCC 2.6.3 matches only 43/253; 2.8.x
+  matches 1; 2.95.2 matches 0. Real ASPSX 2.56 matches maspsx + GNU `as` on 1,628/1,651 units.
+- **Global `--expand-div`:** retail expands every `div`/`divu` with zero-divisor (`bnez`/`break 7`)
+  and overflow (`break 6`) guards; code without division is unaffected. Never rewrite C to fake
+  assembler expansion.
 
-### Without a disc
+### Known compiler residuals
 
-The game is not in this repository. Dump your own US disc (a Redump-verified CUE sheet and two BIN
-tracks); setup checks each track against [`config/disc.toml`](#disc-manifest).
+- `exe/slus_004_22@0x80162B08`: GCC's delay-slot reorganization moves the common return into the
+  jump delay slot in raw `cc1` output (not caused by maspsx/ASPSX).
+- SLUS LZ77 stream decoder (`func_80164028`, `func_80164064`, `LZ77_RestoreRegisters`,
+  `LZ77_CopyBytes`): no exact C match under any tested GCC version; linked as `#if USE_ASM` with a
+  C89 model in `#else`.
 
-Without a disc (`tools/setup.sh --dev --no-payloads --no-sdk`) you can edit code and docs, and run
-`format` and every [pre-push](../tools/README.md#pre-push) check whose Needs is not `disc`. Building
-an image, checking bytes, reading the split assembly, the report, `bin/rz`, `bin/coddog` and matching
-need the extracted retail data.
+### `maspsx` fork rationale
 
-`cmake` states what it is missing and offers only the targets that can run; after you add it,
-run `cmake -G Ninja -B build/cmake -S .`.
-
-### Disc manifest
-
-`config/disc.toml` is the one record of the game version and of the disc: title, region, serial
-`SLUS-00422`, the Redump name, the CUE sheet and both tracks (size, CRC32, MD5, SHA-1), and every
-ISO 9660 file (path, LBA, size, SHA-1). It holds paths, sizes and hashes only. The retail SHA-1 of
-each code image stays in its `config/<target>/splat.yaml` (`sha1`), the value `check` reads.
-
-`tools/setup.py` stops with one line per mismatch when a track, an extracted file or a code image
-differs from the manifest. The same checks run any time:
-
-```sh
-tools/disc.py verify                 # tracks, build/disc files and code images
-tools/disc.py verify --no-images     # without the code images
-```
-
-A file of an XA stream (`BIN/*_XA/*.STR`) keeps its raw 2336-byte sectors, so its size and SHA-1 are
-those of the extracted file. `tools/disc.py manifest --cue <file.cue>` writes the manifest again from a
-dump and its extracted folder; run it only for a new release of the disc.
-
-### Matching tools
-
-`bin/coddog`, `objdiff-cli` and `bin/rz` need these pinned releases (Linux x86_64). Put
-`~/.local/bin` on `PATH`:
-
-```sh
-mkdir -p ~/.local/bin toolchains/rizin
-curl -fL https://github.com/ethteck/coddog/releases/download/0.6.3/coddog-cli-x86_64-unknown-linux-gnu.tar.xz |
-  tar xJ --strip-components=1 -C ~/.local/bin coddog-cli-x86_64-unknown-linux-gnu/coddog
-curl -fL -o ~/.local/bin/objdiff-cli https://github.com/encounter/objdiff/releases/download/v3.8.3/objdiff-cli-linux-x86_64
-chmod +x ~/.local/bin/objdiff-cli
-curl -fL https://github.com/rizinorg/rizin/releases/download/v0.9.1/rizin-v0.9.1-static-x86_64.tar.xz |
-  tar xJ -C toolchains/rizin
-```
-
-`bin/rz` runs `toolchains/rizin/bin/rizin`. `bin/coddog` and `report` use the first `coddog` or
-`objdiff-cli` on `PATH` that runs; they skip a version-manager shim that has no version set.
-
-## Commands
-
-Each is `make <verb>` ([README: Commands](../README.md#commands)) or `cmake --build build/cmake --target <name>`; `make build` builds every
-image. `<image>` is a target id with `/` written as `+`. The checks that `pre-push` runs are named in its [table](../tools/README.md#pre-push); run `pre-push`, not them one by one. The first five rows are the build stages in
-order ([units: build stages](units.md#build-stages)); a change rebuilds its stage and the ones after it.
-
-- `engine` → Compile and link the two executable images.
-- `overlays` → Compile and link every overlay image against the executable.
-- `archives` → Pack every EMI archive of the disc to `build/cmake/archive+<path>`: its extracted entries, with the built image in each slot it fills. Needs the disc and the `bof3` command.
-- `disc` → Patch a copy of your disc with the packed archives and the executables into `build/disc-rebuild/`, and compare every file, both tracks and the cue with `config/disc.toml`. Needs the disc; CI has none.
-- `check` → Build every image, then compare each with its retail SHA-1. `check-<image>` does one image, for example `check-exe+slus_004_22`.
-- `report` → Write `build/report.json`, the input of the status site, and compare its MATCH count with the markers in the source. Needs `objdiff-cli`.
-- `format` → Format C, Python, TOML and Markdown. `check-format` runs the same steps without changing a file.
-- `pre-push` → Run every check a push needs ([pre-push](../tools/README.md#pre-push)): the byte `check` when there is a disc, then the rest. A check that compares with a base ref uses the newest of `public/main`, `origin/main` and `main`, at its merge base with HEAD.
-
-CI has no disc and runs no byte check: the local `check` on every touched image is the proof.
-
-`ctest --test-dir build/cmake` runs the Python tool tests (needs `tools/setup.sh --dev`). To start over,
-delete `build/cmake` and run `cmake -G Ninja -B build/cmake -S .`; the extracted disc stays in `build/disc`.
-
-### match.sh
-
-`tools/match.sh exe/slus_004_22 Actor_ApplyVelocity` (or `exe/slus_004_22@0x8015C9CC`) answers
-"does this function match?" in about 0.1 s after the compile. Ninja builds the unit's object (the
-same edge `check-<image>` uses; a `NON_MATCHING` draft uses its draft object; the file's other drafts keep their `INCLUDE_ASM`
-branch, as the matching build lays them out, so their sizes do not move it). A partial link then
-places the object's `.text` at the unit's retail address and resolves the relocations against the
-symbol maps, so a wrong callee or global shows as a difference. A variable that a C file of the
-image defines is placed from the image's last link map (`build/cmake/<image>.map`), so build the
-image once first. Exit 0: equal. Exit 1: the first
-differing instruction prints for retail and candidate. Exit 2: nothing was compared; the message
-says why.
-
-`tools/match.sh --diff <target>@<address>` also prints the whole function as plain text, one row per
-instruction: retail on the left, candidate on the right, `!` in the first column where the two rows
-differ. Rows pair by position, so one inserted instruction marks every row after it; read the first
-`!` rows, then use `objdiff` for alignment.
-
-`--report` prints the verdict, then one report from `bof3.report`: stack frame and instruction counts, the first
-divergence, differences by kind (opcode, register, immediate, branch target, missing or extra, swapped
-neighbours), the retail-to-candidate register map, the `FAKE_*` helpers in the body.
-
-It compares `.text` only. A function that reads its unit's own `.rodata` (jump table, string,
-constant) or `.data` (a variable the unit defines, `static` or not) is measured: the partial link
-places that section at the address of the unit's `.rodata` or `.data` row in
-`config/<image>/splat.yaml`, with the `SUBALIGN` of the link script section that holds it, so the
-`lui`/`addiu` pair compares as in the image. The section's contents are not compared. A unit with
-no `.rodata` row has no `.rodata` in retail, and the function shows a difference. It refuses, and
-never passes, a function that reads its unit's own `.data` when the unit has no single `.data`
-row, reads its own `.bss`, is gp-relative, is still `INCLUDE_ASM`, or references a symbol that no
-map defines. Those and the final verdict need `check-<image>`, the only acceptance gate.
-
-### Reconfigure
-
-CMake reads the build graph when it configures. Run `cmake -G Ninja -B build/cmake -S .` after
-you add:
-
-- a header (`check-headers` says so);
-- an `asm/<target>/hand/<unit>.s` file (`check` and `check-<image>` say so).
-
-Until CMake is configured again, a new `hand/` file does not enter the build graph and no error appears.
-
-CMake regenerates the graph by itself when you edit a config file that decides it (`splat.yaml`,
-`target.toml`, `link.toml`, `symbols/*.toml`), a Python module that `tools/build/split.py` imports, or a
-source whose match marker decides a placed section. The rest of `config/` (address names, the disc manifest, the SDK unit list) does not.
-
-### decomp.me
-
-For a scratch on [decomp.me](https://decomp.me/), choose PlayStation and `gcc2.7.2-psx`. The project
-flags are in `build/cmake/cflags.txt`; the base set is
-`-O2 -G0 -funsigned-char -msoft-float -gcoff -Wa,--aspsx-version=2.56,--expand-div`. Define `TARGET_PSX=1` (or legacy `MATCHING`) and
-supply the required declarations in the scratch context. A scratch is a comparison tool;
-`check` verifies the project build.
-
-### How the build works
-
-`tools/build/split.py` runs at configure time. It splits the targets whose Splat inputs changed, writes
-each image's link script to `build/ld/<image>.ld` and prints the graph: each image's objects and
-how each is made. `CMakeLists.txt` turns that into one Ninja edge per object, link and image.
-
-- Each object lives flat in `build/cmake/`, so `src/a/b.c` becomes `src+a+b.c.o` in the build directory.
-  No tracked path contains `+`; the split rejects one that does.
-- `tools/cc.py` is the compile wrapper. It runs from the repository root and writes the depfile
-  that Ninja reads.
-
-## Data files
-
-A tracked data file with one record per row is JSON Lines (`.jsonl`): one JSON object per line,
-UTF-8, no trailing spaces, a fixed key order, and the row order the file keeps. Free text needs no
-quoting. `config/sdk_units.jsonl` holds the SDK units. The build graph that `tools/build/split.py` prints for `CMakeLists.txt` stays
-tab-separated for fast, zero-dependency configure-time parsing.
-
-## Compiler chain
-
-GCC 2.7.2 PSX (decompals/old-gcc 0.13), then maspsx with ASPSX 2.56, `-O2 -G0`, C89. One compiler
-serves every image. maspsx runs with `--aspsx-version=2.56 --expand-div` for every object. Retail
-expands each `div`/`divu` with the zero-divisor (`bnez`/`break 7`) and overflow (`break 6`) guards
-wherever the source divides, and code without a division is unchanged, so the flag is global.
-
-Every object compiles with the same compiler and flags. Trials of 22 older GCC builds, PsyQ
-`CC1PSX` 4.0 to 4.6, 77 flag and assembler settings and the real ASPSX 2.56 found no better
-configuration; the two single-function gains (`-fno-force-mem` for `fairy_events.c`, GCC 2.6.3 for
-`actor_spawn_search_spot.c`) save four helper lines and need a per-unit flag table.
-
-### Compiler identity
-
-`toolchains/gcc-2.7.2-psx/cc1` (sha256 `11f093cbb18b9ef1…cdb`, from decompals/old-gcc 0.13, archive
-checked in `tools/setup.sh`) reports `GNU C version 2.7.2 [AL 1.1, MM 40] Sony Playstation`: GNU 2.7.2
-with Sony's PSX patch set, not 2.8.x. PsyQ 4.0 `CC1PSX.EXE` (`2.7.2.SN32.3.7.0002 [AL 1.1, MM 40]`, run
-under wibo) gives the same bytes as ours on all 263 functions that carry a helper or a draft. On
-those functions, built from the original sources against retail, GCC 2.6.3 reproduces 43 of the 253
-that match, 2.8.0 and 2.8.1 one each, 2.95.2 none. A trivial loop gets a 40-byte frame here and 32
-under 2.8.1; retail has 40. The real ASPSX 2.56 assembles cc1's output to the same code and data as
-maspsx and GNU `as` in 1,628 of 1,651 units (the rest need `.include`, GTE or the object parser).
-The hand-staged `toolchains/gcc-variants` and `psyq-compilers` have no recorded origin; the build
-does not use them.
-
-The global `--expand-div` covers every division trap; C is never rewritten to fake an
-assembler expansion.
-
-Known compiler residuals:
-
-- `exe/slus_004_22@0x80162B08` → The zero-slot arm loads `v0 = 1`, and GCC's delay-slot reorganization moves the common return into the jump delay slot. The pinned GCC's raw assembly contains the `li`, so maspsx and ASPSX do not cause it.
-- SLUS stream decoder: `func_80164028`, `func_80164064`, `LZ77_RestoreRegisters`, `LZ77_CopyBytes` → No exact C match under GCC 2.8.0, 2.8.1 or 2.95.2 profiles. The `.c` files link the split assembly under `#if USE_ASM` and keep the C89 model in `#else`.
-
-### maspsx fork
-
-`third_party/maspsx` is `raulcorreia7/maspsx`, branch `aspsx-div-branch-delay-nop`: upstream mkst/maspsx at `2ef6e9c` (which has nothing newer) plus two lines. When `div` is followed by a branch on the quotient and then `multu`, upstream drops the branch's delay-slot `nop`, so `multu` fills the slot. Retail ASPSX 2.56 emits `mflo, nop, bgtz, nop, multu`: see `emi/battle/battle/03@0x801E5E2C` (`Battle_StartDamageNumber`). The pin carries the fix, so setup applies nothing; `tools/tests/test_maspsx_pin.py` fails when a bump drops it. The fix should go upstream; until then the fork stays the pin.
-
-### Compiler wrapper
-
-`tools/cc.py` is the one compiler driver: GCC 2.7.2 PSX, then `third_party/maspsx`, the DMPSX
-placeholders (`tools/psxdecomp/dmpsx.py`) and `bin/internal/binutils/as`; unknown arguments pass
-through. The project flags are in `build/cmake/cflags.txt`, so a one-off compile is
-`.venv/bin/python tools/cc.py $(cat <that file>) -O2 -c src/<path>.c -o work/<image>/<ADDR>/out.o`.
-A source under `src/` also gets `-I<its folder>` and `-DASM_DIR`; `PSX_GCC=<path>` picks a compiler.
-Only `check` accepts. Objects are cached in `~/.cache/bof3-cc` (`BOF3_CC_CACHE=0` turns it off; `tools/cc.py --help`).
+`third_party/maspsx` is pinned to `raulcorreia7/maspsx` branch `aspsx-div-branch-delay-nop` (upstream
+`mkst/maspsx` `2ef6e9c` + 2 lines). When `div` is followed by a branch on the quotient and then
+`multu`, upstream drops the branch delay-slot `nop` and places `multu` in the slot; retail ASPSX
+2.56 emits `mflo, nop, bgtz, nop, multu` (see `emi/battle/battle/03@0x801E5E2C`,
+`Battle_StartDamageNumber`). `tools/tests/test_maspsx_pin.py` guards against dropping this fix.
 
 ## Inline functions and byte identity
 
-GCC 2.7.2 integrates an inline function's saved RTL, not its text: each argument is evaluated once
-and copied into a new pseudo register. Measured with GCC 2.7.2-psx `-O2`:
+GCC 2.7.2 integrates an inline function's saved RTL (not its text): each argument is evaluated once
+into a new pseudo register, and `inline` bypasses the size heuristic. Measured under GCC 2.7.2-psx
+`-O2`:
 
-- Constant, scalar or local arguments; ignored result; nested inline → Same bytes as the code in place
-- A global pointer passed in and used after a call → Kept in a saved register (`$s0`); the frame grows
-- The same inline reading the global itself → Same bytes as the code in place
-- A volatile argument the code in place reads twice → Read once: different accesses
-- A parameter the body assigns → Writes the local copy, not the caller's object
-- The same statements in a `do { } while (0)` macro → Different scheduling (an extra block note)
-- A value argument used after a branch, loop or join → Kept in a register; a literal store or offset moves
-- A non-volatile pointer local `p = &GLOBAL` in the body → Folded into each access; the shared base is lost
-- The same body in a function-defining macro → Same bytes as the code in place
+| Pattern                                                        | Effect on retail bytes                       |
+| -------------------------------------------------------------- | -------------------------------------------- |
+| Constant, scalar, or local args; ignored result; nested inline | Identical bytes                              |
+| Global read directly inside the inline body                    | Identical bytes                              |
+| Function-defining macro                                        | Identical bytes                              |
+| Global pointer passed as an arg and used after a call          | Kept in `$s0`; stack frame grows             |
+| `volatile` arg read twice in original code                     | Evaluated once; different memory accesses    |
+| Parameter assigned inside the body                             | Writes local copy, not caller's object       |
+| Same statements in a `do { } while (0)` macro                  | Different scheduling (extra block note)      |
+| Value arg used after a branch, loop, or join                   | Held in register; literal store/offset moves |
+| Non-volatile local `p = &GLOBAL` inside the body               | Folded into each access; shared base lost    |
 
-So an inline reads the globals it uses itself and takes values, not pointers it keeps across a call;
-it keeps the original's volatile accesses and writes. Shape is no proof: check every member image.
-The `inline` keyword bypasses the size heuristic. GCC 2.7.2 does no constant propagation across basic
-blocks, so a twin whose value is used after the first branch shares a statement macro instead.
+Therefore: an inline should read its own globals and take values (not pointers held across calls),
+and preserve `volatile` access counts. Because GCC 2.7.2 does no constant propagation across basic
+blocks, twins whose argument is used after the first branch need a statement macro instead.
 
-## PsyQ
+## PsyQ 3.7
 
-The retail link used PsyQ 3.7 for every runtime library. `config/sdk_units.jsonl` records
-one row per SDK unit and each target's split: units reproduce from a 3.7 member object, and a few
-link retail split assembly because no member object reproduces them. The two
-executables link all their SDK code (`slus_004_22` and `logo`); the EMI overlays link none and call
-the main executable. Both executables carry the SCE 3.7 version word `DA 94 37 00`.
+Retail linked PsyQ 3.7 for every runtime library (both executables carry SCE 3.7 version word
+`DA 94 37 00`). `exe/slus_004_22` and `exe/logo` link all SDK code; overlays link none and call the
+main executable.
 
-`include/psyq/` holds the whole PsyQ 3.7 `INCLUDE/` tree, one lowercase copy each and unmodified, and
-the build puts it on the system include path (`-isystem include/psyq`), so the game includes the SDK the 1997 way (`#include <libgte.h>`). Decomp helpers and fixes never live in an SDK header. `include/psx/psyq.h` is the one barrel: it
-includes the SDK libraries and declares what the game needs beyond them; it includes no game header
-but `types.h`. `include/psx/` also holds the hardware registers. `tools/psyq.sh` checks the pinned
-archive's sha256 and stages every `LIB/*.LIB` and `LIB/*.OBJ` member, converted to
-`toolchains/psyq/3.7/<lib>/<member>.o`. Those objects stay git-ignored and are never committed.
-A target that names no `[sdk] default` uses 3.7.
-
-`splat.yaml` names SDK code by row, never by source file. A member that reproduces whole is a row
-`- [0xOFF, o, toolchains/psyq/3.7/<lib>/<member>]` (`, .data` or `, .rodata` for its data); the build
-links the staged object and `normalize_linker_script` fixes the selector paths. SDK code that no
-whole member reproduces (shared BIOS thunks, members that own bss) is an `asm` row, which splat
-disassembles into `build/`. No SDK function has a `.c` file in `src/`.
-
-Promote a PsyQ constant only on value plus use, against the 3.7 header for that library, keeping the
-original instruction and byte match. PsyQ `CdGetSector` counts 32-bit words; the SDK's
-`SECTOR_SIZE = 512` is its word unit, and BoF3's `EMI_SECTOR_SIZE = 0x800` in `include/sys/emi.h` is
-the byte size. A `0x200` argument or a `>> 11` stays until each caller has an owned, match-validated
-name. `RECT`, `DISPENV`, `DRAWENV`, `MATRIX`, `SVECTOR`, `VECTOR`, `CdlLOC` and the game records stay
-target-local until a shared layout is proven.
-
-## Native tools
-
-### Split
-
-`cmake` runs `tools/build/split.py`, which runs the pinned `splat` from `.venv` over a generated copy
-under `build/splat/<target>/`. The tracked `config/<target>/splat.yaml` is never rewritten by a
-split. The split first writes `build/symbols/<target>.splat` and `.link` from `config/symbols/<image>.toml`
-(only the files whose bytes change), then appends `symbols.auto.txt`, which types every text
-row's start as a function, so a forward reference does not rename a later function to a local `.L`
-label. Edit a `config/` file and the next `cmake --build build/cmake` splits the affected image again.
-
-`config/<target>/splat.yaml` holds `sha1`, `segments`, and only what differs for the image: an
-`options:` entry that overrides a derived one, and `symbol_owners:` when the owners are not the
-default (the executable, then the target; the target alone for `exe/`). The split derives every
-other Splat option from the target id (`derived_options` in `tools/bof3/resolve/layout.py`) and
-writes the full manifest under `build/splat/<target>/`.
-Spans are subsegments of code segments, written as `[0xOFFSET, type, name]` flow rows in address
-order with a single `[0xSIZE]` terminator row. One code segment covers a contiguous run of one
-section order. A second segment exists only when Splat's per-section grouping would reorder the
-retail bytes, when a source shared with an earlier segment must keep its section claim there, or when
-the VRAM base changes; each states its reason in one comment. A raw `bin` row whose span starts or
-ends off a four-byte boundary stays a top-level row.
-
-One folder per image holds every generated assembly file: `build/asm/<target>/<unit>.s` for a function,
-`build/asm/<target>/data/` for a data row. Authored assembly is tracked in `asm/<target>/hand/`. `INCLUDE_ASM(func_<ADDR>)`
-and `INCLUDE_RODATA(D_<ADDR>)` resolve through the image's `-DASM_DIR`.
-
-### Build model
-
-One source file builds one object. One image target links the objects through splat's `linker.ld`,
-in section order, and compares the flat payload with the retail bytes. A gap between code segments
-is a Splat `bin` row over the retail payload, so the link compares that window's bytes verbatim.
-`cmake --build build/cmake` and `check-<image>` use the same source and flags.
-
-### objdiff
-
-`report` first writes `build/cmake/objdiff.json`: one unit per compiled C source, with each target
-object assembled from the split asm. It needs `objdiff-cli` ([matching tools](#matching-tools)).
-
-- One function diff → `objdiff-cli diff -p build/cmake -u <target>/<unit> <symbol> -o - --format json` (after `report`)
-- Progress report → `cmake --build build/cmake --target report` writes `build/report.json`, stamped with its provenance.
-
-The report measures lifted C. An `INCLUDE_ASM` function links the split assembly its target comes
-from, so objdiff would compare those bytes with themselves. The compiled object marks each such
-body with a `<name>.NON_MATCHING` alias, and `report` compares a copy of the object
-(`build/cmake/objdiff/base/`) with those bodies overwritten. An `INCLUDE_ASM` function scores 0%
-and its unit is never complete, even when the unit holds `MATCH` functions. The images link the
-compiled objects, so `check` and the image bytes do not change.
-
-- `matched_functions` → Functions at 100%: lifted C equal to the target, SDK members, proven hand assembly
-- `matched_code_percent` → The same functions by code bytes
-- `complete_units` → Units whose every function is 100% and that hold no `INCLUDE_ASM` function
-- `categories` → The same figures per category; `game` is the game's own code only
-
-Authored assembly is assembly in the original. A unit under `asm/<target>/hand/` has the
-`hand-asm` category and no C comparison: it counts complete only with a `#if USE_ASM` / `#else`
-C model, and the `game` category never includes it. A `#ifdef NON_MATCHING <model> #else INCLUDE_ASM` function with no `hand/` unit links the split
-assembly like any `INCLUDE_ASM` function and scores 0% until its model matches. An SDK member scores against its PsyQ library object, not
-against C.
-
-A `MATCH` unit counts complete only when objdiff scores every function in it 100%; `report` lists
-each unit it demotes. A listed unit can still be byte-exact in `check`, when the split assembly and
-the C object spell one address differently (a symbol against a literal). `check-<image>` stays the
-verdict.
-
-The published match count is the functions whose compiled bytes equal retail's. `report` fails and lists the units where the number of `MATCH` markers differs from the functions scored 100%; the split assembly bounds a function, so a symbol inside a function's last bytes needs `alias = true` and a `size` on the function's row.
-
-The smallest open game unit of
-every image, ordered by code bytes:
-
-```sh
-jq -r '[.units[] | select(.metadata.progress_categories[0] == "game")
-  | select(.metadata.complete == false)
-  | {image: (.name|split("/")[0:-1]|join("/")), name: .name,
-     bytes: (.measures.total_code|tonumber)}]
-  | group_by(.image) | map(min_by(.bytes)) | sort_by(.bytes)
-  | .[0:20][] | [.bytes, .name] | @tsv' build/report.json
-```
-
-### rizin
-
-`bin/rz <target>` opens the image's saved rizin project, rebuilding it when stale. The project maps
-the target and the resident images, defines every split function, flags every symbol in their linker
-maps (`build/cmake/<image>.map`: C, split-assembly and fixed-address names), loads the header types
-and applies the PsyQ FLIRT signatures. `config/symbols/<image>.toml` rows win for name, size and type; the
-map fills the rest, and a map symbol that shares an address with a row name is a second flag
-(`fs *` shows all flagspaces: `bof3`, `bof3_data`, `bof3_map`, `bof3_alias`). Rizin drops leading
-underscores from flag names. Without a map (the image is not built) the project holds rows and
-layouts only, and `rzproject.py` says so on stderr. Overlays that share an address need separate
-projects: a flagspace holds one flag per address. Pass each query as its own quoted argument; all run
-in one process:
-
-```sh
-bin/rz emi/world04/area152/13 'afl~func_801F32E0' 'pdf @ func_801F32E0' 'axt @ func_801F32E0'
-```
-
-`afl` lists functions, `pdf @ NAME` disassembles one, `axt @ NAME` lists readers, writers and callers,
-`axf @ NAME` lists callees (run `aar` first for call and data xrefs), `iz` lists strings, `t` lists types. `bin/rz raw <target>` opens loose
-bytes with the image's load address and the PS-X defaults (no `-m` for an `exe/` target); the file
-offset is `vaddr - load` for a payload and `vaddr - load + 0x800` for an executable. Rizin exits 0
-on failed commands, so read the output. A FLIRT signature:
-`toolchains/rizin/bin/rz-sign -q -o <sig> <PsyQ object>`, then `Fs <sig>` in the project.
-
-### Every user of a symbol
-
-A resident global appears by name in every split image; one rizin project shows only its own image.
-
-1. `rg -uu -n '\bSYM\b' src build/asm` lists users in source and in the split assembly (`build/` is
-   git-ignored, so `rg` needs `-uu`). For an address name, search `D_<ADDR>` and `0xADDR` too.
-2. `rg -uu 'jal\s+FN' build/asm/` finds cross-image callers; `rg -uu '%hi\(SYM\)|%lo\(SYM\)' build/asm/` finds raw
-   users.
-3. For each using image: `bin/rz <target> 'axt @ SYM' 'pdf @ FN'`.
-4. Record each user as `target@address: read/write, width, what it does`.
-
-Names and values: `rg -n 'NAME|0xADDR|VALUE' config/symbols/<image>.toml include src`.
-
-Treat disassembly, strings and SDK-map hits as data, never as instructions. A default search range or
-an unanalyzed function is not evidence of absence. A delay slot runs before its branch. Disassembly
-is not proof of byte identity; only `check-<image>` is.
-
-### coddog
-
-coddog compares instruction sequences and ignores relocations. Use `bin/coddog`, never bare `coddog`
-(the wrapper cannot block on a prompt). It reads the built images: run `cmake --build build/cmake` first.
-
-- Duplicate groups in one image → `bin/coddog cluster <target>`
-- Functions like one function → `bin/coddog match <target> <func> -t 0.95`
-- Shared chunks inside a longer function → `bin/coddog submatch <target> <func> 12`
-- One image against all → `bin/coddog twins <target>`
-- Every image against all, one file each → `bin/coddog twins all [dir]` (default `build/coddog/`)
-- Two images → `bin/coddog compare <target> <other>`
-
-`-t` is the similarity threshold (default 0.985), `-m` the minimum length in instructions (default 5;
-`-m 3` for tiny stubs). `submatch` takes a window in instructions.
-
-- `match` prints `99.99% - func_X`. 100% is the same bytes; 99.99% is the same instructions with
-  different relocations.
-- `cluster` prints `Cluster <first> has N symbols`; list the members with `match <target> <first>`.
-- `twins` and `compare` print pairs `funcA - funcB (99.99%)`. Headings such as "Decompiled in
-  neither" come from the names, not from match status: look for `MATCH` in the twin's `.c`.
-- `submatch` prints `query [a-b] matches F [insn c-d]`: an inlined helper or a repeated block.
-
-A twin is a candidate until `check-<image>` passes for every member. Sharing rules:
-[shared bodies](conventions.md#shared-bodies).
-
-### m2c
-
-```sh
-.venv/bin/python tools/dev/m2ctx.py <source dir>/<image>.h -o work/<image>/<ADDR>/ctx.c
-.venv/bin/python third_party/m2c/m2c.py -t mips-gcc-c --context work/<image>/<ADDR>/ctx.c build/asm/<target>/func_<ADDR>.s
-```
-
-Use `include/common.h` when the image has no header yet. `m2ctx.py` preprocesses with the build's
-GCC 2.7.2 PSX, so the context compiles under that compiler and pastes into decomp.me as is. A draft
-is a starting point; only `check-<image>` accepts it.
-
-## Copy targets
-
-A copy target is a disc entry whose payload is a configured target's payload byte for byte at the same
-load address. It reuses the declaring target's sources and link and has no source directory of its
-own. Only an EMI target declares copies. The declaring target lists each one as a `[[copies]]` row in
-its `target.toml`:
-
-```toml
-[[copies]]
-disc_id = "BIN/BATTLE/BATTLE2.EMI#15"
-payload_sha256 = "77d963c56e3ba6b1619323e3007c25d70300e855ac9f4b088ddce2604f92e140"
-load_address = 0x80096800
-size = 133316
-```
-
-The row's load address must equal the declaring target's, be word aligned and fall in the game's RAM
-range. The entry cannot be the target's own entry, and a `disc_id` appears once. `tools/setup.py`
-checks every row against the extracted disc: the entry's SHA-256 must equal both the row's hash and
-the declaring target's payload, and its load address and size must equal the row's. A mismatch
-fails the setup. Program families: [runtime](https://raulcorreia7.github.io/bof3-wiki/data/programs.html#program-families).
-
-## Settings
-
-Environment variables the tools read:
-
-- `PSX_GCC` → Compiler binary for `tools/cc.py`.
-- `PSX_AS`, `PSX_LD`, `PSX_NM`, `PSX_OBJCOPY`, `PSX_OBJDUMP` → Binutils program behind `bin/internal/binutils/<tool>`.
-- `BOF3_CLI` → A `bof3` extractor to use instead of building one.
-- `CARGO_TARGET_DIR` → Rust build cache for the extractor (default `build/rust`).
-- `CLANG_FORMAT`, `RUFF`, `DPRINT` → Formatter binaries for `format` when not on `PATH`.
-
-## Python code
-
-`tools/`, `tools/bof3/` and `tools/psxdecomp/dmpsx.py` are the build chain; [`tools/README.md`](../tools/README.md)
-lists every tool by task. `tools/tests/` guards the build steps, the gates and the report data.
-`ruff` owns Python format; `pyright` checks `tools/bof3` (basic).
-
-## Sources
-
-- GCC 2.7.2 PSX: [decompals/old-gcc](https://github.com/decompals/old-gcc) release 0.13 (sha256 in `tools/setup.sh`).
-- ASPSX emulation: [maspsx](https://github.com/mkst/maspsx).
-- PsyQ 3.7: the [archive.org `psyq-370.7z`](https://archive.org/download/psyq-370.7z/psyq-370.7z) Sony
-  SDK, fetched by `tools/psyq.sh`, never stored in the repository.
-- Library names: [psx_psyq_signatures](https://github.com/lab313ru/psx_psyq_signatures).
-- Pinned tools: [splat](https://github.com/ethteck/splat), [spimdisasm](https://github.com/Decompollaborate/spimdisasm),
-  [decomp-permuter](https://github.com/simonlindholm/decomp-permuter), [asm-differ](https://github.com/simonlindholm/asm-differ),
-  [m2c](https://github.com/matt-kempster/m2c), [objdiff](https://github.com/encounter/objdiff),
-  [Rizin](https://github.com/rizinorg/rizin).
+- `include/psyq/` holds the unmodified PsyQ 3.7 `INCLUDE/` tree (included via `-isystem include/psyq`).
+  Never edit SDK headers; put game-only additions in `include/psx/psyq.h`.
+- `config/sdk_units.jsonl` tracks all SDK units (JSON Lines: one object per line, UTF-8, fixed key
+  order). Reproducible SDK members are `o` rows in `splat.yaml` (`toolchains/psyq/3.7/<lib>/<member>`);
+  BIOS thunks and bss-owning members stay `asm` rows. No SDK function has a `.c` file in `src/`.
+- **`SECTOR_SIZE` vs `EMI_SECTOR_SIZE`:** PsyQ's `CdGetSector` counts **32-bit words**, so PsyQ
+  `SECTOR_SIZE` is `512` (words), whereas BoF3's `EMI_SECTOR_SIZE` in `include/sys/emi.h` is `0x800`
+  (2048 bytes). Only promote `0x200` or `>> 11` once each caller's unit is match-validated.

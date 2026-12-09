@@ -1,482 +1,99 @@
 # Coding conventions
 
-How bof3-decomp code is written. How to match a function: [matching](matching.md). How to name a
-thing: [naming](naming.md). Where a file, a header or a symbol goes: [layout](layout.md). How to
-build and inspect: [toolchain](toolchain.md).
-
-The code reads as clean, idiomatic C a game programmer of 1998 would write: names for what things
-are in Breath of Fire III, real types and members instead of casts and offsets, and plain
-statements. A workaround stays only when the retail bytes need it, and its comment says why.
-
-- Evidence decides what a thing is: the retail bytes and their callers, never a guess. Better
-  unnamed than named wrongly.
-- One name per thing in every image, one definition per name, at the lowest scope that covers its
-  users.
-- An old name in the tree that breaks this page is not a pattern to copy.
-
-## Base layer
-
-### Records
-
-- `field_<OFF>` unknown role, `unk_<OFF>` unknown member, `pad_<OFF>` fill → the owning header
-- `/* 0xNN */` before every member; `ASSERT_SIZE` and `ASSERT_OFFSET` per record → `include/types.h`
-- `FIELD` and `SP_REF` are seams, not a record style → `include/psx/mem.h`
-
-### Shared bodies
-
-- One body in an `.inc.c` included by each image's unit → `src/shared`, `src/overlays`
-- A value that differs is a statement macro; a structural difference stays per image → the group header
-- Never `#include` a `.c` file, except a shared `.inc.c` body → `src`
-
-### Address breadcrumbs
-
-- `/* func_ADDR */` or `/* D_ADDR */` on the line above every named definition, and above an extern that only assembly defines; a body in several images lists each address once with its images, `/* func_A (area001, area002), func_B (area003) */` → `tools/check_crumbs.py`
-
-## Write it as the original programmer did
-
-Every type, struct, member, value and helper reads the way the game's programmer wrote it in 1997:
-
-- Records are built from nested structs (`pos`, `stats`, `equip`).
-- Values are game enums or named constants.
-- Arithmetic uses compound operators (`hp -= damage`).
-- Fixed-point halves go through `COORD_INT()`.
-- One typed local replaces repeated casts.
-- Helpers declare their own locals.
-- Any line that still looks like decompiler output gets rewritten, then byte-checked.
-
-## Language and formatting
-
-C89 with the GNU extensions the retail bytes need, and no others in `src/` and `include/` outside macros that compile away:
-
-- `static inline`, where the inlined body gives retail's code ([compiler chain](toolchain.md#compiler-chain)).
-- A brace initialiser with run-time values on an automatic record or union (`Coord x = {value};`), where it reproduces retail's frame and store order.
-- `s64` and `u64` (`long long`), where retail's temporary is a 64-bit value (`Battle_HealFullHP`).
-- `__attribute__((packed))` and `aligned(4)` on data tables, where retail's data has no padding or sits on a word boundary.
-- A named variadic macro for the SDK's `sprintf` wrapper (`TEXT_Format`), and a trailing comma after the last enum member, which GCC 2.7.2 accepts.
-
-The build's `INCLUDE_ASM` is tooling, not source style.
-
-A table indexed by an enum lists its rows in enum order with a one-line `/* NAME */` before each,
-never a designated initializer. No mixed declarations and code, no declarations in `for`, no `_Bool`, no anonymous
-unions, no `//` comments.
-
-The layout: 4-space indent, 200 columns, braces on the same line, `T* x` pointers, declarations and
-assignments aligned within each block. The formatter owns it, so never hand-align
-([format](toolchain.md#commands)).
-
-A function reads in blocks, like its pseudocode: the declarations, then one block per step (set up,
-loop, finish), with one blank line between blocks and none at the start of a block. The order,
-the loops and the stop conditions show at a glance. The formatter keeps at most one blank line and
-never adds one inside a function, so the blocks are yours to place. Blank lines never change the
-bytes.
-
-- Every `if`, `else`, `for`, `while` and `do` body has braces, even one statement.
-- A bitwise expression inside a comparison or a logical operator is in parentheses.
-- `for` has its init, condition and step. A `do`-`while` or `goto` is allowed where the retail bytes
-  need one ([tactics](matching.md#tactics-for-gcc-272)).
-
-## Ids
-
-An id is the fixed-width integer the retail data stores, named `<thing>_id`; its values are
-constants in an anonymous `enum` whose comment names the table they index. No typedef per id: in C
-it checks nothing that `item_id` does not already say, and an `enum` type would change the width
-([compiler chain](toolchain.md#compiler-chain)). Each retail table has its own constants: `ITEM_ID_`, `WEAPON_ID_`,
-`ARMOR_ID_`, `ACCESSORY_ID_`, `VITAL_ITEM_ID_`.
-
-### Message ids
-
-Two tables take ids. The area table (entry 11 of the area's EMI archive, loaded at 0x80010000) is read
-by `UI_MessageStartArea`, `Scene_ShowMessage`, the answer macros and `MESSAGE_TABLE_TEXT`; each
-archive (`AREA037.EMI`, `SCENA06.EMI`) has its own, so one number names different messages in different
-archives. The system table (entry 11 of `ETC/FIRST.EMI`, at 0x8001A000) is read by `UI_MessageRequest` and is
-the same in every area. `include/msg/messages.def` names the ids, one line each,
-`DEFINE_MESSAGE(AREA037, 0x05E, FOLLOW_ME)`, one section per archive and a `SYSTEM` section for the
-system table. The tag is two to four words that describe the message; an id with no tag yet is named by its
-number (`0x007, 007`). Code writes `MSG_AREA037_FOLLOW_ME` or `MSG_SYSTEM_FOUND_ZENNY` anywhere:
-`include/msg/message_ids.h` turns the file into one enum, and `tools/message_ids.py` picks the table
-from the call (`UI_MessageRequest` is system). A bank that several archives share (AREA175 to AREA185,
-AREA079 to AREA081, AREA090 and AREA154, AREA157, AREA164 and AREA165, AREA191 and AREA192) gets one
-section per archive with the same lines repeated, so a name always says which archive it belongs to.
-Message text never enters the repo. To rename an id, edit its tag in `messages.def`, then run
-`tools/message_ids.py --rewrite`; `--check` fails on a use with no line, and `--seed` adds untagged lines.
-
-To edit the text, `bof3 assets extract --only text -o build` writes `build/text/BIN/<module>/<ARCHIVE>/11.json`
-from your disc; `bof3 assets import message 11.json -o 11.bin` rebuilds the table.
-Ids not yet converted keep flat `MSG_nnn` names in `include/menu/message_ids.h`.
+Rules for evidence, types, values, storage, SDK usage, and comments that are not mechanically
+enforced by `make gate`. Formatting (`format.sh`), C89/enums/K&R/raw addresses (`check_tree.sh`),
+linkage (`linkage.py`), prototypes (`prototypes.py`), header order (`order.py`), and breadcrumbs
+(`crumbs.py`) are checked automatically.
 
 ## Evidence
 
-A name needs evidence from a reader, writer, API argument or other source. Record the evidence in
-the commit body. A name without evidence stays an address name or `unk_<OFF>`.
+Every name, type, and constant needs retail evidence from a reader, writer, API argument, or table.
+Record the evidence in the commit body; without evidence, keep `func_<ADDR>`, `D_<ADDR>`, or
+`unk_<OFF>`.
 
-The `source` field of a function or global's `config/symbols/<image>.toml` row describes what it does or
-holds in one short present-tense sentence, using game terms. It does not record callers, addresses,
-implementation details or naming evidence. Leave it out when the role is unknown.
-
-A name you invent never holds an 8-digit address (`Menu_SwapBytes3`, `EFFECT_BANK_80140000`); only the tool names `func_<ADDR>`, `D_<ADDR>`, `L<ADDR>`, `jtbl_*`, `jpt_*` and `s_gap_*` do, and the copy of a function in another image (`<Name>_<ADDR>`, [naming](naming.md#one-name)). `tools/checks/names.py` enforces this in `include/` and `src/` and lists the legacy offenders in `config/kept/address_names.toml`: rename one and delete its entry. The same check fails a function whose prefix is not a tag of its folder's row in the [naming](naming.md) tag tables.
-
-An address name (`func_801D73B4`) spells its address and takes no `@`. Offset and address comments (`/* 0x1C */`, `/* D_80148627 */`) keep their own form.
-
-A count ("3 entries, so party"), an offset match, a type or a tool's output is not evidence.
-Community names (bof3-notes, cheat lists) confirm a name the uses already support; they are never
-the evidence alone. SDK names are the PsyQ 3.7 declarations.
-
-Name as the original developers did. No symbols survive in the executables (only SDK strings and
-the `CAPCOM Mar 26 1998` build stamp), so their words are the disc labels. Order of evidence for a
-name: the developer labels, then the retail text and data (the player's words), then the reference
-notes, then what the code visibly does. A label whose meaning is unproven stays a tag until its
-code shows it. When the larger purpose is unknown, a name for what the code visibly does in game
-terms passes (`Area_ActorFly`, `Effect_CountDownTimer`). Without even that, keep the address
-name or `unk_<OFF>`: a mechanical name is worse than none, because it looks finished.
-
-Names are English. A label in romaji or shorthand becomes the English word it stands for
-(`SISYOU` 師匠 is `Master`), and a game concept takes the English the US game text uses, unless
-[spelling](naming.md#spelling) lists the project's own word. Data is the retail data: values, tables and
-text keep their retail bytes and spelling, whatever the code calls them.
+- **Order of evidence:** (1) developer disc labels, (2) retail text and data (the player's words),
+  (3) reference notes, (4) what the code visibly does in game terms (`Area_ActorFly`,
+  `Effect_CountDownTimer`).
+- **Not evidence:** a matching count ("3 entries, so party"), an offset coincidence, a type alone,
+  or a tool's guess. Community notes confirm uses already shown by code; they are never sole proof.
+- **`config/symbols/<image>.toml` `source`:** one short present-tense sentence in game terms saying
+  what the symbol does or holds. Omit callers, addresses, implementation details, and naming
+  rationale; omit the field if unknown.
+- **Language:** identifiers are English (translate romaji/shorthand: `SISYOU` → `Master`); retail
+  data tables and strings keep their retail bytes and spelling.
 
 ## Types and values
 
-A type is the shape the retail accesses prove, not a shape borrowed from another game. A value is
-the meaning a reader, a writer or a table proves, not a number with a likely story.
+A type reflects the shape retail accesses prove; a value reflects what readers/writers prove.
 
-### Fewest types
+- **Fewest types:** reuse shared fundamentals in `include/common/{geometry,color,fixed}.h` (`Pos2`,
+  `Vec2U16`, `Vec3S16`, `Vec3S32`, `Coord2`, `Coord3`, `RGBU8`, `RGBS8`, `RGBU16`) and PsyQ types
+  (`VECTOR`, `SVECTOR`, `DVECTOR`, `CVECTOR`, `RECT`) where padding matches. A recurring role is a
+  `typedef` (`WorldPos`, `SpriteScale`, `CameraAngle`).
+- **Casts to member access:** convert `*(T *)(base + off)` only when multiple accesses prove the
+  struct layout. Signedness comes from the load instruction (`lb` → `s8`, `lbu` → `u8`, `lh` →
+  `s16`, `lhu` → `u16`) and belongs in the declaration, never in repeated site casts. Never cast a
+  pointer through `u32`/`s32`.
+- **Enum vs `#define`:**
+  - Flag bits (`|` / `&`) → `typedef enum <Name>Flags` (bit 31 as `0x80000000`).
+  - Closed state/mode/command sets (`==` / `switch`) → `typedef enum <Name>` with explicit values.
+  - IDs → retail fixed-width integer + anonymous `enum` of values (struct members never use enum
+    types because GCC 2.7.2 makes enums 4 bytes; enforced by `sources.py`).
+  - Counts, sizes, strides, limits, `#if` values, asm/linker values → `#define`.
+  - Full-word yes/no values → `bool` (`s32`) with `true`/`false`; byte-wide yes/no → `u8` with
+    `true`/`false`.
 
-One definition per thing, in its owning header; local to an image only when one image uses it. A
-second reader moves a type up ([lowest scope wins](layout.md#lowest-scope-wins)). A game type is shared only
-when two or more subsystems store the same layout.
+### Values and units
 
-- `Pos2`, `Vec2U16`, `Vec3S32`, `Vec3S16` → a position (s16, u16, s32, packed s16 triple); also `Vec2U8`, `Vec2S8`, `Vec2S32`
-- `Offset2`, `Step2`, `Cell2` → role typedefs: an s32 offset pair; a byte step per move; a map cell
-- `Coord2`, `Coord3` → 16.16 pairs and triples (`WorldPos` over `Coord3`)
-- `RGBU8`, `RGBS8`, `RGBU16` → three colour channels r, g, b: unsigned bytes, signed bytes, unsigned halfwords; the use is the member's name
-- `Coord` → a 16.16 coordinate
+Write numbers the way their readers use them:
 
-The shared fundamentals are defined once in `include/common/geometry.h`, `include/common/color.h` and `include/common/fixed.h`. Local types with a proven
-matching layout use the shared type and member names; a recurring role is a typedef over one
-(`WorldPos`, `SpriteScale`, `Angle3`, `FormationPos`, `ScenePathPoint` over `VECTOR`). PsyQ types stay at SDK calls; PsyQ's padded
-`VECTOR`, `SVECTOR`, `DVECTOR`, `CVECTOR` and `RECT` are reused where the pad is real. A record that
-holds a position declares the member that matches its access width. `FIELD()` reads become members
-when touched.
+| Use                                              | Form                                                             | Example                            |
+| ------------------------------------------------ | ---------------------------------------------------------------- | ---------------------------------- |
+| Bit test/set/clear (`&`, `\|`, `^`, `~`, shifts) | Named flag or hex                                                | `ITEM_FLAG_VITAL`, `0x80`          |
+| Byte/halfword mask                               | `BYTE_MASK`, `HALF_MASK`                                         | `id & BYTE_MASK`                   |
+| Counts, indices, bounds, timers                  | Decimal                                                          | `8`, `24`                          |
+| Coords, pixels, speed, HP, damage, price, color  | Decimal (signed if negative)                                     | `-4`, `320`, `128`                 |
+| Byte offsets and strides                         | Hex                                                              | `0x140`                            |
+| Angles (`4096` = full turn)                      | `ANGLE_45`/`90`/`180`/`270`, `DEG(d)`, else decimal              | `ANGLE_90`, `341`                  |
+| Fixed point 4.12 (`4096` = 1.0)                  | `ONE`, `ONE / 2`, `ONE / 4`, `FIXED_MUL`                         | `ONE / 2`                          |
+| Fixed point 16.16                                | `Coord` union (`COORD_INT`/`COORD_FRAC`) or `FIX_INT`/`FIX_FRAC` | `FIX_INT(x)`                       |
+| Empty/none sentinel                              | Named sentinel or width-matched hex                              | `GAME_NONE`, `0xFF`                |
+| Sound effect                                     | `EMI_SE_ID(bank, index)` (`include/audio/se.h`)                  | `EMI_SE_ID(SND_BANK_COMMON, 0x00)` |
+| Pad buttons / SDK constants                      | PsyQ names                                                       | `PADLup \| PADLdown`               |
+| Text control codes                               | `include/game/text.h` macros                                     | `STRING_END`                       |
 
-### Globals are records
+Keep a `U` suffix on `#define` constants compared against unsigned retail operands. Keep angles
+(`ANGLE_180`) distinct from fixed-point scales (`ONE / 2`). A constant shared by 2+ sites gets a
+`TAG_UPPER_SNAKE` name with its unit; a one-off stays literal with a comment if non-obvious.
 
-Adjacent globals that callers read through one base, step with one stride or clear together are one
-struct, array of structs or union, with members named by role. Declare it once in the owning header
-([globals](layout.md#globals)). A lone address stays a plain global.
+### Strings, tables, and `static const`
 
-### Widths and asserts
-
-`include/types.h` owns the widths (`s8`, `s16`, `s32`, `s64`, `u8`, `u16`, `u32`, `u64`), the
-assert macros and `true`/`false`. `include/sys/math.h` owns the fixed-point unit (`ONE`, 4096 =
-1.0). Every record in a shared header carries `ASSERT_SIZE(Type, size)` and
-`ASSERT_OFFSET(Type, member, offset)` for each proven member. An assert is a compile-time check,
-not a comment.
-
-- the umbrella header every unit starts from; no second umbrella and no shared type in `include/psx` → `include/common.h`
-- widths and assert macros → `include/types.h`
-- positions, cells, steps; fixed-point `Coord`; colour records → `include/common/geometry.h`, `include/common/color.h`, `include/common/fixed.h`
-- generic helpers and masks → `include/common/util.h`
-- the 14 `FAKE_*` helpers, the only matching constraints (one form each; every use carries `/* FAKE: reason. */`; no raw `__asm__`, `register ... asm` or `.word` elsewhere) → `include/match/match.h`
-- `ABS`, the vendored PsyQ form → `include/psyq/abs.h`
-- PsyQ declarations and records → the PsyQ headers (`include/psyq`); game-only additions in `include/psx/psyq.h`
-- game records → `include/<subsystem>/`
-- image-local declarations → the image header ([lowest scope wins](layout.md#lowest-scope-wins))
-- declarations shared by one group's images → the group header
-
-### Values
-
-1. Every raw RAM address becomes its symbol. A raw address in `src/` is a lookup failure: search
-   `config/symbols/<image>.toml`, `include/` and `src/` for `0xADDR` to name the global, constant or
-   region macro.
-2. A value gets a name only when its evidence gives it one meaning
-   ([constants](naming.md#constants-and-macros)). Its role picks `enum` or `#define`:
-
-- A bit of one flag word, set with `|` or tested with `&` → `typedef enum <Name>Flags { <TAG>_<NAME> = 1 << n, ... } <Name>Flags;`, one enum per flag word, bit 31 as `0x80000000`; a mask with one meaning is a member equal to the `|` of its bits
-- One of a closed set, compared with `==` or `switch`ed on → `typedef enum <Name> { <TAG>_<NAME> = 0, ... } <Name>;` with explicit values: states, steps, modes, types, commands, results
-- An id → the retail fixed-width integer; an anonymous `enum` of its values ([ids](#ids))
-- A yes/no value: only 0 or 1, tested for truth → `true` / `false` from `include/types.h`: full-word yes/no returns and locals are `bool` (`s32`); byte-wide yes/no members and returns stay `u8` with `true` / `false`
-- A count, size, stride or limit → `#define` (it sizes arrays and works in `#if`)
-- A typed value, or one used outside C (asm, linker) → `#define`
-- A per-image value → `#define` in the image header
-
-No struct member has an enum type: an enum-typed member is 4 bytes. A member keeps its width (`u8 mode; /* BattleMode */`, `u16 flags; /* BattlerFlags */`): an `enum`
-is an `int` to the retail compiler and would move the layout ([compiler chain](toolchain.md#compiler-chain)). An enum constant is an `int` constant, so
-`flags & BATTLER_DAMAGED` compiles as `(1 << 6)` does. A `(1 << n)` value that is only compared,
-never combined, is a state and belongs in its closed-set `enum`.
-
-3. No blind bulk replace. Each replacement needs a reader, a writer or a table that proves it.
-
-Group the accesses by base from the retail assembly and the C casts; the type whose members remove
-the most casts is the next one to prove.
-
-Constants are grouped by domain: one enum per table or concept (`ITEM_ID_*`, `WEAPON_ID_*`, `ARMOR_ID_*`),
-one `#define` run per topic, in the order a reader of that topic expects: ids and flags by value,
-offsets in layout order, steps in flow order, a width beside its height. Within one group the
-values ascend, and an alias sits next to the value it aliases. Reordering never changes a value,
-and the vendor headers under `include/psyq` keep their original text.
-
-### How a value is written
-
-Write each number the way its users read it: decimal for quantities, hex for bit patterns and
-addresses. The access decides: find the reader in the retail assembly before choosing.
-
-- test, set or clear bits (`&`, `|`, `^`, `~`, `<<`, `>>`) → a named flag when the bit has one meaning, else hex (`ITEM_FLAG_VITAL`, `0x80`)
-- byte or halfword mask → `BYTE_MASK`, `HALF_MASK` (`id & BYTE_MASK`)
-- other mask or field extraction → named for its field, else hex at the width of the field (`0x0F`)
-- count, index, loop bound, size in elements, timer → decimal (`8`, `24`)
-- coordinate, pixels, speed, HP, damage, price, color value → decimal, signed when negative (`-4`, `320`, `128`)
-- byte offset or stride inside a record → hex, matching the `/* 0x3C */` member comments; a stride becomes a typed array (`0x140`)
-- angle (4096 = one turn) → `ANGLE_<degrees>` when it is a whole number of degrees in the set, else decimal (`ANGLE_90`, `ANGLE_45`, `341`)
-- "none" or "empty" marker → the named marker (`GAME_NONE`, `FORMATION_SLOT_EMPTY`), else hex at the width of the field (`slot != 0xFF`)
-- address, encoded multi-bit value → hex (`0x8080`)
-- sound effect → `EMI_SE_ID(bank, index)` (`include/audio/se.h`), never the raw SE id (`EMI_SE_ID(SND_BANK_COMMON, 0x00)`)
-- fixed point (4096 = 1.0) → `ONE`, `ONE / 2`, `ONE / 4`, else decimal; shifts by 12 stay literal (`ONE / 2`)
-- pad buttons and other SDK values → the PsyQ names; a game set where one exists (`PADLup | PADLdown`)
-- character or text code → the game's text encoding (`include/game/text.h`), never a bare byte (`STRING_END`)
-- function or data address → the symbol, never a number (`func_80196FFC`, `&g_Party`)
-- unused fill or padding → a `pad` or `unk` member, value as stored (`0xCC`)
-
-Fixed point: the 16.16 `Coord` union (`include/common/fixed.h`) is used where code reads or writes
-one half, or uses a half together with the whole value (`COORD_INT`, `COORD_FRAC`). Elsewhere the
-value is the whole `s32` word, read with `FIX_INT(x)` (integer part) and `FIX_FRAC(x)` (low 16 bits). A 4.12 value is a plain integer, written with `ONE` and
-`FIXED_MUL` (`include/sys/math.h`).
-
-A constant compared against an unsigned retail operand keeps its `U` suffix in the `#define`.
-
-Width masks, shifts and arithmetic stay literal. A value that reads both ways takes the form of its
-main reader and a comment for the other. A set a `switch` walks becomes an `enum`.
-
-The fixed-point names live in `include/sys/math.h`: `ANGLE_45`, `ANGLE_90`, `ANGLE_180`, `ANGLE_270`
-(`ONE` is the full turn), `ONE / 2` and `ONE / 4` for fixed-point halves, and `DEG(d)` for a degree count the code
-converts at run time (`DEG(step_degrees)`). An angle and a fixed-point value of the same size keep
-their own name: `ANGLE_180` turns, `ONE / 2` scales.
-
-A number with one game meaning in two or more places is one `TAG_UPPER_SNAKE` constant in the
-owning header, with a comment that says the unit: `AREA_CAMERA_STEP` (camera turn per frame). The
-same number with two meanings is two constants, or stays literal where it is used once. A number
-used once stays literal, with a comment when its meaning is not plain.
-
-### How a string is written
-
-A string is `char` or `u8` by its reader, and always a string literal, never hex bytes.
-
-- C library, SDK or disc (format strings, file names, tags) → `char` (`"BASLUS-00422BOF3%02d"`, `"MATH_TBL"`)
-- game text (the message and menu fonts) → `u8` (`"Set" T_SP "rod"`)
-
-Build game text from the `include/game/text.h` pieces. There is no string typedef. One role name has
-one type in every image that declares it. Data that code reads as records is an array of the record
-struct, never a `u8` blob with casts.
-
-### Casts become member access
-
-A `*(T *)(base + off)` cast becomes a member access only when the base has a struct whose layout its
-other accesses prove.
-
-- two or more accesses at fixed offsets, widths agreeing → typed pointer and members
-- one access, no other consumer → keep the access explicit; report `needs: type`
-- different widths at one offset → union of the proven views, or separate views
-- volatile pointer reread at every access → typed accessor macro, not a cached local
-
-Signedness comes from the load: `lb` makes `s8`, `lbu` makes `u8` (same for `lh`/`lhu`). It goes in
-the declaration, never in a cast at each site. A cast that breaks the match stays as
-`kept: <reason>`. A missing or wrong shared type is a `needs: type <Type>+0xOFF <width> (<n> sites)`
-line for the structure owner, never a local extern, width view or cast in a function file.
-
-### Pointers and arrays
-
-A pointer read or written at fixed offsets is a struct pointer. A stride used with an index is an
-array of the element type. A table of addresses is an array of typed function pointers or typed
-object pointers, so the link relocations produce the retail addresses; a `u32` array of literal
-addresses is not a data definition.
-
-A pointer stays a pointer: never cast an object address or a call result through `u32`/`s32` in
-source. The fixed-address seams are the only spellings that may carry a literal address
-([seams](matching.md#address-seams)).
-
-### Data tables
-
-A data range is a sequence of real variables, not one blob. Each table is its own variable at its
-retail address, typed by its record, named for its job ([tables](naming.md#tables)), with members named by
-evidence or `unk_3C`. Records follow the readers: a stride read in a loop is an array of a struct;
-parallel reads of the same index are members of one record. Pointers in a table are symbols. A
-table whose bytes do not match when split stays as it is, with the reason. The comment above a
-table says what it is, who reads it (the reader and its address), what one row is, and its count.
-
-Data is plain C: a typed array of structs, or a 2-D array, with one brace row per record and named
-constants for the values. No macro wraps a row. A helper macro is fine where it builds a game object
-the designers authored as a unit (an item, a character, an enemy, an ability), or fills padding,
-constant members or packed bits that a brace row would make easy to get wrong. Geometry and engine
-tables (UV rectangles, offsets, steps, sprite cells), matrices and lists of values stay plain data.
-
-### Function tables
-
-A function table is an array of function pointers the game indexes to run one entry. Its element
-type is the mechanism (`<Role>Callback` for what the function does in the game, or plain `Callback` for `void (*)(void)`), one type per signature.
-A struct wrapping the array exists only where a copier assigns the table to a stack local; it takes
-the table's job name, not its size.
-
-The index gets an `enum` when a dispatcher or a `switch` walks it, so a row reads by meaning
-(`[BATTLE_COMMAND_ATTACK]`). The comment says what the table is, who reads it (function and
-address), what the index and one row mean, and the count. Two tables share a type when they hold the
-same row. A different count alone never justifies a second type, and two jobs never share a type
-because their counts match.
-
-### File scope
-
-A function or table that only its own unit names is `static`; one that another unit or image uses is
-declared once, in the header of its owner. GCC 2.7.2 `-O2 -G0` keeps a `static` function where it was:
-leaf, called once, called several times, address in a table, body in a shared header. It does the same
-for an initialised `static` table in `.data` or `.rodata`, named by code or not, and for `.bss` objects,
-which stay in source order beside the globals. None of the 80 cases tried changed a byte. The one case
-that does is a `static const` scalar that code reads: the compiler folds the read into an immediate and
-retail's load from the symbol disappears, so such an object stays a non-`static` `const`. A function
-used before its definition gets a `static` forward declaration in the unit, not a prototype in a header.
+- **Strings:** always string literals, never hex byte arrays. Use `char` for C library/SDK/disc
+  strings (`"MATH_TBL"`) and `u8` with `include/game/text.h` pieces for game text (`"Set" T_SP "rod"`).
+- **Data and function tables:** typed arrays of structs or function pointers (`Callback` /
+  `<Role>Callback`), never `u32` address blobs. Use plain brace rows (macros only for designer-authored
+  item/enemy/character records or error-prone bit packing).
+- **`static const` scalar caveat:** GCC 2.7.2 `-O2 -G0` keeps `static` functions, initialized
+  `static` `.data`/`.rodata` tables, and `static` `.bss` in place without changing bytes—**except** a
+  `static const` scalar read by code, which GCC folds into an immediate, dropping retail's symbol
+  load. Keep such scalars as non-`static` `const`.
 
 ## SDK names
 
-PsyQ is linked into every image, so a game name never takes a name the SDK or libc owns. Every
-game name is tagged or starts with `g_` or `s_`. The only untagged names are the SDK's own and the
-`util.h` helpers that guard a PsyQ spelling (`#ifndef ABS`). Never define `CHAR_BIT`, `CHAR_MAX` or
-`CHAR_MIN`.
-
-The game was written against the SDK's names, with its own macros for what it does with them. System
-tags build on PsyQ names and never copy, rename or forward them one-to-one.
-
-- Call the SDK and use its names directly: `CdControl(CdlSetloc, ...)`, `SpuSetKey(SPU_ON, ...)`,
-  `PADLup`. No layer renames or copies an SDK value. The vendored headers in `include/psyq` stay
-  unmodified; `include/psx/psyq.h` holds the SDK names. Use the SDK macro wherever one exists
-  (`setXY0`, `setRGB0`, `setUV0`, `setRECT`, `setWH`, `setVector`, `getClut`, `PADstart`, the `gte_*`
-  macros of `include/match/gte_macros.inc`), never an open-coded equivalent; keep the open form only
-  where the macro changes the bytes.
-- Never a raw SDK number: `0xF000` is `PADLup | PADLright | PADLdown | PADLleft`.
-- Convenience macros sit on top of the SDK names where the game repeats something: a merged set
-  (`INPUT_DIRECTIONAL`), a check (`INPUT_REPEATED`), a role the code proves (confirm, cancel). Each is at
-  most two steps from the real thing ([least indirection](#least-indirection)).
-- A function that touches hardware uses the named `HW_REF` register (`include/psx/hw.h`), never a
-  raw address.
-- Retail data keeps its fixed widths (`s16`, `u32`); `int` and `long` never describe retail data.
-- A disc or file format has a self-contained header ([format headers](layout.md#format-headers)).
-
-The match wins: a value inside an SDK macro or an SDK-defined initializer stays as the SDK writes
-it, and a site where a convenience macro would move the bytes keeps its form with `kept: <reason>`.
-
-## Helpers
-
-Repeated code becomes one helper; a helper is still plain C. Prefer, in order: an existing helper,
-a `static inline` function, a macro. Measured inline behavior:
-[toolchain](toolchain.md#inline-functions-and-byte-identity).
-
-### Least indirection
-
-A use site is at most two steps from the real thing: a helper may build on one other helper
-(`INPUT_REPEATED` on `INPUT_GetRepeatedButtons`, an accessor on `FIELD`), never on a third. A macro or helper
-earns its place when it is reused or when its name says something the raw form does not; one that
-only renames or forwards goes.
-
-Keep:
-
-- a helper several sites share: `INPUT_REPEATED`, `HAS_STATUS`, `MIN`, `SYS_DISPATCH_BYTE`;
-- a constant that names a value, even with one user;
-- an accessor several sites share while the type is open, named for the role;
-- a seam the hardware or a volatile access needs: `HW_REF`, `FAKE_VOLATILE`;
-- a cast view of a global where the bytes need it, with the reason in its comment;
-- a per-image setting in each image header.
-
-Remove:
-
-- a second name for one function or global (`#define BATTLE_AllocEffect func_801E590C`) and a macro
-  that forwards another name with the same arguments;
-- an accessor used once that hides a cast: write the member, or `FIELD` at the site;
-- a third level, a macro on a macro on a macro;
-- an `#ifndef` default or a second definition of the same name;
-- a `#define` nothing uses and that holds no fact.
-
-A `#define` that only aliases a proven name folds into that name: add or fix the name's `config/symbols/<image>.toml`
-row, rename the definition and declaration to it, then delete the macro. Only a name with no
-evidence goes back to the address.
-
-### Game helpers
-
-`include/common/util.h` holds the generic helpers. Use them instead of writing the expression out; a helper needs a use before it is added.
-
-- `ARRAY_COUNT(x)`, `ASSERT_OFFSET(type, member, off)` → element count of an array; member offset, checked at compile time
-- `BYTE_MASK`, `HALF_MASK` → the low byte or halfword of a value; a mask, never a sentinel
-- `GAME_NONE` → no slot, index or result in a byte field; compared, never a mask
-- `BIT(n)` → one bit, a signed `int` like `1 << n`
-- `MIN`, `MAX`, `ABS` → arithmetic; `ABS` keeps the PsyQ spelling
-- `CLAMP_MIN(value, min)` → raise an lvalue to a lower bound in place
-- `RANDOM_MASK(mask)` → `rand()` below a power of two
-- `LOB`, `LOBU`, `LOH`, `LOHU`, `HIH`, `LOW`, `LOWU` → one byte, half or word of an object, in place (an lvalue)
-
-`include/sys/math.h` owns `ONE`; `include/common/geometry.h` owns the position, offset and coordinate types, and `include/common/color.h` the colour records.
-
-### Helpers and macros
-
-A small operation used 3+ times, or a clone group, becomes a `static inline` function in the owning
-header: a getter, setter, `Is`/`Has`/`Can` test, count, find, flag set or clear, clamp, or a
-`Party_ForEachMember`-style walk. No function is added to the binary.
-
-Prefer the inline; the match decides. The retail compiler integrates an inline's compiled form, not its text,
-so some bodies compile differently from the code in place
-([measurements](toolchain.md#inline-functions-and-byte-identity)). Build every member image: when
-the inline moves the bytes, the helper is a macro, and the report names the function and what
-moved.
-
-- takes constants, scalars or locals; reads its globals → `static inline`
-- needs a global pointer after a call → `static inline` that reads the global itself, else a macro
-- reads a volatile argument more than once → macro: an inline reads it once
-- assigns a parameter the caller sees change → macro: an inline writes its own copy
-- uses a value argument after a branch, loop or join → statement macro
-- shares a pointer local `p = &GLOBAL` across accesses → statement macro
-- works on any integer or pointer type → macro
-
-One operation has one helper. An inline and a macro never do the same job, and the name shows the
-form: an inline is a function (`Battle_CanAct`), a macro is `TAG_UPPER_SNAKE` (`BATTLE_CAN_ACT`).
-When an inline moves the bytes and becomes a macro, it takes the macro name in the same commit, and
-no name is both a `#define` and a declaration.
-
-- Constant or flag → An `enum` or `#define` by role ([values](#values))
-- Value (an expression) → `TAG_UPPER_SNAKE`, fully parenthesized, no `do`/`while`: `ABS(x)` for `(((x) >= 0) ? (x) : (-(x)))`
-- A recurring game question → A value macro named for the question, object first, used where 3+ sites ask it: `HAS_STATUS(battler, STATUS_CONFUSED)`
-- One statement (a call, a store) → The bare expression, used with `;`: `SYS_DISPATCH_BYTE(table, step);`
-- Several statements → A `static inline` function; a twin body that an inline moves is a `do { ... } while (0)` statement macro, used inside each member's visible definition
-- Several statements, the wrapper moves bytes → A bare statement macro (no `do`/`while`), used only as a member's whole body or at the end of its body, never under an unbraced `if`/`else`; the member declares the locals the macro uses
-- A whole function → Only where the bare statement macro also moves bytes: `<TAG>_DEFINE_<NAME>(name, values...)`; the report names the function and what moved
-
-The compiler treats a `do { ... } while (0)` scope as a block that can steer register allocation (it
-is a benign fake helper), so a statement macro wrapped in one may move bytes. Use that form only
-where every use is measured identical; never `if (1) { }` or bare braces.
-
-- Named by what it builds, in `TAG_UPPER_SNAKE`. No leading underscore, no one-letter names.
-- Arguments by meaning, in a natural order, wrapped in parentheses; a statement macro is one
-  statement.
-- A wrong argument count or type fails to compile; it never shifts bytes silently.
-- It lives next to the type it builds, at the lowest scope that covers its users.
-- A macro never takes code as an argument and holds no externs and no fake helpers.
-- A member is never written out in full when a shared form is exact: a body the compiler compiles
-  differently as an inline is a reason for the statement macro, not for a copy.
-- Near-copy macros (the same body with a different member, step, limit, value or cast) become one
-  base macro that takes the differing parts as parameters. A specific macro on top of it is a
-  one-line use of the base and exists only when its name says something the game distinguishes.
-- Bodies that differ in structure (a compare, the branch order, an extra store) are different
-  functions, never one macro with switches.
-- A parameter with the same value at every site is folded into the body.
-
-Which form a twin group takes: [shared bodies](#shared-bodies).
+PsyQ is linked into every image: never shadow SDK/libc names or define `CHAR_BIT`, `CHAR_MAX`, or
+`CHAR_MIN`. Call PsyQ functions and macros directly (`CdControl`, `setXY0`, `setRGB0`, `getClut`,
+`gte_*`) rather than open-coding or wrapping them 1-to-1; keep open-coded forms only where the SDK
+macro changes bytes (`kept: <reason>`). Keep `include/psyq/` unmodified; game-only SDK additions live
+in `include/psx/psyq.h`.
 
 ## Comments
 
-A comment says what, never how, and only where a name or a type cannot
-([standard](https://github.com/raulcorreia7/bof3/blob/main/docs/standard.md#comments)). These
-decomp-specific cases stay:
+Comments state **what** or **why**, never **how**, and only where a name or type cannot:
 
-- a `FAKE:` note on a fake helper;
-- `@bug`;
-- legal text and tool directives (`clang-format off`, the `M2CTX` guard);
-- failed attempts, never in source.
-
-- above a type or table → what it is in the game, units or ranges, when the name cannot say them
-- above a shared-header function → what it does in game terms, one line, when the name does not say it
-- beside a member → its offset, then its role when the name does not say it
-- at a fake-match helper → `/* FAKE: <reason>. */`, the only marker form ([fake-match helpers](matching.md#fake-match-helpers))
-- at a retail bug kept for the match → `/* @bug <what goes wrong and when>. */`
+- Above a type, table, or shared-header function: role, units/ranges, or reader (with address) when
+  not obvious from the name.
+- Beside a struct member: `/* 0xXX */` offset, then role if needed.
+- At a fake-match helper: `/* FAKE: <reason>. */` (the only marker form; never leave failed attempts
+  in source).
+- At a retail bug kept for byte-matching: `/* @bug <what goes wrong and when>. */`.
+- Tool directives (`clang-format off`, `M2CTX` guards) and legal text stay as required.
