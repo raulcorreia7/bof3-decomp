@@ -15,7 +15,7 @@ MATCH static u8* Area_EncounterFindZone(s32 bounds_x, s32 bounds_y) {
     u8* entry;
     u8* cursor;
 
-    entry  = g_EncounterZones[g_GameArea.area_id];
+    entry  = (u8*)g_EncounterZones[g_GameArea.area_id];
     x      = bounds_x & BYTE_MASK;
     y      = bounds_y & BYTE_MASK;
     cursor = entry + 3;

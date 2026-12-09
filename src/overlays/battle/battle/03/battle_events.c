@@ -157,7 +157,7 @@ MATCH static u8 Battle_IsEventIdle(s8 event_type) {
 }
 
 /* func_801DE8C0 */
-MATCH void Battle_AddMessage(s8 index, s8 record_type, u8* text) {
+MATCH void Battle_AddMessage(u8 index, u8 record_type, u8* text) {
     u8 i;
 
     i                               = D_801EC328;

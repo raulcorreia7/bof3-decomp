@@ -98,7 +98,7 @@ void Scene_RunDesertGuide(void);
 void Scene_RunStationVisions(void);
 
 void func_801F32D4(void);
-/* sig-kept: the retail callers compare the word result without a u16 mask. */
+/* The callers compare the word result without a u16 mask. */
 s32  func_801ACE9C(s32 index);
 
 void Scene_BeginSampleFight(u8 point);

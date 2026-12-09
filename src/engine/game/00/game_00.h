@@ -280,20 +280,20 @@ extern u8 D_80146893[];          /* 0x80146893 */
 extern u8 D_801468BE[];          /* 0x801468BE */
 extern u8 D_801468C2[];          /* 0x801468C2 */
 /* D_80147A58 */
-FAKE_ALIAS_DECL(s8 D_80148654);      /* 0x80148654 */
-extern s8 D_80148656;                /* 0x80148656 */
-FAKE_ALIAS_DECL(s8 D_801490E0);      /* 0x801490E0 */
-extern u8*       g_EncounterZones[]; /* the exe declares it as const EncounterZone lists; these units walk the bytes */
-extern Offset2   g_FacingOffsets[];  /* 0x80181AC0 */
-extern s8        D_80181B00[][2];    /* the x and y cell step of each facing */
-extern s8        D_80181B01[];       /* the y column of D_80181B00, read flat by Actor_FindExamineRecord */
-extern u8        D_80181B1C[];       /* 0x80181B1C */
-extern u8        D_80181B28[];       /* 0x80181B28 */
+FAKE_ALIAS_DECL(s8 D_80148654); /* 0x80148654 */
+extern s8 D_80148656;           /* 0x80148656 */
+FAKE_ALIAS_DECL(s8 D_801490E0); /* 0x801490E0 */
+extern const EncounterZone* const g_EncounterZones[];
+extern Offset2                    g_FacingOffsets[]; /* 0x80181AC0 */
+extern s8                         D_80181B00[][2];   /* the x and y cell step of each facing */
+extern s8                         D_80181B01[]; /* the y column of D_80181B00, read flat by Actor_FindExamineRecord */
+extern u8                         D_80181B1C[]; /* 0x80181B1C */
+extern u8                         D_80181B28[]; /* 0x80181B28 */
 /* D_80181B70 */
-extern s16       g_AreaClimbHeightOffsets[]; /* 0x80181B70 */
-extern const s32 D_80181CA8[30][2];
-extern u8        D_8018214C[];          /* 0x8018214C */
-extern u8        s_ScriptCopyBlock[16]; /* 0x8018216C */
+extern s16                        g_AreaClimbHeightOffsets[]; /* 0x80181B70 */
+extern const s32                  D_80181CA8[30][2];
+extern u8                         D_8018214C[];          /* 0x8018214C */
+extern u8                         s_ScriptCopyBlock[16]; /* 0x8018216C */
 /* D_8018217C */
 extern const ScriptOpCallback     g_AreaScriptTests[17]; /* 0x8018217C */
 /* D_801821C0 */
