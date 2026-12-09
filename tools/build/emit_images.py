@@ -109,6 +109,25 @@ def defined(path: Path, root: Path) -> tuple[tuple[str, int | None], ...]:
     return tuple(found)
 
 
+@functools.cache
+def included_headers(path: Path, root: Path) -> tuple[Path, ...]:
+    """Return the headers a source and the sources it includes name, in first-include order."""
+    if not path.is_file():
+        return ()
+    found: list[Path] = []
+    for name in INCLUDE.findall(path.read_text(errors="replace")):
+        for folder in (path.parent, root / "src", root / "include"):
+            if (folder / name).is_file():
+                target = (folder / name).resolve()
+                found += (
+                    [target]
+                    if target.suffix == ".h"
+                    else included_headers(target, root)
+                )
+                break
+    return tuple(dict.fromkeys(found))
+
+
 def describe(root: Path, target: str, manifest, tables: dict) -> str:
     """Return the header text of one image."""
     document = read_splat(root / manifest.splat)[1]

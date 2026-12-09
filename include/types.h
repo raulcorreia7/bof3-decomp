@@ -26,6 +26,7 @@
 
 #if DECOMP_PSX_ABI
 #define ASSERT_SIZE(type, expected_size) DECOMP_STATIC_ASSERT(type, sizeof(type) == (expected_size))
+#define PSX_SIZEOF(type)                 sizeof(type)
 
 /* PsyQ 3.7's <stddef.h> shadows the compiler's and does not define offsetof. */
 #define DECOMP_OFFSETOF(type, member)    ((size_t)&((type*)0)->member)
@@ -60,9 +61,14 @@ typedef signed long        sptr;
 typedef unsigned long      uptr;
 /* clang-format on */
 #else
+/* A host keeps each asserted PS1 size as PSX_SIZEOF(type): the native build counts PS1 rows with it. */
 #ifndef ASSERT_SIZE
-#define ASSERT_SIZE(type, expected_size) DECOMP_STATIC_ASSERT(type, 1)
+#define ASSERT_SIZE(type, expected_size)                 \
+    enum {                                               \
+        DECOMP_JOIN(psx_sizeof_, type) = (expected_size) \
+    }
 #endif
+#define PSX_SIZEOF(type) DECOMP_JOIN(psx_sizeof_, type)
 
 #ifndef DECOMP_OFFSETOF
 #ifdef offsetof

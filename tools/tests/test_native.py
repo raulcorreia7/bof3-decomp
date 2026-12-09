@@ -76,3 +76,35 @@ def test_failed_units_keeps_the_first_error_of_each_failed_object() -> None:
         "CMakeFiles/x.dir/b.c.o": "first",
         "c.c.o": "no such instruction: `lwc2'",
     }
+
+
+def test_definition_counts_ps1_elements_from_the_row() -> None:
+    from bof3.symbols import Entry
+    from build.native import definition
+
+    assert definition(Entry("g_A", 0, "u16", 0x10)) == "u16 g_A[0x8];"
+    assert definition(Entry("g_B", 0, "u32", 4)) == "u32 g_B;"
+    assert definition(Entry("g_C", 0, "Actor*", 0xC)) == "Actor* g_C[0x3];"
+    assert (
+        definition(Entry("g_D", 0, "Thread", 0x200))
+        == "Thread g_D[0x200 / PSX_SIZEOF(Thread)];"
+    )
+    assert definition(Entry("g_E", 0, "Thread")) == "Thread g_E;"
+    assert definition(Entry("g_F", 0, "", 0x6)) == "u8 g_F[0x6];"
+    assert definition(Entry("g_G", 0)) is None
+    assert definition(Entry("g_H", 0, "u32", 6)) is None
+
+
+def test_every_native_image_gets_a_data_unit_that_includes_its_prefix() -> None:
+    from build.native import data_text
+
+    root = repo_layout().root
+    text, _ = data_text(
+        root,
+        load(root),
+        "emi/battle/batl_end/00",
+        ["src/overlays/battle/batl_end/00/battle_victory.c"],
+    )
+    lines = text.splitlines()
+    assert lines[1] == '#include "prefix.h"'
+    assert any(line.endswith('batl_end_00.h"') for line in lines)

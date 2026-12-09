@@ -12,7 +12,11 @@ NAME__<image>`` for every name the image sees whose owner is not resident and wh
 one image's table holds. A name resolves to its owner as the PS1 link resolves it (the image's own
 table, then the resident tables, then its Splat owners); a row whose address a later owner gives the
 same name names that owner's object. Each unit compiles through ``DIR/<image>/<unit>.c``, which
-includes the prefix and then the unit. ``DIR/sources.tsv`` lists ``WRAPPER UNIT_DIR IMAGE``.
+includes the prefix and then the unit. ``DIR/<image>/data.c`` defines each data row the image owns
+that no C defines (its address lies outside the image's C and code rows) from the row's type and
+size, after the headers the image's units include, so the compiler checks each definition against
+its declaration. A typedef row counts its PS1 elements with ``PSX_SIZEOF`` (``include/types.h``).
+``DIR/sources.tsv`` lists ``WRAPPER UNIT_DIR IMAGE``.
 
 ``report`` builds the CMake target ``native_game`` with every unit it can compile, reads the
 objects with ``nm`` and writes ``DIR/native-report.json``: compile errors, undefined data,
@@ -38,6 +42,7 @@ from bof3.adapters.config import read_link
 from bof3.core.io import repo_layout
 from bof3.link.inputs import write_if_changed
 from bof3.link.symbols import Entry, link_owners, load
+from build.emit_images import included_headers, layout_rows
 from build.emit_units import rows as unit_rows
 
 SEPARATOR = "__"
@@ -52,6 +57,15 @@ HOSTED = frozenset(
     "memcpy memmove memset rand sprintf strcat strcpy strlen strncmp strncpy".split()
 )
 DEFINED_TYPES = frozenset("ABCDGRSTVW")
+#: Layout rows whose bytes come from C (or are code): their rows need no generated definition.
+C_KINDS = frozenset({"c", ".data", ".rodata", "asm", "o"})
+#: The PS1 size of each scalar row type; a pointer type (``Actor*``) is 4 bytes.
+SCALAR_SIZES = {
+    **dict.fromkeys(("u8", "s8", "vu8", "vs8", "char"), 1),
+    **dict.fromkeys(("u16", "s16", "vu16", "vs16"), 2),
+    **dict.fromkeys(("u32", "s32", "vu32", "vs32", "f32"), 4),
+    **dict.fromkeys(("u64", "s64", "vu64", "vs64", "f64"), 8),
+}
 
 
 def slug(image: str) -> str:
@@ -73,6 +87,23 @@ def native_images(root: Path, images: list[str]) -> list[str]:
     ]
 
 
+def owners(root: Path, tables: dict[str, list[Entry]], image: str) -> dict[str, str]:
+    """Return the owning image of each name an image sees, as the PS1 link resolves it.
+
+    The image's own table comes first, then the resident tables, then its Splat owners; a row whose
+    address a later owner gives the same name is that owner's object.
+    """
+    found: dict[str, list[tuple[str, int]]] = defaultdict(list)
+    for owner in link_owners(root, image):
+        for e in tables.get(owner, ()):
+            if not e.alias:
+                found[e.name].append((owner, e.addr))
+    return {
+        name: [o for o, addr in places if addr == places[0][1]][-1]
+        for name, places in found.items()
+    }
+
+
 def namespaces(
     root: Path, tables: dict[str, list[Entry]], images: list[str]
 ) -> dict[str, dict[str, str]]:
@@ -83,20 +114,71 @@ def namespaces(
         for image in images
         for name in {e.name for e in tables.get(image, ()) if not e.alias}
     )
-    out: dict[str, dict[str, str]] = {}
-    for image in images:
-        found: dict[str, list[tuple[str, int]]] = defaultdict(list)
-        for owner in link_owners(root, image):
-            for e in tables.get(owner, ()):
-                if not e.alias:
-                    found[e.name].append((owner, e.addr))
-        spelled = {}
-        for name, places in found.items():
-            owner = [o for o, addr in places if addr == places[0][1]][-1]
-            if owner not in resident and held[name] > 1:
-                spelled[name] = f"{name}{SEPARATOR}{slug(owner)}"
-        out[image] = spelled
-    return out
+    return {
+        image: {
+            name: f"{name}{SEPARATOR}{slug(owner)}"
+            for name, owner in owners(root, tables, image).items()
+            if owner not in resident and held[name] > 1
+        }
+        for image in images
+    }
+
+
+def c_spans(root: Path, image: str) -> list[tuple[int, int]]:
+    """Return the ``[start, end)`` address spans of an image's layout that its C defines (or code)."""
+    from bof3.resolve.layout import read_splat
+    from bof3.resolve.registry import load_target_manifests
+
+    rows = layout_rows(read_splat(root / load_target_manifests(root)[image].splat)[1])
+    return [
+        (at, rows[k + 1][0])
+        for k, (at, kind, _) in enumerate(rows[:-1])
+        if kind in C_KINDS
+    ]
+
+
+def definition(e: Entry) -> str | None:
+    """Return the native definition of a row from its type and size; None when the row says too little."""
+    width = 4 if e.type.endswith("*") else SCALAR_SIZES.get(e.type)
+    if not e.type:
+        return f"u8 {e.name}[0x{e.size:X}];" if e.size else None
+    if width is None:
+        if not e.size:
+            return f"{e.type} {e.name};"
+        return f"{e.type} {e.name}[0x{e.size:X} / PSX_SIZEOF({e.type})];"
+    if not e.size or e.size == width:
+        return f"{e.type} {e.name};"
+    if e.size % width:
+        return None
+    return f"{e.type} {e.name}[0x{e.size // width:X}];"
+
+
+def data_text(
+    root: Path, tables: dict[str, list[Entry]], image: str, sources: list[str]
+) -> tuple[str, list[str]]:
+    """Return an image's generated data unit and the rows it cannot define."""
+    spans = c_spans(root, image)
+    mine = owners(root, tables, image)
+    lines, left = [], []
+    for e in sorted(tables.get(image, ()), key=lambda e: e.addr):
+        if e.alias or e.type == "func" or mine.get(e.name) != image:
+            continue
+        if any(start <= e.addr < end for start, end in spans):
+            continue
+        text = definition(e)
+        if text is None:
+            left.append(f"{image} {e.name}: no type and no size")
+        else:
+            lines.append(text)
+    included = list(
+        dict.fromkeys(h for s in sources for h in included_headers(root / s, root))
+    )
+    head = [
+        f"/* Generated by tools/build/native.py: the data of {image} that no C defines. */",
+        '#include "prefix.h"',
+        *(f'#include "{h.as_posix()}"' for h in included),
+    ]
+    return "\n".join([*head, "", *lines]) + "\n", left
 
 
 def emit(root: Path, out: Path) -> int:
@@ -119,7 +201,16 @@ def emit(root: Path, out: Path) -> int:
         listing.append(
             f"{wrapper.as_posix()}\t{(root / source).parent.as_posix()}\t{image}\n"
         )
+    by_image: dict[str, list[str]] = defaultdict(list)
+    for image, source, _ in units:
+        by_image[image].append(source)
     for image in images:
+        text, _ = data_text(root, tables, image, by_image[image])
+        unit = out / flat(image) / "data.c"
+        write_if_changed(unit, text)
+        listing.append(
+            f"{unit.as_posix()}\t{(root / by_image[image][0]).parent.as_posix()}\t{image}\n"
+        )
         lines = [f"#define {n} {s}\n" for n, s in sorted(spelled[image].items())]
         write_if_changed(
             out / flat(image) / "prefix.h",
