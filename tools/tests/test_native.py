@@ -466,3 +466,34 @@ def test_dwarf_pointer_span_check_catches_missing_fnptr_table(tmp_path) -> None:
     assert len(errors) == 1
     assert "g_Row" in errors[0]
     assert "missing 2/2" in errors[0]
+
+
+def test_unsized_interior_alias_arrays_never_emit_length_one() -> None:
+    from build.native import _typed_lvalue, _unsized_array_count
+
+    ptrs = frozenset({"Callback"})
+    sizes = {"BattleSelectionType": 0x14, "FishingSceneCue": 0x24}
+
+    assert _unsized_array_count("u8", "", 32, ptrs, sizes) == 32
+    assert _unsized_array_count("u16", "[7]", 28, ptrs, sizes) == 2
+    assert (
+        _unsized_array_count(
+            "volatile BattleSelectionType", "", 228 * 0x14 - 0x10, ptrs, sizes
+        )
+        == 228
+    )
+    assert (
+        _unsized_array_count("u8", "[sizeof(FishingSceneCue)]", 808, ptrs, sizes) == 23
+    )
+    assert _unsized_array_count("u16", "", 2, ptrs, sizes) is None
+    assert _unsized_array_count("UnknownType", "", 64, ptrs, sizes) is None
+
+    assert _typed_lvalue("u8", "[]", "p + 1", count=32) == "(*(u8 (*)[32])(p + 1))"
+    assert (
+        _typed_lvalue("u16", "[][7]", "p + 16", count=2) == "(*(u16 (*)[2][7])(p + 16))"
+    )
+    assert _typed_lvalue("u8", "[]", "p + 1", count=None) == "((u8*)(p + 1))"
+    assert (
+        _typed_lvalue("u16", "[][7]", "p + 16", count=None) == "((u16 (*)[7])(p + 16))"
+    )
+    assert _typed_lvalue("u16", "[][7]", "p + 16", count=1) == "((u16 (*)[7])(p + 16))"

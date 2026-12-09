@@ -1267,9 +1267,18 @@ def emit(
             all_exports[target_image][("data", target_addr)] = SlotExport(
                 "data", target_addr, size, sym_name, sym_src
             )
+    tinfo = _load_type_info(root)
+    psx_sizes = _psx_assert_sizes(root)
     for image in images:
         macros_by_unit, decls_by_unit, slot_units, targets = slot_data(
-            root, w, image, by_image[image], inventory, spelled
+            root,
+            w,
+            image,
+            by_image[image],
+            inventory,
+            spelled,
+            ptr_typedefs=tinfo.ptr_typedefs,
+            struct_sizes=psx_sizes,
         )
         for src, macros in macros_by_unit.items():
             unit_data_macros[(image, src)] = macros
@@ -1762,8 +1771,76 @@ def data_declarations(text: str) -> dict[str, tuple[str, bool]]:
     }
 
 
-def _typed_lvalue(ty: str, dims: str | bool, ptr_expr: str) -> str:
-    """Return a typed C lvalue (scalar or array lvalue) for ``ptr_expr``."""
+_ASSERT_SIZE_RE = re.compile(r"ASSERT_SIZE\(\s*([A-Za-z_]\w*)\s*,\s*([^)]+)\)")
+_SIZEOF_EXPR_RE = re.compile(r"sizeof\(\s*([^)]+?)\s*\)")
+
+
+def _psx_assert_sizes(root: Path) -> dict[str, int]:
+    """Harvest ``ASSERT_SIZE(Type, N)`` PS1 byte sizes across ``include/`` and ``src/``."""
+    sizes: dict[str, int] = {}
+    for base in (root / "include", root / "src"):
+        if not base.is_dir():
+            continue
+        for path in base.rglob("*.h"):
+            for m in _ASSERT_SIZE_RE.finditer(_text(path)):
+                try:
+                    sizes[m[1]] = int(m[2].strip(), 0)
+                except ValueError:
+                    pass
+    return sizes
+
+
+def _psx_type_size(
+    ty: str, ptr_typedefs: frozenset[str], struct_sizes: dict[str, int]
+) -> int | None:
+    """Return the PS1 byte size of ``ty``, or ``None`` if unknown."""
+    base = re.sub(r"\b(?:const|volatile|struct|union)\b", "", ty).strip()
+    if base.endswith("*") or base in ptr_typedefs:
+        return 4
+    if base in SCALAR_SIZES:
+        return SCALAR_SIZES[base]
+    return struct_sizes.get(base)
+
+
+def _unsized_array_count(
+    ty: str,
+    rest: str,
+    remaining: int,
+    ptr_typedefs: frozenset[str],
+    struct_sizes: dict[str, int],
+) -> int | None:
+    """Return the element count for an unsized interior alias ``ty[][...]`` over ``remaining`` PS1 bytes.
+
+    Returns ``None`` when the stride is unknown or the resulting count is ``<= 1`` so callers emit
+    a plain pointer rather than a 1-element array cast that trips UBSan ``bounds``.
+    """
+    stride = _psx_type_size(ty, ptr_typedefs, struct_sizes)
+    if stride is None or remaining <= 0:
+        return None
+    for dim in re.findall(r"\[([^\]]*)\]", rest):
+        d = dim.strip()
+        if d.isdigit() or d.startswith(("0x", "0X")):
+            try:
+                factor = int(d, 0)
+            except ValueError:
+                return None
+        elif sm := _SIZEOF_EXPR_RE.fullmatch(d):
+            factor = _psx_type_size(sm[1], ptr_typedefs, struct_sizes) or 0
+        else:
+            return None
+        if factor <= 0:
+            return None
+        stride *= factor
+    if stride <= 0:
+        return None
+    count = (remaining + stride - 1) // stride
+    return count if count >= 2 else None
+
+
+def _typed_lvalue(
+    ty: str, dims: str | bool, ptr_expr: str, count: int | None = None
+) -> str:
+    """Return a typed C lvalue (scalar, bounded array, or pointer for open-extent arrays) for ``ptr_expr``."""
     wrapped = f"({ptr_expr})" if " + " in ptr_expr else ptr_expr
     if not dims:
         return f"(*({ty}*){wrapped})"
@@ -1772,7 +1849,11 @@ def _typed_lvalue(ty: str, dims: str | bool, ptr_expr: str) -> str:
         first = dims[: first_end + 1] if first_end >= 0 else "[]"
         rest = dims[first_end + 1 :] if first_end >= 0 else ""
         if first == "[]":
-            first = "[1]"
+            if count is not None and count >= 2:
+                return f"(*({ty} (*)[{count}]{rest}){wrapped})"
+            if rest:
+                return f"(({ty} (*){rest}){wrapped})"
+            return f"(({ty}*){wrapped})"
         return f"(*({ty} (*){first}{rest}){wrapped})"
     return f"(({ty}*){wrapped})"
 
@@ -2159,6 +2240,9 @@ def slot_data(
     sources: list[str],
     inventory: dict[str, list[DataObj]],
     spelled: dict[str, dict[str, str]],
+    *,
+    ptr_typedefs: frozenset[str] = _BUILTIN_PTR_TYPEDEFS,
+    struct_sizes: dict[str, int] | None = None,
 ) -> tuple[
     dict[str, list[tuple[str, str]]],
     dict[str, list[str]],
@@ -2167,6 +2251,8 @@ def slot_data(
 ]:
     """Return per-unit data macros (own/static interior offsets + cross-slot), extra decls,
     units using ``native_slot_data``, and target ``(image, addr, size, name, src)`` exports."""
+    if struct_sizes is None:
+        struct_sizes = {}
     resident = {r["target"] for r in read_link(root).get("resident", ())}
     lo, hi = w.ranges[image]
     statically = list(link_owners(root, image))
@@ -2299,7 +2385,12 @@ def slot_data(
                     exports.append(
                         (owner_img, obj.addr, obj.size, obj.name, obj.source)
                     )
-                unit_macros.append((name, _typed_lvalue(ty, dims, ptr_expr)))
+                count: int | None = None
+                if dims.startswith("[]"):
+                    count = _unsized_array_count(
+                        ty, dims[2:], obj.size - off, ptr_typedefs, struct_sizes
+                    )
+                unit_macros.append((name, _typed_lvalue(ty, dims, ptr_expr, count)))
                 continue
 
             # 2. Cross-slot overlay data routing (skip own-range or static-init refs).
