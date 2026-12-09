@@ -67,12 +67,12 @@
             SetPolyFT4(prim);                                                                                   \
             SetShadeTex(prim, 0);                                                                               \
             PSX_SET_SEMI_TRANSPARENT(prim);                                                                     \
-            *(u32*)&prim->x0 = *(u32*)&cell->x0;                                                                \
-            *(u32*)&prim->x1 = *(u32*)&cell->x1;                                                                \
-            *(u32*)&prim->x2 = *(u32*)&cell->x2;                                                                \
-            *(u32*)&prim->x3 = *(u32*)&cell->x3;                                                                \
-            prim->clut       = getClut(176, 483);                                                               \
-            prim->tpage      = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 704, 256);                             \
+            LOWU(prim->x0) = LOWU(cell->x0);                                                                    \
+            LOWU(prim->x1) = LOWU(cell->x1);                                                                    \
+            LOWU(prim->x2) = LOWU(cell->x2);                                                                    \
+            LOWU(prim->x3) = LOWU(cell->x3);                                                                    \
+            prim->clut     = getClut(176, 483);                                                                 \
+            prim->tpage    = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 704, 256);                               \
             setRGB0(prim, 40, 40, 40);                                                                          \
             setUV4(prim, cloud_u[width] + col * cloud_steps[width],                                             \
                    cloud_v[width] + row * cloud_steps[width] -                                                  \
