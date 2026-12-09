@@ -2357,14 +2357,15 @@
     "0x1F80001C":{"addr":528482332,"field":"g_ScratchPad.vectors[1]","parent":"g_ScratchPad","symbol":"D_1F80001C"},
     "0x1F800024":{"addr":528482340,"field":"g_ScratchPad.vectors[2]","parent":"g_ScratchPad","symbol":"D_1F800024"},
     "0x1F80002C":{"addr":528482348,"field":"g_ScratchPad.vectors[3]","parent":"g_ScratchPad","symbol":"D_1F80002C"},
-    "0x1F800034":{"addr":528482356,"field":"g_ScratchPad.screen[0]","parent":"g_ScratchPad","symbol":"D_1F800034"},
+    "0x1F800034":{"addr":528482356,"field":"g_ScratchPad.screen[0]","parent":"g_ScratchPad","symbol":"g_ScratchPadScreen"},
+    "0x1F800036":{"addr":528482358,"field":"g_ScratchPad.screen[1]","parent":"g_ScratchPad","symbol":"g_ScratchPadScreenY"},
     "0x1F800038":{"addr":528482360,"field":"g_ScratchPad.emit_extent","parent":"g_ScratchPad","symbol":"D_1F800038"},
     "0x1F80003A":{"addr":528482362,"field":"g_ScratchPad.emit_mode","parent":"g_ScratchPad","symbol":"D_1F80003A"},
     "0x1F800044":{"addr":528482372,"field":"g_ScratchPad.self","parent":"g_ScratchPad","symbol":"g_Self"},
     "0x80142CC0":{"addr":2148805824,"field":"g_AreaCellPacketLists[0][0].head","parent":"g_AreaCellPacketLists","symbol":"D_80142CC0"},
     "0x80142CC4":{"addr":2148805828,"field":"g_AreaCellPacketLists[0][0].tail","parent":"g_AreaCellPacketLists","symbol":"D_80142CC4"},
-    "0x80142F94":{"addr":2148806548,"field":"g_AreaCellPacketLists[15][0].tail","parent":"g_AreaCellPacketLists","symbol":"D_80142F94"},
-    "0x80143534":{"addr":2148807988,"field":"g_AreaCellPacketLists[45][0].tail","parent":"g_AreaCellPacketLists","symbol":"D_80143534"},
+    "0x80142F94":{"addr":2148806548,"field":"g_AreaCellPacketLists[15][0].tail","parent":"g_AreaCellPacketLists","symbol":"g_AreaCellPacketTailsRow15"},
+    "0x80143534":{"addr":2148807988,"field":"g_AreaCellPacketLists[45][0].tail","parent":"g_AreaCellPacketLists","symbol":"g_AreaCellPacketTailsRow45"},
     "0x80143B40":{"addr":2148809536,"field":"g_SysThreads[0].state","parent":"g_SysThreads","symbol":"D_80143B40"},
     "0x80143B44":{"addr":2148809540,"field":"g_SysThreads[0].entry","parent":"g_SysThreads","symbol":"D_80143B44"},
     "0x80143B90":{"addr":2148809616,"field":"g_SysThreads[0].tail.game_entry.state","parent":"g_SysThreads","symbol":"g_GameMode"},
@@ -3511,7 +3512,7 @@
     "g_SceneActorDefs":{"addr":2148817396,"dims":[],"elem_size":4,"fields":[],"kind":"ptr","owner":"exe/slus_004_22","size":4,"type":"struct AreaActorDef*"},
     "g_SceneFlags":{"addr":2148821100,"dims":[],"elem_size":4,"fields":[],"kind":"ptr","owner":"exe/slus_004_22","size":4,"type":"u32*"},
     "g_SceneObjects":{"addr":2149352944,"dims":[66],"elem_size":4,"fields":[],"kind":"ptr_array","owner":"emi/etc/game/00","size":264,"type":"SceneActorCallback[66]"},
-    "g_ScratchPad":{"addr":528482304,"dims":[],"elem_size":1024,"fields":[[0,"cells.bytes[0]"],[2,"cells.halves[1]"],[4,"cells.halves[2]"],[6,"cells.halves[3]"],[8,"cells.halves[4]"],[10,"cells.halves[5]"],[12,"cells.halves[6]"],[14,"cells.halves[7]"],[16,"area_load_record"],[20,"vectors[0].vx"],[22,"vectors[0].vy"],[24,"vectors[0].vz"],[28,"vectors[1]"],[36,"vectors[2]"],[44,"vectors[3]"],[52,"screen[0]"],[56,"emit_extent"],[58,"emit_mode"],[60,"unk_3C[0]"],[64,"rim_screen.xy[0]"],[68,"self"],[72,"unk_48[0]"]],"kind":"struct","owner":"exe/slus_004_22","size":1024,"type":"ScratchPad"},
+    "g_ScratchPad":{"addr":528482304,"dims":[],"elem_size":1024,"fields":[[0,"cells.bytes[0]"],[2,"cells.halves[1]"],[4,"cells.halves[2]"],[6,"cells.halves[3]"],[8,"cells.halves[4]"],[10,"cells.halves[5]"],[12,"cells.halves[6]"],[14,"cells.halves[7]"],[16,"area_load_record"],[20,"vectors[0].vx"],[22,"vectors[0].vy"],[24,"vectors[0].vz"],[28,"vectors[1]"],[36,"vectors[2]"],[44,"vectors[3]"],[52,"screen[0]"],[54,"screen[1]"],[56,"emit_extent"],[58,"emit_mode"],[60,"unk_3C[0]"],[64,"rim_screen.xy[0]"],[68,"self"],[72,"unk_48[0]"]],"kind":"struct","owner":"exe/slus_004_22","size":1024,"type":"ScratchPad"},
     "g_ScriptActor":{"addr":2148827656,"dims":[],"elem_size":4,"fields":[],"kind":"ptr","owner":"exe/slus_004_22","size":4,"type":"Actor*"},
     "g_ScriptState":{"addr":2148827664,"dims":[],"elem_size":4,"fields":[],"kind":"ptr","owner":"exe/slus_004_22","size":4,"type":"ScriptState*"},
     "g_ScrollActor":{"addr":2148810568,"dims":[],"elem_size":128,"fields":[[0,"base.header.flags"],[1,"base.header.mode"],[2,"base.header.step"],[3,"base.vars[0]"],[4,"base.vars[1]"],[5,"base.vars[2]"],[6,"base.vars[3]"],[7,"base.option_flags"],[8,"base.direction"],[9,"base.timer"],[10,"base.counter"],[11,"base.param.value"],[12,"base.vel.x"],[16,"base.vel.y"],[20,"base.vel.z"],[24,"base.args[0]"],[28,"base.args[1]"],[32,"base.gravity"],[36,"base.active_flags"],[46,"base.screen_x"],[48,"base.screen_y"],[50,"base.sort_key"],[52,"base.pos.x.fixed"],[54,"base.pos.x.part.integer"],[56,"base.pos.y.fixed"],[58,"base.pos.y.part.integer"],[60,"base.pos.z.fixed"],[62,"base.pos.z.part.integer"],[64,"base.scale.x"],[68,"base.scale.y"],[74,"base.anim_delay"],[75,"base.script_record"],[76,"base.sprite_section"],[80,"base.script"],[84,"base.range_54.raw"],[88,"base.script_pc"],[90,"base.frame_cells"],[92,"base.tint.rgb.flags"],[93,"base.tint.rgb.r"],[94,"base.tint.rgb.g"],[95,"base.tint.rgb.b"],[96,"base.screen_depth"],[112,"base.voice_flags.raw"],[116,"script_state.flags"],[117,"script_state.wait_timer"],[118,"script_state.count"],[119,"script_state.script_index"],[120,"script_state.move_mode"],[121,"script_state.direction"],[122,"script_state.callback_index"],[123,"script_state.steps"],[124,"script_state.message_id"],[126,"script_state.cursor"]],"kind":"struct","owner":"exe/slus_004_22","size":128,"type":"ScrollActor"},
@@ -8336,6 +8337,7 @@
     {
       "code":[2149510144,2149516176],
       "data":[
+        [528482304,"g_ScratchPadWords",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",4],
@@ -8673,6 +8675,7 @@
     {
       "code":[2149510144,2149513624],
       "data":[
+        [528482304,"g_ScratchPadWords",0],
         [2149495528,"g_BattleEnemies",0],
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",0],
@@ -9048,6 +9051,7 @@
     {
       "code":[2149510144,2149519200],
       "data":[
+        [528482356,"g_ScratchPadScreen",4],
         [2149496368,"g_BattleEnemyBattlers",0],
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",4],
@@ -11771,6 +11775,7 @@
     {
       "code":[2149510144,2149520060],
       "data":[
+        [528482304,"g_ScratchPadWords",0],
         [2148232176,"g_BattleStatChangeStats",4],
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",2240],
@@ -26059,6 +26064,7 @@
     {
       "code":[2148626432,2148631008],
       "data":[
+        [528482356,"g_ScratchPadScreen",4],
         [2148630956,"g_AreaStepHandlers",8],
         [2148630964,"g_AreaStep2StepHandlers",12]
       ],
@@ -26498,6 +26504,7 @@
     {
       "code":[2149526528,2149528712],
       "data":[
+        [2148806548,"g_AreaCellPacketTailsRow15",0],
         [2149526528,"g_AreaModuleId",4]
       ],
       "disc_id":"BIN/WORLD01/AREA060.EMI#13",
@@ -28346,6 +28353,7 @@
     {
       "code":[2149526528,2149539184],
       "data":[
+        [528482356,"g_ScratchPadScreen",4],
         [2148809616,"g_GameEntryStateWord",0],
         [2149526528,"g_AreaModuleId",4],
         [2149538120,"g_AreaZubloRingModeHandlers",12],
@@ -28557,6 +28565,8 @@
     {
       "code":[2149526528,2149533784],
       "data":[
+        [528482356,"g_ScratchPadScreen",2],
+        [528482358,"g_ScratchPadScreenY",2],
         [2149526528,"g_AreaModuleId",4],
         [2149526532,"jtbl_801F2C04",68],
         [2149531308,"g_AreaStepHandlers",16],
@@ -30725,6 +30735,7 @@
     {
       "code":[2149526528,2149533072],
       "data":[
+        [2148813038,"g_SceneEventTimer",2],
         [2149526528,"g_AreaModuleId",4],
         [2149529552,"g_AreaModeHandlers",3436],
         [2149532988,"g_AreaLoad",68],
@@ -31799,6 +31810,7 @@
     {
       "code":[2149526528,2149538092],
       "data":[
+        [528482356,"g_ScratchPadScreen",8],
         [2148548609,"D_80104001",1],
         [2148548610,"D_80104002",2],
         [2149526528,"g_AreaModuleId",4],
@@ -32815,6 +32827,7 @@
     {
       "code":[2149526528,2149540750],
       "data":[
+        [2148807988,"g_AreaCellPacketTailsRow45",0],
         [2149526528,"g_AreaModuleId",4],
         [2149540408,"g_AreaDesertMapSkyStepHandlers",8],
         [2149540524,"g_AreaLoad",68],

@@ -106,7 +106,7 @@ FAKE_ALIAS_DECL(s16 D_1F80003A);
 
 /* Typed views of ScratchPad.screen as s16[] / u16[]. */
 #define SPAD_WORDS       g_ScratchPadWords
-#define SPAD_SCREEN      D_1F800034
+#define SPAD_SCREEN      ((s16*)D_1F800034)
 #define SPAD_SCREEN_U16  ((u16*)D_1F800034)
 #define SPAD_SCREEN_VU16 ((volatile u16*)D_1F800034)
 
