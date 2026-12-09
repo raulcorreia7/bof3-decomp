@@ -199,7 +199,7 @@ MATCH static void Fairy_DrawMusicRoom(s16 x, s16 y) {
     sums[0] = 0;
     sums[1] = 0;
     for (i = 0; i < 24; i++) {
-        if (SpuGetKeyStatus(1 << i) != 0) {
+        if (SpuGetKeyStatus(SPU_KEYCH(i)) != SPU_OFF) {
             SpuGetVoiceVolume(i, &vol_l, &vol_r);
             sums[0] += (s16)(vol_l / 300);
             sums[1] += (s16)(vol_r / 300);
