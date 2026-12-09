@@ -15,9 +15,9 @@
 "common.h" = 4
 "area" = 4
 "game" = 5
-"battle" = 6
-"scenario" = 7
-"menu" = 8
+"scenario" = 6
+"menu" = 7
+"battle" = 8
 "slus" = 9
 "game.h" = 10
 
