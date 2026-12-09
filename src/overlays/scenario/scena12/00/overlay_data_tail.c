@@ -1,3 +1,6 @@
-#include "types.h"
+#include "scena12_00.h"
 
-u8 D_801FD288[2] = {0x00, 0x00};
+/* D_801FD288 */
+SceneBoostCounter g_SceneBoostCounter = {
+    {0x00, 0x00}
+};

@@ -214,23 +214,23 @@ extern Callback      g_UIPanelTaskStepHandlers[4];
 extern u8*           g_ItemCategoryLabelPointers[5];
 /* D_801C7C70 */
 extern Callback      g_ActorTypes[187];
-extern u8            D_801C7F74[];
+FAKE_ALIAS_DECL(u8 D_801C7F74[]);
 /* g_ActorScreenSpriteModeHandlers */
-extern Callback      g_ActorScreenSpriteModeHandlers[3];
+extern Callback g_ActorScreenSpriteModeHandlers[3];
 /* D_801C809C */
-extern u8            s_ActorScreenSpriteScripts[8];
+extern u8       s_ActorScreenSpriteScripts[8];
 /* g_ActorScreenSpriteTypeHandlers */
-extern Callback      g_ActorScreenSpriteTypeHandlers[6];
+extern Callback g_ActorScreenSpriteTypeHandlers[6];
 /* g_ActorScreenSpriteDriftModeHandlers */
-extern Callback      g_ActorScreenSpriteDriftModeHandlers[3];
+extern Callback g_ActorScreenSpriteDriftModeHandlers[3];
 /* g_ActorScreenSpriteDriftTypeHandlers */
-extern Callback      g_ActorScreenSpriteDriftTypeHandlers[6];
+extern Callback g_ActorScreenSpriteDriftTypeHandlers[6];
 /* D_801C80E0 */
-extern Callback      g_CameraAnglePanModeHandlers[3];
+extern Callback g_CameraAnglePanModeHandlers[3];
 /* D_801C80EC */
-extern Callback      g_CameraZoomPanModeHandlers[3];
+extern Callback g_CameraZoomPanModeHandlers[3];
 /* D_801C80F8 */
-extern Callback      g_ActorTossModeHandlers[4];
+extern Callback g_ActorTossModeHandlers[4];
 
 /* Launch of a tossed actor: initial vertical speed and the gravity pulling it back, both 16.16. */
 typedef struct ActorToss {

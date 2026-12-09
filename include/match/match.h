@@ -174,6 +174,7 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #define DECOMP_PLAY_LOGO_MOVIE()                        (0)
 #define DECOMP_SCRIPT_ROUTE_WAIT(ticks)                 (ticks)
 #define DECOMP_AREA_LOAD_REF(id, sym)                   ((void*)&(sym))
+#define DECOMP_WORLD_MAP_REF(id, sym)                   (&(sym))
 
 #else /* !TARGET_PSX (native host build) */
 
@@ -663,6 +664,7 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #define D_80149118                                    ((char*)g_TextVariables[2])
 #define D_801492DA                                    (g_AreaCamera.angle.vy)
 #define D_801492DC                                    (g_AreaCamera.angle.vz)
+#define D_801C7F74                                    (&g_WorldMapRegions[0].area_id)
 
 /* Native host runtime hooks. */
 #ifndef DECOMP_ON_FRAME_BOUNDARY
@@ -679,6 +681,9 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #endif
 #ifndef DECOMP_AREA_LOAD_REF
 #define DECOMP_AREA_LOAD_REF(id, sym) ((void*)&(sym))
+#endif
+#ifndef DECOMP_WORLD_MAP_REF
+#define DECOMP_WORLD_MAP_REF(id, sym) (&(sym))
 #endif
 
 #endif /* TARGET_PSX */

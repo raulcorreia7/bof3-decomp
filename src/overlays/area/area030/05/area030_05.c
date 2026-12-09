@@ -61,7 +61,7 @@ static u8 pad_800F7245 = 0, pad_800F7246 = 0, pad_800F7247 = 0;
 static u8 s_ShopDeclined = 0;
 static u8 pad_800F7249 = 0, pad_800F724A = 0, pad_800F724B = 0;
 /* D_800F724C */
-static u8 s_ShopMode        = 0;
+u8        s_ShopMode        = 0;
 /* D_800F724D */
 u8        g_FishingShopStep = 0;
 static u8 pad_800F724E = 0, pad_800F724F = 0;

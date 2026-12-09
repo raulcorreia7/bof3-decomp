@@ -87,14 +87,14 @@ FUNC_GLOBAL = re.compile(
 DATA_GLOBAL = re.compile(
     r"^(?!static\b|extern\b|typedef\b|return\b|goto\b|else\b|case\b|struct\b|union\b|enum\b)"
     r"(?:(?:const|volatile)\s+)*"
-    r"(?:(?:struct|union|enum)\s+)?([A-Za-z_]\w*(?:\s*\*)*(?:\s+(?:const|volatile))*)\s+"
+    r"(?:(?:struct|union|enum)\s+)?([A-Za-z_]\w*(?:\s*\*)*(?:\s+(?:const|volatile))*)(?:\s+|\s*\*+\s*)"
     r"(?:\(\s*\*\s*([A-Za-z_]\w*)\s*(?:\[[^\]]*\])*\s*\)\s*\([^;{}]*\)|([A-Za-z_]\w*)\s*(?:\[[^\]]*\])*)"
     r"\s*(?:ALIGNED\([^)]*\)\s*)?(?:=|;)",
     re.M,
 )
 DATA_DEF = re.compile(
     r"^(?:(?:static|const|volatile)\s+)*"
-    r"(?:(?:struct|union|enum)\s+)?([A-Za-z_]\w*(?:\s*\*)*(?:\s+(?:const|volatile))*)\s+"
+    r"(?:(?:struct|union|enum)\s+)?([A-Za-z_]\w*(?:\s*\*)*(?:\s+(?:const|volatile))*)(?:(?<=\*)\s*|\s+)"
     r"([A-Za-z_]\w*)\s*((?:\[[^\]]*\])*)\s*(?:ALIGNED\([^)]*\)\s*)?(?:=|;)",
     re.M,
 )
@@ -120,10 +120,40 @@ SCALAR_SIZES = {
     **dict.fromkeys(("u8", "s8", "vu8", "vs8", "char"), 1),
     **dict.fromkeys(("u16", "s16", "vu16", "vs16"), 2),
     **dict.fromkeys(
-        ("u32", "s32", "vu32", "vs32", "f32", "uptr", "sptr", "OT_TYPE", "O_TAG"), 4
+        (
+            "u32",
+            "s32",
+            "vu32",
+            "vs32",
+            "f32",
+            "uptr",
+            "sptr",
+            "OT_TYPE",
+            "O_TAG",
+            "Callback",
+        ),
+        4,
     ),
     **dict.fromkeys(("u64", "s64", "vu64", "vs64", "f64"), 8),
 }
+#: Structs that hold pointers and therefore grow on 64-bit hosts; never index them by PS1 byte offset.
+GROWN_STRUCTS = frozenset(
+    {"WorldMapRegion", "AreaLoad", "Actor", "ActorBase", "SaveData", "GameState"}
+)
+
+
+class DataObj(NamedTuple):
+    """One data object owned by an image (defined in C or generated in ``data.c``)."""
+
+    addr: int
+    size: int
+    name: str
+    source: str | None
+    is_ptr: bool = False
+    is_static: bool = False
+    is_const: bool = False
+    c_type: str = ""
+    is_array: bool = False
 
 
 class SlotExport(NamedTuple):
@@ -439,26 +469,39 @@ def emit(root: Path, out: Path, images_dir: Path | None) -> int:
             )
     inventory = data_inventory(root, w, by_image)
     unit_data_macros: dict[tuple[str, str], list[tuple[str, str]]] = {}
+    unit_data_decls: dict[tuple[str, str], list[str]] = {}
+    unit_uses_slot_data: set[tuple[str, str]] = set()
     routed_data: dict[str, set[str]] = defaultdict(set)
     all_exports: dict[str, dict[tuple[str, int], SlotExport]] = defaultdict(dict)
     for image in images:
-        macros_by_unit, targets = slot_data(root, w, image, by_image[image], inventory)
+        macros_by_unit, decls_by_unit, slot_units, targets = slot_data(
+            root, w, image, by_image[image], inventory, spelled
+        )
         for src, macros in macros_by_unit.items():
             unit_data_macros[(image, src)] = macros
             for name, _ in macros:
                 routed_data[image].add(name)
                 spelled[image].pop(name, None)
+        for src, dlines in decls_by_unit.items():
+            unit_data_decls[(image, src)] = dlines
+        for src in slot_units:
+            unit_uses_slot_data.add((image, src))
         for target_image, target_addr, size, sym_name, sym_src in targets:
             all_exports[target_image][("data", target_addr)] = SlotExport(
                 "data", target_addr, size, sym_name, sym_src
             )
-    area_load_unit, area_load_hdr, area_load_exports = _area_load_bindings(
-        root, w, by_image, spelled
-    )
-    for target_image, target_addr, size, sym_name, sym_src in area_load_exports:
-        all_exports[target_image][("data", target_addr)] = SlotExport(
-            "data", target_addr, size, sym_name, sym_src
-        )
+    extra_unit_hdrs: dict[tuple[str, str], str] = {}
+    for binder in (
+        _area_load_bindings(root, w, by_image, spelled),
+        _world_map_bindings(root, w, inventory, spelled),
+    ):
+        u_key, u_hdr, u_exports = binder
+        if u_key is not None and u_hdr:
+            extra_unit_hdrs[u_key] = extra_unit_hdrs.get(u_key, "") + u_hdr
+        for target_image, target_addr, size, sym_name, sym_src in u_exports:
+            all_exports[target_image][("data", target_addr)] = SlotExport(
+                "data", target_addr, size, sym_name, sym_src
+            )
     for image, source, _ in units:
         if image not in spelled:
             continue
@@ -481,21 +524,34 @@ def emit(root: Path, out: Path, images_dir: Path | None) -> int:
             if ex.source == source
         ]
         macros = unit_data_macros.get((image, source), [])
-        extra_hdr = area_load_hdr if (image, source) == area_load_unit else ""
+        dlines = unit_data_decls.get((image, source), [])
+        uses_slot = (image, source) in unit_uses_slot_data
+        extra_hdr = extra_unit_hdrs.get((image, source), "")
         pre_headers = (
             "".join(
                 f'#include "{h.as_posix()}"\n'
                 for h in included_headers(root / source, root)
+                if h.suffix == ".h" and _has_include_guard(h)
             )
             + (
                 "\n/* By-address data in other overlay slots (native/slots.c). */\n"
                 + "void* native_slot_data(unsigned long addr, const char* name, const char* caller);\n"
-                + "".join(f"#define {name} {expr}\n" for name, expr in macros)
+                if uses_slot
+                else ""
+            )
+            + (
+                "\n/* Interior-offset and owner data exports. */\n"
+                + "".join(f"{dl}\n" for dl in dlines)
+                if dlines
+                else ""
+            )
+            + (
+                "".join(f"#define {name} {expr}\n" for name, expr in macros)
                 if macros
                 else ""
             )
             + extra_hdr
-            if (macros or extra_hdr)
+            if (macros or dlines or uses_slot or extra_hdr)
             else ""
         )
         undefs = "".join(f"#undef {name}\n" for name, _ in macros) if macros else ""
@@ -770,6 +826,11 @@ def _text(path: Path) -> str:
     return COMMENT.sub(" ", path.read_text(errors="replace"))
 
 
+@functools.cache
+def _has_include_guard(path: Path) -> bool:
+    return bool(re.search(r"^\s*#\s*(?:ifndef|pragma\s+once)\b", _text(path), re.M))
+
+
 def named(param: str, index: int) -> str:
     """Return a parameter declaration with its name replaced by ``a<index>`` (added if absent)."""
     name = f"a{index}"
@@ -882,19 +943,36 @@ def data_declarations(text: str) -> dict[str, tuple[str, bool]]:
     }
 
 
-def data_macro(name: str, image: str, ty: str, is_array: bool) -> str:
+def _typed_lvalue(ty: str, dims: str | bool, ptr_expr: str) -> str:
+    """Return a typed C lvalue (scalar or array lvalue) for ``ptr_expr``."""
+    wrapped = f"({ptr_expr})" if " + " in ptr_expr else ptr_expr
+    if not dims:
+        return f"(*({ty}*){wrapped})"
+    if isinstance(dims, str):
+        first_end = dims.find("]")
+        first = dims[: first_end + 1] if first_end >= 0 else "[]"
+        rest = dims[first_end + 1 :] if first_end >= 0 else ""
+        if first == "[]":
+            first = "[1]"
+        return f"(*({ty} (*){first}{rest}){wrapped})"
+    return f"(({ty}*){wrapped})"
+
+
+def data_macro(name: str, image: str, ty: str, is_array: str | bool) -> str:
     """Return the host expression for a by-address data access routed through ``native_slot_data``."""
     call = f'native_slot_data(0x{name[2:]}u, "{name}", "{image}")'
-    return f"(({ty}*){call})" if is_array else f"(*({ty}*){call})"
+    if isinstance(is_array, bool):
+        return f"(({ty}*){call})" if is_array else f"(*({ty}*){call})"
+    return _typed_lvalue(ty, is_array, call)
 
 
 def _static_init_data_refs(text: str) -> set[str]:
-    """Return ``D_XXXXXXXX`` names referenced at file scope or inside a file-scope initializer."""
+    """Return data symbol names referenced at file scope or inside a file-scope initializer."""
     refs: set[str] = set()
     depth = 0
     in_init = False
     in_func = False
-    for m in re.finditer(r"(\bD_[0-9A-F]{8}\b|[={};])", text):
+    for m in re.finditer(r"(\b(?:D_[0-9A-F]{8}|g_[A-Za-z_]\w*)\b|[={};])", text):
         tok = m[1]
         if tok == "=":
             if depth == 0:
@@ -916,24 +994,41 @@ def _static_init_data_refs(text: str) -> set[str]:
 
 
 def _c_data_definitions(
-    path: Path, table_by_name: dict[str, tuple[int, int]]
-) -> list[tuple[int, int, str]]:
-    """Return ``(addr, size, name)`` for data objects a C file defines whose address is known."""
+    path: Path,
+    table_by_name: dict[str, tuple[int, int]],
+    data_start: int | None = None,
+    rodata_start: int | None = None,
+) -> list[DataObj]:
+    """Return ``DataObj`` entries for data objects a C file defines whose address is known."""
     if not path.is_file():
         return []
     raw = path.read_text(errors="replace")
-    found: list[tuple[int, int, str]] = []
+    found: list[DataObj] = []
     seen_addrs: set[int] = set()
+    data_cur = data_start
+    rodata_cur = rodata_start
     for m in DATA_DEF.finditer(raw):
         ty, name, arr = m[1].strip(), m[2], m[3]
         if ty in ("return", "extern", "typedef", "goto", "else", "case"):
             continue
+        is_static = bool(re.match(r"^\s*static\b", m[0]))
+        is_const = bool(re.match(r"^\s*(?:static\s+)?const\b", m[0])) and (
+            "*" not in ty or bool(re.search(r"\*\s*const\b", ty))
+        )
+        base_ty = re.sub(r"\b(?:const|volatile)\b", "", ty).strip()
+        is_ptr = base_ty.endswith("*") or base_ty == "Callback"
+        width = 4 if is_ptr else SCALAR_SIZES.get(base_ty)
+        is_aligned4 = "ALIGNED(4)" in m[0] or bool(arr) or width is None or width >= 4
+        align = 4 if is_aligned4 else width
+
         addr: int | None = None
-        size = 0
+        tbl_size = 0
+        from_addr_name = False
         if name in table_by_name:
-            addr, size = table_by_name[name]
+            addr, tbl_size = table_by_name[name]
         elif am := DATA_ADDR_NAME.match(name):
             addr = int(am[1] or am[2], 16)
+            from_addr_name = True
         else:
             pos = m.start()
             for _ in range(2):
@@ -946,45 +1041,73 @@ def _c_data_definitions(
                     addr = int(cm[1], 16)
                     break
                 pos = prev_nl
+        sec_start = rodata_start if is_const else data_start
+        if (
+            addr is not None
+            and from_addr_name
+            and is_aligned4
+            and (addr & 3) != 0
+            and sec_start is not None
+            and (addr & ~3) == sec_start
+        ):
+            addr = addr & ~3
+        cur = rodata_cur if is_const else data_cur
+        if addr is None and cur is not None:
+            addr = (cur + align - 1) & ~(align - 1)
         if addr is None:
+            if is_const:
+                rodata_cur = None
+            else:
+                data_cur = None
             continue
-        if not size:
-            base_ty = ty.replace("const", "").replace("volatile", "").strip()
-            width = 4 if base_ty.endswith("*") else SCALAR_SIZES.get(base_ty)
-            if width is not None:
-                dims = re.findall(r"\[([^\]]*)\]", arr)
-                total = 1
-                for d in dims:
-                    d = d.strip()
-                    if d.isdigit():
-                        total *= int(d)
-                    elif d.startswith(("0x", "0X")):
-                        try:
-                            total *= int(d, 16)
-                        except ValueError:
-                            total = 0
-                    else:
+        c_size = 0
+        if width is not None:
+            dims = re.findall(r"\[([^\]]*)\]", arr)
+            total = 1
+            for d in dims:
+                d = d.strip()
+                if d.isdigit():
+                    total *= int(d)
+                elif d.startswith(("0x", "0X")):
+                    try:
+                        total *= int(d, 16)
+                    except ValueError:
                         total = 0
-                if total:
-                    size = width * total
-        found.append((addr, size, name))
+                else:
+                    total = 0
+            if total:
+                c_size = width * total
+        size = max(tbl_size, c_size)
+        found.append(
+            DataObj(
+                addr, size, name, None, is_ptr, is_static, is_const, base_ty, bool(arr)
+            )
+        )
         seen_addrs.add(addr)
+        next_cur = (addr + size) if size else None
+        if is_const:
+            rodata_cur = next_cur
+        else:
+            data_cur = next_cur
     for m in re.finditer(r"\b((?:pad|s_gap)_([0-9A-F]{8}))\s*=", raw):
         addr = int(m[2], 16)
         if addr not in seen_addrs:
-            found.append((addr, 1, m[1]))
+            found.append(DataObj(addr, 1, m[1], None, False, True, False, "u8"))
             seen_addrs.add(addr)
     return found
 
 
 def data_inventory(
     root: Path, w: World, by_image: dict[str, list[str]]
-) -> dict[str, list[tuple[int, int, str, str | None]]]:
-    """Return, per non-resident image, its ``(addr, size, name, source_or_None)`` data objects."""
-    resident = {r["target"] for r in read_link(root).get("resident", ())}
-    out: dict[str, list[tuple[int, int, str, str | None]]] = {}
+) -> dict[str, list[DataObj]]:
+    """Return, per image (excluding SLUS), its ``DataObj`` records in address order."""
+    from bof3.resolve.layout import read_splat
+    from bof3.resolve.registry import load_target_manifests
+
+    manifests = load_target_manifests(root)
+    out: dict[str, list[DataObj]] = {}
     for image in w.images:
-        if image in resident:
+        if image == "exe/slus_004_22":
             continue
         lo, hi = w.ranges[image]
         spans = c_spans(root, image)
@@ -998,11 +1121,22 @@ def data_inventory(
             and lo <= e.addr < hi
             and mine.get(e.name) == image
         }
-        entries: dict[int, tuple[int, str, str | None]] = {}
+        srows = layout_rows(read_splat(root / manifests[image].splat)[1])
+        data_starts: dict[str, int] = {}
+        rodata_starts: dict[str, int] = {}
+        for at, kind, rname in srows[:-1]:
+            if kind == ".data" and rname:
+                data_starts.setdefault(rname, at)
+            elif kind == ".rodata" and rname:
+                rodata_starts.setdefault(rname, at)
+        entries: dict[int, DataObj] = {}
         for src in by_image.get(image, ()):
-            for addr, size, name in _c_data_definitions(root / src, tbl_map):
-                if lo <= addr < hi:
-                    entries[addr] = (size, name, src)
+            p = root / src
+            for obj in _c_data_definitions(
+                p, tbl_map, data_starts.get(p.stem), rodata_starts.get(p.stem)
+            ):
+                if lo <= obj.addr < hi:
+                    entries[obj.addr] = obj._replace(source=src)
         for e in w.tables.get(image, ()):
             if (
                 e.alias
@@ -1014,17 +1148,27 @@ def data_inventory(
                 or e.addr in entries
             ):
                 continue
-            width = 4 if e.type.endswith("*") else SCALAR_SIZES.get(e.type, 1)
-            entries[e.addr] = (max(e.size or width, 1), e.name, None)
+            is_ptr = e.type.endswith("*") or e.type == "Callback"
+            width = 4 if is_ptr else SCALAR_SIZES.get(e.type, 1)
+            entries[e.addr] = DataObj(
+                e.addr,
+                max(e.size or width, 1),
+                e.name,
+                None,
+                is_ptr,
+                False,
+                False,
+                e.type,
+            )
         # Fill unsized C struct definitions from the gap to the next defined object or image end.
         ordered = sorted(entries)
-        items: list[tuple[int, int, str, str | None]] = []
+        items: list[DataObj] = []
         for idx, addr in enumerate(ordered):
-            size, name, src = entries[addr]
-            if not size:
+            obj = entries[addr]
+            if not obj.size:
                 next_addr = ordered[idx + 1] if idx + 1 < len(ordered) else hi
-                size = max(next_addr - addr, 1)
-            items.append((addr, size, name, src))
+                obj = obj._replace(size=max(next_addr - addr, 1))
+            items.append(obj)
         out[image] = items
     return out
 
@@ -1083,69 +1227,261 @@ def _area_load_bindings(
     return unit, "\n".join(lines) + "\n", exports
 
 
+def _world_map_bindings(
+    root: Path,
+    w: World,
+    inventory: dict[str, list[DataObj]],
+    spelled: dict[str, dict[str, str]],
+) -> tuple[
+    tuple[str, str] | None,
+    str,
+    list[tuple[str, int, int, str, str | None]],
+]:
+    """Bind ``g_WorldMapRegions[11]`` map_points entries in ``game/00/data.c`` to each world-map area."""
+    unit = ("emi/etc/game/00", "src/engine/game/00/data.c")
+    path = root / unit[1]
+    if not path.is_file():
+        return None, "", []
+    refs = [
+        (int(aid), int(addr_hex, 16))
+        for aid, addr_hex in re.findall(
+            r"\bDECOMP_WORLD_MAP_REF\(\s*(\d+)\s*,\s*D_([0-9A-F]{8})\s*\)",
+            _text(path),
+        )
+    ]
+    if not refs:
+        return None, "", []
+    lines = [
+        "",
+        "/* WorldMapRegion map_points entries bound to each world-map area's table. */",
+    ]
+    exports: list[tuple[str, int, int, str, str | None]] = []
+    declared_syms: set[str] = set()
+    for aid, addr in refs:
+        area_img = next(
+            (i for i in w.images if re.match(rf"^emi/world0\d/area{aid:03d}/", i)),
+            None,
+        )
+        if area_img is None:
+            continue
+        hit = next(
+            (
+                obj
+                for obj in inventory.get(area_img, ())
+                if obj.addr <= addr < obj.addr + obj.size
+            ),
+            None,
+        )
+        if hit is None or hit.is_static:
+            continue
+        sym = spelled.setdefault(area_img, {}).setdefault(
+            hit.name, f"{hit.name}{SEPARATOR}{slug(area_img)}"
+        )
+        off = addr - hit.addr
+        if sym not in declared_syms:
+            lines.append(f"extern unsigned char {sym}[];")
+            declared_syms.add(sym)
+        lines.append(
+            f"#define native_world_map_{aid} ((WorldMapPoint*)((unsigned char*)&{sym} + 0x{off:X}u))"
+        )
+        exports.append((area_img, hit.addr, hit.size, hit.name, hit.source))
+    lines.append("#undef DECOMP_WORLD_MAP_REF")
+    lines.append("#define DECOMP_WORLD_MAP_REF(id, sym) (native_world_map_##id)")
+    return unit, "\n".join(lines) + "\n", exports
+
+
+def _find_owner_obj(items: list[DataObj], addr: int) -> DataObj | None:
+    """Return the exact or enclosing ``DataObj`` at ``addr``, preferring exact matches."""
+    best: DataObj | None = None
+    for obj in items:
+        if obj.addr == addr:
+            return obj
+        if obj.addr < addr < obj.addr + obj.size:
+            if best is None or obj.addr > best.addr:
+                best = obj
+    return best
+
+
 def slot_data(
     root: Path,
     w: World,
     image: str,
     sources: list[str],
-    inventory: dict[str, list[tuple[int, int, str, str | None]]],
+    inventory: dict[str, list[DataObj]],
+    spelled: dict[str, dict[str, str]],
 ) -> tuple[
     dict[str, list[tuple[str, str]]],
+    dict[str, list[str]],
+    set[str],
     list[tuple[str, int, int, str, str | None]],
 ]:
-    """Return per-unit slot-data macros and the target ``(image, addr, size, name, src)`` exports."""
+    """Return per-unit data macros (own/static interior offsets + cross-slot), extra decls,
+    units using ``native_slot_data``, and target ``(image, addr, size, name, src)`` exports."""
     resident = {r["target"] for r in read_link(root).get("resident", ())}
     lo, hi = w.ranges[image]
-    statically = set(link_owners(root, image))
+    statically = [o for o in link_owners(root, image) if o != "exe/slus_004_22"]
+    static_set = set(statically)
     files = included(root, sources)
-    declared = data_declarations("\n".join(_text(p) for p in files))
-    own_defs = {n for _, _, n, _ in inventory.get(image, ())}
-    by_slot: dict[int, list[tuple[str, int, int, str, str | None]]] = defaultdict(list)
-    for other, items in inventory.items():
-        if other == image:
+    decls = extern_data_declarations(
+        "\n".join(_text(p) for p in files if p.suffix == ".h")
+    )
+    own_defs = {obj.name for obj in inventory.get(image, ())} | w.globals.get(
+        image, frozenset()
+    )
+    static_defs = set(own_defs)
+    for o in statically:
+        if o != image:
+            static_defs |= {obj.name for obj in inventory.get(o, ())} | w.globals.get(
+                o, frozenset()
+            )
+    # Named non-func rows of this image that no C unit or generated data.c defines under that name.
+    named_addrs: dict[str, int] = {}
+    for e in w.tables.get(image, ()):
+        if e.type == "func" or e.field:
             continue
-        for a, sz, n, s in items:
-            by_slot[a].append((other, a, sz, n, s))
+        if e.name in static_defs:
+            continue
+        if e.name in decls:
+            named_addrs[e.name] = e.addr
+    by_slot: dict[int, list[tuple[str, DataObj]]] = defaultdict(list)
+    for other, items in inventory.items():
+        if other == image or other in resident:
+            continue
+        for obj in items:
+            by_slot[obj.addr].append((other, obj))
+
     macros_by_unit: dict[str, list[tuple[str, str]]] = {}
+    decls_by_unit: dict[str, list[str]] = {}
+    slot_units: set[str] = set()
     exports: list[tuple[str, int, int, str, str | None]] = []
+
     for src in sources:
-        txt = _text(root / src)
+        unit_files = [p for p in included(root, [src]) if p.suffix != ".h"]
+        txt = "\n".join(_text(p) for p in unit_files)
         static_refs = _static_init_data_refs(txt)
-        unit_macros: list[tuple[str, str]] = []
+        candidates: dict[str, int] = {}
         for addr_hex in sorted(set(DATA_REF.findall(txt))):
-            addr, name = int(addr_hex, 16), f"D_{addr_hex}"
-            if name in own_defs or name in static_refs:
+            name = f"D_{addr_hex}"
+            if name not in own_defs:
+                candidates[name] = int(addr_hex, 16)
+        for name, addr in named_addrs.items():
+            if re.search(rf"\b{re.escape(name)}\b", txt):
+                candidates[name] = addr
+
+        unit_macros: list[tuple[str, str]] = []
+        unit_dlines: list[str] = []
+        seen_dlines: set[str] = set()
+        for name, addr in sorted(candidates.items()):
+            # Leave SLUS BSS, scratchpad, and low-RAM arenas to Classes 3 and 4.
+            if (
+                0x1F800000 <= addr < 0x1F800400
+                or 0x80140000 <= addr < 0x80190000
+                or (0x80010000 <= addr < 0x80096800)
+                or (0x800E0000 <= addr < 0x800F0000)
+            ):
+                continue
+            decl = decls.get(name)
+            if decl is None:
+                continue
+            ty, dims = decl
+
+            # 1. Check own image and statically-linked owners (interior offsets & same-addr aliases).
+            static_hit: tuple[str, DataObj] | None = None
+            for owner_img in [image, *[o for o in statically if o != image]]:
+                o_lo, o_hi = w.ranges.get(owner_img, (0, 0))
+                if not (o_lo <= addr < o_hi):
+                    continue
+                obj = _find_owner_obj(inventory.get(owner_img, []), addr)
+                if obj is not None:
+                    if (
+                        obj.name == name
+                        and owner_img in static_set
+                        and not obj.is_static
+                    ):
+                        static_hit = None
+                        break
+                    static_hit = (owner_img, obj)
+                    break
+
+            if static_hit is not None:
+                owner_img, obj = static_hit
+                off = addr - obj.addr
+                if off > 0 and obj.c_type in GROWN_STRUCTS:
+                    continue
+                if name in static_refs:
+                    if obj.is_static:
+                        continue
+                    owner_sym = spelled.get(owner_img, {}).get(obj.name, obj.name)
+                    if owner_img == image and obj.name in decls:
+                        ref_id = obj.name
+                    elif owner_img == image and obj.source == src:
+                        ref_id = obj.name
+                        qual = "const " if obj.is_const else ""
+                        arr_suffix = "[]" if obj.is_array else ""
+                        dl = f"extern {qual}{obj.c_type} {ref_id}{arr_suffix};"
+                        if dl not in seen_dlines:
+                            unit_dlines.append(dl)
+                            seen_dlines.add(dl)
+                    else:
+                        ref_id = owner_sym
+                        dl = f"extern unsigned char {owner_sym}[];"
+                        if dl not in seen_dlines:
+                            unit_dlines.append(dl)
+                            seen_dlines.add(dl)
+                    if obj.is_ptr and off % 4 == 0:
+                        ptr_expr = f"((void**)&{ref_id} + {off // 4})"
+                    else:
+                        ptr_expr = f"((unsigned char*)&{ref_id} + 0x{off:X}u)"
+                else:
+                    exp_sym = export_name("data", obj.addr, owner_img)
+                    dl = f"extern const void* const {exp_sym};"
+                    if dl not in seen_dlines:
+                        unit_dlines.append(dl)
+                        seen_dlines.add(dl)
+                    if obj.is_ptr and off % 4 == 0:
+                        ptr_expr = f"((void**)(void*){exp_sym} + {off // 4})"
+                    else:
+                        ptr_expr = f"((unsigned char*)(void*){exp_sym} + 0x{off:X}u)"
+                    exports.append(
+                        (owner_img, obj.addr, obj.size, obj.name, obj.source)
+                    )
+                unit_macros.append((name, _typed_lvalue(ty, dims, ptr_expr)))
+                continue
+
+            # 2. Cross-slot overlay data routing (skip own-range or static-init refs).
+            if name in static_refs or not DATA_REF.fullmatch(name):
                 continue
             if image not in resident and lo <= addr < hi:
                 continue
-            decl = declared.get(name)
-            if decl is None:
-                continue
             exact = by_slot.get(addr, [])
             if any(
-                o in statically and n == name and s is not None
-                for o, _, _, n, s in exact
+                o in static_set and obj.name == name and obj.source is not None
+                for o, obj in exact
             ):
                 continue
-            hits = list(exact)
+            hits = [(o, obj) for o, obj in exact]
             if not hits:
                 for other, items in inventory.items():
-                    if other == image:
+                    if other == image or other in resident:
                         continue
                     o_lo, o_hi = w.ranges[other]
                     if not (o_lo <= addr < o_hi):
                         continue
-                    for a, sz, n, s in items:
-                        if a <= addr < a + sz:
-                            hits.append((other, a, sz, n, s))
-                            break
+                    obj = _find_owner_obj(items, addr)
+                    if obj is not None:
+                        hits.append((other, obj))
             if not hits:
                 continue
-            unit_macros.append((name, data_macro(name, image, *decl)))
-            exports.extend(hits)
+            slot_units.add(src)
+            unit_macros.append((name, data_macro(name, image, ty, dims)))
+            for o, obj in hits:
+                exports.append((o, obj.addr, obj.size, obj.name, obj.source))
+
         if unit_macros:
             macros_by_unit[src] = unit_macros
-    return macros_by_unit, exports
+        if unit_dlines:
+            decls_by_unit[src] = unit_dlines
+    return macros_by_unit, decls_by_unit, slot_units, exports
 
 
 def slots_text(w: World, exports_by_image: dict[str, list[SlotExport]]) -> str:
