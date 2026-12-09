@@ -3,6 +3,7 @@
 
 #include "common/geometry.h"
 #include "gfx/prim.h"
+#include "match/match.h"
 #include "psx/psyq.h"
 #include "types.h"
 

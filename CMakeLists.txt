@@ -180,7 +180,7 @@ if(HAVE_COMPILER)
                 -MMD -MP -MF "${probe_obj}.d"
                 -include "${h}" -c tools/harness/empty.c -o "${probe_obj}"
         DEPFILE "${BLD}/${probe_obj}.d"
-        DEPENDS "${ROOT}/tools/harness/empty.c" ${CC_DEPS}
+        DEPENDS "${ROOT}/${h}" "${ROOT}/tools/harness/empty.c" ${CC_DEPS}
         WORKING_DIRECTORY "${BLD}"
         VERBATIM
       )
