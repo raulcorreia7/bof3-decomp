@@ -172,6 +172,7 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #define DECOMP_ON_FRAME_BOUNDARY()                      ((void)0)
 #define DECOMP_EMI_LOAD_ENTRY(load_arg, first_word, sz) (0)
 #define DECOMP_PLAY_LOGO_MOVIE()                        (0)
+#define DECOMP_SCRIPT_ROUTE_WAIT(ticks)                 (ticks)
 
 #else /* !TARGET_PSX (native host build) */
 
@@ -671,6 +672,9 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #endif
 #ifndef DECOMP_PLAY_LOGO_MOVIE
 #define DECOMP_PLAY_LOGO_MOVIE() (0)
+#endif
+#ifndef DECOMP_SCRIPT_ROUTE_WAIT
+#define DECOMP_SCRIPT_ROUTE_WAIT(ticks) (ticks)
 #endif
 
 #endif /* TARGET_PSX */
