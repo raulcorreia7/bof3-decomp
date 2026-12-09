@@ -30,28 +30,30 @@ StepHandlers3 g_BattleScreenEffectModeStepHandlers = {
 /* 0x801D0F44 */
 /* D_801D0F44 */
 StepHandlers5 g_BattleAilmentActorStepHandlers = {
-    Battle_WaitAilment,     Battle_StartAilmentActor, Battle_RestartAilmentActor,
-    Battle_RunAilmentActor, Battle_WaitAilmentEffect,
+    GUEST_FN(Battle_WaitAilment),     GUEST_FN(Battle_StartAilmentActor), GUEST_FN(Battle_RestartAilmentActor),
+    GUEST_FN(Battle_RunAilmentActor), GUEST_FN(Battle_WaitAilmentEffect),
 };
 
 /* 0x801D0F58 */
 /* D_801D0F58 */
 StepHandlers5 g_BattleAilmentModeStepHandlers = {
-    Battle_GhostStart, Battle_GhostWait, Battle_GhostLoad, Battle_GhostApply, Battle_GhostGrow,
+    GUEST_FN(Battle_GhostStart), GUEST_FN(Battle_GhostWait), GUEST_FN(Battle_GhostLoad),
+    GUEST_FN(Battle_GhostApply), GUEST_FN(Battle_GhostGrow),
 };
 
 /* 0x801D0F6C */
 /* D_801D0F6C */
 StepHandlers5 g_BattleFormChangeStepHandlers = {
-    Battle_StartFormChange,    Battle_WaitFormChange, Battle_StartCharacterLoad,
-    Battle_RebuildFormBattler, Battle_EndFormChange,
+    GUEST_FN(Battle_StartFormChange),    GUEST_FN(Battle_WaitFormChange), GUEST_FN(Battle_StartCharacterLoad),
+    GUEST_FN(Battle_RebuildFormBattler), GUEST_FN(Battle_EndFormChange),
 };
 
 /* 0x801D0F80 */
 /* D_801D0F80 */
 ModeHandlers8 g_BattlePanelModeHandlers = {
-    Battle_UpdatePartyPanel, Battle_UpdateMenuRowsPanel, func_801E943C,           func_801E94D0,
-    Battle_UpdateEnemyPanel, Battle_UpdateMemberPanel,   Battle_UpdateEventPanel, Battle_UpdateMessagePanel,
+    GUEST_FN(Battle_UpdatePartyPanel), GUEST_FN(Battle_UpdateMenuRowsPanel), GUEST_FN(func_801E943C),
+    GUEST_FN(func_801E94D0),           GUEST_FN(Battle_UpdateEnemyPanel),    GUEST_FN(Battle_UpdateMemberPanel),
+    GUEST_FN(Battle_UpdateEventPanel), GUEST_FN(Battle_UpdateMessagePanel),
 };
 
 /* 0x801D0FA0 */
@@ -120,8 +122,8 @@ StepHandlers3 g_BattleEventPanelStepHandlers = {
 /* 0x801D1004 */
 /* D_801D1004 */
 StepHandlers4 g_BattleMessagePanelStepHandlers = {
-    Battle_WaitMessage,
-    Battle_SlideInMessagePanel,
-    Battle_HoldMessagePanel,
-    Battle_SlideOutMessagePanel,
+    GUEST_FN(Battle_WaitMessage),
+    GUEST_FN(Battle_SlideInMessagePanel),
+    GUEST_FN(Battle_HoldMessagePanel),
+    GUEST_FN(Battle_SlideOutMessagePanel),
 };

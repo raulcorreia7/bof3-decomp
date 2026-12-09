@@ -979,15 +979,15 @@ u32 D_801D0C00 = 16;
 /* 0x801D0C04 */
 /* D_801D0C04 */
 ModeHandlers6 g_BattleModeHandlers = {
-    Battle_DispatchStep, Battle_UpdateCommands, Battle_UpdateTurnSetup,
-    Battle_UpdateTurns,  Battle_UpdateRoundEnd, Battle_UpdateResult,
+    GUEST_FN(Battle_DispatchStep), GUEST_FN(Battle_UpdateCommands), GUEST_FN(Battle_UpdateTurnSetup),
+    GUEST_FN(Battle_UpdateTurns),  GUEST_FN(Battle_UpdateRoundEnd), GUEST_FN(Battle_UpdateResult),
 };
 
 /* 0x801D0C1C */
 /* D_801D0C1C */
 StepHandlers4 g_BattleEntrances = {
-    Battle_OpenPanels,
-    Battle_WaitForUI,
-    Battle_InitPanels,
-    Battle_EnterIntro,
+    GUEST_FN(Battle_OpenPanels),
+    GUEST_FN(Battle_WaitForUI),
+    GUEST_FN(Battle_InitPanels),
+    GUEST_FN(Battle_EnterIntro),
 };

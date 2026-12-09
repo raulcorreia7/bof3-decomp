@@ -15,10 +15,10 @@ DropChances g_BattleDropChances = {
  * table and dispatches for every active slot. */
 /* D_801D0CC0 */
 ModeHandlers4 g_BattleEffectModeHandlers = {
-    Battle_RunBattlerEffect,
-    Battle_RunMagicEffect,
-    Battle_RunActionEffect,
-    Battle_RunBossEffect,
+    GUEST_FN(Battle_RunBattlerEffect),
+    GUEST_FN(Battle_RunMagicEffect),
+    GUEST_FN(Battle_RunActionEffect),
+    GUEST_FN(Battle_RunBossEffect),
 };
 
 /* 0x801D0CD0: mode 0 handler (Battle_RunBattlerEffect) dispatches the queued
@@ -166,21 +166,21 @@ BattleMagicEffectStepHandlers g_BattleMagicEffectStepHandlers = {
  * slot's effect_type (+0x05) here; eight handlers. */
 /* D_801D0ED4 */
 StepHandlers8 g_BattleBossEffectStepHandlers = {
-    Battle_DoNothing_801E5AEC,
-    func_801EEE64,
-    func_800C1BEC,
-    func_800C1EA0,
-    func_800C1D54,
-    func_800C26D4,
-    func_800C1E2C,
-    func_800C1AA8,
+    GUEST_FN(Battle_DoNothing_801E5AEC),
+    GUEST_FN(func_801EEE64),
+    GUEST_FN(func_800C1BEC),
+    GUEST_FN(func_800C1EA0),
+    GUEST_FN(func_800C1D54),
+    GUEST_FN(func_800C26D4),
+    GUEST_FN(func_800C1E2C),
+    GUEST_FN(func_800C1AA8),
 };
 
 /* 0x801D0EF4 */
 /* D_801D0EF4 */
 StepHandlers5 g_BattleDamageNumberStepHandlers = {
-    Battle_StartDamageNumber,  Battle_HoldDamageNumber, Battle_RiseDamageNumber,
-    Battle_BounceDamageNumber, Battle_EndDamageNumber,
+    GUEST_FN(Battle_StartDamageNumber),  GUEST_FN(Battle_HoldDamageNumber), GUEST_FN(Battle_RiseDamageNumber),
+    GUEST_FN(Battle_BounceDamageNumber), GUEST_FN(Battle_EndDamageNumber),
 };
 
 static u8 s_gap_801D0F08[4] = {

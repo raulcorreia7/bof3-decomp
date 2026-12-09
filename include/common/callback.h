@@ -19,69 +19,69 @@ typedef struct StepHandlers3 {
 ASSERT_SIZE(StepHandlers3, 0x0C);
 
 typedef struct StepHandlers4 {
-    Callback steps[4];
+    GuestCallback steps[4];
 } StepHandlers4;
 
-ASSERT_PSX_SIZE(StepHandlers4, 0x10);
+ASSERT_SIZE(StepHandlers4, 0x10);
 
 typedef struct StepHandlers5 {
-    Callback steps[5];
+    GuestCallback steps[5];
 } StepHandlers5;
 
-ASSERT_PSX_SIZE(StepHandlers5, 0x14);
+ASSERT_SIZE(StepHandlers5, 0x14);
 
 typedef struct StepHandlers6 {
-    Callback steps[6];
+    GuestCallback steps[6];
 } StepHandlers6;
 
-ASSERT_PSX_SIZE(StepHandlers6, 0x18);
+ASSERT_SIZE(StepHandlers6, 0x18);
 
 typedef struct StepHandlers8 {
-    Callback steps[8];
+    GuestCallback steps[8];
 } StepHandlers8;
 
-ASSERT_PSX_SIZE(StepHandlers8, 0x20);
+ASSERT_SIZE(StepHandlers8, 0x20);
 
 typedef struct StepHandlers16 {
-    Callback steps[16];
+    GuestCallback steps[16];
 } StepHandlers16;
 
-ASSERT_PSX_SIZE(StepHandlers16, 0x40);
+ASSERT_SIZE(StepHandlers16, 0x40);
 
 typedef struct ModeHandlers3 {
-    Callback modes[3];
+    GuestCallback modes[3];
 } ModeHandlers3;
 
-ASSERT_PSX_SIZE(ModeHandlers3, 0x0C);
+ASSERT_SIZE(ModeHandlers3, 0x0C);
 
 typedef struct ModeHandlers4 {
-    Callback modes[4];
+    GuestCallback modes[4];
 } ModeHandlers4;
 
-ASSERT_PSX_SIZE(ModeHandlers4, 0x10);
+ASSERT_SIZE(ModeHandlers4, 0x10);
 
 typedef struct ModeHandlers6 {
-    Callback modes[6];
+    GuestCallback modes[6];
 } ModeHandlers6;
 
-ASSERT_PSX_SIZE(ModeHandlers6, 0x18);
+ASSERT_SIZE(ModeHandlers6, 0x18);
 
 typedef struct ModeHandlers8 {
-    Callback modes[8];
+    GuestCallback modes[8];
 } ModeHandlers8;
 
-ASSERT_PSX_SIZE(ModeHandlers8, 0x20);
+ASSERT_SIZE(ModeHandlers8, 0x20);
 
 typedef struct ModeHandlers10 {
-    Callback modes[10];
+    GuestCallback modes[10];
 } ModeHandlers10;
 
-ASSERT_PSX_SIZE(ModeHandlers10, 0x28);
+ASSERT_SIZE(ModeHandlers10, 0x28);
 
 typedef struct CallbackHandlers9 {
-    Callback handlers[9];
+    GuestCallback handlers[9];
 } CallbackHandlers9;
 
-ASSERT_PSX_SIZE(CallbackHandlers9, 0x24);
+ASSERT_SIZE(CallbackHandlers9, 0x24);
 
 #endif

@@ -6,5 +6,5 @@ MATCH void UI_MessageDispatchState(void) {
     StepHandlers8 handlers;
 
     handlers = g_UIMessageStateStepHandlers;
-    handlers.steps[g_UIMessageState.state]();
+    CALL_GUEST(handlers.steps[g_UIMessageState.state])();
 }

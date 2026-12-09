@@ -17,7 +17,7 @@ MATCH void Battle_UpdatePanel(void) {
     ModeHandlers8 handlers;
 
     handlers = g_BattlePanelModeHandlers;
-    handlers.modes[g_UIPanelCurrent->mode]();
+    CALL_GUEST(handlers.modes[g_UIPanelCurrent->mode])();
 }
 
 /* func_801E90FC */
@@ -602,7 +602,7 @@ MATCH void Battle_SlideOutEventPanel(void) {
 MATCH void Battle_UpdateMessagePanel(void) {
     StepHandlers4 table = g_BattleMessagePanelStepHandlers;
 
-    table.steps[g_UIPanelCurrent->state]();
+    CALL_GUEST(table.steps[g_UIPanelCurrent->state])();
 }
 
 /* func_801EA848 */

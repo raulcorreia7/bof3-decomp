@@ -58,7 +58,7 @@ MATCH static void Boss_RunBarrageEffect(void) {
     ModeHandlers10 handlers;
 
     handlers = D_800C1804;
-    handlers.modes[SELF(PartyMember)->header.mode]();
+    CALL_GUEST(handlers.modes[SELF(PartyMember)->header.mode])();
 }
 
 /* func_800C1A54 */

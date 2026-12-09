@@ -5,11 +5,11 @@
  */
 /* func_801E5824 */
 MATCH void Battle_UpdateEffects(void) {
-    ModeHandlers4 handlers;
-    Callback*     funcs;
-    BattleEffect* effect;
-    PartyMember*  target;
-    s32           i;
+    ModeHandlers4  handlers;
+    GuestCallback* funcs;
+    BattleEffect*  effect;
+    PartyMember*   target;
+    s32            i;
 
     handlers = g_BattleEffectModeHandlers;
     i        = 0;
@@ -21,7 +21,7 @@ MATCH void Battle_UpdateEffects(void) {
             D_801EC2E0 = effect;
             SELF_SET(effect);
             g_BattleEffectBattler = target;
-            funcs[effect->slot_mode]();
+            CALL_GUEST(funcs[effect->slot_mode])();
         }
         effect++;
         i += 1;
@@ -110,5 +110,5 @@ MATCH void Battle_RunBossEffect(void) {
     StepHandlers8 handlers;
 
     handlers = g_BattleBossEffectStepHandlers;
-    handlers.steps[D_801EC2E0->effect_type]();
+    CALL_GUEST(handlers.steps[D_801EC2E0->effect_type])();
 }
