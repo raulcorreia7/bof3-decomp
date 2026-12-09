@@ -62,7 +62,7 @@ ASSERT_OFFSET(SceneBandEffect, proj_z, 0x3E);
 ASSERT_SIZE(SceneBandEffect, 0x40);
 
 /* Data, in address order. */
-extern s32              D_1F800004;
+/* D_1F800004 declared in sys/scratchpad.h. */
 /* D_801D2708 */
 extern Callback         g_SceneBandEffectStates[SCN_EFFECT_STATE_STEP_COUNT];
 /* D_801D2714 */

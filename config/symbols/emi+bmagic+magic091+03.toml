@@ -1,5 +1,5 @@
 ["emi/bmagic/magic091/03"]
-g_BattleEffectPalette = { addr = 0x8003AC00, type = "u16", source = "the palette row the magic091 effect fills from g_BattlePalettes: entries 1 to 15 with the high bit set, entry 0 clear" }
+g_BattleEffectPalette = { addr = 0x8003AC00, type = "u16", alias = true, source = "the palette row the magic091 effect fills from g_BattlePalettes: entries 1 to 15 with the high bit set, entry 0 clear" }
 Battle_ApplyDamageFlags = { addr = 0x800A9610, type = "func", source = "Applies the damage flags to the selected battlers." }
 Battle_MarkDamaged = { addr = 0x800A9820, type = "func", alias = true, source = "Marks the selected battlers as damaged." }
 Battle_ProjectRange = { addr = 0x800AF764, type = "func", alias = true, source = "Projects the battle range to the screen." }

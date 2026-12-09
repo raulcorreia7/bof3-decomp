@@ -207,18 +207,18 @@ MATCH static void func_801F33D4(s32 size) {
         RotTransPers(&g_ScratchPadVectors[0], (s32*)&prim->x1, &depth, &flag);
         GFX_AddPrim(GFX_LAYER_SCENE_BACK, sizeof(LINE_F2));
         rim            = shade / 2;
-        D_1F800034_S16 = -0x3640;
-        D_1F800036_S16 = -0x2CC0;
+        SPAD_SCREEN[0] = -0x3640;
+        SPAD_SCREEN[1] = -0x2CC0;
         for (i = 0; i < 16; i++) {
             prim = GFX_CURSOR(LINE_F2);
             SetLineF2(prim);
             PSX_SET_SEMI_TRANSPARENT(prim);
             setRGB0(prim, rim, rim, rim);
-            g_ScratchPadVectors[0].vx = (u16)D_1F800034_S16 + ((rsin(i * 64) * radius) >> 10);
-            g_ScratchPadVectors[0].vy = (u16)D_1F800036_S16 + ((rcos(i * 64) * radius) >> 10);
+            g_ScratchPadVectors[0].vx = (u16)SPAD_SCREEN[0] + ((rsin(i * 64) * radius) >> 10);
+            g_ScratchPadVectors[0].vy = (u16)SPAD_SCREEN[1] + ((rcos(i * 64) * radius) >> 10);
             RotTransPers(&g_ScratchPadVectors[0], (s32*)&prim->x0, &depth, &flag);
-            g_ScratchPadVectors[0].vx = (u16)D_1F800034_S16 + ((rsin((i + 1) * 64) * radius) >> 10);
-            D_1F800016                = (u16)D_1F800036_S16 + ((rcos((i + 1) * 64) * radius) >> 10);
+            g_ScratchPadVectors[0].vx = (u16)SPAD_SCREEN[0] + ((rsin((i + 1) * 64) * radius) >> 10);
+            D_1F800016                = (u16)SPAD_SCREEN[1] + ((rcos((i + 1) * 64) * radius) >> 10);
             RotTransPers(&g_ScratchPadVectors[0], (s32*)&prim->x1, &depth, &flag);
             GFX_AddPrim(GFX_LAYER_SCENE_BACK, sizeof(LINE_F2));
         }
@@ -235,18 +235,18 @@ MATCH static void func_801F33D4(s32 size) {
         RotTransPers(&g_ScratchPadVectors[0], (s32*)&prim->x1, &depth, &flag);
         GFX_AddPrim(GFX_LAYER_SCENE_BACK, sizeof(LINE_F2));
         fade           = shade / 2;
-        D_1F800034_S16 = -0x3640;
-        D_1F800036_S16 = -0x2DC0;
+        SPAD_SCREEN[0] = -0x3640;
+        SPAD_SCREEN[1] = -0x2DC0;
         for (i = 16; i < 32; i++) {
             prim = GFX_CURSOR(LINE_F2);
             SetLineF2(prim);
             PSX_SET_SEMI_TRANSPARENT(prim);
             setRGB0(prim, fade, fade, fade);
-            g_ScratchPadVectors[0].vx = (u16)D_1F800034_S16 + ((rsin(i * 64) * radius) >> 10);
-            g_ScratchPadVectors[0].vy = (u16)D_1F800036_S16 + ((rcos(i * 64) * radius) >> 10);
+            g_ScratchPadVectors[0].vx = (u16)SPAD_SCREEN[0] + ((rsin(i * 64) * radius) >> 10);
+            g_ScratchPadVectors[0].vy = (u16)SPAD_SCREEN[1] + ((rcos(i * 64) * radius) >> 10);
             RotTransPers(&g_ScratchPadVectors[0], (s32*)&prim->x0, &depth, &flag);
-            g_ScratchPadVectors[0].vx = (u16)D_1F800034_S16 + ((rsin((i + 1) * 64) * radius) >> 10);
-            D_1F800016                = (u16)D_1F800036_S16 + ((rcos((i + 1) * 64) * radius) >> 10);
+            g_ScratchPadVectors[0].vx = (u16)SPAD_SCREEN[0] + ((rsin((i + 1) * 64) * radius) >> 10);
+            D_1F800016                = (u16)SPAD_SCREEN[1] + ((rcos((i + 1) * 64) * radius) >> 10);
             RotTransPers(&g_ScratchPadVectors[0], (s32*)&prim->x1, &depth, &flag);
             GFX_AddPrim(GFX_LAYER_SCENE_BACK, sizeof(LINE_F2));
         }

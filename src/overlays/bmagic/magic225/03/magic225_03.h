@@ -6,8 +6,6 @@
 #include "overlays/bmagic/bmagic.h"
 #include "overlays/battle/battle/15/battle_15.h"
 
-extern s32 D_1F80000C;
-
 typedef struct BMagicTemptationModeHandlers {
     Callback modes[4];
 } BMagicTemptationModeHandlers;
@@ -17,7 +15,6 @@ ASSERT_SIZE(BMagicTemptationModeHandlers, 0x10);
 /* D_801EEC04: the task's handlers by header.mode */
 extern BMagicTemptationModeHandlers g_BMagicTemptationModeHandlers;
 /* The scratchpad base as words: BMagic_TemptationDrawGlow stages its two radii and its shade there. */
-extern s32                          D_1F800000_WORD[];
 /* D_801F038C */
 extern RGBU8                        g_BMagicTemptationGlowColors[];
 /* D_801F0398 */

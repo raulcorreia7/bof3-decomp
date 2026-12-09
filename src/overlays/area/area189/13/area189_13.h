@@ -6,7 +6,7 @@
 
 #include "overlays/area/worlds/world04.h"
 /* The scratchpad work row the entry paths read. */
-extern s8* D_1F800010;
+/* D_1F800010 declared in sys/scratchpad.h. */
 /* ScratchPad.vectors[1], the second corner the cell draw projects, as its own symbol. */
 FAKE_ALIAS_DECL(SVECTOR D_1F80001C);
 /* The cell ordering-table rows: six 8-byte lists per grid row, head then tail. */

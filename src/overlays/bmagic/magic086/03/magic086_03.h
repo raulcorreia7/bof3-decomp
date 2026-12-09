@@ -8,7 +8,6 @@
 /* D_801EEC04 */
 extern BMagicSequenceModeHandlers g_BMagicOverlayModeHandlers;
 /* The first scratchpad word: the ring radius BMagic_BarrierDiscDraw stages. */
-extern s32                        D_1F800000_WORD[];
 
 void Effect_CountDownTickerAndStep(void);
 void Effect_CountUpAndStep(void);

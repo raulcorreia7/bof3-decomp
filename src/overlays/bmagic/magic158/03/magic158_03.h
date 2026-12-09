@@ -6,7 +6,6 @@
 #include "overlays/bmagic/bmagic.h"
 
 /* The angle cell the effect's sine and cosine pair share. */
-extern s16          D_1F800004;
 /* The tint rows the effect picks from: three bytes (red, green, blue) each. */
 extern u8           D_801EF76C[];
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */

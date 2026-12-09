@@ -28,7 +28,7 @@ extern u8      D_801181D0[];
 extern u8          D_801181D4[][4];
 extern AreaSprite* D_801181DC;
 FAKE_ALIAS_DECL(u8 D_80144ED0[]);
-extern u16 D_1F800034_U16[2];
+/* D_1F800034 viewed unsigned via SPAD_SCREEN_U16 in sys/scratchpad.h. */
 
 void Area_SparkUpdateMode(void);
 void Area_AdvanceActorStepOp(void);

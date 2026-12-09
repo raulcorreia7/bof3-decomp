@@ -125,14 +125,14 @@ MATCH void Scene_RunCageEscape(void) {
             s16  magnitude;
             s32* counter;
 
-            D_1F800010                = (s16*)(((AreaLoad*)g_AreaLoads[g_GameArea.area_id])->route_points + 0x12);
-            D_1F800010[0]             = RANDOM_MASK(0x7) - 3;
-            D_1F800010[magnitude = 1] = RANDOM_MASK(0x7) - 3;
-            camera                    = D_1F800010;
-            magnitude                 = 0x40;
-            counter                   = &g_PartyActors[2].angle.x;
-            counter[0]                = (camera[0] >= 0) ? 0x40 : -magnitude;
-            counter[1]                = (camera[1] >= 0) ? 0x40 : -magnitude;
+            g_ScratchPad.area_load_record = (s16*)(((AreaLoad*)g_AreaLoads[g_GameArea.area_id])->route_points + 0x12);
+            g_ScratchPad.area_load_record[0]             = RANDOM_MASK(0x7) - 3;
+            g_ScratchPad.area_load_record[magnitude = 1] = RANDOM_MASK(0x7) - 3;
+            camera                                       = g_ScratchPad.area_load_record;
+            magnitude                                    = 0x40;
+            counter                                      = &g_PartyActors[2].angle.x;
+            counter[0]                                   = (camera[0] >= 0) ? 0x40 : -magnitude;
+            counter[1]                                   = (camera[1] >= 0) ? 0x40 : -magnitude;
             if ((g_FrameCount & 0x3) == 0) {
                 SELF_SET((u8*)g_Actors);
                 g_Actors[0].direction = (g_Actors[0].direction + 1) & 0x3;
@@ -179,24 +179,24 @@ MATCH void Scene_RunCageEscape(void) {
 MATCH static void Scene_RockTrainCage(void) {
     u16* pad;
 
-    pad           = &g_PadStates[0].pressed;
-    D_1F800010    = (s16*)(((AreaLoad*)g_AreaLoads[g_GameArea.area_id])->route_points + 0x12);
-    D_1F800010[0] = 0;
+    pad                              = &g_PadStates[0].pressed;
+    g_ScratchPad.area_load_record    = (s16*)(((AreaLoad*)g_AreaLoads[g_GameArea.area_id])->route_points + 0x12);
+    g_ScratchPad.area_load_record[0] = 0;
     if ((*pad & PADLright) != 0u) {
-        D_1F800010[0] += 2;
+        g_ScratchPad.area_load_record[0] += 2;
         g_PartyActors[2].angle.x += 0x40;
     }
     if ((*pad & PADLleft) != 0u) {
-        D_1F800010[0] -= 2;
+        g_ScratchPad.area_load_record[0] -= 2;
         g_PartyActors[2].angle.x -= 0x40;
     }
-    D_1F800010[1] = 0;
+    g_ScratchPad.area_load_record[1] = 0;
     if ((*pad & PADLdown) != 0u) {
-        D_1F800010[1] += 2;
+        g_ScratchPad.area_load_record[1] += 2;
         g_PartyActors[2].angle.y += 0x40;
     }
     if ((*pad & PADLup) != 0u) {
-        D_1F800010[1] -= 2;
+        g_ScratchPad.area_load_record[1] -= 2;
         g_PartyActors[2].angle.y -= 0x40;
     }
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));

@@ -6,7 +6,7 @@
 MATCH void func_801B13BC(void) {
     u16  value;
     s32  flag;
-    u16* counter;
+    s16* counter;
     u16  value2;
     s32  flag2;
     s16* counter2;

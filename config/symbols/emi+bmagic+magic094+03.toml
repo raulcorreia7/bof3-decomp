@@ -1,5 +1,4 @@
 ["emi/bmagic/magic094/03"]
-D_1F800000_WORD = { addr = 0x1F800000, type = "s32", alias = true, field = "g_ScratchPad.cells.bytes", source = "ScratchPad.cells.words[0]: func_801EF710 stages the ring radius there for its rsin and rcos scaling." }
 Battle_ApplyDamageFlags = { addr = 0x800A9610, type = "func", source = "Applies the damage flags to the selected battlers." }
 Battle_MarkDamaged = { addr = 0x800A9820, type = "func", alias = true, source = "Marks the selected battlers as damaged." }
 Battle_FadePoisonedBattler = { addr = 0x800AF814, type = "func", alias = true, source = "Starts the palette fade of the battler at battler_index when it is poisoned: party members 0 to 2 from g_Game.members, enemies from g_BattleEnemies; does nothing for a blocked slot." }

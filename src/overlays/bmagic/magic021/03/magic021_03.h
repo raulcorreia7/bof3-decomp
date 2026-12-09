@@ -5,9 +5,6 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern s16 g_ScratchPadHalves;
-extern s16 D_1F800004;
-
 /* D_801EFE08 */
 extern Callback     g_BMagicBonebreakMoteHandlers[];
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */

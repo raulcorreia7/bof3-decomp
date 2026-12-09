@@ -135,7 +135,7 @@ MATCH void BMagic_LightningBoltDrawArcs(void) {
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
-    d                            = g_ScratchPadHalves;
+    d                            = &g_ScratchPadHalves;
     vec                          = g_ScratchPadVectorHalves;
     d[0]                         = 0x80;
     D_1F800002                   = ((SELF(PartyMember)->param.timer + 2) & 0xF) << 8;
@@ -153,9 +153,9 @@ MATCH void BMagic_LightningBoltDrawArcs(void) {
             PSX_SET_SEMI_TRANSPARENT(prim);
             RotTransPers(g_ScratchPadVectors, (s32*)&prim->x0, &p, &flag);
             if RANDOM_MASK (1) {
-                g_ScratchPadHalves[0] = RANDOM_MASK(0x1F) + 0xA0;
+                g_ScratchPadHalves = RANDOM_MASK(0x1F) + 0xA0;
             } else {
-                g_ScratchPadHalves[0] = 0xA0 - RANDOM_MASK(0x1F);
+                g_ScratchPadHalves = 0xA0 - RANDOM_MASK(0x1F);
             }
             page    = (SELF(PartyMember)->param.timer + i + 2) & 0xF;
             vec[0]  = 0;

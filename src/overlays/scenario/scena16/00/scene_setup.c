@@ -213,7 +213,8 @@ MATCH static void Scene_RunMineIntro(void) {
         }
 
         case 1:
-            UI_TextDraw(122, 100, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, MEM_PTR(u8, SCENA16_VRAM_BASE + SCENA16_D_80010020));
+            UI_TextDraw(122, 100, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
+                        MEM_PTR(u8, SCENA16_VRAM_BASE + g_TextArenaOffsets[16]));
             if (WINDOW_EFFECT_IDLE()) {
                 g_ScenarioState.timer    = 0u;
                 g_ScenarioState.sub_step = (g_ScenarioState.sub_step + 1u);
@@ -225,7 +226,8 @@ MATCH static void Scene_RunMineIntro(void) {
 
             *timer = (*timer + 1u);
             SsSetMVol((s16)*timer, (s16)*timer);
-            UI_TextDraw(122, 100, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, MEM_PTR(u8, SCENA16_VRAM_BASE + SCENA16_D_80010020));
+            UI_TextDraw(122, 100, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
+                        MEM_PTR(u8, SCENA16_VRAM_BASE + g_TextArenaOffsets[16]));
             if (*timer == 127u) {
                 UI_ModeSet(UI_MODE_FADE_OUT);
                 *timer                   = 0u;
@@ -237,7 +239,7 @@ MATCH static void Scene_RunMineIntro(void) {
         case 3:
             if (WINDOW_EFFECT_BUSY()) {
                 UI_TextDraw(122, 100, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
-                            MEM_PTR(u8, SCENA16_VRAM_BASE + SCENA16_D_80010020));
+                            MEM_PTR(u8, SCENA16_VRAM_BASE + g_TextArenaOffsets[16]));
                 break;
             }
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
@@ -273,7 +275,8 @@ MATCH static void Scene_RunMineIntro(void) {
         }
 
         case 6:
-            UI_TextDraw(80, 80, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, MEM_PTR(u8, SCENA16_VRAM_BASE + SCENA16_D_80010022));
+            UI_TextDraw(80, 80, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
+                        MEM_PTR(u8, SCENA16_VRAM_BASE + g_TextArenaOffsets[17]));
             if (WINDOW_EFFECT_IDLE()) {
                 g_ScenarioState.timer    = 0x7Fu;
                 g_ScenarioState.sub_step = (g_ScenarioState.sub_step + 1u);
@@ -283,7 +286,8 @@ MATCH static void Scene_RunMineIntro(void) {
         case 7: {
             u16* timer = &g_ScenarioState.timer;
 
-            UI_TextDraw(80, 80, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, MEM_PTR(u8, SCENA16_VRAM_BASE + SCENA16_D_80010022));
+            UI_TextDraw(80, 80, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
+                        MEM_PTR(u8, SCENA16_VRAM_BASE + g_TextArenaOffsets[17]));
             *timer = (*timer - 1u);
             if (*timer == 0u) {
                 UI_ModeSet(UI_MODE_FADE_OUT);
@@ -297,7 +301,7 @@ MATCH static void Scene_RunMineIntro(void) {
 
             if (WINDOW_EFFECT_BUSY()) {
                 UI_TextDraw(80, 80, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
-                            MEM_PTR(u8, SCENA16_VRAM_BASE + SCENA16_D_80010022));
+                            MEM_PTR(u8, SCENA16_VRAM_BASE + g_TextArenaOffsets[17]));
                 break;
             }
             Game_RequestAreaChange(AREA_ID_DAUNA_MINE_INTRO, TO_COORD(68), TO_COORD(8), FACING_DOWN);
@@ -372,7 +376,8 @@ MATCH static void Scene_RunTitleIntro(void) {
             break;
 
         case 1:
-            UI_TextDraw(80, 80, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, MEM_PTR(u8, SCENA16_VRAM_BASE + SCENA16_D_80010004));
+            UI_TextDraw(80, 80, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
+                        MEM_PTR(u8, SCENA16_VRAM_BASE + g_TextArenaOffsets[2]));
             if (WINDOW_EFFECT_IDLE()) {
                 g_ScenarioState.timer    = 0x7Fu;
                 g_ScenarioState.sub_step = (g_ScenarioState.sub_step + 1u);
@@ -381,7 +386,8 @@ MATCH static void Scene_RunTitleIntro(void) {
 
         case 2: {
             u16* timer;
-            UI_TextDraw(80, 80, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, MEM_PTR(u8, SCENA16_VRAM_BASE + SCENA16_D_80010004));
+            UI_TextDraw(80, 80, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
+                        MEM_PTR(u8, SCENA16_VRAM_BASE + g_TextArenaOffsets[2]));
             timer = &g_ScenarioState.timer;
             if (--*timer == 0u) {
                 UI_ModeSet(UI_MODE_FADE_OUT);
@@ -393,7 +399,7 @@ MATCH static void Scene_RunTitleIntro(void) {
         case 3:
             if (WINDOW_EFFECT_BUSY()) {
                 UI_TextDraw(80, 80, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
-                            MEM_PTR(u8, SCENA16_VRAM_BASE + SCENA16_D_80010004));
+                            MEM_PTR(u8, SCENA16_VRAM_BASE + g_TextArenaOffsets[2]));
                 break;
             }
 
@@ -425,7 +431,8 @@ MATCH static void Scene_RunTitleIntro(void) {
 
         case 5: {
             u16* timer;
-            UI_TextDraw(72, 80, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, MEM_PTR(u8, SCENA16_VRAM_BASE + SCENA16_D_80010006));
+            UI_TextDraw(72, 80, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
+                        MEM_PTR(u8, SCENA16_VRAM_BASE + g_TextArenaOffsets[3]));
             timer = &g_ScenarioState.timer;
             if (++*timer == 32u) {
                 Scene_RestorePalette();
@@ -439,7 +446,8 @@ MATCH static void Scene_RunTitleIntro(void) {
 
         case 6: {
             u16* timer;
-            UI_TextDraw(72, 80, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, MEM_PTR(u8, SCENA16_VRAM_BASE + SCENA16_D_80010006));
+            UI_TextDraw(72, 80, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
+                        MEM_PTR(u8, SCENA16_VRAM_BASE + g_TextArenaOffsets[3]));
             timer = &g_ScenarioState.timer;
             if (--*timer == 0u) {
                 g_ScenarioState.sub_step = (g_ScenarioState.sub_step + 1u);
@@ -453,7 +461,7 @@ MATCH static void Scene_RunTitleIntro(void) {
             timer = &g_ScenarioState.timer;
             if (--*timer != 0u) {
                 UI_TextDraw(72, 80, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
-                            MEM_PTR(u8, SCENA16_VRAM_BASE + SCENA16_D_80010006));
+                            MEM_PTR(u8, SCENA16_VRAM_BASE + g_TextArenaOffsets[3]));
                 GFX_PaletteCopyCapped((u8)*timer);
                 break;
             }
@@ -560,7 +568,7 @@ MATCH static void Scene_RunMineDiscovery(void) {
             *progress = (0x130u - g_ScenarioState.timer);
             if (*progress < 191u) {
                 UI_TextDraw(72, 80, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
-                            MEM_PTR(u8, SCENA16_VRAM_BASE + SCENA16_D_80010006));
+                            MEM_PTR(u8, SCENA16_VRAM_BASE + g_TextArenaOffsets[3]));
                 if (*progress < 32u) {
                     GFX_PaletteCopyCapped((*progress & BYTE_MASK));
                 } else if (*progress == 32u) {
@@ -656,7 +664,8 @@ MATCH static void Scene_RunMineDiscovery(void) {
             break;
 
         case 10:
-            UI_TextDraw(70, 100, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, MEM_PTR(u8, SCENA16_VRAM_BASE + SCENA16_D_80010008));
+            UI_TextDraw(70, 100, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
+                        MEM_PTR(u8, SCENA16_VRAM_BASE + g_TextArenaOffsets[4]));
             if (WINDOW_EFFECT_IDLE()) {
                 g_ScenarioState.timer    = 0x7Fu;
                 g_ScenarioState.sub_step = (g_ScenarioState.sub_step + 1u);
@@ -666,7 +675,8 @@ MATCH static void Scene_RunMineDiscovery(void) {
         case 11: {
             u16* timer;
 
-            UI_TextDraw(70, 100, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, MEM_PTR(u8, SCENA16_VRAM_BASE + SCENA16_D_80010008));
+            UI_TextDraw(70, 100, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
+                        MEM_PTR(u8, SCENA16_VRAM_BASE + g_TextArenaOffsets[4]));
             timer  = &g_ScenarioState.timer;
             *timer = (*timer - 1u);
             if (*timer != 0u) {
@@ -683,7 +693,7 @@ MATCH static void Scene_RunMineDiscovery(void) {
                 g_ScenarioState.sub_step = 0u;
             } else {
                 UI_TextDraw(70, 100, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
-                            MEM_PTR(u8, SCENA16_VRAM_BASE + SCENA16_D_80010008));
+                            MEM_PTR(u8, SCENA16_VRAM_BASE + g_TextArenaOffsets[4]));
             }
             break;
     }

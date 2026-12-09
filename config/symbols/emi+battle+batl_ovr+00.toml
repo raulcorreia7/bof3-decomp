@@ -1,5 +1,5 @@
 ["emi/battle/batl_ovr/00"]
-g_BattleEffectPalette = { addr = 0x8003AC00, type = "u16", size = 0x200, source = "The 256 halfword palette entries the battle overlay converts to grayscale." }
+g_BattleEffectPalette = { addr = 0x8003AC00, type = "u16", size = 0x200, alias = true, source = "The 256 halfword palette entries the battle overlay converts to grayscale." }
 Battle_ClearEnemyBattlers = { addr = 0x800ACF80, type = "func", source = "Defined in a sibling battle image; called from here." }
 Battle_ClearEffectSlots = { addr = 0x801E5A38, type = "func", source = "Defined in a sibling battle image; called from here." }
 Battle_DispatchGameOverStep = { addr = 0x801EEC04, type = "func", source = "dispatches g_BattleGameOverStepHandlers" }

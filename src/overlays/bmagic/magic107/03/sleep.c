@@ -140,7 +140,7 @@ MATCH static void BMagic_SleepDrawStem(void) {
     g_ScratchPad.vectors[2].vz = 384;
     RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (s32*)&prim->x0,
                   (s32*)&prim->x1, (s32*)&prim->x2, &depth, &flag);
-    shade  = &D_1F80000C;
+    shade  = &SCRATCH_PAD_WORD3;
     *shade = SELF(PartyMember)->timer * 6;
     setRGB0(prim, *shade, *shade, *shade);
     setRGB1(prim, *shade, *shade, *shade);

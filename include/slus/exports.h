@@ -51,8 +51,10 @@ typedef enum XAState {
     SND_XA_STATE_COUNT         = 9,
 } XAState;
 
-/* The area message table offset the HUD value text reads (AREA_MESSAGE_TABLE slot 4). */
-extern u16 D_80010008;
+/* The area message table offsets in PSX_ARENA_TEXT (slots 2 and 4). */
+FAKE_ALIAS_DECL(u16 g_TextArenaOffsets[]);
+FAKE_ALIAS_DECL(s32 D_80010004);
+FAKE_ALIAS_DECL(u16 D_80010008);
 /* 0x80143xxx: shared area and UI state. */
 
 /* One list of the cell ordering table: its first and its last packet. */

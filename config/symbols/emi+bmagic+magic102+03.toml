@@ -1,5 +1,4 @@
 ["emi/bmagic/magic102/03"]
-D_1F800034_U16 = { addr = 0x1F800034, type = "u16", size = 0x4, alias = true, field = "g_ScratchPad.screen[0]", source = "ScratchPad.unk_34 read as unsigned halfwords x and y: the output RotTransPers writes." }
 Battle_MarkDamaged = { addr = 0x800A9820, type = "func", alias = true, source = "Marks the selected battlers as damaged." }
 Battle_SlotIsBlocked = { addr = 0x801DB524, type = "func", alias = true, source = "Tells whether a battler slot can not be selected." }
 Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer, state and flag byte of the shared BattleEffect work record; every effect countdown calls it first. battle/03 owns the body." }

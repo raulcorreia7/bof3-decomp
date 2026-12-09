@@ -5,9 +5,6 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern s16 g_ScratchPadHalves;
-extern s16 D_1F800004;
-
 /* D_801F0EF0 */
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
 /* D_801F0F1C */

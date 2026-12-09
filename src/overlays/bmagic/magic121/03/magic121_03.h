@@ -6,7 +6,6 @@
 #include "overlays/bmagic/bmagic.h"
 
 /* The two staged screen points: the target (+0x04) and the start (+0x00). */
-extern s16 D_1F800008[];
 
 /* Draws one flickering bolt of the dragon breath. */
 #define MAGIC121_DRAW_BOLT(COUNT, TURN)                                                                                \

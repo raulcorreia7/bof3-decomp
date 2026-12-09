@@ -63,8 +63,8 @@ reason = "Scene_BoatSwayUpdate reads uninitialized local entity ($v0 holds g_Sel
 [[kept]]
 file = "src/engine/slus/slus.h"
 kind = "conditional"
-count = 2
-reason = "COPY_KERNEL_ENTRY and D_800327A0 guard PS1 assembly copy-kernel/low-RAM LZ77 symbols for native 64-bit C model builds"
+count = 1
+reason = "COPY_KERNEL_ENTRY guards PS1 assembly copy-kernel symbol for native 64-bit C model builds"
 
 [[kept]]
 file = "src/overlays/battle/battle/03/battle_turns.c"

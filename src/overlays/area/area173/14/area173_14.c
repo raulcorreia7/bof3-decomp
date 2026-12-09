@@ -245,7 +245,7 @@ MATCH static void Area_MyriaStationDoorDrawPart(s32 frame) {
     if (part >= D_801F52E9[frame][0]) {
         return;
     }
-    slot = D_1F800034_U16;
+    slot = SPAD_SCREEN_U16;
     while (part < D_801F52E9[frame][0]) {
         prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);

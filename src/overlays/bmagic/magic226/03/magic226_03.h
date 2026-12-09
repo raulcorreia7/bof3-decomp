@@ -6,7 +6,6 @@
 #include "overlays/bmagic/bmagic.h"
 
 /* The scratch angle cell the meteor arc sets and reads. */
-extern s16 D_1F800004;
 
 /* D_801F0C44 */
 extern Callback g_BMagicMeteorStrikeStepHandlers[];

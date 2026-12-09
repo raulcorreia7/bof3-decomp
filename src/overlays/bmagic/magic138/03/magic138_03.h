@@ -5,8 +5,6 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern u16 g_BattleEffectPalette[256];
-
 void Effect_TickDownAndClear(void);
 
 void BMagic_MainCannonStart(void);

@@ -248,7 +248,7 @@ MATCH void Effect_DrawBolt(void) {
     u8       page;
     s32      i;
 
-    d                            = g_ScratchPadHalves;
+    d                            = &g_ScratchPadHalves;
     vec                          = g_ScratchPadVectorHalves;
     d[0]                         = 0x40;
     D_1F800002                   = ((SELF(PartyMember)->param.timer + 2) & 0xF) << 8;
@@ -271,9 +271,9 @@ MATCH void Effect_DrawBolt(void) {
             PSX_SET_SEMI_TRANSPARENT(prim);
             RotTransPers(g_ScratchPadVectors, (s32*)&prim->x0, &p, &flag);
             if RANDOM_MASK (1) {
-                g_ScratchPadHalves[0] = RANDOM_MASK(0x1F) + 0x40;
+                g_ScratchPadHalves = RANDOM_MASK(0x1F) + 0x40;
             } else {
-                g_ScratchPadHalves[0] = 0x40 - RANDOM_MASK(0x1F);
+                g_ScratchPadHalves = 0x40 - RANDOM_MASK(0x1F);
             }
             page     = (SELF(PartyMember)->param.timer + i + 2) & 0xF;
             point[0] = 0;

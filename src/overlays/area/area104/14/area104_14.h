@@ -25,7 +25,7 @@ extern Callback        g_AreaSubStepHandlers[];
 extern u8 D_801F6AA0[];
 #define AREA_HUD_SPRITE_CELLS D_801F6AA0
 /* The word the torch flame's palette swap writes each eighth frame. */
-extern u16      D_800396C6;
+/* D_800396C6 declared in area/area.h. */
 extern Callback D_801F6B10[];
 extern Callback D_801F6B18[];
 
@@ -49,7 +49,7 @@ extern WorldMapMarker D_801F6AF8[6];
 s32 Area_TestStepHooks(s32 handler_x, s32 handler_y);
 
 /* The area CLUT: the first 32 entries of the palette mirror at GAME_PALETTE_MIRROR. */
-extern u16 D_800396C0[];
+/* D_800396C0 declared in area/area.h. */
 
 /* The transfer queue's row and window tables (GFX_UpdateTransferQueue). */
 /* The area overlay code base (AreaHandlerRecord.code_base). */

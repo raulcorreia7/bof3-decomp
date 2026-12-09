@@ -277,16 +277,8 @@ typedef s8 (*ActorMovementCallback)(void* entry, s8 dir_x, s8 dir_y, s16 vz_star
 
 /* Data. */
 
-/* Retail data D_80180000-D_801DFFFF and scratchpad (one declaration each). */
-extern u8  D_1F800004;
-extern u32 D_1F80000C;
-
-/* Retail data below D_80145000 (one declaration each). */
-extern s32 D_80010004;
-#if TARGET_PSX || !defined(D_800327A0)
-extern EMIDecodeContext D_800327A0[];
-#endif
-extern u8 D_800E3800;
+/* Scratchpad and low-RAM arena aliases live in sys/scratchpad.h, slus/exports.h, and area/area.h. */
+FAKE_ALIAS_DECL(EMIDecodeContext D_800327A0[]);
 
 /* D_80143740 */
 extern u32           g_AreaCellPackets[];
@@ -950,7 +942,7 @@ void        UI_MessageAnswerSet13(void);
 void        UI_MessageAnswerSet14(void);
 void        UI_MessageAnswerSet15(void);
 /* The cell record the tile-ring draw is working on. */
-extern s8*  D_1F800010;
+/* D_1F800010 declared in sys/scratchpad.h. */
 void        func_8015642C(u8* obj, s32 x, s32 y);
 void        func_8015684C(u32* record, s32 cell_x, s32 cell_y);
 void        func_801569B8(u8* record, s32 cell_x, s32 cell_y);

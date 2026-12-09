@@ -7,7 +7,6 @@
 
 #define EFFECT_TICK_INCREMENT 1
 #define EFFECT_TICK_LIMIT     0xC0
-extern s32 D_1F80000C;
 
 /* func_801EEFD4 */
 void BMagic_SleepWaveMatrix(void);

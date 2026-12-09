@@ -320,14 +320,13 @@ typedef struct FishingThreshold {
 
 ASSERT_SIZE(FishingThreshold, 0x1a);
 
-extern s16 D_800396C0;
-extern s16 D_800396FE;
+/* D_800396C0 and D_800396FE declared in area/area.h. */
 /* D_800F724C */
-extern u8  s_ShopMode;
+extern u8 s_ShopMode;
 /* D_800F724D */
-extern u8  g_FishingShopStep;
-extern u8  D_800F724E;
-extern u8  D_800F724F;
+extern u8 g_FishingShopStep;
+extern u8 D_800F724E;
+extern u8 D_800F724F;
 FAKE_ALIAS_DECL(u8 D_8014403D);
 FAKE_ALIAS_DECL(u8 D_80144125);
 FAKE_ALIAS_DECL(u16 D_80144154);

@@ -635,8 +635,8 @@ MATCH void Area_ZubloSceneDrawPatch(s32 phase) {
     if ((g_AreaDrawFlags & AREA_DRAW_CELL_LAYERS) == 0) {
         return;
     }
-    D_1F800034_U16[0] = (SELF(Actor)->pos.x.fixed >> 9) - AREA_CELL_ORIGIN;
-    D_1F800034_U16[1] = (SELF(Actor)->pos.y.fixed >> 9) - AREA_CELL_ORIGIN;
+    SPAD_SCREEN_U16[0] = (SELF(Actor)->pos.x.fixed >> 9) - AREA_CELL_ORIGIN;
+    SPAD_SCREEN_U16[1] = (SELF(Actor)->pos.y.fixed >> 9) - AREA_CELL_ORIGIN;
     for (i = 0; i < 16; i++) {
         GFX_SET_DRAW_MODE(getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256));
         cell_y = i >> 2;
@@ -647,30 +647,30 @@ MATCH void Area_ZubloSceneDrawPatch(s32 phase) {
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
 
-        x                         = D_1F800034_U16[0] + cell_x * 128 - 0x40;
-        y                         = D_1F800034_U16[1] + cell_y * 128 - 0x40;
+        x                         = SPAD_SCREEN_U16[0] + cell_x * 128 - 0x40;
+        y                         = SPAD_SCREEN_U16[1] + cell_y * 128 - 0x40;
         g_ScratchPadVectors[0].vx = x;
         g_ScratchPadVectors[0].vy = y;
         height                    = Area_HeightSample((x + 0x4000) << 9, (y + 0x4000) << 9);
         g_ScratchPadVectors[0].vz = (-height / 2) - (D_801F5994[i].shade[0] * SELF(Actor)->sort_key) / 128;
 
-        x                         = D_1F800034_U16[0] + cell_x * 128 + 0x40;
-        y                         = D_1F800034_U16[1] + cell_y * 128 - 0x40;
+        x                         = SPAD_SCREEN_U16[0] + cell_x * 128 + 0x40;
+        y                         = SPAD_SCREEN_U16[1] + cell_y * 128 - 0x40;
         row_step                  = cell_y * 128;
         g_ScratchPadVectors[1].vx = x;
         g_ScratchPadVectors[1].vy = y;
         height                    = Area_HeightSample((x + 0x4000) << 9, (y + 0x4000) << 9);
         g_ScratchPadVectors[1].vz = (-height / 2) - (D_801F5994[i].shade[1] * SELF(Actor)->sort_key) / 128;
 
-        x                         = D_1F800034_U16[0] + cell_x * 128 - 0x40;
-        y                         = D_1F800034_U16[1] + cell_y * 128 + 0x40;
+        x                         = SPAD_SCREEN_U16[0] + cell_x * 128 - 0x40;
+        y                         = SPAD_SCREEN_U16[1] + cell_y * 128 + 0x40;
         g_ScratchPadVectors[2].vx = x;
         g_ScratchPadVectors[2].vy = y;
         height                    = Area_HeightSample((x + 0x4000) << 9, (y + 0x4000) << 9);
         g_ScratchPadVectors[2].vz = (-height / 2) - (D_801F5994[i].shade[2] * SELF(Actor)->sort_key) / 128;
 
-        x                         = D_1F800034_U16[0] + cell_x * 128 + 0x40;
-        y                         = D_1F800034_U16[1] + row_step + 0x40;
+        x                         = SPAD_SCREEN_U16[0] + cell_x * 128 + 0x40;
+        y                         = SPAD_SCREEN_U16[1] + row_step + 0x40;
         g_ScratchPadVectors[3].vx = x;
         g_ScratchPadVectors[3].vy = y;
         height                    = Area_HeightSample((x + 0x4000) << 9, (y + 0x4000) << 9);
@@ -850,7 +850,7 @@ MATCH static void Area_ColumnDrawRing(s32 radius) {
     z = (s16)Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) / 2;
     z = -z;
     setVector(&g_ScratchPadVectors[0], x, y, z);
-    RotTransPers(g_ScratchPadVectors, (s32*)D_1F800034_U16, &depth, &flag);
+    RotTransPers(g_ScratchPadVectors, (s32*)SPAD_SCREEN_U16, &depth, &flag);
 
     tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256);
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, tpage, NULL);
@@ -861,9 +861,9 @@ MATCH static void Area_ColumnDrawRing(s32 radius) {
         tile = GFX_CURSOR(TILE_1);
         SetTile1(tile);
         PSX_SET_SEMI_TRANSPARENT(tile);
-        tile->x0  = D_1F800034_U16[0] + ((rsin(i << 7) * radius) >> 14);
+        tile->x0  = SPAD_SCREEN_U16[0] + ((rsin(i << 7) * radius) >> 14);
         offset    = ((rcos(i << 7) * radius) >> 15) + 8;
-        tile->y0  = D_1F800034_U16[1] + offset;
+        tile->y0  = SPAD_SCREEN_U16[1] + offset;
         shade     = radius ^ 0x3F;
         alternate = shade << 1;
         setRGB0(tile, alternate, alternate * (g_FrameCount & 1), shade * (g_FrameCount & 1));

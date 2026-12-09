@@ -9,9 +9,6 @@
 /* D_801EEC04 */
 extern BMagicSequenceModeHandlers g_BMagicOverlayModeHandlers;
 
-extern s16 g_ScratchPadHalves;
-extern s16 D_1F800004;
-
 /* func_801F026C */
 void      BMagic_BuffSpikeDraw(void);
 /* The modifier byte of each action record (0x14-byte stride). */

@@ -41,12 +41,12 @@ ASSERT_SIZE(ScratchPadCells, SCRATCH_PAD_CELLS_SIZE);
 /* One scratchpad object for every mode. */
 typedef struct ScratchPad {
     /* 0x000 */ ScratchPadCells cells;
-    /* 0x010 */ s16*            area_load_record; /* the pointer cell a scene or draw pass walks */
-    /* 0x014 */ SVECTOR         vectors[4];
-    /* 0x034 */ s16             screen[2];   /* the RotTransPers result: projected x and y */
-    /* 0x038 */ s16             emit_extent; /* the area emit pair extent */
-    /* 0x03A */ s16             emit_mode;   /* the area emit pair mode */
-    /* 0x03C */ u8              unk_3C[4];
+    /* 0x010 */ s16* volatile area_load_record; /* the pointer cell a scene or draw pass walks */
+    /* 0x014 */ SVECTOR vectors[4];
+    /* 0x034 */ s16     screen[2];   /* the RotTransPers result: projected x and y */
+    /* 0x038 */ s16     emit_extent; /* the area emit pair extent */
+    /* 0x03A */ s16     emit_mode;   /* the area emit pair mode */
+    /* 0x03C */ u8      unk_3C[4];
     /* 0x040 */ union {
         s16 xy[2];
         s32 word;
@@ -86,11 +86,28 @@ FAKE_ALIAS_DECL(s16 g_ScratchPadVectorHalves[]);
     g_ScratchPadVectors[2].vx = FIXED_MUL(rsin(angle), (radius)); \
     g_ScratchPadVectors[2].vy = FIXED_MUL(rcos(angle), (radius))
 
+/* ScratchPad.cells and screen aliases declared once here; bound in match.h on host. */
+FAKE_ALIAS_DECL(s16 g_ScratchPadHalves);
+FAKE_ALIAS_DECL(s32 g_ScratchPadWords[]);
+FAKE_ALIAS_DECL(s32 g_ScratchPadWord1);
+FAKE_ALIAS_DECL(s32 g_ScratchPadWord2);
+FAKE_ALIAS_DECL(s16 D_1F800002);
+FAKE_ALIAS_DECL(s16 D_1F800004);
+FAKE_ALIAS_DECL(s16 D_1F800008);
+FAKE_ALIAS_DECL(s16 D_1F80000C);
+FAKE_ALIAS_DECL(u16 D_1F80000E);
+FAKE_ALIAS_DECL(s8* D_1F800010);
 FAKE_ALIAS_DECL(s16 D_1F800016);
 FAKE_ALIAS_DECL(s16 D_1F800018);
-extern s16 D_1F800034[6];
+FAKE_ALIAS_DECL(s16 D_1F800034[6]);
 /* ScratchPad.emit_extent/emit_mode: the area emit pair extent and its mode. */
 FAKE_ALIAS_DECL(s16 D_1F800038);
 FAKE_ALIAS_DECL(s16 D_1F80003A);
+
+/* Typed views of ScratchPad.screen as s16[] / u16[]. */
+#define SPAD_WORDS       g_ScratchPadWords
+#define SPAD_SCREEN      D_1F800034
+#define SPAD_SCREEN_U16  ((u16*)D_1F800034)
+#define SPAD_SCREEN_VU16 ((volatile u16*)D_1F800034)
 
 #endif

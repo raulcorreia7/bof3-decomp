@@ -31,9 +31,9 @@ typedef unsigned char u8;
 void LZ77_DecodeBegin(u8* dest);
 int  LZ77_DecodeStep(void);
 u8   D_8016432C;
-unsigned int D_800327A0[16];
-#define CONTEXT_DEST  ((u8*)D_800327A0[0])
-#define CONTEXT_STATE D_800327A0[4]
+unsigned int test_lz77_ctx[16];
+#define CONTEXT_DEST  ((u8*)test_lz77_ctx[0])
+#define CONTEXT_STATE test_lz77_ctx[4]
 
 static u8* slurp(const char* path, long* size) {
     FILE* fh = fopen(path, "rb");
@@ -161,6 +161,11 @@ def harness(tmp_path_factory: pytest.TempPathFactory) -> Path:
         pytest.skip("no 32-bit host compiler")
     main = work / "main.c"
     main.write_text("#define WINDOW_PAD 0x800\n#define WINDOW 0x400\n" + HARNESS)
+    seam = work / "seam.h"
+    seam.write_text(
+        "extern unsigned int test_lz77_ctx[16];\n"
+        "#define D_800327A0 ((EMIDecodeContext*)test_lz77_ctx)\n"
+    )
     objs = []
     exe = work / "model"
     game = [
@@ -173,6 +178,8 @@ def harness(tmp_path_factory: pytest.TempPathFactory) -> Path:
         "-DLANGUAGE_C",
         "-D_LANGUAGE_C",
         "-O1",
+        "-include",
+        str(seam),
         "-I" + str(ROOT / "src"),
         "-I" + str(ROOT / "include"),
         "-isystem",

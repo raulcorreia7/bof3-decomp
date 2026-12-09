@@ -120,7 +120,7 @@ ASSERT_SIZE(SceneSampleEffect, 0x10E0);
 
 /* One row of the per-slot effect arrays. */
 
-extern s16* volatile D_1F800010;
+/* D_1F800010 lives in ScratchPad.area_load_record. */
 /* D_801448FC */
 /* D_801448FF */
 /* D_80144900 */

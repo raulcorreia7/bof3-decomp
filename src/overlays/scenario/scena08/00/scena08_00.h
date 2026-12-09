@@ -10,7 +10,7 @@
 #define SCRATCH_ROW_STRIDE 0x28
 #define SCRATCH_ROW_OFFSET 0x00
 
-extern u16 D_800E4C1E;
+/* D_800E4C1E declared in area/area.h. */
 FAKE_ALIAS_DECL(u8 D_80144EC8[]);
 /* D_801FE894 */
 /* D_801FE8D0 */

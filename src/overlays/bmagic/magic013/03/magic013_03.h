@@ -5,8 +5,6 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern s32 D_1F800004;
-
 /* D_801F03C0 */
 extern u8           g_BMagicSnapWaveAngles[];
 extern Callback     g_BMagicSnapSparkStepHandlers[];

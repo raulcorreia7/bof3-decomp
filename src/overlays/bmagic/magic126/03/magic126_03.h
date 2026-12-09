@@ -5,9 +5,6 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern s16 D_1F800004;
-extern s16 g_ScratchPadHalves;
-
 /* The effects the task spawns: header.mode picks the routine g_BMagicEffectModeHandlers runs. */
 typedef enum BMagicShadowBreathEffectMode {
     BMAGIC_SHADOW_BREATH_EFFECT_GLOW,

@@ -5,8 +5,6 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern s16 D_1F800004;
-
 typedef struct BMagicBenedictionStepHandlers {
     Callback steps[4];
 } BMagicBenedictionStepHandlers;
