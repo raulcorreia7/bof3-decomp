@@ -1,0 +1,36 @@
+# Public header include layers (L0..L10) and pure format headers.
+# Checked by tools/checks/include_layers.py.
+# A header in include/ may include only its own folder/unit and strictly lower layers.
+
+[layers]
+"psyq" = 0
+"types.h" = 1
+"common" = 2
+"psx" = 2
+"match" = 2
+"msg" = 2
+"audio" = 3
+"gfx" = 3
+"sys" = 3
+"common.h" = 4
+"area" = 4
+"game" = 5
+"battle" = 6
+"scenario" = 7
+"menu" = 8
+"slus" = 9
+"game.h" = 10
+
+[format]
+headers = [
+  "include/sys/cd_format.h",
+  "include/sys/emi.h",
+  "include/sys/lz77.h",
+  "include/sys/str.h",
+  "include/audio/bank.h",
+  "include/audio/bgm.h",
+  "include/audio/se.h",
+  "include/audio/sep.h",
+  "include/audio/vab.h",
+]
+allowed_includes = ["types.h"]

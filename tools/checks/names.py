@@ -24,8 +24,8 @@ defines no C body under the row name and ``config/symbols/<image>.toml`` names i
 checks the images whose layout or symbol table the change touches; without it, every image.
 ``tools/symbol.py rename`` moves the row and the unit file.
 
-A function takes the tag of the module it is linked in. ``docs/naming.md`` lists each folder's tags
-in its two tag tables; a function defined in a folder under those tables whose prefix is not one of
+A function takes the tag of the module it is linked in. ``config/naming_tags.toml`` lists each
+folder's allowed tags; a function defined in a folder under that config whose prefix is not one of
 that folder's tags fails (``Camera_Update`` in ``field/camera`` passes, ``Party_Load`` in
 ``emi/loader`` does not). No mismatch is listed: every one fails.
 
@@ -55,7 +55,7 @@ from bof3.resolve.layout import target_of
 from harness.cparse import mask as without_comments
 
 BASELINE = Path("config/kept/address_names.toml")
-NAMING = Path("docs/naming.md")
+TAGS_CONFIG = Path("config/naming_tags.toml")
 ROOTS = ("include", "src")
 SUFFIXES = (".c", ".h", ".inc")
 
@@ -161,9 +161,12 @@ PREFIXES = (
 )
 
 
-TAG_ROW = re.compile(r"^\|([^|]*)\|([^|]*)\|([^|]*)\|\s*$")
-TICKED = re.compile(r"`([^`]+)`")
-AREA_RANGE = re.compile(r"`(area)(\d+)`\s+to\s+`area(\d+)`")
+ALIAS_MACRO = re.compile(
+    r"^[ \t]*#[ \t]*define[ \t]+([A-Za-z_]\w*)[ \t]+((?:func|D)_[0-9A-Fa-f]{8})\b"
+)
+STRING_OR_BLOCK_COMMENT = re.compile(
+    r'/\*.*?\*/|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'', re.S
+)
 DEFINITION = re.compile(
     r"^(?:[A-Za-z_]\w*[ \t*]+)+\**([A-Z][A-Za-z0-9]*)_[A-Za-z0-9]\w*[ \t]*\([^;]*$",
     re.MULTILINE,
@@ -171,38 +174,30 @@ DEFINITION = re.compile(
 DEFINITION_NAME = re.compile(r"([A-Z][A-Za-z0-9]*_[A-Za-z0-9]\w*)[ \t]*\(")
 
 
+def alias_macro(line: str) -> tuple[str, str] | None:
+    """Return ``(macro_name, target)`` if ``line`` defines a ``func_``/``D_`` alias macro."""
+    match = ALIAS_MACRO.match(line)
+    return (match.group(1), match.group(2)) if match else None
+
+
+def has_line_comment(line: str) -> bool:
+    """True when ``line`` contains a C++ ``//`` comment outside strings and block comments."""
+    cleaned = STRING_OR_BLOCK_COMMENT.sub(" ", line)
+    return "//" in cleaned
+
+
 def folder_tags(text: str) -> dict[str, set[str]]:
-    """Map each source folder to the tags its row in the two tag tables of ``naming.md`` allows."""
-    folders: dict[str, set[str]] = {}
-    ranged: dict[str, set[str]] = {}
-    root = ""
-    for line in text.splitlines():
-        if line.startswith("Engine modules"):
-            root = "src/engine/"
-        elif line.startswith("Game parts"):
-            root = "src/"
-        elif line.startswith("#"):
-            root = ""
-        match = TAG_ROW.match(line) if root else None
-        if not match:
-            continue
-        tags = {
-            t.rstrip("_")
-            for cell in TICKED.findall(match.group(2))
-            for t in cell.split()
-        }
-        names = TICKED.findall(match.group(3))
-        for _, low, high in AREA_RANGE.findall(match.group(3)):
-            for number in range(int(low), int(high) + 1):
-                ranged[f"src/overlays/area/area{number:03d}"] = tags
-        for name in names:
-            if "/" in name or name in {"logo", "camera", "worldmap"}:
-                base = "src/" if name.startswith(("overlays/", "logo")) else root
-                folders.setdefault(base + name.rstrip("*").rstrip("/"), set()).update(
-                    tags
-                )
-    for folder, tags in ranged.items():  # an area folder keeps the area tags too
-        folders[folder] = tags | folders.get("src/overlays/area", set())
+    """Map each source folder to the tags ``config/naming_tags.toml`` allows."""
+    data = tomllib.loads(text)
+    folders: dict[str, set[str]] = {
+        str(folder): {str(tag) for tag in tags}
+        for folder, tags in data.get("folders", {}).items()
+    }
+    area_base = folders.get("src/overlays/area", set())
+    for entry in data.get("area_ranges", []):
+        tags = {str(tag) for tag in entry.get("tags", [])} | area_base
+        for number in range(int(entry["start"]), int(entry["end"]) + 1):
+            folders[f"src/overlays/area/area{number:03d}"] = set(tags)
     return folders
 
 
@@ -225,10 +220,10 @@ def tag_mismatches(text: str, path: str, folders: dict[str, set[str]]) -> set[st
 
 
 def tag_entries() -> set[str]:
-    """Every ``<file><TAB><name>`` of a function whose prefix its folder's table row does not allow."""
-    if not NAMING.is_file():
+    """Every ``<file><TAB><name>`` of a function whose prefix its folder's config entry does not allow."""
+    if not TAGS_CONFIG.is_file():
         return set()
-    folders = folder_tags(NAMING.read_text(encoding="utf-8"))
+    folders = folder_tags(TAGS_CONFIG.read_text(encoding="utf-8"))
     entries = set()
     for path in ls_files("src"):
         if path.endswith((".c", ".h")):
@@ -246,7 +241,7 @@ def check_tags() -> bool:
         path, name = entry.split("\t", 1)
         print(
             f"{path}: {name}: the prefix is not a tag of this folder "
-            f"({NAMING} tag tables); rename it or move the file",
+            f"({TAGS_CONFIG}); rename it or move the file",
             file=sys.stderr,
         )
     return bool(new)
@@ -529,7 +524,7 @@ def baseline_entries() -> set[str]:
 
 
 def _report_new_names(ref: str) -> bool:
-    """Print each added unnamed parameter and rejected name; True when any was found."""
+    """Print each added unnamed parameter, rejected name, alias macro, and // comment."""
     bad = False
     seen: set[str] = set()
     for path, line, text in added_lines(ref):
@@ -539,6 +534,22 @@ def _report_new_names(ref: str) -> bool:
                 file=sys.stderr,
             )
             bad = True
+        if not path.startswith("include/psyq"):
+            if has_line_comment(text):
+                print(
+                    f"{path}:{line}: '//' comment is not C89; use /* ... */",
+                    file=sys.stderr,
+                )
+                bad = True
+            alias = alias_macro(text)
+            if alias is not None:
+                macro_name, target = alias
+                print(
+                    f"{path}:{line}: #define {macro_name} {target}: alias macro for an address name; "
+                    "rename the symbol with tools/build/symbol.py rename instead",
+                    file=sys.stderr,
+                )
+                bad = True
         if path.startswith(("include/psyq", "include/psx")):
             continue
         if path == "include/common/util.h":

@@ -55,8 +55,9 @@ uncommitted changes fails before any check runs. `BASE_REF` defaults to the newe
 | `kept`          | a named helper, define, global, type, member or function is lost or degraded             | none     |
 | `matches`       | a `MATCH` function at base is no longer inside `MATCH` C; prints the count at HEAD        | none     |
 | `quality`       | a touched file gains casts, fake helpers, `func_`/`D_` names or pasted bodies            | none     |
-| `order`         | declarations or symbols in a changed file are out of their recorded order                | none     |
-| `message-ids`   | `include/menu/message_ids.h` is stale or a message id is missing from `messages.def`     | none     |
+| `order`          | declarations or symbols in a changed file are out of their recorded order                | none     |
+| `include-layers` | a public header includes a higher/peer layer or a format header declares state/code      | none     |
+| `message-ids`    | `include/menu/message_ids.h` is stale or a message id is missing from `messages.def`     | none     |
 | `port-manifest` | `exports/port_manifest.json` is stale relative to the committed config and sources        | none     |
 
 ## Layout
