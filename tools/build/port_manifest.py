@@ -408,9 +408,9 @@ _SCRATCH_PAD_OFFSETS: dict[int, str] = {
     0x10: "area_load_record",
     0x14: "vectors[0].vx",
     0x34: "screen[0]",
-    0x38: "emit_extent",
-    0x3A: "emit_mode",
-    0x3C: "unk_3C[0]",
+    0x38: "screen[2]",
+    0x3A: "screen[3]",
+    0x3C: "screen[4]",
     0x40: "rim_screen.xy[0]",
     0x44: "self",
     0x48: "unk_48[0]",
@@ -606,15 +606,10 @@ def _resolve_grown_addr(addr: int) -> tuple[str, str, int | None] | None:
                 f"((u8*)&g_ScratchPad.vectors[{v_idx}])[{v_sub}]",
                 None,
             )
-        if 0x34 <= sub < 0x38:
+        if 0x34 <= sub < 0x40:
             if (sub - 0x34) % 2 == 0:
                 return "g_ScratchPad", f"g_ScratchPad.screen[{(sub - 0x34) // 2}]", None
-        if sub == 0x38:
-            return "g_ScratchPad", "g_ScratchPad.emit_extent", None
-        if sub == 0x3A:
-            return "g_ScratchPad", "g_ScratchPad.emit_mode", None
-        if 0x3C <= sub < 0x40:
-            return "g_ScratchPad", f"g_ScratchPad.unk_3C[{sub - 0x3C}]", None
+            return "g_ScratchPad", f"((u8*)g_ScratchPad.screen)[{sub - 0x34}]", None
         if 0x40 <= sub < 0x44:
             return (
                 "g_ScratchPad",

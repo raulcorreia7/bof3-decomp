@@ -501,8 +501,8 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #define D_1F800018                                    (g_ScratchPad.vectors[0].vz)
 #define D_1F80001C                                    (g_ScratchPad.vectors[1])
 #define D_1F800034                                    (g_ScratchPad.screen)
-#define D_1F800038                                    (g_ScratchPad.emit_extent)
-#define D_1F80003A                                    (g_ScratchPad.emit_mode)
+#define D_1F800038                                    (g_ScratchPad.screen[2])
+#define D_1F80003A                                    (g_ScratchPad.screen[3])
 
 /* Fixed PS1 low-RAM arena refs (routed through PSX_ADDR via MEM/MEM_PTR). */
 #define g_TextArenaOffsets                            (MEM_PTR(u16, PSX_ARENA_TEXT))

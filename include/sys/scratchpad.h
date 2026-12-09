@@ -43,10 +43,7 @@ typedef struct ScratchPad {
     /* 0x000 */ ScratchPadCells cells;
     /* 0x010 */ s16* volatile area_load_record; /* the pointer cell a scene or draw pass walks */
     /* 0x014 */ SVECTOR vectors[4];
-    /* 0x034 */ s16     screen[2];   /* the RotTransPers result: projected x and y */
-    /* 0x038 */ s16     emit_extent; /* the area emit pair extent */
-    /* 0x03A */ s16     emit_mode;   /* the area emit pair mode */
-    /* 0x03C */ u8      unk_3C[4];
+    /* 0x034 */ s16 screen[6]; /* D_1F800034: RotTransPers/RotTransPers3 XY pairs ([2]=emit_extent, [3]=emit_mode) */
     /* 0x040 */ union {
         s16 xy[2];
         s32 word;
@@ -59,9 +56,7 @@ ASSERT_OFFSET(ScratchPad, cells, 0x000);
 ASSERT_OFFSET(ScratchPad, area_load_record, 0x010);
 ASSERT_OFFSET(ScratchPad, vectors, 0x014);
 ASSERT_OFFSET(ScratchPad, screen, 0x034);
-ASSERT_OFFSET(ScratchPad, emit_extent, 0x038);
-ASSERT_OFFSET(ScratchPad, emit_mode, 0x03A);
-ASSERT_OFFSET(ScratchPad, unk_3C, 0x03C);
+ASSERT_OFFSET(ScratchPad, rim_screen, 0x040);
 ASSERT_OFFSET(ScratchPad, self, 0x044);
 ASSERT_OFFSET(ScratchPad, unk_48, 0x048);
 ASSERT_SIZE(ScratchPad, SCRATCH_PAD_SIZE);
