@@ -7,10 +7,6 @@
 #include "overlays/area/worlds/world04.h"
 #include <memory.h>
 
-/* The map bundle header bytes this overlay reads by their own addresses. */
-extern u8  D_80104001;
-extern u16 D_80104002;
-
 /* The cell code tables the map update copies: two 6-byte runs in the
  * D_801F2C04 data block. */
 extern u8 D_801F2C04[];

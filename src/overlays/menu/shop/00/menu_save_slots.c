@@ -46,10 +46,6 @@ MATCH void Shop_RestoreParty(s32 reset_slots) {
     }
 }
 
-/* The resident save image: the bytes that end where the battle-magic script table starts. */
-#define SAVE_IMAGE_SIZE 0x1E00
-#define SAVE_IMAGE_ADDR (BMAGIC_SCRIPT_TABLE - SAVE_IMAGE_SIZE)
-
 /* Fills the save summary and the saved party position, then copies the save data into the save image and sums it. */
 /* func_801D69E0 */
 MATCH void SAVE_BuildSlotImage(void) {
@@ -98,7 +94,7 @@ MATCH void SAVE_BuildSlotImage(void) {
     summary->exp          = leader->exp;
     summary->event_flag   = SYS_TestFlag(g_SaveData.scene_event_flags, 0x92U);
     sum                   = 0;
-    dest                  = MEM_PTR(u8, SAVE_IMAGE_ADDR);
+    dest                  = (u8*)&SAVE_IMAGE;
     src                   = (u8*)&g_SaveData;
     D_80145025            = (u8)g_Game.flags;
     for (i = 0; i < SAVE_BLOCK_SIZE; i++) {
@@ -108,7 +104,7 @@ MATCH void SAVE_BuildSlotImage(void) {
     for (; i < SAVE_IMAGE_SIZE; i++) {
         *dest++ = 0;
     }
-    D_800C1A70 = sum;
+    SAVE_IMAGE.checksum = sum;
     if (g_SaveSlotFirst == g_SaveSlotCount) {
         g_SaveSlotCount += 1;
     }

@@ -37,6 +37,7 @@ from __future__ import annotations
 
 import argparse
 import functools
+import hashlib
 import json
 import re
 import shutil
@@ -126,6 +127,9 @@ FIXED_ARENA_RANGES = (
     (0x80104000, 0x80117000),  # PSX_ARENA_MAP_BUNDLE
     (0x8011A000, 0x8012C000),  # PSX_ARENA_SND_HEAP
 )
+#: PSX_ARENA_SAVE_IMAGE (include/menu/save.h SAVE_IMAGE): host code reaches it only through that accessor.
+#: Not a fixed arena: battle-time overlays (boss*/16) load over it, so their own rows may lie inside.
+SAVE_IMAGE_RANGE = (0x800C1A00, 0x800C3800)
 
 
 def _is_sdk_data(image: str, addr: int) -> bool:
@@ -1231,10 +1235,62 @@ def native_unit_rows(
     return units
 
 
+_EMIT_DIGEST_VERSION = "v1"
+
+
+def _emit_inputs_digest(root: Path, images_dir: Path | None, *, host_sdk: bool) -> str:
+    """Return a content SHA-256 over every input ``emit()`` reads."""
+    h = hashlib.sha256()
+    h.update(
+        f"{_EMIT_DIGEST_VERSION}\0{root.resolve().as_posix()}\0"
+        f"host_sdk={int(host_sdk)}\0"
+        f"clang={int(bool(host_sdk and shutil.which('clang')))}\0".encode()
+    )
+    roots: list[tuple[Path, str]] = [
+        (root / "config" / "symbols", "*.toml"),
+        (root / "config" / "emi", "*"),
+        (root / "config" / "exe", "*"),
+        (root / "tools" / "build", "*.py"),
+        (root / "tools" / "bof3", "*.py"),
+        (root / "src", "*.c"),
+        (root / "src", "*.h"),
+        (root / "include", "*.h"),
+    ]
+    if images_dir is not None:
+        roots.append((images_dir, "*"))
+    for base, pat in roots:
+        if not base.is_dir():
+            continue
+        for p in sorted(base.rglob(pat)):
+            if p.is_file() and "__pycache__" not in p.parts:
+                rel = p.relative_to(base).as_posix()
+                h.update(base.name.encode())
+                h.update(b"/")
+                h.update(rel.encode())
+                h.update(b"\0")
+                h.update(p.read_bytes())
+                h.update(b"\0")
+    link_toml = root / "config" / "link.toml"
+    if link_toml.is_file():
+        h.update(b"config/link.toml\0")
+        h.update(link_toml.read_bytes())
+        h.update(b"\0")
+    return h.hexdigest()
+
+
 def emit(
     root: Path, out: Path, images_dir: Path | None, *, host_sdk: bool = True
 ) -> int:
     """Write each image's prefix header, one wrapper per unit and ``sources.tsv``."""
+    digest = _emit_inputs_digest(root, images_dir, host_sdk=host_sdk)
+    stamp = out / ".inputs"
+    if (
+        stamp.is_file()
+        and (out / "sources.tsv").is_file()
+        and (out / "slots.c").is_file()
+        and stamp.read_text(encoding="utf-8").strip() == digest
+    ):
+        return 0
     units = native_unit_rows(root, host_sdk=host_sdk)
     images = native_images(root, sorted({image for image, _, _ in units}))
     by_image: dict[str, list[str]] = defaultdict(list)
@@ -1371,7 +1427,7 @@ def emit(
             + ("\n".join(state_block) + "\n" if state_block else ""),
         )
         listing.append(
-            f"{wrapper.as_posix()}\t{(root / source).parent.as_posix()}\t{image}\n"
+            f"{wrapper.relative_to(out).as_posix()}\t{(root / source).parent.as_posix()}\t{image}\n"
         )
     slot_table = {
         image: [ex for _, ex in sorted(all_exports.get(image, {}).items())]
@@ -1403,7 +1459,7 @@ def emit(
         unit = out / flat(image) / "data.c"
         write_if_changed(unit, text)
         listing.append(
-            f"{unit.as_posix()}\t{(root / by_image[image][0]).parent.as_posix()}\t{image}\n"
+            f"{unit.relative_to(out).as_posix()}\t{(root / by_image[image][0]).parent.as_posix()}\t{image}\n"
         )
         lines = [f"#define {n} {s}\n" for n, s in sorted(spelled[image].items())]
         write_if_changed(
@@ -1431,6 +1487,7 @@ def emit(
     )
     write_if_changed(out / "stub_platform.c", stub_text(root, images))
     write_if_changed(out / "sources.tsv", "".join(listing))
+    write_if_changed(stamp, digest + "\n")
     return 0
 
 

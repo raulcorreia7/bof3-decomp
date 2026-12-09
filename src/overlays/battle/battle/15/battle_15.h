@@ -505,7 +505,6 @@ extern s8                     D_800B6F6C;
 extern u8                     D_800B7070[][6]; /* Flag bytes read back by the panel: one u8 per table entry. */
 extern u8                     D_800B7088[][2]; /* Flag bytes cleared at a two-byte stride. */
 extern u8                     D_800B70B8[];
-extern u16                    D_800E405E;
 /* Playable-character records are byte-addressed; each typed record is 0xA4 bytes. */
 FAKE_ALIAS_DECL(volatile u32 D_80144F60[]);
 FAKE_ALIAS_DECL(u8 D_801454FD); /* plain: Battle_SelectItem stores it outside the volatile order */

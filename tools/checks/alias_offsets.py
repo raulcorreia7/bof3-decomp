@@ -28,7 +28,7 @@ if _TOOLS not in sys.path:
 from bof3.core.paths import ROOT
 from bof3.link.symbols import load
 from build.emit_units import rows as unit_rows
-from build.native import is_fixed_arena_addr, native_images
+from build.native import SAVE_IMAGE_RANGE, is_fixed_arena_addr, native_images
 
 CLANG = os.environ.get("CHECK_ALIAS_CLANG", "clang")
 SKIP_PREFIXES = ("DECOMP_", "FAKE_", "AVOID_", "USE_", "TARGET_", "MATCH")
@@ -39,6 +39,12 @@ PTR_CAST_RE = re.compile(r"^\([A-Za-z_][\w\s]*(?:\(\s*\*\s*\)\s*\[[^\]]*\]|\*)\)
 PAD_MEMBER_RE = re.compile(r"(?:\.|->)pad_\w+")
 MEM_CALL_RE = re.compile(r"\b(?:MEM|MEM_PTR|PSX_ADDR)\s*\(([^)]+)\)")
 HEX_ADDR_RE = re.compile(r"\b0x([0-9A-Fa-f]{7,8})[uUlL]*\b")
+EXTERN_RE = re.compile(r"^\s*extern\s+[^;(]*?\b([A-Za-z_]\w*)\s*(?:\[[^\]]*\]\s*)*;")
+# A file-scope data definition in a .c unit (column 0, not extern/typedef/static-function).
+DEFINITION_RE = re.compile(
+    r"^(?!extern\b|typedef\b|return\b)[A-Za-z_][\w \t*]*?\b([A-Za-z_]\w*)\s*(?:\[[^\]]*\]\s*)*(?:ALIGNED\(\d+\)\s*)?(?:=|;)"
+)
+CRUMB_RE = re.compile(r"^\s*/\*\s*D_([0-9A-F]{8})\s*\*/\s*$")
 CONST_DEF_RE = re.compile(
     r"^[ \t]*#[ \t]*define[ \t]+([A-Z_][A-Z0-9_]*)[ \t]+\(?((?:0x[0-9A-Fa-f]+|\d+)[uUlL]*)\)?[ \t]*(?:/\*.*\*/)?$"
 )
@@ -48,6 +54,9 @@ ALIAS_DEF_RE = re.compile(
 PP_DIR_RE = re.compile(r"^[ \t]*#[ \t]*(if\w*|elif|else|endif)\b(.*)$")
 PSX_ONLY_COND_RE = re.compile(
     r"^\s*(?:defined\s*\(\s*TARGET_PSX\s*\)\s*&&\s*)?TARGET_PSX\s*(?:==\s*1)?\s*$"
+    # The legacy-MATCHING spelling: (defined(TARGET_PSX) && TARGET_PSX) || (!defined(TARGET_PSX) && ... MATCHING).
+    r"|^\s*\(\s*defined\s*\(\s*TARGET_PSX\s*\)\s*&&\s*TARGET_PSX\s*\)\s*\|\|"
+    r"\s*\(\s*!\s*defined\s*\(\s*TARGET_PSX\s*\)\s*&&\s*defined\s*\(\s*MATCHING\s*\)\s*&&\s*MATCHING\s*\)\s*$"
 )
 # Documented scratchpad, kernel RAM, and fixed PS1 low-RAM arenas legal under PSX_ADDR on host.
 # Any 0x80xxxxxx address outside these ranges lies in resident SLUS/game or overlay data/BSS.
@@ -326,10 +335,11 @@ def _collect_psx_addr_constants(root: Path) -> dict[str, set[int]]:
     return consts
 
 
-def check_no_resident_mem_addr(root: Path) -> list[str]:
-    """Fail if any MEM/MEM_PTR/PSX_ADDR active under TARGET_PSX==0 targets resident data/BSS."""
-    consts = _collect_psx_addr_constants(root)
-    errors: list[str] = []
+def _host_lines(root: Path):
+    """Yield (rel, lineno, raw_line, line) for every game source line active under TARGET_PSX==0.
+
+    ``line`` has its one-line comments removed; preprocessor directives are not yielded.
+    """
     for base in (root / "include", root / "src"):
         if not base.is_dir():
             continue
@@ -361,31 +371,92 @@ def check_no_resident_mem_addr(root: Path) -> list[str]:
                     continue
                 if any(psx_stack):
                     continue
-                stripped = line.lstrip()
-                if stripped.startswith(
-                    ("#define MEM(", "#define MEM_PTR(", "#define PSX_ADDR(")
-                ):
-                    continue
-                for cm in MEM_CALL_RE.finditer(line):
-                    args = cm[1]
-                    addrs: list[tuple[int, str]] = []
-                    for hm in HEX_ADDR_RE.finditer(args):
-                        val = int(hm[1], 16)
+                yield path.relative_to(root).as_posix(), lineno, raw_line, line
+
+
+def check_no_resident_mem_addr(root: Path) -> list[str]:
+    """Fail if any MEM/MEM_PTR/PSX_ADDR active under TARGET_PSX==0 targets resident data/BSS."""
+    consts = _collect_psx_addr_constants(root)
+    errors: list[str] = []
+    for rel, lineno, _, line in _host_lines(root):
+        stripped = line.lstrip()
+        if stripped.startswith(
+            ("#define MEM(", "#define MEM_PTR(", "#define PSX_ADDR(")
+        ):
+            continue
+        for cm in MEM_CALL_RE.finditer(line):
+            args = cm[1]
+            addrs: list[tuple[int, str]] = []
+            for hm in HEX_ADDR_RE.finditer(args):
+                val = int(hm[1], 16)
+                if val >= 0x80000000:
+                    addrs.append((val, hm[0]))
+            for im in IDENT_RE.finditer(args):
+                name = im[0]
+                if name in consts:
+                    for val in sorted(consts[name]):
                         if val >= 0x80000000:
-                            addrs.append((val, hm[0]))
-                    for im in IDENT_RE.finditer(args):
-                        name = im[0]
-                        if name in consts:
-                            for val in sorted(consts[name]):
-                                if val >= 0x80000000:
-                                    addrs.append((val, name))
-                    for val, tok in addrs:
-                        if not _is_legal_psx_mem_addr(val):
-                            rel = path.relative_to(root).as_posix()
-                            errors.append(
-                                f"{rel}:{lineno}: {cm[0]} targets resident address 0x{val:08X} ({tok}) "
-                                "under TARGET_PSX==0 (access the native C global directly on host)"
-                            )
+                            addrs.append((val, name))
+            for val, tok in addrs:
+                if not _is_legal_psx_mem_addr(val):
+                    errors.append(
+                        f"{rel}:{lineno}: {cm[0]} targets resident address 0x{val:08X} ({tok}) "
+                        "under TARGET_PSX==0 (access the native C global directly on host)"
+                    )
+    return errors
+
+
+def check_no_arena_externs(root: Path) -> list[str]:
+    """Fail if an extern active under TARGET_PSX==0 names an address in a fixed arena or the save image.
+
+    No image defines such an object, so the host link has nothing to bind it to; the code must reach the
+    bytes through the arena's MEM/MEM_PTR accessor. The address is the name's symbol row, its ``D_<ADDR>``
+    spelling, or the ``/* D_<ADDR> */`` breadcrumb above the declaration. In the save image a name that some
+    image defines (a non-alias data row covering the address, or a file-scope definition in a .c unit) is that
+    image's own object, so it passes.
+    """
+    owned: set[str] = set()
+    spans: list[tuple[int, int]] = []
+    row_addr: dict[str, int] = {}
+    for rows in load(root).values():
+        for e in rows:
+            row_addr.setdefault(e.name, e.addr)
+            if not e.alias and not e.field:
+                owned.add(e.name)
+                if e.type != "func":
+                    spans.append((e.addr, e.addr + max(e.size, 1)))
+    for path in sorted((root / "src").rglob("*.c")):
+        for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+            if dm := DEFINITION_RE.match(line):
+                owned.add(dm[1])
+    errors: list[str] = []
+    crumb: int | None = None
+    for rel, lineno, raw_line, line in _host_lines(root):
+        if cm := CRUMB_RE.match(raw_line):
+            crumb = int(cm[1], 16)
+            continue
+        em = EXTERN_RE.match(line)
+        here, crumb = crumb, None
+        if not em:
+            continue
+        name = em[1]
+        addr = row_addr.get(name)
+        if addr is None and (am := ADDR_NAME_RE.match(name)):
+            addr = int(am[1], 16)
+        if addr is None:
+            addr = here
+        if addr is None:
+            continue
+        in_save = (
+            SAVE_IMAGE_RANGE[0] <= addr < SAVE_IMAGE_RANGE[1]
+            and name not in owned
+            and not any(lo <= addr < hi for lo, hi in spans)
+        )
+        if is_fixed_arena_addr(addr) or in_save:
+            errors.append(
+                f"{rel}:{lineno}: extern {name} names arena address 0x{addr:08X}, which no image "
+                "defines (reach it through the arena accessor, e.g. a member of MEM(T, PSX_ARENA_*))"
+            )
     return errors
 
 
@@ -401,6 +472,7 @@ def main() -> int:
     errors.extend(check_no_standalone_arena_globals(ROOT))
     errors.extend(check_no_pad_alias_macros(ROOT))
     errors.extend(check_no_resident_mem_addr(ROOT))
+    errors.extend(check_no_arena_externs(ROOT))
     if errors:
         for err in errors:
             print(f"alias-offsets: {err}", file=sys.stderr)
@@ -411,7 +483,7 @@ def main() -> int:
         return 1
     print(
         f"alias-offsets: all {len(aliases)} interior aliases match retail offsets, "
-        "0 fixed-arena standalone globals, 0 pad_* alias macros, 0 resident MEM/PSX_ADDR sites"
+        "0 fixed-arena standalone globals, 0 pad_* alias macros, 0 resident MEM/PSX_ADDR sites, 0 arena externs"
     )
     return 0
 

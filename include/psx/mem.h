@@ -17,6 +17,7 @@
 #define PSX_ARENA_PALETTE        0x80033800u /* master CLUT palette arena */
 #define PSX_ARENA_PALETTE_WORK   0x80037800u /* working CLUT palette copy */
 #define PSX_ARENA_PARTY_SPRITES  0x8003B800u /* loaded party character sprite directory */
+#define PSX_ARENA_SAVE_IMAGE     0x800C1A00u /* resident save image, the memory-card file payload */
 #define PSX_ARENA_SAVE_SLOT_ROW  0x800C26A0u /* memory-card save slot read buffer */
 #define PSX_ARENA_BMAGIC_SCRIPTS 0x800C3800u /* battle-magic script table */
 #define PSX_ARENA_AREA_SCRIPTS   0x800D3800u /* area script table */

@@ -2,6 +2,7 @@
 #define MENU_SAVE_H
 
 #include "types.h"
+#include "psx/mem.h"
 #include "menu/save_data.h"
 
 /*
@@ -24,6 +25,12 @@
 #define SAVE_FILE_SIZE       0x12B0
 #define SAVE_CHECKSUM_SLOT   0x270u
 #define SAVE_CHECKSUM_MASK   0xFFFFu
+
+/* The resident save image the card driver writes from and reads into: a SaveData from its start, zero-filled to
+ * SAVE_IMAGE_SIZE, which ends where the battle-magic script table starts. */
+#define SAVE_IMAGE_SIZE      0x1E00
+#define SAVE_IMAGE           MEM(SaveData, PSX_ARENA_SAVE_IMAGE)
+DECOMP_STATIC_ASSERT(save_image_end, PSX_ARENA_SAVE_IMAGE + SAVE_IMAGE_SIZE == PSX_ARENA_BMAGIC_SCRIPTS);
 
 /* Frame-relative fields from @source: wiki:data/records#save-layout. */
 #define SAVE_ZENNY           0x878

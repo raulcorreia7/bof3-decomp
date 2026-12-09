@@ -16,8 +16,6 @@
 /* SLUS_004.22 data the overlays share, in address order. */
 FAKE_ALIAS_DECL(u16 D_80033A08[]);
 /* Main-executable RAM state shared with overlays. */
-/* retail addresses */
-extern u16 D_800C1A70;
 /* D_80143C30 */
 extern u32 g_UIPopupRequest;
 /* A unit that must keep the read where it is written (Actor_SpawnFromDefRow) defines FAKE_DECL_GAME_AREA_ID_VOLATILE before its first include. */
