@@ -14,7 +14,10 @@ import argparse
 import bisect
 import json
 import re
+import shutil
+import subprocess
 import sys
+import tempfile
 import tomllib
 from pathlib import Path
 
@@ -66,7 +69,7 @@ _GROWN_GLOBAL_SPECS: dict[str, tuple[str, int, str]] = {
     "g_GfxUploadCursor": ("u8*", 4, "exe/slus_004_22"),
     "g_PaletteFades": ("PaletteFade[32]", 32 * 0x0C, "exe/slus_004_22"),
     "g_PaletteAnimations": ("GraphicsPaletteAnimation[8]", 0x80, "exe/slus_004_22"),
-    "g_Game": ("GameState", 0x41C, "exe/slus_004_22"),
+    "g_Game": ("GameState", 0x450, "exe/slus_004_22"),
     "g_Battle": ("BattleState", 0xFC, "exe/slus_004_22"),
     "g_EmiHeaderEntryCount": ("u32*", 4, "exe/slus_004_22"),
     "g_SceneFlags": ("u32*", 4, "exe/slus_004_22"),
@@ -84,11 +87,13 @@ _GROWN_GLOBAL_SPECS: dict[str, tuple[str, int, str]] = {
     "g_AreaCellDrawHandlers": ("CellDrawCallback[77]", 77 * 4, "exe/slus_004_22"),
     "g_BundleOpcodes": ("BundleOpcodeCallback[7]", 7 * 4, "exe/slus_004_22"),
     "g_AreaLoads": ("AreaLoad* const[200]", 200 * 4, "exe/slus_004_22"),
+    "g_EncounterZones": ("const EncounterZone* const[200]", 200 * 4, "exe/slus_004_22"),
     "D_80181E40": ("ScriptList[15]", 15 * 8, "exe/slus_004_22"),
     "g_ScenarioHandlers": ("ScenarioHandlers*[20]", 20 * 4, "emi/etc/game/00"),
     "D_801CD4C0": ("Callback*[20]", 20 * 4, "emi/etc/game/00"),
     "D_801CD510": ("Callback*[20]", 20 * 4, "emi/etc/game/00"),
     "g_SceneObjects": ("SceneActorCallback[66]", 66 * 4, "emi/etc/game/00"),
+    "D_801CD8D0": ("ActorBase", 0x74, "emi/etc/game/00"),
     "D_80148A50": ("u8[2 * 4 * SS_SEQ_TABSIZ]", 1376, "exe/slus_004_22"),
     "D_8018E268": ("u8[2 * 4 * SS_SEQ_TABSIZ]", 1376, "exe/slus_004_22"),
     "D_8018E7CC": ("u8*", 4, "emi/etc/shop/00"),
@@ -149,9 +154,13 @@ _ACTOR_BASE_OFFSETS: dict[int, str] = {
     0x3E: "pos.z.part.integer",
     0x40: "scale.x",
     0x44: "scale.y",
+    0x4A: "anim_delay",
+    0x4B: "script_record",
     0x4C: "sprite_section",
     0x50: "script",
     0x54: "range_54.raw",
+    0x58: "script_pc",
+    0x5A: "frame_cells",
     0x5C: "tint.rgb.flags",
     0x5D: "tint.rgb.r",
     0x5E: "tint.rgb.g",
@@ -307,11 +316,6 @@ _GAME_TAIL_OFFSETS: dict[int, str] = {
     0x3D6: "gather.origin_x.part.integer",
     0x3D8: "gather.origin_y.part.fraction",
     0x3DA: "gather.origin_y.part.integer",
-    0x3E7: "height_zone_flags",
-    0x410: "base_x.fixed",
-    0x414: "base_y.fixed",
-    0x418: "base_z.fixed",
-    0x41A: "base_z.part.integer",
 }
 
 _BATTLE_STATE_OFFSETS: dict[int, str] = {
@@ -442,14 +446,19 @@ _GROWN_ELEM_OFFSETS: dict[str, dict[int, str]] = {
             for off, name in _PARTY_MEMBER_OFFSETS.items()
         },
         **_GAME_TAIL_OFFSETS,
+        **{
+            0x3DC + off: f"indicator.{name}"
+            for off, name in _ACTOR_BASE_OFFSETS.items()
+        },
     },
     "g_Battle": _BATTLE_STATE_OFFSETS,
     "g_Actors": {**_ACTOR_BASE_OFFSETS, **_ACTOR_TAIL_OFFSETS},
-    "D_80147CFC": {0x00: "actor", 0x04: "z", 0x06: "tagged_z", 0x08: "work"},
+    "D_80147CFC": {0x00: "primitive", 0x04: "z", 0x06: "tagged_z", 0x08: "work"},
     "g_UIPanelTasks": _PANEL_TASK_OFFSETS,
     "g_UIMessageState": _MESSAGE_STATE_OFFSETS,
     "g_AreaMap": _AREA_MAP_OFFSETS,
     "D_80181E40": {0x00: "list", 0x04: "count"},
+    "D_801CD8D0": _ACTOR_BASE_OFFSETS,
 }
 
 _ARRAY_DIM_RE = re.compile(r"\[([^\]]+)\]")
@@ -676,8 +685,8 @@ def _resolve_grown_addr(addr: int) -> tuple[str, str, int | None] | None:
     if 0x801459D0 <= addr < 0x801459F0 and (addr - 0x801459D0) % 4 == 0:
         idx = (addr - 0x801459D0) // 4
         return "g_GfxOTHeads", f"g_GfxOTHeads[{idx}]", idx
-    # g_Game (0x80145E90..0x801462AC)
-    if 0x80145E90 <= addr < 0x801462AC:
+    # g_Game (0x80145E90..0x801462E0)
+    if 0x80145E90 <= addr < 0x801462E0:
         sub = addr - 0x80145E90
         if sub < 0x3C0:
             m_idx, m_sub = divmod(sub, 0x140)
@@ -694,10 +703,11 @@ def _resolve_grown_addr(addr: int) -> tuple[str, str, int | None] | None:
         member = _GAME_TAIL_OFFSETS.get(sub)
         if member is not None:
             return "g_Game", f"g_Game.{member}", None
-        if 0x3DC <= sub < 0x3E7:
-            return "g_Game", f"g_Game.pad_3DC[{sub - 0x3DC}]", None
-        if 0x3E8 <= sub < 0x410:
-            return "g_Game", f"g_Game.pad_3E8[{sub - 0x3E8}]", None
+        if 0x3DC <= sub < 0x450:
+            member = _ACTOR_BASE_OFFSETS.get(sub - 0x3DC)
+            if member is not None:
+                return "g_Game", f"g_Game.indicator.{member}", None
+            return "g_Game", f"((u8*)&g_Game.indicator)[{sub - 0x3DC}]", None
     # g_Battle (0x801462E0..0x801463DC)
     if 0x801462E0 <= addr < 0x801463DC:
         sub = addr - 0x801462E0
@@ -763,6 +773,13 @@ def _resolve_grown_addr(addr: int) -> tuple[str, str, int | None] | None:
             return "D_80181E40", f"D_80181E40[{idx}].list", None
         if sub == 4:
             return "D_80181E40", f"D_80181E40[{idx}].count", None
+    # D_801CD8D0 ActorBase (0x801CD8D0..0x801CD944)
+    if 0x801CD8D0 <= addr < 0x801CD944:
+        sub = addr - 0x801CD8D0
+        member = _ACTOR_BASE_OFFSETS.get(sub)
+        if member is not None:
+            return "D_801CD8D0", f"D_801CD8D0.{member}", None
+        return "D_801CD8D0", f"((u8*)&D_801CD8D0)[{sub}]", None
     return None
 
 
@@ -996,6 +1013,110 @@ def _check_grown_span_coverage(
                 f"port-manifest: alias {key} ({entry.get('symbol', '')}) references parent {parent!r} not in grown_struct_layouts"
             )
     return missing
+
+
+_GROWN_STRUCT_TYPES = frozenset(
+    {
+        "ActorBase",
+        "Actor",
+        "GameState",
+        "BattleState",
+        "ScrollActor",
+        "SpawnedActor",
+        "MenuPanelTask",
+        "MessageState",
+        "AreaMap",
+        "Thread",
+        "GfxFrame",
+        "PaletteFade",
+        "GraphicsPaletteAnimation",
+        "ScratchPad",
+        "PartyMember",
+        "EnemyBattler",
+        "BattleEffect",
+        "BattleEventSlot",
+        "AreaCellPacketList",
+        "PanelSortItem",
+        "ScriptList",
+    }
+)
+
+
+def _check_grown_types_registered(
+    root: Path,
+    grown_struct_layouts: dict[str, dict[str, object]],
+) -> list[str]:
+    """Fail if a non-alias resident row has a grown/pointer type missing from grown_struct_layouts."""
+    tables = load(root)
+    if not tables:
+        return []
+    registered = set(grown_struct_layouts)
+    errors: list[str] = []
+    for target in ("exe/slus_004_22", "emi/etc/game/00"):
+        for e in tables.get(target, ()):
+            if e.alias or e.field or e.type == "func":
+                continue
+            if (e.type in _GROWN_STRUCT_TYPES or e.type.endswith("*")) and (
+                e.name not in registered
+            ):
+                errors.append(
+                    f"port-manifest: {target} {e.name} (type={e.type}) is not in _GROWN_GLOBAL_SPECS"
+                )
+    return errors
+
+
+def _check_c_field_paths(
+    root: Path,
+    grown_struct_layouts: dict[str, dict[str, object]],
+    aliases: dict[str, dict[str, object]],
+) -> list[str]:
+    """Compile-check every manifest struct field and alias expression against the real C headers."""
+    if (not grown_struct_layouts and not aliases) or not (
+        root / "include" / "game.h"
+    ).is_file():
+        return []
+    from checks.host_c32 import FLAGS_C64
+
+    cc = FLAGS_C64[0]
+    if shutil.which(cc) is None:
+        return [f"port-manifest: host compiler {cc!r} not found for field-path check"]
+    lines = [
+        '#include "game.h"',
+        '#include "battle/records.h"',
+        '#include "engine/slus/slus.h"',
+        "static void check_port_manifest_fields(void) {",
+        "    uptr off = 0;",
+    ]
+    for name, layout in sorted(grown_struct_layouts.items()):
+        c_type = str(layout.get("type", ""))
+        base_type = _ARRAY_DIM_RE.sub("", c_type).strip()
+        for entry in layout.get("fields", ()):  # type: ignore[union-attr]
+            field_expr = str(entry[1])  # type: ignore[index]
+            lines.append(
+                f"    off += DECOMP_OFFSETOF({base_type}, {field_expr}); /* {name} */"
+            )
+    for key, entry in sorted(aliases.items()):
+        field_expr = str(entry.get("field", ""))
+        if field_expr:
+            lines.append(f"    (void)&({field_expr}); /* {key} */")
+    lines.append("    (void)off;")
+    lines.append("}")
+    with tempfile.TemporaryDirectory(prefix="port_manifest_check_") as tmp:
+        probe = Path(tmp) / "check_fields.c"
+        probe.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        run = subprocess.run(
+            [*FLAGS_C64, str(probe)],
+            cwd=root,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+    if run.returncode == 0:
+        return []
+    return [
+        "port-manifest: manifest field/alias paths failed C header check:",
+        *(line for line in run.stderr.splitlines()[:25] if line.strip()),
+    ]
 
 
 def _subsegments(document: dict) -> list[list[int | str]]:
@@ -1502,21 +1623,35 @@ def main() -> int:
     manifest = build_manifest(root)
     text = format_manifest(manifest)
     if args.check:
-        missing = _check_grown_span_coverage(
-            root,
-            manifest["grown_struct_layouts"],  # type: ignore[arg-type]
-            manifest["aliases"],  # type: ignore[arg-type]
-        )
-        if missing:
-            for line in missing:
+        errors = [
+            *_check_grown_span_coverage(
+                root,
+                manifest["grown_struct_layouts"],  # type: ignore[arg-type]
+                manifest["aliases"],  # type: ignore[arg-type]
+            ),
+            *_check_grown_types_registered(
+                root,
+                manifest["grown_struct_layouts"],  # type: ignore[arg-type]
+            ),
+            *_check_c_field_paths(
+                root,
+                manifest["grown_struct_layouts"],  # type: ignore[arg-type]
+                manifest["aliases"],  # type: ignore[arg-type]
+            ),
+        ]
+        if errors:
+            for line in errors:
                 print(line, file=sys.stderr)
             return 1
-        if not output.is_file() or output.read_text() != text:
-            print(
-                f"port-manifest: {output.relative_to(root)} is stale; run python3 tools/build/port_manifest.py",
-                file=sys.stderr,
-            )
-            return 1
+        with tempfile.TemporaryDirectory(prefix="port_manifest_tmp_") as tmp:
+            regen = Path(tmp) / output.name
+            write_atomic(regen, text)
+            if not output.is_file() or output.read_text() != regen.read_text():
+                print(
+                    f"port-manifest: {output.relative_to(root)} is stale; run python3 tools/build/port_manifest.py",
+                    file=sys.stderr,
+                )
+                return 1
         return 0
     write_atomic(output, text)
     return 0

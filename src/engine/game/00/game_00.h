@@ -308,9 +308,8 @@ extern u8        D_80181B28[];       /* 0x80181B28 */
 /* D_80181B70 */
 extern s16       g_AreaClimbHeightOffsets[]; /* 0x80181B70 */
 extern const s32 D_80181CA8[30][2];
-extern const ScriptList           D_80181E40[15];        /* 0x80181E40 */
-extern u8                         D_8018214C[];          /* 0x8018214C */
-extern u8                         s_ScriptCopyBlock[16]; /* 0x8018216C */
+extern u8        D_8018214C[];          /* 0x8018214C */
+extern u8        s_ScriptCopyBlock[16]; /* 0x8018216C */
 /* D_8018217C */
 extern const ScriptOpCallback     g_AreaScriptTests[17]; /* 0x8018217C */
 /* D_801821C0 */

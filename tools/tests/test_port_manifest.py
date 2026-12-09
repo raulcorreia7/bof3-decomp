@@ -186,3 +186,21 @@ def test_manifest_schema_v1_sections() -> None:
     assert layouts["g_AreaDrawActors"]["kind"] == "ptr_array"
     assert layouts["g_AreaDrawActors"]["dims"] == [30]
     assert layouts["g_SysCurrentThread"]["kind"] == "ptr"
+    assert layouts["D_801CD8D0"]["type"] == "ActorBase"
+    assert layouts["g_Game"]["size"] == 0x450
+    game_fields = dict(layouts["g_Game"]["fields"])
+    assert game_fields[0x3DC] == "indicator.header.flags"
+    assert "pad_3DC[0]" not in game_fields.values()
+
+
+def test_c_field_paths_catches_removed_struct_member() -> None:
+    from build.port_manifest import _check_c_field_paths
+
+    bad_layout = {
+        "g_Game": {
+            "type": "GameState",
+            "fields": [[0x3DC, "pad_3DC[0]"]],
+        }
+    }
+    errors = _check_c_field_paths(ROOT, bad_layout, {})
+    assert errors and any("pad_3DC" in line for line in errors)

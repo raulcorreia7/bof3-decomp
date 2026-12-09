@@ -11,6 +11,7 @@
 #include "scenario/flags.h"
 #include "scenario/party.h"
 #include "menu/save_data.h"
+#include "sys/loader_tail.h"
 
 /* SLUS_004.22 data the overlays share, in address order. */
 extern u16 D_80033A08[];
@@ -176,9 +177,10 @@ extern AreaLoad* const g_AreaLoads[AREA_COUNT]; /* 0x8017F974 */
 extern const u8        D_80149C78[0x18]; /* clut row per icon cell */
 extern PORT(const) u8 g_CharSlot[12];
 /* D_80181B88 */
-extern const u8 g_AreaClimbRiseSteps[12];
+extern const u8         g_AreaClimbRiseSteps[12];
 /* D_80181BD4 */
-extern const u8 g_RouteSpeedScale[]; /* 0x80181BD4 */
+extern const u8         g_RouteSpeedScale[]; /* 0x80181BD4 */
+extern const ScriptList D_80181E40[15];      /* 0x80181E40 */
 
 /* D_80143F22 */
 extern s16      g_EncounterSteps;
