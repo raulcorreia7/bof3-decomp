@@ -7,11 +7,27 @@ project(rebof3 VERSION 0.1.0 LANGUAGES NONE)
 # link script into build/ld and prints the build graph. Without the disc or the compiler,
 # configure still works and offers only the targets that need neither.
 
-enable_testing()
+if(PROJECT_IS_TOP_LEVEL)
+  enable_testing()
+endif()
 
-set(ROOT "${CMAKE_SOURCE_DIR}")
-set(BLD "${CMAKE_BINARY_DIR}")
+set(ROOT "${CMAKE_CURRENT_SOURCE_DIR}")
+set(BLD "${CMAKE_CURRENT_BINARY_DIR}")
 set(TOOLS "${ROOT}/tools")
+
+set(REBOF3_PYTHON "" CACHE FILEPATH "Python interpreter for decomp generators")
+if(REBOF3_PYTHON)
+  set(DECOMP_PYTHON "${REBOF3_PYTHON}")
+elseif(EXISTS "${ROOT}/.venv/bin/python")
+  set(DECOMP_PYTHON "${ROOT}/.venv/bin/python")
+else()
+  find_package(Python3 COMPONENTS Interpreter QUIET)
+  if(Python3_Interpreter_FOUND)
+    set(DECOMP_PYTHON "${Python3_EXECUTABLE}")
+  else()
+    set(DECOMP_PYTHON "")
+  endif()
+endif()
 
 find_program(SH_EXE sh REQUIRED)
 find_program(ENV_EXE env REQUIRED)
@@ -34,8 +50,13 @@ foreach(entry IN LISTS COMPILER_TOOL_CHECKS)
   endif()
 endforeach()
 
-if(MISSING_TOOLS STREQUAL "")
-  set(HAVE_COMPILER TRUE)
+option(REBOF3_BUILD_PSX "Configure PS1 retail build and header-probe targets" ${PROJECT_IS_TOP_LEVEL})
+if(REBOF3_BUILD_PSX)
+  if(MISSING_TOOLS STREQUAL "")
+    set(HAVE_COMPILER TRUE)
+  else()
+    set(HAVE_COMPILER FALSE)
+  endif()
 else()
   set(HAVE_COMPILER FALSE)
 endif()
@@ -67,7 +88,7 @@ if(HAVE_COMPILER)
   set(OBJCOPY_EXE "${BINUTILS}/objcopy")
 endif()
 
-if(NOT HAVE_GAME)
+if(REBOF3_BUILD_PSX AND NOT HAVE_GAME)
   set(REASONS ${MISSING_TOOLS})
   if(NOT HAVE_PAYLOADS)
     list(APPEND REASONS "build/bin or build/disc (extracted retail data)")
@@ -81,9 +102,9 @@ endif()
 
 # The C sources of every image, from the committed layouts alone: no disc, no compiler. A
 # consumer that compiles the game's C reads this instead of a compile database.
-if(EXISTS "${ROOT}/.venv/bin/python")
+if(DECOMP_PYTHON)
   execute_process(
-    COMMAND "${ROOT}/.venv/bin/python" "${TOOLS}/build/emit_units.py" --output "${BLD}/units.tsv"
+    COMMAND "${DECOMP_PYTHON}" "${TOOLS}/build/emit_units.py" --output "${BLD}/units.tsv"
     WORKING_DIRECTORY "${ROOT}"
     RESULT_VARIABLE _emit_units_rc
   )
@@ -91,7 +112,7 @@ if(EXISTS "${ROOT}/.venv/bin/python")
     message(FATAL_ERROR "emit_units.py failed (${_emit_units_rc})")
   endif()
   execute_process(
-    COMMAND "${ROOT}/.venv/bin/python" "${TOOLS}/build/emit_images.py" --output-dir "${BLD}/images"
+    COMMAND "${DECOMP_PYTHON}" "${TOOLS}/build/emit_images.py" --output-dir "${BLD}/images"
     WORKING_DIRECTORY "${ROOT}"
     RESULT_VARIABLE _emit_images_rc
   )
@@ -101,7 +122,7 @@ if(EXISTS "${ROOT}/.venv/bin/python")
 endif()
 
 # The optional native build of the game C (cmake/native.cmake); the PS1 build below ignores it.
-include(cmake/native.cmake)
+include("${ROOT}/cmake/native.cmake")
 
 # Compiler flags and header probes (available whenever the compiler is installed, even disc-free).
 set(HEADERS_LIST "")
@@ -513,49 +534,51 @@ if(HAVE_GAME)
   )
 endif()
 
-# The rows of tools/gate.txt that name a build target run as that target, with no base ref.
-file(STRINGS "${TOOLS}/gate.txt" GATE_LINES)
-foreach(row IN LISTS GATE_LINES)
-  if(row MATCHES "^#" OR row STREQUAL "")
-    continue()
-  endif()
-  string(REPLACE "|" ";" fields "${row}")
-  list(LENGTH fields nfields)
-  if(nfields EQUAL 5)
-    list(GET fields 3 target_name)
-    list(GET fields 4 cmd)
-    if(NOT target_name STREQUAL "")
-      add_custom_target("${target_name}"
-        COMMAND "${ENV_EXE}" "bld=${BLD}" "ref=" "${SH_EXE}" -c "${cmd}"
-        WORKING_DIRECTORY "${ROOT}"
-        VERBATIM
-      )
+if(PROJECT_IS_TOP_LEVEL)
+  # The rows of tools/gate.txt that name a build target run as that target, with no base ref.
+  file(STRINGS "${TOOLS}/gate.txt" GATE_LINES)
+  foreach(row IN LISTS GATE_LINES)
+    if(row MATCHES "^#" OR row STREQUAL "")
+      continue()
     endif()
-  endif()
-endforeach()
+    string(REPLACE "|" ";" fields "${row}")
+    list(LENGTH fields nfields)
+    if(nfields EQUAL 5)
+      list(GET fields 3 target_name)
+      list(GET fields 4 cmd)
+      if(NOT target_name STREQUAL "")
+        add_custom_target("${target_name}"
+          COMMAND "${ENV_EXE}" "bld=${BLD}" "ref=" "${SH_EXE}" -c "${cmd}"
+          WORKING_DIRECTORY "${ROOT}"
+          VERBATIM
+        )
+      endif()
+    endif()
+  endforeach()
 
-add_custom_target(format
-  COMMAND "${TOOLS}/format.sh"
-  WORKING_DIRECTORY "${ROOT}"
-  VERBATIM
-)
-
-# Every check a push needs, one line each (tools/gate.txt, tools/pre_push.sh).
-add_custom_target(pre-push
-  COMMAND "${TOOLS}/pre_push.sh"
-  WORKING_DIRECTORY "${ROOT}"
-  VERBATIM
-)
-
-# pytest is in the dev group: tools/setup.sh --dev installs it.
-if(EXISTS "${ROOT}/.venv/bin/pytest")
-  add_test(NAME tools COMMAND "${ROOT}/.venv/bin/pytest" -q -m "not slow" WORKING_DIRECTORY "${ROOT}")
-  set_tests_properties(tools PROPERTIES TIMEOUT 600)
-  add_test(NAME tools-slow COMMAND "${ROOT}/.venv/bin/pytest" -q -m slow WORKING_DIRECTORY "${ROOT}")
-  set_tests_properties(tools-slow PROPERTIES TIMEOUT 600)
-else()
-  message(STATUS "Tool tests cannot run: pytest is missing. Run tools/setup.sh --dev, then cmake -G Ninja -B build/cmake -S .")
-  add_test(NAME tools
-    COMMAND "${SH_EXE}" -c "echo 'pytest is missing: run tools/setup.sh --dev, then cmake -G Ninja -B build/cmake -S .' >&2; exit 1"
+  add_custom_target(format
+    COMMAND "${TOOLS}/format.sh"
+    WORKING_DIRECTORY "${ROOT}"
+    VERBATIM
   )
+
+  # Every check a push needs, one line each (tools/gate.txt, tools/pre_push.sh).
+  add_custom_target(pre-push
+    COMMAND "${TOOLS}/pre_push.sh"
+    WORKING_DIRECTORY "${ROOT}"
+    VERBATIM
+  )
+
+  # pytest is in the dev group: tools/setup.sh --dev installs it.
+  if(EXISTS "${ROOT}/.venv/bin/pytest")
+    add_test(NAME tools COMMAND "${ROOT}/.venv/bin/pytest" -q -m "not slow" WORKING_DIRECTORY "${ROOT}")
+    set_tests_properties(tools PROPERTIES TIMEOUT 600)
+    add_test(NAME tools-slow COMMAND "${ROOT}/.venv/bin/pytest" -q -m slow WORKING_DIRECTORY "${ROOT}")
+    set_tests_properties(tools-slow PROPERTIES TIMEOUT 600)
+  else()
+    message(STATUS "Tool tests cannot run: pytest is missing. Run tools/setup.sh --dev, then cmake -G Ninja -B build/cmake -S .")
+    add_test(NAME tools
+      COMMAND "${SH_EXE}" -c "echo 'pytest is missing: run tools/setup.sh --dev, then cmake -G Ninja -B build/cmake -S .' >&2; exit 1"
+    )
+  endif()
 endif()

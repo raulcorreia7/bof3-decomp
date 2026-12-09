@@ -9,10 +9,10 @@
 #                  prints the counts; `make native` runs it
 include(CheckLanguage)
 check_language(C)
-if(CMAKE_C_COMPILER AND EXISTS "${ROOT}/.venv/bin/python")
+if(CMAKE_C_COMPILER AND DECOMP_PYTHON)
   enable_language(C)
   execute_process(
-    COMMAND "${ROOT}/.venv/bin/python" "${TOOLS}/build/native.py" emit --output-dir "${BLD}/native" --images-dir "${BLD}/images"
+    COMMAND "${DECOMP_PYTHON}" "${TOOLS}/build/native.py" emit --output-dir "${BLD}/native" --images-dir "${BLD}/images"
     WORKING_DIRECTORY "${ROOT}"
     RESULT_VARIABLE _native_rc
   )
@@ -62,7 +62,7 @@ if(CMAKE_C_COMPILER AND EXISTS "${ROOT}/.venv/bin/python")
     VERBATIM
   )
   add_custom_target(native-report
-    COMMAND "${ROOT}/.venv/bin/python" "${TOOLS}/build/native.py" report --build-dir "${BLD}" --nm "${CMAKE_NM}" --cmake "${CMAKE_COMMAND}"
+    COMMAND "${DECOMP_PYTHON}" "${TOOLS}/build/native.py" report --build-dir "${BLD}" --nm "${CMAKE_NM}" --cmake "${CMAKE_COMMAND}"
     DEPENDS native_stub
     WORKING_DIRECTORY "${ROOT}"
     VERBATIM
