@@ -8,8 +8,6 @@
 
 #include "shared/Area_DrawDimQuad.inc.c"
 
-/* The shop panel byte the confirmed answer clears. */
-extern u8 D_8014865F;
 /* The two bytes of the answer pair table, one entry per choice. */
 extern u8 D_801F688C[];
 extern u8 D_801F688D[];

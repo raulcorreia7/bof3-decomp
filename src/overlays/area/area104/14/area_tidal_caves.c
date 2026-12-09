@@ -317,7 +317,7 @@ MATCH void Area_BuildMinimap(void) {
     }
     D_80145A54[g_GfxTransferCount]      = 0x380;
     D_80145A54[g_GfxTransferCount + 20] = 0x100;
-    (&D_80145A04)[g_GfxTransferCount]   = AREA_CODE_BASE;
+    D_80145A04[g_GfxTransferCount]      = AREA_CODE_BASE;
     g_GfxTransferCount++;
     D_800396C0[0] = 0xFE10;
     D_800396C0[1] = 0xDC00;

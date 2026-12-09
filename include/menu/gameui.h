@@ -343,12 +343,13 @@ FAKE_ALIAS_DECL(u8 g_GameEntryMode);
 /* D_80145024 */
 FAKE_ALIAS_DECL(u8 g_EmiLoadedCharacterIndex);
 FAKE_ALIAS_DECL(u8 D_80145025);
-extern u16 D_80145A7C;
+extern u16 D_80145A54[40];
+FAKE_ALIAS_DECL(u16 D_80145A7C);
 
-extern u16          D_80145ACE;
-extern u8           D_80145AD0;
-extern u8           D_80145AE5;
-extern u16          D_801481DA;
+extern u16 D_80145ACE;
+extern u8  D_80145AD0;
+extern u8  D_80145AE5;
+FAKE_ALIAS_DECL(u16 D_801481DA);
 /* D_80148210 */
 extern ScriptState* g_ScriptState;
 /* D_8014832C */

@@ -673,7 +673,7 @@ MATCH void Scene_RunShipBoarding(void) {
             if (g_GameRequest != GAME_REQUEST_IDLE) {
                 break;
             }
-            if (D_8014865F != 1) {
+            if ((s8)D_8014865F != 1) {
                 break;
             }
             g_ScenarioState.sub_step = 39;

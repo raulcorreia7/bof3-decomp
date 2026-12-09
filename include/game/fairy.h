@@ -108,4 +108,8 @@ ASSERT_OFFSET(FairyVillageState, update_count, 0x2D);
 ASSERT_OFFSET(FairyVillageState, updates, 0x30);
 ASSERT_SIZE(FairyVillageState, 0x60);
 
+extern u8                 D_80145E30[0x14];
+extern u8                 D_80145E48[0x14];
+extern FairyVillageUpdate D_80145E60[24];
+
 #endif

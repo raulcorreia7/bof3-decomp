@@ -286,16 +286,10 @@ FAKE_ALIAS_DECL(s32 D_80146264); /* 0x80146264 */
 FAKE_ALIAS_DECL(s16 D_80146266); /* 0x80146266 */
 FAKE_ALIAS_DECL(s32 D_80146268); /* 0x80146268 */
 FAKE_ALIAS_DECL(s16 D_8014626A); /* 0x8014626A */
-extern u8      D_80146855;
-extern u8      D_80146856;
-extern u8      D_80146893[]; /* 0x80146893 */
-extern u8      D_801468BE[]; /* 0x801468BE */
-extern u8      D_801468C2[]; /* 0x801468C2 */
+extern u8 D_80146893[];          /* 0x80146893 */
+extern u8 D_801468BE[];          /* 0x801468BE */
+extern u8 D_801468C2[];          /* 0x801468C2 */
 /* D_80147A58 */
-extern u16     D_801481D8;
-extern Vec3S32 D_801481E8;           /* scene angle, 16.16 fixed point */
-extern Vec3S32 D_801481F8;           /* per-frame step of D_801481E8 */
-extern s16     D_8014820C;           /* 0x8014820C */
 FAKE_ALIAS_DECL(s8 D_80148654);      /* 0x80148654 */
 extern s8        D_80148656;         /* 0x80148656 */
 extern s8        D_801490E0;         /* 0x801490E0 */
@@ -314,7 +308,6 @@ extern u8        s_ScriptCopyBlock[16]; /* 0x8018216C */
 extern const ScriptOpCallback     g_AreaScriptTests[17]; /* 0x8018217C */
 /* D_801821C0 */
 extern ScriptVarOpCallback        g_ScriptFlowOperandHandlers[];
-extern u8                         D_8018E268[SND_SEQ_STATE_SIZE];
 extern char                       D_80195858[]; /* 0x80195858 */
 /* D_80195860 */
 extern char                       g_ActorValueDigitsFormat[]; /* 0x80195860 */

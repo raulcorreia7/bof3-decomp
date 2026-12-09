@@ -238,7 +238,6 @@ FAKE_ALIAS_DECL(u8 g_StartSkillWindow[0x65]);
 FAKE_ALIAS_DECL(u8 g_StartSkillLatch[0x49]);
 extern s16 D_80148628; /* the computed bar length; func_801D8188 stores it with sh */
 extern u16 D_8014862A; /* the second bar length; func_801D8188 stores it with sh */
-extern u8  D_80148653;
 #ifdef FAKE_DECL_START08_TIMER_VOLATILE
 FAKE_ALIAS_DECL(volatile u8 D_80148654);
 #else
@@ -246,21 +245,7 @@ FAKE_ALIAS_DECL(u8 D_80148654);
 #endif
 /* D_80148656, the party cursor, has no declaration here: its readers split between lb and lbu, so each unit keeps its own view. */
 FAKE_ALIAS_DECL(s8 g_PartyCursor);
-extern s8 D_80148658[6];
-extern u8 D_8014865F;
-extern u8 D_80148660;
-extern s8 D_80148662;
-extern u8 D_80148663;
-extern s8 D_80148664;
-#ifdef FAKE_DECL_START08_PENDING_CURSOR_VOLATILE
-extern volatile u8 D_80148665;
-#else
-extern u8 D_80148665;
-#endif
-extern s8   D_80148668[BATTLE_PARTY_CHARACTERS_COUNT];
-extern s8   D_80148669;
-extern s8   D_8014866A;
-extern u8   D_80148694;
+extern s8   D_80148658[6];
 /* The save/card probe's result word; the start rows read its low byte with LOBU, and etc/start/09 and etc/shop/00 test and store the whole word. */
 /* D_8018E990 */
 extern u8   g_SaveCardDirectory[];

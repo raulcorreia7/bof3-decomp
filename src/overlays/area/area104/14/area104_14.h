@@ -52,7 +52,6 @@ s32 Area_TestStepHooks(s32 handler_x, s32 handler_y);
 extern u16 D_800396C0[];
 
 /* The transfer queue's row and window tables (GFX_UpdateTransferQueue). */
-extern u16 D_80145A54[];
 /* The area overlay code base (AreaHandlerRecord.code_base). */
 #define AREA_CODE_BASE PSX_ARENA_AREA_CODE
 

@@ -12,7 +12,6 @@
 
 extern u16 D_800E4C1E;
 FAKE_ALIAS_DECL(u8 D_80144EC8[]);
-extern u8       D_80148660;
 /* D_801FE894 */
 /* D_801FE8D0 */
 extern Callback g_SceneBillboardModes[];

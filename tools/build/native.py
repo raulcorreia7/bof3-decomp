@@ -430,6 +430,61 @@ def data_text(
             left.append(f"{image} {e.name}: no type and no size")
         else:
             lines.append(text)
+    if image == "exe/slus_004_22":
+        row_spans = [
+            (e.addr, e.addr + (e.size or 4))
+            for e in w.tables.get(image, ())
+            if not e.alias and not e.field and e.type != "func"
+        ]
+        match_macros = set(
+            re.findall(
+                r"^\s*#\s*define\s+(D_[0-9A-F]{8})\b",
+                _text(root / "include/match/match.h"),
+                re.M,
+            )
+        )
+        slus_hdr_text = "\n".join(
+            _text(p) for p in included(root, sources) if p.suffix == ".h"
+        )
+        emitted = {e.name for e in w.tables.get(image, ()) if not e.alias} | set(
+            routed_data
+        )
+        fp_decls: dict[str, str] = {}
+        for m in re.finditer(
+            r"^[ \t]*extern[ \t]+([^;{}]+?\(\s*\*\s*(D_[0-9A-F]{8})\s*\)\s*\([^;{}]*\))[ \t]*;",
+            slus_hdr_text,
+            re.M,
+        ):
+            fp_decls.setdefault(m[2], " ".join(m[1].split()))
+        extra_unrowed: list[tuple[int, str]] = []
+        for name, (ty, dims) in decls.items():
+            if not DATA_REF.fullmatch(name) or name in emitted or name in match_macros:
+                continue
+            addr = int(name[2:], 16)
+            if not (0x80140000 <= addr < 0x80149800 or 0x8018B300 <= addr < 0x80198000):
+                continue
+            if any(start <= addr < end for start, end in spans) or any(
+                start <= addr < end for start, end in row_spans
+            ):
+                continue
+            if dims.startswith("[]"):
+                continue
+            extra_unrowed.append((addr, f"{ty} {name}{dims};"))
+            emitted.add(name)
+        for name, fp_decl in fp_decls.items():
+            if name in emitted or name in match_macros:
+                continue
+            addr = int(name[2:], 16)
+            if not (0x80140000 <= addr < 0x80149800 or 0x8018B300 <= addr < 0x80198000):
+                continue
+            if any(start <= addr < end for start, end in spans) or any(
+                start <= addr < end for start, end in row_spans
+            ):
+                continue
+            extra_unrowed.append((addr, f"{fp_decl};"))
+            emitted.add(name)
+        for _, decl_line in sorted(extra_unrowed):
+            lines.append(decl_line)
     included_list = list(
         dict.fromkeys(h for s in sources for h in included_headers(root / s, root))
     )

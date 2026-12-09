@@ -305,7 +305,6 @@ extern OT_TYPE* g_GfxOTHeads[GFX_LAYER_COUNT];
 extern void*    g_SysSectorBuffer;
 /* D_801459FC */
 extern u8*      g_GfxUploadCursor;
-extern u16      D_80145A54[];
 /* Pad repeat decoder state words; shop also reads them (func_801D5D98). */
 /* Text cursor cells: the draw-text entry seeds them and the line printer computes with them. */
 extern u16      D_80145ACA;
@@ -365,8 +364,6 @@ extern OverlaySlotCursor D_80146844;
 extern u32*              g_EmiHeaderEntryCount;
 /* D_8014684C */
 extern RECT              g_EmiUploadRect;
-extern u8                D_80146855;
-extern u8                D_80146856;
 extern volatile u32      D_80146858;
 extern volatile u32      D_8014685C;
 /* Retail data D_80147000-D_8014FFFF (one declaration each). */
@@ -405,8 +402,8 @@ FAKE_ALIAS_DECL(s32 g_SndBank4Sequence);
 FAKE_ALIAS_DECL(s32 g_SndBank5Sequence);
 /* D_80148A4C */
 FAKE_ALIAS_DECL(s32 g_SndBank6Sequence);
-extern PanelSortItem  D_80147D08[]; /* == &D_80147CFC[1] */
-extern PanelSortDepth D_80147D0C[]; /* == &D_80147CFC[1].z */
+extern PanelSortItem  D_80147D08[100]; /* == &D_80147CFC[1] */
+extern PanelSortDepth D_80147D0C[];    /* == &D_80147CFC[1].z */
 
 static inline s32 PanelSort_GetDepth(s32 row) {
     if (sizeof(PanelSortItem) == 0xC) {
@@ -423,37 +420,35 @@ static inline void PanelSort_SetDepth(s32 row, s32 depth) {
     }
 }
 
-extern MATRIX      D_801481B8;
-extern CameraAngle D_801481D8;
+extern MATRIX D_801481B8;
 /* D_801481F0 */
-extern s32         g_CameraAngleStepValue;
+extern s32    g_CameraAngleStepValue;
 /* D_801481F4 */
-extern s32         g_CameraAngleStepFrames;
+extern s32    g_CameraAngleStepFrames;
 /* D_80148200 */
-extern s32         g_CameraAngleStepDelta;
-extern u8          D_8014820C;
+extern s32    g_CameraAngleStepDelta;
 /* The work-record table: Area_AddActor appends g_Self, Area_DrawActors sorts it by the s16 at +0x3E. */
 /* D_80148214 */
-extern Actor*      g_AreaDrawActors[];
+extern Actor* g_AreaDrawActors[];
 /* D_8014828C */
-extern sptr        g_AreaGridActors[];
-extern u8          D_80148332[];
+extern sptr   g_AreaGridActors[];
+extern u8     D_80148332[];
 /* D_801486A0 */
-extern u8          g_SndBankSE[SND_BANK_COUNT][124];
-extern u16         D_80148A04;
-extern u16         D_80148A06;
-extern u16         D_80148A0C;
-extern u16         D_80148A0E;
+extern u8     g_SndBankSE[SND_BANK_COUNT][124];
+extern u16    D_80148A04;
+extern u16    D_80148A06;
+extern u16    D_80148A0C;
+extern u16    D_80148A0E;
 /* D_80148A18 */
-extern s32         g_SndBankHeaders[SND_BANK_COUNT];
+extern s32    g_SndBankHeaders[SND_BANK_COUNT];
 /* D_80148A34 */
-extern s32         g_SndBankSequences[SND_BANK_COUNT];
+extern s32    g_SndBankSequences[SND_BANK_COUNT];
 /* D_80149010 */
-extern u16         g_SndVoicePan[];
+extern u16    g_SndVoicePan[];
 /* D_80149040 */
-extern u16         g_SndVoiceTargetPan[];
+extern u16    g_SndVoiceTargetPan[];
 /* D_80149070 */
-extern u16         g_SndVoicePanPosition[];
+extern u16    g_SndVoicePanPosition[];
 /* D_801490A3 */
 FAKE_ALIAS_DECL(u8 g_UIMessageChoiceStep);
 /* D_801490AC */
@@ -468,7 +463,7 @@ FAKE_ALIAS_DECL(s16 D_801490C8); /* cue counter; reads sign at the < 9 test and 
 FAKE_ALIAS_DECL(s16 D_801490CA);
 /* D_801490CE */
 FAKE_ALIAS_DECL(u8 g_UIPanelPlacement);
-extern s32                         D_801490D7;
+FAKE_ALIAS_DECL(s32 D_801490D7);
 extern s32                         D_801492FC;
 extern s32                         D_80149300;
 extern s32                         D_80149304;

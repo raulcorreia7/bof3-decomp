@@ -11,6 +11,7 @@
 #include "slus/functions.h"
 #include "battle/records.h"
 #include "common/callback.h"
+#include "sys/scene.h"
 #include "sys/sched.h"
 #include <libsnd.h>
 #include <rand.h>
@@ -174,11 +175,18 @@ FAKE_ALIAS_DECL(u16 D_8014625C);
 FAKE_ALIAS_DECL(u8 D_8014626D);
 /* FAKE: g_Battle.choose_ending_hook as a global of its own; the sites that use it match only with a separate symbol. */
 FAKE_ALIAS_DECL(Callback g_BattleChooseEndingHook);
-extern EncounterEnemy D_801463DC[];
+extern EncounterEnemy D_801463DC[8];
+extern u8             D_80146855;
+extern u8             D_80146856;
+extern u8             D_8014686B;
 extern volatile u8    D_80146880;
 extern volatile u8    D_80146881;
 extern u8             D_80146889[];
-extern u16            D_801481DC;
+extern CameraAngle    D_801481D8;
+FAKE_ALIAS_DECL(u16 D_801481DC);
+extern Vec3S32 D_801481E8;
+extern Vec3S32 D_801481F8;
+extern s16     D_8014820C;
 FAKE_ALIAS_DECL(u8 D_80148356);
 FAKE_ALIAS_DECL(s16 D_80148358);
 FAKE_ALIAS_DECL(s16 D_8014835A);
@@ -217,7 +225,26 @@ extern MenuPhase g_MenuStep;
 FAKE_ALIAS_DECL(u8 D_80148650);
 FAKE_ALIAS_DECL(u8 D_80148651);
 FAKE_ALIAS_DECL(u8 D_80148652);
-extern u8 D_8014866C[];
+extern u8 D_80148653;
+extern u8 D_8014865D;
+extern u8 D_8014865F;
+extern u8 D_80148660;
+extern u8 D_80148661;
+extern s8 D_80148662;
+extern u8 D_80148663;
+extern s8 D_80148664;
+#ifdef FAKE_DECL_START08_PENDING_CURSOR_VOLATILE
+extern volatile u8 D_80148665;
+#else
+extern u8 D_80148665;
+#endif
+extern s8 D_80148668[BATTLE_PARTY_CHARACTERS_COUNT];
+FAKE_ALIAS_DECL(s8 D_80148669);
+FAKE_ALIAS_DECL(s8 D_8014866A);
+extern u8 D_8014866C[40];
+extern u8 D_80148694;
+extern u8 D_8014869C;
+extern u8 D_8014869D;
 #define SND_SEQ_STATE_SIZE (2 * 4 * SS_SEQ_TABSIZ)
 extern u8 D_80148A50[SND_SEQ_STATE_SIZE];
 /* D_80148FC0 */
@@ -296,8 +323,11 @@ typedef enum CardEvent {
 
 /* D_8018E228 */
 extern s32 g_SaveCardStatus; /* CardEvent */
+extern u8  D_8018E244;
 /* D_8018E260 */
 extern s32 g_SaveCardPort;
+extern u8  D_8018E268[SND_SEQ_STATE_SIZE];
+extern u8* D_8018E7CC;
 
 /* func_8017E3D4 */
 

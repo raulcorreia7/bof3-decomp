@@ -11,7 +11,6 @@ FAKE_ALIAS_DECL(u8 D_80144F5F);
 
 /* kept: written as g_ScenarioState.flags_01, Scene_BeginManmoFight changes size and the image symbols move. */
 FAKE_ALIAS_DECL(u8 D_80146871);
-extern u8 D_80148660;
 
 /* D_801FC418 */
 extern Callback         g_SceneFrameHandlers[];

@@ -45,10 +45,6 @@ FAKE_ALIAS_DECL(s8 D_80148600);
 FAKE_ALIAS_DECL(u8 D_8014860A);
 FAKE_ALIAS_DECL(u8 D_8014860B);
 FAKE_ALIAS_DECL(u8 D_80148655);
-extern u8            D_8014865D;
-extern u8            D_80148661;
-extern u8            D_8014869C;
-extern u8            D_8014869D;
 /* D_801EC628 */
 extern SpriteRunPart g_MenuStatFrameLeft[14];
 /* D_801EC654 */

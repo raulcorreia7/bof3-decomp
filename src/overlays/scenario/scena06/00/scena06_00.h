@@ -11,9 +11,6 @@
 /* func_801FD29C */
 void Scene_InitBeydStats(void);
 
-extern s8                    D_8014865F;
-extern u8                    D_80148660;
-extern u8                    D_8018E244;
 /* D_801FE3BC */
 extern u8                    g_PartySlotSelection[];
 extern ScenarioHandlers      g_Scenario06Handlers;

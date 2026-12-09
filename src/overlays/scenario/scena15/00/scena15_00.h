@@ -48,7 +48,6 @@ extern Scena15SpriteCell D_801FE5E8[];
 void Area_AddSpark(void);
 /* D_80143F49 */
 FAKE_ALIAS_DECL(u8 g_AreaScrollMode);
-extern u8 D_80148660;
 FAKE_ALIAS_DECL(s16 D_801492DA);
 FAKE_ALIAS_DECL(s16 D_801492DC);
 /* D_801FE5CC */

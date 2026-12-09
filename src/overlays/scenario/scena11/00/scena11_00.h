@@ -16,9 +16,6 @@ extern u8               g_SceneTreeDropModes[];
 extern ScenarioHandlers g_Scenario11Handlers;
 FAKE_ALIAS_DECL(u16 g_AreaCameraOffsetZHalf);
 
-extern Vec3S32 D_801481E8;
-extern Vec3S32 D_801481F8;
-
 void Scene_CafeRun(void);
 void Scene_IngredientHuntRun(void);
 void Scene_ModeEnterArea(void);

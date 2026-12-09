@@ -26,21 +26,15 @@ extern Commu05State D_801D19F0;
 extern s8           D_801D19F4;
 
 /* func_801D0F50 */
-void      Fairy_DrawReportIcon(s16 x, s16 y, u8 row);
+void        Fairy_DrawReportIcon(s16 x, s16 y, u8 row);
 /* func_801D129C */
-void      Fairy_DrawBirthPage(s16 x, s16 y, u8 group);
+void        Fairy_DrawBirthPage(s16 x, s16 y, u8 group);
 /* func_801D14C8 */
-void      Fairy_DrawUpdatePage(s16 x, s16 y, u8 group);
+void        Fairy_DrawUpdatePage(s16 x, s16 y, u8 group);
 /* func_801D1724 */
-void      Fairy_DrawReportFrame(u16 x, u16 y);
-extern u8 D_801457E8[][5];
-extern u8 D_80145E30[];
-
-/* The entry rows of the shared executable's fairy list (D_80145E48) and the
- * 5-byte icon cells each row byte selects (D_801457E8). */
-extern u8                 D_80145E48[];
-extern FairyVillageUpdate D_80145E60[];
-extern char               D_801D0C04[];
+void        Fairy_DrawReportFrame(u16 x, u16 y);
+extern u8   D_801457E8[][5];
+extern char D_801D0C04[];
 
 /* The background panel's cell origins, a u and a v byte per tile:
  * D_801D199C, D_801D19BC and D_801D19DC. */

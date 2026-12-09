@@ -196,8 +196,6 @@ FAKE_ALIAS_DECL(u32 D_801463D0);
 /* D_801463D8 */
 FAKE_ALIAS_DECL(s16 D_801463DA);
 /* The units that must reload the cell after every store read it volatile. */
-extern volatile u8       D_80146855;
-extern volatile u8       D_80146856;
 extern BattlePanel       D_80148332[];
 /* UI state byte of the 0x8014837A bundle the entrance sequence writes; the
  * battle/battle/15 and etc/shop/00 targets declare their own. */
