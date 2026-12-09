@@ -45,6 +45,7 @@ ASSERT_OFFSET(SndXAState, cd_result, 0x18);
 ASSERT_OFFSET(SndXAState, stop_requested, 0x20);
 ASSERT_OFFSET(SndXAState, filter_file, 0x28);
 ASSERT_OFFSET(SndXAState, filter_channel, 0x29);
+ASSERT_OFFSET(SndXAState, seek_pos, 0x2C);
 ASSERT_OFFSET(SndXAState, cd_mix, 0x30);
 ASSERT_SIZE(SndXAState, 0x34);
 

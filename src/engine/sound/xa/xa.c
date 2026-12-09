@@ -141,8 +141,7 @@ MATCH void SND_XAStateSeek(void) {
     mode = CdlModeSpeed | CdlModeRT | CdlModeSF;
     if ((CdSync(1, NULL) != CdlNoIntr) && (CdControl(CdlSetmode, &mode, g_SndXA.cd_result) != 0)) {
         g_SndXA.sync_result = 0;
-        /* Seek param is the word at 0x80146838 (sibling reaches it as g_SndXAFilterFile + 4); aggregate layout unrecovered. */
-        if (CdSeekP(&g_SndXA.cd_result[0x14]) != 0) {
+        if (CdSeekP(&g_SndXA.seek_pos) != 0) {
             g_SndXA.emi_service_state = SND_XA_STATE_SEEK_RESULT;
             D_80146832                = 0;
         }
