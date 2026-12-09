@@ -5,8 +5,8 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern s16          D_1F800004;
-extern u16          D_1F80000A;
+extern s16 D_1F800004;
+FAKE_ALIAS_DECL(u16 D_1F80000A);
 extern Callback     g_BMagicLavaburstSparkStepHandlers[];
 extern u8           g_BMagicLavaburstSlotDelays[];
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */

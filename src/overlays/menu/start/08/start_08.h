@@ -204,34 +204,34 @@ ASSERT_SIZE(NameEntryLabels, 0x14);
 
 extern u16 D_80145594[];
 
-extern u8              D_80148480;
-extern u8              D_8014849B;
-extern s16             D_801484C0;
-extern s16             D_801484C2;
-extern s16             D_801484CC;
-extern s16             D_801484E4;
-extern s16             D_801484E6;
-extern u8              D_801484EB;
+extern u8 D_80148480;
+FAKE_ALIAS_DECL(u8 D_8014849B);
+FAKE_ALIAS_DECL(s16 D_801484C0);
+FAKE_ALIAS_DECL(s16 D_801484C2);
+FAKE_ALIAS_DECL(s16 D_801484CC);
+FAKE_ALIAS_DECL(s16 D_801484E4);
+FAKE_ALIAS_DECL(s16 D_801484E6);
+FAKE_ALIAS_DECL(u8 D_801484EB);
 /* The start-menu panel: slot 13 of g_UIPanelTasks (0x80148504), the shared choice-list view. */
-extern u8*             D_80148500;
+FAKE_ALIAS_DECL(u8* D_80148500);
 extern MenuChoicePanel D_80148504;
 extern u8              g_NameEntryGrid[3][8][12]; /* name entry grid: pages of 8 rows by 12 cells */
-extern s16             D_80148508;                /* signed scalar view of the panel's x */
-extern u8              D_8014850E;                /* the panel's group */
-extern u8              D_80148510;                /* the panel's group cursor */
-extern s8              D_80148511;                /* signed scalar view of the panel's drawn cursor */
-extern u8*             D_80148524;
-extern u8              D_80148532;
-extern u8              D_80148533;
-extern s8              D_8014854C;
+FAKE_ALIAS_DECL(s16 D_80148508);                  /* signed scalar view of the panel's x */
+FAKE_ALIAS_DECL(u8 D_8014850E);                   /* the panel's group */
+FAKE_ALIAS_DECL(u8 D_80148510);                   /* the panel's group cursor */
+extern s8 D_80148511;                             /* signed scalar view of the panel's drawn cursor */
+FAKE_ALIAS_DECL(u8* D_80148524);
+FAKE_ALIAS_DECL(u8 D_80148532);
+FAKE_ALIAS_DECL(u8 D_80148533);
+FAKE_ALIAS_DECL(s8 D_8014854C);
 /* D_80148570: the battle choice panel record, also the skill-order work area. */
-extern u8              g_BattleChoicePanel[];
-extern s16             D_80148576;
-extern s16             D_80148598;
-extern s16             D_8014859A;
-extern u16             D_801485BC;
-extern u16             D_801485BE;
-extern u8              D_801485E7;
+extern u8 g_BattleChoicePanel[];
+FAKE_ALIAS_DECL(s16 D_80148576);
+extern s16 D_80148598;
+extern s16 D_8014859A;
+extern u16 D_801485BC;
+extern u16 D_801485BE;
+FAKE_ALIAS_DECL(u8 D_801485E7);
 /* Slots 11 to 21 of g_UIPanelTasks under a symbol of their own: the start menu steps through them from one pointer; a g_UIPanelTasks view would share the base of the slot stores. */
 FAKE_ALIAS_DECL(MenuPanelTask g_StartPanels[11]);
 FAKE_ALIAS_DECL(u8 g_StartSkillWindow[0x65]);

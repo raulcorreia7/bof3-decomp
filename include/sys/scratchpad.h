@@ -86,11 +86,11 @@ FAKE_ALIAS_DECL(s16 g_ScratchPadVectorHalves[]);
     g_ScratchPadVectors[2].vx = FIXED_MUL(rsin(angle), (radius)); \
     g_ScratchPadVectors[2].vy = FIXED_MUL(rcos(angle), (radius))
 
-extern s16 D_1F800016;
-extern s16 D_1F800018;
+FAKE_ALIAS_DECL(s16 D_1F800016);
+FAKE_ALIAS_DECL(s16 D_1F800018);
 extern s16 D_1F800034[6];
 /* ScratchPad.emit_extent/emit_mode: the area emit pair extent and its mode. */
-extern s16 D_1F800038;
-extern s16 D_1F80003A;
+FAKE_ALIAS_DECL(s16 D_1F800038);
+FAKE_ALIAS_DECL(s16 D_1F80003A);
 
 #endif

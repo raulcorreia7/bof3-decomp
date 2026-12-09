@@ -170,7 +170,7 @@ extern u8  g_FairyVillagePendingQueueCount;
 extern u8  g_FairyVillageUpdateCount;
 extern u8  D_80145E94[];
 /* 0x80146xxx-0x80149xxx: UI buffers, area queries and shared tables. */
-extern u16 D_8014625C;
+FAKE_ALIAS_DECL(u16 D_8014625C);
 FAKE_ALIAS_DECL(u8 D_8014626D);
 /* FAKE: g_Battle.choose_ending_hook as a global of its own; the sites that use it match only with a separate symbol. */
 FAKE_ALIAS_DECL(Callback g_BattleChooseEndingHook);
@@ -179,23 +179,23 @@ extern volatile u8    D_80146880;
 extern volatile u8    D_80146881;
 extern u8             D_80146889[];
 extern u16            D_801481DC;
-extern u8             D_80148356;
-extern s16            D_80148358;
-extern s16            D_8014835A;
-extern u8             D_8014835C;
-extern u8             D_8014835E;
-extern u8             D_80148378[];
-extern s16            D_8014837C;
-extern s16            D_8014837E;
-extern u8             D_801483C0;
-extern s16            D_80148574;
-extern u8             D_80148578;
-extern u8             D_80148579;
-extern u8             D_8014857A;
-extern u8             D_8014857B;
-extern u8             D_8014857C;
-extern u8             D_8014857D;
-extern s16            D_80148580;
+FAKE_ALIAS_DECL(u8 D_80148356);
+FAKE_ALIAS_DECL(s16 D_80148358);
+FAKE_ALIAS_DECL(s16 D_8014835A);
+FAKE_ALIAS_DECL(u8 D_8014835C);
+FAKE_ALIAS_DECL(u8 D_8014835E);
+extern u8 D_80148378[];
+FAKE_ALIAS_DECL(s16 D_8014837C);
+FAKE_ALIAS_DECL(s16 D_8014837E);
+FAKE_ALIAS_DECL(u8 D_801483C0);
+FAKE_ALIAS_DECL(s16 D_80148574);
+FAKE_ALIAS_DECL(u8 D_80148578);
+FAKE_ALIAS_DECL(u8 D_80148579);
+FAKE_ALIAS_DECL(u8 D_8014857A);
+FAKE_ALIAS_DECL(u8 D_8014857B);
+FAKE_ALIAS_DECL(u8 D_8014857C);
+FAKE_ALIAS_DECL(u8 D_8014857D);
+FAKE_ALIAS_DECL(s16 D_80148580);
 /* D_8014859F */
 FAKE_ALIAS_DECL(u8 g_BattleListCursor);
 /* D_801485BB */
@@ -204,20 +204,20 @@ FAKE_ALIAS_DECL(volatile u8 g_BattlePanelMode);
 FAKE_ALIAS_DECL(u8 g_BattleEquipSlot);
 /* D_801485C8 */
 FAKE_ALIAS_DECL(s16 g_BattleTargetCursorCol);
-extern volatile u8  D_801485DC;
-extern volatile u16 D_801485E0;
-extern volatile u16 D_801485E2;
-extern volatile u8  D_8014862E;
+FAKE_ALIAS_DECL(volatile u8 D_801485DC);
+FAKE_ALIAS_DECL(volatile u16 D_801485E0);
+FAKE_ALIAS_DECL(volatile u16 D_801485E2);
+FAKE_ALIAS_DECL(volatile u8 D_8014862E);
 /* D_8014864C */
-extern u8           g_UIPanelMode;
+extern u8        g_UIPanelMode;
 /* D_80148650 */
-extern MenuPhase    g_MenuStep;
+extern MenuPhase g_MenuStep;
 /* FAKE: retail reads the three bytes as separate symbols; where the shared base
  * of g_MenuStep changes the code, the shop and start overlays keep these. */
-extern u8           D_80148650;
-extern u8           D_80148651;
-extern u8           D_80148652;
-extern u8           D_8014866C[];
+extern u8        D_80148650;
+extern u8        D_80148651;
+extern u8        D_80148652;
+extern u8        D_8014866C[];
 #define SND_SEQ_STATE_SIZE (2 * 4 * SS_SEQ_TABSIZ)
 extern u8 D_80148A50[SND_SEQ_STATE_SIZE];
 /* D_80148FC0 */

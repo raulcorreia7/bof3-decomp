@@ -180,21 +180,21 @@ ASSERT_SIZE(BattlePanelTaskStepHandlers, 0x0C);
 
 /* Overlay data and routines the sources use; names are the retail addresses. */
 /* D_800B499C (defined in emi/battle/battle/15) */
-extern u16*              g_BattleDragonArchives[26][2];
+extern u16*            g_BattleDragonArchives[26][2];
 /* D_800B65F8 */
-extern BattleSelection   g_BattleSelections[];
+extern BattleSelection g_BattleSelections[];
 /* D_80143F00 */
 /* One-field views of the same records: the party records (stride 0x140) and the
  * enemy records (stride 0x118), each anchored at the field the retail symbol
  * names. */
 /* FAKE: Battle_RoundEndStartRound and Battle_GetActionLock only match with the flags cell as its own volatile word. */
-extern volatile u32      D_80145FB8[][80];
-extern u8                D_801462F6[];
+extern volatile u32    D_80145FB8[][80];
+extern u8              D_801462F6[];
 /* The active record's 0x118 result cells. */
-extern volatile u8       D_801463BA;
-extern u32               D_801463D0;
+FAKE_ALIAS_DECL(volatile u8 D_801463BA);
+FAKE_ALIAS_DECL(u32 D_801463D0);
 /* D_801463D8 */
-extern s16               D_801463DA;
+FAKE_ALIAS_DECL(s16 D_801463DA);
 /* The units that must reload the cell after every store read it volatile. */
 extern volatile u8       D_80146855;
 extern volatile u8       D_80146856;

@@ -6,13 +6,13 @@
 
 #include "overlays/area/worlds/world04.h"
 /* The scratchpad work row the entry paths read. */
-extern s8*     D_1F800010;
+extern s8* D_1F800010;
 /* ScratchPad.vectors[1], the second corner the cell draw projects, as its own symbol. */
-extern SVECTOR D_1F80001C;
+FAKE_ALIAS_DECL(SVECTOR D_1F80001C);
 /* The cell ordering-table rows: six 8-byte lists per grid row, head then tail. */
 /* The per-buffer ordering-table heads, one 8-byte entry per slot. */
 /* D_80143534 */
-extern u32*    g_AreaCellPacketTails[][2];
+extern u32* g_AreaCellPacketTails[][2];
 
 /* The character work record, viewed as bytes here. */
 

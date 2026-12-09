@@ -205,8 +205,8 @@ extern u8 g_SceneSparkRisePlayed;
 
 /* D_801FDD14 */
 
-extern u8       D_80144EB8[];
-extern u16      D_80146258;
+extern u8 D_80144EB8[];
+FAKE_ALIAS_DECL(u16 D_80146258);
 /* D_801FDFA0 */
 extern u8       g_ScenePositions[];
 /* D_801FDFA8 */

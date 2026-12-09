@@ -464,8 +464,8 @@ extern s8 D_801490BA[];
 extern u8 D_801490BB[];
 /* D_801490BC */
 FAKE_ALIAS_DECL(MenuState g_UIMessageWindow);
-extern s16 D_801490C8; /* cue counter; reads sign at the < 9 test and zero-extends elsewhere */
-extern s16 D_801490CA;
+FAKE_ALIAS_DECL(s16 D_801490C8); /* cue counter; reads sign at the < 9 test and zero-extends elsewhere */
+FAKE_ALIAS_DECL(s16 D_801490CA);
 /* D_801490CE */
 FAKE_ALIAS_DECL(u8 g_UIPanelPlacement);
 extern s32                         D_801490D7;

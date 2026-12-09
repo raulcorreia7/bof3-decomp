@@ -357,22 +357,22 @@ extern u8           g_AreaDrawActorCount;
 extern u8           g_AreaGridActorCount;
 /* D_8014832E */
 extern u8           g_AreaDrawFlags;
-extern u8           D_80148357;
-extern u8           D_80148379;
-extern u8           D_8014837A;
-extern u8           D_8014839D;
-extern u8           D_8014839E;
-extern u16          D_801483A0;
-extern u16          D_801483A2;
-extern u8           D_801483A6;
-extern u8           D_801483A8;
-extern u8           D_801483A9;
+FAKE_ALIAS_DECL(u8 D_80148357);
+FAKE_ALIAS_DECL(u8 D_80148379);
+FAKE_ALIAS_DECL(u8 D_8014837A);
+FAKE_ALIAS_DECL(u8 D_8014839D);
+FAKE_ALIAS_DECL(u8 D_8014839E);
+FAKE_ALIAS_DECL(u16 D_801483A0);
+FAKE_ALIAS_DECL(u16 D_801483A2);
+FAKE_ALIAS_DECL(u8 D_801483A6);
+FAKE_ALIAS_DECL(u8 D_801483A8);
+FAKE_ALIAS_DECL(u8 D_801483A9);
 /* D_801483C3 */
 FAKE_ALIAS_DECL(volatile u8 g_BattleMessageState);
-extern u16 D_801483C4;
-extern u16 D_801483C6;
-extern u8  D_801483CA;
-extern u8  D_801483CD;
+FAKE_ALIAS_DECL(u16 D_801483C4);
+FAKE_ALIAS_DECL(u16 D_801483C6);
+FAKE_ALIAS_DECL(u8 D_801483CA);
+FAKE_ALIAS_DECL(u8 D_801483CD);
 /* The SPU has 24 voices; the sound system has 7 SEP/VAB slots. */
 #define SND_VOICE_COUNT 24
 #define SND_SLOT_COUNT  7

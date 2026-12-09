@@ -6,11 +6,11 @@
 #include "shared/etc.h"
 #include <stdio.h>
 
-extern u8  D_8014835F;
-extern u8  D_80148361;
-extern s16 D_80148388;
-extern s16 D_801483AC;
-extern u8  D_80148654;
+FAKE_ALIAS_DECL(u8 D_8014835F);
+FAKE_ALIAS_DECL(u8 D_80148361);
+FAKE_ALIAS_DECL(s16 D_80148388);
+FAKE_ALIAS_DECL(s16 D_801483AC);
+extern u8 D_80148654;
 
 #define g_ScenarioState (*(struct ScenarioState*)&g_ScenarioState)
 

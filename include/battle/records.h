@@ -957,26 +957,26 @@ typedef enum BattleActionType {
 /* The selected battler's row (g_BattleSelectedActor), stored by func_801D3624. */
 /* FAKE: g_Battle.selected_actor as a global of its own; the sites that use it match only with a separate symbol. */
 FAKE_ALIAS_DECL(PartyMember* g_BattleSelectedActor);
-extern u16 D_801463B2;
+FAKE_ALIAS_DECL(u16 D_801463B2);
 /* FAKE: g_Battle.action_id as a global of its own; the sites that use it match only with a separate symbol. */
 FAKE_ALIAS_DECL(volatile u16 g_BattleActionId);
-extern u16           D_801463C2;
+FAKE_ALIAS_DECL(u16 D_801463C2);
 /* The slot that owns the pending panel: battle/battle/15 latches the selected slot
  * into it (func_8009FAE4), battle/battle/03 clears the 0x4000 event bit when the
  * active row's slot matches it (Battle_DefeatEnemy). */
-extern u16           g_BattleTurnPriorityMultipliers[6];
+extern u16          g_BattleTurnPriorityMultipliers[6];
 /* D_801EAF88 */
-extern volatile u8   g_BattleLevelThresholds[12];
+extern volatile u8  g_BattleLevelThresholds[12];
 /* Enemy battler record base for both battle overlays. */
 /* D_801EB2E8 */
-extern u8            g_BattleEnemies[];
+extern u8           g_BattleEnemies[];
 /* The battler the running effect acts on: the pointer battle/battle/03 and the bmagic
  * overlays advance through the effect steps. It is a non-volatile view on
  * purpose: some retail stores rely on the plain form, for example the counter
  * store in the return-jump delay slot of Battle_EndFormRestore. */
-extern PartyMember*  g_BattleEffectBattler;
+extern PartyMember* g_BattleEffectBattler;
 /* The selection slot byte; battle/battle/15 re-reads it through a pointer. */
-extern volatile u8   D_801462E7;
+FAKE_ALIAS_DECL(volatile u8 D_801462E7);
 /* The current battler's enemy work row (the row at ENEMY_COMBATANT_BASE that
  * the battle mode is running). battle/battle/03 stores it when it arms a slot
  * (func_801E2170) and battle/battle/15 reads its cells (Battle_TriggerEnemyEvents). */

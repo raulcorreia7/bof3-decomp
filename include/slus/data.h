@@ -61,15 +61,15 @@ extern volatile u8 g_GfxPalettePending; /* 0x80145988 */
 /* D_80145988 */
 extern u8 g_GfxPalettePending; /* 0x80145988 */
 #endif
-extern u8  D_80145E91[];
-extern u8  D_80145E92[];
-extern u8  D_80145E93[];
-extern s32 D_80145EC4;
-extern s32 D_80145EC8;
+extern u8 D_80145E91[];
+extern u8 D_80145E92[];
+extern u8 D_80145E93[];
+FAKE_ALIAS_DECL(s32 D_80145EC4);
+FAKE_ALIAS_DECL(s32 D_80145EC8);
 /* Player battle-record copies (stride 0x140), selected by g_Battle.active_battler. */
 extern u8  D_80145F04[];
 extern u16 D_80145F1A[];
-extern s8  D_80145FBC;
+FAKE_ALIAS_DECL(s8 D_80145FBC);
 /* FAKE: g_Battle.phase.mode as a global of its own; the sites that use it match only with a separate symbol. */
 FAKE_ALIAS_DECL(u8 g_BattleMode);
 /* FAKE: g_Battle.phase.step as a global of its own; the sites that use it match only with a separate symbol. */
@@ -90,30 +90,30 @@ extern u8   D_801468BC[];
 /* The area's focus point, 16.16. */
 /* D_80147A8C */
 FAKE_ALIAS_DECL(Coord3 g_AreaFocus);
-extern s32           D_80147A8C;
+FAKE_ALIAS_DECL(s32 D_80147A8C);
 /* Per-slot effect work arrays at a 0x30-byte stride. */
 /* D_80148208 */
 extern struct Actor* g_ScriptActor;
-extern s16           D_80148334;
-extern u16           D_80148336;
-extern u8            D_8014837B;
-extern u8            D_8014839F;
-extern s8            D_801484EA;
+FAKE_ALIAS_DECL(s16 D_80148334);
+FAKE_ALIAS_DECL(u16 D_80148336);
+FAKE_ALIAS_DECL(u8 D_8014837B);
+FAKE_ALIAS_DECL(u8 D_8014839F);
+FAKE_ALIAS_DECL(s8 D_801484EA);
 /* D_80148573 */
 FAKE_ALIAS_DECL(u8 g_BattleChoicePhase);
-extern volatile u8 D_80148597;
-extern u8          D_80148624;
-extern u8          D_80148625;
-extern u8          D_80148626;
-extern volatile u8 D_80148627;
+FAKE_ALIAS_DECL(volatile u8 D_80148597);
+FAKE_ALIAS_DECL(u8 D_80148624);
+FAKE_ALIAS_DECL(u8 D_80148625);
+FAKE_ALIAS_DECL(u8 D_80148626);
+FAKE_ALIAS_DECL(volatile u8 D_80148627);
 /* D_80148654 */
-extern u8          g_ConfigSelect[2];
+extern u8         g_ConfigSelect[2];
 /* D_80148656 */
-extern u8          g_InoculationState[6];
-extern s8          D_8014865B;
-extern u8          D_80148698;
+extern u8         g_InoculationState[6];
+extern s8         D_8014865B;
+extern u8         D_80148698;
 /* D_801492D8 */
-extern AreaCamera  g_AreaCamera;
+extern AreaCamera g_AreaCamera;
 /* D_801492E8 */
 FAKE_ALIAS_DECL(MATRIX g_CameraMatrix);
 

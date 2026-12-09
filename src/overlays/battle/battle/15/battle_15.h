@@ -579,25 +579,25 @@ FAKE_ALIAS_DECL(u8 g_BattleActiveBattler_nv);
 /* FAKE: g_Battle.target as a global of its own; the sites that use it match only with a separate symbol. */
 FAKE_ALIAS_DECL(volatile u8 g_BattleTarget);
 FAKE_ALIAS_DECL(u8 g_BattleTarget_nv);
-extern u16                       D_801463B4;
+FAKE_ALIAS_DECL(u16 D_801463B4);
 /* D_801463D8 */
 /* D_80148570: g_UIPanelTasks[16] under its own symbol, in the item mode or the ability mode. */
-extern BattleChoicePanel         g_BattleChoicePanel;
-extern u8                        D_80148594;
-extern u16                       D_80148598;
-extern u16                       D_8014859A;
-extern volatile u8               D_801485B8;
-extern s8                        D_801485B9;
-extern s8                        D_801485BA;
-extern s16                       D_801485BC;
-extern s16                       D_801485BE;
-extern s16                       D_801485CA;
-extern u8*                       D_801485D8;
-extern volatile u16              D_801485EC;
-extern s16                       D_801485EE;
-extern volatile s16              D_80148628;
-extern volatile u16              D_8014862A;
-extern volatile u8               D_8014862F;
+extern BattleChoicePanel g_BattleChoicePanel;
+extern u8                D_80148594;
+extern u16               D_80148598;
+extern u16               D_8014859A;
+extern volatile u8       D_801485B8;
+extern s8                D_801485B9;
+extern s8                D_801485BA;
+extern s16               D_801485BC;
+extern s16               D_801485BE;
+FAKE_ALIAS_DECL(s16 D_801485CA);
+FAKE_ALIAS_DECL(u8* D_801485D8);
+FAKE_ALIAS_DECL(volatile u16 D_801485EC);
+FAKE_ALIAS_DECL(s16 D_801485EE);
+extern volatile s16 D_80148628;
+extern volatile u16 D_8014862A;
+FAKE_ALIAS_DECL(volatile u8 D_8014862F);
 extern volatile u8               D_80148654;
 extern u8                        D_80148656;
 /* Proven game-RAM base for battle state (0x80140000). Battle_ResetPartyStats already

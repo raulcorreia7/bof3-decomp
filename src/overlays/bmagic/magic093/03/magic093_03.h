@@ -5,7 +5,7 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern u16 D_1F80000A;
+FAKE_ALIAS_DECL(u16 D_1F80000A);
 
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
 extern Callback     g_BMagicInfernoSparkStepHandlers[];
