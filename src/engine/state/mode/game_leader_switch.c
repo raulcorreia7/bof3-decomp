@@ -167,7 +167,7 @@ MATCH void Game_LeaderSwitchSpinDarken(void) {
     Script_Select(SELF(Actor)->direction);
     frames = SELF(Actor)->timer;
     for (i = 1; i < g_PartySize; i++) {
-        work   = (Actor*)((u8*)g_Game.members + i * BATTLE_PARTY_STRIDE);
+        work   = (Actor*)((u8*)g_Game.members + i * sizeof(PartyMember));
         g_Self = work;
         awake  = 3;
         limit  = -(frames << 5);

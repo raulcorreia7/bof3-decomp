@@ -677,12 +677,12 @@ MATCH void func_801D8BA0(void) {
     if (!(cell_value & BYTE_MASK)) {
         Menu_SkillsClosePanels();
         i   = 0;
-        off = 0x90;
+        off = 4 * sizeof(MenuPanelTask);
         while (i < (Party_CountOrder(PARTY_ORDER_FIELD) & BYTE_MASK)) {
             i++;
             cell_value                             = off;
             (&g_UIPanelTasks[0].state)[cell_value] = 4;
-            off += 0x24;
+            off += sizeof(MenuPanelTask);
         }
         g_UIPanelTasks[7].state  = 2;
         g_UIPanelTasks[8].state  = 2;

@@ -5984,7 +5984,7 @@ MATCH static void Fishing_UpdateFish(void) {
     table = g_FishingFishStepHandlers;
     base  = -0x40;
     off   = 0;
-    for (; i < 30; i++, off += 0x98) {
+    for (; i < 30; i++, off += sizeof(Actor)) {
         FishingState* record;
         u8*           current;
 
