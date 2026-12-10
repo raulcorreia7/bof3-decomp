@@ -56,22 +56,34 @@
 #define MATCH
 #endif
 
-/* Record packing: the retail compiler packs odd-offset rows; non-GNU compilers get plain C. */
-#ifdef __GNUC__
-#define PACKED     __attribute__((packed))
-#define ALIGNED(n) __attribute__((aligned(n)))
+/* Record packing and alignment: GCC/Clang use __attribute__; MSVC uses __pragma(pack(...)) and __declspec(align(n)).
+ * PACKED_BEGIN / PACKED_ATTR / PACKED_END pack structs on both GCC/Clang and MSVC.
+ * ALIGNED(n) stays suffix for PS1 data-section alignment; use ALIGNED_PREFIX(n) for MSVC-safe prefix alignment. */
+#if defined(__GNUC__) || defined(__clang__)
+#define PACKED __attribute__((packed))
+#define PACKED_BEGIN
+#define PACKED_ATTR __attribute__((packed))
+#define PACKED_END
+#define ALIGNED(n)        __attribute__((aligned(n)))
+#define ALIGNED_PREFIX(n) __attribute__((aligned(n)))
+#elif defined(_MSC_VER)
+#define PACKED
+#define PACKED_BEGIN __pragma(pack(push, 1))
+#define PACKED_ATTR
+#define PACKED_END __pragma(pack(pop))
+#define ALIGNED(n)
+#define ALIGNED_PREFIX(n) __declspec(align(n))
 #else
 #define PACKED
+#define PACKED_BEGIN
+#define PACKED_ATTR
+#define PACKED_END
 #define ALIGNED(n)
+#define ALIGNED_PREFIX(n)
 #endif
 
 /* Call fn as retail did, without its prototype: arguments get only the default promotions. */
-#define FAKE_NO_PROTO(fn)        ((void (*)())(fn))
-
-/* Retail frame bytes that no statement, struct, array, spilled argument or
- * local type explains: n unused objects of type, declared the same in every mode
- * (the size only matters when matching). */
-#define FAKE_STACK_PADS(type, n) type stack_pad[n]
+#define FAKE_NO_PROTO(fn) ((void (*)())(fn))
 
 /*
  * Declaration switches. A unit that needs a global declared with another type than
@@ -104,6 +116,10 @@
 
 /* Last-resort local allocator constraint (`reg` is a GCC MIPS register name). */
 #define FAKE_REG(type, name, reg)     register type name asm(reg)
+
+/* Retail frame bytes that no statement, struct, array, spilled argument or
+ * local type explains: n unused objects of type in matching builds, inert on host. */
+#define FAKE_STACK_PADS(type, n)      type stack_pad[n]
 
 /* Force one access through a volatile pointer without declaring a volatile object. */
 #define FAKE_VOLATILE_PTR(type, expr) (volatile type*)(expr)
@@ -220,6 +236,7 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 
 #define FAKE_BARRIER()
 #define FAKE_REG(type, name, reg)     type name
+#define FAKE_STACK_PADS(type, n)      struct decomp_stack_pad
 #define FAKE_VOLATILE_PTR(type, expr) (type*)(expr)
 #define FAKE_VOLATILE(type, x)        (*(type*)&(x))
 #define FAKE_OPAQUE(x)
@@ -404,8 +421,8 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #define g_SceneEventStep_u8                           (&g_SaveData.scene_event.step)
 #define g_PartyActors                                 (&g_Actors[30])
 #define g_AreaFocus                                   (g_Actors[30].pos)
-#define g_ScriptVarsWord                              (*(u32*)g_ScriptVars)
-#define g_AreaCameraOffsetZHalf                       (*(u16*)&g_AreaCameraOffsetZ)
+#define g_ScriptVarsWord                              (*(u32_alias*)g_ScriptVars)
+#define g_AreaCameraOffsetZHalf                       (*(u16_alias*)&g_AreaCameraOffsetZ)
 #define g_EmiBankLinks                                ((volatile EMIAudioLink*)&g_EmiBanks[0].vab_header)
 #define g_SndXAEndSector                              (g_SndXA.end_sector)
 #define g_SndXACurrentSector                          (g_SndXA.current_sector)
@@ -501,7 +518,7 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #define D_1F800008                                    (g_ScratchPad.cells.halves[4])
 #define D_1F80000A                                    (g_ScratchPad.cells.halves[5])
 #define D_1F80000C                                    (g_ScratchPad.cells.halves[6])
-#define D_1F80000E                                    (*(u16*)&g_ScratchPad.cells.halves[7])
+#define D_1F80000E                                    (*(u16_alias*)&g_ScratchPad.cells.halves[7])
 #define D_1F800010                                    (*(s8_cursor_alias*)&g_ScratchPad.area_load_record)
 #define SCRATCH_PAD_WORD3                             (g_ScratchPad.cells.words[3])
 #define D_1F800016                                    (g_ScratchPad.vectors[0].vy)
@@ -678,20 +695,20 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #define D_80148626                     (g_UIPanelTasks[21].mode)
 #define D_80148627                     (g_UIPanelTasks[21].state)
 #define D_80148628                     (g_UIPanelTasks[21].pos.vx)
-#define D_8014862A                     (*(u16*)&g_UIPanelTasks[21].pos.vy)
+#define D_8014862A                     (*(u16_alias*)&g_UIPanelTasks[21].pos.vy)
 #define D_8014862E                     (g_UIPanelTasks[21].v.vars[2])
 #define D_8014862F                     (g_UIPanelTasks[21].v.vars[3])
 #define D_80148644                     (g_UIPanelTasks[21].item_table)
 
 /* g_SaveData and remaining SLUS interior aliases */
-#define D_80143F16                     (((s16*)&g_GameArea.request_x)[1])
-#define D_80143F1A                     (((s16*)&g_GameArea.request_y)[1])
-#define D_80143F2A                     (((s16*)&g_AreaEncounterPlacement.origin.y)[1])
+#define D_80143F16                     (((s16_alias*)&g_GameArea.request_x)[1])
+#define D_80143F1A                     (((s16_alias*)&g_GameArea.request_y)[1])
+#define D_80143F2A                     (((s16_alias*)&g_AreaEncounterPlacement.origin.y)[1])
 #define D_801448D8                     (*(u8*)&g_SaveData)
 #define D_801448E8                     (g_SaveData.unk_10[0])
 #define D_801448E9                     (g_SaveData.unk_10[1])
 #define D_801448EA                     ((s8*)&g_SaveData.scene_step)
-#define D_801448F0                     (*(s16*)&g_SaveData.unk_18[0])
+#define D_801448F0                     (*(s16_alias*)&g_SaveData.unk_18[0])
 #define D_80144908                     (g_SaveData.stashed_party_ids)
 #define D_8014490B                     (g_SaveData.unk_33)
 #define D_80144954                     (g_SaveData.bgm_muted)
@@ -709,7 +726,7 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #define D_80144EC0                     (g_SaveData.scene_flag_rows[7][0])
 #define D_80144EC8                     (g_SaveData.scene_flag_rows[8])
 #define D_80144ED0                     (g_SaveData.scene_flag_rows[9])
-#define D_80144ED8                     (*(s32*)g_SaveData.scene_flag_rows[10])
+#define D_80144ED8                     (*(s32_alias*)g_SaveData.scene_flag_rows[10])
 #define D_80144EF0                     (g_SaveData.scene_flag_rows[13])
 #define D_80144F54                     (g_SaveData.desert.clock)
 #define D_80144F56                     (g_SaveData.desert.days)
@@ -755,9 +772,9 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #define D_801457A9                     (&g_SaveData.fairy_rooms[0][1])
 #define D_801457AA                     (&g_SaveData.fairy_rooms[0][2])
 #define D_801457AB                     (&g_SaveData.fairy_rooms[0][3])
-#define D_801457AC                     (*(s32*)&g_SaveData.fairy_rooms[1][0])
+#define D_801457AC                     (*(s32_alias*)&g_SaveData.fairy_rooms[1][0])
 #define D_801457E8                     ((u8(*)[5])g_SaveData.unk_F10)
-#define D_801457EC                     (*(s32*)g_SaveData.fairy_names[0])
+#define D_801457EC                     (*(s32_alias*)g_SaveData.fairy_names[0])
 #define D_801459E8                     (*(uptr_alias*)&g_GfxOTHeads[6])
 #define D_80145A7C                     (D_80145A54[20])
 #define D_80145AE5                     (g_UITextFormatBuffer[0x11])
@@ -770,7 +787,7 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #define D_80145F1A                     (&g_Game.members[0].chr.ap)
 #define D_80145FB4                     ((volatile BattlePlayerDamageStatus*)&g_Game.members[0].u.turn.damage_flags)
 #define D_80145FB8                     LOHU(g_Game.members[0].u.turn.action_flags)
-#define D_8014600E                     (*(u16*)&g_Game.members[1].pos.z.part.integer)
+#define D_8014600E                     (*(u16_alias*)&g_Game.members[1].pos.z.part.integer)
 #define D_801462F6                     (g_Battle.command_order)
 #define D_80146322                     (g_Battle.turn_cursor)
 #define D_801463B8                     (&g_Battle.gene_ap_cost)
@@ -782,8 +799,8 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #define D_80146920                     (g_Actors[1])
 #define D_80146954                     (g_Actors[1].pos)
 #define D_80147B26                     (&g_Actors[31].pos.x.part.integer)
-#define D_80147B28                     (*(u32*)&g_Actors[31].pos.y.fixed)
-#define D_80147B5C                     (*(u32*)&g_Actors[31].angle.z)
+#define D_80147B28                     (*(u32_alias*)&g_Actors[31].pos.y.fixed)
+#define D_80147B5C                     (*(u32_alias*)&g_Actors[31].angle.z)
 #define D_8014682F                     (g_SndXA.play_status)
 #define D_80146832                     (g_SndXA.seek_done)
 #define D_80146865                     (g_ScriptVars[1])
@@ -793,8 +810,8 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #define D_80146872                     (g_ScenarioState.mode)
 #define D_80146873                     (g_ScenarioState.staged_actor_slot)
 #define D_80146876                     (&g_ScenarioState.timer)
-#define D_801481DA                     (*(u16*)&D_801481D8.vy)
-#define D_801481DC                     (*(u16*)&D_801481D8.vz)
+#define D_801481DA                     (*(u16_alias*)&D_801481D8.vy)
+#define D_801481DC                     (*(u16_alias*)&D_801481D8.vz)
 #define D_80148650                     (g_MenuStep.step)
 #define D_80148651                     (g_MenuStep.sub_step)
 #define D_80148652                     (g_MenuStep.state)
@@ -828,7 +845,7 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #define D_801492DA                     (g_AreaCamera.angle.vy)
 #define D_801492DC                     (g_AreaCamera.angle.vz)
 #define D_8018E9A1                     (g_SaveCardDirectory[0x11])
-#define D_8018E9A4                     (*(s32*)&g_SaveCardDirectory[0x14])
+#define D_8018E9A4                     (*(s32_alias*)&g_SaveCardDirectory[0x14])
 #define D_801C7F74                     (&g_WorldMapRegions[0].area_id)
 
 /* On host, g_SaveData and g_Game are native C objects, never reached via PSX_ADDR(0x8014xxxx). */
