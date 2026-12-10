@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Verify that every host interior alias in include/match/match.h lands at its retail byte offset.
+"""Verify that every host interior alias in include/match/bss_aliases.h lands at its retail byte offset.
 
-Each object-like ``#define ALIAS EXPR`` in the ``!TARGET_PSX`` half of ``include/match/match.h``
-maps a retail alias symbol onto a member or element of its owning object. This check compiles a
-small 32-bit MIPS probe with Clang under ``-DTARGET_PSX=0 -O2 -S`` that computes
-``(const char*)&ALIAS - (const char*)&OWNER`` (or ``(const char*)ALIAS`` for pointer-valued
-macros) and verifies that the constant-folded offset equals ``alias_addr - owner_addr`` from
+Each object-like ``#define ALIAS EXPR`` in the ``!TARGET_PSX`` half of ``include/match/bss_aliases.h``
+(and ``!MATCHING`` aliases in ``include/match/match.h``) maps a retail alias symbol onto a member or
+element of its owning object. This check compiles a small 32-bit MIPS probe with Clang under
+``-DTARGET_PSX=0 -O2 -S`` that computes ``(const char*)&ALIAS - (const char*)&OWNER`` (or
+``(const char*)ALIAS`` for pointer-valued macros) and verifies that the constant-folded offset equals ``alias_addr - owner_addr`` from
 ``config/symbols``.
 
 Usage: python3 tools/checks/alias_offsets.py
@@ -118,53 +118,64 @@ def _is_pointer_expr(expr: str) -> bool:
     )
 
 
-def parse_aliases(match_h_text: str, addr_of: dict[str, int]) -> list[AliasSpec]:
-    """Extract every interior alias macro from the ``!TARGET_PSX`` half of ``match.h``."""
-    marker = "#if defined(TARGET_PSX) && TARGET_PSX"
-    start = match_h_text.find(marker)
-    if start < 0:
-        raise ValueError("match.h: TARGET_PSX guard not found")
-    # Locate the matching top-level #else for TARGET_PSX.
-    depth = 0
-    else_pos = -1
-    for m in re.finditer(
-        r"^[ \t]*#[ \t]*(if\w*|else|endif)\b", match_h_text[start:], re.M
-    ):
-        tok = m[1]
-        if tok.startswith("if"):
-            depth += 1
-        elif tok == "endif":
-            depth -= 1
-            if depth == 0:
-                break
-        elif tok == "else" and depth == 1:
-            else_pos = start + m.end()
-            break
-    if else_pos < 0:
-        raise ValueError("match.h: !TARGET_PSX #else branch not found")
-    block = match_h_text[else_pos:]
+def _else_blocks(text: str) -> list[str]:
+    """Return every top-level ``#else .. #endif`` block guarded by ``TARGET_PSX`` or ``MATCHING``."""
+    guard_re = re.compile(
+        r"^[ \t]*#[ \t]*if[ \t]+(?:(?:defined\s*\(\s*TARGET_PSX\s*\)\s*&&\s*)?TARGET_PSX|MATCHING)\b",
+        re.M,
+    )
+    dir_re = re.compile(r"^[ \t]*#[ \t]*(if\w*|else|endif)\b", re.M)
+    blocks: list[str] = []
+    pos = 0
+    while (gm := guard_re.search(text, pos)) is not None:
+        depth = 0
+        else_pos = -1
+        end_pos = len(text)
+        for m in dir_re.finditer(text, gm.start()):
+            tok = m[1]
+            if tok.startswith("if"):
+                depth += 1
+            elif tok == "endif":
+                depth -= 1
+                if depth == 0:
+                    end_pos = m.start()
+                    break
+            elif tok == "else" and depth == 1:
+                else_pos = m.end()
+        if else_pos >= 0:
+            blocks.append(text[else_pos:end_pos])
+        pos = end_pos
+    return blocks
+
+
+def parse_aliases(header_text: str, addr_of: dict[str, int]) -> list[AliasSpec]:
+    """Extract every interior alias macro from ``!TARGET_PSX`` / ``!MATCHING`` blocks."""
+    blocks = _else_blocks(header_text)
+    if not blocks:
+        raise ValueError("header: TARGET_PSX/MATCHING #else branch not found")
     aliases: list[AliasSpec] = []
-    for m in MACRO_RE.finditer(block):
-        name, expr = m[1], m[3].strip()
-        if name.startswith(SKIP_PREFIXES):
-            continue
-        # Strip trailing C comment on the same line if present.
-        expr = re.sub(r"/\*.*?\*/\s*$", "", expr).strip()
-        owners = [
-            ident
-            for ident in IDENT_RE.findall(expr)
-            if ident in addr_of and ident != name
-        ]
-        if not owners:
-            continue
-        owner = owners[0]
-        if name in addr_of:
-            addr = addr_of[name]
-        elif am := ADDR_NAME_RE.match(name):
-            addr = int(am[1], 16)
-        else:
-            continue
-        aliases.append(AliasSpec(name, addr, owner, addr_of[owner], expr))
+    for block in blocks:
+        for m in MACRO_RE.finditer(block):
+            name, expr = m[1], m[3].strip()
+            if name.startswith(SKIP_PREFIXES):
+                continue
+            # Strip trailing C comment on the same line if present.
+            expr = re.sub(r"/\*.*?\*/\s*$", "", expr).strip()
+            owners = [
+                ident
+                for ident in IDENT_RE.findall(expr)
+                if ident in addr_of and ident != name
+            ]
+            if not owners:
+                continue
+            owner = owners[0]
+            if name in addr_of:
+                addr = addr_of[name]
+            elif am := ADDR_NAME_RE.match(name):
+                addr = int(am[1], 16)
+            else:
+                continue
+            aliases.append(AliasSpec(name, addr, owner, addr_of[owner], expr))
     return aliases
 
 
@@ -461,13 +472,21 @@ def check_no_arena_externs(root: Path) -> list[str]:
 
 
 def main() -> int:
-    match_h_path = ROOT / "include" / "match" / "match.h"
-    if not match_h_path.is_file():
-        print("alias-offsets: no include/match/match.h")
+    alias_headers = [
+        p
+        for p in (
+            ROOT / "include" / "match" / "bss_aliases.h",
+            ROOT / "include" / "match" / "match.h",
+        )
+        if p.is_file()
+    ]
+    if not alias_headers:
+        print("alias-offsets: no include/match/bss_aliases.h or include/match/match.h")
         return 0
     addr_of = _symbol_addresses(ROOT)
-    match_h = match_h_path.read_text(encoding="utf-8")
-    aliases = parse_aliases(match_h, addr_of)
+    aliases: list[AliasSpec] = []
+    for path in alias_headers:
+        aliases.extend(parse_aliases(path.read_text(encoding="utf-8"), addr_of))
     errors = check_aliases(ROOT, aliases) if aliases else []
     errors.extend(check_no_standalone_arena_globals(ROOT))
     errors.extend(check_no_pad_alias_macros(ROOT))

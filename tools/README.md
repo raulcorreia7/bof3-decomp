@@ -48,7 +48,7 @@ uncommitted changes fails before any check runs. `BASE_REF` defaults to the newe
 | `linkage`       | a function's `static`/extern linkage or header prototype disagrees with its uses         | none     |
 | `host-c32`      | a source fails host 32-bit C compilation or has an unkept signature hazard warning       | compiler |
 | `prototypes`    | a prototype omits/mismatches parameter names or uses `f()` without a kept row            | none     |
-| `portability`   | a platform `#if`, dialect syntax, or raw address appears outside `mem.h` / `match.h`     | none     |
+| `portability`   | a platform `#if`, dialect syntax, or raw address appears outside the seam headers        | none     |
 | `crumbs`        | a named definition lacks its `/* func_ADDR */` or `/* D_ADDR */` breadcrumb              | none     |
 | `addrs`         | a symbol address recorded on `main` is removed                                           | none     |
 | `kept`          | a named helper, define, global, type, member or function is lost or degraded             | none     |
@@ -58,7 +58,7 @@ uncommitted changes fails before any check runs. `BASE_REF` defaults to the newe
 | `include-layers` | a public header includes a higher/peer layer or a format header declares state/code      | none     |
 | `message-ids`    | `include/menu/message_ids.h` is stale or a message id is missing from `messages.def`     | none     |
 | `port-manifest` | `exports/port_manifest.json` is stale relative to the committed config and sources        | none     |
-| `alias-offsets`    | a host interior alias in `include/match/match.h` lands at the wrong retail byte offset, or a host `extern` names a fixed-arena or save-image address no image defines | none     |
+| `alias-offsets`    | a host interior alias in `include/match/bss_aliases.h` lands at the wrong retail byte offset, or a host `extern` names a fixed-arena or save-image address no image defines | none     |
 | `layout-ownership` | a gated image has an unowned data/BSS gap, overlap, or missing symbol size                 | none     |
 
 ## Layout

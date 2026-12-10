@@ -1,9 +1,10 @@
 # Portability seams
 
 Game source reads like 1997 C: no conditional compilation, no platform or compiler knowledge. Every
-difference between the 1997 PS1 compiler and a modern 64-bit host lives in three headers
-(`include/psx/mem.h`, `include/types.h`, `include/match/match.h`). Each seam macro has a matching
-form (`-DTARGET_PSX=1`, token-identical to retail) and a portable form (`-DTARGET_PSX=0`,
+difference between the 1997 PS1 compiler and modern targets lives in the seam header folders
+(`include/platform/`, `include/psx/`, `include/hooks/`, `include/match/`, plus the thin
+`include/types.h` facade). Each seam macro has a matching form (`-DTARGET_PSX=1`, `MATCHING=1`,
+token-identical to retail) and a portable form (`-DTARGET_PSX=0` or `-DNON_MATCHING=1`,
 `AVOID_UB=1`).
 
 - A port that maps PS1 memory elsewhere defines `PSX_ADDR` before including `mem.h` and **never
