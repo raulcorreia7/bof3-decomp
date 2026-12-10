@@ -1666,7 +1666,7 @@ def emit_host_sdk(root: Path, out: Path, clang: str | None) -> None:
         "#ifndef PSX_HOST_LONG_H\n#define PSX_HOST_LONG_H\n"
         "typedef int psx_long_t;\ntypedef unsigned int psx_ulong_t;\n"
         "typedef char psx_host_long_is_32_bits[(sizeof(psx_long_t) == 4) ? 1 : -1];\n"
-        "#ifndef O_TAG\n#include <stdint.h>\ntypedef uintptr_t O_TAG;\n#define O_TAG O_TAG\n#endif\n"
+        "#ifndef O_TAG\n#include <stdint.h>\n#define O_TAG uintptr_t\n#endif\n"
         "#endif\n",
     )
 
@@ -1687,7 +1687,7 @@ def emit_host_psyq_headers(root: Path, out: Path) -> Path:
         "#ifndef PSX_HOST_LONG_H\n#define PSX_HOST_LONG_H\n"
         "typedef int psx_long_t;\ntypedef unsigned int psx_ulong_t;\n"
         "typedef char psx_host_long_is_32_bits[(sizeof(psx_long_t) == 4) ? 1 : -1];\n"
-        "#ifndef O_TAG\n#include <stdint.h>\ntypedef uintptr_t O_TAG;\n#define O_TAG O_TAG\n#endif\n"
+        "#ifndef O_TAG\n#include <stdint.h>\n#define O_TAG uintptr_t\n#endif\n"
         "#endif\n",
     )
     return out

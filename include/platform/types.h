@@ -86,6 +86,11 @@ typedef uintptr_t          uptr;
 #endif
 
 /* clang-format off */
+typedef uptr               psx_uptr;
+typedef sptr               psx_sptr;
+/* clang-format on */
+
+/* clang-format off */
 typedef float              f32;
 typedef double             f64;
 
@@ -109,5 +114,7 @@ DECOMP_STATIC_ASSERT(u32_width, sizeof(u32) == 4);
 DECOMP_STATIC_ASSERT(u64_width, sizeof(u64) == 8);
 DECOMP_STATIC_ASSERT(sptr_width, sizeof(sptr) == sizeof(void*));
 DECOMP_STATIC_ASSERT(uptr_width, sizeof(uptr) == sizeof(void*));
+DECOMP_STATIC_ASSERT(psx_uptr_width, sizeof(psx_uptr) == sizeof(void*));
+DECOMP_STATIC_ASSERT(psx_sptr_width, sizeof(psx_sptr) == sizeof(void*));
 
 #endif

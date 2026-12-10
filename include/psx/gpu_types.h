@@ -3,15 +3,14 @@
 
 #include "platform/types.h"
 
-/* PS1 GPU ordering-table link word and primitive tag cell.
- * Defined before PsyQ <libgpu.h> so ClearOTag / DrawOTag pick up OT_TYPE. */
+/* PS1 GPU ordering-table link word and primitive tag cell, spelled through
+ * psx_uptr so libgpu.h's OT_TYPE detection picks the pointer-sized type on
+ * every host. Defined before PsyQ <libgpu.h> so ClearOTag / DrawOTag use it. */
 #ifndef OT_TYPE
-typedef uptr OT_TYPE;
-#define OT_TYPE OT_TYPE
+#define OT_TYPE psx_uptr
 #endif
 #ifndef O_TAG
-typedef uptr O_TAG;
-#define O_TAG O_TAG
+#define O_TAG psx_uptr
 #endif
 
 #endif
