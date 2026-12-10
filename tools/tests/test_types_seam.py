@@ -189,3 +189,28 @@ def test_decomp_custom_types_and_assert_overrides(tmp_path: Path) -> None:
         tmp_path=tmp_path,
     )
     assert bad.returncode != 0
+
+
+@pytest.mark.skipif(not _has_tool("gcc"), reason="gcc not installed")
+def test_platform_config_decouples_target_psx_and_matching(tmp_path: Path) -> None:
+    code = """
+    #include "platform/config.h"
+    #include "platform/attributes.h"
+    #include "platform/assert.h"
+    DECOMP_STATIC_ASSERT(psx_on, TARGET_PSX == 1);
+    DECOMP_STATIC_ASSERT(matching_off, MATCHING == 0);
+    DECOMP_STATIC_ASSERT(use_asm_off, USE_ASM == 0);
+    #ifndef AVOID_UB
+    #error "AVOID_UB must default on when !MATCHING (including PS1 Vanilla++)"
+    #endif
+    ALIGN(4) static int aligned_word UNUSED;
+    NOINLINE static int noinline_fn(void) { return 0; }
+    """
+    proc = _compile(
+        "gcc",
+        "c11",
+        code,
+        extra=["-UTARGET_PSX", "-DTARGET_PSX=1", "-DNON_MATCHING=1"],
+        tmp_path=tmp_path,
+    )
+    assert proc.returncode == 0, proc.stderr

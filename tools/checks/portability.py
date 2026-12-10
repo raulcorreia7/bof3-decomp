@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""`check-portability`: the three portability seams hold (docs/portability.md).
+"""`check-portability`: the portability seams hold (docs/portability.md).
 
-1. No `#if` on TARGET_PSX, MATCHING, a port symbol, a compiler or an OS outside the three seam headers (`#if USE_ASM` is the exception).
+1. No `#if` on TARGET_PSX, MATCHING, a port symbol, a compiler or an OS outside the seam headers (`#if USE_ASM` is the exception).
 2. No integer-literal-to-pointer cast and no raw RAM, scratchpad or hardware address literal outside the memory-seam macros
    (a `#define` that names an address is the one other place).
-3. No `__attribute__`, `asm`, `typeof` or statement expression outside include/match/match.h.
+3. No `__attribute__`, `asm`, `typeof` or statement expression outside the seam headers.
 4. Each `#ifdef AVOID_UB` (a retail defect with no byte-keeping fix) is counted in the same list, rule `avoid-ub`, with the defect as its reason.
 
 A violation must be counted in config/kept/portability.toml (`kind` is the rule, then `file`, `count`, `reason`). A count that differs from the
@@ -31,7 +31,13 @@ from bof3.adapters.git import ls_files
 from bof3.core.paths import ROOT
 
 KEPT = "config/kept/portability.toml"
-SEAMS = {"include/match/match.h", "include/psx/mem.h", "include/types.h"}
+SEAM_PREFIXES = (
+    "include/platform/",
+    "include/hooks/",
+    "include/match/",
+    "include/psx/",
+)
+SEAMS = {"include/types.h"}
 MEMORY_SEAM = ("include/psx/",)
 CONDITIONAL = re.compile(r"^\s*#\s*(?:if|ifdef|ifndef|elif)\b(.*)")
 PLATFORM = re.compile(
@@ -84,29 +90,34 @@ def blank(text: str, pattern: re.Pattern[str]) -> str:
     return "".join(out) + text[i:]
 
 
+def is_seam(path: str) -> bool:
+    return path in SEAMS or path.startswith(SEAM_PREFIXES)
+
+
 def scan(path: str, text: str) -> Counter[str]:
     """Count violations per rule in one file."""
     found: Counter[str] = Counter()
     plain = blank(text, re.compile(r"(?!)"))
     stripped = blank(text, MACROS)
+    seam = is_seam(path)
     for line in plain.splitlines():
         m = CONDITIONAL.match(line)
         if (
             m
             and PLATFORM.search(m.group(1))
-            and (path not in SEAMS or PORT_HOOK.search(m.group(1)))
+            and (not seam or PORT_HOOK.search(m.group(1)))
         ):
             found["conditional"] += 1
     for line in plain.splitlines():
         if AVOID_UB.match(line):
             found["avoid-ub"] += 1
-    if path not in SEAMS:
+    if not seam:
         for line in plain.splitlines():
             if DIALECT.search(re.sub(r'"(?:\\.|[^"\\])*"', '""', line)) or re.search(
                 r'\basm\s*\(\s*"', line
             ):
                 found["dialect"] += 1
-    if not path.startswith(MEMORY_SEAM) and path not in SEAMS:
+    if not path.startswith(MEMORY_SEAM) and not seam:
         for line in stripped.splitlines():
             if re.match(r"\s*#\s*define\b", line):
                 continue
@@ -114,7 +125,7 @@ def scan(path: str, text: str) -> Counter[str]:
                 found["address"] += 1
             elif RAW.search(line):
                 found["address"] += 1
-    if not path.startswith(MEMORY_SEAM) and path not in SEAMS:
+    if not path.startswith(MEMORY_SEAM) and not seam:
         for line in plain.splitlines():
             if (
                 re.match(r"\s*#\s*define\b", line)
@@ -124,7 +135,7 @@ def scan(path: str, text: str) -> Counter[str]:
                 continue
             if STRIDE_MAGIC.search(line):
                 found["stride-magic"] += 1
-    if not path.startswith(MEMORY_SEAM) and path not in SEAMS:
+    if not path.startswith(MEMORY_SEAM) and not seam:
         for line in plain.splitlines():
             if PTR_OFFSET_CAST.search(line):
                 found["ptr-offset-cast"] += 1

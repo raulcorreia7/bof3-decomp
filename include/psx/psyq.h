@@ -9,7 +9,9 @@
  * config/symbols/<image>.toml rows provide the original-binary addresses at link time.
  * This header includes no game header except types.h.
  */
-#include "types.h"
+#include "platform/types.h"
+#include "platform/assert.h"
+#include "psx/gpu_types.h"
 
 /* clang-format off */
 #include <sys/types.h>

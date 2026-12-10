@@ -339,14 +339,10 @@ extern SpriteRunPart g_MenuSortRowFrame[3];
 extern SpriteRunPart g_MenuSortWindowFooter[15];
 extern uptr          D_801E5EFC[];
 
-PACKED_BEGIN
-
 typedef struct ShopSortLabels {
     u8 count;
     u8 indices[7];
-} PACKED_ATTR ShopSortLabels;
-
-PACKED_END
+} ShopSortLabels;
 
 /* D_801E5F0C */
 extern ShopSortLabels     g_ShopSortLabels;

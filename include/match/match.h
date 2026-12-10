@@ -1,41 +1,9 @@
 #ifndef MATCH_MATCH_H
 #define MATCH_MATCH_H
 
-#include "types.h"
-
-/*
- * Build mode switch:
- *   TARGET_PSX = 1  retail PS1 MIPS GCC 2.7.2 matching build (default in CMakeLists.txt)
- *   TARGET_PSX = 0  native PC/host C build (default when neither TARGET_PSX nor MATCHING is set)
- *
- * Legacy -DMATCHING / -DMATCHING=1 / -DMATCHING=0 flags remain supported.
- */
-#ifndef TARGET_PSX
-#if defined(MATCHING) && MATCHING
-#define TARGET_PSX 1
-#else
-#define TARGET_PSX 0
-#endif
-#endif
-
-#ifndef MATCHING
-#define MATCHING TARGET_PSX
-#endif
-
-/* 1 where hand-written MIPS assembly links directly; 0 where the C model builds (non-PSX or draft builds). */
-#ifndef USE_ASM
-#if TARGET_PSX && !defined(NON_MATCHING)
-#define USE_ASM 1
-#else
-#define USE_ASM 0
-#endif
-#endif
-
-/* Enable retail-UB guards automatically outside the PS1 matching build. */
-#if !TARGET_PSX && !defined(AVOID_UB)
-#define AVOID_UB 1
-#endif
-
+#include "platform/config.h"
+#include "platform/types.h"
+#include "platform/attributes.h"
 /*
  * Status markers. They expand to nothing and tag the construct for readers and
  * the build; they are not FAKE_* helpers and never need a `FAKE:` note.
@@ -54,32 +22,6 @@
  */
 #ifndef MATCH
 #define MATCH
-#endif
-
-/* Record packing and alignment: GCC/Clang use __attribute__; MSVC uses __pragma(pack(...)) and __declspec(align(n)).
- * PACKED_BEGIN / PACKED_ATTR / PACKED_END pack structs on both GCC/Clang and MSVC.
- * ALIGNED(n) stays suffix for PS1 data-section alignment; use ALIGNED_PREFIX(n) for MSVC-safe prefix alignment. */
-#if defined(__GNUC__) || defined(__clang__)
-#define PACKED __attribute__((packed))
-#define PACKED_BEGIN
-#define PACKED_ATTR __attribute__((packed))
-#define PACKED_END
-#define ALIGNED(n)        __attribute__((aligned(n)))
-#define ALIGNED_PREFIX(n) __attribute__((aligned(n)))
-#elif defined(_MSC_VER)
-#define PACKED
-#define PACKED_BEGIN __pragma(pack(push, 1))
-#define PACKED_ATTR
-#define PACKED_END __pragma(pack(pop))
-#define ALIGNED(n)
-#define ALIGNED_PREFIX(n) __declspec(align(n))
-#else
-#define PACKED
-#define PACKED_BEGIN
-#define PACKED_ATTR
-#define PACKED_END
-#define ALIGNED(n)
-#define ALIGNED_PREFIX(n)
 #endif
 
 /* Call fn as retail did, without its prototype: arguments get only the default promotions. */

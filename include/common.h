@@ -10,7 +10,6 @@
 
 #include "psx/psyq.h"
 #include "psx/mem.h"
-#include "psx/hw.h"
 
 #include "match/match.h"
 

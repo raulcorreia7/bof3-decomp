@@ -1,7 +1,8 @@
 #ifndef PSX_MEM_H
 #define PSX_MEM_H
 
-#include "types.h"
+#include "platform/config.h"
+#include "platform/types.h"
 
 /* PS1 scratchpad RAM: 0x1F800000-0x1F8003FF. Offsets are byte offsets. */
 #define SCRATCH_PAD              0x1F800000u
@@ -104,7 +105,7 @@ typedef u8* PsxAddress;
  * incomplete. Read SELF(Type)->member; set SELF_SET(record); save through a typed local or SELF(void). A
  * unit that must re-read the cell after every store defines FAKE_DECL_SELF_VOLATILE before its first
  * include. */
-#if (defined(TARGET_PSX) && TARGET_PSX) || (!defined(TARGET_PSX) && defined(MATCHING) && MATCHING)
+#if TARGET_PSX
 #ifdef FAKE_DECL_SELF_VOLATILE
 /* D_1F800044 */
 extern struct Self* volatile g_Self;
