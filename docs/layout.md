@@ -62,20 +62,20 @@ native host structs (`ASSERT_PSX_SIZE`) rather than packing those pointer fields
 
 Direct pointer-member access sites across `include/` and `src/`:
 
-| Record | Member (PS1 offset) | Type | Access sites | Files |
-| --- | --- | --- | ---: | ---: |
-| `Actor` | `sprite_section` (`+0x4C`) | `void*` | 15 | 8 |
-| `Actor` | `script` (`+0x50`) | `u8*` | 40 | 13 |
-| `Actor` | `range_54` (`+0x54`) | `ActorRange` (`s8*`/`uptr`) | 33 | 16 |
-| `PartyMember` | `linked` (`+0x4C`) | `PartyMember*` | 5 | 3 |
-| `PartyMember` | `script` (`+0x50`) | `u8*` | 5 | 3 |
-| `PartyMember` | `range_54` (`+0x54`) | `s8*` | 6 | 4 |
-| `PartyMember` | `u.field.index` (`+0x124`) | `PsxAddress` | 4 | 4 |
-| `SpawnedActor` | `sprite_section` (`+0x4C`) | `void*` | 1 | 1 |
-| `BattleEffect` | `linked` (`+0x4C`) | `PartyMember*` | 1 | 1 |
-| `SceneEffect` | `unk_54` (`+0x54`) | `ActorRange` (`s8*`/`uptr`) | 1 | 1 |
-| `FishingState` | `item` (`+0x50`) | `FishingItemPointer` (`u8*`/`sptr`) | 10 | 1 |
-| `FishingState` | `text` (`+0x54`) | `FishingItemPointer` (`u8*`/`sptr`) | 2 | 1 |
+| Record         | Member (PS1 offset)        | Type                                | Access sites | Files |
+| -------------- | -------------------------- | ----------------------------------- | -----------: | ----: |
+| `Actor`        | `sprite_section` (`+0x4C`) | `void*`                             |           15 |     8 |
+| `Actor`        | `script` (`+0x50`)         | `u8*`                               |           40 |    13 |
+| `Actor`        | `range_54` (`+0x54`)       | `ActorRange` (`s8*`/`uptr`)         |           33 |    16 |
+| `PartyMember`  | `linked` (`+0x4C`)         | `PartyMember*`                      |            5 |     3 |
+| `PartyMember`  | `script` (`+0x50`)         | `u8*`                               |            5 |     3 |
+| `PartyMember`  | `range_54` (`+0x54`)       | `s8*`                               |            6 |     4 |
+| `PartyMember`  | `u.field.index` (`+0x124`) | `PsxAddress`                        |            4 |     4 |
+| `SpawnedActor` | `sprite_section` (`+0x4C`) | `void*`                             |            1 |     1 |
+| `BattleEffect` | `linked` (`+0x4C`)         | `PartyMember*`                      |            1 |     1 |
+| `SceneEffect`  | `unk_54` (`+0x54`)         | `ActorRange` (`s8*`/`uptr`)         |            1 |     1 |
+| `FishingState` | `item` (`+0x50`)           | `FishingItemPointer` (`u8*`/`sptr`) |           10 |     1 |
+| `FishingState` | `text` (`+0x54`)           | `FishingItemPointer` (`u8*`/`sptr`) |            2 |     1 |
 
 Why these records remain native (`ASSERT_PSX_SIZE`) despite the modest per-member site counts
 (88 in `Actor`, 20 in `PartyMember`, 15 across siblings):
