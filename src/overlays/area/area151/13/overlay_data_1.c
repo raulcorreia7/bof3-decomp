@@ -110,7 +110,7 @@ AreaLoad g_AreaLoad = {
     g_AreaSteps,
     NULL,
     NULL,
-    NULL,
+    0,
 };
 
 u16 D_801F5338[7][16] = {

@@ -28,8 +28,8 @@ extern u8 g_SceneContestSeedIds[];
 /* D_801FD644 */
 
 /* D_801FD668 */
-extern u8 g_SceneDumpCellTriggers[];
-extern s8 (*g_SceneDumpCellHandlers[])(void);
+extern u8               g_SceneDumpCellTriggers[];
+extern SceneTriggerCell g_SceneDumpCellHandlers[];
 
 /* Start the scene script at state 13 with its variables and first step cleared. */
 #define SCENE_ENTER_STATE_13()     \

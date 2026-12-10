@@ -12,7 +12,7 @@ static void Boss_EndBattle(void);
 
 /* func_800C1854 */
 MATCH static void Boss_InitEnemyAction(void) {
-    Boss_StartEnemyScriptAction(D_800C1B34, Boss_EnemyScriptMode, D_800C1B40);
+    Boss_StartEnemyScriptAction(D_800C1B34, GUEST_CELL_AS(EnemyScriptCallback, Boss_EnemyScriptMode), D_800C1B40);
 }
 
 /* func_800C18B8 */

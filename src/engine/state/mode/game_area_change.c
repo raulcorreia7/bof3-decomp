@@ -77,7 +77,7 @@ MATCH void Game_EnterArea(u16 area_id, u32 entry_x, u32 entry_y, u8 entry_facing
     Area_RunSetupStream(entry->setup_stream);
     entry = (AreaLoad*)g_AreaLoads[g_GameAreaId];
     if (entry->callback != 0)
-        entry->callback();
+        CALL_GUEST(entry->callback)();
 
     SYS_ClearFlag(g_SaveData.scene_event_flags, 0x1Cu);
     g_ScenarioState.mode = 1u;

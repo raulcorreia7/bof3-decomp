@@ -192,5 +192,5 @@ AreaLoad      g_AreaLoad               = {
     NULL,
     NULL,
     D_801F6298,
-    NULL,
+    0,
 };

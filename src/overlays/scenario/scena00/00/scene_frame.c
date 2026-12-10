@@ -81,7 +81,11 @@ s8               g_SceneSteamOffset[4]  = {0x0C, (s8)0xC8, 0, 0};
 s8               g_SceneSteamDriftY[16] = {-2, -1, -1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 1};
 /* D_801FC9FC */
 ScenarioHandlers g_Scenario00Handlers   = {
-    Scene_RunFrame, Scene_DispatchActor, Scene_TestStepTrigger, Scene_SkipMineTrigger, NULL,
+    GUEST_CELL(Scene_RunFrame),
+    GUEST_CELL_AS(ScenarioRecordCallback, Scene_DispatchActor),
+    GUEST_CELL_AS(ScenarioTestCallback, Scene_TestStepTrigger),
+    GUEST_CELL_AS(ScenarioTestCallback, Scene_SkipMineTrigger),
+    0,
 };
 /* D_801FCA10 */
 GuestCallback g_SceneFrameHandlers[3] = {

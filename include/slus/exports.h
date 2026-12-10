@@ -183,7 +183,7 @@ extern u8  g_FairyVillageUpdateCount;
 FAKE_ALIAS_DECL(u16 D_8014625C);
 FAKE_ALIAS_DECL(u8 D_8014626D);
 /* FAKE: g_Battle.choose_ending_hook as a global of its own; the sites that use it match only with a separate symbol. */
-FAKE_ALIAS_DECL(Callback g_BattleChooseEndingHook);
+FAKE_ALIAS_DECL(GuestCallback g_BattleChooseEndingHook);
 extern EncounterEnemy D_801463DC[8];
 extern u8             D_80146855;
 extern u8             D_80146856;

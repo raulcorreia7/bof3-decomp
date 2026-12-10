@@ -373,4 +373,4 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSteps,
                        NULL,
                        g_AreaAreaScripts,
-                       NULL};
+                       0};

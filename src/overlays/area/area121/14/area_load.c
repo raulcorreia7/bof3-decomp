@@ -98,7 +98,7 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSteps,
                        NULL,
                        g_AreaAreaScripts,
-                       NULL};
+                       0};
 
 GuestCallback D_801F67B4[2] = {GUEST_CELL(func_801F2C80), GUEST_CELL(Area_SteelBeachCameraApproach)};
 

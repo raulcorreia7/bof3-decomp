@@ -15,7 +15,8 @@ static void Boss_EndSample5Battle(void);
 
 /* func_800C1854 */
 MATCH static void Boss_InitAnglerScript(void) {
-    Boss_StartEnemyScriptAction(g_BossLungeScripts, Boss_EnemyScriptMode, g_BossLungeSoundIds);
+    Boss_StartEnemyScriptAction(g_BossLungeScripts, GUEST_CELL_AS(EnemyScriptCallback, Boss_EnemyScriptMode),
+                                g_BossLungeSoundIds);
 }
 
 /* func_800C18B8 */
@@ -129,7 +130,8 @@ MATCH static void Boss_RunSample5Mode(void) {
 
 /* func_800C1CDC */
 MATCH static void Boss_InitSample5Script(void) {
-    Boss_StartEnemyScriptAction(g_BossLungeScripts, Boss_RunSample5Script, g_BossLungeSoundIds);
+    Boss_StartEnemyScriptAction(g_BossLungeScripts, GUEST_CELL_AS(EnemyScriptCallback, Boss_RunSample5Script),
+                                g_BossLungeSoundIds);
 }
 
 /* func_800C1D40 */
@@ -139,7 +141,8 @@ MATCH static void Boss_RunSample5Script(s32 mode) {
 
 /* func_800C1D78 */
 MATCH static void Boss_InstallAnglerHooks(void) {
-    BOSS_INSTALL_HOOKS(Boss_ChooseAnglerEnding, Boss_EndAnglerBattle, Boss_RunAnglerEvent);
+    BOSS_INSTALL_HOOKS(GUEST_CELL(Boss_ChooseAnglerEnding), GUEST_CELL(Boss_EndAnglerBattle),
+                       GUEST_CELL_AS(BossEventCallback, Boss_RunAnglerEvent));
 }
 
 /* func_800C1DB0 */
@@ -163,7 +166,8 @@ MATCH static void Boss_EndAnglerBattle(void) {
 
 /* func_800C1E0C */
 MATCH static void Boss_InstallSample5Hooks(void) {
-    BOSS_INSTALL_HOOKS(Boss_ChooseSample5Ending, Boss_EndSample5Battle, Boss_RunSample5Event);
+    BOSS_INSTALL_HOOKS(GUEST_CELL(Boss_ChooseSample5Ending), GUEST_CELL(Boss_EndSample5Battle),
+                       GUEST_CELL_AS(BossEventCallback, Boss_RunSample5Event));
 }
 
 /* func_800C1E44 */

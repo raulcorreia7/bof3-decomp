@@ -39,7 +39,7 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,
                        NULL,
                        NULL,
-                       Area_TidalCavesInit};
+                       GUEST_CELL(Area_TidalCavesInit)};
 
 GuestCallback D_801F6A64[5] = {GUEST_CELL(Area_SceneInitActor), GUEST_CELL(func_801F31B0), GUEST_CELL(Area_WidenActor),
                                GUEST_CELL(Area_RequestRestartOnEntryChange), GUEST_CELL(Area_ActorZoomOut)};

@@ -405,7 +405,7 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSteps,
                        NULL,
                        &g_AreaSteps[4],
-                       func_801F33BC};
+                       GUEST_CELL(func_801F33BC)};
 
 u8 D_801F43F8[4] = {255, 255, 11, 0};
 

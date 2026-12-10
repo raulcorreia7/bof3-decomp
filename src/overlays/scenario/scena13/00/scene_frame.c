@@ -768,7 +768,11 @@ u8 g_SceneSpiritSpawn[20] = {0x00, 0x02, 0xA7, 0x00, 0x03, 0x03, 0x05, 0x21, 0x0
 
 /* D_801FBF34 */
 ScenarioHandlers g_Scenario13Handlers = {
-    Scene_RunFrame, Scene_DispatchActor, Scene_Scenario13TestStepTrigger, Scene_Scenario13TestArriveTrigger, NULL,
+    GUEST_CELL(Scene_RunFrame),
+    GUEST_CELL_AS(ScenarioRecordCallback, Scene_DispatchActor),
+    GUEST_CELL_AS(ScenarioTestCallback, Scene_Scenario13TestStepTrigger),
+    GUEST_CELL_AS(ScenarioTestCallback, Scene_Scenario13TestArriveTrigger),
+    0,
 };
 
 /* D_801FBF48 */

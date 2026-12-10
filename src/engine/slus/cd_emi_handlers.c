@@ -7,12 +7,12 @@ const GuestCallback g_CDStateHandlers[CD_STATE_COUNT] = {
 
 const EmiRingSteps g_EmiRingSteps = {
     {
-     (uptr)func_80163230,
-     (uptr)EMI_SectorCopyToScratchpad,
-     (uptr)EMI_SectorDecompress,
-     (uptr)EMI_SectorUploadImage,
-     (uptr)EMI_VABUploadBody,
-     (uptr)EMI_DoNothing,
+     GUEST_CELL(func_80163230),
+     GUEST_CELL(EMI_SectorCopyToScratchpad),
+     GUEST_CELL(EMI_SectorDecompress),
+     GUEST_CELL(EMI_SectorUploadImage),
+     GUEST_CELL(EMI_VABUploadBody),
+     GUEST_CELL(EMI_DoNothing),
      }
 };
 

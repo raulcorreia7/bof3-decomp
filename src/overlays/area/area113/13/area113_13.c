@@ -102,5 +102,5 @@ AreaLoad g_AreaLoad = {
     g_AreaSteps,
     NULL,
     NULL,
-    NULL,
+    0,
 };

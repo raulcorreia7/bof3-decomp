@@ -539,7 +539,7 @@ MATCH static u8 Scene_SparksUpdate(void) {
     i     = 0;
     do {
         if (spark->header.active != 0) {
-            g_SceneSparkCallbacks[spark->header.type](spark);
+            CALL_GUEST_AS(FallingSparkCallback, g_SceneSparkCallbacks[spark->header.type])(spark);
             active = 1;
             Scene_SparkDraw(spark);
         }

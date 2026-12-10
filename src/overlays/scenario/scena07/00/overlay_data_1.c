@@ -52,11 +52,16 @@ GuestCallback g_SceneGlideTrailSteps[8] ALIGNED(4) = {
     GUEST_CELL(Scene_BrightenGlidePanel), GUEST_CELL(Scene_FadeGlidePanel),     GUEST_CELL(Scene_HoldGlidePanel),
     GUEST_CELL(Scene_EndGlidePanel),      GUEST_CELL(Scene_ClearActor_801F81B4)};
 /* D_801FDDF0 */
-void (*g_SceneSparkCallbacks[3])(FallingSpark* spark)
-    ALIGNED(4)                                   = {(void (*)(FallingSpark* spark))(void (*)(void))Scene_SparkStepGlow,
-                                                    (void (*)(FallingSpark* spark))(void (*)(void))Actor_Wait,
-                                                    (void (*)(FallingSpark* spark))(void (*)(void))Scene_RiseSpark};
+FallingSparkCell g_SceneSparkCallbacks[3] ALIGNED(4) = {
+    GUEST_CELL_AS(FallingSparkCallback, Scene_SparkStepGlow),
+    GUEST_CELL_AS(FallingSparkCallback, Actor_Wait),
+    GUEST_CELL_AS(FallingSparkCallback, Scene_RiseSpark),
+};
 /* D_801FDDFC */
 ScenarioHandlers g_Scenario07Handlers ALIGNED(4) = {
-    Scene_RunFrame, Scene_DispatchActor, Scene_CheckAngelStep, Scene_BeginGisshanFight, Scene_DispatchByPosition,
+    GUEST_CELL(Scene_RunFrame),
+    GUEST_CELL_AS(ScenarioRecordCallback, Scene_DispatchActor),
+    GUEST_CELL_AS(ScenarioTestCallback, Scene_CheckAngelStep),
+    GUEST_CELL_AS(ScenarioTestCallback, Scene_BeginGisshanFight),
+    GUEST_CELL_AS(ScenarioTestCallback, Scene_DispatchByPosition),
 };

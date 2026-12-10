@@ -223,7 +223,7 @@ AreaLoad      g_AreaLoad                = {
     D_801F62DC,
     NULL,
     &D_801F62DC[3],
-    Area_DoNothing,
+    GUEST_CELL(Area_DoNothing),
 };
 AreaFacingCell D_801F636C[29] ALIGNED(4) = {
     {39, 83, 3 },

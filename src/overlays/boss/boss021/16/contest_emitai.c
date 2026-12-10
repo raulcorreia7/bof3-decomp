@@ -12,7 +12,8 @@ static void Boss_EndBattle(void);
 
 /* func_800C1860 */
 MATCH static void Boss_InitEnemyScript(void) {
-    Boss_StartEnemyScript(g_BossEmitaiEnemyScript, Boss_EnemyScriptMode, g_BossEnemyActions);
+    Boss_StartEnemyScript(g_BossEmitaiEnemyScript, GUEST_CELL_AS(EnemyScriptCallback, Boss_EnemyScriptMode),
+                          g_BossEnemyActions);
 }
 
 /* func_800C18B8 */
@@ -61,7 +62,8 @@ MATCH static void Boss_RunGolemMode(void) {
 
 /* func_800C1A28 */
 MATCH static void Boss_InitGolemScript(void) {
-    Boss_StartEnemyScript(g_BossGolemScripts, Boss_RunGolemScript, g_BossGolemSoundIds);
+    Boss_StartEnemyScript(g_BossGolemScripts, GUEST_CELL_AS(EnemyScriptCallback, Boss_RunGolemScript),
+                          g_BossGolemSoundIds);
 }
 
 /* func_800C1A80 */

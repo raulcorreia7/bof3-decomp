@@ -153,5 +153,5 @@ AreaLoad      g_AreaLoad                = {
     D_801F5C20,
     NULL,
     &D_801F5C20[1],
-    Area_DoNothing,
+    GUEST_CELL(Area_DoNothing),
 };

@@ -17,7 +17,7 @@ static void Boss_EndSample6Battle(void);
 /* func_800C1848 */
 MATCH static void Boss_InitAmmoniteScript(void) {
     g_BattleCurrentEnemy->script         = g_BossEnemyScript;
-    g_BattleCurrentEnemy->script_handler = Boss_RunAmmoniteScript;
+    g_BattleCurrentEnemy->script_handler = GUEST_CELL_AS(EnemyScriptCallback, Boss_RunAmmoniteScript);
     g_BattleCurrentEnemy->sound_ids      = g_BossEnemyActions;
     g_BattleCurrentEnemy->turn.action_flags.value |= BATTLER_ACTION_OWN_MODE;
     SELF(PartyMember)->header.mode = BATTLE_ENEMY_MODE_STANCE;
@@ -52,7 +52,8 @@ MATCH void Boss_RunSample6Mode(void) {
 
 /* func_800C1980 */
 MATCH static void Boss_InitSample6Script(void) {
-    Boss_StartEnemyScriptAction(g_BossEnemyScript, Boss_RunSample6Script, g_BossEnemyActions);
+    Boss_StartEnemyScriptAction(g_BossEnemyScript, GUEST_CELL_AS(EnemyScriptCallback, Boss_RunSample6Script),
+                                g_BossEnemyActions);
 }
 
 /* func_800C19E4 */
@@ -74,9 +75,9 @@ MATCH static void Boss_DoNothing_800C1A2C(void) {
 
 /* func_800C1A34 */
 MATCH void Boss_InstallAmmoniteHooks(void) {
-    g_Battle.choose_ending_hook = Boss_ChooseAmmoniteEnding;
-    g_Battle.end_hook           = Boss_EndAmmoniteBattle;
-    g_Battle.boss_event_hook    = Boss_RunAmmoniteEvent;
+    g_Battle.choose_ending_hook = GUEST_CELL(Boss_ChooseAmmoniteEnding);
+    g_Battle.end_hook           = GUEST_CELL(Boss_EndAmmoniteBattle);
+    g_Battle.boss_event_hook    = GUEST_CELL_AS(BossEventCallback, Boss_RunAmmoniteEvent);
     g_Battle.target_selector    = BATTLE_TARGET_ENEMY_SIDE;
     SELF_SET(&g_BattleEnemyBattlers[7]);
     Battle_CenterCamera();
@@ -110,7 +111,8 @@ MATCH static void Boss_EndAmmoniteBattle(void) {
 
 /* func_800C1B7C */
 MATCH static void Boss_InstallSample6Hooks(void) {
-    BOSS_INSTALL_HOOKS(Boss_ChooseSample6Ending, Boss_EndSample6Battle, Boss_RunSample6Event);
+    BOSS_INSTALL_HOOKS(GUEST_CELL(Boss_ChooseSample6Ending), GUEST_CELL(Boss_EndSample6Battle),
+                       GUEST_CELL_AS(BossEventCallback, Boss_RunSample6Event));
 }
 
 /* func_800C1BB4 */

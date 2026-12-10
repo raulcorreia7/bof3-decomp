@@ -32,7 +32,7 @@ AreaLoad g_AreaLoad = {
     g_AreaSteps,
     NULL,
     NULL,
-    Area_Init,
+    GUEST_CELL(Area_Init),
 };
 WorldMapMessageRow D_801F4CF8[3] ALIGNED(4)  = {{{150, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}},
                                                 {{146, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2}},

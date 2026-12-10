@@ -280,6 +280,6 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,
                        NULL,
                        g_AreaAreaScripts,
-                       Area_MyriaStationInit};
+                       GUEST_CELL(Area_MyriaStationInit)};
 
 u8 D_801F5914[24] = {5, 8, 4, 2, 1, 0, 2, 0, 3, 0, 4, 0, 5, 8, 4, 2, 5, 0, 6, 0, 7, 0, 8, 0};

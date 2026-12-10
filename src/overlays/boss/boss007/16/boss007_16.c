@@ -13,7 +13,8 @@ static void Boss_EndBattle(void);
 
 /* func_800C1864 */
 MATCH static void Boss_InitWorkerScript(void) {
-    Boss_StartEnemyScript(g_BossEnemyScript, Boss_EnemyScriptMode, g_BossEnemyActions);
+    Boss_StartEnemyScript(g_BossEnemyScript, GUEST_CELL_AS(EnemyScriptCallback, Boss_EnemyScriptMode),
+                          g_BossEnemyActions);
 }
 
 /* func_800C18BC */
@@ -43,7 +44,8 @@ MATCH void Boss_InitOperatorScript(void) {
     EnemyBattler* work;
 
     work = g_BattleCurrentEnemy;
-    EnemyBattler_SetScript(work, g_BossOperatorScripts, Boss_RunOperatorScript, g_BossOperatorSoundIds);
+    EnemyBattler_SetScript(work, g_BossOperatorScripts, GUEST_CELL_AS(EnemyScriptCallback, Boss_RunOperatorScript),
+                           g_BossOperatorSoundIds);
     SELF(Actor)->direction = FACING_UP_LEFT;
     ACTOR_SET_MODE(BATTLE_ENEMY_MODE_STANCE);
     Script_AnimStepLoop();

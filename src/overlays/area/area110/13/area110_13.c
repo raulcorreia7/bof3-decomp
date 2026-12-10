@@ -54,4 +54,4 @@ AreaLoad g_AreaLoad            = {g_AreaSetupStream,
                                   NULL,
                                   NULL,
                                   NULL,
-                                  Area_SpawnWeightedActorOp};
+                                  GUEST_CELL(Area_SpawnWeightedActorOp)};

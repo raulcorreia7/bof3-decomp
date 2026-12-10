@@ -12,7 +12,7 @@ static void Boss_StepDropProjectile(void);
 
 /* func_800C187C */
 MATCH static void Boss_InitEnemyAction(void) {
-    Boss_StartEnemyScriptAction(D_800C2078, Boss_EnemyScriptMode, D_800C2084);
+    Boss_StartEnemyScriptAction(D_800C2078, GUEST_CELL_AS(EnemyScriptCallback, Boss_EnemyScriptMode), D_800C2084);
 }
 
 /* func_800C18E0 */

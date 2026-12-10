@@ -264,7 +264,7 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,
                        NULL,
                        g_AreaAreaScripts,
-                       NULL};
+                       0};
 
 /* D_801F37F8 */
 GuestCallback g_AreaActorStepHandlers[2] = {GUEST_CELL(func_801F2C48), GUEST_CELL(func_801F2D0C)};

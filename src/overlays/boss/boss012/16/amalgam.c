@@ -23,7 +23,8 @@ MATCH static void Boss_AmalgamInitEnemyScript(void) {
 
     work = g_BattleCurrentEnemy;
     spad = SELF(u8);
-    EnemyBattler_SetScript(work, g_BossAmalgamEnemyScript, Boss_EnemyScriptMode, g_BossAmalgamEnemyActions);
+    EnemyBattler_SetScript(work, g_BossAmalgamEnemyScript, GUEST_CELL_AS(EnemyScriptCallback, Boss_EnemyScriptMode),
+                           g_BossAmalgamEnemyActions);
     GFX_PaletteStartAnimation(spad, (u8*)g_BossAmalgamPaletteAnimation);
     ACTOR_SET_MODE(BATTLE_ENEMY_MODE_STANCE);
     Script_AnimStepLoop();

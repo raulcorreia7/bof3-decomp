@@ -264,11 +264,11 @@ u8 g_SceneTreeDropModes[16] = {0x00, 0x00, 0x02, 0x02, 0x02, 0x04, 0x04, 0x04,
 
 /* D_801FAEDC */
 ScenarioHandlers g_Scenario11Handlers = {
-    Scene_RunFrame,
-    Scene_DispatchActor,
-    Scene_CheckNever,
-    Scene_Scenario11TestArriveTrigger,
-    Scene_Scenario11TestCellTrigger,
+    GUEST_CELL(Scene_RunFrame),
+    GUEST_CELL_AS(ScenarioRecordCallback, Scene_DispatchActor),
+    GUEST_CELL_AS(ScenarioTestCallback, Scene_CheckNever),
+    GUEST_CELL_AS(ScenarioTestCallback, Scene_Scenario11TestArriveTrigger),
+    GUEST_CELL_AS(ScenarioTestCallback, Scene_Scenario11TestCellTrigger),
 };
 
 /* D_801FAEF0 */

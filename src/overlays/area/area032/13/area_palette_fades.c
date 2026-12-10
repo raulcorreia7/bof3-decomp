@@ -222,8 +222,8 @@ const AreaLoad g_AreaLoad = {
     0,
     (GuestCallback*)s_AreaActorModeHandlers,
     NULL,
-    (void*)&s_AreaActorModeHandlers[2],
-    NULL,
+    (GuestCallback*)&s_AreaActorModeHandlers[2],
+    0,
 };
 
 /* Handlers selected by work byte +0x04. */

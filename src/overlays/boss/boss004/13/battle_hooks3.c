@@ -6,7 +6,8 @@ static void Boss_EndMinerForemanBattle(void);
 
 /* func_800C234C */
 MATCH static void Boss_InstallMinerForemanHooks(void) {
-    BOSS_INSTALL_HOOKS(Boss_ChooseMinerForemanEnding, Boss_EndMinerForemanBattle, Boss_RunMinerForemanEvent);
+    BOSS_INSTALL_HOOKS(GUEST_CELL(Boss_ChooseMinerForemanEnding), GUEST_CELL(Boss_EndMinerForemanBattle),
+                       GUEST_CELL_AS(BossEventCallback, Boss_RunMinerForemanEvent));
 }
 
 /* func_800C2384 */

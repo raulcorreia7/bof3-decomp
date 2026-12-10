@@ -987,7 +987,11 @@ GuestCallback g_SceneSmokeHandlers[3] = {GUEST_CELL(Scene_InitRocketSmoke), GUES
 
 /* D_801FA1F0 */
 ScenarioHandlers g_Scenario04Handlers = {
-    Scene_RunFrame, Scene_DispatchActor, Scene_CheckTowerStep, Scene_CheckNever, Scene_DispatchByPosition,
+    GUEST_CELL(Scene_RunFrame),
+    GUEST_CELL_AS(ScenarioRecordCallback, Scene_DispatchActor),
+    GUEST_CELL_AS(ScenarioTestCallback, Scene_CheckTowerStep),
+    GUEST_CELL_AS(ScenarioTestCallback, Scene_CheckNever),
+    GUEST_CELL_AS(ScenarioTestCallback, Scene_DispatchByPosition),
 };
 
 /* D_801FA204 */

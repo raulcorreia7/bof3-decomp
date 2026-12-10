@@ -803,7 +803,7 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSteps,
                        NULL,
                        g_AreaAreaScripts,
-                       NULL};
+                       0};
 
 u8 D_801F66AC[40] = {8, 32, 7, 4, 8, 39, 7, 4, 8, 46, 7, 4, 8, 53, 7, 4, 8,   60, 7, 4,
                      8, 67, 7, 4, 8, 74, 7, 4, 8, 81, 7, 4, 8, 88, 7, 4, 255, 9,  0, 0};

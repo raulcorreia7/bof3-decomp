@@ -255,8 +255,8 @@ typedef struct AreaLoad {
     u8               pad_33;
     /* 0x34 */ GuestCallback* steps;
     /* 0x38 */ void*          matrix;
-    /* 0x3C */ void*          area_scripts; /* callbacks of op CALL_AREA_SCRIPT */
-    /* 0x40 */ Callback       callback;
+    /* 0x3C */ GuestCallback* area_scripts; /* callbacks of op CALL_AREA_SCRIPT */
+    /* 0x40 */ GuestCallback  callback;
 } AreaLoad;
 
 ASSERT_OFFSET(AreaLoad, setup_stream, 0x00);

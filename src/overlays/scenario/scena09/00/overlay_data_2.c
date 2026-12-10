@@ -33,14 +33,21 @@ u8             g_SceneTriggerCells[72] ALIGNED(4)  = {
     0x07, 0x01, 0x76, 0x41, 0x12, 0x07, 0x01, 0x76, 0x3C, 0x0D, 0x07, 0x01, 0x77, 0x4F, 0x43, 0x07, 0x01, 0x77,
     0x4F, 0x3F, 0x07, 0x01, 0x77, 0x4F, 0x3B, 0x07, 0x01, 0x77, 0x3C, 0x46, 0x07, 0x01, 0x77, 0x3C, 0x44, 0x07,
     0x01, 0x77, 0x48, 0x4C, 0x07, 0x01, 0x77, 0x0D, 0x0C, 0x05, 0x01, 0x27, 0x58, 0x0D, 0x01, 0x02, 0x00, 0x00};
-s8 (*g_SceneTriggerHandlers[14])(void) ALIGNED(4) = {
-    (s8 (*)(void))(void (*)(void))Scene_CheckFirstConsole, (s8 (*)(void))(void (*)(void))Scene_CheckSecondConsole,
-    (s8 (*)(void))(void (*)(void))Scene_CheckThirdConsole, (s8 (*)(void))(void (*)(void))Scene_CheckFourthConsole,
-    (s8 (*)(void))(void (*)(void))Scene_CheckUpperDoor,    (s8 (*)(void))(void (*)(void))Scene_CheckLowerDoor,
-    (s8 (*)(void))(void (*)(void))Scene_ReadFirstTerminal, (s8 (*)(void))(void (*)(void))Scene_ReadSecondTerminal,
-    (s8 (*)(void))(void (*)(void))Scene_ReadThirdTerminal, (s8 (*)(void))(void (*)(void))Scene_ReadFourthTerminal,
-    (s8 (*)(void))(void (*)(void))Scene_ReadFifthTerminal, (s8 (*)(void))(void (*)(void))Scene_TogglePowerSwitch,
-    (s8 (*)(void))(void (*)(void))Scene_CheckFactoryExit,  (s8 (*)(void))(void (*)(void))Scene_CheckReiLock,
+SceneTriggerCell g_SceneTriggerHandlers[14] ALIGNED(4) = {
+    GUEST_CELL_AS(SceneTriggerCallback, Scene_CheckFirstConsole),
+    GUEST_CELL_AS(SceneTriggerCallback, Scene_CheckSecondConsole),
+    GUEST_CELL_AS(SceneTriggerCallback, Scene_CheckThirdConsole),
+    GUEST_CELL_AS(SceneTriggerCallback, Scene_CheckFourthConsole),
+    GUEST_CELL_AS(SceneTriggerCallback, Scene_CheckUpperDoor),
+    GUEST_CELL_AS(SceneTriggerCallback, Scene_CheckLowerDoor),
+    GUEST_CELL_AS(SceneTriggerCallback, Scene_ReadFirstTerminal),
+    GUEST_CELL_AS(SceneTriggerCallback, Scene_ReadSecondTerminal),
+    GUEST_CELL_AS(SceneTriggerCallback, Scene_ReadThirdTerminal),
+    GUEST_CELL_AS(SceneTriggerCallback, Scene_ReadFourthTerminal),
+    GUEST_CELL_AS(SceneTriggerCallback, Scene_ReadFifthTerminal),
+    GUEST_CELL_AS(SceneTriggerCallback, Scene_TogglePowerSwitch),
+    GUEST_CELL_AS(SceneTriggerCallback, Scene_CheckFactoryExit),
+    GUEST_CELL_AS(SceneTriggerCallback, Scene_CheckReiLock),
 };
 
 /* D_801FE4F4 */

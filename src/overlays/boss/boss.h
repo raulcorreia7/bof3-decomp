@@ -13,7 +13,7 @@ typedef u8 BossEnemyScriptByte;
 extern u8 g_BossEnemyScripts[];
 
 /* Point the current boss enemy at its script, mode handler and sound id table, then start task mode 2. */
-static inline void Boss_StartEnemyScript(u8* script, EnemyScriptCallback handler, u16* sound_ids) {
+static inline void Boss_StartEnemyScript(u8* script, EnemyScriptCell handler, u16* sound_ids) {
     EnemyBattler* work;
 
     work = g_BattleCurrentEnemy;
@@ -23,7 +23,7 @@ static inline void Boss_StartEnemyScript(u8* script, EnemyScriptCallback handler
 }
 
 /* Boss_StartEnemyScript for a boss whose handler also runs the combatant's action. */
-static inline void Boss_StartEnemyScriptAction(u8* script, EnemyScriptCallback handler, u16* sound_ids) {
+static inline void Boss_StartEnemyScriptAction(u8* script, EnemyScriptCell handler, u16* sound_ids) {
     EnemyBattler* work;
 
     work                 = g_BattleCurrentEnemy;

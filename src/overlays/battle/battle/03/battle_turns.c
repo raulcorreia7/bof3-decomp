@@ -199,7 +199,7 @@ MATCH void Battle_TurnNextPick(void) {
 /* func_801D2FC0 */
 MATCH void Battle_TurnNextStart(void) {
     if (BATTLE_IS_SCRIPTED()) {
-        g_Battle.boss_event_hook(BOSS_EVENT_ACTION_START);
+        CALL_GUEST_AS(BossEventCallback, g_Battle.boss_event_hook)(BOSS_EVENT_ACTION_START);
     }
     g_Battle.phase.step     = 1;
     g_Battle.phase.sub_step = g_Battle.action_type;

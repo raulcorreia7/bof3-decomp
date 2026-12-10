@@ -289,6 +289,7 @@ ASSERT_PSX_SIZE(BattlePanel, 0x24);
 
 /* The enemy script routine; mode 0, 1 or 2 selects the phase. */
 typedef void (*EnemyScriptCallback)(s32 mode);
+typedef GUEST_CELL_OF(EnemyScriptCallback) EnemyScriptCell;
 
 typedef struct EnemyBattler {
     TaskHeader  header; /* 0x00 */
@@ -338,14 +339,14 @@ typedef struct EnemyBattler {
     u8  skills[ENEMY_SKILL_COUNT]; /* +0x8C the bytes Battle_ApplyEnemyEvent copies the event packet's tail into */
     u16 hp;
     u16 ap; /* +0x96 battle/battle/03's cell; battle/battle/15 leaves it padded */
-    EnemyDrop drops[2];
-    Stats     stats; /* +0xA0 the live stats; the capture cap and the hit math read it */
-    Stats     base;  /* +0xC0 the stats before buffs */
-    u8        type;
-    u8        triggered_events; /* +0xE1 one bit per event packet already applied */
-    s8        panel_offset_x;   /* +0xE2 added to the panel's screen x, as the party's g_BattlePanelOffsets entry */
-    s8        panel_offset_y;   /* +0xE3 added to the panel's screen y */
-    EnemyScriptCallback script_handler; /* +0xE4 the enemy script routine; mode 0, 1 or 2 selects the phase */
+    EnemyDrop       drops[2];
+    Stats           stats; /* +0xA0 the live stats; the capture cap and the hit math read it */
+    Stats           base;  /* +0xC0 the stats before buffs */
+    u8              type;
+    u8              triggered_events; /* +0xE1 one bit per event packet already applied */
+    s8              panel_offset_x; /* +0xE2 added to the panel's screen x, as the party's g_BattlePanelOffsets entry */
+    s8              panel_offset_y; /* +0xE3 added to the panel's screen y */
+    EnemyScriptCell script_handler; /* +0xE4 the enemy script routine; mode 0, 1 or 2 selects the phase */
     u16*       sound_ids; /* +0xE8 the sound effect ids the script plays, read as Battle_PlayEnemySE(sound_ids[n]) */
     u8*        script;
     u8         voice_bank_offset;
@@ -400,8 +401,7 @@ ASSERT_PSX_OFFSET(EnemyBattler, turn, 0xF4);
 ASSERT_PSX_SIZE(EnemyBattler, 0x118);
 
 /* Point a boss enemy at its script, event handler and step table. */
-static inline void EnemyBattler_SetScript(EnemyBattler* enemy, u8* script, EnemyScriptCallback handler,
-                                          u16* sound_ids) {
+static inline void EnemyBattler_SetScript(EnemyBattler* enemy, u8* script, EnemyScriptCell handler, u16* sound_ids) {
     enemy->script         = script;
     enemy->script_handler = handler;
     enemy->sound_ids      = sound_ids;
@@ -811,55 +811,55 @@ typedef struct BattleState {
         GeneCursor gene;        /* the gene picker's cursor in Accession */
     } cursor;
 
-    /* 0x08 */ u16               flags; /* BattleStateFlags */
-    /* 0x0A */ u8                encounter;
-    /* 0x0B */ u8                unk_0B;
-    /* 0x0C */ u8                scroll_dir;
-    /* 0x0D */ u8                boss_flags;
-    /* 0x0E */ u8                member_index;
-    /* 0x0F */ u8                selection_latch;
-    /* 0x10 */ u8                party_count;
-    /* 0x11 */ u8                living_party_count;
-    /* 0x12 */ u8                enemy_count;
-    /* 0x13 */ u8                living_enemy_count;
-    /* 0x14 */ u8                panel_slot;
-    /* 0x15 */ u8                unk_15;
-    /* 0x16 */ u8                command_order[6]; /* D_801462F6 */
-    /* 0x1C */ u8                panel_widths[7];
-    /* 0x23 */ u8                command_count;
-    /* 0x24 */ u8                blink_down;
-    /* 0x25 */ u8                unk_25[3];
-    /* 0x28 */ u8                blink;
-    /* 0x29 */ u8                unk_29[3];
-    /* 0x2C */ u8                turn_order[11];
-    /* 0x37 */ u8                unk_37[11];
-    /* 0x42 */ u8                turn_cursor;
-    /* 0x43 */ u8                turn_count;
-    /* 0x44 */ BattleOutcome     outcome;
-    /* 0x84 */ u8                unk_84[16];
-    /* 0x94 */ u8                active_battler;
-    /* 0x95 */ u8                action_type;
-    /* 0x96 */ s16               active_screen_x;
-    /* 0x98 */ s16               active_screen_y;
-    /* 0x9A */ u16               active_screen_depth;
-    /* 0x9C */ PartyMember*      active_actor; /* the active battler's record: a party member or an enemy row */
-    /* 0xA0 */ BattleAction*     action;
-    /* 0xA4 */ u8                target_selector;
-    /* 0xA5 */ u8                unk_A5;
-    /* 0xA6 */ s16               target_screen_x;     /* D_80146386 */
-    /* 0xA8 */ s16               target_screen_y;     /* D_80146388 */
-    /* 0xAA */ s16               target_screen_depth; /* D_8014638A */
-    /* 0xAC */ PartyMember*      selected_actor;
-    /* 0xB0 */ BattleTurn*       active_turn; /* D_80146390 */
-    /* 0xB4 */ u8                target;
-    /* 0xB5 */ u8                unk_B5[7];
-    /* 0xBC */ PartyMember*      actor_self; /* D_8014639C */
-    /* 0xC0 */ BattleTurn*       target_record;
-    /* 0xC4 */ Callback          choose_ending_hook;
-    /* 0xC8 */ Callback          end_hook;
-    /* 0xCC */ BossEventCallback boss_event_hook;
-    /* 0xD0 */ u16               step_counter; /* D_801463B0 */
-    /* 0xD2 */ u16               level;        /* the victory level-up panel: the level of the cursor character */
+    /* 0x08 */ u16           flags; /* BattleStateFlags */
+    /* 0x0A */ u8            encounter;
+    /* 0x0B */ u8            unk_0B;
+    /* 0x0C */ u8            scroll_dir;
+    /* 0x0D */ u8            boss_flags;
+    /* 0x0E */ u8            member_index;
+    /* 0x0F */ u8            selection_latch;
+    /* 0x10 */ u8            party_count;
+    /* 0x11 */ u8            living_party_count;
+    /* 0x12 */ u8            enemy_count;
+    /* 0x13 */ u8            living_enemy_count;
+    /* 0x14 */ u8            panel_slot;
+    /* 0x15 */ u8            unk_15;
+    /* 0x16 */ u8            command_order[6]; /* D_801462F6 */
+    /* 0x1C */ u8            panel_widths[7];
+    /* 0x23 */ u8            command_count;
+    /* 0x24 */ u8            blink_down;
+    /* 0x25 */ u8            unk_25[3];
+    /* 0x28 */ u8            blink;
+    /* 0x29 */ u8            unk_29[3];
+    /* 0x2C */ u8            turn_order[11];
+    /* 0x37 */ u8            unk_37[11];
+    /* 0x42 */ u8            turn_cursor;
+    /* 0x43 */ u8            turn_count;
+    /* 0x44 */ BattleOutcome outcome;
+    /* 0x84 */ u8            unk_84[16];
+    /* 0x94 */ u8            active_battler;
+    /* 0x95 */ u8            action_type;
+    /* 0x96 */ s16           active_screen_x;
+    /* 0x98 */ s16           active_screen_y;
+    /* 0x9A */ u16           active_screen_depth;
+    /* 0x9C */ PartyMember*  active_actor; /* the active battler's record: a party member or an enemy row */
+    /* 0xA0 */ BattleAction* action;
+    /* 0xA4 */ u8            target_selector;
+    /* 0xA5 */ u8            unk_A5;
+    /* 0xA6 */ s16           target_screen_x;     /* D_80146386 */
+    /* 0xA8 */ s16           target_screen_y;     /* D_80146388 */
+    /* 0xAA */ s16           target_screen_depth; /* D_8014638A */
+    /* 0xAC */ PartyMember*  selected_actor;
+    /* 0xB0 */ BattleTurn*   active_turn; /* D_80146390 */
+    /* 0xB4 */ u8            target;
+    /* 0xB5 */ u8            unk_B5[7];
+    /* 0xBC */ PartyMember*  actor_self; /* D_8014639C */
+    /* 0xC0 */ BattleTurn*   target_record;
+    /* 0xC4 */ GuestCallback choose_ending_hook;
+    /* 0xC8 */ GuestCallback end_hook;
+    /* 0xCC */ BossEventCell boss_event_hook;
+    /* 0xD0 */ u16           step_counter; /* D_801463B0 */
+    /* 0xD2 */ u16           level;        /* the victory level-up panel: the level of the cursor character */
     /* 0xD4 */ u16 level_shown; /* that level plus Battle_GetLevelUpGain(column, 0), the number the panel prints */
     /* 0xD6 */ u8  unk_D6[2];
     /* 0xD8 */ u8  gene_ap_cost; /* D_801463B8 */

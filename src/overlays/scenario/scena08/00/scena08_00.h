@@ -38,7 +38,7 @@ ASSERT_SIZE(Scena08Billboard, 0x28);
 /* The panel trail work record: the same 32-point record scena07 keeps after its sparks. */
 #define SCENA08_TRAIL       MEM_PTR(Trail, AREA_WORK + SCENA08_SPARK_COUNT * sizeof(FallingSpark))
 
-extern void (*g_SceneAdultSparkSteps[])(FallingSpark* spark);
+extern FallingSparkCell g_SceneAdultSparkSteps[];
 
 /* D_801FE908 */
 extern GuestCallback g_SceneVignetteModes[];

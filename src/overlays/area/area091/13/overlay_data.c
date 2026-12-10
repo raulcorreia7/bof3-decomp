@@ -52,5 +52,5 @@ AreaLoad g_AreaLoad = {
     D_801F3B30,
     NULL,
     &g_AreaSubStepHandlers[6],
-    NULL,
+    0,
 };

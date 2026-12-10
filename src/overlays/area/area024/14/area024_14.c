@@ -535,7 +535,7 @@ AreaLoad             g_AreaLoad     = {
     g_AreaSteps,
     NULL,
     NULL,
-    NULL,
+    0,
 };
 
 /* Current work record; the payload starts null. */

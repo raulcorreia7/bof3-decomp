@@ -25,7 +25,7 @@ MATCH static void Boss_InitEnemyScript(void) {
 
     enemy                 = g_BattleCurrentEnemy;
     enemy->script         = g_BossBeydEnemyScript;
-    enemy->script_handler = Boss_EnemyScriptMode;
+    enemy->script_handler = GUEST_CELL_AS(EnemyScriptCallback, Boss_EnemyScriptMode);
     enemy->sound_ids      = g_BossBeydEnemyActions;
 
     SELF(PartyMember)->header.mode = BATTLE_ENEMY_MODE_STANCE;
@@ -113,7 +113,7 @@ MATCH static void Boss_InitBeydDuelScript(void) {
 
     enemy                 = g_BattleCurrentEnemy;
     enemy->script         = g_BossBeydEnemyScript;
-    enemy->script_handler = Boss_RunBeydDuelScript;
+    enemy->script_handler = GUEST_CELL_AS(EnemyScriptCallback, Boss_RunBeydDuelScript);
     enemy->sound_ids      = g_BossBeydEnemyActions;
 
     SELF(PartyMember)->header.mode = BATTLE_ENEMY_MODE_STANCE;
@@ -184,7 +184,7 @@ MATCH static void Boss_InitZigScript(void) {
 
     work                           = g_BattleCurrentEnemy;
     work->script                   = g_BossZigScripts;
-    work->script_handler           = Boss_RunZigScript;
+    work->script_handler           = GUEST_CELL_AS(EnemyScriptCallback, Boss_RunZigScript);
     work->sound_ids                = g_BossZigSoundIds;
     SELF(PartyMember)->facing      = FACING_RIGHT;
     SELF(PartyMember)->header.mode = BATTLE_ENEMY_MODE_STANCE;
@@ -287,9 +287,9 @@ MATCH static void Boss_InstallTraining1Hooks(void) {
     u16  max_ap;
     u16* hp_cell;
 
-    g_Battle.choose_ending_hook = Boss_ChooseTraining1Ending;
-    g_Battle.end_hook           = Boss_EndTraining1Battle;
-    g_Battle.boss_event_hook    = Boss_RunTraining1Event;
+    g_Battle.choose_ending_hook = GUEST_CELL(Boss_ChooseTraining1Ending);
+    g_Battle.end_hook           = GUEST_CELL(Boss_EndTraining1Battle);
+    g_Battle.boss_event_hook    = GUEST_CELL_AS(BossEventCallback, Boss_RunTraining1Event);
     g_Battle.outcome.surprise   = 3;
 
     hp_cell = &g_BattlePartyBattlers[0].chr.hp;
@@ -420,9 +420,9 @@ MATCH static void Boss_EndTraining1Battle(void) {
 
 /* func_800C2710 */
 MATCH static void Boss_InstallTraining2Hooks(void) {
-    g_Battle.choose_ending_hook = Boss_ChooseTraining2Ending;
-    g_Battle.end_hook           = Boss_EndTraining2Battle;
-    g_Battle.boss_event_hook    = Boss_RunTraining2Event;
+    g_Battle.choose_ending_hook = GUEST_CELL(Boss_ChooseTraining2Ending);
+    g_Battle.end_hook           = GUEST_CELL(Boss_EndTraining2Battle);
+    g_Battle.boss_event_hook    = GUEST_CELL_AS(BossEventCallback, Boss_RunTraining2Event);
     D_801FE4F0                  = 0;
     D_801FE4E8                  = 0;
     D_801FE4EF                  = 0;
@@ -506,7 +506,8 @@ MATCH static void Boss_EndTraining2Battle(void) {
 
 /* func_800C2B60 */
 MATCH static void Boss_InstallZigDuelHooks(void) {
-    BOSS_INSTALL_HOOKS(Boss_ChooseZigDuelEnding, Boss_EndZigDuelBattle, Boss_RunZigDuelEvent);
+    BOSS_INSTALL_HOOKS(GUEST_CELL(Boss_ChooseZigDuelEnding), GUEST_CELL(Boss_EndZigDuelBattle),
+                       GUEST_CELL_AS(BossEventCallback, Boss_RunZigDuelEvent));
 }
 
 /* func_800C2B98 */

@@ -212,7 +212,7 @@ AreaLoad g_AreaLoad = {
     g_AreaSteps,
     NULL,
     NULL,
-    Fishing_ShowLocation,
+    GUEST_CELL(Fishing_ShowLocation),
 };
 
 u16 D_801F50FC[11][16] = {

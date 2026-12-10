@@ -23,12 +23,12 @@ extern u8                g_SceneBeydStats[8];
 extern ActorMovementCell g_SceneJumpCallbacks[];
 
 /* D_801FE478 */
-extern u8 g_SceneRhapalaCells[];
-extern s8 (*g_SceneRhapalaHooks[])(void);
+extern u8               g_SceneRhapalaCells[];
+extern SceneTriggerCell g_SceneRhapalaHooks[];
 /* D_801FE4E4 */
-extern u8 g_SceneSavedPartySize;
+extern u8               g_SceneSavedPartySize;
 /* D_801FE4EC */
-extern u8 g_SceneSavedBattleOrder[];
+extern u8               g_SceneSavedBattleOrder[];
 
 /* func_801FCB80 */
 void Scene_SeedRhapalaActor(s32 script_id);

@@ -1385,7 +1385,7 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSteps,
                        NULL,
                        &g_AreaSteps[1],
-                       Area_TeepoInitCell};
+                       GUEST_CELL(Area_TeepoInitCell)};
 
 GuestCallback D_801F6770[2] = {GUEST_CELL(func_801F440C), GUEST_CELL(Area_TeepoFightFallStep)};
 

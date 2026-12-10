@@ -825,7 +825,7 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSteps,
                        NULL,
                        g_AreaAreaScripts,
-                       NULL};
+                       0};
 
 u16 D_801F4C70[6] = {65535, 65535, 65535, 65535, 65535, 65535};
 

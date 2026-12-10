@@ -46,17 +46,18 @@ MATCH void Actor_StartMemberFloorDamage(s32 slot, u8 value) {
 /* Dispatch ABI of the reviewed dispatch table this unit owns (0x801821D0, 16 bytes): four handler entries taking the caller's seven arguments and returning a byte result code. */
 
 /* D_801821D0 */
-ActorMovementCallback const g_ActorMovementHandlers[] = {
-    Actor_MovementInit,
-    Actor_MovementStep,
-    Actor_StepScroll,
-    Actor_RiseToGround,
+ActorMovementCell const g_ActorMovementHandlers[] = {
+    GUEST_CELL_AS(ActorMovementCallback, Actor_MovementInit),
+    GUEST_CELL_AS(ActorMovementCallback, Actor_MovementStep),
+    GUEST_CELL_AS(ActorMovementCallback, Actor_StepScroll),
+    GUEST_CELL_AS(ActorMovementCallback, Actor_RiseToGround),
 };
 
 /* Forwards the caller's seven arguments to the handler the work area's dispatch byte at +0x04 selects and returns the handler's byte result. */
 /* func_8015C264 */
 MATCH s32 Actor_DispatchMovement(void* entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script,
                                  u8 landing_flags) {
-    return ((ActorMovementCallback*)(void*)&g_ActorMovementHandlers)[SELF(Actor)->vars[1]](
+    return CALL_GUEST_AS(ActorMovementCallback,
+                         ((ActorMovementCell*)(void*)&g_ActorMovementHandlers)[SELF(Actor)->vars[1]])(
         entry, dir_x, dir_y, vz_start, vz_delta, landing_script, landing_flags);
 }

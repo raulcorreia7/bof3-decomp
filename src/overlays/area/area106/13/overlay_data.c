@@ -190,7 +190,7 @@ AreaLoad      g_AreaLoad                = {
     NULL,
     NULL,
     D_801F4800,
-    NULL,
+    0,
 };
 
 Cell2 D_801F4850[4] = {

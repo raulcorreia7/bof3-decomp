@@ -641,7 +641,7 @@ AreaLoad g_AreaLoad = {
     NULL,
     NULL,
     g_AreaAreaScripts,
-    NULL,
+    0,
 };
 
 /* D_801F4A2C */

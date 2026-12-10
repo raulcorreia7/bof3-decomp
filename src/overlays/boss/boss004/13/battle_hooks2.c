@@ -6,7 +6,8 @@ static void Boss_EndEngineerForemanBattle(void);
 
 /* func_800C1FB0 */
 MATCH static void Boss_InstallEngineerForemanHooks(void) {
-    BOSS_INSTALL_HOOKS(Boss_ChooseEngineerForemanEnding, Boss_EndEngineerForemanBattle, Boss_RunEngineerForemanEvent);
+    BOSS_INSTALL_HOOKS(GUEST_CELL(Boss_ChooseEngineerForemanEnding), GUEST_CELL(Boss_EndEngineerForemanBattle),
+                       GUEST_CELL_AS(BossEventCallback, Boss_RunEngineerForemanEvent));
 }
 
 /* func_800C1FE8 */

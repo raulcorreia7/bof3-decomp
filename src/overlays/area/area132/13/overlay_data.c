@@ -208,7 +208,7 @@ AreaLoad      g_AreaLoad               = {
     NULL,
     NULL,
     D_801F4A30,
-    NULL,
+    0,
 };
 u8* D_801F4A88 ALIGNED(4)        = NULL;
 static u8      s_gap_801F4A8C[4] = {0x00, 0x00, 0x00, 0x00};

@@ -730,7 +730,7 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSteps,
                        NULL,
                        &g_AreaSteps[8],
-                       Area_PuzzleInitCells};
+                       GUEST_CELL(Area_PuzzleInitCells)};
 
 u8 D_801F4960[4][4] = {
     {1, 1, 1, 1},

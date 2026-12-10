@@ -710,7 +710,7 @@ MATCH static u8 Scene_SparksUpdate(void) {
     spark = AREA_FALLING_SPARKS;
     for (i = 0; i < SCENA08_SPARK_COUNT; i += 1, spark += 1) {
         if (spark->header.active != 0) {
-            g_SceneAdultSparkSteps[spark->header.type](spark);
+            CALL_GUEST_AS(FallingSparkCallback, g_SceneAdultSparkSteps[spark->header.type])(spark);
             live = 1;
             Scene_SparkDraw(spark);
         }

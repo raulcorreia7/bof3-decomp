@@ -5,15 +5,15 @@
 
 /* func_801A7A34 */
 MATCH s32 Game_ScenarioCall(u16 handler_arg0, u16 handler_arg1) {
-    Actor* saved;
-    s8 (*handler)(s32 handler_arg0, s32 handler_arg1);
-    s8 result;
+    Actor*           saved;
+    ScenarioTestCell handler;
+    s8               result;
 
     saved   = SELF(Actor);
     handler = g_ScenarioHandlers[g_ScenarioState.scenario_id]->call;
     result  = -1;
-    if (handler != NULL) {
-        result = handler(handler_arg0, handler_arg1);
+    if (handler != 0) {
+        result = CALL_GUEST_AS(ScenarioTestCallback, handler)(handler_arg0, handler_arg1);
     }
     if (result < 0) {
         result = Game_CallArea(handler_arg0, handler_arg1);

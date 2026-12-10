@@ -17,7 +17,7 @@ static u8   Battle_StepBattlers(void);
 MATCH void Battle_EndEffectLoad(void) {
     if (EMI_IsReady() != 0) {
         if (BATTLE_IS_SCRIPTED()) {
-            g_Battle.boss_event_hook(BOSS_EVENT_EFFECTS_LOADED);
+            CALL_GUEST_AS(BossEventCallback, g_Battle.boss_event_hook)(BOSS_EVENT_EFFECTS_LOADED);
         }
         g_Battle.phase.step     = 3;
         g_Battle.phase.sub_step = 0;
@@ -143,7 +143,7 @@ MATCH void Battle_TurnEnd(void) {
         g_Battle.phase.step     = 0;
         g_Battle.phase.sub_step = 0;
         if (BATTLE_IS_SCRIPTED()) {
-            g_Battle.boss_event_hook(BOSS_EVENT_RESTART_BEGIN);
+            CALL_GUEST_AS(BossEventCallback, g_Battle.boss_event_hook)(BOSS_EVENT_RESTART_BEGIN);
         }
         if (g_Battle.outcome.result != 0) {
             g_Battle.phase.mode = BATTLE_MODE_ROUND_END;
@@ -172,7 +172,7 @@ MATCH void Battle_TurnEnd(void) {
             g_Battle.phase.sub_step = 1;
         }
         if (BATTLE_IS_SCRIPTED()) {
-            g_Battle.boss_event_hook(BOSS_EVENT_RESTART_END);
+            CALL_GUEST_AS(BossEventCallback, g_Battle.boss_event_hook)(BOSS_EVENT_RESTART_END);
         }
     }
 }
@@ -928,7 +928,8 @@ MATCH void Battle_WaitVoiceSlots(void) {
             return;
         }
     }
-    if (BATTLE_IS_SCRIPTED() && g_Battle.boss_event_hook(BOSS_EVENT_TURN_END) == BOSS_EVENT_PENDING) {
+    if (BATTLE_IS_SCRIPTED() &&
+        CALL_GUEST_AS(BossEventCallback, g_Battle.boss_event_hook)(BOSS_EVENT_TURN_END) == BOSS_EVENT_PENDING) {
         return;
     }
     if (g_Battle.outcome.result != 0) {

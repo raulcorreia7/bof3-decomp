@@ -303,7 +303,7 @@ AreaLoad      g_AreaLoad                = {
     D_801F5B58,
     NULL,
     &D_801F5B58[2],
-    Area_RelayPlatformInit,
+    GUEST_CELL(Area_RelayPlatformInit),
 };
 u8 D_801F5BC8[7][7] ALIGNED(4) = {
     {0x00, 0x10, 0x10, 0x10, 0x10, 0x10, 0x10},

@@ -54,6 +54,6 @@ AreaLoad g_AreaLoad                          = {
     NULL,
     NULL,
     NULL,
-    Area_BattlefieldSpawnWeightedActor,
+    GUEST_CELL(Area_BattlefieldSpawnWeightedActor),
 };
 u8 D_801F3834 ALIGNED(4) = 0x00;

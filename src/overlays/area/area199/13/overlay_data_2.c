@@ -235,7 +235,7 @@ GuestCallback D_801F5488[1] ALIGNED(4) = {GUEST_CELL(Area_AnswerPickStep)};
 AreaLoad      g_AreaLoad               = {
     D_801F4548 + 0x10, NULL, g_AreaDefRows, NULL, D_801F465C, NULL, NULL, NULL,
     D_801F4548 + 0x4,  NULL, NULL,          NULL, 0,          0,    0,    0,
-    D_801F5488,        NULL, NULL,          NULL,
+    D_801F5488,        NULL, NULL,          0,
 };
 
 u8 D_801F54D0[192] = {0};

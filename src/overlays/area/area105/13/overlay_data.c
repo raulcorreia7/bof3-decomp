@@ -40,5 +40,5 @@ AreaLoad g_AreaLoad = {
     NULL,
     NULL,
     NULL,
-    func_801F32B0,
+    GUEST_CELL(func_801F32B0),
 };

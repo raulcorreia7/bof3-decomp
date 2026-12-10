@@ -27,9 +27,9 @@ extern const char g_SceneCounterFormat[];
 void Menu_DrawHeaderBar(s32 x, s32 y, s32 width, s32 height, u8 window_style);
 
 /* D_801FD228 */
-extern u8 g_SceneTriggerCells[];
+extern u8                g_SceneTriggerCells[];
 /* D_801FD23C */
-extern s8 (*g_SceneTriggerHandlers[])(void);
+extern SceneTriggerCell  g_SceneTriggerHandlers[];
 /* D_801FD288 */
 extern SceneBoostCounter g_SceneBoostCounter;
 

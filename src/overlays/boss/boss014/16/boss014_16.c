@@ -15,7 +15,8 @@ static void Boss_EndSample8Battle(void);
 
 /* func_800C1848 */
 MATCH static void Boss_InitRockyScript(void) {
-    Boss_StartEnemyScript(g_BossEnemyScripts, Boss_EnemyScriptMode, g_BossEnemyActions);
+    Boss_StartEnemyScript(g_BossEnemyScripts, GUEST_CELL_AS(EnemyScriptCallback, Boss_EnemyScriptMode),
+                          g_BossEnemyActions);
 }
 
 /* func_800C18A0 */
@@ -41,7 +42,8 @@ MATCH void Boss_RunSample8Mode(void) {
 
 /* func_800C1934 */
 MATCH static void Boss_InitSample8Script(void) {
-    Boss_StartEnemyScriptAction(g_BossEnemyScripts, Boss_RunSample8Script, D_800C1B3C);
+    Boss_StartEnemyScriptAction(g_BossEnemyScripts, GUEST_CELL_AS(EnemyScriptCallback, Boss_RunSample8Script),
+                                D_800C1B3C);
 }
 
 /* func_800C1998 */
@@ -63,7 +65,8 @@ MATCH static void Boss_DoNothing_800C19E0(void) {
 
 /* func_800C19E8 */
 MATCH static void Boss_InstallRockyHooks(void) {
-    BOSS_INSTALL_HOOKS(Boss_ChooseRockyEnding, Boss_EndRockyBattle, Boss_RunRockyEvent);
+    BOSS_INSTALL_HOOKS(GUEST_CELL(Boss_ChooseRockyEnding), GUEST_CELL(Boss_EndRockyBattle),
+                       GUEST_CELL_AS(BossEventCallback, Boss_RunRockyEvent));
 }
 
 /* func_800C1A20 */
@@ -88,7 +91,8 @@ MATCH static void Boss_EndRockyBattle(void) {
 
 /* func_800C1A94 */
 MATCH static void Boss_InstallSample8Hooks(void) {
-    BOSS_INSTALL_HOOKS(Boss_ChooseSample8Ending, Boss_EndSample8Battle, Boss_RunSample8Event);
+    BOSS_INSTALL_HOOKS(GUEST_CELL(Boss_ChooseSample8Ending), GUEST_CELL(Boss_EndSample8Battle),
+                       GUEST_CELL_AS(BossEventCallback, Boss_RunSample8Event));
 }
 
 /* func_800C1ACC */

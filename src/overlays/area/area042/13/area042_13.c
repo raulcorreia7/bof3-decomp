@@ -645,7 +645,7 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSteps,
                        NULL,
                        g_AreaAreaScripts,
-                       func_801F5088};
+                       GUEST_CELL(func_801F5088)};
 
 u8 D_801F56C4[56] = {11,  0,  12, 0, 13, 0,  14,  0,  15, 0,  16, 0,  144, 0,  75, 0, 1, 21, 0,
                      25,  92, 5,  0, 0,  0,  144, 0,  75, 0,  1,  21, 0,   25, 93, 8, 0, 0,  0,

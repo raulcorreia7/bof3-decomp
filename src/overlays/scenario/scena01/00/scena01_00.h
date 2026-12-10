@@ -20,8 +20,8 @@ extern u8             g_ScenePartySeedIds[];
 extern SceneActorCell g_SceneWoodsActorHandlers[];
 
 /* D_801FE350 */
-extern u8 g_SceneWoodsCellTriggers[];
-extern s8 (*g_SceneWoodsCellHandlers[])(void);
+extern u8               g_SceneWoodsCellTriggers[];
+extern SceneTriggerCell g_SceneWoodsCellHandlers[];
 
 /* func_801F7AE4 */
 void Area_AddSpark(void);

@@ -11,25 +11,25 @@ void func_801F3C3C(s32 value);
 /* D_800E4C1E declared in area/area.h. */
 FAKE_ALIAS_DECL(s8 D_80144EC0);
 /* D_801FDD48 */
-extern GuestCallback g_SceneAreaTintSteps[];
+extern GuestCallback    g_SceneAreaTintSteps[];
 /* D_801FDD50 */
-extern GuestCallback g_SceneDropTrailSteps[];
+extern GuestCallback    g_SceneDropTrailSteps[];
 /* D_801FDD70 */
-extern GuestCallback g_SceneStreakSteps[];
+extern GuestCallback    g_SceneStreakSteps[];
 /* D_801FDD8C */
-extern GuestCallback g_SceneColumnSteps[];
+extern GuestCallback    g_SceneColumnSteps[];
 /* D_801FDDAC */
-extern GuestCallback g_SceneRightRingSteps[];
+extern GuestCallback    g_SceneRightRingSteps[];
 /* D_801FDDB4 */
-extern GuestCallback g_SceneRingSparkSteps[];
+extern GuestCallback    g_SceneRingSparkSteps[];
 /* D_801FDDC0 */
-extern GuestCallback g_SceneLeftRingSteps[];
+extern GuestCallback    g_SceneLeftRingSteps[];
 /* D_801FDDC8 */
-extern GuestCallback g_SceneSphereSteps[];
+extern GuestCallback    g_SceneSphereSteps[];
 /* D_801FDDD0 */
-extern GuestCallback g_SceneGlideTrailSteps[];
+extern GuestCallback    g_SceneGlideTrailSteps[];
 /* D_801FDDF0 */
-extern void (*g_SceneSparkCallbacks[])(FallingSpark* spark);
+extern FallingSparkCell g_SceneSparkCallbacks[];
 
 /* One 32-byte row of SceneSphereWork.effects; a row is free while active is 0. */
 typedef struct SceneEffectRow {

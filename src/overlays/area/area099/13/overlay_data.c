@@ -367,5 +367,5 @@ AreaLoad      g_AreaLoad                = {
     NULL,
     NULL,
     D_801F492C,
-    Area_SetCellCodeFromFlags,
+    GUEST_CELL(Area_SetCellCodeFromFlags),
 };

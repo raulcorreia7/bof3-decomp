@@ -202,7 +202,7 @@ AreaLoad g_AreaLoad = {
     &D_801F48F8[7],
     NULL,
     D_801F48F8,
-    NULL,
+    0,
 };
 
 u8 D_801F4960 = 0x00;

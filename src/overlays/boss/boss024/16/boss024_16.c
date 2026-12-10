@@ -16,7 +16,8 @@ static void Boss_EndSample10Battle(void);
 
 /* func_800C1848 */
 MATCH static void Boss_InitStallionScript(void) {
-    Boss_StartEnemyScript(g_BossEnemyScripts, Boss_EnemyScriptMode, g_BossEnemySoundIds);
+    Boss_StartEnemyScript(g_BossEnemyScripts, GUEST_CELL_AS(EnemyScriptCallback, Boss_EnemyScriptMode),
+                          g_BossEnemySoundIds);
 }
 
 /* func_800C18A0 */
@@ -42,7 +43,8 @@ MATCH void Boss_RunSample10Mode(void) {
 
 /* func_800C1934 */
 MATCH static void Boss_InitSample10Script(void) {
-    Boss_StartEnemyScriptAction(g_BossEnemyScripts, Boss_RunSample10Script, g_BossEnemySoundIds);
+    Boss_StartEnemyScriptAction(g_BossEnemyScripts, GUEST_CELL_AS(EnemyScriptCallback, Boss_RunSample10Script),
+                                g_BossEnemySoundIds);
 }
 
 /* func_800C1998 */
@@ -64,7 +66,8 @@ MATCH void Boss_DoNothing_800C19E0(void) {
 
 /* func_800C19E8 */
 MATCH static void Boss_InstallStallionHooks(void) {
-    BOSS_INSTALL_HOOKS(Boss_ChooseStallionEnding, Boss_EndStallionBattle, Boss_RunStallionEvent);
+    BOSS_INSTALL_HOOKS(GUEST_CELL(Boss_ChooseStallionEnding), GUEST_CELL(Boss_EndStallionBattle),
+                       GUEST_CELL_AS(BossEventCallback, Boss_RunStallionEvent));
 }
 
 /* func_800C1A20 */
@@ -96,7 +99,8 @@ MATCH static void Boss_EndStallionBattle(void) {
 
 /* func_800C1AB0 */
 MATCH static void Boss_InstallSample10Hooks(void) {
-    BOSS_INSTALL_HOOKS(Boss_ChooseSample10Ending, Boss_EndSample10Battle, Boss_RunSample10Event);
+    BOSS_INSTALL_HOOKS(GUEST_CELL(Boss_ChooseSample10Ending), GUEST_CELL(Boss_EndSample10Battle),
+                       GUEST_CELL_AS(BossEventCallback, Boss_RunSample10Event));
 }
 
 /* func_800C1AE8 */

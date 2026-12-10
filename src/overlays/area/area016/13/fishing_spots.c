@@ -82,7 +82,7 @@ AreaLoad g_AreaLoad = {
     g_AreaSteps,
     NULL,
     NULL,
-    NULL,
+    0,
 };
 
 /* Key rows: column 0 is matched against g_GameEntryAreaId, columns 1-15 are the

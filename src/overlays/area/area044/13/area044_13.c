@@ -420,7 +420,7 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,
                        NULL,
                        NULL,
-                       func_801F2CB0};
+                       GUEST_CELL(func_801F2CB0)};
 
 u8 D_801F3FB4[36] = {60, 10, 64, 10, 60, 14, 0,  0, 62, 12, 62, 8,  58, 12, 0,  0, 54, 8,
                      7,  22, 8,  68, 15, 3,  22, 8, 54, 10, 7,  23, 9,  68, 17, 3, 23, 9};

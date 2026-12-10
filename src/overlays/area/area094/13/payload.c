@@ -604,7 +604,7 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSteps,
                        NULL,
                        g_AreaAreaScripts,
-                       Area_InitFromLastArea};
+                       GUEST_CELL(Area_InitFromLastArea)};
 
 u8 D_801F533C[12] = {35, 0, 36, 0, 37, 0, 38, 0, 39, 0, 40, 0};
 

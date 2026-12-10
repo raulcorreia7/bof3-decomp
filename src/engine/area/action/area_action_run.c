@@ -10,7 +10,7 @@ MATCH void AreaAction_Run(s32 step_index) {
     work  = GAME_WORK_AREA_PTR;
     index = work->action_index & 0x7F;
     if (index != 127) {
-        handler = ((AreaActionCallback*)((AreaLoad*)g_AreaLoads[g_GameArea.area_id])->area_scripts)[index];
+        handler = (AreaActionCallback)CALL_GUEST(((AreaLoad*)g_AreaLoads[g_GameArea.area_id])->area_scripts[index]);
     } else {
         handler = CALL_GUEST_AS(AreaActionCallback, g_AreaActions[(s16)step_index]);
     }

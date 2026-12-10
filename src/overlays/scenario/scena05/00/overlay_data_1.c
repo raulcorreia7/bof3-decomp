@@ -10,5 +10,9 @@ GuestCallback g_SceneActorModeHandlers[3] ALIGNED(4) = {
 u8 g_SceneContestSeedIds[8] ALIGNED(4)           = {0x1C, 0x1C, 0x30, 0x1C, 0x30, 0x28, 0x14, 0x00};
 /* D_801FD5C8 */
 ScenarioHandlers g_Scenario05Handlers ALIGNED(4) = {
-    Scene_RunFrame, Scene_DispatchActor, Scene_CheckContestStep, Scene_CheckNever, Scene_CheckContestCell,
+    GUEST_CELL(Scene_RunFrame),
+    GUEST_CELL_AS(ScenarioRecordCallback, Scene_DispatchActor),
+    GUEST_CELL_AS(ScenarioTestCallback, Scene_CheckContestStep),
+    GUEST_CELL_AS(ScenarioTestCallback, Scene_CheckNever),
+    GUEST_CELL_AS(ScenarioTestCallback, Scene_CheckContestCell),
 };

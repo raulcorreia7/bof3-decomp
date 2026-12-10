@@ -36,5 +36,9 @@ GuestCallback g_SceneDiscHandlers[5] ALIGNED(4)    = {GUEST_CELL(Actor_TrackFocu
                                                       GUEST_CELL(Scene_ClearActor_801F88DC)};
 /* D_801FCFC0 */
 ScenarioHandlers g_Scenario03Handlers ALIGNED(4)   = {
-    Scene_RunFrame, Scene_DispatchActor, Scene_CheckWyndiaStep, Scene_CheckWyndiaArrive, Scene_CheckWyndiaCell,
+    GUEST_CELL(Scene_RunFrame),
+    GUEST_CELL_AS(ScenarioRecordCallback, Scene_DispatchActor),
+    GUEST_CELL_AS(ScenarioTestCallback, Scene_CheckWyndiaStep),
+    GUEST_CELL_AS(ScenarioTestCallback, Scene_CheckWyndiaArrive),
+    GUEST_CELL_AS(ScenarioTestCallback, Scene_CheckWyndiaCell),
 };

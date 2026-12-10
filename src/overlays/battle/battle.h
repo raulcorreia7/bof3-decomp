@@ -21,14 +21,14 @@ ASSERT_SIZE(PanelOwner, 0x04);
 /* One entry of the selection table g_BattleSelections: the id battle/battle/03 tests
  * against 0xFFFF and battle/battle/15 reads, and the handler. 8 bytes. */
 typedef struct BattleSelection {
-    u16      id;
-    u16      unk_02;
-    Callback callback;
+    u16           id;
+    u16           unk_02;
+    GuestCallback callback;
 } BattleSelection;
 
 ASSERT_OFFSET(BattleSelection, id, 0x00);
-ASSERT_PSX_OFFSET(BattleSelection, callback, 0x04);
-ASSERT_PSX_SIZE(BattleSelection, 0x08);
+ASSERT_OFFSET(BattleSelection, callback, 0x04);
+ASSERT_SIZE(BattleSelection, 0x08);
 
 /* The byte view of a battle panel task's +0x12 and +0x14 cells. battle/battle/15
  * reads those cells as bytes (Battle_DrawCommandList, Battle_DrawGeneList) and as

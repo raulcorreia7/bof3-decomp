@@ -264,7 +264,7 @@ AreaLoad             g_AreaLoad           = {
     NULL,
     NULL,
     g_AreaAreaScripts,
-    NULL,
+    0,
 };
 
 /* Current work slot; the payload starts null. */

@@ -206,6 +206,6 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSteps,
                        NULL,
                        NULL,
-                       Area_DoNothing};
+                       GUEST_CELL(Area_DoNothing)};
 
 u8 D_801F3BF8[12] = {8, 0, 1, 0, 4, 0, 5, 0, 7, 0, 9, 0};

@@ -24,7 +24,7 @@ MATCH void Battle_UpdateEnemies(void) {
             g_BattleCurrentEnemy = (EnemyBattler*)enemy;
             if (BATTLE_IS_SCRIPTED()) {
                 if (enemy->header.mode != BATTLE_ENEMY_MODE_INIT) {
-                    enemy->script_handler(BOSS_SCRIPT_TICK);
+                    CALL_GUEST_AS(EnemyScriptCallback, enemy->script_handler)(BOSS_SCRIPT_TICK);
                 }
                 CALL_GUEST(D_801EB298[g_BattleCurrentEnemy->voice_bank_offset])();
             } else {
@@ -179,7 +179,7 @@ MATCH void Battle_ChooseEnemyAction(u8 battler) {
         enemy                = &g_BattleEnemyBattlers[battler];
         g_BattleCurrentEnemy = enemy;
         SELF_SET(enemy);
-        enemy->script_handler(BOSS_SCRIPT_CHOOSE);
+        CALL_GUEST_AS(EnemyScriptCallback, enemy->script_handler)(BOSS_SCRIPT_CHOOSE);
     }
     if (g_Battle.target_selector == GAME_NONE) {
         g_Battle.action_type                             = BATTLE_ACTION_NONE;
@@ -434,8 +434,8 @@ MATCH void Battle_DispatchEnemyMode(void) {
 /* func_801E320C */
 MATCH void Battle_EnemyModeInit(void) {
     g_BattleCurrentEnemy->script = g_BattleDesertScript;
-    g_Battle.choose_ending_hook  = Battle_RunDesertDefeat;
-    g_Battle.end_hook            = Battle_EndDesertDefeat;
+    g_Battle.choose_ending_hook  = GUEST_CELL(Battle_RunDesertDefeat);
+    g_Battle.end_hook            = GUEST_CELL(Battle_EndDesertDefeat);
     Battle_RequestEnemyScript(0);
     SELF(PartyMember)->header.flags |= ACTOR_FLAG_HIDDEN;
     Battle_StartStatusFade(g_BattleCurrentEnemy->status);
@@ -747,7 +747,7 @@ MATCH void Battle_EnemyDamageStart(void) {
             break;
     }
     if (BATTLE_IS_SCRIPTED()) {
-        g_BattleCurrentEnemy->script_handler(BOSS_SCRIPT_HIT);
+        CALL_GUEST_AS(EnemyScriptCallback, g_BattleCurrentEnemy->script_handler)(BOSS_SCRIPT_HIT);
     }
     lock_work = g_BattleCurrentEnemy;
     if ((lock_work->turn.target_flags & BATTLE_HIT_HP) && lock_work->turn.hp_change == 0) {

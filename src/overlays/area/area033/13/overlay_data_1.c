@@ -48,7 +48,7 @@ AreaLoad g_AreaLoad = {
     &g_AreaAreaScripts[2],
     NULL,
     g_AreaAreaScripts,
-    NULL,
+    0,
 };
 
 WorldMapMessageRow D_801F4EA4[WORLD_MAP_MESSAGE_ROWS] = {

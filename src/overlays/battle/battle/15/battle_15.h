@@ -111,11 +111,11 @@ typedef enum BattleSelectionFlags {
 
 /* Record behind the g_Battle.action cell; +0x02 is the action id. */
 typedef struct BattleSelectionAction {
-    Callback handler;
-    u32      unk_04;
+    GuestCallback handler;
+    u32           unk_04;
 } BattleSelectionAction;
 
-ASSERT_PSX_SIZE(BattleSelectionAction, 0x8);
+ASSERT_SIZE(BattleSelectionAction, 0x8);
 
 /* Player flag record of the selection table: stride 0x140, flag word at the
  * record's +0x128 (the table's base symbol D_80145FB8). */

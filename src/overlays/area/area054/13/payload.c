@@ -278,4 +278,4 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,
                        NULL,
                        NULL,
-                       NULL};
+                       0};

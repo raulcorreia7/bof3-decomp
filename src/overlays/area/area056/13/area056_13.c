@@ -307,7 +307,7 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSteps,
                        NULL,
                        &g_AreaSteps[15],
-                       Area_DoNothing};
+                       GUEST_CELL(Area_DoNothing)};
 
 /* D_801F3898 */
 GuestCallback g_AreaSubStepHandlers[3] = {GUEST_CELL(func_801F32C8), GUEST_CELL(func_801F3354),

@@ -748,7 +748,11 @@ MATCH static void Scene_ModeIdle_801F8530(void) {
 /* Handler tables for scenario 16: frame, state, actor event, run, and dispatch callbacks. */
 /* D_801F8538 */
 ScenarioHandlers g_Scenario16Handlers = {
-    Scene_RunFrame, Scene_DispatchIntroActor, Scene_TestStepNone, Scene_TestArriveNone, NULL,
+    GUEST_CELL(Scene_RunFrame),
+    GUEST_CELL_AS(ScenarioRecordCallback, Scene_DispatchIntroActor),
+    GUEST_CELL_AS(ScenarioTestCallback, Scene_TestStepNone),
+    GUEST_CELL_AS(ScenarioTestCallback, Scene_TestArriveNone),
+    0,
 };
 
 /* D_801F854C */

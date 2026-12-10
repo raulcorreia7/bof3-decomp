@@ -13,7 +13,8 @@ static void Boss_EndBattle(void);
 
 /* func_800C1848 */
 MATCH static void Boss_InitEnemyScript(void) {
-    Boss_StartEnemyScript(g_BossEnemyScript, Boss_EnemyScriptMode, g_BossEnemyActions);
+    Boss_StartEnemyScript(g_BossEnemyScript, GUEST_CELL_AS(EnemyScriptCallback, Boss_EnemyScriptMode),
+                          g_BossEnemyActions);
 }
 
 /* func_800C18A0 */
@@ -39,7 +40,9 @@ MATCH void Boss_RunScyllaCharybdisMode(void) {
 
 /* func_800C1934 */
 MATCH static void Boss_InitScyllaCharybdisScript(void) {
-    Boss_StartEnemyScript(g_BossScyllaCharybdisScripts, Boss_RunScyllaCharybdisScript, g_BossScyllaCharybdisSoundIds);
+    Boss_StartEnemyScript(g_BossScyllaCharybdisScripts,
+                          GUEST_CELL_AS(EnemyScriptCallback, Boss_RunScyllaCharybdisScript),
+                          g_BossScyllaCharybdisSoundIds);
 }
 
 /* func_800C198C */

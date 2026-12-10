@@ -16,7 +16,8 @@ static void Boss_EndSample9Battle(void);
 
 /* func_800C1860 */
 MATCH static void Boss_InitGaistScript(void) {
-    Boss_StartEnemyScriptAction(g_BossGaistScripts, Boss_EnemyScriptMode, g_BossGaistSoundIds);
+    Boss_StartEnemyScriptAction(g_BossGaistScripts, GUEST_CELL_AS(EnemyScriptCallback, Boss_EnemyScriptMode),
+                                g_BossGaistSoundIds);
 }
 
 /* func_800C18C4 */
@@ -49,7 +50,8 @@ MATCH static void Boss_RunTorchMode(void) {
 
 /* func_800C1994 */
 MATCH static void Boss_InitTorchScript(void) {
-    Boss_StartEnemyScriptAction(g_BossTorchScripts, Boss_RunTorchScript, g_BossTorchSoundIds);
+    Boss_StartEnemyScriptAction(g_BossTorchScripts, GUEST_CELL_AS(EnemyScriptCallback, Boss_RunTorchScript),
+                                g_BossTorchSoundIds);
 }
 
 /* func_800C19F8 */
@@ -77,7 +79,8 @@ MATCH static void Boss_RunSample9Mode(void) {
 
 /* func_800C1A98 */
 MATCH static void Boss_InitSample9Script(void) {
-    Boss_StartEnemyScriptAction(g_BossGaistScripts, Boss_RunSample9Script, g_BossGaistSoundIds);
+    Boss_StartEnemyScriptAction(g_BossGaistScripts, GUEST_CELL_AS(EnemyScriptCallback, Boss_RunSample9Script),
+                                g_BossGaistSoundIds);
 }
 
 /* func_800C1AFC */
@@ -99,7 +102,8 @@ MATCH static void Boss_DoNothing_800C1B44(void) {
 
 /* func_800C1B4C */
 MATCH static void Boss_InstallGaistHooks(void) {
-    BOSS_INSTALL_HOOKS(Boss_ChooseGaistEnding, Boss_EndGaistBattle, Boss_RunGaistEvent);
+    BOSS_INSTALL_HOOKS(GUEST_CELL(Boss_ChooseGaistEnding), GUEST_CELL(Boss_EndGaistBattle),
+                       GUEST_CELL_AS(BossEventCallback, Boss_RunGaistEvent));
 }
 
 /* func_800C1B84 */
@@ -144,7 +148,8 @@ MATCH static void Boss_EndGaistBattle(void) {
 
 /* func_800C1C70 */
 MATCH static void Boss_InstallSample9Hooks(void) {
-    BOSS_INSTALL_HOOKS(Boss_ChooseSample9Ending, Boss_EndSample9Battle, Boss_RunSample9Event);
+    BOSS_INSTALL_HOOKS(GUEST_CELL(Boss_ChooseSample9Ending), GUEST_CELL(Boss_EndSample9Battle),
+                       GUEST_CELL_AS(BossEventCallback, Boss_RunSample9Event));
 }
 
 /* func_800C1CA8 */

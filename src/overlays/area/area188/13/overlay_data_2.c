@@ -420,7 +420,7 @@ AreaLoad g_AreaLoad = {
     D_801F67A4,
     NULL,
     &D_801F67A4[4],
-    func_801F4D88,
+    GUEST_CELL(func_801F4D88),
 };
 u8            D_801F688C[16] ALIGNED(4) = {0x01, 0x00, 0x04, 0x00, 0x05, 0x00, 0x07, 0x00,
                                            0x09, 0x00, 0x00, 0x00, 0x22, 0x47, 0x0B, 0x00};

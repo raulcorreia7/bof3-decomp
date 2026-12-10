@@ -24,11 +24,11 @@ ActorMovementCell g_SceneJumpCallbacks[3] ALIGNED(4)  = {GUEST_CELL_AS(ActorMove
 /* D_801FE478 */
 u8                g_SceneRhapalaCells[20] ALIGNED(4)  = {0x4D, 0x5D, 0x34, 0x01, 0x02, 0x4D, 0x5E, 0x34, 0x01, 0x02,
                                                          0x4D, 0x5D, 0x2E, 0x01, 0x02, 0x4D, 0x74, 0x06, 0x01, 0x02};
-s8 (*g_SceneRhapalaHooks[4])(void) ALIGNED(4)         = {
-    (s8 (*)(void))(void (*)(void))Scene_CheckFlameChrysm,
-    (s8 (*)(void))(void (*)(void))Scene_ModeIdle_801FDE2C,
-    (s8 (*)(void))(void (*)(void))Scene_TriggerGenerator,
-    (s8 (*)(void))(void (*)(void))Scene_TriggerBeacon,
+SceneTriggerCell  g_SceneRhapalaHooks[4] ALIGNED(4)   = {
+    GUEST_CELL_AS(SceneTriggerCallback, Scene_CheckFlameChrysm),
+    GUEST_CELL_AS(SceneTriggerCallback, Scene_ModeIdle_801FDE2C),
+    GUEST_CELL_AS(SceneTriggerCallback, Scene_TriggerGenerator),
+    GUEST_CELL_AS(SceneTriggerCallback, Scene_TriggerBeacon),
 };
 
 /* D_801FE49C */

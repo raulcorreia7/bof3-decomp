@@ -785,6 +785,6 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,
                        NULL,
                        g_AreaAreaScripts,
-                       NULL};
+                       0};
 
 u8 D_801F59E0[16] = {11, 70, 1, 133, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};

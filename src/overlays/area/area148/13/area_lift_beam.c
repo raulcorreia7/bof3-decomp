@@ -774,7 +774,7 @@ AreaLoad g_AreaLoad = {
     D_801F60D4,
     NULL,
     &D_801F60D4[2],
-    Area_DoNothing,
+    GUEST_CELL(Area_DoNothing),
 };
 
 u8 D_801F6138[4][3] = {

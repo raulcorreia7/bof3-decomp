@@ -17,7 +17,7 @@ static u8   Boss_RunRescueEvent(u32 mode);
 /* func_800C1860 */
 MATCH void Boss_InitBalioScript(void) {
     g_BattleCurrentEnemy->script         = g_BossBalioScripts;
-    g_BattleCurrentEnemy->script_handler = Boss_RunBalioScript;
+    g_BattleCurrentEnemy->script_handler = GUEST_CELL_AS(EnemyScriptCallback, Boss_RunBalioScript);
     g_BattleCurrentEnemy->sound_ids      = g_BossBalioSoundIds;
     SELF(PartyMember)->header.mode       = BATTLE_ENEMY_MODE_STANCE;
     if (g_Battle.encounter == BATTLE_ENC_BALIO_SUNDER_CAPTURE) {
@@ -83,7 +83,7 @@ MATCH static void Boss_RunSunderMode(void) {
 /* func_800C1A78 */
 MATCH static void Boss_InitSunderScript(void) {
     g_BattleCurrentEnemy->script         = g_BossSunderScripts;
-    g_BattleCurrentEnemy->script_handler = Boss_RunSunderScript;
+    g_BattleCurrentEnemy->script_handler = GUEST_CELL_AS(EnemyScriptCallback, Boss_RunSunderScript);
     g_BattleCurrentEnemy->sound_ids      = g_BossSunderSoundIds;
     SELF(PartyMember)->header.mode       = BATTLE_ENEMY_MODE_STANCE;
     if (g_Battle.encounter == BATTLE_ENC_BALIO_SUNDER_CAPTURE) {
@@ -165,7 +165,7 @@ MATCH static void Boss_InitNinaScript(void) {
 
     work                           = g_BattleCurrentEnemy;
     work->script                   = g_BossNinaCaptiveScripts;
-    work->script_handler           = Boss_RunNinaScript;
+    work->script_handler           = GUEST_CELL_AS(EnemyScriptCallback, Boss_RunNinaScript);
     work->sound_ids                = g_BossNinaSoundIds;
     SELF(PartyMember)->facing      = FACING_UP;
     SELF(PartyMember)->header.mode = BATTLE_ENEMY_MODE_STANCE;
@@ -243,7 +243,8 @@ MATCH static void Boss_DoNothing_800C2004(void) {
 
 /* func_800C200C */
 MATCH static void Boss_InstallCaptureHooks(void) {
-    BOSS_INSTALL_HOOKS(Boss_ChooseCaptureEnding, Boss_EndCaptureBattle, Boss_RunCaptureEvent);
+    BOSS_INSTALL_HOOKS(GUEST_CELL(Boss_ChooseCaptureEnding), GUEST_CELL(Boss_EndCaptureBattle),
+                       GUEST_CELL_AS(BossEventCallback, Boss_RunCaptureEvent));
 }
 
 /* func_800C2044 */
@@ -271,9 +272,9 @@ MATCH static void Boss_EndCaptureBattle(void) {
 
 /* func_800C20D8 */
 MATCH static void Boss_InstallRescueHooks(void) {
-    g_Battle.choose_ending_hook = Boss_ChooseRescueEnding;
-    g_Battle.end_hook           = Boss_EndRescueBattle;
-    g_Battle.boss_event_hook    = Boss_RunRescueEvent;
+    g_Battle.choose_ending_hook = GUEST_CELL(Boss_ChooseRescueEnding);
+    g_Battle.end_hook           = GUEST_CELL(Boss_EndRescueBattle);
+    g_Battle.boss_event_hook    = GUEST_CELL_AS(BossEventCallback, Boss_RunRescueEvent);
     g_BossNinaEscapeTurns       = RANDOM_MASK(2) + 8;
 }
 

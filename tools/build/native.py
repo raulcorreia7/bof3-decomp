@@ -552,6 +552,7 @@ def _load_type_info(root: Path) -> TypeInfo:
                 array_typedefs,
                 aliases,
             )
+    ptr_typedefs.discard("GuestCallback")
     _resolve_aliases(structs, ptr_typedefs, array_typedefs, aliases)
     return TypeInfo(structs, frozenset(ptr_typedefs), array_typedefs)
 

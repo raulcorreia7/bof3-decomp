@@ -495,6 +495,6 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSteps,
                        NULL,
                        &g_AreaSteps[8],
-                       NULL};
+                       0};
 
 u16 D_801F4184[2] = {65535, 34};

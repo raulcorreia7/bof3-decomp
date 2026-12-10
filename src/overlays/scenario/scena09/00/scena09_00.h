@@ -23,11 +23,11 @@ typedef SparkParticle SceneSparkPool[SCENE_SPARK_COUNT];
 /* D_801FE434 */
 
 /* D_801FE474 */
-extern u8 g_SceneTriggerCells[];
+extern u8               g_SceneTriggerCells[];
 /* D_801FE4BC */
-extern s8 (*g_SceneTriggerHandlers[])(void);
+extern SceneTriggerCell g_SceneTriggerHandlers[];
 /* D_801FE554 */
-extern u8 g_SceneCameraActorSlot;
+extern u8               g_SceneCameraActorSlot;
 
 void Scene_ModeEnterArea(void);
 void Scene_ModeRun(void);

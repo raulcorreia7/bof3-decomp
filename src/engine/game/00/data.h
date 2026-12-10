@@ -37,12 +37,12 @@ ASSERT_SIZE(SlotSource, 0x4);
 
 /* Eight-byte map hook: the map id byte and the handler at +4. */
 typedef struct AreaHook {
-    u8       map;
-    u8       pad_01[3];
-    Callback handler;
+    u8            map;
+    u8            pad_01[3];
+    GuestCallback handler;
 } AreaHook;
 
-ASSERT_PSX_SIZE(AreaHook, 0x8);
+ASSERT_SIZE(AreaHook, 0x8);
 
 /* Four-byte world routing row: a world id and the context seed it selects. */
 typedef struct WorldMapBattlefield {
@@ -59,7 +59,7 @@ typedef union AreaHooks {
     u8       bytes[224];
 } AreaHooks;
 
-ASSERT_PSX_SIZE(AreaHooks, 0xe0);
+ASSERT_SIZE(AreaHooks, 0xe0);
 
 typedef union WorldMapBattlefields {
     WorldMapBattlefield rows[10];
@@ -82,11 +82,11 @@ ASSERT_SIZE(PartySlot, 0x4);
 
 /* One 0x1C-byte world map region row. */
 typedef struct WorldMapRegion {
-    Callback       walk;
-    Callback       entry;
-    Callback       flock;
-    Callback       script;
-    Callback       clouds;
+    GuestCallback  walk;
+    GuestCallback  entry;
+    GuestCallback  flock;
+    GuestCallback  script;
+    GuestCallback  clouds;
     WorldMapPoint* map_points;
     u8             area_id;
     u8             pad_19[3];

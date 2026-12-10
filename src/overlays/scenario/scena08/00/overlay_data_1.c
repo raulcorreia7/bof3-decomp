@@ -21,9 +21,11 @@ GuestCallback g_SceneActorStepHandlers[3] ALIGNED(4) = {
 GuestCallback g_SceneSweepTrailSteps[6] ALIGNED(4) = {
     GUEST_CELL(Scene_StartTrailSweep),   GUEST_CELL(Scene_AdvanceTrailSweep), GUEST_CELL(Scene_ResetTrailSweep),
     GUEST_CELL(Scene_RetractTrailSweep), GUEST_CELL(Scene_HoldTrailSweep),    GUEST_CELL(Scene_FadeTrailSweep)};
-void (*g_SceneAdultSparkSteps[3])(FallingSpark* spark)
-    ALIGNED(4) = {(void (*)(FallingSpark* spark))Scene_SparkStepGlow, (void (*)(FallingSpark* spark))Actor_Wait,
-                  (void (*)(FallingSpark* spark))Scene_SparkStepFly};
+FallingSparkCell g_SceneAdultSparkSteps[3] ALIGNED(4) = {
+    GUEST_CELL_AS(FallingSparkCallback, Scene_SparkStepGlow),
+    GUEST_CELL_AS(FallingSparkCallback, Actor_Wait),
+    GUEST_CELL_AS(FallingSparkCallback, Scene_SparkStepFly),
+};
 /* D_801FE908 */
 GuestCallback g_SceneVignetteModes[2] ALIGNED(4) = {GUEST_CELL(Scene_HoldMineVignette), GUEST_CELL(Scene_ClearActor)};
 /* D_801FE910 */
@@ -38,5 +40,9 @@ GuestCallback g_SceneSlashLineModes[6] ALIGNED(4) = {
     GUEST_CELL(Scene_StepAdvanceActorMode), GUEST_CELL(Scene_EndSlashLine),   GUEST_CELL(Scene_ClearActor_801F9F6C)};
 /* D_801FE950 */
 ScenarioHandlers g_Scenario08Handlers ALIGNED(4) = {
-    Scene_RunFrame, Scene_DispatchActor, Scene_CheckAdultStep, Scene_CheckAdultArrive, NULL,
+    GUEST_CELL(Scene_RunFrame),
+    GUEST_CELL_AS(ScenarioRecordCallback, Scene_DispatchActor),
+    GUEST_CELL_AS(ScenarioTestCallback, Scene_CheckAdultStep),
+    GUEST_CELL_AS(ScenarioTestCallback, Scene_CheckAdultArrive),
+    0,
 };

@@ -15,7 +15,8 @@ static void Boss_EndHugeSlugBattle(void);
 
 /* func_800C1848 */
 MATCH static void Boss_InitSample2Script(void) {
-    Boss_StartEnemyScriptAction(g_BossEnemyScripts, Boss_EnemyScriptMode, g_BossEnemySoundIds);
+    Boss_StartEnemyScriptAction(g_BossEnemyScripts, GUEST_CELL_AS(EnemyScriptCallback, Boss_EnemyScriptMode),
+                                g_BossEnemySoundIds);
 }
 
 /* func_800C18AC */
@@ -42,7 +43,8 @@ MATCH void Boss_RunHugeSlugMode(void) {
 
 /* func_800C1940 */
 MATCH static void Boss_InitHugeSlugScript(void) {
-    Boss_StartEnemyScriptAction(g_BossEnemyScripts, Boss_RunHugeSlugScript, g_BossEnemySoundIds);
+    Boss_StartEnemyScriptAction(g_BossEnemyScripts, GUEST_CELL_AS(EnemyScriptCallback, Boss_RunHugeSlugScript),
+                                g_BossEnemySoundIds);
 }
 
 /* func_800C19A4 */
@@ -65,7 +67,8 @@ MATCH void Boss_DoNothing_800C19EC(void) {
 
 /* func_800C19F4 */
 MATCH static void Boss_InstallSample2Hooks(void) {
-    BOSS_INSTALL_HOOKS(Boss_ChooseSample2Ending, Boss_EndSample2Battle, Boss_RunSample2Event);
+    BOSS_INSTALL_HOOKS(GUEST_CELL(Boss_ChooseSample2Ending), GUEST_CELL(Boss_EndSample2Battle),
+                       GUEST_CELL_AS(BossEventCallback, Boss_RunSample2Event));
 }
 
 /* func_800C1A2C */
@@ -84,7 +87,8 @@ MATCH static void Boss_EndSample2Battle(void) {
 
 /* func_800C1A88 */
 MATCH static void Boss_InstallHugeSlugHooks(void) {
-    BOSS_INSTALL_HOOKS(Boss_ChooseHugeSlugEnding, Boss_EndHugeSlugBattle, Boss_RunHugeSlugEvent);
+    BOSS_INSTALL_HOOKS(GUEST_CELL(Boss_ChooseHugeSlugEnding), GUEST_CELL(Boss_EndHugeSlugBattle),
+                       GUEST_CELL_AS(BossEventCallback, Boss_RunHugeSlugEvent));
 }
 
 /* func_800C1AC0 */

@@ -358,5 +358,5 @@ AreaLoad      g_AreaLoad                = {
     D_801F6398,
     NULL,
     &D_801F6398[1],
-    Area_PlayCellTypeSound,
+    GUEST_CELL(Area_PlayCellTypeSound),
 };

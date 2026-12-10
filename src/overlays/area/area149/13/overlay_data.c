@@ -220,5 +220,5 @@ AreaLoad      g_AreaLoad               = {
     NULL,
     NULL,
     D_801F4534,
-    Area_LiftRideInit,
+    GUEST_CELL(Area_LiftRideInit),
 };

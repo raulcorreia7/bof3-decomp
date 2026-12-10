@@ -106,7 +106,7 @@ AreaLoad      g_AreaLoad               = {
     &D_801F64B0[1],
     NULL,
     D_801F64B0,
-    Area_DeisInitCells,
+    GUEST_CELL(Area_DeisInitCells),
 };
 u8        D_801F6510         = 0x00;
 static u8 s_gap_801F6511     = 0x00;

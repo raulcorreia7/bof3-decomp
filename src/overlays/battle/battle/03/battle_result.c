@@ -111,7 +111,7 @@ MATCH void Battle_LoadEndOverlay(void) {
             g_Battle.phase.step = 1u;
         }
     }
-    g_BattleChooseEndingHook();
+    CALL_GUEST(g_BattleChooseEndingHook)();
     SND_SetBankLayout(0u);
     step = &g_Battle.phase.step;
     if (*step == 1u) {
@@ -279,7 +279,7 @@ MATCH void Battle_ReloadMusicBank(void) {
     volatile u8* counter;
 
     if (EMI_IsReady() != 0) {
-        g_Battle.end_hook();
+        CALL_GUEST(g_Battle.end_hook)();
         if ((g_Battle.outcome.options & BATTLE_OPT_KEEP_BGM) == 0u) {
             SND_SeqStopAll();
             action = g_SaveData.snd_bgm_id;

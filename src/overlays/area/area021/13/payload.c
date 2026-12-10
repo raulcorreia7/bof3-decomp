@@ -142,7 +142,7 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSteps,
                        NULL,
                        NULL,
-                       NULL};
+                       0};
 
 /* D_801F33B4 */
 u16 g_AreaAnswerMessages[5] = {18, 19, 20, 21, 22};

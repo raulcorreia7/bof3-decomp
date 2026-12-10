@@ -12,7 +12,8 @@ static void Boss_EndBattle(void);
 
 /* func_800C1864 */
 MATCH static void Boss_InitGaryScript(void) {
-    Boss_StartEnemyScript(g_BossGaryScripts, Boss_RunGaryScript, g_BossGarySoundIds);
+    Boss_StartEnemyScript(g_BossGaryScripts, GUEST_CELL_AS(EnemyScriptCallback, Boss_RunGaryScript),
+                          g_BossGarySoundIds);
 }
 
 /* func_800C18BC */
@@ -85,7 +86,8 @@ MATCH void Boss_RunMoguMode(void) {
 
 /* func_800C1B84 */
 MATCH static void Boss_InitMoguScript(void) {
-    Boss_StartEnemyScript(g_BossMoguScripts, Boss_RunMoguScript, g_BossMoguSoundIds);
+    Boss_StartEnemyScript(g_BossMoguScripts, GUEST_CELL_AS(EnemyScriptCallback, Boss_RunMoguScript),
+                          g_BossMoguSoundIds);
 }
 
 /* func_800C1BDC */

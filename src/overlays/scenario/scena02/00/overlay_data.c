@@ -4,7 +4,11 @@
 u8 g_PartySlotSelection[8] ALIGNED(4)            = {0x1C, 0x00, 0x00, 0x1C, 0x30, 0x00, 0x00, 0x00};
 /* D_801FE274 */
 ScenarioHandlers g_Scenario02Handlers ALIGNED(4) = {
-    Scene_RunFrame, Scene_DispatchManorActor, Scene_CheckManorStep, Scene_CheckNever, NULL,
+    GUEST_CELL(Scene_RunFrame),
+    GUEST_CELL_AS(ScenarioRecordCallback, Scene_DispatchManorActor),
+    GUEST_CELL_AS(ScenarioTestCallback, Scene_CheckManorStep),
+    GUEST_CELL_AS(ScenarioTestCallback, Scene_CheckNever),
+    0,
 };
 /* D_801FE288 */
 GuestCallback g_SceneManorFrameHandlers[3] ALIGNED(4) = {GUEST_CELL(Scene_InitManorChapter),

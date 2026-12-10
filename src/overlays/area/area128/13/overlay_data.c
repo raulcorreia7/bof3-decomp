@@ -181,5 +181,5 @@ AreaLoad      g_AreaLoad               = {
     D_801F3D98,
     NULL,
     &D_801F3D98[2],
-    func_801F31D0,
+    GUEST_CELL(func_801F31D0),
 };

@@ -16,11 +16,11 @@ GuestCallback    g_SceneActorModeHandlers[3] = {GUEST_CELL(Scene_BeamStart), GUE
                                                 GUEST_CELL(Scene_ClearActor)};
 /* D_801FD1A4 */
 ScenarioHandlers g_Scenario12Handlers        = {
-    Scene_RunFrame,
-    Scene_DispatchActor,
-    Scene_Scenario12TestStepTrigger,
-    Scene_Scenario12TestArriveTrigger,
-    Scene_Scenario12TestCellTrigger,
+    GUEST_CELL(Scene_RunFrame),
+    GUEST_CELL_AS(ScenarioRecordCallback, Scene_DispatchActor),
+    GUEST_CELL_AS(ScenarioTestCallback, Scene_Scenario12TestStepTrigger),
+    GUEST_CELL_AS(ScenarioTestCallback, Scene_Scenario12TestArriveTrigger),
+    GUEST_CELL_AS(ScenarioTestCallback, Scene_Scenario12TestCellTrigger),
 };
 /* D_801FD1B8 */
 GuestCallback g_SceneFrameHandlers[3]  = {GUEST_CELL(Scene_ModeStart), GUEST_CELL(Scene_ModeEnterArea),

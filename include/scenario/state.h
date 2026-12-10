@@ -74,14 +74,19 @@ extern ScenarioState g_ScenarioState; /* 0x80146870 */
 struct Actor;
 
 /* The handlers of one scenario, behind g_ScenarioHandlers: update (+0x00), record, step_test, cell_test and call (+0x10). */
+typedef void (*ScenarioRecordCallback)(struct Actor*);
+typedef GUEST_CELL_OF(ScenarioRecordCallback) ScenarioRecordCell;
+typedef s8 (*ScenarioTestCallback)(s32, s32);
+typedef GUEST_CELL_OF(ScenarioTestCallback) ScenarioTestCell;
+
 typedef struct ScenarioHandlers {
-    Callback update;
-    void (*record)(struct Actor*);
-    s8 (*step_test)(s32, s32);
-    s8 (*cell_test)(s32, s32);
-    s8 (*call)(s32, s32);
+    GuestCallback      update;
+    ScenarioRecordCell record;
+    ScenarioTestCell   step_test;
+    ScenarioTestCell   cell_test;
+    ScenarioTestCell   call;
 } ScenarioHandlers;
 
-ASSERT_PSX_SIZE(ScenarioHandlers, 0x14);
+ASSERT_SIZE(ScenarioHandlers, 0x14);
 
 #endif

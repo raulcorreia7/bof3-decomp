@@ -14,7 +14,8 @@ MATCH static void Boss_InitEnemyScript(void) {
     EnemyBattler* work;
 
     work = g_BattleCurrentEnemy;
-    EnemyBattler_SetScript(work, g_BossEnemyScript, Boss_EnemyScriptMode, D_800C1A94);
+    EnemyBattler_SetScript(work, g_BossEnemyScript, GUEST_CELL_AS(EnemyScriptCallback, Boss_EnemyScriptMode),
+                           D_800C1A94);
     ACTOR_SET_MODE(BATTLE_ENEMY_MODE_STANCE);
     Script_AnimStepLoop();
 }

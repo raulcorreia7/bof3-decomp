@@ -16,7 +16,8 @@ static void Boss_EndSample3Battle(void);
 
 /* func_800C1860 */
 MATCH static void Boss_InitEnemyScript(void) {
-    Boss_StartEnemyScript(g_BossMikbaScripts, Boss_EnemyScriptMode, g_BossMikbaSoundIds);
+    Boss_StartEnemyScript(g_BossMikbaScripts, GUEST_CELL_AS(EnemyScriptCallback, Boss_EnemyScriptMode),
+                          g_BossMikbaSoundIds);
 }
 
 /* func_800C18B8 */
@@ -150,7 +151,8 @@ MATCH static void Boss_RunSample3Mode(void) {
 
 /* func_800C1DF4 */
 MATCH static void Boss_InitSample3Script(void) {
-    Boss_StartEnemyScriptAction(g_BossMikbaScripts, Boss_RunSample3Script, g_BossMikbaSoundIds);
+    Boss_StartEnemyScriptAction(g_BossMikbaScripts, GUEST_CELL_AS(EnemyScriptCallback, Boss_RunSample3Script),
+                                g_BossMikbaSoundIds);
 }
 
 /* func_800C1E58 */
@@ -179,9 +181,9 @@ MATCH static void Boss_InstallMikbaHooks(void) {
             D_800C2778 = i;
         }
     }
-    g_Battle.choose_ending_hook = Boss_ChooseMikbaEnding;
-    g_Battle.end_hook           = Boss_EndMikbaBattle;
-    g_Battle.boss_event_hook    = Boss_RunMikbaEvent;
+    g_Battle.choose_ending_hook = GUEST_CELL(Boss_ChooseMikbaEnding);
+    g_Battle.end_hook           = GUEST_CELL(Boss_EndMikbaBattle);
+    g_Battle.boss_event_hook    = GUEST_CELL_AS(BossEventCallback, Boss_RunMikbaEvent);
 }
 
 /* func_800C1F30 */
@@ -251,7 +253,8 @@ MATCH static void Boss_EndMikbaBattle(void) {
 
 /* func_800C2340 */
 MATCH static void Boss_InstallSample3Hooks(void) {
-    BOSS_INSTALL_HOOKS(Boss_ChooseSample3Ending, Boss_EndSample3Battle, Boss_RunSample3Event);
+    BOSS_INSTALL_HOOKS(GUEST_CELL(Boss_ChooseSample3Ending), GUEST_CELL(Boss_EndSample3Battle),
+                       GUEST_CELL_AS(BossEventCallback, Boss_RunSample3Event));
 }
 
 /* func_800C2378 */

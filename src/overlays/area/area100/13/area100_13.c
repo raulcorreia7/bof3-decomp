@@ -507,7 +507,7 @@ AreaLoad g_AreaLoad = {
     &D_801F4EF4[8],
     NULL,
     D_801F4EF4,
-    Area_WyndiaBasementInitCells,
+    GUEST_CELL(Area_WyndiaBasementInitCells),
 };
 
 u16           D_801F4F5C[6] = {0x0004, 0x0005, 0x0006, 0x0008, 0xFFFF, 0x0000};

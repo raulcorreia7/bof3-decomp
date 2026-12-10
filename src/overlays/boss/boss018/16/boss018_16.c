@@ -32,7 +32,8 @@ MATCH static void Boss_InitClawScript(void) {
         SYS_SetFlag(g_SceneFlags, 53);
     }
     work = g_BattleCurrentEnemy;
-    EnemyBattler_SetScript(work, g_BossClawScripts, Boss_RunClawScript, g_BossClawSoundIds);
+    EnemyBattler_SetScript(work, g_BossClawScripts, GUEST_CELL_AS(EnemyScriptCallback, Boss_RunClawScript),
+                           g_BossClawSoundIds);
     ACTOR_SET_MODE(BATTLE_ENEMY_MODE_ENTRANCE);
     Script_Request(2);
     Script_AnimStepLoop();
@@ -78,7 +79,8 @@ MATCH static void Boss_InitCawerScript(void) {
         SYS_SetFlag(g_SceneFlags, 54);
     }
     work = g_BattleCurrentEnemy;
-    EnemyBattler_SetScript(work, g_BossCawerScripts, Boss_RunCawerScript, g_BossCawerSoundIds);
+    EnemyBattler_SetScript(work, g_BossCawerScripts, GUEST_CELL_AS(EnemyScriptCallback, Boss_RunCawerScript),
+                           g_BossCawerSoundIds);
     ACTOR_SET_MODE(BATTLE_ENEMY_MODE_ENTRANCE);
     Script_Request(2);
     Script_AnimStepLoop();
@@ -126,7 +128,7 @@ MATCH static void Boss_InitPatrioScript(void) {
         SYS_SetFlag(g_SceneFlags, 55U);
     }
     g_BattleCurrentEnemy->script         = g_BossPatrioScripts;
-    g_BattleCurrentEnemy->script_handler = Boss_RunPatrioScript;
+    g_BattleCurrentEnemy->script_handler = GUEST_CELL_AS(EnemyScriptCallback, Boss_RunPatrioScript);
     g_BattleCurrentEnemy->sound_ids      = g_BossPatrioSoundIds;
     SELF(PartyMember)->header.mode       = BATTLE_ENEMY_MODE_STANCE;
     Script_AnimStepLoop();
@@ -185,7 +187,7 @@ MATCH void Boss_InitDodaiScript(void) {
     } else {
         g_BattleCurrentEnemy->script = g_BossRightDodaiScripts;
     }
-    g_BattleCurrentEnemy->script_handler = Boss_RunDodaiScript;
+    g_BattleCurrentEnemy->script_handler = GUEST_CELL_AS(EnemyScriptCallback, Boss_RunDodaiScript);
     g_BattleCurrentEnemy->sound_ids      = g_BossDodaiSoundIds;
     SELF(PartyMember)->header.mode       = BATTLE_ENEMY_MODE_STANCE;
     Script_AnimStepLoop();
@@ -261,7 +263,8 @@ MATCH static void Boss_DoNothing_800C210C(void) {
 
 /* func_800C2114 */
 MATCH static void Boss_InstallClawHooks(void) {
-    BOSS_INSTALL_HOOKS(Boss_ChooseClawEnding, Boss_EndClawBattle, Boss_RunClawEvent);
+    BOSS_INSTALL_HOOKS(GUEST_CELL(Boss_ChooseClawEnding), GUEST_CELL(Boss_EndClawBattle),
+                       GUEST_CELL_AS(BossEventCallback, Boss_RunClawEvent));
 }
 
 /* func_800C214C */
@@ -331,7 +334,8 @@ MATCH static void Boss_EndClawBattle(void) {
 
 /* func_800C23F8 */
 MATCH static void Boss_InstallCawerHooks(void) {
-    BOSS_INSTALL_HOOKS(Boss_ChooseCawerEnding, Boss_EndCawerBattle, Boss_RunCawerEvent);
+    BOSS_INSTALL_HOOKS(GUEST_CELL(Boss_ChooseCawerEnding), GUEST_CELL(Boss_EndCawerBattle),
+                       GUEST_CELL_AS(BossEventCallback, Boss_RunCawerEvent));
 }
 
 /* func_800C2430 */
@@ -401,7 +405,8 @@ MATCH static void Boss_EndCawerBattle(void) {
 
 /* func_800C26DC */
 MATCH static void Boss_InstallPatrioHooks(void) {
-    BOSS_INSTALL_HOOKS(Boss_ChoosePatrioEnding, Boss_EndPatrioBattle, Boss_RunPatrioEvent);
+    BOSS_INSTALL_HOOKS(GUEST_CELL(Boss_ChoosePatrioEnding), GUEST_CELL(Boss_EndPatrioBattle),
+                       GUEST_CELL_AS(BossEventCallback, Boss_RunPatrioEvent));
 }
 
 /* func_800C2714 */

@@ -2,5 +2,9 @@
 
 /* D_801F9728 */
 ScenarioHandlers g_Scenario17Handlers ALIGNED(4) = {
-    Scene_RunFrame, Scene_DispatchActor, Scene_Scenario17TestStepTrigger, Scene_Scenario17TestArriveTrigger, NULL,
+    GUEST_CELL(Scene_RunFrame),
+    GUEST_CELL_AS(ScenarioRecordCallback, Scene_DispatchActor),
+    GUEST_CELL_AS(ScenarioTestCallback, Scene_Scenario17TestStepTrigger),
+    GUEST_CELL_AS(ScenarioTestCallback, Scene_Scenario17TestArriveTrigger),
+    0,
 };

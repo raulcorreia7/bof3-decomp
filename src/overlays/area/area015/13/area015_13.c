@@ -448,7 +448,7 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSteps,
                        NULL,
                        g_AreaAreaScripts,
-                       Area_SetEncounterRatesByFlag};
+                       GUEST_CELL(Area_SetEncounterRatesByFlag)};
 
 /* D_801F40F0 */
 GuestCallback g_AreaSubStepHandlers[2]    = {GUEST_CELL(Area_GuardLookStart), GUEST_CELL(Area_GuardLookWait)};

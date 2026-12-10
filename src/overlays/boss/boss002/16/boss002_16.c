@@ -20,7 +20,8 @@ static void Boss_EndSample1Battle(void);
 
 /* func_800C1848 */
 MATCH static void Boss_InitEnemyScript(void) {
-    Boss_StartEnemyScript(g_BossNueScripts, Boss_EnemyScriptMode, g_BossNueSoundIds);
+    Boss_StartEnemyScript(g_BossNueScripts, GUEST_CELL_AS(EnemyScriptCallback, Boss_EnemyScriptMode),
+                          g_BossNueSoundIds);
 }
 
 /* func_800C18A0 */
@@ -94,7 +95,8 @@ MATCH static void Boss_RunNueCaveMode(void) {
 
 /* func_800C1AEC */
 MATCH static void Boss_InitNueCaveScript(void) {
-    Boss_StartEnemyScript(g_BossNueScripts, Boss_RunNueCaveScript, g_BossNueSoundIds);
+    Boss_StartEnemyScript(g_BossNueScripts, GUEST_CELL_AS(EnemyScriptCallback, Boss_RunNueCaveScript),
+                          g_BossNueSoundIds);
 }
 
 /* func_800C1B44 */
@@ -131,7 +133,8 @@ MATCH static void Boss_RunSample1Mode(void) {
 
 /* func_800C1C9C */
 MATCH static void Boss_InitSample1Script(void) {
-    Boss_StartEnemyScriptAction(g_BossNueScripts, Boss_RunSample1Script, g_BossSample1SoundIds);
+    Boss_StartEnemyScriptAction(g_BossNueScripts, GUEST_CELL_AS(EnemyScriptCallback, Boss_RunSample1Script),
+                                g_BossSample1SoundIds);
 }
 
 /* func_800C1D00 */
@@ -153,7 +156,8 @@ MATCH static void Boss_DoNothing_800C1D48(void) {
 
 /* func_800C1D50 */
 MATCH static void Boss_InstallMtGlausHooks(void) {
-    BOSS_INSTALL_HOOKS(Boss_ChooseMtGlausEnding, Boss_EndMtGlausBattle, Boss_RunMtGlausEvent);
+    BOSS_INSTALL_HOOKS(GUEST_CELL(Boss_ChooseMtGlausEnding), GUEST_CELL(Boss_EndMtGlausBattle),
+                       GUEST_CELL_AS(BossEventCallback, Boss_RunMtGlausEvent));
 }
 
 /* func_800C1D88 */
@@ -185,7 +189,8 @@ MATCH static void Boss_EndMtGlausBattle(void) {
 
 /* func_800C1E3C */
 MATCH static void Boss_InstallNueCaveHooks(void) {
-    BOSS_INSTALL_HOOKS(Boss_ChooseNueCaveEnding, Boss_EndNueCaveBattle, Boss_RunNueCaveEvent);
+    BOSS_INSTALL_HOOKS(GUEST_CELL(Boss_ChooseNueCaveEnding), GUEST_CELL(Boss_EndNueCaveBattle),
+                       GUEST_CELL_AS(BossEventCallback, Boss_RunNueCaveEvent));
 }
 
 /* func_800C1E74 */
@@ -212,7 +217,8 @@ MATCH static void Boss_EndNueCaveBattle(void) {
 
 /* func_800C1F08 */
 MATCH static void Boss_InstallSample1Hooks(void) {
-    BOSS_INSTALL_HOOKS(Boss_ChooseSample1Ending, Boss_EndSample1Battle, Boss_RunSample1Event);
+    BOSS_INSTALL_HOOKS(GUEST_CELL(Boss_ChooseSample1Ending), GUEST_CELL(Boss_EndSample1Battle),
+                       GUEST_CELL_AS(BossEventCallback, Boss_RunSample1Event));
 }
 
 /* func_800C1F40 */

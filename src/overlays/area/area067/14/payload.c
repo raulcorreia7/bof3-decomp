@@ -317,7 +317,7 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSteps,
                        NULL,
                        g_AreaAreaScripts,
-                       NULL};
+                       0};
 
 u16 D_801F5384[6] = {47, 48, 49, 50, 51, 52};
 

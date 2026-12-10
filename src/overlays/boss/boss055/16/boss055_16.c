@@ -33,7 +33,7 @@ MATCH static void Boss_InitEnemyScript(void) {
 
     enemy         = g_BattleCurrentEnemy;
     g_Battle.work = 0;
-    EnemyBattler_SetScript(enemy, D_800C34F0, Boss_EnemyScriptMode, D_800C34FC);
+    EnemyBattler_SetScript(enemy, D_800C34F0, GUEST_CELL_AS(EnemyScriptCallback, Boss_EnemyScriptMode), D_800C34FC);
     enemy->draw_layer = 6;
     enemy->turn.action_flags.value |= BATTLER_ACTION_OWN_MODE;
     Battle_RequestEnemyScript(0);

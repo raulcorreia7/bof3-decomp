@@ -45,7 +45,7 @@ AreaLoad      g_AreaLoad               = {
     NULL,
     NULL,
     D_801F42A4,
-    NULL,
+    0,
 };
 /* D_801F42F4 */
 PartyMemberMessages g_PartyMemberMessages[2] ALIGNED(4) = {

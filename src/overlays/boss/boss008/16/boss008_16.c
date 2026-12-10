@@ -24,7 +24,8 @@ static u8   Boss_RunDoksenEvent(u32 mode);
 
 /* func_800C1848 */
 MATCH static void Boss_InitTorastScript(void) {
-    Boss_StartEnemyScript(g_BossElementalScripts, Boss_RunTorastScript, g_BossElementalSoundIds);
+    Boss_StartEnemyScript(g_BossElementalScripts, GUEST_CELL_AS(EnemyScriptCallback, Boss_RunTorastScript),
+                          g_BossElementalSoundIds);
 }
 
 /* func_800C18A0 */
@@ -157,7 +158,8 @@ MATCH static void Boss_RunKassenMode(void) {
 
 /* func_800C1D1C */
 MATCH static void Boss_InitKassenScript(void) {
-    Boss_StartEnemyScript(g_BossElementalScripts, Boss_RunKassenScript, g_BossElementalSoundIds);
+    Boss_StartEnemyScript(g_BossElementalScripts, GUEST_CELL_AS(EnemyScriptCallback, Boss_RunKassenScript),
+                          g_BossElementalSoundIds);
 }
 
 /* func_800C1D74 */
@@ -184,7 +186,8 @@ MATCH static void Boss_RunGaltelMode(void) {
 
 /* func_800C1E08 */
 MATCH static void Boss_InitGaltelScript(void) {
-    Boss_StartEnemyScript(g_BossElementalScripts, Boss_RunGaltelScript, g_BossElementalSoundIds);
+    Boss_StartEnemyScript(g_BossElementalScripts, GUEST_CELL_AS(EnemyScriptCallback, Boss_RunGaltelScript),
+                          g_BossElementalSoundIds);
 }
 
 /* func_800C1E60 */
@@ -211,7 +214,8 @@ MATCH static void Boss_RunDoksenMode(void) {
 
 /* func_800C1EF4 */
 MATCH static void Boss_InitDoksenScript(void) {
-    Boss_StartEnemyScript(g_BossElementalScripts, Boss_RunDoksenScript, g_BossElementalSoundIds);
+    Boss_StartEnemyScript(g_BossElementalScripts, GUEST_CELL_AS(EnemyScriptCallback, Boss_RunDoksenScript),
+                          g_BossElementalSoundIds);
 }
 
 /* func_800C1F4C */
@@ -233,7 +237,8 @@ MATCH static void Boss_DoNothing_800C1F94(void) {
 
 /* func_800C1F9C */
 MATCH static void Boss_InstallTorastHooks(void) {
-    BOSS_INSTALL_HOOKS(Boss_ChooseTorastEnding, Boss_EndTorastBattle, Boss_RunTorastEvent);
+    BOSS_INSTALL_HOOKS(GUEST_CELL(Boss_ChooseTorastEnding), GUEST_CELL(Boss_EndTorastBattle),
+                       GUEST_CELL_AS(BossEventCallback, Boss_RunTorastEvent));
 }
 
 /* func_800C1FD4 */
@@ -259,7 +264,8 @@ MATCH static void Boss_EndTorastBattle(void) {
 
 /* func_800C2088 */
 MATCH static void Boss_InstallKassenHooks(void) {
-    BOSS_INSTALL_HOOKS(Boss_ChooseKassenEnding, Boss_EndKassenBattle, Boss_RunKassenEvent);
+    BOSS_INSTALL_HOOKS(GUEST_CELL(Boss_ChooseKassenEnding), GUEST_CELL(Boss_EndKassenBattle),
+                       GUEST_CELL_AS(BossEventCallback, Boss_RunKassenEvent));
 }
 
 /* func_800C20C0 */
@@ -286,7 +292,8 @@ MATCH static void Boss_EndKassenBattle(void) {
 
 /* func_800C2184 */
 MATCH static void Boss_InstallGaltelHooks(void) {
-    BOSS_INSTALL_HOOKS(Boss_ChooseGaltelEnding, Boss_EndGaltelBattle, Boss_RunGaltelEvent);
+    BOSS_INSTALL_HOOKS(GUEST_CELL(Boss_ChooseGaltelEnding), GUEST_CELL(Boss_EndGaltelBattle),
+                       GUEST_CELL_AS(BossEventCallback, Boss_RunGaltelEvent));
 }
 
 /* func_800C21BC */
@@ -313,9 +320,9 @@ MATCH static void Boss_EndGaltelBattle(void) {
 
 /* func_800C2280 */
 MATCH static void Boss_InstallDoksenHooks(void) {
-    g_Battle.choose_ending_hook = Boss_ChooseDoksenEnding;
-    g_Battle.end_hook           = Boss_EndDoksenBattle;
-    g_Battle.boss_event_hook    = Boss_RunDoksenEvent;
+    g_Battle.choose_ending_hook = GUEST_CELL(Boss_ChooseDoksenEnding);
+    g_Battle.end_hook           = GUEST_CELL(Boss_EndDoksenBattle);
+    g_Battle.boss_event_hook    = GUEST_CELL_AS(BossEventCallback, Boss_RunDoksenEvent);
 }
 
 /* func_800C22B8 */

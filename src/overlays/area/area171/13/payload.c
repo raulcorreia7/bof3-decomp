@@ -67,7 +67,7 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSteps,
                        NULL,
                        &g_AreaSteps[1],
-                       Area_ClearCellEventFlag};
+                       GUEST_CELL(Area_ClearCellEventFlag)};
 
 TriggerBox D_801F4188[2] = {
     {8, 3, 18, 4, 7},

@@ -606,7 +606,7 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSteps,
                        NULL,
                        &g_AreaSteps[29],
-                       Area_FairyVillageDisarmReturn};
+                       GUEST_CELL(Area_FairyVillageDisarmReturn)};
 
 s8 D_801F5360[16] = {-1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0};
 

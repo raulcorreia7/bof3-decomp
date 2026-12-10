@@ -874,7 +874,7 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSteps,
                        NULL,
                        g_AreaAreaScripts,
-                       NULL};
+                       0};
 
 GuestCallback D_801F4DCC[2] = {GUEST_CELL(func_801F3B5C), GUEST_CELL(func_801F3B9C)};
 

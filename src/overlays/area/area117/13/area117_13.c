@@ -718,6 +718,6 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSteps,
                        NULL,
                        g_AreaAreaScripts,
-                       NULL};
+                       0};
 
 u16 D_801F55D8[14] = {65535, 65535, 65535, 65535, 65535, 44, 65535, 65535, 65535, 65535, 65535, 43, 8738, 34055};

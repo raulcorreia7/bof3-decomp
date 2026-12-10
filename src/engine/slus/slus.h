@@ -208,10 +208,10 @@ typedef struct SoundVoice {
 ASSERT_PSX_SIZE(SoundVoice, 0xac);
 
 typedef struct EmiRingSteps {
-    uptr steps[6];
+    GuestCallback steps[6];
 } EmiRingSteps;
 
-ASSERT_PSX_SIZE(EmiRingSteps, 0x18);
+ASSERT_SIZE(EmiRingSteps, 0x18);
 
 typedef void (*BundleOpcodeCallback)(void* record);
 typedef GUEST_CELL_OF(BundleOpcodeCallback) BundleOpcodeCell;
@@ -476,208 +476,208 @@ typedef struct UIModeLocalHandlers {
 
 ASSERT_SIZE(UIModeLocalHandlers, 0x54);
 
-extern const UIModeLocalHandlers   g_UIModeLocals;
+extern const UIModeLocalHandlers  g_UIModeLocals;
 /* D_80149A5C */
-extern const StepHandlers8         g_UIMessageStateStepHandlers;
-extern const StepHandlers8         g_UIMessageChoiceStateStepHandlers;
-extern const StepHandlers6         g_UIMessageScrollStateStepHandlers;
+extern const StepHandlers8        g_UIMessageStateStepHandlers;
+extern const StepHandlers8        g_UIMessageChoiceStateStepHandlers;
+extern const StepHandlers6        g_UIMessageScrollStateStepHandlers;
 /* D_80149AB4 */
-extern const ModeHandlers6         g_UIMessageChoiceModeHandlers;
+extern const ModeHandlers6        g_UIMessageChoiceModeHandlers;
 /* The 16-entry handler table (code addresses 0x80152370..0x801526C8, the step handlers that follow UI_MessageDispatchStep): the shared step byte's indices at and above 0x80 dispatch through it. */
 /* D_80149ACC */
-extern const StepHandlers16        g_UIMessageStepHandlers;
+extern const StepHandlers16       g_UIMessageStepHandlers;
 /* D_80149B30 */
-extern const ModeHandlers3         g_UIMessagePanelModeHandlers;
+extern const ModeHandlers3        g_UIMessagePanelModeHandlers;
 /* D_80149B3C */
-extern const StepHandlers5         g_UIMessageWindowStepHandlers;
+extern const StepHandlers5        g_UIMessageWindowStepHandlers;
 /* D_80149B50 */
-extern const StepHandlers5         g_UIMessageChoiceStepHandlers;
+extern const StepHandlers5        g_UIMessageChoiceStepHandlers;
 /* D_80149B64 */
-extern const StepHandlers5         g_UIMessagePresetStepHandlers;
-extern const VECTOR                D_80149BF0;
-extern const GuestCallback         g_CDStateHandlers[CD_STATE_COUNT];
-extern const EmiRingSteps          g_EmiRingSteps;
-extern const char                  D_80149F9C[];
-extern const char                  D_80149FAC[];
-extern const u32                   D_8014AAB8[4];
-extern u8                          D_8016432C;
+extern const StepHandlers5        g_UIMessagePresetStepHandlers;
+extern const VECTOR               D_80149BF0;
+extern const GuestCallback        g_CDStateHandlers[CD_STATE_COUNT];
+extern const EmiRingSteps         g_EmiRingSteps;
+extern const char                 D_80149F9C[];
+extern const char                 D_80149FAC[];
+extern const u32                  D_8014AAB8[4];
+extern u8                         D_8016432C;
 /* D_8017F44C */
-extern const char                  D_8017F44C[];
-extern const void* const           g_ExceptionNames[];
+extern const char                 D_8017F44C[];
+extern const void* const          g_ExceptionNames[];
 /* Retail data D_80170000-D_8017FFFF (one declaration each). */
-extern const u16                   s_DefaultInputMasks[10];
-extern const u8                    D_8017F5B4[4];
-extern const MessageChoiceMotion   D_8017F5B8[26];
+extern const u16                  s_DefaultInputMasks[10];
+extern const u8                   D_8017F5B4[4];
+extern const MessageChoiceMotion  D_8017F5B8[26];
 /* D_8017F628 */
-extern const u16                   g_AnswerMessages[32];
+extern const u16                  g_AnswerMessages[32];
 /* D_8017F668 */
-extern const CellDrawCell          g_AreaCellDrawHandlers[77];
-extern const s16                   D_8017F7A8[54];
-extern const s16                   D_8017F814[54];
-extern const u16                   D_8017F880[10];
+extern const CellDrawCell         g_AreaCellDrawHandlers[77];
+extern const s16                  D_8017F7A8[54];
+extern const s16                  D_8017F814[54];
+extern const u16                  D_8017F880[10];
 /* D_8017F8E0 */
-extern const u32                   g_AreaCellSideParts[4];
+extern const u32                  g_AreaCellSideParts[4];
 /* D_8017F8F0 */
-extern const BundleOpcodeCell      g_BundleOpcodes[7];
-extern u8                          D_8017F91C;
-extern u8                          D_8017F91D;
-extern const u16                   D_8017F92C[2];
-extern const u16                   D_8017F930[10];
-extern const u16                   D_8017F944[7][2];
-extern u16                         D_8017F946;
-extern const WindowTextRow         D_8017F960[3];
-extern PanelRowWindow              D_8017F962[];
-extern s16                         D_8017F964;
-extern const u16                   D_8017F972;
-extern const EncounterZone         g_AreaEncounterZones[MAP_ZONE_COUNT];
+extern const BundleOpcodeCell     g_BundleOpcodes[7];
+extern u8                         D_8017F91C;
+extern u8                         D_8017F91D;
+extern const u16                  D_8017F92C[2];
+extern const u16                  D_8017F930[10];
+extern const u16                  D_8017F944[7][2];
+extern u16                        D_8017F946;
+extern const WindowTextRow        D_8017F960[3];
+extern PanelRowWindow             D_8017F962[];
+extern s16                        D_8017F964;
+extern const u16                  D_8017F972;
+extern const EncounterZone        g_AreaEncounterZones[MAP_ZONE_COUNT];
 /* D_80181164 */
-extern const EncounterZone* const  g_EncounterZones[MAP_ZONE_LIST_COUNT];
+extern const EncounterZone* const g_EncounterZones[MAP_ZONE_LIST_COUNT];
 /* D_80181484 */
-extern const SceneFlagPair         g_SceneFlagPairs[SCENE_FLAG_COUNT];
-extern const ScriptEntry* const    D_80181C7C[11];
-extern u8                          D_80182174;
-extern u8                          D_80182175;
-extern u8                          D_80182176;
-extern u8                          D_80182177;
+extern const SceneFlagPair        g_SceneFlagPairs[SCENE_FLAG_COUNT];
+extern const ScriptEntry* const   D_80181C7C[11];
+extern u8                         D_80182174;
+extern u8                         D_80182175;
+extern u8                         D_80182176;
+extern u8                         D_80182177;
 /* D_801821D0 */
-extern ActorMovementCallback const g_ActorMovementHandlers[];
+extern ActorMovementCell const    g_ActorMovementHandlers[];
 /* Program 3 therefore reads 0, and programs 4-7 read the first tone-table halfwords (0, 32, 64, 96), so the slot is not `512 * program`. */
-extern u16                         g_VABProgramOffsets[4];
-extern u16                         g_VABToneOffsets[80];
-extern u16                         g_SndVolumeLevels[80];
-extern s8                          D_8018232A;
+extern u16                        g_VABProgramOffsets[4];
+extern u16                        g_VABToneOffsets[80];
+extern u16                        g_SndVolumeLevels[80];
+extern s8                         D_8018232A;
 /* D_80182348 */
-extern u32                         g_SndBankSPUAddress[SND_LAYOUT_COUNT][SND_BANK_COUNT];
+extern u32                        g_SndBankSPUAddress[SND_LAYOUT_COUNT][SND_BANK_COUNT];
 /* D_8018239C */
-extern u32                         g_SndBankHeaderSize[SND_LAYOUT_COUNT][SND_BANK_COUNT];
+extern u32                        g_SndBankHeaderSize[SND_LAYOUT_COUNT][SND_BANK_COUNT];
 /* D_801823F0 */
-extern u32                         g_SndBankSequenceSize[SND_LAYOUT_COUNT][SND_BANK_COUNT];
-extern DiscLba                     g_EmiSlotLbas[EMI_SLOT_COUNT + 1];
+extern u32                        g_SndBankSequenceSize[SND_LAYOUT_COUNT][SND_BANK_COUNT];
+extern DiscLba                    g_EmiSlotLbas[EMI_SLOT_COUNT + 1];
 /* D_80183230 */
-extern u32                         g_SndXAStreamSlots[SND_XA_STREAM_COUNT];
+extern u32                        g_SndXAStreamSlots[SND_XA_STREAM_COUNT];
 /* D_8018323C */
-extern uptr                        g_SndXACues[SND_XA_STREAM_COUNT];
-extern uptr                        g_EmiEntryTypes[11];
+extern uptr                       g_SndXACues[SND_XA_STREAM_COUNT];
+extern uptr                       g_EmiEntryTypes[11];
 /* D_80183274 */
-extern GuestCallback               g_SndXAStateHandlers[SND_XA_STATE_COUNT];
-extern uptr                        D_80183A1C[17];
-extern GuestCallback               D_80183A60[4];
-extern u16                         D_80183A70[];
+extern GuestCallback              g_SndXAStateHandlers[SND_XA_STATE_COUNT];
+extern uptr                       D_80183A1C[17];
+extern GuestCallback              D_80183A60[4];
+extern u16                        D_80183A70[];
 /* D_8018B2B8 */
-extern u32                         g_SysStartupReturn; /* start of the BSS stup2 clears */
+extern u32                        g_SysStartupReturn; /* start of the BSS stup2 clears */
 /* The four layers of the SE being played, one 0x28-byte block each: the bank readers fill them and SND_SEPlay keys each on with SsUtKeyOnV. The VAB id of every layer is g_SndSEVABId, in block 0. */
 /* D_8018B308 */
-extern s16                         g_SndSELayer0Program;
+extern s16                        g_SndSELayer0Program;
 /* D_8018B30C */
-extern s16                         g_SndSEVABId;
+extern s16                        g_SndSEVABId;
 /* D_8018B310 */
-extern s16                         g_SndSELayer0Tone;
+extern s16                        g_SndSELayer0Tone;
 /* D_8018B314 */
-extern s16                         g_SndSELayer0Note;
+extern s16                        g_SndSELayer0Note;
 /* D_8018B318 */
-extern s16                         g_SndSELayer0SPUVoice;
+extern s16                        g_SndSELayer0SPUVoice;
 /* D_8018B31C */
-extern s16                         g_SndSELayer0KeyedVoice;
+extern s16                        g_SndSELayer0KeyedVoice;
 /* D_8018B320 */
-extern s16                         g_SndSELayer0Fine;
+extern s16                        g_SndSELayer0Fine;
 /* D_8018B324 */
-extern s16                         g_SndSELayer0VolumeL;
+extern s16                        g_SndSELayer0VolumeL;
 /* D_8018B328 */
-extern s16                         g_SndSELayer0VolumeR;
+extern s16                        g_SndSELayer0VolumeR;
 /* D_8018B32C */
-extern s16                         g_SndSELayer0Pan;
+extern s16                        g_SndSELayer0Pan;
 /* D_8018B330 */
-extern s16                         g_SndSELayer1Program;
+extern s16                        g_SndSELayer1Program;
 /* D_8018B338 */
-extern s16                         g_SndSELayer1Tone;
+extern s16                        g_SndSELayer1Tone;
 /* D_8018B33C */
-extern s16                         g_SndSELayer1Note;
+extern s16                        g_SndSELayer1Note;
 /* D_8018B340 */
-extern s16                         g_SndSELayer1SPUVoice;
+extern s16                        g_SndSELayer1SPUVoice;
 /* D_8018B344 */
-extern s16                         g_SndSELayer1KeyedVoice;
+extern s16                        g_SndSELayer1KeyedVoice;
 /* D_8018B348 */
-extern s16                         g_SndSELayer1Fine;
+extern s16                        g_SndSELayer1Fine;
 /* D_8018B34C */
-extern s16                         g_SndSELayer1VolumeL;
+extern s16                        g_SndSELayer1VolumeL;
 /* D_8018B350 */
-extern s16                         g_SndSELayer1VolumeR;
+extern s16                        g_SndSELayer1VolumeR;
 /* D_8018B354 */
-extern s16                         g_SndSELayer1Pan;
+extern s16                        g_SndSELayer1Pan;
 /* D_8018B358 */
-extern s16                         g_SndSELayer2Program;
+extern s16                        g_SndSELayer2Program;
 /* D_8018B360 */
-extern s16                         g_SndSELayer2Tone;
+extern s16                        g_SndSELayer2Tone;
 /* D_8018B364 */
-extern s16                         g_SndSELayer2Note;
+extern s16                        g_SndSELayer2Note;
 /* D_8018B368 */
-extern s16                         g_SndSELayer2SPUVoice;
+extern s16                        g_SndSELayer2SPUVoice;
 /* D_8018B36C */
-extern s16                         g_SndSELayer2KeyedVoice;
+extern s16                        g_SndSELayer2KeyedVoice;
 /* D_8018B370 */
-extern s16                         g_SndSELayer2Fine;
+extern s16                        g_SndSELayer2Fine;
 /* D_8018B374 */
-extern s16                         g_SndSELayer2VolumeL;
+extern s16                        g_SndSELayer2VolumeL;
 /* D_8018B378 */
-extern s16                         g_SndSELayer2VolumeR;
+extern s16                        g_SndSELayer2VolumeR;
 /* D_8018B37C */
-extern s16                         g_SndSELayer2Pan;
+extern s16                        g_SndSELayer2Pan;
 /* D_8018B380 */
-extern s16                         g_SndSELayer3Program;
+extern s16                        g_SndSELayer3Program;
 /* D_8018B388 */
-extern s16                         g_SndSELayer3Tone;
+extern s16                        g_SndSELayer3Tone;
 /* D_8018B38C */
-extern s16                         g_SndSELayer3Note;
+extern s16                        g_SndSELayer3Note;
 /* D_8018B390 */
-extern s16                         g_SndSELayer3SPUVoice;
+extern s16                        g_SndSELayer3SPUVoice;
 /* D_8018B394 */
-extern s16                         g_SndSELayer3KeyedVoice;
+extern s16                        g_SndSELayer3KeyedVoice;
 /* D_8018B398 */
-extern s16                         g_SndSELayer3Fine;
+extern s16                        g_SndSELayer3Fine;
 /* D_8018B39C */
-extern s16                         g_SndSELayer3VolumeL;
+extern s16                        g_SndSELayer3VolumeL;
 /* D_8018B3A0 */
-extern s16                         g_SndSELayer3VolumeR;
+extern s16                        g_SndSELayer3VolumeR;
 /* D_8018B3A4 */
-extern s16                         g_SndSELayer3Pan;
+extern s16                        g_SndSELayer3Pan;
 /* D_8018B3D8 */
-extern s16                         g_SndSEVolumeL;
+extern s16                        g_SndSEVolumeL;
 /* D_8018B3DC */
-extern s16                         g_SndSEVolumeR;
+extern s16                        g_SndSEVolumeR;
 /* D_8018B3E0 */
-extern s16                         g_SndSEAliasBank;
+extern s16                        g_SndSEAliasBank;
 /* D_8018B3E4 */
-extern s16                         g_SndSELayers;
+extern s16                        g_SndSELayers;
 /* D_8018B3E8 */
-extern s16                         g_SndSERetrigger;
+extern s16                        g_SndSERetrigger;
 /* D_8018B3EC */
-extern s16                         g_SndSELastRetrigger;
+extern s16                        g_SndSELastRetrigger;
 /* D_8018B3F0 */
-extern s16                         g_SndSELastVoice;
+extern s16                        g_SndSELastVoice;
 /* D_8018B3F4 */
-extern s16                         g_SndSEUseVolume;
+extern s16                        g_SndSEUseVolume;
 /* D_8018B404 */
-extern u16                         g_SndSERecord;
+extern u16                        g_SndSERecord;
 /* D_8018B408 */
-extern u16                         g_SndSEBank;
-extern u16                         D_8018B40C;
-extern s32                         D_8018B410;
-extern s32                         D_8018B414;
-extern u16                         D_8018B418;
-extern u16                         D_8018B41A;
+extern u16                        g_SndSEBank;
+extern u16                        D_8018B40C;
+extern s32                        D_8018B410;
+extern s32                        D_8018B414;
+extern u16                        D_8018B418;
+extern u16                        D_8018B41A;
 /* D_8018B450 */
-extern SpuVoiceAttr                g_SndReservedVoiceAttr;
+extern SpuVoiceAttr               g_SndReservedVoiceAttr;
 /* D_8018B490 */
-extern EmiSectorHeader             g_EmiSectorPosition;
+extern EmiSectorHeader            g_EmiSectorPosition;
 /* D_8018B4A0 */
-extern u8                          g_EmiVRAMType;
+extern u8                         g_EmiVRAMType;
 /* D_8018B4A4 */
-extern u8                          g_EmiVRAMRow;
+extern u8                         g_EmiVRAMRow;
 /* D_8018B4A8 */
-extern u8                          g_EmiVRAMEntryCount;
+extern u8                         g_EmiVRAMEntryCount;
 /* D_8018B4AC */
-extern u8                          g_EmiVRAMStep;
-extern u32                         D_8018B4B0;
+extern u8                         g_EmiVRAMStep;
+extern u32                        D_8018B4B0;
 extern void (*D_8018E7D4)(s16 voice);
 extern void (*D_8018E988)(s16 voice);
 extern s8                      D_8018E98C;

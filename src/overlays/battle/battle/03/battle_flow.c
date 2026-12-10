@@ -45,7 +45,7 @@ MATCH static void Battle_DispatchMode(void) {
     handlers = g_BattleModeHandlers;
     if (BATTLE_IS_SCRIPTED()) {
         if (g_Battle.phase.mode != BATTLE_MODE_ENTRANCE) {
-            g_Battle.boss_event_hook(BOSS_EVENT_TICK);
+            CALL_GUEST_AS(BossEventCallback, g_Battle.boss_event_hook)(BOSS_EVENT_TICK);
         }
     }
     CALL_GUEST(handlers.modes[g_Battle.phase.mode])();
@@ -165,7 +165,7 @@ MATCH static void Battle_Reset(void) {
         g_Battle.unk_84[slot] = 0;
     }
     if (BATTLE_IS_SCRIPTED()) {
-        g_Battle.boss_event_hook(BOSS_EVENT_BATTLE_RESET);
+        CALL_GUEST_AS(BossEventCallback, g_Battle.boss_event_hook)(BOSS_EVENT_BATTLE_RESET);
     }
     g_Battle.phase.step += 1;
 }

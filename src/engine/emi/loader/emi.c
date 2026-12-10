@@ -483,7 +483,7 @@ MATCH static void EMI_UpdateStream(void) {
     if ((g_EmiRingStates[g_EmiRingIndex] & 0x80) == 0) {
         slot = (s8*)(head + 8);
         do {
-            ((Callback)callbacks.steps[g_EmiRingStates[*slot] & 0x7F])();
+            CALL_GUEST(callbacks.steps[g_EmiRingStates[*slot] & 0x7F])();
             g_EmiRingStates[*slot] = 0xFF;
             next                   = *slot + 1;
             *slot                  = next;

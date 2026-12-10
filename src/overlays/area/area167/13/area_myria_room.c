@@ -1336,6 +1336,6 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSteps,
                        NULL,
                        &g_AreaSteps[5],
-                       Area_MyriaWorkersInit};
+                       GUEST_CELL(Area_MyriaWorkersInit)};
 
 u8 D_801F68B4[4] = {42, 52, 7, 71};

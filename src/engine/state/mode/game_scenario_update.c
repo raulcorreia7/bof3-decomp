@@ -3,7 +3,7 @@
 
 /* func_801A782C */
 MATCH void Game_ScenarioUpdate(void) {
-    g_ScenarioHandlers[g_ScenarioState.scenario_id]->update();
+    CALL_GUEST(g_ScenarioHandlers[g_ScenarioState.scenario_id]->update)();
     Game_UpdateScene();
 }
 
@@ -15,7 +15,7 @@ MATCH void Game_ScenarioDispatchRecord(Actor* record) {
     if (actor->message_id & 0x4000) {
         Scene_DispatchObject(actor);
     } else {
-        g_ScenarioHandlers[g_ScenarioState.scenario_id]->record(actor);
+        CALL_GUEST_AS(ScenarioRecordCallback, g_ScenarioHandlers[g_ScenarioState.scenario_id]->record)(actor);
     }
     actor->callback_index = GAME_NONE;
 }

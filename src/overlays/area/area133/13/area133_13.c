@@ -407,7 +407,7 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSteps,
                        NULL,
                        g_AreaAreaScripts,
-                       NULL};
+                       0};
 
 MessageChoiceEntry D_801F3DF0[6] = {
     {8, 0},

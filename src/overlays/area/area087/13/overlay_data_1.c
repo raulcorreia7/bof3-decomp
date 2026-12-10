@@ -141,7 +141,7 @@ AreaLoad g_AreaLoad = {
     g_AreaSteps,
     NULL,
     NULL,
-    Fishing_ShowLocation,
+    GUEST_CELL(Fishing_ShowLocation),
 };
 u16 D_801F55D8[9][16] ALIGNED(4) = {
     {0x003C, 0x0001, 0x0001, 0x0001, 0x0001, 0x0001, 0x0001, 0x0001, 0x0001, 0x0001, 0x0001, 0x0001, 0x0001, 0x0001,

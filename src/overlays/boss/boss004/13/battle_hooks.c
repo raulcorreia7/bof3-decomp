@@ -10,7 +10,7 @@ static void Boss_EndMinerEngineerBattle(void);
 
 /* func_800C18A4 */
 MATCH static void Boss_InitEnemyScript(void) {
-    Boss_StartEnemyScript(D_800C2720, Boss_EnemyScriptMode, D_800C2738);
+    Boss_StartEnemyScript(D_800C2720, GUEST_CELL_AS(EnemyScriptCallback, Boss_EnemyScriptMode), D_800C2738);
 }
 
 /* func_800C18FC */
@@ -86,7 +86,8 @@ MATCH static void Boss_DoNothing_800C1C04(void) {
 
 /* func_800C1C0C */
 MATCH static void Boss_InstallMinerEngineerHooks(void) {
-    BOSS_INSTALL_HOOKS(Boss_ChooseMinerEngineerEnding, Boss_EndMinerEngineerBattle, Boss_RunMinerEngineerEvent);
+    BOSS_INSTALL_HOOKS(GUEST_CELL(Boss_ChooseMinerEngineerEnding), GUEST_CELL(Boss_EndMinerEngineerBattle),
+                       GUEST_CELL_AS(BossEventCallback, Boss_RunMinerEngineerEvent));
 }
 
 /* func_800C1C44 */

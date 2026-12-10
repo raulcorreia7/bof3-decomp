@@ -469,7 +469,7 @@ AreaLoad g_AreaLoad = {
     &D_801F48A0[3],
     NULL,
     D_801F48A0,
-    NULL,
+    0,
 };
 
 /* D_801F48FC */

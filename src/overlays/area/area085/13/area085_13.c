@@ -516,7 +516,7 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,
                        NULL,
                        g_AreaAreaScripts,
-                       Area_AngelTowerGarrFightFadePaletteDown};
+                       GUEST_CELL(Area_AngelTowerGarrFightFadePaletteDown)};
 
 u8 D_801F4308[40] = {33, 42, 9, 3, 33, 51, 9, 3, 33, 60,  9, 3, 33, 69,  9, 3, 33,  78, 9, 3,
                      33, 87, 9, 3, 33, 96, 9, 3, 33, 105, 9, 3, 33, 114, 9, 3, 255, 9,  0, 0};

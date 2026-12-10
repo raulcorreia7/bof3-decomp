@@ -1406,7 +1406,7 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSteps,
                        g_AreaMatrix,
                        &g_AreaSteps[2],
-                       NULL};
+                       0};
 
 u8 D_801F6B14[100] = {51, 29, 7,  5,  25, 29, 7,  6,   2,  0,  3,  0,  4,  0,  5,  0,  6,  0,   255, 255,
                       28, 28, 58, 28, 44, 48, 20, 0,   20, 20, 40, 20, 40, 38, 18, 0,  28, 28,  58,  28,

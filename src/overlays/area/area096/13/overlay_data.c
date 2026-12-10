@@ -178,5 +178,5 @@ AreaLoad g_AreaLoad = {
     NULL,
     NULL,
     g_AreaAreaScripts,
-    NULL,
+    0,
 };

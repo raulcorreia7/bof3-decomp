@@ -28,6 +28,6 @@ AreaLoad      g_AreaLoad               = {
     D_801F62A4,
     NULL,
     NULL,
-    Area_DesertMapInit,
+    GUEST_CELL(Area_DesertMapInit),
 };
 u8 D_801F62F0[4] ALIGNED(4) = {0xFF, 0x00, 0x01, 0x00};

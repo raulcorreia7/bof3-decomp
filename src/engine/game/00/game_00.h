@@ -80,9 +80,10 @@ ASSERT_PSX_SIZE(AreaEncounterScratch, 0x98);
     *ent                = ev
 
 /* Kept: `entry` is a member name of the scenario handler record, so it cannot be an argument without an indirect call; the do/while form moves bytes. */
-#define GAME_RUN_SCENARIO_ENTRY(entry)                                                         \
-    saved  = SELF(Actor);                                                                      \
-    result = g_ScenarioHandlers[(s32)g_ScenarioState.scenario_id]->entry(handler_x, handler_y)
+#define GAME_RUN_SCENARIO_ENTRY(entry)                                                                        \
+    saved  = SELF(Actor);                                                                                     \
+    result = CALL_GUEST_AS(ScenarioTestCallback,                                                              \
+                           g_ScenarioHandlers[(s32)g_ScenarioState.scenario_id]->entry)(handler_x, handler_y)
 
 /* Kept: it returns from the member and takes the flag value after a branch; tested as an inline, the bytes move. */
 #define GAME_ARM_WORK_ON_CELL_HIT(code, new_step)                                  \

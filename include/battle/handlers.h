@@ -27,6 +27,7 @@ typedef enum BossScriptHook {
 #define BOSS_EVENT_PENDING 0xFF
 
 typedef u8 (*BossEventCallback)(u32 event);
+typedef GUEST_CELL_OF(BossEventCallback) BossEventCell;
 
 /* func_800AC844 */
 void Battle_ShowActorEntry(u8 entry_id);

@@ -32,22 +32,22 @@ MATCH WorldMapPoint* WorldMap_GetPoints(void) {
 
 /* func_8019A210 */
 MATCH void WorldMap_StepWalk(void) {
-    g_WorldMapRegions[WorldMap_FindRegion()].walk();
+    CALL_GUEST(g_WorldMapRegions[WorldMap_FindRegion()].walk)();
 }
 
 /* func_8019A258 */
 MATCH void WorldMap_StepEntry(void) {
-    g_WorldMapRegions[WorldMap_FindRegion()].entry();
+    CALL_GUEST(g_WorldMapRegions[WorldMap_FindRegion()].entry)();
 }
 
 /* func_8019A2A0 */
 MATCH void WorldMap_StepFlock(void) {
-    g_WorldMapRegions[WorldMap_FindRegion()].flock();
+    CALL_GUEST(g_WorldMapRegions[WorldMap_FindRegion()].flock)();
 }
 
 /* func_8019A2E8 */
 MATCH void WorldMap_StepScript(void) {
-    g_WorldMapRegions[WorldMap_FindRegion() & BYTE_MASK].script();
+    CALL_GUEST(g_WorldMapRegions[WorldMap_FindRegion() & BYTE_MASK].script)();
 }
 
 MATCH void func_8019A330(void) {
@@ -56,5 +56,5 @@ MATCH void func_8019A330(void) {
 
 /* func_8019A370 */
 MATCH void WorldMap_DrawClouds(void) {
-    g_WorldMapRegions[WorldMap_FindRegion() & BYTE_MASK].clouds();
+    CALL_GUEST(g_WorldMapRegions[WorldMap_FindRegion() & BYTE_MASK].clouds)();
 }
