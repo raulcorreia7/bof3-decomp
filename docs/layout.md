@@ -52,6 +52,51 @@ or visibility; never merge them or move the `#define` into a header:
 - A second width/`volatile` view of one address is a cast macro naming the object itself, never a
   second `extern` (taking the address hoists it and changes bytes).
 
+### Runtime task records on 64-bit hosts
+
+`Actor` (`0x98`), `PartyMember` (`0x140`), `FishingState` (`0x70`), and the seven other records
+that share their three-pointer `+0x4C/+0x50/+0x54` prefix (`ActorBase`/`ScrollActor`,
+`SpawnedActor`, `Battler`, `BattleEffect`, `EnemyBattler`, `Magic109Task`, `SceneEffect`) stay
+native host structs (`ASSERT_PSX_SIZE`) rather than packing those pointer fields into 32-bit
+`PsxAddress` cells.
+
+Direct pointer-member access sites across `include/` and `src/`:
+
+| Record | Member (PS1 offset) | Type | Access sites | Files |
+| --- | --- | --- | ---: | ---: |
+| `Actor` | `sprite_section` (`+0x4C`) | `void*` | 15 | 8 |
+| `Actor` | `script` (`+0x50`) | `u8*` | 40 | 13 |
+| `Actor` | `range_54` (`+0x54`) | `ActorRange` (`s8*`/`uptr`) | 33 | 16 |
+| `PartyMember` | `linked` (`+0x4C`) | `PartyMember*` | 5 | 3 |
+| `PartyMember` | `script` (`+0x50`) | `u8*` | 5 | 3 |
+| `PartyMember` | `range_54` (`+0x54`) | `s8*` | 6 | 4 |
+| `PartyMember` | `u.field.index` (`+0x124`) | `PsxAddress` | 4 | 4 |
+| `SpawnedActor` | `sprite_section` (`+0x4C`) | `void*` | 1 | 1 |
+| `BattleEffect` | `linked` (`+0x4C`) | `PartyMember*` | 1 | 1 |
+| `SceneEffect` | `unk_54` (`+0x54`) | `ActorRange` (`s8*`/`uptr`) | 1 | 1 |
+| `FishingState` | `item` (`+0x50`) | `FishingItemPointer` (`u8*`/`sptr`) | 10 | 1 |
+| `FishingState` | `text` (`+0x54`) | `FishingItemPointer` (`u8*`/`sptr`) | 2 | 1 |
+
+Why these records remain native (`ASSERT_PSX_SIZE`) despite the modest per-member site counts
+(88 in `Actor`, 20 in `PartyMember`, 15 across siblings):
+
+1. **`PsxAddress` stays pointer-width outside `-DBOF3_PORT`.** In `include/psx/mem.h`, `PsxAddress`
+   is `u8*` (8 bytes on 64-bit hosts) in standalone native builds (`native-smoke`, `native-clang`),
+   so converting members to `PsxAddress` still cannot satisfy `ASSERT_SIZE` (just as `FieldMode`
+   and `EMIDecodeContext` already use `PsxAddress` and keep `ASSERT_PSX_SIZE`).
+2. **The `+0x4C/+0x50/+0x54` slots hold arbitrary host `.bss`/`.data` pointers, not only fixed PS1
+   arenas.** Alongside `PSX_ARENA_*` pointers, they store live pointers to resident `.bss` records
+   (`g_Self` in `area174_13.h`, `SELF(PartyMember)` in `leech_power.c`) and overlay `.data`/`.rodata`
+   tables (`&D_801F5990[...]` in `area170_13.c`, `AreaDefRow`/`PanelPiece` in `sys_scratchpad.c`,
+   `g_FishingMessages[].text` in `area030_04.c`), which cannot round-trip through a 32-bit
+   `PSX_GUEST_ADDR` without mapping every C global into a single 32-bit guest address space.
+3. **Ten-way `g_Self` polymorphism.** Shared engine routines (`Script_Seek`, `Script_AnimStageStep`,
+   `Actor_SelectSprite`, `GFX_PaletteLoad`, `Area_DrawObjectSprite`) reach `+0x4C/+0x50/+0x54` and
+   later fields (`tint`, `angle`, `voice_flags`) polymorphically through `SELF(Actor)`, enforced by
+   `DECOMP_STATIC_ASSERT(*_parity)` across `ActorBase`, `Battler`, `PartyMember`, `BattleEffect`,
+   and `EnemyBattler` and stride-matched views (`FishingSelectionState`, `BattlePlayerDamageStatus`,
+   `BattleSelectionPlayer`, `EnemyStealRow`, `ScrollActor`, `GameState`, `AreaEncounterScratch`).
+
 ## Code-side data vs asset data
 
 Programmer tables live in C; designer/tool payloads stay as `bin` rows extracted from the retail
