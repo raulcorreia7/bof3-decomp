@@ -344,19 +344,30 @@ def _strip_preprocessor(txt: str) -> str:
     return "\n".join(lines)
 
 
-def _depth0_inc_c_paths(root: Path, path: Path) -> list[Path]:
+@functools.cache
+def _depth0_inc_c_paths(root: Path, path: Path) -> tuple[Path, ...]:
     """Return ``.inc.c`` files ``#include``d at file scope (brace depth 0) in ``path``."""
-    flat_txt = _strip_blocks_at_depth0(path.read_text(errors="replace"))
+    flat_txt = _strip_blocks_at_depth0(_raw_text(path))
     found: list[Path] = []
     for name in INCLUDE.findall(flat_txt):
         if not name.endswith(".inc.c"):
             continue
         for folder in (path.parent, root / "src", root / "include"):
             cand = folder / name
-            if cand.is_file():
-                found.append(cand.resolve())
+            if _is_file(cand):
+                found.append(_resolve_path(cand))
                 break
-    return found
+    return tuple(found)
+
+
+@functools.cache
+def _raw_text(path: Path) -> str:
+    return path.read_text(errors="replace")
+
+
+@functools.cache
+def _file_mutable_globals(path: Path) -> tuple[MutableVar, ...]:
+    return tuple(parse_mutable_globals(_raw_text(path)))
 
 
 def parse_mutable_globals(text: str) -> list[MutableVar]:
@@ -425,12 +436,12 @@ def parse_mutable_globals(text: str) -> list[MutableVar]:
 
 def _unit_mutable_globals(root: Path, src: str) -> list[MutableVar]:
     """Return file-scope mutable globals defined in ``src`` and any file-scope ``.inc.c`` it includes."""
-    path = (root / src).resolve()
-    if not path.is_file():
+    path = _resolve_path(root / src)
+    if not _is_file(path):
         return []
     combined: dict[str, MutableVar] = {}
-    for p in [path, *_depth0_inc_c_paths(root, path)]:
-        for var in parse_mutable_globals(p.read_text(errors="replace")):
+    for p in (path, *_depth0_inc_c_paths(root, path)):
+        for var in _file_mutable_globals(p):
             prev = combined.get(var.name)
             if prev is None or (var.has_init and not prev.has_init):
                 combined[var.name] = var
@@ -558,11 +569,11 @@ def _load_type_info(root: Path) -> TypeInfo:
 
 def _unit_type_info(root: Path, src: str, base: TypeInfo) -> TypeInfo:
     """Overlay any ``.c``-local struct/union/typedef definitions from ``src`` onto ``base``."""
-    path = (root / src).resolve()
-    if not path.is_file():
+    path = _resolve_path(root / src)
+    if not _is_file(path):
         return base
-    files = [path, *_depth0_inc_c_paths(root, path)]
-    texts = [p.read_text(errors="replace") for p in files]
+    files = (path, *_depth0_inc_c_paths(root, path))
+    texts = [_raw_text(p) for p in files]
     if not any("typedef" in t or "struct " in t or "union " in t for t in texts):
         return base
     structs = dict(base.structs)
@@ -968,6 +979,10 @@ def owners(root: Path, w: World, image: str) -> dict[str, str]:
     native image that holds the same name at the same address inside its range. Non-static C
     definitions without a symbol row resolve along the same ``link_owners`` chain.
     """
+    cache_key = (id(w), image)
+    cached = _OWNERS.get(cache_key)
+    if cached is not None:
+        return cached
     found: dict[str, list[tuple[str, int]]] = defaultdict(list)
     chain = link_owners(root, image)
     for owner in chain:
@@ -1013,6 +1028,7 @@ def owners(root: Path, w: World, image: str) -> dict[str, str]:
     for owner in chain:
         for name in w.globals.get(owner, ()):
             out.setdefault(name, owner)
+    _OWNERS[cache_key] = out
     return out
 
 
@@ -1115,9 +1131,7 @@ def data_text(
     """Return an image's generated data unit and the rows it cannot define."""
     spans = c_spans(root, image)
     mine = owners(root, w, image)
-    decls = extern_data_declarations(
-        "\n".join(_text(p) for p in included(root, sources) if p.suffix == ".h")
-    )
+    decls = _headers_extern_data_decls(root, tuple(sources))
     lines, left = [], []
     for e in sorted(w.tables.get(image, ()), key=lambda e: e.addr):
         if (
@@ -1763,21 +1777,60 @@ def guest_functions(
     return out
 
 
-def included(root: Path, sources: list[str]) -> list[Path]:
-    """Return the units and every file they include, transitively, in first-include order."""
+_IDENT = re.compile(r"\b[A-Za-z_]\w*\b")
+_IDENT_FULL = re.compile(r"[A-Za-z_]\w*")
+
+
+@functools.cache
+def _is_file(path: Path) -> bool:
+    return path.is_file()
+
+
+@functools.cache
+def _resolve_path(path: Path) -> Path:
+    return path.resolve()
+
+
+@functools.cache
+def _resolve_include(root: Path, parent: Path, name: str) -> Path | None:
+    for folder in (parent, root / "src", root / "include"):
+        cand = folder / name
+        if _is_file(cand):
+            return _resolve_path(cand)
+    return None
+
+
+@functools.cache
+def _direct_includes(root: Path, path: Path) -> tuple[Path, ...]:
+    if not _is_file(path):
+        return ()
+    parent = path.parent
+    out: list[Path] = []
+    for name in INCLUDE.findall(_text(path)):
+        hit = _resolve_include(root, parent, name)
+        if hit is not None:
+            out.append(hit)
+    return tuple(out)
+
+
+@functools.cache
+def _included_cached(root: Path, sources: tuple[str, ...]) -> tuple[Path, ...]:
+    from collections import deque
+
     seen: dict[Path, None] = {}
-    todo = [(root / s).resolve() for s in sources]
+    todo = deque(_resolve_path(root / s) for s in sources)
     while todo:
-        path = todo.pop(0)
-        if path in seen or not path.is_file():
+        path = todo.popleft()
+        if path in seen or not _is_file(path):
             continue
         seen[path] = None
-        for name in INCLUDE.findall(_text(path)):
-            for folder in (path.parent, root / "src", root / "include"):
-                if (folder / name).is_file():
-                    todo.append((folder / name).resolve())
-                    break
-    return list(seen)
+        todo.extend(_direct_includes(root, path))
+    return tuple(seen)
+
+
+def included(root: Path, sources: list[str]) -> list[Path]:
+    """Return the units and every file they include, transitively, in first-include order."""
+    return list(_included_cached(root, tuple(sources)))
 
 
 DECLARATION = re.compile(
@@ -1847,6 +1900,7 @@ def dispatcher(name: str, image: str, ret: str, params: list[str]) -> str:
 
 _HOLDERS: dict[int, dict[int, list[str]]] = {}
 _NAMED: dict[tuple[int, str], frozenset[tuple[int, str]]] = {}
+_OWNERS: dict[tuple[int, str], dict[str, str]] = {}
 
 
 def _holders(w: World) -> dict[int, list[str]]:
@@ -1865,6 +1919,34 @@ def _named(w: World, image: str) -> frozenset[tuple[int, str]]:
     return _NAMED[(id(w), image)]
 
 
+@functools.cache
+def _file_prototypes(path: Path) -> tuple[tuple[str, tuple[str, list[str]]], ...]:
+    return tuple(prototypes(_text(path)).items())
+
+
+@functools.cache
+def _file_call_defined(path: Path) -> tuple[frozenset[str], frozenset[str]]:
+    txt = DECLARATION.sub("", _text(path)) if path.suffix == ".h" else _text(path)
+    return frozenset(CALL.findall(txt)), frozenset(DEFINED.findall(txt))
+
+
+@functools.cache
+def _file_extern_data_decls(path: Path) -> tuple[tuple[str, tuple[str, str]], ...]:
+    return tuple(extern_data_declarations(_text(path)).items())
+
+
+@functools.cache
+def _headers_extern_data_decls(
+    root: Path, sources: tuple[str, ...]
+) -> dict[str, tuple[str, str]]:
+    found: dict[str, tuple[str, str]] = {}
+    for p in _included_cached(root, sources):
+        if p.suffix == ".h":
+            for k, v in _file_extern_data_decls(p):
+                found.setdefault(k, v)
+    return found
+
+
 def slot_calls(
     root: Path, w: World, image: str, sources: list[str]
 ) -> tuple[list[str], dict[int, list[str]]]:
@@ -1875,16 +1957,19 @@ def slot_calls(
     """
     own_addrs = {a for a, _ in w.functions.get(image, ())}
     statically = set(link_owners(root, image))
-    files = included(root, sources)
-    text = "\n".join(_text(p) for p in files)
-    header_code = "\n".join(
-        DECLARATION.sub("", _text(p)) for p in files if p.suffix == ".h"
-    )
-    used = "\n".join([*(_text(p) for p in files if p.suffix != ".h"), header_code])
-    declared = prototypes(text)
+    files = _included_cached(root, tuple(sources))
+    declared: dict[str, tuple[str, list[str]]] = {}
+    calls_used: set[str] = set()
+    defined_used: set[str] = set()
+    for p in files:
+        for k, v in _file_prototypes(p):
+            declared.setdefault(k, v)
+        c_set, d_set = _file_call_defined(p)
+        calls_used |= c_set
+        defined_used |= d_set
     holders = _holders(w)
     out, targets = [], {}
-    for addr_hex in sorted(set(CALL.findall(used)) - set(DEFINED.findall(used))):
+    for addr_hex in sorted(calls_used - defined_used):
         addr, name = int(addr_hex, 16), f"func_{addr_hex}"
         held = [o for o in holders.get(addr, ()) if o != image]
         in_other_slot = any(
@@ -2364,12 +2449,17 @@ HEADER_MACRO = re.compile(
 )
 
 
+@functools.cache
+def _header_macros(path: Path) -> tuple[tuple[str, str], ...]:
+    return tuple((m[1], m[2]) for m in HEADER_MACRO.finditer(_text(path)))
+
+
 def _expand_header_macros(txt: str, hdr_files: list[Path]) -> str:
     """Return ``txt`` plus bodies of header ``#define`` macros transitively referenced by ``txt``."""
     macros: dict[str, str] = {}
     for p in hdr_files:
-        for m in HEADER_MACRO.finditer(_text(p)):
-            macros[m[1]] = m[2]
+        for k, v in _header_macros(p):
+            macros[k] = v
     if not macros:
         return txt
     extra: list[str] = []
@@ -2377,7 +2467,7 @@ def _expand_header_macros(txt: str, hdr_files: list[Path]) -> str:
     frontier = txt
     for _ in range(4):
         added: list[str] = []
-        for ident in set(re.findall(r"\b[A-Za-z_]\w*\b", frontier)):
+        for ident in set(_IDENT.findall(frontier)):
             if ident in macros and ident not in seen:
                 seen.add(ident)
                 added.append(macros[ident])
@@ -2412,10 +2502,7 @@ def slot_data(
     lo, hi = w.ranges[image]
     statically = list(link_owners(root, image))
     static_set = set(statically)
-    files = included(root, sources)
-    decls = extern_data_declarations(
-        "\n".join(_text(p) for p in files if p.suffix == ".h")
-    )
+    decls = _headers_extern_data_decls(root, tuple(sources))
     own_defs = {obj.name for obj in inventory.get(image, ())} | w.globals.get(
         image, frozenset()
     )
@@ -2458,8 +2545,13 @@ def slot_data(
             name = f"D_{addr_hex}"
             if name not in own_defs:
                 candidates[name] = int(addr_hex, 16)
+        idents = set(_IDENT.findall(txt)) if named_addrs else set()
         for name, addr in named_addrs.items():
-            if re.search(rf"\b{re.escape(name)}\b", txt):
+            if (
+                name in idents
+                if _IDENT_FULL.fullmatch(name)
+                else re.search(rf"\b{re.escape(name)}\b", txt)
+            ):
                 candidates[name] = addr
 
         unit_macros: list[tuple[str, str]] = []
