@@ -473,7 +473,7 @@ def _parse_types_into(
             i += 1
         # Only file-scope definitions followed by optional attributes and `;` (skip inline member structs).
         if re.match(
-            r"\s*(?:(?:PACKED|ALIGNED\s*\([^)]*\)|__attribute__\s*\(\([^)]*\)\))\s*)*;",
+            r"\s*(?:(?:PACKED(?:_ATTR)?|ALIGNED\s*\([^)]*\)|__attribute__\s*\(\([^)]*\)\))\s*)*;",
             text[i:],
         ):
             tag_name = m[2]

@@ -46,7 +46,7 @@ ROW = re.compile(r"^(\w+)\s*=\s*\{([^\n]*)", re.M)
 ADDR = re.compile(r"addr\s*=\s*0x([0-9A-Fa-f]+)")
 INCLUDE = re.compile(r'^\s*#\s*include\s*[<"]([^>"]+)[>"]', re.M)
 WORDS = frozenset(
-    "static extern inline INLINE STATIC MATCH NON_MATCHING FAKE_MATCH MATCH_FAKE PACKED const volatile".split()
+    "static extern inline INLINE STATIC MATCH NON_MATCHING FAKE_MATCH MATCH_FAKE PACKED PACKED_BEGIN PACKED_ATTR PACKED_END const volatile".split()
 )
 KEYWORDS = frozenset("typedef struct union enum".split())
 
@@ -109,7 +109,7 @@ def top_statements(file: str, text: str) -> list[Stmt]:
                     "=" not in head
                     and "(" in head
                     and re.search(
-                        r"\)\s*(?:(?:__attribute__\s*\(\(.*?\)\)|ALIGNED\s*\([^)]*\)|PACKED)\s*)*\{\}$",
+                        r"\)\s*(?:(?:__attribute__\s*\(\(.*?\)\)|ALIGNED\s*\([^)]*\)|PACKED(?:_ATTR)?)\s*)*\{\}$",
                         head,
                     )
                 ):
@@ -126,7 +126,7 @@ def classify(file: str, line: int, head: str, end: str) -> Stmt | None:
     asm = re.fullmatch(r"INCLUDE_ASM\s*\(\s*(\w+)\s*\)", head)
     if asm:
         return Stmt(file, line, asm[1], "func", True, False, asm=True)
-    if not head or re.match(r"(?:typedef|#)", head):
+    if not head or re.match(r"(?:(?:PACKED_BEGIN|PACKED_END)\s+)*(?:typedef|#)", head):
         return None
     cut = head.split("=")[0] if "=" in head else head
     cut = re.sub(r"__attribute__\s*\(\(.*?\)\)", " ", cut)
