@@ -1756,6 +1756,7 @@ def _direct_includes(root: Path, path: Path) -> tuple[Path, ...]:
 @functools.cache
 def _included_cached(root: Path, sources: tuple[str, ...]) -> tuple[Path, ...]:
     from collections import deque
+
     seen: dict[Path, None] = {}
     todo = deque(_resolve_path(root / s) for s in sources)
     while todo:
