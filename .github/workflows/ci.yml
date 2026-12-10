@@ -5,9 +5,13 @@ name: ci
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - "**.md"
+      - "docs/**"
+      - "LICENSE*"
+      - "NOTICE"
+      - ".github/ISSUE_TEMPLATE/**"
   pull_request:
-  # A run on `main` writes the caches where every pull request can read them: GitHub scopes a cache
-  # to the branch that saved it, and a pull request's run saves under `refs/pull/<n>/merge`.
   schedule:
     - cron: "17 4 * * *"
   workflow_dispatch:
@@ -17,13 +21,9 @@ permissions:
 
 concurrency:
   group: ci-${{ github.ref }}
-  # Cancel superseded runs on feature branches and pull requests, never on main.
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
-  # A squash merge carries the file content the pull request's `disc-free` run already checked.
-  # Skip the push run when that check passed, unless core headers or checker scripts changed so
-  # `main` refreshes the shared `check-cache` for downstream pull requests.
   checked:
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
@@ -58,27 +58,25 @@ jobs:
 
   disc-free:
     needs: checked
-    # `checked` is skipped on a pull request, and a job that needs a skipped job is skipped too
-    # unless its condition calls a status function: without !cancelled() a pull request runs nothing.
     if: ${{ !cancelled() && needs.checked.outputs.skip != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
       contents: read
       pull-requests: read
+    env:
+      CCACHE_DIR: ${{ github.workspace }}/.ccache
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
-      # Docs-only pull requests skip the build steps.
       - id: changes
         name: Changes
         shell: bash
         run: |
           code=true
           if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
-            # The base commit and every commit of the pull request are in the clone (fetch-depth: 0).
             files=$(git diff --name-only "${{ github.event.pull_request.base.sha }}...HEAD") || files=unknown
             code=false
             if printf '%s\n' "$files" | grep -vE '^(.*\.md|docs/.*|LICENSE[^/]*|NOTICE|\.github/ISSUE_TEMPLATE/.*)$' >/dev/null; then code=true; fi
@@ -95,14 +93,23 @@ jobs:
       - if: steps.changes.outputs.code == 'true'
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
+          path: .venv
+          key: venv-${{ runner.os }}-${{ hashFiles('uv.lock', 'pyproject.toml') }}
+      - if: steps.changes.outputs.code == 'true'
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .ccache
+          key: ccache-native-${{ runner.os }}-${{ github.run_id }}
+          restore-keys: |
+            ccache-native-${{ runner.os }}-
+      - if: steps.changes.outputs.code == 'true'
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
           path: |
             toolchains/gcc-2.7.2-psx
             toolchains/psyq-compilers
             toolchains/psn00b_toolchain
           key: toolchain-${{ runner.os }}-${{ hashFiles('tools/setup.sh') }}
-      # `psx-plain` and `host-c32` each keep one small file per preprocessed source; a file's name
-      # covers the compiler, flags and preprocessed text, so a stale entry cannot pass a changed
-      # source. The 9 GB object cache beside them is not restored.
       - if: steps.changes.outputs.code == 'true'
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
@@ -114,10 +121,8 @@ jobs:
             check-cache-${{ runner.os }}-${{ hashFiles('tools/checks/psx_plain.py', 'tools/checks/host_c32.py', 'tools/setup.sh') }}-
             check-cache-${{ runner.os }}-
           save-always: true
-      # The compiler and tracked headers only: no SDK object is downloaded or built.
       - if: steps.changes.outputs.code == 'true'
         run: tools/setup.sh --dev --no-payloads --no-sdk
-      # clang-format, ninja, ruff, pyright and shellcheck come pinned from uv.lock; setup.sh also runs `cmake -G Ninja`.
       - if: steps.changes.outputs.code == 'true'
         run: echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
       - name: Compare with main
@@ -125,17 +130,12 @@ jobs:
         run: |
           git fetch --no-tags origin +main:refs/remotes/origin/main
           git update-ref refs/heads/main refs/remotes/origin/main
-      # dprint/check above covers Markdown, TOML and JSON; DPRINT=true makes the gate skip its second run.
       - if: steps.changes.outputs.code == 'true'
         env:
           DPRINT: "true"
-          # ubuntu-latest has four vCPUs. `check-plain` defaults to nproc/4 for a lane that shares a
-          # loaded host, which would leave this job one core and make its cold run ten minutes.
           HEAVY_JOBS: "4"
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
-        # The squash commit takes the pull request body as its message, so the gates read their
-        # waiver lines there. Fetched here so that a re-run sees an edited body.
         run: |
           if [ -n "$PR_NUMBER" ]; then
             PR_BODY=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" --jq '.body // ""')
@@ -146,4 +146,5 @@ jobs:
         if: failure() && steps.changes.outputs.code == 'true' && hashFiles('build/pre-push/*.log') != ''
         run: tail -n 40 build/pre-push/*.log
       - name: No SDK object in the tree
+        if: steps.changes.outputs.code == 'true'
         run: test -z "$(find . -path ./.venv -prune -o \( -iname '*.obj' -o -iname '*.lib' \) -print)"
