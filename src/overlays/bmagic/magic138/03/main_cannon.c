@@ -2,7 +2,7 @@
 #include "magic138_03.h"
 
 typedef struct BMagicMainCannonStepHandlers {
-    GuestCallback steps[3];
+    Callback steps[3];
 } BMagicMainCannonStepHandlers;
 
 static const BMagicMainCannonStepHandlers s_BMagicMainCannonShellStepHandlers;
@@ -92,7 +92,7 @@ MATCH static void BMagic_MainCannonShellUpdate(void) {
 
     handlers  = s_BMagicMainCannonShellStepHandlers;
     g_Scripts = BMAGIC_SCRIPT_TABLE;
-    SYS_DISPATCH_TASK_CELL(handlers.steps, step, g_Self);
+    SYS_DISPATCH_TASK(handlers.steps, step, g_Self);
     if (SELF(PartyMember)->header.flags & 0x1) {
         Area_AddActor();
     }
@@ -208,7 +208,7 @@ MATCH static void BMagic_MainCannonBlastUpdate(void) {
 
     handlers  = s_BMagicMainCannonBlastStepHandlers;
     g_Scripts = BATTLE_SCRIPT_TABLE;
-    SYS_DISPATCH_BYTE_CELL(handlers.steps, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         Area_AddGridActor();
     }
@@ -247,12 +247,11 @@ MATCH static void BMagic_MainCannonBlastPlay(void) {
 
 /* D_801EEC10 */
 static const BMagicMainCannonStepHandlers s_BMagicMainCannonShellStepHandlers = {
-    {GUEST_CELL(BMagic_MainCannonShellAim), GUEST_CELL(BMagic_MainCannonShellFly), GUEST_CELL(Effect_End)}
+    {BMagic_MainCannonShellAim, BMagic_MainCannonShellFly, Effect_End}
 };
 /* D_801EEC1C */
 static const BMagicMainCannonStepHandlers s_BMagicMainCannonBlastStepHandlers = {
-    {GUEST_CELL(BMagic_MainCannonBlastStart), GUEST_CELL(BMagic_MainCannonBlastPlay),
-     GUEST_CELL(Effect_TickDownAndClear)}
+    {BMagic_MainCannonBlastStart, BMagic_MainCannonBlastPlay, Effect_TickDownAndClear}
 };
 
 /* D_801EF72C */

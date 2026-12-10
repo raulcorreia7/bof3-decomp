@@ -468,10 +468,8 @@ extern const char g_ExceptionHexFormat[];
 
 /* The local UI modes (screen fades and wipes) UI_ModeDispatchLocal copies and runs, by local mode. */
 typedef struct UIModeLocalHandlers {
-    GuestCallback handlers[21];
+    Callback handlers[21];
 } UIModeLocalHandlers;
-
-ASSERT_SIZE(UIModeLocalHandlers, 0x54);
 
 extern const UIModeLocalHandlers   g_UIModeLocals;
 /* D_80149A5C */

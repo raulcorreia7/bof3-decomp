@@ -6,7 +6,7 @@ MATCH static void BMagic_SkillStrikeGrowUpdate(void) {
     BMagicSkillStrikeStepHandlers handlers;
 
     handlers = g_BMagicSkillStrikeGrowModeHandlers;
-    SYS_DISPATCH_TASK_CELL(handlers.steps, mode, g_Self);
+    SYS_DISPATCH_TASK(handlers.steps, mode, g_Self);
 }
 
 /* func_801EED5C */
@@ -52,7 +52,7 @@ MATCH static void BMagic_SkillStrikeGlowUpdate(void) {
     BMagicSkillStrikeModeHandlers handlers;
 
     handlers = g_BMagicSkillStrikeGlowModeHandlers;
-    SYS_DISPATCH_TASK_CELL(handlers.steps, mode, g_Self);
+    SYS_DISPATCH_TASK(handlers.steps, mode, g_Self);
 }
 
 /* func_801EF0B8 */
@@ -100,7 +100,7 @@ MATCH static void BMagic_SkillStrikeDashUpdate(void) {
     BMagicSkillStrikeStepHandlers handlers;
 
     handlers = g_BMagicSkillStrikeDashModeHandlers;
-    SYS_DISPATCH_TASK_CELL(handlers.steps, mode, g_Self);
+    SYS_DISPATCH_TASK(handlers.steps, mode, g_Self);
 }
 
 /* func_801EF3F0 */
@@ -156,7 +156,7 @@ MATCH static void BMagic_SkillStrikeGrowUpdate_801EF75C(void) {
     BMagicSkillStrikeStepHandlers handlers;
 
     handlers = g_BMagicSkillStrikeSurgeModeHandlers;
-    SYS_DISPATCH_TASK_CELL(handlers.steps, mode, g_Self);
+    SYS_DISPATCH_TASK(handlers.steps, mode, g_Self);
 }
 
 /* func_801EF7C8 */
@@ -199,7 +199,7 @@ MATCH static void BMagic_SkillStrikeThreeBlowsUpdate(void) {
     BMagicSkillStrikeModeHandlers handlers;
 
     handlers = g_BMagicSkillStrikeThreeBlowsStepHandlers;
-    SYS_DISPATCH_TASK_CELL(handlers.steps, mode, g_Self);
+    SYS_DISPATCH_TASK(handlers.steps, mode, g_Self);
 }
 
 /* Shared code, placed here for link order. */
@@ -245,7 +245,7 @@ MATCH static void BMagic_SkillStrikeUpdate(void) {
     BMagicSkillStrikeModeHandlers handlers;
 
     handlers = g_BMagicSkillStrikeModeHandlers;
-    SYS_DISPATCH_TASK_CELL(handlers.steps, mode, g_Self);
+    SYS_DISPATCH_TASK(handlers.steps, mode, g_Self);
 }
 
 /* func_801EFD90 */
@@ -499,7 +499,7 @@ MATCH void BMagic_SkillStrikeEffectUpdate(void) {
     BMagicSkillStrikeStepHandlers handlers;
 
     handlers = g_BMagicSkillStrikeStepHandlers;
-    SYS_DISPATCH_TASK_CELL(handlers.steps, step, g_Self);
+    SYS_DISPATCH_TASK(handlers.steps, step, g_Self);
 }
 
 /* func_801F09D0 */

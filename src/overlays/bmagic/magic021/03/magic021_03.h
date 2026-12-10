@@ -13,16 +13,16 @@ extern BattleEffect D_801EFE14[];
 #define BMAGIC_EFFECT_COUNT 64
 
 typedef struct BMagicBonebreakStepHandlers {
-    GuestCallback steps[3];
+    Callback steps[3];
 } BMagicBonebreakStepHandlers;
 
-ASSERT_SIZE(BMagicBonebreakStepHandlers, 0x0C);
+ASSERT_PSX_SIZE(BMagicBonebreakStepHandlers, 0x0C);
 
 typedef struct BMagicBonebreakSequenceStepHandlers {
-    GuestCallback steps[6];
+    Callback steps[6];
 } BMagicBonebreakSequenceStepHandlers;
 
-ASSERT_SIZE(BMagicBonebreakSequenceStepHandlers, 0x18);
+ASSERT_PSX_SIZE(BMagicBonebreakSequenceStepHandlers, 0x18);
 
 /* D_801EEC04 */
 extern BMagicBonebreakStepHandlers g_BMagicBonebreakStepHandlers;

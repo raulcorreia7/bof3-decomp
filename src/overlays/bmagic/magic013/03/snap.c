@@ -2,7 +2,7 @@
 #include "magic013_03.h"
 
 typedef struct BMagicSnapStepHandlers {
-    GuestCallback steps[4];
+    Callback steps[4];
 } BMagicSnapStepHandlers;
 
 static const BMagicSnapStepHandlers s_BMagicSnapStepHandlers;
@@ -26,7 +26,7 @@ MATCH static void BMagic_SnapTask(void) {
     PartyMember*           saved_battler;
     u8                     i;
 
-    SYS_DISPATCH_BYTE_CELL(handlers.steps, SELF(PartyMember)->header.mode);
+    SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
 
     BMAGIC_RUN_EFFECT_SLOTS(BMAGIC_EFFECT_SLOTS, BMagic_SnapSlotUpdate);
 }
@@ -380,8 +380,7 @@ MATCH static void BMagic_SnapSparkDraw(void) {
 
 /* D_801EEC04 */
 static const BMagicSnapStepHandlers s_BMagicSnapStepHandlers = {
-    {GUEST_CELL(BMagic_SnapStart), GUEST_CELL(Effect_Pause), GUEST_CELL(BMagic_SnapBuff),
-     GUEST_CELL(Effect_StartOnZeroTick)}
+    {BMagic_SnapStart, Effect_Pause, BMagic_SnapBuff, Effect_StartOnZeroTick}
 };
 
 /* D_801F03BC */

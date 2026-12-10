@@ -2,4 +2,4 @@
 
 /* D_801EEC00 */
 MagicModule g_BMagicModule = {
-    0x173, {{GUEST_CELL(BMagic_PurifyStart), GUEST_CELL(BMagic_PurifyGlow), GUEST_CELL(BMagic_PurifyFadeDown)}}};
+    0x173, {{(Callback)BMagic_PurifyStart, (Callback)BMagic_PurifyGlow, (Callback)BMagic_PurifyFadeDown}}};

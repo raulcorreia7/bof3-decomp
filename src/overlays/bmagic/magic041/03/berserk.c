@@ -2,11 +2,11 @@
 #include "magic041_03.h"
 
 typedef struct BMagicBerserkRingStepHandlers {
-    GuestCallback steps[3];
+    Callback steps[3];
 } BMagicBerserkRingStepHandlers;
 
 typedef struct BMagicBerserkGlowStepHandlers {
-    GuestCallback steps[4];
+    Callback steps[4];
 } BMagicBerserkGlowStepHandlers;
 
 static const BMagicBerserkRingStepHandlers s_BMagicBerserkRingStepHandlers;
@@ -103,7 +103,7 @@ MATCH static void BMagic_BerserkRingUpdate(void) {
     BMagicBerserkRingStepHandlers handlers;
 
     handlers = s_BMagicBerserkRingStepHandlers;
-    SYS_DISPATCH_BYTE_CELL(handlers.steps, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (ACTOR_IN_USE(*SELF(PartyMember)) && SELF(PartyMember)->header.step != 0) {
         BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_BerserkRingDraw);
     }
@@ -156,7 +156,7 @@ MATCH static void BMagic_BerserkGlowUpdate(void) {
     BMagicBerserkGlowStepHandlers handlers;
 
     handlers = s_BMagicBerserkGlowStepHandlers;
-    SYS_DISPATCH_BYTE_CELL(handlers.steps, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (ACTOR_IN_USE(*SELF(PartyMember)) && SELF(PartyMember)->header.step != 0) {
         BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_BerserkGlowDraw);
     }
@@ -278,12 +278,11 @@ MATCH static void BMagic_BerserkGlowDraw(void) {
 
 /* D_801EEC1C */
 static const BMagicBerserkRingStepHandlers s_BMagicBerserkRingStepHandlers = {
-    {GUEST_CELL(BMagic_BerserkRingStart), GUEST_CELL(BMagic_BerserkRingGrow), GUEST_CELL(BMagic_BerserkRingFade)}
+    {BMagic_BerserkRingStart, BMagic_BerserkRingGrow, BMagic_BerserkRingFade}
 };
 /* D_801EEC28 */
 static const BMagicBerserkGlowStepHandlers s_BMagicBerserkGlowStepHandlers = {
-    {GUEST_CELL(BMagic_BerserkGlowStart), GUEST_CELL(Effect_CountUpByTwoAndStep), GUEST_CELL(Effect_NextStepOnLastTick),
-     GUEST_CELL(Effect_TickOnTimerZero)}
+    {BMagic_BerserkGlowStart, Effect_CountUpByTwoAndStep, Effect_NextStepOnLastTick, Effect_TickOnTimerZero}
 };
 
 /* D_801EFD8C */

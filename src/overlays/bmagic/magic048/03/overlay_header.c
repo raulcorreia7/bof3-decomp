@@ -2,5 +2,5 @@
 
 /* D_801EEC00 */
 MagicModule g_BMagicModule = {0x15B,
-                              {{GUEST_CELL(BMagic_DreamBreathStart), GUEST_CELL(Effect_CountDownTimerQueueEffect),
-                                GUEST_CELL(Effect_MarkDamagedOnZeroTick)}}};
+                              {{(Callback)BMagic_DreamBreathStart, (Callback)Effect_CountDownTimerQueueEffect,
+                                (Callback)Effect_MarkDamagedOnZeroTick}}};

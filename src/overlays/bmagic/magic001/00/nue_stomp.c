@@ -15,27 +15,25 @@ static void BMagic_NueStompChildStomp(void);
 static void BMagic_NueStompFall(void);
 
 typedef struct BMagicNueStompChildStepHandlers {
-    GuestCallback steps[11];
+    Callback steps[11];
 } BMagicNueStompChildStepHandlers;
 
 typedef struct BMagicNueStompJumpStepHandlers {
-    GuestCallback steps[3];
+    Callback steps[3];
 } BMagicNueStompJumpStepHandlers;
 
 /* D_801EEC10 */
 static const BMagicNueStompChildStepHandlers s_BMagicNueStompChildStepHandlers = {
-    {GUEST_CELL(BMagic_NueStompChildBegin), GUEST_CELL(BMagic_NueStompChildLeap), GUEST_CELL(BMagic_NueStompChildRise),
-     GUEST_CELL(BMagic_NueStompChildDrop), GUEST_CELL(BMagic_NueStompChildCrouch),
-     GUEST_CELL(BMagic_NueStompChildBounce), GUEST_CELL(BMagic_NueStompFall), GUEST_CELL(BMagic_NueStompChildStomp),
-     GUEST_CELL(BMagic_NueStompChildLand), GUEST_CELL(BMagic_NueStompChildDim), GUEST_CELL(BMagic_NueStompChildFade)}
+    {BMagic_NueStompChildBegin, BMagic_NueStompChildLeap, BMagic_NueStompChildRise, BMagic_NueStompChildDrop,
+     BMagic_NueStompChildCrouch, BMagic_NueStompChildBounce, BMagic_NueStompFall, BMagic_NueStompChildStomp,
+     BMagic_NueStompChildLand, BMagic_NueStompChildDim, BMagic_NueStompChildFade}
 };
 static void BMagic_NueStompEndWhenChildDone_801EFA14(void);
 static void BMagic_NueStompJumpStart(void);
 
 /* D_801EEC3C */
 static const BMagicNueStompJumpStepHandlers s_BMagicNueStompJumpStepHandlers = {
-    {GUEST_CELL(BMagic_NueStompJumpStart), GUEST_CELL(BMagic_NueStompEndWhenChildDone_801EFA14),
-     GUEST_CELL(Effect_StartPlaying_801EFA84)}
+    {BMagic_NueStompJumpStart, BMagic_NueStompEndWhenChildDone_801EFA14, Effect_StartPlaying_801EFA84}
 };
 static void BMagic_NueStompJumpChildBegin(void);
 static void BMagic_NueStompJumpChildDim(void);
@@ -268,7 +266,7 @@ MATCH static void BMagic_NueStompJumpTask(void) {
     BMagicNueStompJumpStepHandlers handlers;
 
     handlers = s_BMagicNueStompJumpStepHandlers;
-    SYS_DISPATCH_TASK_CELL(handlers.steps, mode, g_Self);
+    SYS_DISPATCH_TASK(handlers.steps, mode, g_Self);
 }
 
 /* Copy the active battler into a new effect as BMagic_NueStompStart does. */

@@ -17,7 +17,7 @@ MATCH void Battle_UpdatePanel(void) {
     ModeHandlers8 handlers;
 
     handlers = g_BattlePanelModeHandlers;
-    CALL_GUEST(handlers.modes[g_UIPanelCurrent->mode])();
+    handlers.modes[g_UIPanelCurrent->mode]();
 }
 
 /* func_801E90FC */
@@ -25,7 +25,7 @@ MATCH void Battle_UpdatePartyPanel(void) {
     StepHandlers3 handlers;
 
     handlers = g_BattlePartyPanelStepHandlers;
-    CALL_GUEST(handlers.steps[BATTLE_PANEL_TASK->state])();
+    handlers.steps[BATTLE_PANEL_TASK->state]();
 }
 
 /* func_801E915C */
@@ -56,7 +56,7 @@ MATCH void Battle_UpdateMenuRowsPanel(void) {
     StepHandlers3 handlers;
 
     handlers = g_BattleMenuRowsPanelStepHandlers;
-    CALL_GUEST(handlers.steps[BATTLE_PANEL_TASK->state])();
+    handlers.steps[BATTLE_PANEL_TASK->state]();
 }
 
 /* func_801E925C */
@@ -131,7 +131,7 @@ MATCH void func_801E943C(void) {
     StepHandlers3 handlers;
 
     handlers = D_801D0FB8;
-    CALL_GUEST(handlers.steps[BATTLE_PANEL_TASK->state])();
+    handlers.steps[BATTLE_PANEL_TASK->state]();
 }
 
 MATCH void func_801E949C(void) {
@@ -144,7 +144,7 @@ MATCH void func_801E94D0(void) {
     StepHandlers3 handlers;
 
     handlers = D_801D0FC4;
-    CALL_GUEST(handlers.steps[BATTLE_PANEL_TASK->state])();
+    handlers.steps[BATTLE_PANEL_TASK->state]();
 }
 
 /* func_801E9530 */
@@ -295,7 +295,7 @@ MATCH void Battle_UpdateMemberPanel(void) {
     u8*           cell;
 
     handlers = g_BattleMemberPanelStepHandlers;
-    CALL_GUEST(handlers.steps[BATTLE_PANEL_TASK->state])();
+    handlers.steps[BATTLE_PANEL_TASK->state]();
     cell = g_Game.members[0].chr.name + BATTLE_PANEL_TASK->selection.slot * sizeof(PartyMember);
     Battle_DispatchPanelTaskStep((((u8*)g_UIPanelCurrent) + 0xB), (cell + 0x1C), (((u8*)g_UIPanelCurrent) + 0x1C),
                                  (((u8*)g_UIPanelCurrent) + 0x14), (cell + 0x14), (((u8*)g_UIPanelCurrent) + 0xD),
@@ -560,7 +560,7 @@ MATCH void Battle_UpdateEventPanel(void) {
     u8            index;
 
     handlers = g_BattleEventPanelStepHandlers;
-    CALL_GUEST(handlers.steps[g_UIPanelCurrent->state])();
+    handlers.steps[g_UIPanelCurrent->state]();
     Battle_DrawMessagePanelFrame(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy);
     index = BATTLE_PANEL_TASK->selection.slot;
     UI_TextDraw((g_UIPanelCurrent->pos.vx + 4), (g_UIPanelCurrent->pos.vy + 3), g_BattleEventSlots[index].text_style,
@@ -602,7 +602,7 @@ MATCH void Battle_SlideOutEventPanel(void) {
 MATCH void Battle_UpdateMessagePanel(void) {
     StepHandlers4 table = g_BattleMessagePanelStepHandlers;
 
-    CALL_GUEST(table.steps[g_UIPanelCurrent->state])();
+    table.steps[g_UIPanelCurrent->state]();
 }
 
 /* func_801EA848 */

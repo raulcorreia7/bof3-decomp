@@ -9,10 +9,10 @@ extern u8 D_801EC2E4;
 /* The scratchpad base read as a halfword: the radius the range test uses. */
 
 typedef struct BMagicSanctuaryStepHandlers {
-    GuestCallback steps[3];
+    Callback steps[3];
 } BMagicSanctuaryStepHandlers;
 
-ASSERT_SIZE(BMagicSanctuaryStepHandlers, 0x0C);
+ASSERT_PSX_SIZE(BMagicSanctuaryStepHandlers, 0x0C);
 
 /* D_801EEC04 */
 extern BMagicSanctuaryStepHandlers       g_BMagicSanctuaryStepHandlers;

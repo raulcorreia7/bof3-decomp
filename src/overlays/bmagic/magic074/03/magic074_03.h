@@ -6,10 +6,10 @@
 #include "overlays/bmagic/bmagic.h"
 
 typedef struct BMagicVigorStepHandlers {
-    GuestCallback steps[6];
+    Callback steps[6];
 } BMagicVigorStepHandlers;
 
-ASSERT_SIZE(BMagicVigorStepHandlers, 0x18);
+ASSERT_PSX_SIZE(BMagicVigorStepHandlers, 0x18);
 
 /* D_801EEC04 */
 extern const BMagicVigorStepHandlers g_BMagicVigorRunStepHandlers;

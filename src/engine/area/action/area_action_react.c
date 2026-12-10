@@ -96,5 +96,5 @@ MATCH void AreaAction_UpdateAltSteps(void) {
 
     actor = SELF(Actor);
     table = g_AreaActionAltStepHandlers;
-    CALL_GUEST(table.steps[actor->vars[1]])();
+    table.steps[actor->vars[1]]();
 }

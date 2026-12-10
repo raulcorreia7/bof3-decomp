@@ -72,18 +72,18 @@ ASSERT_SIZE(BattleEffectTargetColumn, sizeof(BattleEffect));
 #define BMAGIC_DISPATCH_STEPS_GRID_IF_RUNNING(Type, table)                             \
     Type handlers;                                                                     \
     handlers = (table);                                                                \
-    SYS_DISPATCH_BYTE_CELL(handlers.steps, SELF(PartyMember)->header.step);            \
+    SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);                 \
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) { \
         Area_AddGridActor();                                                           \
     }
 
 /* Run a copied step handler table, then queue the grid actor while alive. */
-#define BMAGIC_DISPATCH_STEPS_GRID_IF_ALIVE(Type, table)                    \
-    Type handlers;                                                          \
-    handlers = (table);                                                     \
-    SYS_DISPATCH_BYTE_CELL(handlers.steps, SELF(PartyMember)->header.step); \
-    if (SELF(PartyMember)->header.flags != 0) {                             \
-        Area_AddGridActor();                                                \
+#define BMAGIC_DISPATCH_STEPS_GRID_IF_ALIVE(Type, table)               \
+    Type handlers;                                                     \
+    handlers = (table);                                                \
+    SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step); \
+    if (SELF(PartyMember)->header.flags != 0) {                        \
+        Area_AddGridActor();                                           \
     }
 
 /* Run the step handler the table gives, then call draw while running. */
@@ -197,9 +197,9 @@ typedef Pos2 BMagicTrailPoint;
 #define BMAGIC_TICK_EFFECT_WORK() (g_BattleEffectBattler->param.timer--)
 
 /* Kept: as an inline taking the table by value the frame is 56 bytes where retail has 48 (func_801EEC1C in magic086). */
-#define BMAGIC_DISPATCH_STEP_HANDLERS(table, field)        \
-    handlers = (table);                                    \
-    CALL_GUEST(handlers.steps[SELF(PartyMember)->field])()
+#define BMAGIC_DISPATCH_STEP_HANDLERS(table, field) \
+    handlers = (table);                             \
+    handlers.steps[SELF(PartyMember)->field]()
 
 /* Copy the active battler's work image into a free effect slot. */
 #define BMAGIC_ALLOC_BATTLER_EFFECT()                              \
@@ -325,40 +325,40 @@ static inline void BMagic_AdvanceEffectStep(u8 limit) {
     } while (0)
 
 typedef struct BMagicDrawRingsStepHandlers {
-    GuestCallback steps[3];
+    Callback steps[3];
 } BMagicDrawRingsStepHandlers;
 
-ASSERT_SIZE(BMagicDrawRingsStepHandlers, 0x0C);
+ASSERT_PSX_SIZE(BMagicDrawRingsStepHandlers, 0x0C);
 
 typedef struct BMagicBreathStepHandlers {
-    GuestCallback steps[3];
+    Callback steps[3];
 } BMagicBreathStepHandlers;
 
-ASSERT_SIZE(BMagicBreathStepHandlers, 0x0C);
+ASSERT_PSX_SIZE(BMagicBreathStepHandlers, 0x0C);
 
 typedef struct BMagicRingStepHandlers {
-    GuestCallback steps[4];
+    Callback steps[4];
 } BMagicRingStepHandlers;
 
-ASSERT_SIZE(BMagicRingStepHandlers, 0x10);
+ASSERT_PSX_SIZE(BMagicRingStepHandlers, 0x10);
 
 typedef struct BMagicCastStepHandlers {
-    GuestCallback steps[4];
+    Callback steps[4];
 } BMagicCastStepHandlers;
 
-ASSERT_SIZE(BMagicCastStepHandlers, 0x10);
+ASSERT_PSX_SIZE(BMagicCastStepHandlers, 0x10);
 
 typedef struct BMagicEffectStepHandlers {
-    GuestCallback steps[5];
+    Callback steps[5];
 } BMagicEffectStepHandlers;
 
-ASSERT_SIZE(BMagicEffectStepHandlers, 0x14);
+ASSERT_PSX_SIZE(BMagicEffectStepHandlers, 0x14);
 
 typedef struct BMagicSequenceModeHandlers {
-    GuestCallback steps[6];
+    Callback steps[6];
 } BMagicSequenceModeHandlers;
 
-ASSERT_SIZE(BMagicSequenceModeHandlers, 0x18);
+ASSERT_PSX_SIZE(BMagicSequenceModeHandlers, 0x18);
 
 /* The step handlers Effect_DrawRings runs, indexed by header.step (byte 0x02). */
 /* D_801EEC1C (magic076), D_801EEC2C (magic169) */

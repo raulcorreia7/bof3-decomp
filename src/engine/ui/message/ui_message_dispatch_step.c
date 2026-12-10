@@ -6,5 +6,5 @@ MATCH void UI_MessageDispatchStep(void) {
     StepHandlers16 table;
 
     table = g_UIMessageStepHandlers;
-    CALL_GUEST(table.steps[g_UIMessageWindow.step_id - 0x80])();
+    table.steps[g_UIMessageWindow.step_id - 0x80]();
 }

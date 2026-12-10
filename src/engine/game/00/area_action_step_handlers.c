@@ -2,8 +2,7 @@
 
 /* D_80195ED4 */
 AreaActionStepHandlers g_AreaActionStepHandlers = {
-    GUEST_CELL(AreaAction_RollStep), GUEST_CELL(AreaAction_ShowSmallZenny), GUEST_CELL(AreaAction_ShowLargeZenny),
-    GUEST_CELL(AreaAction_End),      GUEST_CELL(AreaAction_WaitMessage),
+    AreaAction_RollStep, AreaAction_ShowSmallZenny, AreaAction_ShowLargeZenny, AreaAction_End, AreaAction_WaitMessage,
 };
 
 /* D_80195EE8 */

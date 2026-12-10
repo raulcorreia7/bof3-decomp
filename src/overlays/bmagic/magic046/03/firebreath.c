@@ -2,7 +2,7 @@
 #include "magic046_03.h"
 
 typedef struct BMagicFirebreathMoteStepHandlers {
-    GuestCallback steps[3];
+    Callback steps[3];
 } BMagicFirebreathMoteStepHandlers;
 
 static const BMagicFirebreathMoteStepHandlers s_BMagicFirebreathMoteStepHandlers;
@@ -69,7 +69,7 @@ MATCH static void BMagic_FirebreathUpdate(void) {
     MagicModuleStepHandlers handlers;
 
     handlers = g_BMagicModule.steps;
-    SYS_DISPATCH_TASK_CELL(handlers.steps, step, g_Self);
+    SYS_DISPATCH_TASK(handlers.steps, step, g_Self);
 }
 
 /* func_801EF014 */
@@ -143,7 +143,7 @@ MATCH static void BMagic_FirebreathMoteUpdate(void) {
     BMagicFirebreathMoteStepHandlers handlers;
 
     handlers = s_BMagicFirebreathMoteStepHandlers;
-    SYS_DISPATCH_BYTE_CELL(handlers.steps, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         BMagic_FirebreathMoteSetMatrix();
         BMagic_FirebreathMoteDrawFlare();
@@ -331,8 +331,7 @@ MATCH static void BMagic_FirebreathMoteDrawFlare(void) {
 
 /* D_801EEC1C */
 static const BMagicFirebreathMoteStepHandlers s_BMagicFirebreathMoteStepHandlers = {
-    {GUEST_CELL(BMagic_FirebreathMoteStart), GUEST_CELL(BMagic_FirebreathMoteFlow),
-     GUEST_CELL(BMagic_FirebreathMoteFade)}
+    {BMagic_FirebreathMoteStart, BMagic_FirebreathMoteFlow, BMagic_FirebreathMoteFade}
 };
 
 /* D_801EFF34 */

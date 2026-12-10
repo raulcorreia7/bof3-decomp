@@ -58,7 +58,7 @@ MATCH static void Boss_RunBarrageEffect(void) {
     ModeHandlers10 handlers;
 
     handlers = D_800C1804;
-    CALL_GUEST(handlers.modes[SELF(PartyMember)->header.mode])();
+    handlers.modes[SELF(PartyMember)->header.mode]();
 }
 
 /* func_800C1A54 */
@@ -153,7 +153,7 @@ MATCH static void Boss_StepDropProjectile(void) {
     StepHandlers3 handlers;
 
     handlers = D_800C182C;
-    CALL_GUEST(handlers.steps[SELF(PartyMember)->header.step])();
+    handlers.steps[SELF(PartyMember)->header.step]();
     if (ACTOR_IN_USE(*SELF(PartyMember))) {
         Script_AnimStepLoop();
         Area_AddGridActor();

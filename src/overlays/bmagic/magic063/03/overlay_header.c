@@ -3,7 +3,6 @@
 static EMIModuleId                                            s_BMagicModuleId = 0x167;
 /* D_801EEC04 */
 BMagicSuddenDeathStepHandlers g_BMagicSuddenDeathStepHandlers ALIGNED(4)       = {
-    {GUEST_CELL(BMagic_SuddenDeathTargetStart), GUEST_CELL(BMagic_SuddenDeathTargetWait),
-     GUEST_CELL(BMagic_SuddenDeathTargetEnd), GUEST_CELL(BMagic_SuddenDeathBurstSpawn),
-     GUEST_CELL(Effect_EndOnZeroTick)}
+    {(Callback)BMagic_SuddenDeathTargetStart, (Callback)BMagic_SuddenDeathTargetWait,
+     (Callback)BMagic_SuddenDeathTargetEnd, (Callback)BMagic_SuddenDeathBurstSpawn, (Callback)Effect_EndOnZeroTick}
 };

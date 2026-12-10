@@ -6,16 +6,16 @@
 #include "overlays/bmagic/bmagic.h"
 
 typedef struct BMagicBenedictionStepHandlers {
-    GuestCallback steps[4];
+    Callback steps[4];
 } BMagicBenedictionStepHandlers;
 
-ASSERT_SIZE(BMagicBenedictionStepHandlers, 0x10);
+ASSERT_PSX_SIZE(BMagicBenedictionStepHandlers, 0x10);
 
 typedef struct BMagicBenedictionSequenceStepHandlers {
-    GuestCallback steps[6];
+    Callback steps[6];
 } BMagicBenedictionSequenceStepHandlers;
 
-ASSERT_SIZE(BMagicBenedictionSequenceStepHandlers, 0x18);
+ASSERT_PSX_SIZE(BMagicBenedictionSequenceStepHandlers, 0x18);
 
 /* D_801EEC04 */
 extern BMagicBenedictionStepHandlers         g_BMagicBenedictionStepHandlers;

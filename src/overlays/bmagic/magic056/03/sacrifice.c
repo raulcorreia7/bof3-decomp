@@ -2,7 +2,7 @@
 #include "magic056_03.h"
 
 typedef struct BMagicSacrificeCloneStepHandlers {
-    GuestCallback steps[9];
+    Callback steps[9];
 } BMagicSacrificeCloneStepHandlers;
 
 static const BMagicSacrificeCloneStepHandlers s_BMagicSacrificeCloneStepHandlers;
@@ -420,10 +420,9 @@ MATCH static void Effect_End(void) {
 
 /* D_801EEC10 */
 static const BMagicSacrificeCloneStepHandlers s_BMagicSacrificeCloneStepHandlers = {
-    {GUEST_CELL(BMagic_SacrificeCloneStart), GUEST_CELL(Effect_PrimeTintOnScriptReady),
-     GUEST_CELL(BMagic_SacrificeCloneHide), GUEST_CELL(BMagic_SacrificeCloneShow),
-     GUEST_CELL(BMagic_SacrificeCloneCast), GUEST_CELL(BMagic_SacrificeCloneHold),
-     GUEST_CELL(BMagic_SacrificeCloneVanish), GUEST_CELL(BMagic_SacrificeCloneReturn), GUEST_CELL(Effect_End)}
+    {BMagic_SacrificeCloneStart, Effect_PrimeTintOnScriptReady, BMagic_SacrificeCloneHide, BMagic_SacrificeCloneShow,
+     BMagic_SacrificeCloneCast, BMagic_SacrificeCloneHold, BMagic_SacrificeCloneVanish, BMagic_SacrificeCloneReturn,
+     Effect_End}
 };
 
 /* D_801F0744 */
