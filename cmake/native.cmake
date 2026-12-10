@@ -49,7 +49,7 @@ if(CMAKE_C_COMPILER AND DECOMP_PYTHON)
     set_property(SOURCE "${_wrapper}" PROPERTY INCLUDE_DIRECTORIES "${_unit_dir}")
   endforeach()
   set(_native_errors
-    $<$<NOT:$<C_COMPILER_ID:MSVC>>:-funsigned-char -Werror=int-conversion
+    $<$<NOT:$<C_COMPILER_ID:MSVC>>:-funsigned-char -fwrapv -Werror=int-conversion
       -Werror=incompatible-pointer-types -Werror=return-type -Werror=implicit-function-declaration>
     $<$<C_COMPILER_ID:GNU>:-Werror=discarded-qualifiers>
     $<$<C_COMPILER_ID:Clang,AppleClang>:-Werror=incompatible-pointer-types-discards-qualifiers -Werror=return-mismatch>

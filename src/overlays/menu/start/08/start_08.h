@@ -112,24 +112,36 @@ ASSERT_OFFSET(CampMenuStepCounter, rows, 0);
 ASSERT_SIZE(CampMenuStepCounter, 2);
 
 /* Packed copy wrappers for the six config-menu row label strings (Msg Speed, Window Clr, Background, Sound, Autorun, Controller). */
+PACKED_BEGIN
+
 typedef struct MenuConfigMediumLabel {
     s32 words[2]; /* 0x00 */
     s8  tail[2];  /* 0x08 */
-} PACKED MenuConfigMediumLabel;
+} PACKED_ATTR MenuConfigMediumLabel;
+
+PACKED_END
 
 ASSERT_SIZE(MenuConfigMediumLabel, 0x0A);
+
+PACKED_BEGIN
 
 typedef struct MenuConfigLongLabel {
     s32 words[2]; /* 0x00 */
     s8  tail[3];  /* 0x08 */
-} PACKED MenuConfigLongLabel;
+} PACKED_ATTR MenuConfigLongLabel;
+
+PACKED_END
 
 ASSERT_SIZE(MenuConfigLongLabel, 0x0B);
+
+PACKED_BEGIN
 
 typedef struct MenuConfigShortLabel {
     s32 word;    /* 0x00 */
     s8  tail[2]; /* 0x04 */
-} PACKED MenuConfigShortLabel;
+} PACKED_ATTR MenuConfigShortLabel;
+
+PACKED_END
 
 ASSERT_SIZE(MenuConfigShortLabel, 0x06);
 
