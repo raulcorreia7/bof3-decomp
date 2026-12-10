@@ -16,11 +16,6 @@ kind = "cast-function-type"
 reason = "CdSyncCallback expects CdlCB (u_char, u_char*) but CD_OnSync takes s32 status; narrowing CD_OnSync to u_char grows it from 0x48 to 0x4C (first diff at +0x0: li v1,7 becomes li a2,7)"
 
 [[kept]]
-file = "src/engine/game/00/data.c"
-kind = "cast-function-type"
-reason = "g_SceneObjects holds SceneActorCallback (void(*)(void*, void*)) entries alongside overlay-shared addresses (func_801F2C04, func_801F3A6C) and func_801A8714 whose declarations return s32 (area_run_cell_hook reads the result; func_801A8714 emits move v0,zero)"
-
-[[kept]]
 file = "src/engine/sound/xa/xa.c"
 name = "SND_XAStartStream"
 kind = "cast-function-type"
@@ -157,18 +152,6 @@ file = "src/overlays/battle/battle/15/battle_menu_draw.c"
 name = "Battle_DrawAPPanel"
 kind = "cast-function-type"
 reason = "retail passes a fourth word to UI_CursorDraw (three parameters) and unmasked coordinates; a plain call drops the word and adds the masks"
-
-[[kept]]
-file = "src/overlays/bmagic/magic086/03/barrier.c"
-name = "BMagic_BarrierRingUpdate"
-kind = "uninitialized"
-reason = "BMagic_BarrierRingDraw (inlined into BMagic_BarrierRingUpdate) passes x and y set in the matching else arm across RotTransPers4; initializing them grows BMagic_BarrierRingDraw from 0x658 to 0x660 (first difference at +0x4: sw s8,104(sp) for sw ra,108(sp))"
-
-[[kept]]
-file = "src/overlays/bmagic/magic086/03/barrier.c"
-name = "BMagic_BarrierSparkDraw"
-kind = "uninitialized"
-reason = "x and y are set and read under the same test ((i & 7) == spark or next, step 0 negated); the compiler cannot see the two tests agree, and since the SDK long became s32 it reports the read"
 
 [[kept]]
 file = "src/overlays/bmagic/magic150/03/eye_beam.c"

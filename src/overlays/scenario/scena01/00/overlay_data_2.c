@@ -31,6 +31,7 @@ SceneActorCell g_SceneWoodsActorHandlers[18] ALIGNED(4) = {GUEST_CELL_AS(SceneAc
                                                            GUEST_CELL_AS(SceneActorCallback, Scene_DepartToFarm)};
 /* D_801FE350 */
 u8 g_SceneWoodsCellTriggers[12] ALIGNED(4) = {0x08, 0x32, 0x16, 0x07, 0x02, 0x08, 0x32, 0x16, 0x07, 0x02, 0x00, 0x00};
+/* D_801FE35C */
 SceneTriggerCell g_SceneWoodsCellHandlers[2] ALIGNED(4) = {
     GUEST_CELL_AS(SceneTriggerCallback, Scene_BunyanPlateBegin),
     GUEST_CELL_AS(SceneTriggerCallback, Scene_BunyanPlateBegin),

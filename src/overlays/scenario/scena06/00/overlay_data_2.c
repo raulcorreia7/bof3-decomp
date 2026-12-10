@@ -24,6 +24,7 @@ ActorMovementCell g_SceneJumpCallbacks[3] ALIGNED(4)  = {GUEST_CELL_AS(ActorMove
 /* D_801FE478 */
 u8                g_SceneRhapalaCells[20] ALIGNED(4)  = {0x4D, 0x5D, 0x34, 0x01, 0x02, 0x4D, 0x5E, 0x34, 0x01, 0x02,
                                                          0x4D, 0x5D, 0x2E, 0x01, 0x02, 0x4D, 0x74, 0x06, 0x01, 0x02};
+/* D_801FE48C */
 SceneTriggerCell  g_SceneRhapalaHooks[4] ALIGNED(4)   = {
     GUEST_CELL_AS(SceneTriggerCallback, Scene_CheckFlameChrysm),
     GUEST_CELL_AS(SceneTriggerCallback, Scene_ModeIdle_801FDE2C),

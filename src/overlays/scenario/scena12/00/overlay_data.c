@@ -19,6 +19,7 @@ SceneActorCell   g_SceneActorDispatch[15] ALIGNED(4)  = {GUEST_CELL_AS(SceneActo
 /* D_801FD228 */
 u8               g_SceneTriggerCells[20] ALIGNED(4)   = {0x88, 0x09, 0x59, 0x87, 0x02, 0x88, 0x09, 0x5A, 0x87, 0x02,
                                                          0x88, 0x09, 0x5B, 0x87, 0x02, 0xBC, 0x0F, 0x3B, 0x01, 0x02};
+/* D_801FD23C */
 SceneTriggerCell g_SceneTriggerHandlers[4] ALIGNED(4) = {
     GUEST_CELL_AS(SceneTriggerCallback, Scene_CheckBoostConsole),
     GUEST_CELL_AS(SceneTriggerCallback, Scene_CheckBoostConsole),

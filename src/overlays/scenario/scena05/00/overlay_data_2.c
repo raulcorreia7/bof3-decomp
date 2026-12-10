@@ -12,6 +12,7 @@ SceneActorCell g_SceneActorDispatch[9] ALIGNED(4) = {GUEST_CELL_AS(SceneActorCal
                                                      GUEST_CELL_AS(SceneActorCallback, Scene_PromptPartnerSwap)};
 /* D_801FD668 */
 u8 g_SceneDumpCellTriggers[12] ALIGNED(4) = {0x34, 0x84, 0x10, 0x07, 0x02, 0x34, 0x84, 0x13, 0x07, 0x02, 0x00, 0x00};
+/* D_801FD674 */
 SceneTriggerCell g_SceneDumpCellHandlers[2] ALIGNED(4) = {
     GUEST_CELL_AS(SceneTriggerCallback, Scene_PullDumpLever),
     GUEST_CELL_AS(SceneTriggerCallback, Scene_OpenDumpGate),

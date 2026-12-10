@@ -35082,9 +35082,7 @@
       ],
       "load":2148100096,
       "module_id":null,
-      "ptr_aliases":[
-        [2149054716,"g_BundleRecordOpcodes","g_BundleOpcodes",3]
-      ],
+      "ptr_aliases":[],
       "subsegments":[
         [2148100096,2148276224,"bin","slot_80096800_main_exe"],
         [2148276224,2148487168,"bin","slot_800c1800_boss034"],

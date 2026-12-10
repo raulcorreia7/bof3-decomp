@@ -127,3 +127,14 @@ def test_the_diff_gate_passes_a_marked_definition_without_a_draft(
     monkeypatch, tmp_path, capsys
 ) -> None:
     assert _land(monkeypatch, tmp_path, capsys, "MATCH void g(void) {\n}\n") == 0
+
+
+def test_typedef_with_macro_args_does_not_trigger_kr_params() -> None:
+    text = (
+        "typedef GUEST_CELL_OF(ActorModeCallback) ActorModeCell;\n"
+        "typedef struct Foo {\n"
+        "    int x;\n"
+        "} Foo;\n"
+        "MATCH void f(void) {}\n"
+    )
+    assert problems(text) == []

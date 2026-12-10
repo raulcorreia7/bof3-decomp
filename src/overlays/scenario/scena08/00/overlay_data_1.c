@@ -21,6 +21,7 @@ GuestCallback g_SceneActorStepHandlers[3] ALIGNED(4) = {
 GuestCallback g_SceneSweepTrailSteps[6] ALIGNED(4) = {
     GUEST_CELL(Scene_StartTrailSweep),   GUEST_CELL(Scene_AdvanceTrailSweep), GUEST_CELL(Scene_ResetTrailSweep),
     GUEST_CELL(Scene_RetractTrailSweep), GUEST_CELL(Scene_HoldTrailSweep),    GUEST_CELL(Scene_FadeTrailSweep)};
+/* D_801FE8FC */
 FallingSparkCell g_SceneAdultSparkSteps[3] ALIGNED(4) = {
     GUEST_CELL_AS(FallingSparkCallback, Scene_SparkStepGlow),
     GUEST_CELL_AS(FallingSparkCallback, Actor_Wait),
