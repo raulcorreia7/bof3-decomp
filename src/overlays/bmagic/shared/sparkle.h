@@ -20,16 +20,16 @@
 #define EFFECT_SPARKLE_COLORS   g_BMagicSparkleColors
 
 typedef struct BMagicSparkleModeHandlers {
-    GuestCallback steps[6];
+    Callback steps[6];
 } BMagicSparkleModeHandlers;
 
-ASSERT_SIZE(BMagicSparkleModeHandlers, 0x18);
+ASSERT_PSX_SIZE(BMagicSparkleModeHandlers, 0x18);
 
 typedef struct BMagicSparkleStepHandlers {
-    GuestCallback steps[3];
+    Callback steps[3];
 } BMagicSparkleStepHandlers;
 
-ASSERT_SIZE(BMagicSparkleStepHandlers, 0x0C);
+ASSERT_PSX_SIZE(BMagicSparkleStepHandlers, 0x0C);
 
 /* D_801EEC04 */
 extern BMagicSparkleModeHandlers g_BMagicSparkleModeHandlers;

@@ -2,7 +2,7 @@
 #include "magic009_03.h"
 
 typedef struct BMagicChlorineCopyStepHandlers {
-    GuestCallback steps[4];
+    Callback steps[4];
 } BMagicChlorineCopyStepHandlers;
 
 static const BMagicChlorineCopyStepHandlers s_BMagicChlorineCopyStepHandlers;
@@ -218,8 +218,7 @@ MATCH static void Effect_End(void) {
 
 /* D_801EEC18 */
 static const BMagicChlorineCopyStepHandlers s_BMagicChlorineCopyStepHandlers = {
-    {GUEST_CELL(Effect_SetDuration), GUEST_CELL(BMagic_ChlorineCopyPlay), GUEST_CELL(BMagic_ChlorineCopyHold),
-     GUEST_CELL(Effect_End)}
+    {Effect_SetDuration, BMagic_ChlorineCopyPlay, BMagic_ChlorineCopyHold, Effect_End}
 };
 
 /* D_801EF89C */

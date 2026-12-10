@@ -3,4 +3,4 @@
 /* D_801EEC00 */
 MagicModule g_BMagicModule = {
     0x1AA,
-    {{GUEST_CELL(BMagic_AccessionInit), GUEST_CELL(BMagic_AccessionTransformUpdate), GUEST_CELL(BMagic_AccessionEnd)}}};
+    {{(Callback)BMagic_AccessionInit, (Callback)BMagic_AccessionTransformUpdate, (Callback)BMagic_AccessionEnd}}};

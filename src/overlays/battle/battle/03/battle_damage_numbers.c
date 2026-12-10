@@ -10,7 +10,7 @@ MATCH void Battle_UpdateDamageNumber(void) {
     BattleEffect* work;
 
     handlers = g_BattleDamageNumberStepHandlers;
-    CALL_GUEST(handlers.steps[D_801EC2E0->header.mode])();
+    handlers.steps[D_801EC2E0->header.mode]();
     if (ACTOR_IN_USE(*SELF(PartyMember))) {
         switch (D_801EC2E0->detail.label) {
             case 0:

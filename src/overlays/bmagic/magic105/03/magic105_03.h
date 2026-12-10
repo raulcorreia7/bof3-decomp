@@ -6,10 +6,10 @@
 #include "overlays/bmagic/bmagic.h"
 
 typedef struct BMagicKyrieOrbStepHandlers {
-    GuestCallback steps[4];
+    Callback steps[4];
 } BMagicKyrieOrbStepHandlers;
 
-ASSERT_SIZE(BMagicKyrieOrbStepHandlers, 0x10);
+ASSERT_PSX_SIZE(BMagicKyrieOrbStepHandlers, 0x10);
 
 /* D_801EEC04 */
 extern BMagicKyrieOrbStepHandlers g_BMagicKyrieModeHandlers;

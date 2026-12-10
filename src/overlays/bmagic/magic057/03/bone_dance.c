@@ -2,11 +2,11 @@
 #include "magic057_03.h"
 
 typedef struct BMagicBoneDanceTaskStepHandlers {
-    GuestCallback steps[4];
+    Callback steps[4];
 } BMagicBoneDanceTaskStepHandlers;
 
 typedef struct BMagicBoneDanceStepHandlers {
-    GuestCallback steps[3];
+    Callback steps[3];
 } BMagicBoneDanceStepHandlers;
 
 static const BMagicBoneDanceTaskStepHandlers s_BMagicBoneDanceTaskStepHandlers;
@@ -38,7 +38,7 @@ MATCH void BMagic_BoneDanceTaskUpdate(void) {
     BMagicBoneDanceTaskStepHandlers table;
 
     table = s_BMagicBoneDanceTaskStepHandlers;
-    SYS_DISPATCH_TASK_CELL(table.steps, step, g_Self);
+    SYS_DISPATCH_TASK(table.steps, step, g_Self);
 }
 
 /* Task step 0: queues the two sounds, selects script 3 for the actor of the effect the task runs on and spawns the shake effect. */
@@ -126,7 +126,7 @@ MATCH static void BMagic_BoneDanceEffectUpdate(void) {
     BMagicBoneDanceStepHandlers handlers;
 
     handlers = s_BMagicBoneDanceEffectModeHandlers;
-    SYS_DISPATCH_TASK_CELL(handlers.steps, mode, g_Self);
+    SYS_DISPATCH_TASK(handlers.steps, mode, g_Self);
 }
 
 /* Runs the bone step that header.step selects with the battle script table set, and draws the bone while its effect is in use. */
@@ -136,7 +136,7 @@ MATCH static void BMagic_BoneDanceBoneUpdate(void) {
 
     handlers  = s_BMagicBoneDanceBoneStepHandlers;
     g_Scripts = BMAGIC_SCRIPT_TABLE;
-    SYS_DISPATCH_TASK_CELL(handlers.steps, step, g_Self);
+    SYS_DISPATCH_TASK(handlers.steps, step, g_Self);
     if (SELF(PartyMember)->header.flags & 0x1) {
         Area_AddGridActor();
     }
@@ -230,7 +230,7 @@ MATCH static void BMagic_BoneDanceShakeUpdate(void) {
     BMagicBoneDanceStepHandlers handlers;
 
     handlers = s_BMagicBoneDanceShakeStepHandlers;
-    SYS_DISPATCH_TASK_CELL(handlers.steps, step, g_Self);
+    SYS_DISPATCH_TASK(handlers.steps, step, g_Self);
 }
 
 /* Shake step 0: loads the length of the first shake and queues its sound. */
@@ -317,7 +317,7 @@ MATCH static void BMagic_BoneDanceGroundUpdate(void) {
 
     handlers  = s_BMagicBoneDanceGroundStepHandlers;
     g_Scripts = BMAGIC_SCRIPT_TABLE;
-    SYS_DISPATCH_TASK_CELL(handlers.steps, step, g_Self);
+    SYS_DISPATCH_TASK(handlers.steps, step, g_Self);
     if ((SELF(PartyMember)->header.flags & 0x1) && (g_BattleEffectBattler->timer == 0)) {
         Area_AddGridActor();
     }
@@ -378,24 +378,21 @@ MATCH static void Effect_End(void) {
 
 /* D_801EEC10 */
 static const BMagicBoneDanceTaskStepHandlers s_BMagicBoneDanceTaskStepHandlers = {
-    {GUEST_CELL(BMagic_BoneDanceStart), GUEST_CELL(BMagic_BoneDanceWaitShake), GUEST_CELL(BMagic_BoneDanceSpawnBones),
-     GUEST_CELL(BMagic_BoneDanceWaitBones)}
+    {BMagic_BoneDanceStart, BMagic_BoneDanceWaitShake, BMagic_BoneDanceSpawnBones, BMagic_BoneDanceWaitBones}
 };
 /* D_801EEC20 */
 static const BMagicBoneDanceStepHandlers s_BMagicBoneDanceEffectModeHandlers = {
-    {GUEST_CELL(BMagic_BoneDanceBoneUpdate), GUEST_CELL(BMagic_BoneDanceShakeUpdate),
-     GUEST_CELL(BMagic_BoneDanceGroundUpdate)}
+    {BMagic_BoneDanceBoneUpdate, BMagic_BoneDanceShakeUpdate, BMagic_BoneDanceGroundUpdate}
 };
 /* D_801EEC2C */
 static const BMagicBoneDanceStepHandlers s_BMagicBoneDanceBoneStepHandlers = {
-    {GUEST_CELL(BMagic_BoneDanceBoneStart), GUEST_CELL(BMagic_BoneDanceBoneBounce),
-     GUEST_CELL(BMagic_BoneDanceBoneEnd)}
+    {BMagic_BoneDanceBoneStart, BMagic_BoneDanceBoneBounce, BMagic_BoneDanceBoneEnd}
 };
 /* D_801EEC38 */
 static const BMagicBoneDanceStepHandlers s_BMagicBoneDanceShakeStepHandlers = {
-    {GUEST_CELL(BMagic_BoneDanceShakeStart), GUEST_CELL(BMagic_BoneDanceShakeRun), GUEST_CELL(Effect_End_801EF81C)}
+    {BMagic_BoneDanceShakeStart, BMagic_BoneDanceShakeRun, Effect_End_801EF81C}
 };
 /* D_801EEC44 */
 static const BMagicBoneDanceStepHandlers s_BMagicBoneDanceGroundStepHandlers = {
-    {GUEST_CELL(BMagic_BoneDanceGroundStart), GUEST_CELL(BMagic_BoneDanceGroundFollow), GUEST_CELL(Effect_End)}
+    {BMagic_BoneDanceGroundStart, BMagic_BoneDanceGroundFollow, Effect_End}
 };

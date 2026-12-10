@@ -4,7 +4,7 @@ MATCH void Effect_DrawRings(void) {
     BMagicDrawRingsStepHandlers handlers = BMagic_EffectStepHandlers;
     s32                         tpage;
 
-    SYS_DISPATCH_BYTE_CELL(handlers.steps, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, NULL);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));

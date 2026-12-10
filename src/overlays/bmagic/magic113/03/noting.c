@@ -5,7 +5,7 @@ static void BMagic_NotingDrawShadow(void);
 static void BMagic_NotingDrawRing(void);
 
 typedef struct BMagicNotingStepHandlers {
-    GuestCallback steps[8];
+    Callback steps[8];
 } BMagicNotingStepHandlers;
 
 static const BMagicNotingStepHandlers s_BMagicNotingStepHandlers;
@@ -544,9 +544,8 @@ MATCH static void BMagic_NotingActorPlay(void) {
 
 /* D_801EEC04 */
 static const BMagicNotingStepHandlers s_BMagicNotingStepHandlers = {
-    {GUEST_CELL(BMagic_NotingInit), GUEST_CELL(BMagic_NotingSpawnRings), GUEST_CELL(BMagic_NotingSpawnStar),
-     GUEST_CELL(BMagic_NotingSpawnWall), GUEST_CELL(BMagic_NotingSpawnActors), GUEST_CELL(BMagic_NotingRelease),
-     GUEST_CELL(BMagic_NotingWait), GUEST_CELL(Effect_WaitThenDamage)}
+    {BMagic_NotingInit, BMagic_NotingSpawnRings, BMagic_NotingSpawnStar, BMagic_NotingSpawnWall,
+     BMagic_NotingSpawnActors, BMagic_NotingRelease, BMagic_NotingWait, Effect_WaitThenDamage}
 };
 
 /* D_801F0B94 */

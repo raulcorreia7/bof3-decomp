@@ -18,7 +18,7 @@ MATCH static void BMagic_IdentifyTask(void) {
     BMagicIdentifyStepHandlers handlers;
 
     handlers = g_BMagicIdentifyStepHandlers;
-    SYS_DISPATCH_TASK_CELL(handlers.steps, mode, g_Self);
+    SYS_DISPATCH_TASK(handlers.steps, mode, g_Self);
 }
 
 /* func_801EECA4 */

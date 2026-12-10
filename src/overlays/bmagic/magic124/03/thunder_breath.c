@@ -2,7 +2,7 @@
 #include "magic124_03.h"
 
 typedef struct BMagicThunderBreathStepHandlers {
-    GuestCallback steps[4];
+    Callback steps[4];
 } BMagicThunderBreathStepHandlers;
 
 static const BMagicThunderBreathStepHandlers s_BMagicThunderBreathStepHandlers;
@@ -23,7 +23,7 @@ MATCH static void BMagic_ThunderBreathTask(void) {
     u8                              i;
 
     handlers = s_BMagicThunderBreathStepHandlers;
-    SYS_DISPATCH_BYTE_CELL(handlers.steps, SELF(PartyMember)->header.mode);
+    SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, tpage);
     BMAGIC_RUN_EFFECT_SLOTS(BMAGIC_EFFECT_SLOTS, BMagic_DispatchEffectMode);
@@ -463,8 +463,8 @@ MATCH static void BMagic_ThunderBreathSparkDrawRing(void) {
 
 /* D_801EEC04 */
 static const BMagicThunderBreathStepHandlers s_BMagicThunderBreathStepHandlers = {
-    {GUEST_CELL(BMagic_ThunderBreathStart), GUEST_CELL(Effect_RequestTargetOnTimerZero),
-     GUEST_CELL(BMagic_ThunderBreathWaitBolts), GUEST_CELL(Effect_MarkDamagedOnZeroTick)}
+    {BMagic_ThunderBreathStart, Effect_RequestTargetOnTimerZero, BMagic_ThunderBreathWaitBolts,
+     Effect_MarkDamagedOnZeroTick}
 };
 
 /* D_801F08DC */

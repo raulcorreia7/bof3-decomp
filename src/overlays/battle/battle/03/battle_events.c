@@ -21,7 +21,7 @@ MATCH void Battle_UpdateEvents(void) {
                 ((slot->event_type & g_Battle.outcome.event_flags) == 0u)) {
                 sp                 = SPAD(0u);
                 sp->cells.bytes[0] = event_slot;
-                CALL_GUEST(handlers.steps[slot->event_type])();
+                handlers.steps[slot->event_type]();
             }
         }
     }

@@ -12,34 +12,34 @@
 /* BattleAbilityPanel and BattleChoicePanel live in include/menu/panel.h. */
 
 typedef struct BattleEffectStepHandlers {
-    GuestCallback steps[3];
+    Callback steps[3];
 } BattleEffectStepHandlers;
 
-ASSERT_SIZE(BattleEffectStepHandlers, 0x0C);
+ASSERT_PSX_SIZE(BattleEffectStepHandlers, 0x0C);
 
 typedef struct BattleSelectionEffectModeHandlers {
-    GuestCallback modes[4];
+    Callback modes[4];
 } BattleSelectionEffectModeHandlers;
 
-ASSERT_SIZE(BattleSelectionEffectModeHandlers, 0x10);
+ASSERT_PSX_SIZE(BattleSelectionEffectModeHandlers, 0x10);
 
 typedef struct BattleChoicePanelModeHandlers {
-    GuestCallback modes[5];
+    Callback modes[5];
 } BattleChoicePanelModeHandlers;
 
-ASSERT_SIZE(BattleChoicePanelModeHandlers, 0x14);
+ASSERT_PSX_SIZE(BattleChoicePanelModeHandlers, 0x14);
 
 typedef struct BattleChoicePanelStepHandlers {
-    GuestCallback steps[3];
+    Callback steps[3];
 } BattleChoicePanelStepHandlers;
 
-ASSERT_SIZE(BattleChoicePanelStepHandlers, 0x0C);
+ASSERT_PSX_SIZE(BattleChoicePanelStepHandlers, 0x0C);
 
 typedef struct BattleGeneListStepHandlers {
-    GuestCallback steps[5];
+    Callback steps[5];
 } BattleGeneListStepHandlers;
 
-ASSERT_SIZE(BattleGeneListStepHandlers, 0x14);
+ASSERT_PSX_SIZE(BattleGeneListStepHandlers, 0x14);
 
 /* FAKE: the callers pass the counter as volatile and the delta as s32, which the real prototype (u16*, s16) lacks. */
 #define Char_AddStat                   ((s16 (*)(volatile u16*, s32))Char_AddStat)
@@ -1150,8 +1150,8 @@ static inline void BattleRunHandlerQuad(s32 offset) {
     BattleSelectionEffectModeHandlers handlers;
     PartyMember*                      work;
 
-    handlers = *(BattleSelectionEffectModeHandlers*)((GuestCallback*)&g_BattleCommandGridIconStepHandlers + offset);
-    CALL_GUEST(handlers.modes[SELF(PartyMember)->header.mode])();
+    handlers = *(BattleSelectionEffectModeHandlers*)((Callback*)&g_BattleCommandGridIconStepHandlers + offset);
+    handlers.modes[SELF(PartyMember)->header.mode]();
     work = SELF(PartyMember);
     if ((work->header.flags != 0u) && (work->header.mode != 0u)) {
         func_800AE9C4(work->pick.battler);

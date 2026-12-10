@@ -2,7 +2,7 @@
 #include "magic154_03.h"
 
 typedef struct BMagicMightyChopCopyStepHandlers {
-    GuestCallback steps[4];
+    Callback steps[4];
 } BMagicMightyChopCopyStepHandlers;
 
 static const BMagicMightyChopCopyStepHandlers s_BMagicMightyChopCopyStepHandlers;
@@ -173,7 +173,7 @@ MATCH static void BMagic_MightyChopBladeFade(void) {
 MATCH static void BMagic_MightyChopCopyUpdate(void) {
     BMagicMightyChopCopyStepHandlers handlers = s_BMagicMightyChopCopyStepHandlers;
 
-    SYS_DISPATCH_BYTE_CELL(handlers.steps, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         Area_AddGridActor();
     }
@@ -216,8 +216,7 @@ MATCH static void Effect_End(void) {
 
 /* D_801EEC14 */
 static const BMagicMightyChopCopyStepHandlers s_BMagicMightyChopCopyStepHandlers = {
-    {GUEST_CELL(Effect_SetDuration), GUEST_CELL(BMagic_MightyChopCopyPlay), GUEST_CELL(Effect_LowerTickerStepOnReady),
-     GUEST_CELL(Effect_End)}
+    {Effect_SetDuration, BMagic_MightyChopCopyPlay, Effect_LowerTickerStepOnReady, Effect_End}
 };
 
 /* D_801EF6CC */

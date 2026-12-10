@@ -22,14 +22,12 @@ static void Scene_UpdateEffectState(void);
 static void Scene_DrawBands(s16 band_height, s16 radius, s16 jitter_mask);
 
 typedef struct SceneBandEffectStepHandlers {
-    GuestCallback steps[3];
+    Callback steps[3];
 } SceneBandEffectStepHandlers;
-
-ASSERT_SIZE(SceneBandEffectStepHandlers, 0x0C);
 
 /* The overlay's three entry points. @source: read:Scene_UpdateEffect@0x801D0C10 */
 static SceneBandEffectStepHandlers D_801D0C04 = {
-    {GUEST_CELL(Scene_EffectBegin), GUEST_CELL(Scene_EffectEnd), GUEST_CELL(Scene_UpdateEffectState)},
+    {Scene_EffectBegin, Scene_EffectEnd, Scene_UpdateEffectState},
 };
 
 /* func_801D0C10 */
@@ -37,7 +35,7 @@ MATCH static void Scene_UpdateEffect(void) { /* func_801D0C10 */
     SceneBandEffectStepHandlers handlers;
 
     handlers = D_801D0C04;
-    CALL_GUEST(handlers.steps[SELF(SceneBandEffect)->mode])();
+    handlers.steps[SELF(SceneBandEffect)->mode]();
 }
 
 /* func_801D0C70 */

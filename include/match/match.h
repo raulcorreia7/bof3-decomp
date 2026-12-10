@@ -185,11 +185,6 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #define FAKE_ALIAS_DECL(decl)                           extern decl
 #define SCRATCH_PAD_WORD3                               (*(s32*)&D_1F80000C)
 
-/* A handler-table cell (GuestCallback, types.h) and the call through it. On the PS1 the cell is the function pointer
- * itself, so GUEST_CELL converts the function to it and CALL_GUEST is the plain call. */
-#define GUEST_CELL(function)                            ((GuestCallback)(function))
-#define CALL_GUEST(cell)                                (cell)
-
 /* Native host runtime hooks: compiled out in matching PS1 builds. */
 #define DECOMP_ON_FRAME_BOUNDARY()                      ((void)0)
 #define DECOMP_EMI_LOAD_ENTRY(load_arg, first_word, sz) (0)
@@ -872,17 +867,6 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #ifndef DECOMP_AREA_LOAD_REF
 #define DECOMP_AREA_LOAD_REF(id, sym) ((void*)&(sym))
 #endif
-/* Handler-table cells hold the function's 32-bit PS1 code address on hosts too, so every table has its PS1 layout.
- * The native build defines DECOMP_GUEST_ADDR (the address of a named function) and DECOMP_GUEST_CALLBACK (the
- * loaded function at an address); a host build without that runtime only compiles the tables. */
-#ifndef DECOMP_GUEST_ADDR
-#define DECOMP_GUEST_ADDR(function) 0u
-#endif
-#ifndef DECOMP_GUEST_CALLBACK
-#define DECOMP_GUEST_CALLBACK(addr) ((void (*)(void))0)
-#endif
-#define GUEST_CELL(function) DECOMP_GUEST_ADDR(function)
-#define CALL_GUEST(cell)     DECOMP_GUEST_CALLBACK(cell)
 #ifndef DECOMP_WORLD_MAP_REF
 #define DECOMP_WORLD_MAP_REF(id, sym) (&(sym))
 #endif

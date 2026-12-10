@@ -1,11 +1,11 @@
 #include "overlays/bmagic/bmagic.h"
 
 typedef struct BMagicChillStepHandlers {
-    GuestCallback steps[5];
+    Callback steps[5];
 } BMagicChillStepHandlers;
 
 typedef struct BMagicChillEnemyStepHandlers {
-    GuestCallback steps[3];
+    Callback steps[3];
 } BMagicChillEnemyStepHandlers;
 
 static const BMagicChillStepHandlers      s_BMagicChillStepHandlers;
@@ -18,7 +18,7 @@ MATCH static void BMagic_ChillTask(void) {
     BMagicChillStepHandlers handlers;
 
     handlers = s_BMagicChillStepHandlers;
-    SYS_DISPATCH_TASK_CELL(handlers.steps, mode, g_Self);
+    SYS_DISPATCH_TASK(handlers.steps, mode, g_Self);
 }
 
 /* Starts the spell's effects and prepares the palette. */
@@ -346,7 +346,7 @@ MATCH static void BMagic_ChillEnemyRun(void) {
     BMagicChillEnemyStepHandlers handlers;
 
     handlers = s_BMagicChillEnemyStepHandlers;
-    SYS_DISPATCH_TASK_CELL(handlers.steps, step, g_Self);
+    SYS_DISPATCH_TASK(handlers.steps, step, g_Self);
 }
 
 /* func_801F03EC */
@@ -367,12 +367,12 @@ MATCH static void Effect_End(void) {
 
 /* D_801EEC04 */
 static const BMagicChillStepHandlers s_BMagicChillStepHandlers = {
-    {GUEST_CELL(BMagic_ChillStart), GUEST_CELL(Effect_CountDownTimerCallSelector), GUEST_CELL(BMagic_ChillWaitChildren),
-     GUEST_CELL(BMagic_ChillSpawnMarks), GUEST_CELL(Effect_StartOnZeroTick)}
+    {BMagic_ChillStart, Effect_CountDownTimerCallSelector, BMagic_ChillWaitChildren, BMagic_ChillSpawnMarks,
+     Effect_StartOnZeroTick}
 };
 /* D_801EEC18 */
 static const BMagicChillEnemyStepHandlers s_BMagicChillEnemyStepHandlers = {
-    {GUEST_CELL(BMagic_ChillEnemyStart), GUEST_CELL(Effect_AddActor), GUEST_CELL(Effect_End)}
+    {BMagic_ChillEnemyStart, Effect_AddActor, Effect_End}
 };
 
 /* D_801F04B8 */

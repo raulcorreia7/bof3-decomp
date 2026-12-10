@@ -6,5 +6,5 @@ MATCH void UI_MessageRunChoice(void) {
     StepHandlers8 handlers;
 
     handlers = g_UIMessageChoiceStateStepHandlers;
-    CALL_GUEST(handlers.steps[g_UIMessageState.step])();
+    handlers.steps[g_UIMessageState.step]();
 }

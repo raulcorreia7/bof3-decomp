@@ -10,7 +10,7 @@ MATCH static void BMagic_NotingRun(void) {
     PartyMember*            saved_battler;
     u8                      i;
 
-    SYS_DISPATCH_BYTE_CELL(handlers.steps, SELF(PartyMember)->header.mode);
+    SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
 
     BMAGIC_RUN_EFFECT_SLOTS(D_801EF9F4, BMagic_NotingQuadUpdate);
 }

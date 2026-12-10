@@ -6,12 +6,12 @@ static void Effect_End(void);
 static void BMagic_PrismActorWait(void);
 
 typedef struct BMagicGridActorStepHandlers {
-    GuestCallback steps[3];
+    Callback steps[3];
 } BMagicGridActorStepHandlers;
 
 /* D_801EEC10 */
 static const BMagicGridActorStepHandlers s_BMagicPrismActorStepHandlers = {
-    {GUEST_CELL(BMagic_PrismActorShow), GUEST_CELL(BMagic_PrismActorWait), GUEST_CELL(Effect_End)}
+    {BMagic_PrismActorShow, BMagic_PrismActorWait, Effect_End}
 };
 static Callback s_BMagicPrismWaveStepHandlers[];
 static Callback s_BMagicPrismFlashStepHandlers[];

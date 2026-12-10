@@ -3,6 +3,6 @@
 static EMIModuleId                                 s_BMagicModuleId = 0x188;
 /* D_801EEC04 */
 BMagicCastStepHandlers g_BMagicOverlayModeHandlers ALIGNED(4)       = {
-    {GUEST_CELL(BMagic_QuakeStart), GUEST_CELL(BMagic_QuakeRumble), GUEST_CELL(BMagic_QuakeHeave),
-     GUEST_CELL(BMagic_QuakeEnd)}
+    {(Callback)BMagic_QuakeStart, (Callback)BMagic_QuakeRumble, (Callback)BMagic_QuakeHeave,
+     (Callback)BMagic_QuakeEnd}
 };

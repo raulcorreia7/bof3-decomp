@@ -3,7 +3,6 @@
 static EMIModuleId                                   s_BMagicModuleId = 0x147;
 /* D_801EEC04 */
 BMagicEffectStepHandlers g_BMagicOverlayModeHandlers ALIGNED(4)       = {
-    {GUEST_CELL(BMagic_ElementalStrikeStart), GUEST_CELL(BMagic_ElementalStrikeTint),
-     GUEST_CELL(BMagic_ElementalStrikeHit), GUEST_CELL(BMagic_ElementalStrikeFade),
-     GUEST_CELL(BMagic_ElementalStrikeEnd)}
+    {(Callback)BMagic_ElementalStrikeStart, (Callback)BMagic_ElementalStrikeTint, (Callback)BMagic_ElementalStrikeHit,
+     (Callback)BMagic_ElementalStrikeFade, (Callback)BMagic_ElementalStrikeEnd}
 };

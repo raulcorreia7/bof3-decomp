@@ -6,10 +6,10 @@
 #include "overlays/bmagic/bmagic.h"
 
 typedef struct BMagicIdentifyStepHandlers {
-    GuestCallback steps[5];
+    Callback steps[5];
 } BMagicIdentifyStepHandlers;
 
-ASSERT_SIZE(BMagicIdentifyStepHandlers, 0x14);
+ASSERT_PSX_SIZE(BMagicIdentifyStepHandlers, 0x14);
 
 /* D_801EEC04 */
 extern BMagicIdentifyStepHandlers g_BMagicIdentifyStepHandlers;
