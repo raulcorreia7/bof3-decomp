@@ -3,7 +3,7 @@
 
 /*
  * Orthogonal build axes:
- *   TARGET_PSX   1 = PS1 MIPS hardware/ABI (32-bit pointers, PSX_ADDR identity, g_Self at 0x1F800044)
+ *   TARGET_PSX   1 = PS1 MIPS hardware/ABI (32-bit pointers, PSX_ADDR identity, g_Self in scratchpad RAM)
  *                0 = host C ABI (Desktop/Mobile/WASM; PSX_ADDR arena map, g_ScratchPad.self)
  *   MATCHING     1 = GCC 2.7.2 retail byte-match hacks active (FAKE_*, USE_ASM match units)
  *                0 = clean portable C (PS1 Vanilla++ when TARGET_PSX=1, host port when TARGET_PSX=0)
