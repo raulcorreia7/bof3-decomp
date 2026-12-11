@@ -1,7 +1,7 @@
 #ifndef PSX_HW_H
 #define PSX_HW_H
 
-#include "types.h"
+#include "platform/types.h"
 #include "psx/mem.h"
 
 /* The hardware seam: HW_REF reaches the PS1 MMIO window. The BIOS vector and

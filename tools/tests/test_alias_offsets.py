@@ -84,3 +84,24 @@ def test_arena_extern_is_caught(tmp_path) -> None:
     )
     errors = alias_offsets.check_no_arena_externs(tmp_path)
     assert [e.split(":")[1] for e in errors] == ["1", "3"]
+
+
+def test_parse_aliases_supports_bss_aliases_header() -> None:
+    text = (
+        "#if TARGET_PSX\n"
+        "#define PARTY_MENU_FLAGS() (PARTY_STATE_PTR->menu_flags)\n"
+        "#else\n"
+        "#define g_GameAreaId (g_GameArea.area_id)\n"
+        "#define D_80148650 (g_MenuStep.step)\n"
+        "#endif\n"
+    )
+    addr_of = {
+        "g_GameArea": 0x80143F00,
+        "g_GameAreaId": 0x80143F00,
+        "g_MenuStep": 0x80148650,
+    }
+    parsed = alias_offsets.parse_aliases(text, addr_of)
+    assert [(a.name, a.owner, a.addr) for a in parsed] == [
+        ("g_GameAreaId", "g_GameArea", 0x80143F00),
+        ("D_80148650", "g_MenuStep", 0x80148650),
+    ]

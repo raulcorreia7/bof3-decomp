@@ -4,22 +4,24 @@
 
 [layers]
 "psyq" = 0
-"types.h" = 1
-"common" = 2
+"platform" = 1
 "psx" = 2
-"match" = 2
-"msg" = 2
-"audio" = 3
-"gfx" = 3
-"sys" = 3
-"common.h" = 4
-"area" = 4
-"game" = 5
-"scenario" = 6
-"menu" = 7
-"battle" = 8
-"slus" = 9
-"game.h" = 10
+"hooks" = 2
+"types.h" = 3
+"common" = 4
+"match" = 4
+"msg" = 4
+"audio" = 5
+"gfx" = 5
+"sys" = 5
+"common.h" = 6
+"area" = 6
+"game" = 7
+"scenario" = 8
+"menu" = 9
+"battle" = 10
+"slus" = 11
+"game.h" = 12
 
 [format]
 headers = [

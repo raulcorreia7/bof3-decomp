@@ -50,6 +50,3 @@ KeepEmptyLines:
   AtStartOfBlock: false
   AtStartOfFile: false
 ReflowComments: false
-StatementMacros:
-  - PACKED_BEGIN
-  - PACKED_END

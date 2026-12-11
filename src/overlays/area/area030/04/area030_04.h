@@ -416,18 +416,12 @@ extern u8             D_801E1E78[];
 extern uptr           D_801E1E7C[];
 extern u8             D_801E1E80[];
 
-/* Packed runs: the compiler aligns every object to 4 bytes, while these
+/* Contiguous byte/callback runs: the compiler aligns every object to 4 bytes, while these
  * retail rows sit at odd offsets. Each field comment keeps its retail address. */
-PACKED_BEGIN
-
 struct FishingCueColors {
     u8 unk_00[2];  /* D_801E1F14 */
     u8 unk_02[10]; /* D_801E1F16 */
-} PACKED_ATTR;
-
-PACKED_END
-
-PACKED_BEGIN
+};
 
 struct FishingStepRows {
     u8       unk_00[1];    /* D_801E1FE8 */
@@ -436,28 +430,18 @@ struct FishingStepRows {
     u8       unk_08[1];    /* D_801E2008 */
     u8       unk_09[1];    /* D_801E2009 */
     u8       unk_0A[10];   /* D_801E200A */
-} PACKED_ATTR;
-
-PACKED_END
-
-PACKED_BEGIN
+};
 
 struct FishingBannerRows {
     s8 unk_00[1];  /* D_801E2024 */
     u8 unk_01[1];  /* D_801E2025 */
     s8 unk_02[34]; /* D_801E2026 */
-} PACKED_ATTR;
-
-PACKED_END
-
-PACKED_BEGIN
+};
 
 struct FishingMenuLabels {
     u8 unk_00[5]; /* D_801E21D4 */
     u8 unk_05[7]; /* D_801E21D9 */
-} PACKED_ATTR;
-
-PACKED_END
+};
 
 /* The script and swim state of each swim heading. */
 struct FishingPanelRows {
