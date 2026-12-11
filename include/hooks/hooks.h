@@ -46,10 +46,11 @@
 #endif
 
 /* Widescreen extent hook: extra horizontal columns per side beyond 320px (0 = retail 4:3).
- * Under TARGET_PSX=1 every DECOMP_WS_* helper compiles out to the exact retail 4:3 code;
- * on host builds all DECOMP_WS_* helpers derive from DECOMP_WIDESCREEN_EXTRA_COLS(). */
-#if TARGET_PSX
+ * Retail and feature-disabled builds use the original 4:3 expressions.
+ * Opt-in host builds derive the render bounds from DECOMP_WIDESCREEN_EXTRA_COLS(). */
+#if TARGET_PSX || !DECOMP_FEATURE_WIDESCREEN
 
+#undef DECOMP_WIDESCREEN_EXTRA_COLS
 #define DECOMP_WIDESCREEN_EXTRA_COLS() (0)
 #define DECOMP_WS_FULLSCREEN_X()       (0)
 #define DECOMP_WS_FULLSCREEN_W()       (SCREEN_WIDTH)
@@ -76,7 +77,7 @@
 #define DECOMP_WS_LEFT_IF(cond, val)  (val)
 #define DECOMP_WS_RIGHT_IF(cond, val) (val)
 
-#else /* !TARGET_PSX */
+#else /* native widescreen */
 
 #ifndef DECOMP_WIDESCREEN_EXTRA_COLS
 #define DECOMP_WIDESCREEN_EXTRA_COLS() (0)
@@ -131,6 +132,6 @@
 #define DECOMP_WS_LEFT_IF(cond, val)  ((cond) ? DECOMP_WS_FULLSCREEN_X() : (val))
 #define DECOMP_WS_RIGHT_IF(cond, val) ((cond) ? DECOMP_WS_FULLSCREEN_RIGHT() : (val))
 
-#endif /* TARGET_PSX */
+#endif /* native widescreen */
 
 #endif /* HOOKS_HOOKS_H */

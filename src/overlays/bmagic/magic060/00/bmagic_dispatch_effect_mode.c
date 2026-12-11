@@ -48,9 +48,9 @@ MATCH static void BMagic_IdentifyDimDraw(void) {
     tile = GFX_CURSOR(TILE);
     SetTile(tile);
     PSX_SET_SEMI_TRANSPARENT(tile);
-    tile->w      = SCREEN_WIDTH;
+    tile->w      = DECOMP_WS_FULLSCREEN_W();
     tile->y0     = 0;
-    tile->x0     = 0;
+    tile->x0     = DECOMP_WS_FULLSCREEN_X();
     tile->h      = SCREEN_HEIGHT;
     SCREEN_SHADE = SELF(PartyMember)->arg.count;
     setRGB0(tile, SCREEN_SHADE, SCREEN_SHADE, SCREEN_SHADE);

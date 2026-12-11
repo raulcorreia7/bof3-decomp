@@ -21,6 +21,10 @@
 #endif
 #endif
 
+#ifndef DECOMP_FEATURE_WIDESCREEN
+#define DECOMP_FEATURE_WIDESCREEN 0
+#endif
+
 #ifndef MATCHING
 #if defined(NON_MATCHING)
 #define MATCHING 0

@@ -143,8 +143,9 @@ MATCH void BMagic_FrostBreathMoteFly(void) {
         SELF(PartyMember)->param.timer = 0;
         SELF(PartyMember)->header.step++;
     }
-    if (SELF(PartyMember)->screen_x.signed_value < SCREEN_WIDTH &&
-        SELF(PartyMember)->screen_y.signed_value < SCREEN_HEIGHT && SELF(PartyMember)->screen_x.signed_value > 0 &&
+    if (SELF(PartyMember)->screen_x.signed_value < DECOMP_WS_FULLSCREEN_RIGHT() &&
+        SELF(PartyMember)->screen_y.signed_value < SCREEN_HEIGHT &&
+        SELF(PartyMember)->screen_x.signed_value > DECOMP_WS_FULLSCREEN_X() &&
         SELF(PartyMember)->screen_y.signed_value > 0) {
         BMagic_FrostBreathMoteDrawHex();
         BMagic_FrostBreathMoteDrawRing();
