@@ -6,7 +6,7 @@
     SetPolyG4(prim);                                                                                          \
     setRGB0(prim, prim->r1 = (shade), prim->g1 = 0, prim->b1 = 0);                                            \
     setRGB2(prim, prim->r3 = (shade), prim->g3 = 0, prim->b3 = 0);                                            \
-    setXY4(prim, DECOMP_WS_FULLSCREEN_X(), 0, DECOMP_WS_FULLSCREEN_RIGHT(), 0, DECOMP_WS_FULLSCREEN_X(), 320, \
-           DECOMP_WS_FULLSCREEN_RIGHT(), 320);                                                                \
+    setXY4(prim, DECOMP_VIEWPORT_LEFT(), 0, DECOMP_VIEWPORT_RIGHT(), 0, DECOMP_VIEWPORT_LEFT(), 320, \
+           DECOMP_VIEWPORT_RIGHT(), 320);                                                                \
     PSX_SET_SEMI_TRANSPARENT((POLY_G4*)g_GfxPrimCursor);                                                      \
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(POLY_G4))

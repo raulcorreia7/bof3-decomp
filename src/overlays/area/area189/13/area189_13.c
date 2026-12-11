@@ -280,8 +280,8 @@ MATCH static void Area_DesertMapSkyFollow(void) {
         tile = GFX_CURSOR(TILE);
         SetTile(tile);
         PSX_SET_SEMI_TRANSPARENT(tile);
-        setXY0(tile, DECOMP_WS_FULLSCREEN_X(), 0);
-        setWH(tile, DECOMP_WS_FULLSCREEN_W(), SCREEN_HEIGHT);
+        setXY0(tile, DECOMP_VIEWPORT_LEFT(), 0);
+        setWH(tile, DECOMP_VIEWPORT_WIDTH(), SCREEN_HEIGHT);
         setRGB0(tile, 0xFF, 0, 0);
         GFX_AddPrim(GFX_LAYER_EFFECT, sizeof(TILE));
         g_AreaSceneMode = 0;
@@ -321,7 +321,7 @@ MATCH static void Area_DesertMapSkyDraw(void) {
     prim = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
     SetShadeTex(prim, 1);
-    setXYWH(prim, DECOMP_WS_FULLSCREEN_X(), 0x5A, DECOMP_WS_FULLSCREEN_W(), 0x20);
+    setXYWH(prim, DECOMP_VIEWPORT_LEFT(), 0x5A, DECOMP_VIEWPORT_WIDTH(), 0x20);
     setUVWH(prim, 0, 0, 0xFF, 0x40);
     prim->tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256);
     prim->clut  = getClut(0, 0x1E4);
@@ -343,8 +343,8 @@ MATCH static void Area_DesertMapSkyDraw(void) {
     tile = GFX_CURSOR(TILE);
     SetTile(tile);
     PSX_SET_SEMI_TRANSPARENT(tile);
-    setXY0(tile, DECOMP_WS_FULLSCREEN_X(), 0x32);
-    setWH(tile, DECOMP_WS_FULLSCREEN_W(), 0x28);
+    setXY0(tile, DECOMP_VIEWPORT_LEFT(), 0x32);
+    setWH(tile, DECOMP_VIEWPORT_WIDTH(), 0x28);
     setRGB0(tile, 0xFF, 0xFF, 0xFF);
     Area_ReservePrimBytes(sizeof(TILE));
 

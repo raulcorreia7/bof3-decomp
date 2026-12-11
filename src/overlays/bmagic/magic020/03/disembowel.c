@@ -339,9 +339,9 @@ MATCH static void BMagic_DisembowelDrawFlash(void) {
     tile = GFX_CURSOR(TILE);
     SetTile(tile);
     PSX_SET_SEMI_TRANSPARENT(tile);
-    tile->w      = DECOMP_WS_FULLSCREEN_W();
+    tile->w      = DECOMP_VIEWPORT_WIDTH();
     tile->y0     = 0;
-    tile->x0     = DECOMP_WS_FULLSCREEN_X();
+    tile->x0     = DECOMP_VIEWPORT_LEFT();
     tile->h      = SCREEN_HEIGHT;
     SCREEN_SHADE = SELF(PartyMember)->arg.count * 15;
     setRGB0(tile, SCREEN_SHADE, SCREEN_SHADE, SCREEN_SHADE);
