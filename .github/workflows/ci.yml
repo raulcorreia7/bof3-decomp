@@ -5,12 +5,6 @@ name: ci
 on:
   push:
     branches: [main]
-    paths-ignore:
-      - "**.md"
-      - "docs/**"
-      - "LICENSE*"
-      - "NOTICE"
-      - ".github/ISSUE_TEMPLATE/**"
   pull_request:
   schedule:
     - cron: "17 4 * * *"
@@ -24,41 +18,7 @@ concurrency:
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
-  checked:
-    if: github.event_name == 'push'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      contents: read
-      checks: read
-      pull-requests: read
-    outputs:
-      skip: ${{ steps.pr.outputs.skip }}
-    steps:
-      - id: pr
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          skip=false
-          number=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" --jq '.[0].number // empty') || number=
-          if [ -n "$number" ]; then
-            head=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$number" --jq .head.sha)
-            passed=$(gh api "repos/$GITHUB_REPOSITORY/commits/$head/check-runs?per_page=100" \
-              --jq '[.check_runs[] | select(.name == "disc-free" and .conclusion == "success")] | length > 0')
-            if [ "$passed" = true ]; then
-              files=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.files[].filename') || files=
-              file_count=$(printf '%s\n' "$files" | grep -c . || true)
-              if [ "$file_count" -gt 0 ] && [ "$file_count" -lt 300 ] && \
-                 ! printf '%s\n' "$files" | grep -E '^(include/|tools/(checks/[^/]+\.py|setup\.sh))$' >/dev/null; then
-                skip=true
-              fi
-            fi
-          fi
-          echo "skip=$skip" >> "$GITHUB_OUTPUT"
-
   disc-free:
-    needs: checked
-    if: ${{ !cancelled() && needs.checked.outputs.skip != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -73,36 +33,35 @@ jobs:
           persist-credentials: false
       - id: changes
         name: Changes
-        shell: bash
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
-          code=true
-          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
-            files=$(git diff --name-only "${{ github.event.pull_request.base.sha }}...HEAD") || files=unknown
-            code=false
-            if printf '%s\n' "$files" | grep -vE '^(.*\.md|docs/.*|LICENSE[^/]*|NOTICE|\.github/ISSUE_TEMPLATE/.*)$' >/dev/null; then code=true; fi
-            if printf '%s\n' "$files" | grep -E '^\.github/workflows/' >/dev/null; then code=true; fi
+          docs_only=false
+          if scope=$(python3 tools/checks/ci_changes.py "$BASE") && [ "$scope" = docs ]; then
+            docs_only=true
           fi
-          echo "code=$code" >> "$GITHUB_OUTPUT"
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+          echo "docs_only=$docs_only" >> "$GITHUB_OUTPUT"
+      - if: steps.changes.outputs.docs_only != 'true'
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           enable-cache: true
       - uses: dprint/check@84bad67496489d795764b52b60d0667746b2961f # v2.7
         with:
           dprint-version: 0.66.2
           cache: true
-      - if: steps.changes.outputs.code == 'true'
+      - if: steps.changes.outputs.docs_only != 'true'
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .venv
           key: venv-${{ runner.os }}-${{ hashFiles('uv.lock', 'pyproject.toml') }}
-      - if: steps.changes.outputs.code == 'true'
+      - if: steps.changes.outputs.docs_only != 'true'
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .ccache
           key: ccache-native-${{ runner.os }}-${{ github.run_id }}
           restore-keys: |
             ccache-native-${{ runner.os }}-
-      - if: steps.changes.outputs.code == 'true'
+      - if: steps.changes.outputs.docs_only != 'true'
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
@@ -110,7 +69,7 @@ jobs:
             toolchains/psyq-compilers
             toolchains/psn00b_toolchain
           key: toolchain-${{ runner.os }}-${{ hashFiles('tools/setup.sh') }}
-      - if: steps.changes.outputs.code == 'true'
+      - if: steps.changes.outputs.docs_only != 'true'
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
@@ -121,30 +80,37 @@ jobs:
             check-cache-${{ runner.os }}-${{ hashFiles('tools/checks/psx_plain.py', 'tools/checks/host_c32.py', 'tools/setup.sh') }}-
             check-cache-${{ runner.os }}-
           save-always: true
-      - if: steps.changes.outputs.code == 'true'
+      - if: steps.changes.outputs.docs_only != 'true'
         run: tools/setup.sh --dev --no-payloads --no-sdk
-      - if: steps.changes.outputs.code == 'true'
+      - if: steps.changes.outputs.docs_only != 'true'
         run: echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
       - name: Compare with main
-        if: steps.changes.outputs.code == 'true'
+        if: steps.changes.outputs.docs_only != 'true'
         run: |
           git fetch --no-tags origin +main:refs/remotes/origin/main
-          git update-ref refs/heads/main refs/remotes/origin/main
-      - if: steps.changes.outputs.code == 'true'
+          # A push checks out main itself. Keep HEAD pinned to the event commit.
+          if [ "$GITHUB_EVENT_NAME" != push ]; then
+            git update-ref refs/heads/main refs/remotes/origin/main
+          fi
+      - if: steps.changes.outputs.docs_only != 'true'
         env:
           DPRINT: "true"
           HEAVY_JOBS: "4"
           GH_TOKEN: ${{ github.token }}
+          PUSH_BASE: ${{ github.event.before }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
           if [ -n "$PR_NUMBER" ]; then
             PR_BODY=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" --jq '.body // ""')
             export PR_BODY
           fi
-          tools/pre_push.sh refs/remotes/origin/main
+          ref=refs/remotes/origin/main
+          if [[ "$PUSH_BASE" =~ ^[0-9a-f]{40}$ ]] && git merge-base --is-ancestor "$PUSH_BASE" HEAD; then
+            ref=$PUSH_BASE
+          fi
+          tools/pre_push.sh "$ref"
       - name: Failed check logs
-        if: failure() && steps.changes.outputs.code == 'true' && hashFiles('build/pre-push/*.log') != ''
+        if: failure() && steps.changes.outputs.docs_only != 'true' && hashFiles('build/pre-push/*.log') != ''
         run: tail -n 40 build/pre-push/*.log
       - name: No SDK object in the tree
-        if: steps.changes.outputs.code == 'true'
         run: test -z "$(find . -path ./.venv -prune -o \( -iname '*.obj' -o -iname '*.lib' \) -print)"
