@@ -37,7 +37,7 @@ flowchart LR
 ## Two build modes: `TARGET_PSX=1` vs `TARGET_PSX=0`
 
 Game source files stay plain C89 without `#ifdef` clutter. All compiler and platform seams live in
-three headers (`include/psx/mem.h`, `include/types.h`, and `include/match/match.h`):
+three headers (`include/platform/mem.h`, `include/types.h`, and `include/match/match.h`):
 
 - **`-DTARGET_PSX=1` (matching PS1 build):** Compiles with GCC 2.7.2 PSX (`USE_ASM=1`, matching
   helpers active) to reproduce all 428 retail PS1 binaries byte for byte.
@@ -100,5 +100,5 @@ files ([third-party tools](third_party/README.md)).
 
 [CC0 1.0](LICENSE) for contributor-written code, to the extent contributors own the rights. *Breath
 of Fire III* belongs to Capcom; this project claims no rights over Capcom's code, data, or marks.
-The PsyQ headers in `include/psyq/` are Sony's, included unmodified for interoperability. See
+The PsyQ headers in `include/platform/psx/psyq/` are Sony's, included unmodified for interoperability. See
 [NOTICE](NOTICE).

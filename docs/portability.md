@@ -2,7 +2,7 @@
 
 Game source reads like 1997 C: no conditional compilation, no platform or compiler knowledge. Every
 difference between the 1997 PS1 compiler and modern targets lives in the seam header folders
-(`include/platform/`, `include/psx/`, `include/hooks/`, `include/match/`, plus the thin
+(`include/platform/`, `include/hooks/`, `include/match/`, plus the thin
 `include/types.h` facade). Each seam macro has a matching form (`-DTARGET_PSX=1`, `MATCHING=1`,
 token-identical to retail) and a portable form (`-DTARGET_PSX=0` or `-DNON_MATCHING=1`,
 `AVOID_UB=1`).

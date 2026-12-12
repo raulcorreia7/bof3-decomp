@@ -6,6 +6,6 @@
 #include "platform/config.h"
 #include "platform/types.h"
 #include "platform/assert.h"
-#include "psx/gpu_types.h"
+#include "platform/psx/gpu_types.h"
 
 #endif

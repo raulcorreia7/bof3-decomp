@@ -35,7 +35,12 @@ SRC = "src/a.c"
         ("include/hooks/hooks.h", "#if TARGET_PSX\n#endif\n", "conditional", 0),
         ("include/hooks/hooks.h", "#ifndef PORT_X_HOOK\n#endif\n", "conditional", 1),
         ("include/match/bss_aliases.h", "#if !TARGET_PSX\n#endif\n", "conditional", 0),
-        ("include/psx/gpu_types.h", "#if TARGET_PSX\n#endif\n", "conditional", 0),
+        (
+            "include/platform/psx/gpu_types.h",
+            "#if TARGET_PSX\n#endif\n",
+            "conditional",
+            0,
+        ),
         (SRC, "u8 x __attribute__((aligned(4)));\n", "dialect", 1),
         (SRC, "u8 x ALIGNED(4);\n", "dialect", 0),
         (SRC, 'asm(".globl x");\n', "dialect", 1),
@@ -57,7 +62,7 @@ SRC = "src/a.c"
         (SRC, "/* 0x800E4000 */\n", "address", 0),
         (SRC, "x = 0x7FFFFFFF;\n", "address", 0),
         (
-            "include/psx/mem.h",
+            "include/platform/mem.h",
             "#define K 0x1F800000u\n#define Z (u8*)0x80000000u\n",
             "address",
             0,

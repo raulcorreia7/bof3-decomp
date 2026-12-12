@@ -1,6 +1,6 @@
 #include "engine/sdk/spu.h"
 #include "match/match.h"
-#include "psx/psyq.h"
+#include "platform/sdk.h"
 
 /* Native builds supply the SDK entry point through the host platform. */
 #if DECOMP_PSX_ABI

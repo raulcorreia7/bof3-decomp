@@ -116,7 +116,7 @@ HOSTED = frozenset(
 DEFINED_TYPES = frozenset("ABCDGRSTVW")
 #: PsyQ SDK .data/.rodata span in exe/slus_004_22 (_spu_RXX..g_GpuGp1); supplied by the PsyQ provider.
 SLUS_SDK_DATA_RANGE = (0x80183AB0, 0x8018B2B4)
-#: PS1 scratchpad and fixed low-RAM DMA arenas (include/psx/mem.h): must alias via PSX_ADDR, never standalone globals.
+#: PS1 scratchpad and fixed low-RAM DMA arenas (include/platform/mem.h): must alias via PSX_ADDR, never standalone globals.
 FIXED_ARENA_RANGES = (
     (0x1F800000, 0x1F800400),  # SCRATCH_PAD
     (0x80010000, 0x80096800),  # text, gfx prim, area height, palettes, party sprites
@@ -1520,7 +1520,7 @@ MIPS_ASM_MACRO = re.compile(
 )
 RECORD = re.compile(r"typedef\s+(?:struct|union)\s*\w*\s*\{")
 #: The barrel the size probe compiles: every SDK record the game can see.
-PROBE_INCLUDE = "psx/psyq.h"
+PROBE_INCLUDE = "platform/sdk.h"
 
 
 def _strip_mips_asm(text: str) -> str:
@@ -1626,7 +1626,7 @@ def emit_host_sdk(root: Path, out: Path, clang: str | None) -> None:
 
     Each record without pointers is asserted to keep its PS1 size on the host.
     """
-    sdk = root / "include" / "psyq"
+    sdk = root / "include/platform/psx/psyq"
     # Leave <stddef.h> to the compiler, including in an existing build tree.
     (out / "stddef.h").unlink(missing_ok=True)
     headers = sorted(p for p in sdk.rglob("*.h") if p.name != "stddef.h")

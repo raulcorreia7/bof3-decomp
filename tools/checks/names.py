@@ -534,7 +534,7 @@ def _report_new_names(ref: str) -> bool:
                 file=sys.stderr,
             )
             bad = True
-        if not path.startswith("include/psyq"):
+        if not path.startswith("include/platform/psx/psyq"):
             if has_line_comment(text):
                 print(
                     f"{path}:{line}: '//' comment is not C89; use /* ... */",
@@ -550,7 +550,13 @@ def _report_new_names(ref: str) -> bool:
                     file=sys.stderr,
                 )
                 bad = True
-        if path.startswith(("include/psyq", "include/psx")):
+        if path.startswith(
+            (
+                "include/platform/psx/",
+                "include/platform/mem.h",
+                "include/platform/sdk.h",
+            )
+        ):
             continue
         if path == "include/common/util.h":
             continue  # the generic helpers may name arrays and bits directly

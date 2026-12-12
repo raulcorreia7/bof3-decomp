@@ -2,7 +2,7 @@
 """Check public header include layers and format-header purity.
 
 Reads ``config/include_layers.toml`` and checks every header under ``include/``
-(excluding ``include/psyq/``):
+(excluding ``include/platform/psx/psyq/``):
 
 1. Every header's top-level unit (folder or top-level file) is assigned a layer
    in ``[layers]``, and every ``#include`` targeting ``include/`` stays within
@@ -53,7 +53,7 @@ def unit_of(rel: str) -> str:
 
 def resolve_include(header: Path, target: str, include_root: Path) -> str | None:
     """Return path relative to ``include_root`` if ``target`` lives under it, else None."""
-    for base in (include_root, include_root / "psyq", header.parent):
+    for base in (include_root, include_root / "platform/psx/psyq", header.parent):
         candidate = (base / target).resolve()
         try:
             rel = candidate.relative_to(include_root.resolve()).as_posix()
@@ -121,7 +121,7 @@ def check_tree(
     for header in sorted(include_root.rglob("*.h")):
         rel = header.relative_to(include_root).as_posix()
         src_unit = unit_of(rel)
-        if src_unit == "psyq":
+        if rel.startswith("platform/psx/psyq/"):
             continue
         if src_unit not in layers:
             problems.append(

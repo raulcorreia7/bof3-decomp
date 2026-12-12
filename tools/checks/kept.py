@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fail when a change loses or degrades a named thing that the merge base has.
 
-The check reads every C source and header under `src/` and `include/` (not `include/psyq`)
+The check reads every C source and header under `src/` and `include/` (not `include/platform/psx/psyq`)
 that changed between `git merge-base REF HEAD` and HEAD, at both revisions, and compares:
 
 - `static inline` helpers, function names and globals (`g_`, `s_` and every other non-default name);
@@ -93,7 +93,7 @@ CLANG_FLAGS = [
     "-Isrc",
     "-Iinclude",
     "-isystem",
-    "include/psyq",
+    "include/platform/psx/psyq",
 ]
 DEFAULT_NAME = re.compile(
     r"^(?:(?:func|D|jtbl|jpt|s_gap|L)_[0-9A-Fa-f]{8}\w*|unk\w*|pad\w*|field_\w*|_+\w*)$"
@@ -360,7 +360,7 @@ def extract(rev: str, into: Path) -> None:
 def tracked(path: str) -> bool:
     return (
         path.startswith(("src/", "include/"))
-        and not path.startswith("include/psyq/")
+        and not path.startswith("include/platform/psx/psyq/")
         and path.endswith((".c", ".h"))
     )
 
@@ -816,7 +816,11 @@ def owner_files(tree: Path, names: set[str], changed: set[str]) -> set[str]:
     for top in ("src/engine", "include"):
         for path in (tree / top).glob("**/*.h"):
             rel = path.relative_to(tree).as_posix()
-            if rel in changed or rel.startswith("include/psyq") or not tracked(rel):
+            if (
+                rel in changed
+                or rel.startswith("include/platform/psx/psyq")
+                or not tracked(rel)
+            ):
                 continue
             if pattern.search(path.read_text(encoding="utf-8", errors="replace")):
                 found.add(rel)

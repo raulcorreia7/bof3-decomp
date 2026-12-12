@@ -36,10 +36,9 @@ SEAM_PREFIXES = (
     "include/platform/",
     "include/hooks/",
     "include/match/",
-    "include/psx/",
 )
 SEAMS = {"include/types.h"}
-MEMORY_SEAM = ("include/psx/",)
+MEMORY_SEAM = ("include/platform/mem.h", "include/platform/psx/")
 CONDITIONAL = re.compile(r"^\s*#\s*(?:if|ifdef|ifndef|elif)\b(.*)")
 PLATFORM = re.compile(
     r"\b(?:TARGET_PSX|MATCHING|NON_MATCHING|BOF3_PORT|M2CTX|PORT_\w+|__GNUC__|__clang__|_MSC_VER|__STDC__|"
@@ -169,7 +168,7 @@ def units() -> list[str]:
         f
         for f in ls_files("src", "include")
         if f.endswith((".c", ".h"))
-        and not f.startswith("include/psyq/")
+        and not f.startswith("include/platform/psx/psyq/")
         and (ROOT / f).is_file()
     ]
 

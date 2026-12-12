@@ -239,7 +239,7 @@ def check_aliases(
                 f"-I{root / 'include'}",
                 f"-I{root / 'src'}",
                 "-isystem",
-                str(root / "include" / "psyq"),
+                str(root / "include/platform/psx/psyq"),
                 str(cpath),
             ],
             capture_output=True,

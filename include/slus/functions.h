@@ -5,7 +5,7 @@
 #include <stdio.h>
 #include "audio/bgm.h"
 #include "audio/se.h"
-#include "psx/psyq.h"
+#include "platform/sdk.h"
 #include "gfx/palette.h"
 #include "slus/actor.h"
 #include "slus/area.h"
