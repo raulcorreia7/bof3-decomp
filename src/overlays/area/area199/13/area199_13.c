@@ -1,5 +1,6 @@
 /* area199: one source file; the bytes show no boundary inside this image. */
 #include "area199_13.h"
+#include "hooks/viewport.h"
 
 static void Area_DrawBackdrop(s32 y_offset);
 

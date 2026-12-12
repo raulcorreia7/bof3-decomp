@@ -1,4 +1,5 @@
 #include "engine/slus/slus.h"
+#include "hooks/overlay.h"
 
 static void EMI_ArchiveStart(void);
 

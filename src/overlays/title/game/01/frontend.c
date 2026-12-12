@@ -1,4 +1,5 @@
 #include "game_01.h"
+#include "hooks/runtime.h"
 
 /* The eight frontend state handlers are indexed by the state byte in
  * Title_Update. The table ends where the glyph geometry records begin. */

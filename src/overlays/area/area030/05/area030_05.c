@@ -1,5 +1,6 @@
 /* area030: one source file; the bytes show no boundary inside this image. */
 #include "area030_05.h"
+#include "hooks/viewport.h"
 
 /* D_800F5000 */
 const FishingShopOverlayHeader g_FishingShopHeader = {

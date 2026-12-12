@@ -1,5 +1,6 @@
 /* The boot: the main loop, the hardware and display init, the threads and the exception screen. */
 #include "engine/slus/slus.h"
+#include "hooks/runtime.h"
 
 static void SYS_UpdateKeyState(void);
 

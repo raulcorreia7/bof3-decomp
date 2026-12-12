@@ -1,5 +1,6 @@
 /* The area sprite draw: object sprites, clut, draw mode and the actor add. */
 #include "engine/slus/slus.h"
+#include "hooks/viewport.h"
 
 /* Draws the entity of the scratchpad work record g_Self: culls it against the 0x1C0 by 0x170 screen window (setting or clearing the hidden bit 0x80 of the first byte), then queues its sprite cells. */
 /* func_8014C4D4 */

@@ -1,4 +1,5 @@
 #include "engine/game/00/game_00.h"
+#include "hooks/runtime.h"
 
 /* func_801A8D38 */
 /* Runs the actor script at the cursor and returns the facing it selects. */

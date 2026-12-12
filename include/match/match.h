@@ -4,7 +4,6 @@
 #include "platform/config.h"
 #include "platform/types.h"
 #include "platform/attributes.h"
-#include "hooks/hooks.h"
 #include "match/bss_aliases.h"
 
 /* Status markers (`tools/checks/markers.py`): MATCH tags byte-matching C; hand asm uses `#if USE_ASM`. */

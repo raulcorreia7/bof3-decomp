@@ -1,5 +1,6 @@
 /* area060: one source file; the bytes show no boundary inside this image. */
 #include "area060_13.h"
+#include "hooks/viewport.h"
 
 static void Area_ReservePrimBytes(u8 size);
 

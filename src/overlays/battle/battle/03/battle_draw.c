@@ -1,5 +1,6 @@
 /* The battle drawing primitives: numbers, tiles, gauges and lines. */
 #include "battle_03.h"
+#include "hooks/viewport.h"
 
 /* func_801D94D4 */
 MATCH void Battle_DrawSmallNumber(s32 x, u32 y, s32 clut_index, s32 text_value) {

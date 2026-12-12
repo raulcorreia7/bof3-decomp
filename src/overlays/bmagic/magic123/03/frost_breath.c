@@ -1,5 +1,6 @@
 /* magic123: one source file; the bytes show no boundary inside this image. */
 #include "magic123_03.h"
+#include "hooks/viewport.h"
 
 static void BMagic_FrostBreathStart(void);
 static void BMagic_DispatchEffectMode(void);
