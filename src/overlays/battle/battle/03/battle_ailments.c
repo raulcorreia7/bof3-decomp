@@ -43,11 +43,10 @@ MATCH void Battle_WaitAilment(void) {
 
 /* func_801E6E54 */
 MATCH void Battle_StartAilmentActor(void) {
-    PartyMember* member;
-    /* FAKE: without the pin the address load at +0xB8 uses a0 instead of v1. */
-    FAKE_REG(PartyMember*, next, "a0");
-    s32 index;
-    u8  slot;
+    PartyMember* sprite;
+    PartyMember* work;
+    s32          index;
+    u8           slot;
 
     SELF(PartyMember)->param.timer = 0;
     slot                           = Battle_NextAilment();
@@ -60,21 +59,21 @@ MATCH void Battle_StartAilmentActor(void) {
         SELF(PartyMember)->active_flags = 0x80;
         SELF(PartyMember)->clut_select  = 0xFF;
         SELF(PartyMember)->palette_8bit = 0;
-        member                          = SELF(PartyMember);
-        member->rotation                = 0;
-        next                            = SELF(PartyMember);
-        member->script_section.value    = 1;
-        next->scale_flag                = 0;
-        member                          = SELF(PartyMember);
-        member->scale.y                 = COORD_ONE;
-        member->scale.x                 = COORD_ONE;
-        member->vars[3]                 = 0x666;
-        member->vars[0]                 = 0;
-        member->timer                   = 60;
+
+        sprite                        = SELF(PartyMember);
+        sprite->rotation              = 0;
+        sprite->script_section.value  = 1;
+        SELF(PartyMember)->scale_flag = 0;
+
+        work          = SELF(PartyMember);
+        work->scale.y = COORD_ONE;
+        work->scale.x = COORD_ONE;
+        work->vars[3] = 0x666;
+        work->vars[0] = 0;
+        work->timer   = 60;
         Battle_PlaceAilmentActor();
         Script_Select(s_BattleBattlerStepIds[index]);
-        member              = SELF(PartyMember);
-        member->header.mode = (member->header.mode) + 2;
+        SELF(PartyMember)->header.mode += 2;
     }
 }
 
@@ -83,13 +82,16 @@ MATCH void Battle_RestartAilmentActor(void) {
     SELF(PartyMember)->header.mode = 0;
 }
 
+static inline u32 Battle_AilmentFlags(u8 slot) {
+    if (BATTLER_IS_PLAYER(slot)) {
+        return g_Game.members[slot].chr.status & (STATUS_BLIND | STATUS_SILENCED | STATUS_SLEEPING);
+    }
+    return ENEMY_COMBATANT(slot).status & (STATUS_BLIND | STATUS_SILENCED | STATUS_SLEEPING);
+}
+
 /* func_801E6FB0 */
 MATCH void Battle_RunAilmentActor(void) {
-    u8 slot;
-    /* FAKE: without the pin the slot subtraction at +0x178 writes v1 instead of v0. */
-    FAKE_REG(s32, enemy_slot, "v0");
-    u16 flags;
-    u8  id;
+    u8 id;
 
     if ((g_Battle.flags & BATTLE_STATE_EFFECT_LOADING) &&
         ((g_BattleEffectBattler->slot == g_Battle.active_battler) ||
@@ -113,14 +115,7 @@ MATCH void Battle_RunAilmentActor(void) {
     } else {
         SELF(PartyMember)->timer -= 1;
     }
-    slot = g_BattleEffectBattler->slot;
-    if (BATTLER_IS_PLAYER(slot)) {
-        flags = g_Game.members[slot].chr.status;
-    } else {
-        enemy_slot = slot - BATTLE_PARTY_CHARACTERS_COUNT;
-        flags      = g_BattleEnemyBattlers[enemy_slot].status;
-    }
-    if ((flags & (STATUS_BLIND | STATUS_SILENCED | STATUS_SLEEPING)) == 0) {
+    if (!Battle_AilmentFlags(g_BattleEffectBattler->slot)) {
         SELF(PartyMember)->header.mode = 0;
     }
     Battle_PlaceAilmentActor();
@@ -133,17 +128,8 @@ MATCH void Battle_RunAilmentActor(void) {
 
 /* func_801E71EC */
 MATCH void Battle_WaitAilmentEffect(void) {
-    u32 flags;
-    u8  index;
-
     if ((g_Battle.flags & BATTLE_STATE_EFFECT_PLAYING) != 0) {
-        index = g_BattleEffectBattler->slot;
-        if (BATTLER_IS_PLAYER(index)) {
-            flags = g_Game.members[index].chr.status & (STATUS_BLIND | STATUS_SILENCED | STATUS_SLEEPING);
-        } else {
-            flags = ENEMY_COMBATANT(index).status & (STATUS_BLIND | STATUS_SILENCED | STATUS_SLEEPING);
-        }
-        if (flags == 0) {
+        if (!Battle_AilmentFlags(g_BattleEffectBattler->slot)) {
             SELF(PartyMember)->header.mode = 0;
             return;
         }
