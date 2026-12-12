@@ -146,10 +146,8 @@ segments:
       - {start: 0xA108, type: bin, name: pad_a108, linker_section_order: .text}
       - [0xA10C, o, toolchains/psyq/3.7/libc/c42]
       - [0xA11C, o, toolchains/psyq/3.7/libc/c63]
-      - [0xA12C, asm, GPU_cw]
-      - {start: 0xA138, type: bin, name: unreviewed_00A138, linker_section_order: .text}
-      - [0xA144, asm, _96_remove]
-      - {start: 0xA150, type: bin, name: pad_a150, linker_section_order: .text}
+      - [0xA12C, o, toolchains/psyq/3.7/libapi/c73]
+      - [0xA13C, o, toolchains/psyq/3.7/libapi/c114]
       - [0xA15C, asm, DeliverEvent]
       - {start: 0xA168, type: bin, name: pad_a168, linker_section_order: .text}
       - [0xA16C, o, toolchains/psyq/3.7/libapi/a22]
