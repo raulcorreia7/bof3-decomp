@@ -13,7 +13,7 @@ period compiler (GCC 2.7.2 PSX with `maspsx`).
 - **428 / 428** code images reproduce the retail PlayStation binaries byte for byte.
 - **0** remaining code-overlay `bin` subsegments.
 - Every translation unit also compiles cleanly as portable 64-bit C (`-DTARGET_PSX=0`), powering the
-  native PC port in [bof3-decomp-port](https://github.com/raulcorreia7/bof3-decomp-port).
+  native PC port available from [bof3-downloads](https://github.com/raulcorreia7/bof3-downloads).
 - Live function-level progress and reports: [bof3-status](https://raulcorreia7.github.io/bof3-status/).
 
 Each function is addressed as `TARGET@0xADDRESS`, for example `exe/slus_004_22@0x8014AA04`. Two
