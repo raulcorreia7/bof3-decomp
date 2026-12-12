@@ -1,6 +1,12 @@
 # Portability violations that stay, counted per rule and file; kind is the rule and the counts only shrink (tools/checks/portability.py).
 
 [[kept]]
+file = "include/platform/config.h"
+kind = "avoid-ub"
+count = 1
+reason = "Enable the retail defect guards by default outside matching builds while respecting an explicit AVOID_UB setting."
+
+[[kept]]
 file = "src/engine/sys/boot/boot.c"
 kind = "address"
 count = 2

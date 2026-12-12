@@ -4,12 +4,6 @@
 # where start/09 defines it as u8; the direct call only keeps the bytes with the caller's word-wide argument.
 
 [[kept]]
-file = "src/engine/actor/task/actor_turn_random.c"
-name = "Actor_TurnRandom"
-kind = "cast-function-type"
-reason = "retail passes 0x80 to rand(void); a plain rand() call drops the saved s1 register and shrinks Actor_TurnRandom from 0x84 to 0x80 (first diff at +0xC: sw s1,20(sp) becomes sw ra,24(sp))"
-
-[[kept]]
 file = "src/engine/emi/loader/emi.c"
 name = "EMI_ArchiveLoad"
 kind = "cast-function-type"
@@ -37,54 +31,6 @@ file = "src/engine/ui/message/ui_message_rows.c"
 name = "UI_MessageDrawPresetCursor"
 kind = "cast-function-type"
 reason = "UI_CursorDraw takes u16 x, y; a plain call adds masks and grows UI_MessageDrawPresetCursor from 0x8C to 0x90 (first diff at +0x30: nop becomes move a2,zero); widening UI_CursorDraw breaks battle/15"
-
-[[kept]]
-file = "src/engine/actor/task/actor_screen_sprite.c"
-name = "Actor_ScreenSpriteStart"
-kind = "cast-function-type"
-reason = "retail passes other as a second argument to Script_Select(u8); a plain one-argument call shifts register allocation at +0x20 (lui v1,0x1f80 becomes lui a0,0x1f80)"
-
-[[kept]]
-file = "src/overlays/area/area052/13/area052_13.c"
-name = "func_801F4290"
-kind = "cast-function-type"
-reason = "plain Area_HeightSample call (s16 return) adds the sign extension: first differing instruction sll v0,v0,0x8 becomes sll v0,v0,0x10"
-
-[[kept]]
-file = "src/overlays/area/area052/13/area052_13.c"
-name = "func_801F431C"
-kind = "cast-function-type"
-reason = "plain Area_HeightSample call (s16 return) adds the sign extension: first differing instruction sll v0,v0,0x8 becomes sll v0,v0,0x10"
-
-[[kept]]
-file = "src/overlays/area/area086/13/area086_13.c"
-name = "func_801F2D28"
-kind = "cast-function-type"
-reason = "plain SYS_ClearFlag call (u8 parameter) narrows the load: first differing instruction lhu a1,52(a1) becomes lbu"
-
-[[kept]]
-file = "src/overlays/area/area150/13/area150_13.h"
-name = "func_801F2C38"
-kind = "cast-function-type"
-reason = "plain Item_Add call (u8 parameters) adds the mask: first differing instruction andi v0,v0,0xffff moves"
-
-[[kept]]
-file = "src/overlays/area/area170/13/area170_13.c"
-name = "Area_HeShellsSetMap"
-kind = "cast-function-type"
-reason = "plain Area_CellSetCode call (u8 code parameter) adds andi a2,v1,0xff and grows the function 8 bytes: first differing instruction move s2,zero becomes move s3,zero"
-
-[[kept]]
-file = "src/overlays/area/area172/13/area172_13.c"
-name = "Area_TeepoFightFallStep"
-kind = "cast-function-type"
-reason = "plain Area_HeightRead call (s16 return) adds the sign extension: first differing instruction sll v0,v0,0x10 reads a1 instead of v0"
-
-[[kept]]
-file = "src/overlays/area/area193/13/area193_13.h"
-name = "Area_RefillWaterJugs"
-kind = "cast-function-type"
-reason = "plain Item_Add call (u8 parameters) adds the mask: first differing instruction andi v0,v0,0xffff moves"
 
 [[kept]]
 file = "src/overlays/battle/battle/15/battle_15.h"

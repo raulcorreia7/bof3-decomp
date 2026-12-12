@@ -5,7 +5,7 @@
 2. No integer-literal-to-pointer cast and no raw RAM, scratchpad or hardware address literal outside the memory-seam macros
    (a `#define` that names an address is the one other place).
 3. No `__attribute__`, `asm`, `typeof` or statement expression outside the seam headers.
-4. Each `#ifdef AVOID_UB` (a retail defect with no byte-keeping fix) is counted in the same list, rule `avoid-ub`, with the defect as its reason.
+4. Each conditional testing AVOID_UB needs a reason in the same list, rule `avoid-ub`.
 
 A violation must be counted in config/kept/portability.toml (`kind` is the rule, then `file`, `count`, `reason`). A count that differs from the
 file's real count fails both ways, so the list only shrinks.
@@ -29,6 +29,7 @@ from collections import Counter
 
 from bof3.adapters.git import ls_files
 from bof3.core.paths import ROOT
+from harness.cparse import avoid_ub_guards
 
 KEPT = "config/kept/portability.toml"
 SEAM_PREFIXES = (
@@ -71,7 +72,6 @@ PTR_OFFSET_CAST = re.compile(
 MACROS = re.compile(
     r"\b(?:MEM_PTR|MEM|HW_REF|SP_PTR|SP_REF|AREA_WORK_AS|KERNEL_RAM|FIELD_PTR|FIELD)\("
 )
-AVOID_UB = re.compile(r"^\s*#\s*ifdef\s+AVOID_UB\b")
 PORT_HOOK = re.compile(r"\bPORT_\w+")
 COMMENT = re.compile(r"/\*.*?\*/|//[^\n]*", re.S)
 
@@ -108,9 +108,8 @@ def scan(path: str, text: str) -> Counter[str]:
             and (not seam or PORT_HOOK.search(m.group(1)))
         ):
             found["conditional"] += 1
-    for line in plain.splitlines():
-        if AVOID_UB.match(line):
-            found["avoid-ub"] += 1
+    if guards := avoid_ub_guards(text):
+        found["avoid-ub"] = guards
     if not seam:
         for line in plain.splitlines():
             if DIALECT.search(re.sub(r'"(?:\\.|[^"\\])*"', '""', line)) or re.search(
