@@ -44,6 +44,7 @@ MATCH void SYS_Main(void) {
     SYS_ThreadRegister(0, SYS_StartFrontend);
 
     for (;;) {
+        HOOK_RESUME_SITE(HOOK_RESUME_MAIN_LOOP);
         VSync(2);
         rand();
         PutDispEnv(&g_GfxCurrentBuffer->disp);
