@@ -26,6 +26,20 @@ as `+`. The CMake targets run as `cmake --build <build-dir> --target <name>`.
 - Write the progress report: `cmake --build build/cmake --target report`
 - Set up a worktree for parallel work: `tools/worktree.sh --from <checkout> [--dir <dir>] <branch>`
 
+### Matching workarounds
+
+Run `tools/checks/quality.py --ledger` for subsystem totals or add `--queue` for individual files.
+The quality gate compares each subsystem and column with both `config/kept/workarounds.tsv` and
+the merge base once it has a ledger. Refresh after reductions with
+`tools/checks/quality.py --ledger > config/kept/workarounds.tsv`. Refreshing cannot excuse a rise.
+
+Counts flag source patterns for review. Only a byte comparison establishes necessity. The existing
+quality metrics count matched bodies. Additional columns scan masked C and headers under `src/`.
+`call_views` includes matching call helpers and the explicit function pointer casts in `call_casts`.
+`magic` counts numeric case labels and bit masks. `externs` counts repeated declarations after the
+first in path order. `comma` and `byte_offsets` count grouped comma expressions and constant indices
+into byte-pointer locals in matched bodies. Columns overlap.
+
 ## Pre-push
 
 `pre_push.sh [BASE_REF]` (CMake target `pre-push`) runs the checks in `tools/gate.txt`, one line each,

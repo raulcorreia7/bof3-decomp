@@ -177,3 +177,49 @@ def test_packed_counts_arrays_that_hold_four_retail_addresses() -> None:
     assert row(as_words)["packed"] == 1
     assert row(as_hex)["packed"] == 1
     assert row(few + flags)["packed"] == 0
+
+
+def test_workaround_ledger_counts_source_sites_and_groups_in_path_order() -> None:
+    files = {
+        "src/engine/area/b.h": "extern int Shared;\n#define Read FAKE_CALL_AS(Read, s32, (s32))",
+        "src/engine/area/a.c": """
+extern int Shared;
+/* INCLUDE_ASM(Missing); FAKE_REG(x) */
+MATCH void F(void) {
+    volatile s32 unused;
+    do { data = ((u8*)words)[3]; } while (0);
+    if ((i++, j)) goto done;
+    mask |= 0x80;
+    invoke(i, j);
+    done: FAKE_CALL_EXTRA_ARG(rand, s32, s32, 1);
+}
+INCLUDE_ASM(Hand);
+""",
+    }
+    rows = quality.scan(files)
+    groups = quality.by_subsystem(rows, quality.LEDGER_METRICS)
+    group = groups["Area engine"]
+    assert group["call_views"] == 2
+    assert group["harmful"] == 0
+    for key in (
+        "asm_stubs",
+        "volatile",
+        "dummy",
+        "blocks",
+        "casts",
+        "gotos",
+        "comma",
+        "magic",
+        "externs",
+    ):
+        assert group[key] == 1, key
+    assert quality.ledger_text(rows) == quality.ledger_text(
+        quality.scan(dict(reversed(files.items())))
+    )
+
+
+def test_ledger_rejects_growth_even_after_a_decrease_elsewhere() -> None:
+    old = {"Area": {"gotos": 1}, "Menu": {"gotos": 2}}
+    new = {"Area": {"gotos": 2}, "Menu": {"gotos": 1}}
+    assert quality.ledger_rises(old, new) == ["Area: gotos 1 -> 2"]
+    assert not quality.ledger_rises(old, {"Area": {"gotos": 1}})

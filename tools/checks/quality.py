@@ -2,6 +2,7 @@
 """Count readability debt in the C under ``src/`` and gate it on the files a change touches.
 
     tools/quality.py                  one row per image directory, then the total
+    tools/checks/quality.py --ledger  workaround counts by subsystem (--queue for files)
     tools/quality.py --queue [-n 30]  files worst first, with the score and the metrics
     tools/quality.py --diff BASE      compare BASE with ``--to`` (default HEAD); exit 1 when a
                                       touched file got worse in a gated metric
@@ -59,6 +60,7 @@ if _TOOLS not in sys.path:
 
 import argparse
 import collections
+import csv
 import json
 import re
 from collections.abc import Iterable, Iterator
@@ -68,7 +70,7 @@ from bof3.adapters.git import git, messages, tree_texts
 from bof3.adapters.git import merge_base as branch_point
 from bof3.core.paths import ROOT
 from bof3.status.claims import MARKED_DEF_RE, MATCH
-from harness.cparse import mask, matching_brace
+from harness.cparse import mask, matching_brace, normalize
 
 METRICS = (
     "addr",
@@ -314,20 +316,84 @@ def image_of(path: str) -> str:
     return path.rsplit("/", 1)[0] if "/" in path else "."
 
 
+# Review candidates, not proof that removing a construct preserves bytes. Count source
+# spellings once, including shared bodies and header aliases, before macro expansion.
+LEDGER = "config/kept/workarounds.tsv"
+CALL_CAST = r"\(\s*(?:\w+\s*\(\s*\*\s*\)\s*\([^()]*\)|CdlCB)\s*\)"
+SITE_PATTERNS = {
+    "gotos": r"\bgoto\s+\w+",
+    "volatile": r"\b(?:volatile|FAKE_VOLATILE(?:_PTR)?|FAKE_DECL_\w+_VOLATILE)\b",
+    "fences": r"\bFAKE_(?:BARRIER|ORDER_FENCE|CLOBBER)\b",
+    "dummy": r"\bFAKE_STACK_PADS\b|^\s*(?:volatile\s+)?\w+[\t *]+(?:unused|dummy)\w*\s*(?=[;=\[])",
+    "call_views": rf"\bFAKE_(?:CALL_\w+|NO_PROTO|OMIT_PROTO)\b|{CALL_CAST}",
+    "call_casts": CALL_CAST,
+    "avoid_ub": r"^\s*#\s*ifdef\s+AVOID_UB\b",
+    "aliases": r"\bFAKE_(?:ALIAS_DECL|EXTERN_VIEW|VIEW_REF)\b",
+    "matching": r"\bFAKE\s*\(",
+    "asm_stubs": r"\bINCLUDE_ASM\s*\(",
+    "inline_asm": r"\b(?:asm|__asm__)\b",
+    "pragmas": r"^\s*#\s*pragma\b|\b_Pragma\s*\(",
+    "permuter": r"\b(?:PERM_\w+|PERMUTER_\w+|temp_[avst]\d+)\b",
+    "scalar_casts": r"\(\s*(?:[us](?:8|16|32|64)|int|short|long|char)\s*\)",
+    "ptr_views": rf"\(\s*{WIDTH}\)",
+    "magic": r"(?:\bcase\s+|(?<![&|])[&|^]=?\s*)(?:0[xX][\da-fA-F]+|\d+)[uUlL]*\b",
+}
+LEDGER_METRICS = (
+    *(key for key in METRICS if key != "notes"),
+    *SITE_PATTERNS,
+    "byte_offsets",
+    "comma",
+    "externs",
+)
+EXTERN = re.compile(r"\bextern\s+[^;{}]+;")
+
+
+def comma_expressions(body: str) -> int:
+    """Count commas in grouping parentheses, excluding calls, for headers and initializers."""
+    stack = []
+    previous = ""
+    count = 0
+    for token in re.findall(r"\w+|[^\s]", body):
+        if token in "([{":
+            group = previous in {"if", "while", "switch", "return"} or not (
+                previous.isidentifier() or previous in {")", "]"}
+            )
+            stack.append(token == "(" and group)
+        elif token in ")]}" and stack:
+            stack.pop()
+        elif token == "," and stack and stack[-1]:
+            count += 1
+        previous = token
+    return count
+
+
 def _file_row(
     path: str,
     text: str,
     seen: dict[str, list[tuple[str, str]]],
     roles: dict[str, tuple[int, ...]],
+    externs: set[str],
 ) -> dict[str, int]:
     """Return the metrics of one file; its function shapes are added to ``seen``."""
     clean = mask(text)
     row = dict.fromkeys(METRICS, 0)
+    for key, pattern in SITE_PATTERNS.items():
+        row[key] = len(re.findall(pattern, clean, re.M))
+    row["byte_offsets"] = 0
+    row["comma"] = 0
+    row["externs"] = 0
+    for declaration in EXTERN.findall(clean):
+        signature = normalize(declaration)
+        row["externs"] += signature in externs
+        externs.add(signature)
     row["funcs"] = 0
     row["lines"] = 0
     row["notes"] = len(NOTE.findall(text))
     row["packed"] = packed_arrays(clean)
     for name, body in bodies(clean):
+        row["byte_offsets"] += byte_offsets(body)
+        if "," in body:
+            row["comma"] += comma_expressions(body)
         row["funcs"] += 1
         row["lines"] += body.count("\n")
         row["addr"] += bool(ADDR_NAME.fullmatch(name))
@@ -350,7 +416,11 @@ def scan(files: dict[str, str]) -> dict[str, dict[str, int]]:
     """Return the metrics of each file in ``files`` (path to text)."""
     seen: dict[str, list[tuple[str, str]]] = collections.defaultdict(list)
     roles = enum_roles({p: t for p, t in files.items() if p.endswith(".h")})
-    rows = {path: _file_row(path, text, seen, roles) for path, text in files.items()}
+    externs: set[str] = set()
+    rows = {
+        path: _file_row(path, files[path], seen, roles, externs)
+        for path in sorted(files)
+    }
     for members in seen.values():
         if len({image_of(p) for p, _ in members}) < 2:
             continue
@@ -450,11 +520,19 @@ def unnamed(body: str) -> int:
     indexes into a byte-pointer local, so a byte view turned into an ``unk_<OFF>`` member keeps
     the count.
     """
-    views = sum(
+    return (
+        len(PLACEHOLDER.findall(body))
+        + len(RAW_CAST.findall(body))
+        + byte_offsets(body)
+    )
+
+
+def byte_offsets(body: str) -> int:
+    """Count constant indices into byte-pointer locals."""
+    return sum(
         len(re.findall(rf"\b{name}\s*\[\s*(?:0x[0-9A-Fa-f]+|[0-9]+)\s*\]", body))
         for name in set(BYTE_LOCAL.findall(body))
     )
-    return len(PLACEHOLDER.findall(body)) + len(RAW_CAST.findall(body)) + views
 
 
 def ratchet(
@@ -492,12 +570,14 @@ def score(row: dict[str, int]) -> int:
     return sum(WEIGHT[m] * row[m] for m in METRICS)
 
 
-def totals(rows: dict[str, dict[str, int]]) -> dict[str, int]:
+def totals(
+    rows: dict[str, dict[str, int]], metrics: tuple[str, ...] = METRICS
+) -> dict[str, int]:
     """Return the sum of every column over ``rows``."""
     out = collections.Counter()
     for row in rows.values():
         out.update(row)
-    return {k: out[k] for k in (*METRICS, "funcs", "lines")}
+    return {k: out[k] for k in (*metrics, "funcs", "lines")}
 
 
 def by_image(rows: dict[str, dict[str, int]]) -> dict[str, dict[str, int]]:
@@ -508,7 +588,9 @@ def by_image(rows: dict[str, dict[str, int]]) -> dict[str, dict[str, int]]:
     return {image: totals(members) for image, members in grouped.items()}
 
 
-def by_subsystem(rows: dict[str, dict[str, int]]) -> dict[str, dict[str, int]]:
+def by_subsystem(
+    rows: dict[str, dict[str, int]], metrics: tuple[str, ...] = METRICS
+) -> dict[str, dict[str, int]]:
     """Merge the file rows into one row per subsystem of docs/subsystems.md."""
     grouped: dict[str, dict[str, dict[str, int]]] = collections.defaultdict(dict)
     for path, row in rows.items():
@@ -516,7 +598,51 @@ def by_subsystem(rows: dict[str, dict[str, int]]) -> dict[str, dict[str, int]]:
             (n for n, prefix in SUBSYSTEMS if path.startswith(prefix + "/")), "Other"
         )
         grouped[name][path] = row
-    return {name: totals(members) for name, members in grouped.items()}
+    return {name: totals(members, metrics) for name, members in grouped.items()}
+
+
+def ledger_text(rows: dict[str, dict[str, int]], *, files: bool = False) -> str:
+    """Emit stable TSV, retaining zero columns to expose the first new occurrence."""
+    groups = rows if files else by_subsystem(rows, LEDGER_METRICS)
+    lines = ["\t".join(("file" if files else "subsystem", *LEDGER_METRICS))]
+    for key, row in sorted(groups.items()):
+        lines.append("\t".join([key, *(str(row[k]) for k in LEDGER_METRICS)]))
+    return "\n".join(lines) + "\n"
+
+
+def ledger_rises(
+    before: dict[str, dict[str, int]], after: dict[str, dict[str, int]]
+) -> list[str]:
+    """A decrease cannot pay for a new workaround in another subsystem or class."""
+    return [
+        f"{group}: {key} {prior} -> {count}"
+        for group, row in sorted(after.items())
+        for key in LEDGER_METRICS
+        if (count := row.get(key, 0)) > (prior := before.get(group, {}).get(key, 0))
+    ]
+
+
+def ledger_gate(base: str, to: str, old: dict, new: dict) -> list[str]:
+    """Check the committed ceilings and ratchet against the merge base even between refreshes."""
+    previous = git("show", f"{base}:{LEDGER}", root=ROOT, check=False)
+    if to == "WORK":
+        path = ROOT / LEDGER
+        current = path.read_text() if path.is_file() else ""
+    else:
+        current = git("show", f"{to}:{LEDGER}", root=ROOT, check=False)
+    if not current:
+        return [f"{LEDGER}: missing"] if new or previous else []
+    if current != previous and current != ledger_text(new):
+        return [f"{LEDGER}: regenerate with tools/checks/quality.py --ledger"]
+    limits = {}
+    for row in csv.DictReader(current.splitlines(), delimiter="\t"):
+        group = row.pop("subsystem")
+        limits[group] = {key: int(value) for key, value in row.items()}
+    actual = by_subsystem(new, LEDGER_METRICS)
+    hits = ledger_rises(limits, actual)
+    if previous:
+        hits.extend(ledger_rises(by_subsystem(old, LEDGER_METRICS), actual))
+    return sorted(set(hits))
 
 
 def markdown_table(rows: dict[str, dict[str, int]]) -> str:
@@ -604,6 +730,9 @@ def build_parser() -> argparse.ArgumentParser:
         "--diff", metavar="BASE", help="gate touched files against BASE"
     )
     parser.add_argument("--to", default="HEAD", help="revision to gate, or WORK (HEAD)")
+    parser.add_argument(
+        "--ledger", action="store_true", help="print workaround counts as TSV"
+    )
     parser.add_argument("--queue", action="store_true", help="list files worst first")
     parser.add_argument(
         "--jsonl", action="store_true", help="with --queue: one JSON object per line"
@@ -637,7 +766,7 @@ def run_gate(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
     accepted = allowed(base, args.to)
     # The metrics are counted once per revision; the gate reads them per metric.
     old_rows, new_rows = scan(old_files), scan(new_files)
-    found = []
+    found = ledger_gate(base, args.to, old_rows, new_rows)
     for metric in gate:
         left = {p for p in changed if (p, metric) not in accepted}
         if metric in PER_FUNCTION:
@@ -647,7 +776,7 @@ def run_gate(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
     for line in found:
         print(line)
     if found:
-        print(f"quality: {len(found)} touched-file metrics rose against {args.diff}")
+        print(f"quality: {len(found)} failures against {args.diff}")
         return 1
     print(f"quality: no touched file got worse against {args.diff}")
     return 0
@@ -660,6 +789,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.diff:
         return run_gate(args, parser)
     rows = scan(rev_files("WORK"))
+    if args.ledger:
+        print(ledger_text(rows, files=args.queue), end="")
+        return 0
     if args.markdown:
         target = SUBSYSTEMS_DOC if args.update else ROOT / "build" / "subsystems.md"
         changed = write_markdown(SUBSYSTEMS_DOC, target, rows)
