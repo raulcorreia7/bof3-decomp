@@ -14,7 +14,7 @@ MATCH void UI_IconDrawCell(u8 index, u16 x, u16 y, u8 width, u8 height, u8 shade
     POLY_FT4* prim;
     u8        clut_columns[ICON_COUNT];
 
-    memcpy(clut_columns, D_80149C78, sizeof(clut_columns));
+    memcpy(clut_columns, g_UIIconClutColumns, sizeof(clut_columns));
 
     if (index < SECOND_PAGE_FIRST_ICON) {
         GFX_AddDrawMode(getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
