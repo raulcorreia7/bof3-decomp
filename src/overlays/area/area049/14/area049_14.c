@@ -62,7 +62,8 @@ MATCH void func_801F2DCC(void) {
             record      = &g_Game.members[index];
             g_GameState = record;
             SELF_SET(record);
-            if (SYS_TestFlag(&g_Scenario2Flags[0x38], 0x25) != 0 || SYS_TestFlag(&g_Scenario2Flags[0x18], 0x3A) != 0 ||
+            if (SYS_TestFlag(g_SaveData.scene_flag_rows[SCENARIO_HIDDEN_FACTORY], 0x25) != 0 ||
+                SYS_TestFlag(g_SaveData.scene_flag_rows[SCENARIO_CONTEST], 0x3A) != 0 ||
                 (bounds = Area_TestTriggerBoxes((u8)index)) == 0xFF) {
                 if (((saved->param.vars >> index) & 1) != 0) {
                     /* FAKE: the loop weight lifts the mask 1 over the flag table base in the allocator (s3 above s4); pure C best 10 rows. */
@@ -88,7 +89,7 @@ MATCH void func_801F2DCC(void) {
                 saved->param.vars |= (one << index);
                 g_AreaWalkFlags |= (one << index);
                 SELF(PartyMember)->facing = D_801F5C0C[bounds * 6];
-                if (SYS_TestFlag(&g_Scenario2Flags[0x90], D_801F5C0D[bounds * 6]) != 0) {
+                if (SYS_TestFlag(g_SaveData.scene_event_flags, D_801F5C0D[bounds * 6]) != 0) {
                     SELF(PartyMember)->facing ^= 4;
                 }
                 Script_Request(SELF(PartyMember)->facing);
@@ -101,7 +102,7 @@ MATCH void func_801F2DCC(void) {
                 }
             } else {
                 type = D_801F5C08[bounds * 6 + 4];
-                if (SYS_TestFlag(&g_Scenario2Flags[0x90], D_801F5C0D[bounds * 6]) != 0) {
+                if (SYS_TestFlag(g_SaveData.scene_event_flags, D_801F5C0D[bounds * 6]) != 0) {
                     type ^= 4;
                 }
                 if (SELF(PartyMember)->facing != type) {

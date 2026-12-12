@@ -63,13 +63,13 @@ MATCH void func_801F2D48(void) {
     g_CurrentActor->move_timer = 3;
     Area_MoveActorRoute(g_ScriptState, dir);
     if (dir == 5) {
-        if (SYS_TestFlag(&g_Scenario2Flags[0x28], 6) != 0) {
-            SYS_ClearFlag(&g_Scenario2Flags[0x28], 6);
+        if (SYS_TestFlag(g_SaveData.scene_flag_rows[SCENARIO_ANGEL_TOWER], 6) != 0) {
+            SYS_ClearFlag(g_SaveData.scene_flag_rows[SCENARIO_ANGEL_TOWER], 6);
         } else {
-            SYS_SetFlag(&g_Scenario2Flags[0x28], 5);
+            SYS_SetFlag(g_SaveData.scene_flag_rows[SCENARIO_ANGEL_TOWER], 5);
         }
     } else {
-        SYS_SetFlag(&g_Scenario2Flags[0x28], 6);
+        SYS_SetFlag(g_SaveData.scene_flag_rows[SCENARIO_ANGEL_TOWER], 6);
     }
     SND_PlaySectionSE(g_Game.members[0].script_section.value);
 }
