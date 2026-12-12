@@ -172,11 +172,11 @@ MATCH void Battle_SetTextEnemyName(u32 enemy_index) {
 }
 
 /* func_801DEA64 */
-MATCH void Battle_ShowMessage(u8* message_slot) {
+MATCH void Battle_ShowMessage(PartyMember* member) {
     u8* table;
 
     table = g_TextVariables[15];
-    SYS_CopyString(table, ((PartyMember*)message_slot)->chr.name, CHARACTER_NAME_LENGTH);
+    SYS_CopyString(table, member->chr.name, CHARACTER_NAME_LENGTH);
     if (g_Battle.preemptive_turn_active != 0u) {
         strcat((char*)table, (char*)D_801EB00D);
     }

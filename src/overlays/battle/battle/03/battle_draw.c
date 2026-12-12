@@ -414,12 +414,12 @@ MATCH void Battle_BuildCommandOrder(void) {
         }
     }
     for (i = 0; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {
-        D_801462F6[i] = 0xFF;
+        g_Battle.command_order[i] = GAME_NONE;
     }
     g_Battle.command_count = 0;
     for (i = 0; i < count; i++) {
         if (Battle_CanBattlerCommand((u8)entries[i].index)) {
-            D_801462F6[(s8)g_Battle.command_count] = entries[i].index;
+            g_Battle.command_order[(s8)g_Battle.command_count] = entries[i].index;
             g_Battle.command_count++;
         }
     }
