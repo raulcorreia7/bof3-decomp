@@ -391,6 +391,7 @@ MATCH static void Area_LiftDrawBeam(void* first, void* second) {
 
             Area_CellAddPrim(cell_x.fixed, cell_y.fixed, 0, sizeof(DR_MODE));
         }
+        /* The unused pointer only echoes back. Passing NULL replaces the delay nop at +0x94. */
         FAKE_NO_PROTO(Camera_SetMatrix)(PORT(NULL));
         line = GFX_CURSOR(LINE_F2);
         SetLineF2(line);

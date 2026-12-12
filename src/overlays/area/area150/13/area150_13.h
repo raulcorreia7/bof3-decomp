@@ -6,7 +6,7 @@
 
 #include "overlays/area/worlds/world03.h"
 
-/* FAKE: the call passes the count as s32, the width the real prototype (u8) lacks. */
+/* FAKE: passing the count as u8 moves the 0xffff mask on the item count. */
 #define Item_Add FAKE_CALL_AS(Item_Add, bool, (s32, s32, s32, s32))
 
 /* The request value tables indexed by the selection byte. */

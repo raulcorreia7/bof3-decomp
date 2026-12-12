@@ -564,14 +564,13 @@ MATCH static void func_801F440C(void) {
     g_ScriptState->cursor -= 2;
 }
 
-/* Caller-side view: retail narrows the result into the height local through
- * the full word, so the call keeps its local s32 return view. */
 /* func_801F44C4 */
 MATCH static void Area_TeepoFightFallStep(void) {
     s16 height;
 
     SELF(Actor)->vel.z += SELF(Actor)->gravity;
     Actor_MovementUpdate();
+    /* The s16 prototype shifts a1 instead of the returned v0 at +0x50. */
     height = FAKE_CALL_AS(Area_HeightRead, s32, (s32, s32))(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
     if (COORD_INT(SELF(Actor)->pos.z) < height) {
         SELF(Actor)->header.flags &= ~ACTOR_FLAG_SEMI_TRANSPARENT;
