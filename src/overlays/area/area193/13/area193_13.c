@@ -96,7 +96,7 @@ MATCH void func_801F2EA0(void) {
             break;
         case 20:
             if (g_GameRequest == GAME_REQUEST_IDLE) {
-                MESSAGE_START_WAIT(SYS_TestFlag(&g_Scenario2Flags[0x60], 3) ? 0x25 : 0x20);
+                MESSAGE_START_WAIT(SYS_TestFlag(g_SaveData.scene_flag_rows[SCENARIO_DESERT_OF_DEATH], 3) ? 0x25 : 0x20);
                 g_SaveData.scene_event.step = 0x15;
             }
             break;
@@ -109,15 +109,12 @@ MATCH void func_801F2EA0(void) {
             break;
         case 22:
             if ((SND_XAIsIdle() & BYTE_MASK) != 0) {
-                u8* flags;
-
                 g_ScriptVars[0] = 1;
                 SND_BGMStart(0x95, BGM_CUE_LEVEL_DEFAULT, 0x10);
                 UI_ModeSet(UI_MODE_FADE_IN);
-                flags           = &g_Scenario2Flags[0x60];
                 g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
-                SYS_ClearFlag(flags, 3);
-                SYS_ClearFlag(flags + 0x30, 0x8A);
+                SYS_ClearFlag(g_SaveData.scene_flag_rows[SCENARIO_DESERT_OF_DEATH], 3);
+                SYS_ClearFlag(g_SaveData.scene_event_flags, 0x8A);
                 g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
                 g_SaveData.scene_event.step = 0;
             }
