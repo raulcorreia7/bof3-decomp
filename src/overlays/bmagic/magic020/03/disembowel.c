@@ -1,5 +1,6 @@
 /* magic020: one source file; the bytes show no boundary inside this image. */
 #include "magic020_03.h"
+#include "hooks/viewport.h"
 
 typedef struct BMagicDisembowelLeadStepHandlers {
     Callback steps[8];

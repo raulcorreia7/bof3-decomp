@@ -1,4 +1,5 @@
 #include "engine/slus/slus.h"
+#include "hooks/overlay.h"
 
 /* Small lookup tables read by the sprite, menu and step-table code (func_8014CF9C, Area_AddGridActor, SYS_StartFrontend, UI_TextDrawString, UI_TextDrawGlyph, UI_MessageAnswerSet1..UI_MessageAnswerSet15). */
 

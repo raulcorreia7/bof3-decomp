@@ -1,5 +1,6 @@
 /* The target range: who can be targeted, the range steps, the palette copies and the camera. */
 #include "battle_15.h"
+#include "hooks/viewport.h"
 
 /* Makes the battler the current target, snapshots its stats and changes its stat multiplier
  * stat_index by the ability power unless the roll fails; restores the target and tells whether

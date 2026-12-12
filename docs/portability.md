@@ -8,7 +8,11 @@ token-identical to retail) and a portable form (`-DTARGET_PSX=0` or `-DNON_MATCH
 `AVOID_UB=1`).
 
 - A port that maps PS1 memory elsewhere defines `PSX_ADDR` before including `mem.h` and **never
-  edits a game file**. The decomp holds no port hooks.
+  edits a game file**.
+- A host can override the defaults in `hooks/hooks.h` through its prelude. Only the game
+  sources that call a hook include its header. `hooks/runtime.h` handles frame boundaries,
+  suspension, playback and script timing. `hooks/overlay.h` handles loading and address
+  resolution. `hooks/viewport.h` handles screen bounds and culling.
 - `s32`/`u32` are `long` on 32-bit targets (matching PsyQ's `long` declarations) and `int` on
   64-bit targets; GCC 2.7.2 emits identical code for both.
 - `#ifdef AVOID_UB` is the only conditional allowed in game code, solely for a retail defect with no

@@ -1,5 +1,6 @@
 /* area189: one source file; the bytes show no boundary inside this image. */
 #include "area189_13.h"
+#include "hooks/viewport.h"
 #include <inline_c.h>
 
 /* D_801F2C00 */

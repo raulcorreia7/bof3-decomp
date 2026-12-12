@@ -1,3 +1,5 @@
+#include "hooks/viewport.h"
+
 /* Draws a semi-transparent Gouraud quad of one shade of red over the whole 320x320 screen with dithering on; the caller declares `POLY_G4* prim`. */
 /* func_801F2C3C, func_801F2D18, func_801F2E10, Area_DrawFadeQuad (area188), func_801F71C0 (scena01) */
 #define AREA_DRAW_DIM_QUAD(abr, shade)                                                                      \

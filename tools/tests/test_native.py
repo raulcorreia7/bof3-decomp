@@ -522,6 +522,44 @@ def test_unsized_interior_alias_arrays_never_emit_length_one() -> None:
     assert _typed_lvalue("u16", "[][7]", "p + 16", count=1) == "((u16 (*)[7])(p + 16))"
 
 
+def test_game_headers_leave_hook_defaults_to_callers(tmp_path) -> None:
+    import subprocess
+
+    from build.native import emit_host_psyq_headers
+
+    root = repo_layout().root
+    emit_host_psyq_headers(root, tmp_path)
+    subprocess.run(
+        [
+            "cc",
+            "-std=gnu90",
+            "-DTARGET_PSX=0",
+            "-D_LANGUAGE_C",
+            "-DLANGUAGE_C",
+            "-Iinclude",
+            "-Isrc",
+            "-isystem",
+            str(tmp_path),
+            "-fsyntax-only",
+            "-xc",
+            "-",
+        ],
+        cwd=root,
+        input="""#include "game.h"
+#if defined(HOOK_RESUME_SITE) || defined(DECOMP_EMI_LOAD_ENTRY) || defined(DECOMP_VIEWPORT_LEFT)
+#error Game headers installed host defaults
+#endif
+#define HOOK_RESUME_SITE(site) ((site) + 10)
+#define DECOMP_EMI_LOAD_ENTRY(arg, first, size) (size)
+#include "hooks/hooks.h"
+typedef char resume_override[(HOOK_RESUME_SITE(HOOK_RESUME_MAIN_LOOP) == 11) ? 1 : -1];
+typedef char overlay_override[(DECOMP_EMI_LOAD_ENTRY(0, 0, 7) == 7) ? 1 : -1];
+""",
+        text=True,
+        check=True,
+    )
+
+
 def test_native_widescreen_bounds_and_hook_calls(tmp_path) -> None:
     import subprocess
 

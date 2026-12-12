@@ -1,4 +1,5 @@
 #include "magic060_00.h"
+#include "hooks/viewport.h"
 
 static Callback s_BMagicIdentifyDimStepHandlers[];
 static Callback s_BMagicIdentifySquareStepHandlers[];

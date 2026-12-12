@@ -1,0 +1,116 @@
+#ifndef HOOKS_VIEWPORT_H
+#define HOOKS_VIEWPORT_H
+
+#include "platform/config.h"
+#include "platform/types.h"
+
+/* Viewport in retail game coordinates, with exclusive right/bottom edges.
+ * Enhanced hosts may extend the horizontal bounds. Retail and feature-disabled
+ * builds use the original expressions. Vertical bounds are fixed. */
+#if TARGET_PSX || !DECOMP_FEATURE_WIDESCREEN
+
+#undef DECOMP_VIEWPORT_LEFT
+#undef DECOMP_VIEWPORT_RIGHT
+#define DECOMP_VIEWPORT_LEFT()      (0)
+#define DECOMP_VIEWPORT_RIGHT()     (SCREEN_WIDTH)
+#define DECOMP_VIEWPORT_WIDTH()     (SCREEN_WIDTH)
+#define DECOMP_WS_RING_INSET(inset) (inset)
+#define DECOMP_WS_CELL_CULL_X(sx)   ((u16)((sx) + 0x32) >= 0x1A5U)
+#define DECOMP_WS_SPRITE_CULL(actor, sx, sy)                            \
+    do {                                                                \
+        if ((u16)((sx) + 0x40) > 0x1C0 || (u16)((sy) + 0x40) > 0x170) { \
+            (actor)->header.flags |= ACTOR_FLAG_OFFSCREEN;              \
+            return;                                                     \
+        }                                                               \
+        (actor)->header.flags &= ~ACTOR_FLAG_OFFSCREEN;                 \
+    } while (0)
+#define DECOMP_WS_ACTOR_CULL(actor, x, sy, pad_r, pad_l, pad_b, pad_t)                                          \
+    if ((((pad_r) + SCREEN_WIDTH) < (x)) || ((x) < -(s32)(pad_l)) || (((pad_b) + SCREEN_HEIGHT) < (s16)(sy)) || \
+        ((s16)(sy) < -(s32)(pad_t))) {                                                                          \
+        SELF(Actor)->header.flags |= ACTOR_FLAG_OFFSCREEN;                                                      \
+        return;                                                                                                 \
+    }                                                                                                           \
+    (actor)->header.flags &= ~ACTOR_FLAG_OFFSCREEN
+#define DECOMP_WS_EXPAND_TILE(tile)   ((void)0)
+#define DECOMP_WS_CLOUD_START()       (0)
+#define DECOMP_WS_LEFT_IF(cond, val)  (val)
+#define DECOMP_WS_RIGHT_IF(cond, val) (val)
+
+#else /* native widescreen */
+
+#ifndef DECOMP_VIEWPORT_LEFT
+#define DECOMP_VIEWPORT_LEFT() (0)
+#endif
+#ifndef DECOMP_VIEWPORT_RIGHT
+#define DECOMP_VIEWPORT_RIGHT() (SCREEN_WIDTH)
+#endif
+#define DECOMP_VIEWPORT_WIDTH() ((s32)DECOMP_VIEWPORT_RIGHT() - (s32)DECOMP_VIEWPORT_LEFT())
+
+/* Screen dimensions and host hooks may only be declared after this header. */
+static inline s32 DecompWs_MaxMargin(s32 left, s32 right, s32 width) {
+    return -left > right - width ? -left : right - width;
+}
+
+#define DECOMP_WS_MAX_MARGIN()  DecompWs_MaxMargin(DECOMP_VIEWPORT_LEFT(), DECOMP_VIEWPORT_RIGHT(), SCREEN_WIDTH)
+
+#ifndef DECOMP_WS_RING_INSET
+/* The ring expands symmetrically by one cell per 40 pixels of extra margin. */
+static inline s32 DecompWs_RingInset(s32 inset, s32 margin) {
+    s32 cells;
+    if (margin <= 0) {
+        return inset;
+    }
+    cells = (margin + 39) / 40;
+    return inset > cells ? inset - cells : 0;
+}
+
+#define DECOMP_WS_RING_INSET(inset) DecompWs_RingInset((inset), DECOMP_WS_MAX_MARGIN())
+#endif
+
+static inline int DecompWs_OutsideX(s32 x, s32 pad_l, s32 pad_r, s32 left, s32 right) {
+    return x < left - pad_l || x > right + pad_r;
+}
+
+#define DECOMP_WS_CELL_CULL_X(sx) DecompWs_OutsideX((sx), 0x32, 0x32, DECOMP_VIEWPORT_LEFT(), DECOMP_VIEWPORT_RIGHT())
+
+/* Keep the gameplay flag tied to retail bounds, even for actors drawn in the margins. */
+#define DECOMP_WS_CULL(actor, off_actor, sx, sy, pad_r, pad_l, pad_b, pad_t)                \
+    do {                                                                                    \
+        s32 ws_x_     = (sx);                                                               \
+        s32 ws_y_     = (s16)(sy);                                                          \
+        s32 ws_left_  = DECOMP_VIEWPORT_LEFT();                                             \
+        s32 ws_right_ = DECOMP_VIEWPORT_RIGHT();                                            \
+        int ws_out_y_ = ws_y_ < -(s32)(pad_t) || ws_y_ > SCREEN_HEIGHT + (pad_b);           \
+        if (ws_out_y_ || DecompWs_OutsideX(ws_x_, (pad_l), (pad_r), 0, SCREEN_WIDTH)) {     \
+            (off_actor)->header.flags |= ACTOR_FLAG_OFFSCREEN;                              \
+        } else {                                                                            \
+            (actor)->header.flags &= ~ACTOR_FLAG_OFFSCREEN;                                 \
+        }                                                                                   \
+        if (ws_out_y_ || DecompWs_OutsideX(ws_x_, (pad_l), (pad_r), ws_left_, ws_right_)) { \
+            return;                                                                         \
+        }                                                                                   \
+    } while (0)
+#define DECOMP_WS_SPRITE_CULL(actor, sx, sy) DECOMP_WS_CULL(actor, actor, (s16)(sx), sy, 0x40, 0x40, 0x40, 0x40)
+#define DECOMP_WS_ACTOR_CULL(actor, x, sy, pad_r, pad_l, pad_b, pad_t)    \
+    DECOMP_WS_CULL(actor, SELF(Actor), x, sy, pad_r, pad_l, pad_b, pad_t)
+
+#define DECOMP_WS_EXPAND_TILE(tile)                                                       \
+    do {                                                                                  \
+        if ((tile)->x0 == 0 && (tile)->w >= SCREEN_WIDTH) {                               \
+            s32 ws_left_ = DECOMP_VIEWPORT_LEFT();                                        \
+            (tile)->x0   = ws_left_;                                                      \
+            (tile)->w    = (tile)->w + DECOMP_VIEWPORT_RIGHT() - ws_left_ - SCREEN_WIDTH; \
+        }                                                                                 \
+    } while (0)
+#define DECOMP_WS_CLOUD_START()       (DECOMP_VIEWPORT_LEFT() < 0 ? -1 : 0)
+#define DECOMP_WS_LEFT_IF(cond, val)  ((cond) ? DECOMP_VIEWPORT_LEFT() : (val))
+#define DECOMP_WS_RIGHT_IF(cond, val) ((cond) ? DECOMP_VIEWPORT_RIGHT() : (val))
+
+#endif /* native widescreen */
+
+/* Vertical expansion is not supported by the current renderer. */
+#define DECOMP_VIEWPORT_TOP()    (0)
+#define DECOMP_VIEWPORT_BOTTOM() (SCREEN_HEIGHT)
+#define DECOMP_VIEWPORT_HEIGHT() (SCREEN_HEIGHT)
+
+#endif /* HOOKS_VIEWPORT_H */

@@ -1,5 +1,6 @@
 /* The screen fades to and from black. */
 #include "engine/slus/slus.h"
+#include "hooks/viewport.h"
 
 static s32 GFX_FadeUpdateScreen(u16* level, s32 delta, char semi_trans, u32 order, u8 blend_mode);
 

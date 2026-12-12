@@ -1,5 +1,6 @@
 /* The frontend start and enter. */
 #include "engine/slus/slus.h"
+#include "hooks/runtime.h"
 
 static void SYS_EnterFrontend(void);
 
