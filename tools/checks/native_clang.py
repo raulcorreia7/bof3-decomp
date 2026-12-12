@@ -65,7 +65,7 @@ def main(argv: list[str]) -> int:
     for line in sources_tsv.read_text(encoding="utf-8").splitlines():
         if not line.strip():
             continue
-        wrapper, unit_dir = line.split("\t", 1)
+        wrapper, unit_dir, _image = line.split("\t", 2)
         wrapper_path = Path(wrapper)
         if not wrapper_path.is_absolute():
             wrapper_path = native_dir / wrapper_path

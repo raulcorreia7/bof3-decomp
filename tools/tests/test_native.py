@@ -593,3 +593,23 @@ int main(void) {
         check=True,
     )
     subprocess.run([str(exe)], check=True)
+
+
+def test_clang_searches_the_unit_directory_from_the_source_manifest(tmp_path) -> None:
+    import shutil
+
+    import pytest
+
+    from checks.native_clang import main
+
+    if not shutil.which("clang"):
+        pytest.skip("clang not installed")
+
+    native = tmp_path / "native"
+    native.mkdir()
+    headers = tmp_path / "headers"
+    headers.mkdir()
+    (headers / "unit_private.h").write_text("int value;\n")
+    (native / "unit.c").write_text('#include "unit_private.h"\n')
+    (native / "sources.tsv").write_text(f"unit.c\t{headers}\timage\n")
+    assert main(["native_clang.py", str(tmp_path)]) == 0
