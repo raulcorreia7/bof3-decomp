@@ -56,3 +56,21 @@ def test_each_absolute_macro_goes_through_the_hook(tmp_path: Path) -> None:
     for name in ("mem", "ptr", "kernel", "sp", "hw"):
         assert "test_translate(" in body[name], name
     assert not LITERAL_CAST.search(out)
+
+
+def test_native_panel_depth_uses_the_row_even_with_psx_stride(tmp_path: Path) -> None:
+    unit = tmp_path / "panel.c"
+    unit.write_text(
+        '#include "engine/slus/slus.h"\n'
+        "s32 read_depth(s32 i) { return PanelSort_GetDepth(i); }\n"
+        "void write_depth(s32 i, s32 depth) { PanelSort_SetDepth(i, depth); }\n"
+    )
+    assembly = subprocess.run(
+        [*FLAGS, "-S", str(unit), "-o", "-"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout
+    assert "D_80147D08" in assembly
+    assert "D_80147D0C" not in assembly

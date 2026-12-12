@@ -399,22 +399,17 @@ FAKE_ALIAS_DECL(s32 g_SndBank5Sequence);
 /* D_80148A4C */
 FAKE_ALIAS_DECL(s32 g_SndBank6Sequence);
 extern PanelSortItem  D_80147D08[100];
-extern PanelSortDepth D_80147D0C[]; /* == &D_80147D08[0].z */
+/* Only the PS1 linker supplies the word alias at z, even when native rows have the same stride. */
+extern PanelSortDepth D_80147D0C[];
 
 static inline s32 PanelSort_GetDepth(s32 row) {
-    if (sizeof(PanelSortItem) == 0xC) {
-        return D_80147D0C[row].depth;
-    }
-    return (s32)(D_80147D08[row].z | ((u32)D_80147D08[row].tagged_z << 16));
+    FAKE(return D_80147D0C[row].depth;)
+    PORT(return (s32)(D_80147D08[row].z | ((u32)D_80147D08[row].tagged_z << 16));)
 }
 
 static inline void PanelSort_SetDepth(s32 row, s32 depth) {
-    if (sizeof(PanelSortItem) == 0xC) {
-        D_80147D0C[row].depth = depth;
-    } else {
-        D_80147D08[row].z        = (u16)depth;
-        D_80147D08[row].tagged_z = (u16)((u32)depth >> 16);
-    }
+    FAKE(D_80147D0C[row].depth = depth;)
+    PORT(D_80147D08[row].z = (u16)depth; D_80147D08[row].tagged_z = (u16)((u32)depth >> 16);)
 }
 
 extern MATRIX D_801481B8;

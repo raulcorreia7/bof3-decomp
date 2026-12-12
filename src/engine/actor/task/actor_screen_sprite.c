@@ -6,8 +6,6 @@ MATCH void Actor_ScreenSpriteUpdate(void) {
     g_ActorScreenSpriteModeHandlers[SELF(Actor)->header.mode]();
 }
 
-/* The retail leaves the work pointer in $a1 at this call. */
-
 /* FAKE: retail reads the screen origin as unsigned halfwords (lhu). */
 /* func_8019A3FC */
 MATCH void Actor_ScreenSpriteStart(void) {
@@ -56,7 +54,8 @@ MATCH void Actor_ScreenSpriteStart(void) {
         work->timer                 = 16;
     }
 
-    ((void (*)(u8, Actor*))Script_Select)(s_ActorScreenSpriteScripts[SELF(Actor)->vars[3]], other);
+    /* Retail leaves other in a1. Omitting it changes the scratchpad base register at +0x20. */
+    FAKE_CALL_EXTRA_ARG2(Script_Select, void, u8, s_ActorScreenSpriteScripts[SELF(Actor)->vars[3]], Actor*, other);
 
     SELF(Actor)->header.mode = 1;
 }
