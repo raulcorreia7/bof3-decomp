@@ -15,8 +15,7 @@ MATCH void PlChar_RunPersonalAction(void) {
         SELF(Actor)->counter--;
         if (SELF(Actor)->counter == 0) {
             if (CHAR_PERSONAL_ACTION_HAS_CUE) {
-                /* FAKE: retail reads SND_SEPlay as void(s32). */
-                ((void (*)(s32))SND_SEPlay)(SELF(Actor)->script_section + 0x100);
+                SND_PlaySectionSE(SELF(Actor)->script_section);
             }
             slot = Game_FindRockAhead();
             if (slot != -1) {

@@ -71,7 +71,7 @@ MATCH void func_801F2D48(void) {
     } else {
         SYS_SetFlag(&g_Scenario2Flags[0x28], 6);
     }
-    SND_PLAY_SE_ID(g_Game.members[0].script_section.value + 0x100);
+    SND_PlaySectionSE(g_Game.members[0].script_section.value);
 }
 
 MATCH static void func_801F2E74(void) {

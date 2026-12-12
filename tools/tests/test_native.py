@@ -651,3 +651,43 @@ def test_clang_searches_the_unit_directory_from_the_source_manifest(tmp_path) ->
     (native / "unit.c").write_text('#include "unit_private.h"\n')
     (native / "sources.tsv").write_text(f"unit.c\t{headers}\timage\n")
     assert main(["native_clang.py", str(tmp_path)]) == 0
+
+
+def test_section_sound_adds_the_bank_before_narrowing(tmp_path) -> None:
+    import subprocess
+
+    exe = tmp_path / "section"
+    subprocess.run(
+        [
+            "cc",
+            "-std=gnu90",
+            "-Werror=cast-function-type",
+            "-Iinclude",
+            "-Isrc",
+            "-xc",
+            "-",
+            "-o",
+            str(exe),
+        ],
+        cwd=repo_layout().root,
+        input="""#include "slus/sound.h"
+static u16 received;
+static u32 calls;
+void SND_SEPlay(u16 cue) {
+    ++calls;
+    received = cue;
+}
+int main(void) {
+    u32 section;
+    for (section = 0; section <= 0xffff; ++section) {
+        SND_PlaySectionSE((u16)section);
+        if (received != (u16)(section + 0x100u) || calls != section + 1)
+            return 1;
+    }
+    return 0;
+}
+""",
+        text=True,
+        check=True,
+    )
+    subprocess.run([str(exe)], check=True)

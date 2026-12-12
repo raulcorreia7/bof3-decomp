@@ -8,8 +8,7 @@ MATCH void PlChar_ClaimLinkSlot(void) {
             g_SpawnedActors[SELF(Actor)->param.actor_slot].header.flags = ACTOR_FLAG_IN_USE;
             g_SpawnedActors[SELF(Actor)->param.actor_slot].type         = ACTOR_TYPE_FACING_CHECK;
         }
-        /* FAKE: retail reads SND_SEPlay as void(s32). */
-        ((void (*)(s32))SND_SEPlay)(SELF(Actor)->script_section + 0x100);
+        SND_PlaySectionSE(SELF(Actor)->script_section);
         SELF(Actor)->option_flags = 0;
         SELF(Actor)->header.step++;
     }
