@@ -6,7 +6,7 @@
 
 bool Item_PassesTest(u8 test, u8 character_id, u8 category, u8 item_id);
 /* func_801650B4 */
-bool Item_Add(s32 category, u8 item_id, u8 count, s32 unused);
+bool Item_Add(s32 category, u8 item_id, s32 amount, s32 unused);
 /* func_80165D48 */
 u8*  Item_GetRecord(s32 category, s32 item_id);
 /* func_80165E04 */
