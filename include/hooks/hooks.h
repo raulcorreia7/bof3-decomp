@@ -15,14 +15,14 @@
 
 /* Only mark suspension points where resumption reads no unsaved local values.
  * IDs persist in native snapshots. Zero is reserved for an unknown caller. */
-#define RESUME_MAIN_LOOP     1
-#define RESUME_FRONTEND_INIT 2
-#define RESUME_FIRST_LOAD    3
-#define RESUME_GAME_LOAD     4
-#define RESUME_TITLE_LOOP    5
-#define RESUME_TITLE_LOAD    6
-#ifndef DECOMP_RESUME_SITE
-#define DECOMP_RESUME_SITE(site) ((void)0)
+#define HOOK_RESUME_MAIN_LOOP     1
+#define HOOK_RESUME_FRONTEND_INIT 2
+#define HOOK_RESUME_FIRST_LOAD    3
+#define HOOK_RESUME_GAME_LOAD     4
+#define HOOK_RESUME_TITLE_LOOP    5
+#define HOOK_RESUME_TITLE_LOAD    6
+#ifndef HOOK_RESUME_SITE
+#define HOOK_RESUME_SITE(site) ((void)0)
 #endif
 
 #ifndef DECOMP_ON_FRAME_BOUNDARY
