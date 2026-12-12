@@ -40,9 +40,9 @@ ADDR_COMMENT = re.compile(
     r"/\*\s*(?:(?:func|D|jtbl|jpt|L|s_gap)_|0x)?([0-9A-Fa-f]{6,8})\s*\*/"
 )
 ASSERT_OFFSET = re.compile(
-    r"^ASSERT_(?:PSX_)?OFFSET\(\s*(\w+)\s*,\s*(\w+)\s*,\s*([^)]*)\)"
+    r"^ASSERT_(?:PSX_|GUEST_)?OFFSET\(\s*(\w+)\s*,\s*(\w+)\s*,\s*([^)]*)\)"
 )
-ASSERT_SIZE = re.compile(r"^ASSERT_(?:PSX_)?SIZE\(\s*(\w+)\s*,")
+ASSERT_SIZE = re.compile(r"^ASSERT_(?:PSX_|GUEST_)?SIZE\(\s*(\w+)\s*,")
 ENUM_START = re.compile(r"^\s*(?:typedef\s+)?enum\s*\w*\s*\{")
 ENUM_CLOSE = re.compile(r"^\s*\}\s*\w*\s*;")
 RETURN = (

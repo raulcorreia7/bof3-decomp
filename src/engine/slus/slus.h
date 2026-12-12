@@ -179,8 +179,14 @@ typedef struct EMIDecodeContext {
     u32        spill[8];   /* 0x20-0x3C outer caller s0-s7, reloaded by LZ77_RestoreRegisters */
 } EMIDecodeContext;
 
-ASSERT_PSX_OFFSET(EMIDecodeContext, spill, 0x20);
-ASSERT_PSX_SIZE(EMIDecodeContext, 0x40);
+ASSERT_GUEST_OFFSET(EMIDecodeContext, dest, 0x00);
+ASSERT_GUEST_OFFSET(EMIDecodeContext, src, 0x08);
+ASSERT_GUEST_OFFSET(EMIDecodeContext, state, 0x10);
+ASSERT_GUEST_OFFSET(EMIDecodeContext, pending, 0x14);
+ASSERT_GUEST_OFFSET(EMIDecodeContext, limit, 0x18);
+ASSERT_GUEST_OFFSET(EMIDecodeContext, copy_entry, 0x1C);
+ASSERT_GUEST_OFFSET(EMIDecodeContext, spill, 0x20);
+ASSERT_GUEST_SIZE(EMIDecodeContext, 0x40);
 
 typedef struct PanelSortDepth {
     s32 depth;                                       /* 0x00 - z and z0 as one word; bit 31 tags a live row */

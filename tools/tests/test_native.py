@@ -169,6 +169,29 @@ def test_the_host_sdk_spells_the_ps1_long_as_32_bits_and_keeps_tag_cells() -> No
     assert records(text) == {"V": False, "P": True}
 
 
+def test_host_sdk_leaves_stddef_to_the_compiler(tmp_path) -> None:
+    import subprocess
+
+    from build.native import emit_host_psyq_headers
+
+    # Reuse an output directory from a previous generation.
+    (tmp_path / "stddef.h").write_text("#error stale SDK header\n")
+    emit_host_psyq_headers(repo_layout().root, tmp_path)
+    subprocess.run(
+        ["cc", "-std=gnu90", "-isystem", str(tmp_path), "-fsyntax-only", "-xc", "-"],
+        input="""#include <memory.h>
+#include <stddef.h>
+#include <libgte.h>
+typedef char host_size[(sizeof(size_t) == sizeof(void *)) ? 1 : -1];
+typedef char guest_word[(sizeof(u_long) == 4) ? 1 : -1];
+struct pair { int a, b; };
+typedef char offset[(offsetof(struct pair, b) == sizeof(int)) ? 1 : -1];
+""",
+        text=True,
+        check=True,
+    )
+
+
 def test_data_by_address_routes_through_the_slot_runtime_except_static_inits() -> None:
     from build.native import (
         SlotExport,
@@ -608,3 +631,23 @@ int main(void) {
         check=True,
     )
     subprocess.run([str(exe)], check=True)
+
+
+def test_clang_searches_the_unit_directory_from_the_source_manifest(tmp_path) -> None:
+    import shutil
+
+    import pytest
+
+    from checks.native_clang import main
+
+    if not shutil.which("clang"):
+        pytest.skip("clang not installed")
+
+    native = tmp_path / "native"
+    native.mkdir()
+    headers = tmp_path / "headers"
+    headers.mkdir()
+    (headers / "unit_private.h").write_text("int value;\n")
+    (native / "unit.c").write_text('#include "unit_private.h"\n')
+    (native / "sources.tsv").write_text(f"unit.c\t{headers}\timage\n")
+    assert main(["native_clang.py", str(tmp_path)]) == 0
