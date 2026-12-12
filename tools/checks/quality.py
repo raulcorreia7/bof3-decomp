@@ -70,7 +70,7 @@ from bof3.adapters.git import git, messages, tree_texts
 from bof3.adapters.git import merge_base as branch_point
 from bof3.core.paths import ROOT
 from bof3.status.claims import MARKED_DEF_RE, MATCH
-from harness.cparse import mask, matching_brace, normalize
+from harness.cparse import avoid_ub_guards, mask, matching_brace, normalize
 
 METRICS = (
     "addr",
@@ -327,7 +327,7 @@ SITE_PATTERNS = {
     "dummy": r"\bFAKE_STACK_PADS\b|^\s*(?:volatile\s+)?\w+[\t *]+(?:unused|dummy)\w*\s*(?=[;=\[])",
     "call_views": rf"\bFAKE_(?:CALL_\w+|NO_PROTO|OMIT_PROTO)\b|{CALL_CAST}",
     "call_casts": CALL_CAST,
-    "avoid_ub": r"^\s*#\s*ifdef\s+AVOID_UB\b",
+    "avoid_ub": avoid_ub_guards,
     "aliases": r"\bFAKE_(?:ALIAS_DECL|EXTERN_VIEW|VIEW_REF)\b",
     "matching": r"\bFAKE\s*\(",
     "asm_stubs": r"\bINCLUDE_ASM\s*\(",
@@ -378,7 +378,9 @@ def _file_row(
     clean = mask(text)
     row = dict.fromkeys(METRICS, 0)
     for key, pattern in SITE_PATTERNS.items():
-        row[key] = len(re.findall(pattern, clean, re.M))
+        row[key] = (
+            pattern(text) if callable(pattern) else len(re.findall(pattern, clean, re.M))
+        )
     row["byte_offsets"] = 0
     row["comma"] = 0
     row["externs"] = 0

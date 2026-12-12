@@ -58,6 +58,15 @@ def mask(text: str) -> str:
     return _MASKED.sub(lambda m: _NOT_NEWLINE.sub(" ", m[0]), text)
 
 
+def avoid_ub_guards(text: str) -> int:
+    """Count conditional directives that test AVOID_UB, once per logical line."""
+    joined = text.replace("\\\n", "")
+    if "AVOID_UB" not in joined:
+        return 0
+    pattern = r"^[ \t]*#[ \t]*(?:if|elif)(?:n?def)?\b.*\bAVOID_UB\b"
+    return len(re.findall(pattern, mask(joined), re.M))
+
+
 def drop_dead(text: str) -> str:
     """Blank every ``#if 0`` block, keeping line numbers."""
     out, depth, dead = [], 0, 0
