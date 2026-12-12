@@ -187,6 +187,12 @@ extern int Shared;
 /* INCLUDE_ASM(Missing); FAKE_REG(x) */
 MATCH void F(void) {
     volatile s32 unused;
+    /*
+    #ifndef AVOID_UB
+    */
+#if defined(AVOID_UB)
+    unused = 0;
+#endif
     do { data = ((u8*)words)[3]; } while (0);
     if ((i++, j)) goto done;
     mask |= 0x80;
@@ -203,6 +209,7 @@ INCLUDE_ASM(Hand);
     assert group["harmful"] == 0
     for key in (
         "asm_stubs",
+        "avoid_ub",
         "volatile",
         "dummy",
         "blocks",
