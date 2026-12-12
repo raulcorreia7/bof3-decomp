@@ -16,6 +16,7 @@ MATCH static void Title_Update(void) { /* func_801D0C04 */
     SYS_ClearCurrentThread();
 
     for (;;) {
+        HOOK_RESUME_SITE(HOOK_RESUME_TITLE_LOOP);
         SYS_ThreadWait(1);
         Title_UpdateStartButton();
         s_TitleStepHandlers[g_SysThreads[1].tail.title_screen.state]();
@@ -34,6 +35,7 @@ MATCH void Title_Begin(void) { /* func_801D0C90 */
     EMI_ArchiveLoad(EMI_SLOT_DEMO);
 
     while (!EMI_IsReady()) {
+        HOOK_RESUME_SITE(HOOK_RESUME_TITLE_LOAD);
         SYS_ThreadWait(1u);
     }
 
