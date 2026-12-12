@@ -42,7 +42,7 @@ MATCH s32 Char_AddWillpower(u8* value, u16 delta) {
 MATCH s16 Char_AddStat(u16* value, s32 change) {
     u16 current;
     u16 next;
-    s16 delta = (s16)change;
+    s16 delta = change;
 
     current = *value;
     if (delta > 0) {
