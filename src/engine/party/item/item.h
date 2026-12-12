@@ -20,7 +20,7 @@ bool Item_VitalHas(s32 item_id);
 /* func_80166180 */
 s32  Item_VitalAdd(u8 item_id);
 /* func_8016628C */
-s32  Item_Count(u8 category, u8 item_id, u8 mode);
+s32  Item_Count(u8 category, s32 item, u8 mode);
 /* func_80166438 */
 u8   Item_CountHeld(u32 category);
 /* func_801665A0 */

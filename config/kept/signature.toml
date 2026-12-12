@@ -39,12 +39,6 @@ kind = "cast-function-type"
 reason = "UI_CursorDraw takes u16 x, y; retail passes the unmasked s32 cursor expression; a plain call adds andi 0xffff (Battle_GeneEditConfirmPrompt, first difference at +0x80)"
 
 [[kept]]
-file = "src/overlays/battle/battle/15/battle_menu_draw.c"
-name = "Battle_DrawAPPanel"
-kind = "cast-function-type"
-reason = "retail passes a fourth word to UI_CursorDraw (three parameters) and unmasked coordinates; a plain call drops the word and adds the masks"
-
-[[kept]]
 file = "src/overlays/bmagic/magic086/03/barrier.c"
 name = "BMagic_BarrierRingUpdate"
 kind = "uninitialized"
@@ -81,19 +75,7 @@ kind = "cast-function-type"
 reason = "Area_HeightSample returns s16 but the caller adds to the whole register; a plain call adds sll (first difference +0x48: sll v0,v0,0x10 for addiu v0,v0,384)"
 
 [[kept]]
-file = "src/overlays/menu/shop/00/menu_party_swap.c"
-name = "Menu_PartySwapOpenInit"
-kind = "cast-function-type"
-reason = "the caller copies the whole result of Party_CountOrder (u8); a plain call adds andi t1,v0,0xff where retail has move t1,v0"
-
-[[kept]]
 file = "src/overlays/scenario/scena08/00/scene_frame.c"
 name = "Scene_ModeEnterArea"
 kind = "cast-function-type"
 reason = "retail bug passes 3 arguments (g_SceneFlags, g_SceneFlags, 20) to 2-parameter SYS_SetFlag, shifting 20 into a2; a plain call drops the extra register setup"
-
-[[kept]]
-file = "src/overlays/scenario/scena10/00/scena10_00.c"
-name = "Scene_FirstPartCount"
-kind = "cast-function-type"
-reason = "plain Item_Count call (u8 parameters) moves the mask after the add: first differing instruction andi a1,s0,0xff becomes addiu a1,s0,78"

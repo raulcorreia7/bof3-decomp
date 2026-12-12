@@ -1261,8 +1261,7 @@ MATCH static u8 Scene_FirstPartCount(void) {
     u8 count;
 
     for (i = 0; i < 8; i += 1) {
-        /* FAKE: retail passes i + 0x4E unmasked as s32 (andi a1,s0,0xff then addiu a1,a1,78); plain Item_Count (u8) adds a post-add mask. */
-        count = ((s32 (*)(s32, s32, s32))Item_Count)(ITEM_CATEGORY_ITEM, i + 0x4E, 0);
+        count = Item_Count(ITEM_CATEGORY_ITEM, i + ITEM_PART_A, 0);
         if (count != 0) {
             return count;
         }
