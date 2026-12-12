@@ -524,7 +524,7 @@ MATCH void Party_RestoreSavedParty(void) {
     Party_MemberJoin(ids[1]);
     Party_MemberJoin(ids[2]);
     for (slot = 3; slot < 6; slot++) {
-        g_SaveData.party.order[PARTY_ORDER_FIELD][slot] = D_80144908[slot];
+        PARTY_RESTORE_BATTLE_SLOT(slot);
     }
 }
 
