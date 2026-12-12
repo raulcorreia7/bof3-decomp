@@ -131,7 +131,8 @@ def parse(argv):
     """Split the arguments into the pieces each stage needs."""
     plan = {
         "gcc": [],
-        "as": [],
+        # Cached objects travel between checkouts. Keep the build root out of DWARF.
+        "as": [f"--debug-prefix-map={ROOT}=."],
         "version": "2.56",
         "div": False,
         "dep": False,
