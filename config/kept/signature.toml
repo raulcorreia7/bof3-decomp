@@ -21,12 +21,6 @@ kind = "cast-function-type"
 reason = "CdSyncCallback expects CdlCB (u_char, u_char*) but SND_XASetSyncResult takes s32 intr; narrowing it to u_char adds andi a0,a0,0xff at +0x0 and grows it from 0x58 to 0x5C"
 
 [[kept]]
-file = "src/engine/state/mode/game_scenario_dispatch.c"
-name = "func_801C2018"
-kind = "cast-function-type"
-reason = "SYS_SetFlag takes u8 bit_index; a plain call masks bit_index at +0x1F4 (andi a1,s0,0xff where retail has move a1,s0)"
-
-[[kept]]
 file = "src/engine/ui/message/ui_message_rows.c"
 name = "UI_MessageDrawPresetCursor"
 kind = "cast-function-type"
@@ -63,12 +57,6 @@ kind = "uninitialized"
 reason = "x and y are set and read under the same test ((i & 7) == spark or next, step 0 negated); the compiler cannot see the two tests agree, and since the SDK long became s32 it reports the read"
 
 [[kept]]
-file = "src/overlays/bmagic/magic150/03/eye_beam.c"
-name = "BMagic_EyeBeamDrawRing"
-kind = "cast-function-type"
-reason = "MATH_TriangleWinding returns s16 but the caller tests the whole register; a plain call adds sll (BMagic_EyeBeamDrawRing, first difference at +0x1C4: sll v0,v0,0x10 for bgez v0)"
-
-[[kept]]
 file = "src/overlays/boss/boss028/16/boss028_16.c"
 name = "Boss_FallDropEffect"
 kind = "cast-function-type"
@@ -93,12 +81,6 @@ kind = "cast-function-type"
 reason = "Area_HeightSample returns s16 but the caller adds to the whole register; a plain call adds sll (first difference +0x48: sll v0,v0,0x10 for addiu v0,v0,384)"
 
 [[kept]]
-file = "src/overlays/menu/shisu/00/shisu_screen.c"
-name = "func_801D2308"
-kind = "cast-function-type"
-reason = "MATH_TriangleWinding returns s16 and the caller tests the whole register (> 0); a plain call adds the sign extension (sll v0,v0,0x10 where retail has blez v0)"
-
-[[kept]]
 file = "src/overlays/menu/shop/00/menu_party_swap.c"
 name = "Menu_PartySwapOpenInit"
 kind = "cast-function-type"
@@ -115,15 +97,3 @@ file = "src/overlays/scenario/scena10/00/scena10_00.c"
 name = "Scene_FirstPartCount"
 kind = "cast-function-type"
 reason = "plain Item_Count call (u8 parameters) moves the mask after the add: first differing instruction andi a1,s0,0xff becomes addiu a1,s0,78"
-
-[[kept]]
-file = "src/overlays/scenario/scena10/00/scena10_00.c"
-name = "Scene_PickUpItem"
-kind = "cast-function-type"
-reason = "plain SYS_SetFlag call (u8 bit parameter) adds andi a1,a1,0xff after addiu a1,a1,32 in the jal delay slot"
-
-[[kept]]
-file = "src/overlays/scenario/scena17/00/scena17_00.c"
-name = "Scene_EnterSaveMenu"
-kind = "cast-function-type"
-reason = "plain SYS_ClearFlag call (u8 bit parameter) adds andi a1,s0,0xff in place of move a1,s0 in the jal delay slot"
