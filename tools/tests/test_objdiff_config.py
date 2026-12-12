@@ -270,3 +270,36 @@ def test_a_game_unit_without_a_source_is_not_compared(tmp_path: Path) -> None:
         "metadata": {"progress_categories": ["game"], "complete": False},
     }
     assert objdiff_config.disagreements(tmp_path, {"units": [unit]}) == []
+
+
+def test_sdk_source_pair_requires_the_selected_member(tmp_path: Path) -> None:
+    p = project(tmp_path)
+    image = "exe/test"
+    (tmp_path / "config").mkdir()
+    (tmp_path / objdiff_config.LIBRARY_UNITS).touch()
+    (tmp_path / "image.bin").write_bytes(COMPILED_BODY)
+    row = {"id": f"{image}@0x1000", "symbol": "leaf", "size": 8, "object": "lib/leaf.o"}
+    target = {"binary": "image.bin", "load_address": 0x1000, "outside_sources": []}
+    filename = "src+engine+sdk+leaf.c.o"
+    unit_object(tmp_path / filename, COMPILED_BODY, ((b"leaf", 0, 8),))
+    unit_object(
+        tmp_path / "objdiff/sdk/exe/test/00001000.o", COMPILED_BODY, ((b"leaf", 0, 8),)
+    )
+    name = f"{image}/leaf"
+
+    # A stale C object must not count after restoring the SDK provider.
+    [unit], info = objdiff_config._sdk_units(p, [row], {image: target})
+    assert "base_path" not in unit
+    assert info[name]["linkage"] == "object"
+
+    target["outside_sources"] = ["src/engine/sdk/leaf.c"]
+    with pytest.raises(SystemExit, match="expected leaf at 0x1000"):
+        objdiff_config._sdk_units(p, [row], {image: target})
+    (tmp_path / "exe+test.map").write_text(
+        f" .text 0x1000 0x8 {filename}\n        0x1000 leaf\n"
+    )
+    [unit], info = objdiff_config._sdk_units(p, [row], {image: target})
+    assert unit["base_path"] == filename
+    assert unit["metadata"]["progress_categories"] == ["sdk"]
+    assert unit["metadata"]["source_path"] == "engine/sdk/leaf.c"
+    assert info[name] == {"library": "lib", "member": "leaf", "linkage": "matching-c"}

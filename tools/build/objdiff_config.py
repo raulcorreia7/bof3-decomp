@@ -819,14 +819,40 @@ def _sdk_unit(
         source = _sdk_source(row, binary.data[offset : offset + size], output)
         project.assemble([source], output)
     name = f"{binary.target_id}/{row.get('symbol') or f'0x{address:08X}'}"
+    # A reconstructed member keeps its SDK inventory row and retail target.
+    # Only pair the C object in images whose layout actually selects it.
+    relative = Path("engine/sdk") / f"{row.get('symbol')}.c"
+    base = None
+    source_path = str(row.get("object") or "")
+    if source_path and str(Path(SRC) / relative) in binary.target["outside_sources"]:
+        base = project.build_dir / source_object(relative)
+        if not base.is_file():
+            raise SystemExit(f"missing {base}; build the images first")
+        linked = _linked_offset(
+            project,
+            binary.target_id,
+            base.name,
+            row["symbol"],
+            address,
+            size,
+            compiled=True,
+        )
+        if (
+            linked != 0
+            or _unique_function(_function_spans(base), row["symbol"], size) != 0
+        ):
+            raise SystemExit(
+                f"{base}: expected {row['symbol']} at {address:#x} for {size:#x} bytes"
+            )
+        source_path = str(relative)
     return address, _unit(
         project,
         name,
         output,
-        None,
+        base,
         {
             "complete": True,
-            "source_path": str(row.get("object") or ""),
+            "source_path": source_path,
             "progress_categories": [SDK_CATEGORY],
         },
     )
@@ -837,7 +863,7 @@ def _sdk_units(
     library: list[dict[str, Any]],
     targets: dict[str, dict[str, Any]],
 ) -> tuple[list[dict[str, Any]], dict[str, dict[str, str]]]:
-    """Return one target-only unit per SDK library row, and each unit's library info."""
+    """Return one unit per SDK library row and its library and provider information."""
     if not library:
         return [], {}
     library_stamp = (project.root / LIBRARY_UNITS).stat().st_mtime
@@ -862,7 +888,12 @@ def _sdk_units(
             unit["name"] = name
         names.add(name)
         split = splits.setdefault(target_id, _split_offsets(project, target_id))
-        info[name] = _sdk_info(row, _sdk_linkage(row, binary, split, address))
+        linkage = (
+            "matching-c"
+            if "base_path" in unit
+            else _sdk_linkage(row, binary, split, address)
+        )
+        info[name] = _sdk_info(row, linkage)
         units.append(unit)
     return units, info
 
