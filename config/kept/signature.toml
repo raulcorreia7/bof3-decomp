@@ -21,24 +21,6 @@ kind = "cast-function-type"
 reason = "CdSyncCallback expects CdlCB (u_char, u_char*) but SND_XASetSyncResult takes s32 intr; narrowing it to u_char adds andi a0,a0,0xff at +0x0 and grows it from 0x58 to 0x5C"
 
 [[kept]]
-file = "src/engine/ui/message/ui_message_rows.c"
-name = "UI_MessageDrawPresetCursor"
-kind = "cast-function-type"
-reason = "UI_CursorDraw takes u16 x, y; a plain call adds masks and grows UI_MessageDrawPresetCursor from 0x8C to 0x90 (first diff at +0x30: nop becomes move a2,zero); widening UI_CursorDraw breaks battle/15"
-
-[[kept]]
-file = "src/overlays/battle/battle/15/battle_escape.c"
-name = "Battle_StartEscapeScroll"
-kind = "cast-function-type"
-reason = "Area_HeightSample returns s16 but the caller reads the whole register; a plain call adds the sign extension (image 15 moves)"
-
-[[kept]]
-file = "src/overlays/battle/battle/15/battle_gene_menu.c"
-name = "Battle_GeneEditConfirmPrompt"
-kind = "cast-function-type"
-reason = "UI_CursorDraw takes u16 x, y; retail passes the unmasked s32 cursor expression; a plain call adds andi 0xffff (Battle_GeneEditConfirmPrompt, first difference at +0x80)"
-
-[[kept]]
 file = "src/overlays/bmagic/magic086/03/barrier.c"
 name = "BMagic_BarrierRingUpdate"
 kind = "uninitialized"
@@ -49,33 +31,3 @@ file = "src/overlays/bmagic/magic086/03/barrier.c"
 name = "BMagic_BarrierSparkDraw"
 kind = "uninitialized"
 reason = "x and y are set and read under the same test ((i & 7) == spark or next, step 0 negated); the compiler cannot see the two tests agree, and since the SDK long became s32 it reports the read"
-
-[[kept]]
-file = "src/overlays/boss/boss028/16/boss028_16.c"
-name = "Boss_FallDropEffect"
-kind = "cast-function-type"
-reason = "Area_HeightSample returns s16 but the caller adds to the whole register; a plain call adds sll (first difference +0x44: sll v0,v0,0x10 for addiu v0,v0,512)"
-
-[[kept]]
-file = "src/overlays/boss/boss028/16/boss028_16.c"
-name = "Boss_BounceDropEffect"
-kind = "cast-function-type"
-reason = "Area_HeightSample returns s16 but the caller adds to the whole register; a plain call adds sll (first difference +0x44: sll v0,v0,0x10 for addiu v0,v0,512)"
-
-[[kept]]
-file = "src/overlays/boss/boss028/16/boss028_16.c"
-name = "Boss_RiseDropEffect"
-kind = "cast-function-type"
-reason = "Area_HeightSample returns s16 but the caller adds to the whole register; a plain call adds sll (first difference +0x44: sll v0,v0,0x10 for addiu v0,v0,512)"
-
-[[kept]]
-file = "src/overlays/boss/boss054/16/boss054_16.c"
-name = "Boss_FallDropProjectile"
-kind = "cast-function-type"
-reason = "Area_HeightSample returns s16 but the caller adds to the whole register; a plain call adds sll (first difference +0x48: sll v0,v0,0x10 for addiu v0,v0,384)"
-
-[[kept]]
-file = "src/overlays/scenario/scena08/00/scene_frame.c"
-name = "Scene_ModeEnterArea"
-kind = "cast-function-type"
-reason = "retail bug passes 3 arguments (g_SceneFlags, g_SceneFlags, 20) to 2-parameter SYS_SetFlag, shifting 20 into a2; a plain call drops the extra register setup"

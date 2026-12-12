@@ -994,9 +994,8 @@ MATCH static void Battle_GeneEditConfirmPrompt(void) {
         effect_flag = &D_801463B4;
         *effect_flag ^= 1;
     }
-    /* Retail passes the unmasked 32-bit cursor expression; the shared u16
-     * prototype would add a truncation the original does not have. */
-    ((void (*)(s32, s32, s32))UI_CursorDraw)((D_801463B4 * 0x22) + 0xD5, 0x18, 0);
+    /* Truncating x moves the jump target at +0x80 by four bytes. */
+    FAKE_NO_PROTO(UI_CursorDraw)((D_801463B4 * 0x22) + 0xD5, 0x18, 0);
 }
 
 /* Four-byte battle slot rows: the gate byte at +0x03 skips the row, the three
