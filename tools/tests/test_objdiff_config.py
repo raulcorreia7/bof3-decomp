@@ -186,29 +186,6 @@ def test_report_pairs_only_the_linked_unit_span(
     )
 
 
-def test_icon_hand_source_can_have_an_address_filename(tmp_path: Path) -> None:
-    p = project(tmp_path)
-    image = "exe/slus_004_22"
-    relative = Path("engine/ui/text/ui_icon_draw_cell.c")
-    source = p.root / "src" / relative
-    source.parent.mkdir(parents=True)
-    source.write_text(
-        "#if USE_ASM\nINCLUDE_ASM(UI_IconDrawCell);\n#else\nvoid UI_IconDrawCell(void) {}\n#endif\n"
-    )
-    hand = p.root / "asm" / image / "hand/func_801644D8.s"
-    hand.parent.mkdir(parents=True)
-    hand.write_text(".globl UI_IconDrawCell\nUI_IconDrawCell:\n")
-    linked_name = objdiff_config.source_object(relative)
-    unit_object(
-        p.build_dir / linked_name, bytes(0x2EC), ((b"UI_IconDrawCell", 0, 0x2EC),)
-    )
-    (p.build_dir / "exe+slus_004_22.map").write_text(
-        f" .text 0x801644d8 0x2ec {linked_name}\n        0x801644d8 UI_IconDrawCell\n"
-    )
-
-    assert p.source_asm(image, source) == ([hand], "hand-asm")
-
-
 @pytest.mark.parametrize(
     "relative, model, assembly",
     [

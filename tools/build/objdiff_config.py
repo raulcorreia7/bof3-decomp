@@ -106,11 +106,6 @@ REPORT_ALIASES = {
         ("func_801D92F4", "Party_FindJoinedCharacter", 0x801D92F4, 0x54),
     ),
 }
-ICON_HAND_UNIT = ("exe/slus_004_22", "engine/ui/text/ui_icon_draw_cell.c")
-ICON_HAND_SOURCE = Path(ASM) / ICON_HAND_UNIT[0] / HAND_DIR / "func_801644D8.s"
-ICON_FUNCTION = "UI_IconDrawCell"
-ICON_ADDRESS = 0x801644D8
-ICON_SIZE = 0x2EC
 #: These units link the retail split, which preserves the copy kernel's trap entry.
 HAND_SPLIT_SOURCES = {
     ("exe/slus_004_22", "engine/cd/lz77/lz77_decode_begin.c"): "LZ77_DecodeBegin.s",
@@ -157,25 +152,16 @@ class Project:
         readable: dict[str, int] | None = None,
     ) -> Path:
         """Assemble one unit's split asm, reusing an object that is already current."""
-        icon_hand = sources == [self.root / ICON_HAND_SOURCE]
-        if icon_hand:
-            output = output.with_suffix(".hand.o")
         output.parent.mkdir(parents=True, exist_ok=True)
         newest = max([source.stat().st_mtime for source in sources], default=0)
         if not output.is_file() or max(newest, _symbols_mtime(self.root)) > (
             output.stat().st_mtime
         ):
-            source = self._combine(sources, output, icon_hand=icon_hand)
+            source = self._combine(sources, output)
             self._assemble(source, output)
             self._resolve_data(source, output, readable or {})
             self._strip(source, output)
             output.touch()
-        if icon_hand and (
-            _unique_function(_function_spans(output), ICON_FUNCTION, ICON_SIZE) != 0
-        ):
-            raise SystemExit(
-                f"{sources[0]}: expected UI_IconDrawCell to span {ICON_SIZE:#x} bytes"
-            )
         return output
 
     def _assemble(
@@ -222,7 +208,7 @@ class Project:
             ]
             self.command(argv)
 
-    def _combine(self, sources: list[Path], output: Path, *, icon_hand: bool) -> Path:
+    def _combine(self, sources: list[Path], output: Path) -> Path:
         """Return one assembler input, hiding data labels that are not functions."""
         pieces = [
             source.read_text(encoding="utf-8", errors="replace") for source in sources
@@ -233,10 +219,6 @@ class Project:
         )
         if prelude:
             pieces.insert(0, '.include "macro.inc"\n')
-        if icon_hand:
-            # The link wrapper supplies these modes for the handwritten body.
-            pieces.insert(0, ".set noat\n.set noreorder\n")
-            prelude = True
         label = re.compile(rf"^\s*{re.escape(DATA_LABEL)}\s+(\S+)", re.M)
         hidden = sorted(
             {match.group(1) for piece in pieces for match in label.finditer(piece)}
@@ -257,22 +239,6 @@ class Project:
         if hand.is_file():
             return [hand], HAND_CATEGORY
         relative = source.relative_to(self.root / SRC)
-        if (target, relative.as_posix()) == ICON_HAND_UNIT:
-            hand = self.root / ICON_HAND_SOURCE
-            linked_name = source_object(relative)
-            linked = self.build_dir / linked_name
-            if (
-                hand.is_file()
-                and self.hand_complete(source)
-                and linked.is_file()
-                and _linked_offset(
-                    self, target, linked_name, ICON_FUNCTION, ICON_ADDRESS, ICON_SIZE
-                )
-                == 0
-                and _unique_function(_function_spans(linked), ICON_FUNCTION, ICON_SIZE)
-                == 0
-            ):
-                return [hand], HAND_CATEGORY
         directory = self.root / SPLIT / target
         found = [directory / f"{stem}.s"] if (directory / f"{stem}.s").is_file() else []
         data = directory / DATA_DIR
@@ -555,7 +521,7 @@ def _game_unit(
     unlifted = False
     unit_key = target_id, relative.as_posix()
     if not broken and hand:
-        if unit_key in HAND_SPLIT_SOURCES or unit_key == ICON_HAND_UNIT:
+        if unit_key in HAND_SPLIT_SOURCES:
             comparison = base
     elif not broken:
         comparison, unlifted = project.report_base(base)
