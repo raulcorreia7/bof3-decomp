@@ -245,7 +245,7 @@ def test_a_match_marker_scored_under_100_is_a_disagreement(tmp_path: Path) -> No
     """The published count is the functions scored at 100%; each MATCH marker must be one."""
     (tmp_path / "src").mkdir()
     (tmp_path / "src" / "a.c").write_text(
-        "MATCH void f(void) {}\nMATCH void g(void) {}\n"
+        "    MATCH void f(void) {}\nMATCH\n    static void g(void) {}\n"
     )
     unit = {
         "name": "img/a",
