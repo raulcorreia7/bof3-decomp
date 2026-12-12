@@ -1496,12 +1496,12 @@ def emit(
         )
     if host_sdk:
         emit_host_sdk(root, out / "psyq", shutil.which("clang"))
+        write_if_changed(out / "stub_platform.c", stub_text(root, images))
     write_if_changed(out / "native_slots.h", slots_header_text())
     write_if_changed(
         out / "slots.c",
         slots_text(w, slot_table, state_chunks=state_chunks, ptr_chunks=ptr_chunks),
     )
-    write_if_changed(out / "stub_platform.c", stub_text(root, images))
     write_if_changed(out / "sources.tsv", "".join(listing))
     write_if_changed(stamp, digest + "\n")
     return 0
