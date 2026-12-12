@@ -6099,7 +6099,8 @@
       "module_id":338,
       "ptr_aliases":[],
       "subsegments":[
-        [2149510144,2149513636,"c","war_shout"],
+        [2149510144,2149510160,".data","war_shout"],
+        [2149510160,2149513636,"c","war_shout"],
         [2149513636,2149513688,".data","overlay_data"]
       ],
       "units":[
@@ -11490,7 +11491,8 @@
       "module_id":439,
       "ptr_aliases":[],
       "subsegments":[
-        [2149510144,2149511288,"c","steal"],
+        [2149510144,2149510160,".data","steal"],
+        [2149510160,2149511288,"c","steal"],
         [2149511288,2149511296,".data","overlay_data"]
       ],
       "units":[

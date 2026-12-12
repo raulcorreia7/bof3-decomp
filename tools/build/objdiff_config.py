@@ -43,10 +43,10 @@ from bof3.link import symbols
 from bof3.link.graph import source_object
 from bof3.resolve import load_target_manifests
 from bof3.status.claims import (
-    DEFINED_NAME_RE,
     DRAFT_RE,
-    MARKER_RE,
+    MATCH,
     QUOTE_INCLUDE_RE,
+    marked_names,
     source_text,
 )
 from checks import quality
@@ -1001,20 +1001,6 @@ def _unproven(data: dict[str, Any]) -> dict[str, str]:
     return found
 
 
-def _marked_matches(text: str) -> set[str]:
-    """Return the names of the functions a source's `MATCH` markers define."""
-    names = set()
-    for marker in MARKER_RE.finditer(text):
-        if marker.group(1) != "MATCH":
-            continue
-        end = text.find("\n", marker.start())
-        line = text[marker.end() : end if end >= 0 else len(text)]
-        defined = DEFINED_NAME_RE.search(line)
-        if defined:
-            names.add(defined.group(1))
-    return names
-
-
 def disagreements(root: Path, data: dict[str, Any]) -> list[str]:
     """Return each game unit whose `MATCH` markers and 100% functions differ in count."""
     found = []
@@ -1025,7 +1011,9 @@ def disagreements(root: Path, data: dict[str, Any]) -> list[str]:
         if "source_path" not in meta:
             continue
         source = root / SRC / meta["source_path"]
-        marked = _marked_matches(source_text(source)) if source.is_file() else set()
+        marked = (
+            set(marked_names(source_text(source), MATCH)) if source.is_file() else set()
+        )
         scored = {
             fn["name"]
             for fn in unit.get("functions", [])
