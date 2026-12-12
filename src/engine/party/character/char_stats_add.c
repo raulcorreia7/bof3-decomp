@@ -39,9 +39,10 @@ MATCH s32 Char_AddWillpower(u8* value, u16 delta) {
 
 /* Moves the 16-bit record value toward its 999/0 bounds by delta, clamping at the crossed bound and returning the remaining distance. */
 /* func_801654F4 */
-MATCH s16 Char_AddStat(u16* value, s16 delta) {
+MATCH s16 Char_AddStat(u16* value, s32 change) {
     u16 current;
     u16 next;
+    s16 delta = (s16)change;
 
     current = *value;
     if (delta > 0) {

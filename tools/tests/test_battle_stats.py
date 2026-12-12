@@ -20,7 +20,6 @@ SaveData g_SaveData;
 Stats g_BattleCalcStats[2];
 EnemyBattler g_BattleEnemyBattlers[1];
 const u8 g_CharSlot[12];
-volatile u16 D_801EC310;
 static BattleTurn turn;
 
 u8 Battle_SlotIsBlocked(u32 slot) { return slot == 1; }
@@ -58,13 +57,13 @@ int main(void) {
     g_BattleCalcStats[1].agility = 18;
     Battle_CastCharge();
     if (turn.hp_change != 52 || g_BattleCalcStats[1].accuracy != 39) return 5;
-    /* The native overlay maps D_801EC310 to the second agility field. */
     g_BattleCalcStats[1].agility = 180;
-    D_801EC310 = g_BattleCalcStats[1].agility;
     Battle_CastFlyingKick();
     if (turn.hp_change != 192 || g_BattleCalcStats[1].accuracy != 100) return 6;
-    if (g_BattleCalcStats[1].defense != 40 || g_BattleCalcStats[1].agility != 180 ||
-        D_801EC310 != 180) return 7;
+    if (g_BattleCalcStats[1].defense != 40 || g_BattleCalcStats[1].agility != 180) return 7;
+    stats->power = 12;
+    Char_AddStat(&stats->power, 0x8001);
+    if (stats->power != 0) return 8;
     return 0;
 }
 """

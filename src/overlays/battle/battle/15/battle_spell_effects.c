@@ -107,9 +107,6 @@ MATCH void func_8009EC48(void) {
     ENEMY_COMBATANT(slot).status |= saved;
 }
 
-/* Retail passes the delta without narrowing it at the spell call sites. */
-#define Char_AddStat (FAKE((s16 (*)(u16*, s32))) Char_AddStat)
-
 /* func_8009EDB4 */
 MATCH void Battle_CastCharge(void) {
     volatile u16* flags;
@@ -251,13 +248,11 @@ MATCH void Battle_CastFlyingKick(void) {
     u32           action;
     s32           slot;
     s32           enemy_slot;
-    /* FAKE: pin the delta counter to retail a1. */
-    FAKE_REG(u16, delta_raw, "a1");
-    u8  battler_index;
-    u8  selection_type;
-    s16 result;
-    u16 raw;
-    u8  level;
+    u8            battler_index;
+    u8            selection_type;
+    s16           result;
+    u16           raw;
+    u8            level;
 
     flags      = &g_Battle.flags;
     flag_value = *flags;
@@ -271,7 +266,7 @@ MATCH void Battle_CastFlyingKick(void) {
         enemy_slot = slot - 3;
         action     = g_BattleEnemyBattlers[enemy_slot].base.power;
     }
-    raw = D_801EC310;
+    raw = g_BattleCalcStats[1].agility;
     if (((raw >> 1) + 0x1E) >= 0x65) {
         level                         = 0x64;
         g_BattleCalcStats[1].accuracy = level;
@@ -279,16 +274,13 @@ MATCH void Battle_CastFlyingKick(void) {
         level                         = ((raw >> 1) + 0x1E);
         g_BattleCalcStats[1].accuracy = level;
     }
-    delta_raw                  = D_801EC310;
     g_BattleCalcStats[1].power = 0;
-    Char_AddStat(&g_BattleCalcStats[1].power, action + delta_raw);
+    Char_AddStat(&g_BattleCalcStats[1].power, action + g_BattleCalcStats[1].agility);
     battler_index                     = g_Battle.active_battler;
     selection_type                    = g_Battle.target;
     result                            = Battle_CalcDamage(battler_index, selection_type, BATTLE_ELEMENT_FROM_WEAPON);
     g_Battle.target_record->hp_change = result;
 }
-
-#undef Char_AddStat
 
 /* FAKE: the call arguments are read into locals first and the barrier keeps the
  * type-0x20 materialization out of the load-delay path, so it lands in the jal
