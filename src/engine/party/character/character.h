@@ -21,7 +21,7 @@ s32  Char_AddCappedStat(u16* value, s32 delta);
 /* func_801654B0 */
 s32  Char_AddWillpower(u8* value, u16 delta);
 /* func_801654F4 */
-s16  Char_AddStat(u16* value, s16 delta);
+s16  Char_AddStat(u16* value, s32 change);
 /* func_80165570 */
 s16  Char_AddPoints(u16* value, u16 limit, s16 delta);
 /* func_80165694 */

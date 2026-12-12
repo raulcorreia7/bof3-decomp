@@ -33,24 +33,6 @@ kind = "cast-function-type"
 reason = "UI_CursorDraw takes u16 x, y; a plain call adds masks and grows UI_MessageDrawPresetCursor from 0x8C to 0x90 (first diff at +0x30: nop becomes move a2,zero); widening UI_CursorDraw breaks battle/15"
 
 [[kept]]
-file = "src/overlays/battle/battle/15/battle_15.h"
-name = "Battle_ApplyFormationStats"
-kind = "cast-function-type"
-reason = "Char_AddStat takes (u16*, s16) but the callers hold the counter as a volatile u16 and pass an s32 delta; the plain call moves bytes (Battle_CastCharge: image 15 grows 8 bytes, first at the jal after the delta setup)"
-
-[[kept]]
-file = "src/overlays/battle/battle/15/battle_15.h"
-name = "Battle_CastCharge"
-kind = "cast-function-type"
-reason = "Char_AddStat takes (u16*, s16) but the callers hold the counter as a volatile u16 and pass an s32 delta; the plain call moves bytes (Battle_CastCharge: image 15 grows 8 bytes, first at the jal after the delta setup)"
-
-[[kept]]
-file = "src/overlays/battle/battle/15/battle_15.h"
-name = "Battle_CastFlyingKick"
-kind = "cast-function-type"
-reason = "Char_AddStat takes (u16*, s16) but the callers hold the counter as a volatile u16 and pass an s32 delta; the plain call moves bytes (Battle_CastCharge: image 15 grows 8 bytes, first at the jal after the delta setup)"
-
-[[kept]]
 file = "src/overlays/battle/battle/15/battle_escape.c"
 name = "Battle_StartEscapeScroll"
 kind = "cast-function-type"

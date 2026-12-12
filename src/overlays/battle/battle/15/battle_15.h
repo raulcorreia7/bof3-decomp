@@ -41,9 +41,6 @@ typedef struct BattleGeneListStepHandlers {
 
 ASSERT_PSX_SIZE(BattleGeneListStepHandlers, 0x14);
 
-/* FAKE: the callers pass the counter as volatile and the delta as s32, which the real prototype (u16*, s16) lacks. */
-#define Char_AddStat                   ((s16 (*)(volatile u16*, s32))Char_AddStat)
-
 /* retail addresses */
 
 /* Engine helpers this target calls. The implementing bodies live in the
@@ -562,7 +559,6 @@ extern u8                        D_801EBF02;
 extern volatile s16              D_801EC2EE;
 extern volatile u16              D_801EC2F2;
 extern volatile u16              D_801EC30C;
-extern volatile u16              D_801EC310;
 extern volatile u16              D_801EC312;
 /* D_801EC364 */
 extern BattleTemplateStats       g_BattleTemplateStats[]; /* 0x801EC364 */

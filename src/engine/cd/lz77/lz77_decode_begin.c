@@ -1,7 +1,8 @@
 #include "engine/slus/slus.h"
 #include "hooks/overlay.h"
 
-/* Hand-written assembly: leaf with `$t0`-`$t2` allocation and `ori` addresses no profile reproduces. */
+/* Retained with the non-ABI decoder, provenance not owner-confirmed. DecodeStep uses the same
+ * $t0 context and $t1 scratchpad loads, including ori $t1,$t1,0. The C model compiles to 80 bytes instead of 60. */
 #if USE_ASM
 INCLUDE_ASM(LZ77_DecodeBegin);
 #else

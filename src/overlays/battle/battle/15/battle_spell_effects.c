@@ -117,7 +117,6 @@ MATCH void Battle_CastCharge(void) {
     u8            battler_index;
     u8            selection_type;
     s16           result;
-    volatile u16* counter;
     u16           raw;
     u8            level;
 
@@ -141,9 +140,8 @@ MATCH void Battle_CastCharge(void) {
         level                         = ((raw >> 1) + 0x1E);
         g_BattleCalcStats[1].accuracy = level;
     }
-    counter  = &g_BattleCalcStats[1].power;
-    *counter = 0;
-    Char_AddStat(counter, action + (g_BattleCalcStats[1].defense));
+    g_BattleCalcStats[1].power = 0;
+    Char_AddStat(&g_BattleCalcStats[1].power, action + g_BattleCalcStats[1].defense);
     battler_index                     = g_Battle.active_battler;
     selection_type                    = g_Battle.target;
     result                            = Battle_CalcDamage(battler_index, selection_type, BATTLE_ELEMENT_FROM_WEAPON);
@@ -250,12 +248,9 @@ MATCH void Battle_CastFlyingKick(void) {
     u32           action;
     s32           slot;
     s32           enemy_slot;
-    /* FAKE: pin the delta counter to retail a1. */
-    FAKE_REG(u16, delta_raw, "a1");
     u8            battler_index;
     u8            selection_type;
     s16           result;
-    volatile u16* counter;
     u16           raw;
     u8            level;
 
@@ -271,7 +266,7 @@ MATCH void Battle_CastFlyingKick(void) {
         enemy_slot = slot - 3;
         action     = g_BattleEnemyBattlers[enemy_slot].base.power;
     }
-    raw = D_801EC310;
+    raw = g_BattleCalcStats[1].agility;
     if (((raw >> 1) + 0x1E) >= 0x65) {
         level                         = 0x64;
         g_BattleCalcStats[1].accuracy = level;
@@ -279,10 +274,8 @@ MATCH void Battle_CastFlyingKick(void) {
         level                         = ((raw >> 1) + 0x1E);
         g_BattleCalcStats[1].accuracy = level;
     }
-    delta_raw = D_801EC310;
-    counter   = &D_801EC30C;
-    *counter  = 0;
-    Char_AddStat(counter, action + delta_raw);
+    g_BattleCalcStats[1].power = 0;
+    Char_AddStat(&g_BattleCalcStats[1].power, action + g_BattleCalcStats[1].agility);
     battler_index                     = g_Battle.active_battler;
     selection_type                    = g_Battle.target;
     result                            = Battle_CalcDamage(battler_index, selection_type, BATTLE_ELEMENT_FROM_WEAPON);

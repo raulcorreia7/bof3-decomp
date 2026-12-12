@@ -4,6 +4,11 @@
 #include "platform/config.h"
 #include "platform/types.h"
 
+#if MATCHING && (DECOMP_FEATURE_WIDESCREEN || defined(DECOMP_VIEWPORT_LEFT) || defined(DECOMP_VIEWPORT_RIGHT) || \
+                 defined(DECOMP_WS_RING_INSET))
+#error "Host viewport hooks are invalid in a matching build"
+#endif
+
 /* Viewport in retail game coordinates, with exclusive right/bottom edges.
  * Enhanced hosts may extend the horizontal bounds. Retail and feature-disabled
  * builds use the original expressions. Vertical bounds are fixed. */
