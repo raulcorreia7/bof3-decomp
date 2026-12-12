@@ -111,10 +111,10 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #define FAKE_VIEW_REF(sym, view_tag)                (*(view_tag*)&(sym))
 
 #define FAKE_CALL_EXTRA_ARG(fn, ret, arg_type, arg) ((void)(arg), (fn)())
-#if TARGET_PSX
-#define FAKE_CALL_WITH_EXTRA(fn, extra, args...)    ((void)(extra), (fn)(args))
+#if DECOMP_PSX_ABI
+#define FAKE_CALL_WITH_EXTRA(fn, extra, args...) ((void)(extra), (fn)(args))
 #else
-#define FAKE_CALL_WITH_EXTRA(fn, extra, ...)        ((void)(extra), (fn)(__VA_ARGS__))
+#define FAKE_CALL_WITH_EXTRA(fn, extra, ...) ((void)(extra), (fn)(__VA_ARGS__))
 #endif
 
 #endif /* MATCHING */
