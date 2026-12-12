@@ -344,7 +344,6 @@ extern volatile u16     D_801EB09C[][10]; /* Event-script records (10 halfwords 
 extern s8               D_801EB0B1[];
 /* D_801EB108 */
 extern u8               s_BattlePanelYOffsets[];
-extern u8               D_801EB109[];
 /* D_801EB120 */
 extern Callback         g_BattlePartyModeHandlers[];
 extern Callback         g_BattlePartyMode3StepHandlers[];
