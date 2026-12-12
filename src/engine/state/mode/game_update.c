@@ -1,5 +1,6 @@
 /* The game mode updates: field, area load, camp menu, menu and battle. */
 #include "engine/game/00/game_00.h"
+#include "hooks/runtime.h"
 
 /* func_80196F78 */
 MATCH void Game_UpdateCampMenu(void) {
@@ -55,6 +56,7 @@ MATCH void Game_UpdateMain(void) {
         callbacks = g_GameModeHandlers;
         callbacks[g_GameMode]();
         Game_UpdateClock();
+        HOOK_RESUME_SITE(HOOK_RESUME_GAME_LOOP);
         SYS_ThreadWait(1u);
     }
 }

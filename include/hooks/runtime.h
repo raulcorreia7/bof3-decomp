@@ -9,6 +9,7 @@
 #define HOOK_RESUME_GAME_LOAD     4
 #define HOOK_RESUME_TITLE_LOOP    5
 #define HOOK_RESUME_TITLE_LOAD    6
+#define HOOK_RESUME_GAME_LOOP     7
 #ifndef HOOK_RESUME_SITE
 #define HOOK_RESUME_SITE(site) ((void)0)
 #endif
