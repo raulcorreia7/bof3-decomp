@@ -3,6 +3,7 @@
 
 #include "platform/types.h"
 
+#if TARGET_PSX
 /* PS1 pointers already carry the guest address. */
 #define PSX_ADDR(address)   ((uptr)(address))
 #define PSX_GUEST_ADDR(ptr) ((u32)(uptr)(ptr))
@@ -21,6 +22,7 @@ extern struct Self* volatile g_Self;
 #else
 /* D_1F800044 */
 extern struct Self* g_Self;
+#endif
 #endif
 
 #endif

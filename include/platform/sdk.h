@@ -2,7 +2,11 @@
 #define PLATFORM_SDK_H
 
 #include "platform/types.h"
+#ifdef DECOMP_PLATFORM_SDK
 #include DECOMP_PLATFORM_SDK
+#else
+#include "platform/psx/sdk.h"
+#endif
 
 struct EXEC;
 
