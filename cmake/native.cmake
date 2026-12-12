@@ -67,8 +67,8 @@ if(CMAKE_C_COMPILER AND DECOMP_PYTHON)
         target_link_libraries(${target} PUBLIC ${REBOF3_NATIVE_PSYQ_TARGET})
       endif()
     else()
-      # The SDK headers with the PS1's 32-bit long spelled for a host (native.py), ahead of the verbatim ones.
-      target_include_directories(${target} SYSTEM PUBLIC "${BLD}/native/psyq" "${ROOT}/include/psyq")
+      # The verbatim SDK would shadow the compiler's <stddef.h>.
+      target_include_directories(${target} SYSTEM PUBLIC "${BLD}/native/psyq")
       target_compile_options(${target} PRIVATE $<$<NOT:$<C_COMPILER_ID:MSVC>>:-g>)
     endif()
     target_compile_definitions(${target} PUBLIC TARGET_PSX=0 LANGUAGE_C _LANGUAGE_C)

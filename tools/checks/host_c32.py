@@ -65,8 +65,6 @@ FLAGS_C64 = [
     "-Iinclude",
     "-isystem",
     str(HOST_PSYQ_DIR),
-    "-isystem",
-    "include/psyq",
     "-fsyntax-only",
     "-Werror=pointer-to-int-cast",
     "-Werror=int-to-pointer-cast",

@@ -7,8 +7,6 @@
  * negative path, abs() negates the computed value. */
 #include <abs.h>
 
-/* LO/HI read the little-endian halves of an object without copying. */
-
 /* The byte value that means no slot, index or result in a byte field. It is
  * compared, never used as a mask. */
 #define GAME_NONE                0xFF
@@ -48,15 +46,13 @@
 /* A percentage roll from 0 to 99, tested against a chance in percent. */
 #define RANDOM_PERCENT()         RANDOM_MOD(100)
 
-/* LO/HI name the little-endian half or byte of the object: the expansion is
- * the same cast-and-dereference expression the retail code compiles. The
- * argument stays addressable, so these are lvalues. */
-#define LOB(x)                   (*(s8*)&(x))
-#define LOBU(x)                  (*(u8*)&(x))
-#define LOH(x)                   (*(s16_alias*)&(x))
-#define LOHU(x)                  (*(u16_alias*)&(x))
-#define HIH(x)                   (((s16_alias*)&(x))[1])
-#define LOW(x)                   (*(s32_alias*)&(x))
-#define LOWU(x)                  (*(u32_alias*)&(x))
+/* These stay addressable: callers also write through them. */
+#define LOB(x)                   LOW_PART(s8, x)
+#define LOBU(x)                  LOW_PART(u8, x)
+#define LOH(x)                   LOW_PART(s16_alias, x)
+#define LOHU(x)                  LOW_PART(u16_alias, x)
+#define HIH(x)                   HIGH_HALF(x)
+#define LOW(x)                   LOW_PART(s32_alias, x)
+#define LOWU(x)                  LOW_PART(u32_alias, x)
 
 #endif

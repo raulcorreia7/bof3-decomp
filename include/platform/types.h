@@ -104,6 +104,19 @@ typedef uptr MAY_ALIAS uptr_alias;
 typedef s8*  MAY_ALIAS s8_cursor_alias;
 /* clang-format on */
 
+/* The low bytes of a scalar follow its native byte order. An aggregate
+ * names storage instead and always uses the original field offsets.
+ * GCC and Clang classify integer expressions as 1. */
+#if !TARGET_PSX && defined(__BYTE_ORDER__) && defined(__ORDER_BIG_ENDIAN__) && (__BYTE_ORDER__ == __ORDER_BIG_ENDIAN__)
+#define SCALAR_OFFSET(x, width, fallback)                                                          \
+    ((__builtin_classify_type(x) == 1 && sizeof(x) >= (width)) ? sizeof(x) - (width) : (fallback))
+#define LOW_PART(type, x) (*(type*)((u8*)&(x) + SCALAR_OFFSET(x, sizeof(type), 0U)))
+#define HIGH_HALF(x)      (*(s16_alias*)((u8*)&(x) + SCALAR_OFFSET(x, sizeof(u32), sizeof(u16))))
+#else
+#define LOW_PART(type, x) (*(type*)&(x))
+#define HIGH_HALF(x)      (((s16_alias*)&(x))[1])
+#endif
+
 DECOMP_STATIC_ASSERT(s8_width, sizeof(s8) == 1);
 DECOMP_STATIC_ASSERT(s16_width, sizeof(s16) == 2);
 DECOMP_STATIC_ASSERT(s32_width, sizeof(s32) == 4);
