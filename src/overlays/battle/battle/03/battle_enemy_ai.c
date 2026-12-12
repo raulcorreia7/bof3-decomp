@@ -49,12 +49,14 @@ MATCH void Battle_UpdateEnemyActors(void) {
     }
 }
 
+#define ENEMY_SCRIPT_PTR(i) (g_BattleCurrentEnemy->script + (i))
+
 static inline u32 Battle_RequestFacingScript(u32 script_index, u32 side) {
     u8 index = script_index & BYTE_MASK;
 
     /* Adding side to index swaps the addu operands at +0x11C in Battle_RequestEnemyScript. */
-    Script_Request((g_BattleCurrentEnemy->script + index)[side] & 0x7F);
-    return (g_BattleCurrentEnemy->script + index)[side] & 0x80;
+    Script_Request(ENEMY_SCRIPT_PTR(index)[side] & 0x7F);
+    return ENEMY_SCRIPT_PTR(index)[side] & 0x80;
 }
 
 /* func_801E2314 */
