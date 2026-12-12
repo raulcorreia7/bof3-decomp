@@ -55,9 +55,9 @@ MATCH void Effect_Reset(void) {
     ((u8*)(D_801EC2E0))[0x03] = 0u;
     ((u8*)(D_801EC2E0))[0x04] = 0u;
     ((u8*)(D_801EC2E0))[0x48] = 0u;
-    ((u8*)(D_801EC2E0))[0x5D] = 0u;
-    ((u8*)(D_801EC2E0))[0x5E] = 0u;
-    ((u8*)D_801EC2E0)[0x5F]   = 0u;
+    D_801EC2E0->tint.rgb.r    = 0u;
+    D_801EC2E0->tint.rgb.g    = 0u;
+    D_801EC2E0->tint.rgb.b    = 0u;
 }
 
 /* Queued-slot entries (stride 0x78) whose key-state bytes are cleared. */
