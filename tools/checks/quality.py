@@ -379,7 +379,9 @@ def _file_row(
     row = dict.fromkeys(METRICS, 0)
     for key, pattern in SITE_PATTERNS.items():
         row[key] = (
-            pattern(text) if callable(pattern) else len(re.findall(pattern, clean, re.M))
+            pattern(text)
+            if callable(pattern)
+            else len(re.findall(pattern, clean, re.M))
         )
     row["byte_offsets"] = 0
     row["comma"] = 0
