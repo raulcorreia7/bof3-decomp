@@ -171,7 +171,6 @@ extern u8              D_8014933C;
 /* D_80149340 */
 extern u8              g_AreaHeightOffsetEnabled;
 extern AreaLoad* const g_AreaLoads[AREA_COUNT]; /* 0x8017F974 */
-/* D_80149C78 */
 extern const u8        g_UIIconClutColumns[0x18];
 /* D_80181B10 */
 extern PORT(const) u8 g_CharSlot[12];
