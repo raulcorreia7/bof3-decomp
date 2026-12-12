@@ -68,7 +68,7 @@ void        Area_RunWalk(void);
 void        Area_SetFacingOffsetX(u8 route_index);
 /* Area_ScrollStartRoute */
 /* func_801C601C */
-void        Area_ScrollStartRoute(s8 route_index);
+void        Area_ScrollStartRoute(u8 route_index);
 void        Area_CellLoadRowsPrev(void);
 void        Area_CellLoadRowsNext(void);
 /* func_80153DE8 */

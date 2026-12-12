@@ -34,7 +34,7 @@ MATCH void Area_SetFacingOffsetX(u8 route_index) {
 }
 
 /* func_801C601C */
-MATCH void Area_ScrollStartRoute(s8 route_index) {
+MATCH void Area_ScrollStartRoute(u8 route_index) {
     s32 first;
     s16 dist;
 

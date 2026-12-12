@@ -27,6 +27,9 @@
 /* GCC 2.7.2 byte-match seam: active ONLY when MATCHING=1; inert portable C when MATCHING=0. */
 #if MATCHING
 
+/* Use the caller's register widths only for matching. Host calls use the declared prototype. */
+#define FAKE_CALL_AS(fn, ret, params) ((ret(*) params)(fn))
+
 /* Call fn as retail did, without its prototype: arguments get only the default promotions. */
 #define FAKE_NO_PROTO(fn)             ((void (*)())(fn))
 
@@ -82,7 +85,8 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 
 #else /* !MATCHING */
 
-#define FAKE_NO_PROTO(fn) (fn)
+#define FAKE_CALL_AS(fn, ret, params) (fn)
+#define FAKE_NO_PROTO(fn)             (fn)
 #define FAKE_BARRIER()
 #define FAKE_REG(type, name, reg)     type name
 #define FAKE_STACK_PADS(type, n)      struct decomp_stack_pad
