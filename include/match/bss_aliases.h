@@ -197,7 +197,6 @@
 #define g_SndBank5Sequence        (g_SndBankSequences[5])
 #define g_SndBank6Sequence        (g_SndBankSequences[6])
 #define g_PartyCursor             (*(s8*)&g_InoculationState[0])
-#define g_BattleEventSlotBytes    ((u8*)g_BattleEventSlots)
 #define g_CameraAngleStepValue    (D_801481E8.z)
 #define g_CameraAngleStepDelta    (D_801481F8.z)
 
@@ -258,7 +257,6 @@
 #define D_801463BA                (g_Battle.preemptive_turn_active)
 #define D_801463C2                (g_Battle.pending_slot_flags)
 #define D_801463D0                (g_Battle.round)
-#define D_801463DA                (g_Battle.wake_cure_flags)
 /* g_Game */
 #define D_80145EC4                (g_Game.members[0].pos.x.fixed)
 #define D_80145EC8                (g_Game.members[0].pos.y.fixed)

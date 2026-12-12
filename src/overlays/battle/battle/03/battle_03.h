@@ -191,8 +191,6 @@ FAKE_ALIAS_DECL(u8 D_801462F6[]);
 /* The active record's 0x118 result cells. */
 FAKE_ALIAS_DECL(volatile u8 D_801463BA);
 FAKE_ALIAS_DECL(u32 D_801463D0);
-/* D_801463D8 */
-FAKE_ALIAS_DECL(s16 D_801463DA);
 /* The units that must reload the cell after every store read it volatile. */
 /* D_80148332 declared in battle/records.h. */
 /* UI state byte of the 0x8014837A bundle the entrance sequence writes; the
