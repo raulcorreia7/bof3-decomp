@@ -7,8 +7,8 @@ MATCH void Area_WorldMapDrawHUD(s16 x, s16 y) {
                             AREA_DRAW_APPEND_AREA_PRIMITIVES)) == 0) {
         return;
     }
-    ((void (*)(s16, s16, u32))Area_DrawHUDSprite)(x, y, 4);
-    ((void (*)(s16, s16, u32))Area_DrawHUDSprite)(x + 0x80, y, 5);
+    Area_DrawHUDSprite(x, y, 4);
+    Area_DrawHUDSprite((s16)(x + 0x80), y, 5);
     UI_TextDraw(x + 4, y + 4, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, (u8*)AREA_MESSAGE_TABLE + D_80010008);
 }
 

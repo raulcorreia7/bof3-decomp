@@ -201,7 +201,7 @@ def test_platform_config_decouples_target_psx_and_matching(tmp_path: Path) -> No
     DECOMP_STATIC_ASSERT(matching_off, MATCHING == 0);
     DECOMP_STATIC_ASSERT(use_asm_off, USE_ASM == 0);
     #ifndef AVOID_UB
-    #error "AVOID_UB must default on when !MATCHING (including PS1 Vanilla++)"
+    #error "AVOID_UB must default on for nonmatching PS1 builds"
     #endif
     ALIGN(4) static int aligned_word UNUSED;
     NOINLINE static int noinline_fn(void) { return 0; }

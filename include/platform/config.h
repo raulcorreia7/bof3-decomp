@@ -6,10 +6,10 @@
  *   TARGET_PSX   1 = PS1 MIPS hardware/ABI (32-bit pointers, PSX_ADDR identity, g_Self in scratchpad RAM)
  *                0 = host C ABI (Desktop/Mobile/WASM; PSX_ADDR arena map, g_ScratchPad.self)
  *   MATCHING     1 = GCC 2.7.2 retail byte-match hacks active (FAKE_*, USE_ASM match units)
- *                0 = clean portable C (PS1 Vanilla++ when TARGET_PSX=1, host port when TARGET_PSX=0)
+ *                0 = portable C for nonmatching PS1 builds (TARGET_PSX=1) or host builds (TARGET_PSX=0)
  *   USE_ASM      1 = link hand-written MIPS assembly (TARGET_PSX && MATCHING)
  *                0 = compile C models
- *   AVOID_UB     1 = enable retail-UB guards (defaults on whenever !MATCHING, including PS1 Vanilla++)
+ *   AVOID_UB     1 = enable retail-UB guards (defaults on whenever !MATCHING)
  *
  * Legacy -DMATCHING / -DMATCHING=1 / -DMATCHING=0 and -DNON_MATCHING flags remain supported.
  */

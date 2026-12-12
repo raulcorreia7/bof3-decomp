@@ -1,5 +1,5 @@
 [project]
-name = "rebof3"
+name = "bof3-decomp"
 version = "0.1.0"
 license = "CC0-1.0"
 description = "Build and analysis tools for the bof3-decomp matching decompilation of Breath of Fire III"

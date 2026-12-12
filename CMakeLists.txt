@@ -1,5 +1,15 @@
 cmake_minimum_required(VERSION 3.24)
-project(rebof3 VERSION 0.1.0 LANGUAGES NONE)
+project(bof3-decomp VERSION 0.1.0 LANGUAGES NONE)
+
+# A stale parent or cache would silently select the standalone SDK and interpreter.
+get_cmake_property(_obsolete_options VARIABLES)
+list(FILTER _obsolete_options INCLUDE REGEX "^REBOF3_")
+if(_obsolete_options)
+  message(FATAL_ERROR
+    "Obsolete Decomp options: ${_obsolete_options}. "
+    "Update the parent build or preset to BOF3_DECOMP_GENERATOR_PYTHON, "
+    "BOF3_DECOMP_BUILD_PSX and BOF3_DECOMP_NATIVE_* and rerun cmake --fresh.")
+endif()
 
 # The PSX images, byte-for-byte, with the period toolchain (docs/toolchain.md#commands).
 #
@@ -15,9 +25,9 @@ set(ROOT "${CMAKE_CURRENT_SOURCE_DIR}")
 set(BLD "${CMAKE_CURRENT_BINARY_DIR}")
 set(TOOLS "${ROOT}/tools")
 
-set(REBOF3_PYTHON "" CACHE FILEPATH "Python interpreter for decomp generators")
-if(REBOF3_PYTHON)
-  set(DECOMP_PYTHON "${REBOF3_PYTHON}")
+set(BOF3_DECOMP_GENERATOR_PYTHON "" CACHE FILEPATH "Python interpreter for decomp generators")
+if(BOF3_DECOMP_GENERATOR_PYTHON)
+  set(DECOMP_PYTHON "${BOF3_DECOMP_GENERATOR_PYTHON}")
 elseif(EXISTS "${ROOT}/.venv/bin/python")
   set(DECOMP_PYTHON "${ROOT}/.venv/bin/python")
 else()
@@ -50,8 +60,8 @@ foreach(entry IN LISTS COMPILER_TOOL_CHECKS)
   endif()
 endforeach()
 
-option(REBOF3_BUILD_PSX "Configure PS1 retail build and header-probe targets" ${PROJECT_IS_TOP_LEVEL})
-if(REBOF3_BUILD_PSX)
+option(BOF3_DECOMP_BUILD_PSX "Configure PS1 retail build and header-probe targets" ${PROJECT_IS_TOP_LEVEL})
+if(BOF3_DECOMP_BUILD_PSX)
   if(MISSING_TOOLS STREQUAL "")
     set(HAVE_COMPILER TRUE)
   else()
@@ -88,7 +98,7 @@ if(HAVE_COMPILER)
   set(OBJCOPY_EXE "${BINUTILS}/objcopy")
 endif()
 
-if(REBOF3_BUILD_PSX AND NOT HAVE_GAME)
+if(BOF3_DECOMP_BUILD_PSX AND NOT HAVE_GAME)
   set(REASONS ${MISSING_TOOLS})
   if(NOT HAVE_PAYLOADS)
     list(APPEND REASONS "build/bin or build/disc (extracted retail data)")

@@ -45,18 +45,6 @@ kind = "cast-function-type"
 reason = "retail passes other as a second argument to Script_Select(u8); a plain one-argument call shifts register allocation at +0x20 (lui v1,0x1f80 becomes lui a0,0x1f80)"
 
 [[kept]]
-file = "src/overlays/area/area016/13/area_flock.c"
-name = "Area_DrawHUDValue"
-kind = "cast-function-type"
-reason = "plain Area_DrawHUDSprite call (s32 parameters) changes the frame: first differing instruction addiu sp,sp,-40 becomes -48"
-
-[[kept]]
-file = "src/overlays/area/area033/13/area_flock.c"
-name = "Area_WorldMapDrawHUD"
-kind = "cast-function-type"
-reason = "plain Area_DrawHUDSprite call (s32 parameters) changes the frame: first differing instruction addiu sp,sp,-40 becomes -48"
-
-[[kept]]
 file = "src/overlays/area/area052/13/area052_13.c"
 name = "func_801F4290"
 kind = "cast-function-type"
@@ -97,18 +85,6 @@ file = "src/overlays/area/area193/13/area193_13.h"
 name = "Area_RefillWaterJugs"
 kind = "cast-function-type"
 reason = "plain Item_Add call (u8 parameters) adds the mask: first differing instruction andi v0,v0,0xffff moves"
-
-[[kept]]
-file = "src/overlays/area/shared/Area_DrawHUDBanner.inc.c"
-name = "Area_DrawHUDBanner"
-kind = "cast-function-type"
-reason = "plain Area_DrawHUDSprite call (s32 parameters) changes the frame: first differing instruction addiu sp,sp,-40 becomes -48"
-
-[[kept]]
-file = "src/overlays/area/shared/Area_DrawHUDValue.inc.c"
-name = "Area_DrawHUDValue"
-kind = "cast-function-type"
-reason = "plain Area_DrawHUDSprite call (s32 parameters) changes the frame: first differing instruction addiu sp,sp,-40 becomes -48"
 
 [[kept]]
 file = "src/overlays/battle/battle/15/battle_15.h"

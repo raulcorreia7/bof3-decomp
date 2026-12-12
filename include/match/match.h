@@ -111,7 +111,7 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 
 #endif /* MATCHING */
 
-/* PS1 MIPS target-level linker/assembly seams (active for both PS1 Vanilla and PS1 Vanilla++). */
+/* Linker and assembly directives for matching and nonmatching PS1 builds. */
 #if TARGET_PSX
 
 /* Unmatched/hand-written assembly inclusion for C source. */
