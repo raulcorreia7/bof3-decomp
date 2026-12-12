@@ -560,6 +560,25 @@ typedef char overlay_override[(DECOMP_EMI_LOAD_ENTRY(0, 0, 7) == 7) ? 1 : -1];
     )
 
 
+def test_matching_rejects_host_hooks() -> None:
+    import subprocess
+
+    for header, override in (
+        ("runtime", "HOOK_RESUME_SITE(site)=save(site)"),
+        ("overlay", "DECOMP_EMI_LOAD_ENTRY(arg,first,size)=1"),
+        ("viewport", "DECOMP_FEATURE_WIDESCREEN=1"),
+    ):
+        result = subprocess.run(
+            ["cc", "-E", "-Iinclude", "-DTARGET_PSX=1", f"-D{override}", "-xc", "-"],
+            cwd=repo_layout().root,
+            input=f'#include "hooks/{header}.h"\n',
+            capture_output=True,
+            text=True,
+        )
+        assert result.returncode != 0, override
+        assert "matching build" in result.stderr
+
+
 def test_native_widescreen_bounds_and_hook_calls(tmp_path) -> None:
     import subprocess
 

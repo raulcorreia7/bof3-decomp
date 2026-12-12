@@ -1,6 +1,13 @@
 #ifndef HOOKS_RUNTIME_H
 #define HOOKS_RUNTIME_H
 
+#include "platform/config.h"
+
+#if MATCHING && (defined(HOOK_RESUME_SITE) || defined(DECOMP_ON_FRAME_BOUNDARY) || defined(DECOMP_PLAY_LOGO_MOVIE) || \
+                 defined(DECOMP_SCRIPT_ROUTE_WAIT))
+#error "Host runtime hooks are invalid in a matching build"
+#endif
+
 /* Only mark suspension points where resumption reads no unsaved local values.
  * IDs persist in native snapshots. Zero is reserved for an unknown caller. */
 #define HOOK_RESUME_MAIN_LOOP     1
