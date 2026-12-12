@@ -7,10 +7,11 @@
 #include "engine/sound/xa/xa.h"
 #include "engine/sound/sound.h"
 
-/* The script section offsets the common bank's first cue. Retail passes
- * the sum in a full register without narrowing it at the call site. */
+/* Retail passes the full sum without narrowing it at the call site. */
+#define SND_PLAY_SE_ID (FAKE((void (*)(s32))) SND_SEPlay)
+
 static inline void SND_PlaySectionSE(u16 section) {
-    (FAKE((void (*)(s32))) SND_SEPlay)(section + EMI_SE_ID(SND_BANK_COMMON, 0));
+    SND_PLAY_SE_ID(section + EMI_SE_ID(SND_BANK_COMMON, 0));
 }
 
 #endif
