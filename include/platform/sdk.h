@@ -2,8 +2,8 @@
 #define PLATFORM_SDK_H
 
 #include "platform/types.h"
-#ifdef DECOMP_PLATFORM_SDK
-#include DECOMP_PLATFORM_SDK
+#ifdef PLATFORM_SDK_HEADER
+#include PLATFORM_SDK_HEADER
 #else
 #include "platform/psx/sdk.h"
 #endif

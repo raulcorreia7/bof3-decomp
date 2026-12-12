@@ -52,7 +52,7 @@ def test_only_native_builds_can_select_an_sdk_header(tmp_path: Path) -> None:
     (tmp_path / "selected.h").write_text(
         '#include "platform/native/sdk.h"\nextern u8 selected_status;\n'
     )
-    flags = [f"-I{tmp_path}", '-DDECOMP_PLATFORM_SDK="selected.h"']
+    flags = [f"-I{tmp_path}", '-DPLATFORM_SDK_HEADER="selected.h"']
     code = (
         '#include "platform/platform.h"\nu8 status(void) { return selected_status; }\n'
     )
