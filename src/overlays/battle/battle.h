@@ -194,8 +194,12 @@ extern BattleTurn*                  g_BattleActorTurn;
 extern BattleEventSlot              g_BattleEventSlots[8];
 extern u8                           D_801EB5A8;
 /* D_801EBF08 */
-extern u8*                          g_BattleMessageSlot;
+extern PartyMember*                 g_BattleMessageSlot;
 extern u8                           D_801EC328;
+
+/* func_801DEA64 */
+void Battle_ShowMessage(PartyMember* member);
+
 /* Queued-slot records at g_BattleEffects (stride 0x78). */
 #define BATTLE_EFFECT_COUNT 48
 

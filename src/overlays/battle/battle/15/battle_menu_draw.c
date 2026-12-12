@@ -135,7 +135,7 @@ MATCH static void Battle_DrawAPPanel(void) {
     UI_WindowDraw((u16)(g_UIPanelCurrent->pos.vx + 135u), (u16)(g_UIPanelCurrent->pos.vy + 10u), 48, 16,
                   UI_WINDOW_STYLE_PLAIN, *style);
 
-    panel_count = -(BATTLE_ACTIVE_MEMBER->chr.ap < D_801463B8[0]) & 0x7;
+    panel_count = -(g_BattleMessageSlot->chr.ap < D_801463B8[0]) & 0x7;
     UI_TextDrawASCII((u16)(g_UIPanelCurrent->pos.vx + 136u), (u16)(g_UIPanelCurrent->pos.vy + 12u), panel_count,
                      (u8*)(D_800B6D1C));
 
@@ -361,7 +361,7 @@ MATCH static void Battle_DrawGeneList(void) {
             sum += g_GeneAPCosts[slot_c];
         }
         clut = 0;
-        if (g_Game.members[BATTLE_ACTIVE_MEMBER->slot].chr.ap < (sum & BYTE_MASK)) {
+        if (g_Game.members[g_BattleMessageSlot->slot].chr.ap < (sum & BYTE_MASK)) {
             clut = 7;
         }
         TEXT_Format(g_UITextFormatBuffer, g_BattleFormatCount, entry + 1);
@@ -519,7 +519,7 @@ MATCH static void Battle_DrawCommandList(void) {
             }
             line_y = line << 5;
             clut   = 0;
-            if (g_Game.members[BATTLE_ACTIVE_MEMBER->slot].chr.ap < sum) {
+            if (g_Game.members[g_BattleMessageSlot->slot].chr.ap < sum) {
                 clut = 7;
             }
             Battle_DrawAbilityIcon((g_UIPanelCurrent->pos.vx + 0x10), (g_UIPanelCurrent->pos.vy + (line_y + 0x18)),
