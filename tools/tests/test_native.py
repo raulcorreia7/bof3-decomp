@@ -446,6 +446,7 @@ def test_no_host_sdk_excludes_engine_sdk_units() -> None:
     without_sdk = [src for _, src, _ in native_unit_rows(root, host_sdk=False)]
     sdk_units = sorted(s for s in with_sdk if s.startswith(SDK_UNIT_PREFIX))
     assert sdk_units == [
+        "src/engine/sdk/SpuGetKeyStatus.c",
         "src/engine/sdk/SpuInit.c",
         "src/engine/sdk/SsSetAutoKeyOffMode.c",
         "src/engine/sdk/SsUtAutoPan.c",
