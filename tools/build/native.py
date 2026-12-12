@@ -108,9 +108,9 @@ FAILED = re.compile(r"^FAILED: (?:\[code=\d+\] )?(\S+)")
 ERROR = re.compile(r"^(\S+?):\d+(?::\d+)?: (?:fatal )?(?:error|Error): (.*)$")
 #: Names the host compiler's runtime defines (``__stack_chk_fail``, the PIC offset table).
 RESERVED = re.compile(r"^(?:__|_GLOBAL_OFFSET_TABLE_$)")
-#: The ISO C library functions PsyQ also links; the host C library defines them.
+#: ISO C names the host library supplies to the game and native slot runtime.
 HOSTED = frozenset(
-    "memchr memcpy memmove memset printf puts rand setjmp sprintf strcat strcmp strcpy strlen"
+    "malloc memchr memcpy memmove memset printf puts rand setjmp sprintf strcat strcmp strcpy strlen"
     " strncmp strncpy abort fprintf fputc stderr".split()
 )
 DEFINED_TYPES = frozenset("ABCDGRSTVW")
