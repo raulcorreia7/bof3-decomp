@@ -158,7 +158,7 @@ def function_addresses(text: str, names: Mapping[str, int] = NO_NAMES) -> set[in
 
 #: A function definition under a status marker: group 1 the marker, group 2 its name.
 MARKED_DEF_RE = re.compile(
-    r"^(MATCH|NON_MATCHING)\b[^;{}()]*?\b([A-Za-z_]\w*)\s*\(", re.MULTILINE
+    r"^[ \t]*(MATCH|NON_MATCHING)\b[^;{}()]*?\b([A-Za-z_]\w*)\s*\(", re.MULTILINE
 )
 ASM_DEFINITION_RE = re.compile(
     r"^[ \t]*(?:#\s*else[ \t]*)?(?:MATCH[ \t]+)?INCLUDE_ASM\s*\(\s*"

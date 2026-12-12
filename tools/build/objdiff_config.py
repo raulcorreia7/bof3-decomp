@@ -43,10 +43,10 @@ from bof3.link import symbols
 from bof3.link.graph import source_object
 from bof3.resolve import load_target_manifests
 from bof3.status.claims import (
-    DEFINED_NAME_RE,
     DRAFT_RE,
-    MARKER_RE,
+    MATCH,
     QUOTE_INCLUDE_RE,
+    marked_names,
     source_text,
 )
 from checks import quality
@@ -814,6 +814,34 @@ def _sdk_unit(
         offset += 0x800
     if size <= 0 or offset < 0 or offset + size > len(binary.data):
         return None
+    # Reassemble the retail split for C providers. The raw payload loses
+    # relocation records, which makes even identical code score below 100%.
+    relative = Path("engine/sdk") / f"{row.get('symbol')}.c"
+    if (
+        row.get("object")
+        and str(Path(SRC) / relative) in binary.target["outside_sources"]
+    ):
+        source = project.root / SRC / relative
+        asm, _ = project.source_asm(binary.target_id, source)
+        obj = source_object(relative)
+        linked = _linked_offset(
+            project, binary.target_id, obj, row["symbol"], address, size, compiled=True
+        )
+        if (
+            not asm
+            or linked != 0
+            or _unique_function(
+                _function_spans(project.build_dir / obj), row["symbol"], size
+            )
+            != 0
+        ):
+            raise SystemExit(
+                f"{obj}: expected {row['symbol']} at {address:#x} for {size:#x} bytes"
+            )
+        return address, _game_unit(
+            project, binary.target_id, source, asm, SDK_CATEGORY, {}
+        )
+
     output = project.build_dir / "objdiff/sdk" / binary.target_id / f"{address:08X}.o"
     if not output.is_file() or output.stat().st_mtime < binary.stamp:
         source = _sdk_source(row, binary.data[offset : offset + size], output)
@@ -837,7 +865,7 @@ def _sdk_units(
     library: list[dict[str, Any]],
     targets: dict[str, dict[str, Any]],
 ) -> tuple[list[dict[str, Any]], dict[str, dict[str, str]]]:
-    """Return one target-only unit per SDK library row, and each unit's library info."""
+    """Return one unit per SDK library row and its library and provider information."""
     if not library:
         return [], {}
     library_stamp = (project.root / LIBRARY_UNITS).stat().st_mtime
@@ -862,7 +890,12 @@ def _sdk_units(
             unit["name"] = name
         names.add(name)
         split = splits.setdefault(target_id, _split_offsets(project, target_id))
-        info[name] = _sdk_info(row, _sdk_linkage(row, binary, split, address))
+        linkage = (
+            "matching-c"
+            if "base_path" in unit
+            else _sdk_linkage(row, binary, split, address)
+        )
+        info[name] = _sdk_info(row, linkage)
         units.append(unit)
     return units, info
 
@@ -968,20 +1001,6 @@ def _unproven(data: dict[str, Any]) -> dict[str, str]:
     return found
 
 
-def _marked_matches(text: str) -> set[str]:
-    """Return the names of the functions a source's `MATCH` markers define."""
-    names = set()
-    for marker in MARKER_RE.finditer(text):
-        if marker.group(1) != "MATCH":
-            continue
-        end = text.find("\n", marker.start())
-        line = text[marker.end() : end if end >= 0 else len(text)]
-        defined = DEFINED_NAME_RE.search(line)
-        if defined:
-            names.add(defined.group(1))
-    return names
-
-
 def disagreements(root: Path, data: dict[str, Any]) -> list[str]:
     """Return each game unit whose `MATCH` markers and 100% functions differ in count."""
     found = []
@@ -992,7 +1011,9 @@ def disagreements(root: Path, data: dict[str, Any]) -> list[str]:
         if "source_path" not in meta:
             continue
         source = root / SRC / meta["source_path"]
-        marked = _marked_matches(source_text(source)) if source.is_file() else set()
+        marked = (
+            set(marked_names(source_text(source), MATCH)) if source.is_file() else set()
+        )
         scored = {
             fn["name"]
             for fn in unit.get("functions", [])

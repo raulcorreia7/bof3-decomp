@@ -6099,7 +6099,8 @@
       "module_id":338,
       "ptr_aliases":[],
       "subsegments":[
-        [2149510144,2149513636,"c","war_shout"],
+        [2149510144,2149510160,".data","war_shout"],
+        [2149510160,2149513636,"c","war_shout"],
         [2149513636,2149513688,".data","overlay_data"]
       ],
       "units":[
@@ -11490,7 +11491,8 @@
       "module_id":439,
       "ptr_aliases":[],
       "subsegments":[
-        [2149510144,2149511288,"c","steal"],
+        [2149510144,2149510160,".data","steal"],
+        [2149510160,2149511288,"c","steal"],
         [2149511288,2149511296,".data","overlay_data"]
       ],
       "units":[
@@ -34546,6 +34548,7 @@
         [2148958412,112,"Char_APAdd"],
         [2148958524,268,"Char_HPLose"],
         [2148958792,152,"Char_APSpend"],
+        [2148958944,148,"SpuGetKeyStatus"],
         [2148959092,660,"_spu_init"],
         [2148959752,460,"_spu_writeByIO"],
         [2148960212,208,"_spu_FiDMA"],
@@ -34708,7 +34711,6 @@
       "imports":[
         [2148204928,"func_800B0180",["emi/battle/battle/15"]],
         [2148212872,"func_800B2088",["emi/battle/battle/15"]],
-        [2148958944,"SpuGetKeyStatus"],
         [2148962080,"_SpuInit"],
         [2148962328,"SpuStart"],
         [2148962452,"_SpuDataCallback"],
@@ -35290,7 +35292,7 @@
         [2148956232,2148956300,"c","engine/area/collision/area_height_sync_scroll"],
         [2148956300,2148958172,"c","engine/area/map/area_scene_reset"],
         [2148958172,2148958944,"c","engine/party/character/char_hp_ap"],
-        [2148958944,2148959092,"o","toolchains/psyq/3.7/libspu/s_gks"],
+        [2148958944,2148959092,"c","engine/sdk/SpuGetKeyStatus"],
         [2148959092,2148959752,"asm","_spu_init"],
         [2148959752,2148960212,"asm","_spu_writeByIO"],
         [2148960212,2148960420,"asm","_spu_FiDMA"],
@@ -35776,6 +35778,7 @@
         {"file":"src/engine/party/party/party_count_abilities.c","includes":["src","include","src/engine/party/party"],"key":"src/engine/party/party/party_count_abilities.c"},
         {"file":"src/engine/party/party/party_member_add.c","includes":["src","include","src/engine/party/party"],"key":"src/engine/party/party/party_member_add.c"},
         {"file":"src/engine/party/party/party_zenny.c","includes":["src","include","src/engine/party/party"],"key":"src/engine/party/party/party_zenny.c"},
+        {"file":"src/engine/sdk/SpuGetKeyStatus.c","includes":["src","include","src/engine/sdk"],"key":"src/engine/sdk/SpuGetKeyStatus.c"},
         {"file":"src/engine/sdk/SpuInit.c","includes":["src","include","src/engine/sdk"],"key":"src/engine/sdk/SpuInit.c"},
         {"file":"src/engine/sdk/SsSetAutoKeyOffMode.c","includes":["src","include","src/engine/sdk"],"key":"src/engine/sdk/SsSetAutoKeyOffMode.c"},
         {"file":"src/engine/sdk/SsUtAutoPan.c","includes":["src","include","src/engine/sdk"],"key":"src/engine/sdk/SsUtAutoPan.c"},

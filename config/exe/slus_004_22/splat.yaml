@@ -246,7 +246,7 @@ segments:
       - [0xD1848, c, engine/area/collision/area_height_sync_scroll]
       - [0xD188C, c, engine/area/map/area_scene_reset]
       - [0xD1FDC, c, engine/party/character/char_hp_ap]
-      - [0xD22E0, o, toolchains/psyq/3.7/libspu/s_gks]
+      - [0xD22E0, c, engine/sdk/SpuGetKeyStatus]
       - [0xD2374, asm, _spu_init]
       - [0xD2608, asm, _spu_writeByIO]
       - [0xD27D4, asm, _spu_FiDMA]
