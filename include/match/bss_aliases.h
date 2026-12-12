@@ -550,7 +550,6 @@
 #define D_80145FB4                     ((volatile BattlePlayerDamageStatus*)&g_Game.members[0].u.turn.damage_flags)
 #define D_80145FB8                     LOHU(g_Game.members[0].u.turn.action_flags)
 #define D_8014600E                     (*(u16_alias*)&g_Game.members[1].pos.z.part.integer)
-#define D_801462F6                     (g_Battle.command_order)
 #define D_80146322                     (g_Battle.turn_cursor)
 #define D_801463B8                     (&g_Battle.gene_ap_cost)
 #define D_80146818                     (g_SndXA.stream_status)

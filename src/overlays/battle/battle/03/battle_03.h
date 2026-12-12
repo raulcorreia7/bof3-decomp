@@ -185,7 +185,6 @@ extern BattleSelection g_BattleSelections[];
  * names. */
 /* FAKE: Battle_RoundEndStartRound and Battle_GetActionLock only match with the flags cell as its own volatile word. */
 /* D_80145FB8 and D_80148332 are declared in game/state.h and battle/records.h. */
-FAKE_ALIAS_DECL(u8 D_801462F6[]);
 /* The active record's 0x118 result cells. */
 FAKE_ALIAS_DECL(volatile u8 D_801463BA);
 FAKE_ALIAS_DECL(u32 D_801463D0);
