@@ -139,10 +139,13 @@ MATCH static u8 Battle_IsEventIdle(u8 event_type) {
 
 /* func_801DE8C0 */
 MATCH void Battle_AddMessage(u8 index, u8 record_type, u8* text) {
+    u8 cursor;
+
     g_BattleMessages[D_801EC328].flags       = index;
     g_BattleMessages[D_801EC328].record_type = record_type;
-    g_BattleMessages[D_801EC328].text        = text;
-    D_801EC328                               = (D_801EC328 + 1u) & (ARRAY_COUNT(g_BattleMessages) - 1);
+    cursor                                   = D_801EC328;
+    g_BattleMessages[cursor].text            = text;
+    D_801EC328                               = (cursor + 1u) & (ARRAY_COUNT(g_BattleMessages) - 1);
 }
 
 /* func_801DE92C */
