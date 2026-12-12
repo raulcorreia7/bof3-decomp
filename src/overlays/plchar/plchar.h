@@ -219,8 +219,7 @@ extern Callback g_PlCharNinaAdultRouteStepHandlers[];
             }                                                                     \
         }                                                                         \
     }                                                                             \
-    /* FAKE: retail reads SND_SEPlay as void(s32). */                             \
-    ((void (*)(s32))SND_SEPlay)(SELF(Actor)->script_section + 0x100);             \
+    SND_PlaySectionSE(SELF(Actor)->script_section);                               \
     Script_Request((((s32)(SELF(Actor)->direction - 1) / 2) + 0x42) & BYTE_MASK); \
     SELF(Actor)->param.value = 0;                                                 \
     SELF(Actor)->vars[3]     = 0;                                                 \

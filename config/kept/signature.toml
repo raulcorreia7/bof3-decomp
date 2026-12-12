@@ -69,22 +69,10 @@ kind = "cast-function-type"
 reason = "plain Area_HeightSample call (s16 return) adds the sign extension: first differing instruction sll v0,v0,0x8 becomes sll v0,v0,0x10"
 
 [[kept]]
-file = "src/overlays/area/area074/13/area074_13.h"
-name = "func_801F2D48"
-kind = "cast-function-type"
-reason = "plain SND_SEPlay call (u16 parameter) adds the mask and moves the code after it: first differing instruction bne v1,v0 targets 0x260 instead of 0x258"
-
-[[kept]]
 file = "src/overlays/area/area086/13/area086_13.c"
 name = "func_801F2D28"
 kind = "cast-function-type"
 reason = "plain SYS_ClearFlag call (u8 parameter) narrows the load: first differing instruction lhu a1,52(a1) becomes lbu"
-
-[[kept]]
-file = "src/overlays/area/area099/13/area099_13.c"
-name = "Area_StartTurnScript"
-kind = "cast-function-type"
-reason = "plain SND_SEPlay call (u16 parameter) adds the mask: first differing instruction addiu a0,a0,256 moves out of the jal delay slot"
 
 [[kept]]
 file = "src/overlays/area/area150/13/area150_13.h"
@@ -211,78 +199,6 @@ file = "src/overlays/menu/shop/00/menu_party_swap.c"
 name = "Menu_PartySwapOpenInit"
 kind = "cast-function-type"
 reason = "the caller copies the whole result of Party_CountOrder (u8); a plain call adds andi t1,v0,0xff where retail has move t1,v0"
-
-[[kept]]
-file = "src/overlays/plchar/plp034/00/plchar_linked_actor.c"
-name = "func_801CFC7C"
-kind = "cast-function-type"
-reason = "SND_SEPlay takes u16; retail passes the unmasked s32 id, and a plain call adds andi 0xffff (widening the parameter moves SND_SEQueueSelection: andi a0,a0,0xffff becomes nop)"
-
-[[kept]]
-file = "src/overlays/plchar/plchar.h"
-name = "func_801CF3C0"
-kind = "cast-function-type"
-reason = "SND_SEPlay takes u16; retail passes the unmasked s32 id, and a plain call adds andi 0xffff (widening the parameter moves SND_SEQueueSelection: andi a0,a0,0xffff becomes nop)"
-
-[[kept]]
-file = "src/overlays/plchar/plp349/00/plchar_linked_actor.c"
-name = "func_801CEF54"
-kind = "cast-function-type"
-reason = "SND_SEPlay takes u16; retail passes the unmasked s32 id, and a plain call adds andi 0xffff (widening the parameter moves SND_SEQueueSelection: andi a0,a0,0xffff becomes nop)"
-
-[[kept]]
-file = "src/overlays/plchar/plchar.h"
-name = "func_801CE698"
-kind = "cast-function-type"
-reason = "SND_SEPlay takes u16; retail passes the unmasked s32 id, and a plain call adds andi 0xffff (widening the parameter moves SND_SEQueueSelection: andi a0,a0,0xffff becomes nop)"
-
-[[kept]]
-file = "src/overlays/plchar/shared/PlChar_ClaimSpawnedSlotStep.h"
-name = "PlChar_ClaimSpawnedSlotStep"
-kind = "cast-function-type"
-reason = "SND_SEPlay takes u16; retail passes the unmasked s32 id, and a plain call adds andi 0xffff (widening the parameter moves SND_SEQueueSelection: andi a0,a0,0xffff becomes nop)"
-
-[[kept]]
-file = "src/overlays/plchar/shared/PlChar_LinkSlotRequests.inc.c"
-name = "PlChar_ClaimLinkSlot"
-kind = "cast-function-type"
-reason = "SND_SEPlay takes u16; retail passes the unmasked s32 id, and a plain call adds andi 0xffff (widening the parameter moves SND_SEQueueSelection: andi a0,a0,0xffff becomes nop)"
-
-[[kept]]
-file = "src/overlays/plchar/shared/PlChar_ReleaseSpawnedActor.inc.c"
-name = "PlChar_ReleaseSpawnedActor"
-kind = "cast-function-type"
-reason = "SND_SEPlay takes u16; retail passes the unmasked s32 id, and a plain call adds andi 0xffff (widening the parameter moves SND_SEQueueSelection: andi a0,a0,0xffff becomes nop)"
-
-[[kept]]
-file = "src/overlays/plchar/shared/PlChar_RunGarrFieldTask.inc.c"
-name = "PlChar_RunGarrFieldTask"
-kind = "cast-function-type"
-reason = "SND_SEPlay takes u16; retail passes the unmasked s32 id, and a plain call adds andi 0xffff (widening the parameter moves SND_SEQueueSelection: andi a0,a0,0xffff becomes nop)"
-
-[[kept]]
-file = "src/overlays/plchar/shared/PlChar_RunPersonalAction.inc.c"
-name = "PlChar_RunPersonalAction"
-kind = "cast-function-type"
-reason = "SND_SEPlay takes u16; retail passes the unmasked s32 id, and a plain call adds andi 0xffff (widening the parameter moves SND_SEPlay from 0xA7C to 0xA80 and drops andi a0,a0,0xffff in SND_SEQueueSelection)"
-
-[[kept]]
-file = "src/overlays/plchar/shared/PlChar_StartFacingInteract.inc.c"
-name = "PlChar_StartFacingInteract"
-kind = "cast-function-type"
-reason = "SND_SEPlay takes u16; retail passes the unmasked s32 id, and a plain call adds andi 0xffff (widening the parameter moves SND_SEQueueSelection: andi a0,a0,0xffff becomes nop)"
-
-[[kept]]
-file = "src/overlays/plchar/shared/PlChar_StartSpawnedActorTurn.inc.c"
-name = "PlChar_StartSpawnedActorTurn"
-kind = "cast-function-type"
-reason = "SND_SEPlay takes u16; retail passes the unmasked s32 id, and a plain call adds andi 0xffff (widening the parameter moves SND_SEQueueSelection: andi a0,a0,0xffff becomes nop)"
-
-[[kept]]
-file = "src/overlays/plchar/shared/PlChar_WalkStep.inc.c"
-name = "PlChar_WalkStep"
-kind = "cast-function-type"
-reason = "SND_SEPlay takes u16; retail passes the unmasked s32 id, and a plain call adds andi 0xffff (widening the parameter moves SND_SEQueueSelection: andi a0,a0,0xffff becomes nop)"
 
 [[kept]]
 file = "src/overlays/scenario/scena08/00/scene_frame.c"

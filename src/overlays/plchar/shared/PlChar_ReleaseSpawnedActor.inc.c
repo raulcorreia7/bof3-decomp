@@ -9,8 +9,7 @@ MATCH void PlChar_ReleaseSpawnedActor(void) {
     if (SELF(Actor)->counter != 0) {
         SELF(Actor)->counter--;
         if (SELF(Actor)->counter == 0) {
-            /* FAKE: retail reads SND_SEPlay as void(s32). */
-            ((void (*)(s32))SND_SEPlay)(SELF(Actor)->script_section + EMI_SE_ID(SND_BANK_COMMON, 0));
+            SND_PlaySectionSE(SELF(Actor)->script_section);
             g_SpawnedActors[SELF(Actor)->param.actor_slot].direction = SELF(Actor)->direction;
             if (SELF(Actor)->option_flags == 0) {
                 SELF(Actor)->option_flags = ACTOR_OPT_HIDDEN_ON_SPAWN;
