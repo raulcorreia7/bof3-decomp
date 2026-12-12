@@ -207,7 +207,7 @@ MATCH static void Area_ContestRingDrawCone(AreaRing* ring) {
 
     GFX_AddDitheredDrawMode(GFX_LAYER_UI, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y));
     for (i = 0; i < AREA_RING_POINTS; i++) {
-        j = (i + 1) & (AREA_RING_POINTS - 1);
+        j       = (i + 1) & (AREA_RING_POINTS - 1);
         winding = MATH_TriangleWinding((Pos2*)&ring->screen_base, (Pos2*)&ring->screen[i], (Pos2*)&ring->screen[j]);
         if (winding > 0) {
             poly = GFX_CURSOR(POLY_F3);
