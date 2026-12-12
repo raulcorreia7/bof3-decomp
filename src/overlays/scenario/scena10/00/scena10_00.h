@@ -5,7 +5,7 @@
 
 #include "overlays/scenario/scenario.h"
 #include <stdio.h>
-#include <strings.h>
+#include <string.h>
 
 FAKE_ALIAS_DECL(u8 D_80144908[]);
 FAKE_ALIAS_DECL(s16 D_801492DA);

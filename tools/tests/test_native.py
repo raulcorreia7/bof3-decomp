@@ -439,14 +439,13 @@ def test_state_regions_reset_data_and_bss_and_expose_pointer_spans(tmp_path) -> 
 
 
 def test_no_host_sdk_excludes_engine_sdk_units() -> None:
-    from build.native import SDK_UNIT_PREFIX, native_unit_rows
+    from build.native import SDK_UNIT_PREFIX, native_unit_rows, stub_text, unit_rows
 
     root = repo_layout().root
     with_sdk = [src for _, src, _ in native_unit_rows(root, host_sdk=True)]
     without_sdk = [src for _, src, _ in native_unit_rows(root, host_sdk=False)]
     sdk_units = sorted(s for s in with_sdk if s.startswith(SDK_UNIT_PREFIX))
     assert sdk_units == [
-        "src/engine/sdk/SpuGetKeyStatus.c",
         "src/engine/sdk/SpuInit.c",
         "src/engine/sdk/SsSetAutoKeyOffMode.c",
         "src/engine/sdk/SsUtAutoPan.c",
@@ -454,6 +453,12 @@ def test_no_host_sdk_excludes_engine_sdk_units() -> None:
         "src/engine/sdk/SsUtReverbOff.c",
         "src/engine/sdk/stup2.c",
     ]
+    hardware = SDK_UNIT_PREFIX + "SpuGetKeyStatus.c"
+    assert hardware in {src for _, src, _ in unit_rows(root)}
+    assert hardware not in with_sdk
+    stub = stub_text(root, ["exe/slus_004_22"])
+    assert "int SpuGetKeyStatus(unsigned int voices)" in stub
+    assert "void SpuGetKeyStatus" not in stub
     assert not any(s.startswith(SDK_UNIT_PREFIX) for s in without_sdk)
     assert len(with_sdk) - len(without_sdk) == len(sdk_units)
 

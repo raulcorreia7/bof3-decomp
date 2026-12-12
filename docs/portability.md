@@ -13,8 +13,13 @@ token-identical to retail) and a portable form (`-DTARGET_PSX=0` or `-DNON_MATCH
   sources that call a hook include its header. `hooks/runtime.h` handles frame boundaries,
   suspension, playback and script timing. `hooks/overlay.h` handles loading and address
   resolution. `hooks/viewport.h` handles screen bounds and culling.
-- `s32`/`u32` are `long` on 32-bit targets (matching PsyQ's `long` declarations) and `int` on
-  64-bit targets; GCC 2.7.2 emits identical code for both.
+- Format headers use `platform/types.h` for fixed-width fields and layout assertions. They can
+  be included without the GPU tag types exposed by the compatibility header `types.h`.
+- Game code uses `s32` and `u32`. The PS1 ABI uses `long` for these types. Host builds use exact-width
+  integers. SDK implementations use `PsyqLong` and `PsyqULong` when their prototypes must agree with
+  both the original PsyQ headers and the generated host headers.
+- The native source list in `tools/build/native.py` leaves hardware voice status to the host.
+  The smoke test simulates silent voices. The PS1 implementation reads the SPU registers.
 - `#ifdef AVOID_UB` is the only conditional allowed in game code, solely for a retail defect with no
   byte-keeping fix (`#else` keeps the retail lines, with a one-line defect comment and a matching
   `kind = "avoid-ub"` entry in `config/kept/portability.toml`).

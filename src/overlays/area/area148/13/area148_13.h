@@ -5,7 +5,7 @@
  * and its data. Only this image includes the file. */
 
 #include "overlays/area/worlds/world03.h"
-#include <memory.h>
+#include <string.h>
 
 /* The scratchpad work pointer; the dispatch entry bytes select a handler. */
 
