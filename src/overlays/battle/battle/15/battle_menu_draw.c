@@ -111,9 +111,6 @@ MATCH void Battle_APPanelSlideOut(void) {
     panel->x.signed_value -= 0x20;
 }
 
-/* The column alias keeps the lbu offset at zero instead of seven at +0x1FC. */
-#define SEL_SLOT D_801462E7
-
 /* func_800B0498 */
 MATCH static void Battle_DrawAPPanel(void) {
     u8*  style;
@@ -153,7 +150,7 @@ MATCH static void Battle_DrawAPPanel(void) {
         if (sel_substate == -1) {
             UI_CursorDraw(g_UIPanelCurrent->pos.vx + 14, g_UIPanelCurrent->pos.vy + 12, 0);
         } else {
-            UI_CursorDraw(g_UIPanelCurrent->pos.vx + 14 + SEL_SLOT * 30,
+            UI_CursorDraw(g_UIPanelCurrent->pos.vx + 14 + g_Battle.cursor.gene.column * 30,
                           g_UIPanelCurrent->pos.vy + 44 + (selection << 5), 0);
         }
     }
