@@ -193,8 +193,8 @@ MATCH void Scene_PartsBoardSelect(void) {
         SELF(Actor)->header.mode = 3;
     } else if (g_PadStates[0].pressed & PADRdown) {
         if (Item_Count(ITEM_CATEGORY_ITEM, SELF(Actor)->vars[3], 0) & HALF_MASK) {
-            if (SCENE_PART_STOCK[SELF(Actor)->header.step] < 100) {
-                SCENE_PART_STOCK[SELF(Actor)->header.step]++;
+            if (SCENE_PART_STOCK(SELF(Actor)->header.step) < 100) {
+                SCENE_PART_STOCK(SELF(Actor)->header.step)++;
             }
             Item_Remove(ITEM_CATEGORY_ITEM, SELF(Actor)->vars[3], 1, 0);
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 10));
@@ -238,7 +238,7 @@ MATCH static void Scene_PartsBoardDrawFrame(u16 x, u16 y, u16 width, u16 height)
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_FT4));
     i = 0;
     do {
-        count = SCENE_PART_STOCK[i];
+        count = SCENE_PART_STOCK(i);
         if (count > 3) {
             count = 3;
         }
@@ -1048,8 +1048,8 @@ MATCH void Scene_RunGuildDock(void) {
                 Item_VitalAdd(VITAL_ITEM_MEMO);
                 SND_BGMPause(0x3F);
                 SND_XAStartStream(2, 1);
-                SCENE_PART_STOCK[0]      = 0;
-                SCENE_PART_STOCK[4]      = 0;
+                SCENE_PART_STOCK(0)      = 0;
+                SCENE_PART_STOCK(4)      = 0;
                 g_ScenarioState.sub_step = 18;
             }
             break;
@@ -1147,7 +1147,7 @@ MATCH void Scene_RunShipParts(void) {
             if ((g_SpawnedActors[g_SceneCameraActorSlot].header.flags & 1) == 0) {
                 if ((Scene_HasEnoughParts() & BYTE_MASK) != 0) {
                     for (i = 0; i < 8; i++) {
-                        SCENE_PART_STOCK[i] = 0;
+                        SCENE_PART_STOCK(i) = 0;
                     }
                     Scene_SetupParty(4);
                     SYS_SetFlag(g_SceneFlags, 17);
@@ -1272,9 +1272,9 @@ MATCH static u8 Scene_FirstPartCount(void) {
 
 /* func_801FA644 */
 MATCH static s32 Scene_HasEnoughParts(void) {
-    if (((SCENE_PART_STOCK[0] >= 2) && (SCENE_PART_STOCK[2] >= 3) && (SCENE_PART_STOCK[3] >= 2) &&
-         (SCENE_PART_STOCK[5] != 0)) &&
-        (SCENE_PART_STOCK[7] >= 2)) {
+    if (((SCENE_PART_STOCK(0) >= 2) && (SCENE_PART_STOCK(2) >= 3) && (SCENE_PART_STOCK(3) >= 2) &&
+         (SCENE_PART_STOCK(5) != 0)) &&
+        (SCENE_PART_STOCK(7) >= 2)) {
         return 1;
     }
     return 0;

@@ -25,7 +25,7 @@
 #define PARTY_LEADER_FACING_LIVE()     MEM(u8, 0x80145E98u)
 
 /* Retail indexes both party rows from the field row and shares the stash with the parts board. */
-#define SCENE_PART_STOCK               D_80144908
+#define SCENE_PART_STOCK(i)            D_80144908[i]
 #define PARTY_RESTORE_BATTLE_SLOT(i)   g_SaveData.party.order[PARTY_ORDER_FIELD][i] = D_80144908[i]
 
 #else /* !TARGET_PSX */
@@ -621,7 +621,7 @@
 #define PARTY_LEADER_FACING_LIVE()     (g_Game.members[0].facing)
 
 /* Scenario 10 uses eight bytes spanning stashed_party_ids and unk_33. Address the whole save's bytes. */
-#define SCENE_PART_STOCK               (((u8*)&g_SaveData) + DECOMP_OFFSETOF(SaveData, stashed_party_ids))
+#define SCENE_PART_STOCK(i)            (((u8*)&g_SaveData) + DECOMP_OFFSETOF(SaveData, stashed_party_ids))[i]
 
 /* Scenario 13 saves the battle row at D_8014490B and restores it using flat slots 3..5. */
 #define PARTY_RESTORE_BATTLE_SLOT(i)   PARTY_BATTLE_ORDER((i) - PARTY_SLOT_COUNT) = D_8014490B[(i) - PARTY_SLOT_COUNT]
