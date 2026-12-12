@@ -1,11 +1,9 @@
+#include "engine/sdk/spu.h"
 #include "match/match.h"
 #include "psx/psyq.h"
 
 /* Native builds supply the SDK entry point through the host platform. */
 #if DECOMP_PSX_ABI
-extern volatile u16* _spu_RXX;
-extern u32           _spu_keystat;
-
 /* Report key and envelope state for the lowest selected voice, or -1 for no valid voice. */
 /* func_801682E0 */
 MATCH s32 SpuGetKeyStatus(u32 voice_bit) {
