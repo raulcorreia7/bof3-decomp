@@ -7,6 +7,6 @@
 /* D_80183AB0 */
 extern volatile u16* _spu_RXX;
 /* D_80183B18 */
-extern u32 _spu_keystat;
+extern u32           _spu_keystat;
 
 #endif
