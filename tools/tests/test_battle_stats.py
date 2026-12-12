@@ -12,7 +12,7 @@ from build.native import emit_host_psyq_headers
 
 BATTLE = ROOT / "src/overlays/battle/battle/15"
 PROBE = """\
-#include "battle_15.h"
+#include "overlays/battle/battle/15/battle_15.h"
 
 GameState g_Game;
 BattleState g_Battle;
@@ -20,7 +20,6 @@ SaveData g_SaveData;
 Stats g_BattleCalcStats[2];
 EnemyBattler g_BattleEnemyBattlers[1];
 const u8 g_CharSlot[12];
-static BattleTurn turn;
 
 u8 Battle_SlotIsBlocked(u32 slot) { return slot == 1; }
 s16 Battle_CalcDamage(u8 slot, u8 target, u16 element) {
@@ -28,12 +27,15 @@ s16 Battle_CalcDamage(u8 slot, u8 target, u16 element) {
 }
 
 int main(void) {
+    BattleTurn turn = {0};
     Stats* stats = &g_Game.members[0].chr.base;
+    Stats* target = &g_BattleCalcStats[1];
     stats->power = 100;
     stats->defense = 96;
     g_SaveData.party.formation = PARTY_FORMATION_ATTACK;
     Battle_ApplyFormationStats();
     if (stats->power != 150 || stats->defense != 72) return 1;
+
     g_Battle.party_count = 2;
     stats->agility = 120;
     g_SaveData.party.formation = PARTY_FORMATION_DEFENSE;
@@ -42,6 +44,7 @@ int main(void) {
     g_SaveData.party.formation = PARTY_FORMATION_CHAIN;
     Battle_ApplyFormationStats();
     if (stats->defense != 36) return 3;
+
     stats->intelligence = 64;
     g_Game.members[1].chr.base.intelligence = 80;
     g_Game.members[2].chr.base.intelligence = 88;
@@ -52,16 +55,16 @@ int main(void) {
 
     g_Battle.target_record = &turn;
     g_SaveData.characters[0].base.power = 12;
-    g_BattleCalcStats[1].power = 99;
-    g_BattleCalcStats[1].defense = 40;
-    g_BattleCalcStats[1].agility = 18;
+    target->power = 99;
+    target->defense = 40;
+    target->agility = 18;
     Battle_CastCharge();
-    if (turn.hp_change != 52 || g_BattleCalcStats[1].accuracy != 39) return 5;
-    g_BattleCalcStats[1].agility = 180;
+    if (turn.hp_change != 52 || target->accuracy != 39) return 5;
+    target->agility = 180;
     Battle_CastFlyingKick();
-    if (turn.hp_change != 192 || g_BattleCalcStats[1].accuracy != 100) return 6;
-    if (g_BattleCalcStats[1].defense != 40 || g_BattleCalcStats[1].agility != 180) return 7;
-    stats->power = 12;
+    if (turn.hp_change != 192 || target->accuracy != 100) return 6;
+    if (target->defense != 40 || target->agility != 180) return 7;
+
     Char_AddStat(&stats->power, 0x8001);
     if (stats->power != 0) return 8;
     return 0;
@@ -75,33 +78,27 @@ int main(void) {
 )
 def test_native_stat_calls(tmp_path: Path) -> None:
     sdk = emit_host_psyq_headers(ROOT, tmp_path / "psyq")
-    probe = tmp_path / "stats.c"
-    probe.write_text(PROBE)
     binary = tmp_path / "stats"
+    flags = (
+        "-std=gnu90 -funsigned-char -DTARGET_PSX=0 -DLANGUAGE_C -D_LANGUAGE_C "
+        "-ffunction-sections -fdata-sections -Wl,--gc-sections -Werror -Isrc -Iinclude"
+    )
     subprocess.run(
         [
             "gcc",
-            "-std=gnu90",
-            "-DTARGET_PSX=0",
-            "-DLANGUAGE_C",
-            "-D_LANGUAGE_C",
-            "-funsigned-char",
-            "-ffunction-sections",
-            "-fdata-sections",
-            "-Wl,--gc-sections",
-            "-Isrc",
-            "-Iinclude",
-            f"-I{BATTLE}",
+            *flags.split(),
             "-isystem",
             sdk,
-            "-Werror",
-            probe,
             BATTLE / "battle_party_rescale.c",
             BATTLE / "battle_spell_effects.c",
             "src/engine/party/character/char_stats_add.c",
             "-o",
             binary,
+            "-xc",
+            "-",
         ],
+        input=PROBE,
+        text=True,
         cwd=ROOT,
         check=True,
     )
