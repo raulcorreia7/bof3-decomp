@@ -814,45 +814,47 @@ def _sdk_unit(
         offset += 0x800
     if size <= 0 or offset < 0 or offset + size > len(binary.data):
         return None
+    # Reassemble the retail split for C providers. The raw payload loses
+    # relocation records, which makes even identical code score below 100%.
+    relative = Path("engine/sdk") / f"{row.get('symbol')}.c"
+    if (
+        row.get("object")
+        and str(Path(SRC) / relative) in binary.target["outside_sources"]
+    ):
+        source = project.root / SRC / relative
+        asm, _ = project.source_asm(binary.target_id, source)
+        obj = source_object(relative)
+        linked = _linked_offset(
+            project, binary.target_id, obj, row["symbol"], address, size, compiled=True
+        )
+        if (
+            not asm
+            or linked != 0
+            or _unique_function(
+                _function_spans(project.build_dir / obj), row["symbol"], size
+            )
+            != 0
+        ):
+            raise SystemExit(
+                f"{obj}: expected {row['symbol']} at {address:#x} for {size:#x} bytes"
+            )
+        return address, _game_unit(
+            project, binary.target_id, source, asm, SDK_CATEGORY, {}
+        )
+
     output = project.build_dir / "objdiff/sdk" / binary.target_id / f"{address:08X}.o"
     if not output.is_file() or output.stat().st_mtime < binary.stamp:
         source = _sdk_source(row, binary.data[offset : offset + size], output)
         project.assemble([source], output)
     name = f"{binary.target_id}/{row.get('symbol') or f'0x{address:08X}'}"
-    # A reconstructed member keeps its SDK inventory row and retail target.
-    # Only pair the C object in images whose layout actually selects it.
-    relative = Path("engine/sdk") / f"{row.get('symbol')}.c"
-    base = None
-    source_path = str(row.get("object") or "")
-    if source_path and str(Path(SRC) / relative) in binary.target["outside_sources"]:
-        base = project.build_dir / source_object(relative)
-        if not base.is_file():
-            raise SystemExit(f"missing {base}; build the images first")
-        linked = _linked_offset(
-            project,
-            binary.target_id,
-            base.name,
-            row["symbol"],
-            address,
-            size,
-            compiled=True,
-        )
-        if (
-            linked != 0
-            or _unique_function(_function_spans(base), row["symbol"], size) != 0
-        ):
-            raise SystemExit(
-                f"{base}: expected {row['symbol']} at {address:#x} for {size:#x} bytes"
-            )
-        source_path = str(relative)
     return address, _unit(
         project,
         name,
         output,
-        base,
+        None,
         {
             "complete": True,
-            "source_path": source_path,
+            "source_path": str(row.get("object") or ""),
             "progress_categories": [SDK_CATEGORY],
         },
     )

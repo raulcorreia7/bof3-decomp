@@ -292,13 +292,25 @@ def test_sdk_source_pair_requires_the_selected_member(tmp_path: Path) -> None:
     assert "base_path" not in unit
     assert info[name]["linkage"] == "object"
 
+    source = tmp_path / "src/engine/sdk/leaf.c"
+    source.parent.mkdir(parents=True)
+    source.write_text("MATCH int leaf(void) { return 1; }\n")
     target["outside_sources"] = ["src/engine/sdk/leaf.c"]
+    split = tmp_path / "build/asm/exe/test/leaf.s"
+    split.parent.mkdir(parents=True)
+    split.touch()
+    (tmp_path / "config/symbols").mkdir()
+    (tmp_path / "config/symbols/exe+test.toml").touch()
+    unit_object(
+        tmp_path / "objdiff/target/engine/sdk/leaf.o", COMPILED_BODY, ((b"leaf", 0, 8),)
+    )
     with pytest.raises(SystemExit, match="expected leaf at 0x1000"):
         objdiff_config._sdk_units(p, [row], {image: target})
     (tmp_path / "exe+test.map").write_text(
         f" .text 0x1000 0x8 {filename}\n        0x1000 leaf\n"
     )
     [unit], info = objdiff_config._sdk_units(p, [row], {image: target})
+    assert unit["target_path"] == "objdiff/target/engine/sdk/leaf.o"
     assert unit["base_path"] == filename
     assert unit["metadata"]["progress_categories"] == ["sdk"]
     assert unit["metadata"]["source_path"] == "engine/sdk/leaf.c"
