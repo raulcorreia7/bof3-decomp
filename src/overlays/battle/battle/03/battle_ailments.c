@@ -17,35 +17,25 @@ MATCH void Battle_UpdateAilmentActor(void) {
 
 /* func_801E6D28 */
 MATCH void Battle_WaitAilment(void) {
-    u8*  field;
-    u16* status;
-    u32  flags;
-    u8   index;
-    u32  slot;
+    u8  slot;
+    u16 flags;
 
     if ((g_Battle.flags & BATTLE_STATE_EFFECT_LOADING) != 0 && g_BattleEffectBattler->slot == g_Battle.active_battler) {
         return;
     }
-    field = &g_BattleEffectBattler->slot;
-    index = *field;
-    if (index < 3U) {
-        if ((Battle_SlotIsBlocked(index) & BYTE_MASK) != 0) {
+    slot = g_BattleEffectBattler->slot;
+    if (BATTLER_IS_PLAYER(slot)) {
+        if (Battle_SlotIsBlocked(slot) & BYTE_MASK) {
             return;
         }
-        field  = &g_BattleEffectBattler->slot;
-        index  = *field;
-        status = &g_Game.members[index].chr.status;
-        flags  = *status & (STATUS_BLIND | STATUS_SILENCED | STATUS_SLEEPING);
+        flags = g_Game.members[g_BattleEffectBattler->slot].chr.status;
     } else {
-        if ((Battle_SlotIsBlocked(index) & BYTE_MASK) != 0) {
+        if (Battle_SlotIsBlocked(slot) & BYTE_MASK) {
             return;
         }
-        field  = &g_BattleEffectBattler->slot;
-        index  = *field;
-        slot   = index - 3;
-        status = &g_BattleEnemyBattlers[slot].status;
-        flags  = *status & (STATUS_BLIND | STATUS_SILENCED | STATUS_SLEEPING);
+        flags = ENEMY_COMBATANT(g_BattleEffectBattler->slot).status;
     }
+    flags &= STATUS_BLIND | STATUS_SILENCED | STATUS_SLEEPING;
     if (flags != 0) {
         SELF(PartyMember)->header.mode++;
     }
@@ -54,7 +44,7 @@ MATCH void Battle_WaitAilment(void) {
 /* func_801E6E54 */
 MATCH void Battle_StartAilmentActor(void) {
     PartyMember* member;
-    /* FAKE: Pin the fresh work pointer to a0. */
+    /* FAKE: without the pin the address load at +0xB8 uses a0 instead of v1. */
     FAKE_REG(PartyMember*, next, "a0");
     s32 index;
     u8  slot;
@@ -76,8 +66,8 @@ MATCH void Battle_StartAilmentActor(void) {
         member->script_section.value    = 1;
         next->scale_flag                = 0;
         member                          = SELF(PartyMember);
-        member->scale.y                 = 0x10000;
-        member->scale.x                 = 0x10000;
+        member->scale.y                 = COORD_ONE;
+        member->scale.x                 = COORD_ONE;
         member->vars[3]                 = 0x666;
         member->vars[0]                 = 0;
         member->timer                   = 60;
@@ -96,14 +86,14 @@ MATCH void Battle_RestartAilmentActor(void) {
 /* func_801E6FB0 */
 MATCH void Battle_RunAilmentActor(void) {
     u8 slot;
-    /* FAKE: enemy slot pinned to v0 so the product takes v1; pure-C best 95.10%, a 20-minute search found nothing. */
+    /* FAKE: without the pin the slot subtraction at +0x178 writes v1 instead of v0. */
     FAKE_REG(s32, enemy_slot, "v0");
     u16 flags;
     u8  id;
 
     if ((g_Battle.flags & BATTLE_STATE_EFFECT_LOADING) &&
         ((g_BattleEffectBattler->slot == g_Battle.active_battler) ||
-         ((LOBU(g_Battle.action_type) == BATTLE_ACTION_ABILITY) &&
+         ((g_Battle.action_type == BATTLE_ACTION_ABILITY) &&
           ((g_Battle.action_id == ABILITY_ACCESSION) || (g_Battle.action_id == ABILITY_TEMPTATION))))) {
         SELF(PartyMember)->header.mode += 1;
         return;
@@ -127,7 +117,7 @@ MATCH void Battle_RunAilmentActor(void) {
     if (BATTLER_IS_PLAYER(slot)) {
         flags = g_Game.members[slot].chr.status;
     } else {
-        enemy_slot = slot - 3;
+        enemy_slot = slot - BATTLE_PARTY_CHARACTERS_COUNT;
         flags      = g_BattleEnemyBattlers[enemy_slot].status;
     }
     if ((flags & (STATUS_BLIND | STATUS_SILENCED | STATUS_SLEEPING)) == 0) {
@@ -143,14 +133,12 @@ MATCH void Battle_RunAilmentActor(void) {
 
 /* func_801E71EC */
 MATCH void Battle_WaitAilmentEffect(void) {
-    u8* field;
     u32 flags;
     u8  index;
 
     if ((g_Battle.flags & BATTLE_STATE_EFFECT_PLAYING) != 0) {
-        field = &g_BattleEffectBattler->slot;
-        index = *field;
-        if (index < 3) {
+        index = g_BattleEffectBattler->slot;
+        if (BATTLER_IS_PLAYER(index)) {
             flags = g_Game.members[index].chr.status & (STATUS_BLIND | STATUS_SILENCED | STATUS_SLEEPING);
         } else {
             flags = ENEMY_COMBATANT(index).status & (STATUS_BLIND | STATUS_SILENCED | STATUS_SLEEPING);
@@ -221,11 +209,8 @@ MATCH void Battle_DispatchAilmentMode(void) {
 
 /* func_801E7528 */
 MATCH void Battle_GhostStart(void) {
-    u8* work;
-
     g_BattleEffectBattler->scale_flag = 2;
-    work                              = SELF(u8) + 1;
-    *work                             = (*work + 1);
+    SELF(PartyMember)->header.mode++;
 }
 
 /* func_801E7558 */
@@ -239,20 +224,18 @@ MATCH void Battle_GhostLoad(void) {
 
     if (g_BattleEffectBattler->script_section.value == 0) {
         slot = EMI_SLOT_REIU00;
-        if (((u8*)g_BattleEffectBattler)[8] < 2u) {
+        if (g_BattleEffectBattler->facing < 2u) {
             slot = EMI_SLOT_REID00;
         }
     } else {
         slot = EMI_SLOT_REIU01;
-        if (((u8*)g_BattleEffectBattler)[8] < 2u) {
+        if (g_BattleEffectBattler->facing < 2u) {
             slot = EMI_SLOT_REID01;
         }
     }
     EMI_ArchiveLoad(slot);
     SELF(PartyMember)->header.mode++;
 }
-
-/* Action values, one u16 per 0x140-byte battler row. */
 
 /* installs the active battler's local work record as the scratchpad work record, refreshes the battle
  * tables and cursors for its slot, clears the record's low flag, then restores the previous record and advances its
