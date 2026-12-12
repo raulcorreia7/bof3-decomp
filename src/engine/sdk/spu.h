@@ -17,8 +17,8 @@ typedef struct SpuVoiceRegisters {
     u16 repeat_address;
 } SpuVoiceRegisters;
 
-ASSERT_SIZE(SpuVoiceRegisters, 0x10);
 ASSERT_OFFSET(SpuVoiceRegisters, envelope, 0xC);
+ASSERT_SIZE(SpuVoiceRegisters, 0x10);
 
 /* D_80183AB0 */
 extern volatile SpuVoiceRegisters* _spu_RXX;

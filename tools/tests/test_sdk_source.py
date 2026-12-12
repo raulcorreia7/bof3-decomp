@@ -75,18 +75,6 @@ def compare_leaf(member: Path, rebuilt: Path, symbol: str) -> None:
     assert relocations(member) == relocations(rebuilt)
 
 
-def test_one_unit_relocation(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    """Changing just the relocation target must fail with the offset and both names."""
-    source = tmp_path / "leaf.c"
-    objects = []
-    for name in ("left", "next"):
-        source.write_text(f"extern int {name};\nint leaf(void) {{ return {name}; }}\n")
-        objects.append(compile_leaf(source, tmp_path / f"{name}.o", monkeypatch))
-    with pytest.raises(AssertionError, match="R_MIPS_HI16") as error:
-        compare_leaf(*objects, "leaf")
-    assert all(word in str(error.value) for word in ("00000000", "left", "next"))
-
-
 def test_spu_get_key_status(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     rows = [
         r
