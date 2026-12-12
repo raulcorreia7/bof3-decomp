@@ -497,3 +497,76 @@ def test_unsized_interior_alias_arrays_never_emit_length_one() -> None:
         _typed_lvalue("u16", "[][7]", "p + 16", count=None) == "((u16 (*)[7])(p + 16))"
     )
     assert _typed_lvalue("u16", "[][7]", "p + 16", count=1) == "((u16 (*)[7])(p + 16))"
+
+
+def test_native_widescreen_bounds_and_hook_calls(tmp_path) -> None:
+    import subprocess
+
+    src = tmp_path / "viewport.c"
+    src.write_text(
+        """\
+#include <assert.h>
+#define DECOMP_FEATURE_WIDESCREEN 1
+#define DECOMP_VIEWPORT_LEFT() (++left_calls, left)
+#define DECOMP_VIEWPORT_RIGHT() (++right_calls, right)
+#include "hooks/hooks.h"
+#define SCREEN_WIDTH 320
+#define SCREEN_HEIGHT 240
+#define ACTOR_FLAG_OFFSCREEN 1
+static int left, right = SCREEN_WIDTH, left_calls, right_calls, drawn;
+static struct { struct { int flags; } header; } sprite;
+
+static void draw(u16 x, u16 y) {
+    drawn = 0;
+    DECOMP_WS_SPRITE_CULL(&sprite, x, y);
+    drawn = 1;
+}
+
+int main(void) {
+    int x;
+    for (x = -32768; x <= 32767; ++x) {
+        assert(DECOMP_WS_CELL_CULL_X(x) == ((u16)(x + 0x32) >= 0x1A5U));
+        draw(x, 0);
+        assert(drawn == ((u16)(x + 0x40) <= 0x1C0));
+        assert(sprite.header.flags == !drawn);
+    }
+    assert(DECOMP_WS_RING_INSET(4) == 4);
+    left = -40;
+    right = 361;
+    left_calls = right_calls = 0;
+    assert(DECOMP_WS_RING_INSET(4) == 2);
+    assert(left_calls == 1 && right_calls == 1);
+    assert(DECOMP_WS_RING_INSET(1) == 0);
+    left_calls = right_calls = 0;
+    assert(!DECOMP_WS_CELL_CULL_X(-90));
+    assert(left_calls == 1 && right_calls == 1);
+    assert(DECOMP_WS_CELL_CULL_X(-91));
+    assert(!DECOMP_WS_CELL_CULL_X(411));
+    assert(DECOMP_WS_CELL_CULL_X(412));
+    draw(-104, 304);
+    assert(drawn && sprite.header.flags);
+    draw(-105, 304);
+    assert(!drawn && sprite.header.flags);
+    draw(0, 305);
+    assert(!drawn && sprite.header.flags);
+    return 0;
+}
+""",
+        encoding="utf-8",
+    )
+    exe = tmp_path / "viewport"
+    subprocess.run(
+        [
+            "cc",
+            "-std=gnu90",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            f"-I{repo_layout().root / 'include'}",
+            str(src),
+            "-o",
+            str(exe),
+        ],
+        check=True,
+    )
+    subprocess.run([str(exe)], check=True)

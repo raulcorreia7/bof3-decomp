@@ -579,8 +579,8 @@ MATCH static void Scene_EndingDrawSnapshot(s32 semi, s32 color) {
         PSX_SET_SEMI_TRANSPARENT(tile);
         shade = color * 2;
         setRGB0(tile, shade, shade, shade);
-        tile->w = DECOMP_WS_FULLSCREEN_W();
-        setXY0(tile, DECOMP_WS_FULLSCREEN_X(), 0);
+        tile->w = DECOMP_VIEWPORT_WIDTH();
+        setXY0(tile, DECOMP_VIEWPORT_LEFT(), 0);
         tile->h = SCREEN_HEIGHT;
         GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(TILE));
     }
@@ -679,19 +679,19 @@ MATCH static void Scene_EndingDrawTopBar(void) {
     s16   width;
     s16   height;
 
-    width  = DECOMP_WS_FULLSCREEN_W();
+    width  = DECOMP_VIEWPORT_WIDTH();
     height = 30;
     prim   = GFX_CURSOR(TILE);
     setTile(prim);
     setRGB0(prim, 0, 0, 0);
-    setXY0(prim, DECOMP_WS_FULLSCREEN_X(), 0);
+    setXY0(prim, DECOMP_VIEWPORT_LEFT(), 0);
     setWH(prim, width, height);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(TILE));
 
     prim = GFX_CURSOR(TILE);
     setTile(prim);
     setRGB0(prim, 0, 0, 0);
-    setXY0(prim, DECOMP_WS_FULLSCREEN_X(), 0xD2);
+    setXY0(prim, DECOMP_VIEWPORT_LEFT(), 0xD2);
     setWH(prim, width, height);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(TILE));
 }

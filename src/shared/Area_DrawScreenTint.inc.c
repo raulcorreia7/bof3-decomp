@@ -10,8 +10,8 @@ static inline void GFX_DrawTintLayer(u32 layer, s32 tpage) {
     tile->r0 = SELF(Actor)->tint.rgb.r;
     tile->g0 = SELF(Actor)->tint.rgb.g;
     blue     = SELF(Actor)->tint.rgb.b;
-    setXY0(tile, DECOMP_WS_FULLSCREEN_X(), 0);
-    setWH(tile, DECOMP_WS_FULLSCREEN_W(), SCREEN_HEIGHT);
+    setXY0(tile, DECOMP_VIEWPORT_LEFT(), 0);
+    setWH(tile, DECOMP_VIEWPORT_WIDTH(), SCREEN_HEIGHT);
     tile->b0 = blue;
     PSX_SET_SEMI_TRANSPARENT(tile);
     SetShadeTex(tile, 0);
