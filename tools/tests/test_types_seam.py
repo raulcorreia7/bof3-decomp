@@ -262,3 +262,18 @@ def test_scalar_parts_follow_byte_order_and_keep_storage_offsets(target: str) ->
         check=True,
     ).stdout
     assert "ret i32 1" in ir, ir
+
+
+@pytest.mark.skipif(not _has_tool("gcc"), reason="gcc not installed")
+def test_bit_array_uses_unsigned_masks_and_keeps_partial_words(tmp_path: Path) -> None:
+    code = """
+    #include "common/util.h"
+    _Static_assert(BIT_ARRAY_WORDS(32) == 1, "full word");
+    _Static_assert(BIT_ARRAY_WORDS(33) == 2, "partial word");
+    _Static_assert(BIT_ARRAY_MASK(31) == 0x80000000u, "high bit");
+    _Static_assert(BIT_ARRAY_MASK(32) == 1u, "next word");
+    """
+    proc = _compile(
+        "gcc", "c11", code, extra=["-Werror=shift-overflow=2"], tmp_path=tmp_path
+    )
+    assert proc.returncode == 0, proc.stderr
