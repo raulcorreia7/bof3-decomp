@@ -3,6 +3,17 @@
 Compiler identity, build graph mechanics, inline RTL behavior, and PsyQ specifics. For routine
 commands see [`tools/README.md`](../tools/README.md).
 
+## Configure Decomp from a host build
+
+Set `BOF3_DECOMP_GENERATOR_PYTHON` to the interpreter or launcher for the generators before
+calling `add_subdirectory`. A parent that wraps Python must keep the interpreter and launcher in
+separate variables. `BOF3_DECOMP_BUILD_PSX` defaults to on for a standalone build and off for a
+subdirectory. The `BOF3_DECOMP_NATIVE_*` options in [native.cmake](../cmake/native.cmake) select
+the host SDK, prelude, compiler settings and optional widescreen objects.
+
+When upgrading an older build, update the parent and presets to these names and repeat the
+configure command with `--fresh`. CMake rejects obsolete settings before running the generators.
+
 ## Reconfigure triggers
 
 `tools/build/split.py` runs at CMake configure time and emits Ninja edges into `build/cmake/` (each
