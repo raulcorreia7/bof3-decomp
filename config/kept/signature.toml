@@ -87,24 +87,6 @@ kind = "cast-function-type"
 reason = "plain Item_Add call (u8 parameters) adds the mask: first differing instruction andi v0,v0,0xffff moves"
 
 [[kept]]
-file = "src/overlays/battle/battle/15/battle_15.h"
-name = "Battle_ApplyFormationStats"
-kind = "cast-function-type"
-reason = "Char_AddStat takes (u16*, s16) but the callers hold the counter as a volatile u16 and pass an s32 delta; the plain call moves bytes (Battle_CastCharge: image 15 grows 8 bytes, first at the jal after the delta setup)"
-
-[[kept]]
-file = "src/overlays/battle/battle/15/battle_15.h"
-name = "Battle_CastCharge"
-kind = "cast-function-type"
-reason = "Char_AddStat takes (u16*, s16) but the callers hold the counter as a volatile u16 and pass an s32 delta; the plain call moves bytes (Battle_CastCharge: image 15 grows 8 bytes, first at the jal after the delta setup)"
-
-[[kept]]
-file = "src/overlays/battle/battle/15/battle_15.h"
-name = "Battle_CastFlyingKick"
-kind = "cast-function-type"
-reason = "Char_AddStat takes (u16*, s16) but the callers hold the counter as a volatile u16 and pass an s32 delta; the plain call moves bytes (Battle_CastCharge: image 15 grows 8 bytes, first at the jal after the delta setup)"
-
-[[kept]]
 file = "src/overlays/battle/battle/15/battle_escape.c"
 name = "Battle_StartEscapeScroll"
 kind = "cast-function-type"

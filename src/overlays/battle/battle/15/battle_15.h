@@ -41,9 +41,6 @@ typedef struct BattleGeneListStepHandlers {
 
 ASSERT_PSX_SIZE(BattleGeneListStepHandlers, 0x14);
 
-/* FAKE: the callers pass the counter as volatile and the delta as s32, which the real prototype (u16*, s16) lacks. */
-#define Char_AddStat                   ((s16 (*)(volatile u16*, s32))Char_AddStat)
-
 /* retail addresses */
 
 /* Engine helpers this target calls. The implementing bodies live in the
