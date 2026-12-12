@@ -574,6 +574,7 @@ def test_matching_rejects_host_hooks() -> None:
             input=f'#include "hooks/{header}.h"\n',
             capture_output=True,
             text=True,
+            check=False,
         )
         assert result.returncode != 0, override
         assert "matching build" in result.stderr
