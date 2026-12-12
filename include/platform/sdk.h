@@ -1,28 +1,8 @@
-#ifndef PSX_PSYQ_H
-#define PSX_PSYQ_H
+#ifndef PLATFORM_SDK_H
+#define PLATFORM_SDK_H
 
-/* The PsyQ SDK headers (@source: wiki:data/programs#psyq-sdk) */
-
-/*
- * Include PsyQ headers for type definitions only (SVECTOR, RECT, etc.).
- * PsyQ function declarations in these headers are tolerated; the
- * config/symbols/<image>.toml rows provide the original-binary addresses at link time.
- * This header includes no game header except types.h.
- */
 #include "platform/types.h"
-#include "platform/assert.h"
-#include "platform/psx/gpu_types.h"
-
-/* clang-format off */
-#include <sys/types.h>
-#include <libgte.h>
-#include <libgpu.h>
-#include <kernel.h>
-#include <libcd.h>
-#include <libetc.h>
-#include <libsnd.h>
-#include <libspu.h>
-/* clang-format on */
+#include DECOMP_PLATFORM_SDK
 
 struct EXEC;
 

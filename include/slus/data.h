@@ -1,7 +1,7 @@
 #ifndef SLUS_DATA_H
 #define SLUS_DATA_H
 
-#include "platform/sdk.h"
+#include "platform/platform.h"
 #include "types.h"
 #include "match/match.h"
 #include "common/util.h"

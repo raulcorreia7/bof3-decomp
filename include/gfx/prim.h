@@ -2,7 +2,7 @@
 #define GFX_PRIM_H
 
 #include "platform/mem.h"
-#include "platform/sdk.h"
+#include "platform/platform.h"
 #include "types.h"
 #include "engine/gfx/fade/fade.h"
 #include "engine/gfx/prim/prim.h"

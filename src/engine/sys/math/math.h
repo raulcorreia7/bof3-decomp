@@ -2,7 +2,7 @@
 #define OVERLAY_SYS_MATH_H
 
 #include "types.h"
-#include "platform/sdk.h"
+#include "platform/platform.h"
 #include "common/geometry.h"
 
 /* func_8014C47C */

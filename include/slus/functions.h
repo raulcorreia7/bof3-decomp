@@ -2,10 +2,9 @@
 #define SLUS_FUNCTIONS_H
 
 #include "types.h"
-#include <stdio.h>
+#include "platform/platform.h"
 #include "audio/bgm.h"
 #include "audio/se.h"
-#include "platform/sdk.h"
 #include "gfx/palette.h"
 #include "slus/actor.h"
 #include "slus/area.h"

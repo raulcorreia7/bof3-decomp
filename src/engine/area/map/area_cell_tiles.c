@@ -1,6 +1,6 @@
 /* The area cell palette, tile to quad, quad find, add and tint. */
 #include "engine/slus/slus.h"
-#include <inline_c.h>
+#include "platform/platform.h"
 
 /* Probes the bundle cell grid. */
 /* func_8015507C */

@@ -31,7 +31,7 @@ CONFIG = Path("config/include_layers.toml")
 INCLUDE_ROOT = Path("include")
 
 BLOCK_OR_LINE_COMMENT = re.compile(r"/\*.*?\*/|//[^\n]*", re.S)
-INCLUDE_RE = re.compile(r'^[ \t]*#[ \t]*include[ \t]+["<]([^">]+)[">]', re.M)
+INCLUDE_RE = re.compile(r'^[ \t]*#[ \t]*include[ \t]*["<]([^">]+)[">]', re.M)
 EXTERN_RE = re.compile(r"\bextern\b")
 PROTOTYPE_RE = re.compile(
     r"^[ \t]*(?!#)(?!typedef\b)(?!ASSERT_[A-Z_]+\s*\()[A-Za-z_][A-Za-z0-9_ \t*]*\b([A-Za-z_][A-Za-z0-9_]*)[ \t]*\([^;{}]*\)[ \t]*;[ \t]*$",

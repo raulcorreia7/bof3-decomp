@@ -8,7 +8,7 @@
 #include "match/match.h"
 #include "common/color.h"
 #include "platform/mem.h"
-#include "platform/sdk.h"
+#include "platform/platform.h"
 #include "types.h"
 
 /* The sparkle ray: the screen point it leaves, the sweep angle of its rays and the shade they fade to. */

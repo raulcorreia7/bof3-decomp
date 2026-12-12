@@ -33,7 +33,7 @@
 #include "common/fixed.h"
 #include "common/geometry.h"
 #include "platform/mem.h"
-#include "platform/sdk.h"
+#include "platform/platform.h"
 #include "sys/scene.h"
 #include "engine/actor/motion/motion.h"
 

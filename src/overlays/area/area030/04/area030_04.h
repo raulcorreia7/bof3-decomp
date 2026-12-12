@@ -6,7 +6,7 @@
  * the file. */
 
 #include "overlays/area/worlds/world00.h"
-#include <stdio.h>
+#include "platform/platform.h"
 
 #define FISHING_ROW          ((Actor*)g_CurrentActor)
 #define FISHING_ENTRY(index) (&((FishingSceneCue*)g_FishingSpecies)[(index)])

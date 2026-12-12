@@ -6,7 +6,7 @@
 
 #include "overlays/scenario/scenario.h"
 #include "engine/slus/slus.h"
-#include <strings.h>
+#include "platform/platform.h"
 
 /* func_801FD29C */
 void Scene_InitBeydStats(void);

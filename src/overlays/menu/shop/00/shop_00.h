@@ -4,7 +4,7 @@
 /* The shop overlay's local declarations. */
 
 #include "shared/etc.h"
-#include <stdio.h>
+#include "platform/platform.h"
 
 /* Antique IDs: GAME.EMI item table, @source: wiki:data/records#gameemi-fixed-tables. */
 #define SHOP_ANTIQUE_FIRST            ITEM_CLAY_VASE

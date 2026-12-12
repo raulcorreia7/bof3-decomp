@@ -10,6 +10,11 @@ SRC = "src/a.c"
 @pytest.mark.parametrize(
     ("path", "text", "rule", "count"),
     [
+        (SRC, "#include<libcd.h>", "direct-sdk", 1),
+        ("src/game/local.h", '#include "platform/psx/psyq/libgte.h"', "direct-sdk", 1),
+        ("include/sys/cd.h", '#include "platform/sdk.h"', "direct-sdk", 1),
+        (SRC, '#include "platform/platform.h"', "direct-sdk", 0),
+        ("include/platform/sdk.h", "#include <libcd.h>", "direct-sdk", 0),
         (SRC, "#if TARGET_PSX\nint x;\n#endif\n", "conditional", 1),
         (SRC, "#if !TARGET_PSX\nint x;\n#endif\n", "conditional", 1),
         (SRC, "#ifdef MATCHING\nint x;\n#endif\n", "conditional", 1),

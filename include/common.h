@@ -8,7 +8,7 @@
 #include "common/fixed.h"
 #include "common/geometry.h"
 
-#include "platform/sdk.h"
+#include "platform/platform.h"
 #include "platform/mem.h"
 
 #include "match/match.h"

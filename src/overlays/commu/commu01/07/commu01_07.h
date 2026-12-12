@@ -5,7 +5,7 @@
  * includes the file. */
 
 #include "shared/etc.h"
-#include <stdio.h>
+#include "platform/platform.h"
 
 /* Entries of the handler tables. */
 #define COMMU01_STEP_COUNT       3

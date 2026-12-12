@@ -40,6 +40,16 @@
 #define DECOMP_PSX_ABI 0
 #endif
 
+/* A native target may supply its own declarations for the platform interface. */
+#if DECOMP_PSX_ABI || MATCHING
+#ifdef DECOMP_PLATFORM_SDK
+#error "A native platform provider cannot replace the PS1 SDK"
+#endif
+#define DECOMP_PLATFORM_SDK "platform/psx/sdk.h"
+#elif !defined(DECOMP_PLATFORM_SDK)
+#define DECOMP_PLATFORM_SDK "platform/native/sdk.h"
+#endif
+
 /* 1 where hand-written MIPS assembly links directly; 0 where the C model builds. */
 #ifndef USE_ASM
 #if TARGET_PSX && MATCHING
