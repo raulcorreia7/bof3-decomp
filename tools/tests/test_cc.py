@@ -57,13 +57,15 @@ def test_a_hit_copies_the_object_and_rewrites_the_depfile(
     monkeypatch.setattr(cc, "CACHE_DIR", str(tmp_path / "cache"))
     monkeypatch.delenv("BOF3_CC_CACHE", raising=False)
     (tmp_path / "a.c").write_text("int f(void) { return 1; }\n")
-    args = ["-O2", "-MMD", "-MP", "-MF", "a.d", "-c", str(tmp_path / "a.c")]
+    args = ["-O2", "-gcoff", "-MMD", "-MP", "-MF", "a.d", "-c", str(tmp_path / "a.c")]
     out = []
     for name in ("cold", "warm"):
         monkeypatch.chdir(tmp_path)
         assert cc.main(["--build-dir", str(tmp_path / name), *args, "-o", "a.o"]) == 0
         out.append(tmp_path / name)
-    assert (out[0] / "a.o").read_bytes() == (out[1] / "a.o").read_bytes()
+    obj = (out[0] / "a.o").read_bytes()
+    assert obj == (out[1] / "a.o").read_bytes()
+    assert os.fsencode(cc.ROOT) not in obj
     assert len(list((tmp_path / "cache").glob("*/*.obj"))) == 1
     assert (out[1] / "a.d").read_text().startswith("a.o:")
 

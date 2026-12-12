@@ -15,10 +15,15 @@ segments:
     align: 4
     section_order: [.data, .rodata]
     subsegments:
+      # Keep each nonzero marker and let the linker zero-fill the reserved space.
       - [0x800, bin, slot_80096800_main_exe]
+      - [0x801, pad, slot_80096800_main_exe_fill]
       - [0x2B800, bin, slot_800c1800_boss034]
+      - [0x2B801, pad, slot_800c1800_boss034_fill]
       - [0x5F000, bin, slot_800f5000_area030_05]
+      - [0x5F001, pad, slot_800f5000_area030_05_fill]
       - [0x81000, bin, slot_80117000]
+      - [0x81001, pad, slot_80117000_fill]
       - [0xB3800, .rodata, area_sprite_draw_data]
       - [0xB3998, .rodata, engine/area/map/area_sprite_draw]
       - [0xB39AC, .rodata, ui_window_line_data]
@@ -703,7 +708,18 @@ segments:
       - {start: 0xF51DC, type: data, name: data_8018B1DC, linker_section_order: .data}
       - [0xF527C, o, toolchains/psyq/3.7/libcard/init, .data]
       - {start: 0xF5284, type: data, name: data_8018B284, linker_section_order: .data}
-      - [0xF52B4, bin, post_emi_loader_tail_f52b4]
-      - [0x13A400, bin, overlay_arena]
-      - [0x160800, bin, tail_pad]
+      # The tail has six more markers, including one in the last sector.
+      - [0xF52B4, pad, post_emi_loader_fill]
+      - [0xFF800, bin, slot_80195800]
+      - [0xFF801, pad, slot_80195800_fill]
+      - [0x138400, bin, slot_801ce400]
+      - [0x138401, pad, slot_801ce400_fill]
+      - [0x13AC00, bin, slot_801d0c00]
+      - [0x13AC01, pad, slot_801d0c00_fill]
+      - [0x158C00, bin, slot_801eec00]
+      - [0x158C01, pad, slot_801eec00_fill]
+      - [0x15CC00, bin, slot_801f2c00]
+      - [0x15CC01, pad, slot_801f2c00_fill]
+      - [0x160C00, bin, slot_801f6c00]
+      - [0x160C01, pad, slot_801f6c00_fill]
   - [0x161000]
