@@ -14,3 +14,6 @@ are never committed.
 
 Each `third_party/` submodule keeps its own license and terms. See
 `third_party/README.md` for the tools, downloads and references.
+
+The disc and EMI tools include MIT-licensed code adapted from BOF3 Player and BOF3 Tools.
+See tools/bof3/LICENSE.MIT for the copyright and permission notice.
