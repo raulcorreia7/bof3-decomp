@@ -1,7 +1,7 @@
 /* The enemy actors: scripts, target choice and actions. */
 #include "battle_03.h"
 
-static void Battle_ChooseEnemyTarget(s8 enemy_index);
+static void Battle_ChooseEnemyTarget(u8 enemy_index);
 static u8   Battle_PickEnemyTarget(u8 enemy_index);
 static u8   Battle_PickRandomTarget(u8 excluded_slot);
 static u8   Battle_PickFormationTarget(void);
@@ -169,8 +169,7 @@ MATCH void Battle_ChooseEnemyAction(u8 battler) {
         (g_BattleEnemyBattlers[battler].turn.action_flags.value & BATTLER_ACTION_CHARGING)) {
         g_Battle.action_type = BATTLE_ACTION_ATTACK;
         if (Battle_CheckInfluenceTarget(battler + 3)) {
-            /* FAKE: retail passes the masked slot, which the s8 prototype would sign-extend. */
-            ((void (*)(u8))Battle_ChooseEnemyTarget)(battler);
+            Battle_ChooseEnemyTarget(battler);
         }
     } else if (Battle_CheckInfluenceTarget(battler + 3)) {
         g_Battle.target_selector = Battle_PickEnemyTarget(battler);
@@ -190,7 +189,7 @@ MATCH void Battle_ChooseEnemyAction(u8 battler) {
 }
 
 /* func_801E2948 */
-MATCH static void Battle_ChooseEnemyTarget(s8 enemy_index) {
+MATCH static void Battle_ChooseEnemyTarget(u8 enemy_index) {
     if (!((RANDOM_MASK(7) < 3) || (g_Battle.living_enemy_count == 1u))) {
         g_Battle.target_selector = Battle_PickRandomTarget((enemy_index + 3));
     } else {

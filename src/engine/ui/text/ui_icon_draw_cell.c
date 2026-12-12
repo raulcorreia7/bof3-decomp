@@ -1,47 +1,41 @@
 #include "engine/slus/slus.h"
 
-/* Hand-written assembly: a sprite-quad emitter whose prologue, saved registers and frame the compiler profiles do not reproduce. */
-#if USE_ASM
-INCLUDE_ASM(UI_IconDrawCell);
-#else
-/* In: `$a0` cell index, `$a1`/`$a2` position, `$a3` width, stack height and shade. Out: a draw mode and one textured quad (the cell's texture rows and CLUT) queued in the UI layer. */
-/* func_801644D8 */
-void UI_IconDrawCell(s32 index, s32 x, s32 y, s32 width, s32 height, s32 shade) {
-    POLY_FT4* prim;
-    u8        slot = index;
+enum {
+    SECOND_PAGE_FIRST_ICON = 12,
+    LAST_ICON              = 20,
+    ICON_COUNT             = LAST_ICON + 1,
+    ICON_TPAGE_X           = 896,
+    ICON_TPAGE_Y           = 256,
+    CLUT_COLUMN_MASK       = 0x3F
+};
 
-    if (slot < 12) {
+/* func_801644D8 */
+MATCH void UI_IconDrawCell(u8 index, u16 x, u16 y, u8 width, u8 height, u8 shade) {
+    POLY_FT4* prim;
+    u8        clut_columns[ICON_COUNT];
+
+    memcpy(clut_columns, g_UIIconClutColumns, sizeof(clut_columns));
+
+    if (index < SECOND_PAGE_FIRST_ICON) {
         GFX_AddDrawMode(getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
     } else {
-        GFX_AddDrawMode(getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 896, 256));
+        GFX_AddDrawMode(getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, ICON_TPAGE_X, ICON_TPAGE_Y));
     }
     prim = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
-    prim->y2 = prim->y3 = y + (u8)height;
-    prim->x1 = prim->x3 = x + (u8)width;
     setRGB0(prim, shade, shade, shade);
-    prim->x0 = prim->x2 = x;
-    prim->y0 = prim->y1 = y;
-    if (slot < 12) {
-        prim->v0 = prim->v1 = 0xE8;
-        prim->u0 = prim->u2 = 0x38 + slot * 16;
-        prim->u1 = prim->u3 = 0x48 + slot * 16;
-        prim->v2 = prim->v3 = 0xF8;
-        prim->tpage         = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y);
-    } else if (slot < 20) {
-        prim->v0 = prim->v1 = 0xD0;
-        prim->u0 = prim->u2 = 0x78 + (slot - 12) * 16;
-        prim->u1 = prim->u3 = 0x88 + (slot - 12) * 16;
-        prim->v2 = prim->v3 = 0xE0;
-        prim->tpage         = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 896, 256);
+    setXYWH(prim, x, y, width, height);
+    if (index < SECOND_PAGE_FIRST_ICON) {
+        setUVWH(prim, 0x38 + index * UI_ICON_CELL_SIZE, 0xE8, UI_ICON_CELL_SIZE, UI_ICON_CELL_SIZE);
+        prim->tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y);
+    } else if (index < LAST_ICON) {
+        setUVWH(prim, 0x78 + (index - SECOND_PAGE_FIRST_ICON) * UI_ICON_CELL_SIZE, 0xD0, UI_ICON_CELL_SIZE,
+                UI_ICON_CELL_SIZE);
+        prim->tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, ICON_TPAGE_X, ICON_TPAGE_Y);
     } else {
-        prim->v0 = prim->v1 = 0xF0;
-        prim->u0 = prim->u2 = 0xA8;
-        prim->u1 = prim->u3 = 0xB7;
-        prim->v2 = prim->v3 = 0xFF;
-        prim->tpage         = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 896, 256);
+        setUVWH(prim, 0xA8, 0xF0, UI_ICON_CELL_SIZE - 1, UI_ICON_CELL_SIZE - 1);
+        prim->tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, ICON_TPAGE_X, ICON_TPAGE_Y);
     }
-    prim->clut = (D_80149C78[slot] & 0x3F) | 0x7800;
+    prim->clut = (clut_columns[index] & CLUT_COLUMN_MASK) | STAGE_PALETTE_CLUT;
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_FT4));
 }
-#endif

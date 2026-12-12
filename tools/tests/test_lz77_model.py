@@ -1,6 +1,6 @@
 """The LZ77 decoder's C models decode what the original decodes.
 
-LZ77_DecodeBegin, LZ77_DecodeStep and LZ77_CopyBytes are hand-written assembly; their C models build
+LZ77_DecodeBegin, LZ77_DecodeStep and LZ77_CopyBytes use assembly on PS1. Their C models build
 on the host (`-DTARGET_PSX=0`, where `USE_ASM` is `0`). The test runs the models under the game's loop: a 0x400-byte
 scratchpad window per call, the first one starting after the 6-byte entry prefix, until the step returns 15.
 The expected bytes come from a reference decoder written from the format (include/sys/lz77.h) and, when a

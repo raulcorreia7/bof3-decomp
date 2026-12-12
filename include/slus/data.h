@@ -171,8 +171,8 @@ extern u8              D_8014933C;
 /* D_80149340 */
 extern u8              g_AreaHeightOffsetEnabled;
 extern AreaLoad* const g_AreaLoads[AREA_COUNT]; /* 0x8017F974 */
+extern const u8        g_UIIconClutColumns[0x18];
 /* D_80181B10 */
-extern const u8        D_80149C78[0x18]; /* clut row per icon cell */
 extern PORT(const) u8 g_CharSlot[12];
 /* D_80181B88 */
 extern const u8         g_AreaClimbRiseSteps[12];

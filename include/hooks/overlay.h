@@ -4,6 +4,11 @@
 #include "platform/config.h"
 #include "platform/types.h"
 
+#if MATCHING && (defined(DECOMP_EMI_LOAD_ENTRY) || defined(DECOMP_AREA_LOAD_REF) || defined(DECOMP_WORLD_MAP_REF) || \
+                 defined(DECOMP_COPY_KERNEL_ENTRY))
+#error "Host overlay hooks are invalid in a matching build"
+#endif
+
 #ifndef DECOMP_EMI_LOAD_ENTRY
 #if TARGET_PSX
 #define DECOMP_EMI_LOAD_ENTRY(load_arg, first_word, sz) (0)

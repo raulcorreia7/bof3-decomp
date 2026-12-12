@@ -91,6 +91,9 @@ MATCH void Battle_DrawPartyPanel(s16 x, s16 y) {
     }
 }
 
+/* FAKE: the panel calls pass full coordinates and sizes. Narrowing here changes the frame from 56 to 48 bytes. */
+#define DRAW_PANEL_CELL FAKE_NO_PROTO(UI_IconDrawCell)
+
 /* The battle panels. Each panel has an (x, y) offset pair in D_801EAE94 and a
  * width in g_Battle.panel_widths; panels 0-4 are the queued battle panels and panels 5-6
  * the two entrance origins. g_Battle.panel_slot names the selected panel slot. */
@@ -116,7 +119,7 @@ MATCH void Battle_DrawPanels(s16 x, s16 y) {
                 shade = 0x40;
             }
             panel_width = g_Battle.panel_widths[panel_index];
-            UI_IconDrawCell(panel_index, x + s_BattlePanelOffsets[panel_index][0] - (panel_width >> 1),
+            DRAW_PANEL_CELL(panel_index, x + s_BattlePanelOffsets[panel_index][0] - (panel_width >> 1),
                             y + s_BattlePanelOffsets[panel_index][1] - (panel_width >> 1),
                             panel_width + BATTLE_PANEL_SIZE, panel_width + BATTLE_PANEL_SIZE, shade);
         }
@@ -130,7 +133,7 @@ MATCH void Battle_DrawPanels(s16 x, s16 y) {
     }
     panel_width = g_Battle.panel_widths[g_Battle.panel_slot];
     if (panel_width == 0) {
-        UI_IconDrawCell(g_Battle.panel_slot, x + s_BattlePanelOffsets[g_Battle.panel_slot][0],
+        DRAW_PANEL_CELL(g_Battle.panel_slot, x + s_BattlePanelOffsets[g_Battle.panel_slot][0],
                         y + s_BattlePanelOffsets[g_Battle.panel_slot][1], BATTLE_PANEL_SIZE, BATTLE_PANEL_SIZE, shade);
     } else {
         Battle_DrawIcon(g_Battle.panel_slot, (x + s_BattlePanelOffsets[g_Battle.panel_slot][0] - (panel_width >> 1)),

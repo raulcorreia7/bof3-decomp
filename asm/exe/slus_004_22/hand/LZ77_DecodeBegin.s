@@ -1,8 +1,6 @@
-/* LZ77_DecodeBegin - origin unresolved (included assembly, byte-preserving).
- * The bounded profile search found no exact C89 match and no machine evidence
- * of hand authorship, so this unit is not counted as asm-original; keep the
- * body verbatim from the original image (0x3c bytes) until C89 matches or
- * provenance supplies proof. The C89 model in LZ77_DecodeBegin.c is for a native build.
+/* LZ77_DecodeBegin - retained with the non-ABI decoder, provenance not owner-confirmed.
+ * The context word at +0x1C selects the first copy group inside LZ77_CopyBytes.
+ * LZ77_DecodeStep loads that word into $s3 for the computed jump through $t7.
  */
 .globl LZ77_DecodeBegin
 .type LZ77_DecodeBegin, @function
