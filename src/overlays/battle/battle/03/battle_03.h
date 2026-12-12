@@ -21,8 +21,6 @@
  * width g_Battle.panel_widths plus this margin, or this margin alone for an empty panel. */
 #define BATTLE_PANEL_SLOT_COUNT  5
 #define BATTLE_PANEL_SIZE        0x10
-/* Current enemy-work pointer cell (fixed RAM, not scratchpad). */
-#define BATTLE_CURRENT_ENEMY_PTR (*(volatile EnemyBattler**)&g_BattleCurrentEnemy)
 /* Additional fixed-base tables and dispatch helpers. */
 #define BATTLE_ENDING_BYTES      ((volatile u8*)&g_Battle.phase)
 /* D_80033A08 as a fixed address: retail indexes the window colour words as a literal (addu at,index,at). */
