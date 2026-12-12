@@ -861,7 +861,7 @@ MATCH void Area_ZombieDragonPlaceEvent(void) {
         case 1:
             if (!g_AreaCameraMoving) {
                 /* Retail passes the masked byte, the owner declares the argument s8. */
-                ((void (*)(u8))Area_ScrollStartRoute)((u8)(g_PartyActors[1].script_index - 1));
+                FAKE_CALL_AS(Area_ScrollStartRoute, void, (u8))((u8)(g_PartyActors[1].script_index - 1));
                 g_ScrollActor.script_state.move_mode = 4;
                 g_ScriptVars[3]                      = 1;
                 g_SaveData.scene_event.step++;

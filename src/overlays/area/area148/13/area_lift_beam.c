@@ -391,7 +391,7 @@ MATCH static void Area_LiftDrawBeam(void* first, void* second) {
 
             Area_CellAddPrim(cell_x.fixed, cell_y.fixed, 0, sizeof(DR_MODE));
         }
-        ((void (*)(void))Camera_SetMatrix)();
+        FAKE_NO_PROTO(Camera_SetMatrix)(PORT(NULL));
         line = GFX_CURSOR(LINE_F2);
         SetLineF2(line);
         SetSemiTrans(line, 0);

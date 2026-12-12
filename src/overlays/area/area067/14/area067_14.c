@@ -3,7 +3,7 @@
 
 static void Area_RippleDrawRays(AreaRippleQuad* quad);
 static void Area_RippleDrawRings(AreaRippleQuad* quad);
-static void Area_DropsDraw(s32 x, s32 y, u32 sprite_id);
+static void Area_DropsDraw(void);
 static void Area_RippleDrawCurtain(AreaRippleQuad* quad);
 static void Area_DropLaunch(s16* row);
 static void Area_RippleDrawDisc(AreaRippleQuad* quad);
@@ -121,8 +121,7 @@ MATCH static void Area_RipplePour(void) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 2));
     }
     Area_RippleDrawRings(quad);
-    /* kept: the group header types the family's three-argument form, so this image's no-argument step keeps the cast. */
-    ((void (*)(void))Area_DropsDraw)();
+    Area_DropsDraw();
     Area_RippleDrawCurtain(quad);
     if ((g_FrameCount & 1) != 0) {
         row = Area_FindFreeEffectRow();
@@ -341,9 +340,8 @@ MATCH static void Area_ClearEffectRows(void) {
     } while ((index & BYTE_MASK) < 0x80U);
 }
 
-/* The group header types this name's three-argument form; the step reads none. */
 /* func_801F39D8 */
-MATCH static void Area_DropsDraw(s32 x, s32 y, u32 sprite_id) {
+MATCH static void Area_DropsDraw(void) {
     s16* row;
     u8   i;
 

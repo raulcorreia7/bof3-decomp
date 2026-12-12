@@ -56,7 +56,7 @@ MATCH void Actor_ScreenSpriteStart(void) {
         work->timer                 = 16;
     }
 
-    ((void (*)(u8, Actor*))Script_Select)(s_ActorScreenSpriteScripts[SELF(Actor)->vars[3]], other);
+    FAKE_CALL_EXTRA_ARG2(Script_Select, void, u8, s_ActorScreenSpriteScripts[SELF(Actor)->vars[3]], Actor*, other);
 
     SELF(Actor)->header.mode = 1;
 }

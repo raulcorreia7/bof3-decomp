@@ -24,7 +24,7 @@ MATCH void Area_ScrollInitRoute(void* packed_selector) {
     AreaScrollRouteRecord* rec = (AreaScrollRouteRecord*)packed_selector;
 
     g_ScrollActor.base.vars[3] = (rec->flags >> 4);
-    ((void (*)(u8))Area_ScrollStartRoute)(rec->route_id);
+    FAKE_CALL_AS(Area_ScrollStartRoute, void, (u8))(rec->route_id);
 }
 
 /* func_801A72E8 */

@@ -8,7 +8,7 @@ MATCH u8 Actor_TurnRandom(Actor* record) {
     s16 next_facing;
 
     facing      = SELF(Actor)->direction & 0x7;
-    next_facing = (((s32 (*)(s32))rand)(0x80) & 0x7) | 0x1;
+    next_facing = (FAKE_CALL_EXTRA_ARG(rand, s32, s32, 0x80) & 0x7) | 0x1;
     if (facing != next_facing) {
         SELF(Actor)->direction = next_facing;
         record->interaction_flags |= 8;

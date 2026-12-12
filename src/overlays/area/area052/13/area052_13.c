@@ -541,7 +541,7 @@ MATCH static void func_801F4290(void) {
         Coord sample_x = {slot->pos.x.fixed};
         Coord sample_y = {TO_COORD(17)};
 
-        slot->pos.z.fixed = ((s32 (*)(s32, s32))Area_HeightSample)(sample_x.fixed, sample_y.fixed) << 8;
+        slot->pos.z.fixed = FAKE_CALL_AS(Area_HeightSample, s32, (s32, s32))(sample_x.fixed, sample_y.fixed) << 8;
     }
     slot->link = 8;
 }
@@ -564,7 +564,7 @@ MATCH static void func_801F431C(void) {
         Coord sample_x = {slot->pos.x.fixed};
         Coord sample_y = {TO_COORD(17) + COORD_HALF};
 
-        slot->pos.z.fixed = ((s32 (*)(s32, s32))Area_HeightSample)(sample_x.fixed, sample_y.fixed) << 8;
+        slot->pos.z.fixed = FAKE_CALL_AS(Area_HeightSample, s32, (s32, s32))(sample_x.fixed, sample_y.fixed) << 8;
     }
     slot->link = 16;
 }

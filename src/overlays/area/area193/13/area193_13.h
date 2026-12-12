@@ -7,7 +7,7 @@
 #include "overlays/area/worlds/world04.h"
 
 /* FAKE: the call passes the count as s32, the width the real prototype (u8) lacks. */
-#define Item_Add ((bool (*)(s32, s32, s32, s32))Item_Add)
+#define Item_Add FAKE_CALL_AS(Item_Add, bool, (s32, s32, s32, s32))
 
 /* The selection pairs at the payload start. */
 extern u8  D_801F2C04[];
