@@ -39,7 +39,7 @@ void        UI_MessageUpdateChoice(void);
 extern void UI_MessageDrawWaitMarker(s16 x, s16 y);
 /* UI_IconDrawCell */
 /* func_801644D8 */
-void        UI_IconDrawCell(s32 index, s32 x, s32 y, s32 width, s32 height, s32 shade);
+void        UI_IconDrawCell(u8 index, u16 x, u16 y, u8 width, u8 height, u8 shade);
 /* func_801AE3F0 */
 void        UI_WindowDraw(u16 x, u16 y, u16 width, u16 height, s32 frame_flags, u8 palette);
 /* UI_IconDraw */
