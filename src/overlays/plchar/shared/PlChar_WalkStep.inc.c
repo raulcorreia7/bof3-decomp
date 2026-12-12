@@ -37,8 +37,7 @@ MATCH void PlChar_WalkStep(void) {
         if (g_ScratchPad.cells.bytes[0] != 0 && dist >= 65 && COORD_INT(SELF(Actor)->pos.z) < Area_HeightRead(x, y)) {
             SELF(Actor)->rotation = 0;
         }
-        /* FAKE: retail reads SND_SEPlay as void(s32). */
-        ((void (*)(s32))SND_SEPlay)(SELF(Actor)->script_section + 0x100);
+        SND_PlaySectionSE(SELF(Actor)->script_section);
         Script_Request((SELF(Actor)->direction - 1) / 2 + 0x42);
         SELF(Actor)->counter = 5;
     }
