@@ -13,11 +13,13 @@ MATCH void SYS_StartFrontend(void) {
     u8*        clear;
 
     GFX_ClearRect(0, 0, GFX_VRAM_WIDTH, GFX_VRAM_HEIGHT);
+    DECOMP_RESUME_SITE(RESUME_FRONTEND_INIT);
     SYS_ThreadWait(1U);
     SND_Init();
     SND_SetBankLayout(0U);
     EMI_ArchiveLoad(EMI_SLOT_FIRST);
     while (EMI_IsReady() == 0) {
+        DECOMP_RESUME_SITE(RESUME_FIRST_LOAD);
         SYS_ThreadWait(1U);
     }
     SsUtSetReverbDepth(0x28, 0x28);
@@ -71,6 +73,7 @@ MATCH void SYS_StartFrontend(void) {
 MATCH static void SYS_EnterFrontend(void) {
     EMI_ArchiveLoad(EMI_SLOT_GAME);
     while (EMI_IsReady() == 0) {
+        DECOMP_RESUME_SITE(RESUME_GAME_LOAD);
         SYS_ThreadWait(1);
     }
     func_801D0C04();
