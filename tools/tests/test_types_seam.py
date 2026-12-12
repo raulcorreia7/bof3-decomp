@@ -214,3 +214,51 @@ def test_platform_config_decouples_target_psx_and_matching(tmp_path: Path) -> No
         tmp_path=tmp_path,
     )
     assert proc.returncode == 0, proc.stderr
+
+
+@pytest.mark.skipif(not _has_tool("clang"), reason="clang not installed")
+@pytest.mark.parametrize("target", ["x86_64-linux-gnu", "powerpc64-linux-gnu"])
+def test_scalar_parts_follow_byte_order_and_keep_storage_offsets(target: str) -> None:
+    # Let Clang fold the reads and writes for both byte orders without a target runtime.
+    code = """
+    #include "common/util.h"
+    int check(void) {
+        u32 value = 0x11223344;
+        u64 wide = 0x1122334455667788ULL;
+        struct { u16 first, second; } row = { 1, 2 };
+        if (LOBU(value) != 0x44 || LOHU(value) != 0x3344 || HIH(value) != 0x1122)
+            return 0;
+        LOBU(value) = 0x55;
+        if (value != 0x11223355 || LOWU(wide) != 0x55667788)
+            return 0;
+        LOHU(value) = 0x5566;
+        HIH(value) = 0x3344;
+        LOWU(wide) = 0x22334455;
+        LOHU(row) = 3;
+        return value == 0x33445566 && wide == 0x1122334422334455ULL
+            && row.first == 3 && HIH(row) == 2;
+    }
+    """
+    ir = subprocess.run(
+        [
+            "clang",
+            f"--target={target}",
+            "-std=gnu90",
+            "-ffreestanding",
+            f"-I{INCLUDE}",
+            "-isystem",
+            str(INCLUDE / "psyq"),
+            "-O2",
+            "-S",
+            "-emit-llvm",
+            "-xc",
+            "-",
+            "-o",
+            "-",
+        ],
+        input=code,
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout
+    assert "ret i32 1" in ir, ir

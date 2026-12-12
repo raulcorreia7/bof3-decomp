@@ -29,6 +29,7 @@ def test_assert_offsets_precede_size() -> None:
     hits = check(bad, check_asserts)
     assert len(hits) == 1 and hits[0].fixable
     assert check(good, check_asserts) == []
+    assert check(bad.replace("ASSERT_", "ASSERT_GUEST_"), check_asserts)
 
 
 def test_prototypes_sort_with_their_address_comments() -> None:

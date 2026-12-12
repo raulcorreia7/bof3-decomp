@@ -127,9 +127,11 @@ typedef struct FieldMode {
 
 ASSERT_OFFSET(FieldMode, counter, 0x04);
 ASSERT_OFFSET(FieldMode, value, 0x08);
-ASSERT_PSX_OFFSET(FieldMode, index, 0x0C);
-ASSERT_PSX_OFFSET(FieldMode, mode, 0x13);
-ASSERT_PSX_SIZE(FieldMode, 0x14);
+ASSERT_GUEST_OFFSET(FieldMode, index, 0x0C);
+ASSERT_GUEST_OFFSET(FieldMode, pad_10, 0x10);
+ASSERT_GUEST_OFFSET(FieldMode, step, 0x12);
+ASSERT_GUEST_OFFSET(FieldMode, mode, 0x13);
+ASSERT_GUEST_SIZE(FieldMode, 0x14);
 
 /* The field's view of the eight cells after the turn: the flags that gate the entry check and the entity slot. */
 typedef struct FieldEntryGate {

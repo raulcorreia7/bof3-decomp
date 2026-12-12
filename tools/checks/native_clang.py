@@ -59,8 +59,6 @@ def main(argv: list[str]) -> int:
         f"-I{native_dir}",
         "-isystem",
         str(native_dir / "psyq"),
-        "-isystem",
-        str(root / "include" / "psyq"),
     ]
 
     units: list[tuple[str, str]] = []
