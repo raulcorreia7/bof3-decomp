@@ -23,34 +23,34 @@ D_80195920 = { addr = 0x80195920, type = "u32", size = 0x4, source = "Separate d
 jtbl_80195924 = { addr = 0x80195924, type = "Callback", size = 0x2C, source = "11 switch targets inside Area_SkipSetupIfChain, verified against the linked .rodata section." }
 D_80195950 = { addr = 0x80195950, type = "u32", size = 0x4, source = "Separate data word initialized to 0 before the switch table at 0x80195954. No reader identified." }
 jtbl_80195954 = { addr = 0x80195954, type = "Callback", size = 0x3C, source = "15 switch targets inside Area_RunSetupRecord, verified against the linked .rodata section." }
-jtbl_80195990 = { addr = 0x80195990, type = "Callback", size = 0x18, source = "The switch table of UI_PanelOpenMaster: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801959A8 = { addr = 0x801959A8, type = "Callback", size = 0x18, source = "The switch table of Scene_RunMineEntry: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801959C0 = { addr = 0x801959C0, type = "Callback", size = 0x18, source = "The switch table of Scene_RunMineEntry: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801959D8 = { addr = 0x801959D8, type = "Callback", size = 0x60, source = "The switch table of Scene_RunInn: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_80195A38 = { addr = 0x80195A38, type = "Callback", size = 0x288, source = "The switch table of Area_RunCellHook: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_80195CC0 = { addr = 0x80195CC0, type = "Callback", size = 0x40, source = "The switch table of func_801A8F94: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_80195D00 = { addr = 0x80195D00, type = "Callback", size = 0x40, source = "The switch table of func_801A96E4: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_80195D40 = { addr = 0x80195D40, type = "Callback", size = 0x40, source = "The switch table of func_801A9944: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_80195D80 = { addr = 0x80195D80, type = "Callback", size = 0x40, source = "The switch table of func_801A9DE8: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_80195DC0 = { addr = 0x80195DC0, type = "Callback", size = 0x40, source = "The switch table of func_801AA470: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_80195E00 = { addr = 0x80195E00, type = "Callback", size = 0x40, source = "The switch table of func_801AAB00: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_80195E40 = { addr = 0x80195E40, type = "Callback", size = 0x38, source = "The switch table of func_801AB458: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_80195E78 = { addr = 0x80195E78, type = "Callback", size = 0x40, source = "The switch table of func_801AB8B0: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_80195EB8 = { addr = 0x80195EB8, type = "Callback", size = 0x1C, source = "The switch table of func_801ABA24: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_80195990 = { addr = 0x80195990, type = "Callback", size = 0x18, source = "UI_PanelOpenMaster checks 6 entries at 0x801A7CFC before the indexed jump." }
+jtbl_801959A8 = { addr = 0x801959A8, type = "Callback", size = 0x14, source = "Scene_RunMineEntry checks 5 entries at 0x801A7E64 before the indexed jump." }
+jtbl_801959C0 = { addr = 0x801959C0, type = "Callback", size = 0x18, source = "Scene_RunMineEntry checks 6 entries at 0x801A7F4C before the indexed jump." }
+jtbl_801959D8 = { addr = 0x801959D8, type = "Callback", size = 0x60, source = "Scene_RunInn checks 24 entries at 0x801A8038 before the indexed jump." }
+jtbl_80195A38 = { addr = 0x80195A38, type = "Callback", size = 0x288, source = "Area_RunCellHook checks 162 entries at 0x801A8760 before the indexed jump." }
+jtbl_80195CC0 = { addr = 0x80195CC0, type = "Callback", size = 0x3C, source = "Script_OpsUpdateFlow checks 15 entries at 0x801A8FE8 before the indexed jump." }
+jtbl_80195D00 = { addr = 0x80195D00, type = "Callback", size = 0x3C, source = "Script_OpsRunSound checks 15 entries at 0x801A970C before the indexed jump." }
+jtbl_80195D40 = { addr = 0x80195D40, type = "Callback", size = 0x40, source = "Script_OpsRunControl checks 16 entries at 0x801A9974 before the indexed jump." }
+jtbl_80195D80 = { addr = 0x80195D80, type = "Callback", size = 0x40, source = "Script_OpsRunMotion checks 16 entries at 0x801A9E1C before the indexed jump." }
+jtbl_80195DC0 = { addr = 0x80195DC0, type = "Callback", size = 0x40, source = "Script_OpsRunWait checks 16 entries at 0x801AA4A0 before the indexed jump." }
+jtbl_80195E00 = { addr = 0x80195E00, type = "Callback", size = 0x3C, source = "Script_OpsRunAppearance checks 15 entries at 0x801AAB30 before the indexed jump." }
+jtbl_80195E40 = { addr = 0x80195E40, type = "Callback", size = 0x34, source = "Script_OpsRunStage checks 13 entries at 0x801AB48C before the indexed jump." }
+jtbl_80195E78 = { addr = 0x80195E78, type = "Callback", size = 0x40, source = "Script_OpsRunSpawn checks 16 entries at 0x801AB8DC before the indexed jump." }
+jtbl_80195EB8 = { addr = 0x80195EB8, type = "Callback", size = 0x1C, source = "Script_OpsRunFace checks 7 entries at 0x801ABA48 before the indexed jump." }
 g_AreaActionStepHandlers = { addr = 0x80195ED4, type = "AreaActionStepHandlers", size = 0x14, source = "The field action's step table: roll, small find, large find, none, message." }
 s_gap_80195EE8 = { addr = 0x80195EE8, type = "u8", size = 0x4, source = "Retail 4-byte zero pad before jtbl_80195EEC (defined in area_action_step_handlers.c)." }
-jtbl_80195EEC = { addr = 0x80195EEC, type = "Callback", size = 0x20, source = "The switch table of AreaAction_RollStep: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_80195EEC = { addr = 0x80195EEC, type = "Callback", size = 0x20, source = "AreaAction_RollStep checks 8 entries at 0x801ACFB0 before the indexed jump." }
 g_AreaActionFindFormat = { addr = 0x80195F0C, type = "char", size = 0x4, source = "format string AreaAction_ShowLargeZenny, ShowSmallZenny and ShowFind give TEXT_Format with the message id" }
 g_AreaActionAltStepHandlers = { addr = 0x80195F10, type = "AreaActionStepHandlers", size = 0x14, source = "The alternate field action's step table." }
-jtbl_80195F24 = { addr = 0x80195F24, type = "Callback", size = 0x20, source = "The switch table of AreaAction_RollAltStep: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_80195F24 = { addr = 0x80195F24, type = "Callback", size = 0x20, source = "AreaAction_RollAltStep checks 8 entries at 0x801AD560 before the indexed jump." }
 g_AreaActionFadeStepHandlers = { addr = 0x80195F44, type = "AreaActionFadeStepHandlers", size = 0x18, source = "The fading field action's step table." }
-jtbl_80195F5C = { addr = 0x80195F5C, type = "Callback", size = 0x20, source = "The switch table of AreaAction_RollFade: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_80195F7C = { addr = 0x80195F7C, type = "Callback", size = 0x14, source = "The switch table of Item_PassesTest: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_80195F5C = { addr = 0x80195F5C, type = "Callback", size = 0x20, source = "AreaAction_RollFade checks 8 entries at 0x801AD7B8 before the indexed jump." }
+jtbl_80195F7C = { addr = 0x80195F7C, type = "Callback", size = 0x14, source = "Item_PassesTest checks 5 entries at 0x801AF4B0 before the indexed jump." }
 g_UIListCountFormat = { addr = 0x80195F90, type = "char", size = 0x8, source = "format string UI_ListDrawItemRow gives TEXT_Format with the item count" }
 g_UIListAbilityRowFormat = { addr = 0x80195F98, type = "char", size = 0x4, source = "The %2d format UI_ListDrawAbilityRow prints the cost with." }
-jtbl_80195F9C = { addr = 0x80195F9C, type = "Callback", size = 0x20, source = "The switch table of Actor_StepWalk: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_80195F9C = { addr = 0x80195F9C, type = "Callback", size = 0x20, source = "Actor_StepWalk checks 8 entries at 0x801B1068 before the indexed jump." }
 g_GameRewardZennyFormat = { addr = 0x80195FBC, type = "char", size = 0x4, source = "The %d format Game_RewardZenny prints the amount with." }
-jtbl_80195FC0 = { addr = 0x80195FC0, type = "Callback", size = 0x20, source = "The switch table of Party_CheckWalkStep: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_80195FC0 = { addr = 0x80195FC0, type = "Callback", size = 0x20, source = "Party_CheckWalkStep checks 8 entries at 0x801BC698 before the indexed jump." }
 s_FairyConstructionThresholds = { addr = 0x80195FE0, type = "u8", size = 0xC, source = "Row of s8 thresholds func_801C2018 indexes by bit_index - 0xF6 to decide when the fairy village construction stage is reached." }
 g_PartyFloorDamageColors = { addr = 0x80195FEC, type = "FloorDamageColors", size = 0x9, source = "The damage colour index of each of the nine damage cell types 0x80 to 0x88." }
 g_PartyFloorDamages = { addr = 0x80195FF8, type = "FloorDamages", size = 0x1B, source = "The floor damage rows, indexed by the damage cell type 0x80 + n: HP loss, AP loss and the ailment of each." }
