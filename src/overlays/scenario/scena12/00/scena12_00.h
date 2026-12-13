@@ -20,6 +20,8 @@ typedef union SceneBoostCounter {
     u16 half;
 } SceneBoostCounter;
 
+ASSERT_SIZE(SceneBoostCounter, 0x02);
+
 /* D_801F6C04 */
 extern const char g_SceneCounterFormat[];
 

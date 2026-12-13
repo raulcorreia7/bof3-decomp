@@ -20,10 +20,10 @@ extern u8          D_801F4CC8[];
 extern WorldMapMessageRow D_801F4EA4[WORLD_MAP_MESSAGE_ROWS];
 /* The work-step handler table indexed by the record's step byte. */
 /* Step tables the step bytes select. */
-extern void (*g_AreaModeHandlers[])(void);
-extern void (*g_AreaSubStepHandlers[])(void);
+extern Callback           g_AreaModeHandlers[];
+extern Callback           g_AreaSubStepHandlers[];
 /* The map arrow sprite's width, height, u and v per sprite id. */
-extern u8 D_801F4FA0[];
+extern u8                 D_801F4FA0[];
 #define AREA_HUD_SPRITE_CELLS D_801F4FA0
 /* The world map marker rows the step handler selects by a controller mask. */
 extern WorldMapMarker D_801F4FF8[6];
