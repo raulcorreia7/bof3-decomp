@@ -85,6 +85,12 @@ count = 1
 reason = "SAVE_DrawSlotRow reads slot->bytes.event_flag before the NULL test of slot"
 
 [[kept]]
+file = "src/overlays/menu/start/09/save_card.c"
+kind = "avoid-ub"
+count = 1
+reason = "SAVE_BuildFileHeader copies a full 64-byte title plus its terminator into a 64-byte field"
+
+[[kept]]
 file = "src/engine/party/character/char_ability_get_cost.c"
 kind = "avoid-ub"
 count = 1
