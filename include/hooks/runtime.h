@@ -3,8 +3,9 @@
 
 #include "platform/config.h"
 
-#if MATCHING && (defined(HOOK_RESUME_SITE) || defined(HOOK_FRAME_BOUNDARY) || defined(HOOK_LOGO_MOVIE) ||    \
-                 defined(HOOK_ROUTE_WAIT) || defined(HOOK_FIELD_CAMERA) || defined(HOOK_FIELD_CAMERA_RESET))
+#if MATCHING && (defined(HOOK_RESUME_SITE) || defined(HOOK_FRAME_BOUNDARY) || defined(HOOK_LOGO_MOVIE) ||             \
+                 defined(HOOK_ROUTE_WAIT) || defined(HOOK_FIELD_CAMERA) || defined(HOOK_FIELD_CAMERA_RESET) ||        \
+                 defined(HOOK_BEGIN_FIELD_SPRITE) || defined(HOOK_BEGIN_FIELD_MODEL) || defined(HOOK_END_FIELD_DRAW))
 #error "Host runtime hooks are invalid in a matching build"
 #endif
 
@@ -31,6 +32,19 @@
 #endif
 #ifndef HOOK_FIELD_CAMERA_RESET
 #define HOOK_FIELD_CAMERA_RESET() ((void)0)
+#endif
+
+/* The field scene names the owner of the primitives it adds next, until HOOK_END_FIELD_DRAW: an actor whose sprite
+ * cells are placed from its screen_x and screen_y, or a scenery record or panel actor whose vertices are projected one
+ * by one. The pointer is the same on every frame the owner stays loaded. */
+#ifndef HOOK_BEGIN_FIELD_SPRITE
+#define HOOK_BEGIN_FIELD_SPRITE(actor) ((void)0)
+#endif
+#ifndef HOOK_BEGIN_FIELD_MODEL
+#define HOOK_BEGIN_FIELD_MODEL(owner) ((void)0)
+#endif
+#ifndef HOOK_END_FIELD_DRAW
+#define HOOK_END_FIELD_DRAW() ((void)0)
 #endif
 
 #ifndef HOOK_LOGO_MOVIE
