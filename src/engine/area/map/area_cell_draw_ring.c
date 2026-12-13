@@ -89,9 +89,7 @@ MATCH void Area_CellDrawRing(void) {
     grid_row      = g_AreaGridRowCursor;
     /* The record pass needs the original bounds to preserve the gameplay RNG sequence. */
     D_80149341    = RING_INSET;
-#if DECOMP_FEATURE_WIDESCREEN
-    RING_INSET = DECOMP_WS_RING_INSET(RING_INSET);
-#endif
+    DECOMP_WS_EXPAND_RING(RING_INSET);
     min_corner_height = g_ScratchPad.cells.bytes;
     do {
         next_row = 0;

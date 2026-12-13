@@ -373,10 +373,6 @@ MATCH void Area_PaletteUpdateTint(s32 delta) {
     }
 }
 
-#if DECOMP_FEATURE_WIDESCREEN
-static void Area_DrawCellPlume(s32 cell_x, s32 cell_y, int margin);
-#endif
-
 /* Rotates the row/column cursors, walks a segment of the g_AreaCellGrid cell table and dispatches every populated cell's record list through the g_AreaCellDrawHandlers callbacks. */
 /* func_80155B40 */
 MATCH void Area_CellDrawLayer(s32 layer) {
@@ -434,18 +430,7 @@ MATCH void Area_CellDrawLayer(s32 layer) {
                 cell_x = (header >> 8) & BYTE_MASK;
                 cell_y = header & BYTE_MASK;
                 while (record != end) {
-#if DECOMP_FEATURE_WIDESCREEN
-                    /* Each plume normally consumes eight shared rolls. Extra columns are visual only. */
-                    if (g_AreaCellDrawHandlers[record[3]] == func_801569B8 &&
-                        DecompWs_MarginRecord(index, col_offset, D_80149341,
-                                              g_GameArea.request_flags & AREA_LOAD_FLAG_WORLD_MAP,
-                                              AREA_CELL_GRID_COLS)) {
-                        Area_DrawCellPlume(cell_x, cell_y, 1);
-                    } else
-#endif
-                    {
-                        g_AreaCellDrawHandlers[record[3]](record, cell_x, cell_y);
-                    }
+                    DECOMP_WS_DRAW_RECORD(record, cell_x, cell_y, index, col_offset);
                     record += record[2] * 4;
                 }
             }
@@ -791,12 +776,6 @@ MATCH void func_8015684C(u32* record, s32 cell_x, s32 cell_y) {
 
 /* Draws eight stacked quads over a cell, each wider and lower than the last, swaying with the frame count. */
 MATCH void func_801569B8(u8* record, s32 cell_x, s32 cell_y) {
-#if DECOMP_FEATURE_WIDESCREEN
-    Area_DrawCellPlume(cell_x, cell_y, 0);
-}
-
-static void Area_DrawCellPlume(s32 cell_x, s32 cell_y, int margin) {
-#endif
     s32       p;
     s32       flag;
     POLY_FT4* prim;
@@ -825,16 +804,9 @@ static void Area_DrawCellPlume(s32 cell_x, s32 cell_y, int margin) {
         prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
-#if DECOMP_FEATURE_WIDESCREEN
-        if (margin) {
-            jitter = (g_FrameCount / 2 + i * 3 + (u32)cell_x / 128 + (u32)cell_y / 128) & 3;
-        } else
-#endif
-        {
-            jitter = RANDOM_MASK(3);
-        }
-        swing = abs(16 - (s32)((g_FrameCount & 0x1FFF) >> 8));
-        step  = i * 32;
+        jitter = DECOMP_WS_PLUME_JITTER(record, cell_x, cell_y, i);
+        swing  = abs(16 - (s32)((g_FrameCount & 0x1FFF) >> 8));
+        step   = i * 32;
         step += 32;
         spread                 = phase * 4 + step + jitter;
         sway                   = wave * swing / 10;
