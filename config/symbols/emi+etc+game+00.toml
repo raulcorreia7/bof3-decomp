@@ -5,16 +5,23 @@ g_AreaMusicChoices = { addr = 0x80181E40, type = "ScriptList", size = 0x78, alia
 g_BGMTracks = { addr = 0x80181EB8, type = "BGMTrack", size = 0x294, alias = true, source = "Music tracks: the BGM archive slot, SEP package and sequence of each track id (owned by exe/slus_004_22)." }
 g_ScriptFlowOperandHandlers = { addr = 0x801821C0, type = "ScriptVarOpCallback", source = "Script_OpsUpdateFlow calls the entry of opcode & 3 for the operand length" }
 g_ActorMovementHandlers = { addr = 0x801821D0, type = "ActorModeCallback", size = 0x2C, alias = true, source = "Actor_DispatchMovement calls the entry of work[1] as an ActorMovementCallback (owned by exe/slus_004_22)." }
+D_80195800 = { addr = 0x80195800, type = "u32", size = 0x4, source = "Separate data word initialized to 30 before the switch table at 0x80195804. No reader identified." }
 jtbl_80195804 = { addr = 0x80195804, type = "Callback", size = 0x14, source = "Five GFX_PaletteMarkCells targets before the data word at 0x80195818." }
+D_80195818 = { addr = 0x80195818, type = "u32", size = 0x4, source = "Separate data word initialized to 0 before the switch table at 0x8019581C. No reader identified." }
 jtbl_8019581C = { addr = 0x8019581C, type = "Callback", size = 0x14, source = "Five GFX_PaletteFindFreeCell targets in the palette cells object." }
 jtbl_80195830 = { addr = 0x80195830, type = "Callback", size = 0x28, source = "Ten Game_UpdateField targets before the item capacity format." }
 g_ItemCapacityFormat = { addr = 0x80195858, type = "char", size = 0x8, source = "UI_DrawItemListPanel formats the held count and category capacity." }
 g_ActorValueDigitsFormat = { addr = 0x80195860, type = "char", size = 0x4, source = "format string Actor_DrawValueDigits gives TEXT_Format with the actor's value" }
 jtbl_80195864 = { addr = 0x80195864, type = "Callback", size = 0x2C, source = "11 switch targets inside Area_RunSetupBranch, verified against the linked .rodata section." }
+D_80195890 = { addr = 0x80195890, type = "u32", size = 0x4, source = "Separate data word initialized to 0 before the switch table at 0x80195894. No reader identified." }
 jtbl_80195894 = { addr = 0x80195894, type = "Callback", size = 0x2C, source = "11 switch targets inside Area_SkipSetupBranch, verified against the linked .rodata section." }
+D_801958C0 = { addr = 0x801958C0, type = "u32", size = 0x4, source = "Separate data word initialized to 0 before the switch table at 0x801958C4. No reader identified." }
 jtbl_801958C4 = { addr = 0x801958C4, type = "Callback", size = 0x2C, source = "11 switch targets inside Area_RunSetupChainBody, verified against the linked .rodata section." }
+D_801958F0 = { addr = 0x801958F0, type = "u32", size = 0x4, source = "Separate data word initialized to 0 before the switch table at 0x801958F4. No reader identified." }
 jtbl_801958F4 = { addr = 0x801958F4, type = "Callback", size = 0x2C, source = "11 switch targets inside Area_SkipSetupChainBody, verified against the linked .rodata section." }
+D_80195920 = { addr = 0x80195920, type = "u32", size = 0x4, source = "Separate data word initialized to 0 before the switch table at 0x80195924. No reader identified." }
 jtbl_80195924 = { addr = 0x80195924, type = "Callback", size = 0x2C, source = "11 switch targets inside Area_SkipSetupIfChain, verified against the linked .rodata section." }
+D_80195950 = { addr = 0x80195950, type = "u32", size = 0x4, source = "Separate data word initialized to 0 before the switch table at 0x80195954. No reader identified." }
 jtbl_80195954 = { addr = 0x80195954, type = "Callback", size = 0x3C, source = "15 switch targets inside Area_RunSetupRecord, verified against the linked .rodata section." }
 jtbl_80195990 = { addr = 0x80195990, type = "Callback", size = 0x18, source = "The switch table of UI_PanelOpenMaster: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
 jtbl_801959A8 = { addr = 0x801959A8, type = "Callback", size = 0x18, source = "The switch table of Scene_RunMineEntry: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }

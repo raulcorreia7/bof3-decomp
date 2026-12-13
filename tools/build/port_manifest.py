@@ -90,6 +90,7 @@ _GROWN_GLOBAL_SPECS: dict[str, tuple[str, int, str]] = {
     "g_AreaLoads": ("AreaLoad* const[200]", 200 * 4, "exe/slus_004_22"),
     "g_EncounterZones": ("const EncounterZone* const[200]", 200 * 4, "exe/slus_004_22"),
     "g_AreaMusicChoices": ("ScriptList[15]", 15 * 8, "exe/slus_004_22"),
+    "g_ItemCategoryLabelPointers": ("u8*[5]", 5 * 4, "emi/etc/game/00"),
     "g_ScenarioHandlers": ("ScenarioHandlers*[20]", 20 * 4, "emi/etc/game/00"),
     "D_801CD4C0": ("Callback*[20]", 20 * 4, "emi/etc/game/00"),
     "D_801CD510": ("Callback*[20]", 20 * 4, "emi/etc/game/00"),
@@ -113,7 +114,6 @@ _GROWN_GLOBAL_SPECS: dict[str, tuple[str, int, str]] = {
 
 _GROWN_FIXED_ADDRS: dict[str, int] = {
     "D_80148A50": 0x80148A50,
-    "g_AreaMusicChoices": 0x80181E40,
     "D_8018E268": 0x8018E268,
     "D_8018E7CC": 0x8018E7CC,
     "D_801DA048": 0x801DA048,

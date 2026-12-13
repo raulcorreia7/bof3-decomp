@@ -298,10 +298,10 @@ MATCH bool SND_VoiceTestEffectsBusy(u8* out_index, u8* out_seq) {
 /* Four five-bit voice numbers occupy bits 8 through 27 of ActorVoiceFlags. */
 enum {
     SE_VOICE_START      = 8,
-    SE_VOICE_BITS       = 5,
-    SE_VOICE_FREE       = (1 << SE_VOICE_BITS) - 1,
-    SE_VOICE_LAST_SHIFT = SE_VOICE_START + 3 * SE_VOICE_BITS,
-    SE_VOICES_MASK      = ((1 << (4 * SE_VOICE_BITS)) - 1) << SE_VOICE_START
+    SE_VOICE_WIDTH      = 5,
+    SE_VOICE_FREE       = (1 << SE_VOICE_WIDTH) - 1,
+    SE_VOICE_LAST_SHIFT = SE_VOICE_START + 3 * SE_VOICE_WIDTH,
+    SE_VOICES_MASK      = ((1 << (4 * SE_VOICE_WIDTH)) - 1) << SE_VOICE_START
 };
 
 /* Marks the keyed voice of each of the four SE layers free (-1), queues SE se_id through SND_SEPlay (which keys the voices on), then packs the voice numbers' low five bits into the work record's state word at +0x70 (bits 8, 13, 18, 23) and sets ACTOR_FLAG_SELECTION_EFFECT in its flag byte. */
@@ -317,8 +317,8 @@ MATCH void SND_SEQueueSelection(s32 se_id) {
     g_SndSELayer3KeyedVoice = -1;
     SND_SEPlay(se_id);
     packed = ((u8)g_SndSELayer0KeyedVoice & SE_VOICE_FREE) << SE_VOICE_START;
-    packed |= ((u8)g_SndSELayer1KeyedVoice & SE_VOICE_FREE) << (SE_VOICE_START + SE_VOICE_BITS);
-    packed |= ((u8)g_SndSELayer2KeyedVoice & SE_VOICE_FREE) << (SE_VOICE_START + 2 * SE_VOICE_BITS);
+    packed |= ((u8)g_SndSELayer1KeyedVoice & SE_VOICE_FREE) << (SE_VOICE_START + SE_VOICE_WIDTH);
+    packed |= ((u8)g_SndSELayer2KeyedVoice & SE_VOICE_FREE) << (SE_VOICE_START + 2 * SE_VOICE_WIDTH);
     packed |= ((u8)g_SndSELayer3KeyedVoice & SE_VOICE_FREE) << SE_VOICE_LAST_SHIFT;
     work                  = SELF(Actor);
     work->voice_flags.raw = work->voice_flags.raw | packed;
@@ -734,7 +734,7 @@ MATCH void SND_UpdateSelectionVolume(uptr unused) {
                 active_voices |= voice_bit;
             }
         }
-        shift += SE_VOICE_BITS;
+        shift += SE_VOICE_WIDTH;
     } while (shift <= SE_VOICE_LAST_SHIFT);
     voice.voice        = active_voices;
     voice.mask         = SPU_VOICE_VOLL | SPU_VOICE_VOLR;
