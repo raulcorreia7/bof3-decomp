@@ -471,62 +471,62 @@ typedef struct UIModeLocalHandlers {
     Callback handlers[21];
 } UIModeLocalHandlers;
 
-extern const UIModeLocalHandlers  g_UIModeLocals;
+extern const UIModeLocalHandlers   g_UIModeLocals;
 /* D_80149A5C */
-extern const StepHandlers8        g_UIMessageStateStepHandlers;
-extern const StepHandlers8        g_UIMessageChoiceStateStepHandlers;
-extern const StepHandlers6        g_UIMessageScrollStateStepHandlers;
+extern const StepHandlers8         g_UIMessageStateStepHandlers;
+extern const StepHandlers8         g_UIMessageChoiceStateStepHandlers;
+extern const StepHandlers6         g_UIMessageScrollStateStepHandlers;
 /* D_80149AB4 */
-extern const ModeHandlers6        g_UIMessageChoiceModeHandlers;
+extern const ModeHandlers6         g_UIMessageChoiceModeHandlers;
 /* The 16-entry handler table (code addresses 0x80152370..0x801526C8, the step handlers that follow UI_MessageDispatchStep): the shared step byte's indices at and above 0x80 dispatch through it. */
 /* D_80149ACC */
-extern const StepHandlers16       g_UIMessageStepHandlers;
+extern const StepHandlers16        g_UIMessageStepHandlers;
 /* D_80149B30 */
-extern const ModeHandlers3        g_UIMessagePanelModeHandlers;
+extern const ModeHandlers3         g_UIMessagePanelModeHandlers;
 /* D_80149B3C */
-extern const StepHandlers5        g_UIMessageWindowStepHandlers;
+extern const StepHandlers5         g_UIMessageWindowStepHandlers;
 /* D_80149B50 */
-extern const StepHandlers5        g_UIMessageChoiceStepHandlers;
+extern const StepHandlers5         g_UIMessageChoiceStepHandlers;
 /* D_80149B64 */
-extern const StepHandlers5        g_UIMessagePresetStepHandlers;
-extern const VECTOR               D_80149BF0;
-extern const Callback             g_CDStateHandlers[CD_STATE_COUNT];
-extern const EmiRingSteps         g_EmiRingSteps;
-extern const char                 D_80149F9C[];
-extern const char                 D_80149FAC[];
-extern const u32                  D_8014AAB8[4];
-extern u8                         D_8016432C;
+extern const StepHandlers5         g_UIMessagePresetStepHandlers;
+extern const VECTOR                D_80149BF0;
+extern const Callback              g_CDStateHandlers[CD_STATE_COUNT];
+extern const EmiRingSteps          g_EmiRingSteps;
+extern const char                  D_80149F9C[];
+extern const char                  D_80149FAC[];
+extern const u32                   D_8014AAB8[4];
+extern u8                          D_8016432C;
 /* D_8017F44C */
-extern const char                 D_8017F44C[];
-extern const void* const          g_ExceptionNames[];
+extern const char                  D_8017F44C[];
+extern const void* const           g_ExceptionNames[];
 /* Retail data D_80170000-D_8017FFFF (one declaration each). */
-extern const u16                  s_DefaultInputMasks[10];
-extern const u8                   D_8017F5B4[4];
-extern const MessageChoiceMotion  D_8017F5B8[26];
+extern const u16                   s_DefaultInputMasks[10];
+extern const u8                    D_8017F5B4[4];
+extern const MessageChoiceMotion   D_8017F5B8[26];
 /* D_8017F628 */
-extern const u16                  g_AnswerMessages[32];
+extern const u16                   g_AnswerMessages[32];
 /* D_8017F668 */
-extern const CellDrawCallback     g_AreaCellDrawHandlers[77];
-extern const s16                  D_8017F7A8[54];
-extern const s16                  D_8017F814[54];
-extern const u16                  D_8017F880[10];
+extern const CellDrawCallback      g_AreaCellDrawHandlers[77];
+extern const s16                   D_8017F7A8[54];
+extern const s16                   D_8017F814[54];
+extern const u16                   D_8017F880[10];
 /* D_8017F8E0 */
-extern const u32                  g_AreaCellSideParts[4];
+extern const u32                   g_AreaCellSideParts[4];
 /* D_8017F8F0 */
-extern const BundleOpcodeCallback g_BundleOpcodes[7];
-extern u8                         D_8017F91C;
-extern u8                         D_8017F91D;
-extern const u16                  D_8017F92C[2];
-extern const u16                  D_8017F930[10];
-extern const u16                  D_8017F944[7][2];
-extern u16                        D_8017F946;
-extern const WindowTextRow        D_8017F960[3];
-extern PanelRowWindow             D_8017F962[];
-extern s16                        D_8017F964;
-extern const u16                  D_8017F972;
-extern FAKE(const) EncounterZone g_AreaEncounterZones[MAP_ZONE_COUNT];
+extern const BundleOpcodeCallback  g_BundleOpcodes[7];
+extern u8                          D_8017F91C;
+extern u8                          D_8017F91D;
+extern const u16                   D_8017F92C[2];
+extern const u16                   D_8017F930[10];
+extern const u16                   D_8017F944[7][2];
+extern u16                         D_8017F946;
+extern const WindowTextRow         D_8017F960[3];
+extern PanelRowWindow              D_8017F962[];
+extern s16                         D_8017F964;
+extern const u16                   D_8017F972;
+extern StoredEncounterZone         g_AreaEncounterZones[MAP_ZONE_COUNT];
 /* D_80181164 */
-extern FAKE(const) EncounterZone* const g_EncounterZones[MAP_ZONE_LIST_COUNT];
+extern StoredEncounterZone* const  g_EncounterZones[MAP_ZONE_LIST_COUNT];
 /* D_80181484 */
 extern const SceneFlagPair         g_SceneFlagPairs[SCENE_FLAG_COUNT];
 extern const ScriptEntry* const    D_80181C7C[11];

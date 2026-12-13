@@ -374,8 +374,6 @@ def _file_mutable_globals(path: Path) -> tuple[MutableVar, ...]:
 def parse_mutable_globals(text: str) -> list[MutableVar]:
     """Return deduplicated file-scope non-``const`` variable definitions from C source ``text``."""
     flat_txt = _strip_preprocessor(_strip_blocks_at_depth0(text))
-    # Matching-only const keeps retail section placement but vanishes on the host.
-    flat_txt = re.sub(r"\bFAKE\(\s*const\s*\)", "", flat_txt)
     by_name: dict[str, MutableVar] = {}
     const_names: set[str] = set()
     for stmt in re.split(r";|\{\}", flat_txt):
