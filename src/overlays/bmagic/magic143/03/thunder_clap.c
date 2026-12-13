@@ -86,8 +86,8 @@ MATCH static void BMagic_ThunderClapBoltRise(void) {
 
 /* func_801EF054 */
 MATCH static void BMagic_ThunderClapBoltFade(void) {
-    u8  timer;
-    u8* selector;
+    u8           timer;
+    volatile u8* selector;
 
     SELF(PartyMember)->param.timer++;
     timer                        = SELF(PartyMember)->arg.count - 1;

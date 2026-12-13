@@ -103,6 +103,7 @@ FAKE_ALIAS_DECL(volatile u8 D_80148627);
 extern u8 g_ConfigSelect[2];
 /* D_80148656 */
 extern u8 g_InoculationState[8];
+FAKE_ALIAS_DECL(s8 g_PartyCursor);
 FAKE_ALIAS_DECL(s8 D_80148658);
 FAKE_ALIAS_DECL(s8 D_8014865B);
 extern u8         D_80148698;
@@ -151,29 +152,29 @@ FAKE_ALIAS_DECL(s16 g_AreaTileOriginX);
 /* D_80149322 */
 FAKE_ALIAS_DECL(s16 g_AreaTileOriginY);
 /* D_80149328 */
-extern s16             g_AreaCameraOffsetX;
+extern s16              g_AreaCameraOffsetX;
 /* D_8014932A */
-extern s16             g_AreaCameraOffsetY;
+extern s16              g_AreaCameraOffsetY;
 /* D_8014932C */
-extern s16             g_AreaCameraOffsetZ;
+extern s16              g_AreaCameraOffsetZ;
 /* D_8014932E */
-extern s16             g_AreaCameraSpeed;
+extern s16              g_AreaCameraSpeed;
 /* D_80149330 */
-extern s16             g_AreaCameraHeightDelta;
+extern s16              g_AreaCameraHeightDelta;
 /* D_80149332 */
-extern u8              g_AreaCameraMoving;
+extern u8               g_AreaCameraMoving;
 /* D_80149333 */
-extern u8              g_AreaCameraRefreshCount;
-extern u8              D_8014933A;
+extern u8               g_AreaCameraRefreshCount;
+extern u8               D_8014933A;
 /* D_8014933B */
-extern u8              g_AreaSceneMode;
-extern u8              D_8014933C;
+extern u8               g_AreaSceneMode;
+extern u8               D_8014933C;
 /* D_80149340 */
-extern u8              g_AreaHeightOffsetEnabled;
-extern AreaLoad* const g_AreaLoads[AREA_COUNT]; /* 0x8017F974 */
-extern const u8        g_UIIconClutColumns[0x18];
+extern u8               g_AreaHeightOffsetEnabled;
+extern AreaLoad* const  g_AreaLoads[AREA_COUNT]; /* 0x8017F974 */
+extern const u8         g_UIIconClutColumns[0x18];
 /* D_80181B10 */
-extern PORT(const) u8 g_CharSlot[12];
+extern const u8         g_CharSlot[12];
 /* D_80181B88 */
 extern const u8         g_AreaClimbRiseSteps[12];
 /* D_80181BD4 */
