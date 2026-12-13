@@ -52,7 +52,7 @@ MATCH static void BMagic_KyrieStart(void) {
     SELF(PartyMember)->vars[0]     = ratan2(g_AreaScrollTargetCoordX.fixed - SELF(PartyMember)->pos.x.fixed,
                                             g_AreaScrollTargetCoordY.fixed - SELF(PartyMember)->pos.y.fixed);
     SELF(PartyMember)->param.timer = 0;
-    for (i = 0; i < 7; i++) {
+    for (i = 0; i < KYRIE_ORB_COUNT; i++) {
         slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 51);
         owner                              = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = 0;
@@ -100,7 +100,7 @@ MATCH void BMagic_KyrieOrbPlace(void) {
     member->pos.x.fixed          = src->pos.x.fixed;
     member->pos.y.fixed          = src->pos.y.fixed;
     member->pos.z                = src->pos.z;
-    member->vars[0]              = src->vars[0] + D_801F004C[member->pick.variant];
+    member->vars[0]              = src->vars[0] + g_BMagicKyrieWaveEdges[member->pick.variant];
     member->vars[1]              = src->vars[0] + g_BMagicKyrieWaveOffsets[member->pick.variant];
     member->param.timer          = 0;
     SELF(PartyMember)->arg.count = 0;
