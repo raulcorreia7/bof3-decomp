@@ -44,7 +44,7 @@ PLATFORM = re.compile(
     r"__STDC_VERSION__|__cplusplus|__linux__|_WIN32|__APPLE__|__mips__|__psx__|__x86_64__|__i386__)\b"
 )
 DIALECT = re.compile(
-    r"__attribute__|__asm__|__declspec\b|__builtin_\w+|\basm\s*\(|\bregister\b[^;]*\basm\b|\btypeof\b|__typeof__|\(\{"
+    r"\b\w+\s*\.\.\.|__attribute__|__asm__|__declspec\b|__builtin_\w+|\basm\s*\(|\bregister\b[^;]*\basm\b|\btypeof\b|__typeof__|\(\{"
 )
 ADDRESS = r"(?i:0x(?:(?:[8A]0[01]|BFC)[0-9A-F]{5}|1F80[0-9A-F]{4})[UL]*\b)"
 ADDRESS_MACRO = (

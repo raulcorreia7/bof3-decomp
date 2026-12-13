@@ -54,6 +54,8 @@ SRC = "src/a.c"
         (SRC, 'puts("0x800E4000 asm( )");', "address", 0),
         (SRC, "#define BAD ((u8*)PSX_ARENA_TEXT)", "address", 1),
         (SRC, "#define BAD ((u8*)0xa0010000)", "address", 1),
+        (SRC, "#define CALL(args...) f(args)", "dialect", 1),
+        (SRC, "#define CALL(...) f(__VA_ARGS__)", "dialect", 0),
         (SRC, "x = __builtin_ctz(v);", "dialect", 1),
         (SRC, "p = (u8*)0x800E4000u;\n", "address", 1),
         (SRC, "f = (Callback)0x80151C00u;\n", "address", 1),

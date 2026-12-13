@@ -277,3 +277,17 @@ def test_bit_array_uses_unsigned_masks_and_keeps_partial_words(tmp_path: Path) -
         "gcc", "c11", code, extra=["-Werror=shift-overflow=2"], tmp_path=tmp_path
     )
     assert proc.returncode == 0, proc.stderr
+
+
+@pytest.mark.skipif(not _has_tool("gcc"), reason="gcc not installed")
+def test_host_text_format_accepts_standard_c_variadic_calls(tmp_path: Path) -> None:
+    code = """
+    #include "platform/format.h"
+    void format(unsigned char *buffer, const unsigned char *fmt) {
+        TEXT_FormatLiteral(buffer, fmt);
+        TEXT_Format(buffer, fmt, 1);
+        TEXT_Format(buffer, fmt, 1, 2);
+    }
+    """
+    proc = _compile("gcc", "c11", code, extra=["-pedantic-errors"], tmp_path=tmp_path)
+    assert proc.returncode == 0, proc.stderr
