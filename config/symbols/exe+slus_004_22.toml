@@ -424,6 +424,8 @@ g_UIMessageStateTimer = { addr = 0x801490A6, type = "u8", alias = true, field = 
 g_UIMessageRequest = { addr = 0x801490A8, type = "u16", size = 0x2, alias = true, field = "g_UIMessageState.request", source = "Message requested by the answer step." }
 g_UIMessageChoiceTimer = { addr = 0x801490AA, type = "u16", size = 0x2, alias = true, field = "g_UIMessageState.choice_timer", source = "Timer of the message choice." }
 g_UIMessageScript = { addr = 0x801490AC, size = 0x4, alias = true, field = "g_UIMessageState.entry", source = "The message script being shown." }
+g_UIChoiceBobOffset = { addr = 0x801490BA, type = "s8", size = 0x1, alias = true, field = "g_UIMessageState.dx", source = "Horizontal cue offset in UI_MessageChoiceBob." }
+g_UIChoiceBlinkOffset = { addr = 0x801490BB, type = "u8", size = 0x1, alias = true, field = "g_UIMessageState.dy", source = "Wrapping vertical cue offset in UI_MessageChoiceBob." }
 g_UIMessageWindow = { addr = 0x801490BC, type = "MenuState", size = 0x10, alias = true, field = "g_UIMessageState.window", source = "MenuState block the text, panel and cue handlers share: text_x/text_y cursor, origin_x/origin_y window origin, selection_index choice; UI_TextDrawGlyph draws at its text_x/text_y" }
 g_UIMessageChoice = { addr = 0x801490C7, type = "s8", size = 0x1, alias = true, field = "g_UIMessageState.window.selection_index", source = "The player's choice in the message window." }
 g_UIPanelPlacement = { addr = 0x801490CE, type = "u8", size = 0x1, alias = true, field = "g_UIMessageState.panel_placement", source = "Placement request of the next message panel: the low bits index g_UIPanelOrigins and the preset position table, bit 0x80 and 0x40 ask UI_MessageOpenPanel for panel flags 1 and 2." }
