@@ -1,5 +1,6 @@
 /* area030: one source file; the bytes show no boundary inside this image. */
 #include "area030_05.h"
+#include "hooks/mods.h"
 #include "hooks/viewport.h"
 
 /* D_800F5000 */
@@ -268,7 +269,12 @@ MATCH static void Fishing_ShopConfirm(void) {
                 g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][(s8)s_ListCursor]]
                     .give[FISHING_TRADE_GIVE_CATEGORY],
                 g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][(s8)s_ListCursor]].give[FISHING_TRADE_GIVE_ID],
-                s_ListItemId, 0);
+                HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, s_ListItemId, SOURCE_FISHING,
+                           g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][(s8)s_ListCursor]]
+                               .give[FISHING_TRADE_GIVE_CATEGORY],
+                           g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][(s8)s_ListCursor]]
+                               .give[FISHING_TRADE_GIVE_ID]),
+                0);
             Fishing_ShopTakeTradeItems();
             s_ListItemId      = 1;
             g_FishingShopStep = 0;

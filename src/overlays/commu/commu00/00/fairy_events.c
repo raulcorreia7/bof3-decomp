@@ -1,4 +1,5 @@
 #include "commu00_00.h"
+#include "hooks/mods.h"
 
 /* func_801F0BF4 */
 MATCH void Fairy_SetLabelRoomType0(u8 task_index) {
@@ -376,7 +377,9 @@ MATCH void Fairy_GrantGift(void) {
         }
         D_801490E4[0] = 0;
         UI_MessageStartArea(MSG_AREA175_GIFT_RECEIVED);
-        if (!(Item_Add(buf[i].item_type, buf[i].item_index, 1, 0) & BYTE_MASK)) {
+        if (!(Item_Add(buf[i].item_type, buf[i].item_index,
+                       HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, 1, SOURCE_FAIRY, buf[i].item_type, buf[i].item_index), 0) &
+              BYTE_MASK)) {
             FAIRY_EVENT_STEP = FAIRY_EVENT_STEP + 1;
         } else {
             g_FairyJobs[g_SceneEventState.selection].progress_anchor = g_SaveData.battle_count;
@@ -462,7 +465,7 @@ MATCH void Fairy_RollExploreReward(void) {
         /* FAKE: retail indexes D_801F2619 (g_FairyExploreRewards + 1) directly. */
         high   = (FAKE(D_801F2619) PORT(g_FairyExploreRewards + 1))[offset];
         low    = g_FairyExploreRewards[offset];
-        if (!(Item_Add(high, low, 1, 0) & BYTE_MASK)) {
+        if (!(Item_Add(high, low, HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, 1, SOURCE_FAIRY, high, low), 0) & BYTE_MASK)) {
             UI_MessageStartArea(MSG_AREA175_EXPLORE_ITEMS_FULL);
         } else {
             /* The item pair was rejected: skip the refresh tail. */
@@ -568,7 +571,9 @@ MATCH void Fairy_GrantCopyResult(void) {
         edp           = &g_SceneEventState.selection;
         if (Item_Add(g_FairyJobs[*edp].copy_slot_state & 0xF, g_FairyJobs[*edp].record_state,
                      /* The pending count's low byte: retail loads one byte. */
-                     ((u8*)D_801F26CC)[entry_index * 6 + 4], 0) &
+                     HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, ((u8*)D_801F26CC)[entry_index * 6 + 4], SOURCE_FAIRY,
+                                g_FairyJobs[*edp].copy_slot_state & 0xF, g_FairyJobs[*edp].record_state),
+                     0) &
             BYTE_MASK) {
             g_FairyJobs[*edp].record_state    = 0;
             g_FairyJobs[*edp].copy_slot_state = 0;
