@@ -1,5 +1,6 @@
 /* magic105: one source file; the bytes show no boundary inside this image. */
 #include "magic105_03.h"
+#include "hooks/viewport.h"
 
 static void     BMagic_KyrieOrbSetMatrix(void);
 static Callback s_BMagicKyrieMoteStepHandlers[];

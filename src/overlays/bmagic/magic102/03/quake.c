@@ -1,5 +1,6 @@
 /* magic102: one source file; the bytes show no boundary inside this image. */
 #include "magic102_03.h"
+#include "hooks/viewport.h"
 #include <inline_c.h>
 
 #include "overlays/bmagic/shared/BMagic_UpdateStepHandlers.inc.c"
