@@ -421,18 +421,12 @@ def _owns(d: Decl, p: Decl, sees: set[str]) -> bool:
 
 
 def _same_signature(d: Decl, p: Decl) -> bool:
-    # The parser reads the original PsyQ headers. Resolve only their two
-    # scalar ABI aliases, leaving host long and game integer types distinct.
-    aliases = {}
-    if p.file.startswith("include/psyq/") and d.file.startswith("src/engine/sdk/"):
-        aliases = {"PsyqLong": "long", "PsyqULong": "unsigned long"}
-    if aliases.get(d.ret, d.ret) != p.ret:
+    if d.ret != p.ret:
         return False
     if p.unspecified or d.unspecified:
         return True
-    return [aliases.get(t, t) for t, _ in d.params if t != "void"] == [
-        t for t, _ in p.params if t != "void"
-    ]
+    types = lambda x: [t for t, _ in x.params if t != "void"]  # noqa: E731
+    return types(d) == types(p)
 
 
 def _kept(tree: Tree, p: Decl) -> bool:

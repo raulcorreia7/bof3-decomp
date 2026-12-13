@@ -24,16 +24,6 @@
 #include <libspu.h>
 /* clang-format on */
 
-/* Match the SDK declarations even where 32-bit int and long are distinct
- * C types. The generated host SDK replaces the original long spellings. */
-#ifdef PSX_HOST_LONG_H
-typedef psx_long_t  PsyqLong;
-typedef psx_ulong_t PsyqULong;
-#else
-typedef long          PsyqLong;
-typedef unsigned long PsyqULong;
-#endif
-
 struct EXEC;
 
 /* The PS1 sizes of the SDK records the game's tables hold. */

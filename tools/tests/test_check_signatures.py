@@ -40,14 +40,3 @@ def test_the_definition_of_the_same_image_owns_the_prototype() -> None:
     files = tree("void f(s32 x, s32 y);", "")
     files["src/overlays/area/area001/13/f.c"] = "MATCH void f(s32 x, u8 y) {\n}\n"
     assert [r.name for r in rows(files)] == ["f"]
-
-
-def test_sdk_long_aliases_preserve_signedness_and_stay_local() -> None:
-    header = "include/psyq/libspu.h"
-    source = "src/engine/sdk/voice.c"
-    definition = "PsyqLong f(PsyqULong mask) { return 0; }\n"
-    files = {header: "long f(unsigned long mask);\n", source: definition}
-    assert rows(files) == []
-    assert len(rows({**files, header: "long f(long mask);\n"})) == 1
-    assert len(rows({**files, header: "unsigned long f(unsigned long mask);\n"})) == 1
-    assert len(rows(tree(files[header], definition))) == 1

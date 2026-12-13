@@ -1,10 +1,10 @@
 #include "engine/sdk/spu.h"
 #include "match/match.h"
-#include "psx/psyq.h"
+#include "psyq/libspu.h"
 
 /* Report key and envelope state for the lowest selected voice, or -1 for no valid voice. */
 /* func_801682E0 */
-MATCH PsyqLong SpuGetKeyStatus(PsyqULong voice_bit) {
+MATCH long SpuGetKeyStatus(unsigned long voice_bit) {
     s32 voice = -1;
     s32 i;
     u16 envelope;

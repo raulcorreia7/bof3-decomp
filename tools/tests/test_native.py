@@ -160,9 +160,9 @@ def test_the_host_sdk_spells_the_ps1_long_as_32_bits_and_keeps_tag_cells() -> No
         '#define gte_ldv0( r0 ) __asm__ volatile ( \\\n\t"lwc2 $0, 0(%0)" : : "r"(r0))\n'
         '#define gte_rtps() __asm__ volatile ( "nop" )\n'
     )
-    assert "psx_long_t vx; psx_ulong_t mask;" in text
+    assert "int32_t vx; uint32_t mask;" in text
     assert "O_TAG tag;" in text
-    assert "extern psx_long_t RotTransPers(SVECTOR *v0, psx_long_t *sxy);" in text
+    assert "extern int32_t RotTransPers(SVECTOR *v0, int32_t *sxy);" in text
     assert "#define gte_ldv0( r0 ) ((void)(r0))" in text
     assert "#define gte_rtps() ((void)0)" in text
     assert "__asm__" not in text

@@ -16,8 +16,8 @@ token-identical to retail) and a portable form (`-DTARGET_PSX=0` or `-DNON_MATCH
 - Format headers use `platform/types.h` for fixed-width fields and layout assertions. They can
   be included without the GPU tag types exposed by the compatibility header `types.h`.
 - Game code uses `s32` and `u32`. The PS1 ABI uses `long` for these types. Host builds use exact-width
-  integers. SDK implementations use `PsyqLong` and `PsyqULong` when their prototypes must agree with
-  both the original PsyQ headers and the generated host headers.
+  integers. The hardware implementation includes the original PsyQ declaration directly.
+  The generated host SDK uses standard `int32_t` and `uint32_t` for these words.
 - The native source list in `tools/build/native.py` leaves hardware voice status to the host.
   The smoke test simulates silent voices. The PS1 implementation reads the SPU registers.
 - `#ifdef AVOID_UB` is the only conditional allowed in game code, solely for a retail defect with no
