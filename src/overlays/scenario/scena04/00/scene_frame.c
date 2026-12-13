@@ -2,6 +2,9 @@
 #include "scena04_00.h"
 #include "menu/save_data.h"
 
+/* Addressing the byte array directly keeps the retail area ID load. */
+#define CLEAR_SCENE_VARS() (*(u32_alias*)g_ScriptVars = 0)
+
 #include "overlays/scenario/shared/Scene_DispatchEntity.inc.c"
 
 static void Scene_BoxDrawLines(u8 weight, u8 shade);
@@ -551,7 +554,7 @@ MATCH static void Scene_MomoTowerHandOver(void) {
         if (g_GameCellType == 7) {
             if (SYS_TestFlag(g_SceneFlags, 3) == 0) {
                 SYS_SetFlag(g_SceneFlags, 3);
-                g_ScriptVarsWord = 0;
+                CLEAR_SCENE_VARS();
                 SND_BGMFadeOut(g_SaveData.snd_bgm_id, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
                 SND_BGMPlay(0x3F, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
                 Game_SetScriptActive();
@@ -580,7 +583,7 @@ MATCH static void Scene_MomoTowerHandOver(void) {
     if (g_GameAreaId == AREA_ID_MOMO_TOWER_OUTSIDE) {
         if (SYS_TestFlag(g_SceneFlags, 1) == 0) {
             SYS_SetFlag(g_SceneFlags, 1);
-            g_ScriptVarsWord = 0;
+            CLEAR_SCENE_VARS();
             Scene_RunScenario(0);
             Scene_SetupParty(0);
         }
@@ -593,7 +596,7 @@ MATCH static void Scene_MomoTowerHandOver(void) {
     }
     if (g_GameAreaId == AREA_ID_MOMO_TOWER_TOP) {
         if (g_GameCellType == 3) {
-            g_ScriptVarsWord = 0;
+            CLEAR_SCENE_VARS();
             if (SYS_TestFlag(g_SceneFlags, 6) == 0) {
                 SYS_SetFlag(g_SceneFlags, 6);
                 g_GameRequestType = 5;
@@ -606,12 +609,12 @@ MATCH static void Scene_MomoTowerHandOver(void) {
         }
     }
     if (g_GameAreaId == AREA_ID_ROCKET_LANDING) {
-        g_ScriptVarsWord = 0;
+        CLEAR_SCENE_VARS();
     }
     if (g_GameAreaId == AREA_ID_MOMO_TOWER_WORLD_MAP) {
         if (SYS_TestFlag(g_SceneFlags, 7) != 0) {
             if (SYS_TestFlag(g_SceneFlags, 0xC) == 0) {
-                g_ScriptVarsWord = 0;
+                CLEAR_SCENE_VARS();
                 Area_ScrollStartRoute(0);
                 pad_flag = &g_Game.members[0].active_flags;
                 *pad_flag &= 0xDF;

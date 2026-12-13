@@ -126,10 +126,6 @@ FAKE_ALIAS_DECL(u8 g_PartyFieldOrder);
 FAKE_ALIAS_DECL(u8 D_80144F5B);
 FAKE_ALIAS_DECL(u8 D_80144F5C);
 FAKE_ALIAS_DECL(u8 D_80144F5F);
-#if MATCHING
-/* Refer to the byte array directly to keep the retail area ID load. */
-#define g_ScriptVarsWord (*(s32*)&g_ScriptVars)
-#endif
 
 /* The spawned-actor row fields Scene_MomoTowerHandOver stamps: the flag byte, the type byte, the camera angle and the layer, one record each 0x74 bytes apart. */
 FAKE_ALIAS_DECL(u8 D_80143FC8[]);
