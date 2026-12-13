@@ -1592,12 +1592,17 @@ GPU_printf = { addr = 0x8018B158, size = 0x4, alias = true, source = "The libgpu
 g_GpuGp1 = { addr = 0x8018B230, size = 0x88, source = "Pointer to the GPU GP1 register. Size: the gap to the next row, an upper bound." }
 g_SysStartupReturn = { addr = 0x8018B2B8, type = "u32", size = 0x4, source = "Return address saved by the startup code." }
 g_GtePatchReturn = { addr = 0x8018B2BC, type = "u32", size = 0x4, source = "_patch_gte saves ra at 0x8017A2BC and reloads it at 0x8017A310." }
+s_gap_8018B2C0 = { addr = 0x8018B2C0, type = "u8", size = 0xC, source = "LIBGTE patchgte.o .sbss+0x04..0x0F has no relocations." }
 g_CardPatchReturn = { addr = 0x8018B2CC, type = "u32", size = 0x4, source = "_patch_card and _patch_card2 save ra here at 0x8017E170 and 0x8017E228." }
 g_CardPatchResumeAddress = { addr = 0x8018B2D0, type = "u32", size = 0x4, source = "_patch_card stores the address after its copied code at 0x8017E1DC. The card handler jumps there at 0x8017E15C." }
+s_gap_8018B2D4 = { addr = 0x8018B2D4, type = "u8", size = 0x8, source = "LIBCARD patch.o .sbss+0x08..0x0F has no relocations." }
 g_CardExitReturn = { addr = 0x8018B2DC, type = "u32", size = 0x4, source = "_ExitCard saves ra at 0x8017E2B8 and reloads it at 0x8017E30C." }
+s_gap_8018B2E0 = { addr = 0x8018B2E0, type = "u8", size = 0xC, source = "LIBCARD end.o .sbss+0x04..0x0F has no relocations." }
 g_PadPatchReturn = { addr = 0x8018B2EC, type = "u32", size = 0x4, source = "_patch_pad saves ra at 0x8017F3E8 and reloads it at 0x8017F43C." }
+s_gap_8018B2F0 = { addr = 0x8018B2F0, type = "u8", size = 0x4, source = "LIBAPI patch.o .sbss+0x04 has no relocation between ra and the two pad entry points." }
 g_PadEnableAddress = { addr = 0x8018B2F4, type = "u32", size = 0x4, source = "_patch_pad stores the entry address at 0x8017F40C. EnablePAD loads it into t1 and jumps to it." }
 g_PadDisableAddress = { addr = 0x8018B2F8, type = "u32", size = 0x4, source = "_patch_pad stores the entry address at 0x8017F41C. DesablePAD loads it into t1 and jumps to it." }
+s_gap_8018B2FC = { addr = 0x8018B2FC, type = "u8", size = 0x4, source = "Unreferenced word after the 16-byte LIBAPI patch.o .sbss and before the hardware flag." }
 g_SysHardwareInitialized = { addr = 0x8018B300, type = "u8", size = 0x1, source = "SYS_Main clears it and SYS_InitHardware sets it after initialization" }
 s_gap_8018B301 = { addr = 0x8018B301, type = "u8", size = 0x7, source = "Unreferenced retail COMMON padding between g_SysHardwareInitialized and g_SndSELayer0Program." }
 g_SndSELayer0Program = { addr = 0x8018B308, type = "s16", size = 0x2, source = "The VAB program SND_SEPlay passes to SsUtKeyOnV as `prog` for the first layer of the SE." }
