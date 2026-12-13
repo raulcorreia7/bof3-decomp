@@ -11,6 +11,13 @@
 
 /* The sound system: the sequence formats, the SE programs and the sound engine's resident state. */
 
+/* SND_Init sets the volume of channels 16 through 23 as a group. */
+enum {
+    SND_RESERVED_VOICE_FIRST = 16,
+    SND_VOICE_COUNT          = 24,
+    SND_VOLUME_MAX           = 0x3FFF
+};
+
 /* The XA streaming state block (flush before g_EmiStreamMode). */
 typedef struct SndXAState {
     s32    start_sector;      /* 0x00 - g_SndXAStartSector */
