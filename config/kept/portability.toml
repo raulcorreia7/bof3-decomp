@@ -7,12 +7,6 @@ count = 1
 reason = "Enable the retail defect guards by default outside matching builds while respecting an explicit AVOID_UB setting."
 
 [[kept]]
-file = "src/engine/sys/boot/boot.c"
-kind = "address"
-count = 2
-reason = "boot loader load address and thread stacks held in integers"
-
-[[kept]]
 file = "src/engine/party/party/party_field_walk.c"
 kind = "avoid-ub"
 count = 1
@@ -77,12 +71,6 @@ file = "src/overlays/menu/shared/SAVE_DrawSlot.inc.c"
 kind = "avoid-ub"
 count = 1
 reason = "SAVE_DrawSlot reads slot->bytes.event_flag before the NULL test of slot"
-
-[[kept]]
-file = "src/overlays/menu/shared/SAVE_DrawSlotRow.inc.c"
-kind = "avoid-ub"
-count = 1
-reason = "SAVE_DrawSlotRow reads slot->bytes.event_flag before the NULL test of slot"
 
 [[kept]]
 file = "src/engine/party/character/char_ability_get_cost.c"

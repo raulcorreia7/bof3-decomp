@@ -243,7 +243,7 @@ MATCH void func_801F60C0(void) {
     }
     digit += (u8)(SELF(Actor)->counter % 3) * 3;
     digit = digit < 0 ? 0 : digit < 10 ? digit : 9;
-    sprintf(g_UITextFormatBuffer, D_801F2C08, SELF(Actor)->timer, (u8)(SELF(Actor)->counter / 3), digit);
+    TEXT_Format(g_UITextFormatBuffer, D_801F2C08, SELF(Actor)->timer, (u8)(SELF(Actor)->counter / 3), digit);
     g_UITextFormatBuffer[2] = 0x8F;
     if (SELF(Actor)->timer < 10 && (g_FrameCount & 4)) {
         UI_TextDrawASCII(0x8E, 0x30, UI_TEXT_HIGHLIGHT, g_UITextFormatBuffer);
@@ -383,7 +383,7 @@ MATCH static void func_801F6774(void) {
         triangle->y1 = D_801F6B2C[i][4];
         triangle->y2 = D_801F6B2C[i][5];
         setRGB0(triangle, 0, 0, 0xB8);
-        GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, 0x14);
+        GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(POLY_F3));
     }
 
     if ((g_FrameCount & 7) == 0) {

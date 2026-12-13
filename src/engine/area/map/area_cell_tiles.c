@@ -1,6 +1,7 @@
 /* The area cell palette, tile to quad, quad find, add and tint. */
 #include "engine/slus/slus.h"
 #include "platform/platform.h"
+#include "hooks/viewport.h"
 
 /* Probes the bundle cell grid. */
 /* func_8015507C */
@@ -405,7 +406,7 @@ MATCH void Area_CellDrawLayer(s32 layer) {
     row  = g_AreaMap.grid_row + next;
     row  = (row >= AREA_CELL_GRID_ROWS) ? (row - AREA_CELL_GRID_ROWS) : row;
 
-    col_offset = D_80149341;
+    col_offset = DECOMP_WS_RING_INSET(D_80149341);
     if (g_GameArea.request_flags & AREA_LOAD_FLAG_WORLD_MAP) {
         col_offset = (col_offset < 2) ? 0 : col_offset - 2;
     }
@@ -429,7 +430,7 @@ MATCH void Area_CellDrawLayer(s32 layer) {
                 cell_x = (header >> 8) & BYTE_MASK;
                 cell_y = header & BYTE_MASK;
                 while (record != end) {
-                    g_AreaCellDrawHandlers[record[3]](record, cell_x, cell_y);
+                    DECOMP_WS_DRAW_RECORD(record, cell_x, cell_y, index, col_offset);
                     record += record[2] * 4;
                 }
             }
@@ -522,7 +523,7 @@ MATCH void Area_DrawPartQuads(ScenePart* parts, s32 shift_x, s32 shift_y) {
         p    = &parts[n];
         prim = GFX_CURSOR(POLY_FT4);
         gte_stsxy2(&prim->x0);
-        if ((u16)(prim->x0 + 0x63) < 0x207U && (u16)(prim->y0 + 0x95) < 0x1C1U) {
+        if (DECOMP_WS_PART_VISIBLE_X(prim->x0, 0x63, 0x207U) && (u16)(prim->y0 + 0x95) < 0x1C1U) {
             SetPolyFT4(prim);
             SetShadeTex(prim, 0);
             for (i = 1; i < 4; i++) {
@@ -574,7 +575,7 @@ MATCH void Area_DrawQuad(ScenePart* parts, s32 origin_x, s32 origin_y) {
             gte_rtps();
             prim = GFX_CURSOR(POLY_FT4);
             gte_stsxy(&prim->x0);
-            if (((u16)(prim->x0 + 0x3B) < 0x1B7) && ((u16)(prim->y0 + 0x95) < 0x1C1)) {
+            if (DECOMP_WS_PART_VISIBLE_X(prim->x0, 0x3B, 0x1B7) && ((u16)(prim->y0 + 0x95) < 0x1C1)) {
                 SetPolyFT4(prim);
                 SetShadeTex(prim, 0);
                 for (i = 1; i < 4; i++) {
@@ -663,7 +664,7 @@ MATCH void func_8015642C(u8* obj, s32 x, s32 y) {
     RotTransPers3(vector_2, vector_3, vector_0, (s32*)screen, (s32*)(screen + 2), (s32*)(screen + 4), &depth, &flag);
     /* FAKE: keeps the cell index in s4 and the primitive base in s5. */
     FAKE_USE(index);
-    if (((u16)(screen[0] + 0x50) < 0x1E1U) && (D_1F800034[3] >= -0x14) && (D_1F800034[1] < 0x105)) {
+    if (DECOMP_WS_PART_VISIBLE_X(screen[0], 0x50, 0x1E1U) && (D_1F800034[3] >= -0x14) && (D_1F800034[1] < 0x105)) {
         part = 0;
         if (part < g_SpriteCellPartCounts[index]) {
             scr = D_1F800034;
@@ -803,7 +804,7 @@ MATCH void func_801569B8(u8* record, s32 cell_x, s32 cell_y) {
         prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
-        jitter = RANDOM_MASK(3);
+        jitter = DECOMP_WS_PLUME_JITTER(record, cell_x, cell_y, i);
         swing  = abs(16 - (s32)((g_FrameCount & 0x1FFF) >> 8));
         step   = i * 32;
         step += 32;

@@ -21,8 +21,29 @@
 #endif
 #endif
 
+/* Layout probes use the PS1 ABI without enabling matching assembly. */
+#ifndef PSX_ABI
+#define PSX_ABI TARGET_PSX
+#endif
+
 #ifndef DECOMP_FEATURE_WIDESCREEN
 #define DECOMP_FEATURE_WIDESCREEN 0
+#endif
+
+/* Host GPU links use offsets into the resident data table. Keep that layout
+ * identical in both builds so a link following these arrays has one address. */
+#if PSX_ABI
+#define DECOMP_CELL_STORAGE 0x400
+#else
+#define DECOMP_CELL_STORAGE 0x800
+#endif
+
+#if DECOMP_FEATURE_WIDESCREEN
+/* A visible cell can also need two walls. Keep slot zero reserved, use a power
+ * of two for the free ring and leave the top four bits of prim_slot for flags. */
+#define DECOMP_WS_CELL_CAPACITY DECOMP_CELL_STORAGE
+#else
+#define DECOMP_WS_CELL_CAPACITY 0x400
 #endif
 
 #ifndef MATCHING
@@ -33,15 +54,8 @@
 #endif
 #endif
 
-/* 1 when compiling for the 32-bit MIPS PS1 ABI (including GCC 2.7.2 check-plain and mipsel probes). */
-#if TARGET_PSX || defined(__mips__)
-#define DECOMP_PSX_ABI 1
-#else
-#define DECOMP_PSX_ABI 0
-#endif
-
 /* A native target may supply its own declarations for the platform interface. */
-#if DECOMP_PSX_ABI || MATCHING
+#if PSX_ABI || MATCHING
 #ifdef PLATFORM_SDK_HEADER
 #error "A native platform provider cannot replace the PS1 SDK"
 #endif

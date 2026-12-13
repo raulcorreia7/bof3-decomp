@@ -605,9 +605,9 @@ MATCH static void Boss_BeydWaitPanel(void) {
 MATCH static void Boss_BeydDrawTurnCounter(void) {
     u8* buf;
 
-    func_801D8270(0x6B, 0x10);
-    buf = D_801490F8;
-    sprintf((char*)buf, (char*)g_BossBeydTurnCounterFormat, 0x15 - g_Battle.round);
+    Battle_DrawEventPanelFrame(0x6B, 0x10);
+    buf = g_TextVariables[1];
+    TEXT_Format(buf, g_BossBeydTurnCounterFormat, 0x15 - g_Battle.round);
     UI_TextDrawASCII(0x70, 0x12, 4, buf);
     UI_TextDraw(128, 18, UI_TEXT_NORMAL, 10, g_BossTurnsLeftText);
 
@@ -643,7 +643,7 @@ Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript,
                                    Battle_EnemyUpdateAction,
                                    Battle_EnemyRunEscapeStep,
                                    Battle_EnemyDoNothing,
-                                   func_801E5288};
+                                   Battle_EnemyReact};
 
 /* D_800C31CC */
 Callback g_BossStepHandlers[6] = {Battle_EnemyEnterStep1,   Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1,
@@ -656,7 +656,7 @@ Callback g_BossBeydEnemyScriptModeHandlers[3] = {Boss_BeydForceAttack, Boss_DoNo
 Callback g_BossBeydDuelModeHandlers[12] = {
     Boss_InitBeydDuelScript,     Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
     Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Boss_RunBeydDuelHitStep,   Battle_EnemyUpdateCast,
-    Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     func_801E5288};
+    Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact};
 
 /* D_800C3220 */
 Callback g_BossBeydDuelHitStepHandlers[6] = {Battle_EnemyEnterStep1,  Battle_EnemyUpdateDamage,
@@ -670,7 +670,7 @@ Callback g_BossBeydDuelScriptHandlers[3] = {Boss_BeydSelectTarget, Boss_DoNothin
 Callback g_BossZigModeHandlers[12] = {Boss_InitZigScript,        Battle_EnemyDoNothing,       Boss_ZigPickEnemyScript,
                                       Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Boss_RunZigStrikeStep,
                                       Boss_RunZigHitStep,        Battle_EnemyUpdateCast,      Battle_EnemyUpdateAction,
-                                      Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
+                                      Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       Battle_EnemyReact};
 
 /* D_800C3274 */
 Callback g_BossZigStrikeStepHandlers[2] = {Boss_ZigWaitAttackSE, Boss_ZigApplyHit};

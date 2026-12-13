@@ -6,7 +6,7 @@
 #include "platform/attributes.h"
 #include "platform/assert.h"
 
-#if DECOMP_PSX_ABI
+#if PSX_ABI
 #include "platform/psx/types.h"
 #else
 #include "platform/native/types.h"

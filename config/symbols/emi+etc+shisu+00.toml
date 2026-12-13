@@ -8,9 +8,9 @@ g_MenuNextExpBlank = { addr = 0x801D0C2C, type = "char", size = 0x8, source = "D
 g_MenuFormations = { addr = 0x801D0C34, type = "FormationLayout", size = 0xC8, source = "The ten formation layouts of the party formation menu: a name, its length and the screen offset of each of the three members." }
 g_MenuFormationOrder = { addr = 0x801D0CFC, type = "FormationOrder", size = 0x3, source = "Starting member order of the formation preview: Menu_DrawFormationPreview copies it and sorts it with the member icons back to front." }
 g_MenuClockFormat = { addr = 0x801D0D00, type = "char", size = 0xC, source = "Format string of the play time digits: Menu_DrawPlayTimeWindow prints g_PlayClock hours and minutes through it." }
-jtbl_801D0D0C = { addr = 0x801D0D0C, type = "Callback", size = 0x34, source = "The switch table of Menu_DrawEquipStatWindow: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801D0D0C = { addr = 0x801D0D0C, type = "Callback", size = 0x34, source = "Menu_DrawEquipStatWindow checks 13 entries at 0x801D6F4C before the indexed jump." }
 g_MenuInventoryCountFormat = { addr = 0x801D0D40, type = "char", size = 0x8, source = "the inventory panel's held count and capacity, two right-aligned numbers" }
-jtbl_801D0D4C = { addr = 0x801D0D4C, type = "Callback", size = 0x18, source = "The switch table of Menu_DrawEquipChoiceWindow: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801D0D4C = { addr = 0x801D0D4C, type = "Callback", size = 0x18, source = "Menu_DrawEquipChoiceWindow checks 6 entries at 0x801D8AA8 before the indexed jump." }
 g_SaveSlotLevelFormat = { addr = 0x801D0D64, type = "char", size = 0x4, source = "Format of the level on a save slot row." }
 g_SaveSlotTimeFormat = { addr = 0x801D0D68, type = "char", size = 0xC, source = "Format of the play time on a save slot row." }
 g_SaveSlotTimeColon = { addr = 0x801D0D74, type = "u8", size = 0x4, source = "Colon glyphs between the hours and minutes of a save slot row." }
@@ -95,7 +95,7 @@ Menu_DrawWindowFrame = { addr = 0x801D76F4, type = "func", source = "Draws a win
 Menu_DrawInventoryWindow = { addr = 0x801D7BFC, type = "func", source = "Draws the inventory panel of one item category: the item rows with their counts, dimmed when the party member cannot use them and raised on the cursor rows, the category title, the held count against the capacity, the two tab runs and the scroll bar." }
 Menu_DrawPanelFrame = { addr = 0x801D8850, type = "func", source = "Draws the 8-pixel frame of a menu panel of width x height cells at x, y: border sprites 0x29 to 0x2E along the edges and corner sprites 0x28, 0x2A, 0x2D and 0x2F." }
 Menu_DrawEquipChoiceWindow = { addr = 0x801D8A78, type = "func", source = "Draws the equip list: gathers the inventory rows of the equipment slot's category (unk_09) that the party member can equip, armor only of the slot's type, into g_MenuEquipChoiceIds and g_MenuEquipChoiceCounts, then draws them with the category title, the choice count and the scroll bar." }
-SAVE_DrawSlotRow = { addr = 0x801D91B0, type = "func", source = "Draws one save slot row: the window, the party icons, the name, the level, the play time and the experience line; a NULL row draws only the window." }
+SAVE_DrawSlot = { addr = 0x801D91B0, type = "func", source = "Draws the save slot window, party icons, name, level, time and experience." }
 SAVE_DrawPortTabs = { addr = 0x801D94B0, type = "func", source = "Draws the memory card port panel: the title, the two port tabs and the cursor at the selected port." }
 g_ShisuScales = { addr = 0x801D9688, type = "u32", size = 0x54, source = "Scale per amount (ONE = 0x1000): the base model's scale by shaly seeds used less rounds (1-20), the topping's by g_ShisuIngredients.topping_size (9-16)." }
 g_ShisuStepHandlers = { addr = 0x801D96DC, type = "Callback", size = 0x14, source = "the shisu overlay step handlers, indexed by the menu step byte" }
@@ -165,30 +165,30 @@ g_MenuFormationSpots = { addr = 0x801D9F10, type = "s32", size = 0x18, source = 
 g_MenuEquipChoiceIds = { addr = 0x801D9F28, type = "u8", size = 0x80, source = "the item ids of the equip list: the inventory rows the party member can equip in the chosen slot, then zeros" }
 g_MenuEquipChoiceCounts = { addr = 0x801D9FA8, type = "u8", size = 0x80, source = "the held counts of the g_MenuEquipChoiceIds rows" }
 g_ShisuIngredients = { addr = 0x801DA028, type = "ShisuIngredients", size = 0xC, source = "Item ids the shisu screen counts into held[] (four items) and passes to Item_Remove when one is used." }
-D_801DA07C = { addr = 0x801DA07C, type = "s32", size = 0x4, source = "Scratch word assigned the first scroll x value by func_801D27BC. Size: the gap to the next row, an upper bound." }
-D_801DA080 = { addr = 0x801DA080, type = "s32", size = 0x8, source = "Scratch word assigned the first scroll y value by func_801D27BC. Size: the gap to the next row, an upper bound." }
+g_ShisuBaseX = { addr = 0x801DA07C, type = "s32", size = 0x4, source = "Shisu_InitModels sets Actor.pos.x.fixed of the base model." }
+g_ShisuBaseY = { addr = 0x801DA080, type = "s32", size = 0x4, source = "Shisu_InitModels sets Actor.pos.y.fixed of the base model." }
 g_ShisuBaseScale = { addr = 0x801DA088, type = "s32", size = 0x4, source = "Scale of the shisu base model, from g_ShisuScales; the topping settles at its height plus scale * 0xA00." }
-D_801DA090 = { addr = 0x801DA090, type = "u8", size = 0x8, source = "Scratch byte cleared by func_801D27BC during the first scroll-height setup. Size: the gap to the next row, an upper bound." }
+g_ShisuBaseScaleFlag = { addr = 0x801DA090, type = "u8", size = 0x1, source = "Shisu_InitModels sets Actor.scale_flag of the base model." }
 D_801DA098 = { addr = 0x801DA098, type = "s32", size = 0x4, source = "Scratch word assigned the record value read by func_801D27BC." }
 D_801DA09C = { addr = 0x801DA09C, type = "s32", size = 0x4, source = "Scratch pointer assigned and reloaded by func_801D27BC during the first scroll-height setup." }
 g_ShisuBase = { addr = 0x801DA0A5, type = "s8", size = 0x3, source = "The base model's red, green and blue tint; vinegar used shifts it while drawing." }
 g_ShisuBaseR = { addr = 0x801DA0A5, type = "u8", size = 0x1, alias = true, source = "The base model's red tint as its own global, for func_801D2978; the same byte as g_ShisuBase[0]." }
 g_ShisuBaseG = { addr = 0x801DA0A6, type = "u8", size = 0x1, alias = true, source = "The base model's green tint; the same byte as g_ShisuBase[1]." }
 g_ShisuBaseB = { addr = 0x801DA0A7, type = "u8", size = 0x1, alias = true, source = "The base model's blue tint; the same byte as g_ShisuBase[2]." }
-D_801DA0AC = { addr = 0x801DA0AC, type = "s32", size = 0x4, source = "Scratch word cleared by func_801D27BC during the first scroll-height setup. Size: the gap to the next row, an upper bound." }
-D_801DA0B0 = { addr = 0x801DA0B0, type = "s32", size = 0x4, source = "Scratch word cleared by func_801D27BC during the first scroll-height setup. Size: the gap to the next row, an upper bound." }
+g_ShisuBaseAngleX = { addr = 0x801DA0AC, type = "s32", size = 0x4, source = "Shisu_InitModels sets Actor.angle.x of the base model." }
+g_ShisuBaseAngleY = { addr = 0x801DA0B0, type = "s32", size = 0x4, source = "Shisu_InitModels sets Actor.angle.y of the base model." }
 g_ShisuBaseAngle = { addr = 0x801DA0B4, type = "s32", size = 0x4, source = "12-bit turn angle of the shisu base model: each frame adds 0x20, and a stop snaps it to a multiple of 0x40." }
-D_801DA0F4 = { addr = 0x801DA0F4, type = "s32", size = 0x4, source = "Scratch word assigned the second scroll x value by func_801D27BC. Size: the gap to the next row, an upper bound." }
-D_801DA0F8 = { addr = 0x801DA0F8, type = "s32", size = 0x8, source = "Scratch word assigned the second scroll y value by func_801D27BC. Size: the gap to the next row, an upper bound." }
+g_ShisuToppingX = { addr = 0x801DA0F4, type = "s32", size = 0x4, source = "Shisu_InitModels sets Actor.pos.x.fixed of the topping model." }
+g_ShisuToppingY = { addr = 0x801DA0F8, type = "s32", size = 0x4, source = "Shisu_InitModels sets Actor.pos.y.fixed of the topping model." }
 g_ShisuToppingScale = { addr = 0x801DA100, type = "u32", size = 0x4, source = "Scale of the shisu topping model, g_ShisuScales[topping_size]." }
-D_801DA108 = { addr = 0x801DA108, type = "u8", size = 0x8, source = "Scratch byte cleared by func_801D27BC during the second scroll-height setup. Size: the gap to the next row, an upper bound." }
+g_ShisuToppingScaleFlag = { addr = 0x801DA108, type = "u8", size = 0x1, source = "Shisu_InitModels sets Actor.scale_flag of the topping model." }
 D_801DA110 = { addr = 0x801DA110, type = "s32", size = 0x4, source = "Scratch word assigned the record value read by func_801D27BC during the second setup." }
 D_801DA114 = { addr = 0x801DA114, type = "s32", size = 0x4, source = "Scratch pointer assigned and reloaded by func_801D27BC during the second scroll-height setup." }
 g_ShisuTopping = { addr = 0x801DA11D, type = "s8", size = 0x3, source = "The topping model's red, green and blue tint; horseradish used shifts it while drawing." }
 g_ShisuToppingR = { addr = 0x801DA11D, type = "u8", size = 0x1, alias = true, source = "The topping model's red tint as its own global, for func_801D2ADC; the same byte as g_ShisuTopping[0]." }
 g_ShisuToppingG = { addr = 0x801DA11E, type = "u8", size = 0x1, alias = true, source = "The topping model's green tint as its own global, for func_801D2ADC; the same byte as g_ShisuTopping[1]." }
 g_ShisuToppingB = { addr = 0x801DA11F, type = "u8", size = 0x1, alias = true, source = "The topping model's blue tint as its own global, for func_801D2ADC; the same byte as g_ShisuTopping[2]." }
-D_801DA124 = { addr = 0x801DA124, type = "s32", size = 0x4, source = "Scratch word cleared by func_801D27BC during the second scroll-height setup." }
-D_801DA128 = { addr = 0x801DA128, type = "s32", size = 0x4, source = "Scratch word cleared by func_801D27BC during the second scroll-height setup. Size: the gap to the next row, an upper bound." }
+g_ShisuToppingAngleX = { addr = 0x801DA124, type = "s32", size = 0x4, source = "Shisu_InitModels sets Actor.angle.x of the topping model." }
+g_ShisuToppingAngleY = { addr = 0x801DA128, type = "s32", size = 0x4, source = "Shisu_InitModels sets Actor.angle.y of the topping model." }
 g_ShisuToppingAngle = { addr = 0x801DA12C, type = "s32", size = 0x4, source = "12-bit turn angle of the shisu topping model: each frame adds or subtracts 0x20, and a stop snaps it to a multiple of 0x40." }
 D_801F501C = { addr = 0x801F501C, type = "s32", size = 0x4, source = "Pointer cell read by func_801D27BC; its value points to the record whose words 1 and 3 the function reads." }

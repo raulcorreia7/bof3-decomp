@@ -86,6 +86,7 @@ CLANG = os.environ.get("CHECK_KEPT_CLANG", "clang")
 SDK_DIRS = ("include/platform/psx/psyq/", "include/psyq/")
 CLANG_FLAGS = [
     "--target=mipsel-unknown-elf",
+    "-DPSX_ABI=1",
     "-fsyntax-only",
     "-ferror-limit=0",
     "-Wno-everything",

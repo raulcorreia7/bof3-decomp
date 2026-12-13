@@ -11,6 +11,22 @@
 
 /* The sound system: the sequence formats, the SE programs and the sound engine's resident state. */
 
+/* SND_Init sets the volume of channels 16 through 23 as a group. */
+enum {
+    SND_RESERVED_VOICE_FIRST = 16,
+    SND_VOICE_COUNT          = 24,
+    SND_VOLUME_MAX           = 0x3FFF
+};
+
+/* D_80149010 */
+extern u16 g_SndVoicePan[SND_VOICE_COUNT];
+/* D_80149040 */
+extern u16 g_SndVoiceTargetPan[SND_VOICE_COUNT];
+/* D_80149070 */
+extern u16 g_SndVoicePanPosition[SND_VOICE_COUNT];
+/* D_8018E140 */
+extern s32 g_SndVoiceStatus[SND_VOICE_COUNT];
+
 /* The XA streaming state block (flush before g_EmiStreamMode). */
 typedef struct SndXAState {
     s32    start_sector;      /* 0x00 - g_SndXAStartSector */
@@ -122,7 +138,7 @@ ASSERT_SIZE(SndVoiceMixer, 0xF0);
 
 /* D_80145029 */
 FAKE_ALIAS_DECL(u8 g_SndBGMId); /* active row of the BGM selection table (g_BGMTracks) */
-/* D_80181E8C */
+/* D_80181EB8 */
 #ifdef FAKE_DECL_BGM_TRACKS_NONCONST
 extern PORT(const) BGMTrack g_BGMTracks[BGM_TRACK_COUNT];
 #else

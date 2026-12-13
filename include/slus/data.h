@@ -103,6 +103,8 @@ FAKE_ALIAS_DECL(volatile u8 D_80148627);
 extern u8 g_ConfigSelect[2];
 /* D_80148656 */
 extern u8 g_InoculationState[8];
+/* The signed party selection shares the first inoculation byte. */
+FAKE_ALIAS_DECL(s8 g_PartyCursor);
 FAKE_ALIAS_DECL(s8 D_80148658);
 FAKE_ALIAS_DECL(s8 D_8014865B);
 extern u8         D_80148698;
@@ -172,13 +174,15 @@ extern u8              D_8014933C;
 extern u8              g_AreaHeightOffsetEnabled;
 extern AreaLoad* const g_AreaLoads[AREA_COUNT]; /* 0x8017F974 */
 extern const u8        g_UIIconClutColumns[0x18];
+/* Constant storage. A const-qualified import lets GCC 2.7.2 merge retail slot loads. */
 /* D_80181B10 */
 extern PORT(const) u8 g_CharSlot[12];
 /* D_80181B88 */
 extern const u8         g_AreaClimbRiseSteps[12];
 /* D_80181BD4 */
 extern const u8         g_RouteSpeedScale[]; /* 0x80181BD4 */
-extern const ScriptList D_80181E40[15];      /* 0x80181E40 */
+/* D_80181E40 */
+extern const ScriptList g_AreaMusicChoices[15]; /* 0x80181E40 */
 
 /* D_80143F22 */
 extern s16      g_EncounterSteps;
@@ -194,7 +198,7 @@ extern u8       D_801F294E;
  * exe/slus_004_22@0x801749E8) and VSyncCallback 0x14, called with (4,
  * callback); see IntrDispatch in sys/intr.h.
  *
- * _spu_RXX and D_80183AC4 point at SPU registers 0x1F801C00 and
+ * _spu_RXX and g_SpuDelayRegister point at 0x1F801C00 and
  * 0x1F801014 (u16 array read at exe/slus_004_22@0x801690F8, u32
  * read-modify-write at @0x80168E68). D_80184448 and D_8018444C are the sound
  * callbacks the engine installs (0x8016C548 sits in the image, the second is

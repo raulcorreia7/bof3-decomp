@@ -102,7 +102,7 @@ MATCH void Menu_BateEquipChooseItem(void) {
 
 /* func_801D153C */
 MATCH void Menu_RunBateStep2Sub2(void) {
-    SYS_DISPATCH_BYTE(g_MenuBateStep2Sub2StepHandlers, D_80148652);
+    SYS_DISPATCH_BYTE(g_MenuBateStep2Sub2StepHandlers, g_MenuPhaseState);
 }
 
 /* func_801D1578 */
@@ -115,17 +115,17 @@ MATCH void Menu_BateFadeOutCountdown(void) {
     *timer = count;
     if (count == 0) {
         UI_ModeSet(UI_MODE_FAST_FADE_OUT);
-        D_80148652 += 1;
+        g_MenuPhaseState += 1;
     }
 }
 
 /* func_801D15E4 */
 MATCH void Menu_BateFadeOutEnd(void) {
     if (WINDOW_EFFECT_IDLE()) {
-        D_80148654 = 0;
-        D_80148650 = 1;
-        D_80148651 = 0;
-        D_80148652 = 0;
+        D_80148654         = 0;
+        g_MenuPhaseStep    = 1;
+        g_MenuPhaseSubStep = 0;
+        g_MenuPhaseState   = 0;
         strncpy(D_80144DE4, D_801D86F0, 5);
         return;
     }
@@ -171,21 +171,21 @@ MATCH static void Menu_BateDrawEquipPreview(s32 panel_x, s32 panel_y, u8 categor
         row     = i * 13 + 0x13;
         value_y = top + row;
         UI_TextDraw((s16)(panel_x + 5), value_y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, D_801D8744[i]);
-        sprintf(g_UITextFormatBuffer, g_BateEquipStatFormat, current[i]);
+        TEXT_Format(g_UITextFormatBuffer, g_BateEquipStatFormat, current[i]);
         row     = i * 13 + 0x15;
         trial_y = top + row;
         UI_TextDrawGlyphString((s16)(left + 0x29), trial_y, UI_TEXT_NORMAL, g_UITextFormatBuffer);
         if ((u8)Item_CanEquip(0, (category == 1) ? EQUIP_SLOT_WEAPON : EQUIP_SLOT_ARMOR, category, item_id)) {
-            sprintf(g_UITextFormatBuffer, g_BateEquipStatFormat, g_BateEquipPreviewStats[i]);
+            TEXT_Format(g_UITextFormatBuffer, g_BateEquipStatFormat, g_BateEquipPreviewStats[i]);
             UI_TextDrawGlyphString((s16)(panel_x + 0x59), trial_y, change[i], g_UITextFormatBuffer);
         } else {
-            sprintf(g_UITextFormatBuffer, g_BateEquipUnavailable);
+            TEXT_FormatLiteral(g_UITextFormatBuffer, g_BateEquipUnavailable);
             UI_TextDrawGlyphString((s16)(panel_x + 0x59), trial_y, UI_TEXT_NORMAL, g_UITextFormatBuffer);
         }
     }
     UI_WindowDrawOutline((s16)(left + BATE_EQUIP_OUTLINE_INSET_X), (s16)(top + 0x49), 0x88, 0x52,
                          UI_WINDOW_OUTLINE_OPEN_ALL | UI_WINDOW_OUTLINE_BLEND);
-    sprintf(g_UITextFormatBuffer, g_BateUnequipped);
+    TEXT_FormatLiteral(g_UITextFormatBuffer, g_BateUnequipped);
     for (i = 0, icon_y = top + 0x51; i < EQUIP_SLOT_COUNT; i++) {
         UI_IconDraw((u16)(left + 6), (u16)(icon_y + i * 13), D_801D8754[i], 0);
         if (i != EQUIP_SLOT_WEAPON && i != EQUIP_SLOT_ARMOR) {
@@ -355,12 +355,12 @@ MATCH static void Menu_BateSetEquipability(void) {
 
 /* func_801D2070 */
 MATCH void Menu_RunBateStep3(void) {
-    SYS_DISPATCH_BYTE(g_MenuBateStep3StepHandlers, D_80148651);
+    SYS_DISPATCH_BYTE(g_MenuBateStep3StepHandlers, g_MenuPhaseSubStep);
 }
 
 /* func_801D20AC */
 MATCH void Menu_RunBateStep3Sub0(void) {
-    SYS_DISPATCH_BYTE(g_MenuBateStep3Sub0StepHandlers, D_80148652);
+    SYS_DISPATCH_BYTE(g_MenuBateStep3Sub0StepHandlers, g_MenuPhaseState);
 }
 
 /* func_801D20E8 */
@@ -368,7 +368,7 @@ MATCH void Menu_StartFadeIn_801D20E8(void) {
     u8* count;
 
     UI_ModeSet(UI_MODE_FAST_FADE_IN);
-    count = &D_80148652;
+    count = &g_MenuPhaseState;
     *count += 1;
 }
 
@@ -378,9 +378,9 @@ MATCH void Menu_BateStatsOpen(void) {
     func_801D2304(0x37, 0x37);
     if (WINDOW_EFFECT_IDLE()) {
         Menu_BateStatsInit();
-        D_80148658 = 0;
-        D_80148652 = 0;
-        D_80148651 += 1;
+        D_80148658       = 0;
+        g_MenuPhaseState = 0;
+        g_MenuPhaseSubStep += 1;
     }
 }
 
@@ -405,17 +405,17 @@ MATCH void Menu_BateStatsCount(void) {
         (*stat)++;
     } else if (LOBU(g_PadStates[0].pressed) != 0) {
         UI_ModeSet(UI_MODE_FAST_FADE_OUT);
-        D_80148651++;
+        g_MenuPhaseSubStep++;
     }
 }
 
 /* func_801D2298 */
 MATCH void Menu_BateStatsEnd(void) {
     if (WINDOW_EFFECT_IDLE()) {
-        D_80148654 = 0;
-        D_80148650 = 1;
-        D_80148651 = 0;
-        D_80148652 = 0;
+        D_80148654         = 0;
+        g_MenuPhaseStep    = 1;
+        g_MenuPhaseSubStep = 0;
+        g_MenuPhaseState   = 0;
         return;
     }
     Menu_DrawClutStrip(g_SaveData.window_clut);
@@ -448,11 +448,11 @@ MATCH static void func_801D2304(s32 x, s32 y) {
                     UI_MessageGetText(MSG_SYSTEM_SUCCESSFUL_BLOCKS + row_id));
         UI_TextDraw((s16)(left + BATE_RESULTS_GAIN_X), (s16)(top + label_y), UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
                     UI_MessageGetText(MSG_SYSTEM_DEFENSE + row_id));
-        sprintf(g_UITextFormatBuffer, g_BateTrainingTallyFormat, g_BateTrainingShown[i]);
+        TEXT_Format(g_UITextFormatBuffer, g_BateTrainingTallyFormat, g_BateTrainingShown[i]);
         value_offset = line + BATE_RESULTS_NUMBER_Y;
         value_y      = top + value_offset;
         UI_TextDrawASCII((s16)(left + BATE_RESULTS_NUMBER_X), value_y, UI_TEXT_NORMAL, g_UITextFormatBuffer);
-        sprintf(g_UITextFormatBuffer, g_BateTrainingGainFormat, g_BateTrainingShown[i + BATE_RESULTS_ROW_COUNT]);
+        TEXT_Format(g_UITextFormatBuffer, g_BateTrainingGainFormat, g_BateTrainingShown[i + BATE_RESULTS_ROW_COUNT]);
         UI_TextDrawASCII((s16)(left + BATE_RESULTS_GAIN_X), value_y, UI_TEXT_NORMAL, g_UITextFormatBuffer);
         Menu_BateDrawTick((s16)(left + BATE_RESULTS_GAIN_X), value_y);
         i += 1;
@@ -578,7 +578,8 @@ const u8   D_801D0D64[4]                = {0, 0, 0, 0};
 /* func_801D7AD0 */
 #include "overlays/menu/shared/Menu_DrawEquipChoiceWindow.inc.c"
 
-#include "overlays/menu/shared/SAVE_DrawSlotRow.inc.c"
+static void SAVE_DrawSlot(u8 index, s32 left, s32 top, SaveSlotRow* slot);
+#include "overlays/menu/shared/SAVE_DrawSlot.inc.c"
 
 #include "overlays/menu/shared/SAVE_DrawPortTabs.inc.c"
 

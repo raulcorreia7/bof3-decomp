@@ -160,9 +160,9 @@ def test_the_host_sdk_spells_the_ps1_long_as_32_bits_and_keeps_tag_cells() -> No
         '#define gte_ldv0( r0 ) __asm__ volatile ( \\\n\t"lwc2 $0, 0(%0)" : : "r"(r0))\n'
         '#define gte_rtps() __asm__ volatile ( "nop" )\n'
     )
-    assert "psx_long_t vx; psx_ulong_t mask;" in text
+    assert "int32_t vx; uint32_t mask;" in text
     assert "O_TAG tag;" in text
-    assert "extern psx_long_t RotTransPers(SVECTOR *v0, psx_long_t *sxy);" in text
+    assert "extern int32_t RotTransPers(SVECTOR *v0, int32_t *sxy);" in text
     assert "#define gte_ldv0( r0 ) ((void)(r0))" in text
     assert "#define gte_rtps() ((void)0)" in text
     assert "__asm__" not in text
@@ -177,6 +177,9 @@ def test_host_sdk_leaves_stddef_to_the_compiler(tmp_path) -> None:
     # Reuse an output directory from a previous generation.
     (tmp_path / "stddef.h").write_text("#error stale SDK header\n")
     emit_host_psyq_headers(repo_layout().root, tmp_path)
+    assert "memcpy(void *, const void *, size_t)" in (tmp_path / "memory.h").read_text(
+        encoding="latin-1"
+    )
     subprocess.run(
         ["cc", "-std=gnu90", "-isystem", str(tmp_path), "-fsyntax-only", "-xc", "-"],
         input="""#include <memory.h>
@@ -190,6 +193,74 @@ typedef char offset[(offsetof(struct pair, b) == sizeof(int)) ? 1 : -1];
         text=True,
         check=True,
     )
+
+
+def test_host_sdk_gpu_tags_keep_links_lengths_and_commands_separate(tmp_path) -> None:
+    import subprocess
+
+    from build.native import emit_host_psyq_headers
+
+    root = repo_layout().root
+    headers = emit_host_psyq_headers(root, tmp_path / "psyq")
+    probe = tmp_path / "gpu-tag"
+    subprocess.run(
+        [
+            "cc",
+            "-std=gnu90",
+            "-O2",
+            "-DTARGET_PSX=0",
+            "-D_LANGUAGE_C",
+            "-I",
+            str(root / "include"),
+            "-isystem",
+            str(headers),
+            "-o",
+            str(probe),
+            "-xc",
+            "-",
+        ],
+        input="""#include "platform/platform.h"
+
+s32 GetGraphType(void) { return 0; }
+
+int main(void) {
+    struct { OT_TYPE link; uintptr_t marker; } ot = {0, 0x12345678};
+    SPRT sprite = {0};
+    POLY_FT4 quad = {0};
+    DR_TPAGE page = {0};
+
+    setSprt(&sprite);
+    if (sprite.code != 0x64 || getcode(&sprite) != 0x64 || getlen(&sprite) != 4)
+        return 1;
+    setPolyFT4(&quad);
+    setSemiTrans(&quad, 1);
+    if (quad.code != 0x2e || getlen(&quad) != 9)
+        return 2;
+
+    termPrim(&ot.link);
+    addPrim(&ot.link, &quad);
+    addPrim(&ot.link, &sprite);
+    if (ot.marker != 0x12345678 || nextPrim(&ot.link) != &sprite ||
+        getaddr(&sprite) != (uintptr_t)&quad || nextPrim(&sprite) != &quad)
+        return 3;
+    if (!isendprim(&quad) || getlen(&quad) != 9 || quad.code != 0x2e)
+        return 4;
+    setlen(&sprite, 255);
+    if (getaddr(&sprite) != (uintptr_t)&quad || getlen(&sprite) != 255 ||
+        sprite.code != 0x64)
+        return 5;
+
+    setaddr(&page, &sprite);
+    setDrawTPage(&page, 1, 1, 7);
+    if (nextPrim(&page) != &sprite || page.code[0] != 0xe1000607u || getlen(&page) != 1)
+        return 6;
+    return 0;
+}
+""",
+        text=True,
+        check=True,
+    )
+    subprocess.run([probe], check=True)
 
 
 def test_data_by_address_routes_through_the_slot_runtime_except_static_inits() -> None:
@@ -439,14 +510,13 @@ def test_state_regions_reset_data_and_bss_and_expose_pointer_spans(tmp_path) -> 
 
 
 def test_no_host_sdk_excludes_engine_sdk_units() -> None:
-    from build.native import SDK_UNIT_PREFIX, native_unit_rows
+    from build.native import SDK_UNIT_PREFIX, native_unit_rows, stub_text, unit_rows
 
     root = repo_layout().root
     with_sdk = [src for _, src, _ in native_unit_rows(root, host_sdk=True)]
     without_sdk = [src for _, src, _ in native_unit_rows(root, host_sdk=False)]
     sdk_units = sorted(s for s in with_sdk if s.startswith(SDK_UNIT_PREFIX))
     assert sdk_units == [
-        "src/engine/sdk/SpuGetKeyStatus.c",
         "src/engine/sdk/SpuInit.c",
         "src/engine/sdk/SsSetAutoKeyOffMode.c",
         "src/engine/sdk/SsUtAutoPan.c",
@@ -454,6 +524,12 @@ def test_no_host_sdk_excludes_engine_sdk_units() -> None:
         "src/engine/sdk/SsUtReverbOff.c",
         "src/engine/sdk/stup2.c",
     ]
+    hardware = SDK_UNIT_PREFIX + "SpuGetKeyStatus.c"
+    assert hardware in {src for _, src, _ in unit_rows(root)}
+    assert hardware not in with_sdk
+    stub = stub_text(root, ["exe/slus_004_22"])
+    assert "int SpuGetKeyStatus(unsigned int voices)" in stub
+    assert "void SpuGetKeyStatus" not in stub
     assert not any(s.startswith(SDK_UNIT_PREFIX) for s in without_sdk)
     assert len(with_sdk) - len(without_sdk) == len(sdk_units)
 
@@ -609,6 +685,8 @@ def test_matching_rejects_host_hooks() -> None:
 
     for header, override in (
         ("runtime", "HOOK_RESUME_SITE(site)=save(site)"),
+        ("runtime", "DECOMP_ON_FIELD_CAMERA(f,a,s,c,x,y,z)=observe(c)"),
+        ("runtime", "DECOMP_RESET_FIELD_CAMERA()=reset()"),
         ("overlay", "DECOMP_EMI_LOAD_ENTRY(arg,first,size)=1"),
         ("viewport", "DECOMP_FEATURE_WIDESCREEN=1"),
     ):
@@ -656,18 +734,42 @@ int main(void) {
         assert(sprite.header.flags == !drawn);
     }
     assert(DECOMP_WS_RING_INSET(4) == 4);
+    /* Bridge clouds and both desert sky layers scroll in 256-pixel tiles. */
+    assert(DECOMP_WS_CLOUD_START() == 0);
+    for (x = 0; x <= 120; ++x) {
+        int phase;
+        left = -x;
+        right = SCREEN_WIDTH + x;
+        for (phase = 0; phase < 256; ++phase) {
+            assert(phase + (DECOMP_WS_CLOUD_START() - 1) * 256 <= left);
+            assert(phase + 2 * 256 >= right);
+        }
+        assert(DECOMP_WS_LEFT_IF(1, 0) == left);
+        assert(DECOMP_WS_RIGHT_IF(1, 320) == right);
+        assert(DECOMP_WS_LEFT_IF(0, 60) == 60);
+        assert(DECOMP_WS_RIGHT_IF(0, 260) == 260);
+    }
     left = -40;
     right = 361;
     left_calls = right_calls = 0;
-    assert(DECOMP_WS_RING_INSET(4) == 2);
+    assert(DECOMP_WS_RING_INSET(4) == 1);
     assert(left_calls == 1 && right_calls == 1);
     assert(DECOMP_WS_RING_INSET(1) == 0);
+    /* Both extra flanks skip the gameplay RNG. The original columns still consume it. */
+    for (x = 0; x < 26; ++x) {
+        assert(DecompWs_MarginRecord(x, 1, 4, 0, 28) == (x < 3 || x >= 23));
+        assert(!DecompWs_MarginRecord(x, 1, 1, 0, 28));
+    }
+    for (x = 0; x < 28; ++x) {
+        assert(DecompWs_MarginRecord(x, 0, 4, 1, 28) == (x < 2 || x >= 26));
+        assert(!DecompWs_MarginRecord(x, 0, 1, 1, 28));
+    }
     left_calls = right_calls = 0;
-    assert(!DECOMP_WS_CELL_CULL_X(-90));
+    assert(!DECOMP_WS_CELL_CULL_X(-137));
     assert(left_calls == 1 && right_calls == 1);
-    assert(DECOMP_WS_CELL_CULL_X(-91));
-    assert(!DECOMP_WS_CELL_CULL_X(411));
-    assert(DECOMP_WS_CELL_CULL_X(412));
+    assert(DECOMP_WS_CELL_CULL_X(-138));
+    assert(!DECOMP_WS_CELL_CULL_X(458));
+    assert(DECOMP_WS_CELL_CULL_X(459));
     draw(-104, 304);
     assert(drawn && sprite.header.flags);
     draw(-105, 304);
@@ -712,7 +814,10 @@ def test_clang_searches_the_unit_directory_from_the_source_manifest(tmp_path) ->
     headers = tmp_path / "headers"
     headers.mkdir()
     (headers / "unit_private.h").write_text("int value;\n")
-    (native / "unit.c").write_text('#include "unit_private.h"\n')
+    (native / "clang.rsp").write_text("-DTARGET_PSX=0\n")
+    (native / "unit.c").write_text(
+        '#include "unit_private.h"\nint target = TARGET_PSX;\n'
+    )
     (native / "sources.tsv").write_text(f"unit.c\t{headers}\timage\n")
     assert main(["native_clang.py", str(tmp_path)]) == 0
 

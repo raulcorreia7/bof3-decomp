@@ -1,5 +1,6 @@
 /* The memory card access routines of the save overlay. */
 #include "start_09.h"
+#include "platform/card.h"
 
 static void SAVE_PollCard(void);
 static void SAVE_PollSoftwareEvents(void);
@@ -264,7 +265,7 @@ MATCH static void SAVE_BuildFileHeader(s8 block_entry, s8 type, char* title) { /
     for (i = 0; i < SAVE_RESERVE_SIZE; i++) {
         g_SaveHeader.reserve[i] = 0;
     }
-    strcpy(g_SaveHeader.title, title);
+    Psx_CopyCardTitle(g_SaveHeader.title, title, SAVE_TITLE_SIZE);
     g_SaveHeader.clut = *(SaveIconClut*)D_801EFE68;
     switch (type & BYTE_MASK) {
         case 17:
@@ -423,7 +424,7 @@ MATCH s32 SAVE_ScanDirectory(const char* prefix, u8 length) { /* func_801EFCA8 *
     }
     if (firstfile(pattern, &dir) == &dir) {
         do {
-            if (strncmp(prefix, s_CardNames.wildcard, 1) == 0 || strncmp(dir.name, prefix, length) == 0) {
+            if (TEXT_CompareN(prefix, s_CardNames.wildcard, 1) == 0 || TEXT_CompareN(dir.name, prefix, length) == 0) {
                 strcpy(g_SaveCardDirectory[i].name, dir.name);
                 g_SaveCardDirectory[i].size = dir.size;
                 i++;

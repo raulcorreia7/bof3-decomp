@@ -159,7 +159,7 @@ MATCH static void func_801F30E8(s16 x0, s16 y0, s16 x1, s16 y1) {
     line->g0 = D_801F6B70;
     setXY2(line, x0, y0, x1, y1);
     line->b0 = D_801F6B74;
-    GFX_AddPrim(GFX_LAYER_UI, 16);
+    GFX_AddPrim(GFX_LAYER_UI, sizeof(LINE_F2));
 }
 
 /* func_801F3198 */
@@ -363,7 +363,7 @@ MATCH static void Area_LighthousePlotPoint(Pos2* pos, u8 shade) {
     PSX_SET_SEMI_TRANSPARENT(tile);
     setXY0(tile, pos->vx, pos->vy);
     setRGB0(tile, shade, shade, shade);
-    GFX_AddPrim(GFX_LAYER_UI, 12);
+    GFX_AddPrim(GFX_LAYER_UI, sizeof(TILE_1));
 }
 
 /* func_801F3BC4 */
@@ -377,7 +377,7 @@ MATCH static void Area_LighthouseFillRect(s16 x, s16 y, s16 w, s16 h) {
     setXY0(tile, x, y);
     setWH(tile, w, h);
     tile->b0 = D_801F6B74;
-    GFX_AddPrim(GFX_LAYER_UI, 16);
+    GFX_AddPrim(GFX_LAYER_UI, sizeof(TILE));
 }
 
 /* func_801F3C74 */
@@ -699,7 +699,7 @@ MATCH static void Area_LighthouseDrawSpark(void) {
     line->x1 = screen.vx;
     line->y1 = screen.vy;
     line->r0 = line->g0 = line->b0 = 0xC0;
-    GFX_AddPrim(GFX_LAYER_UI, 0x10);
+    GFX_AddPrim(GFX_LAYER_UI, sizeof(LINE_F2));
     PopMatrix();
 }
 
@@ -910,7 +910,7 @@ MATCH static void Area_LighthouseSlideDraw(void) {
     RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3],
                   (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3, &depth, &flag);
     Area_ApplyTileToQuad(AREA_SPIN_QUAD_WORD, prim, 1);
-    Area_CellAddPrim(0x5D0000, 0x340000, 0, 0x28);
+    Area_CellAddPrim(0x5D0000, 0x340000, 0, sizeof(POLY_FT4));
 }
 
 /* func_801F5608 */
@@ -1405,8 +1405,12 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        &g_AreaSteps[2],
                        NULL};
 
-u8 D_801F6B14[100] = {51, 29, 7,  5,  25, 29, 7,  6,   2,  0,  3,  0,  4,  0,  5,  0,  6,  0,   255, 255,
-                      28, 28, 58, 28, 44, 48, 20, 0,   20, 20, 40, 20, 40, 38, 18, 0,  28, 28,  58,  28,
-                      48, 38, 18, 0,  28, 28, 48, 28,  48, 34, 20, 0,  24, 28, 44, 28, 48, 34,  20,  0,
-                      28, 28, 48, 28, 48, 38, 20, 0,   28, 28, 48, 28, 48, 38, 20, 0,  0,  244, 16,  0,
-                      10, 0,  12, 0,  10, 0,  97, 107, 0,  0,  0,  0,  0,  0,  0,  0,  0,  0,   0,   0};
+u8 D_801F6B14[8] = {51, 29, 7, 5, 25, 29, 7, 6};
+
+/* D_801F6B1C */
+u16 g_AreaAnswerMessages[6] = {2, 3, 4, 5, 6, 0xFFFF};
+
+u8 D_801F6B28[80] = {28, 28, 58, 28, 44, 48, 20, 0,   20, 20, 40, 20, 40, 38, 18, 0,  28, 28,  58, 28,
+                     48, 38, 18, 0,  28, 28, 48, 28,  48, 34, 20, 0,  24, 28, 44, 28, 48, 34,  20, 0,
+                     28, 28, 48, 28, 48, 38, 20, 0,   28, 28, 48, 28, 48, 38, 20, 0,  0,  244, 16, 0,
+                     10, 0,  12, 0,  10, 0,  97, 107, 0,  0,  0,  0,  0,  0,  0,  0,  0,  0,   0,  0};

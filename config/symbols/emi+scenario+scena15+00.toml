@@ -1,11 +1,11 @@
 ["emi/scenario/scena15/00"]
 g_SceneOverlayHeader = { addr = 0x801F6C00, type = "u32", size = 0x4, source = "the overlay prologue every overlay starts with, as the menu and commu images" }
-jtbl_801F6C04 = { addr = 0x801F6C04, type = "Callback", size = 0x68, source = "The switch table of func_801FA9DC: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6C6C = { addr = 0x801F6C6C, type = "Callback", size = 0x18, source = "The switch table of func_801FADFC: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6C84 = { addr = 0x801F6C84, type = "Callback", size = 0xD8, source = "The switch table of func_801FAFA8: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6D5C = { addr = 0x801F6D5C, type = "Callback", size = 0x68, source = "The switch table of func_801FB788: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6DC4 = { addr = 0x801F6DC4, type = "Callback", size = 0x98, source = "The switch table of func_801FC1D8: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6E5C = { addr = 0x801F6E5C, type = "Callback", size = 0xDC, source = "The switch table of func_801FCBAC: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801F6C04 = { addr = 0x801F6C04, type = "Callback", size = 0x68, source = "Scene_RunDesertGuide checks 26 entries at 0x801FA9EC before the indexed jump." }
+jtbl_801F6C6C = { addr = 0x801F6C6C, type = "Callback", size = 0x18, source = "Scene_RunSampleFight checks 6 entries at 0x801FAE08 before the indexed jump." }
+jtbl_801F6C84 = { addr = 0x801F6C84, type = "Callback", size = 0xD4, source = "Scene_RunStationVisions checks 53 entries at 0x801FAFB8 before the indexed jump." }
+jtbl_801F6D5C = { addr = 0x801F6D5C, type = "Callback", size = 0x64, source = "Scene_CharacterSwapRun checks 25 entries at 0x801FB798 before the indexed jump." }
+jtbl_801F6DC4 = { addr = 0x801F6DC4, type = "Callback", size = 0x94, source = "Scene_TeepoMyriaFightsRun checks 37 entries at 0x801FC1F0 before the indexed jump." }
+jtbl_801F6E5C = { addr = 0x801F6E5C, type = "Callback", size = 0xDC, source = "Scene_RunMyriaBattle checks 55 entries at 0x801FCBBC before the indexed jump." }
 Scene_DispatchEntity = { addr = 0x801F6F38, type = "func", source = "dispatches a scene entity by its callback index" }
 func_801F6F40 = { addr = 0x801F6F40, type = "func", alias = true, source = "Scene_DispatchEntity+0x8, after its g_Self load; the start the split used before the function was moved back to that load" }
 Scene_InitTaskArea = { addr = 0x801F6F7C, type = "func", source = "sets the task screen position and timer, clears the work column and advances the task mode" }
@@ -101,8 +101,8 @@ g_SampleEncounters = { addr = 0x801FE608, type = "u8", size = 0x64, source = "Te
 g_SceneFrameHandlers = { addr = 0x801FE66C, type = "Callback", size = 0xC, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
 g_SceneStateHandlers = { addr = 0x801FE678, type = "Callback", size = 0x1C, source = "table of Scene_ModeRun" }
 g_MyriaActorSpawns = { addr = 0x801FE694, type = "u8", size = 0x34, source = "Spawn records for Nina, Momo, and Peco field actors in Myria's Room, followed by party spawns and shake offsets." }
-g_MyriaPartySpawns = { addr = 0x801FE6C8, type = "u8", size = 0x20, source = "Spawn records for Rei and Garr party actors inside g_MyriaActorSpawns. Size: the gap to the next row, an upper bound." }
-g_SceneShakeOffsets = { addr = 0x801FE6E8, type = "s8", size = 0x4, source = "Four-step vertical camera shake offset pattern inside g_MyriaActorSpawns. Size: the gap to the next row, an upper bound." }
+g_MyriaPartySpawns = { addr = 0x801FE6C8, type = "u8", size = 0x20, source = "The two 16-byte spawn records for Rei and Garr in scene_frame_handlers.c." }
+g_SceneShakeOffsets = { addr = 0x801FE6E8, type = "s8", size = 0x4, source = "The four signed camera shake offsets in scene_frame_handlers.c." }
 g_SceneActorDispatch = { addr = 0x801FE6EC, type = "SceneActorCallback", size = 0x30, source = "scenario actor dispatch table" }
 g_CampCharacterIds = { addr = 0x801FE71C, type = "u8", size = 0x8, source = "Character IDs indexed by actor callback_index for desert camp companion dialogue." }
 g_Scenario15RunHandlers = { addr = 0x801FE724, type = "Callback", size = 0x10, source = "The 4-entry run callback table of scenario 15: D_801CD4C0[15] points at it." }

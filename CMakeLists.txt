@@ -155,7 +155,7 @@ if(HAVE_COMPILER)
 
   # The flags `check-plain` compiles with: the C flags without TARGET_PSX=1 and without the
   # assembler ones, which carry the source root.
-  string(JOIN " " PLAIN_FLAGS_STR ${CPP_INCLUDES} ${CC_TARGET} ${CC_OPT})
+  string(JOIN " " PLAIN_FLAGS_STR -DPSX_ABI=1 ${CPP_INCLUDES} ${CC_TARGET} ${CC_OPT})
   file(WRITE "${BLD}/plain-flags.txt" "${PLAIN_FLAGS_STR}\n")
 
   # The project C flags for one-off compiles and decomp.me.
@@ -497,7 +497,7 @@ if(HAVE_GAME)
       set(folder "build/disc/${emi_stem}")
       string(REPLACE "/" "+" emi_flat "${emi}")
       set(pack_cmd "${VENV_PYTHON}" "${TOOLS}/build/disc.py" pack "${folder}" --output "${BLD}/archive+${emi_flat}")
-      set(pack_deps "${ROOT}/${folder}/emi.json")
+      set(pack_deps "${ROOT}/${folder}/emi.json" "${TOOLS}/build/disc.py" "${TOOLS}/bof3/emi/archive.py")
       foreach(entry IN LISTS "ARCHIVE_SLOTS_${emi_flat}")
         string(REPLACE "|" ";" slot_pair "${entry}")
         list(GET slot_pair 0 slot_id)

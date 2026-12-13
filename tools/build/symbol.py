@@ -77,7 +77,14 @@ def _sizes(ctx: Context, args: argparse.Namespace) -> int:
     tables = load(root)
     before = coverage(tables)
     wanted = {
-        image: [e for e in rows if e.type != "func" and not (e.type and e.size)]
+        image: [
+            e
+            for e in rows
+            if e.type != "func"
+            and (
+                not e.type or not e.size or INFERRED in e.source or e.type == "Callback"
+            )
+        ]
         for image, rows in tables.items()
     }
     jobs = []
@@ -107,6 +114,7 @@ def _sizes(ctx: Context, args: argparse.Namespace) -> int:
                 outcome["size differs"].append(
                     f"{image} {e.name}: row 0x{e.size:X}, C 0x{d.size:X}"
                 )
+                continue
             change = {
                 "type": None if e.type else d.type,
                 "size": None if e.size else d.size,

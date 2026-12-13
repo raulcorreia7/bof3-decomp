@@ -63,7 +63,8 @@ u8          Battle_SlotIsBlocked(u32 slot);
 /* func_800AFD9C */
 void        Battle_CenterCamera(void);
 u8          func_800AFF98(void);
-extern void func_801D8270(s32 x, s32 y);
+/* func_801D8270 */
+extern void Battle_DrawEventPanelFrame(s32 x, s32 y);
 /* func_801D9484 */
 void        Battle_OpenPanel(void);
 /* func_801D9DBC */
@@ -112,7 +113,8 @@ void Battle_EnemyUpdateRecoil(void);
 void Battle_EnemyUpdateCast(void);
 void Battle_EnemyUpdateAction(void);
 void Battle_EnemyRunEscapeStep(void);
-void func_801E5288(void);
+/* func_801E5288 */
+void Battle_EnemyReact(void);
 void Battle_EnemyDoNothing(void);
 /* func_801E52F0 */
 void Battle_PlayEnemySE(u16 se_id);

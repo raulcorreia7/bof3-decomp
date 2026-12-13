@@ -191,10 +191,9 @@ MATCH void Boss_InitDropProjectile(void) {
 MATCH void Boss_FallDropProjectile(void) {
     COORD_INT(SELF(PartyMember)->pos.z) += SELF(PartyMember)->vars[2];
     SELF(PartyMember)->vars[2] += SELF(PartyMember)->vars[5];
-    /* FAKE: the s16 return is read as s32; retail adds 0x180 to the raw register. */
+    /* At +0x48 retail adds 0x180 to the result instead of sign-extending it. */
     if (COORD_INT(SELF(PartyMember)->pos.z) <
-        ((s32 (*)(s32, s32))Area_HeightSample)(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed) +
-            0x180) {
+        FAKE_CALL_WORD2(Area_HeightSample)(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed) + 0x180) {
         SELF(PartyMember)->header.step++;
     }
 }
@@ -214,7 +213,7 @@ BossEnemyScriptByte g_BossEnemyActions[12] = {0x00, 0x06, 0x00, 0x06, 0x02, 0x06
 Callback g_BossModeHandlers[12] = {Boss_InitEnemyAction,      Battle_EnemyDoNothing,       Battle_EnemyRequestStance,
                                    Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
                                    Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,      Battle_EnemyUpdateAction,
-                                   Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
+                                   Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       Battle_EnemyReact};
 
 /* D_800C20C0 */
 Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C1920, Boss_DoNothing_800C1928};

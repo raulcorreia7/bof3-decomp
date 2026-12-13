@@ -47,7 +47,7 @@ ASSERT_PSX_OFFSET(AreaEncounterScratch, party_slot_order, 0x90);
 ASSERT_PSX_OFFSET(AreaEncounterScratch, average_height, 0x94);
 ASSERT_PSX_SIZE(AreaEncounterScratch, 0x98);
 
-/* NOTE: retail reads the window style byte at 0x80144952 signed (`lb`) in UI_PanelUpdateTask and UI_WindowDrawFrame and unsigned (`lbu`) in func_801999F8 and UI_WindowDrawOutline, so exports.h keeps u8 and only the signed readers view it as s8. */
+/* NOTE: retail reads the window style byte at 0x80144952 signed (`lb`) in UI_PanelUpdateTask and UI_WindowDrawFrame and unsigned (`lbu`) in UI_DrawItemListPanel and UI_WindowDrawOutline, so exports.h keeps u8 and only the signed readers view it as s8. */
 #define GAME_WINDOW_STYLE        ((s8)g_SaveData.window_style)
 
 /* FAKE: the game images call Area_CellGetCode as s32(s16, s16) and truncate at the call; the area images pass s32 coordinates untruncated, so one prototype cannot serve both (an s16 prototype changes 11 area images). */
@@ -298,7 +298,8 @@ extern u8                         s_ScriptCopyBlock[16]; /* 0x8018216C */
 extern const ScriptOpCallback     g_AreaScriptTests[17]; /* 0x8018217C */
 /* D_801821C0 */
 extern ScriptVarOpCallback        g_ScriptFlowOperandHandlers[];
-extern char                       D_80195858[]; /* 0x80195858 */
+/* D_80195858 */
+extern char                       g_ItemCapacityFormat[]; /* 0x80195858 */
 /* D_80195860 */
 extern char                       g_ActorValueDigitsFormat[]; /* 0x80195860 */
 /* D_80195ED4 */
@@ -338,8 +339,6 @@ void func_80117610(void);
 void func_80117A30(void);
 void func_80117BF4(void);
 void func_8015A7E8(void);
-/* The retail callers pass the id unnarrowed; the shared prototype narrows it. */
-#define Actor_SpawnAt ((s32 (*)())Actor_SpawnAt)
 void func_80164020(s32 stream_id, s32 mode);
 void func_80167910(void);
 
@@ -353,7 +352,8 @@ void    Game_CameraOrbitByPad(void);
 void    Area_RunScenarioFrame(void);
 /* func_80199398 */
 void    Game_RunFieldFrame(void);
-void    func_801999F8(MenuPanelTask* task);
+/* func_801999F8 */
+void    UI_DrawItemListPanel(MenuPanelTask* task);
 void    WorldMap_StepWalk(void);
 void    WorldMap_StepEntry(void);
 void    WorldMap_StepFlock(void);
@@ -424,8 +424,10 @@ void    func_8019F840(void);
 void    Actor_SelectModeFromParam(void);
 /* func_801A02E8 */
 void    Area_PickEntryRequestType(void);
-u8      func_801A0348(s16 map_x, s16 map_y);
-void    func_801A0380(s16 x, s16 y, u16 type);
+/* func_801A0348 */
+u8      Area_GetZoneType(s16 map_x, s16 map_y);
+/* func_801A0380 */
+void    Area_SelectEntryMusic(s16 x, s16 y, u16 type);
 /* func_801A17A0 */
 s32     Actor_StartMessage(ScriptState* entry_record);
 /* func_801A21EC */
@@ -525,8 +527,6 @@ void* Actor_FindExamineRecord(void);
 bool  Game_RequestInteract(void);
 /* func_801B6418 */
 void  Game_SetBattlefieldEntry(void);
-/* func_801B6470 */
-bool  func_801B6470(void);
 /* func_801B6674 */
 bool  Game_WorldMapRequest(void);
 /* func_801B9598 */

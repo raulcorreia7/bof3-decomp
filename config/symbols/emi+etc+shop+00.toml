@@ -2,8 +2,8 @@
 g_SaveBuffer = { addr = 0x800C1A00, alias = true, source = "The resident save image, a SaveData at PSX_ARENA_SAVE_IMAGE that code reaches through SAVE_IMAGE." }
 g_InoculationState = { addr = 0x80148656, type = "u8", size = 0x6, alias = true, source = "The inoculation screens' bytes from D_80148656: the member row, then five bytes on to the yes/no toggle D_8014865B that Menu_InoculationDrawCursor reads at state + 5." }
 jtbl_801D0C04 = { addr = 0x801D0C04, type = "Callback", size = 0x38, source = "The switch table of Shop_Equip: the jump targets of its jr dispatch." }
-jtbl_801D0C3C = { addr = 0x801D0C3C, type = "Callback", size = 0x40, source = "The switch table of func_801D543C: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801D0C7C = { addr = 0x801D0C7C, type = "Callback", size = 0x68, source = "The switch table of func_801D5E88: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801D0C3C = { addr = 0x801D0C3C, type = "Callback", size = 0x2C, source = "Menu_SaveReportResult checks 11 entries at 0x801D545C before the indexed jump." }
+jtbl_801D0C7C = { addr = 0x801D0C7C, type = "Callback", size = 0x18, source = "Menu_SaveWaitMessage checks 6 entries at 0x801D5E98 before the indexed jump." }
 g_MenuStatFormat = { addr = 0x801D0CE4, type = "char", size = 0x4, source = "Format string of the four stat values of the menu: Menu_DrawStatPanel prints power, defense, intelligence and agility through it, and Menu_DrawItemRow prints the HP and AP columns of a party row through it." }
 g_MenuCurrentValueFormat = { addr = 0x801D0CE8, type = "char", size = 0x8, source = "Format of the current value of an HP or AP pair: the character window prints hp or ap through it, then the maximum through g_MenuMaxValueFormat." }
 g_MenuMaxValueFormat = { addr = 0x801D0CF0, type = "char", size = 0x8, source = "Format of the maximum value of an HP or AP pair, printed after the current value (g_MenuCurrentValueFormat)." }
@@ -14,9 +14,9 @@ g_MenuNextExpBlank = { addr = 0x801D0D0C, type = "char", size = 0x8, source = "D
 g_MenuFormations = { addr = 0x801D0D14, type = "FormationLayout", size = 0xC8, source = "The ten formation layouts of the party formation menu: a name, its length and the screen offset of each of the three members." }
 g_MenuFormationOrder = { addr = 0x801D0DDC, type = "FormationOrder", size = 0x3, source = "Starting member order of the formation preview: Menu_DrawFormationPreview copies it and sorts it with the member icons back to front." }
 g_MenuClockFormat = { addr = 0x801D0DE0, type = "char", size = 0xC, source = "Format string of the play time digits: Menu_DrawPlayTimeWindow prints g_PlayClock hours and minutes through it." }
-jtbl_801D0DEC = { addr = 0x801D0DEC, type = "Callback", size = 0x34, source = "The switch table of Menu_DrawEquipStatWindow: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801D0DEC = { addr = 0x801D0DEC, type = "Callback", size = 0x34, source = "Menu_DrawEquipStatWindow checks 13 entries at 0x801DBA4C before the indexed jump." }
 g_MenuInventoryCountFormat = { addr = 0x801D0E20, type = "char", size = 0x8, source = "the inventory panel's held count and capacity, two right-aligned numbers" }
-jtbl_801D0E2C = { addr = 0x801D0E2C, type = "Callback", size = 0x18, source = "The switch table of Menu_DrawEquipChoiceWindow: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801D0E2C = { addr = 0x801D0E2C, type = "Callback", size = 0x18, source = "Menu_DrawEquipChoiceWindow checks 6 entries at 0x801DD5A8 before the indexed jump." }
 g_SaveSlotLevelFormat = { addr = 0x801D0E44, type = "char", size = 0x4, source = "Format of the level on a save slot row." }
 g_SaveSlotTimeFormat = { addr = 0x801D0E48, type = "char", size = 0xC, source = "Format of the play time on a save slot row: hours and minutes." }
 g_SaveSlotTimeColon = { addr = 0x801D0E54, type = "char", size = 0x4, source = "The colon drawn between the hours and minutes of a save slot row." }
@@ -156,7 +156,7 @@ Menu_DrawInventoryWindow = { addr = 0x801DC6FC, type = "func", source = "Draws t
 Menu_DrawAbilityList = { addr = 0x801DCE5C, type = "func", source = "Draws the ten visible rows of the ability list with cost and level, the cursor tabs and the window frame." }
 Menu_DrawPanelFrame = { addr = 0x801DD350, type = "func", source = "Draws the 8-pixel frame of a menu panel of width x height cells at x, y: border sprites 0x29 to 0x2E along the edges and corner sprites 0x28, 0x2A, 0x2D and 0x2F." }
 Menu_DrawEquipChoiceWindow = { addr = 0x801DD578, type = "func", source = "Draws the equip list: gathers the inventory rows of the equipment slot's category (unk_09) that the party member can equip, armor only of the slot's type, into g_MenuEquipChoiceIds and g_MenuEquipChoiceCounts, then draws them with the category title, the choice count and the scroll bar." }
-SAVE_DrawSlot = { addr = 0x801DDCB0, type = "func", source = "Draws one row of the stock list: its window, icons, name and the values formatted through g_MenuZennyFormat." }
+SAVE_DrawSlot = { addr = 0x801DDCB0, type = "func", source = "Draws the save slot window, party icons, name, level, time and experience." }
 SAVE_DrawPortTabs = { addr = 0x801DDFB0, type = "func", source = "Draws the memory card port panel: the title, the two port tabs and the cursor at the selected port." }
 Menu_UpdatePartySwap = { addr = 0x801DE188, type = "func", source = "Party swap screen: runs g_PartySwapSubStepHandlers by sub step." }
 Menu_UpdatePartySwapOpen = { addr = 0x801DE1C4, type = "func", source = "step 0 of g_PartySwapSubStepHandlers: runs the g_PartySwapOpenStepHandlers step the sub-step byte selects" }
@@ -393,8 +393,8 @@ g_SaveSlotCount = { addr = 0x801E6078, type = "u8", size = 0x1, source = "Number
 g_SaveSlots = { addr = 0x801E6098, type = "SaveSlotRow", size = 0x54, source = "The three visible rows of the shop stock list." }
 g_MenuFormationArrowTurned = { addr = 0x801E6114, type = "s32", size = 0x18, source = "The ground arrow corners turned by the preview angle, x at twice the scale of y." }
 g_MenuFormationSpots = { addr = 0x801E612C, type = "s32", size = 0x18, source = "Each party member's formation offset turned by the preview angle; Menu_DrawFormationPreview sorts them back to front with the member order." }
-g_MenuEquipChoiceIds = { addr = 0x801E6144, type = "u8", size = 0x80, source = "the item ids of the equip list: the inventory rows the party member can equip in the chosen slot, then zeros Size: the gap to the next row, an upper bound." }
-g_MenuEquipChoiceCounts = { addr = 0x801E61C4, type = "u8", size = 0x80, source = "the held counts of the g_MenuEquipChoiceIds rows Size: the gap to the next row, an upper bound." }
+g_MenuEquipChoiceIds = { addr = 0x801E6144, type = "u8", size = 0x80, source = "One item ID per inventory slot in Menu_DrawEquipChoiceWindow." }
+g_MenuEquipChoiceCounts = { addr = 0x801E61C4, type = "u8", size = 0x80, source = "One held count per inventory slot in Menu_DrawEquipChoiceWindow." }
 g_PartyStandby = { addr = 0x801E6244, type = "u8", size = 0x28, source = "The standby party list of the party swap menu: the character ids waiting off the field order (was PARTY_STANDBY); 40 bytes, entries swapped against the order rows by Menu_SwapBytes." }
 SAVE_AccessFile = { addr = 0x801EEC30, type = "func", source = "Reads or writes the save file on the memory card: waits out the card status, loads the directory, opens the save file and transfers it through SAVE_TransferFile (body in start/09)." }
 SAVE_ScanDirectory = { addr = 0x801EFCA8, type = "func", alias = true, source = "Copies the firstfile and nextfile entries that match prefix into the 15-slot g_SaveCardDirectory table." }

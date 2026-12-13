@@ -89,7 +89,8 @@ _GROWN_GLOBAL_SPECS: dict[str, tuple[str, int, str]] = {
     "g_BundleOpcodes": ("BundleOpcodeCallback[7]", 7 * 4, "exe/slus_004_22"),
     "g_AreaLoads": ("AreaLoad* const[200]", 200 * 4, "exe/slus_004_22"),
     "g_EncounterZones": ("const EncounterZone* const[200]", 200 * 4, "exe/slus_004_22"),
-    "D_80181E40": ("ScriptList[15]", 15 * 8, "exe/slus_004_22"),
+    "g_AreaMusicChoices": ("ScriptList[15]", 15 * 8, "exe/slus_004_22"),
+    "g_ItemCategoryLabelPointers": ("u8*[5]", 5 * 4, "emi/etc/game/00"),
     "g_ScenarioHandlers": ("ScenarioHandlers*[20]", 20 * 4, "emi/etc/game/00"),
     "D_801CD4C0": ("Callback*[20]", 20 * 4, "emi/etc/game/00"),
     "D_801CD510": ("Callback*[20]", 20 * 4, "emi/etc/game/00"),
@@ -113,7 +114,6 @@ _GROWN_GLOBAL_SPECS: dict[str, tuple[str, int, str]] = {
 
 _GROWN_FIXED_ADDRS: dict[str, int] = {
     "D_80148A50": 0x80148A50,
-    "D_80181E40": 0x80181E40,
     "D_8018E268": 0x8018E268,
     "D_8018E7CC": 0x8018E7CC,
     "D_801DA048": 0x801DA048,
@@ -458,7 +458,7 @@ _GROWN_ELEM_OFFSETS: dict[str, dict[int, str]] = {
     "g_UIPanelTasks": _PANEL_TASK_OFFSETS,
     "g_UIMessageState": _MESSAGE_STATE_OFFSETS,
     "g_AreaMap": _AREA_MAP_OFFSETS,
-    "D_80181E40": {0x00: "list", 0x04: "count"},
+    "g_AreaMusicChoices": {0x00: "list", 0x04: "count"},
     "D_801CD8D0": _ACTOR_BASE_OFFSETS,
 }
 
@@ -768,13 +768,13 @@ def _resolve_grown_addr(addr: int) -> tuple[str, str, int | None] | None:
     if 0x8017F8F0 <= addr < 0x8017F90C and (addr - 0x8017F8F0) % 4 == 0:
         idx = (addr - 0x8017F8F0) // 4
         return "g_BundleOpcodes", f"g_BundleOpcodes[{idx}]", idx
-    # D_80181E40 ScriptList[15] (0x80181E40..0x80181EB8)
+    # g_AreaMusicChoices ScriptList[15] (0x80181E40..0x80181EB8)
     if 0x80181E40 <= addr < 0x80181EB8:
         idx, sub = divmod(addr - 0x80181E40, 8)
         if sub == 0:
-            return "D_80181E40", f"D_80181E40[{idx}].list", None
+            return "g_AreaMusicChoices", f"g_AreaMusicChoices[{idx}].list", None
         if sub == 4:
-            return "D_80181E40", f"D_80181E40[{idx}].count", None
+            return "g_AreaMusicChoices", f"g_AreaMusicChoices[{idx}].count", None
     # D_801CD8D0 ActorBase (0x801CD8D0..0x801CD944)
     if 0x801CD8D0 <= addr < 0x801CD944:
         sub = addr - 0x801CD8D0
@@ -898,7 +898,8 @@ def _image_ptr_aliases(
     imports: list[list[int | str]],
 ) -> list[list[int | str]]:
     """Return ``[[addr, name, parent, index], ...]`` for pointer-array interior aliases in one image."""
-    local_arrs: dict[str, int] = {}
+    sizes = {str(name): int(size) for _, name, size in data}
+    local_arrs: dict[str, tuple[int, bool]] = {}
     for u in units:
         p = root / str(u["file"])
         if not p.is_file():
@@ -907,6 +908,10 @@ def _image_ptr_aliases(
         for m in _PTR_ARRAY_DEF.finditer(text):
             if m.group(2):
                 cnt = int(m.group(2))
+                if sizes.get(m[1], 0) > cnt * 4:
+                    raise ValueError(
+                        f"{u['file']}: {m[1]} exceeds its {cnt} PS1 pointers"
+                    )
             else:
                 brace = text.find("{", m.end())
                 end = text.find("};", brace)
@@ -916,19 +921,21 @@ def _image_ptr_aliases(
                     else 0
                 )
             if cnt >= 2:
-                local_arrs[m.group(1)] = cnt
+                local_arrs[m.group(1)] = cnt, bool(m.group(2))
     data_map = {str(name): int(addr) for addr, name, _ in data}
     all_syms = sorted(
         {(int(a), str(n)) for a, n, _ in data} | {(int(a), str(n)) for a, n in imports}
     )
     out: list[list[int | str]] = []
-    for name, cnt in sorted(local_arrs.items()):
+    for name, (cnt, explicit) in sorted(local_arrs.items()):
         start = data_map.get(name)
         if start is None:
             continue
         end = start + cnt * 4
         for oaddr, oname in all_syms:
             if start < oaddr < end and (oaddr - start) % 4 == 0:
+                if explicit and oaddr + sizes.get(oname, 0) > end:
+                    raise ValueError(f"{oname} extends past the end of {name}")
                 out.append([oaddr, oname, name, (oaddr - start) // 4])
     return sorted(out, key=lambda r: (int(r[0]), str(r[1])))
 

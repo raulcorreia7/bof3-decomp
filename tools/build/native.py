@@ -1248,7 +1248,8 @@ def native_unit_rows(
     units = unit_rows(root)
     if not host_sdk:
         return [row for row in units if not row[1].startswith(SDK_UNIT_PREFIX)]
-    return units
+    # The host provides key status. Only the PS1 implementation reads SPU registers.
+    return [row for row in units if row[1] != SDK_UNIT_PREFIX + "SpuGetKeyStatus.c"]
 
 
 _EMIT_DIGEST_VERSION = "v1"
@@ -1507,9 +1508,9 @@ def emit(
     return 0
 
 
-HOST_LONG = (
-    (re.compile(r"\bunsigned[ \t]+long\b"), "psx_ulong_t"),
-    (re.compile(r"\blong\b"), "psx_long_t"),
+SDK_TYPES = (
+    (re.compile(r"\bunsigned[ \t]+long\b"), "uint32_t"),
+    (re.compile(r"\blong\b"), "int32_t"),
     (re.compile(r"\bu_long(\s+tag\b)"), r"O_TAG\1"),
 )
 SDK_SIZE_T = re.compile(
@@ -1540,8 +1541,8 @@ def host_sdk_text(text: str) -> str:
     """Return a verbatim SDK header with its 32-bit ``long`` data spelled for a host.
 
     The PS1 ``long`` is 32 bits; a host's may be 64. Every ``long`` and ``unsigned long`` becomes
-    ``psx_long_t``/``psx_ulong_t`` (32-bit), except a primitive's ``tag`` cell, which links the
-    ordering table and keeps the ``O_TAG`` seam (``include/types.h``). MIPS inline-asm macros
+    ``int32_t``/``uint32_t`` (32-bit), except a primitive's ``tag`` cell, which links the
+    ordering table and keeps the ``O_TAG`` seam (``include/platform/psx/gpu_types.h``). MIPS inline-asm macros
     (``inline_c.h``) become no-op expressions that still evaluate their arguments.
     PsyQ's K&R-era string/format prototypes (``printf``, ``sprintf``, ``strncmp``) take ``const char *``
     on a host so ``-Werror=incompatible-pointer-types-discards-qualifiers`` passes under Clang.
@@ -1549,8 +1550,13 @@ def host_sdk_text(text: str) -> str:
     text = _strip_mips_asm(text)
     # Several SDK headers declare size_t themselves if included before <stddef.h>.
     text = SDK_SIZE_T.sub("#include <stddef.h>", text)
-    for pattern, spelled in HOST_LONG:
+    for pattern, spelled in SDK_TYPES:
         text = pattern.sub(spelled, text)
+    # PsyQ leaves memcpy unprototyped. Host calls must pass the full size_t.
+    text = text.replace(
+        "extern void *memcpy (/*  unsigned char *, unsigned char *, int  */);",
+        "extern void *memcpy(void *, const void *, size_t);",
+    )
     text = text.replace(
         "extern int printf(char *fmt, ...);",
         "extern int printf(const char *fmt, ...);",
@@ -1563,7 +1569,86 @@ def host_sdk_text(text: str) -> str:
         "extern int   strncmp(char *, char *, int);",
         "extern int   strncmp(const char *, const char *, int);",
     )
-    return '#include "psx_host_long.h"\n' + text
+    return (
+        "#include <stdint.h>\n#ifndef O_TAG\n#define O_TAG uintptr_t\n#endif\n" + text
+    )
+
+
+def host_gpu_text(text: str) -> str:
+    """Keep full native link addresses and place the command after the native tag."""
+    guard = "#define _LIBGPU_H_\n"
+    text = text.replace(
+        guard,
+        guard
+        + """
+#include <stddef.h>
+#include <string.h>
+
+/* Ordering-table entries contain only the link. A primitive also has a length. */
+typedef struct {
+    uintptr_t addr;
+    uint8_t len;
+} PsyqHostTag;
+
+#undef O_TAG
+#define O_TAG PsyqHostTag
+
+#ifndef OT_TYPE
+#define OT_TYPE uintptr_t
+#endif
+""",
+        1,
+    )
+    end = text.index("} P_TAG;")
+    start = text.rindex("typedef struct {", 0, end)
+    text = (
+        text[:start]
+        + """typedef struct {
+    O_TAG tag;
+    u_char r0, g0, b0, code;
+"""
+        + text[end:]
+    )
+
+    start = text.index("#define setlen(")
+    end = text.index("#define setSemiTrans(", start)
+    text = (
+        text[:start]
+        + """/* Link updates also accept a bare ordering-table entry. */
+static inline void psyq_host_setaddr(void *entry, uintptr_t addr) {
+    memcpy(entry, &addr, sizeof(addr));
+}
+
+static inline uintptr_t psyq_host_getaddr(const void *entry) {
+    uintptr_t addr;
+    memcpy(&addr, entry, sizeof(addr));
+    return addr;
+}
+
+#define setlen(p, value) (((u_char *)(p))[offsetof(O_TAG, len)] = (u_char)(value))
+#define setaddr(p, addr) psyq_host_setaddr((p), (uintptr_t)(addr))
+#define setcode(p, value) (((u_char *)(p))[offsetof(P_TAG, code)] = (u_char)(value))
+#define getlen(p) (((const u_char *)(p))[offsetof(O_TAG, len)])
+#define getaddr(p) psyq_host_getaddr(p)
+#define getcode(p) (((const u_char *)(p))[offsetof(P_TAG, code)])
+
+#define nextPrim(p) ((void *)getaddr(p))
+#define isendprim(p) (getaddr(p) == UINTPTR_MAX)
+#define addPrim(ot, p) setaddr(p, getaddr(ot)), setaddr(ot, p)
+#define addPrims(ot, p0, p1) setaddr(p1, getaddr(ot)), setaddr(ot, p0)
+#define catPrim(p0, p1) setaddr(p0, p1)
+#define termPrim(p) setaddr(p, UINTPTR_MAX)
+
+"""
+        + text[end:]
+    )
+    start = text.index("#define setDrawTPage(")
+    end = text.index("\n\n", start)
+    return (
+        text[:start] + "#define setDrawTPage(p, dfe, dtd, tpage) "
+        "setlen(p, 1), ((DR_TPAGE *)(p))->code[0] = _get_mode(dfe, dtd, tpage)"
+        + text[end:]
+    )
 
 
 def records(text: str) -> dict[str, bool]:
@@ -1622,15 +1707,14 @@ def ps1_sizes(
 
 
 def emit_host_sdk(root: Path, out: Path, clang: str | None) -> None:
-    """Write the host SDK headers: each verbatim header through ``host_sdk_text``, with size checks.
-
-    Each record without pointers is asserted to keep its PS1 size on the host.
-    """
+    """Write the host SDK headers with PS1 size checks for pointer-free records."""
     sdk = root / "include/platform/psx/psyq"
     # Leave <stddef.h> to the compiler, including in an existing build tree.
     (out / "stddef.h").unlink(missing_ok=True)
     headers = sorted(p for p in sdk.rglob("*.h") if p.name != "stddef.h")
     texts = {p: host_sdk_text(p.read_text(encoding="latin-1")) for p in headers}
+    gpu = sdk / "libgpu.h"
+    texts[gpu] = host_gpu_text(texts[gpu])
     flat_records = {p: records(t) for p, t in texts.items()}
     bodies = {n: b for t in texts.values() for n, b in record_bodies(t).items()}
     held = {n for found in flat_records.values() for n, ptr in found.items() if ptr}
@@ -1672,15 +1756,6 @@ def emit_host_sdk(root: Path, out: Path, clang: str | None) -> None:
         target.parent.mkdir(parents=True, exist_ok=True)
         if not target.is_file() or target.read_text(encoding="latin-1") != text:
             target.write_text(text, encoding="latin-1")
-    write_if_changed(
-        out / "psx_host_long.h",
-        "/* Generated by tools/build/native.py: the SDK's 32-bit long on a host. */\n"
-        "#ifndef PSX_HOST_LONG_H\n#define PSX_HOST_LONG_H\n"
-        "typedef int psx_long_t;\ntypedef unsigned int psx_ulong_t;\n"
-        "typedef char psx_host_long_is_32_bits[(sizeof(psx_long_t) == 4) ? 1 : -1];\n"
-        "#ifndef O_TAG\n#include <stdint.h>\n#define O_TAG uintptr_t\n#endif\n"
-        "#endif\n",
-    )
 
 
 def emit_host_psyq_headers(root: Path, out: Path) -> Path:
@@ -3019,9 +3094,13 @@ def stub_text(root: Path, images: list[str]) -> str:
     if "_SsInit" in names:
         names.add("SsInit")
     names.add("__main")
-    # CdInit returns non-zero once the CD subsystem is ready (EMI_Init loops while CdInit() == 0).
-    int_stubs = {"CdInit"} & names
-    void_stubs = sorted(names - int_stubs)
+    # The boot smoke test sees a ready disc and silent voices.
+    stubs = {
+        "CdInit": "int CdInit(void) { return 1; }",
+        "SpuGetKeyStatus": (
+            "int SpuGetKeyStatus(unsigned int voices) { return (voices & 0xFFFFFFu) ? 0 : -1; }"
+        ),
+    }
     return "\n".join(
         [
             "/* Generated by tools/build/native.py from config/sdk_units.jsonl: the stub platform.",
@@ -3064,11 +3143,7 @@ def stub_text(root: Path, images: list[str]) -> str:
             "",
             "void (*SsFCALL[37])(void);",
             "",
-            *(
-                f"int {n}(void);\nint {n}(void) {{ return 1; }}"
-                for n in sorted(int_stubs)
-            ),
-            *(f"void {n}(void);\nvoid {n}(void) {{}}" for n in void_stubs),
+            *(stubs.get(n, f"void {n}(void) {{}}") for n in sorted(names)),
             "",
             "static void dump_spans(void) {",
             "    const char* ref = (const char*)&native_images[0];",

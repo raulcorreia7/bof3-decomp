@@ -7,12 +7,6 @@
 typedef s32 (*MenuAbilityCallback)(s32 caster_index, s32 target_index, s32 use_battle_record);
 typedef s32 (*MenuItemCallback)(s32 save_slot, s32 record_value);
 
-/* The start-menu units read the party cursor at both widths, so each function declares the one it needs. */
-FAKE_EXTERN_VIEW_DECL(u8, D_80148656, PartyCursor);
-#define EXTERN_PARTY_CURSOR_S8        FAKE_EXTERN_VIEW(s8, D_80148656, PartyCursor)
-#define EXTERN_PARTY_CURSOR_U8        FAKE_EXTERN_VIEW(u8, D_80148656, PartyCursor)
-#define D_80148656                    FAKE_VIEW_REF(D_80148656, PartyCursor)
-
 /* Panel slots of the start menu, by the role the modes assigned to them give. */
 #define MENU_START_PANEL_DESCRIPTION  11 /* header bar with the selected entry's description */
 #define MENU_START_PANEL_COMMANDS     12 /* command row */
@@ -46,7 +40,7 @@ typedef enum MenuStartMode {
     count  = *timer - 1;                        \
     *timer = count;                             \
     if (count == 0) {                           \
-        D_80148651 += 1;                        \
+        g_MenuPhaseSubStep += 1;                \
     }
 
 /* Kept: as an inline the limit is an argument used after the branch and the store moves (tested; bytes differ in the member). */
@@ -227,8 +221,6 @@ FAKE_ALIAS_DECL(volatile u8 D_80148654);
 #else
 FAKE_ALIAS_DECL(u8 D_80148654);
 #endif
-/* D_80148656, the party cursor, has no declaration here: its readers split between lb and lbu, so each unit keeps its own view. */
-FAKE_ALIAS_DECL(s8 g_PartyCursor);
 /* The save/card probe's result word; the start rows read its low byte with LOBU, and etc/start/09 and etc/shop/00 test and store the whole word. */
 /* D_8018E990 */
 extern u8   g_SaveCardDirectory[];
@@ -479,11 +471,6 @@ extern u8* g_NameEntryCommandLabels[];
 /* D_801ED1D4 */
 extern u8* g_NameEntryGridDot;
 
-/* Shared calls the start-screen units make. */
-/* Draws one sprite at (x, y); defined in the game overlay (emi/etc/game/00). */
-/* func_801AF494 */
-/* func_801B6470 */
-bool        func_801B6470(void);
 /* The start overlay's handler tables call these functions. */
 /* func_801D177C */
 void        Menu_StartInit(void);

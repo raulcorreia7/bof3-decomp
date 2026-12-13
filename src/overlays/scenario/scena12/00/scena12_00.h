@@ -13,13 +13,8 @@ FAKE_ALIAS_DECL(u8 D_80146867);
 
 /* D_801FD178 */
 /* D_801FD190 */
-extern Callback g_SceneCounterStepHandlers[];
+extern Callback g_SceneCounterStepHandlers[2];
 /* D_801FD1EC */
-
-typedef union SceneBoostCounter {
-    u8  bytes[2];
-    u16 half;
-} SceneBoostCounter;
 
 /* D_801F6C04 */
 extern const char g_SceneCounterFormat[];
@@ -31,7 +26,7 @@ extern u8 g_SceneTriggerCells[];
 /* D_801FD23C */
 extern s8 (*g_SceneTriggerHandlers[])(void);
 /* D_801FD288 */
-extern SceneBoostCounter g_SceneBoostCounter;
+extern u16 g_SceneBoostCounter;
 
 void                    Scene_ClearActor(void);
 void                    Scene_DispatchActor(Actor* entity);

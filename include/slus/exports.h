@@ -119,8 +119,8 @@ FAKE_ALIAS_DECL(u16 g_GameEntryAreaId);
 FAKE_ALIAS_DECL(u8 g_GameEntryFacing);
 /* D_80143F1D */
 FAKE_ALIAS_DECL(u8 g_GameRequestType);
-/* 0x80144xxx: party and menu state. */
-extern u16 D_80143F20;
+/* D_80143F20 */
+extern u16 g_SndBGMCueLevel;
 
 /* D_80143F44 */
 extern u8 g_SysResetHoldFrames;
@@ -228,9 +228,9 @@ extern u8        g_UIPanelMode;
 extern MenuPhase g_MenuStep;
 /* FAKE: retail reads the three bytes as separate symbols; where the shared base
  * of g_MenuStep changes the code, the shop and start overlays keep these. */
-FAKE_ALIAS_DECL(u8 D_80148650);
-FAKE_ALIAS_DECL(u8 D_80148651);
-FAKE_ALIAS_DECL(u8 D_80148652);
+FAKE_ALIAS_DECL(u8 g_MenuPhaseStep);
+FAKE_ALIAS_DECL(u8 g_MenuPhaseSubStep);
+FAKE_ALIAS_DECL(u8 g_MenuPhaseState);
 extern u8 D_80148653;
 FAKE_ALIAS_DECL(u8 D_8014865D);
 extern u8 D_8014865F;
@@ -282,7 +282,7 @@ extern const char        D_80149814[];
 /* D_8017F504 */
 extern const void* const g_ExceptionTitle; /* 0x8017F504 */
 /* D_8017F508 */
-extern const void* const g_ExceptionCauseNames[]; /* 0x8017F508 */
+extern const void* const g_ExceptionCauseNames[13]; /* 0x8017F508 */
 /* D_8017F53C */
 extern const u8          g_SpriteSizes[16][2];
 /* D_8017F55C */
@@ -316,8 +316,6 @@ FAKE_ALIAS_DECL(s32 g_FacingStepY[]);
 extern char g_EmiHeaderTag[12];
 /* D_8018B300 */
 extern u8   g_SysHardwareInitialized;
-/* D_8018E140 */
-extern s32  g_SndVoiceStatus[];
 
 /* Card event result codes, in event order: the software events (EvSpIOE, EvSpTIMOUT, EvSpNEW, EvSpERROR) and the hardware events that follow them. */
 typedef enum CardEvent {

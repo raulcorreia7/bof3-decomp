@@ -363,7 +363,7 @@ MATCH void Shisu_StartColorFade(void) {
         D_801D9EF4[0]          = g_ShisuBase[0];
         D_801D9EF4[1]          = g_ShisuBase[1];
         D_801D9EF4[2]          = g_ShisuBase[2];
-        D_80148652++;
+        g_MenuPhaseState++;
     }
 }
 
@@ -406,7 +406,7 @@ MATCH void func_801D1A20(void) {
     *fade = *fade + 8;
     if (*fade == 0) {
         *fade = 0xF8;
-        D_80148652 += 1;
+        g_MenuPhaseState += 1;
     }
 }
 
@@ -428,7 +428,7 @@ MATCH void Shisu_StepColorFade(void) {
     if (*fade == 0) {
         D_801DA0C0.header.mode = 5;
         D_801DA048.header.mode = 1;
-        D_80148652             = 0;
+        g_MenuPhaseState       = 0;
         g_ShisuTopping[0]      = D_801D9EF0[0];
         g_ShisuTopping[1]      = D_801D9EF0[1];
         g_ShisuTopping[2]      = D_801D9EF0[2];
@@ -436,7 +436,7 @@ MATCH void Shisu_StepColorFade(void) {
         g_ShisuBase[1]         = D_801D9EF4[1];
         g_ShisuBase[2]         = D_801D9EF4[2];
         g_ShisuIngredients.rounds++;
-        D_80148651 -= 2;
+        g_MenuPhaseSubStep -= 2;
     }
 }
 
@@ -682,8 +682,7 @@ MATCH void func_801D2308(void* record) {
             quad->ft4.tpage = tpage;
             quad->ft4.clut  = GetClut(piece->clut * 16, STAGE_PALETTE_Y + 3);
             SetSemiTrans(&quad->ft4, (abr >> 6) & 1);
-            if (((s32 (*)(Pos2*, Pos2*, Pos2*))MATH_TriangleWinding)((Pos2*)&quad->ft4.x0, (Pos2*)&quad->ft4.x1,
-                                                                     (Pos2*)&quad->ft4.x2) > 0) {
+            if (MATH_TriangleWinding((Pos2*)&quad->ft4.x0, (Pos2*)&quad->ft4.x1, (Pos2*)&quad->ft4.x2) > 0) {
                 GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_FT4));
             }
 

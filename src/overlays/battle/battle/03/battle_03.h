@@ -20,12 +20,8 @@
  * width g_Battle.panel_widths plus this margin, or this margin alone for an empty panel. */
 #define BATTLE_PANEL_SLOT_COUNT  5
 #define BATTLE_PANEL_SIZE        0x10
-/* Current enemy-work pointer cell (fixed RAM, not scratchpad). */
-#define BATTLE_CURRENT_ENEMY_PTR (*(volatile EnemyBattler**)&g_BattleCurrentEnemy)
 /* Additional fixed-base tables and dispatch helpers. */
 #define BATTLE_ENDING_BYTES      ((volatile u8*)&g_Battle.phase)
-/* Single fixed-address globals (inline; no symbol binding required). */
-#define BATTLE_GLOBAL_WORD_598C  (*(uptr_alias*)&g_GfxPrimCursor)
 /* D_80033A08 as a fixed address: retail indexes the window colour words as a literal (addu at,index,at). */
 #define BATTLE_GLOBAL_BYTES_3A08 ((u8*)&g_AreaPaletteArena[1][4])
 /* The same window color words read a halfword at a time: 32 per window style. */
@@ -94,30 +90,6 @@ typedef enum BattleRoundEndStep {
     BATTLE_ROUND_END_WAIT_DRAGON_AP = 12, /* wait for dragon AP upkeep animation */
     BATTLE_ROUND_END_DONE           = 13, /* reset sub_step and advance battle phase step */
 } BattleRoundEndStep;
-
-/* The two bevels of each window frame Battle_DrawFrameBevel draws, top then bottom. The frame's window tile is two
- * pixels wider than its bevel (D_801EAE50). */
-typedef enum BattleBevel {
-    BATTLE_BEVEL_0_TOP = 0, /* no caller in the image; window tiles 0 and 2 are 105 wide */
-    BATTLE_BEVEL_0_BOTTOM,
-    BATTLE_BEVEL_ENEMY_TOP, /* the enemy panel and the enemy name panel, window tile 8 */
-    BATTLE_BEVEL_ENEMY_BOTTOM,
-    BATTLE_BEVEL_SMALL_TOP, /* Battle_DrawSmallPanelFrame, window tile 6 */
-    BATTLE_BEVEL_SMALL_BOTTOM,
-    BATTLE_BEVEL_EVENT_TOP, /* Battle_DrawEventPanelFrame, window tile 10 */
-    BATTLE_BEVEL_EVENT_BOTTOM,
-    BATTLE_BEVEL_MESSAGE_TOP, /* Battle_DrawMessagePanelFrame, window tile 3 */
-    BATTLE_BEVEL_MESSAGE_BOTTOM,
-    BATTLE_BEVEL_LABEL_TOP, /* the panels of D_801EAEE8, window tile 5 */
-    BATTLE_BEVEL_LABEL_BOTTOM,
-    BATTLE_BEVEL_PARTY_1_TOP, /* the party panel for one member, window tile 14; each member adds a frame */
-    BATTLE_BEVEL_PARTY_1_BOTTOM,
-    BATTLE_BEVEL_PARTY_2_TOP,
-    BATTLE_BEVEL_PARTY_2_BOTTOM,
-    BATTLE_BEVEL_PARTY_3_TOP,
-    BATTLE_BEVEL_PARTY_3_BOTTOM,
-    BATTLE_BEVEL_COUNT,
-} BattleBevel;
 
 /* One edge of a frame (Battle_DrawFrameBevel): the four vertices of its quad as offsets from the panel origin, in
  * the order setXY4 takes them. */
@@ -188,12 +160,9 @@ extern BattleSelection g_BattleSelections[];
  * names. */
 /* FAKE: Battle_RoundEndStartRound and Battle_GetActionLock only match with the flags cell as its own volatile word. */
 /* D_80145FB8 and D_80148332 are declared in game/state.h and battle/records.h. */
-FAKE_ALIAS_DECL(u8 D_801462F6[]);
 /* The active record's 0x118 result cells. */
 FAKE_ALIAS_DECL(volatile u8 D_801463BA);
 FAKE_ALIAS_DECL(u32 D_801463D0);
-/* D_801463D8 */
-FAKE_ALIAS_DECL(s16 D_801463DA);
 /* The units that must reload the cell after every store read it volatile. */
 /* D_80148332 declared in battle/records.h. */
 /* UI state byte of the 0x8014837A bundle the entrance sequence writes; the
@@ -345,17 +314,15 @@ extern volatile u16     D_801EB09C[][10]; /* Event-script records (10 halfwords 
 extern s8               D_801EB0B1[];
 /* D_801EB108 */
 extern u8               s_BattlePanelYOffsets[];
-extern u8               D_801EB109[];
 /* D_801EB120 */
 extern Callback         g_BattlePartyModeHandlers[];
-extern Callback         g_BattlePartyMode3StepHandlers[];
+extern Callback         g_BattlePartyMode3StepHandlers[2];
 /* D_801EB15C */
 extern Callback         g_BattlePartyCharacterStepHandlers[]; /* Local-state dispatch tables in high RAM. */
 /* D_801EB188 */
 extern Callback         g_BattlePartyDragonFormCharacterHandlers[];
 /* D_801EB18C */
 extern u8               s_BattleCharacterSprites[];
-extern s32              D_801EB198;
 /* D_801EB1B4 */
 extern Callback         g_BattleTaskStepHandlers[];
 /* D_801EB1BC */
@@ -449,7 +416,7 @@ extern u8  D_801EC303;
 void        Battle_RunEnemyEvents(void);
 /* func_8009D198 */
 void        Battle_ApplyQueuedHit(void);
-u16         func_800A2AE0(u8 battler_index);
+s16         func_800A2AE0(u8 battler_index, u16 element_mask);
 /* func_800A31E0 */
 void        Battle_AddStatus(u8 battler_index, u16 status_mask);
 /* func_800A36F0 */
@@ -645,7 +612,6 @@ void        Battle_DrawPartyPanel(s16 x, s16 y);
 void        Battle_DrawPanels(s16 x, s16 y);
 /* func_801D7EB0 */
 void        Battle_DrawMessagePanelFrame(s32 x, s32 y);
-void        Battle_DrawEventPanelFrame(s32 x, s32 y);
 void        func_801D8450(u32 panel_index);
 /* func_801D8690 */
 void        Battle_DrawEnemyPanel(s16 x, s16 y, s32 slot);
@@ -666,7 +632,6 @@ void        Battle_DrawDamageLabel(s32 x, s32 y, s32 palette, s32 label);
 void        Battle_DrawDimOverlay(void);
 /* func_801D99AC */
 void        Battle_DrawFadeTile(s16 x, s16 y, u8 size_index);
-void        Battle_DrawFrameBevel(s16 x, s16 y, s32 bevel_index, s32 shade);
 void        Battle_DrawWindowTile(s16 x, s16 y, u8 template_index, u8 shade);
 /* func_801D9E9C */
 void        Battle_DrawGaugeBar(s32 x, s32 y, s32 width, s32 cap_width, u8 variant);
@@ -676,7 +641,6 @@ void        Battle_DrawStatLabel(s32 x, s32 y, s32 label);
 void        Battle_DrawLine(s16 x0, s16 y0, s16 x1, s16 y1, u8 r, u8 g, u8 b);
 /* func_801DA4B4 */
 void        Battle_DrawBlendedLine(s16 x0, s16 y0, s16 x1, s16 y1, u8 r, u8 g, u8 b);
-void        Battle_DrawPanelLine(s16 x0, s16 y0, s16 x1, s16 y1, u8 r, u8 g, u8 b);
 u8          func_801DA69C(u32 enemy_index);
 void        Battle_BuildCommandOrder(void);
 u8          Battle_FlagPreemptiveTurns(void);
@@ -724,10 +688,7 @@ void        Battle_ClearEventSlots(void);
 void        Battle_AddMessage(u8 index, u8 record_type, u8* text);
 /* func_801DE92C */
 u8          Battle_HasPendingMessages(void);
-void        Battle_SetTextPartyName(u32 party_slot);
 void        Battle_SetTextEnemyName(u32 enemy_index);
-/* func_801DEA64 */
-void        Battle_ShowMessage(u8* message_slot);
 void        Battle_PlayVictorySE(void);
 /* func_801DEBC4 */
 void        Battle_QueueScriptMessage(u32 script_index, u32 event_index);

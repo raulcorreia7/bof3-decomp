@@ -1,4 +1,7 @@
-#include "engine/slus/slus.h"
+#include "audio/bgm.h"
+#include "common/geometry.h"
+#include "sys/cd_format.h"
+#include "sys/loader_tail.h"
 
 /* Route, step and lookup tables of the resident executable. */
 
@@ -199,7 +202,8 @@ static const u8 s_LoaderSceneList12[12] = {0x64, 0x08, 0x15, 0x65, 0x08, 0x14, 0
 static const u8 s_LoaderSceneList13[8]  = {0xFF, 0x14, 0x77, 0x4D, 0x00, 0x00, 0x00, 0x00};
 static const u8 s_LoaderSceneList14[8]  = {0xFF, 0x14, 0x77, 0x71, 0x00, 0x00, 0x00, 0x00};
 
-const ScriptList D_80181E40[15] = {
+/* D_80181E40 */
+const ScriptList g_AreaMusicChoices[15] = {
     {s_LoaderSceneList0,  1},
     {s_LoaderSceneList1,  1},
     {s_LoaderSceneList2,  1},

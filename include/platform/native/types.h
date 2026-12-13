@@ -3,7 +3,7 @@
 
 #include "platform/config.h"
 
-#if !DECOMP_PSX_ABI
+#if !PSX_ABI
 /* C23 and C++ define bool, true and false themselves; C99+ host builds use <stdbool.h>. */
 #if !defined(__cplusplus) && (!defined(__STDC_VERSION__) || __STDC_VERSION__ < 202311L)
 #if defined(__STDC_VERSION__) && __STDC_VERSION__ >= 199901L

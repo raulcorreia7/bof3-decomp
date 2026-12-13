@@ -1015,7 +1015,7 @@ MATCH static void Scene_DrawShadowDisc(WorldPos* pos, s32 unused, s16 jitter, s3
         Coord cell_x = {pos->x.fixed};
         Coord cell_y = {pos->y.fixed};
 
-        Area_CellAddPrim(cell_x.fixed, cell_y.fixed, (s8)layer, 12);
+        Area_CellAddPrim(cell_x.fixed, cell_y.fixed, (s8)layer, sizeof(DR_MODE));
     }
     Camera_SetMatrix(&camera);
     Camera_ProjectPoint(&pos->x.fixed, &screen);
@@ -1185,8 +1185,8 @@ MATCH void Scene_ModeEnterArea(void) {
                 Area_ScrollAdvance(
                     Area_HeightSample(g_AreaScrollTargetX = TO_COORD_HALF(10), g_AreaScrollTargetY = TO_COORD(20)));
                 Area_InitMapRenderer();
-                /* retail bug: an extra flags argument shifts 20 out, so flag 20 is never set here */
-                ((void (*)(void*, void*, u8))SYS_SetFlag)(g_SceneFlags, g_SceneFlags, 20);
+                /* Retail uses the low byte of the flags address as the index. Dropping 20 from a2 moves the branch at +0x478. */
+                FAKE_CALL_WITH_EXTRA(SYS_SetFlag, 20, g_SceneFlags, PSX_GUEST_ADDR(g_SceneFlags));
                 g_ScenarioState.step     = 10;
                 g_ScenarioState.sub_step = 10;
             }
@@ -1304,16 +1304,17 @@ MATCH void Scene_RunAdultAwakening(void) {
             g_AreaDrawFlags       = 0;
             g_ScenarioState.timer = 0x40;
             /* FAKE: a writable table read keeps the slot load below the two stores, as retail has it. */
-            SND_StartDecrescendo(g_SelectionSepSlots[g_SaveData.snd_bgm_id * 4],
-                                 g_SelectionSequences[g_SaveData.snd_bgm_id * 4], BGM_CUE_LEVEL_DEFAULT, 0x40);
+            SND_StartDecrescendo(g_SelectionSepSlots[g_SaveData.snd_bgm_id * BGM_TRACK_SIZE],
+                                 g_SelectionSequences[g_SaveData.snd_bgm_id * BGM_TRACK_SIZE], BGM_CUE_LEVEL_DEFAULT,
+                                 0x40);
             g_ScenarioState.sub_step = 6;
             break;
         case 6:
             if (--g_ScenarioState.timer != 0) {
                 break;
             }
-            SND_SeqStop(g_SelectionSepSlots[g_SaveData.snd_bgm_id * 4],
-                        g_SelectionSequences[g_SaveData.snd_bgm_id * 4]);
+            SND_SeqStop(g_SelectionSepSlots[g_SaveData.snd_bgm_id * BGM_TRACK_SIZE],
+                        g_SelectionSequences[g_SaveData.snd_bgm_id * BGM_TRACK_SIZE]);
             character                                              = &D_80181B17;
             g_SaveData.characters[*character].character_id         = CHAR_ID_RYU_ADULT;
             g_SaveData.characters[*character].base.surprise_chance = 0x37;

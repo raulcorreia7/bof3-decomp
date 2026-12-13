@@ -47,25 +47,23 @@ ASSERT_PSX_SIZE(BattleGeneListStepHandlers, 0x14);
  * named in the prototypes below. */
 
 /* The actor's target slot, signed, moved by one step before the wrap helper clamps it. */
-#define ACTOR_TARGET_STEP(delta)       ((s8)g_BattleActorTurn->command.target + (delta))
-#define BATTLE_ACTIVE_MESSAGE_SLOT_PTR (*(volatile void**)&g_BattleMessageSlot)
-#define BATTLE_ACTIVE_MEMBER           ((PartyMember*)g_BattleMessageSlot)
+#define ACTOR_TARGET_STEP(delta)  ((s8)g_BattleActorTurn->command.target + (delta))
 
 /* Entry table at D_8014688E with its parallel id byte table at D_8014691A:
  * thirty records of stride 0x98, type 7 marks a live entry
  * (Battle_FindActorEntry, Battle_FindActorByEntry). */
 /* Removed BATTLE_ENTRY_STRIDE: use g_Actors[i] directly. */
-#define BATTLE_ENTRY_COUNT             30
+#define BATTLE_ENTRY_COUNT        30
 /* The type byte of a live entry; the other types are unproven. */
-#define BATTLE_ENTRY_TYPE              7
+#define BATTLE_ENTRY_TYPE         7
 
 /* The hit-chance formula's quantities, in percentage points: the threshold is
  * the seeded roll's fifth over the base, capped at the max; the rate is the
  * base over the seeded roll's fifth, floored at the min. */
-#define BATTLE_HIT_THRESHOLD_BASE      50
-#define BATTLE_HIT_THRESHOLD_MAX       100
-#define BATTLE_HIT_RATE_BASE           125
-#define BATTLE_HIT_RATE_MIN            50
+#define BATTLE_HIT_THRESHOLD_BASE 50
+#define BATTLE_HIT_THRESHOLD_MAX  100
+#define BATTLE_HIT_RATE_BASE      125
+#define BATTLE_HIT_RATE_MIN       50
 
 /* Pick the battler's step rule entry from the flagged, player and enemy tables.
  * Kept: as an inline the enemy table pointer loads into $a0 before the branch
@@ -279,15 +277,6 @@ typedef struct BattleSelectionState {
 
 ASSERT_SIZE(BattleSelectionState, 0xa5);
 
-/* Shared battle-template stats, one row (stride 0x78) per battler slot. The
- * magic-defense path copies three defense values out of this table. */
-typedef struct BattleTemplateStats {
-    u32 defense[3]; /* 0x00 */
-    u8  pad_0C[0x6C];
-} BattleTemplateStats;
-
-ASSERT_SIZE(BattleTemplateStats, 0x78);
-
 /* The same cell read without the reload is g_BattleWorkCell: Battle_CureStatus's
  * save/restore keeps the plain word. A second name is the only form that keeps
  * the retail `lui`/`sw` pairs; the address is an `alias:true` row of the image's table in config/symbols/<image>.toml. */
@@ -347,7 +336,7 @@ extern Callback                      g_BattleEscapeScrollModeHandlers[3];
 /* D_800B44F0 */
 extern u8                            g_BattleEscapeThresholds[];
 /* D_800B44F8 */
-extern u8                            g_BattleAbilityEffectIds[];
+extern u8                            g_BattleAbilityEffectIds[232];
 /* D_800B46E4 */
 /* D_800B470C */
 extern u8*                           g_BattleCategoryEffectIds[4];
@@ -559,8 +548,6 @@ extern volatile s16              D_801EC2EE;
 extern volatile u16              D_801EC2F2;
 extern volatile u16              D_801EC30C;
 extern volatile u16              D_801EC312;
-/* D_801EC364 */
-extern BattleTemplateStats       g_BattleTemplateStats[]; /* 0x801EC364 */
 
 /* The battle program's handler tables call these functions. */
 /* func_80097FE8 */
@@ -967,8 +954,6 @@ void Battle_AddMessage(u8 index, u8 record_type, u8* text);
  * SetSprt8 / SetSemiTrans are declared by <libgpu.h> (via common.h);
  * GFX_AddPrim is a game primitive-append helper declared by gfx/prim.h. */
 /* func_801DE94C */
-/* func_801DEA64 */
-void Battle_ShowMessage(void* message_slot);
 /* func_801DEE4C */
 u8   Battle_IsPartyMemberBlocked(void);
 /* Battle effect overlay entry points referenced by g_BattleSelections. */

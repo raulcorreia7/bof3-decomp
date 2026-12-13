@@ -1,7 +1,6 @@
 # bof3-decomp
 
 [![ci](https://github.com/raulcorreia7/bof3-decomp/actions/workflows/ci.yml/badge.svg)](https://github.com/raulcorreia7/bof3-decomp/actions/workflows/ci.yml)
-[![C match](https://raulcorreia7.github.io/bof3-status/badge.svg)](https://raulcorreia7.github.io/bof3-status/)
 [![License: CC0 1.0](https://img.shields.io/badge/license-CC0--1.0-blue.svg)](LICENSE)
 
 A byte-matching decompilation of *Breath of Fire III* (US, PlayStation, `SLUS-00422`). Every game
@@ -13,8 +12,7 @@ period compiler (GCC 2.7.2 PSX with `maspsx`).
 - **428 / 428** code images reproduce the retail PlayStation binaries byte for byte.
 - **0** remaining code-overlay `bin` subsegments.
 - Every translation unit also compiles cleanly as portable 64-bit C (`-DTARGET_PSX=0`), powering the
-  native PC port in [bof3-decomp-port](https://github.com/raulcorreia7/bof3-decomp-port).
-- Live function-level progress and reports: [bof3-status](https://raulcorreia7.github.io/bof3-status/).
+  native PC port available from [bof3-downloads](https://github.com/raulcorreia7/bof3-downloads).
 
 Each function is addressed as `TARGET@0xADDRESS`, for example `exe/slus_004_22@0x8014AA04`. Two
 targets can share the same address for unrelated functions.
@@ -51,7 +49,7 @@ See [docs/portability.md](docs/portability.md) for the memory, type, and `AVOID_
 
 - **OS:** Linux `x86_64` (use WSL2 on Windows).
 - **Host tools:** `git`, `curl`, `tar`, `unzip`, `7z`, Python 3.12+,
-  [`uv`](https://docs.astral.sh/uv/), Rust (`cargo`) with a C compiler, CMake 3.24+, and
+  [`uv`](https://docs.astral.sh/uv/), a C compiler, CMake 3.24+, and
   [`dprint`](https://dprint.dev/) for Markdown/TOML/JSON formatting. Run `make doctor` (or
   `tools/setup.sh --check`) to see what is missing.
 - **Game disc:** Your own dump of the US PlayStation release (`SLUS-00422`): a `.cue` sheet and two
@@ -70,6 +68,7 @@ can still edit code or docs and run the disc-free checks ([Contributing](CONTRIB
 | --------------------- | ----------------------------------------------------------------------- |
 | `make doctor`         | Check required host tools and report anything missing                   |
 | `make setup`          | Install toolchains, extract the disc, and configure CMake + Ninja       |
+| `make sync`           | Align the initialized submodules with their recorded commits            |
 | `make check`          | Build all 428 code images and verify every SHA-1 against retail         |
 | `make check-<image>`  | Build and verify one image (for example `make check-exe+slus_004_22`)   |
 | `make match FUNC=...` | Compare one function against retail (`FUNC=exe/slus_004_22@0x8015C9CC`) |
@@ -81,9 +80,11 @@ can still edit code or docs and run the disc-free checks ([Contributing](CONTRIB
 | `make format`         | Format C, Python, TOML, and Markdown (`CHECK=1` to verify only)         |
 | `make gate`           | Run the full pre-push verification suite                                |
 
-`make archives` and `make disc` need the `bof3` CLI (`make -C tools/bof3-tools build`, or set
-`BOF3_CLI`). Re-run `cmake -G Ninja -B build/cmake -S .` after adding or removing headers or
-markers.
+`make setup`, `make archives`, and `make disc` use the included Python disc and EMI tools.
+They use the US disc manifest under `config/disc.toml`. The disc rebuild replaces files at their
+retail sizes and verifies every file, the CUE sheet, and both tracks. Set `BOF3_CLI` to use an
+external `bof3` executable. Re-run `cmake -G Ninja -B build/cmake -S .` after adding or removing
+headers or markers.
 
 The repository contains no disc image, game executable, media, or SDK objects. Everything generated
 lives under `build/`, `inputs/`, and `toolchains/`, which Git ignores. Never commit or share those

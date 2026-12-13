@@ -99,11 +99,11 @@ MATCH void Scene_PartsWindowsShow(void) {
         Area_AddActor();
     }
     if (((SELF(Actor)->option_flags >> 1) & 1) == 0) {
-        sprintf((char*)g_UITextFormatBuffer, g_FormatString, Item_GetRecord(ITEM_CATEGORY_ITEM, SELF(Actor)->vars[3]));
+        TEXT_Format(g_UITextFormatBuffer, g_FormatString, Item_GetRecord(ITEM_CATEGORY_ITEM, SELF(Actor)->vars[3]));
         UI_TextDraw((s16)((u16)g_ItemWindowBoxes[1].signed_box.x + 4),
                     (s16)((u16)g_ItemWindowBoxes[1].signed_box.y + 2), UI_TEXT_NORMAL, 8, g_UITextFormatBuffer);
-        sprintf((char*)g_UITextFormatBuffer, g_SceneCountFormat,
-                (u16)Item_Count(ITEM_CATEGORY_ITEM, SELF(Actor)->vars[3], 0));
+        TEXT_Format(g_UITextFormatBuffer, g_SceneCountFormat,
+                    (u16)Item_Count(ITEM_CATEGORY_ITEM, SELF(Actor)->vars[3], 0));
         UI_TextDraw((s16)((u16)g_ItemWindowBoxes[1].signed_box.x + 0x48),
                     (s16)((u16)g_ItemWindowBoxes[1].signed_box.y + 2), UI_TEXT_NORMAL, 2, g_UITextFormatBuffer);
     }
@@ -286,7 +286,7 @@ MATCH static void Scene_PartsBoardDrawCounts(void) {
         count  = (u8)Item_Count(ITEM_CATEGORY_ITEM, (u8)(i + ITEM_PART_A), 0);
         color  = -(count == 0) & 7;
         UI_TextDraw(x, y, color, (u8)Game_ReadCommand(record), record);
-        sprintf((char*)g_UITextFormatBuffer, g_ScenePartCountFormat, count);
+        TEXT_Format(g_UITextFormatBuffer, g_ScenePartCountFormat, count);
         UI_TextDrawGlyphString(x + 0x5A, y + 3, color, g_UITextFormatBuffer);
         i++;
         y += 0xF;
@@ -319,7 +319,7 @@ MATCH static void Scene_PartsBoardDrawLegend(void) {
 MATCH static void Scene_PartsBoardDrawWindow(void) {
     UI_WindowDraw(g_ItemWindowBoxes[3].box.x, g_ItemWindowBoxes[3].box.y, g_ItemWindowBoxes[3].box.w,
                   g_ItemWindowBoxes[3].box.h, UI_WINDOW_STYLE_TRANSLUCENT, g_SaveData.window_style);
-    sprintf(g_UITextFormatBuffer, g_FormatString, g_ScenePartsTitle);
+    TEXT_Format(g_UITextFormatBuffer, g_FormatString, g_ScenePartsTitle);
     UI_TextDraw((u16)g_ItemWindowBoxes[3].box.x + 8, g_ItemWindowBoxes[3].box.y + 2, UI_TEXT_NORMAL, ITEM_NAME_LENGTH,
                 g_UITextFormatBuffer);
     Scene_PartsBoardDrawCounts();
@@ -752,8 +752,9 @@ MATCH void Scene_RunDeisMeeting(void) {
                 }
                 g_ScenarioState.timer    = 0xC8;
                 g_ScenarioState.sub_step = 11;
-                SND_StartDecrescendo(g_SelectionSepSlots[g_SaveData.snd_bgm_id * 4],
-                                     g_SelectionSequences[g_SaveData.snd_bgm_id * 4], BGM_CUE_LEVEL_DEFAULT, 0xC8);
+                SND_StartDecrescendo(g_SelectionSepSlots[g_SaveData.snd_bgm_id * BGM_TRACK_SIZE],
+                                     g_SelectionSequences[g_SaveData.snd_bgm_id * BGM_TRACK_SIZE],
+                                     BGM_CUE_LEVEL_DEFAULT, 0xC8);
             }
             break;
         case 11:
@@ -1261,8 +1262,7 @@ MATCH static u8 Scene_FirstPartCount(void) {
     u8 count;
 
     for (i = 0; i < 8; i += 1) {
-        /* FAKE: retail passes i + 0x4E unmasked as s32 (andi a1,s0,0xff then addiu a1,a1,78); plain Item_Count (u8) adds a post-add mask. */
-        count = ((s32 (*)(s32, s32, s32))Item_Count)(ITEM_CATEGORY_ITEM, i + 0x4E, 0);
+        count = Item_Count(ITEM_CATEGORY_ITEM, i + ITEM_PART_A, 0);
         if (count != 0) {
             return count;
         }
@@ -2380,8 +2380,7 @@ MATCH void Scene_PickUpItem(Actor* actor) {
             strncpy(g_TextVariables[0], Item_GetRecord(ITEM_CATEGORY_ITEM, SELF(Actor)->param.value), 12);
             g_TextVariables[0][12] = 0;
             if (Item_Add(ITEM_CATEGORY_ITEM, SELF(Actor)->param.value, 1, 0)) {
-                /* FAKE: retail passes the bit index unmasked, as s32. */
-                ((void (*)(void*, s32))SYS_SetFlag)(g_SceneFlags, SCENE_TRIGGER_FLAG_BASE + g_ScenePartPickups[i].flag);
+                SYS_SetFlag(g_SceneFlags, SCENE_TRIGGER_FLAG_BASE + g_ScenePartPickups[i].flag);
                 UI_MessageRequest(MSG_SYSTEM_FOUND_ITEM);
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
                 actor->script_cursor++;

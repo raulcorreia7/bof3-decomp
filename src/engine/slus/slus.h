@@ -418,28 +418,30 @@ FAKE_ALIAS_DECL(s32 g_CameraAngleStepValue);
 extern s32 g_CameraAngleStepFrames;
 /* D_80148200 */
 FAKE_ALIAS_DECL(s32 g_CameraAngleStepDelta);
-/* The work-record table: Area_AddActor appends g_Self, Area_DrawActors sorts it by the s16 at +0x3E. */
+
+enum {
+    AREA_DRAW_ACTOR_CAPACITY = 30,
+    AREA_GRID_ACTOR_CAPACITY = 40
+};
+
+/* Area_AddActor appends g_Self. Area_DrawActors sorts the queue by depth. */
 /* D_80148214 */
-extern Actor* g_AreaDrawActors[];
+extern Actor* g_AreaDrawActors[AREA_DRAW_ACTOR_CAPACITY];
 /* D_8014828C */
-extern sptr   g_AreaGridActors[];
+extern sptr   g_AreaGridActors[AREA_GRID_ACTOR_CAPACITY];
 /* D_80148332 declared in battle/records.h. */
 /* D_801486A0 */
 extern u8     g_SndBankSE[SND_BANK_COUNT][124];
 extern u16    D_80148A04;
 extern u16    D_80148A06;
-extern u16    D_80148A0C;
-extern u16    D_80148A0E;
+/* D_80148A0C */
+extern u16    g_SndReservedVolumeLeft;
+/* D_80148A0E */
+extern u16    g_SndReservedVolumeRight;
 /* D_80148A18 */
 extern s32    g_SndBankHeaders[SND_BANK_COUNT];
 /* D_80148A34 */
 extern s32    g_SndBankSequences[SND_BANK_COUNT];
-/* D_80149010 */
-extern u16    g_SndVoicePan[];
-/* D_80149040 */
-extern u16    g_SndVoiceTargetPan[];
-/* D_80149070 */
-extern u16    g_SndVoicePanPosition[];
 /* D_801490A3 */
 FAKE_ALIAS_DECL(u8 g_UIMessageChoiceStep);
 /* D_801490AC */

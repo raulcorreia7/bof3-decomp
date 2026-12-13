@@ -197,7 +197,6 @@
 #define g_SndBank5Sequence        (g_SndBankSequences[5])
 #define g_SndBank6Sequence        (g_SndBankSequences[6])
 #define g_PartyCursor             (*(s8*)&g_InoculationState[0])
-#define g_BattleEventSlotBytes    ((u8*)g_BattleEventSlots)
 #define g_CameraAngleStepValue    (D_801481E8.z)
 #define g_CameraAngleStepDelta    (D_801481F8.z)
 
@@ -219,6 +218,8 @@
 #define g_UIWindowEffectBusy      (g_SysThreads[2].state)
 
 /* g_UIMessageState */
+#define g_UIChoiceBobOffset       (g_UIMessageState.dx)
+#define g_UIChoiceBlinkOffset     (*(u8*)&g_UIMessageState.dy)
 #define g_UIMessageChoice         (g_UIMessageState.window.selection_index)
 #define g_UIMessageChoiceMode     (g_UIMessageState.choice_mode)
 #define g_UIMessageChoiceStep     (g_UIMessageState.choice_step)
@@ -258,7 +259,6 @@
 #define D_801463BA                (g_Battle.preemptive_turn_active)
 #define D_801463C2                (g_Battle.pending_slot_flags)
 #define D_801463D0                (g_Battle.round)
-#define D_801463DA                (g_Battle.wake_cure_flags)
 /* g_Game */
 #define D_80145EC4                (g_Game.members[0].pos.x.fixed)
 #define D_80145EC8                (g_Game.members[0].pos.y.fixed)
@@ -552,7 +552,6 @@
 #define D_80145FB4                     ((volatile BattlePlayerDamageStatus*)&g_Game.members[0].u.turn.damage_flags)
 #define D_80145FB8                     LOHU(g_Game.members[0].u.turn.action_flags)
 #define D_8014600E                     (*(u16_alias*)&g_Game.members[1].pos.z.part.integer)
-#define D_801462F6                     (g_Battle.command_order)
 #define D_80146322                     (g_Battle.turn_cursor)
 #define D_801463B8                     (&g_Battle.gene_ap_cost)
 #define D_80146818                     (g_SndXA.stream_status)
@@ -576,9 +575,9 @@
 #define D_80146876                     (&g_ScenarioState.timer)
 #define D_801481DA                     (*(u16_alias*)&D_801481D8.vy)
 #define D_801481DC                     (*(u16_alias*)&D_801481D8.vz)
-#define D_80148650                     (g_MenuStep.step)
-#define D_80148651                     (g_MenuStep.sub_step)
-#define D_80148652                     (g_MenuStep.state)
+#define g_MenuPhaseStep                (g_MenuStep.step)
+#define g_MenuPhaseSubStep             (g_MenuStep.sub_step)
+#define g_MenuPhaseState               (g_MenuStep.state)
 #define D_80148654                     (g_ConfigSelect[0])
 #define D_80148655                     (g_ConfigSelect[1])
 #define D_80148658                     (*(s8*)&g_InoculationState[2])

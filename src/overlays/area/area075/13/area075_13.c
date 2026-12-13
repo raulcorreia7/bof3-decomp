@@ -57,7 +57,7 @@ MATCH static void func_801F2E64(s32 phase, s32 semi_trans) {
     rect[2]         = 0x10;
     rect[3]         = 0x10;
     SetTexWindow((DR_TWIN*)next, (RECT*)rect);
-    Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, 0xC);
+    Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(DR_TWIN));
 
     origin = (u16)phase << 15;
     height = TO_COORD(Area_HeightSample(SELF(Actor)->pos.x.fixed - origin, SELF(Actor)->pos.y.fixed));
@@ -102,7 +102,7 @@ MATCH static void func_801F2E64(s32 phase, s32 semi_trans) {
     rect[2]         = 0x100;
     rect[3]         = 0x100;
     SetTexWindow((DR_TWIN*)next, (RECT*)rect);
-    Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, 0xC);
+    Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(DR_TWIN));
 }
 
 MATCH void func_801F317C(void) {
@@ -412,16 +412,17 @@ MATCH void Area_PressesEvent(void) {
         case 31:
             if (g_ScriptVars[0] == 0x1A) {
                 UI_ModeSet(UI_MODE_FADE_OUT);
-                SND_StartDecrescendo(g_SelectionSepSlots[g_SaveData.snd_bgm_id * 4],
-                                     g_SelectionSequences[g_SaveData.snd_bgm_id * 4], BGM_CUE_LEVEL_DEFAULT, 0x20);
+                SND_StartDecrescendo(g_SelectionSepSlots[g_SaveData.snd_bgm_id * BGM_TRACK_SIZE],
+                                     g_SelectionSequences[g_SaveData.snd_bgm_id * BGM_TRACK_SIZE],
+                                     BGM_CUE_LEVEL_DEFAULT, 0x20);
                 g_SaveData.scene_event.step = 0x20;
             }
             break;
         case 32:
             if (!g_SysThreads[2].state) {
                 g_AreaDrawFlags = 0;
-                SND_SeqStop(g_SelectionSepSlots[g_SaveData.snd_bgm_id * 4],
-                            g_SelectionSequences[g_SaveData.snd_bgm_id * 4]);
+                SND_SeqStop(g_SelectionSepSlots[g_SaveData.snd_bgm_id * BGM_TRACK_SIZE],
+                            g_SelectionSequences[g_SaveData.snd_bgm_id * BGM_TRACK_SIZE]);
                 SND_XAStartStream(6, 1);
                 UI_MessageStartArea(0x1B);
                 g_GameRequest               = GAME_REQUEST_MESSAGE;
@@ -675,7 +676,7 @@ MATCH static void Area_ContestDrawCounters(void) {
         ones = D_801F58CA % 100;
         UI_WindowDrawPanel(0x18, 0x20, 0x54, 0x11, 0);
         buffer = g_UITextFormatBuffer;
-        sprintf((char*)buffer, (char*)g_AreaContestDistanceFormat, (u8)tens, (u8)ones);
+        TEXT_Format(buffer, g_AreaContestDistanceFormat, (u8)tens, (u8)ones);
         separator  = &g_UITextFormatBuffer[2];
         *separator = 0x3E;
         if (shown) {
@@ -684,7 +685,7 @@ MATCH static void Area_ContestDrawCounters(void) {
         tens = D_801F58CC / 100;
         ones = D_801F58CC % 100;
         UI_WindowDrawPanel(0x90, 0x20, 0x54, 0x11, 0);
-        sprintf((char*)buffer, (char*)g_AreaContestDistanceFormat, (u8)tens, (u8)ones);
+        TEXT_Format(buffer, g_AreaContestDistanceFormat, (u8)tens, (u8)ones);
         separator  = &g_UITextFormatBuffer[2];
         *separator = 0x3E;
         if (shown) {
