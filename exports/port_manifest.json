@@ -14008,7 +14008,7 @@
         [2149413812,1268,"Menu_DrawAbilityList"],
         [2149415080,552,"Menu_DrawPanelFrame"],
         [2149415632,1848,"Menu_DrawEquipChoiceWindow"],
-        [2149417480,768,"SAVE_DrawSlotRow"],
+        [2149417480,768,"SAVE_DrawSlot"],
         [2149418248,472,"SAVE_DrawPortTabs"]
       ],
       "id":"emi/etc/bate/00",
@@ -18042,7 +18042,7 @@
         [2149417820,1268,"func_801D835C"],
         [2149419088,552,"Menu_DrawPanelFrame"],
         [2149419640,1848,"Menu_DrawEquipChoiceWindow"],
-        [2149421488,768,"SAVE_DrawSlotRow"],
+        [2149421488,768,"SAVE_DrawSlot"],
         [2149422256,472,"SAVE_DrawPortTabs"]
       ],
       "id":"emi/etc/shisu/00",
