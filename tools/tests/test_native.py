@@ -412,6 +412,22 @@ def test_encounter_rates_are_native_state_but_the_zone_index_is_fixed() -> None:
     assert "g_EncounterZones" not in names
 
 
+def test_port_wrapped_definitions_are_native_state() -> None:
+    from build.native import parse_mutable_globals
+
+    vars_ = parse_mutable_globals(
+        "PORT(u8 s_Plain[4];)\n"
+        "PORT(u8 s_Init[4] = {1, 2, 3, 4};)\n"
+        "PORT(const) int g_HostReadOnly = 9;\n"
+        "int g_Ordinary = PORT(5) FAKE(6);\n"
+    )
+    assert [(v.name, v.has_init) for v in vars_] == [
+        ("s_Plain", False),
+        ("s_Init", True),
+        ("g_Ordinary", True),
+    ]
+
+
 def test_vital_item_counts_are_native_state() -> None:
     from build.native import parse_mutable_globals
 
