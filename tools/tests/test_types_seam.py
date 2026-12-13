@@ -282,7 +282,7 @@ def test_bit_array_uses_unsigned_masks_and_keeps_partial_words(tmp_path: Path) -
 @pytest.mark.skipif(not _has_tool("gcc"), reason="gcc not installed")
 def test_host_text_format_accepts_standard_c_variadic_calls(tmp_path: Path) -> None:
     code = """
-    #include "platform/format.h"
+    #include "platform/runtime.h"
     void format(unsigned char *buffer, const unsigned char *fmt) {
         TEXT_FormatLiteral(buffer, fmt);
         TEXT_Format(buffer, fmt, 1);
@@ -298,7 +298,7 @@ def test_host_text_format_accepts_standard_c_variadic_calls(tmp_path: Path) -> N
 def test_mips_hosts_use_native_widths(target: str, tmp_path: Path) -> None:
     code = """
     #include "platform/types.h"
-    _Static_assert(!DECOMP_PSX_ABI, "MIPS host must use the native ABI");
+    _Static_assert(!PSX_ABI, "MIPS host must use the native ABI");
     _Static_assert(sizeof(s32) == 4, "fixed-width word");
     _Static_assert(sizeof(uptr) == sizeof(void *), "host pointer");
     """

@@ -26,6 +26,28 @@ token-identical to retail) and a portable form (`-DTARGET_PSX=0` or `-DNON_MATCH
 - `tools/checks/portability.py` enforces the seam rules; `tools/tests/test_mem_seam.py` verifies
   `PSX_ADDR` translation.
 
+## Runtime imports
+
+```text
+game.h
+  slus/exports.h
+    slus/functions.h
+      platform/runtime.h
+        stdio.h      sprintf
+        string.h     strcat, strcpy, strlen, strncmp, strncpy
+                     memcpy, memmove, memset
+  common.h
+    psx/psyq.h       graphics, geometry, CD, kernel, sound
+```
+
+The retail compiler searches `include/psyq`. PsyQ 3.7's `string.h` includes
+`strings.h`, which imports `memory.h`. The retail image supplies the functions
+at the addresses in its symbol table. The standalone native build searches
+`native/psyq` for generated declarations. A port can supply its own headers and
+link its runtime through the native CMake target. Keep the provider's include
+directory ahead of system headers. Game units need no SDK-specific string or
+memory includes.
+
 ## Checking another CPU
 
 After configuring the standalone build, compile every native game unit for a Clang target.
@@ -39,5 +61,5 @@ device still require its platform libraries, SDK and runtime. Exercise byte orde
 mapping, input, audio and graphics on the target before claiming support.
 
 `TARGET_PSX` selects the retail platform. A MIPS CPU alone does not select the PS1 ABI.
-The plain compiler and layout checks set `DECOMP_PSX_ABI=1` explicitly so they can inspect
+The plain compiler and layout checks set `PSX_ABI=1` explicitly so they can inspect
 PS1 records with matching assembly disabled.

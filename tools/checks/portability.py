@@ -40,7 +40,7 @@ SEAM_PREFIXES = (
 SEAMS = {"include/types.h"}
 CONDITIONAL = re.compile(r"^\s*#\s*(?:if|ifdef|ifndef|elif|elifdef|elifndef)\b(.*)")
 PLATFORM = re.compile(
-    r"\b(?:TARGET_PSX|DECOMP_\w+|MATCHING|NON_MATCHING|BOF3_PORT|M2CTX|PORT_\w+|__GNUC__|__clang__|_MSC_VER|__STDC__|"
+    r"\b(?:TARGET_PSX|PSX_ABI|DECOMP_\w+|MATCHING|NON_MATCHING|BOF3_PORT|M2CTX|PORT_\w+|__GNUC__|__clang__|_MSC_VER|__STDC__|"
     r"__STDC_VERSION__|__cplusplus|__linux__|_WIN32|__APPLE__|__mips__|__psx__|__x86_64__|__i386__)\b"
 )
 DIALECT = re.compile(

@@ -2,7 +2,7 @@
 #define SLUS_FUNCTIONS_H
 
 #include "types.h"
-#include "platform/format.h"
+#include "platform/runtime.h"
 #include "audio/bgm.h"
 #include "audio/se.h"
 #include "psx/psyq.h"

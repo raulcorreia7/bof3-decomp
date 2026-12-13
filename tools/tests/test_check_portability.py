@@ -14,7 +14,7 @@ SRC = "src/a.c"
         (SRC, "#if !TARGET_PSX\nint x;\n#endif\n", "conditional", 1),
         (SRC, "#ifdef MATCHING\nint x;\n#endif\n", "conditional", 1),
         (SRC, "#if defined(BOF3_PORT) || FOO\n#endif\n", "conditional", 1),
-        (SRC, "#if DECOMP_PSX_ABI\n", "conditional", 1),
+        (SRC, "#if PSX_ABI\n", "conditional", 1),
         (SRC, "#if X || \\\n defined(DECOMP_FEATURE_WIDESCREEN)\n", "conditional", 1),
         (SRC, "#if USE_ASM\n#endif\n", "conditional", 0),
         (SRC, "#ifndef FAKE_DECL_X\n#endif\n", "conditional", 0),

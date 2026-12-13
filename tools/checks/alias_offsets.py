@@ -229,7 +229,7 @@ def check_aliases(
             [
                 CLANG,
                 "--target=mipsel-unknown-elf",
-                "-DDECOMP_PSX_ABI=1",
+                "-DPSX_ABI=1",
                 "-DLANGUAGE_C",
                 "-DTARGET_PSX=0",
                 "-Wno-everything",

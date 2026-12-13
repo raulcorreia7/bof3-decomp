@@ -3,7 +3,6 @@
 
 #include "overlays/battle/battle.h"
 #include "menu/save_data.h"
-#include <stdio.h>
 
 FAKE_ALIAS_DECL(u16 D_801463B4);
 /* D_80148628 and D_8014862A declared in menu/panel.h. */

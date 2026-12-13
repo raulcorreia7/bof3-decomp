@@ -22,8 +22,8 @@
 #endif
 
 /* Layout probes use the PS1 ABI without enabling matching assembly. */
-#ifndef DECOMP_PSX_ABI
-#define DECOMP_PSX_ABI TARGET_PSX
+#ifndef PSX_ABI
+#define PSX_ABI TARGET_PSX
 #endif
 
 #ifndef DECOMP_FEATURE_WIDESCREEN
