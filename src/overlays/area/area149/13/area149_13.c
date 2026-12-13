@@ -61,7 +61,7 @@ MATCH void Area_LiftCameraPull(void) {
 }
 
 /* func_801F2DAC */
-MATCH void Area_LiftCameraFinish(void) {
+MATCH void Area_AdvanceLiftCamera(void) {
     u8* state;
 
     state  = &g_ScenarioState.sub_step;

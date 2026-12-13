@@ -93,7 +93,6 @@ MATCH void BMagic_KyrieOrbUpdate(void) {
 MATCH void BMagic_KyrieOrbPlace(void) {
     PartyMember* src;
     PartyMember* member;
-    FAKE_STACK_PADS(u8, 8);
 
     src                          = g_BattleEffectBattler;
     member                       = SELF(PartyMember);
@@ -101,7 +100,7 @@ MATCH void BMagic_KyrieOrbPlace(void) {
     member->pos.y.fixed          = src->pos.y.fixed;
     member->pos.z                = src->pos.z;
     member->vars[0]              = src->vars[0] + g_BMagicKyrieWaveEdges[member->pick.variant];
-    member->vars[1]              = src->vars[0] + g_BMagicKyrieWaveOffsets[member->pick.variant];
+    member->vars[1]              = src->vars[0] + g_BMagicKyrieWaveEdges[member->pick.variant + 1];
     member->param.timer          = 0;
     SELF(PartyMember)->arg.count = 0;
     SELF(PartyMember)->timer     = 0;

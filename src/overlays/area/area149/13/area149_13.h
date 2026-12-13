@@ -14,7 +14,8 @@ extern Callback g_AreaSubStepHandlers[4];
 void Area_LiftCameraStart(void);
 void Area_DrawScreenTintOp(void);
 void Area_LiftCameraPull(void);
-void Area_LiftCameraFinish(void);
+/* func_801F2DAC */
+void Area_AdvanceLiftCamera(void);
 void Area_ActorPlaceAtFocus(void);
 void Area_RunSubStep(void);
 void Area_LiftRideInit(void);

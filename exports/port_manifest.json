@@ -30957,7 +30957,7 @@
         [2149526600,108,"Area_LiftCameraStart"],
         [2149526708,32,"Area_DrawScreenTintOp"],
         [2149526740,216,"Area_LiftCameraPull"],
-        [2149526956,52,"Area_LiftCameraFinish"],
+        [2149526956,52,"Area_AdvanceLiftCamera"],
         [2149527008,228,"Area_DrawScreenTint"],
         [2149527236,56,"Area_ActorPlaceAtFocus"],
         [2149527292,68,"Area_RunSubStep"],

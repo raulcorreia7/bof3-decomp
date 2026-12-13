@@ -20,8 +20,6 @@ enum {
 };
 
 extern s16          g_BMagicKyrieWaveEdges[KYRIE_ORB_COUNT + 1];
-/* D_801F004E */
-extern s16          g_BMagicKyrieWaveOffsets[KYRIE_ORB_COUNT];
 /* The ray colours the work counter picks: red, green and blue per row. */
 extern u8           D_801F005C[][3];
 /* The step handlers the bank-swap runner dispatches. */

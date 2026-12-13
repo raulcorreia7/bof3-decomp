@@ -113,6 +113,7 @@ void Battle_EnemyUpdateRecoil(void);
 void Battle_EnemyUpdateCast(void);
 void Battle_EnemyUpdateAction(void);
 void Battle_EnemyRunEscapeStep(void);
+/* func_801E5288 */
 void Battle_EnemyReact(void);
 void Battle_EnemyDoNothing(void);
 /* func_801E52F0 */
