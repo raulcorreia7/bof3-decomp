@@ -2687,7 +2687,8 @@
     "0x8017F8FC":{"addr":2149054716,"field":"g_BundleOpcodes[3]","parent":"g_BundleOpcodes","symbol":"g_BundleRecordOpcodes"},
     "0x80181E40":{"addr":2149064256,"field":"g_AreaMusicChoices[0].list","parent":"g_AreaMusicChoices","symbol":"D_80181E40"},
     "0x801CD8D0":{"addr":2149374160,"field":"D_801CD8D0.header.flags","parent":"D_801CD8D0","symbol":"D_801CD8D0"},
-    "0x801EB6DA":{"addr":2149496538,"field":"g_BattleEnemyBattlers[0].stats.intelligence","parent":"g_BattleEnemyBattlers","symbol":"D_801EB6DA"}
+    "0x801EB6DA":{"addr":2149496538,"field":"g_BattleEnemyBattlers[0].stats.intelligence","parent":"g_BattleEnemyBattlers","symbol":"D_801EB6DA"},
+    "0x801EC364":{"addr":2149499748,"field":"g_BattleEffects[0].pos","parent":"g_BattleEffects","symbol":"g_BattleEffectOrigin"}
   },
   "code_trampolines":[
     [2148149984,"func_800A2AE0"],
@@ -4531,6 +4532,7 @@
         [2148233200,"g_MenuEquipChoiceCounts",128],
         [2148276648,"g_BattleBossModule",0],
         [2148417660,"g_BattleEnemyEvents",0],
+        [2148816116,"g_BattleAbilityCursors",9],
         [2148818692,"D_80145F04",0],
         [2148818730,"D_80145F2A",2],
         [2148819402,"D_801461CA",0],
@@ -4554,6 +4556,7 @@
         [2149498608,"g_BattleStatDisplayTemplate",24],
         [2149498656,"s_BattleBattlerTemplates",960],
         [2149499696,"g_BattleEffects",0],
+        [2149499748,"g_BattleEffectOrigin",12],
         [2149510144,"g_BattleEffectModule",0]
       ],
       "disc_id":"BIN/BATTLE/BATTLE.EMI#15",

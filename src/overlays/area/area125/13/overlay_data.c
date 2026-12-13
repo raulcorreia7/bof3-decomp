@@ -45,7 +45,7 @@ u8       g_AreaSpawnWeights[8] ALIGNED(4) = {0x10, 0x0C, 0x0C, 0x08, 0x08, 0x04,
 AreaLoad g_AreaLoad                       = {
     D_801F36F8 + 0x8,
     NULL,
-    (u8*)g_AreaSpawnPositions,
+    g_AreaSpawnPositions,
     NULL,
     D_801F37D4,
     NULL,

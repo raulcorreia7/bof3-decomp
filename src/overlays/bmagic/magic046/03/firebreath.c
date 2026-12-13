@@ -1,5 +1,6 @@
 /* magic046: one source file; the bytes show no boundary inside this image. */
 #include "magic046_03.h"
+#include "overlays/bmagic/shared/module.h"
 
 typedef struct BMagicFirebreathMoteStepHandlers {
     Callback steps[3];
@@ -66,7 +67,6 @@ MATCH static void BMagic_FirebreathStart(void) {
 /* func_801EEFB4 */
 MATCH static void BMagic_FirebreathUpdate(void) {
     /* Retail dispatches a stack copy of the handlers. */
-    extern MagicModule      g_BMagicModule;
     MagicModuleStepHandlers handlers;
 
     handlers = g_BMagicModule.steps;
