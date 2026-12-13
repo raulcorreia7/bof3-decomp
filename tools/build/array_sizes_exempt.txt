@@ -424,6 +424,7 @@ include/slus/data.h:D_80181B34
 include/slus/data.h:D_80181B34
 include/slus/data.h:g_AreaClimbRiseSteps
 include/slus/data.h:g_AreaMusicChoices
+include/slus/data.h:g_CharSlot
 include/slus/data.h:g_ConfigSelect
 include/slus/data.h:g_InoculationState
 include/slus/data.h:g_RouteSpeedScale
@@ -521,6 +522,7 @@ src/engine/actor/ops/script_ops_flow.c:ids
 src/engine/actor/task/actor_block.c:cells
 src/engine/actor/task/actor_block.c:dist
 src/engine/actor/task/actor_block.c:pad_00
+src/engine/actor/task/actor_owner_run.c:g_ActorMovementHandlers
 src/engine/actor/task/actor_project_visible.c:sxy
 src/engine/actor/task/actor_shatter.c:args
 src/engine/actor/task/actor_shatter.c:scratch
@@ -902,6 +904,7 @@ src/engine/slus/slus.h:D_80183A60
 src/engine/slus/slus.h:D_80183A70
 src/engine/slus/slus.h:D_801C839C
 src/engine/slus/slus.h:D_801C839D
+src/engine/slus/slus.h:g_ActorMovementHandlers
 src/engine/slus/slus.h:g_AnswerMessages
 src/engine/slus/slus.h:g_AreaCellDrawHandlers
 src/engine/slus/slus.h:g_AreaCellPackets
@@ -8871,6 +8874,7 @@ src/overlays/battle/battle/15/battle_15.h:g_BattleLearnOddsPeco
 src/overlays/battle/battle/15/battle_15.h:g_BattleLoadScriptedEncounterHandlers
 src/overlays/battle/battle/15/battle_15.h:g_BattlePanelModeHandlers
 src/overlays/battle/battle/15/battle_15.h:g_BattlePanelUV
+src/overlays/battle/battle/15/battle_15.h:g_BattleSelections
 src/overlays/battle/battle/15/battle_15.h:g_BattleStatChangeStats
 src/overlays/battle/battle/15/battle_15.h:g_BattleUpdateAfterimageModeHandlers
 src/overlays/battle/battle/15/battle_15.h:g_DragonFormMessageIds

@@ -16,9 +16,9 @@ BASELINE = Path(__file__).with_name("array_sizes_exempt.txt")
 DECL = re.compile(
     r"(?:^|(?<=[;{}(,]))[ \t]*(?:FAKE_ALIAS_DECL\(\s*)?"
     r"(?!(?:return|case|goto|else|sizeof|if|while|switch|for)\b)"
-    r"(?:(?:extern|static|typedef|register|const|volatile|signed|unsigned|struct|union|enum|long|short)\s+)*"
+    r"(?:(?:extern|PORT\(const\)|static|typedef|register|const|volatile|signed|unsigned|struct|union|enum|long|short)\s+)*"
     r"[A-Za-z_]\w*(?:\s+|(?=\*))"
-    r"(?:\(\s*(?=\*))?(?:\*\s*(?:const\s+)?)*"
+    r"(?:(?:const|volatile)\s+)*(?:\(\s*(?=\*))?(?:\*\s*(?:const\s+)?)*"
     r"(?P<name>[A-Za-z_]\w*)\s*(?P<dims>(?:\[[^\[\];]*\]\s*)+)",
     re.M,
 )

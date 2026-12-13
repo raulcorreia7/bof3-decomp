@@ -49,3 +49,12 @@ def test_baseline_counts_repeated_names(tmp_path, monkeypatch):
             array_sizes, "scan", lambda n=count: Counter({"test.c:data": n})
         )
         assert array_sizes.main() == expected
+
+
+def test_qualified_array_types():
+    source = """
+    extern PORT(const) u8 slots[12];
+    extern Callback const handlers[];
+    Callback const handlers[] = {callback};
+    """
+    assert array_sizes.violations(source) == ["slots", "handlers", "handlers"]
