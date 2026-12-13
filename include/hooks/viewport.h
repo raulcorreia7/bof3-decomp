@@ -74,6 +74,15 @@ static inline s32 DecompWs_RingInset(s32 inset, s32 margin) {
 #define DECOMP_WS_RING_INSET(inset) DecompWs_RingInset((inset), DECOMP_WS_MAX_MARGIN())
 #endif
 
+/* The world map skips two fewer record columns on either side of the terrain ring. */
+static inline int DecompWs_MarginRecord(s32 index, s32 offset, s32 retail, int world, s32 columns) {
+    s32 column = index + offset;
+    if (world) {
+        retail = retail < 2 ? 0 : retail - 2;
+    }
+    return column < retail || column >= columns - retail;
+}
+
 static inline int DecompWs_OutsideX(s32 x, s32 pad_l, s32 pad_r, s32 left, s32 right) {
     return x < left - pad_l || x > right + pad_r;
 }
