@@ -35,13 +35,13 @@ MATCH void UI_MessageChoiceRampBegin(void) {
 /* Moves the cue counter by 2 (down in choice mode 2, up otherwise) until it crosses zero, then clears the mode and the pending flag. */
 /* func_80151B50 */
 MATCH void UI_MessageChoiceRampStep(void) {
-    u16 ramp;
+    s16 ramp;
 
     if (g_UIMessageChoiceTimer == 0) {
         if (g_UIMessageChoiceMode == 2) {
             ramp       = D_801490C8 - CHOICE_RAMP_STEP;
             D_801490C8 = ramp;
-            if ((s16)ramp < 0) {
+            if (ramp < 0) {
                 D_801490C8            = 0;
                 g_UIMessageChoiceMode = 0;
                 g_UIWindowChannel &= ~FRONTEND_FLAG_REQUEST_PENDING;
@@ -49,7 +49,7 @@ MATCH void UI_MessageChoiceRampStep(void) {
         } else {
             ramp       = D_801490C8 + CHOICE_RAMP_STEP;
             D_801490C8 = ramp;
-            if ((s16)ramp > 0) {
+            if (ramp > 0) {
                 D_801490C8            = 0;
                 g_UIMessageChoiceMode = 0;
                 g_UIWindowChannel &= ~FRONTEND_FLAG_REQUEST_PENDING;
@@ -145,7 +145,7 @@ MATCH void UI_MessageChoiceShiftStep(void) {
     s16 delta;
     u8  value;
 
-    bb         = D_801490BB;
+    bb         = &g_UIChoiceBlinkOffset;
     value      = bb[0] + (D_801490CA >> 8);
     delta      = D_801490C8;
     bb[0]      = value;

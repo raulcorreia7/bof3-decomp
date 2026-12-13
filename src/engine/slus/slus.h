@@ -447,9 +447,6 @@ FAKE_ALIAS_DECL(u8 g_UIMessageChoiceStep);
 FAKE_ALIAS_DECL(u8* g_UIMessageScript);
 
 FAKE_ALIAS_DECL(u8 D_801490B8[]); /* base form: UI_TextDrawGlyph takes its address and reads [0] */
-/* The bob animation loads scalar bytes. The other choice routines take their addresses. */
-FAKE_ALIAS_DECL(s8 g_UIChoiceBobOffset);
-FAKE_ALIAS_DECL(u8 g_UIChoiceBlinkOffset);
 FAKE_ALIAS_DECL(s8 D_801490BA[]);
 FAKE_ALIAS_DECL(u8 D_801490BB[]);
 /* D_801490BC */
