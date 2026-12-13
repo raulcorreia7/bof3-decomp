@@ -3,9 +3,8 @@
 
 #include "platform/config.h"
 
-#if MATCHING &&                                                                                                  \
-    (defined(HOOK_RESUME_SITE) || defined(DECOMP_ON_FRAME_BOUNDARY) || defined(DECOMP_PLAY_LOGO_MOVIE) ||        \
-     defined(DECOMP_SCRIPT_ROUTE_WAIT) || defined(DECOMP_ON_FIELD_CAMERA) || defined(DECOMP_RESET_FIELD_CAMERA))
+#if MATCHING && (defined(HOOK_RESUME_SITE) || defined(HOOK_FRAME_BOUNDARY) || defined(HOOK_LOGO_MOVIE) ||    \
+                 defined(HOOK_ROUTE_WAIT) || defined(HOOK_FIELD_CAMERA) || defined(HOOK_FIELD_CAMERA_RESET))
 #error "Host runtime hooks are invalid in a matching build"
 #endif
 
@@ -22,24 +21,24 @@
 #define HOOK_RESUME_SITE(site) ((void)0)
 #endif
 
-#ifndef DECOMP_ON_FRAME_BOUNDARY
-#define DECOMP_ON_FRAME_BOUNDARY() ((void)0)
+#ifndef HOOK_FRAME_BOUNDARY
+#define HOOK_FRAME_BOUNDARY() ((void)0)
 #endif
 
 /* Observers must copy the pose before projection and never write back into the camera. */
-#ifndef DECOMP_ON_FIELD_CAMERA
-#define DECOMP_ON_FIELD_CAMERA(frame, area, scene, camera, dx, dy, dz) ((void)0)
+#ifndef HOOK_FIELD_CAMERA
+#define HOOK_FIELD_CAMERA(frame, area, scene, camera, dx, dy, dz) ((void)0)
 #endif
-#ifndef DECOMP_RESET_FIELD_CAMERA
-#define DECOMP_RESET_FIELD_CAMERA() ((void)0)
-#endif
-
-#ifndef DECOMP_PLAY_LOGO_MOVIE
-#define DECOMP_PLAY_LOGO_MOVIE() (0)
+#ifndef HOOK_FIELD_CAMERA_RESET
+#define HOOK_FIELD_CAMERA_RESET() ((void)0)
 #endif
 
-#ifndef DECOMP_SCRIPT_ROUTE_WAIT
-#define DECOMP_SCRIPT_ROUTE_WAIT(ticks) (ticks)
+#ifndef HOOK_LOGO_MOVIE
+#define HOOK_LOGO_MOVIE() (0)
+#endif
+
+#ifndef HOOK_ROUTE_WAIT
+#define HOOK_ROUTE_WAIT(ticks) (ticks)
 #endif
 
 #endif /* HOOKS_RUNTIME_H */
