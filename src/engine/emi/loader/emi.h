@@ -2,14 +2,18 @@
 #define OVERLAY_EMI_LOADER_H
 
 #include "types.h"
+#include "match/match.h"
 #include "sys/cd_format.h"
+
+/* Retail compares the full register. GCC 2.7.2 adds a mask for the SDK's byte parameter. */
+typedef FAKE(s32) PORT(u8) CDSyncStatus;
 
 /* func_80161F58 */
 void EMI_Init(void);
 /* func_80161FDC */
 void EMI_ArchiveLoad(u32 emi_id);
 /* func_801621E8 */
-void CD_OnSync(s32 status, u8* result);
+void CD_OnSync(CDSyncStatus status, u8* result);
 /* func_80162230 */
 void CD_OnReady(u8 status, u8* result);
 /* func_80162CD8 */
