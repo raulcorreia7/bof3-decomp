@@ -29,7 +29,6 @@
  */
 
 #include "types.h"
-#include "hooks/viewport.h"
 #include "match/match.h"
 #include "common/fixed.h"
 #include "common/geometry.h"

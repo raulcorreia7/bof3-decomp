@@ -30,6 +30,14 @@
 #define DECOMP_FEATURE_WIDESCREEN 0
 #endif
 
+#if DECOMP_FEATURE_WIDESCREEN && !PSX_ABI
+/* A visible cell can also need two walls. Keep slot zero reserved, use a power
+ * of two for the free ring and leave the top four bits of prim_slot for flags. */
+#define DECOMP_WS_CELL_CAPACITY 0x800
+#else
+#define DECOMP_WS_CELL_CAPACITY 0x400
+#endif
+
 #ifndef MATCHING
 #if defined(NON_MATCHING)
 #define MATCHING 0

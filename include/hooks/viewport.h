@@ -14,7 +14,6 @@
  * builds use the original expressions. Vertical bounds are fixed. */
 #if TARGET_PSX || !DECOMP_FEATURE_WIDESCREEN
 
-#define DECOMP_WS_CELL_CAPACITY 0x400
 #undef DECOMP_VIEWPORT_LEFT
 #undef DECOMP_VIEWPORT_RIGHT
 #define DECOMP_VIEWPORT_LEFT()                   (0)
@@ -45,10 +44,6 @@
 #define DECOMP_WS_RIGHT_IF(cond, val) (val)
 
 #else /* native widescreen */
-
-/* A visible cell can also need two walls. Keep slot zero reserved, use a power
- * of two for the free ring and leave the top four bits of prim_slot for flags. */
-#define DECOMP_WS_CELL_CAPACITY 0x800
 
 #ifndef DECOMP_VIEWPORT_LEFT
 #define DECOMP_VIEWPORT_LEFT() (0)
