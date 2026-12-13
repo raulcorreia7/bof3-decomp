@@ -1,9 +1,12 @@
 # Documentation
 
-Each page owns one part of the project.
+Each page owns one part of the project. Modders start with [reproduce](reproduce.md) and
+[subsystems](subsystems.md); developers start with [build](build.md), [matching](matching.md) and
+[conventions](conventions.md).
 
 | Page                            | Job                                                                             |
 | ------------------------------- | ------------------------------------------------------------------------------- |
+| [build](build.md)               | Requirements, every `make` target, and the two build modes                      |
 | [toolchain](toolchain.md)       | Set up, build, compile, inspect bytes and find twins                            |
 | [matching](matching.md)         | Match, diagnose and polish a function: gates, markers and labels                |
 | [conventions](conventions.md)   | Write the code: types, values, helpers and comments                             |
