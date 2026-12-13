@@ -1,6 +1,8 @@
 /* A host prelude that turns on both mod hooks with identity stubs, for a non-matching compile
- * check:
- *   cmake -G Ninja -B build/native-hooks -S . -DBOF3_DECOMP_NATIVE_PRELUDE=$PWD/tools/harness/mod_hooks_prelude.h
+ * check after configuring build/cmake with the standalone host headers.
+ *   cmake -G Ninja -B build/native-hooks -S . \
+ *     -DBOF3_DECOMP_NATIVE_PSYQ_INCLUDE_DIRS="$PWD/build/cmake/native/psyq" \
+ *     -DBOF3_DECOMP_NATIVE_PRELUDE="$PWD/tools/harness/mod_hooks_prelude.h"
  *   cmake --build build/native-hooks --target native_game
  * Each stub passes the id and every context value to a call, so a site with a wrong or missing
  * name fails to compile, and HOOK_UPDATE assigns to prove its argument is an lvalue. */
