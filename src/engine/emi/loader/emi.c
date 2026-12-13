@@ -95,7 +95,7 @@ MATCH void EMI_ArchiveLoad(u32 emi_id) {
     g_EmiBytesLeft    = EMI_SECTOR_SIZE;
     g_EmiStream.state = 0;
     CdReadyCallback(CD_OnReady);
-    CdSyncCallback(FAKE((CdlCB)) CD_OnSync);
+    CdSyncCallback((CdlCB)CD_OnSync);
     EMI_ArchiveStart();
 }
 

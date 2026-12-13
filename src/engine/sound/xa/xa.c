@@ -27,7 +27,7 @@ MATCH void SND_XAStartStream(s32 key, s32 unused) {
     g_EmiStream.state         = 0;
     SND_XAResolveStream(key);
     CdIntToPos(g_SndXA.start_sector, (CdlLOC*)((u8*)req + 0x20));
-    CdSyncCallback(FAKE((CdlCB)) SND_XASetSyncResult);
+    CdSyncCallback((CdlCB)SND_XASetSyncResult);
 }
 
 /* Resolves XA stream stream_id (cue table in bits 12 and up, cue index in the low 12) into its start and end sectors and sets the file and channel of the CdlFILTER the drive filters on. */
@@ -270,11 +270,12 @@ MATCH void SND_XAStatePauseResult(void) {
 /* Syncs the CD reader and stores the pending result word. */
 /* func_80163E3C */
 MATCH void SND_XAStateWaitSync(void) {
-    u16* base;
+    s16* base;
 
     base  = &g_SndXA.wait_frames;
     *base = 0;
-    if (CdSync(1, FAKE((u8*)base + 8) PORT(g_SndXA.cd_result)) != CdlNoIntr) {
+    /* Result buffer is g_SndXACDResult; aggregate layout unrecovered. */
+    if (CdSync(1, (u8*)base + 8) != CdlNoIntr) {
         g_SndXA.emi_service_state = SND_XA_STATE_PAUSE;
         *base                     = 0;
     }
