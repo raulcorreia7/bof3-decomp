@@ -25,3 +25,19 @@ token-identical to retail) and a portable form (`-DTARGET_PSX=0` or `-DNON_MATCH
   `kind = "avoid-ub"` entry in `config/kept/portability.toml`).
 - `tools/checks/portability.py` enforces the seam rules; `tools/tests/test_mem_seam.py` verifies
   `PSX_ADDR` translation.
+
+## Checking another CPU
+
+After configuring the standalone build, compile every native game unit for a Clang target.
+For example, run `python3 tools/checks/native_clang.py build/cmake mips64el-linux-gnu`.
+CMake writes the shared compiler flags to `native/clang.rsp`. The check uses the generated
+PsyQ headers, compiles freestanding objects and discards them. It requires a Clang build
+with the selected backend.
+
+A successful compile checks code generation and type layouts. Linking and running on a
+device still require its platform libraries, SDK and runtime. Exercise byte order, memory
+mapping, input, audio and graphics on the target before claiming support.
+
+`TARGET_PSX` selects the retail platform. A MIPS CPU alone does not select the PS1 ABI.
+The plain compiler and layout checks set `DECOMP_PSX_ABI=1` explicitly so they can inspect
+PS1 records with matching assembly disabled.

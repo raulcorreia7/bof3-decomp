@@ -691,7 +691,10 @@ def test_clang_searches_the_unit_directory_from_the_source_manifest(tmp_path) ->
     headers = tmp_path / "headers"
     headers.mkdir()
     (headers / "unit_private.h").write_text("int value;\n")
-    (native / "unit.c").write_text('#include "unit_private.h"\n')
+    (native / "clang.rsp").write_text("-DTARGET_PSX=0\n")
+    (native / "unit.c").write_text(
+        '#include "unit_private.h"\nint target = TARGET_PSX;\n'
+    )
     (native / "sources.tsv").write_text(f"unit.c\t{headers}\timage\n")
     assert main(["native_clang.py", str(tmp_path)]) == 0
 
