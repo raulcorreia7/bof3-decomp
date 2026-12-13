@@ -369,7 +369,7 @@ MATCH static void Area_LightColumnDrawGlow(s32 mode) {
     cell_x                    = D_801F4E78[mode] << 16;
     cell_y                    = D_801F4E7C[mode] << 16;
     depth                     = RotTransPers(g_ScratchPadVectors, (s32*)g_ScratchPad.screen, &p, &flag);
-    if (((u32)((u16)g_ScratchPad.screen[0] + 0x3C) & HALF_MASK) >= 0x1B9) {
+    if (DECOMP_WS_SCENE_CULL_X((u16)g_ScratchPad.screen[0])) {
         return;
     }
     if (((u32)((u16)g_ScratchPad.screen[1] + 0x96) & HALF_MASK) >= 0x1C3) {

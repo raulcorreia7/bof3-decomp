@@ -64,6 +64,9 @@ SUFFIX = r"""static int draw(int kind,int x,int y){
 }
 int main(void){
  int kind,pad,x,expected;int pads[4]={99,59,80,60};
+ int capacity=DECOMP_FEATURE_WIDESCREEN?2048:1024;
+ assert(sizeof(g_AreaCellPrims)/sizeof(g_AreaCellPrims[0])==capacity);
+ assert(sizeof(g_AreaCellPrimFreeSlots)/sizeof(g_AreaCellPrimFreeSlots[0])==capacity);
  for(kind=0;kind<4;kind++){
   pad=pads[kind];left=0;right=320;
   for(x=-32768;x<=32767;x++){

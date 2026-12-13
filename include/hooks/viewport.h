@@ -14,6 +14,7 @@
  * builds use the original expressions. Vertical bounds are fixed. */
 #if TARGET_PSX || !DECOMP_FEATURE_WIDESCREEN
 
+#define DECOMP_WS_CELL_CAPACITY 0x400
 #undef DECOMP_VIEWPORT_LEFT
 #undef DECOMP_VIEWPORT_RIGHT
 #define DECOMP_VIEWPORT_LEFT()                   (0)
@@ -45,6 +46,10 @@
 
 #else /* native widescreen */
 
+/* A visible cell can also need two walls. Keep slot zero reserved, use a power
+ * of two for the free ring and leave the top four bits of prim_slot for flags. */
+#define DECOMP_WS_CELL_CAPACITY 0x800
+
 #ifndef DECOMP_VIEWPORT_LEFT
 #define DECOMP_VIEWPORT_LEFT() (0)
 #endif
@@ -61,13 +66,13 @@ static inline s32 DecompWs_MaxMargin(s32 left, s32 right, s32 width) {
 #define DECOMP_WS_MAX_MARGIN()  DecompWs_MaxMargin(DECOMP_VIEWPORT_LEFT(), DECOMP_VIEWPORT_RIGHT(), SCREEN_WIDTH)
 
 #ifndef DECOMP_WS_RING_INSET
-/* The ring expands symmetrically by one cell per 40 pixels of extra margin. */
+/* The ring expands symmetrically by one cell per 20 pixels of extra margin. */
 static inline s32 DecompWs_RingInset(s32 inset, s32 margin) {
     s32 cells;
     if (margin <= 0) {
         return inset;
     }
-    cells = (margin + 39) / 40;
+    cells = (margin + 19) / 20;
     return inset > cells ? inset - cells : 0;
 }
 
@@ -78,7 +83,15 @@ static inline int DecompWs_OutsideX(s32 x, s32 pad_l, s32 pad_r, s32 left, s32 r
     return x < left - pad_l || x > right + pad_r;
 }
 
-#define DECOMP_WS_CELL_CULL_X(sx) DecompWs_OutsideX((sx), 0x32, 0x32, DECOMP_VIEWPORT_LEFT(), DECOMP_VIEWPORT_RIGHT())
+/* Allow a projected far corner to cross the edge before its cell anchor.
+ * Keep the original inclusive 50-pixel padding at native width. */
+static inline int DecompWs_OutsideCell(s32 x, s32 left, s32 right, s32 width) {
+    s32 pad = (left < 0 || right > width) ? 97 : 50;
+    return DecompWs_OutsideX(x, pad, pad, left, right);
+}
+
+#define DECOMP_WS_CELL_CULL_X(sx)                                                             \
+    DecompWs_OutsideCell((sx), DECOMP_VIEWPORT_LEFT(), DECOMP_VIEWPORT_RIGHT(), SCREEN_WIDTH)
 
 /* Part anchors retain their retail padding; limit is the retail unsigned-test bound. */
 #define DECOMP_WS_PART_VISIBLE_X(sx, pad, limit)                                                   \
