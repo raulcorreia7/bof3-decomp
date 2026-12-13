@@ -291,3 +291,22 @@ def test_host_text_format_accepts_standard_c_variadic_calls(tmp_path: Path) -> N
     """
     proc = _compile("gcc", "c11", code, extra=["-pedantic-errors"], tmp_path=tmp_path)
     assert proc.returncode == 0, proc.stderr
+
+
+@pytest.mark.skipif(not _has_tool("clang"), reason="clang not installed")
+@pytest.mark.parametrize("target", ["mipsel-linux-gnu", "mips64el-linux-gnu"])
+def test_mips_hosts_use_native_widths(target: str, tmp_path: Path) -> None:
+    code = """
+    #include "platform/types.h"
+    _Static_assert(!DECOMP_PSX_ABI, "MIPS host must use the native ABI");
+    _Static_assert(sizeof(s32) == 4, "fixed-width word");
+    _Static_assert(sizeof(uptr) == sizeof(void *), "host pointer");
+    """
+    proc = _compile(
+        "clang",
+        "c11",
+        code,
+        extra=[f"--target={target}", "-ffreestanding", "-nostdlibinc"],
+        tmp_path=tmp_path,
+    )
+    assert proc.returncode == 0, proc.stderr
