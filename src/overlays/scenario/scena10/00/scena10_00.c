@@ -473,8 +473,6 @@ MATCH static void Scene_SetupGarrFlashback(void) {
 
 /* func_801F8694 */
 MATCH void Scene_ModeRun(void) {
-    /* Native builds skip the reserved scene steps instead of calling through NULL. */
-    PORT(if (g_SceneStateHandlers[g_ScenarioState.step] == NULL) return;)
     SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.step);
 }
 
