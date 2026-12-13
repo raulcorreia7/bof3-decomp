@@ -15,7 +15,7 @@ MATCH s32 Battle_GivePartyExp(s32 exp_gain) {
             index = i & BYTE_MASK;
             if (Battle_IsExpRecipient(index) != 0u) {
                 if ((g_SaveData.characters[Battle_GetCharacterSlot(g_Game.members[index].chr.character_id)].exp +
-                     exp_gain) <= (u32)HOOK_VALUE(HOOK_LIMIT_EXP, 9999999) - 1) {
+                     exp_gain) <= HOOK_VALUE(HOOK_LIMIT_EXP, 9999999U) - 1) {
                     g_SaveData.characters[Battle_GetCharacterSlot(g_Game.members[index].chr.character_id)].exp +=
                         exp_gain;
                 } else {

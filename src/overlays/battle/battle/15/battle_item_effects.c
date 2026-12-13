@@ -41,7 +41,8 @@ MATCH void Battle_ApplyQueuedHit(void) {
     } else {
         action_word = g_Battle.action->ability_id;
         effect      = g_BattleCategoryEffectIds[action_word >> 8][(u8)action_word];
-        (void)HOOK_EVENT(HOOK_ITEM_USE, g_Battle.active_battler, g_Battle.target, action_word >> 8, (u8)action_word);
+        (void)HOOK_EVENT(HOOK_ITEM_USE, g_Battle.active_battler, g_Battle.target, action_word >> 8,
+                         action_word & BYTE_MASK);
     }
     g_BattleItemEffects[effect]();
 

@@ -14,7 +14,7 @@ MATCH s32 Char_AddCappedStat(u16* value, s32 delta) {
     }
     next   = (current + delta);
     *value = next;
-    if ((next & HALF_MASK) >= (u32)HOOK_VALUE(HOOK_LIMIT_STAT, 0x3E7) + 1) {
+    if ((next & HALF_MASK) >= HOOK_VALUE(HOOK_LIMIT_STAT, 0x3E7U) + 1) {
         *value = HOOK_VALUE(HOOK_LIMIT_STAT, 0x3E7);
     }
     return 1;
@@ -50,7 +50,7 @@ MATCH s16 Char_AddStat(u16* value, s32 change) {
         if (current != HOOK_VALUE(HOOK_LIMIT_STAT, 0x3E7)) {
             next   = (current + delta);
             *value = next;
-            if (next >= (u32)HOOK_VALUE(HOOK_LIMIT_STAT, 0x3E7) + 1) {
+            if (next >= HOOK_VALUE(HOOK_LIMIT_STAT, 0x3E7U) + 1) {
                 *value = HOOK_VALUE(HOOK_LIMIT_STAT, 0x3E7);
                 return HOOK_VALUE(HOOK_LIMIT_STAT, 0x3E7) - current;
             }

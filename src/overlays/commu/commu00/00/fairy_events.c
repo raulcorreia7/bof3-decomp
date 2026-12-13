@@ -537,6 +537,10 @@ MATCH void Fairy_RunCommu04Scene(void) {
 
 /* func_801F205C */
 MATCH void Fairy_GrantCopyResult(void) {
+    enum {
+        COPY_CATEGORY_MASK = 0xF
+    };
+
     u32 record_byte;
     u8  entry_index;
     u8  variant;
@@ -563,16 +567,16 @@ MATCH void Fairy_GrantCopyResult(void) {
          * Fairy_GrantGift in this unit uses: cc1 emits the `i = 0` before the
          * call-result copy (retail `move v1,zero` at 0xb0, `move a0,v0` at
          * 0xb4). */
-        src = Item_GetRecord(record_byte & 0xF, g_FairyJobs[g_SceneEventState.selection].record_state);
+        src = Item_GetRecord(record_byte & COPY_CATEGORY_MASK, g_FairyJobs[g_SceneEventState.selection].record_state);
         for (i = 0; i < 12; i++) {
             g_TextVariables[0][i] = src[i];
         }
         D_801490E4[0] = 0;
         edp           = &g_SceneEventState.selection;
-        if (Item_Add(g_FairyJobs[*edp].copy_slot_state & 0xF, g_FairyJobs[*edp].record_state,
+        if (Item_Add(g_FairyJobs[*edp].copy_slot_state & COPY_CATEGORY_MASK, g_FairyJobs[*edp].record_state,
                      /* The pending count's low byte: retail loads one byte. */
                      HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, ((u8*)D_801F26CC)[entry_index * 6 + 4], SOURCE_FAIRY,
-                                g_FairyJobs[*edp].copy_slot_state & 0xF, g_FairyJobs[*edp].record_state),
+                                g_FairyJobs[*edp].copy_slot_state & COPY_CATEGORY_MASK, g_FairyJobs[*edp].record_state),
                      0) &
             BYTE_MASK) {
             g_FairyJobs[*edp].record_state    = 0;

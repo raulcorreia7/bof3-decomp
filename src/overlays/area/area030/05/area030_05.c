@@ -263,18 +263,17 @@ MATCH static void Fishing_ShopConfirm(void) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
             g_FishingShopStep -= 1;
         } else {
+            FishingTrade* trade;
+            u8            category;
+            u8            item;
+
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 5));
             s_ListCursor &= ~FISHING_SHOP_CURSOR_CHOSEN;
-            Item_Add(
-                g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][(s8)s_ListCursor]]
-                    .give[FISHING_TRADE_GIVE_CATEGORY],
-                g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][(s8)s_ListCursor]].give[FISHING_TRADE_GIVE_ID],
-                HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, s_ListItemId, SOURCE_FISHING,
-                           g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][(s8)s_ListCursor]]
-                               .give[FISHING_TRADE_GIVE_CATEGORY],
-                           g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][(s8)s_ListCursor]]
-                               .give[FISHING_TRADE_GIVE_ID]),
-                0);
+            trade    = &g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][(s8)s_ListCursor]];
+            category = trade->give[FISHING_TRADE_GIVE_CATEGORY];
+            item     = trade->give[FISHING_TRADE_GIVE_ID];
+            Item_Add(category, item, HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, s_ListItemId, SOURCE_FISHING, category, item),
+                     0);
             Fishing_ShopTakeTradeItems();
             s_ListItemId      = 1;
             g_FishingShopStep = 0;

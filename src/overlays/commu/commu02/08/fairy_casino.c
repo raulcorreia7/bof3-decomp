@@ -1088,11 +1088,13 @@ MATCH void FairyCasino_NumbersGivePrize(void) {
 
     state = &g_GameRequest;
     if (*state != GAME_REQUEST_MESSAGE) {
-        index = ((s8)g_Commu02Selection * 3 + (s8)g_Commu02ChoiceCursor) * 2 + g_CasinoPayoutSet * 48;
-        if (!(u8)Item_Add(
-                D_801DAD00[0][index + 1], D_801DAD00[0][index],
-                HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, 1, SOURCE_CASINO, D_801DAD00[0][index + 1], D_801DAD00[0][index]),
-                0)) {
+        u8 category;
+        u8 item;
+
+        index    = ((s8)g_Commu02Selection * 3 + (s8)g_Commu02ChoiceCursor) * 2 + g_CasinoPayoutSet * 48;
+        category = D_801DAD00[0][index + 1];
+        item     = D_801DAD00[0][index];
+        if (!(u8)Item_Add(category, item, HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, 1, SOURCE_CASINO, category, item), 0)) {
             UI_MessageStartArea(MSG_AREA175_ITEMS_FULL_DISCARD);
             *state = GAME_REQUEST_MESSAGE;
         }

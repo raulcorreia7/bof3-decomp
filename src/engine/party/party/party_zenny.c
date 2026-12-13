@@ -33,7 +33,7 @@ MATCH s32 Party_AddZenny(s32 amount, s32 skip_earned) {
     if ((skip_earned & BYTE_MASK) == 0) {
         D_80145030 = D_80145030 + amount;
     }
-    if ((u32)HOOK_VALUE(HOOK_LIMIT_ZENNY, 0x98967F) < sum) {
+    if (HOOK_VALUE(HOOK_LIMIT_ZENNY, 0x98967FU) < sum) {
         zenny[0] = HOOK_VALUE(HOOK_LIMIT_ZENNY, 0x98967F);
         return 0;
     }
