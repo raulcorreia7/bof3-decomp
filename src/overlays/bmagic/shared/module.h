@@ -1,5 +1,5 @@
-#ifndef BMAGIC_SHARED_MODULE_H
-#define BMAGIC_SHARED_MODULE_H
+#ifndef SHARED_BMAGIC_MODULE_H
+#define SHARED_BMAGIC_MODULE_H
 
 #include "battle/bmagic.h"
 

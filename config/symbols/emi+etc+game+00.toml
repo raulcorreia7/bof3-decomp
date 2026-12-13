@@ -25,16 +25,21 @@ D_80195950 = { addr = 0x80195950, type = "u32", size = 0x4, source = "Separate d
 jtbl_80195954 = { addr = 0x80195954, type = "Callback", size = 0x3C, source = "15 switch targets inside Area_RunSetupRecord, verified against the linked .rodata section." }
 jtbl_80195990 = { addr = 0x80195990, type = "Callback", size = 0x18, source = "UI_PanelOpenMaster checks 6 entries at 0x801A7CFC before the indexed jump." }
 jtbl_801959A8 = { addr = 0x801959A8, type = "Callback", size = 0x14, source = "Scene_RunMineEntry checks 5 entries at 0x801A7E64 before the indexed jump." }
+s_gap_801959BC = { addr = 0x801959BC, type = "u32", size = 0x4, source = "Four zero bytes between the two Scene_RunMineEntry switch tables." }
 jtbl_801959C0 = { addr = 0x801959C0, type = "Callback", size = 0x18, source = "Scene_RunMineEntry checks 6 entries at 0x801A7F4C before the indexed jump." }
 jtbl_801959D8 = { addr = 0x801959D8, type = "Callback", size = 0x60, source = "Scene_RunInn checks 24 entries at 0x801A8038 before the indexed jump." }
 jtbl_80195A38 = { addr = 0x80195A38, type = "Callback", size = 0x288, source = "Area_RunCellHook checks 162 entries at 0x801A8760 before the indexed jump." }
 jtbl_80195CC0 = { addr = 0x80195CC0, type = "Callback", size = 0x3C, source = "Script_OpsUpdateFlow checks 15 entries at 0x801A8FE8 before the indexed jump." }
+D_80195CFC = { addr = 0x80195CFC, type = "u32", size = 0x4, source = "Separate zero word in script_ops_sound_data.c." }
 jtbl_80195D00 = { addr = 0x80195D00, type = "Callback", size = 0x3C, source = "Script_OpsRunSound checks 15 entries at 0x801A970C before the indexed jump." }
+D_80195D3C = { addr = 0x80195D3C, type = "u32", size = 0x4, source = "Separate zero word in script_ops_control_data.c." }
 jtbl_80195D40 = { addr = 0x80195D40, type = "Callback", size = 0x40, source = "Script_OpsRunControl checks 16 entries at 0x801A9974 before the indexed jump." }
 jtbl_80195D80 = { addr = 0x80195D80, type = "Callback", size = 0x40, source = "Script_OpsRunMotion checks 16 entries at 0x801A9E1C before the indexed jump." }
 jtbl_80195DC0 = { addr = 0x80195DC0, type = "Callback", size = 0x40, source = "Script_OpsRunWait checks 16 entries at 0x801AA4A0 before the indexed jump." }
 jtbl_80195E00 = { addr = 0x80195E00, type = "Callback", size = 0x3C, source = "Script_OpsRunAppearance checks 15 entries at 0x801AAB30 before the indexed jump." }
+D_80195E3C = { addr = 0x80195E3C, type = "u32", size = 0x4, source = "Separate zero word in script_ops_stage_data.c." }
 jtbl_80195E40 = { addr = 0x80195E40, type = "Callback", size = 0x34, source = "Script_OpsRunStage checks 13 entries at 0x801AB48C before the indexed jump." }
+D_80195E74 = { addr = 0x80195E74, type = "u32", size = 0x4, source = "Separate zero word in script_ops_spawn_data.c." }
 jtbl_80195E78 = { addr = 0x80195E78, type = "Callback", size = 0x40, source = "Script_OpsRunSpawn checks 16 entries at 0x801AB8DC before the indexed jump." }
 jtbl_80195EB8 = { addr = 0x80195EB8, type = "Callback", size = 0x1C, source = "Script_OpsRunFace checks 7 entries at 0x801ABA48 before the indexed jump." }
 g_AreaActionStepHandlers = { addr = 0x80195ED4, type = "AreaActionStepHandlers", size = 0x14, source = "The field action's step table: roll, small find, large find, none, message." }
