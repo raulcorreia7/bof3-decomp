@@ -345,9 +345,11 @@ AreaLoad* const g_AreaLoads[AREA_COUNT] = {
     DECOMP_AREA_LOAD_REF(198, D_801F4298), DECOMP_AREA_LOAD_REF(199, D_801F548C),
 };
 
-/* Per-map rectangle lists. */
+/* The PS1 places these records with the constant tables in RAM. Areas 015 and 018
+ * change rates on entry, so native builds need writable records. */
 /* D_8017FC94 */
-const EncounterZone g_AreaEncounterZones[MAP_ZONE_COUNT] = {
+FAKE(const)
+EncounterZone g_AreaEncounterZones[MAP_ZONE_COUNT] = {
     /* list 0 */
     {2,   2,   39,  38,  2, 0,  1,   1},
     {1,   68,  12,  77,  0, 1,  1,   1},
@@ -1218,7 +1220,8 @@ const EncounterZone g_AreaEncounterZones[MAP_ZONE_COUNT] = {
 
 /* Per-index start of a record list in g_AreaEncounterZones (MAP_ZONE_LIST_COUNT entries), indexed in the emi/etc/game/00 consumers. */
 /* D_80181164 */
-const EncounterZone* const g_EncounterZones[MAP_ZONE_LIST_COUNT] = {
+FAKE(const)
+EncounterZone* const g_EncounterZones[MAP_ZONE_LIST_COUNT] = {
     &g_AreaEncounterZones[0],   &g_AreaEncounterZones[8],   &g_AreaEncounterZones[12],  &g_AreaEncounterZones[13],
     &g_AreaEncounterZones[16],  &g_AreaEncounterZones[19],  &g_AreaEncounterZones[24],  &g_AreaEncounterZones[25],
     &g_AreaEncounterZones[33],  &g_AreaEncounterZones[36],  &g_AreaEncounterZones[37],  &g_AreaEncounterZones[44],
