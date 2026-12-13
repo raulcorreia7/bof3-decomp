@@ -222,7 +222,7 @@ MATCH static void Scene_BoxDrawLines(u8 weight, u8 shade) {
     s16      tint;
 
     GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_UI, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y));
-    ((void (*)(void))Camera_SetMatrix)();
+    FAKE_NO_PROTO(Camera_SetMatrix)(PORT(NULL));
     for (i = 0; i < 5; i++) {
         line = GFX_CURSOR(LINE_G2);
         SetLineG2(line);

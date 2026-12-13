@@ -7,10 +7,10 @@
 #include "overlays/area/worlds/world04.h"
 
 enum {
-    DESERT_CAMP_EVENT       = 0x39,
-    DESERT_CAMP_RETURN_FLAG = 138,
     DESERT_CAMP_MIN_CELL    = 1,
-    DESERT_CAMP_MAX_CELL    = 51
+    DESERT_CAMP_MAX_CELL    = 51,
+    DESERT_CAMP_EVENT       = 0x39,
+    DESERT_CAMP_RETURN_FLAG = 138
 };
 
 typedef enum DesertCampStep {

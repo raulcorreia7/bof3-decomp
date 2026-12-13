@@ -86,14 +86,14 @@ MATCH static void BMagic_ThunderClapBoltRise(void) {
 
 /* func_801EF054 */
 MATCH static void BMagic_ThunderClapBoltFade(void) {
-    u8           timer;
-    volatile u8* selector;
+    u8  timer;
+    u8* selector;
 
     SELF(PartyMember)->param.timer++;
     timer                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = timer;
     if (timer == 0) {
-        selector = &g_BattleTargetSelector;
+        selector = &g_Battle.target_selector;
         Battle_MarkDamaged(*selector);
         GFX_PaletteFreeFadeTarget(g_BattleSelectedActor);
         Battle_FadePoisonedBattler(*selector);

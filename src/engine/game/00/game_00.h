@@ -338,8 +338,10 @@ void func_80117610(void);
 void func_80117A30(void);
 void func_80117BF4(void);
 void func_8015A7E8(void);
-/* The retail callers pass the id unnarrowed; the shared prototype narrows it. */
+#if MATCHING
+/* Retail passes the ID without narrowing it at the call site. */
 #define Actor_SpawnAt ((s32 (*)())Actor_SpawnAt)
+#endif
 void func_80164020(s32 stream_id, s32 mode);
 void func_80167910(void);
 

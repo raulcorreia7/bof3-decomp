@@ -50,7 +50,7 @@ MATCH void UI_MessageRunScript(void) {
                 CHAN_CURSOR(chan) = CHAN_RETURN(chan) + 1;
             }
         }
-        switch (*g_UIMessageState.cursor) {
+        switch ((s32)*g_UIMessageState.cursor) {
             case STRING_NEWLINE:
             case STRING_NOCOLOR:
             case STRING_NOP:
