@@ -66,7 +66,7 @@ MATCH void Actor_ProjectVisible(void) {
     x               = (s16)actor->screen_x;
     DECOMP_WS_ACTOR_CULL(actor, x, sy, (&D_80182174)[pad], (&D_80182175)[pad], (&D_80182176)[pad], (&D_80182177)[pad]);
     sum = g_AreaGridActorCount;
-    if ((sum & BYTE_MASK) < 40u) {
+    if ((sum & BYTE_MASK) < AREA_GRID_ACTOR_CAPACITY) {
         g_AreaGridActorCount              = sum + 1;
         g_AreaGridActors[sum & BYTE_MASK] = (sptr)g_Self;
     }

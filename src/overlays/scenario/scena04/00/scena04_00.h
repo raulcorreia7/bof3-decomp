@@ -142,7 +142,7 @@ FAKE_ALIAS_DECL(s16 D_801492DC);
 /* D_801FA1A4 */
 extern s32              g_ScenePlumeOffsetsX[];
 /* D_801FA1C4 */
-extern s32              g_ScenePlumeOffsetsY[];
+extern s32              g_ScenePlumeOffsetsY[8];
 /* D_801FA1E4 */
 extern Callback         g_SceneSmokeHandlers[];
 extern ScenarioHandlers g_Scenario04Handlers;
@@ -150,7 +150,7 @@ extern ScenarioHandlers g_Scenario04Handlers;
 /* D_801FA21C */
 extern s8       g_SceneBlastTremors[];
 /* D_801FA220 */
-extern s8       g_SceneRocketTremors[];
+extern s8       g_SceneRocketTremors[4];
 /* D_801FA224 */
 /* D_801FA228 */
 extern u8       g_ScenePositions[];
