@@ -8,8 +8,8 @@
 /* @bug Retail strcpy writes the terminator into the reserve after a full title. */
 #define Psx_CopyCardTitle(dst, src, width) strcpy(dst, src)
 #else
-static inline void Psx_CopyCardTitle(char* dst, const char* src, unsigned width) {
-    unsigned i;
+static inline void Psx_CopyCardTitle(char* dst, const char* src, unsigned int width) {
+    unsigned int i;
 
     for (i = 0; i < width && src[i] != '\0'; i++) {
         dst[i] = src[i];
