@@ -364,12 +364,14 @@ MATCH void Area_CellDrawSides(u8* record, s32 cell_x, s32 cell_y) {
 /* func_80157F98 */
 MATCH void Area_BundleRunOpcodes(void) {
     u8* record;
+    u8  opcode;
 
     record     = AREA_MAP_BYTES + g_AreaMapBundle.opcode_list_offset * 4;
     D_8014933C = g_ScenarioState.flags_01 & 0x1;
     while (*(u32*)record != 0) {
-        if (!HOOK_EVENT(HOOK_MAP_OPCODE, record[3] & 0x3F)) {
-            g_BundleOpcodes[record[3] & 0x3F](record);
+        opcode = record[3] & 0x3F;
+        if (!HOOK_EVENT(HOOK_MAP_OPCODE, opcode)) {
+            g_BundleOpcodes[opcode](record);
         }
         record += record[2] * 4;
     }

@@ -14,10 +14,7 @@ MATCH u8 Script_Run(ScriptState* sub, ScriptStream target) {
     g_ScriptState = sub;
     sel           = Script_OpsUpdateFlow(sub, target, sel);
     script        = target[sub->cursor];
-    if (HOOK_EVENT(HOOK_SCRIPT_OPCODE, script)) {
-        sub->cursor++;
-        return sel;
-    }
+    (void)HOOK_EVENT(HOOK_SCRIPT_OPCODE, script);
     switch (script & ACTOR_SCRIPT_GROUP_MASK) {
         case ACTOR_SCRIPT_GROUP_WALK_FACING_0_1:
         case ACTOR_SCRIPT_GROUP_WALK_FACING_2_3:
