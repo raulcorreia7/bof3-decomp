@@ -1,5 +1,14 @@
 /* The area walk run, its velocity and the scroll update. */
 #include "engine/game/00/game_00.h"
+#include "hooks/mods.h"
+
+#define AREA_WALK_ACTOR                                                                                                \
+    ((SELF(Actor) == (Actor*)&g_Game.members[0])                                                                       \
+         ? 0                                                                                                           \
+         : ((SELF(Actor) == (Actor*)&g_Game.members[1]) ? 1 : ((SELF(Actor) == (Actor*)&g_Game.members[2]) ? 2 : -1)))
+#define AREA_WALK_FREE                                                                                          \
+    (((g_Game.flags & GAME_FLAG_SCRIPT_ACTIVE) == 0) && ((g_Game.walk_flags & AREA_WALK_ENTRY_PENDING) == 0) && \
+     (SELF(Actor)->header.mode == 1) && (g_Game.members[0].header.mode == 1))
 
 /* The retail code never reads $a0-$a2; the slus caller's arguments are leftover register values kept in its prototype. */
 /* func_801C24D0 */
@@ -20,7 +29,8 @@ MATCH void Area_SetWalkVelocity(void) {
     s32 pos_y;
     s16 result;
 
-    rate = g_RouteSpeedScale[g_Game.current->u.field.counter.unsigned_value];
+    rate = g_RouteSpeedScale[HOOK_VALUE(HOOK_WALK_SPEED, g_Game.current->u.field.counter.unsigned_value,
+                                        AREA_WALK_ACTOR, (AREA_WALK_FREE) != 0)];
     if ((SELF(Actor)->direction == FACING_UP_RIGHT) || (SELF(Actor)->direction == FACING_DOWN_LEFT)) {
         step               = 0x20;
         SELF(Actor)->timer = step;
@@ -57,10 +67,11 @@ MATCH void Area_ScrollUpdateWalk(void) {
     } else {
         g_AreaCameraSpeed = 8;
     }
-    index                       = g_Game.current->u.field.counter.unsigned_value;
-    product                     = g_AreaCameraSpeed * g_RouteSpeedScale[index];
-    state                       = SELF(Actor);
-    g_AreaCameraSpeed           = product;
+    index             = HOOK_VALUE(HOOK_WALK_SPEED, g_Game.current->u.field.counter.unsigned_value, AREA_WALK_ACTOR,
+                                   (AREA_WALK_FREE) != 0);
+    product           = g_AreaCameraSpeed * g_RouteSpeedScale[index];
+    state             = SELF(Actor);
+    g_AreaCameraSpeed = product;
     g_AreaCamera.scroll_x.fixed = state->pos.x.fixed + state->vel.x * state->timer;
     g_AreaCamera.scroll_y.fixed = state->pos.y.fixed + state->vel.y * state->timer;
     g_AreaCameraHeightDelta     = state->vel.z;

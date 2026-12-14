@@ -25,6 +25,7 @@ MATCH void Game_EnterArea(u16 area_id, u32 entry_x, u32 entry_y, u8 entry_facing
     u8        counter;
     u8        size;
 
+    (void)HOOK_EVENT(HOOK_AREA_LEAVE, g_GameAreaId, area_id);
     if ((entry_facing & 0x80u) != 0)
         g_AreaWalkFlags |= AREA_WALK_MAP_LOADING;
     else

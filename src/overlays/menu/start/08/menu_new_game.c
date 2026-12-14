@@ -1,5 +1,6 @@
 /* The new game start: the countdown, then the first scene. */
 #include "start_08.h"
+#include "hooks/mods.h"
 
 /* func_801E2584 */
 MATCH void Menu_StartNewGame(void) {
@@ -21,6 +22,7 @@ MATCH void Menu_StartNewGame(void) {
             *p = 0;
             p -= 2;
         }
+        HOOK_EVENT(HOOK_NEW_GAME);
         SYS_ThreadReplace(Game_UpdateMain);
     }
     if (WINDOW_EFFECT_BUSY()) {
