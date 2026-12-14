@@ -41,22 +41,36 @@ int main(void) {
 """
 
 SAVE = r"""
-#include "overlays/menu/shop/00/menu_inn_save.c"
+#define lseek card_lseek
+#define read card_read
+#define write card_write
+#define close card_close
+#include "overlays/menu/start/09/save_card.c"
 
-static int writes;
+static int failures, writes;
 
-s8 SAVE_AccessFile(u8 port, char* name, s32 mode, s32 size, s32 offset) {
-    g_SaveCardStatus = CARD_EVENT_OK;
-    return mode == 2 && !writes ? -1 : 0;
+int card_lseek(int fd, int offset, int whence) { return 0; }
+int card_read(int fd, void* buffer, int size) { return 0; }
+int card_write(int fd, void* buffer, int size) {
+    writes++;
+    return failures-- > 0 ? -1 : size;
+}
+int card_close(int fd) { return 0; }
+s32 TestEvent(s32 event) { return 1; }
+s32 _card_info(s32 channel) { return 1; }
+
+static int transfer(int mode, int fail) {
+    failures = fail;
+    writes = 0;
+    return SAVE_TransferFile(1, mode, 0x80, 0);
 }
 
 int main(void) {
-    for (writes = 0; writes < 2; writes++) {
-        Menu_SaveOverwriteSlot();
-        Menu_SaveCreateSlot();
-        if (fired[2] != 2 * writes) return writes + 1;
-    }
-    return 0;
+    if (transfer(2, 0) || fired[2] != 1) return 1;
+    if (transfer(2, 3) || writes != 4 || fired[2] != 2) return 2;
+    /* Retail returns 0 once the retries run out, so only the write itself shows the failure. */
+    if (transfer(2, 1000) || writes != 60 || fired[2] != 2) return 3;
+    return transfer(1, 0) || fired[2] != 2;
 }
 """
 
@@ -73,10 +87,9 @@ STUBS = {
         "g_SceneFlags g_ScriptVars g_SysThreads",
     ),
     SAVE: (
-        "Menu_DrawHeaderBar Menu_SaveCopySlotRow SAVE_BuildSlotImage SAVE_DrawSlots SND_SEPlay UI_MessageGetText "
-        "UI_TextDraw",
-        "D_801D0C68 D_801E60EC D_801E60F0 D_801E60FC D_801E6108 D_801E610C g_ConfigSelect g_MenuStep "
-        "g_SaveCardStatus g_SaveData g_SaveSlotCount g_SaveSlotFirst g_UITextFormatBuffer",
+        "",
+        "g_SaveCardPort g_SaveCardStatus g_SysCardSoftwareIoEvent g_SysCardSoftwareTimeoutEvent "
+        "g_SysCardSoftwareNewEvent g_SysCardSoftwareErrorEvent",
     ),
 }
 
