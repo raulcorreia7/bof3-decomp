@@ -14,5 +14,5 @@ MATCH void UI_MessageStartRequest(void) {
     entry += SLUS_LOAD_ADDRESS;
     g_UIMessageScript       = MEM_PTR(u8, entry);
     g_UIMessageState.cursor = MEM_PTR(u8, entry);
-    TextGet(g_UIMessageScript, HOOK_TEXT_DIALOGUE, 0, g_UIMessageState.request);
+    HOOK_TextObserve(g_UIMessageScript, HOOK_TEXT_DIALOGUE, 0, g_UIMessageState.request);
 }

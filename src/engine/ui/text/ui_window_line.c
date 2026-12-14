@@ -36,7 +36,7 @@ MATCH u8* UI_TextDrawAt(s32 x, s32 y, u8* text) {
     u8* p;
     s32 left;
     s32 row;
-    TEXT_PEN(x, 13);
+    HOOK_TEXT_PEN(x, 13);
 
     p      = text;
     left   = x;
@@ -57,7 +57,7 @@ MATCH u8* UI_TextDrawAt(s32 x, s32 y, u8* text) {
                 flags &= 0xFE;
                 return p + 1;
             case STRING_NEWLINE:
-                TextNewline(pen);
+                HOOK_TextNewline(pen);
                 column = left;
                 row += 13;
                 break;
@@ -67,14 +67,14 @@ MATCH u8* UI_TextDrawAt(s32 x, s32 y, u8* text) {
                 saved = p;
                 count = 32;
                 p     = ((u8*)&g_TextVariables[0][0] - 1) + (*p << 5);
-                TextGet(p + 1, HOOK_TEXT_FIXED, HOOK_TEXT_VARIABLE, *saved);
+                HOOK_TextObserve(p + 1, HOOK_TEXT_FIXED, HOOK_TEXT_VARIABLE, *saved);
                 break;
             case STRING_GOTO:
                 flags |= 1;
                 saved = p;
                 p     = (u8*)&g_Game + DECOMP_OFFSETOF(GameState, members[0].chr.name) - 1;
                 count = 5;
-                TextGet(p + 1, HOOK_TEXT_FIXED, HOOK_TEXT_LEADER, 0);
+                HOOK_TextObserve(p + 1, HOOK_TEXT_FIXED, HOOK_TEXT_LEADER, 0);
                 break;
             case STRING_INSERT:
                 flags |= 1;
@@ -83,7 +83,7 @@ MATCH u8* UI_TextDrawAt(s32 x, s32 y, u8* text) {
                 saved = p;
                 count = 5;
                 p     = (u8*)&D_80144967 + *p * PARTY_RECORD_STRIDE;
-                TextGet(p + 1, HOOK_TEXT_FIXED, HOOK_TEXT_PARTY, *saved);
+                HOOK_TextObserve(p + 1, HOOK_TEXT_FIXED, HOOK_TEXT_PARTY, *saved);
                 break;
             case STRING_COLOR:
                 p++;
@@ -105,13 +105,13 @@ MATCH u8* UI_TextDrawAt(s32 x, s32 y, u8* text) {
                     p       = MEM_PTR(u8, D_80010004 + SLUS_LOAD_ADDRESS);
                     offsets = (u16*)((index << 1) + (uptr)p);
                     p += offsets[0];
-                    TextGet(p + 1, HOOK_TEXT_LINK, 0, index);
+                    HOOK_TextObserve(p + 1, HOOK_TEXT_LINK, 0, index);
                 }
                 break;
             case STRING_NOP:
                 break;
             default:
-                UI_TextDrawCell(pen, column, row, color, 1, p);
+                HOOK_TextDrawCell(pen, column, row, color, 1, p);
                 code = *p;
                 if ((code == STRING_SKIP) || (code == STRING_SKIP_ALT) || (code == STRING_NUM)) {
                     p++;

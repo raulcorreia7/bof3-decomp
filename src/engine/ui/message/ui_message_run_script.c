@@ -166,7 +166,7 @@ MATCH void UI_MessageRunScript(void) {
                 base8             = MEM_PTR(u8, base_off + SLUS_LOAD_ADDRESS);
                 CHAN_CURSOR(chan) = base8;
                 CHAN_CURSOR(chan) = base8 + HALF_AT(g_UIMessageState.cursor, v * 2);
-                TextGet(g_UIMessageState.cursor + 1, HOOK_TEXT_LINK, 0, v);
+                HOOK_TextObserve(g_UIMessageState.cursor + 1, HOOK_TEXT_LINK, 0, v);
                 chan[MS_DELTA(flags, return_count)] = 0x11;
                 break;
             case STRING_STYLE_ALT:

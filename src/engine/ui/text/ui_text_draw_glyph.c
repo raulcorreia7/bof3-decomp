@@ -18,8 +18,8 @@ ASSERT_SIZE(MessageWindowBlock, 0x14);
 #define GLYPH_U     ((GLYPH_INDEX % 31) * 8)
 #define GLYPH_V     (((GLYPH_INDEX / 31) * 12) + 72)
 
-#define GLYPH_X     TextX(pen, WINDOW->window.text.x)
-#define GLYPH_Y     TextY(pen, WINDOW->window.text.y)
+#define GLYPH_X     HOOK_TEXT_X(pen, WINDOW->window.text.x)
+#define GLYPH_Y     HOOK_TEXT_Y(pen, WINDOW->window.text.y)
 
 /* Rows the glyph loses for the current row offset. */
 #define ROW_OFFSET  g_TextRowOffsets[WINDOW->row_offset_index]
@@ -29,21 +29,21 @@ ASSERT_SIZE(MessageWindowBlock, 0x14);
 #define GLYPH_RIGHT ((u16)WINDOW->window.cue_counter + (GLYPH_X + 8))
 
 /* Draws one glyph of the message text at the window's text cursor in a palette colour, then advances the cursor. */
-#if HOOKS_ENABLED
+#if HOOK_PROVIDER_ENABLED
 /* func_80151E24 */
 MATCH void UI_TextDrawGlyph(s32 color, u8* text) {
-    TEXT_PEN(WINDOW->window.text.x, 14);
-    UI_TextDrawAnimated(pen, color, text);
+    HOOK_TEXT_PEN(WINDOW->window.text.x, 14);
+    HOOK_TextDrawAnimated(pen, color, text);
 }
 #endif
 
-MATCH void UI_TextDrawAnimated(TextPen* pen, s32 color, u8* text) {
+MATCH void HOOK_TextDrawAnimated(HOOK_TextPen* pen, s32 color, u8* text) {
     s32 height;
     s32 index;
     s32 width;
 
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, 1) & HALF_MASK);
-    if (!TextPlace(pen, WINDOW->window.text.x, WINDOW->window.text.y, *text, HOOK_TEXT_ANIMATED, color, text)) {
+    if (!HOOK_TextPlace(pen, WINDOW->window.text.x, WINDOW->window.text.y, *text, HOOK_TEXT_ANIMATED, color, text)) {
         index       = color & 0xF;
         GLYPH->clut = GetClut(index * 16, STAGE_PALETTE_Y);
         width       = 8;

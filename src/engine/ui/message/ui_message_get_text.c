@@ -13,6 +13,7 @@ MATCH u8* UI_MessageGetText(u32 resource_id) {
     entry  = (u32*)(base + (RESOURCE_ID_GROUP_WORD(resource_id)));
     group  = base + *entry;
     offset = *(u16*)(group + (RESOURCE_ID_INDEX(resource_id) * 2));
-    TextGet(group + offset, HOOK_TEXT_SHARED, RESOURCE_ID_GROUP_WORD(resource_id) / 4, RESOURCE_ID_INDEX(resource_id));
+    HOOK_TextObserve(group + offset, HOOK_TEXT_SHARED, RESOURCE_ID_GROUP_WORD(resource_id) / 4,
+                     RESOURCE_ID_INDEX(resource_id));
     return group + offset;
 }

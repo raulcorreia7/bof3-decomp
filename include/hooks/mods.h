@@ -19,9 +19,9 @@
 
 /* Only hosts with a provider need draw-local context across calls. */
 #if defined(HOOK_VALUE) || defined(HOOK_EVENT)
-#define HOOKS_ENABLED 1
+#define HOOK_PROVIDER_ENABLED 1
 #else
-#define HOOKS_ENABLED 0
+#define HOOK_PROVIDER_ENABLED 0
 #endif
 
 enum HookId {

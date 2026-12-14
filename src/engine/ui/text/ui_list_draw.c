@@ -31,7 +31,7 @@ MATCH void UI_ListDrawItemRow(s16 record_x, s32 record_y, u8 text_shade, u8 cate
     ux            = x;
     UI_IconDraw(ux, row & HALF_MASK, s_ItemSpriteIds[icon], flag);
     entry = Item_GetRecord(item_category, item_id_byte);
-    TextGet(entry, HOOK_TEXT_FIXED, item_category, item_id_byte);
+    HOOK_TextObserve(entry, HOOK_TEXT_FIXED, item_category, item_id_byte);
     text_color &= BYTE_MASK;
     UI_TextDraw(x + 10, record_y, text_color, Game_ReadCommand(entry) & BYTE_MASK, entry);
     count = quantity_byte & BYTE_MASK;

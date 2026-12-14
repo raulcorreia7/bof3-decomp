@@ -5,39 +5,39 @@
 
 /* A layout lives for one draw, including nested inserts. Keep the retail cursor
  * for byte consumption and timing, and apply advances only to output coordinates. */
-#if !HOOKS_ENABLED
-#define TextGet(source, family, group, slot) ((void)0)
-#define TEXT_PEN(left, height)
-#define TextPlace(pen, x, y, glyph, style, palette, source) 0
-#define TextNewline(pen)                                    ((void)0)
-#define TextX(pen, x)                                       (x)
-#define TextY(pen, y)                                       (y)
-#define UI_TextDrawCell(pen, x, y, color, count, text)      UI_TextDraw(x, y, color, count, text)
-#define UI_TextDrawRun(pen, color, count, text)             UI_TextDrawGlyphs(color, count, text)
-#define UI_TextDrawAnimated(pen, color, text)               UI_TextDrawGlyph(color, text)
+#if !HOOK_PROVIDER_ENABLED
+#define HOOK_TextObserve(source, family, group, slot) ((void)0)
+#define HOOK_TEXT_PEN(left, height)
+#define HOOK_TextPlace(pen, x, y, glyph, style, palette, source) 0
+#define HOOK_TextNewline(pen)                                    ((void)0)
+#define HOOK_TEXT_X(pen, x)                                      (x)
+#define HOOK_TEXT_Y(pen, y)                                      (y)
+#define HOOK_TextDrawCell(pen, x, y, color, count, text)         UI_TextDraw(x, y, color, count, text)
+#define HOOK_TextDrawRun(pen, color, count, text)                UI_TextDrawGlyphs(color, count, text)
+#define HOOK_TextDrawAnimated(pen, color, text)                  UI_TextDrawGlyph(color, text)
 #else
 /* A shared offset can name multiple slots. Observe the selector while it is still available. */
-static inline void TextGet(const u8* source, int family, int group, s16 slot) {
+static inline void HOOK_TextObserve(const u8* source, int family, int group, s16 slot) {
     (void)HOOK_EVENT(HOOK_TEXT_GET, source, family, group, slot, g_GameAreaId);
 }
 
-typedef struct TextPen {
+typedef struct HOOK_TextPen {
     s32 left, height;
     s32 dx, dy;
     s32 x, y;
-} TextPen;
+} HOOK_TextPen;
 
-#define TEXT_PEN(left, height)                    \
-    TextPen  layout = {left, height, 0, 0, 0, 0}; \
-    TextPen* pen    = &layout
-#define TextX(pen, x0) ((pen)->x)
-#define TextY(pen, y0) ((pen)->y)
+#define HOOK_TEXT_PEN(left, height)                    \
+    HOOK_TextPen  layout = {left, height, 0, 0, 0, 0}; \
+    HOOK_TextPen* pen    = &layout
+#define HOOK_TEXT_X(pen, x0) ((pen)->x)
+#define HOOK_TEXT_Y(pen, y0) ((pen)->y)
 
-static inline void TextNewline(TextPen* pen) {
+static inline void HOOK_TextNewline(HOOK_TextPen* pen) {
     pen->dx = 0;
 }
 
-static inline int TextPlace(TextPen* pen, int x, int y, int glyph, int style, int palette, const u8* source) {
+static inline int HOOK_TextPlace(HOOK_TextPen* pen, int x, int y, int glyph, int style, int palette, const u8* source) {
     pen->x = x + pen->dx;
     pen->y = y + pen->dy;
     if (HOOK_VALUE(HOOK_TEXT_WRAP, 0, pen->x, pen->y, pen->left, style, source)) {
@@ -50,8 +50,8 @@ static inline int TextPlace(TextPen* pen, int x, int y, int glyph, int style, in
     return HOOK_EVENT(HOOK_TEXT_DRAW, pen->x, pen->y, glyph, style, palette, source, GFX_LAYER_UI);
 }
 
-u8*  UI_TextDrawRun(TextPen* pen, u8 palette, u8 byte_count, u8* text);
-void UI_TextDrawCell(TextPen* pen, s16 x, s16 y, s32 palette, u32 byte_count, u8* text);
-void UI_TextDrawAnimated(TextPen* pen, s32 color, u8* text);
+u8*  HOOK_TextDrawRun(HOOK_TextPen* pen, u8 palette, u8 byte_count, u8* text);
+void HOOK_TextDrawCell(HOOK_TextPen* pen, s16 x, s16 y, s32 palette, u32 byte_count, u8* text);
+void HOOK_TextDrawAnimated(HOOK_TextPen* pen, s32 color, u8* text);
 #endif
 #endif
