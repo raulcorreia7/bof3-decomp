@@ -9,7 +9,7 @@ MATCH void SYS_SetFlag(void* bits, u32 bit_index) {
 
     p = (u8*)bits + ((bit_index & BYTE_MASK) >> 3);
     *p |= 1 << (bit_index & 0x7);
-    (void)HOOK_EVENT(HOOK_FLAG_SET, bits, bit_index);
+    (void)HOOK_EVENT(HOOK_FLAG_SET, bits, bit_index & BYTE_MASK);
 }
 
 /* Clears bit bit_index in the byte array at bits. */
