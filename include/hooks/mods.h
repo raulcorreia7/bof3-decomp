@@ -80,6 +80,8 @@ enum HookId {
     HOOK_FORM_CHANGE        = 74,
     HOOK_ENEMIES_READY      = 75,
     HOOK_ESCAPE_RESULT      = 76,
+    HOOK_TURN_REGEN_HP      = 103,
+    HOOK_TURN_REGEN_AP      = 104,
     HOOK_PARTY_JOIN         = 128,
     HOOK_PARTY_LEAVE        = 129,
     HOOK_MASTER_APPLIED     = 130,

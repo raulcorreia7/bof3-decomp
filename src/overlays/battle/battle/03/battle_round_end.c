@@ -815,18 +815,41 @@ MATCH static u8 Battle_ApplyTurnDamage(void) {
             if (HAS_STATUS(g_Game.members[slot], 1)) {
                 g_Game.members[slot].u.turn.hp_change -= g_Game.members[slot].chr.stats.max_hp >> 1;
             }
-            if ((s16)g_Game.members[slot].u.turn.hp_change != 0) {
+            HOOK_UPDATE(HOOK_TURN_REGEN_HP, g_Game.members[slot].u.turn.hp_change, slot);
+            HOOK_UPDATE(HOOK_TURN_REGEN_AP, g_Game.members[slot].u.turn.ap_change, slot);
+            if ((s16)g_Game.members[slot].u.turn.hp_change != 0 PORT(|| g_Game.members[slot].u.turn.ap_change != 0)) {
                 g_Game.members[slot].header.mode         = 6;
                 g_Game.members[slot].header.step         = 5;
                 g_Game.members[slot].pick.vars           = 0;
                 g_Game.members[slot].sub.sub_step        = 0;
                 g_Game.members[slot].u.turn.target_flags = BATTLE_HIT_HP | BATTLE_HIT_HP_LANDED;
+                PORT(g_Game.members[slot].u.turn.target_flags =
+                         (g_Game.members[slot].u.turn.hp_change != 0 ? (BATTLE_HIT_HP | BATTLE_HIT_HP_LANDED) : 0) |
+                         (g_Game.members[slot].u.turn.ap_change != 0 ? (BATTLE_HIT_AP | BATTLE_HIT_AP_LANDED) : 0);)
                 Battle_SetSlotPending(slot);
             }
         }
     }
     for (slot = 3; slot < COMBATANT_COUNT; slot++) {
         if (!(Battle_GetActionLock(slot) & BYTE_MASK)) {
+            PORT({
+                ENEMY_COMBATANT(slot).turn.hp_change =
+                    (ENEMY_COMBATANT(slot).status & STATUS_UNK_0) ? -(ENEMY_COMBATANT(slot).stats.max_hp >> 1) : 0;
+                ENEMY_COMBATANT(slot).turn.ap_change = 0;
+                HOOK_UPDATE(HOOK_TURN_REGEN_HP, ENEMY_COMBATANT(slot).turn.hp_change, slot);
+                HOOK_UPDATE(HOOK_TURN_REGEN_AP, ENEMY_COMBATANT(slot).turn.ap_change, slot);
+                if (ENEMY_COMBATANT(slot).turn.hp_change != 0 || ENEMY_COMBATANT(slot).turn.ap_change != 0) {
+                    ENEMY_COMBATANT(slot).header.mode = 6;
+                    ENEMY_COMBATANT(slot).header.step = 5;
+                    ENEMY_COMBATANT(slot).pick        = 0;
+                    ENEMY_COMBATANT(slot).sub_step    = 0;
+                    ENEMY_COMBATANT(slot).turn.target_flags =
+                        (ENEMY_COMBATANT(slot).turn.hp_change != 0 ? (BATTLE_HIT_HP | BATTLE_HIT_HP_LANDED) : 0) |
+                        (ENEMY_COMBATANT(slot).turn.ap_change != 0 ? (BATTLE_HIT_AP | BATTLE_HIT_AP_LANDED) : 0);
+                    Battle_SetSlotPending(slot);
+                }
+                continue;
+            })
             if (ENEMY_COMBATANT(slot).status & STATUS_UNK_0) {
                 ENEMY_COMBATANT(slot).header.mode       = 6;
                 ENEMY_COMBATANT(slot).header.step       = 5;
