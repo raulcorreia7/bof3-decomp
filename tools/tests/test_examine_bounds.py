@@ -166,16 +166,19 @@ ActorTurnRamp g_ActorTurnRamps[ACTOR_TURN_RAMP_COUNT];
 SpawnedActor g_SpawnedActors[ACTOR_SLOT_COUNT];
 u8 g_ScriptVars[4];
 u8 g_AreaDrawMode;
-u8 D_801F6BB0[16];
-static s8 marker_row[16] = {0, 0, 0, 0x20};
-static int spawns;
+u16 g_ActorFacingAngles[8];
+Actor* g_CurrentActor;
+u8 D_801F6BB0[16] = {[0x0B] = 3};
+static AreaDefRow marker_row = {{0, 0, 0, 0x20}};
+static AreaLoad black_ship = {.def_rows = &marker_row};
+#undef g_AreaLoads
+AreaLoad* const g_AreaLoads[AREA_COUNT] = {&black_ship};
 
-void Actor_SpawnPartyFromDefRow(u8* record) {
-    assert(record == D_801F6BB0);
-    g_PartyActors[3].range_54.table = marker_row;
-    spawns++;
-}
 void Actor_ProjectVisible(void) {}
+void Actor_ResetMotion(void) {}
+void Actor_TurnRampClear(u8 index) { (void)index; }
+s16 Area_HeightSample(s32 x, s32 y) { (void)x; (void)y; return 0; }
+void Actor_SetOptionFlags(u8* flags) { (void)flags; }
 void SYS_ClearFlag(void* bits, u32 bit_index) { (void)bits; (void)bit_index; }
 u8 Actor_FindFreeSpawned(void) { return GAME_NONE; }
 
@@ -183,8 +186,9 @@ int main(void) {
     g_GameCellType = 6;
     g_GameLastCellType = 0;
     Area_BlackShipInit();
+    assert(g_PartyActors[3].range_54.table == (s8*)&marker_row);
     Area_UpdateParty();
-    assert(spawns == 1 && g_PartyActors[3].draw_layer == 6);
+    assert(g_PartyActors[3].draw_layer == 6);
     return 0;
 }
 """
@@ -250,5 +254,7 @@ def test_black_ship_marker_placed_before_draw(tmp_path: Path) -> None:
             "src/overlays/area/area135/14/area135_14.c",
             "src/engine/area/map/area_party_update.c",
             "src/engine/actor/task/actor_project_for_draw.c",
+            "src/engine/actor/task/actor_spawn_party.c",
+            "src/engine/sys/boot/sys_scratchpad.c",
         ],
     )
