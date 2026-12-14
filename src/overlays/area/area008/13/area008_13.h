@@ -4,7 +4,7 @@
 #include "platform/platform.h"
 
 /* The woodchopping trial's score in g_ScriptVars[3]; the top bit ends the trial. */
-#define AREA_TRIAL_SCORE_MASK 0x7F
+#define AREA_TRIAL_SCORE_MASK       0x7F
 
 #define WORLD00_AREA008_SCRATCH_PTR SELF(volatile Actor)
 

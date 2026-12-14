@@ -165,6 +165,7 @@ g_MenuFormationSpots = { addr = 0x801D9F10, type = "s32", size = 0x18, source = 
 g_MenuEquipChoiceIds = { addr = 0x801D9F28, type = "u8", size = 0x80, source = "the item ids of the equip list: the inventory rows the party member can equip in the chosen slot, then zeros" }
 g_MenuEquipChoiceCounts = { addr = 0x801D9FA8, type = "u8", size = 0x80, source = "the held counts of the g_MenuEquipChoiceIds rows" }
 g_ShisuIngredients = { addr = 0x801DA028, type = "ShisuIngredients", size = 0xC, source = "Item ids the shisu screen counts into held[] (four items) and passes to Item_Remove when one is used." }
+g_ShisuDishScore = { addr = 0x801DA044, type = "s32", size = 0x4, source = "Score percent of the finished dish: Shisu_ScoreDish computes it and Shisu_End grades it." }
 g_ShisuBaseX = { addr = 0x801DA07C, type = "s32", size = 0x4, source = "Shisu_InitModels sets Actor.pos.x.fixed of the base model." }
 g_ShisuBaseY = { addr = 0x801DA080, type = "s32", size = 0x4, source = "Shisu_InitModels sets Actor.pos.y.fixed of the base model." }
 g_ShisuBaseScale = { addr = 0x801DA088, type = "s32", size = 0x4, source = "Scale of the shisu base model, from g_ShisuScales; the topping settles at its height plus scale * 0xA00." }
@@ -191,5 +192,4 @@ g_ShisuToppingB = { addr = 0x801DA11F, type = "u8", size = 0x1, alias = true, so
 g_ShisuToppingAngleX = { addr = 0x801DA124, type = "s32", size = 0x4, source = "Shisu_InitModels sets Actor.angle.x of the topping model." }
 g_ShisuToppingAngleY = { addr = 0x801DA128, type = "s32", size = 0x4, source = "Shisu_InitModels sets Actor.angle.y of the topping model." }
 g_ShisuToppingAngle = { addr = 0x801DA12C, type = "s32", size = 0x4, source = "12-bit turn angle of the shisu topping model: each frame adds or subtracts 0x20, and a stop snaps it to a multiple of 0x40." }
-g_ShisuDishScore = { addr = 0x801DA044, type = "s32", size = 0x4, source = "Score percent of the finished dish: Shisu_ScoreDish computes it and Shisu_End grades it." }
 D_801F501C = { addr = 0x801F501C, type = "s32", size = 0x4, source = "Pointer cell read by func_801D27BC; its value points to the record whose words 1 and 3 the function reads." }
