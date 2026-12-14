@@ -1,5 +1,6 @@
 /* The character, stat, equipment and portrait windows the menu overlays share. */
 #include "start_08.h"
+#include "hooks/gameplay.h"
 
 /* Shared code, placed here for link order. */
 #include "overlays/menu/shared/Menu_DrawCharacterWindow.inc.c"

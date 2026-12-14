@@ -1,5 +1,6 @@
 /* The skill ink steps and their sub steps. */
 #include "shop_00.h"
+#include "hooks/gameplay.h"
 
 static void func_801E0F78(void);
 
@@ -51,7 +52,7 @@ MATCH void Menu_SkillInkChooseCommand(void) {
     }
     if (*pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
         if (*(s8*)&D_801E6260 != 0) {
-            has_item = Item_VitalHas(VITAL_ITEM_FOUNTAIN_PEN);
+            has_item = SKILL_INK_FREE();
             if (has_item == 0) {
                 item_count = Item_Count(ITEM_CATEGORY_ITEM, ITEM_SKILL_INK, 0);
                 if (item_count == 0) {
@@ -59,7 +60,7 @@ MATCH void Menu_SkillInkChooseCommand(void) {
                     return;
                 }
             }
-            has_item = Item_VitalHas(VITAL_ITEM_FOUNTAIN_PEN);
+            has_item = SKILL_INK_FREE();
             if (has_item == 0) {
                 g_MenuPhaseSubStep++;
                 D_8014865B = 1;

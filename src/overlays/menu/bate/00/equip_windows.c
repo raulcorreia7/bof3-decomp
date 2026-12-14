@@ -1,4 +1,5 @@
 #include "bate_00.h"
+#include "hooks/gameplay.h"
 
 static void func_801D2304(s32 x, s32 y);
 
