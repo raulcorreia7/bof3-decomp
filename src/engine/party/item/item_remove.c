@@ -1,4 +1,5 @@
 #include "engine/slus/slus.h"
+#include "hooks/mods.h"
 
 /* Subtracts count from the slot of item_id in the category rows; clears the slot when it reaches zero. */
 /* func_801665A0 */
@@ -21,6 +22,7 @@ MATCH u8 Item_Remove(s32 category, u8 item_id, s32 count, s32 unused) {
                 *qtys -= count;
                 if (*qtys == 0)
                     *ids = 0;
+                (void)HOOK_EVENT(HOOK_ITEM_REMOVED, category & BYTE_MASK, item_id, count & BYTE_MASK);
                 return true;
             }
             return false;

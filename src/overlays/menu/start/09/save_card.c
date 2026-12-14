@@ -1,4 +1,5 @@
 /* The memory card access routines of the save overlay. */
+#include "hooks/mods.h"
 #include "start_09.h"
 #include "platform/card.h"
 
@@ -379,6 +380,7 @@ write_path:
     lseek(fd, offset, SEEK_SET);
     if (write(fd, MEM_PTR(void, offset + file), size) != minus_one) {
         close(fd);
+        HOOK_EVENT(HOOK_GAME_SAVED);
         return 0;
     }
     goto retry;
