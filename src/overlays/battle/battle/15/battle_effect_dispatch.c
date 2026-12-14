@@ -34,7 +34,8 @@ BattleEffectStepHandlers D_800969AC                   = {func_800ADA4C, func_800
 /* D_800969B8 */
 BattleEffectStepHandlers g_BattleCommandGridIconStepHandlers = {
     Battle_CommandGridIconStart, Battle_CommandGridIconUpdate, Battle_EndEffect_800ADF9C};
-BattleSelectionEffectModeHandlers D_800969C4[BATTLE_SELECTION_EFFECT_GROUP_COUNT] = {
+/* D_800969C4 */
+BattleSelectionEffectModeHandlers g_BattleSelectionEffectModeHandlers[BATTLE_SELECTION_EFFECT_GROUP_COUNT] = {
     {{func_800AE574, func_800AE640, func_800AE6C8, func_800AE728}},
     {{func_800AE82C, func_800AE640, func_800AE6C8, func_800AE728}},
 };

@@ -282,15 +282,17 @@ ASSERT_SIZE(BattleSelectionState, 0xa5);
  * the retail `lui`/`sw` pairs; the address is an `alias:true` row of the image's table in config/symbols/<image>.toml. */
 FAKE_ALIAS_DECL(uptr g_BattleWorkCell);
 
-#define BATTLE_SELECTION_EFFECT_GROUP_COUNT 2
-extern BattleSelectionEffectModeHandlers D_800969C4[BATTLE_SELECTION_EFFECT_GROUP_COUNT];
-
 /* D_80096994 */
-extern BattleEffectStepHandlers      g_BattleGeneIconStepHandlers;
-extern BattleEffectStepHandlers      D_800969A0;
-extern BattleEffectStepHandlers      D_800969AC;
+extern BattleEffectStepHandlers g_BattleGeneIconStepHandlers;
+extern BattleEffectStepHandlers D_800969A0;
+extern BattleEffectStepHandlers D_800969AC;
 /* D_800969B8 */
-extern BattleEffectStepHandlers      g_BattleCommandGridIconStepHandlers;
+extern BattleEffectStepHandlers g_BattleCommandGridIconStepHandlers;
+
+#define BATTLE_SELECTION_EFFECT_GROUP_COUNT 2
+/* D_800969C4 */
+extern BattleSelectionEffectModeHandlers g_BattleSelectionEffectModeHandlers[BATTLE_SELECTION_EFFECT_GROUP_COUNT];
+
 /* D_800969E4 */
 extern BattleChoicePanelModeHandlers g_BattleChoicePanelModeHandlers;
 /* D_800969F8 */
@@ -1128,7 +1130,7 @@ static inline void Battle_SetSelectionFlag(u32 flag) {
     Battle_MarkDamageApplied();
 }
 
-static inline void Battle_RunSelectionEffect(const BattleSelectionEffectModeHandlers* table) {
+static inline void BattleRunHandlerQuad(const BattleSelectionEffectModeHandlers* table) {
     BattleSelectionEffectModeHandlers handlers;
     PartyMember*                      work;
 
