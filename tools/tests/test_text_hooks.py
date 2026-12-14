@@ -44,7 +44,7 @@ void GFX_AddPrim(u32 layer, u32 size) {
     }
 }
 
-static int test_HOOK_TEXT_LOOKUP(const u8* source, int family, int group, int slot, int area) {
+static int test_HOOK_TEXT_GET(const u8* source, int family, int group, int slot, int area) {
     assert(area == 17);
     if (family == HOOK_TEXT_SHARED) {
         assert(source == (u8*)table + 24 && group == 2 && slot == slots);

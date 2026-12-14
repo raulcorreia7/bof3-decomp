@@ -1,5 +1,5 @@
 #include "engine/slus/slus.h"
-#include "engine/ui/text/lookup.h"
+#include "hooks/text.h"
 
 #define MS_DELTA(from, to) ((s32)DECOMP_OFFSETOF(MessageState, to) - (s32)DECOMP_OFFSETOF(MessageState, from))
 /* Host GCC UBSan checks alignment of the un-offset u8* base before adding MS_DELTA; access the aligned member directly on host. */
@@ -166,7 +166,7 @@ MATCH void UI_MessageRunScript(void) {
                 base8             = MEM_PTR(u8, base_off + SLUS_LOAD_ADDRESS);
                 CHAN_CURSOR(chan) = base8;
                 CHAN_CURSOR(chan) = base8 + HALF_AT(g_UIMessageState.cursor, v * 2);
-                TextLookup(g_UIMessageState.cursor + 1, HOOK_TEXT_LINK, 0, v);
+                TextGet(g_UIMessageState.cursor + 1, HOOK_TEXT_LINK, 0, v);
                 chan[MS_DELTA(flags, return_count)] = 0x11;
                 break;
             case STRING_STYLE_ALT:

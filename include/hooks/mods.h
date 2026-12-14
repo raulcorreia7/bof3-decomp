@@ -17,6 +17,13 @@
 #error "Host mod hooks are invalid in a matching build"
 #endif
 
+/* Only hosts with a provider need draw-local context across calls. */
+#if defined(HOOK_VALUE) || defined(HOOK_EVENT)
+#define HOOKS_ENABLED 1
+#else
+#define HOOKS_ENABLED 0
+#endif
+
 enum HookId {
     /* rewards; context: enum HookSource, then the item's category and id for items */
     HOOK_REWARD_EXP        = 0,
@@ -57,7 +64,7 @@ enum HookId {
     /* field events */
     HOOK_FIELD_STEP        = 30, /* context: the step counter */
     HOOK_ITEM_USE          = 31, /* context: user (HOOK_USER_FIELD outside battle), target, category, id */
-    HOOK_TEXT_LOOKUP       = 32, /* event: source, family, group, slot, area */
+    HOOK_TEXT_GET          = 32, /* event: source, family, group, slot, area */
     HOOK_TEXT_ADVANCE      = 33, /* pixels: glyph, style, source */
     HOOK_TEXT_WRAP         = 34, /* break before glyph: x, y, left, style, source */
     HOOK_TEXT_DRAW         = 35  /* event: x, y, glyph, style, palette, source, layer */

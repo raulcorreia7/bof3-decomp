@@ -61,7 +61,7 @@ A host blocks random battles with
 
 | Id                  | Kind  | Default  | Context in call order                      |
 | ------------------- | ----- | -------- | ------------------------------------------ |
-| `HOOK_TEXT_LOOKUP`  | event | ignored  | source, family, group, slot, area          |
+| `HOOK_TEXT_GET`     | event | ignored  | source, family, group, slot, area          |
 | `HOOK_TEXT_ADVANCE` | value | 8 pixels | glyph, style, source                       |
 | `HOOK_TEXT_WRAP`    | value | 0        | x, y, left, style, source                  |
 | `HOOK_TEXT_DRAW`    | event | 0        | x, y, glyph, style, palette, source, layer |

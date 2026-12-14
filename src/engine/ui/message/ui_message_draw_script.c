@@ -1,5 +1,5 @@
 #include "engine/slus/slus.h"
-#include "engine/ui/text/layout.h"
+#include "hooks/text.h"
 
 #define MS_DELTA(from, to) ((s32)DECOMP_OFFSETOF(MessageState, to) - (s32)DECOMP_OFFSETOF(MessageState, from))
 
@@ -72,14 +72,14 @@ MATCH void UI_MessageDrawScript(void) {
                     saved = p;
                     count = 33;
                     p     = ((u8*)&g_TextVariables[0][0] - 1) + (*p << 5);
-                    TextLookup(p + 1, HOOK_TEXT_FIXED, HOOK_TEXT_VARIABLE, *saved);
+                    TextGet(p + 1, HOOK_TEXT_FIXED, HOOK_TEXT_VARIABLE, *saved);
                     break;
                 case STRING_GOTO:
                     flags |= 1;
                     saved = p;
                     count = 6;
                     p     = (u8*)&D_80144967 + g_CharSlot[g_Game.members[0].chr.character_id] * PARTY_RECORD_STRIDE;
-                    TextLookup(p + 1, HOOK_TEXT_FIXED, HOOK_TEXT_PARTY, g_CharSlot[g_Game.members[0].chr.character_id]);
+                    TextGet(p + 1, HOOK_TEXT_FIXED, HOOK_TEXT_PARTY, g_CharSlot[g_Game.members[0].chr.character_id]);
                     break;
                 case STRING_INSERT:
                     flags |= 1;
@@ -87,7 +87,7 @@ MATCH void UI_MessageDrawScript(void) {
                     saved = p;
                     count = 6;
                     p     = (u8*)&D_80144967 + *p * PARTY_RECORD_STRIDE;
-                    TextLookup(p + 1, HOOK_TEXT_FIXED, HOOK_TEXT_PARTY, *saved);
+                    TextGet(p + 1, HOOK_TEXT_FIXED, HOOK_TEXT_PARTY, *saved);
                     break;
                 case STRING_COLOR:
                     p++;
@@ -107,7 +107,7 @@ MATCH void UI_MessageDrawScript(void) {
                         index = *p;
                         p     = MEM_PTR(u8, D_80010004 + SLUS_LOAD_ADDRESS);
                         p += *(u16*)((index << 1) + (uptr)p);
-                        TextLookup(p + 1, HOOK_TEXT_LINK, 0, index);
+                        TextGet(p + 1, HOOK_TEXT_LINK, 0, index);
                     }
                     break;
                 case STRING_PAGE:

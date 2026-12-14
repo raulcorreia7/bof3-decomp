@@ -1,5 +1,5 @@
 #include "engine/slus/slus.h"
-#include "engine/ui/text/layout.h"
+#include "hooks/text.h"
 
 /* The message window with the byte ahead of it: UI_TextDrawGlyph reads both through this one block. */
 typedef struct MessageWindowBlock {
@@ -29,16 +29,15 @@ ASSERT_SIZE(MessageWindowBlock, 0x14);
 #define GLYPH_RIGHT ((u16)WINDOW->window.cue_counter + (GLYPH_X + 8))
 
 /* Draws one glyph of the message text at the window's text cursor in a palette colour, then advances the cursor. */
+#if HOOKS_ENABLED
 /* func_80151E24 */
-#if MATCHING
 MATCH void UI_TextDrawGlyph(s32 color, u8* text) {
-#else
-void UI_TextDrawGlyph(s32 color, u8* text) {
     TEXT_PEN(WINDOW->window.text.x, 14);
     UI_TextDrawAnimated(pen, color, text);
 }
-void UI_TextDrawAnimated(TextPen* pen, s32 color, u8* text) {
 #endif
+
+MATCH void UI_TextDrawAnimated(TextPen* pen, s32 color, u8* text) {
     s32 height;
     s32 index;
     s32 width;
