@@ -1,4 +1,4 @@
-"""Exercise native Actor_FindExamineRecord and its callers with NULL and valid records."""
+"""Exercise native field bounds: NULL examine records and an unplaced Black Ship marker."""
 
 from __future__ import annotations
 
@@ -139,8 +139,48 @@ int main(void) {
 """
 
 
-@pytest.mark.skipif(shutil.which("gcc") is None, reason="no host GCC")
-def test_actor_find_examine_record_and_callers(tmp_path: Path) -> None:
+BLACK_SHIP_HARNESS = """\
+#include <assert.h>
+#include "overlays/area/area135/14/area135_14.h"
+
+static ScratchPad scratch;
+uptr TestAddress(unsigned long address) {
+    assert(address == SCRATCH_PAD);
+    return (uptr)&scratch;
+}
+
+Actor g_Actors[ACTOR_COUNT + PARTY_ACTOR_COUNT];
+GameAreaState g_GameArea;
+SaveData g_SaveData;
+ActorTurnRamp g_ActorTurnRamps[ACTOR_TURN_RAMP_COUNT];
+SpawnedActor g_SpawnedActors[ACTOR_SLOT_COUNT];
+u8 g_ScriptVars[4];
+u8 g_AreaDrawMode;
+u8 D_801F6BB0[16];
+static s8 marker_row[16] = {0, 0, 0, 0x20};
+static int spawns;
+
+void Actor_SpawnPartyFromDefRow(u8* record) {
+    assert(record == D_801F6BB0);
+    g_PartyActors[3].range_54.table = marker_row;
+    spawns++;
+}
+void Actor_ProjectVisible(void) {}
+void SYS_ClearFlag(void* bits, u32 bit_index) { (void)bits; (void)bit_index; }
+u8 Actor_FindFreeSpawned(void) { return GAME_NONE; }
+
+int main(void) {
+    g_GameCellType = 6;
+    g_GameLastCellType = 0;
+    Area_BlackShipInit();
+    Area_UpdateParty();
+    assert(spawns == 1 && g_PartyActors[3].draw_layer == 6);
+    return 0;
+}
+"""
+
+
+def build_and_run(tmp_path: Path, harness_text: str, sources: list[str]) -> None:
     sdk = emit_host_psyq_headers(ROOT, tmp_path)
     prelude = tmp_path / "scratch.h"
     prelude.write_text(
@@ -148,8 +188,8 @@ def test_actor_find_examine_record_and_callers(tmp_path: Path) -> None:
         "#define PSX_ADDR(address) TestAddress(address)\n"
     )
     harness = tmp_path / "harness.c"
-    harness.write_text(HARNESS)
-    exe = tmp_path / "examine-bounds"
+    harness.write_text(harness_text)
+    exe = tmp_path / "field-bounds"
     cmd = [
         "gcc",
         "-std=gnu89",
@@ -166,9 +206,7 @@ def test_actor_find_examine_record_and_callers(tmp_path: Path) -> None:
         str(sdk),
         "-include",
         str(prelude),
-        "src/engine/actor/motion/actor_route_request.c",
-        "src/engine/state/mode/game_action_requests.c",
-        "src/engine/actor/task/actor_turn_step.c",
+        *sources,
         str(harness),
         "-o",
         str(exe),
@@ -177,3 +215,29 @@ def test_actor_find_examine_record_and_callers(tmp_path: Path) -> None:
     assert build.returncode == 0, build.stderr
     run = subprocess.run([exe], capture_output=True, text=True, check=False)
     assert run.returncode == 0, run.stderr
+
+
+@pytest.mark.skipif(shutil.which("gcc") is None, reason="no host GCC")
+def test_actor_find_examine_record_and_callers(tmp_path: Path) -> None:
+    build_and_run(
+        tmp_path,
+        HARNESS,
+        [
+            "src/engine/actor/motion/actor_route_request.c",
+            "src/engine/state/mode/game_action_requests.c",
+            "src/engine/actor/task/actor_turn_step.c",
+        ],
+    )
+
+
+@pytest.mark.skipif(shutil.which("gcc") is None, reason="no host GCC")
+def test_black_ship_marker_placed_before_draw(tmp_path: Path) -> None:
+    build_and_run(
+        tmp_path,
+        BLACK_SHIP_HARNESS,
+        [
+            "src/overlays/area/area135/14/area135_14.c",
+            "src/engine/area/map/area_party_update.c",
+            "src/engine/actor/task/actor_project_for_draw.c",
+        ],
+    )

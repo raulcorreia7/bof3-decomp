@@ -1149,6 +1149,7 @@ MATCH void Area_BlackShipInit(void) {
         g_ActorTurnRamps[3].flags |= 1;
     }
     if (g_GameCellType == 4 || (u8)(g_GameCellType - 6) < 2) {
+        PORT(if (g_PartyActors[3].range_54.table == NULL) Actor_SpawnPartyFromDefRow(D_801F6BB0);)
         g_PartyActors[3].header.flags = ACTOR_FLAG_IN_USE;
     }
     if (g_GameCellType == 0) {
