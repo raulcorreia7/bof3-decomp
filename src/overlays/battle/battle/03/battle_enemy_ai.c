@@ -340,12 +340,11 @@ MATCH static u8 Battle_PickFormationTarget(void) {
     u8 index;
     u8 pick;
 
-    PORT({
-        u8 party_limit = g_Battle.party_count;
-        u8 table_limit = party_limit == BATTLE_TWO_TARGET_COUNT ? ARRAY_COUNT(s_BattlePartialPartyTargetWeights)
-                                                                : ARRAY_COUNT(s_BattleFullPartyTargetWeights);
-        if ((party_limit == BATTLE_TWO_TARGET_COUNT || party_limit == BATTLE_THREE_TARGET_COUNT) &&
-            g_SaveData.party.formation >= table_limit) {
+    PORT(if (g_Battle.party_count == BATTLE_TWO_TARGET_COUNT || g_Battle.party_count == BATTLE_THREE_TARGET_COUNT) {
+        u8 party_limit     = g_Battle.party_count;
+        u8 formation_limit = party_limit == BATTLE_TWO_TARGET_COUNT ? ARRAY_COUNT(s_BattlePartialPartyTargetWeights)
+                                                                    : ARRAY_COUNT(s_BattleFullPartyTargetWeights);
+        if (g_SaveData.party.formation >= formation_limit) {
             for (index = 0; index < party_limit; index++) {
                 if (!Battle_SlotIsBlocked(index)) {
                     total++;
