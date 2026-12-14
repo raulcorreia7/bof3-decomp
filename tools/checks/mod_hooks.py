@@ -15,8 +15,9 @@ in docs/mod-hooks.md are generated from it, and the check fails when either diff
 A value or event row with `api` or `args` declares one `args` entry per context argument. Every
 HOOK_VALUE, HOOK_UPDATE and HOOK_EVENT site of that id must pass as many, and each argument must fit
 its type: `source` and `stat` take their enum constants, `bool` takes 0 or 1, and a constant of an
-enum family (SOURCE_, STAT_, ITEM_CATEGORY_, an item id, HOOK_USER_FIELD) appears only under its type.
-Only row hooks take `apply` (boot or area_load) and `symbol`.
+enum family appears only under its type (SOURCE_ source, STAT_ stat, ITEM_CATEGORY_ category, an item
+id item, HOOK_USER_FIELD battler). Only row hooks take `apply` (boot or area_load) and `symbol`; a
+value hook with a range may name one of its args in `range_max_arg`, a dynamic inclusive upper bound.
 
 Usage: tools/checks/mod_hooks.py          check
        tools/checks/mod_hooks.py --list   print the sites as table rows
@@ -166,6 +167,7 @@ KEYS = {
     "header",
     "apply",
     "symbol",
+    "range_max_arg",
 }
 APPLY = ("boot", "area_load")
 ARG_TYPES = {
@@ -315,6 +317,16 @@ def hooks() -> list[dict]:
         f"{h['name']}: apply {h['apply']} is not one of {', '.join(APPLY)}"
         for h in table
         if "apply" in h and h["apply"] not in APPLY
+    ]
+    errors += [
+        f"{h['name']}: range_max_arg must name one of its args on a value hook with a range"
+        for h in table
+        if "range_max_arg" in h
+        and (
+            h["kind"] != "value"
+            or "range" not in h
+            or h["range_max_arg"] not in [a.get("name") for a in h.get("args", [])]
+        )
     ]
     named = {h["name"]: h["header"] for h in table if h["kind"] == "named"}
     defined = {
