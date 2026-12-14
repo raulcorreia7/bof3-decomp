@@ -22,7 +22,7 @@ MATCH bool Game_WorldMapRequest(void) {
                 Actor_RequestRoute(SELF(Actor)->direction);
             }
             Game_SetEntryFromWorldMapPoint();
-            (void)HOOK_EVENT(HOOK_WORLD_MAP_ENTER, g_GameAreaId);
+            (void)HOOK_EVENT(HOOK_WORLD_MAP_ENTER, g_GameEntryAreaId, g_GameAreaId);
             g_AreaWalkFlags &= ~AREA_WALK_TRANSITION;
             Game_RequestAreaChange(g_GameEntryAreaId, g_GameEntryPosX, g_GameEntryPosY, g_GameEntryFacing);
             return 1;
