@@ -168,8 +168,10 @@ KEYS = {
     "apply",
     "symbol",
     "range_max_arg",
+    "internal_reason",
 }
 APPLY = ("boot", "area_load")
+INTERNAL_REASONS = ("determinism", "host_only", "unproven")
 ARG_TYPES = {
     "int",
     "bool",
@@ -312,6 +314,12 @@ def hooks() -> list[dict]:
         if h["kind"] != "row"
         for key in ("apply", "symbol")
         if key in h
+    ]
+    errors += [
+        f"{h['name']}: internal_reason must be one of {', '.join(INTERNAL_REASONS)} on an internal row"
+        for h in table
+        if "internal_reason" in h
+        and (h.get("tier") != "internal" or h["internal_reason"] not in INTERNAL_REASONS)
     ]
     errors += [
         f"{h['name']}: apply {h['apply']} is not one of {', '.join(APPLY)}"

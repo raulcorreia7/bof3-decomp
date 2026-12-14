@@ -61,7 +61,7 @@ hook = [
   { id = 76, name = "ESCAPE_RESULT", kind = "event", value = "", context = "whether the party escaped", api = "battle.escape_result", tier = "experimental", since = 1, args = [{ name = "success", type = "bool" }] },
   { id = 128, name = "PARTY_JOIN", kind = "event", value = "", context = "character", api = "party.joined", tier = "experimental", since = 1, args = [{ name = "character", type = "character" }] },
   { id = 129, name = "PARTY_LEAVE", kind = "event", value = "", context = "character", api = "party.left", tier = "experimental", since = 1, args = [{ name = "character", type = "character" }] },
-  { id = 130, name = "MASTER_APPLIED", kind = "event", value = "", context = "the Character* whose stats just took its master's modifiers; may be edited", tier = "internal" },
+  { id = 130, name = "MASTER_APPLIED", kind = "event", value = "", context = "the Character* whose stats just took its master's modifiers; may be edited", tier = "internal", internal_reason = "host_only" },
   { id = 131, name = "EXP_RECIPIENT", kind = "value", value = "whether a party battler takes the battle's EXP", context = "battler", api = "party.exp_recipient", tier = "experimental", since = 1, args = [{ name = "battler", type = "battler" }], range = [0, 1] },
   { id = 132, name = "EQUIP", kind = "event", value = "", context = "character", api = "party.equipped", tier = "experimental", since = 1, args = [{ name = "character", type = "character" }] },
   { id = 133, name = "SKILL_LEARNED", kind = "event", value = "", context = "character, ability", api = "party.skill_learned", tier = "experimental", since = 1, args = [{ name = "character", type = "character" }, { name = "ability", type = "ability" }] },
