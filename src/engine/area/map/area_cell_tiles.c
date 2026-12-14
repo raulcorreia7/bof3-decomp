@@ -1,7 +1,6 @@
 /* The area cell palette, tile to quad, quad find, add and tint. */
 #include "engine/slus/slus.h"
 #include "platform/platform.h"
-#include "hooks/mods.h"
 #include "hooks/runtime.h"
 #include "hooks/viewport.h"
 
@@ -455,10 +454,7 @@ MATCH void Area_SceneAddPrim(s32 scene) {
     GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_FIELD_SCENE, mode);
     entry = g_AreaCellPacketLists[scene][g_GfxBufferIndex + 2].head;
     if (entry != NULL) {
-        slot =
-            (uptr*)&g_GfxOTHeads[(HOOK_FIX(HOOK_FIX_BATTLE_WALL_OCCLUSION) && g_AreaDrawMode == GFX_LAYER_BATTLE_SCENE)
-                                     ? GFX_LAYER_FIELD_SCENE
-                                     : g_AreaDrawMode];
+        slot   = (uptr*)&g_GfxOTHeads[g_AreaDrawMode];
         packet = (OT_TYPE*)*slot;
         setaddr(packet, entry);
         *slot = (uptr)g_AreaCellPacketLists[scene][g_GfxBufferIndex + 2].tail;

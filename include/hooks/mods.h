@@ -13,7 +13,7 @@
  * item's category and id) and must not be written. Reward sources are tagged at the caller, never
  * inside Item_Add or Party_AddZenny. docs/mod-hooks.md lists every site and its context. */
 
-#if MATCHING && (defined(HOOK_VALUE) || defined(HOOK_EVENT) || defined(HOOK_FIX) || defined(HOOK_FUNC_CALL))
+#if MATCHING && (defined(HOOK_VALUE) || defined(HOOK_EVENT) || defined(HOOK_FUNC_CALL))
 #error "Host mod hooks are invalid in a matching build"
 #endif
 
@@ -81,12 +81,6 @@ enum HookId {
     HOOK_AREA_ENTER        = 45, /* event: area id, previous area id */
     HOOK_ABILITY_USE       = 46, /* event: caster (HOOK_USER_FIELD outside battle), target, ability */
     HOOK_DESERT_WATER      = 47  /* water reserve drain per step: 3 day, 1 night */
-};
-
-/* Runtime-toggleable retail bugfixes; always 0 in MATCHING builds. */
-enum HookFixId {
-    HOOK_FIX_ITEM_ROLLBACK         = 0,
-    HOOK_FIX_BATTLE_WALL_OCCLUSION = 1
 };
 
 /* Function-level override/wrap points (HOOK_FUNC / HOOK_FUNC_VOID). */
@@ -167,23 +161,6 @@ enum HookStat {
 #ifndef HOOK_EVENT
 #define HOOK_EVENT(id, ...) (0)
 #endif
-#endif
-
-#ifndef HOOK_FIX
-#define HOOK_FIX(id) (0)
-#endif
-
-/* Runs a bugfix block only in non-matching builds when HOOK_FIX(id) is nonzero.
- * Stripped at preprocessing time in MATCHING builds so GCC 2.7.2 reserves no stack space. */
-#if MATCHING
-#define HOOK_FIX_DO(id, body) ((void)0)
-#else
-#define HOOK_FIX_DO(id, body) \
-    do {                      \
-        if (HOOK_FIX(id)) {   \
-            body;             \
-        }                     \
-    } while (0)
 #endif
 
 /* Function-level interception: returns early with handler's result when active.

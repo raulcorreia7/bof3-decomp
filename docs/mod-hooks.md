@@ -6,8 +6,6 @@
   value, possibly changed, in the value's own type. The default is `value`.
 - `HOOK_EVENT(id, context...)` notifies a lifecycle point. A nonzero result cancels where the site
   allows it; the default is `0`. Statement sites cast it to `void`.
-- `HOOK_FIX(id)` queries a runtime-toggleable retail bugfix (`enum HookFixId`); default is `0`.
-  `HOOK_FIX_DO(id, body)` strips the fix body at preprocessing time in `MATCHING` builds.
 
 `id` is one `enum HookId`. The context values identify the site (a reward source, a battler slot,
 an item's category and id) and must not be written; two events pass a record the host may edit.
