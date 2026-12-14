@@ -8,10 +8,10 @@
 #include "platform/platform.h"
 
 /* The work-window byte offset and row stride this overlay scans. */
-#define SCRATCH_ROW_OFFSET 0x15
-#define SCRATCH_ROW_STRIDE 0x18
+#define SCRATCH_ROW_OFFSET      0x15
+#define SCRATCH_ROW_STRIDE      0x18
 
-#define AREA052_DEF_ROW_COUNT 2
+#define AREA052_DEF_ROW_COUNT   2
 /* Retail writes -1 as a signed byte to setup[1] (addiu -1 + sb). */
 #define AREA052_SETUP_FLAG(row) (((s8*)(row).setup)[1])
 
