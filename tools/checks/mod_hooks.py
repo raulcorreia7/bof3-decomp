@@ -20,9 +20,7 @@ Usage: tools/checks/mod_hooks.py          check
 from __future__ import annotations
 
 import argparse
-import os
 import re
-import subprocess
 import sys
 import tomllib
 from collections import Counter
@@ -205,14 +203,6 @@ def hooks() -> list[dict]:
     return table
 
 
-def comment(hook: dict) -> str:
-    if hook["kind"] == "func":
-        return f"({hook['context']}) -> {hook['value']}"
-    if hook["kind"] in ("fix", "feature"):
-        return hook["note"]
-    return hook["context"]
-
-
 def c_enums(table: list[dict]) -> str:
     out = []
     for name, kinds, prefix in ENUMS:
@@ -222,9 +212,8 @@ def c_enums(table: list[dict]) -> str:
         width = max(len(prefix + h["name"]) for h in rows)
         out.append(f"enum {name} {{")
         for i, h in enumerate(rows):
-            line = f"    {(prefix + h['name']).ljust(width)} = {h['id']}{',' if i < len(rows) - 1 else ''}"
-            note = comment(h)
-            out.append(f"{line} /* {note} */" if note else line.rstrip())
+            comma = "," if i < len(rows) - 1 else ""
+            out.append(f"    {(prefix + h['name']).ljust(width)} = {h['id']}{comma}")
         out.append("};")
         out.append("")
     return "\n".join(out) + "\n"
@@ -270,17 +259,7 @@ def splice(text: str, begin: str, end: str, body: str) -> str:
 def generated() -> dict[Path, str]:
     table = hooks()
     return {
-        HEADER: subprocess.run(
-            [
-                os.environ.get("CLANG_FORMAT") or "clang-format",
-                f"--assume-filename={HEADER}",
-            ],
-            input=splice(HEADER.read_text(), C_BEGIN, C_END, c_enums(table)),
-            capture_output=True,
-            text=True,
-            check=True,
-            cwd=ROOT,
-        ).stdout,
+        HEADER: splice(HEADER.read_text(), C_BEGIN, C_END, c_enums(table)),
         DOC: splice(DOC.read_text(), MD_BEGIN, MD_END, md_table(table)),
     }
 
