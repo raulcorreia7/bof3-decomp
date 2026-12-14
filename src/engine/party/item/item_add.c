@@ -30,6 +30,7 @@ MATCH bool Item_Add(s32 category, u8 item_id, s32 amount, s32 unused) {
             current = *vals;
             if ((current + count) <= limit) {
                 *vals = (current + count);
+                (void)HOOK_EVENT(HOOK_ITEM_GAINED, category & BYTE_MASK, item_id, count);
                 return true;
             }
             *vals = limit;
@@ -47,6 +48,7 @@ MATCH bool Item_Add(s32 category, u8 item_id, s32 amount, s32 unused) {
             *keys                       = item_id;
             *vals                       = count;
             g_ScratchPad.cells.bytes[0] = 1;
+            (void)HOOK_EVENT(HOOK_ITEM_GAINED, category & BYTE_MASK, item_id, count);
             return true;
         }
         keys++;

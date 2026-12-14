@@ -1,5 +1,6 @@
 /* The save slots: the slot list, the slot image and the slot format. */
 #include "shop_00.h"
+#include "hooks/mods.h"
 
 MATCH static s32 func_801D66F8(u8* cursor_byte, s32 palette_index) {
     u8* counter;
@@ -44,6 +45,7 @@ MATCH void Shop_RestoreParty(s32 reset_slots) {
         (g_SaveData.unk_C1B < 0x1EU)) {
         g_SaveData.unk_C1B = 0;
     }
+    (void)HOOK_EVENT(HOOK_PARTY_REST, (reset_slots & BYTE_MASK) != 0);
 }
 
 /* Fills the save summary and the saved party position, then copies the save data into the save image and sums it. */
