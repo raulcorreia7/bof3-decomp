@@ -342,6 +342,7 @@ MATCH void SND_SEPlay(u16 se_id) {
     s32 scaled;
     s32 next;
 
+    (void)HOOK_EVENT(HOOK_SE_PLAY, se_id);
     g_SndSEBank   = EMI_SE_ID_BANK(se_id);
     g_SndSERecord = EMI_SE_ID_INDEX(se_id);
     ((void (*)(void))g_SndSEReaders[EMI_SE_ID_BANK(se_id)])();
@@ -844,7 +845,7 @@ MATCH void SND_BGMStart(u8 bgm_id, u8 cue_level, u8 cue_shape) {
                 SYS_ThreadWait(1);
             }
         }
-        if (g_SaveData.snd_bgm_id != bgm_id) {
+        if (g_SaveData.snd_bgm_id != HOOK_VALUE(HOOK_BGM_TRACK, bgm_id)) {
             SND_BGMPlay(bgm_id, cue_level, cue_shape);
         }
     }
@@ -856,6 +857,7 @@ MATCH bool SND_BGMRequest(s32 bgm_id) {
     u8  current;
     u16 track_id;
 
+    HOOK_UPDATE(HOOK_BGM_TRACK, bgm_id);
     /* Keep the shift. A product or plain array index spills the address pseudo and leaves an unused 8-byte frame slot that retail does not have. */
     current  = g_SaveData.snd_bgm_id;
     track_id = *(u16*)((u8*)g_BGMTracks + ((bgm_id & BYTE_MASK) << BGM_TRACK_SHIFT));
@@ -873,6 +875,7 @@ MATCH void SND_BGMPlay(s32 selection_id, s32 cue_level, s32 cue_shape) {
     u32 index;
 
     if ((selection_id & BYTE_MASK) != GAME_NONE) {
+        HOOK_UPDATE(HOOK_BGM_TRACK, selection_id);
         index = (selection_id & BYTE_MASK) * BGM_TRACK_SIZE;
         SND_SeqPlay(g_SelectionSepSlots[index], ((u8*)g_SelectionSequences)[index], 0, 0);
         SND_SeqFadeIn(g_SelectionSepSlots[index], ((u8*)g_SelectionSequences)[index], (u8)cue_level, (u8)cue_shape);
