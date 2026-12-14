@@ -1,4 +1,4 @@
-"""Exercise native Actor_FindExamineRecord and its callers with NULL and valid records."""
+"""Exercise native field bounds: Actor_FindExamineRecord with NULL records, area requests past the table."""
 
 from __future__ import annotations
 
@@ -60,6 +60,9 @@ u8* Item_GetRecord(s32 cat, s32 id) { (void)cat; (void)id; return g_SaveData.che
 bool Item_Add(s32 cat, u8 id, s32 amount, s32 unused) {
     (void)cat; (void)id; (void)amount; (void)unused; return 1;
 }
+
+void Area_PickEntryRequestType(void) {}
+void Area_SelectEntryMusic(s16 x, s16 y, u16 area_id) { (void)x; (void)y; assert(area_id < AREA_COUNT); }
 
 s32 Area_TestCellCodeAhead(u8 code) {
     if (code == 0x50) {
@@ -134,6 +137,13 @@ int main(void) {
     Actor_LeaderExamineChest();
     assert(message_calls == 1 && last_message == 1);
     assert(g_GameRequest == GAME_REQUEST_MESSAGE && actor.header.step == 2);
+
+    /* 5. A request for no area (last area 0xFFFF after a load) is dropped; a real area is requested. */
+    g_GameRequest = GAME_REQUEST_IDLE;
+    Game_RequestAreaChange(0xFFFF, 0, 0, FACING_DOWN_RIGHT);
+    assert(g_GameRequest == GAME_REQUEST_IDLE);
+    Game_RequestAreaChange(1, 0, 0, FACING_DOWN_RIGHT);
+    assert(g_GameRequest == GAME_REQUEST_AREA_CHANGE && g_GameEntryAreaId == 1);
     return 0;
 }
 """
@@ -169,6 +179,7 @@ def test_actor_find_examine_record_and_callers(tmp_path: Path) -> None:
         "src/engine/actor/motion/actor_route_request.c",
         "src/engine/state/mode/game_action_requests.c",
         "src/engine/actor/task/actor_turn_step.c",
+        "src/engine/state/mode/game_area_change.c",
         str(harness),
         "-o",
         str(exe),
