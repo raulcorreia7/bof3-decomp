@@ -1,5 +1,6 @@
 /* The ability and target selection of the command phase. */
 #include "battle_03.h"
+#include "hooks/mods.h"
 
 static u8 Battle_PickTarget(void);
 
@@ -103,7 +104,8 @@ MATCH void Battle_TurnAbilityLoad(void) {
     mode                 = g_Battle.action_id;
     g_Battle.last_action = mode;
     if ((u16)(mode - 0x24) < 2 || mode == 0x8C) {
-        type                     = Battle_PickTarget();
+        type = Battle_PickTarget();
+        HOOK_UPDATE(HOOK_RANDOM_ABILITY_TARGET, type, g_Battle.active_battler, g_Battle.action_id);
         type_index               = type;
         g_Battle.target_selector = type;
         PORT(if (type_index == GAME_NONE) {
