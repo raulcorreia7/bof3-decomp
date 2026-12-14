@@ -11,7 +11,7 @@ MATCH void Char_ApplyMaster(Character* character) {
     if (character->master_id == GAME_NONE) {
         return;
     }
-    pc = (u8*)D_80183A1C[character->master_id];
+    pc = (u8*)HOOK_ROW(HOOK_ROW_MASTER_MODIFIERS, D_80183A1C[character->master_id], character->master_id);
     if (pc == NULL) {
         return;
     }

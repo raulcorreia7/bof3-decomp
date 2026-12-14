@@ -110,6 +110,10 @@ enum HookFixId {
     HOOK_FIX_ITEM_ROLLBACK = 0
 };
 
+enum HookRowId {
+    HOOK_ROW_MASTER_MODIFIERS = 8
+};
+
 enum HookFuncId {
     HOOK_FUNC_BATTLE_CALC_DAMAGE     = 0,
     HOOK_FUNC_BATTLE_ROLL_DROPS      = 1,
