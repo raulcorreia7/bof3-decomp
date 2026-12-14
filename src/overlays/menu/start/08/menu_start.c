@@ -1,4 +1,5 @@
 /* The start menu steps: new game defaults, the first steps and the command step 6. */
+#include "hooks/mods.h"
 #include "start_08.h"
 
 static void Menu_StartOpenCharacterPanels(void);
@@ -268,7 +269,10 @@ MATCH void Menu_StartChooseCampIcon(void) {
     SELF_SET(g_Game.members);
     g_UIPanelTasks[10].u.addr.unk_10 = (s16)type;
     if ((g_SaveData.return_point.pending == 0 &&
-         ((g_GameArea.request_flags & AREA_LOAD_FLAG_WORLD_MAP) || g_GameArea.area_id == AREA_ID_DESERT_OF_DEATH_MAP) &&
+         HOOK_VALUE(HOOK_CAN_CAMP,
+                    ((g_GameArea.request_flags & AREA_LOAD_FLAG_WORLD_MAP) ||
+                     g_GameArea.area_id == AREA_ID_DESERT_OF_DEATH_MAP),
+                    g_GameArea.area_id) &&
          (func_801B6470(type) & BYTE_MASK)) ||
         (g_SaveData.return_point.pending != 0 && (func_801D2190() & BYTE_MASK))) {
         g_UIPanelTasks[9].v.pick.disabled = 0;
