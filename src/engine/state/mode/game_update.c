@@ -342,6 +342,7 @@ MATCH void Game_MenuReturn(void) {
     UI_PanelResetTasks();
     g_GameMode          = GAME_MODE_FIELD;
     g_GameEntrySubstate = 0u;
+    HOOK_EVENT(HOOK_MENU_CLOSED);
 }
 
 /* func_801979D4 */
