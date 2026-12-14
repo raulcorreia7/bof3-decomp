@@ -1,5 +1,6 @@
 /* The skill screen of the start menu: the order list, the pack and the sort by cost. */
 #include "start_08.h"
+#include "hooks/mods.h"
 
 /* The start menu's skill order screen, which runs in the battle selection work area at 0x80148570: Menu_ReorderSkills moves the cursor and swaps two skills, Menu_PackSkills packs the empty slots to the end. func_80166AE4 resolves the character's ability list by party slot and ability group. */
 typedef struct SkillOrder {
@@ -578,12 +579,11 @@ MATCH void func_801D8680(void) {
         if (entry != 0) {
             func_801D9304(entry);
             (void)HOOK_EVENT(HOOK_SORT_SELECTED,
-                             HOOK_SORT_LIST_ABILITIES_HEAL + (s32)g_UIPanelTasks[16].v.abilities.ability_type,
-                             (s32)entry);
+                             HOOK_SORT_LIST_ABILITIES_HEAL + g_UIPanelTasks[16].v.abilities.ability_type, entry);
             return;
         }
         (void)HOOK_EVENT(HOOK_SORT_SELECTED,
-                         HOOK_SORT_LIST_ABILITIES_HEAL + (s32)g_UIPanelTasks[16].v.abilities.ability_type,
+                         HOOK_SORT_LIST_ABILITIES_HEAL + g_UIPanelTasks[16].v.abilities.ability_type,
                          HOOK_SORT_ORDER_MANUAL);
         next_count               = g_MenuPhaseState + 1;
         entry                    = s_SkillOrderCursors[g_PartyCursor][g_UIPanelTasks[16].v.abilities.ability_type];
@@ -894,6 +894,27 @@ MATCH void func_801D9110(void) {
     D_80148627           = 0;
     panel += 2;
     panel->active = 0;
+#if HOOK_PROVIDER_ENABLED
+    {
+        u8  party_count = Party_CountOrder(PARTY_ORDER_FIELD);
+        u8  slot;
+        u8  group;
+        s32 order;
+
+        for (group = ABILITY_TYPE_HEAL; group <= ABILITY_TYPE_SKILL; group++) {
+            order = HOOK_VALUE(HOOK_SORT_ORDER, HOOK_SORT_ORDER_NONE, HOOK_SORT_LIST_ABILITIES_HEAL + group);
+            if (order == HOOK_SORT_ORDER_AP_DESC || order == HOOK_SORT_ORDER_AP_ASC) {
+                g_UIPanelTasks[16].v.abilities.ability_type = group;
+                for (slot = 0; slot < party_count; slot++) {
+                    g_UIPanelTasks[16].v.abilities.member = slot;
+                    g_MenuSkillsSortHandlers[order]();
+                }
+            }
+        }
+        g_UIPanelTasks[16].v.abilities.member       = 0;
+        g_UIPanelTasks[16].v.abilities.ability_type = 0;
+    }
+#endif
 }
 
 MATCH static u8* func_801D9274(const u8* name, u8 mode) {

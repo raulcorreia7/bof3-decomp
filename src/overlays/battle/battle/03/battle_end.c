@@ -31,27 +31,18 @@ MATCH u8 Battle_RestoreItem(u32 counter_index, u32 packed_value) {
 
 /* func_801DDED8 */
 MATCH void Battle_EndVictory(void) {
-#if HOOK_PROVIDER_ENABLED
-    Item_ApplyAutoSort(ITEM_CATEGORY_ITEM);
-#endif
     (void)HOOK_EVENT(HOOK_BATTLE_END, 1);
     Battle_SetEnding(1);
 }
 
 /* func_801DDF00 */
 MATCH void Battle_EndDefeat(void) {
-#if HOOK_PROVIDER_ENABLED
-    Item_ApplyAutoSort(ITEM_CATEGORY_ITEM);
-#endif
     (void)HOOK_EVENT(HOOK_BATTLE_END, 2);
     Battle_SetEnding(2);
 }
 
 /* func_801DDF28 */
 MATCH void Battle_EndToArea(void) {
-#if HOOK_PROVIDER_ENABLED
-    Item_ApplyAutoSort(ITEM_CATEGORY_ITEM);
-#endif
     (void)HOOK_EVENT(HOOK_BATTLE_END, 3);
     Battle_SetEnding(3);
 }

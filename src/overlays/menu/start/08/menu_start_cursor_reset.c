@@ -8,9 +8,6 @@ MATCH void Menu_StartCursorReset(void) {
     u8 pending;
 
     Menu_DrawClutStrip(g_SaveData.window_clut);
-#if HOOK_PROVIDER_ENABLED
-    Char_ApplyAutoSortAllAbilities();
-#endif
     func_801D9110();
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
     /* Volatile on the timer and the latched byte keeps the retail store order: plain loads are hoisted above the timer store. */

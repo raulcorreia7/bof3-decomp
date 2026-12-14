@@ -1,5 +1,6 @@
 /* The item screen of the start menu: the category rows, the sort and the description panel. */
 #include "start_08.h"
+#include "hooks/mods.h"
 
 static void Menu_UpdateStartSortStep(s32 step_index);
 
@@ -32,11 +33,29 @@ MATCH void Menu_UpdateItems(void) {
 
 /* func_801D2DE8 */
 MATCH void Menu_ItemsOpen(void) {
-#if HOOK_PROVIDER_ENABLED
-    Item_ApplyAutoSortAll();
-#endif
     Menu_DrawClutStrip(g_SaveData.window_clut);
     Menu_ItemsOpenPanels();
+#if HOOK_PROVIDER_ENABLED
+    {
+        s32 order;
+        u8  category;
+        u8  saved_group = g_UIPanelTasks[MENU_START_PANEL_ITEMS].v.items.group;
+
+        for (category = ITEM_CATEGORY_ITEM; category <= ITEM_CATEGORY_ACCESSORY; category++) {
+            order = HOOK_VALUE(HOOK_SORT_ORDER, HOOK_SORT_ORDER_NONE, category);
+            if ((category == ITEM_CATEGORY_ITEM &&
+                 (order == HOOK_SORT_ORDER_ITEM_NORMAL || order == HOOK_SORT_ORDER_ITEM_COMBAT)) ||
+                (category == ITEM_CATEGORY_WEAPON && order == HOOK_SORT_ORDER_WEAPON_POWER) ||
+                (category == ITEM_CATEGORY_ARMOR &&
+                 (order == HOOK_SORT_ORDER_ARMOR_DEFENSE || order == HOOK_SORT_ORDER_TYPE)) ||
+                (category == ITEM_CATEGORY_ACCESSORY && order == HOOK_SORT_ORDER_TYPE)) {
+                g_UIPanelTasks[MENU_START_PANEL_ITEMS].v.items.group = category;
+                Menu_UpdateStartSortStep(order);
+            }
+        }
+        g_UIPanelTasks[MENU_START_PANEL_ITEMS].v.items.group = saved_group;
+    }
+#endif
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
     D_801ED618 = 0;
     D_80148654 = 5;
@@ -267,9 +286,6 @@ MATCH void Menu_ItemsChooseItem(void) {
                             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
                             if (TIMER_EXPIRED(*pair)) {
                                 *row = 0;
-#if HOOK_PROVIDER_ENABLED
-                                Item_ApplyAutoSort(base[0xA]);
-#endif
                             }
                         } else {
                             goto fail;
@@ -436,10 +452,10 @@ MATCH void func_801D3A98(void) {
         entry = (rows + task->v.equip.first * 6 + task->v.equip.cursor)[1];
         if (entry != 0) {
             Menu_UpdateStartSortStep(entry);
-            (void)HOOK_EVENT(HOOK_SORT_SELECTED, (s32)task->v.equip.first, (s32)entry);
+            (void)HOOK_EVENT(HOOK_SORT_SELECTED, task->v.equip.first, entry);
             return;
         }
-        (void)HOOK_EVENT(HOOK_SORT_SELECTED, (s32)task->v.equip.first, HOOK_SORT_ORDER_MANUAL);
+        (void)HOOK_EVENT(HOOK_SORT_SELECTED, task->v.equip.first, HOOK_SORT_ORDER_MANUAL);
         g_UIPanelTasks[MENU_START_PANEL_ITEMS].flags = 0xFF;
         g_UIPanelTasks[MENU_START_PANEL_ITEMS].v.items.cursor =
             s_ChoiceMenuCursors[g_UIPanelTasks[MENU_START_PANEL_ITEMS].v.items.group];
@@ -579,9 +595,6 @@ MATCH void Menu_ItemsConfirmDiscard(void) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
             g_ItemCategoryIds[D_8014850E][D_80148510]    = 0;
             g_ItemCategoryCounts[D_8014850E][D_80148510] = 0;
-#if HOOK_PROVIDER_ENABLED
-            Item_ApplyAutoSort(D_8014850E);
-#endif
         } else {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
         }
@@ -645,9 +658,6 @@ MATCH void Menu_ItemsChooseTarget(void) {
                 return;
             }
             *items = 0;
-#if HOOK_PROVIDER_ENABLED
-            Item_ApplyAutoSort(g_UIPanelTasks[13].v.items.group);
-#endif
         } else {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
             return;
@@ -1056,11 +1066,6 @@ MATCH void Menu_UpdateEquip(void) {
 
 /* func_801D52E8 */
 MATCH void Menu_EquipOpen(void) {
-#if HOOK_PROVIDER_ENABLED
-    Item_ApplyAutoSort(ITEM_CATEGORY_WEAPON);
-    Item_ApplyAutoSort(ITEM_CATEGORY_ARMOR);
-    Item_ApplyAutoSort(ITEM_CATEGORY_ACCESSORY);
-#endif
     Menu_DrawClutStrip(g_SaveData.window_clut);
     Menu_EquipOpenPanels();
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));

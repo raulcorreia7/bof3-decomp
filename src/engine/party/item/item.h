@@ -3,7 +3,6 @@
 
 #include "types.h"
 #include "game/item.h"
-#include "hooks/mods.h"
 
 bool Item_PassesTest(u8 test, u8 character_id, u8 category, u8 item_id);
 /* func_801650B4 */
@@ -31,9 +30,5 @@ s32  Item_GetDescription(s32 category, s32 item_id);
 
 bool Item_CanEquip(s32 bit, s32 role, ItemCategory category, s32 item_id);
 s32  Item_VitalRemove(s32 item_id);
-#if HOOK_PROVIDER_ENABLED
-void Item_ApplyAutoSort(u8 category);
-void Item_ApplyAutoSortAll(void);
-#endif
 
 #endif

@@ -1,6 +1,7 @@
 /* The skill ink steps and their sub steps. */
 #include "shop_00.h"
 #include "hooks/gameplay.h"
+#include "hooks/mods.h"
 
 static void func_801E0F78(void);
 
@@ -17,8 +18,12 @@ MATCH void Menu_SkillInkOpen(void) {
     u8  count;
 
 #if HOOK_PROVIDER_ENABLED
-    Char_ApplyAutoSortAllAbilities();
-    Char_ApplyAutoSortAbilityStock();
+    {
+        s32 order = HOOK_VALUE(HOOK_SORT_ORDER, HOOK_SORT_ORDER_NONE, HOOK_SORT_LIST_ABILITY_STOCK);
+        if (order == HOOK_SORT_ORDER_AP_DESC || order == HOOK_SORT_ORDER_AP_ASC) {
+            Menu_UpdateAbilityStockSort(order);
+        }
+    }
 #endif
     func_801E0F78();
     counter    = &g_MenuStep.sub_step;
@@ -345,9 +350,6 @@ MATCH void Menu_SkillInkSub2Step3(void) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
             Char_AbilityAdd(*cell, 0, 1, 0);
             *cell = 0;
-#if HOOK_PROVIDER_ENABLED
-            Char_ApplyAutoSortAbilities(g_UIPanelTasks[3].v.skills.member, ABILITY_TYPE_SKILL);
-#endif
             return;
         }
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
@@ -444,11 +446,7 @@ MATCH void Menu_SkillInkSub2Step4(void) {
                 swapped                               = *item_ptr;
                 *item_ptr                             = slot;
                 g_SaveData.ability_stock[*cursor_ptr] = swapped;
-#if HOOK_PROVIDER_ENABLED
-                Char_ApplyAutoSortAbilities(D_801483A6, ABILITY_TYPE_SKILL);
-                Char_ApplyAutoSortAbilityStock();
-#endif
-                cue = 0x103;
+                cue                                   = 0x103;
                 goto after_check;
             }
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
