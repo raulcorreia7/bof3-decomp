@@ -33,6 +33,8 @@ TABLE = ROOT / "config" / "hooks.toml"
 ENUMS = (
     ("HookId", ("value", "event"), "HOOK_"),
     ("HookFixId", ("fix",), "HOOK_FIX_"),
+    ("HookFeatureId", ("feature",), "HOOK_FEATURE_"),
+    ("HookRowId", ("row",), "HOOK_ROW_"),
     ("HookFuncId", ("func",), "HOOK_FUNC_"),
 )
 C_BEGIN = (
@@ -168,12 +170,12 @@ def hooks() -> list[dict]:
         if set(h) - KEYS
     ]
     for name, kinds, _ in ENUMS:
-        rows = [h for h in table if h["kind"] in kinds]
-        for key in ("id", "name"):
-            seen = Counter(h[key] for h in rows)
-            errors += [
-                f"{name}: {key} {v} is used {n} times" for v, n in seen.items() if n > 1
-            ]
+        seen = Counter(h["id"] for h in table if h["kind"] in kinds)
+        errors += [
+            f"{name}: id {v} is used {n} times" for v, n in seen.items() if n > 1
+        ]
+    seen = Counter(h["name"] for h in table)
+    errors += [f"name {v} is used {n} times" for v, n in seen.items() if n > 1]
     kinds = {k for _, ks, _ in ENUMS for k in ks} | {"named"}
     errors += [
         f"{h['name']}: unknown kind {h['kind']}"
