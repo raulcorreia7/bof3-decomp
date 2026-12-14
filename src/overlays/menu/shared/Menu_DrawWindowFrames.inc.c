@@ -23,7 +23,7 @@ MATCH void Menu_DrawClutStrip(u8 clut_index) {
     index    = clut_index & BYTE_MASK;
     PORT(if (clut_index >= ARRAY_COUNT(cluts)) { return; })
     clut = (u16*)((index << 1) + (uptr)cluts);
-    x = 0;
+    x    = 0;
     for (row = 0; row < 5; row++) {
         entry = &g_MenuClutStripEntries[g_MenuClutStripPalettes[index]];
         for (pair = 0; pair < 2; pair++, x += 32) {
