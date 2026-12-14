@@ -1,5 +1,6 @@
 /* The vital item has, add and remove. */
 #include "engine/slus/slus.h"
+#include "hooks/mods.h"
 
 /* Scans the 0x20-byte table g_SaveData.vital_item_ids for (item_id & 0xFF), returning 1 on a hit and 0 otherwise. */
 /* func_80166140 */
@@ -30,6 +31,7 @@ MATCH s32 Item_VitalAdd(u8 item_id) {
     while ((index & BYTE_MASK) < 32U) {
         if (*entry == 0) {
             *entry = item_id;
+            (void)HOOK_EVENT(HOOK_KEY_ITEM_GAINED, item_id);
             return 1;
         }
         index += 1;

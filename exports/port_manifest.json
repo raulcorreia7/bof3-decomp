@@ -2195,7 +2195,6 @@
     [2149542768,"D_801F6B70"],
     [2149542772,"D_801F6B74"],
     [2149542824,"D_801F6BA8"],
-    [2149542832,"D_801F6BB0"],
     [2149542968,"D_801F6C38"],
     [2149542996,"D_801F6C54"],
     [2149543008,"D_801F6C60"],
@@ -30118,6 +30117,7 @@
         [2149542720,"g_AreaBlackShipWalkHandlers",8],
         [2149542728,"g_AreaBlackShipLiftHandlers",36],
         [2149542764,"g_AreaBlackShipSpawnHandlers",8],
+        [2149542832,"g_AreaBlackShipMarkerSpawn",16],
         [2149542848,"g_SceneActorSlot",1]
       ],
       "disc_id":"BIN/WORLD03/AREA135.EMI#14",
