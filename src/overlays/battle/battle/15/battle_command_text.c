@@ -12,20 +12,8 @@ u8        D_800B6F5C                    = 0x00;
 static u8 s_gap_800B6F5D                = 0x00;
 static u8 s_gap_800B6F5E                = 0x00;
 static u8 s_gap_800B6F5F                = 0x00;
-s8        D_800B6F60[1]                 = {0x00};
-s8        D_800B6F61                    = 0x00;
-s8        D_800B6F62                    = 0x00;
-s8        D_800B6F63                    = 0x00;
-s8        D_800B6F64                    = 0x00;
-static u8 s_gap_800B6F65                = 0x00;
-static u8 s_gap_800B6F66                = 0x00;
-static u8 s_gap_800B6F67                = 0x00;
-static u8 s_gap_800B6F68                = 0x00;
-s8        D_800B6F69                    = 0x00;
-static u8 s_gap_800B6F6A                = 0x00;
-s8        D_800B6F6B                    = 0x00;
-s8        D_800B6F6C                    = 0x00;
-static u8 s_gap_800B6F6D                = 0x00;
+/* D_800B6F60 */
+s8        g_BattleGeneAffinity[14]      = {0x00};
 static u8 s_gap_800B6F6E                = 0x00;
 static u8 s_gap_800B6F6F                = 0x00;
 /* D_800B6F70 */
