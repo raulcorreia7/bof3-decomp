@@ -840,12 +840,13 @@ MATCH void SND_SetBankLayout(u32 layout) {
 /* func_80161B24 */
 MATCH void SND_BGMStart(u8 bgm_id, u8 cue_level, u8 cue_shape) {
     if (bgm_id != GAME_NONE) {
+        HOOK_UPDATE(HOOK_BGM_TRACK, bgm_id);
         if ((SND_BGMRequest(bgm_id) & BYTE_MASK) != 0) {
             while (!EMI_IsReady()) {
                 SYS_ThreadWait(1);
             }
         }
-        if (g_SaveData.snd_bgm_id != HOOK_VALUE(HOOK_BGM_TRACK, bgm_id)) {
+        if (g_SaveData.snd_bgm_id != bgm_id) {
             SND_BGMPlay(bgm_id, cue_level, cue_shape);
         }
     }
