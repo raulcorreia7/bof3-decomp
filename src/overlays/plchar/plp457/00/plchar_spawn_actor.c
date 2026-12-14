@@ -10,9 +10,9 @@
 /* func_801CF8BC */
 
 /* D_801CF900 */
-Callback g_PlCharReiRouteStepHandlers[PLCHAR_REI_MOMO_STEPS] = {PlChar_StartTurn,         PlChar_RunStepScript,
-                                                                Actor_EndRoute,           PlChar_StartTurnMomo,
-                                                                PlChar_RunStepScriptMomo, Actor_EndRoute};
+Callback g_PlCharReiRouteStepHandlers[PLCHAR_REI_ROUTE_STEPS] = {PlChar_StartTurn,         PlChar_RunStepScript,
+                                                                 Actor_EndRoute,           PlChar_StartTurnMomo,
+                                                                 PlChar_RunStepScriptMomo, Actor_EndRoute};
 
 /* D_801CF918 */
 Callback g_PlCharLinkSlotStepHandlers[PLCHAR_LINK_SLOT_STEPS] = {PlChar_StartFreeFacing, PlChar_ClaimLinkSlot,

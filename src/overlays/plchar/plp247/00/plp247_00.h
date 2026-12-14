@@ -5,8 +5,6 @@
 
 #include "overlays/plchar/plchar.h"
 
-extern Callback g_PlCharReiRouteStepHandlers[PLCHAR_ROUTE_STEPS];
-
 /* The SE id multiplier of this image's rare spawn cue. */
 #define CHAR_SPAWN_CUE_SCALE 20
 
