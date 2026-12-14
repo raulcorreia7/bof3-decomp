@@ -89,7 +89,7 @@ enum HookFixId {
 };
 
 enum HookRowId {
-    HOOK_ROW_MASTER_TABLE = 8
+    HOOK_ROW_MASTER_MODIFIERS = 8
 };
 
 enum HookFuncId {

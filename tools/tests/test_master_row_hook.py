@@ -26,7 +26,7 @@ static const u8 s_Replacement[] = {RES_INDEX_FIRE, 2, MASTER_MOD_END};
 static int s_Override;
 
 const void* Probe_Row(int id, const void* row, int index) {
-    if (id == HOOK_ROW_MASTER_TABLE && index == 5 && s_Override) return s_Replacement;
+    if (id == HOOK_ROW_MASTER_MODIFIERS && index == 5 && s_Override) return s_Replacement;
     return row;
 }
 

@@ -112,5 +112,5 @@ hook = [
   { name = "HOOK_VIEWPORT_TOP", kind = "named", header = "hooks/viewport.h", tier = "internal", context = "Vertical expansion is not supported by the current renderer." },
   { name = "HOOK_VIEWPORT_BOTTOM", kind = "named", header = "hooks/viewport.h", tier = "internal", context = "" },
   { name = "HOOK_VIEWPORT_HEIGHT", kind = "named", header = "hooks/viewport.h", tier = "internal", context = "" },
-  { id = 8, name = "MASTER_TABLE", kind = "row", row_type = "const u8*", value = "", context = "master id; the replacement is a modifier list ending in MASTER_MOD_END, or the retail list (NULL for none)", tier = "internal" },
+  { id = 8, name = "MASTER_MODIFIERS", kind = "row", row_type = "const u8*", value = "", context = "master id; the replacement is a modifier list ending in MASTER_MOD_END, or the retail list (NULL for none)", tier = "internal" },
 ]
