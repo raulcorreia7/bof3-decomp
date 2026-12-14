@@ -41,7 +41,8 @@ MATCH void Party_MemberRemove(s32 character_id) {
 
     func_801C1840();
     PORT(if (g_PartySize <= 0 || g_PartySize > PARTY_SLOT_COUNT) { return; })
-    PORT(for (slot = 0; slot < g_PartySize && g_SaveData.party.order[PARTY_ORDER_FIELD][slot] != (u8)character_id;
+    PORT(for (slot = 0;
+              slot < g_PartySize && g_SaveData.party.order[PARTY_ORDER_FIELD][slot] != (character_id & BYTE_MASK);
               slot++){})
     PORT(if (slot >= g_PartySize) { return; })
     slot = 0;
