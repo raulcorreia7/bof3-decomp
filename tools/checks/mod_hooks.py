@@ -172,6 +172,7 @@ KEYS = {
 }
 APPLY = ("boot", "area_load")
 INTERNAL_REASONS = ("determinism", "host_only", "unproven")
+PUBLIC_TIERS = ("stable", "experimental")
 ARG_TYPES = {
     "int",
     "bool",
@@ -204,7 +205,7 @@ REQUIRED = {
     "stat": re.compile(r"STAT_\w+"),
     "bool": re.compile(r"[01]|\([^()]*\) (?:!=|==) 0"),
 }
-HOOK_CALL = re.compile(r"\bHOOK_(VALUE|UPDATE|EVENT)\s*\(")
+HOOK_CALL = re.compile(r"\bHOOK_(VALUE|UPDATE|EVENT|FUNC_VOID|FUNC)\s*\(")
 COMMENT = re.compile(r"/\*.*?\*/|//[^\n]*", re.S)
 
 
@@ -226,8 +227,8 @@ def split_args(text: str, start: int) -> list[str]:
     return args
 
 
-def hook_sites() -> list[tuple[str, str, list[str]]]:
-    """(path:line, id name, context arguments) for every value, update and event hook site."""
+def hook_sites() -> list[tuple[str, str, str, list[str]]]:
+    """(path:line, kind group, id name, context arguments) for every value, update, event and func hook site."""
     found = []
     for d in ("src", "include"):
         for path in sorted((ROOT / d).rglob("*")):
@@ -243,35 +244,47 @@ def hook_sites() -> list[tuple[str, str, list[str]]]:
                 if text[line_start : m.start()].lstrip().startswith("#"):
                     continue  # a macro definition
                 args = split_args(text, m.end() - 1)
-                skip = 1 if m.group(1) == "EVENT" else 2
+                macro = m.group(1)
+                is_func = macro in ("FUNC", "FUNC_VOID")
+                skip = 1 if macro in ("EVENT", "FUNC_VOID") else 2
+                prefix = "HOOK_FUNC_" if is_func else "HOOK_"
                 where = f"{path.relative_to(ROOT).as_posix()}:{text.count(chr(10), 0, m.start()) + 1}"
-                found.append((where, args[0].removeprefix("HOOK_"), args[skip:]))
+                found.append(
+                    (
+                        where,
+                        "func" if is_func else "hook",
+                        args[0].removeprefix(prefix),
+                        args[skip:],
+                    )
+                )
     return found
 
 
 def arg_errors(table: list[dict]) -> list[str]:
     """Each declared `args` type against the context arguments of every site of its id."""
     declared = {
-        h["name"]: h.get("args", [])
+        ("func" if h["kind"] == "func" else "hook", h["name"]): h.get("args", [])
         for h in table
-        if h["kind"] in ("value", "event") and ("api" in h or "args" in h)
+        if h["kind"] in ("value", "event", "func") and ("api" in h or "args" in h)
     }
     errors = []
-    for name, args in declared.items():
+    for (group, name), args in declared.items():
+        prefix = "HOOK_FUNC_" if group == "func" else "HOOK_"
         if len(args) > ARG_LIMIT:
-            errors.append(f"HOOK_{name}: {len(args)} args, at most {ARG_LIMIT}")
+            errors.append(f"{prefix}{name}: {len(args)} args, at most {ARG_LIMIT}")
         errors += [
-            f"HOOK_{name}: arg {a.get('name')} has unknown type {a.get('type')}"
+            f"{prefix}{name}: arg {a.get('name')} has unknown type {a.get('type')}"
             for a in args
             if a.get("type") not in ARG_TYPES
         ]
-    for where, name, values in hook_sites():
-        if name not in declared:
+    for where, group, name, values in hook_sites():
+        if (group, name) not in declared:
             continue
-        args = declared[name]
+        prefix = "HOOK_FUNC_" if group == "func" else "HOOK_"
+        args = declared[(group, name)]
         if len(values) != len(args):
             errors.append(
-                f"{where}: HOOK_{name} passes {len(values)} context args, config/hooks.toml declares {len(args)}"
+                f"{where}: {prefix}{name} passes {len(values)} context args, config/hooks.toml declares {len(args)}"
             )
             continue
         for arg, value in zip(args, values, strict=True):
@@ -282,7 +295,7 @@ def arg_errors(table: list[dict]) -> list[str]:
                 owner and owner != kind
             ):
                 errors.append(
-                    f"{where}: HOOK_{name} arg {arg.get('name')} is {kind}, the site passes `{value}`"
+                    f"{where}: {prefix}{name} arg {arg.get('name')} is {kind}, the site passes `{value}`"
                 )
     return errors
 
@@ -302,6 +315,8 @@ def hooks() -> list[dict]:
         ]
     seen = Counter(h["name"] for h in table)
     errors += [f"name {v} is used {n} times" for v, n in seen.items() if n > 1]
+    seen_api = Counter(h["api"] for h in table if "api" in h)
+    errors += [f"api {v} is used {n} times" for v, n in seen_api.items() if n > 1]
     kinds = {k for _, ks, _ in ENUMS for k in ks} | {"named"}
     errors += [
         f"{h['name']}: unknown kind {h['kind']}"
@@ -315,14 +330,34 @@ def hooks() -> list[dict]:
         for key in ("apply", "symbol")
         if key in h
     ]
-    errors += [
-        f"{h['name']}: internal_reason must be one of {', '.join(INTERNAL_REASONS)} on an internal row"
-        for h in table
-        if "internal_reason" in h
-        and (
-            h.get("tier") != "internal" or h["internal_reason"] not in INTERNAL_REASONS
-        )
-    ]
+    for h in table:
+        if h.get("tier") == "internal":
+            if "api" in h:
+                errors.append(f"{h['name']}: internal row cannot declare api")
+            if h.get("internal_reason") not in INTERNAL_REASONS:
+                errors.append(
+                    f"{h['name']}: internal row needs internal_reason ({', '.join(INTERNAL_REASONS)})"
+                )
+        else:
+            if "internal_reason" in h:
+                errors.append(
+                    f"{h['name']}: internal_reason is only for tier = 'internal'"
+                )
+            if not isinstance(h.get("api"), str) or not h["api"]:
+                errors.append(
+                    f"{h['name']}: missing api (or set tier = 'internal' with internal_reason)"
+                )
+            if h.get("tier") not in PUBLIC_TIERS:
+                errors.append(
+                    f"{h['name']}: tier must be one of {', '.join(PUBLIC_TIERS)}"
+                )
+            since = h.get("since")
+            if not isinstance(since, int) or isinstance(since, bool):
+                errors.append(f"{h['name']}: since must be an integer")
+            if h["kind"] in ("value", "event", "func") and not isinstance(
+                h.get("args"), list
+            ):
+                errors.append(f"{h['name']}: args list is required")
     errors += [
         f"{h['name']}: apply {h['apply']} is not one of {', '.join(APPLY)}"
         for h in table
