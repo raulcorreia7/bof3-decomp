@@ -319,7 +319,9 @@ def hooks() -> list[dict]:
         f"{h['name']}: internal_reason must be one of {', '.join(INTERNAL_REASONS)} on an internal row"
         for h in table
         if "internal_reason" in h
-        and (h.get("tier") != "internal" or h["internal_reason"] not in INTERNAL_REASONS)
+        and (
+            h.get("tier") != "internal" or h["internal_reason"] not in INTERNAL_REASONS
+        )
     ]
     errors += [
         f"{h['name']}: apply {h['apply']} is not one of {', '.join(APPLY)}"
