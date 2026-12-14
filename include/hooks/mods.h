@@ -92,6 +92,10 @@ enum HookId {
     HOOK_FLOOR_DAMAGE      = 194,
     HOOK_EQUIP_REGEN       = 195,
     HOOK_WORLD_MAP_ENTER   = 196,
+    HOOK_FLAG_SET          = 224,
+    HOOK_SCRIPT_OPCODE     = 225,
+    HOOK_MAP_OPCODE        = 226,
+    HOOK_DIALOGUE_CHOICE   = 227,
     HOOK_MENU_OPEN         = 256,
     HOOK_GAME_LOADED       = 257,
     HOOK_GAME_SAVED        = 258
