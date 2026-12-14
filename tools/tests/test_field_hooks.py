@@ -15,9 +15,9 @@ PRELUDE = """\
 extern __UINTPTR_TYPE__ TestAddress(unsigned long);
 #define PSX_ADDR(address) TestAddress(address)
 int HostFilter(int id, int value);
-int HostNotify(int id, int arg);
+int HostNotify(int id, int arg, int arg2, ...);
 #define HOOK_VALUE(id, value, ...) HostFilter(id, value)
-#define HOOK_EVENT(id, arg) HostNotify(id, arg)
+#define HOOK_EVENT(id, ...) HostNotify(id, __VA_ARGS__, 0, 0)
 """
 
 HARNESS = r"""
@@ -47,10 +47,11 @@ u8* Item_GetRecord(s32 category, s32 item) { (void)category; (void)item; return 
 bool Item_Add(s32 category, u8 item, s32 amount, s32 unused) { (void)category; (void)item; (void)amount; (void)unused; return 1; }
 bool func_801B6470(s32 cell) { (void)cell; return 0; }
 
-static int veto, event_id, event_arg;
-int HostNotify(int id, int arg) {
+static int veto, event_id, event_arg, event_arg2;
+int HostNotify(int id, int arg, int arg2, ...) {
     event_id = id;
     event_arg = arg;
+    event_arg2 = arg2;
     return veto;
 }
 int HostFilter(int id, int value) {
@@ -78,7 +79,7 @@ void Char_HPAdd(s32 amount, u8 character) { (void)character; healed += amount; }
 u16 Char_HPLose(s32 amount, s32 character) { (void)character; lost += amount; return 0; }
 s32 Char_APSpend(s32 amount, s32 character) { (void)amount; (void)character; return 0; }
 void Actor_RequestRoute(u8 direction) { (void)direction; }
-void Game_SetEntryFromWorldMapPoint(void) {}
+void Game_SetEntryFromWorldMapPoint(void) { g_GameEntryAreaId = 12; }
 void Game_RequestAreaChange(u16 area, u32 x, u32 y, u8 facing) { (void)area; (void)x; (void)y; (void)facing; changes++; }
 
 int main(void) {
@@ -113,7 +114,7 @@ int main(void) {
     g_PadStates[0].pressed = 1;
     g_GameArea.area_id = 9;
     assert(Game_WorldMapRequest() && changes == 1);
-    assert(event_id == HOOK_WORLD_MAP_ENTER && event_arg == 9);
+    assert(event_id == HOOK_WORLD_MAP_ENTER && event_arg == 12 && event_arg2 == 9);
     return 0;
 }
 """

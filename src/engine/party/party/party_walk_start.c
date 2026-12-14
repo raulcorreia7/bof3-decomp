@@ -354,12 +354,18 @@ MATCH bool Party_TestFloorDamageMedium(s32 mode_byte) {
 /* func_801C3828 */
 MATCH void Party_RegenHPByEquipment(void) {
     if (Char_CountEquipped(g_Game.current->character_index, EQUIP_GROUP_ACCESSORY, ACCESSORY_CUPIDS_LYRE) & BYTE_MASK) {
-        Char_HPAdd(HOOK_VALUE(HOOK_EQUIP_REGEN, 1, g_Game.current->chr.character_id), g_Game.current->chr.character_id);
+        Char_HPAdd(HOOK_VALUE(HOOK_EQUIP_REGEN, 1, g_Game.current->chr.character_id, ITEM_CATEGORY_ACCESSORY,
+                              ACCESSORY_CUPIDS_LYRE),
+                   g_Game.current->chr.character_id);
     }
     if (Char_CountEquipped(g_Game.current->character_index, EQUIP_GROUP_ACCESSORY, ACCESSORY_IVORY_CHARM) & BYTE_MASK) {
-        Char_HPAdd(HOOK_VALUE(HOOK_EQUIP_REGEN, 1, g_Game.current->chr.character_id), g_Game.current->chr.character_id);
+        Char_HPAdd(HOOK_VALUE(HOOK_EQUIP_REGEN, 1, g_Game.current->chr.character_id, ITEM_CATEGORY_ACCESSORY,
+                              ACCESSORY_IVORY_CHARM),
+                   g_Game.current->chr.character_id);
     }
     if (Char_CountEquipped(g_Game.current->character_index, EQUIP_GROUP_ARMOR, ARMOR_LIFE_ARMOR) & BYTE_MASK) {
-        Char_HPAdd(HOOK_VALUE(HOOK_EQUIP_REGEN, 1, g_Game.current->chr.character_id), g_Game.current->chr.character_id);
+        Char_HPAdd(
+            HOOK_VALUE(HOOK_EQUIP_REGEN, 1, g_Game.current->chr.character_id, ITEM_CATEGORY_ARMOR, ARMOR_LIFE_ARMOR),
+            g_Game.current->chr.character_id);
     }
 }
