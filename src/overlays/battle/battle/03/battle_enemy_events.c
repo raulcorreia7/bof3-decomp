@@ -18,6 +18,9 @@ MATCH static void Battle_RollEnemyDrops(void) {
     u8          i;
     u8          j;
 
+    PORT(if (g_Battle.outcome.drop_count > BATTLE_DROP_COUNT_MAX) {
+        g_Battle.outcome.drop_count = BATTLE_DROP_COUNT_MAX;
+    })
     for (i = 0; i < ARRAY_COUNT(g_BattleCurrentEnemy->drops); i++) {
         if (!g_BattleCurrentEnemy->drops[i].item || !g_BattleCurrentEnemy->drops[i].rate) {
             continue;
@@ -26,6 +29,9 @@ MATCH static void Battle_RollEnemyDrops(void) {
                        g_BattleCurrentEnemy->type, i) < RANDOM_MASK(BYTE_MASK)) {
             continue;
         }
+        PORT(if (g_Battle.outcome.drop_count > BATTLE_DROP_COUNT_MAX) {
+            g_Battle.outcome.drop_count = BATTLE_DROP_COUNT_MAX;
+        })
         for (j = 0; j < g_Battle.outcome.drop_count; j++) {
             if (g_Battle.outcome.drops.items[j] == g_BattleCurrentEnemy->drops[i].item) {
                 g_Battle.outcome.drops.item_counts[j]++;
@@ -34,6 +40,20 @@ MATCH static void Battle_RollEnemyDrops(void) {
                 goto next;
             }
         }
+        PORT(if (1) {
+            u8 drop_slot = g_Battle.outcome.drop_count;
+            if (drop_slot > BATTLE_DROP_COUNT_MAX) {
+                drop_slot                   = BATTLE_DROP_COUNT_MAX;
+                g_Battle.outcome.drop_count = drop_slot;
+            }
+            g_Battle.outcome.drops.items[drop_slot]       = g_BattleCurrentEnemy->drops[i].item;
+            g_Battle.outcome.drops.item_counts[drop_slot] = 1;
+            if (drop_slot < BATTLE_DROP_COUNT_MAX) {
+                g_Battle.outcome.drop_count = drop_slot + 1;
+            }
+            g_BattleCurrentEnemy->drops[i].item = 0;
+            continue;
+        })
         g_Battle.outcome.drops.items[g_Battle.outcome.drop_count]       = g_BattleCurrentEnemy->drops[i].item;
         g_Battle.outcome.drops.item_counts[g_Battle.outcome.drop_count] = 1;
         if (g_Battle.outcome.drop_count < BATTLE_DROP_COUNT_MAX) {
