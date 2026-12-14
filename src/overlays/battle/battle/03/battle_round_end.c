@@ -864,7 +864,8 @@ MATCH static u8 Battle_StepBattlers(void) {
                     goto clear;
                 }
                 countdown = g_Game.members[index].chr.ap;
-                if ((s32)countdown < ((s32)(*D_801463B8 + 1) >> 1)) {
+                if ((s32)countdown <
+                    HOOK_VALUE(HOOK_DRAGON_AP_COST, (s32)(*D_801463B8 + 1) >> 1, index, g_Battle.dragon_form)) {
                     g_Game.members[index].header.mode  = 6;
                     g_Game.members[index].header.step  = 4;
                     g_Game.members[index].sub.sub_step = 4;
@@ -873,8 +874,9 @@ MATCH static u8 Battle_StepBattlers(void) {
                 } else {
                     g_Game.members[index].u.turn.hp_change = 0;
                     g_Game.members[index].u.turn.ap_change = 0;
-                    g_Game.members[index].chr.ap -= (*D_801463B8 + 1) >> 1;
-                    step                                   = (*D_801463B8 + 1) >> 1;
+                    g_Game.members[index].chr.ap -=
+                        HOOK_VALUE(HOOK_DRAGON_AP_COST, (*D_801463B8 + 1) >> 1, index, g_Battle.dragon_form);
+                    step = HOOK_VALUE(HOOK_DRAGON_AP_COST, (*D_801463B8 + 1) >> 1, index, g_Battle.dragon_form);
                     g_Game.members[index].u.turn.ap_change = step;
                     if (step != 0) {
                         g_Game.members[index].header.step         = 5;

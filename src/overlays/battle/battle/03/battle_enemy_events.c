@@ -18,6 +18,7 @@ MATCH static void Battle_RollEnemyDrops(void) {
     u8          i;
     u8          j;
 
+    HOOK_FUNC_VOID(HOOK_FUNC_BATTLE_ROLL_DROPS);
     PORT(if (g_Battle.outcome.drop_count > BATTLE_DROP_COUNT_MAX) {
         g_Battle.outcome.drop_count = BATTLE_DROP_COUNT_MAX;
     })

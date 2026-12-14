@@ -1,5 +1,6 @@
 /* The turn queue: cancelling and inserting a turn. */
 #include "battle_03.h"
+#include "hooks/mods.h"
 
 /* Rotate one signed work pair according to the mode byte. */
 static inline void Battle_RotateWorkPair(PartyMember* work, s32 index_a, s32 index_b) {
@@ -137,7 +138,7 @@ MATCH u8 Battle_CanPartyReprisal(void) {
 
     work = g_Game.current;
     if ((work->u.turn.damage_flags.value & BATTLER_DAMAGE_REPRISAL) == 0u) {
-        threshold = work->chr.stats.reprisal_chance;
+        threshold = HOOK_VALUE(HOOK_CRIT_CHANCE, work->chr.stats.reprisal_chance, work->slot, 1);
         return (RANDOM_PERCENT()) < threshold;
     }
     return 1u;

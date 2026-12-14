@@ -1,5 +1,6 @@
 /* The usable abilities: healing and curing, and the ability use dispatch. */
 #include "start_08.h"
+#include "hooks/mods.h"
 
 /* func_801E7934 */
 MATCH s32 Menu_Ability_RestoreHPByInt20(s32 character_index, s32 target_index, s32 record_index) {
@@ -183,6 +184,7 @@ MATCH s32 Menu_Ability_Use(s32 character_index, s32 target_index, s32 ability_id
     }
 
     character = character_index & BYTE_MASK;
+    (void)HOOK_EVENT(HOOK_ABILITY_USE, HOOK_USER_FIELD, target_index & BYTE_MASK, ability_id & BYTE_MASK);
     ability =
         g_MenuAbilityUseHandlers[cost & BYTE_MASK](character, target_index & BYTE_MASK, use_battle_record & BYTE_MASK);
     if ((ability & BYTE_MASK) == 1 || (ability & BYTE_MASK) == 5) {

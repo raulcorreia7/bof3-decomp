@@ -93,6 +93,7 @@ MATCH s16 Battle_CalcDamage(u8 attacker_slot, u8 target_slot, u16 element_id) {
     u8           flags;
     u16*         power;
 
+    HOOK_FUNC(HOOK_FUNC_BATTLE_CALC_DAMAGE, s16, attacker_slot, target_slot, element_id);
     spread = g_BattleDamageSpread;
     if (element_id == BATTLE_ELEMENT_FROM_WEAPON) {
         if (BATTLER_IS_PLAYER(attacker_slot)) {
@@ -235,7 +236,7 @@ MATCH static u32 Battle_RollHitOnParty(s16 damage, u32 battler_index, u32 target
     }
 
 evasion:
-    threshold = g_BattleCalcStats[0].evasion;
+    threshold = HOOK_VALUE(HOOK_HIT_CHANCE, g_BattleCalcStats[0].evasion, battler_index, index & BYTE_MASK, 1);
     if (threshold < RANDOM_PERCENT()) {
         return damage;
     }
@@ -274,7 +275,7 @@ MATCH static u32 Battle_RollHitOnEnemy(s16 damage, u8 attacker, u8 target) {
     if (!BATTLER_IS_PLAYER(attacker)) {
         return damage;
     }
-    threshold = g_BattleCalcStats[1].accuracy;
+    threshold = HOOK_VALUE(HOOK_HIT_CHANCE, g_BattleCalcStats[1].accuracy, attacker, target, 0);
     if (RANDOM_PERCENT() < threshold) {
         return damage;
     }

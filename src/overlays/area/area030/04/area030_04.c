@@ -6396,7 +6396,8 @@ MATCH void Fishing_FishFight(void) {
     if (g_SpawnedActors[4].header.mode == 0) {
         if ((s8)upper < (s8)SELF(FishingState)->step_index) {
             SELF(FishingState)->saved_index += 1;
-            if (SELF(FishingState)->saved_index >= g_FishingRodRow->snap_left_tension) {
+            if (SELF(FishingState)->saved_index >=
+                HOOK_VALUE(HOOK_FISHING_TENSION, g_FishingRodRow->snap_left_tension, 0)) {
                 SELF(FishingState)->saved_index = 0;
                 if (g_SpawnedActors[5].selection < 0 && SELF(FishingState)->cursor_10 > 0 &&
                     (Fishing_CursorDistanceFlag(upper, 1) & BYTE_MASK)) {
@@ -6410,7 +6411,8 @@ MATCH void Fishing_FishFight(void) {
             }
         } else if ((s8)SELF(FishingState)->step_index < (s8)lower) {
             SELF(FishingState)->saved_index += 1;
-            if (SELF(FishingState)->saved_index >= g_FishingRodRow->snap_right_tension) {
+            if (SELF(FishingState)->saved_index >=
+                HOOK_VALUE(HOOK_FISHING_TENSION, g_FishingRodRow->snap_right_tension, 1)) {
                 SELF(FishingState)->saved_index = 0;
                 if (Fishing_CursorDistanceFlag(lower, 2) & BYTE_MASK) {
                     D_80145E92[0]                  = 7;

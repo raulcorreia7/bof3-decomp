@@ -1,5 +1,6 @@
 /* The level-up panel and the result window of the victory screen. */
 #include "batl_end_00.h"
+#include "hooks/mods.h"
 
 static void Battle_DrawLevelUpRows(void);
 static void Battle_DrawResultWindow(s16 x, s16 y, s16 width, s16 height);
@@ -257,7 +258,10 @@ MATCH static void Battle_DrawResultDrops(void) {
             x_offset = (slot & 0x1) * 138 + 5;
             y_offset = (slot >> 1) * 13 + 4;
             Battle_DrawResultDropRow(g_UIPanelCurrent->pos.vx + x_offset, g_UIPanelCurrent->pos.vy + y_offset, 0,
-                                     item >> 8, item & BYTE_MASK, g_Battle.outcome.drops.item_counts[slot], 0);
+                                     item >> 8, item & BYTE_MASK,
+                                     HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, g_Battle.outcome.drops.item_counts[slot],
+                                                SOURCE_BATTLE, item >> 8, item & BYTE_MASK),
+                                     0);
         }
     }
 }

@@ -12,6 +12,7 @@ MATCH bool Item_Add(s32 category, u8 item_id, s32 amount, s32 unused) {
     s32 i;
     u8  current;
 
+    HOOK_FUNC(HOOK_FUNC_ITEM_ADD, bool, category, item_id, amount);
     key = (item_id & BYTE_MASK);
     if (key == 0) {
         return false;
