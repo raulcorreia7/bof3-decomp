@@ -565,4 +565,13 @@ void Effect_SparkleClear(void);
         (rec)->unk_04       = 0;       \
     } while (0)
 
+#define BMAGIC_CLEAR_ORBIT(rec)  \
+    do {                         \
+        (rec)->header.flags = 0; \
+        (rec)->header.mode  = 0; \
+        (rec)->header.step  = 0; \
+        (rec)->unk_03       = 0; \
+        (rec)->orbit_index  = 0; \
+    } while (0)
+
 #endif
