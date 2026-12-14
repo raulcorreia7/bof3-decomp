@@ -93,7 +93,7 @@ MATCH s16 Battle_CalcDamage(u8 attacker_slot, u8 target_slot, u16 element_id) {
     u8           flags;
     u16*         power;
 
-    HOOK_FUNC(HOOK_FN_BATTLE_CALC_DAMAGE, s16, attacker_slot, target_slot, element_id);
+    HOOK_FUNC(HOOK_FUNC_BATTLE_CALC_DAMAGE, s16, attacker_slot, target_slot, element_id);
     spread = g_BattleDamageSpread;
     if (element_id == BATTLE_ELEMENT_FROM_WEAPON) {
         if (BATTLER_IS_PLAYER(attacker_slot)) {

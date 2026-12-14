@@ -332,7 +332,7 @@ MATCH s32 Battle_LearnSkill(void) {
     u16 type;
     u8  slot;
 
-    HOOK_FUNC(HOOK_FN_BATTLE_LEARN_SKILL, s32);
+    HOOK_FUNC(HOOK_FUNC_BATTLE_LEARN_SKILL, s32);
     result = 0;
     for (i = 0; (i & BYTE_MASK) < 3U; i++) {
         slot = i;

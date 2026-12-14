@@ -48,16 +48,8 @@ MATCH void Game_ReturnFromBattle(void) {
         g_Battle.outcome.options = 0;
         g_Battle.encounter       = BATTLE_ENC_RANDOM;
         Area_EncounterRollThreshold(0);
-#if MATCHING
         func_801C2018();
-#else
-        {
-            s32 fairy_ticks = HOOK_VALUE(HOOK_FAIRY_TICK, 1);
-            while (fairy_ticks-- > 0) {
-                func_801C2018();
-            }
-        }
-#endif
+        (void)HOOK_EVENT(HOOK_FAIRY_TICK);
         changed = 1;
     }
     Game_BattleRunPartyAnims();

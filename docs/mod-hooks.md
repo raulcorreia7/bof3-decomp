@@ -58,10 +58,10 @@ from the inventory below, or when a row classified as a reward loses its hook.
 | `HOOK_CRIT_CHANCE`                                                    | value                 | crit/reprisal threshold (0–100)           | battler, `0` critical / `1` reprisal                          |
 | `HOOK_DRAGON_AP_COST`                                                 | value                 | per-round dragon AP upkeep                | battler, dragon form                                          |
 | `HOOK_MASTER_LEVELS`                                                  | value                 | required levels under master              | master id, skill slot (`0xFF` special)                        |
-| `HOOK_FAIRY_TICK`                                                     | value                 | fairy village ticks per battle (`1`)      | —                                                             |
+| `HOOK_FAIRY_TICK`                                                     | event                 | —                                         | after the fairy village battle tick                           |
 | `HOOK_AREA_ENTER`                                                     | event                 | —                                         | area id, previous area id                                     |
 | `HOOK_ABILITY_USE`                                                    | event                 | —                                         | caster (`HOOK_USER_FIELD` outside battle), target, ability    |
-| `HOOK_DESERT_WATER`                                                   | value                 | water reserve drain per step (`3` / `1`)  | `0` day / `1` night                                           |
+| `HOOK_DESERT_WATER`                                                   | value                 | water reserve drain per step (`3` / `1`)  | —                                                             |
 
 Sources (`enum HookSource`): `SOURCE_BATTLE`, `SOURCE_CHEST`, `SOURCE_PICKUP`, `SOURCE_SEARCH`,
 `SOURCE_EVENT`, `SOURCE_CASINO`, `SOURCE_MINIGAME`, `SOURCE_FISHING`, `SOURCE_FAIRY`,

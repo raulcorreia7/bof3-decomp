@@ -127,7 +127,7 @@ MATCH s32 Area_EncounterCanStart(void) {
     s32    x;
     s32    dy;
 
-    HOOK_FUNC(HOOK_FN_AREA_ENCOUNTER_CAN_RUN, s32);
+    HOOK_FUNC(HOOK_FUNC_AREA_ENCOUNTER_CAN_RUN, s32);
     if (g_Game.flags & 0x20) {
         D_80145FB8 = 0;
     }

@@ -25,7 +25,7 @@ MATCH static void Battle_TryEscape(void) {
     u8  counter;
     u32 divisor;
 
-    HOOK_FUNC_VOID(HOOK_FN_BATTLE_TRY_ESCAPE);
+    HOOK_FUNC_VOID(HOOK_FUNC_BATTLE_TRY_ESCAPE);
     counter_byte  = &g_Battle.outcome.attempts;
     player_sum    = 0;
     enemy_sum     = 0;

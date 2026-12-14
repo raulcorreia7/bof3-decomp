@@ -77,10 +77,10 @@ enum HookId {
     HOOK_CRIT_CHANCE       = 41, /* threshold 0-100: battler, 0 critical / 1 reprisal */
     HOOK_DRAGON_AP_COST    = 42, /* per-round dragon AP upkeep: battler, dragon form */
     HOOK_MASTER_LEVELS     = 43, /* required levels under master: master id, skill slot (0xFF special) */
-    HOOK_FAIRY_TICK        = 44, /* fairy village battle ticks per battle: default 1 */
+    HOOK_FAIRY_TICK        = 44, /* event: after the fairy village battle tick */
     HOOK_AREA_ENTER        = 45, /* event: area id, previous area id */
     HOOK_ABILITY_USE       = 46, /* event: caster (HOOK_USER_FIELD outside battle), target, ability */
-    HOOK_DESERT_WATER      = 47  /* water reserve drain per step: 0 day / 1 night */
+    HOOK_DESERT_WATER      = 47  /* water reserve drain per step: 3 day, 1 night */
 };
 
 /* Runtime-toggleable retail bugfixes; always 0 in MATCHING builds. */
@@ -91,13 +91,13 @@ enum HookFixId {
 
 /* Function-level override/wrap points (HOOK_FUNC / HOOK_FUNC_VOID). */
 enum HookFuncId {
-    HOOK_FN_BATTLE_CALC_DAMAGE     = 0, /* (attacker, target, element) -> s16 */
-    HOOK_FN_BATTLE_ROLL_DROPS      = 1, /* (enemy_slot) -> void */
-    HOOK_FN_BATTLE_LEARN_SKILL     = 2, /* () -> s32 */
-    HOOK_FN_ITEM_ADD               = 3, /* (category, item_id, amount, unused) -> bool */
-    HOOK_FN_CHAR_APPLY_LEVEL_UPS   = 4, /* (char_id, new_level) -> void */
-    HOOK_FN_BATTLE_TRY_ESCAPE      = 5, /* () -> void */
-    HOOK_FN_AREA_ENCOUNTER_CAN_RUN = 6  /* () -> s32 */
+    HOOK_FUNC_BATTLE_CALC_DAMAGE     = 0, /* (attacker, target, element) -> s16 */
+    HOOK_FUNC_BATTLE_ROLL_DROPS      = 1, /* (enemy_slot) -> void */
+    HOOK_FUNC_BATTLE_LEARN_SKILL     = 2, /* () -> s32 */
+    HOOK_FUNC_ITEM_ADD               = 3, /* (category, item_id, amount) -> bool */
+    HOOK_FUNC_CHAR_APPLY_LEVEL_UPS   = 4, /* (char_id, new_level) -> void */
+    HOOK_FUNC_BATTLE_TRY_ESCAPE      = 5, /* () -> void */
+    HOOK_FUNC_AREA_ENCOUNTER_CAN_RUN = 6  /* () -> s32 */
 };
 
 enum HookTextFamily {
@@ -194,7 +194,7 @@ enum HookStat {
 #define HOOK_FUNC_VOID(id, ...)      ((void)0)
 #else
 #ifndef HOOK_FUNC_CALL
-#define HOOK_FUNC_CALL(id, out_ptr, ...) (0)
+#define HOOK_FUNC_CALL(id, result, ...) (0)
 #endif
 #define HOOK_FUNC(id, ret_type, ...)                           \
     do {                                                       \
@@ -203,11 +203,11 @@ enum HookStat {
             return (ret_type)hook_ret_;                        \
         }                                                      \
     } while (0)
-#define HOOK_FUNC_VOID(id, ...)                                \
-    do {                                                       \
-        if (HOOK_FUNC_CALL((id), (s32*)0, ##__VA_ARGS__)) {    \
-            return;                                            \
-        }                                                      \
+#define HOOK_FUNC_VOID(id, ...)                             \
+    do {                                                    \
+        if (HOOK_FUNC_CALL((id), (s32*)0, ##__VA_ARGS__)) { \
+            return;                                         \
+        }                                                   \
     } while (0)
 #endif
 

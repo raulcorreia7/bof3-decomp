@@ -9,7 +9,7 @@ MATCH void Char_ApplyLevelUps(s32 char_id) {
     s32 temp;
     s32 work;
     u16 value;
-    HOOK_FUNC_VOID(HOOK_FN_CHAR_APPLY_LEVEL_UPS, char_id);
+    HOOK_FUNC_VOID(HOOK_FUNC_CHAR_APPLY_LEVEL_UPS, char_id);
     work      = 0;
     new_level = 1;
     while (new_level < LEVEL_GROWTH_LEVEL_COUNT) {

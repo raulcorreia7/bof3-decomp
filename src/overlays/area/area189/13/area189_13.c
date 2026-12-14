@@ -886,7 +886,7 @@ MATCH static void Area_DesertMapStepArrive(void) {
         MESSAGE_START_WAIT(6);
     }
     if (g_SaveData.desert.reserve != 0) {
-        for (i = 0; i < HOOK_VALUE(HOOK_DESERT_WATER, D_8014933C == 0 ? 3 : 1, D_8014933C != 0); i++) {
+        for (i = 0; i < HOOK_VALUE(HOOK_DESERT_WATER, D_8014933C == 0 ? 3 : 1); i++) {
             if (g_SaveData.desert.reserve != 0) {
                 g_SaveData.desert.reserve--;
             }
