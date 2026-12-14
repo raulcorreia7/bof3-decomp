@@ -1,5 +1,6 @@
 /* The gene menu: its archives, picker, gene grid, fusion and combo lists and the gene counts. */
 #include "battle_15.h"
+#include "hooks/mods.h"
 
 static void Battle_SetGeneCount(void);
 static bool Battle_CanPayLeftGeneRow(void);
@@ -1139,7 +1140,7 @@ MATCH void Battle_EnterDragonForm(void) {
     D_800B6F58                                               = 0;
     D_800B6F5C                                               = 0;
     g_Game.members[index].u.turn.action_flags.volatile_value = flags | BATTLER_ACTION_DRAGON_FORM;
-    slot                                                     = Battle_PickGeneFormRow();
+    slot = HOOK_VALUE(HOOK_DRAGON_FORM, Battle_PickGeneFormRow(), *battler);
     if (slot != GAME_NONE) {
         Battle_ApplyFormStats(slot);
         D_800B6F58 = slot + 4;
@@ -1223,12 +1224,12 @@ MATCH static bool Battle_CheckGeneSlotFree(u8 selection_id, u8 column_index) {
     if (count != 0) {
         do {
             if (g_Battle.genes[index] == value) {
-                return 1;
+                return HOOK_VALUE(HOOK_GENE_EQUIPPED, 1, value);
             }
             index++;
         } while (index < count);
     }
-    return 0;
+    return HOOK_VALUE(HOOK_GENE_EQUIPPED, 0, value);
 }
 
 /* func_800A6D84 */
@@ -1783,12 +1784,12 @@ MATCH static u8 Battle_HasGene(u8 selection_id) {
     if (count != 0) {
         do {
             if (g_Battle.genes[index] == selection_id) {
-                return true;
+                return HOOK_VALUE(HOOK_GENE_EQUIPPED, true, selection_id);
             }
             index++;
         } while (index < count);
     }
-    return false;
+    return HOOK_VALUE(HOOK_GENE_EQUIPPED, false, selection_id);
 }
 
 /* func_800A82F8 */

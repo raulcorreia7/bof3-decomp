@@ -1,5 +1,6 @@
 /* The enemy actors: scripts, target choice and actions. */
 #include "battle_03.h"
+#include "hooks/mods.h"
 
 static void Battle_ChooseEnemyTarget(u8 enemy_index);
 static u8   Battle_PickEnemyTarget(u8 enemy_index);
@@ -128,8 +129,9 @@ MATCH void Battle_RequestScriptForEnemy(u32 enemy_index, u32 script_index) {
 MATCH void Battle_ChooseEnemyAction(u8 battler) {
     EnemyBattler* enemy;
 
-    g_Battle.action_type =
-        (g_BattleAIActionSlots[g_BattleEnemyBattlers[battler].choice_ai] >> (RANDOM_MASK(3) * 2)) & 3;
+    g_Battle.action_type = HOOK_VALUE(
+        HOOK_ENEMY_ACTION,
+        (g_BattleAIActionSlots[g_BattleEnemyBattlers[battler].choice_ai] >> (RANDOM_MASK(3) * 2)) & 3, battler + 3);
     if ((g_Battle.flags & BATTLE_STATE_INFLUENCE) && g_BattleEnemyBattlers[battler].stats.intelligence < 2) {
         g_Battle.action_type = BATTLE_AI_ACTION_ATTACK;
     }

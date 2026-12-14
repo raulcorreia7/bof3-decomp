@@ -152,7 +152,7 @@ MATCH static s16 Battle_GetElementResistance(u8 battler_index, u16 element_mask)
     if ((element_mask & (ELEM_PSIONIC | ELEM_STATUS | ELEM_DEATH)) == 0) {
         value = 0xFFFF; /* no element selected: -1 once truncated to s16. */
     }
-    return value;
+    return HOOK_VALUE(HOOK_ELEMENT_RESISTANCE, value, battler_index, element_mask);
 }
 
 /* Battler element rows: the resistance byte at +0x00 (Battle_CalcHeal) is
@@ -526,7 +526,7 @@ MATCH u8 Battle_RollStatusHit(u8 battler_index, u8 selection_type) {
     } else {
         ret = (RANDOM_PERCENT()) >= ((threshold * rate * temp) / 10000);
     }
-    return ret;
+    return HOOK_VALUE(HOOK_STATUS_HIT, ret, battler_index, selection_type);
 }
 
 /* FAKE: LOBU reads the volatile g_Battle.target as a plain byte; the volatile load
