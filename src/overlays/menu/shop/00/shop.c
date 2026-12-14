@@ -1123,4 +1123,5 @@ MATCH static void Shop_Equip(u8 character_id, u8 slot, u8 item_id) {
             SHOP_SWAP_EQUIPMENT(ITEM_CATEGORY_ACCESSORY, accessories[1]);
             break;
     }
+    (void)HOOK_EVENT(HOOK_EQUIP_BOUGHT, character_id, slot, item_id);
 }

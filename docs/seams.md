@@ -12,3 +12,4 @@ supply definitions at the final link. Only the standalone smoke executable links
 | `hooks/runtime.h`  | Original loop, movie and timing           | Classic supplies frame, resume and movie callbacks.                                                                                     |
 | `hooks/overlay.h`  | Original transfer and overlay references  | Classic tracks loading. The native generator binds overlay references.                                                                  |
 | `hooks/viewport.h` | Retail bounds                             | Enhanced can select extended horizontal bounds.                                                                                         |
+| `hooks/mods.h`     | Items, shop and rest events return `0`    | Enhanced mods: `HOOK_ITEM_GAINED`, `_REMOVED`, `_KEY_ITEM_GAINED`, `_EQUIP_BOUGHT`, `_PARTY_REST`                                       |
