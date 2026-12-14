@@ -75,16 +75,65 @@ enum HookId {
     HOOK_AREA_ENTER            = 45,
     HOOK_ABILITY_USE           = 46,
     HOOK_DESERT_WATER          = 47,
+    HOOK_PREEMPTIVE_TURN       = 72,
+    HOOK_STATUS_RECOVERY       = 73,
+    HOOK_FORM_CHANGE           = 74,
+    HOOK_ENEMIES_READY         = 75,
+    HOOK_ESCAPE_RESULT         = 76,
     HOOK_ENEMY_ACTION          = 96,
     HOOK_RANDOM_ABILITY_TARGET = 97,
     HOOK_ELEMENT_RESISTANCE    = 98,
     HOOK_STATUS_HIT            = 99,
     HOOK_GENE_EQUIPPED         = 100,
-    HOOK_DRAGON_FORM           = 101
+    HOOK_DRAGON_FORM           = 101,
+    HOOK_PARTY_JOIN            = 128,
+    HOOK_PARTY_LEAVE           = 129,
+    HOOK_MASTER_APPLIED        = 130,
+    HOOK_EXP_RECIPIENT         = 131,
+    HOOK_EQUIP                 = 132,
+    HOOK_SKILL_LEARNED         = 133,
+    HOOK_CAN_EQUIP             = 134,
+    HOOK_MASTER_TEACH_AGAIN    = 136,
+    HOOK_ITEM_GAINED           = 160,
+    HOOK_ITEM_REMOVED          = 161,
+    HOOK_KEY_ITEM_GAINED       = 162,
+    HOOK_EQUIP_BOUGHT          = 163,
+    HOOK_PARTY_REST            = 164,
+    HOOK_INTERACT              = 192,
+    HOOK_CHEST_OPEN            = 193,
+    HOOK_FLOOR_DAMAGE          = 194,
+    HOOK_EQUIP_REGEN           = 195,
+    HOOK_WORLD_MAP_ENTER       = 196,
+    HOOK_FLAG_SET              = 224,
+    HOOK_SCRIPT_OPCODE         = 225,
+    HOOK_MAP_OPCODE            = 226,
+    HOOK_DIALOGUE_CHOICE       = 227,
+    HOOK_MENU_OPEN             = 256,
+    HOOK_GAME_LOADED           = 257,
+    HOOK_GAME_SAVED            = 258,
+    HOOK_FISHING_CATCH         = 288,
+    HOOK_FISHING_TRADE         = 289,
+    HOOK_FAIRY_ROOM_NEWS       = 290,
+    HOOK_DISH_SCORE            = 291,
+    HOOK_WOODCHOP_RESULT       = 292,
+    HOOK_BGM_TRACK             = 320,
+    HOOK_SE_PLAY               = 321
 };
 
 enum HookFixId {
     HOOK_FIX_ITEM_ROLLBACK = 0
+};
+
+enum HookRowId {
+    HOOK_ROW_ITEMS            = 4,
+    HOOK_ROW_ABILITIES        = 5,
+    HOOK_ROW_SHOP_STOCKS      = 6,
+    HOOK_ROW_LEVEL_GROWTHS    = 7,
+    HOOK_ROW_MASTER_MODIFIERS = 8,
+    HOOK_ROW_WEAPONS          = 9,
+    HOOK_ROW_ARMORS           = 10,
+    HOOK_ROW_ACCESSORIES      = 11,
+    HOOK_ROW_VITAL_ITEMS      = 12
 };
 
 enum HookFuncId {
@@ -266,9 +315,9 @@ enum HookStat {
 #define HOOK_UPDATE(id, lvalue, ...) ((void)0)
 #endif
 #elif PSX_ABI
-#define HOOK_UPDATE(id, lvalue, context...) ((lvalue) = HOOK_VALUE(id, lvalue, context))
+#define HOOK_UPDATE(id, lvalue, context...) ((lvalue) = HOOK_VALUE(id, lvalue, ##context))
 #else
-#define HOOK_UPDATE(id, lvalue, ...) ((lvalue) = HOOK_VALUE(id, lvalue, __VA_ARGS__))
+#define HOOK_UPDATE(id, lvalue, ...) ((lvalue) = HOOK_VALUE(id, lvalue, ##__VA_ARGS__))
 #endif
 
 #endif /* HOOKS_MODS_H */

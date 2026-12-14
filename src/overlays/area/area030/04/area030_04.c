@@ -4583,6 +4583,7 @@ MATCH void Fishing_CatchRecord(void) {
             g_SaveData.fish_best_catch[fish_type] = limit;
             g_FishingNewRecord                    = 1;
         }
+        (void)HOOK_EVENT(HOOK_FISHING_CATCH, fish_type, limit, (g_FishingNewRecord) != 0);
 
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
 

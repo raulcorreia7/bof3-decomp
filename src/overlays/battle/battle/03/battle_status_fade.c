@@ -1,5 +1,6 @@
 /* The status fade effects. */
 #include "battle_03.h"
+#include "hooks/mods.h"
 
 /* func_801DDAB4 */
 MATCH void Battle_StartStatusFade(u32 status) {
@@ -79,7 +80,7 @@ MATCH u8 Battle_RollStatusRecovery(u32 battler_index) {
 
     r100 = RANDOM_PERCENT();
     if (counter < 3u ? (s_BattleStatusRecoveryChances[counter] >= r100) : (r100 < 76)) {
-        return 1u;
+        return HOOK_VALUE(HOOK_STATUS_RECOVERY, 1u, counter_slot);
     }
 
     /* Reusing counter_slot across the roll changes mfhi from a2 to a1 at +0x8C. */
@@ -92,5 +93,5 @@ MATCH u8 Battle_RollStatusRecovery(u32 battler_index) {
     }
 
     limit = 10000 - *penalty * 50;
-    return (RANDOM_MOD(10000) <= limit) ? 1u : 0u;
+    return HOOK_VALUE(HOOK_STATUS_RECOVERY, (RANDOM_MOD(10000) <= limit) ? 1u : 0u, counter_slot);
 }

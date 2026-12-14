@@ -1,4 +1,5 @@
 /* The load game steps: card scan, slot choice, verify and restore. */
+#include "hooks/mods.h"
 #include "start_08.h"
 
 /* func_801E4ED4 */
@@ -458,6 +459,7 @@ MATCH void SAVE_RunLoadRestore(void) {
         }
         g_GameEntrySubstate = 4;
         g_MenuCampStep      = 0;
+        HOOK_EVENT(HOOK_GAME_LOADED);
     }
     if (WINDOW_EFFECT_BUSY()) {
         if (g_PadStates[0].held & PADstart) {

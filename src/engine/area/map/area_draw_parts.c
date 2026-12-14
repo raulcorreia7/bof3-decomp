@@ -1,5 +1,6 @@
 /* The area part draw, scene sprite, cell sides and bundle opcodes. */
 #include "engine/slus/slus.h"
+#include "hooks/mods.h"
 #include "hooks/viewport.h"
 
 /* Draws the textured quads in part_list: builds the local position and rotation vectors, then per 0x18-byte part pushes the GTE matrix, rotates the part, emits a POLY_FT4 with four packed texture coordinates and appends it with the part's draw mode. */
@@ -363,11 +364,15 @@ MATCH void Area_CellDrawSides(u8* record, s32 cell_x, s32 cell_y) {
 /* func_80157F98 */
 MATCH void Area_BundleRunOpcodes(void) {
     u8* record;
+    u8  opcode;
 
     record     = AREA_MAP_BYTES + g_AreaMapBundle.opcode_list_offset * 4;
     D_8014933C = g_ScenarioState.flags_01 & 0x1;
     while (*(u32*)record != 0) {
-        g_BundleOpcodes[record[3] & 0x3F](record);
+        opcode = record[3] & 0x3F;
+        if (!HOOK_EVENT(HOOK_MAP_OPCODE, opcode)) {
+            g_BundleOpcodes[opcode](record);
+        }
         record += record[2] * 4;
     }
     Area_PaletteCycle();

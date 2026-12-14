@@ -486,6 +486,7 @@ MATCH static void Master_LessonGrant(void) {
                     D_80149104 = 0;
                     BIT_ARRAY_SET(g_SaveData.learned_abilities,
                                   s_MenuMasterSkills[g_SaveData.scene_event.selection][i].ability);
+                    (void)HOOK_EVENT(HOOK_SKILL_LEARNED, rec, skill);
                     break;
                 }
                 break;
@@ -494,6 +495,9 @@ MATCH static void Master_LessonGrant(void) {
     if (done) {
         MESSAGE_START_WAIT(
             (s16)(s_MenuMasterMessageIds[g_SaveData.scene_event.selection] + MASTER_MESSAGE_SKILL_LEARNED));
+        if (HOOK_VALUE(HOOK_MASTER_TEACH_AGAIN, 0, rec, chr_master)) {
+            return;
+        }
     }
     g_MenuMasterSubStep += 1;
 }

@@ -240,7 +240,7 @@ MATCH static s32 Area_FindInteractTargetAt(s32 x, s32 y, s32 dir) {
             diff = COORD_INT(g_Actors[slot].pos.z);
             diff -= COORD_INT(SELF(Actor)->pos.z);
             diff = ABS(diff);
-            if (diff >= 0x101) {
+            if (diff >= 0x101 || HOOK_EVENT(HOOK_INTERACT, slot)) {
                 slot = -1;
             }
         } else {

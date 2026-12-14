@@ -347,6 +347,7 @@ MATCH s32 Battle_LearnSkill(void) {
                         Char_AbilityAdd(g_Battle.action->ability_id, (&g_Game.members[0].character_index)[off], 0, 0);
                         type = g_Battle.action->ability_id;
                         BIT_ARRAY_SET(g_LearnedAbilities, type);
+                        (void)HOOK_EVENT(HOOK_SKILL_LEARNED, g_Game.members[slot].character_index, type);
                     }
                     result = 1;
                 }

@@ -12,6 +12,13 @@ Line numbers in the table are a guide and are not checked.
 config/hooks.toml is the one list of hook ids: the id enums in include/hooks/mods.h and the id table
 in docs/mod-hooks.md are generated from it, and the check fails when either differs.
 
+A value or event row with `api` or `args` declares one `args` entry per context argument. Every
+HOOK_VALUE, HOOK_UPDATE and HOOK_EVENT site of that id must pass as many, and each argument must fit
+its type: `source` and `stat` take their enum constants, `bool` takes 0, 1 or a `(x) != 0` comparison, and a constant of an
+enum family appears only under its type (SOURCE_ source, STAT_ stat, ITEM_CATEGORY_ category, an item
+id item, HOOK_USER_FIELD battler). Only row hooks take `apply` (boot or area_load) and `symbol`; a
+value hook with a range may name one of its args in `range_max_arg`, a dynamic inclusive upper bound.
+
 Usage: tools/checks/mod_hooks.py          check
        tools/checks/mod_hooks.py --list   print the sites as table rows
        tools/checks/mod_hooks.py --write  regenerate the id enums and the id table
@@ -158,7 +165,126 @@ KEYS = {
     "default",
     "row_type",
     "header",
+    "apply",
+    "symbol",
+    "range_max_arg",
+    "internal_reason",
 }
+APPLY = ("boot", "area_load")
+INTERNAL_REASONS = ("determinism", "host_only", "unproven")
+ARG_TYPES = {
+    "int",
+    "bool",
+    "source",
+    "stat",
+    "battler",
+    "character",
+    "category",
+    "item",
+    "ability",
+    "element",
+    "enemy_type",
+    "master",
+    "area",
+    "flag",
+    "flags",
+    "opcode",
+    "track",
+}
+ARG_LIMIT = 8
+CONSTANT_TYPES = (
+    (re.compile(r"SOURCE_\w+"), "source"),
+    (re.compile(r"STAT_\w+"), "stat"),
+    (re.compile(r"ITEM_CATEGORY_\w+"), "category"),
+    (re.compile(r"(?:ITEM|WEAPON|ARMOR|ACCESSORY|VITAL_ITEM)_\w+"), "item"),
+    (re.compile(r"HOOK_USER_FIELD"), "battler"),
+)
+REQUIRED = {
+    "source": re.compile(r"SOURCE_\w+"),
+    "stat": re.compile(r"STAT_\w+"),
+    "bool": re.compile(r"[01]|\([^()]*\) (?:!=|==) 0"),
+}
+HOOK_CALL = re.compile(r"\bHOOK_(VALUE|UPDATE|EVENT)\s*\(")
+COMMENT = re.compile(r"/\*.*?\*/|//[^\n]*", re.S)
+
+
+def split_args(text: str, start: int) -> list[str]:
+    """The top-level arguments of the call whose opening parenthesis is at text[start]."""
+    args, depth, begin = [], 0, start + 1
+    for i in range(start, len(text)):
+        c = text[i]
+        if c in "([{":
+            depth += 1
+        elif c in ")]}":
+            depth -= 1
+            if depth == 0:
+                args.append(text[begin:i].strip())
+                return args
+        elif c == "," and depth == 1:
+            args.append(text[begin:i].strip())
+            begin = i + 1
+    return args
+
+
+def hook_sites() -> list[tuple[str, str, list[str]]]:
+    """(path:line, id name, context arguments) for every value, update and event hook site."""
+    found = []
+    for d in ("src", "include"):
+        for path in sorted((ROOT / d).rglob("*")):
+            if path.suffix not in (".c", ".h"):
+                continue
+            raw = path.read_text(errors="replace")
+            if not HOOK_CALL.search(raw):
+                continue
+            text = COMMENT.sub(lambda m: re.sub(r"[^\n]", " ", m.group()), raw)
+            text = text.replace("\\\n", " \n")
+            for m in HOOK_CALL.finditer(text):
+                line_start = text.rfind("\n", 0, m.start()) + 1
+                if text[line_start : m.start()].lstrip().startswith("#"):
+                    continue  # a macro definition
+                args = split_args(text, m.end() - 1)
+                skip = 1 if m.group(1) == "EVENT" else 2
+                where = f"{path.relative_to(ROOT).as_posix()}:{text.count(chr(10), 0, m.start()) + 1}"
+                found.append((where, args[0].removeprefix("HOOK_"), args[skip:]))
+    return found
+
+
+def arg_errors(table: list[dict]) -> list[str]:
+    """Each declared `args` type against the context arguments of every site of its id."""
+    declared = {
+        h["name"]: h.get("args", [])
+        for h in table
+        if h["kind"] in ("value", "event") and ("api" in h or "args" in h)
+    }
+    errors = []
+    for name, args in declared.items():
+        if len(args) > ARG_LIMIT:
+            errors.append(f"HOOK_{name}: {len(args)} args, at most {ARG_LIMIT}")
+        errors += [
+            f"HOOK_{name}: arg {a.get('name')} has unknown type {a.get('type')}"
+            for a in args
+            if a.get("type") not in ARG_TYPES
+        ]
+    for where, name, values in hook_sites():
+        if name not in declared:
+            continue
+        args = declared[name]
+        if len(values) != len(args):
+            errors.append(
+                f"{where}: HOOK_{name} passes {len(values)} context args, config/hooks.toml declares {len(args)}"
+            )
+            continue
+        for arg, value in zip(args, values, strict=True):
+            kind = arg.get("type")
+            required = REQUIRED.get(kind)
+            owner = next((t for r, t in CONSTANT_TYPES if r.fullmatch(value)), None)
+            if (required and not required.fullmatch(value)) or (
+                owner and owner != kind
+            ):
+                errors.append(
+                    f"{where}: HOOK_{name} arg {arg.get('name')} is {kind}, the site passes `{value}`"
+                )
+    return errors
 
 
 def hooks() -> list[dict]:
@@ -181,6 +307,36 @@ def hooks() -> list[dict]:
         f"{h['name']}: unknown kind {h['kind']}"
         for h in table
         if h["kind"] not in kinds
+    ]
+    errors += [
+        f"{h['name']}: {key} is only for row hooks"
+        for h in table
+        if h["kind"] != "row"
+        for key in ("apply", "symbol")
+        if key in h
+    ]
+    errors += [
+        f"{h['name']}: internal_reason must be one of {', '.join(INTERNAL_REASONS)} on an internal row"
+        for h in table
+        if "internal_reason" in h
+        and (
+            h.get("tier") != "internal" or h["internal_reason"] not in INTERNAL_REASONS
+        )
+    ]
+    errors += [
+        f"{h['name']}: apply {h['apply']} is not one of {', '.join(APPLY)}"
+        for h in table
+        if "apply" in h and h["apply"] not in APPLY
+    ]
+    errors += [
+        f"{h['name']}: range_max_arg must name one of its args on a value hook with a range"
+        for h in table
+        if "range_max_arg" in h
+        and (
+            h["kind"] != "value"
+            or "range" not in h
+            or h["range_max_arg"] not in [a.get("name") for a in h.get("args", [])]
+        )
     ]
     named = {h["name"]: h["header"] for h in table if h["kind"] == "named"}
     defined = {
@@ -233,7 +389,8 @@ def md_table(table: list[dict]) -> str:
             value = {
                 "fix": h.get("note"),
                 "feature": h.get("note"),
-                "row": h.get("row_type"),
+                "row": (h.get("row_type") or "")
+                + (f" (`{h['symbol']}`)" if h.get("symbol") else ""),
                 "named": h.get("header"),
             }.get(h["kind"], h.get("value"))
             body.append(
@@ -299,6 +456,7 @@ def main() -> int:
         for path, text in generated().items()
         if path.read_text() != text
     ]
+    errors += arg_errors(hooks())
     for key in sorted(want | have):
         if want[key] != have[key]:
             r, f, c = key

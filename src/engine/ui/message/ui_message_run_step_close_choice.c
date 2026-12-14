@@ -1,4 +1,5 @@
 #include "engine/slus/slus.h"
+#include "hooks/mods.h"
 
 /* Runs the step handler of g_UIMessageWindow.step_id (the area table below 0x80, else UI_MessageDispatchStep) and starts the choice panel closing. */
 /* func_80151710 */
@@ -7,6 +8,8 @@ MATCH void UI_MessageUpdateStepCloseChoice(void) {
     u8        next_step;
     Callback* handlers;
 
+    HOOK_UPDATE(HOOK_DIALOGUE_CHOICE, g_UIMessageWindow.selection_index, g_UIMessageWindow.step_id,
+                g_UIMessageWindow.last_row);
     step_id = g_UIMessageWindow.step_id;
     if (step_id < 128) {
         handlers = ((AreaLoad*)g_AreaLoads[g_GameArea.area_id])->steps;
