@@ -75,11 +75,32 @@ enum HookId {
     HOOK_AREA_ENTER        = 45,
     HOOK_ABILITY_USE       = 46,
     HOOK_DESERT_WATER      = 47,
+    HOOK_PREEMPTIVE_TURN   = 72,
+    HOOK_STATUS_RECOVERY   = 73,
+    HOOK_FORM_CHANGE       = 74,
+    HOOK_ENEMIES_READY     = 75,
+    HOOK_ESCAPE_RESULT     = 76,
+    HOOK_PARTY_JOIN        = 128,
+    HOOK_PARTY_LEAVE       = 129,
+    HOOK_MASTER_APPLIED    = 130,
+    HOOK_EXP_RECIPIENT     = 131,
+    HOOK_EQUIP             = 132,
+    HOOK_SKILL_LEARNED     = 133,
+    HOOK_CAN_EQUIP         = 134,
     HOOK_ITEM_GAINED       = 160,
     HOOK_ITEM_REMOVED      = 161,
     HOOK_KEY_ITEM_GAINED   = 162,
     HOOK_EQUIP_BOUGHT      = 163,
     HOOK_PARTY_REST        = 164,
+    HOOK_INTERACT          = 192,
+    HOOK_CHEST_OPEN        = 193,
+    HOOK_FLOOR_DAMAGE      = 194,
+    HOOK_EQUIP_REGEN       = 195,
+    HOOK_WORLD_MAP_ENTER   = 196,
+    HOOK_FLAG_SET          = 224,
+    HOOK_SCRIPT_OPCODE     = 225,
+    HOOK_MAP_OPCODE        = 226,
+    HOOK_DIALOGUE_CHOICE   = 227,
     HOOK_MENU_OPEN         = 256,
     HOOK_GAME_LOADED       = 257,
     HOOK_GAME_SAVED        = 258,
@@ -89,6 +110,18 @@ enum HookId {
 
 enum HookFixId {
     HOOK_FIX_ITEM_ROLLBACK = 0
+};
+
+enum HookRowId {
+    HOOK_ROW_ITEMS            = 4,
+    HOOK_ROW_ABILITIES        = 5,
+    HOOK_ROW_SHOP_STOCKS      = 6,
+    HOOK_ROW_LEVEL_GROWTHS    = 7,
+    HOOK_ROW_MASTER_MODIFIERS = 8,
+    HOOK_ROW_WEAPONS          = 9,
+    HOOK_ROW_ARMORS           = 10,
+    HOOK_ROW_ACCESSORIES      = 11,
+    HOOK_ROW_VITAL_ITEMS      = 12
 };
 
 enum HookFuncId {

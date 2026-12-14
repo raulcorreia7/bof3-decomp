@@ -1,5 +1,6 @@
 /* The form change and form restore of a battler. */
 #include "battle_03.h"
+#include "hooks/mods.h"
 
 static u8   Battle_IsDragonFormQueued(void);
 static void Battle_EndFormRestore(void);
@@ -21,6 +22,7 @@ MATCH void Battle_StartFormChange(void) {
     u8           selection;
 
     selection = g_BattleEffectBattler->slot;
+    (void)HOOK_EVENT(HOOK_FORM_CHANGE, selection);
     g_Game.members[selection].u.turn.damage_flags.value |= BATTLER_DAMAGE_FORM_EFFECT_PLAYING;
     g_BattleEffectBattler->scale_flag = 2u;
     work                              = SELF(PartyMember);
