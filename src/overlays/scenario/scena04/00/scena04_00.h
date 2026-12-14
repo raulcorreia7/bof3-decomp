@@ -76,11 +76,11 @@ typedef struct SceneLaserRay {
     /* 0x00 */ s32 start_x;
     /* 0x04 */ s32 start_y;
     /* 0x08 */ s32 start_z;
-    /* 0x0C */ s32 unused_0C;
+    /* 0x0C */ s32 start_pad;
     /* 0x10 */ s32 end_x;
     /* 0x14 */ s32 end_y;
     /* 0x18 */ s32 end_z;
-    /* 0x1C */ s32 unused_1C;
+    /* 0x1C */ s32 end_pad;
 } SceneLaserRay;
 
 ASSERT_SIZE(SceneLaserRay, 0x20);
@@ -88,55 +88,55 @@ ASSERT_SIZE(SceneLaserRay, 0x20);
 /* The five 0x20-byte segment keys Scene_BoxDrawLines draws; Scene_SeedLaserRays seeds each non-start_x word through its interior alias. */
 extern SceneLaserRay g_SceneLaserRays[SCENE_LASER_RAY_COUNT];
 /* D_801FA2C4 */
-FAKE_ALIAS_DECL(s32 g_SceneRayFirstStartY);
+extern s32           g_SceneRayFirstStartY;
 /* D_801FA2C8 */
-FAKE_ALIAS_DECL(s32 g_SceneRayFirstStartZ);
+extern s32           g_SceneRayFirstStartZ;
 /* D_801FA2D0 */
-FAKE_ALIAS_DECL(s32 g_SceneRayFirstEndX);
+extern s32           g_SceneRayFirstEndX;
 /* D_801FA2D4 */
-FAKE_ALIAS_DECL(s32 g_SceneRayFirstEndY);
+extern s32           g_SceneRayFirstEndY;
 /* D_801FA2D8 */
-FAKE_ALIAS_DECL(s32 g_SceneRayFirstEndZ);
+extern s32           g_SceneRayFirstEndZ;
 /* D_801FA2E4 */
-FAKE_ALIAS_DECL(s32 g_SceneRaySecondStartY);
+extern s32           g_SceneRaySecondStartY;
 /* D_801FA2E8 */
-FAKE_ALIAS_DECL(s32 g_SceneRaySecondStartZ);
+extern s32           g_SceneRaySecondStartZ;
 /* D_801FA2F0 */
-FAKE_ALIAS_DECL(s32 g_SceneRaySecondEndX);
+extern s32           g_SceneRaySecondEndX;
 /* D_801FA2F4 */
-FAKE_ALIAS_DECL(s32 g_SceneRaySecondEndY);
+extern s32           g_SceneRaySecondEndY;
 /* D_801FA2F8 */
-FAKE_ALIAS_DECL(s32 g_SceneRaySecondEndZ);
+extern s32           g_SceneRaySecondEndZ;
 /* D_801FA304 */
-FAKE_ALIAS_DECL(s32 g_SceneRayThirdStartY);
+extern s32           g_SceneRayThirdStartY;
 /* D_801FA308 */
-FAKE_ALIAS_DECL(s32 g_SceneRayThirdStartZ);
+extern s32           g_SceneRayThirdStartZ;
 /* D_801FA310 */
-FAKE_ALIAS_DECL(s32 g_SceneRayThirdEndX);
+extern s32           g_SceneRayThirdEndX;
 /* D_801FA314 */
-FAKE_ALIAS_DECL(s32 g_SceneRayThirdEndY);
+extern s32           g_SceneRayThirdEndY;
 /* D_801FA318 */
-FAKE_ALIAS_DECL(s32 g_SceneRayThirdEndZ);
+extern s32           g_SceneRayThirdEndZ;
 /* D_801FA324 */
-FAKE_ALIAS_DECL(s32 g_SceneRayFourthStartY);
+extern s32           g_SceneRayFourthStartY;
 /* D_801FA328 */
-FAKE_ALIAS_DECL(s32 g_SceneRayFourthStartZ);
+extern s32           g_SceneRayFourthStartZ;
 /* D_801FA330 */
-FAKE_ALIAS_DECL(s32 g_SceneRayFourthEndX);
+extern s32           g_SceneRayFourthEndX;
 /* D_801FA334 */
-FAKE_ALIAS_DECL(s32 g_SceneRayFourthEndY);
+extern s32           g_SceneRayFourthEndY;
 /* D_801FA338 */
-FAKE_ALIAS_DECL(s32 g_SceneRayFourthEndZ);
+extern s32           g_SceneRayFourthEndZ;
 /* D_801FA344 */
-FAKE_ALIAS_DECL(s32 g_SceneRayFifthStartY);
+extern s32           g_SceneRayFifthStartY;
 /* D_801FA348 */
-FAKE_ALIAS_DECL(s32 g_SceneRayFifthStartZ);
+extern s32           g_SceneRayFifthStartZ;
 /* D_801FA350 */
-FAKE_ALIAS_DECL(s32 g_SceneRayFifthEndX);
+extern s32           g_SceneRayFifthEndX;
 /* D_801FA354 */
-FAKE_ALIAS_DECL(s32 g_SceneRayFifthEndY);
+extern s32           g_SceneRayFifthEndY;
 /* D_801FA358 */
-FAKE_ALIAS_DECL(s32 g_SceneRayFifthEndZ);
+extern s32           g_SceneRayFifthEndZ;
 FAKE_ALIAS_DECL(u8 g_PartyFieldOrder);
 FAKE_ALIAS_DECL(u8 D_80144F5B);
 FAKE_ALIAS_DECL(u8 D_80144F5C);
