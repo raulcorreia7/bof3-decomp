@@ -16,6 +16,10 @@ MATCH void Menu_SkillInkOpen(void) {
     u8* counter;
     u8  count;
 
+#if HOOK_PROVIDER_ENABLED
+    Char_ApplyAutoSortAllAbilities();
+    Char_ApplyAutoSortAbilityStock();
+#endif
     func_801E0F78();
     counter    = &g_MenuStep.sub_step;
     count      = *counter;
@@ -341,6 +345,9 @@ MATCH void Menu_SkillInkSub2Step3(void) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
             Char_AbilityAdd(*cell, 0, 1, 0);
             *cell = 0;
+#if HOOK_PROVIDER_ENABLED
+            Char_ApplyAutoSortAbilities(g_UIPanelTasks[3].v.skills.member, ABILITY_TYPE_SKILL);
+#endif
             return;
         }
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
@@ -437,7 +444,11 @@ MATCH void Menu_SkillInkSub2Step4(void) {
                 swapped                               = *item_ptr;
                 *item_ptr                             = slot;
                 g_SaveData.ability_stock[*cursor_ptr] = swapped;
-                cue                                   = 0x103;
+#if HOOK_PROVIDER_ENABLED
+                Char_ApplyAutoSortAbilities(D_801483A6, ABILITY_TYPE_SKILL);
+                Char_ApplyAutoSortAbilityStock();
+#endif
+                cue = 0x103;
                 goto after_check;
             }
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
@@ -514,6 +525,7 @@ MATCH void Menu_SkillInkSub3Step1(void) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
         raw = g_UIPanelTasks[5].v.selection.cursor & BYTE_MASK;
         if (raw == 0) {
+            (void)HOOK_EVENT(HOOK_SORT_SELECTED, HOOK_SORT_LIST_ABILITY_STOCK, HOOK_SORT_ORDER_MANUAL);
             flag                                   = &g_MenuStep.state;
             count                                  = *flag;
             g_UIPanelTasks[5].v.selection.selected = g_UIPanelTasks[5].v.selection.cursor;
@@ -521,6 +533,7 @@ MATCH void Menu_SkillInkSub3Step1(void) {
             return;
         }
         Menu_UpdateAbilityStockSort(raw);
+        (void)HOOK_EVENT(HOOK_SORT_SELECTED, HOOK_SORT_LIST_ABILITY_STOCK, raw);
         return;
     }
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CANCEL]) {

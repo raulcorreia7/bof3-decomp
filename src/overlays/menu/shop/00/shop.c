@@ -637,6 +637,9 @@ MATCH void Shop_RunSell(void) {
 MATCH void Shop_SellOpen(void) {
     u8* state;
 
+#if HOOK_PROVIDER_ENABLED
+    Item_ApplyAutoSortAll();
+#endif
     g_UIPanelTasks[7].pos.vx         = SCREEN_WIDTH;
     g_UIPanelTasks[7].pos.vy         = 0x3E;
     g_UIPanelTasks[7].active         = 1;
@@ -874,6 +877,9 @@ MATCH void Shop_SellConfirm(void) {
             if (g_ItemCategoryCounts[g_ShopItemCategory][g_ShopStockIndex] == 0) {
                 g_ItemCategoryIds[g_ShopItemCategory][g_ShopStockIndex]    = 0;
                 g_ItemCategoryCounts[g_ShopItemCategory][g_ShopStockIndex] = 0;
+#if HOOK_PROVIDER_ENABLED
+                Item_ApplyAutoSort(g_ShopItemCategory);
+#endif
             }
         } else {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
@@ -920,6 +926,9 @@ MATCH void Shop_SellOnlyOpen(void) {
     u8* p;
     u8* counter;
 
+#if HOOK_PROVIDER_ENABLED
+    Item_ApplyAutoSortAll();
+#endif
     p                       = (u8*)g_UIPanelTasks;
     g_UIPanelTasks[0].panel = 7;
     g_UIPanelTasks[0].mode  = 0;

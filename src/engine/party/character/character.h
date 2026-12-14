@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "game/character.h"
+#include "hooks/mods.h"
 
 void Char_ApplyLevelUps(s32 char_id);
 void Char_RebuildPartyStats(void);
@@ -49,5 +50,10 @@ void Char_ApplyAccessories(Character* character);
 s32  Char_AddResistance(u8* counter, s32 delta);
 /* func_801C38F4 */
 s32  Char_CountEquipped(s32 character_index, s32 equip_group, s32 item_id);
+#if HOOK_PROVIDER_ENABLED
+void Char_ApplyAutoSortAbilities(u8 character_index, u8 ability_type);
+void Char_ApplyAutoSortAllAbilities(void);
+void Char_ApplyAutoSortAbilityStock(void);
+#endif
 
 #endif

@@ -116,6 +116,8 @@ enum HookId {
     HOOK_GAME_LOADED           = 257,
     HOOK_GAME_SAVED            = 258,
     HOOK_SKILL_INK_FREE        = 259,
+    HOOK_SORT_SELECTED         = 260,
+    HOOK_SORT_ORDER            = 261,
     HOOK_MENU_CLOSED           = 264,
     HOOK_NEW_GAME              = 265,
     HOOK_FISHING_CATCH         = 288,

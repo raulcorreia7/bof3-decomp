@@ -577,8 +577,14 @@ MATCH void func_801D8680(void) {
         entry     = (rows + row_index * 6 + task->v.vars[3])[1];
         if (entry != 0) {
             func_801D9304(entry);
+            (void)HOOK_EVENT(HOOK_SORT_SELECTED,
+                             HOOK_SORT_LIST_ABILITIES_HEAL + (s32)g_UIPanelTasks[16].v.abilities.ability_type,
+                             (s32)entry);
             return;
         }
+        (void)HOOK_EVENT(HOOK_SORT_SELECTED,
+                         HOOK_SORT_LIST_ABILITIES_HEAL + (s32)g_UIPanelTasks[16].v.abilities.ability_type,
+                         HOOK_SORT_ORDER_MANUAL);
         next_count               = g_MenuPhaseState + 1;
         entry                    = s_SkillOrderCursors[g_PartyCursor][g_UIPanelTasks[16].v.abilities.ability_type];
         g_UIPanelTasks[16].flags = 0xFF;
