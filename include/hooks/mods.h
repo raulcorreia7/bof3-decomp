@@ -86,6 +86,8 @@ enum HookId {
     HOOK_STATUS_HIT            = 99,
     HOOK_GENE_EQUIPPED         = 100,
     HOOK_DRAGON_FORM           = 101,
+    HOOK_TURN_REGEN_HP         = 103,
+    HOOK_TURN_REGEN_AP         = 104,
     HOOK_PARTY_JOIN            = 128,
     HOOK_PARTY_LEAVE           = 129,
     HOOK_MASTER_APPLIED        = 130,

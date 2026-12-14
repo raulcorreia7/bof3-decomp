@@ -7,8 +7,32 @@
 /* GCC 2.7.2 reserves stack space even for a call in an unreachable branch. */
 #if MATCHING
 #define DECOMP_RESTORE_DISPLACED_ITEM(category, item) (1u)
+#define TURN_REGEN_ACTIVE(hp, ap)                     ((s16)(hp) != 0)
+#define TURN_REGEN_FLAGS(hp, ap)                      (BATTLE_HIT_HP | BATTLE_HIT_HP_LANDED)
+#define TURN_REGEN_ENEMY(slot, retail_stmt)           retail_stmt
 #else
 #define DECOMP_RESTORE_DISPLACED_ITEM(category, item) (Item_Add((category), (item), 1, 0) ? 0u : 1u)
+#define TURN_REGEN_ACTIVE(hp, ap)                     ((hp) != 0 || (ap) != 0)
+#define TURN_REGEN_FLAGS(hp, ap)                                \
+    (((hp) != 0 ? (BATTLE_HIT_HP | BATTLE_HIT_HP_LANDED) : 0) | \
+     ((ap) != 0 ? (BATTLE_HIT_AP | BATTLE_HIT_AP_LANDED) : 0))
+#define TURN_REGEN_ENEMY(slot, retail_stmt)                                                                   \
+    do {                                                                                                      \
+        ENEMY_COMBATANT(slot).turn.hp_change =                                                                \
+            (ENEMY_COMBATANT(slot).status & STATUS_UNK_0) ? -(ENEMY_COMBATANT(slot).stats.max_hp >> 1) : 0;   \
+        ENEMY_COMBATANT(slot).turn.ap_change = 0;                                                             \
+        HOOK_UPDATE(HOOK_TURN_REGEN_HP, ENEMY_COMBATANT(slot).turn.hp_change, (slot));                        \
+        HOOK_UPDATE(HOOK_TURN_REGEN_AP, ENEMY_COMBATANT(slot).turn.ap_change, (slot));                        \
+        if (TURN_REGEN_ACTIVE(ENEMY_COMBATANT(slot).turn.hp_change, ENEMY_COMBATANT(slot).turn.ap_change)) {  \
+            ENEMY_COMBATANT(slot).header.mode = 6;                                                            \
+            ENEMY_COMBATANT(slot).header.step = 5;                                                            \
+            ENEMY_COMBATANT(slot).pick        = 0;                                                            \
+            ENEMY_COMBATANT(slot).sub_step    = 0;                                                            \
+            ENEMY_COMBATANT(slot).turn.target_flags =                                                         \
+                TURN_REGEN_FLAGS(ENEMY_COMBATANT(slot).turn.hp_change, ENEMY_COMBATANT(slot).turn.ap_change); \
+            Battle_SetSlotPending(slot);                                                                      \
+        }                                                                                                     \
+    } while (0)
 #endif
 
 /* Whether skill notes cost no Skill Ink: the ink check, its removal and the menu dimming all read this. */

@@ -1,5 +1,6 @@
 /* The end of a round: countdowns, status damage, and the messages that report them. */
 #include "battle_03.h"
+#include "hooks/gameplay.h"
 #include "hooks/mods.h"
 
 static void Battle_TickCountdowns(void);
@@ -815,27 +816,31 @@ MATCH static u8 Battle_ApplyTurnDamage(void) {
             if (HAS_STATUS(g_Game.members[slot], 1)) {
                 g_Game.members[slot].u.turn.hp_change -= g_Game.members[slot].chr.stats.max_hp >> 1;
             }
-            if ((s16)g_Game.members[slot].u.turn.hp_change != 0) {
-                g_Game.members[slot].header.mode         = 6;
-                g_Game.members[slot].header.step         = 5;
-                g_Game.members[slot].pick.vars           = 0;
-                g_Game.members[slot].sub.sub_step        = 0;
-                g_Game.members[slot].u.turn.target_flags = BATTLE_HIT_HP | BATTLE_HIT_HP_LANDED;
+            HOOK_UPDATE(HOOK_TURN_REGEN_HP, g_Game.members[slot].u.turn.hp_change, slot);
+            HOOK_UPDATE(HOOK_TURN_REGEN_AP, g_Game.members[slot].u.turn.ap_change, slot);
+            if (TURN_REGEN_ACTIVE(g_Game.members[slot].u.turn.hp_change, g_Game.members[slot].u.turn.ap_change)) {
+                g_Game.members[slot].header.mode  = 6;
+                g_Game.members[slot].header.step  = 5;
+                g_Game.members[slot].pick.vars    = 0;
+                g_Game.members[slot].sub.sub_step = 0;
+                g_Game.members[slot].u.turn.target_flags =
+                    TURN_REGEN_FLAGS(g_Game.members[slot].u.turn.hp_change, g_Game.members[slot].u.turn.ap_change);
                 Battle_SetSlotPending(slot);
             }
         }
     }
     for (slot = 3; slot < COMBATANT_COUNT; slot++) {
         if (!(Battle_GetActionLock(slot) & BYTE_MASK)) {
-            if (ENEMY_COMBATANT(slot).status & STATUS_UNK_0) {
-                ENEMY_COMBATANT(slot).header.mode       = 6;
-                ENEMY_COMBATANT(slot).header.step       = 5;
-                ENEMY_COMBATANT(slot).pick              = 0;
-                ENEMY_COMBATANT(slot).sub_step          = 0;
-                ENEMY_COMBATANT(slot).turn.target_flags = BATTLE_HIT_HP | BATTLE_HIT_HP_LANDED;
-                ENEMY_COMBATANT(slot).turn.hp_change    = -(ENEMY_COMBATANT(slot).stats.max_hp >> 1);
-                Battle_SetSlotPending(slot);
-            }
+            TURN_REGEN_ENEMY(
+                slot, if (ENEMY_COMBATANT(slot).status & STATUS_UNK_0) {
+                    ENEMY_COMBATANT(slot).header.mode       = 6;
+                    ENEMY_COMBATANT(slot).header.step       = 5;
+                    ENEMY_COMBATANT(slot).pick              = 0;
+                    ENEMY_COMBATANT(slot).sub_step          = 0;
+                    ENEMY_COMBATANT(slot).turn.target_flags = BATTLE_HIT_HP | BATTLE_HIT_HP_LANDED;
+                    ENEMY_COMBATANT(slot).turn.hp_change    = -(ENEMY_COMBATANT(slot).stats.max_hp >> 1);
+                    Battle_SetSlotPending(slot);
+                });
         }
     }
     return D_801463C2 != 0;
