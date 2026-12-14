@@ -1,5 +1,6 @@
 /* The action queue: queueing and committing a command, the random picks and the action sound. */
 #include "battle_15.h"
+#include "hooks/mods.h"
 
 static u8   Battle_PickRandomPartySlot(u8 excluded_slot);
 static u8   Battle_PickRandomTarget(u8 excluded_slot);
@@ -383,7 +384,9 @@ MATCH void Battle_StartHitEffect(void) {
 MATCH void Battle_InitEncounter(void) {
     if (BATTLE_IS_SCRIPTED()) {
         Battle_LoadScriptedEncounter();
+        (void)HOOK_EVENT(HOOK_ENEMIES_READY, g_Battle.encounter);
         return;
     }
     Battle_InitEnemies();
+    (void)HOOK_EVENT(HOOK_ENEMIES_READY, g_Battle.encounter);
 }

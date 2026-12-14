@@ -1,5 +1,6 @@
 /* The turn order: who can act, the order of a round and the target stepping. */
 #include "battle_03.h"
+#include "hooks/mods.h"
 
 static u32 Battle_FindLevelThreshold(u8 compare_value, u32 side);
 static u8  Battle_IsBattlerAble(u32 battler_index);
@@ -138,7 +139,8 @@ MATCH u8 Battle_FlagPreemptiveTurns(void) {
     count = 0u;
     index = 0u;
     while ((u8)index < 3u) {
-        if ((Battle_CanBattlerAct((u8)index) != 0u) && (Battle_IsPartyAgilityHigh((u8)index, total, maximum) != 0u)) {
+        if ((Battle_CanBattlerAct((u8)index) != 0u) &&
+            (HOOK_VALUE(HOOK_PREEMPTIVE_TURN, Battle_IsPartyAgilityHigh((u8)index, total, maximum), (u8)index) != 0u)) {
             g_Game.members[(u8)index].u.turn.action_flags.value |= BATTLER_ACTION_PREEMPTIVE_TURN;
             count += 1u;
         }
@@ -171,7 +173,8 @@ MATCH u8 Battle_FlagPreemptiveTurns(void) {
 
     index = 3u;
     while ((u8)index < 11u) {
-        if ((Battle_CanBattlerAct((u8)index) != 0u) && (Battle_IsEnemyAgilityHigh((u8)index, total, maximum) != 0u)) {
+        if ((Battle_CanBattlerAct((u8)index) != 0u) &&
+            (HOOK_VALUE(HOOK_PREEMPTIVE_TURN, Battle_IsEnemyAgilityHigh((u8)index, total, maximum), (u8)index) != 0u)) {
             u32 slot;
 
             slot = (u8)index - 3u;
