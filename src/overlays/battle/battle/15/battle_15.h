@@ -282,6 +282,9 @@ ASSERT_SIZE(BattleSelectionState, 0xa5);
  * the retail `lui`/`sw` pairs; the address is an `alias:true` row of the image's table in config/symbols/<image>.toml. */
 FAKE_ALIAS_DECL(uptr g_BattleWorkCell);
 
+#define BATTLE_SELECTION_EFFECT_GROUP_COUNT 2
+extern BattleSelectionEffectModeHandlers D_800969C4[BATTLE_SELECTION_EFFECT_GROUP_COUNT];
+
 /* D_80096994 */
 extern BattleEffectStepHandlers      g_BattleGeneIconStepHandlers;
 extern BattleEffectStepHandlers      D_800969A0;
@@ -1125,12 +1128,11 @@ static inline void Battle_SetSelectionFlag(u32 flag) {
     Battle_MarkDamageApplied();
 }
 
-/* Run the handler quad at offset with the spad step. */
-static inline void BattleRunHandlerQuad(s32 offset) {
+static inline void Battle_RunSelectionEffect(const BattleSelectionEffectModeHandlers* table) {
     BattleSelectionEffectModeHandlers handlers;
     PartyMember*                      work;
 
-    handlers = *(BattleSelectionEffectModeHandlers*)((Callback*)&g_BattleCommandGridIconStepHandlers + offset);
+    handlers = *table;
     handlers.modes[SELF(PartyMember)->header.mode]();
     work = SELF(PartyMember);
     if ((work->header.flags != 0u) && (work->header.mode != 0u)) {
