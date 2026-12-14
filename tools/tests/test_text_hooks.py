@@ -24,8 +24,8 @@ SaveData g_SaveData;
 u8 g_TextVariables[16][32];
 const u8 g_NumberRowShades[32] = {0};
 const u8 g_TextRowShades[20] = {0};
-u16 D_80145ACA, D_80145ACC, D_80145ACE;
-u8 D_80145AD0;
+u16 g_UITextCursorX, g_UITextCursorY, g_UITextLineStartX;
+u8 g_UITextCursorStyle;
 static SPRT sprite;
 u8* g_GfxPrimCursor = (u8*)&sprite;
 static int draws, sprites, slots, inserts;
@@ -97,7 +97,7 @@ int main(void) {
     g_TextVariables[1][0] = 'B';
     assert(UI_TextDrawAt(10, 20, text) == text + sizeof(text));
     assert(draws == 4 && sprites == 1 && inserts == 1);
-    assert(D_80145ACA == 42 && D_80145ACC == 21);
+    assert(g_UITextCursorX == 42 && g_UITextCursorY == 21);
     return 0;
 }
 """

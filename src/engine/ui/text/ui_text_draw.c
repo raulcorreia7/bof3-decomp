@@ -2,7 +2,7 @@
 #include "engine/slus/slus.h"
 #include "hooks/text.h"
 
-/* Seeds the text cursor (current x at D_80145ACA, current y at D_80145ACC = y + 1, line-start x at D_80145ACE = x, state byte D_80145AD0 = 0) and prints the record with UI_TextDrawGlyphs(palette, byte_count, text). */
+/* Seed the retail cursor one pixel below the requested origin. */
 #if HOOKS_ENABLED
 /* func_8014F800 */
 MATCH void UI_TextDraw(s16 x, s16 y, s32 palette, u32 byte_count, u8* text) {
@@ -12,10 +12,10 @@ MATCH void UI_TextDraw(s16 x, s16 y, s32 palette, u32 byte_count, u8* text) {
 #endif
 
 MATCH void UI_TextDrawCell(TextPen* pen, s16 x, s16 y, s32 palette, u32 byte_count, u8* text) {
-    D_80145ACA = x;
-    D_80145ACE = x;
-    D_80145ACC = y + 1;
-    D_80145AD0 = 0;
+    g_UITextCursorX     = x;
+    g_UITextLineStartX  = x;
+    g_UITextCursorY     = y + 1;
+    g_UITextCursorStyle = 0;
     UI_TextDrawRun(pen, palette, byte_count, text);
 }
 
@@ -23,7 +23,7 @@ MATCH void UI_TextDrawCell(TextPen* pen, s16 x, s16 y, s32 palette, u32 byte_cou
 #if HOOKS_ENABLED
 /* func_8014F84C */
 MATCH u8* UI_TextDrawGlyphs(u8 palette, u8 byte_count, u8* text) {
-    TEXT_PEN(D_80145ACE, 12);
+    TEXT_PEN(g_UITextLineStartX, 12);
     return UI_TextDrawRun(pen, palette, byte_count, text);
 }
 #endif
@@ -63,19 +63,20 @@ MATCH u8* UI_TextDrawRun(TextPen* pen, u8 palette, u8 byte_count, u8* text) {
                 break;
             case STRING_NEWLINE:
                 TextNewline(pen);
-                D_80145ACA = D_80145ACE;
-                D_80145ACC += 0xC;
+                g_UITextCursorX = g_UITextLineStartX;
+                g_UITextCursorY += 0xC;
                 break;
             case STRING_NUM:
                 str++;
-                if (!TextPlace(pen, D_80145ACA, D_80145ACC, *str, HOOK_TEXT_NUMBER, current_palette, str - 1)) {
+                if (!TextPlace(pen, g_UITextCursorX, g_UITextCursorY, *str, HOOK_TEXT_NUMBER, current_palette,
+                               str - 1)) {
                     (GFX_CURSOR(SPRT))->u0 = (((*str + 91) % 21) * 12);
                     glyph_y                = ((*str + 0x5B) / 21) * 0xC;
                     (GFX_CURSOR(SPRT))->v0 = (shade + glyph_y);
                     setWH((GFX_CURSOR(SPRT)), 8, height);
-                    UI_TextQueueGlyph(TextX(pen, D_80145ACA), TextY(pen, D_80145ACC), clut, shade);
+                    UI_TextQueueGlyph(TextX(pen, g_UITextCursorX), TextY(pen, g_UITextCursorY), clut, shade);
                 }
-                D_80145ACA += 8;
+                g_UITextCursorX += 8;
                 break;
             case STRING_VAR:
                 str++;
@@ -83,20 +84,20 @@ MATCH u8* UI_TextDrawRun(TextPen* pen, u8 palette, u8 byte_count, u8* text) {
                 UI_TextDrawRun(pen, current_palette & BYTE_MASK, TEXT_VARIABLE_LENGTH, &g_TextVariables[*str][0]);
                 break;
             case STRING_SPACE:
-                (void)TextPlace(pen, D_80145ACA, D_80145ACC, *str, HOOK_TEXT_NORMAL, current_palette, str);
-                D_80145ACA += 8;
+                (void)TextPlace(pen, g_UITextCursorX, g_UITextCursorY, *str, HOOK_TEXT_NORMAL, current_palette, str);
+                g_UITextCursorX += 8;
                 break;
             case STRING_END:
                 break;
             default:
-                if (!TextPlace(pen, D_80145ACA, D_80145ACC, *str, HOOK_TEXT_NORMAL, current_palette, str)) {
+                if (!TextPlace(pen, g_UITextCursorX, g_UITextCursorY, *str, HOOK_TEXT_NORMAL, current_palette, str)) {
                     (GFX_CURSOR(SPRT))->u0 = (((*str - '0') % 31) * 8);
                     glyph_y                = (((*str - '0') / 31) * 0xC) + 0x48;
                     (GFX_CURSOR(SPRT))->v0 = (shade + glyph_y);
                     setWH((GFX_CURSOR(SPRT)), 8, height);
-                    UI_TextQueueGlyph(TextX(pen, D_80145ACA), TextY(pen, D_80145ACC), clut, shade);
+                    UI_TextQueueGlyph(TextX(pen, g_UITextCursorX), TextY(pen, g_UITextCursorY), clut, shade);
                 }
-                D_80145ACA += 8;
+                g_UITextCursorX += 8;
                 break;
         }
         str++;
