@@ -108,7 +108,9 @@ enum HookId {
     HOOK_FISHING_TRADE     = 289,
     HOOK_FAIRY_ROOM_NEWS   = 290,
     HOOK_DISH_SCORE        = 291,
-    HOOK_WOODCHOP_RESULT   = 292
+    HOOK_WOODCHOP_RESULT   = 292,
+    HOOK_BGM_TRACK         = 320,
+    HOOK_SE_PLAY           = 321
 };
 
 enum HookFixId {
@@ -306,9 +308,9 @@ enum HookStat {
 #define HOOK_UPDATE(id, lvalue, ...) ((void)0)
 #endif
 #elif PSX_ABI
-#define HOOK_UPDATE(id, lvalue, context...) ((lvalue) = HOOK_VALUE(id, lvalue, context))
+#define HOOK_UPDATE(id, lvalue, context...) ((lvalue) = HOOK_VALUE(id, lvalue, ##context))
 #else
-#define HOOK_UPDATE(id, lvalue, ...) ((lvalue) = HOOK_VALUE(id, lvalue, __VA_ARGS__))
+#define HOOK_UPDATE(id, lvalue, ...) ((lvalue) = HOOK_VALUE(id, lvalue, ##__VA_ARGS__))
 #endif
 
 #endif /* HOOKS_MODS_H */
