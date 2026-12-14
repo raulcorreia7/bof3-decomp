@@ -1,4 +1,5 @@
 #include "shisu_00.h"
+#include "hooks/mods.h"
 
 static void Shisu_CountIngredients(void);
 static s32  Shisu_GetToppingSize(void);
@@ -103,6 +104,7 @@ MATCH void Shisu_End(void) {
         Item_Remove(ITEM_CATEGORY_ITEM, ITEM_HORSERADISH, g_ShisuIngredients.used[3], 0);
         g_ScenarioState.sub_step = 0x14;
         Shisu_ScoreDish();
+        (void)HOOK_EVENT(HOOK_DISH_SCORE, g_ShisuDishScore);
         if (g_ShisuDishScore >= 0x33) {
             g_ScriptVars[3] = 2;
             if (g_ShisuDishScore < 0x5A) {

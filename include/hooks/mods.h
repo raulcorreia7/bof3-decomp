@@ -103,7 +103,12 @@ enum HookId {
     HOOK_DIALOGUE_CHOICE   = 227,
     HOOK_MENU_OPEN         = 256,
     HOOK_GAME_LOADED       = 257,
-    HOOK_GAME_SAVED        = 258
+    HOOK_GAME_SAVED        = 258,
+    HOOK_FISHING_CATCH     = 288,
+    HOOK_FISHING_TRADE     = 289,
+    HOOK_FAIRY_ROOM_NEWS   = 290,
+    HOOK_DISH_SCORE        = 291,
+    HOOK_WOODCHOP_RESULT   = 292
 };
 
 enum HookFixId {
