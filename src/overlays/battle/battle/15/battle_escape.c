@@ -182,6 +182,7 @@ MATCH static void Battle_FailEscape(void) {
     u8 flags;
 
     if (g_AreaCameraMoving == 0) {
+        (void)HOOK_EVENT(HOOK_ESCAPE_RESULT, 0);
         Battle_BuildTurnOrder();
         i = 0;
         while (i < g_Battle.party_count) {
@@ -216,6 +217,7 @@ MATCH static void Battle_SucceedEscape(void) {
     volatile u8* cell;
 
     if (g_AreaCameraMoving == 0) {
+        (void)HOOK_EVENT(HOOK_ESCAPE_RESULT, 1);
         count = 0;
         Area_ScrollAdvance(Area_HeightSample(g_AreaScrollTargetCoordX.fixed, g_AreaScrollTargetCoordY.fixed));
         do {
