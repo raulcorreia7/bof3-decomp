@@ -255,9 +255,11 @@ def md_table(table: list[dict]) -> str:
                 )
             )
     widths = [max(len(r[i]) for r in [head, *body]) for i in range(len(head))]
-    line = lambda r: "| " + " | ".join(c.ljust(w) for c, w in zip(r, widths)) + " |"
-    sep = "| " + " | ".join("-" * w for w in widths) + " |"
-    return "\n" + "\n".join([line(head), sep, *map(line, body)]) + "\n\n"
+    lines = [
+        "| " + " | ".join(c.ljust(w) for c, w in zip(r, widths, strict=True)) + " |"
+        for r in [head, ["-" * w for w in widths], *body]
+    ]
+    return "\n" + "\n".join(lines) + "\n\n"
 
 
 def splice(text: str, begin: str, end: str, body: str) -> str:
