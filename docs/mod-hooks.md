@@ -1,11 +1,15 @@
 # Mod hooks
 
-`include/hooks/mods.h` declares three default-off hooks a host such as a PC port can define:
+`include/hooks/mods.h` declares four default-off hook kinds a host such as a PC port can define:
 
 - `HOOK_VALUE(id, value, context...)` filters a value where the game computes it and returns the
   value, possibly changed, in the value's own type. The default is `value`.
 - `HOOK_EVENT(id, context...)` notifies a lifecycle point. A nonzero result cancels where the site
   allows it; the default is `0`. Statement sites cast it to `void`.
+- `HOOK_FIX(id)` selects a retail fix (`enum HookFixId`) at run time; the default is `0`.
+  `HOOK_FIX_DO(id, statement)` runs a fix's statement only then, and a matching build drops it. Code a
+  fix needs beyond one statement is a `DECOMP_<NAME>` macro in the hook header of its subsystem
+  (`hooks/gameplay.h`), defined to the original expression when `MATCHING`.
 - `HOOK_FUNC(id, type, args...)` and `HOOK_FUNC_VOID(id, args...)` open a function: when the host's
   `HOOK_FUNC_CALL` handles `id` (`enum HookFuncId`), the function returns the handler's result. A
   matching build drops them.
@@ -24,45 +28,76 @@ build drops `HOOK_UPDATE` entirely.
 This page lists every site. `tools/checks/mod_hooks.py` (gate check `mod-hooks`) fails when an
 `Item_Add`, `Party_AddZenny` or `Game_RewardZenny` call or a `g_SaveData.zenny` write is missing
 from the inventory below, or when a row classified as a reward loses its hook.
-`tools/harness/mod_hooks_prelude.h` defines both hooks as identity stubs for a native compile check.
+`tools/harness/mod_hooks_prelude.h` defines the hooks as identity stubs for a native compile check.
 
 ## Ids
 
-| Id                                                                    | Kind                  | Value                                     | Context                                                       |
-| --------------------------------------------------------------------- | --------------------- | ----------------------------------------- | ------------------------------------------------------------- |
-| `HOOK_REWARD_EXP`                                                     | value                 | EXP                                       | `enum HookSource`                                             |
-| `HOOK_REWARD_ZENNY`                                                   | value                 | zenny                                     | `enum HookSource`                                             |
-| `HOOK_REWARD_ITEM_COUNT`                                              | value                 | item count                                | source, category, id                                          |
-| `HOOK_LIMIT_DAMAGE`, `_HP`, `_AP`, `_STAT`, `_ZENNY`, `_EXP`, `_ITEM` | value                 | a clamp's ceiling                         | —                                                             |
-| `HOOK_DAMAGE`                                                         | value                 | computed damage, before the clamp         | attacker, target, element                                     |
-| `HOOK_HIT_HP`, `HOOK_HIT_AP`                                          | value (`HOOK_UPDATE`) | the queued hit's change, before the clamp | target                                                        |
-| `HOOK_STATUS`                                                         | value                 | status bits about to be inflicted         | target                                                        |
-| `HOOK_DROP_CHANCE`                                                    | value                 | drop chance, 0–255 against a byte roll    | enemy type, drop slot                                         |
-| `HOOK_AP_COST`                                                        | value                 | an ability's AP cost                      | character, ability                                            |
-| `HOOK_ENCOUNTER`                                                      | value                 | steps a random battle needs               | steps walked                                                  |
-| `HOOK_PRICE_BUY`, `HOOK_PRICE_SELL`                                   | value                 | price                                     | category, id                                                  |
-| `HOOK_LEVEL_UP`                                                       | value                 | one stat's gain                           | character, level, `enum HookStat`                             |
-| `HOOK_STATS`                                                          | event                 | —                                         | the `Character*` after its stats are rebuilt; may be edited   |
-| `HOOK_BATTLE_BEFORE`                                                  | event                 | —                                         | encounter index                                               |
-| `HOOK_BATTLE_START`, `HOOK_ROUND_START`, `HOOK_ROUND_END`             | event                 | —                                         | —                                                             |
-| `HOOK_TURN_START`, `HOOK_TURN_END`                                    | event                 | —                                         | acting battler                                                |
-| `HOOK_ENEMY_SPAWN`                                                    | event                 | —                                         | enemy slot; `g_BattleEnemyBattlers[slot]` may be edited       |
-| `HOOK_ENEMY_DEFEATED`                                                 | event                 | —                                         | battler slot                                                  |
-| `HOOK_BATTLE_END`                                                     | event                 | —                                         | 1 victory, 2 defeat, 3 escape or scripted exit                |
-| `HOOK_FIELD_STEP`                                                     | event                 | —                                         | the step counter                                              |
-| `HOOK_ITEM_USE`                                                       | event                 | —                                         | user (`HOOK_USER_FIELD` outside battle), target, category, id |
-| `HOOK_LEARN_CHANCE`                                                   | value                 | Examine learn denominator (`1` = always)  | tier, ability                                                 |
-| `HOOK_STEAL_CHANCE`                                                   | value                 | steal/pilfer threshold (0–256)            | enemy slot, `0` steal / `1` pilfer                            |
-| `HOOK_ESCAPE_CHANCE`                                                  | value                 | escape threshold (0–64)                   | attempts                                                      |
-| `HOOK_FISHING_TENSION`                                                | value                 | snap frame threshold                      | `0` left (slack) / `1` right (tight)                          |
-| `HOOK_HIT_CHANCE`                                                     | value                 | hit/evasion threshold (0–100)             | attacker, target, `0` accuracy / `1` evasion                  |
-| `HOOK_CRIT_CHANCE`                                                    | value                 | crit/reprisal threshold (0–100)           | battler, `0` critical / `1` reprisal                          |
-| `HOOK_DRAGON_AP_COST`                                                 | value                 | per-round dragon AP upkeep                | battler, dragon form                                          |
-| `HOOK_MASTER_LEVELS`                                                  | value                 | required levels under master              | master id, skill slot (`0xFF` special)                        |
-| `HOOK_FAIRY_TICK`                                                     | event                 | —                                         | after the fairy village battle tick                           |
-| `HOOK_AREA_ENTER`                                                     | event                 | —                                         | area id, previous area id                                     |
-| `HOOK_ABILITY_USE`                                                    | event                 | —                                         | caster (`HOOK_USER_FIELD` outside battle), target, ability    |
-| `HOOK_DESERT_WATER`                                                   | value                 | water reserve drain per step (`3` / `1`)  | —                                                             |
+`config/hooks.toml` is the one list of hooks: one row per id with its kind, value, context and the Port
+setting that drives it. `tools/checks/mod_hooks.py --write` generates the id enums in `include/hooks/mods.h`
+and the table below from it.
+
+<!-- Generated by tools/checks/mod_hooks.py --write from config/hooks.toml. -->
+
+| Id                                 | Kind                  | Value                                                                 | Context                                                     | Setting                       |
+| ---------------------------------- | --------------------- | --------------------------------------------------------------------- | ----------------------------------------------------------- | ----------------------------- |
+| `HOOK_REWARD_EXP`                  | value                 | EXP                                                                   | enum HookSource                                             | `cheats.exp_multiplier`       |
+| `HOOK_REWARD_ZENNY`                | value                 | zenny                                                                 | enum HookSource                                             | `cheats.zenny_multiplier`     |
+| `HOOK_REWARD_ITEM_COUNT`           | value                 | item count                                                            | source, category, id                                        | `cheats.item_multiplier`      |
+| `HOOK_LIMIT_DAMAGE`                | value                 | a clamp's ceiling                                                     | —                                                           | —                             |
+| `HOOK_LIMIT_HP`                    | value                 | a clamp's ceiling                                                     | —                                                           | —                             |
+| `HOOK_LIMIT_AP`                    | value                 | a clamp's ceiling                                                     | —                                                           | —                             |
+| `HOOK_LIMIT_STAT`                  | value                 | a clamp's ceiling                                                     | —                                                           | —                             |
+| `HOOK_LIMIT_ZENNY`                 | value                 | a clamp's ceiling                                                     | —                                                           | —                             |
+| `HOOK_LIMIT_EXP`                   | value                 | a clamp's ceiling                                                     | —                                                           | —                             |
+| `HOOK_LIMIT_ITEM`                  | value                 | a clamp's ceiling                                                     | —                                                           | —                             |
+| `HOOK_DAMAGE`                      | value                 | computed damage, before the clamp                                     | attacker, target, element                                   | —                             |
+| `HOOK_HIT_HP`                      | value (`HOOK_UPDATE`) | the queued hit's change, before the clamp                             | target                                                      | —                             |
+| `HOOK_HIT_AP`                      | value (`HOOK_UPDATE`) | the queued hit's change, before the clamp                             | target                                                      | —                             |
+| `HOOK_STATUS`                      | value                 | status bits about to be inflicted                                     | target                                                      | —                             |
+| `HOOK_DROP_CHANCE`                 | value                 | drop chance, 0–255 against a byte roll                                | enemy type, drop slot                                       | `cheats.drop_rate_multiplier` |
+| `HOOK_AP_COST`                     | value                 | an ability's AP cost                                                  | character, ability                                          | —                             |
+| `HOOK_ENCOUNTER`                   | value                 | steps a random battle needs                                           | steps walked                                                | —                             |
+| `HOOK_PRICE_BUY`                   | value                 | price                                                                 | category, id                                                | —                             |
+| `HOOK_PRICE_SELL`                  | value                 | price                                                                 | category, id                                                | —                             |
+| `HOOK_LEVEL_UP`                    | value                 | one stat's gain                                                       | character, level, enum HookStat                             | —                             |
+| `HOOK_STATS`                       | event                 | —                                                                     | the Character* after its stats are rebuilt; may be edited   | —                             |
+| `HOOK_BATTLE_BEFORE`               | event                 | —                                                                     | encounter index                                             | —                             |
+| `HOOK_BATTLE_START`                | event                 | —                                                                     | —                                                           | —                             |
+| `HOOK_ROUND_START`                 | event                 | —                                                                     | —                                                           | —                             |
+| `HOOK_ROUND_END`                   | event                 | —                                                                     | —                                                           | —                             |
+| `HOOK_TURN_START`                  | event                 | —                                                                     | acting battler                                              | —                             |
+| `HOOK_TURN_END`                    | event                 | —                                                                     | acting battler                                              | —                             |
+| `HOOK_ENEMY_SPAWN`                 | event                 | —                                                                     | enemy slot; g_BattleEnemyBattlers[slot] may be edited       | —                             |
+| `HOOK_ENEMY_DEFEATED`              | event                 | —                                                                     | battler slot                                                | —                             |
+| `HOOK_BATTLE_END`                  | event                 | —                                                                     | 1 victory, 2 defeat, 3 escape or scripted exit              | —                             |
+| `HOOK_FIELD_STEP`                  | event                 | —                                                                     | the step counter                                            | —                             |
+| `HOOK_ITEM_USE`                    | event                 | —                                                                     | user (HOOK_USER_FIELD outside battle), target, category, id | —                             |
+| `HOOK_TEXT_GET`                    | event                 | ignored                                                               | source, family, group, slot, area                           | —                             |
+| `HOOK_TEXT_ADVANCE`                | value                 | 8 pixels                                                              | glyph, style, source                                        | —                             |
+| `HOOK_TEXT_WRAP`                   | value                 | 0                                                                     | x, y, left, style, source                                   | —                             |
+| `HOOK_TEXT_DRAW`                   | event                 | 0                                                                     | x, y, glyph, style, palette, source, layer                  | —                             |
+| `HOOK_LEARN_CHANCE`                | value                 | Examine learn denominator (1 = always)                                | tier, ability                                               | —                             |
+| `HOOK_STEAL_CHANCE`                | value                 | steal/pilfer threshold (0–256)                                        | enemy slot, 0 steal / 1 pilfer                              | —                             |
+| `HOOK_ESCAPE_CHANCE`               | value                 | escape threshold (0–64)                                               | attempts                                                    | —                             |
+| `HOOK_FISHING_TENSION`             | value                 | snap frame threshold                                                  | 0 left (slack) / 1 right (tight)                            | —                             |
+| `HOOK_HIT_CHANCE`                  | value                 | hit/evasion threshold (0–100)                                         | attacker, target, 0 accuracy / 1 evasion                    | —                             |
+| `HOOK_CRIT_CHANCE`                 | value                 | crit/reprisal threshold (0–100)                                       | battler, 0 critical / 1 reprisal                            | —                             |
+| `HOOK_DRAGON_AP_COST`              | value                 | per-round dragon AP upkeep                                            | battler, dragon form                                        | —                             |
+| `HOOK_MASTER_LEVELS`               | value                 | required levels under master                                          | master id, skill slot (0xFF special)                        | —                             |
+| `HOOK_FAIRY_TICK`                  | event                 | —                                                                     | after the fairy village battle tick                         | —                             |
+| `HOOK_AREA_ENTER`                  | event                 | —                                                                     | area id, previous area id                                   | —                             |
+| `HOOK_ABILITY_USE`                 | event                 | —                                                                     | caster (HOOK_USER_FIELD outside battle), target, ability    | —                             |
+| `HOOK_DESERT_WATER`                | value                 | water reserve drain per step (3 / 1)                                  | —                                                           | —                             |
+| `HOOK_FIX_ITEM_ROLLBACK`           | fix                   | a queued item cancelled into a row another item now holds is restored | —                                                           | `gameplay.fix_item_rollback`  |
+| `HOOK_FUNC_BATTLE_CALC_DAMAGE`     | func                  | s16                                                                   | attacker, target, element                                   | —                             |
+| `HOOK_FUNC_BATTLE_ROLL_DROPS`      | func                  | void                                                                  | enemy_slot                                                  | —                             |
+| `HOOK_FUNC_BATTLE_LEARN_SKILL`     | func                  | s32                                                                   | —                                                           | —                             |
+| `HOOK_FUNC_ITEM_ADD`               | func                  | bool                                                                  | category, item_id, amount                                   | —                             |
+| `HOOK_FUNC_CHAR_APPLY_LEVEL_UPS`   | func                  | void                                                                  | char_id, new_level                                          | —                             |
+| `HOOK_FUNC_BATTLE_TRY_ESCAPE`      | func                  | void                                                                  | —                                                           | —                             |
+| `HOOK_FUNC_AREA_ENCOUNTER_CAN_RUN` | func                  | s32                                                                   | —                                                           | —                             |
+
+<!-- End of the generated hook ids. -->
 
 Sources (`enum HookSource`): `SOURCE_BATTLE`, `SOURCE_CHEST`, `SOURCE_PICKUP`, `SOURCE_SEARCH`,
 `SOURCE_EVENT`, `SOURCE_CASINO`, `SOURCE_MINIGAME`, `SOURCE_FISHING`, `SOURCE_FAIRY`,

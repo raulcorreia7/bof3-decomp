@@ -16,7 +16,7 @@ MATCH u8 Battle_RestoreItem(u32 counter_index, u32 packed_value) {
     counter_ptr   = counter_table + (counter_index & BYTE_MASK);
     counter       = *counter_ptr;
     /* Unequipping gear can reuse a row vacated by a queued item. */
-    if (HOOK_FIX_BATTLE_ITEM_ROLLBACK() && counter != 0 &&
+    if (HOOK_FIX(HOOK_FIX_ITEM_ROLLBACK) && counter != 0 &&
         g_ItemCategoryIds[table_index][counter_index & BYTE_MASK] != (packed_value & BYTE_MASK)) {
         return DECOMP_RESTORE_DISPLACED_ITEM(table_index, packed_value & BYTE_MASK);
     }
