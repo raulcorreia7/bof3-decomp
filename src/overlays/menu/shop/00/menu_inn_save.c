@@ -1,4 +1,5 @@
 /* The inn menu and its rest steps, and the save menu steps that follow. */
+#include "hooks/mods.h"
 #include "shop_00.h"
 
 /* Mode table for the shop's current menu state, indexed by the shared shop-state byte g_MenuStep.sub_step. */
@@ -631,6 +632,7 @@ MATCH void Menu_SaveOverwriteSlot(void) {
                 g_MenuStep.state = 0xC;
                 D_80148654       = 0x3C;
                 D_801E60F0       = 2;
+                HOOK_EVENT(HOOK_GAME_SAVED);
                 return;
             }
         }
@@ -810,6 +812,7 @@ MATCH void Menu_SaveCreateSlot(void) {
                 g_MenuStep.state = 0xC;
                 D_80148654       = 0x3C;
                 D_801E60F0       = 2;
+                HOOK_EVENT(HOOK_GAME_SAVED);
                 return;
             }
         }
