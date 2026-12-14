@@ -1,5 +1,6 @@
 """Exercise the native renderer with aliased slots, an insert and a two-byte glyph."""
 
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -8,6 +9,7 @@ import pytest
 
 from bof3.core.paths import ROOT
 from build.native import emit_host_psyq_headers
+from checks.names import tag_mismatches
 
 PROBE = r"""
 #include <assert.h>
@@ -130,3 +132,18 @@ def test_text_hooks_preserve_script_and_apply_layout_to_fallback(
         check=True,
     )
     subprocess.run([str(exe)], check=True)
+
+
+def test_only_draw_adapters_use_the_hook_tag() -> None:
+    """Every HOOK definition in the text module must have a retail UI entry point."""
+    folder = "src/engine/ui/text"
+    header = (ROOT / "include/hooks/text.h").read_text()
+    adapters = set(re.findall(r"^#define (HOOK_\w+)\(.*?\)\s+UI_\w+\(", header, re.M))
+    definitions = set()
+    for path in (ROOT / folder).glob("*.c"):
+        definitions.update(
+            tag_mismatches(
+                path.read_text(), str(path.relative_to(ROOT)), {folder: {"UI"}}
+            )
+        )
+    assert definitions == adapters
