@@ -168,7 +168,7 @@ u8 g_ScriptVars[4];
 u8 g_AreaDrawMode;
 u16 g_ActorFacingAngles[8];
 Actor* g_CurrentActor;
-u8 D_801F6BB0[16] = {[0x0B] = 3};
+u8 g_AreaBlackShipMarkerSpawn[16] = {[0x0B] = 3};
 static AreaDefRow marker_row = {{0, 0, 0, 0x20}};
 static AreaLoad black_ship = {.def_rows = &marker_row};
 #undef g_AreaLoads
