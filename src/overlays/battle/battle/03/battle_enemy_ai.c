@@ -346,11 +346,33 @@ MATCH static u8 Battle_PickFormationTarget(void) {
         case 1:
             return 0;
         case BATTLE_TWO_TARGET_COUNT:
+            PORT(if (g_SaveData.party.formation >= ARRAY_COUNT(s_BattlePartialPartyTargetWeights)) {
+                for (index = 0; index < BATTLE_TWO_TARGET_COUNT; index++) {
+                    if (!Battle_SlotIsBlocked(index)) {
+                        total++;
+                    }
+                }
+                if (total == 0) {
+                    return BATTLE_TWO_TARGET_COUNT;
+                }
+                pick = RANDOM_MOD(total);
+                for (index = 0; index < BATTLE_TWO_TARGET_COUNT; index++) {
+                    if (Battle_SlotIsBlocked(index)) {
+                        continue;
+                    }
+                    running++;
+                    if (pick < running) {
+                        return index;
+                    }
+                }
+                return index;
+            })
             for (index = 0; index < BATTLE_TWO_TARGET_COUNT; index++) {
                 if (!Battle_SlotIsBlocked(index)) {
                     total += s_BattlePartialPartyTargetWeights[g_SaveData.party.formation][index];
                 }
             }
+            PORT(if (total == 0) { return BATTLE_TWO_TARGET_COUNT; })
             pick = RANDOM_MOD(total);
             for (index = 0; index < BATTLE_TWO_TARGET_COUNT; index++) {
                 if (Battle_SlotIsBlocked(index)) {
@@ -363,11 +385,33 @@ MATCH static u8 Battle_PickFormationTarget(void) {
             }
             return index;
         case BATTLE_THREE_TARGET_COUNT:
+            PORT(if (g_SaveData.party.formation >= ARRAY_COUNT(s_BattleFullPartyTargetWeights)) {
+                for (index = 0; index < BATTLE_THREE_TARGET_COUNT; index++) {
+                    if (!Battle_SlotIsBlocked(index)) {
+                        total++;
+                    }
+                }
+                if (total == 0) {
+                    return BATTLE_THREE_TARGET_COUNT;
+                }
+                pick = RANDOM_MOD(total);
+                for (index = 0; index < BATTLE_THREE_TARGET_COUNT; index++) {
+                    if (Battle_SlotIsBlocked(index)) {
+                        continue;
+                    }
+                    running++;
+                    if (pick < running) {
+                        return index;
+                    }
+                }
+                return index;
+            })
             for (index = 0; index < BATTLE_THREE_TARGET_COUNT; index++) {
                 if (!Battle_SlotIsBlocked(index)) {
                     total += s_BattleFullPartyTargetWeights[g_SaveData.party.formation][index];
                 }
             }
+            PORT(if (total == 0) { return BATTLE_THREE_TARGET_COUNT; })
             pick = RANDOM_MOD(total);
             for (index = 0; index < BATTLE_THREE_TARGET_COUNT; index++) {
                 if (Battle_SlotIsBlocked(index)) {
