@@ -319,11 +319,10 @@ MATCH void Game_MenuReturn(void) {
     if (*request != 0u) {
         pending  = &g_SaveData.return_point.pending;
         *request = 0u;
-        if ((*pending == 0u) &&
-            HOOK_VALUE(HOOK_CAN_CAMP,
-                       ((g_GameRequestFlags & AREA_LOAD_FLAG_WORLD_MAP) ||
-                        (LOHU(g_GameAreaId) == AREA_ID_DESERT_OF_DEATH_MAP)),
-                       LOHU(g_GameAreaId))) {
+        if ((*pending == 0u) && HOOK_VALUE(HOOK_CAN_CAMP,
+                                           ((g_GameRequestFlags & AREA_LOAD_FLAG_WORLD_MAP) ||
+                                            (LOHU(g_GameAreaId) == AREA_ID_DESERT_OF_DEATH_MAP)),
+                                           LOHU(g_GameAreaId))) {
             *pending                        = 1u;
             g_SaveData.return_point.x       = g_Game.members[0].pos.x.fixed;
             g_SaveData.return_point.y       = g_Game.members[0].pos.y.fixed;
