@@ -1,4 +1,5 @@
 #include "commu00_00.h"
+#include "hooks/mods.h"
 
 static void Fairy_RaiseType4BaseLevel(void);
 
@@ -72,7 +73,7 @@ MATCH static void Fairy_AddRooms(void) {
         index = D_801455C0 + 1;
         if (g_GameAreaId >= index) {
             do {
-                type = D_801F2458[index];
+                type = HOOK_VALUE(HOOK_FAIRY_ROOM_NEWS, D_801F2458[index], index);
                 if (type == 4) {
                     if (!(flags & 1)) {
                         FAIRY_UPDATES_BYTES[g_FairyVillageUpdateCount << 1] = type;

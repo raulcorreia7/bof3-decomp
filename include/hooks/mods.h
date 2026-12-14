@@ -74,7 +74,12 @@ enum HookId {
     HOOK_FAIRY_TICK        = 44,
     HOOK_AREA_ENTER        = 45,
     HOOK_ABILITY_USE       = 46,
-    HOOK_DESERT_WATER      = 47
+    HOOK_DESERT_WATER      = 47,
+    HOOK_FISHING_CATCH     = 288,
+    HOOK_FISHING_TRADE     = 289,
+    HOOK_FAIRY_ROOM_NEWS   = 290,
+    HOOK_DISH_SCORE        = 291,
+    HOOK_WOODCHOP_RESULT   = 292
 };
 
 enum HookFixId {

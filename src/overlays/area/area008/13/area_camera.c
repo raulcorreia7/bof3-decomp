@@ -1,4 +1,5 @@
 #include "area008_13.h"
+#include "hooks/mods.h"
 
 /* func_801F42D4 */
 MATCH static void Area_AnswerPickMessageScript(void) {
@@ -29,6 +30,7 @@ MATCH static void Area_SetCellCodes(void) {
 MATCH static void Area_ShowMasterTestFailed(void) {
     TEXT_Format(g_TextVariables[0], g_AreaScoreFormat, g_ScriptVars[3] & 0x7F);
     MESSAGE_START_WAIT(MSG_AREA008_MASTER_TEST_FAILED);
+    (void)HOOK_EVENT(HOOK_WOODCHOP_RESULT, g_ScriptVars[3] & 0x7F, 0);
 }
 
 /* func_801F43C8 */
@@ -36,6 +38,7 @@ MATCH static void Area_ShowMasterTestPassed(void) {
     TEXT_Format(g_TextVariables[0], g_AreaScoreFormat, g_ScriptVars[3] & 0x7F);
     MESSAGE_START_WAIT(MSG_AREA008_MASTER_TEST_PASSED);
     SND_BGMPlay(0xA, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
+    (void)HOOK_EVENT(HOOK_WOODCHOP_RESULT, g_ScriptVars[3] & 0x7F, 1);
 }
 
 /* Retail passes no mode argument (the etc/game/00 revision ignores it), so the

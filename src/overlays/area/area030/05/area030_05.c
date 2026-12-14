@@ -265,6 +265,8 @@ MATCH static void Fishing_ShopConfirm(void) {
                                 FISHING_SELECTED_TRADE.give[FISHING_TRADE_GIVE_ID]),
                      0);
             Fishing_ShopTakeTradeItems();
+            (void)HOOK_EVENT(HOOK_FISHING_TRADE, FISHING_SELECTED_TRADE.give[FISHING_TRADE_GIVE_CATEGORY],
+                             FISHING_SELECTED_TRADE.give[FISHING_TRADE_GIVE_ID], s_ListItemId);
             s_ListItemId      = 1;
             g_FishingShopStep = 0;
         }
