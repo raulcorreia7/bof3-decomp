@@ -1,5 +1,6 @@
 /* The window kit of the shisu menu: character, stat, equipment, item and save windows. */
 #include "shisu_00.h"
+#include "hooks/gameplay.h"
 
 void Menu_DrawCharacterPortrait(u16 sprite_x, u16 sprite_y, u8 atlas_index, u8 shade_mode);
 

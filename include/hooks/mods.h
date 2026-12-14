@@ -105,6 +105,7 @@ enum HookId {
     HOOK_MENU_OPEN          = 256,
     HOOK_GAME_LOADED        = 257,
     HOOK_GAME_SAVED         = 258,
+    HOOK_SKILL_INK_FREE     = 259,
     HOOK_FISHING_CATCH      = 288,
     HOOK_FISHING_TRADE      = 289,
     HOOK_FAIRY_ROOM_NEWS    = 290,

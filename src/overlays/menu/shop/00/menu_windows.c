@@ -1,5 +1,6 @@
 /* The character, stat, equipment and portrait windows the menu overlays share. */
 #include "shop_00.h"
+#include "hooks/gameplay.h"
 
 /* Shared code, placed here for link order. */
 #define MENU_LABEL_POISON    D_801E5814
