@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import pytest
+
 from bof3.core.io import repo_layout
 from build.native import (
     failed_units,
@@ -555,6 +557,19 @@ def test_state_regions_reset_data_and_bss_and_expose_pointer_spans(tmp_path) -> 
         check=True,
     )
     subprocess.run([str(exe)], check=True)
+
+
+@pytest.mark.slow
+def test_native_emit_restores_missing_slot_header(tmp_path) -> None:
+    from build.native import emit
+
+    root = repo_layout().root
+    header = tmp_path / "native_slots.h"
+    emit(root, tmp_path, None, host_sdk=False)
+    expected = header.read_bytes()
+    header.unlink()
+    emit(root, tmp_path, None, host_sdk=False)
+    assert header.read_bytes() == expected
 
 
 def test_no_host_sdk_excludes_engine_sdk_units() -> None:
