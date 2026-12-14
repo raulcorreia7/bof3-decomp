@@ -13,7 +13,8 @@
  * item's category and id) and must not be written. Reward sources are tagged at the caller, never
  * inside Item_Add or Party_AddZenny. docs/mod-hooks.md lists every site and its context. */
 
-#if MATCHING && (defined(HOOK_VALUE) || defined(HOOK_EVENT) || defined(HOOK_FIX) || defined(HOOK_FUNC_CALL))
+#if MATCHING && (defined(HOOK_VALUE) || defined(HOOK_EVENT) || defined(HOOK_FIX) || defined(HOOK_FEATURE) || \
+                 defined(HOOK_ROW) || defined(HOOK_FUNC_CALL))
 #error "Host mod hooks are invalid in a matching build"
 #endif
 
@@ -179,12 +180,57 @@ enum HookStat {
     } while (0)
 #endif
 
+/* Selects an Enhanced behaviour (enum HookFeatureId) at run time; a matching build has none. */
+#ifndef HOOK_FEATURE
+#define HOOK_FEATURE(id) (0)
+#endif
+
+/* Runs a feature's statement only when HOOK_FEATURE(id) is nonzero; a matching build drops it. */
+#if MATCHING
+#define HOOK_FEATURE_DO(id, body) ((void)0)
+#else
+#define HOOK_FEATURE_DO(id, body) \
+    do {                          \
+        if (HOOK_FEATURE(id)) {   \
+            body;                 \
+        }                         \
+    } while (0)
+#endif
+
+/* Reads a data record (enum HookRowId) through the host, which may return a replacement row of the same type
+ * built from mod data; the retail bytes are never written. The default is the record itself. */
+#ifndef HOOK_ROW
+#define HOOK_ROW(id, row, index) (row)
+#endif
+
 /* Function-level interception: returns early with handler's result when active.
  * Re-entrancy guarded by the host so a handler may call the original function to wrap it.
  * Stripped in MATCHING builds so GCC 2.7.2 emits zero instructions and zero stack slots. */
 #if MATCHING
+#if PSX_ABI
+#define HOOK_FUNC(id, ret_type, args...) ((void)0)
+#define HOOK_FUNC_VOID(id, args...)      ((void)0)
+#else
 #define HOOK_FUNC(id, ret_type, ...) ((void)0)
 #define HOOK_FUNC_VOID(id, ...)      ((void)0)
+#endif
+#elif PSX_ABI
+#ifndef HOOK_FUNC_CALL
+#define HOOK_FUNC_CALL(id, result, args...) (0)
+#endif
+#define HOOK_FUNC(id, ret_type, args...)                \
+    do {                                                \
+        s32 hook_ret_ = 0;                              \
+        if (HOOK_FUNC_CALL((id), &hook_ret_, ##args)) { \
+            return (ret_type)hook_ret_;                 \
+        }                                               \
+    } while (0)
+#define HOOK_FUNC_VOID(id, args...)                  \
+    do {                                             \
+        if (HOOK_FUNC_CALL((id), (s32*)0, ##args)) { \
+            return;                                  \
+        }                                            \
+    } while (0)
 #else
 #ifndef HOOK_FUNC_CALL
 #define HOOK_FUNC_CALL(id, result, ...) (0)
