@@ -1,5 +1,6 @@
 /* The rescaling of party stats and panels, the learned abilities and the formation stats. */
 #include "battle_15.h"
+#include "hooks/mods.h"
 
 static void Battle_RescalePanel(Character* rec, s32 slot);
 static bool Battle_RollLearn(s32 slot);
@@ -258,7 +259,9 @@ MATCH static bool Battle_RollLearn(s32 slot) {
     } else {
         slot = g_BattleLearnOddsPeco[g_Abilities[g_Battle.action->ability_id].type >> 4];
     }
-    return ((RANDOM_MOD(slot)) & BYTE_MASK) == 0;
+    return ((RANDOM_MOD(HOOK_VALUE(HOOK_LEARN_CHANCE, slot, g_Abilities[g_Battle.action->ability_id].type >> 4,
+                                   g_Battle.action->ability_id))) &
+            BYTE_MASK) == 0;
 }
 
 /* For an ability that cannot be learned: the slot must be free, examining the
@@ -329,6 +332,7 @@ MATCH s32 Battle_LearnSkill(void) {
     u16 type;
     u8  slot;
 
+    HOOK_FUNC(HOOK_FN_BATTLE_LEARN_SKILL, s32);
     result = 0;
     for (i = 0; (i & BYTE_MASK) < 3U; i++) {
         slot = i;

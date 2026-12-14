@@ -38,6 +38,7 @@ MATCH void Battle_ApplyQueuedHit(void) {
 
     if (g_Battle.action_type == BATTLE_ACTION_ABILITY) {
         effect = g_BattleAbilityEffectIds[(u16)g_Battle.action_id];
+        (void)HOOK_EVENT(HOOK_ABILITY_USE, g_Battle.active_battler, g_Battle.target, (u16)g_Battle.action_id);
     } else {
         action_word = g_Battle.action->ability_id;
         effect      = g_BattleCategoryEffectIds[action_word >> 8][(u8)action_word];

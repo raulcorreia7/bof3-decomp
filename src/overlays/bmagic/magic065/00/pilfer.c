@@ -69,7 +69,7 @@ MATCH void BMagic_PilferStart(void) {
     }
     value = D_801EB6C8[g_Battle.target_selector - 3].rate;
     value = g_BMagicPilferOddsScale[value] * scale;
-    if (RANDOM_MASK(0xFF) < value) {
+    if (RANDOM_MASK(0xFF) < HOOK_VALUE(HOOK_STEAL_CHANCE, value, g_Battle.target_selector - 3, 1)) {
         item = D_801EB6C8[g_Battle.target_selector - 3].item;
         if (item != 0) {
             if (Item_Add(item >> 8, item & BYTE_MASK,

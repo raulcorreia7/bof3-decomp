@@ -1,5 +1,6 @@
 /* The scroll to the party, the return from battle and the camera look. */
 #include "engine/game/00/game_00.h"
+#include "hooks/mods.h"
 
 static void Game_CameraLookEnd(void);
 
@@ -47,7 +48,16 @@ MATCH void Game_ReturnFromBattle(void) {
         g_Battle.outcome.options = 0;
         g_Battle.encounter       = BATTLE_ENC_RANDOM;
         Area_EncounterRollThreshold(0);
+#if MATCHING
         func_801C2018();
+#else
+        {
+            s32 fairy_ticks = HOOK_VALUE(HOOK_FAIRY_TICK, 1);
+            while (fairy_ticks-- > 0) {
+                func_801C2018();
+            }
+        }
+#endif
         changed = 1;
     }
     Game_BattleRunPartyAnims();

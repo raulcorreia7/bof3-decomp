@@ -1,5 +1,6 @@
 /* The escape command: the chance, the scroll out and back, success and failure. */
 #include "battle_15.h"
+#include "hooks/mods.h"
 
 static u8 Battle_CalcEscapeChance(s32 diff);
 
@@ -24,6 +25,7 @@ MATCH static void Battle_TryEscape(void) {
     u8  counter;
     u32 divisor;
 
+    HOOK_FUNC_VOID(HOOK_FN_BATTLE_TRY_ESCAPE);
     counter_byte  = &g_Battle.outcome.attempts;
     player_sum    = 0;
     enemy_sum     = 0;
@@ -50,7 +52,7 @@ MATCH static void Battle_TryEscape(void) {
         player_sum /= g_Battle.living_party_count;
 
         roll = Battle_CalcEscapeChance(player_sum - enemy_sum) & BYTE_MASK;
-        if (roll >= RANDOM_MASK(0x3F)) {
+        if (HOOK_VALUE(HOOK_ESCAPE_CHANCE, roll, g_Battle.outcome.attempts) >= RANDOM_MASK(0x3F)) {
             /* FAKE: keeps roll live across the compare so the slt result takes v0 as in retail; pure C best 98.06%,
              * no source spelling of the compare moves the result register. */
             FAKE_USE(roll);

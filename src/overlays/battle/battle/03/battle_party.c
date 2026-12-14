@@ -1,6 +1,7 @@
 /* The party member actors: their modes and their actions. */
 #include "battle_03.h"
 #include "game/gene.h"
+#include "hooks/mods.h"
 
 enum {
     BATTLE_ABILITY_ATTACK_POSE = 1 << 11,
@@ -415,7 +416,7 @@ MATCH void Battle_PartyPlayStrikeSEAfterAnim(void) {
     work->arg.count = count;
     if (count == 0) {
         if ((Battle_RollDeathTouch() & BYTE_MASK) == 0) {
-            chance = g_Game.current->chr.stats.critical_chance;
+            chance = HOOK_VALUE(HOOK_CRIT_CHANCE, g_Game.current->chr.stats.critical_chance, g_Battle.active_battler, 0);
             if ((RANDOM_PERCENT()) < chance) {
                 g_Battle.flags |= BATTLE_STATE_CRITICAL;
                 Battle_PlayEffectSE(3);
@@ -1364,7 +1365,7 @@ MATCH void Battle_PartyPlayStrikeSE(void) {
     work->arg.count = count;
     if (count == 0) {
         if ((Battle_RollDeathTouch() & BYTE_MASK) == 0) {
-            chance = g_Game.current->chr.stats.critical_chance;
+            chance = HOOK_VALUE(HOOK_CRIT_CHANCE, g_Game.current->chr.stats.critical_chance, g_Battle.active_battler, 0);
             if ((RANDOM_PERCENT()) < chance) {
                 g_Battle.flags |= BATTLE_STATE_CRITICAL;
                 Battle_PlayEffectSE(3);

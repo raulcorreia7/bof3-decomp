@@ -1,5 +1,6 @@
 /* The request and the entry of an area change. */
 #include "engine/game/00/game_00.h"
+#include "hooks/mods.h"
 
 static void Game_SetAreaEntry(s32 entry_mode, s32 entry_index, s32 entry_flags);
 
@@ -116,6 +117,7 @@ MATCH void Game_EnterArea(u16 area_id, u32 entry_x, u32 entry_y, u8 entry_facing
     }
 end:
     g_AreaWalkFlags &= 0xEE7Fu;
+    (void)HOOK_EVENT(HOOK_AREA_ENTER, g_GameAreaId, g_GameLastAreaId);
 }
 
 /* func_8019FF88 */

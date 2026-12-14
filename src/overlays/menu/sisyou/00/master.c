@@ -425,14 +425,15 @@ MATCH static void Master_LessonGrant(void) {
         diff = g_Characters[rec].level - g_Characters[rec].master_level;
         switch (chr_master) {
             case MASTER_BAIS:
-                if (diff >= 3 && !(g_SaveData.party.menu_flags & (1 << CHAR_INDEX_TEEPO))) {
+                if (diff >= HOOK_VALUE(HOOK_MASTER_LEVELS, 3, chr_master, 0xFF) &&
+                    !(g_SaveData.party.menu_flags & (1 << CHAR_INDEX_TEEPO))) {
                     g_SaveData.party.menu_flags |= 1 << CHAR_INDEX_TEEPO;
                     Master_SetNameVariable(g_Game.members[g_MenuMasterCursor].character_index);
                     done = 1;
                 }
                 break;
             case MASTER_LANG:
-                if (diff >= 3) {
+                if (diff >= HOOK_VALUE(HOOK_MASTER_LEVELS, 3, chr_master, 0xFF)) {
                     if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x6C) == 0) {
                         if (Item_Add(ITEM_CATEGORY_ACCESSORY, ACCESSORY_CUPIDS_LYRE,
                                      HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, 1, SOURCE_MASTER, ITEM_CATEGORY_ACCESSORY,
@@ -447,14 +448,16 @@ MATCH static void Master_LessonGrant(void) {
                 }
                 break;
             case MASTER_LEE:
-                if (diff >= 3 && !(g_SaveData.party.menu_flags & (1 << CHAR_INDEX_REI))) {
+                if (diff >= HOOK_VALUE(HOOK_MASTER_LEVELS, 3, chr_master, 0xFF) &&
+                    !(g_SaveData.party.menu_flags & (1 << CHAR_INDEX_REI))) {
                     g_SaveData.party.menu_flags |= 1 << CHAR_INDEX_REI;
                     Master_SetNameVariable(g_Game.members[g_MenuMasterCursor].character_index);
                     done = 1;
                 }
                 break;
             case MASTER_WYNN:
-                if (diff >= 3 && !(g_SaveData.party.menu_flags & (1 << CHAR_INDEX_MOMO))) {
+                if (diff >= HOOK_VALUE(HOOK_MASTER_LEVELS, 3, chr_master, 0xFF) &&
+                    !(g_SaveData.party.menu_flags & (1 << CHAR_INDEX_MOMO))) {
                     g_SaveData.party.menu_flags |= 1 << CHAR_INDEX_MOMO;
                     Master_SetNameVariable(g_Game.members[g_MenuMasterCursor].character_index);
                     done = 1;
@@ -462,7 +465,9 @@ MATCH static void Master_LessonGrant(void) {
                 break;
             default:
                 for (i = 0; i < MASTER_SKILL_COUNT; i++) {
-                    if (diff < s_MenuMasterSkills[g_SaveData.scene_event.selection][i].level) {
+                    if (diff < HOOK_VALUE(HOOK_MASTER_LEVELS,
+                                          s_MenuMasterSkills[g_SaveData.scene_event.selection][i].level, chr_master,
+                                          i)) {
                         continue;
                     }
                     skill = s_MenuMasterSkills[g_SaveData.scene_event.selection][i].ability;
