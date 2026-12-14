@@ -13,7 +13,7 @@
 #define CHAR_SPAWN_CUE_SCALE         20
 
 /* The field work row this overlay moves, at scratchpad 0x1F800044. */
-extern Callback g_PlCharReiRouteStepHandlers[];
+extern Callback g_PlCharReiRouteStepHandlers[PLCHAR_ROUTE_STEPS];
 
 extern s32  func_801CF3C0(void);
 /* func_801CF564 */

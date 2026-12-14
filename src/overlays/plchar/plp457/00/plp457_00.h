@@ -5,6 +5,15 @@
 
 #include "overlays/plchar/plchar.h"
 
+/* Rei and Momo each dispatch one half of the same table. */
+enum {
+    PLCHAR_REI_MOMO_STEPS = 2 * PLCHAR_ROUTE_STEPS
+};
+
+extern Callback g_PlCharReiRouteStepHandlers[PLCHAR_REI_MOMO_STEPS];
+extern Callback D_801CF900[PLCHAR_ROUTE_STEPS];
+extern Callback D_801CF90C[PLCHAR_ROUTE_STEPS];
+
 /* The SE id multiplier of this image's rare spawn cue. */
 #define CHAR_SPAWN_CUE_SCALE 20
 

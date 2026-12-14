@@ -5,12 +5,14 @@
 
 #include "overlays/plchar/plchar.h"
 
+extern Callback g_PlCharReiRouteStepHandlers[PLCHAR_ROUTE_STEPS];
+
 /* The image's map-cell probe, and whether its personal action plays the character's cue. */
 #define CHAR_CELL_PROBE              PlChar_SpawnLinkedFromCell
 #define CHAR_PERSONAL_ACTION_HAS_CUE 0
 
 /* D_801CF5EC */
-extern Callback g_PlCharTeepoRouteStepHandlers[];
+extern Callback g_PlCharTeepoRouteStepHandlers[PLCHAR_ROUTE_STEPS];
 
 /* func_801CEC18 */
 s32 PlChar_SpawnLinkedFromCell(s16 x, s16 y);
