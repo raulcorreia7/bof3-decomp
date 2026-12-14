@@ -1,11 +1,14 @@
 # Mod hooks
 
-`include/hooks/mods.h` declares two default-off hooks a host such as a PC port can define:
+`include/hooks/mods.h` declares three default-off hooks a host such as a PC port can define:
 
 - `HOOK_VALUE(id, value, context...)` filters a value where the game computes it and returns the
   value, possibly changed, in the value's own type. The default is `value`.
 - `HOOK_EVENT(id, context...)` notifies a lifecycle point. A nonzero result cancels where the site
   allows it; the default is `0`. Statement sites cast it to `void`.
+- `HOOK_FUNC(id, type, args...)` and `HOOK_FUNC_VOID(id, args...)` open a function: when the host's
+  `HOOK_FUNC_CALL` handles `id` (`enum HookFuncId`), the function returns the handler's result. A
+  matching build drops them.
 
 `id` is one `enum HookId`. The context values identify the site (a reward source, a battler slot,
 an item's category and id) and must not be written; two events pass a record the host may edit.
