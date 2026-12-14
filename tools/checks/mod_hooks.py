@@ -140,20 +140,66 @@ def rows() -> list[tuple[str, str, int, str, str]]:
     return out
 
 
-KEYS = {"id", "name", "kind", "value", "context", "note", "setting", "api", "tier", "since", "args", "cancel", "range"}
+NAMED = re.compile(r"^#\s*(?:ifndef|define)\s+((?:HOOK|DECOMP)_[A-Z0-9_]+)\b", re.M)
+KEYS = {
+    "id",
+    "name",
+    "kind",
+    "value",
+    "context",
+    "note",
+    "setting",
+    "api",
+    "tier",
+    "since",
+    "args",
+    "cancel",
+    "range",
+    "default",
+    "row_type",
+    "header",
+}
 
 
 def hooks() -> list[dict]:
     """The rows of config/hooks.toml; exits on an unknown key or kind, or an id or name used twice in one enum."""
     table = tomllib.loads(TABLE.read_text())["hook"]
-    errors = [f"{h.get('name')}: unknown keys {sorted(set(h) - KEYS)}" for h in table if set(h) - KEYS]
+    errors = [
+        f"{h.get('name')}: unknown keys {sorted(set(h) - KEYS)}"
+        for h in table
+        if set(h) - KEYS
+    ]
     for name, kinds, _ in ENUMS:
         rows = [h for h in table if h["kind"] in kinds]
         for key in ("id", "name"):
             seen = Counter(h[key] for h in rows)
-            errors += [f"{name}: {key} {v} is used {n} times" for v, n in seen.items() if n > 1]
-    kinds = {k for _, ks, _ in ENUMS for k in ks}
-    errors += [f"{h['name']}: unknown kind {h['kind']}" for h in table if h["kind"] not in kinds]
+            errors += [
+                f"{name}: {key} {v} is used {n} times" for v, n in seen.items() if n > 1
+            ]
+    kinds = {k for _, ks, _ in ENUMS for k in ks} | {"named"}
+    errors += [
+        f"{h['name']}: unknown kind {h['kind']}"
+        for h in table
+        if h["kind"] not in kinds
+    ]
+    named = {h["name"]: h["header"] for h in table if h["kind"] == "named"}
+    defined = {
+        m.group(1): f"hooks/{path.name}"
+        for path in (ROOT / "include" / "hooks").glob("*.h")
+        if path.name not in ("mods.h", "hooks.h")
+        for m in NAMED.finditer(path.read_text())
+        if not m.group(1).endswith("_H")
+    }
+    errors += [
+        f"{n}: no row for the macro in {h}"
+        for n, h in defined.items()
+        if named.get(n) != h
+    ]
+    errors += [
+        f"{n}: {h} defines no such macro"
+        for n, h in named.items()
+        if defined.get(n) != h
+    ]
     if errors:
         sys.exit("\n".join(f"mod-hooks: config/hooks.toml: {e}" for e in errors))
     return table
@@ -162,7 +208,7 @@ def hooks() -> list[dict]:
 def comment(hook: dict) -> str:
     if hook["kind"] == "func":
         return f"({hook['context']}) -> {hook['value']}"
-    if hook["kind"] == "fix":
+    if hook["kind"] in ("fix", "feature"):
         return hook["note"]
     return hook["context"]
 
@@ -171,6 +217,8 @@ def c_enums(table: list[dict]) -> str:
     out = []
     for name, kinds, prefix in ENUMS:
         rows = sorted((h for h in table if h["kind"] in kinds), key=lambda h: h["id"])
+        if not rows:
+            continue
         width = max(len(prefix + h["name"]) for h in rows)
         out.append(f"enum {name} {{")
         for i, h in enumerate(rows):
@@ -185,20 +233,24 @@ def c_enums(table: list[dict]) -> str:
 def md_table(table: list[dict]) -> str:
     head = ("Id", "Kind", "Value", "Context", "Setting")
     body = []
-    for name, kinds, prefix in ENUMS:
-        for h in sorted(
-            (h for h in table if h["kind"] in kinds), key=lambda h: h["id"]
-        ):
+    for _, kinds, prefix in (*ENUMS, ("", ("named",), "")):
+        rows = [h for h in table if h["kind"] in kinds]
+        for h in sorted(rows, key=lambda h: (h.get("id", 0), h["name"])):
             kind = h["kind"] + (
                 f" (`{h['note']}`)" if h.get("note") == "HOOK_UPDATE" else ""
             )
-            value = h["note"] if h["kind"] == "fix" else h["value"]
+            value = {
+                "fix": h.get("note"),
+                "feature": h.get("note"),
+                "row": h.get("row_type"),
+                "named": h.get("header"),
+            }.get(h["kind"], h.get("value"))
             body.append(
                 (
                     f"`{prefix}{h['name']}`",
                     kind,
                     value or "—",
-                    h["context"] or "—",
+                    h.get("context") or "—",
                     f"`{h['setting']}`" if h.get("setting") else "—",
                 )
             )
@@ -217,9 +269,15 @@ def generated() -> dict[Path, str]:
     table = hooks()
     return {
         HEADER: subprocess.run(
-            [os.environ.get("CLANG_FORMAT") or "clang-format", f"--assume-filename={HEADER}"],
+            [
+                os.environ.get("CLANG_FORMAT") or "clang-format",
+                f"--assume-filename={HEADER}",
+            ],
             input=splice(HEADER.read_text(), C_BEGIN, C_END, c_enums(table)),
-            capture_output=True, text=True, check=True, cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=True,
+            cwd=ROOT,
         ).stdout,
         DOC: splice(DOC.read_text(), MD_BEGIN, MD_END, md_table(table)),
     }

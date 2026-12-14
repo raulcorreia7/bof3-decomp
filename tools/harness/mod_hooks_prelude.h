@@ -14,6 +14,8 @@ static int ModHooks_Seen(int id, ...) { return id < 0; }
 #define HOOK_VALUE(id, value, ...) ((void)ModHooks_Seen((id), ##__VA_ARGS__), (value))
 #define HOOK_EVENT(id, ...)        ModHooks_Seen((id), ##__VA_ARGS__)
 #define HOOK_FIX(id)               ModHooks_Seen((id))
+#define HOOK_FEATURE(id)           ModHooks_Seen((id))
+#define HOOK_ROW(id, row, index)   ((void)ModHooks_Seen((id), (index)), (row))
 #define HOOK_FUNC_CALL(id, result, ...) ModHooks_Seen((id), (result), ##__VA_ARGS__)
 
 #endif /* MOD_HOOKS_PRELUDE_H */
