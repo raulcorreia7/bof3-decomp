@@ -320,14 +320,15 @@ MATCH static void Boss_EndClawBattle(void) {
 
     row = &g_BattleEnemyBattlers[0].status;
     if ((*row & 0x4000) == 0) {
-        Battle_CopyActorEntry(0, (PartyMember*)(row - (DECOMP_OFFSETOF(EnemyBattler, status) / sizeof(u16))), 1);
+        Battle_CopyActorEntry(0, (PartyMember*)(row - (DECOMP_OFFSETOF(EnemyBattler, status) / sizeof(*row))), 1);
         Battle_ShowActorEntry(0);
     }
     Battle_CopyActorEntry(
-        3, (PartyMember*)(row + ((sizeof(EnemyBattler) - DECOMP_OFFSETOF(EnemyBattler, status)) / sizeof(u16))), 0);
+        3, (PartyMember*)(row + ((sizeof(EnemyBattler) - DECOMP_OFFSETOF(EnemyBattler, status)) / sizeof(*row))), 0);
     Battle_ShowActorEntry(3);
     Battle_CopyActorEntry(
-        4, (PartyMember*)(row + ((2 * sizeof(EnemyBattler) - DECOMP_OFFSETOF(EnemyBattler, status)) / sizeof(u16))), 0);
+        4, (PartyMember*)(row + ((2 * sizeof(EnemyBattler) - DECOMP_OFFSETOF(EnemyBattler, status)) / sizeof(*row))),
+        0);
     Battle_ShowActorEntry(4);
 }
 
@@ -392,14 +393,15 @@ MATCH static void Boss_EndCawerBattle(void) {
 
     row = &g_BattleEnemyBattlers[0].status;
     if ((*row & 0x4000) == 0) {
-        Battle_CopyActorEntry(1, (PartyMember*)(row - (DECOMP_OFFSETOF(EnemyBattler, status) / sizeof(u16))), 1);
+        Battle_CopyActorEntry(1, (PartyMember*)(row - (DECOMP_OFFSETOF(EnemyBattler, status) / sizeof(*row))), 1);
         Battle_ShowActorEntry(1);
     }
     Battle_CopyActorEntry(
-        3, (PartyMember*)(row + ((sizeof(EnemyBattler) - DECOMP_OFFSETOF(EnemyBattler, status)) / sizeof(u16))), 0);
+        3, (PartyMember*)(row + ((sizeof(EnemyBattler) - DECOMP_OFFSETOF(EnemyBattler, status)) / sizeof(*row))), 0);
     Battle_ShowActorEntry(3);
     Battle_CopyActorEntry(
-        4, (PartyMember*)(row + ((2 * sizeof(EnemyBattler) - DECOMP_OFFSETOF(EnemyBattler, status)) / sizeof(u16))), 0);
+        4, (PartyMember*)(row + ((2 * sizeof(EnemyBattler) - DECOMP_OFFSETOF(EnemyBattler, status)) / sizeof(*row))),
+        0);
     Battle_ShowActorEntry(4);
 }
 
@@ -462,14 +464,15 @@ MATCH static void Boss_EndPatrioBattle(void) {
 
     row = &g_BattleEnemyBattlers[0].status;
     if ((*row & 0x4000) == 0) {
-        Battle_CopyActorEntry(2, (PartyMember*)(row - (DECOMP_OFFSETOF(EnemyBattler, status) / sizeof(u16))), 1);
+        Battle_CopyActorEntry(2, (PartyMember*)(row - (DECOMP_OFFSETOF(EnemyBattler, status) / sizeof(*row))), 1);
         Battle_ShowActorEntry(2);
     }
     Battle_CopyActorEntry(
-        3, (PartyMember*)(row + ((sizeof(EnemyBattler) - DECOMP_OFFSETOF(EnemyBattler, status)) / sizeof(u16))), 0);
+        3, (PartyMember*)(row + ((sizeof(EnemyBattler) - DECOMP_OFFSETOF(EnemyBattler, status)) / sizeof(*row))), 0);
     Battle_ShowActorEntry(3);
     Battle_CopyActorEntry(
-        4, (PartyMember*)(row + ((2 * sizeof(EnemyBattler) - DECOMP_OFFSETOF(EnemyBattler, status)) / sizeof(u16))), 0);
+        4, (PartyMember*)(row + ((2 * sizeof(EnemyBattler) - DECOMP_OFFSETOF(EnemyBattler, status)) / sizeof(*row))),
+        0);
     Battle_ShowActorEntry(4);
 }
 
