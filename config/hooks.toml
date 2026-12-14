@@ -63,7 +63,7 @@ hook = [
   { id = 257, name = "GAME_LOADED", kind = "event", value = "", context = "a loaded save has been restored", api = "game.loaded", tier = "experimental", since = 1, args = [] },
   { id = 258, name = "GAME_SAVED", kind = "event", value = "", context = "a save file write returned success", api = "game.saved", tier = "experimental", since = 1, args = [] },
   { id = 320, name = "BGM_TRACK", kind = "value", value = "BGM selection id being requested or played", context = "none; a replacement must map to itself, and one played without a request must stay in the loaded bank", api = "audio.bgm_track", tier = "experimental", since = 1, args = [], range = [0, 164] },
-  { id = 321, name = "SE_PLAY", kind = "event", value = "", context = "SE id (bank and index)", tier = "internal", since = 1, args = [{ name = "se_id", type = "int" }] },
+  { id = 321, name = "SE_PLAY", kind = "event", value = "", context = "SE id (bank and index)", api = "audio.se_play", tier = "internal", since = 1, args = [{ name = "se_id", type = "int" }] },
   { id = 0, name = "ITEM_ROLLBACK", kind = "fix", value = "", context = "", note = "a queued item cancelled into a row another item now holds is restored", setting = "gameplay.fix_item_rollback" },
   { id = 0, name = "BATTLE_CALC_DAMAGE", kind = "func", value = "s16", context = "attacker, target, element" },
   { id = 1, name = "BATTLE_ROLL_DROPS", kind = "func", value = "void", context = "enemy_slot" },
