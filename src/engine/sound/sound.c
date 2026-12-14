@@ -1,4 +1,5 @@
 #include "engine/slus/slus.h"
+#include "hooks/mods.h"
 
 static void SND_SeqInstallFuncs(void);
 
