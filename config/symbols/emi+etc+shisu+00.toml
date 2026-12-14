@@ -191,4 +191,5 @@ g_ShisuToppingB = { addr = 0x801DA11F, type = "u8", size = 0x1, alias = true, so
 g_ShisuToppingAngleX = { addr = 0x801DA124, type = "s32", size = 0x4, source = "Shisu_InitModels sets Actor.angle.x of the topping model." }
 g_ShisuToppingAngleY = { addr = 0x801DA128, type = "s32", size = 0x4, source = "Shisu_InitModels sets Actor.angle.y of the topping model." }
 g_ShisuToppingAngle = { addr = 0x801DA12C, type = "s32", size = 0x4, source = "12-bit turn angle of the shisu topping model: each frame adds or subtracts 0x20, and a stop snaps it to a multiple of 0x40." }
+g_ShisuDishScore = { addr = 0x801DA044, type = "s32", size = 0x4, source = "Score percent of the finished dish: Shisu_ScoreDish computes it and Shisu_End grades it." }
 D_801F501C = { addr = 0x801F501C, type = "s32", size = 0x4, source = "Pointer cell read by func_801D27BC; its value points to the record whose words 1 and 3 the function reads." }
