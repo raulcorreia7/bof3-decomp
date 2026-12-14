@@ -13,7 +13,7 @@
  * item's category and id) and must not be written. Reward sources are tagged at the caller, never
  * inside Item_Add or Party_AddZenny. docs/mod-hooks.md lists every site and its context. */
 
-#if MATCHING && (defined(HOOK_VALUE) || defined(HOOK_EVENT))
+#if MATCHING && (defined(HOOK_VALUE) || defined(HOOK_EVENT) || defined(HOOK_FIX) || defined(HOOK_FUNC_CALL))
 #error "Host mod hooks are invalid in a matching build"
 #endif
 
@@ -67,7 +67,37 @@ enum HookId {
     HOOK_TEXT_GET          = 32, /* event: source, family, group, slot, area */
     HOOK_TEXT_ADVANCE      = 33, /* pixels: glyph, style, source */
     HOOK_TEXT_WRAP         = 34, /* break before glyph: x, y, left, style, source */
-    HOOK_TEXT_DRAW         = 35  /* event: x, y, glyph, style, palette, source, layer */
+    HOOK_TEXT_DRAW         = 35, /* event: x, y, glyph, style, palette, source, layer */
+    /* battle, progression, field and minigame hooks */
+    HOOK_LEARN_CHANCE      = 36, /* denominator (1 = always): tier, ability */
+    HOOK_STEAL_CHANCE      = 37, /* threshold out of 256: enemy slot, 0 steal / 1 pilfer */
+    HOOK_ESCAPE_CHANCE     = 38, /* threshold out of 64: attempts */
+    HOOK_FISHING_TENSION   = 39, /* snap frame threshold: 0 left (slack) / 1 right (tight) */
+    HOOK_HIT_CHANCE        = 40, /* threshold 0-100: attacker, target, 0 accuracy / 1 evasion */
+    HOOK_CRIT_CHANCE       = 41, /* threshold 0-100: battler, 0 critical / 1 reprisal */
+    HOOK_DRAGON_AP_COST    = 42, /* per-round dragon AP upkeep: battler, dragon form */
+    HOOK_MASTER_LEVELS     = 43, /* required levels under master: master id, skill slot (0xFF special) */
+    HOOK_FAIRY_TICK        = 44, /* fairy village battle ticks per battle: default 1 */
+    HOOK_AREA_ENTER        = 45, /* event: area id, previous area id */
+    HOOK_ABILITY_USE       = 46, /* event: caster (HOOK_USER_FIELD outside battle), target, ability */
+    HOOK_DESERT_WATER      = 47  /* water reserve drain per step: 0 day / 1 night */
+};
+
+/* Runtime-toggleable retail bugfixes; always 0 in MATCHING builds. */
+enum HookFixId {
+    HOOK_FIX_ITEM_ROLLBACK         = 0,
+    HOOK_FIX_BATTLE_WALL_OCCLUSION = 1
+};
+
+/* Function-level override/wrap points (HOOK_FUNC / HOOK_FUNC_VOID). */
+enum HookFuncId {
+    HOOK_FN_BATTLE_CALC_DAMAGE     = 0, /* (attacker, target, element) -> s16 */
+    HOOK_FN_BATTLE_ROLL_DROPS      = 1, /* (enemy_slot) -> void */
+    HOOK_FN_BATTLE_LEARN_SKILL     = 2, /* () -> s32 */
+    HOOK_FN_ITEM_ADD               = 3, /* (category, item_id, amount, unused) -> bool */
+    HOOK_FN_CHAR_APPLY_LEVEL_UPS   = 4, /* (char_id, new_level) -> void */
+    HOOK_FN_BATTLE_TRY_ESCAPE      = 5, /* () -> void */
+    HOOK_FN_AREA_ENCOUNTER_CAN_RUN = 6  /* () -> s32 */
 };
 
 enum HookTextFamily {
@@ -137,6 +167,48 @@ enum HookStat {
 #ifndef HOOK_EVENT
 #define HOOK_EVENT(id, ...) (0)
 #endif
+#endif
+
+#ifndef HOOK_FIX
+#define HOOK_FIX(id) (0)
+#endif
+
+/* Runs a bugfix block only in non-matching builds when HOOK_FIX(id) is nonzero.
+ * Stripped at preprocessing time in MATCHING builds so GCC 2.7.2 reserves no stack space. */
+#if MATCHING
+#define HOOK_FIX_DO(id, body) ((void)0)
+#else
+#define HOOK_FIX_DO(id, body) \
+    do {                      \
+        if (HOOK_FIX(id)) {   \
+            body;             \
+        }                     \
+    } while (0)
+#endif
+
+/* Function-level interception: returns early with handler's result when active.
+ * Re-entrancy guarded by the host so a handler may call the original function to wrap it.
+ * Stripped in MATCHING builds so GCC 2.7.2 emits zero instructions and zero stack slots. */
+#if MATCHING
+#define HOOK_FUNC(id, ret_type, ...) ((void)0)
+#define HOOK_FUNC_VOID(id, ...)      ((void)0)
+#else
+#ifndef HOOK_FUNC_CALL
+#define HOOK_FUNC_CALL(id, out_ptr, ...) (0)
+#endif
+#define HOOK_FUNC(id, ret_type, ...)                           \
+    do {                                                       \
+        s32 hook_ret_ = 0;                                     \
+        if (HOOK_FUNC_CALL((id), &hook_ret_, ##__VA_ARGS__)) { \
+            return (ret_type)hook_ret_;                        \
+        }                                                      \
+    } while (0)
+#define HOOK_FUNC_VOID(id, ...)                                \
+    do {                                                       \
+        if (HOOK_FUNC_CALL((id), (s32*)0, ##__VA_ARGS__)) {    \
+            return;                                            \
+        }                                                      \
+    } while (0)
 #endif
 
 /* Filters a stored value in place where the game has no expression to wrap. A self-assignment

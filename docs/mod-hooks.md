@@ -6,6 +6,8 @@
   value, possibly changed, in the value's own type. The default is `value`.
 - `HOOK_EVENT(id, context...)` notifies a lifecycle point. A nonzero result cancels where the site
   allows it; the default is `0`. Statement sites cast it to `void`.
+- `HOOK_FIX(id)` queries a runtime-toggleable retail bugfix (`enum HookFixId`); default is `0`.
+  `HOOK_FIX_DO(id, body)` strips the fix body at preprocessing time in `MATCHING` builds.
 
 `id` is one `enum HookId`. The context values identify the site (a reward source, a battler slot,
 an item's category and id) and must not be written; two events pass a record the host may edit.
@@ -48,6 +50,18 @@ from the inventory below, or when a row classified as a reward loses its hook.
 | `HOOK_BATTLE_END`                                                     | event                 | —                                         | 1 victory, 2 defeat, 3 escape or scripted exit                |
 | `HOOK_FIELD_STEP`                                                     | event                 | —                                         | the step counter                                              |
 | `HOOK_ITEM_USE`                                                       | event                 | —                                         | user (`HOOK_USER_FIELD` outside battle), target, category, id |
+| `HOOK_LEARN_CHANCE`                                                   | value                 | Examine learn denominator (`1` = always)  | tier, ability                                                 |
+| `HOOK_STEAL_CHANCE`                                                   | value                 | steal/pilfer threshold (0–256)            | enemy slot, `0` steal / `1` pilfer                            |
+| `HOOK_ESCAPE_CHANCE`                                                  | value                 | escape threshold (0–64)                   | attempts                                                      |
+| `HOOK_FISHING_TENSION`                                                | value                 | snap frame threshold                      | `0` left (slack) / `1` right (tight)                          |
+| `HOOK_HIT_CHANCE`                                                     | value                 | hit/evasion threshold (0–100)             | attacker, target, `0` accuracy / `1` evasion                  |
+| `HOOK_CRIT_CHANCE`                                                    | value                 | crit/reprisal threshold (0–100)           | battler, `0` critical / `1` reprisal                          |
+| `HOOK_DRAGON_AP_COST`                                                 | value                 | per-round dragon AP upkeep                | battler, dragon form                                          |
+| `HOOK_MASTER_LEVELS`                                                  | value                 | required levels under master              | master id, skill slot (`0xFF` special)                        |
+| `HOOK_FAIRY_TICK`                                                     | value                 | fairy village ticks per battle (`1`)      | —                                                             |
+| `HOOK_AREA_ENTER`                                                     | event                 | —                                         | area id, previous area id                                     |
+| `HOOK_ABILITY_USE`                                                    | event                 | —                                         | caster (`HOOK_USER_FIELD` outside battle), target, ability    |
+| `HOOK_DESERT_WATER`                                                   | value                 | water reserve drain per step (`3` / `1`)  | `0` day / `1` night                                           |
 
 Sources (`enum HookSource`): `SOURCE_BATTLE`, `SOURCE_CHEST`, `SOURCE_PICKUP`, `SOURCE_SEARCH`,
 `SOURCE_EVENT`, `SOURCE_CASINO`, `SOURCE_MINIGAME`, `SOURCE_FISHING`, `SOURCE_FAIRY`,
