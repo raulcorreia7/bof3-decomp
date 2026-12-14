@@ -38,9 +38,8 @@ MATCH static u8 Battle_CountExpShareMembers(void) {
 
     for (slot = 0; slot < g_Battle.party_count; slot++) {
         if (HOOK_VALUE(HOOK_EXP_RECIPIENT,
-                       (bool)(Battle_SlotIsBlocked(slot) == 0 &&
-                              (g_Game.members[slot].u.turn.action_flags.volatile_value &
-                               BATTLER_ACTION_SELECT_EXCLUDED) == 0),
+                       Battle_SlotIsBlocked(slot) == 0 && (g_Game.members[slot].u.turn.action_flags.volatile_value &
+                                                           BATTLER_ACTION_SELECT_EXCLUDED) == 0,
                        slot)) {
             count++;
         }

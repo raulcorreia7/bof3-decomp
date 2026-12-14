@@ -1,8 +1,8 @@
 #include "engine/slus/slus.h"
 #include "hooks/mods.h"
 
-/* Every mask Item_GetEquipability answers passes through the host. */
-#define EQUIPABILITY_ANSWER(mask) HOOK_VALUE(HOOK_CAN_EQUIP, (u8)(mask), category, item)
+/* Every equipment row's mask passes through the host. */
+#define EQUIPABILITY_ANSWER(mask) HOOK_VALUE(HOOK_CAN_EQUIP, mask, category, item)
 
 /* Returns the equipability byte of the weapon, armor or accessory row `category`/`item` selects; the other categories return 0xFF. Item_GetFlags and Item_GetIcon read the flags and type bytes of the same rows. */
 /* func_80165EC0 */
@@ -17,6 +17,6 @@ MATCH u8 Item_GetEquipability(u8 category, u8 item) {
         case ITEM_CATEGORY_ITEM:
         case ITEM_CATEGORY_VITAL:
         default:
-            return EQUIPABILITY_ANSWER(0xFF);
+            return 0xFF;
     }
 }
