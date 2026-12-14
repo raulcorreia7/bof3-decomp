@@ -111,7 +111,15 @@ enum HookFixId {
 };
 
 enum HookRowId {
-    HOOK_ROW_MASTER_MODIFIERS = 8
+    HOOK_ROW_ITEMS            = 4,
+    HOOK_ROW_ABILITIES        = 5,
+    HOOK_ROW_SHOP_STOCKS      = 6,
+    HOOK_ROW_LEVEL_GROWTHS    = 7,
+    HOOK_ROW_MASTER_MODIFIERS = 8,
+    HOOK_ROW_WEAPONS          = 9,
+    HOOK_ROW_ARMORS           = 10,
+    HOOK_ROW_ACCESSORIES      = 11,
+    HOOK_ROW_VITAL_ITEMS      = 12
 };
 
 enum HookFuncId {
