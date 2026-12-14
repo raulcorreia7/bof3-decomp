@@ -1,5 +1,6 @@
 /* The flag tests and sets. */
 #include "engine/slus/slus.h"
+#include "hooks/mods.h"
 
 /* Sets bit bit_index in the byte array at bits. */
 /* func_8015B580 */
@@ -8,6 +9,7 @@ MATCH void SYS_SetFlag(void* bits, u32 bit_index) {
 
     p = (u8*)bits + ((bit_index & BYTE_MASK) >> 3);
     *p |= 1 << (bit_index & 0x7);
+    (void)HOOK_EVENT(HOOK_FLAG_SET, bits, bit_index);
 }
 
 /* Clears bit bit_index in the byte array at bits. */
