@@ -71,6 +71,7 @@ MATCH void Char_ApplyMaster(Character* character) {
         val += 2;
         op = *pc;
     } while ((op & BYTE_MASK) != MASTER_MOD_END);
+    (void)HOOK_EVENT(HOOK_MASTER_APPLIED, character);
 }
 
 /* Copies the base block over the live block, refreshes derived state, then retunes per-slot values against the matching table entry. */

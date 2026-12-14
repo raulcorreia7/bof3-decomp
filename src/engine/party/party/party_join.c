@@ -1,5 +1,6 @@
 /* The member join and removal. */
 #include "engine/game/00/game_00.h"
+#include "hooks/mods.h"
 
 /* func_801C187C */
 MATCH s32 Party_MemberJoin(s32 char_id) {
@@ -27,6 +28,7 @@ MATCH s32 Party_MemberJoin(s32 char_id) {
         do {
             g_PartySize += 1;
         } while (0);
+        (void)HOOK_EVENT(HOOK_PARTY_JOIN, g_CharSlot[id]);
         return 0;
     }
     g_GameRequest = GAME_REQUEST_SHOP;
@@ -90,4 +92,5 @@ MATCH void Party_MemberRemove(s32 character_id) {
     }
 done:
     g_PartySize = g_PartySize - 1;
+    (void)HOOK_EVENT(HOOK_PARTY_LEAVE, g_CharSlot[character_id & BYTE_MASK]);
 }

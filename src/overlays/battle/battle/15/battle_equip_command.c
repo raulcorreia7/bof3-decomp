@@ -1,5 +1,6 @@
 /* The equip command: choosing the slot and the item, the preview and the menu panels. */
 #include "battle_15.h"
+#include "hooks/mods.h"
 
 static void Battle_InitEquipUsePanel(void);
 static void Battle_InitEquipChangePanel(void);
@@ -610,6 +611,9 @@ MATCH static void Battle_ApplyEquipment(void) {
             i++;
         } while ((u8)i < g_BattlePartyCount);
     }
+    (void)HOOK_EVENT(
+        HOOK_EQUIP,
+        g_CharSlot[g_SaveData.party.order[PARTY_ORDER_BATTLE][g_UIPanelTasks[18].v.selection.member]]);
 }
 
 /* func_8009AAE8 */
