@@ -80,6 +80,11 @@ enum HookId {
     HOOK_KEY_ITEM_GAINED   = 162,
     HOOK_EQUIP_BOUGHT      = 163,
     HOOK_PARTY_REST        = 164,
+    HOOK_INTERACT          = 192,
+    HOOK_CHEST_OPEN        = 193,
+    HOOK_FLOOR_DAMAGE      = 194,
+    HOOK_EQUIP_REGEN       = 195,
+    HOOK_WORLD_MAP_ENTER   = 196,
     HOOK_MENU_OPEN         = 256,
     HOOK_GAME_LOADED       = 257,
     HOOK_GAME_SAVED        = 258

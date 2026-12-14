@@ -1,5 +1,6 @@
 /* The cell walk and fall start, the floor damage and the confusion tick. */
 #include "engine/game/00/game_00.h"
+#include "hooks/mods.h"
 
 /* func_801C2AAC */
 /* Starts the cell walk step when the actor stands on a cell of code 0xD0. */
@@ -88,7 +89,8 @@ MATCH void Party_FloorDamageApply(u8 damage_index) {
 
     table  = g_PartyFloorDamages;
     damage = &table.damages[damage_index];
-    Char_HPLose(damage->hp_loss, g_Game.current->chr.character_id);
+    Char_HPLose(HOOK_VALUE(HOOK_FLOOR_DAMAGE, damage->hp_loss, g_Game.current->chr.character_id),
+                g_Game.current->chr.character_id);
     Char_APSpend(damage->ap_loss, g_Game.current->chr.character_id);
     if (damage->status & STATUS_POISONED) {
         g_Game.current->u.field.flags = 0x0A;
@@ -352,12 +354,12 @@ MATCH bool Party_TestFloorDamageMedium(s32 mode_byte) {
 /* func_801C3828 */
 MATCH void Party_RegenHPByEquipment(void) {
     if (Char_CountEquipped(g_Game.current->character_index, EQUIP_GROUP_ACCESSORY, ACCESSORY_CUPIDS_LYRE) & BYTE_MASK) {
-        Char_HPAdd(1, g_Game.current->chr.character_id);
+        Char_HPAdd(HOOK_VALUE(HOOK_EQUIP_REGEN, 1, g_Game.current->chr.character_id), g_Game.current->chr.character_id);
     }
     if (Char_CountEquipped(g_Game.current->character_index, EQUIP_GROUP_ACCESSORY, ACCESSORY_IVORY_CHARM) & BYTE_MASK) {
-        Char_HPAdd(1, g_Game.current->chr.character_id);
+        Char_HPAdd(HOOK_VALUE(HOOK_EQUIP_REGEN, 1, g_Game.current->chr.character_id), g_Game.current->chr.character_id);
     }
     if (Char_CountEquipped(g_Game.current->character_index, EQUIP_GROUP_ARMOR, ARMOR_LIFE_ARMOR) & BYTE_MASK) {
-        Char_HPAdd(1, g_Game.current->chr.character_id);
+        Char_HPAdd(HOOK_VALUE(HOOK_EQUIP_REGEN, 1, g_Game.current->chr.character_id), g_Game.current->chr.character_id);
     }
 }

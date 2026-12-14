@@ -131,7 +131,7 @@ MATCH void Actor_LeaderExamineChest(void) {
         marks    = (u8*)&D_80145004;
         marked   = SYS_TestFlag(marks, sel->key.parts.index);
         resource = 1;
-        if (marked == 0) {
+        if (marked == 0 && !HOOK_EVENT(HOOK_CHEST_OPEN, sel->key.parts.index)) {
             if (sel->category == GAME_NONE) {
                 D_80145034 += 1;
                 if (sel->key.parts.index != GAME_NONE) {
