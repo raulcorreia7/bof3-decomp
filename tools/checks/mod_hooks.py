@@ -200,7 +200,7 @@ CONSTANT_TYPES = (
 REQUIRED = {
     "source": re.compile(r"SOURCE_\w+"),
     "stat": re.compile(r"STAT_\w+"),
-    "bool": re.compile(r"[01]|\(.*\) (?:!=|==) 0"),
+    "bool": re.compile(r"[01]|\([^()]*\) (?:!=|==) 0"),
 }
 HOOK_CALL = re.compile(r"\bHOOK_(VALUE|UPDATE|EVENT)\s*\(")
 COMMENT = re.compile(r"/\*.*?\*/|//[^\n]*", re.S)
