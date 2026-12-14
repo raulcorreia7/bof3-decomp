@@ -75,6 +75,14 @@ enum HookId {
     HOOK_AREA_ENTER        = 45,
     HOOK_ABILITY_USE       = 46,
     HOOK_DESERT_WATER      = 47,
+    HOOK_ITEM_GAINED       = 160,
+    HOOK_ITEM_REMOVED      = 161,
+    HOOK_KEY_ITEM_GAINED   = 162,
+    HOOK_EQUIP_BOUGHT      = 163,
+    HOOK_PARTY_REST        = 164,
+    HOOK_MENU_OPEN         = 256,
+    HOOK_GAME_LOADED       = 257,
+    HOOK_GAME_SAVED        = 258,
     HOOK_BGM_TRACK         = 320,
     HOOK_SE_PLAY           = 321
 };
