@@ -316,17 +316,18 @@ fallback_step:
 
 /* func_800C2378 */
 MATCH static void Boss_EndClawBattle(void) {
-    u8* row;
+    u16* row;
 
-    row = (u8*)&g_BattleEnemyBattlers[0].status;
-    if ((*(u16*)row & 0x4000) == 0) {
-        Battle_CopyActorEntry(0, (PartyMember*)(row - DECOMP_OFFSETOF(EnemyBattler, status)), 1);
+    row = &g_BattleEnemyBattlers[0].status;
+    if ((*row & 0x4000) == 0) {
+        Battle_CopyActorEntry(0, (PartyMember*)(row - (DECOMP_OFFSETOF(EnemyBattler, status) / sizeof(u16))), 1);
         Battle_ShowActorEntry(0);
     }
-    Battle_CopyActorEntry(3, (PartyMember*)(row + (sizeof(EnemyBattler) - DECOMP_OFFSETOF(EnemyBattler, status))), 0);
+    Battle_CopyActorEntry(
+        3, (PartyMember*)(row + ((sizeof(EnemyBattler) - DECOMP_OFFSETOF(EnemyBattler, status)) / sizeof(u16))), 0);
     Battle_ShowActorEntry(3);
-    Battle_CopyActorEntry(4, (PartyMember*)(row + (2 * sizeof(EnemyBattler) - DECOMP_OFFSETOF(EnemyBattler, status))),
-                          0);
+    Battle_CopyActorEntry(
+        4, (PartyMember*)(row + ((2 * sizeof(EnemyBattler) - DECOMP_OFFSETOF(EnemyBattler, status)) / sizeof(u16))), 0);
     Battle_ShowActorEntry(4);
 }
 
@@ -387,17 +388,18 @@ fallback_step:
 
 /* func_800C265C */
 MATCH static void Boss_EndCawerBattle(void) {
-    u8* row;
+    u16* row;
 
-    row = (u8*)&g_BattleEnemyBattlers[0].status;
-    if ((*(u16*)row & 0x4000) == 0) {
-        Battle_CopyActorEntry(1, (PartyMember*)(row - DECOMP_OFFSETOF(EnemyBattler, status)), 1);
+    row = &g_BattleEnemyBattlers[0].status;
+    if ((*row & 0x4000) == 0) {
+        Battle_CopyActorEntry(1, (PartyMember*)(row - (DECOMP_OFFSETOF(EnemyBattler, status) / sizeof(u16))), 1);
         Battle_ShowActorEntry(1);
     }
-    Battle_CopyActorEntry(3, (PartyMember*)(row + (sizeof(EnemyBattler) - DECOMP_OFFSETOF(EnemyBattler, status))), 0);
+    Battle_CopyActorEntry(
+        3, (PartyMember*)(row + ((sizeof(EnemyBattler) - DECOMP_OFFSETOF(EnemyBattler, status)) / sizeof(u16))), 0);
     Battle_ShowActorEntry(3);
-    Battle_CopyActorEntry(4, (PartyMember*)(row + (2 * sizeof(EnemyBattler) - DECOMP_OFFSETOF(EnemyBattler, status))),
-                          0);
+    Battle_CopyActorEntry(
+        4, (PartyMember*)(row + ((2 * sizeof(EnemyBattler) - DECOMP_OFFSETOF(EnemyBattler, status)) / sizeof(u16))), 0);
     Battle_ShowActorEntry(4);
 }
 
@@ -456,17 +458,18 @@ fallback_step:
 
 /* func_800C292C */
 MATCH static void Boss_EndPatrioBattle(void) {
-    u8* row;
+    u16* row;
 
-    row = (u8*)&g_BattleEnemyBattlers[0].status;
-    if ((*(u16*)row & 0x4000) == 0) {
-        Battle_CopyActorEntry(2, (PartyMember*)(row - DECOMP_OFFSETOF(EnemyBattler, status)), 1);
+    row = &g_BattleEnemyBattlers[0].status;
+    if ((*row & 0x4000) == 0) {
+        Battle_CopyActorEntry(2, (PartyMember*)(row - (DECOMP_OFFSETOF(EnemyBattler, status) / sizeof(u16))), 1);
         Battle_ShowActorEntry(2);
     }
-    Battle_CopyActorEntry(3, (PartyMember*)(row + (sizeof(EnemyBattler) - DECOMP_OFFSETOF(EnemyBattler, status))), 0);
+    Battle_CopyActorEntry(
+        3, (PartyMember*)(row + ((sizeof(EnemyBattler) - DECOMP_OFFSETOF(EnemyBattler, status)) / sizeof(u16))), 0);
     Battle_ShowActorEntry(3);
-    Battle_CopyActorEntry(4, (PartyMember*)(row + (2 * sizeof(EnemyBattler) - DECOMP_OFFSETOF(EnemyBattler, status))),
-                          0);
+    Battle_CopyActorEntry(
+        4, (PartyMember*)(row + ((2 * sizeof(EnemyBattler) - DECOMP_OFFSETOF(EnemyBattler, status)) / sizeof(u16))), 0);
     Battle_ShowActorEntry(4);
 }
 

@@ -9412,7 +9412,6 @@ src/overlays/bmagic/magic064/03/weretiger.c:steps
 src/overlays/bmagic/magic064/03/weretiger.c:table
 src/overlays/bmagic/magic064/03/weretiger.c:table
 src/overlays/bmagic/magic065/00/magic065_00.h:g_BMagicPilferOddsScale
-src/overlays/bmagic/magic065/00/magic065_00.h:pad_04
 src/overlays/bmagic/magic065/00/pilfer.c:g_BMagicEffectModeHandlers
 src/overlays/bmagic/magic065/00/pilfer.c:g_BMagicPilferOddsScale
 src/overlays/bmagic/magic065/00/pilfer.c:steps
