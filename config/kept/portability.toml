@@ -7,18 +7,6 @@ count = 1
 reason = "Enable the retail defect guards by default outside matching builds while respecting an explicit AVOID_UB setting."
 
 [[kept]]
-file = "src/engine/state/mode/game_fade.c"
-kind = "avoid-ub"
-count = 3
-reason = "Cancel a fade whose step would dispatch outside its handler table."
-
-[[kept]]
-file = "src/overlays/menu/shared/Menu_DrawWindowFrames.inc.c"
-kind = "avoid-ub"
-count = 1
-reason = "Skip the menu strip when its palette index exceeds the CLUT and palette tables."
-
-[[kept]]
 file = "src/engine/party/party/party_field_walk.c"
 kind = "avoid-ub"
 count = 1
