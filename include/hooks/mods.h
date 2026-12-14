@@ -79,7 +79,10 @@ enum HookId {
     HOOK_ITEM_REMOVED      = 161,
     HOOK_KEY_ITEM_GAINED   = 162,
     HOOK_EQUIP_BOUGHT      = 163,
-    HOOK_PARTY_REST        = 164
+    HOOK_PARTY_REST        = 164,
+    HOOK_MENU_OPEN         = 256,
+    HOOK_GAME_LOADED       = 257,
+    HOOK_GAME_SAVED        = 258
 };
 
 enum HookFixId {

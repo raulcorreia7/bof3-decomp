@@ -1,5 +1,6 @@
 /* The game mode updates: field, area load, camp menu, menu and battle. */
 #include "engine/game/00/game_00.h"
+#include "hooks/mods.h"
 #include "hooks/runtime.h"
 
 /* func_80196F78 */
@@ -166,6 +167,7 @@ MATCH void Game_UpdateField(void) {
             Area_WaitWindowEffect(0);
             g_GameMode          = GAME_MODE_MENU;
             g_GameEntrySubstate = 0;
+            HOOK_EVENT(HOOK_MENU_OPEN);
             break;
         case GAME_REQUEST_MESSAGE:
             g_GameMode = GAME_MODE_MESSAGE;
