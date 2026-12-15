@@ -3,17 +3,14 @@
 u8       area168_13_payload[12] ALIGNED(4) = {0x80, 0x00, 0x00, 0x00, 0x18, 0x17, 0x15, 0x14, 0x12, 0x11, 0x00, 0x00};
 Callback D_801F4B38[3] ALIGNED(4)          = {(Callback)Area_MainHallBeamBlock, (Callback)Area_MainHallBeamDraw,
                                               (Callback)Area_MainHallBeamUnblock};
-LineEndpoints D_801F4B44[8] ALIGNED(4)     = {
-    {1081344,   1212416  },
-    {1277952,   1409024  },
-    {1474560,   1605632  },
-    {-25100672, 0        },
-    {0,         22020360 },
-    {22020360,  22020389 },
-    {374341896, 374341896},
-    {621150990, 346039568}
+LineEndpoints D_801F4B44[3] ALIGNED(4)     = {
+    {1081344, 1212416},
+    {1277952, 1409024},
+    {1474560, 1605632}
 };
-static u8   s_gap_801F4B84[4] ALIGNED(4) = {0xA0, 0x22, 0x00, 0x00};
+u16         D_801F4B5C[AREA_LIFT_COUNT + 1]     = {0xFE80, 0xFE80, 0, 0, 0, 0};
+s32         D_801F4B68[AREA_LIFT_COUNT]         = {22020360, 22020360, 22020389, 374341896, 374341896};
+u8          D_801F4B7C[AREA_LIFT_COUNT * 2 + 2] = {14, 3, 6, 37, 16, 37, 160, 20, 160, 34, 0, 0};
 Callback    D_801F4B88[5] ALIGNED(4) = {(Callback)Area_MainHallCellLiftPlace, (Callback)Area_ActorAdvanceWhenPartyNear,
                                         (Callback)Area_SlideScreenX, (Callback)Area_ActorAdvanceWhenPartyAway,
                                         (Callback)Area_SlideScreenDown16};

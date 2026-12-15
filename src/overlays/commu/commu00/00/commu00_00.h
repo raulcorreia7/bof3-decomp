@@ -35,6 +35,7 @@
  * symbol views in the data block. Each define is one member's row count. */
 #define FAIRY_VILLAGE_DATA_SIZE               0x6C
 #define FAIRY_VILLAGE_RESOURCE_ID_COUNT       6
+#define FAIRY_VILLAGE_ROOM_TYPE_COUNT         12
 #define FAIRY_CULTURE_LEVEL_COUNT             7
 #define FAIRY_VILLAGE_JOB_PROGRESS_CAP_COUNT  13
 #define FAIRY_VILLAGE_COPY_CLASS_COUNT        8
@@ -128,7 +129,7 @@ ASSERT_SIZE(FairyVillageRewards, FAIRY_VILLAGE_REWARDS_SIZE);
 /* The overlay's shared prefix block, read through the symbol views beside each member. */
 typedef struct FairyVillage {
     u16 resource_ids[FAIRY_VILLAGE_RESOURCE_ID_COUNT]; /* 0x000 D_801F24FC; source_index % 6 */
-    u8  room_types[12];                                /* 0x00C, indexed from area 176 */
+    u8  room_types[FAIRY_VILLAGE_ROOM_TYPE_COUNT];     /* 0x00C, indexed from area 176 */
     u16 culture_threshold[FAIRY_CULTURE_LEVEL_COUNT];  /* 0x018 D_801F2514; 15,18,21,24,27,30,40 */
     u8  pad_026;
     u8  job_progress_cap[FAIRY_VILLAGE_JOB_PROGRESS_CAP_COUNT]; /* 0x027 D_801F2523; the cap per job-progress step */

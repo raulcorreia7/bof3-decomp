@@ -56,7 +56,7 @@ s32 Area_TestStepHooks(s32 handler_x, s32 handler_y);
 #define AREA_CODE_BASE PSX_ARENA_AREA_CODE
 
 /* func_801F5BB0 */
-void Area_DrawRisingGroundQuad(void* actor);
+void Area_DrawRisingGroundQuad(void);
 
 /* func_801F656C */
 void Area_BuildMinimap(void);

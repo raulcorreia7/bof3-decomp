@@ -43,7 +43,16 @@ extern LineEndpoints D_801F4B44[];
 /* Draws a line between two world points. */
 /* The drop-shadow pair under the line, one shadow per endpoint. */
 
-#define AREA168_ENTRY_TABLE(type, offset, index) AREA_PAYLOAD_FIELD(D_801F4B2C, type, offset, index)
+enum {
+    AREA_LIFT_COUNT       = 5,
+    AREA_PANEL_DATA_BYTES = 804
+};
+
+extern u16 D_801F4B5C[AREA_LIFT_COUNT + 1];
+extern s32 D_801F4B68[AREA_LIFT_COUNT];
+extern u8  D_801F4B7C[AREA_LIFT_COUNT * 2 + 2];
+extern u8  D_801F4BC8[AREA_PANEL_DATA_BYTES];
+
 /* The payload's data after the last function; the per-state handler tables
  * start at 0xC. */
 extern u8       D_801F4B2C[];
@@ -57,7 +66,11 @@ extern Callback D_801F4BA0[];
 extern Callback D_801F4BB8[];
 
 /* The per-sprite-row screen scale of the quad's far edge: a signed byte a row. */
-#define AREA_ROW_SCALE_OFFSET 0x70
+enum {
+    AREA_ROW_SCALE_BYTES = 4
+};
+
+extern u8 D_801F4B9C[AREA_ROW_SCALE_BYTES];
 
 /* Request the card-key door's message for the current menu choice: passed opens the door, failed or
  * none is the message request. A statement macro: the member declares u16 message. */

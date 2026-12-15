@@ -166,16 +166,16 @@ MATCH void Area_MainHallCondLiftPlace(void) {
     pair                   = entry * 2;
     SELF(Actor)->direction = COORD_INT(SELF(Actor)->pos.y) == 0;
 
-    COORD_INT(SELF(Actor)->pos.x) = AREA168_ENTRY_TABLE(u8, 0x50, pair);
-    COORD_INT(SELF(Actor)->pos.y) = AREA168_ENTRY_TABLE(u8, 0x51, pair);
-    COORD_INT(SELF(Actor)->pos.z) = -Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) / 2 -
-                                    AREA168_ENTRY_TABLE(u16, 0x30, pair);
-    quad                          = entry * 4;
-    SELF(Actor)->gravity          = AREA168_ENTRY_TABLE(s32, 0x3C, quad);
-    SELF(Actor)->screen_y         = 0;
-    SELF(Actor)->param.value      = AREA168_ENTRY_TABLE(s32, 0x9C, quad);
+    COORD_INT(SELF(Actor)->pos.x) = D_801F4B7C[pair];
+    COORD_INT(SELF(Actor)->pos.y) = D_801F4B7C[pair + 1];
+    COORD_INT(SELF(Actor)->pos.z) =
+        -Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) / 2 - D_801F4B5C[entry];
+    quad                     = entry * 4;
+    SELF(Actor)->gravity     = D_801F4B68[entry];
+    SELF(Actor)->screen_y    = 0;
+    SELF(Actor)->param.value = AREA_PAYLOAD_FIELD(D_801F4BC8, s32, 0, quad);
 
-    code = &AREA168_ENTRY_TABLE(s32, 0xB0, quad);
+    code = &AREA_PAYLOAD_FIELD(D_801F4BC8, s32, 0x14, quad);
     func_801A4BC0(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y), *code);
     func_801A4BC0(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y) + 1, *code);
     SELF(Actor)->header.step += 1;

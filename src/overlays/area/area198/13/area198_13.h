@@ -19,17 +19,22 @@ extern Callback g_AreaMyriaFightFadeStepHandlers[];
 extern u8       D_801F43AC[];
 extern s8       D_801F43B0[];
 
-/* One row per actor type supplies the draw offset and the initial scene and script. */
-typedef struct SpriteOffset {
-    s16 x;
-    s16 y;
+typedef struct AreaSceneSeed {
     u16 scene_id;
     u8  script;
     u8  pad;
+} AreaSceneSeed;
+
+ASSERT_SIZE(AreaSceneSeed, 4);
+
+/* One row per actor type supplies the draw offset and the initial scene and script. */
+typedef struct SpriteOffset {
+    s16           x;
+    s16           y;
+    AreaSceneSeed seed;
 } SpriteOffset;
 
-ASSERT_OFFSET(SpriteOffset, scene_id, 4);
-ASSERT_OFFSET(SpriteOffset, script, 6);
+ASSERT_OFFSET(SpriteOffset, seed, 4);
 ASSERT_SIZE(SpriteOffset, 8);
 
 /* The setup callback table. */
