@@ -14,6 +14,29 @@ static u8   Battle_ApplyPartyPoison(void);
 static u8   Battle_ApplyTurnDamage(void);
 static u8   Battle_StepBattlers(void);
 
+static void Battle_UpdateRoundEnd(void);
+
+/* Overlay head .data, 0x801D0C00..0x801D0C2C: the mode-handler table and
+ * the entrance table the battle state machine copies to its stack. */
+
+u32 D_801D0C00 = 16;
+
+/* 0x801D0C04 */
+/* D_801D0C04 */
+ModeHandlers6 g_BattleModeHandlers = {
+    Battle_DispatchStep, Battle_UpdateCommands, Battle_UpdateTurnSetup,
+    Battle_UpdateTurns,  Battle_UpdateRoundEnd, Battle_UpdateResult,
+};
+
+/* 0x801D0C1C */
+/* D_801D0C1C */
+StepHandlers4 g_BattleEntrances = {
+    Battle_OpenPanels,
+    Battle_WaitForUI,
+    Battle_InitPanels,
+    Battle_EnterIntro,
+};
+
 /* func_801D3F6C */
 MATCH void Battle_EndEffectLoad(void) {
     if (EMI_IsReady() != 0) {
@@ -974,26 +997,3 @@ MATCH void Battle_WaitVoiceSlots(void) {
         g_Battle.flags &= 0xFFF7;
     }
 }
-
-/* Overlay head .data, 0x801D0C00..0x801D0C2C: the mode-handler table and
- * the entrance table the battle state machine copies to its stack. */
-
-/* In-overlay dispatch targets (split assembly units). */
-
-u32 D_801D0C00 = 16;
-
-/* 0x801D0C04 */
-/* D_801D0C04 */
-ModeHandlers6 g_BattleModeHandlers = {
-    Battle_DispatchStep, Battle_UpdateCommands, Battle_UpdateTurnSetup,
-    Battle_UpdateTurns,  Battle_UpdateRoundEnd, Battle_UpdateResult,
-};
-
-/* 0x801D0C1C */
-/* D_801D0C1C */
-StepHandlers4 g_BattleEntrances = {
-    Battle_OpenPanels,
-    Battle_WaitForUI,
-    Battle_InitPanels,
-    Battle_EnterIntro,
-};

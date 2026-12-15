@@ -7349,7 +7349,6 @@ src/overlays/area/area168/13/overlay_data.c:D_801F4B9C
 src/overlays/area/area168/13/overlay_data.c:D_801F4BA0
 src/overlays/area/area168/13/overlay_data.c:D_801F4BB4
 src/overlays/area/area168/13/overlay_data.c:D_801F4BB8
-src/overlays/area/area168/13/overlay_data.c:D_801F4BC8
 src/overlays/area/area168/13/overlay_data.c:D_801F4EEC
 src/overlays/area/area168/13/overlay_data.c:D_801F4EF4
 src/overlays/area/area168/13/overlay_data.c:D_801F4F04

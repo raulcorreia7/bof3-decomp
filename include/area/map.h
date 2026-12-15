@@ -229,7 +229,7 @@ typedef enum AreaLoadFlags {
 } AreaLoadFlags;
 
 /* Maps with a separate EMI panel block load its quads after the four-byte header. */
-#define AREA_PANEL_BASE 0x80117004u
+#define AREA_PANEL_BASE PSX_ARENA_AREA_PANEL
 
 /* A 3D area model definition: quad count, sort bias, range and draw flags, then its textured quads. */
 typedef struct AreaDefRow {
