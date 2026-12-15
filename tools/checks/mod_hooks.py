@@ -526,12 +526,25 @@ def c_descriptors(table: list[dict]) -> str:
             f"{flags_expr}, {rmin}, {rmax}, {c_str(h['name'])}, {c_str(h.get('api'))}, "
             f"{c_str(sym)}, {c_str(h.get('setting'))}}},"
         )
+    lines.append(f"    /* Total: {len(rows)} descriptors. */")
     return "\n".join(lines) + "\n"
+
+
+def c_descriptor_count(table: list[dict]) -> str:
+    valid = {"value", "event", "func", "row", "base", "cap", "fix", "feature"}
+    count = sum(1 for h in table if h["kind"] in valid)
+    return f"#define BOF3_HOOK_DESCRIPTOR_COUNT {count}u\n"
 
 
 def splice(text: str, begin: str, end: str, body: str) -> str:
     start = text.index(begin) + len(begin)
     return text[:start] + body + text[text.index(end, start) :]
+
+
+ABI_COUNT_BEGIN = (
+    "/* Generated descriptor count by tools/checks/mod_hooks.py --write. */\n"
+)
+ABI_COUNT_END = "/* End of generated descriptor count. */\n"
 
 
 def generated() -> dict[Path, str]:
@@ -541,9 +554,13 @@ def generated() -> dict[Path, str]:
         DOC: splice(DOC.read_text(), MD_BEGIN, MD_END, md_table(table)),
     }
     if ABI_HEADER.exists():
-        out[ABI_HEADER] = splice(
-            ABI_HEADER.read_text(), ABI_BEGIN, ABI_END, c_descriptors(table)
+        abi_text = splice(
+            ABI_HEADER.read_text(),
+            ABI_COUNT_BEGIN,
+            ABI_COUNT_END,
+            c_descriptor_count(table),
         )
+        out[ABI_HEADER] = splice(abi_text, ABI_BEGIN, ABI_END, c_descriptors(table))
     return out
 
 

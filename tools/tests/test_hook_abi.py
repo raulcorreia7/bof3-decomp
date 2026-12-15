@@ -17,7 +17,7 @@ PROBE_C11 = r"""
 #include <string.h>
 #include "hooks/bof3_hook_abi.h"
 
-static int64_t mock_value(void* ctx, uint16_t id, int64_t val, uint8_t argc, const int64_t* args) {
+static s64 mock_value(void* ctx, u16 id, s64 val, u8 argc, const s64* args) {
     (void)ctx;
     if (id == HOOK_DAMAGE && argc == 3) {
         return val + args[0] + args[1] + args[2];
@@ -25,7 +25,7 @@ static int64_t mock_value(void* ctx, uint16_t id, int64_t val, uint8_t argc, con
     return val;
 }
 
-static int mock_event(void* ctx, uint16_t id, uint8_t argc, const int64_t* args) {
+static int mock_event(void* ctx, u16 id, u8 argc, const s64* args) {
     int* seen = (int*)ctx;
     if (id == HOOK_ABILITY_EFFECT && argc == 3 && args[0] == 7) {
         *seen = 1;
@@ -34,16 +34,16 @@ static int mock_event(void* ctx, uint16_t id, uint8_t argc, const int64_t* args)
     return 0;
 }
 
-static int mock_func(void* ctx, uint16_t id, int32_t* out_ret, uint8_t argc, const int64_t* args) {
+static int mock_func(void* ctx, u16 id, s32* out_ret, u8 argc, const s64* args) {
     (void)ctx;
     if (id == HOOK_FUNC_AREA_ENCOUNTER_BUILD && argc == 2 && out_ret != NULL) {
-        *out_ret = (int32_t)(args[0] * 10 + args[1]);
+        *out_ret = (s32)(args[0] * 10 + args[1]);
         return 1;
     }
     return 0;
 }
 
-static uint32_t mock_rows(void* ctx, uint16_t id, const void** out_rows) {
+static u32 mock_rows(void* ctx, u16 id, const void** out_rows) {
     static const int dummy_row = 42;
     (void)ctx;
     if (id == HOOK_ROW_ENEMIES && out_rows != NULL) {
@@ -59,10 +59,10 @@ static void* mock_base(void* ctx, const char* key, const volatile void* default_
     if (strcmp(key, "formations") == 0) {
         return alt_table;
     }
-    return (void*)(uintptr_t)default_base;
+    return (void*)(uptr)default_base;
 }
 
-static int64_t mock_cap(void* ctx, const char* key, int64_t default_val) {
+static s64 mock_cap(void* ctx, const char* key, s64 default_val) {
     (void)ctx;
     if (strcmp(key, "ap") == 0) {
         return 9999;
@@ -75,12 +75,12 @@ int main(void) {
     const Bof3HookDescriptor* all = Bof3Hook_GetDescriptors(&count);
     const Bof3HookDescriptor* d;
     int seen_event = 0;
-    int32_t func_ret = 0;
+    s32 func_ret = 0;
     const void* rows_out = NULL;
     int default_buf = 0;
-    int64_t vargs[3] = {10, 20, 30};
-    int64_t eargs[3] = {7, 1, 99};
-    int64_t fargs[2] = {3, 4};
+    s64 vargs[3] = {10, 20, 30};
+    s64 eargs[3] = {7, 1, 99};
+    s64 fargs[2] = {3, 4};
 
     Bof3HookProvider provider;
     provider.abi_version = BOF3_HOOK_ABI_VERSION;
