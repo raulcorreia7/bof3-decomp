@@ -35,7 +35,7 @@ MATCH u32 Actor_RunInteractions(void) {
                         }
                     }
                 } else {
-                    Actor_FinishInteraction(actor);
+                    Actor_EndInteraction(actor);
                 }
             } else if (g_CurrentActor->interaction_flags & ACTOR_INTERACTION_PENDING) {
                 Game_RunAreaAction();

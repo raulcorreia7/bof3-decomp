@@ -18,6 +18,7 @@ const Offset2 g_FacingOffsets[8] = {
 };
 
 /* The x and y cell step of each of the eight facings. */
+/* D_80181B00 */
 const s8 g_FacingCellSteps[8][2] = {
     {-1, -1},
     {0,  -1},

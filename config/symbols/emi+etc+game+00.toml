@@ -259,13 +259,13 @@ Actor_UpdateChase = { addr = 0x801A0F24, type = "func", source = "Mode 2 of g_Ac
 Actor_UpdateWanderHome = { addr = 0x801A114C, type = "func", source = "Mode 3 of g_ActorModeHandlers: walks as Actor_UpdateWander, but changes facing only where Actor_IsAheadInHomeBox holds for the cell ahead, else stands." }
 Actor_RunRoute = { addr = 0x801A1384, type = "func", source = "Mode 4 of g_ActorModeHandlers: runs Script_Run on row unk_77 of the area's route table; a script wait switches to mode 5, the fade flags to modes 8 and 9." }
 Actor_StartMessage = { addr = 0x801A17A0, type = "func", source = "Starts the message or area setup records that the message_id of an actor's script record names, and clears the script request bit; the actor script control opcodes 0xE0 to 0xE3 and the interaction scan call it." }
-Actor_FinishInteraction = { addr = 0x801A18C8, type = "func", source = "Dispatches pending actor interaction record or shop mode and restores actor state." }
+Actor_EndInteraction = { addr = 0x801A18C8, type = "func", source = "Dispatches pending actor interaction record or shop mode and restores actor state." }
 Actor_RunRequestScript = { addr = 0x801A1A24, type = "func", source = "Mode 6 of g_ActorModeHandlers: sets ACTOR_INTERACTION_SCRIPT_REQUEST each frame while unk_06 is not 8; Actor_SpawnSearchSpot sets this mode." }
 Actor_IsAheadInHomeBox = { addr = 0x801A1A58, type = "func", source = "Tests the cell ahead of the actor against the box of half_width and half_height around walk_dest_x and walk_dest_y." }
-Actor_IsAheadBlocked = { addr = 0x801A1AE4, type = "func", source = "True when the area cell test Actor_ProbeAheadCells rejects the cells ahead, or Actor_FindInRange or Game_FindPartyMemberAt finds an occupant there." }
-Actor_ProbeAheadCells = { addr = 0x801A1BC0, type = "func", source = "Dispatches narrow or wide ahead-cell collision probe for an actor." }
-Actor_ProbeAheadEdgeWide = { addr = 0x801A1C5C, type = "func", source = "Probes blocked cells and step heights along a wide actor's leading edge." }
-Actor_ProbeAheadEdgeNarrow = { addr = 0x801A1ED8, type = "func", source = "Probes blocked cells and step heights along a narrow actor's leading edge." }
+Actor_IsAheadBlocked = { addr = 0x801A1AE4, type = "func", source = "True when the area cell test Actor_CheckAheadCells rejects the cells ahead, or Actor_FindInRange or Game_FindPartyMemberAt finds an occupant there." }
+Actor_CheckAheadCells = { addr = 0x801A1BC0, type = "func", source = "Dispatches narrow or wide ahead-cell collision probe for an actor." }
+Actor_CheckAheadEdgeWide = { addr = 0x801A1C5C, type = "func", source = "Probes blocked cells and step heights along a wide actor's leading edge." }
+Actor_CheckAheadEdgeNarrow = { addr = 0x801A1ED8, type = "func", source = "Probes blocked cells and step heights along a narrow actor's leading edge." }
 Area_CellIsBlocked = { addr = 0x801A20F8, type = "func", source = "Reports whether a map cell's terrain blocks movement." }
 Area_IsStepTooHighAt = { addr = 0x801A21EC, type = "func", source = "true when the height step ahead of the given cell exceeds 0x40" }
 Area_CheckStepTooHigh = { addr = 0x801A223C, type = "func", source = "Returns byte-masked Area_IsStepTooHighAt(x, y)." }
@@ -350,7 +350,7 @@ WorldMap_UpdateLocationGuide = { addr = 0x801A839C, type = "func", source = "Sce
 Scene_RunGeneFound = { addr = 0x801A83DC, type = "func", source = "Scene event 44: sets the found gene's flag, shows the found-gene message with its name and plays the XA stream with the BGM paused until both finish." }
 WorldMap_RunFairyEntry = { addr = 0x801A852C, type = "func", source = "Scene event 55: shows the entry message, then requests the Fairy Village area picked from the highest set progress flag (185 down)." }
 Scene_DispatchObject = { addr = 0x801A86D4, type = "func", source = "Runs the g_SceneObjects callback selected by unk_7A of the actor, with the actor and g_SceneEventFlags." }
-Scene_DefaultObjectStub = { addr = 0x801A8714, type = "func", source = "Sets g_ScriptVars[0] = 0xF0 and returns 0." }
+Scene_DefaultHandler = { addr = 0x801A8714, type = "func", source = "Sets g_ScriptVars[0] = 0xF0 and returns 0." }
 Area_RunCellHook = { addr = 0x801A8728, type = "func", source = "Area_IsStepBlocked: the return point test, then the area's own cell hook by area id" }
 Scene_TestReturnPoint = { addr = 0x801A8A98, type = "func", source = "on flag 119 at the exit cell requests the area change to the saved return point" }
 Scene_RunReturnPointHook = { addr = 0x801A8B84, type = "func", source = "by area id runs the area's return point hook, 0 for other areas" }
@@ -436,7 +436,7 @@ Party_LeaderMoveTimer = { addr = 0x801B0DA0, type = "func", source = "Step 2 of 
 Actor_MovementUpdate = { addr = 0x801B0DFC, type = "func", source = "moves and animates the current actor rows, called by every area and scene timer" }
 Actor_StepWalk = { addr = 0x801B0E44, type = "func", source = "Steps the current actor along its facing, tests the target cell, and returns the walk result" }
 Actor_StageScratchpadCell = { addr = 0x801B13BC, type = "func", source = "Stages scratchpad cell coordinates, rounding up for positive facing offsets." }
-Actor_FinishFieldStep = { addr = 0x801B146C, type = "func", source = "Runs post-step field updates: status ticks, floor damage, exits, encounters, and next walk." }
+Actor_EndFieldStep = { addr = 0x801B146C, type = "func", source = "Runs post-step field updates: status ticks, floor damage, exits, encounters, and next walk." }
 Game_LeaderSwitchUpdate = { addr = 0x801B1AE8, type = "func", source = "Field task mode FIELD_TASK_MODE_LEADER_SWITCH (slot 3 of g_PartyLeaderModeHandlers): runs the leader-switch step table g_GameLeaderSwitchStepHandlers, which Game_LeaderSwitchRequest starts" }
 Game_LeaderSwitchTestSpot = { addr = 0x801B1B2C, type = "func", source = "Tests candidate leader-switch placement spot and stages coordinates in scratchpad." }
 Game_LeaderSwitchTestPath = { addr = 0x801B1C18, type = "func", source = "Tests walkability and height delta along x/y spans for leader switch." }
@@ -485,7 +485,7 @@ Area_FindInteractTarget = { addr = 0x801B4150, type = "func", source = "Game_Req
 Area_FindInteractTargetAt = { addr = 0x801B43D0, type = "func", source = "actor in range at a position with a usable action and within 0x100 of the leader's height" }
 Area_TestCellCodeAhead = { addr = 0x801B4494, type = "func", source = "tests the cell ahead for a code; the wide walk uses the wide test, otherwise the single" }
 Area_TestCellCodeAheadSingle = { addr = 0x801B44DC, type = "func", source = "single-cell walk: tests the cell ahead of the actor for the wanted code" }
-Area_ProbeAdjacentCellCode = { addr = 0x801B4BE4, type = "func", source = "Probes adjacent cells in the given direction for a matching cell code." }
+Area_CheckAdjacentCellCode = { addr = 0x801B4BE4, type = "func", source = "Probes adjacent cells in the given direction for a matching cell code." }
 Area_TestCellCodeAheadWide = { addr = 0x801B4D7C, type = "func", source = "wide walk: tests the cells ahead of the actor for the wanted code" }
 Area_TryLeaderIdleAction = { addr = 0x801B544C, type = "func", source = "Ticks leader idle counter and randomly starts leader idle animation." }
 Party_CanSwitchLeader = { addr = 0x801B55C0, type = "func", source = "Reports whether the leader may be switched: false while a walk-busy flag is set or a party row of type 2 holds none of s_MenuBattlerTypes" }

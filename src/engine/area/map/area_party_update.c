@@ -40,7 +40,7 @@ MATCH void Area_StepPartyActors(void) {
                 if ((ctrl & LZ77_CONTROL_LITERAL_FLAG) != 0) {
                     Actor_StartMessage((ScriptState*)&g_PartyActors[i & BYTE_MASK].interaction_flags);
                 } else {
-                    Actor_FinishInteraction((Actor*)((i & BYTE_MASK) * sizeof(Actor) + (uptr)base));
+                    Actor_EndInteraction((Actor*)((i & BYTE_MASK) * sizeof(Actor) + (uptr)base));
                 }
                 continue;
             }

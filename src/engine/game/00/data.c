@@ -691,7 +691,7 @@ Callback g_WorldMapGuides[11] = {func_801F2C38, func_801F2D18, func_801F2C38, fu
                                  func_801F2E1C, func_801F2C38, func_801F2CA8};
 
 #define SCENE_HANDLERS(SCENE_HANDLER)                                                             \
-    SCENE_HANDLER(func_801F2D28), SCENE_HANDLER(Scene_DefaultObjectStub), SCENE_HANDLER(func_801F1294),     \
+    SCENE_HANDLER(func_801F2D28), SCENE_HANDLER(Scene_DefaultHandler), SCENE_HANDLER(func_801F1294),     \
         SCENE_HANDLER(func_801F1318), SCENE_HANDLER(func_801F13B8), SCENE_HANDLER(func_801F1444), \
         SCENE_HANDLER(func_801F1484), SCENE_HANDLER(func_801F14C4), SCENE_HANDLER(func_801F14F8), \
         SCENE_HANDLER(func_801F1538), SCENE_HANDLER(func_801F12C8), SCENE_HANDLER(func_801F1578), \
@@ -714,7 +714,7 @@ Callback g_WorldMapGuides[11] = {func_801F2C38, func_801F2D18, func_801F2C38, fu
         SCENE_HANDLER(func_801F4288), SCENE_HANDLER(func_801F3184), SCENE_HANDLER(func_801F15B8), \
         SCENE_HANDLER(func_801F2CA8), SCENE_HANDLER(func_801F4594), SCENE_HANDLER(func_801F3C9C)
 
-DECLARE_SCENE_HANDLERS(SCENE_HANDLERS, Scene_DefaultObjectStub);
+DECLARE_SCENE_HANDLERS(SCENE_HANDLERS, Scene_DefaultHandler);
 
 /* D_801C85F0 */
 SceneActorCallback g_SceneObjects[66] = {SCENE_HANDLERS(BIND_SCENE_HANDLER)};
@@ -3045,6 +3045,7 @@ u8 s_MenuBattlerTypes[4] = {0x03, 0x06, 0x08, 0x00};
 /* D_801CD1CC */
 u8 s_RouteSlotAlternates[12] = {0x00, 0x00, 0x01, 0x00, 0x01, 0x01, 0x00, 0x01, 0x01, 0x00, 0x00, 0x00};
 
+/* D_801CD1D8 */
 Callback g_PersonalActionHandlers[19] = {func_801CFCF8, func_801CFAFC, func_801D05A8, func_801CFF20, func_801D09CC,
                            func_801D026C, func_801D07D0, func_801CFA74, func_801CFE54, func_801D0900,
                            func_801CFC2C, func_801CF878, func_801CF564, func_801CF878, func_801D0324,

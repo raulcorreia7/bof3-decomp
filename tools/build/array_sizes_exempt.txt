@@ -139,7 +139,6 @@ include/game/game.h:D_801C8384
 include/game/game.h:D_801CA624
 include/game/game.h:D_801CA71E
 include/game/game.h:D_801CD0F4
-include/game/game.h:D_801CD1D8
 include/game/game.h:D_801CD226
 include/game/game.h:D_801CD384
 include/game/game.h:D_801CD47C
@@ -205,6 +204,7 @@ include/game/game.h:g_PartyLeaderModeHandlers
 include/game/game.h:g_PartyLeaderStepHandlers
 include/game/game.h:g_PartyScriptWalkStepHandlers
 include/game/game.h:g_PartyWalkTransitStepHandlers
+include/game/game.h:g_PersonalActionHandlers
 include/game/game.h:g_PersonalActions
 include/game/game.h:g_SceneEvents
 include/game/game.h:g_SceneObjects
@@ -570,7 +570,6 @@ src/engine/game/00/area_run_setup_branch_data.c:g_ItemCapacityFormat
 src/engine/game/00/data.c:D_801C8384
 src/engine/game/00/data.c:D_801CA624
 src/engine/game/00/data.c:D_801CD0F4
-src/engine/game/00/data.c:D_801CD1D8
 src/engine/game/00/data.c:D_801CD384
 src/engine/game/00/data.c:D_801CD47C
 src/engine/game/00/data.c:D_801CD49C
@@ -643,6 +642,7 @@ src/engine/game/00/data.c:g_PartyLeaderModeHandlers
 src/engine/game/00/data.c:g_PartyLeaderStepHandlers
 src/engine/game/00/data.c:g_PartyScriptWalkStepHandlers
 src/engine/game/00/data.c:g_PartyWalkTransitStepHandlers
+src/engine/game/00/data.c:g_PersonalActionHandlers
 src/engine/game/00/data.c:g_PersonalActions
 src/engine/game/00/data.c:g_ScenarioHandlers
 src/engine/game/00/data.c:g_SceneEvents

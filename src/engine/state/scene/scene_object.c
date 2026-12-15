@@ -7,7 +7,7 @@ MATCH void Scene_DispatchObject(Actor* record) {
 }
 
 /* func_801A8714 */
-MATCH s32 Scene_DefaultObjectStub(void) {
+MATCH s32 Scene_DefaultHandler(void) {
     g_ScriptVars[0] = 0xF0;
     return 0;
 }

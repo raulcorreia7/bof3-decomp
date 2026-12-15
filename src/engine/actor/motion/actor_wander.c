@@ -1,10 +1,10 @@
 /* The actor motion modes: wander, flee, chase, route and the request script. */
 #include "engine/game/00/game_00.h"
 
-static s32 Actor_ProbeAheadEdgeWide(s32 x, s32 y, s32 route, s32 unused);
+static s32 Actor_CheckAheadEdgeWide(s32 x, s32 y, s32 route, s32 unused);
 
-static s32 Actor_ProbeAheadCells(Actor* record);
-static s32 Actor_ProbeAheadEdgeNarrow(s32 x, s32 y, s32 route, s32 unused);
+static s32 Actor_CheckAheadCells(Actor* record);
+static s32 Actor_CheckAheadEdgeNarrow(s32 x, s32 y, s32 route, s32 unused);
 
 /* func_801A0AE4 */
 MATCH void Actor_UpdateWander(Actor* record) {
@@ -390,7 +390,7 @@ stored:
 }
 
 /* func_801A18C8 */
-MATCH void Actor_FinishInteraction(Actor* record) {
+MATCH void Actor_EndInteraction(Actor* record) {
     u8*    game_state;
     Actor* work;
     s32    state;
@@ -488,7 +488,7 @@ MATCH bool Actor_IsAheadBlocked(Actor* arg) {
     pos_y = arg->pos.y.fixed + g_FacingStepOffsets[route].y;
     y     = pos_y;
 
-    if ((Actor_ProbeAheadCells(arg) & BYTE_MASK) != 0u) {
+    if ((Actor_CheckAheadCells(arg) & BYTE_MASK) != 0u) {
         return 1;
     }
 
@@ -502,7 +502,7 @@ MATCH bool Actor_IsAheadBlocked(Actor* arg) {
 /* Route movement step table in main-exe data: one 8-byte record per route {x step, y step}. */
 
 /* func_801A1BC0 */
-MATCH static s32 Actor_ProbeAheadCells(Actor* record) {
+MATCH static s32 Actor_CheckAheadCells(Actor* record) {
     Actor* work;
     u8     route;
     s32    xstep;
@@ -524,16 +524,16 @@ MATCH static s32 Actor_ProbeAheadCells(Actor* record) {
     y      = next_y;
 
     if (work->voice_flags.scene_flag == 0u) {
-        result = Actor_ProbeAheadEdgeNarrow(x, y, route, route);
+        result = Actor_CheckAheadEdgeNarrow(x, y, route, route);
     } else {
-        result = Actor_ProbeAheadEdgeWide(x, y, route, route);
+        result = Actor_CheckAheadEdgeWide(x, y, route, route);
     }
     return result & BYTE_MASK;
 }
 
 /* Accumulates the blocked-cell and step-height probes across the edge the route faces. */
 /* func_801A1C5C */
-MATCH static s32 Actor_ProbeAheadEdgeWide(s32 x, s32 y, s32 route, s32 unused) {
+MATCH static s32 Actor_CheckAheadEdgeWide(s32 x, s32 y, s32 route, s32 unused) {
     u8  sum;
     s32 along;
 
@@ -624,7 +624,7 @@ MATCH static s32 Actor_ProbeAheadEdgeWide(s32 x, s32 y, s32 route, s32 unused) {
 
 /* Accumulates the blocked-cell probes around a 16.16 point for the route's facing. */
 /* func_801A1ED8 */
-MATCH static s32 Actor_ProbeAheadEdgeNarrow(s32 x, s32 y, s32 route, s32 unused) {
+MATCH static s32 Actor_CheckAheadEdgeNarrow(s32 x, s32 y, s32 route, s32 unused) {
     u8 sum;
 
     switch (route & BYTE_MASK) {

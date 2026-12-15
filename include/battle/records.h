@@ -120,6 +120,8 @@ typedef struct BattleSelectionType {
 
 ASSERT_OFFSET(BattleSelectionType, mask, 0x00);
 ASSERT_SIZE(BattleSelectionType, 0x14);
+/* D_801CA71C */
+FAKE_ALIAS_DECL(volatile BattleSelectionType g_AbilityTraits[ABILITY_COUNT]);
 
 /* The word at +0x60 of a queued slot. battle/battle/15 stores the action's target
  * index there (Battle_QueueActionEffect) and battle/battle/03 reads the low halfword of it to

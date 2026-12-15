@@ -450,7 +450,7 @@ void    Game_FadeBlackUpdate(void);
 /* func_801A79A4 */
 s32     Area_TestStepHooks(s32 handler_x, s32 handler_y);
 /* func_801A8714 */
-s32     Scene_DefaultObjectStub(void);
+s32     Scene_DefaultHandler(void);
 /* func_801A8728 */
 s8      Area_RunCellHook(s32 entry_x, s32 entry_y);
 /* func_801A8A98 */
@@ -493,7 +493,7 @@ void  Party_LeaderMoveTimer(void);
 /* func_801B13BC */
 void  Actor_StageScratchpadCell(void);
 /* func_801B146C */
-void  Actor_FinishFieldStep(void);
+void  Actor_EndFieldStep(void);
 /* func_801B21E8 */
 void  Game_LeaderSwitchPlaceMembers(void);
 /* func_801B29BC */

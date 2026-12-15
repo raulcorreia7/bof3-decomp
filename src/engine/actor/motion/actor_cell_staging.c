@@ -30,7 +30,7 @@ MATCH void Actor_StageScratchpadCell(void) {
 }
 
 /* func_801B146C */
-MATCH void Actor_FinishFieldStep(void) {
+MATCH void Actor_EndFieldStep(void) {
     u8     state_flags;
     u8     level_flag;
     u8     work_count;

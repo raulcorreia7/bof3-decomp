@@ -279,7 +279,7 @@
 #define D_80146268                (g_Game.gather.origin_y.part.fraction)
 #define D_8014626A                (g_Game.gather.origin_y.part.integer)
 /* g_ScratchPad */
-#define g_ScratchEntryData        (g_ScratchPad.cells.halves[1])
+#define g_ScratchEntryWord        (g_ScratchPad.cells.halves[1])
 #define D_1F800004                (g_ScratchPad.cells.halves[2])
 #define D_1F800008                (g_ScratchPad.cells.halves[4])
 #define D_1F80000A                (g_ScratchPad.cells.halves[5])

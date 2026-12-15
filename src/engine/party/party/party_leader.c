@@ -323,7 +323,7 @@ MATCH void Party_LeaderMoveTimer(void) {
     work                                        = SELF(Actor);
     count                                       = work->timer;
     if (count == 0) {
-        Actor_FinishFieldStep();
+        Actor_EndFieldStep();
     } else {
         work->timer = count - 1;
         Actor_MovementUpdate();

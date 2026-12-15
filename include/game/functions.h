@@ -88,9 +88,9 @@ bool Area_RequestLinkAtCell(s32 cell_x, s32 cell_y);
 void Area_QueueActors(void);
 /* Area_QueueBattleActors */
 void Area_QueueBattleActors(void);
-/* Actor_FinishInteraction */
+/* Actor_EndInteraction */
 /* func_801A18C8 */
-void Actor_FinishInteraction(Actor* record);
+void Actor_EndInteraction(Actor* record);
 /* func_801A1AE4 */
 bool Actor_IsAheadBlocked(Actor* arg);
 /* Game_RunAreaAction */
