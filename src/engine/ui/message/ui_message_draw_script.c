@@ -101,7 +101,7 @@ MATCH void UI_MessageDrawScript(void) {
                     flags |= TEXT_STREAM_IN_SUB;
                     p++;
                     saved = p;
-                    count = TEXT_LINK_MAX_LEN + 1;
+                    count = TEXT_LINK_MAX_LENGTH + 1;
                     {
                         u8 index;
 

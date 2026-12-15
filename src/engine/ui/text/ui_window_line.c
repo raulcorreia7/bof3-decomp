@@ -96,7 +96,7 @@ MATCH u8* UI_TextDrawAt(s32 x, s32 y, u8* text) {
                 flags |= TEXT_STREAM_IN_SUB;
                 p++;
                 saved = p;
-                count = TEXT_LINK_MAX_LEN;
+                count = TEXT_LINK_MAX_LENGTH;
                 {
                     u8   index;
                     u16* offsets;

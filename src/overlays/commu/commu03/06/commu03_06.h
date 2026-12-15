@@ -21,15 +21,15 @@ enum {
     COMMU03_STEP2_COUNT = 4,
 };
 
-#define FAIRY_MUSIC_GLYPH_LENGTH   4
-#define FAIRY_MUSIC_TRACK_COUNT    40
-#define FAIRY_MUSIC_WINDOW_X       50
-#define FAIRY_MUSIC_WINDOW_Y       40
-#define FAIRY_MUSIC_WINDOW_WIDTH   220
-#define FAIRY_MUSIC_WINDOW_HEIGHT  110
-#define FAIRY_MUSIC_SLIDE_FRAMES   4
-#define FAIRY_MUSIC_SLIDE_STEP_Y   50
-#define MSG_FAIRY_MUSIC_TRACK_BASE 0x271
+#define FAIRY_MUSIC_GLYPH_LENGTH       4
+#define FAIRY_MUSIC_TRACK_COUNT        40
+#define FAIRY_MUSIC_WINDOW_X           50
+#define FAIRY_MUSIC_WINDOW_Y           40
+#define FAIRY_MUSIC_WINDOW_WIDTH       220
+#define FAIRY_MUSIC_WINDOW_HEIGHT      110
+#define FAIRY_MUSIC_SLIDE_FRAMES       4
+#define FAIRY_MUSIC_SLIDE_STEP_Y       50
+#define FAIRY_MUSIC_TRACK_MESSAGE_BASE 0x271
 
 /* g_FairyMusicTrackIndex, g_FairyMusicSavedBGM, and g_FairyMusicSlideTimer stay separate globals:
  * retail loads each via its own lui, while folding them into one struct hoists a shared base and

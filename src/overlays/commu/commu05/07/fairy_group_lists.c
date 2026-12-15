@@ -38,7 +38,7 @@ MATCH void Fairy_DrawUpdatePage(s16 x, s16 y, u8 group) {
     u8(*names)[5];
 
     UI_TextDraw((s16)(x + 82), (s16)y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
-                MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, MSG_FAIRY_UPDATE_HEADER));
+                MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, FAIRY_UPDATE_HEADER_MESSAGE));
     i     = (group & BYTE_MASK) * 8;
     j     = 0;
     names = g_FairySavedNames;

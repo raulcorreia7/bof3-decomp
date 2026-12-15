@@ -1411,7 +1411,7 @@ MATCH void Fairy_RollWordPhrase(void) {
         g_Commu02Scratch.words.count[digit]++;
 
         id  = (u8)value + g_WordPhraseRanges[digit][0];
-        src = MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, id + MSG_FAIRY_WORD_PHRASE_BASE);
+        src = MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, id + FAIRY_WORD_PHRASE_MESSAGE_BASE);
         for (; i < TEXT_VARIABLE_LENGTH; i++) {
             g_TextVariables[row][i] = *src;
             if (*src == STRING_END && src[-1] != STRING_SKIP && src[-1] != STRING_SKIP_ALT) {
@@ -1616,7 +1616,7 @@ MATCH static void Fairy_DrawWordPhrase(void) {
     g_UITextFormatBuffer[i] = STRING_END;
     UI_TextDraw(50, 30, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, g_UITextFormatBuffer);
     UI_TextDraw(50, 66, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
-                MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, MSG_FAIRY_WORD_TITLE_BASE + (s8)g_Commu02Selection));
+                MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, FAIRY_WORD_TITLE_MESSAGE_BASE + (s8)g_Commu02Selection));
 }
 
 /* func_801D5D5C */

@@ -1,7 +1,7 @@
 #include "engine/game/00/game_00.h"
 
-/* Counts visible glyphs in an encoded item/ability name (up to TEXT_NAME_MAX_LEN
- * raw bytes), skipping operand bytes of two-byte STRING_SKIP/SKIP_ALT/NUM codes. */
+/* Counts visible glyphs in an encoded item/ability name (up to TEXT_NAME_MAX_LENGTH
+ * raw bytes), skipping operand bytes of two-byte text control codes. */
 /* func_801AF20C */
 MATCH s32 Game_ReadCommand(u8* command_stream) {
     s32 command;
@@ -27,7 +27,7 @@ loop:
             cursor += 1;
         }
         index++;
-        if ((index & BYTE_MASK) < (u32)TEXT_NAME_MAX_LEN) {
+        if ((index & BYTE_MASK) < TEXT_NAME_MAX_LENGTH) {
             goto loop;
         }
     }

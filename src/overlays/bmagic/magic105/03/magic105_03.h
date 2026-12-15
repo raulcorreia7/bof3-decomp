@@ -5,6 +5,8 @@
 
 #include "overlays/bmagic/bmagic.h"
 
+#define BMAGIC_KYRIE_SPRITE_SIZE_COUNT 16
+
 typedef StepHandlers4 BMagicKyrieOrbStepHandlers;
 
 ASSERT_PSX_SIZE(BMagicKyrieOrbStepHandlers, 0x10);
@@ -24,10 +26,8 @@ extern u8           D_801F005C[][3];
 /* D_801F0078 */
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
 extern BattleEffect D_801F00A0[];
-#define BMAGIC_EFFECT_SLOTS            D_801F00A0
-#define BMAGIC_EFFECT_COUNT            64
-
-#define BMAGIC_KYRIE_SPRITE_SIZE_COUNT 16
+#define BMAGIC_EFFECT_SLOTS D_801F00A0
+#define BMAGIC_EFFECT_COUNT 64
 
 /* The sprite cell sizes the cell record picks with its low nibble: width and height. */
 extern Size2U8 g_BMagicKyrieSpriteSizes[BMAGIC_KYRIE_SPRITE_SIZE_COUNT];

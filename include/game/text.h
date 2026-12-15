@@ -4,15 +4,15 @@
 /* The 16 variable text slots (g_TextVariables) and the shared sprintf scratch buffer. */
 #define TEXT_VARIABLE_SLOTS       16
 #define TEXT_VARIABLE_LENGTH      0x20
-#define TEXT_VARIABLE_MAX_LEN     (TEXT_VARIABLE_LENGTH - 1)
+#define TEXT_VARIABLE_MAX_LENGTH  (TEXT_VARIABLE_LENGTH - 1)
 #define TEXT_VARIABLE_SHIFT       5 /* log2(TEXT_VARIABLE_LENGTH) */
-#define TEXT_FORMAT_BUF_SIZE      32
-#define TEXT_FORMAT_BUF_WORDS     (TEXT_FORMAT_BUF_SIZE / sizeof(u32))
-#define TEXT_LINK_MAX_LEN         16 /* max bytes expanded from a STRING_LINK target */
-#define TEXT_NAME_MAX_LEN         12 /* max encoded bytes scanned by Game_ReadCommand */
-#define TEXT_NUMBER_SHADE_BYTES   32 /* g_NumberRowShades: 16 (top_crop, height_trim) pairs */
-#define TEXT_SMALL_SHADE_BYTES    20 /* g_TextRowShades: 10 (top_crop, height_trim) pairs */
-#define TEXT_ROW_OFFSET_COUNT     8  /* g_TextRowOffsets entries for animated dialogue glyphs */
+#define TEXT_FORMAT_BUFFER_SIZE   32
+#define TEXT_FORMAT_BUFFER_WORDS  (TEXT_FORMAT_BUFFER_SIZE / sizeof(u32))
+#define TEXT_LINK_MAX_LENGTH      16  /* max bytes expanded from a STRING_LINK target */
+#define TEXT_NAME_MAX_LENGTH      12U /* max encoded bytes scanned by Game_ReadCommand */
+#define TEXT_NUMBER_SHADE_BYTES   32  /* g_NumberRowShades: 16 (top_crop, height_trim) pairs */
+#define TEXT_SMALL_SHADE_BYTES    20  /* g_TextRowShades: 10 (top_crop, height_trim) pairs */
+#define TEXT_ROW_OFFSET_COUNT     8   /* g_TextRowOffsets entries for animated dialogue glyphs */
 
 /* Font texture-sheet geometry (all glyphs advance horizontally by 8 pixels). */
 #define TEXT_GLYPH_WIDTH          8
@@ -25,9 +25,9 @@
 #define TEXT_FONT_FIRST_CHAR      '0'
 #define TEXT_FONT_COLS            31 /* glyphs per row in the normal 8x12 and small 8x8 sheets */
 #define TEXT_FONT_ALT_COLS        32 /* glyphs per row in the STRING_NUM alternate small sheet */
-#define TEXT_FONT_NUM_COLS        21 /* glyphs per row in the STRING_NUM 12x12 sheet */
-#define TEXT_FONT_NUM_WIDTH       12
-#define TEXT_FONT_NUM_BIAS        91  /* index bias for STRING_NUM on the normal sheet */
+#define TEXT_FONT_DIGIT_COLS      21 /* glyphs per row in the STRING_NUM 12x12 sheet */
+#define TEXT_FONT_DIGIT_WIDTH     12
+#define TEXT_FONT_DIGIT_BIAS      91  /* index bias for STRING_NUM on the normal sheet */
 #define TEXT_FONT_ALT_BIAS        64  /* index bias for STRING_NUM on the small sheet */
 #define TEXT_FONT_V_OFFSET        72  /* V origin (0x48) of the normal 8x12 font sheet */
 #define TEXT_SMALL_V_OFFSET       120 /* V origin (0x78) of the small 8x8 font sheet */

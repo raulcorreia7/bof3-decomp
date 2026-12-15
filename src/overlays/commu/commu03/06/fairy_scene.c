@@ -181,10 +181,10 @@ MATCH static void Fairy_DrawMusicRoom(s16 x, s16 y) {
 
     if (g_SaveData.snd_bgm_id == g_FairyMusicTrackIds[g_FairyMusicTrackIndex]) {
         UI_TextDraw(x + 20, y + 23, UI_TEXT_HIGHLIGHT, TEXT_LENGTH_MAX,
-                    MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, g_FairyMusicTrackIndex + MSG_FAIRY_MUSIC_TRACK_BASE));
+                    MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, g_FairyMusicTrackIndex + FAIRY_MUSIC_TRACK_MESSAGE_BASE));
     } else {
         UI_TextDraw(x + 20, y + 23, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
-                    MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, g_FairyMusicTrackIndex + MSG_FAIRY_MUSIC_TRACK_BASE));
+                    MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, g_FairyMusicTrackIndex + FAIRY_MUSIC_TRACK_MESSAGE_BASE));
     }
 
     /* Retail called UI_WindowDraw unprototyped; prototyping turns (s8) lb into lbu. */

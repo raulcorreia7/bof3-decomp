@@ -140,13 +140,13 @@ ASSERT_SIZE(PaletteBank, AREA_PALETTE_ROWS* AREA_PALETTE_ROW);
 #define AREA_MAP_TILE_SELECTOR_COUNT 4
 #define FLOCK_FACING_COUNT           4
 
-/* Word offsets of the A and B tile tables for one selector slot in AreaMapBundle. */
+/* Word offsets of the 4-byte rectangular UV and 8-byte explicit quad UV entries for one selector slot in AreaMapBundle. */
 typedef struct AreaMapTileOffsets {
-    u16 table_a; /* 0x00 */
-    u16 table_b; /* 0x02 */
+    u16 rect_uvs; /* 0x00 */
+    u16 quad_uvs; /* 0x02 */
 } AreaMapTileOffsets;
 
-ASSERT_OFFSET(AreaMapTileOffsets, table_b, 0x02);
+ASSERT_OFFSET(AreaMapTileOffsets, quad_uvs, 0x02);
 ASSERT_SIZE(AreaMapTileOffsets, 0x04);
 
 /* Script id and horizontal mirror flag chosen per facing for a world-map flock bird. */
