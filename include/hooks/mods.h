@@ -402,33 +402,35 @@ enum HookSortOrder {
       BOF3_HOOK_CALL_EVT(id, 8u,                                                                                      \
                          ((const s64[]){BOF3_HOOK_ARG(a1), BOF3_HOOK_ARG(a2), BOF3_HOOK_ARG(a3), BOF3_HOOK_ARG(a4),   \
                                         BOF3_HOOK_ARG(a5), BOF3_HOOK_ARG(a6), BOF3_HOOK_ARG(a7), BOF3_HOOK_ARG(a8)}))
-#  define BOF3_HOOK_CALL_FN(id, res, n, arr)                                             \
+#  define BOF3_HOOK_DISPATCH_INTERCEPT(id, res, n, arr)                                  \
       Bof3Hook_InterceptFunc((BOF3_HOOK_ABI_PROVIDER), (u16)(id), (res), (u8)(n), (arr))
-#  define BOF3_HOOK_FUNC_2(id, r)     BOF3_HOOK_CALL_FN(id, r, 0u, NULL)
-#  define BOF3_HOOK_FUNC_3(id, r, a1) BOF3_HOOK_CALL_FN(id, r, 1u, ((const s64[]){BOF3_HOOK_ARG(a1)}))
-#  define BOF3_HOOK_FUNC_4(id, r, a1, a2)                                                 \
-      BOF3_HOOK_CALL_FN(id, r, 2u, ((const s64[]){BOF3_HOOK_ARG(a1), BOF3_HOOK_ARG(a2)}))
-#  define BOF3_HOOK_FUNC_5(id, r, a1, a2, a3)                                                                \
-      BOF3_HOOK_CALL_FN(id, r, 3u, ((const s64[]){BOF3_HOOK_ARG(a1), BOF3_HOOK_ARG(a2), BOF3_HOOK_ARG(a3)}))
-#  define BOF3_HOOK_FUNC_6(id, r, a1, a2, a3, a4)                                                                    \
-      BOF3_HOOK_CALL_FN(id, r, 4u,                                                                                   \
-                        ((const s64[]){BOF3_HOOK_ARG(a1), BOF3_HOOK_ARG(a2), BOF3_HOOK_ARG(a3), BOF3_HOOK_ARG(a4)}))
-#  define BOF3_HOOK_FUNC_7(id, r, a1, a2, a3, a4, a5)                                                              \
-      BOF3_HOOK_CALL_FN(id, r, 5u,                                                                                 \
-                        ((const s64[]){BOF3_HOOK_ARG(a1), BOF3_HOOK_ARG(a2), BOF3_HOOK_ARG(a3), BOF3_HOOK_ARG(a4), \
-                                       BOF3_HOOK_ARG(a5)}))
-#  define BOF3_HOOK_FUNC_8(id, r, a1, a2, a3, a4, a5, a6)                                                          \
-      BOF3_HOOK_CALL_FN(id, r, 6u,                                                                                 \
-                        ((const s64[]){BOF3_HOOK_ARG(a1), BOF3_HOOK_ARG(a2), BOF3_HOOK_ARG(a3), BOF3_HOOK_ARG(a4), \
-                                       BOF3_HOOK_ARG(a5), BOF3_HOOK_ARG(a6)}))
-#  define BOF3_HOOK_FUNC_9(id, r, a1, a2, a3, a4, a5, a6, a7)                                                      \
-      BOF3_HOOK_CALL_FN(id, r, 7u,                                                                                 \
-                        ((const s64[]){BOF3_HOOK_ARG(a1), BOF3_HOOK_ARG(a2), BOF3_HOOK_ARG(a3), BOF3_HOOK_ARG(a4), \
-                                       BOF3_HOOK_ARG(a5), BOF3_HOOK_ARG(a6), BOF3_HOOK_ARG(a7)}))
-#  define BOF3_HOOK_FUNC_10(id, r, a1, a2, a3, a4, a5, a6, a7, a8)                                                   \
-      BOF3_HOOK_CALL_FN(id, r, 8u,                                                                                   \
-                        ((const s64[]){BOF3_HOOK_ARG(a1), BOF3_HOOK_ARG(a2), BOF3_HOOK_ARG(a3), BOF3_HOOK_ARG(a4),   \
-                                       BOF3_HOOK_ARG(a5), BOF3_HOOK_ARG(a6), BOF3_HOOK_ARG(a7), BOF3_HOOK_ARG(a8)}))
+#  define BOF3_HOOK_FUNC_2(id, r)     BOF3_HOOK_DISPATCH_INTERCEPT(id, r, 0u, NULL)
+#  define BOF3_HOOK_FUNC_3(id, r, a1) BOF3_HOOK_DISPATCH_INTERCEPT(id, r, 1u, ((const s64[]){BOF3_HOOK_ARG(a1)}))
+#  define BOF3_HOOK_FUNC_4(id, r, a1, a2)                                                            \
+      BOF3_HOOK_DISPATCH_INTERCEPT(id, r, 2u, ((const s64[]){BOF3_HOOK_ARG(a1), BOF3_HOOK_ARG(a2)}))
+#  define BOF3_HOOK_FUNC_5(id, r, a1, a2, a3) \
+      BOF3_HOOK_DISPATCH_INTERCEPT(id, r, 3u, ((const s64[]){BOF3_HOOK_ARG(a1), BOF3_HOOK_ARG(a2), BOF3_HOOK_ARG(a3)}))
+#  define BOF3_HOOK_FUNC_6(id, r, a1, a2, a3, a4)                                                                 \
+      BOF3_HOOK_DISPATCH_INTERCEPT(                                                                               \
+          id, r, 4u, ((const s64[]){BOF3_HOOK_ARG(a1), BOF3_HOOK_ARG(a2), BOF3_HOOK_ARG(a3), BOF3_HOOK_ARG(a4)}))
+#  define BOF3_HOOK_FUNC_7(id, r, a1, a2, a3, a4, a5)                                                      \
+      BOF3_HOOK_DISPATCH_INTERCEPT(id, r, 5u,                                                              \
+                                   ((const s64[]){BOF3_HOOK_ARG(a1), BOF3_HOOK_ARG(a2), BOF3_HOOK_ARG(a3), \
+                                                  BOF3_HOOK_ARG(a4), BOF3_HOOK_ARG(a5)}))
+#  define BOF3_HOOK_FUNC_8(id, r, a1, a2, a3, a4, a5, a6)                                                    \
+      BOF3_HOOK_DISPATCH_INTERCEPT(id, r, 6u,                                                                \
+                                   ((const s64[]){BOF3_HOOK_ARG(a1), BOF3_HOOK_ARG(a2), BOF3_HOOK_ARG(a3),   \
+                                                  BOF3_HOOK_ARG(a4), BOF3_HOOK_ARG(a5), BOF3_HOOK_ARG(a6)}))
+#  define BOF3_HOOK_FUNC_9(id, r, a1, a2, a3, a4, a5, a6, a7)                                        \
+      BOF3_HOOK_DISPATCH_INTERCEPT(                                                                  \
+          id, r, 7u,                                                                                 \
+          ((const s64[]){BOF3_HOOK_ARG(a1), BOF3_HOOK_ARG(a2), BOF3_HOOK_ARG(a3), BOF3_HOOK_ARG(a4), \
+                         BOF3_HOOK_ARG(a5), BOF3_HOOK_ARG(a6), BOF3_HOOK_ARG(a7)}))
+#  define BOF3_HOOK_FUNC_10(id, r, a1, a2, a3, a4, a5, a6, a7, a8)                                     \
+      BOF3_HOOK_DISPATCH_INTERCEPT(                                                                    \
+          id, r, 8u,                                                                                   \
+          ((const s64[]){BOF3_HOOK_ARG(a1), BOF3_HOOK_ARG(a2), BOF3_HOOK_ARG(a3), BOF3_HOOK_ARG(a4),   \
+                         BOF3_HOOK_ARG(a5), BOF3_HOOK_ARG(a6), BOF3_HOOK_ARG(a7), BOF3_HOOK_ARG(a8)}))
 #  ifndef HOOK_VALUE
 #    define HOOK_VALUE(...) BOF3_HOOK_CAT(BOF3_HOOK_VALUE_, BOF3_HOOK_NARGS(__VA_ARGS__))(__VA_ARGS__)
 #  endif
