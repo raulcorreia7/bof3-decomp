@@ -22,7 +22,7 @@ static void Area_DesertMapStartMove(void);
 static void Area_DesertMapStepMove(void);
 static void Area_DesertMapStepArrive(void);
 static void Char_AddFatigue(void);
-static void Area_DesertMapDrainHp(void);
+static void Area_DesertMapDrainHP(void);
 
 /* func_801F2C04 */
 MATCH void Area_DesertMapUpdateCamera(void) {
@@ -910,7 +910,7 @@ MATCH static void Area_DesertMapStepArrive(void) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0xB));
                 D_80146881 = 0;
             } else {
-                Area_DesertMapDrainHp();
+                Area_DesertMapDrainHP();
                 g_AreaSceneMode = 1;
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 8));
                 D_80146881 = D_80146881 + 1;
@@ -1069,7 +1069,7 @@ loop:
 }
 
 /* func_801F6088 */
-MATCH static void Area_DesertMapDrainHp(void) {
+MATCH static void Area_DesertMapDrainHP(void) {
     s32 i;
     u16 amount;
     u16 loss;
