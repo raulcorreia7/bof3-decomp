@@ -24,9 +24,6 @@ FAKE_ALIAS_DECL(s8 D_801448EA[1]);
 /* The game state the overlay tests. */
 FAKE_ALIAS_DECL(u32 D_80145034); /* 0x80145034 */
 FAKE_ALIAS_DECL(u32 D_80145038);
-FAKE_ALIAS_DECL(u8 D_801455C3);
-FAKE_ALIAS_DECL(u8 D_801455C4);
-FAKE_ALIAS_DECL(u8 D_801455C5);
 /* The fairy village rooms, eight bytes each. */
 /* D_801457A8 */
 FAKE_ALIAS_DECL(const u8 g_FairyRooms[]);
@@ -134,8 +131,6 @@ void Fairy_RunCommu04Scene(void);
 /* func_801F228C */
 void Fairy_RunCommu05Scene(void);
 
-/* D_801457AC */
-FAKE_ALIAS_DECL(s32 g_FairyRoomTimers);
 FAKE_ALIAS_DECL(s32 D_801457AC);
 
 FAKE_ALIAS_DECL(u8 D_8018E9A1);
@@ -143,5 +138,13 @@ FAKE_ALIAS_DECL(u8 D_8018E9A1);
 FAKE_ALIAS_DECL(s32 D_8018E9A4);
 
 void func_801F23A4(void);
+
+#define COMMU_STEP_SCENE_EVENT()              \
+    do {                                      \
+        u8* state;                            \
+                                              \
+        state = &g_SaveData.scene_event.step; \
+        *state += 1;                          \
+    } while (0)
 
 #endif

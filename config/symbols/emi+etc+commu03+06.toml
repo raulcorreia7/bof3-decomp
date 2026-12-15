@@ -27,7 +27,7 @@ g_FairyMusicMonoLabel = { addr = 0x801D1908, type = "u8*", size = 0x4, source = 
 g_FairyMusicControlsLabel = { addr = 0x801D190C, type = "u8*", size = 0x4, source = "Pointer to PLAY/EXIT control legend in the music room." }
 g_FairyMusicTrackIds = { addr = 0x801D1918, type = "u8", size = 0x28, source = "Forty BGM track ids selectable in the fairy village music room." }
 g_FairyMusicTrackIndex = { addr = 0x801D1940, type = "s16", size = 0x2, source = "Currently selected track index in the fairy village music room." }
-g_FairyMusicSavedBgm = { addr = 0x801D1944, type = "u8", size = 0x1, source = "BGM id active before opening the music room, restored on close." }
+g_FairyMusicSavedBGM = { addr = 0x801D1944, type = "u8", size = 0x1, source = "BGM id active before opening the music room, restored on close." }
 g_FairyMusicSlideTimer = { addr = 0x801D1948, type = "u8", size = 0x1, source = "Window slide-in and slide-out frame counter for the music room." }
 g_CommuStep = { addr = 0x801F294C, type = "u8", size = 0x1, source = "Fairy Village (commu) scene primary step index." }
 g_CommuSubStep = { addr = 0x801F294D, type = "u8", size = 0x1, source = "Fairy Village (commu) scene sub-step index." }

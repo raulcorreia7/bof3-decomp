@@ -236,14 +236,14 @@ DECOMP_STATIC_ASSERT(FishingState_angle_x_parity,
 #define FISHING_SPECIES_TOTAL_COUNT  23
 #define FISHING_SPECIES_STAMINA_SPAN 0x31E
 #define FISHING_SPECIES_LIMIT_SPAN   0x31D
-#define FISHING_CUE_GLYPH_LEN        2
+#define FISHING_CUE_GLYPH_LENGTH     2
 #define FISHING_CUE_COLOR_COUNT      4
 #define FISHING_GUIDE_RYU_STEP_COUNT 12
 #define FISHING_GUIDE_GAUGE_HANDLERS 2
 #define FISHING_GUIDE_GAUGE_STEPS    4
 #define FISHING_BANNER_STEP_COUNT    12
-#define FISHING_MENU_EQUIP_LEN       5
-#define FISHING_MENU_GUIDE_LEN       7
+#define FISHING_MENU_EQUIP_LENGTH    5
+#define FISHING_MENU_GUIDE_LENGTH    7
 #define FISHING_TECH_PATTERN_COUNT   4
 #define FISHING_ROD_COUNT            6
 #define FISHING_LURE_COUNT           18
@@ -281,7 +281,7 @@ ASSERT_OFFSET(FishingSceneCue, pull_odds, 0x14);
 ASSERT_SIZE(FishingSceneCue, 0x24);
 
 /* 22 full fish species rows plus row 22 (Manillo, 20 bytes without pull_odds). */
-typedef struct FishingSpeciesTable {
+typedef struct FishingSpecies {
     FishingSceneCue rows[FISHING_SPECIES_ROW_COUNT];
     u16             manillo_scene_id;
     u16             manillo_hook_scene_id;
@@ -295,9 +295,9 @@ typedef struct FishingSpeciesTable {
     u8              manillo_side_pull_flag;
     u8              manillo_pad_11;
     u16             manillo_catch_score;
-} FishingSpeciesTable;
+} FishingSpecies;
 
-ASSERT_SIZE(FishingSpeciesTable, 0x32C);
+ASSERT_SIZE(FishingSpecies, 0x32C);
 
 /* The world panel's selection state word at the head of each 0x98-byte field
  * work row; Fishing_HookedReel latches the pad state here and the byte at +1 is the
@@ -483,7 +483,7 @@ extern FishingMessage g_FishingMessages[13];
 
 /* One 3-byte cue glyph + palette row in g_FishingCueColors. */
 typedef struct FishingCueColor {
-    u8 glyph[FISHING_CUE_GLYPH_LEN];
+    u8 glyph[FISHING_CUE_GLYPH_LENGTH];
     u8 palette;
 } FishingCueColor;
 
@@ -522,8 +522,8 @@ typedef struct FishingBannerStep {
 ASSERT_SIZE(FishingBannerStep, 0x3);
 
 struct FishingMenuLabels {
-    u8 equip[FISHING_MENU_EQUIP_LEN]; /* D_801E21D4 */
-    u8 guide[FISHING_MENU_GUIDE_LEN]; /* D_801E21D9 */
+    u8 equip[FISHING_MENU_EQUIP_LENGTH]; /* D_801E21D4 */
+    u8 guide[FISHING_MENU_GUIDE_LENGTH]; /* D_801E21D9 */
 };
 
 /* The script and swim state of each swim heading. */
@@ -658,7 +658,7 @@ typedef struct FishingSpeciesScore {
 ASSERT_SIZE(FishingSpeciesScore, sizeof(FishingSceneCue));
 
 /* D_801E2AC8 */
-extern FishingSpeciesTable   g_FishingSpecies;
+extern FishingSpecies        g_FishingSpecies;
 /* D_801E2ACC */
 extern u8                    g_FishingSpeciesLurePrefs[FISHING_SPECIES_TOTAL_COUNT][sizeof(FishingSceneCue)];
 /* D_801E2AD2 */

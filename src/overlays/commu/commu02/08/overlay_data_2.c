@@ -52,7 +52,7 @@ u16 g_CasinoHighLowMultipliers[CASINO_PAYOUT_SET_COUNT][CASINO_STREAK_COUNT] ALI
     {0x0064, 0x006E, 0x00F0, 0x0398, 0x0B54, 0x16A8, 0x54C4, 0xDAC0}
 };
 /* D_801DAC54 */
-u8 g_CasinoColumnLabels[CASINO_COLUMN_COUNT][CASINO_COLUMN_LABEL_LEN] = {
+u8 g_CasinoColumnLabels[CASINO_COLUMN_COUNT][CASINO_COLUMN_LABEL_LENGTH] = {
     {'H', 'I', 'G', 'H' },
     {'L', 'O', 'W', '\0'},
     {'S', 'E', 'T', '\0'},
@@ -64,16 +64,16 @@ u8 g_CasinoFramePieces[CASINO_FRAME_PIECE_BYTES] = {
     0x28, 0xA8, 0x30, 0x18, 0x58, 0xA8, 0x30, 0x18, 0x28, 0xA8, 0x08, 0x08, 0x50, 0xA8, 0x08, 0x08, 0x08, 0xA0,
     0x08, 0x08, 0x00, 0x98, 0x08, 0x08, 0x10, 0x98, 0x08, 0x08, 0x00, 0xA0, 0x08, 0x08, 0x10, 0xA0, 0x08, 0x08};
 /* D_801DACA8 */
-u8       g_CasinoCashLabel[CASINO_LABEL_LEN]       = {'C', 'a', 's', 'h'};
+u8       g_CasinoCashLabel[CASINO_LABEL_LENGTH]     = {'C', 'a', 's', 'h'};
 /* D_801DACAC */
-u8       g_CasinoZennyGlyph[CASINO_LABEL_LEN]      = {0x60, 0x00, 0x00, 0x00};
+u8       g_CasinoZennyGlyph[CASINO_LABEL_LENGTH]    = {0x60, 0x00, 0x00, 0x00};
 /* D_801DACB0 */
-u8       g_CasinoPotLabel[CASINO_LABEL_LEN]        = {'P', 'o', 't', '\0'};
+u8       g_CasinoPotLabel[CASINO_LABEL_LENGTH]      = {'P', 'o', 't', '\0'};
 /* D_801DACB4 */
-u8       g_CasinoPotZennyGlyph[CASINO_LABEL_LEN]   = {0x60, 0x00, 0x00, 0x00};
+u8       g_CasinoPotZennyGlyph[CASINO_LABEL_LENGTH] = {0x60, 0x00, 0x00, 0x00};
 /* D_801DACB8 */
-Callback g_Commu02Event1StepHandlers[3] ALIGNED(4) = {FairyCasino_NumbersUpdateStart, FairyCasino_NumbersUpdateRound,
-                                                      FairyCasino_NumbersRestoreBGM};
+Callback g_Commu02Event1StepHandlers[3] ALIGNED(4)  = {FairyCasino_NumbersUpdateStart, FairyCasino_NumbersUpdateRound,
+                                                       FairyCasino_NumbersRestoreBGM};
 /* D_801DACC4 */
 Callback g_Commu02Event1Step0StepHandlers[4] ALIGNED(4) = {FairyCasino_NumbersStartBGM, FairyCasino_NumbersPlayBGM,
                                                            FairyCasino_NumbersWaitStartMessage,
@@ -138,17 +138,17 @@ u8       g_CasinoNumbersPrizes[CASINO_PRIZE_ENTRY_COUNT][CASINO_PRIZE_FIELD_COUN
     {0x09, 0x00}
 };
 /* D_801DAD60 */
-u8       g_CasinoBlankGuess[CASINO_LABEL_LEN] = {0x5C, 0x5C, 0x5C, 0x00};
+u8       g_CasinoBlankGuess[CASINO_LABEL_LENGTH] = {0x5C, 0x5C, 0x5C, 0x00};
 /* D_801DAD64 */
-u8       g_CasinoBlankScore[CASINO_LABEL_LEN] = {0x5C, 0x00, 0x00, 0x00};
+u8       g_CasinoBlankScore[CASINO_LABEL_LENGTH] = {0x5C, 0x00, 0x00, 0x00};
 /* D_801DAD68 */
-Callback g_Commu02Event2StepHandlers[3]       = {Fairy_UpdateWordPhraseStart, Fairy_UpdateWordPhraseShow,
-                                                 Fairy_EndCommuScene};
+Callback g_Commu02Event2StepHandlers[3]          = {Fairy_UpdateWordPhraseStart, Fairy_UpdateWordPhraseShow,
+                                                    Fairy_EndCommuScene};
 /* D_801DAD74 */
-Callback g_Commu02Event2Step0StepHandlers[2]  = {Fairy_FadeOutForWordPhrase, Fairy_StartWordPhraseBGM};
+Callback g_Commu02Event2Step0StepHandlers[2]     = {Fairy_FadeOutForWordPhrase, Fairy_StartWordPhraseBGM};
 /* D_801DAD7C */
-Callback g_Commu02Event2Step1StepHandlers[5]  = {Fairy_RollWordPhrase, Fairy_RevealWordPhrase, Fairy_WaitWordPhraseKey,
-                                                 Fairy_RestoreWordPhraseBGM, Fairy_EndWordPhraseMessage};
+Callback g_Commu02Event2Step1StepHandlers[5] = {Fairy_RollWordPhrase, Fairy_RevealWordPhrase, Fairy_WaitWordPhraseKey,
+                                                Fairy_RestoreWordPhraseBGM, Fairy_EndWordPhraseMessage};
 /* D_801DAD90 */
 u8       g_WordPhraseLayouts[WORD_PHRASE_LAYOUT_COUNT][WORD_PHRASE_SLOT_COUNT] = {
     {0x00, 0x01, 0x02, 0x01, 0x03, 0x01, 0x01, 0x03, 0x09},
@@ -242,20 +242,20 @@ u8 g_MenuPortraitAtlas[308] ALIGNED(4) = {
     0x06, 0x05, 0x0E, 0x07, 0x00, 0x0D, 0x07, 0x05, 0x0E, 0x08, 0x00, 0x0D, 0x08, 0x05, 0x0E, 0x09, 0x00, 0x12, 0x09,
     0x01, 0x10, 0x09, 0x02, 0x10, 0x09, 0x03, 0x10, 0x09, 0x04, 0x10, 0x09, 0x05, 0x13, 0x0A, 0x00, 0x31, 0x00, 0x00,
     0xFF, 0x00, 0x00, 0x00};
-static u8 s_NameLegendOk[NAME_ENTRY_LEGEND_SHORT_LEN] ALIGNED(4)     = {'O', 'K', '\0', '\0'};
-static u8 s_NameLegendDel[NAME_ENTRY_LEGEND_SHORT_LEN] ALIGNED(4)    = {'D', 'e', 'l', '\0'};
-static u8 s_NameLegendNext[NAME_ENTRY_LEGEND_LONG_LEN] ALIGNED(4)    = {'N', 'e', 'x', 't', '\0', '\0', '\0', '\0'};
-static u8 s_NameLegendBack[NAME_ENTRY_LEGEND_LONG_LEN] ALIGNED(4)    = {'B', 'a', 'c', 'k', '\0', '\0', '\0', '\0'};
-static u8 s_NameLegendEnd[NAME_ENTRY_LEGEND_SHORT_LEN] ALIGNED(4)    = {'E', 'n', 'd', '\0'};
-static u8 s_NameLegendEmpty1[NAME_ENTRY_LEGEND_SHORT_LEN] ALIGNED(4) = {0x00, 0x00, 0x00, 0x00};
-static u8 s_NameLegendEmpty2[NAME_ENTRY_LEGEND_SHORT_LEN] ALIGNED(4) = {0x00, 0x00, 0x00, 0x00};
-static u8 s_NameLegendDot[NAME_ENTRY_LEGEND_SHORT_LEN] ALIGNED(4)    = {0x3E, 0x00, 0x00, 0x00};
+static u8 s_NameLegendOk[NAME_ENTRY_LEGEND_SHORT_LENGTH] ALIGNED(4)     = {'O', 'K', '\0', '\0'};
+static u8 s_NameLegendDel[NAME_ENTRY_LEGEND_SHORT_LENGTH] ALIGNED(4)    = {'D', 'e', 'l', '\0'};
+static u8 s_NameLegendNext[NAME_ENTRY_LEGEND_LONG_LENGTH] ALIGNED(4)    = {'N', 'e', 'x', 't', '\0', '\0', '\0', '\0'};
+static u8 s_NameLegendBack[NAME_ENTRY_LEGEND_LONG_LENGTH] ALIGNED(4)    = {'B', 'a', 'c', 'k', '\0', '\0', '\0', '\0'};
+static u8 s_NameLegendEnd[NAME_ENTRY_LEGEND_SHORT_LENGTH] ALIGNED(4)    = {'E', 'n', 'd', '\0'};
+static u8 s_NameLegendEmpty1[NAME_ENTRY_LEGEND_SHORT_LENGTH] ALIGNED(4) = {0x00, 0x00, 0x00, 0x00};
+static u8 s_NameLegendEmpty2[NAME_ENTRY_LEGEND_SHORT_LENGTH] ALIGNED(4) = {0x00, 0x00, 0x00, 0x00};
+static u8 s_NameLegendDot[NAME_ENTRY_LEGEND_SHORT_LENGTH] ALIGNED(4)    = {0x3E, 0x00, 0x00, 0x00};
 /* D_801DB038 */
 const u8* g_NameEntryLegendLabels[NAME_ENTRY_LEGEND_COUNT] = {s_NameLegendOk,     s_NameLegendDel, s_NameLegendNext,
                                                               s_NameLegendBack,   s_NameLegendEnd, s_NameLegendEmpty1,
                                                               s_NameLegendEmpty2, s_NameLegendDot};
 /* D_801DB058 */
-u8        g_DefaultMemberNames[PARTY_DEFAULT_MEMBER_COUNT][FAIRY_NAME_LEN] ALIGNED(4) = {
+u8        g_DefaultMemberNames[PARTY_DEFAULT_MEMBER_COUNT][FAIRY_NAME_LENGTH] ALIGNED(4) = {
     {0xD2, 0xE0, 0xAD, 0x00, 0x00},
     {0xC0, 0xFC, 0xBF, 0x00, 0x00},
     {0xE2, 0xFC, 0xD1, 0xD8, 0xF0},

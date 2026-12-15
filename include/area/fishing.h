@@ -17,10 +17,9 @@
 #include "types.h"
 
 /*
- * Fishing state. The rod table holds 6 rows at 0x801E2914 (ACCESSORY_WOODEN_ROD..ACCESSORY_MASTERS_ROD,
- * pre-biased base 0x801E2748 = 0x801E2914 - 46 * 10) and the lure table holds 18 rows at 0x801E2950
- * (ACCESSORY_WORM..ACCESSORY_DING_FROG, pre-biased base 0x801E2720 = 0x801E2950 - 28 * 20), read by
- * Fishing_SelectGear (func_801DDE2C). Record fields:
+ * Fishing state. The rod table holds 6 rows (ACCESSORY_WOODEN_ROD..ACCESSORY_MASTERS_ROD,
+ * pre-biased by -46 * 10) and the lure table holds 18 rows (ACCESSORY_WORM..ACCESSORY_DING_FROG,
+ * pre-biased by -28 * 20), read by Fishing_SelectGear. Record fields:
  * @source: wiki:data/field#fairy-village-and-fishing.
  */
 

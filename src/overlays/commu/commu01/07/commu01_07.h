@@ -8,13 +8,13 @@
 #include "platform/platform.h"
 
 /* Entries of the handler tables. */
-#define COMMU01_STEP_COUNT        3
-#define COMMU01_STEP2_COUNT       3
-#define COMMU01_STEP2_SUB1_COUNT  6
-#define FAIRY_FORMAT_LEN          4
-#define FAIRY_ROOM_TYPE_MSG_COUNT 10
-#define FAIRY_CULTURE_LABEL_LEN   8
-#define FAIRY_ROOM_ICON_COUNT     12
+#define COMMU01_STEP_COUNT         3
+#define COMMU01_STEP2_COUNT        3
+#define COMMU01_STEP2_SUB1_COUNT   6
+#define FAIRY_FORMAT_LENGTH        4
+#define FAIRY_ROOM_TYPE_MSG_COUNT  10
+#define FAIRY_CULTURE_LABEL_LENGTH 8
+#define FAIRY_ROOM_ICON_COUNT      12
 
 /* Where the cell cursor stands: on the idle fairies, in the room grid or on the job types. */
 enum {
@@ -61,9 +61,9 @@ ASSERT_SIZE(CommuTypeRows, 0x2);
 /* D_801D0C04 */
 extern u8             g_FairyChannelColors[12];
 /* D_801D0C10 */
-extern char           g_FairyFoodCountFormat[FAIRY_FORMAT_LEN];
+extern char           g_FairyFoodCountFormat[FAIRY_FORMAT_LENGTH];
 /* D_801D0C14 */
-extern char           g_FairyCultureFormat[FAIRY_FORMAT_LEN];
+extern char           g_FairyCultureFormat[FAIRY_FORMAT_LENGTH];
 /* D_801D0C18 */
 extern u16            g_FairyRoomTypeMessages[FAIRY_ROOM_TYPE_MSG_COUNT];
 /* D_801D4BB8 */
@@ -85,9 +85,9 @@ extern u8             g_FairyOptionLines[][2];
 /* D_801D4C20 */
 extern u8             g_FairyBlinkChannels[16];
 /* D_801D4C30 */
-extern u8             g_FairyCultureLabel[FAIRY_CULTURE_LABEL_LEN];
+extern u8             g_FairyCultureLabel[FAIRY_CULTURE_LABEL_LENGTH];
 /* D_801D4C38 */
-extern u8             g_FairyRoomIconTable[FAIRY_ROOM_ICON_COUNT];
+extern u8             g_FairyRoomIconIds[FAIRY_ROOM_ICON_COUNT];
 /* D_801D4C44 */
 extern CommuCellFrame g_FairyCellFrames[COMMU_CELL_FRAME_TOTAL];
 /* D_801D4CD4 */

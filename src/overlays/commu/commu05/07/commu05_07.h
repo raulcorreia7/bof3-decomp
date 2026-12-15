@@ -11,9 +11,9 @@
 /* The overlay's step table: the handlers the entry stub dispatches, selected
  * by the commu step byte commu00 owns. */
 #define COMMU05_STEP_COUNT             3
-#define FAIRY_REPORT_PAGE_FMT_LEN      8
-#define FAIRY_REPORT_COUNT_FMT_LEN     4
-#define FAIRY_REPORT_LABEL_LEN         8
+#define FAIRY_REPORT_PAGE_FMT_LENGTH   8
+#define FAIRY_REPORT_COUNT_FMT_LENGTH  4
+#define FAIRY_REPORT_LABEL_LENGTH      8
 #define FAIRY_UPDATE_MSG_COUNT         8
 #define FAIRY_UPDATE_MSG_FIELDS        2
 #define FAIRY_REPORT_EDGE_TILE_COUNT   16
@@ -44,21 +44,21 @@ void        Fairy_DrawUpdatePage(s16 x, s16 y, u8 group);
 /* func_801D1724 */
 void        Fairy_DrawReportFrame(u16 x, u16 y);
 /* D_801D0C04 */
-extern char g_FairyReportPageFormat[FAIRY_REPORT_PAGE_FMT_LEN];
+extern char g_FairyReportPageFormat[FAIRY_REPORT_PAGE_FMT_LENGTH];
 /* D_801D0C0C */
-extern u8   g_FairyReportCountFormat[FAIRY_REPORT_COUNT_FMT_LEN];
+extern u8   g_FairyReportCountFormat[FAIRY_REPORT_COUNT_FMT_LENGTH];
 
 /* g_EmiOverlayHeader */
 /* D_801D1950 */
 extern Callback g_Commu05StepHandlers[COMMU05_STEP_COUNT];
 /* D_801D195C */
-extern u8       g_FairyDeathPluralLabel[FAIRY_REPORT_LABEL_LEN];
+extern u8       g_FairyDeathPluralLabel[FAIRY_REPORT_LABEL_LENGTH];
 /* D_801D1964 */
-extern u8       g_FairyDeathSingularLabel[FAIRY_REPORT_LABEL_LEN];
+extern u8       g_FairyDeathSingularLabel[FAIRY_REPORT_LABEL_LENGTH];
 /* D_801D196C */
-extern u8       g_FairyBirthPluralLabel[FAIRY_REPORT_LABEL_LEN];
+extern u8       g_FairyBirthPluralLabel[FAIRY_REPORT_LABEL_LENGTH];
 /* D_801D1974 */
-extern u8       g_FairyBirthSingularLabel[FAIRY_REPORT_LABEL_LEN];
+extern u8       g_FairyBirthSingularLabel[FAIRY_REPORT_LABEL_LENGTH];
 /* D_801D197C */
 extern u16      g_FairyUpdateMessages[FAIRY_UPDATE_MSG_COUNT][FAIRY_UPDATE_MSG_FIELDS];
 /* D_801D199C */

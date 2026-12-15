@@ -809,10 +809,10 @@ MATCH static void Fairy_DrawOverview(void) {
             if (room_type != 0) {
                 if (room_type != 5) {
                     Fairy_DrawRoomIcon(FAIRY_OVERVIEW_ROOM_X(i) + 0x22, FAIRY_OVERVIEW_ROOM_Y(i) + 0x6C,
-                                       g_FairyRoomIconTable[room_type - 4]);
+                                       g_FairyRoomIconIds[room_type - 4]);
                 } else {
                     Fairy_DrawRoomIcon(FAIRY_OVERVIEW_ROOM_X(i) + 0x22, FAIRY_OVERVIEW_ROOM_Y(i) + 0x6C,
-                                       g_FairyRoomIconTable[1] + g_FairyRoomSubtypes[i * 8]);
+                                       g_FairyRoomIconIds[1] + g_FairyRoomSubtypes[i * 8]);
                 }
             }
             active = Fairy_CountActiveJobs(i + 1);

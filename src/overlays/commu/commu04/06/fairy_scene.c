@@ -285,4 +285,5 @@ Callback g_Commu04StepHandlers[2]      = {Fairy_UpdateCopyShopSteps, Fairy_EndCo
 Callback g_Commu04Step0StepHandlers[7] = {Fairy_AskCopyItem,        Fairy_OpenCopyItemPanel, Fairy_PickCopyItem,
                                           Fairy_CloseCopyItemPanel, Fairy_ConfirmCopyItem,   Fairy_StartCopyJob,
                                           Fairy_AskChooseOtherItem};
+/* D_801D1774 */
 u8       g_FairyCopyHeaderSlide        = 0x00;

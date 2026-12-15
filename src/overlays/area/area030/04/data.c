@@ -548,7 +548,7 @@ FishingLureLabel g_FishingTechPatterns[FISHING_TECH_PATTERN_COUNT] = {
     {s_FishingLureState2, 3, {0, 0, 0}},
     {s_FishingLureState3, 4, {0, 0, 0}},
 };
-/* 0x801E2914: 6 fishing rods (ACCESSORY_WOODEN_ROD..ACCESSORY_MASTERS_ROD). */
+/* Six fishing rods (ACCESSORY_WOODEN_ROD..ACCESSORY_MASTERS_ROD). */
 /* D_801E2914 */
 FishingRod g_FishingRods[FISHING_ROD_COUNT] = {
     {8,  0, 50, 0, -1, -2, 3, -3, 15, 15},
@@ -558,7 +558,7 @@ FishingRod g_FishingRods[FISHING_ROD_COUNT] = {
     {20, 0, 65, 2, -1, -2, 5, -4, 20, 20},
     {20, 0, 95, 2, -2, -3, 5, -5, 20, 20},
 };
-/* 0x801E2950: 18 fishing lures (ACCESSORY_WORM..ACCESSORY_DING_FROG). */
+/* Eighteen fishing lures (ACCESSORY_WORM..ACCESSORY_DING_FROG). */
 /* D_801E2950 */
 FishingTarget g_FishingLures[FISHING_LURE_COUNT] = {
     {-TO_COORD(1), TO_COORD(4),  TO_COORD(4),  0x001C, 0x01, 0, 30, 0,  {0, 0}},
@@ -586,7 +586,7 @@ u8 g_FishingPullPatterns[16] = {
 };
 /* 22 fish species rows (36 bytes each) plus Manillo (20 bytes, no fight pull_odds). */
 /* D_801E2AC8 */
-FishingSpeciesTable g_FishingSpecies = {
+FishingSpecies g_FishingSpecies = {
     {
      {0x0204, 0x02E6, {0, 0, 0, 0, 9, 0}, 0, 3, 16, 0, 30, 30, 1, 0, 100, {0x08, 0x10, 0x00, 0x10, 0x08, 0x10, 0x00, 0x10, 0x00, 0x04, 0x10, 0x10, 0x08, 0x00, 0x10, 0x10}},
      {0x0203, 0x001E, {0, 0, 0, 0, 9, 0}, 0, 3, 16, 0, 60, 40, 0, 0, 150, {0x04, 0x04, 0x10, 0x10, 0x00, 0x04, 0x10, 0x10, 0x00, 0x08, 0x10, 0x10, 0x04, 0x04, 0x10, 0x10}},

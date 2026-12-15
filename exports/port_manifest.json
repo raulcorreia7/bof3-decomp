@@ -13982,7 +13982,8 @@
         [2149403672,"g_FairyOptionLines",8],
         [2149403680,"g_FairyBlinkChannels",16],
         [2149403696,"g_FairyCultureLabel",8],
-        [2149403704,"g_FairyRoomIconTable",12],
+        [2149403700,"g_FairyRoomIcons",0],
+        [2149403704,"g_FairyRoomIconIds",12],
         [2149403716,"g_FairyCellFrames",144],
         [2149403860,"g_FairyIconCluts",12],
         [2149403872,"g_FairyPieces",84],
@@ -14336,7 +14337,7 @@
         [2149390604,"g_FairyMusicControlsLabel",4],
         [2149390616,"g_FairyMusicTrackIds",40],
         [2149390656,"g_FairyMusicTrackIndex",2],
-        [2149390660,"g_FairyMusicSavedBgm",1],
+        [2149390660,"g_FairyMusicSavedBGM",1],
         [2149390664,"g_FairyMusicSlideTimer",1],
         [2149525836,"g_CommuStep",1],
         [2149525837,"g_CommuSubStep",1]

@@ -80,10 +80,7 @@ MATCH void Fairy_BrowseReport(void) {
 
 /* func_801D0F34 */
 MATCH void Fairy_EndVillageReport(void) {
-    u8* state;
-
-    state = &g_SaveData.scene_event.step;
-    *state += 1;
+    COMMU_STEP_SCENE_EVENT();
 }
 
 /* func_801D0F50 */
@@ -142,6 +139,6 @@ MATCH static void Fairy_DrawDeathPage(s16 x, s16 y, u8 group) {
 
 /* Text strings of the scene, ahead of its code. */
 /* D_801D0C04 */
-char g_FairyReportPageFormat[FAIRY_REPORT_PAGE_FMT_LEN]   = "%d/%d";
+char g_FairyReportPageFormat[FAIRY_REPORT_PAGE_FMT_LENGTH]   = "%d/%d";
 /* D_801D0C0C */
-u8   g_FairyReportCountFormat[FAIRY_REPORT_COUNT_FMT_LEN] = "%2d";
+u8   g_FairyReportCountFormat[FAIRY_REPORT_COUNT_FMT_LENGTH] = "%2d";

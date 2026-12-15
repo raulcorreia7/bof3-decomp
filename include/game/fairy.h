@@ -7,7 +7,7 @@
 
 #define FAIRY_JOB_COUNT            60
 #define FAIRY_JOB_STRIDE           0x8
-#define FAIRY_NAME_LEN             5
+#define FAIRY_NAME_LENGTH          5
 #define FAIRY_ROOM_BYTES           0x40
 #define FAIRY_ROSTER_LIST_SIZE     0x14
 #define FAIRY_VILLAGE_UPDATE_COUNT 24

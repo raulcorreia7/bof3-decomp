@@ -8,12 +8,12 @@
 
 /* g_EmiOverlayHeader */
 /* Entries of the handler tables. */
-#define COMMU03_STEP_COUNT      3
-#define COMMU03_STEP0_COUNT     2
-#define COMMU03_STEP1_COUNT     2
-#define COMMU03_STEP2_COUNT     4
-#define FAIRY_MUSIC_GLYPH_LEN   4
-#define FAIRY_MUSIC_TRACK_COUNT 40
+#define COMMU03_STEP_COUNT       3
+#define COMMU03_STEP0_COUNT      2
+#define COMMU03_STEP1_COUNT      2
+#define COMMU03_STEP2_COUNT      4
+#define FAIRY_MUSIC_GLYPH_LENGTH 4
+#define FAIRY_MUSIC_TRACK_COUNT  40
 /* g_FairyRooms + 3: the selected room's cue count. */
 
 /* D_801D18C8 */
@@ -25,11 +25,11 @@ extern Callback g_Commu03Step1StepHandlers[COMMU03_STEP1_COUNT];
 /* D_801D18E4 */
 extern Callback g_Commu03Step2StepHandlers[COMMU03_STEP2_COUNT];
 /* D_801D18F4 */
-extern u8       g_FairyMusicArrowLabel[FAIRY_MUSIC_GLYPH_LEN];
+extern u8       g_FairyMusicArrowLabel[FAIRY_MUSIC_GLYPH_LENGTH];
 /* D_801D18F8 */
-extern u8       g_FairyMusicPlayGlyph[FAIRY_MUSIC_GLYPH_LEN];
+extern u8       g_FairyMusicPlayGlyph[FAIRY_MUSIC_GLYPH_LENGTH];
 /* D_801D18FC */
-extern u8       g_FairyMusicExitGlyph[FAIRY_MUSIC_GLYPH_LEN];
+extern u8       g_FairyMusicExitGlyph[FAIRY_MUSIC_GLYPH_LENGTH];
 /* D_801D1904 */
 extern u8*      g_FairyMusicStereoLabel;
 /* D_801D1908 */
@@ -41,7 +41,7 @@ extern u8       g_FairyMusicTrackIds[FAIRY_MUSIC_TRACK_COUNT];
 /* D_801D1940 */
 extern s16      g_FairyMusicTrackIndex;
 /* D_801D1944 */
-extern u8       g_FairyMusicSavedBgm;
+extern u8       g_FairyMusicSavedBGM;
 /* D_801D1948 */
 extern u8       g_FairyMusicSlideTimer;
 

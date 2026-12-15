@@ -33,8 +33,8 @@ extern u8 g_NameEntryPage;
 #define COMMU02_EVENT3_STEP2_COUNT      9
 #define COMMU02_EVENT3_STEP2_SUB6_COUNT 3
 #define COMMU02_EVENT3_STEP2_SUB7_COUNT 5
-#define CASINO_FMT_SHORT_LEN            4
-#define CASINO_FMT_LONG_LEN             8
+#define CASINO_FMT_SHORT_LENGTH         4
+#define CASINO_FMT_LONG_LENGTH          8
 #define CASINO_STAT_COLOR_BYTES         12
 #define NAME_ENTRY_TAG_BYTES            20
 #define NAME_ENTRY_PAGE_COUNT           3
@@ -43,9 +43,9 @@ extern u8 g_NameEntryPage;
 #define CASINO_PAYOUT_SET_COUNT         2
 #define CASINO_STREAK_COUNT             8
 #define CASINO_COLUMN_COUNT             3
-#define CASINO_COLUMN_LABEL_LEN         4
+#define CASINO_COLUMN_LABEL_LENGTH      4
 #define CASINO_FRAME_PIECE_BYTES        72
-#define CASINO_LABEL_LEN                4
+#define CASINO_LABEL_LENGTH             4
 #define CASINO_PRIZE_ENTRY_COUNT        48
 #define CASINO_PRIZE_FIELD_COUNT        2
 #define WORD_PHRASE_LAYOUT_COUNT        8
@@ -57,8 +57,8 @@ extern u8 g_NameEntryPage;
 #define FAIRY_CELL_SPRITE_COUNT         14
 #define FAIRY_CELL_SPRITE_BYTES         6
 #define NAME_ENTRY_LEGEND_COUNT         8
-#define NAME_ENTRY_LEGEND_SHORT_LEN     4
-#define NAME_ENTRY_LEGEND_LONG_LEN      8
+#define NAME_ENTRY_LEGEND_SHORT_LENGTH  4
+#define NAME_ENTRY_LEGEND_LONG_LENGTH   8
 #define PARTY_DEFAULT_MEMBER_COUNT      7
 #define HIGH_LOW_GUESS_COUNT            10
 
@@ -102,19 +102,19 @@ extern u8       g_MenuPortraitAtlas[];
 /* g_CasinoPayoutSet */
 extern u8       g_CasinoPayoutSet;
 /* D_801D0C04 */
-extern char     g_CasinoFormat7d[CASINO_FMT_SHORT_LEN];
+extern char     g_CasinoFormat7d[CASINO_FMT_SHORT_LENGTH];
 /* D_801D0C08 */
-extern char     g_CasinoFormat02d[CASINO_FMT_LONG_LEN];
+extern char     g_CasinoFormat02d[CASINO_FMT_LONG_LENGTH];
 /* D_801D0C10 */
-extern char     g_CasinoFormat03d[CASINO_FMT_LONG_LEN];
+extern char     g_CasinoFormat03d[CASINO_FMT_LONG_LENGTH];
 /* D_801D0C18 */
-extern char     g_CasinoFormat04d[CASINO_FMT_LONG_LEN];
+extern char     g_CasinoFormat04d[CASINO_FMT_LONG_LENGTH];
 /* D_801D0C20 */
-extern char     g_CasinoFormatInt[CASINO_FMT_SHORT_LEN];
+extern char     g_CasinoFormatInt[CASINO_FMT_SHORT_LENGTH];
 /* D_801D0C24 */
-extern char     g_CasinoFormat3d[CASINO_FMT_LONG_LEN];
+extern char     g_CasinoFormat3d[CASINO_FMT_LONG_LENGTH];
 /* D_801D0C2C */
-extern char     g_CasinoDashGlyph[CASINO_FMT_SHORT_LEN];
+extern char     g_CasinoDashGlyph[CASINO_FMT_SHORT_LENGTH];
 /* D_801D0C30 */
 extern u8       g_FairyStatBarColors[CASINO_STAT_COLOR_BYTES];
 /* D_801D0C3C */
@@ -126,23 +126,23 @@ extern u8       g_NameEntryGrid[NAME_ENTRY_PAGE_COUNT][NAME_ENTRY_ROW_COUNT]
 extern u16      g_CasinoHighLowMultipliers[CASINO_PAYOUT_SET_COUNT][CASINO_STREAK_COUNT];
 /* The three 4-byte column labels drawn by FairyCasino_DrawColumnPanel. */
 /* D_801DAC54 */
-extern u8       g_CasinoColumnLabels[CASINO_COLUMN_COUNT][CASINO_COLUMN_LABEL_LEN];
+extern u8       g_CasinoColumnLabels[CASINO_COLUMN_COUNT][CASINO_COLUMN_LABEL_LENGTH];
 /* D_801DAC60 */
 extern u8       g_CasinoFramePieces[CASINO_FRAME_PIECE_BYTES];
 /* D_801DACA8 */
-extern u8       g_CasinoCashLabel[CASINO_LABEL_LEN];
+extern u8       g_CasinoCashLabel[CASINO_LABEL_LENGTH];
 /* D_801DACAC */
-extern u8       g_CasinoZennyGlyph[CASINO_LABEL_LEN];
+extern u8       g_CasinoZennyGlyph[CASINO_LABEL_LENGTH];
 /* D_801DACB0 */
-extern u8       g_CasinoPotLabel[CASINO_LABEL_LEN];
+extern u8       g_CasinoPotLabel[CASINO_LABEL_LENGTH];
 /* D_801DACB4 */
-extern u8       g_CasinoPotZennyGlyph[CASINO_LABEL_LEN];
+extern u8       g_CasinoPotZennyGlyph[CASINO_LABEL_LENGTH];
 /* D_801DAD00 */
 extern u8       g_CasinoNumbersPrizes[CASINO_PRIZE_ENTRY_COUNT][CASINO_PRIZE_FIELD_COUNT];
 /* D_801DAD60 */
-extern u8       g_CasinoBlankGuess[CASINO_LABEL_LEN];
+extern u8       g_CasinoBlankGuess[CASINO_LABEL_LENGTH];
 /* D_801DAD64 */
-extern u8       g_CasinoBlankScore[CASINO_LABEL_LEN];
+extern u8       g_CasinoBlankScore[CASINO_LABEL_LENGTH];
 /* The eight board layouts: up to nine digit rows each, a 9 ends the layout. */
 /* D_801DAD90 */
 extern u8       g_WordPhraseLayouts[WORD_PHRASE_LAYOUT_COUNT][WORD_PHRASE_SLOT_COUNT];
@@ -162,7 +162,7 @@ extern const u8* g_NameEntryLegendLabels[NAME_ENTRY_LEGEND_COUNT];
 /* D_801DB054 */
 extern const u8* volatile g_NameEntryDotLeader;
 /* D_801DB058 */
-extern u8  g_DefaultMemberNames[PARTY_DEFAULT_MEMBER_COUNT][FAIRY_NAME_LEN];
+extern u8  g_DefaultMemberNames[PARTY_DEFAULT_MEMBER_COUNT][FAIRY_NAME_LENGTH];
 /* g_CasinoStake */
 /* D_801DB07C */
 extern s32 g_CasinoStake;

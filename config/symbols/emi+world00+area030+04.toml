@@ -3,8 +3,8 @@ Fishing_ShopUpdate = { addr = 0x800F500C, type = "func", source = "Runs the shop
 Fishing_ShopDrawItemIcon = { addr = 0x800F7094, type = "func", source = "Draws a trade item's icon." }
 s_ShopMode = { addr = 0x800F724C, type = "u8", size = 0x1, source = "Index of the shop state." }
 g_FishingShopStep = { addr = 0x800F724D, type = "u8", size = 0x1, source = "Sub-step index within the current fishing shop mode." }
-g_FishingEquipment = { addr = 0x80145026, type = "FishingEquipment", size = 0x3, alias = true, field = "g_SaveData.fishing_equipment", source = "The equipped lure, the lures held and the equipped rod; its rows select the lure and rod table entries and Item_Count counts them." }
 g_FishingReelCounter = { addr = 0x80144216, type = "u8", size = 0x1, alias = true, field = "g_SpawnedActors[5].counter", source = "Reel pull counter on g_SpawnedActors[5].counter." }
+g_FishingEquipment = { addr = 0x80145026, type = "FishingEquipment", size = 0x3, alias = true, field = "g_SaveData.fishing_equipment", source = "The equipped lure, the lures held and the equipped rod; its rows select the lure and rod table entries and Item_Count counts them." }
 g_FishingLureQty = { addr = 0x80145027, type = "FishingTarget*", size = 0x4, alias = true, source = "g_FishingEquipment.lure_count: the lures held." }
 g_FishingRod = { addr = 0x80145028, type = "FishingRod*", alias = true, source = "g_FishingEquipment.rod_id: the equipped rod's accessory id." }
 Party_RunFrame = { addr = 0x80199440, type = "func", source = "Runs each party member's per-frame step: the leader's step handler, then the followers', skipping any member its hold bit pins." }
@@ -325,7 +325,7 @@ g_FishingTechPatterns = { addr = 0x801E28F4, type = "FishingLureLabel", size = 0
 g_FishingRods = { addr = 0x801E2914, type = "FishingRod", size = 0x3C, source = "Six fishing rod parameter rows (ACCESSORY_WOODEN_ROD..ACCESSORY_MASTERS_ROD)." }
 g_FishingLures = { addr = 0x801E2950, type = "FishingTarget", size = 0x168, source = "Eighteen fishing lure parameter rows (ACCESSORY_WORM..ACCESSORY_DING_FROG)." }
 g_FishingPullPatterns = { addr = 0x801E2AB8, type = "u8", size = 0x10, source = "Pull-pattern odds rows indexed by fish species in Fishing_FishFight." }
-g_FishingSpecies = { addr = 0x801E2AC8, type = "FishingSpeciesTable", size = 0x32C, source = "fish species rows of 0x24 bytes indexed by fish id: scene id (+0), stamina (+0x0E), maximum length (+0x0F) and maximum score (+0x12); the item id of a catch is the fish id plus 0x38" }
+g_FishingSpecies = { addr = 0x801E2AC8, type = "FishingSpecies", size = 0x32C, source = "fish species rows of 0x24 bytes indexed by fish id: scene id (+0), stamina (+0x0E), maximum length (+0x0F) and maximum score (+0x12); the item id of a catch is the fish id plus 0x38" }
 g_FishingSpeciesLurePrefs = { addr = 0x801E2ACC, type = "u8", size = 0x328, alias = true, source = "Lure preference grades column inside g_FishingSpecies." }
 g_FishingSpeciesMinRows = { addr = 0x801E2AD2, type = "u8", size = 0x322, alias = true, source = "Minimum pond row column inside g_FishingSpecies." }
 g_FishingSpeciesBiteChances = { addr = 0x801E2AD4, type = "u8", size = 0x320, alias = true, source = "Bite chance threshold column inside g_FishingSpecies." }

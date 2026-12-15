@@ -299,7 +299,7 @@ typedef struct FairyBattleSaveWindow {
     /* 0x599 */ u8  pad_599[0x1E7];
     /* 0x780 */ u32 first_room_timer;
     /* 0x784 */ u8  pad_784[FAIRY_BATTLE_WINDOW_NAME_PAD];
-    /* 0x7BC */ u8  saved_names[FAIRY_VILLAGE_COUNT][FAIRY_NAME_LEN];
+    /* 0x7BC */ u8  saved_names[FAIRY_VILLAGE_COUNT][FAIRY_NAME_LENGTH];
 } FairyBattleSaveWindow;
 
 ASSERT_OFFSET(FairyBattleSaveWindow, battle_count, 0x000);
