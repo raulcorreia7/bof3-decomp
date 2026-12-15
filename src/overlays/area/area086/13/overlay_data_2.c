@@ -1,7 +1,7 @@
 #include "area086_13.h"
 
-void func_801FD734(void);
-void func_801FD814(void);
+void Scene_SelectPickupScript(void);
+void Scene_SpawnPartsWindows(void);
 
 u8 D_801F3664[1040] ALIGNED(4) = {
     0x08, 0x09, 0x0A, 0x00, 0x00, 0xFE, 0x40, 0xFE, 0x80, 0xFE, 0x40, 0xFE, 0x04, 0x04, 0xFC, 0xFC, 0x00, 0x00, 0x04,
@@ -95,7 +95,7 @@ u8  D_801F3C78[20] ALIGNED(4)     = {0xA1, 0x01, 0xA1, 0x07, 0xF3, 0x04, 0x2B, 0
 u8* D_801F3C8C[1]                 = {(u8*)D_801F3C78};
 u8  D_801F3C90[12] ALIGNED(4)     = {0xD0, 0x00, 0xFF, 0xFF, 0xD0, 0x08, 0x80, 0x05, 0xFF, 0x00, 0x00, 0x00};
 u8* D_801F3C9C[1]                 = {(u8*)D_801F3C90};
-Callback D_801F3CA0[2] ALIGNED(4) = {(Callback)func_801FD734, (Callback)func_801FD814};
+Callback D_801F3CA0[2] ALIGNED(4) = {(Callback)Scene_SelectPickupScript, (Callback)Scene_SpawnPartsWindows};
 /* D_801F3CA8 */
 AreaLoad g_AreaLoad               = {
     (u8*)D_801F36C0 + 0x208,
@@ -117,7 +117,7 @@ AreaLoad g_AreaLoad               = {
     NULL,
     NULL,
     D_801F3CA0,
-    func_801F3604,
+    Area_FreighterOnLoad,
 };
 u8 D_801F3CEC[24] ALIGNED(4) = {0x32, 0x14, 0x01, 0x08, 0x28, 0x1D, 0x07, 0x09, 0x20, 0x19, 0x07, 0x0A,
                                 0x35, 0x14, 0x36, 0x1D, 0x24, 0x20, 0x2D, 0x21, 0x1E, 0x17, 0x1F, 0x1E};

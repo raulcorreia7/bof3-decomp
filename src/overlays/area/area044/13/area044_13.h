@@ -18,8 +18,10 @@ extern u8 D_801F3FC6[];
 extern u8 D_801F3FC7[];
 extern u8 D_801F3FC8[];
 
-void func_801F2DF4(void);
-void func_801F318C(u8 facing, u8 actor_index);
-s32  func_801F33A8(s32 x, s32 y);
+void Area_MomoTowerUpdatePlatformCells(void);
+void Area_MomoTowerSlidePlatform(u8 facing, u8 actor_index);
+s32  Area_MomoTowerTryTriggerSwitch(s32 x, s32 y);
+void Area_MomoTowerRunSwitchAScene(void);
+void Area_MomoTowerRunSwitchBScene(void);
 
 #endif
