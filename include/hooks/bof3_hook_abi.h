@@ -1,14 +1,17 @@
 #ifndef HOOKS_BOF3_HOOK_ABI_H
 #define HOOKS_BOF3_HOOK_ABI_H
 
-/* Layer 1: Generic C11 Hook ABI.
+/* Layer 1: Zero-dependency C11 Inversion-of-Control Hook ABI.
  *
- * Six host-neutral dispatch primitives plus a self-describing descriptor catalog
- * generated from config/hooks.toml. Layer 2 (include/hooks/mods.h) maps BOF3
- * domain hook identifiers onto these primitives.
+ * Exposes three minimal producer primitives with zero knowledge of external
+ * consumers (cheats, scripting runtimes, haptics, or UI):
+ *   1. Table/Data base indirection (HOOK_PRIMITIVE_DATA)
+ *   2. Domain Events (HOOK_PRIMITIVE_EVENT)
+ *   3. Priority-Ordered Interceptors (HOOK_PRIMITIVE_INTERCEPTOR) returning
+ *      HOOK_CONTINUE, HOOK_MODIFY, or HOOK_CANCEL across standard priority bands.
  *
- * Under MATCHING=1 this header expands to nothing beyond BOF3_HOOK_ABI_VERSION
- * so GCC 2.7.2 emits zero symbols and zero bytes. */
+ * Layer 2 (include/hooks/mods.h) binds BOF3 domain hook identifiers onto these
+ * primitives. Under MATCHING=1 this header emits zero symbols and zero bytes. */
 
 #include "platform/config.h"
 #include "hooks/mods.h"
@@ -29,43 +32,90 @@ extern "C" {
 #define BOF3_HOOK_DESCRIPTOR_COUNT 158u
 /* End of generated descriptor count. */
 
+/* The three minimal Inversion-of-Control hook primitives. */
 typedef enum Bof3HookType {
-    BOF3_HOOK_TYPE_VALUE = 0, /* scalar filter (HOOK_VALUE / HOOK_UPDATE) */
-    BOF3_HOOK_TYPE_EVENT = 1, /* lifecycle notification / cancelable event (HOOK_EVENT) */
-    BOF3_HOOK_TYPE_FUNC  = 2, /* function interception (HOOK_FUNC / HOOK_FUNC_VOID) */
-    BOF3_HOOK_TYPE_ROW   = 3, /* typed record row patch (HOOK_ROW) */
-    BOF3_HOOK_TYPE_BASE  = 4, /* record block base redirect (HOOK_TABLE_BASE) */
-    BOF3_HOOK_TYPE_CAP   = 5, /* numeric ceiling or runtime toggle (HOOK_CAP / HOOK_FIX / HOOK_FEATURE) */
-    BOF3_HOOK_TYPE_COUNT = 6
+    HOOK_PRIMITIVE_DATA        = 0, /* table/record base indirection and typed row overlays */
+    HOOK_PRIMITIVE_EVENT       = 1, /* domain lifecycle notification (observe or cancel) */
+    HOOK_PRIMITIVE_INTERCEPTOR = 2, /* priority-ordered value, cap, toggle, or function interceptor */
+    HOOK_PRIMITIVE_COUNT       = 3
 } Bof3HookType;
 
+/* Verdict returned by an event observer or priority-ordered interceptor. */
+typedef enum Bof3HookVerdict {
+    HOOK_CONTINUE = 0, /* leave state unchanged and continue to lower-priority entries */
+    HOOK_MODIFY   = 1, /* value or result was updated; continue to lower-priority entries */
+    HOOK_CANCEL   = 2  /* short-circuit remaining entries and suppress retail body */
+} Bof3HookVerdict;
+
+/* Standard interceptor execution priority bands (ascending order). */
+typedef enum Bof3HookPriority {
+    HOOK_PRIORITY_VANILLA_FIX  = 100, /* retail bug fixes */
+    HOOK_PRIORITY_DATA_MOD     = 200, /* balance and record overrides */
+    HOOK_PRIORITY_BEHAVIOR_MOD = 300, /* gameplay rule interceptors */
+    HOOK_PRIORITY_PLAYER_QOL   = 400, /* player-facing options and tuning */
+    HOOK_PRIORITY_OBSERVER     = 900  /* read-only telemetry and observers */
+} Bof3HookPriority;
+
 typedef enum Bof3HookTier {
-    BOF3_HOOK_TIER_STABLE       = 0,
-    BOF3_HOOK_TIER_EXPERIMENTAL = 1,
-    BOF3_HOOK_TIER_INTERNAL     = 2
+    HOOK_TIER_STABLE       = 0,
+    HOOK_TIER_EXPERIMENTAL = 1,
+    HOOK_TIER_INTERNAL     = 2
 } Bof3HookTier;
 
 enum Bof3HookFlags {
-    BOF3_HOOK_FLAG_NONE       = 0u,
-    BOF3_HOOK_FLAG_CANCELABLE = 1u << 0,
-    BOF3_HOOK_FLAG_HAS_RANGE  = 1u << 1,
-    BOF3_HOOK_FLAG_APPLY_BOOT = 1u << 2,
-    BOF3_HOOK_FLAG_APPLY_AREA = 1u << 3,
-    BOF3_HOOK_FLAG_FIX        = 1u << 4,
-    BOF3_HOOK_FLAG_FEATURE    = 1u << 5
+    HOOK_FLAG_NONE       = 0u,
+    HOOK_FLAG_BASE       = 1u << 0,
+    HOOK_FLAG_ROW        = 1u << 1,
+    HOOK_FLAG_EVENT      = 1u << 2,
+    HOOK_FLAG_VALUE      = 1u << 3,
+    HOOK_FLAG_FUNC       = 1u << 4,
+    HOOK_FLAG_CAP        = 1u << 5,
+    HOOK_FLAG_FIX        = 1u << 6,
+    HOOK_FLAG_FEATURE    = 1u << 7,
+    HOOK_FLAG_CANCELABLE = 1u << 8,
+    HOOK_FLAG_HAS_RANGE  = 1u << 9,
+    HOOK_FLAG_APPLY_BOOT = 1u << 10,
+    HOOK_FLAG_APPLY_AREA = 1u << 11
 };
 
+/* Request payload for Primitive 1: Table/Data base indirection and row overlays. */
+typedef struct Bof3HookBaseRequest {
+    u16                  id;
+    u16                  flags;
+    const char*          key;
+    const volatile void* default_base;
+    const void**         out_rows;
+    u32*                 out_count;
+} Bof3HookBaseRequest;
+
+/* Mutable invocation frame for Primitive 3: Priority-Ordered Interceptors. */
+typedef struct Bof3HookInvocation {
+    u16         id;
+    u16         flags;
+    u8          arg_count;
+    s64         value;
+    s32         result;
+    const char* key;
+    const s64*  args;
+} Bof3HookInvocation;
+
+/* One priority-ordered interceptor entry registered by an external consumer. */
+typedef struct Bof3HookInterceptor {
+    s32   priority;
+    void* user_context;
+    Bof3HookVerdict (*run)(void* user_context, Bof3HookInvocation* call);
+} Bof3HookInterceptor;
+
+/* External host vtable plugging into the three minimal IoC primitives. */
 typedef struct Bof3HookProvider {
     u32   abi_version;
     void* user_context;
-    s64 (*filter_value)(void* user_context, u16 id, s64 value, u8 arg_count, const s64* args);
-    int (*emit_event)(void* user_context, u16 id, u8 arg_count, const s64* args);
-    int (*invoke_func)(void* user_context, u16 id, s32* out_result, u8 arg_count, const s64* args);
-    u32 (*select_rows)(void* user_context, u16 id, const void** out_rows);
-    void* (*redirect_base)(void* user_context, const char* key, const volatile void* default_base);
-    s64 (*resolve_cap)(void* user_context, const char* key, s64 default_value);
+    void* (*resolve_base)(void* user_context, const Bof3HookBaseRequest* request);
+    Bof3HookVerdict (*emit_event)(void* user_context, u16 id, u8 arg_count, const s64* args);
+    Bof3HookVerdict (*intercept)(void* user_context, Bof3HookInvocation* call);
 } Bof3HookProvider;
 
+/* Self-describing metadata for one registered BOF3 domain hook (zero consumer coupling). */
 typedef struct Bof3HookDescriptor {
     u16         id;
     u8          type;
@@ -78,10 +128,9 @@ typedef struct Bof3HookDescriptor {
     const char* name;
     const char* api;
     const char* symbol;
-    const char* setting;
 } Bof3HookDescriptor;
 
-DECOMP_STATIC_ASSERT(bof3_hook_type_count, BOF3_HOOK_TYPE_COUNT == 6);
+DECOMP_STATIC_ASSERT(bof3_hook_primitive_count, HOOK_PRIMITIVE_COUNT == 3);
 DECOMP_STATIC_ASSERT(bof3_hook_descriptor_complete, sizeof(Bof3HookDescriptor) > 0);
 
 static inline int Bof3Hook_StringsEqual(const char* left, const char* right) {
@@ -96,164 +145,164 @@ static inline const Bof3HookDescriptor* Bof3Hook_GetDescriptors(size_t* out_coun
     /* clang-format off */
     static const Bof3HookDescriptor descriptors[BOF3_HOOK_DESCRIPTOR_COUNT] = {
     /* Generated by tools/checks/mod_hooks.py --write from config/hooks.toml. */
-    {0u, BOF3_HOOK_TYPE_VALUE, BOF3_HOOK_TIER_STABLE, 1u, 1u, BOF3_HOOK_FLAG_NONE, 0, 0, "REWARD_EXP", "reward.exp", NULL, "cheats.exp_multiplier"},
-    {1u, BOF3_HOOK_TYPE_VALUE, BOF3_HOOK_TIER_STABLE, 1u, 1u, BOF3_HOOK_FLAG_NONE, 0, 0, "REWARD_ZENNY", "reward.zenny", NULL, "cheats.zenny_multiplier"},
-    {2u, BOF3_HOOK_TYPE_VALUE, BOF3_HOOK_TIER_STABLE, 1u, 3u, BOF3_HOOK_FLAG_NONE, 0, 0, "REWARD_ITEM_COUNT", "reward.item_count", NULL, "cheats.item_multiplier"},
-    {3u, BOF3_HOOK_TYPE_VALUE, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 0u, BOF3_HOOK_FLAG_NONE, 0, 0, "LIMIT_DAMAGE", "limit.damage", NULL, NULL},
-    {4u, BOF3_HOOK_TYPE_VALUE, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 0u, BOF3_HOOK_FLAG_NONE, 0, 0, "LIMIT_HP", "limit.hp", NULL, NULL},
-    {5u, BOF3_HOOK_TYPE_VALUE, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 0u, BOF3_HOOK_FLAG_NONE, 0, 0, "LIMIT_AP", "limit.ap", NULL, NULL},
-    {6u, BOF3_HOOK_TYPE_VALUE, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 0u, BOF3_HOOK_FLAG_NONE, 0, 0, "LIMIT_STAT", "limit.stat", NULL, NULL},
-    {7u, BOF3_HOOK_TYPE_VALUE, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 0u, BOF3_HOOK_FLAG_NONE, 0, 0, "LIMIT_ZENNY", "limit.zenny", NULL, NULL},
-    {8u, BOF3_HOOK_TYPE_VALUE, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 0u, BOF3_HOOK_FLAG_NONE, 0, 0, "LIMIT_EXP", "limit.exp", NULL, NULL},
-    {9u, BOF3_HOOK_TYPE_VALUE, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 0u, BOF3_HOOK_FLAG_NONE, 0, 0, "LIMIT_ITEM", "limit.item", NULL, NULL},
-    {10u, BOF3_HOOK_TYPE_VALUE, BOF3_HOOK_TIER_STABLE, 1u, 3u, BOF3_HOOK_FLAG_NONE, 0, 0, "DAMAGE", "battle.damage", NULL, NULL},
-    {11u, BOF3_HOOK_TYPE_VALUE, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 1u, BOF3_HOOK_FLAG_NONE, 0, 0, "HIT_HP", "battle.hit_hp", NULL, NULL},
-    {12u, BOF3_HOOK_TYPE_VALUE, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 1u, BOF3_HOOK_FLAG_NONE, 0, 0, "HIT_AP", "battle.hit_ap", NULL, NULL},
-    {13u, BOF3_HOOK_TYPE_VALUE, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 1u, BOF3_HOOK_FLAG_NONE, 0, 0, "STATUS", "battle.status", NULL, NULL},
-    {14u, BOF3_HOOK_TYPE_VALUE, BOF3_HOOK_TIER_STABLE, 1u, 2u, BOF3_HOOK_FLAG_HAS_RANGE, 0, 255, "DROP_CHANCE", "battle.drop_chance", NULL, "cheats.drop_rate_multiplier"},
-    {15u, BOF3_HOOK_TYPE_VALUE, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 2u, BOF3_HOOK_FLAG_NONE, 0, 0, "AP_COST", "party.ap_cost", NULL, NULL},
-    {16u, BOF3_HOOK_TYPE_VALUE, BOF3_HOOK_TIER_STABLE, 1u, 1u, BOF3_HOOK_FLAG_NONE, 0, 0, "ENCOUNTER", "field.encounter", NULL, NULL},
-    {17u, BOF3_HOOK_TYPE_VALUE, BOF3_HOOK_TIER_STABLE, 1u, 2u, BOF3_HOOK_FLAG_NONE, 0, 0, "PRICE_BUY", "shop.price_buy", NULL, NULL},
-    {18u, BOF3_HOOK_TYPE_VALUE, BOF3_HOOK_TIER_STABLE, 1u, 2u, BOF3_HOOK_FLAG_NONE, 0, 0, "PRICE_SELL", "shop.price_sell", NULL, NULL},
-    {19u, BOF3_HOOK_TYPE_VALUE, BOF3_HOOK_TIER_STABLE, 1u, 3u, BOF3_HOOK_FLAG_NONE, 0, 0, "LEVEL_UP", "party.level_up", NULL, NULL},
-    {33u, BOF3_HOOK_TYPE_VALUE, BOF3_HOOK_TIER_INTERNAL, 0u, 0u, BOF3_HOOK_FLAG_NONE, 0, 0, "TEXT_ADVANCE", NULL, NULL, NULL},
-    {34u, BOF3_HOOK_TYPE_VALUE, BOF3_HOOK_TIER_INTERNAL, 0u, 0u, BOF3_HOOK_FLAG_NONE, 0, 0, "TEXT_WRAP", NULL, NULL, NULL},
-    {36u, BOF3_HOOK_TYPE_VALUE, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 2u, BOF3_HOOK_FLAG_HAS_RANGE, 1, 255, "LEARN_CHANCE", "battle.learn_chance", NULL, NULL},
-    {37u, BOF3_HOOK_TYPE_VALUE, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 2u, BOF3_HOOK_FLAG_HAS_RANGE, 0, 256, "STEAL_CHANCE", "battle.steal_chance", NULL, NULL},
-    {38u, BOF3_HOOK_TYPE_VALUE, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 1u, BOF3_HOOK_FLAG_HAS_RANGE, 0, 64, "ESCAPE_CHANCE", "battle.escape_chance", NULL, NULL},
-    {39u, BOF3_HOOK_TYPE_VALUE, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 1u, BOF3_HOOK_FLAG_NONE, 0, 0, "FISHING_TENSION", "minigame.fishing_tension", NULL, NULL},
-    {40u, BOF3_HOOK_TYPE_VALUE, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 3u, BOF3_HOOK_FLAG_HAS_RANGE, 0, 100, "HIT_CHANCE", "battle.hit_chance", NULL, NULL},
-    {41u, BOF3_HOOK_TYPE_VALUE, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 2u, BOF3_HOOK_FLAG_HAS_RANGE, 0, 100, "CRIT_CHANCE", "battle.crit_chance", NULL, NULL},
-    {42u, BOF3_HOOK_TYPE_VALUE, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 2u, BOF3_HOOK_FLAG_NONE, 0, 0, "DRAGON_AP_COST", "battle.dragon_ap_cost", NULL, NULL},
-    {43u, BOF3_HOOK_TYPE_VALUE, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 2u, BOF3_HOOK_FLAG_NONE, 0, 0, "MASTER_LEVELS", "party.master_levels", NULL, NULL},
-    {47u, BOF3_HOOK_TYPE_VALUE, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 0u, BOF3_HOOK_FLAG_NONE, 0, 0, "DESERT_WATER", "field.desert_water", NULL, NULL},
-    {48u, BOF3_HOOK_TYPE_VALUE, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 1u, BOF3_HOOK_FLAG_HAS_RANGE, 0, 1, "FISHING_LURE_KEEP", "minigame.fishing_lure_keep", NULL, NULL},
-    {72u, BOF3_HOOK_TYPE_VALUE, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 1u, BOF3_HOOK_FLAG_HAS_RANGE, 0, 1, "PREEMPTIVE_TURN", "battle.preemptive_turn", NULL, NULL},
-    {73u, BOF3_HOOK_TYPE_VALUE, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 1u, BOF3_HOOK_FLAG_HAS_RANGE, 0, 1, "STATUS_RECOVERY", "battle.status_recovery", NULL, NULL},
-    {96u, BOF3_HOOK_TYPE_VALUE, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 1u, BOF3_HOOK_FLAG_HAS_RANGE, 0, 3, "ENEMY_ACTION", "battle.enemy_action", NULL, NULL},
-    {97u, BOF3_HOOK_TYPE_VALUE, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 2u, BOF3_HOOK_FLAG_HAS_RANGE, 0, 10, "RANDOM_ABILITY_TARGET", "battle.random_ability_target", NULL, NULL},
-    {98u, BOF3_HOOK_TYPE_VALUE, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 2u, BOF3_HOOK_FLAG_HAS_RANGE, -1, 150, "ELEMENT_RESISTANCE", "battle.element_resistance", NULL, NULL},
-    {99u, BOF3_HOOK_TYPE_VALUE, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 2u, BOF3_HOOK_FLAG_HAS_RANGE, 0, 1, "STATUS_HIT", "battle.status_hit", NULL, NULL},
-    {100u, BOF3_HOOK_TYPE_VALUE, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 1u, BOF3_HOOK_FLAG_HAS_RANGE, 0, 1, "GENE_EQUIPPED", "battle.gene_equipped", NULL, NULL},
-    {101u, BOF3_HOOK_TYPE_VALUE, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 1u, BOF3_HOOK_FLAG_HAS_RANGE, 0, 10, "DRAGON_FORM", "battle.dragon_form", NULL, NULL},
-    {103u, BOF3_HOOK_TYPE_VALUE, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 1u, BOF3_HOOK_FLAG_HAS_RANGE, -9999, 9999, "TURN_REGEN_HP", "battle.turn_regen_hp", NULL, NULL},
-    {104u, BOF3_HOOK_TYPE_VALUE, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 1u, BOF3_HOOK_FLAG_HAS_RANGE, -999, 999, "TURN_REGEN_AP", "battle.turn_regen_ap", NULL, NULL},
-    {131u, BOF3_HOOK_TYPE_VALUE, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 1u, BOF3_HOOK_FLAG_HAS_RANGE, 0, 1, "EXP_RECIPIENT", "party.exp_recipient", NULL, NULL},
-    {134u, BOF3_HOOK_TYPE_VALUE, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 2u, BOF3_HOOK_FLAG_NONE, 0, 0, "CAN_EQUIP", "party.can_equip", NULL, NULL},
-    {136u, BOF3_HOOK_TYPE_VALUE, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 2u, BOF3_HOOK_FLAG_HAS_RANGE, 0, 1, "MASTER_TEACH_AGAIN", "party.master_teach_again", NULL, NULL},
-    {194u, BOF3_HOOK_TYPE_VALUE, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 1u, BOF3_HOOK_FLAG_HAS_RANGE, 0, 255, "FLOOR_DAMAGE", "field.floor_damage", NULL, NULL},
-    {195u, BOF3_HOOK_TYPE_VALUE, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 3u, BOF3_HOOK_FLAG_HAS_RANGE, 0, 999, "EQUIP_REGEN", "party.equipment_regen", NULL, NULL},
-    {197u, BOF3_HOOK_TYPE_VALUE, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 2u, BOF3_HOOK_FLAG_HAS_RANGE, 1, 5, "WALK_SPEED", "field.walk_speed", NULL, NULL},
-    {227u, BOF3_HOOK_TYPE_VALUE, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 2u, BOF3_HOOK_FLAG_HAS_RANGE, 0, 7, "DIALOGUE_CHOICE", "story.dialogue_choice", NULL, NULL},
-    {259u, BOF3_HOOK_TYPE_VALUE, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 0u, BOF3_HOOK_FLAG_HAS_RANGE, 0, 1, "SKILL_INK_FREE", "menu.skill_ink_free", NULL, NULL},
-    {261u, BOF3_HOOK_TYPE_VALUE, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 1u, BOF3_HOOK_FLAG_HAS_RANGE, -1, 6, "SORT_ORDER", "inventory.sort_order", NULL, "qol.always_sort"},
-    {263u, BOF3_HOOK_TYPE_VALUE, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 1u, BOF3_HOOK_FLAG_HAS_RANGE, 0, 1, "CAN_CAMP", "menu.can_camp", NULL, NULL},
-    {290u, BOF3_HOOK_TYPE_VALUE, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 1u, BOF3_HOOK_FLAG_HAS_RANGE, 0, 13, "FAIRY_ROOM_NEWS", "minigame.fairy_room_news", NULL, NULL},
-    {320u, BOF3_HOOK_TYPE_VALUE, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 0u, BOF3_HOOK_FLAG_HAS_RANGE, 0, 164, "BGM_TRACK", "audio.bgm_track", NULL, NULL},
-    {20u, BOF3_HOOK_TYPE_EVENT, BOF3_HOOK_TIER_INTERNAL, 0u, 0u, BOF3_HOOK_FLAG_NONE, 0, 0, "STATS", NULL, NULL, NULL},
-    {21u, BOF3_HOOK_TYPE_EVENT, BOF3_HOOK_TIER_STABLE, 1u, 1u, BOF3_HOOK_FLAG_NONE, 0, 0, "BATTLE_BEFORE", "battle.before", NULL, NULL},
-    {22u, BOF3_HOOK_TYPE_EVENT, BOF3_HOOK_TIER_STABLE, 1u, 0u, BOF3_HOOK_FLAG_NONE, 0, 0, "BATTLE_START", "battle.start", NULL, NULL},
-    {23u, BOF3_HOOK_TYPE_EVENT, BOF3_HOOK_TIER_STABLE, 1u, 0u, BOF3_HOOK_FLAG_NONE, 0, 0, "ROUND_START", "battle.round_start", NULL, NULL},
-    {24u, BOF3_HOOK_TYPE_EVENT, BOF3_HOOK_TIER_STABLE, 1u, 0u, BOF3_HOOK_FLAG_NONE, 0, 0, "ROUND_END", "battle.round_end", NULL, NULL},
-    {25u, BOF3_HOOK_TYPE_EVENT, BOF3_HOOK_TIER_STABLE, 1u, 1u, BOF3_HOOK_FLAG_NONE, 0, 0, "TURN_START", "battle.turn_start", NULL, NULL},
-    {26u, BOF3_HOOK_TYPE_EVENT, BOF3_HOOK_TIER_STABLE, 1u, 1u, BOF3_HOOK_FLAG_NONE, 0, 0, "TURN_END", "battle.turn_end", NULL, NULL},
-    {27u, BOF3_HOOK_TYPE_EVENT, BOF3_HOOK_TIER_STABLE, 1u, 1u, BOF3_HOOK_FLAG_NONE, 0, 0, "ENEMY_SPAWN", "battle.enemy_spawn", NULL, NULL},
-    {28u, BOF3_HOOK_TYPE_EVENT, BOF3_HOOK_TIER_STABLE, 1u, 1u, BOF3_HOOK_FLAG_NONE, 0, 0, "ENEMY_DEFEATED", "battle.enemy_defeated", NULL, NULL},
-    {29u, BOF3_HOOK_TYPE_EVENT, BOF3_HOOK_TIER_STABLE, 1u, 1u, BOF3_HOOK_FLAG_NONE, 0, 0, "BATTLE_END", "battle.end", NULL, NULL},
-    {30u, BOF3_HOOK_TYPE_EVENT, BOF3_HOOK_TIER_STABLE, 1u, 1u, BOF3_HOOK_FLAG_NONE, 0, 0, "FIELD_STEP", "field.step", NULL, NULL},
-    {31u, BOF3_HOOK_TYPE_EVENT, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 4u, BOF3_HOOK_FLAG_NONE, 0, 0, "ITEM_USE", "inventory.item_use", NULL, NULL},
-    {32u, BOF3_HOOK_TYPE_EVENT, BOF3_HOOK_TIER_INTERNAL, 0u, 0u, BOF3_HOOK_FLAG_NONE, 0, 0, "TEXT_GET", NULL, NULL, NULL},
-    {35u, BOF3_HOOK_TYPE_EVENT, BOF3_HOOK_TIER_INTERNAL, 0u, 0u, BOF3_HOOK_FLAG_NONE, 0, 0, "TEXT_DRAW", NULL, NULL, NULL},
-    {44u, BOF3_HOOK_TYPE_EVENT, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 0u, BOF3_HOOK_FLAG_NONE, 0, 0, "FAIRY_TICK", "minigame.fairy_tick", NULL, NULL},
-    {45u, BOF3_HOOK_TYPE_EVENT, BOF3_HOOK_TIER_STABLE, 1u, 2u, BOF3_HOOK_FLAG_NONE, 0, 0, "AREA_ENTER", "field.area_enter", NULL, NULL},
-    {46u, BOF3_HOOK_TYPE_EVENT, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 3u, BOF3_HOOK_FLAG_NONE, 0, 0, "ABILITY_USE", "battle.ability_use", NULL, NULL},
-    {74u, BOF3_HOOK_TYPE_EVENT, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 1u, BOF3_HOOK_FLAG_NONE, 0, 0, "FORM_CHANGE", "battle.form_change", NULL, NULL},
-    {75u, BOF3_HOOK_TYPE_EVENT, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 1u, BOF3_HOOK_FLAG_NONE, 0, 0, "ENEMIES_READY", "battle.enemies_ready", NULL, NULL},
-    {76u, BOF3_HOOK_TYPE_EVENT, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 1u, BOF3_HOOK_FLAG_NONE, 0, 0, "ESCAPE_RESULT", "battle.escape_result", NULL, NULL},
-    {105u, BOF3_HOOK_TYPE_EVENT, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 3u, BOF3_HOOK_FLAG_CANCELABLE, 0, 0, "ABILITY_EFFECT", "battle.ability_effect", NULL, NULL},
-    {128u, BOF3_HOOK_TYPE_EVENT, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 1u, BOF3_HOOK_FLAG_NONE, 0, 0, "PARTY_JOIN", "party.joined", NULL, NULL},
-    {129u, BOF3_HOOK_TYPE_EVENT, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 1u, BOF3_HOOK_FLAG_NONE, 0, 0, "PARTY_LEAVE", "party.left", NULL, NULL},
-    {130u, BOF3_HOOK_TYPE_EVENT, BOF3_HOOK_TIER_INTERNAL, 0u, 0u, BOF3_HOOK_FLAG_NONE, 0, 0, "MASTER_APPLIED", NULL, NULL, NULL},
-    {132u, BOF3_HOOK_TYPE_EVENT, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 1u, BOF3_HOOK_FLAG_NONE, 0, 0, "EQUIP", "party.equipped", NULL, NULL},
-    {133u, BOF3_HOOK_TYPE_EVENT, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 2u, BOF3_HOOK_FLAG_NONE, 0, 0, "SKILL_LEARNED", "party.skill_learned", NULL, NULL},
-    {160u, BOF3_HOOK_TYPE_EVENT, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 3u, BOF3_HOOK_FLAG_NONE, 0, 0, "ITEM_GAINED", "inventory.item_gained", NULL, NULL},
-    {161u, BOF3_HOOK_TYPE_EVENT, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 3u, BOF3_HOOK_FLAG_NONE, 0, 0, "ITEM_REMOVED", "inventory.item_removed", NULL, NULL},
-    {162u, BOF3_HOOK_TYPE_EVENT, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 1u, BOF3_HOOK_FLAG_NONE, 0, 0, "KEY_ITEM_GAINED", "inventory.key_item_gained", NULL, NULL},
-    {163u, BOF3_HOOK_TYPE_EVENT, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 3u, BOF3_HOOK_FLAG_NONE, 0, 0, "EQUIP_BOUGHT", "shop.equip_bought", NULL, NULL},
-    {164u, BOF3_HOOK_TYPE_EVENT, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 1u, BOF3_HOOK_FLAG_NONE, 0, 0, "PARTY_REST", "party.rest", NULL, NULL},
-    {192u, BOF3_HOOK_TYPE_EVENT, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 1u, BOF3_HOOK_FLAG_CANCELABLE, 0, 0, "INTERACT", "field.interact", NULL, NULL},
-    {193u, BOF3_HOOK_TYPE_EVENT, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 1u, BOF3_HOOK_FLAG_CANCELABLE, 0, 0, "CHEST_OPEN", "field.chest_open", NULL, NULL},
-    {196u, BOF3_HOOK_TYPE_EVENT, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 2u, BOF3_HOOK_FLAG_NONE, 0, 0, "WORLD_MAP_ENTER", "field.world_map_enter", NULL, NULL},
-    {198u, BOF3_HOOK_TYPE_EVENT, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 2u, BOF3_HOOK_FLAG_NONE, 0, 0, "AREA_LEAVE", "field.area_leave", NULL, NULL},
-    {224u, BOF3_HOOK_TYPE_EVENT, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 2u, BOF3_HOOK_FLAG_NONE, 0, 0, "FLAG_SET", "story.flag_set", NULL, NULL},
-    {225u, BOF3_HOOK_TYPE_EVENT, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 1u, BOF3_HOOK_FLAG_NONE, 0, 0, "SCRIPT_OPCODE", "field.script_opcode", NULL, NULL},
-    {226u, BOF3_HOOK_TYPE_EVENT, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 1u, BOF3_HOOK_FLAG_CANCELABLE, 0, 0, "MAP_OPCODE", "field.map_opcode", NULL, NULL},
-    {256u, BOF3_HOOK_TYPE_EVENT, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 0u, BOF3_HOOK_FLAG_NONE, 0, 0, "MENU_OPEN", "menu.opened", NULL, NULL},
-    {257u, BOF3_HOOK_TYPE_EVENT, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 0u, BOF3_HOOK_FLAG_NONE, 0, 0, "GAME_LOADED", "game.loaded", NULL, NULL},
-    {258u, BOF3_HOOK_TYPE_EVENT, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 0u, BOF3_HOOK_FLAG_NONE, 0, 0, "GAME_SAVED", "game.saved", NULL, NULL},
-    {260u, BOF3_HOOK_TYPE_EVENT, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 2u, BOF3_HOOK_FLAG_NONE, 0, 0, "SORT_SELECTED", "inventory.sort_selected", NULL, NULL},
-    {264u, BOF3_HOOK_TYPE_EVENT, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 0u, BOF3_HOOK_FLAG_NONE, 0, 0, "MENU_CLOSED", "menu.closed", NULL, NULL},
-    {265u, BOF3_HOOK_TYPE_EVENT, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 0u, BOF3_HOOK_FLAG_NONE, 0, 0, "NEW_GAME", "game.new_game", NULL, NULL},
-    {288u, BOF3_HOOK_TYPE_EVENT, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 3u, BOF3_HOOK_FLAG_NONE, 0, 0, "FISHING_CATCH", "minigame.fishing_catch", NULL, NULL},
-    {289u, BOF3_HOOK_TYPE_EVENT, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 3u, BOF3_HOOK_FLAG_NONE, 0, 0, "FISHING_TRADE", "minigame.fishing_trade", NULL, NULL},
-    {291u, BOF3_HOOK_TYPE_EVENT, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 1u, BOF3_HOOK_FLAG_NONE, 0, 0, "DISH_SCORE", "minigame.dish_score", NULL, NULL},
-    {292u, BOF3_HOOK_TYPE_EVENT, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 2u, BOF3_HOOK_FLAG_NONE, 0, 0, "WOODCHOP_RESULT", "minigame.woodchop_result", NULL, NULL},
-    {321u, BOF3_HOOK_TYPE_EVENT, BOF3_HOOK_TIER_INTERNAL, 1u, 1u, BOF3_HOOK_FLAG_NONE, 0, 0, "SE_PLAY", NULL, NULL, NULL},
-    {0u, BOF3_HOOK_TYPE_FUNC, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 3u, BOF3_HOOK_FLAG_NONE, 0, 0, "BATTLE_CALC_DAMAGE", "battle.calc_damage", NULL, NULL},
-    {1u, BOF3_HOOK_TYPE_FUNC, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 0u, BOF3_HOOK_FLAG_NONE, 0, 0, "BATTLE_ROLL_DROPS", "battle.roll_drops", NULL, NULL},
-    {2u, BOF3_HOOK_TYPE_FUNC, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 0u, BOF3_HOOK_FLAG_NONE, 0, 0, "BATTLE_LEARN_SKILL", "battle.learn_skill", NULL, NULL},
-    {3u, BOF3_HOOK_TYPE_FUNC, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 3u, BOF3_HOOK_FLAG_NONE, 0, 0, "ITEM_ADD", "inventory.item_add", NULL, NULL},
-    {4u, BOF3_HOOK_TYPE_FUNC, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 1u, BOF3_HOOK_FLAG_NONE, 0, 0, "CHAR_APPLY_LEVEL_UPS", "party.apply_level_ups", NULL, NULL},
-    {5u, BOF3_HOOK_TYPE_FUNC, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 0u, BOF3_HOOK_FLAG_NONE, 0, 0, "BATTLE_TRY_ESCAPE", "battle.try_escape", NULL, NULL},
-    {6u, BOF3_HOOK_TYPE_FUNC, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 0u, BOF3_HOOK_FLAG_NONE, 0, 0, "AREA_ENCOUNTER_CAN_RUN", "field.encounter_can_run", NULL, NULL},
-    {7u, BOF3_HOOK_TYPE_FUNC, BOF3_HOOK_TIER_INTERNAL, 0u, 0u, BOF3_HOOK_FLAG_NONE, 0, 0, "CHAR_REBUILD_STATS", NULL, NULL, NULL},
-    {8u, BOF3_HOOK_TYPE_FUNC, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 3u, BOF3_HOOK_FLAG_NONE, 0, 0, "CHAR_ABILITY_GET_COST", "party.ability_get_cost", NULL, NULL},
-    {9u, BOF3_HOOK_TYPE_FUNC, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 3u, BOF3_HOOK_FLAG_NONE, 0, 0, "CHAR_CAN_USE_ABILITY", "party.can_use_ability", NULL, NULL},
-    {10u, BOF3_HOOK_TYPE_FUNC, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 3u, BOF3_HOOK_FLAG_NONE, 0, 0, "ITEM_REMOVE", "inventory.item_remove", NULL, NULL},
-    {11u, BOF3_HOOK_TYPE_FUNC, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 2u, BOF3_HOOK_FLAG_NONE, 0, 0, "PARTY_ADD_ZENNY", "party.add_zenny", NULL, NULL},
-    {12u, BOF3_HOOK_TYPE_FUNC, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 1u, BOF3_HOOK_FLAG_NONE, 0, 0, "PARTY_SPEND_ZENNY", "party.spend_zenny", NULL, NULL},
-    {13u, BOF3_HOOK_TYPE_FUNC, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 0u, BOF3_HOOK_FLAG_NONE, 0, 0, "BATTLE_BUILD_TURN_ORDER", "battle.build_turn_order", NULL, NULL},
-    {14u, BOF3_HOOK_TYPE_FUNC, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 1u, BOF3_HOOK_FLAG_NONE, 0, 0, "BATTLE_CHOOSE_ENEMY_ACTION", "battle.choose_enemy_action", NULL, NULL},
-    {15u, BOF3_HOOK_TYPE_FUNC, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 1u, BOF3_HOOK_FLAG_NONE, 0, 0, "BATTLE_GIVE_PARTY_EXP", "battle.give_party_exp", NULL, NULL},
-    {16u, BOF3_HOOK_TYPE_FUNC, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 0u, BOF3_HOOK_FLAG_NONE, 0, 0, "BATTLE_REBUILD_FORM_BATTLER", "battle.rebuild_form_battler", NULL, NULL},
-    {17u, BOF3_HOOK_TYPE_FUNC, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 2u, BOF3_HOOK_FLAG_NONE, 0, 0, "AREA_ENCOUNTER_BUILD", "battle.encounter_build", NULL, NULL},
-    {18u, BOF3_HOOK_TYPE_FUNC, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 4u, BOF3_HOOK_FLAG_NONE, 0, 0, "GAME_AREA_LOAD", "field.area_load", NULL, NULL},
-    {4u, BOF3_HOOK_TYPE_ROW, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 0u, BOF3_HOOK_FLAG_APPLY_BOOT, 0, 0, "ITEMS", "data.items", "g_Items", NULL},
-    {5u, BOF3_HOOK_TYPE_ROW, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 0u, BOF3_HOOK_FLAG_APPLY_BOOT, 0, 0, "ABILITIES", "data.abilities", "g_Abilities", NULL},
-    {6u, BOF3_HOOK_TYPE_ROW, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 0u, BOF3_HOOK_FLAG_APPLY_BOOT, 0, 0, "SHOP_STOCKS", "data.shops", "g_GameShopStock", NULL},
-    {7u, BOF3_HOOK_TYPE_ROW, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 0u, BOF3_HOOK_FLAG_APPLY_BOOT, 0, 0, "LEVEL_GROWTHS", "data.level_growth", "g_LevelGrowth", NULL},
-    {8u, BOF3_HOOK_TYPE_ROW, BOF3_HOOK_TIER_INTERNAL, 0u, 0u, BOF3_HOOK_FLAG_NONE, 0, 0, "MASTER_MODIFIERS", NULL, NULL, NULL},
-    {9u, BOF3_HOOK_TYPE_ROW, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 0u, BOF3_HOOK_FLAG_APPLY_BOOT, 0, 0, "WEAPONS", "data.weapons", "g_Weapons", NULL},
-    {10u, BOF3_HOOK_TYPE_ROW, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 0u, BOF3_HOOK_FLAG_APPLY_BOOT, 0, 0, "ARMORS", "data.armors", "g_Armors", NULL},
-    {11u, BOF3_HOOK_TYPE_ROW, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 0u, BOF3_HOOK_FLAG_APPLY_BOOT, 0, 0, "ACCESSORIES", "data.accessories", "g_Accessories", NULL},
-    {12u, BOF3_HOOK_TYPE_ROW, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 0u, BOF3_HOOK_FLAG_APPLY_BOOT, 0, 0, "VITAL_ITEMS", "data.vital_items", "g_VitalItems", NULL},
-    {13u, BOF3_HOOK_TYPE_ROW, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 0u, BOF3_HOOK_FLAG_APPLY_AREA, 0, 0, "ENEMIES", "row.enemies", "ENCOUNTER_ENEMIES", NULL},
-    {14u, BOF3_HOOK_TYPE_ROW, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 0u, BOF3_HOOK_FLAG_APPLY_AREA, 0, 0, "FORMATIONS", "row.formations", "ENCOUNTER_FORMATIONS", NULL},
-    {15u, BOF3_HOOK_TYPE_ROW, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 0u, BOF3_HOOK_FLAG_APPLY_AREA, 0, 0, "DRAGON_FORMS", "row.dragon_forms", "g_DragonFormStats", NULL},
-    {0u, BOF3_HOOK_TYPE_BASE, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 0u, BOF3_HOOK_FLAG_NONE, 0, 0, "ITEMS", "table.items", "items", NULL},
-    {1u, BOF3_HOOK_TYPE_BASE, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 0u, BOF3_HOOK_FLAG_NONE, 0, 0, "VITAL_ITEMS", "table.vital_items", "vital_items", NULL},
-    {2u, BOF3_HOOK_TYPE_BASE, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 0u, BOF3_HOOK_FLAG_NONE, 0, 0, "WEAPONS", "table.weapons", "weapons", NULL},
-    {3u, BOF3_HOOK_TYPE_BASE, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 0u, BOF3_HOOK_FLAG_NONE, 0, 0, "ARMORS", "table.armors", "armors", NULL},
-    {4u, BOF3_HOOK_TYPE_BASE, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 0u, BOF3_HOOK_FLAG_NONE, 0, 0, "ACCESSORIES", "table.accessories", "accessories", NULL},
-    {5u, BOF3_HOOK_TYPE_BASE, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 0u, BOF3_HOOK_FLAG_NONE, 0, 0, "ABILITIES", "table.abilities", "spells", NULL},
-    {6u, BOF3_HOOK_TYPE_BASE, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 0u, BOF3_HOOK_FLAG_NONE, 0, 0, "SHOPS", "table.shops", "shops", NULL},
-    {7u, BOF3_HOOK_TYPE_BASE, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 0u, BOF3_HOOK_FLAG_NONE, 0, 0, "LEVEL_GROWTH", "table.level_growth", "level_growth", NULL},
-    {8u, BOF3_HOOK_TYPE_BASE, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 0u, BOF3_HOOK_FLAG_NONE, 0, 0, "MASTERS", "table.masters", "masters", NULL},
-    {9u, BOF3_HOOK_TYPE_BASE, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 0u, BOF3_HOOK_FLAG_NONE, 0, 0, "MASTER_SKILLS", "table.master_skills", "master_skills", NULL},
-    {10u, BOF3_HOOK_TYPE_BASE, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 0u, BOF3_HOOK_FLAG_NONE, 0, 0, "MASTER_MODIFIERS", "table.master_modifiers", "master_modifiers", NULL},
-    {11u, BOF3_HOOK_TYPE_BASE, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 0u, BOF3_HOOK_FLAG_NONE, 0, 0, "ENEMIES", "table.enemies", "enemies", NULL},
-    {12u, BOF3_HOOK_TYPE_BASE, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 0u, BOF3_HOOK_FLAG_NONE, 0, 0, "FORMATIONS", "table.formations", "formations", NULL},
-    {13u, BOF3_HOOK_TYPE_BASE, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 0u, BOF3_HOOK_FLAG_NONE, 0, 0, "DRAGON_FORMS", "table.dragon_forms", "dragon_forms", NULL},
-    {0u, BOF3_HOOK_TYPE_CAP, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 0u, BOF3_HOOK_FLAG_NONE, 0, 0, "HP", "cap.hp", "hp", NULL},
-    {1u, BOF3_HOOK_TYPE_CAP, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 0u, BOF3_HOOK_FLAG_NONE, 0, 0, "AP", "cap.ap", "ap", NULL},
-    {2u, BOF3_HOOK_TYPE_CAP, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 0u, BOF3_HOOK_FLAG_NONE, 0, 0, "STAT", "cap.stat", "stat", NULL},
-    {3u, BOF3_HOOK_TYPE_CAP, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 0u, BOF3_HOOK_FLAG_NONE, 0, 0, "LEVEL", "cap.level", "level", NULL},
-    {4u, BOF3_HOOK_TYPE_CAP, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 0u, BOF3_HOOK_FLAG_NONE, 0, 0, "DAMAGE", "cap.damage", "damage", NULL},
-    {5u, BOF3_HOOK_TYPE_CAP, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 0u, BOF3_HOOK_FLAG_NONE, 0, 0, "ZENNY", "cap.zenny", "zenny", NULL},
-    {6u, BOF3_HOOK_TYPE_CAP, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 0u, BOF3_HOOK_FLAG_NONE, 0, 0, "EXP", "cap.exp", "exp", NULL},
-    {7u, BOF3_HOOK_TYPE_CAP, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 0u, BOF3_HOOK_FLAG_NONE, 0, 0, "STACK", "cap.stack", "stack", NULL},
-    {8u, BOF3_HOOK_TYPE_CAP, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 0u, BOF3_HOOK_FLAG_NONE, 0, 0, "ENEMY_LEVEL", "cap.enemy_level", "enemy_level", NULL},
-    {0u, BOF3_HOOK_TYPE_CAP, BOF3_HOOK_TIER_EXPERIMENTAL, 1u, 0u, BOF3_HOOK_FLAG_FIX, 0, 0, "ITEM_ROLLBACK", "fixes.item_rollback", NULL, "gameplay.fix_item_rollback"},
+    {0u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_BASE, 0, 0, "ITEMS", "table.items", "items"},
+    {1u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_BASE, 0, 0, "VITAL_ITEMS", "table.vital_items", "vital_items"},
+    {2u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_BASE, 0, 0, "WEAPONS", "table.weapons", "weapons"},
+    {3u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_BASE, 0, 0, "ARMORS", "table.armors", "armors"},
+    {4u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_BASE, 0, 0, "ACCESSORIES", "table.accessories", "accessories"},
+    {5u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_BASE, 0, 0, "ABILITIES", "table.abilities", "spells"},
+    {6u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_BASE, 0, 0, "SHOPS", "table.shops", "shops"},
+    {7u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_BASE, 0, 0, "LEVEL_GROWTH", "table.level_growth", "level_growth"},
+    {8u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_BASE, 0, 0, "MASTERS", "table.masters", "masters"},
+    {9u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_BASE, 0, 0, "MASTER_SKILLS", "table.master_skills", "master_skills"},
+    {10u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_BASE, 0, 0, "MASTER_MODIFIERS", "table.master_modifiers", "master_modifiers"},
+    {11u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_BASE, 0, 0, "ENEMIES", "table.enemies", "enemies"},
+    {12u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_BASE, 0, 0, "FORMATIONS", "table.formations", "formations"},
+    {13u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_BASE, 0, 0, "DRAGON_FORMS", "table.dragon_forms", "dragon_forms"},
+    {4u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_ROW | HOOK_FLAG_APPLY_BOOT, 0, 0, "ITEMS", "data.items", "g_Items"},
+    {5u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_ROW | HOOK_FLAG_APPLY_BOOT, 0, 0, "ABILITIES", "data.abilities", "g_Abilities"},
+    {6u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_ROW | HOOK_FLAG_APPLY_BOOT, 0, 0, "SHOP_STOCKS", "data.shops", "g_GameShopStock"},
+    {7u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_ROW | HOOK_FLAG_APPLY_BOOT, 0, 0, "LEVEL_GROWTHS", "data.level_growth", "g_LevelGrowth"},
+    {8u, HOOK_PRIMITIVE_DATA, HOOK_TIER_INTERNAL, 0u, 0u, HOOK_FLAG_ROW, 0, 0, "MASTER_MODIFIERS", NULL, NULL},
+    {9u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_ROW | HOOK_FLAG_APPLY_BOOT, 0, 0, "WEAPONS", "data.weapons", "g_Weapons"},
+    {10u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_ROW | HOOK_FLAG_APPLY_BOOT, 0, 0, "ARMORS", "data.armors", "g_Armors"},
+    {11u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_ROW | HOOK_FLAG_APPLY_BOOT, 0, 0, "ACCESSORIES", "data.accessories", "g_Accessories"},
+    {12u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_ROW | HOOK_FLAG_APPLY_BOOT, 0, 0, "VITAL_ITEMS", "data.vital_items", "g_VitalItems"},
+    {13u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_ROW | HOOK_FLAG_APPLY_AREA, 0, 0, "ENEMIES", "row.enemies", "ENCOUNTER_ENEMIES"},
+    {14u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_ROW | HOOK_FLAG_APPLY_AREA, 0, 0, "FORMATIONS", "row.formations", "ENCOUNTER_FORMATIONS"},
+    {15u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_ROW | HOOK_FLAG_APPLY_AREA, 0, 0, "DRAGON_FORMS", "row.dragon_forms", "g_DragonFormStats"},
+    {20u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_INTERNAL, 0u, 0u, HOOK_FLAG_EVENT, 0, 0, "STATS", NULL, NULL},
+    {21u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_STABLE, 1u, 1u, HOOK_FLAG_EVENT, 0, 0, "BATTLE_BEFORE", "battle.before", NULL},
+    {22u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_STABLE, 1u, 0u, HOOK_FLAG_EVENT, 0, 0, "BATTLE_START", "battle.start", NULL},
+    {23u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_STABLE, 1u, 0u, HOOK_FLAG_EVENT, 0, 0, "ROUND_START", "battle.round_start", NULL},
+    {24u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_STABLE, 1u, 0u, HOOK_FLAG_EVENT, 0, 0, "ROUND_END", "battle.round_end", NULL},
+    {25u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_STABLE, 1u, 1u, HOOK_FLAG_EVENT, 0, 0, "TURN_START", "battle.turn_start", NULL},
+    {26u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_STABLE, 1u, 1u, HOOK_FLAG_EVENT, 0, 0, "TURN_END", "battle.turn_end", NULL},
+    {27u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_STABLE, 1u, 1u, HOOK_FLAG_EVENT, 0, 0, "ENEMY_SPAWN", "battle.enemy_spawn", NULL},
+    {28u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_STABLE, 1u, 1u, HOOK_FLAG_EVENT, 0, 0, "ENEMY_DEFEATED", "battle.enemy_defeated", NULL},
+    {29u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_STABLE, 1u, 1u, HOOK_FLAG_EVENT, 0, 0, "BATTLE_END", "battle.end", NULL},
+    {30u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_STABLE, 1u, 1u, HOOK_FLAG_EVENT, 0, 0, "FIELD_STEP", "field.step", NULL},
+    {31u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_EXPERIMENTAL, 1u, 4u, HOOK_FLAG_EVENT, 0, 0, "ITEM_USE", "inventory.item_use", NULL},
+    {32u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_INTERNAL, 0u, 0u, HOOK_FLAG_EVENT, 0, 0, "TEXT_GET", NULL, NULL},
+    {35u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_INTERNAL, 0u, 0u, HOOK_FLAG_EVENT, 0, 0, "TEXT_DRAW", NULL, NULL},
+    {44u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_EVENT, 0, 0, "FAIRY_TICK", "minigame.fairy_tick", NULL},
+    {45u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_STABLE, 1u, 2u, HOOK_FLAG_EVENT, 0, 0, "AREA_ENTER", "field.area_enter", NULL},
+    {46u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_EXPERIMENTAL, 1u, 3u, HOOK_FLAG_EVENT, 0, 0, "ABILITY_USE", "battle.ability_use", NULL},
+    {74u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_EXPERIMENTAL, 1u, 1u, HOOK_FLAG_EVENT, 0, 0, "FORM_CHANGE", "battle.form_change", NULL},
+    {75u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_EXPERIMENTAL, 1u, 1u, HOOK_FLAG_EVENT, 0, 0, "ENEMIES_READY", "battle.enemies_ready", NULL},
+    {76u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_EXPERIMENTAL, 1u, 1u, HOOK_FLAG_EVENT, 0, 0, "ESCAPE_RESULT", "battle.escape_result", NULL},
+    {105u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_EXPERIMENTAL, 1u, 3u, HOOK_FLAG_EVENT | HOOK_FLAG_CANCELABLE, 0, 0, "ABILITY_EFFECT", "battle.ability_effect", NULL},
+    {128u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_EXPERIMENTAL, 1u, 1u, HOOK_FLAG_EVENT, 0, 0, "PARTY_JOIN", "party.joined", NULL},
+    {129u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_EXPERIMENTAL, 1u, 1u, HOOK_FLAG_EVENT, 0, 0, "PARTY_LEAVE", "party.left", NULL},
+    {130u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_INTERNAL, 0u, 0u, HOOK_FLAG_EVENT, 0, 0, "MASTER_APPLIED", NULL, NULL},
+    {132u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_EXPERIMENTAL, 1u, 1u, HOOK_FLAG_EVENT, 0, 0, "EQUIP", "party.equipped", NULL},
+    {133u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_EXPERIMENTAL, 1u, 2u, HOOK_FLAG_EVENT, 0, 0, "SKILL_LEARNED", "party.skill_learned", NULL},
+    {160u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_EXPERIMENTAL, 1u, 3u, HOOK_FLAG_EVENT, 0, 0, "ITEM_GAINED", "inventory.item_gained", NULL},
+    {161u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_EXPERIMENTAL, 1u, 3u, HOOK_FLAG_EVENT, 0, 0, "ITEM_REMOVED", "inventory.item_removed", NULL},
+    {162u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_EXPERIMENTAL, 1u, 1u, HOOK_FLAG_EVENT, 0, 0, "KEY_ITEM_GAINED", "inventory.key_item_gained", NULL},
+    {163u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_EXPERIMENTAL, 1u, 3u, HOOK_FLAG_EVENT, 0, 0, "EQUIP_BOUGHT", "shop.equip_bought", NULL},
+    {164u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_EXPERIMENTAL, 1u, 1u, HOOK_FLAG_EVENT, 0, 0, "PARTY_REST", "party.rest", NULL},
+    {192u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_EXPERIMENTAL, 1u, 1u, HOOK_FLAG_EVENT | HOOK_FLAG_CANCELABLE, 0, 0, "INTERACT", "field.interact", NULL},
+    {193u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_EXPERIMENTAL, 1u, 1u, HOOK_FLAG_EVENT | HOOK_FLAG_CANCELABLE, 0, 0, "CHEST_OPEN", "field.chest_open", NULL},
+    {196u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_EXPERIMENTAL, 1u, 2u, HOOK_FLAG_EVENT, 0, 0, "WORLD_MAP_ENTER", "field.world_map_enter", NULL},
+    {198u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_EXPERIMENTAL, 1u, 2u, HOOK_FLAG_EVENT, 0, 0, "AREA_LEAVE", "field.area_leave", NULL},
+    {224u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_EXPERIMENTAL, 1u, 2u, HOOK_FLAG_EVENT, 0, 0, "FLAG_SET", "story.flag_set", NULL},
+    {225u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_EXPERIMENTAL, 1u, 1u, HOOK_FLAG_EVENT, 0, 0, "SCRIPT_OPCODE", "field.script_opcode", NULL},
+    {226u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_EXPERIMENTAL, 1u, 1u, HOOK_FLAG_EVENT | HOOK_FLAG_CANCELABLE, 0, 0, "MAP_OPCODE", "field.map_opcode", NULL},
+    {256u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_EVENT, 0, 0, "MENU_OPEN", "menu.opened", NULL},
+    {257u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_EVENT, 0, 0, "GAME_LOADED", "game.loaded", NULL},
+    {258u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_EVENT, 0, 0, "GAME_SAVED", "game.saved", NULL},
+    {260u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_EXPERIMENTAL, 1u, 2u, HOOK_FLAG_EVENT, 0, 0, "SORT_SELECTED", "inventory.sort_selected", NULL},
+    {264u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_EVENT, 0, 0, "MENU_CLOSED", "menu.closed", NULL},
+    {265u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_EVENT, 0, 0, "NEW_GAME", "game.new_game", NULL},
+    {288u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_EXPERIMENTAL, 1u, 3u, HOOK_FLAG_EVENT, 0, 0, "FISHING_CATCH", "minigame.fishing_catch", NULL},
+    {289u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_EXPERIMENTAL, 1u, 3u, HOOK_FLAG_EVENT, 0, 0, "FISHING_TRADE", "minigame.fishing_trade", NULL},
+    {291u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_EXPERIMENTAL, 1u, 1u, HOOK_FLAG_EVENT, 0, 0, "DISH_SCORE", "minigame.dish_score", NULL},
+    {292u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_EXPERIMENTAL, 1u, 2u, HOOK_FLAG_EVENT, 0, 0, "WOODCHOP_RESULT", "minigame.woodchop_result", NULL},
+    {321u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_INTERNAL, 1u, 1u, HOOK_FLAG_EVENT, 0, 0, "SE_PLAY", NULL, NULL},
+    {0u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_STABLE, 1u, 1u, HOOK_FLAG_VALUE, 0, 0, "REWARD_EXP", "reward.exp", NULL},
+    {1u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_STABLE, 1u, 1u, HOOK_FLAG_VALUE, 0, 0, "REWARD_ZENNY", "reward.zenny", NULL},
+    {2u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_STABLE, 1u, 3u, HOOK_FLAG_VALUE, 0, 0, "REWARD_ITEM_COUNT", "reward.item_count", NULL},
+    {3u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_VALUE, 0, 0, "LIMIT_DAMAGE", "limit.damage", NULL},
+    {4u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_VALUE, 0, 0, "LIMIT_HP", "limit.hp", NULL},
+    {5u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_VALUE, 0, 0, "LIMIT_AP", "limit.ap", NULL},
+    {6u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_VALUE, 0, 0, "LIMIT_STAT", "limit.stat", NULL},
+    {7u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_VALUE, 0, 0, "LIMIT_ZENNY", "limit.zenny", NULL},
+    {8u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_VALUE, 0, 0, "LIMIT_EXP", "limit.exp", NULL},
+    {9u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_VALUE, 0, 0, "LIMIT_ITEM", "limit.item", NULL},
+    {10u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_STABLE, 1u, 3u, HOOK_FLAG_VALUE, 0, 0, "DAMAGE", "battle.damage", NULL},
+    {11u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 1u, HOOK_FLAG_VALUE, 0, 0, "HIT_HP", "battle.hit_hp", NULL},
+    {12u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 1u, HOOK_FLAG_VALUE, 0, 0, "HIT_AP", "battle.hit_ap", NULL},
+    {13u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 1u, HOOK_FLAG_VALUE, 0, 0, "STATUS", "battle.status", NULL},
+    {14u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_STABLE, 1u, 2u, HOOK_FLAG_VALUE | HOOK_FLAG_HAS_RANGE, 0, 255, "DROP_CHANCE", "battle.drop_chance", NULL},
+    {15u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 2u, HOOK_FLAG_VALUE, 0, 0, "AP_COST", "party.ap_cost", NULL},
+    {16u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_STABLE, 1u, 1u, HOOK_FLAG_VALUE, 0, 0, "ENCOUNTER", "field.encounter", NULL},
+    {17u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_STABLE, 1u, 2u, HOOK_FLAG_VALUE, 0, 0, "PRICE_BUY", "shop.price_buy", NULL},
+    {18u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_STABLE, 1u, 2u, HOOK_FLAG_VALUE, 0, 0, "PRICE_SELL", "shop.price_sell", NULL},
+    {19u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_STABLE, 1u, 3u, HOOK_FLAG_VALUE, 0, 0, "LEVEL_UP", "party.level_up", NULL},
+    {33u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_INTERNAL, 0u, 0u, HOOK_FLAG_VALUE, 0, 0, "TEXT_ADVANCE", NULL, NULL},
+    {34u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_INTERNAL, 0u, 0u, HOOK_FLAG_VALUE, 0, 0, "TEXT_WRAP", NULL, NULL},
+    {36u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 2u, HOOK_FLAG_VALUE | HOOK_FLAG_HAS_RANGE, 1, 255, "LEARN_CHANCE", "battle.learn_chance", NULL},
+    {37u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 2u, HOOK_FLAG_VALUE | HOOK_FLAG_HAS_RANGE, 0, 256, "STEAL_CHANCE", "battle.steal_chance", NULL},
+    {38u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 1u, HOOK_FLAG_VALUE | HOOK_FLAG_HAS_RANGE, 0, 64, "ESCAPE_CHANCE", "battle.escape_chance", NULL},
+    {39u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 1u, HOOK_FLAG_VALUE, 0, 0, "FISHING_TENSION", "minigame.fishing_tension", NULL},
+    {40u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 3u, HOOK_FLAG_VALUE | HOOK_FLAG_HAS_RANGE, 0, 100, "HIT_CHANCE", "battle.hit_chance", NULL},
+    {41u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 2u, HOOK_FLAG_VALUE | HOOK_FLAG_HAS_RANGE, 0, 100, "CRIT_CHANCE", "battle.crit_chance", NULL},
+    {42u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 2u, HOOK_FLAG_VALUE, 0, 0, "DRAGON_AP_COST", "battle.dragon_ap_cost", NULL},
+    {43u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 2u, HOOK_FLAG_VALUE, 0, 0, "MASTER_LEVELS", "party.master_levels", NULL},
+    {47u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_VALUE, 0, 0, "DESERT_WATER", "field.desert_water", NULL},
+    {48u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 1u, HOOK_FLAG_VALUE | HOOK_FLAG_HAS_RANGE, 0, 1, "FISHING_LURE_KEEP", "minigame.fishing_lure_keep", NULL},
+    {72u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 1u, HOOK_FLAG_VALUE | HOOK_FLAG_HAS_RANGE, 0, 1, "PREEMPTIVE_TURN", "battle.preemptive_turn", NULL},
+    {73u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 1u, HOOK_FLAG_VALUE | HOOK_FLAG_HAS_RANGE, 0, 1, "STATUS_RECOVERY", "battle.status_recovery", NULL},
+    {96u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 1u, HOOK_FLAG_VALUE | HOOK_FLAG_HAS_RANGE, 0, 3, "ENEMY_ACTION", "battle.enemy_action", NULL},
+    {97u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 2u, HOOK_FLAG_VALUE | HOOK_FLAG_HAS_RANGE, 0, 10, "RANDOM_ABILITY_TARGET", "battle.random_ability_target", NULL},
+    {98u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 2u, HOOK_FLAG_VALUE | HOOK_FLAG_HAS_RANGE, -1, 150, "ELEMENT_RESISTANCE", "battle.element_resistance", NULL},
+    {99u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 2u, HOOK_FLAG_VALUE | HOOK_FLAG_HAS_RANGE, 0, 1, "STATUS_HIT", "battle.status_hit", NULL},
+    {100u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 1u, HOOK_FLAG_VALUE | HOOK_FLAG_HAS_RANGE, 0, 1, "GENE_EQUIPPED", "battle.gene_equipped", NULL},
+    {101u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 1u, HOOK_FLAG_VALUE | HOOK_FLAG_HAS_RANGE, 0, 10, "DRAGON_FORM", "battle.dragon_form", NULL},
+    {103u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 1u, HOOK_FLAG_VALUE | HOOK_FLAG_HAS_RANGE, -9999, 9999, "TURN_REGEN_HP", "battle.turn_regen_hp", NULL},
+    {104u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 1u, HOOK_FLAG_VALUE | HOOK_FLAG_HAS_RANGE, -999, 999, "TURN_REGEN_AP", "battle.turn_regen_ap", NULL},
+    {131u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 1u, HOOK_FLAG_VALUE | HOOK_FLAG_HAS_RANGE, 0, 1, "EXP_RECIPIENT", "party.exp_recipient", NULL},
+    {134u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 2u, HOOK_FLAG_VALUE, 0, 0, "CAN_EQUIP", "party.can_equip", NULL},
+    {136u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 2u, HOOK_FLAG_VALUE | HOOK_FLAG_HAS_RANGE, 0, 1, "MASTER_TEACH_AGAIN", "party.master_teach_again", NULL},
+    {194u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 1u, HOOK_FLAG_VALUE | HOOK_FLAG_HAS_RANGE, 0, 255, "FLOOR_DAMAGE", "field.floor_damage", NULL},
+    {195u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 3u, HOOK_FLAG_VALUE | HOOK_FLAG_HAS_RANGE, 0, 999, "EQUIP_REGEN", "party.equipment_regen", NULL},
+    {197u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 2u, HOOK_FLAG_VALUE | HOOK_FLAG_HAS_RANGE, 1, 5, "WALK_SPEED", "field.walk_speed", NULL},
+    {227u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 2u, HOOK_FLAG_VALUE | HOOK_FLAG_HAS_RANGE, 0, 7, "DIALOGUE_CHOICE", "story.dialogue_choice", NULL},
+    {259u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_VALUE | HOOK_FLAG_HAS_RANGE, 0, 1, "SKILL_INK_FREE", "menu.skill_ink_free", NULL},
+    {261u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 1u, HOOK_FLAG_VALUE | HOOK_FLAG_HAS_RANGE, -1, 6, "SORT_ORDER", "inventory.sort_order", NULL},
+    {263u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 1u, HOOK_FLAG_VALUE | HOOK_FLAG_HAS_RANGE, 0, 1, "CAN_CAMP", "menu.can_camp", NULL},
+    {290u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 1u, HOOK_FLAG_VALUE | HOOK_FLAG_HAS_RANGE, 0, 13, "FAIRY_ROOM_NEWS", "minigame.fairy_room_news", NULL},
+    {320u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_VALUE | HOOK_FLAG_HAS_RANGE, 0, 164, "BGM_TRACK", "audio.bgm_track", NULL},
+    {0u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 3u, HOOK_FLAG_FUNC, 0, 0, "BATTLE_CALC_DAMAGE", "battle.calc_damage", NULL},
+    {1u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_FUNC, 0, 0, "BATTLE_ROLL_DROPS", "battle.roll_drops", NULL},
+    {2u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_FUNC, 0, 0, "BATTLE_LEARN_SKILL", "battle.learn_skill", NULL},
+    {3u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 3u, HOOK_FLAG_FUNC, 0, 0, "ITEM_ADD", "inventory.item_add", NULL},
+    {4u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 1u, HOOK_FLAG_FUNC, 0, 0, "CHAR_APPLY_LEVEL_UPS", "party.apply_level_ups", NULL},
+    {5u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_FUNC, 0, 0, "BATTLE_TRY_ESCAPE", "battle.try_escape", NULL},
+    {6u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_FUNC, 0, 0, "AREA_ENCOUNTER_CAN_RUN", "field.encounter_can_run", NULL},
+    {7u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_INTERNAL, 0u, 0u, HOOK_FLAG_FUNC, 0, 0, "CHAR_REBUILD_STATS", NULL, NULL},
+    {8u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 3u, HOOK_FLAG_FUNC, 0, 0, "CHAR_ABILITY_GET_COST", "party.ability_get_cost", NULL},
+    {9u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 3u, HOOK_FLAG_FUNC, 0, 0, "CHAR_CAN_USE_ABILITY", "party.can_use_ability", NULL},
+    {10u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 3u, HOOK_FLAG_FUNC, 0, 0, "ITEM_REMOVE", "inventory.item_remove", NULL},
+    {11u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 2u, HOOK_FLAG_FUNC, 0, 0, "PARTY_ADD_ZENNY", "party.add_zenny", NULL},
+    {12u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 1u, HOOK_FLAG_FUNC, 0, 0, "PARTY_SPEND_ZENNY", "party.spend_zenny", NULL},
+    {13u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_FUNC, 0, 0, "BATTLE_BUILD_TURN_ORDER", "battle.build_turn_order", NULL},
+    {14u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 1u, HOOK_FLAG_FUNC, 0, 0, "BATTLE_CHOOSE_ENEMY_ACTION", "battle.choose_enemy_action", NULL},
+    {15u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 1u, HOOK_FLAG_FUNC, 0, 0, "BATTLE_GIVE_PARTY_EXP", "battle.give_party_exp", NULL},
+    {16u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_FUNC, 0, 0, "BATTLE_REBUILD_FORM_BATTLER", "battle.rebuild_form_battler", NULL},
+    {17u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 2u, HOOK_FLAG_FUNC, 0, 0, "AREA_ENCOUNTER_BUILD", "battle.encounter_build", NULL},
+    {18u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 4u, HOOK_FLAG_FUNC, 0, 0, "GAME_AREA_LOAD", "field.area_load", NULL},
+    {0u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_CAP, 0, 0, "HP", "cap.hp", "hp"},
+    {1u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_CAP, 0, 0, "AP", "cap.ap", "ap"},
+    {2u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_CAP, 0, 0, "STAT", "cap.stat", "stat"},
+    {3u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_CAP, 0, 0, "LEVEL", "cap.level", "level"},
+    {4u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_CAP, 0, 0, "DAMAGE", "cap.damage", "damage"},
+    {5u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_CAP, 0, 0, "ZENNY", "cap.zenny", "zenny"},
+    {6u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_CAP, 0, 0, "EXP", "cap.exp", "exp"},
+    {7u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_CAP, 0, 0, "STACK", "cap.stack", "stack"},
+    {8u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_CAP, 0, 0, "ENEMY_LEVEL", "cap.enemy_level", "enemy_level"},
+    {0u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_FIX, 0, 0, "ITEM_ROLLBACK", "fixes.item_rollback", NULL},
     /* Total: 158 descriptors. */
     /* End of the generated hook descriptors. */
     };
@@ -265,14 +314,15 @@ static inline const Bof3HookDescriptor* Bof3Hook_GetDescriptors(size_t* out_coun
     return descriptors;
 }
 
-static inline const Bof3HookDescriptor* Bof3Hook_FindDescriptor(Bof3HookType type, u16 id) {
+static inline const Bof3HookDescriptor* Bof3Hook_FindDescriptor(Bof3HookType type, u16 role_flag, u16 id) {
     size_t                    count;
     size_t                    index;
     const Bof3HookDescriptor* descriptors;
 
     descriptors = Bof3Hook_GetDescriptors(&count);
     for (index = 0; index < count; index++) {
-        if (descriptors[index].type == (u8)type && descriptors[index].id == id) {
+        if (descriptors[index].type == (u8)type && descriptors[index].id == id &&
+            (role_flag == HOOK_FLAG_NONE || (descriptors[index].flags & role_flag) != 0u)) {
             return &descriptors[index];
         }
     }
@@ -296,49 +346,90 @@ static inline const Bof3HookDescriptor* Bof3Hook_FindByApi(const char* api) {
     return NULL;
 }
 
-static inline s64 Bof3Hook_DispatchValue(const Bof3HookProvider* provider, u16 id, s64 value, u8 arg_count,
-                                         const s64* args) {
-    if (provider == NULL || provider->filter_value == NULL) {
-        return value;
+/* Executes an array of interceptors in ascending priority order without dynamic allocation. */
+static inline Bof3HookVerdict Bof3Hook_RunInterceptors(const Bof3HookInterceptor* chain, size_t count,
+                                                       Bof3HookInvocation* call) {
+    Bof3HookVerdict outcome;
+    s32             last_priority;
+    size_t          last_index;
+    int             has_last;
+    size_t          step;
+
+    if (chain == NULL || call == NULL || count == 0u) {
+        return HOOK_CONTINUE;
     }
-    return provider->filter_value(provider->user_context, id, value, arg_count, args);
+    outcome       = HOOK_CONTINUE;
+    last_priority = 0;
+    last_index    = 0u;
+    has_last      = 0;
+    for (step = 0u; step < count; step++) {
+        size_t best_index;
+        int    found;
+        size_t i;
+
+        best_index = 0u;
+        found      = 0;
+        for (i = 0u; i < count; i++) {
+            if (has_last) {
+                if (chain[i].priority < last_priority) {
+                    continue;
+                }
+                if (chain[i].priority == last_priority && i <= last_index) {
+                    continue;
+                }
+            }
+            if (!found || chain[i].priority < chain[best_index].priority) {
+                best_index = i;
+                found      = 1;
+            }
+        }
+        if (!found) {
+            break;
+        }
+        last_priority = chain[best_index].priority;
+        last_index    = best_index;
+        has_last      = 1;
+        if (chain[best_index].run != NULL) {
+            Bof3HookVerdict verdict;
+
+            verdict = chain[best_index].run(chain[best_index].user_context, call);
+            if (verdict == HOOK_CANCEL) {
+                return HOOK_CANCEL;
+            }
+            if (verdict == HOOK_MODIFY) {
+                outcome = HOOK_MODIFY;
+            }
+        }
+    }
+    return outcome;
 }
 
-static inline int Bof3Hook_DispatchEvent(const Bof3HookProvider* provider, u16 id, u8 arg_count, const s64* args) {
+static inline void* Bof3Hook_DispatchBase(const Bof3HookProvider* provider, const Bof3HookBaseRequest* request) {
+    if (request == NULL) {
+        return NULL;
+    }
+    if (provider == NULL || provider->resolve_base == NULL) {
+        if (request->out_count != NULL) {
+            *request->out_count = 0u;
+        }
+        return (void*)(uptr)request->default_base;
+    }
+    return provider->resolve_base(provider->user_context, request);
+}
+
+static inline Bof3HookVerdict Bof3Hook_DispatchEvent(const Bof3HookProvider* provider, u16 id, u8 arg_count,
+                                                     const s64* args) {
     if (provider == NULL || provider->emit_event == NULL) {
-        return 0;
+        return HOOK_CONTINUE;
     }
     return provider->emit_event(provider->user_context, id, arg_count, args);
 }
 
-static inline int Bof3Hook_DispatchFunc(const Bof3HookProvider* provider, u16 id, s32* out_result, u8 arg_count,
-                                        const s64* args) {
-    if (provider == NULL || provider->invoke_func == NULL) {
-        return 0;
+static inline Bof3HookVerdict Bof3Hook_DispatchInterceptor(const Bof3HookProvider* provider, Bof3HookInvocation* call) {
+    if (provider == NULL || provider->intercept == NULL || call == NULL) {
+        return HOOK_CONTINUE;
     }
-    return provider->invoke_func(provider->user_context, id, out_result, arg_count, args);
-}
-
-static inline u32 Bof3Hook_DispatchRows(const Bof3HookProvider* provider, u16 id, const void** out_rows) {
-    if (provider == NULL || provider->select_rows == NULL) {
-        return 0u;
-    }
-    return provider->select_rows(provider->user_context, id, out_rows);
-}
-
-static inline void* Bof3Hook_DispatchBase(const Bof3HookProvider* provider, const char* key,
-                                          const volatile void* default_base) {
-    if (provider == NULL || provider->redirect_base == NULL || key == NULL) {
-        return (void*)(uptr)default_base;
-    }
-    return provider->redirect_base(provider->user_context, key, default_base);
-}
-
-static inline s64 Bof3Hook_DispatchCap(const Bof3HookProvider* provider, const char* key, s64 default_value) {
-    if (provider == NULL || provider->resolve_cap == NULL || key == NULL) {
-        return default_value;
-    }
-    return provider->resolve_cap(provider->user_context, key, default_value);
+    return provider->intercept(provider->user_context, call);
 }
 
 #ifdef __cplusplus

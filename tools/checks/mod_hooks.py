@@ -475,26 +475,36 @@ def c_str(value: str | None) -> str:
 
 def c_descriptors(table: list[dict]) -> str:
     type_map = {
-        "value": "BOF3_HOOK_TYPE_VALUE",
-        "event": "BOF3_HOOK_TYPE_EVENT",
-        "func": "BOF3_HOOK_TYPE_FUNC",
-        "row": "BOF3_HOOK_TYPE_ROW",
-        "base": "BOF3_HOOK_TYPE_BASE",
-        "cap": "BOF3_HOOK_TYPE_CAP",
-        "fix": "BOF3_HOOK_TYPE_CAP",
-        "feature": "BOF3_HOOK_TYPE_CAP",
+        "row": "HOOK_PRIMITIVE_DATA",
+        "base": "HOOK_PRIMITIVE_DATA",
+        "event": "HOOK_PRIMITIVE_EVENT",
+        "value": "HOOK_PRIMITIVE_INTERCEPTOR",
+        "func": "HOOK_PRIMITIVE_INTERCEPTOR",
+        "cap": "HOOK_PRIMITIVE_INTERCEPTOR",
+        "fix": "HOOK_PRIMITIVE_INTERCEPTOR",
+        "feature": "HOOK_PRIMITIVE_INTERCEPTOR",
+    }
+    role_flag = {
+        "row": "HOOK_FLAG_ROW",
+        "base": "HOOK_FLAG_BASE",
+        "event": "HOOK_FLAG_EVENT",
+        "value": "HOOK_FLAG_VALUE",
+        "func": "HOOK_FLAG_FUNC",
+        "cap": "HOOK_FLAG_CAP",
+        "fix": "HOOK_FLAG_FIX",
+        "feature": "HOOK_FLAG_FEATURE",
     }
     tier_map = {
-        "stable": "BOF3_HOOK_TIER_STABLE",
-        "experimental": "BOF3_HOOK_TIER_EXPERIMENTAL",
-        "internal": "BOF3_HOOK_TIER_INTERNAL",
+        "stable": "HOOK_TIER_STABLE",
+        "experimental": "HOOK_TIER_EXPERIMENTAL",
+        "internal": "HOOK_TIER_INTERNAL",
     }
     order = {
-        "value": 0,
-        "event": 1,
-        "func": 2,
-        "row": 3,
-        "base": 4,
+        "base": 0,
+        "row": 1,
+        "event": 2,
+        "value": 3,
+        "func": 4,
         "cap": 5,
         "fix": 6,
         "feature": 7,
@@ -503,20 +513,16 @@ def c_descriptors(table: list[dict]) -> str:
     rows.sort(key=lambda h: (order[h["kind"]], h["id"]))
     lines = []
     for h in rows:
-        flags = []
+        flags = [role_flag[h["kind"]]]
         if h.get("cancel"):
-            flags.append("BOF3_HOOK_FLAG_CANCELABLE")
+            flags.append("HOOK_FLAG_CANCELABLE")
         if "range" in h:
-            flags.append("BOF3_HOOK_FLAG_HAS_RANGE")
+            flags.append("HOOK_FLAG_HAS_RANGE")
         if h.get("apply") == "boot":
-            flags.append("BOF3_HOOK_FLAG_APPLY_BOOT")
+            flags.append("HOOK_FLAG_APPLY_BOOT")
         elif h.get("apply") == "area_load":
-            flags.append("BOF3_HOOK_FLAG_APPLY_AREA")
-        if h["kind"] == "fix":
-            flags.append("BOF3_HOOK_FLAG_FIX")
-        elif h["kind"] == "feature":
-            flags.append("BOF3_HOOK_FLAG_FEATURE")
-        flags_expr = " | ".join(flags) if flags else "BOF3_HOOK_FLAG_NONE"
+            flags.append("HOOK_FLAG_APPLY_AREA")
+        flags_expr = " | ".join(flags)
         rmin, rmax = h.get("range", [0, 0])
         arg_count = len(h.get("args", []))
         since = int(h.get("since", 0))
@@ -524,7 +530,7 @@ def c_descriptors(table: list[dict]) -> str:
         lines.append(
             f"    {{{h['id']}u, {type_map[h['kind']]}, {tier_map[h['tier']]}, {since}u, {arg_count}u, "
             f"{flags_expr}, {rmin}, {rmax}, {c_str(h['name'])}, {c_str(h.get('api'))}, "
-            f"{c_str(sym)}, {c_str(h.get('setting'))}}},"
+            f"{c_str(sym)}}},"
         )
     lines.append(f"    /* Total: {len(rows)} descriptors. */")
     return "\n".join(lines) + "\n"
