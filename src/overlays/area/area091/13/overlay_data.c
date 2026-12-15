@@ -32,7 +32,7 @@ Callback g_AreaSubStepHandlers[7] ALIGNED(4) = {(Callback)Area_ShrineCheckLeader
                                                 (Callback)Area_ShrineExpandLightAndPan,
                                                 (Callback)Area_ShrineClearPaletteAndReveal,
                                                 (Callback)Area_ShrineFadeInPalette,
-                                                (Callback)Area_ShrineShrinkLightAndFinish,
+                                                (Callback)Area_ShrineShrinkLightAndEnd,
                                                 (Callback)Area_RunSubStep};
 /* D_801F3B60 */
 AreaLoad g_AreaLoad                          = {

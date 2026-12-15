@@ -27863,7 +27863,7 @@
         [2149527852,252,"Area_ShrineExpandLightAndPan"],
         [2149528104,240,"Area_ShrineClearPaletteAndReveal"],
         [2149528344,492,"Area_ShrineFadeInPalette"],
-        [2149528836,184,"Area_ShrineShrinkLightAndFinish"],
+        [2149528836,184,"Area_ShrineShrinkLightAndEnd"],
         [2149529020,56,"Area_StartMasterEvent"],
         [2149529076,1028,"Area_ShrineDrawRippleRings"]
       ],

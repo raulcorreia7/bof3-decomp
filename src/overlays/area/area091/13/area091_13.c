@@ -248,7 +248,7 @@ MATCH void Area_ShrineFadeInPalette(void) {
 }
 
 /* func_801F3504 */
-MATCH void Area_ShrineShrinkLightAndFinish(void) {
+MATCH void Area_ShrineShrinkLightAndEnd(void) {
     SELF(Actor)->counter -= 1;
     if (SELF(Actor)->counter == 0) {
         g_ScriptVars[3]      = 1;

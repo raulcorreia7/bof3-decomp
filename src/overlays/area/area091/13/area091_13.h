@@ -29,7 +29,7 @@ void Area_ShrineClearPaletteAndReveal(void);
 /* func_801F3318 */
 void Area_ShrineFadeInPalette(void);
 /* func_801F3504 */
-void Area_ShrineShrinkLightAndFinish(void);
+void Area_ShrineShrinkLightAndEnd(void);
 /* func_801F35F4 */
 void Area_ShrineDrawRippleRings(void);
 

@@ -14,7 +14,7 @@ Area_ShrineDrawYellowDisc = { addr = 0x801F2ED4, type = "func", source = "Draws 
 Area_ShrineExpandLightAndPan = { addr = 0x801F312C, type = "func", source = "Expands the light disc for 30 frames, sets flag 107 / Scene_SetupParty, and pans camera to (31.5, 26)." }
 Area_ShrineClearPaletteAndReveal = { addr = 0x801F3228, type = "func", source = "Places and unhides the actor at (31.5, 26, -0x100) with a cleared 32-color palette once the camera settles." }
 Area_ShrineFadeInPalette = { addr = 0x801F3318, type = "func", source = "Restores the 32-color palette from outside in at half then full intensity while holding the light disc." }
-Area_ShrineShrinkLightAndFinish = { addr = 0x801F3504, type = "func", source = "Shrinks the light disc over 30 frames, sets g_ScriptVars[3] = 1, and clears script active." }
+Area_ShrineShrinkLightAndEnd = { addr = 0x801F3504, type = "func", source = "Shrinks the light disc over 30 frames, sets g_ScriptVars[3] = 1, and clears script active." }
 Area_StartMasterEvent = { addr = 0x801F35BC, type = "func", source = "Scene event mode SCENE_EVENT_MASTER" }
 Area_ShrineDrawRippleRings = { addr = 0x801F35F4, type = "func", source = "Draws three expanding rings of LINE_F2 and TILE_1 sparkles while g_AreaSceneMode is nonzero." }
 g_AreaSubStepHandlers = { addr = 0x801F3B44, type = "Callback", size = 0x1C, source = "table of Area_RunSubStep" }
