@@ -183,6 +183,7 @@ enum {
    (plp457), func_801CF940 (plp247), func_801CFD20 (plp257), func_801CFFD4 (plp678), func_801D01F0 (plp467),
    func_801D05D0 (plp567), func_801D07CC (plp267) */
 s32 PlChar_CheckFacingCell(void);
+/* func_801CF184 (plp349), func_801CF1A4 (plp678), func_801CF3C0 (plp467), func_801CF7A0 (plp567), func_801CF99C (plp267), func_801CFEAC (plp034), func_801D02A0 (plp016), func_801D04C8 (plp056), func_801D06C4 (plp026) */
 s32 PlChar_CheckFacingBlocked(void);
 s32 PlChar_PickUpCell(s16 x, s16 y);
 
