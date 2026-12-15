@@ -65,6 +65,12 @@ SUFFIX = r"""static int draw(int kind,int x,int y){
 int main(void){
  int kind,pad,x,expected;int pads[4]={99,59,80,60};
  int capacity=PSX_ABI?1024:2048;
+ left=-120;
+ assert(!DECOMP_WS_SCROLLED_PAST(0,-120));
+ assert(DECOMP_WS_SCROLLED_PAST(1,-64)==!DECOMP_FEATURE_WIDESCREEN);
+ assert(DECOMP_WS_SCROLLED_PAST(1,-120));
+ left=0;
+ assert(DECOMP_WS_SCROLLED_PAST(1,-64));
  assert(DECOMP_WS_CELL_CAPACITY==(DECOMP_FEATURE_WIDESCREEN?capacity:1024));
  assert(sizeof(g_AreaCellPrims)/sizeof(g_AreaCellPrims[0])==capacity);
  assert(sizeof(g_AreaCellPrimFreeSlots)/sizeof(g_AreaCellPrimFreeSlots[0])==capacity);

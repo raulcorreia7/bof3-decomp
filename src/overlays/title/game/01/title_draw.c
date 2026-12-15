@@ -1,7 +1,12 @@
 #include "game_01.h"
+#include "hooks/viewport.h"
 
 static u8*  Title_BuildGlyphPrim(s32 x, s32 y, s32 glyph, s32 palette, u8 flags);
 static void Title_SetPrimAlpha(u8* prim, u8 alpha);
+
+enum {
+    TITLE_BANNER_WIDTH = 256
+};
 
 /* Each record supplies the glyph's UV origin, size, and CLUT Y. */
 /* clang-format off */
@@ -17,10 +22,10 @@ static const WinGlyphGeometry D_801D1C6C[WIN_GLYPH_GEOMETRY_COUNT] = {
     {0, 16, 160, 16, 486},
     {0, 48, 144, 16, 486},
     {0, 0, 128, 80, 494},
-    {0, 0, 256, 192, 487},
-    {0, 0, 256, 192, 488},
-    {0, 0, 256, 192, 489},
-    {0, 0, 256, 192, 490},
+    {0, 0, TITLE_BANNER_WIDTH, 192, 487},
+    {0, 0, TITLE_BANNER_WIDTH, 192, 488},
+    {0, 0, TITLE_BANNER_WIDTH, 192, 489},
+    {0, 0, TITLE_BANNER_WIDTH, 192, 490},
     {0, 0, 224, 128, 491},
     {0, 128, 96, 128, 491},
     {0, 0, 240, 160, 491},
@@ -204,6 +209,7 @@ MATCH void Title_UpdateBannerFade(void) { /* func_801D18F8 */
     /* Anchor the banner state on the fade-phase byte: the original derives the
      * scroll base (-15) and alpha cell (-13) from &g_UITitleFadePhase. */
     phase_addr = &g_SysThreads[1].tail.title_screen.popup.bytes.fade_phase;
+    HOOK_VIEWPORT_PANORAMA();
     if (*phase_addr == 0) {
         return;
     }
@@ -231,8 +237,8 @@ MATCH void Title_UpdateBannerFade(void) { /* func_801D18F8 */
     g_UITitleBannerScroll = sc;
     marker                = 320;
 
-    for (; i < 4; x += 255, i++, marker += 128) {
-        if (i < (s16)state->scroll / 640) {
+    for (; i < 4; x += TITLE_BANNER_WIDTH - 1, i++, marker += 128) {
+        if (DECOMP_WS_SCROLLED_PAST(i < (s16)state->scroll / 640, x + TITLE_BANNER_WIDTH)) {
             continue;
         }
 

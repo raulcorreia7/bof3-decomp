@@ -41,10 +41,12 @@
         return;                                                                                                 \
     }                                                                                                           \
     (actor)->header.flags &= ~ACTOR_FLAG_OFFSCREEN
-#define DECOMP_WS_EXPAND_TILE(tile)   ((void)0)
-#define DECOMP_WS_CLOUD_START()       (0)
-#define DECOMP_WS_LEFT_IF(cond, val)  (val)
-#define DECOMP_WS_RIGHT_IF(cond, val) (val)
+#define DECOMP_WS_EXPAND_TILE(tile)            ((void)0)
+#define DECOMP_WS_CLOUD_START()                (0)
+#define DECOMP_WS_SCROLLED_PAST(retail, right) (retail)
+#define HOOK_VIEWPORT_PANORAMA()               ((void)0)
+#define DECOMP_WS_LEFT_IF(cond, val)           (val)
+#define DECOMP_WS_RIGHT_IF(cond, val)          (val)
 
 #else /* native widescreen */
 
@@ -150,7 +152,11 @@ static inline int DecompWs_OutsideCell(s32 x, s32 left, s32 right, s32 width) {
             (tile)->w    = (tile)->w + HOOK_VIEWPORT_RIGHT() - ws_left_ - SCREEN_WIDTH; \
         }                                                                               \
     } while (0)
-#define DECOMP_WS_CLOUD_START()       (HOOK_VIEWPORT_LEFT() < 0 ? -1 : 0)
+#define DECOMP_WS_CLOUD_START()                (HOOK_VIEWPORT_LEFT() < 0 ? -1 : 0)
+#define DECOMP_WS_SCROLLED_PAST(retail, right) ((retail) && (right) <= HOOK_VIEWPORT_LEFT())
+#ifndef HOOK_VIEWPORT_PANORAMA
+#define HOOK_VIEWPORT_PANORAMA() ((void)0)
+#endif
 #define DECOMP_WS_LEFT_IF(cond, val)  ((cond) ? HOOK_VIEWPORT_LEFT() : (val))
 #define DECOMP_WS_RIGHT_IF(cond, val) ((cond) ? HOOK_VIEWPORT_RIGHT() : (val))
 
