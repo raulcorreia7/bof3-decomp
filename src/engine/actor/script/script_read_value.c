@@ -1,9 +1,11 @@
 #include "engine/slus/slus.h"
+#include "hooks/mods.h"
 
 /* func_8015B870 */
 /* Returns the value the script test id selects; 0xFF for an id with no value. */
 /* func_8015B870 */
 MATCH s32 Script_ReadValue(u32 type) {
+    HOOK_FUNC(HOOK_FUNC_SCRIPT_READ_VALUE, s32, type);
     switch (type & BYTE_MASK) {
         case SCRIPT_TEST_SCENE_RECORD:
         case SCRIPT_TEST_SCENE_RECORD_AT_MOST:

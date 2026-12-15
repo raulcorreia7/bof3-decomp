@@ -14,7 +14,6 @@
  * primitives. Under MATCHING=1 this header emits zero symbols and zero bytes. */
 
 #include "platform/config.h"
-#include "hooks/mods.h"
 
 #define BOF3_HOOK_ABI_VERSION 1u
 
@@ -30,7 +29,7 @@ extern "C" {
 #  define BOF3_HOOK_MAX_ARGS         8u
 
 /* Generated descriptor count by tools/checks/mod_hooks.py --write. */
-#  define BOF3_HOOK_DESCRIPTOR_COUNT 196u
+#  define BOF3_HOOK_DESCRIPTOR_COUNT 210u
 /* End of generated descriptor count. */
 
 /* The three minimal Inversion-of-Control hook primitives. */
@@ -131,8 +130,44 @@ typedef struct Bof3HookDescriptor {
     const char* symbol;
 } Bof3HookDescriptor;
 
+/* Opaque live-state handle bundle for external consumers reading or mutating game state. */
+typedef struct Bof3StateView {
+    u32   abi_version;
+    u32   actor_capacity;
+    void* save_data;
+    void* scenario_state;
+    void* script_vars;
+    void* field_actors;
+    void* spawned_actors;
+    void* battle_state;
+    void* party_state;
+    void* area_state;
+    void* camera_state;
+} Bof3StateView;
+
 DECOMP_STATIC_ASSERT(bof3_hook_type_count, HOOK_PRIMITIVE_COUNT == 3);
 DECOMP_STATIC_ASSERT(bof3_hook_descriptor_complete, sizeof(Bof3HookDescriptor) > 0);
+DECOMP_STATIC_ASSERT(bof3_state_view_complete, sizeof(Bof3StateView) > 0);
+
+MOD_HELPER static inline void Bof3Hook_InitStateView(Bof3StateView* view, u32 actor_capacity, void* save_data,
+                                                     void* scenario_state, void* script_vars, void* field_actors,
+                                                     void* spawned_actors, void* battle_state, void* party_state,
+                                                     void* area_state, void* camera_state) {
+    if (view == NULL) {
+        return;
+    }
+    view->abi_version    = BOF3_HOOK_ABI_VERSION;
+    view->actor_capacity = actor_capacity;
+    view->save_data      = save_data;
+    view->scenario_state = scenario_state;
+    view->script_vars    = script_vars;
+    view->field_actors   = field_actors;
+    view->spawned_actors = spawned_actors;
+    view->battle_state   = battle_state;
+    view->party_state    = party_state;
+    view->area_state     = area_state;
+    view->camera_state   = camera_state;
+}
 
 MOD_HELPER static inline int Bof3Hook_StringsEqual(const char* left, const char* right) {
     while (*left != '\0' && *left == *right) {
@@ -245,15 +280,23 @@ MOD_HELPER static inline const Bof3HookDescriptor* Bof3Hook_GetDescriptors(size_
     {193u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_EXPERIMENTAL, 1u, 1u, HOOK_FLAG_EVENT | HOOK_FLAG_CANCELABLE, 0, 0, "CHEST_OPEN", "field.chest_open", NULL},
     {196u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_EXPERIMENTAL, 1u, 2u, HOOK_FLAG_EVENT, 0, 0, "WORLD_MAP_ENTER", "field.world_map_enter", NULL},
     {198u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_EXPERIMENTAL, 1u, 2u, HOOK_FLAG_EVENT, 0, 0, "AREA_LEAVE", "field.area_leave", NULL},
+    {199u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_EXPERIMENTAL, 1u, 5u, HOOK_FLAG_EVENT, 0, 0, "ACTOR_SPAWN", "field.actor_spawn", NULL},
+    {200u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_EXPERIMENTAL, 1u, 2u, HOOK_FLAG_EVENT, 0, 0, "ACTOR_DESPAWN", "field.actor_despawn", NULL},
+    {201u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_EXPERIMENTAL, 1u, 4u, HOOK_FLAG_EVENT | HOOK_FLAG_CANCELABLE, 0, 0, "WARP_REQUEST", "field.warp_request", NULL},
+    {202u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_EVENT, 0, 0, "CAMERA_RESET", "field.camera_reset", NULL},
+    {203u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_EXPERIMENTAL, 1u, 4u, HOOK_FLAG_EVENT, 0, 0, "CAMERA_UPDATED", "field.camera_updated", NULL},
+    {205u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_EXPERIMENTAL, 1u, 2u, HOOK_FLAG_EVENT | HOOK_FLAG_CANCELABLE, 0, 0, "CUSTOM_SCRIPT_OPCODE", "field.custom_script_opcode", NULL},
     {224u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_EXPERIMENTAL, 1u, 2u, HOOK_FLAG_EVENT, 0, 0, "FLAG_SET", "story.flag_set", NULL},
     {225u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_EXPERIMENTAL, 1u, 1u, HOOK_FLAG_EVENT, 0, 0, "SCRIPT_OPCODE", "field.script_opcode", NULL},
     {226u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_EXPERIMENTAL, 1u, 1u, HOOK_FLAG_EVENT | HOOK_FLAG_CANCELABLE, 0, 0, "MAP_OPCODE", "field.map_opcode", NULL},
+    {228u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_EXPERIMENTAL, 1u, 2u, HOOK_FLAG_EVENT, 0, 0, "CHAPTER_CHANGE", "story.chapter_change", NULL},
     {256u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_EVENT, 0, 0, "MENU_OPEN", "menu.opened", NULL},
     {257u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_EVENT, 0, 0, "GAME_LOADED", "game.loaded", NULL},
     {258u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_EVENT, 0, 0, "GAME_SAVED", "game.saved", NULL},
     {260u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_EXPERIMENTAL, 1u, 2u, HOOK_FLAG_EVENT, 0, 0, "SORT_SELECTED", "inventory.sort_selected", NULL},
     {264u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_EVENT, 0, 0, "MENU_CLOSED", "menu.closed", NULL},
     {265u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_EVENT, 0, 0, "NEW_GAME", "game.new_game", NULL},
+    {266u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_EVENT, 0, 0, "FRAME_TICK", "game.frame_tick", NULL},
     {288u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_EXPERIMENTAL, 1u, 3u, HOOK_FLAG_EVENT, 0, 0, "FISHING_CATCH", "minigame.fishing_catch", NULL},
     {289u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_EXPERIMENTAL, 1u, 3u, HOOK_FLAG_EVENT, 0, 0, "FISHING_TRADE", "minigame.fishing_trade", NULL},
     {291u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_EXPERIMENTAL, 1u, 1u, HOOK_FLAG_EVENT, 0, 0, "DISH_SCORE", "minigame.dish_score", NULL},
@@ -307,10 +350,12 @@ MOD_HELPER static inline const Bof3HookDescriptor* Bof3Hook_GetDescriptors(size_
     {194u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 1u, HOOK_FLAG_VALUE | HOOK_FLAG_HAS_RANGE, 0, 255, "FLOOR_DAMAGE", "field.floor_damage", NULL},
     {195u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 3u, HOOK_FLAG_VALUE | HOOK_FLAG_HAS_RANGE, 0, 999, "EQUIP_REGEN", "party.equipment_regen", NULL},
     {197u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 2u, HOOK_FLAG_VALUE | HOOK_FLAG_HAS_RANGE, 1, 5, "WALK_SPEED", "field.walk_speed", NULL},
+    {204u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_VALUE, 0, 0, "ROUTE_WAIT_TICKS", "field.route_wait_ticks", NULL},
     {227u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 2u, HOOK_FLAG_VALUE | HOOK_FLAG_HAS_RANGE, 0, 7, "DIALOGUE_CHOICE", "story.dialogue_choice", NULL},
     {259u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_VALUE | HOOK_FLAG_HAS_RANGE, 0, 1, "SKILL_INK_FREE", "menu.skill_ink_free", NULL},
     {261u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 1u, HOOK_FLAG_VALUE | HOOK_FLAG_HAS_RANGE, -1, 6, "SORT_ORDER", "inventory.sort_order", NULL},
     {263u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 1u, HOOK_FLAG_VALUE | HOOK_FLAG_HAS_RANGE, 0, 1, "CAN_CAMP", "menu.can_camp", NULL},
+    {267u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_VALUE | HOOK_FLAG_HAS_RANGE, 0, 1, "LOGO_SKIP", "game.logo_skip", NULL},
     {290u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 1u, HOOK_FLAG_VALUE | HOOK_FLAG_HAS_RANGE, 0, 13, "FAIRY_ROOM_NEWS", "minigame.fairy_room_news", NULL},
     {320u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_VALUE | HOOK_FLAG_HAS_RANGE, 0, 164, "BGM_TRACK", "audio.bgm_track", NULL},
     {0u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 3u, HOOK_FLAG_FUNC, 0, 0, "BATTLE_CALC_DAMAGE", "battle.calc_damage", NULL},
@@ -332,6 +377,10 @@ MOD_HELPER static inline const Bof3HookDescriptor* Bof3Hook_GetDescriptors(size_
     {16u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_FUNC, 0, 0, "BATTLE_REBUILD_FORM_BATTLER", "battle.rebuild_form_battler", NULL},
     {17u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 2u, HOOK_FLAG_FUNC, 0, 0, "AREA_ENCOUNTER_BUILD", "battle.encounter_build", NULL},
     {18u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 4u, HOOK_FLAG_FUNC, 0, 0, "GAME_AREA_LOAD", "field.area_load", NULL},
+    {19u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 6u, HOOK_FLAG_FUNC, 0, 0, "ACTOR_SPAWN_AT", "field.actor_spawn_at", NULL},
+    {20u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 4u, HOOK_FLAG_FUNC, 0, 0, "GAME_REQUEST_AREA_CHANGE", "field.request_area_change", NULL},
+    {21u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_FUNC, 0, 0, "CAMERA_UPDATE", "field.camera_update", NULL},
+    {22u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 1u, HOOK_FLAG_FUNC, 0, 0, "SCRIPT_READ_VALUE", "story.script_read_value", NULL},
     {0u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_CAP, 0, 0, "HP", "cap.hp", "hp"},
     {1u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_CAP, 0, 0, "AP", "cap.ap", "ap"},
     {2u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_CAP, 0, 0, "STAT", "cap.stat", "stat"},
@@ -342,7 +391,7 @@ MOD_HELPER static inline const Bof3HookDescriptor* Bof3Hook_GetDescriptors(size_
     {7u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_CAP, 0, 0, "STACK", "cap.stack", "stack"},
     {8u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_CAP, 0, 0, "ENEMY_LEVEL", "cap.enemy_level", "enemy_level"},
     {0u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_FIX, 0, 0, "ITEM_ROLLBACK", "fixes.item_rollback", NULL},
-    /* Total: 196 descriptors. */
+    /* Total: 210 descriptors. */
     /* End of the generated hook descriptors. */
     };
     /* clang-format on */
@@ -491,6 +540,135 @@ MOD_HELPER static inline Bof3HookVerdict Bof3Hook_DispatchInterceptor(const Bof3
         return HOOK_CONTINUE;
     }
     return provider->intercept(provider->user_context, call);
+}
+
+/* Resolves a redirected data table base through Primitive 1, falling back to default_base. */
+MOD_HELPER static inline void* Bof3Hook_ResolveBase(const Bof3HookProvider* provider, u16 id, const char* key,
+                                                    const volatile void* default_base) {
+    Bof3HookBaseRequest request;
+    void*               resolved;
+
+    if (provider == NULL || provider->resolve_base == NULL) {
+        return (void*)(uptr)default_base;
+    }
+    request.id           = id;
+    request.flags        = HOOK_FLAG_BASE;
+    request.key          = key;
+    request.default_base = default_base;
+    request.out_rows     = NULL;
+    request.out_count    = NULL;
+    resolved             = provider->resolve_base(provider->user_context, &request);
+    return resolved != NULL ? resolved : (void*)(uptr)default_base;
+}
+
+/* Resolves a single data row through Primitive 1, passing row_index via out_count. */
+MOD_HELPER static inline const void* Bof3Hook_ResolveRow(const Bof3HookProvider* provider, u16 id,
+                                                         const volatile void* default_row, u32 row_index) {
+    Bof3HookBaseRequest request;
+    const void*         replacement;
+    u32                 index_io;
+
+    if (provider == NULL || provider->resolve_base == NULL) {
+        return (const void*)(uptr)default_row;
+    }
+    replacement          = NULL;
+    index_io             = row_index;
+    request.id           = id;
+    request.flags        = HOOK_FLAG_ROW;
+    request.key          = NULL;
+    request.default_base = default_row;
+    request.out_rows     = &replacement;
+    request.out_count    = &index_io;
+    (void)provider->resolve_base(provider->user_context, &request);
+    return replacement != NULL ? replacement : (const void*)(uptr)default_row;
+}
+
+/* Emits a domain event through Primitive 2; returns 1 when canceled, 0 otherwise. */
+MOD_HELPER static inline s32 Bof3Hook_EmitEventArgs(const Bof3HookProvider* provider, u16 id, u8 arg_count,
+                                                    const s64* args) {
+    return Bof3Hook_DispatchEvent(provider, id, arg_count, arg_count != 0u ? args : NULL) == HOOK_CANCEL ? 1 : 0;
+}
+
+/* Runs a priority-ordered value interceptor through Primitive 3 and returns the resulting value. */
+MOD_HELPER static inline s64 Bof3Hook_InterceptValue(const Bof3HookProvider* provider, u16 id, s64 value, u8 arg_count,
+                                                     const s64* args) {
+    Bof3HookInvocation call;
+
+    if (provider == NULL || provider->intercept == NULL) {
+        return value;
+    }
+    call.id        = id;
+    call.flags     = HOOK_FLAG_VALUE;
+    call.arg_count = arg_count;
+    call.value     = value;
+    call.result    = 0;
+    call.key       = NULL;
+    call.args      = arg_count != 0u ? args : NULL;
+    (void)provider->intercept(provider->user_context, &call);
+    return call.value;
+}
+
+/* Runs a priority-ordered gameplay cap interceptor through Primitive 3. */
+MOD_HELPER static inline s64 Bof3Hook_InterceptCap(const Bof3HookProvider* provider, u16 id, const char* key,
+                                                   s64 default_val) {
+    Bof3HookInvocation call;
+
+    if (provider == NULL || provider->intercept == NULL) {
+        return default_val;
+    }
+    call.id        = id;
+    call.flags     = HOOK_FLAG_CAP;
+    call.arg_count = 0u;
+    call.value     = default_val;
+    call.result    = 0;
+    call.key       = key;
+    call.args      = NULL;
+    (void)provider->intercept(provider->user_context, &call);
+    return call.value;
+}
+
+/* Runs a priority-ordered fix or feature toggle interceptor through Primitive 3. */
+MOD_HELPER static inline s32 Bof3Hook_InterceptToggle(const Bof3HookProvider* provider, u16 id, u16 role_flag) {
+    Bof3HookInvocation call;
+
+    if (provider == NULL || provider->intercept == NULL) {
+        return 0;
+    }
+    call.id        = id;
+    call.flags     = role_flag;
+    call.arg_count = 0u;
+    call.value     = 0;
+    call.result    = 0;
+    call.key       = NULL;
+    call.args      = NULL;
+    (void)provider->intercept(provider->user_context, &call);
+    return call.value != 0 ? 1 : 0;
+}
+
+/* Runs a priority-ordered function interceptor through Primitive 3; returns 1 when canceled. */
+MOD_HELPER static inline s32 Bof3Hook_InterceptFunc(const Bof3HookProvider* provider, u16 id, s32* out_result,
+                                                    u8 arg_count, const s64* args) {
+    Bof3HookInvocation call;
+    Bof3HookVerdict    verdict;
+
+    if (provider == NULL || provider->intercept == NULL) {
+        return 0;
+    }
+    call.id        = id;
+    call.flags     = HOOK_FLAG_FUNC;
+    call.arg_count = arg_count;
+    call.value     = 0;
+    call.result    = 0;
+    call.key       = NULL;
+    call.args      = arg_count != 0u ? args : NULL;
+    verdict        = provider->intercept(provider->user_context, &call);
+    if (verdict == HOOK_CANCEL) {
+        if (out_result != NULL) {
+            *out_result = call.result;
+        }
+        return 1;
+    }
+    return 0;
 }
 
 #  ifdef __cplusplus

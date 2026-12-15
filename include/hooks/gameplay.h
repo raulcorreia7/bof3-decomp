@@ -44,7 +44,11 @@
 
 /* Custom script bytecode opcode dispatch: nonzero handles the opcode and skips the retail switch. */
 #ifndef HOOK_SCRIPT_OPCODE
-#  define HOOK_SCRIPT_OPCODE(ctx, op) (0)
+#  if MATCHING
+#    define HOOK_SCRIPT_OPCODE(ctx, op) (0)
+#  else
+#    define HOOK_SCRIPT_OPCODE(ctx, op) HOOK_EVENT(HOOK_CUSTOM_SCRIPT_OPCODE, (ctx), (op))
+#  endif
 #endif
 
 #endif /* HOOKS_GAMEPLAY_H */

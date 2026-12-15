@@ -1,6 +1,7 @@
 #ifndef HOOKS_RUNTIME_H
 #define HOOKS_RUNTIME_H
 
+#include "hooks/mods.h"
 #include "platform/config.h"
 
 #if MATCHING && (defined(HOOK_RESUME_SITE) || defined(HOOK_FRAME_BOUNDARY) || defined(HOOK_LOGO_MOVIE) ||             \
@@ -23,7 +24,11 @@
 #endif
 
 #ifndef HOOK_FRAME_BOUNDARY
-#  define HOOK_FRAME_BOUNDARY() ((void)0)
+#  if MATCHING
+#    define HOOK_FRAME_BOUNDARY() ((void)0)
+#  else
+#    define HOOK_FRAME_BOUNDARY() ((void)HOOK_EVENT(HOOK_FRAME_TICK))
+#  endif
 #endif
 
 /* Observers must copy the pose before projection and never write back into the camera. */
@@ -31,7 +36,11 @@
 #  define HOOK_FIELD_CAMERA(frame, area, scene, camera, dx, dy, dz) ((void)0)
 #endif
 #ifndef HOOK_FIELD_CAMERA_RESET
-#  define HOOK_FIELD_CAMERA_RESET() ((void)0)
+#  if MATCHING
+#    define HOOK_FIELD_CAMERA_RESET() ((void)0)
+#  else
+#    define HOOK_FIELD_CAMERA_RESET() ((void)HOOK_EVENT(HOOK_CAMERA_RESET))
+#  endif
 #endif
 
 /* The field scene names the owner of the primitives it adds next, until HOOK_END_FIELD_DRAW: an actor whose sprite
@@ -48,11 +57,19 @@
 #endif
 
 #ifndef HOOK_LOGO_MOVIE
-#  define HOOK_LOGO_MOVIE() (0)
+#  if MATCHING
+#    define HOOK_LOGO_MOVIE() (0)
+#  else
+#    define HOOK_LOGO_MOVIE() HOOK_VALUE(HOOK_LOGO_SKIP, 0)
+#  endif
 #endif
 
 #ifndef HOOK_ROUTE_WAIT
-#  define HOOK_ROUTE_WAIT(ticks) (ticks)
+#  if MATCHING
+#    define HOOK_ROUTE_WAIT(ticks) (ticks)
+#  else
+#    define HOOK_ROUTE_WAIT(ticks) HOOK_VALUE(HOOK_ROUTE_WAIT_TICKS, (ticks))
+#  endif
 #endif
 
 #endif /* HOOKS_RUNTIME_H */

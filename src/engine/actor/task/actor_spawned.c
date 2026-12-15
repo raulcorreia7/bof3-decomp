@@ -1,5 +1,6 @@
 /* The spawned actor slots: find, create, clear and free. */
 #include "engine/game/00/game_00.h"
+#include "hooks/mods.h"
 
 /* func_8019601C */
 MATCH u8 Actor_FindFreeSpawned(void) {
@@ -24,6 +25,7 @@ MATCH void Actor_Clear(void) {
 
 /* func_801960C0 */
 MATCH void Actor_Free(u8 record_index) {
+    (void)HOOK_EVENT(HOOK_ACTOR_DESPAWN, record_index, g_SpawnedActors[record_index].area_slot);
     g_SpawnedActors[record_index].header.flags = 0;
     g_SpawnedActors[record_index].header.mode  = 0;
     g_SpawnedActors[record_index].header.step  = 0;

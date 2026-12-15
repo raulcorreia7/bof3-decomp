@@ -13,14 +13,18 @@
  * item's category and id) and must not be written. Reward sources are tagged at the caller, never
  * inside Item_Add or Party_AddZenny. docs/mod-hooks.md lists every site and its context. */
 
-#if MATCHING &&                                                                                                       \
-    (defined(HOOK_VALUE) || defined(HOOK_EVENT) || defined(HOOK_FIX) || defined(HOOK_FEATURE) || defined(HOOK_ROW) || \
-     defined(HOOK_FUNC_CALL) || defined(HOOK_TABLE_BASE) || defined(HOOK_TABLE_COUNT) || defined(HOOK_CAP))
+#if MATCHING && (defined(HOOK_VALUE) || defined(HOOK_EVENT) || defined(HOOK_FIX) || defined(HOOK_FEATURE) || \
+                 defined(HOOK_ROW) || defined(HOOK_FUNC_CALL) || defined(HOOK_TABLE_BASE) ||                 \
+                 defined(HOOK_TABLE_COUNT) || defined(HOOK_CAP) || defined(BOF3_HOOK_ABI_PROVIDER))
 #  error "Host mod hooks are invalid in a matching build"
 #endif
 
+#if !MATCHING && defined(BOF3_HOOK_ABI_PROVIDER)
+#  include "hooks/bof3_hook_abi.h"
+#endif
+
 /* Only hosts with a provider need draw-local context across calls. */
-#if defined(HOOK_VALUE) || defined(HOOK_EVENT)
+#if defined(HOOK_VALUE) || defined(HOOK_EVENT) || (!MATCHING && defined(BOF3_HOOK_ABI_PROVIDER))
 #  define HOOK_PROVIDER_ENABLED 1
 #else
 #  define HOOK_PROVIDER_ENABLED 0
@@ -111,10 +115,18 @@ enum HookId {
     HOOK_WORLD_MAP_ENTER       = 196,
     HOOK_WALK_SPEED            = 197,
     HOOK_AREA_LEAVE            = 198,
+    HOOK_ACTOR_SPAWN           = 199,
+    HOOK_ACTOR_DESPAWN         = 200,
+    HOOK_WARP_REQUEST          = 201,
+    HOOK_CAMERA_RESET          = 202,
+    HOOK_CAMERA_UPDATED        = 203,
+    HOOK_ROUTE_WAIT_TICKS      = 204,
+    HOOK_CUSTOM_SCRIPT_OPCODE  = 205,
     HOOK_FLAG_SET              = 224,
     HOOK_SCRIPT_OPCODE         = 225,
     HOOK_MAP_OPCODE            = 226,
     HOOK_DIALOGUE_CHOICE       = 227,
+    HOOK_CHAPTER_CHANGE        = 228,
     HOOK_MENU_OPEN             = 256,
     HOOK_GAME_LOADED           = 257,
     HOOK_GAME_SAVED            = 258,
@@ -124,6 +136,8 @@ enum HookId {
     HOOK_CAN_CAMP              = 263,
     HOOK_MENU_CLOSED           = 264,
     HOOK_NEW_GAME              = 265,
+    HOOK_FRAME_TICK            = 266,
+    HOOK_LOGO_SKIP             = 267,
     HOOK_FISHING_CATCH         = 288,
     HOOK_FISHING_TRADE         = 289,
     HOOK_FAIRY_ROOM_NEWS       = 290,
@@ -183,7 +197,11 @@ enum HookFuncId {
     HOOK_FUNC_BATTLE_GIVE_PARTY_EXP       = 15,
     HOOK_FUNC_BATTLE_REBUILD_FORM_BATTLER = 16,
     HOOK_FUNC_AREA_ENCOUNTER_BUILD        = 17,
-    HOOK_FUNC_GAME_AREA_LOAD              = 18
+    HOOK_FUNC_GAME_AREA_LOAD              = 18,
+    HOOK_FUNC_ACTOR_SPAWN_AT              = 19,
+    HOOK_FUNC_GAME_REQUEST_AREA_CHANGE    = 20,
+    HOOK_FUNC_CAMERA_UPDATE               = 21,
+    HOOK_FUNC_SCRIPT_READ_VALUE           = 22
 };
 
 enum HookBaseId {
@@ -321,6 +339,129 @@ enum HookSortOrder {
 };
 
 #define HOOK_USER_FIELD 0xFF
+
+/* Unified Layer 2 -> Layer 1 IoC provider binding: defining BOF3_HOOK_ABI_PROVIDER
+ * routes all domain hook macros through one 3-primitive Bof3HookProvider while
+ * preserving explicit per-macro overrides when defined by a host. */
+#if !MATCHING && !PSX_ABI && defined(BOF3_HOOK_ABI_PROVIDER)
+#  define BOF3_HOOK_ARG(x)                                                      ((s64)(uptr)(x))
+#  define BOF3_HOOK_NARGS_IMPL(_1, _2, _3, _4, _5, _6, _7, _8, _9, _10, n, ...) n
+#  define BOF3_HOOK_NARGS(...) BOF3_HOOK_NARGS_IMPL(__VA_ARGS__, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1)
+#  define BOF3_HOOK_CAT2(a, b) a##b
+#  define BOF3_HOOK_CAT(a, b)  BOF3_HOOK_CAT2(a, b)
+#  define BOF3_HOOK_CALL_VAL(id, val, n, arr)                                                  \
+      Bof3Hook_InterceptValue((BOF3_HOOK_ABI_PROVIDER), (u16)(id), (s64)(val), (u8)(n), (arr))
+#  define BOF3_HOOK_VALUE_2(id, v)     BOF3_HOOK_CALL_VAL(id, v, 0u, NULL)
+#  define BOF3_HOOK_VALUE_3(id, v, a1) BOF3_HOOK_CALL_VAL(id, v, 1u, ((const s64[]){BOF3_HOOK_ARG(a1)}))
+#  define BOF3_HOOK_VALUE_4(id, v, a1, a2)                                                 \
+      BOF3_HOOK_CALL_VAL(id, v, 2u, ((const s64[]){BOF3_HOOK_ARG(a1), BOF3_HOOK_ARG(a2)}))
+#  define BOF3_HOOK_VALUE_5(id, v, a1, a2, a3)                                                                \
+      BOF3_HOOK_CALL_VAL(id, v, 3u, ((const s64[]){BOF3_HOOK_ARG(a1), BOF3_HOOK_ARG(a2), BOF3_HOOK_ARG(a3)}))
+#  define BOF3_HOOK_VALUE_6(id, v, a1, a2, a3, a4)                                                                    \
+      BOF3_HOOK_CALL_VAL(id, v, 4u,                                                                                   \
+                         ((const s64[]){BOF3_HOOK_ARG(a1), BOF3_HOOK_ARG(a2), BOF3_HOOK_ARG(a3), BOF3_HOOK_ARG(a4)}))
+#  define BOF3_HOOK_VALUE_7(id, v, a1, a2, a3, a4, a5)                                                              \
+      BOF3_HOOK_CALL_VAL(id, v, 5u,                                                                                 \
+                         ((const s64[]){BOF3_HOOK_ARG(a1), BOF3_HOOK_ARG(a2), BOF3_HOOK_ARG(a3), BOF3_HOOK_ARG(a4), \
+                                        BOF3_HOOK_ARG(a5)}))
+#  define BOF3_HOOK_VALUE_8(id, v, a1, a2, a3, a4, a5, a6)                                                          \
+      BOF3_HOOK_CALL_VAL(id, v, 6u,                                                                                 \
+                         ((const s64[]){BOF3_HOOK_ARG(a1), BOF3_HOOK_ARG(a2), BOF3_HOOK_ARG(a3), BOF3_HOOK_ARG(a4), \
+                                        BOF3_HOOK_ARG(a5), BOF3_HOOK_ARG(a6)}))
+#  define BOF3_HOOK_VALUE_9(id, v, a1, a2, a3, a4, a5, a6, a7)                                                      \
+      BOF3_HOOK_CALL_VAL(id, v, 7u,                                                                                 \
+                         ((const s64[]){BOF3_HOOK_ARG(a1), BOF3_HOOK_ARG(a2), BOF3_HOOK_ARG(a3), BOF3_HOOK_ARG(a4), \
+                                        BOF3_HOOK_ARG(a5), BOF3_HOOK_ARG(a6), BOF3_HOOK_ARG(a7)}))
+#  define BOF3_HOOK_VALUE_10(id, v, a1, a2, a3, a4, a5, a6, a7, a8)                                                   \
+      BOF3_HOOK_CALL_VAL(id, v, 8u,                                                                                   \
+                         ((const s64[]){BOF3_HOOK_ARG(a1), BOF3_HOOK_ARG(a2), BOF3_HOOK_ARG(a3), BOF3_HOOK_ARG(a4),   \
+                                        BOF3_HOOK_ARG(a5), BOF3_HOOK_ARG(a6), BOF3_HOOK_ARG(a7), BOF3_HOOK_ARG(a8)}))
+#  define BOF3_HOOK_CALL_EVT(id, n, arr) Bof3Hook_EmitEventArgs((BOF3_HOOK_ABI_PROVIDER), (u16)(id), (u8)(n), (arr))
+#  define BOF3_HOOK_EVENT_1(id)          BOF3_HOOK_CALL_EVT(id, 0u, NULL)
+#  define BOF3_HOOK_EVENT_2(id, a1)      BOF3_HOOK_CALL_EVT(id, 1u, ((const s64[]){BOF3_HOOK_ARG(a1)}))
+#  define BOF3_HOOK_EVENT_3(id, a1, a2)                                                 \
+      BOF3_HOOK_CALL_EVT(id, 2u, ((const s64[]){BOF3_HOOK_ARG(a1), BOF3_HOOK_ARG(a2)}))
+#  define BOF3_HOOK_EVENT_4(id, a1, a2, a3)                                                                \
+      BOF3_HOOK_CALL_EVT(id, 3u, ((const s64[]){BOF3_HOOK_ARG(a1), BOF3_HOOK_ARG(a2), BOF3_HOOK_ARG(a3)}))
+#  define BOF3_HOOK_EVENT_5(id, a1, a2, a3, a4)                                                                       \
+      BOF3_HOOK_CALL_EVT(id, 4u,                                                                                      \
+                         ((const s64[]){BOF3_HOOK_ARG(a1), BOF3_HOOK_ARG(a2), BOF3_HOOK_ARG(a3), BOF3_HOOK_ARG(a4)}))
+#  define BOF3_HOOK_EVENT_6(id, a1, a2, a3, a4, a5)                                                                 \
+      BOF3_HOOK_CALL_EVT(id, 5u,                                                                                    \
+                         ((const s64[]){BOF3_HOOK_ARG(a1), BOF3_HOOK_ARG(a2), BOF3_HOOK_ARG(a3), BOF3_HOOK_ARG(a4), \
+                                        BOF3_HOOK_ARG(a5)}))
+#  define BOF3_HOOK_EVENT_7(id, a1, a2, a3, a4, a5, a6)                                                             \
+      BOF3_HOOK_CALL_EVT(id, 6u,                                                                                    \
+                         ((const s64[]){BOF3_HOOK_ARG(a1), BOF3_HOOK_ARG(a2), BOF3_HOOK_ARG(a3), BOF3_HOOK_ARG(a4), \
+                                        BOF3_HOOK_ARG(a5), BOF3_HOOK_ARG(a6)}))
+#  define BOF3_HOOK_EVENT_8(id, a1, a2, a3, a4, a5, a6, a7)                                                         \
+      BOF3_HOOK_CALL_EVT(id, 7u,                                                                                    \
+                         ((const s64[]){BOF3_HOOK_ARG(a1), BOF3_HOOK_ARG(a2), BOF3_HOOK_ARG(a3), BOF3_HOOK_ARG(a4), \
+                                        BOF3_HOOK_ARG(a5), BOF3_HOOK_ARG(a6), BOF3_HOOK_ARG(a7)}))
+#  define BOF3_HOOK_EVENT_9(id, a1, a2, a3, a4, a5, a6, a7, a8)                                                       \
+      BOF3_HOOK_CALL_EVT(id, 8u,                                                                                      \
+                         ((const s64[]){BOF3_HOOK_ARG(a1), BOF3_HOOK_ARG(a2), BOF3_HOOK_ARG(a3), BOF3_HOOK_ARG(a4),   \
+                                        BOF3_HOOK_ARG(a5), BOF3_HOOK_ARG(a6), BOF3_HOOK_ARG(a7), BOF3_HOOK_ARG(a8)}))
+#  define BOF3_HOOK_DISPATCH_INTERCEPT(id, res, n, arr)                                  \
+      Bof3Hook_InterceptFunc((BOF3_HOOK_ABI_PROVIDER), (u16)(id), (res), (u8)(n), (arr))
+#  define BOF3_HOOK_FUNC_2(id, r)     BOF3_HOOK_DISPATCH_INTERCEPT(id, r, 0u, NULL)
+#  define BOF3_HOOK_FUNC_3(id, r, a1) BOF3_HOOK_DISPATCH_INTERCEPT(id, r, 1u, ((const s64[]){BOF3_HOOK_ARG(a1)}))
+#  define BOF3_HOOK_FUNC_4(id, r, a1, a2)                                                            \
+      BOF3_HOOK_DISPATCH_INTERCEPT(id, r, 2u, ((const s64[]){BOF3_HOOK_ARG(a1), BOF3_HOOK_ARG(a2)}))
+#  define BOF3_HOOK_FUNC_5(id, r, a1, a2, a3) \
+      BOF3_HOOK_DISPATCH_INTERCEPT(id, r, 3u, ((const s64[]){BOF3_HOOK_ARG(a1), BOF3_HOOK_ARG(a2), BOF3_HOOK_ARG(a3)}))
+#  define BOF3_HOOK_FUNC_6(id, r, a1, a2, a3, a4)                                                                 \
+      BOF3_HOOK_DISPATCH_INTERCEPT(                                                                               \
+          id, r, 4u, ((const s64[]){BOF3_HOOK_ARG(a1), BOF3_HOOK_ARG(a2), BOF3_HOOK_ARG(a3), BOF3_HOOK_ARG(a4)}))
+#  define BOF3_HOOK_FUNC_7(id, r, a1, a2, a3, a4, a5)                                                      \
+      BOF3_HOOK_DISPATCH_INTERCEPT(id, r, 5u,                                                              \
+                                   ((const s64[]){BOF3_HOOK_ARG(a1), BOF3_HOOK_ARG(a2), BOF3_HOOK_ARG(a3), \
+                                                  BOF3_HOOK_ARG(a4), BOF3_HOOK_ARG(a5)}))
+#  define BOF3_HOOK_FUNC_8(id, r, a1, a2, a3, a4, a5, a6)                                                    \
+      BOF3_HOOK_DISPATCH_INTERCEPT(id, r, 6u,                                                                \
+                                   ((const s64[]){BOF3_HOOK_ARG(a1), BOF3_HOOK_ARG(a2), BOF3_HOOK_ARG(a3),   \
+                                                  BOF3_HOOK_ARG(a4), BOF3_HOOK_ARG(a5), BOF3_HOOK_ARG(a6)}))
+#  define BOF3_HOOK_FUNC_9(id, r, a1, a2, a3, a4, a5, a6, a7)                                        \
+      BOF3_HOOK_DISPATCH_INTERCEPT(                                                                  \
+          id, r, 7u,                                                                                 \
+          ((const s64[]){BOF3_HOOK_ARG(a1), BOF3_HOOK_ARG(a2), BOF3_HOOK_ARG(a3), BOF3_HOOK_ARG(a4), \
+                         BOF3_HOOK_ARG(a5), BOF3_HOOK_ARG(a6), BOF3_HOOK_ARG(a7)}))
+#  define BOF3_HOOK_FUNC_10(id, r, a1, a2, a3, a4, a5, a6, a7, a8)                                     \
+      BOF3_HOOK_DISPATCH_INTERCEPT(                                                                    \
+          id, r, 8u,                                                                                   \
+          ((const s64[]){BOF3_HOOK_ARG(a1), BOF3_HOOK_ARG(a2), BOF3_HOOK_ARG(a3), BOF3_HOOK_ARG(a4),   \
+                         BOF3_HOOK_ARG(a5), BOF3_HOOK_ARG(a6), BOF3_HOOK_ARG(a7), BOF3_HOOK_ARG(a8)}))
+#  ifndef HOOK_VALUE
+#    define HOOK_VALUE(...) BOF3_HOOK_CAT(BOF3_HOOK_VALUE_, BOF3_HOOK_NARGS(__VA_ARGS__))(__VA_ARGS__)
+#  endif
+#  ifndef HOOK_EVENT
+#    define HOOK_EVENT(...) BOF3_HOOK_CAT(BOF3_HOOK_EVENT_, BOF3_HOOK_NARGS(__VA_ARGS__))(__VA_ARGS__)
+#  endif
+#  ifndef HOOK_FIX
+#    define HOOK_FIX(id) Bof3Hook_InterceptToggle((BOF3_HOOK_ABI_PROVIDER), (u16)(id), HOOK_FLAG_FIX)
+#  endif
+#  ifndef HOOK_FEATURE
+#    define HOOK_FEATURE(id) Bof3Hook_InterceptToggle((BOF3_HOOK_ABI_PROVIDER), (u16)(id), HOOK_FLAG_FEATURE)
+#  endif
+#  ifndef HOOK_ROW
+#    define HOOK_ROW(id, row, index)                                                                        \
+        Bof3Hook_ResolveRow((BOF3_HOOK_ABI_PROVIDER), (u16)(id), (const volatile void*)(row), (u32)(index))
+#  endif
+#  ifndef HOOK_TABLE_BASE
+#    define HOOK_TABLE_BASE(name, default_base)                                   \
+        Bof3Hook_ResolveBase((BOF3_HOOK_ABI_PROVIDER), 0u, #name, (default_base))
+#  endif
+#  ifndef HOOK_TABLE_COUNT
+#    define HOOK_TABLE_COUNT(name, default_count)                                                  \
+        Bof3Hook_DispatchRowCount((BOF3_HOOK_ABI_PROVIDER), 0u, #name, NULL, (u32)(default_count))
+#  endif
+#  ifndef HOOK_CAP
+#    define HOOK_CAP(name, default_val) Bof3Hook_InterceptCap((BOF3_HOOK_ABI_PROVIDER), 0u, #name, (s64)(default_val))
+#  endif
+#  ifndef HOOK_FUNC_CALL
+#    define HOOK_FUNC_CALL(...) BOF3_HOOK_CAT(BOF3_HOOK_FUNC_, BOF3_HOOK_NARGS(__VA_ARGS__))(__VA_ARGS__)
+#  endif
+#endif
 
 /* GCC 2.7.2 predates standard variadic macros. */
 #if PSX_ABI

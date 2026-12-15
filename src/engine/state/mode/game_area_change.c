@@ -7,6 +7,10 @@ static void Game_SetAreaEntry(s32 entry_mode, s32 entry_index, s32 entry_flags);
 /* func_8019FA28 */
 MATCH void Game_RequestAreaChange(u16 area_id, u32 entry_x, u32 entry_y, u8 entry_facing) {
     PORT(if (area_id >= AREA_COUNT) return;)
+    HOOK_FUNC_VOID(HOOK_FUNC_GAME_REQUEST_AREA_CHANGE, area_id, entry_x, entry_y, entry_facing);
+    if (HOOK_EVENT(HOOK_WARP_REQUEST, area_id, entry_x, entry_y, entry_facing)) {
+        return;
+    }
     g_GameEntryAreaId = area_id;
     g_GameEntryPosX   = entry_x;
     g_GameEntryPosY   = entry_y;
@@ -75,6 +79,7 @@ MATCH void Game_EnterArea(u16 area_id, u32 entry_x, u32 entry_y, u8 entry_facing
         if ((s8)(counter + 1) == 16)
             g_ScenarioState.scenario_id = (u8)(counter + 2);
         Scene_Start(g_ScenarioState.scenario_id);
+        (void)HOOK_EVENT(HOOK_CHAPTER_CHANGE, counter, g_ScenarioState.scenario_id);
     }
 
     entry = (AreaLoad*)g_AreaLoads[g_GameAreaId];
