@@ -54,17 +54,9 @@
  *   SEAM_HELPER: host presentation/viewport/text seam helper (not retail code).
  *   MOD_HELPER:  modding/hook ABI helper (not retail code).
  */
-#ifndef PORT_HELPER
 #define PORT_HELPER
-#endif
-#ifndef FIX_HELPER
 #define FIX_HELPER
-#endif
-#ifndef SEAM_HELPER
 #define SEAM_HELPER
-#endif
-#ifndef MOD_HELPER
 #define MOD_HELPER
-#endif
 
 #endif
