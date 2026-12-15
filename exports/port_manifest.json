@@ -20672,8 +20672,8 @@
         [2149399336,"g_WorldSpins",1408],
         [2149400744,"g_Scenario15TrailDotCount",2],
         [2149400748,"g_Scenario15CaptureRectIndex",1],
-        [2149400752,"g_Scenario15CapturePixelPtr",4],
-        [2149400756,"g_Scenario15TrailDotWritePtr",4]
+        [2149400752,"g_Scenario15CapturePixel",4],
+        [2149400756,"g_Scenario15TrailDotCursor",4]
       ],
       "disc_id":"BIN/SCENARIO/SCE15EF1.EMI#0",
       "funcs":[

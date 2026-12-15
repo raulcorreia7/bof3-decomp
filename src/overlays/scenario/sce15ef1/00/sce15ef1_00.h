@@ -39,9 +39,9 @@ extern u16        g_Scenario15TrailDotCount;
 /* D_801D40AC */
 extern u8         g_Scenario15CaptureRectIndex;
 /* D_801D40B0 */
-extern u16*       g_Scenario15CapturePixelPtr;
+extern u16*       g_Scenario15CapturePixel;
 /* D_801D40B4 */
-extern TrailDot*  g_Scenario15TrailDotWritePtr;
+extern TrailDot*  g_Scenario15TrailDotCursor;
 
 /* func_801D147C */
 void GFX_DrawColorFan(s32* pos, s16 origin, s32 flags);

@@ -276,10 +276,10 @@ MATCH void Scene_Scenario15DissolveCapture(void) {
         setRECT(&rect, 832, 256, g_Scenario15CaptureRects[g_Scenario15CaptureRectIndex].w,
                 g_Scenario15CaptureRects[g_Scenario15CaptureRectIndex].h);
         StoreImage(&rect, (u32*)AREA_CAPTURE_IMAGE);
-        g_Scenario15CapturePixelPtr  = AREA_CAPTURE_IMAGE;
-        g_Scenario15TrailDotWritePtr = SCENE_DOT_TRAIL;
-        g_Scenario15TrailDotCount    = 0;
-        SELF(Actor)->timer           = 0;
+        g_Scenario15CapturePixel   = AREA_CAPTURE_IMAGE;
+        g_Scenario15TrailDotCursor = SCENE_DOT_TRAIL;
+        g_Scenario15TrailDotCount  = 0;
+        SELF(Actor)->timer         = 0;
         SELF(Actor)->header.mode++;
     }
 }
@@ -535,10 +535,10 @@ MATCH void Scene_Scenario15ReformCapture(void) {
         setRECT(&rect, 832, 256, g_Scenario15CaptureRects[g_Scenario15CaptureRectIndex].w,
                 g_Scenario15CaptureRects[g_Scenario15CaptureRectIndex].h);
         StoreImage(&rect, (u32*)AREA_CAPTURE_IMAGE);
-        g_Scenario15CapturePixelPtr  = AREA_CAPTURE_IMAGE;
-        g_Scenario15TrailDotWritePtr = SCENE_DOT_TRAIL;
-        g_Scenario15TrailDotCount    = 0;
-        SELF(Actor)->timer           = 0;
+        g_Scenario15CapturePixel   = AREA_CAPTURE_IMAGE;
+        g_Scenario15TrailDotCursor = SCENE_DOT_TRAIL;
+        g_Scenario15TrailDotCount  = 0;
+        SELF(Actor)->timer         = 0;
         SELF(Actor)->header.mode++;
     }
 }

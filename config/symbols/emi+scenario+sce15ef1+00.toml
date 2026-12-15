@@ -50,5 +50,5 @@ g_Scenario15EffectSlots = { addr = 0x801D39A8, type = "AreaSpawnSlot", size = 0x
 g_WorldSpins = { addr = 0x801D3B28, type = "SpinEffect", size = 0x580, source = "The 32 spin-effect records the scene sprite pass steps and draws." }
 g_Scenario15TrailDotCount = { addr = 0x801D40A8, type = "u16", size = 0x2, source = "Number of sampled non-transparent pixels currently stored in SCENE_DOT_TRAIL." }
 g_Scenario15CaptureRectIndex = { addr = 0x801D40AC, type = "u8", size = 0x1, source = "Index into g_Scenario15CaptureRects for the active dissolve or reform actor capture." }
-g_Scenario15CapturePixelPtr = { addr = 0x801D40B0, type = "u16*", size = 0x4, source = "Read cursor scanning pixels from AREA_CAPTURE_IMAGE into trail dots." }
-g_Scenario15TrailDotWritePtr = { addr = 0x801D40B4, type = "TrailDot*", size = 0x4, source = "Write cursor appending sampled pixels into SCENE_DOT_TRAIL." }
+g_Scenario15CapturePixel = { addr = 0x801D40B0, type = "u16*", size = 0x4, source = "Read cursor scanning pixels from AREA_CAPTURE_IMAGE into trail dots." }
+g_Scenario15TrailDotCursor = { addr = 0x801D40B4, type = "TrailDot*", size = 0x4, source = "Write cursor appending sampled pixels into SCENE_DOT_TRAIL." }

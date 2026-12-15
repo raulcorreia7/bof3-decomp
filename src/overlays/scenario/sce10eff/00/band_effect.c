@@ -23,8 +23,8 @@ static void Scene_DrawBands(s16 band_height, s16 radius, s16 jitter_mask);
 
 typedef StepHandlers3 SceneBandEffectStepHandlers;
 
-/* D_801D0C04 */
 /* The overlay's three entry points. @source: read:Scene_UpdateEffect@0x801D0C10 */
+/* D_801D0C04 */
 static SceneBandEffectStepHandlers s_SceneBandEffectStepHandlers = {
     {Scene_EffectBegin, Scene_EffectEnd, Scene_UpdateEffectState},
 };
