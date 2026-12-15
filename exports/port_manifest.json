@@ -20819,7 +20819,7 @@
         [2149388016,164,"Scene_Scenario15PillarStart"],
         [2149388180,116,"Scene_Scenario15PillarRise"],
         [2149388296,32,"Scene_StepAdvanceActorMode"],
-        [2149388328,32,"Scene_StepAdvanceActorMode_801D1028"],
+        [2149388328,32,"Scene_Scenario15PillarAdvanceMode"],
         [2149388360,32,"Scene_ClearActor_801D1048"],
         [2149388392,68,"Scene_Scenario15BeamUpdate"],
         [2149388460,284,"Scene_Scenario15BeamStart"],
