@@ -21,13 +21,7 @@ enum {
 /* The shadow-quad renderer the step pairs call; func_801F4158 in the retail
  * symbol map. */
 /* The cell-code write, taking the three values as full words (this image passes the table words unnarrowed). */
-void               func_801A4BC0(s32 column, s32 row, s32 code);
-/* The scratchpad quad the shadow pass fills and the GTE reads. */
-/* The shadow spread multiplier this pass indexes by the step code. */
-extern volatile u8 D_801F4BB4[];
-/* The two step tables this pass indexes by the menu selection. */
-extern u8          D_801F4F94[];
-extern u8          D_801F4F95[];
+void func_801A4BC0(s32 column, s32 row, s32 code);
 
 /* The two endpoint y words of each line the mode draws, from the payload's pair table. */
 typedef struct LineEndpoints {
@@ -37,33 +31,33 @@ typedef struct LineEndpoints {
 
 ASSERT_SIZE(LineEndpoints, 0x8);
 
-/* The line endpoint table the mode walks. */
-extern LineEndpoints D_801F4B44[];
-
-/* Draws a line between two world points. */
-/* The drop-shadow pair under the line, one shadow per endpoint. */
-
 enum {
-    AREA_LIFT_COUNT       = 5,
-    AREA_PANEL_DATA_BYTES = 804
+    AREA_LIFT_COUNT      = 5,
+    AREA_COND_LIFT_BYTES = 804
 };
-
-extern u16 D_801F4B5C[AREA_LIFT_COUNT + 1];
-extern s32 D_801F4B68[AREA_LIFT_COUNT];
-extern u8  D_801F4B7C[AREA_LIFT_COUNT * 2 + 2];
-extern u8  D_801F4BC8[AREA_PANEL_DATA_BYTES];
 
 /* The payload's data after the last function; the per-state handler tables
  * start at 0xC. */
-extern u8       D_801F4B2C[];
+extern u8            D_801F4B2C[];
 /* The green and blue bytes of the line colour entry that starts at D_801F4B2C. */
-extern u8       D_801F4B2D[];
-extern u8       D_801F4B2E[];
-extern u8       D_801F4B30[];
-extern Callback D_801F4B38[];
-extern Callback D_801F4B88[];
-extern Callback D_801F4BA0[];
-extern Callback D_801F4BB8[];
+extern u8            D_801F4B2D[];
+extern u8            D_801F4B2E[];
+extern u8            D_801F4B30[];
+extern Callback      D_801F4B38[];
+/* The line endpoint table the mode walks. */
+extern LineEndpoints D_801F4B44[];
+extern u16           g_MainHallLiftHeights[AREA_LIFT_COUNT + 1];
+extern s32           g_MainHallLiftGravities[AREA_LIFT_COUNT];
+extern u8            g_MainHallLiftCoords[AREA_LIFT_COUNT * 2 + 2];
+extern Callback      D_801F4B88[];
+extern Callback      D_801F4BA0[];
+/* The shadow spread multiplier this pass indexes by the step code. */
+extern volatile u8   D_801F4BB4[];
+extern Callback      D_801F4BB8[];
+extern u8            g_MainHallCondLifts[AREA_COND_LIFT_BYTES];
+/* The two step tables this pass indexes by the menu selection. */
+extern u8            D_801F4F94[];
+extern u8            D_801F4F95[];
 
 /* The per-sprite-row screen scale of the quad's far edge: a signed byte a row. */
 enum {
