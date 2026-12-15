@@ -15,7 +15,7 @@
 FAKE_ALIAS_DECL(u8 D_80146866);
 
 #ifndef g_AreaLoads
-#  define g_AreaLoads ((void**)g_AreaLoads)
+  #define g_AreaLoads ((void**)g_AreaLoads)
 #endif
 
 #define SCENE_EFFECT_SLOT_COUNT   30

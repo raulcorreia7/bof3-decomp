@@ -35,7 +35,7 @@
 #define AREA_CELL_CODE_S16(x, y) Area_CellGetCode((s16)(x), (s16)(y))
 /* Non-const view preserves GCC 2.7.2 codegen under MATCHING=1 without shadowing HOOK_TABLE_BASE. */
 #ifndef g_AreaLoads
-#  define g_AreaLoads ((void**)g_AreaLoads)
+  #define g_AreaLoads ((void**)g_AreaLoads)
 #endif
 #define g_RouteSpeedScale ((u8*)g_RouteSpeedScale)
 
