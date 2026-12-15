@@ -50,3 +50,4 @@ g_PlCharRyuAdultRouteStepHandlers = { addr = 0x801D09D0, type = "Callback", size
 g_PlCharWalkInteractStepHandlers = { addr = 0x801D09DC, type = "Callback", size = 0xC, source = "table PlChar_RunWalkInteractMode dispatches by its mode, step or sub-step index" }
 g_PlCharRouteModeHandlers = { addr = 0x801D09E8, type = "Callback", size = 0xC, source = "table of PlChar_UpdateCharacterRouteMode" }
 g_PlCharCharacterModeHandlers = { addr = 0x801D09F4, type = "Callback", size = 0xC, source = "table of PlChar_UpdateCharacterMode" }
+PlChar_CheckFacingBlocked = { addr = 0x801CF99C, type = "func", source = "Checks whether the cell in front of the actor is blocked along the current facing direction." }

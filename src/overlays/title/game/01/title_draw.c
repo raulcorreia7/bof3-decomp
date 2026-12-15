@@ -4,8 +4,9 @@ static u8*  Title_BuildGlyphPrim(s32 x, s32 y, s32 glyph, s32 palette, u8 flags)
 static void Title_SetPrimAlpha(u8* prim, u8 alpha);
 
 /* Each record supplies the glyph's UV origin, size, and CLUT Y. */
+/* D_801D1C6C */
 /* clang-format off */
-static const WinGlyphGeometry D_801D1C6C[WIN_GLYPH_GEOMETRY_COUNT] = {
+static const WinGlyphGeometry s_TitleGlyphGeometries[WIN_GLYPH_GEOMETRY_COUNT] = {
     {84, 60, 10, 10, 480},
     {96, 60, 12, 10, 480},
     {0, 0, 240, 160, 485},
@@ -38,7 +39,7 @@ MATCH void Title_StartSelectionEffect(void) { /* func_801D1134 */
 
     selection = g_SaveData.snd_bgm_id;
 
-    if (selection != 0xFFu) {
+    if (selection != BGM_NONE) {
         SND_StartDecrescendo(g_BGMTracks[selection].sep_slot, g_BGMTracks[selection].sequence, BGM_CUE_LEVEL_DEFAULT,
                              0x10);
     }
@@ -52,9 +53,9 @@ MATCH void Title_StopSelectionEffect(void) { /* func_801D1184 */
     u8* selection_ptr = &g_SaveData.snd_bgm_id;
     u8  selection     = *selection_ptr;
 
-    if (selection != 0xFFu) {
+    if (selection != BGM_NONE) {
         SND_SeqStop(g_BGMTracks[selection].sep_slot, g_BGMTracks[selection].sequence);
-        *selection_ptr = 0xFFu;
+        *selection_ptr = BGM_NONE;
     }
 }
 
@@ -171,9 +172,11 @@ MATCH static u8* Title_BuildGlyphPrim(s32 x, s32 y, s32 glyph, s32 palette, u8 f
     setRGB0(sprite, 128u, 128u, 128u);
     geom = (u8)glyph * (WIN_GEOMETRY_STRIDE * 2u);
     setXY0(sprite, x, y);
-    setUV0(sprite, *(u16*)(((u8*)D_801D1C6C + geom)), *(u16*)(((u8*)&D_801D1C6E + geom)));
-    setWH(sprite, *(u16*)(((u8*)&D_801D1C70 + geom)), *(u16*)(((u8*)&D_801D1C72 + geom)));
-    sprite->clut = getClut(0, *(u16*)(((u8*)&D_801D1C74 + geom)));
+    setUV0(sprite, *(u16*)(((u8*)&s_TitleGlyphGeometries[0].u0 + geom)),
+           *(u16*)(((u8*)&s_TitleGlyphGeometries[0].v0 + geom)));
+    setWH(sprite, *(u16*)(((u8*)&s_TitleGlyphGeometries[0].w + geom)),
+          *(u16*)(((u8*)&s_TitleGlyphGeometries[0].h + geom)));
+    sprite->clut = getClut(0, *(u16*)(((u8*)&s_TitleGlyphGeometries[0].clut_y + geom)));
     GFX_AddPrim((u8)palette, sizeof(SPRT));
     return prim;
 }

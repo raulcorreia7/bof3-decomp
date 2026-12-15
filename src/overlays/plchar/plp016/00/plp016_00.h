@@ -18,7 +18,8 @@
 
 /* func_801CFD24 */
 s32        PlChar_SpawnLinkedFromCell(s16 x, s16 y);
-extern s32 func_801D02A0(void);
+/* func_801D02A0 */
+extern s32 PlChar_CheckFacingBlocked(void);
 
 /* func_801D0444 */
 extern void PlChar_CheckFacingClearance(void);

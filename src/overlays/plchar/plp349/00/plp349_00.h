@@ -23,9 +23,12 @@ void PlChar_RunPersonalAction(void);
 void PlChar_RunPersonalActionSubMode(void);
 void PlChar_StartFacingScript(void);
 void PlChar_UpdateLinkedFacing(void);
-void func_801CE698(void);
-void func_801CEF54(void);
-s32  func_801CF184(void);
+/* func_801CE698 */
+void PlChar_FaceFreeDirection(void);
+/* func_801CEF54 */
+void PlChar_StartFacingTurn(void);
+/* func_801CF184 */
+s32  PlChar_CheckFacingBlocked(void);
 void PlChar_ClearFieldMode(void);
 void PlChar_RunPersonalActionMode(void);
 void PlChar_UpdateReiRouteMode(void);

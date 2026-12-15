@@ -47,3 +47,4 @@ g_PlCharPersonalActionSubStepHandlers = { addr = 0x801D0670, type = "Callback", 
 g_PlCharFacingTurnSubStepHandlers = { addr = 0x801D0684, type = "Callback", size = 0xC, source = "table of PlChar_RunFacingTurnSubMode" }
 g_PlCharRouteModeHandlers = { addr = 0x801D0690, type = "Callback", size = 0xC, source = "table of PlChar_UpdateCharacterRouteMode" }
 g_PlCharCharacterModeHandlers = { addr = 0x801D069C, type = "Callback", size = 0xC, source = "table of PlChar_UpdateCharacterMode" }
+PlChar_CheckFacingBlocked = { addr = 0x801D02A0, type = "func", source = "Checks whether the cell in front of the actor is blocked along the current facing direction." }
