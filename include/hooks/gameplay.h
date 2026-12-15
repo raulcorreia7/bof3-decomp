@@ -10,13 +10,11 @@
 
 /* GCC 2.7.2 reserves stack space even for a call in an unreachable branch. */
 #if MATCHING
-#  define HOOK_FIX_BATTLE_ITEM_ROLLBACK()               (0)
 #  define DECOMP_RESTORE_DISPLACED_ITEM(category, item) (1u)
 #  define TURN_REGEN_ACTIVE(hp, ap)                     ((s16)(hp) != 0)
 #  define TURN_REGEN_FLAGS(hp, ap)                      (BATTLE_HIT_HP | BATTLE_HIT_HP_LANDED)
 #  define TURN_REGEN_ENEMY(slot, retail_stmt)           retail_stmt
 #else
-#  define HOOK_FIX_BATTLE_ITEM_ROLLBACK()               HOOK_FIX(ITEM_ROLLBACK)
 #  define DECOMP_RESTORE_DISPLACED_ITEM(category, item) (Item_Add((category), (item), 1, 0) ? 0u : 1u)
 #  define TURN_REGEN_ACTIVE(hp, ap)                     ((hp) != 0 || (ap) != 0)
 #  define TURN_REGEN_FLAGS(hp, ap)                                \
