@@ -633,6 +633,7 @@ void        Menu_NameEntryEnd(void);
 void        Menu_UpdateLoadGame(void);
 void        Menu_ExitCamp(void);
 /* Menu_DrawCampMember */
+/* func_801E7210 */
 extern void Menu_RollPanelIcons(u32 panel_index);
 /* func_801E7D20 */
 s32         Menu_Ability_Use(s32 character_index, s32 target_index, s32 ability_id, s32 use_battle_record);
@@ -865,6 +866,7 @@ void        Menu_StatsClosePanels(void);
 void        Menu_DrawPlayTimeWindow(u16 panel_x, u16 panel_y);
 void        Menu_DrawPanelIcon(u16 icon_x, u16 icon_y, s32 icon_u, s32 icon_v, u16 icon_clut, u8 icon_shade);
 void        Menu_DrawEquipCompareWindow(u8 index, s32 x, s32 y, u8* patch, u8 hide_changes, MenuPanelTask* task);
+/* func_801E6D88 */
 void        Menu_DrawTitleChoices(s32 prompt_x);
 /* func_801E7000 */
 void        Menu_DrawNameEntryScreen(void);
@@ -941,6 +943,7 @@ void Menu_DrawIcon(u16 sprite_x, u16 sprite_y, u8 icon_column, u8 shade_mode);
 
 /* func_801E7608 */
 void Menu_DrawBackdrop(void);
+/* func_801E7720 */
 void Menu_DrawShadowBand(s16 tile_x, u8 tile_type);
 
 /* Step the master panel up 16 pixels and stop it at y 62. The member declares task. */
@@ -1054,30 +1057,57 @@ void Menu_UpdatePartyChange(void);
 void Menu_DrawStatPanel(u16 panel_x, u16 panel_y, u8 palette_index);
 void SAVE_RunLoadRestore(void);
 void SAVE_RunLoadVerify(void);
+/* func_801D1FB4 */
 void Menu_StartDrawClutStrip(void);
+/* func_801D3884 */
 void Menu_ItemsSortChooseCategory(void);
+/* func_801D3A98 */
 void Menu_ItemsSortChooseMethod(void);
+/* func_801D3D00 */
 void Menu_ItemsSortReorder(void);
+/* func_801D59C4 */
 void Menu_EquipWaitSlide(void);
+/* func_801D5A28 */
 void Menu_EquipChooseSlot(void);
+/* func_801D5E90 */
 void Menu_EquipChooseGear(void);
+/* func_801D62AC */
 void Menu_EquipClose(void);
+/* func_801D639C */
 void Menu_EquipCycleSlot(void);
+/* func_801D78FC */
 void Menu_SkillsChooseAbility(void);
+/* func_801D7E4C */
 void Menu_SkillsChooseTarget(void);
+/* func_801D8188 */
 void Menu_SkillsConfirmAction(void);
+/* func_801D8390 */
 void Menu_SkillsSortChooseCategory(void);
+/* func_801D8680 */
 void Menu_SkillsSortChooseMethod(void);
+/* func_801D8BA0 */
 void Menu_SkillsClose(void);
+/* func_801D9110 */
+void Menu_SkillsOpenPanels(void);
+/* func_801DA35C */
 void Menu_PartyChangeOpen(void);
+/* func_801DA8E0 */
 void Menu_PartyChangeClose(void);
+/* func_801DB5E8 */
 void Menu_ConfigScreenOpen(void);
+/* func_801DB65C */
 void Menu_ConfigScreenUpdate(void);
+/* func_801DB67C */
 void Menu_ConfigScreenClose(void);
+/* func_801E792C */
 s32  Menu_Ability_CannotUse(s32 unused_caster_index, s32 unused_target_index, s32 unused_use_battle_record);
+/* func_801E7C70 */
 s32  Menu_Ability_NoEffect(s32 unused_caster, s32 unused_target, s32 unused_record);
+/* func_801E7EB4 */
 s32  Menu_Item_CannotUse(s32 unused_character, s32 unused_record);
+/* func_801E7EBC */
 s32  Menu_Item_RestoreHP20(s32 character_index, s32 record_index);
+/* func_801E8BA0 */
 s32  Menu_Item_UseFaerieTiara(s32 unused_character, s32 unused_record);
 
 /* func_80164EF8 */
@@ -1092,6 +1122,7 @@ typedef enum MenuCampStep {
     MENU_CAMP_STEP_EXIT             = 4,
 } MenuCampStep;
 
+/* func_801D0F2C */
 void Menu_StartSeedNewGame(u8 start);
 void Menu_DrawZennyWindow(s32 panel_x, s32 panel_y, s32 panel_type, s32 caption_value);
 u8   Menu_ChooseYesNo(void);
