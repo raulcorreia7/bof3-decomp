@@ -4975,9 +4975,14 @@ MATCH void Fishing_LureConsume(void) {
     u8* flags;
 
     flags = &g_SaveData.fishing_equipment.lure_id;
-    if (Item_Remove(ITEM_CATEGORY_ACCESSORY, *flags, 1, 0) == 0) {
-        *flags                                  = 0;
-        g_SaveData.fishing_equipment.lure_count = 0;
+#if !MATCHING
+    if (!HOOK_VALUE(HOOK_FISHING_LURE_KEEP, 0, *flags))
+#endif
+    {
+        if (Item_Remove(ITEM_CATEGORY_ACCESSORY, *flags, 1, 0) == 0) {
+            *flags                                  = 0;
+            g_SaveData.fishing_equipment.lure_count = 0;
+        }
     }
     Fishing_FailStart();
 }

@@ -75,6 +75,7 @@ enum HookId {
     HOOK_AREA_ENTER            = 45,
     HOOK_ABILITY_USE           = 46,
     HOOK_DESERT_WATER          = 47,
+    HOOK_FISHING_LURE_KEEP     = 48,
     HOOK_PREEMPTIVE_TURN       = 72,
     HOOK_STATUS_RECOVERY       = 73,
     HOOK_FORM_CHANGE           = 74,

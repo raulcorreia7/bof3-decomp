@@ -285,7 +285,11 @@ MATCH void Shop_BuyChooseItem(void) {
         g_ShopItemPrice    = HOOK_VALUE(
             HOOK_PRICE_BUY, Shop_ApplyPercent(Item_GetPrice(g_ShopItemCategory, g_ShopItemId), g_ShopPricePercent),
             g_ShopItemCategory, g_ShopItemId);
+#if MATCHING
         g_ShopItemCountMax = g_SaveData.zenny / (u32)g_ShopItemPrice;
+#else
+        g_ShopItemCountMax = g_ShopItemPrice > 0 ? g_SaveData.zenny / (u32)g_ShopItemPrice : 99;
+#endif
         held = Item_Count(g_ShopItemCategory, g_ShopItemId, 0) + Item_Count(g_ShopItemCategory, g_ShopItemId, 1);
         if ((u8)held >= 100) {
             g_ShopItemCount    = 0;
