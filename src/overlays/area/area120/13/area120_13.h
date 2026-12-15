@@ -90,7 +90,7 @@ void Area_GaistSparksWait(void);
 void Area_GaistSparksClear(void);
 void Area_GaistTilesCapture(void);
 /* func_801F2F84 */
-void Area_GaistTilesStoreImage(void);
+void Area_GaistTilesReadImage(void);
 void Area_GaistTilesScatter(void);
 /* func_801F3224 */
 void Area_GaistTilesActivate(void);

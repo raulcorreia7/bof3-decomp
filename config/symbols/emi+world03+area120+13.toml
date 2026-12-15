@@ -9,7 +9,7 @@ Area_GaistSparksWait = { addr = 0x801F2D40, type = "func", source = "Runs the sp
 Area_GaistSparksClear = { addr = 0x801F2DB0, type = "func", source = "Runs remaining Gaist sparks and clears the actor once none remain active." }
 Area_GaistTilesUpdate = { addr = 0x801F2DE4, type = "func", source = "Dispatches the rising-tiles effect's mode routines; port routine as evidence" }
 Area_GaistTilesCapture = { addr = 0x801F2E28, type = "func", source = "Captures the screen pixels into tile records; port routine as evidence" }
-Area_GaistTilesStoreImage = { addr = 0x801F2F84, type = "func", source = "Waits out the 2-frame capture timer and copies the VRAM capture rect into AREA_CAPTURE_IMAGE." }
+Area_GaistTilesReadImage = { addr = 0x801F2F84, type = "func", source = "Waits out the 2-frame capture timer and copies the VRAM capture rect into AREA_CAPTURE_IMAGE." }
 Area_GaistTilesScatter = { addr = 0x801F3010, type = "func", source = "Clears the tile heights and scatters the tiles; port routine as evidence" }
 Area_GaistTilesActivate = { addr = 0x801F3224, type = "func", source = "Arms all captured rising tiles, plays area sound 0, and advances to the fall step." }
 Area_GaistTilesFall = { addr = 0x801F3298, type = "func", source = "Lets the tiles fall back; port routine as evidence" }

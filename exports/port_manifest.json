@@ -29306,7 +29306,7 @@
         [2149526960,52,"Area_GaistSparksClear"],
         [2149527012,68,"Area_GaistTilesUpdate"],
         [2149527080,348,"Area_GaistTilesCapture"],
-        [2149527428,140,"Area_GaistTilesStoreImage"],
+        [2149527428,140,"Area_GaistTilesReadImage"],
         [2149527568,532,"Area_GaistTilesScatter"],
         [2149528100,116,"Area_GaistTilesActivate"],
         [2149528216,464,"Area_GaistTilesFall"],

@@ -3,7 +3,7 @@
 u8       area120_13_payload[8] ALIGNED(4) = {0x30, 0x00, 0x36, 0x00, 0x50, 0x00, 0x48, 0x00};
 Callback D_801F43C0[9] ALIGNED(4)         = {
     (Callback)Area_GaistSparksStart,  (Callback)Area_GaistSparksGather,  (Callback)Area_GaistSparksWait,
-    (Callback)Area_GaistSparksClear,  (Callback)Area_GaistTilesCapture,  (Callback)Area_GaistTilesStoreImage,
+    (Callback)Area_GaistSparksClear,  (Callback)Area_GaistTilesCapture,  (Callback)Area_GaistTilesReadImage,
     (Callback)Area_GaistTilesScatter, (Callback)Area_GaistTilesActivate, (Callback)Area_GaistTilesFall};
 u8 D_801F43E4 ALIGNED(4)                  = 0x00;
 static u8     s_gap_801F43E5              = 0x2E;

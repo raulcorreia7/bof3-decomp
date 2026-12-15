@@ -94,7 +94,7 @@ MATCH void Area_GaistTilesCapture(void) {
 }
 
 /* func_801F2F84 */
-MATCH void Area_GaistTilesStoreImage(void) {
+MATCH void Area_GaistTilesReadImage(void) {
     Actor* actor = SELF(Actor);
     RECT   rect;
 
