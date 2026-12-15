@@ -69,7 +69,7 @@ MATCH static void Battle_OpenMenu(void) {
     g_UIPanelTasks[17].state = 0;
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
     row   = 0;
-    flags = D_800B7070;
+    flags = g_BattleGeneGrid;
     mask  = &g_SaveData.found_genes;
     for (; row < 3U; row++) {
         for (col = 0; col < 6U; col++) {
@@ -470,7 +470,7 @@ MATCH static void Battle_GeneGridPick(void) {
     row = g_Battle.cursor.gene.row;
     if (row != GAME_NONE) {
         col = g_Battle.cursor.gene.column;
-        if (D_800B7070[row][col] != 0) {
+        if (g_BattleGeneGrid[row][col] != 0) {
             Battle_SetSlotEvent(0, 1, 1, 0, GAME_NONE,
                                 UI_MessageGetText((u16)(col + (row * GENE_GRID_COLUMNS + GENE_NAME_TEXT))));
         } else {
@@ -483,8 +483,8 @@ MATCH static void Battle_GeneGridPick(void) {
     if (g_PadStates[0].pressed & g_InputMasks[BATTLE_INPUT_CANCEL]) {
         if (g_Battle.gene_count != 0) {
             g_Battle.gene_count--;
-            gene                                                           = g_Battle.genes[g_Battle.gene_count];
-            D_800B7070[gene / GENE_GRID_COLUMNS][gene % GENE_GRID_COLUMNS] = 1;
+            gene                                                                 = g_Battle.genes[g_Battle.gene_count];
+            g_BattleGeneGrid[gene / GENE_GRID_COLUMNS][gene % GENE_GRID_COLUMNS] = 1;
             Battle_SetGeneCount();
         } else {
             g_UIPanelTasks[17].state = 1;
@@ -499,7 +499,7 @@ MATCH static void Battle_GeneGridPick(void) {
 
     if (g_PadStates[0].pressed & g_InputMasks[BATTLE_INPUT_CONFIRM]) {
         if (g_Battle.cursor.gene.row != GAME_NONE) {
-            grid = D_800B7070[0];
+            grid = g_BattleGeneGrid[0];
             cell = grid + g_Battle.cursor.gene.row * GENE_GRID_COLUMNS + g_Battle.cursor.gene.column;
             if (*cell == 0) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
@@ -535,7 +535,7 @@ MATCH static void Battle_GeneGridPick(void) {
     } else {
         gene_row = g_Battle.cursor.gene.row;
         col      = g_Battle.cursor.gene.column;
-        if (D_800B7070[gene_row][col] != 0) {
+        if (g_BattleGeneGrid[gene_row][col] != 0) {
             text_id = gene_row * GENE_GRID_COLUMNS + GENE_HELP_TEXT;
             text_id += (s16)col;
         } else {
@@ -880,7 +880,8 @@ MATCH static void Battle_GeneEditWaitSlide(void) {
     }
 }
 
-MATCH static void func_800A60DC(void) {
+/* func_800A60DC */
+MATCH static void Battle_GeneEditPickRow(void) {
     /* FAKE: retail keeps the cursor pair base in a2 for all nine accesses; 76.28% in pure C (cse folds the +2 word
      * into D_801485EC+2). */
     FAKE_REG(u16*, cursor_words, "a2");
@@ -1137,20 +1138,20 @@ MATCH void Battle_EnterDragonForm(void) {
     Battle_RescaleStats(*battler);
     index                                                    = *battler;
     flags                                                    = g_Game.members[index].u.turn.action_flags.volatile_value;
-    D_800B6F58                                               = 0;
-    D_800B6F5C                                               = 0;
+    g_BattleDragonId                                         = 0;
+    g_BattleSelectedDragonPalette                            = 0;
     g_Game.members[index].u.turn.action_flags.volatile_value = flags | BATTLER_ACTION_DRAGON_FORM;
     slot = HOOK_VALUE(HOOK_DRAGON_FORM, Battle_PickGeneFormRow(), *battler);
     if (slot != GAME_NONE) {
         Battle_ApplyFormStats(slot);
-        D_800B6F58 = slot + 4;
+        g_BattleDragonId = slot + 4;
         if ((u8)(slot + 4) == DRAGON_FORM_BERSERK_KAISER) {
             g_Game.members[*battler].u.turn.action_flags.value |= BATTLER_ACTION_DRAGON_FORM_BERSERK;
         }
-        if (D_800B6F58 == DRAGON_FORM_FAILURE_KAISER) {
+        if (g_BattleDragonId == DRAGON_FORM_FAILURE_KAISER) {
             g_Game.members[*battler].u.turn.action_flags.value |= BATTLER_ACTION_DRAGON_FORM_CONTROLLED;
         }
-        if (D_800B6F58 == DRAGON_FORM_TRUE_KAISER) {
+        if (g_BattleDragonId == DRAGON_FORM_TRUE_KAISER) {
             g_Game.members[*battler].u.turn.action_flags.value |= BATTLER_ACTION_DRAGON_FORM_CONTROLLED;
         }
     } else {
@@ -1169,16 +1170,16 @@ MATCH void Battle_EnterDragonForm(void) {
     for (; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {
         (&g_BattleTargetRows[0].slot_00)[i] = 0xFF;
     }
-    g_BattleTargetRows[0].gate_03 = (D_800B6F5C << 5) + (D_800B6F58 & 0x1F);
-    g_Battle.dragon_form          = D_800B6F58;
-    g_Battle.dragon_palette       = D_800B6F5C;
+    g_BattleTargetRows[0].gate_03 = (g_BattleSelectedDragonPalette << 5) + (g_BattleDragonId & 0x1F);
+    g_Battle.dragon_form          = g_BattleDragonId;
+    g_Battle.dragon_palette       = g_BattleSelectedDragonPalette;
     Battle_RescaleStats(g_Battle.active_battler);
 }
 
 /* picks the dragon form row whose three gene slots are all free:
  * Battle_CheckGeneSlotFree reports a slot as free while its gene is the 0xFF wildcard or
  * already one of the party's, and the first row that passes every slot copies
- * D_800B4D4C's companion gene into BATTLE_DRAGON_COMPANION and returns the row.
+ * g_DragonFormPalettes's companion gene into BATTLE_DRAGON_COMPANION and returns the row.
  * Row 6 asks Battle_PickFusionFormation for the battle formation first and returns its
  * pick when it has one; 0xFF means no row qualified.
  */
@@ -1188,7 +1189,7 @@ MATCH static u8 Battle_PickGeneFormRow(void) {
     u8 slot;
     u8 pick;
 
-    for (row = 0; row < COMBATANT_COUNT; row++) {
+    for (row = 0; row < DRAGON_FORM_RECIPE_COUNT; row++) {
         if (row == 6) {
             pick = Battle_PickFusionFormation() & BYTE_MASK;
             if (pick != 0) {
@@ -1196,17 +1197,17 @@ MATCH static u8 Battle_PickGeneFormRow(void) {
             }
             row++;
         }
-        for (slot = 0; slot < BATTLE_PARTY_CHARACTERS_COUNT; slot++) {
+        for (slot = 0; slot < DRAGON_GENE_SLOTS; slot++) {
             if ((Battle_CheckGeneSlotFree(row, slot) & BYTE_MASK) == 0) {
                 break;
             }
         }
-        if (slot == 3) {
-            D_800B6F5C = D_800B4D4C[row];
+        if (slot == DRAGON_GENE_SLOTS) {
+            g_BattleSelectedDragonPalette = g_DragonFormPalettes[row];
             return row;
         }
     }
-    return 0xFF;
+    return DRAGON_GENE_WILDCARD;
 }
 
 /* func_800A6CF8 */
@@ -1215,8 +1216,8 @@ MATCH static bool Battle_CheckGeneSlotFree(u8 selection_id, u8 column_index) {
     u8 count;
     u8 index;
 
-    value = D_800B4D58[selection_id][column_index];
-    if (value == GAME_NONE) {
+    value = g_DragonFormRecipes[selection_id][column_index];
+    if (value == DRAGON_GENE_WILDCARD) {
         return 1;
     }
     count = g_Battle.gene_count;
@@ -1245,7 +1246,7 @@ MATCH static u8 Battle_PickFusionFormation(void) {
 }
 
 static s8   Battle_GetAffinityBonus(s8 index);
-static void func_800A7694(s8 affinity_0, s8 affinity_1, s8 affinity_2, s8 affinity_3, s8 affinity_4);
+static void Battle_ApplyDragonResistances(s8 affinity_0, s8 affinity_1, s8 affinity_2, s8 affinity_3, s8 affinity_4);
 static void Battle_BuildGeneActionList(void);
 
 /* Rebuilds the dragon-form affinities from the queued genes and rescales the active member's stats. */
@@ -1273,7 +1274,7 @@ MATCH static void Battle_RebuildFormAffinities(u8 value) {
             continue;
         }
         for (j = 0; j < 14; j++) {
-            g_BattleGeneAffinity[j] += D_800B4D7C[g_Battle.genes[i]][j];
+            g_BattleGeneAffinity[j] += g_GeneAffinityRows[g_Battle.genes[i]][j];
         }
     }
     for (i = 0; i < g_Battle.gene_count; i++) {
@@ -1312,16 +1313,17 @@ MATCH static void Battle_RebuildFormAffinities(u8 value) {
         }
     }
 
-    D_800B6F58 = 0;
-    if (g_BattleGeneAffinity[13] > 0) {
-        D_800B6F58 = 3;
-    } else if (g_BattleGeneAffinity[11] > 0) {
-        D_800B6F58 = 2;
-    } else if (g_BattleGeneAffinity[10] >= 2) {
-        D_800B6F58 = 1;
+    g_BattleDragonId = 0;
+    if (g_BattleGeneAffinity[GENE_AFFINITY_BEHEMOTH] > 0) {
+        g_BattleDragonId = 3;
+    } else if (g_BattleGeneAffinity[GENE_AFFINITY_WARRIOR] > 0) {
+        g_BattleDragonId = 2;
+    } else if (g_BattleGeneAffinity[GENE_AFFINITY_DRAGON] >= 2) {
+        g_BattleDragonId = 1;
     }
 
-    percent = D_800B4E78[D_800B6F58][0] + Battle_GetAffinityBonus(g_BattleGeneAffinity[5]);
+    percent =
+        g_DragonBaseMultipliers[g_BattleDragonId][0] + Battle_GetAffinityBonus(g_BattleGeneAffinity[GENE_AFFINITY_HP]);
     if (percent > 0) {
         g_BattleStatDisplayTemplate.max_hp = Battle_ScaleByPercent(character->base.max_hp, percent * 10);
     } else {
@@ -1333,7 +1335,8 @@ MATCH static void Battle_RebuildFormAffinities(u8 value) {
     chr->hp           = stat;
 
     g_BattleStatDisplayTemplate.power = chr->base.power;
-    percent                           = D_800B4E78[D_800B6F58][1] + Battle_GetAffinityBonus(g_BattleGeneAffinity[6]);
+    percent                           = g_DragonBaseMultipliers[g_BattleDragonId][1] +
+                                        Battle_GetAffinityBonus(g_BattleGeneAffinity[GENE_AFFINITY_POWER]);
     if (percent > 0) {
         stat = Battle_ScaleStat(chr->base.power, percent * 10);
     } else {
@@ -1344,7 +1347,8 @@ MATCH static void Battle_RebuildFormAffinities(u8 value) {
     chr->stats.power                  = stat;
 
     g_BattleStatDisplayTemplate.defense = chr->base.defense;
-    percent                             = D_800B4E78[D_800B6F58][2] + Battle_GetAffinityBonus(g_BattleGeneAffinity[7]);
+    percent                             = g_DragonBaseMultipliers[g_BattleDragonId][2] +
+                                          Battle_GetAffinityBonus(g_BattleGeneAffinity[GENE_AFFINITY_DEFENSE]);
     if (percent > 0) {
         stat = Battle_ScaleStat(chr->base.defense, percent * 10);
     } else {
@@ -1355,7 +1359,8 @@ MATCH static void Battle_RebuildFormAffinities(u8 value) {
     chr->stats.defense                  = stat;
 
     g_BattleStatDisplayTemplate.agility = chr->base.agility;
-    percent                             = D_800B4E78[D_800B6F58][3] + Battle_GetAffinityBonus(g_BattleGeneAffinity[8]);
+    percent                             = g_DragonBaseMultipliers[g_BattleDragonId][3] +
+                                          Battle_GetAffinityBonus(g_BattleGeneAffinity[GENE_AFFINITY_SPEED]);
     if (percent > 0) {
         stat = Battle_ScaleStat(chr->base.agility, percent * 10);
     } else {
@@ -1366,7 +1371,8 @@ MATCH static void Battle_RebuildFormAffinities(u8 value) {
     chr->stats.agility                  = stat;
 
     g_BattleStatDisplayTemplate.intelligence = chr->base.intelligence;
-    percent = D_800B4E78[D_800B6F58][4] + Battle_GetAffinityBonus(g_BattleGeneAffinity[9]);
+    percent = g_DragonBaseMultipliers[g_BattleDragonId][4] +
+              Battle_GetAffinityBonus(g_BattleGeneAffinity[GENE_AFFINITY_INTELLIGENCE]);
     if (percent > 0) {
         stat = Battle_ScaleStat(chr->base.intelligence, percent * 10);
     } else {
@@ -1376,36 +1382,40 @@ MATCH static void Battle_RebuildFormAffinities(u8 value) {
     chr->base.intelligence                   = stat;
     chr->stats.intelligence                  = stat;
 
-    j          = 0;
-    D_800B6F5C = 0;
-    for (i = 0; i < 5; i++) {
+    j                             = 0;
+    g_BattleSelectedDragonPalette = 0;
+    for (i = 0; i < GENE_AFFINITY_ELEMENT_COUNT; i++) {
         if (g_BattleGeneAffinity[i] > 0) {
-            D_800B6F5C = i + 1;
+            g_BattleSelectedDragonPalette = i + 1;
             j++;
         }
     }
     if (j >= 2) {
-        D_800B6F5C = 6;
+        g_BattleSelectedDragonPalette = 6;
     }
-    func_800A7694(g_BattleGeneAffinity[0], g_BattleGeneAffinity[1], g_BattleGeneAffinity[2], g_BattleGeneAffinity[3],
-                  g_BattleGeneAffinity[4]);
+    Battle_ApplyDragonResistances(g_BattleGeneAffinity[GENE_AFFINITY_FLAME], g_BattleGeneAffinity[GENE_AFFINITY_FROST],
+                                  g_BattleGeneAffinity[GENE_AFFINITY_THUNDER],
+                                  g_BattleGeneAffinity[GENE_AFFINITY_SHADOW],
+                                  g_BattleGeneAffinity[GENE_AFFINITY_RADIANCE]);
     Battle_BuildGeneActionList();
 }
 
 /* func_800A7648 */
 MATCH static s8 Battle_GetAffinityBonus(s8 index) {
-    index += 2;
+    index += GENE_AFFINITY_BONUS_OFFSET;
     CLAMP_MIN(index, 0);
-    if (index >= 5) {
-        index = 4;
+    if (index >= GENE_AFFINITY_LEVEL_COUNT) {
+        index = GENE_AFFINITY_LEVEL_COUNT - 1;
     }
-    return D_800B4E8C[index];
+    return g_GeneAffinityStatBonuses[index];
 }
 
 /* Gene-step bonus tables (five-byte rows): the sibling of the affinity-level
  * table in battle/genes.h, indexed by `clamp(step + 2, 0, 4)`. */
 
-MATCH static void func_800A7694(s8 affinity_0, s8 affinity_1, s8 affinity_2, s8 affinity_3, s8 affinity_4) {
+/* func_800A7694 */
+MATCH static void Battle_ApplyDragonResistances(s8 affinity_0, s8 affinity_1, s8 affinity_2, s8 affinity_3,
+                                                s8 affinity_4) {
     u8* rec;
 
     rec = (u8*)&g_Game.members[0].chr + g_Battle.active_battler * sizeof(PartyMember);
@@ -1529,58 +1539,58 @@ MATCH static void Battle_BuildGeneActionList(void) {
 
     dest  = &g_Game.members[g_Battle.active_battler].chr;
     count = 0;
-    for (i = 0; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {
-        value = D_800B4EA4[D_800B6F58][i];
+    for (i = 0; i < DRAGON_GENE_SLOTS; i++) {
+        value = g_DragonBaseAbilities[g_BattleDragonId][i];
         if (value == 0) {
             break;
         }
         dest->abilities.attack[count] = value;
         count++;
     }
-    if (g_BattleGeneAffinity[0] > 0) {
+    if (g_BattleGeneAffinity[GENE_AFFINITY_FLAME] > 0) {
         count = Battle_AppendComboIds(0, count);
-        if (g_BattleGeneAffinity[9] > 0) {
+        if (g_BattleGeneAffinity[GENE_AFFINITY_INTELLIGENCE] > 0) {
             count = Battle_AppendComboIds(5, count);
         }
-        if (g_BattleGeneAffinity[3] > 0) {
+        if (g_BattleGeneAffinity[GENE_AFFINITY_SHADOW] > 0) {
             count = Battle_AppendComboIds(0xE, count);
         }
     }
-    if (g_BattleGeneAffinity[1] > 0) {
+    if (g_BattleGeneAffinity[GENE_AFFINITY_FROST] > 0) {
         count = Battle_AppendComboIds(1, count);
-        if (g_BattleGeneAffinity[9] > 0) {
+        if (g_BattleGeneAffinity[GENE_AFFINITY_INTELLIGENCE] > 0) {
             count = Battle_AppendComboIds(6, count);
         }
     }
-    if (g_BattleGeneAffinity[2] > 0) {
+    if (g_BattleGeneAffinity[GENE_AFFINITY_THUNDER] > 0) {
         count = Battle_AppendComboIds(2, count);
-        if (g_BattleGeneAffinity[9] > 0) {
+        if (g_BattleGeneAffinity[GENE_AFFINITY_INTELLIGENCE] > 0) {
             count = Battle_AppendComboIds(7, count);
         }
     }
-    if (g_BattleGeneAffinity[3] > 0) {
+    if (g_BattleGeneAffinity[GENE_AFFINITY_SHADOW] > 0) {
         count = Battle_AppendComboIds(3, count);
-        if (g_BattleGeneAffinity[9] > 0) {
+        if (g_BattleGeneAffinity[GENE_AFFINITY_INTELLIGENCE] > 0) {
             count = Battle_AppendComboIds(8, count);
         }
     }
-    if (g_BattleGeneAffinity[4] > 0) {
+    if (g_BattleGeneAffinity[GENE_AFFINITY_RADIANCE] > 0) {
         count = Battle_AppendComboIds(4, count);
-        if (g_BattleGeneAffinity[9] > 0) {
+        if (g_BattleGeneAffinity[GENE_AFFINITY_INTELLIGENCE] > 0) {
             count = Battle_AppendComboIds(9, count);
         }
     }
-    if (g_BattleGeneAffinity[12] > 0) {
+    if (g_BattleGeneAffinity[GENE_AFFINITY_COUNTER] > 0) {
         count = Battle_AppendComboIds(0xC, count);
     }
-    if (g_BattleGeneAffinity[11] > 0) {
+    if (g_BattleGeneAffinity[GENE_AFFINITY_WARRIOR] > 0) {
         count = Battle_AppendComboIds(0xB, count);
     }
-    if (g_BattleGeneAffinity[9] > 0) {
+    if (g_BattleGeneAffinity[GENE_AFFINITY_INTELLIGENCE] > 0) {
         count = Battle_AppendComboIds(0xD, count);
     }
-    dest->abilities.attack[count] = 0xD9;
-    for (count++; count < 10; count++) {
+    dest->abilities.attack[count] = ABILITY_RESTORE_FORM;
+    for (count++; count < CHARACTER_ABILITY_COUNT; count++) {
         dest->abilities.attack[count] = 0;
     }
 }
@@ -1593,22 +1603,22 @@ MATCH static s32 Battle_AppendComboIds(u8 combination, u8 count) {
 
     character = &g_Game.members[g_Battle.active_battler].chr;
     limit     = count;
-    for (i = 0; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {
+    for (i = 0; i < DRAGON_GENE_SLOTS; i++) {
         u8 j;
 
-        if (D_800B4EB0[combination][i] == 0) {
+        if (g_DragonComboAbilities[combination][i] == 0) {
             return limit;
         }
         for (j = 0; j < limit; j++) {
-            if (character->abilities.attack[j] == D_800B4EB0[combination][i]) {
+            if (character->abilities.attack[j] == g_DragonComboAbilities[combination][i]) {
                 /* id already listed */
                 goto next;
             }
         }
-        if (limit == 9) {
+        if (limit == CHARACTER_ABILITY_COUNT - 1) {
             return limit;
         }
-        character->abilities.attack[limit] = D_800B4EB0[combination][i];
+        character->abilities.attack[limit] = g_DragonComboAbilities[combination][i];
         limit++;
     next:;
     }
@@ -1678,7 +1688,7 @@ MATCH static void Battle_ApplyFormStats(u8 slot) {
     g_BattleStatDisplayTemplate.resistances[8] = battler->stats.resistances[8] = battler->base.resistances[8] =
         g_DragonFormStats[slot].resistances[8];
 
-    for (index = 0, ability = 0; index < 8; index++, ability++) {
+    for (index = 0, ability = 0; index < DRAGON_FORM_ABILITY_SLOTS; index++, ability++) {
         if (ability == CHARACTER_ABILITY_COUNT - 1) {
             break;
         }
@@ -1688,7 +1698,7 @@ MATCH static void Battle_ApplyFormStats(u8 slot) {
         }
         battler->abilities.attack[ability] = ability_id;
     }
-    battler->abilities.attack[ability] = 0xD9;
+    battler->abilities.attack[ability] = ABILITY_RESTORE_FORM;
     for (ability++; ability < CHARACTER_ABILITY_COUNT; ability++) {
         battler->abilities.attack[ability] = 0;
     }
@@ -1724,7 +1734,7 @@ MATCH static u8 Battle_PickFormation(void) {
             case 8:
                 if (slots[1] == 2 || slots[1] == 6) {
                     if (Battle_HasGene(7) != 0) {
-                        D_800B6F5C = 1;
+                        g_BattleSelectedDragonPalette = 1;
                         return 0xC;
                     }
                     return 0xB;
@@ -1738,7 +1748,7 @@ MATCH static u8 Battle_PickFormation(void) {
             case 4:
                 if (slots[1] == 5 || slots[1] == 8 || slots[1] == 1) {
                     if (Battle_HasGene(5) != 0) {
-                        D_800B6F5C = 1;
+                        g_BattleSelectedDragonPalette = 1;
                         return 0x12;
                     }
                     return 0x11;
@@ -1747,7 +1757,7 @@ MATCH static u8 Battle_PickFormation(void) {
             case 5:
                 if (slots[1] == 8 || slots[1] == 1 || slots[1] == 6) {
                     if (Battle_HasGene(0xD) != 0) {
-                        D_800B6F5C = 1;
+                        g_BattleSelectedDragonPalette = 1;
                         return 0x14;
                     }
                     return 0x13;
@@ -1756,7 +1766,7 @@ MATCH static u8 Battle_PickFormation(void) {
             case 6:
                 if (slots[1] == 2 || slots[1] == 4) {
                     if (Battle_HasGene(3) != 0) {
-                        D_800B6F5C = 1;
+                        g_BattleSelectedDragonPalette = 1;
                         return 0xE;
                     }
                     return 0xD;
@@ -1874,11 +1884,12 @@ u16 g_BattleDragonArchiveRowsC[6][20] = {
      0x024D, 0x024D, 0x0000, 0x024E, 0x024E, 0x024F, 0x024E, 0x024F, 0x024F, 0x0000},
 };
 /* D_800B4C7C */
-u8 g_GeneAPCosts[GENE_ID_COUNT + 2] = {0x05, 0x05, 0x05, 0x05, 0x05, 0x08, 0x08, 0x08, 0x10, 0x08,
-                                       0x08, 0x03, 0x03, 0x08, 0x08, 0x01, 0x10, 0x28, 0x00, 0x00};
+u8 g_GeneAPCosts[GENE_ID_COUNT + 2]                  = {0x05, 0x05, 0x05, 0x05, 0x05, 0x08, 0x08, 0x08, 0x10, 0x08,
+                                                        0x08, 0x03, 0x03, 0x08, 0x08, 0x01, 0x10, 0x28, 0x00, 0x00};
 /* D_800B4C90 */
-u8 g_DragonFormMessageIds[28] = {0x67, 0x6D, 0x6E, 0x6F, 0x64, 0x65, 0x66, 0x64, 0x64, 0x67, 0x6C, 0x68, 0x69, 0x6A,
-                                 0x6B, 0x6C, 0x6C, 0x6C, 0x6C, 0x6C, 0x6C, 0x6C, 0x6C, 0x6C, 0x6C, 0x00, 0x00, 0x00};
+u8 g_DragonFormMessageIds[DRAGON_FORM_MESSAGE_COUNT] = {0x67, 0x6D, 0x6E, 0x6F, 0x64, 0x65, 0x66, 0x64, 0x64, 0x67,
+                                                        0x6C, 0x68, 0x69, 0x6A, 0x6B, 0x6C, 0x6C, 0x6C, 0x6C, 0x6C,
+                                                        0x6C, 0x6C, 0x6C, 0x6C, 0x6C, 0x00, 0x00, 0x00};
 /* D_800B4CAC */
 Callback g_BattleGeneStepHandlers[7] = {Battle_UpdateGeneLoad,     Battle_OpenMenu,       Battle_UpdateGeneChoice,
                                         Battle_UpdateGeneLeftList, Battle_UpdateGeneGrid, Battle_UpdateGeneRightList,
@@ -1901,26 +1912,29 @@ Callback g_BattleGeneRightListModeHandlers[7] = {
     Battle_GeneRightListReturn, Battle_GeneRightListApply, Battle_GeneRightListQuit};
 /* D_800B4D30 */
 Callback g_BattleGeneStep6ModeHandlers[7] = {
-    Battle_GeneEditOpen,    Battle_GeneEditWaitSlide,    func_800A60DC,       Battle_GeneEditConfirmPrompt,
+    Battle_GeneEditOpen,    Battle_GeneEditWaitSlide,    Battle_GeneEditPickRow, Battle_GeneEditConfirmPrompt,
     Battle_GeneEditCopyRow, Battle_GeneEditLeftListPick, Battle_GeneEditClose};
-u8 D_800B4D4C[11] = {
+/* D_800B4D4C */
+u8 g_DragonFormPalettes[DRAGON_FORM_RECIPE_COUNT] = {
     0x00, 0x07, 0x07, 0x00, 0x00, 0x00, 0x00, 0x00, 0x07, 0x07, 0x00,
 };
-u8 D_800B4D58[11][3] = {
-    {0x11, 0x0E, 0x04},
-    {0x00, 0x01, 0x02},
-    {0x08, 0x0B, 0x0A},
-    {0x11, 0x0F, 0xFF},
-    {0x11, 0xFF, 0xFF},
-    {0x0F, 0xFF, 0xFF},
-    {0x10, 0xFF, 0xFF},
-    {0x03, 0x0E, 0xFF},
-    {0x05, 0x0E, 0xFF},
-    {0x08, 0x0D, 0xFF},
-    {0x0C, 0x0D, 0xFF},
+/* D_800B4D58 */
+u8 g_DragonFormRecipes[DRAGON_FORM_RECIPE_COUNT][DRAGON_GENE_SLOTS] = {
+    {GENE_INFINITY, GENE_TRANCE,          GENE_RADIANCE       },
+    {GENE_FLAME,    GENE_FROST,           GENE_THUNDER        },
+    {GENE_MIRACLE,  GENE_REVERSE,         GENE_THORN          },
+    {GENE_INFINITY, GENE_FAILURE,         DRAGON_GENE_WILDCARD},
+    {GENE_INFINITY, DRAGON_GENE_WILDCARD, DRAGON_GENE_WILDCARD},
+    {GENE_FAILURE,  DRAGON_GENE_WILDCARD, DRAGON_GENE_WILDCARD},
+    {GENE_FUSION,   DRAGON_GENE_WILDCARD, DRAGON_GENE_WILDCARD},
+    {GENE_SHADOW,   GENE_TRANCE,          DRAGON_GENE_WILDCARD},
+    {GENE_FORCE,    GENE_TRANCE,          DRAGON_GENE_WILDCARD},
+    {GENE_MIRACLE,  GENE_UNKNOWN,         DRAGON_GENE_WILDCARD},
+    {GENE_MUTANT,   GENE_UNKNOWN,         DRAGON_GENE_WILDCARD},
 };
 
-u8 D_800B4D7C[18][14] = {
+/* D_800B4D7C */
+u8 g_GeneAffinityRows[GENE_ID_COUNT][GENE_AFFINITY_COUNT] = {
     {0x01, 0xFF, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00},
     {0xFF, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00},
     {0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00},
@@ -1940,29 +1954,33 @@ u8 D_800B4D7C[18][14] = {
     {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00},
     {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00}
 };
-u8 D_800B4E78[5][5] = {
+/* D_800B4E78 */
+u8 g_DragonBaseMultipliers[DRAGON_BASE_FORM_COUNT][DRAGON_STAT_MULTIPLIER_COUNT] = {
     {0x0C, 0x0D, 0x0C, 0x0C, 0x0A},
     {0x12, 0x0F, 0x0F, 0x0C, 0x0A},
     {0x0F, 0x14, 0x0C, 0x0F, 0x0A},
     {0x1E, 0x14, 0x14, 0x08, 0x0A},
-    {0xFB, 0xFE, 0x00, 0x03, 0x06}
 };
-static u8 s_gap_800B4E91                   = 0x00;
-static u8 s_gap_800B4E92                   = 0x00;
-static u8 s_gap_800B4E93                   = 0x00;
+/* D_800B4E8C */
+s8        g_GeneAffinityStatBonuses[GENE_AFFINITY_LEVEL_COUNT]                             = {-5, -2, 0, 3, 6};
+static u8 s_gap_800B4E91                                                                   = 0x00;
+static u8 s_gap_800B4E92                                                                   = 0x00;
+static u8 s_gap_800B4E93                                                                   = 0x00;
 /* D_800B4E94 */
-u8        s_BattleAffinityLevelBonus[3][5] = {
+u8        s_BattleAffinityLevelBonus[GENE_AFFINITY_GROUP_COUNT][GENE_AFFINITY_LEVEL_COUNT] = {
     {0x00, 0x01, 0x02, 0x06, 0x07},
     {0x02, 0x02, 0x02, 0x05, 0x06},
     {0x04, 0x04, 0x05, 0x06, 0x07},
 };
-u8 D_800B4EA4[4][3] = {
+/* D_800B4EA4 */
+u8 g_DragonBaseAbilities[DRAGON_BASE_FORM_COUNT][DRAGON_GENE_SLOTS] = {
     {0x78, 0x08, 0x00},
     {0x79, 0x0D, 0x00},
     {0x02, 0x13, 0x00},
     {0xE2, 0x0C, 0x0F},
 };
-u8 D_800B4EB0[15][3] = {
+/* D_800B4EB0 */
+u8 g_DragonComboAbilities[DRAGON_COMBO_ABILITY_COUNT][DRAGON_GENE_SLOTS] = {
     {0x7A, 0x85, 0x00},
     {0x7B, 0x86, 0x00},
     {0x7C, 0x87, 0x00},
@@ -1980,7 +1998,7 @@ u8 D_800B4EB0[15][3] = {
     {0x37, 0x00, 0x00},
 };
 /* D_800B4EE0 */
-DragonFormStats g_DragonFormStats[21] = {
+DragonFormStats g_DragonFormStats[DRAGON_FORM_STATS_COUNT] = {
     {{30, 25, 25, 15, 15}, {5, 5, 5, 5, 5, 5, 6, 6, 6}},
     {{22, 18, 18, 12, 10}, {6, 6, 6, 2, 2, 5, 2, 2, 2}},
     {{1, 25, 30, 20, 10},  {6, 6, 6, 6, 6, 3, 6, 6, 6}},
@@ -2003,10 +2021,10 @@ DragonFormStats g_DragonFormStats[21] = {
     {{15, 15, 12, 10, 25}, {2, 2, 2, 2, 2, 5, 2, 2, 2}},
     {{15, 15, 12, 10, 30}, {2, 2, 2, 2, 2, 5, 2, 2, 2}},
 };
-static u8 s_gap_800B5006                = 0x00;
-static u8 s_gap_800B5007                = 0x00;
+static u8 s_gap_800B5006                                                             = 0x00;
+static u8 s_gap_800B5007                                                             = 0x00;
 /* D_800B5008 */
-u8        g_BattleFormAbilityIds[21][8] = {
+u8        g_BattleFormAbilityIds[DRAGON_FORM_STATS_COUNT][DRAGON_FORM_ABILITY_SLOTS] = {
     {0x83, 0x15, 0x36, 0x00, 0x00, 0x00, 0x00, 0x00},
     {0x7A, 0x7B, 0x7C, 0x79, 0x0D, 0x00, 0x00, 0x00},
     {0x78, 0x0F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00},
