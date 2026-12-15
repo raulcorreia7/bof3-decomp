@@ -89,7 +89,7 @@ SEAM_HELPER static inline int DecompWs_MarginRecord(s32 index, s32 offset, s32 r
 
   #define DECOMP_WS_EXPAND_RING(inset) ((inset) = DECOMP_WS_RING_INSET(inset))
 
-/* Plumes use no record payload. Pass a null payload only to that handler in the extra columns,
+    /* Plumes use no record payload. Pass a null payload only to that handler in the extra columns,
  * so drawing them never consumes the eight rolls used by a retail plume. */
   #define DECOMP_WS_DRAW_RECORD(data, x, y, index, offset)                                                     \
       do {                                                                                                     \
@@ -118,14 +118,14 @@ SEAM_HELPER static inline int DecompWs_OutsideCell(s32 x, s32 left, s32 right, s
   #define DECOMP_WS_CELL_CULL_X(sx)                                                         \
       DecompWs_OutsideCell((sx), HOOK_VIEWPORT_LEFT(), HOOK_VIEWPORT_RIGHT(), SCREEN_WIDTH)
 
-/* Part anchors retain their retail padding; limit is the retail unsigned-test bound. */
+    /* Part anchors retain their retail padding; limit is the retail unsigned-test bound. */
   #define DECOMP_WS_PART_VISIBLE_X(sx, pad, limit)                                               \
       (!DecompWs_OutsideX((s16)(sx), (pad), (pad), HOOK_VIEWPORT_LEFT(), HOOK_VIEWPORT_RIGHT()))
 
   #define DECOMP_WS_SCENE_CULL_X(sx)                                                        \
       DecompWs_OutsideX((s16)(sx), 0x3C, 0x3C, HOOK_VIEWPORT_LEFT(), HOOK_VIEWPORT_RIGHT())
 
-/* Keep the gameplay flag tied to retail bounds, even for actors drawn in the margins. */
+    /* Keep the gameplay flag tied to retail bounds, even for actors drawn in the margins. */
   #define DECOMP_WS_CULL(actor, off_actor, sx, sy, pad_r, pad_l, pad_b, pad_t)                \
       do {                                                                                    \
           s32 ws_x_     = (sx);                                                               \

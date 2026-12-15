@@ -30,8 +30,8 @@
 
 #else /* !TARGET_PSX */
 
-/* Overlapping BSS aliases resolved to their canonical parent struct fields under TARGET_PSX=0. */
-/* g_GameArea */
+    /* Overlapping BSS aliases resolved to their canonical parent struct fields under TARGET_PSX=0. */
+    /* g_GameArea */
   #define g_GameAreaId              (g_GameArea.area_id)
   #define g_GameRequestFlags        (g_GameArea.request_flags)
   #define g_GameCellType            (g_GameArea.cell_type)
@@ -47,11 +47,11 @@
   #define g_GameEntryMode           (g_GameArea.entry_mode)
   #define g_GamePrevSelection       (g_GameArea.prev_selection)
 
-/* g_AreaEncounterPlacement */
+    /* g_AreaEncounterPlacement */
   #define g_EncounterOriginX        (g_AreaEncounterPlacement.origin.x.fixed)
   #define g_EncounterOriginY        (g_AreaEncounterPlacement.origin.y.fixed)
 
-/* g_ScrollActor / g_PartyPos */
+    /* g_ScrollActor / g_PartyPos */
   #define g_AreaScrollMode          (g_ScrollActor.base.header.mode)
   #define g_AreaScrollStep          (g_ScrollActor.base.header.step)
   #define g_PartyPos                (g_ScrollActor.base.pos)
@@ -59,7 +59,7 @@
   #define g_PartyY                  (g_ScrollActor.base.pos.y.fixed)
   #define g_ScrollHeight            (g_ScrollActor.base.pos.z.part.integer)
 
-/* g_SaveData */
+    /* g_SaveData */
   #define g_SceneEventMode          (g_SaveData.scene_event.mode)
   #define g_SceneEventState         (g_SaveData.scene_event)
   #define g_SceneEventStep          (g_SaveData.scene_event.step)
@@ -83,7 +83,7 @@
   #define g_FairyJobs               (g_SaveData.fairy_jobs)
   #define g_FairyRooms              (&g_SaveData.fairy_rooms[0][0])
 
-/* g_Game */
+    /* g_Game */
   #define g_BattlePartyBattlers     (g_Game.members)
   #define g_GameState               (g_Game.current)
   #define g_PartySize               (g_Game.party_size)
@@ -92,7 +92,7 @@
   #define D_8014626C                (g_Game.indicator)
   #define D_8014626D                (g_Game.indicator.header.mode)
 
-/* g_Battle */
+    /* g_Battle */
   #define g_BattleMode              (g_Battle.phase.mode)
   #define g_BattleStep              (g_Battle.phase.step)
   #define g_BattleSubStep           (g_Battle.phase.sub_step)
@@ -101,7 +101,7 @@
   #define g_BattleActiveActor       (g_Battle.active_actor)
   #define g_BattleTargetSelector    (g_Battle.target_selector)
 
-/* g_EmiStream */
+    /* g_EmiStream */
   #define g_EmiStartSector          (g_EmiStream.start_sector)
   #define g_EmiBytesLeft            (g_EmiStream.bytes_left)
   #define g_EmiLoadArg              (g_EmiStream.load_arg)
@@ -122,7 +122,7 @@
   #define g_EmiRingStates           (g_EmiStream.ring_states)
   #define g_EmiSlotSectors          (g_EmiStream.slot_sectors)
 
-/* g_AreaCamera */
+    /* g_AreaCamera */
   #define g_AreaCameraAngle         (g_AreaCamera.angle)
   #define g_AreaPreviousCameraAngle (g_AreaCamera.previous_angle)
   #define g_CameraMatrix            (g_AreaCamera.matrix)
@@ -136,15 +136,15 @@
   #define g_AreaCameraY             (g_AreaCamera.y)
   #define g_AreaCameraHeight        (g_AreaCamera.height)
 
-/* g_AreaMap */
+    /* g_AreaMap */
   #define g_AreaCellCodes           (g_AreaMap.cell_codes)
   #define g_AreaTileOriginX         (g_AreaMap.tile_origin_x)
   #define g_AreaTileOriginY         (g_AreaMap.tile_origin_y)
   #define g_AreaGridColCursor       (g_AreaMap.grid_column)
   #define g_AreaGridRowCursor       (g_AreaMap.grid_row)
 
-/* Alias rows of config/symbols that name a field of their owner (`field`). */
-/* g_Battle */
+    /* Alias rows of config/symbols that name a field of their owner (`field`). */
+    /* g_Battle */
   #define g_BattleActionId          (g_Battle.action_id)
   #define g_BattleActionType_nv     (g_Battle.action_type)
   #define g_BattleActiveBattler     (g_Battle.active_battler)
@@ -162,10 +162,10 @@
   #define g_BattleUIStep            (g_Battle.ui_step)
   #define g_BattleUIStep_nv         (g_Battle.ui_step)
 
-/* g_Game */
+    /* g_Game */
   #define g_BattlePartyOrder        (g_Game.battle_order)
 
-/* g_ScratchPad */
+    /* g_ScratchPad */
   #define g_ScratchPad              (*MEM_PTR(ScratchPad, SCRATCH_PAD))
   #define g_PartyStage              (g_ScratchPad.cells.bytes)
   #define g_ScratchPadHalves        (g_ScratchPad.cells.halves[0])
@@ -175,7 +175,7 @@
   #define g_ScratchPadVectors       (g_ScratchPad.vectors)
   #define g_ScratchPadVectorHalves  (&g_ScratchPad.vectors[0].vx)
 
-/* g_BundleOpcodes / g_FacingStepOffsets / g_BGMTracks / g_CharSlot */
+    /* g_BundleOpcodes / g_FacingStepOffsets / g_BGMTracks / g_CharSlot */
   #define g_BundleRecordOpcodes     (g_BundleOpcodes + 3)
   #define g_FacingStepY             (&g_FacingStepOffsets[0].y)
   #define g_FacingCellStepsY        (&g_FacingCellSteps[0].y)
@@ -202,7 +202,7 @@
   #define g_CameraAngleStepValue    (D_801481E8.z)
   #define g_CameraAngleStepDelta    (D_801481F8.z)
 
-/* g_SysThreads */
+    /* g_SysThreads */
   #define g_GameEntryStateWord      LOWU(g_SysThreads[0].tail.game_entry.state)
   #define g_GameEntrySubstate       (g_SysThreads[0].tail.game_entry.substate)
   #define g_GameMode                (g_SysThreads[0].tail.game_entry.state)
@@ -219,7 +219,7 @@
   #define g_UITitleState            (g_SysThreads[1].tail.title_screen.state)
   #define g_UIWindowEffectBusy      (g_SysThreads[2].state)
 
-/* g_UIMessageState */
+    /* g_UIMessageState */
   #define g_UIChoiceBobOffset       (g_UIMessageState.dx)
   #define g_UIChoiceBlinkOffset     (*(u8*)&g_UIMessageState.dy)
   #define g_UIMessageChoice         (g_UIMessageState.window.selection_index)
@@ -234,7 +234,7 @@
   #define g_UIPanelPlacement        (g_UIMessageState.panel_placement)
   #define g_UIWindowChannel         (g_UIMessageState.flags)
 
-/* g_UIPanelTasks */
+    /* g_UIPanelTasks */
   #define g_BattleChoicePhase       (g_UIPanelTasks[16].state)
   #define g_BattleEquipSlot         (g_UIPanelTasks[18].v.vars[2])
   #define g_BattleListCursor        (g_UIPanelTasks[17].v.vars[3])
@@ -245,14 +245,14 @@
   #define g_StartSkillLatch         ((u8*)&g_UIPanelTasks[19])
   #define g_StartSkillWindow        ((u8*)&g_UIPanelTasks[16].v)
 
-/* Scratchpad g_Self alias in battle_15 */
+    /* Scratchpad g_Self alias in battle_15 */
   #define g_BattleWorkCell          (*(uptr_alias*)&g_Self)
 
-/* Address-named interior aliases resolved to their canonical resident struct fields. */
-/* g_Actors */
+    /* Address-named interior aliases resolved to their canonical resident struct fields. */
+    /* g_Actors */
   #define D_80147A8C                (g_Actors[30].pos.x.fixed)
   #define D_80147A8E                (g_Actors[30].pos.x.part.integer)
-/* g_Battle */
+    /* g_Battle */
   #define D_801462E7                (g_Battle.cursor.gene.column)
   #define D_801462E8                (g_Battle.flags)
   #define D_801462EC                (g_Battle.scroll_dir)
@@ -261,7 +261,7 @@
   #define D_801463BA                (g_Battle.preemptive_turn_active)
   #define D_801463C2                (g_Battle.pending_slot_flags)
   #define D_801463D0                (g_Battle.round)
-/* g_Game */
+    /* g_Game */
   #define D_80145EC4                (g_Game.members[0].pos.x.fixed)
   #define D_80145EC8                (g_Game.members[0].pos.y.fixed)
   #define D_80145F00                (g_Game.members[0].speed)
@@ -278,7 +278,7 @@
   #define D_80146266                (g_Game.gather.origin_x.part.integer)
   #define D_80146268                (g_Game.gather.origin_y.part.fraction)
   #define D_8014626A                (g_Game.gather.origin_y.part.integer)
-/* g_ScratchPad */
+    /* g_ScratchPad */
   #define g_ScratchEntryWord        (g_ScratchPad.cells.halves[1])
   #define D_1F800004                (g_ScratchPad.cells.halves[2])
   #define D_1F800008                (g_ScratchPad.cells.halves[4])
@@ -294,7 +294,7 @@
   #define D_1F800038                (g_ScratchPad.screen[2])
   #define D_1F80003A                (g_ScratchPad.screen[3])
 
-/* Fixed PS1 low-RAM arena refs (routed through PSX_ADDR via MEM/MEM_PTR). */
+    /* Fixed PS1 low-RAM arena refs (routed through PSX_ADDR via MEM/MEM_PTR). */
   #define g_TextArenaOffsets        (MEM_PTR(u16, PSX_ARENA_TEXT))
   #define D_80010004                (MEM(s32, PSX_ARENA_TEXT + 0x04u))
   #define D_80010008                (MEM(u16, PSX_ARENA_TEXT + 0x08u))
@@ -326,7 +326,7 @@
   #define D_800E81E0                     (MEM(s32, PSX_ARENA_AREA_WORK + 0x39E0u))
   #define g_AreaMapBundle                (*MEM_PTR(AreaMapBundle, PSX_ARENA_MAP_BUNDLE))
   #define g_AreaMapHeightOffset          (g_AreaMapBundle.height_offset)
-/* g_SpawnedActors */
+    /* g_SpawnedActors */
   #define D_8014403D                     (g_SpawnedActors[1].header.mode)
   #define D_80144125                     (g_SpawnedActors[3].header.mode)
   #define D_80144154                     (g_SpawnedActors[3].screen_y)
@@ -338,10 +338,10 @@
   #define D_8014421C                     (g_SpawnedActors[5].selection)
   #define D_801442AC                     (g_SpawnedActors[6].script_section)
   #define D_801442BE                     (g_SpawnedActors[6].pos.z.part.integer)
-/* g_UIMessageState */
+    /* g_UIMessageState */
   #define D_801490C8                     (g_UIMessageState.window.cue_counter)
   #define D_801490CA                     (g_UIMessageState.window.cue_timer)
-/* g_UIPanelTasks */
+    /* g_UIPanelTasks */
   #define g_Commu04ItemPanel             (*(MenuChoicePanel*)&g_UIPanelTasks[0])
   #define D_80148332                     ((BattlePanel*)&g_UIPanelTasks[0].mode)
   #define D_80148334                     (g_UIPanelTasks[0].pos.vx)
@@ -467,7 +467,7 @@
   #define D_8014862F                     (g_UIPanelTasks[21].v.vars[3])
   #define D_80148644                     (g_UIPanelTasks[21].item_table)
 
-/* g_SaveData and remaining SLUS interior aliases */
+    /* g_SaveData and remaining SLUS interior aliases */
   #define D_80143F16                     (((s16_alias*)&g_GameArea.request_x)[1])
   #define D_80143F1A                     (((s16_alias*)&g_GameArea.request_y)[1])
   #define D_80143F2A                     (((s16_alias*)&g_AreaEncounterPlacement.origin.y)[1])
@@ -617,7 +617,7 @@
   #define D_8018E9A4                     (*(s32_alias*)&g_SaveCardDirectory[0x14])
   #define D_801C7F74                     (&g_WorldMapRegions[0].area_id)
 
-/* On host, g_SaveData and g_Game are native C objects, never reached via PSX_ADDR(0x8014xxxx). */
+    /* On host, g_SaveData and g_Game are native C objects, never reached via PSX_ADDR(0x8014xxxx). */
   #define PARTY_MENU_FLAGS()             (g_SaveData.party.menu_flags)
   #define PARTY_FIELD_ORDER(i)           (g_SaveData.party.order[PARTY_ORDER_FIELD][i])
   #define PARTY_BATTLE_ORDER(i)          (g_SaveData.party.order[PARTY_ORDER_BATTLE][i])
@@ -625,10 +625,10 @@
   #define PARTY_FAIRY_EVENT_COUNTER(ptr) (*(ptr))
   #define PARTY_LEADER_FACING_LIVE()     (g_Game.members[0].facing)
 
-/* Scenario 10 uses eight bytes spanning stashed_party_ids and unk_33. Address the whole save's bytes. */
+    /* Scenario 10 uses eight bytes spanning stashed_party_ids and unk_33. Address the whole save's bytes. */
   #define SCENE_PART_STOCK(i)            (((u8*)&g_SaveData) + DECOMP_OFFSETOF(SaveData, stashed_party_ids))[i]
 
-/* Scenario 13 saves the battle row at D_8014490B and restores it using flat slots 3..5. */
+    /* Scenario 13 saves the battle row at D_8014490B and restores it using flat slots 3..5. */
   #define PARTY_RESTORE_BATTLE_SLOT(i)   PARTY_BATTLE_ORDER((i) - PARTY_SLOT_COUNT) = D_8014490B[(i) - PARTY_SLOT_COUNT]
 
 #endif /* TARGET_PSX */
