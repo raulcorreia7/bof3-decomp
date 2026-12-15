@@ -5,22 +5,22 @@
 #include "platform/config.h"
 
 #if MATCHING && defined(HOOK_SCRIPT_OPCODE)
-#  error "Host gameplay hooks are invalid in a matching build"
+  #error "Host gameplay hooks are invalid in a matching build"
 #endif
 
 /* GCC 2.7.2 reserves stack space even for a call in an unreachable branch. */
 #if MATCHING
-#  define DECOMP_RESTORE_DISPLACED_ITEM(category, item) (1u)
-#  define TURN_REGEN_ACTIVE(hp, ap)                     ((s16)(hp) != 0)
-#  define TURN_REGEN_FLAGS(hp, ap)                      (BATTLE_HIT_HP | BATTLE_HIT_HP_LANDED)
-#  define TURN_REGEN_ENEMY(slot, retail_stmt)           retail_stmt
+  #define DECOMP_RESTORE_DISPLACED_ITEM(category, item) (1u)
+  #define TURN_REGEN_ACTIVE(hp, ap)                     ((s16)(hp) != 0)
+  #define TURN_REGEN_FLAGS(hp, ap)                      (BATTLE_HIT_HP | BATTLE_HIT_HP_LANDED)
+  #define TURN_REGEN_ENEMY(slot, retail_stmt)           retail_stmt
 #else
-#  define DECOMP_RESTORE_DISPLACED_ITEM(category, item) (Item_Add((category), (item), 1, 0) ? 0u : 1u)
-#  define TURN_REGEN_ACTIVE(hp, ap)                     ((hp) != 0 || (ap) != 0)
-#  define TURN_REGEN_FLAGS(hp, ap)                                \
+  #define DECOMP_RESTORE_DISPLACED_ITEM(category, item) (Item_Add((category), (item), 1, 0) ? 0u : 1u)
+  #define TURN_REGEN_ACTIVE(hp, ap)                     ((hp) != 0 || (ap) != 0)
+  #define TURN_REGEN_FLAGS(hp, ap)                                \
       (((hp) != 0 ? (BATTLE_HIT_HP | BATTLE_HIT_HP_LANDED) : 0) | \
        ((ap) != 0 ? (BATTLE_HIT_AP | BATTLE_HIT_AP_LANDED) : 0))
-#  define TURN_REGEN_ENEMY(slot, retail_stmt)                                                                   \
+  #define TURN_REGEN_ENEMY(slot, retail_stmt)                                                                   \
       do {                                                                                                      \
           ENEMY_COMBATANT(slot).turn.hp_change =                                                                \
               (ENEMY_COMBATANT(slot).status & STATUS_UNK_0) ? -(ENEMY_COMBATANT(slot).stats.max_hp >> 1) : 0;   \
@@ -44,11 +44,11 @@
 
 /* Custom script bytecode opcode dispatch: nonzero handles the opcode and skips the retail switch. */
 #ifndef HOOK_SCRIPT_OPCODE
-#  if MATCHING
-#    define HOOK_SCRIPT_OPCODE(ctx, op) (0)
-#  else
-#    define HOOK_SCRIPT_OPCODE(ctx, op) HOOK_EVENT(HOOK_CUSTOM_SCRIPT_OPCODE, (ctx), (op))
-#  endif
+  #if MATCHING
+    #define HOOK_SCRIPT_OPCODE(ctx, op) (0)
+  #else
+    #define HOOK_SCRIPT_OPCODE(ctx, op) HOOK_EVENT(HOOK_CUSTOM_SCRIPT_OPCODE, (ctx), (op))
+  #endif
 #endif
 
 #endif /* HOOKS_GAMEPLAY_H */
