@@ -400,7 +400,8 @@ MATCH void FairyCasino_HighLowPay(void) {
     u8* state = &g_GameRequest;
 
     if (*state != GAME_REQUEST_MESSAGE) {
-        Party_AddZenny(HOOK_VALUE(HOOK_REWARD_ZENNY, g_CasinoStake, SOURCE_CASINO), 0);
+        Party_AddZenny(HOOK_VALUE(HOOK_REWARD_ZENNY, HOOK_VALUE(HOOK_CASINO_PAYOUT, g_CasinoStake, 0), SOURCE_CASINO),
+                       0);
         UI_MessageStartArea(MSG_AREA175_ASK_PLAY_AGAIN_HIGH_LOW);
         g_CasinoStake = 0;
         *state        = GAME_REQUEST_MESSAGE;

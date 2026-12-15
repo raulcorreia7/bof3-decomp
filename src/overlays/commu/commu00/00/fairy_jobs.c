@@ -1,4 +1,5 @@
 #include "commu00_00.h"
+#include "hooks/mods.h"
 
 #include "overlays/commu/shared/Fairy_CountFairies.inc.c"
 
@@ -18,6 +19,7 @@ MATCH void Fairy_SumClearBuildPower(void) {
     s32 type_10;
     s32 type_11;
 
+    HOOK_FUNC_VOID(HOOK_FUNC_FAIRY_SUM_BUILD_POWER);
     type_10                = FAIRY_JOB_CLEAR;
     type_11                = FAIRY_JOB_BUILD;
     sum_10                 = &g_SaveData.fairy_job_sum;
@@ -37,6 +39,8 @@ MATCH void Fairy_SumClearBuildPower(void) {
             }
         }
     }
+    HOOK_UPDATE(HOOK_FAIRY_BUILD_POWER, *saved_value, type_10);
+    HOOK_UPDATE(HOOK_FAIRY_BUILD_POWER, *new_var2, type_11);
 }
 
 /* func_801F03D0 */

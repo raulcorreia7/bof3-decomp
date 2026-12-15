@@ -113,6 +113,7 @@ MATCH u8 Battle_CanPartyReprisal(void) {
     PartyMember* work;
     u8           threshold;
 
+    HOOK_FUNC(HOOK_FUNC_BATTLE_CAN_PARTY_REPRISAL, u8);
     if (g_Battle.flags & BATTLE_STATE_REPRISAL_PENDING) {
         g_Battle.flags &= ~BATTLE_STATE_REPRISAL_PENDING;
         return 0u;

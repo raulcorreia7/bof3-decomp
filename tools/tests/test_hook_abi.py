@@ -205,6 +205,23 @@ int main(void) {
     assert(Bof3Hook_FindByApi("field.camera_update") != NULL);
     assert(Bof3Hook_FindByApi("story.script_read_value") != NULL);
 
+    /* Verify Wave 3 formula and mechanic interceptor descriptors. */
+    assert(Bof3Hook_FindByApi("battle.turn_speed") != NULL);
+    assert(Bof3Hook_FindByApi("battle.ai_target") != NULL);
+    assert(Bof3Hook_FindByApi("battle.heal_amount") != NULL);
+    assert(Bof3Hook_FindByApi("party.master_enroll") != NULL);
+    assert(Bof3Hook_FindByApi("party.master_quit") != NULL);
+    assert(Bof3Hook_FindByApi("field.inn_cost") != NULL);
+    assert(Bof3Hook_FindByApi("minigame.casino_payout") != NULL);
+    assert(Bof3Hook_FindByApi("minigame.fairy_build_power") != NULL);
+    assert(Bof3Hook_FindByApi("minigame.fishing_bite_chance") != NULL);
+    assert(Bof3Hook_FindByApi("battle.rescale_stats") != NULL);
+    assert(Bof3Hook_FindByApi("battle.flag_preemptive_turns") != NULL);
+    assert(Bof3Hook_FindByApi("battle.calc_heal") != NULL);
+    assert(Bof3Hook_FindByApi("battle.can_party_reprisal") != NULL);
+    assert(Bof3Hook_FindByApi("minigame.fairy_sum_build_power") != NULL);
+    assert(Bof3Hook_FindByApi("shop.open_buy") != NULL);
+
     /* Primitive 1: Table/Data base indirection + row lookup. */
     memset(&req, 0, sizeof(req));
     req.flags        = HOOK_FLAG_BASE;

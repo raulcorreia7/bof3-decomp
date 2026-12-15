@@ -1,4 +1,5 @@
 /* The inn menu and its rest steps, and the save menu steps that follow. */
+#include "hooks/mods.h"
 #include "shop_00.h"
 
 /* Mode table for the shop's current menu state, indexed by the shared shop-state byte g_MenuStep.sub_step. */
@@ -138,9 +139,9 @@ MATCH void Menu_InnMenuChooseStay(void) {
         if (mode == 0) {
             rate = &D_80148699;
             gold = &g_SaveData.zenny;
-            if (*gold >= *rate * 10) {
+            if (*gold >= HOOK_VALUE(HOOK_INN_COST, *rate * 10, g_GameAreaId)) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
-                *gold -= *rate * 10;
+                *gold -= HOOK_VALUE(HOOK_INN_COST, *rate * 10, g_GameAreaId);
                 g_MenuPhaseState += 2;
                 return;
             }
