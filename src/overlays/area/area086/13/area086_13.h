@@ -34,10 +34,15 @@ extern u8 D_801F3CF9[];
 extern u8 D_801F3CFA[];
 extern u8 D_801F3CFB[];
 
+/* func_801F2C48 */
 void Area_FreighterGateInit(void);
+/* func_801F2D28 */
 void Area_FreighterGateMove(void);
+/* func_801F3070 */
 void Area_FreighterDrawGate(void);
+/* func_801F3350 */
 s32  Area_FreighterTryTriggerSwitch(s32 x, s32 y);
+/* func_801F3604 */
 void Area_FreighterOnLoad(void);
 
 #endif

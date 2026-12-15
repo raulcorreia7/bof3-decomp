@@ -27605,7 +27605,10 @@
         [2149529092,72,"Area_FreighterOnLoad"]
       ],
       "id":"emi/world02/area086/13",
-      "imports":[],
+      "imports":[
+        [2149570356,"func_801FD734",["emi/scenario/scena10/00"]],
+        [2149570580,"func_801FD814",["emi/scenario/scena10/00"]]
+      ],
       "load":2149526528,
       "module_id":138,
       "ptr_aliases":[],
