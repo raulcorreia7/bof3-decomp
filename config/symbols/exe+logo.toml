@@ -259,6 +259,7 @@ EnablePAD = { addr = 0x801D7D44, type = "func", size = 0x14, source = "PsyQ LIBA
 DesablePAD = { addr = 0x801D7D58, type = "func", size = 0x14, source = "PsyQ LIBAPI library routine." }
 _patch_pad = { addr = 0x801D7D6C, type = "func", size = 0x68, source = "PsyQ LIBAPI library routine." }
 FlushCache = { addr = 0x801D7DD4, type = "func", source = "LIBAPI.LIB 16 bytes" }
+g_LogoMovieLba = { addr = 0x801D8BB0, type = "u32", size = 0x4, source = "CAPCOM30.STR base LBA passed from Logo_Main to Logo_Init." }
 CD_cbsync = { addr = 0x801D9D64, type = "func", alias = true, source = "PsyQ 3.7 LIBCD data symbol kept so the split accounts for the library data the game never names." }
 CD_cbready = { addr = 0x801D9D68, type = "func", alias = true, source = "PsyQ 3.7 LIBCD data symbol kept so the split accounts for the library data the game never names." }
 CD_debug = { addr = 0x801D9D70, alias = true, source = "PsyQ 3.7 LIBCD data symbol kept so the split accounts for the library data the game never names." }
@@ -275,7 +276,6 @@ CF_DVLC = { addr = 0x801DAC24, size = 0x10000, source = "PsyQ 3.7 LIBPRESS table
 jtbl_801EB430 = { addr = 0x801EB430, type = "Callback", size = 0x4, source = "The switch table of _patch_pad: the jump targets of its jr dispatch." }
 jtbl_801EB438 = { addr = 0x801EB438, type = "Callback", size = 0x4, source = "The switch table of EnablePAD: 1 jump targets of its jr dispatch." }
 jtbl_801EB43C = { addr = 0x801EB43C, type = "Callback", size = 0x4, source = "The switch table of DesablePAD: 1 jump targets of its jr dispatch." }
-g_LogoMovieLba = { addr = 0x801D8BB0, type = "u32", size = 0x4, source = "CAPCOM30.STR base LBA passed from Logo_Main to Logo_Init." }
 g_LogoCDStopMode = { addr = 0x801EB440, type = "u8", size = 0x1, source = "CdlSetmode argument byte (0x80) written in Logo_StopStream." }
 g_LogoSliceBuffer = { addr = 0x801EB444, type = "u32*", size = 0x4, source = "MDEC decoded RGB24 slice buffer pointer (work_base + 0), passed to DecDCTout and LoadImage." }
 g_LogoRingBuffer = { addr = 0x801EB448, type = "s32", size = 0x4, source = "15-sector StSetRing buffer address (work_base + 0x2D00) set in Logo_Init." }

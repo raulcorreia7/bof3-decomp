@@ -6,7 +6,7 @@ static void Title_SetPrimAlpha(u8* prim, u8 alpha);
 /* Each record supplies the glyph's UV origin, size, and CLUT Y. */
 /* D_801D1C6C */
 /* clang-format off */
-static const WinGlyphGeometry s_TitleGlyphGeometries[WIN_GLYPH_GEOMETRY_COUNT] = {
+static const WinGlyphGeometry s_TitleGlyphs[WIN_GLYPH_GEOMETRY_COUNT] = {
     {84, 60, 10, 10, 480},
     {96, 60, 12, 10, 480},
     {0, 0, 240, 160, 485},
@@ -157,6 +157,7 @@ MATCH static void Title_DrawIconPair(s16 x, s16 y, u8 selected, u8 alpha) { /* f
 
 /* The table has five u16 fields per 10-byte row. Keep each symbol-relative
  * base separate so the loads retain the retail code shape. */
+#define TITLE_GLYPH_FIELD(field, offset) (*(u16*)((u8*)&s_TitleGlyphs[0].field + (offset)))
 
 /* func_801D17D8 */
 MATCH static u8* Title_BuildGlyphPrim(s32 x, s32 y, s32 glyph, s32 palette, u8 flags) { /* func_801D17D8 */
@@ -172,11 +173,9 @@ MATCH static u8* Title_BuildGlyphPrim(s32 x, s32 y, s32 glyph, s32 palette, u8 f
     setRGB0(sprite, 128u, 128u, 128u);
     geom = (u8)glyph * (WIN_GEOMETRY_STRIDE * 2u);
     setXY0(sprite, x, y);
-    setUV0(sprite, *(u16*)(((u8*)&s_TitleGlyphGeometries[0].u0 + geom)),
-           *(u16*)(((u8*)&s_TitleGlyphGeometries[0].v0 + geom)));
-    setWH(sprite, *(u16*)(((u8*)&s_TitleGlyphGeometries[0].w + geom)),
-          *(u16*)(((u8*)&s_TitleGlyphGeometries[0].h + geom)));
-    sprite->clut = getClut(0, *(u16*)(((u8*)&s_TitleGlyphGeometries[0].clut_y + geom)));
+    setUV0(sprite, TITLE_GLYPH_FIELD(u0, geom), TITLE_GLYPH_FIELD(v0, geom));
+    setWH(sprite, TITLE_GLYPH_FIELD(w, geom), TITLE_GLYPH_FIELD(h, geom));
+    sprite->clut = getClut(0, TITLE_GLYPH_FIELD(clut_y, geom));
     GFX_AddPrim((u8)palette, sizeof(SPRT));
     return prim;
 }

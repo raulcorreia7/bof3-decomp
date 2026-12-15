@@ -27,6 +27,7 @@ PlChar_RunFacingTurnSubMode = { addr = 0x801CFC38, type = "func", source = "disp
 PlChar_StartFacingTurn = { addr = 0x801CFC7C, type = "func", source = "Facing turn sub-step 0: plays the section SE, requests the directional script, and arms the 8-tick counter." }
 PlChar_UpdateLinkedFacing = { addr = 0x801CFCF4, type = "func", source = "Requests the script of direction and sets byte 0x03 to 2 once Script_AnimStepOnce reports ready; otherwise counts byte 0x0A down and at 0 copies direction and option_flags into the linked actor slot and plays SE 0x10B." }
 PlChar_ClearPanelModeIfUnused = { addr = 0x801CFE14, type = "func", source = "Clears the panel mode byte when the actor slot is unused and the camera is not moving, then runs Script_AnimStepLoop." }
+PlChar_CheckFacingBlocked = { addr = 0x801CFEAC, type = "func", source = "Checks whether the cell in front of the actor is blocked along the current facing direction." }
 PlChar_UpdateReiRouteMode = { addr = 0x801D0050, type = "func", source = "Runs the step table, selected by header.step, of the mode that moves Rei along its route: the turn toward the route facing, then the route script." }
 PlChar_StartTurnRei = { addr = 0x801D0094, type = "func", source = "Starts the character turn: picks the farther of this image's two turn facings from direction, stores it in byte 0x03 and its Actor_GetTurnStep sign in param.turn_step, sets timer to 2 and advances header.step. It is the step-table copy of Rei, route 2 of this image's party row (the task's byte 0x2C selects the route)." }
 PlChar_RunStepScript = { addr = 0x801D0160, type = "func", source = "Runs one step of the character route script with this image's turn facings: selects the turn script of direction, or counts the step timer down and runs the next script." }
@@ -42,4 +43,3 @@ g_PlCharFacingTurnSubStepHandlers = { addr = 0x801D0334, type = "Callback", size
 g_PlCharReiRouteStepHandlers = { addr = 0x801D0340, type = "Callback", size = 0xC, source = "table PlChar_UpdateReiRouteMode dispatches by its mode, step or sub-step index" }
 g_PlCharRouteModeHandlers = { addr = 0x801D034C, type = "Callback", size = 0xC, source = "table of PlChar_UpdateCharacterRouteMode" }
 g_PlCharCharacterModeHandlers = { addr = 0x801D0358, type = "Callback", size = 0xC, source = "table of PlChar_UpdateCharacterMode" }
-PlChar_CheckFacingBlocked = { addr = 0x801CFEAC, type = "func", source = "Checks whether the cell in front of the actor is blocked along the current facing direction." }

@@ -5,9 +5,6 @@
 
 #include "overlays/plchar/plchar.h"
 
-/* D_801CF90C */
-extern Callback g_PlCharGarrFieldStepHandlers[PLCHAR_GARR_FIELD_STEPS];
-
 /* The SE id multiplier of this image's rare spawn cue. */
 #define CHAR_SPAWN_CUE_SCALE 20
 

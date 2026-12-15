@@ -13,9 +13,7 @@
 #define CHAR_SPAWN_CUE_SCALE         20
 
 /* func_801CF224 */
-s32        PlChar_SpawnLinkedFromCell(s16 x, s16 y);
-/* func_801CF7A0 */
-extern s32 PlChar_CheckFacingBlocked(void);
+s32 PlChar_SpawnLinkedFromCell(s16 x, s16 y);
 
 /* func_801CF944 */
 extern void PlChar_CheckFacingClearance(void);

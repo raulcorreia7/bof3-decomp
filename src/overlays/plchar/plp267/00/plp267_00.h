@@ -15,8 +15,6 @@
 /* The field work row this overlay moves, at scratchpad 0x1F800044. */
 extern Callback g_PlCharGarrRouteStepHandlers[PLCHAR_ROUTE_STEPS];
 
-/* func_801CF99C */
-extern s32  PlChar_CheckFacingBlocked(void);
 /* func_801CFB40 */
 extern void PlChar_CheckFacingClearance(void);
 

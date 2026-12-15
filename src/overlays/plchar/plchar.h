@@ -183,6 +183,7 @@ enum {
    (plp457), func_801CF940 (plp247), func_801CFD20 (plp257), func_801CFFD4 (plp678), func_801D01F0 (plp467),
    func_801D05D0 (plp567), func_801D07CC (plp267) */
 s32 PlChar_CheckFacingCell(void);
+s32 PlChar_CheckFacingBlocked(void);
 s32 PlChar_PickUpCell(s16 x, s16 y);
 
 /* Probes the cell one facing step (doubled) from the indexed route record for a party member. */

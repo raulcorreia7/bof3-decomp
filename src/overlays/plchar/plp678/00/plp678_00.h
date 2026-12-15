@@ -33,8 +33,6 @@ void PlChar_RunFacingTurnSubMode(void);
 void PlChar_StartLinkedFacingTurn(void);
 void PlChar_ReleaseSpawnedActor(void);
 void PlChar_ClearModeIfUnused(void);
-/* func_801CF1A4 */
-s32  PlChar_CheckFacingBlocked(void);
 /* func_801CF348 */
 void PlChar_CheckFacingClearance(void);
 void PlChar_UpdateRyuAdultRouteMode(void);

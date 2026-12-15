@@ -19999,7 +19999,7 @@
       "data":[
         [2149377024,"g_PlCharModuleId",4],
         [2149382400,"g_PlCharGarrRouteStepHandlers",12],
-        [2149382412,"g_PlCharGarrFieldStepHandlers",8],
+        [2149382412,"g_PlCharGarrFieldTaskStepHandlers",8],
         [2149382420,"g_PlCharRyuAdultRouteStepHandlers",12],
         [2149382432,"g_PlCharWalkInteractStepHandlers",12],
         [2149382444,"g_PlCharRouteModeHandlers",12],
