@@ -88,8 +88,9 @@ enum {
     BOSS_SUB_STEP_COUNT     = 3,
 };
 
-extern Callback g_BossModeHandlers[];
-extern Callback g_BossHitStepHandlers[BOSS_HIT_STEP_COUNT];
-extern Callback g_BossSubStepHandlers[BOSS_SUB_STEP_COUNT];
+extern BattleEffect* g_BattleActiveEffect;
+extern Callback      g_BossModeHandlers[];
+extern Callback      g_BossHitStepHandlers[BOSS_HIT_STEP_COUNT];
+extern Callback      g_BossSubStepHandlers[BOSS_SUB_STEP_COUNT];
 
 #endif

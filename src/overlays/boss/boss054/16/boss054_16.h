@@ -11,9 +11,8 @@ extern ModeHandlers10 g_BossBarrageModeHandlers;
 extern StepHandlers3 g_BossDropProjectileStepHandlers;
 
 /* D_801EC2E0 */
-extern BattleEffect* g_BattleActiveEffect;
-extern u8            g_BossEnemyScript[];
-extern u16           g_BossEnemyActions[];
+extern u8  g_BossEnemyScript[];
+extern u16 g_BossEnemyActions[];
 
 void Boss_EndBarrageWindup(void);
 void Boss_FallDropProjectile(void);
