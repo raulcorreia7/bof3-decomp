@@ -42,7 +42,7 @@ MATCH void Party_MemberRemove(s32 character_id) {
 
     Char_ClearBattleAbilityCursors();
     Psx_PartyRemoveGuardOrContinue(g_PartySize, PARTY_SLOT_COUNT, g_SaveData.party.order[PARTY_ORDER_FIELD],
-                                   (u8)(character_id & BYTE_MASK));
+                                   character_id & BYTE_MASK);
     slot = 0;
     while (slot < g_PartySize && g_SaveData.party.order[PARTY_ORDER_BATTLE][slot] != (u8)character_id) {
         slot++;

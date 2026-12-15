@@ -335,7 +335,7 @@ MATCH void EMI_LoadSE(void) {
     Psx_EmiLoadSEOrContinue(PSX_UNPACK_ADDR(u8, g_EmiBanks[g_EmiStream.entry_bank].se_records), &g_EmiStream.step,
                             &g_EmiBytesLeft, MEM_PTR(void, g_EmiRingBase + (g_EmiStream.ring_slot << 11)), CdGetSector);
     if (g_EmiStream.step == 0) {
-        g_EmiStream.load_arg = g_EmiBanks[g_EmiStream.entry_bank].se_records;
+        Psx_EmiLoadSEStoreArg(g_EmiStream.load_arg, g_EmiBanks[g_EmiStream.entry_bank].se_records);
     }
 
     EMI_SectorCopy();
