@@ -208,6 +208,33 @@ enum HookStat {
     STAT_INTELLIGENCE = 5
 };
 
+/* The list of a HOOK_SORT_SELECTED / HOOK_SORT_ORDER hook. */
+enum HookSortList {
+    HOOK_SORT_LIST_ITEMS            = 0,
+    HOOK_SORT_LIST_WEAPONS          = 1,
+    HOOK_SORT_LIST_ARMORS           = 2,
+    HOOK_SORT_LIST_ACCESSORIES      = 3,
+    HOOK_SORT_LIST_ABILITIES_HEAL   = 4,
+    HOOK_SORT_LIST_ABILITIES_ASSIST = 5,
+    HOOK_SORT_LIST_ABILITIES_ATTACK = 6,
+    HOOK_SORT_LIST_ABILITIES_SKILL  = 7,
+    HOOK_SORT_LIST_ABILITY_STOCK    = 8,
+    HOOK_SORT_LIST_COUNT            = 9
+};
+
+/* The sort order of a HOOK_SORT_SELECTED / HOOK_SORT_ORDER hook. */
+enum HookSortOrder {
+    HOOK_SORT_ORDER_NONE          = -1,
+    HOOK_SORT_ORDER_MANUAL        = 0,
+    HOOK_SORT_ORDER_ITEM_NORMAL   = 1,
+    HOOK_SORT_ORDER_ITEM_COMBAT   = 2,
+    HOOK_SORT_ORDER_WEAPON_POWER  = 3,
+    HOOK_SORT_ORDER_ARMOR_DEFENSE = 4,
+    HOOK_SORT_ORDER_TYPE          = 5,
+    HOOK_SORT_ORDER_AP_DESC       = 1,
+    HOOK_SORT_ORDER_AP_ASC        = 2
+};
+
 #define HOOK_USER_FIELD 0xFF
 
 /* GCC 2.7.2 predates standard variadic macros. */
