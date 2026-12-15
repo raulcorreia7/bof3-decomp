@@ -178,7 +178,7 @@ extern u8              g_AreaSceneScriptActive;
 extern u8              g_AreaHeightOffsetEnabled;
 extern AreaLoad* const g_AreaLoads[AREA_COUNT]; /* 0x8017F974 */
 #if HOOK_TABLE_BASE_ENABLED
-#  define g_AreaLoads ((AreaLoad* const*)HOOK_TABLE_BASE(area_loads, (g_AreaLoads)))
+  #define g_AreaLoads ((AreaLoad* const*)HOOK_TABLE_BASE(area_loads, (g_AreaLoads)))
 #endif
 extern const u8 g_UIIconClutColumns[0x18];
 /* Constant storage. A const-qualified import lets GCC 2.7.2 merge retail slot loads. */
@@ -195,7 +195,7 @@ extern const u8         g_RouteSpeedScale[]; /* 0x80181BD4 */
 /* D_80181E40 */
 extern const ScriptList g_AreaMusicChoices[15]; /* 0x80181E40 */
 #if HOOK_TABLE_BASE_ENABLED
-#  define g_AreaMusicChoices ((const ScriptList*)HOOK_TABLE_BASE(area_music, (g_AreaMusicChoices)))
+  #define g_AreaMusicChoices ((const ScriptList*)HOOK_TABLE_BASE(area_music, (g_AreaMusicChoices)))
 #endif
 
 /* D_80143F22 */

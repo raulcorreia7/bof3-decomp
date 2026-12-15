@@ -154,7 +154,9 @@ def rows() -> list[tuple[str, str, int, str, str]]:
     return out
 
 
-NAMED = re.compile(r"^#\s*(?:ifndef|define)\s+((?:HOOK|DECOMP)_[A-Z0-9_]+)\b", re.M)
+NAMED = re.compile(
+    r"^[ \t]*#\s*(?:ifndef|define)\s+((?:HOOK|DECOMP)_[A-Z0-9_]+)\b", re.M
+)
 KEYS = {
     "id",
     "name",
@@ -539,7 +541,7 @@ def c_descriptors(table: list[dict]) -> str:
 def c_descriptor_count(table: list[dict]) -> str:
     valid = {"value", "event", "func", "row", "base", "cap", "fix", "feature"}
     count = sum(1 for h in table if h["kind"] in valid)
-    return f"#  define BOF3_HOOK_DESCRIPTOR_COUNT {count}u\n"
+    return f"  #define BOF3_HOOK_DESCRIPTOR_COUNT {count}u\n"
 
 
 def splice(text: str, begin: str, end: str, body: str) -> str:

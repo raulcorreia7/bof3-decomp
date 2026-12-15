@@ -148,10 +148,10 @@ extern u8 g_DragonBaseAbilities[DRAGON_BASE_FORM_COUNT][DRAGON_GENE_SLOTS];
 extern u8 g_DragonComboAbilities[DRAGON_COMBO_ABILITY_COUNT][DRAGON_GENE_SLOTS];
 
 #if HOOK_TABLE_BASE_ENABLED
-#  define g_GeneAPCosts        ((u8*)HOOK_TABLE_BASE(gene_ap_costs, (g_GeneAPCosts)))
-#  define g_DragonFormPalettes ((u8*)HOOK_TABLE_BASE(dragon_palettes, (g_DragonFormPalettes)))
-#  define g_DragonFormRecipes  ((u8(*)[DRAGON_GENE_SLOTS])HOOK_TABLE_BASE(dragon_recipes, (g_DragonFormRecipes)))
-#  define g_DragonComboAbilities                                                                    \
+  #define g_GeneAPCosts        ((u8*)HOOK_TABLE_BASE(gene_ap_costs, (g_GeneAPCosts)))
+  #define g_DragonFormPalettes ((u8*)HOOK_TABLE_BASE(dragon_palettes, (g_DragonFormPalettes)))
+  #define g_DragonFormRecipes  ((u8(*)[DRAGON_GENE_SLOTS])HOOK_TABLE_BASE(dragon_recipes, (g_DragonFormRecipes)))
+  #define g_DragonComboAbilities                                                                    \
       ((u8(*)[DRAGON_GENE_SLOTS])HOOK_TABLE_BASE(dragon_combo_abilities, (g_DragonComboAbilities)))
 #endif
 

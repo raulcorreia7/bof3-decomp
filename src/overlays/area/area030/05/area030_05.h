@@ -50,9 +50,9 @@ extern const FishingShopOverlayHeader g_FishingShopHeader;
 /* D_801E2F7C */
 extern FishingTrade                   g_FishingTrades[];
 #if HOOK_TABLE_BASE_ENABLED
-#  define FISHING_TRADES HOOK_TABLE_PTR(FishingTrade, fishing_trades, g_FishingTrades)
+  #define FISHING_TRADES HOOK_TABLE_PTR(FishingTrade, fishing_trades, g_FishingTrades)
 #else
-#  define FISHING_TRADES g_FishingTrades
+  #define FISHING_TRADES g_FishingTrades
 #endif
 /* The trade ids each pond offers, by g_GameEntryFacing, GAME_NONE after the last; the area image owns them. */
 extern u8 g_FishingShopStock[][FISHING_SHOP_STOCK_COUNT];
