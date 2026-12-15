@@ -495,7 +495,7 @@ Callback g_BattlePartyActionStepHandlers[5] = {
 /* 0x801EB26C */
 /* D_801EB26C */
 Callback g_BattlePartyMode10StepHandlers[2] = {
-    Battle_PartySpawnMode10Effect,
+    Battle_PartySpawnBattlerEffect,
     Battle_PartyEnterMode2,
 };
 

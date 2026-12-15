@@ -1255,7 +1255,7 @@ MATCH void Battle_PartyRunMode10(void) {
 }
 
 /* func_801E1BA8 */
-MATCH void Battle_PartySpawnMode10Effect(void) {
+MATCH void Battle_PartySpawnBattlerEffect(void) {
     BattleEffect* slot;
     PartyMember*  work;
     PartyMember*  current;

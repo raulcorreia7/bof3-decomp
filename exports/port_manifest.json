@@ -3749,7 +3749,7 @@
         [2149456684,48,"Battle_PartyResetWhenEffectPlaying"],
         [2149456732,8,"Battle_PartyDoNothing_801E1B5C"],
         [2149456740,68,"Battle_PartyRunMode10"],
-        [2149456808,176,"Battle_PartySpawnMode10Effect"],
+        [2149456808,176,"Battle_PartySpawnBattlerEffect"],
         [2149456984,32,"Battle_PartyEnterMode2"],
         [2149457016,96,"Battle_PartyReact"],
         [2149457112,68,"Battle_PartyRunItem"],

@@ -341,7 +341,7 @@ Battle_PartySetBlocked = { addr = 0x801E1B04, type = "func", source = "stores wh
 Battle_PartyResetWhenEffectPlaying = { addr = 0x801E1B2C, type = "func", source = "effect-playing flag set: resets to mode 2" }
 Battle_PartyDoNothing_801E1B5C = { addr = 0x801E1B5C, type = "func", source = "empty; slot 9 of g_BattlePartyModeHandlers" }
 Battle_PartyRunMode10 = { addr = 0x801E1B64, type = "func", source = "dispatches the mode 10 table by header.step" }
-Battle_PartySpawnMode10Effect = { addr = 0x801E1BA8, type = "func", source = "Spawns a battler mode-5 effect at the party member's character offset." }
+Battle_PartySpawnBattlerEffect = { addr = 0x801E1BA8, type = "func", source = "Spawns a battler mode-5 effect at the party member's character offset." }
 Battle_PartyEnterMode2 = { addr = 0x801E1C58, type = "func", source = "sets mode 2 step 0" }
 Battle_PartyReact = { addr = 0x801E1C78, type = "func", source = "Updates a party member's facing animation during reaction mode." }
 Battle_PartyRunItem = { addr = 0x801E1CD8, type = "func", source = "dispatches the mode 12 table by header.step" }

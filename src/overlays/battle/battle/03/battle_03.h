@@ -834,7 +834,7 @@ extern void Battle_PartyDoNothing_801E1B5C(void);
 /* func_801E1B64 */
 void        Battle_PartyRunMode10(void);
 /* func_801E1BA8 */
-extern void Battle_PartySpawnMode10Effect(void);
+extern void Battle_PartySpawnBattlerEffect(void);
 /* func_801E1C58 */
 extern void Battle_PartyEnterMode2(void);
 /* func_801E1C78 */
