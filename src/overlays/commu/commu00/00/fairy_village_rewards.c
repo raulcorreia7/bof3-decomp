@@ -1,5 +1,10 @@
 #include "commu00_00.h"
 
+#if HOOK_TABLE_BASE_ENABLED
+#  undef g_FairyGifts
+#  undef g_FairyExploreRewardRolls
+#endif
+
 /* D_801EEC44 */
 const char g_FairyRecordFormat[FAIRY_VILLAGE_FMT_SIZE] = "%d";
 

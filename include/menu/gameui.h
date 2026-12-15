@@ -2,6 +2,7 @@
 #define MENU_GAMEUI_H
 
 #include "types.h"
+#include "hooks/mods.h"
 #include "common/geometry.h"
 #include "match/match.h"
 #include "sys/task.h"
@@ -122,7 +123,7 @@ typedef struct MessageTable {
 
 ASSERT_SIZE(MessageTable, 0x2);
 
-#define AREA_MESSAGE_TABLE            MEM_PTR(MessageTable, PSX_ARENA_TEXT)
+#define AREA_MESSAGE_TABLE ((MessageTable*)HOOK_TABLE_BASE(area_messages, MEM_PTR(MessageTable, PSX_ARENA_TEXT)))
 #define MESSAGE_TABLE_TEXT(table, id) ((u8*)(table) + (table)->offsets[id])
 
 /* The most bytes of a text record UI_TextDraw draws. */

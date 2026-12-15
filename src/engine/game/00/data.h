@@ -99,13 +99,19 @@ typedef u8 (*ActorStepCallback)(Actor* entity, u8 param, s32 phase);
 typedef void (*AreaActionCallback)(s32 character_id, s32 index);
 
 /* D_801C7B74 */
-extern Step2              s_BattleScrollCellSteps[4];
-extern WorldMapRegion     g_WorldMapRegions[WORLD_MAP_REGION_COUNT];
+extern Step2          s_BattleScrollCellSteps[4];
+extern WorldMapRegion g_WorldMapRegions[WORLD_MAP_REGION_COUNT];
+#if HOOK_TABLE_BASE_ENABLED
+#  define g_WorldMapRegions ((WorldMapRegion*)HOOK_TABLE_BASE(world_map_regions, (g_WorldMapRegions)))
+#endif
 /* D_801C83BC */
-extern ActorStepCallback  g_ActorPaceStepHandlers[ACTOR_PACE_COUNT];
+extern ActorStepCallback g_ActorPaceStepHandlers[ACTOR_PACE_COUNT];
 /* D_801C83D8 */
-extern ActorModeCallback  g_ActorModeHandlers[ACTOR_MODE_COUNT];
-extern ScenarioHandlers*  g_ScenarioHandlers[20];
+extern ActorModeCallback g_ActorModeHandlers[ACTOR_MODE_COUNT];
+extern ScenarioHandlers* g_ScenarioHandlers[20];
+#if HOOK_TABLE_BASE_ENABLED
+#  define g_ScenarioHandlers ((ScenarioHandlers**)HOOK_TABLE_BASE(scenario_handlers, (g_ScenarioHandlers)))
+#endif
 extern AreaHooks          g_AreaHooks;
 /* D_801C890C */
 extern AreaActionCallback g_AreaActions[11];
@@ -126,13 +132,19 @@ extern WorldMapDestination D_801CD24C[WORLD_MAP_DESTINATION_COUNT];
 extern SlotSource          D_801CD4AC[5];
 extern Step2               s_CameraScrollDeltas[CAMERA_DIR_COUNT];
 extern Step2               s_EncounterSpawnOffsets[ENCOUNTER_SPAWN_OFFSET_COUNT];
+#if HOOK_TABLE_BASE_ENABLED
+#  define g_WorldMapBattlefields                                                                   \
+      (*(WorldMapBattlefields*)HOOK_TABLE_BASE(world_map_battlefields, &(g_WorldMapBattlefields)))
+#  define D_801CD24C              ((WorldMapDestination*)HOOK_TABLE_BASE(world_map_destinations, (D_801CD24C)))
+#  define s_EncounterSpawnOffsets ((Step2*)HOOK_TABLE_BASE(encounter_spawn_offsets, (s_EncounterSpawnOffsets)))
+#endif
 /* D_801CD620 */
-extern Offset2             s_EncounterEnemyOffsets[36];
+extern Offset2   s_EncounterEnemyOffsets[36];
 /* D_801CD740 */
-extern Offset2             s_EncounterOriginNudges[6];
+extern Offset2   s_EncounterOriginNudges[6];
 /* D_801CD778 */
-extern Pos2                g_CameraEncounterOffsets[5];
-extern PartySlot           D_801CD944[3];
+extern Pos2      g_CameraEncounterOffsets[5];
+extern PartySlot D_801CD944[3];
 
 /* func_801A17A0 */
 /* func_801ACE9C */

@@ -13,8 +13,9 @@
  * item's category and id) and must not be written. Reward sources are tagged at the caller, never
  * inside Item_Add or Party_AddZenny. docs/mod-hooks.md lists every site and its context. */
 
-#if MATCHING && (defined(HOOK_VALUE) || defined(HOOK_EVENT) || defined(HOOK_FIX) || defined(HOOK_FEATURE) ||    \
-                 defined(HOOK_ROW) || defined(HOOK_FUNC_CALL) || defined(HOOK_TABLE_BASE) || defined(HOOK_CAP))
+#if MATCHING &&                                                                                                       \
+    (defined(HOOK_VALUE) || defined(HOOK_EVENT) || defined(HOOK_FIX) || defined(HOOK_FEATURE) || defined(HOOK_ROW) || \
+     defined(HOOK_FUNC_CALL) || defined(HOOK_TABLE_BASE) || defined(HOOK_TABLE_COUNT) || defined(HOOK_CAP))
 #  error "Host mod hooks are invalid in a matching build"
 #endif
 
@@ -137,18 +138,30 @@ enum HookFixId {
 };
 
 enum HookRowId {
-    HOOK_ROW_ITEMS            = 4,
-    HOOK_ROW_ABILITIES        = 5,
-    HOOK_ROW_SHOP_STOCKS      = 6,
-    HOOK_ROW_LEVEL_GROWTHS    = 7,
-    HOOK_ROW_MASTER_MODIFIERS = 8,
-    HOOK_ROW_WEAPONS          = 9,
-    HOOK_ROW_ARMORS           = 10,
-    HOOK_ROW_ACCESSORIES      = 11,
-    HOOK_ROW_VITAL_ITEMS      = 12,
-    HOOK_ROW_ENEMIES          = 13,
-    HOOK_ROW_FORMATIONS       = 14,
-    HOOK_ROW_DRAGON_FORMS     = 15
+    HOOK_ROW_ITEMS                  = 4,
+    HOOK_ROW_ABILITIES              = 5,
+    HOOK_ROW_SHOP_STOCKS            = 6,
+    HOOK_ROW_LEVEL_GROWTHS          = 7,
+    HOOK_ROW_MASTER_MODIFIERS       = 8,
+    HOOK_ROW_WEAPONS                = 9,
+    HOOK_ROW_ARMORS                 = 10,
+    HOOK_ROW_ACCESSORIES            = 11,
+    HOOK_ROW_VITAL_ITEMS            = 12,
+    HOOK_ROW_ENEMIES                = 13,
+    HOOK_ROW_FORMATIONS             = 14,
+    HOOK_ROW_DRAGON_FORMS           = 15,
+    HOOK_ROW_GENE_AP_COSTS          = 16,
+    HOOK_ROW_DRAGON_RECIPES         = 17,
+    HOOK_ROW_GENE_AFFINITIES        = 18,
+    HOOK_ROW_DRAGON_FORM_ABILITIES  = 19,
+    HOOK_ROW_AREA_LOADS             = 20,
+    HOOK_ROW_WORLD_MAP_REGIONS      = 21,
+    HOOK_ROW_WORLD_MAP_DESTINATIONS = 22,
+    HOOK_ROW_FISHING_RODS           = 23,
+    HOOK_ROW_FISHING_LURES          = 24,
+    HOOK_ROW_FISHING_TRADES         = 25,
+    HOOK_ROW_FAIRY_GIFTS            = 26,
+    HOOK_ROW_FAIRY_EXPLORE_ROLLS    = 27
 };
 
 enum HookFuncId {
@@ -174,20 +187,46 @@ enum HookFuncId {
 };
 
 enum HookBaseId {
-    HOOK_BASE_ITEMS            = 0,
-    HOOK_BASE_VITAL_ITEMS      = 1,
-    HOOK_BASE_WEAPONS          = 2,
-    HOOK_BASE_ARMORS           = 3,
-    HOOK_BASE_ACCESSORIES      = 4,
-    HOOK_BASE_ABILITIES        = 5,
-    HOOK_BASE_SHOPS            = 6,
-    HOOK_BASE_LEVEL_GROWTH     = 7,
-    HOOK_BASE_MASTERS          = 8,
-    HOOK_BASE_MASTER_SKILLS    = 9,
-    HOOK_BASE_MASTER_MODIFIERS = 10,
-    HOOK_BASE_ENEMIES          = 11,
-    HOOK_BASE_FORMATIONS       = 12,
-    HOOK_BASE_DRAGON_FORMS     = 13
+    HOOK_BASE_ITEMS                    = 0,
+    HOOK_BASE_VITAL_ITEMS              = 1,
+    HOOK_BASE_WEAPONS                  = 2,
+    HOOK_BASE_ARMORS                   = 3,
+    HOOK_BASE_ACCESSORIES              = 4,
+    HOOK_BASE_ABILITIES                = 5,
+    HOOK_BASE_SHOPS                    = 6,
+    HOOK_BASE_LEVEL_GROWTH             = 7,
+    HOOK_BASE_MASTERS                  = 8,
+    HOOK_BASE_MASTER_SKILLS            = 9,
+    HOOK_BASE_MASTER_MODIFIERS         = 10,
+    HOOK_BASE_ENEMIES                  = 11,
+    HOOK_BASE_FORMATIONS               = 12,
+    HOOK_BASE_DRAGON_FORMS             = 13,
+    HOOK_BASE_GENE_AP_COSTS            = 14,
+    HOOK_BASE_DRAGON_RECIPES           = 15,
+    HOOK_BASE_DRAGON_PALETTES          = 16,
+    HOOK_BASE_GENE_AFFINITIES          = 17,
+    HOOK_BASE_DRAGON_COMBO_ABILITIES   = 18,
+    HOOK_BASE_DRAGON_FORM_ABILITIES    = 19,
+    HOOK_BASE_AREA_LOADS               = 20,
+    HOOK_BASE_WORLD_MAP_REGIONS        = 21,
+    HOOK_BASE_WORLD_MAP_DESTINATIONS   = 22,
+    HOOK_BASE_WORLD_MAP_BATTLEFIELDS   = 23,
+    HOOK_BASE_SCENARIO_HANDLERS        = 24,
+    HOOK_BASE_AREA_MUSIC               = 25,
+    HOOK_BASE_AREA_MESSAGES            = 26,
+    HOOK_BASE_FISHING_RODS             = 27,
+    HOOK_BASE_FISHING_LURES            = 28,
+    HOOK_BASE_FISHING_SPECIES          = 29,
+    HOOK_BASE_FISHING_TRADES           = 30,
+    HOOK_BASE_FAIRY_VILLAGE            = 31,
+    HOOK_BASE_FAIRY_GIFTS              = 32,
+    HOOK_BASE_FAIRY_EXPLORE_ROLLS      = 33,
+    HOOK_BASE_FAIRY_CULTURE_THRESHOLDS = 34,
+    HOOK_BASE_FAIRY_JOB_PROGRESS_CAPS  = 35,
+    HOOK_BASE_FAIRY_MUSIC_LEVEL_CAPS   = 36,
+    HOOK_BASE_FAIRY_JOB_SPAWN_SPOTS    = 37,
+    HOOK_BASE_BATTLE_LEARN_ODDS        = 38,
+    HOOK_BASE_ENCOUNTER_SPAWN_OFFSETS  = 39
 };
 
 enum HookCapId {
@@ -341,13 +380,24 @@ enum HookSortOrder {
 #  define HOOK_ROW(id, row, index) (row)
 #endif
 
-/* Redirects a static data table base pointer (items, weapons, armors, spells, enemies, shops, masters)
- * so the host can substitute expanded or mod-patched tables without call-site churn. */
+/* Redirects a static data table base pointer so the host can substitute expanded or mod-patched tables. */
 #ifdef HOOK_TABLE_BASE
 #  define HOOK_TABLE_BASE_ENABLED 1
 #else
 #  define HOOK_TABLE_BASE_ENABLED             0
 #  define HOOK_TABLE_BASE(name, default_base) (default_base)
+#endif
+
+#define HOOK_TABLE_PTR(elem_type, name, default_base)        ((elem_type*)HOOK_TABLE_BASE(name, (default_base)))
+#define HOOK_TABLE_ROWS(elem_type, cols, name, default_base) ((elem_type(*)[cols])HOOK_TABLE_BASE(name, (default_base)))
+#define HOOK_TABLE_STRUCT(struct_type, name, default_record) (*(struct_type*)HOOK_TABLE_BASE(name, &(default_record)))
+
+/* Returns the effective row count of a redirected data table so mods can expand retail table bounds. */
+#ifdef HOOK_TABLE_COUNT
+#  define HOOK_TABLE_COUNT_ENABLED 1
+#else
+#  define HOOK_TABLE_COUNT_ENABLED              0
+#  define HOOK_TABLE_COUNT(name, default_count) (default_count)
 #endif
 
 /* Overrides a core gameplay cap (hp, ap, damage, zenny, level, stack); default is retail. */

@@ -168,6 +168,17 @@ extern u8                    g_FairyJobProgressCaps[FAIRY_VILLAGE_JOB_PROGRESS_C
 extern u8                    g_FairyMusicLevelCaps[FAIRY_VILLAGE_MUSIC_LEVEL_CAP_COUNT];
 /* D_801F2568 */
 extern u8                    g_FairyJobSpawnSpots[FAIRY_VILLAGE_TASK_ROW_COUNT][FAIRY_VILLAGE_TASK_ROW_FIELD_COUNT];
+#if HOOK_TABLE_BASE_ENABLED
+#  define g_FairyGifts HOOK_TABLE_PTR(const FairyGift, fairy_gifts, g_FairyGifts)
+#  define g_FairyExploreRewardRolls                                                         \
+      HOOK_TABLE_PTR(const FairyRewardRoll, fairy_explore_rolls, g_FairyExploreRewardRolls)
+#  define g_FairyVillage           HOOK_TABLE_STRUCT(FairyVillage, fairy_village, g_FairyVillage)
+#  define g_FairyCultureThresholds HOOK_TABLE_PTR(u16, fairy_culture_thresholds, g_FairyCultureThresholds)
+#  define g_FairyJobProgressCaps   HOOK_TABLE_PTR(u8, fairy_job_progress_caps, g_FairyJobProgressCaps)
+#  define g_FairyMusicLevelCaps    HOOK_TABLE_PTR(u8, fairy_music_level_caps, g_FairyMusicLevelCaps)
+#  define g_FairyJobSpawnSpots                                                                             \
+      HOOK_TABLE_ROWS(u8, FAIRY_VILLAGE_TASK_ROW_FIELD_COUNT, fairy_job_spawn_spots, g_FairyJobSpawnSpots)
+#endif
 /* D_801F25A4 */
 extern u8       g_FairyWorkerSpawnSpots[FAIRY_VILLAGE_VARIANT_ROW_COUNT][FAIRY_VILLAGE_VARIANT_ROW_FIELD_COUNT]
                                        [FAIRY_VILLAGE_VARIANT_VARIANT_COUNT];

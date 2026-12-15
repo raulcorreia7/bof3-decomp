@@ -30,7 +30,7 @@ extern "C" {
 #  define BOF3_HOOK_MAX_ARGS         8u
 
 /* Generated descriptor count by tools/checks/mod_hooks.py --write. */
-#  define BOF3_HOOK_DESCRIPTOR_COUNT 158u
+#  define BOF3_HOOK_DESCRIPTOR_COUNT 196u
 /* End of generated descriptor count. */
 
 /* The three minimal Inversion-of-Control hook primitives. */
@@ -160,6 +160,32 @@ MOD_HELPER static inline const Bof3HookDescriptor* Bof3Hook_GetDescriptors(size_
     {11u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_BASE, 0, 0, "ENEMIES", "table.enemies", "enemies"},
     {12u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_BASE, 0, 0, "FORMATIONS", "table.formations", "formations"},
     {13u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_BASE, 0, 0, "DRAGON_FORMS", "table.dragon_forms", "dragon_forms"},
+    {14u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_BASE, 0, 0, "GENE_AP_COSTS", "table.gene_ap_costs", "gene_ap_costs"},
+    {15u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_BASE, 0, 0, "DRAGON_RECIPES", "table.dragon_recipes", "dragon_recipes"},
+    {16u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_BASE, 0, 0, "DRAGON_PALETTES", "table.dragon_palettes", "dragon_palettes"},
+    {17u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_BASE, 0, 0, "GENE_AFFINITIES", "table.gene_affinities", "gene_affinities"},
+    {18u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_BASE, 0, 0, "DRAGON_COMBO_ABILITIES", "table.dragon_combo_abilities", "dragon_combo_abilities"},
+    {19u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_BASE, 0, 0, "DRAGON_FORM_ABILITIES", "table.dragon_form_abilities", "dragon_form_abilities"},
+    {20u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_BASE, 0, 0, "AREA_LOADS", "table.area_loads", "area_loads"},
+    {21u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_BASE, 0, 0, "WORLD_MAP_REGIONS", "table.world_map_regions", "world_map_regions"},
+    {22u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_BASE, 0, 0, "WORLD_MAP_DESTINATIONS", "table.world_map_destinations", "world_map_destinations"},
+    {23u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_BASE, 0, 0, "WORLD_MAP_BATTLEFIELDS", "table.world_map_battlefields", "world_map_battlefields"},
+    {24u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_BASE, 0, 0, "SCENARIO_HANDLERS", "table.scenario_handlers", "scenario_handlers"},
+    {25u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_BASE, 0, 0, "AREA_MUSIC", "table.area_music", "area_music"},
+    {26u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_BASE, 0, 0, "AREA_MESSAGES", "table.area_messages", "area_messages"},
+    {27u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_BASE, 0, 0, "FISHING_RODS", "table.fishing_rods", "fishing_rods"},
+    {28u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_BASE, 0, 0, "FISHING_LURES", "table.fishing_lures", "fishing_lures"},
+    {29u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_BASE, 0, 0, "FISHING_SPECIES", "table.fishing_species", "fishing_species"},
+    {30u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_BASE, 0, 0, "FISHING_TRADES", "table.fishing_trades", "fishing_trades"},
+    {31u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_BASE, 0, 0, "FAIRY_VILLAGE", "table.fairy_village", "fairy_village"},
+    {32u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_BASE, 0, 0, "FAIRY_GIFTS", "table.fairy_gifts", "fairy_gifts"},
+    {33u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_BASE, 0, 0, "FAIRY_EXPLORE_ROLLS", "table.fairy_explore_rolls", "fairy_explore_rolls"},
+    {34u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_BASE, 0, 0, "FAIRY_CULTURE_THRESHOLDS", "table.fairy_culture_thresholds", "fairy_culture_thresholds"},
+    {35u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_BASE, 0, 0, "FAIRY_JOB_PROGRESS_CAPS", "table.fairy_job_progress_caps", "fairy_job_progress_caps"},
+    {36u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_BASE, 0, 0, "FAIRY_MUSIC_LEVEL_CAPS", "table.fairy_music_level_caps", "fairy_music_level_caps"},
+    {37u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_BASE, 0, 0, "FAIRY_JOB_SPAWN_SPOTS", "table.fairy_job_spawn_spots", "fairy_job_spawn_spots"},
+    {38u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_BASE, 0, 0, "BATTLE_LEARN_ODDS", "table.battle_learn_odds", "battle_learn_odds"},
+    {39u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_BASE, 0, 0, "ENCOUNTER_SPAWN_OFFSETS", "table.encounter_spawn_offsets", "encounter_spawn_offsets"},
     {4u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_ROW | HOOK_FLAG_APPLY_BOOT, 0, 0, "ITEMS", "data.items", "g_Items"},
     {5u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_ROW | HOOK_FLAG_APPLY_BOOT, 0, 0, "ABILITIES", "data.abilities", "g_Abilities"},
     {6u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_ROW | HOOK_FLAG_APPLY_BOOT, 0, 0, "SHOP_STOCKS", "data.shops", "g_GameShopStock"},
@@ -172,6 +198,18 @@ MOD_HELPER static inline const Bof3HookDescriptor* Bof3Hook_GetDescriptors(size_
     {13u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_ROW | HOOK_FLAG_APPLY_AREA, 0, 0, "ENEMIES", "row.enemies", "ENCOUNTER_ENEMIES"},
     {14u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_ROW | HOOK_FLAG_APPLY_AREA, 0, 0, "FORMATIONS", "row.formations", "ENCOUNTER_FORMATIONS"},
     {15u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_ROW | HOOK_FLAG_APPLY_AREA, 0, 0, "DRAGON_FORMS", "row.dragon_forms", "g_DragonFormStats"},
+    {16u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_ROW | HOOK_FLAG_APPLY_AREA, 0, 0, "GENE_AP_COSTS", "row.gene_ap_costs", "g_GeneAPCosts"},
+    {17u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_ROW | HOOK_FLAG_APPLY_AREA, 0, 0, "DRAGON_RECIPES", "row.dragon_recipes", "g_DragonFormRecipes"},
+    {18u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_ROW | HOOK_FLAG_APPLY_AREA, 0, 0, "GENE_AFFINITIES", "row.gene_affinities", "g_GeneAffinityRows"},
+    {19u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_ROW | HOOK_FLAG_APPLY_AREA, 0, 0, "DRAGON_FORM_ABILITIES", "row.dragon_form_abilities", "g_BattleFormAbilityIds"},
+    {20u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_ROW | HOOK_FLAG_APPLY_BOOT, 0, 0, "AREA_LOADS", "row.area_loads", "g_AreaLoads"},
+    {21u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_ROW | HOOK_FLAG_APPLY_BOOT, 0, 0, "WORLD_MAP_REGIONS", "row.world_map_regions", "g_WorldMapRegions"},
+    {22u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_ROW | HOOK_FLAG_APPLY_BOOT, 0, 0, "WORLD_MAP_DESTINATIONS", "row.world_map_destinations", "D_801CD24C"},
+    {23u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_ROW | HOOK_FLAG_APPLY_AREA, 0, 0, "FISHING_RODS", "row.fishing_rods", "g_FishingRods"},
+    {24u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_ROW | HOOK_FLAG_APPLY_AREA, 0, 0, "FISHING_LURES", "row.fishing_lures", "g_FishingLures"},
+    {25u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_ROW | HOOK_FLAG_APPLY_AREA, 0, 0, "FISHING_TRADES", "row.fishing_trades", "g_FishingTrades"},
+    {26u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_ROW | HOOK_FLAG_APPLY_AREA, 0, 0, "FAIRY_GIFTS", "row.fairy_gifts", "g_FairyGifts"},
+    {27u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_ROW | HOOK_FLAG_APPLY_AREA, 0, 0, "FAIRY_EXPLORE_ROLLS", "row.fairy_explore_rolls", "g_FairyExploreRewardRolls"},
     {20u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_INTERNAL, 0u, 0u, HOOK_FLAG_EVENT, 0, 0, "STATS", NULL, NULL},
     {21u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_STABLE, 1u, 1u, HOOK_FLAG_EVENT, 0, 0, "BATTLE_BEFORE", "battle.before", NULL},
     {22u, HOOK_PRIMITIVE_EVENT, HOOK_TIER_STABLE, 1u, 0u, HOOK_FLAG_EVENT, 0, 0, "BATTLE_START", "battle.start", NULL},
@@ -304,7 +342,7 @@ MOD_HELPER static inline const Bof3HookDescriptor* Bof3Hook_GetDescriptors(size_
     {7u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_CAP, 0, 0, "STACK", "cap.stack", "stack"},
     {8u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_CAP, 0, 0, "ENEMY_LEVEL", "cap.enemy_level", "enemy_level"},
     {0u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_FIX, 0, 0, "ITEM_ROLLBACK", "fixes.item_rollback", NULL},
-    /* Total: 158 descriptors. */
+    /* Total: 196 descriptors. */
     /* End of the generated hook descriptors. */
     };
     /* clang-format on */
@@ -417,6 +455,26 @@ MOD_HELPER static inline void* Bof3Hook_DispatchBase(const Bof3HookProvider*    
         return (void*)(uptr)request->default_base;
     }
     return provider->resolve_base(provider->user_context, request);
+}
+
+/* Resolves the effective row count of a table through Primitive 1, falling back to default_count. */
+MOD_HELPER static inline u32 Bof3Hook_DispatchRowCount(const Bof3HookProvider* provider, u16 id, const char* key,
+                                                       const volatile void* default_base, u32 default_count) {
+    Bof3HookBaseRequest request;
+    u32                 count;
+
+    if (provider == NULL || provider->resolve_base == NULL) {
+        return default_count;
+    }
+    count                = default_count;
+    request.id           = id;
+    request.flags        = HOOK_FLAG_BASE;
+    request.key          = key;
+    request.default_base = default_base;
+    request.out_rows     = NULL;
+    request.out_count    = &count;
+    (void)provider->resolve_base(provider->user_context, &request);
+    return count != 0u ? count : default_count;
 }
 
 MOD_HELPER static inline Bof3HookVerdict Bof3Hook_DispatchEvent(const Bof3HookProvider* provider, u16 id, u8 arg_count,

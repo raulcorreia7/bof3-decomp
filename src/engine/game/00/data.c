@@ -10,6 +10,13 @@
 #undef g_Abilities
 #undef g_GameShopStock
 #undef g_LevelGrowth
+#if HOOK_TABLE_BASE_ENABLED
+#  undef g_WorldMapRegions
+#  undef g_ScenarioHandlers
+#  undef g_WorldMapBattlefields
+#  undef D_801CD24C
+#  undef s_EncounterSpawnOffsets
+#endif
 
 /* Game front-end data, 0x801C7AC0..0x801CD958, in retail order. */
 
@@ -699,28 +706,28 @@ Callback g_WorldMapGuides[11] = {func_801F2C38, func_801F2D18, func_801F2C38, fu
                                  func_801F2C6C, func_801F3798, func_801F2F0C, func_801F2C38,
                                  func_801F2E1C, func_801F2C38, func_801F2CA8};
 
-#define SCENE_HANDLERS(SCENE_HANDLER)                                                             \
-    SCENE_HANDLER(func_801F2D28), SCENE_HANDLER(Scene_DefaultHandler), SCENE_HANDLER(func_801F1294),     \
-        SCENE_HANDLER(func_801F1318), SCENE_HANDLER(func_801F13B8), SCENE_HANDLER(func_801F1444), \
-        SCENE_HANDLER(func_801F1484), SCENE_HANDLER(func_801F14C4), SCENE_HANDLER(func_801F14F8), \
-        SCENE_HANDLER(func_801F1538), SCENE_HANDLER(func_801F12C8), SCENE_HANDLER(func_801F1578), \
-        SCENE_HANDLER(func_801F15F8), SCENE_HANDLER(func_801F3B9C), SCENE_HANDLER(func_801F2C90), \
-        SCENE_HANDLER(func_801F2F08), SCENE_HANDLER(func_801F3B20), SCENE_HANDLER(func_801F4168), \
-        SCENE_HANDLER(func_801F4674), SCENE_HANDLER(func_801F5698), SCENE_HANDLER(func_801F56E0), \
-        SCENE_HANDLER(func_801F2D38), SCENE_HANDLER(func_801F2DE0), SCENE_HANDLER(func_801F2D70), \
-        SCENE_HANDLER(func_801F2F34), SCENE_HANDLER(func_801F3F48), SCENE_HANDLER(func_801F2E68), \
-        SCENE_HANDLER(func_801F2D48), SCENE_HANDLER(func_801F2E94), SCENE_HANDLER(func_801F4250), \
-        SCENE_HANDLER(func_801F3BEC), SCENE_HANDLER(func_801F45E4), SCENE_HANDLER(func_801F2D50), \
-        SCENE_HANDLER(func_801F3F70), SCENE_HANDLER(func_801F599C), SCENE_HANDLER(func_801F58F4), \
-        SCENE_HANDLER(func_801F3140), SCENE_HANDLER(func_801F2C04), SCENE_HANDLER(func_801F2C04), \
-        SCENE_HANDLER(func_801F2C68), SCENE_HANDLER(func_801F439C), SCENE_HANDLER(func_801F3FF4), \
-        SCENE_HANDLER(func_801F2C04), SCENE_HANDLER(func_801F2DA0), SCENE_HANDLER(func_801F5EBC), \
-        SCENE_HANDLER(func_801F3A34), SCENE_HANDLER(func_801F3A6C), SCENE_HANDLER(func_801F3AA4), \
-        SCENE_HANDLER(func_801F3ADC), SCENE_HANDLER(func_801F35BC), SCENE_HANDLER(func_801F3E00), \
-        SCENE_HANDLER(func_801F2DC4), SCENE_HANDLER(func_801F346C), SCENE_HANDLER(func_801F2C04), \
-        SCENE_HANDLER(func_801F2DA8), SCENE_HANDLER(func_801F3F24), SCENE_HANDLER(func_801F5708), \
-        SCENE_HANDLER(func_801F4230), SCENE_HANDLER(func_801F3070), SCENE_HANDLER(func_801F4288), \
-        SCENE_HANDLER(func_801F4288), SCENE_HANDLER(func_801F3184), SCENE_HANDLER(func_801F15B8), \
+#define SCENE_HANDLERS(SCENE_HANDLER)                                                                \
+    SCENE_HANDLER(func_801F2D28), SCENE_HANDLER(Scene_DefaultHandler), SCENE_HANDLER(func_801F1294), \
+        SCENE_HANDLER(func_801F1318), SCENE_HANDLER(func_801F13B8), SCENE_HANDLER(func_801F1444),    \
+        SCENE_HANDLER(func_801F1484), SCENE_HANDLER(func_801F14C4), SCENE_HANDLER(func_801F14F8),    \
+        SCENE_HANDLER(func_801F1538), SCENE_HANDLER(func_801F12C8), SCENE_HANDLER(func_801F1578),    \
+        SCENE_HANDLER(func_801F15F8), SCENE_HANDLER(func_801F3B9C), SCENE_HANDLER(func_801F2C90),    \
+        SCENE_HANDLER(func_801F2F08), SCENE_HANDLER(func_801F3B20), SCENE_HANDLER(func_801F4168),    \
+        SCENE_HANDLER(func_801F4674), SCENE_HANDLER(func_801F5698), SCENE_HANDLER(func_801F56E0),    \
+        SCENE_HANDLER(func_801F2D38), SCENE_HANDLER(func_801F2DE0), SCENE_HANDLER(func_801F2D70),    \
+        SCENE_HANDLER(func_801F2F34), SCENE_HANDLER(func_801F3F48), SCENE_HANDLER(func_801F2E68),    \
+        SCENE_HANDLER(func_801F2D48), SCENE_HANDLER(func_801F2E94), SCENE_HANDLER(func_801F4250),    \
+        SCENE_HANDLER(func_801F3BEC), SCENE_HANDLER(func_801F45E4), SCENE_HANDLER(func_801F2D50),    \
+        SCENE_HANDLER(func_801F3F70), SCENE_HANDLER(func_801F599C), SCENE_HANDLER(func_801F58F4),    \
+        SCENE_HANDLER(func_801F3140), SCENE_HANDLER(func_801F2C04), SCENE_HANDLER(func_801F2C04),    \
+        SCENE_HANDLER(func_801F2C68), SCENE_HANDLER(func_801F439C), SCENE_HANDLER(func_801F3FF4),    \
+        SCENE_HANDLER(func_801F2C04), SCENE_HANDLER(func_801F2DA0), SCENE_HANDLER(func_801F5EBC),    \
+        SCENE_HANDLER(func_801F3A34), SCENE_HANDLER(func_801F3A6C), SCENE_HANDLER(func_801F3AA4),    \
+        SCENE_HANDLER(func_801F3ADC), SCENE_HANDLER(func_801F35BC), SCENE_HANDLER(func_801F3E00),    \
+        SCENE_HANDLER(func_801F2DC4), SCENE_HANDLER(func_801F346C), SCENE_HANDLER(func_801F2C04),    \
+        SCENE_HANDLER(func_801F2DA8), SCENE_HANDLER(func_801F3F24), SCENE_HANDLER(func_801F5708),    \
+        SCENE_HANDLER(func_801F4230), SCENE_HANDLER(func_801F3070), SCENE_HANDLER(func_801F4288),    \
+        SCENE_HANDLER(func_801F4288), SCENE_HANDLER(func_801F3184), SCENE_HANDLER(func_801F15B8),    \
         SCENE_HANDLER(func_801F2CA8), SCENE_HANDLER(func_801F4594), SCENE_HANDLER(func_801F3C9C)
 
 DECLARE_SCENE_HANDLERS(SCENE_HANDLERS, Scene_DefaultHandler);
@@ -2988,21 +2995,11 @@ s8 s_EntityPlacementOffsets[32] = {
 };
 
 /* D_801CD0AC */
-Callback g_PartyLeaderModeHandlers[15] = {Party_LeaderStart,
-                                          Party_LeaderRun,
-                                          Party_UpdateMoveStep,
-                                          Game_LeaderSwitchUpdate,
-                                          Game_MenuRun,
-                                          Game_BattleGatherUpdate,
-                                          Game_PersonalActionUpdate,
-                                          Actor_LeaderExamineRun,
-                                          Area_Climb,
-                                          func_801D9B14,
-                                          Area_PersonalActionUpdate,
-                                          Area_SearchRun,
-                                          Area_RunLadderStep,
-                                          func_801F4D9C,
-                                          Game_PartyFaceSceneCamera};
+Callback g_PartyLeaderModeHandlers[15] = {
+    Party_LeaderStart,  Party_LeaderRun,         Party_UpdateMoveStep,      Game_LeaderSwitchUpdate,
+    Game_MenuRun,       Game_BattleGatherUpdate, Game_PersonalActionUpdate, Actor_LeaderExamineRun,
+    Area_Climb,         func_801D9B14,           Area_PersonalActionUpdate, Area_SearchRun,
+    Area_RunLadderStep, func_801F4D9C,           Game_PartyFaceSceneCamera};
 
 /* D_801CD0E8 */
 Callback g_PartyLeaderStepHandlers[3] = {Party_LeaderIdle, Party_LeaderWalk, Party_LeaderMoveTimer};
@@ -3058,9 +3055,9 @@ u8 s_RouteSlotAlternates[12] = {0x00, 0x00, 0x01, 0x00, 0x01, 0x01, 0x00, 0x01, 
 
 /* D_801CD1D8 */
 Callback g_PersonalActionHandlers[19] = {func_801CFCF8, func_801CFAFC, func_801D05A8, func_801CFF20, func_801D09CC,
-                           func_801D026C, func_801D07D0, func_801CFA74, func_801CFE54, func_801D0900,
-                           func_801CFC2C, func_801CF878, func_801CF564, func_801CF878, func_801D0324,
-                           func_801CF650, func_801D0704, func_801CFA30, func_801D04DC};
+                                         func_801D026C, func_801D07D0, func_801CFA74, func_801CFE54, func_801D0900,
+                                         func_801CFC2C, func_801CF878, func_801CF564, func_801CF878, func_801D0324,
+                                         func_801CF650, func_801D0704, func_801CFA30, func_801D04DC};
 
 /* D_801CD224 */
 WorldMapBattlefields g_WorldMapBattlefields = {
