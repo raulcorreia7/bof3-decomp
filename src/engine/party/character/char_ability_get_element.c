@@ -8,7 +8,7 @@ MATCH s32 Char_AbilityGetElement(s32 ability_id) {
     u8  index;
     u16 result;
 
-    flags = g_AbilityTraits[ability_id & BYTE_MASK].mask;
+    flags = ((BattleSelectionType*)g_AbilityTraits)[ability_id & BYTE_MASK].mask;
     if ((flags & ELEM_ALL) == 0) {
         return 0;
     }
