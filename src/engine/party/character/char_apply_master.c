@@ -11,7 +11,9 @@ MATCH void Char_ApplyMaster(Character* character) {
     if (character->master_id == GAME_NONE) {
         return;
     }
-    pc = (u8*)HOOK_ROW(HOOK_ROW_MASTER_MODIFIERS, D_80183A1C[character->master_id], character->master_id);
+    pc = (u8*)HOOK_ROW(HOOK_ROW_MASTER_MODIFIERS,
+                       ((uptr*)HOOK_TABLE_BASE(master_modifiers, D_80183A1C))[character->master_id],
+                       character->master_id);
     if (pc == NULL) {
         return;
     }
@@ -84,6 +86,7 @@ MATCH void Char_RebuildStats(Character* record) {
     u8  index;
     u8* entry;
 
+    HOOK_FUNC_VOID(HOOK_FUNC_CHAR_REBUILD_STATS, record);
     record->stats = record->base;
 
     Char_ApplyWeapon(record);

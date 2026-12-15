@@ -1,4 +1,5 @@
 #include "engine/slus/slus.h"
+#include "hooks/gameplay.h"
 #include "hooks/text.h"
 
 #define MS_DELTA(from, to) ((s32)DECOMP_OFFSETOF(MessageState, to) - (s32)DECOMP_OFFSETOF(MessageState, from))
@@ -53,6 +54,9 @@ MATCH void UI_MessageRunScript(void) {
             }
         }
         opcode = *g_UIMessageState.cursor;
+        if (HOOK_SCRIPT_OPCODE(&g_UIMessageState, opcode)) {
+            continue;
+        }
         switch (opcode) {
             case STRING_NEWLINE:
             case STRING_NOCOLOR:

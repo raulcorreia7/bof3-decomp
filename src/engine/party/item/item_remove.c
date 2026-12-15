@@ -8,6 +8,7 @@ MATCH u8 Item_Remove(s32 category, u8 item_id, s32 count, s32 unused) {
     u8* qtys;
     u32 index;
     u8  qty;
+    HOOK_FUNC(HOOK_FUNC_ITEM_REMOVE, u8, category, item_id, count);
     if (item_id == ITEM_NOTHING)
         return false;
     if ((count & BYTE_MASK) == 0)

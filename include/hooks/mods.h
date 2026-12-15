@@ -13,8 +13,8 @@
  * item's category and id) and must not be written. Reward sources are tagged at the caller, never
  * inside Item_Add or Party_AddZenny. docs/mod-hooks.md lists every site and its context. */
 
-#if MATCHING && (defined(HOOK_VALUE) || defined(HOOK_EVENT) || defined(HOOK_FIX) || defined(HOOK_FEATURE) || \
-                 defined(HOOK_ROW) || defined(HOOK_FUNC_CALL))
+#if MATCHING && (defined(HOOK_VALUE) || defined(HOOK_EVENT) || defined(HOOK_FIX) || defined(HOOK_FEATURE) ||    \
+                 defined(HOOK_ROW) || defined(HOOK_FUNC_CALL) || defined(HOOK_TABLE_BASE) || defined(HOOK_CAP))
 #error "Host mod hooks are invalid in a matching build"
 #endif
 
@@ -148,13 +148,23 @@ enum HookRowId {
 };
 
 enum HookFuncId {
-    HOOK_FUNC_BATTLE_CALC_DAMAGE     = 0,
-    HOOK_FUNC_BATTLE_ROLL_DROPS      = 1,
-    HOOK_FUNC_BATTLE_LEARN_SKILL     = 2,
-    HOOK_FUNC_ITEM_ADD               = 3,
-    HOOK_FUNC_CHAR_APPLY_LEVEL_UPS   = 4,
-    HOOK_FUNC_BATTLE_TRY_ESCAPE      = 5,
-    HOOK_FUNC_AREA_ENCOUNTER_CAN_RUN = 6
+    HOOK_FUNC_BATTLE_CALC_DAMAGE          = 0,
+    HOOK_FUNC_BATTLE_ROLL_DROPS           = 1,
+    HOOK_FUNC_BATTLE_LEARN_SKILL          = 2,
+    HOOK_FUNC_ITEM_ADD                    = 3,
+    HOOK_FUNC_CHAR_APPLY_LEVEL_UPS        = 4,
+    HOOK_FUNC_BATTLE_TRY_ESCAPE           = 5,
+    HOOK_FUNC_AREA_ENCOUNTER_CAN_RUN      = 6,
+    HOOK_FUNC_CHAR_REBUILD_STATS          = 7,
+    HOOK_FUNC_CHAR_ABILITY_GET_COST       = 8,
+    HOOK_FUNC_CHAR_CAN_USE_ABILITY        = 9,
+    HOOK_FUNC_ITEM_REMOVE                 = 10,
+    HOOK_FUNC_PARTY_ADD_ZENNY             = 11,
+    HOOK_FUNC_PARTY_SPEND_ZENNY           = 12,
+    HOOK_FUNC_BATTLE_BUILD_TURN_ORDER     = 13,
+    HOOK_FUNC_BATTLE_CHOOSE_ENEMY_ACTION  = 14,
+    HOOK_FUNC_BATTLE_GIVE_PARTY_EXP       = 15,
+    HOOK_FUNC_BATTLE_REBUILD_FORM_BATTLER = 16
 };
 
 /* End of the generated hook ids. */
@@ -294,6 +304,17 @@ enum HookSortOrder {
  * built from mod data; the retail bytes are never written. The default is the record itself. */
 #ifndef HOOK_ROW
 #define HOOK_ROW(id, row, index) (row)
+#endif
+
+/* Redirects a static data table base pointer (items, weapons, armors, spells, enemies, shops, masters)
+ * so the host can substitute expanded or mod-patched tables without call-site churn. */
+#ifndef HOOK_TABLE_BASE
+#define HOOK_TABLE_BASE(name, default_ptr) (default_ptr)
+#endif
+
+/* Overrides a core gameplay cap (hp, ap, damage, zenny, level, stack); default is retail. */
+#ifndef HOOK_CAP
+#define HOOK_CAP(name, default_val) (default_val)
 #endif
 
 /* Function-level interception: returns early with handler's result when active.

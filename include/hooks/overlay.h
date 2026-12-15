@@ -5,7 +5,7 @@
 #include "platform/types.h"
 
 #if MATCHING && (defined(HOOK_EMI_LOAD_ENTRY) || defined(HOOK_AREA_LOAD_REF) || defined(HOOK_WORLD_MAP_REF) || \
-                 defined(HOOK_COPY_KERNEL_ENTRY))
+                 defined(HOOK_COPY_KERNEL_ENTRY) || defined(HOOK_OVERLAY_DISPATCH))
 #error "Host overlay hooks are invalid in a matching build"
 #endif
 
@@ -27,6 +27,10 @@
 
 #ifndef HOOK_COPY_KERNEL_ENTRY
 #define HOOK_COPY_KERNEL_ENTRY ((uptr)0)
+#endif
+
+#ifndef HOOK_OVERLAY_DISPATCH
+#define HOOK_OVERLAY_DISPATCH(overlay_id, fn) (fn)
 #endif
 
 #endif /* HOOKS_OVERLAY_H */

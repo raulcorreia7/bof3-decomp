@@ -20,6 +20,7 @@ MATCH void Battle_BuildTurnOrder(void) {
     s32        mode;
     u8*        ability_mode;
 
+    HOOK_FUNC_VOID(HOOK_FUNC_BATTLE_BUILD_TURN_ORDER);
     total   = 0;
     maximum = 0;
     for (count = 0; count < PARTY_SLOT_COUNT; count++) {

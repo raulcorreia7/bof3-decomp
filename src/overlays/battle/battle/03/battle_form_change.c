@@ -123,6 +123,7 @@ MATCH void Battle_RebuildFormBattler(void) {
     u8           facing;
     u8           i;
 
+    HOOK_FUNC_VOID(HOOK_FUNC_BATTLE_REBUILD_FORM_BATTLER);
     if (!EMI_IsReady()) {
         return;
     }

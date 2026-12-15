@@ -285,14 +285,14 @@ MATCH void Shop_BuyChooseItem(void) {
         g_ShopItemPrice    = HOOK_VALUE(
             HOOK_PRICE_BUY, Shop_ApplyPercent(Item_GetPrice(g_ShopItemCategory, g_ShopItemId), g_ShopPricePercent),
             g_ShopItemCategory, g_ShopItemId);
-        PORT(if (g_ShopItemPrice <= 0) { g_ShopItemCountMax = 99; } else)
+        PORT(if (g_ShopItemPrice <= 0) { g_ShopItemCountMax = HOOK_CAP(stack, 99); } else)
         g_ShopItemCountMax = g_SaveData.zenny / (u32)g_ShopItemPrice;
         held = Item_Count(g_ShopItemCategory, g_ShopItemId, 0) + Item_Count(g_ShopItemCategory, g_ShopItemId, 1);
         if ((u8)held >= 100) {
             g_ShopItemCount    = 0;
             g_ShopItemCountMax = 0;
-        } else if ((u8)(99 - held) < (u32)g_ShopItemCountMax) {
-            g_ShopItemCountMax = (u8)(99 - held);
+        } else if ((u8)(HOOK_CAP(stack, 99) - held) < (u32)g_ShopItemCountMax) {
+            g_ShopItemCountMax = (u8)(HOOK_CAP(stack, 99) - held);
             if (g_ShopItemCountMax != 0) {
                 g_ShopItemCount = 1;
             } else {
@@ -867,8 +867,8 @@ MATCH void Shop_SellConfirm(void) {
             wallet  = &g_SaveData.zenny;
             price   = *wallet + g_ShopItemCount * g_ShopItemPrice;
             *wallet = price;
-            if (price > HOOK_VALUE(HOOK_LIMIT_ZENNY, 9999999)) {
-                *wallet = HOOK_VALUE(HOOK_LIMIT_ZENNY, 9999999);
+            if (price > HOOK_VALUE(HOOK_LIMIT_ZENNY, HOOK_CAP(zenny, 9999999))) {
+                *wallet = HOOK_VALUE(HOOK_LIMIT_ZENNY, HOOK_CAP(zenny, 9999999));
             }
             stock = g_ItemCategoryCounts[g_ShopItemCategory] + g_ShopStockIndex;
             *stock -= g_ShopItemCount;

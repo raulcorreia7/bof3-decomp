@@ -129,6 +129,7 @@ MATCH void Battle_RequestScriptForEnemy(u32 enemy_index, u32 script_index) {
 MATCH void Battle_ChooseEnemyAction(u8 battler) {
     EnemyBattler* enemy;
 
+    HOOK_FUNC_VOID(HOOK_FUNC_BATTLE_CHOOSE_ENEMY_ACTION, battler);
     g_Battle.action_type = HOOK_VALUE(
         HOOK_ENEMY_ACTION,
         (g_BattleAIActionSlots[g_BattleEnemyBattlers[battler].choice_ai] >> (RANDOM_MASK(3) * 2)) & 3, battler + 3);

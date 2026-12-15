@@ -10,6 +10,7 @@
 
 #include "types.h"
 #include "game/records.h"
+#include "hooks/mods.h"
 
 /* Difficulty is the high nibble; the low two bits are the AbilityType. */
 #define ABILITY_SKILL(difficulty, ability_type) (((difficulty) << 4) | (ability_type))
@@ -364,5 +365,7 @@ typedef enum AbilityId {
 
 /* D_801CA70C */
 extern volatile Ability g_Abilities[];
+
+#define g_Abilities ((volatile Ability*)HOOK_TABLE_BASE(spells, (g_Abilities)))
 
 #endif

@@ -119,43 +119,43 @@ MATCH static void Battle_ScaleEnemyStat(EnemyBattler* battler, s32 rate_type, s3
             return;
         case 2:
             value = enemy->base.power * (scale = percent * 100) / 1000;
-            if (value < 0x3E8U) {
+            if (value < HOOK_CAP(stat, 0x3E7U) + 1) {
                 enemy->base.power = value;
                 return;
             }
-            enemy->base.power = 0x3E7U;
+            enemy->base.power = HOOK_CAP(stat, 0x3E7U);
             return;
         case 3:
             value = enemy->base.defense * (scale = percent * 100) / 1000;
-            if (value < 0x3E8U) {
+            if (value < HOOK_CAP(stat, 0x3E7U) + 1) {
                 enemy->base.defense = value;
                 return;
             }
-            enemy->base.defense = 0x3E7U;
+            enemy->base.defense = HOOK_CAP(stat, 0x3E7U);
             return;
         case 4:
             value = enemy->base.agility * (scale = percent * 100) / 1000;
-            if (value < 0x3E8U) {
+            if (value < HOOK_CAP(stat, 0x3E7U) + 1) {
                 enemy->base.agility = value;
                 return;
             }
-            enemy->base.agility = 0x3E7U;
+            enemy->base.agility = HOOK_CAP(stat, 0x3E7U);
             return;
         case 5:
             value = enemy->base.intelligence * (scale = percent * 100) / 1000;
-            if (value < 0x3E8U) {
+            if (value < HOOK_CAP(stat, 0x3E7U) + 1) {
                 enemy->base.intelligence = value;
                 return;
             }
-            enemy->base.intelligence = 0x3E7U;
+            enemy->base.intelligence = HOOK_CAP(stat, 0x3E7U);
             return;
         case 6:
             value = enemy->level * percent * (scale = percent * 100) / 1000;
-            if (value < 0x3E8U) {
+            if (value < HOOK_CAP(enemy_level, 0x3E7U) + 1) {
                 enemy->level = value;
                 return;
             }
-            enemy->level = 0x3E7U;
+            enemy->level = HOOK_CAP(enemy_level, 0x3E7U);
             return;
         default:
             return;

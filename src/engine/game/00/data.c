@@ -2,6 +2,15 @@
 #include "hooks/overlay.h"
 #include "match/scene.h"
 
+#undef g_Items
+#undef g_VitalItems
+#undef g_Weapons
+#undef g_Armors
+#undef g_Accessories
+#undef g_Abilities
+#undef g_GameShopStock
+#undef g_LevelGrowth
+
 /* Game front-end data, 0x801C7AC0..0x801CD958, in retail order. */
 
 /* D_801C7AC0 */

@@ -200,10 +200,10 @@ MATCH s16 Battle_CalcDamage(u8 attacker_slot, u8 target_slot, u16 element_id) {
         damage = 0;
     }
     damage = HOOK_VALUE(HOOK_DAMAGE, damage, attacker_slot, target_slot, element_id);
-    if (damage >= HOOK_VALUE(HOOK_LIMIT_DAMAGE, 9999) + 1) {
-        damage = HOOK_VALUE(HOOK_LIMIT_DAMAGE, 9999);
+    if (damage >= HOOK_VALUE(HOOK_LIMIT_DAMAGE, HOOK_CAP(damage, 9999)) + 1) {
+        damage = HOOK_VALUE(HOOK_LIMIT_DAMAGE, HOOK_CAP(damage, 9999));
     }
-    CLAMP_MIN(damage, -HOOK_VALUE(HOOK_LIMIT_DAMAGE, 9999));
+    CLAMP_MIN(damage, -HOOK_VALUE(HOOK_LIMIT_DAMAGE, HOOK_CAP(damage, 9999)));
     return damage;
 }
 
