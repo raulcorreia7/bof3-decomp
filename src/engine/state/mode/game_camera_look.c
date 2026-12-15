@@ -48,7 +48,7 @@ MATCH void Game_ReturnFromBattle(void) {
         g_Battle.outcome.options = 0;
         g_Battle.encounter       = BATTLE_ENC_RANDOM;
         Area_EncounterRollThreshold(0);
-        func_801C2018();
+        Game_UpdatePostBattleProgress();
         (void)HOOK_EVENT(HOOK_FAIRY_TICK);
         changed = 1;
     }
@@ -72,7 +72,8 @@ MATCH void Game_CameraLookUpdate(void) {
     Area_RunLoadingFrame();
 }
 
-MATCH static void func_801981B4(void) {
+/* func_801981B4 */
+MATCH static void Game_CameraLookStep(void) {
     Game_CameraOrbitByPad();
 }
 
