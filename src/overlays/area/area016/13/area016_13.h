@@ -67,6 +67,10 @@ void Area_Update(void);
 void Area_SlideHUDBannerLeft(void);
 /* func_801F36D0 */
 void Area_SetScreenBottom(void);
+/* func_801F34A0 */
+void Area_RunStepAndSubStep(void);
+/* func_801F3750 */
+void Area_RaiseHUDBanner(void);
 /* func_801F3828 */
 void Area_HoldHUDBanner(void);
 /* func_801F3928 */

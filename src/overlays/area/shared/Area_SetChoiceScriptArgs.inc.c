@@ -1,5 +1,5 @@
 /* func_801F2C04 */
-MATCH void Area_StoreChoiceScriptArgs(void) {
+MATCH void Area_SetChoiceScriptArgs(void) {
     Actor* record;
 
     record = g_ScriptActor;

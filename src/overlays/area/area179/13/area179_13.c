@@ -116,4 +116,4 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSteps,
                        NULL,
                        &g_AreaSteps[29],
-                       Area_FairyVillageDisarmReturn};
+                       Area_FairyVillageResetReturn};

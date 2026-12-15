@@ -51,7 +51,7 @@ void FairySinger_AnswerHearSong(void);
 void Area_QueueSelectEffect(void);
 void Area_PinActorToScrollX(void);
 /* func_801F32D8 */
-void Area_FairyVillageDisarmReturn(void);
+void Area_FairyVillageResetReturn(void);
 
 /* func_801F3378 */
 s32 Area_FairyVillageCheckEventCell(u16 handler_x, u16 handler_y);
