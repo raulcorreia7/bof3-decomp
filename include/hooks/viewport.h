@@ -5,7 +5,7 @@
 #include "platform/types.h"
 
 #if MATCHING && (DECOMP_FEATURE_WIDESCREEN || defined(HOOK_VIEWPORT_LEFT) || defined(HOOK_VIEWPORT_RIGHT) || \
-                 defined(DECOMP_WS_RING_INSET))
+                 defined(HOOK_VIEWPORT_PANORAMA) || defined(DECOMP_WS_RING_INSET))
 #error "Host viewport hooks are invalid in a matching build"
 #endif
 
@@ -16,6 +16,7 @@
 
 #undef HOOK_VIEWPORT_LEFT
 #undef HOOK_VIEWPORT_RIGHT
+#undef HOOK_VIEWPORT_PANORAMA
 #define HOOK_VIEWPORT_LEFT()                             (0)
 #define HOOK_VIEWPORT_RIGHT()                            (SCREEN_WIDTH)
 #define HOOK_VIEWPORT_WIDTH()                            (SCREEN_WIDTH)
