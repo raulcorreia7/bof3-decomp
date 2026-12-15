@@ -10,7 +10,6 @@ static u8   Boss_RunBattleEvent(u32 mode);
 static void Boss_ChooseBattleEnding(void);
 static void Boss_EndBattle(void);
 static void Boss_InitLowerLayer(void);
-/* Boss_SyncLowerLayer */
 static void Boss_SyncLowerLayer(void);
 static void Boss_InitUpperLayer(void);
 static void Boss_SyncUpperLayer(void);
@@ -366,7 +365,6 @@ MATCH static void Boss_InitLowerLayer(void) {
     SELF(PartyMember)->header.step++;
 }
 
-/* Boss_SyncLowerLayer */
 /* func_800C27E8 */
 MATCH static void Boss_SyncLowerLayer(void) {
     Boss055ScriptIds scripts;

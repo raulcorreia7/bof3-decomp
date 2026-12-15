@@ -62,7 +62,6 @@ MATCH static void Boss_DropCharredBody(void) {
     Script_AnimStepLoop();
 }
 
-/* Boss_StepScriptAnimation */
 /* func_800C1B9C */
 MATCH static void Boss_StepScriptAnimation(void) {
     Script_AnimStepLoop();

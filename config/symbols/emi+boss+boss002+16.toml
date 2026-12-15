@@ -12,7 +12,7 @@ Boss_EndFleeAnim = { addr = 0x800C191C, type = "func", source = "Advances the Mt
 Boss_EnemyScriptMode = { addr = 0x800C19C8, type = "func", source = "enemy script mode handler of the boss's first enemy, the routine Boss_InitEnemyScript passes to Boss_StartEnemyScript" }
 Boss_TriggerRetreat = { addr = 0x800C1A00, type = "func", source = "Forces Nue into an escape action with a howl when marked to retreat." }
 Boss_CheckRetreatHP = { addr = 0x800C1A4C, type = "func", source = "Flags Nue's retreat when remaining HP drops to a quarter of max HP." }
-Boss_EnemyScriptIdle2 = { addr = 0x800C1AA0, type = "func", source = "empty" }
+Boss_MtGlausNueScriptIdle2 = { addr = 0x800C1AA0, type = "func", source = "empty" }
 Boss_RunNueCaveMode = { addr = 0x800C1AA8, type = "func", source = "body runs the table the task mode byte selects; it belongs to the boss's enemy 2, numbered by the image's run-mode routines in address order" }
 Boss_InitNueCaveScript = { addr = 0x800C1AEC, type = "func", source = "body points the enemy at its script, mode handler and steps (Boss_StartEnemyScript)" }
 Boss_RunNueCaveHitStep = { addr = 0x800C1B44, type = "func", source = "body runs the table the task step byte selects; it belongs to the boss's enemy 2, numbered by the image's run-mode routines in address order" }

@@ -39,7 +39,6 @@ MATCH static void Boss_StartDeath(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/boss/shared/Boss_EnemyScriptMode.inc.c"
 
-/* Boss_EmitaiClearAction */
 /* func_800C19C4 */
 MATCH static void Boss_EmitaiClearAction(void) {
     g_Battle.action_type = BATTLE_ACTION_NONE;
@@ -49,9 +48,8 @@ MATCH static void Boss_EmitaiClearAction(void) {
 MATCH void Boss_DoNothing(void) {
 }
 
-/* Boss_EnemyScriptIdle2 */
 /* func_800C19DC */
-MATCH static void Boss_EnemyScriptIdle2(void) {
+MATCH static void Boss_EmitaiScriptIdle2(void) {
 }
 
 /* func_800C19E4 */
@@ -158,7 +156,7 @@ Callback g_BossStepHandlers[6] = {Battle_EnemyEnterStep1,   Battle_EnemyUpdateDa
                                   Battle_EnemyUpdateRecoil, Boss_StartDeath,          Battle_EnemyRunHPChange};
 
 /* D_800C1D20 */
-Callback g_BossEnemyScriptModeHandlers[3] = {Boss_EmitaiClearAction, Boss_DoNothing, Boss_EnemyScriptIdle2};
+Callback g_BossEnemyScriptModeHandlers[3] = {Boss_EmitaiClearAction, Boss_DoNothing, Boss_EmitaiScriptIdle2};
 
 /* D_800C1D2C */
 Callback g_BossGolemModeHandlers[12] = {

@@ -5,8 +5,8 @@ Boss_RunMode = { addr = 0x800C1804, type = "func", source = "body runs the table
 Boss_InitStallionScript = { addr = 0x800C1848, type = "func", source = "body points the enemy at its script, mode handler and steps (Boss_StartEnemyScript)" }
 Boss_EnemyScriptMode = { addr = 0x800C18A0, type = "func", source = "same body as the named Boss_EnemyScriptMode" }
 Boss_DoNothing = { addr = 0x800C18D8, type = "func", source = "empty body" }
-Boss_EnemyScriptIdle1 = { addr = 0x800C18E0, type = "func", source = "empty body" }
-Boss_EnemyScriptIdle2 = { addr = 0x800C18E8, type = "func", source = "empty body" }
+Boss_StallionScriptIdle1 = { addr = 0x800C18E0, type = "func", source = "empty body" }
+Boss_StallionScriptIdle2 = { addr = 0x800C18E8, type = "func", source = "empty body" }
 Boss_RunSample10Mode = { addr = 0x800C18F0, type = "func", source = "Dispatches the partner boss's battle mode handlers." }
 Boss_InitSample10Script = { addr = 0x800C1934, type = "func", source = "First entry of the enemy handler table: points the enemy battler at the boss's script and step handlers, sets its sound ids and starts the script loop." }
 Boss_RunSample10Script = { addr = 0x800C1998, type = "func", source = "Dispatches the partner boss's script mode handlers." }

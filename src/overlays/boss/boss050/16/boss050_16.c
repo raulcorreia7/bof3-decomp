@@ -19,7 +19,6 @@ MATCH static void Boss_InitEnemyAction(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/boss/shared/Boss_EnemyScriptMode.inc.c"
 
-/* Boss_EnemyScriptIdle0 */
 /* func_800C18F0 */
 MATCH static void Boss_EnemyScriptIdle0(void) {
 }

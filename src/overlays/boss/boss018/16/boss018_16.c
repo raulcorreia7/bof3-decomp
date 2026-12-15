@@ -107,7 +107,6 @@ MATCH static void Boss_RedirectCawerTarget(void) {
 MATCH void Boss_CawerScriptIdle1(void) {
 }
 
-/* Boss_CawerScriptIdle2 */
 /* func_800C1B7C */
 MATCH static void Boss_CawerScriptIdle2(void) {
 }
@@ -228,11 +227,11 @@ MATCH static void Boss_ShakeDodai(void) {
 }
 
 /* func_800C2064 */
-MATCH static void Boss_DodaiShakeIdle1(void) {
+MATCH static void Boss_DodaiShakeStepIdle1(void) {
 }
 
 /* func_800C206C */
-MATCH static void Boss_DodaiShakeIdle2(void) {
+MATCH static void Boss_DodaiShakeStepIdle2(void) {
 }
 
 /* func_800C2074 */
@@ -616,7 +615,7 @@ Callback g_BossDodaiHitStepHandlers[6] = {Battle_EnemyEnterStep1,   Battle_Enemy
                                           Battle_EnemyUpdateRecoil, Boss_CollapseDodai,       Battle_EnemyRunHPChange};
 
 /* D_800C2DAC */
-Callback g_BossDodaiShakeStepHandlers[3] = {Boss_ShakeDodai, Boss_DodaiShakeIdle1, Boss_DodaiShakeIdle2};
+Callback g_BossDodaiShakeStepHandlers[3] = {Boss_ShakeDodai, Boss_DodaiShakeStepIdle1, Boss_DodaiShakeStepIdle2};
 /* D_800C2DB8 */
 Callback g_BossDodaiScriptHandlers[3]    = {Boss_ClearAction, Boss_PlayDodaiHitSE, Boss_DodaiScriptIdle2};
 

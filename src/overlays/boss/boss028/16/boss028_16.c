@@ -40,9 +40,8 @@ MATCH void Boss_SpawnDropEffect(void) {
     }
 }
 
-/* Boss_StepIdle2 */
 /* func_800C1A08 */
-MATCH static void Boss_StepIdle2(void) {
+MATCH static void Boss_DropStepIdle2(void) {
 }
 
 /* func_800C1A10 */
@@ -241,7 +240,7 @@ Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript,      Battle_EnemyDoNoth
                                    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,  Battle_EnemyReact};
 
 /* D_800C2184 */
-Callback g_BossStepHandlers[3]            = {Boss_StartDropAttack, Boss_SpawnDropEffect, Boss_StepIdle2};
+Callback g_BossStepHandlers[3]            = {Boss_StartDropAttack, Boss_SpawnDropEffect, Boss_DropStepIdle2};
 /* D_800C2190 */
 Callback g_BossDropHitStepHandlers[2]     = {Boss_ApplyPartyHit, Boss_RaiseEffectPlaying};
 /* D_800C2198 */

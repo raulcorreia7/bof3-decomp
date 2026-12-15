@@ -31,8 +31,8 @@ Boss_RunDodaiHitStep = { addr = 0x800C1EE4, type = "func", source = "dispatches 
 Boss_CollapseDodai = { addr = 0x800C1F28, type = "func", source = "Collapses the defeated barrier's map tiles and resamples ground height." }
 Boss_RunDodaiShakeStep = { addr = 0x800C1FF8, type = "func", source = "body runs the table the task step byte selects" }
 Boss_ShakeDodai = { addr = 0x800C203C, type = "func", source = "Jitters the barrier vertically on odd frames." }
-Boss_DodaiShakeIdle1 = { addr = 0x800C2064, type = "func", source = "empty body" }
-Boss_DodaiShakeIdle2 = { addr = 0x800C206C, type = "func", source = "empty body" }
+Boss_DodaiShakeStepIdle1 = { addr = 0x800C2064, type = "func", source = "empty body" }
+Boss_DodaiShakeStepIdle2 = { addr = 0x800C206C, type = "func", source = "empty body" }
 Boss_RunDodaiScript = { addr = 0x800C2074, type = "func", source = "Dispatches the barrier's script mode handlers." }
 Boss_ClearAction = { addr = 0x800C20AC, type = "func", source = "sets action_type to BATTLE_ACTION_NONE" }
 Boss_PlayDodaiHitSE = { addr = 0x800C20BC, type = "func", source = "Queues a random impact sound effect when a barrier takes damage." }

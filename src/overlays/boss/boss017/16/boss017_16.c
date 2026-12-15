@@ -45,11 +45,11 @@ MATCH static void Boss_EnemyScriptIdle2(void) {
 }
 
 /* func_800C19B4 */
-MATCH static void Boss_IdleStep1(void) {
+MATCH static void Boss_UnusedStub0(void) {
 }
 
 /* func_800C19BC */
-MATCH static void Boss_IdleStep2(void) {
+MATCH static void Boss_UnusedStub1(void) {
 }
 
 /* Shared code, placed here for link order. */

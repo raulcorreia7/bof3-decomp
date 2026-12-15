@@ -26,9 +26,8 @@ MATCH static void Boss_SpawnStrikeEffect(void) {
     work->header.step++;
 }
 
-/* Boss_StepIdle1 */
 /* func_800C1984 */
-MATCH static void Boss_StepIdle1(void) {
+MATCH static void Boss_StrikeStepIdle1(void) {
 }
 
 /* func_800C198C */
@@ -51,7 +50,6 @@ MATCH static void Boss_DoNothing(void) {
 MATCH static void Boss_EnemyScriptIdle1(void) {
 }
 
-/* Boss_EnemyScriptIdle2 */
 /* func_800C1A0C */
 MATCH static void Boss_EnemyScriptIdle2(void) {
 }
@@ -173,6 +171,6 @@ Callback g_BossModeHandlers[12] = {Boss_SetEnemyScript,       Battle_EnemyDoNoth
 #include "shared/Effect_StartPlaying.inc.c"
 
 /* D_800C1DF4 */
-Callback g_BossStepHandlers[2]            = {Boss_SpawnStrikeEffect, Boss_StepIdle1};
+Callback g_BossStepHandlers[2]            = {Boss_SpawnStrikeEffect, Boss_StrikeStepIdle1};
 /* D_800C1DFC */
 Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_EnemyScriptIdle1, Boss_EnemyScriptIdle2};

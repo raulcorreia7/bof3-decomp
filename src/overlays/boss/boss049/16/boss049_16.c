@@ -28,11 +28,11 @@ MATCH void Boss_DoNothing(void) {
 }
 
 /* func_800C18EC */
-MATCH void Boss_EnemyScriptIdle1(void) {
+MATCH void Boss_Sample7ScriptIdle1(void) {
 }
 
 /* func_800C18F4 */
-MATCH void Boss_EnemyScriptIdle2(void) {
+MATCH void Boss_Sample7ScriptIdle2(void) {
 }
 
 /* func_800C18FC */
@@ -50,7 +50,6 @@ MATCH static void Boss_RunManmoScript(s32 mode) {
     g_BossManmoScriptHandlers[(u8)mode]();
 }
 
-/* Boss_ManmoScriptIdle0 */
 /* func_800C19DC */
 MATCH void Boss_ManmoScriptIdle0(void) {
 }
@@ -119,7 +118,7 @@ Callback g_BossModeHandlers[12] = {Boss_InitSample7Script,    Battle_EnemyDoNoth
                                    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       Battle_EnemyReact};
 
 /* D_800C1B60 */
-Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_EnemyScriptIdle1, Boss_EnemyScriptIdle2};
+Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_Sample7ScriptIdle1, Boss_Sample7ScriptIdle2};
 
 /* D_800C1B6C */
 Callback g_BossManmoModeHandlers[12] = {

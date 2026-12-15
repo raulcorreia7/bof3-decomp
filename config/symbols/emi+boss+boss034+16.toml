@@ -14,9 +14,9 @@ Boss_StartHumanForm = { addr = 0x800C1C44, type = "func", source = "Switches Mik
 Boss_EndMikbaDefeat = { addr = 0x800C1CBC, type = "func", source = "Marks Mikba defeated once the return archive finishes loading." }
 Boss_StepScriptAnimation = { addr = 0x800C1D40, type = "func", source = "Same body as the copies of Actor_StepScriptAnimation in 12 images: Calls Script_AnimStepLoop." }
 Boss_EnemyScriptMode = { addr = 0x800C1D60, type = "func", source = "same body as the named Boss_EnemyScriptMode" }
-Boss_EnemyScriptIdle0 = { addr = 0x800C1D98, type = "func", source = "empty" }
+Boss_MikbaScriptIdle0 = { addr = 0x800C1D98, type = "func", source = "empty" }
 Boss_DoNothing = { addr = 0x800C1DA0, type = "func", source = "empty body" }
-Boss_EnemyScriptIdle2 = { addr = 0x800C1DA8, type = "func", source = "empty body" }
+Boss_MikbaScriptIdle2 = { addr = 0x800C1DA8, type = "func", source = "empty body" }
 Boss_RunSample3Mode = { addr = 0x800C1DB0, type = "func", source = "body runs the table the task mode byte selects; it belongs to the boss's enemy 2, numbered by the image's run-mode routines in address order" }
 Boss_InitSample3Script = { addr = 0x800C1DF4, type = "func", source = "body is Boss_StartEnemyScriptAction: the enemy script plus its own action mode" }
 Boss_RunSample3Script = { addr = 0x800C1E58, type = "func", source = "same body as the named Boss_EnemyScriptMode" }

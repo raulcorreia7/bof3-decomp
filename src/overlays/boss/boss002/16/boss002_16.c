@@ -84,7 +84,7 @@ MATCH static void Boss_CheckRetreatHP(void) {
 }
 
 /* func_800C1AA0 */
-MATCH static void Boss_EnemyScriptIdle2(void) {
+MATCH static void Boss_MtGlausNueScriptIdle2(void) {
 }
 
 /* func_800C1AA8 */
@@ -253,7 +253,7 @@ Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript,   Battle_EnemyDoNothing
 /* D_800C1FEC */
 Callback g_BossStepHandlers[2]            = {Boss_StartFleeAnim, Boss_EndFleeAnim};
 /* D_800C1FF4 */
-Callback g_BossEnemyScriptModeHandlers[3] = {Boss_TriggerRetreat, Boss_CheckRetreatHP, Boss_EnemyScriptIdle2};
+Callback g_BossEnemyScriptModeHandlers[3] = {Boss_TriggerRetreat, Boss_CheckRetreatHP, Boss_MtGlausNueScriptIdle2};
 
 /* D_800C2000 */
 Callback g_BossNueCaveModeHandlers[12] = {

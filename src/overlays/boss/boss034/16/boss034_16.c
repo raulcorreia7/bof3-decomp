@@ -121,7 +121,6 @@ MATCH static void Boss_EndMikbaDefeat(void) {
     }
 }
 
-/* Boss_StepScriptAnimation */
 /* func_800C1D40 */
 MATCH void Boss_StepScriptAnimation(void) {
     Script_AnimStepLoop();
@@ -132,7 +131,7 @@ MATCH void Boss_StepScriptAnimation(void) {
 #include "overlays/boss/shared/Boss_EnemyScriptMode.inc.c"
 
 /* func_800C1D98 */
-MATCH static void Boss_EnemyScriptIdle0(void) {
+MATCH static void Boss_MikbaScriptIdle0(void) {
 }
 
 /* func_800C1DA0 */
@@ -140,7 +139,7 @@ MATCH void Boss_DoNothing(void) {
 }
 
 /* func_800C1DA8 */
-MATCH static void Boss_EnemyScriptIdle2(void) {
+MATCH static void Boss_MikbaScriptIdle2(void) {
 }
 
 /* func_800C1DB0 */
@@ -352,7 +351,7 @@ Callback g_BossSpinDefeatHandlers[7]      = {Boss_WaitDefeatAnim,     Boss_TickD
                                              Boss_StepSpinEffect,     Boss_StartHumanForm,      Boss_EndMikbaDefeat,
                                              Boss_StepScriptAnimation};
 /* D_800C2730 */
-Callback g_BossEnemyScriptModeHandlers[3] = {Boss_EnemyScriptIdle0, Boss_DoNothing, Boss_EnemyScriptIdle2};
+Callback g_BossEnemyScriptModeHandlers[3] = {Boss_MikbaScriptIdle0, Boss_DoNothing, Boss_MikbaScriptIdle2};
 
 /* D_800C273C */
 Callback g_BossSample3ModeHandlers[12] = {

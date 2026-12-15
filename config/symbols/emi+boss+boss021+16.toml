@@ -10,7 +10,7 @@ Boss_StartDeath = { addr = 0x800C18FC, type = "func", source = "requests the def
 Boss_EnemyScriptMode = { addr = 0x800C198C, type = "func", source = "same body as the named Boss_EnemyScriptMode" }
 Boss_EmitaiClearAction = { addr = 0x800C19C4, type = "func", source = "Clears the queued battle action in boss021 (Emitai, ident bosses.tsv)." }
 Boss_DoNothing = { addr = 0x800C19D4, type = "func", source = "empty body" }
-Boss_EnemyScriptIdle2 = { addr = 0x800C19DC, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
+Boss_EmitaiScriptIdle2 = { addr = 0x800C19DC, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Boss_RunGolemMode = { addr = 0x800C19E4, type = "func", source = "body runs the table the task mode byte selects; it belongs to the boss's enemy 2, numbered by the image's run-mode routines in address order" }
 Boss_InitGolemScript = { addr = 0x800C1A28, type = "func", source = "body points the enemy at its script, mode handler and steps (Boss_StartEnemyScript)" }
 Boss_RunGolemScript = { addr = 0x800C1A80, type = "func", source = "same body as the named Boss_EnemyScriptMode" }

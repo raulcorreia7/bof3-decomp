@@ -127,7 +127,6 @@ MATCH static void Boss_ShrinkDefeatBody(void) {
     SELF(PartyMember)->scale.y = 0;
 }
 
-/* Boss_StepScriptAnimation */
 /* func_800C1C68 */
 MATCH void Boss_StepScriptAnimation(void) {
     Script_AnimStepLoop();

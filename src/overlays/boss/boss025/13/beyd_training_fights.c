@@ -164,7 +164,6 @@ MATCH static void Boss_BeydSelectTarget(void) {
     g_Battle.target_selector = 4;
 }
 
-/* Boss_BeydDuelScriptIdle1 */
 /* func_800C1D78 */
 MATCH static void Boss_BeydDuelScriptIdle1(void) {
 }

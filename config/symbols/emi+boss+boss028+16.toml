@@ -7,7 +7,7 @@ Boss_InitEnemyScript = { addr = 0x800C1848, type = "func", source = "body points
 Boss_RunStep = { addr = 0x800C18A0, type = "func", source = "body runs the table the task step byte selects" }
 Boss_StartDropAttack = { addr = 0x800C18E4, type = "func", source = "Loads the drop attack delay, requests script 2, and advances step." }
 Boss_SpawnDropEffect = { addr = 0x800C1950, type = "func", source = "Plays the launch sound and spawns the falling body-slam effect." }
-Boss_StepIdle2 = { addr = 0x800C1A08, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
+Boss_DropStepIdle2 = { addr = 0x800C1A08, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Boss_RunDropHitStep = { addr = 0x800C1A10, type = "func", source = "body runs the table the task step byte selects" }
 Boss_ApplyPartyHit = { addr = 0x800C1A54, type = "func", source = "Selects the impact animation and marks the party side damaged." }
 Boss_RaiseEffectPlaying = { addr = 0x800C1AA0, type = "func", source = "raises BATTLE_STATE_EFFECT_PLAYING and runs Battle_TriggerCritical and func_801E567C when func_801E30F8 is ready in boss028" }

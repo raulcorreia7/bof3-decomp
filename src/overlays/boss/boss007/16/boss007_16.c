@@ -24,13 +24,12 @@ MATCH static void Boss_InitWorkerScript(void) {
 MATCH void Boss_DoNothing(void) {
 }
 
-/* Boss_EnemyScriptIdle1 */
 /* func_800C18FC */
-MATCH void Boss_EnemyScriptIdle1(void) {
+MATCH void Boss_WorkerScriptIdle1(void) {
 }
 
 /* func_800C1904 */
-MATCH static void Boss_EnemyScriptIdle2(void) {
+MATCH static void Boss_WorkerScriptIdle2(void) {
 }
 
 /* func_800C190C */
@@ -176,7 +175,7 @@ Callback g_BossModeHandlers[12] = {Boss_InitWorkerScript,     Battle_EnemyDoNoth
                                    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       Battle_EnemyReact};
 
 /* D_800C1DD0 */
-Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_EnemyScriptIdle1, Boss_EnemyScriptIdle2};
+Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_WorkerScriptIdle1, Boss_WorkerScriptIdle2};
 
 /* D_800C1DDC */
 Callback g_BossOperatorModeHandlers[12] = {

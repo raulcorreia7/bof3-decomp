@@ -23,9 +23,8 @@ MATCH static void Boss_InitGaistScript(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/boss/shared/Boss_EnemyScriptMode.inc.c"
 
-/* Boss_EnemyScriptIdle0 */
 /* func_800C18FC */
-MATCH void Boss_EnemyScriptIdle0(void) {
+MATCH void Boss_GaistScriptIdle0(void) {
 }
 
 /* func_800C1904 */
@@ -180,7 +179,7 @@ Callback g_BossModeHandlers[12] = {Boss_InitGaistScript,      Battle_EnemyDoNoth
                                    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       Battle_EnemyReact};
 
 /* D_800C1D5C */
-Callback g_BossEnemyScriptModeHandlers[3] = {Boss_EnemyScriptIdle0, Boss_DoNothing, Boss_ClearWindowBusy};
+Callback g_BossEnemyScriptModeHandlers[3] = {Boss_GaistScriptIdle0, Boss_DoNothing, Boss_ClearWindowBusy};
 
 /* D_800C1D68 */
 Callback g_BossTorchModeHandlers[12] = {

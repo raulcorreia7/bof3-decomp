@@ -38,7 +38,6 @@ MATCH void Boss_StartDeath(void) {
 MATCH static void Boss_DoNothing(void) {
 }
 
-/* Boss_EnemyScriptIdle1 */
 /* func_800C19C4 */
 MATCH static void Boss_EnemyScriptIdle1(void) {
 }

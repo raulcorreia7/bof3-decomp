@@ -17,7 +17,7 @@ extern Callback g_BossScyllaCharybdisModeHandlers[];
 extern Callback g_BossScyllaCharybdisScriptHandlers[];
 
 void Boss_DoNothing(void);
-void Boss_EnemyScriptIdle1(void);
-void Boss_EnemyScriptIdle2(void);
+void Boss_GisshanScriptIdle1(void);
+void Boss_GisshanScriptIdle2(void);
 
 #endif

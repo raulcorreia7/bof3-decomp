@@ -13,8 +13,8 @@ extern Callback g_BossHugeSlugModeHandlers[];
 extern Callback g_BossHugeSlugScriptHandlers[];
 
 void Boss_DoNothing(void);
-void Boss_EnemyScriptIdle1(void);
-void Boss_EnemyScriptIdle2(void);
+void Boss_Sample2ScriptIdle1(void);
+void Boss_Sample2ScriptIdle2(void);
 void Boss_HugeSlugScriptIdle0(void);
 void Boss_HugeSlugScriptIdle2(void);
 

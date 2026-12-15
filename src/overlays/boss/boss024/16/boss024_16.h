@@ -19,8 +19,8 @@ extern Callback g_BossSample10ScriptHandlers[];
 /* The enemy-work mode dispatch each installer publishes at script_handler. */
 
 void Boss_DoNothing(void);
-void Boss_EnemyScriptIdle1(void);
-void Boss_EnemyScriptIdle2(void);
+void Boss_StallionScriptIdle1(void);
+void Boss_StallionScriptIdle2(void);
 void Boss_Sample10ScriptIdle0(void);
 void Boss_Sample10ScriptIdle1(void);
 void Boss_Sample10ScriptIdle2(void);

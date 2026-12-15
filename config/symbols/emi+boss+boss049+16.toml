@@ -4,8 +4,8 @@ Boss_RunMode = { addr = 0x800C1804, type = "func", source = "body runs the table
 Boss_InitSample7Script = { addr = 0x800C1848, type = "func", source = "Sets up the current boss enemy of boss049: points its script at D_800C1B1C, its mode handler (member 0xE4) at func_800C18AC and its action table (member 0xE8) at D_800C1B28, flags BATTLER_ACTION_OWN_MODE, sets header.mode (byte 0x01) to 2 and runs Script_AnimStepLoop." }
 Boss_EnemyScriptMode = { addr = 0x800C18AC, type = "func", source = "Dispatches the main boss's script mode handlers." }
 Boss_DoNothing = { addr = 0x800C18E4, type = "func", source = "empty body" }
-Boss_EnemyScriptIdle1 = { addr = 0x800C18EC, type = "func", source = "empty body" }
-Boss_EnemyScriptIdle2 = { addr = 0x800C18F4, type = "func", source = "empty body" }
+Boss_Sample7ScriptIdle1 = { addr = 0x800C18EC, type = "func", source = "empty body" }
+Boss_Sample7ScriptIdle2 = { addr = 0x800C18F4, type = "func", source = "empty body" }
 Boss_RunManmoMode = { addr = 0x800C18FC, type = "func", source = "Dispatches the partner boss's battle mode handlers." }
 Boss_InitManmoScript = { addr = 0x800C1940, type = "func", source = "Sets up the current boss enemy of boss049: points its script at D_800C1B1C, its mode handler (member 0xE4) at func_800C19A4 and its action table (member 0xE8) at D_800C1B28, flags BATTLER_ACTION_OWN_MODE, sets header.mode (byte 0x01) to 2 and runs Script_AnimStepLoop." }
 Boss_RunManmoScript = { addr = 0x800C19A4, type = "func", source = "Dispatches the partner boss's script mode handlers." }
