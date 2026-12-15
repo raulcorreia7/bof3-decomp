@@ -5179,6 +5179,7 @@
     {
       "code":[2149510144,2149514380],
       "data":[
+        [2149499616,"g_BattleActiveEffect",4],
         [2149499696,"g_BattleEffects",120],
         [2149499716,"D_801EC344",1],
         [2149499728,"D_801EC350",0],
@@ -6737,6 +6738,7 @@
       "data":[
         [2149496032,"g_BattleEffectBattler",4],
         [2149498656,"s_BattleBattlerTemplates",0],
+        [2149499616,"g_BattleActiveEffect",4],
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",16],
         [2149510160,"s_BMagicBoneDanceTaskStepHandlers",16],
@@ -9608,6 +9610,7 @@
     {
       "code":[2149510144,2149519528],
       "data":[
+        [2149499616,"g_BattleActiveEffect",4],
         [2149510144,"g_BMagicModule",4],
         [2149510148,"g_BMagicOverlayModeHandlers",16]
       ],
@@ -10634,6 +10637,7 @@
     {
       "code":[2149510144,2149514032],
       "data":[
+        [2149499616,"g_BattleActiveEffect",4],
         [2149510144,"g_BMagicModule",4],
         [2149510148,"g_BMagicOverlayModeHandlers",28],
         [2149513884,"g_BMagicEyeBeamState",88],
@@ -14088,7 +14092,9 @@
         [2149404180,"g_FairyReturnMessage",2],
         [2149404184,"g_FairyConfirmChoice",1],
         [2149404196,"g_FairyJobOrdinal",1],
-        [2149525248,"g_Fairies",540]
+        [2149525248,"g_Fairies",540],
+        [2149525836,"g_CommuStep",1],
+        [2149525837,"g_CommuSubStep",1]
       ],
       "disc_id":"BIN/ETC/COMMU01.EMI#7",
       "funcs":[
@@ -14192,6 +14198,9 @@
         [2149429464,"g_NameEntryRow",1],
         [2149429468,"g_NameEntryDone",1],
         [2149525248,"g_Fairies",540],
+        [2149525836,"g_CommuStep",1],
+        [2149525837,"g_CommuSubStep",1],
+        [2149525838,"g_CommuSubSubStep",1],
         [2149525839,"D_801F294F",1]
       ],
       "disc_id":"BIN/ETC/COMMU02.EMI#8",
@@ -14370,7 +14379,9 @@
         [2149390536,"g_Commu03StepHandlers",12],
         [2149390548,"g_Commu03Step0StepHandlers",8],
         [2149390556,"g_Commu03Step1StepHandlers",8],
-        [2149390564,"g_Commu03Step2StepHandlers",16]
+        [2149390564,"g_Commu03Step2StepHandlers",16],
+        [2149525836,"g_CommuStep",1],
+        [2149525837,"g_CommuSubStep",1]
       ],
       "disc_id":"BIN/ETC/COMMU03.EMI#6",
       "funcs":[
@@ -14410,7 +14421,9 @@
         [2148827952,"g_Commu04ItemPanel",64],
         [2149387264,"g_EmiOverlayHeader",4],
         [2149390160,"g_Commu04StepHandlers",8],
-        [2149390168,"g_Commu04Step0StepHandlers",28]
+        [2149390168,"g_Commu04Step0StepHandlers",28],
+        [2149525836,"g_CommuStep",1],
+        [2149525837,"g_CommuSubStep",1]
       ],
       "disc_id":"BIN/ETC/COMMU04.EMI#6",
       "funcs":[
@@ -14445,7 +14458,8 @@
       "code":[2149387264,2149390840],
       "data":[
         [2149387264,"g_EmiOverlayHeader",4],
-        [2149390672,"g_Commu05StepHandlers",12]
+        [2149390672,"g_Commu05StepHandlers",12],
+        [2149525836,"g_CommuStep",1]
       ],
       "disc_id":"BIN/ETC/COMMU05.EMI#7",
       "funcs":[
@@ -32109,6 +32123,9 @@
     {
       "code":[2149526528,2149536656],
       "data":[
+        [2149525836,"g_CommuStep",1],
+        [2149525837,"g_CommuSubStep",1],
+        [2149525838,"g_CommuSubSubStep",1],
         [2149526528,"g_AreaModuleId",4],
         [2149526532,"jtbl_801F2C04",20]
       ],
@@ -32200,6 +32217,9 @@
     {
       "code":[2149526528,2149529520],
       "data":[
+        [2149525836,"g_CommuStep",1],
+        [2149525837,"g_CommuSubStep",1],
+        [2149525838,"g_CommuSubSubStep",1],
         [2149526528,"g_AreaModuleId",4],
         [2149526532,"jtbl_801F2C04",20],
         [2149529452,"g_AreaLoad",68]
@@ -32265,6 +32285,9 @@
     {
       "code":[2149526528,2149529544],
       "data":[
+        [2149525836,"g_CommuStep",1],
+        [2149525837,"g_CommuSubStep",1],
+        [2149525838,"g_CommuSubSubStep",1],
         [2149526528,"g_AreaModuleId",4],
         [2149526532,"jtbl_801F2C04",20]
       ],
@@ -32328,6 +32351,9 @@
     {
       "code":[2149526528,2149529544],
       "data":[
+        [2149525836,"g_CommuStep",1],
+        [2149525837,"g_CommuSubStep",1],
+        [2149525838,"g_CommuSubSubStep",1],
         [2149526528,"g_AreaModuleId",4],
         [2149526532,"jtbl_801F2C04",20]
       ],
@@ -32391,6 +32417,9 @@
     {
       "code":[2149526528,2149529544],
       "data":[
+        [2149525836,"g_CommuStep",1],
+        [2149525837,"g_CommuSubStep",1],
+        [2149525838,"g_CommuSubSubStep",1],
         [2149526528,"g_AreaModuleId",4],
         [2149526532,"jtbl_801F2C04",20]
       ],
@@ -32454,6 +32483,9 @@
     {
       "code":[2149526528,2149529544],
       "data":[
+        [2149525836,"g_CommuStep",1],
+        [2149525837,"g_CommuSubStep",1],
+        [2149525838,"g_CommuSubSubStep",1],
         [2149526528,"g_AreaModuleId",4],
         [2149526532,"jtbl_801F2C04",20]
       ],
@@ -32517,6 +32549,9 @@
     {
       "code":[2149526528,2149529544],
       "data":[
+        [2149525836,"g_CommuStep",1],
+        [2149525837,"g_CommuSubStep",1],
+        [2149525838,"g_CommuSubSubStep",1],
         [2149526528,"g_AreaModuleId",4],
         [2149526532,"jtbl_801F2C04",20]
       ],
@@ -32580,6 +32615,9 @@
     {
       "code":[2149526528,2149529544],
       "data":[
+        [2149525836,"g_CommuStep",1],
+        [2149525837,"g_CommuSubStep",1],
+        [2149525838,"g_CommuSubSubStep",1],
         [2149526528,"g_AreaModuleId",4],
         [2149526532,"jtbl_801F2C04",20]
       ],
@@ -32643,6 +32681,9 @@
     {
       "code":[2149526528,2149529568],
       "data":[
+        [2149525836,"g_CommuStep",1],
+        [2149525837,"g_CommuSubStep",1],
+        [2149525838,"g_CommuSubSubStep",1],
         [2149526528,"g_AreaModuleId",4],
         [2149526532,"jtbl_801F2C04",20]
       ],
@@ -32706,6 +32747,9 @@
     {
       "code":[2149526528,2149529568],
       "data":[
+        [2149525836,"g_CommuStep",1],
+        [2149525837,"g_CommuSubStep",1],
+        [2149525838,"g_CommuSubSubStep",1],
         [2149526528,"g_AreaModuleId",4],
         [2149526532,"jtbl_801F2C04",20]
       ],
@@ -32769,6 +32813,9 @@
     {
       "code":[2149526528,2149530248],
       "data":[
+        [2149525836,"g_CommuStep",1],
+        [2149525837,"g_CommuSubStep",1],
+        [2149525838,"g_CommuSubSubStep",1],
         [2149526528,"g_AreaModuleId",4],
         [2149526532,"jtbl_801F2C04",20]
       ],

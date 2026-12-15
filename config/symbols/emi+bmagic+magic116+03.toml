@@ -14,3 +14,4 @@ BMagic_UtmostAttackClearStreaks = { addr = 0x801EEFF4, type = "func", source = "
 BMagic_UtmostAttackInitStreak = { addr = 0x801EF020, type = "func", source = "UtmostAttack effect routine: init streak. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_UtmostAttackDrawStreaks = { addr = 0x801EF118, type = "func", source = "UtmostAttack effect routine: draw streaks. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_UtmostAttackSpawnStreaks = { addr = 0x801EF258, type = "func", source = "Spawns up to eight Utmost Attack speed streaks." }
+g_BattleActiveEffect = { addr = 0x801EC2E0, type = "BattleEffect*", size = 0x4, source = "Pointer to the currently executing BattleEffect." }

@@ -17,3 +17,4 @@ BMagic_OrbFly = { addr = 0x801EEEBC, type = "func", source = "Moves, spins, and 
 BMagic_OrbDissolve = { addr = 0x801EEF84, type = "func", source = "Expands and fades the lit orb at the target until it ends." }
 BMagic_OrbDrawStar = { addr = 0x801EF030, type = "func", source = "Draws a rotating six-pointed star using two semi-transparent triangles." }
 BMagic_OrbDrawSphere = { addr = 0x801EF1FC, type = "func", source = "Draws a Gouraud-shaded 3D sphere from concentric quad rings." }
+g_BattleActiveEffect = { addr = 0x801EC2E0, type = "BattleEffect*", size = 0x4, source = "Pointer to the currently executing BattleEffect." }

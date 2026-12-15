@@ -37,3 +37,6 @@ Area_PinActorToScrollX = { addr = 0x801F3348, type = "func", source = "Area body
 Area_FairyVillageCheckEventCell = { addr = 0x801F3378, type = "func", source = "Same body as the copies of Area_FairyVillageCheckEventCell in 10 images: True at cell (0x3F,0xE) facing up and starts the scene event." }
 Area_FairyVillageDolphinReturnFromCell = { addr = 0x801F33E4, type = "func", source = "Same body as the copies of Area_FairyVillageDolphinReturnFromCell in 10 images: At the exit cell with the flag set, returns to the saved return point." }
 g_AreaLoad = { addr = 0x801F376C, type = "AreaLoad", size = 0x44, source = "Area program header." }
+g_CommuStep = { addr = 0x801F294C, type = "u8", size = 0x1, source = "Fairy Village (commu) scene primary step index." }
+g_CommuSubStep = { addr = 0x801F294D, type = "u8", size = 0x1, source = "Fairy Village (commu) scene sub-step index." }
+g_CommuSubSubStep = { addr = 0x801F294E, type = "u8", size = 0x1, source = "Fairy Village (commu) scene sub-sub-step index." }

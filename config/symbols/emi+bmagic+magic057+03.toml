@@ -35,3 +35,4 @@ BMagic_BoneDanceGroundStart = { addr = 0x801EF900, type = "func", source = "Grou
 BMagic_BoneDanceGroundFollow = { addr = 0x801EFA38, type = "func", source = "Ground step 1: keeps the actor on the ground height at the effect battler until that effect ends." }
 Effect_End = { addr = 0x801EFABC, type = "func", source = "Ground step 2: clears the effect." }
 g_BMagicBoneDanceShakeFrames = { addr = 0x801EFADC, type = "u8", size = 0x3, source = "The frames each of the three shakes lasts." }
+g_BattleActiveEffect = { addr = 0x801EC2E0, type = "BattleEffect*", size = 0x4, source = "Pointer to the currently executing BattleEffect." }
