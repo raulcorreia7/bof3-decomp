@@ -12369,11 +12369,11 @@
       "code":[2148276224,2148276908],
       "data":[
         [2148276224,"g_EmiOverlayHeader",4],
-        [2148276800,"g_BossBaseEnemyScripts",12],
-        [2148276812,"g_BossVariantEnemyScripts",12],
-        [2148276824,"g_BossVariantASoundIds",8],
-        [2148276832,"g_BossVariantBSoundIds",8],
-        [2148276840,"g_BossVariantCSoundIds",8],
+        [2148276800,"g_BossDefaultEnemyScripts",12],
+        [2148276812,"g_BossType3EnemyScripts",12],
+        [2148276824,"g_BossType3SoundIds",8],
+        [2148276832,"g_BossType4SoundIds",8],
+        [2148276840,"g_BossDefaultSoundIds",8],
         [2148276896,"g_BossEnemyScriptModeHandlers",12]
       ],
       "disc_id":"BIN/BOSS/BOSS023.EMI#16",

@@ -80,6 +80,16 @@ void Battle_EnemyRunHPChange(void);
 
 extern Callback g_BossStepHandlers[];
 extern Callback g_BossEnemyScriptModeHandlers[];
+
+enum {
+    BOSS_ENEMY_SCRIPT_COUNT = 12,
+    BOSS_ENEMY_ACTION_COUNT = 4,
+    BOSS_HIT_STEP_COUNT     = 6,
+    BOSS_SUB_STEP_COUNT     = 3,
+};
+
 extern Callback g_BossModeHandlers[];
+extern Callback g_BossHitStepHandlers[BOSS_HIT_STEP_COUNT];
+extern Callback g_BossSubStepHandlers[BOSS_SUB_STEP_COUNT];
 
 #endif
