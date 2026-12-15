@@ -23,6 +23,8 @@ extern u8 D_801F3941[];
 
 /* The overlay's frame handler. */
 
+/* func_801F2C48 */
+void Area_SampleDoorStart(void);
 void Area_ActorAdvanceWhenPartyNear(void);
 void Area_SlideScreenOffBottom(void);
 void Area_ActorAdvanceWhenPartyAway(void);
