@@ -1,5 +1,6 @@
 #include "engine/slus/slus.h"
 #include "hooks/mods.h"
+#include "platform/item.h"
 
 /* Adds value to the matching key slot, capping at 99; inserts a new slot and flags scratch on success. */
 /* func_801650B4 */
@@ -9,7 +10,7 @@ MATCH bool Item_Add(s32 category, u8 item_id, s32 amount, s32 unused) {
     u8  limit;
     u8* keys;
     u8* vals;
-    s32 i;
+    u32 i;
     u8  current;
 
     HOOK_FUNC(HOOK_FUNC_ITEM_ADD, bool, category, item_id, amount);
@@ -20,11 +21,13 @@ MATCH bool Item_Add(s32 category, u8 item_id, s32 amount, s32 unused) {
     if (count == 0) {
         return false;
     }
-    limit                       = HOOK_VALUE(HOOK_LIMIT_ITEM, HOOK_CAP(stack, 99));
+    limit                       = HOOK_VALUE(HOOK_LIMIT_ITEM, HOOK_CAP(stack, ITEM_STACK_MAX));
     g_ScratchPad.cells.bytes[0] = 0;
     keys                        = g_ItemCategoryIds[category & BYTE_MASK];
     vals                        = g_ItemCategoryCounts[category & BYTE_MASK];
-    i                           = 0;
+    Psx_VitalItemAddOrContinue((category & BYTE_MASK) == ITEM_CATEGORY_VITAL, vals, key, &g_ScratchPad.cells.bytes[0],
+                               Item_VitalHas, Item_VitalAdd);
+    i = 0;
     do {
         if (*keys == key) {
             current = *vals;
@@ -39,7 +42,7 @@ MATCH bool Item_Add(s32 category, u8 item_id, s32 amount, s32 unused) {
         keys++;
         i++;
         vals++;
-    } while ((i & BYTE_MASK) < 128U);
+    } while ((i & BYTE_MASK) < INV_SLOTS_PER_CATEGORY);
     i    = 0;
     keys = g_ItemCategoryIds[category & BYTE_MASK];
     vals = g_ItemCategoryCounts[category & BYTE_MASK];
@@ -54,6 +57,6 @@ MATCH bool Item_Add(s32 category, u8 item_id, s32 amount, s32 unused) {
         keys++;
         i++;
         vals++;
-    } while ((i & BYTE_MASK) < 128U);
+    } while ((i & BYTE_MASK) < INV_SLOTS_PER_CATEGORY);
     return false;
 }

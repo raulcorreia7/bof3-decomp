@@ -95,10 +95,10 @@ FAIRY = r"""
 #include "overlays/commu/commu00/00/fairy_village.c"
 
 int main(void) {
-    D_801455C0 = AREA_ID_FAIRY_VILLAGE_DOLPHIN;
+    g_FairyVisitedAreaId = AREA_ID_FAIRY_VILLAGE_DOLPHIN;
     g_GameAreaId = AREA_ID_FAIRY_VILLAGE_178;
     Fairy_AddRooms();
-    return g_FairyVillageUpdateCount != 1 || FAIRY_UPDATES_BYTES[0] != 5 || D_801455C0 != AREA_ID_FAIRY_VILLAGE_178;
+    return g_FairyVillageUpdateCount != 1 || g_FairyVillageUpdates[0].type != 5 || g_FairyVisitedAreaId != AREA_ID_FAIRY_VILLAGE_178;
 }
 """
 
@@ -126,7 +126,7 @@ STUBS = {
     ),
     FAIRY: (
         "",
-        "D_80145E60 D_801F24FC_Data g_FairyVillageUpdateCount g_GameArea g_SaveData",
+        "g_FairyVillage g_FairyVillageUpdateCount g_FairyVillageUpdates g_GameArea g_SaveData",
     ),
 }
 

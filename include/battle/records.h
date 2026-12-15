@@ -23,6 +23,7 @@
 #include "common/geometry.h"
 #include "game/character.h"
 #include "game/enemy.h"
+#include "game/gene.h"
 #include "game/records.h"
 #include "game/state.h"
 #include "menu/panel.h"
@@ -783,7 +784,7 @@ extern volatile u32 g_Scripts;
 /* Count of queued VRAM transfers. */
 /* D_80145A00 */
 extern u8           g_GfxTransferCount;
-extern s32          D_80145A04[20];
+extern PsxAddress   D_80145A04[20];
 /* FAKE: g_Battle.selection as a global of its own; the sites that use it match only with a separate symbol. */
 FAKE_ALIAS_DECL(u8 g_BattleSelection);
 /* FAKE: g_Battle.boss_flags as a global of its own; the sites that set a bit in it match only with a separate symbol. */
@@ -872,7 +873,7 @@ typedef struct BattleState {
     /* 0xDE */ u16 work; /* boss055 reads the script index here; boss001 counts frames in it */
     /* 0xE0 */ u16 action_id;
     /* 0xE2 */ u16 pending_slot_flags; /* D_801463C2 */
-    /* 0xE4 */ u8  genes[3];
+    /* 0xE4 */ u8  genes[DRAGON_GENE_SLOTS];
     /* 0xE7 */ u8  gene_count;
     /* 0xE8 */ u8  ap_cost;
     /* 0xE9 */ u8  dragon_form;
