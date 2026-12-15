@@ -24,6 +24,9 @@ FAKE_ALIAS_DECL(s8 D_801448EA[1]);
 /* The game state the overlay tests. */
 FAKE_ALIAS_DECL(u32 D_80145034); /* 0x80145034 */
 FAKE_ALIAS_DECL(u32 D_80145038);
+FAKE_ALIAS_DECL(u8 D_801455C3);
+FAKE_ALIAS_DECL(u8 D_801455C4);
+FAKE_ALIAS_DECL(u8 D_801455C5);
 /* The fairy village rooms, eight bytes each. */
 /* D_801457A8 */
 FAKE_ALIAS_DECL(const u8 g_FairyRooms[]);
