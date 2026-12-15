@@ -13747,6 +13747,7 @@
         [2149524996,"g_FairyGiftStepHandlers",12],
         [2149525008,"g_FairyExploreRewardStepHandlers",8],
         [2149525016,"g_FairyExploreRewards",96],
+        [2149525017,"g_FairyExploreRewardTypes",0],
         [2149525112,"g_FairyCommu02StepHandlers",20],
         [2149525132,"g_FairyCommu02Events",16],
         [2149525148,"g_FairyCommu03StepHandlers",20],
