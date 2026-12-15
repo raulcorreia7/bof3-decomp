@@ -1,6 +1,7 @@
 /* The enemy actors: scripts, target choice and actions. */
 #include "battle_03.h"
 #include "hooks/mods.h"
+#include "platform/seams.h"
 
 static void Battle_ChooseEnemyTarget(u8 enemy_index);
 static u8   Battle_PickEnemyTarget(u8 enemy_index);
@@ -29,7 +30,7 @@ MATCH void Battle_UpdateEnemies(void) {
                 }
                 /* Native builds skip the empty scripted-enemy slot instead of calling through NULL. */
                 PORT(if (g_BattleCurrentEnemy->voice_bank_offset != 0))
-                D_801EB298[g_BattleCurrentEnemy->voice_bank_offset]();
+                g_BattleEnemyAIHandlers[g_BattleCurrentEnemy->voice_bank_offset]();
             } else {
                 g_BattleUpdateEnemiesHandlers[enemy->voice_bank_offset]();
             }
@@ -343,32 +344,10 @@ MATCH static u8 Battle_PickFormationTarget(void) {
     u8 index;
     u8 pick;
 
-    PORT(if (g_Battle.party_count == BATTLE_TWO_TARGET_COUNT || g_Battle.party_count == BATTLE_THREE_TARGET_COUNT) {
-        u8 party_limit     = g_Battle.party_count;
-        u8 formation_limit = party_limit == BATTLE_TWO_TARGET_COUNT ? ARRAY_COUNT(s_BattlePartialPartyTargetWeights)
-                                                                    : ARRAY_COUNT(s_BattleFullPartyTargetWeights);
-        if (g_SaveData.party.formation >= formation_limit) {
-            for (index = 0; index < party_limit; index++) {
-                if (!Battle_SlotIsBlocked(index)) {
-                    total++;
-                }
-            }
-            if (total == 0) {
-                return GAME_NONE;
-            }
-            pick = RANDOM_MOD(total);
-            for (index = 0; index < party_limit; index++) {
-                if (Battle_SlotIsBlocked(index)) {
-                    continue;
-                }
-                running++;
-                if (pick < running) {
-                    return index;
-                }
-            }
-            return GAME_NONE;
-        }
-    })
+    Psx_BattleFallbackFormationTargetOrContinue(
+        g_Battle.party_count, BATTLE_TWO_TARGET_COUNT, BATTLE_THREE_TARGET_COUNT, g_SaveData.party.formation,
+        ARRAY_COUNT(s_BattlePartialPartyTargetWeights), ARRAY_COUNT(s_BattleFullPartyTargetWeights),
+        Battle_SlotIsBlocked, rand, GAME_NONE);
     switch (g_Battle.party_count) {
         default:
             return 0;
@@ -1164,7 +1143,8 @@ MATCH void Battle_EnemyPayCommandAP(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH void func_801E4ECC(void) {
+/* func_801E4ECC */
+MATCH void Battle_EnemyWaitAction(void) {
     if ((g_AbilityTraits[g_Battle.action_id].mask & 0x800u) == 0u) {
         Battle_IsEnemyBlockedOnce();
     }
@@ -1191,7 +1171,7 @@ MATCH void Battle_EnemyStartEscape(void) {
 
     SELF(PartyMember)->vars[3] = -ONE;
     SELF(PartyMember)->vars[4] = 0;
-    func_801DD3CC(SELF(PartyMember));
+    Battle_RotateEscapeVelocity(SELF(PartyMember));
     work                     = SELF(PartyMember);
     work->facing             = work->facing ^ 0x2;
     work                     = SELF(PartyMember);
@@ -1213,7 +1193,8 @@ MATCH void Battle_EnemyStartEscape(void) {
     work->header.step = work->header.step + 1;
 }
 
-MATCH void func_801E50C0(void) {
+/* func_801E50C0 */
+MATCH void Battle_EnemyRunEscape(void) {
     u8 countdown;
 
     {

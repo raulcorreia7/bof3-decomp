@@ -1,5 +1,6 @@
 /* area135: one source file; the bytes show no boundary inside this image. */
 #include "area135_14.h"
+#include "platform/seams.h"
 
 static void Area_BlackShipSetCameraTarget(s32 value);
 static void Area_BlackShipOpenMessage(s32 message);
@@ -262,7 +263,7 @@ MATCH void Area_BlackShipPanelOpen(void) {
     SELF(Actor)->timer++;
     if (SELF(Actor)->vars[3] != 0) {
         step     = SELF(Actor)->timer;
-        sample_w = step * 0x19;
+        sample_w = step * 25;
         x        = D_801F6210 + ((0xC8 - sample_w) / 2);
         sample_h = step * 6;
         y        = D_801F6212 + ((0x30 - sample_h) >> 1);
@@ -317,7 +318,7 @@ MATCH void Area_BlackShipPanelClose(void) {
 
     if (SELF(Actor)->vars[3] != 0) {
         step     = SELF(Actor)->timer;
-        sample_w = step * 0x19;
+        sample_w = step * 25;
         x        = D_801F6210 + ((0xC8 - sample_w) / 2);
         sample_h = step * 6;
         y        = D_801F6212 + ((0x30 - sample_h) >> 1);
@@ -1175,10 +1176,7 @@ MATCH static s32 func_801F5BCC(s16 height) {
     SELF(Actor)->timer = ABS(step) * 0x10;
     SELF(Actor)->vel.y = 0;
     SELF(Actor)->vel.x = 0;
-    PORT(if (SELF(Actor)->timer == 0) {
-        SELF(Actor)->vel.z = 0;
-        return 0;
-    })
+    Psx_ReturnZeroIfZeroTimer(SELF(Actor)->timer, &SELF(Actor)->vel.z);
     SELF(Actor)->vel.z = dy / SELF(Actor)->timer;
     return SELF(Actor)->vel.z;
 }
