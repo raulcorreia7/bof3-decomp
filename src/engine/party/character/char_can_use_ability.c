@@ -1,4 +1,5 @@
 #include "engine/game/00/game_00.h"
+#include "hooks/mods.h"
 
 typedef enum AbilityUseContext {
     ABILITY_USE_CONTEXT_ANY    = 0,
@@ -12,6 +13,7 @@ MATCH u8 Char_CanUseAbility(s32 item_category, s32 character_index, s32 ability_
     Ability* ability;
     u8       character;
 
+    HOOK_FUNC(HOOK_FUNC_CHAR_CAN_USE_ABILITY, u8, item_category, character_index, ability_type);
     if ((u8)ability_type != 0) {
         ability = (Ability*)&g_Abilities[(u8)ability_type];
         switch ((u8)item_category) {

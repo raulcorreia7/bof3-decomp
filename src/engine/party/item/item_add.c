@@ -20,7 +20,7 @@ MATCH bool Item_Add(s32 category, u8 item_id, s32 amount, s32 unused) {
     if (count == 0) {
         return false;
     }
-    limit                       = HOOK_VALUE(HOOK_LIMIT_ITEM, 99);
+    limit                       = HOOK_VALUE(HOOK_LIMIT_ITEM, HOOK_CAP(stack, 99));
     g_ScratchPad.cells.bytes[0] = 0;
     keys                        = g_ItemCategoryIds[category & BYTE_MASK];
     vals                        = g_ItemCategoryCounts[category & BYTE_MASK];

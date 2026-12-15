@@ -9,6 +9,7 @@ MATCH bool Party_SpendZenny(u32 amount, s32 unused) {
     s32  remaining;
     u32* zenny;
 
+    HOOK_FUNC(HOOK_FUNC_PARTY_SPEND_ZENNY, bool, amount);
     zenny = &g_SaveData.zenny;
 
     held = zenny[0];
@@ -26,6 +27,7 @@ MATCH s32 Party_AddZenny(s32 amount, s32 skip_earned) {
     u32  sum;
     u32* zenny;
 
+    HOOK_FUNC(HOOK_FUNC_PARTY_ADD_ZENNY, s32, amount, skip_earned);
     zenny = &g_SaveData.zenny;
 
     sum      = zenny[0] + amount;
@@ -33,8 +35,8 @@ MATCH s32 Party_AddZenny(s32 amount, s32 skip_earned) {
     if ((skip_earned & BYTE_MASK) == 0) {
         D_80145030 = D_80145030 + amount;
     }
-    if (HOOK_VALUE(HOOK_LIMIT_ZENNY, 0x98967FU) < sum) {
-        zenny[0] = HOOK_VALUE(HOOK_LIMIT_ZENNY, 0x98967F);
+    if (HOOK_VALUE(HOOK_LIMIT_ZENNY, HOOK_CAP(zenny, 0x98967FU)) < sum) {
+        zenny[0] = HOOK_VALUE(HOOK_LIMIT_ZENNY, HOOK_CAP(zenny, 0x98967F));
         return 0;
     }
     return 1;

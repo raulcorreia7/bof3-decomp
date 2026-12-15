@@ -99,19 +99,20 @@ typedef u8 (*ActorStepCallback)(Actor* entity, u8 param, s32 phase);
 typedef void (*AreaActionCallback)(s32 character_id, s32 index);
 
 /* D_801C7B74 */
-extern Step2                s_BattleScrollCellSteps[4];
-extern WorldMapRegion       g_WorldMapRegions[WORLD_MAP_REGION_COUNT];
+extern Step2              s_BattleScrollCellSteps[4];
+extern WorldMapRegion     g_WorldMapRegions[WORLD_MAP_REGION_COUNT];
 /* D_801C83BC */
-extern ActorStepCallback    g_ActorPaceStepHandlers[ACTOR_PACE_COUNT];
+extern ActorStepCallback  g_ActorPaceStepHandlers[ACTOR_PACE_COUNT];
 /* D_801C83D8 */
-extern ActorModeCallback    g_ActorModeHandlers[ACTOR_MODE_COUNT];
-extern ScenarioHandlers*    g_ScenarioHandlers[20];
-extern AreaHooks            g_AreaHooks;
+extern ActorModeCallback  g_ActorModeHandlers[ACTOR_MODE_COUNT];
+extern ScenarioHandlers*  g_ScenarioHandlers[20];
+extern AreaHooks          g_AreaHooks;
 /* D_801C890C */
-extern AreaActionCallback   g_AreaActions[11];
-extern u8*                  g_ItemCategoryIds[5];
-extern u8*                  g_ItemCategoryCounts[5];
-extern ShopStock            g_GameShopStock[SHOP_COUNT];
+extern AreaActionCallback g_AreaActions[11];
+extern u8*                g_ItemCategoryIds[5];
+extern u8*                g_ItemCategoryCounts[5];
+extern ShopStock          g_GameShopStock[SHOP_COUNT];
+#define g_GameShopStock ((ShopStock*)HOOK_TABLE_BASE(shops, (g_GameShopStock)))
 /* D_801CCE84 */
 extern UvRect               g_UISpriteRects896[62];
 /* D_801CCF7C */

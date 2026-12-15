@@ -12,7 +12,7 @@ MATCH void Char_ApplyLevelUps(s32 char_id) {
     HOOK_FUNC_VOID(HOOK_FUNC_CHAR_APPLY_LEVEL_UPS, char_id);
     work      = 0;
     new_level = 1;
-    while (new_level < LEVEL_GROWTH_LEVEL_COUNT) {
+    while (new_level < HOOK_CAP(level, LEVEL_GROWTH_LEVEL_COUNT)) {
         work += g_LevelGrowth[(u8)char_id][new_level].exp;
         if ((s32)g_SaveData.characters[(u8)char_id].exp < work) {
             break;
@@ -21,7 +21,7 @@ MATCH void Char_ApplyLevelUps(s32 char_id) {
     }
 
     current_level = g_SaveData.characters[(u8)char_id].level;
-    if (current_level == LEVEL_GROWTH_LEVEL_COUNT) {
+    if (current_level == HOOK_CAP(level, LEVEL_GROWTH_LEVEL_COUNT)) {
         return;
     }
     if (new_level - current_level <= 0) {
@@ -36,8 +36,8 @@ MATCH void Char_ApplyLevelUps(s32 char_id) {
         CLAMP_MIN(work, 0);
         value                                          = g_SaveData.characters[(u8)char_id].base.max_hp + work;
         g_SaveData.characters[(u8)char_id].base.max_hp = value;
-        if (value >= HOOK_VALUE(HOOK_LIMIT_HP, 999) + 1) {
-            g_SaveData.characters[(u8)char_id].base.max_hp = HOOK_VALUE(HOOK_LIMIT_HP, 999);
+        if (value >= HOOK_VALUE(HOOK_LIMIT_HP, HOOK_CAP(hp, 999)) + 1) {
+            g_SaveData.characters[(u8)char_id].base.max_hp = HOOK_VALUE(HOOK_LIMIT_HP, HOOK_CAP(hp, 999));
         }
         work =
             HOOK_VALUE(HOOK_LEVEL_UP,
@@ -46,8 +46,8 @@ MATCH void Char_ApplyLevelUps(s32 char_id) {
         CLAMP_MIN(work, 0);
         value                                          = g_SaveData.characters[(u8)char_id].base.max_ap + work;
         g_SaveData.characters[(u8)char_id].base.max_ap = value;
-        if (value >= HOOK_VALUE(HOOK_LIMIT_AP, 999) + 1) {
-            g_SaveData.characters[(u8)char_id].base.max_ap = HOOK_VALUE(HOOK_LIMIT_AP, 999);
+        if (value >= HOOK_VALUE(HOOK_LIMIT_AP, HOOK_CAP(ap, 999)) + 1) {
+            g_SaveData.characters[(u8)char_id].base.max_ap = HOOK_VALUE(HOOK_LIMIT_AP, HOOK_CAP(ap, 999));
         }
         work = HOOK_VALUE(HOOK_LEVEL_UP,
                           (g_LevelGrowth[(u8)char_id][level].power_defense >> 4) +
@@ -56,8 +56,8 @@ MATCH void Char_ApplyLevelUps(s32 char_id) {
         CLAMP_MIN(work, 0);
         value                                         = g_SaveData.characters[(u8)char_id].base.power + work;
         g_SaveData.characters[(u8)char_id].base.power = value;
-        if (value >= HOOK_VALUE(HOOK_LIMIT_STAT, 999) + 1) {
-            g_SaveData.characters[(u8)char_id].base.power = HOOK_VALUE(HOOK_LIMIT_STAT, 999);
+        if (value >= HOOK_VALUE(HOOK_LIMIT_STAT, HOOK_CAP(stat, 999)) + 1) {
+            g_SaveData.characters[(u8)char_id].base.power = HOOK_VALUE(HOOK_LIMIT_STAT, HOOK_CAP(stat, 999));
         }
         work = HOOK_VALUE(HOOK_LEVEL_UP,
                           (g_LevelGrowth[(u8)char_id][level].power_defense & 0xF) +
@@ -66,8 +66,8 @@ MATCH void Char_ApplyLevelUps(s32 char_id) {
         CLAMP_MIN(work, 0);
         value                                           = g_SaveData.characters[(u8)char_id].base.defense + work;
         g_SaveData.characters[(u8)char_id].base.defense = value;
-        if (value >= HOOK_VALUE(HOOK_LIMIT_STAT, 999) + 1) {
-            g_SaveData.characters[(u8)char_id].base.defense = HOOK_VALUE(HOOK_LIMIT_STAT, 999);
+        if (value >= HOOK_VALUE(HOOK_LIMIT_STAT, HOOK_CAP(stat, 999)) + 1) {
+            g_SaveData.characters[(u8)char_id].base.defense = HOOK_VALUE(HOOK_LIMIT_STAT, HOOK_CAP(stat, 999));
         }
         work = HOOK_VALUE(HOOK_LEVEL_UP,
                           (g_LevelGrowth[(u8)char_id][level].agility_intelligence >> 4) +
@@ -76,8 +76,8 @@ MATCH void Char_ApplyLevelUps(s32 char_id) {
         CLAMP_MIN(work, 0);
         value                                           = g_SaveData.characters[(u8)char_id].base.agility + work;
         g_SaveData.characters[(u8)char_id].base.agility = value;
-        if (value >= HOOK_VALUE(HOOK_LIMIT_STAT, 999) + 1) {
-            g_SaveData.characters[(u8)char_id].base.agility = HOOK_VALUE(HOOK_LIMIT_STAT, 999);
+        if (value >= HOOK_VALUE(HOOK_LIMIT_STAT, HOOK_CAP(stat, 999)) + 1) {
+            g_SaveData.characters[(u8)char_id].base.agility = HOOK_VALUE(HOOK_LIMIT_STAT, HOOK_CAP(stat, 999));
         }
         temp = g_LevelGrowth[(u8)char_id][level].agility_intelligence & 0xF;
         work = HOOK_VALUE(HOOK_LEVEL_UP, temp + g_SaveData.characters[(u8)char_id].level_up_modifiers[5], char_id,
@@ -85,8 +85,8 @@ MATCH void Char_ApplyLevelUps(s32 char_id) {
         CLAMP_MIN(work, 0);
         value = g_SaveData.characters[(u8)char_id].base.intelligence + work;
         g_SaveData.characters[(u8)char_id].base.intelligence = value;
-        if (value >= HOOK_VALUE(HOOK_LIMIT_STAT, 999) + 1) {
-            g_SaveData.characters[(u8)char_id].base.intelligence = HOOK_VALUE(HOOK_LIMIT_STAT, 999);
+        if (value >= HOOK_VALUE(HOOK_LIMIT_STAT, HOOK_CAP(stat, 999)) + 1) {
+            g_SaveData.characters[(u8)char_id].base.intelligence = HOOK_VALUE(HOOK_LIMIT_STAT, HOOK_CAP(stat, 999));
         }
         Char_AbilityAdd(g_LevelGrowth[(u8)char_id][level].ability, (u8)char_id, 0, 0);
         Char_AbilityAdd(g_LevelGrowth[(u8)char_id][level].extra_ability, (u8)char_id, 0, 0);

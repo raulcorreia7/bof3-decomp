@@ -363,11 +363,11 @@ MATCH void func_800A0C68(void) {
             i++;
         } while (i < base[0x62]);
     }
-    if (total >= HOOK_VALUE(HOOK_LIMIT_DAMAGE, 9999) + 1) {
-        total = HOOK_VALUE(HOOK_LIMIT_DAMAGE, 9999);
+    if (total >= HOOK_VALUE(HOOK_LIMIT_DAMAGE, HOOK_CAP(damage, 9999)) + 1) {
+        total = HOOK_VALUE(HOOK_LIMIT_DAMAGE, HOOK_CAP(damage, 9999));
     }
-    if (total < -HOOK_VALUE(HOOK_LIMIT_DAMAGE, 9999)) {
-        total = -HOOK_VALUE(HOOK_LIMIT_DAMAGE, 9999);
+    if (total < -HOOK_VALUE(HOOK_LIMIT_DAMAGE, HOOK_CAP(damage, 9999))) {
+        total = -HOOK_VALUE(HOOK_LIMIT_DAMAGE, HOOK_CAP(damage, 9999));
     }
     g_Battle.target_record->hp_change = total;
 }

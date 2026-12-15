@@ -4,13 +4,15 @@
 
 static MasterSkill s_MenuMasterSkills[MASTER_COUNT][MASTER_SKILL_COUNT];
 static MasterStats s_MenuMasterStats[MASTER_COUNT];
-static s16         s_MenuMasterMessageIds[MASTER_MENU_MESSAGE_ID_COUNT];
-static Callback    g_MasterGreetingStepHandlers[MASTER_MENU_SUBSTEP_COUNT];
-static Callback    s_MasterOfferSubStepHandlers[SISYOU_SUB2_HANDLER_COUNT];
-static Callback    s_MasterEnrollSubStepHandlers[SISYOU_SUB3_HANDLER_COUNT];
-static Callback    s_MasterQuitSubStepHandlers[SISYOU_SUB4_HANDLER_COUNT];
-static Callback    s_MasterLessonSubStepHandlers[SISYOU_SUB5_HANDLER_COUNT];
-static u8          s_MenuMasterActorModes[MASTER_ACTOR_MODE_COUNT];
+#define s_MenuMasterSkills ((MasterSkill(*)[MASTER_SKILL_COUNT])HOOK_TABLE_BASE(master_skills, (s_MenuMasterSkills)))
+#define s_MenuMasterStats  ((MasterStats*)HOOK_TABLE_BASE(masters, (s_MenuMasterStats)))
+static s16      s_MenuMasterMessageIds[MASTER_MENU_MESSAGE_ID_COUNT];
+static Callback g_MasterGreetingStepHandlers[MASTER_MENU_SUBSTEP_COUNT];
+static Callback s_MasterOfferSubStepHandlers[SISYOU_SUB2_HANDLER_COUNT];
+static Callback s_MasterEnrollSubStepHandlers[SISYOU_SUB3_HANDLER_COUNT];
+static Callback s_MasterQuitSubStepHandlers[SISYOU_SUB4_HANDLER_COUNT];
+static Callback s_MasterLessonSubStepHandlers[SISYOU_SUB5_HANDLER_COUNT];
+static u8       s_MenuMasterActorModes[MASTER_ACTOR_MODE_COUNT];
 
 /* Request the active master's panel message once, then latch the UI state. */
 static inline void Master_RunActivePanelMessage(u8* state) {
@@ -660,6 +662,9 @@ MenuPortraitSprite g_MenuPortraitAtlas[MASTER_MENU_ATLAS_COUNT] = {
     {160, 48, 240, 1},
 };
 /* clang-format on */
+
+#undef s_MenuMasterSkills
+#undef s_MenuMasterStats
 
 /* Master skill grants: {level threshold, ability id}; MASTER_SKILL_NONE marks an empty slot. */
 /* D_801D4088 */

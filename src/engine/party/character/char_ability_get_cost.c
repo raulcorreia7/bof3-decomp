@@ -7,6 +7,7 @@ MATCH s32 Char_AbilityGetCost(u8 character_index, u8 ability_type, u8 mode) {
     Character* record;
     u16        cost;
 
+    HOOK_FUNC(HOOK_FUNC_CHAR_ABILITY_GET_COST, s32, character_index, ability_type, mode);
     if (mode == 0) {
         record = &g_SaveData.characters[character_index];
     } else {

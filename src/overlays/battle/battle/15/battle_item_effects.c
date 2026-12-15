@@ -58,10 +58,10 @@ MATCH void Battle_ApplyQueuedHit(void) {
     }
 
     HOOK_UPDATE(HOOK_HIT_HP, g_Battle.target_record->hp_change, g_Battle.target);
-    if (g_Battle.target_record->hp_change >= HOOK_VALUE(HOOK_LIMIT_DAMAGE, 9999) + 1) {
-        g_Battle.target_record->hp_change = HOOK_VALUE(HOOK_LIMIT_DAMAGE, 9999);
+    if (g_Battle.target_record->hp_change >= HOOK_VALUE(HOOK_LIMIT_DAMAGE, HOOK_CAP(damage, 9999)) + 1) {
+        g_Battle.target_record->hp_change = HOOK_VALUE(HOOK_LIMIT_DAMAGE, HOOK_CAP(damage, 9999));
     }
-    CLAMP_MIN(g_Battle.target_record->hp_change, -HOOK_VALUE(HOOK_LIMIT_DAMAGE, 9999));
+    CLAMP_MIN(g_Battle.target_record->hp_change, -HOOK_VALUE(HOOK_LIMIT_DAMAGE, HOOK_CAP(damage, 9999)));
     if (g_Battle.target_record->hp_change != 0) {
         if (BATTLER_IS_PLAYER(g_Battle.target)) {
             if (g_Battle.target_record->hp_change > 0) {
@@ -106,10 +106,10 @@ MATCH void Battle_ApplyQueuedHit(void) {
     }
 
     HOOK_UPDATE(HOOK_HIT_AP, g_Battle.target_record->ap_change, g_Battle.target);
-    if (g_Battle.target_record->ap_change >= HOOK_VALUE(HOOK_LIMIT_DAMAGE, 9999) + 1) {
-        g_Battle.target_record->ap_change = HOOK_VALUE(HOOK_LIMIT_DAMAGE, 9999);
+    if (g_Battle.target_record->ap_change >= HOOK_VALUE(HOOK_LIMIT_DAMAGE, HOOK_CAP(damage, 9999)) + 1) {
+        g_Battle.target_record->ap_change = HOOK_VALUE(HOOK_LIMIT_DAMAGE, HOOK_CAP(damage, 9999));
     }
-    CLAMP_MIN(g_Battle.target_record->ap_change, -HOOK_VALUE(HOOK_LIMIT_DAMAGE, 9999));
+    CLAMP_MIN(g_Battle.target_record->ap_change, -HOOK_VALUE(HOOK_LIMIT_DAMAGE, HOOK_CAP(damage, 9999)));
     if (g_Battle.target_record->ap_change != 0) {
         if (BATTLER_IS_PLAYER(g_Battle.target)) {
             if (g_Battle.target_record->ap_change > 0) {
