@@ -107,12 +107,12 @@ MATCH void BMagic_ChargeCopyBattler(void) {
 }
 
 /* func_801EF594 */
-MATCH void BMagic_ChargeEnd_801EF594(void) {
+MATCH void BMagic_AirRaidEnd(void) {
     EFFECT_RESTORE_PALETTE_AND_RELEASE_ACTIVE();
 }
 
 /* func_801EF610 */
-MATCH void Effect_StartPlaying_801EF610(void) {
+MATCH void BMagic_AirRaidStartPlay(void) {
     u16* flags;
 
     BATTLE_RAISE_EFFECT_PLAYING();
@@ -165,7 +165,7 @@ MATCH void BMagic_FlyingKickEnd(void) {
 }
 
 /* func_801EF9B0 */
-MATCH void Effect_StartPlaying_801EF9B0(void) {
+MATCH void BMagic_FlyingKickStartPlay(void) {
     u16* flags;
 
     BATTLE_RAISE_EFFECT_PLAYING();
@@ -520,9 +520,9 @@ MATCH void BMagic_ChargeImageRejoin(void) {
 
     if (SELF(PartyMember)->param.timer != 0) {
         if ((s8)SELF(PartyMember)->tint.rgb.r != -0x80) {
-            SELF(PartyMember)->tint.rgb.r -= D_801F1640[SELF(PartyMember)->param.timer - 1][0];
-            SELF(PartyMember)->tint.rgb.g -= D_801F1640[SELF(PartyMember)->param.timer - 1][1];
-            SELF(PartyMember)->tint.rgb.b -= D_801F1640[SELF(PartyMember)->param.timer - 1][1];
+            SELF(PartyMember)->tint.rgb.r -= D_801F1640[SELF(PartyMember)->param.timer - 1].r;
+            SELF(PartyMember)->tint.rgb.g -= D_801F1640[SELF(PartyMember)->param.timer - 1].gb;
+            SELF(PartyMember)->tint.rgb.b -= D_801F1640[SELF(PartyMember)->param.timer - 1].gb;
         }
     } else {
         if ((s8)SELF(PartyMember)->tint.rgb.r != 0) {
@@ -554,7 +554,7 @@ MATCH void BMagic_ChargeImageRejoin(void) {
 }
 
 /* func_801F0A94 */
-MATCH void BMagic_FlyingKickImageRejoin_801F0A94(void) {
+MATCH void BMagic_ChargeImageReturn(void) {
     s8 tint;
 
     EFFECT_APPEAR_AT_BATTLER();
@@ -687,7 +687,7 @@ MATCH void BMagic_FlyingKickImageFade(void) {
 }
 
 /* func_801F1230 */
-MATCH void Effect_End_801F1230(void) {
+MATCH void BMagic_FlyingKickImageEnd(void) {
     Effect_Reset();
 }
 

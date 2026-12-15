@@ -38,15 +38,24 @@ extern BMagicChargeLeadStepHandlers  g_BMagicChargeLeadStepHandlers;
 extern BMagicChargeTrailStepHandlers g_BMagicChargeTrailStepHandlers;
 /* D_801EEC68 */
 extern Callback                      g_BMagicChargeImageStepHandlers[];
+
 /* Per-strength tint steps of the magic015 landing effect: the red step, then the green and blue step. */
-extern u8                            D_801F1640[][2];
+typedef struct FlyingKickTintStep {
+    u8 r;
+    u8 gb;
+} FlyingKickTintStep;
+
+ASSERT_OFFSET(FlyingKickTintStep, gb, 0x01);
+ASSERT_SIZE(FlyingKickTintStep, 0x02);
+
+extern FlyingKickTintStep D_801F1640[2];
 /* The battle/battle/15 sprite-cell routines, called with a battler or the effect work record. */
 /* func_800AFB48 */
-u32                                  Battle_CopyCellPalette(PartyMember* record);
+u32                       Battle_CopyCellPalette(PartyMember* record);
 /* func_800AFAB8 */
-void                                 Battle_ClearCellPaletteEntry(PartyMember* record);
+void                      Battle_ClearCellPaletteEntry(PartyMember* record);
 /* D_801EEC84 */
-extern Callback                      g_BMagicFlyingKickImageStepHandlers[];
+extern Callback           g_BMagicFlyingKickImageStepHandlers[];
 
 /* Fades the tint down to -0x80, then once the effect battler's param is 1 and the fade is done, moves the effect onto that battler and advances. Needs a local `s8 tint`. */
 #define EFFECT_APPEAR_AT_BATTLER()                                                                   \
@@ -68,11 +77,11 @@ void BMagic_ChargeInit(void);
 void BMagic_ChargeEnd(void);
 void Effect_PlayOnce(void);
 void BMagic_ChargeCopyBattler(void);
-void BMagic_ChargeEnd_801EF594(void);
-void Effect_StartPlaying_801EF610(void);
+void BMagic_AirRaidEnd(void);
+void BMagic_AirRaidStartPlay(void);
 void BMagic_FlyingKickInit(void);
 void BMagic_FlyingKickEnd(void);
-void Effect_StartPlaying_801EF9B0(void);
+void BMagic_FlyingKickStartPlay(void);
 void BMagic_ChargeLeadStart(void);
 void BMagic_ChargeLeadWaitAnim(void);
 void BMagic_ChargeLeadStrike(void);
@@ -91,7 +100,7 @@ void BMagic_ChargeImageRise(void);
 void BMagic_ChargeImageStrike(void);
 void BMagic_ChargeImageFall(void);
 void BMagic_ChargeImageRejoin(void);
-void BMagic_FlyingKickImageRejoin_801F0A94(void);
+void BMagic_ChargeImageReturn(void);
 void BMagic_ChargeImageFade(void);
 void BMagic_FlyingKickImageStart(void);
 void BMagic_FlyingKickImageRise(void);
@@ -99,7 +108,7 @@ void BMagic_FlyingKickImageStrike(void);
 void BMagic_FlyingKickImageFall(void);
 void BMagic_FlyingKickImageRejoin(void);
 void BMagic_FlyingKickImageFade(void);
-void Effect_End_801F1230(void);
+void BMagic_FlyingKickImageEnd(void);
 void BMagic_ChargeLeadUpdate(void);
 void BMagic_ChargeTrailUpdate(void);
 void BMagic_ChargeImageUpdate(void);
