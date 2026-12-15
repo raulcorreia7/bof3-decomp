@@ -559,7 +559,8 @@ MATCH static u8 Battle_EndRound(void) {
         if (Battle_GetActionLock(slot) == 0) {
             /* Retail reads past the party. Use the enemy counter advanced by Battle_TickCountdowns. */
             if ((ENEMY_COMBATANT(slot).turn.action_flags.value & BATTLER_ACTION_CHARGING) &&
-                (FAKE(g_Game.members[slot].charge_counter) PORT(ENEMY_COMBATANT(slot).berserk_counter) == 3)) {
+                ((PORT(!BATTLER_IS_PLAYER(slot) ? ENEMY_COMBATANT(slot).berserk_counter :) g_Game.members[slot]
+                      .charge_counter) == 3)) {
                 count++;
                 ENEMY_COMBATANT(slot).header.mode       = 6;
                 ENEMY_COMBATANT(slot).header.step       = 5;
