@@ -432,7 +432,7 @@ extern u8                            g_DragonBaseMultipliers[DRAGON_BASE_FORM_CO
 extern u8                            s_BattleAffinityLevelBonus[GENE_AFFINITY_GROUP_COUNT][GENE_AFFINITY_LEVEL_COUNT];
 extern DragonFormStats               g_DragonFormStats[DRAGON_FORM_STATS_COUNT];
 #if HOOK_TABLE_BASE_ENABLED
-#define g_DragonFormStats ((DragonFormStats*)HOOK_TABLE_BASE(dragon_forms, (g_DragonFormStats)))
+#  define g_DragonFormStats ((DragonFormStats*)HOOK_TABLE_BASE(dragon_forms, (g_DragonFormStats)))
 #endif
 /* D_800B5008 */
 extern u8           g_BattleFormAbilityIds[DRAGON_FORM_STATS_COUNT][DRAGON_FORM_ABILITY_SLOTS];

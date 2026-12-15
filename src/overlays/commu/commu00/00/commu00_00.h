@@ -148,7 +148,7 @@ extern u8 g_CasinoPayoutSet;
 FAKE_ALIAS_DECL(u8 g_FairyBuildPowerTotal);
 extern ShopStock g_GameShopStock[SHOP_COUNT];
 #if HOOK_TABLE_BASE_ENABLED
-#define g_GameShopStock ((ShopStock*)HOOK_TABLE_BASE(shops, (g_GameShopStock)))
+#  define g_GameShopStock ((ShopStock*)HOOK_TABLE_BASE(shops, (g_GameShopStock)))
 #endif
 /* D_801EEC08 */
 extern s8                    g_FairyFortuneLabelCaps[FAIRY_EXPLORE_TRIP_COUNT];

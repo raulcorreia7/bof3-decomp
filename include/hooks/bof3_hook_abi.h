@@ -20,17 +20,17 @@
 
 #if !MATCHING
 
-#include "platform/attributes.h"
-#include "platform/types.h"
+#  include "platform/attributes.h"
+#  include "platform/types.h"
 
-#ifdef __cplusplus
+#  ifdef __cplusplus
 extern "C" {
-#endif
+#  endif
 
-#define BOF3_HOOK_MAX_ARGS         8u
+#  define BOF3_HOOK_MAX_ARGS         8u
 
 /* Generated descriptor count by tools/checks/mod_hooks.py --write. */
-#define BOF3_HOOK_DESCRIPTOR_COUNT 158u
+#  define BOF3_HOOK_DESCRIPTOR_COUNT 158u
 /* End of generated descriptor count. */
 
 /* The three minimal Inversion-of-Control hook primitives. */
@@ -435,9 +435,9 @@ MOD_HELPER static inline Bof3HookVerdict Bof3Hook_DispatchInterceptor(const Bof3
     return provider->intercept(provider->user_context, call);
 }
 
-#ifdef __cplusplus
+#  ifdef __cplusplus
 }
-#endif
+#  endif
 
 #endif /* !MATCHING */
 

@@ -5,8 +5,8 @@
 static MasterSkill s_MenuMasterSkills[MASTER_COUNT][MASTER_SKILL_COUNT];
 static MasterStats s_MenuMasterStats[MASTER_COUNT];
 #if HOOK_TABLE_BASE_ENABLED
-#define s_MenuMasterSkills ((MasterSkill(*)[MASTER_SKILL_COUNT])HOOK_TABLE_BASE(master_skills, (s_MenuMasterSkills)))
-#define s_MenuMasterStats  ((MasterStats*)HOOK_TABLE_BASE(masters, (s_MenuMasterStats)))
+#  define s_MenuMasterSkills ((MasterSkill(*)[MASTER_SKILL_COUNT])HOOK_TABLE_BASE(master_skills, (s_MenuMasterSkills)))
+#  define s_MenuMasterStats  ((MasterStats*)HOOK_TABLE_BASE(masters, (s_MenuMasterStats)))
 #endif
 static s16      s_MenuMasterMessageIds[MASTER_MENU_MESSAGE_ID_COUNT];
 static Callback g_MasterGreetingStepHandlers[MASTER_MENU_SUBSTEP_COUNT];
@@ -666,8 +666,8 @@ MenuPortraitSprite g_MenuPortraitAtlas[MASTER_MENU_ATLAS_COUNT] = {
 /* clang-format on */
 
 #if HOOK_TABLE_BASE_ENABLED
-#undef s_MenuMasterSkills
-#undef s_MenuMasterStats
+#  undef s_MenuMasterSkills
+#  undef s_MenuMasterStats
 #endif
 
 /* Master skill grants: {level threshold, ability id}; MASTER_SKILL_NONE marks an empty slot. */
