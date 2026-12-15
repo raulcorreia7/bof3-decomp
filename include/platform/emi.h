@@ -19,7 +19,7 @@
 #if MATCHING
 
 #define Psx_EmiLoadSEOrContinue(se_dest, step, bytes_left, ring_slot, get_sector) ((void)0)
-#define Psx_EmiLoadSEStoreArg(load_arg, se_records)                               ((load_arg) = (u32)(se_records))
+#define Psx_EmiLoadSESetArg(load_arg, se_records)                                 ((load_arg) = (u32)(se_records))
 
 #else
 
@@ -51,7 +51,7 @@ static inline void Psx_EmiLoadSE(u8* se_dest, u32* step, volatile u32* bytes_lef
         Psx_EmiLoadSE((se_dest), (step), (bytes_left), (ring_slot), (get_sector)); \
         return;                                                                    \
     } while (0)
-#define Psx_EmiLoadSEStoreArg(load_arg, se_records) ((void)(load_arg), (void)(se_records))
+#define Psx_EmiLoadSESetArg(load_arg, se_records) ((void)(load_arg), (void)(se_records))
 
 #endif
 
