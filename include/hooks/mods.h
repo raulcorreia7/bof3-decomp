@@ -89,6 +89,7 @@ enum HookId {
     HOOK_DRAGON_FORM           = 101,
     HOOK_TURN_REGEN_HP         = 103,
     HOOK_TURN_REGEN_AP         = 104,
+    HOOK_ABILITY_EFFECT        = 105,
     HOOK_PARTY_JOIN            = 128,
     HOOK_PARTY_LEAVE           = 129,
     HOOK_MASTER_APPLIED        = 130,
@@ -144,7 +145,10 @@ enum HookRowId {
     HOOK_ROW_WEAPONS          = 9,
     HOOK_ROW_ARMORS           = 10,
     HOOK_ROW_ACCESSORIES      = 11,
-    HOOK_ROW_VITAL_ITEMS      = 12
+    HOOK_ROW_VITAL_ITEMS      = 12,
+    HOOK_ROW_ENEMIES          = 13,
+    HOOK_ROW_FORMATIONS       = 14,
+    HOOK_ROW_DRAGON_FORMS     = 15
 };
 
 enum HookFuncId {
@@ -164,7 +168,38 @@ enum HookFuncId {
     HOOK_FUNC_BATTLE_BUILD_TURN_ORDER     = 13,
     HOOK_FUNC_BATTLE_CHOOSE_ENEMY_ACTION  = 14,
     HOOK_FUNC_BATTLE_GIVE_PARTY_EXP       = 15,
-    HOOK_FUNC_BATTLE_REBUILD_FORM_BATTLER = 16
+    HOOK_FUNC_BATTLE_REBUILD_FORM_BATTLER = 16,
+    HOOK_FUNC_AREA_ENCOUNTER_BUILD        = 17,
+    HOOK_FUNC_GAME_AREA_LOAD              = 18
+};
+
+enum HookBaseId {
+    HOOK_BASE_ITEMS            = 0,
+    HOOK_BASE_VITAL_ITEMS      = 1,
+    HOOK_BASE_WEAPONS          = 2,
+    HOOK_BASE_ARMORS           = 3,
+    HOOK_BASE_ACCESSORIES      = 4,
+    HOOK_BASE_ABILITIES        = 5,
+    HOOK_BASE_SHOPS            = 6,
+    HOOK_BASE_LEVEL_GROWTH     = 7,
+    HOOK_BASE_MASTERS          = 8,
+    HOOK_BASE_MASTER_SKILLS    = 9,
+    HOOK_BASE_MASTER_MODIFIERS = 10,
+    HOOK_BASE_ENEMIES          = 11,
+    HOOK_BASE_FORMATIONS       = 12,
+    HOOK_BASE_DRAGON_FORMS     = 13
+};
+
+enum HookCapId {
+    HOOK_CAP_HP          = 0,
+    HOOK_CAP_AP          = 1,
+    HOOK_CAP_STAT        = 2,
+    HOOK_CAP_LEVEL       = 3,
+    HOOK_CAP_DAMAGE      = 4,
+    HOOK_CAP_ZENNY       = 5,
+    HOOK_CAP_EXP         = 6,
+    HOOK_CAP_STACK       = 7,
+    HOOK_CAP_ENEMY_LEVEL = 8
 };
 
 /* End of the generated hook ids. */

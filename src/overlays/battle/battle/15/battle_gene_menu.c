@@ -1998,6 +1998,7 @@ u8 g_DragonComboAbilities[DRAGON_COMBO_ABILITY_COUNT][DRAGON_GENE_SLOTS] = {
     {0x37, 0x00, 0x00},
 };
 /* D_800B4EE0 */
+#undef g_DragonFormStats
 DragonFormStats g_DragonFormStats[DRAGON_FORM_STATS_COUNT] = {
     {{30, 25, 25, 15, 15}, {5, 5, 5, 5, 5, 5, 6, 6, 6}},
     {{22, 18, 18, 12, 10}, {6, 6, 6, 2, 2, 5, 2, 2, 2}},

@@ -1,5 +1,6 @@
 /* The encounter build, pick, roll and placement of party and enemies. */
 #include "engine/game/00/game_00.h"
+#include "hooks/mods.h"
 
 static s32 Area_EncounterRollEnemies(EncounterFormation* formation);
 
@@ -29,6 +30,7 @@ MATCH s32 Area_EncounterBuild(u8 work_mode, s32 work_index) {
     EncounterEnemy* entry;
     u8*             fields;
 
+    HOOK_FUNC(HOOK_FUNC_AREA_ENCOUNTER_BUILD, s32, work_mode, work_index);
     result = 1;
     SELF_SET(&D_801CD8D0);
     if ((work_mode & BYTE_MASK) >= 4U) {

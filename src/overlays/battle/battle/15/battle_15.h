@@ -4,6 +4,7 @@
 /* The battle/battle/15 overlay's local declarations: the command, step and damage dispatch tables, the actor views it shares with battle/battle/03 and the prototypes its units use. The common records are in battle/records. */
 
 #include "battle/bmagic.h"
+#include "hooks/mods.h"
 #include "overlays/battle/battle.h"
 #include "menu/save_data.h"
 #include "platform/platform.h"
@@ -405,10 +406,13 @@ extern u8                            g_DragonBaseMultipliers[DRAGON_BASE_FORM_CO
 /* D_800B4E94 */
 extern u8                            s_BattleAffinityLevelBonus[GENE_AFFINITY_GROUP_COUNT][GENE_AFFINITY_LEVEL_COUNT];
 extern DragonFormStats               g_DragonFormStats[DRAGON_FORM_STATS_COUNT];
+#if HOOK_TABLE_BASE_ENABLED
+#define g_DragonFormStats ((DragonFormStats*)HOOK_TABLE_BASE(dragon_forms, (g_DragonFormStats)))
+#endif
 /* D_800B5008 */
-extern u8                            g_BattleFormAbilityIds[DRAGON_FORM_STATS_COUNT][DRAGON_FORM_ABILITY_SLOTS];
+extern u8  g_BattleFormAbilityIds[DRAGON_FORM_STATS_COUNT][DRAGON_FORM_ABILITY_SLOTS];
 /* D_800B51E8 */
-extern u16                           g_BattleEnemyPanelOrigins[4][2];
+extern u16 g_BattleEnemyPanelOrigins[4][2];
 
 /* D_800B70AC */
 extern u8          g_BattleGeneListScrollItems[12];
