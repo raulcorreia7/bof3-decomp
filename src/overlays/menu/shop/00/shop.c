@@ -196,6 +196,7 @@ MATCH void Shop_BuyOpen(void) {
     u8  i;
     u8* step;
 
+    HOOK_FUNC_VOID(HOOK_FUNC_SHOP_OPEN_BUY);
     if (D_801E6058 != 0) {
         MenuPanelTask* panel;
 

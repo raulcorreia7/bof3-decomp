@@ -220,6 +220,7 @@ MATCH s32 Battle_CalcHeal(u8 unused, u8 battler_index) {
     s32 scale;
     s32 damage;
 
+    HOOK_FUNC(HOOK_FUNC_BATTLE_CALC_HEAL, s32, battler_index);
     rate   = D_801EC312 + 100;
     power  = g_Abilities[g_Battle.action_id].power;
     scale  = rate * 100;
@@ -232,6 +233,7 @@ MATCH s32 Battle_CalcHeal(u8 unused, u8 battler_index) {
     }
 
     damage = (damage * g_BattleHealRates[resistance]) / 10000;
+    damage = HOOK_VALUE(HOOK_HEAL_AMOUNT, damage, battler_index, g_Battle.action_id);
     return (s16)-damage;
 }
 

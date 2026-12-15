@@ -237,6 +237,7 @@ MATCH static void Master_Enroll(void) {
             s_MenuMasterStats[*edp].agility_bonus;
         g_Characters[g_Game.members[g_MenuMasterCursor].character_index].level_up_modifiers[5] =
             s_MenuMasterStats[*edp].intelligence_bonus;
+        (void)HOOK_EVENT(HOOK_MASTER_ENROLL, g_Game.members[g_MenuMasterCursor].character_index, *edp);
         MESSAGE_START_WAIT((s16)(s_MenuMasterMessageIds[*edp] + MASTER_MESSAGE_ENROLLED));
         g_MenuMasterSubStep += 1;
     }
@@ -324,6 +325,8 @@ MATCH static void Master_Quit(void) {
         g_Characters[g_Game.members[g_MenuMasterCursor].character_index].level_up_modifiers[3] = 0;
         g_Characters[g_Game.members[g_MenuMasterCursor].character_index].level_up_modifiers[4] = 0;
         g_Characters[g_Game.members[g_MenuMasterCursor].character_index].level_up_modifiers[5] = 0;
+        (void)HOOK_EVENT(HOOK_MASTER_QUIT, g_Game.members[g_MenuMasterCursor].character_index,
+                         g_SceneEventState.selection);
         MESSAGE_START_WAIT((s16)(s_MenuMasterMessageIds[g_SceneEventState.selection] + MASTER_MESSAGE_DISMISSED));
         g_MenuMasterSubStep += 1;
     }

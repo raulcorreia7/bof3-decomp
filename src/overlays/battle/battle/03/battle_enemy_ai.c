@@ -172,7 +172,7 @@ MATCH void Battle_ChooseEnemyAction(u8 battler) {
             Battle_ChooseEnemyTarget(battler);
         }
     } else if (Battle_CheckInfluenceTarget(battler + 3)) {
-        g_Battle.target_selector = Battle_PickEnemyTarget(battler);
+        g_Battle.target_selector = HOOK_VALUE(HOOK_AI_TARGET, Battle_PickEnemyTarget(battler), battler + 3);
     }
     if (BATTLE_IS_SCRIPTED()) {
         enemy                = &g_BattleEnemyBattlers[battler];

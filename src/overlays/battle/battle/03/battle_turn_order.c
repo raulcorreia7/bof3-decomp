@@ -62,6 +62,7 @@ MATCH void Battle_BuildTurnOrder(void) {
                 g_BattleTurnRanks[count].value =
                     (s16)(g_BattleTurnRanks[count].value * g_BattleTurnPriorityMultipliers[rank]) / PERCENT_FULL;
                 g_BattleTurnRanks[count].value += g_Game.members[index].chr.stats.agility;
+                HOOK_UPDATE(HOOK_TURN_SPEED, g_BattleTurnRanks[count].value, index);
                 count++;
             }
         }
@@ -75,6 +76,7 @@ MATCH void Battle_BuildTurnOrder(void) {
                 g_BattleTurnRanks[count].value = g_BattleEnemyBattlers[index - 3].stats.agility +
                                                  g_BattleEnemyAgilityRolls[enemy_rank][RANDOM_MASK(0xF)];
                 g_BattleTurnRanks[count].index = index;
+                HOOK_UPDATE(HOOK_TURN_SPEED, g_BattleTurnRanks[count].value, index);
                 count++;
             }
         }
@@ -114,6 +116,7 @@ MATCH u8 Battle_FlagPreemptiveTurns(void) {
     u8  count;
     u32 index;
 
+    HOOK_FUNC(HOOK_FUNC_BATTLE_FLAG_PREEMPTIVE_TURNS, u8);
     local_hits = 0u;
     total      = 0u;
     maximum    = 0u;

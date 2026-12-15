@@ -6282,7 +6282,8 @@ MATCH void Fishing_FishChase(void) {
             Script_Request(g_FishingPanelRows.heading[SELF(FishingState)->counter_08][0]);
 
             if ((Fishing_CheckAnchorSettle() & BYTE_MASK) &&
-                (g_FishingSpeciesBiteChances[SELF(FishingState)->cue_index][0] > (rand() & 0xF) ||
+                (HOOK_VALUE(HOOK_FISHING_BITE_CHANCE, g_FishingSpeciesBiteChances[SELF(FishingState)->cue_index][0],
+                            SELF(FishingState)->cue_index) > (rand() & 0xF) ||
                  (g_FishingLureRow->type_flags & FISHING_LURE_ALWAYS_CHASE))) {
                 s32 cue_offset = SELF(FishingState)->cue_index * sizeof(FishingSceneCue);
                 s32 kind       = g_FishingLureRow->type_flags & FISHING_LURE_TYPE_MASK;

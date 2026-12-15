@@ -15,6 +15,7 @@ static bool Battle_SkillListFull(s32 battler_index);
  */
 /* func_800A9BD8 */
 MATCH void Battle_RescaleStats(u8 slot) {
+    HOOK_FUNC_VOID(HOOK_FUNC_BATTLE_RESCALE_STATS, slot);
     if (slot < BATTLE_PARTY_CHARACTERS_COUNT) {
         Battle_RescalePanel(&g_Game.members[slot].chr, slot);
     } else {
