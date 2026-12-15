@@ -11,12 +11,13 @@
  * so GCC 2.7.2 emits zero symbols and zero bytes. */
 
 #include "platform/config.h"
-#include "platform/types.h"
 #include "hooks/mods.h"
 
 #define BOF3_HOOK_ABI_VERSION 1u
 
 #if !MATCHING
+
+#include "platform/types.h"
 
 #ifdef __cplusplus
 extern "C" {
