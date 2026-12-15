@@ -706,7 +706,7 @@ MATCH void Area_DesertMapLeaderStart(void) {
     if (i < count) {
         value >>= 1;
     }
-    if (D_8014933C == 0) {
+    if (g_AreaSceneScriptActive == 0) {
         value <<= 1;
     }
     D_80145FB8 = value;
@@ -871,7 +871,7 @@ MATCH static void Area_DesertMapStepArrive(void) {
         if (g_SaveData.desert.reserve != 0) {
             g_SaveData.desert.reserve += 8;
         }
-        D_8014933C = 0;
+        g_AreaSceneScriptActive = 0;
         g_ScenarioState.flags_01 &= 0xFE;
         MESSAGE_START_WAIT(5);
     }
@@ -880,13 +880,13 @@ MATCH static void Area_DesertMapStepArrive(void) {
             g_SaveData.desert.reserve += 8;
         }
         g_SaveData.desert.clock = 0;
-        D_8014933C              = 1;
+        g_AreaSceneScriptActive = 1;
         g_ScenarioState.flags_01 |= 1;
         g_SaveData.desert.days++;
         MESSAGE_START_WAIT(6);
     }
     if (g_SaveData.desert.reserve != 0) {
-        for (i = 0; i < HOOK_VALUE(HOOK_DESERT_WATER, D_8014933C == 0 ? 3 : 1); i++) {
+        for (i = 0; i < HOOK_VALUE(HOOK_DESERT_WATER, g_AreaSceneScriptActive == 0 ? 3 : 1); i++) {
             if (g_SaveData.desert.reserve != 0) {
                 g_SaveData.desert.reserve--;
             }
@@ -897,7 +897,7 @@ MATCH static void Area_DesertMapStepArrive(void) {
             MESSAGE_START_WAIT(1);
         }
     } else {
-        if (LOBU(D_80146880) >= RANDOM_MASK(7) + D_8014933C * 20 + 7) {
+        if (LOBU(D_80146880) >= RANDOM_MASK(7) + g_AreaSceneScriptActive * 20 + 7) {
             D_80146880 = 0;
             if (LOBU(D_80146881) >= 4) {
                 Char_AddFatigue();
@@ -985,7 +985,7 @@ MATCH static u8 Area_DesertMapExitButton(void) {
     u8 index;
 
     if ((g_PadStates[0].pressed & PADstart) != 0) {
-        index                           = (D_8014933C < 1) ? 3 : 0;
+        index                           = (g_AreaSceneScriptActive < 1) ? 3 : 0;
         g_GameEntryAreaId               = D_801F6388[index];
         g_GameEntryPosX                 = D_801F6389[index] << 16;
         g_GameEntryPosY                 = D_801F638A[index] << 16;

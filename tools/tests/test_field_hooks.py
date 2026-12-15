@@ -45,7 +45,7 @@ u8 g_TextVariables[16][0x20];
 const Offset2 g_FacingStepOffsets[8];
 u8* Item_GetRecord(s32 category, s32 item) { (void)category; (void)item; return g_TextVariables[0]; }
 bool Item_Add(s32 category, u8 item, s32 amount, s32 unused) { (void)category; (void)item; (void)amount; (void)unused; return 1; }
-bool func_801B6470(s32 cell) { (void)cell; return 0; }
+bool Game_TryWorldMapExit(s32 cell) { (void)cell; return 0; }
 
 static int veto, event_id, event_arg, event_arg2;
 int HostNotify(int id, int arg, int arg2, ...) {
