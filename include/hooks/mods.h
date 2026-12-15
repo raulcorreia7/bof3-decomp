@@ -308,7 +308,10 @@ enum HookSortOrder {
 
 /* Redirects a static data table base pointer (items, weapons, armors, spells, enemies, shops, masters)
  * so the host can substitute expanded or mod-patched tables without call-site churn. */
-#ifndef HOOK_TABLE_BASE
+#ifdef HOOK_TABLE_BASE
+#define HOOK_TABLE_BASE_ENABLED 1
+#else
+#define HOOK_TABLE_BASE_ENABLED             0
 #define HOOK_TABLE_BASE(name, default_base) (default_base)
 #endif
 

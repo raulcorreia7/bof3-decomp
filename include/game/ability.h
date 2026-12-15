@@ -366,6 +366,8 @@ typedef enum AbilityId {
 /* D_801CA70C */
 extern volatile Ability g_Abilities[];
 
+#if HOOK_TABLE_BASE_ENABLED
 #define g_Abilities ((volatile Ability*)HOOK_TABLE_BASE(spells, (g_Abilities)))
+#endif
 
 #endif
