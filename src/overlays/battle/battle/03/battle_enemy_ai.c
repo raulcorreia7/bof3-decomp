@@ -29,7 +29,7 @@ MATCH void Battle_UpdateEnemies(void) {
                 }
                 /* Native builds skip the empty scripted-enemy slot instead of calling through NULL. */
                 PORT(if (g_BattleCurrentEnemy->voice_bank_offset != 0))
-                D_801EB298[g_BattleCurrentEnemy->voice_bank_offset]();
+                g_BattleEnemyAIHandlers[g_BattleCurrentEnemy->voice_bank_offset]();
             } else {
                 g_BattleUpdateEnemiesHandlers[enemy->voice_bank_offset]();
             }
@@ -1140,7 +1140,8 @@ MATCH void Battle_EnemyPayCommandAP(void) {
     SELF(PartyMember)->header.step += 1;
 }
 
-MATCH void func_801E4ECC(void) {
+/* func_801E4ECC */
+MATCH void Battle_EnemyWaitAction(void) {
     if ((g_AbilityTraits[g_Battle.action_id].mask & 0x800u) == 0u) {
         Battle_IsEnemyBlockedOnce();
     }
@@ -1167,7 +1168,7 @@ MATCH void Battle_EnemyStartEscape(void) {
 
     SELF(PartyMember)->vars[3] = -ONE;
     SELF(PartyMember)->vars[4] = 0;
-    func_801DD3CC(SELF(PartyMember));
+    Battle_RotateEscapeVelocity(SELF(PartyMember));
     work                     = SELF(PartyMember);
     work->facing             = work->facing ^ 0x2;
     work                     = SELF(PartyMember);
@@ -1189,7 +1190,8 @@ MATCH void Battle_EnemyStartEscape(void) {
     work->header.step = work->header.step + 1;
 }
 
-MATCH void func_801E50C0(void) {
+/* func_801E50C0 */
+MATCH void Battle_EnemyRunEscape(void) {
     u8 countdown;
 
     {
