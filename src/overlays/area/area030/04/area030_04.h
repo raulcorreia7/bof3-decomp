@@ -648,8 +648,12 @@ extern FishingLureLabel g_FishingTechPatterns[FISHING_TECH_PATTERN_COUNT];
 extern FishingRod       g_FishingRods[FISHING_ROD_COUNT];
 /* D_801E2950 */
 extern FishingTarget    g_FishingLures[FISHING_LURE_COUNT];
+#if HOOK_TABLE_BASE_ENABLED
+#  define g_FishingRods  ((FishingRod*)HOOK_TABLE_BASE(fishing_rods, (g_FishingRods)))
+#  define g_FishingLures ((FishingTarget*)HOOK_TABLE_BASE(fishing_lures, (g_FishingLures)))
+#endif
 /* D_801E2AB8 */
-extern u8               g_FishingPullPatterns[];
+extern u8 g_FishingPullPatterns[];
 
 /* Interior column views into g_FishingSpecies (needed to match GCC 2.7.2 symbol folding). */
 typedef struct FishingSpeciesScore {
@@ -660,23 +664,29 @@ typedef struct FishingSpeciesScore {
 ASSERT_SIZE(FishingSpeciesScore, sizeof(FishingSceneCue));
 
 /* D_801E2AC8 */
-extern FishingSpecies        g_FishingSpecies;
+extern FishingSpecies g_FishingSpecies;
+#if HOOK_TABLE_BASE_ENABLED
+#  define g_FishingSpecies (*(FishingSpecies*)HOOK_TABLE_BASE(fishing_species, &(g_FishingSpecies)))
+#endif
 /* D_801E2ACC */
-extern u8                    g_FishingSpeciesLurePrefs[FISHING_SPECIES_TOTAL_COUNT][sizeof(FishingSceneCue)];
+extern u8                  g_FishingSpeciesLurePrefs[FISHING_SPECIES_TOTAL_COUNT][sizeof(FishingSceneCue)];
 /* D_801E2AD2 */
-extern u8                    g_FishingSpeciesMinRows[FISHING_SPECIES_TOTAL_COUNT][sizeof(FishingSceneCue)];
+extern u8                  g_FishingSpeciesMinRows[FISHING_SPECIES_TOTAL_COUNT][sizeof(FishingSceneCue)];
 /* D_801E2AD4 */
-extern u8                    g_FishingSpeciesBiteChances[FISHING_SPECIES_TOTAL_COUNT][sizeof(FishingSceneCue)];
+extern u8                  g_FishingSpeciesBiteChances[FISHING_SPECIES_TOTAL_COUNT][sizeof(FishingSceneCue)];
 /* D_801E2AD6 */
-extern u8                    g_FishingSpeciesStamina[FISHING_SPECIES_STAMINA_SPAN];
+extern u8                  g_FishingSpeciesStamina[FISHING_SPECIES_STAMINA_SPAN];
 /* D_801E2AD7 */
-extern u8                    g_FishingSpeciesCatchLimits[FISHING_SPECIES_LIMIT_SPAN];
+extern u8                  g_FishingSpeciesCatchLimits[FISHING_SPECIES_LIMIT_SPAN];
 /* D_801E2ADA */
-extern FishingSpeciesScore   g_FishingSpeciesCatchScores[FISHING_SPECIES_TOTAL_COUNT];
+extern FishingSpeciesScore g_FishingSpeciesCatchScores[FISHING_SPECIES_TOTAL_COUNT];
 /* D_801E2DF4 */
-extern s8                    g_FishingSpawnCounts[];
+extern s8                  g_FishingSpawnCounts[];
 /* D_801E2F7C */
-extern FishingTrade          g_FishingTrades[55];
+extern FishingTrade        g_FishingTrades[55];
+#if HOOK_TABLE_BASE_ENABLED
+#  define g_FishingTrades ((FishingTrade*)HOOK_TABLE_BASE(fishing_trades, (g_FishingTrades)))
+#endif
 extern FishingCompanionCells g_FishingShopStock;
 /* D_801E31E0 */
 extern u8                    g_FishingTechSteps[FISHING_TECH_STEP_COUNT];

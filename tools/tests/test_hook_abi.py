@@ -30,6 +30,9 @@ static void* mock_resolve_base(void* ctx, const Bof3HookBaseRequest* req) {
         return (void*)(uptr)req->default_base;
     }
     if ((req->flags & HOOK_FLAG_BASE) != 0u && req->key != NULL && strcmp(req->key, "formations") == 0) {
+        if (req->out_count != NULL) {
+            *req->out_count = 128u;
+        }
         return alt_formations;
     }
     return (void*)(uptr)req->default_base;
@@ -157,6 +160,34 @@ int main(void) {
     assert(Bof3Hook_FindDescriptor(HOOK_PRIMITIVE_INTERCEPTOR, HOOK_FLAG_FUNC, HOOK_FUNC_AREA_ENCOUNTER_BUILD) ==
            Bof3Hook_FindByApi("battle.encounter_build"));
 
+    /* Verify Wave 1 complete-coverage table/data surfaces. */
+    assert(Bof3Hook_FindByApi("table.gene_ap_costs") != NULL);
+    assert(Bof3Hook_FindByApi("table.dragon_recipes") != NULL);
+    assert(Bof3Hook_FindByApi("table.dragon_palettes") != NULL);
+    assert(Bof3Hook_FindByApi("table.gene_affinities") != NULL);
+    assert(Bof3Hook_FindByApi("table.dragon_combo_abilities") != NULL);
+    assert(Bof3Hook_FindByApi("table.dragon_form_abilities") != NULL);
+    assert(Bof3Hook_FindByApi("table.area_loads") != NULL);
+    assert(Bof3Hook_FindByApi("table.world_map_regions") != NULL);
+    assert(Bof3Hook_FindByApi("table.world_map_destinations") != NULL);
+    assert(Bof3Hook_FindByApi("table.world_map_battlefields") != NULL);
+    assert(Bof3Hook_FindByApi("table.scenario_handlers") != NULL);
+    assert(Bof3Hook_FindByApi("table.area_music") != NULL);
+    assert(Bof3Hook_FindByApi("table.area_messages") != NULL);
+    assert(Bof3Hook_FindByApi("table.fishing_rods") != NULL);
+    assert(Bof3Hook_FindByApi("table.fishing_lures") != NULL);
+    assert(Bof3Hook_FindByApi("table.fishing_species") != NULL);
+    assert(Bof3Hook_FindByApi("table.fishing_trades") != NULL);
+    assert(Bof3Hook_FindByApi("table.fairy_village") != NULL);
+    assert(Bof3Hook_FindByApi("table.fairy_gifts") != NULL);
+    assert(Bof3Hook_FindByApi("table.fairy_explore_rolls") != NULL);
+    assert(Bof3Hook_FindByApi("table.battle_learn_odds") != NULL);
+    assert(Bof3Hook_FindByApi("table.encounter_spawn_offsets") != NULL);
+    assert(Bof3Hook_FindByApi("row.area_loads") != NULL);
+    assert(Bof3Hook_FindByApi("row.fishing_trades") != NULL);
+    assert(Bof3Hook_FindByApi("row.fairy_gifts") != NULL);
+    assert(HOOK_TABLE_COUNT(formations, 64u) == 64u);
+
     /* Primitive 1: Table/Data base indirection + row lookup. */
     memset(&req, 0, sizeof(req));
     req.flags        = HOOK_FLAG_BASE;
@@ -171,6 +202,9 @@ int main(void) {
     provider.intercept    = mock_intercept;
 
     assert(Bof3Hook_DispatchBase(&provider, &req) != &default_buf);
+    assert(Bof3Hook_DispatchRowCount(NULL, HOOK_BASE_FORMATIONS, "formations", &default_buf, 64u) == 64u);
+    assert(Bof3Hook_DispatchRowCount(&provider, HOOK_BASE_FORMATIONS, "formations", &default_buf, 64u) == 128u);
+    assert(Bof3Hook_DispatchRowCount(&provider, HOOK_BASE_ITEMS, "items", &default_buf, 96u) == 96u);
 
     memset(&req, 0, sizeof(req));
     req.id           = HOOK_ROW_ENEMIES;

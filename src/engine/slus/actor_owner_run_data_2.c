@@ -1,6 +1,10 @@
 #include "engine/slus/slus.h"
 #include "hooks/overlay.h"
 
+#if HOOK_TABLE_BASE_ENABLED
+#  undef g_AreaLoads
+#endif
+
 /* Small lookup tables read by the sprite, menu and step-table code (func_8014CF9C, Area_AddGridActor, SYS_StartFrontend, UI_TextDrawString, UI_TextDrawGlyph, UI_MessageAnswerSet1..UI_MessageAnswerSet15). */
 
 /* Sprite cell sizes (width, height) in pixels: width 8 * ((i & 3) + 1), height 8 * ((i >> 2) + 1). */

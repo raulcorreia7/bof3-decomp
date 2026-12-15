@@ -288,8 +288,11 @@ Callback g_BattleJumpAttackModeHandlers[7] = {
 Callback g_BattleOverlayActorModeHandlers[2]     = {Battle_OverlayActorStart, Battle_OverlayActorWait};
 /* D_800B50D4 */
 Callback g_BattleUpdateAfterimageModeHandlers[2] = {Battle_AfterimageStart, Effect_ShakeScreen};
+#if HOOK_TABLE_BASE_ENABLED
+#  undef g_BattleLearnOdds
+#endif
 /* D_800B50DC */
-u8       g_BattleLearnOdds[16]                   = {
+u8 g_BattleLearnOdds[16] = {
     0x01, 0x02, 0x04, 0x08, 0x0C, 0x10, 0x18, 0x30, 0x01, 0x02, 0x03, 0x06, 0x08, 0x0C, 0x12, 0x24,
 };
 /* D_800B50EC */
