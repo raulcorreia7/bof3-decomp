@@ -64,18 +64,24 @@ extern Area145Step D_801F5CFC[];
 extern Area145Step D_801F5D0C[];
 extern Area145Step D_801F5D1C[];
 
+/* func_801F2CD4 */
 void Area_FenceArcInit(void);
+/* func_801F2D44 */
 void Area_FenceArcUpdate(void);
 void Area_BeamBarrierStart(void);
 void Area_ClearActor(void);
 void Area_PlaySEOnAreaChange(void);
+/* func_801F2E2C */
 void Area_FenceArcWaitIdle(void);
 void Area_ColonyDropFall(void);
 void Area_ColonyDropStart(void);
 
+/* func_801F38E0 */
 void Area_LightPillarInit(void);
 void Area_DrawActorLightPillar(void);
+/* func_801F3C90 */
 void Area_AnswerColonyPrompt(void);
+/* func_801F3CE4 */
 void Area_MirrorStartTurn(void);
 void Area_RunSubStep(void);
 void Area_EnterRelayPointPortal(void);
