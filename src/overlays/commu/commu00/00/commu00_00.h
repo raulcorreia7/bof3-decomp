@@ -165,7 +165,9 @@ FAKE_ALIAS_DECL(
 #define FAIRY_UPDATES_BYTES ((u8*)D_80145E60)
 
 extern ShopStock g_GameShopStock[SHOP_COUNT];
+#if HOOK_TABLE_BASE_ENABLED
 #define g_GameShopStock ((ShopStock*)HOOK_TABLE_BASE(shops, (g_GameShopStock)))
+#endif
 extern s8                    D_801EEC08[];
 /* D_801EEC44 */
 extern const char            g_FairyRecordFormat[FAIRY_VILLAGE_FMT_SIZE];

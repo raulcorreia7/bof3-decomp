@@ -147,9 +147,9 @@ def test_a_call_by_address_dispatches_through_the_callers_own_declaration() -> N
         == "typedef s32 NativeCall_func_800C1860(u8* a0, void (*a1)(void), s16 a2);"
     )
     assert lines[2].startswith(
-        "    return ((NativeCall_func_800C1860*)native_slot_find(0x800C1860u,"
+        "    return ((NativeCall_func_800C1860*)HOOK_OVERLAY_DISPATCH(native_slot_image(0x800C1860u), native_slot_find(0x800C1860u,"
     )
-    assert lines[2].endswith('"emi/battle/battle/03"))(a0, a1, a2);')
+    assert lines[2].endswith('"emi/battle/battle/03")))(a0, a1, a2);')
 
 
 def test_scene_table_stays_in_snapshots_and_preserves_the_shop_actor() -> None:

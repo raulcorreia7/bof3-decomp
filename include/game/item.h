@@ -636,11 +636,13 @@ extern Armor              g_Armors[];
 /* D_801C9E7C */
 extern Accessory          g_Accessories[];
 
+#if HOOK_TABLE_BASE_ENABLED
 #define g_Items       ((Item*)HOOK_TABLE_BASE(items, (g_Items)))
 #define g_VitalItems  ((volatile VitalItem*)HOOK_TABLE_BASE(vital_items, (g_VitalItems)))
 #define g_Weapons     ((Weapon*)HOOK_TABLE_BASE(weapons, (g_Weapons)))
 #define g_Armors      ((Armor*)HOOK_TABLE_BASE(armors, (g_Armors)))
 #define g_Accessories ((Accessory*)HOOK_TABLE_BASE(accessories, (g_Accessories)))
+#endif
 
 /* Resolves one GAME.EMI equipment record from its category and key: the
  * category selects the item, weapon, armor, accessory or vital-item table above,

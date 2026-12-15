@@ -108,7 +108,9 @@ extern u8        g_SaveCardDirectory[];
 extern u8*       g_ItemCategoryIds[];
 extern u8*       g_ItemCategoryCounts[];
 extern ShopStock g_GameShopStock[SHOP_COUNT];
+#if HOOK_TABLE_BASE_ENABLED
 #define g_GameShopStock ((ShopStock*)HOOK_TABLE_BASE(shops, (g_GameShopStock)))
+#endif
 extern char D_801D0C1C[];
 extern char D_801D0C20[];
 extern char D_801D0C68[];

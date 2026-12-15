@@ -112,7 +112,9 @@ extern AreaActionCallback g_AreaActions[11];
 extern u8*                g_ItemCategoryIds[5];
 extern u8*                g_ItemCategoryCounts[5];
 extern ShopStock          g_GameShopStock[SHOP_COUNT];
+#if HOOK_TABLE_BASE_ENABLED
 #define g_GameShopStock ((ShopStock*)HOOK_TABLE_BASE(shops, (g_GameShopStock)))
+#endif
 /* D_801CCE84 */
 extern UvRect               g_UISpriteRects896[62];
 /* D_801CCF7C */
