@@ -55,15 +55,17 @@ MATCH static u8 Boss_RunBattleEvent(u32 mode) {
 }
 
 /* D_800C1A40 */
-u8       g_BossDefaultEnemyScripts[12] = {0x81, 0x01, 0x82, 0x02, 0x83, 0x03, 0x82, 0x02, 0x81, 0x01, 0x00, 0x00};
+u8       g_BossDefaultEnemyScripts[BOSS_ENEMY_SCRIPT_COUNT] = {0x81, 0x01, 0x82, 0x02, 0x83, 0x03,
+                                                               0x82, 0x02, 0x81, 0x01, 0x00, 0x00};
 /* D_800C1A4C */
-u8       g_BossType3EnemyScripts[12]   = {0x82, 0x02, 0x83, 0x03, 0x84, 0x04, 0x83, 0x03, 0x82, 0x02, 0x00, 0x00};
+u8       g_BossType3EnemyScripts[BOSS_ENEMY_SCRIPT_COUNT]   = {0x82, 0x02, 0x83, 0x03, 0x84, 0x04,
+                                                               0x83, 0x03, 0x82, 0x02, 0x00, 0x00};
 /* D_800C1A58 */
-u16      g_BossType3SoundIds[4]        = {0x0600, 0xFFFF, 0xFFFF, 0xFFFF};
+u16      g_BossType3SoundIds[BOSS_ENEMY_ACTION_COUNT]       = {0x0600, 0xFFFF, 0xFFFF, 0xFFFF};
 /* D_800C1A60 */
-u16      g_BossType4SoundIds[4]        = {0x0601, 0xFFFF, 0xFFFF, 0xFFFF};
+u16      g_BossType4SoundIds[BOSS_ENEMY_ACTION_COUNT]       = {0x0601, 0xFFFF, 0xFFFF, 0xFFFF};
 /* D_800C1A68 */
-u16      g_BossDefaultSoundIds[4]      = {0x0602, 0xFFFF, 0xFFFF, 0xFFFF};
+u16      g_BossDefaultSoundIds[BOSS_ENEMY_ACTION_COUNT]     = {0x0602, 0xFFFF, 0xFFFF, 0xFFFF};
 Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript,      Battle_EnemyDoNothing,       Battle_EnemyRequestStance,
                                    Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
                                    Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,      Battle_EnemyUpdateAction,

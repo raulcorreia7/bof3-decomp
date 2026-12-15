@@ -628,7 +628,7 @@ MATCH static void Boss_CopyEffectTransform(void) {
 }
 
 /* D_800C34D4 */
-Pos2 g_BossEffectOffsets[7] = {
+Pos2 g_BossEffectOffsets[BOSS055_EFFECT_OFFSET_COUNT] = {
     {-47, 41 },
     {-60, -73},
     {0,   0  },
@@ -638,19 +638,30 @@ Pos2 g_BossEffectOffsets[7] = {
     {-60, -73}
 };
 /* D_800C34F0 */
-u8  g_BossEnemyScript[12]          = {0x0D, 0x0D, 0x0B, 0x0B, 0x09, 0x09, 0x08, 0x08, 0x09, 0x09, 0x0B, 0x0B};
+u8  g_BossEnemyScript[BOSS_ENEMY_SCRIPT_COUNT]                   = {0x0D, 0x0D, 0x0B, 0x0B, 0x09, 0x09,
+                                                                    0x08, 0x08, 0x09, 0x09, 0x0B, 0x0B};
 /* D_800C34FC */
-u16 g_BossSoundAndPaletteWords[24] = {0x0600, 0x0602, 0x0601, 0xFFFF, 0xD078, 0x6208, 0xA878, 0x0208,
-                                      0xD878, 0x0208, 0xA078, 0x0208, 0xD878, 0x0208, 0xA878, 0x0208,
-                                      0xD078, 0x0208, 0x06FF, 0x0000, 0xD078, 0x4008, 0x01FF, 0x0000};
+u16 g_BossSoundAndPaletteWords[BOSS055_SOUND_PALETTE_WORD_COUNT] = {
+    0x0600, 0x0602, 0x0601, 0xFFFF, 0xD078, 0x6208, 0xA878, 0x0208, 0xD878, 0x0208, 0xA078, 0x0208,
+    0xD878, 0x0208, 0xA878, 0x0208, 0xD078, 0x0208, 0x06FF, 0x0000, 0xD078, 0x4008, 0x01FF, 0x0000};
 /* D_800C352C */
-u8* g_BossPaletteAnimFrames[16]    = {
-    (u8*)&g_BossSoundAndPaletteWords[4],  (u8*)&g_BossSoundAndPaletteWords[4],  (u8*)&g_BossSoundAndPaletteWords[4],
-    (u8*)&g_BossSoundAndPaletteWords[4],  (u8*)&g_BossSoundAndPaletteWords[4],  (u8*)&g_BossSoundAndPaletteWords[4],
-    (u8*)&g_BossSoundAndPaletteWords[20], (u8*)&g_BossSoundAndPaletteWords[20], (u8*)&g_BossSoundAndPaletteWords[4],
-    (u8*)&g_BossSoundAndPaletteWords[20], (u8*)&g_BossSoundAndPaletteWords[20], (u8*)&g_BossSoundAndPaletteWords[20],
-    (u8*)&g_BossSoundAndPaletteWords[20], (u8*)&g_BossSoundAndPaletteWords[20], (u8*)&g_BossSoundAndPaletteWords[20],
-    (u8*)&g_BossSoundAndPaletteWords[20]};
+u8* g_BossPaletteAnimFrames[BOSS055_PALETTE_ANIM_FRAME_COUNT] = {
+    (u8*)&g_BossSoundAndPaletteWords[BOSS055_SOUND_PALETTE_WORD_COUNT],
+    (u8*)&g_BossSoundAndPaletteWords[BOSS055_SOUND_PALETTE_WORD_COUNT],
+    (u8*)&g_BossSoundAndPaletteWords[BOSS055_SOUND_PALETTE_WORD_COUNT],
+    (u8*)&g_BossSoundAndPaletteWords[BOSS055_SOUND_PALETTE_WORD_COUNT],
+    (u8*)&g_BossSoundAndPaletteWords[BOSS055_SOUND_PALETTE_WORD_COUNT],
+    (u8*)&g_BossSoundAndPaletteWords[BOSS055_SOUND_PALETTE_WORD_COUNT],
+    (u8*)&g_BossSoundAndPaletteWords[BOSS055_SOUND_PALETTE_WORD_COUNT],
+    (u8*)&g_BossSoundAndPaletteWords[BOSS055_SOUND_PALETTE_WORD_COUNT],
+    (u8*)&g_BossSoundAndPaletteWords[BOSS055_SOUND_PALETTE_WORD_COUNT],
+    (u8*)&g_BossSoundAndPaletteWords[BOSS055_SOUND_PALETTE_WORD_COUNT],
+    (u8*)&g_BossSoundAndPaletteWords[BOSS055_SOUND_PALETTE_WORD_COUNT],
+    (u8*)&g_BossSoundAndPaletteWords[BOSS055_SOUND_PALETTE_WORD_COUNT],
+    (u8*)&g_BossSoundAndPaletteWords[BOSS055_SOUND_PALETTE_WORD_COUNT],
+    (u8*)&g_BossSoundAndPaletteWords[BOSS055_SOUND_PALETTE_WORD_COUNT],
+    (u8*)&g_BossSoundAndPaletteWords[BOSS055_SOUND_PALETTE_WORD_COUNT],
+    (u8*)&g_BossSoundAndPaletteWords[BOSS055_SOUND_PALETTE_WORD_COUNT]};
 /* D_800C356C */
 Callback g_BossModeHandlers[12]         = {Boss_InitEnemyScript,      Battle_EnemyDoNothing, Boss_RunStep,
                                            Battle_EnemyUpdateIdle,    Boss_RunStrikeSubStep, Boss_RunStrikeStep,
@@ -661,15 +672,17 @@ Callback g_BossStepHandlers[2]          = {Boss_StartStance, Boss_EnterIdleMode}
 /* D_800C35A4 */
 Callback g_BossStrikeSubStepHandlers[2] = {Boss_StartStrikeOverlay, Boss_TickStrikeSound};
 /* D_800C35AC */
-Callback g_BossStrikeStepHandlers[2]    = {Boss_MarkStrikeTarget, Boss_RaiseEffectPlaying};
+Callback g_BossStrikeStepHandlers[BOSS055_STRIKE_STEP_COUNT] = {Boss_MarkStrikeTarget, Boss_RaiseEffectPlaying};
 /* D_800C35B4 */
-Callback g_BossHitStepHandlers[6]       = {Boss_StartHitReact,       Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1,
-                                           Battle_EnemyUpdateRecoil, Boss_StartDeath,          Battle_EnemyRunHPChange};
+Callback g_BossHitStepHandlers[BOSS_HIT_STEP_COUNT]          = {Boss_StartHitReact,     Battle_EnemyUpdateDamage,
+                                                                Battle_EnemyEnterStep1, Battle_EnemyUpdateRecoil,
+                                                                Boss_StartDeath,        Battle_EnemyRunHPChange};
 /* D_800C35CC */
-Callback g_BossCastStepHandlers[3]      = {Boss_StartCastAction, Boss_TickCastSound, Boss_WaitCastAnim};
+Callback g_BossCastStepHandlers[BOSS055_CAST_STEP_COUNT]     = {Boss_StartCastAction, Boss_TickCastSound,
+                                                                Boss_WaitCastAnim};
 /* D_800C35D8 */
-Callback g_BossMagicStepHandlers[5]     = {Boss_StepMagicAnim, Boss_ConsumeMagicAP, Boss_WaitMagicEffect,
-                                           Boss_ClearPartSync, Boss_EndHolocaustAction};
+Callback g_BossMagicStepHandlers[BOSS055_MAGIC_STEP_COUNT]   = {
+    Boss_StepMagicAnim, Boss_ConsumeMagicAP, Boss_WaitMagicEffect, Boss_ClearPartSync, Boss_EndHolocaustAction};
 /* D_800C35EC */
 Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C2330, Boss_DoNothing_800C2338};
 /* D_800C35F8 */

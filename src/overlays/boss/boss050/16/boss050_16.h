@@ -5,7 +5,7 @@
 
 #include "overlays/boss/boss.h"
 
-extern Callback g_BossAttackEffectStepHandlers[];
+extern Callback g_BossAttackEffectStepHandlers[BOSS_SUB_STEP_COUNT];
 
 /* D_801EC2E0 */
 extern BattleEffect* g_BattleActiveEffect;

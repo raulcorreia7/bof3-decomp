@@ -5,7 +5,6 @@
 
 #include "overlays/boss/boss.h"
 
-extern Callback g_BossSubStepHandlers[];
 extern u8       g_BossEnemyScript[];
 extern u16      g_BossEnemyActions[];
 /* D_800C1FA4 */
