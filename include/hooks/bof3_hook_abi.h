@@ -130,7 +130,7 @@ typedef struct Bof3HookDescriptor {
     const char* symbol;
 } Bof3HookDescriptor;
 
-DECOMP_STATIC_ASSERT(bof3_hook_primitive_count, HOOK_PRIMITIVE_COUNT == 3);
+DECOMP_STATIC_ASSERT(bof3_hook_type_count, HOOK_PRIMITIVE_COUNT == 3);
 DECOMP_STATIC_ASSERT(bof3_hook_descriptor_complete, sizeof(Bof3HookDescriptor) > 0);
 
 static inline int Bof3Hook_StringsEqual(const char* left, const char* right) {
