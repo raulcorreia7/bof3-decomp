@@ -32971,7 +32971,7 @@
         [2149539616,28,"Actor_ClearVelocity"],
         [2149539644,232,"Area_DesertMapReadDirection"],
         [2149539876,100,"Char_AddFatigue"],
-        [2149539976,128,"Area_DesertMapDrainHp"]
+        [2149539976,128,"Area_DesertMapDrainHP"]
       ],
       "id":"emi/world04/area189/13",
       "imports":[
