@@ -4,7 +4,6 @@
 #  undef g_FishingRods
 #  undef g_FishingLures
 #  undef g_FishingSpecies
-#  undef g_FishingTrades
 #endif
 
 /* Area 030/04's retail .data in address order.

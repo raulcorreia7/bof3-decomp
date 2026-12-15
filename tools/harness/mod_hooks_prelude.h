@@ -22,6 +22,7 @@ static int ModHooks_Seen(int id, ...) {
 #define HOOK_OVERLAY_DISPATCH(overlay_id, fn) ((void)ModHooks_Seen((int)(overlay_id)), (fn))
 #define HOOK_SCRIPT_OPCODE(ctx, op)           ModHooks_Seen((int)(op), (ctx))
 #define HOOK_TABLE_BASE(name, default_base)   ((void)ModHooks_Seen(0, #name), (default_base))
+#define HOOK_TABLE_COUNT(name, default_count) ((void)ModHooks_Seen(0, #name), (default_count))
 #define HOOK_CAP(name, default_val)           ((void)ModHooks_Seen(0, #name), (default_val))
 
 #endif /* MOD_HOOKS_PRELUDE_H */

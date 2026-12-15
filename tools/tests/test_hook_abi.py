@@ -15,6 +15,7 @@ PROBE_C11 = r"""
 #include <assert.h>
 #include <string.h>
 #include "hooks/bof3_hook_abi.h"
+#include "hooks/mods.h"
 
 static void* mock_resolve_base(void* ctx, const Bof3HookBaseRequest* req) {
     static int alt_formations[4];
@@ -188,6 +189,22 @@ int main(void) {
     assert(Bof3Hook_FindByApi("row.fairy_gifts") != NULL);
     assert(HOOK_TABLE_COUNT(formations, 64u) == 64u);
 
+    /* Verify Wave 2 live state, world, and migrated legacy hook descriptors. */
+    assert(Bof3Hook_FindByApi("field.actor_spawn") != NULL);
+    assert(Bof3Hook_FindByApi("field.actor_despawn") != NULL);
+    assert(Bof3Hook_FindByApi("field.warp_request") != NULL);
+    assert(Bof3Hook_FindByApi("field.camera_reset") != NULL);
+    assert(Bof3Hook_FindByApi("field.camera_updated") != NULL);
+    assert(Bof3Hook_FindByApi("field.route_wait_ticks") != NULL);
+    assert(Bof3Hook_FindByApi("field.custom_script_opcode") != NULL);
+    assert(Bof3Hook_FindByApi("story.chapter_change") != NULL);
+    assert(Bof3Hook_FindByApi("game.frame_tick") != NULL);
+    assert(Bof3Hook_FindByApi("game.logo_skip") != NULL);
+    assert(Bof3Hook_FindByApi("field.actor_spawn_at") != NULL);
+    assert(Bof3Hook_FindByApi("field.request_area_change") != NULL);
+    assert(Bof3Hook_FindByApi("field.camera_update") != NULL);
+    assert(Bof3Hook_FindByApi("story.script_read_value") != NULL);
+
     /* Primitive 1: Table/Data base indirection + row lookup. */
     memset(&req, 0, sizeof(req));
     req.flags        = HOOK_FLAG_BASE;
@@ -256,6 +273,168 @@ int check_matching_version(void) {
 }
 """
 
+PROBE_UNIFIED_PROVIDER = r"""
+#include <assert.h>
+#include <string.h>
+
+struct Bof3HookProvider;
+static const struct Bof3HookProvider* test_get_provider(void);
+#define BOF3_HOOK_ABI_PROVIDER (test_get_provider())
+
+#include "hooks/bof3_hook_abi.h"
+#include "hooks/mods.h"
+#include "hooks/gameplay.h"
+#include "hooks/runtime.h"
+
+static Bof3HookProvider g_provider;
+
+static const Bof3HookProvider* test_get_provider(void) {
+    return &g_provider;
+}
+
+typedef struct UnifiedState {
+    int frame_ticks;
+    int camera_resets;
+    int custom_opcodes;
+    int pointer_events;
+    int alt_items[4];
+    int replacement_row;
+} UnifiedState;
+
+static void* unified_resolve_base(void* ctx, const Bof3HookBaseRequest* req) {
+    UnifiedState* st = (UnifiedState*)ctx;
+    if ((req->flags & HOOK_FLAG_BASE) != 0u && req->key != NULL && strcmp(req->key, "items") == 0) {
+        if (req->out_count != NULL) {
+            *req->out_count = 120u;
+        }
+        return st->alt_items;
+    }
+    if ((req->flags & HOOK_FLAG_ROW) != 0u && req->id == HOOK_ROW_ITEMS && req->out_count != NULL &&
+        *req->out_count == 3u) {
+        if (req->out_rows != NULL) {
+            *req->out_rows = &st->replacement_row;
+        }
+        return (void*)(uptr)req->default_base;
+    }
+    return (void*)(uptr)req->default_base;
+}
+
+static Bof3HookVerdict unified_emit_event(void* ctx, u16 id, u8 argc, const s64* args) {
+    UnifiedState* st = (UnifiedState*)ctx;
+    if (id == HOOK_FRAME_TICK && argc == 0u) {
+        st->frame_ticks++;
+        return HOOK_CONTINUE;
+    }
+    if (id == HOOK_CAMERA_RESET && argc == 0u) {
+        st->camera_resets++;
+        return HOOK_CONTINUE;
+    }
+    if (id == HOOK_CUSTOM_SCRIPT_OPCODE && argc == 2u && args[1] == 0xFE) {
+        st->custom_opcodes++;
+        return HOOK_CANCEL;
+    }
+    if (id == HOOK_STATS && argc == 1u && args[0] != 0) {
+        st->pointer_events++;
+        return HOOK_CONTINUE;
+    }
+    if (id == HOOK_WARP_REQUEST && argc == 4u && args[0] == 99) {
+        return HOOK_CANCEL;
+    }
+    return HOOK_CONTINUE;
+}
+
+static Bof3HookVerdict unified_intercept(void* ctx, Bof3HookInvocation* call) {
+    (void)ctx;
+    if ((call->flags & HOOK_FLAG_VALUE) != 0u) {
+        if (call->id == HOOK_DAMAGE && call->arg_count == 3u) {
+            call->value = call->value + call->args[0] + call->args[1] + call->args[2];
+            return HOOK_MODIFY;
+        }
+        if (call->id == HOOK_LOGO_SKIP) {
+            call->value = 1;
+            return HOOK_MODIFY;
+        }
+        if (call->id == HOOK_ROUTE_WAIT_TICKS) {
+            call->value = call->value * 2;
+            return HOOK_MODIFY;
+        }
+    }
+    if ((call->flags & HOOK_FLAG_CAP) != 0u && call->key != NULL && strcmp(call->key, "ap") == 0) {
+        call->value = 9999;
+        return HOOK_MODIFY;
+    }
+    if ((call->flags & HOOK_FLAG_FIX) != 0u && call->id == HOOK_FIX_ITEM_ROLLBACK) {
+        call->value = 1;
+        return HOOK_MODIFY;
+    }
+    if ((call->flags & HOOK_FLAG_FUNC) != 0u && call->id == HOOK_FUNC_SCRIPT_READ_VALUE && call->arg_count == 1u &&
+        call->args[0] == 7) {
+        call->result = 42;
+        return HOOK_CANCEL;
+    }
+    return HOOK_CONTINUE;
+}
+
+static s32 probe_script_read(u32 test_type) {
+    HOOK_FUNC(HOOK_FUNC_SCRIPT_READ_VALUE, s32, test_type);
+    return -1;
+}
+
+int main(void) {
+    UnifiedState  st;
+    Bof3StateView view;
+    int           dummy_save = 1;
+    int           default_items[2] = {10, 20};
+    int           default_row = 5;
+    s32           hp_val = 100;
+
+    memset(&st, 0, sizeof(st));
+    st.replacement_row     = 777;
+    g_provider.abi_version = BOF3_HOOK_ABI_VERSION;
+    g_provider.user_context = &st;
+    g_provider.resolve_base = unified_resolve_base;
+    g_provider.emit_event   = unified_emit_event;
+    g_provider.intercept    = unified_intercept;
+
+    assert(HOOK_PROVIDER_ENABLED == 1);
+    assert(HOOK_TABLE_BASE_ENABLED == 1);
+    assert(HOOK_TABLE_COUNT_ENABLED == 1);
+
+    /* Primitive 1: table base, table count, row resolution. */
+    assert(HOOK_TABLE_BASE(items, default_items) == st.alt_items);
+    assert(HOOK_TABLE_COUNT(items, 96u) == 120u);
+    assert(*(const int*)HOOK_ROW(HOOK_ROW_ITEMS, &default_row, 3u) == 777);
+    assert(*(const int*)HOOK_ROW(HOOK_ROW_ITEMS, &default_row, 1u) == 5);
+
+    /* Primitive 2: events (0-arg, pointer-arg, cancelable) + migrated legacy runtime/gameplay hooks. */
+    HOOK_FRAME_BOUNDARY();
+    HOOK_FIELD_CAMERA_RESET();
+    assert(st.frame_ticks == 1 && st.camera_resets == 1);
+    assert(HOOK_SCRIPT_OPCODE(&dummy_save, 0xFE) == 1 && st.custom_opcodes == 1);
+    assert(HOOK_SCRIPT_OPCODE(&dummy_save, 0x01) == 0);
+    assert(HOOK_EVENT(HOOK_STATS, &dummy_save) == 0 && st.pointer_events == 1);
+    assert(HOOK_EVENT(HOOK_WARP_REQUEST, 99, 10, 20, 1) == 1);
+    assert(HOOK_EVENT(HOOK_WARP_REQUEST, 5, 10, 20, 1) == 0);
+
+    /* Primitive 3: value, update, cap, fix, func, and migrated legacy value hooks. */
+    assert(HOOK_VALUE(HOOK_DAMAGE, 50, 1, 2, 3) == 56);
+    HOOK_UPDATE(HOOK_DAMAGE, hp_val, 2, 3, 5);
+    assert(hp_val == 110);
+    assert(HOOK_LOGO_MOVIE() == 1);
+    assert(HOOK_ROUTE_WAIT(6) == 12);
+    assert(HOOK_CAP(ap, 999) == 9999);
+    assert(HOOK_FIX(HOOK_FIX_ITEM_ROLLBACK) == 1);
+    assert(probe_script_read(7) == 42);
+    assert(probe_script_read(2) == -1);
+
+    /* Live state handle view. */
+    Bof3Hook_InitStateView(&view, 64u, &dummy_save, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+    assert(view.abi_version == BOF3_HOOK_ABI_VERSION && view.actor_capacity == 64u && view.save_data == &dummy_save);
+
+    return 0;
+}
+"""
+
 
 @pytest.mark.skipif(CC is None, reason="no host C compiler")
 def test_hook_abi_c11_descriptors_and_dispatch(tmp_path: Path) -> None:
@@ -301,3 +480,26 @@ def test_hook_abi_matching_zero_overhead(tmp_path: Path) -> None:
         ],
         check=True,
     )
+
+
+@pytest.mark.skipif(CC is None, reason="no host C compiler")
+def test_hook_abi_unified_provider_binding(tmp_path: Path) -> None:
+    src = tmp_path / "probe_unified.c"
+    exe = tmp_path / "probe_unified"
+    src.write_text(PROBE_UNIFIED_PROVIDER)
+    subprocess.run(
+        [
+            CC,
+            "-std=c11",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-DMATCHING=0",
+            f"-I{ROOT / 'include'}",
+            str(src),
+            "-o",
+            str(exe),
+        ],
+        check=True,
+    )
+    subprocess.run([str(exe)], check=True)

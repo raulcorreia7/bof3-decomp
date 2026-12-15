@@ -1,5 +1,6 @@
 /* The field actor slot search, state read, claim and spawn. */
 #include "engine/slus/slus.h"
+#include "hooks/mods.h"
 
 /* Returns the index of the first empty record at g_Actors, or 0xFF when all 0x1E records are occupied (Actor_FindFreeSpawned searches g_SpawnedActors). */
 /* func_8015CA48 */
@@ -77,6 +78,7 @@ MATCH s32 Actor_SpawnAt(s32 raw_id, s32 vx, s32 selection, s32 x, s32 y, s32 z) 
     s32 actor_slot;
     u32 offset;
 
+    HOOK_FUNC(HOOK_FUNC_ACTOR_SPAWN_AT, s32, raw_id, vx, selection, x, y, z);
     actor_slot = Actor_FindFreeSpawned() & BYTE_MASK;
     if (actor_slot != GAME_NONE) {
         offset                                   = actor_slot * 0x74u;
@@ -88,6 +90,7 @@ MATCH s32 Actor_SpawnAt(s32 raw_id, s32 vx, s32 selection, s32 x, s32 y, s32 z) 
         g_SpawnedActors[actor_slot].pos.x.fixed  = x;
         g_SpawnedActors[actor_slot].pos.y.fixed  = y;
         g_SpawnedActors[actor_slot].pos.z.fixed  = z;
+        (void)HOOK_EVENT(HOOK_ACTOR_SPAWN, actor_slot, id, x, y, z);
     }
     return actor_slot;
 }
