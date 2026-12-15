@@ -77,8 +77,11 @@ extern SaveSlotRow g_SaveSlots[];
 /* The fairy roster: nine bytes a fairy, the five-byte name first. */
 /* D_801F2700 */
 extern u8          g_Fairies[][9];
+/* Max room slots per Fairy Village area (175..185). */
+extern u8          g_FairyAreaRoomLimits[FAIRY_AREA_LIMIT_COUNT];
 /* The active village UI record the fairy scenes hand to one another. */
-extern u8*         D_801F2948;
+/* D_801F2948 */
+extern u8*         g_FairyActiveActor;
 /* Bate and Shisu read scenario_id from the resident scenario record. */
 struct ScenarioState;
 
@@ -131,6 +134,8 @@ void Fairy_RunCommu04Scene(void);
 /* func_801F228C */
 void Fairy_RunCommu05Scene(void);
 
+/* D_801457AC */
+FAKE_ALIAS_DECL(s32 g_FairyRoomTimers);
 FAKE_ALIAS_DECL(s32 D_801457AC);
 
 FAKE_ALIAS_DECL(u8 D_8018E9A1);
