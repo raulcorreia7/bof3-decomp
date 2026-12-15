@@ -19,5 +19,6 @@ extern u8 g_AreaGuardLookMirrors[];
 
 /* D_801F40FC */
 extern Callback g_AreaPatrolStepHandlers[];
+extern u8       g_AreaPatrolLookAnims[];
 
 #endif

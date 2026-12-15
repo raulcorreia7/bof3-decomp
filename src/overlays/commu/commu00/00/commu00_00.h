@@ -128,7 +128,7 @@ ASSERT_SIZE(FairyVillageRewards, FAIRY_VILLAGE_REWARDS_SIZE);
 /* The overlay's shared prefix block, read through the symbol views beside each member. */
 typedef struct FairyVillage {
     u16 resource_ids[FAIRY_VILLAGE_RESOURCE_ID_COUNT]; /* 0x000 D_801F24FC; source_index % 6 */
-    u8  unk_00C[12];                                   /* 0x00C; no static reader */
+    u8  room_types[12];                                /* 0x00C, indexed from area 176 */
     u16 culture_threshold[FAIRY_CULTURE_LEVEL_COUNT];  /* 0x018 D_801F2514; 15,18,21,24,27,30,40 */
     u8  pad_026;
     u8  job_progress_cap[FAIRY_VILLAGE_JOB_PROGRESS_CAP_COUNT]; /* 0x027 D_801F2523; the cap per job-progress step */
@@ -170,7 +170,6 @@ extern const char            g_FairyRecordFormat[FAIRY_VILLAGE_FMT_SIZE];
 /* D_801EEC48 */
 extern const FairyGift       g_FairyGifts[FAIRY_GIFT_COUNT];
 extern const FairyRewardRoll D_801EEC98[FAIRY_EXPLORE_TRIP_COUNT];
-extern u8                    D_801F2458[];
 extern u16                   D_801F24FC[];
 extern u16                   D_801F2514[];
 extern u8                    D_801F2523[];
