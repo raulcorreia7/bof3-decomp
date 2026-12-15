@@ -309,7 +309,7 @@ enum HookSortOrder {
 /* Redirects a static data table base pointer (items, weapons, armors, spells, enemies, shops, masters)
  * so the host can substitute expanded or mod-patched tables without call-site churn. */
 #ifndef HOOK_TABLE_BASE
-#define HOOK_TABLE_BASE(name, default_ptr) (default_ptr)
+#define HOOK_TABLE_BASE(name, default_base) (default_base)
 #endif
 
 /* Overrides a core gameplay cap (hp, ap, damage, zenny, level, stack); default is retail. */
