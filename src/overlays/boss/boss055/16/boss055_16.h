@@ -17,24 +17,24 @@ typedef union Boss055ScriptIds {
 
 ASSERT_SIZE(Boss055ScriptIds, 10);
 
-extern Boss055ScriptIds D_800C1804;
-extern Boss055ScriptIds D_800C1810;
-extern Boss055ScriptIds D_800C181C;
-extern Boss055ScriptIds D_800C1828;
-extern Boss055ScriptIds D_800C1834;
-extern Boss055ScriptIds D_800C1840;
-extern Callback         D_800C184C[];
-extern Boss055ScriptIds D_800C1858;
-extern Pos2             D_800C34D4[];
-extern u8               D_800C34F0[];
-extern u16              D_800C34FC[];
-extern u8*              D_800C352C[];
+extern Boss055ScriptIds g_BossLowerLayerScripts;
+extern Boss055ScriptIds g_BossUpperLayerScripts;
+extern Boss055ScriptIds g_BossCoreLayerScripts;
+extern Boss055ScriptIds g_BossCastOverlayScripts;
+extern Boss055ScriptIds g_BossStrikeOverlayScripts;
+extern Boss055ScriptIds g_BossReactOverlayScripts;
+extern Callback         g_BossHolocaustStepHandlers[];
+extern Boss055ScriptIds g_BossHolocaustOverlayScripts;
+extern Pos2             g_BossEffectOffsets[];
+extern u8               g_BossEnemyScript[];
+extern u16              g_BossSoundAndPaletteWords[];
+extern u8*              g_BossPaletteAnimFrames[];
 /* D_800C35A4 */
 extern Callback         g_BossStrikeSubStepHandlers[];
-extern Callback         D_800C35AC[];
-extern Callback         D_800C35B4[];
-extern Callback         D_800C35CC[];
-extern Callback         D_800C35D8[];
+extern Callback         g_BossStrikeStepHandlers[];
+extern Callback         g_BossHitStepHandlers[];
+extern Callback         g_BossCastStepHandlers[];
+extern Callback         g_BossMagicStepHandlers[];
 /* D_800C35F8 */
 extern Callback         g_BossEffectModeHandlers[];
 /* D_801EB630 */

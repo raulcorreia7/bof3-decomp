@@ -7,7 +7,6 @@
 
 void Battle_CancelTurn(u8 battler_index);
 
-extern u8  D_800C1990[];
 typedef u8 BossEnemyScriptByte;
 
 extern u8 g_BossEnemyScripts[];

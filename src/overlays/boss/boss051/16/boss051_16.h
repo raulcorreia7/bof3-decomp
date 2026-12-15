@@ -7,7 +7,7 @@
 
 /* The scratchpad work area is a PartyMember record in this image. */
 
-extern Callback D_800C1804[];
+extern Callback g_BossStrikeEffectStepHandlers[];
 /* D_800C1DB0 */
 extern u8       g_BossEnemyScript[];
 /* D_800C1DBC */

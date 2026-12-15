@@ -5,11 +5,11 @@
 
 #include "overlays/boss/boss.h"
 
-extern u8  D_800C1A40[];
-extern u8  D_800C1A4C[];
-extern u16 D_800C1A58[];
-extern u16 D_800C1A60[];
-extern u16 D_800C1A68[];
+extern u8  g_BossBaseEnemyScripts[];
+extern u8  g_BossVariantEnemyScripts[];
+extern u16 g_BossVariantASoundIds[];
+extern u16 g_BossVariantBSoundIds[];
+extern u16 g_BossVariantCSoundIds[];
 
 /* The mode handler sets the image installs into the battle hooks; the addresses are in config/symbols/emi+boss+boss023+16.toml. */
 

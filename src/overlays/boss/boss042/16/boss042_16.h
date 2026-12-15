@@ -5,7 +5,8 @@
 
 #include "overlays/boss/boss.h"
 
-extern u16 D_800C199C[];
+extern u8  g_BossEnemyScript[];
+extern u16 g_BossEnemyActions[];
 
 void Boss_DoNothing(void);
 void Boss_DoNothing_800C18EC(void);
