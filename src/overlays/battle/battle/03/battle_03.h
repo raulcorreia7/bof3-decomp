@@ -18,17 +18,18 @@
 /* The damage chain. */
 /* The queued battle panel slots, and the size a drawn panel gets: its panel
  * width g_Battle.panel_widths plus this margin, or this margin alone for an empty panel. */
-#define BATTLE_PANEL_SLOT_COUNT  5
-#define BATTLE_PANEL_SIZE        0x10
+#define BATTLE_PANEL_SLOT_COUNT   5
+#define BATTLE_PANEL_OFFSET_COUNT 14
+#define BATTLE_PANEL_SIZE         0x10
 /* Additional fixed-base tables and dispatch helpers. */
-#define BATTLE_ENDING_BYTES      ((volatile u8*)&g_Battle.phase)
+#define BATTLE_ENDING_BYTES       ((volatile u8*)&g_Battle.phase)
 /* D_80033A08 as a fixed address: retail indexes the window colour words as a literal (addu at,index,at). */
-#define BATTLE_GLOBAL_BYTES_3A08 ((u8*)&g_AreaPaletteArena[1][4])
+#define BATTLE_GLOBAL_BYTES_3A08  ((u8*)&g_AreaPaletteArena[1][4])
 /* The same window color words read a halfword at a time: 32 per window style. */
-#define BATTLE_WINDOW_COLORS     ((u16*)BATTLE_GLOBAL_BYTES_3A08)
+#define BATTLE_WINDOW_COLORS      ((u16*)BATTLE_GLOBAL_BYTES_3A08)
 /* Party slot the entrance pass is on, and the entrance sub-step byte 0x801462E2. */
-#define BATTLE_PARTY_CURSOR      (g_Battle.selection)
-#define BATTLE_ENTRANCE_STEP     (g_Battle.phase.sub_step)
+#define BATTLE_PARTY_CURSOR       (g_Battle.selection)
+#define BATTLE_ENTRANCE_STEP      (g_Battle.phase.sub_step)
 
 /* The fixed panel-task argument table preserves the caller's whole argument
  * block for the selected entry; no lifted caller names those seven words yet,
@@ -151,7 +152,7 @@ ASSERT_PSX_SIZE(BattlePanelTaskStepHandlers, 0x0C);
 
 /* Overlay data and routines the sources use; names are the retail addresses. */
 /* D_800B499C (defined in emi/battle/battle/15) */
-extern u16*            g_BattleDragonArchives[26][2];
+extern u16*            g_BattleDragonArchives[DRAGON_ARCHIVE_FORM_COUNT][DRAGON_ARCHIVE_FACING_COUNT];
 /* D_800B65F8 */
 extern BattleSelection g_BattleSelections[];
 /* D_80143F00 */
@@ -281,7 +282,7 @@ extern BattleFrameBevel                g_BattleFrameBevels[BATTLE_BEVEL_COUNT / 
 extern u16                             D_801EAE50[];
 extern u16                             D_801EAE52[];
 /* D_801EAE94 */
-extern u8                              s_BattlePanelOffsets[][2];
+extern Vec2U8                          s_BattlePanelOffsets[BATTLE_PANEL_OFFSET_COUNT];
 extern s8                              D_801EAEA4[]; /* panel x offsets: [0] for types 0 and 3, [2] otherwise */
 extern volatile u32                    D_801EAEB0[]; /* panel icon blit table */
 extern BattlePanelFrame                D_801EAEE8[];

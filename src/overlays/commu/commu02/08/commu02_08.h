@@ -8,7 +8,10 @@
 #include "audio/bgm.h"
 #include "platform/platform.h"
 
-#define FAIRY_WORD_PHRASE_TEXT(idx) ((u8*)AREA_MESSAGE_TABLE + MEM(u16, PSX_ARENA_TEXT + (256 + (idx)) * 2))
+#define MSG_FAIRY_WORD_TITLE_BASE  227
+#define MSG_FAIRY_WORD_PHRASE_BASE 256
+#define FAIRY_WORD_PHRASE_TEXT(idx)                                                                 \
+    ((u8*)AREA_MESSAGE_TABLE + MEM(u16, PSX_ARENA_TEXT + (MSG_FAIRY_WORD_PHRASE_BASE + (idx)) * 2))
 
 /* g_EmiOverlayHeader */
 /* D_801DAAA8 */

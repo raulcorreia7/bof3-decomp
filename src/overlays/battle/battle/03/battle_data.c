@@ -212,7 +212,7 @@ u16 D_801EAE50[34] = {
 
 /* 0x801EAE94 */
 /* D_801EAE94 */
-u8 s_BattlePanelOffsets[14][2] = {
+Vec2U8 s_BattlePanelOffsets[BATTLE_PANEL_OFFSET_COUNT] = {
     {0x10, 0x10},
     {0x10, 0x00},
     {0x10, 0x20},
