@@ -25,10 +25,10 @@ extern u8       D_801F4DBC[];
 /* D_801F4DC4 */
 extern Callback g_AreaRyuDreamShadeDownHandlers[];
 
-/* func_801F390C */
-void Area_RyuDreamShadeUpStep(void);
 /* func_801F3740 */
 void Area_RyuDreamShadeDownStep(void);
+/* func_801F390C */
+void Area_RyuDreamShadeUpStep(void);
 
 /* D_801F4DCC */
 extern Callback g_AreaRyuDreamShadeUpHandlers[];
@@ -55,27 +55,26 @@ extern u8 D_801F4E50[];
 extern AreaCellSpan D_801F47D4[];
 /* The primitive rows one cell id selects, two per row. */
 
-void Area_RyuDreamTilesFade(void);
 void Area_RyuDreamTilesPlace(void);
 /* func_801F2F14 */
 void Area_RyuDreamTilesWaitFlag(void);
-void Area_RyuDreamShadeUpStart(void);
-/* func_801F36CC */
-void Area_RyuDreamShadeDownStart(void);
-
-/* func_801F3A38 */
-void Area_RyuDreamAnswerRoute(void);
+void Area_RyuDreamTilesFade(void);
 /* func_801F3234 */
 void Area_RyuDreamDrawSparkRing(void);
+void Area_RyuDreamShadeOff(void);
+void Area_WalkToColumn69(void);
+void Area_RyuDreamUpdateShadeDown(void);
+/* func_801F36CC */
+void Area_RyuDreamShadeDownStart(void);
+void Area_RyuDreamUpdateShadeUp(void);
+void Area_RyuDreamShadeUpStart(void);
+/* func_801F3A38 */
+void Area_RyuDreamAnswerRoute(void);
+void UI_MessageClear(void);
+void Area_RyuDreamInitCells(void);
 /* func_801F4230 */
 void Area_RyuDreamDispatchTrigger(Actor* actor);
 /* func_801F4674 */
 void Area_SpawnPairFromRecord(void);
-void UI_MessageClear(void);
-void Area_RyuDreamShadeOff(void);
-void Area_WalkToColumn69(void);
-void Area_RyuDreamUpdateShadeDown(void);
-void Area_RyuDreamUpdateShadeUp(void);
-void Area_RyuDreamInitCells(void);
 
 #endif
