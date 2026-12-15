@@ -1056,8 +1056,10 @@ extern void Battle_ShowMemberPanel(void);
 extern void Battle_MovePanel(void);
 void Battle_StepGaugeScale(u8* scale, s16* max_value, s16* last_max, s16* value, s16* target, u8* delta, s16* steps,
                            s8* direction);
+/* func_801EA530 */
 void Battle_DrainGaugeBar(u8* active_flag, void* unused_a, void* unused_b, void* unused_c, s16* share, u8* budget,
                           s16* counter, u8* clear_flag);
+/* func_801EA59C */
 void Battle_FillGaugeBar(u8* counter, s16* budget_max, void* unused_a, void* unused_b, s16* share, u8* budget,
                          s16* step, u8* clear_flag);
 /* func_801EA650 */
