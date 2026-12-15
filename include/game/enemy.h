@@ -335,6 +335,7 @@ typedef struct EncounterFormation {
 ASSERT_SIZE(EncounterFormation, ENCOUNTER_STRIDE);
 
 /* The eight formations at the start of the encounter block, before the enemy records. */
-#define ENCOUNTER_FORMATIONS MEM_PTR(EncounterFormation, PSX_ARENA_ENCOUNTER)
+#define ENCOUNTER_FORMATIONS                                                                             \
+    ((EncounterFormation*)HOOK_TABLE_BASE(formations, MEM_PTR(EncounterFormation, PSX_ARENA_ENCOUNTER)))
 
 #endif

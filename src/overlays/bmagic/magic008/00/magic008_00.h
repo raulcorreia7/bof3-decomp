@@ -15,39 +15,27 @@
 /* D_800B6BF0 */
 extern u8 g_BattleStatChangeStats[];
 
-typedef struct BMagicSkillStrikeStepHandlers {
-    Callback steps[4];
-} BMagicSkillStrikeStepHandlers;
+typedef StepHandlers4 BMagicSkillStrikeStepHandlers;
 
 ASSERT_PSX_SIZE(BMagicSkillStrikeStepHandlers, 0x10);
 
-typedef struct BMagicSkillStrikeModeHandlers {
-    Callback steps[3];
-} BMagicSkillStrikeModeHandlers;
+typedef StepHandlers3 BMagicSkillStrikeModeHandlers;
 
 ASSERT_PSX_SIZE(BMagicSkillStrikeModeHandlers, 0x0C);
 
-typedef struct BMagicSkillStrikeGlowStepHandlers {
-    Callback steps[5];
-} BMagicSkillStrikeGlowStepHandlers;
+typedef StepHandlers5 BMagicSkillStrikeGlowStepHandlers;
 
 ASSERT_PSX_SIZE(BMagicSkillStrikeGlowStepHandlers, 0x14);
 
-typedef struct BMagicSkillStrikeSequenceStepHandlers {
-    Callback steps[6];
-} BMagicSkillStrikeSequenceStepHandlers;
+typedef StepHandlers6 BMagicSkillStrikeSequenceStepHandlers;
 
 ASSERT_PSX_SIZE(BMagicSkillStrikeSequenceStepHandlers, 0x18);
 
-typedef struct BMagicSkillStrikeTwoBlowsStepHandlers {
-    Callback steps[7];
-} BMagicSkillStrikeTwoBlowsStepHandlers;
+typedef StepHandlers7 BMagicSkillStrikeTwoBlowsStepHandlers;
 
 ASSERT_PSX_SIZE(BMagicSkillStrikeTwoBlowsStepHandlers, 0x1C);
 
-typedef struct BMagicSkillStrikeThreeBlowsStepHandlers {
-    Callback steps[10];
-} BMagicSkillStrikeThreeBlowsStepHandlers;
+typedef StepHandlers10 BMagicSkillStrikeThreeBlowsStepHandlers;
 
 ASSERT_PSX_SIZE(BMagicSkillStrikeThreeBlowsStepHandlers, 0x28);
 
@@ -103,7 +91,7 @@ void                                           Battle_ClearCellPaletteEntry(Part
                     SELF(PartyMember)->script_record = 0xFF;                                                        \
                     Battle_RequestScriptForEnemy(g_Battle.active_battler, 2);                                       \
                 }                                                                                                   \
-                SELF(PartyMember)->arg.count = func_800AFF98();                                                     \
+                SELF(PartyMember)->arg.count = Battle_SelectStepRule();                                             \
                 SELF(PartyMember)->header.step++;                                                                   \
             }                                                                                                       \
         } else {                                                                                                    \
@@ -118,7 +106,7 @@ void                                           Battle_ClearCellPaletteEntry(Part
                     SELF(PartyMember)->script_record = 0xFF;                                                        \
                     Battle_RequestScriptForEnemy(g_Battle.active_battler, 2);                                       \
                 }                                                                                                   \
-                SELF(PartyMember)->arg.count = func_800AFF98();                                                     \
+                SELF(PartyMember)->arg.count = Battle_SelectStepRule();                                             \
                 SELF(PartyMember)->header.step++;                                                                   \
             }                                                                                                       \
         }                                                                                                           \

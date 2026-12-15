@@ -20,7 +20,7 @@ ASSERT_OFFSET(SkillOrder, swap_cursor, 0x0D);
 ASSERT_OFFSET(SkillOrder, unk_54, 0x54);
 ASSERT_SIZE(SkillOrder, 0x55);
 
-static void func_801D9304(s32 step_index);
+static void Menu_SkillsRunSort(s32 step_index);
 static void Menu_SwapBytes_801D933C(u8* first, u8* second);
 static void Menu_SkillsClosePanels(void);
 static void Menu_SkillsListOpenPanel(void);
@@ -197,7 +197,8 @@ MATCH void Menu_SkillOrderPickMember(void) {
 }
 
 /* Updates the start menu's ability order list: the group and entry cursors. */
-MATCH void func_801D78FC(void) {
+/* func_801D78FC */
+MATCH void Menu_SkillsChooseAbility(void) {
     MenuPanelTask* panel;
     u8*            abilities;
     s32            buttons;
@@ -321,7 +322,8 @@ MATCH void func_801D78FC(void) {
     }
 }
 
-MATCH void func_801D7E4C(void) {
+/* func_801D7E4C */
+MATCH void Menu_SkillsChooseTarget(void) {
     s32 buttons;
     u8  count;
     u8  old;
@@ -404,7 +406,8 @@ MATCH void func_801D7E4C(void) {
     }
 }
 
-MATCH void func_801D8188(void) {
+/* func_801D8188 */
+MATCH void Menu_SkillsConfirmAction(void) {
     u8* slot = &g_UIPanelTasks[21].active;
     /* FAKE: branch-select byte pinned to s0; gcc swaps s0/s1 without it (94.78%). */
     FAKE_REG(s8*, toggle, "s0");
@@ -459,7 +462,8 @@ MATCH void Menu_UpdateSkillsSubStep(void) {
     SYS_DISPATCH_BYTE(g_MenuSkillsSubStepHandlers, g_MenuStep.state);
 }
 
-MATCH void func_801D8390(void) {
+/* func_801D8390 */
+MATCH void Menu_SkillsSortChooseCategory(void) {
     u16*           message;
     MenuPanelTask* list;
     MenuPanelTask* frame;
@@ -532,7 +536,8 @@ MATCH void func_801D8390(void) {
 }
 
 /* Handles the start menu command list. */
-MATCH void func_801D8680(void) {
+/* func_801D8680 */
+MATCH void Menu_SkillsSortChooseMethod(void) {
     s16*           panel;
     MenuPanelTask* task;
     u8*            rows;
@@ -577,7 +582,7 @@ MATCH void func_801D8680(void) {
         rows      = D_801EC4A4;
         entry     = (rows + row_index * 6 + task->v.vars[3])[1];
         if (entry != 0) {
-            func_801D9304(entry);
+            Menu_SkillsRunSort(entry);
             (void)HOOK_EVENT(HOOK_SORT_SELECTED,
                              HOOK_SORT_LIST_ABILITIES_HEAL + g_UIPanelTasks[16].v.abilities.ability_type, entry);
             return;
@@ -666,7 +671,8 @@ MATCH void Menu_ReorderSkills(void) {
     }
 }
 
-MATCH void func_801D8BA0(void) {
+/* func_801D8BA0 */
+MATCH void Menu_SkillsClose(void) {
     s32 i;
     s32 off;
     s32 cell_value;
@@ -848,7 +854,8 @@ MATCH void Menu_SkillsListClose(void) {
     }
 }
 
-MATCH void func_801D9110(void) {
+/* func_801D9110 */
+MATCH void Menu_SkillsOpenPanels(void) {
     MenuPanelTask* panel;
 
     panel         = &g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION];
@@ -917,7 +924,8 @@ MATCH void func_801D9110(void) {
 #endif
 }
 
-MATCH static u8* func_801D9274(const u8* name, u8 mode) {
+/* func_801D9274 */
+MATCH static u8* Menu_SkillsFormatMessage(const u8* name, u8 mode) {
     s32 resource;
 
     if (mode != 0) {
@@ -947,7 +955,8 @@ MATCH static u8* func_801D9274(const u8* name, u8 mode) {
     return UI_MessageGetText(resource);
 }
 
-MATCH static void func_801D9304(s32 step_index) {
+/* func_801D9304 */
+MATCH static void Menu_SkillsRunSort(s32 step_index) {
     g_MenuSkillsSortHandlers[step_index & BYTE_MASK]();
 }
 

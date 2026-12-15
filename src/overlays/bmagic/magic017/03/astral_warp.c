@@ -13,9 +13,7 @@ static void Effect_End(void);
 /* func_801EF6EC */
 static void BMagic_AstralWarpFade(void);
 
-typedef struct BMagicAstralWarpImageStepHandlers {
-    Callback steps[10];
-} BMagicAstralWarpImageStepHandlers;
+typedef StepHandlers10 BMagicAstralWarpImageStepHandlers;
 
 /* D_801EEC10 */
 static const BMagicAstralWarpImageStepHandlers s_BMagicAstralWarpImageStepHandlers = {
@@ -182,7 +180,7 @@ MATCH static void BMagic_AstralWarpImageReturn(void) {
             if (g_Battle.active_battler >= 3) {
                 Battle_RequestScriptForEnemy(g_Battle.active_battler, 2);
             }
-            SELF(PartyMember)->arg.vars = func_800AFF98();
+            SELF(PartyMember)->arg.vars = Battle_SelectStepRule();
             SELF(PartyMember)->header.step += 1;
             return;
         }

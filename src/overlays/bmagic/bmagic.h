@@ -317,39 +317,27 @@ static inline void BMagic_AdvanceEffectStep(u8 limit) {
         }                                                  \
     } while (0)
 
-typedef struct BMagicDrawRingsStepHandlers {
-    Callback steps[3];
-} BMagicDrawRingsStepHandlers;
+typedef StepHandlers3 BMagicDrawRingsStepHandlers;
 
 ASSERT_PSX_SIZE(BMagicDrawRingsStepHandlers, 0x0C);
 
-typedef struct BMagicBreathStepHandlers {
-    Callback steps[3];
-} BMagicBreathStepHandlers;
+typedef StepHandlers3 BMagicBreathStepHandlers;
 
 ASSERT_PSX_SIZE(BMagicBreathStepHandlers, 0x0C);
 
-typedef struct BMagicRingStepHandlers {
-    Callback steps[4];
-} BMagicRingStepHandlers;
+typedef StepHandlers4 BMagicRingStepHandlers;
 
 ASSERT_PSX_SIZE(BMagicRingStepHandlers, 0x10);
 
-typedef struct BMagicCastStepHandlers {
-    Callback steps[4];
-} BMagicCastStepHandlers;
+typedef StepHandlers4 BMagicCastStepHandlers;
 
 ASSERT_PSX_SIZE(BMagicCastStepHandlers, 0x10);
 
-typedef struct BMagicEffectStepHandlers {
-    Callback steps[5];
-} BMagicEffectStepHandlers;
+typedef StepHandlers5 BMagicEffectStepHandlers;
 
 ASSERT_PSX_SIZE(BMagicEffectStepHandlers, 0x14);
 
-typedef struct BMagicSequenceModeHandlers {
-    Callback steps[6];
-} BMagicSequenceModeHandlers;
+typedef StepHandlers6 BMagicSequenceModeHandlers;
 
 ASSERT_PSX_SIZE(BMagicSequenceModeHandlers, 0x18);
 
@@ -492,22 +480,14 @@ FAKE_ALIAS_DECL(u16 g_BattleEffectPalette[256]);
 /* The four scratch vectors the effect draws project their corners from; the flat name keeps the retail bytes, the scratchpad view does not. */
 
 /* Pointers to character-indexed archive ids, one pair per g_Battle.dragon_form. */
-extern u16* g_BattleDragonArchives[26][2];
+extern u16* g_BattleDragonArchives[DRAGON_ARCHIVE_FORM_COUNT][DRAGON_ARCHIVE_FACING_COUNT];
 extern u8   D_801F0548[];
 
 /* Per-image effect entry points whose name is a different symbol in another overlay; battle/battle/03 keeps its own view. */
 void func_800AFC54(void);
-void func_801EECE4(void);
-void func_801EED1C(void);
 void Effect_MarkDamagedOnZeroTick(void);
 void Effect_StartOnZeroTick(void);
 void Effect_PlayOnIdleTick(void);
-void func_801EEEC8(void);
-void func_801EEF38(void);
-void func_801EF240(void);
-void func_801EFA48(void);
-
-void func_801F006C(void);
 
 /* Defined in BMagic_AllocEffect.h, which a member includes after its first call. */
 u32  BMagic_AllocEffect(void);
@@ -540,8 +520,6 @@ void Effect_DrawTexturedQuad(void);
 
 /* Prototypes the images of this group share. */
 u32  func_800AF6B8(u32 axis_34_bound, u32 axis_38_bound, s32 packed_span, u32 extent);
-void func_801EED38(void);
-void func_801F07A8(void);
 void Effect_SetActorMatrixRolled(void);
 void Effect_SetActorMatrixQuarterRoll(void);
 void BMagic_DrawDarkRing(void);

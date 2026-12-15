@@ -45,7 +45,9 @@ MATCH void Battle_ApplyQueuedHit(void) {
         (void)HOOK_EVENT(HOOK_ITEM_USE, g_Battle.active_battler, g_Battle.target, action_word >> 8,
                          action_word & BYTE_MASK);
     }
-    g_BattleItemEffects[effect]();
+    if (!HOOK_EVENT(HOOK_ABILITY_EFFECT, effect, g_Battle.action_type, g_Battle.action_id)) {
+        g_BattleItemEffects[effect]();
+    }
 
     if (BATTLER_IS_PLAYER(g_Battle.target)) {
         if (g_Game.members[g_Battle.target].u.turn.damage_flags.value & BATTLER_DAMAGE_IMMUNE) {

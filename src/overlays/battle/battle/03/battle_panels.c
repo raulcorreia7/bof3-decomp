@@ -120,8 +120,8 @@ MATCH void Battle_DrawPanels(s16 x, s16 y) {
                 shade = 0x40;
             }
             panel_width = g_Battle.panel_widths[panel_index];
-            DRAW_PANEL_CELL(panel_index, x + s_BattlePanelOffsets[panel_index][0] - (panel_width >> 1),
-                            y + s_BattlePanelOffsets[panel_index][1] - (panel_width >> 1),
+            DRAW_PANEL_CELL(panel_index, x + s_BattlePanelOffsets[panel_index].x - (panel_width >> 1),
+                            y + s_BattlePanelOffsets[panel_index].y - (panel_width >> 1),
                             panel_width + BATTLE_PANEL_SIZE, panel_width + BATTLE_PANEL_SIZE, shade);
         }
     }
@@ -134,11 +134,11 @@ MATCH void Battle_DrawPanels(s16 x, s16 y) {
     }
     panel_width = g_Battle.panel_widths[g_Battle.panel_slot];
     if (panel_width == 0) {
-        DRAW_PANEL_CELL(g_Battle.panel_slot, x + s_BattlePanelOffsets[g_Battle.panel_slot][0],
-                        y + s_BattlePanelOffsets[g_Battle.panel_slot][1], BATTLE_PANEL_SIZE, BATTLE_PANEL_SIZE, shade);
+        DRAW_PANEL_CELL(g_Battle.panel_slot, x + s_BattlePanelOffsets[g_Battle.panel_slot].x,
+                        y + s_BattlePanelOffsets[g_Battle.panel_slot].y, BATTLE_PANEL_SIZE, BATTLE_PANEL_SIZE, shade);
     } else {
-        Battle_DrawIcon(g_Battle.panel_slot, (x + s_BattlePanelOffsets[g_Battle.panel_slot][0] - (panel_width >> 1)),
-                        (y + s_BattlePanelOffsets[g_Battle.panel_slot][1] - (panel_width >> 1)),
+        Battle_DrawIcon(g_Battle.panel_slot, (x + s_BattlePanelOffsets[g_Battle.panel_slot].x - (panel_width >> 1)),
+                        (y + s_BattlePanelOffsets[g_Battle.panel_slot].y - (panel_width >> 1)),
                         (u8)(panel_width + BATTLE_PANEL_SIZE), (panel_width + BATTLE_PANEL_SIZE), shade);
     }
     /* The entrance origins are the panels after the queued ones, with their
@@ -148,16 +148,16 @@ MATCH void Battle_DrawPanels(s16 x, s16 y) {
     panel_width     = entrance_widths[0];
     if (panel_width != 0) {
         Battle_DrawIcon(BATTLE_PANEL_SLOT_COUNT,
-                        (x + s_BattlePanelOffsets[BATTLE_PANEL_SLOT_COUNT][0] - (panel_width >> 1)),
-                        (y + s_BattlePanelOffsets[BATTLE_PANEL_SLOT_COUNT][1] - (panel_width >> 1)),
+                        (x + s_BattlePanelOffsets[BATTLE_PANEL_SLOT_COUNT].x - (panel_width >> 1)),
+                        (y + s_BattlePanelOffsets[BATTLE_PANEL_SLOT_COUNT].y - (panel_width >> 1)),
                         (u8)(panel_width + BATTLE_PANEL_SIZE), (panel_width + BATTLE_PANEL_SIZE), 0x80);
     }
     entrance_widths++;
     panel_width = entrance_widths[0];
     if (panel_width != 0) {
         Battle_DrawIcon(BATTLE_PANEL_SLOT_COUNT + 1,
-                        (x + s_BattlePanelOffsets[BATTLE_PANEL_SLOT_COUNT + 1][0] - (panel_width >> 1)),
-                        (y + s_BattlePanelOffsets[BATTLE_PANEL_SLOT_COUNT + 1][1] - (panel_width >> 1)),
+                        (x + s_BattlePanelOffsets[BATTLE_PANEL_SLOT_COUNT + 1].x - (panel_width >> 1)),
+                        (y + s_BattlePanelOffsets[BATTLE_PANEL_SLOT_COUNT + 1].y - (panel_width >> 1)),
                         (u8)(panel_width + BATTLE_PANEL_SIZE), (panel_width + BATTLE_PANEL_SIZE), 0x80);
     }
 }
@@ -196,7 +196,8 @@ MATCH void Battle_DrawEventPanelFrame(s32 x, s32 y) {
     Battle_DrawBevelFrame(x, y, 0xA, BATTLE_BEVEL_EVENT_TOP, 0x65);
 }
 
-MATCH void func_801D8450(u32 panel_index) {
+/* func_801D8450 */
+MATCH void Battle_DrawCommandLabel(u32 panel_index) {
     u8  index;
     s16 x;
     u16 y;
@@ -207,8 +208,8 @@ MATCH void func_801D8450(u32 panel_index) {
 
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
     index = panel_index;
-    x     = D_801EAEE8[index].unk_00;
-    y     = D_801EAEE8[index].unk_02;
+    x     = g_BattleCommandFrames[index].x;
+    y     = g_BattleCommandFrames[index].y;
     color = BATTLE_PANEL_FRAME_COLOR;
     r     = PSX_COLOR_R(color) << 3;
     g     = PSX_COLOR_G(color) << 3;
@@ -220,7 +221,7 @@ MATCH void func_801D8450(u32 panel_index) {
     Battle_DrawPanelLine((x + 2), (y + 3), (x + 2), (y + 0x10), r, g, b);
     Battle_DrawBlendedLine((x + 0x25), (y + 2), (x + 0x25), (y + 0x10), r, g, b);
     Battle_DrawBlendedLine((x + 2), (y + 0x10), (x + 0x25), (y + 0x10), r, g, b);
-    UI_TextDraw((x + 8), (y + 3), UI_TEXT_NORMAL, 8, (u8*)(D_801EAEB0 + index * 2u));
+    UI_TextDraw((x + 8), (y + 3), UI_TEXT_NORMAL, 8, (u8*)(g_BattleCommandLabels + index * 2u));
 }
 
 /* Draws an enemy's name panel: the two-pass frame around the name and the dimmer lower band. */
@@ -251,7 +252,7 @@ MATCH void Battle_DrawEnemyPanel(s16 x, s16 y, s32 slot) {
     } else {
         Battle_DrawSmallNumber((s16)(x + 0x24), (s16)(y + 0xC), 0, 0xFFFF);
     }
-    UI_TextDrawString((s16)(x + 4), (s16)(y + 3), 0, ENEMY_NAME_LENGTH, g_BattleEnemyBattlers[index].name);
+    UI_TextDrawString((s16)(x + 4), (s16)(y + 3), UI_TEXT_NORMAL, ENEMY_NAME_LENGTH, g_BattleEnemyBattlers[index].name);
     Battle_DrawPanelLine((s16)(x + 2), (s16)(y + 2), (s16)(x + 0x49), (s16)(y + 2), color_r, color_g, color_b);
     Battle_DrawPanelLine((s16)(x + 2), (s16)(y + 3), (s16)(x + 2), (s16)(y + 0x12), color_r, color_g, color_b);
     color_r -= 0x10;
@@ -297,8 +298,8 @@ MATCH void Battle_DrawEnemyNamePanel(s32 x, s32 y, s32 slot) {
     } else {
         Battle_DrawSmallNumber((s16)(x + 0x24), (s16)(y + 0xC), 0, 0xFFFF);
     }
-    if (func_801DA69C(index) != 0) {
-        UI_TextDrawString((panel_x + 4), (panel_y + 3), 0, ENEMY_NAME_LENGTH,
+    if (Battle_IsFirstEnemyName(index) != 0) {
+        UI_TextDrawString((panel_x + 4), (panel_y + 3), UI_TEXT_NORMAL, ENEMY_NAME_LENGTH,
                           (const u8*)g_BattleEnemyBattlers[index].name);
     }
     Battle_DrawPanelLine((panel_x + 2), (panel_y + 2), (panel_x + 0x49), (panel_y + 2), r, g, b);
@@ -309,7 +310,8 @@ MATCH void Battle_DrawEnemyNamePanel(s32 x, s32 y, s32 slot) {
 }
 
 /* Draws a party member's battle panel: its frame, name, status glyph, HP gauges and the two rails. */
-MATCH void func_801D8DF8(s16 x, s16 y, u8 index) {
+/* func_801D8DF8 */
+MATCH void Battle_DrawMemberPanel(s16 x, s16 y, u8 index) {
     u16 color;
     s16 r;
     s16 g;
@@ -342,8 +344,8 @@ MATCH void func_801D8DF8(s16 x, s16 y, u8 index) {
     Battle_DrawStatLabel((u16)(x + 2), (u16)(y + 0xA), 0);
     Battle_DrawSmallNumber((s16)(x + 0x14), (s16)(y + 0xC), mode, g_Game.members[index].chr.hp);
     mode = (g_Game.members[index].chr.status >> 0xD) & 2;
-    TEXT_FormatLiteral(g_UITextFormatBuffer, D_801D0C6C);
-    UI_TextDrawGlyphString((s16)(x + 0x28), (s16)(y + 0xA), mode, g_UITextFormatBuffer);
+    TEXT_FormatLiteral(g_UITextFormatBuffer, g_BattleSlashFormat);
+    UI_TextDrawGlyphString((s16)(x + 40), (s16)(y + 10), mode, g_UITextFormatBuffer);
     Battle_DrawSmallNumber((s16)(x + 0x30), (s16)(y + 0xC), mode, g_Game.members[index].chr.stats.max_hp);
     Battle_DrawPanelLine((s16)(x + 2), (s16)(y + 2), (s16)(x + 0x49), (s16)(y + 2), r, g, b);
     Battle_DrawPanelLine((s16)(x + 2), (s16)(y + 3), (s16)(x + 2), (s16)(y + 0x12), r, g, b);
@@ -372,7 +374,8 @@ MATCH void Battle_OpenPartyPanel(u8 index) {
     g_UIPanelTasks[1].v.gauge.h    = 0;
 }
 
-MATCH void func_801D9388(u8 index) {
+/* func_801D9388 */
+MATCH void Battle_OpenMenuPanel(u8 index) {
     UI_PanelOpenTask(2u, 3u);
     g_UIPanelTasks[2].mode   = 1u;
     g_UIPanelTasks[2].pos.vx = 0x0088u;
@@ -380,13 +383,15 @@ MATCH void func_801D9388(u8 index) {
     g_UIPanelTasks[2].pos.vy = 0x0058u;
 }
 
-MATCH void func_801D93E4(u8 mode) {
+/* func_801D93E4 */
+MATCH void Battle_OpenCommandLabelPanel(u8 mode) {
     UI_PanelOpenTask(3u, 3u);
     g_UIPanelTasks[3].mode  = 2u;
     g_UIPanelTasks[3].state = mode;
 }
 
-MATCH void func_801D9428(u8 index) {
+/* func_801D9428 */
+MATCH void Battle_OpenEventMessagePanel(u8 index) {
     UI_PanelOpenTask(4, 3);
     g_UIPanelTasks[4].mode   = 3;
     g_UIPanelTasks[4].pos.vx = 0x7C;

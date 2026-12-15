@@ -23,6 +23,8 @@ typedef enum FishingMessageId {
     FISHING_MESSAGE_EQUIP_ROD_LURE   = 80,
     FISHING_MESSAGE_EQUIP_ROD        = 81,
     FISHING_MESSAGE_EQUIP_LURE       = 82,
+    FISHING_MESSAGE_PICK_ROD         = 83,
+    FISHING_MESSAGE_PICK_LURE        = 84,
     FISHING_MSG_DATA_TITLE           = 96,
     FISHING_MSG_DATA_PAGE_HINT       = 97,
     FISHING_MESSAGE_HOW_TO_FISH      = 111,
@@ -1110,5 +1112,12 @@ void Fishing_RunSceneFrame(void);
 
 /* func_801E0C20 */
 void Fishing_RunShopStep(void);
+
+/* Signed-byte pull depth step rates written to FishingState.timer_75. */
+enum {
+    FISHING_PULL_STEP_FAST   = 0xFD,
+    FISHING_PULL_STEP_MEDIUM = 0xFE,
+    FISHING_PULL_STEP_SLOW   = 0xFF
+};
 
 #endif

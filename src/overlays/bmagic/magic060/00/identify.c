@@ -1,4 +1,5 @@
 #include "magic060_00.h"
+#include "platform/seams.h"
 
 static void BMagic_IdentifyRoll(void);
 static void BMagic_IdentifyDrawPartyName(void);
@@ -79,7 +80,7 @@ MATCH void BMagic_IdentifyShowUntilInput(void) {
         BMagic_IdentifyDrawEnemyStats();
     }
     if (g_PadStates[0].pressed != 0) {
-        SELF(PartyMember)->param.timer = 0x83;
+        SELF(PartyMember)->param.timer = 131;
         SELF(PartyMember)->header.mode++;
     }
 }
@@ -88,7 +89,7 @@ MATCH void BMagic_IdentifyShowUntilInput(void) {
 MATCH void BMagic_IdentifyEnd(void) {
     u16* flags;
 
-    if (SELF(PartyMember)->param.timer == 0x80) {
+    if (SELF(PartyMember)->param.timer == 128) {
         BATTLE_RAISE_STATE(BATTLE_STATE_EFFECT_PLAYING);
         Effect_Reset();
     }
@@ -100,10 +101,8 @@ MATCH static void BMagic_IdentifyRoll(void) {
     s32 threshold;
     u8  identified;
 
-    PORT(if (g_Battle.target_selector < BATTLE_PARTY_CHARACTERS_COUNT || g_Battle.target_selector >= COMBATANT_COUNT) {
-        SELF(PartyMember)->pick.vars = 0;
-        return;
-    })
+    Psx_IdentifyGuardTargetOrContinue(g_Battle.target_selector, BATTLE_PARTY_CHARACTERS_COUNT, COMBATANT_COUNT,
+                                      &SELF(PartyMember)->pick.vars);
 
     value     = g_Game.members[g_Battle.active_battler].chr.level - ENEMY_COMBATANT(g_Battle.target_selector).level;
     threshold = 16;

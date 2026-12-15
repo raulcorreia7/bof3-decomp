@@ -1,9 +1,7 @@
 /* magic056: one source file; the bytes show no boundary inside this image. */
 #include "magic056_03.h"
 
-typedef struct BMagicSacrificeCloneStepHandlers {
-    Callback steps[9];
-} BMagicSacrificeCloneStepHandlers;
+typedef StepHandlers9 BMagicSacrificeCloneStepHandlers;
 
 static const BMagicSacrificeCloneStepHandlers s_BMagicSacrificeCloneStepHandlers;
 static Callback                               s_BMagicSacrificeDomeStepHandlers[3];
@@ -113,7 +111,7 @@ MATCH static void BMagic_SacrificeDomeExpand(void) {
     if (SELF(PartyMember)->arg.count == 4) {
         Battle_ApplyDamageFlags(g_Battle.target_selector, 0x10U);
     }
-    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->arg.count * 0x1C;
+    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->arg.count * 28;
     counter                      = SELF(PartyMember)->arg.count + 1;
     SELF(PartyMember)->arg.count = counter;
     if ((counter & BYTE_MASK) == 0xC) {

@@ -13,13 +13,9 @@ static void BMagic_SuperComboDrawButton(s32 button);
 static void BMagic_SuperComboDrawHitCount(s32 hits);
 static void BMagic_SuperComboDrawBox(s32 box_index);
 
-typedef struct BMagicSuperComboStrikeStepHandlers {
-    Callback steps[5];
-} BMagicSuperComboStrikeStepHandlers;
+typedef StepHandlers5 BMagicSuperComboStrikeStepHandlers;
 
-typedef struct BMagicSuperComboAfterimageStepHandlers {
-    Callback steps[4];
-} BMagicSuperComboAfterimageStepHandlers;
+typedef StepHandlers4 BMagicSuperComboAfterimageStepHandlers;
 
 static const BMagicSuperComboStrikeStepHandlers     s_BMagicSuperComboStrikeStepHandlers;
 static const BMagicSuperComboAfterimageStepHandlers s_BMagicSuperComboAfterimageStepHandlers;
@@ -233,7 +229,7 @@ MATCH static void BMagic_SuperComboStrikeStart(void) {
         SELF(PartyMember)->vars[4] = y;
         SELF(PartyMember)->scale.y = z;
         Effect_RotatePosition(SELF(PartyMember));
-        SELF(PartyMember)->arg.vars = func_800AFF98();
+        SELF(PartyMember)->arg.vars = Battle_SelectStepRule();
         SELF(PartyMember)->header.step += 1;
     }
 }

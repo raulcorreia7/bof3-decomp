@@ -149,7 +149,7 @@ typedef enum StatusFlags {
     STATUS_SLEEPING  = 1 << 6,
     STATUS_POISONED  = 1 << 7,
     STATUS_PETRIFIED = 1 << 8,
-    STATUS_UNK_11    = 1 << 11,
+    STATUS_EGG       = 1 << 11,
     STATUS_LOW_HP    = 1 << 13,
     STATUS_KO        = 1 << 14,
 } StatusFlags;
@@ -364,7 +364,7 @@ FAKE_ALIAS_DECL(Character g_Characters[CHAR_INDEX_COUNT]);
 /* D_801CB8DC */
 extern LevelGrowth g_LevelGrowth[LEVEL_GROWTH_CHARACTER_COUNT][LEVEL_GROWTH_LEVEL_COUNT];
 #if HOOK_TABLE_BASE_ENABLED
-#define g_LevelGrowth ((LevelGrowth(*)[LEVEL_GROWTH_LEVEL_COUNT])HOOK_TABLE_BASE(level_growth, (g_LevelGrowth)))
+#  define g_LevelGrowth ((LevelGrowth(*)[LEVEL_GROWTH_LEVEL_COUNT])HOOK_TABLE_BASE(level_growth, (g_LevelGrowth)))
 #endif
 
 #endif
