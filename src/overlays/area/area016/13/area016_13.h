@@ -53,7 +53,7 @@ extern Callback g_AreaMode2ModeHandlers[2];
 
 void UI_MessageClearOnCancel(void);
 /* func_801F30EC */
-void WorldMap_SelectKeyScriptEntry(void);
+void Area_SelectWorldMapKeyScript(void);
 /* func_801F32A0 */
 void Area_RequestRestartOnEntryChange(void);
 /* func_801F3460 */

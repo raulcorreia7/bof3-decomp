@@ -51,7 +51,7 @@ void UI_MessageClearOnCancel(void);
 /* func_801F3060 */
 void Area_InitSceneSpriteActor(void);
 /* func_801F30EC */
-void WorldMap_SelectKeyScriptEntry(void);
+void Area_SelectWorldMapKeyScript(void);
 void Area_WidenActor(void);
 void Area_RequestRestartOnEntryChange(void);
 void Area_SlideScreenLeft(void);

@@ -112,7 +112,7 @@ u8 g_AreaManilloName[12] = "Manillo";
 /* Step handlers. */
 /* D_801F5100 */
 Callback g_AreaCellCodeStepHandlers[5] = {
-    Area_InitSceneSpriteActor, WorldMap_SelectKeyScriptEntry, Area_WidenActor, Area_RequestRestartOnEntryChange,
+    Area_InitSceneSpriteActor, Area_SelectWorldMapKeyScript, Area_WidenActor, Area_RequestRestartOnEntryChange,
     Area_ActorZoomOut,
 };
 

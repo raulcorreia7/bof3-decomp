@@ -1,7 +1,7 @@
 /* The screen slide, zoom and HUD banner routines shared by the area overlays. */
 #include "area016_13.h"
 
-#include "overlays/area/shared/WorldMap_SelectKeyScriptEntry.inc.c"
+#include "overlays/area/shared/Area_SelectWorldMapKeyScript.inc.c"
 
 static void Area_SetScreenOrigin(void);
 static void Area_DrawGradientDiamond(s16 x, s16 y);

@@ -131,7 +131,7 @@ u8 D_801F531C[16] = {
 u8 D_801F532C[12] = "Manillo";
 
 /* D_801F5338 */
-Callback g_AreaCellCodeStepHandlers[5] = {Area_InitSceneSpriteActor, WorldMap_SelectKeyScriptEntry, Area_WidenActor,
+Callback g_AreaCellCodeStepHandlers[5] = {Area_InitSceneSpriteActor, Area_SelectWorldMapKeyScript, Area_WidenActor,
                                           Area_RequestRestartOnEntryChange, Area_ActorZoomOut};
 
 Callback D_801F534C[2] = {Area_ActorNextStep, Area_RunStepAndSubStep};
