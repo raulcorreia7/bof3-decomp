@@ -27,10 +27,13 @@ void Area_ActorAdvanceWhenPartyNear(void);
 void Area_SlideScreenOffBottom(void);
 void Area_ActorAdvanceWhenPartyAway(void);
 void Area_SlideScreenUp(void);
-void func_801F345C(void);
+/* func_801F345C */
+void Area_SampleGateStart(void);
 void Area_ActorAdvanceTimer(void);
-void func_801F35B8(void);
+/* func_801F35B8 */
+void Area_SampleGateClose(void);
 void UI_MessageClearRequest(void);
-void func_801F3674(void);
+/* func_801F3674 */
+void Area_AnswerSampleConfirm(void);
 
 #endif
