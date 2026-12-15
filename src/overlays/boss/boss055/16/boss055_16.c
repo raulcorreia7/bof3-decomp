@@ -646,22 +646,12 @@ u16 g_BossSoundAndPaletteWords[BOSS055_SOUND_PALETTE_WORD_COUNT] = {
     0xD878, 0x0208, 0xA878, 0x0208, 0xD078, 0x0208, 0x06FF, 0x0000, 0xD078, 0x4008, 0x01FF, 0x0000};
 /* D_800C352C */
 u8* g_BossPaletteAnimFrames[BOSS055_PALETTE_ANIM_FRAME_COUNT] = {
-    (u8*)&g_BossSoundAndPaletteWords[BOSS055_SOUND_PALETTE_WORD_COUNT],
-    (u8*)&g_BossSoundAndPaletteWords[BOSS055_SOUND_PALETTE_WORD_COUNT],
-    (u8*)&g_BossSoundAndPaletteWords[BOSS055_SOUND_PALETTE_WORD_COUNT],
-    (u8*)&g_BossSoundAndPaletteWords[BOSS055_SOUND_PALETTE_WORD_COUNT],
-    (u8*)&g_BossSoundAndPaletteWords[BOSS055_SOUND_PALETTE_WORD_COUNT],
-    (u8*)&g_BossSoundAndPaletteWords[BOSS055_SOUND_PALETTE_WORD_COUNT],
-    (u8*)&g_BossSoundAndPaletteWords[BOSS055_SOUND_PALETTE_WORD_COUNT],
-    (u8*)&g_BossSoundAndPaletteWords[BOSS055_SOUND_PALETTE_WORD_COUNT],
-    (u8*)&g_BossSoundAndPaletteWords[BOSS055_SOUND_PALETTE_WORD_COUNT],
-    (u8*)&g_BossSoundAndPaletteWords[BOSS055_SOUND_PALETTE_WORD_COUNT],
-    (u8*)&g_BossSoundAndPaletteWords[BOSS055_SOUND_PALETTE_WORD_COUNT],
-    (u8*)&g_BossSoundAndPaletteWords[BOSS055_SOUND_PALETTE_WORD_COUNT],
-    (u8*)&g_BossSoundAndPaletteWords[BOSS055_SOUND_PALETTE_WORD_COUNT],
-    (u8*)&g_BossSoundAndPaletteWords[BOSS055_SOUND_PALETTE_WORD_COUNT],
-    (u8*)&g_BossSoundAndPaletteWords[BOSS055_SOUND_PALETTE_WORD_COUNT],
-    (u8*)&g_BossSoundAndPaletteWords[BOSS055_SOUND_PALETTE_WORD_COUNT]};
+    (u8*)&g_BossSoundAndPaletteWords[4],  (u8*)&g_BossSoundAndPaletteWords[4],  (u8*)&g_BossSoundAndPaletteWords[4],
+    (u8*)&g_BossSoundAndPaletteWords[4],  (u8*)&g_BossSoundAndPaletteWords[4],  (u8*)&g_BossSoundAndPaletteWords[4],
+    (u8*)&g_BossSoundAndPaletteWords[20], (u8*)&g_BossSoundAndPaletteWords[20], (u8*)&g_BossSoundAndPaletteWords[4],
+    (u8*)&g_BossSoundAndPaletteWords[20], (u8*)&g_BossSoundAndPaletteWords[20], (u8*)&g_BossSoundAndPaletteWords[20],
+    (u8*)&g_BossSoundAndPaletteWords[20], (u8*)&g_BossSoundAndPaletteWords[20], (u8*)&g_BossSoundAndPaletteWords[20],
+    (u8*)&g_BossSoundAndPaletteWords[20]};
 /* D_800C356C */
 Callback g_BossModeHandlers[12]         = {Boss_InitEnemyScript,      Battle_EnemyDoNothing, Boss_RunStep,
                                            Battle_EnemyUpdateIdle,    Boss_RunStrikeSubStep, Boss_RunStrikeStep,
