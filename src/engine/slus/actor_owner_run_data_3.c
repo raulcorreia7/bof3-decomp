@@ -5,7 +5,7 @@
 #include "sys/loader_tail.h"
 
 #if HOOK_TABLE_BASE_ENABLED
-#  undef g_AreaMusicChoices
+  #undef g_AreaMusicChoices
 #endif
 
 /* Route, step and lookup tables of the resident executable. */

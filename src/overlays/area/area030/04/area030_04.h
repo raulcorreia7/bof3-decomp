@@ -649,8 +649,8 @@ extern FishingRod       g_FishingRods[FISHING_ROD_COUNT];
 /* D_801E2950 */
 extern FishingTarget    g_FishingLures[FISHING_LURE_COUNT];
 #if HOOK_TABLE_BASE_ENABLED
-#  define g_FishingRods  ((FishingRod*)HOOK_TABLE_BASE(fishing_rods, (g_FishingRods)))
-#  define g_FishingLures ((FishingTarget*)HOOK_TABLE_BASE(fishing_lures, (g_FishingLures)))
+  #define g_FishingRods  ((FishingRod*)HOOK_TABLE_BASE(fishing_rods, (g_FishingRods)))
+  #define g_FishingLures ((FishingTarget*)HOOK_TABLE_BASE(fishing_lures, (g_FishingLures)))
 #endif
 /* D_801E2AB8 */
 extern u8 g_FishingPullPatterns[];
@@ -666,7 +666,7 @@ ASSERT_SIZE(FishingSpeciesScore, sizeof(FishingSceneCue));
 /* D_801E2AC8 */
 extern FishingSpecies g_FishingSpecies;
 #if HOOK_TABLE_BASE_ENABLED
-#  define g_FishingSpecies (*(FishingSpecies*)HOOK_TABLE_BASE(fishing_species, &(g_FishingSpecies)))
+  #define g_FishingSpecies (*(FishingSpecies*)HOOK_TABLE_BASE(fishing_species, &(g_FishingSpecies)))
 #endif
 /* D_801E2ACC */
 extern u8                    g_FishingSpeciesLurePrefs[FISHING_SPECIES_TOTAL_COUNT][sizeof(FishingSceneCue)];

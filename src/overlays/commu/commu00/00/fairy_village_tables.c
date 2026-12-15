@@ -1,8 +1,8 @@
 #include "commu00_00.h"
 
 #if HOOK_TABLE_BASE_ENABLED
-#  undef g_FairyVillage
-#  undef g_FairyJobSpawnSpots
+  #undef g_FairyVillage
+  #undef g_FairyJobSpawnSpots
 #endif
 
 /* Copy-shop classes are {max price, battles that reach it, multiplier}. Task rows are {x seed, y seed, mode byte}:

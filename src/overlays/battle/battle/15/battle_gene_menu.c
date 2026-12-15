@@ -1885,11 +1885,11 @@ u16 g_BattleDragonArchiveRowsC[DRAGON_ARCHIVE_GROUP_COUNT][DRAGON_ARCHIVE_SLOT_C
      0x024D, 0x024D, 0x0000, 0x024E, 0x024E, 0x024F, 0x024E, 0x024F, 0x024F, 0x0000},
 };
 #if HOOK_TABLE_BASE_ENABLED
-#  undef g_GeneAPCosts
-#  undef g_DragonFormPalettes
-#  undef g_DragonFormRecipes
-#  undef g_GeneAffinityRows
-#  undef g_DragonComboAbilities
+  #undef g_GeneAPCosts
+  #undef g_DragonFormPalettes
+  #undef g_DragonFormRecipes
+  #undef g_GeneAffinityRows
+  #undef g_DragonComboAbilities
 #endif
 /* D_800B4C7C */
 u8 g_GeneAPCosts[GENE_ID_COUNT + 2]                  = {0x05, 0x05, 0x05, 0x05, 0x05, 0x08, 0x08, 0x08, 0x10, 0x08,
@@ -2007,8 +2007,8 @@ u8 g_DragonComboAbilities[DRAGON_COMBO_ABILITY_COUNT][DRAGON_GENE_SLOTS] = {
     {0x37, 0x00, 0x00},
 };
 #if HOOK_TABLE_BASE_ENABLED
-#  undef g_DragonFormStats
-#  undef g_BattleFormAbilityIds
+  #undef g_DragonFormStats
+  #undef g_BattleFormAbilityIds
 #endif
 /* D_800B4EE0 */
 DragonFormStats g_DragonFormStats[DRAGON_FORM_STATS_COUNT] = {

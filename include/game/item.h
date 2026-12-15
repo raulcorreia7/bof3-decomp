@@ -644,11 +644,11 @@ extern Armor              g_Armors[ARMOR_COUNT];
 extern Accessory          g_Accessories[ACCESSORY_COUNT];
 
 #if HOOK_TABLE_BASE_ENABLED
-#  define g_Items       ((Item*)HOOK_TABLE_BASE(items, (g_Items)))
-#  define g_VitalItems  ((volatile VitalItem*)HOOK_TABLE_BASE(vital_items, (g_VitalItems)))
-#  define g_Weapons     ((Weapon*)HOOK_TABLE_BASE(weapons, (g_Weapons)))
-#  define g_Armors      ((Armor*)HOOK_TABLE_BASE(armors, (g_Armors)))
-#  define g_Accessories ((Accessory*)HOOK_TABLE_BASE(accessories, (g_Accessories)))
+  #define g_Items       ((Item*)HOOK_TABLE_BASE(items, (g_Items)))
+  #define g_VitalItems  ((volatile VitalItem*)HOOK_TABLE_BASE(vital_items, (g_VitalItems)))
+  #define g_Weapons     ((Weapon*)HOOK_TABLE_BASE(weapons, (g_Weapons)))
+  #define g_Armors      ((Armor*)HOOK_TABLE_BASE(armors, (g_Armors)))
+  #define g_Accessories ((Accessory*)HOOK_TABLE_BASE(accessories, (g_Accessories)))
 #endif
 
 /* Resolves one GAME.EMI equipment record from its category and key: the

@@ -289,7 +289,7 @@ Callback g_BattleOverlayActorModeHandlers[2]     = {Battle_OverlayActorStart, Ba
 /* D_800B50D4 */
 Callback g_BattleUpdateAfterimageModeHandlers[2] = {Battle_AfterimageStart, Effect_ShakeScreen};
 #if HOOK_TABLE_BASE_ENABLED
-#  undef g_BattleLearnOdds
+  #undef g_BattleLearnOdds
 #endif
 /* D_800B50DC */
 u8 g_BattleLearnOdds[16] = {
