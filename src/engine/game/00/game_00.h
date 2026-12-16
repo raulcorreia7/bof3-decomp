@@ -36,7 +36,6 @@
 /* Non-const view preserves GCC 2.7.2 codegen under MATCHING=1 without shadowing HOOK_TABLE_BASE. */
 #ifndef g_AreaLoads
   #define g_AreaLoads ((void**)g_AreaLoads)
-void func_801D0EA0(void);
 #endif
 #define g_RouteSpeedScale ((u8*)g_RouteSpeedScale)
 
@@ -669,6 +668,7 @@ s32   func_801D0C18(void);
 void  func_801D0C98(void);
 void  func_801D0D38(void);
 void  func_801D0DA4(void);
+void  func_801D0EA0(void);
 void  func_801D0EAC(void);
 void  func_801D0EF8(void);
 void  func_801D1014(void);
@@ -760,6 +760,7 @@ void  func_801F2C18(void);
 void  func_801F2C1C(void);
 void  func_801F2C30(void);
 void  func_801F2C34(void);
+void  func_801F2C38(void);
 void  func_801F2C40(void);
 void  func_801F2C44(void);
 void  func_801F2C48(void);
