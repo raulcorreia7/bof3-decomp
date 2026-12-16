@@ -457,9 +457,9 @@ extern u8               g_BattleMessageReadIndex;
 /* D_801EC2E0 */
 extern BattleEffect* volatile g_BattleActiveEffect;
 /* D_801EC2E4 */
-extern u8  g_BattleMessageActive;
+extern u8 g_BattleMessageActive;
 /* kept: the overlays disagree on the sign of the defense word here, and Battle_PartyDamageStart's evasion update moves its code through the typed member. */
-extern u8  D_801EC303;
+extern u8 D_801EC303;
 
 /* func_8009BBE8 */
 /* func_8009BFC4 */

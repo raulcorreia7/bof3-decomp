@@ -1313,9 +1313,9 @@ MATCH static void Battle_ApplyDragonResistances(s8 affinity_0, s8 affinity_1, s8
         if (index >= 5) {
             index = 4;
         }
-        value      = s_BattleAffinityLevelBonus[0][index];
-        rec[0x4B]  = value;
-        rec[0x2B]  = value;
+        value                                      = s_BattleAffinityLevelBonus[0][index];
+        rec[0x4B]                                  = value;
+        rec[0x2B]                                  = value;
         g_BattleStatDisplayTemplate.resistances[0] = value;
     }
 
@@ -1329,9 +1329,9 @@ MATCH static void Battle_ApplyDragonResistances(s8 affinity_0, s8 affinity_1, s8
         if (index >= 5) {
             index = 4;
         }
-        value      = s_BattleAffinityLevelBonus[0][index];
-        rec[0x4C]  = value;
-        rec[0x2C]  = value;
+        value                                      = s_BattleAffinityLevelBonus[0][index];
+        rec[0x4C]                                  = value;
+        rec[0x2C]                                  = value;
         g_BattleStatDisplayTemplate.resistances[1] = value;
     }
 
@@ -1345,20 +1345,20 @@ MATCH static void Battle_ApplyDragonResistances(s8 affinity_0, s8 affinity_1, s8
         if (index >= 5) {
             index = 4;
         }
-        value      = s_BattleAffinityLevelBonus[0][index];
-        rec[0x4D]  = value;
-        rec[0x2D]  = value;
+        value                                      = s_BattleAffinityLevelBonus[0][index];
+        rec[0x4D]                                  = value;
+        rec[0x2D]                                  = value;
         g_BattleStatDisplayTemplate.resistances[2] = value;
     }
 
     {
         u8 value = 2;
 
-        rec[0x4E]  = value;
-        rec[0x2E]  = value;
+        rec[0x4E]                                  = value;
+        rec[0x2E]                                  = value;
         g_BattleStatDisplayTemplate.resistances[3] = value;
-        rec[0x4F]  = value;
-        rec[0x2F]  = value;
+        rec[0x4F]                                  = value;
+        rec[0x2F]                                  = value;
         g_BattleStatDisplayTemplate.resistances[4] = value;
     }
 
@@ -1372,17 +1372,17 @@ MATCH static void Battle_ApplyDragonResistances(s8 affinity_0, s8 affinity_1, s8
         if (index >= 5) {
             index = 4;
         }
-        value      = s_BattleAffinityLevelBonus[2][index];
-        rec[0x50]  = value;
-        rec[0x30]  = value;
+        value                                      = s_BattleAffinityLevelBonus[2][index];
+        rec[0x50]                                  = value;
+        rec[0x30]                                  = value;
         g_BattleStatDisplayTemplate.resistances[5] = value;
     }
 
     {
         u8 value = 2;
 
-        rec[0x51]  = value;
-        rec[0x31]  = value;
+        rec[0x51]                                  = value;
+        rec[0x31]                                  = value;
         g_BattleStatDisplayTemplate.resistances[6] = value;
     }
 
@@ -1397,14 +1397,14 @@ MATCH static void Battle_ApplyDragonResistances(s8 affinity_0, s8 affinity_1, s8
         if (index >= 5) {
             index = 4;
         }
-        value      = s_BattleAffinityLevelBonus[1][index];
-        rec[0x52]  = value;
-        rec[0x32]  = value;
+        value                                      = s_BattleAffinityLevelBonus[1][index];
+        rec[0x52]                                  = value;
+        rec[0x32]                                  = value;
         g_BattleStatDisplayTemplate.resistances[7] = value;
 
-        next       = s_BattleAffinityLevelBonus[1][index];
-        rec[0x53]  = next;
-        rec[0x33]  = next;
+        next                                       = s_BattleAffinityLevelBonus[1][index];
+        rec[0x53]                                  = next;
+        rec[0x33]                                  = next;
         g_BattleStatDisplayTemplate.resistances[8] = next;
     }
 }

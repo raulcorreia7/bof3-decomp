@@ -235,8 +235,8 @@ MATCH void Battle_CastMindSword(void) {
         value       = g_BattleEnemyBattlers[enemy_index].stats.intelligence;
     }
     g_BattleCalcAttackerPower = value;
-    battler_index  = g_BattleActiveBattler;
-    selection_type = g_Battle.target;
+    battler_index             = g_BattleActiveBattler;
+    selection_type            = g_Battle.target;
     /* FAKE: keeps the 0xFFFF load in the jal delay slot. */
     FAKE_ORDER_FENCE();
     selection                         = Battle_CalcDamage(battler_index, selection_type, BATTLE_ELEMENT_FROM_WEAPON);
@@ -303,8 +303,8 @@ MATCH void Battle_CastAura(void) {
         value = ENEMY_COMBATANT(battler).stats.power * 2;
     }
     g_BattleCalcAttackerPower = value;
-    battler_index  = g_BattleActiveBattler;
-    selection_type = g_Battle.target;
+    battler_index             = g_BattleActiveBattler;
+    selection_type            = g_Battle.target;
     /* FAKE: keeps the type-0x20 materialization in the jal delay slot. */
     FAKE_ORDER_FENCE();
     res                               = Battle_CalcDamage(battler_index, selection_type, ELEM_HOLY);
@@ -460,8 +460,8 @@ MATCH void Battle_CastBonebreak(void) {
     u16           flag_value;
     u32           battler_index;
 
-    flags      = &g_BattleState;
-    flag_value = *flags;
+    flags                        = &g_BattleState;
+    flag_value                   = *flags;
     g_BattleCalcStats[0].defense = 0;
     /* FAKE: the block holds these two stores in place. */
     do {

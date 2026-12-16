@@ -578,14 +578,14 @@ FAKE_ALIAS_DECL(volatile u16 D_801485EC);
 FAKE_ALIAS_DECL(s16 D_801485EE);
 FAKE_ALIAS_DECL(volatile u8 D_8014862F);
 FAKE_ALIAS_DECL(volatile u8 g_MenuSelectValue);
-extern u8                        D_80148656;
+extern u8   D_80148656;
 /* Proven game-RAM base for battle state (0x80140000). Battle_ResetPartyStats already
  * references it through a local extern of this exact type. */
 /* Handle ring slot array: one u32 per 8-byte record (Battle_GeneEditPickRow writes
  * g_BattleMessages[(g_BattleMessageWriteIndex - 1) & 0xF].text). */
-extern u8*                       g_ItemCategoryIds[];
-extern u8*                       g_ItemCategoryCounts[];
-extern char                      g_MenuInventoryCountFormat[];
+extern u8*  g_ItemCategoryIds[];
+extern u8*  g_ItemCategoryCounts[];
+extern char g_MenuInventoryCountFormat[];
 /* D_801CAF13: g_Abilities[ABILITY_QUAKE].power as a direct symbol for Battle_UseAngler. */
 FAKE_ALIAS_DECL(u8 g_QuakeAbilityPower);
 /* D_801EBEF0 */
