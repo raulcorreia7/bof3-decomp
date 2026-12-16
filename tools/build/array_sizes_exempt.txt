@@ -10026,7 +10026,6 @@ src/overlays/menu/bate/00/bate_00.h:g_ItemCategoryIds
 src/overlays/menu/bate/00/bate_00.h:g_MenuAbilityListNames
 src/overlays/menu/bate/00/bate_00.h:g_MenuCaptionIcon
 src/overlays/menu/bate/00/bate_00.h:g_MenuCaptionRight
-src/overlays/menu/bate/00/bate_00.h:g_MenuCharacterFrameSprites
 src/overlays/menu/bate/00/bate_00.h:g_MenuClockCaption
 src/overlays/menu/bate/00/bate_00.h:g_MenuClockColon
 src/overlays/menu/bate/00/bate_00.h:g_MenuClockFormat
@@ -10039,11 +10038,9 @@ src/overlays/menu/bate/00/bate_00.h:g_MenuEquipRowIcons
 src/overlays/menu/bate/00/bate_00.h:g_MenuExperienceSprites
 src/overlays/menu/bate/00/bate_00.h:g_MenuInventoryCountFormat
 src/overlays/menu/bate/00/bate_00.h:g_MenuLabelAgility
-src/overlays/menu/bate/00/bate_00.h:g_MenuLabelConfusion
 src/overlays/menu/bate/00/bate_00.h:g_MenuLabelEquip
 src/overlays/menu/bate/00/bate_00.h:g_MenuLabelExp
 src/overlays/menu/bate/00/bate_00.h:g_MenuLabelNext
-src/overlays/menu/bate/00/bate_00.h:g_MenuLabelPoison
 src/overlays/menu/bate/00/bate_00.h:g_MenuListTab1OffSprites
 src/overlays/menu/bate/00/bate_00.h:g_MenuListTab1OnSprites
 src/overlays/menu/bate/00/bate_00.h:g_MenuListTab2OffSprites
@@ -10318,7 +10315,6 @@ src/overlays/menu/shisu/00/shisu_00.h:g_ItemCategoryIds
 src/overlays/menu/shisu/00/shisu_00.h:g_MenuAbilityListNames
 src/overlays/menu/shisu/00/shisu_00.h:g_MenuCaptionIcon
 src/overlays/menu/shisu/00/shisu_00.h:g_MenuCaptionRight
-src/overlays/menu/shisu/00/shisu_00.h:g_MenuCharacterFrameSprites
 src/overlays/menu/shisu/00/shisu_00.h:g_MenuClockCaption
 src/overlays/menu/shisu/00/shisu_00.h:g_MenuClockColon
 src/overlays/menu/shisu/00/shisu_00.h:g_MenuClockFormat
@@ -10331,11 +10327,9 @@ src/overlays/menu/shisu/00/shisu_00.h:g_MenuEquipRowIcons
 src/overlays/menu/shisu/00/shisu_00.h:g_MenuExperienceSprites
 src/overlays/menu/shisu/00/shisu_00.h:g_MenuInventoryCountFormat
 src/overlays/menu/shisu/00/shisu_00.h:g_MenuLabelAgility
-src/overlays/menu/shisu/00/shisu_00.h:g_MenuLabelConfusion
 src/overlays/menu/shisu/00/shisu_00.h:g_MenuLabelEquip
 src/overlays/menu/shisu/00/shisu_00.h:g_MenuLabelExp
 src/overlays/menu/shisu/00/shisu_00.h:g_MenuLabelNext
-src/overlays/menu/shisu/00/shisu_00.h:g_MenuLabelPoison
 src/overlays/menu/shisu/00/shisu_00.h:g_MenuListTab1OffSprites
 src/overlays/menu/shisu/00/shisu_00.h:g_MenuListTab1OnSprites
 src/overlays/menu/shisu/00/shisu_00.h:g_MenuListTab2OffSprites
@@ -10527,7 +10521,6 @@ src/overlays/menu/shop/00/shop_00.h:g_MenuAbilityListNames
 src/overlays/menu/shop/00/shop_00.h:g_MenuAbilityStockCountFormat
 src/overlays/menu/shop/00/shop_00.h:g_MenuCaptionIcon
 src/overlays/menu/shop/00/shop_00.h:g_MenuCaptionRight
-src/overlays/menu/shop/00/shop_00.h:g_MenuCharacterFrameSprites
 src/overlays/menu/shop/00/shop_00.h:g_MenuClockCaption
 src/overlays/menu/shop/00/shop_00.h:g_MenuClockColon
 src/overlays/menu/shop/00/shop_00.h:g_MenuClockFormat
@@ -10540,11 +10533,9 @@ src/overlays/menu/shop/00/shop_00.h:g_MenuEquipRowIcons
 src/overlays/menu/shop/00/shop_00.h:g_MenuExperienceSprites
 src/overlays/menu/shop/00/shop_00.h:g_MenuInventoryCountFormat
 src/overlays/menu/shop/00/shop_00.h:g_MenuLabelAgility
-src/overlays/menu/shop/00/shop_00.h:g_MenuLabelConfusion
 src/overlays/menu/shop/00/shop_00.h:g_MenuLabelEquip
 src/overlays/menu/shop/00/shop_00.h:g_MenuLabelExp
 src/overlays/menu/shop/00/shop_00.h:g_MenuLabelNext
-src/overlays/menu/shop/00/shop_00.h:g_MenuLabelPoison
 src/overlays/menu/shop/00/shop_00.h:g_MenuLevelFormat
 src/overlays/menu/shop/00/shop_00.h:g_MenuListTab1OffSprites
 src/overlays/menu/shop/00/shop_00.h:g_MenuListTab1OnSprites
@@ -10665,7 +10656,6 @@ src/overlays/menu/sisyou/00/master_stock.c:g_MenuCurrentValueFormat
 src/overlays/menu/sisyou/00/master_stock.c:g_MenuMaxValueFormat
 src/overlays/menu/sisyou/00/master_stock.c:g_MenuStatFormat
 src/overlays/menu/sisyou/00/master_windows.c:rgb
-src/overlays/menu/sisyou/00/sisyou_00.h:g_MenuCharacterFrameSprites
 src/overlays/menu/sisyou/00/sisyou_00.h:g_MenuCurrentValueFormat
 src/overlays/menu/sisyou/00/sisyou_00.h:g_MenuMaxValueFormat
 src/overlays/menu/sisyou/00/sisyou_00.h:g_MenuStatFormat
@@ -10939,7 +10929,6 @@ src/overlays/menu/start/08/start_08.h:g_MenuCampMemberFrame
 src/overlays/menu/start/08/start_08.h:g_MenuCampStepHandlers
 src/overlays/menu/start/08/start_08.h:g_MenuCaptionIcon
 src/overlays/menu/start/08/start_08.h:g_MenuCaptionRight
-src/overlays/menu/start/08/start_08.h:g_MenuCharacterFrameSprites
 src/overlays/menu/start/08/start_08.h:g_MenuClockCaption
 src/overlays/menu/start/08/start_08.h:g_MenuClockColon
 src/overlays/menu/start/08/start_08.h:g_MenuClockFormat
@@ -10969,11 +10958,9 @@ src/overlays/menu/start/08/start_08.h:g_MenuItemSortStepHandlers
 src/overlays/menu/start/08/start_08.h:g_MenuItemUseHandlers
 src/overlays/menu/start/08/start_08.h:g_MenuItemsSortStepHandlers
 src/overlays/menu/start/08/start_08.h:g_MenuLabelAgility
-src/overlays/menu/start/08/start_08.h:g_MenuLabelConfusion
 src/overlays/menu/start/08/start_08.h:g_MenuLabelEquip
 src/overlays/menu/start/08/start_08.h:g_MenuLabelExp
 src/overlays/menu/start/08/start_08.h:g_MenuLabelNext
-src/overlays/menu/start/08/start_08.h:g_MenuLabelPoison
 src/overlays/menu/start/08/start_08.h:g_MenuListTab1OffSprites
 src/overlays/menu/start/08/start_08.h:g_MenuListTab1OnSprites
 src/overlays/menu/start/08/start_08.h:g_MenuListTab2OffSprites
@@ -11711,11 +11698,14 @@ src/shared/etc.h:g_Fairies
 src/shared/etc.h:g_FairyRooms
 src/shared/etc.h:g_MenuCaptionLeft
 src/shared/etc.h:g_MenuCaptionMiddle
+src/shared/etc.h:g_MenuCharacterFrameSprites
 src/shared/etc.h:g_MenuClutStripCells
 src/shared/etc.h:g_MenuClutStripEntries
 src/shared/etc.h:g_MenuClutStripPalettes
+src/shared/etc.h:g_MenuLabelConfusion
 src/shared/etc.h:g_MenuLabelDefense
 src/shared/etc.h:g_MenuLabelIntelligence
+src/shared/etc.h:g_MenuLabelPoison
 src/shared/etc.h:g_MenuLabelPower
 src/shared/etc.h:g_MenuStatFrameLeft
 src/shared/etc.h:g_MenuStatFrameMiddle

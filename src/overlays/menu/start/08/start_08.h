@@ -919,12 +919,9 @@ extern s32  g_StartSkillCommandMessages[SKILLS_COMMAND_COUNT];
 extern u8   g_StartSkillSortRows[]; /* 6-byte rows: entry count, then up to five entries */
 /* D_801EC548 */
 extern PartyChangeCell g_PartyChangeCells[][2]; /* by row, then side */
-extern SpriteRunPart   g_MenuCharacterFrameSprites[47];
 extern SpriteRunPart   g_MenuClockCaption[6];
 extern SpriteRunPart   g_MenuCommandFrame[8];
 extern SpriteRunPart   g_MenuCommandFrameSelected[8];
-extern u8              g_MenuLabelPoison[8];
-extern u8              g_MenuLabelConfusion[8];
 extern u8              g_MenuClockColon[];
 extern u8*             g_MenuCommandLabels[];   /* label id -> button text */
 extern u8              g_MenuCommandRows[9][5]; /* button count, then four label ids */
