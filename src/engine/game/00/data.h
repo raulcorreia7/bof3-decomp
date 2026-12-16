@@ -118,17 +118,17 @@ extern WorldMapRegion g_WorldMapRegions[WORLD_MAP_REGION_COUNT];
   #define g_WorldMapRegions ((WorldMapRegion*)HOOK_TABLE_BASE(world_map_regions, (g_WorldMapRegions)))
 #endif
 /* D_801C83BC */
-extern ActorStepCallback g_ActorPaceStepHandlers[ACTOR_PACE_COUNT];
+extern PORT(const) ActorStepCallback g_ActorPaceStepHandlers[ACTOR_PACE_COUNT];
 /* D_801C83D8 */
-extern ActorModeCallback g_ActorModeHandlers[ACTOR_MODE_COUNT];
+extern PORT(const) ActorModeCallback g_ActorModeHandlers[ACTOR_MODE_COUNT];
 extern ScenarioHandlers* g_ScenarioHandlers[SCENARIO_COUNT];
 #if HOOK_TABLE_BASE_ENABLED
   #define g_ScenarioHandlers ((ScenarioHandlers**)HOOK_TABLE_BASE(scenario_handlers, (g_ScenarioHandlers)))
 #endif
-extern AreaHooks          g_AreaHooks;
+extern AreaHooks g_AreaHooks;
 /* D_801C890C */
-extern AreaActionCallback g_AreaActions[AREA_ACTION_COUNT];
-extern ShopStock          g_GameShopStock[SHOP_COUNT];
+extern PORT(const) AreaActionCallback g_AreaActions[AREA_ACTION_COUNT];
+extern ShopStock g_GameShopStock[SHOP_COUNT];
 #if HOOK_TABLE_BASE_ENABLED
   #define g_GameShopStock ((ShopStock*)HOOK_TABLE_BASE(shops, (g_GameShopStock)))
 #endif
