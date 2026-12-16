@@ -4,8 +4,8 @@
 #include "platform/config.h"
 #include "platform/types.h"
 
-#if MATCHING && (defined(HOOK_EMI_LOAD_ENTRY) || defined(HOOK_EMI_NEXT_ENTRY) || defined(HOOK_EMI_SLOT_LBA) ||    \
-                 defined(HOOK_EMI_ARCHIVE_LOAD) || defined(HOOK_EMI_UPDATE) || defined(HOOK_AREA_LOAD_REF) ||     \
+#if MATCHING && (defined(HOOK_EMI_LOAD_ENTRY) || defined(HOOK_EMI_NEXT_ENTRY) || defined(HOOK_EMI_SLOT_LBA) ||     \
+                 defined(HOOK_EMI_ARCHIVE_LOAD) || defined(HOOK_EMI_UPDATE) || defined(HOOK_AREA_LOAD_REF) ||      \
                  defined(HOOK_WORLD_MAP_REF) || defined(HOOK_COPY_KERNEL_ENTRY) || defined(HOOK_OVERLAY_DISPATCH))
   #error "Host overlay hooks are invalid in a matching build"
 #endif
