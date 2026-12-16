@@ -435,10 +435,7 @@ MATCH static void Battle_ConfirmEquipItem(void) {
     g_Battle.command_count += 1u;
     g_BattleMessages[((g_BattleMessageWriteIndex - 1) & 0xF)].record_type = 1u;
     Battle_ClearMenuPanels();
-    g_Battle.phase.step     = 1;
-    g_Battle.phase.sub_step = 0;
-    g_Battle.ui_step        = 0;
-    g_Battle.ui_mode        = 0;
+    Battle_ResetCommandPhase();
 }
 
 /* func_8009A518 */
