@@ -439,7 +439,7 @@ extern u8 s_ScenarioStateStepArgs[SCENARIO_STATE_STEP_ARG_COUNT];
 /* D_801C85C4 */
 extern PORT(const) Callback g_WorldMapGuides[WORLD_MAP_REGION_COUNT];
 /* D_801C85F0 */
-extern PORT(const) SceneActorCallback g_SceneObjects[SCENE_ACTOR_HANDLER_COUNT];
+extern SceneActorCallback g_SceneObjects[SCENE_ACTOR_HANDLER_COUNT];
 
 #define TALK_MESSAGE_ROW_COUNT  3
 #define TALK_MESSAGE_CHAR_COUNT 11
