@@ -526,9 +526,11 @@ MATCH void Scene_ShowEntityMessage(Actor* entity) {
 
     message = g_CampCharacterIds[entity->callback_index];
     if (g_GameAreaId == AREA_ID_DESERT_CAMP_SECOND) {
-        UI_MessageStartArea((s16)Area_DesertCampSecondTalkMessage(message));
+        s16 message_id = Area_DesertCampSecondTalkMessage(message);
+        UI_MessageStartArea(message_id);
     } else {
-        UI_MessageStartArea((s16)Area_DesertCampFirstTalkMessage(message));
+        s16 message_id = Area_DesertCampFirstTalkMessage(message);
+        UI_MessageStartArea(message_id);
     }
     g_GameRequest = GAME_REQUEST_MESSAGE;
 }

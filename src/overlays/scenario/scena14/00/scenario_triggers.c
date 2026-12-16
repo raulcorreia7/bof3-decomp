@@ -855,12 +855,14 @@ MATCH void Scene_ModeIdleSlot9(void) {
 #include "overlays/scenario/shared/Scene_DispatchActor.inc.c"
 
 /* Starts the area message `message` via the active desert camp overlay's lookup. */
-#define SCENA14_START_AREA_MESSAGE(message)                                  \
-    if (g_GameAreaId == AREA_ID_DESERT_CAMP_SECOND) {                        \
-        UI_MessageStartArea((s16)Area_DesertCampSecondTalkMessage(message)); \
-    } else {                                                                 \
-        UI_MessageStartArea((s16)Area_DesertCampFirstTalkMessage(message));  \
-    }                                                                        \
+#define SCENA14_START_AREA_MESSAGE(message)                         \
+    if (g_GameAreaId == AREA_ID_DESERT_CAMP_SECOND) {               \
+        s16 message_id = Area_DesertCampSecondTalkMessage(message); \
+        UI_MessageStartArea(message_id);                            \
+    } else {                                                        \
+        s16 message_id = Area_DesertCampFirstTalkMessage(message);  \
+        UI_MessageStartArea(message_id);                            \
+    }                                                               \
     g_GameRequest = GAME_REQUEST_MESSAGE
 
 /* func_801FB3BC */
