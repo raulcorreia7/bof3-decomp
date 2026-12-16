@@ -81,4 +81,6 @@ void Area_TidalCavesInnerSwitchEvent(void);
 
 s32 Area_TidalCavesInnerStepHook(s32 entry_x, s32 entry_y);
 
+extern Callback g_AreaStepHandlers[AREA106_STEP_HANDLER_COUNT];
+
 #endif
