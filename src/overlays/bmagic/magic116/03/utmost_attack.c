@@ -149,7 +149,7 @@ MATCH static u8 BMagic_UtmostAttackDrawStreaks(void) {
     drawn = 0;
     GFX_ADD_LAYER_DRAW_MODE(BMAGIC_LAYER_OVER_BATTLERS,
                             GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x2C0, 0x100) & HALF_MASK);
-    Camera_SetMatrix();
+    func_801AFE18();
     for (record = g_BMagicUtmostAttackStreaks, i = 0; i < 128; record++, i++) {
         if (record->active != 0) {
             BMagic_UtmostAttackDrawStreak(record);

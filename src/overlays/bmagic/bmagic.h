@@ -541,7 +541,7 @@ void Effect_SparkleClear(void);
         (rec)->header.flags = 0; \
         (rec)->header.mode  = 0; \
         (rec)->header.step  = 0; \
-        (rec)->color_index  = 0; \
+        (rec)->roll_step    = 0; \
         (rec)->orbit_index  = 0; \
     } while (0)
 
