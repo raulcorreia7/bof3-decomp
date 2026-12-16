@@ -231,7 +231,7 @@ Callback D_801F5284[13] ALIGNED(4) = {
     (Callback)Area_EnterRelayPointPortal,  (Callback)Area_ActorRunAreaStep,       (Callback)UI_MessageShowParty,
     (Callback)Area_SkipScriptIfAdultRyu};
 /* D_801F52B8 */
-AreaLoad g_AreaLoad                  = {
+AreaLoad g_AreaLoad = {
     D_801F4324 + 0xB0,
     D_801F527C,
     D_801F5284,
