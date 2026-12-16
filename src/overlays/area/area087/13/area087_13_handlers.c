@@ -5,14 +5,15 @@ Callback g_AreaRhapalaCellTypeStepHandlers[AREA087_CELL_TYPE_COUNT] = {
     Area_SceneInitActor, Area_SelectWorldMapKeyScript, Area_WidenActor, Area_RequestRestartOnEntryChange,
     Area_ActorZoomOut};
 /* D_801F5748 */
-Callback g_AreaModeHandlers[AREA087_MODE_COUNT] = {Area_ActorNextStep, Area_UpdateHUD};
+Callback g_AreaModeHandlers[AREA087_MODE_COUNT]        = {Area_ActorNextStep, Area_UpdateHUD};
 /* D_801F5750 */
-Callback g_AreaStepHandlers[AREA087_STEP_COUNT] = {Area_SlideScreenLeft, Area_SlideScreenX, Area_Update,
-                                                   Area_SlideHUDBannerLeft};
+Callback g_AreaStepHandlers[AREA087_STEP_COUNT]        = {Area_SlideScreenLeft, Area_SlideScreenX, Area_Update,
+                                                          Area_SlideHUDBannerLeft};
 /* D_801F5760 */
 Callback g_AreaSubStepHandlers[AREA087_SUB_STEP_COUNT] = {Area_SetScreenBottom, Area_RaiseHUDBanner,
                                                           Area_CountHUDBannerHold, Area_StepHUDBannerDown};
 
+/* D_801F5770 */
 u8 g_AreaRhapalaHUDSpriteCells[AREA_HUD_SPRITE_CELL_BYTES] ALIGNED(4) = {
     0x70, 0x30, 0x00, 0x00, 0x38, 0x10, 0x08, 0x50, 0x38, 0x08, 0x08, 0x60, 0x38, 0x10, 0x08, 0x68, 0x80, 0x18,
     0x00, 0x38, 0x08, 0x18, 0x00, 0x50, 0x08, 0x08, 0x40, 0x50, 0x08, 0x08, 0x48, 0x50, 0x08, 0x08, 0x40, 0x58,
@@ -21,6 +22,7 @@ u8 g_AreaRhapalaHUDSpriteCells[AREA_HUD_SPRITE_CELL_BYTES] ALIGNED(4) = {
     0x08, 0x08, 0x50, 0x60, 0x08, 0x08, 0x58, 0x60, 0x08, 0x08, 0x50, 0x68, 0x08, 0x08, 0x58, 0x68,
 };
 
+/* D_801F57C8 */
 WorldMapMarker g_AreaRhapalaHUDMarkers[AREA_HUD_MARKER_COUNT] ALIGNED(4) = {
     {0x0010, 6,  0x00},
     {0x0080, 8,  0x00},

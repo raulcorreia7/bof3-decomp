@@ -156,7 +156,7 @@ ASSERT_SIZE(WorldMapMarker, 4);
 /* One fishing location row: the location type a WorldMapPoint carries, then the five fish ids
  * the location lists on the Fishing_ShowLocation message. */
 typedef struct FishingLocationRow {
-    u8 type;                              /* 0x00 */
+    u8 type;                               /* 0x00 */
     u8 fish_id[FISHING_SPOT_FISH_COUNT_5]; /* 0x01 */
 } FishingLocationRow;
 
@@ -164,7 +164,7 @@ ASSERT_SIZE(FishingLocationRow, 6);
 
 /* Compact 4-fish fishing location row used on Wyndia and Rhapala world maps. */
 typedef struct FishingLocationRow4 {
-    u8 type;                              /* 0x00 */
+    u8 type;                               /* 0x00 */
     u8 fish_id[FISHING_SPOT_FISH_COUNT_4]; /* 0x01 */
 } FishingLocationRow4;
 

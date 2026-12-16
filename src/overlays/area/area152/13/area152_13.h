@@ -9,9 +9,9 @@
 #include "overlays/area/shared/world_cloud.h"
 
 /* The work origin offset, step and threshold this overlay advances. */
-#define AREA_ORIGIN_OFFSET       0x2E
-#define ACTOR_SCREEN_X_STEP      0x10
-#define ACTOR_SCREEN_X_THRESHOLD 0x10
+#define AREA_ORIGIN_OFFSET            0x2E
+#define ACTOR_SCREEN_X_STEP           0x10
+#define ACTOR_SCREEN_X_THRESHOLD      0x10
 
 /* The scratchpad cell holding this mode's work pointer. */
 
@@ -42,10 +42,10 @@ extern Callback           g_AreaDragnierWorldMapStepHandlers[AREA152_STEP_HANDLE
 extern Callback           g_AreaDragnierWorldMapSubStepHandlers[AREA152_SUB_STEP_COUNT];
 extern u8                 g_AreaDragnierWorldMapHUDSpriteCells[AREA_HUD_SPRITE_CELL_BYTES];
 #define AREA_HUD_SPRITE_CELLS g_AreaDragnierWorldMapHUDSpriteCells
-extern WorldMapMarker     g_AreaDragnierWorldMapHUDMarkers[AREA_HUD_MARKER_COUNT];
-#define AREA_HUD_MASK_TABLE   g_AreaDragnierWorldMapHUDMarkers
-extern Callback           g_AreaDragnierWorldMapFlockModeHandlers[AREA152_FLOCK_MODE_COUNT];
-extern Callback           g_AreaDragnierWorldMapCellActorModeHandlers[AREA152_CELL_ACTOR_MODE_COUNT];
+extern WorldMapMarker g_AreaDragnierWorldMapHUDMarkers[AREA_HUD_MARKER_COUNT];
+#define AREA_HUD_MASK_TABLE g_AreaDragnierWorldMapHUDMarkers
+extern Callback g_AreaDragnierWorldMapFlockModeHandlers[AREA152_FLOCK_MODE_COUNT];
+extern Callback g_AreaDragnierWorldMapCellActorModeHandlers[AREA152_CELL_ACTOR_MODE_COUNT];
 
 void UI_MessageClearOnCancel(void);
 void Area_Init(void);

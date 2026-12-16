@@ -7,18 +7,18 @@
 #include "overlays/area/worlds/world02.h"
 #include "overlays/area/shared/world_cloud.h"
 
-#define AREA087_KEY_COUNT           10
-#define AREA087_MAP_POINT_COUNT     3
-#define AREA087_CELL_TYPE_COUNT     5
-#define AREA087_MODE_COUNT          2
-#define AREA087_STEP_COUNT          4
-#define AREA087_SUB_STEP_COUNT      4
-#define AREA087_FLOCK_MODE_COUNT    3
-#define AREA087_SPOT_ROW_COUNT      10
-#define AREA087_SPOT_COL_COUNT      16
-#define AREA087_FISHING_SPOT_COUNT  3
-#define AREA087_MANILLO_NAME_BYTES  12
-#define AREA087_CELL_ACTOR_COUNT    2
+#define AREA087_KEY_COUNT          10
+#define AREA087_MAP_POINT_COUNT    3
+#define AREA087_CELL_TYPE_COUNT    5
+#define AREA087_MODE_COUNT         2
+#define AREA087_STEP_COUNT         4
+#define AREA087_SUB_STEP_COUNT     4
+#define AREA087_FLOCK_MODE_COUNT   3
+#define AREA087_SPOT_ROW_COUNT     10
+#define AREA087_SPOT_COL_COUNT     16
+#define AREA087_FISHING_SPOT_COUNT 3
+#define AREA087_MANILLO_NAME_BYTES 12
+#define AREA087_CELL_ACTOR_COUNT   2
 
 /* The world-map entry keys WORLD_MAP_SELECT_KEY_SCRIPT scans. */
 extern WorldMapKey         g_AreaRhapalaWorldMapKeys[AREA087_KEY_COUNT];
@@ -33,9 +33,9 @@ extern Callback            g_AreaModeHandlers[AREA087_MODE_COUNT];
 extern Callback            g_AreaSubStepHandlers[AREA087_SUB_STEP_COUNT];
 extern u8                  g_AreaRhapalaHUDSpriteCells[AREA_HUD_SPRITE_CELL_BYTES];
 #define AREA_HUD_SPRITE_CELLS g_AreaRhapalaHUDSpriteCells
-extern WorldMapMarker      g_AreaRhapalaHUDMarkers[AREA_HUD_MARKER_COUNT];
-#define AREA_HUD_MASK_TABLE   g_AreaRhapalaHUDMarkers
-extern Callback            g_AreaRhapalaFlockModeHandlers[AREA087_FLOCK_MODE_COUNT];
+extern WorldMapMarker g_AreaRhapalaHUDMarkers[AREA_HUD_MARKER_COUNT];
+#define AREA_HUD_MASK_TABLE g_AreaRhapalaHUDMarkers
+extern Callback g_AreaRhapalaFlockModeHandlers[AREA087_FLOCK_MODE_COUNT];
 
 /* func_801F35EC */
 void Area_Update(void);

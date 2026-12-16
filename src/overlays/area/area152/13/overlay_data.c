@@ -62,21 +62,26 @@ WorldMapMessageRow g_AreaDragnierWorldMapMessages[WORLD_MAP_MESSAGE_ROWS] ALIGNE
     {{146, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2}},
     {{147, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3}}};
 
+/* D_801F4D58 */
 Callback g_AreaDragnierWorldMapCellTypeStepHandlers[AREA152_CELL_TYPE_STEP_COUNT] ALIGNED(4) = {
     (Callback)Area_WorldMapStartScene, (Callback)Area_WorldMapSelectKeyScript, (Callback)Area_WidenActor,
     (Callback)Area_RequestRestartOnEntryChange, (Callback)Area_ActorZoomOut};
 
+/* D_801F4D6C */
 Callback g_AreaDragnierWorldMapModeHandlers[AREA152_MODE_HANDLER_COUNT] ALIGNED(4) = {(Callback)Area_ActorNextStep,
                                                                                       (Callback)Area_UpdateHUD};
 
+/* D_801F4D74 */
 Callback g_AreaDragnierWorldMapStepHandlers[AREA152_STEP_HANDLER_COUNT] ALIGNED(4) = {
     (Callback)Area_SlideScreenLeft, (Callback)Area_SlideScreenX, (Callback)Area_Update,
     (Callback)Area_SlideHUDBannerLeft};
 
+/* D_801F4D84 */
 Callback g_AreaDragnierWorldMapSubStepHandlers[AREA152_SUB_STEP_COUNT] ALIGNED(4) = {
     (Callback)Area_SetScreenBottom, (Callback)Area_RaiseHUDBanner, (Callback)Area_CountHUDBannerHold,
     (Callback)Area_StepHUDBannerDown};
 
+/* D_801F4D94 */
 u8 g_AreaDragnierWorldMapHUDSpriteCells[AREA_HUD_SPRITE_CELL_BYTES] ALIGNED(4) = {
     0x70, 0x30, 0x00, 0x00, 0x38, 0x10, 0x08, 0x50, 0x38, 0x08, 0x08, 0x60, 0x38, 0x10, 0x08, 0x68, 0x80, 0x18,
     0x00, 0x38, 0x08, 0x18, 0x00, 0x50, 0x08, 0x08, 0x40, 0x50, 0x08, 0x08, 0x48, 0x50, 0x08, 0x08, 0x40, 0x58,
@@ -85,6 +90,7 @@ u8 g_AreaDragnierWorldMapHUDSpriteCells[AREA_HUD_SPRITE_CELL_BYTES] ALIGNED(4) =
     0x08, 0x08, 0x50, 0x60, 0x08, 0x08, 0x58, 0x60, 0x08, 0x08, 0x50, 0x68, 0x08, 0x08, 0x58, 0x68,
 };
 
+/* D_801F4DEC */
 WorldMapMarker g_AreaDragnierWorldMapHUDMarkers[AREA_HUD_MARKER_COUNT] ALIGNED(4) = {
     {0x0010, 6,  0x00},
     {0x0080, 8,  0x00},
