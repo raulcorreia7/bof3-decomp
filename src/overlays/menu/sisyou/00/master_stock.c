@@ -230,8 +230,8 @@ MATCH void Menu_MasterSlideOut(void) {
 
 /* D_801D0C00 */
 static const OverlayHeader s_MasterMenuOverlayHeader   = {0x1F};
-/* D_801D0C04 */
-const u8                   D_801D0C04[4]               = "%3d";
+/* g_MenuStatFormat */
+const u8                   g_MenuStatFormat[4]         = "%3d";
 /* D_801D0C08 */
 const u8                   g_MenuCurrentValueFormat[8] = "%3d/   ";
 /* D_801D0C10 */

@@ -27,7 +27,8 @@ extern char          g_MenuClockFormat[];
 extern u8            g_SaveSlotLevelFormat[];
 /* D_801D0D84 */
 extern u8            g_SaveSlotTimeFormat[];
-extern u8*           D_801D8744[4];
+/* D_801D8744 */
+extern u8*           g_BatePreviewStatLabels[4];
 /* The icon of each equipment slot. */
 extern u8            D_801D8754[];
 /* The item category of each equipment slot. */
@@ -114,8 +115,9 @@ extern SpriteRunPart      g_MenuListTab2OnSprites[4];
 extern SpriteRunPart      g_MenuListTab1OffSprites[4];
 /* D_801D8978 */
 extern SpriteRunPart      g_MenuListTab1OnSprites[4];
+/* g_MenuExperienceSprites */
 /* D_801D8984 */
-extern SpriteRunPart      D_801D8984[];
+extern SpriteRunPart      g_MenuExperienceSprites[];
 /* D_801D8E80 */
 extern u8*                g_MenuAbilityListNames[];
 
@@ -138,7 +140,8 @@ FAKE_ALIAS_DECL(s8 g_MenuStateSlot3);
 extern u8        D_801D86F8[];
 extern BateState D_801D8ED4;
 /* The stat tally: the six targets it counts to and the six shown counters. */
-extern s32       D_801D8EE8[6];
+/* D_801D8EE8 */
+extern s32       g_BateTrainingGains[6];
 /* D_801D8F00 */
 extern s32       g_BateTrainingShown[6];
 
@@ -161,8 +164,10 @@ extern char          g_BateEquipUnavailable[];
 extern char          g_BateUnequipped[];
 extern char          g_BateTrainingTallyFormat[];
 extern char          g_BateTrainingGainFormat[];
-extern char          D_801D0C24[];
-extern char          D_801D0C2C[];
+/* D_801D0C24 */
+extern char          g_MenuCurrentValueFormat[];
+/* D_801D0C2C */
+extern char          g_MenuMaxValueFormat[];
 extern SpriteRunPart D_801D8780[];
 extern u8            D_801D8EE0[];
 

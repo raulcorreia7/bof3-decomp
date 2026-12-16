@@ -7,5 +7,5 @@ char g_SaveSlotLevelFormat[] = "%2d";
 char g_SaveSlotTimeFormat[12] = "%02d %02d";
 /* D_801D0DBC */
 char g_SaveSlotTimeColon[] = "  :";
-u8 D_801D0DC0[4] = "1";
-u8 D_801D0DC4[4] = "2";
+u8 g_SaveCardPortLabelFirst[4] = "1";
+u8 g_SaveCardPortLabelSecond[4] = "2";
