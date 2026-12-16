@@ -36,6 +36,7 @@
 /* Non-const view preserves GCC 2.7.2 codegen under MATCHING=1 without shadowing HOOK_TABLE_BASE. */
 #ifndef g_AreaLoads
   #define g_AreaLoads ((void**)g_AreaLoads)
+void func_801D0EA0(void);
 #endif
 #define g_RouteSpeedScale ((u8*)g_RouteSpeedScale)
 

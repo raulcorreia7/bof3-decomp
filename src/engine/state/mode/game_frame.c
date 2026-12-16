@@ -30,7 +30,7 @@ MATCH void Game_RunFieldFrame(void) {
     Actor_DispatchAll();
     Area_SceneDraw();
     UI_PanelUpdateTasks();
-    Shop_DispatchStep();
+    func_801D0EA0();
 }
 
 /* func_801993F0 */
