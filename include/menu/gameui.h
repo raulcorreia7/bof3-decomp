@@ -2,6 +2,8 @@
 #define MENU_GAMEUI_H
 
 #include "types.h"
+#include "gfx/prim.h"
+#include "game/game.h"
 #include "common/geometry.h"
 #include "match/match.h"
 #include "sys/task.h"
