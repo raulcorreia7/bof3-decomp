@@ -752,19 +752,15 @@ u8 g_BattlePartyGaugePanelX[BATTLE_PARTY_GAUGE_PANEL_COUNT] = {0x70, 0x41, 0x12,
 #define BATTLE_SAVED_FORM_PAD_BYTES 4
 static u8 s_gap_801EB4C4[BATTLE_SAVED_FORM_PAD_BYTES] = {0};
 
-/* 0x801EB4C8 */
 /* D_801EB4C8 */
 u16 g_BattleSavedFormAP = 0;
 
-/* 0x801EB4CC */
 /* D_801EB4CC */
 u16 g_BattleSavedFormStatus ALIGNED(4) = 0;
 
-/* 0x801EB4D0 */
 /* D_801EB4D0 */
 s32 g_BattleSavedFormDamageFlags = 0;
 
-/* 0x801EB4D4 */
 /* D_801EB4D4 */
 u32 g_BattleSavedFormActionFlags = 0;
 
