@@ -32517,7 +32517,8 @@
         [2149540592,"g_AreaReturnFacingJitters",4],
         [2149540596,"g_AreaDesertMapLeaderStepHandlers",20],
         [2149540616,"g_AreaDirectionOffsets",128],
-        [2149540744,"g_AreaDesertMapCampExits",6]
+        [2149540744,"g_AreaDesertMapCampExits",6],
+        [2149540748,"g_AreaDesertMapCampExitCoords",2]
       ],
       "disc_id":"BIN/WORLD04/AREA189.EMI#13",
       "funcs":[

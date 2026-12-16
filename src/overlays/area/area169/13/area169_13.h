@@ -28,7 +28,7 @@ extern u8       g_AreaHealDoorSpawns[AREA169_DOOR_SPAWNS_BYTES];
 
 /* The screen spread of the quad's far edge: a signed byte a sprite row. */
 /* D_801F3AAC */
-extern volatile u8 g_AreaHealDoorQuadScales[AREA169_DOOR_QUAD_SCALES_BYTES];
+extern u8 g_AreaHealDoorQuadScales[AREA169_DOOR_QUAD_SCALES_BYTES];
 
 /* The quad's blue level by step, in units of 8. */
 /* D_801F3AB0 */
