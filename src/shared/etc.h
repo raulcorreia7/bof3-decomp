@@ -20,6 +20,14 @@
 #include "common/facing.h"
 #include "platform/platform.h"
 
+typedef struct PartySwapSlotFlags {
+    u8 active;
+    u8 reserve;
+} PartySwapSlotFlags;
+
+ASSERT_OFFSET(PartySwapSlotFlags, reserve, 0x01);
+ASSERT_SIZE(PartySwapSlotFlags, 0x02);
+
 FAKE_ALIAS_DECL(s8 D_801448EA[1]);
 /* The game state the overlay tests. */
 FAKE_ALIAS_DECL(u32 D_80145034); /* 0x80145034 */

@@ -77,7 +77,7 @@ MATCH static void Menu_PartySwapOpenInit(void) {
         flag_value = 1;
         flag_index = 0;
         do {
-            D_801E6248[flag_index] = flag_value;
+            ((u8*)&g_PartySwapSlotFlags[0].active)[flag_index] = flag_value;
             marked += 1;
             flag_index += 2;
         } while (marked < party_count);
@@ -85,7 +85,7 @@ MATCH static void Menu_PartySwapOpenInit(void) {
     if (marked < 3) {
         clear_index = marked * 2;
         do {
-            D_801E6248[clear_index] = 0;
+            ((u8*)&g_PartySwapSlotFlags[0].active)[clear_index] = 0;
             clear_index += 2;
         } while (clear_index < 6);
     }
@@ -95,7 +95,7 @@ MATCH static void Menu_PartySwapOpenInit(void) {
         standby_value = 1;
         standby_index = 0;
         do {
-            D_801E6249[standby_index] = standby_value;
+            ((u8*)&g_PartySwapSlotFlags[0].reserve)[standby_index] = standby_value;
             standby_index += 2;
         } while (++standby_count < g_PartySwapStandbyCount);
     }

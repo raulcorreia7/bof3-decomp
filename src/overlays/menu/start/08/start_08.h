@@ -318,9 +318,12 @@ extern Callback            g_MenuItemsSortStepHandlers[3];
 extern Callback            g_MenuItemSortStepHandlers[7];
 /* D_801EC41C */
 extern Callback            g_MenuEquipSubStepHandlers[9];
-extern u16                 D_801EC440[];
-extern u16                 D_801EC448[];
-extern u16                 D_801EC450[];
+/* D_801EC440 */
+extern u16                 g_StartEquipCommandMessages[4];
+/* D_801EC448 */
+extern u16                 g_StartEquipTargetMessages[4];
+/* D_801EC450 */
+extern u16                 g_StartEquipCommandPanelFlags[4];
 extern u8                  s_EquipSlotCategories[8];
 /* D_801EC460 */
 extern Callback            g_MenuSkillsStepHandlers[10];
@@ -448,14 +451,6 @@ extern u8 g_FormationCells[][3]; /* the 3x3 formation grid: column 0 a member pr
 extern u8 g_MenuPartyCommand;
 /* D_801ED690 */
 extern u8 g_PartyChangeReserveIds[];
-
-typedef struct PartySwapSlotFlags {
-    u8 active;
-    u8 reserve;
-} PartySwapSlotFlags;
-
-ASSERT_OFFSET(PartySwapSlotFlags, reserve, 0x01);
-ASSERT_SIZE(PartySwapSlotFlags, 0x02);
 
 /* D_801ED694 */
 extern PartySwapSlotFlags g_PartyChangeSlotFlags[4];
@@ -946,8 +941,10 @@ extern u16             D_801ED200[];
 extern u16             D_801ED202[];
 extern u16             D_801ED204[];
 /* The poison and confusion labels the character rows draw. */
-extern u8              D_801ED5D4[];
-extern u8              D_801ED5DC[];
+/* D_801ED5D4 */
+extern u8              g_StartStatusLabelPoison[8];
+/* D_801ED5DC */
+extern u8              g_StartStatusLabelConfusion[8];
 extern SpriteRunPart   g_MenuGeneBarLeft[4];
 extern SpriteRunPart   g_MenuGeneBarRight[4];
 extern u8              g_MenuGeneTitle[8];

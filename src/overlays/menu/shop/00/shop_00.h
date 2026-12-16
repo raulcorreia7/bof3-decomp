@@ -441,8 +441,8 @@ extern u8                 g_SaveFileCount;
 /* D_801E6110 */
 extern u8                 g_SaveCompleted;
 extern u8                 g_PartyStandby[];
-extern u8                 D_801E6248[];
-extern u8                 D_801E6249[];
+/* D_801E6248 */
+extern PartySwapSlotFlags g_PartySwapSlotFlags[4];
 extern u8                 g_PartySwapStandbyCount;
 extern u8                 g_PartySwapLockedCharacter;
 extern u8                 g_SkillInkMemberCount;
