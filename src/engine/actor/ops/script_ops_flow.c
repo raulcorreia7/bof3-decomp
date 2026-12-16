@@ -113,7 +113,7 @@ MATCH u8 Script_OpsUpdateFlow(ScriptState* state, ScriptStream base, s32 seed) {
                     left = base[state->cursor + 1];
                     goto run_script;
                 case ACTOR_SCRIPT_FLOW_RUN_TALK_SCRIPT:
-                    left = s_TalkMessageIds[base[state->cursor + 1]].ids[g_GameState->chr.character_id];
+                    left = s_TalkMessageIds[base[state->cursor + 1]][g_GameState->chr.character_id];
                 run_script:
                     state->flags |= ACTOR_INTERACTION_SCRIPT_RUNNING;
                     SELF(Actor)->option_flags |= ACTOR_OPT_ROUTE_LOCKED;

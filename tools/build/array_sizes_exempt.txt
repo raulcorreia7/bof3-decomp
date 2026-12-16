@@ -191,7 +191,6 @@ include/game/game.h:g_UIPanelStepHandlers
 include/game/game.h:g_UIPanelTaskStepHandlers
 include/game/game.h:g_WorldMapBattlefieldContexts
 include/game/game.h:g_WorldMapGuides
-include/game/game.h:ids
 include/game/game.h:pad_00
 include/game/game.h:pad_25
 include/game/game.h:s_ActorScreenSpriteScripts
