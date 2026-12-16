@@ -212,10 +212,12 @@ MATCH static void BMagic_MeteorStrikeDrawRing(void) {
     g_ScratchPadVectors[3].vz    = 0;
     g_ScratchPadVectors[2].vz    = 0;
     for (i = 1; i <= 32; i++) {
-        copyVector2(&g_ScratchPadVectors[1], &g_ScratchPadVectors[0]);
+        g_ScratchPadVectors[1].vx = g_ScratchPadVectors[0].vx;
+        g_ScratchPadVectors[1].vy = g_ScratchPadVectors[0].vy;
         g_ScratchPadVectors[0].vx = FIXED_MUL(rsin(i << 7), g_ScratchPad.cells.halves[1]);
         g_ScratchPadVectors[0].vy = FIXED_MUL(rcos(i << 7), g_ScratchPad.cells.halves[1]);
-        copyVector2(&g_ScratchPadVectors[3], &g_ScratchPadVectors[2]);
+        g_ScratchPadVectors[3].vx = g_ScratchPadVectors[2].vx;
+        g_ScratchPadVectors[3].vy = g_ScratchPadVectors[2].vy;
         g_ScratchPadVectors[2].vx = FIXED_MUL(rsin(i << 7), g_ScratchPad.cells.halves[0]);
         g_ScratchPadVectors[2].vy = FIXED_MUL(rcos(i << 7), g_ScratchPad.cells.halves[0]);
         x                         = (g_ScratchPadVectors[2].vx << 9) + SELF(PartyMember)->pos.x.fixed;

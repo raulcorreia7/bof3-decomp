@@ -322,7 +322,8 @@ MATCH static void BMagic_IceblastDrawDisc(void) {
         g_ScratchPadVectors[0].vy = 0;
         g_ScratchPadVectors[0].vz = 0;
         g_ScratchPadVectors[1].vz = 0;
-        copyVector2(&g_ScratchPadVectors[1], &g_ScratchPadVectors[2]);
+        g_ScratchPadVectors[1].vx = g_ScratchPadVectors[2].vx;
+        g_ScratchPadVectors[1].vy = g_ScratchPadVectors[2].vy;
         g_ScratchPadVectors[2].vx = FIXED_MUL(rsin(i << 8), g_ScratchPad.cells.words[0]);
         g_ScratchPadVectors[2].vy = FIXED_MUL(rcos(i << 8), g_ScratchPad.cells.words[0]);
         g_ScratchPadVectors[2].vz = 0;

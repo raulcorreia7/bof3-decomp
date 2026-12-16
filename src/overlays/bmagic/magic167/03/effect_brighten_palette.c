@@ -70,7 +70,8 @@ MATCH static void BMagic_LastResortRingDrawDisc(void) {
     for (i = 1; i < 17; i++) {
         g_ScratchPadVectors[0].vx = 0;
         g_ScratchPadVectors[0].vy = 0;
-        copyVector2(&g_ScratchPadVectors[1], &g_ScratchPadVectors[2]);
+        g_ScratchPadVectors[1].vx = g_ScratchPadVectors[2].vx;
+        g_ScratchPadVectors[1].vy = g_ScratchPadVectors[2].vy;
         setVector(&g_ScratchPadVectors[2], (rsin(i << 8) * 3U) >> 6, (rcos(i << 8) * 3U) >> 6, 0);
         g_ScratchPadVectors[1].vz = 0;
         g_ScratchPadVectors[0].vz = 0;
@@ -105,8 +106,10 @@ MATCH static void BMagic_LastResortRingDrawBand(void) {
     g_ScratchPadVectors[3].vx = (u32)rsin(0) >> 4;
     g_ScratchPadVectors[3].vy = (u32)rcos(0) >> 4;
     for (i = 1; i < 17; i++) {
-        copyVector2(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1]);
-        copyVector2(&g_ScratchPadVectors[2], &g_ScratchPadVectors[3]);
+        g_ScratchPadVectors[0].vx = g_ScratchPadVectors[1].vx;
+        g_ScratchPadVectors[0].vy = g_ScratchPadVectors[1].vy;
+        g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx;
+        g_ScratchPadVectors[2].vy = g_ScratchPadVectors[3].vy;
         g_ScratchPadVectors[1].vx = (rsin(i << 8) * 3U) >> 6;
         g_ScratchPadVectors[1].vy = (rcos(i << 8) * 3U) >> 6;
         setVector(&g_ScratchPadVectors[3], (u32)rsin(i << 8) >> 4, (u32)rcos(i << 8) >> 4, 0);

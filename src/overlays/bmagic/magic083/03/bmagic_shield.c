@@ -25,7 +25,8 @@ MATCH void BMagic_ShieldDrawDisc(void) {
     for (i = 1; i < 17; i++) {
         g_ScratchPadVectors[0].vx = 0;
         g_ScratchPadVectors[0].vy = 0;
-        copyVector2(&g_ScratchPadVectors[1], &g_ScratchPadVectors[2]);
+        g_ScratchPadVectors[1].vx = g_ScratchPadVectors[2].vx;
+        g_ScratchPadVectors[1].vy = g_ScratchPadVectors[2].vy;
         setVector(&g_ScratchPadVectors[2], (u32)rsin(i << 8) >> 5, (u32)rcos(i << 8) >> 5, 0);
         g_ScratchPadVectors[1].vz = 0;
         g_ScratchPadVectors[0].vz = 0;
@@ -64,8 +65,10 @@ MATCH void BMagic_ShieldDrawRing(void) {
     g_ScratchPadVectors[3].vx = (u32)rsin(0) >> 4;
     g_ScratchPadVectors[3].vy = (u32)rcos(0) >> 4;
     for (i = 1; i < 17; i++) {
-        copyVector2(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1]);
-        copyVector2(&g_ScratchPadVectors[2], &g_ScratchPadVectors[3]);
+        g_ScratchPadVectors[0].vx = g_ScratchPadVectors[1].vx;
+        g_ScratchPadVectors[0].vy = g_ScratchPadVectors[1].vy;
+        g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx;
+        g_ScratchPadVectors[2].vy = g_ScratchPadVectors[3].vy;
         g_ScratchPadVectors[1].vx = (u32)rsin(i << 8) >> 5;
         g_ScratchPadVectors[1].vy = (u32)rcos(i << 8) >> 5;
         setVector(&g_ScratchPadVectors[3], (u32)rsin(i << 8) >> 4, (u32)rcos(i << 8) >> 4, 0);

@@ -166,7 +166,8 @@ MATCH static void BMagic_FrostRingDraw(void) {
             g_ScratchPadVectors[0].vy = FIXED_MUL(rsin(angle), SPAD_WORDS[1]);
             g_ScratchPadVectors[1].vz = 0;
             g_ScratchPadVectors[0].vz = SPAD_WORDS[2];
-            copyVector2(&g_ScratchPadVectors[1], &g_ScratchPadVectors[2]);
+            g_ScratchPadVectors[1].vx = g_ScratchPadVectors[2].vx;
+            g_ScratchPadVectors[1].vy = g_ScratchPadVectors[2].vy;
             angle                     = i << 9;
             g_ScratchPadVectors[2].vx = FIXED_MUL(rcos(angle), SPAD_WORDS[0]);
             g_ScratchPadVectors[2].vy = FIXED_MUL(rsin(angle), SPAD_WORDS[0]);

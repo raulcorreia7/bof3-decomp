@@ -203,12 +203,14 @@ MATCH static void BMagic_SiroccoDrawFunnel(void) {
                   FIXED_MUL(rcos(0), FIXED_MUL(rcos(k << 7), g_ScratchPad.cells.halves[0])),
                   g_ScratchPadVectors[2].vz = (u32)FIXED_MUL(rsin(k << 7), g_ScratchPad.cells.halves[0]));
         for (i = 1; i <= 16; i++) {
-            copyVector2(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1]);
+            g_ScratchPadVectors[0].vx = g_ScratchPadVectors[1].vx;
+            g_ScratchPadVectors[0].vy = g_ScratchPadVectors[1].vy;
             g_ScratchPadVectors[1].vx =
                 FIXED_MUL(rsin(i << 8), FIXED_MUL(rcos((k - 1) << 7), g_ScratchPad.cells.halves[0]));
             g_ScratchPadVectors[1].vy =
                 FIXED_MUL(rcos(i << 8), FIXED_MUL(rcos((k - 1) << 7), g_ScratchPad.cells.halves[0]));
-            copyVector2(&g_ScratchPadVectors[2], &g_ScratchPadVectors[3]);
+            g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx;
+            g_ScratchPadVectors[2].vy = g_ScratchPadVectors[3].vy;
             g_ScratchPadVectors[3].vx = FIXED_MUL(rsin(i << 8), FIXED_MUL(rcos(k << 7), g_ScratchPad.cells.halves[0]));
             g_ScratchPadVectors[3].vy = FIXED_MUL(rcos(i << 8), FIXED_MUL(rcos(k << 7), g_ScratchPad.cells.halves[0]));
             x                         = (g_ScratchPadVectors[3].vx << 9) + SELF(PartyMember)->pos.x.fixed;

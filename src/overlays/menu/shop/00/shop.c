@@ -496,10 +496,11 @@ MATCH void Shop_BuyChooseMember(void) {
     g_UICursorPanelActive     = 0;
     index                     = (s8)*cursor + 3;
     g_UIPanelTasks[20].active = 1;
-    copyVector2(&g_UIPanelTasks[20].pos, &g_UIPanelTasks[index].pos);
-    count   = Party_CountOrder(PARTY_ORDER_FIELD);
-    buttons = INPUT_REPEATED(g_PadStates[0].pressed, (PADLup | PADLdown));
-    old     = *cursor;
+    g_UIPanelTasks[20].pos.vx = g_UIPanelTasks[index].pos.vx;
+    g_UIPanelTasks[20].pos.vy = g_UIPanelTasks[index].pos.vy;
+    count                     = Party_CountOrder(PARTY_ORDER_FIELD);
+    buttons                   = INPUT_REPEATED(g_PadStates[0].pressed, (PADLup | PADLdown));
+    old                       = *cursor;
     if (buttons & PADLup) {
         if ((s8)(*cursor = old - 1) < 0) {
             *cursor = count - 1;
