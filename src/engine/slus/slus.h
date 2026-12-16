@@ -1028,13 +1028,13 @@ u8*         LZ77_CopyBytes(u8* dest, const u8* src, u32 count);
 extern void Area_SceneCameraUpdate(void);
 /* func_8016BA04 */
 void        SND_QuitSPU(void);
+/* func_80199558 */
+void        UI_PanelUpdateMode(void);
 /* D_8017F8FC */
 FAKE_ALIAS_DECL(
     const BundleOpcodeCallback g_BundleRecordOpcodes
         [BUNDLE_RECORD_OPCODE_COUNT]); /* interior of g_BundleOpcodes (index 3); a separate symbol keeps Area_BundleRunRecords matching */
 extern u8 D_8017F90D;
-/* func_80199558 */
-void      UI_PanelUpdateMode(void);
 /* func_801A17A0 */
 s32       Actor_StartMessage(ScriptState* entry_record);
 void      func_801D0C04(void);
