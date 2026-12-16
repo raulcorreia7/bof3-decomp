@@ -175,41 +175,43 @@ MATCH static void Scene_BoxDrawQuad(u8 v0, u8 v1, u8 v2, u8 v3, s32 shade0, s32 
 MATCH static void Scene_SeedLaserRays(void) {
     s32* key;
 
-    key                   = &g_SceneLaserRays[0].start_x;
-    *key                  = 0x568000;
-    g_SceneRayFirstStartY = 0x118000;
-    g_SceneRayFirstStartZ = TO_COORD(768);
-    g_SceneRayFirstEndX   = 0x5E8000;
-    g_SceneRayFirstEndY   = 0xF0000;
-    g_SceneRayFirstEndZ   = TO_COORD(1024);
+    key = &g_SceneLaserRays[0].start_x;
+    /* FAKE: keep key opaque so GCC 2.7.2 does not fold g_SceneLaserRays[0].start_y onto key. */
+    FAKE_OPAQUE(key);
+    *key                        = 0x568000;
+    g_SceneLaserRays[0].start_y = 0x118000;
+    g_SceneLaserRays[0].start_z = TO_COORD(768);
+    g_SceneLaserRays[0].end_x   = 0x5E8000;
+    g_SceneLaserRays[0].end_y   = 0xF0000;
+    g_SceneLaserRays[0].end_z   = TO_COORD(1024);
     key += 8;
-    *key                   = 0x568000;
-    g_SceneRaySecondStartY = 0x118000;
-    g_SceneRaySecondStartZ = TO_COORD(576);
-    g_SceneRaySecondEndX   = 0x5E8000;
-    g_SceneRaySecondEndY   = 0xF0000;
-    g_SceneRaySecondEndZ   = TO_COORD(576);
+    *key                        = 0x568000;
+    g_SceneLaserRays[1].start_y = 0x118000;
+    g_SceneLaserRays[1].start_z = TO_COORD(576);
+    g_SceneLaserRays[1].end_x   = 0x5E8000;
+    g_SceneLaserRays[1].end_y   = 0xF0000;
+    g_SceneLaserRays[1].end_z   = TO_COORD(576);
     key += 8;
-    *key                  = 0x568000;
-    g_SceneRayThirdStartY = 0x138000;
-    g_SceneRayThirdStartZ = TO_COORD(768);
-    g_SceneRayThirdEndX   = 0x5E8000;
-    g_SceneRayThirdEndY   = 0x158000;
-    g_SceneRayThirdEndZ   = TO_COORD(1024);
+    *key                        = 0x568000;
+    g_SceneLaserRays[2].start_y = 0x138000;
+    g_SceneLaserRays[2].start_z = TO_COORD(768);
+    g_SceneLaserRays[2].end_x   = 0x5E8000;
+    g_SceneLaserRays[2].end_y   = 0x158000;
+    g_SceneLaserRays[2].end_z   = TO_COORD(1024);
     key += 8;
-    *key                   = 0x568000;
-    g_SceneRayFourthStartY = 0x138000;
-    g_SceneRayFourthStartZ = TO_COORD(640);
-    g_SceneRayFourthEndX   = 0x5E8000;
-    g_SceneRayFourthEndY   = 0x160000;
-    g_SceneRayFourthEndZ   = TO_COORD(704);
+    *key                        = 0x568000;
+    g_SceneLaserRays[3].start_y = 0x138000;
+    g_SceneLaserRays[3].start_z = TO_COORD(640);
+    g_SceneLaserRays[3].end_x   = 0x5E8000;
+    g_SceneLaserRays[3].end_y   = 0x160000;
+    g_SceneLaserRays[3].end_z   = TO_COORD(704);
     key += 8;
-    *key                  = 0x568000;
-    g_SceneRayFifthStartY = 0x138000;
-    g_SceneRayFifthStartZ = TO_COORD(288);
-    g_SceneRayFifthEndX   = 0x5E8000;
-    g_SceneRayFifthEndY   = 0x160000;
-    g_SceneRayFifthEndZ   = TO_COORD(288);
+    *key                        = 0x568000;
+    g_SceneLaserRays[4].start_y = 0x138000;
+    g_SceneLaserRays[4].start_z = TO_COORD(288);
+    g_SceneLaserRays[4].end_x   = 0x5E8000;
+    g_SceneLaserRays[4].end_y   = 0x160000;
+    g_SceneLaserRays[4].end_z   = TO_COORD(288);
 }
 
 #define KEY_WORD(off, n) (*(s32*)((u8*)g_SceneLaserRays + (off) + (n) * 4))
