@@ -237,4 +237,22 @@ enum {
 /* D_801448D8 */
 extern SaveData g_SaveData;
 
+/* Memory card icon palette and 16x16 4bpp frame, copied as fixed blocks into the card header. */
+#define SAVE_ICON_CLUT_SIZE 0x20
+#define SAVE_ICON_SIZE      0x80
+
+typedef struct SaveIconClut {
+    u8 bytes[SAVE_ICON_CLUT_SIZE];
+} SaveIconClut;
+
+ASSERT_OFFSET(SaveIconClut, bytes, 0x00);
+ASSERT_SIZE(SaveIconClut, SAVE_ICON_CLUT_SIZE);
+
+typedef struct SaveIcon {
+    u8 bytes[SAVE_ICON_SIZE];
+} SaveIcon;
+
+ASSERT_OFFSET(SaveIcon, bytes, 0x00);
+ASSERT_SIZE(SaveIcon, SAVE_ICON_SIZE);
+
 #endif
