@@ -690,5 +690,7 @@ u8 g_BossTurnsLeftText[12] = {0x74, 0x75, 0x72, 0x6E, 0x73, 0xFF, 0x6C, 0x65, 0x
 /* D_800C184C */
 const u8 g_BossBeydTurnCounterFormat[4] = "%2d";
 
+/* D_800C32B4 */
 u8 g_BossSavedTrainingHP ALIGNED(4) = 0;
+/* D_800C32B8 */
 u8 g_BossSavedTrainingAP ALIGNED(4) = 0;

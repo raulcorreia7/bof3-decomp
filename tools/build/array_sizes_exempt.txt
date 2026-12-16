@@ -305,6 +305,7 @@ include/scenario/effect.h:weight
 include/scenario/party.h:g_MenuFormationFrameLeft
 include/scenario/party.h:g_MenuFormationFrameMiddle
 include/scenario/party.h:g_MenuFormationFrameRight
+include/scenario/state.h:g_SceneSavedBattleOrder
 include/scenario/state.h:pad_0A
 include/slus/data.h:D_80033A08
 include/slus/data.h:D_8014554C
@@ -9833,7 +9834,6 @@ src/overlays/boss/boss025/13/boss025_13.h:g_BossZigScriptHandlers
 src/overlays/boss/boss025/13/boss025_13.h:g_BossZigScripts
 src/overlays/boss/boss025/13/boss025_13.h:g_BossZigSoundIds
 src/overlays/boss/boss025/13/boss025_13.h:g_BossZigStrikeStepHandlers
-src/overlays/boss/boss025/13/boss025_13.h:g_SceneSavedBattleOrder
 src/overlays/boss/boss028/16/boss028_16.c:g_BossDropEffectModeHandlers
 src/overlays/boss/boss028/16/boss028_16.c:g_BossDropHitStepHandlers
 src/overlays/boss/boss028/16/boss028_16.c:g_BossDropStepHandlers
@@ -11420,7 +11420,6 @@ src/overlays/scenario/scena06/00/scena06_00.h:g_SceneJumpCallbacks
 src/overlays/scenario/scena06/00/scena06_00.h:g_SceneRhapalaCells
 src/overlays/scenario/scena06/00/scena06_00.h:g_SceneRhapalaHooks
 src/overlays/scenario/scena06/00/scena06_00.h:g_SceneRhapalaModes
-src/overlays/scenario/scena06/00/scena06_00.h:g_SceneSavedBattleOrder
 src/overlays/scenario/scena06/00/scena06_00_fill.c:D_801F70E0
 src/overlays/scenario/scena06/00/scene_modes_fill.c:D_801F6C38
 src/overlays/scenario/scena06/00/wyndia_castle_fill.c:D_801F6C68

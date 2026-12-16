@@ -41,9 +41,6 @@ FAKE_ALIAS_DECL(u32 D_801462EC);
 FAKE_ALIAS_DECL(volatile u8 D_80146322);
 FAKE_ALIAS_DECL(u32 D_801463D0);
 
-extern u8 g_SceneSavedPartySize;
-extern u8 g_SceneSavedBattleOrder[];
-
 void Boss_DoNothing(void);
 
 void Battle_EnemyRunHPChange(void);

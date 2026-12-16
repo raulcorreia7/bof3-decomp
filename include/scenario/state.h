@@ -86,10 +86,10 @@ ASSERT_PSX_SIZE(ScenarioHandlers, 0x14);
 
 /* Contest rematch HP/AP state persisted in scena05 and read/written by boss018. */
 typedef struct ContestSavedStats {
-    u16 left_dodai_hp;  /* 0x00 (0x801FD6FC) */
-    u16 boss_ap;        /* 0x02 (0x801FD6FE) */
-    u16 boss_hp;        /* 0x04 (0x801FD700) */
-    u16 right_dodai_hp; /* 0x06 (0x801FD702) */
+    u16 left_dodai_hp;  /* 0x00 */
+    u16 boss_ap;        /* 0x02 */
+    u16 boss_hp;        /* 0x04 */
+    u16 right_dodai_hp; /* 0x06 */
 } ContestSavedStats;
 
 ASSERT_SIZE(ContestSavedStats, 0x08);
@@ -101,5 +101,10 @@ FAKE_ALIAS_DECL(u16 g_SceneSavedLeftDodaiHP);
 FAKE_ALIAS_DECL(u16 g_SceneSavedContestBossAP);
 FAKE_ALIAS_DECL(u16 g_SceneSavedContestBossHP);
 FAKE_ALIAS_DECL(u16 g_SceneSavedRightDodaiHP);
+/* Saved party size and battle order persisted in scena06 during Beyd's solo sparring in boss025. */
+/* D_801FE4E4 */
+extern u8 g_SceneSavedPartySize;
+/* D_801FE4EC */
+extern u8 g_SceneSavedBattleOrder[];
 
 #endif
