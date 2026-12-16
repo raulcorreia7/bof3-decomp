@@ -7,7 +7,7 @@ static void Area_MainHallDrawBeamRibbon(s16 x0, s16 y0, s16 radius0, u16 angle0,
 
 /* func_801F2C38 */
 MATCH void Fishing_ShowLocation(void) {
-    SYS_DISPATCH_BYTE(D_801F4B38, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaMainHallBeamModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F2C7C */
@@ -15,7 +15,7 @@ MATCH void Area_MainHallBeamBlock(void) {
     u8 i;
 
     for (i = 0; i < 6; i++) {
-        func_801A4BC0(16, D_801F4B30[i], 0x89);
+        Area_CellSetCode(16, D_801F4B30[i], 0x89);
     }
     SELF(Actor)->header.mode = 1;
 }
@@ -33,8 +33,8 @@ MATCH void Area_MainHallBeamDraw(void) {
     actor->pos.z.fixed   = 0;
     for (i = 0; i < 3; i++) {
         Actor* work   = SELF(Actor);
-        work->vel.y   = D_801F4B44[i].from;
-        work->args[1] = D_801F4B44[i].to;
+        work->vel.y   = g_AreaMainHallBeamSpans[i].from;
+        work->args[1] = g_AreaMainHallBeamSpans[i].to;
         z             = TO_COORD(COORD_INT(work->pos.z) + 128);
         work->gravity = z;
         work->vel.z   = z;
@@ -116,7 +116,7 @@ MATCH static void Area_MainHallDrawBeamRibbon(s16 x0, s16 y0, s16 radius0, u16 a
 
 /* func_801F33E0 */
 MATCH static void Area_MainHallCellLiftUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F4B88, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_MyriaMainHallCellLiftStepHandlers, SELF(Actor)->header.step);
 }
 
 /* Shared code, placed here for link order. */

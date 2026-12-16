@@ -4,8 +4,7 @@
 #include "hooks/mods.h"
 
 enum {
-    BATTLE_ABILITY_ATTACK_POSE = 1 << 11,
-    DRAGON_SPRITE_BASE         = 12
+    DRAGON_SPRITE_BASE = 12
 };
 
 static void Battle_DispatchPartyMode(void);
@@ -492,7 +491,7 @@ MATCH void Battle_PartyDamageStart(void) {
     g_BattleCalcStats[0]                 = g_Game.current->chr.stats;
     stats_work                           = g_Game.current;
     if (HAS_STATUS(*stats_work, STATUS_EGG)) {
-        D_801EC2EE = 1;
+        g_BattleCalcStats[0].defense = 1;
     }
     if (stats_work->u.turn.damage_flags.value & BATTLER_DAMAGE_EXAMINING) {
         D_801EC303 = (D_801EC303 + 25 >= 100) ? 100 : D_801EC303 + 25;
@@ -1225,7 +1224,7 @@ MATCH void Battle_PartyPayCommandAP(void) {
 }
 
 /* func_801E1ADC */
-MATCH void Battle_PartyDoNothing_801E1ADC(void) {
+MATCH void Battle_PartyActionIdle(void) {
 }
 
 /* func_801E1AE4 */
@@ -1248,7 +1247,7 @@ MATCH static void Battle_PartyResetWhenEffectPlaying(void) {
 }
 
 /* func_801E1B5C */
-MATCH void Battle_PartyDoNothing_801E1B5C(void) {
+MATCH void Battle_PartyModeIdle(void) {
 }
 
 /* func_801E1B64 */

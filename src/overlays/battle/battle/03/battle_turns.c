@@ -36,10 +36,10 @@ MATCH void Battle_TurnSetupBegin(void) {
             continue;
         }
         flags = g_Game.members[slot].u.turn.damage_flags.value;
-        if (!(flags & 0x4000)) {
+        if (!(flags & BATTLER_DAMAGE_UNK_14)) {
             Battle_RestoreItem(g_Game.members[slot].u.turn.choice, rank);
         } else {
-            g_Game.members[slot].u.turn.damage_flags.value = flags & ~0x4000;
+            g_Game.members[slot].u.turn.damage_flags.value = flags & ~BATTLER_DAMAGE_UNK_14;
         }
     }
     half_flags = &g_Battle.flags;
@@ -55,7 +55,7 @@ MATCH void Battle_TurnSetupBegin(void) {
 MATCH void Battle_TurnSetupEnemyMessages(void) {
     u8 i;
 
-    if (D_801EC2E4 == 0) {
+    if (g_BattleMessageActive == 0) {
         if (g_BattleEnemyMessageCount != 0) {
             for (i = 0; i < 32; i++) {
                 g_TextVariables[0][i] = 0;
@@ -146,7 +146,7 @@ MATCH void Battle_TurnNextPick(void) {
             dx                           = g_BattlePanelOffsets[g_Game.members[id].chr.character_id][actor->facing].x;
             g_Battle.active_screen_x     = actor->screen_x.value + dx;
             index                        = actor->facing * 2 + g_Game.members[id].chr.character_id * 8;
-            dy                           = D_801EB0B1[(u16)index];
+            dy                           = g_BattlePanelOffsetsY[(u16)index];
             g_Battle.active_screen_y     = actor->screen_y.value + dy;
             g_Battle.active_screen_depth = actor->depth;
             g_BattleCalcStats[1]         = g_Game.members[id].chr.stats;
@@ -172,7 +172,7 @@ MATCH void Battle_TurnNextPick(void) {
             dx                       = g_BattlePanelOffsets[g_Game.members[target].chr.character_id][actor->facing].x;
             g_Battle.target_screen_x = actor->screen_x.value + dx;
             index                    = actor->facing * 2 + g_Game.members[target].chr.character_id * 8;
-            dy                       = D_801EB0B1[(u16)index];
+            dy                       = g_BattlePanelOffsetsY[(u16)index];
             g_Battle.target_screen_y = actor->screen_y.value + dy;
             g_Battle.target_screen_depth = actor->depth;
         } else
@@ -235,18 +235,14 @@ MATCH void Battle_TurnActionPass(void) {
         Battle_OpenPanel();
         Battle_QueueEvent(2, 0, 0, 45, UI_MessageGetText(0x7F));
     }
-    g_Battle.phase.mode     = BATTLE_MODE_TURNS;
-    g_Battle.phase.step     = 0;
-    g_Battle.phase.sub_step = 0;
+    BATTLE_SET_PHASE(BATTLE_MODE_TURNS, 0);
 }
 
 /* func_801D3168 */
 MATCH void Battle_TurnActionAttack(void) {
     Battle_SetSlotPending(g_Battle.active_battler);
     g_BattleActiveActor->header.mode = 4;
-    g_Battle.phase.mode              = BATTLE_MODE_TURNS;
-    g_Battle.phase.step              = 2;
-    g_Battle.phase.sub_step          = 0;
+    BATTLE_SET_PHASE(BATTLE_MODE_TURNS, 2);
 }
 
 /* func_801D31C0 */
@@ -257,7 +253,7 @@ MATCH void Battle_RunTurnActionEscape(void) {
 /* func_801D31FC */
 MATCH void Battle_TurnEscapeStart(void) {
     Battle_ResetFocusCounter();
-    Battle_QueueEvent(1, 0, 0, 30, D_801EB082);
+    Battle_QueueEvent(1, 0, 0, 30, s_BattleActionNames[10]);
     g_BattleMessageState = 1;
     Battle_SetSlotPending(g_Battle.active_battler);
     g_BattleActiveActor->header.mode = 9;

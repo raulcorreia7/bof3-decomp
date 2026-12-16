@@ -125,7 +125,7 @@ MATCH void Area_MarkActorSlot(void) {
 }
 
 /* func_801F321C */
-MATCH void Area_MarkActorSlot_801F321C(void) {
+MATCH void Area_MarkPartnerActor(void) {
     g_Area075Contest.f.partner_actor = g_CurrentActor - g_Actors;
 }
 
@@ -156,7 +156,7 @@ MATCH void Area_SpawnFiveActors(void) {
     for (i = 0; i < 5; i++) {
         slot = g_ScratchPad.cells.halves[0] = Actor_FindFreeField();
         if (slot != 0xFF) {
-            Actor_SpawnFromRecord(D_801F57B0[i]);
+            Actor_SpawnFromRecord(g_SteelShoreScrapActorSpawns[i]);
             work              = SELF(Actor);
             work->pos.x.fixed = actor->pos.x.fixed + TO_COORD(3);
             work->pos.y.fixed = actor->pos.y.fixed;
@@ -178,7 +178,7 @@ static void Area_ContestCheckWrongPress(void);
 
 /* func_801F3414 */
 MATCH void Area_DebrisInitRise(void) {
-    SELF(Actor)->vel.z    = D_801F5810[SELF(Actor)->param.value];
+    SELF(Actor)->vel.z    = g_SteelShoreScrapRiseSpeeds[SELF(Actor)->param.value];
     SELF(Actor)->rotation = 3;
     SELF(Actor)->vars[1]  = 1;
     g_ScriptState->cursor -= 2;
@@ -214,8 +214,8 @@ MATCH void Area_ScrollBothRopes(void) {
 }
 
 /* func_801F35F4 */
-MATCH void Area_RunSubStep_801F35F4(void) {
-    SYS_DISPATCH_BYTE(D_801F5818, SELF(Actor)->vars[1]);
+MATCH void Area_RunContestPhase(void) {
+    SYS_DISPATCH_BYTE(g_SteelShoreContestPhaseHandlers, SELF(Actor)->vars[1]);
 }
 
 /* func_801F3638 */
@@ -520,9 +520,9 @@ MATCH void Area_DealPhase(void) {
     index = state[0];
     if (g_Area075PlayerGauge < 0x1F5) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
-        if (D_801F5890[index][2] != 0) {
+        if (g_SteelShoreContestPoseScripts[index][2] != 0) {
             SELF_SET(&g_Actors[g_Area075Contest.f.foreman_actor]);
-            Script_Request(D_801F5890[index][2]);
+            Script_Request(g_SteelShoreContestPoseScripts[index][2]);
             SELF(Actor)->mirror = 0;
         }
         result = 4;
@@ -531,20 +531,20 @@ MATCH void Area_DealPhase(void) {
         FAKE_OPAQUE(state);
         g_Area075Contest.f.miss_count  = 0;
         g_Area075Contest.f.idle_frames = 0;
-        g_Area075Contest.f.pattern_row = D_801F5870[RANDOM_MASK(0xF)];
+        g_Area075Contest.f.pattern_row = g_SteelShoreContestPatternPicks[RANDOM_MASK(0xF)];
         state[0x10] += 1;
-        if (state[0x10] >= D_801F5858[state[0xF]].count) {
-            state[0xF]  = D_801F5880[RANDOM_MASK(0xF)];
+        if (state[0x10] >= g_AreaContestPoseSequences[state[0xF]].count) {
+            state[0xF]  = g_SteelShoreContestSequencePicks[RANDOM_MASK(0xF)];
             state[0x10] = 0;
         }
         seq                      = state[0xF];
         count                    = state[0x10];
-        step                     = D_801F5858[seq].steps[count * 2] - 1;
+        step                     = g_AreaContestPoseSequences[seq].steps[count * 2] - 1;
         state[0]                 = step;
-        g_Area075Contest.f.timer = D_801F5858[seq].steps[count * 2 + 1];
-        if (D_801F5890[index][step] != 0) {
+        g_Area075Contest.f.timer = g_AreaContestPoseSequences[seq].steps[count * 2 + 1];
+        if (g_SteelShoreContestPoseScripts[index][step] != 0) {
             SELF_SET(&g_Actors[g_Area075Contest.f.foreman_actor]);
-            Script_Request(D_801F5890[index][step]);
+            Script_Request(g_SteelShoreContestPoseScripts[index][step]);
             SELF(Actor)->mirror = 0;
         }
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
@@ -618,12 +618,12 @@ MATCH void Area_ContestPhaseReached(void) {
     }
 }
 
-/* On a hit in the D_801F58A0 timing row: plays the sound, lowers the opponent gauge by 4 or 5 and steps its two actors. */
+/* On a hit in the g_AreaContestPressTimings timing row: plays the sound, lowers the opponent gauge by 4 or 5 and steps its two actors. */
 /* func_801F45A8 */
 MATCH static void Area_ContestPartnerPress(void) {
     Actor* actor;
 
-    if (D_801F58A0[g_Area075Contest.f.pattern_row][g_Area075Contest.f.timer % 15] != 0) {
+    if (g_AreaContestPressTimings[g_Area075Contest.f.pattern_row][g_Area075Contest.f.timer % 15] != 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 2));
         g_Area075Contest.f.opponent_dist[0] = g_Area075Contest.f.opponent_dist[0] - (RANDOM_MOD(2) + 4);
         g_SpawnedActors[g_Area075Contest.f.slots[0]].vx -= 1;
@@ -712,7 +712,7 @@ MATCH static void Area_ContestDrawCounters(void) {
 #include "overlays/area/shared/UI_WindowDrawPanel.inc.c"
 
 /* func_801F4FCC */
-MATCH void Area_DoNothing_801F4FCC(void) {
+MATCH void Area_ContestDoNothing(void) {
 }
 
 /* D_801F4FD4 */

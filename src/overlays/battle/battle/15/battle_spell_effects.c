@@ -68,8 +68,8 @@ MATCH void Battle_CastAirRaid(void) {
     value                             = Battle_CalcDamage(battler_check, selection, BATTLE_ELEMENT_FROM_WEAPON);
     g_Battle.target_record->hp_change = value;
     if (value != 0 && (Battle_PickAbility(*battlerp, g_Battle.target) & BYTE_MASK) == 0) {
-        func_801DDFEC(g_Battle.target);
-        func_801DD14C(g_Battle.target);
+        Battle_RestoreQueuedItem(g_Battle.target);
+        Battle_CancelTurn(g_Battle.target);
     }
 }
 
@@ -234,9 +234,9 @@ MATCH void Battle_CastMindSword(void) {
         enemy_index = index - 3;
         value       = g_BattleEnemyBattlers[enemy_index].stats.intelligence;
     }
-    D_801EC30C     = value;
-    battler_index  = g_BattleActiveBattler;
-    selection_type = g_Battle.target;
+    g_BattleCalcAttackerPower = value;
+    battler_index             = g_BattleActiveBattler;
+    selection_type            = g_Battle.target;
     /* FAKE: keeps the 0xFFFF load in the jal delay slot. */
     FAKE_ORDER_FENCE();
     selection                         = Battle_CalcDamage(battler_index, selection_type, BATTLE_ELEMENT_FROM_WEAPON);
@@ -302,9 +302,9 @@ MATCH void Battle_CastAura(void) {
     } else {
         value = ENEMY_COMBATANT(battler).stats.power * 2;
     }
-    D_801EC30C     = value;
-    battler_index  = g_BattleActiveBattler;
-    selection_type = g_Battle.target;
+    g_BattleCalcAttackerPower = value;
+    battler_index             = g_BattleActiveBattler;
+    selection_type            = g_Battle.target;
     /* FAKE: keeps the type-0x20 materialization in the jal delay slot. */
     FAKE_ORDER_FENCE();
     res                               = Battle_CalcDamage(battler_index, selection_type, ELEM_HOLY);
@@ -460,9 +460,9 @@ MATCH void Battle_CastBonebreak(void) {
     u16           flag_value;
     u32           battler_index;
 
-    flags      = &g_BattleState;
-    flag_value = *flags;
-    D_801EC2EE = 0;
+    flags                        = &g_BattleState;
+    flag_value                   = *flags;
+    g_BattleCalcStats[0].defense = 0;
     /* FAKE: the block holds these two stores in place. */
     do {
         *flags        = flag_value | BATTLE_STATE_DAMAGE_APPLIED;
@@ -478,7 +478,7 @@ MATCH void Battle_DealQuarterWeaponDamage(void) {
     if (g_Battle.action_type == BATTLE_ACTION_ABILITY && g_Battle.action_id == ABILITY_MIGHTY_CHOP) {
         g_Battle.flags |= BATTLE_STATE_DAMAGE_APPLIED;
     }
-    LOH(D_801EC2EE) = 0;
+    LOH(g_BattleCalcStats[0].defense) = 0;
     g_Battle.target_record->hp_change =
         (Battle_CalcDamage(g_Battle.active_battler, g_Battle.target, BATTLE_ELEMENT_FROM_WEAPON) / 4);
 }
@@ -552,9 +552,9 @@ MATCH void Battle_CastRest(void) {
     BattleTurn* ptr;
 
     g_Battle.target_record->target_flags |= BATTLE_HIT_AP;
-    ((s16*)(g_Battle.target_record))[2] = -5;
-    ptr                                 = g_Battle.target_record;
-    ptr->ap_change                      = -1;
+    g_Battle.target_record->hp_change = -5;
+    ptr                               = g_Battle.target_record;
+    ptr->ap_change                    = -1;
 }
 
 /* func_8009FA20 */
@@ -702,7 +702,7 @@ MATCH void Battle_UseAngler(void) {
 
     g_Battle.action_type = BATTLE_ACTION_ABILITY;
     g_Battle.action_id   = ABILITY_QUAKE;
-    value                = Battle_RollActionDamage(g_Battle.active_battler, g_Battle.target, D_801CAF13, 0);
+    value                = Battle_RollActionDamage(g_Battle.active_battler, g_Battle.target, g_QuakeAbilityPower, 0);
     ((BattleTurn*)g_Battle.target_record)->hp_change = value;
     record                                           = g_Battle.target_record;
     record->hp_change                                = (s16)(u16)record->hp_change / 2;

@@ -74,27 +74,4 @@ ASSERT_OFFSET(FishingRod, snap_left_tension, 0x08);
 ASSERT_OFFSET(FishingRod, snap_right_tension, 0x09);
 ASSERT_SIZE(FishingRod, FISHING_ROD_STRIDE);
 
-/* The trades the fishing shop offers: the item the player gets for the fish it asks for. */
-#define FISHING_TRADE_FISH_COUNT 3
-
-/* The two bytes of FishingTrade.give. */
-typedef enum FishingTradeGive {
-    FISHING_TRADE_GIVE_ID,
-    FISHING_TRADE_GIVE_CATEGORY,
-} FishingTradeGive;
-
-/* The two runs of FishingTrade.need: the fish ids from ITEM_JELLYFISH (GAME_NONE after the last), then their counts. */
-typedef enum FishingTradeNeed {
-    FISHING_TRADE_NEED_FISH,
-    FISHING_TRADE_NEED_COUNT,
-} FishingTradeNeed;
-
-typedef struct FishingTrade {
-    /* 0x00 */ u8 give[2];
-    /* 0x02 */ u8 need[2][FISHING_TRADE_FISH_COUNT];
-} FishingTrade;
-
-ASSERT_OFFSET(FishingTrade, need, 0x02);
-ASSERT_SIZE(FishingTrade, 0x08);
-
 #endif

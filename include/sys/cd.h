@@ -18,7 +18,10 @@ typedef FAKE(s32) PORT(u8) CDSyncStatus;
 /* retail addresses */
 
 /* Both callback initialization and cursor wrap use 24 slots (EMI_ArchiveLoad, EMI_UpdateStream). */
-#define EMI_CALLBACK_SLOT_COUNT 24
+#define EMI_CALLBACK_SLOT_COUNT    24
+#define EMI_SECTOR_SUBHEADER_WORDS 2
+#define CD_SYNC_RESULT_SIZE        8
+#define EMI_ARCHIVE_SLOT_COUNT     64
 
 /* The CD loader state CD_Update dispatches on; g_CDStateHandlers holds the handler of each state. */
 typedef enum CDState {
@@ -38,9 +41,9 @@ typedef enum CDState {
 /* The 16-byte CD-ROM Mode 2 sector header slot CD_OnReady reads via CdGetSector(..., 3):
  * 4-byte CdlLOC, 8-byte XA subheader, and 4 bytes of trailing COMMON alignment padding. */
 typedef struct EmiSectorHeader {
-    CdlLOC loc;          /* 0x00 */
-    u32    subheader[2]; /* 0x04 */
-    u32    pad_0C;       /* 0x0C */
+    CdlLOC loc;                                   /* 0x00 */
+    u32    subheader[EMI_SECTOR_SUBHEADER_WORDS]; /* 0x04 */
+    u32    pad_0C;                                /* 0x0C */
 } EmiSectorHeader;
 
 ASSERT_OFFSET(EmiSectorHeader, loc, 0x00);
@@ -79,13 +82,13 @@ typedef struct EMIStream {
     /* 0x42 */ u16          seek_retries;
     /* 0x44 */ u8           state;
     /* 0x45 */ u8           pad_45[0x03];
-    /* 0x48 */ u8           sync_result[8];    /* g_EmiSyncResult */
-    /* 0x50 */ volatile u8  ring_states[24];   /* g_EmiRingStates */
-    /* 0x68 */ u32          ring_handlers[24]; /* g_EmiRingHandlers */
-    /* 0xC8 */ u32          ring_sizes[24];    /* g_EmiRingSizes */
+    /* 0x48 */ u8           sync_result[CD_SYNC_RESULT_SIZE];       /* g_EmiSyncResult */
+    /* 0x50 */ volatile u8  ring_states[EMI_CALLBACK_SLOT_COUNT];   /* g_EmiRingStates */
+    /* 0x68 */ u32          ring_handlers[EMI_CALLBACK_SLOT_COUNT]; /* g_EmiRingHandlers */
+    /* 0xC8 */ u32          ring_sizes[EMI_CALLBACK_SLOT_COUNT];    /* g_EmiRingSizes */
     /* 0x128 */ u8          pad_128[0x100];
-    /* 0x228 */ u32         slot_sectors[64]; /* g_EmiSlotSectors */
-    /* 0x328 */ CdlLOC      seek_target;      /* g_EmiSeekTarget */
+    /* 0x228 */ u32         slot_sectors[EMI_ARCHIVE_SLOT_COUNT]; /* g_EmiSlotSectors */
+    /* 0x328 */ CdlLOC      seek_target;                          /* g_EmiSeekTarget */
 } EMIStream;
 
 ASSERT_OFFSET(EMIStream, start_sector, 0x00);
@@ -122,21 +125,9 @@ ASSERT_SIZE(EMIStream, 0x32C);
 /* D_80146450 */
 extern EMIStream g_EmiStream;
 
-/* The EMI VRAM transfer state layout. The four byte globals and D_8018B4B0 stay separate
+/* The EMI VRAM transfer globals (g_EmiVRAMType..g_EmiVRAMStep and D_8018B4B0) stay separate
  * symbols in slus.h: folding them into one struct hoists a shared base in EMI_LoadToVRAM and
  * shifts GCC 2.7.2 code size by 8 bytes. */
-typedef struct EMIVRAMLoader {
-    u32 vram_type;        /* 0x00 - g_EmiVRAMType */
-    u32 vram_row;         /* 0x04 - g_EmiVRAMRow */
-    u32 vram_entry_count; /* 0x08 - g_EmiVRAMEntryCount */
-    u32 vram_step;        /* 0x0C - g_EmiVRAMStep */
-    u32 reserved_10;      /* 0x10 - D_8018B4B0 */
-} EMIVRAMLoader;
-
-ASSERT_OFFSET(EMIVRAMLoader, vram_row, 0x04);
-ASSERT_OFFSET(EMIVRAMLoader, vram_entry_count, 0x08);
-ASSERT_OFFSET(EMIVRAMLoader, vram_step, 0x0C);
-ASSERT_SIZE(EMIVRAMLoader, 0x14);
 
 /* The EXE-side stream entry points are registry rows (EMI_Ldr*). */
 

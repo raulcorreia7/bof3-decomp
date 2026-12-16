@@ -26,7 +26,7 @@ MATCH void BMagic_AccessionInit(void) {
     g_BattleMessageState = 1;
     text                 = UI_MessageGetText(g_DragonFormMessageIds[g_Battle.dragon_form]);
     SYS_CopyString(D_80149298, text, 8);
-    func_801DE560(1, 1, 0, 60, D_80149298);
+    Battle_QueueEvent(1, 1, 0, 60, D_80149298);
     if (g_Battle.dragon_form == 3 || g_Battle.dragon_form == DRAGON_FORM_TIAMAT ||
         g_Battle.dragon_form == DRAGON_FORM_MAMMOTH) {
         SELF(PartyMember)->header.step += 1;
@@ -202,8 +202,8 @@ MATCH static void BMagic_AccessionMerge(void) {
             s_BattleBattlerTemplates[i].u.turn.command.type       = BATTLE_COMMAND_EXAMINE;
             s_BattleBattlerTemplates[i].u.turn.damage_flags.value = 0;
             s_BattleBattlerTemplates[i].clut_select               = g_Game.members[i].clut_select;
-            func_801DDFEC(i);
-            func_801DD14C(i);
+            Battle_RestoreQueuedItem(i);
+            Battle_CancelTurn(i);
         }
     }
     func_801DE1B0(g_Battle.active_battler);
@@ -246,7 +246,7 @@ MATCH static void BMagic_AccessionMerge(void) {
     SELF_SET(&g_Game.members[g_Battle.active_battler]);
     func_801DE190(SELF(PartyMember)->slot);
     SELF(PartyMember)->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
-    Party_MemberLoadSprite(D_80181B34[g_SaveData.emi_loaded_character_index][0], 0);
+    Party_MemberLoadSprite(g_PartyArchiveMembers[g_SaveData.emi_loaded_character_index][0], 0);
     GFX_PaletteLoad(GAME_PALETTE_STAGE + SELF(PartyMember)->slot * 0x40, g_Battle.dragon_palette);
     Battle_StartStatusFade(g_Game.members[g_Battle.active_battler].chr.status);
     GFX_PaletteUploadRows();

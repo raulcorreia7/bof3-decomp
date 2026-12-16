@@ -26,7 +26,7 @@ Scene_RunMyriaStation = { addr = 0x801F9320, type = "func", source = "Step 5 han
 Scene_RunEdenFlashback = { addr = 0x801F9834, type = "func", source = "Step 6 handler: runs the Eden arrival, grayscale memory montage, and entry to Ryu's Dream." }
 Scene_ShowMemberReply = { addr = 0x801FA904, type = "func", source = "Starts the first matching party member's Eden reaction dialogue from a priority list." }
 Scene_RunTeepoFight = { addr = 0x801FA9C8, type = "func", source = "Step 7 handler: runs Ryu's Dream party splits, the Eden Teepo battle, Card Key A pickup, and chapter advance." }
-Scene_ModeIdle_801FB374 = { addr = 0x801FB374, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
+Scene_ModeIdleSlot9 = { addr = 0x801FB374, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Scene_DispatchActor = { addr = 0x801FB37C, type = "func", source = "dispatches a scenario actor to its callback handler" }
 Scene_TalkNinaCamp = { addr = 0x801FB3BC, type = "func", source = "Actor callback: starts Nina's desert camp dialogue." }
 Scene_TalkReiCamp = { addr = 0x801FB414, type = "func", source = "Actor callback: starts Rei's desert camp dialogue." }
@@ -61,6 +61,6 @@ g_EdenReplyOrder = { addr = 0x801FC454, type = "u8", size = 0x4, source = "Party
 g_EdenIntroMessages = { addr = 0x801FC458, type = "u16", size = 0x8, source = "Area message IDs paired with g_EdenIntroOrder for the first Eden reaction." }
 g_EdenReplyMessages = { addr = 0x801FC460, type = "u16", size = 0x8, source = "Area message IDs paired with g_EdenReplyOrder for the second Eden reaction." }
 g_SceneActorDispatch = { addr = 0x801FC468, type = "SceneActorCallback", size = 0x20, source = "scenario actor dispatch table" }
-g_Scenario14RunHandlers = { addr = 0x801FC488, type = "Callback", size = 0x34, source = "The 13-entry run callback table of scenario 14: D_801CD4C0[14] points at it." }
-g_Scenario14DispatchHandlers = { addr = 0x801FC4BC, type = "Callback", size = 0x4, source = "The 1-entry dispatch callback table of scenario 14: D_801CD510[14] points at it." }
+g_Scenario14RunHandlers = { addr = 0x801FC488, type = "Callback", size = 0x34, source = "The 13-entry run callback table of scenario 14: g_ScenarioRunHandlers[14] points at it." }
+g_Scenario14DispatchHandlers = { addr = 0x801FC4BC, type = "Callback", size = 0x4, source = "The 1-entry dispatch callback table of scenario 14: g_ScenarioDispatchHandlers[14] points at it." }
 g_SceneActorSlot = { addr = 0x801FC4C0, type = "u8", size = 0x1, source = "Active spawned actor slot index tracked across scena14 cutscenes." }

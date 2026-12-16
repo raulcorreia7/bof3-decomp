@@ -231,8 +231,8 @@ typedef struct BattleEventPacket {
     u8  value;       /* +0x03 the value the selected cells take */
     u8  choice_ai;   /* +0x04 the byte copied to the work record's +0x7E */
     u8  pad_05;
-    s16 panel_id;  /* +0x06 the panel id; Battle_ApplyEnemyEvent stores it in the panel-owner table */
-    u8  unk_08[8]; /* +0x08 the eight bytes copied to the work record's +0x8C */
+    s16 panel_id;                  /* +0x06 the panel id; Battle_ApplyEnemyEvent stores it in the panel-owner table */
+    u8  skills[ENEMY_SKILL_COUNT]; /* +0x08 the eight skill IDs copied to EnemyBattler.skills */
 } BattleEventPacket;
 
 ASSERT_OFFSET(BattleEventPacket, type, 0x00);
@@ -241,7 +241,7 @@ ASSERT_OFFSET(BattleEventPacket, selector, 0x02);
 ASSERT_OFFSET(BattleEventPacket, value, 0x03);
 ASSERT_OFFSET(BattleEventPacket, choice_ai, 0x04);
 ASSERT_OFFSET(BattleEventPacket, panel_id, 0x06);
-ASSERT_OFFSET(BattleEventPacket, unk_08, 0x08);
+ASSERT_OFFSET(BattleEventPacket, skills, 0x08);
 ASSERT_SIZE(BattleEventPacket, 0x10);
 
 /* What makes an event packet trigger (BattleEventPacket.type). Battle_TriggerEnemyEvents tests the hit
@@ -568,12 +568,11 @@ FAKE_ALIAS_DECL(u8 D_801454FD); /* plain: Battle_SelectItem stores it outside th
 FAKE_ALIAS_DECL(volatile u8 D_801454FE);
 FAKE_ALIAS_DECL(volatile u8 D_801454FF);
 /* D_80145500 */
-FAKE_ALIAS_DECL(u8 D_8014551B);
 /* D_80145FB4 and D_80145FB8 live in include/game/state.h. */
 /* FAKE: g_Battle.ui_step as a global of its own; the sites that use it match only with a separate symbol. */
 FAKE_ALIAS_DECL(volatile u8 g_BattleUIStep);
 
-FAKE_ALIAS_DECL(BattleSelectionState D_801462F0_state);
+FAKE_ALIAS_DECL(BattleSelectionState g_BattleSelectionState);
 /* FAKE: g_Battle.active_battler as a global of its own; the sites that use it match only with a separate symbol. */
 FAKE_ALIAS_DECL(volatile u8 g_BattleActiveBattler);
 /* Per-access views of a symbol at the same address, named by an `alias = true` row in config/symbols/<image>.toml (this image's
@@ -590,36 +589,21 @@ FAKE_ALIAS_DECL(s16 D_801485CA);
 FAKE_ALIAS_DECL(u8* D_801485D8);
 FAKE_ALIAS_DECL(volatile u16 D_801485EC);
 FAKE_ALIAS_DECL(s16 D_801485EE);
-FAKE_ALIAS_DECL(volatile u8 D_8014862F);
 FAKE_ALIAS_DECL(volatile u8 g_MenuSelectValue);
-extern u8                        D_80148656;
+extern u8   D_80148656;
 /* Proven game-RAM base for battle state (0x80140000). Battle_ResetPartyStats already
  * references it through a local extern of this exact type. */
 /* Handle ring slot array: one u32 per 8-byte record (Battle_GeneEditPickRow writes
  * g_BattleMessages[(g_BattleMessageWriteIndex - 1) & 0xF].text). */
-extern u8*                       g_ItemCategoryIds[];
-extern u8*                       g_ItemCategoryCounts[];
-extern char                      g_MenuInventoryCountFormat[];
-extern u8                        D_801C90ED[];
-extern u8                        D_801CAF13;
-extern u32                       D_801EB082;
+extern u8*  g_ItemCategoryIds[];
+extern u8*  g_ItemCategoryCounts[];
+extern char g_MenuInventoryCountFormat[];
+/* D_801CAF13: g_Abilities[ABILITY_QUAKE].power as a direct symbol for Battle_UseAngler. */
+FAKE_ALIAS_DECL(u8 g_QuakeAbilityPower);
 /* D_801EBEF0 */
 extern BattleStatDisplayTemplate g_BattleStatDisplayTemplate;
-/* Battler base halfwords, one u16 per 0x118-byte enemy record. */
-extern u8                        D_801EBEFA; /* Nine-slot affinity mirror in the high battle block. */
-extern u8                        D_801EBEFB;
-extern u8                        D_801EBEFC;
-extern u8                        D_801EBEFD;
-extern u8                        D_801EBEFE;
-extern u8                        D_801EBEFF;
-extern u8                        D_801EBF00;
-extern u8                        D_801EBF01;
-extern u8                        D_801EBF02;
-/* The status words paired with the alternate local work entries (stride 0x140). */
-extern volatile s16              D_801EC2EE;
-extern volatile u16              D_801EC2F2;
-extern volatile u16              D_801EC30C;
-extern volatile u16              D_801EC312;
+/* D_801EC30C: volatile direct-address view of g_BattleCalcStats[1].power. */
+FAKE_ALIAS_DECL(volatile u16 g_BattleCalcAttackerPower);
 
 /* The battle program's handler tables call these functions. */
 /* func_80097FE8 */
@@ -903,7 +887,7 @@ void        Battle_CommandGridIconStart(void);
 /* func_800ADE6C */
 void        Battle_CommandGridIconUpdate(void);
 /* func_800ADF9C */
-void        Battle_EndEffect_800ADF9C(void);
+void        Battle_CommandGridIconEnd(void);
 /* func_800AE014 */
 void        Battle_UpdateDamageDelay(void);
 
@@ -1116,6 +1100,44 @@ static inline s32 Battle_CompareStatusByte(s32 battler_index, s32 compare_value,
     }
     return result;
 }
+
+/* Steps the active command target across live enemies on left/right D-pad input. */
+static inline void Battle_StepEnemyTarget(s32 trigger) {
+    if ((trigger & PADLright) != 0) {
+        g_BattleActorTurn->command.target =
+            Battle_TargetNext(Battle_WrapTargetIndex(g_Battle.enemy_count + 2, 3, ACTOR_TARGET_STEP(+1)) & BYTE_MASK);
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
+    }
+    if ((trigger & PADLleft) != 0) {
+        g_BattleActorTurn->command.target =
+            Battle_TargetPrev(Battle_WrapTargetIndex(g_Battle.enemy_count + 2, 3, ACTOR_TARGET_STEP(-1)) & BYTE_MASK);
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
+    }
+}
+
+/* Steps the active command target across party slots on left/right input, optionally allowing KO'd slots when
+ * `allow_any` is true. Bare statement-list macro (no do/while) so GCC 2.7.2 keeps the caller's register allocation. */
+#define BATTLE_STEP_PARTY_TARGET_COND(trigger, allow_any)                                                \
+    if (((trigger) & PADLright) != 0) {                                                                  \
+        if (allow_any) {                                                                                 \
+            g_BattleActorTurn->command.target =                                                          \
+                Battle_WrapTargetIndex(g_Battle.party_count - 1, 0, ACTOR_TARGET_STEP(+1));              \
+        } else {                                                                                         \
+            g_BattleActorTurn->command.target = Battle_TargetNext(                                       \
+                Battle_WrapTargetIndex(g_Battle.party_count - 1, 0, ACTOR_TARGET_STEP(+1)) & BYTE_MASK); \
+        }                                                                                                \
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));                                                       \
+    }                                                                                                    \
+    if (((trigger) & PADLleft) != 0) {                                                                   \
+        if (allow_any) {                                                                                 \
+            g_BattleActorTurn->command.target =                                                          \
+                Battle_WrapTargetIndex(g_Battle.party_count - 1, 0, ACTOR_TARGET_STEP(-1));              \
+        } else {                                                                                         \
+            g_BattleActorTurn->command.target = Battle_TargetPrev(                                       \
+                Battle_WrapTargetIndex(g_Battle.party_count - 1, 0, ACTOR_TARGET_STEP(-1)) & BYTE_MASK); \
+        }                                                                                                \
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));                                                       \
+    }
 
 /* Reset the three selection bytes once the lock at -0x7A8D is clear, then run
  * the selection update. */

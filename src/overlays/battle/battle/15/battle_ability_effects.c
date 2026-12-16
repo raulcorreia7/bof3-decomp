@@ -126,20 +126,20 @@ MATCH void Battle_CastJump(void) {
         enemy_index = battler - 3u;
         value       = g_BattleEnemyBattlers[enemy_index].stats.power;
     }
-    D_801EC30C = value;
+    g_BattleCalcAttackerPower = value;
     switch
         RANDOM_MASK(3) {
             case 0:
-                LOHU(D_801EC30C) >>= 1;
+                LOHU(g_BattleCalcAttackerPower) >>= 1;
                 break;
             case 1:
-                LOHU(D_801EC30C) = LOHU(D_801EC30C);
+                LOHU(g_BattleCalcAttackerPower) = LOHU(g_BattleCalcAttackerPower);
                 break;
             case 2:
-                LOHU(D_801EC30C) += LOHU(D_801EC30C) >> 1;
+                LOHU(g_BattleCalcAttackerPower) += LOHU(g_BattleCalcAttackerPower) >> 1;
                 break;
             default:
-                LOHU(D_801EC30C) *= 2;
+                LOHU(g_BattleCalcAttackerPower) *= 2;
                 break;
         }
     battler_index                     = g_Battle.active_battler;
@@ -220,8 +220,8 @@ MATCH void Battle_CastIntimidate(void) {
     ((BattleTurn*)g_Battle.target_record)->hp_change = 0;
     if (Battle_PickAbility(g_Battle.active_battler, g_Battle.target) == 0) {
         Battle_MarkDamageApplied();
-        func_801DDFEC(g_Battle.target);
-        func_801DD14C(g_Battle.target);
+        Battle_RestoreQueuedItem(g_Battle.target);
+        Battle_CancelTurn(g_Battle.target);
         return;
     }
     /* FAKE: volatile-drop cell read keeps the constant load ahead of
@@ -233,7 +233,7 @@ MATCH void Battle_CastIntimidate(void) {
 /* sets flag bit 0x10 on the player row named by g_Battle.target, marks
  * the battle sub-state byte 4, then walks selection slots from
  * g_Battle.turn_cursor-1 up to g_Battle.turn_count: each slot byte that is not
- * 0xFF is sent to func_801DDFEC and marked 0xFF.
+ * 0xFF is sent to Battle_RestoreQueuedItem and marked 0xFF.
  */
 /* func_800A0920 */
 MATCH void Battle_StopTurns(void) {
@@ -248,7 +248,7 @@ MATCH void Battle_StopTurns(void) {
     if (g_Battle.turn_count >= slot) {
         do {
             if (g_Battle.turn_order[slot] != GAME_NONE) {
-                func_801DDFEC(slot);
+                Battle_RestoreQueuedItem(slot);
                 g_Battle.turn_order[slot] = GAME_NONE;
             }
             base += 1;
@@ -679,13 +679,13 @@ MATCH void Battle_CastMonopolize(void) {
     Battle_MarkDamageApplied();
 
     /* FAKE: retail reads g_Battle.party_count/target via BattleSelectionState; host reads g_Battle fields directly. */
-    if (BATTLER_IS_PLAYER(FAKE(D_801462F0_state.selection_index) PORT(g_Battle.target))) {
-        if (FAKE(D_801462F0_state.active_count) PORT(g_Battle.party_count) != 0u) {
+    if (BATTLER_IS_PLAYER(FAKE(g_BattleSelectionState.selection_index) PORT(g_Battle.target))) {
+        if (FAKE(g_BattleSelectionState.active_count) PORT(g_Battle.party_count) != 0u) {
             slot = 0;
             do {
                 g_Game.members[slot].u.turn.action_flags.value |= BATTLER_ACTION_SELECT_EXCLUDED;
                 slot++;
-            } while (slot < FAKE(D_801462F0_state.active_count) PORT(g_Battle.party_count));
+            } while (slot < FAKE(g_BattleSelectionState.active_count) PORT(g_Battle.party_count));
         }
         g_Game.members[g_Battle.target].u.turn.action_flags.value &= ~BATTLER_ACTION_SELECT_EXCLUDED;
     }

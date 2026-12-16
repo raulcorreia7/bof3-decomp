@@ -24,12 +24,15 @@
 #define ACTOR_SLOT_COUNT               20
 
 /* Lengths of the arrays inside the records. */
+#define PARTY_SLOT_COUNT               3
 #define CHARACTER_NAME_LENGTH          5
 #define ITEM_NAME_LENGTH               12
 #define ABILITY_NAME_LENGTH            12
 #define SHOP_STOCK_MAX                 11
 #define MANILLO_FISH_COUNT             3
 #define MANILLO_TRADE_COUNT            10
+#define MANILLO_TRADE_ROW_COUNT        55
+#define MANILLO_SHOP_COUNT             17
 #define CHARACTER_ACCESSORY_COUNT      2
 #define CHARACTER_ABILITY_COUNT        10  /* per ability class: healing, assist, attack, skill */
 #define ABILITY_STOCK_SLOT_COUNT       128 /* the abilities the party carries unequipped (SaveData.ability_stock) */

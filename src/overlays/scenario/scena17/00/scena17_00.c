@@ -57,7 +57,7 @@ MATCH void Scene_EndingRunStage(void) {
 }
 
 /* func_801F78D8 */
-MATCH void Scene_ModeIdle_801F78D8(void) {
+MATCH void Scene_EndingStageIdle(void) {
 }
 
 /* func_801F78E0 */
@@ -848,7 +848,7 @@ MATCH void Scene_EnterSaveMenu(void) {
     g_ScenarioState.sub_step                  = 0;
     g_MenuStep.step                           = 0;
     D_80148698                                = 1;
-    D_80148699                                = 0;
+    g_ShopStockParam                          = 0;
     g_SysThreads[0].tail.game_entry.pad_29[3] = 1;
     EMI_ArchiveLoad(EMI_SLOT_SHOP);
     while (EMI_IsReady() == 0) {
@@ -886,5 +886,5 @@ MATCH s8 Scene_Scenario17TestStepTrigger(s32 x, s32 y) {
 #include "overlays/scenario/shared/Scene_SetPartyRyuYoungTeepoRei.inc.c"
 
 /* func_801F9720 */
-MATCH void Scene_ModeIdle_801F9720(void) {
+MATCH void Scene_DispatchIdle(void) {
 }

@@ -341,13 +341,13 @@ MATCH static void Area_DragnierSurfaceDrawRing(s32 height, s32 y, s32 flag) {
         prim->r0 = prim->g0 = prim->b0 = 0x50;
         prim->clut                     = getClut(0, 485);
         prim->tpage                    = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, (flag << 7) + 0x140, 256);
-        setUV4(prim, D_801F4320[flag][0] + ((rsin(i << 7) * height) >> 16),
-               D_801F4320[flag][1] + ((rcos(i << 7) * height) >> 16),
-               D_801F4320[flag][0] + ((rsin((i + 1) << 7) * height) >> 16),
-               D_801F4320[flag][1] + ((rcos((i + 1) << 7) * height) >> 16),
-               D_801F4320[flag][0] + ((rsin(i << 7) * y) >> 16), D_801F4320[flag][1] + ((rcos(i << 7) * y) >> 16),
-               D_801F4320[flag][0] + ((rsin((i + 1) << 7) * y) >> 16),
-               D_801F4320[flag][1] + ((rcos((i + 1) << 7) * y) >> 16));
+        setUV4(prim, D_801F4320[flag].x + ((rsin(i << 7) * height) >> 16),
+               D_801F4320[flag].y + ((rcos(i << 7) * height) >> 16),
+               D_801F4320[flag].x + ((rsin((i + 1) << 7) * height) >> 16),
+               D_801F4320[flag].y + ((rcos((i + 1) << 7) * height) >> 16),
+               D_801F4320[flag].x + ((rsin(i << 7) * y) >> 16), D_801F4320[flag].y + ((rcos(i << 7) * y) >> 16),
+               D_801F4320[flag].x + ((rsin((i + 1) << 7) * y) >> 16),
+               D_801F4320[flag].y + ((rcos((i + 1) << 7) * y) >> 16));
 
         Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0, sizeof(POLY_FT4));
     }
@@ -387,7 +387,7 @@ MATCH void Area_AnswerMasterFarewell(void) {
 }
 
 /* func_801F3A88 */
-MATCH void Area_AnswerMasterFarewell_801F3A88(void) {
+MATCH void Area_AnswerDragnierFarewell(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA143_MASTER_FAREWELL);
 }
 
@@ -503,7 +503,7 @@ MATCH void Area_DragnierDimPalettes(s32 shift) {
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F3F04 */
-MATCH static void Area_UpdateMode_801F3F04(void) {
+MATCH static void Area_RunPillarMode(void) {
     SYS_DISPATCH_BYTE(D_801F5308, SELF(Actor)->header.mode);
 }
 

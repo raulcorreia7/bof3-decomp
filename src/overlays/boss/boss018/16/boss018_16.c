@@ -26,8 +26,8 @@ MATCH static void Boss_InitClawScript(void) {
     EnemyBattler* work;
 
     if (SYS_TestFlag(g_SceneFlags, 53) != 0) {
-        g_BattleCurrentEnemy->hp = D_801FD700;
-        g_BattleCurrentEnemy->ap = D_801FD6FE;
+        g_BattleCurrentEnemy->hp = g_SceneSavedContestBossHP;
+        g_BattleCurrentEnemy->ap = g_SceneSavedContestBossAP;
     } else {
         SYS_SetFlag(g_SceneFlags, 53);
     }
@@ -59,7 +59,7 @@ MATCH void Boss_DoNothing(void) {
 }
 
 /* func_800C19E0 */
-MATCH void Boss_DoNothing_800C19E0(void) {
+MATCH void Boss_ClawScriptIdle2(void) {
 }
 
 /* func_800C19E8 */
@@ -72,8 +72,8 @@ MATCH static void Boss_InitCawerScript(void) {
     EnemyBattler* work;
 
     if (SYS_TestFlag(g_SceneFlags, 54) != 0) {
-        g_BattleCurrentEnemy->hp = D_801FD700;
-        g_BattleCurrentEnemy->ap = D_801FD6FE;
+        g_BattleCurrentEnemy->hp = g_SceneSavedContestBossHP;
+        g_BattleCurrentEnemy->ap = g_SceneSavedContestBossAP;
     } else {
         SYS_SetFlag(g_SceneFlags, 54);
     }
@@ -104,12 +104,11 @@ MATCH static void Boss_RedirectCawerTarget(void) {
 }
 
 /* func_800C1B74 */
-MATCH void Boss_DoNothing_800C1B74(void) {
+MATCH void Boss_CawerScriptIdle1(void) {
 }
 
-/* Boss_DoNothing_800C1B7C */
 /* func_800C1B7C */
-MATCH static void Boss_DoNothing_800C1B7C(void) {
+MATCH static void Boss_CawerScriptIdle2(void) {
 }
 
 /* func_800C1B84 */
@@ -120,8 +119,8 @@ MATCH static void Boss_RunPatrioMode(void) {
 /* func_800C1BC8 */
 MATCH static void Boss_InitPatrioScript(void) {
     if (SYS_TestFlag(g_SceneFlags, 55) != 0) {
-        g_BattleCurrentEnemy->hp = D_801FD700;
-        g_BattleCurrentEnemy->ap = D_801FD6FE;
+        g_BattleCurrentEnemy->hp = g_SceneSavedContestBossHP;
+        g_BattleCurrentEnemy->ap = g_SceneSavedContestBossAP;
     } else {
         SYS_SetFlag(g_SceneFlags, 55U);
     }
@@ -145,11 +144,11 @@ MATCH static void Boss_RedirectPatrioTarget(void) {
 }
 
 /* func_800C1CC8 */
-MATCH void Boss_DoNothing_800C1CC8(void) {
+MATCH void Boss_PatrioScriptIdle1(void) {
 }
 
 /* func_800C1CD0 */
-MATCH void Boss_DoNothing_800C1CD0(void) {
+MATCH void Boss_PatrioScriptIdle2(void) {
 }
 
 /* func_800C1CD8 */
@@ -174,9 +173,9 @@ MATCH void Boss_RunDodaiMode(void) {
 MATCH void Boss_InitDodaiScript(void) {
     if ((SYS_TestFlag(g_SceneFlags, 30) != 0) || (SYS_TestFlag(g_SceneFlags, 35) != 0)) {
         if (SELF(PartyMember)->slot == 4) {
-            g_BattleCurrentEnemy->hp = D_801FD702;
+            g_BattleCurrentEnemy->hp = g_SceneSavedRightDodaiHP;
         } else {
-            g_BattleCurrentEnemy->hp = D_801FD6FC;
+            g_BattleCurrentEnemy->hp = g_SceneSavedLeftDodaiHP;
         }
     }
     if (SELF(PartyMember)->slot == 5) {
@@ -205,7 +204,8 @@ MATCH static void Boss_CollapseDodai(void) {
     } else {
         Boss_SetDodaiTiles(0, 2);
     }
-    D_801EB66E = Area_HeightSample(D_801EB664, D_801EB668);
+    g_BattleEnemyBattlers[0].pos.z.part.integer =
+        Area_HeightSample(g_BattleEnemyBattlers[0].pos.x.fixed, g_BattleEnemyBattlers[0].pos.y.fixed);
     COORD_INT(g_Game.members[0].pos.z) =
         Area_HeightSample(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed);
     SELF(PartyMember)->header.flags &= ~ACTOR_FLAG_HIDDEN;
@@ -228,11 +228,11 @@ MATCH static void Boss_ShakeDodai(void) {
 }
 
 /* func_800C2064 */
-MATCH static void Boss_DoNothing_800C2064(void) {
+MATCH static void Boss_DodaiShakeStepIdle1(void) {
 }
 
 /* func_800C206C */
-MATCH static void Boss_DoNothing_800C206C(void) {
+MATCH static void Boss_DodaiShakeStepIdle2(void) {
 }
 
 /* func_800C2074 */
@@ -256,7 +256,7 @@ MATCH static void Boss_PlayDodaiHitSE(void) {
 }
 
 /* func_800C210C */
-MATCH static void Boss_DoNothing_800C210C(void) {
+MATCH static void Boss_DodaiScriptIdle2(void) {
 }
 
 /* func_800C2114 */
@@ -307,10 +307,10 @@ alt_branch:
     g_ScenarioState.sub_step = next_step;
     Battle_EndToArea();
 fallback_step:
-    D_801FD702 = g_BattleEnemyBattlers[1].hp;
-    D_801FD6FC = g_BattleEnemyBattlers[2].hp;
-    D_801FD700 = g_BattleEnemyBattlers[0].hp;
-    D_801FD6FE = g_BattleEnemyBattlers[0].ap;
+    g_SceneSavedRightDodaiHP  = g_BattleEnemyBattlers[1].hp;
+    g_SceneSavedLeftDodaiHP   = g_BattleEnemyBattlers[2].hp;
+    g_SceneSavedContestBossHP = g_BattleEnemyBattlers[0].hp;
+    g_SceneSavedContestBossAP = g_BattleEnemyBattlers[0].ap;
     return;
 }
 
@@ -380,10 +380,10 @@ alt_branch:
     g_ScenarioState.sub_step = next_step;
     Battle_EndToArea();
 fallback_step:
-    D_801FD702 = g_BattleEnemyBattlers[1].hp;
-    D_801FD6FC = g_BattleEnemyBattlers[2].hp;
-    D_801FD700 = g_BattleEnemyBattlers[0].hp;
-    D_801FD6FE = g_BattleEnemyBattlers[0].ap;
+    g_SceneSavedRightDodaiHP  = g_BattleEnemyBattlers[1].hp;
+    g_SceneSavedLeftDodaiHP   = g_BattleEnemyBattlers[2].hp;
+    g_SceneSavedContestBossHP = g_BattleEnemyBattlers[0].hp;
+    g_SceneSavedContestBossAP = g_BattleEnemyBattlers[0].ap;
     return;
 }
 
@@ -452,10 +452,10 @@ alt_branch:
     Boss_SetCharacterId();
     Battle_EndToArea();
 fallback_step:
-    D_801FD702 = g_BattleEnemyBattlers[1].hp;
-    D_801FD6FC = g_BattleEnemyBattlers[2].hp;
-    D_801FD700 = g_BattleEnemyBattlers[0].hp;
-    D_801FD6FE = g_BattleEnemyBattlers[0].ap;
+    g_SceneSavedRightDodaiHP  = g_BattleEnemyBattlers[1].hp;
+    g_SceneSavedLeftDodaiHP   = g_BattleEnemyBattlers[2].hp;
+    g_SceneSavedContestBossHP = g_BattleEnemyBattlers[0].hp;
+    g_SceneSavedContestBossAP = g_BattleEnemyBattlers[0].ap;
 }
 
 /* func_800C292C */
@@ -536,7 +536,8 @@ MATCH static void Boss_SyncDodaiTiles(void) {
             Boss_SetDodaiTiles(0, 0);
         }
     }
-    D_801EB66E = Area_HeightSample(D_801EB664, D_801EB668);
+    g_BattleEnemyBattlers[0].pos.z.part.integer =
+        Area_HeightSample(g_BattleEnemyBattlers[0].pos.x.fixed, g_BattleEnemyBattlers[0].pos.y.fixed);
     COORD_INT(g_Game.members[0].pos.z) =
         Area_HeightSample(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed);
     if (g_Game.members[0].u.turn.action_flags.value & 2) {
@@ -584,7 +585,7 @@ Callback g_BossModeHandlers[12] = {
     Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact};
 
 /* D_800C2CDC */
-Callback g_BossClawScriptHandlers[3] = {Boss_RedirectClawTarget, Boss_DoNothing, Boss_DoNothing_800C19E0};
+Callback g_BossClawScriptHandlers[3] = {Boss_RedirectClawTarget, Boss_DoNothing, Boss_ClawScriptIdle2};
 
 /* D_800C2CE8 */
 Callback g_BossCawerModeHandlers[12] = {
@@ -593,7 +594,7 @@ Callback g_BossCawerModeHandlers[12] = {
     Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact};
 
 /* D_800C2D18 */
-Callback g_BossCawerScriptHandlers[3] = {Boss_RedirectCawerTarget, Boss_DoNothing_800C1B74, Boss_DoNothing_800C1B7C};
+Callback g_BossCawerScriptHandlers[3] = {Boss_RedirectCawerTarget, Boss_CawerScriptIdle1, Boss_CawerScriptIdle2};
 
 /* D_800C2D24 */
 Callback g_BossPatrioModeHandlers[12] = {
@@ -602,7 +603,7 @@ Callback g_BossPatrioModeHandlers[12] = {
     Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact};
 
 /* D_800C2D54 */
-Callback g_BossPatrioScriptHandlers[3] = {Boss_RedirectPatrioTarget, Boss_DoNothing_800C1CC8, Boss_DoNothing_800C1CD0};
+Callback g_BossPatrioScriptHandlers[3] = {Boss_RedirectPatrioTarget, Boss_PatrioScriptIdle1, Boss_PatrioScriptIdle2};
 
 /* D_800C2D60 */
 Callback g_BossDodaiModeHandlers[13] = {
@@ -616,9 +617,9 @@ Callback g_BossDodaiHitStepHandlers[6] = {Battle_EnemyEnterStep1,   Battle_Enemy
                                           Battle_EnemyUpdateRecoil, Boss_CollapseDodai,       Battle_EnemyRunHPChange};
 
 /* D_800C2DAC */
-Callback g_BossDodaiShakeStepHandlers[3] = {Boss_ShakeDodai, Boss_DoNothing_800C2064, Boss_DoNothing_800C206C};
+Callback g_BossDodaiShakeStepHandlers[3] = {Boss_ShakeDodai, Boss_DodaiShakeStepIdle1, Boss_DodaiShakeStepIdle2};
 /* D_800C2DB8 */
-Callback g_BossDodaiScriptHandlers[3]    = {Boss_ClearAction, Boss_PlayDodaiHitSE, Boss_DoNothing_800C210C};
+Callback g_BossDodaiScriptHandlers[3]    = {Boss_ClearAction, Boss_PlayDodaiHitSE, Boss_DodaiScriptIdle2};
 
 /* D_800C2DC4 */
 Cell2 g_BossDodaiTileOrigins[2] = {

@@ -26,9 +26,7 @@ extern ActorMovementCallback g_SceneJumpCallbacks[];
 extern u8 g_SceneRhapalaCells[];
 extern s8 (*g_SceneRhapalaHooks[])(void);
 /* D_801FE4E4 */
-extern u8 g_SceneSavedPartySize;
 /* D_801FE4EC */
-extern u8 g_SceneSavedBattleOrder[];
 
 /* func_801FCB80 */
 void Scene_SeedRhapalaActor(s32 script_id);
@@ -56,7 +54,7 @@ s8   Scene_CheckNever(s32 x, s32 y);
 s8   Scene_CheckRhapalaCell(s32 x, s32 y);
 void Scene_InitRhapalaChapter(void);
 void Scene_ModeEnterArea(void);
-void Scene_ModeIdle_801FCE10(void);
+void Scene_ActorIdleSlot0(void);
 void Scene_WyndiaCastleBegin(void);
 void Scene_BeginWyndiaCourt(void);
 void Scene_BeginCourtWalk(void);
@@ -74,7 +72,7 @@ s8   Scene_InitJumpMove(Actor* entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_d
 s8   Scene_FlyJumpMove(Actor* entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, u8 flags);
 s8   Scene_LandJumpMove(s32 entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, u8 flags);
 s32  Scene_CheckFlameChrysm(void);
-void Scene_ModeIdle_801FDE2C(void);
+void Scene_RhapalaHookIdle(void);
 s32  Scene_TriggerGenerator(void);
 s32  Scene_TriggerBeacon(void);
 void Party_LoadRyuMomo(void);
@@ -85,7 +83,7 @@ void Party_JoinMomo(void);
 void Party_JoinPeco(void);
 void Scene_JoinNina(void);
 void Party_LoadGarr(void);
-void Scene_JoinNina_801FE1D4(void);
+void Scene_JoinNinaSlot8(void);
 void Party_LoadNinaGarr(void);
 void Scene_RemoveRyuGarr(void);
 void Scene_RemoveRyuMomo(void);

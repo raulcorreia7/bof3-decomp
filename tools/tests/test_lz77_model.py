@@ -81,8 +81,8 @@ int main(int argc, char** argv) {
 }
 """
 UNITS = [
-    "src/engine/cd/lz77/lz77_decode_begin.c",
-    "src/engine/cd/lz77/lz77_decode_step.c",
+    "src/engine/cd/lz77/LZ77_DecodeBegin.c",
+    "src/engine/cd/lz77/LZ77_DecodeStep.c",
     "src/engine/slus/LZ77_CopyBytes.c",
 ]
 
@@ -164,7 +164,7 @@ def harness(tmp_path_factory: pytest.TempPathFactory) -> Path:
     seam = work / "seam.h"
     seam.write_text(
         "extern unsigned int test_lz77_ctx[16];\n"
-        "#define D_800327A0 ((EMIDecodeContext*)test_lz77_ctx)\n"
+        "#define g_LZ77DecodeContext ((EMIDecodeContext*)test_lz77_ctx)\n"
     )
     objs = []
     exe = work / "model"

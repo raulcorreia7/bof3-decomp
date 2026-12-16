@@ -15,7 +15,7 @@ extern u8       D_801F42C8[];
 extern u8       D_801F42CC[];
 extern u8       D_801F42D0[];
 extern u32      D_801F42D4[];
-extern Callback D_801F42DC[];
+extern Callback g_AreaWyndiaBasementSlideStepHandlers[];
 extern u8       D_801F4308[];
 extern u8       D_801F4334[];
 extern u8       D_801F4344[];
@@ -24,10 +24,10 @@ extern s8       D_801F4354[];
 extern u8       D_801F4364[];
 /* The six sprite words' low bytes, one per row. */
 extern u8       D_801F4370[];
-extern u16      D_801F5678[];
+extern u16      g_AreaWyndiaBasementCheeseMessages[];
 /* D_801F567C */
 extern Callback g_AreaSubStepHandlers[];
-extern u8       D_801F568C[2];
+extern u8       g_AreaWyndiaBasementTriggerFlags[2];
 
 /* Area_ToppleDrawTilted */
 /* Area_ToppleDrawTilted */
@@ -55,7 +55,7 @@ void Area_TintStart(void);
 void Area_TintSlide(void);
 
 void Area_AnswerSetupParty(void);
-void Area_AnswerSetupParty_801F3AA0(void);
+void Area_AnswerPartyAlt(void);
 void UI_MessageClearRequest(void);
 /* func_801F3B48 */
 void Area_AnswerGiveCheese(void);
@@ -63,7 +63,7 @@ void Area_AnswerTradeItems(void);
 void Area_AnswerMasterSubStep3(void);
 void Area_AnswerMasterSubStep5(void);
 void Area_AnswerComeAgain(void);
-void Area_AnswerComeAgain_801F3D78(void);
+void Area_AnswerComeAgainAlt(void);
 void UI_MessageClear(void);
 void Area_SetCameraZOffset(void);
 void Area_ResetCameraOffsetZ(void);

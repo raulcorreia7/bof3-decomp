@@ -770,7 +770,7 @@ MATCH void Scene_RunTeepoFight(void) {
                 break;
             }
             *index                   = 1;
-            D_80148660               = 1;
+            g_MenuDirectFormation    = 1;
             g_ScenarioState.sub_step = 23;
             break;
         }
@@ -779,7 +779,7 @@ MATCH void Scene_RunTeepoFight(void) {
                 break;
             }
             g_AreaDrawMode           = 4;
-            D_8014933F               = 0;
+            g_AreaBattleSortX        = 0;
             g_AreaCameraRefreshCount = 2;
             Scene_SetupParty(0xA);
             Game_BattleStartEncounter(TO_COORD_HALF(37), TO_COORD_HALF(39), 0x22);
@@ -848,7 +848,7 @@ MATCH void Scene_RunTeepoFight(void) {
 }
 
 /* func_801FB374 */
-MATCH void Scene_ModeIdle_801FB374(void) {
+MATCH void Scene_ModeIdleSlot9(void) {
 }
 
 /* Shared code, placed here for link order. */

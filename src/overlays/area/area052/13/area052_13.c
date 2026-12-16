@@ -67,7 +67,7 @@ MATCH static void Area_EffectRowDraw(AreaEffectRow* row) {
     SetPolyFT4(prim);
     PSX_SET_SEMI_TRANSPARENT(prim);
 
-    screen.vx = row->unk_10 >> 6;
+    screen.vx = row->z_depth >> 6;
     /* The row's four leading words are the projection input; retail copies them whole, and no
      * view type describes that prefix. */
     memcpy(&object, row, sizeof(object));
@@ -83,7 +83,7 @@ MATCH static void Area_EffectRowDraw(AreaEffectRow* row) {
     setClut(prim, 160, STAGE_PALETTE_Y + 3);
     setTPage(prim, TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 704, 256);
     setUV4(prim, 224, 48, 255, 48, 224, 79, 255, 79);
-    setRGB0(prim, row->unk_14, row->unk_14, row->unk_14);
+    setRGB0(prim, row->shade, row->shade, row->shade);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_FT4));
 }
 
@@ -98,12 +98,12 @@ MATCH static void Area_EffectRowsSpawn(void) {
         row = (AreaEffectRow*)Area_FindFreeWorkRow();
         if (row != NULL) {
             row->active      = 1;
-            row->unk_16      = 8;
+            row->life        = 8;
             row->pos.x.fixed = SELF(Actor)->pos.x.fixed + (rcos(angle) << 4);
             row->pos.y.fixed = SELF(Actor)->pos.y.fixed + (rsin(angle) << 4);
             row->pos.z.fixed = SELF(Actor)->pos.z.fixed;
-            row->unk_10      = 0x1800;
-            row->unk_14      = 0xC0;
+            row->z_depth     = 0x1800;
+            row->shade       = 0xC0;
         }
         angle += 256;
     }
@@ -140,10 +140,10 @@ MATCH static s32 Area_UpdateEffectRows(void) {
     for (i = 0; i < 16; i++) {
         if (row->active != 0) {
             Area_EffectRowDraw(row);
-            life = row->unk_16 - 1;
+            life = row->life - 1;
             row->pos.z.fixed += 0x3000;
-            row->unk_14 -= 0x18;
-            row->unk_16 = life;
+            row->shade -= 0x18;
+            row->life = life;
             if (life == 0) {
                 row->active = 0;
             }
@@ -265,10 +265,10 @@ MATCH static void Area_StepPartyToBridge(void) {
     AREA_STEP_PARTY_TO_BRIDGE(TO_COORD_HALF(104));
 }
 
-/* Area_StepPartyToBridge_801F3894 */
-/* Area_StepPartyToBridge_801F3894 */
+/* Area_StepBridge102 */
+/* Area_StepBridge102 */
 /* func_801F3894 */
-MATCH static void Area_StepPartyToBridge_801F3894(void) {
+MATCH static void Area_StepBridge102(void) {
     AREA_STEP_PARTY_TO_BRIDGE(TO_COORD_HALF(102));
 }
 
@@ -871,15 +871,9 @@ AreaDefRow g_AreaDefRows[2] = {
     {{6, 1, 1, 128},   g_AreaDefTarget1}
 };
 
-Callback g_AreaAreaScripts[9] = {Area_BlockCellsUnderActor,
-                                 Area_BlockShiftZ,
-                                 Area_BlockWrapConveyor,
-                                 Area_StepPartyToBridge,
-                                 Area_StepPartyToBridge_801F3894,
-                                 Area_ClearSceneFlag37,
-                                 Area_DumpSpawnBurstSmall,
-                                 Area_DumpSpawnBurstLarge,
-                                 Area_BlockShiftXBack};
+Callback g_AreaAreaScripts[9] = {Area_BlockCellsUnderActor, Area_BlockShiftZ,         Area_BlockWrapConveyor,
+                                 Area_StepPartyToBridge,    Area_StepBridge102,       Area_ClearSceneFlag37,
+                                 Area_DumpSpawnBurstSmall,  Area_DumpSpawnBurstLarge, Area_BlockShiftXBack};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,

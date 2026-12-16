@@ -16,6 +16,7 @@
 #include "game/records.h"
 
 #define CHARACTER_BLOCK_RECORDS 0x16
+#define CHAR_ID_SLOT_COUNT      12
 
 /* The block at its retail address; an image header declares g_WindowStyle. */
 #define CHARACTER_BLOCK         ((CharacterRoster*)&g_WindowStyle)
@@ -296,17 +297,20 @@ DECOMP_STATIC_ASSERT(Character_base_reprisal_chance, DECOMP_OFFSETOF(Character, 
 typedef struct CharacterRoster {
     u8 window_style; /* 0x00: the last argument of UI_WindowDraw */
     u8 pad_01[0x15];
-    u8 records[8][PARTY_RECORD_STRIDE]; /* 0x16: the Character rows */
+    u8 records[CHAR_INDEX_COUNT][PARTY_RECORD_STRIDE]; /* 0x16: the Character rows */
 } CharacterRoster;
 
 ASSERT_OFFSET(CharacterRoster, records, CHARACTER_BLOCK_RECORDS);
-ASSERT_SIZE(CharacterRoster, CHARACTER_BLOCK_RECORDS + 8 * PARTY_RECORD_STRIDE);
+ASSERT_SIZE(CharacterRoster, CHARACTER_BLOCK_RECORDS + CHAR_INDEX_COUNT * PARTY_RECORD_STRIDE);
 
-typedef struct MasterSkills {
-    u8 skill_levels[MASTER_SKILL_COUNT][2];
-} MasterSkills;
+/* Master skill grant: level threshold and the ability id taught. */
+typedef struct MasterSkill {
+    u8 level;
+    u8 ability;
+} MasterSkill;
 
-ASSERT_SIZE(MasterSkills, MASTER_SKILLS_STRIDE);
+ASSERT_OFFSET(MasterSkill, ability, 0x01);
+ASSERT_SIZE(MasterSkill, MASTER_SKILLS_STRIDE / MASTER_SKILL_COUNT);
 
 typedef struct MasterStats {
     s8 hp_bonus;

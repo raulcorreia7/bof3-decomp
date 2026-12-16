@@ -8,6 +8,7 @@
 #define FAIRY_JOB_COUNT            60
 #define FAIRY_JOB_STRIDE           0x8
 #define FAIRY_NAME_LENGTH          5
+#define FAIRY_STAT_COUNT           4
 #define FAIRY_ROOM_BYTES           0x40
 #define FAIRY_ROSTER_LIST_SIZE     0x14
 #define FAIRY_VILLAGE_UPDATE_COUNT 24
@@ -23,8 +24,8 @@
  * `COMMU02.EMI` at `0x2D900`; its runtime load mapping is unverified. */
 
 typedef struct Fairy {
-    u8 name[5];
-    u8 stats[4]; /* four stat bytes; the roles are unknown */
+    u8 name[FAIRY_NAME_LENGTH];
+    u8 stats[FAIRY_STAT_COUNT]; /* four stat bytes; the roles are unknown */
 } Fairy;
 
 ASSERT_SIZE(Fairy, FAIRY_STRIDE);
@@ -93,25 +94,6 @@ typedef struct FairyVillageUpdate {
 } FairyVillageUpdate;
 
 ASSERT_SIZE(FairyVillageUpdate, 0x2);
-
-/* The fairy-village scratch block (flush before g_Game). */
-typedef struct FairyVillageState {
-    u8                 roster_slots[0x14];  /* 0x00 - D_80145E30 */
-    u8                 roster_count;        /* 0x14 - D_80145E44 */
-    u8                 pad_15[3];           /* 0x15 */
-    u8                 active_list[0x14];   /* 0x18 - D_80145E48 */
-    u8                 pending_queue_count; /* 0x2C - g_FairyVillagePendingQueueCount */
-    u8                 update_count;        /* 0x2D - g_FairyVillageUpdateCount */
-    u8                 pad_2E[2];           /* 0x2E */
-    FairyVillageUpdate updates[24];         /* 0x30 - D_80145E60 */
-} FairyVillageState;
-
-ASSERT_OFFSET(FairyVillageState, roster_count, 0x14);
-ASSERT_OFFSET(FairyVillageState, active_list, 0x18);
-ASSERT_OFFSET(FairyVillageState, pending_queue_count, 0x2C);
-ASSERT_OFFSET(FairyVillageState, update_count, 0x2D);
-ASSERT_OFFSET(FairyVillageState, updates, 0x30);
-ASSERT_SIZE(FairyVillageState, 0x60);
 
 /* D_80145E30 */
 extern u8                 g_FairyDeathList[FAIRY_ROSTER_LIST_SIZE];

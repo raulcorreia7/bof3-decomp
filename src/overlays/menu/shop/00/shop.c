@@ -32,9 +32,9 @@ MATCH void Menu_SelectScreen(void) {
     if (index < 0) {
         g_MenuStep.step = D_80148698 + 2;
     } else {
-        pond            = &g_Actors[index];
-        g_MenuStep.step = pond->args[0] + 2;
-        D_80148699      = pond->args[1];
+        pond             = &g_Actors[index];
+        g_MenuStep.step  = pond->args[0] + 2;
+        g_ShopStockParam = pond->args[1];
         SELF_SET(pond);
     }
     count = 0;
@@ -58,7 +58,7 @@ MATCH void Menu_SelectScreen(void) {
     g_MenuStep.state    = 0;
     g_MenuSelectValue   = 6;
     g_MenuStateSlot4    = 0;
-    D_8018E7CC          = (u8*)&g_GameShopStock[D_80148699];
+    g_ShopActiveStock   = (u8*)&g_GameShopStock[g_ShopStockParam];
 }
 
 /* ACTOR_SIZE-byte work-area slots; the full record type belongs to emi/etc/game/00. */
@@ -109,14 +109,15 @@ MATCH void Shop_OpenSlideIn(void) {
     s32 result;
 
     Shop_InitMainPanels();
-    g_MenuSelectValue = 6;
-    D_801E6058        = 0;
+    g_MenuSelectValue  = 6;
+    g_ShopHasEquipment = 0;
     g_MenuPhaseState += 1;
-    for (index = 0; index < D_8018E7CC[0]; index++) {
+    for (index = 0; index < g_ShopActiveStock[0]; index++) {
         offset = index * 2;
-        result = Item_GetIcon(*(D_8018E7CC + offset + 1), *(D_8018E7CC + offset + 2)) - ITEM_TYPE_FISHING_LURE;
-        if ((*(D_8018E7CC + offset + 1) != 0) && ((result & BYTE_MASK) >= ITEM_FISHING_GEAR_COUNT)) {
-            D_801E6058 = 1;
+        result =
+            Item_GetIcon(*(g_ShopActiveStock + offset + 1), *(g_ShopActiveStock + offset + 2)) - ITEM_TYPE_FISHING_LURE;
+        if ((*(g_ShopActiveStock + offset + 1) != 0) && ((result & BYTE_MASK) >= ITEM_FISHING_GEAR_COUNT)) {
+            g_ShopHasEquipment = 1;
             break;
         }
     }
@@ -131,12 +132,12 @@ MATCH void Shop_OpenWait(void) {
 
     *p = val;
     if (val == 0) {
-        D_801E606C       = 0;
-        D_801E603C       = 0;
-        D_801E6040       = 0;
-        *p               = 0;
-        g_MenuSelectRow  = 0;
-        g_MenuStep.state = 0;
+        g_ShopSellOnlyMode  = 0;
+        D_801E603C          = 0;
+        g_ShopCommandCursor = 0;
+        *p                  = 0;
+        g_MenuSelectRow     = 0;
+        g_MenuStep.state    = 0;
         g_MenuStep.sub_step += 1;
     }
 }
@@ -151,15 +152,15 @@ MATCH void Shop_RunCommandChoice(void) {
 /* func_801D12FC */
 MATCH void Shop_SelectBuyOrSell(void) {
     u16* pad  = &g_PadStates[0].pressed;
-    s8*  mode = (s8*)&D_801E6040;
+    s8*  mode = (s8*)&g_ShopCommandCursor;
 
     D_80148624 = 1;
-    D_80148340 = (s8)D_801E6040 + 0x46;
-    D_80148628 = D_8014837C + ((s8)D_801E6040 * 0x30) + 4;
+    D_80148340 = (s8)g_ShopCommandCursor + 0x46;
+    D_80148628 = D_8014837C + ((s8)g_ShopCommandCursor * 0x30) + 4;
     D_8014862A = D_8014837E + 4;
     if (INPUT_REPEATED(*pad, (PADLright | PADLleft)) & (PADLright | PADLleft)) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
-        D_801E6040 ^= 1;
+        g_ShopCommandCursor ^= 1;
     }
     if (*pad & g_InputMasks[MENU_INPUT_CONFIRM]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
@@ -197,7 +198,7 @@ MATCH void Shop_BuyOpen(void) {
     u8* step;
 
     HOOK_FUNC_VOID(HOOK_FUNC_SHOP_OPEN_BUY);
-    if (D_801E6058 != 0) {
+    if (g_ShopHasEquipment != 0) {
         MenuPanelTask* panel;
 
         /* FAKE: an unset panel live at the loop head fixes retail's temp registers; pure C best 73 differing rows. */
@@ -222,11 +223,11 @@ MATCH void Shop_BuyOpen(void) {
     g_UIPanelTasks[8].active                = 1;
     g_UIPanelTasks[8].panel                 = 7;
     g_UIPanelTasks[8].mode                  = 7;
-    g_UIPanelTasks[8].state                 = D_801E6058 != 0 ? 2 : 3;
+    g_UIPanelTasks[8].state                 = g_ShopHasEquipment != 0 ? 2 : 3;
     g_UIPanelTasks[8].v.stock.dimmed        = 0;
     g_ShopStockIndex                        = 0;
     g_UIPanelTasks[8].v.stock.price_percent = g_ShopPricePercent;
-    D_80148470                              = D_8018E7CC;
+    D_80148470                              = g_ShopActiveStock;
     step                                    = &g_MenuStep.state;
     (*step)++;
 }
@@ -243,7 +244,7 @@ MATCH void Shop_BuyChooseItem(void) {
     MenuPanelTask* panel;
     MenuPanelTask* panels;
 
-    entry                            = D_8018E7CC + g_ShopStockIndex * 2;
+    entry                            = g_ShopActiveStock + g_ShopStockIndex * 2;
     g_ShopItemCategory               = entry[1];
     i                                = 0;
     choice                           = entry[2];
@@ -263,16 +264,16 @@ MATCH void Shop_BuyChooseItem(void) {
         g_UIPanelTasks[21].active = 1;
         g_UIPanelTasks[21].pos.vx = (u16)g_UIPanelTasks[8].pos.vx + 4;
         g_UIPanelTasks[21].pos.vy = (u16)g_UIPanelTasks[8].pos.vy + g_ShopStockIndex * 0xD + 0xA;
-        D_80148644                = D_8018E7CC;
+        D_80148644                = g_ShopActiveStock;
     }
     input = INPUT_REPEATED(g_PadStates[0].pressed, (PADLup | PADLdown));
     old   = g_ShopStockIndex;
     if (input & PADLup) {
         if ((g_ShopStockIndex = old - 1) < 0) {
-            g_ShopStockIndex = *D_8018E7CC - 1;
+            g_ShopStockIndex = *g_ShopActiveStock - 1;
         }
     } else if (input & PADLdown) {
-        if ((g_ShopStockIndex = old + 1) > (s8)*D_8018E7CC - 1) {
+        if ((g_ShopStockIndex = old + 1) > (s8)*g_ShopActiveStock - 1) {
             g_ShopStockIndex = 0;
         }
     }
@@ -281,7 +282,7 @@ MATCH void Shop_BuyChooseItem(void) {
     }
     g_UIPanelTasks[8].v.stock.cursor = g_ShopStockIndex;
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
-        pick               = D_8018E7CC + g_ShopStockIndex * 2;
+        pick               = g_ShopActiveStock + g_ShopStockIndex * 2;
         g_ShopItemCategory = pick[1];
         g_ShopItemId       = pick[2];
         g_ShopItemCount    = 1;
@@ -338,7 +339,7 @@ MATCH void Shop_BuyChooseCount(void) {
     value                            = panel[-1].pos.vx;
     g_UIPanelTasks[9].pos.vx         = value;
     D_80148480                       = g_ShopItemCount;
-    D_80148494                       = D_8018E7CC;
+    D_80148494                       = g_ShopActiveStock;
     g_UIPanelTasks[9].mode           = 8;
     g_UIPanelTasks[8].v.stock.dimmed = 1;
     y                                = panel[-1].pos.vy;
@@ -419,7 +420,7 @@ MATCH void Shop_BuyConfirm(void) {
             *zenny -= g_ShopItemPrice * g_ShopItemCount;
             Item_Add(g_ShopItemCategory, g_ShopItemId, g_ShopItemCount, 0);
             stock = Item_GetIcon(g_ShopItemCategory, g_ShopItemId);
-            if (D_801E6058 != 0 && g_ShopItemCategory != 0 && ((u32)((stock - 0xA) & BYTE_MASK) >= 2)) {
+            if (g_ShopHasEquipment != 0 && g_ShopItemCategory != 0 && ((u32)((stock - 0xA) & BYTE_MASK) >= 2)) {
                 *toggle          = 1;
                 g_MenuPhaseState = g_MenuPhaseState + 1;
             } else {
@@ -533,7 +534,7 @@ MATCH void Shop_BuyChooseMember(void) {
             g_UIPanelTasks[6].v.member.order = D_80148656;
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
             g_UIPanelTasks[20].active = 0;
-            D_801E6054                = 0;
+            g_ShopAccessorySlotCursor = 0;
             g_MenuSelectValue         = 5;
             g_MenuPhaseState += 1;
         } else {
@@ -560,14 +561,14 @@ MATCH void Shop_BuyEquip(void) {
     index                     = selection;
     g_UIPanelTasks[21].active = 1;
     g_UIPanelTasks[21].pos.vx = g_UIPanelTasks[6].pos.vx + 6;
-    paged                     = D_801E6054 - 1;
+    paged                     = g_ShopAccessorySlotCursor - 1;
     row_y                     = (index + paged) * 0xD + 0x1A;
     g_UIPanelTasks[21].pos.vy = g_UIPanelTasks[6].pos.vy + row_y;
     input                     = INPUT_REPEATED(g_PadStates[0].pressed, (PADLup | PADLdown));
     if (index - 1 == 4) {
         D_80148340 = 0x4C;
         if (input & (PADLup | PADLdown)) {
-            D_801E6054 ^= 1;
+            g_ShopAccessorySlotCursor ^= 1;
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
         }
     } else {
@@ -578,7 +579,7 @@ MATCH void Shop_BuyEquip(void) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
         cursor = &D_80148656;
         Shop_Equip(g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][(s8)*cursor]],
-                   (selection + (D_801E6054 + 0xFF)) & BYTE_MASK, g_ShopItemId);
+                   (selection + (g_ShopAccessorySlotCursor + 0xFF)) & BYTE_MASK, g_ShopItemId);
         Char_RebuildStats(&g_SaveData.characters[g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][(s8)*cursor]]]);
         g_MenuPhaseState += 1;
     } else if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CANCEL]) {
@@ -767,7 +768,7 @@ MATCH void Shop_SellChooseItem(void) {
                 g_ShopStockIndex   = selected_cursor;
                 g_ShopItemCountMax = g_ItemCategoryCounts[g_ShopItemCategory][(s8)selected_cursor];
                 g_ShopItemCount    = 1;
-                g_ShopItemPrice    = Shop_GetSellPrice(g_ShopItemCategory, g_ShopItemId, D_801E606C);
+                g_ShopItemPrice    = Shop_GetSellPrice(g_ShopItemCategory, g_ShopItemId, g_ShopSellOnlyMode);
                 counter            = &g_MenuPhaseState;
                 *counter           = *counter + 1;
                 return;
@@ -800,7 +801,7 @@ MATCH void Shop_SellChooseCount(void) {
     g_UIPanelTasks[10].v.sale.category = g_ShopItemCategory;
     g_UIPanelTasks[10].v.sale.item_id  = g_ShopItemId;
     g_UIPanelTasks[10].v.sale.count    = g_ShopItemCount;
-    g_UIPanelTasks[10].flags           = D_801E606C;
+    g_UIPanelTasks[10].flags           = g_ShopSellOnlyMode;
     input                              = INPUT_REPEATED(g_PadStates[0].pressed, INPUT_DIRECTIONAL);
     previous                           = g_ShopItemCount;
     if (input & PADLleft) {
@@ -946,21 +947,21 @@ MATCH void Shop_SellOnlyOpen(void) {
     D_80148430 = SCREEN_WIDTH;
     D_80148432 = 0x3E;
     p -= 14 * sizeof(MenuPanelTask);
-    *p         = 1;
-    D_8014842D = 7;
-    D_8014842E = 9;
-    D_8014842F = 2;
-    D_80148436 = 0;
-    D_80148437 = 0;
-    D_80148438 = 0;
-    D_80148439 = 0xFF;
-    D_80148434 = 3;
-    D_80148435 = 0;
-    D_8014843C = 0;
-    D_8014843E = 0;
-    D_801E6058 = 0;
-    D_801E606C = 1;
-    counter    = &g_MenuStep.sub_step;
+    *p                 = 1;
+    D_8014842D         = 7;
+    D_8014842E         = 9;
+    D_8014842F         = 2;
+    D_80148436         = 0;
+    D_80148437         = 0;
+    D_80148438         = 0;
+    D_80148439         = 0xFF;
+    D_80148434         = 3;
+    D_80148435         = 0;
+    D_8014843C         = 0;
+    D_8014843E         = 0;
+    g_ShopHasEquipment = 0;
+    g_ShopSellOnlyMode = 1;
+    counter            = &g_MenuStep.sub_step;
     *counter += 2;
     g_MenuStep.state = 0;
 }
@@ -1019,8 +1020,8 @@ MATCH static void Shop_PickPricePercent(u16* result_code) {
         }
     }
     if ((Item_VitalHas(VITAL_ITEM_FLIER) & BYTE_MASK) != 0) {
-        /* Unsigned compare matches retail's range test on the narrowed byte. */
-        if ((u32)(D_80148699 - 6) < 2) {
+        /* Flier grants a 30% discount at both Genmel shops (equipment and items). */
+        if ((u32)(g_ShopStockParam - SHOP_GENMEL_EQUIPMENT) < 2) {
             *result_code = 0x46;
         }
     }
