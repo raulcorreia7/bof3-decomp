@@ -48,9 +48,9 @@ ASSERT_SIZE(FishingShopOverlayHeader, 0xc);
 extern const FishingShopOverlayHeader g_FishingShopHeader;
 /* The trades of every pond, indexed by the ids of g_FishingShopStock; the area image owns them. */
 /* D_801E2F7C */
-extern FishingTrade                   g_FishingTrades[];
+extern ManilloTrade                   g_FishingTrades[MANILLO_TRADE_ROW_COUNT];
 /* The trade ids each pond offers, by g_GameEntryFacing, GAME_NONE after the last; the area image owns them. */
-extern u8                             g_FishingShopStock[][FISHING_SHOP_STOCK_COUNT];
+extern ManilloStock                   g_FishingShopStock[MANILLO_SHOP_COUNT];
 
 /* func_800F7094 */
 void Fishing_ShopDrawItemIcon(s32 x, s32 y, s32 item_id, s32 category, u8 selected);
