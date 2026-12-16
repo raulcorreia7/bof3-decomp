@@ -4,8 +4,6 @@
 #include "hooks/runtime.h"
 #include "hooks/viewport.h"
 
-#define AREA_TILE_CORNER_SLOTS (1 + QUAD_VERTEX_COUNT)
-
 /* Maps a map cell (x, y) through the rotated isometric cell grid into (row, col), returning early if out of bounds. */
 #define AREA_CELL_GRID_COORDS(x, y, x_origin, dx, dy, row, col, next, one, ret_stmt) \
     (dx)  = (x) - (x_origin);                                                        \

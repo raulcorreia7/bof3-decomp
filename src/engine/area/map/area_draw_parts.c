@@ -2,13 +2,10 @@
 #include "engine/slus/slus.h"
 #include "hooks/viewport.h"
 
-#define SCENE_SPRITE_PAD_BYTES       2
-#define SCENE_SPRITE_THRESHOLD_COUNT 2
-#define SCENE_SPRITE_FRAME_PAD_BYTES 8
-#define PALETTE_TINT_DELTA_COUNT     4
-#define CELL_WRITE_PAD_WORDS         2
-#define MOVE_ENTRY_PAD_BYTES         3
-#define AREA_RECT_HEADER_PAD_BYTES   2
+#define PALETTE_TINT_DELTA_COUNT   4
+#define CELL_WRITE_PAD_WORDS       2
+#define MOVE_ENTRY_PAD_BYTES       3
+#define AREA_RECT_HEADER_PAD_BYTES 2
 
 /* Draws the textured quads in part_list: builds the local position and rotation vectors, then per 0x18-byte part pushes the GTE matrix, rotates the part, emits a POLY_FT4 with four packed texture coordinates and appends it with the part's draw mode. */
 /* func_80157358 */
