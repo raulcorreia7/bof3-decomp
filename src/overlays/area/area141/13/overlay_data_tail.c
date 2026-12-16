@@ -1,3 +1,3 @@
 #include "area141_13.h"
 
-u8 D_801F4E60[1] = {0x09};
+u8 g_AreaRyuDreamTailByte[1] = {0x09};
