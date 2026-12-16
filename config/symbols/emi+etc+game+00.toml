@@ -904,9 +904,12 @@ g_EncounterAverageHeight = { addr = 0x801CD954, type = "s32", size = 0x4, source
 Shop_DispatchStep = { addr = 0x801D0EA0, type = "func", alias = true, source = "Runs the shop step handler selected by the menu step byte g_MenuStep.step from D_801E5144." }
 Menu_DispatchStep = { addr = 0x801D1740, type = "func", source = "Runs the menu step handler selected by the menu step byte g_MenuStep.step from D_801EC35C." }
 Fishing_ActorUpdate = { addr = 0x801D2978, type = "func", source = "Runs the fishing actor's init and update states." }
+Fishing_SpawnFish = { addr = 0x801DE1C0, type = "func", alias = true }
 Fishing_RunFrame = { addr = 0x801E0BD0, type = "func", alias = true, source = "Defined in world00/area030/04; runs the pond scene per-frame update chain (fish, camera, actors, scene draw); called by the fishing mode steps" }
 Fishing_RunShopStep = { addr = 0x801E0C20, type = "func", alias = true, source = "Defined in world00/area030/04; calls Fishing_ShopUpdate as step 3 of g_GameFishingStepHandlers" }
 Fishing_RunSceneFrame = { addr = 0x801E0C40, type = "func", alias = true, source = "Defined in world00/area030/04; runs the pond scene update and draw without the fish update; called while the engine waits for an archive or a window effect" }
+Menu_RunConfigStep = { addr = 0x801E1680, type = "func", alias = true }
+Fairy_RollType8Labels = { addr = 0x801F03D0, type = "func", alias = true }
 Fairy_RunCommu01Scene = { addr = 0x801F16BC, type = "func", source = "Runs the commu01 scene's steps: g_FairyCommu01StepHandlers indexed by g_SceneEventStep. Entry 14 of the game's own scene event table g_SceneEvents; the definition is in emi/etc/commu00/00." }
 Fairy_RunGiftScene = { addr = 0x801F18BC, type = "func", source = "Runs the fairy gift event's steps: g_FairyGiftStepHandlers indexed by g_SceneEventStep. Entry 21 of g_SceneEvents; the definition is in emi/etc/commu00/00." }
 Fairy_RunExploreReward = { addr = 0x801F1B8C, type = "func", source = "Runs the fairy explore-reward event's steps: g_FairyExploreRewardStepHandlers indexed by g_SceneEventStep. Entry 22 of g_SceneEvents; the definition is in emi/etc/commu00/00." }
@@ -915,10 +918,6 @@ Fairy_RunCommu03Scene = { addr = 0x801F1F9C, type = "func", source = "Runs the c
 Fairy_RunCommu04Scene = { addr = 0x801F2020, type = "func", source = "Runs the commu04 scene's steps: g_FairyCommu04StepHandlers indexed by g_SceneEventStep. Entry 25 of g_SceneEvents; the definition is in emi/etc/commu00/00." }
 Fairy_RunCommu05Scene = { addr = 0x801F228C, type = "func", source = "Runs the commu05 scene's steps: g_FairyCommu05StepHandlers indexed by g_SceneEventStep. Entry 26 of g_SceneEvents; the definition is in emi/etc/commu00/00." }
 Fishing_ShowLocation = { addr = 0x801F2C38, type = "func", alias = true, source = "Prints the fish listed for the player position from g_FishingBestCatch with UI_MessageStartArea, steps D_801448EC from 0 to 1, and clears it when the message closes (area overlay entry)." }
-# Readable names live in the owning headers
-# (src/engine/game/00/game_00.h); a row exists only for a type:func
-# boundary or a sized data-table label.
-# .data tables of the GAME.EMI entry-0 overlay.
 g_Scenario18Handlers = { addr = 0x801F6D58, type = "ScenarioHandlers", size = 0x14, source = "The ScenarioHandlers record of scenario 18: g_ScenarioHandlers[18] points at it." }
 g_Scenario18RunHandlers = { addr = 0x801F6D80, type = "Callback", size = 0x4, alias = true, source = "The 1-entry run callback table of scenario 18: g_ScenarioRunHandlers[18] points at it." }
 g_Scenario18DispatchHandlers = { addr = 0x801F6D84, type = "Callback", size = 0x4, alias = true, source = "The 1-entry dispatch callback table of scenario 18: g_ScenarioDispatchHandlers[18] points at it." }
@@ -978,3 +977,7 @@ g_Scenario10RunHandlers = { addr = 0x801FE9B0, type = "Callback", size = 0x18, a
 g_Scenario10DispatchHandlers = { addr = 0x801FE9C8, type = "Callback", size = 0x10, alias = true, source = "The 4-entry dispatch callback table of scenario 10: g_ScenarioDispatchHandlers[10] points at it." }
 g_Scenario08RunHandlers = { addr = 0x801FE9CC, type = "Callback", size = 0x1C, alias = true, source = "The 7-entry run callback table of scenario 08: g_ScenarioRunHandlers[8] points at it." }
 g_Scenario08DispatchHandlers = { addr = 0x801FE9E8, type = "Callback", size = 0x4, alias = true, source = "The 1-entry dispatch callback table of scenario 08: g_ScenarioDispatchHandlers[8] points at it." }
+# Readable names live in the owning headers
+# (src/engine/game/00/game_00.h); a row exists only for a type:func
+# boundary or a sized data-table label.
+# .data tables of the GAME.EMI entry-0 overlay.
