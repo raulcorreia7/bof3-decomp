@@ -552,9 +552,7 @@ extern const ScreenOrigin         g_UIPresetPanelOrigins[UI_PRESET_PANEL_ORIGIN_
 /* D_8017F960 */
 extern const WindowTextRow        g_UIPresetRowLayouts[UI_PRESET_ROW_LAYOUT_COUNT];
 /* D_8017F962 */
-FAKE_ALIAS_DECL(
-    PanelRowWindow g_UIPresetRowOffsets
-        [UI_PRESET_ROW_LAYOUT_COUNT]); /* non-const +2 view keeps GCC 2.7.2 prologue scheduling in UI_MessageDrawPresetCursor */
+extern PanelRowWindow             g_UIPresetRowOffsets[UI_PRESET_ROW_LAYOUT_COUNT];
 extern StoredEncounterZone        g_AreaEncounterZones[MAP_ZONE_COUNT];
 /* D_80181164 */
 extern StoredEncounterZone* const g_EncounterZones[MAP_ZONE_LIST_COUNT];
