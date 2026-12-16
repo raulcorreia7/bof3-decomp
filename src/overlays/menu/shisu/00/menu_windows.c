@@ -2,15 +2,12 @@
 #include "shisu_00.h"
 #include "hooks/gameplay.h"
 
-void Menu_DrawCharacterPortrait(u16 sprite_x, u16 sprite_y, u8 atlas_index, u8 shade_mode);
-
 /* Shared code, placed here for link order. */
 #include "overlays/menu/shared/Menu_DrawCharacterWindow.inc.c"
 
 /* Shared code, placed here for link order. */
 #include "overlays/menu/shared/Menu_DrawStatPanels.inc.c"
 
-s32         Char_GetExpForLevel(s32 character, s32 level);
 static void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 color);
 
 /* func_801D4158 */

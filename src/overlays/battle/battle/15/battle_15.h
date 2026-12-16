@@ -669,7 +669,7 @@ FAKE_ALIAS_DECL(u8 g_BattleTarget_nv);
 FAKE_ALIAS_DECL(u16 g_BattleLevelShown);
 /* D_801463D8 */
 /* g_BattleChoicePanel, g_BattleGeneRowBase, g_BattleGeneComboCursor, g_BattleGeneComboRowBase, and D_80148594..D_801485BE live in include/menu/panel.h. */
-FAKE_ALIAS_DECL(u8* D_801485D8);
+FAKE_ALIAS_DECL(u8* g_BattleEquipPanelItems);
 FAKE_ALIAS_DECL(volatile u8 g_MenuSelectValue);
 /* Proven game-RAM base for battle state (0x80140000). Battle_ResetPartyStats already
  * references it through a local extern of this exact type. */
@@ -1372,5 +1372,8 @@ static inline void Battle_InitCommandGridSprite(void) {
     SELF(PartyMember)->active_flags = 0x80;
     SELF(PartyMember)->clut_select  = 0x1B;
 }
+
+void Menu_DrawInventoryWindow(MenuPanelTask* task);
+void Menu_DrawEquipChoiceWindow(MenuPanelTask* task);
 
 #endif
