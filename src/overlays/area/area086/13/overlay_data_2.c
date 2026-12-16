@@ -64,6 +64,7 @@ void* g_AreaFreighterScripts[7] ALIGNED(4) = {(void*)((u8*)D_801F3664 + 0x3B8), 
                                               (void*)((u8*)D_801F3664 + 0x3C8), (void*)((u8*)D_801F3664 + 0x3D4),
                                               (void*)((u8*)D_801F3664 + 0x3F4), (void*)((u8*)D_801F3664 + 0x404),
                                               (void*)((u8*)D_801F3664 + 0x40C)};
+/* D_801F3A90 */
 u8    g_AreaFreighterScripts14Stream[456] ALIGNED(4) = {
     0x33, 0x07, 0x05, 0x08, 0x01, 0x00, 0x02, 0x00, 0x03, 0x07, 0x05, 0x08, 0x04, 0x03, 0x05, 0x00, 0xA0, 0x00, 0x0D,
     0x00, 0x00, 0x00, 0x00, 0x82, 0x28, 0x0D, 0x0C, 0x00, 0x09, 0x80, 0x83, 0xA2, 0x2E, 0x0E, 0x35, 0x00, 0x00, 0xD9,
@@ -95,10 +96,12 @@ u8* g_AreaFreighterScripts14[8] = {
     (u8*)g_AreaFreighterScripts14Stream + 0x10, (u8*)g_AreaFreighterScripts14Stream + 0x3C,
     (u8*)g_AreaFreighterScripts14Stream + 0x54, (u8*)g_AreaFreighterScripts14Stream + 0x70,
     (u8*)g_AreaFreighterScripts14Stream + 0xF8, (u8*)g_AreaFreighterScripts14Stream + 0x170};
+/* D_801F3C78 */
 u8  g_AreaFreighterCameraScriptStream[20] ALIGNED(4) = {0xA1, 0x01, 0xA1, 0x07, 0xF3, 0x04, 0x2B, 0x07, 0x80, 0xD9,
                                                         0xA2, 0xEF, 0xEF, 0x00, 0x00, 0x00, 0xEF, 0x00, 0x00, 0x00};
 /* D_801F3C8C */
 u8* g_AreaFreighterCameraScripts[1]                  = {(u8*)g_AreaFreighterCameraScriptStream};
+/* D_801F3C90 */
 u8  g_AreaFreighterSetupChain[12] ALIGNED(4) = {0xD0, 0x00, 0xFF, 0xFF, 0xD0, 0x08, 0x80, 0x05, 0xFF, 0x00, 0x00, 0x00};
 /* D_801F3C9C */
 u8* g_AreaFreighterSetupLists[1]             = {(u8*)g_AreaFreighterSetupChain};

@@ -828,9 +828,11 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaAreaScripts,
                        NULL};
 
+/* D_801F4C70 */
 u16 g_AreaContestRowPickMessages[6] = {65535, 65535, 65535, 65535, 65535, 65535};
 
 /* D_801F4C7C */
 Callback g_AreaSubStepHandlers[2] = {Area_ContestStartShake, Area_ContestStepShake};
 
+/* D_801F4C84 */
 s8 g_AreaContestShakeOffsets[16] = {-1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0};

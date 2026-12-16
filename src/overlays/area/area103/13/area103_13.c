@@ -967,9 +967,11 @@ MATCH static void Area_ZubloStartEvent2CSelection8(void) {
     g_SaveData.scene_event.selection = 8;
 }
 
+/* D_801F5934 */
 Callback g_AreaZubloSpiralModeHandlers[4] = {Area_ZubloSpiralStart, Area_ZubloSpiralRise, Area_ZubloSpiralFade,
                                              Area_ClearActor};
 
+/* D_801F5944 */
 u8 g_AreaZubloRingSoundBankFlags[4] = {0, 0, 0, 0};
 
 /* D_801F5948 */
@@ -982,6 +984,7 @@ Callback g_AreaZubloSceneStepHandlers[16] = {
     Area_ZubloSceneSettle,        Area_ZubloSceneEnd,       Area_ZubloBeatStart,  Area_ZubloBeatWaitCue,
     Area_ZubloBeatCount,          Area_ZubloBeatWaitBattle, Area_ZubloBeatSettle, Area_ZubloSceneClose};
 
+/* D_801F5994 */
 LightPillarQuad g_AreaZubloLightPillarQuads[16] = {
     {{0, 0, 0, 64},    1, {4, 0},   6 },
     {{0, 0, 64, 64},   0, {5, 1},   7 },

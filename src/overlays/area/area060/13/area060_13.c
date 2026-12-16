@@ -139,10 +139,13 @@ MATCH static void Area_BridgeSetWalkFlag(void) {
     g_GameFlags |= 0x2000;
 }
 
+/* D_801F3330 */
 Callback g_AreaBridgeBackdropStepHandlers[2] = {Area_BridgeBackdropStart, Area_BridgeDrawBackdrop};
 
+/* D_801F3338 */
 u16 g_AreaBridgeBackdropStopsX[6] = {0, 60, 160, 260, 320, 0};
 
+/* D_801F3344 */
 u8 g_AreaBridgeBackdropStopsY[8] = {90, 87, 85, 87, 90, 0, 0, 5};
 
 u8 g_AreaExits[24] = {45, 71, 65, 0, 0, 28, 0, 25, 0, 4, 4, 0, 45, 36, 87, 0, 0, 34, 0, 57, 0, 4, 4, 0};

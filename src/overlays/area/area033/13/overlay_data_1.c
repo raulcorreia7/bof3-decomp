@@ -50,6 +50,7 @@ AreaLoad g_AreaLoad = {
     NULL,
 };
 
+/* D_801F4EA4 */
 WorldMapMessageRow g_AreaYraalBeforeNueWorldMapMessages[WORLD_MAP_MESSAGE_ROWS] = {
     {{8, 5, 5, 5, 5, 5, 5, 5, 13, 5, 5, 5, 5, 5, 5, 5}},
     {{96, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6}},

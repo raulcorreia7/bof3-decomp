@@ -451,6 +451,8 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaAreaScripts,
                        NULL};
 
+/* D_801F3DF0 */
 Callback g_AreaEygnockRoadGlideModeHandlers[2] = {Area_GlideStart, Area_GlideStep};
 
+/* D_801F3DF8 */
 s8 g_AreaEygnockRoadGlideStepOffsets[16] = {-1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0};

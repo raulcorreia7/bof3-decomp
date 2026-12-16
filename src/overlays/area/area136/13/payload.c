@@ -1,5 +1,6 @@
 #include "area136_13.h"
 
+/* D_801F3424 */
 u8 g_AreaBoostCounterActorSelections[24] = {0, 0, 44, 0, 40, 38, 18, 32, 38, 0, 0, 0,
                                             0, 0, 44, 0, 48, 44, 18, 38, 38, 0, 0, 0};
 
@@ -402,6 +403,8 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
 /* D_801F43F8 */
 u16 g_AreaAnswerScriptMessages[2] = {0xFFFF, 11};
 
+/* D_801F43FC */
 u16 g_AreaBoostCounterChoiceMessages[2] = {65535, 11};
 
+/* D_801F4400 */
 u8 g_AreaBoostCounterWalkLimits[2] = {34, 71};

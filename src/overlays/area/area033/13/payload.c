@@ -1,6 +1,7 @@
 #include "area033_13.h"
 
 /* The world-map entry keys: g_GameEntryAreaId and the script mode it selects. */
+/* D_801F4CB0 */
 WorldMapKey g_AreaYraalBeforeNueWorldMapKeys[6] = {
     {0x0017, 0x08, 0x00},
     {0x0008, 0x06, 0x00},

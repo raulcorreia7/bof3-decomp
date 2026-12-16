@@ -656,6 +656,8 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaAreaScripts,
                        NULL};
 
+/* D_801F4C10 */
 Callback g_AreaWyndiaCastleShakeModeHandlers[2] = {Area_CastleStartShake, Area_CastleStepShake};
 
+/* D_801F4C18 */
 s8 g_AreaWyndiaCastleShakeOffsets[16] = {-1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0};

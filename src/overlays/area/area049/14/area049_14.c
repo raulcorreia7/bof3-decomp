@@ -304,6 +304,7 @@ MATCH static void Area_ConfirmInteract6(void) {
     AREA_INTERACT_CONFIRM(6);
 }
 
+/* D_801F398C */
 u8 g_AreaPlantActorSelections[12] = {0, 0, 40, 0, 40, 38, 18, 32, 32, 0, 0, 0};
 
 u8 g_AreaExits[96] = {78, 34, 65, 0, 0,   40, 0, 49, 1, 4, 4, 0, 38, 41, 49,  0, 0,   12, 0, 93, 0, 2, 17, 0,
@@ -1097,6 +1098,7 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        &g_AreaSteps[2],
                        NULL};
 
+/* D_801F5CD4 */
 u16 g_AreaPlantChoiceMessages[2] = {179, 180};
 
 /* D_801F5CD8 */
