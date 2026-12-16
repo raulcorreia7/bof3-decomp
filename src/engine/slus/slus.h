@@ -457,9 +457,9 @@ extern sptr   g_AreaGridActors[AREA_GRID_ACTOR_CAPACITY];
 /* D_801486A0 */
 extern u8     g_SndBankSE[SND_BANK_COUNT][SND_SE_BANK_BYTES];
 /* D_80148A04 */
-extern u16    g_SndBgmVolumeA;
+extern u16    g_SndBGMVolumeA;
 /* D_80148A06 */
-extern u16    g_SndBgmVolumeB;
+extern u16    g_SndBGMVolumeB;
 /* D_80148A0C */
 extern u16    g_SndReservedVolumeLeft;
 /* D_80148A0E */

@@ -30,8 +30,8 @@ MATCH void SND_Init(void) {
     SND_SeqInstallFuncs();
     D_8018B410      = 0xFFFF;
     D_8018B414      = 3;
-    g_SndBgmVolumeA = 0x7FF;
-    g_SndBgmVolumeB = 0x7FF;
+    g_SndBGMVolumeA = 0x7FF;
+    g_SndBGMVolumeB = 0x7FF;
     D_8018B418      = 0x7FF;
     D_8018B41A      = 0x7FF;
     voice           = &g_SndReservedVoiceAttr.voice;
@@ -217,8 +217,8 @@ MATCH void SND_SeqSetVolume(s32 group, s16 sequence, s16 left_volume, s16 right_
     u16 vA;
     u16 vB;
 
-    vA         = g_SndBgmVolumeA;
-    vB         = g_SndBgmVolumeB;
+    vA         = g_SndBGMVolumeA;
+    vB         = g_SndBGMVolumeB;
     D_8018B418 = vA;
     D_8018B41A = vB;
     SsSepSetVol(g_SelectionEffectVoices[group & HALF_MASK], sequence, left_volume, right_volume);
