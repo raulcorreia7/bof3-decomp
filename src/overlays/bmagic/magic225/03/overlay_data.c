@@ -4,7 +4,7 @@
 PORT(const)
 Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] ALIGNED(4) = {(Callback)BMagic_TemptationFlashUpdate};
 /* D_801F038C */
-RGBU8 g_BMagicTemptationGlowColors[BMAGIC_TEMPTATION_GLOW_COLOR_COUNT] ALIGNED(4) = {
+RGBU8    g_BMagicTemptationGlowColors[BMAGIC_TEMPTATION_GLOW_COLOR_COUNT] ALIGNED(4) = {
     {6, 2, 0},
     {6, 6, 0},
     {0, 4, 0},

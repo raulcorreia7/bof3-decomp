@@ -16,10 +16,10 @@ Callback g_SceneCounterStepHandlers[SCENA12_COUNTER_STEP_HANDLERS_COUNT] = {Scen
 
 /* D_801FD198 */
 PORT(const)
-Callback g_SceneActorModeHandlers[SCENE_ACTOR_MODE_HANDLER_COUNT] = {Scene_BeamStart, Scene_BeamUpdate,
-                                                                     Scene_ClearActor};
+Callback         g_SceneActorModeHandlers[SCENE_ACTOR_MODE_HANDLER_COUNT] = {Scene_BeamStart, Scene_BeamUpdate,
+                                                                             Scene_ClearActor};
 /* D_801FD1A4 */
-ScenarioHandlers g_Scenario12Handlers                             = {
+ScenarioHandlers g_Scenario12Handlers                                     = {
     Scene_RunFrame,
     Scene_DispatchActor,
     Scene_Scenario12TestStepTrigger,
