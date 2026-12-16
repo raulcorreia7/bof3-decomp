@@ -178,7 +178,7 @@ enum {
     EXCEPTION_HEX_FORMAT_BYTES     = 8,
     SYS_MISSING_FILE_TEXT_BYTES    = 16,
     SYS_FILE_ID_FORMAT_BYTES       = 20,
-    SLUS_8014AAB8_WORDS            = 4,
+    SLUS_RODATA_PAD_WORDS          = 4,
     DEFAULT_INPUT_MASK_COUNT       = SAVE_INPUT_MASK_COUNT + 1,
     UI_MESSAGE_SPEED_COUNT         = 4,
     UI_MESSAGE_CHOICE_MOTION_COUNT = 26,
@@ -518,7 +518,7 @@ extern const EmiRingSteps          g_EmiRingSteps;
 extern const char                  g_SysMissingFileText[SYS_MISSING_FILE_TEXT_BYTES];
 /* D_80149FAC */
 extern const char                  g_SysFileIdFormat[SYS_FILE_ID_FORMAT_BYTES];
-extern const u32                   D_8014AAB8[SLUS_8014AAB8_WORDS];
+extern const u32                   D_8014AAB8[SLUS_RODATA_PAD_WORDS];
 extern u8                          D_8016432C;
 /* D_8017F44C */
 extern const char                  g_SlusBuildStamp[SLUS_BUILD_STAMP_BYTES];

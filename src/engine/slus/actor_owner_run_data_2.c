@@ -251,9 +251,9 @@ const Vec2U8 g_UIPanelOrigins[UI_PANEL_ORIGIN_BANKS][UI_PANEL_ORIGIN_COUNT] = {
     {{0x64, 0xAA}, {0x64, 0x5D}, {0x64, 0x18}, {0x10, 0x18}, {0xB8, 0x18}, {0x10, 0xAA}, {0xB8, 0xAA}, {0x00, 0x00}},
 };
 
-#define SLUS_GAP_8017F92C_HALVES 2
+#define BUNDLE_OPCODE_PAD_HALVES 2
 
-static const u16 s_gap_8017F92C[SLUS_GAP_8017F92C_HALVES] = {
+static const u16 s_gap_8017F92C[BUNDLE_OPCODE_PAD_HALVES] = {
     0x0000,
     0x0000,
 };

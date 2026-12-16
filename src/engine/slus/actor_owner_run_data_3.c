@@ -1,3 +1,4 @@
+#include "engine/slus/slus.h"
 #include "audio/bgm.h"
 #include "common/facing.h"
 #include "common/geometry.h"
@@ -108,6 +109,7 @@ enum {
     AREA_MUSIC_LIST_LONG_BYTES  = 12
 };
 
+/* D_80181BDC */
 static const ScriptEntry s_CharScripts[CHAR_SCRIPT_COUNT] = {
     {0x0040, 0x00, 0x00},
     {0x0040, 0x01, 0x01},
