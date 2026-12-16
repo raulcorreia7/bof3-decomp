@@ -372,12 +372,7 @@ typedef union AreaBundleRecordWord {
         u16 hi;
     } half;
 
-    struct {
-        u8 b0;
-        u8 b1;
-        u8 count;
-        u8 op;
-    } bytes;
+    AreaMapListHeader header;
 } AreaBundleRecordWord;
 
 /* Mirrors bit 0 of g_ScenarioState.flags_01 into g_AreaSceneScriptActive, walks the bundle's opcode list g_AreaMapBundle.opcode_list_offset through the g_BundleOpcodes handlers (opcode = low six bits of byte +3, byte +2 the stride), marks the palette dirty via Area_PaletteCycle, then walks g_AreaMapBundle.object_list_28 through Area_ApplyCellPatches; both stop at a zero terminator. */
@@ -598,8 +593,8 @@ MATCH void Area_BundleRunRecords(void) {
     if ((g_AreaDrawFlags & AREA_DRAW_CELL_LAYERS) != 0) {
         record = (AreaBundleRecordWord*)(AREA_MAP_BYTES + g_AreaMapBundle.record_list_offset * 4);
         while (record->word != 0) {
-            g_BundleRecordOpcodes[record->bytes.op & 0x7F]((u8*)record);
-            record += record->bytes.count;
+            g_BundleRecordOpcodes[record->header.opcode & 0x7F]((u8*)record);
+            record += record->header.size;
         }
     }
 }
@@ -815,20 +810,21 @@ MATCH void Area_UpdateLayerRects(void* obj) {
 MATCH void Area_CellIndex(void) {
     /* FAKE: unused frame, 8 bytes. */
     FAKE_STACK_PADS(u8, 8);
-    s16* table_base;
-    s16* value;
-    s16* cell;
-    u8*  record;
-    u8*  table;
-    s32  origin_x;
-    s32  origin_y;
-    s32  row_offset;
-    s32  column_offset;
-    s32  row;
-    s32  column;
-    s32  dy;
-    uptr base;
-    u16  record_index;
+    s16*               table_base;
+    s16*               value;
+    s16*               cell;
+    u8*                record;
+    AreaMapCellHeader* cell_header;
+    u8*                table;
+    s32                origin_x;
+    s32                origin_y;
+    s32                row_offset;
+    s32                column_offset;
+    s32                row;
+    s32                column;
+    s32                dy;
+    uptr               base;
+    u16                record_index;
 
     table_base = (s16*)&g_AreaCellGrid;
     for (row = 0; row < AREA_CELL_GRID_ROWS; row++) {
@@ -852,10 +848,11 @@ MATCH void Area_CellIndex(void) {
             /* FAKE: Reuse v1 for the x delta, difference and adjusted column. */
             FAKE_REG(sptr, difference, "v1");
             s32 raw_row;
-            difference = record[1] - origin_x;
-            dy         = record[0] - origin_y;
-            raw_row    = difference + dy;
-            difference = difference - dy;
+            cell_header = (AreaMapCellHeader*)record;
+            difference  = cell_header->x_01 - origin_x;
+            dy          = cell_header->y_00 - origin_y;
+            raw_row     = difference + dy;
+            difference  = difference - dy;
             if (((u32)raw_row < AREA_CELL_GRID_ROWS) && ((u32)difference < AREA_CELL_GRID_ROWS)) {
                 {
                     s32 row_delta;
@@ -896,7 +893,7 @@ MATCH void Area_CellIndex(void) {
                     *cell      = difference;
                 }
             }
-            record += *(u16*)(record + 2) * 4;
+            record += cell_header->words_02 * 4;
         } while (*(u32*)record != 0);
     }
 }
