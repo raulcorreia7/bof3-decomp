@@ -335,14 +335,7 @@ MATCH static void Battle_SetAbilityTargetSide(void) {
     u16 type;
 
     type = g_BattleActorTurn->command.id;
-    if ((g_Abilities[type].targeting_flags & ABILITY_TARGET_FLAG_OPPONENT) != 0) {
-        g_BattleActorTurn->command.target = BATTLE_TARGET_ENEMY_SIDE;
-    } else {
-        g_BattleActorTurn->command.target = BATTLE_TARGET_PARTY_SIDE;
-    }
-    g_Battle.ui_mode         = 1;
-    g_InputRepeatButtons     = 0;
-    g_Battle.selection_latch = 1;
+    BATTLE_INIT_TARGET_SIDE((g_Abilities[type].targeting_flags & ABILITY_TARGET_FLAG_OPPONENT) != 0);
 }
 
 /* func_80097DC0 */
@@ -447,20 +440,20 @@ MATCH void Battle_OpenChoicePanel(void) {
 }
 
 /* D_800B43D4 */
-Callback g_BattleAbilityCommandStepHandlers[17] = {Battle_UpdateAbilityCommandMode,
-                                                   Battle_ChooseAbility,
-                                                   Battle_ResetAbilitySelection,
-                                                   Battle_RouteAbilityTarget,
-                                                   Battle_UpdateAbilityCommandSubstate,
-                                                   Battle_UpdateExamineCommandMode,
-                                                   Battle_ShowAbilityMessage,
-                                                   Battle_SetCommandType,
-                                                   Battle_SetCommandId,
-                                                   Battle_SelectAbilityEnemyTarget,
-                                                   Battle_SelectAbilityPartyTarget,
-                                                   Battle_ResetSelectionLatch,
-                                                   Battle_SetPhaseStep,
-                                                   Battle_SetAbilityTargetSide,
-                                                   Battle_ToggleAbilityTargetSide,
-                                                   Battle_ResetSelectionLatch,
-                                                   Battle_SetPhaseStep};
+Callback g_BattleAbilityCommandStepHandlers[BATTLE_ABILITY_COMMAND_STEP_COUNT] = {Battle_UpdateAbilityCommandMode,
+                                                                                  Battle_ChooseAbility,
+                                                                                  Battle_ResetAbilitySelection,
+                                                                                  Battle_RouteAbilityTarget,
+                                                                                  Battle_UpdateAbilityCommandSubstate,
+                                                                                  Battle_UpdateExamineCommandMode,
+                                                                                  Battle_ShowAbilityMessage,
+                                                                                  Battle_SetCommandType,
+                                                                                  Battle_SetCommandId,
+                                                                                  Battle_SelectAbilityEnemyTarget,
+                                                                                  Battle_SelectAbilityPartyTarget,
+                                                                                  Battle_ResetSelectionLatch,
+                                                                                  Battle_SetPhaseStep,
+                                                                                  Battle_SetAbilityTargetSide,
+                                                                                  Battle_ToggleAbilityTargetSide,
+                                                                                  Battle_ResetSelectionLatch,
+                                                                                  Battle_SetPhaseStep};

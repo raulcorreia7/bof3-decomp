@@ -82,23 +82,15 @@ MATCH static void Battle_ConfirmAttack(void) {
 
 /* func_80096E90 */
 MATCH static void Battle_CancelAttack(void) {
-    SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
-    g_UIPanelTasks[3].state = 1u;
-    g_UIPanelTasks[2].state = 1u;
-    Battle_ShowMessage(g_BattleMessageSlot);
-    g_Battle.selection_latch = 0u;
-
-    g_Battle.phase.step     = 2u;
-    g_Battle.phase.sub_step = 0u;
-    g_Battle.ui_step        = 0u;
-    g_Battle.ui_mode        = 0u;
+    Battle_CancelCommandTarget();
+    g_Battle.ui_mode = 0u;
 }
 
 /* D_800B43B8 */
-Callback g_BattleAttackCommandStepHandlers[7] = {Battle_ShowAttackName,
-                                                 Battle_UpdateAttackCommandMode,
-                                                 Battle_StartAttackTarget,
-                                                 Battle_SelectAttackEnemyTarget,
-                                                 Battle_SelectAttackPartyTarget,
-                                                 Battle_ConfirmAttack,
-                                                 Battle_CancelAttack};
+Callback g_BattleAttackCommandStepHandlers[BATTLE_ATTACK_COMMAND_STEP_COUNT] = {Battle_ShowAttackName,
+                                                                                Battle_UpdateAttackCommandMode,
+                                                                                Battle_StartAttackTarget,
+                                                                                Battle_SelectAttackEnemyTarget,
+                                                                                Battle_SelectAttackPartyTarget,
+                                                                                Battle_ConfirmAttack,
+                                                                                Battle_CancelAttack};
