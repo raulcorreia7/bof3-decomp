@@ -33,7 +33,7 @@
 #define MAP_ZONE_COUNT        666                 /* records in g_AreaEncounterZones */
 #define MAP_ZONE_LIST_COUNT   200                 /* lists in g_EncounterZones, one per map index */
 /* The tone a record reader looked up last. */
-#define SE_TONE(vab_header)   MEM_PTR(VagAtr, g_SndVABToneOffset + (vab_header))
+#define SE_TONE(vab_header)   MEM_PTR(VagAtr, g_VABToneOffset + (vab_header))
 #define g_SceneRecord         (*(RecordKey*)&g_ScenarioState)
 
 /* Kept: as an inline the row literal folds into `addiu` where retail shifts first (instruction 4 differs in 4 of 4 members); the member also returns from inside. */
@@ -94,7 +94,7 @@
     tone                  = (se_records)[record + 2] >> 4;                                                           \
     g_SndSELayer0Tone     = tone;                                                                                    \
     g_SndSERetrigger      = (se_records)[record + 2] & EMI_SE_COMPARE_MASK;                                          \
-    g_SndVABToneOffset    = VAB_PROGRAM_OFFSET(program) + VAB_TONE_TABLE + g_VABToneOffsets[tone];                   \
+    g_VABToneOffset       = VAB_PROGRAM_OFFSET(program) + VAB_TONE_TABLE + g_VABToneOffsets[tone];                   \
     g_SndSELayer0Note     = SE_TONE((tones))->min;                                                                   \
     g_SndSELayer0Fine     = SE_TONE((tones))->shift;                                                                 \
     g_SndSELayer0Pan      = SE_TONE((tones))->pan;                                                                   \
@@ -111,7 +111,7 @@
                 g_SndSELayer3Tone    = g_SndSELayer0Tone + g_SndSELayers;                                            \
                 g_SndSELayer3Note    = g_SndSELayer0Note;                                                            \
                 g_SndSELayer3Fine    = g_SndSELayer0Fine;                                                            \
-                g_SndVABToneOffset =                                                                                 \
+                g_VABToneOffset =                                                                                    \
                     VAB_PROGRAM_OFFSET(g_SndSELayer3Program) + VAB_TONE_TABLE + g_VABToneOffsets[g_SndSELayer3Tone]; \
                 g_SndSELayer3VolumeL  = SE_TONE((tones))->vol;                                                       \
                 g_SndSELayer3VolumeR  = SE_TONE((tones))->vol;                                                       \
@@ -125,7 +125,7 @@
                 g_SndSELayer2Tone    = g_SndSELayer0Tone + g_SndSELayers;                                            \
                 g_SndSELayer2Note    = g_SndSELayer0Note;                                                            \
                 g_SndSELayer2Fine    = g_SndSELayer0Fine;                                                            \
-                g_SndVABToneOffset =                                                                                 \
+                g_VABToneOffset =                                                                                    \
                     VAB_PROGRAM_OFFSET(g_SndSELayer2Program) + VAB_TONE_TABLE + g_VABToneOffsets[g_SndSELayer2Tone]; \
                 g_SndSELayer2VolumeL  = SE_TONE((tones))->vol;                                                       \
                 g_SndSELayer2VolumeR  = SE_TONE((tones))->vol;                                                       \
@@ -139,7 +139,7 @@
                 g_SndSELayer1Tone    = g_SndSELayer0Tone + g_SndSELayers;                                            \
                 g_SndSELayer1Note    = g_SndSELayer0Note;                                                            \
                 g_SndSELayer1Fine    = g_SndSELayer0Fine;                                                            \
-                g_SndVABToneOffset =                                                                                 \
+                g_VABToneOffset =                                                                                    \
                     VAB_PROGRAM_OFFSET(g_SndSELayer1Program) + VAB_TONE_TABLE + g_VABToneOffsets[g_SndSELayer1Tone]; \
                 g_SndSELayer1VolumeL  = SE_TONE((tones))->vol;                                                       \
                 g_SndSELayer1VolumeR  = SE_TONE((tones))->vol;                                                       \
@@ -658,7 +658,7 @@ extern u16                         g_SndSERecord;
 /* D_8018B408 */
 extern u16                         g_SndSEBank;
 /* D_8018B40C */
-extern u16                         g_SndVABToneOffset;
+extern u16                         g_VABToneOffset;
 extern s32                         D_8018B410;
 extern s32                         D_8018B414;
 extern u16                         D_8018B418;
