@@ -678,8 +678,6 @@ extern s8                      D_8018E98C;
 extern u32                     D_80190C60; /* end of the BSS stup2 clears */
 /* D_801C83D8 */
 extern ActorModeCallback       g_ActorModeHandlers[ACTOR_MODE_COUNT];
-extern u8*                     g_ItemCategoryIds[ITEM_CATEGORY_COUNT];
-extern u8*                     g_ItemCategoryCounts[ITEM_CATEGORY_COUNT];
 /* Ability elements and flags share a 16-bit mask in this image. */
 /* Not volatile: 37 matched SLUS readers keep the pointer in a register across a block (SYS_ProjectPanelQuads at +0xBC), and a volatile cell adds a reload there. */
 extern u8                      D_801F2C18;

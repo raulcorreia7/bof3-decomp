@@ -126,6 +126,7 @@ include/game/game.h:g_GameGatherModeHandlers
 include/game/game.h:g_GameLeaderSwitchStepHandlers
 include/game/game.h:g_GameMenuRunStepHandlers
 include/game/game.h:g_GameMenuStepHandlers
+include/game/game.h:g_GameModeHandlers
 include/game/game.h:g_GameSceneCameraStepHandlers
 include/game/game.h:g_GameShisuStepHandlers
 include/game/game.h:g_GameShopStepHandlers

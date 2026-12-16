@@ -2,6 +2,10 @@
 #include "common/facing.h"
 #include "common/geometry.h"
 #include "sys/cd_format.h"
+#include "game/character.h"
+#include "game/records.h"
+#include "scenario/party.h"
+#include "slus/data.h"
 #include "sys/loader_tail.h"
 
 /* Route, step and lookup tables of the resident executable. */

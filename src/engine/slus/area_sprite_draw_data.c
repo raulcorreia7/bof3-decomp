@@ -1,3 +1,5 @@
+#include "slus/exports.h"
+
 /* D_80149800 */
 const char g_LogoExePath[LOGO_EXE_PATH_SIZE] = "\\LOGO\\LOGO.EXE;1\0\0\0\0";
 
