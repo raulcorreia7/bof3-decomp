@@ -1,3 +1,4 @@
+#include "area021_13.h"
 #include "common.h"
 
 /* Loader-verified payload id: 52 + area. */
