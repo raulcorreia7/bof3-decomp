@@ -4,6 +4,8 @@
 #include "hooks/runtime.h"
 #include "hooks/viewport.h"
 
+#define AREA_TILE_CORNER_SLOTS (1 + QUAD_VERTEX_COUNT)
+
 /* Maps a map cell (x, y) through the rotated isometric cell grid into (row, col), returning early if out of bounds. */
 #define AREA_CELL_GRID_COORDS(x, y, x_origin, dx, dy, row, col, next, one, ret_stmt) \
     (dx)  = (x) - (x_origin);                                                        \
@@ -173,7 +175,7 @@ typedef union AreaTileCorner {
 
 /* func_80155560 */
 MATCH void Area_ApplyTileToQuad(u32 part_word, POLY_FT4* prim, s32 mode) {
-    AreaTileCorner uv[5];
+    AreaTileCorner uv[AREA_TILE_CORNER_SLOTS];
     s32*           rect;
     AreaMapBundle* bundle;
     POLY_FT4*      poly;
