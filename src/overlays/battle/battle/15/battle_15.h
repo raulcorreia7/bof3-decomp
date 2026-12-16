@@ -450,14 +450,16 @@ extern u8          g_BattleLearnOddsPeco[];
 extern u16         g_BattleAttackSounds[2][7];
 /* D_800B5108 */
 extern Callback    g_BattleLoadScriptedEncounterHandlers[];
-/* D_800B65F8 */
-extern PORT(const) BattleSelection g_BattleSelections[];
+#define BATTLE_STAT_CHANGE_COUNT       4
+#define BATTLE_EFFECT_ACTOR_MODE_COUNT 4
+#define BATTLE_PANEL_UV_BYTES          36
+
 /* D_800B6BF0 */
-extern u8                 g_BattleStatChangeStats[4];
+extern u8                 g_BattleStatChangeStats[BATTLE_STAT_CHANGE_COUNT];
 /* D_800B6BF4 */
-extern Callback           g_BattleEffectActorModeHandlers[4];
+extern Callback           g_BattleEffectActorModeHandlers[BATTLE_EFFECT_ACTOR_MODE_COUNT];
 /* D_800B6C04 */
-extern u8                 g_BattlePanelUV[];
+extern u8                 g_BattlePanelUV[BATTLE_PANEL_UV_BYTES];
 /* D_800B6C28 */
 extern u8                 s_BattleCellRowCount[8];
 /* D_800B6C30 */
@@ -581,8 +583,6 @@ extern u8   D_80148656;
  * references it through a local extern of this exact type. */
 /* Handle ring slot array: one u32 per 8-byte record (Battle_GeneEditPickRow writes
  * g_BattleMessages[(g_BattleMessageWriteIndex - 1) & 0xF].text). */
-extern u8*  g_ItemCategoryIds[];
-extern u8*  g_ItemCategoryCounts[];
 extern char g_MenuInventoryCountFormat[];
 /* D_801CAF13: g_Abilities[ABILITY_QUAKE].power as a direct symbol for Battle_UseAngler. */
 FAKE_ALIAS_DECL(u8 g_QuakeAbilityPower);
