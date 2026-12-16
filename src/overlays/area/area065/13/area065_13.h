@@ -20,7 +20,6 @@ extern Callback       g_AreaSubStepHandlers[4];
 extern u8             g_AreaMomoTowerWorldMapHUDSpriteCells[88];
 /* D_801F5308 */
 extern WorldMapMarker g_AreaMomoTowerWorldMapHUDMarkers[6];
-extern Callback       g_AreaFlockModeHandlers[AREA_FLOCK_MODE_COUNT];
 
 /* The value of area update step in the shared Area_Update body. */
 

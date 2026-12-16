@@ -1,13 +1,13 @@
 #ifndef OVERLAY_AREA_WORLD_CLOUD_H
 #define OVERLAY_AREA_WORLD_CLOUD_H
 
-#define WORLD_CLOUD_VARIANT_COUNT 4
-#define WORLD_CLOUD_LAYER_COUNT   2
+#define WORLD_CLOUD_CORNER_COUNT 4
+#define WORLD_CLOUD_LAYER_COUNT  2
 
 /* The texture window of an image's cloud layer, indexed by layer width (0 or 1). */
 typedef struct WorldCloudTexture {
-    u8 u_origin[WORLD_CLOUD_VARIANT_COUNT];
-    u8 v_origin[WORLD_CLOUD_VARIANT_COUNT];
+    u8 u_origin[WORLD_CLOUD_CORNER_COUNT];
+    u8 v_origin[WORLD_CLOUD_CORNER_COUNT];
     u8 cell_size[WORLD_CLOUD_LAYER_COUNT];
 } WorldCloudTexture;
 

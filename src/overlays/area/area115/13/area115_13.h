@@ -24,7 +24,6 @@ extern u8
 #define AREA_HUD_SPRITE_CELLS g_AreaDaunaWorldMapHUDSpriteCells
 extern WorldMapMarker g_AreaDaunaWorldMapHUDMarkers[AREA_HUD_MARKER_COUNT];
 #define AREA_HUD_MASK_TABLE g_AreaDaunaWorldMapHUDMarkers
-extern Callback g_AreaFlockModeHandlers[AREA_FLOCK_MODE_COUNT];
 extern Callback g_AreaMode2ModeHandlers[2];
 
 /* func_801F35BC */
