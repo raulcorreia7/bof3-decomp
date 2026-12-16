@@ -1,14 +1,21 @@
 #include "engine/slus/slus.h"
 
-static u16 g_SndXACueStream0[20];
-static u16 g_SndXACueStream1[896];
-static u16 g_SndXACueStream2[22];
+enum {
+    SND_XA_CUE_STREAM0_COUNT     = 20,
+    SND_XA_CUE_STREAM1_COUNT     = 896,
+    SND_XA_CUE_STREAM2_COUNT     = 22,
+    CHAR_MASTER_MOD_SCRIPT_BYTES = 48
+};
+
+static u16 g_SndXACueStream0[SND_XA_CUE_STREAM0_COUNT];
+static u16 g_SndXACueStream1[SND_XA_CUE_STREAM1_COUNT];
+static u16 g_SndXACueStream2[SND_XA_CUE_STREAM2_COUNT];
 
 /* clang-format off */
 /* Resident-executable variables and tables 0x801821E0..0x80183B78; widths follow the loads and stores of the consumers, no field meaning is proven. */
 
 /* D_801821E0 */
-u16 g_VABProgramOffsets[4] = {
+u16 g_VABProgramOffsets[VAB_PROGRAM_OFFSET_COUNT] = {
     0x0000,
     0x0200,
     0x0400,
@@ -16,7 +23,7 @@ u16 g_VABProgramOffsets[4] = {
 };
 
 /* D_801821E8 */
-u16 g_VABToneOffsets[80] = {
+u16 g_VABToneOffsets[VAB_TONE_OFFSET_COUNT] = {
     0x0000, 0x0020, 0x0040, 0x0060, 0x0080, 0x00A0, 0x00C0, 0x00E0, 0x0100, 0x0120, 0x0140, 0x0160, 0x0180, 0x01A0,
     0x01C0, 0x01E0, 0x0200, 0x0220, 0x0240, 0x0260, 0x0280, 0x02A0, 0x02C0, 0x02E0, 0x0300, 0x0320, 0x0340, 0x0360,
     0x0380, 0x03A0, 0x03C0, 0x03E0, 0x0400, 0x0420, 0x0440, 0x0460, 0x0480, 0x04A0, 0x04C0, 0x04E0, 0x0500, 0x0520,
@@ -26,7 +33,7 @@ u16 g_VABToneOffsets[80] = {
 };
 
 /* Level of one sound-effect volume step, descending in 0x100 strides from 0x3FFF to 0x000F. */
-u16 g_SndVolumeLevels[80] = {
+u16 g_SndVolumeLevels[SND_VOLUME_LEVEL_COUNT] = {
     0x3FFF, 0x3FFF, 0x3EFF, 0x3DFF, 0x3CFF, 0x3BFF, 0x3AFF, 0x39FF,
     0x38FF, 0x37FF, 0x36FF, 0x37FF, 0x34FF, 0x33FF, 0x32FF, 0x31FF,
     0x30FF, 0x2FFF, 0x2EFF, 0x2DFF, 0x2CFF, 0x2BFF, 0x2AFF, 0x29FF,
@@ -44,9 +51,9 @@ static u16 s_gap_80182328 = 0;
 s8 g_SndSEFirstPlayFlag = 0;
 
 /* D_8018232C */
-uptr g_SndSEReaders[SND_BANK_COUNT] = {
-    (uptr)SND_SEReadBank0, (uptr)SND_SEReadBank1, (uptr)SND_SEReadBank2, (uptr)SND_SEReadBank3,
-    (uptr)SND_SEReadBank4, (uptr)SND_SEReadBank5, (uptr)SND_SEReadBank6,
+Callback g_SndSEReaders[SND_BANK_COUNT] = {
+    SND_SEReadBank0, SND_SEReadBank1, SND_SEReadBank2, SND_SEReadBank3,
+    SND_SEReadBank4, SND_SEReadBank5, SND_SEReadBank6,
 };
 
 /* D_80182348 */
@@ -185,17 +192,17 @@ u32 g_SndXAStreamSlots[SND_XA_STREAM_COUNT] = {
 };
 
 /* D_8018323C */
-uptr g_SndXACues[SND_XA_STREAM_COUNT] = {
-    (uptr)g_SndXACueStream0,
-    (uptr)g_SndXACueStream1,
-    (uptr)g_SndXACueStream2,
+u16* g_SndXACues[SND_XA_STREAM_COUNT] = {
+    g_SndXACueStream0,
+    g_SndXACueStream1,
+    g_SndXACueStream2,
 };
 
 /* D_80183248 */
-uptr g_EmiEntryTypes[11] = {
-    (uptr)EMI_LoadToRam, (uptr)EMI_LoadCompressed, (uptr)EMI_LoadCompressed,  (uptr)EMI_LoadToVRAM,
-    (uptr)EMI_ReadToc,     (uptr)EMI_ReadToc,      (uptr)EMI_VABLoadHeader, (uptr)EMI_VABLoadBody,
-    (uptr)EMI_LoadSE, (uptr)EMI_LoadSequence, (uptr)EMI_LoadSequence,
+Callback g_EmiEntryTypes[EMI_ENTRY_TYPE_COUNT] = {
+    EMI_LoadToRam, EMI_LoadCompressed, EMI_LoadCompressed,  EMI_LoadToVRAM,
+    EMI_ReadToc,   EMI_ReadToc,        EMI_VABLoadHeader,   EMI_VABLoadBody,
+    EMI_LoadSE,    EMI_LoadSequence,   EMI_LoadSequence,
 };
 
 /* The handler of each XA state, in XAState order. */
@@ -213,13 +220,13 @@ Callback g_SndXAStateHandlers[SND_XA_STATE_COUNT] = {
 };
 
 /* Cue sector offsets of XA stream 2; a value with bit 15 set ends a group. */
-static u16 g_SndXACueStream2[22] = {
+static u16 g_SndXACueStream2[SND_XA_CUE_STREAM2_COUNT] = {
     0x8000, 0x0047, 0x8000, 0x003F, 0x8000, 0x003D, 0x8000, 0x003C, 0x8000, 0x002A, 0x0000, 0x0000,
     0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
 };
 
 /* Cue sector offsets of XA stream 1. */
-static u16 g_SndXACueStream1[896] = {
+static u16 g_SndXACueStream1[SND_XA_CUE_STREAM1_COUNT] = {
     0x0000, 0x0017, 0x002C, 0x0043, 0x0059, 0x0070, 0x0085, 0x009F, 0x00B7, 0x00CD, 0x00E3, 0x00F8,
     0x010E, 0x0125, 0x013A, 0x0151, 0x0163, 0x0179, 0x0190, 0x01A5, 0x01B9, 0x01CE, 0x01E4, 0x01FB,
     0x0212, 0x0225, 0x023D, 0x0252, 0x0269, 0x027C, 0x0290, 0x02A5, 0x02BB, 0x02CE, 0x02E2, 0x02F8,
@@ -298,27 +305,47 @@ static u16 g_SndXACueStream1[896] = {
 };
 
 /* Cue sector offsets of XA stream 0. */
-static u16 g_SndXACueStream0[20] = {
+static u16 g_SndXACueStream0[SND_XA_CUE_STREAM0_COUNT] = {
     0x0000, 0x007E, 0x0120, 0x0168, 0x01B3, 0x0233, 0x0282, 0x82CE, 0x0307, 0x8000, 0x13B5, 0x8000,
     0x005A, 0x8000, 0x13BC, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
 };
 
 /* Per-master level-up stat modifier scripts executed by Char_ApplyMaster (op, s8 delta pairs ending at MASTER_MOD_END). */
 /* D_801839EC */
-static u32 s_CharMasterModScripts[12] = {
-    0xFE0C0509, 0x0000000E, 0x000EFF00, 0x050C0A09, 0x000E050D, 0x000EFB0C,
-    0x02080105, 0x0000000E, 0x000E030B, 0x01070300, 0x000E0108, 0x000E0A0C,
+static u8 s_CharMasterModScripts[CHAR_MASTER_MOD_SCRIPT_BYTES] ALIGNED(4) = {
+    MASTER_MOD_SURPRISE_CHANCE, 5, MASTER_MOD_EVASION, 0xFE, MASTER_MOD_END, 0, 0, 0,
+    RES_INDEX_FIRE, 0xFF, MASTER_MOD_END, 0,
+    MASTER_MOD_SURPRISE_CHANCE, 10, MASTER_MOD_EVASION, 5, MASTER_MOD_ACCURACY, 5, MASTER_MOD_END, 0,
+    MASTER_MOD_EVASION, 0xFB, MASTER_MOD_END, 0,
+    RES_INDEX_HOLY, 1, RES_INDEX_DEATH, 2, MASTER_MOD_END, 0, 0, 0,
+    MASTER_MOD_CRITICAL_CHANCE, 3, MASTER_MOD_END, 0,
+    RES_INDEX_FIRE, 3, RES_INDEX_STATUS, 1, RES_INDEX_DEATH, 1, MASTER_MOD_END, 0,
+    MASTER_MOD_EVASION, 10, MASTER_MOD_END, 0,
 };
 
 /* D_80183A1C */
-uptr g_CharMasterModifiers[MASTER_COUNT] = {
-    0x00000000, (uptr)s_CharMasterModScripts,     (uptr)&s_CharMasterModScripts[2], (uptr)&s_CharMasterModScripts[3], (uptr)&s_CharMasterModScripts[5], 0x00000000,
-    0x00000000, (uptr)&s_CharMasterModScripts[6], 0x00000000,           0x00000000,           (uptr)&s_CharMasterModScripts[8], 0x00000000,
-    0x00000000, 0x00000000,           0x00000000,           (uptr)&s_CharMasterModScripts[9], (uptr)&s_CharMasterModScripts[11],
+u8* g_CharMasterModifiers[MASTER_COUNT] = {
+    NULL,
+    &s_CharMasterModScripts[0],
+    &s_CharMasterModScripts[8],
+    &s_CharMasterModScripts[12],
+    &s_CharMasterModScripts[20],
+    NULL,
+    NULL,
+    &s_CharMasterModScripts[24],
+    NULL,
+    NULL,
+    &s_CharMasterModScripts[32],
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    &s_CharMasterModScripts[36],
+    &s_CharMasterModScripts[44],
 };
 
 /* D_80183A60 */
-Callback g_AreaSceneModeHandlers[4] = {
+Callback g_AreaSceneModeHandlers[AREA_SCENE_MODE_COUNT] = {
     Area_SceneInit,
     Area_SceneCameraUpdate,
     Area_SceneStepTimer,
@@ -326,7 +353,7 @@ Callback g_AreaSceneModeHandlers[4] = {
 };
 
 /* D_80183A70 */
-u16 g_AreaGridActorIds[32] = {
+u16 g_AreaGridActorIds[AREA_GRID_ACTOR_ID_COUNT] = {
     0x0003, 0x001F, 0x0022, 0x002A, 0x002C, 0x0034, 0x0035, 0x0036, 0x004A, 0x004B, 0x004C,
     0x004D, 0x004E, 0x004F, 0x0051, 0x0054, 0x0055, 0x005F, 0x0066, 0x00B7, 0x00DD, 0x00FA,
     0x0102, 0x012F, 0x016A, 0x01EA, 0x0260, 0x0279, 0x02A5, 0x02BB, 0xFFFF, 0x0000,

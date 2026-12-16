@@ -388,7 +388,7 @@ ASSERT_SIZE(AreaMapPartHeader, AREA_MAP_OBJECT_HEADER_SIZE);
 #define AREA_SCRIPTS_FLEX_COUNT        1
 #define AREA_SCRIPT_SECTION_FLEX_COUNT 1
 #define AREA_ACTOR_DEFS_FLEX_COUNT     1
-#define AREA_SPAWN_SLOT_UNK_BYTES      4
+#define AREA_SPAWN_SLOT_PAD_BYTES      4
 
 typedef struct AreaScripts {
     u32 dir_size;                                /* 0x00 - == 4 * L, the directory's own size */
@@ -472,7 +472,7 @@ typedef struct AreaSpawnSlot {
     u8       life;                              /* 0x02 - frames left; counts down and frees the slot at 0 */
     u8       shade;                             /* 0x03 - RGB shade level for the glow disc */
     WorldPos pos;                               /* 0x04 */
-    u8       unk_10[AREA_SPAWN_SLOT_UNK_BYTES]; /* 0x10 */
+    u8       pad_10[AREA_SPAWN_SLOT_PAD_BYTES]; /* 0x10 */
     u16      radius;                            /* 0x14 - disc radius, shrinks every frame */
     u8       core_shade;                        /* 0x16 - shade at the disc centre */
     u8       rim_shade;                         /* 0x17 - shade at the disc rim */
@@ -657,16 +657,32 @@ FAKE_ALIAS_DECL(s32 D_800E81DC);
 FAKE_ALIAS_DECL(s32 D_800E81E0);
 
 /* Cross-overlay area routines called from paired scenario overlays or game/00. */
+/* func_801F2C04 */
+void Area_DesertMapUpdateCamera(void);
 /* func_801F315C */
 bool Area_CheckDesertCampBoundary(s32 entry_x, s32 entry_y);
+/* func_801F326C */
+u16  Area_DesertCampSecondTalkMessage(u8 character_id);
+/* func_801F32D4 */
+void Area_LiftRideWrapScroll(void);
+/* func_801F37AC */
+u16  Area_DesertCampFirstTalkMessage(u8 character_id);
 /* func_801F3868 */
 void Area_TriggerWalkSync(void);
 /* func_801F3C3C */
 void Area_AngelTowerGarrFightFadePalette(s32 delta);
 /* func_801F3E60 */
 void Area_DragnierDimPalettes(s32 shift);
+/* func_801F4400 */
+void Area_SpawnPairAnimated(void);
 /* func_801F4508 */
 void Area_SpawnOneAnimated(void);
+/* func_801F4584 */
+void Area_SpawnPair(void);
+/* func_801F4674 */
+void Area_SpawnPairFromRecord(void);
+/* func_801F4764 */
+void Area_SpawnOne(void);
 /* func_801F4CC4 */
 s32  Area_TeepoStepHook(s32 x, s32 y);
 /* func_801F4CD0 */

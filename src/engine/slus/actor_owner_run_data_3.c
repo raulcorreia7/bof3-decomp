@@ -1,3 +1,4 @@
+#include "engine/slus/slus.h"
 #include "audio/bgm.h"
 #include "common/facing.h"
 #include "common/geometry.h"
@@ -106,7 +107,14 @@ const u8 g_RouteSpeedScale[ROUTE_SPEED_SCALE_COUNT] = {
 };
 
 /* D_80181BDC */
-static const ScriptEntry s_CharScripts[40] = {
+enum {
+    CHAR_SCRIPT_COUNT           = 40,
+    AREA_MUSIC_LIST_SHORT_BYTES = 8,
+    AREA_MUSIC_LIST_LONG_BYTES  = 12
+};
+
+/* D_80181BDC */
+static const ScriptEntry s_CharScripts[CHAR_SCRIPT_COUNT] = {
     {0x0040, 0x00, 0x00},
     {0x0040, 0x01, 0x01},
     {0x0040, 0x02, 0x00},
@@ -154,7 +162,7 @@ static const ScriptEntry s_CharScripts[40] = {
 /* Start of each list inside s_CharScripts; Script_Begin selects an entry by the scratchpad work index. */
 
 /* D_80181C7C */
-const ScriptEntry* const g_CharScriptLists[11] = {
+const ScriptEntry* const g_CharScriptLists[CHAR_SCRIPT_LIST_COUNT] = {
     &s_CharScripts[0],  &s_CharScripts[10], &s_CharScripts[15], &s_CharScripts[20],
     &s_CharScripts[21], &s_CharScripts[29], &s_CharScripts[30], &s_CharScripts[31],
     &s_CharScripts[34], &s_CharScripts[35], &s_CharScripts[39],
@@ -196,46 +204,62 @@ const Offset2 g_FormationPartyOffsets[FORMATION_COUNT * PARTY_SLOT_COUNT] = {
     {0x10000,  -0x10000},
 };
 
-/* Stride 2 at [character_id * 2] in Battle_PlacePartySprite. */
+/* Per-character battle effect screen offsets read by Battle_PartySpawnBattlerEffect. */
 /* D_80181D98 */
-const u8 s_LoaderSceneBytes[24] = {
-    0x03, 0x1E, 0x03, 0x1E, 0x08, 0x32, 0x03, 0x1E, 0x03, 0x32, 0x03, 0x32,
-    0x03, 0x1E, 0x03, 0x32, 0x03, 0x2C, 0x03, 0x1E, 0x03, 0x1E, 0x00, 0x00,
+const Offset2S8 g_BattlePartyEffectOffsets[CHAR_ID_SLOT_COUNT] = {
+    {3, 30},
+    {3, 30},
+    {8, 50},
+    {3, 30},
+    {3, 50},
+    {3, 50},
+    {3, 30},
+    {3, 50},
+    {3, 44},
+    {3, 30},
+    {3, 30},
+    {0, 0 },
 };
 
-static const u8 s_LoaderSceneList0[12]  = {0x13, 0x01, 0x03, 0xFF, 0x01, 0x02, 0x13, 0x00, 0x00, 0x00, 0x00, 0x00};
-static const u8 s_LoaderSceneList1[8]   = {0x00, 0x01, 0x3A, 0xFF, 0x00, 0x00, 0x00, 0x00};
-static const u8 s_LoaderSceneList2[8]   = {0x64, 0x08, 0x01, 0x13, 0x00, 0x00, 0x00, 0x00};
-static const u8 s_LoaderSceneList3[8]   = {0x7F, 0x08, 0x01, 0x7E, 0x00, 0x00, 0x00, 0x00};
-static const u8 s_LoaderSceneList4[8]   = {0x72, 0x14, 0xF5, 0x62, 0x00, 0x00, 0x00, 0x00};
-static const u8 s_LoaderSceneList5[12]  = {0x34, 0x08, 0x15, 0x74, 0x08, 0x11, 0xFF, 0x08, 0x10, 0x34, 0x00, 0x00};
-static const u8 s_LoaderSceneList6[12]  = {0x0F, 0x08, 0x0C, 0xFF, 0x08, 0x0B, 0x0F, 0x00, 0x00, 0x00, 0x00, 0x00};
-static const u8 s_LoaderSceneList7[8]   = {0x6B, 0x08, 0x01, 0x06, 0x00, 0x00, 0x00, 0x00};
-static const u8 s_LoaderSceneList8[8]   = {0x6B, 0x08, 0x01, 0xFF, 0x00, 0x00, 0x00, 0x00};
-static const u8 s_LoaderSceneList9[8]   = {0x93, 0x0B, 0x0C, 0x92, 0x00, 0x00, 0x00, 0x00};
-static const u8 s_LoaderSceneList10[12] = {0x83, 0x0A, 0x3C, 0xFF, 0x0A, 0x39, 0x83, 0x00, 0x00, 0x00, 0x00, 0x00};
-static const u8 s_LoaderSceneList11[12] = {0x89, 0x0A, 0x12, 0x42, 0x0A, 0x17, 0x88, 0x00, 0x00, 0x00, 0x00, 0x00};
-static const u8 s_LoaderSceneList12[12] = {0x64, 0x08, 0x15, 0x65, 0x08, 0x14, 0x64, 0x00, 0x00, 0x00, 0x00, 0x00};
-static const u8 s_LoaderSceneList13[8]  = {0xFF, 0x14, 0x77, 0x4D, 0x00, 0x00, 0x00, 0x00};
-static const u8 s_LoaderSceneList14[8]  = {0xFF, 0x14, 0x77, 0x71, 0x00, 0x00, 0x00, 0x00};
+static const u8 s_AreaMusicChoice0[AREA_MUSIC_LIST_LONG_BYTES]   = {0x13, 0x01, 0x03, 0xFF, 0x01, 0x02,
+                                                                    0x13, 0x00, 0x00, 0x00, 0x00, 0x00};
+static const u8 s_AreaMusicChoice1[AREA_MUSIC_LIST_SHORT_BYTES]  = {0x00, 0x01, 0x3A, 0xFF, 0x00, 0x00, 0x00, 0x00};
+static const u8 s_AreaMusicChoice2[AREA_MUSIC_LIST_SHORT_BYTES]  = {0x64, 0x08, 0x01, 0x13, 0x00, 0x00, 0x00, 0x00};
+static const u8 s_AreaMusicChoice3[AREA_MUSIC_LIST_SHORT_BYTES]  = {0x7F, 0x08, 0x01, 0x7E, 0x00, 0x00, 0x00, 0x00};
+static const u8 s_AreaMusicChoice4[AREA_MUSIC_LIST_SHORT_BYTES]  = {0x72, 0x14, 0xF5, 0x62, 0x00, 0x00, 0x00, 0x00};
+static const u8 s_AreaMusicChoice5[AREA_MUSIC_LIST_LONG_BYTES]   = {0x34, 0x08, 0x15, 0x74, 0x08, 0x11,
+                                                                    0xFF, 0x08, 0x10, 0x34, 0x00, 0x00};
+static const u8 s_AreaMusicChoice6[AREA_MUSIC_LIST_LONG_BYTES]   = {0x0F, 0x08, 0x0C, 0xFF, 0x08, 0x0B,
+                                                                    0x0F, 0x00, 0x00, 0x00, 0x00, 0x00};
+static const u8 s_AreaMusicChoice7[AREA_MUSIC_LIST_SHORT_BYTES]  = {0x6B, 0x08, 0x01, 0x06, 0x00, 0x00, 0x00, 0x00};
+static const u8 s_AreaMusicChoice8[AREA_MUSIC_LIST_SHORT_BYTES]  = {0x6B, 0x08, 0x01, 0xFF, 0x00, 0x00, 0x00, 0x00};
+static const u8 s_AreaMusicChoice9[AREA_MUSIC_LIST_SHORT_BYTES]  = {0x93, 0x0B, 0x0C, 0x92, 0x00, 0x00, 0x00, 0x00};
+static const u8 s_AreaMusicChoice10[AREA_MUSIC_LIST_LONG_BYTES]  = {0x83, 0x0A, 0x3C, 0xFF, 0x0A, 0x39,
+                                                                    0x83, 0x00, 0x00, 0x00, 0x00, 0x00};
+static const u8 s_AreaMusicChoice11[AREA_MUSIC_LIST_LONG_BYTES]  = {0x89, 0x0A, 0x12, 0x42, 0x0A, 0x17,
+                                                                    0x88, 0x00, 0x00, 0x00, 0x00, 0x00};
+static const u8 s_AreaMusicChoice12[AREA_MUSIC_LIST_LONG_BYTES]  = {0x64, 0x08, 0x15, 0x65, 0x08, 0x14,
+                                                                    0x64, 0x00, 0x00, 0x00, 0x00, 0x00};
+static const u8 s_AreaMusicChoice13[AREA_MUSIC_LIST_SHORT_BYTES] = {0xFF, 0x14, 0x77, 0x4D, 0x00, 0x00, 0x00, 0x00};
+static const u8 s_AreaMusicChoice14[AREA_MUSIC_LIST_SHORT_BYTES] = {0xFF, 0x14, 0x77, 0x71, 0x00, 0x00, 0x00, 0x00};
 
 /* D_80181E40 */
 const ScriptList g_AreaMusicChoices[AREA_MUSIC_CHOICE_COUNT] = {
-    {s_LoaderSceneList0,  1},
-    {s_LoaderSceneList1,  1},
-    {s_LoaderSceneList2,  1},
-    {s_LoaderSceneList3,  1},
-    {s_LoaderSceneList4,  1},
-    {s_LoaderSceneList5,  3},
-    {s_LoaderSceneList6,  2},
-    {s_LoaderSceneList7,  1},
-    {s_LoaderSceneList8,  1},
-    {s_LoaderSceneList9,  1},
-    {s_LoaderSceneList10, 2},
-    {s_LoaderSceneList11, 2},
-    {s_LoaderSceneList12, 2},
-    {s_LoaderSceneList13, 1},
-    {s_LoaderSceneList14, 1},
+    {s_AreaMusicChoice0,  1},
+    {s_AreaMusicChoice1,  1},
+    {s_AreaMusicChoice2,  1},
+    {s_AreaMusicChoice3,  1},
+    {s_AreaMusicChoice4,  1},
+    {s_AreaMusicChoice5,  3},
+    {s_AreaMusicChoice6,  2},
+    {s_AreaMusicChoice7,  1},
+    {s_AreaMusicChoice8,  1},
+    {s_AreaMusicChoice9,  1},
+    {s_AreaMusicChoice10, 2},
+    {s_AreaMusicChoice11, 2},
+    {s_AreaMusicChoice12, 2},
+    {s_AreaMusicChoice13, 1},
+    {s_AreaMusicChoice14, 1},
 };
 
 /* Selection rows indexed by id; SND_BGMRequest compares the halfword and SND_BGMPlay reads the two bytes (g_SelectionSepSlots, g_SelectionSequences). */
