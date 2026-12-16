@@ -157,6 +157,8 @@ hook = [
   { name = "DECOMP_RESTORE_DISPLACED_ITEM", kind = "named", header = "hooks/gameplay.h", tier = "internal", internal_reason = "host_only", context = "" },
   { name = "HOOK_SCRIPT_OPCODE", kind = "named", header = "hooks/gameplay.h", tier = "internal", internal_reason = "host_only", context = "bytecode stream (Script_Run, with g_ScriptState active) or &g_UIMessageState (UI_MessageRunScript), opcode byte; nonzero handles a custom opcode and skips the retail switch" },
   { name = "HOOK_EMI_LOAD_ENTRY", kind = "named", header = "hooks/overlay.h", tier = "internal", internal_reason = "host_only", context = "" },
+  { name = "HOOK_EMI_NEXT_ENTRY", kind = "named", header = "hooks/overlay.h", tier = "internal", internal_reason = "host_only", context = "emi_slot, entry_slot, type, load_arg, first_word, size; invoked in EMI_NextEntry when slot != 0" },
+  { name = "HOOK_EMI_SLOT_LBA", kind = "named", header = "hooks/overlay.h", tier = "internal", internal_reason = "host_only", context = "emi_id, default_lba; allows remapping enlarged virtual EMI archives to virtual LBAs" },
   { name = "HOOK_AREA_LOAD_REF", kind = "named", header = "hooks/overlay.h", tier = "internal", internal_reason = "host_only", context = "" },
   { name = "HOOK_WORLD_MAP_REF", kind = "named", header = "hooks/overlay.h", tier = "internal", internal_reason = "host_only", context = "" },
   { name = "HOOK_COPY_KERNEL_ENTRY", kind = "named", header = "hooks/overlay.h", tier = "internal", internal_reason = "host_only", context = "" },
