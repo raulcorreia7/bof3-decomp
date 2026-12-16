@@ -6,7 +6,7 @@ MATCH static void Menu_ResetMasterPanel(void) {
     g_MenuMasterStep         = MASTER_STEP_START;
     g_MenuMasterSubStep      = 0;
     g_MenuMasterPanelLock    = 0;
-    g_MenuMasterResetFlag    = 0;
+    D_801D4288               = 0;
     g_MenuMasterScrollOffset = 0;
 }
 

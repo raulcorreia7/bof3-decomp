@@ -54,20 +54,17 @@ extern void (*g_AreaFlockModeHandlers[AREA033_FLOCK_MODE_COUNT])(void);
 extern void (*g_AreaMode2ModeHandlers[AREA033_MODE2_HANDLER_COUNT])(void);
 #define AREA_HUD_MASK_TABLE g_AreaYraalBeforeNueHUDMarkers
 
-/* func_801F34EC */
-void Area_Update(void);
-/* The value of area update step in the shared Area_Update body. */
-
-/* func_801F3FF8 */
-void Area_WorldMapDrawHUD(s16 x, s16 y);
-
-void Area_SetScreenBottom(void);
+void Area_RequestRestartOnEntryChange(void);
 void Area_SlideScreenLeft(void);
 void Area_SlideScreenX(void);
-void Area_HUDBoxHold(void);
+/* func_801F34EC */
+void Area_Update(void);
+void Area_SetScreenBottom(void);
 void Area_HUDBoxSlideIn(void);
+void Area_HUDBoxHold(void);
 void Area_HUDBoxSlideOut(void);
-void Area_RequestRestartOnEntryChange(void);
+/* func_801F3FF8 */
+void Area_WorldMapDrawHUD(s16 x, s16 y);
 void Area_UpdateHUD(void);
 void Area_SlideHUDBannerLeft(void);
 void Area_WidenActor(void);

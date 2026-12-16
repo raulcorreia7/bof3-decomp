@@ -137,6 +137,7 @@ WorldMapKey g_AreaMomoTowerWorldMapKeys[AREA065_MOMO_TOWER_WORLD_MAP_KEYS_COUNT]
 };
 
 /* The map points: x, y, area and type; the rows after the first hold other records at the same stride. */
+/* D_801F4DE0 */
 WorldMapPoint g_AreaMapPoints[AREA065_MAP_POINT_COUNT] = {
     {0x37, 0x23, 0x59, 0x03},
     {0x1C, 0x3A, 0x81, 0x04},

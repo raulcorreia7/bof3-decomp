@@ -7,6 +7,7 @@
 #define AREA152_SCRIPTS14_COUNT 3
 #define AREA152_STEP_COUNT      1
 
+/* D_801F4C48 */
 WorldMapPoint g_AreaMapPoints[AREA152_MAP_POINT_COUNT] ALIGNED(4) = {
     {0x20, 0x2B, 0x1E, 0x00},
 };

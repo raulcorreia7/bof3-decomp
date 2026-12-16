@@ -107,6 +107,7 @@ WorldMapKey g_AreaDaunaWorldMapKeys[AREA115_DAUNA_WORLD_MAP_KEYS_COUNT] = {
 };
 
 /* The map points: x, y, area and type; the rows after the first hold other records at the same stride. */
+/* D_801F4D90 */
 WorldMapPoint g_AreaMapPoints[AREA115_MAP_POINT_COUNT] = {
     {0x2D, 0x25, 0x81, 0x09},
     {0x1F, 0x3D, 0x81, 0x0A},

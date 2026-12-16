@@ -408,6 +408,7 @@
     [2149392296,"D_801D1FA8"],
     [2149401018,"D_801D41BA"],
     [2149401019,"D_801D41BB"],
+    [2149401224,"D_801D4288"],
     [2149470696,"D_801E51E8"],
     [2149494436,"D_801EAEA4"],
     [2149494960,"D_801EB0B0"],
@@ -9214,7 +9215,7 @@
         [2149513068,"g_BMagicCharmTintColors",24],
         [2149513092,"g_BMagicEffectModeHandlers",4],
         [2149513096,"s_BMagicCharmMoteStepHandlers",12],
-        [2149513108,"g_BMagicEffectSlots",4096]
+        [2149513108,"g_BMagicCharmEffects",4096]
       ],
       "disc_id":"BIN/BMAGIC/MAGIC158.EMI#3",
       "funcs":[
@@ -9398,7 +9399,7 @@
         [2149512960,"g_BMagicMonopolizeTintColors",24],
         [2149512984,"g_BMagicEffectModeHandlers",4],
         [2149512988,"s_BMagicMonopolizeStarStepHandlers",8],
-        [2149512996,"g_BMagicEffectSlots",4096]
+        [2149512996,"g_BMagicMonopolizeEffects",4096]
       ],
       "disc_id":"BIN/BMAGIC/MAGIC166.EMI#3",
       "funcs":[
@@ -17082,7 +17083,6 @@
         [2149401221,"g_MenuMasterStep",1],
         [2149401222,"g_MenuMasterSubStep",1],
         [2149401223,"g_MenuMasterPanelLock",1],
-        [2149401224,"g_MenuMasterResetFlag",1],
         [2149401225,"g_MenuMasterScrollOffset",1],
         [2149401226,"g_MenuMasterCursor",1]
       ],
