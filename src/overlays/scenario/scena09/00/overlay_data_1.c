@@ -1,10 +1,11 @@
 #include "scena09_00.h"
 
 /* D_801FE384 */
-Callback       g_SceneEntityDispatch[SCENE_ENTITY_DISPATCH_COUNT] ALIGNED(4) = {(Callback)Scene_SparkInit,
-                                                                                (Callback)Scene_SparkUpdate};
+PORT(const)
+Callback g_SceneEntityDispatch[SCENE_ENTITY_DISPATCH_COUNT] ALIGNED(4)     = {(Callback)Scene_SparkInit,
+                                                                              (Callback)Scene_SparkUpdate};
 /* D_801FE38C */
-TriangleOffset g_SceneSparkOffsets[SCENA09_SPARK_OFFSETS_COUNT] ALIGNED(4)   = {
+TriangleOffset g_SceneSparkOffsets[SCENA09_SPARK_OFFSETS_COUNT] ALIGNED(4) = {
     {65534, 3, 4,     3},
     {0,     6, 5,     0},
     {4,     0, 65533, 4},
