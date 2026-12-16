@@ -103,14 +103,16 @@ MATCH s32 Menu_ScanSaveCards(void) {
 /* func_801E7514 */
 MATCH static void Menu_DrawIconSprite(s32 x, s32 y, s32 icon, s32 palette) {
     SPRT* sprite;
+    u8    index;
+
     sprite = GFX_CURSOR(SPRT);
     SetSprt(sprite);
     setRGB0(sprite, 32, 32, 32);
+    index = icon;
     setXY0(sprite, x, y);
-    icon &= BYTE_MASK;
-    setUV0(sprite, g_MenuBackdropSprites[icon].u, g_MenuBackdropSprites[icon].v);
-    setWH(sprite, g_MenuBackdropSprites[icon].w, g_MenuBackdropSprites[icon].h);
-    sprite->clut = getClut(0, g_MenuBackdropSprites[icon].clut);
+    setUV0(sprite, g_MenuBackdropSprites[index].u, g_MenuBackdropSprites[index].v);
+    setWH(sprite, g_MenuBackdropSprites[index].w, g_MenuBackdropSprites[index].h);
+    sprite->clut = getClut(0, g_MenuBackdropSprites[index].clut);
     GFX_AddPrim((u8)palette, sizeof(SPRT));
 }
 
