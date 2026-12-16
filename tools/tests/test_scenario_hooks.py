@@ -57,7 +57,7 @@ int main(void) {
 # The globals each site touches and its probe does not check, stubbed without their types.
 STUBS = {
     FLAG: "",
-    CHOICE: "D_801490B8 g_AreaLoads g_GameArea g_UIPanelTasks",
+    CHOICE: "g_UIMessagePhase g_AreaLoads g_GameArea g_UIPanelTasks",
 }
 
 

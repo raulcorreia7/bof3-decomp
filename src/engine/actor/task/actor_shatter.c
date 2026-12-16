@@ -145,11 +145,11 @@ MATCH void Actor_ShatterStartDust(void) {
     s32    count;
     s32*   dest2;
 
-    dest       = (s32*)SHATTER_WORK->puffs;
-    count      = 0;
-    dest2      = (s32*)&SHATTER_WORK->puffs[0].vel.vz;
-    D_800E4D40 = 0x40;
-    D_800E4D42 = 0;
+    dest                    = (s32*)SHATTER_WORK->puffs;
+    count                   = 0;
+    dest2                   = (s32*)&SHATTER_WORK->puffs[0].vel.vz;
+    g_ShatterDustBrightness = 0x40;
+    g_ShatterDustSize       = 0;
 loop:
     work         = SELF(Actor);
     *dest        = work->pos.x.fixed;
@@ -264,9 +264,7 @@ MATCH void Actor_DebrisBurstStart(void) {
             g_SpawnedActors[index].header.step  = 2;
             g_SpawnedActors[index].area_slot    = i;
             work                                = SELF(Actor);
-            g_SpawnedActors[index].pos.x.fixed  = work->pos.x.fixed;
-            g_SpawnedActors[index].pos.y.fixed  = work->pos.y.fixed;
-            g_SpawnedActors[index].pos.z.fixed  = work->pos.z.fixed;
+            COORD3_COPY(g_SpawnedActors[index].pos, work->pos);
         }
     }
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 12));
@@ -468,9 +466,7 @@ MATCH void Actor_DebrisRainSpawn(void) {
             g_SpawnedActors[index].header.mode  = 2;
             g_SpawnedActors[index].header.step  = 2;
             work                                = SELF(Actor);
-            g_SpawnedActors[index].pos.x.fixed  = work->pos.x.fixed;
-            g_SpawnedActors[index].pos.y.fixed  = work->pos.y.fixed;
-            g_SpawnedActors[index].pos.z.fixed  = work->pos.z.fixed;
+            COORD3_COPY(g_SpawnedActors[index].pos, work->pos);
         }
         SELF(Actor)->counter -= 1;
         if (SELF(Actor)->counter == 0) {

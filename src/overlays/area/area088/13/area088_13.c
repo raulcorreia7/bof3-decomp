@@ -11,12 +11,12 @@
 MATCH static void Area_TrailStart(void) {
     s32 i;
 
-    i                        = 0;
-    SELF(Actor)->pos.x.fixed = TO_COORD(1);
-    SELF(Actor)->pos.y.fixed = TO_COORD(37);
+    i = 0;
+    COORD_SET_INT(SELF(Actor)->pos.x, 1);
+    COORD_SET_INT(SELF(Actor)->pos.y, 37);
     SELF(Actor)->pos.z.fixed = 0x03800000;
     FAKE_ORDER_FENCE(); /* FAKE: keeps the D_800E4B3E store below the work stores */
-    D_800E4B3E = 0x60;
+    g_AreaTrailWidth = 0x60;
     do {
         Area_TrailUpdate(AREA_TRAIL);
         i += 1;
@@ -62,7 +62,7 @@ MATCH static void Area_TrailHold(void) {
 MATCH static void Area_TrailFade(void) {
     Area_TrailUpdate(AREA_TRAIL);
     Area_TrailDraw(AREA_TRAIL);
-    D_800E4B3E -= 6;
+    g_AreaTrailWidth -= 6;
     if (--SELF(Actor)->timer == 0) {
         SELF(Actor)->header.mode++;
     }

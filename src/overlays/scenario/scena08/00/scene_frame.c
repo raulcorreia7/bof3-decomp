@@ -277,7 +277,7 @@ MATCH void Scene_StepSweepTrail(void) {
 
 /* func_801F7B2C */
 MATCH void Scene_StartTrailSweep(void) {
-    D_800E4C1E               = 0xC0;
+    g_SceneTrailWidth        = 0xC0;
     SELF(Actor)->pos.x.fixed = 7012352;
     SELF(Actor)->pos.y.fixed = 4587520;
     SELF(Actor)->pos.z.fixed = TO_COORD(Area_HeightSample(SELF(Actor)->pos.x.fixed, 4587520));
@@ -344,7 +344,7 @@ MATCH void Scene_HoldTrailSweep(void) {
 MATCH void Scene_FadeTrailSweep(void) {
     u8 timer;
 
-    D_800E4C1E -= 0x18;
+    g_SceneTrailWidth -= 0x18;
     timer              = SELF(Actor)->timer - 1;
     SELF(Actor)->timer = timer;
     if (timer == 0) {
@@ -895,11 +895,11 @@ MATCH void Scene_StepShadowExit(void) {
 MATCH void Scene_StartFarmShadow(void) {
     Actor* work;
 
-    work              = SELF(Actor);
-    work->pos.x.fixed = TO_COORD(39);
-    work->pos.y.fixed = TO_COORD(8);
-    work->pos.z.fixed = TO_COORD(2048);
-    work->vel.z       = 0;
+    work = SELF(Actor);
+    COORD_SET_INT(work->pos.x, 39);
+    COORD_SET_INT(work->pos.y, 8);
+    COORD_SET_INT(work->pos.z, 2048);
+    work->vel.z = 0;
     work->header.mode += 1;
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 5));
@@ -920,11 +920,11 @@ MATCH void Scene_StepFarmShadow(void) {
 MATCH void Scene_StartMikbaShadow(void) {
     Actor* work;
 
-    work              = SELF(Actor);
-    work->pos.x.fixed = TO_COORD(25);
-    work->pos.y.fixed = TO_COORD(15);
-    work->pos.z.fixed = TO_COORD(1536);
-    work->vel.z       = 0;
+    work = SELF(Actor);
+    COORD_SET_INT(work->pos.x, 25);
+    COORD_SET_INT(work->pos.y, 15);
+    COORD_SET_INT(work->pos.z, 1536);
+    work->vel.z = 0;
     work->header.mode += 1;
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 10));
 }
@@ -954,7 +954,7 @@ MATCH void Scene_InitSlashLine(void) {
     mode              = work->header.mode + 1;
     work->pos.x.fixed = TO_COORD(25) + COORD_HALF;
     work->pos.y.fixed = TO_COORD(25) + COORD_HALF;
-    work->pos.z.fixed = TO_COORD(1024);
+    COORD_SET_INT(work->pos.z, 1024);
     work->vel.x       = work->pos.x.fixed + TO_COORD(4);
     work->vel.y       = work->pos.y.fixed;
     work->vel.z       = work->pos.z.fixed;
@@ -1264,13 +1264,13 @@ MATCH void Scene_RunAdultAwakening(void) {
             slot                        = Actor_FindFreeSpawned();
             g_ScratchPad.cells.bytes[0] = slot;
             if (slot != GAME_NONE) {
-                actor               = &g_SpawnedActors[slot];
-                actor->pos.x.fixed  = TO_COORD(0x8E);
+                actor = &g_SpawnedActors[slot];
+                COORD_SET_INT(actor->pos.x, 0x8E);
                 actor->header.flags = ACTOR_FLAG_IN_USE;
                 actor->type         = 0x52;
                 actor->header.mode  = 0;
-                actor->pos.y.fixed  = TO_COORD(0x55);
-                actor->pos.z.fixed  = TO_COORD(Area_HeightSample(actor->pos.x.fixed, TO_COORD(0x55)));
+                COORD_SET_INT(actor->pos.y, 0x55);
+                actor->pos.z.fixed = TO_COORD(Area_HeightSample(actor->pos.x.fixed, TO_COORD(0x55)));
             }
             g_ScenarioState.timer    = 60;
             g_ScenarioState.sub_step = 3;

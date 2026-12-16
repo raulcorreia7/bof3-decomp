@@ -338,7 +338,7 @@ MATCH static void Area_LighthouseDrawTrace(s32 x, s32 y) {
 
     setRECT(&rect, x + 4, y + 4, 64, 64);
     Area_AddBlendDrawMode(1);
-    if (D_800E4800 >= rect.x && D_800E4800 < rect.x + rect.w) {
+    if (g_AreaLighthouseTraceHeadX >= rect.x && g_AreaLighthouseTraceHeadX < rect.x + rect.w) {
         Area_LighthousePlotPoint(AREA_LIGHTHOUSE_TRACE, 128);
     }
     Area_LighthouseDrawTraceLines(72, AREA_LIGHTHOUSE_TRACE, &rect);
@@ -457,12 +457,10 @@ MATCH static void Area_LighthouseTrailFollow(void) {
     PushMatrix();
     task = SELF(Actor);
     if (task->vel.x == 0xA5) {
-        D_800E5502 = 1;
+        g_AreaLighthouseTrailSpinActive = 1;
     }
     if (task->vel.x >= 0x5B) {
-        task->pos.x.fixed = g_ActorSlot1Pos.x.fixed;
-        task->pos.y.fixed = g_ActorSlot1Pos.y.fixed;
-        task->pos.z.fixed = g_ActorSlot1Pos.z.fixed;
+        COORD3_COPY(task->pos, g_ActorSlot1Pos);
     }
     Area_LighthouseTrailPush();
     Area_LighthouseDrawTrail();
@@ -546,8 +544,8 @@ MATCH static void Area_DispatchMode(void) {
 
 /* func_801F4078 */
 MATCH static void Area_LighthouseCrackleStart(void) {
-    SELF(Actor)->pos.x.fixed = TO_COORD(116);
-    SELF(Actor)->pos.y.fixed = TO_COORD(6);
+    COORD_SET_INT(SELF(Actor)->pos.x, 116);
+    COORD_SET_INT(SELF(Actor)->pos.y, 6);
     {
         Coord sample_x = {SELF(Actor)->pos.x.fixed};
         Coord sample_y = {SELF(Actor)->pos.y.fixed};
@@ -576,8 +574,8 @@ MATCH static void Area_LighthouseTrailClear(void) {
     AreaSlot* slot = AREA_LIGHTHOUSE_TRAIL->slots;
     u8        i;
 
-    D_800E5500 = 0;
-    D_800E5502 = 0;
+    g_AreaLighthouseTrailAngle      = 0;
+    g_AreaLighthouseTrailSpinActive = 0;
     for (i = 0; i < AREA_SLOT_COUNT; i++, slot++) {
         slot->pos.x = SELF(Actor)->pos.x.fixed;
         slot->pos.y = SELF(Actor)->pos.y.fixed;
@@ -605,11 +603,11 @@ MATCH static void Area_LighthouseTrailPush(void) {
     slot->pos.x = SELF(Actor)->pos.x.fixed;
     slot->pos.y = SELF(Actor)->pos.y.fixed;
     slot->pos.z = SELF(Actor)->pos.z.fixed + (rsin((u16) ~(g_FrameCount << 7)) << 10);
-    slot->angle = D_800E5500;
-    if (D_800E5502 != 0) {
-        D_800E5500 += 0x40;
-        if (D_800E5500 == 0) {
-            D_800E5502 = 0;
+    slot->angle = g_AreaLighthouseTrailAngle;
+    if (g_AreaLighthouseTrailSpinActive != 0) {
+        g_AreaLighthouseTrailAngle += 0x40;
+        if (g_AreaLighthouseTrailAngle == 0) {
+            g_AreaLighthouseTrailSpinActive = 0;
         }
     }
 

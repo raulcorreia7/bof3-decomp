@@ -142,7 +142,7 @@ MATCH void Area_ShrineExpandLightAndPan(void) {
         }
         Scene_SetupParty(value);
         g_AreaCamera.scroll_x.fixed = TO_COORD(31) + COORD_HALF;
-        g_AreaCamera.scroll_y.fixed = TO_COORD(26);
+        COORD_SET_INT(g_AreaCamera.scroll_y, 26);
         SELF_SET(actor);
         g_AreaCameraSpeed = 0x20;
         actor->vars[1] += 1;
@@ -161,10 +161,10 @@ MATCH void Area_ShrineClearPaletteAndReveal(void) {
     u16*   colors;
 
     if (g_AreaCameraMoving == 0) {
-        task                   = SELF(Actor);
-        task->pos.x.fixed      = TO_COORD_HALF(31);
-        task->voice_flags.raw  = 0;
-        task->pos.y.fixed      = TO_COORD(26);
+        task                  = SELF(Actor);
+        task->pos.x.fixed     = TO_COORD_HALF(31);
+        task->voice_flags.raw = 0;
+        COORD_SET_INT(task->pos.y, 26);
         COORD_INT(task->pos.z) = -0x100;
         task->header.flags &= ~ACTOR_FLAG_HIDDEN;
         SELF(Actor)->vars[1]++;
@@ -285,8 +285,8 @@ MATCH void Area_ShrineDrawRippleRings(void) {
         return;
     }
     g_ScratchPadVectors[0].vx = (SELF(Actor)->pos.x.fixed >> 9) - AREA_CELL_ORIGIN;
-    D_1F800016                = (SELF(Actor)->pos.y.fixed >> 9) - AREA_CELL_ORIGIN;
-    D_1F800018                = 0x80;
+    g_ScratchPadVector0Y      = (SELF(Actor)->pos.y.fixed >> 9) - AREA_CELL_ORIGIN;
+    g_ScratchPadVector0Z      = 0x80;
     RotTransPers(g_ScratchPadVectors, (s32*)g_ScratchPad.screen, &depth, &flag);
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256), NULL);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 2, sizeof(DR_MODE));

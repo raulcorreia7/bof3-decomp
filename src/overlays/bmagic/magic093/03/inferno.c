@@ -170,10 +170,10 @@ MATCH static void BMagic_InfernoFlameColumnStart(void) {
     angle                        = 0xC0 - SELF(PartyMember)->timer;
     g_ScratchPad.cells.halves[0] = angle;
     mask                         = SELF(PartyMember)->pick.vars & 7;
-    D_1F80000A                   = mask << 9;
+    g_ScratchPadHalf5            = mask << 9;
     LOW(SELF(PartyMember)->pos.x.fixed) =
         g_BattleEffectBattler->pos.x.fixed + ((rsin(mask << 9) * g_ScratchPad.cells.halves[0]) >> 3);
-    phase = D_1F80000A;
+    phase = g_ScratchPadHalf5;
     SELF(PartyMember)->pos.y.fixed =
         g_BattleEffectBattler->pos.y.fixed + ((rcos(phase) * g_ScratchPad.cells.halves[0]) >> 3);
     SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
@@ -192,10 +192,10 @@ MATCH static void BMagic_InfernoFlameColumnPlace(void) {
     angle                        = SELF(PartyMember)->arg.count * 8 - (SELF(PartyMember)->timer - 0xC0);
     g_ScratchPad.cells.halves[0] = angle;
     mask                         = SELF(PartyMember)->pick.vars & 7;
-    D_1F80000A                   = mask << 9;
+    g_ScratchPadHalf5            = mask << 9;
     LOW(SELF(PartyMember)->pos.x.fixed) =
         g_BattleEffectBattler->pos.x.fixed + ((rsin(mask << 9) * g_ScratchPad.cells.halves[0]) >> 3);
-    phase = D_1F80000A;
+    phase = g_ScratchPadHalf5;
     SELF(PartyMember)->pos.y.fixed =
         g_BattleEffectBattler->pos.y.fixed + ((rcos(phase) * g_ScratchPad.cells.halves[0]) >> 3);
     count                        = SELF(PartyMember)->arg.count + 1;
@@ -332,13 +332,11 @@ MATCH static void BMagic_InfernoFlameSparkStart(void) {
     count                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = count;
     if (!(count & BYTE_MASK)) {
-        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
-        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
-        SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
-        radius                         = &g_ScratchPad.cells.halves[0];
-        *radius                        = 0x100;
-        phase                          = RANDOM_MASK(7);
-        g_ScratchPad.cells.halves[5]   = phase << 9;
+        COORD3_COPY(SELF(PartyMember)->pos, g_BattleEffectBattler->pos);
+        radius                       = &g_ScratchPad.cells.halves[0];
+        *radius                      = 0x100;
+        phase                        = RANDOM_MASK(7);
+        g_ScratchPad.cells.halves[5] = phase << 9;
         SELF(PartyMember)->pos.x.fixed += (rsin(phase << 9) * *radius) >> 3;
         SELF(PartyMember)->pos.y.fixed += (rcos(g_ScratchPad.cells.halves[5]) * *radius) >> 3;
         flags = SELF(PartyMember)->param.timer;

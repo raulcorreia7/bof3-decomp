@@ -257,12 +257,12 @@ MATCH void Area_LightPillarInit(void) {
     Actor* depth_target;
     s32    result;
 
-    work                      = SELF(Actor);
-    work->pos.x.fixed         = TO_COORD(10);
-    work->pos.y.fixed         = TO_COORD(99);
-    result                    = Area_HeightSample(work->pos.x.fixed, TO_COORD(99));
-    depth_target              = SELF(Actor);
-    depth_target->pos.z.fixed = TO_COORD(result);
+    work = SELF(Actor);
+    COORD_SET_INT(work->pos.x, 10);
+    COORD_SET_INT(work->pos.y, 99);
+    result       = Area_HeightSample(work->pos.x.fixed, TO_COORD(99));
+    depth_target = SELF(Actor);
+    COORD_SET_INT(depth_target->pos.z, result);
     depth_target->header.mode++;
 }
 
@@ -373,7 +373,7 @@ MATCH void Area_ShowFoundKeyItem(void) {
     for (i = 0; i < 12; i++) {
         g_TextVariables[0][i] = record[i];
     }
-    D_801490E4[0] = 0;
+    g_TextVariableNameEnd[0] = 0;
     Item_VitalAdd(VITAL_ITEM_KEY);
     UI_MessageRequest(MSG_SYSTEM_FOUND_ITEM);
     g_GameRequest = GAME_REQUEST_MESSAGE;
