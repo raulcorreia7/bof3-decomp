@@ -352,24 +352,24 @@ MATCH static void Boss_UpdateEffectMode(void) {
 }
 
 /* Dispatches a 2-step layer/overlay callback table from the current effect step. */
-#define BOSS055_RUN_STEP_PAIR(init_fn, step_fn)                    \
-    Callback steps[BOSS_PAIR_STEP_COUNT] = {(init_fn), (step_fn)}; \
+#define BOSS055_RUN_STEP_PAIR(on_init, on_step)                    \
+    Callback steps[BOSS_PAIR_STEP_COUNT] = {(on_init), (on_step)}; \
     steps[SELF(PartyMember)->header.step]()
 
 /* Initializes a multi-part boss layer actor with `record_id`, syncs its pose once, and enters the loop step. */
-#define BOSS055_INIT_LAYER(record_id, sync_fn) \
+#define BOSS055_INIT_LAYER(record_id, on_sync) \
     Area_SceneSelectRecord(record_id);         \
     SELF(Actor)->scale_flag   = 0;             \
     SELF(Actor)->active_flags = 0;             \
     SELF(Actor)->pos.z.fixed  = 0;             \
-    sync_fn();                                 \
+    on_sync();                                 \
     SELF(PartyMember)->header.step++
 
-/* Updates a multi-part boss layer actor's animation from `script_table` and tracks the main body transform. */
-#define BOSS055_SYNC_LAYER(script_table)            \
+/* Updates a multi-part boss layer actor's animation from `script_ids` and tracks the main body transform. */
+#define BOSS055_SYNC_LAYER(script_ids)              \
     Boss055ScriptIds scripts;                       \
                                                     \
-    scripts = (script_table);                       \
+    scripts = (script_ids);                         \
     if (g_BattleEffectBattler->param.timer != 0) {  \
         Script_Select(scripts.byte[g_Battle.work]); \
     }                                               \
@@ -377,19 +377,19 @@ MATCH static void Boss_UpdateEffectMode(void) {
     Area_AddActor();                                \
     Boss_CopyEffectTransform()
 
-/* Initializes an attack overlay actor with `script_table`, `record_id`, and `block_fn`. */
-#define BOSS055_INIT_OVERLAY(script_table, record_id, block_fn) \
-    Boss055ScriptIds scripts;                                   \
-                                                                \
-    scripts = (script_table);                                   \
-    Area_SceneSelectRecord(record_id);                          \
-    SELF(PartyMember)->scale_flag   = 0;                        \
-    SELF(PartyMember)->active_flags = 0;                        \
-    SELF(PartyMember)->pos.z.fixed  = 0;                        \
-    Script_Select(scripts.byte[g_Battle.work]);                 \
-    block_fn();                                                 \
-    Area_AddActor();                                            \
-    Boss_CopyEffectTransform();                                 \
+/* Initializes an attack overlay actor with `script_ids`, `record_id`, and `check_block`. */
+#define BOSS055_INIT_OVERLAY(script_ids, record_id, check_block) \
+    Boss055ScriptIds scripts;                                    \
+                                                                 \
+    scripts = (script_ids);                                      \
+    Area_SceneSelectRecord(record_id);                           \
+    SELF(PartyMember)->scale_flag   = 0;                         \
+    SELF(PartyMember)->active_flags = 0;                         \
+    SELF(PartyMember)->pos.z.fixed  = 0;                         \
+    Script_Select(scripts.byte[g_Battle.work]);                  \
+    check_block();                                               \
+    Area_AddActor();                                             \
+    Boss_CopyEffectTransform();                                  \
     SELF(PartyMember)->header.step++
 
 /* func_800C2728 */
