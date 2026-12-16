@@ -143,7 +143,7 @@ MATCH static void BMagic_EyeBeamDrawRing(void) {
 /* func_801EF254 */
 MATCH static void BMagic_EyeBeamDraw(void) {
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x2C0, 0x100) & HALF_MASK);
-    func_801AFE18();
+    Camera_SetMatrix();
     BMagic_EyeBeamDrawRing();
     BMagic_EyeBeamDrawPath();
 }
@@ -199,7 +199,7 @@ MATCH static void BMagic_EyeBeamDrawPath(void) {
     u16 angle;
     u16 i;
 
-    func_801AFE18();
+    Camera_SetMatrix();
     angle = g_BMagicEyeBeamState.angle;
     x     = g_BMagicEyeBeamState.origin.vx;
     setVector(&g_BMagicEyeBeamSpan.current.pos, x,
@@ -280,7 +280,7 @@ MATCH static u8 BMagic_EyeBeamSparksDraw(void) {
     u8      drawn;
 
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x2C0, 0x100));
-    func_801AFE18();
+    Camera_SetMatrix();
     drawn                      = 0;
     g_BMagicEyeBeamSparkCursor = g_BMagicEyeBeamState.sparks;
     for (i = 0; i < 8; i++) {

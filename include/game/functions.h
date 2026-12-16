@@ -112,10 +112,10 @@ void Actor_SpawnSearchSpot(const volatile u8* data);
 void Area_GetRoutePointOffset(s32* out, u8 selector);
 /* func_801AE214 */
 void UI_CursorDrawName(s32 line_x, s32 line_y, s32 line_length, s32 line_mode);
-/* func_801AF390 */
-s32  func_801AF390(s16 x, s16 y, u8* table, s32 flags);
 /* Char_CanUseAbility */
 u8   Char_CanUseAbility(s32 item_category, s32 character_index, s32 ability_type);
+/* func_801D0EA0 */
+void Shop_DispatchStep(void);
 /* func_801AFD10 */
 s32  UI_ScrollList(u8* first_row, u8* scroll_y, u8* extra_rows, u8* scroll);
 /* func_801AFF90 */
@@ -133,8 +133,6 @@ void Area_QueuePartyDraw(void);
 void Game_BattleStartEncounter(s32 origin_x, s32 origin_y, s32 scroll_mode);
 /* func_801C1E3C */
 void Game_ScenarioDispatch(s32 handler_index);
-void func_801C2538(void);
-void func_801C2710(void);
 /* Area_StepFadeOut */
 /* func_801C29A0 */
 bool Area_StepFadeOut(s8 tuning_delta);

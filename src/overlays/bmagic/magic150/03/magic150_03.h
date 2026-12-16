@@ -67,8 +67,6 @@ ASSERT_SIZE(Magic150SpanPair, 0x38);
 /* D_801EFAF8 */
 extern Magic150SpanPair g_BMagicEyeBeamSpan;
 
-void func_801AFE18(void);
-
 void BMagic_EyeBeamStart(void);
 void BMagic_EyeBeamCharge(void);
 void BMagic_EyeBeamWaitSparks(void);
