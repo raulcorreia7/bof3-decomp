@@ -551,7 +551,7 @@ extern uptr                        g_EmiEntryTypes[11];
 /* D_80183274 */
 extern Callback                    g_SndXAStateHandlers[SND_XA_STATE_COUNT];
 /* D_80183A1C */
-extern uptr                        g_CharMasterModifiers[17];
+extern uptr                        g_CharMasterModifiers[MASTER_COUNT];
 /* D_80183A60 */
 extern Callback                    g_AreaSceneModeHandlers[4];
 /* D_80183A70 */
@@ -678,8 +678,6 @@ extern s8                      D_8018E98C;
 extern u32                     D_80190C60; /* end of the BSS stup2 clears */
 /* D_801C83D8 */
 extern ActorModeCallback       g_ActorModeHandlers[ACTOR_MODE_COUNT];
-extern u8*                     g_ItemCategoryIds[];
-extern u8*                     g_ItemCategoryCounts[];
 /* Ability elements and flags share a 16-bit mask in this image. */
 /* Not volatile: 37 matched SLUS readers keep the pointer in a register across a block (SYS_ProjectPanelQuads at +0xBC), and a volatile cell adds a reload there. */
 extern u8                      D_801F2C18;
@@ -1026,5 +1024,16 @@ s32 SYS_LoadExe(const char* path);
 extern uptr g_SndSEReaders[SND_BANK_COUNT];
 
 void SYS_ShowFileNotFound(void);
+
+/* Set the background clear RGB channels on both draw buffers to the same brightness. */
+#define GFX_SET_DRAW_RGB0(value)           \
+    do {                                   \
+        g_GfxBuffers[1].draw.b0 = (value); \
+        g_GfxBuffers[1].draw.g0 = (value); \
+        g_GfxBuffers[1].draw.r0 = (value); \
+        g_GfxBuffers[0].draw.b0 = (value); \
+        g_GfxBuffers[0].draw.g0 = (value); \
+        g_GfxBuffers[0].draw.r0 = (value); \
+    } while (0)
 
 #endif

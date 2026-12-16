@@ -1,8 +1,6 @@
 /* area085: one source file; the bytes show no boundary inside this image. */
 #include "area085_13.h"
 
-static void Area_AngelTowerGarrFightFadePalette(s32 delta);
-
 /* D_801F2C00 */
 const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(85);
 
@@ -145,18 +143,18 @@ MATCH static void Area_GarrFightBlinkStart(void) {
         selector = g_Actors[2].script_record;
     }
     for (index = 0; index < 5; index++) {
-        if (selector == D_801F3D70[index].selector) {
+        if (selector == g_AreaGarrFightScriptPicks[index].selector) {
             break;
         }
     }
 
     scratch  = (s16*)&g_ScratchPad;
     *scratch = work->vars[0];
-    Actor_SpawnFromRecord(D_801F3D4C + work->param.value * 17);
-    Script_Begin(D_801F3D70[index].script_index, D_801F3D70[index].position);
+    Actor_SpawnFromRecord(g_AreaGarrFightActorSpawns + work->param.value * 17);
+    Script_Begin(g_AreaGarrFightScriptPicks[index].script_index, g_AreaGarrFightScriptPicks[index].position);
     *scratch = work->vars[1];
-    Actor_SpawnFromRecord(D_801F3D4C + work->param.value * 17);
-    Script_Begin(D_801F3D70[index].script_index, D_801F3D70[index].position);
+    Actor_SpawnFromRecord(g_AreaGarrFightActorSpawns + work->param.value * 17);
+    Script_Begin(g_AreaGarrFightScriptPicks[index].script_index, g_AreaGarrFightScriptPicks[index].position);
     SELF_SET(work);
 
     g_Actors[work->vars[0]].pos.x.fixed -= ONE;
@@ -283,7 +281,7 @@ MATCH static void Area_AngelTowerGarrFightSelectScript(void) {
 /* func_801F3B5C */
 MATCH void Area_AngelTowerGarrFightStartPaletteAnimation(void) {
     GFX_PaletteFreeSlotOwner(SELF(Actor));
-    GFX_PaletteStartAnimation(SELF(u8), (u8*)D_801F4330);
+    GFX_PaletteStartAnimation(SELF(u8), (u8*)g_AreaGarrFightPaletteFrames);
     Script_Select(0);
 }
 
@@ -311,7 +309,7 @@ MATCH static void Area_AngelTowerGarrFightFadePaletteDown(void) {
 }
 
 /* func_801F3C3C */
-MATCH static void Area_AngelTowerGarrFightFadePalette(s32 delta) {
+MATCH void Area_AngelTowerGarrFightFadePalette(s32 delta) {
     u16* src;
     u16* dest;
     u16  color;
@@ -369,10 +367,12 @@ Callback g_AreaGarrFightFlashModeHandlers[5] = {Area_AngelTowerGarrFightFadeStar
 Callback g_AreaGarrFightBlinkModeHandlers[3] = {Area_GarrFightBlinkStart, Area_GarrFightBlinkStep,
                                                 Actor_FreePaletteFades};
 
-u8 D_801F3D4C[0x24] = {2, 1,   170, 0, 3, 3, 1,  37, 0,  65, 4, 2, 0,   104, 255, 255, 9, 1,
-                       1, 130, 0,   3, 3, 1, 37, 0,  65, 6,  2, 0, 104, 255, 255, 0,   0, 0};
+/* D_801F3D4C */
+u8 g_AreaGarrFightActorSpawns[0x24] = {2, 1,   170, 0, 3, 3, 1,  37, 0,  65, 4, 2, 0,   104, 255, 255, 9, 1,
+                                       1, 130, 0,   3, 3, 1, 37, 0,  65, 6,  2, 0, 104, 255, 255, 0,   0, 0};
 
-Area085ScriptPick D_801F3D70[5] = {
+/* D_801F3D70 */
+Area085ScriptPick g_AreaGarrFightScriptPicks[5] = {
     {2,   0, 0 },
     {5,   0, 0 },
     {99,  0, 6 },
@@ -380,7 +380,8 @@ Area085ScriptPick D_801F3D70[5] = {
     {101, 2, 10}
 };
 
-u8 D_801F3D80[4] = {0, 0, 120, 101};
+/* D_801F3D80 */
+u8 g_AreaGarrFightScriptPickPadding[4] = {0, 0, 120, 101};
 
 u8 g_AreaExits[12] = {37, 28, 83, 0, 128, 56, 0, 51, 0, 2, 1, 0};
 
@@ -524,7 +525,10 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaAreaScripts,
                        Area_AngelTowerGarrFightFadePaletteDown};
 
-u8 D_801F4308[40] = {33, 42, 9, 3, 33, 51, 9, 3, 33, 60,  9, 3, 33, 69,  9, 3, 33,  78, 9, 3,
-                     33, 87, 9, 3, 33, 96, 9, 3, 33, 105, 9, 3, 33, 114, 9, 3, 255, 9,  0, 0};
+/* D_801F4308 */
+u8 g_AreaGarrFightPaletteScript[40] = {33, 42, 9, 3, 33, 51, 9, 3, 33, 60,  9, 3, 33, 69,  9, 3, 33,  78, 9, 3,
+                                       33, 87, 9, 3, 33, 96, 9, 3, 33, 105, 9, 3, 33, 114, 9, 3, 255, 9,  0, 0};
 
-u8* D_801F4330[3] = {D_801F4308, D_801F4308, D_801F4308};
+/* D_801F4330 */
+u8* g_AreaGarrFightPaletteFrames[3] = {g_AreaGarrFightPaletteScript, g_AreaGarrFightPaletteScript,
+                                       g_AreaGarrFightPaletteScript};

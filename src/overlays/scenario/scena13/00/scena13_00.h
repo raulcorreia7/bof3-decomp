@@ -63,7 +63,6 @@ void Scene_ModeStart(void);
 void Scene_MonologueFade(void);
 /* func_801F735C */
 void Scene_MonologueNext(void);
-void func_801F3E60(s32 shift);
 void Scene_DragnierSurfaceRun(void);
 void Scene_RunKombinatArrival(void);
 void Scene_RunKombinatCamp(void);
@@ -91,9 +90,9 @@ void            Scene_JoinRei(void);
 void            Scene_JoinGarr(void);
 void            Scene_DispatchIdle(void);
 /* D_801FBFC8 */
-extern Callback g_Scenario13RunHandlers[];
+extern Callback g_Scenario13RunHandlers[SCENARIO_13_RUN_HANDLER_COUNT];
 /* D_801FBFE8 */
-extern Callback g_Scenario13DispatchHandlers[];
+extern Callback g_Scenario13DispatchHandlers[SCENARIO_13_DISPATCH_HANDLER_COUNT];
 
 #endif
 

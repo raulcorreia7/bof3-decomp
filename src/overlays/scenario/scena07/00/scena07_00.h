@@ -7,7 +7,6 @@
 #include "overlays/scenario/scenario.h"
 #include "platform/platform.h"
 
-void func_801F3C3C(s32 value);
 /* D_800E4C1E declared in area/area.h. */
 FAKE_ALIAS_DECL(s8 D_80144EC0);
 /* D_801FDD48 */
@@ -293,8 +292,8 @@ void                    Scene_SparkEmitterEnd(void);
 void                    Scene_RunFrame(void);
 extern ScenarioHandlers g_Scenario07Handlers;
 /* D_801FDFAC */
-extern Callback         g_Scenario07RunHandlers[];
+extern Callback         g_Scenario07RunHandlers[SCENARIO_07_RUN_HANDLER_COUNT];
 /* D_801FDFB4 */
-extern Callback         g_Scenario07DispatchHandlers[];
+extern Callback         g_Scenario07DispatchHandlers[SCENARIO_07_DISPATCH_HANDLER_COUNT];
 
 #endif

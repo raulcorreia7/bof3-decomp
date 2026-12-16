@@ -1254,9 +1254,29 @@ static inline void Battle_SeedQueuedSlotPanel(u8 unk14, u8 unk08) {
 }
 
 /* Add the queued text message and advance the battle UI state. The member declares temp. */
-#define BATTLE_SHOW_COMMAND_MESSAGE() \
-    temp = UI_MessageGetText(0x4000); \
-    Battle_AddMessage(2, 0xFF, temp); \
+#define BATTLE_SHOW_COMMAND_MESSAGE()          \
+    temp = UI_MessageGetText(GAME_TEXT_BLANK); \
+    Battle_AddMessage(2, 0xFF, temp);          \
     g_Battle.ui_mode += 1;
+
+/* Checks cancel/confirm inputs for a target selector and advances g_Battle.field on press. */
+#define BATTLE_CHECK_TARGET_CONFIRM_CANCEL(held, field, cancel_val, confirm_val) \
+    (held) = g_PadStates[0].pressed;                                             \
+    if (((held) & g_InputMasks[BATTLE_INPUT_CANCEL]) != 0u) {                    \
+        g_Battle.field = (cancel_val);                                           \
+        return;                                                                  \
+    }                                                                            \
+    if (((held) & g_InputMasks[BATTLE_INPUT_CONFIRM]) != 0u) {                   \
+        g_Battle.field = (confirm_val);                                          \
+        return;                                                                  \
+    }
+
+/* Resets the battle command phase and UI cursors back to the main command turn step. */
+static inline void Battle_ResetCommandPhase(void) {
+    g_Battle.phase.step     = 1;
+    g_Battle.phase.sub_step = 0;
+    g_Battle.ui_step        = 0;
+    g_Battle.ui_mode        = 0;
+}
 
 #endif

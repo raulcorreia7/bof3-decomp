@@ -243,7 +243,7 @@ MOD_HELPER static inline const Bof3HookDescriptor* Bof3Hook_GetDescriptors(size_
     {19u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_ROW | HOOK_FLAG_APPLY_AREA, 0, 0, "DRAGON_FORM_ABILITIES", "row.dragon_form_abilities", "g_BattleFormAbilityIds"},
     {20u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_ROW | HOOK_FLAG_APPLY_BOOT, 0, 0, "AREA_LOADS", "row.area_loads", "g_AreaLoads"},
     {21u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_ROW | HOOK_FLAG_APPLY_BOOT, 0, 0, "WORLD_MAP_REGIONS", "row.world_map_regions", "g_WorldMapRegions"},
-    {22u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_ROW | HOOK_FLAG_APPLY_BOOT, 0, 0, "WORLD_MAP_DESTINATIONS", "row.world_map_destinations", "D_801CD24C"},
+    {22u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_ROW | HOOK_FLAG_APPLY_BOOT, 0, 0, "WORLD_MAP_DESTINATIONS", "row.world_map_destinations", "g_WorldMapDestinations"},
     {23u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_ROW | HOOK_FLAG_APPLY_AREA, 0, 0, "FISHING_RODS", "row.fishing_rods", "g_FishingRods"},
     {24u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_ROW | HOOK_FLAG_APPLY_AREA, 0, 0, "FISHING_LURES", "row.fishing_lures", "g_FishingLures"},
     {25u, HOOK_PRIMITIVE_DATA, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_ROW | HOOK_FLAG_APPLY_AREA, 0, 0, "FISHING_TRADES", "row.fishing_trades", "g_FishingTrades"},

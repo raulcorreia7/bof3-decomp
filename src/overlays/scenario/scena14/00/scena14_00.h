@@ -30,7 +30,6 @@ extern u16 g_EdenReplyMessages[];
 extern u8  g_SceneActorSlot;
 
 void func_801F4400(void);
-void func_801F4508(void);
 void func_801F4584(void);
 void func_801F4674(void);
 void func_801F4764(void);
@@ -85,8 +84,8 @@ void Party_JoinRyuReiSavedCompanion(void);
 void Party_KeepOnlyRyuAdult(void);
 
 /* D_801FC488 */
-extern Callback g_Scenario14RunHandlers[];
+extern Callback g_Scenario14RunHandlers[SCENARIO_14_RUN_HANDLER_COUNT];
 /* D_801FC4BC */
-extern Callback g_Scenario14DispatchHandlers[];
+extern Callback g_Scenario14DispatchHandlers[SCENARIO_14_DISPATCH_HANDLER_COUNT];
 
 #endif

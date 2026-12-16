@@ -23,10 +23,11 @@ MATCH void Area_ClearCellCodes(void) {
 }
 
 /* func_801F2D18 */
-MATCH void Area_WorldMapShowMessage(void){WORLD_MAP_SHOW_MESSAGE(D_801F4EA4, WORLD_MAP_MESSAGE_ROWS)}
+MATCH void Area_WorldMapShowMessage(void){
+    WORLD_MAP_SHOW_MESSAGE(g_AreaYraalBeforeNueWorldMapMessages, WORLD_MAP_MESSAGE_ROWS)}
 #include "overlays/area/shared/Area_StepWorldMapCell.inc.c"
 
 /* func_801F2E20 */
 MATCH void Area_StepWorldMapCell(void) {
-    AREA_STEP_WORLDMAP_CELL(D_801F4F64);
+    AREA_STEP_WORLDMAP_CELL(g_AreaYraalBeforeNueCellStepHandlers);
 }

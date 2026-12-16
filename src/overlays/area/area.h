@@ -106,6 +106,18 @@ typedef struct AreaCellRect {
 
 ASSERT_SIZE(AreaCellRect, 4);
 
+/* One flagged trigger box: inclusive cell bounds (x0, y0)..(x1, y1), base facing, and flip scene flag. */
+typedef struct FlaggedTriggerBox {
+    u8 x0;
+    u8 y0;
+    u8 x1;
+    u8 y1;
+    u8 facing;
+    u8 flag_id;
+} FlaggedTriggerBox;
+
+ASSERT_SIZE(FlaggedTriggerBox, 6);
+
 /* The per-sprite transform state at 0x800E4940 (0x18-byte stride): the halfword translation base,
  * the normal and the rotation angles. */
 typedef struct AreaTransform {
@@ -176,15 +188,14 @@ ASSERT_OFFSET(TorchGaugeCells, rows, 0x00);
 /* D_80143F06 */
 FAKE_ALIAS_DECL(u8 g_GameLastCellType);
 /* func_801F2C38 */
-void            func_801F2C48(void);
+void      func_801F2C48(void);
 /* D_801D4285 */
-extern u8       g_MenuMasterStep;
+extern u8 g_MenuMasterStep;
 /* func_801F3360 */
-void            Area_ActorZoomOut(void);
-s32             Actor_StartMessage(ScriptState* entry_record);
-void            Area_DrawHUDSprite(s32 x, s32 y, u32 sprite_id);
-void            Area_DrawHUDBanner(s16 x, s16 y);
-extern Callback D_801F4F64[];
+void      Area_ActorZoomOut(void);
+s32       Actor_StartMessage(ScriptState* entry_record);
+void      Area_DrawHUDSprite(s32 x, s32 y, u32 sprite_id);
+void      Area_DrawHUDBanner(s16 x, s16 y);
 
 /* Ask Actor_ClaimSlot what the party battler in `slot` finds at its position: aim the task at the battler, look the party slot's selection up in `table`, run the probe of `type`, and store a found result in the battler's unk_0B. */
 static inline void Area_ClaimPartyActor(s32 slot, const u8* table, s32 type) {
