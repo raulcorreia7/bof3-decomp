@@ -159,11 +159,11 @@ MATCH void Menu_UpdateFormation(void) {
 
         frame                                                       = &g_StartPanels[8];
         pick                                                        = g_FormationPickRow * 3 + g_FormationPickColumn;
-        g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].pos.vx        = D_801EC4D0[pick].unk_00;
-        y2                                                          = D_801EC4D0[pick].unk_02;
+        g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].pos.vx        = D_801EC4D0[pick].x;
+        y2                                                          = D_801EC4D0[pick].y;
         frame->active                                               = 1;
         g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].pos.vy        = y2;
-        g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].v.frame.size  = D_801EC4D0[pick].unk_04 + 1;
+        g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].v.frame.size  = D_801EC4D0[pick].frame_size + 1;
         g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].v.frame.color = 0;
     }
     index                     = g_FormationCursorRow * 3 + g_FormationCursorColumn;
