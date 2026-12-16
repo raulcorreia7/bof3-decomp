@@ -555,4 +555,4 @@ u8 g_AreaGuardLookAnims[AREA015_GUARD_LOOK_ANIMS_BYTES]                     = {1
 PORT(const)
 Callback g_AreaPatrolStepHandlers[AREA015_PATROL_STEP_HANDLERS_COUNT] = {Area_PatrolLookStart, Area_GuardLookWait};
 /* D_801F4104 */
-u8 g_AreaPatrolLookAnims[AREA015_PATROL_LOOK_ANIMS_BYTES]             = {1, 1, 0, 1};
+u8       g_AreaPatrolLookAnims[AREA015_PATROL_LOOK_ANIMS_BYTES]       = {1, 1, 0, 1};
