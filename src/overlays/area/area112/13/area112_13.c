@@ -1,5 +1,6 @@
 /* area112: one source file; the bytes show no boundary inside this image. */
 #include "area112_13.h"
+#include "platform/seams.h"
 
 #define AREA112_RELAY_PORTAL_SCRIPTS_COUNT           2
 #define AREA112_RELAY_PORTAL_SCRIPTS_14_STREAM_BYTES 388
