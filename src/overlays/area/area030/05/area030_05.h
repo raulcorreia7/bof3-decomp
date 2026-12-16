@@ -30,8 +30,6 @@ typedef enum FishingShopMessageId {
 #define FISHING_SHOP_CURSOR_ROW    0x0F
 #define FISHING_SHOP_CURSOR_CHOSEN 0x40
 #define FISHING_SHOP_CURSOR_LOCKED 0x80
-/* The trade ids one pond offers. */
-#define FISHING_SHOP_STOCK_COUNT   10
 
 /* Payload prologue: the loader-verified module id and the "*%2d" format the
  * cost printers pass to sprintf. */

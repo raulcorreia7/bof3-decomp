@@ -155,9 +155,12 @@ MATCH static void Fishing_ShopChooseItem(void) {
 tail:
     Fishing_DrawWindowFrame(MENU_HEADER_X, MENU_HEADER_Y, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, 0);
     if (((s8)s_ListCursor & (FISHING_SHOP_CURSOR_CHOSEN | FISHING_SHOP_CURSOR_LOCKED)) == 0) {
-        WinDrawCueText(24, 20,
-                       Item_GetDescription(FISHING_SELECTED_TRADE.item_type, FISHING_SELECTED_TRADE.item_index) &
-                           HALF_MASK);
+        ManilloStock* stocks = g_FishingShopStock;
+        WinDrawCueText(
+            24, 20,
+            Item_GetDescription(g_FishingTrades[stocks[g_GameEntryFacing].trade_indexes[(s8)s_ListCursor]].item_type,
+                                g_FishingTrades[stocks[g_GameEntryFacing].trade_indexes[(s8)s_ListCursor]].item_index) &
+                HALF_MASK);
     }
     Fishing_ShopDrawTradeList(0);
 }
@@ -694,18 +697,18 @@ MATCH void Fishing_ShopDrawItemIcon(s32 x, s32 y, s32 item_id, s32 category, u8 
 
 /* func_800F7100 */
 MATCH static void Fishing_ShopTakeTradeItems(void) {
-    s32 i;
-    s32 trade_id;
-    u8  count;
+    s32           i;
+    s32           trade_id;
+    u8            count;
+    ManilloStock* stocks = g_FishingShopStock;
     for (i = 0; i < MANILLO_FISH_COUNT; i++) {
-        trade_id = g_FishingShopStock[g_GameEntryFacing].trade_indexes[(s8)s_ListCursor];
+        trade_id = stocks[g_GameEntryFacing].trade_indexes[(s8)s_ListCursor];
         if (g_FishingTrades[trade_id].fish_indexes[i] == GAME_NONE) {
             break;
         }
         count = g_FishingTrades[trade_id].fish_quantities[i] * ((s8)s_ListItemId);
         Item_Remove(ITEM_CATEGORY_ITEM,
-                    (g_FishingTrades[g_FishingShopStock[g_GameEntryFacing]
-                                         .trade_indexes[s_ListCursor & FISHING_SHOP_CURSOR_ROW]]
+                    (g_FishingTrades[stocks[g_GameEntryFacing].trade_indexes[s_ListCursor & FISHING_SHOP_CURSOR_ROW]]
                          .fish_indexes[i] +
                      ITEM_JELLYFISH) &
                         BYTE_MASK,
