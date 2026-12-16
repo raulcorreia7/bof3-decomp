@@ -257,7 +257,6 @@ class Project:
         hand = self.root / ASM / target / HAND_DIR / f"{stem}.s"
         if hand.is_file():
             return [hand], HAND_CATEGORY
-        relative = source.relative_to(self.root / SRC)
         directory = self.root / SPLIT / target
         found = [directory / f"{stem}.s"] if (directory / f"{stem}.s").is_file() else []
         data = directory / DATA_DIR

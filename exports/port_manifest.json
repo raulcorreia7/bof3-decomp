@@ -2990,7 +2990,9 @@
         [2149518256,232,"Char_GetExpToNextLevel"]
       ],
       "id":"emi/battle/batl_end/00",
-      "imports":[],
+      "imports":[
+        [2149510240,"func_801EEC60"]
+      ],
       "load":2149510144,
       "module_id":322,
       "ptr_aliases":[],
@@ -3032,7 +3034,9 @@
         [2149512316,380,"Battle_DrawGameOverWipe"]
       ],
       "id":"emi/battle/batl_ovr/00",
-      "imports":[],
+      "imports":[
+        [2149510156,"func_801EEC0C"]
+      ],
       "load":2149510144,
       "module_id":323,
       "ptr_aliases":[],
@@ -3206,6 +3210,9 @@
         [2149496032,"g_BattleEffectBattler",4],
         [2149496040,"g_BattleCurrentEnemy",4],
         [2149496048,"g_BattleEventSlots",96],
+        [2149496049,"g_BattleFirstEventType",0],
+        [2149496052,"g_BattleFirstEventPayload",0],
+        [2149496058,"g_BattleFirstEventTextStyle",0],
         [2149496144,"g_BattleTurnRanks",88],
         [2149496232,"g_BattleEnemyMessageCount",1],
         [2149496240,"g_BattleMessages",128],
@@ -3213,6 +3220,7 @@
         [2149498628,"g_BattleMessageReadIndex",1],
         [2149498632,"g_BattleMessageSlot",4],
         [2149498656,"s_BattleBattlerTemplates",960],
+        [2149498952,"s_BattleBattlerTemplateTails",960],
         [2149499616,"g_BattleActiveEffect",4],
         [2149499620,"g_BattleMessageActive",1],
         [2149499624,"g_BattleCalcStats",64],
@@ -4015,10 +4023,12 @@
         [2148233352,"g_BattleGeneSlotStates",36],
         [2148233388,"g_BattleGeneListScrollItems",12],
         [2148233400,"g_BattleCommandGridScrollItems",12],
+        [2148276648,"g_BattleBossModule",0],
         [2148417660,"g_BattleEnemyEvents",0],
         [2148816116,"g_BattleAbilityCursors",9],
         [2148818692,"D_80145F04",0],
         [2148818730,"D_80145F2A",2],
+        [2148819402,"D_801461CA",0],
         [2148819683,"g_BattleUIStep_nv",1],
         [2148819696,"g_BattleSelectionState",165],
         [2148819724,"g_BattleTurnOrder",11],
@@ -4035,6 +4045,7 @@
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",0],
         [2149496538,"D_801EB6DA",2],
+        [2149496620,"D_801EB72C_rows",0],
         [2149498608,"g_BattleStatDisplayTemplate",24],
         [2149498656,"s_BattleBattlerTemplates",960],
         [2149499696,"g_BattleEffects",0],
@@ -14306,6 +14317,7 @@
         [2149351660,"g_CameraZoomPanModeHandlers",12],
         [2149351672,"g_ActorTossModeHandlers",16],
         [2149351688,"s_ActorTossArcs",24],
+        [2149351692,"D_801C810C",0],
         [2149351712,"g_ActorAnimOnceModeHandlers",12],
         [2149351724,"g_ActorRockModeHandlers",24],
         [2149351748,"g_ActorProjectileModeHandlers",16],
@@ -17468,7 +17480,9 @@
         [2149391104,332,"Title_UpdateWindowFade"]
       ],
       "id":"emi/etc/game/01",
-      "imports":[],
+      "imports":[
+        [2149150584,"func_80196F78"]
+      ],
       "load":2149387264,
       "module_id":32,
       "ptr_aliases":[],

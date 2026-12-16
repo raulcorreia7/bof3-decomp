@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
+import os
 import re
 import struct
-import os
 from pathlib import Path
 from types import SimpleNamespace
 
