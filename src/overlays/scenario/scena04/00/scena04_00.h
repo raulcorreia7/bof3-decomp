@@ -85,8 +85,58 @@ typedef struct SceneLaserRay {
 
 ASSERT_SIZE(SceneLaserRay, 0x20);
 
-/* The five 0x20-byte laser segment keys Scene_SeedLaserRays seeds and Scene_BoxDrawLines draws. */
+/* The five 0x20-byte segment keys Scene_BoxDrawLines draws; Scene_SeedLaserRays seeds each non-start_x word through its interior alias. */
 extern SceneLaserRay g_SceneLaserRays[SCENE_LASER_RAY_COUNT];
+/* D_801FA2C4 */
+extern s32           g_SceneRayFirstStartY;
+/* D_801FA2C8 */
+extern s32           g_SceneRayFirstStartZ;
+/* D_801FA2D0 */
+extern s32           g_SceneRayFirstEndX;
+/* D_801FA2D4 */
+extern s32           g_SceneRayFirstEndY;
+/* D_801FA2D8 */
+extern s32           g_SceneRayFirstEndZ;
+/* D_801FA2E4 */
+extern s32           g_SceneRaySecondStartY;
+/* D_801FA2E8 */
+extern s32           g_SceneRaySecondStartZ;
+/* D_801FA2F0 */
+extern s32           g_SceneRaySecondEndX;
+/* D_801FA2F4 */
+extern s32           g_SceneRaySecondEndY;
+/* D_801FA2F8 */
+extern s32           g_SceneRaySecondEndZ;
+/* D_801FA304 */
+extern s32           g_SceneRayThirdStartY;
+/* D_801FA308 */
+extern s32           g_SceneRayThirdStartZ;
+/* D_801FA310 */
+extern s32           g_SceneRayThirdEndX;
+/* D_801FA314 */
+extern s32           g_SceneRayThirdEndY;
+/* D_801FA318 */
+extern s32           g_SceneRayThirdEndZ;
+/* D_801FA324 */
+extern s32           g_SceneRayFourthStartY;
+/* D_801FA328 */
+extern s32           g_SceneRayFourthStartZ;
+/* D_801FA330 */
+extern s32           g_SceneRayFourthEndX;
+/* D_801FA334 */
+extern s32           g_SceneRayFourthEndY;
+/* D_801FA338 */
+extern s32           g_SceneRayFourthEndZ;
+/* D_801FA344 */
+extern s32           g_SceneRayFifthStartY;
+/* D_801FA348 */
+extern s32           g_SceneRayFifthStartZ;
+/* D_801FA350 */
+extern s32           g_SceneRayFifthEndX;
+/* D_801FA354 */
+extern s32           g_SceneRayFifthEndY;
+/* D_801FA358 */
+extern s32           g_SceneRayFifthEndZ;
 FAKE_ALIAS_DECL(u8 g_PartyFieldOrder);
 FAKE_ALIAS_DECL(u8 D_80144F5B);
 FAKE_ALIAS_DECL(u8 D_80144F5C);
