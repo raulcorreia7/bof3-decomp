@@ -15,8 +15,9 @@ extern u16 D_801F3668[];
 /* The ground height step of each cell, read by Area_FreighterGateMove in signed rows. */
 extern s8 D_801F3670[];
 
+#define AREA_FREIGHTER_DEPTH_COUNT 4
 /* The two cell depths of each depth row: [0] while pos.z is -0x200, else [1]. */
-extern AreaCellDepthPair D_801F3674[];
+extern AreaCellDepthPair D_801F3674[AREA_FREIGHTER_DEPTH_COUNT];
 /* The first and end part of each part range Area_FreighterDrawGate draws. */
 extern RangeU8           D_801F367C[];
 /* The four corner offsets (x, y, z) of each quad shape, in 128-unit steps. */

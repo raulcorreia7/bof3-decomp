@@ -1638,7 +1638,7 @@ _spu_rev_workareasize = { addr = 0x80183FB4, size = 0x28, source = "PsyQ 3.7 LIB
 _spu_rev_param = { addr = 0x80183FDC, size = 0x2A8, source = "PsyQ 3.7 LIBSPU s_rmp.o _spu_rev_param, 680 bytes equal retail." }
 _snd_seq_tick_env = { addr = 0x80184440, alias = true, source = "PsyQ 3.7 LIBSND data symbol kept so the split accounts for the library data the game never names." }
 _svm_sreg = { addr = 0x80184458, alias = true, source = "PsyQ 3.7 LIBSND data symbol kept so the split accounts for the library data the game never names." }
-g_IntrDispatchTable = { addr = 0x80185670, type = "IntrDispatch", size = 0x18, alias = true, source = "PsyQ LIBETC interrupt callback dispatch table (intr.o)." }
+g_IntrDispatches = { addr = 0x80185670, type = "IntrDispatch", size = 0x18, alias = true, source = "PsyQ LIBETC interrupt callback dispatch table (intr.o)." }
 g_IntrDispatch = { addr = 0x80185690, type = "IntrDispatch*", size = 0x4, alias = true, source = "PsyQ LIBETC pointer to the active IntrDispatch table (intr.o)." }
 Vcount = { addr = 0x801856C4, size = 0x4, source = "PsyQ LIBETC vblank counter, one per vblank; v_wait spins until it reaches its target." }
 CD_cbsync = { addr = 0x80185780, alias = true, source = "PsyQ 3.7 LIBCD data symbol kept so the split accounts for the library data the game never names." }

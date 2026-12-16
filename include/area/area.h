@@ -443,7 +443,7 @@ ASSERT_PSX_SIZE(AreaRuntimePointers, AREA_WORK_POINTERS_SIZE);
 /* D_801459F0 */
 extern AreaRuntimePointers g_AreaRuntime;
 
-/* `0x80149328` - transient field camera offset, step speed, and refresh counters. */
+/* Transient field camera offset, step speed, and refresh counters. */
 typedef struct AreaCameraMotion {
     s16 offset_x;      /* 0x00 */
     s16 offset_y;      /* 0x02 */

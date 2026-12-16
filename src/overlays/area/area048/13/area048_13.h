@@ -17,12 +17,12 @@ extern u8       D_801F4D79[];
 extern Callback g_AreaMomoTowerDoorStepHandlers[];
 /* The vertex triplets the curtain projects: x, y and z bytes, four per quad. */
 extern s8       g_AreaMomoTowerDoorQuadCorners[8][4][3];
-#define AREA_DOOR_QUAD_COUNT    8
-#define AREA_DOOR_VARIANT_COUNT 2
+#define AREA_DOOR_QUAD_COUNT 8
+#define AREA_DOOR_MODE_COUNT 2
 
-/* Two tile/palette words per door quad, indexed by the active variant bit. */
+/* Two tile/palette words per door quad, indexed by the active mode bit. */
 typedef struct AreaDoorTileVariants {
-    u32 variants[AREA_DOOR_VARIANT_COUNT];
+    u32 variants[AREA_DOOR_MODE_COUNT];
 } AreaDoorTileVariants;
 
 ASSERT_SIZE(AreaDoorTileVariants, 8);

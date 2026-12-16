@@ -226,7 +226,7 @@ extern u8            g_CommuSubSubStep;
  * callbacks the engine installs (0x8016C548 sits in the image, the second is
  * null-checked before the call). D_801856A4 is an s32 slot array whose address
  * is taken (`addiu v0, v0, %lo(D_801856A4)`, exe/slus_004_22@0x801750C4). */
-/* PsyQ libetc interrupt dispatcher table and active table pointer (0x80185670 / 0x80185690). */
-extern IntrDispatch  g_IntrDispatchTable;
+/* PsyQ libetc interrupt dispatcher table and active table pointer. */
+extern IntrDispatch  g_IntrDispatches;
 extern IntrDispatch* g_IntrDispatch;
 #endif

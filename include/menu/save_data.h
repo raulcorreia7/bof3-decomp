@@ -273,7 +273,7 @@ typedef struct SaveIcon {
 ASSERT_OFFSET(SaveIcon, bytes, 0x00);
 ASSERT_SIZE(SaveIcon, SAVE_ICON_SIZE);
 
-/* `0x80145E14` - PsyQ software and hardware memory-card event descriptors opened by SYS_InitCard. */
+/* PsyQ software and hardware memory-card event descriptors opened by SYS_InitCard. */
 typedef struct SysCardEvents {
     s32 software_io;      /* 0x00 */
     s32 software_timeout; /* 0x04 */

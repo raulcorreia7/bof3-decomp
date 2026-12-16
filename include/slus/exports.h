@@ -151,6 +151,10 @@ FAKE_ALIAS_DECL(u8 D_801454F2);
 struct AreaActorDef;
 /* D_801459F4 */
 FAKE_ALIAS_DECL(struct AreaActorDef* g_SceneActorDefs);
+/* D_801459F8 */
+FAKE_ALIAS_DECL(void* g_SysSectorBuffer);
+/* D_801459FC */
+FAKE_ALIAS_DECL(u8* g_GfxUploadCursor);
 /* Event descriptors opened by the executable's card setup. */
 /* The palette cell map: 4 rows of 16 cells, 0xFF where a cell is free. */
 #define PALETTE_MAP_ROWS    4
