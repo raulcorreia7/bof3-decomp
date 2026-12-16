@@ -6,10 +6,21 @@
 
 #include "overlays/area/worlds/world04.h"
 
+#define AREA174_MYRIA_ROOM_PARTICLE_MODE_HANDLERS_COUNT  4
+#define AREA174_MYRIA_ROOM_CELL_LIFT_STEP_HANDLERS_COUNT 5
+#define AREA174_MYRIA_ROOM_CELL_LIFT_PARAMS_BYTES        20
+#define AREA174_MYRIA_ROOM_SCREEN_SCALES_BYTES           4
+#define AREA174_MYRIA_ROOM_PALETTE_FRAMES_COUNT          17
+#define AREA174_MYRIA_ROOM_POSE_SCRIPTS_COUNT            3
+#define AREA174_MYRIA_ROOM_SHAKE_OFFSETS_BYTES           16
+#define AREA174_PAD_00_BYTES                             3
+#define AREA174_PAD_18_BYTES                             4
+#define AREA174_PAD_28_BYTES                             4
+
 /* The work origin offset, step and threshold this overlay advances. */
-#define AREA_ORIGIN_OFFSET       0x30
-#define ACTOR_SCREEN_X_STEP      0x10
-#define ACTOR_SCREEN_X_THRESHOLD 0x80
+#define AREA_ORIGIN_OFFSET                               0x30
+#define ACTOR_SCREEN_X_STEP                              0x10
+#define ACTOR_SCREEN_X_THRESHOLD                         0x80
 
 /* The multiplier that derives the link byte from the current actor's byte offset. */
 /* Removed ACTOR_LINK_MULTIPLIER: use pointer subtraction (g_CurrentActor - g_Actors). */

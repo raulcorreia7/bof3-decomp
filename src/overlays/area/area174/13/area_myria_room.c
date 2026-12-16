@@ -1,5 +1,3 @@
-#include "Actor_RunScriptRowStep.h"
-
 #define AREA174_ENTRIES_COUNT                  2
 #define AREA174_EXITS_BYTES                    36
 #define AREA174_SETUP_STREAM_BYTES             564
