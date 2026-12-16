@@ -5990,10 +5990,10 @@ MATCH void Fishing_SpawnFish(void) {
  * 0x5F. */
 /* func_801DE4AC */
 MATCH static void Fishing_UpdateFish(void) {
-    Callback* table;
-    s32       i;
-    s32       off;
-    s32       base;
+    PORT(const) Callback* table;
+    s32                   i;
+    s32                   off;
+    s32                   base;
 
     i     = 0;
     table = g_FishingFishStepHandlers;
