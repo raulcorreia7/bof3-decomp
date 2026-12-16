@@ -180,7 +180,6 @@ extern u8              g_AreaSceneScriptActive;
 extern u8              g_AreaHeightOffsetEnabled;
 extern AreaLoad* const g_AreaLoads[AREA_COUNT]; /* 0x8017F974 */
 #define UI_ICON_CLUT_COLUMN_BYTES 0x18
-#define CHAR_ID_SLOT_COUNT        12
 #define ROUTE_SPEED_SCALE_COUNT   8
 #define AREA_MUSIC_CHOICE_COUNT   15
 #define PARTY_ARCHIVE_COUNT       20

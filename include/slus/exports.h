@@ -14,6 +14,7 @@
 #include "common/callback.h"
 #include "game/fairy.h"
 #include "game/text.h"
+#include "scenario/flags.h"
 #include "sys/scene.h"
 #include "sys/sched.h"
 #include "platform/platform.h"
