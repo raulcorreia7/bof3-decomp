@@ -300,7 +300,7 @@ PORT(const)
 Callback g_BattleEscapeScrollModeHandlers[BATTLE_ESCAPE_SCROLL_MODE_COUNT] = {Battle_StartEscapeScroll,
                                                                               Battle_SucceedEscape, Battle_EndEscape};
 /* D_800B44F0 */
-u8 g_BattleEscapeThresholds[BATTLE_ESCAPE_THRESHOLD_COUNT]                 = {
+u8       g_BattleEscapeThresholds[BATTLE_ESCAPE_THRESHOLD_COUNT]           = {
     0x20, 0x24, 0x28, 0x2C, 0x30, 0x34, 0x00, 0x00,
 };
 /* D_800B44F8 */

@@ -302,7 +302,7 @@ PORT(const) Callback g_Commu03Step0StepHandlers[COMMU03_STEP0_COUNT] = {Fairy_In
 PORT(const) Callback g_Commu03Step1StepHandlers[COMMU03_STEP1_COUNT] = {Fairy_SelectMusicTrack, Fairy_PlayMusicTrack};
 /* D_801D18E4 */
 PORT(const)
-Callback g_Commu03Step2StepHandlers[COMMU03_STEP2_COUNT]    = {Fairy_RestoreMusicRoomBGM, Fairy_PlayRestoredBGM,
+Callback   g_Commu03Step2StepHandlers[COMMU03_STEP2_COUNT]  = {Fairy_RestoreMusicRoomBGM, Fairy_PlayRestoredBGM,
                                                                Fairy_SlideOutMusicRoom, Fairy_EndCommuScene};
 /* D_801D18F4 */
 u8         g_FairyMusicArrowLabel[FAIRY_MUSIC_GLYPH_LENGTH] = ">>>";

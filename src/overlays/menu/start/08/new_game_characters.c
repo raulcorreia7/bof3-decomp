@@ -505,9 +505,9 @@ static u8 s_gap_801ECD04[START_CONFIG_PAD_BYTES] = {
 u8 g_MenuConfigInputSlots[MENU_CONFIG_BUTTON_SLOTS] = {0, 1, 6, 2, 3, 4};
 /* D_801ECD1C */
 PORT(const)
-Callback g_MenuConfigCloseStepHandlers[MENU_CONFIG_CLOSE_STEP_COUNT] = {Menu_ConfigSlideOut, Menu_StartNewGame};
+Callback   g_MenuConfigCloseStepHandlers[MENU_CONFIG_CLOSE_STEP_COUNT] = {Menu_ConfigSlideOut, Menu_StartNewGame};
 /* D_801ECD24 */
-StartLabel g_MenuConfigLabels[MENU_CONFIG_LABEL_COUNT]               = {
+StartLabel g_MenuConfigLabels[MENU_CONFIG_LABEL_COUNT]                 = {
     {4, 0x1E, "Fast"  },
     {4, 0x42, "Med>"  },
     {4, 0x66, "Slow"  },
@@ -924,7 +924,7 @@ Callback g_MenuStartMessageStepHandlers[MENU_START_PANEL9_STATE_COUNT] = {Menu_P
                                                                           Menu_MessagePanelSlideIn};
 /* The width and height of the frame the cursor-frame panel draws, by its frame type (panel task byte 0x0A). */
 /* D_801ED42C */
-Vec2U16 g_MenuStartCursorFrames[MENU_START_CURSOR_FRAME_COUNT]         = {
+Vec2U16  g_MenuStartCursorFrames[MENU_START_CURSOR_FRAME_COUNT]        = {
     {0x0110, 0x34},
     {0x80,   0x34},
     {0x44,   0x34},
@@ -1027,15 +1027,15 @@ PORT(const)
 Callback g_MenuPartyListStepHandlers[MENU_START_PANEL19_STATE_COUNT] = {Menu_PanelIdle, Menu_PartyListPanelSlideOut,
                                                                         Menu_PartyListPanelSlideLeft};
 /* D_801ED5D4 */
-u8 g_StartStatusLabelPoison[MENU_MEDIUM_LABEL_SIZE]                  = {0xFF, 0xFF, 0xA0, 0x62, 0x00, 0x00, 0x00, 0x00};
+u8       g_StartStatusLabelPoison[MENU_MEDIUM_LABEL_SIZE]            = {0xFF, 0xFF, 0xA0, 0x62, 0x00, 0x00, 0x00, 0x00};
 /* D_801ED5DC */
-u8 g_StartStatusLabelConfusion[MENU_MEDIUM_LABEL_SIZE]               = {0x64, 0x88, 0x81, 0x88, 0x00, 0x00, 0x00, 0x00};
+u8       g_StartStatusLabelConfusion[MENU_MEDIUM_LABEL_SIZE]         = {0x64, 0x88, 0x81, 0x88, 0x00, 0x00, 0x00, 0x00};
 /* D_801ED5E4 */
 PORT(const)
-Callback g_MenuGeneStepHandlers[MENU_START_PANEL20_STATE_COUNT] = {Menu_PanelIdle, Menu_GenePanelSlideOut,
-                                                                   Menu_GenePanelSlideLeft};
+Callback      g_MenuGeneStepHandlers[MENU_START_PANEL20_STATE_COUNT] = {Menu_PanelIdle, Menu_GenePanelSlideOut,
+                                                                        Menu_GenePanelSlideLeft};
 /* D_801ED5F0 */
-SpriteRunPart g_MenuGeneBarLeft[MENU_GENE_BAR_PART_COUNT]       = {
+SpriteRunPart g_MenuGeneBarLeft[MENU_GENE_BAR_PART_COUNT]            = {
     {0, 0, 11            },
     {1, 0, 20            },
     {2, 0, 12            },
