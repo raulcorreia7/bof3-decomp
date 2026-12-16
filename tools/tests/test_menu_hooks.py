@@ -88,8 +88,7 @@ STUBS = {
     ),
     SAVE: (
         "",
-        "g_SaveCardPort g_SaveCardStatus g_SysCardSoftwareIoEvent g_SysCardSoftwareTimeoutEvent "
-        "g_SysCardSoftwareNewEvent g_SysCardSoftwareErrorEvent",
+        "g_SaveCardPort g_SaveCardStatus g_SysCardEvents",
     ),
 }
 

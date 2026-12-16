@@ -47,7 +47,7 @@ SE_LAYER_FIELDS = (
 )
 DATA = " ".join(
     [
-        "D_8018232A D_8018B418 D_8018B41A g_BGMTracks g_SaveData g_SelectionSepSlots g_SelectionSequences g_SndBGMCueLevel",
+        "g_SndSEFirstPlayFlag D_8018B418 D_8018B41A g_BGMTracks g_SaveData g_SelectionSepSlots g_SelectionSequences g_SndBGMCueLevel",
         "g_SndSEBank g_SndSELastRetrigger g_SndSELastVoice g_SndSELayers g_SndSERecord g_SndSEReaders",
         "g_SndSERetrigger g_SndSEUseVolume g_SndSEVABId g_SndSEVolumeL g_SndSEVolumeR g_SndVoiceStatus g_SelectionEffectVoices",
         *(
