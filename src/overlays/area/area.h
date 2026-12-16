@@ -432,6 +432,15 @@ bool Game_WorldMapRequest(void);
     FAKE_BARRIER();                                                     \
     record->args[1] = (t1)[g_UIMessageChoice * 2]
 
+#define AREA_ANSWER_PICK_SPEC(table)                                    \
+    Actor* record;                                                      \
+    record = g_ScriptActor;                                             \
+    MESSAGE_REQUEST_CLEAR();                                            \
+    record->args[0] = (table)[g_UIMessageChoice].script_id;             \
+    /* FAKE: retail reloads the selection byte after the 0x18 store. */ \
+    FAKE_BARRIER();                                                     \
+    record->args[1] = (table)[g_UIMessageChoice].mirror
+
 #define AREA_ANSWER_INN_OR_PICK_PAIR(t0, t1)                            \
     Actor* record;                                                      \
     MESSAGE_REQUEST_CLEAR();                                            \
