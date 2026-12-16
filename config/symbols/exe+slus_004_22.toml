@@ -1748,7 +1748,7 @@ _svm_damper = { addr = 0x8018E1E0, alias = true, source = "PsyQ 3.7 LIBSND data 
 _svm_vab_tn = { addr = 0x8018E1E8, alias = true, source = "PsyQ 3.7 LIBSND data symbol kept so the split accounts for the library data the game never names." }
 g_SaveCardStatus = { addr = 0x8018E228, type = "s32", size = 0x4, source = "Status of the memory card." }
 _spu_RQ = { addr = 0x8018E230, alias = true, source = "PsyQ 3.7 LIBSPU data symbol kept so the split accounts for the library data the game never names." }
-g_MenuBateMode = { addr = 0x8018E244, size = 0x1, source = "Beyd training menu mode (0=equipment screen, 1=training tally)." }
+g_MenuBateMode = { addr = 0x8018E244, type = "u8", size = 0x1, source = "Beyd training menu mode (0=equipment screen, 1=training tally)." }
 _svm_stereo_mono = { addr = 0x8018E246, alias = true, source = "PsyQ 3.7 LIBSND data symbol kept so the split accounts for the library data the game never names." }
 _snd_ev_flag = { addr = 0x8018E248, alias = true, source = "PsyQ 3.7 LIBSND data symbol kept so the split accounts for the library data the game never names." }
 kMaxPrograms = { addr = 0x8018E24C, alias = true, source = "PsyQ 3.7 LIBSND data symbol kept so the split accounts for the library data the game never names." }
