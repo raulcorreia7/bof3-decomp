@@ -19,6 +19,7 @@ MATCH void SYS_ClearFlag(void* bits, u32 bit_index) {
 
     p = (u8*)bits + ((bit_index & BYTE_MASK) >> 3);
     *p &= ~(1 << (bit_index & 0x7));
+    (void)HOOK_EVENT(HOOK_FLAG_CLEAR, bits, bit_index & BYTE_MASK);
 }
 
 /* Returns bit bit_index of the byte array at bits. */
@@ -34,4 +35,5 @@ MATCH void SYS_ToggleFlag(void* bits, u8 bit_index) {
 
     p = (u8*)bits + ((bit_index & BYTE_MASK) >> 3);
     *p ^= 1 << (bit_index & 0x7);
+    (void)HOOK_EVENT(HOOK_FLAG_TOGGLE, bits, bit_index);
 }

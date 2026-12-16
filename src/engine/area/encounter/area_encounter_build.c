@@ -329,7 +329,7 @@ loop:
     if ((sum & BYTE_MASK) < (u32)masked) {
         index += 1;
         formation++;
-        if ((index & BYTE_MASK) < 8U) {
+        if ((index & BYTE_MASK) < HOOK_TABLE_COUNT(formations, 8U)) {
             goto loop;
         }
         return 0;

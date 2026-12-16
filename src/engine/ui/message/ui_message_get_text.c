@@ -1,4 +1,5 @@
 #include "engine/slus/slus.h"
+#include "hooks/mods.h"
 #include "hooks/text.h"
 
 /* Returns the string a resource id selects. */
@@ -9,7 +10,7 @@ MATCH u8* UI_MessageGetText(u32 resource_id) {
     u8*           group;
     u16           offset;
 
-    base   = MEM_PTR(u8, RESOURCE_TABLE_BASE);
+    base   = (u8*)HOOK_TABLE_BASE(shared_messages, MEM_PTR(u8, RESOURCE_TABLE_BASE));
     entry  = (u32*)(base + (RESOURCE_ID_GROUP_WORD(resource_id)));
     group  = base + *entry;
     offset = *(u16*)(group + (RESOURCE_ID_INDEX(resource_id) * 2));

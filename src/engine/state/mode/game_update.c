@@ -367,3 +367,11 @@ MATCH void Game_UpdateBattle(void) {
     state    = g_GameEntrySubstate;
     handlers[state]();
 }
+
+#if !MATCHING
+/* Exposes live retail engine state tables to external IoC hook consumers. */
+MOD_HELPER void Bof3Hook_GetLiveStateView(Bof3StateView* view) {
+    Bof3Hook_InitStateView(view, ACTOR_COUNT + PARTY_ACTOR_COUNT, &g_SaveData, &g_ScenarioState, g_ScriptVars, g_Actors,
+                           g_SpawnedActors, &g_Battle, &g_Game, &g_GameArea, &g_AreaCamera);
+}
+#endif

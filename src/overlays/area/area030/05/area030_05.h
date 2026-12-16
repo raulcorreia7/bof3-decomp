@@ -51,6 +51,11 @@ extern const FishingShopOverlayHeader g_FishingShopHeader;
 #endif
 /* The trade ids each pond offers, by g_GameEntryFacing, GAME_NONE after the last; the area image owns them. */
 extern u8 g_FishingShopStock[MANILLO_SHOP_COUNT][MANILLO_TRADE_COUNT];
+#if HOOK_TABLE_BASE_ENABLED
+  #define FISHING_SHOP_STOCK ((u8(*)[MANILLO_TRADE_COUNT])HOOK_TABLE_BASE(fishing_shop_stock, g_FishingShopStock))
+#else
+  #define FISHING_SHOP_STOCK g_FishingShopStock
+#endif
 
 /* func_800F7094 */
 void Fishing_ShopDrawItemIcon(s32 x, s32 y, s32 item_id, s32 category, u8 selected);
