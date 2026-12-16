@@ -56,6 +56,8 @@
 #define FAIRY_COMMU05_STEP_COUNT              5
 #define FAIRY_VILLAGE_COPY_ITEM_COUNT         16
 #define FAIRY_COPY_OUTCOME_COUNT              5
+#define FAIRY_BATTLE_WINDOW_PAD_004_BYTES     0x594
+#define FAIRY_BATTLE_WINDOW_PAD_599_BYTES     0x1E7
 #define FAIRY_BATTLE_WINDOW_NAME_PAD          0x38
 
 #define FAIRY_VILLAGE_VARIANT_COUNTER_COUNT   8
@@ -178,9 +180,9 @@ extern u8                    g_FairyJobSpawnSpots[FAIRY_VILLAGE_TASK_ROW_COUNT][
   #define g_FairyExploreRewardRolls                                                         \
       HOOK_TABLE_PTR(const FairyRewardRoll, fairy_explore_rolls, g_FairyExploreRewardRolls)
   #define g_FairyVillage           HOOK_TABLE_STRUCT(FairyVillage, fairy_village, g_FairyVillage)
-  #define g_FairyCultureThresholds HOOK_TABLE_PTR(u16, fairy_culture_thresholds, g_FairyCultureThresholds)
-  #define g_FairyJobProgressCaps   HOOK_TABLE_PTR(u8, fairy_job_progress_caps, g_FairyJobProgressCaps)
-  #define g_FairyMusicLevelCaps    HOOK_TABLE_PTR(u8, fairy_music_level_caps, g_FairyMusicLevelCaps)
+  #define g_FairyCultureThresholds HOOK_TABLE_PTR(u16, fairy_culture_thresholds, (g_FairyVillage.culture_threshold))
+  #define g_FairyJobProgressCaps   HOOK_TABLE_PTR(u8, fairy_job_progress_caps, (g_FairyVillage.job_progress_cap))
+  #define g_FairyMusicLevelCaps    HOOK_TABLE_PTR(u8, fairy_music_level_caps, (g_FairyVillage.music_level_cap))
   #define g_FairyJobSpawnSpots                                                                             \
       HOOK_TABLE_ROWS(u8, FAIRY_VILLAGE_TASK_ROW_FIELD_COUNT, fairy_job_spawn_spots, g_FairyJobSpawnSpots)
 #endif
@@ -294,9 +296,9 @@ s32 Fairy_CountFairies(void);
  * battle_count, fairy_culture (+0xCEC), the first room timer (+0xED4), and saved names (+0xF10). */
 typedef struct FairyBattleSaveWindow {
     /* 0x000 */ u32 battle_count;
-    /* 0x004 */ u8  pad_004[0x594];
+    /* 0x004 */ u8  pad_004[FAIRY_BATTLE_WINDOW_PAD_004_BYTES];
     /* 0x598 */ u8  fairy_culture;
-    /* 0x599 */ u8  pad_599[0x1E7];
+    /* 0x599 */ u8  pad_599[FAIRY_BATTLE_WINDOW_PAD_599_BYTES];
     /* 0x780 */ u32 first_room_timer;
     /* 0x784 */ u8  pad_784[FAIRY_BATTLE_WINDOW_NAME_PAD];
     /* 0x7BC */ u8  saved_names[FAIRY_VILLAGE_COUNT][FAIRY_NAME_LENGTH];
