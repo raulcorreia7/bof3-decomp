@@ -443,7 +443,7 @@ MATCH void Scene_RunMyriaBattle(void) {
                 UI_ModeSet(UI_MODE_LONG_WHITE_OUT);
                 g_ScenarioState.sub_step = 0x34;
             }
-            func_801F32D4();
+            Area_LiftRideWrapScroll();
             break;
         case 52:
             if (WINDOW_EFFECT_BUSY()) {
@@ -526,9 +526,9 @@ MATCH void Scene_ShowEntityMessage(Actor* entity) {
 
     message = g_CampCharacterIds[entity->callback_index];
     if (g_GameAreaId == AREA_ID_DESERT_CAMP_SECOND) {
-        UI_MessageStartArea(func_801F326C(message));
+        UI_MessageStartArea((s16)Area_DesertCampSecondTalkMessage(message));
     } else {
-        UI_MessageStartArea(func_801F37AC(message));
+        UI_MessageStartArea((s16)Area_DesertCampFirstTalkMessage(message));
     }
     g_GameRequest = GAME_REQUEST_MESSAGE;
 }
