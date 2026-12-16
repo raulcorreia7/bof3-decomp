@@ -6,5 +6,5 @@
 
 /* func_801F0440 */
 MATCH void BMagic_VigorEffectClear(void) {
-    BMAGIC_CLEAR_ORBIT_HEADER(g_BMagicSparkle);
+    BMAGIC_CLEAR_ORBIT_HEADER(g_BMagicVigorSparkle);
 }

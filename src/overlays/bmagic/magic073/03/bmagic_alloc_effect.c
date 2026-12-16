@@ -6,7 +6,7 @@
 
 /* func_801F0454 */
 MATCH void BMagic_VitalizeEffectClear(void) {
-    BMAGIC_CLEAR_ORBIT_HEADER(g_BMagicSparkle);
+    BMAGIC_CLEAR_ORBIT_HEADER(g_BMagicVitalizeSparkle);
 }
 
 /* func_801F04A4 */

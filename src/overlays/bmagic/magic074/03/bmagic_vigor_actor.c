@@ -36,7 +36,7 @@ static void Effect_SparkleDrawWedges(u16 angle, u16 radius);
 
 /* func_801EF710 */
 MATCH void BMagic_VigorSlotUpdate(void) {
-    SYS_DISPATCH_TASK(g_BMagicVigorSlotModeHandlers, mode, g_BMagicSparkle);
+    SYS_DISPATCH_TASK(g_BMagicVigorSlotModeHandlers, mode, g_BMagicVigorSparkle);
 }
 
 /* func_801EF754 */
@@ -44,7 +44,7 @@ MATCH void BMagic_VigorSlotUpdate(void) {
 
 /* func_801EF754 */
 MATCH void BMagic_VigorSparkleUpdate(void) {
-    EFFECT_SPARKLE_STEP_BODY(BMagicVigorSparkleStepHandlers, s_BMagicVigorSparkleStepHandlers, g_BMagicSparkle,
+    EFFECT_SPARKLE_STEP_BODY(BMagicVigorSparkleStepHandlers, s_BMagicVigorSparkleStepHandlers, g_BMagicVigorSparkle,
                              BMAGIC_EFFECT_IN_USE);
 }
 
@@ -57,7 +57,7 @@ MATCH static void BMagic_VigorSparkleSway(void) {
     u16 phase;
     u8  tick;
 
-    BMAGIC_SWAY_ADVANCE_WORK(g_BMagicSparkle)
+    BMAGIC_SWAY_ADVANCE_WORK(g_BMagicVigorSparkle)
 }
 
 /* func_801EFB00 */
@@ -65,7 +65,7 @@ MATCH static void BMagic_VigorSparkleSwayEnd(void) {
     u16 phase;
     u8  timer;
 
-    BMAGIC_SWAY_EFFECT_WORK(g_BMagicSparkle, BMagic_VigorEffectClear)
+    BMAGIC_SWAY_EFFECT_WORK(g_BMagicVigorSparkle, BMagic_VigorEffectClear)
 }
 
 /* Shared code, placed here for link order. */

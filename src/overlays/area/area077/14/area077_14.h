@@ -81,8 +81,11 @@ extern u8       D_801F6B50[];
 extern u8       D_801F6B58[];
 /* The twelve signed offset pairs the script row's entry byte selects. */
 extern Step2    D_801F6B60[];
+/* D_801F6B6C */
 extern u8       g_AreaLighthousePanelR;
+/* D_801F6B70 */
 extern u8       g_AreaLighthousePanelG;
+/* D_801F6B74 */
 extern u8       g_AreaLighthousePanelB;
 
 /* The spin-step draw reads six arguments from its two callers; the shared area.h cannot carry it

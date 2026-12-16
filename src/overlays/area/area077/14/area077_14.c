@@ -1158,27 +1158,34 @@ MATCH static void Area_ActorInitSlot(s32 type) {
     }
 }
 
+/* D_801F6250 */
 Callback g_AreaLighthouseTraceModeHandlers[4] = {Area_LighthouseTraceStart, Area_LighthouseTraceTune,
                                                  Area_LighthouseTraceAim, Area_LighthouseTraceEnd};
 
+/* D_801F6260 */
 Callback g_AreaLighthouseTrailModeHandlers[2] = {Area_LighthouseTrailStart, Area_LighthouseTrailFollow};
 
+/* D_801F6268 */
 Callback g_AreaLighthouseScatterModeHandlers[2] = {Area_LighthouseScatterStart, Area_LighthouseScatterSpread};
 
+/* D_801F6270 */
 Callback g_AreaLighthouseCrackleModeHandlers[2] = {Area_LighthouseCrackleStart, Area_LighthouseCrackle};
 
 u8 D_801F6278[12] = {5, 11, 12, 13, 14, 6, 7, 8, 9, 10, 0, 0};
 
+/* D_801F6284 */
 Callback g_AreaLighthousePaletteStepHandlers[5] = {Area_LighthousePaletteStart, Area_LighthousePaletteIdle,
                                                    Area_LighthousePaletteFadeIn, Area_LighthousePalettePulse,
                                                    Area_LighthousePaletteFadeOut};
 
 u8 D_801F6298[16] = {2, 3, 4, 5, 4, 3, 0, 0, 9, 10, 11, 12, 1, 0, 0, 0};
 
+/* D_801F62A8 */
 Callback g_AreaLighthouseSlideStepHandlers[5] = {Area_LighthouseSlideStart, Area_LighthouseSlideWaitScene,
                                                  Area_LighthouseSlideOut, Area_LighthouseSlideWaitSceneEnd,
                                                  Area_LighthouseSlideBack};
 
+/* D_801F62BC */
 Callback g_AreaLighthouseGlowStepHandlers[4] = {Area_LighthouseGlowStart, Area_LighthouseGlowWait,
                                                 Area_LighthouseGlowBrighten, Area_LighthouseGlowCycle};
 
