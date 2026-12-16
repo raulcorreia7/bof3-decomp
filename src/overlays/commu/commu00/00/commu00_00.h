@@ -150,7 +150,7 @@ ASSERT_SIZE(FairyVillage, FAIRY_VILLAGE_DATA_SIZE);
 
 /* Retail-address data symbols, in address order. */
 /* D_801448F2 */
-extern u8 g_CasinoPayoutSet;
+FAKE_ALIAS_DECL(u8 g_CasinoPayoutSet);
 /* D_801455C6 */
 FAKE_ALIAS_DECL(u8 g_FairyBuildPowerTotal);
 extern ShopStock             g_GameShopStock[SHOP_COUNT];

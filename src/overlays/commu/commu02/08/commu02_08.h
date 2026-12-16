@@ -107,58 +107,58 @@ extern Callback g_Commu02Event3Step2StepHandlers[COMMU02_EVENT3_STEP2_COUNT];
 extern Callback g_Commu02Event3Step2Sub6StepHandlers[COMMU02_EVENT3_STEP2_SUB6_COUNT];
 extern u8       g_MenuPortraitAtlas[COMMU02_PORTRAIT_ATLAS_BYTES];
 /* g_CasinoPayoutSet */
-extern u8       g_CasinoPayoutSet;
+FAKE_ALIAS_DECL(u8 g_CasinoPayoutSet);
 /* D_801D0C04 */
-extern char     g_CasinoFormat7d[CASINO_FMT_SHORT_LENGTH];
+extern char g_CasinoFormat7d[CASINO_FMT_SHORT_LENGTH];
 /* D_801D0C08 */
-extern char     g_CasinoFormat02d[CASINO_FMT_LONG_LENGTH];
+extern char g_CasinoFormat02d[CASINO_FMT_LONG_LENGTH];
 /* D_801D0C10 */
-extern char     g_CasinoFormat03d[CASINO_FMT_LONG_LENGTH];
+extern char g_CasinoFormat03d[CASINO_FMT_LONG_LENGTH];
 /* D_801D0C18 */
-extern char     g_CasinoFormat04d[CASINO_FMT_LONG_LENGTH];
+extern char g_CasinoFormat04d[CASINO_FMT_LONG_LENGTH];
 /* D_801D0C20 */
-extern char     g_CasinoFormatInt[CASINO_FMT_SHORT_LENGTH];
+extern char g_CasinoFormatInt[CASINO_FMT_SHORT_LENGTH];
 /* D_801D0C24 */
-extern char     g_CasinoFormat3d[CASINO_FMT_LONG_LENGTH];
+extern char g_CasinoFormat3d[CASINO_FMT_LONG_LENGTH];
 /* D_801D0C2C */
-extern char     g_CasinoDashGlyph[CASINO_FMT_SHORT_LENGTH];
+extern char g_CasinoDashGlyph[CASINO_FMT_SHORT_LENGTH];
 /* D_801D0C30 */
-extern u8       g_FairyStatBarColors[CASINO_STAT_COLOR_BYTES];
+extern u8   g_FairyStatBarColors[CASINO_STAT_COLOR_BYTES];
 /* D_801D0C3C */
-extern u8       g_NameEntryTagLabels[NAME_ENTRY_TAG_BYTES];
+extern u8   g_NameEntryTagLabels[NAME_ENTRY_TAG_BYTES];
 /* D_801DAAAC */
-extern u8       g_NameEntryGrid[NAME_ENTRY_PAGE_COUNT][NAME_ENTRY_ROW_COUNT]
-                               [NAME_ENTRY_COL_COUNT]; /* name entry grid: pages of 8 rows by 12 cells */
+extern u8   g_NameEntryGrid[NAME_ENTRY_PAGE_COUNT][NAME_ENTRY_ROW_COUNT]
+                           [NAME_ENTRY_COL_COUNT]; /* name entry grid: pages of 8 rows by 12 cells */
 /* D_801DAC34 */
-extern u16      g_CasinoHighLowMultipliers[CASINO_PAYOUT_SET_COUNT][CASINO_STREAK_COUNT];
+extern u16  g_CasinoHighLowMultipliers[CASINO_PAYOUT_SET_COUNT][CASINO_STREAK_COUNT];
 /* The three 4-byte column labels drawn by FairyCasino_DrawColumnPanel. */
 /* D_801DAC54 */
-extern u8       g_CasinoColumnLabels[CASINO_COLUMN_COUNT][CASINO_COLUMN_LABEL_LENGTH];
+extern u8   g_CasinoColumnLabels[CASINO_COLUMN_COUNT][CASINO_COLUMN_LABEL_LENGTH];
 /* D_801DAC60 */
-extern u8       g_CasinoFramePieces[CASINO_FRAME_PIECE_BYTES];
+extern u8   g_CasinoFramePieces[CASINO_FRAME_PIECE_BYTES];
 /* D_801DACA8 */
-extern u8       g_CasinoCashLabel[CASINO_LABEL_LENGTH];
+extern u8   g_CasinoCashLabel[CASINO_LABEL_LENGTH];
 /* D_801DACAC */
-extern u8       g_CasinoZennyGlyph[CASINO_LABEL_LENGTH];
+extern u8   g_CasinoZennyGlyph[CASINO_LABEL_LENGTH];
 /* D_801DACB0 */
-extern u8       g_CasinoPotLabel[CASINO_LABEL_LENGTH];
+extern u8   g_CasinoPotLabel[CASINO_LABEL_LENGTH];
 /* D_801DACB4 */
-extern u8       g_CasinoPotZennyGlyph[CASINO_LABEL_LENGTH];
+extern u8   g_CasinoPotZennyGlyph[CASINO_LABEL_LENGTH];
 /* D_801DAD00 */
-extern u8       g_CasinoNumbersPrizes[CASINO_PRIZE_ENTRY_COUNT][CASINO_PRIZE_FIELD_COUNT];
+extern u8   g_CasinoNumbersPrizes[CASINO_PRIZE_ENTRY_COUNT][CASINO_PRIZE_FIELD_COUNT];
 /* D_801DAD60 */
-extern u8       g_CasinoBlankGuess[CASINO_LABEL_LENGTH];
+extern u8   g_CasinoBlankGuess[CASINO_LABEL_LENGTH];
 /* D_801DAD64 */
-extern u8       g_CasinoBlankScore[CASINO_LABEL_LENGTH];
+extern u8   g_CasinoBlankScore[CASINO_LABEL_LENGTH];
 /* The eight board layouts: up to nine digit rows each, a 9 ends the layout. */
 /* D_801DAD90 */
-extern u8       g_WordPhraseLayouts[WORD_PHRASE_LAYOUT_COUNT][WORD_PHRASE_SLOT_COUNT];
+extern u8   g_WordPhraseLayouts[WORD_PHRASE_LAYOUT_COUNT][WORD_PHRASE_SLOT_COUNT];
 /* The word-phrase categories: a message-run base byte then the limit the round picks under. */
 /* D_801DADD8 */
-extern u8       g_WordPhraseRanges[WORD_PHRASE_CAT_COUNT][WORD_PHRASE_RANGE_FIELDS];
+extern u8   g_WordPhraseRanges[WORD_PHRASE_CAT_COUNT][WORD_PHRASE_RANGE_FIELDS];
 /* The four word-phrase patterns: weight, then the two category indices (0xFF means one word). */
 /* D_801DADE0 */
-extern u8       g_WordPhrasePatterns[WORD_PHRASE_PATTERN_COUNT][WORD_PHRASE_PATTERN_FIELDS];
+extern u8   g_WordPhrasePatterns[WORD_PHRASE_PATTERN_COUNT][WORD_PHRASE_PATTERN_FIELDS];
 
 /* D_801DAE74 */
 extern Callback  g_Commu02Event3Step2Sub7StepHandlers[COMMU02_EVENT3_STEP2_SUB7_COUNT];
