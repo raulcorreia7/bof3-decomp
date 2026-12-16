@@ -8,7 +8,7 @@
  * declared type describes is one s_gap container; its interior D_ names stay
  * address-named views that the linker pins. */
 
-#define BATTLE_DATA_PAD_WORD_BYTES     4
+#define BATTLE_ALIGN_PAD_BYTES         4
 #define BATTLE_PANEL_HEADER_GAP_BYTES  12
 #define BATTLE_ENEMY_STEP_GAP_BYTES    16
 #define BATTLE_STAT_TEMPLATE_GAP_BYTES 0x14
@@ -382,7 +382,7 @@ u8 s_BattlePanelYOffsets[BATTLE_PANEL_Y_OFFSET_COUNT] = {
 };
 
 /* 0x801EB11C */
-static u8 s_gap_801EB11C[BATTLE_DATA_PAD_WORD_BYTES] = {0};
+static u8 s_gap_801EB11C[BATTLE_ALIGN_PAD_BYTES] = {0};
 
 /* 0x801EB120 */
 /* D_801EB120 */
@@ -630,7 +630,7 @@ Callback g_BattleEnemyModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {
 };
 
 /* 0x801EB3E0 */
-static u8 s_gap_801EB3E0[BATTLE_DATA_PAD_WORD_BYTES] = {0};
+static u8 s_gap_801EB3E0[BATTLE_ALIGN_PAD_BYTES] = {0};
 
 /* 0x801EB3E4 */
 /* D_801EB3E4 */
@@ -783,10 +783,10 @@ BattleEventSlot* g_BattleCurrentEvent = 0;
 PartyMember* g_BattleEffectBattler = 0;
 
 /* 0x801EB4E4 */
-static u8     s_gap_801EB4E4[BATTLE_DATA_PAD_WORD_BYTES] = {0};
+static u8     s_gap_801EB4E4[BATTLE_ALIGN_PAD_BYTES] = {0};
 /* D_801EB4E8 */
-EnemyBattler* g_BattleCurrentEnemy                       = 0;
-static u8     s_gap_801EB4EC[BATTLE_DATA_PAD_WORD_BYTES] = {0};
+EnemyBattler* g_BattleCurrentEnemy                   = 0;
+static u8     s_gap_801EB4EC[BATTLE_ALIGN_PAD_BYTES] = {0};
 
 /* D_801EB4F0 */
 BattleEventSlot g_BattleEventSlots[BATTLE_EVENT_SLOT_COUNT] = {0};
@@ -800,7 +800,7 @@ BattleRank g_BattleTurnRanks[BATTLE_TURN_RANK_MAX] = {0};
 u8 g_BattleEnemyMessageCount = 0;
 
 /* 0x801EB5AC */
-static u8 s_gap_801EB5AC[BATTLE_DATA_PAD_WORD_BYTES] = {0};
+static u8 s_gap_801EB5AC[BATTLE_ALIGN_PAD_BYTES] = {0};
 
 /* D_801EB5B0 */
 BattleMessageSlot g_BattleMessages[BATTLE_MESSAGE_QUEUE_COUNT] = {0};
@@ -839,7 +839,7 @@ u8        g_BattleMessageActive                      = 0;
 Stats     g_BattleCalcStats[BATTLE_CALC_STATS_SLOTS] = {0};
 /* D_801EC328 */
 u8        g_BattleMessageWriteIndex                  = 0;
-static u8 s_gap_801EC32C[BATTLE_DATA_PAD_WORD_BYTES] = {0};
+static u8 s_gap_801EC32C[BATTLE_ALIGN_PAD_BYTES]     = {0};
 
 /* 0x801EC330 */
 /* D_801EC330 */
