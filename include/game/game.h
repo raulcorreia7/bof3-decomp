@@ -6,6 +6,8 @@
 #include "game/character.h"
 #include "game/encoding.h"
 #include "game/fairy.h"
+#include "menu/gameui.h"
+#include "scenario/flags.h"
 #include "game/gene.h"
 #include "game/item.h"
 #include "game/enemy.h"
@@ -158,7 +160,7 @@ FAKE_ALIAS_DECL(u32 g_GameEntryPosY);
 /* D_80143F1F */
 FAKE_ALIAS_DECL(u8 g_GamePrevSelection);
 /* D_80195FE0 */
-extern u8            s_FairyConstructionThresholds[]; /* 0x80195FE0 */
+extern u8            s_FairyConstructionThresholds[FAIRY_AREA_LIMIT_COUNT]; /* 0x80195FE0 */
 /* Image-local data, in retail address order. */
 /* D_801C7AC0 */
 extern u8            s_PaletteFadeCounts[8];
@@ -179,7 +181,7 @@ extern u8            s_PaletteSlotStrides[8];
 /* D_801C7B08 */
 extern Callback      g_GameCampMenuLoad[];
 /* D_801C7B14 */
-extern Callback      g_GameModeHandlers[];
+extern Callback      g_GameModeHandlers[GAME_MODE_COUNT];
 /* D_801C7B44 */
 extern Callback      g_GameMenuStepHandlers[3];
 /* D_801C7B50 */
@@ -473,9 +475,9 @@ extern s32       g_PartyAnchorOffsetsY;
 /* D_801CD49C */
 extern Callback  g_GameGatherModeHandlers[4];
 /* D_801CD4C0 */
-extern Callback* g_ScenarioRunHandlers[20];
+extern Callback* g_ScenarioRunHandlers[SCENARIO_COUNT];
 /* D_801CD510 */
-extern Callback* g_ScenarioDispatchHandlers[20];
+extern Callback* g_ScenarioDispatchHandlers[SCENARIO_COUNT];
 /* D_801CD560 */
 extern u8        s_AreaProbeCellCodes[8];
 /* D_801CD568 */
