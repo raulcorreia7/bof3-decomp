@@ -2675,6 +2675,7 @@
         [2148276648,"g_BattleBossModule",0],
         [2148417660,"g_BattleEnemyEvents",0],
         [2148816116,"g_BattleAbilityCursors",9],
+        [2148818692,"g_BattlePartyCharacters",0],
         [2148818730,"D_80145F2A",2],
         [2148819402,"D_801461CA",0],
         [2148819683,"g_BattleUIStep_nv",1],
@@ -28231,6 +28232,7 @@
     {
       "code":[2149526528,2149536608],
       "data":[
+        [2148821280,"g_ActorSlot1",152],
         [2149526528,"g_AreaModuleId",4],
         [2149533124,"g_AreaHugeSlugRandomModes",8],
         [2149533132,"g_AreaHugeSlugShakeModeHandlers",32],
