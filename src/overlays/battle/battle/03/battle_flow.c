@@ -118,7 +118,7 @@ MATCH static void Battle_Reset(void) {
             if (g_Game.members[slot].chr.hp < (u32)(g_Game.members[slot].chr.stats.max_hp >> 2)) {
                 g_Game.members[slot].chr.status = g_Game.members[slot].chr.status | STATUS_LOW_HP;
             } else {
-                g_Game.members[slot].chr.status = g_Game.members[slot].chr.status & (u16)~STATUS_LOW_HP;
+                g_Game.members[slot].chr.status = g_Game.members[slot].chr.status & ~STATUS_LOW_HP;
             }
             g_Game.members[slot].u.turn.damage_flags.value          = 0;
             g_Game.members[slot].u.turn.action_flags.volatile_value = 0;

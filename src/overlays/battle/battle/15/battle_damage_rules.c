@@ -378,10 +378,10 @@ MATCH u16 Battle_CureStatus(u8 battler_index, u16 status_mask) {
         status &= ~STATUS_POISONED;
     }
     if (status_mask & STATUS_UNK_0) {
-        status &= (u16)~STATUS_UNK_0;
+        status &= ~STATUS_UNK_0;
     }
     if (status_mask & STATUS_UNK_1) {
-        status &= (u16)~STATUS_UNK_1;
+        status &= ~STATUS_UNK_1;
     }
     if (status_mask & STATUS_PARALYZED) {
         status &= ~STATUS_PARALYZED;
@@ -396,7 +396,7 @@ MATCH u16 Battle_CureStatus(u8 battler_index, u16 status_mask) {
         status &= ~STATUS_SILENCED;
     }
     if (status_mask & STATUS_EGG) {
-        status &= (u16)~STATUS_EGG;
+        status &= ~STATUS_EGG;
     }
 
     if ((status_mask & STATUS_CONFUSED) && (status & STATUS_CONFUSED)) {
