@@ -99,8 +99,9 @@ MATCH void Area_DrawActors(void) {
 }
 
 /* The queue entry at index: g_AreaGridActors holds the actor pointers. */
-#define OBJ(i)     ((Actor*)g_AreaGridActors[i])
-#define OBJ_KEY(i) ((u16)OBJ(i)->sort_key)
+#define OBJ(i)            ((Actor*)g_AreaGridActors[i])
+#define ACTOR_SORT_KEY(a) (*(u16*)&(a)->sort_key)
+#define OBJ_KEY(i)        ACTOR_SORT_KEY(OBJ(i))
 
 /* Draws every queued grid actor per scene layer. */
 /* FAKE: retail reserves four stack words no local explains; the pad restores its 0x58 frame. */
@@ -147,8 +148,8 @@ MATCH void Area_DrawGridActors(void) {
                 do {
                     a2 = OBJ(scan);
                     a3 = OBJ(scan - 1);
-                    if (((u16)a2->sort_key < (u16)a3->sort_key) ||
-                        (((u16)a2->sort_key == (u16)a3->sort_key) &&
+                    if ((ACTOR_SORT_KEY(a2) < ACTOR_SORT_KEY(a3)) ||
+                        ((ACTOR_SORT_KEY(a2) == ACTOR_SORT_KEY(a3)) &&
                          ((sum_a = a2->pos.x.fixed + a2->pos.y.fixed, sum_b = a3->pos.x.fixed + a3->pos.y.fixed,
                            (sum_a < sum_b)) ||
                           ((sum_a == sum_b) && (a2->pos.z.fixed < a3->pos.z.fixed))))) {
@@ -228,7 +229,7 @@ MATCH void Area_DrawGridActors(void) {
 #endif
             {
                 obj = OBJ(actor);
-                key = (u16)obj->sort_key;
+                key = ACTOR_SORT_KEY(obj);
                 if ((u8)(key >> 8) != layer) {
                     break;
                 }
@@ -251,7 +252,7 @@ MATCH void Area_DrawGridActors(void) {
                 } else {
                     panel = rows;
                     rows++;
-                    D_80147D08[panel].primitive = obj;
+                    D_80147D08[panel].primitive = (u8*)obj;
                     PanelSort_SetDepth(panel, obj->screen_depth | WORD_SIGN_BIT);
                 }
                 actor += 1;

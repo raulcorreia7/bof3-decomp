@@ -422,7 +422,7 @@ MATCH static void Battle_SelectEquipPartyTarget(void) {
             return;
         }
     }
-    BATTLE_STEP_PARTY_TARGET_COND(input, (Battle_ReturnTrue() & BYTE_MASK) != 0);
+    BATTLE_STEP_PARTY_TARGET_COND(input, Battle_ReturnTrue() & BYTE_MASK);
 }
 
 /* func_8009A468 */

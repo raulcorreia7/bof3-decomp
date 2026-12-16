@@ -386,7 +386,7 @@ MATCH void Battle_SetCellPaletteStp(PartyMember* member) {
     u32           dividend;
     u32           divisor;
     u32           i;
-    u16*          clut;
+    volatile u16* clut;
 
     index     = record->palette_type;
     dividend  = record->saved_byte;
@@ -407,15 +407,15 @@ MATCH void Battle_SetCellPaletteStp(PartyMember* member) {
 
 /* func_800AF9D4 */
 MATCH static void Battle_ClearCellPaletteStp(PaletteOwner* record) {
-    u8   index;
-    u32  quotient;
-    u32  remainder;
-    u8   base;
-    u32  product;
-    u32  dividend;
-    u32  divisor;
-    u32  i;
-    u16* clut;
+    u8            index;
+    u32           quotient;
+    u32           remainder;
+    u8            base;
+    u32           product;
+    u32           dividend;
+    u32           divisor;
+    u32           i;
+    volatile u16* clut;
 
     index     = record->palette_type;
     dividend  = record->saved_byte;
@@ -470,15 +470,15 @@ MATCH void Battle_ClearCellPaletteEntry(void* owner) {
 
 /* func_800AFB48 */
 MATCH u32 Battle_CopyCellPalette(PartyMember* battler) {
-    u8   index;
-    u32  quotient;
-    u32  remainder;
-    u8   base;
-    u32  product;
-    u32  dividend;
-    u32  divisor;
-    u32  i;
-    u16* clut;
+    u8            index;
+    u32           quotient;
+    u32           remainder;
+    u8            base;
+    u32           product;
+    u32           dividend;
+    u32           divisor;
+    u32           i;
+    volatile u16* clut;
 
     index     = battler->palette_8bit;
     dividend  = battler->clut_select;
