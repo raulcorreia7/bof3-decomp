@@ -167,12 +167,12 @@ MATCH void Menu_UpdateFormation(void) {
         g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].v.frame.color = 0;
     }
     index                     = g_FormationCursorRow * 3 + g_FormationCursorColumn;
-    g_UIPanelTasks[20].pos.vx = D_801EC4D0[index].unk_00;
-    y                         = D_801EC4D0[index].unk_02;
+    g_UIPanelTasks[20].pos.vx = D_801EC4D0[index].x;
+    y                         = D_801EC4D0[index].y;
     frame++;
     frame->active                    = 1;
     g_UIPanelTasks[20].pos.vy        = y;
-    g_UIPanelTasks[20].v.frame.size  = D_801EC4D0[index].unk_04 + 1;
+    g_UIPanelTasks[20].v.frame.size  = D_801EC4D0[index].frame_size + 1;
     g_UIPanelTasks[20].v.frame.color = 1;
     for (i = 0; i < 6; i++) {
         g_UIPanelTasks[MENU_PANEL_CARD_FIRST + i].v.member.shaded = 0;
