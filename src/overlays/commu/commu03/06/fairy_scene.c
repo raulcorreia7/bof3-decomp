@@ -7,8 +7,6 @@ static void Fairy_DrawMusicRoom(s16 x, s16 y);
 
 static void Fairy_DrawFontText(s16 x, s16 y, u32 clut, u8* text);
 
-void Fairy_DrawFontText(s16 x, s16 y, u32 clut, u8* text);
-
 /* The commu03 overlay entry: the shared commu step byte selects the handler. */
 /* func_801D0C44 */
 MATCH void Fairy_RunMusicRoom(void) {
@@ -289,8 +287,6 @@ static const char s_FairyMusicControlsText[FAIRY_MUSIC_LONG_LABEL_BYTES] = "PLAY
 static const char s_FairyMusicMonoText[FAIRY_MUSIC_SHORT_LABEL_BYTES]    = "MONO";
 static const char s_FairyMusicStereoText[FAIRY_MUSIC_SHORT_LABEL_BYTES]  = "STEREO";
 static const char s_FairyMusicTitleText[FAIRY_MUSIC_SHORT_LABEL_BYTES]   = "TITLE";
-
-void Fairy_EndCommuScene(void);
 
 /* D_801D18C8 */
 PORT(const)

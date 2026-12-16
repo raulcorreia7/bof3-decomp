@@ -21,4 +21,13 @@ extern u8 g_FairyCopyHeaderSlide;
 
 /* The overlay's state byte the guarded step advances. */
 
+void Fairy_UpdateCopyShopSteps(void);
+void Fairy_AskCopyItem(void);
+void Fairy_OpenCopyItemPanel(void);
+void Fairy_PickCopyItem(void);
+void Fairy_CloseCopyItemPanel(void);
+void Fairy_ConfirmCopyItem(void);
+void Fairy_StartCopyJob(void);
+void Fairy_AskChooseOtherItem(void);
+
 #endif

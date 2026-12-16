@@ -7,7 +7,6 @@ static void Area_DiscGrow(void);
 static void Area_ClearActor(void);
 static void Area_ShrinkDisc(void);
 static void Area_DiscGlow(void);
-void        Area_DiscGrow(void);
 
 /* The loader-verified payload id. */
 /* D_801F2C00 */

@@ -100,4 +100,6 @@ void Fairy_SlideOutMusicRoom(void);
 
 /* The overlay's state byte the guarded step advances. */
 
+void Fairy_DrawFontText(s16 x, s16 y, u32 clut, u8* text);
+
 #endif
