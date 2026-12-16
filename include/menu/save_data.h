@@ -22,9 +22,9 @@
 #define BATTLE_ABILITY_CURSOR_COLS 3
 #define BATTLE_TARGET_ROW_COUNT    6
 #define BATTLE_TARGET_COL_COUNT    4
-#define GENE_COMBO_TABLE_SIZE      0x30
+#define GENE_COMBO_BYTES           0x30
 #define MASTER_FLAG_BYTES          3
-#define INPUT_SLOT_COUNT           9
+#define SAVE_INPUT_MASK_COUNT      9
 #define FAIRY_GROUP_TIMER_COUNT    6
 #define FAIRY_ROOM_COUNT           16
 #define FAIRY_ROOM_SLOT_COUNT      4
@@ -147,7 +147,7 @@ typedef struct SaveData {
     /* 0xC26 */ u8              battle_item_page;                                                     /* D_801454FE */
     /* 0xC27 */ u8              battle_item_cursor;                                                   /* D_801454FF */
     /* 0xC28 */ u8              battle_target_rows[BATTLE_TARGET_ROW_COUNT][BATTLE_TARGET_COL_COUNT];
-    /* 0xC40 */ u8              gene_combos[GENE_COMBO_TABLE_SIZE]; /* D_80145518 */
+    /* 0xC40 */ u8              gene_combos[GENE_COMBO_BYTES]; /* D_80145518 */
     /* 0xC70 */ u32             found_genes; /* bit n set: the dragon gene of picker cell n is found (18 genes) */
     /* 0xC74 */ u8              masters_met[MASTER_FLAG_BYTES];         /* D_8014554C */
     /* 0xC77 */ u8              masters_apprenticed[MASTER_FLAG_BYTES]; /* D_8014554F */
@@ -156,7 +156,7 @@ typedef struct SaveData {
     /* 0xC80 */ GameClock       bonebreak_timer;
     /* 0xC84 */ u8              unk_C84[0x1C];
     /* 0xCA0 */ SaveSlotSummary summary;
-    /* 0xCBC */ u16             input_masks[INPUT_SLOT_COUNT];
+    /* 0xCBC */ u16             input_masks[SAVE_INPUT_MASK_COUNT];
     /* 0xCCE */ u8              unk_CCE[2];
     /* 0xCD0 */ u32             fairy_group_timers[FAIRY_GROUP_TIMER_COUNT]; /* D_801455A8..D_801455BC */
     /* 0xCE8 */ u16             fairy_visited_area_id;                       /* D_801455C0 */
