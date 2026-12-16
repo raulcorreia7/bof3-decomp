@@ -19,7 +19,7 @@
 #define AREA125_SCRIPT0_BYTES          4
 #define AREA125_SCRIPT_COUNT           1
 #define AREA125_SPAWN_COUNT            8
-#define AREA125_DRAW_BUF_SIZE          8
+#define AREA125_DRAW_WORK_SLOTS        8
 #define AREA125_PROJ_SIZE_COUNT        2
 #define AREA125_CAMERA_MATRIX_BYTES    0x30
 

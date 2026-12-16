@@ -121,7 +121,7 @@ MATCH void Area_DesertBattlefieldQuadSpritesEnd(void) {
 MATCH static void Area_DesertBattlefieldQuadSpriteDraw(void* sprite) {
     DVECTOR         screen;
     u16             size[AREA125_PROJ_SIZE_COUNT];
-    s16             buf[AREA125_DRAW_BUF_SIZE];
+    s16             buf[AREA125_DRAW_WORK_SLOTS];
     AreaQuadSprite* work;
     s32*            object;
     POLY_FT4*       prim;
