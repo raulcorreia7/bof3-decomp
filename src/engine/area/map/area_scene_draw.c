@@ -247,12 +247,12 @@ MATCH void Area_DrawGridActors(void) {
                 SELF_SET(obj);
                 if (obj->active_flags & ACTOR_ACTIVE_READY) {
                     HOOK_BEGIN_FIELD_MODEL(obj);
-                    rows += SYS_ProjectPanelQuads(&D_80147D08[rows]);
+                    rows += SYS_ProjectPanelQuads(&g_PanelSortItems[rows]);
                     HOOK_END_FIELD_DRAW();
                 } else {
                     panel = rows;
                     rows++;
-                    D_80147D08[panel].primitive = (u8*)obj;
+                    g_PanelSortItems[panel].primitive = (u8*)obj;
                     PanelSort_SetDepth(panel, obj->screen_depth | WORD_SIGN_BIT);
                 }
                 actor += 1;
@@ -265,8 +265,8 @@ MATCH void Area_DrawGridActors(void) {
             }
             for (row = 0; row < (rows - 1); row++) {
                 for (other = rows - 1; other >= (row + 1); other--) {
-                    if ((s16)D_80147D08[other].z > (s16)D_80147D08[other - 1].z) {
-                        MATH_SwapVectors(&D_80147D08[other], &D_80147D08[other - 1]);
+                    if ((s16)g_PanelSortItems[other].z > (s16)g_PanelSortItems[other - 1].z) {
+                        MATH_SwapVectors(&g_PanelSortItems[other], &g_PanelSortItems[other - 1]);
                     }
                 }
             }
@@ -276,15 +276,15 @@ MATCH void Area_DrawGridActors(void) {
                 do {
                     if (PanelSort_GetDepth(row) < 0) {
                         if (g_AreaDrawFlags & AREA_DRAW_NEGATIVE_DEPTH) {
-                            SELF_SET(D_80147D08[row].primitive);
+                            SELF_SET(g_PanelSortItems[row].primitive);
                             HOOK_BEGIN_FIELD_SPRITE(SELF(Actor));
                             Area_DrawObjectSprite();
                             HOOK_END_FIELD_DRAW();
                         }
                     } else if (g_AreaDrawFlags & AREA_DRAW_APPEND_ACTOR_PRIMITIVES) {
-                        SELF_SET(D_80147D08[row].work);
-                        CatPrim(g_GfxOTHeads[SELF(Actor)->draw_layer], D_80147D08[row].primitive);
-                        g_GfxOTHeads[SELF(Actor)->draw_layer] = (OT_TYPE*)D_80147D08[row].primitive;
+                        SELF_SET(g_PanelSortItems[row].work);
+                        CatPrim(g_GfxOTHeads[SELF(Actor)->draw_layer], g_PanelSortItems[row].primitive);
+                        g_GfxOTHeads[SELF(Actor)->draw_layer] = (OT_TYPE*)g_PanelSortItems[row].primitive;
                     }
                     row++;
                 } while (row < limit);
