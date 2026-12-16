@@ -621,7 +621,6 @@ src/engine/game/00/data.c:s_RouteSlotAlternates
 src/engine/game/00/data.c:s_RouteStepScratch
 src/engine/game/00/data.c:s_ScenarioStateStepArgs
 src/engine/game/00/data.c:s_ScriptOpcodeLengths
-src/engine/game/00/data.c:s_gap_801C87F9
 src/engine/game/00/data.h:bytes
 src/engine/game/00/data.h:bytes
 src/engine/game/00/data.h:g_AreaActions
