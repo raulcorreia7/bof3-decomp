@@ -845,7 +845,8 @@ u8 g_MenuMasterSubStep    = 0;
 /* D_801D4287 */
 u8 g_MenuMasterPanelLock  = 0;
 
-u8 D_801D4288               = 0;
+/* D_801D4288 */
+u8 g_MenuMasterResetFlag    = 0;
 /* D_801D4289 */
 u8 g_MenuMasterScrollOffset = 0;
 /* D_801D428A */

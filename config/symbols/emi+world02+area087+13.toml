@@ -58,3 +58,4 @@ g_FlockVelocity = { addr = 0x801F57EC, type = "Vec2U16", size = 0x10, source = "
 g_FlockScript = { addr = 0x801F57FC, type = "FlockFacingScript", size = 0x8, source = "Script and script slot per facing of the world map flock, two bytes each; read by Area_ActorStartFlying." }
 g_AreaRhapalaCellActorModeHandlers = { addr = 0x801F5804, type = "Callback", size = 0x8, source = "Cell-actor mode callbacks dispatched by Area_DispatchMode." }
 g_WorldMapCloudTexture = { addr = 0x801F580C, type = "WorldCloudTexture", size = 0xA, source = "Texture window of the cloud layer per layer width: u origins, v origins, then cell sizes, 4 bytes each; read by Area_WorldMapUpdateClouds." }
+g_AreaMapPoints = { addr = 0x801F4DD4, type = "WorldMapPoint", size = 0xC, source = "World-map cell actor spawn points for Rhapala World Map." }

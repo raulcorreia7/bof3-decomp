@@ -52,3 +52,4 @@ g_FlockVelocity = { addr = 0x801F4E10, type = "Vec2U16", size = 0x10, source = "
 g_FlockScript = { addr = 0x801F4E20, type = "FlockFacingScript", size = 0x8, source = "Script and script slot per facing of the world map flock, two bytes each; read by Area_ActorStartFlying." }
 g_AreaDragnierWorldMapCellActorModeHandlers = { addr = 0x801F4E28, type = "Callback", size = 0x8, source = "Mode handlers dispatched by Area_RunMode2." }
 g_WorldMapCloudTexture = { addr = 0x801F4E30, type = "WorldCloudTexture", size = 0xA, source = "Texture window of the cloud layer per layer width: u origins, v origins, then cell sizes, 4 bytes each; read by Area_WorldMapUpdateClouds." }
+g_AreaMapPoints = { addr = 0x801F4C48, type = "WorldMapPoint", size = 0x4, source = "World-map cell actor spawn points for Outer Sea World Map." }

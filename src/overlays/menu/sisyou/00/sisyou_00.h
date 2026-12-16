@@ -87,7 +87,7 @@ extern u8                 g_MenuMasterBannerLock;
 extern u8                 g_MenuMasterStep;
 extern u8                 g_MenuMasterSubStep;
 extern u8                 g_MenuMasterPanelLock;
-extern u8                 D_801D4288;
+extern u8                 g_MenuMasterResetFlag;
 extern u8                 g_MenuMasterScrollOffset;
 extern u8                 g_MenuMasterCursor;
 extern Callback           g_MasterMenuStepHandlers[MASTER_MENU_STEP_COUNT];

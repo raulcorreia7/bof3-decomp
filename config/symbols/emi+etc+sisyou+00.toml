@@ -74,3 +74,4 @@ g_MenuMasterSubStep = { addr = 0x801D4286, type = "u8", size = 0x1, source = "Cu
 g_MenuMasterPanelLock = { addr = 0x801D4287, type = "u8", size = 0x1, source = "Lock byte of the master panel (D_801D4287)." }
 g_MenuMasterScrollOffset = { addr = 0x801D4289, type = "u8", size = 0x1, source = "Scroll offset of the master panel (D_801D4289)." }
 g_MenuMasterCursor = { addr = 0x801D428A, type = "u8", size = 0x1, source = "indexes the 0x140-byte stock rows" }
+g_MenuMasterResetFlag = { addr = 0x801D4288, type = "u8", size = 0x1, source = "Master panel state byte cleared by Menu_ResetMasterPanel." }

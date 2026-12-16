@@ -32,7 +32,7 @@ g_SaveCardPortLabelSecond = { addr = 0x801D0E5C, type = "u8", size = 0x4, source
 g_PartySlotNumberFormat = { addr = 0x801D0E60, size = 0x4, source = "Format string '%d' for party swap slot numbers." }
 g_MenuLevelFormat = { addr = 0x801D0E64, size = 0x4, source = "Format string '%3d' for character level on party swap cards." }
 g_PartySwapCurrentValueFormat = { addr = 0x801D0E68, size = 0x8, source = "Format string '%3d/   ' for current HP/AP on party swap cards." }
-g_PartySwapMaxValueFormat = { addr = 0x801D0E70, size = 0xC, source = "Format string '   /%3d' for max HP/AP on party swap cards." }
+g_PartySwapMaxValueFormat = { addr = 0x801D0E70, size = 0x8, source = "Format string '   /%3d' for max HP/AP on party swap cards." }
 g_MenuAbilityStockCountFormat = { addr = 0x801D0E7C, size = 0x8, source = "Format string '%3d/%3d' for Skill Notes learned count." }
 g_ShopSkillInkCountFormat = { addr = 0x801D0E84, size = 0x4, source = "Format string '%2d' for remaining Skill Ink count." }
 g_ShopUnitPriceFormat = { addr = 0x801D0E88, size = 0x8, source = "Format string '%6dZ' for single-item shop price." }
@@ -466,3 +466,6 @@ SAVE_AccessFile = { addr = 0x801EEC30, type = "func", source = "Reads or writes 
 SAVE_FormatCard = { addr = 0x801EF200, type = "func", alias = true }
 SAVE_BuildFileHeader = { addr = 0x801EF27C, type = "func", alias = true, source = "Cross-overlay call into emi/etc/start/09." }
 SAVE_ScanDirectory = { addr = 0x801EFCA8, type = "func", alias = true, source = "Copies the firstfile and nextfile entries that match prefix into the 15-slot g_SaveCardDirectory table." }
+g_MenuPartySwapIconClut = { addr = 0x801D0E78, type = "char", size = 0x4, source = "Empty string / zero CLUT byte passed to Menu_DrawIcon in party swap." }
+g_ShopOpenResetFlag = { addr = 0x801E603C, type = "u8", size = 0x1, source = "Shop work flag cleared when the shop menu opens." }
+g_SaveCardNewResetFlag = { addr = 0x801E607C, type = "u8", size = 0x1, source = "Save menu flag cleared on CARD_EVENT_NEW." }

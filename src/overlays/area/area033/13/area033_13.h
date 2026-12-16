@@ -25,8 +25,8 @@
 
 /* The world-map entry keys WORLD_MAP_SELECT_KEY_SCRIPT scans. */
 extern WorldMapKey   g_AreaYraalBeforeNueWorldMapKeys[AREA033_KEY_COUNT];
-/* Kept as D_801F4CC8 for HOOK_WORLD_MAP_REF in game/00/data.c. */
-extern WorldMapPoint D_801F4CC8[AREA033_MAP_POINT_COUNT];
+/* D_801F4CC8 */
+extern WorldMapPoint g_AreaMapPoints[AREA033_MAP_POINT_COUNT];
 
 #define WORLD_MAP_MESSAGE_ROWS 6
 extern WorldMapMessageRow g_AreaYraalBeforeNueWorldMapMessages[WORLD_MAP_MESSAGE_ROWS];
