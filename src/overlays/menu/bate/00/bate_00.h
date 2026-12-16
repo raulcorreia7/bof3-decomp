@@ -22,6 +22,8 @@ extern u8  D_80148656;
 extern u8  g_SaveSlotLevelFormat[];
 /* D_801D0D84 */
 extern u8  g_SaveSlotTimeFormat[];
+/* D_801D0D90 */
+extern u8  g_SaveSlotTimeColon[];
 /* D_801D8744 */
 extern u8* g_BatePreviewStatLabels[4];
 /* The icon of each equipment slot. */
@@ -32,8 +34,6 @@ extern u8  g_BateEquipSlotIcons[8];
 extern u8  g_BateEquipSlotCategories[8];
 /* D_801D8ECC */
 extern u16 g_BateEquipPreviewStats[EQUIP_PREVIEW_STAT_COUNT];
-/* D_801D0D90 */
-extern u8  g_SaveSlotTimeColon[];
 
 /* The eighth character record is the equipment menu's work record. */
 #define MENU_BATE_CHARACTER_RECORD 7
@@ -131,6 +131,14 @@ extern char g_BateUnequipped[];
 extern char g_BateTrainingTallyFormat[];
 extern char g_BateTrainingGainFormat[];
 
+/* func_80164EF8 */
+void Char_PreviewEquipStats(s32 index, u8* patch, u8* flags, u16* values);
+/* func_801D0DD8 */
+void Menu_BateStep0(void);
+/* func_801D0E04 */
+void Menu_ResetPanels(void);
+/* func_801D0E38 */
+void Menu_UpdateBateStep2(void);
 void Menu_UpdateBateStep2Sub0(void);
 void Menu_StartFadeIn(void);
 /* func_801D0EE4 */
@@ -142,26 +150,13 @@ void Menu_UpdateBateStep2Sub1(void);
 void Menu_BateSelectEquipSlot(void);
 void Menu_BateEquipChooseItem(void);
 void Menu_RunBateStep2Sub2(void);
-/* func_80164EF8 */
-void Char_PreviewEquipStats(s32 index, u8* patch, u8* flags, u16* values);
 /* func_801D1C90 */
 void Menu_BateInitEquipPanels(void);
+/* func_801D2070 */
+void Menu_RunBateStep3(void);
 void Menu_BateStatsCount(void);
 void Menu_BateStatsEnd(void);
 void Menu_RunBateStep3Sub0(void);
-
-/* func_801D0DD8 */
-void Menu_BateStep0(void);
-
-/* func_801D0E04 */
-void Menu_ResetPanels(void);
-
-/* func_801D2070 */
-void Menu_RunBateStep3(void);
-
-/* func_801D0E38 */
-void Menu_UpdateBateStep2(void);
-
 void Menu_BateFadeOutCountdown(void);
 void Menu_BateFadeOutEnd(void);
 void Menu_BateStartFadeIn(void);

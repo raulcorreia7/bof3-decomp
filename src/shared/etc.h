@@ -165,52 +165,52 @@ struct ScenarioState;
 /* func_801B6470 */
 bool Game_TryWorldMapExit(s32 unused);
 void func_801D0C04(void);
+/* func_801D0C04 */
+void Fairy_UpdateCopyShop(void);
 void func_801D0C10(void);
+/* func_801D0C10 */
+void Fairy_UpdateVillageReport(void);
 /* func_801D0C2C */
 void Fairy_Commu01Update(void);
 /* func_801D0C44 */
 void Fairy_RunMusicRoom(void);
 /* func_801D0C50 */
 void FairyCasino_UpdateHighLow(void);
-/* func_801D0C04 */
-void Fairy_UpdateCopyShop(void);
-/* func_801D0C10 */
-void Fairy_UpdateVillageReport(void);
+void func_801D0D80(void);
+/* func_801D0D9C */
+void Menu_UpdateBateStep(void);
+/* func_801D0EA0 */
+void Menu_DispatchScreen(void);
+/* func_801D1CC0 (sisyou), func_801D3384 (bate), func_801D432C (shisu), func_801D8E2C (shop), func_801DC324 (start) */
+void Menu_DrawCursorFrame(u16 x, u16 y, s32 width, s32 height, u8 color, s32 frame_mode);
+/* func_801D25D8 */
+void Menu_UpdateMaster(void);
+void func_801D2B64(void);
 /* func_801D3568 */
 void FairyCasino_UpdateNumbers(void);
 /* func_801D5034 */
 void Fairy_UpdateWordPhraseEvent(void);
 /* func_801D5D5C */
 void Fairy_UpdateNickname(void);
-void func_801D0D80(void);
-/* func_801D0D9C */
-void Menu_UpdateBateStep(void);
-/* func_801D0EA0 */
-void Menu_DispatchScreen(void);
-/* func_801D25D8 */
-void Menu_UpdateMaster(void);
-/* func_801EF27C */
-void SAVE_BuildFileHeader(s8 block_entry, s8 type, char* title);
-/* func_801DA1D8 */
-void Menu_DrawExperienceLine(u16 x, u16 y, u8 char_id, u8 level, u32 exp);
-void func_801D2B64(void);
-/* func_801DA2F4 */
-void Menu_DrawZennyWindow(s32 panel_x, s32 panel_y, s32 panel_type, s32 caption_value);
-/* func_801DA678 */
-u8   Menu_ChooseYesNo(void);
 /* func_801D6470 (bate), func_801DBF18 (shop) */
 void Menu_DrawFilledPanel(s16 x, s16 y, s16 width, s32 height);
-/* func_801D1CC0 (sisyou), func_801D3384 (bate), func_801D432C (shisu), func_801D8E2C (shop), func_801DC324 (start) */
-void Menu_DrawCursorFrame(u16 x, u16 y, s32 width, s32 height, u8 color, s32 frame_mode);
 /* func_801D67B0 */
 void SAVE_DrawSlots(s16 panel_x, s16 panel_y, u8 slot_cursor);
 /* func_801D78A8 (bate), func_801D8850 (shisu), func_801DD350 (shop) */
 void Menu_DrawPanelFrame(s16 x, s16 y, s32 width, s32 height);
+/* func_801DA1D8 */
+void Menu_DrawExperienceLine(u16 x, u16 y, u8 char_id, u8 level, u32 exp);
+/* func_801DA2F4 */
+void Menu_DrawZennyWindow(s32 panel_x, s32 panel_y, s32 panel_type, s32 caption_value);
+/* func_801DA678 */
+u8   Menu_ChooseYesNo(void);
 /* func_801DBD24 */
 void Menu_DrawClutStrip(u8 clut_index);
 void Master_PickQuitter(void);
 void Menu_RunConfigStep(void);
 s32  SAVE_ScanDirectory(const char* prefix, u8 length);
+/* func_801EF27C */
+void SAVE_BuildFileHeader(s8 block_entry, s8 type, char* title);
 /* func_801F03D0 */
 void Fairy_RollType8Labels(void);
 /* func_801F16BC */
