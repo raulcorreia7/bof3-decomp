@@ -533,7 +533,7 @@ __main = { addr = 0x8014AA04, type = "func", source = "Entry point of the execut
 stup2 = { addr = 0x8014AA0C, type = "func", source = "Clears the BSS and starts the runtime." }
 stup1 = { addr = 0x8014AA30, type = "func", source = "Sets up the stack and heap and starts the game." }
 stup0 = { addr = 0x8014AAAC, type = "func", source = "Startup stub that clears the BSS." }
-g_SysRamSizeTable = { addr = 0x8014AAB8, type = "u32", size = 0x10, source = "2 MiB PS1 RAM size entries read by stup1 to initialize the stack pointer and heap." }
+g_SysRamSizes = { addr = 0x8014AAB8, type = "u32", size = 0x10, source = "2 MiB PS1 RAM size entries read by stup1 to initialize the stack pointer and heap." }
 SYS_Main = { addr = 0x8014AAC8, type = "func", source = "Runs the main frame loop." }
 SYS_InitRuntime = { addr = 0x8014ACA0, type = "func", source = "Initializes the runtime." }
 SYS_InitHardware = { addr = 0x8014AD28, type = "func", source = "ResetGraph, video mode, geometry, pad, EMI_Init and the trap event" }

@@ -178,7 +178,7 @@ enum {
     EXCEPTION_HEX_FORMAT_BYTES     = 8,
     SYS_MISSING_FILE_TEXT_BYTES    = 16,
     SYS_FILE_ID_FORMAT_BYTES       = 20,
-    SLUS_RAM_SIZE_TABLE_WORDS      = 4,
+    SLUS_RAM_SIZE_COUNT            = 4,
     ACTOR_CULL_MARGIN_COUNT        = 2,
     DEFAULT_INPUT_MASK_COUNT       = SAVE_INPUT_MASK_COUNT + 1,
     UI_MESSAGE_SPEED_COUNT         = 4,
@@ -519,7 +519,7 @@ extern const EmiRingSteps         g_EmiRingSteps;
 extern const char                 g_SysMissingFileText[SYS_MISSING_FILE_TEXT_BYTES];
 /* D_80149FAC */
 extern const char                 g_SysFileIdFormat[SYS_FILE_ID_FORMAT_BYTES];
-extern const u32                  g_SysRamSizeTable[SLUS_RAM_SIZE_TABLE_WORDS];
+extern const u32                  g_SysRamSizes[SLUS_RAM_SIZE_COUNT];
 extern u8                         D_8016432C;
 /* D_8017F44C */
 extern const char                 g_SlusBuildStamp[SLUS_BUILD_STAMP_BYTES];
@@ -1033,11 +1033,11 @@ FAKE_ALIAS_DECL(
     const BundleOpcodeCallback g_BundleRecordOpcodes
         [BUNDLE_RECORD_OPCODE_COUNT]); /* interior of g_BundleOpcodes (index 3); a separate symbol keeps Area_BundleRunRecords matching */
 extern u8 D_8017F90D;
+/* func_80199558 */
+void      UI_PanelUpdateMode(void);
 /* func_801A17A0 */
 s32       Actor_StartMessage(ScriptState* entry_record);
 void      func_801D0C04(void);
-/* func_80199558 */
-void      UI_PanelUpdateMode(void);
 
 /* Pause or replay the sequence player for the selected sound entry. */
 static inline void Snd_ToggleSequencePlayer(void (*action)(short, short), s32 cue_id) {
