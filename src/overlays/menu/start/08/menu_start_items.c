@@ -325,7 +325,7 @@ MATCH void Menu_ItemsClose(void) {
 }
 
 /* Steps cursor and page-scroll state for the 9-row item/key-item list panels. */
-#define MENU_START_ITEM_LIST_STEP(max_idx, last_page, thresh)                                                     \
+#define MENU_START_ITEM_LIST_STEP(max_index, last_page, thresh)                                                   \
     if (pressed & PADLup) {                                                                                       \
         if (cursor != 0) {                                                                                        \
             g_UIPanelTasks[13].v.items.cursor = cursor - 1;                                                       \
@@ -334,7 +334,7 @@ MATCH void Menu_ItemsClose(void) {
             g_UIPanelTasks[MENU_START_PANEL_ITEMS].u.list.scroll = 0xF0;                                          \
         }                                                                                                         \
     } else if (pressed & PADLdown) {                                                                              \
-        if ((u32)cursor < (max_idx)) {                                                                            \
+        if ((u32)cursor < (max_index)) {                                                                          \
             g_UIPanelTasks[13].v.items.cursor = cursor + 1;                                                       \
         }                                                                                                         \
         if (g_UIPanelTasks[13].v.items.cursor >= g_UIPanelTasks[MENU_START_PANEL_ITEMS].v.items.first + 9) {      \
@@ -354,7 +354,7 @@ MATCH void Menu_ItemsClose(void) {
         page_start        = g_UIPanelTasks[MENU_START_PANEL_ITEMS].v.items.first;                                 \
         page_start_masked = page_start & BYTE_MASK;                                                               \
         if (page_start_masked == (last_page)) {                                                                   \
-            g_UIPanelTasks[13].v.items.cursor = (max_idx);                                                        \
+            g_UIPanelTasks[13].v.items.cursor = (max_index);                                                      \
         } else if (page_start_masked >= (thresh)) {                                                               \
             scrolled                          = cursor + (last_page);                                             \
             g_UIPanelTasks[13].v.items.cursor = scrolled - page_start;                                            \
