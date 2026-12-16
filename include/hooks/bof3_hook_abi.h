@@ -696,6 +696,12 @@ MOD_HELPER static inline s32 Bof3Hook_InterceptFunc(const Bof3HookProvider* prov
 }
   #endif
 
+#else /* MATCHING */
+
+typedef struct Bof3StateView Bof3StateView;
+
+  #define Bof3Hook_InitStateView(view, cap, save, scen, vars, actors, spawned, battle, party, area, cam) ((void)(view))
+
 #endif /* !MATCHING */
 
 #endif /* HOOKS_BOF3_HOOK_ABI_H */
