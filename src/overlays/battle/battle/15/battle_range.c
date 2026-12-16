@@ -386,7 +386,7 @@ MATCH void Battle_SetCellPaletteStp(PartyMember* member) {
     u32           dividend;
     u32           divisor;
     u32           i;
-    u8*           clut;
+    u16*          clut;
 
     index     = record->palette_type;
     dividend  = record->saved_byte;
@@ -399,23 +399,23 @@ MATCH void Battle_SetCellPaletteStp(PartyMember* member) {
         base = quotient + 0x10;
     }
     for (i = 1; i < (s_BattleCellRowCount[record->palette_type] << 4); i++) {
-        clut = (u8*)g_GraphicsPaletteDest + ((base & BYTE_MASK) << 9);
-        *(u16*)(clut + ((product & BYTE_MASK) + i) * 2) |= PSX_COLOR_STP_BIT;
+        clut = g_GraphicsPaletteDest + ((base & BYTE_MASK) << 8);
+        clut[(product & BYTE_MASK) + i] |= PSX_COLOR_STP_BIT;
     }
     g_GfxPalettePending = 1;
 }
 
 /* func_800AF9D4 */
 MATCH static void Battle_ClearCellPaletteStp(PaletteOwner* record) {
-    u8  index;
-    u32 quotient;
-    u32 remainder;
-    u8  base;
-    u32 product;
-    u32 dividend;
-    u32 divisor;
-    u32 i;
-    u8* clut;
+    u8   index;
+    u32  quotient;
+    u32  remainder;
+    u8   base;
+    u32  product;
+    u32  dividend;
+    u32  divisor;
+    u32  i;
+    u16* clut;
 
     index     = record->palette_type;
     dividend  = record->saved_byte;
@@ -428,15 +428,16 @@ MATCH static void Battle_ClearCellPaletteStp(PaletteOwner* record) {
         base = quotient + 0x10;
     }
     for (i = 1; i < (s_BattleCellRowCount[record->palette_type] << 4); i++) {
-        clut = (u8*)g_GraphicsPaletteDest + ((base & BYTE_MASK) << 9);
-        *(u16*)(clut + ((product & BYTE_MASK) + i) * 2) &= 0x7FFF;
+        clut = g_GraphicsPaletteDest + ((base & BYTE_MASK) << 8);
+        clut[(product & BYTE_MASK) + i] &= ~PSX_COLOR_STP_BIT;
     }
     g_GfxPalettePending = 1;
 }
 
 /* func_800AFAB8 */
-MATCH void Battle_ClearCellPaletteEntry(u8* record) {
-    u8 slot;
+MATCH void Battle_ClearCellPaletteEntry(void* owner) {
+    PaletteOwner* record = PALETTE_OWNER(owner);
+    u8            slot;
     /* FAKE: retail keeps the frame index in v1. */
     FAKE_REG(u32, index, "v1");
     /* FAKE: retail keeps the divisor in v0. */
@@ -450,12 +451,12 @@ MATCH void Battle_ClearCellPaletteEntry(u8* record) {
     s32           product;
     volatile u16* clut;
 
-    slot      = record[0x28];
-    index     = record[0x27];
+    slot      = record->palette_type;
+    index     = record->saved_byte;
     divisor   = s_BattleCellRowDivisor[slot];
     quotient  = index / divisor;
     remainder = index % divisor;
-    flags     = record[0x24];
+    flags     = record->flags;
     scale     = s_BattleCellRowScale[slot];
     product   = scale * remainder;
     row       = quotient;
@@ -469,15 +470,15 @@ MATCH void Battle_ClearCellPaletteEntry(u8* record) {
 
 /* func_800AFB48 */
 MATCH u32 Battle_CopyCellPalette(PartyMember* battler) {
-    u8  index;
-    u32 quotient;
-    u32 remainder;
-    u8  base;
-    u32 product;
-    u32 dividend;
-    u32 divisor;
-    u32 i;
-    u8* clut;
+    u8   index;
+    u32  quotient;
+    u32  remainder;
+    u8   base;
+    u32  product;
+    u32  dividend;
+    u32  divisor;
+    u32  i;
+    u16* clut;
 
     index     = battler->palette_8bit;
     dividend  = battler->clut_select;
@@ -490,8 +491,8 @@ MATCH u32 Battle_CopyCellPalette(PartyMember* battler) {
         base = quotient + 0x10;
     }
     for (i = 0; i < (s_BattleCellRowCount[battler->palette_8bit] << 4); i++) {
-        clut                                          = (u8*)g_GraphicsPaletteDest + ((base & BYTE_MASK) << 9);
-        g_AreaPaletteCopy[AREA_PALETTE_BMAGIC_ROW][i] = *(u16*)(clut + ((product & BYTE_MASK) + i) * 2);
+        clut                                          = g_GraphicsPaletteDest + ((base & BYTE_MASK) << 8);
+        g_AreaPaletteCopy[AREA_PALETTE_BMAGIC_ROW][i] = clut[(product & BYTE_MASK) + i];
     }
     g_GfxPalettePending = 1;
     return (s_BattleCellRowDivisor[battler->palette_8bit] * 2) & 0xFE;
