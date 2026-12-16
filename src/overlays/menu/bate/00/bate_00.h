@@ -161,8 +161,6 @@ extern char          g_BateEquipUnavailable[];
 extern char          g_BateUnequipped[];
 extern char          g_BateTrainingTallyFormat[];
 extern char          g_BateTrainingGainFormat[];
-/* D_801D0C24 */
-/* D_801D0C2C */
 extern SpriteRunPart D_801D8780[];
 extern u8            D_801D8EE0[];
 

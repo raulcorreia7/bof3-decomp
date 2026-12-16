@@ -11,9 +11,6 @@
 
 extern u8            D_80148656;
 /* g_EmiOverlayHeader */
-/* The value formats Menu_DrawCharacterWindow prints. */
-/* D_801D0C18 */
-/* D_801D0C1C */
 extern SpriteRunPart g_MenuCharacterFrameSprites[47];
 extern u8            D_801D9B3C[];
 extern u8            D_801D9B44[];

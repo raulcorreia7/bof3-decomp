@@ -1,13 +1,17 @@
-#ifndef MENU_SHARED_FORMATS_H
-#define MENU_SHARED_FORMATS_H
+#ifndef SHARED_MENU_FORMATS_H
+#define SHARED_MENU_FORMATS_H
 
-/* Format strings shared across the char-typed menu overlays (bate, shisu, shop). */
+/* Format strings shared across the char-typed menu overlays (bate, shisu, shop, start). */
 
-extern char g_MenuStatFormat[];
-extern char g_MenuCurrentValueFormat[];
-extern char g_MenuMaxValueFormat[];
-extern char g_MenuExperienceFormat[];
-extern char g_MenuExperienceBlank[];
-extern char g_MenuZennyFormat[];
+#define MENU_FORMAT_SHORT_SIZE 4
+#define MENU_FORMAT_PAIR_SIZE  8
+#define MENU_FORMAT_BLANK_SIZE 12
 
-#endif /* MENU_SHARED_FORMATS_H */
+extern char g_MenuStatFormat[MENU_FORMAT_SHORT_SIZE];
+extern char g_MenuCurrentValueFormat[MENU_FORMAT_PAIR_SIZE];
+extern char g_MenuMaxValueFormat[MENU_FORMAT_PAIR_SIZE];
+extern char g_MenuExperienceFormat[MENU_FORMAT_SHORT_SIZE];
+extern char g_MenuExperienceBlank[MENU_FORMAT_BLANK_SIZE];
+extern char g_MenuZennyFormat[MENU_FORMAT_SHORT_SIZE];
+
+#endif /* SHARED_MENU_FORMATS_H */
