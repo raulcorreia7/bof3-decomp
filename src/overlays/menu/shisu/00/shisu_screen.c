@@ -707,8 +707,8 @@ MATCH static void Shisu_InitModels(void) {
     record_cell                     = &D_801F501C;
     scroll_x                        = &g_AreaScrollTargetX;
     scroll_y                        = &g_AreaScrollTargetY;
-    g_ShisuBaseActor.range_54.table = (s8*)*record_cell;
-    g_ShisuBaseActor.script         = MEM_PTR(u8, ((s32*)g_ShisuBaseActor.range_54.table)[1]);
+    g_ShisuBaseActor.range_54.words = *record_cell;
+    g_ShisuBaseActor.script         = MEM_PTR(u8, g_ShisuBaseActor.range_54.words[1]);
     g_ShisuBaseActor.header.mode    = 0;
     g_ShisuBaseActor.scale_flag     = 0;
     g_ShisuBaseActor.scale.x        = ONE;
@@ -723,8 +723,8 @@ MATCH static void Shisu_InitModels(void) {
     g_ShisuBaseActor.pos.z.fixed =
         TO_COORD(Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY)) - SHISU_HEIGHT_BIAS;
 
-    g_ShisuToppingActor.range_54.table = (s8*)(*record_cell + 2);
-    g_ShisuToppingActor.script         = MEM_PTR(u8, ((s32*)g_ShisuToppingActor.range_54.table)[1]);
+    g_ShisuToppingActor.range_54.words = *record_cell + 2;
+    g_ShisuToppingActor.script         = MEM_PTR(u8, g_ShisuToppingActor.range_54.words[1]);
     g_ShisuToppingActor.header.mode    = 0;
     g_ShisuToppingActor.scale_flag     = 0;
     g_ShisuToppingActor.scale.x        = ONE;
