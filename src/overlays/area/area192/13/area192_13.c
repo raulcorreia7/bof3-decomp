@@ -143,8 +143,8 @@ MATCH static u8 Area_DesertCampSecondStartEntryEvent36(s32 x, s32 y) {
 
 /* func_801F326C */
 MATCH u16 Area_CampTalkMessage(u8 character_id) {
-    AREA_CAMP_TALK_MESSAGE_BODY(g_AreaDesertCampSecondTalkCharIds, D_801F3880, g_AreaDesertCampSecondAltTalkMessages,
-                                D_801F3818);
+    AREA_CAMP_TALK_MESSAGE_BODY(g_AreaDesertCampSecondTalkCharIds, g_AreaDesertCampSecondDayOffsets,
+                                g_AreaDesertCampSecondAltTalkMessages, g_AreaDesertCampSecondTalkMessages);
 }
 
 /* Shared code, placed here for link order. */
@@ -152,7 +152,7 @@ MATCH u16 Area_CampTalkMessage(u8 character_id) {
 
 /* func_801F33E4 */
 MATCH static u16 Area_SelectIndexedEntry(s32 base, s32 character_id, s32 row, s32 mode) {
-    AREA_INDEXED_ENTRY(D_801F38C0, D_801F3890);
+    AREA_INDEXED_ENTRY(g_AreaDesertCampSecondIndexedRowOffsets, g_AreaDesertCampSecondIndexedMessages);
 }
 
 /* func_801F3424 */

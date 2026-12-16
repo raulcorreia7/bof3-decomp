@@ -320,8 +320,8 @@ MATCH static u8 Area_DesertCampFirstStartEntryEvent35(s32 x, s32 y) {
 
 /* func_801F37AC */
 MATCH u16 Area_CampTalkMessage(u8 character_id) {
-    AREA_CAMP_TALK_MESSAGE_BODY(g_AreaDesertCampFirstTalkCharIds, D_801F4250, g_AreaDesertCampFirstAltTalkMessages,
-                                D_801F41E8);
+    AREA_CAMP_TALK_MESSAGE_BODY(g_AreaDesertCampFirstTalkCharIds, g_AreaDesertCampFirstDayOffsets,
+                                g_AreaDesertCampFirstAltTalkMessages, g_AreaDesertCampFirstTalkMessages);
 }
 
 /* Shared code, placed here for link order. */
@@ -329,7 +329,7 @@ MATCH u16 Area_CampTalkMessage(u8 character_id) {
 
 /* func_801F3924 */
 MATCH static u16 Area_SelectIndexedEntry(s32 base, s32 character_id, s32 row, s32 mode) {
-    AREA_INDEXED_ENTRY(D_801F4290, D_801F4260);
+    AREA_INDEXED_ENTRY(g_AreaDesertCampFirstIndexedRowOffsets, g_AreaDesertCampFirstIndexedMessages);
 }
 
 /* func_801F3964 */
