@@ -2388,6 +2388,7 @@
     [2149526556,"func_801F2C1C"],
     [2149526576,"func_801F2C30"],
     [2149526580,"func_801F2C34"],
+    [2149526584,"func_801F2C38"],
     [2149526588,"func_801F2C3C"],
     [2149526592,"func_801F2C40"],
     [2149526596,"func_801F2C44"],
@@ -6306,6 +6307,7 @@
         [2149510160,"g_BMagicSanctuaryWaveStepHandlers",12],
         [2149510172,"g_BMagicSanctuaryRippleStepHandlers",12],
         [2149514988,"g_BMagicEffectModeHandlers",8],
+        [2149514996,"g_BMagicSanctuaryEffects",4320],
         [2149519316,"g_BMagicSanctuaryHitFlags",12]
       ],
       "disc_id":"BIN/BMAGIC/MAGIC058.EMI#3",
@@ -10903,7 +10905,8 @@
       "data":[
         [2149496032,"g_BattleEffectBattler",4],
         [2149496368,"g_BattleEnemyBattlers",2240],
-        [2149510144,"g_BMagicModule",16]
+        [2149510144,"g_BMagicModule",16],
+        [2149511288,"g_BMagicStealOddsScale",8]
       ],
       "disc_id":"BIN/BMAGIC/MAGIC216.EMI#0",
       "funcs":[
@@ -16606,6 +16609,7 @@
         [2149526576,"func_801F2C30",["emi/world00/area027/13","emi/world00/area036/13","emi/world01/area057/13","emi/world02/area094/13","emi/world02/area100/13"]],
         [2149526580,"func_801F2C34",["emi/world02/area079/13","emi/world03/area140/13","emi/world03/area146/13"]],
         [2149526584,"Fishing_ShowLocation"],
+        [2149526584,"func_801F2C38",["emi/world00/area016/13","emi/world00/area033/13","emi/world01/area045/13","emi/world01/area065/13","emi/world02/area087/13","emi/world03/area115/13","emi/world03/area150/13","emi/world03/area151/13","emi/world04/area152/13","emi/world04/area168/13"]],
         [2149526588,"func_801F2C3C",["emi/world03/area121/14","emi/world03/area136/13","emi/world04/area188/13"]],
         [2149526592,"func_801F2C40",["emi/world01/area042/13","emi/world02/area099/13","emi/world03/area131/13"]],
         [2149526596,"func_801F2C44",["emi/world00/area005/13","emi/world00/area007/13","emi/world00/area010/13","emi/world00/area011/13","emi/world00/area022/13","emi/world02/area081/13","emi/world02/area108/14"]],
