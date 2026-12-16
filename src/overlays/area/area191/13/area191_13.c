@@ -539,12 +539,35 @@ Callback g_AreaSteps[9] = {Area_AnswerSelectMessage, Area_SceneResumeAfterMessag
                            Area_AnswerCampMessage,   Area_RunSelectEventStep,      Area_AnswerBreakCamp,
                            Area_CloseTalk,           Area_DesertCampTriggerStep2,  Area_RunSubStep};
 
-AreaLoad g_AreaLoad = {
-    g_AreaSetupStream, g_AreaSetupLists, g_AreaSteps, NULL, g_AreaScripts, g_AreaScripts14, &g_AreaScripts14[6],
-    &g_AreaScripts14[12], g_AreaExits, NULL, NULL, g_AreaUnk2C, 1, 0, 64, 0, g_AreaSteps, NULL,
-    &g_AreaScriptSelectorSpec g_AreaDesertCampFirstAnswerArgs[AREA191_ANSWER_COUNT] ALIGNED(4) = {
-        {8, 0}, {1, 0}, {4, 0}, {5, 0}, {7, 0}, {9, 0}};
-1F41D0 [12] = {8, 0, 1, 0, 4, 0, 5, 0, 7, 0, 9, 0};
+AreaLoad g_AreaLoad = {g_AreaSetupStream,
+                       g_AreaSetupLists,
+                       g_AreaSteps,
+                       NULL,
+                       g_AreaScripts,
+                       g_AreaScripts14,
+                       &g_AreaScripts14[6],
+                       &g_AreaScripts14[12],
+                       g_AreaExits,
+                       NULL,
+                       NULL,
+                       g_AreaUnk2C,
+                       1,
+                       0,
+                       64,
+                       0,
+                       g_AreaSteps,
+                       NULL,
+                       &g_AreaSteps[6],
+                       Area_CampInit};
+
+ScriptSelectorSpec g_AreaDesertCampFirstAnswerArgs[AREA191_ANSWER_COUNT] ALIGNED(4) = {
+    {8, 0},
+    {1, 0},
+    {4, 0},
+    {5, 0},
+    {7, 0},
+    {9, 0}
+};
 
 /* D_801F41DC */
 Callback g_AreaDesertCampPulseStepHandlers[3] = {Area_DesertCampPulseStart, Area_DesertCampPulseGrow,
@@ -591,7 +614,8 @@ u8 g_AreaDesertCampFirstActorSpawns[AREA191_SPAWN_SET_COUNT][AREA191_SPAWN_SET_B
      0x8A, 0x00, 0x03, 0x03, 0x05, 0x1C, 0x05, 0x14, 0x04, 0x02, 0x00, 0x58, 0x80, 0x02, 0x00, 0x06, 0x02, 0xB7,
      0x00, 0x03, 0x03, 0x05, 0x46, 0x05, 0x0B, 0x04, 0x02, 0x00, 0x58, 0x80, 0x03, 0x00, 0x03, 0x02, 0xB4, 0x00,
      0x03, 0x03, 0x05, 0x19, 0x05, 0x17, 0x04, 0x02, 0x00, 0x48, 0x80, 0x04, 0x00, 0x05, 0x02, 0xD1, 0x00, 0x03,
-     0x03, 0x00, 0x23, 0x00, 0x15, 0x04, 0x02, 0x00, 0x42, 0x80, 0x06, 0x01, 0x00, 0x00}};
+     0x03, 0x00, 0x23, 0x00, 0x15, 0x04, 0x02, 0x00, 0x42, 0x80, 0x06, 0x01, 0x00, 0x00}
+};
 
 /* D_801F43D8 */
 u8* g_AreaDesertCampSpawnRows[AREA191_SPAWN_SET_COUNT] = {
