@@ -40,7 +40,7 @@
 #define BATTLE_PANEL_WIDTH_COUNT        7
 #define BATTLE_TURN_SLOT_COUNT          (PARTY_SLOT_COUNT + BATTLE_ENEMY_SLOT_COUNT)
 #define BATTLE_TURN_PRIORITY_TIER_COUNT 6
-#define BATTLE_LEVEL_THRESHOLD_COUNT    12
+#define BATTLE_SIDE_COUNT               2
 
 /* The enemy battler work record (stride 0x118 at 0x801EB630).
  *
@@ -996,7 +996,7 @@ FAKE_ALIAS_DECL(u16 D_801463C2);
  * active row's slot matches it (Battle_DefeatEnemy). */
 extern u16         g_BattleTurnPriorityMultipliers[BATTLE_TURN_PRIORITY_TIER_COUNT];
 /* D_801EAF88 */
-extern volatile u8 g_BattleLevelThresholds[BATTLE_LEVEL_THRESHOLD_COUNT];
+extern volatile u8 g_BattleLevelThresholds[BATTLE_SIDE_COUNT * BATTLE_LEVEL_THRESHOLD_COUNT];
 /* Enemy battler record base for both battle overlays. */
 /* D_801EB2E8 */
 FAKE_ALIAS_DECL(u8 g_BattleEnemies[]);

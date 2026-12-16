@@ -8338,7 +8338,6 @@ src/overlays/battle/battle/03/battle_data.c:g_BattleEnemyMode3StepHandlers
 src/overlays/battle/battle/03/battle_data.c:g_BattleEnemyRecoilStepHandlers
 src/overlays/battle/battle/03/battle_data.c:g_BattleEnemyStrikeStepHandlers
 src/overlays/battle/battle/03/battle_data.c:g_BattleFrameBevels
-src/overlays/battle/battle/03/battle_data.c:g_BattleLevelThresholds
 src/overlays/battle/battle/03/battle_data.c:g_BattlePanelOffsets
 src/overlays/battle/battle/03/battle_data.c:g_BattlePartyActionStepHandlers
 src/overlays/battle/battle/03/battle_data.c:g_BattlePartyCastStepHandlers
