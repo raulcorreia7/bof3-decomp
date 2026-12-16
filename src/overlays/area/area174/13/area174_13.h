@@ -21,9 +21,11 @@
 /* The payload's first words: the per-state handler pointers. */
 extern Callback    g_AreaMyriaRoomParticleModeHandlers[];
 extern Callback    g_AreaMyriaRoomCellLiftStepHandlers[];
-extern u8          D_801F4FD0[];
+/* D_801F4FD0 */
+extern u8          g_AreaMyriaRoomCellLiftParams[20];
 /* The screen spread of the quad's far edge, a signed byte a sprite row, in the payload. */
-extern volatile u8 D_801F4FE4[];
+/* D_801F4FE4 */
+extern volatile u8 g_AreaMyriaRoomScreenScales[4];
 /* The palette callbacks this overlay animates. */
 extern u8*         g_AreaMyriaRoomPaletteFrames[17];
 /* The row table the step lookup reads through the load entry. */
