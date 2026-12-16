@@ -40,7 +40,6 @@
 #define START_SKILL_LATCH_BYTES          0x49
 #define SAVE_CARD_DIRECTORY_BYTES        0x168
 #define SAVE_CARD_FILENAME_FORMAT_SIZE   24
-#define MENU_CLOCK_FORMAT_SIZE           12
 #define MENU_SAVE_SLOT_TIME_FORMAT_SIZE  12
 #define MENU_INVENTORY_COUNT_FORMAT_SIZE 8
 #define CAMP_MENU_PANEL_COUNT            8
@@ -319,10 +318,6 @@ extern u8   g_SaveCardDirectory[SAVE_CARD_DIRECTORY_BYTES];
 extern char g_SaveSlotLevelFormat[MENU_FORMAT_SHORT_SIZE];
 extern char g_SaveSlotTimeFormat[MENU_SAVE_SLOT_TIME_FORMAT_SIZE];
 extern char g_SaveSlotTimeColon[MENU_FORMAT_SHORT_SIZE];
-/* D_801D0DC0 */
-extern u8   g_SaveCardPortLabelFirst[SAVE_CARD_PORT_LABEL_BYTES];
-/* D_801D0DC4 */
-extern u8   g_SaveCardPortLabelSecond[SAVE_CARD_PORT_LABEL_BYTES];
 extern char g_SaveFileNameFormat[SAVE_CARD_FILENAME_FORMAT_SIZE];
 
 /* D_801D0F14 */
@@ -408,67 +403,46 @@ typedef enum MenuStartStep {
 #define MENU_START_PANEL20_STATE_COUNT 3
 
 /* D_801EC35C */
-extern Callback      g_MenuStartStepHandlers[MENU_START_STEP_COUNT];
+extern Callback            g_MenuStartStepHandlers[MENU_START_STEP_COUNT];
 /* D_801EC380 */
-extern Callback      g_MenuStartMainSubStepHandlers[MENU_START_MAIN_SUBSTEP_COUNT];
+extern Callback            g_MenuStartMainSubStepHandlers[MENU_START_MAIN_SUBSTEP_COUNT];
 /* D_801EC38C */
-extern u8            g_CampMenuIconTypes[CAMP_MENU_ICON_COUNT];
+extern u8                  g_CampMenuIconTypes[CAMP_MENU_ICON_COUNT];
 /* D_801EC394 */
-extern Callback      g_MenuStatsSubStepHandlers[MENU_START_STEP6_COUNT];
+extern Callback            g_MenuStatsSubStepHandlers[MENU_START_STEP6_COUNT];
 /* D_801EC3A8 */
-extern Callback      g_MenuItemsSubStepHandlers[MENU_START_STEP2_COUNT];
+extern Callback            g_MenuItemsSubStepHandlers[MENU_START_STEP2_COUNT];
 /* D_801EC3D4 */
-extern Callback      g_MenuItemsSortStepHandlers[MENU_ITEMS_SORT_STEP_COUNT];
+extern Callback            g_MenuItemsSortStepHandlers[MENU_ITEMS_SORT_STEP_COUNT];
 /* D_801EC400 */
-extern Callback      g_MenuItemSortStepHandlers[MENU_ITEM_SORT_STEP_COUNT];
+extern Callback            g_MenuItemSortStepHandlers[MENU_ITEM_SORT_STEP_COUNT];
 /* D_801EC41C */
-extern Callback      g_MenuEquipSubStepHandlers[MENU_EQUIP_SUBSTEP_COUNT];
+extern Callback            g_MenuEquipSubStepHandlers[MENU_EQUIP_SUBSTEP_COUNT];
 /* D_801EC440 */
-extern u16           g_StartEquipCommandMessages[START_EQUIP_COMMAND_COUNT];
+extern u16                 g_StartEquipCommandMessages[START_EQUIP_COMMAND_COUNT];
 /* D_801EC448 */
-extern u16           g_StartEquipTargetMessages[START_EQUIP_COMMAND_COUNT];
+extern u16                 g_StartEquipTargetMessages[START_EQUIP_COMMAND_COUNT];
 /* D_801EC450 */
-extern u16           g_StartEquipCommandPanelFlags[START_EQUIP_COMMAND_COUNT];
-extern u8            s_EquipSlotCategories[START_EQUIP_SLOT_CAT_BYTES];
+extern u16                 g_StartEquipCommandPanelFlags[START_EQUIP_COMMAND_COUNT];
+extern u8                  s_EquipSlotCategories[START_EQUIP_SLOT_CAT_BYTES];
 /* D_801EC460 */
-extern Callback      g_MenuSkillsStepHandlers[MENU_SKILLS_STEP_COUNT];
-extern Callback      g_MenuSkillsSubStepHandlers[MENU_SKILLS_SUBSTEP_COUNT];
+extern Callback            g_MenuSkillsStepHandlers[MENU_SKILLS_STEP_COUNT];
+extern Callback            g_MenuSkillsSubStepHandlers[MENU_SKILLS_SUBSTEP_COUNT];
 /* D_801EC4B0 */
-extern Callback      g_MenuSkillsListStepHandlers[MENU_SKILLS_LIST_STEP_COUNT];
-extern Callback      g_MenuSkillsSortHandlers[MENU_SKILLS_SORT_COUNT];
+extern Callback            g_MenuSkillsListStepHandlers[MENU_SKILLS_LIST_STEP_COUNT];
+extern Callback            g_MenuSkillsSortHandlers[MENU_SKILLS_SORT_COUNT];
 /* D_801EC518 */
-extern Callback      g_MenuPartySubStepHandlers[MENU_PARTY_STEP_COUNT];
+extern Callback            g_MenuPartySubStepHandlers[MENU_PARTY_STEP_COUNT];
 /* D_801EC530 */
-extern Callback      g_MenuFormationStepHandlers[MENU_FORMATION_STEP_COUNT];
+extern Callback            g_MenuFormationStepHandlers[MENU_FORMATION_STEP_COUNT];
 /* D_801EC53C */
-extern Callback      g_MenuPartyChangeStepHandlers[MENU_PARTY_CHANGE_STEP_COUNT];
+extern Callback            g_MenuPartyChangeStepHandlers[MENU_PARTY_CHANGE_STEP_COUNT];
 /* D_801EC578 */
-extern Callback      g_MenuStartStep8SubStepHandlers[MENU_START_STEP8_SUBSTEP_COUNT];
+extern Callback            g_MenuStartStep8SubStepHandlers[MENU_START_STEP8_SUBSTEP_COUNT];
 /* D_801EC58C */
-extern Callback      g_MenuConfigScreenSubStepHandlers[MENU_CONFIG_SCREEN_SUBSTEP_COUNT];
-/* A glyph row is a run of 3-byte records {s8 dx, s8 dy, u8 glyph} in 8-pixel units that UI_SpriteDrawRun draws until glyph 0xFF; g_MenuCaptionRight packs several such runs and the label strings in one row. */
-extern SpriteRunPart g_MenuCaptionRight[MENU_CAPTION_SIDE_PART_COUNT];
-/* D_801EC754 */
-extern SpriteRunPart g_MenuListTab2OffSprites[MENU_INVENTORY_TAB_SPRITE_COUNT];
-/* D_801EC76C */
-extern SpriteRunPart g_MenuListTab2OnSprites[MENU_INVENTORY_TAB_SPRITE_COUNT];
-extern char          g_MenuInventoryCountFormat[MENU_INVENTORY_COUNT_FORMAT_SIZE];
-/* D_801EC784 */
-extern SpriteRunPart g_MenuListTab1OffSprites[MENU_INVENTORY_TAB_SPRITE_COUNT];
-/* D_801EC790 */
-extern SpriteRunPart g_MenuListTab1OnSprites[MENU_INVENTORY_TAB_SPRITE_COUNT];
-extern SpriteRunPart g_MenuExperienceSprites[MENU_EXPERIENCE_SPRITE_COUNT];
-extern u8            g_MenuLabelAgility[MENU_SHORT_LABEL_SIZE];
-extern u8
-    g_MenuEquipRowIcons[MENU_EQUIP_SLOT_ICON_BYTES]; /* equipment-row sprites. @source: read:Menu_DrawEquipmentPanel */
-extern u8
-    g_MenuLabelEquip[MENU_MEDIUM_LABEL_SIZE]; /* the equipment panel caption. @source: read:Menu_DrawEquipmentPanel */
+extern Callback            g_MenuConfigScreenSubStepHandlers[MENU_CONFIG_SCREEN_SUBSTEP_COUNT];
+extern char                g_MenuInventoryCountFormat[MENU_INVENTORY_COUNT_FORMAT_SIZE];
 extern u8                  g_MenuPortraitAtlas[MENU_PORTRAIT_ATLAS_BYTES];
-extern u8                  g_MenuStatLabels[MENU_STAT_LABELS_BYTES];
-extern u8                  g_MenuLabelExp[MENU_SHORT_LABEL_SIZE];
-extern u8                  g_MenuLabelNext[MENU_MEDIUM_LABEL_SIZE];
-extern u8                  g_MenuCaptionIcon[MENU_SHORT_LABEL_SIZE];
-extern u8*                 g_MenuAbilityListNames[MENU_ABILITY_LIST_COUNT];
 /* D_801ECCF8 */
 extern Callback            g_MenuConfigOpenStepHandlers[MENU_CONFIG_OPEN_STEP_COUNT];
 /* D_801ECD1C */
@@ -525,37 +499,34 @@ typedef struct PartyChangeCell {
 
 ASSERT_SIZE(PartyChangeCell, 8);
 
-extern Vec2U16       g_MenuStartCursorFrames[MENU_START_CURSOR_FRAME_COUNT];
+extern Vec2U16  g_MenuStartCursorFrames[MENU_START_CURSOR_FRAME_COUNT];
 /* D_801ED43C */
-extern Callback      g_MenuFormationPanelStepHandlers[MENU_START_PANEL11_STATE_COUNT];
+extern Callback g_MenuFormationPanelStepHandlers[MENU_START_PANEL11_STATE_COUNT];
 /* D_801ED448 */
-extern Callback      g_MenuStartInventoryStepHandlers[MENU_START_PANEL12_STATE_COUNT];
+extern Callback g_MenuStartInventoryStepHandlers[MENU_START_PANEL12_STATE_COUNT];
 /* D_801ED45C */
-extern Callback      g_MenuStartCommandsStepHandlers[MENU_START_PANEL13_STATE_COUNT];
-extern SpriteRunPart g_MenuSortWindowHeader[MENU_SORT_HEADER_PART_COUNT];
-extern SpriteRunPart g_MenuSortRowFrame[MENU_SORT_ROW_FRAME_PART_COUNT];
-extern SpriteRunPart g_MenuSortWindowFooter[MENU_SORT_FOOTER_PART_COUNT];
-extern u8*           g_MenuSortLabels[MENU_SORT_LABEL_COUNT];
-extern u8            g_MenuSortLists[MENU_SORT_LIST_COUNT][MENU_SORT_LIST_COLS];
+extern Callback g_MenuStartCommandsStepHandlers[MENU_START_PANEL13_STATE_COUNT];
+extern u8*      g_MenuSortLabels[MENU_SORT_LABEL_COUNT];
+extern u8       g_MenuSortLists[MENU_SORT_LIST_COUNT][MENU_SORT_LIST_COLS];
 /* D_801ED58C */
-extern Callback      g_MenuStartEquipCompareStepHandlers[MENU_START_PANEL16_STATE_COUNT];
+extern Callback g_MenuStartEquipCompareStepHandlers[MENU_START_PANEL16_STATE_COUNT];
 /* D_801ED5A0 */
-extern Callback      g_MenuStartAbilitiesStepHandlers[MENU_START_PANEL17_STATE_COUNT];
+extern Callback g_MenuStartAbilitiesStepHandlers[MENU_START_PANEL17_STATE_COUNT];
 /* D_801ED5B4 */
-extern Callback      g_MenuEquipChoiceStepHandlers[MENU_START_PANEL18_STATE_COUNT];
+extern Callback g_MenuEquipChoiceStepHandlers[MENU_START_PANEL18_STATE_COUNT];
 /* D_801ED5C8 */
-extern Callback      g_MenuPartyListStepHandlers[MENU_START_PANEL19_STATE_COUNT];
+extern Callback g_MenuPartyListStepHandlers[MENU_START_PANEL19_STATE_COUNT];
 /* D_801ED5E4 */
-extern Callback      g_MenuGeneStepHandlers[MENU_START_PANEL20_STATE_COUNT];
-extern u8            s_PartyCharacterIds[START_PARTY_ORDER_GROUP_COUNT][PARTY_SLOT_COUNT];
+extern Callback g_MenuGeneStepHandlers[MENU_START_PANEL20_STATE_COUNT];
+extern u8       s_PartyCharacterIds[START_PARTY_ORDER_GROUP_COUNT][PARTY_SLOT_COUNT];
 /* D_801ED618 */
-extern s8            g_StartItemsCommandCursor;
+extern s8       g_StartItemsCommandCursor;
 /* D_801ED620 */
-extern u8            g_StartEquipCommandCursor;
+extern u8       g_StartEquipCommandCursor;
 /* D_801ED63C */
-extern u8            g_EquipPreview[EQUIP_SLOT_COUNT];
+extern u8       g_EquipPreview[EQUIP_SLOT_COUNT];
 /* D_801ED648 */
-extern s8            g_StartSkillsCommandCursor;
+extern s8       g_StartSkillsCommandCursor;
 /* The start overlay's slot rows (three bytes per slot) and its byte table; every reader indexes or walks them as bytes. */
 /* D_801ED680 */
 extern u8
@@ -980,10 +951,9 @@ s32 Char_GetExpForLevel(s32 character, s32 level);
 /* D_801485B9 and D_801485BA declared in menu/panel.h. */
 FAKE_ALIAS_DECL(s8 g_MenuStateSlot3);
 FAKE_ALIAS_DECL(u8 g_MenuStateSlot4);
-extern u8   D_80181B1A;
-extern u8*  D_801C8940;
-extern u8*  D_801C8944;
-extern char g_MenuClockFormat[MENU_CLOCK_FORMAT_SIZE];
+extern u8  D_80181B1A;
+extern u8* D_801C8940;
+extern u8* D_801C8944;
 
 /* The 0x7E-byte six-row panel table and the seven-byte attribute tail copied out of the fixed tables at the top of this unit. */
 typedef struct MenuPanelRows {
@@ -1025,50 +995,44 @@ extern s32  g_StartSkillCommandMessages[SKILLS_COMMAND_COUNT];
 extern u8   g_StartSkillSortRows[START_SKILL_SORT_ROW_BYTES]; /* 6-byte rows: entry count, then up to five entries */
 /* D_801EC548 */
 extern PartyChangeCell g_PartyChangeCells[PARTY_SLOT_COUNT][PARTY_CHANGE_SIDE_COUNT]; /* by row, then side */
-extern SpriteRunPart   g_MenuClockCaption[MENU_CLOCK_CAPTION_PART_COUNT];
-extern SpriteRunPart   g_MenuCommandFrame[MENU_COMMAND_FRAME_PART_COUNT];
-extern SpriteRunPart   g_MenuCommandFrameSelected[MENU_COMMAND_FRAME_PART_COUNT];
-extern u8              g_MenuClockColon[MENU_SHORT_LABEL_SIZE];
-extern u8*             g_MenuCommandLabels[MENU_COMMAND_LABEL_COUNT];        /* label id -> button text */
-extern u8 g_MenuCommandRows[MENU_COMMAND_ROW_COUNT][MENU_COMMAND_ROW_BYTES]; /* button count, then four label ids */
 /* D_801485B8 declared in menu/panel.h. */
 /* D_801ECD14 */
-extern u8 g_MenuConfigInputSlots[MENU_CONFIG_BUTTON_SLOTS];
-extern u8 g_MenuConfigGroupFirstLabels[MENU_CONFIG_GROUP_COUNT];
-extern u8 g_MenuConfigGroupLabelCounts[MENU_CONFIG_GROUP_COUNT];
-extern SpriteRunPart g_MenuCampMemberFrame[MENU_CAMP_MEMBER_FRAME_PARTS];
+extern u8              g_MenuConfigInputSlots[MENU_CONFIG_BUTTON_SLOTS];
+extern u8              g_MenuConfigGroupFirstLabels[MENU_CONFIG_GROUP_COUNT];
+extern u8              g_MenuConfigGroupLabelCounts[MENU_CONFIG_GROUP_COUNT];
+extern SpriteRunPart   g_MenuCampMemberFrame[MENU_CAMP_MEMBER_FRAME_PARTS];
 /* The poison and confusion labels the character rows draw. */
 /* D_801ED5D4 */
-extern u8            g_StartStatusLabelPoison[MENU_MEDIUM_LABEL_SIZE];
+extern u8              g_StartStatusLabelPoison[MENU_MEDIUM_LABEL_SIZE];
 /* D_801ED5DC */
-extern u8            g_StartStatusLabelConfusion[MENU_MEDIUM_LABEL_SIZE];
-extern SpriteRunPart g_MenuGeneBarLeft[MENU_GENE_BAR_PART_COUNT];
-extern SpriteRunPart g_MenuGeneBarRight[MENU_GENE_BAR_PART_COUNT];
-extern u8            g_MenuGeneTitle[MENU_MEDIUM_LABEL_SIZE];
+extern u8              g_StartStatusLabelConfusion[MENU_MEDIUM_LABEL_SIZE];
+extern SpriteRunPart   g_MenuGeneBarLeft[MENU_GENE_BAR_PART_COUNT];
+extern SpriteRunPart   g_MenuGeneBarRight[MENU_GENE_BAR_PART_COUNT];
+extern u8              g_MenuGeneTitle[MENU_MEDIUM_LABEL_SIZE];
 /* D_801ED654 */
-extern s8            g_StartSkillsMember;
+extern s8              g_StartSkillsMember;
 /* D_801ED660 */
-extern u8            g_FormationSwapColumn;
+extern u8              g_FormationSwapColumn;
 /* D_801ED664 */
-extern u8            g_FormationSwapRow;
+extern u8              g_FormationSwapRow;
 /* D_801ED668 */
-extern s8            g_FormationCursorColumn;
+extern s8              g_FormationCursorColumn;
 /* D_801ED66C */
-extern s8            g_FormationCursorRow;
+extern s8              g_FormationCursorRow;
 /* D_801ED670 */
-extern s8            g_FormationColumn;
+extern s8              g_FormationColumn;
 /* D_801ED674 */
-extern s8            g_FormationRow;
+extern s8              g_FormationRow;
 /* D_801ED678 */
-extern s8            g_FormationPickColumn;
+extern s8              g_FormationPickColumn;
 /* D_801ED67C */
-extern s8            g_FormationPickRow;
+extern s8              g_FormationPickRow;
 /* D_801ED69C */
-extern u8            g_PartyChangeSelectedChar;
+extern u8              g_PartyChangeSelectedChar;
 /* D_801ED7FC */
-extern u8            g_LoadGamePromptMessage;
+extern u8              g_LoadGamePromptMessage;
 /* D_801ED878 */
-extern u8            g_StartFoundGenes[START_FOUND_GENE_BYTES];
+extern u8              g_StartFoundGenes[START_FOUND_GENE_BYTES];
 
 void Menu_DrawCharacterPortrait(u16 sprite_x, u16 sprite_y, u8 atlas_index, u8 shade_mode);
 

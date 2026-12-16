@@ -62,6 +62,7 @@ ASSERT_SIZE(PartySwapSlotFlags, 0x02);
 #define FAIRY_ROSTER_ENTRY_BYTES         9
 #define FAIRY_ROOM_STRIDE_BYTES          8
 #define MENU_ABILITY_LIST_COUNT          4
+#define MENU_CLOCK_FORMAT_SIZE           12
 #define ETC_ALIAS_BYTE_SLOTS             1
 
 FAKE_ALIAS_DECL(s8 D_801448EA[ETC_ALIAS_BYTE_SLOTS]);
@@ -101,6 +102,21 @@ extern SpriteRunPart g_MenuStatFrameRight[MENU_STAT_FRAME_RIGHT_PART_COUNT];
 extern SpriteRunPart g_MenuCaptionLeft[MENU_CAPTION_SIDE_PART_COUNT];
 /* D_801EC684 */
 extern SpriteRunPart g_MenuCaptionMiddle[MENU_CAPTION_MID_PART_COUNT];
+extern SpriteRunPart g_MenuCaptionRight[MENU_CAPTION_SIDE_PART_COUNT];
+extern SpriteRunPart g_MenuClockCaption[MENU_CLOCK_CAPTION_PART_COUNT];
+extern SpriteRunPart g_MenuCommandFrame[MENU_COMMAND_FRAME_PART_COUNT];
+extern SpriteRunPart g_MenuCommandFrameSelected[MENU_COMMAND_FRAME_PART_COUNT];
+extern SpriteRunPart g_MenuListTab2OffSprites[MENU_INVENTORY_TAB_SPRITE_COUNT];
+extern SpriteRunPart g_MenuListTab2OnSprites[MENU_INVENTORY_TAB_SPRITE_COUNT];
+extern SpriteRunPart g_MenuListTab1OffSprites[MENU_INVENTORY_TAB_SPRITE_COUNT];
+extern SpriteRunPart g_MenuListTab1OnSprites[MENU_INVENTORY_TAB_SPRITE_COUNT];
+extern SpriteRunPart g_MenuExperienceSprites[MENU_EXPERIENCE_SPRITE_COUNT];
+extern SpriteRunPart g_MenuSortWindowHeader[MENU_SORT_HEADER_PART_COUNT];
+extern SpriteRunPart g_MenuSortRowFrame[MENU_SORT_ROW_FRAME_PART_COUNT];
+extern SpriteRunPart g_MenuSortWindowFooter[MENU_SORT_FOOTER_PART_COUNT];
+extern char          g_MenuClockFormat[MENU_CLOCK_FORMAT_SIZE];
+extern u8            g_SaveCardPortLabelFirst[SAVE_CARD_PORT_LABEL_BYTES];
+extern u8            g_SaveCardPortLabelSecond[SAVE_CARD_PORT_LABEL_BYTES];
 /* D_801D4048 (sisyou), D_801D8B18 (bate), D_801D9B3C (shisu), D_801E5814 (shop), D_801EC930 (start) */
 extern u8            g_MenuLabelPoison[MENU_MEDIUM_LABEL_SIZE];
 /* D_801D4050 (sisyou), D_801D8B20 (bate), D_801D9B44 (shisu), D_801E581C (shop), D_801EC938 (start) */
@@ -111,6 +127,17 @@ extern u8            g_MenuLabelPower[MENU_SHORT_LABEL_SIZE];
 extern u8            g_MenuLabelDefense[MENU_SHORT_LABEL_SIZE];
 /* D_801EC948 */
 extern u8            g_MenuLabelIntelligence[MENU_SHORT_LABEL_SIZE];
+extern u8            g_MenuLabelAgility[MENU_SHORT_LABEL_SIZE];
+extern u8            g_MenuEquipRowIcons[MENU_EQUIP_SLOT_ICON_BYTES];
+extern u8            g_MenuLabelEquip[MENU_MEDIUM_LABEL_SIZE];
+extern u8            g_MenuLabelExp[MENU_SHORT_LABEL_SIZE];
+extern u8            g_MenuLabelNext[MENU_MEDIUM_LABEL_SIZE];
+extern u8            g_MenuStatLabels[MENU_STAT_LABELS_BYTES];
+extern u8            g_MenuCaptionIcon[MENU_SHORT_LABEL_SIZE];
+extern u8            g_MenuClockColon[MENU_SHORT_LABEL_SIZE];
+extern u8*           g_MenuCommandLabels[MENU_COMMAND_LABEL_COUNT];
+extern u8            g_MenuCommandRows[MENU_COMMAND_ROW_COUNT][MENU_COMMAND_ROW_BYTES];
+extern u8*           g_MenuAbilityListNames[MENU_ABILITY_LIST_COUNT];
 
 /* D_801E5A24 (shop), D_801ECB40 (start) */
 extern UvRect      g_MenuClutStripCells[MENU_CLUT_STRIP_CELL_COUNT];
