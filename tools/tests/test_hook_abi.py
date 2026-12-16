@@ -545,11 +545,11 @@ static void* fake_resolve_base(void* user, const Bof3HookBaseRequest* req) {
     (void)user;
     if (req->out_count != NULL) {
         g_last_count_id = req->id;
-        *req->out_count = req->default_count + 4u;
+        *req->out_count = *req->out_count + 4u;
     } else {
         g_last_base_id = req->id;
     }
-    return req->default_base;
+    return (void*)(uptr)req->default_base;
 }
 
 static Bof3HookVerdict fake_intercept(void* user, Bof3HookInvocation* call) {
