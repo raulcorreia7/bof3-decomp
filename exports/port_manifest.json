@@ -10088,7 +10088,7 @@
         [2149510144,"g_BMagicModule",16],
         [2149512212,"g_BMagicEffectModeHandlers",4],
         [2149512216,"g_BMagicNotingQuadStepHandlers",12],
-        [2149512228,"g_BMagicNoting145QuadOffsets",36]
+        [2149512228,"g_BMagicNotingCasterQuadOffsets",36]
       ],
       "disc_id":"BIN/BMAGIC/MAGIC145.EMI#3",
       "funcs":[
@@ -10137,8 +10137,8 @@
         [2149513656,"g_BMagicNotingTargetStepHandlers",8],
         [2149513664,"g_BMagicNotingQuadModeHandlers",4],
         [2149513668,"g_BMagicNotingQuadStepHandlers",12],
-        [2149513680,"g_BMagicNoting146QuadOffsets",36],
-        [2149513716,"g_BMagicNoting146Effects",7680]
+        [2149513680,"g_BMagicNotingTargetQuadOffsets",36],
+        [2149513716,"g_BMagicNotingTargetEffects",7680]
       ],
       "disc_id":"BIN/BMAGIC/MAGIC146.EMI#3",
       "funcs":[

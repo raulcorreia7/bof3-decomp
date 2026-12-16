@@ -11,10 +11,10 @@ Callback g_BMagicNotingQuadModeHandlers[1] ALIGNED(4)   = {(Callback)BMagic_Noti
 Callback g_BMagicNotingQuadStepHandlers[3] ALIGNED(4)   = {
     (Callback)BMagic_NotingQuadPlace, (Callback)Effect_CountUpTimersByTwoNextStep, (Callback)BMagic_NotingQuadEnd};
 /* D_801EF9D0 */
-Vec3S32 g_BMagicNoting146QuadOffsets[3] ALIGNED(4) = {
+Vec3S32 g_BMagicNotingTargetQuadOffsets[3] ALIGNED(4) = {
     {0, 0,      0       },
     {0, 32768,  8388608 },
     {0, -32768, 16777216}
 };
 /* D_801EF9F4 */
-BattleEffect g_BMagicNoting146Effects[64] ALIGNED(4) = {{0}};
+BattleEffect g_BMagicNotingTargetEffects[64] ALIGNED(4) = {{0}};

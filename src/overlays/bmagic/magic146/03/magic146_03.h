@@ -12,10 +12,10 @@ extern Callback     g_BMagicNotingQuadModeHandlers[];
 /* g_BMagicNotingQuadStepHandlers */
 /* D_801EF9C4 */
 extern Callback     g_BMagicNotingQuadStepHandlers[];
-extern Vec3S32      g_BMagicNoting146QuadOffsets[];
+extern Vec3S32      g_BMagicNotingTargetQuadOffsets[];
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
-extern BattleEffect g_BMagicNoting146Effects[];
-#define BMAGIC_EFFECT_SLOTS g_BMagicNoting146Effects
+extern BattleEffect g_BMagicNotingTargetEffects[];
+#define BMAGIC_EFFECT_SLOTS g_BMagicNotingTargetEffects
 #define BMAGIC_EFFECT_COUNT 64
 
 /* D_801EEC04 */
