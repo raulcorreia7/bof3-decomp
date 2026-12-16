@@ -4777,6 +4777,7 @@ src/overlays/area/area087/13/area087_13.h:D_801F5728
 src/overlays/area/area087/13/area087_13.h:D_801F5770
 src/overlays/area/area087/13/area087_13.h:D_801F57C8
 src/overlays/area/area087/13/area087_13.h:g_AreaModeHandlers
+src/overlays/area/area087/13/area087_13.h:g_AreaRhapalaCellActorModeHandlers
 src/overlays/area/area087/13/area087_13.h:g_AreaRhapalaCellTypeStepHandlers
 src/overlays/area/area087/13/area087_13.h:g_AreaRhapalaFlockModeHandlers
 src/overlays/area/area087/13/area087_13.h:g_AreaRhapalaScripts

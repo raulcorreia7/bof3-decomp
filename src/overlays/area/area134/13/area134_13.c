@@ -513,7 +513,7 @@ MATCH static void Area_Row1CaughtLeader(void) {
 
 /* func_801F3E0C */
 /* Shared code, placed here for link order. */
-#define AREA_DISPATCH_MODE_TABLE g_AreaBlackShipAmmoniteChaserModeHandlers
+#define AREA_DISPATCH_MODE_HANDLERS g_AreaBlackShipAmmoniteChaserModeHandlers
 #include "overlays/area/shared/Area_DispatchMode.inc.c"
 
 /* func_801F3E50 */
