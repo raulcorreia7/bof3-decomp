@@ -470,13 +470,13 @@ MATCH void Battle_ClearCellPaletteEntry(void* owner) {
 
 /* func_800AFB48 */
 MATCH u32 Battle_CopyCellPalette(PartyMember* battler) {
-    u8            index;
-    u32           quotient;
-    u32           remainder;
-    u8            base;
-    u32           product;
-    u32           dividend;
-    u32           divisor;
+    u8  index;
+    u32 quotient;
+    u32 remainder;
+    u8  base;
+    u32 product;
+    u32 dividend;
+    u32 divisor;
     u32 i;
     u8* clut;
 
