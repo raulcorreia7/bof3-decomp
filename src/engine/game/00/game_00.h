@@ -115,7 +115,7 @@ typedef struct GameReset {
     u8  direction;
     u8  callback_index;
     u8  wait;
-    u8  value[2];
+    u16 value;
     s16 cursor;
 } GameReset;
 

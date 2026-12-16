@@ -408,7 +408,7 @@ MATCH static s32 Scene_BillboardsRun(void) {
                 case 1:
                     billboard->shade += 8;
                     if (billboard->timer == 0) {
-                        billboard->timer = 0x10;
+                        billboard->timer = 16;
                         billboard->stage++;
                     }
                     break;

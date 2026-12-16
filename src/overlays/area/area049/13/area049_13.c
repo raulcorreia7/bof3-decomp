@@ -241,7 +241,7 @@ MATCH static void Area_ShardInit(void* shard) {
     v             = a->pos.z.fixed;
     p->flags      = 1;
     p->half_size  = 0x80;
-    p->timer      = 0xC0;
+    p->timer      = 192;
     p->color_mask = 2;
     p->normal.vz  = 0;
     p->stage      = 0;
