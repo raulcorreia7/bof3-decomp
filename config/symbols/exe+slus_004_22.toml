@@ -1557,7 +1557,10 @@ g_BundleRecordOpcodes = { addr = 0x8017F8FC, type = "BundleOpcodeCallback", size
 g_UIPanelOrigins = { addr = 0x8017F90C, type = "Vec2U8", size = 0x20, source = "Origins of the menu panels." }
 g_UIMessagePanelOrigins = { addr = 0x8017F930, type = "u16", size = 0x14, source = "Message panel origin coordinates read by UI_MessageShrinkPanel." }
 g_UIPresetPanelOrigins = { addr = 0x8017F944, size = 0x1C, source = "Preset panel screen origins indexed by g_UIPanelPlacement." }
+g_UIPresetPanelOriginsY = { addr = 0x8017F946, alias = true, source = "Y-component alias (+2 of g_UIPresetPanelOrigins)." }
 g_UIPresetRowLayouts = { addr = 0x8017F960, size = 0x12, source = "Preset message row layouts indexed by g_UIMessageWindow.panel_index." }
+g_UIPresetRowOffsets = { addr = 0x8017F962, alias = true, source = "Row offset alias (+2 of g_UIPresetRowLayouts)." }
+g_UIPresetRowScales = { addr = 0x8017F964, alias = true, source = "Row scale alias (+4 of g_UIPresetRowLayouts)." }
 g_AreaLoads = { addr = 0x8017F974, type = "AreaLoad*", size = 0x320, source = "Pointers to the 200 AreaLoad records, indexed by area id." }
 g_AreaEncounterZones = { addr = 0x8017FC94, type = "EncounterZone", size = 0x14D0, source = "The area encounter zones." }
 g_EncounterZones = { addr = 0x80181164, type = "EncounterZone*", size = 0x320, source = "Encounter zone lists, one per map." }

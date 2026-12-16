@@ -257,7 +257,7 @@ ASSERT_SIZE(MessageChoiceMotion, 0x04);
 
 /* Row of the g_UIPresetRowLayouts panel table. */
 typedef struct {
-    s16 col_offset;
+    u16 col_offset;
     s16 row_offset;
     s16 scale;
 } WindowTextRow;
@@ -283,6 +283,15 @@ typedef union RecordKey {
 } RecordKey;
 
 ASSERT_SIZE(RecordKey, 0x1);
+
+/* The six-byte panel row view that starts at row +2: its last halfword is the next row's +0. */
+typedef struct PanelRowWindow {
+    s16 row_offset;
+    s16 scale;
+    u16 next_row_first;
+} PanelRowWindow;
+
+ASSERT_SIZE(PanelRowWindow, 0x6);
 
 /* The loader cursor cell 0x80146844: the header scan walks it by byte, the transfer path indexes it by the 0x10-byte slot. */
 typedef union OverlaySlotCursor {
@@ -542,6 +551,10 @@ extern const u16                  g_UIMessagePanelOrigins[UI_MESSAGE_PANEL_ORIGI
 extern const ScreenOrigin         g_UIPresetPanelOrigins[UI_PRESET_PANEL_ORIGIN_COUNT];
 /* D_8017F960 */
 extern const WindowTextRow        g_UIPresetRowLayouts[UI_PRESET_ROW_LAYOUT_COUNT];
+/* D_8017F962 */
+FAKE_ALIAS_DECL(
+    PanelRowWindow g_UIPresetRowOffsets
+        [UI_PRESET_ROW_LAYOUT_COUNT]); /* non-const +2 view keeps GCC 2.7.2 prologue scheduling in UI_MessageDrawPresetCursor */
 extern StoredEncounterZone        g_AreaEncounterZones[MAP_ZONE_COUNT];
 /* D_80181164 */
 extern StoredEncounterZone* const g_EncounterZones[MAP_ZONE_LIST_COUNT];
