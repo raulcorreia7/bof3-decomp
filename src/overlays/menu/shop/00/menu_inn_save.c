@@ -68,7 +68,7 @@ MATCH void Menu_InnMenuAskStay(void) {
 
     MENU_DRAW_HEADER();
     if (g_MenuFontParam != -1) {
-        TEXT_Format(g_UITextFormatBuffer, g_InnCostFormat, D_80148699 * 10);
+        TEXT_Format(g_UITextFormatBuffer, g_InnCostFormat, g_ShopStockParam * 10);
         UI_MessageSetVariable(0, 8, g_UITextFormatBuffer);
         WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, 0xA1);
         Menu_DrawZennyWindow(MENU_ZENNY_WINDOW_X, MENU_ZENNY_WINDOW_Y, 0, g_SaveData.zenny);
@@ -136,7 +136,7 @@ MATCH void Menu_InnMenuChooseStay(void) {
         g_MenuSelectValue = 0;
         D_801E60F4        = 0;
         if (mode == 0) {
-            rate = &D_80148699;
+            rate = &g_ShopStockParam;
             gold = &g_SaveData.zenny;
             if (*gold >= *rate * 10) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
