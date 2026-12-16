@@ -541,7 +541,7 @@ MATCH void Scene_RunFrame(void) {
 
 /* func_801F8160 */
 MATCH static void Scene_InitTowerChapter(void) {
-    SCENE_INIT_CHAPTER_FLAGS(D_80144EA8[0]);
+    SCENE_INIT_CHAPTER_FLAGS(g_Scenario4Flags[0]);
 }
 
 /* Momo Tower First Floor: run the scene hand-over for area 0x28, then the area 0x2A, 0x30, 0x36 and 0x41 tail. */
@@ -633,9 +633,9 @@ MATCH static void Scene_MomoTowerHandOver(void) {
                     PORT(g_SpawnedActors[*slot].type = 0x13;)
                     g_SpawnedActors[*slot].camera_angle.x = -0xC6;
                     FAKE_BARRIER();
-                    g_SpawnedActors[*slot].camera_angle.y = D_801492DA;
+                    g_SpawnedActors[*slot].camera_angle.y = g_AreaCameraAngleY;
                     FAKE_BARRIER();
-                    g_SpawnedActors[*slot].camera_angle.z = D_801492DC;
+                    g_SpawnedActors[*slot].camera_angle.z = g_AreaCameraAngleZ;
                     FAKE_BARRIER();
                     FAKE(D_80143FD1[*slot * 0x74u] = 0x40;)
                     PORT(g_SpawnedActors[*slot].layer = 0x40;)
@@ -972,11 +972,13 @@ MATCH void Scene_RunTowerVisit(void) {
 }
 
 /* D_801FA180 */
+PORT(const)
 Callback g_SceneEntityDispatch[SCENE_ENTITY_DISPATCH_COUNT] = {Scene_InitLaserBox,   Scene_ExpandLaserBox,
                                                                Scene_HoldLaserBox,   Scene_FadeLaserBox,
                                                                Scene_LingerLaserBox, Scene_ClearActor};
 
 /* D_801FA198 */
+PORT(const)
 Callback g_SceneActorModeHandlers[SCENE_ACTOR_MODE_HANDLER_COUNT] = {Scene_InitPlumePath, Scene_PathSpawnParticles,
                                                                      Scene_ClearPlumePath};
 
@@ -986,6 +988,7 @@ s32 g_ScenePlumeOffsetsX[SCENA04_PLUME_OFFSETS_X_COUNT] = {65536, -65536, 0, 0, 
 s32 g_ScenePlumeOffsetsY[SCENA04_PLUME_OFFSETS_Y_COUNT] = {0, 0, 65536, -65536, 65536, 65536, -65536, -65536};
 
 /* D_801FA1E4 */
+PORT(const)
 Callback g_SceneSmokeHandlers[SCENA04_SMOKE_HANDLERS_COUNT] = {Scene_InitRocketSmoke, Scene_EmitRocketSmoke,
                                                                Scene_BurstRocketSmoke};
 
@@ -995,10 +998,12 @@ ScenarioHandlers g_Scenario04Handlers = {
 };
 
 /* D_801FA204 */
+PORT(const)
 Callback g_SceneFrameHandlers[SCENE_FRAME_HANDLER_COUNT] = {Scene_InitTowerChapter, Scene_MomoTowerHandOver,
                                                             Scene_ModeRun};
 
 /* D_801FA210 */
+PORT(const)
 Callback g_SceneStateHandlers[SCENE_STATE_HANDLER_COUNT] = {Scene_ModeIdle, Scene_RunTowerVisit, Scene_RunRocketLaunch};
 
 /* D_801FA21C */

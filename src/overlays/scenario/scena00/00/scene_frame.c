@@ -48,15 +48,18 @@ static void Scene_EnterMineWorker(void);
 static void Scene_EnterMineWhelp(void);
 
 /* D_801FC980 */
+PORT(const)
 Callback g_SceneActorModeHandlers[SCENE_ACTOR_MODE_HANDLER_COUNT] = {
     Scene_InitHoistCable,
     Scene_DrawHoistCable,
 };
 /* D_801FC988 */
+PORT(const)
 Callback g_SceneActorStepHandlers[SCENE_ACTOR_STEP_HANDLER_COUNT] = {
     Scene_ChapterFadeStart, Scene_ChapterFadeIn, Scene_ChapterFadeHold, Scene_ChapterFadeHold, Scene_ChapterFadeOut,
 };
 /* D_801FC99C */
+PORT(const)
 Callback g_SceneFuseStepHandlers[SCENA00_FUSE_STEP_HANDLERS_COUNT] = {
     Scene_InitFuseLine,
     Scene_TraceGreyLineDraw,
@@ -64,11 +67,13 @@ Callback g_SceneFuseStepHandlers[SCENA00_FUSE_STEP_HANDLERS_COUNT] = {
     Scene_ClearActor,
 };
 /* D_801FC9AC */
+PORT(const)
 Callback g_SceneBladesStepHandlers[SCENA00_BLADES_STEP_HANDLERS_COUNT] = {
     Scene_InitCrystalBlades, Scene_ExpandFirstRay, Scene_ExpandSecondRay,  Scene_ExpandThirdRay,  Scene_ExpandFourthRay,
     Scene_ExpandFifthRay,    Scene_ExpandSixthRay, Scene_ExpandSeventhRay, Scene_ExpandEighthRay, Scene_BladesSpin,
 };
 /* D_801FC9D4 */
+PORT(const)
 Callback g_SceneSteamModeHandlers[SCENA00_STEAM_MODE_HANDLERS_COUNT] = {
     Scene_InitSteamPuff, Scene_DriftSteamLeft, Scene_RiseSteamPuff, Scene_PlaceWorldSteam, Scene_RiseWorldSteam,
 };
@@ -80,12 +85,14 @@ ScenarioHandlers g_Scenario00Handlers                            = {
     Scene_RunFrame, Scene_DispatchActor, Scene_TestStepTrigger, Scene_SkipMineTrigger, NULL,
 };
 /* D_801FCA10 */
+PORT(const)
 Callback g_SceneFrameHandlers[SCENE_FRAME_HANDLER_COUNT] = {
     Scene_ModeStart,
     Scene_ModeEnterArea,
     Scene_ModeRun,
 };
 /* D_801FCA1C */
+PORT(const)
 Callback g_SceneStateHandlers[SCENE_STATE_HANDLER_COUNT] = {
     Scene_ModeIdle,          Scene_ModeIdleSlot1,     Scene_RunMinePrologue, Scene_RunTitleRailcar,
     Scene_RunMineBlast,      Scene_RunWhelpAwakening, Scene_RunWhelpEscape,  Scene_RunWhelpCapture,
@@ -238,9 +245,12 @@ MATCH static void Scene_ChapterFadeDraw(s32 chapter_id) {
     GFX_AddPrim(SELF(Actor)->draw_layer, sizeof(SPRT));
 }
 
+#define SCENE_CHAPTER_FADE_INIT_TICKS 240 /* overwritten with HOLD_TICKS once color.r reaches 0x80 */
+#define SCENE_CHAPTER_FADE_HOLD_TICKS 255
+
 /* func_801F7264 */
 MATCH static void Scene_ChapterFadeStart(void) {
-    ACTOR_INIT_SCREEN_FADE(240);
+    ACTOR_INIT_SCREEN_FADE(SCENE_CHAPTER_FADE_INIT_TICKS);
 }
 
 /* func_801F72A0 */
@@ -257,7 +267,7 @@ MATCH static void Scene_ChapterFadeIn(void) {
     if (work->color.r == 0x80) {
         g_ScriptVarsReq.byte = 0x14;
         work->step           = 2;
-        SELF(Actor)->timer   = 255;
+        SELF(Actor)->timer   = SCENE_CHAPTER_FADE_HOLD_TICKS;
     }
 }
 

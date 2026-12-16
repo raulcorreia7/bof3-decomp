@@ -37,7 +37,7 @@ enum {
 /* g_ScriptVars[2] in Scene_DaunaMineWhelpPart1Run: retail loads every access through its own `lui $r, %hi(D_80146866)`; the array
  * member shares one %hi across the accesses and the function grows by 12 bytes (an absolute address and a local
  * pointer also move bytes). */
-FAKE_ALIAS_DECL(u8 D_80146866);
+FAKE_ALIAS_DECL(u8 g_ScriptVar2);
 
 #ifndef g_AreaLoads
   #define g_AreaLoads ((void**)g_AreaLoads)
@@ -149,16 +149,16 @@ ASSERT_SIZE(SceneSampleEffect, 0x10E0);
 /* D_801448FF */
 /* D_80144900 */
 /* D_80144904 */
-#define GENE_COMBO_ROWS ((u8(*)[4])D_80145518)
+#define GENE_COMBO_ROWS ((u8(*)[4])g_GeneCombos)
 /* D_801468A4 and D_80147B28 declared in sys/actor.h. */
 /* D_801F6C04 */
-extern const RGBU8       g_SceneFuseLineColor;
+extern const RGBU8 g_SceneFuseLineColor;
 /* D_801FC99C */
-extern Callback          g_SceneFuseStepHandlers[SCENA00_FUSE_STEP_HANDLERS_COUNT];
+extern PORT(const) Callback g_SceneFuseStepHandlers[SCENA00_FUSE_STEP_HANDLERS_COUNT];
 /* D_801FC9AC */
-extern Callback          g_SceneBladesStepHandlers[SCENA00_BLADES_STEP_HANDLERS_COUNT];
+extern PORT(const) Callback g_SceneBladesStepHandlers[SCENA00_BLADES_STEP_HANDLERS_COUNT];
 /* D_801FC9D4 */
-extern Callback          g_SceneSteamModeHandlers[SCENA00_STEAM_MODE_HANDLERS_COUNT];
+extern PORT(const) Callback g_SceneSteamModeHandlers[SCENA00_STEAM_MODE_HANDLERS_COUNT];
 /* D_801FC9E8 */
 extern s8                g_SceneSteamOffset[SCENA00_STEAM_OFFSET_COUNT];
 /* D_801FC9EC */
@@ -198,6 +198,6 @@ s8   Scene_SkipMineTrigger(s32 x, s32 y);
 extern ScenarioHandlers g_Scenario00Handlers;
 
 /* D_801FCA88 */
-extern Callback g_Scenario00RunHandlers[SCENARIO_00_RUN_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario00RunHandlers[SCENARIO_00_RUN_HANDLER_COUNT];
 
 #endif

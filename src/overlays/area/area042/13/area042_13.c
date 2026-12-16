@@ -340,7 +340,7 @@ MATCH static s32 Area_EventBegin(void) {
         }
         for (i = 0; i < ACTOR_COUNT; i++) {
             if ((g_Actors[i].header.flags & ACTOR_FLAG_IN_USE) && g_Actors[i].vars[3] == 9 &&
-                (u8)(g_Actors[i].vars[2] - 0x5C) < 3 && SYS_TestFlag(D_80144FC4, g_SearchSpotPhase + 0x5C)) {
+                (u8)(g_Actors[i].vars[2] - 0x5C) < 3 && SYS_TestFlag(g_SearchSpotFlags, g_SearchSpotPhase + 0x5C)) {
                 SELF_SET(&g_Actors[i]);
                 Script_Select(1);
                 SELF_SET(g_CurrentActor);
@@ -501,7 +501,7 @@ MATCH static void Area_TowerInit(void) {
     if (g_GameArea.cell_type == 0) {
         if (!SYS_TestFlag(g_SaveData.scene_event_flags, 0x11)) {
             for (i = 0; i < 3; i++) {
-                if (!SYS_TestFlag(D_80144FC4, i + 0x5C)) {
+                if (!SYS_TestFlag(g_SearchSpotFlags, i + 0x5C)) {
                     g_SearchSpotPhase = i;
                     break;
                 }
@@ -539,6 +539,7 @@ RGBU8 g_AreaMomoTowerOutsideBeamColors[AREA042_BEAM_COLOR_COUNT] = {
 };
 
 /* D_801F52D0 */
+PORT(const)
 Callback g_AreaModeHandlers[AREA042_MODE_HANDLERS_COUNT] = {Area_BeamBarrierStart, Area_BeamBarrierWaitFlag,
                                                             Area_BeamBarrierRun, Area_ClearActor};
 
@@ -546,6 +547,7 @@ Callback g_AreaModeHandlers[AREA042_MODE_HANDLERS_COUNT] = {Area_BeamBarrierStar
 u8 g_AreaMomoTowerOutsideBarrierXs[AREA042_BARRIER_XS_COUNT] = {66, 67, 68, 69, 74, 75, 76, 77};
 
 /* D_801F52E8 */
+PORT(const)
 Callback g_AreaStepHandlers[AREA042_STEP_HANDLERS_COUNT] = {Area_TowerBridgeWaitFlag, Area_TowerBridgeRise,
                                                             Area_TowerBridgeFadeOut};
 
@@ -575,6 +577,7 @@ AreaQuadCell g_AreaMomoTowerOutsideQuadCells[AREA_PAYLOAD_QUAD_COUNT] = {
 u8 g_AreaMomoTowerOutsideColumnFlags[AREA042_COLUMN_FLAGS_COUNT] = {18, 19, 20, 21, 11, 0, 0, 0};
 
 /* D_801F5334 */
+PORT(const)
 Callback g_AreaMomoTowerOutsideColumnStepHandlers[AREA042_COLUMN_STEP_HANDLERS_COUNT] = {
     Area_LightColumnStart, Area_LightColumnWaitLit, Area_LightColumnLightUp,
     Area_LightColumnLit,   Area_LightColumnDimOut,  Area_LightColumnFlicker};
@@ -654,10 +657,11 @@ u8 g_AreaSetupChain0[AREA042_SETUP_CHAIN0_COUNT] = {241, 2,   0,   208, 0, 0, 3,
 
 u8* g_AreaSetupLists[AREA042_SETUP_LISTS_COUNT] = {g_AreaSetupChain0};
 
+PORT(const)
 Callback g_AreaAreaScripts[AREA042_AREA_SCRIPTS_COUNT] = {Area_StartTimer,    Area_ClearMemberFlag, Area_PressSwitch18,
                                                           Area_PressSwitch19, Area_PressSwitch20,   Area_PressSwitch21};
 
-Callback g_AreaSteps[AREA042_STEPS_COUNT] = {UI_MessageAnswerSetFromAnswerMessages};
+PORT(const) Callback g_AreaSteps[AREA042_STEPS_COUNT] = {UI_MessageAnswerSetFromAnswerMessages};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

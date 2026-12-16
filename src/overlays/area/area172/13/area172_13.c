@@ -104,9 +104,11 @@ MATCH static void Area_TeepoFlashUpdate(void) {
     SYS_DISPATCH_BYTE(g_AreaTeepoFlashModeHandlers, SELF(Actor)->header.mode);
 }
 
+#define AREA_TEEPO_FLASH_IN_TICKS 90
+
 /* func_801F2C48 */
 MATCH void Area_TeepoFlashStart(void) {
-    ACTOR_INIT_SCREEN_FADE(90);
+    ACTOR_INIT_SCREEN_FADE(AREA_TEEPO_FLASH_IN_TICKS);
 }
 
 /* func_801F2C84 */
@@ -119,7 +121,7 @@ MATCH static void Area_TeepoFlashIn(void) {
     work = SELF(Actor);
     step = work->timer;
     if (step != 0) {
-        shade            = ~(step * 255 / 90);
+        shade            = ~(step * 255 / AREA_TEEPO_FLASH_IN_TICKS);
         work->tint.rgb.b = shade;
         work->tint.rgb.g = shade;
         work->tint.rgb.r = shade;
@@ -902,15 +904,18 @@ MATCH static void Area_TeepoDrawShade(s32 x, s32 y) {
 }
 
 /* D_801F507C */
+PORT(const)
 Callback g_AreaTeepoFlashModeHandlers[AREA172_TEEPO_FLASH_MODE_HANDLERS_COUNT] = {
     Area_TeepoFlashStart, Area_TeepoFlashIn, Area_TeepoFlashHold, Area_TeepoFlashFadeInit, Area_TeepoFlashOut};
 
 /* D_801F5090 */
+PORT(const)
 Callback g_AreaTeepoRingModeHandlers[AREA172_TEEPO_RING_MODE_HANDLERS_COUNT] = {
     Area_TeepoRingStart, Area_TeepoRingGrow, Area_TeepoRingWaitCue,
     Area_TeepoRingBurst, Area_TeepoRingFade, Area_TeepoRingEnd};
 
 /* D_801F50A8 */
+PORT(const)
 Callback g_AreaTeepoBurstModeHandlers[AREA172_TEEPO_BURST_MODE_HANDLERS_COUNT] = {
     Area_TeepoBurstStart, Area_TeepoBurstFlash, Area_TeepoBurstRise, Area_TeepoBurstFall};
 
@@ -1459,6 +1464,7 @@ AreaDefRow g_AreaDefRows[AREA172_DEF_ROWS_COUNT] = {
 u8 g_AreaRoutePoints[AREA172_ROUTE_POINTS_BYTES] = {0,   0,   192, 255, 224, 255, 176, 255, 96, 0,
                                                     224, 255, 80,  0,   96,  0,   224, 255, 0,  0};
 
+PORT(const)
 Callback g_AreaSteps[AREA172_STEPS_COUNT] = {
     Area_TeepoFightConfirmWarp,   Area_TeepoFightClearEventFlag78, Area_TeepoFightSkipScriptIfReiPresent,
     Area_TeepoFightUpdateFall,    Area_TeepoFightUpdateSlide,      Area_TeepoDrift,
@@ -1486,10 +1492,12 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        Area_TeepoInitCell};
 
 /* D_801F6770 */
+PORT(const)
 Callback g_AreaTeepoFightFallStepHandlers[AREA172_TEEPO_FIGHT_FALL_STEP_HANDLERS_COUNT] = {Area_TeepoFightFallStart,
                                                                                            Area_TeepoFightFallStep};
 
 /* D_801F6778 */
+PORT(const)
 Callback g_AreaTeepoSlideStepHandlers[AREA172_TEEPO_SLIDE_STEP_HANDLERS_COUNT] = {Area_TeepoSlideStart,
                                                                                   Area_TeepoSlideFadeTint};
 
@@ -1497,5 +1505,6 @@ Callback g_AreaTeepoSlideStepHandlers[AREA172_TEEPO_SLIDE_STEP_HANDLERS_COUNT] =
 s8 g_AreaTeepoShakeOffsets[AREA172_TEEPO_SHAKE_OFFSETS_BYTES] = {-1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0};
 
 /* D_801F6790 */
+PORT(const)
 Callback g_AreaTeepoPanelModeHandlers[AREA172_TEEPO_PANEL_MODE_HANDLERS_COUNT] = {
     Area_TeepoPanelStart, Area_TeepoPanelGrow, Area_TeepoPanelHold};

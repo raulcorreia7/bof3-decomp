@@ -158,26 +158,26 @@ extern s32           g_SceneRayFifthEndX;
 extern s32           g_SceneRayFifthEndY;
 /* D_801FA358 */
 extern s32           g_SceneRayFifthEndZ;
-FAKE_ALIAS_DECL(u8 D_80144F5B);
-FAKE_ALIAS_DECL(u8 D_80144F5C);
-FAKE_ALIAS_DECL(u8 D_80144F5F);
+FAKE_ALIAS_DECL(u8 g_PartyFieldOrderSlot1);
+FAKE_ALIAS_DECL(u8 g_PartyFieldOrderSlot2);
+FAKE_ALIAS_DECL(u8 g_PartyBattleOrderSlot2);
 
 /* The spawned-actor row fields Scene_MomoTowerHandOver stamps: the flag byte, the type byte, the camera angle and the layer, one record each 0x74 bytes apart. */
 FAKE_ALIAS_DECL(u8 D_80143FC8[SCENA04_SPAWNED_ACTOR_BYTES]);
 FAKE_ALIAS_DECL(u8 D_80143FCD[SCENA04_SPAWNED_ACTOR_BYTES]);
 FAKE_ALIAS_DECL(u8 D_80143FD1[SCENA04_SPAWNED_ACTOR_BYTES]);
 /* D_80146954 declared in sys/actor.h. */
-FAKE_ALIAS_DECL(s16 D_801492DA);
+FAKE_ALIAS_DECL(s16 g_AreaCameraAngleY);
 
-FAKE_ALIAS_DECL(s16 D_801492DC);
+FAKE_ALIAS_DECL(s16 g_AreaCameraAngleZ);
 
 /* D_801FA180 */
 /* D_801FA1A4 */
-extern s32              g_ScenePlumeOffsetsX[SCENA04_PLUME_OFFSETS_X_COUNT];
+extern s32 g_ScenePlumeOffsetsX[SCENA04_PLUME_OFFSETS_X_COUNT];
 /* D_801FA1C4 */
-extern s32              g_ScenePlumeOffsetsY[SCENA04_PLUME_OFFSETS_Y_COUNT];
+extern s32 g_ScenePlumeOffsetsY[SCENA04_PLUME_OFFSETS_Y_COUNT];
 /* D_801FA1E4 */
-extern Callback         g_SceneSmokeHandlers[SCENA04_SMOKE_HANDLERS_COUNT];
+extern PORT(const) Callback g_SceneSmokeHandlers[SCENA04_SMOKE_HANDLERS_COUNT];
 extern ScenarioHandlers g_Scenario04Handlers;
 
 /* D_801FA21C */
@@ -213,8 +213,8 @@ void Scene_SetPartyRyuYoungNinaYoungMomo(void);
 void Scene_DispatchIdle(void);
 
 /* D_801FA234 */
-extern Callback g_Scenario04RunHandlers[SCENARIO_04_RUN_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario04RunHandlers[SCENARIO_04_RUN_HANDLER_COUNT];
 /* D_801FA23C */
-extern Callback g_Scenario04DispatchHandlers[SCENARIO_04_DISPATCH_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario04DispatchHandlers[SCENARIO_04_DISPATCH_HANDLER_COUNT];
 
 #endif

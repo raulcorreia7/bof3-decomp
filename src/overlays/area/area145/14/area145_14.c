@@ -441,7 +441,7 @@ MATCH static u8 Area_TestCellFacing(u8 x, u8 y) {
     if (i == 7) {
         return 0;
     }
-    if (SYS_TestFlag(D_80144EF0, 9)) {
+    if (SYS_TestFlag(g_Scenario13Flags, 9)) {
         Game_SetScriptActive();
         g_SaveData.scene_event.mode = 0x14;
         g_SaveData.scene_event.step = g_Area145Triggers[i].step;
@@ -828,4 +828,4 @@ MATCH static void Area_ColonyDrawGradient(void) {
 }
 
 /* D_801F5434 */
-Callback g_AreaModeHandlers[AREA145_MODE_HANDLERS_COUNT] = {Area_FenceArcInit, Area_FenceArcUpdate};
+PORT(const) Callback g_AreaModeHandlers[AREA145_MODE_HANDLERS_COUNT] = {Area_FenceArcInit, Area_FenceArcUpdate};

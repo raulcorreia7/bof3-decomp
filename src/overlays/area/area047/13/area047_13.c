@@ -345,7 +345,7 @@ MATCH static void Area_PlaceAtStart(void) {
     COORD_INT(SELF(Actor)->pos.z) = 0x1220;
     Area_ScrollAdvance(4640);
     g_AreaCameraAngle.vx = -0x48A;
-    D_801492DC           = 0xF8;
+    g_AreaCameraAngleZ   = 0xF8;
 }
 
 /* func_801F396C */
@@ -363,6 +363,7 @@ MATCH static void Area_BalconySpawnEffect(void) {
 }
 
 /* D_801F39C8 */
+PORT(const)
 Callback g_AreaModeHandlers[AREA047_MODE_HANDLERS_COUNT] = {
     Area_RingEffectStart,
     Area_RingEffectWait,
@@ -453,7 +454,7 @@ u8 g_AreaCameraScript0[AREA047_CAMERA_SCRIPT_0_BYTES] = {161, 10, 244, 6,   0,  
 
 u8* g_AreaCameraScripts[AREA047_CAMERA_SCRIPTS_COUNT] = {g_AreaCameraScript0};
 
-Callback g_AreaAreaScripts[AREA047_AREA_SCRIPTS_COUNT] = {Area_PlaceAtStart, Area_BalconySpawnEffect};
+PORT(const) Callback g_AreaAreaScripts[AREA047_AREA_SCRIPTS_COUNT] = {Area_PlaceAtStart, Area_BalconySpawnEffect};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,

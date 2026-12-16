@@ -93,7 +93,7 @@ MATCH static void Area_FactoryEntranceGateStart(void) {
     s16 screen_y;
 
     SELF(Actor)->screen_y = 0;
-    if (!SYS_TestFlag(D_80144ED0, 0xC)) {
+    if (!SYS_TestFlag(g_Scenario9Flags, 0xC)) {
         g_AreaCellCodes[AREA_MAP_BUNDLE->width * 21 + 1] = 0x50;
         g_AreaCellCodes[AREA_MAP_BUNDLE->width * 22 + 1] = 0x50;
         SELF(Actor)->header.step                         = 5;
@@ -178,7 +178,7 @@ MATCH static void Area_FactoryEntranceGateRaise(void) {
 
 /* func_801F30AC */
 MATCH static void Area_FactoryEntranceGateClosed(void) {
-    if (SYS_TestFlag(D_80144ED0, 12) != 0) {
+    if (SYS_TestFlag(g_Scenario9Flags, 12) != 0) {
         /* The map bundle's width byte, include/area/area.h. */
         *(g_AreaCellCodes + AREA_MAP_BUNDLE->width * 21 + 1) = 0xA1;
         *(g_AreaCellCodes + AREA_MAP_BUNDLE->width * 22 + 1) = 0xA1;
@@ -204,7 +204,7 @@ MATCH static void Area_FactoryEntrancePanelStart(void) {
     SELF(Actor)->param.value = COORD_INT(SELF(Actor)->pos.x);
     SELF(Actor)->pos.x.fixed = TO_COORD(g_AreaHiddenFactoryPanelCells[SELF(Actor)->param.value].x);
     SELF(Actor)->pos.y.fixed = TO_COORD(g_AreaHiddenFactoryPanelCells[SELF(Actor)->param.value].y);
-    if (SYS_TestFlag(D_80144ED0, g_AreaHiddenFactoryPanelShowFlags[SELF(Actor)->param.value])) {
+    if (SYS_TestFlag(g_Scenario9Flags, g_AreaHiddenFactoryPanelShowFlags[SELF(Actor)->param.value])) {
         SELF(Actor)->header.step++;
         Area_FactoryEntrancePanelShown();
     } else {
@@ -217,7 +217,7 @@ MATCH static void Area_FactoryEntrancePanelStart(void) {
 MATCH static void Area_FactoryEntrancePanelShown(void) {
     u8* flags;
 
-    flags = D_80144ED0;
+    flags = g_Scenario9Flags;
     if (!SYS_TestFlag(flags, g_AreaHiddenFactoryPanelShowFlags[SELF(Actor)->param.value])) {
         SELF(Actor)->timer = 9;
         SELF(Actor)->header.step++;
@@ -238,14 +238,14 @@ MATCH static void Area_FactoryEntrancePanelFall(void) {
     Area_FactoryEntranceDrawPanel(0, 0x40);
     Area_FactoryEntranceDrawPanel(
         SELF(Actor)->param.value +
-            SYS_TestFlag(D_80144ED0, g_AreaHiddenFactoryPanelStateFlags[SELF(Actor)->param.value]) * 4 + 1,
+            SYS_TestFlag(g_Scenario9Flags, g_AreaHiddenFactoryPanelStateFlags[SELF(Actor)->param.value]) * 4 + 1,
         SELF(Actor)->timer << 3);
     Area_FactoryEntranceDrawPanelLine();
 }
 
 /* func_801F364C */
 MATCH static void Area_FactoryEntrancePanelHidden(void) {
-    if (SYS_TestFlag(D_80144ED0, g_AreaHiddenFactoryPanelShowFlags[SELF(Actor)->param.value])) {
+    if (SYS_TestFlag(g_Scenario9Flags, g_AreaHiddenFactoryPanelShowFlags[SELF(Actor)->param.value])) {
         SELF(Actor)->timer = 9;
         SELF(Actor)->header.step++;
     }
@@ -416,6 +416,7 @@ MATCH s32 Area_ToggleTriggerSwitch(s32 x, s32 y) {
 }
 
 /* D_801F4624 */
+PORT(const)
 Callback g_AreaHiddenFactoryEntranceGateStepHandlers[AREA117_GATE_STEP_COUNT] = {
     Area_FactoryEntranceGateStart, Area_FactoryEntranceGateWait,  Area_FactoryEntranceGateSlideOut,
     Area_FactoryEntranceGateOpen,  Area_FactoryEntranceGateRaise, Area_FactoryEntranceGateClosed};
@@ -426,6 +427,7 @@ u8 g_AreaHiddenFactoryPanelShowFlags[AREA117_PANEL_COUNT] ALIGNED(4)  = {0, 12, 
 u8 g_AreaHiddenFactoryPanelStateFlags[AREA117_PANEL_COUNT] ALIGNED(4) = {12, 13, 15, 17};
 
 /* D_801F4644 */
+PORT(const)
 Callback g_AreaHiddenFactoryEntrancePanelStepHandlers[AREA117_PANEL_STEP_COUNT] = {
     Area_FactoryEntrancePanelStart, Area_FactoryEntrancePanelShown, Area_FactoryEntrancePanelFall,
     Area_FactoryEntrancePanelHidden, Area_FactoryEntrancePanelRise};
@@ -797,9 +799,11 @@ AreaDefRow g_AreaDefRows[AREA117_DEF_ROWS_COUNT] = {
     {{28, 0, 1, 128}, g_AreaDefTarget0}
 };
 
+PORT(const)
 Callback g_AreaAreaScripts[AREA117_AREA_SCRIPTS_COUNT] = {Area_ClaimPartySlot2Type3, Area_ClaimPartySlot2Type4,
                                                           Area_ClaimPartySlot2Type5, Area_ClaimPartySlot2Type2};
 
+PORT(const)
 Callback g_AreaSteps[AREA117_STEPS_COUNT] = {UI_MessageClearRequest, Area_AnswerPickMessageScript,
                                              Area_AnswerFactoryPanelChoice, UI_MessageClear};
 

@@ -12,9 +12,11 @@ static void Scene_DarkenDrawActors(void);
 /* func_801F7568 */
 static void Scene_MonologueDrawPair(void);
 
+#define SCENE_DARKEN_FADE_TICKS 15
+
 /* func_801F6EE8 */
 MATCH static void Scene_DarkenInit(void) {
-    ACTOR_INIT_SCREEN_FADE(15);
+    ACTOR_INIT_SCREEN_FADE(SCENE_DARKEN_FADE_TICKS);
 }
 
 /* func_801F6F24 */
@@ -210,11 +212,11 @@ MATCH static void Scene_SpiritSpawn(void) {
     g_Actors[work[4]].pos.y.fixed += TO_COORD(1);
     g_Actors[work[3]].header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
     g_Actors[SELF(Actor)->vars[1]].header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
-    cell                              = SELF(Actor);
-    cell4                             = cell->vars[1];
-    cell3                             = cell->vars[0];
-    D_801468E4[cell4 * sizeof(Actor)] = 1;
-    D_801468E4[cell3 * sizeof(Actor)] = 1;
+    cell                                    = SELF(Actor);
+    cell4                                   = cell->vars[1];
+    cell3                                   = cell->vars[0];
+    g_ActorTintFlags[cell4 * sizeof(Actor)] = 1;
+    g_ActorTintFlags[cell3 * sizeof(Actor)] = 1;
     GFX_PaletteAllocFade(&g_Actors[work[3]], 15, 0, 0, 1);
     GFX_PaletteAllocFade(&g_Actors[work[4]], 0, 0, 15, 1);
     SELF(Actor)->timer       = 32;
@@ -738,12 +740,15 @@ MATCH void Scene_RunColonyPortal(void) {
 }
 
 /* D_801FBEF0 */
+PORT(const)
 Callback g_SceneEntityDispatch[SCENE_ENTITY_DISPATCH_COUNT] = {Scene_DarkenInit, Scene_DarkenFade, Scene_DarkenHold};
 
 /* D_801FBEFC */
+PORT(const)
 Callback g_SceneActorModeHandlers[SCENE_ACTOR_MODE_HANDLER_COUNT] = {
     Scene_MonologueInit, Scene_MonologueWait, Scene_MonologueFade, Scene_MonologueNext, Scene_MonologueHold};
 /* D_801FBF10 */
+PORT(const)
 Callback g_SceneSpiritModeHandlers[SCENA13_SPIRIT_MODE_HANDLERS_COUNT] = {Scene_SpiritSpawn, Scene_SpiritMerge,
                                                                           Scene_SpiritFlash, Scene_ReleaseActors};
 
@@ -757,9 +762,11 @@ ScenarioHandlers g_Scenario13Handlers = {
 };
 
 /* D_801FBF48 */
+PORT(const)
 Callback g_SceneFrameHandlers[SCENE_FRAME_HANDLER_COUNT] = {Scene_ModeStart, Scene_ModeEnterArea, Scene_ModeRun};
 
 /* D_801FBF54 */
+PORT(const)
 Callback g_SceneStateHandlers[SCENE_STATE_HANDLER_COUNT] = {
     Scene_ModeIdle,           Scene_RunKombinatArrival,  Scene_RunKombinatCamp,
     Scene_RunColonyPortal,    Scene_RunFreighterArrival, Scene_RunRadioTuning,

@@ -575,8 +575,8 @@ MATCH void Area_ZombieDragonPlaceScene(void) {
     facing = leader[-0x71] & 7;
     for (index = 0; index < 5; index++) {
         if (facing == g_AreaZombieDragonFacingCells[index].facing &&
-            D_80147B26[0] == g_AreaZombieDragonFacingCells[index].x &&
-            D_80147B26[2] == g_AreaZombieDragonFacingCells[index].y) {
+            g_PartyActor1CellX[0] == g_AreaZombieDragonFacingCells[index].x &&
+            g_PartyActor1CellX[2] == g_AreaZombieDragonFacingCells[index].y) {
             break;
         }
     }
@@ -989,12 +989,15 @@ MATCH void Area_DoNothing(void) {
 }
 
 /* D_801F56E8 */
+PORT(const)
 Callback g_AreaZombieDragonShardsModeHandlers[AREA108_ZOMBIE_DRAGON_SHARDS_MODE_HANDLERS_COUNT] = {
     Area_ZombieDragonShardsStart, Area_ZombieDragonShardsBurst, Area_ZombieDragonShardsEnd};
 /* D_801F56F4 */
+PORT(const)
 Callback g_AreaZombieDragonShardStepHandlers[AREA108_ZOMBIE_DRAGON_SHARD_STEP_HANDLERS_COUNT] = {
     Area_ZombieDragonShardFly, Area_ZombieDragonShardDrift};
 /* D_801F56FC */
+PORT(const)
 Callback g_AreaZombieDragonDiscModeHandlers[AREA108_ZOMBIE_DRAGON_DISC_MODE_HANDLERS_COUNT] = {
     Area_ZombieDragonDiscStart,   Area_ZombieDragonDiscGrow, Area_ZombieDragonDiscHold, Area_ZombieDragonDiscShrink,
     Area_ZombieDragonDiscWaitCue, Area_ZombieDragonDiscFade, Area_ZombieDragonDiscEnd};

@@ -26,7 +26,7 @@ MATCH void Scene_RunCageEscape(void) {
         g_AreaFocus.y.fixed += TO_COORD(32);
         /* FAKE: barrier keeps the D_80147B28 load after the focus y store. */
         FAKE_BARRIER();
-        D_80147B28 += TO_COORD(32);
+        g_PartyActor1Y += TO_COORD(32);
         base[0] += TO_COORD(32);
         Area_CellRefreshGrid();
     }
@@ -333,6 +333,7 @@ static SceneActorCallback s_SceneActorDispatch[SCENA00_ACTOR_DISPATCH_COUNT] = {
 };
 
 /* D_801FCA88 */
+PORT(const)
 Callback g_Scenario00RunHandlers[SCENARIO_00_RUN_HANDLER_COUNT] = {
     Scene_ClearParty,
 };

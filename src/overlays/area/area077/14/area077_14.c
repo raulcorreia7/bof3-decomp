@@ -444,7 +444,7 @@ MATCH static void Area_LighthouseTrailUpdate(void) {
 
 /* func_801F3CB8 */
 MATCH static void Area_LighthouseTrailStart(void) {
-    WorldPos_Copy(&SELF(Actor)->pos, &D_80146954);
+    WorldPos_Copy(&SELF(Actor)->pos, &g_ActorSlot1Pos);
     SELF(Actor)->vel.x = 180;
     Area_LighthouseTrailClear();
     SELF(Actor)->header.mode++;
@@ -460,9 +460,9 @@ MATCH static void Area_LighthouseTrailFollow(void) {
         D_800E5502 = 1;
     }
     if (task->vel.x >= 0x5B) {
-        task->pos.x.fixed = D_80146954.x.fixed;
-        task->pos.y.fixed = D_80146954.y.fixed;
-        task->pos.z.fixed = D_80146954.z.fixed;
+        task->pos.x.fixed = g_ActorSlot1Pos.x.fixed;
+        task->pos.y.fixed = g_ActorSlot1Pos.y.fixed;
+        task->pos.z.fixed = g_ActorSlot1Pos.z.fixed;
     }
     Area_LighthouseTrailPush();
     Area_LighthouseDrawTrail();
@@ -1030,7 +1030,7 @@ MATCH s32 Area_LighthouseToggleSwitch(s32 x, s32 y) {
     u32 id1;
     u8* mode;
 
-    if (SYS_TestFlag(D_80144EB8, 0x2C) != 0) {
+    if (SYS_TestFlag(g_Scenario6Flags, 0x2C) != 0) {
         return 0;
     }
     i    = 0;
@@ -1225,18 +1225,22 @@ MATCH static void Area_ActorInitSlot(s32 type) {
 }
 
 /* D_801F6250 */
+PORT(const)
 Callback g_AreaLighthouseTraceModeHandlers[AREA077_LIGHTHOUSE_TRACE_MODE_HANDLERS_COUNT] = {
     Area_LighthouseTraceStart, Area_LighthouseTraceTune, Area_LighthouseTraceAim, Area_LighthouseTraceEnd};
 
 /* D_801F6260 */
+PORT(const)
 Callback g_AreaLighthouseTrailModeHandlers[AREA077_LIGHTHOUSE_TRAIL_MODE_HANDLERS_COUNT] = {Area_LighthouseTrailStart,
                                                                                             Area_LighthouseTrailFollow};
 
 /* D_801F6268 */
+PORT(const)
 Callback g_AreaLighthouseScatterModeHandlers[AREA077_LIGHTHOUSE_SCATTER_MODE_HANDLERS_COUNT] = {
     Area_LighthouseScatterStart, Area_LighthouseScatterSpread};
 
 /* D_801F6270 */
+PORT(const)
 Callback g_AreaLighthouseCrackleModeHandlers[AREA077_LIGHTHOUSE_CRACKLE_MODE_HANDLERS_COUNT] = {
     Area_LighthouseCrackleStart, Area_LighthouseCrackle};
 
@@ -1247,6 +1251,7 @@ AreaLighthousePaletteBanks g_LighthouseInsidePaletteBanks = {
 };
 
 /* D_801F6284 */
+PORT(const)
 Callback g_AreaLighthousePaletteStepHandlers[AREA077_LIGHTHOUSE_PALETTE_STEP_HANDLERS_COUNT] = {
     Area_LighthousePaletteStart, Area_LighthousePaletteIdle, Area_LighthousePaletteFadeIn, Area_LighthousePalettePulse,
     Area_LighthousePaletteFadeOut};
@@ -1257,11 +1262,13 @@ u8 g_LighthouseInsidePaletteRows[AREA077_PALETTE_ROW_COUNT] ALIGNED(4) = {2, 3, 
 u8 g_LighthouseInsideFadeOutRows[AREA077_PALETTE_ROW_COUNT] ALIGNED(4) = {9, 10, 11, 12, 1, 0, 0, 0};
 
 /* D_801F62A8 */
+PORT(const)
 Callback g_AreaLighthouseSlideStepHandlers[AREA077_LIGHTHOUSE_SLIDE_STEP_HANDLERS_COUNT] = {
     Area_LighthouseSlideStart, Area_LighthouseSlideWaitScene, Area_LighthouseSlideOut, Area_LighthouseSlideWaitSceneEnd,
     Area_LighthouseSlideBack};
 
 /* D_801F62BC */
+PORT(const)
 Callback g_AreaLighthouseGlowStepHandlers[AREA077_LIGHTHOUSE_GLOW_STEP_HANDLERS_COUNT] = {
     Area_LighthouseGlowStart, Area_LighthouseGlowWait, Area_LighthouseGlowBrighten, Area_LighthouseGlowCycle};
 
@@ -1463,6 +1470,7 @@ u8 g_AreaSetupChain2[AREA077_SETUP_CHAIN_2_BYTES] = {241, 11, 7,   241, 11,  0, 
 
 u8* g_AreaSetupLists[AREA077_SETUP_LISTS_COUNT] = {g_AreaSetupChain0, g_AreaSetupChain1, g_AreaSetupChain2};
 
+PORT(const)
 Callback g_AreaSteps[AREA077_STEPS_COUNT] = {UI_MessageAnswerSetFromAnswerMessages,
                                              Area_AnswerPickScript,
                                              Area_LighthouseEnableSceneMode,

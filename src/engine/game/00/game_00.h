@@ -245,10 +245,10 @@ FAKE_ALIAS_DECL(u8 g_GameLastCellType); /* 0x80143F06 */
 /* D_80143F08 */
 FAKE_ALIAS_DECL(volatile u32 g_GameLastX); /* 0x80143F08 */
 /* D_80143F0C */
-FAKE_ALIAS_DECL(volatile u32 g_GameLastY); /* 0x80143F0C */
-FAKE_ALIAS_DECL(s16 D_80143F16);           /* 0x80143F16; signed high halfword of the context bundle */
-FAKE_ALIAS_DECL(s16 D_80143F1A);           /* 0x80143F1A */
-FAKE_ALIAS_DECL(s16 D_80143F2A);           /* integer half of g_EncounterOriginY */
+FAKE_ALIAS_DECL(volatile u32 g_GameLastY);   /* 0x80143F0C */
+FAKE_ALIAS_DECL(s16 g_GameEntryCellX);       /* 0x80143F16; signed high halfword of the context bundle */
+FAKE_ALIAS_DECL(s16 g_GameEntryCellY);       /* 0x80143F1A */
+FAKE_ALIAS_DECL(s16 g_EncounterOriginCellY); /* integer half of g_EncounterOriginY */
 /* Scene step byte, countdown halfword and the slot index cached in the scratchpad byte at 0x1F800000. */
 /* D_80143F49 */
 FAKE_ALIAS_DECL(u8 g_AreaScrollMode);
@@ -258,25 +258,24 @@ extern volatile u8 D_80143F4B; /* 0x80143F4B */
 extern s8          D_80143F4E; /* 0x80143F4E */
 /* D_80143F86 */
 FAKE_ALIAS_DECL(s16 g_ScrollHeight); /* the exe declares it as an array; the scalar keeps these bytes */
-FAKE_ALIAS_DECL(s8 D_801448E8);      /* 0x801448E8 */
 FAKE_ALIAS_DECL(s16 D_801448F0);     /* 0x801448F0 */
-FAKE_ALIAS_DECL(u8 D_80144FC4[SEARCH_SPOT_FLAG_BYTES]); /* 0x80144FC4; per-slot spawn-gate flag bytes */
-FAKE_ALIAS_DECL(u8 D_80145004[CHEST_FLAG_BYTES]);       /* 0x80145004 */
-FAKE_ALIAS_DECL(s32 D_8014503C);                        /* 0x8014503C */
+FAKE_ALIAS_DECL(u8 g_SearchSpotFlags[SEARCH_SPOT_FLAG_BYTES]); /* 0x80144FC4; per-slot spawn-gate flag bytes */
+FAKE_ALIAS_DECL(u8 g_ChestFlags[CHEST_FLAG_BYTES]);            /* 0x80145004 */
+FAKE_ALIAS_DECL(u32 g_FishingSessions);                        /* 0x8014503C */
 /* D_80145E9B declared in game/state.h. */
-FAKE_ALIAS_DECL(u8 D_80145F00); /* 0x80145F00 */
+FAKE_ALIAS_DECL(u32 g_PartyLeaderSpeedWord); /* 0x80145F00 */
 /* D_80145FB8 declared in game/state.h. */
-FAKE_ALIAS_DECL(volatile u8 D_80146256);
-FAKE_ALIAS_DECL(u8 D_80146260);
-FAKE_ALIAS_DECL(u8 D_80146261);
-FAKE_ALIAS_DECL(u8 D_80146262);
-FAKE_ALIAS_DECL(s32 D_80146264);        /* 0x80146264 */
-FAKE_ALIAS_DECL(s16 D_80146266);        /* 0x80146266 */
-FAKE_ALIAS_DECL(s32 D_80146268);        /* 0x80146268 */
-FAKE_ALIAS_DECL(s16 D_8014626A);        /* 0x8014626A */
-extern u8 D_80146893[ACTOR_POOL_BYTES]; /* 0x80146893 */
-extern u8 D_801468BE[ACTOR_POOL_BYTES]; /* 0x801468BE */
-extern u8 D_801468C2[ACTOR_POOL_BYTES]; /* 0x801468C2 */
+FAKE_ALIAS_DECL(volatile u8 g_GameActionCooldown);
+FAKE_ALIAS_DECL(u8 g_PartyGatherActive);
+FAKE_ALIAS_DECL(u8 g_PartyGatherMode);
+FAKE_ALIAS_DECL(u8 g_PartyGatherMemberIndex);
+FAKE_ALIAS_DECL(s32 g_PartyGatherOriginX);     /* 0x80146264 */
+FAKE_ALIAS_DECL(s16 g_PartyGatherOriginCellX); /* 0x80146266 */
+FAKE_ALIAS_DECL(s32 g_PartyGatherOriginY);     /* 0x80146268 */
+FAKE_ALIAS_DECL(s16 g_PartyGatherOriginCellY); /* 0x8014626A */
+extern u8 D_80146893[ACTOR_POOL_BYTES];        /* 0x80146893 */
+extern u8 D_801468BE[ACTOR_POOL_BYTES];        /* 0x801468BE */
+extern u8 D_801468C2[ACTOR_POOL_BYTES];        /* 0x801468C2 */
 /* D_80147A58 */
 FAKE_ALIAS_DECL(s8 g_MenuSelectValue); /* 0x80148654 */
 FAKE_ALIAS_DECL(s8 D_801490E0);        /* 0x801490E0 */
@@ -1076,106 +1075,106 @@ void Area_FillWideWalkCells(s16 from_x, s16 from_y, s16 to_x, s16 to_y);
 
 extern ScenarioHandlers g_Scenario00Handlers; /* 0x801FC9FC */
 /* D_801FCA88 */
-extern Callback         g_Scenario00RunHandlers[SCENARIO_00_RUN_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario00RunHandlers[SCENARIO_00_RUN_HANDLER_COUNT];
 extern ScenarioHandlers g_Scenario01Handlers; /* 0x801FE288 */
 /* D_801FE364 */
-extern Callback         g_Scenario01RunHandlers[SCENARIO_01_RUN_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario01RunHandlers[SCENARIO_01_RUN_HANDLER_COUNT];
 /* D_801FE370 */
-extern Callback         g_Scenario01DispatchHandlers[SCENARIO_01_DISPATCH_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario01DispatchHandlers[SCENARIO_01_DISPATCH_HANDLER_COUNT];
 extern ScenarioHandlers g_Scenario02Handlers; /* 0x801FE274 */
 /* D_801FE370 */
-extern Callback         g_Scenario02RunHandlers[SCENARIO_02_RUN_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario02RunHandlers[SCENARIO_02_RUN_HANDLER_COUNT];
 /* D_801FE374 */
-extern Callback         g_Scenario02DispatchHandlers[SCENARIO_02_DISPATCH_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario02DispatchHandlers[SCENARIO_02_DISPATCH_HANDLER_COUNT];
 extern ScenarioHandlers g_Scenario03Handlers; /* 0x801FCFC0 */
 /* D_801FD03C */
-extern Callback         g_Scenario03RunHandlers[SCENARIO_03_RUN_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario03RunHandlers[SCENARIO_03_RUN_HANDLER_COUNT];
 /* D_801FD044 */
-extern Callback         g_Scenario03DispatchHandlers[SCENARIO_03_DISPATCH_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario03DispatchHandlers[SCENARIO_03_DISPATCH_HANDLER_COUNT];
 extern ScenarioHandlers g_Scenario04Handlers; /* 0x801FA1F0 */
 /* D_801FA234 */
-extern Callback         g_Scenario04RunHandlers[SCENARIO_04_RUN_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario04RunHandlers[SCENARIO_04_RUN_HANDLER_COUNT];
 /* D_801FA23C */
-extern Callback         g_Scenario04DispatchHandlers[SCENARIO_04_DISPATCH_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario04DispatchHandlers[SCENARIO_04_DISPATCH_HANDLER_COUNT];
 extern ScenarioHandlers g_Scenario05Handlers; /* 0x801FD5C8 */
 /* D_801FD67C */
-extern Callback         g_Scenario05RunHandlers[SCENARIO_05_RUN_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario05RunHandlers[SCENARIO_05_RUN_HANDLER_COUNT];
 /* D_801FD6A8 */
-extern Callback         g_Scenario05DispatchHandlers[SCENARIO_05_DISPATCH_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario05DispatchHandlers[SCENARIO_05_DISPATCH_HANDLER_COUNT];
 extern ScenarioHandlers g_Scenario06Handlers; /* 0x801FE3C4 */
 /* D_801FE49C */
-extern Callback         g_Scenario06RunHandlers[SCENARIO_06_RUN_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario06RunHandlers[SCENARIO_06_RUN_HANDLER_COUNT];
 /* D_801FE4C4 */
-extern Callback         g_Scenario06DispatchHandlers[SCENARIO_06_DISPATCH_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario06DispatchHandlers[SCENARIO_06_DISPATCH_HANDLER_COUNT];
 extern ScenarioHandlers g_Scenario07Handlers; /* 0x801FDDFC */
 /* D_801FDFAC */
-extern Callback         g_Scenario07RunHandlers[SCENARIO_07_RUN_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario07RunHandlers[SCENARIO_07_RUN_HANDLER_COUNT];
 /* D_801FDFB4 */
-extern Callback         g_Scenario07DispatchHandlers[SCENARIO_07_DISPATCH_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario07DispatchHandlers[SCENARIO_07_DISPATCH_HANDLER_COUNT];
 extern ScenarioHandlers g_Scenario08Handlers; /* 0x801FE950 */
 /* D_801FE9CC */
-extern Callback         g_Scenario08RunHandlers[SCENARIO_08_RUN_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario08RunHandlers[SCENARIO_08_RUN_HANDLER_COUNT];
 /* D_801FE9E8 */
-extern Callback         g_Scenario08DispatchHandlers[SCENARIO_08_DISPATCH_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario08DispatchHandlers[SCENARIO_08_DISPATCH_HANDLER_COUNT];
 extern ScenarioHandlers g_Scenario09Handlers; /* 0x801FE3CC */
 /* D_801FE4F4 */
-extern Callback         g_Scenario09RunHandlers[SCENARIO_09_RUN_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario09RunHandlers[SCENARIO_09_RUN_HANDLER_COUNT];
 /* D_801FE52C */
-extern Callback         g_Scenario09DispatchHandlers[SCENARIO_09_DISPATCH_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario09DispatchHandlers[SCENARIO_09_DISPATCH_HANDLER_COUNT];
 extern ScenarioHandlers g_Scenario10Handlers; /* 0x801FE880 */
 /* D_801FE9B0 */
-extern Callback         g_Scenario10RunHandlers[SCENARIO_10_RUN_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario10RunHandlers[SCENARIO_10_RUN_HANDLER_COUNT];
 /* D_801FE9C8 */
-extern Callback         g_Scenario10DispatchHandlers[SCENARIO_10_DISPATCH_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario10DispatchHandlers[SCENARIO_10_DISPATCH_HANDLER_COUNT];
 extern ScenarioHandlers g_Scenario11Handlers; /* 0x801FAEDC */
 /* D_801FAF60 */
-extern Callback         g_Scenario11RunHandlers[SCENARIO_11_RUN_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario11RunHandlers[SCENARIO_11_RUN_HANDLER_COUNT];
 /* D_801FAF84 */
-extern Callback         g_Scenario11DispatchHandlers[SCENARIO_11_DISPATCH_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario11DispatchHandlers[SCENARIO_11_DISPATCH_HANDLER_COUNT];
 extern ScenarioHandlers g_Scenario12Handlers; /* 0x801FD1A4 */
 /* D_801FD24C */
-extern Callback         g_Scenario12RunHandlers[SCENARIO_12_RUN_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario12RunHandlers[SCENARIO_12_RUN_HANDLER_COUNT];
 /* D_801FD274 */
-extern Callback         g_Scenario12DispatchHandlers[SCENARIO_12_DISPATCH_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario12DispatchHandlers[SCENARIO_12_DISPATCH_HANDLER_COUNT];
 extern ScenarioHandlers g_Scenario13Handlers; /* 0x801FBF34 */
 /* D_801FBFC8 */
-extern Callback         g_Scenario13RunHandlers[SCENARIO_13_RUN_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario13RunHandlers[SCENARIO_13_RUN_HANDLER_COUNT];
 /* D_801FBFE8 */
-extern Callback         g_Scenario13DispatchHandlers[SCENARIO_13_DISPATCH_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario13DispatchHandlers[SCENARIO_13_DISPATCH_HANDLER_COUNT];
 /* D_801FC404 */
 extern ScenarioHandlers g_Scenario14Handlers; /* 0x801FC404 */
 /* D_801FC488 */
-extern Callback         g_Scenario14RunHandlers[SCENARIO_14_RUN_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario14RunHandlers[SCENARIO_14_RUN_HANDLER_COUNT];
 /* D_801FC4BC */
-extern Callback         g_Scenario14DispatchHandlers[SCENARIO_14_DISPATCH_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario14DispatchHandlers[SCENARIO_14_DISPATCH_HANDLER_COUNT];
 extern ScenarioHandlers g_Scenario15Handlers; /* 0x801FE5F4 */
 /* D_801FE724 */
-extern Callback         g_Scenario15RunHandlers[SCENARIO_15_RUN_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario15RunHandlers[SCENARIO_15_RUN_HANDLER_COUNT];
 /* D_801FE734 */
-extern Callback         g_Scenario15DispatchHandlers[SCENARIO_15_DISPATCH_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario15DispatchHandlers[SCENARIO_15_DISPATCH_HANDLER_COUNT];
 extern ScenarioHandlers g_Scenario16Handlers; /* 0x801F8538 */
 /* D_801F8570 */
-extern Callback         g_Scenario16RunHandlers[SCENARIO_16_RUN_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario16RunHandlers[SCENARIO_16_RUN_HANDLER_COUNT];
 /* D_801F8574 */
-extern Callback         g_Scenario16DispatchHandlers[SCENARIO_16_DISPATCH_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario16DispatchHandlers[SCENARIO_16_DISPATCH_HANDLER_COUNT];
 /* D_801F9728 */
 extern ScenarioHandlers g_Scenario17Handlers; /* 0x801F9728 */
 /* D_801F9DC8 */
-extern Callback         g_Scenario17RunHandlers[SCENARIO_17_RUN_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario17RunHandlers[SCENARIO_17_RUN_HANDLER_COUNT];
 /* D_801F9DCC */
-extern Callback         g_Scenario17DispatchHandlers[SCENARIO_17_DISPATCH_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario17DispatchHandlers[SCENARIO_17_DISPATCH_HANDLER_COUNT];
 /* D_801F6D58 */
 extern ScenarioHandlers g_Scenario18Handlers; /* 0x801F6D58 */
 /* D_801F6D80 */
-extern Callback         g_Scenario18RunHandlers[SCENARIO_18_RUN_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario18RunHandlers[SCENARIO_18_RUN_HANDLER_COUNT];
 /* D_801F6D84 */
-extern Callback         g_Scenario18DispatchHandlers[SCENARIO_18_DISPATCH_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario18DispatchHandlers[SCENARIO_18_DISPATCH_HANDLER_COUNT];
 /* D_801F6DBC */
 extern ScenarioHandlers g_Scenario19Handlers; /* 0x801F6DBC */
 /* D_801F6DE4 */
-extern Callback         g_Scenario19RunHandlers[SCENARIO_19_RUN_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario19RunHandlers[SCENARIO_19_RUN_HANDLER_COUNT];
 /* D_801F6DE8 */
-extern Callback         g_Scenario19DispatchHandlers[SCENARIO_19_DISPATCH_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario19DispatchHandlers[SCENARIO_19_DISPATCH_HANDLER_COUNT];
 
 #define AREA_DISPATCH_TIDAL_CAVES(on_tidal_caves, on_other)         \
     if (LOHU(g_GameArea.area_id) == AREA_ID_TIDAL_CAVES_ENTRANCE) { \

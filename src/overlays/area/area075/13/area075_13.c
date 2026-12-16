@@ -471,7 +471,8 @@ MATCH void Area_PressesEvent(void) {
 
 /* func_801F3F68 */
 MATCH static s32 Area_TestStepTrigger(s32 entry_x, s32 entry_y) {
-    if (!SYS_TestFlag(&D_80144ED8, 2) && entry_x <= TO_COORD(27) && FIX_INT(entry_y) >= 56 && FIX_INT(entry_y) <= 59) {
+    if (!SYS_TestFlag(&g_Scenario10FlagsWord, 2) && entry_x <= TO_COORD(27) && FIX_INT(entry_y) >= 56 &&
+        FIX_INT(entry_y) <= 59) {
         Game_SetScriptActive();
         g_ScriptVars[3] = 10;
         return 1;
@@ -591,7 +592,7 @@ MATCH void Area_ContestPhasePlay(void) {
 
 /* func_801F443C */
 MATCH void Area_ContestPhaseMissed(void) {
-    SYS_SetFlag((u8*)&D_80144ED8, 1U);
+    SYS_SetFlag((u8*)&g_Scenario10FlagsWord, 1U);
     g_SaveData.scene_event.step = 0x1E;
 }
 
@@ -716,6 +717,7 @@ MATCH void Area_ContestDoNothing(void) {
 }
 
 /* D_801F4FD4 */
+PORT(const)
 Callback g_AreaModeHandlers[AREA075_MODE_HANDLER_COUNT] = {
     Area_RopeEffectInit,
     Area_RopeEffectUpdate,

@@ -1,5 +1,6 @@
 /* area112: one source file; the bytes show no boundary inside this image. */
 #include "area112_13.h"
+#include "platform/seams.h"
 
 #define AREA112_RELAY_PORTAL_SCRIPTS_COUNT           2
 #define AREA112_RELAY_PORTAL_SCRIPTS_14_STREAM_BYTES 388
@@ -236,10 +237,10 @@ MATCH static void Area_RelayChoiceDestination(void) {
             g_UIMessageState.request = MESSAGE_NONE;
             break;
     }
-    if (SYS_TestFlag(D_80144EF0, 0x10) == 0) {
+    if (SYS_TestFlag(g_Scenario13Flags, 0x10) == 0) {
         g_UIMessageState.request = MSG_AREA112_WARP_LOCK_FAILED;
-        /* FAKE: retail reaches g_SceneEventFlags as D_80144EF0 + 0x38, so the offset stays. */
-        SYS_ClearFlag(D_80144EF0 + 0x38, 0x33);
+        /* FAKE: retail reaches g_SceneEventFlags as g_Scenario13Flags + 0x38. */
+        SYS_ClearFlag(PORT_EXPR(g_Scenario13Flags + 0x38, g_SaveData.scene_event_flags), 0x33);
     }
 }
 
@@ -359,6 +360,7 @@ MATCH static bool Area_IsMemberNearBoxes(void) {
 #include "overlays/area/shared/Area_DrawLightPillar.inc.c"
 
 /* D_801F41F8 */
+PORT(const)
 Callback g_AreaStepHandlers[AREA112_STEP_HANDLER_COUNT] = {
     Area_RelayGateInit, Area_RelayGateMove, Area_RelayGateWaitClose, Area_RelayGateMove, Area_RelayGateWaitOpen};
 
@@ -573,6 +575,7 @@ u8 g_AreaRelayPortalSetupChain0[AREA112_RELAY_PORTAL_SETUP_CHAIN_0_BYTES] = {
 u8* g_AreaScripts[AREA112_SCRIPTS_COUNT] = {g_AreaRelayPortalSetupChain0};
 
 /* D_801F48A0 */
+PORT(const)
 Callback g_AreaRelayPortalAreaScripts[AREA112_RELAY_PORTAL_AREA_SCRIPTS_COUNT] = {
     Area_RelayChangeArea,        Area_ActorRunAreaStep,  UI_MessageShowParty,
     Area_RelayChoiceDestination, UI_MessageAnswerSelect, Area_RelayChoiceClearFlags};
@@ -630,4 +633,5 @@ AreaCellRect g_AreaRelayPortalGateBoxes[AREA112_RELAY_PORTAL_GATE_BOXES_COUNT] =
     {0x0C, 0x12, 0x01, 0x06},
 };
 /* D_801F493C */
+PORT(const)
 Callback g_AreaModeHandlers[AREA112_MODE_HANDLERS_COUNT] = {Area_ActorSnapToGround, Area_DrawActorLightPillar};

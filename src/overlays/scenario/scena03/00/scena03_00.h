@@ -58,12 +58,12 @@ ASSERT_OFFSET(Scena03Quad, angle, 0x4C);
 ASSERT_OFFSET(Scena03Quad, length, 0x52);
 ASSERT_SIZE(Scena03Quad, 0x54);
 
-FAKE_ALIAS_DECL(u8 D_80144EA2);
-FAKE_ALIAS_DECL(u8 D_80144F5B);
-FAKE_ALIAS_DECL(u8 D_80144F5C);
-FAKE_ALIAS_DECL(u8 D_80144F5F);
+FAKE_ALIAS_DECL(u8 g_Scenario3FlagByte2);
+FAKE_ALIAS_DECL(u8 g_PartyFieldOrderSlot1);
+FAKE_ALIAS_DECL(u8 g_PartyFieldOrderSlot2);
+FAKE_ALIAS_DECL(u8 g_PartyBattleOrderSlot2);
 /* D_8014600E and D_801468E4 declared in game/state.h and sys/actor.h. */
-FAKE_ALIAS_DECL(s16 D_801492DA);
+FAKE_ALIAS_DECL(s16 g_AreaCameraAngleY);
 /* D_801FCF24 */
 /* D_801FCF30 */
 extern u8               g_SceneAfterimageSetup[SCENA03_AFTERIMAGE_SETUP_COUNT];
@@ -84,14 +84,14 @@ extern Callback         g_SceneDiscHandlers[SCENA03_DISC_HANDLERS_COUNT];
 extern ScenarioHandlers g_Scenario03Handlers;
 
 /* D_801FD004 */
-extern s8       g_SceneSlowTremorSteps[SCENA03_SLOW_TREMOR_STEPS_COUNT];
+extern s8 g_SceneSlowTremorSteps[SCENA03_SLOW_TREMOR_STEPS_COUNT];
 /* D_801FD008 */
-extern s8       g_SceneFastTremorSteps[SCENA03_FAST_TREMOR_STEPS_COUNT];
+extern s8 g_SceneFastTremorSteps[SCENA03_FAST_TREMOR_STEPS_COUNT];
 /* D_801FD00C */
 /* D_801FD030 */
-extern u8       g_SceneWyndiaCellTriggers[SCENA03_WYNDIA_CELL_TRIGGERS_COUNT];
+extern u8 g_SceneWyndiaCellTriggers[SCENA03_WYNDIA_CELL_TRIGGERS_COUNT];
 /* D_801FD038 */
-extern Callback g_SceneWyndiaCellHandlers[SCENA03_WYNDIA_CELL_HANDLERS_COUNT];
+extern PORT(const) Callback g_SceneWyndiaCellHandlers[SCENA03_WYNDIA_CELL_HANDLERS_COUNT];
 
 /* The camera nudges of 270.c: step the scroll words by the table entry picked with the low bits of the facing counter. They differ only in table and mask. */
 #define SCENA03_NUDGE_SCROLL(table, mask)                   \
@@ -102,7 +102,7 @@ extern Callback g_SceneWyndiaCellHandlers[SCENA03_WYNDIA_CELL_HANDLERS_COUNT];
         dir    = g_ScenarioState.timer & (mask);            \
         scroll = (u16*)&COORD_INT(g_Game.members[0].pos.z); \
         *scroll += (table)[dir] * 16;                       \
-        D_8014600E += (table)[dir] * 16;                    \
+        g_PartyFollower1Height += (table)[dir] * 16;        \
     } while (0)
 
 void Scene_ModeEnterArea(void);
@@ -162,8 +162,8 @@ s32  Scene_BeginBoumoreClimb(void);
 s32  Scene_BeginBoumoreBurst(void);
 
 /* D_801FD03C */
-extern Callback g_Scenario03RunHandlers[SCENARIO_03_RUN_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario03RunHandlers[SCENARIO_03_RUN_HANDLER_COUNT];
 /* D_801FD044 */
-extern Callback g_Scenario03DispatchHandlers[SCENARIO_03_DISPATCH_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario03DispatchHandlers[SCENARIO_03_DISPATCH_HANDLER_COUNT];
 
 #endif

@@ -17,7 +17,7 @@ MATCH void Area_AnswerGiottoFishingRank(void) {
 
     if (MENU_SELECTION_ARMED()) {
         request = 4;
-    } else if (D_801454EC < 6) {
+    } else if (g_FishingRank < 6) {
         request = 3;
     } else {
         request                  = 2;
@@ -83,6 +83,7 @@ u8 g_AreaSetupChain0[AREA113_SETUP_CHAIN_0_BYTES] = {
 
 u8* g_AreaSetupLists[AREA113_SETUP_LISTS_COUNT] = {g_AreaSetupChain0};
 
+PORT(const)
 Callback g_AreaSteps[AREA113_STEPS_COUNT] = {
     (Callback)Area_AnswerGiottoFishingRank,
     Area_AnswerMasterSubStep3,

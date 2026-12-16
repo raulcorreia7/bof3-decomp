@@ -468,7 +468,7 @@ typedef struct BattleOwner {
 ASSERT_PSX_SIZE(BattleOwner, 0x24);
 
 /* The mode byte of each 0x24-byte owner record; the type byte sits at +0x07. */
-FAKE_ALIAS_DECL(BattlePanel D_80148332[MENU_PANEL_COUNT]);
+FAKE_ALIAS_DECL(BattlePanel g_BattlePanels[MENU_PANEL_COUNT]);
 FAKE_ALIAS_DECL(BattleOwner D_8014833A[MENU_PANEL_COUNT]);
 
 /* The damage/status word: `damage_flags` of the enemy row, `damage_flags` of the
@@ -826,7 +826,7 @@ typedef struct BattleSlot {
 ASSERT_SIZE(BattleSlot, 0x4);
 
 FAKE_ALIAS_DECL(BattleSlot g_BattleTargetRows[BATTLE_TARGET_SLOT_COUNT]);
-FAKE_ALIAS_DECL(BattleSlot D_80145518[GENE_COMBO_SLOT_COUNT]);
+FAKE_ALIAS_DECL(BattleSlot g_GeneCombos[GENE_COMBO_SLOT_COUNT]);
 FAKE_ALIAS_DECL(uptr D_801459E8);
 /* Pointer to the active animation-stream bank (area, battle or battle magic). */
 /* D_801459F0 */

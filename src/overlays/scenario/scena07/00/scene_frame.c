@@ -1075,8 +1075,8 @@ MATCH static void Scene_DrawLightSphere(void) {
 
 /* func_801FA698 */
 MATCH void Scene_InitAngelChapter(void) {
-    D_80144EC0     = 0;
-    g_ScenarioMode = 1;
+    g_SaveData.scene_flag_rows[SCENARIO_ANGEL_TOWER][0] = 0;
+    g_ScenarioMode                                      = 1;
 }
 
 /* Sets up the scena07 areas on entry: scroll, tiles and the scene script each area starts with. */
@@ -1145,7 +1145,7 @@ MATCH void Scene_ModeEnterArea(void) {
             Scene_SetupParty(2);
             g_ScenarioState.step     = 3;
             g_ScenarioState.sub_step = 0;
-            D_80146258 |= 8;
+            g_GameFlags |= 8;
         }
     }
     g_ScenarioMode = 2;
@@ -1411,4 +1411,5 @@ MATCH void Scene_RunDolphinBattle(void) {
 }
 
 /* D_801FDE10 */
+PORT(const)
 Callback g_SceneFrameHandlers[SCENE_FRAME_HANDLER_COUNT] = {Scene_InitAngelChapter, Scene_ModeEnterArea, Scene_ModeRun};

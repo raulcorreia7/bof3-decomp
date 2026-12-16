@@ -433,79 +433,79 @@ extern BattleChoicePanelStepHandlers g_BattleCommandGridStepHandlers;
 /* D_80096A54 */
 extern char                          g_BattleFormatValue[BATTLE_FORMAT_LONG_SIZE];
 /* D_800B43B8 */
-extern Callback                      g_BattleAttackCommandStepHandlers[BATTLE_ATTACK_COMMAND_STEP_COUNT];
+extern PORT(const) Callback g_BattleAttackCommandStepHandlers[BATTLE_ATTACK_COMMAND_STEP_COUNT];
 /* D_800B43D4 */
-extern Callback                      g_BattleAbilityCommandStepHandlers[BATTLE_ABILITY_COMMAND_STEP_COUNT];
-extern Callback                      g_BattleExamineStepHandlers[BATTLE_EXAMINE_STEP_COUNT];
+extern PORT(const) Callback g_BattleAbilityCommandStepHandlers[BATTLE_ABILITY_COMMAND_STEP_COUNT];
+extern PORT(const) Callback g_BattleExamineStepHandlers[BATTLE_EXAMINE_STEP_COUNT];
 /* D_800B4428 */
-extern Callback                      g_BattleItemCommandStepHandlers[BATTLE_ITEM_COMMAND_STEP_COUNT];
+extern PORT(const) Callback g_BattleItemCommandStepHandlers[BATTLE_ITEM_COMMAND_STEP_COUNT];
 /* D_800B4458 */
-extern Callback                      g_BattleItemTargetModeHandlers[BATTLE_ITEM_TARGET_MODE_COUNT];
+extern PORT(const) Callback g_BattleItemTargetModeHandlers[BATTLE_ITEM_TARGET_MODE_COUNT];
 /* D_800B446C */
-extern Callback                      g_BattleItemTargetSideModeHandlers[BATTLE_ITEM_TARGET_SIDE_MODE_COUNT];
+extern PORT(const) Callback g_BattleItemTargetSideModeHandlers[BATTLE_ITEM_TARGET_SIDE_MODE_COUNT];
 /* D_800B447C */
-extern Callback                      g_BattleEquipChoiceModeHandlers[BATTLE_EQUIP_CHOICE_MODE_COUNT];
+extern PORT(const) Callback g_BattleEquipChoiceModeHandlers[BATTLE_EQUIP_CHOICE_MODE_COUNT];
 /* D_800B448C */
-extern Callback                      g_BattleEquipItemModeHandlers[BATTLE_EQUIP_ITEM_MODE_COUNT];
+extern PORT(const) Callback g_BattleEquipItemModeHandlers[BATTLE_EQUIP_ITEM_MODE_COUNT];
 /* D_800B44A0 */
-void                                 Effect_ShakeScreen(void);
-extern Callback                      g_BattleEquipCommandModeHandlers[BATTLE_EQUIP_COMMAND_MODE_COUNT];
+void Effect_ShakeScreen(void);
+extern PORT(const) Callback g_BattleEquipCommandModeHandlers[BATTLE_EQUIP_COMMAND_MODE_COUNT];
 /* D_800B44B0 */
-extern u8                            g_BattleEquipSlotCategories[BATTLE_EQUIP_SLOT_CATEGORY_COUNT];
+extern u8 g_BattleEquipSlotCategories[BATTLE_EQUIP_SLOT_CATEGORY_COUNT];
 /* D_800B44B8 */
-extern u8                            g_BattleUnequipSlotCategories[BATTLE_EQUIP_SLOT_CATEGORY_COUNT];
+extern u8 g_BattleUnequipSlotCategories[BATTLE_EQUIP_SLOT_CATEGORY_COUNT];
 /* D_800B44C8 */
-extern Callback                      g_BattleEscapeCommandStepHandlers[BATTLE_ESCAPE_COMMAND_STEP_COUNT];
+extern PORT(const) Callback g_BattleEscapeCommandStepHandlers[BATTLE_ESCAPE_COMMAND_STEP_COUNT];
 /* D_800B44D4 */
-extern Callback                      g_BattleEscapeFailModeHandlers[BATTLE_ESCAPE_FAIL_MODE_COUNT];
+extern PORT(const) Callback g_BattleEscapeFailModeHandlers[BATTLE_ESCAPE_FAIL_MODE_COUNT];
 /* D_800B44E4 */
-extern Callback                      g_BattleEscapeScrollModeHandlers[BATTLE_ESCAPE_SCROLL_MODE_COUNT];
+extern PORT(const) Callback g_BattleEscapeScrollModeHandlers[BATTLE_ESCAPE_SCROLL_MODE_COUNT];
 /* D_800B44F0 */
-extern u8                            g_BattleEscapeThresholds[BATTLE_ESCAPE_THRESHOLD_COUNT];
+extern u8  g_BattleEscapeThresholds[BATTLE_ESCAPE_THRESHOLD_COUNT];
 /* D_800B44F8 */
-extern u8                            g_BattleAbilityEffectIds[BATTLE_ACTION_SELECTION_COUNT];
+extern u8  g_BattleAbilityEffectIds[BATTLE_ACTION_SELECTION_COUNT];
 /* D_800B46E4 */
 /* D_800B470C */
-extern u8*                           g_BattleCategoryEffectIds[ITEM_STANDARD_CATEGORY_COUNT];
+extern u8* g_BattleCategoryEffectIds[ITEM_STANDARD_CATEGORY_COUNT];
 /* D_800B471C */
-extern Callback                      g_BattleItemEffects[BATTLE_ITEM_EFFECT_COUNT];
+extern PORT(const) Callback g_BattleItemEffects[BATTLE_ITEM_EFFECT_COUNT];
 /* D_800B4924 */
-extern s8                            g_BattleSuperComboWeights[BATTLE_SUPER_COMBO_WEIGHT_COUNT];
+extern s8   g_BattleSuperComboWeights[BATTLE_SUPER_COMBO_WEIGHT_COUNT];
 /* D_800B492C */
-extern u16                           g_BattleDamageRates[BATTLE_DAMAGE_RATE_COUNT];
+extern u16  g_BattleDamageRates[BATTLE_DAMAGE_RATE_COUNT];
 /* Overlay data and routines the sources use; names are the retail addresses. */
 /* D_800B494C */
-extern s16                           g_BattleElementHitRates[BATTLE_RESISTANCE_RATE_COUNT];
+extern s16  g_BattleElementHitRates[BATTLE_RESISTANCE_RATE_COUNT];
 /* D_800B495C */
-extern s16                           g_BattleElementDamageRates[BATTLE_RESISTANCE_RATE_COUNT];
+extern s16  g_BattleElementDamageRates[BATTLE_RESISTANCE_RATE_COUNT];
 /* D_800B496C */
-extern s16                           g_BattleHolyHitRates[BATTLE_RESISTANCE_RATE_COUNT];
+extern s16  g_BattleHolyHitRates[BATTLE_RESISTANCE_RATE_COUNT];
 /* D_800B497C */
-extern s16                           g_BattleHealRates[BATTLE_RESISTANCE_RATE_COUNT];
-extern s16                           g_BattleDamageVariance[BATTLE_DAMAGE_VARIANCE_COUNT];
-extern u16*                          g_BattleDragonArchives[DRAGON_ARCHIVE_FORM_COUNT][DRAGON_ARCHIVE_FACING_COUNT];
-extern u16                           g_BattleDragonArchiveRowsA[DRAGON_ARCHIVE_GROUP_COUNT][DRAGON_ARCHIVE_SLOT_COUNT];
-extern u16                           g_BattleDragonArchiveSoloA[DRAGON_ARCHIVE_SOLO_COUNT];
-extern u16                           g_BattleDragonArchiveRowB[DRAGON_ARCHIVE_SLOT_COUNT];
-extern u16                           g_BattleDragonArchiveSoloB[DRAGON_ARCHIVE_SOLO_COUNT];
-extern u16                           g_BattleDragonArchiveRowsC[DRAGON_ARCHIVE_GROUP_COUNT][DRAGON_ARCHIVE_SLOT_COUNT];
-extern u8                            g_DragonFormMessageIds[DRAGON_FORM_MESSAGE_COUNT];
+extern s16  g_BattleHealRates[BATTLE_RESISTANCE_RATE_COUNT];
+extern s16  g_BattleDamageVariance[BATTLE_DAMAGE_VARIANCE_COUNT];
+extern u16* g_BattleDragonArchives[DRAGON_ARCHIVE_FORM_COUNT][DRAGON_ARCHIVE_FACING_COUNT];
+extern u16  g_BattleDragonArchiveRowsA[DRAGON_ARCHIVE_GROUP_COUNT][DRAGON_ARCHIVE_SLOT_COUNT];
+extern u16  g_BattleDragonArchiveSoloA[DRAGON_ARCHIVE_SOLO_COUNT];
+extern u16  g_BattleDragonArchiveRowB[DRAGON_ARCHIVE_SLOT_COUNT];
+extern u16  g_BattleDragonArchiveSoloB[DRAGON_ARCHIVE_SOLO_COUNT];
+extern u16  g_BattleDragonArchiveRowsC[DRAGON_ARCHIVE_GROUP_COUNT][DRAGON_ARCHIVE_SLOT_COUNT];
+extern u8   g_DragonFormMessageIds[DRAGON_FORM_MESSAGE_COUNT];
 /* D_800B4CAC */
-extern Callback                      g_BattleGeneStepHandlers[BATTLE_GENE_STEP_COUNT];
+extern PORT(const) Callback g_BattleGeneStepHandlers[BATTLE_GENE_STEP_COUNT];
 /* D_800B4CC8 */
-extern Callback                      g_BattleGeneLoadModeHandlers[BATTLE_GENE_LOAD_MODE_COUNT];
+extern PORT(const) Callback g_BattleGeneLoadModeHandlers[BATTLE_GENE_LOAD_MODE_COUNT];
 /* D_800B4CD0 */
-extern Callback                      g_BattleGeneChoiceModeHandlers[BATTLE_GENE_CHOICE_MODE_COUNT];
+extern PORT(const) Callback g_BattleGeneChoiceModeHandlers[BATTLE_GENE_CHOICE_MODE_COUNT];
 /* D_800B4CE4 */
-extern Callback                      g_BattleGeneLeftListModeHandlers[BATTLE_GENE_LEFT_LIST_MODE_COUNT];
+extern PORT(const) Callback g_BattleGeneLeftListModeHandlers[BATTLE_GENE_LEFT_LIST_MODE_COUNT];
 /* D_800B4D00 */
-extern Callback                      g_BattleGeneGridModeHandlers[BATTLE_GENE_GRID_MODE_COUNT];
+extern PORT(const) Callback g_BattleGeneGridModeHandlers[BATTLE_GENE_GRID_MODE_COUNT];
 /* D_800B4D14 */
-extern Callback                      g_BattleGeneRightListModeHandlers[BATTLE_GENE_RIGHT_LIST_MODE_COUNT];
+extern PORT(const) Callback g_BattleGeneRightListModeHandlers[BATTLE_GENE_RIGHT_LIST_MODE_COUNT];
 /* D_800B4D30 */
-extern Callback                      g_BattleGeneStep6ModeHandlers[BATTLE_GENE_EDIT_MODE_COUNT];
+extern PORT(const) Callback g_BattleGeneStep6ModeHandlers[BATTLE_GENE_EDIT_MODE_COUNT];
 /* D_800B4D7C */
-extern u8                            g_GeneAffinityRows[GENE_ID_COUNT][GENE_AFFINITY_COUNT];
+extern u8 g_GeneAffinityRows[GENE_ID_COUNT][GENE_AFFINITY_COUNT];
 #if HOOK_TABLE_BASE_ENABLED
   #define g_GeneAffinityRows HOOK_TABLE_ROWS(u8, GENE_AFFINITY_COUNT, gene_affinities, g_GeneAffinityRows)
 #endif
@@ -530,29 +530,29 @@ extern ScreenOrigin g_BattleEnemyPanelOrigins[BATTLE_SCROLL_DIR_COUNT];
 extern u8          g_BattleGeneListScrollItems[BATTLE_GENE_LIST_SCROLL_COUNT];
 extern PartyMember s_BattleBattlerTemplates[BATTLE_PARTY_CHARACTERS_COUNT];
 /* D_800B50B0 */
-extern Callback    g_BattleJumpAttackModeHandlers[BATTLE_JUMP_ATTACK_MODE_COUNT];
+extern PORT(const) Callback g_BattleJumpAttackModeHandlers[BATTLE_JUMP_ATTACK_MODE_COUNT];
 /* D_800B50CC */
-extern Callback    g_BattleOverlayActorModeHandlers[BATTLE_OVERLAY_ACTOR_MODE_COUNT];
+extern PORT(const) Callback g_BattleOverlayActorModeHandlers[BATTLE_OVERLAY_ACTOR_MODE_COUNT];
 /* D_800B50D4 */
-extern Callback    g_BattleUpdateAfterimageModeHandlers[BATTLE_AFTERIMAGE_MODE_COUNT];
+extern PORT(const) Callback g_BattleUpdateAfterimageModeHandlers[BATTLE_AFTERIMAGE_MODE_COUNT];
 /* D_800B50DC */
-extern u8          g_BattleLearnOdds[BATTLE_LEARN_ODDS_COUNT];
+extern u8 g_BattleLearnOdds[BATTLE_LEARN_ODDS_COUNT];
 #if HOOK_TABLE_BASE_ENABLED
   #define g_BattleLearnOdds HOOK_TABLE_PTR(u8, battle_learn_odds, g_BattleLearnOdds)
 #endif
 /* D_800B50E4 */
-extern u8       g_BattleLearnOddsPeco[BATTLE_LEARN_DIFFICULTY_COUNT];
+extern u8  g_BattleLearnOddsPeco[BATTLE_LEARN_DIFFICULTY_COUNT];
 /* D_800B50EC */
-extern u16      g_BattleAttackSounds[BATTLE_ATTACK_SOUND_HIT_STATE_COUNT][BATTLE_ATTACK_SOUND_ID_COUNT];
+extern u16 g_BattleAttackSounds[BATTLE_ATTACK_SOUND_HIT_STATE_COUNT][BATTLE_ATTACK_SOUND_ID_COUNT];
 /* D_800B5108 */
-extern Callback g_BattleLoadScriptedEncounterHandlers[BATTLE_ENC_COUNT];
+extern PORT(const) Callback g_BattleLoadScriptedEncounterHandlers[BATTLE_ENC_COUNT];
 #define BATTLE_STAT_CHANGE_COUNT       4
 #define BATTLE_EFFECT_ACTOR_MODE_COUNT 4
 #define BATTLE_PANEL_UV_BYTES          36
 /* D_800B6BF0 */
-extern u8                 g_BattleStatChangeStats[BATTLE_STAT_CHANGE_COUNT];
+extern u8 g_BattleStatChangeStats[BATTLE_STAT_CHANGE_COUNT];
 /* D_800B6BF4 */
-extern Callback           g_BattleEffectActorModeHandlers[BATTLE_EFFECT_ACTOR_MODE_COUNT];
+extern PORT(const) Callback g_BattleEffectActorModeHandlers[BATTLE_EFFECT_ACTOR_MODE_COUNT];
 /* D_800B6C04 */
 extern u8                 g_BattlePanelUV[BATTLE_PANEL_UV_BYTES];
 /* D_800B6C28 */
@@ -603,17 +603,17 @@ extern SpriteRunPart      s_BattlePanelValueRun[BATTLE_PANEL_VALUE_RUN_PART_COUN
 /* D_800B6E08 */
 extern Callback           g_BattlePanelModeHandlers[BATTLE_PANEL_MODE_COUNT];
 /* D_800B6E20 */
-extern Callback           g_BattleInventoryPanelStepHandlers[BATTLE_INVENTORY_PANEL_STEP_COUNT];
+extern PORT(const) Callback g_BattleInventoryPanelStepHandlers[BATTLE_INVENTORY_PANEL_STEP_COUNT];
 /* D_800B6E34 */
-extern Callback           g_BattleAbilityListPanelStepHandlers[BATTLE_ABILITY_LIST_PANEL_STEP_COUNT];
+extern PORT(const) Callback g_BattleAbilityListPanelStepHandlers[BATTLE_ABILITY_LIST_PANEL_STEP_COUNT];
 /* D_800B6E40 */
-extern Callback           g_BattleEquipComparePanelStepHandlers[BATTLE_EQUIP_COMPARE_PANEL_STEP_COUNT];
+extern PORT(const) Callback g_BattleEquipComparePanelStepHandlers[BATTLE_EQUIP_COMPARE_PANEL_STEP_COUNT];
 /* D_800B6E50 */
-extern Callback           g_BattleEquipChoicePanelStepHandlers[BATTLE_EQUIP_CHOICE_PANEL_STEP_COUNT];
+extern PORT(const) Callback g_BattleEquipChoicePanelStepHandlers[BATTLE_EQUIP_CHOICE_PANEL_STEP_COUNT];
 /* D_800B6EC4 */
-extern char*              g_BattleAbilityTitles[BATTLE_ABILITY_TITLE_COUNT];
+extern char* g_BattleAbilityTitles[BATTLE_ABILITY_TITLE_COUNT];
 /* D_800B6ED4 */
-extern char*              g_BattleDragonTitle;
+extern char* g_BattleDragonTitle;
 
 /* The stat labels, slot icons and slot categories inside the panel data block, then the
  * second label block. */
@@ -647,10 +647,10 @@ extern BattleGeneSlotState g_BattleGeneSlotStates[GENE_ID_COUNT]; /* Flag bytes 
 /* D_800B70B8 */
 extern u8                  g_BattleCommandGridScrollItems[BATTLE_COMMAND_GRID_SCROLL_COUNT];
 /* Playable-character records are byte-addressed; each typed record is 0xA4 bytes. */
-FAKE_ALIAS_DECL(volatile u32 D_80144F60[BESTIARY_FLAG_WORDS]);
-FAKE_ALIAS_DECL(u8 D_801454FD); /* plain: Battle_SelectItem stores it outside the volatile order */
-FAKE_ALIAS_DECL(volatile u8 D_801454FE);
-FAKE_ALIAS_DECL(volatile u8 D_801454FF);
+FAKE_ALIAS_DECL(volatile u32 g_EncounteredEnemies[BESTIARY_FLAG_WORDS]);
+FAKE_ALIAS_DECL(u8 g_BattleItemCategory); /* plain: Battle_SelectItem stores it outside the volatile order */
+FAKE_ALIAS_DECL(volatile u8 g_BattleItemPage);
+FAKE_ALIAS_DECL(volatile u8 g_BattleItemCursor);
 /* D_80145500 */
 /* D_80145FB4 and D_80145FB8 live in include/game/state.h. */
 /* FAKE: g_Battle.ui_step as a global of its own; the sites that use it match only with a separate symbol. */
@@ -668,11 +668,8 @@ FAKE_ALIAS_DECL(volatile u8 g_BattleTarget);
 FAKE_ALIAS_DECL(u8 g_BattleTarget_nv);
 FAKE_ALIAS_DECL(u16 D_801463B4);
 /* D_801463D8 */
-/* g_BattleChoicePanel and D_80148594..D_801485BE live in include/menu/panel.h. */
-FAKE_ALIAS_DECL(s16 D_801485CA);
+/* g_BattleChoicePanel, g_BattleGeneRowBase, g_BattleGeneComboCursor, g_BattleGeneComboRowBase, and D_80148594..D_801485BE live in include/menu/panel.h. */
 FAKE_ALIAS_DECL(u8* D_801485D8);
-FAKE_ALIAS_DECL(volatile u16 D_801485EC);
-FAKE_ALIAS_DECL(s16 D_801485EE);
 FAKE_ALIAS_DECL(volatile u8 g_MenuSelectValue);
 /* Proven game-RAM base for battle state (0x80140000). Battle_ResetPartyStats already
  * references it through a local extern of this exact type. */

@@ -15,12 +15,11 @@ enum {
     SCENA14_EDEN_REPLY_ORDER_COUNT    = 4,
 };
 
-FAKE_ALIAS_DECL(u8 D_80144908[PARTY_SLOT_COUNT]);
+FAKE_ALIAS_DECL(u8 g_StashedPartyIds[PARTY_SLOT_COUNT]);
 
-FAKE_ALIAS_DECL(u8 D_80144F5F);
+FAKE_ALIAS_DECL(u8 g_PartyBattleOrderSlot2);
 
 /* kept: written as g_ScenarioState.flags_01, Scene_BeginManmoFight changes size and the image symbols move. */
-FAKE_ALIAS_DECL(u8 D_80146871);
 
 /* D_801FC418 */
 extern ScenarioHandlers g_Scenario14Handlers;
@@ -89,8 +88,8 @@ void Party_JoinRyuReiSavedCompanion(void);
 void Party_KeepOnlyRyuAdult(void);
 
 /* D_801FC488 */
-extern Callback g_Scenario14RunHandlers[SCENARIO_14_RUN_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario14RunHandlers[SCENARIO_14_RUN_HANDLER_COUNT];
 /* D_801FC4BC */
-extern Callback g_Scenario14DispatchHandlers[SCENARIO_14_DISPATCH_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario14DispatchHandlers[SCENARIO_14_DISPATCH_HANDLER_COUNT];
 
 #endif

@@ -73,11 +73,11 @@ MATCH void Battle_SelectEquipSlot(void) {
 
     (void)stack_scratch;
     if (g_BattlePanelMode == 0) {
-        D_801485DC = 1;
-        D_801485E0 = D_801485BC + 6;
-        D_801485E2 = D_801485BE + (g_BattleEquipSlot * 13 + 0x57);
+        g_UICursorFrameActive = 1;
+        D_801485E0            = D_801485BC + 6;
+        D_801485E2            = D_801485BE + (g_BattleEquipSlot * 13 + 0x57);
     } else {
-        D_801485DC = 0;
+        g_UICursorFrameActive = 0;
     }
     g_BattleMessages[((g_BattleMessageWriteIndex - 1) & 0xF)].text =
         UI_MessageGetText(D_8014862E == 0 ? BATTLE_TEXT_CHOOSE_ITEM_EQUIP : BATTLE_TEXT_CHOOSE_ITEM_CHANGE);
@@ -92,7 +92,7 @@ MATCH void Battle_SelectEquipSlot(void) {
         D_80148594                       = 0;
         g_UIPanelTasks[21].active        = 0;
         g_UIPanelTasks[4].active         = 1;
-        D_801485DC                       = 0;
+        g_UICursorFrameActive            = 0;
         g_Battle.ui_step                 = 1;
         g_Battle.ui_mode                 = 0;
         g_UIPanelTasks[16].pos.vx        = D_80148598;
@@ -664,11 +664,11 @@ MATCH void Battle_InitItemPanel(void) {
     panel->drawn_cursor = GAME_NONE;
     panel->type         = 2;
     panel->pos.vx       = -0xAA;
-    panel->group        = D_801454FD;
+    panel->group        = g_BattleItemCategory;
     panel->message_id   = 0;
     panel->pos.vy       = 0x3F;
-    panel->group_first  = D_801454FE;
-    panel->group_cursor = D_801454FF;
+    panel->group_first  = g_BattleItemPage;
+    panel->group_cursor = g_BattleItemCursor;
     panel += 3;
     panel->active = 0;
     panel->panel  = 8;
@@ -768,10 +768,12 @@ MATCH void Battle_ClearMenuPanels(void) {
 }
 
 /* D_800B448C */
+PORT(const)
 Callback g_BattleEquipItemModeHandlers[BATTLE_EQUIP_ITEM_MODE_COUNT] = {
     Battle_SetEquipTarget, Battle_SelectEquipEnemyTarget, Battle_SelectEquipPartyTarget, Battle_ConfirmEquipItem,
     Battle_CancelEquipItem};
 /* D_800B44A0 */
+PORT(const)
 Callback g_BattleEquipCommandModeHandlers[BATTLE_EQUIP_COMMAND_MODE_COUNT] = {
     Battle_SetItemCommandTarget, Battle_ToggleEquipTargetSide, Battle_ConfirmEquipItem, Battle_CancelEquipItem};
 /* D_800B44B0 */

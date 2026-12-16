@@ -19,14 +19,14 @@ enum {
     SCENA12_TRIGGER_CELLS_COUNT         = 20,
 };
 
-FAKE_ALIAS_DECL(u8 D_80146865);
-FAKE_ALIAS_DECL(u8 D_80146866);
-FAKE_ALIAS_DECL(u8 D_80146867);
+FAKE_ALIAS_DECL(u8 g_ScriptVar1);
+FAKE_ALIAS_DECL(u8 g_ScriptVar2);
+FAKE_ALIAS_DECL(u8 g_ScriptVar3);
 /* D_80147B28 declared in sys/actor.h. */
 
 /* D_801FD178 */
 /* D_801FD190 */
-extern Callback g_SceneCounterStepHandlers[SCENA12_COUNTER_STEP_HANDLERS_COUNT];
+extern PORT(const) Callback g_SceneCounterStepHandlers[SCENA12_COUNTER_STEP_HANDLERS_COUNT];
 /* D_801FD1EC */
 
 /* D_801F6C04 */
@@ -118,10 +118,10 @@ void Scene_RemovePeco(void);
 void Scene_RemoveMomo(void);
 void Scene_RemoveAdultNina(void);
 
-void            Scene_JoinMomoWithGarr(void);
+void Scene_JoinMomoWithGarr(void);
 /* D_801FD24C */
-extern Callback g_Scenario12RunHandlers[SCENARIO_12_RUN_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario12RunHandlers[SCENARIO_12_RUN_HANDLER_COUNT];
 /* D_801FD274 */
-extern Callback g_Scenario12DispatchHandlers[SCENARIO_12_DISPATCH_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario12DispatchHandlers[SCENARIO_12_DISPATCH_HANDLER_COUNT];
 
 #endif

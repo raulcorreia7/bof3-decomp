@@ -131,8 +131,7 @@ extern u16 g_SndBGMCueLevel;
 
 /* D_80143F44 */
 extern u8 g_SysResetHoldFrames;
-FAKE_ALIAS_DECL(u8 D_801448D8);
-FAKE_ALIAS_DECL(s8 D_801448E9);
+FAKE_ALIAS_DECL(u8 g_SaveBlockBytes);
 /* D_801448EB */
 FAKE_ALIAS_DECL(s8 g_SceneEventMode);
 /* D_801448EC */
@@ -143,12 +142,12 @@ FAKE_ALIAS_DECL(u8 g_SceneEventSelection);
 FAKE_ALIAS_DECL(volatile u8 g_SndMono);
 /* D_80144952 */
 FAKE_ALIAS_DECL(u8 g_WindowStyle);
-FAKE_ALIAS_DECL(u8 D_80144955);
+FAKE_ALIAS_DECL(u8 g_BattlePanelOff);
 /* D_80144E98 */
 FAKE_ALIAS_DECL(u8 g_Scenario2Flags[SCENE_FLAG_ROW_BYTES]);
 /* 0x80145xxx: pad state, shared text buffer and field words. */
 /* g_SaveData.return_point.area_id as a scalar. */
-FAKE_ALIAS_DECL(u8 D_801454F2);
+FAKE_ALIAS_DECL(u8 g_WorldBannerState);
 struct AreaActorDef;
 /* D_801459F4 */
 FAKE_ALIAS_DECL(struct AreaActorDef* g_SceneActorDefs);
@@ -171,10 +170,10 @@ FAKE_ALIAS_DECL(s32 g_SysCardSoftwareIoEvent);
 FAKE_ALIAS_DECL(s32 g_SysCardSoftwareTimeoutEvent);
 /* D_80145E1C */
 FAKE_ALIAS_DECL(s32 g_SysCardSoftwareNewEvent);
-FAKE_ALIAS_DECL(u8 D_80144EA0[SCENE_FLAG_ROW_BYTES]);
-FAKE_ALIAS_DECL(u8 D_80144EA8[SCENE_FLAG_ROW_BYTES]);
-FAKE_ALIAS_DECL(u8 D_80144F5E);
-FAKE_ALIAS_DECL(u8 D_801454EC);
+FAKE_ALIAS_DECL(u8 g_Scenario3Flags[SCENE_FLAG_ROW_BYTES]);
+FAKE_ALIAS_DECL(u8 g_Scenario4Flags[SCENE_FLAG_ROW_BYTES]);
+FAKE_ALIAS_DECL(u8 g_PartyBattleOrderSlot1);
+FAKE_ALIAS_DECL(u8 g_FishingRank);
 /* D_801455C0 */
 FAKE_ALIAS_DECL(u16 g_FairyVisitedAreaId);
 /* D_801457A9 */
@@ -183,7 +182,6 @@ FAKE_ALIAS_DECL(u8 g_FairyRoomSubtypes[FAIRY_ROOM_BYTES]);
 FAKE_ALIAS_DECL(u8 g_FairyRoomStyles[FAIRY_ROOM_BYTES]);
 /* D_801457AB */
 FAKE_ALIAS_DECL(u8 g_FairyRoomLevels[FAIRY_ROOM_BYTES]);
-FAKE_ALIAS_DECL(u8 D_801457AB[FAIRY_ROOM_BYTES]);
 /* D_801457AC */
 FAKE_ALIAS_DECL(s32 g_FairyRoomTimers);
 /* D_801457E8 */
@@ -201,8 +199,8 @@ extern u8 g_FairyVillagePendingQueueCount;
 /* D_80145E5D */
 extern u8 g_FairyVillageUpdateCount;
 /* 0x80146xxx-0x80149xxx: UI buffers, area queries and shared tables. */
-FAKE_ALIAS_DECL(u16 D_8014625C);
-FAKE_ALIAS_DECL(u8 D_8014626D);
+FAKE_ALIAS_DECL(u16 g_GameInput);
+FAKE_ALIAS_DECL(u8 g_GameIndicatorMode);
 /* FAKE: g_Battle.choose_ending_hook as a global of its own; the sites that use it match only with a separate symbol. */
 FAKE_ALIAS_DECL(Callback g_BattleChooseEndingHook);
 /* g_EncounterEnemies */
@@ -232,16 +230,16 @@ FAKE_ALIAS_DECL(s16 D_80148358);
 FAKE_ALIAS_DECL(s16 D_8014835A);
 FAKE_ALIAS_DECL(u8 D_8014835C);
 FAKE_ALIAS_DECL(u8 D_8014835E);
-FAKE_ALIAS_DECL(s16 D_8014837C);
-FAKE_ALIAS_DECL(s16 D_8014837E);
+FAKE_ALIAS_DECL(s16 g_MenuCommandPanelX);
+FAKE_ALIAS_DECL(s16 g_MenuCommandPanelY);
 FAKE_ALIAS_DECL(u8 D_801483C0);
 FAKE_ALIAS_DECL(s16 D_80148574);
 FAKE_ALIAS_DECL(u8 D_80148578);
 FAKE_ALIAS_DECL(u8 D_80148579);
-FAKE_ALIAS_DECL(u8 D_8014857A);
-FAKE_ALIAS_DECL(u8 D_8014857B);
-FAKE_ALIAS_DECL(u8 D_8014857C);
-FAKE_ALIAS_DECL(u8 D_8014857D);
+FAKE_ALIAS_DECL(u8 g_UIChoicePanelGroup);
+FAKE_ALIAS_DECL(u8 g_StartAbilityType);
+FAKE_ALIAS_DECL(u8 g_StartAbilityCursor);
+FAKE_ALIAS_DECL(u8 g_StartAbilityMark);
 FAKE_ALIAS_DECL(s16 D_80148580);
 /* D_8014859F */
 FAKE_ALIAS_DECL(u8 g_BattleListCursor);
@@ -251,7 +249,7 @@ FAKE_ALIAS_DECL(volatile u8 g_BattlePanelMode);
 FAKE_ALIAS_DECL(u8 g_BattleEquipSlot);
 /* D_801485C8 */
 FAKE_ALIAS_DECL(s16 g_BattleTargetCursorCol);
-FAKE_ALIAS_DECL(volatile u8 D_801485DC);
+FAKE_ALIAS_DECL(volatile u8 g_UICursorFrameActive);
 FAKE_ALIAS_DECL(volatile u16 D_801485E0);
 FAKE_ALIAS_DECL(volatile u16 D_801485E2);
 FAKE_ALIAS_DECL(volatile u8 D_8014862E);

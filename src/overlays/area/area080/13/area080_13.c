@@ -30,7 +30,7 @@ MATCH void Area_ContestRingStart(void) {
     AreaRing* ring;
 
     work = SELF(Actor);
-    WorldPos_Copy(&work->pos, &D_80146954);
+    WorldPos_Copy(&work->pos, &g_ActorSlot1Pos);
 
     ring              = AREA_WORK_AS(AreaRing);
     s_AreaContestRing = ring;
@@ -102,7 +102,7 @@ MATCH static void Area_ContestRingWiden(void) {
 MATCH static void Area_ContestRingFollow(void) {
     u8 remaining;
 
-    setVector(&s_AreaContestRing->center, D_80146954.x.fixed, D_80146954.y.fixed, D_80146954.z.fixed);
+    setVector(&s_AreaContestRing->center, g_ActorSlot1Pos.x.fixed, g_ActorSlot1Pos.y.fixed, g_ActorSlot1Pos.z.fixed);
     Area_ProjectRing(s_AreaContestRing);
     Area_ContestRingDraw(s_AreaContestRing);
     Area_ContestRingDrawCone(s_AreaContestRing);
@@ -413,6 +413,7 @@ MATCH static void Area_AnswerPickScript3(void) {
 #include "overlays/area/shared/Area_ActorSpawn.inc.c"
 
 /* D_801F3DAC */
+PORT(const)
 Callback g_AreaContestGarrRingModeHandlers[AREA080_RING_MODE_COUNT] = {Area_ContestRingStart,  Area_ContestRingFadeIn,
                                                                        Area_ContestRingSparks, Area_ContestRingWiden,
                                                                        Area_ContestRingFollow, Area_ContestRingFadeOut};
@@ -571,6 +572,7 @@ u8 g_AreaCameraScript0[AREA080_CAMERASCRIPT0_SIZE] = {
 
 u8* g_AreaCameraScripts[AREA080_CAMERASCRIPTS_SIZE] = {g_AreaCameraScript0};
 
+PORT(const)
 Callback g_AreaSteps[AREA080_STEPS_SIZE] = {
     Area_AnswerPickMessageScript, Area_AnswerPickScript2,  Area_AnswerPickScript3, Area_SubCameraOffsetY20,
     Area_AddCameraOffsetY20,      Area_ResetCameraOffsetY, Area_ActorSpawn};

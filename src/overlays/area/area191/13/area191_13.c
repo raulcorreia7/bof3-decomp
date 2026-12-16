@@ -46,9 +46,11 @@ MATCH static void Area_DesertCampTintUpdate(void) {
     SYS_DISPATCH_BYTE(g_AreaDesertCampTintModeHandlers, SELF(Actor)->header.mode);
 }
 
+#define AREA_DESERT_CAMP_TINT_TICKS 60
+
 /* func_801F2CC4 */
 MATCH static void Area_DesertCampTintStart(void) {
-    ACTOR_INIT_SCREEN_FADE(60);
+    ACTOR_INIT_SCREEN_FADE(AREA_DESERT_CAMP_TINT_TICKS);
 }
 
 /* func_801F2D00 */
@@ -277,9 +279,9 @@ MATCH void Area_BreakCampEvent(void) {
                 do {
                     g_SaveData.scene_event.step = 0xA;
                 } while (0);
-                counter                 = D_80144F56;
+                counter                 = g_DesertDays;
                 flag                    = &g_ScenarioState.flags_01;
-                D_80144F54              = 0;
+                g_DesertClock           = 0;
                 g_AreaDesertThirstSteps = 0;
                 {
                     s32 write_value;
@@ -291,8 +293,8 @@ MATCH void Area_BreakCampEvent(void) {
                 }
                 counter++;
                 flag_value |= 1;
-                D_80144F56 = counter;
-                *flag      = flag_value;
+                g_DesertDays = counter;
+                *flag        = flag_value;
             }
             break;
         case 10:
@@ -408,7 +410,7 @@ MATCH static void Area_DesertCampHealAndSyncParty(void) {
     count = 0;
     if ((s16)g_Game.party_size > 0) {
         src_base  = g_SaveData.characters;
-        dest_base = D_80145F04;
+        dest_base = g_BattlePartyCharacters;
         dest_off  = 0;
         do {
             /* kept: D_80145F04 is g_Game.members[0].chr; the member form and the offset-first sum change the bytes. */
@@ -432,21 +434,22 @@ MATCH void Area_DesertCampAdvanceDayOnFlag(void) {
         /* FAKE: Retail keeps the scene flag byte in a0 through the delay slot. */
         FAKE_REG(u8, flag_value, "a0");
 
-        counter                  = D_80144F56;
+        counter                  = g_DesertDays;
         flag                     = &g_ScenarioState.flags_01;
-        D_80144F54               = 0;
+        g_DesertClock            = 0;
         g_AreaDesertThirstSteps  = 0;
         g_AreaDesertDrainCounter = 0;
         flag_value               = *flag;
         counter                  = counter + 1;
         flag_value |= 1;
-        D_80144F56 = counter;
-        *flag      = flag_value;
+        g_DesertDays = counter;
+        *flag        = flag_value;
         Actor_Clear();
     }
 }
 
 /* D_801F3C54 */
+PORT(const)
 Callback g_AreaDesertCampTintModeHandlers[AREA191_DESERT_CAMP_TINT_MODE_HANDLERS_COUNT] = {
     Area_DesertCampTintStart, Area_DesertCampTintBrighten, Area_DesertCampTintWaitMessage, Area_DrawScreenTintOp};
 
@@ -574,6 +577,7 @@ u8* g_AreaSetupLists[AREA191_SETUP_LISTS_COUNT] = {g_AreaSetupChain0, g_AreaSetu
                                                    g_AreaSetupChain3, g_AreaSetupChain4, g_AreaSetupChain5,
                                                    g_AreaSetupChain6};
 
+PORT(const)
 Callback g_AreaSteps[AREA191_STEPS_COUNT] = {
     Area_AnswerSelectMessage, Area_SceneResumeAfterMessage, Area_AnswerPickRecordPair,
     Area_AnswerCampMessage,   Area_RunSelectEventStep,      Area_AnswerBreakCamp,
@@ -611,6 +615,7 @@ ScriptSelectorSpec g_AreaDesertCampFirstAnswerArgs[AREA191_ANSWER_COUNT] ALIGNED
 };
 
 /* D_801F41DC */
+PORT(const)
 Callback g_AreaDesertCampPulseStepHandlers[AREA191_DESERT_CAMP_PULSE_STEP_HANDLERS_COUNT] = {
     Area_DesertCampPulseStart, Area_DesertCampPulseGrow, Area_DesertCampPulseShrink};
 

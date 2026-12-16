@@ -19,10 +19,10 @@ enum {
     SCENA01_CAMERA_WORK_BYTES          = 48,
 };
 
-FAKE_ALIAS_DECL(u8 D_80144E90[SCENA01_FLAG_ALIAS_BYTES]);
-FAKE_ALIAS_DECL(u8 D_80145004[SCENA01_CHEST_ALIAS_BYTES]);
+FAKE_ALIAS_DECL(u8 g_Scenario1Flags[SCENA01_FLAG_ALIAS_BYTES]);
+FAKE_ALIAS_DECL(u8 g_ChestFlags[SCENA01_CHEST_ALIAS_BYTES]);
 
-FAKE_ALIAS_DECL(u8 D_80146871);
+FAKE_ALIAS_DECL(u8 g_ScenarioFlags);
 
 /* g_SceneModeTasks */
 /* D_801FE26C */
@@ -106,8 +106,8 @@ void                    Scene_RunFrame(void);
 extern ScenarioHandlers g_Scenario01Handlers;
 
 /* D_801FE364 */
-extern Callback g_Scenario01RunHandlers[SCENARIO_01_RUN_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario01RunHandlers[SCENARIO_01_RUN_HANDLER_COUNT];
 /* D_801FE370 */
-extern Callback g_Scenario01DispatchHandlers[SCENARIO_01_DISPATCH_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario01DispatchHandlers[SCENARIO_01_DISPATCH_HANDLER_COUNT];
 
 #endif

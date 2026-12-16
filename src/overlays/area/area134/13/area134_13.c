@@ -305,7 +305,7 @@ MATCH static void Area_Row1AdvanceMode3(void) {
 MATCH static void Area_Row1TestCaughtMode4(void) {
     Actor* work;
 
-    AREA_SET_MODE_OR_END(&D_80146920, D_80146954.x.fixed, 4);
+    AREA_SET_MODE_OR_END(&g_ActorSlot1, g_ActorSlot1Pos.x.fixed, 4);
 }
 
 /* func_801F37C4 */
@@ -321,7 +321,7 @@ MATCH static void Area_Row1AdvanceMode5(void) {
 MATCH static void Area_Row1TestCaughtMode6(void) {
     Actor* work;
 
-    AREA_SET_MODE_OR_END(&D_80146920, D_80146954.x.fixed, 6);
+    AREA_SET_MODE_OR_END(&g_ActorSlot1, g_ActorSlot1Pos.x.fixed, 6);
 }
 
 /* func_801F3898 */
@@ -337,7 +337,7 @@ MATCH static void Area_Row1AdvanceMode7(void) {
 MATCH static void Area_Row1TestCaughtMode8(void) {
     Actor* work;
 
-    AREA_SET_MODE_OR_END(&D_80146920, D_80146954.x.fixed, 8);
+    AREA_SET_MODE_OR_END(&g_ActorSlot1, g_ActorSlot1Pos.x.fixed, 8);
 }
 
 /* func_801F396C */
@@ -353,7 +353,7 @@ MATCH static void Area_Row1AdvanceMode9(void) {
 MATCH static void Area_Row1TestCaughtMode10(void) {
     Actor* work;
 
-    AREA_SET_MODE_OR_END(&D_80146920, D_80146954.x.fixed, 0xA);
+    AREA_SET_MODE_OR_END(&g_ActorSlot1, g_ActorSlot1Pos.x.fixed, 0xA);
 }
 
 /* func_801F3A40 */
@@ -369,7 +369,7 @@ MATCH static void Area_Row1AdvanceMode11(void) {
 MATCH static void Area_Row1TestCaughtMode12(void) {
     Actor* work;
 
-    AREA_SET_MODE_OR_END(&D_80146920, D_80146954.x.fixed, 0xC);
+    AREA_SET_MODE_OR_END(&g_ActorSlot1, g_ActorSlot1Pos.x.fixed, 0xC);
 }
 
 /* func_801F3B14 */
@@ -497,7 +497,7 @@ MATCH static void Area_Row1CaughtLeader(void) {
     s32    edge;
 
     work         = SELF(Actor);
-    address      = D_801468BC;
+    address      = g_ActorPosBytes;
     edge_address = address;
     edge         = edge_address[0];
     SELF_SET(g_Actors);
@@ -534,8 +534,8 @@ MATCH static void Area_ChaserRollWatch(void) {
         Actor_Clear();
     }
     actor          = SELF(Actor);
-    g_Game.current = (PartyMember*)&D_80146110;
-    SELF_SET(&D_80146110);
+    g_Game.current = (PartyMember*)&g_PartyMember2Flags;
+    SELF_SET(&g_PartyMember2Flags);
     if (g_Game.members[2].pos.x.fixed > 0x33FFFF) {
         *state                   = 0xFF;
         g_ScriptVars[2]          = 0;
@@ -562,8 +562,8 @@ MATCH static void Area_ChaserWatchInput(void) {
         Actor_Clear();
     }
     actor          = SELF(Actor);
-    g_Game.current = (PartyMember*)&D_80146110;
-    SELF_SET(&D_80146110);
+    g_Game.current = (PartyMember*)&g_PartyMember2Flags;
+    SELF_SET(&g_PartyMember2Flags);
     if (g_Game.members[2].pos.x.fixed > 0x33FFFF) {
         *state                   = 0xFF;
         g_ScriptVars[2]          = 0;
@@ -602,8 +602,8 @@ MATCH static void Area_ChaserPauseWait(void) {
         Actor_Clear();
     }
     actor          = SELF(Actor);
-    g_Game.current = (PartyMember*)&D_80146110;
-    SELF_SET(&D_80146110);
+    g_Game.current = (PartyMember*)&g_PartyMember2Flags;
+    SELF_SET(&g_PartyMember2Flags);
     if (g_Game.members[2].pos.x.fixed > 0x33FFFF) {
         *state                   = 0xFF;
         g_ScriptVars[2]          = 0;
@@ -934,6 +934,7 @@ u8 g_AreaBlackShipAmmoniteChaserRolls[AREA134_CHASER_ROLL_COUNT] = {
     0x1E, 0x1E, 0x3C, 0x3C, 0x3C, 0x3C, 0x1E, 0x1E, 0x1E, 0x3C, 0x3C, 0x3C, 0x28, 0x28, 0x28, 0x28};
 
 /* D_801F5744 */
+PORT(const)
 Callback g_AreaModeHandlers[AREA134_MODE_HANDLER_COUNT] = {Area_BlackShipAmmoniteEnterMode1,
                                                            Area_Row0StepSceneModes,
                                                            Area_Row0AdvanceMode3,
@@ -959,6 +960,7 @@ Callback g_AreaModeHandlers[AREA134_MODE_HANDLER_COUNT] = {Area_BlackShipAmmonit
                                                            Area_ChaserResolveEscape,
                                                            Area_Row0CaughtLeader};
 /* D_801F57A4 */
+PORT(const)
 Callback g_AreaBlackShipAmmoniteRow1ModeHandlers[AREA134_ROW1_MODE_HANDLER_COUNT] = {
     Area_BlackShipAmmoniteRow1EnterMode1,
     Area_Row1StepSceneModes,
@@ -985,6 +987,7 @@ Callback g_AreaBlackShipAmmoniteRow1ModeHandlers[AREA134_ROW1_MODE_HANDLER_COUNT
     Area_Row1ClearActor2,
     Area_Row1CaughtLeader};
 /* D_801F5804 */
+PORT(const)
 Callback g_AreaBlackShipAmmoniteChaserModeHandlers[AREA134_CHASER_MODE_HANDLER_COUNT] = {
     Area_WaitPressRight, Area_ChaserRollWatch, Area_ChaserWatchInput, Area_ChaserPauseWait, Area_ChaserClearActor};
 
@@ -992,11 +995,14 @@ Callback g_AreaBlackShipAmmoniteChaserModeHandlers[AREA134_CHASER_MODE_HANDLER_C
 s32 g_AreaBlackShipAmmoniteQuadEmitterCount = 0;
 
 /* D_801F581C */
+PORT(const)
 Callback g_AreaBlackShipAmmoniteQuadEmitterModeHandlers[AREA134_QUAD_EMITTER_MODE_COUNT] = {
     Area_QuadEmitterInit, Area_QuadEmitterRun, Area_QuadEmitterEnd};
 /* D_801F5828 */
+PORT(const)
 Callback g_AreaBlackShipAmmoniteRingModeHandlers[AREA134_RING_MODE_HANDLER_COUNT] = {
     Area_ZubloRingStart, Area_ZubloRingGrow, Area_ZubloRingFade, Area_ZubloRingClearActor};
 /* D_801F5838 */
+PORT(const)
 Callback g_AreaBlackShipAmmoniteSpinModeHandlers[AREA134_SPIN_MODE_HANDLER_COUNT] = {
     Area_BlackShipAmmoniteSeedVelocity, Area_TurnSpinEffect, Area_AmmoniteClearActor, Area_AmmoniteClearActor2};

@@ -5990,10 +5990,10 @@ MATCH void Fishing_SpawnFish(void) {
  * 0x5F. */
 /* func_801DE4AC */
 MATCH static void Fishing_UpdateFish(void) {
-    Callback* table;
-    s32       i;
-    s32       off;
-    s32       base;
+    PORT(const) Callback* table;
+    s32                   i;
+    s32                   off;
+    s32                   base;
 
     i     = 0;
     table = g_FishingFishStepHandlers;
@@ -7253,8 +7253,8 @@ MATCH static void Fishing_DrawRank(s16 x, s16 y) {
         index++;
     }
 
-    record     = &icons.records[index];
-    D_801454EC = index;
+    record        = &icons.records[index];
+    g_FishingRank = index;
     Fishing_DrawSprite(record->icon, GFX_LAYER_UI, (x + 29), (y + 29));
     if (record->first != 0) {
         Fishing_DrawSprite(72, GFX_LAYER_UI, (record->offset + 29 + x), (y + 33));

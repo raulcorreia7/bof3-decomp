@@ -102,8 +102,8 @@ MATCH static void Area_HugeSlugShakeNudgeY(void) {
 
     i    = 0;
     work = SELF(Actor);
-    SELF_SET(&D_80146920);
-    actor = &D_80146920;
+    SELF_SET(&g_ActorSlot1);
+    actor = &g_ActorSlot1;
     do {
         actor->pos.y.fixed += 0x400;
         i++;
@@ -134,8 +134,8 @@ MATCH static void Area_HugeSlugShakeBackY(void) {
 
     i    = 0;
     work = SELF(Actor);
-    SELF_SET(&D_80146920);
-    actor = &D_80146920;
+    SELF_SET(&g_ActorSlot1);
+    actor = &g_ActorSlot1;
     do {
         actor->pos.y.fixed -= 0x400;
         i++;
@@ -153,8 +153,8 @@ MATCH static void Area_HugeSlugShakeNudgeX(void) {
 
     i    = 0;
     work = SELF(Actor);
-    SELF_SET(&D_80146920);
-    actor = &D_80146920;
+    SELF_SET(&g_ActorSlot1);
+    actor = &g_ActorSlot1;
     do {
         actor->pos.x.fixed += 0x400;
         i++;
@@ -185,8 +185,8 @@ MATCH static void Area_HugeSlugShakeBackX(void) {
 
     i    = 0;
     work = SELF(Actor);
-    SELF_SET(&D_80146920);
-    actor = &D_80146920;
+    SELF_SET(&g_ActorSlot1);
+    actor = &g_ActorSlot1;
     do {
         actor->pos.x.fixed -= 0x400;
         i++;
@@ -220,7 +220,7 @@ MATCH static void Area_HugeSlugSlideStart(void) {
     s16 screen_y_offset;
 
     SELF(Actor)->screen_y = 0;
-    if (SYS_TestFlag(D_80144ED0, 0x0F) == 0) {
+    if (SYS_TestFlag(g_Scenario9Flags, 0x0F) == 0) {
         bundle                                 = (u8*)AREA_MAP_BUNDLE;
         g_AreaCellCodes[bundle[0] * 62 + 0x41] = 0x52;
         g_AreaCellCodes[bundle[0] * 63 + 0x41] = 0x52;
@@ -640,20 +640,24 @@ MATCH static void Area_AnswerPickScript(void) {
 u8 g_AreaHugeSlugRandomModes[AREA119_HUGE_SLUG_RANDOM_MODES_BYTES] = {1, 4, 4, 1, 1, 4, 4, 1};
 
 /* D_801F45CC */
+PORT(const)
 Callback g_AreaHugeSlugShakeModeHandlers[AREA119_HUGE_SLUG_SHAKE_MODE_HANDLERS_COUNT] = {
     Area_PickRandomMode,      Area_HugeSlugShakeNudgeY, Area_HugeSlugShakeHoldY, Area_HugeSlugShakeBackY,
     Area_HugeSlugShakeNudgeX, Area_HugeSlugShakeHoldX,  Area_HugeSlugShakeBackX, Area_HugeSlugShakeRepeat};
 
 /* D_801F45EC */
+PORT(const)
 Callback g_AreaHugeSlugSlideStepHandlers[AREA119_HUGE_SLUG_SLIDE_STEP_HANDLERS_COUNT] = {
     Area_HugeSlugSlideStart, Area_HugeSlugSlideWait, Area_HugeSlugSlideOut,
     Area_HugeSlugSlideHold,  Area_HugeSlugSlideIn,   Area_HugeSlugSlideWaitFlag};
 
 /* D_801F4604 */
+PORT(const)
 Callback g_AreaHugeSlugRaysStepHandlers[AREA119_HUGE_SLUG_RAYS_STEP_HANDLERS_COUNT] = {Area_HugeSlugRaysWait,
                                                                                        Area_HugeSlugRaysStep};
 
 /* D_801F460C */
+PORT(const)
 Callback g_AreaHugeSlugSpawnStepHandlers[AREA119_HUGE_SLUG_SPAWN_STEP_HANDLERS_COUNT] = {Area_HugeSlugSpawnStart,
                                                                                          Area_HugeSlugSpawnStep};
 
@@ -670,6 +674,7 @@ Vec2U16 g_AreaHugeSlugSpawnCoords[AREA119_HUGE_SLUG_SPAWN_COORDS_COUNT] = {
 };
 
 /* D_801F4634 */
+PORT(const)
 Callback g_AreaHugeSlugColumnStepHandlers[AREA119_HUGE_SLUG_COLUMN_STEP_HANDLERS_COUNT] = {
     Area_HugeSlugColumnStart, Area_DrawTimedStep, Area_HugeSlugColumnHold, Area_HugeSlugColumnFade};
 
@@ -948,6 +953,7 @@ u8 g_AreaSetupChain2[AREA119_SETUP_CHAIN_2_BYTES] = {208, 0, 0, 32, 208, 8, 128,
 
 u8* g_AreaSetupLists[AREA119_SETUP_LISTS_COUNT] = {g_AreaSetupChain0, g_AreaSetupChain1, g_AreaSetupChain2};
 
+PORT(const)
 Callback g_AreaSteps[AREA119_STEPS_COUNT] = {
     Area_AnswerPickScript,        Area_ClaimPartySlot0Type1, Area_AddCameraOffsetY2,    Area_SubCameraOffsetY2,
     Area_ResetCameraOffsetY,      Area_ClaimPartySlot0Type4, Area_ClaimSlot0Alt,        Area_ClaimPartySlot1Type1,

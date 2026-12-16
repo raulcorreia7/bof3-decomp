@@ -280,7 +280,7 @@ MATCH void Area_LiftRideInit(void) {
     s32 x;
 
     if (g_GameArea.last_area_id == AREA_ID_CAER_XHAN_LIFT_AREA) {
-        D_80147A8E += 22;
+        g_AreaFocusCellX += 22;
         y = g_AreaFocus.y.fixed;
         /* FAKE: keeps the focus x load after the integer-half store; pure C differs in 11 rows. */
         FAKE_BARRIER();
@@ -306,5 +306,6 @@ MATCH void Area_LiftRideInit(void) {
 }
 
 /* D_801F4580 */
+PORT(const)
 Callback g_AreaSubStepHandlers[AREA149_SUB_STEP_HANDLERS_COUNT] = {Area_LiftRidePhase0, Area_LiftRidePhase1,
                                                                    Area_LiftRidePhase2, Area_LiftRidePhase3};

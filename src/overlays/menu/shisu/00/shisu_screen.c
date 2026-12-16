@@ -57,8 +57,8 @@ MATCH void Shisu_FadeInWait(void) {
     if (WINDOW_EFFECT_IDLE()) {
         u8* step = &g_MenuStep.step;
 
-        g_MenuStep.sub_step = 0;
-        D_80148364          = 0x2B;
+        g_MenuStep.sub_step    = 0;
+        g_ShisuHeaderMessageId = 0x2B;
         *step += 1;
     }
 }
@@ -108,17 +108,17 @@ MATCH void Shisu_End(void) {
         if (g_ShisuDishScore >= 0x33) {
             g_ScriptVars[3] = 2;
             if (g_ShisuDishScore < 0x5A) {
-                D_80144E5E = 0;
+                g_ShisuDishRank = 0;
             } else if (g_ShisuDishScore < 0x78) {
-                D_80144E5E = 1;
+                g_ShisuDishRank = 1;
             } else if (g_ShisuDishScore < 0x96) {
-                D_80144E5E = 2;
+                g_ShisuDishRank = 2;
             } else if (g_ShisuDishScore < 0xAA) {
-                D_80144E5E = 3;
+                g_ShisuDishRank = 3;
             } else if (g_ShisuDishScore < 0xB4) {
-                D_80144E5E = 4;
+                g_ShisuDishRank = 4;
             } else {
-                D_80144E5E = 5;
+                g_ShisuDishRank = 5;
             }
         } else {
             g_ScriptVars[3] = 1;
@@ -153,15 +153,15 @@ MATCH void Shisu_RunCommandMenu(void) {
     if (buttons & (PADLright | PADLleft)) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
         g_ShisuIngredients.command ^= 1;
-        D_80148364 = g_ShisuIngredients.command + 0x2B;
+        g_ShisuHeaderMessageId = g_ShisuIngredients.command + 0x2B;
     } else if (buttons & PADLup) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
-        D_80148364                = 0x2A;
+        g_ShisuHeaderMessageId    = 0x2A;
         g_ShisuIngredients.cursor = 3;
         g_MenuStep.sub_step++;
     } else if (buttons & PADLdown) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
-        D_80148364                = 0x2A;
+        g_ShisuHeaderMessageId    = 0x2A;
         g_ShisuIngredients.cursor = 0;
         g_MenuStep.sub_step++;
     } else if (*input & g_InputMasks[MENU_INPUT_CONFIRM]) {
@@ -176,7 +176,7 @@ MATCH void Shisu_RunCommandMenu(void) {
                     g_MenuStep.state = g_MenuStep.state; /* FAKE: retail reloads and stores state. */
                 } else {
                     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
-                    D_80148364 = 0x31;
+                    g_ShisuHeaderMessageId = 0x31;
                 }
             } else {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
@@ -196,8 +196,8 @@ MATCH void Shisu_RunCommandMenu(void) {
     }
 
     g_UIPanelTasks[0].active = 1;
-    D_80148334               = D_8014837C + g_ShisuIngredients.command * 48;
-    g_UIPanelTasks[0].pos.vy = D_8014837E + 4;
+    g_MenuHeaderPanelX       = g_MenuCommandPanelX + g_ShisuIngredients.command * 48;
+    g_UIPanelTasks[0].pos.vy = g_MenuCommandPanelY + 4;
     if (g_ShisuIngredients.rounds != 0) {
         g_ShisuToppingActor.pos.z.fixed = g_ShisuBaseActor.pos.z.fixed + g_ShisuBaseActor.scale.x * 0xA00;
     }
@@ -214,14 +214,14 @@ MATCH void Shisu_RunIngredientMenu(void) {
     input   = &g_PadStates[0].pressed;
     buttons = INPUT_REPEATED(*input, PADLup | PADLdown);
     if (*input != 0) {
-        D_80148364 = 0x2A;
+        g_ShisuHeaderMessageId = 0x2A;
     }
     if (buttons & PADLup) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
         g_ShisuIngredients.cursor--;
         if ((s8)g_ShisuIngredients.cursor < 0) {
             g_ShisuIngredients.cursor = 0xFF;
-            D_80148364                = g_ShisuIngredients.command + 0x2B;
+            g_ShisuHeaderMessageId    = g_ShisuIngredients.command + 0x2B;
             g_MenuStep.sub_step--;
         }
     } else if (buttons & PADLdown) {
@@ -229,7 +229,7 @@ MATCH void Shisu_RunIngredientMenu(void) {
         g_ShisuIngredients.cursor++;
         if (g_ShisuIngredients.cursor >= 4) {
             g_ShisuIngredients.cursor = 0xFF;
-            D_80148364                = g_ShisuIngredients.command + 0x2B;
+            g_ShisuHeaderMessageId    = g_ShisuIngredients.command + 0x2B;
             g_MenuStep.sub_step--;
         }
     } else {
@@ -238,7 +238,7 @@ MATCH void Shisu_RunIngredientMenu(void) {
             switch (g_ShisuIngredients.cursor) {
                 case 0:
                     if (g_ShisuIngredients.held[0] == 0) {
-                        D_80148364 = 0x2E;
+                        g_ShisuHeaderMessageId = 0x2E;
                         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
                     } else if (g_ShisuIngredients.used[0] == 0) {
                         g_ShisuToppingActor.header.mode = 1;
@@ -246,13 +246,13 @@ MATCH void Shisu_RunIngredientMenu(void) {
                         g_ShisuIngredients.held[0]--;
                         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
                     } else {
-                        D_80148364 = 0x2D;
+                        g_ShisuHeaderMessageId = 0x2D;
                         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
                     }
                     break;
                 case 1:
                     if (g_ShisuIngredients.held[1] == 0) {
-                        D_80148364 = 0x2E;
+                        g_ShisuHeaderMessageId = 0x2E;
                         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
                     } else if (g_ShisuIngredients.used[1] < 20) {
                         if (g_ShisuIngredients.used[1] == 0) {
@@ -262,43 +262,43 @@ MATCH void Shisu_RunIngredientMenu(void) {
                         g_ShisuIngredients.held[1]--;
                         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
                     } else {
-                        D_80148364 = 0x2D;
+                        g_ShisuHeaderMessageId = 0x2D;
                         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
                     }
                     break;
                 case 2:
                     if (g_ShisuIngredients.used[1] != 0) {
                         if (g_ShisuIngredients.held[2] == 0) {
-                            D_80148364 = 0x2E;
+                            g_ShisuHeaderMessageId = 0x2E;
                             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
                         } else if (g_ShisuIngredients.used[2] < 20) {
                             g_ShisuIngredients.used[2]++;
                             g_ShisuIngredients.held[2]--;
                             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
                         } else {
-                            D_80148364 = 0x2D;
+                            g_ShisuHeaderMessageId = 0x2D;
                             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
                         }
                     } else {
-                        D_80148364 = 0x2F;
+                        g_ShisuHeaderMessageId = 0x2F;
                         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
                     }
                     break;
                 case 3:
                     if (g_ShisuIngredients.used[0] != 0) {
                         if (g_ShisuIngredients.held[3] == 0) {
-                            D_80148364 = 0x2E;
+                            g_ShisuHeaderMessageId = 0x2E;
                             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
                         } else if (g_ShisuIngredients.used[3] < 20) {
                             g_ShisuIngredients.used[3]++;
                             g_ShisuIngredients.held[3]--;
                             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
                         } else {
-                            D_80148364 = 0x2D;
+                            g_ShisuHeaderMessageId = 0x2D;
                             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
                         }
                     } else {
-                        D_80148364 = 0x30;
+                        g_ShisuHeaderMessageId = 0x30;
                         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
                     }
                     break;
@@ -495,7 +495,7 @@ MATCH static void Shisu_ClosePanels(void) {
 
 /* func_801D1E60 */
 MATCH static s32 Shisu_GetToppingSize(void) {
-    u32 value = D_80144FF9;
+    u32 value = g_MackerelBestCatch;
 
     if (value < 0x26) {
         return 9;

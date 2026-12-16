@@ -16,13 +16,13 @@
 static inline void Area_ChoiceSetFlag(u32 flag_bit) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
-        D_80145E91[0]           = 2;
-        D_80145E92[0]           = 7;
+        g_PartyLeaderMode[0]    = 2;
+        g_PartyLeaderStep[0]    = 7;
         g_PartyLeaderSubStep[0] = 0;
         Area_CellSetPalette(COORD_INT(g_Game.members[0].pos.x), COORD_INT(g_Game.members[0].pos.y));
     }
     if (g_UIMessageChoice == 1) {
-        SYS_SetFlag(D_80144EA0, flag_bit);
+        SYS_SetFlag(g_Scenario3Flags, flag_bit);
     }
     if (g_UIMessageChoice != 2) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x08));
@@ -50,13 +50,13 @@ MATCH static void Area_ChoiceSetFlag10(void) {
 MATCH static void Area_ChoiceSetFlag11(void) {
     MESSAGE_REQUEST_CLEAR();
     if (g_UIMessageChoice == 1) {
-        D_80145E91[0]           = 2;
-        D_80145E92[0]           = 7;
+        g_PartyLeaderMode[0]    = 2;
+        g_PartyLeaderStep[0]    = 7;
         g_PartyLeaderSubStep[0] = 0;
         Area_CellSetPalette(COORD_INT(g_Game.members[0].pos.x), COORD_INT(g_Game.members[0].pos.y));
     }
     if (g_UIMessageChoice == 0) {
-        SYS_SetFlag(D_80144EA0, 11);
+        SYS_SetFlag(g_Scenario3Flags, 11);
     }
     if (g_UIMessageChoice != 2) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x08));
@@ -74,13 +74,13 @@ MATCH static void Area_ChoiceSetFlag12(void) {
 MATCH static void Area_ChoiceSetFlag13(void) {
     MESSAGE_REQUEST_CLEAR();
     if (g_UIMessageChoice == 1) {
-        D_80145E91[0]           = 2;
-        D_80145E92[0]           = 7;
+        g_PartyLeaderMode[0]    = 2;
+        g_PartyLeaderStep[0]    = 7;
         g_PartyLeaderSubStep[0] = 0;
         Area_CellSetPalette(COORD_INT(g_Game.members[0].pos.x), COORD_INT(g_Game.members[0].pos.y));
     }
     if (g_UIMessageChoice == 0) {
-        SYS_SetFlag(D_80144EA0, 13);
+        SYS_SetFlag(g_Scenario3Flags, 13);
     }
     if (g_UIMessageChoice != 2) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x08));
@@ -93,13 +93,13 @@ MATCH static void Area_ChoiceSetFlag13(void) {
 MATCH static void Area_ChoiceSetFlag14(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
-        D_80145E91[0]           = 2;
-        D_80145E92[0]           = 7;
+        g_PartyLeaderMode[0]    = 2;
+        g_PartyLeaderStep[0]    = 7;
         g_PartyLeaderSubStep[0] = 0;
         Area_CellSetPalette(COORD_INT(g_Game.members[0].pos.x), COORD_INT(g_Game.members[0].pos.y));
     }
     if (g_UIMessageChoice == 1) {
-        SYS_SetFlag(D_80144EA0, 14);
+        SYS_SetFlag(g_Scenario3Flags, 14);
     }
     if (g_UIMessageChoice != 2) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x08));
@@ -140,8 +140,8 @@ MATCH static void Area_AnswerMessage14(void) {
 MATCH void Area_AnswerSetCellPalette(void) {
     MESSAGE_REQUEST_CLEAR();
     if (g_UIMessageChoice == 1) {
-        *D_80145E91           = 2;
-        *D_80145E92           = 7;
+        *g_PartyLeaderMode    = 2;
+        *g_PartyLeaderStep    = 7;
         *g_PartyLeaderSubStep = 0;
         Area_CellSetPalette(COORD_INT(g_Game.members[0].pos.x), COORD_INT(g_Game.members[0].pos.y));
     }
@@ -154,17 +154,17 @@ MATCH static void Area_AnswerConfirmAllFlags(void) {
     u8* type;
 
     MESSAGE_REQUEST_CLEAR();
-    type = D_80145E92;
+    type = g_PartyLeaderStep;
     if (g_UIMessageChoice != 0) {
         return;
     }
 
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 8));
-    if ((D_80144EA1 & 0x7F) != 0x7F) {
+    if ((g_Scenario3FlagByte1 & 0x7F) != 0x7F) {
         return;
     }
 
-    D_80145E91[0]           = 2;
+    g_PartyLeaderMode[0]    = 2;
     *type                   = 7;
     g_PartyLeaderSubStep[0] = 0;
     Area_CellSetPalette(COORD_INT(g_Game.members[0].pos.x), COORD_INT(g_Game.members[0].pos.y));
@@ -279,6 +279,7 @@ u8 g_AreaScript14_2[AREA056_SCRIPT_14_2_BYTES] = {
 
 u8* g_AreaScripts14[AREA056_SCRIPTS_14_COUNT] = {g_AreaScript14_0, g_AreaScript14_1, g_AreaScript14_2};
 
+PORT(const)
 Callback g_AreaSteps[AREA056_STEPS_COUNT] = {
     Area_ChoiceSetFlag8,  Area_ChoiceSetFlag9,       Area_ChoiceSetFlag10,       Area_ChoiceSetFlag11,
     Area_ChoiceSetFlag12, Area_ChoiceSetFlag13,      Area_ChoiceSetFlag14,       Area_AnswerSelectMessage,
@@ -311,5 +312,6 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        Area_DoNothing};
 
 /* D_801F3898 */
+PORT(const)
 Callback g_AreaSubStepHandlers[AREA056_SUB_STEP_HANDLERS_COUNT] = {Area_CatacombsDropStart, Area_CatacombsDropFall,
                                                                    Area_CatacombsDropLand};

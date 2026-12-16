@@ -64,7 +64,7 @@ MATCH static void Area_AnswerMasterApprentice(void) {
 
     sel = g_UIMessageChoice;
     if (sel == 0) {
-        if (D_80144F94 & 0x20) {
+        if (g_LearnedAbilitiesWord5 & 0x20) {
             g_UIMessageState.request = MSG_AREA074_MASTER_ACCEPT_APPRENTICE;
             return;
         }
@@ -409,8 +409,10 @@ AreaDefRow g_AreaDefRows[AREA074_DEF_ROWS_COUNT] = {
     {{14, 0, 1, 128}, g_AreaDefTarget0}
 };
 
+PORT(const)
 Callback g_AreaAreaScripts[AREA074_AREA_SCRIPTS_COUNT] = {Area_UrkanTapaPushBlock, Area_ClearInteractionPending};
 
+PORT(const)
 Callback g_AreaSteps[AREA074_STEPS_COUNT] = {Area_AnswerMasterApprentice, Area_AnswerMasterSubStep3,
                                              Area_AnswerMasterSubStep5, Area_AnswerMasterFarewell, Area_AnswerFarewell};
 

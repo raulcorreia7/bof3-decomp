@@ -315,9 +315,9 @@ extern u32           g_AreaCellPackets[BYTE_VALUE_COUNT];
 /* D_80143E70 */
 extern struct XF_HDR g_LogoHeader;
 FAKE_ALIAS_DECL(s16 g_ScrollHeight[SCROLL_HEIGHT_SLOTS]); /* low half (+2) of the big-endian 0x80143F84 scroll word */
-FAKE_ALIAS_DECL(u8 D_80144967);
+FAKE_ALIAS_DECL(u8 g_CharNameStreamBase);
 /* Retail data D_80145000-D_80146FFF (one declaration each). */
-FAKE_ALIAS_DECL(s32 D_80145030);
+FAKE_ALIAS_DECL(u32 g_TotalZennyEarned);
 /* D_80145990 */
 extern OT_TYPE  g_GfxLayerLinks[GFX_BUFFER_COUNT][GFX_LAYER_COUNT];
 /* D_801459D0 */
@@ -325,7 +325,7 @@ extern OT_TYPE* g_GfxOTHeads[GFX_LAYER_COUNT];
 /* D_801459F8 and D_801459FC declared as aliases of g_AreaRuntime in slus/exports.h. */
 /* D_80145E9B declared in game/state.h. */
 /* D_8014626C */
-FAKE_ALIAS_DECL(ActorBase D_8014626C);
+FAKE_ALIAS_DECL(ActorBase g_GameIndicator);
 /* D_80146450 */
 FAKE_ALIAS_DECL(volatile u32 g_EmiStartSector);
 /* D_80146454 */
@@ -453,7 +453,7 @@ enum {
 extern Actor* g_AreaDrawActors[AREA_DRAW_ACTOR_CAPACITY];
 /* D_8014828C */
 extern sptr   g_AreaGridActors[AREA_GRID_ACTOR_CAPACITY];
-/* D_80148332 declared in battle/records.h. */
+/* g_BattlePanels declared in battle/records.h. */
 /* D_801486A0 */
 extern u8     g_SndBankSE[SND_BANK_COUNT][SND_SE_BANK_BYTES];
 /* D_80148A04 */

@@ -45,7 +45,7 @@ FAKE_ALIAS_DECL(u8 g_SaveEntryFacing);
 FAKE_ALIAS_DECL(u32 g_SaveEntryX);
 /* D_80144904 */
 FAKE_ALIAS_DECL(u32 g_SaveEntryY);
-FAKE_ALIAS_DECL(u8 D_80144954);
+FAKE_ALIAS_DECL(u8 g_SndBGMMuted);
 /* D_80144F28 */
 FAKE_ALIAS_DECL(u8 g_SceneEventFlags[SCENE_EVENT_FLAG_BYTES]);
 /* The battle order: one character id per party slot, FORMATION_SLOT_EMPTY for an empty one. */
@@ -53,8 +53,8 @@ FAKE_ALIAS_DECL(u8 g_SceneEventFlags[SCENE_EVENT_FLAG_BYTES]);
 FAKE_ALIAS_DECL(u8 g_PartyBattleOrder[PARTY_SLOT_COUNT]);
 /* One bit per ability id: set once a party member has learned the ability, from a master or by watching an enemy. */
 FAKE_ALIAS_DECL(u32 g_LearnedAbilities[BIT_ARRAY_WORDS(BYTE_VALUE_COUNT)]);
-FAKE_ALIAS_DECL(u8 D_8014554C[MASTER_FLAG_BYTES]);
-FAKE_ALIAS_DECL(u8 D_8014554F[MASTER_FLAG_BYTES]);
+FAKE_ALIAS_DECL(u8 g_MastersMet[MASTER_FLAG_BYTES]);
+FAKE_ALIAS_DECL(u8 g_MastersApprenticed[MASTER_FLAG_BYTES]);
 /* A unit that must re-read the cell after every store (etc/game/00) defines FAKE_DECL_GRAPHICS_PALETTE_PENDING_VOLATILE before its first include. */
 #ifdef FAKE_DECL_GRAPHICS_PALETTE_PENDING_VOLATILE
 /* D_80145988 */
@@ -63,12 +63,12 @@ extern FAKE(volatile) u8 g_GfxPalettePending; /* 0x80145988 */
 /* D_80145988 */
 extern u8 g_GfxPalettePending; /* 0x80145988 */
 #endif
-FAKE_ALIAS_DECL(s32 D_80145EC4);
-FAKE_ALIAS_DECL(s32 D_80145EC8);
+FAKE_ALIAS_DECL(s32 g_PartyLeaderX);
+FAKE_ALIAS_DECL(s32 g_PartyLeaderY);
 /* Player battle-record copies (stride 0x140), selected by g_Battle.active_battler. */
 #define CHARACTER_STAT_SPAN_BYTES 960
-FAKE_ALIAS_DECL(u8 D_80145F04[CHARACTER_STAT_SPAN_BYTES]);
-FAKE_ALIAS_DECL(s8 D_80145FBC);
+FAKE_ALIAS_DECL(u8 g_BattlePartyCharacters[CHARACTER_STAT_SPAN_BYTES]);
+FAKE_ALIAS_DECL(s8 g_PartyLeaderEntryFlags);
 /* FAKE: g_Battle.phase.mode as a global of its own; the sites that use it match only with a separate symbol. */
 FAKE_ALIAS_DECL(u8 g_BattleMode);
 /* FAKE: g_Battle.phase.step as a global of its own; the sites that use it match only with a separate symbol. */
@@ -88,11 +88,11 @@ extern u32* g_SceneFlags; /* 0x8014686C */
 /* The area's focus point, 16.16. */
 /* D_80147A8C */
 FAKE_ALIAS_DECL(Coord3 g_AreaFocus);
-FAKE_ALIAS_DECL(s32 D_80147A8C);
+FAKE_ALIAS_DECL(s32 g_AreaFocusX);
 /* Per-slot effect work arrays at a 0x30-byte stride. */
 /* D_80148208 */
 extern struct Actor* g_ScriptActor;
-FAKE_ALIAS_DECL(s16 D_80148334);
+FAKE_ALIAS_DECL(s16 g_MenuHeaderPanelX);
 FAKE_ALIAS_DECL(u16 D_80148336);
 FAKE_ALIAS_DECL(u8 D_8014837B);
 FAKE_ALIAS_DECL(u8 D_8014839F);
@@ -100,9 +100,9 @@ FAKE_ALIAS_DECL(s8 D_801484EA);
 /* D_80148573 */
 FAKE_ALIAS_DECL(u8 g_BattleChoicePhase);
 FAKE_ALIAS_DECL(volatile u8 D_80148597);
-FAKE_ALIAS_DECL(u8 D_80148624);
-FAKE_ALIAS_DECL(u8 D_80148625);
-FAKE_ALIAS_DECL(u8 D_80148626);
+FAKE_ALIAS_DECL(u8 g_UICursorPanelActive);
+FAKE_ALIAS_DECL(u8 g_UICursorPanelId);
+FAKE_ALIAS_DECL(u8 g_UICursorPanelMode);
 FAKE_ALIAS_DECL(volatile u8 D_80148627);
 /* g_MenuSelectValue */
 /* D_80148654 */

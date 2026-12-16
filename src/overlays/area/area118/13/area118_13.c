@@ -174,7 +174,7 @@ MATCH static void Area_FactoryGateStart(void) {
     SELF(Actor)->sort_key         = g_AreaFactoryGateHeights[entry];
     SELF(Actor)->screen_x         = g_AreaFactoryGateTileOffsets[entry];
     SELF(Actor)->screen_y         = 0;
-    if (!SYS_TestFlag(D_80144ED0, SELF(Actor)->param.value)) {
+    if (!SYS_TestFlag(g_Scenario9Flags, SELF(Actor)->param.value)) {
         (g_AreaCellCodes + COORD_INT(SELF(Actor)->pos.y) * AREA_MAP_BUNDLE->width)[COORD_INT(SELF(Actor)->pos.x)] =
             0x52;
         (g_AreaCellCodes + (COORD_INT(SELF(Actor)->pos.y) + (SELF(Actor)->direction == FACING_UP_LEFT)) *
@@ -292,7 +292,7 @@ MATCH static void Area_FactoryGateRaise(void) {
 
 /* func_801F3748 */
 MATCH static void Area_FactoryGateClosed(void) {
-    if (SYS_TestFlag(D_80144ED0, SELF(Actor)->param.value)) {
+    if (SYS_TestFlag(g_Scenario9Flags, SELF(Actor)->param.value)) {
         (g_AreaCellCodes + COORD_INT(SELF(Actor)->pos.y) * AREA_MAP_BUNDLE->width)[COORD_INT(SELF(Actor)->pos.x)] =
             0xA1;
         (g_AreaCellCodes + (COORD_INT(SELF(Actor)->pos.y) + (SELF(Actor)->direction == FACING_UP_LEFT)) *
@@ -457,7 +457,7 @@ MATCH static void Area_FactoryWallStart(void) {
     distance                      = Area_HeightSample(SELF(Actor)->pos.x.fixed, y);
     COORD_INT(SELF(Actor)->pos.z) = -distance / 2 - g_AreaFactoryWallHeights[SELF(Actor)->param.value];
     SELF(Actor)->param.value++;
-    if (SYS_TestFlag(D_80144ED0, g_AreaFactoryWallFlags[SELF(Actor)->param.value]) != 0) {
+    if (SYS_TestFlag(g_Scenario9Flags, g_AreaFactoryWallFlags[SELF(Actor)->param.value]) != 0) {
         SELF(Actor)->header.step++;
         Area_FactoryWallShine();
     } else {
@@ -470,7 +470,7 @@ MATCH static void Area_FactoryWallStart(void) {
 MATCH static void Area_FactoryWallShine(void) {
     u8* flags;
 
-    flags = D_80144ED0;
+    flags = g_Scenario9Flags;
     if (!SYS_TestFlag(flags, g_AreaFactoryWallFlags[SELF(Actor)->param.value])) {
         SELF(Actor)->timer = 9;
         SELF(Actor)->header.step++;
@@ -488,14 +488,14 @@ MATCH static void Area_FactoryWallSink(void) {
     }
     Area_FactoryDrawWall(0, 0x40);
     Area_FactoryDrawWall(SELF(Actor)->param.value +
-                             SYS_TestFlag(D_80144ED0, g_AreaFactoryGateFlags[SELF(Actor)->param.value]) * 4 + 1,
+                             SYS_TestFlag(g_Scenario9Flags, g_AreaFactoryGateFlags[SELF(Actor)->param.value]) * 4 + 1,
                          SELF(Actor)->timer << 3);
     Area_FactoryDrawWallLine();
 }
 
 /* func_801F43FC */
 MATCH static void Area_FactoryWallWaitSet(void) {
-    if (SYS_TestFlag(D_80144ED0, g_AreaFactoryWallFlags[SELF(Actor)->param.value])) {
+    if (SYS_TestFlag(g_Scenario9Flags, g_AreaFactoryWallFlags[SELF(Actor)->param.value])) {
         SELF(Actor)->timer = 9;
         SELF(Actor)->header.step++;
     }
@@ -591,10 +591,12 @@ MATCH static void Area_ClaimPartySlot0Type1(void) {
 u8 g_AreaFactoryPulseShades[AREA118_FACTORY_PULSE_SHADES_BYTES] = {47, 63, 79, 95, 111, 95, 79, 63};
 
 /* D_801F5124 */
+PORT(const)
 Callback g_AreaFactoryClockModeHandlers[AREA118_FACTORY_CLOCK_MODE_HANDLERS_COUNT] = {
     Area_FactoryClockStart, Area_FactoryClockTick, Area_FactoryClockStop};
 
 /* D_801F5130 */
+PORT(const)
 Callback g_AreaFactoryPulseModeHandlers[AREA118_FACTORY_PULSE_MODE_HANDLERS_COUNT] = {Area_FactoryPulseStart,
                                                                                       Area_FactoryPulsePulse};
 
@@ -622,11 +624,13 @@ Cell2 g_AreaFactoryGateCells[AREA_FACTORY_GATE_COUNT] ALIGNED(4)       = {
 };
 
 /* D_801F516C */
+PORT(const)
 Callback g_AreaFactoryGateStepHandlers[AREA118_FACTORY_GATE_STEP_HANDLERS_COUNT] = {
     Area_FactoryGateStart,    Area_FactoryGateWait,  Area_FactoryGateLower,
     Area_FactoryGateOpenWait, Area_FactoryGateRaise, Area_FactoryGateClosed};
 
 /* D_801F5184 */
+PORT(const)
 Callback g_AreaFactoryMirrorGateStepHandlers[AREA118_FACTORY_MIRROR_GATE_STEP_HANDLERS_COUNT] = {
     Area_FactoryMirrorGateStart, Area_FactoryMirrorGateWait, Area_FactoryGateLower, Area_FactoryMirrorGateOpenWait,
     Area_FactoryGateRaise};
@@ -635,6 +639,7 @@ Callback g_AreaFactoryMirrorGateStepHandlers[AREA118_FACTORY_MIRROR_GATE_STEP_HA
 u8 g_AreaFactoryWallFlags[AREA118_FACTORY_WALL_FLAGS_BYTES] = {0, 12, 13, 15};
 
 /* D_801F519C */
+PORT(const)
 Callback g_AreaFactoryWallStepHandlers[AREA118_FACTORY_WALL_STEP_HANDLERS_COUNT] = {
     Area_FactoryWallStart, Area_FactoryWallShine, Area_FactoryWallSink, Area_FactoryWallWaitSet, Area_FactoryWallFlash};
 
@@ -834,7 +839,7 @@ u8 g_AreaSetupChain2[AREA118_SETUP_CHAIN_2_BYTES] = {241, 2, 29, 208, 0, 0, 14, 
 
 u8* g_AreaSetupLists[AREA118_SETUP_LISTS_COUNT] = {g_AreaSetupChain0, g_AreaSetupChain1, g_AreaSetupChain2};
 
-Callback g_AreaAreaScripts[AREA118_AREA_SCRIPTS_COUNT] = {Area_ClaimPartySlot0Type1};
+PORT(const) Callback g_AreaAreaScripts[AREA118_AREA_SCRIPTS_COUNT] = {Area_ClaimPartySlot0Type1};
 
 /* D_801F5994 */
 FlaggedTriggerBox g_AreaFactoryTriggerBoxes[AREA_FACTORY_TRIGGER_BOX_COUNT] ALIGNED(4) = {

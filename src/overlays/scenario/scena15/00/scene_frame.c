@@ -1018,7 +1018,7 @@ MATCH void Scene_ModeEnterArea(void) {
         g_AreaCameraOffsetZ            = 0xD00;
         g_PartyActors[0].script_cursor = 0;
         g_SceneShakeActive             = 0;
-        D_80147A8C += TO_COORD(12);
+        g_AreaFocusX += TO_COORD(12);
         Scene_SpawnActor(0x31, g_AreaCameraAngle.vx, g_AreaCameraAngle.vy, g_AreaCameraAngle.vz, 0xFF, 0);
     }
     if (g_GameAreaId == AREA_ID_DRAGNIER_WORLD_MAP && SYS_TestFlag(g_SceneFlags, 0xA) &&
@@ -1599,22 +1599,28 @@ MATCH void Scene_RunStationVisions(void) {
 }
 
 /* D_801FE57C */
+PORT(const)
 Callback g_SceneEntityDispatch[SCENE_ENTITY_DISPATCH_COUNT] = {
     Scene_InitTaskArea, Scene_LightPillarGrow, Scene_LightPillarHold, Scene_LightPillarFade, Scene_LightPillarEnd};
 
 /* D_801FE590 */
+PORT(const)
 Callback g_SceneActorModeHandlers[SCENE_ACTOR_MODE_HANDLER_COUNT] = {Scene_DarkenStart, Scene_DarkenRun,
                                                                      Scene_TintFadeOutStep, Scene_DarkenIdle};
 /* D_801FE5A0 */
+PORT(const)
 Callback g_GlowModeHandlers[SCENA15_GLOW_MODE_HANDLERS_COUNT] = {Scene_GlowStart, Scene_GlowFollow, Scene_GlowFadeIn,
                                                                  Scene_GlowFadeOut};
 /* D_801FE5B0 */
+PORT(const)
 Callback g_PartyDarkenHandlers[SCENA15_PARTY_DARKEN_HANDLERS_COUNT] = {Scene_PartySetup, Scene_TintFadeInStep,
                                                                        Scene_DarkenPartyRun, Scene_DarkenPartyEnd};
 /* D_801FE5C0 */
+PORT(const)
 Callback g_MyriaDarkenHandlers[SCENA15_MYRIA_DARKEN_HANDLERS_COUNT] = {Scene_MyriaDarkenStart, Scene_MyriaDarkenGrow,
                                                                        Scene_MyriaDarkenHold};
 /* D_801FE5CC */
+PORT(const)
 Callback g_BandModeHandlers[SCENA15_BAND_MODE_HANDLERS_COUNT] = {Scene_BandStart, Scene_BandGrow,  Scene_BandFlash,
                                                                  Scene_BandHold,  Scene_BandClose, Scene_BandShrink,
                                                                  Scene_ClearActor};

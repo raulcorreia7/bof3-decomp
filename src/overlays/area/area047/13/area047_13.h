@@ -9,7 +9,7 @@
 #define AREA047_MODE_HANDLERS_COUNT 4
 
 /* D_801F39C8 */
-extern Callback g_AreaModeHandlers[AREA047_MODE_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaModeHandlers[AREA047_MODE_HANDLERS_COUNT];
 
 /* The work window's sixteen ring effects, as the byte walks read them. */
 #define AREA_RING_COUNT       16
@@ -37,7 +37,7 @@ ASSERT_OFFSET(AreaRingEffect, active, 0x14);
 ASSERT_OFFSET(AreaRingEffect, shade, 0x17);
 ASSERT_SIZE(AreaRingEffect, 0x18);
 
-FAKE_ALIAS_DECL(s16 D_801492DC);
+FAKE_ALIAS_DECL(s16 g_AreaCameraAngleZ);
 
 /* func_801F34A0 */
 void Area_BalconyDrawBanner(void);

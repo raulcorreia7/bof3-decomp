@@ -224,7 +224,7 @@ MATCH static void Battle_GeneLeftListOpen(void) {
         g_BattlePanelMode                                              = 0;
         g_UIPanelTasks[18].pos.vy                                      = 0x3F;
         g_BattleTargetCursorCol                                        = 0;
-        D_801485CA                                                     = 0;
+        g_BattleGeneRowBase                                            = 0;
         g_BattleMessages[((g_BattleMessageWriteIndex - 1) & 0xF)].text = UI_MessageGetText(BATTLE_TEXT_SPLICE_ACCEPT);
         count                                                          = g_BattleUIState + 1;
         state                                                          = &g_Battle.selection;
@@ -317,7 +317,7 @@ MATCH static void Battle_GeneLeftListPick(void) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
     }
     if (g_PadStates[0].pressed & PADRleft) {
-        if (g_BattleTargetRows[g_BattleTargetCursorCol + D_801485CA].gate_03 != GAME_NONE) {
+        if (g_BattleTargetRows[g_BattleTargetCursorCol + g_BattleGeneRowBase].gate_03 != GAME_NONE) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
             g_Battle.ui_step = 6;
             g_Battle.ui_mode = 0;
@@ -329,7 +329,7 @@ MATCH static void Battle_GeneLeftListPick(void) {
     /* FAKE: hides the constant base from cse so the row word stays 2(a2). */
     FAKE_OPAQUE(cursor_words);
     BATTLE_STEP_GENE_PAGE_CURSOR(cursor_words[0], cursor_words[1], cursor_col, cursor_row, cursor_total, input, 3,
-                                 LOH(g_BattleTargetCursorCol) + D_801485CA);
+                                 LOH(g_BattleTargetCursorCol) + g_BattleGeneRowBase);
 }
 
 /* Four-byte battle slot entries: the gate byte at +0x03 skips the entry, the three
@@ -342,7 +342,7 @@ MATCH static bool Battle_CanPayLeftGeneRow(void) {
     u8  slot_01;
     u8  slot_02;
 
-    entry_index = g_BattleTargetCursorCol + D_801485CA;
+    entry_index = g_BattleTargetCursorCol + g_BattleGeneRowBase;
     if (g_BattleTargetRows[entry_index].gate_03 == GAME_NONE) {
         return 0;
     }
@@ -667,7 +667,7 @@ MATCH static void Battle_GeneRightListPick(void) {
     s16 cursor_page;
     u16 cursor_sum;
     /* FAKE: cursor base pinned to a2 so the page word loads as 2(a2); pure C folds it into the constant address
-     * D_801485EE (72.73%). */
+     * g_BattleGeneComboRowBase (72.73%). */
     FAKE_REG(MenuPanelBattle*, cursor, "a2");
     u16* pad_state;
     u16  pad_bits;
@@ -701,7 +701,7 @@ MATCH static void Battle_GeneRightListPick(void) {
     /* FAKE: hides the constant base from cse; with the pin it keeps 2(a2) (pure-C best 72.73%). */
     FAKE_OPAQUE(cursor);
     BATTLE_STEP_GENE_PAGE_CURSOR(cursor->cursor, cursor->row_base, cursor_index, cursor_page, cursor_sum, input,
-                                 CURSOR_PAGE_MAX, LOH(D_801485EC) + D_801485EE);
+                                 CURSOR_PAGE_MAX, LOH(g_BattleGeneComboCursor) + g_BattleGeneComboRowBase);
 }
 
 /* Four-byte battle slot entries: the gate byte at +0x03 skips the entry, the three
@@ -717,15 +717,15 @@ MATCH static bool Battle_CanPayRightGeneRow(void) {
     /* battle_15.h types the pair as volatile u16; the signed non-volatile view is
      * required (a volatile 16-bit load is not emitted as lh). */
     entry_index = LOH(g_UIPanelTasks[19].u.battle.cursor) + LOH(g_UIPanelTasks[19].u.battle.row_base);
-    if (D_80145518[entry_index].gate_03 == GAME_NONE) {
+    if (g_GeneCombos[entry_index].gate_03 == GAME_NONE) {
         return 0;
     }
-    sum     = g_GeneAPCosts[D_80145518[entry_index].slot_00];
-    slot_01 = D_80145518[entry_index].slot_01;
+    sum     = g_GeneAPCosts[g_GeneCombos[entry_index].slot_00];
+    slot_01 = g_GeneCombos[entry_index].slot_01;
     if (slot_01 != GAME_NONE) {
         sum += g_GeneAPCosts[slot_01];
     }
-    slot_02 = D_80145518[entry_index].slot_02;
+    slot_02 = g_GeneCombos[entry_index].slot_02;
     if (slot_02 != GAME_NONE) {
         sum += g_GeneAPCosts[slot_02];
     }
@@ -773,7 +773,7 @@ MATCH static void Battle_GeneRightListApply(void) {
     i                   = 0;
     do {
         entry_index = LOH(g_UIPanelTasks[19].u.battle.cursor) + g_UIPanelTasks[19].u.battle.row_base;
-        entry       = (u8*)&D_80145518[entry_index];
+        entry       = (u8*)&g_GeneCombos[entry_index];
         value       = entry[i & BYTE_MASK];
         if (value != GAME_NONE) {
             g_Battle.genes[i & BYTE_MASK] = value;
@@ -844,7 +844,7 @@ MATCH static void Battle_GeneEditWaitSlide(void) {
 /* func_800A60DC */
 MATCH static void Battle_GeneEditPickRow(void) {
     /* FAKE: retail keeps the cursor pair base in a2 for all nine accesses; 76.28% in pure C (cse folds the +2 word
-     * into D_801485EC+2). */
+     * into g_BattleGeneComboCursor+2). */
     FAKE_REG(u16*, cursor_words, "a2");
     u16* pad_state;
     s32  input;
@@ -866,7 +866,7 @@ MATCH static void Battle_GeneEditPickRow(void) {
         return;
     }
     if (pad & g_InputMasks[BATTLE_INPUT_CONFIRM]) {
-        if (D_80145518[LOH(D_801485EC) + D_801485EE].gate_03 == GAME_NONE) {
+        if (g_GeneCombos[LOH(g_BattleGeneComboCursor) + g_BattleGeneComboRowBase].gate_03 == GAME_NONE) {
             state = 4;
         } else {
             D_801463B4 = 0;
@@ -880,7 +880,7 @@ MATCH static void Battle_GeneEditPickRow(void) {
     /* FAKE: hides the constant base from cse so the row word stays 2(a2), pure-C best 76.28%. */
     FAKE_OPAQUE(cursor_words);
     BATTLE_STEP_GENE_PAGE_CURSOR(cursor_words[0], cursor_words[1], cursor_col, cursor_row, cursor_total, input,
-                                 CURSOR_PAGE_MAX, LOH(D_801485EC) + D_801485EE);
+                                 CURSOR_PAGE_MAX, LOH(g_BattleGeneComboCursor) + g_BattleGeneComboRowBase);
 }
 
 /* func_800A632C */
@@ -928,11 +928,15 @@ MATCH static void Battle_GeneEditConfirmPrompt(void) {
 MATCH static void Battle_GeneEditCopyRow(void) {
     u8* counter = &g_Battle.ui_mode;
 
-    D_80145518[LOH(D_801485EC) + D_801485EE].slot_00 = g_BattleTargetRows[g_BattleTargetCursorCol + D_801485CA].slot_00;
-    D_80145518[LOH(D_801485EC) + D_801485EE].slot_01 = g_BattleTargetRows[g_BattleTargetCursorCol + D_801485CA].slot_01;
-    D_80145518[LOH(D_801485EC) + D_801485EE].slot_02 = g_BattleTargetRows[g_BattleTargetCursorCol + D_801485CA].slot_02;
-    D_80145518[LOH(D_801485EC) + D_801485EE].gate_03 = g_BattleTargetRows[g_BattleTargetCursorCol + D_801485CA].gate_03;
-    *counter                                         = *counter + 1;
+    g_GeneCombos[LOH(g_BattleGeneComboCursor) + g_BattleGeneComboRowBase].slot_00 =
+        g_BattleTargetRows[g_BattleTargetCursorCol + g_BattleGeneRowBase].slot_00;
+    g_GeneCombos[LOH(g_BattleGeneComboCursor) + g_BattleGeneComboRowBase].slot_01 =
+        g_BattleTargetRows[g_BattleTargetCursorCol + g_BattleGeneRowBase].slot_01;
+    g_GeneCombos[LOH(g_BattleGeneComboCursor) + g_BattleGeneComboRowBase].slot_02 =
+        g_BattleTargetRows[g_BattleTargetCursorCol + g_BattleGeneRowBase].slot_02;
+    g_GeneCombos[LOH(g_BattleGeneComboCursor) + g_BattleGeneComboRowBase].gate_03 =
+        g_BattleTargetRows[g_BattleTargetCursorCol + g_BattleGeneRowBase].gate_03;
+    *counter = *counter + 1;
 }
 
 /* func_800A65BC */
@@ -959,7 +963,7 @@ MATCH static void Battle_GeneEditLeftListPick(void) {
         return;
     }
     if (pad & (g_InputMasks[BATTLE_INPUT_CONFIRM] | PADRup)) {
-        if (g_BattleTargetRows[g_BattleTargetCursorCol + D_801485CA].gate_03 == GAME_NONE) {
+        if (g_BattleTargetRows[g_BattleTargetCursorCol + g_BattleGeneRowBase].gate_03 == GAME_NONE) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
         } else {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
@@ -968,7 +972,7 @@ MATCH static void Battle_GeneEditLeftListPick(void) {
         }
     }
     if (g_PadStates[0].pressed & PADRup) {
-        if (g_BattleTargetRows[g_BattleTargetCursorCol + D_801485CA].gate_03 != GAME_NONE) {
+        if (g_BattleTargetRows[g_BattleTargetCursorCol + g_BattleGeneRowBase].gate_03 != GAME_NONE) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
             g_Battle.ui_mode = 2;
             return;
@@ -979,7 +983,7 @@ MATCH static void Battle_GeneEditLeftListPick(void) {
     /* FAKE: hides the constant base from cse so the row word stays 2(a2). */
     FAKE_OPAQUE(cursor_words);
     BATTLE_STEP_GENE_PAGE_CURSOR(cursor_words[0], cursor_words[1], cursor_col, cursor_row, cursor_total, input, 3,
-                                 LOH(g_BattleTargetCursorCol) + D_801485CA);
+                                 LOH(g_BattleTargetCursorCol) + g_BattleGeneRowBase);
 }
 
 /* Sets g_BattlePanelMode to 4, g_UIPanelTasks[19].state to 2, g_Battle.ui_step to 3 and g_Battle.ui_mode to 2. */
@@ -1778,27 +1782,34 @@ u8 g_DragonFormMessageIds[DRAGON_FORM_MESSAGE_COUNT] = {0x67, 0x6D, 0x6E, 0x6F, 
                                                         0x6C, 0x68, 0x69, 0x6A, 0x6B, 0x6C, 0x6C, 0x6C, 0x6C, 0x6C,
                                                         0x6C, 0x6C, 0x6C, 0x6C, 0x6C, 0x00, 0x00, 0x00};
 /* D_800B4CAC */
+PORT(const)
 Callback g_BattleGeneStepHandlers[BATTLE_GENE_STEP_COUNT] = {Battle_UpdateGeneLoad,   Battle_OpenMenu,
                                                              Battle_UpdateGeneChoice, Battle_UpdateGeneLeftList,
                                                              Battle_UpdateGeneGrid,   Battle_UpdateGeneRightList,
                                                              Battle_UpdateGeneStep6};
 /* D_800B4CC8 */
-Callback g_BattleGeneLoadModeHandlers[BATTLE_GENE_LOAD_MODE_COUNT]     = {Battle_LoadDraArchive, Battle_EndDraLoad};
+PORT(const)
+Callback g_BattleGeneLoadModeHandlers[BATTLE_GENE_LOAD_MODE_COUNT] = {Battle_LoadDraArchive, Battle_EndDraLoad};
 /* D_800B4CD0 */
+PORT(const)
 Callback g_BattleGeneChoiceModeHandlers[BATTLE_GENE_CHOICE_MODE_COUNT] = {
     Battle_GeneChoicePick, Battle_GeneChoiceEnter, Battle_GeneChoiceClose, Battle_LoadRe2Archive, Battle_EndRe2Load};
 /* D_800B4CE4 */
+PORT(const)
 Callback g_BattleGeneLeftListModeHandlers[BATTLE_GENE_LEFT_LIST_MODE_COUNT] = {
     Battle_GeneLeftListBegin,  Battle_GeneLeftListOpen,  Battle_GeneLeftListPick, Battle_GeneLeftListOpenConfirm,
     Battle_GeneLeftListReturn, Battle_GeneLeftListApply, Battle_GeneLeftListQuit};
 /* D_800B4D00 */
+PORT(const)
 Callback g_BattleGeneGridModeHandlers[BATTLE_GENE_GRID_MODE_COUNT] = {
     Battle_GeneGridBegin, Battle_GeneGridPick, Battle_StartAbilityPose, Battle_GeneGridQuit, Battle_GeneGridEnd};
 /* D_800B4D14 */
+PORT(const)
 Callback g_BattleGeneRightListModeHandlers[BATTLE_GENE_RIGHT_LIST_MODE_COUNT] = {
     Battle_GeneRightListBegin,  Battle_GeneRightListOpen,  Battle_GeneRightListPick, Battle_GeneRightListOpenConfirm,
     Battle_GeneRightListReturn, Battle_GeneRightListApply, Battle_GeneRightListQuit};
 /* D_800B4D30 */
+PORT(const)
 Callback g_BattleGeneStep6ModeHandlers[BATTLE_GENE_EDIT_MODE_COUNT] = {
     Battle_GeneEditOpen,    Battle_GeneEditWaitSlide,    Battle_GeneEditPickRow, Battle_GeneEditConfirmPrompt,
     Battle_GeneEditCopyRow, Battle_GeneEditLeftListPick, Battle_GeneEditClose};

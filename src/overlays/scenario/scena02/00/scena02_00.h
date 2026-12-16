@@ -108,7 +108,7 @@ void Scene_ShakeManorCamera(s32 delta);
 
 /* D_80146258: the world input/scheduler lock word; retail reads and writes it as a halfword. */
 /* D_80146871: g_ScenarioState.flags_01; retail folds its address into each access. */
-FAKE_ALIAS_DECL(u8 D_80146871);
+FAKE_ALIAS_DECL(u8 g_ScenarioFlags);
 
 /* Starts the scene script 0x1A with the camera shake state cleared. */
 #define SCENA02_START_SCRIPT_1A()    \
@@ -192,8 +192,8 @@ void Scene_RemoveRei(void);
 void Scene_RemoveReiTeepo(void);
 
 /* D_801FE370 */
-extern Callback g_Scenario02RunHandlers[SCENARIO_02_RUN_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario02RunHandlers[SCENARIO_02_RUN_HANDLER_COUNT];
 /* D_801FE374 */
-extern Callback g_Scenario02DispatchHandlers[SCENARIO_02_DISPATCH_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario02DispatchHandlers[SCENARIO_02_DISPATCH_HANDLER_COUNT];
 
 #endif

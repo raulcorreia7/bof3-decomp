@@ -255,7 +255,7 @@ MATCH static void Scene_DrawSunsetGlow(void) {
 MATCH void Scene_EnterCedarWoods(void) {
     Scene_RunScenario(0);
     Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_BEFORE_NUE, TO_COORD(87), TO_COORD(4), FACING_LEFT);
-    *D_80144E90          = 0;
+    *g_Scenario1Flags    = 0;
     g_ScriptVarsReq.word = 0;
     g_ScenarioMode       = 1;
 }
@@ -836,5 +836,6 @@ MATCH void Scene_ModeIdleSlot4(void) {
 }
 
 /* D_801FE29C */
+PORT(const)
 Callback g_SceneFrameHandlers[SCENE_FRAME_HANDLER_COUNT] = {Scene_EnterCedarWoods, Scene_EnterCedarRegion,
                                                             Scene_ModeRun};

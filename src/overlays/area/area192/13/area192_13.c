@@ -212,7 +212,7 @@ MATCH static void Area_DesertCampHealAndSyncParty(void) {
     count = 0;
     if ((s16)g_Game.party_size > 0) {
         src_base  = g_SaveData.characters;
-        dest_base = D_80145F04;
+        dest_base = g_BattlePartyCharacters;
         dest_off  = 0;
         do {
             /* Destination offset-first addition keeps retail's addu operand order. */
@@ -270,6 +270,7 @@ u8* g_AreaSetupLists[AREA192_SETUP_LISTS_COUNT] = {g_AreaSetupChain0,     g_Area
                                                    g_AreaSetupChain3,     g_AreaSetupChain4, NULL,
                                                    &g_AreaSetupChain4[12]};
 
+PORT(const)
 Callback g_AreaSteps[AREA192_STEPS_COUNT] = {Area_AnswerSelectMessage,
                                              Area_SceneResumeAfterMessage,
                                              Area_AnswerPickRecordPair,
