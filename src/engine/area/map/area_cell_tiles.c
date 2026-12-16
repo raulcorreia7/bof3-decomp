@@ -69,14 +69,6 @@
     }                                                                                                              \
     return changed
 
-/* Tests a scene-part visibility condition and converts cell coordinates into centered 128-unit world offsets. */
-#define AREA_CHECK_PARTS_ORIGIN(parts, ox, oy)               \
-    if ((Area_TestCondition((parts)->head.id) << 24) == 0) { \
-        return;                                              \
-    }                                                        \
-    (ox) = ((ox) - 0x80) << 7;                               \
-    (oy) = ((oy) - 0x80) << 7
-
 /* Probes the bundle cell grid. */
 /* func_8015507C */
 MATCH s32 Area_CellSetPalette(s32 x, s32 y) {
