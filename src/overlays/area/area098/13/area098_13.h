@@ -29,7 +29,7 @@ extern Callback g_AreaDeisRayModeHandlers[];
 extern Callback g_AreaDeisBurstModeHandlers[];
 /* D_801F5FAC */
 extern Callback g_AreaDeisMoteModeHandlers[];
-extern void (*D_801F5FBC[])(void* slot);
+extern void (*g_DeisRoomMoteTypeHandlers[])(void* slot);
 
 /* One 0x38-byte slot of the ray effect: a streak drawn between two points; the effect keeps 24 of them. */
 typedef struct AreaStreakSlot {
@@ -49,8 +49,8 @@ ASSERT_SIZE(AreaStreakSlot, 0x38);
 
 #define AREA_DEIS_RAYS AREA_WORK_AS(AreaStreakSlot)
 
-extern u8 D_801F6510;
-extern u8 D_801F6514;
+extern u8 g_DeisRoomMoteHoldLatched;
+extern u8 g_DeisRoomMoteFallLatched;
 
 /* The dissolve effect's trail points: one per pixel after the captured image. */
 /* The largest capture rect is 64 x 64 pixels. */
