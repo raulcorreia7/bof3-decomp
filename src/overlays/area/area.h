@@ -186,8 +186,6 @@ void            Area_DrawHUDSprite(s32 x, s32 y, u32 sprite_id);
 void            Area_DrawHUDBanner(s16 x, s16 y);
 extern Callback D_801F4F64[];
 
-extern Callback D_801F5804[];
-
 /* Ask Actor_ClaimSlot what the party battler in `slot` finds at its position: aim the task at the battler, look the party slot's selection up in `table`, run the probe of `type`, and store a found result in the battler's unk_0B. */
 static inline void Area_ClaimPartyActor(s32 slot, const u8* table, s32 type) {
     PartyMember* battler;
