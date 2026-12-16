@@ -305,7 +305,7 @@ extern u8               g_MenuClockColon[MENU_SHORT_LABEL_SIZE];
 extern u8*              g_MenuCommandLabels[MENU_COMMAND_LABEL_COUNT];
 extern u8               g_MenuCommandRows[MENU_COMMAND_ROW_COUNT][MENU_COMMAND_ROW_BYTES];
 /* D_801E5B7C */
-extern u8*              g_MenuAbilityListNames[ABILITY_TYPE_COUNT];
+extern u8*              g_MenuAbilityListNames[MENU_ABILITY_LIST_COUNT];
 
 typedef struct PartySwapCell {
     u16 x;

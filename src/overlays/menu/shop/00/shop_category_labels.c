@@ -18,7 +18,7 @@ static u8 s_AbilityTitleAttack[MENU_MEDIUM_LABEL_SIZE] = "ATTACK";
 static u8 s_AbilityTitleSkill[MENU_MEDIUM_LABEL_SIZE]  = "SKILL";
 
 /* D_801E5B7C */
-u8* g_MenuAbilityListNames[ABILITY_TYPE_COUNT] = {
+u8* g_MenuAbilityListNames[MENU_ABILITY_LIST_COUNT] = {
     s_AbilityTitleHeal,
     s_AbilityTitleAssist,
     s_AbilityTitleAttack,
