@@ -1138,7 +1138,7 @@ MATCH void Battle_PartyStartCast(void) {
         if (!(g_AbilityTraits[g_Battle.action_id].mask & BATTLE_ABILITY_ATTACK_POSE)) {
             work = g_Game.current;
             if (work->u.turn.action_flags.value & BATTLER_ACTION_DRAGON_FORM) {
-                SELF(PartyMember)->arg.vars = D_801EB23C[g_Battle.dragon_form];
+                SELF(PartyMember)->arg.vars = g_BattleDragonFormStepIds[g_Battle.dragon_form];
             } else {
                 SELF(PartyMember)->arg.vars = g_BattleCharacterStepIds[work->chr.character_id];
             }
@@ -1264,8 +1264,8 @@ MATCH void Battle_PartySpawnBattlerEffect(void) {
     slot              = &g_BattleEffects[Battle_AllocEffect(BATTLE_EFFECT_MODE_BATTLER, 5) & BYTE_MASK];
     work              = SELF(PartyMember);
     current           = g_Game.current;
-    slot->screen_x    = work->screen_x.value - (s8)s_LoaderSceneBytes[current->chr.character_id * 2];
-    slot->screen_y    = work->screen_y.value - (s8) * (&D_80181D99 + current->chr.character_id * 2);
+    slot->screen_x    = work->screen_x.value - g_BattlePartyEffectOffsets[current->chr.character_id].x;
+    slot->screen_y    = work->screen_y.value - g_BattlePartyEffectOffsets[current->chr.character_id].y;
     work->header.step = work->header.step + 1;
 }
 

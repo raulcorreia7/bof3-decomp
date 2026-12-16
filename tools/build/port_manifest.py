@@ -88,6 +88,8 @@ _GROWN_GLOBAL_SPECS: dict[str, tuple[str, int, str]] = {
     "g_AreaLoads": ("AreaLoad* const[200]", 200 * 4, "exe/slus_004_22"),
     "g_EncounterZones": ("const EncounterZone* const[200]", 200 * 4, "exe/slus_004_22"),
     "g_AreaMusicChoices": ("ScriptList[15]", 15 * 8, "exe/slus_004_22"),
+    "g_SndXACues": ("u16*[3]", 3 * 4, "exe/slus_004_22"),
+    "g_CharMasterModifiers": ("u8*[17]", 17 * 4, "exe/slus_004_22"),
     "g_ItemCategoryLabelPointers": ("u8*[5]", 5 * 4, "emi/etc/game/00"),
     "g_ScenarioHandlers": ("ScenarioHandlers*[20]", 20 * 4, "emi/etc/game/00"),
     "g_ScenarioRunHandlers": ("Callback*[20]", 20 * 4, "emi/etc/game/00"),
@@ -410,7 +412,7 @@ _SCRATCH_PAD_OFFSETS: dict[int, str] = {
     0x3C: "screen[4]",
     0x40: "rim_screen.xy[0]",
     0x44: "self",
-    0x48: "unk_48[0]",
+    0x48: "work[0]",
 }
 
 _THREAD_OFFSETS: dict[int, str] = {
@@ -616,7 +618,7 @@ def _resolve_grown_addr(addr: int) -> tuple[str, str, int | None] | None:
         if sub == 0x44:
             return "g_ScratchPad", "g_ScratchPad.self", None
         if 0x48 <= sub < 0x400:
-            return "g_ScratchPad", f"g_ScratchPad.unk_48[{sub - 0x48}]", None
+            return "g_ScratchPad", f"g_ScratchPad.work[{sub - 0x48}]", None
     # g_AreaCellPacketLists[56][6] (0x80142CC0..0x80143740)
     if 0x80142CC0 <= addr < 0x80143740:
         row, rem = divmod(addr - 0x80142CC0, 0x30)

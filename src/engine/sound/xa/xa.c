@@ -1,6 +1,8 @@
 /* The XA stream. */
 #include "engine/slus/slus.h"
 
+#define SND_XA_RESOLVE_PAD_BYTES 8
+
 static void SND_XASetSyncResult(CDSyncStatus intr, u8* result);
 
 static void SND_XAResolveStream(s32 stream_id);
@@ -43,7 +45,7 @@ MATCH static void SND_XAResolveStream(s32 stream_id) {
     s32  bound;
     s32  second_offset;
     /* FAKE: address-taken 8-byte local reserves retail's unused frame slot; the pointer itself is never dereferenced. */
-    u8   buffer[8];
+    u8   buffer[SND_XA_RESOLVE_PAD_BYTES];
     u8*  buffer_ptr;
     /* FAKE: extra stays in a1. */
     FAKE_REG(s32, extra, "a1");
@@ -54,7 +56,7 @@ MATCH static void SND_XAResolveStream(s32 stream_id) {
     scale           = ((stream_id >> 12) != 0) ? 0x10 : 8;
     filter_channel  = &g_SndXA.filter_channel;
     *filter_channel = 0;
-    entry           = (u16*)g_SndXACues[stream_id >> 12];
+    entry           = g_SndXACues[stream_id >> 12];
     count           = stream_id & 0xFFF;
     index           = 0;
     if (count > 0) {

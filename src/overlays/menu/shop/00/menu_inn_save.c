@@ -659,6 +659,18 @@ MATCH void Menu_SaveSlotsOut(void) {
     }
 }
 
+/* Draws the memory-card port tabs and clears the cached save-slot table back to empty defaults. */
+static inline void SAVE_ResetPortTabSlots(void) {
+    SAVE_DrawPortTabs(98, 76, g_SaveCardPortMask, g_SaveCardPort, 1);
+    g_SaveSlotCount                 = 3;
+    g_SaveCardFreeBlocks            = 0xF;
+    g_MenuYesNoCursor               = 0;
+    g_SaveSlotFirst                 = 0;
+    g_SaveSlots[2].bytes.card_index = GAME_NONE;
+    g_SaveSlots[1].bytes.card_index = GAME_NONE;
+    g_SaveSlots[0].bytes.card_index = GAME_NONE;
+}
+
 /* func_801D543C */
 MATCH void Menu_SaveReportResult(void) {
     s32 resource;
@@ -688,14 +700,7 @@ MATCH void Menu_SaveReportResult(void) {
             MENU_DRAW_HEADER();
             panel_timer = 8;
             UI_TextDraw(28, 22, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(GAME_TEXT_NO_SAVE_FILE));
-            SAVE_DrawPortTabs(98, 76, g_SaveCardPortMask, g_SaveCardPort, 1);
-            g_SaveSlotCount                 = 3;
-            g_SaveCardFreeBlocks            = 0xF;
-            g_MenuYesNoCursor               = 0;
-            g_SaveSlotFirst                 = 0;
-            g_SaveSlots[2].bytes.card_index = GAME_NONE;
-            g_SaveSlots[1].bytes.card_index = GAME_NONE;
-            g_SaveSlots[0].bytes.card_index = GAME_NONE;
+            SAVE_ResetPortTabSlots();
             break;
         case SAVE_WRITE_STATUS_WRITE_FAILED:
             resource = 7;
@@ -715,14 +720,7 @@ MATCH void Menu_SaveReportResult(void) {
             MENU_DRAW_HEADER();
             panel_timer = 8;
             UI_TextDraw(28, 22, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(GAME_TEXT_INIT_COMPLETE));
-            SAVE_DrawPortTabs(98, 76, g_SaveCardPortMask, g_SaveCardPort, 1);
-            g_SaveSlotCount                 = 3;
-            g_SaveCardFreeBlocks            = 0xF;
-            g_MenuYesNoCursor               = 0;
-            g_SaveSlotFirst                 = 0;
-            g_SaveSlots[2].bytes.card_index = GAME_NONE;
-            g_SaveSlots[1].bytes.card_index = GAME_NONE;
-            g_SaveSlots[0].bytes.card_index = GAME_NONE;
+            SAVE_ResetPortTabSlots();
             break;
         case SAVE_WRITE_STATUS_CREATED:
             MENU_DRAW_HEADER();
