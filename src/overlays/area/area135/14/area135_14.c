@@ -269,9 +269,9 @@ MATCH void Area_BlackShipPanelOpen(void) {
     if (SELF(Actor)->vars[3] != 0) {
         step     = SELF(Actor)->timer;
         sample_w = step * 25;
-        x        = g_BlackShipEarlyPanelBoxX + ((0xC8 - sample_w) / 2);
+        x        = g_BlackShipEarlyPanelBox.x + ((0xC8 - sample_w) / 2);
         sample_h = step * 6;
-        y        = g_BlackShipEarlyPanelBoxY + ((0x30 - sample_h) >> 1);
+        y        = g_BlackShipEarlyPanelBox.y + ((0x30 - sample_h) >> 1);
         UI_WindowDrawBoxOutline(x, y, sample_w, sample_h);
     }
     if (SELF(Actor)->timer == 8) {
@@ -282,8 +282,8 @@ MATCH void Area_BlackShipPanelOpen(void) {
 /* func_801F358C */
 MATCH void Area_DrawBlackShipPanel(void) {
     if (SELF(Actor)->vars[3] != 0) {
-        UI_WindowDrawPanelBox(g_BlackShipEarlyPanelBoxX, g_BlackShipEarlyPanelBoxY, g_BlackShipEarlyPanelBoxWidth,
-                              g_BlackShipEarlyPanelBoxHeight);
+        UI_WindowDrawPanelBox(g_BlackShipEarlyPanelBox.x, g_BlackShipEarlyPanelBox.y, g_BlackShipEarlyPanelBox.w,
+                              g_BlackShipEarlyPanelBox.h);
         Area_BlackShipPanelMessage();
     }
     Area_BlackShipPanelDrawPiece(0, 0);
@@ -293,8 +293,8 @@ MATCH void Area_DrawBlackShipPanel(void) {
 /* func_801F3604 */
 MATCH void Area_BlackShipPanelDrawAlt(void) {
     if (SELF(Actor)->vars[3] != 0) {
-        UI_WindowDrawPanelBox(g_BlackShipEarlyPanelBoxX, g_BlackShipEarlyPanelBoxY, g_BlackShipEarlyPanelBoxWidth,
-                              g_BlackShipEarlyPanelBoxHeight);
+        UI_WindowDrawPanelBox(g_BlackShipEarlyPanelBox.x, g_BlackShipEarlyPanelBox.y, g_BlackShipEarlyPanelBox.w,
+                              g_BlackShipEarlyPanelBox.h);
         Area_BlackShipPanelMessage();
     }
     Area_BlackShipPanelDrawPiece(1, 0);
@@ -304,8 +304,8 @@ MATCH void Area_BlackShipPanelDrawAlt(void) {
 /* func_801F367C */
 MATCH void Area_BlackShipPanelDraw(void) {
     if (SELF(Actor)->vars[3] != 0) {
-        UI_WindowDrawPanelBox(g_BlackShipEarlyPanelBoxX, g_BlackShipEarlyPanelBoxY, g_BlackShipEarlyPanelBoxWidth,
-                              g_BlackShipEarlyPanelBoxHeight);
+        UI_WindowDrawPanelBox(g_BlackShipEarlyPanelBox.x, g_BlackShipEarlyPanelBox.y, g_BlackShipEarlyPanelBox.w,
+                              g_BlackShipEarlyPanelBox.h);
         Area_BlackShipPanelMessage();
     }
     Area_BlackShipPanelDrawPiece(0, 0);
@@ -327,9 +327,9 @@ MATCH void Area_BlackShipPanelClose(void) {
     if (SELF(Actor)->vars[3] != 0) {
         step     = SELF(Actor)->timer;
         sample_w = step * 25;
-        x        = g_BlackShipEarlyPanelBoxX + ((0xC8 - sample_w) / 2);
+        x        = g_BlackShipEarlyPanelBox.x + ((0xC8 - sample_w) / 2);
         sample_h = step * 6;
-        y        = g_BlackShipEarlyPanelBoxY + ((0x30 - sample_h) >> 1);
+        y        = g_BlackShipEarlyPanelBox.y + ((0x30 - sample_h) >> 1);
         UI_WindowDrawBoxOutline(x, y, sample_w, sample_h);
     }
     next = SELF(Actor)->timer;

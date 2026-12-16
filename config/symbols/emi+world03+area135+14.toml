@@ -80,10 +80,7 @@ Area_BlackShipSetCameraTarget = { addr = 0x801F6168, type = "func", source = "Se
 Area_BlackShipOpenMessage = { addr = 0x801F61A8, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
 g_AreaBlackShipBeamModeHandlers = { addr = 0x801F61F8, type = "Callback", size = 0x8, source = "Mode dispatch table for the Black Ship beam effect." }
 g_AreaBlackShipMarkersModeHandlers = { addr = 0x801F6200, type = "Callback", size = 0x10, source = "table Area_BlackShipMarkersUpdate dispatches by its mode, step or sub-step index" }
-g_BlackShipEarlyPanelBoxX = { addr = 0x801F6210, type = "u16", size = 0x2, source = "Panel box X coordinate in Area_BlackShipPanelOpen/Draw/Close." }
-g_BlackShipEarlyPanelBoxY = { addr = 0x801F6212, type = "u16", size = 0x2, source = "Panel box Y coordinate in Area_BlackShipPanelOpen/Draw/Close." }
-g_BlackShipEarlyPanelBoxWidth = { addr = 0x801F6214, type = "u16", size = 0x2, source = "Panel box width in Area_DrawBlackShipPanel." }
-g_BlackShipEarlyPanelBoxHeight = { addr = 0x801F6216, type = "u16", size = 0x2, source = "Panel box height in Area_DrawBlackShipPanel." }
+g_BlackShipEarlyPanelBox = { addr = 0x801F6210, type = "BlackShipPanelBox", size = 0x8, source = "Panel window bounds passed to UI_WindowDrawPanelBox and UI_WindowDrawBoxOutline." }
 g_AreaBlackShipPanelModeHandlers = { addr = 0x801F6218, type = "Callback", size = 0x18, source = "table Area_BlackShipPanelUpdate dispatches by its mode, step or sub-step index" }
 g_BlackShipEarlyPanelPieceRects = { addr = 0x801F6230, type = "RECT", size = 0x28, source = "Panel piece screen rects and UV quads in Area_BlackShipPanelDrawPiece." }
 g_AreaBlackShipGateStepHandlers = { addr = 0x801F6258, type = "Callback", size = 0x14, source = "table Area_BlackShipGateUpdate dispatches by its mode, step or sub-step index" }

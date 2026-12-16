@@ -36,11 +36,17 @@ extern Callback g_AreaBlackShipBeamModeHandlers[];
 /* D_801F6200 */
 extern Callback g_AreaBlackShipMarkersModeHandlers[];
 
-/* The panel box words UI_WindowDrawPanelBox draws: x, y, width and height. */
-extern u16 g_BlackShipEarlyPanelBoxX;
-extern u16 g_BlackShipEarlyPanelBoxY;
-extern u16 g_BlackShipEarlyPanelBoxWidth;
-extern u16 g_BlackShipEarlyPanelBoxHeight;
+/* Panel window bounds passed to UI_WindowDrawPanelBox and UI_WindowDrawBoxOutline. */
+typedef struct BlackShipPanelBox {
+    u16 x; /* 0x00 */
+    u16 y; /* 0x02 */
+    u16 w; /* 0x04 */
+    u16 h; /* 0x06 */
+} BlackShipPanelBox;
+
+ASSERT_SIZE(BlackShipPanelBox, 0x8);
+
+extern BlackShipPanelBox g_BlackShipEarlyPanelBox;
 
 /* Places the task at the area focus point and reads the height there. */
 /* Draws the cross of lines at a world point, tinted by the task red. */
