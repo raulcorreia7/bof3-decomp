@@ -92,12 +92,9 @@ MATCH void Script_Begin(s32 script_index, s32 position) {
     if (SELF(Actor)->active_flags & 0x1) {
         Actor_SelectSprite(SELF(Actor)->script_record);
     } else {
-        AreaScripts*       scripts = MEM_PTR(AreaScripts, g_Scripts);
-        AreaScriptSection* section;
-
-        table               = (u8*)scripts + ((s32*)&scripts->dir_size)[SELF(Actor)->script_section];
-        section             = (AreaScriptSection*)table;
-        SELF(Actor)->script = (u8*)section + ((u16*)&section->slot_size)[SELF(Actor)->script_record];
+        table = MEM_PTR(u8, g_Scripts);
+        table += (&((AreaScripts*)table)->dir_size)[SELF(Actor)->script_section];
+        SELF(Actor)->script = table + (&((AreaScriptSection*)table)->slot_size)[SELF(Actor)->script_record];
     }
     Script_Seek(code);
 }

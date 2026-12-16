@@ -810,21 +810,20 @@ MATCH void Area_UpdateLayerRects(void* obj) {
 MATCH void Area_CellIndex(void) {
     /* FAKE: unused frame, 8 bytes. */
     FAKE_STACK_PADS(u8, 8);
-    s16*               table_base;
-    s16*               value;
-    s16*               cell;
-    u8*                record;
-    AreaMapCellHeader* cell_header;
-    u8*                table;
-    s32                origin_x;
-    s32                origin_y;
-    s32                row_offset;
-    s32                column_offset;
-    s32                row;
-    s32                column;
-    s32                dy;
-    uptr               base;
-    u16                record_index;
+    s16* table_base;
+    s16* value;
+    s16* cell;
+    u8*  record;
+    u8*  table;
+    s32  origin_x;
+    s32  origin_y;
+    s32  row_offset;
+    s32  column_offset;
+    s32  row;
+    s32  column;
+    s32  dy;
+    uptr base;
+    u16  record_index;
 
     table_base = (s16*)&g_AreaCellGrid;
     for (row = 0; row < AREA_CELL_GRID_ROWS; row++) {
@@ -848,11 +847,10 @@ MATCH void Area_CellIndex(void) {
             /* FAKE: Reuse v1 for the x delta, difference and adjusted column. */
             FAKE_REG(sptr, difference, "v1");
             s32 raw_row;
-            cell_header = (AreaMapCellHeader*)record;
-            difference  = cell_header->x_01 - origin_x;
-            dy          = cell_header->y_00 - origin_y;
-            raw_row     = difference + dy;
-            difference  = difference - dy;
+            difference = ((AreaMapCellHeader*)record)->x_01 - origin_x;
+            dy         = ((AreaMapCellHeader*)record)->y_00 - origin_y;
+            raw_row    = difference + dy;
+            difference = difference - dy;
             if (((u32)raw_row < AREA_CELL_GRID_ROWS) && ((u32)difference < AREA_CELL_GRID_ROWS)) {
                 {
                     s32 row_delta;
@@ -893,7 +891,7 @@ MATCH void Area_CellIndex(void) {
                     *cell      = difference;
                 }
             }
-            record += cell_header->words_02 * 4;
+            record += ((AreaMapCellHeader*)record)->words_02 * 4;
         } while (*(u32*)record != 0);
     }
 }
