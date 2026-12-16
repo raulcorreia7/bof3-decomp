@@ -24,7 +24,7 @@ MATCH static void BMagic_SuddenDeathOrbitStart(void) {
     g_BMagicOrbit->angle       = 0;
     g_BMagicOrbit->roll_step   = 7;
     g_BMagicOrbit->fade_level  = 0;
-    g_BMagicOrbit->step.delay  = 0x40;
+    g_BMagicOrbit->step.delay  = 64;
     g_BMagicOrbit->wedge_phase = rand();
     g_BMagicOrbit->header.step += 1;
 }
@@ -49,7 +49,7 @@ MATCH static void BMagic_SuddenDeathOrbitCircle(void) {
     g_BMagicOrbit->wedge_phase++;
     if (--g_BMagicOrbit->step.delay == 0) {
         if (g_BattleEffectBattler->header.step == 3) {
-            g_BMagicOrbit->step.delay = 0x40;
+            g_BMagicOrbit->step.delay = 64;
         } else {
             g_BMagicOrbit->step.delay = 1;
         }

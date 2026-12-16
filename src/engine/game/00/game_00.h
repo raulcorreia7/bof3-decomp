@@ -169,8 +169,6 @@ typedef struct TileRun {
         u16   raw;
         s16   signed_raw;
     } key;
-
-    u8 pad_07;
 } TileRun;
 
 ASSERT_SIZE(TileRun, TILE_RUN_SIZE);
