@@ -43,10 +43,6 @@ MATCH void Menu_DrawConfigWindow(s32 x, s32 y) {
     }
 }
 
-struct ConfigText {
-    char* text[6];
-};
-
 typedef struct {
     MenuConfigMediumLabel  msg_speed;
     u8                     pad_0A[6];
@@ -59,8 +55,12 @@ typedef struct {
     MenuConfigAutorunLabel autorun;
     MenuConfigLongLabel    controller;
     u8                     pad_4B[5];
-    struct ConfigText      chosen;
-    struct ConfigText      all;
+
+    struct ConfigText {
+        char* text[6];
+    } chosen;
+
+    struct ConfigText all;
 } ConfigRowLabels;
 
 typedef union {
