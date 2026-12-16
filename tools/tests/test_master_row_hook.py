@@ -18,9 +18,9 @@ const void* Probe_Row(int id, const void* row, int index);
 PROBE = r"""
 #include "src/engine/party/character/char_apply_master.c"
 
-uptr g_CharMasterModifiers[17];
+u8* g_CharMasterModifiers[MASTER_COUNT];
 SaveData g_SaveData;
-u8 D_8014866C[CHAR_INDEX_COUNT * 5];
+u8 g_CharStatBonuses[CHAR_INDEX_COUNT * 5];
 
 static const u8 s_Replacement[] = {RES_INDEX_FIRE, 2, MASTER_MOD_END};
 static int s_Override;
