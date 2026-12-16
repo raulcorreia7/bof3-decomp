@@ -28,13 +28,13 @@ uptr TestAddress(unsigned long address) {
 }
 
 static void Reader(void) {}
+PORT(const) Callback g_SndSEReaders[SND_BANK_COUNT] = {0, Reader};
 
 int main(void) {
     SND_BGMPlay(3, 0, 0);
     if (filtered != 1 || g_SaveData.snd_bgm_id != 7) return 1;
     SND_BGMPlay(GAME_NONE, 0, 0);
     if (filtered != 1) return 2;
-    g_SndSEReaders[1] = (uptr)Reader;
     SND_SEPlay(0x0105);
     return played != 0x0105;
 }
@@ -48,7 +48,7 @@ SE_LAYER_FIELDS = (
 DATA = " ".join(
     [
         "g_SndSEFirstPlayFlag D_8018B418 D_8018B41A g_BGMTracks g_SaveData g_SelectionSepSlots g_SelectionSequences g_SndBGMCueLevel",
-        "g_SndSEBank g_SndSELastRetrigger g_SndSELastVoice g_SndSELayers g_SndSERecord g_SndSEReaders",
+        "g_SndSEBank g_SndSELastRetrigger g_SndSELastVoice g_SndSELayers g_SndSERecord",
         "g_SndSERetrigger g_SndSEUseVolume g_SndSEVABId g_SndSEVolumeL g_SndSEVolumeR g_SndVoiceStatus g_SelectionEffectVoices",
         *(
             f"g_SndSELayer{layer}{field}"
