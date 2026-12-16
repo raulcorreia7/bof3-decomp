@@ -36,6 +36,8 @@
 /* Non-const view preserves GCC 2.7.2 codegen under MATCHING=1 without shadowing HOOK_TABLE_BASE. */
 #ifndef g_AreaLoads
   #define g_AreaLoads ((void**)g_AreaLoads)
+s32 func_801F4FA4(s32 x, s32 y);
+
 #endif
 #define g_RouteSpeedScale ((u8*)g_RouteSpeedScale)
 
@@ -1170,5 +1172,7 @@ extern Callback         g_Scenario19DispatchHandlers[];
         return;                                                     \
     }                                                               \
     (on_other)()
+
+s32 func_801F4FA4(s32 x, s32 y);
 
 #endif

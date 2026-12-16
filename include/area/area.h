@@ -652,7 +652,7 @@ FAKE_ALIAS_DECL(s32 D_800E81E0);
 
 /* Cross-overlay area routines called from paired scenario overlays or game/00. */
 /* func_801F315C */
-bool Area_CheckDesertCampBoundary(s32 x, s32 y);
+bool Area_CheckDesertCampBoundary(s32 entry_x, s32 entry_y);
 /* func_801F3868 */
 void Area_TriggerWalkSync(void);
 /* func_801F3C3C */
@@ -665,8 +665,6 @@ void Area_SpawnOneAnimated(void);
 s32  Area_TeepoStepHook(s32 x, s32 y);
 /* func_801F4CD0 */
 void Area_FactoryTriggerWalkSync(void);
-/* func_801F4FA4 */
-s32  Area_ReturnZero(s32 x, s32 y);
 /* func_801F5208 */
 s32  Area_BlackShipStepTrigger(s32 x, s32 y);
 

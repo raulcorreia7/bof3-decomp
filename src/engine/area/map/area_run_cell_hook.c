@@ -49,7 +49,7 @@ MATCH s8 Area_RunCellHook(s32 entry_x, s32 entry_y) {
             case AREA_ID_EDEN_TEEPO_FIGHT:
                 return Area_TeepoStepHook(entry_x, entry_y);
             case AREA_ID_MYRIA_STATION_MYRIA_ROOM:
-                return Area_ReturnZero(entry_x, entry_y);
+                return func_801F4FA4(entry_x, entry_y);
             case AREA_ID_FAIRY_VILLAGE_DOLPHIN:
                 return func_801F3F2C(entry_x, entry_y);
             case AREA_ID_FAIRY_VILLAGE_176:

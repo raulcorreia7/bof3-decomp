@@ -926,7 +926,6 @@ Area_CheckDesertCampBoundary = { addr = 0x801F315C, type = "func", alias = true,
 Area_TriggerWalkSync = { addr = 0x801F3868, type = "func", alias = true, source = "Cross-overlay hook into emi/world04/area171/13." }
 Area_TeepoStepHook = { addr = 0x801F4CC4, type = "func", alias = true, source = "Cross-overlay hook into emi/world04/area172/13." }
 Area_FactoryTriggerWalkSync = { addr = 0x801F4CD0, type = "func", alias = true, source = "Cross-overlay hook into emi/world03/area118/13." }
-Area_ReturnZero = { addr = 0x801F4FA4, type = "func", alias = true, source = "Cross-overlay hook into emi/world04/area174/13." }
 Area_BlackShipStepTrigger = { addr = 0x801F5208, type = "func", alias = true, source = "Cross-overlay hook into emi/world03/area135/14." }
 g_Scenario18Handlers = { addr = 0x801F6D58, type = "ScenarioHandlers", size = 0x14, source = "The ScenarioHandlers record of scenario 18: g_ScenarioHandlers[18] points at it." }
 g_Scenario18RunHandlers = { addr = 0x801F6D80, type = "Callback", size = 0x4, alias = true, source = "The 1-entry run callback table of scenario 18: g_ScenarioRunHandlers[18] points at it." }

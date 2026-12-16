@@ -782,7 +782,7 @@ MATCH static u8 Battle_ApplyPartyPoison(void) {
 
     if (count != 0u) {
         Battle_OpenPanel();
-        Battle_QueueEvent(2u, 0u, 0u, 45u, UI_MessageGetText(0x18u));
+        Battle_QueueEvent(2u, 0u, 0u, 45u, UI_MessageGetText(BATTLE_TEXT_POISON_DAMAGE));
         return true;
     }
 

@@ -734,7 +734,7 @@ MATCH void Menu_SaveReportResult(void) {
         case 11:
             MENU_DRAW_HEADER();
             panel_timer = 8;
-            UI_TextDraw(28, 22, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(0x8BU));
+            UI_TextDraw(28, 22, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(GAME_TEXT_CARD_FULL));
             SAVE_DrawSlots(SAVE_SLOTS_X, SAVE_SLOTS_Y, 0U);
             break;
         default:
