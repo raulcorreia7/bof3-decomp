@@ -16,8 +16,12 @@ enum {
     AREA191_SPAWN_SET_BYTES  = 104
 };
 
+/* D_801F3C54 */
+extern Callback           g_AreaDesertCampTintModeHandlers[];
 /* D_801F41D0 */
 extern ScriptSelectorSpec g_AreaDesertCampFirstAnswerArgs[AREA191_ANSWER_COUNT];
+/* D_801F41DC */
+extern Callback           g_AreaDesertCampPulseStepHandlers[];
 /* D_801F41E8 */
 extern u8                 g_AreaDesertCampFirstTalkMessages[AREA191_TALK_MSG_BYTES];
 /* D_801F4218 */
@@ -32,17 +36,6 @@ extern u8                 g_AreaDesertCampFirstIndexedMessages[AREA191_TALK_MSG_
 extern u8                 g_AreaDesertCampFirstIndexedRowOffsets[AREA191_DAY_OFFSET_COUNT];
 /* D_801F42A0 */
 extern u8                 g_AreaDesertCampFirstActorSpawns[AREA191_SPAWN_SET_COUNT][AREA191_SPAWN_SET_BYTES];
-
-/* The scenario state byte and its flag word. */
-
-/* The game-overlay state bytes the request paths write. */
-/* The scratchpad work row. */
-/* The state dispatch table in the trailing payload. */
-/* D_801F3C54 */
-extern Callback g_AreaDesertCampTintModeHandlers[];
-/* The selection record and its two step tables. */
-/* D_801F41DC */
-extern Callback g_AreaDesertCampPulseStepHandlers[];
 
 /* Area_CampTalkMessage: the table of character ids has five entries; each message table
  * holds a row of nine entries per character, one per area column 0 to 8. */
