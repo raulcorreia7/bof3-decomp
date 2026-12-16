@@ -32,4 +32,20 @@
         GFX_AddPrim(GFX_LAYER_EFFECT, sizeof(POLY_G3));                                                                \
     } while (i < 8)
 
+#define AREA_DRAW_TRIANGLE_FAN_RGB(x, y, radius, angle, colors)                                     \
+    i = 0;                                                                                          \
+    do {                                                                                            \
+        prim = GFX_BeginPolyG3(1);                                                                  \
+        setXY2(prim, x, y, x + FIXED_MUL(radius, rcos(angle)), y + FIXED_MUL(radius, rsin(angle))); \
+        angle += AREA_RING_ANGLE_STEP;                                                              \
+        prim->x2 = x + FIXED_MUL(radius, rcos(angle));                                              \
+        prim->y2 = y + FIXED_MUL(radius, rsin(angle));                                              \
+        setRGB0(prim, (colors)[SELF(Actor)->vars[3]].r, (colors)[SELF(Actor)->vars[3]].g,           \
+                (colors)[SELF(Actor)->vars[3]].b);                                                  \
+        setRGB1(prim, 0, 0, 0);                                                                     \
+        setRGB2(prim, 0, 0, 0);                                                                     \
+        i += 1;                                                                                     \
+        GFX_AddPrim(GFX_LAYER_EFFECT, sizeof(POLY_G3));                                             \
+    } while (i < 8)
+
 #endif

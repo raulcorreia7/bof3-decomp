@@ -72,3 +72,14 @@
     AREA_TRIGGER_WALK_SYNC_COMMON(find_box, saved->param.vars |= BIT(index); g_AreaWalkFlags |= BIT(index);          \
                                   g_GameState->u.field.counter.unsigned_value = 2; SELF(PartyMember)->arg.count = 0; \
                                   SELF(PartyMember)->facing = (boxes)[bounds].facing, type = (boxes)[bounds].facing)
+
+#define AREA_TRIGGER_WALK_SYNC_FLAGGED_BOX(find_box, boxes)                                           \
+    AREA_TRIGGER_WALK_SYNC_COMMON(                                                                    \
+        find_box, g_GameState->u.field.counter.unsigned_value = 2; SELF(PartyMember)->arg.count = 0;  \
+        saved->param.vars |= BIT(index); g_AreaWalkFlags |= BIT(index);                               \
+        SELF(PartyMember)->facing = (boxes)[bounds].facing;                                           \
+        if (SYS_TestFlag(g_SaveData.scene_event_flags, (boxes)[bounds].flag_id) != 0) {               \
+            SELF(PartyMember)->facing ^= 4;                                                           \
+        },                                                                                            \
+        type = (boxes)[bounds].facing;                                                                \
+        if (SYS_TestFlag(g_SaveData.scene_event_flags, (boxes)[bounds].flag_id) != 0) { type ^= 4; })
