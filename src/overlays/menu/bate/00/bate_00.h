@@ -164,17 +164,17 @@ extern char          g_BateTrainingGainFormat[];
 extern SpriteRunPart D_801D8780[];
 extern u8            D_801D8EE0[];
 
-void Menu_BateEquipChooseItem(void);
 void Menu_UpdateBateStep2Sub0(void);
-void Menu_UpdateBateStep2Sub1(void);
-void Menu_RunBateStep2Sub2(void);
 void Menu_StartFadeIn(void);
 /* func_801D0EE4 */
 void Menu_BateOpenEquipPanels(void);
 /* func_801D0F70 */
 void Menu_BateWaitPanelsOpen(void);
+void Menu_UpdateBateStep2Sub1(void);
 /* func_801D1044 */
 void Menu_BateSelectEquipSlot(void);
+void Menu_BateEquipChooseItem(void);
+void Menu_RunBateStep2Sub2(void);
 /* func_80164EF8 */
 void Char_PreviewEquipStats(s32 index, u8* patch, u8* flags, u16* values);
 /* func_801D1C90 */

@@ -11,9 +11,6 @@
 
 extern u8            D_80148656;
 /* g_EmiOverlayHeader */
-extern SpriteRunPart g_MenuCharacterFrameSprites[47];
-extern u8            D_801D9B3C[];
-extern u8            D_801D9B44[];
 /* D_801D0C2C */
 extern char          g_MenuClockFormat[];
 /* D_801D0D64 */
@@ -26,6 +23,9 @@ extern u8            g_SaveSlotTimeColon[];
 extern u8            g_SaveCardPortLabelFirst[];
 /* D_801D0D7C */
 extern u8            g_SaveCardPortLabelSecond[];
+extern SpriteRunPart g_MenuCharacterFrameSprites[47];
+extern u8            D_801D9B3C[];
+extern u8            D_801D9B44[];
 /* Entries of the handler tables. */
 #define SHISU_STEP_COUNT        5
 #define SHISU_TASK_COUNT        4
