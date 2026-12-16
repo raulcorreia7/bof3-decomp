@@ -212,8 +212,11 @@ extern EncounterEnemy g_EncounterEnemies[ENCOUNTER_ENEMY_COUNT];
 extern u8             g_EmiPendingSepSlot;
 /* D_80146856 */
 extern u8             g_EmiPendingSequence;
+/* D_8014686B */
 extern u8             g_AreaTowerLightCount;
+/* D_80146880 */
 extern volatile u8    g_AreaDesertThirstSteps;
+/* D_80146881 */
 extern volatile u8    g_AreaDesertDrainCounter;
 /* D_801481D8 */
 extern CameraAngle    g_CameraOrbitAngle;
@@ -222,6 +225,7 @@ FAKE_ALIAS_DECL(u16 D_801481DC);
 extern Vec3S32 g_CameraOrbitOrigin;
 /* D_801481F8 */
 extern Vec3S32 g_CameraOrbitStep;
+/* D_8014820C */
 extern s16     g_ScriptScenarioId;
 FAKE_ALIAS_DECL(u8 D_80148356);
 FAKE_ALIAS_DECL(s16 D_80148358);
@@ -260,16 +264,19 @@ extern MenuPhase g_MenuStep;
 FAKE_ALIAS_DECL(u8 g_MenuPhaseStep);
 FAKE_ALIAS_DECL(u8 g_MenuPhaseSubStep);
 FAKE_ALIAS_DECL(u8 g_MenuPhaseState);
+/* D_80148653 */
 extern u8 g_MenuConfigStep;
 FAKE_ALIAS_DECL(u8 g_MenuStateSlot7);
 extern u8 D_8014865F;
 /* D_80148660 */
 extern u8 g_MenuDirectFormation;
+/* D_80148661 */
 extern u8 g_MenuPartyChanged;
 extern s8 D_80148662;
 extern u8 D_80148663;
 extern s8 D_80148664;
 #ifdef FAKE_DECL_START08_PENDING_CURSOR_VOLATILE
+/* D_80148665 */
 extern FAKE(volatile) u8 g_MenuSkillsPartyCursor;
 #else
 extern u8 g_MenuSkillsPartyCursor;
@@ -282,7 +289,9 @@ FAKE_ALIAS_DECL(s8 D_8014866A);
 /* D_8014866C */
 extern u8 g_CharStatBonuses[CHAR_INDEX_COUNT * CHAR_STAT_BONUS_COUNT];
 extern u8 D_80148694;
+/* D_8014869C */
 extern u8 g_MenuCampRequest;
+/* D_8014869D */
 extern u8 g_MenuWarpAreaId;
 #define SND_SEQ_STATE_SIZE (2 * 4 * SS_SEQ_TABSIZ)
 extern u8 D_80148A50[SND_SEQ_STATE_SIZE];
