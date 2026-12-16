@@ -520,3 +520,112 @@ def test_hook_abi_unified_provider_binding(tmp_path: Path) -> None:
         check=True,
     )
     subprocess.run([str(exe)], check=True)
+
+
+PROBE_WAVE4 = r"""
+#include <assert.h>
+#include <stddef.h>
+#include <stdint.h>
+#include <string.h>
+
+typedef uint8_t u8;
+typedef uint16_t u16;
+typedef uint32_t u32;
+typedef int32_t s32;
+typedef int64_t s64;
+typedef uintptr_t uptr;
+
+#include "hooks/bof3_hook_abi.h"
+
+static u16 g_last_base_id = 0xFFFFu;
+static u16 g_last_count_id = 0xFFFFu;
+static u16 g_last_cap_id = 0xFFFFu;
+
+static void* fake_resolve_base(void* user, const Bof3HookBaseRequest* req) {
+    (void)user;
+    if (req->out_count != NULL) {
+        g_last_count_id = req->id;
+        *req->out_count = *req->out_count + 4u;
+    } else {
+        g_last_base_id = req->id;
+    }
+    return (void*)(uptr)req->default_base;
+}
+
+static Bof3HookVerdict fake_intercept(void* user, Bof3HookInvocation* call) {
+    (void)user;
+    if ((call->flags & HOOK_FLAG_CAP) != 0u) {
+        g_last_cap_id = call->id;
+        call->value += 1;
+        return HOOK_MODIFY;
+    }
+    return HOOK_CONTINUE;
+}
+
+static const Bof3HookProvider g_wave4_provider = {
+    BOF3_HOOK_ABI_VERSION,
+    NULL,
+    fake_resolve_base,
+    NULL,
+    fake_intercept,
+};
+
+#define BOF3_HOOK_ABI_PROVIDER (&g_wave4_provider)
+#include "hooks/mods.h"
+
+int main(void) {
+    size_t count = 0;
+    const Bof3HookDescriptor* descs = Bof3Hook_GetDescriptors(&count);
+    size_t i;
+    int saw_boot = 0;
+    int saw_area = 0;
+    int saw_flag_clear = 0;
+    int saw_flag_toggle = 0;
+    int dummy = 0;
+
+    for (i = 0; i < count; i++) {
+        if ((descs[i].flags & HOOK_FLAG_BASE) != 0u) {
+            assert((descs[i].flags & (HOOK_FLAG_APPLY_BOOT | HOOK_FLAG_APPLY_AREA)) != 0u);
+            if ((descs[i].flags & HOOK_FLAG_APPLY_BOOT) != 0u) saw_boot++;
+            if ((descs[i].flags & HOOK_FLAG_APPLY_AREA) != 0u) saw_area++;
+        }
+        if (descs[i].api != NULL && strcmp(descs[i].api, "story.flag_clear") == 0) saw_flag_clear = 1;
+        if (descs[i].api != NULL && strcmp(descs[i].api, "story.flag_toggle") == 0) saw_flag_toggle = 1;
+    }
+    assert(saw_boot >= 20);
+    assert(saw_area >= 15);
+    assert(saw_flag_clear == 1);
+    assert(saw_flag_toggle == 1);
+
+    (void)HOOK_TABLE_BASE(formations, &dummy);
+    assert(g_last_base_id == HOOK_BASE_FORMATIONS);
+    assert(HOOK_TABLE_COUNT(formations, 8u) == 12u);
+    assert(g_last_count_id == HOOK_BASE_FORMATIONS);
+    assert(HOOK_CAP(enemy_level, 999) == 1000);
+    assert(g_last_cap_id == HOOK_CAP_ENEMY_LEVEL);
+    return 0;
+}
+"""
+
+
+@pytest.mark.skipif(CC is None, reason="no host C compiler")
+def test_hook_abi_wave4_concrete_ids_and_lifecycle(tmp_path: Path) -> None:
+    src = tmp_path / "probe_wave4.c"
+    exe = tmp_path / "probe_wave4"
+    src.write_text(PROBE_WAVE4)
+    subprocess.run(
+        [
+            CC,
+            "-std=c11",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-DMATCHING=0",
+            f"-I{ROOT / 'include'}",
+            str(src),
+            "-o",
+            str(exe),
+        ],
+        check=True,
+    )
+    subprocess.run([str(exe)], check=True)

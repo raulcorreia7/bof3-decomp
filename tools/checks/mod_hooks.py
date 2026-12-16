@@ -335,9 +335,14 @@ def hooks() -> list[dict]:
         if h["kind"] not in kinds
     ]
     errors += [
-        f"{h['name']}: apply is only for row hooks"
+        f"{h['name']}: apply is only for row or base hooks"
         for h in table
-        if h["kind"] != "row" and "apply" in h
+        if h["kind"] not in ("row", "base") and "apply" in h
+    ]
+    errors += [
+        f"{h['name']}: apply must be 'boot' or 'area_load'"
+        for h in table
+        if "apply" in h and h["apply"] not in ("boot", "area_load")
     ]
     errors += [
         f"{h['name']}: symbol is only for row or base hooks"
@@ -428,6 +433,27 @@ def c_enums(table: list[dict]) -> str:
             out.append(f"    {(prefix + h['name']).ljust(width)} = {h['id']}{comma}")
         out.append("};")
         out.append("")
+    defines = []
+    for kind, prefix, macro_prefix in (
+        ("base", "HOOK_BASE_", "BOF3_HOOK_BASE_ID_"),
+        ("cap", "HOOK_CAP_", "BOF3_HOOK_CAP_ID_"),
+    ):
+        rows = sorted(
+            (h for h in table if h["kind"] == kind and "key" in h),
+            key=lambda h: h["id"],
+        )
+        if not rows:
+            continue
+        width = max(len(macro_prefix + h["key"]) for h in rows)
+        for h in rows:
+            defines.append(
+                f"#define {(macro_prefix + h['key']).ljust(width)} {prefix}{h['name']}"
+            )
+        defines.append("")
+    if defines:
+        out.append("/* clang-format off */")
+        out.extend(defines)
+        out.append("/* clang-format on */")
     return "\n".join(out) + "\n"
 
 

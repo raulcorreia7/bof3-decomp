@@ -365,7 +365,7 @@ MATCH void FairyCasino_HighLowShowResult(void) {
             UI_MessageStartArea(MSG_AREA175_HIGH_LOW_LOST);
         } else {
             g_CasinoStake =
-                (g_CasinoStake * g_CasinoHighLowMultipliers[g_CasinoPayoutSet][(s8)g_HighLowCardIndex - 1] + 50) /
+                (g_CasinoStake * CASINO_HIGH_LOW_MULTIPLIERS[g_CasinoPayoutSet][(s8)g_HighLowCardIndex - 1] + 50) /
                 PERCENT_FULL;
             UI_MessageStartArea(MSG_AREA175_HIGH_LOW_WON);
         }
@@ -1003,7 +1003,7 @@ MATCH void FairyCasino_NumbersScoreGuess(void) {
                 (g_Commu02ChoiceCursor < 0) ? 0 : ((g_Commu02ChoiceCursor < 3) ? g_Commu02ChoiceCursor : 2);
         }
         index  = ((s8)g_Commu02Selection * 3 + g_Commu02ChoiceCursor) * 2 + g_CasinoPayoutSet * 48;
-        record = Item_GetRecord(g_CasinoNumbersPrizes[0][index + 1], g_CasinoNumbersPrizes[0][index]);
+        record = Item_GetRecord(CASINO_NUMBERS_PRIZES[0][index + 1], CASINO_NUMBERS_PRIZES[0][index]);
         for (i = 0; i < 12; i++) {
             g_TextVariables[1][i] = record[i];
         }
@@ -1094,8 +1094,8 @@ MATCH void FairyCasino_NumbersGivePrize(void) {
         u8 item;
 
         index    = ((s8)g_Commu02Selection * 3 + (s8)g_Commu02ChoiceCursor) * 2 + g_CasinoPayoutSet * 48;
-        category = g_CasinoNumbersPrizes[0][index + 1];
-        item     = g_CasinoNumbersPrizes[0][index];
+        category = CASINO_NUMBERS_PRIZES[0][index + 1];
+        item     = CASINO_NUMBERS_PRIZES[0][index];
         if (!(u8)Item_Add(category, item, HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, 1, SOURCE_CASINO, category, item), 0)) {
             UI_MessageStartArea(MSG_AREA175_ITEMS_FULL_DISCARD);
             *state = GAME_REQUEST_MESSAGE;

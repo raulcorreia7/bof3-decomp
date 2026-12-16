@@ -133,6 +133,8 @@ enum HookId {
     HOOK_MAP_OPCODE            = 226,
     HOOK_DIALOGUE_CHOICE       = 227,
     HOOK_CHAPTER_CHANGE        = 228,
+    HOOK_FLAG_CLEAR            = 229,
+    HOOK_FLAG_TOGGLE           = 230,
     HOOK_MENU_OPEN             = 256,
     HOOK_GAME_LOADED           = 257,
     HOOK_GAME_SAVED            = 258,
@@ -220,46 +222,50 @@ enum HookFuncId {
 };
 
 enum HookBaseId {
-    HOOK_BASE_ITEMS                    = 0,
-    HOOK_BASE_VITAL_ITEMS              = 1,
-    HOOK_BASE_WEAPONS                  = 2,
-    HOOK_BASE_ARMORS                   = 3,
-    HOOK_BASE_ACCESSORIES              = 4,
-    HOOK_BASE_ABILITIES                = 5,
-    HOOK_BASE_SHOPS                    = 6,
-    HOOK_BASE_LEVEL_GROWTH             = 7,
-    HOOK_BASE_MASTERS                  = 8,
-    HOOK_BASE_MASTER_SKILLS            = 9,
-    HOOK_BASE_MASTER_MODIFIERS         = 10,
-    HOOK_BASE_ENEMIES                  = 11,
-    HOOK_BASE_FORMATIONS               = 12,
-    HOOK_BASE_DRAGON_FORMS             = 13,
-    HOOK_BASE_GENE_AP_COSTS            = 14,
-    HOOK_BASE_DRAGON_RECIPES           = 15,
-    HOOK_BASE_DRAGON_PALETTES          = 16,
-    HOOK_BASE_GENE_AFFINITIES          = 17,
-    HOOK_BASE_DRAGON_COMBO_ABILITIES   = 18,
-    HOOK_BASE_DRAGON_FORM_ABILITIES    = 19,
-    HOOK_BASE_AREA_LOADS               = 20,
-    HOOK_BASE_WORLD_MAP_REGIONS        = 21,
-    HOOK_BASE_WORLD_MAP_DESTINATIONS   = 22,
-    HOOK_BASE_WORLD_MAP_BATTLEFIELDS   = 23,
-    HOOK_BASE_SCENARIO_HANDLERS        = 24,
-    HOOK_BASE_AREA_MUSIC               = 25,
-    HOOK_BASE_AREA_MESSAGES            = 26,
-    HOOK_BASE_FISHING_RODS             = 27,
-    HOOK_BASE_FISHING_LURES            = 28,
-    HOOK_BASE_FISHING_SPECIES          = 29,
-    HOOK_BASE_FISHING_TRADES           = 30,
-    HOOK_BASE_FAIRY_VILLAGE            = 31,
-    HOOK_BASE_FAIRY_GIFTS              = 32,
-    HOOK_BASE_FAIRY_EXPLORE_ROLLS      = 33,
-    HOOK_BASE_FAIRY_CULTURE_THRESHOLDS = 34,
-    HOOK_BASE_FAIRY_JOB_PROGRESS_CAPS  = 35,
-    HOOK_BASE_FAIRY_MUSIC_LEVEL_CAPS   = 36,
-    HOOK_BASE_FAIRY_JOB_SPAWN_SPOTS    = 37,
-    HOOK_BASE_BATTLE_LEARN_ODDS        = 38,
-    HOOK_BASE_ENCOUNTER_SPAWN_OFFSETS  = 39
+    HOOK_BASE_ITEMS                       = 0,
+    HOOK_BASE_VITAL_ITEMS                 = 1,
+    HOOK_BASE_WEAPONS                     = 2,
+    HOOK_BASE_ARMORS                      = 3,
+    HOOK_BASE_ACCESSORIES                 = 4,
+    HOOK_BASE_ABILITIES                   = 5,
+    HOOK_BASE_SHOPS                       = 6,
+    HOOK_BASE_LEVEL_GROWTH                = 7,
+    HOOK_BASE_MASTERS                     = 8,
+    HOOK_BASE_MASTER_SKILLS               = 9,
+    HOOK_BASE_MASTER_MODIFIERS            = 10,
+    HOOK_BASE_ENEMIES                     = 11,
+    HOOK_BASE_FORMATIONS                  = 12,
+    HOOK_BASE_DRAGON_FORMS                = 13,
+    HOOK_BASE_GENE_AP_COSTS               = 14,
+    HOOK_BASE_DRAGON_RECIPES              = 15,
+    HOOK_BASE_DRAGON_PALETTES             = 16,
+    HOOK_BASE_GENE_AFFINITIES             = 17,
+    HOOK_BASE_DRAGON_COMBO_ABILITIES      = 18,
+    HOOK_BASE_DRAGON_FORM_ABILITIES       = 19,
+    HOOK_BASE_AREA_LOADS                  = 20,
+    HOOK_BASE_WORLD_MAP_REGIONS           = 21,
+    HOOK_BASE_WORLD_MAP_DESTINATIONS      = 22,
+    HOOK_BASE_WORLD_MAP_BATTLEFIELDS      = 23,
+    HOOK_BASE_SCENARIO_HANDLERS           = 24,
+    HOOK_BASE_AREA_MUSIC                  = 25,
+    HOOK_BASE_AREA_MESSAGES               = 26,
+    HOOK_BASE_FISHING_RODS                = 27,
+    HOOK_BASE_FISHING_LURES               = 28,
+    HOOK_BASE_FISHING_SPECIES             = 29,
+    HOOK_BASE_FISHING_TRADES              = 30,
+    HOOK_BASE_FAIRY_VILLAGE               = 31,
+    HOOK_BASE_FAIRY_GIFTS                 = 32,
+    HOOK_BASE_FAIRY_EXPLORE_ROLLS         = 33,
+    HOOK_BASE_FAIRY_CULTURE_THRESHOLDS    = 34,
+    HOOK_BASE_FAIRY_JOB_PROGRESS_CAPS     = 35,
+    HOOK_BASE_FAIRY_MUSIC_LEVEL_CAPS      = 36,
+    HOOK_BASE_FAIRY_JOB_SPAWN_SPOTS       = 37,
+    HOOK_BASE_BATTLE_LEARN_ODDS           = 38,
+    HOOK_BASE_ENCOUNTER_SPAWN_OFFSETS     = 39,
+    HOOK_BASE_CASINO_HIGH_LOW_MULTIPLIERS = 40,
+    HOOK_BASE_CASINO_NUMBERS_PRIZES       = 41,
+    HOOK_BASE_FISHING_SHOP_STOCK          = 42,
+    HOOK_BASE_SHARED_MESSAGES             = 43
 };
 
 enum HookCapId {
@@ -274,6 +280,63 @@ enum HookCapId {
     HOOK_CAP_ENEMY_LEVEL = 8
 };
 
+/* clang-format off */
+#define BOF3_HOOK_BASE_ID_items                       HOOK_BASE_ITEMS
+#define BOF3_HOOK_BASE_ID_vital_items                 HOOK_BASE_VITAL_ITEMS
+#define BOF3_HOOK_BASE_ID_weapons                     HOOK_BASE_WEAPONS
+#define BOF3_HOOK_BASE_ID_armors                      HOOK_BASE_ARMORS
+#define BOF3_HOOK_BASE_ID_accessories                 HOOK_BASE_ACCESSORIES
+#define BOF3_HOOK_BASE_ID_spells                      HOOK_BASE_ABILITIES
+#define BOF3_HOOK_BASE_ID_shops                       HOOK_BASE_SHOPS
+#define BOF3_HOOK_BASE_ID_level_growth                HOOK_BASE_LEVEL_GROWTH
+#define BOF3_HOOK_BASE_ID_masters                     HOOK_BASE_MASTERS
+#define BOF3_HOOK_BASE_ID_master_skills               HOOK_BASE_MASTER_SKILLS
+#define BOF3_HOOK_BASE_ID_master_modifiers            HOOK_BASE_MASTER_MODIFIERS
+#define BOF3_HOOK_BASE_ID_enemies                     HOOK_BASE_ENEMIES
+#define BOF3_HOOK_BASE_ID_formations                  HOOK_BASE_FORMATIONS
+#define BOF3_HOOK_BASE_ID_dragon_forms                HOOK_BASE_DRAGON_FORMS
+#define BOF3_HOOK_BASE_ID_gene_ap_costs               HOOK_BASE_GENE_AP_COSTS
+#define BOF3_HOOK_BASE_ID_dragon_recipes              HOOK_BASE_DRAGON_RECIPES
+#define BOF3_HOOK_BASE_ID_dragon_palettes             HOOK_BASE_DRAGON_PALETTES
+#define BOF3_HOOK_BASE_ID_gene_affinities             HOOK_BASE_GENE_AFFINITIES
+#define BOF3_HOOK_BASE_ID_dragon_combo_abilities      HOOK_BASE_DRAGON_COMBO_ABILITIES
+#define BOF3_HOOK_BASE_ID_dragon_form_abilities       HOOK_BASE_DRAGON_FORM_ABILITIES
+#define BOF3_HOOK_BASE_ID_area_loads                  HOOK_BASE_AREA_LOADS
+#define BOF3_HOOK_BASE_ID_world_map_regions           HOOK_BASE_WORLD_MAP_REGIONS
+#define BOF3_HOOK_BASE_ID_world_map_destinations      HOOK_BASE_WORLD_MAP_DESTINATIONS
+#define BOF3_HOOK_BASE_ID_world_map_battlefields      HOOK_BASE_WORLD_MAP_BATTLEFIELDS
+#define BOF3_HOOK_BASE_ID_scenario_handlers           HOOK_BASE_SCENARIO_HANDLERS
+#define BOF3_HOOK_BASE_ID_area_music                  HOOK_BASE_AREA_MUSIC
+#define BOF3_HOOK_BASE_ID_area_messages               HOOK_BASE_AREA_MESSAGES
+#define BOF3_HOOK_BASE_ID_fishing_rods                HOOK_BASE_FISHING_RODS
+#define BOF3_HOOK_BASE_ID_fishing_lures               HOOK_BASE_FISHING_LURES
+#define BOF3_HOOK_BASE_ID_fishing_species             HOOK_BASE_FISHING_SPECIES
+#define BOF3_HOOK_BASE_ID_fishing_trades              HOOK_BASE_FISHING_TRADES
+#define BOF3_HOOK_BASE_ID_fairy_village               HOOK_BASE_FAIRY_VILLAGE
+#define BOF3_HOOK_BASE_ID_fairy_gifts                 HOOK_BASE_FAIRY_GIFTS
+#define BOF3_HOOK_BASE_ID_fairy_explore_rolls         HOOK_BASE_FAIRY_EXPLORE_ROLLS
+#define BOF3_HOOK_BASE_ID_fairy_culture_thresholds    HOOK_BASE_FAIRY_CULTURE_THRESHOLDS
+#define BOF3_HOOK_BASE_ID_fairy_job_progress_caps     HOOK_BASE_FAIRY_JOB_PROGRESS_CAPS
+#define BOF3_HOOK_BASE_ID_fairy_music_level_caps      HOOK_BASE_FAIRY_MUSIC_LEVEL_CAPS
+#define BOF3_HOOK_BASE_ID_fairy_job_spawn_spots       HOOK_BASE_FAIRY_JOB_SPAWN_SPOTS
+#define BOF3_HOOK_BASE_ID_battle_learn_odds           HOOK_BASE_BATTLE_LEARN_ODDS
+#define BOF3_HOOK_BASE_ID_encounter_spawn_offsets     HOOK_BASE_ENCOUNTER_SPAWN_OFFSETS
+#define BOF3_HOOK_BASE_ID_casino_high_low_multipliers HOOK_BASE_CASINO_HIGH_LOW_MULTIPLIERS
+#define BOF3_HOOK_BASE_ID_casino_numbers_prizes       HOOK_BASE_CASINO_NUMBERS_PRIZES
+#define BOF3_HOOK_BASE_ID_fishing_shop_stock          HOOK_BASE_FISHING_SHOP_STOCK
+#define BOF3_HOOK_BASE_ID_shared_messages             HOOK_BASE_SHARED_MESSAGES
+
+#define BOF3_HOOK_CAP_ID_hp          HOOK_CAP_HP
+#define BOF3_HOOK_CAP_ID_ap          HOOK_CAP_AP
+#define BOF3_HOOK_CAP_ID_stat        HOOK_CAP_STAT
+#define BOF3_HOOK_CAP_ID_level       HOOK_CAP_LEVEL
+#define BOF3_HOOK_CAP_ID_damage      HOOK_CAP_DAMAGE
+#define BOF3_HOOK_CAP_ID_zenny       HOOK_CAP_ZENNY
+#define BOF3_HOOK_CAP_ID_exp         HOOK_CAP_EXP
+#define BOF3_HOOK_CAP_ID_stack       HOOK_CAP_STACK
+#define BOF3_HOOK_CAP_ID_enemy_level HOOK_CAP_ENEMY_LEVEL
+
+/* clang-format on */
 /* End of the generated hook ids. */
 
 enum HookTextFamily {
@@ -463,15 +526,17 @@ enum HookSortOrder {
         Bof3Hook_ResolveRow((BOF3_HOOK_ABI_PROVIDER), (u16)(id), (const volatile void*)(row), (u32)(index))
   #endif
   #ifndef HOOK_TABLE_BASE
-    #define HOOK_TABLE_BASE(name, default_base)                                   \
-        Bof3Hook_ResolveBase((BOF3_HOOK_ABI_PROVIDER), 0u, #name, (default_base))
+    #define HOOK_TABLE_BASE(name, default_base)                                                                \
+        Bof3Hook_ResolveBase((BOF3_HOOK_ABI_PROVIDER), (u16)(BOF3_HOOK_BASE_ID_##name), #name, (default_base))
   #endif
   #ifndef HOOK_TABLE_COUNT
-    #define HOOK_TABLE_COUNT(name, default_count)                                                  \
-        Bof3Hook_DispatchRowCount((BOF3_HOOK_ABI_PROVIDER), 0u, #name, NULL, (u32)(default_count))
+    #define HOOK_TABLE_COUNT(name, default_count)                                                         \
+        Bof3Hook_DispatchRowCount((BOF3_HOOK_ABI_PROVIDER), (u16)(BOF3_HOOK_BASE_ID_##name), #name, NULL, \
+                                  (u32)(default_count))
   #endif
   #ifndef HOOK_CAP
-    #define HOOK_CAP(name, default_val) Bof3Hook_InterceptCap((BOF3_HOOK_ABI_PROVIDER), 0u, #name, (s64)(default_val))
+    #define HOOK_CAP(name, default_val)                                                                            \
+        Bof3Hook_InterceptCap((BOF3_HOOK_ABI_PROVIDER), (u16)(BOF3_HOOK_CAP_ID_##name), #name, (s64)(default_val))
   #endif
   #ifndef HOOK_FUNC_CALL
     #define HOOK_FUNC_CALL(...) BOF3_HOOK_CAT(BOF3_HOOK_FUNC_, BOF3_HOOK_NARGS(__VA_ARGS__))(__VA_ARGS__)
