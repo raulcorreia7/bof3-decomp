@@ -4808,18 +4808,8 @@ src/overlays/area/area087/13/overlay_data_1.c:g_AreaRhapalaScripts14
 src/overlays/area/area087/13/overlay_data_1.c:g_AreaRhapalaSetupStream
 src/overlays/area/area087/13/overlay_data_1.c:g_AreaSteps
 src/overlays/area/area087/13/overlay_data_1.c:s_gap_801F56F8
-<<<<<<< HEAD
-src/overlays/area/area087/13/overlay_data_2.c:D_801F5804
-src/overlays/area/area087/13/payload.c:D_801F4DAC
-||||||| e3636dbae9
-src/overlays/area/area087/13/overlay_data_2.c:D_801F5804
-src/overlays/area/area087/13/payload.c:D_801F4DAC
-src/overlays/area/area088/13/area088_13.c:D_801F5900
-=======
 src/overlays/area/area087/13/overlay_data_2.c:g_AreaRhapalaCellActorModeHandlers
 src/overlays/area/area087/13/payload.c:g_AreaRhapalaWorldMapKeys
-src/overlays/area/area088/13/area088_13.c:D_801F5900
->>>>>>> origin/main
 src/overlays/area/area088/13/area088_13.c:g_AreaModeHandlers
 src/overlays/area/area088/13/area088_13.c:g_UrkanTapaMapKeys
 src/overlays/area/area088/13/area088_13.h:D_801F591C
