@@ -754,6 +754,7 @@ def _pointer_paths_for_record(
             if kind == "union" and sub:
                 break
             continue
+        decl = re.sub(r"\bPORT\(\s*const\s*\)", "const", decl)
         fm = re.match(
             r"^.*\(\s*\*\s*([A-Za-z_]\w*)((?:\[[^\]]*\])*)\s*\)\s*\([^)]*\)$", decl
         )
@@ -2200,6 +2201,7 @@ def slot_calls(
 def extern_data_declarations(text: str) -> dict[str, tuple[str, str]]:
     """Return ``(qual_and_type, dims)`` of the first ``extern`` data declaration of each name."""
     text = FAKE_DECL_IFDEF.sub(r"\1", text)
+    text = re.sub(r"\bPORT\(\s*const\s*\)", "const", text)
     found: dict[str, tuple[str, str]] = {}
     for match in EXTERN_DATA.finditer(text):
         if match[2] in found:
