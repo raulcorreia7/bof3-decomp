@@ -312,9 +312,9 @@ extern u8       s_ScriptOpcodeLengths[16];
 extern Callback g_SceneStepHandlers[2];
 /* D_801C84AC */
 extern u8       s_EventFlagsReset[16];
-#define SCENE_EVENT_COUNT      64
-#define WORLD_MAP_REGION_COUNT 11
-#define SCENE_OBJECT_COUNT     66
+#define SCENE_EVENT_COUNT         64
+#define WORLD_MAP_REGION_COUNT    11
+#define SCENE_ACTOR_HANDLER_COUNT 66
 /* D_801C84BC */
 extern Callback           g_SceneEvents[SCENE_EVENT_COUNT];
 /* D_801C85BC */
@@ -322,7 +322,7 @@ extern u8                 s_ScenarioStateStepArgs[8];
 /* D_801C85C4 */
 extern Callback           g_WorldMapGuides[WORLD_MAP_REGION_COUNT];
 /* D_801C85F0 */
-extern SceneActorCallback g_SceneObjects[SCENE_OBJECT_COUNT];
+extern SceneActorCallback g_SceneObjects[SCENE_ACTOR_HANDLER_COUNT];
 
 #define TALK_MESSAGE_ROW_COUNT  3
 #define TALK_MESSAGE_CHAR_COUNT 11
