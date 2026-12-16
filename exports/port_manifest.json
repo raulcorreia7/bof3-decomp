@@ -31212,6 +31212,8 @@
         [2149526528,"g_AreaModuleId",4],
         [2149526532,"jtbl_801F2C04",52],
         [2149534508,"g_AreaMainHallBeamColors",3],
+        [2149534509,"g_AreaMainHallBeamColorsG",0],
+        [2149534510,"g_AreaMainHallBeamColorsB",0],
         [2149534512,"g_AreaMainHallBlockedCellsY",6],
         [2149534520,"g_AreaMainHallBeamModeHandlers",12],
         [2149534532,"g_AreaMainHallBeamSpans",24],
