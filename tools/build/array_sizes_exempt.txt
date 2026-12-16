@@ -191,6 +191,7 @@ include/game/game.h:g_UIPanelStepHandlers
 include/game/game.h:g_UIPanelTaskStepHandlers
 include/game/game.h:g_WorldMapBattlefieldContexts
 include/game/game.h:g_WorldMapGuides
+include/game/game.h:ids
 include/game/game.h:pad_00
 include/game/game.h:pad_25
 include/game/game.h:s_ActorScreenSpriteScripts
@@ -230,7 +231,6 @@ include/game/game.h:s_RouteSlotAlternates
 include/game/game.h:s_RouteStepScratch
 include/game/game.h:s_ScenarioStateStepArgs
 include/game/game.h:s_ScriptOpcodeLengths
-include/game/game.h:s_TalkMessageIds
 include/game/game.h:unk_12
 include/game/records.h:pad_25
 include/game/records.h:pad_2A
@@ -451,7 +451,6 @@ include/sys/scratchpad.h:vectors
 include/sys/scratchpad.h:words
 include/sys/scratchpad.h:xy
 src/engine/actor/motion/actor_facing_pick.c:delta
-src/engine/actor/ops/script_ops_flow.c:ids
 src/engine/actor/task/actor_block.c:cells
 src/engine/actor/task/actor_block.c:dist
 src/engine/actor/task/actor_block.c:pad_00
@@ -622,7 +621,7 @@ src/engine/game/00/data.c:s_RouteSlotAlternates
 src/engine/game/00/data.c:s_RouteStepScratch
 src/engine/game/00/data.c:s_ScenarioStateStepArgs
 src/engine/game/00/data.c:s_ScriptOpcodeLengths
-src/engine/game/00/data.c:s_TalkMessageIds
+src/engine/game/00/data.c:s_gap_801C87F9
 src/engine/game/00/data.h:bytes
 src/engine/game/00/data.h:bytes
 src/engine/game/00/data.h:g_AreaActions
