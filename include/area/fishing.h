@@ -14,7 +14,6 @@
  * stamina, facing and fish bytes of each. "Pond" is a community name, not a retail string.
  */
 
-#include "game/item.h"
 #include "types.h"
 
 /*
@@ -74,9 +73,5 @@ ASSERT_OFFSET(FishingRod, cursor_fast_return_speed, 0x07);
 ASSERT_OFFSET(FishingRod, snap_left_tension, 0x08);
 ASSERT_OFFSET(FishingRod, snap_right_tension, 0x09);
 ASSERT_SIZE(FishingRod, FISHING_ROD_STRIDE);
-
-/* The trades of every pond, indexed by the ids of g_FishingShopStock; area030/04 owns them. */
-/* D_801E2F7C */
-extern ManilloTrade g_FishingTrades[MANILLO_TRADE_ROW_COUNT];
 
 #endif
