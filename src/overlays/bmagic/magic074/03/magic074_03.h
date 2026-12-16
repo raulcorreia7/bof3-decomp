@@ -11,7 +11,7 @@ ASSERT_PSX_SIZE(BMagicVigorStepHandlers, 0x18);
 
 /* D_801EEC04 */
 extern const BMagicVigorStepHandlers g_BMagicVigorRunStepHandlers;
-extern BMagicEffect*                 D_801F20DC;
+extern BMagicEffect*                 g_BMagicSparkle;
 
 /* func_801EF710 */
 void BMagic_VigorSlotUpdate(void);
@@ -19,23 +19,23 @@ void BMagic_VigorSlotUpdate(void);
 void BMagic_VigorEffectClear(void);
 
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
-extern BMagicEffect D_801F055C[];
-#define BMAGIC_EFFECT_SLOTS    D_801F055C
+extern BMagicEffect g_BMagicSparkles[];
+#define BMAGIC_EFFECT_SLOTS    g_BMagicSparkles
 #define BMAGIC_EFFECT_COUNT    160
 
 /* The sparkle record being updated, its launch offset row and the shortest rise per type. */
-#define EFFECT_SPARKLE_TASK    D_801F20DC
-#define EFFECT_SPARKLE_OFFSETS D_801F0490
-#define EFFECT_SPARKLE_RISE    D_801F0550
-extern Pos2 D_801F0490[];
-extern u8   D_801F0550[];
+#define EFFECT_SPARKLE_TASK    g_BMagicSparkle
+#define EFFECT_SPARKLE_OFFSETS g_BMagicSparkleOffsets
+#define EFFECT_SPARKLE_RISE    g_BMagicSparkleRises
+extern Pos2 g_BMagicSparkleOffsets[];
+extern u8   g_BMagicSparkleRises[];
 /* The sparkle count of each type, and the launch delay step between its groups of four. */
-#define EFFECT_SPARKLE_COUNTS D_801F0548
-#define EFFECT_SPARKLE_DELAYS D_801F054C
-extern u8 D_801F054C[];
+#define EFFECT_SPARKLE_COUNTS g_BMagicSparkleCounts
+#define EFFECT_SPARKLE_DELAYS g_BMagicSparkleDelays
+extern u8 g_BMagicSparkleDelays[];
 /* The colour rows of each type. */
-#define EFFECT_SPARKLE_COLORS D_801F0530
-extern u8 D_801F0530[][4][3];
+#define EFFECT_SPARKLE_COLORS g_BMagicSparkleColors
+extern u8 g_BMagicSparkleColors[][4][3];
 
 void Effect_SparkleLaunch(void);
 
