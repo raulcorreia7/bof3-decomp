@@ -419,7 +419,7 @@ def test_slots_isolate_resident_images_and_support_lifecycle(tmp_path) -> None:
     subprocess.run([str(exe)], check=True)
 
 
-def test_slots_emi_lookup_and_overrides(tmp_path: Path) -> None:
+def test_slots_emi_lookup_and_overrides(tmp_path) -> None:
     import subprocess
 
     from build.native import SlotExport, slots_header_text, slots_text
