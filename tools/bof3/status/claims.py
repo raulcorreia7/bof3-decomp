@@ -175,9 +175,7 @@ def unit_definitions(path: Path) -> set[str]:
     }
 
 
-_PP_DIRECTIVE_RE = re.compile(
-    r"^[ \t]*#[ \t]*(if|ifdef|ifndef|elif|else|endif)\b(.*)$"
-)
+_PP_DIRECTIVE_RE = re.compile(r"^[ \t]*#[ \t]*(if|ifdef|ifndef|elif|else|endif)\b(.*)$")
 _NON_MATCHING_COND_RE = re.compile(
     r"^\s*(?:HOOK_PROVIDER_ENABLED(?:\s*!=\s*0)?|!\s*MATCHING|MATCHING\s*==\s*0)\s*(?:/\*.*\*/\s*)?$"
 )
@@ -213,9 +211,7 @@ def _strip_non_matching_branches(text: str) -> str:
     return "".join(out)
 
 
-def marked_names(
-    text: str, *markers: str, matching_only: bool = False
-) -> list[str]:
+def marked_names(text: str, *markers: str, matching_only: bool = False) -> list[str]:
     """Names of the functions defined under `markers` (default: both), in source order."""
     if matching_only:
         text = _strip_non_matching_branches(text)
