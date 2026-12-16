@@ -1,14 +1,17 @@
 #include "area120_13.h"
 
 u8       area120_13_payload[8] ALIGNED(4)                    = {0x30, 0x00, 0x36, 0x00, 0x50, 0x00, 0x48, 0x00};
+/* D_801F43C0 */
 Callback g_AreaCliffGaistSparkTileModeHandlers[9] ALIGNED(4) = {
     (Callback)Area_GaistSparksStart,  (Callback)Area_GaistSparksGather,  (Callback)Area_GaistSparksWait,
     (Callback)Area_GaistSparksClear,  (Callback)Area_GaistTilesCapture,  (Callback)Area_GaistTilesReadImage,
     (Callback)Area_GaistTilesScatter, (Callback)Area_GaistTilesActivate, (Callback)Area_GaistTilesFall};
+/* D_801F43E4 */
 u8 g_AreaCliffGaistSparkSideToggle ALIGNED(4)                                      = 0x00;
 static u8                          s_gap_801F43E5                                  = 0x2E;
 static u8                          s_gap_801F43E6                                  = 0x65;
 static u8                          s_gap_801F43E7                                  = 0x6F;
+/* D_801F43E8 */
 Callback                           g_AreaCliffGaistPulseStepHandlers[7] ALIGNED(4) = {
     (Callback)Area_GaistPulsePlace,   (Callback)Area_GaistPulseWaitBattle, (Callback)Area_GaistPulseTrackBattle,
     (Callback)Area_GaistPulseFadeOut, (Callback)Area_GaistPulseFlare,      (Callback)Area_GaistPulseStep,
@@ -72,6 +75,7 @@ u8 D_801F4404[1092] ALIGNED(4) = {
     0x0E, 0x08, 0x00, 0x00, 0xE3, 0x3E, 0xA2, 0xA1, 0x04, 0x0E, 0x0E, 0x00, 0x00, 0xFD, 0x0E, 0x0F, 0x00, 0x01, 0xEE,
     0xA2, 0xA1, 0x0B, 0xEE, 0xA2, 0x5F, 0x5F, 0xE6, 0x0E, 0x10, 0x00, 0x00, 0xA1, 0x0C, 0xEB, 0x5F, 0x5F, 0x0E, 0x10,
     0x00, 0x00, 0x5F, 0x5F, 0xA2, 0xFF, 0x00, 0x00, 0x00};
+/* D_801F4848 */
 void* g_AreaCliffGaistScripts[7] ALIGNED(4) = {(void*)((u8*)D_801F4404 + 0x280), (void*)((u8*)D_801F4404 + 0x284),
                                                (void*)((u8*)D_801F4404 + 0x2A0), (void*)((u8*)D_801F4404 + 0x3C0),
                                                (void*)((u8*)D_801F4404 + 0x3E8), (void*)((u8*)D_801F4404 + 0x410),
@@ -155,6 +159,7 @@ u8    D_801F4864[1472] ALIGNED(4)           = {
     0xE3, 0x47, 0xA1, 0x00, 0xEF, 0x00, 0x00, 0x0D, 0x2B, 0x00, 0x75, 0x80, 0x48, 0xA1, 0x06, 0x4E, 0x4E, 0x13, 0x48,
     0xA1, 0x00, 0xEF, 0x00, 0x0D, 0x22, 0x00, 0x74, 0x80, 0x48, 0xEF, 0x00, 0x0D, 0x1F, 0x80, 0x76, 0x00, 0x18, 0xFF,
     0x00, 0x0D, 0x23, 0x00, 0x74, 0x00, 0x48, 0xFF, 0x00};
+/* D_801F4E24 */
 u8* g_AreaCliffGaistScripts14[29] = {
     (u8*)D_801F4864,         (u8*)D_801F4864 + 0x8,   (u8*)D_801F4864 + 0x10,  (u8*)D_801F4864 + 0x18,
     (u8*)D_801F4864 + 0x20,  (u8*)D_801F4864 + 0x24,  (u8*)D_801F4864 + 0x28,  (u8*)D_801F4864 + 0x30,
@@ -167,10 +172,13 @@ u8* g_AreaCliffGaistScripts14[29] = {
 u8  D_801F4E98[32] ALIGNED(4)        = {0xE8, 0x02, 0xA1, 0x01, 0x46, 0xE3, 0x0C, 0x5F, 0x5F, 0x5F, 0x5F,
                                         0xA2, 0xEF, 0x00, 0x00, 0x00, 0xE8, 0x02, 0xA1, 0x0D, 0x0D, 0x22,
                                         0x00, 0x74, 0x80, 0x83, 0xE3, 0x3C, 0xA2, 0xEF, 0x00, 0x00};
+/* D_801F4EB8 */
 u8* g_AreaCliffGaistCameraScripts[2] = {(u8*)D_801F4E98, (u8*)D_801F4E98 + 0x10};
 u8  D_801F4EC0[28] ALIGNED(4) = {0xF0, 0x0B, 0x02, 0xD0, 0x00, 0x00, 0x0B, 0xFD, 0xD0, 0x00, 0x00, 0x05, 0xFE, 0xFF,
                                  0x00, 0x00, 0xD0, 0x00, 0xFF, 0xFF, 0xD0, 0x08, 0x80, 0x0C, 0xFF, 0x00, 0x00, 0x00};
+/* D_801F4EDC */
 u8* g_AreaCliffGaistSetupLists[2]            = {(u8*)D_801F4EC0, (u8*)D_801F4EC0 + 0x10};
+/* D_801F4EE4 */
 Callback g_AreaCliffGaistSteps[3] ALIGNED(4) = {(Callback)Area_AnswerPickScript, (Callback)Area_AnswerGaistScript,
                                                 (Callback)Area_AnswerTakeYourTime};
 /* D_801F4EF0 */

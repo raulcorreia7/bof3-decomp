@@ -340,12 +340,14 @@ MATCH s32 Area_ToggleTriggerSwitch(s32 x, s32 y) {
     AREA_TOGGLE_TRIGGER_SWITCH(x, y, D_801F55F0, D_801F55F1, D_801F55F2, D_801F55F3);
 }
 
+/* D_801F4624 */
 Callback g_AreaHiddenFactoryEntranceGateStepHandlers[6] = {
     Area_FactoryEntranceGateStart, Area_FactoryEntranceGateWait,  Area_FactoryEntranceGateSlideOut,
     Area_FactoryEntranceGateOpen,  Area_FactoryEntranceGateRaise, Area_FactoryEntranceGateClosed};
 
 u8 D_801F463C[8] = {0, 12, 13, 15, 12, 13, 15, 17};
 
+/* D_801F4644 */
 Callback g_AreaHiddenFactoryEntrancePanelStepHandlers[5] = {
     Area_FactoryEntrancePanelStart, Area_FactoryEntrancePanelShown, Area_FactoryEntrancePanelFall,
     Area_FactoryEntrancePanelHidden, Area_FactoryEntrancePanelRise};

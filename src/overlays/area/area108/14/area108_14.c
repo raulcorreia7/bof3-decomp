@@ -987,6 +987,7 @@ MATCH void Area_DoNothing(void) {
 /* D_801F56E8 */
 Callback g_AreaZombieDragonShardsModeHandlers[3] = {Area_ZombieDragonShardsStart, Area_ZombieDragonShardsBurst,
                                                     Area_ZombieDragonShardsEnd};
+/* D_801F56F4 */
 Callback g_AreaZombieDragonShardStepHandlers[2]  = {Area_ZombieDragonShardFly, Area_ZombieDragonShardDrift};
 /* D_801F56FC */
 Callback g_AreaZombieDragonDiscModeHandlers[7]   = {

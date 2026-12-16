@@ -544,7 +544,7 @@ MATCH static void Area_ChaserRollWatch(void) {
         Actor_Clear();
     } else {
         SELF_SET(actor);
-        *state                   = D_801F5724[RANDOM_MASK(0xF)];
+        *state                   = g_AreaBlackShipAmmoniteChaserRolls[RANDOM_MASK(0xF)];
         SELF(Actor)->header.mode = 2;
     }
 }
@@ -926,6 +926,7 @@ MATCH static void Area_ZubloRingDraw(s32* center, s32 radius) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_ZubloRingDrawSegment.inc.c"
 
+/* D_801F5724 */
 u8 g_AreaBlackShipAmmoniteChaserRolls[32] = {0x03, 0x04, 0x04, 0x05, 0x03, 0x05, 0x04, 0x04, 0x04, 0x03, 0x04,
                                              0x04, 0x05, 0x05, 0x04, 0x05, 0x1E, 0x1E, 0x3C, 0x3C, 0x3C, 0x3C,
                                              0x1E, 0x1E, 0x1E, 0x3C, 0x3C, 0x3C, 0x28, 0x28, 0x28, 0x28};
@@ -955,6 +956,7 @@ Callback g_AreaModeHandlers[24]                      = {Area_BlackShipAmmoniteEn
                                                         Area_ClearActor,
                                                         Area_ChaserResolveEscape,
                                                         Area_Row0CaughtLeader};
+/* D_801F57A4 */
 Callback g_AreaBlackShipAmmoniteRow1ModeHandlers[24] = {Area_BlackShipAmmoniteRow1EnterMode1,
                                                         Area_Row1StepSceneModes,
                                                         Area_Row1AdvanceMode3,
@@ -982,11 +984,15 @@ Callback g_AreaBlackShipAmmoniteRow1ModeHandlers[24] = {Area_BlackShipAmmoniteRo
 Callback D_801F5804[5] = {Area_WaitPressRight, Area_ChaserRollWatch, Area_ChaserWatchInput, Area_ChaserPauseWait,
                           Area_ChaserClearActor};
 
+/* D_801F5818 */
 s32 g_AreaBlackShipAmmoniteQuadEmitterCount = 0;
 
+/* D_801F581C */
 Callback g_AreaBlackShipAmmoniteQuadEmitterModeHandlers[3] = {Area_QuadEmitterInit, Area_QuadEmitterRun,
                                                               Area_QuadEmitterEnd};
+/* D_801F5828 */
 Callback g_AreaBlackShipAmmoniteRingModeHandlers[4] = {Area_ZubloRingStart, Area_ZubloRingGrow, Area_ZubloRingFade,
                                                        Area_ZubloRingClearActor};
+/* D_801F5838 */
 Callback g_AreaBlackShipAmmoniteSpinModeHandlers[4] = {Area_BlackShipAmmoniteSeedVelocity, Area_TurnSpinEffect,
                                                        Area_AmmoniteClearActor, Area_AmmoniteClearActor2};
