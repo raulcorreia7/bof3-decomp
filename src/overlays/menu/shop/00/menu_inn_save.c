@@ -135,7 +135,7 @@ MATCH void Menu_InnMenuChooseStay(void) {
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
         mode              = g_SaveSlotCursor;
         g_MenuSelectValue = 0;
-        D_801E60F4        = 0;
+        g_InnCancelled    = 0;
         if (mode == 0) {
             rate = &g_ShopStockParam;
             gold = &g_SaveData.zenny;
@@ -158,7 +158,7 @@ MATCH void Menu_InnMenuChooseStay(void) {
     }
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
     g_MenuSelectValue = 0;
-    D_801E60F4        = 1;
+    g_InnCancelled    = 1;
     g_MenuPhaseState += 2;
 }
 
@@ -192,7 +192,7 @@ MATCH void Menu_InnMenuChoiceOut(void) {
     count    = count + 1;
     *counter = count;
     if ((count & BYTE_MASK) == 6) {
-        if (D_801E60F4 != 0) {
+        if (g_InnCancelled != 0) {
             count              = g_MenuPhaseSubStep;
             *counter           = 0;
             g_MenuPhaseSubStep = count + 3;
@@ -874,7 +874,7 @@ MATCH void Menu_SaveFormatCard(void) {
     SAVE_DrawPortTabs(98, 76, g_SaveCardPortMask, g_SaveCardPort, 1);
     SAVE_AccessFile(0, 0, 0, 0, 0);
     if (g_SaveCardStatus == CARD_EVENT_OK || g_SaveCardStatus == CARD_EVENT_NEW) {
-        if (func_801EF200() != 0) {
+        if (SAVE_FormatCard() != 0) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
             g_SaveCardStatus = SAVE_WRITE_STATUS_FORMAT_FAILED;
         } else {

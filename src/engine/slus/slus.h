@@ -281,10 +281,7 @@ FAKE_ALIAS_DECL(s32 D_80145030);
 extern OT_TYPE  g_GfxLayerLinks[][GFX_LAYER_COUNT];
 /* D_801459D0 */
 extern OT_TYPE* g_GfxOTHeads[GFX_LAYER_COUNT];
-/* D_801459F8 */
-extern void*    g_SysSectorBuffer;
-/* D_801459FC */
-extern u8*      g_GfxUploadCursor;
+/* D_801459F8 and D_801459FC declared as aliases of g_AreaRuntime in slus/exports.h. */
 /* D_80145E9B declared in game/state.h. */
 /* D_8014626C */
 FAKE_ALIAS_DECL(ActorBase D_8014626C);
@@ -484,7 +481,7 @@ extern const char                  g_SysFileIdFormat[];
 extern const u32                   D_8014AAB8[4];
 extern u8                          D_8016432C;
 /* D_8017F44C */
-extern const char                  D_8017F44C[];
+extern const char                  g_SlusBuildStamp[];
 extern const void* const           g_ExceptionNames[];
 /* Retail data D_80170000-D_8017FFFF (one declaration each). */
 extern const u16                   s_DefaultInputMasks[10];
@@ -508,7 +505,6 @@ extern const u32                   g_AreaCellSideParts[4];
 extern const BundleOpcodeCallback  g_BundleOpcodes[7];
 extern u8                          D_8017F91C;
 extern u8                          D_8017F91D;
-extern const u16                   D_8017F92C[2];
 /* D_8017F930 */
 extern const u16                   g_UIMessagePanelOrigins[10];
 /* D_8017F944 */
@@ -521,7 +517,6 @@ extern const WindowTextRow         g_UIPresetRowLayouts[3];
 extern PanelRowWindow              g_UIPresetRowOffsets[];
 /* D_8017F964 */
 extern s16                         g_UIPresetRowScales;
-extern const u16                   D_8017F972;
 extern StoredEncounterZone         g_AreaEncounterZones[MAP_ZONE_COUNT];
 /* D_80181164 */
 extern StoredEncounterZone* const  g_EncounterZones[MAP_ZONE_LIST_COUNT];
@@ -539,7 +534,8 @@ extern ActorMovementCallback const g_ActorMovementHandlers[];
 extern u16                         g_VABProgramOffsets[4];
 extern u16                         g_VABToneOffsets[80];
 extern u16                         g_SndVolumeLevels[80];
-extern s8                          D_8018232A;
+/* D_8018232A */
+extern s8                          g_SndSEFirstPlayFlag;
 /* D_80182348 */
 extern u32                         g_SndBankSPUAddress[SND_LAYOUT_COUNT][SND_BANK_COUNT];
 /* D_8018239C */
@@ -680,8 +676,6 @@ extern void (*D_8018E7D4)(s16 voice);
 extern void (*D_8018E988)(s16 voice);
 extern s8                      D_8018E98C;
 extern u32                     D_80190C60; /* end of the BSS stup2 clears */
-extern u8                      D_801C839C[];
-extern u8                      D_801C839D[];
 /* D_801C83D8 */
 extern ActorModeCallback       g_ActorModeHandlers[ACTOR_MODE_COUNT];
 extern u8*                     g_ItemCategoryIds[];

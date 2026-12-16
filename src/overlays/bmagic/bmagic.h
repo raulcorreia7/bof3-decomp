@@ -402,7 +402,7 @@ typedef struct BMagicOrbit {
     /* 0x06 */ u8         timer_06;
     /* 0x07 */ u8         timer_07;
     /* 0x08 */ u8         frames_left;
-    /* 0x09 */ u8         unk_09;
+    /* 0x09 */ u8         fade_level;
     /* 0x0A */ u8         unk_0A;
     /* 0x0B */ u8         wedge_phase;
     /* 0x0C */ s16        radius;
@@ -439,7 +439,7 @@ extern BMagicOrbit* g_BMagicOrbit;
     COORD_INT(g_BMagicOrbit->pos.z) += g_BMagicOrbit->unk_0A;                                         \
     g_BMagicOrbit->wedge_phase++;                                                                     \
     if (g_FrameCount & 0x1) {                                                                         \
-        if (--g_BMagicOrbit->unk_09 == 0) {                                                           \
+        if (--g_BMagicOrbit->fade_level == 0) {                                                       \
             g_BattleEffectBattler->param.timer--;                                                     \
             CLEAR();                                                                                  \
         }                                                                                             \
@@ -483,7 +483,6 @@ FAKE_ALIAS_DECL(u16 g_BattleEffectPalette[256]);
 extern u16* g_BattleDragonArchives[DRAGON_ARCHIVE_FORM_COUNT][DRAGON_ARCHIVE_FACING_COUNT];
 
 /* Per-image effect entry points whose name is a different symbol in another overlay; battle/battle/03 keeps its own view. */
-void func_800AFC54(void);
 void Effect_MarkDamagedOnZeroTick(void);
 void Effect_StartOnZeroTick(void);
 void Effect_PlayOnIdleTick(void);
@@ -518,7 +517,6 @@ void Effect_DrawTexturedQuad(void);
     } while (0)
 
 /* Prototypes the images of this group share. */
-u32  func_800AF6B8(u32 axis_34_bound, u32 axis_38_bound, s32 packed_span, u32 extent);
 void Effect_SetActorMatrixRolled(void);
 void Effect_SetActorMatrixQuarterRoll(void);
 void BMagic_DrawDarkRing(void);

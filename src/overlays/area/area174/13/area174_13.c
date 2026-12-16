@@ -10,7 +10,7 @@ static u16  Area_MyriaRoomScreenAngle(s32* from, s32* to);
 
 /* func_801F2C04 */
 MATCH static void Area_MyriaRoomParticlesUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F4FAC, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaMyriaRoomParticleModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F2C48 */
@@ -128,7 +128,7 @@ MATCH static u8 Area_UpdateShots(void) {
             if (life == 0 || shot->pos.x.fixed >= g_PartyActors[0].pos.x.fixed - TO_COORD(1)) {
                 shot->active = 0;
             }
-            Area_MyriaRoomDrawBurst(&shot->pos.x.fixed, shot->unk_08, shot->unk_0A, shot->angle, 128, 0);
+            Area_MyriaRoomDrawBurst(&shot->pos.x.fixed, shot->radius_x, shot->radius_y, shot->angle, 128, 0);
         }
         shot++;
         i++;
@@ -215,15 +215,15 @@ MATCH static void Area_MyriaRoomInitParticle(AreaShot* shot) {
     shot->velocity.x = (SELF(Actor)->vel.x - SELF(Actor)->pos.x.fixed) >> 5;
     shot->velocity.y = (SELF(Actor)->vel.y - SELF(Actor)->pos.y.fixed) >> 5;
     shot->velocity.z = (SELF(Actor)->vel.z - SELF(Actor)->pos.z.fixed) >> 5;
-    shot->unk_08     = 0x40;
-    shot->unk_0A     = 0x20;
+    shot->radius_x   = 0x40;
+    shot->radius_y   = 0x20;
     shot->timer      = 32;
     shot->angle      = Area_MyriaRoomScreenAngle(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->vel.x);
 }
 
 /* func_801F344C */
 MATCH static void Area_MyriaRoomCellLiftUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F4FBC, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaMyriaRoomCellLiftStepHandlers, SELF(Actor)->header.step);
 }
 
 /* Shared code, placed here for link order. */

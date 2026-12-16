@@ -107,16 +107,16 @@ typedef enum GameCursorFlags {
 } GameCursorFlags;
 
 typedef struct GameReset {
-    u8  unk_00;
-    u8  unk_01;
-    u8  unk_02;
-    u8  unk_03;
-    u8  unk_04;
-    u8  unk_05;
-    u8  unk_06;
-    u8  unk_07;
-    u8  unk_08[2];
-    s16 unk_0A;
+    u8  flags;
+    u8  countdown;
+    u8  count;
+    u8  script_index;
+    u8  move_mode;
+    u8  direction;
+    u8  callback_index;
+    u8  wait;
+    u16 value;
+    s16 cursor;
 } GameReset;
 
 ASSERT_SIZE(GameReset, 0xc);
@@ -692,7 +692,8 @@ void  func_801D50E8(s16 x, s16 y, s16 width, s32 height, s32 window_style);
 void  func_801D5634(s32 index, s16 x, s16 y, u8* patch, u8 hide_changes, void* task);
 void  func_801D7AD0(MenuPanelTask* task);
 void  func_801D9B14(void);
-void  func_801DE1C0(void);
+/* func_801DE1C0 */
+void  Fishing_SpawnFish(void);
 /* func_801E0BD0 */
 void  Fishing_RunFrame(void);
 /* func_801E0C20 */
