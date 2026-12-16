@@ -250,11 +250,9 @@ void Area_StepPartyActors(void);
     (oy) = ((oy) - 0x80) << 7
 
 /* Decrement the actor timer and run Actor_MovementUpdate until it reaches zero, then invoke on_expire. */
-static inline void Area_StepActorTimer(Callback on_expire) {
-    Actor* work;
-    u8     timer;
+static inline void Area_StepActorTimer(Actor* work, Callback on_expire) {
+    u8 timer;
 
-    work  = SELF(Actor);
     timer = work->timer;
     if (timer == 0) {
         on_expire();

@@ -4,7 +4,7 @@
 /* Tick the scene timer and run Area_UpdateIdleActor when it expires, else the motion update. */
 /* func_801BC3B8 */
 MATCH void Area_StepIdleActorTimer(void) {
-    Area_StepActorTimer(Area_UpdateIdleActor);
+    Area_StepActorTimer(SELF(Actor), Area_UpdateIdleActor);
 }
 
 /* func_801BC400 */

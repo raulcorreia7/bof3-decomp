@@ -135,5 +135,5 @@ MATCH void Area_SceneCameraUpdate(void) {
 /* Tick the scene timer and run Area_SceneReset when it expires, else the motion update. */
 /* func_80167800 */
 MATCH void Area_SceneStepTimer(void) {
-    Area_StepActorTimer(Area_SceneReset);
+    Area_StepActorTimer(SELF(Actor), Area_SceneReset);
 }
