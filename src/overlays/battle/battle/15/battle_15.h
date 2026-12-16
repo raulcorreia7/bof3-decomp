@@ -586,26 +586,12 @@ extern u8                        D_80148656;
 extern u8*                       g_ItemCategoryIds[];
 extern u8*                       g_ItemCategoryCounts[];
 extern char                      g_MenuInventoryCountFormat[];
-extern u8                        D_801C90ED[];
-extern u8                        D_801CAF13;
-extern u32                       D_801EB082;
+/* D_801CAF13: g_Abilities[ABILITY_QUAKE].power as a direct symbol for Battle_UseAngler. */
+FAKE_ALIAS_DECL(u8 g_QuakeAbilityPower);
 /* D_801EBEF0 */
 extern BattleStatDisplayTemplate g_BattleStatDisplayTemplate;
-/* Battler base halfwords, one u16 per 0x118-byte enemy record. */
-extern u8                        D_801EBEFA; /* Nine-slot affinity mirror in the high battle block. */
-extern u8                        D_801EBEFB;
-extern u8                        D_801EBEFC;
-extern u8                        D_801EBEFD;
-extern u8                        D_801EBEFE;
-extern u8                        D_801EBEFF;
-extern u8                        D_801EBF00;
-extern u8                        D_801EBF01;
-extern u8                        D_801EBF02;
-/* The status words paired with the alternate local work entries (stride 0x140). */
-extern volatile s16              D_801EC2EE;
-extern volatile u16              D_801EC2F2;
-extern volatile u16              D_801EC30C;
-extern volatile u16              D_801EC312;
+/* D_801EC30C: volatile direct-address view of g_BattleCalcStats[1].power. */
+FAKE_ALIAS_DECL(volatile u16 g_BattleCalcAttackerPower);
 
 /* The battle program's handler tables call these functions. */
 /* func_80097FE8 */

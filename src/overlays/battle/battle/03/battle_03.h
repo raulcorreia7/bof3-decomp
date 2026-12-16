@@ -340,14 +340,11 @@ extern u16
 extern u8  s_BattleStatusRecoveryPenalties[];
 /* D_801EAFFC */
 extern u8  s_BattleStatusRecoveryChances[];
-/* D_801EB000 */
-extern u8  s_BattleActionNames[12][13];
 extern u8  D_801EB00D[];
 extern s32 D_801EB04E;
 extern u8  D_801EB05B[];
 extern u8  D_801EB068[];
 extern u8  D_801EB075[];
-extern u8  D_801EB082[];
 extern s32 D_801EB08F;
 /* D_801EB09C */
 extern volatile u16
@@ -462,7 +459,6 @@ extern BattleEffect* volatile g_BattleActiveEffect;
 /* D_801EC2E4 */
 extern u8  g_BattleMessageActive;
 /* kept: the overlays disagree on the sign of the defense word here, and Battle_PartyDamageStart's evasion update moves its code through the typed member. */
-extern u16 D_801EC2EE;
 extern u8  D_801EC303;
 
 /* func_8009BBE8 */

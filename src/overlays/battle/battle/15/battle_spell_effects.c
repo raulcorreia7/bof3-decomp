@@ -234,7 +234,7 @@ MATCH void Battle_CastMindSword(void) {
         enemy_index = index - 3;
         value       = g_BattleEnemyBattlers[enemy_index].stats.intelligence;
     }
-    D_801EC30C     = value;
+    g_BattleCalcAttackerPower = value;
     battler_index  = g_BattleActiveBattler;
     selection_type = g_Battle.target;
     /* FAKE: keeps the 0xFFFF load in the jal delay slot. */
@@ -302,7 +302,7 @@ MATCH void Battle_CastAura(void) {
     } else {
         value = ENEMY_COMBATANT(battler).stats.power * 2;
     }
-    D_801EC30C     = value;
+    g_BattleCalcAttackerPower = value;
     battler_index  = g_BattleActiveBattler;
     selection_type = g_Battle.target;
     /* FAKE: keeps the type-0x20 materialization in the jal delay slot. */
@@ -462,7 +462,7 @@ MATCH void Battle_CastBonebreak(void) {
 
     flags      = &g_BattleState;
     flag_value = *flags;
-    D_801EC2EE = 0;
+    g_BattleCalcStats[0].defense = 0;
     /* FAKE: the block holds these two stores in place. */
     do {
         *flags        = flag_value | BATTLE_STATE_DAMAGE_APPLIED;
@@ -478,7 +478,7 @@ MATCH void Battle_DealQuarterWeaponDamage(void) {
     if (g_Battle.action_type == BATTLE_ACTION_ABILITY && g_Battle.action_id == ABILITY_MIGHTY_CHOP) {
         g_Battle.flags |= BATTLE_STATE_DAMAGE_APPLIED;
     }
-    LOH(D_801EC2EE) = 0;
+    LOH(g_BattleCalcStats[0].defense) = 0;
     g_Battle.target_record->hp_change =
         (Battle_CalcDamage(g_Battle.active_battler, g_Battle.target, BATTLE_ELEMENT_FROM_WEAPON) / 4);
 }
@@ -702,7 +702,7 @@ MATCH void Battle_UseAngler(void) {
 
     g_Battle.action_type = BATTLE_ACTION_ABILITY;
     g_Battle.action_id   = ABILITY_QUAKE;
-    value                = Battle_RollActionDamage(g_Battle.active_battler, g_Battle.target, D_801CAF13, 0);
+    value                = Battle_RollActionDamage(g_Battle.active_battler, g_Battle.target, g_QuakeAbilityPower, 0);
     ((BattleTurn*)g_Battle.target_record)->hp_change = value;
     record                                           = g_Battle.target_record;
     record->hp_change                                = (s16)(u16)record->hp_change / 2;
