@@ -8,13 +8,13 @@ static MasterStats s_MenuMasterStats[MASTER_COUNT];
   #define s_MenuMasterSkills ((MasterSkill(*)[MASTER_SKILL_COUNT])HOOK_TABLE_BASE(master_skills, (s_MenuMasterSkills)))
   #define s_MenuMasterStats  ((MasterStats*)HOOK_TABLE_BASE(masters, (s_MenuMasterStats)))
 #endif
-static s16                  s_MenuMasterMessageIds[MASTER_MENU_MESSAGE_ID_COUNT];
+static s16 s_MenuMasterMessageIds[MASTER_MENU_MESSAGE_ID_COUNT];
 static PORT(const) Callback g_MasterGreetingStepHandlers[MASTER_MENU_SUBSTEP_COUNT];
 static PORT(const) Callback s_MasterOfferSubStepHandlers[SISYOU_SUB2_HANDLER_COUNT];
 static PORT(const) Callback s_MasterEnrollSubStepHandlers[SISYOU_SUB3_HANDLER_COUNT];
 static PORT(const) Callback s_MasterQuitSubStepHandlers[SISYOU_SUB4_HANDLER_COUNT];
 static PORT(const) Callback s_MasterLessonSubStepHandlers[SISYOU_SUB5_HANDLER_COUNT];
-static u8                   s_MenuMasterActorModes[MASTER_ACTOR_MODE_COUNT];
+static u8 s_MenuMasterActorModes[MASTER_ACTOR_MODE_COUNT];
 
 /* Request the active master's panel message once, then latch the UI state. */
 static inline void Master_RunActivePanelMessage(u8* state) {
