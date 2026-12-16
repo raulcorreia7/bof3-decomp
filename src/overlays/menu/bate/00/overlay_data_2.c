@@ -185,6 +185,7 @@ SpriteRunPart g_MenuListTab1OnSprites[4] ALIGNED(4) = {
     {18, 0, 0x2F},
     {0,  0, 0xFF}
 };
+/* D_801D8984 */
 SpriteRunPart g_MenuExperienceSprites[30] = {
     {0x00, 0x00, 0x0B},
     {0x01, 0x00, 0x0C},

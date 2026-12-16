@@ -5,6 +5,7 @@
 
 #include "shared/etc.h"
 #include "platform/platform.h"
+#include "overlays/menu/shared/menu_formats.h"
 
 FAKE_ALIAS_DECL(u8 D_8014835F);
 FAKE_ALIAS_DECL(u8 D_80148361);
@@ -15,10 +16,6 @@ FAKE_ALIAS_DECL(u8 g_MenuSelectValue);
 #define g_ScenarioState (*(struct ScenarioState*)&g_ScenarioState)
 
 FAKE_ALIAS_DECL(char D_80144DE4[5]);
-extern char          g_MenuStatFormat[];
-extern char          g_MenuExperienceFormat[];
-extern char          g_MenuExperienceBlank[];
-extern char          g_MenuZennyFormat[];
 extern u8            D_80148656;
 /* D_801D0C48 */
 extern char          g_MenuClockFormat[];
@@ -165,9 +162,7 @@ extern char          g_BateUnequipped[];
 extern char          g_BateTrainingTallyFormat[];
 extern char          g_BateTrainingGainFormat[];
 /* D_801D0C24 */
-extern char          g_MenuCurrentValueFormat[];
 /* D_801D0C2C */
-extern char          g_MenuMaxValueFormat[];
 extern SpriteRunPart D_801D8780[];
 extern u8            D_801D8EE0[];
 

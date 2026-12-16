@@ -6,6 +6,7 @@
 #include "hooks/viewport.h"
 #include "shared/etc.h"
 #include "platform/platform.h"
+#include "overlays/menu/shared/menu_formats.h"
 
 /* Antique IDs: GAME.EMI item table, @source: wiki:data/records#gameemi-fixed-tables. */
 #define SHOP_ANTIQUE_FIRST            ITEM_CLAY_VASE
@@ -122,16 +123,10 @@ extern char      g_SaveScanWildcard[];
 extern char      g_SaveCardIconTitleFormat[];
 /* D_801D0CDC */
 extern char      g_InoculationCostFormat[];
-extern char      g_MenuStatFormat[];
 /* D_801D0CE8 */
-extern char      g_MenuCurrentValueFormat[];
 /* D_801D0CF0 */
-extern char      g_MenuMaxValueFormat[];
 /* D_801D0CF8 */
-extern char      g_MenuExperienceFormat[];
 /* D_801D0CFC */
-extern char      g_MenuExperienceBlank[];
-extern char      g_MenuZennyFormat[];
 /* D_801D0D0C */
 extern char      g_MenuClockFormat[];
 extern char      g_SaveSlotLevelFormat[];

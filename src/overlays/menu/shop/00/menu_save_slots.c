@@ -238,4 +238,5 @@ MATCH void Menu_ClearSaveSlots(void) {
     }
 }
 
+/* D_801D0C68 */
 char g_SaveSlotTitleFormat[] = "BOF3-%02d/%02d/%02d";

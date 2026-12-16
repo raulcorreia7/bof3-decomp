@@ -22,6 +22,7 @@ Callback g_ShopZennyStepHandlers[SHOP_PANEL1_STATE_COUNT] = {
     Shop_ZennyPanelAdvanceY,
 };
 
+/* D_801E5DD8 */
 u16 g_ShopCursorFrameWidths[2] = { 0x0070, 0x0000 };
 
 /* D_801E5DDC */
@@ -48,11 +49,13 @@ Callback g_ShopItemsStepHandlers[SHOP_PANEL7_STATE_COUNT] = {
     Shop_ItemsPanelSlideLeft2,
 };
 
+/* D_801E5E0C */
 u8 g_ShopBuyListItemIcons[0x10] = {
     0x06, 0x08, 0x0A, 0x09, 0x0B, 0x0C, 0x06, 0x06, 0x06, 0x06, 0x14, 0x15,
     0x16, 0x00, 0x00, 0x00,
 };
 
+/* D_801E5E1C */
 u8 g_ShopBuyCountItemIcons[0x10] = {
     0x06, 0x08, 0x0A, 0x09, 0x0B, 0x0C, 0x06, 0x06, 0x06, 0x06, 0x14, 0x15,
     0x16, 0x00, 0x00, 0x00,
@@ -65,6 +68,7 @@ Callback g_ShopInventoryStepHandlers[SHOP_PANEL9_STATE_COUNT] = {
     Shop_InventoryPanelSlideLeft,
 };
 
+/* D_801E5E38 */
 u8 g_ShopSellCountItemIcons[0x10] = {
     0x06, 0x08, 0x0A, 0x09, 0x0B, 0x0C, 0x06, 0x06, 0x06, 0x06, 0x14, 0x15,
     0x16, 0x00, 0x00, 0x00,
@@ -123,6 +127,7 @@ static char D_801E5EEC[] = "High" T_SP "AP";
 
 static char D_801E5EF4[] = "Low" T_SP "AP";
 
+/* D_801E5EFC */
 uptr g_ShopSortOptionLabels[4] = {
     (uptr)&D_801E5EDC[0],
     (uptr)&D_801E5EE4[0],
@@ -175,8 +180,10 @@ SpriteRunPart g_ShopMasterLine2Run[4] = {
     {10, 0, 9}, {12, 0, 10}, {13, 0, 21}, {0, 0, SPRITE_RUN_END},
 };
 
+/* D_801E5F60 */
 char g_ShopMasterListTitle[] = "MSTR";
 
+/* D_801E5F68 */
 u32 g_ShopMasterClearedGlyph = 132;
 
 static u8 D_801E5F6C[0x8] = {
@@ -247,6 +254,7 @@ static u8 D_801E5FBC[0x4] = {
     0x9E, 0xAB, 0x26, 0xFF,
 };
 
+/* D_801E5FC0 */
 u8 *g_ShopMasterSkillLists[17] = {
     D_801E5F6C,
     D_801E5F74,
@@ -277,6 +285,7 @@ MenuPortraitSprite g_ShopPortraitAtlas[12] = {
 };
 
 u8         D_801E603C ALIGNED(4)         = 0;
+/* D_801E6040 */
 u8         g_ShopCommandCursor ALIGNED(4)         = 0;
 /* D_801E6044 */
 s8         g_ShopStockIndex ALIGNED(4)   = 0;
@@ -286,7 +295,9 @@ u8         g_ShopItemCategory ALIGNED(4) = 0;
 u8         g_ShopItemId ALIGNED(4)       = 0;
 /* D_801E6050 */
 u8         g_ShopItemCount ALIGNED(4)    = 0;
+/* D_801E6054 */
 u8         g_ShopAccessorySlotCursor ALIGNED(4)         = 0;
+/* D_801E6058 */
 u8         g_ShopHasEquipment ALIGNED(4)         = 0;
 /* D_801E605C */
 s32        g_ShopItemCountMax            = 0;
@@ -295,6 +306,7 @@ s32        g_ShopItemPrice               = 0;
 /* D_801E6064 */
 u16        g_ShopPricePercent ALIGNED(4) = 0;
 static u32 s_ShopPad0                    = 0;
+/* D_801E606C */
 u8         g_ShopSellOnlyMode ALIGNED(4)         = 0;
 static u32 s_ShopPad1                    = 0;
 /* D_801E6074 */
@@ -302,24 +314,36 @@ u8         g_SaveSlotFirst ALIGNED(4)    = 0;
 /* D_801E6078 */
 u8         g_SaveSlotCount ALIGNED(4)    = 0;
 u8         D_801E607C ALIGNED(4)         = 0;
+/* D_801E6080 */
 u8         g_SaveSlotsExitFlag ALIGNED(4)         = 0;
 static u32 s_ShopPad2                    = 0;
+/* D_801E6088 */
 u8         g_SaveCardFirstPort ALIGNED(4)         = 0;
+/* D_801E608C */
 u8         g_SaveCardSecondPort ALIGNED(4)         = 0;
 static u32 s_ShopPad3                    = 0;
+/* D_801E6094 */
 u8         g_SaveNextState ALIGNED(4)         = 0;
 
 /* D_801E6098 */
 SaveSlotRow g_SaveSlots[3] = {0};
 
+/* D_801E60EC */
 u8  g_SavePromptMessage ALIGNED(4) = 0;
+/* D_801E60F0 */
 u8  g_SaveSlotCursor ALIGNED(4) = 0;
 u8  D_801E60F4 ALIGNED(4) = 0;
+/* D_801E60F8 */
 u8  g_SaveCardPortMask ALIGNED(4) = 0;
+/* D_801E60FC */
 u8  g_SaveCardFreeBlocks ALIGNED(4) = 0;
+/* D_801E6100 */
 s16 g_CampPausedSeqTracks[4]         = {0};
+/* D_801E6108 */
 u8  g_SaveSlotDisplayNumber ALIGNED(4) = 0;
+/* D_801E610C */
 u8  g_SaveFileCount ALIGNED(4) = 0;
+/* D_801E6110 */
 u8  g_SaveCompleted ALIGNED(4) = 0;
 /* D_801E6114 */
 Offset2 g_MenuFormationArrowTurned[FORMATION_ARROW_VERTEX_COUNT] = {0};

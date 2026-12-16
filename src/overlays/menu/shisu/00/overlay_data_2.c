@@ -14,7 +14,9 @@ SpriteRunPart g_ShisuLine2Run[4] ALIGNED(4) = {
     {18, 0, 0x1F},
     {0,  0, 0xFF}
 };
+/* D_801D9798 */
 u8            g_ShisuIngredientItemIds[4]                = {0x4D, 0x23, 0x24, 0x56};
+/* D_801D979C */
 u8            g_ShisuMenuTitle[8]                        = "SHISU\0f";
 /* D_801D97A4 */
 SpriteRunPart g_MenuCharacterFrameSprites[47] ALIGNED(4) = {

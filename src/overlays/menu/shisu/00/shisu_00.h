@@ -5,23 +5,18 @@
 
 #include "shared/etc.h"
 #include "platform/platform.h"
+#include "overlays/menu/shared/menu_formats.h"
 
 #define g_ScenarioState (*(struct ScenarioState*)&g_ScenarioState)
 
 extern u8            D_80148656;
 /* g_EmiOverlayHeader */
-extern char          g_MenuStatFormat[];
 /* The value formats Menu_DrawCharacterWindow prints. */
-extern char          g_MenuCurrentValueFormat[];
-extern char          g_MenuMaxValueFormat[];
 /* D_801D0C18 */
-extern char          g_MenuExperienceFormat[];
 /* D_801D0C1C */
-extern char          g_MenuExperienceBlank[];
 extern SpriteRunPart g_MenuCharacterFrameSprites[47];
 extern u8            D_801D9B3C[];
 extern u8            D_801D9B44[];
-extern char          g_MenuZennyFormat[];
 /* D_801D0C2C */
 extern char          g_MenuClockFormat[];
 /* D_801D0D64 */

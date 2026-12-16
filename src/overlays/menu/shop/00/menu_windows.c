@@ -47,8 +47,10 @@ MATCH void Menu_DrawPanelIcon(u16 icon_x, u16 icon_y, s32 icon_u, s32 icon_v, u1
 
 #include "overlays/menu/shared/Menu_DrawEquipCompare.inc.c"
 
+/* D_801E5814 */
 u8 g_MenuLabelPoison[8] = "Pois" T_END;
 
+/* D_801E581C */
 u8 g_MenuLabelConfusion[8] = "Conf" T_END;
 
 /* D_801E5824 */

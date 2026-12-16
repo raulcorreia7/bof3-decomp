@@ -36,9 +36,13 @@ ShisuIngredients g_ShisuIngredients ALIGNED(4) = {
     {0, 0, 0, 0},
     0, 0, 0, 0
 };
+/* D_801DA034 */
 s32 g_ShisuToppingRatioScore   = 0;
+/* D_801DA038 */
 s32 g_ShisuSeasoningRatioScore = 0;
+/* D_801DA03C */
 s32 g_ShisuRoundScore          = 0;
+/* D_801DA040 */
 s32 g_ShisuBalanceScore        = 0;
 /* D_801DA044 */
 s32 g_ShisuDishScore           = 0;

@@ -911,6 +911,8 @@ MATCH void Menu_SaveAskNext(void) {
     }
 }
 
+/* D_801D0C1C */
 char g_InnCostFormat[4]             = "%d";
+/* D_801D0C20 */
 char g_SaveCardFileNameFormat[0x18] = "BASLUS-00422BOF3%02d";
 char D_801D0C38[4]                  = "";

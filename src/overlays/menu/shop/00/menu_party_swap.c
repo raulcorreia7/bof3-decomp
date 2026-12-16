@@ -626,6 +626,7 @@ MATCH static void Menu_PartySwapClearScreen(void) {
 }
 
 /* Cells of 6 bytes, two cells per 0xC row: Menu_PartySwapDrawRows reads [row][side]. */
+/* D_801E5BC8 */
 PartySwapCell g_PartySwapCells[3][2] = {
     {{0x0011, 0x003E, 0, 0}, {0x009D, 0x0041, 1, 0}},
     {{0x0011, 0x0074, 0, 0}, {0x009D, 0x0075, 1, 0}},
@@ -665,8 +666,10 @@ Pos2 g_ShopFacingSteps[8] = {
     {1,  0 },
 };
 
+/* D_801E5C68 */
 u8 g_ShopStatusLabelPoison[8] = {0xFF, 0xFF, 0xA0, 0x62, 0x00, 0x00, 0x00, 0x00};
 
+/* D_801E5C70 */
 u8 g_ShopStatusLabelConfusion[8] = {0x64, 0x88, 0x81, 0x88, 0x00, 0x30, 0x31, 0x0B};
 
 /* D_801E5C78 */
@@ -754,13 +757,16 @@ Callback g_SkillInkSub2StepHandlers[SKILL_INK_SUB2_COUNT] = {Menu_SkillInkSub2St
 Callback g_SkillInkSub3StepHandlers[SKILL_INK_SUB3_COUNT] = {Menu_SkillInkSub3Step0, Menu_SkillInkSub3Step1,
                                                              Menu_SkillInkSub3Step2};
 
+/* D_801E5D1C */
 u8 g_SkillInkNoteTitle[8] = "NOTE";
+/* D_801E5D24 */
 u8 g_SkillInkListTitle[8] = "SKILL";
 
 /* D_801E5D2C */
 Callback g_AbilityStockCommands[3] = {Menu_PackAbilityStock, Menu_SortAbilityStockByCostDescending,
                                       Menu_SortAbilityStockByCostAscending};
 
+/* D_801E5D38 */
 u8 g_SkillInkCountLabel[] = "Ink";
 
 /* D_801E5D3C */
