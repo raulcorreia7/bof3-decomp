@@ -9818,7 +9818,6 @@ src/overlays/boss/boss025/13/beyd_training_fights.c:g_BossZigScriptHandlers
 src/overlays/boss/boss025/13/beyd_training_fights.c:g_BossZigScripts
 src/overlays/boss/boss025/13/beyd_training_fights.c:g_BossZigSoundIds
 src/overlays/boss/boss025/13/beyd_training_fights.c:g_BossZigStrikeStepHandlers
-src/overlays/boss/boss025/13/boss025_13.h:D_801FE4EC
 src/overlays/boss/boss025/13/boss025_13.h:g_BossBeydDuelHitStepHandlers
 src/overlays/boss/boss025/13/boss025_13.h:g_BossBeydDuelModeHandlers
 src/overlays/boss/boss025/13/boss025_13.h:g_BossBeydDuelScriptHandlers
@@ -9834,6 +9833,7 @@ src/overlays/boss/boss025/13/boss025_13.h:g_BossZigScriptHandlers
 src/overlays/boss/boss025/13/boss025_13.h:g_BossZigScripts
 src/overlays/boss/boss025/13/boss025_13.h:g_BossZigSoundIds
 src/overlays/boss/boss025/13/boss025_13.h:g_BossZigStrikeStepHandlers
+src/overlays/boss/boss025/13/boss025_13.h:g_SceneSavedBattleOrder
 src/overlays/boss/boss028/16/boss028_16.c:g_BossDropEffectModeHandlers
 src/overlays/boss/boss028/16/boss028_16.c:g_BossDropHitStepHandlers
 src/overlays/boss/boss028/16/boss028_16.c:g_BossDropStepHandlers
@@ -11380,12 +11380,12 @@ src/overlays/scenario/scena05/00/garr_fight_fill.c:D_801F73D8
 src/overlays/scenario/scena05/00/overlay_data_1.c:g_SceneActorModeHandlers
 src/overlays/scenario/scena05/00/overlay_data_1.c:g_SceneContestSeedIds
 src/overlays/scenario/scena05/00/overlay_data_1.c:g_SceneEntityDispatch
-src/overlays/scenario/scena05/00/overlay_data_2.c:D_801FD6BC
 src/overlays/scenario/scena05/00/overlay_data_2.c:g_Scenario05DispatchHandlers
 src/overlays/scenario/scena05/00/overlay_data_2.c:g_Scenario05RunHandlers
 src/overlays/scenario/scena05/00/overlay_data_2.c:g_SceneActorDispatch
 src/overlays/scenario/scena05/00/overlay_data_2.c:g_SceneDumpCellHandlers
 src/overlays/scenario/scena05/00/overlay_data_2.c:g_SceneDumpCellTriggers
+src/overlays/scenario/scena05/00/overlay_data_2.c:s_gap_801FD6BC
 src/overlays/scenario/scena05/00/scena05_00.h:g_Scenario05DispatchHandlers
 src/overlays/scenario/scena05/00/scena05_00.h:g_Scenario05RunHandlers
 src/overlays/scenario/scena05/00/scena05_00.h:g_SceneContestSeedIds

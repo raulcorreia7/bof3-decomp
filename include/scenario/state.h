@@ -84,4 +84,22 @@ typedef struct ScenarioHandlers {
 
 ASSERT_PSX_SIZE(ScenarioHandlers, 0x14);
 
+/* Contest rematch HP/AP state persisted in scena05 and read/written by boss018. */
+typedef struct ContestSavedStats {
+    u16 left_dodai_hp;  /* 0x00 (0x801FD6FC) */
+    u16 boss_ap;        /* 0x02 (0x801FD6FE) */
+    u16 boss_hp;        /* 0x04 (0x801FD700) */
+    u16 right_dodai_hp; /* 0x06 (0x801FD702) */
+} ContestSavedStats;
+
+ASSERT_SIZE(ContestSavedStats, 0x08);
+
+/* D_801FD6FC */
+extern ContestSavedStats g_SceneContestSavedStats;
+/* Direct-address views of g_SceneContestSavedStats for boss018/16 PS1 codegen. */
+FAKE_ALIAS_DECL(u16 g_SceneSavedLeftDodaiHP);
+FAKE_ALIAS_DECL(u16 g_SceneSavedContestBossAP);
+FAKE_ALIAS_DECL(u16 g_SceneSavedContestBossHP);
+FAKE_ALIAS_DECL(u16 g_SceneSavedRightDodaiHP);
+
 #endif

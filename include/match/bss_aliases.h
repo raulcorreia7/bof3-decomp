@@ -616,6 +616,10 @@
   #define D_8018E9A1                     (g_SaveCardDirectory[0x11])
   #define D_8018E9A4                     (*(s32_alias*)&g_SaveCardDirectory[0x14])
   #define D_801C7F74                     (&g_WorldMapRegions[0].area_id)
+  #define g_SceneSavedLeftDodaiHP        (g_SceneContestSavedStats.left_dodai_hp)
+  #define g_SceneSavedContestBossAP      (g_SceneContestSavedStats.boss_ap)
+  #define g_SceneSavedContestBossHP      (g_SceneContestSavedStats.boss_hp)
+  #define g_SceneSavedRightDodaiHP       (g_SceneContestSavedStats.right_dodai_hp)
 
     /* On host, g_SaveData and g_Game are native C objects, never reached via PSX_ADDR(0x8014xxxx). */
   #define PARTY_MENU_FLAGS()             (g_SaveData.party.menu_flags)
