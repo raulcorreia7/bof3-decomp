@@ -76,10 +76,6 @@ extern Callback           g_MenuBateStepHandlers[MENU_BATE_STEP_COUNT];
 /* D_801D86F0 */
 extern s8                 g_BateWhelpName[8];
 extern u8                 g_MenuLabelAgility[];
-/* D_801D8B18 */
-extern u8                 g_MenuLabelPoison[8];
-/* D_801D8B20 */
-extern u8                 g_MenuLabelConfusion[8];
 /* D_801D8B38 */
 extern u8                 g_MenuEquipRowIcons[];
 /* D_801D8B40 */
@@ -163,14 +159,12 @@ void UI_ListDrawAbilityRow(s32 x, s32 y, u8 shade, u8 element, u8* name, u8 cost
 void Menu_DrawPanelFrame(s16 x, s16 y, s32 width, s32 height);
 
 /* The stat, empty and blank cell formats. */
-extern char          g_BateEquipStatFormat[];
-extern char          g_BateEquipUnavailable[];
-extern char          g_BateUnequipped[];
-extern char          g_BateTrainingTallyFormat[];
-extern char          g_BateTrainingGainFormat[];
-/* D_801D8780 */
-extern SpriteRunPart g_MenuCharacterFrameSprites[47];
-extern u8            D_801D8EE0[];
+extern char g_BateEquipStatFormat[];
+extern char g_BateEquipUnavailable[];
+extern char g_BateUnequipped[];
+extern char g_BateTrainingTallyFormat[];
+extern char g_BateTrainingGainFormat[];
+extern u8   D_801D8EE0[];
 
 void Menu_UpdateBateStep2Sub0(void);
 void Menu_StartFadeIn(void);
