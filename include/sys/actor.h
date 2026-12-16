@@ -30,6 +30,7 @@
 /* The record's size, its stride in the table and the table's row count. */
 #define ACTOR_SIZE            sizeof(Actor)
 #define ACTOR_COUNT           30
+#define ACTOR_ACTION_NONE     0x7F
 
 /* Ask whether a work row is live: the update walks only rows with the in-use bit set. */
 #define ACTOR_IN_USE(actor)   (((actor).header.flags & ACTOR_FLAG_IN_USE) != 0)
