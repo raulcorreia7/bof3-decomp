@@ -16,7 +16,6 @@ g_BattleLevelFormat = { addr = 0x801EEC48, type = "char", size = 0x4, source = "
 g_BattleZennyFormat = { addr = 0x801EEC4C, type = "char", size = 0x4, source = "Retail offset 0x4C holds %7d for the saved zenny total in Battle_DrawVictoryZenny." }
 g_BattleDropFormat = { addr = 0x801EEC50, type = "char", size = 0x8, source = "Retail *%2d for the item amount in Battle_DrawResultDropRow, followed by 0x1D after the terminator." }
 Battle_DispatchVictoryStep = { addr = 0x801EEC58, type = "func", source = "dispatches g_BattleVictoryStepHandlers" }
-func_801EEC60 = { addr = 0x801EEC60, type = "func", alias = true, source = "Battle_DispatchVictoryStep+0x8, after its g_Battle.ui_step load; the start the split used before the function was reunited" }
 Battle_DispatchVictoryExp = { addr = 0x801EEC94, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_VictoryExpSplit = { addr = 0x801EECD0, type = "func", source = "slot 0 of g_BattleVictoryExpModeHandlers" }
 Battle_CountExpShareMembers = { addr = 0x801EEDA8, type = "func", source = "counts the party members that are not blocked and not excluded from the selection" }
