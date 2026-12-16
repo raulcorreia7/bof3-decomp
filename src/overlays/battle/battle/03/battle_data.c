@@ -8,16 +8,11 @@
  * declared type describes is one s_gap container; its interior D_ names stay
  * address-named views that the linker pins. */
 
-#define BATTLE_GAP_801EAF20_BYTES 12
-#define BATTLE_GAP_801EB11C_BYTES 4
-#define BATTLE_GAP_801EB3E0_BYTES 4
-#define BATTLE_GAP_801EB484_BYTES 16
-#define BATTLE_GAP_801EB4E4_BYTES 4
-#define BATTLE_GAP_801EB4EC_BYTES 4
-#define BATTLE_GAP_801EB5AC_BYTES 4
-#define BATTLE_GAP_801EBEF0_BYTES 0x14
-#define BATTLE_GAP_801EBF0C_BYTES 0x14
-#define BATTLE_GAP_801EC32C_BYTES 4
+#define BATTLE_DATA_PAD_WORD_BYTES     4
+#define BATTLE_PANEL_HEADER_GAP_BYTES  12
+#define BATTLE_ENEMY_STEP_GAP_BYTES    16
+#define BATTLE_STAT_TEMPLATE_GAP_BYTES 0x14
+#define BATTLE_MESSAGE_SLOT_GAP_BYTES  0x14
 
 /* In-overlay dispatch targets (split assembly units). */
 
@@ -269,7 +264,7 @@ BattlePanelFrame g_BattleCommandFrames[BATTLE_COMMAND_LABEL_COUNT] = {
 };
 
 /* 0x801EAF20 */
-static u8 s_gap_801EAF20[BATTLE_GAP_801EAF20_BYTES] = {
+static u8 s_gap_801EAF20[BATTLE_PANEL_HEADER_GAP_BYTES] = {
     0x0B, 0x03, 0x09, 0x00, 0x06, 0x01, 0x05, 0x00, 0x70, 0x41, 0x12, 0x00,
 };
 
@@ -387,7 +382,7 @@ u8 s_BattlePanelYOffsets[BATTLE_PANEL_Y_OFFSET_COUNT] = {
 };
 
 /* 0x801EB11C */
-static u8 s_gap_801EB11C[BATTLE_GAP_801EB11C_BYTES] = {0};
+static u8 s_gap_801EB11C[BATTLE_DATA_PAD_WORD_BYTES] = {0};
 
 /* 0x801EB120 */
 /* D_801EB120 */
@@ -635,7 +630,7 @@ Callback g_BattleEnemyModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {
 };
 
 /* 0x801EB3E0 */
-static u8 s_gap_801EB3E0[BATTLE_GAP_801EB3E0_BYTES] = {0};
+static u8 s_gap_801EB3E0[BATTLE_DATA_PAD_WORD_BYTES] = {0};
 
 /* 0x801EB3E4 */
 /* D_801EB3E4 */
@@ -736,7 +731,7 @@ Callback g_BattleEnemyEscapeStepHandlers[BATTLE_ENEMY_ESCAPE_STEP_COUNT] = {
 };
 
 /* 0x801EB484 */
-static u8 s_gap_801EB484[BATTLE_GAP_801EB484_BYTES] = {
+static u8 s_gap_801EB484[BATTLE_ENEMY_STEP_GAP_BYTES] = {
     0x00, 0x00, 0x00, 0x0F, 0x0F, 0x00, 0x0F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
 
@@ -788,10 +783,10 @@ BattleEventSlot* g_BattleCurrentEvent = 0;
 PartyMember* g_BattleEffectBattler = 0;
 
 /* 0x801EB4E4 */
-static u8     s_gap_801EB4E4[BATTLE_GAP_801EB4E4_BYTES] = {0};
+static u8     s_gap_801EB4E4[BATTLE_DATA_PAD_WORD_BYTES] = {0};
 /* D_801EB4E8 */
-EnemyBattler* g_BattleCurrentEnemy                      = 0;
-static u8     s_gap_801EB4EC[BATTLE_GAP_801EB4EC_BYTES] = {0};
+EnemyBattler* g_BattleCurrentEnemy                       = 0;
+static u8     s_gap_801EB4EC[BATTLE_DATA_PAD_WORD_BYTES] = {0};
 
 /* D_801EB4F0 */
 BattleEventSlot g_BattleEventSlots[BATTLE_EVENT_SLOT_COUNT] = {0};
@@ -805,7 +800,7 @@ BattleRank g_BattleTurnRanks[BATTLE_TURN_RANK_MAX] = {0};
 u8 g_BattleEnemyMessageCount = 0;
 
 /* 0x801EB5AC */
-static u8 s_gap_801EB5AC[BATTLE_GAP_801EB5AC_BYTES] = {0};
+static u8 s_gap_801EB5AC[BATTLE_DATA_PAD_WORD_BYTES] = {0};
 
 /* D_801EB5B0 */
 BattleMessageSlot g_BattleMessages[BATTLE_MESSAGE_QUEUE_COUNT] = {0};
@@ -815,7 +810,7 @@ BattleMessageSlot g_BattleMessages[BATTLE_MESSAGE_QUEUE_COUNT] = {0};
 EnemyBattler g_BattleEnemyBattlers[BATTLE_ENEMY_SLOT_COUNT] = {0};
 
 /* 0x801EBEF0 */
-static u8 s_gap_801EBEF0[BATTLE_GAP_801EBEF0_BYTES] = {0};
+static u8 s_gap_801EBEF0[BATTLE_STAT_TEMPLATE_GAP_BYTES] = {0};
 
 /* 0x801EBF04 */
 /* D_801EBF04 */
@@ -826,7 +821,7 @@ u8 g_BattleMessageReadIndex = 0;
 PartyMember* g_BattleMessageSlot = 0;
 
 /* 0x801EBF0C */
-static u8 s_gap_801EBF0C[BATTLE_GAP_801EBF0C_BYTES] = {0};
+static u8 s_gap_801EBF0C[BATTLE_MESSAGE_SLOT_GAP_BYTES] = {0};
 
 /* 0x801EBF20 */
 /* D_801EBF20 */
@@ -844,7 +839,7 @@ u8        g_BattleMessageActive                      = 0;
 Stats     g_BattleCalcStats[BATTLE_CALC_STATS_SLOTS] = {0};
 /* D_801EC328 */
 u8        g_BattleMessageWriteIndex                  = 0;
-static u8 s_gap_801EC32C[BATTLE_GAP_801EC32C_BYTES]  = {0};
+static u8 s_gap_801EC32C[BATTLE_DATA_PAD_WORD_BYTES] = {0};
 
 /* 0x801EC330 */
 /* D_801EC330 */

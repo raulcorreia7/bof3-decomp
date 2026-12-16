@@ -131,14 +131,7 @@ ASSERT_SIZE(BattleStatDisplayTemplate, 0x18);
  * (u32); 0x9F..0xA3 is the element-slot byte run Battle_SumElementDamage reads. */
 /* BattlePlayerDamageStatus lives in include/game/state.h. */
 
-/* Corners where enemy status panels anchor, indexed by g_Battle.scroll_dir. */
-typedef enum BattleScrollCorner {
-    BATTLE_SCROLL_TOP_RIGHT    = 0,
-    BATTLE_SCROLL_TOP_LEFT     = 1,
-    BATTLE_SCROLL_BOTTOM_LEFT  = 2,
-    BATTLE_SCROLL_BOTTOM_RIGHT = 3,
-    BATTLE_SCROLL_DIR_COUNT    = 4,
-} BattleScrollCorner;
+/* BattleScrollCorner lives in overlays/battle/battle.h. */
 
 /* Steps of the Dragon Gene menu state machine (g_BattleGeneStepHandlers). */
 typedef enum BattleGeneStep {

@@ -11,7 +11,6 @@
 #define BATTLE_PANEL_BYTE_CELLS_PAD_15_BYTES 0x09
 #define BATTLE_PANEL_TASK_PAD_0E_BYTES       4
 #define BATTLE_PANEL_TASK_PAD_16_BYTES       6
-#define BATTLE_SCROLL_DIR_COUNT              4
 #define BATTLE_ACTION_SELECTION_COUNT        232
 #define BATTLE_ITEM_SELECTION_CATEGORY_COUNT 4
 #define BATTLE_AI_ACTION_SLOT_BYTES          36
@@ -22,6 +21,15 @@
 #define BATTLE_ACTION_NAME_COUNT             12
 #define BATTLE_ACTION_NAME_LENGTH            13
 #define BATTLE_SELECTION_COUNT               151
+
+/* Corners where enemy status panels anchor, indexed by g_Battle.scroll_dir. */
+typedef enum BattleScrollCorner {
+    BATTLE_SCROLL_TOP_RIGHT    = 0,
+    BATTLE_SCROLL_TOP_LEFT     = 1,
+    BATTLE_SCROLL_BOTTOM_LEFT  = 2,
+    BATTLE_SCROLL_BOTTOM_RIGHT = 3,
+    BATTLE_SCROLL_DIR_COUNT    = 4,
+} BattleScrollCorner;
 
 /* The two bevels of each window frame Battle_DrawFrameBevel draws, top then bottom. The frame's window tile is two
  * pixels wider than its bevel (D_801EAE50). */
