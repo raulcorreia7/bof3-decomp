@@ -24,7 +24,7 @@ static bool Area_BlackShipTestPartyInZone(void);
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F2C8C */
 MATCH static void Area_RunMode(void) {
-    SYS_DISPATCH_BYTE(D_801F61F8, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaBlackShipBeamModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F2CD0 */
@@ -269,9 +269,9 @@ MATCH void Area_BlackShipPanelOpen(void) {
     if (SELF(Actor)->vars[3] != 0) {
         step     = SELF(Actor)->timer;
         sample_w = step * 25;
-        x        = D_801F6210 + ((0xC8 - sample_w) / 2);
+        x        = g_BlackShipEarlyPanelBox.x + ((0xC8 - sample_w) / 2);
         sample_h = step * 6;
-        y        = D_801F6212 + ((0x30 - sample_h) >> 1);
+        y        = g_BlackShipEarlyPanelBox.y + ((0x30 - sample_h) >> 1);
         UI_WindowDrawBoxOutline(x, y, sample_w, sample_h);
     }
     if (SELF(Actor)->timer == 8) {
@@ -282,7 +282,8 @@ MATCH void Area_BlackShipPanelOpen(void) {
 /* func_801F358C */
 MATCH void Area_DrawBlackShipPanel(void) {
     if (SELF(Actor)->vars[3] != 0) {
-        UI_WindowDrawPanelBox(D_801F6210, D_801F6212, D_801F6214, D_801F6216);
+        UI_WindowDrawPanelBox(g_BlackShipEarlyPanelBox.x, g_BlackShipEarlyPanelBox.y, g_BlackShipEarlyPanelBox.w,
+                              g_BlackShipEarlyPanelBox.h);
         Area_BlackShipPanelMessage();
     }
     Area_BlackShipPanelDrawPiece(0, 0);
@@ -290,9 +291,10 @@ MATCH void Area_DrawBlackShipPanel(void) {
 }
 
 /* func_801F3604 */
-MATCH void Area_DrawBlackShipPanel_801F3604(void) {
+MATCH void Area_BlackShipPanelDrawAlt(void) {
     if (SELF(Actor)->vars[3] != 0) {
-        UI_WindowDrawPanelBox(D_801F6210, D_801F6212, D_801F6214, D_801F6216);
+        UI_WindowDrawPanelBox(g_BlackShipEarlyPanelBox.x, g_BlackShipEarlyPanelBox.y, g_BlackShipEarlyPanelBox.w,
+                              g_BlackShipEarlyPanelBox.h);
         Area_BlackShipPanelMessage();
     }
     Area_BlackShipPanelDrawPiece(1, 0);
@@ -302,7 +304,8 @@ MATCH void Area_DrawBlackShipPanel_801F3604(void) {
 /* func_801F367C */
 MATCH void Area_BlackShipPanelDraw(void) {
     if (SELF(Actor)->vars[3] != 0) {
-        UI_WindowDrawPanelBox(D_801F6210, D_801F6212, D_801F6214, D_801F6216);
+        UI_WindowDrawPanelBox(g_BlackShipEarlyPanelBox.x, g_BlackShipEarlyPanelBox.y, g_BlackShipEarlyPanelBox.w,
+                              g_BlackShipEarlyPanelBox.h);
         Area_BlackShipPanelMessage();
     }
     Area_BlackShipPanelDrawPiece(0, 0);
@@ -324,9 +327,9 @@ MATCH void Area_BlackShipPanelClose(void) {
     if (SELF(Actor)->vars[3] != 0) {
         step     = SELF(Actor)->timer;
         sample_w = step * 25;
-        x        = D_801F6210 + ((0xC8 - sample_w) / 2);
+        x        = g_BlackShipEarlyPanelBox.x + ((0xC8 - sample_w) / 2);
         sample_h = step * 6;
-        y        = D_801F6212 + ((0x30 - sample_h) >> 1);
+        y        = g_BlackShipEarlyPanelBox.y + ((0x30 - sample_h) >> 1);
         UI_WindowDrawBoxOutline(x, y, sample_w, sample_h);
     }
     next = SELF(Actor)->timer;
@@ -363,9 +366,12 @@ MATCH static void Area_BlackShipPanelDrawPiece(s32 texture, s32 cell) {
 
     prim = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
-    setXY4(prim, D_801F6230[(u8)cell].x, D_801F6230[(u8)cell].y, D_801F6230[(u8)cell].x + D_801F6230[(u8)cell].w,
-           D_801F6230[(u8)cell].y, D_801F6230[(u8)cell].x, D_801F6230[(u8)cell].y + D_801F6230[(u8)cell].h,
-           D_801F6230[(u8)cell].x + D_801F6230[(u8)cell].w, D_801F6230[(u8)cell].y + D_801F6230[(u8)cell].h);
+    setXY4(prim, g_BlackShipEarlyPanelPieceRects[(u8)cell].x, g_BlackShipEarlyPanelPieceRects[(u8)cell].y,
+           g_BlackShipEarlyPanelPieceRects[(u8)cell].x + g_BlackShipEarlyPanelPieceRects[(u8)cell].w,
+           g_BlackShipEarlyPanelPieceRects[(u8)cell].y, g_BlackShipEarlyPanelPieceRects[(u8)cell].x,
+           g_BlackShipEarlyPanelPieceRects[(u8)cell].y + g_BlackShipEarlyPanelPieceRects[(u8)cell].h,
+           g_BlackShipEarlyPanelPieceRects[(u8)cell].x + g_BlackShipEarlyPanelPieceRects[(u8)cell].w,
+           g_BlackShipEarlyPanelPieceRects[(u8)cell].y + g_BlackShipEarlyPanelPieceRects[(u8)cell].h);
     setUVWH(prim, D_801F6248[(u8)texture][0], D_801F6248[(u8)texture][1], D_801F6248[(u8)texture][2],
             D_801F6248[(u8)texture][3]);
     PSX_SET_NEUTRAL_RGB(prim);
@@ -496,7 +502,7 @@ MATCH void Area_StartEvent12(void) {
 MATCH void Area_ShowPlatformActivated(void) {
     g_UIMessageState.request         = MSG_AREA135_PLATFORM_ACTIVATED;
     g_SaveData.scene_event.selection = g_UIMessageChoice + 1;
-    TEXT_Format(g_TextVariables[0], D_801F2C04, g_SaveData.scene_event.selection & BYTE_MASK);
+    TEXT_Format(g_TextVariables[0], g_AreaDecimalFormat, g_SaveData.scene_event.selection & BYTE_MASK);
     g_PartyActors[3].script_index = g_UIMessageChoice + 4;
 }
 
@@ -574,7 +580,7 @@ MATCH void Area_BlackShipTakeExit(void) {
 
     index = g_ScriptState->script_index - 6;
     if (g_GameCellType == 4) {
-        entry_x = D_801F6AAC[(u8)index * 2];
+        entry_x = g_BlackShipEarlyEntryCells[(u8)index * 2];
         entry_y = D_801F6AAD[(u8)index * 2];
         Game_RequestAreaChange(AREA_ID_BLACK_SHIP_EARLY, TO_COORD(entry_x), TO_COORD(entry_y),
                                AREA_ENTRY_MAP_LOADING | FACING_UP);
@@ -792,7 +798,8 @@ MATCH void Area_BlackShipQueueMoveX(void) {
     target = Area_BlackShipFindFreeRow();
     if (target != 4) {
         SELF(Actor)->direction = FACING_RIGHT;
-        g_ScriptState->steps   = ((TO_COORD(D_801F6B3C[target]) | COORD_HALF) - SELF(Actor)->pos.x.fixed) >> 15;
+        g_ScriptState->steps =
+            ((TO_COORD(g_BlackShipEarlyQueueTargetXs[target]) | COORD_HALF) - SELF(Actor)->pos.x.fixed) >> 15;
         if (g_ScriptState->steps != 0) {
             Area_MoveActorRoute(g_ScriptState, SELF(Actor)->direction);
             SELF(Actor)->vel.z = 0;
@@ -886,7 +893,7 @@ MATCH void Area_BlackShipSpawnSearchSpot(void) {
     }
     Area_BlackShipFreeCells();
     work = SELF(Actor);
-    Actor_SpawnSearchSpot(D_801F6B74[g_SaveData.scene_event.selection]);
+    Actor_SpawnSearchSpot(g_BlackShipEarlySearchSpotSpawns[g_SaveData.scene_event.selection]);
     next              = SELF(Actor);
     next->pos.x.fixed = work->pos.x.fixed;
     next->pos.y.fixed = work->pos.y.fixed;
@@ -930,7 +937,7 @@ MATCH void Area_BlackShipSpawnAtLeader(void) {
     index     = g_SaveData.party.order[PARTY_ORDER_FIELD][1];
     y         = g_Game.members[0].screen_y.signed_value;
     x         = g_Game.members[0].screen_x.signed_value;
-    selection = D_801F626C[index];
+    selection = g_BlackShipEarlySpawnExits[index];
     result    = Actor_ClaimSlot(1, 0, selection, x, y);
     if ((u8)result != 0xFF) {
         work              = SELF(Actor);
@@ -1017,7 +1024,7 @@ MATCH void Area_BlackShipRunSceneEvent(void) {
             break;
         case 10:
             if (SYS_TestFlag(g_SaveData.scene_event_flags, 12)) {
-                TEXT_Format(g_TextVariables[0], D_801F2C04, g_SaveData.scene_event.selection);
+                TEXT_Format(g_TextVariables[0], g_AreaDecimalFormat, g_SaveData.scene_event.selection);
                 UI_MessageStartArea(MSG_AREA135_PLATFORM_ACTIVATED);
             } else {
                 UI_MessageStartArea(MSG_AREA135_PLATFORM_PROGRAM_NOTICE);

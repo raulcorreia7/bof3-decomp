@@ -10,18 +10,18 @@ typedef struct SkillOrder {
     u8 cursor;        /* 0x0C; index in the list */
     u8 swap_cursor;   /* 0x0D; first picked skill, 0xFF until picked */
     u8 pad_0E[0x46];
-    u8 unk_54;
+    u8 sort_cursor; /* 0x54; g_UIPanelTasks[18].v.sort.cursor */
 } SkillOrder;
 
 ASSERT_OFFSET(SkillOrder, party_slot, 0x0A);
 ASSERT_OFFSET(SkillOrder, ability_group, 0x0B);
 ASSERT_OFFSET(SkillOrder, cursor, 0x0C);
 ASSERT_OFFSET(SkillOrder, swap_cursor, 0x0D);
-ASSERT_OFFSET(SkillOrder, unk_54, 0x54);
+ASSERT_OFFSET(SkillOrder, sort_cursor, 0x54);
 ASSERT_SIZE(SkillOrder, 0x55);
 
 static void Menu_SkillsRunSort(s32 step_index);
-static void Menu_SwapBytes_801D933C(u8* first, u8* second);
+static void Menu_SwapSkillBytes(u8* first, u8* second);
 static void Menu_SkillsClosePanels(void);
 static void Menu_SkillsListOpenPanel(void);
 
@@ -40,48 +40,49 @@ MATCH void Menu_SkillsChooseCommand(void) {
     u8  old;
 
     Menu_DrawClutStrip(g_SaveData.window_clut);
-    g_UIPanelTasks[16].v.abilities.type                       = 0;
-    g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].u.message.id = D_801EC488[(s8)D_801ED648];
-    g_UIPanelTasks[MENU_START_PANEL_CURSOR].active            = 1;
+    g_UIPanelTasks[16].v.abilities.type = 0;
+    g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].u.message.id =
+        g_StartSkillCommandMessages[(s8)g_StartSkillsCommandCursor];
+    g_UIPanelTasks[MENU_START_PANEL_CURSOR].active = 1;
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].pos.vx =
-        g_UIPanelTasks[MENU_START_PANEL_COMMANDS].pos.vx + (s8)D_801ED648 * 0x30;
+        g_UIPanelTasks[MENU_START_PANEL_COMMANDS].pos.vx + (s8)g_StartSkillsCommandCursor * 0x30;
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].pos.vy = g_UIPanelTasks[MENU_START_PANEL_COMMANDS].pos.vy + 4;
     g_UIPanelTasks[MENU_START_PANEL_COMMANDS].v.commands.selected = GAME_NONE;
     buttons = INPUT_GetRepeatedButtons(g_PadStates[0].pressed & (PADLright | PADLleft));
-    old     = D_801ED648;
+    old     = g_StartSkillsCommandCursor;
     if (buttons & PADLleft) {
-        D_801ED648 = old - 1;
+        g_StartSkillsCommandCursor = old - 1;
         if ((s8)(old - 1) < 0) {
-            D_801ED648 = 3;
+            g_StartSkillsCommandCursor = 3;
         }
     }
     if (buttons & PADLright) {
-        D_801ED648 += 1;
-        if ((s8)D_801ED648 >= 4) {
-            D_801ED648 = 0;
+        g_StartSkillsCommandCursor += 1;
+        if ((s8)g_StartSkillsCommandCursor >= 4) {
+            g_StartSkillsCommandCursor = 0;
         }
     }
-    if ((s8)old != (s8)D_801ED648) {
+    if ((s8)old != (s8)g_StartSkillsCommandCursor) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
     }
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
-        g_UIPanelTasks[MENU_START_PANEL_COMMANDS].v.commands.selected = D_801ED648;
+        g_UIPanelTasks[MENU_START_PANEL_COMMANDS].v.commands.selected = g_StartSkillsCommandCursor;
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
-        if (D_801ED648 == 1) {
+        if (g_StartSkillsCommandCursor == 1) {
             u8* step = &g_MenuPhaseSubStep;
 
             g_MenuPhaseState = 0;
             *step            = *step + 5;
             return;
         }
-        if (D_801ED648 == 3) {
+        if (g_StartSkillsCommandCursor == 3) {
             g_BattleChoicePhase = 1;
             g_MenuSelectValue   = 7;
             g_MenuPhaseState    = 0;
             g_MenuPhaseSubStep += 7;
             return;
         }
-        if (D_801ED648 == 2) {
+        if (g_StartSkillsCommandCursor == 2) {
             g_UIPanelTasks[16].v.abilities.ability_type = 3;
         }
         {
@@ -120,7 +121,7 @@ MATCH void Menu_SkillOrderPickMember(void) {
     Menu_DrawClutStrip(g_SaveData.window_clut);
     window = g_StartSkillWindow;
     style  = 3;
-    if (D_801ED648 == 0) {
+    if (g_StartSkillsCommandCursor == 0) {
         style         = 1;
         message_state = g_BattleMessageState;
     } else {
@@ -162,7 +163,7 @@ MATCH void Menu_SkillOrderPickMember(void) {
             D_8014857A = 0;
         }
     }
-    if (D_801ED648 != 2) {
+    if (g_StartSkillsCommandCursor != 2) {
         task->u.addr.cells[0] = 0;
         if ((input & PADLleft) != 0) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
@@ -229,7 +230,7 @@ MATCH void Menu_SkillsChooseAbility(void) {
         D_80148624 = 0;
     }
     buttons = INPUT_REPEATED(g_PadStates[0].pressed, INPUT_DIRECTIONAL);
-    if (D_801ED648 != 2) {
+    if (g_StartSkillsCommandCursor != 2) {
         if (buttons & PADLleft) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
             panel->v.abilities.tabs = 0x32;
@@ -265,7 +266,7 @@ MATCH void Menu_SkillsChooseAbility(void) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
             return;
         }
-        if (D_801ED648 == 0) {
+        if (g_StartSkillsCommandCursor == 0) {
             if (Char_CanUseAbility(panel->v.abilities.type, panel->v.abilities.member, ability_id) == 0) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
                 return;
@@ -276,7 +277,7 @@ MATCH void Menu_SkillsChooseAbility(void) {
                     Party_GetAbilities(panel->v.abilities.member, panel->v.abilities.ability_type,
                                        0)[panel->v.abilities.cursor],
                     0);
-                D_801ED654 = result;
+                g_StartSkillsMember = result;
                 if (result == 1 || result == 5) {
                     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 9));
                     return;
@@ -378,12 +379,12 @@ MATCH void Menu_SkillsChooseTarget(void) {
     g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].u.message.id = 0x30;
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
         /* D_8014857A stays its own symbol: a g_UIPanelTasks[16] view shifts the base registers */
-        result     = Menu_Ability_Use(g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][D_8014857A]],
-                                      g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][*sel]],
-                                      Party_GetAbilities(D_8014857A, g_UIPanelTasks[16].v.abilities.ability_type,
-                                                         0)[g_UIPanelTasks[16].v.abilities.cursor],
-                                      0);
-        D_801ED654 = result;
+        result = Menu_Ability_Use(g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][D_8014857A]],
+                                  g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][*sel]],
+                                  Party_GetAbilities(D_8014857A, g_UIPanelTasks[16].v.abilities.ability_type,
+                                                     0)[g_UIPanelTasks[16].v.abilities.cursor],
+                                  0);
+        g_StartSkillsMember = result;
         if (result == 1 || result == 5) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 9));
             return;
@@ -567,19 +568,19 @@ MATCH void Menu_SkillsSortChooseMethod(void) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
         g_UIPanelTasks[18].v.commands.selected -= 1;
         if ((s8)g_UIPanelTasks[18].v.commands.selected < 0) {
-            g_UIPanelTasks[18].v.commands.selected = D_801EC4A4[at_end * 6] - 1;
+            g_UIPanelTasks[18].v.commands.selected = g_StartSkillSortRows[at_end * 6] - 1;
         }
     } else if (buttons & PADLdown) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
         g_UIPanelTasks[18].v.commands.selected += 1;
-        if ((D_801EC4A4[at_end * 6] - 1) < g_UIPanelTasks[18].v.commands.selected) {
+        if ((g_StartSkillSortRows[at_end * 6] - 1) < g_UIPanelTasks[18].v.commands.selected) {
             g_UIPanelTasks[18].v.commands.selected = 0;
         }
     }
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
         row_index = (u8)at_end;
-        rows      = D_801EC4A4;
+        rows      = g_StartSkillSortRows;
         entry     = (rows + row_index * 6 + task->v.vars[3])[1];
         if (entry != 0) {
             Menu_SkillsRunSort(entry);
@@ -625,7 +626,7 @@ MATCH void Menu_ReorderSkills(void) {
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].pos.vx = g_UIPanelTasks[16].pos.vx + 7;
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].pos.vy =
         (u16)(g_UIPanelTasks[16].pos.vy + ((g_UIPanelTasks[16].v.abilities.cursor * 0xD) + 0x1A));
-    rec   = (SkillOrder*)((u8*)flag - DECOMP_OFFSETOF(SkillOrder, unk_54));
+    rec   = (SkillOrder*)((u8*)flag - DECOMP_OFFSETOF(SkillOrder, sort_cursor));
     index = Party_GetAbilities(g_UIPanelTasks[16].v.abilities.member, g_UIPanelTasks[16].v.abilities.ability_type, 0);
     pick  = index + g_UIPanelTasks[16].v.abilities.cursor;
     type  = *pick;
@@ -658,7 +659,7 @@ MATCH void Menu_ReorderSkills(void) {
         } else {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
             cursor = Party_GetAbilities(rec->party_slot, rec->ability_group, 0) + rec->swap_cursor;
-            Menu_SwapBytes_801D933C(cursor, Party_GetAbilities(rec->party_slot, rec->ability_group, 0) + rec->cursor);
+            Menu_SwapSkillBytes(cursor, Party_GetAbilities(rec->party_slot, rec->ability_group, 0) + rec->cursor);
             rec->swap_cursor = GAME_NONE;
         }
     } else if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CANCEL]) {
@@ -717,8 +718,8 @@ MATCH void Menu_SkillsListOpen(void) {
     *counter -= 1;
     if (*counter == 0) {
         Menu_SkillsListOpenPanel();
-        g_BattleListCursor              = D_801ED891;
-        g_UIPanelTasks[17].v.rows.first = D_801ED890;
+        g_BattleListCursor              = g_StartGeneListCursor;
+        g_UIPanelTasks[17].v.rows.first = g_StartGeneListFirst;
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
         *counter = 7;
         g_MenuPhaseState += 1;
@@ -811,8 +812,8 @@ MATCH void Menu_SkillsListChoose(void) {
             panel->v.rows.first  = panel->v.rows.first + START_LIST_VISIBLE_ROWS;
         }
     }
-    D_801ED891 = g_BattleListCursor;
-    D_801ED890 = g_UIPanelTasks[17].v.rows.first;
+    g_StartGeneListCursor = g_BattleListCursor;
+    g_StartGeneListFirst  = g_UIPanelTasks[17].v.rows.first;
     if (old != panel->v.rows.cursor) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
     }
@@ -961,7 +962,7 @@ MATCH static void Menu_SkillsRunSort(s32 step_index) {
 }
 
 /* func_801D933C */
-MATCH static void Menu_SwapBytes_801D933C(u8* first, u8* second) {
+MATCH static void Menu_SwapSkillBytes(u8* first, u8* second) {
     Menu_SwapEntries(first, second);
 }
 
@@ -983,7 +984,7 @@ MATCH void Menu_PackSkills(void) {
             next  = abilities + 1;
             do {
                 if (*abilities == 0 && *next != 0) {
-                    Menu_SwapBytes_801D933C(abilities, next);
+                    Menu_SwapSkillBytes(abilities, next);
                 }
                 next++;
                 j++;
@@ -1022,7 +1023,7 @@ MATCH void Menu_SortSkillsDescending(void) {
                 if (current != 0) {
                     nxt = next[0];
                     if ((nxt != 0) && (g_Abilities[current].cost < g_Abilities[nxt].cost)) {
-                        Menu_SwapBytes_801D933C(list, next);
+                        Menu_SwapSkillBytes(list, next);
                     }
                 }
                 next++;
@@ -1054,7 +1055,7 @@ MATCH void Menu_SortSkillsAscending(void) {
             if (current != 0) {
                 nxt = *(abilities + 1);
                 if ((nxt != 0) && (g_Abilities[current].cost > g_Abilities[nxt].cost)) {
-                    Menu_SwapBytes_801D933C(abilities, abilities + 1);
+                    Menu_SwapSkillBytes(abilities, abilities + 1);
                 }
             }
             abilities++;

@@ -199,8 +199,8 @@
   #define g_SndBank5Sequence        (g_SndBankSequences[5])
   #define g_SndBank6Sequence        (g_SndBankSequences[6])
   #define g_PartyCursor             (*(s8*)&g_InoculationState[0])
-  #define g_CameraAngleStepValue    (D_801481E8.z)
-  #define g_CameraAngleStepDelta    (D_801481F8.z)
+  #define g_CameraAngleStepValue    (g_CameraOrbitOrigin.z)
+  #define g_CameraAngleStepDelta    (g_CameraOrbitStep.z)
 
     /* g_SysThreads */
   #define g_GameEntryStateWord      LOWU(g_SysThreads[0].tail.game_entry.state)
@@ -298,8 +298,8 @@
   #define g_TextArenaOffsets        (MEM_PTR(u16, PSX_ARENA_TEXT))
   #define D_80010004                (MEM(s32, PSX_ARENA_TEXT + 0x04u))
   #define D_80010008                (MEM(u16, PSX_ARENA_TEXT + 0x08u))
-  #ifndef D_800327A0
-    #define D_800327A0 (MEM_PTR(EMIDecodeContext, PSX_ARENA_AREA_HEIGHT + 0x7A0u))
+  #ifndef g_LZ77DecodeContext
+    #define g_LZ77DecodeContext (MEM_PTR(EMIDecodeContext, PSX_ARENA_AREA_HEIGHT + 0x7A0u))
   #endif
   #define D_80033A08                     (MEM_PTR(u16, PSX_ARENA_PALETTE + 0x208u))
   #define D_80033C00                     (MEM_PTR(u16, PSX_ARENA_PALETTE + 0x400u))
@@ -464,7 +464,6 @@
   #define D_80148628                     (g_UIPanelTasks[21].pos.vx)
   #define D_8014862A                     (*(u16_alias*)&g_UIPanelTasks[21].pos.vy)
   #define D_8014862E                     (g_UIPanelTasks[21].v.vars[2])
-  #define D_8014862F                     (g_UIPanelTasks[21].v.vars[3])
   #define D_80148644                     (g_UIPanelTasks[21].item_table)
 
     /* g_SaveData and remaining SLUS interior aliases */
@@ -477,7 +476,7 @@
   #define D_801448EA                     ((s8*)&g_SaveData.scene_step)
   #define D_801448F0                     (*(s16_alias*)&g_SaveData.unk_18[0])
   #define D_80144908                     (g_SaveData.stashed_party_ids)
-  #define D_8014490B                     (g_SaveData.unk_33)
+  #define D_8014490B                     (g_SaveData.stashed_battle_ids)
   #define D_80144954                     (g_SaveData.bgm_muted)
   #define D_80144955                     (g_SaveData.battle_panel_off)
   #define D_80144967                     (g_SaveData.unk_7F[0x10])
@@ -519,7 +518,6 @@
   #define D_801454FF                     (g_SaveData.battle_item_cursor)
   #define g_BattleTargetRows             ((BattleSlot*)g_SaveData.battle_target_rows)
   #define D_80145518                     ((BattleSlot*)g_SaveData.gene_combos)
-  #define D_8014551B                     (g_SaveData.gene_combos[3])
   #define D_8014554C                     (g_SaveData.masters_met)
   #define D_8014554F                     (g_SaveData.masters_apprenticed)
   #define D_80145594                     (g_SaveData.input_masks)
@@ -529,7 +527,7 @@
   #define D_801455B4                     (g_SaveData.fairy_group_timers[3])
   #define D_801455B8                     (g_SaveData.fairy_group_timers[4])
   #define D_801455BC                     (g_SaveData.fairy_group_timers[5])
-  #define g_FairyVisitedAreaId           (g_SaveData.unk_CE8)
+  #define g_FairyVisitedAreaId           (g_SaveData.fairy_visited_area_id)
   #define D_801455C2                     (g_SaveData.fairy_count)
   #define D_801455C3                     (g_SaveData.fairy_job_progress)
   #define D_801455C4                     (g_SaveData.fairy_culture)
@@ -616,6 +614,12 @@
   #define D_8018E9A1                     (g_SaveCardDirectory[0x11])
   #define D_8018E9A4                     (*(s32_alias*)&g_SaveCardDirectory[0x14])
   #define D_801C7F74                     (&g_WorldMapRegions[0].area_id)
+  #define g_QuakeAbilityPower            (g_Abilities[ABILITY_QUAKE].power)
+  #define g_BattleCalcAttackerPower      (g_BattleCalcStats[1].power)
+  #define g_SceneSavedLeftDodaiHP        (g_SceneContestSavedStats.left_dodai_hp)
+  #define g_SceneSavedContestBossAP      (g_SceneContestSavedStats.boss_ap)
+  #define g_SceneSavedContestBossHP      (g_SceneContestSavedStats.boss_hp)
+  #define g_SceneSavedRightDodaiHP       (g_SceneContestSavedStats.right_dodai_hp)
 
     /* On host, g_SaveData and g_Game are native C objects, never reached via PSX_ADDR(0x8014xxxx). */
   #define PARTY_MENU_FLAGS()             (g_SaveData.party.menu_flags)

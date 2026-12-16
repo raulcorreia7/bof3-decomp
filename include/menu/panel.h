@@ -230,18 +230,10 @@ ASSERT_SIZE(MenuPanelBattle, 0x10);
 
 #define MENU_PANEL_EXTRA_CELL_COUNT 8
 
-/* Cells read by address where the bytes change from use to use. */
-typedef struct MenuPanelExtraCells {
-    u16 cells[MENU_PANEL_EXTRA_CELL_COUNT];
-} MenuPanelExtraCells;
-
-ASSERT_OFFSET(MenuPanelExtraCells, cells, 0x00);
-ASSERT_SIZE(MenuPanelExtraCells, 0x10);
-
 /* Where a message panel opens: x and y in screen units, 16 per panel position step. Bank 0 is for the wide panels
  * (UI_MessageOpenPanel gives them width 0xC8), bank 1 for the narrow ones (width 0x78, panel flags & 2). */
-#define UI_PANEL_ORIGIN_BANKS 2
-#define UI_PANEL_ORIGIN_COUNT 8
+#define UI_PANEL_ORIGIN_BANKS       2
+#define UI_PANEL_ORIGIN_COUNT       8
 
 /* Cells 0x08..0x0C. Each panel type keeps its own state there; the user reads the view of its type. */
 typedef struct MenuPanelBox {
@@ -541,12 +533,15 @@ typedef struct MenuPanelTask {
 
     /* The cells 0x10..0x1F mean different things to each panel mode; each user reads the view that names what the mode keeps there. */
     union {
-        MenuPanelGrow       grow;       /* the window-grow animation (slus) */
-        MenuPanelMessage    message;    /* the header bar that shows a message */
-        MenuPanelList       list;       /* the list windows: tab marks and scroll */
-        u16                 icons_grow; /* the camp menu icon row: pixels the selected icon is grown by, up to 3 */
-        MenuPanelBattle     battle;     /* the battle panels: cursor, first row and the HP/AP bars */
-        MenuPanelExtraCells addr;       /* cells whose purpose is not read yet, by address */
+        MenuPanelGrow    grow;       /* the window-grow animation (slus) */
+        MenuPanelMessage message;    /* the header bar that shows a message */
+        MenuPanelList    list;       /* the list windows: tab marks and scroll */
+        u16              icons_grow; /* the camp menu icon row: pixels the selected icon is grown by, up to 3 */
+        MenuPanelBattle  battle;     /* the battle panels: cursor, first row and the HP/AP bars */
+
+        struct {
+            u16 cells[MENU_PANEL_EXTRA_CELL_COUNT];
+        } addr; /* cells whose purpose is not read yet, by address */
     } u;
 
     u8* item_table; /* 0x20: the panel's item-table base */
@@ -569,8 +564,8 @@ typedef struct BattleAbilityPanel {
     u8   mode;
     u8   state;
     Pos2 pos;
-    u8   type; /* 0x08: as MenuChoicePanel.type */
-    u8   unk_09;
+    u8   type;         /* 0x08: as MenuChoicePanel.type */
+    u8   tabs;         /* 0x09: tab bits and frame countdown, as MenuPanelAbilities.tabs */
     u8   member;       /* 0x0A: the party member; indexes D_801454F4 */
     u8   ability_type; /* 0x0B: Party_GetAbilities' type */
     u8   cursor;       /* 0x0C: the cursor's row */
@@ -627,7 +622,8 @@ FAKE_ALIAS_DECL(u16 D_8014862A);
 /* D_80148648 */
 extern MenuPanelTask* g_UIPanelCurrent;
 FAKE_ALIAS_DECL(s8 g_MenuFontParam);
-extern u8 D_80148699;
+/* D_80148699 */
+extern u8 g_ShopStockParam;
 
 /* Draw the panel's icon through the PsyQ 8x8 sprite primitive. The panel writes
  * the sprite fields itself at the primitive cursor; SetSprt8 only tags it. */

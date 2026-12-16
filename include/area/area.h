@@ -28,6 +28,7 @@
  * The format sections are in @source: wiki:formats/area.
  */
 
+#include "gfx/prim.h"
 #include "types.h"
 #include "match/match.h"
 #include "common/fixed.h"
@@ -165,6 +166,10 @@ ASSERT_SIZE(FlockFacingScript, 0x02);
  * record-list interpreters `@0x801576FC`, `@0x80157F98`, `@0x801580A4`,
  * `@0x80158B24`, `@0x8015507C`, `@0x80155B40`; the grid readers live in
  * emi/etc/game/00 (`@0x8019C4F0`, `@0x8019C794`, `@0x8019EC20`). */
+#define AREA_MAP_BUNDLE_COLOR_COUNT 2
+#define AREA_CELL_CORNER_PAIR_COUNT 2
+#define AREA_MAP_LIST_OPERAND_COUNT 2
+
 typedef struct AreaMapBundle {
     u8                 width;                                      /* 0x00 - grid width in cells */
     u8                 height;                                     /* 0x01 */
@@ -285,8 +290,8 @@ typedef enum PartyFloorDamage {
 
 /* One +0x24 cell record: four signed corner heights, loaded as s8 by `@0x801530D0`, `@0x8015684C` and `@0x80157CE4`, or whole by the cell side drawer. */
 typedef union AreaCellCorners {
-    s8  corner_height[4];
-    u16 corner_pair[2]; /* the heights in pairs, as halfwords */
+    s8  corner_height[QUAD_VERTEX_COUNT];
+    u16 corner_pair[AREA_CELL_CORNER_PAIR_COUNT]; /* the heights in pairs, as halfwords */
     s32 word;
 } AreaCellCorners;
 
@@ -311,7 +316,7 @@ extern AreaCell g_AreaCells[AREA_CELL_GRID_ROWS][AREA_CELL_GRID_COLS];
  * (g_GfxBufferIndex). In a slot's second record, pad1 and pad2 hold the slots of the two linked
  * cells (0 = none); in its first, pad1 holds the pending upload request. */
 /* D_8012D880 */
-extern POLY_FT4 g_AreaCellPrims[DECOMP_CELL_STORAGE][2];
+extern POLY_FT4 g_AreaCellPrims[DECOMP_CELL_STORAGE][GFX_BUFFER_COUNT];
 /* D_80141880 */
 extern u16      g_AreaCellGrid[AREA_CELL_GRID_ROWS][AREA_CELL_GRID_COLS];
 /* D_801424C0 */
@@ -325,6 +330,8 @@ extern u16 g_AreaCellPrimFreeIndex;
 
 /* Four-byte tile table A rectangle. */
 typedef union AreaTileRect {
+    s32 raw;
+
     struct {
         u8 dv;
         u8 du;
@@ -344,7 +351,7 @@ ASSERT_SIZE(AreaTileRect, AREA_TILE_RECT_SIZE);
 
 /* +0x20/+0x22 list entry header; the body follows as u32 words. */
 typedef struct AreaMapListHeader {
-    u8 operand[2];
+    u8 operand[AREA_MAP_LIST_OPERAND_COUNT];
     u8 size; /* includes this 4-byte header */
     u8 opcode;
 } AreaMapListHeader;
@@ -398,22 +405,12 @@ ASSERT_SIZE(AreaScriptSection, 0x4);
  * `@0x8014D6DC` uses it as a script-table directory index and
  * `@0x80167E00` compares it before resolving the record id in a terminated
  * list. `g_SceneActorDefs` publishes the record array at `0x800E3800 + 4`. */
-typedef enum SpriteTextureMode {
-    SPRITE_TEXTURE_MODE_0  = 0,
-    SPRITE_TEXTURE_MODE_1  = 1,
-    SPRITE_TEXTURE_MODE_2  = 2,
-    SPRITE_TEXTURE_MODE_3  = 3,
-    SPRITE_TEXTURE_MODE_4  = 4,
-    SPRITE_TEXTURE_MODE_9  = 9,
-    SPRITE_TEXTURE_MODE_10 = 10,
-} SpriteTextureMode;
-
 typedef struct AreaActorDef {
     u16 id;             /* 0x00 - match key in @0x8014DD3C and @0x80167E00 */
     u16 clut_select;    /* 0x02 - low byte to work+0x27; the u16 is work+0x2C */
     u8  texture_page;   /* 0x04 - to work+0x25 (4 distinct values) */
     u8  texture_v;      /* 0x05 - to work+0x26 (31 distinct values) */
-    u8  texture_mode;   /* 0x06 - to work+0x28; the 9 and 10 cases belong to actor +0x06 */
+    u8  texture_mode;   /* 0x06 - PaletteType copied to work+0x28 */
     u8  script_section; /* 0x07 - copied to work+0x2C; script-table index */
 } AreaActorDef;
 
@@ -511,9 +508,9 @@ typedef struct CameraOrbitState {
     MATRIX      matrix;      /* 0x00 - D_801481B8 */
     CameraAngle angle;       /* 0x20 - D_801481D8 */
     CameraAngle bias;        /* 0x28 - g_AreaCameraBias */
-    Vec3S32     origin;      /* 0x30 - D_801481E8 */
+    Vec3S32     origin;      /* 0x30 - g_CameraOrbitOrigin */
     s32         step_frames; /* 0x3C - g_CameraAngleStepFrames */
-    Vec3S32     offset;      /* 0x40 - D_801481F8 */
+    Vec3S32     offset;      /* 0x40 - g_CameraOrbitStep */
     s32         pad_4C;      /* 0x4C */
 } CameraOrbitState;
 
@@ -523,37 +520,6 @@ ASSERT_OFFSET(CameraOrbitState, origin, 0x30);
 ASSERT_OFFSET(CameraOrbitState, step_frames, 0x3C);
 ASSERT_OFFSET(CameraOrbitState, offset, 0x40);
 ASSERT_SIZE(CameraOrbitState, 0x50);
-
-/* The area camera and draw state block, immediately after g_AreaMap. */
-typedef struct AreaCameraDrawState {
-    s16 offset_x;              /* 0x00 - g_AreaCameraOffsetX */
-    s16 offset_y;              /* 0x02 - g_AreaCameraOffsetY */
-    s16 offset_z;              /* 0x04 - g_AreaCameraOffsetZ */
-    s16 speed;                 /* 0x06 - g_AreaCameraSpeed */
-    s16 height_delta;          /* 0x08 - g_AreaCameraHeightDelta */
-    u8  moving;                /* 0x0A - g_AreaCameraMoving */
-    u8  refresh_count;         /* 0x0B - g_AreaCameraRefreshCount */
-    u16 prim_free_index;       /* 0x0C - g_AreaCellPrimFreeIndex */
-    u16 pad_0E;                /* 0x0E - D_80149336 */
-    s16 tile_remainder_y;      /* 0x10 - g_AreaTileRemainderY */
-    u8  pad_12;                /* 0x12 */
-    u8  scene_mode;            /* 0x13 - g_AreaSceneMode */
-    u8  pad_14;                /* 0x14 */
-    u8  cell_packet_count;     /* 0x15 - g_AreaCellPacketCount */
-    u8  draw_mode;             /* 0x16 - g_AreaDrawMode */
-    u8  pad_17;                /* 0x17 */
-    u8  height_offset_enabled; /* 0x18 - g_AreaHeightOffsetEnabled */
-    u8  pad_19;                /* 0x19 */
-} AreaCameraDrawState;
-
-ASSERT_OFFSET(AreaCameraDrawState, speed, 0x06);
-ASSERT_OFFSET(AreaCameraDrawState, moving, 0x0A);
-ASSERT_OFFSET(AreaCameraDrawState, prim_free_index, 0x0C);
-ASSERT_OFFSET(AreaCameraDrawState, tile_remainder_y, 0x10);
-ASSERT_OFFSET(AreaCameraDrawState, scene_mode, 0x13);
-ASSERT_OFFSET(AreaCameraDrawState, draw_mode, 0x16);
-ASSERT_OFFSET(AreaCameraDrawState, height_offset_enabled, 0x18);
-ASSERT_SIZE(AreaCameraDrawState, 0x1A);
 
 #define AREA_CELL_TYPE_MASK 0xF0
 
@@ -622,8 +588,6 @@ void func_801F4D80(void);
 void func_801F512C(void);
 void func_801F52F8(void);
 void Area_ActorNextStep(void);
-void func_801F3608(void);
-void func_801F37B4(void);
 void Area_ActorFly(void);
 void func_801F45E4(void);
 void Area_DrawScreenTint(void);

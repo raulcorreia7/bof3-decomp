@@ -25,12 +25,10 @@ MATCH void Battle_SelectAbility(void) {
                 BATTLE_ACTIVE_PARTY.header.mode = 2;
                 BATTLE_ACTIVE_PARTY.header.step = 0;
             }
-            g_Battle.phase.mode     = BATTLE_MODE_TURNS;
-            g_Battle.phase.step     = 0;
-            g_Battle.phase.sub_step = 0;
+            BATTLE_SET_PHASE(BATTLE_MODE_TURNS, 0);
             return;
         }
-        if (*battle_half != 0x97) {
+        if (*battle_half != ABILITY_ACCESSION) {
             /* a plain store: the volatile one blocks the func_801501E4 delay-slot fill */
             LOBU(g_BattleMessageState) = 1;
             SYS_CopyString((u8*)&D_80149298, (u8*)&g_Abilities[*battle_half], 12);
@@ -44,7 +42,8 @@ MATCH void Battle_SelectAbility(void) {
         ap     = ENEMY_COMBATANT(g_Battle.active_battler).ap;
         status = ENEMY_COMBATANT(g_Battle.active_battler).status;
     }
-    if ((status & STATUS_SILENCED) != 0 && (g_AbilityTraits[LOHU(g_Battle.action_id)].mask & 0x400)) {
+    if ((status & STATUS_SILENCED) != 0 &&
+        (g_AbilityTraits[LOHU(g_Battle.action_id)].mask & (ABILITY_SILENCEABLE << 8))) {
         Battle_OpenPanel();
         Battle_QueueEvent(2, 0, 0, 45, UI_MessageGetText(0x37));
         g_Battle.phase.step     = 0;
@@ -52,7 +51,7 @@ MATCH void Battle_SelectAbility(void) {
         return;
     }
     action = g_Battle.action_id;
-    if (action != 0x97) {
+    if (action != ABILITY_ACCESSION) {
         if (BATTLER_IS_PLAYER(g_Battle.active_battler)) {
             g_Battle.ap_cost = Char_AbilityGetCost(BATTLE_ACTIVE_PARTY.slot, action & BYTE_MASK, 1);
         } else {
@@ -71,7 +70,7 @@ MATCH void Battle_SelectAbility(void) {
     }
     g_Battle.selection = 0;
     if (!(Battle_PickLearner() & BYTE_MASK)) {
-        g_Battle.flags |= 0x20;
+        g_Battle.flags |= BATTLE_STATE_UNK_5;
     }
     g_Battle.ui_step += 1;
 }
@@ -96,17 +95,17 @@ MATCH void Battle_TurnAbilityLoad(void) {
     s32 type;
 
     setup_flags = &g_Battle.flags;
-    if ((*setup_flags & 0x20) == 0) {
+    if ((*setup_flags & BATTLE_STATE_UNK_5) == 0) {
         return;
     }
 
-    *setup_flags &= ~0x20;
+    *setup_flags &= ~BATTLE_STATE_UNK_5;
     g_BattleActiveActor->header.mode = 7;
     g_BattleActiveActor->header.step = 0;
     Battle_SetSlotPending(g_Battle.active_battler);
     mode                 = g_Battle.action_id;
     g_Battle.last_action = mode;
-    if ((u16)(mode - 0x24) < 2 || mode == 0x8C) {
+    if ((u16)(mode - ABILITY_RECALL) < 2 || mode == ABILITY_TRUMP) {
         type = Battle_PickTarget();
         HOOK_UPDATE(HOOK_RANDOM_ABILITY_TARGET, type, g_Battle.active_battler, g_Battle.action_id);
         type_index               = type;
@@ -118,7 +117,7 @@ MATCH void Battle_TurnAbilityLoad(void) {
                                           &g_Battle.phase.sub_step, &g_Battle.ui_step);
         Psx_BattleGuardEffectTargetOrContinue(type_index, COMBATANT_COUNT, LOBU(g_Battle.action_id),
                                               Battle_LoadSelectionEffect, &g_Battle.ui_step);
-        if (type_index < 3) {
+        if (type_index < BATTLE_PARTY_CHARACTERS_COUNT) {
             work                    = &g_Game.members[type_index];
             g_Battle.selected_actor = work;
             /* Retail builds this pointer as base + 0x118 + row * 0x140. */
@@ -169,21 +168,21 @@ MATCH static u8 Battle_PickTarget(void) {
     if (targeting_flags & ABILITY_TARGET_FLAG_ALL) {
         if (targeting_flags & ABILITY_TARGET_FLAG_BOTH_SIDES) {
             if (!(targeting_flags & ABILITY_TARGET_FLAG_SELECT)) {
-                return 0xC0u;
+                return BATTLE_TARGET_BOTH_SIDES;
             }
         }
 
         if (BATTLER_IS_PLAYER(g_Battle.active_battler)) {
             if (targeting_flags & ABILITY_TARGET_FLAG_OPPONENT) {
-                return 0x40u;
+                return BATTLE_TARGET_ENEMY_SIDE;
             }
-            return 0x80u;
+            return BATTLE_TARGET_PARTY_SIDE;
         }
 
         if (targeting_flags & ABILITY_TARGET_FLAG_OPPONENT) {
-            return 0x80u;
+            return BATTLE_TARGET_PARTY_SIDE;
         }
-        return 0x40u;
+        return BATTLE_TARGET_ENEMY_SIDE;
     }
 
     if (!(targeting_flags & ABILITY_TARGET_FLAG_SELECT)) {
@@ -208,10 +207,7 @@ MATCH static u8 Battle_PickTarget(void) {
 MATCH void Battle_TurnAbilityStart(void) {
     if (EMI_IsReady() != 0) {
         Battle_StartActionEffect((u8)g_Battle.action->ability_id, g_BattleActiveActor);
-        g_Battle.phase.mode     = BATTLE_MODE_TURNS;
-        g_Battle.phase.step     = 2;
-        g_Battle.phase.sub_step = 0;
-        g_Battle.ui_step        = 0;
+        BATTLE_SET_PHASE_UI(BATTLE_MODE_TURNS, 2);
     }
 }
 
@@ -235,9 +231,7 @@ MATCH void Battle_TurnItemName(void) {
             BATTLE_ACTIVE_PARTY.header.mode = 2;
             BATTLE_ACTIVE_PARTY.header.step = 0;
         }
-        g_Battle.phase.mode     = BATTLE_MODE_TURNS;
-        g_Battle.phase.step     = 0;
-        g_Battle.phase.sub_step = 0;
+        BATTLE_SET_PHASE(BATTLE_MODE_TURNS, 0);
         return;
     }
     packed = g_Battle.action->ability_id;
@@ -263,10 +257,7 @@ MATCH void Battle_TurnItemLoad(void) {
 MATCH void Battle_TurnItemStart(void) {
     if (EMI_IsReady() != 0) {
         Battle_AllocActionEffect(g_Battle.action->ability_id, g_BattleActiveActor);
-        g_Battle.phase.mode     = BATTLE_MODE_TURNS;
-        g_Battle.phase.step     = 2;
-        g_Battle.phase.sub_step = 0;
-        g_Battle.ui_step        = 0;
+        BATTLE_SET_PHASE_UI(BATTLE_MODE_TURNS, 2);
     }
 }
 

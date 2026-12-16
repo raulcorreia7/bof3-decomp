@@ -92,7 +92,7 @@ MATCH void Battle_TurnLearnMessage(void) {
     s32                     clear_flag;
     u8*                     phase_byte;
 
-    if (D_801EC2E4 != 0) {
+    if (g_BattleMessageActive != 0) {
         return;
     }
 
@@ -135,7 +135,7 @@ MATCH void Battle_TurnLearnMessage(void) {
 MATCH void Battle_TurnEnemyMessages(void) {
     u8 i;
 
-    if (D_801EC2E4 == 0) {
+    if (g_BattleMessageActive == 0) {
         if (g_BattleEnemyMessageCount != 0) {
             for (i = 0; i < 32; i++) {
                 g_TextVariables[0][i] = 0;
@@ -1001,9 +1001,7 @@ MATCH void Battle_WaitVoiceSlots(void) {
             }
         }
         g_Battle.outcome.surprise = 0;
-        g_Battle.phase.mode       = BATTLE_MODE_COMMANDS;
-        g_Battle.phase.step       = 0;
-        g_Battle.phase.sub_step   = 0;
+        BATTLE_SET_PHASE(BATTLE_MODE_COMMANDS, 0);
         g_Battle.flags &= 0xFFF7;
     }
 }

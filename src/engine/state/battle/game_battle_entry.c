@@ -37,7 +37,7 @@ MATCH void Game_BattleLoadPartySprites(void) {
             *coord_a = *coord_a + s_BattleScrollCellSteps[index].x;
             dy       = s_BattleScrollCellSteps[index].y;
             FAKE_ORDER_FENCE(); /* FAKE: keeps the delta load before the span math. */
-            span                    = D_801CD954;
+            span                    = g_EncounterAverageHeight;
             g_AreaCameraSpeed       = 0x40;
             span                    = span - g_AreaCameraHeight;
             g_AreaCameraHeightDelta = span >> 4;
@@ -56,7 +56,7 @@ MATCH void Game_BattleLoadPartySprites(void) {
         count                    = *state;
         g_AreaDrawMode           = GFX_LAYER_BATTLE_SCENE;
         g_AreaCameraRefreshCount = 2;
-        D_8014933F               = g_Battle.scroll_dir & 0x1;
+        g_AreaBattleSortX        = g_Battle.scroll_dir & 0x1;
         count++;
         *state = count;
     }
@@ -98,8 +98,8 @@ MATCH void Game_BattleLoadArchive(void) {
         }
         g_EmiStreamFlags |= 0x40;
     }
-    D_80146856 = 0;
-    D_80146855 = 0;
+    g_EmiPendingSequence = 0;
+    g_EmiPendingSepSlot  = 0;
     if (BATTLE_IS_SCRIPTED()) {
         arg = g_BossArchiveSlots[s_BattleEncounters[g_Battle.encounter].boss_slot];
     } else if (g_ScenarioState.scenario_id < SCENARIO_ADULT_DAUNA) {

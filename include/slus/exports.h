@@ -14,6 +14,7 @@
 #include "common/callback.h"
 #include "game/fairy.h"
 #include "game/text.h"
+#include "scenario/flags.h"
 #include "sys/scene.h"
 #include "sys/sched.h"
 #include "platform/platform.h"
@@ -67,8 +68,9 @@ typedef struct AreaCellPacketList {
 
 ASSERT_PSX_SIZE(AreaCellPacketList, 0x8);
 
+#define AREA_CELL_PACKET_BANK_COUNT 6
 /* D_80142CC0 as lists: six per grid row. */
-extern AreaCellPacketList g_AreaCellPacketLists[][6];
+extern AreaCellPacketList g_AreaCellPacketLists[AREA_CELL_GRID_ROWS][AREA_CELL_PACKET_BANK_COUNT];
 /* D_80143B92 */
 FAKE_ALIAS_DECL(u16 g_GameEntrySubstate);
 /* D_80143C10 */
@@ -96,9 +98,9 @@ extern u8      g_GfxBufferIndex;
 
 /* The double-buffered display record: the display and draw environments and the eight ordering-table heads, 0x90 bytes per buffer. */
 typedef struct GfxFrame {
-    DISPENV disp;  /* 0x00 */
-    DRAWENV draw;  /* 0x14 */
-    OT_TYPE ot[8]; /* 0x70 */
+    DISPENV disp;                /* 0x00 */
+    DRAWENV draw;                /* 0x14 */
+    OT_TYPE ot[GFX_LAYER_COUNT]; /* 0x70 */
 } GfxFrame;
 
 ASSERT_PSX_OFFSET(GfxFrame, draw, 0x14);
@@ -106,7 +108,7 @@ ASSERT_PSX_OFFSET(GfxFrame, ot, 0x70);
 ASSERT_PSX_SIZE(GfxFrame, 0x90);
 
 /* D_80143D48 */
-extern GfxFrame  g_GfxBuffers[2];
+extern GfxFrame  g_GfxBuffers[GFX_BUFFER_COUNT];
 /* D_80143E68 */
 extern GfxFrame* g_GfxCurrentBuffer;
 /* D_80143E6C */
@@ -141,7 +143,7 @@ FAKE_ALIAS_DECL(volatile u8 g_SndMono);
 FAKE_ALIAS_DECL(u8 g_WindowStyle);
 FAKE_ALIAS_DECL(u8 D_80144955);
 /* D_80144E98 */
-FAKE_ALIAS_DECL(u8 g_Scenario2Flags[]);
+FAKE_ALIAS_DECL(u8 g_Scenario2Flags[SCENE_FLAG_ROW_BYTES]);
 /* 0x80145xxx: pad state, shared text buffer and field words. */
 /* g_SaveData.return_point.area_id as a scalar. */
 FAKE_ALIAS_DECL(u8 D_801454F2);
@@ -161,8 +163,8 @@ extern s32 g_SysCardSoftwareIoEvent;
 extern s32 g_SysCardSoftwareTimeoutEvent;
 /* D_80145E1C */
 extern s32 g_SysCardSoftwareNewEvent;
-FAKE_ALIAS_DECL(u8 D_80144EA0[]);
-FAKE_ALIAS_DECL(u8 D_80144EA8[]);
+FAKE_ALIAS_DECL(u8 D_80144EA0[SCENE_FLAG_ROW_BYTES]);
+FAKE_ALIAS_DECL(u8 D_80144EA8[SCENE_FLAG_ROW_BYTES]);
 FAKE_ALIAS_DECL(u8 D_80144F5E);
 FAKE_ALIAS_DECL(u8 D_801454EC);
 /* D_801455C0 */
@@ -195,16 +197,22 @@ FAKE_ALIAS_DECL(u16 D_8014625C);
 FAKE_ALIAS_DECL(u8 D_8014626D);
 /* FAKE: g_Battle.choose_ending_hook as a global of its own; the sites that use it match only with a separate symbol. */
 FAKE_ALIAS_DECL(Callback g_BattleChooseEndingHook);
-extern EncounterEnemy D_801463DC[8];
-extern u8             D_80146855;
-extern u8             D_80146856;
+/* g_EncounterEnemies */
+/* D_801463DC */
+extern EncounterEnemy g_EncounterEnemies[ENCOUNTER_ENEMY_COUNT];
+/* D_80146855 */
+extern u8             g_EmiPendingSepSlot;
+/* D_80146856 */
+extern u8             g_EmiPendingSequence;
 extern u8             D_8014686B;
 extern volatile u8    D_80146880;
 extern volatile u8    D_80146881;
 extern CameraAngle    D_801481D8;
 FAKE_ALIAS_DECL(u16 D_801481DC);
-extern Vec3S32 D_801481E8;
-extern Vec3S32 D_801481F8;
+/* D_801481E8 */
+extern Vec3S32 g_CameraOrbitOrigin;
+/* D_801481F8 */
+extern Vec3S32 g_CameraOrbitStep;
 extern s16     D_8014820C;
 FAKE_ALIAS_DECL(u8 D_80148356);
 FAKE_ALIAS_DECL(s16 D_80148358);
@@ -246,7 +254,8 @@ FAKE_ALIAS_DECL(u8 g_MenuPhaseState);
 extern u8 D_80148653;
 FAKE_ALIAS_DECL(u8 g_MenuStateSlot7);
 extern u8 D_8014865F;
-extern u8 D_80148660;
+/* D_80148660 */
+extern u8 g_MenuDirectFormation;
 extern u8 D_80148661;
 extern s8 D_80148662;
 extern u8 D_80148663;
@@ -259,7 +268,10 @@ extern u8 D_80148665;
 extern s8 D_80148668[BATTLE_PARTY_CHARACTERS_COUNT];
 FAKE_ALIAS_DECL(s8 D_80148669);
 FAKE_ALIAS_DECL(s8 D_8014866A);
-extern u8 D_8014866C[40];
+/* D_8014866C */
+#define CHAR_STAT_BONUS_COUNT 5
+/* D_8014866C */
+extern u8 g_CharStatBonuses[CHAR_INDEX_COUNT * CHAR_STAT_BONUS_COUNT];
 extern u8 D_80148694;
 extern u8 D_8014869C;
 extern u8 D_8014869D;
@@ -272,9 +284,9 @@ FAKE_ALIAS_DECL(u8 g_UIMessageStep);
 /* D_801490D8 */
 extern u8 g_TextVariables[TEXT_VARIABLE_SLOTS][TEXT_VARIABLE_LENGTH];
 FAKE_ALIAS_DECL(u8 D_801490E4[]);
-FAKE_ALIAS_DECL(u8 D_801490F8[]);
+FAKE_ALIAS_DECL(u8 D_801490F8[TEXT_VARIABLE_LENGTH]);
 FAKE_ALIAS_DECL(u8 D_80149104);
-FAKE_ALIAS_DECL(u8 D_80149298[]);
+FAKE_ALIAS_DECL(u8 D_80149298[TEXT_VARIABLE_LENGTH]);
 FAKE_ALIAS_DECL(u8 D_801492B8);
 /* D_8014930A */
 FAKE_ALIAS_DECL(s16 g_AreaTargetCellX);
@@ -285,20 +297,29 @@ FAKE_ALIAS_DECL(u32 g_AreaCameraY);
 /* D_8014931C */
 FAKE_ALIAS_DECL(u8* g_AreaCellCodes);
 /* D_80149338 */
-extern u16               g_AreaTileRemainderY;
+extern u16 g_AreaTileRemainderY;
 /* D_8014933E */
-extern u8                g_AreaDrawMode;
-extern u8                D_8014933F;
-extern const char        g_LogoExePath[];
-extern const char        D_80149814[];
+extern u8  g_AreaDrawMode;
+/* D_8014933F */
+extern u8  g_AreaBattleSortX;
+#define LOGO_EXE_PATH_SIZE         0x14
+#define EXCEPTION_STRINGS_SIZE     0x17C
+#define EXCEPTION_CAUSE_COUNT      13
+#define SPRITE_CELL_ROTATION_COUNT 16
+#define SPRITE_CELL_ENTRY_COUNT    12
+#define SPRITE_CELL_V_COUNT        20
+#define EMI_HEADER_TAG_SIZE        12
+extern const char        g_LogoExePath[LOGO_EXE_PATH_SIZE];
+/* D_80149814 */
+extern const char        g_ExceptionStrings[EXCEPTION_STRINGS_SIZE];
 /* D_8017F504 */
 extern const void* const g_ExceptionTitle; /* 0x8017F504 */
 /* D_8017F508 */
-extern const void* const g_ExceptionCauseNames[13]; /* 0x8017F508 */
+extern const void* const g_ExceptionCauseNames[EXCEPTION_CAUSE_COUNT]; /* 0x8017F508 */
 /* D_8017F53C */
 extern const Size2U8     g_SpriteSizes[GFX_SPRITE_SIZE_COUNT];
 /* D_8017F55C */
-extern const s8          g_SpriteCellRotations[16];
+extern const s8          g_SpriteCellRotations[SPRITE_CELL_ROTATION_COUNT];
 /* D_8017F580 */
 extern const u8          g_NumberRowShades[TEXT_NUMBER_SHADE_BYTES];
 /* D_8017F5A0 */
@@ -306,26 +327,26 @@ extern const u8          g_TextRowShades[TEXT_SMALL_SHADE_BYTES];
 /* D_8017F620 */
 extern const u8          g_TextRowOffsets[TEXT_ROW_OFFSET_COUNT];
 /* D_8017F79C */
-extern const u8          g_SpriteCellPartCounts[12];
+extern const u8          g_SpriteCellPartCounts[SPRITE_CELL_ENTRY_COUNT];
 /* D_8017F894 */
-extern const u8          g_SpriteCellTopV[20];
+extern const u8          g_SpriteCellTopV[SPRITE_CELL_V_COUNT];
 /* D_8017F8A8 */
-extern const u8          g_SpriteCellBottomV[20];
+extern const u8          g_SpriteCellBottomV[SPRITE_CELL_V_COUNT];
 /* D_8017F8BC */
-extern const u8          g_SpriteCellLeftU[12];
+extern const u8          g_SpriteCellLeftU[SPRITE_CELL_ENTRY_COUNT];
 /* D_8017F8C8 */
-extern const u8          g_SpriteCellRightU[12];
+extern const u8          g_SpriteCellRightU[SPRITE_CELL_ENTRY_COUNT];
 /* D_8017F8D4 */
-extern const u8          g_SpriteCellCluts[12];
+extern const u8          g_SpriteCellCluts[SPRITE_CELL_ENTRY_COUNT];
 /* D_8017F90C */
 extern const Vec2U8      g_UIPanelOrigins[UI_PANEL_ORIGIN_BANKS][UI_PANEL_ORIGIN_COUNT];
-/* The other tables of the tail 0x80181484..0x801821D0 are defined by g_SceneFlagPairs.c, data_80181AC0.c, D_80181C7C.c,
+/* The other tables of the tail 0x80181484..0x801821D0 are defined by g_SceneFlagPairs.c, data_80181AC0.c, g_CharScriptLists.c,
  * data_80181CA8.c, g_BGMTracks.c and data_8018214C.c without slus.h; their consumers keep the interior or scalar
  * views they declare (gameui.h, local externs) because one merged base symbol moves the generated bytes. */
 /* D_80181B98 */
 FAKE_ALIAS_DECL(s32 g_FacingStepY[]);
 /* D_80183224 */
-extern char g_EmiHeaderTag[12];
+extern char g_EmiHeaderTag[EMI_HEADER_TAG_SIZE];
 /* D_8018B300 */
 extern u8   g_SysHardwareInitialized;
 
@@ -341,11 +362,13 @@ typedef enum CardEvent {
 
 /* D_8018E228 */
 extern s32 g_SaveCardStatus; /* CardEvent */
-extern u8  D_8018E244;
+/* D_8018E244 */
+extern u8  g_MenuBateMode;
 /* D_8018E260 */
 extern s32 g_SaveCardPort;
 extern u8  D_8018E268[SND_SEQ_STATE_SIZE];
-extern u8* D_8018E7CC;
+/* D_8018E7CC */
+extern u8* g_ShopActiveStock;
 
 /* func_8017E3D4 */
 

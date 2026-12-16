@@ -12,11 +12,11 @@ FAKE_ALIAS_DECL(s32 D_80144ED8);
 extern const u8 g_AreaContestDistanceFormat[];
 /* D_801F4FD4 */
 extern Callback g_AreaModeHandlers[];
-extern u8       D_801F57B0[][0x11];
+extern u8       g_SteelShoreScrapActorSpawns[][0x11];
 /* D_801F5808 */
 extern Callback g_AreaSubStepHandlers[];
-extern u8       D_801F5810[];
-extern Callback D_801F5818[];
+extern u8       g_SteelShoreScrapRiseSpeeds[];
+extern Callback g_SteelShoreContestPhaseHandlers[];
 extern Callback D_801F5820[];
 
 /* A pose sequence: step and duration pairs, and how many the sequence holds. */
@@ -28,11 +28,11 @@ typedef struct Area075PoseSequence {
 
 ASSERT_PSX_SIZE(Area075PoseSequence, 0x8);
 
-extern Area075PoseSequence D_801F5858[3];
-extern u8                  D_801F5870[16];
-extern u8                  D_801F5880[16];
-extern u8                  D_801F5890[4][4];
-extern u8                  D_801F58A0[][15];
+extern Area075PoseSequence g_AreaContestPoseSequences[3];
+extern u8                  g_SteelShoreContestPatternPicks[16];
+extern u8                  g_SteelShoreContestSequencePicks[16];
+extern u8                  g_SteelShoreContestPoseScripts[4][4];
+extern u8                  g_AreaContestPressTimings[][15];
 
 #define AREA075_CONTEST_PAD_BYTES      2
 #define AREA075_CONTEST_OPPONENT_COUNT 1
@@ -83,7 +83,7 @@ void Area_RopeEffectInit(void);
 void Area_SetupPartyLeader(void);
 void Area_StartEvent30(void);
 void Area_MarkActorSlot(void);
-void Area_MarkActorSlot_801F321C(void);
+void Area_MarkPartnerActor(void);
 void Area_ShowSlotEffects(void);
 /* func_801F32C8 */
 void Area_StartForemanCutscene(void);
@@ -91,10 +91,10 @@ void Area_SpawnFiveActors(void);
 void Area_RunSubStep(void);
 /* func_801F3530 */
 void Area_ScrollBothRopes(void);
-void Area_RunSubStep_801F35F4(void);
+void Area_RunContestPhase(void);
 /* func_801F36DC */
 void Area_TrackScrollYUntilAreaChange(void);
-void Area_DoNothing_801F4FCC(void);
+void Area_ContestDoNothing(void);
 /* func_801F3414 */
 void Area_DebrisInitRise(void);
 /* func_801F346C */

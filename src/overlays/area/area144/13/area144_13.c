@@ -26,7 +26,7 @@ MATCH void Area_DragnierStart(void) {
     g_AreaDrawFlags =
         AREA_DRAW_SORTED_RECORDS | 0x2 | AREA_DRAW_APPEND_ACTOR_PRIMITIVES | AREA_DRAW_APPEND_AREA_PRIMITIVES;
     Area_DragnierInitPanes();
-    D_801F4960 = 0;
+    g_DragnierElderPaneSoundIndex = 0;
     SELF(Actor)->header.mode++;
 }
 
@@ -61,17 +61,17 @@ MATCH void Area_AdvanceMode(void) {
 }
 
 /* func_801F2D90 */
-MATCH void Area_AdvanceMode_801F2D90(void) {
+MATCH void Area_DragnierAdvanceMode5(void) {
     SELF(Actor)->header.mode += 1;
 }
 
 /* func_801F2DB0 */
-MATCH void Area_AdvanceMode_801F2DB0(void) {
+MATCH void Area_DragnierAdvanceMode6(void) {
     SELF(Actor)->header.mode += 1;
 }
 
 /* func_801F2DD0 */
-MATCH void Area_AdvanceMode_801F2DD0(void) {
+MATCH void Area_DragnierAdvanceMode7(void) {
     SELF(Actor)->header.mode += 1;
 }
 
@@ -285,10 +285,10 @@ MATCH static u8 Area_DragnierStepPanes(void) {
         switch (record->step) {
             case 0:
                 if (record->timer == 0) {
-                    SND_SEPlay(D_801F3E60[D_801F4960]);
-                    D_801F4960++;
-                    if (D_801F4960 >= 3) {
-                        D_801F4960 = 0;
+                    SND_SEPlay(D_801F3E60[g_DragnierElderPaneSoundIndex]);
+                    g_DragnierElderPaneSoundIndex++;
+                    if (g_DragnierElderPaneSoundIndex >= 3) {
+                        g_DragnierElderPaneSoundIndex = 0;
                     }
                     record->timer = 15;
                     record->step++;

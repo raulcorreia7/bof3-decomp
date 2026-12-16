@@ -122,15 +122,15 @@ MATCH static void Battle_SelectItem(void) {
     }
     if ((trigger & PADLup) != 0 && old_cursor == 0u) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
-        D_80148625       = 8u;
-        D_80148626       = 5u;
-        D_80148624       = 1u;
-        D_8014862F       = 0xFFu;
-        g_Battle.ui_step = 6u;
-        D_8014862E       = 0u;
-        D_801483C0       = 0u;
-        D_80148628       = (g_UIPanelTasks[16].pos.vx + 0x20);
-        D_8014862A       = (g_UIPanelTasks[16].pos.vy - 0x16);
+        D_80148625                   = 8u;
+        D_80148626                   = 5u;
+        D_80148624                   = 1u;
+        g_UIPanelTasks[21].v.vars[3] = 0xFFu;
+        g_Battle.ui_step             = 6u;
+        D_8014862E                   = 0u;
+        D_801483C0                   = 0u;
+        D_80148628                   = (g_UIPanelTasks[16].pos.vx + 0x20);
+        D_8014862A                   = (g_UIPanelTasks[16].pos.vy - 0x16);
         return;
     }
     if ((g_PadStates[0].pressed & g_InputMasks[BATTLE_INPUT_CANCEL]) != 0u) {
@@ -255,16 +255,7 @@ MATCH static void Battle_SelectItemEnemyTarget(void) {
             return;
         }
     }
-    if ((trigger & PADLright) != 0) {
-        g_BattleActorTurn->command.target =
-            Battle_TargetNext(Battle_WrapTargetIndex(g_Battle.enemy_count + 2, 3, ACTOR_TARGET_STEP(+1)) & BYTE_MASK);
-        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
-    }
-    if ((trigger & PADLleft) != 0) {
-        g_BattleActorTurn->command.target =
-            Battle_TargetPrev(Battle_WrapTargetIndex(g_Battle.enemy_count + 2, 3, ACTOR_TARGET_STEP(-1)) & BYTE_MASK);
-        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
-    }
+    Battle_StepEnemyTarget(trigger);
 }
 
 /* applies battle-selection cursor input: a held confirm/cancel pair jumps to a selection phase, a flagged
@@ -295,26 +286,7 @@ MATCH static void Battle_SelectItemPartyTarget(void) {
             return;
         }
     }
-    if ((trigger & PADLright) != 0) {
-        if ((Battle_ReturnTrue() & BYTE_MASK) != 0u) {
-            g_BattleActorTurn->command.target =
-                Battle_WrapTargetIndex(g_Battle.party_count - 1, 0, ACTOR_TARGET_STEP(+1));
-        } else {
-            g_BattleActorTurn->command.target = Battle_TargetNext(
-                Battle_WrapTargetIndex(g_Battle.party_count - 1, 0, ACTOR_TARGET_STEP(+1)) & BYTE_MASK);
-        }
-        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
-    }
-    if ((trigger & PADLleft) != 0) {
-        if ((Battle_ReturnTrue() & BYTE_MASK) != 0u) {
-            g_BattleActorTurn->command.target =
-                Battle_WrapTargetIndex(g_Battle.party_count - 1, 0, ACTOR_TARGET_STEP(-1));
-        } else {
-            g_BattleActorTurn->command.target = Battle_TargetPrev(
-                Battle_WrapTargetIndex(g_Battle.party_count - 1, 0, ACTOR_TARGET_STEP(-1)) & BYTE_MASK);
-        }
-        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
-    }
+    BATTLE_STEP_PARTY_TARGET_COND(trigger, (Battle_ReturnTrue() & BYTE_MASK) != 0u);
 }
 
 /* func_80098FD4 */

@@ -9,8 +9,8 @@
 typedef struct SceneParticle {
     VECTOR pos;      /* +0x00 */
     VECTOR velocity; /* +0x10 */
-    s32    unk_20;   /* +0x20 */
-    u8     unk_24;   /* +0x24 */
+    s32    scale;    /* +0x20 */
+    u8     shade;    /* +0x24 */
     u8     life;     /* +0x25 */
     u8     pad[2];   /* +0x26 */
 } SceneParticle;
@@ -190,7 +190,7 @@ s32  Scene_MarkTowerIntro(void* entity, void* flags);
 void Scene_BeginRocketLaunch(void);
 void Party_ResetToRyuNinaYoung(void);
 void Scene_SetPartyRyuYoungNinaYoungMomo(void);
-void Scene_ModeIdle_801FA178(void);
+void Scene_DispatchIdle(void);
 
 /* D_801FA234 */
 extern Callback g_Scenario04RunHandlers[];

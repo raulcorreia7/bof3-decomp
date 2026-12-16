@@ -2,7 +2,7 @@
 
 /* D_801FD644 */
 SceneActorCallback g_SceneActorDispatch[9] ALIGNED(4) = {
-    (SceneActorCallback)(void (*)(void))Scene_ModeIdle_801FCA98,
+    (SceneActorCallback)(void (*)(void))Scene_ActorIdleSlot0,
     (SceneActorCallback)(void (*)(void))Scene_BeginArenaPan,
     (SceneActorCallback)(void (*)(void))Scene_BeginPlantRest,
     (SceneActorCallback)(void (*)(void))Scene_BeginContestWait,
@@ -20,17 +20,16 @@ s8 (*g_SceneDumpCellHandlers[2])(void) ALIGNED(4) = {
 
 /* D_801FD67C */
 Callback g_Scenario05RunHandlers[11] = {
-    Scene_JoinMomoNinaPeco, Party_JoinNinaYoung, Party_JoinMomo,          Party_JoinPeco,
-    Party_JoinRyuYoung,     Party_LoadMomo,      Scene_JoinNinaYoung,     Party_LoadPeco,
-    Party_JoinGarr,         Scene_JoinNina,      Scene_JoinNina_801FD49C,
+    Scene_JoinMomoNinaPeco, Party_JoinNinaYoung, Party_JoinMomo, Party_JoinPeco, Party_JoinRyuYoung,   Party_LoadMomo,
+    Scene_JoinNinaYoung,    Party_LoadPeco,      Party_JoinGarr, Scene_JoinNina, Scene_JoinNinaSlot10,
 };
 
 /* D_801FD6A8 */
 Callback g_Scenario05DispatchHandlers[5] = {
     Scene_RemoveMomoNina, Scene_RemoveNina, Scene_RemoveMomo, Scene_RemovePeco, Scene_RemoveRyuYoung,
 };
-u8 D_801FD6BC[72] ALIGNED(4) = {
-    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
+static u8 s_gap_801FD6BC[0x40] ALIGNED(4) = {0};
+
+/* Contest battle HP/AP state persisted across rematches with Claw, Cawer, Patrio, and the Dodai pillars. */
+/* D_801FD6FC */
+ContestSavedStats g_SceneContestSavedStats = {0};

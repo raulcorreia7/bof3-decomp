@@ -83,7 +83,7 @@ STUBS = {
     LOAD: (
         "EMI_ArchiveLoadFamily Menu_DrawClutStrip Menu_DrawHeaderBar Party_BattlersBuild Party_CountOrder "
         "SAVE_DrawSlots SYS_ThreadWait Scene_LoadOverlay UI_MessageGetText UI_TextDraw",
-        "D_801ED18C g_Game g_InputMasks g_MenuCampStep g_MenuStartTimer g_PadStates g_SaveData g_ScenarioState "
+        "g_SaveLoadResetControls g_Game g_InputMasks g_MenuCampStep g_MenuStartTimer g_PadStates g_SaveData g_ScenarioState "
         "g_SceneFlags g_ScriptVars g_SysThreads",
     ),
     SAVE: (

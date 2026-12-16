@@ -12,8 +12,8 @@
 #define PARTY_FIELD_ORDER_BASE       0x80144F5Au
 #define PARTY_BATTLE_ORDER_BASE      0x80144F5Du
 
-#define PARTY_SLOT_COUNT             3
 #define FORMATION_COUNT              10
+#define FORMATION_NAME_LENGTH        7
 #define FORMATION_ARROW_VERTEX_COUNT 3
 
 /*
@@ -40,7 +40,7 @@ static inline void Menu_SwapEntries(u8* first, u8* second) {
 /* One party formation: its name as the formation menu prints it (the length is what centres it) and the screen
  * offset of each party member from the formation origin. */
 typedef struct FormationLayout {
-    char name[7];
+    char name[FORMATION_NAME_LENGTH];
     u8   name_length;
     Pos2 offsets[PARTY_SLOT_COUNT];
 } FormationLayout;
@@ -74,16 +74,23 @@ ASSERT_SIZE(PartyOrders, 0x08);
 FAKE_ALIAS_DECL(u8 g_PartyOrders[PARTY_ORDER_COUNT][PARTY_SLOT_COUNT]);
 /* Stored character id -> character-record slot (Observed: `sel = map[party_order[slot]]`). */
 
-extern FormationLayout g_MenuFormations[FORMATION_COUNT];
-extern FormationOrder  g_MenuFormationOrder;
+/* The formation table as one block, so the preview copies all of it to the stack. */
+typedef struct Formations {
+    FormationLayout layouts[FORMATION_COUNT];
+} Formations;
+
+ASSERT_SIZE(Formations, 0xc8);
+
+extern Formations     g_MenuFormations;
+extern FormationOrder g_MenuFormationOrder;
 /* D_801D8B9C (bate), D_801D9BC0 (shisu), D_801E5898 (shop), D_801EC9B4 (start/08) */
-extern Offset2         g_MenuFormationArrow[FORMATION_ARROW_VERTEX_COUNT];
+extern Offset2        g_MenuFormationArrow[FORMATION_ARROW_VERTEX_COUNT];
 /* D_801D8F18 (bate), D_801D9EF8 (shisu), D_801E6114 (shop), D_801ED6A8 (start/08) */
-extern Offset2         g_MenuFormationArrowTurned[FORMATION_ARROW_VERTEX_COUNT];
+extern Offset2        g_MenuFormationArrowTurned[FORMATION_ARROW_VERTEX_COUNT];
 /* D_801D8F30 (bate), D_801D9F10 (shisu), D_801E612C (shop), D_801ED6C0 (start/08) */
-extern Offset2         g_MenuFormationSpots[PARTY_SLOT_COUNT];
-extern SpriteRunPart   g_MenuFormationFrameLeft[11];
-extern SpriteRunPart   g_MenuFormationFrameMiddle[3];
-extern SpriteRunPart   g_MenuFormationFrameRight[7];
+extern Offset2        g_MenuFormationSpots[PARTY_SLOT_COUNT];
+extern SpriteRunPart  g_MenuFormationFrameLeft[11];
+extern SpriteRunPart  g_MenuFormationFrameMiddle[3];
+extern SpriteRunPart  g_MenuFormationFrameRight[7];
 
 #endif

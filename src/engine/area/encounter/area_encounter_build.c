@@ -32,22 +32,22 @@ MATCH s32 Area_EncounterBuild(u8 work_mode, s32 work_index) {
 
     HOOK_FUNC(HOOK_FUNC_AREA_ENCOUNTER_BUILD, s32, work_mode, work_index);
     result = 1;
-    SELF_SET(&D_801CD8D0);
+    SELF_SET(&g_EncounterBuildActor);
     if ((work_mode & BYTE_MASK) >= 4U) {
-        D_801CD8C8 = (D_801CD8C8 + 1) & 0x3;
+        g_EncounterScrollDir = (g_EncounterScrollDir + 1) & 0x3;
     } else {
-        D_801CD8C8 = work_mode;
+        g_EncounterScrollDir = work_mode;
     }
     if ((work_index & BYTE_MASK) == 0) {
         g_AreaEncounterPlacement.origin.x.fixed = g_AreaCamera.scroll_x.fixed & 0xFFFF8000;
         g_AreaEncounterPlacement.origin.y.fixed = g_AreaCamera.scroll_y.fixed & 0xFFFF8000;
     }
-    D_801CD8CC = PSX_PACK_ADDR(&ENCOUNTER_FORMATIONS[Area_EncounterPick() & BYTE_MASK]);
-    D_801CD8C0 = Area_EncounterRollEnemies(PSX_UNPACK_ADDR(EncounterFormation, D_801CD8CC));
-    if (!(D_801CD8C0 & BYTE_MASK)) {
+    g_EncounterFormation        = PSX_PACK_ADDR(&ENCOUNTER_FORMATIONS[Area_EncounterPick() & BYTE_MASK]);
+    g_EncounterRolledEnemyCount = Area_EncounterRollEnemies(PSX_UNPACK_ADDR(EncounterFormation, g_EncounterFormation));
+    if (!(g_EncounterRolledEnemyCount & BYTE_MASK)) {
         return 0;
     }
-    g_Battle.scroll_dir = D_801CD8C8;
+    g_Battle.scroll_dir = g_EncounterScrollDir;
     if (result & BYTE_MASK) {
         if (!(Area_EncounterPlaceParty() & BYTE_MASK)) {
             result = 0;
@@ -64,14 +64,14 @@ MATCH s32 Area_EncounterBuild(u8 work_mode, s32 work_index) {
         }
     }
     PushMatrix();
-    Camera_SetEncounter(D_801CD8C8);
+    Camera_SetEncounter(g_EncounterScrollDir);
     i = 0;
 scan_loop:
     if ((i & BYTE_MASK) < (Party_CountOrder(PARTY_ORDER_BATTLE) & BYTE_MASK)) {
         type = g_SaveData.party.order[PARTY_ORDER_BATTLE][i & BYTE_MASK];
         x    = g_AreaEncounterPlacement.party[i & BYTE_MASK].x.fixed;
         y    = g_AreaEncounterPlacement.party[i & BYTE_MASK].y.fixed;
-        if ((type == 2) || (type == 6)) {
+        if ((type == CHAR_ID_GARR) || (type == CHAR_ID_PECO)) {
             reach = 1;
         } else {
             reach = 0;
@@ -82,9 +82,9 @@ scan_loop:
         i += 1;
         goto scan_loop;
     }
-    entry  = D_801463DC;
+    entry  = g_EncounterEnemies;
     i      = 0;
-    fields = (u8*)D_801463DC + 8;
+    fields = (u8*)g_EncounterEnemies + 8;
 retry_loop:
     slot = fields[-7];
     off  = slot * ENEMY_STRIDE;
@@ -93,7 +93,7 @@ retry_loop:
                                        ENCOUNTER_ENEMY_AT(off)->height) &
               BYTE_MASK)) {
             entry->active = 0;
-            D_801CD8C4 -= 1;
+            g_EncounterPlacedEnemyCount -= 1;
         }
         fields += 0xC;
         goto next_step;
@@ -105,7 +105,7 @@ next_step:
     if ((u32)(i & BYTE_MASK) < 8U) {
         goto retry_loop;
     }
-    if (D_801CD8C4 != 0) {
+    if (g_EncounterPlacedEnemyCount != 0) {
         PopMatrix();
         return result;
     }
@@ -131,7 +131,7 @@ MATCH static bool Area_EncounterPlaceParty(void) {
 
     mode  = g_SaveData.party.formation;
     count = Party_CountOrder(PARTY_ORDER_BATTLE);
-    slot  = D_801CD944;
+    slot  = g_EncounterPartySlots;
     i     = 0;
     for (; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {
         s_PartySlotOrder[i] = i;
@@ -149,7 +149,7 @@ MATCH static bool Area_EncounterPlaceParty(void) {
         for (j = 0; j < count - i - 1; j++) {
             a = s_PartySlotOrder[j];
             b = s_PartySlotOrder[j + 1];
-            if (D_801CD944[a].key < D_801CD944[b].key) {
+            if (g_EncounterPartySlots[a].key < g_EncounterPartySlots[b].key) {
                 swapped                 = 1;
                 s_PartySlotOrder[j]     = b;
                 s_PartySlotOrder[j + 1] = a;
@@ -169,7 +169,8 @@ MATCH static bool Area_EncounterPlaceParty(void) {
         g_EncounterOriginY = y;
     }
     for (i = 0; i < count; i++) {
-        if ((Area_EncounterPlacePartySlot(mode, s_PartySlotOrder[i], (u8)(count - 1), D_801CD8C8) & BYTE_MASK) == 0) {
+        if ((Area_EncounterPlacePartySlot(mode, s_PartySlotOrder[i], (u8)(count - 1), g_EncounterScrollDir) &
+             BYTE_MASK) == 0) {
             return 0;
         }
     }
@@ -198,7 +199,7 @@ MATCH static bool Area_EncounterPlacePartySlot(s32 table_index, s32 table_slot, 
 
     arg2b     = entry_index & BYTE_MASK;
     index     = arg2b * arg2b + (table_index & BYTE_MASK);
-    entry     = ((table_slot & BYTE_MASK) * 8) + ((u8*)D_80181CA8 + (index * 0x18));
+    entry     = ((table_slot & BYTE_MASK) * 8) + ((u8*)g_FormationPartyOffsets + (index * 0x18));
     current_a = *(s32*)entry;
     neg_a     = -current_a;
     current_b = *(s32*)(entry + 4);
@@ -241,7 +242,7 @@ MATCH static bool Area_EncounterPlacePartySlot(s32 table_index, s32 table_slot, 
         do {
             if (((Area_EncounterPartySlotClear(sub) & BYTE_MASK) != 0) &&
                 ((Area_EncounterPartySlotReachable(sub) & BYTE_MASK) != 0)) {
-                D_801CD944[sub].active = 1;
+                g_EncounterPartySlots[sub].active = 1;
                 return 1;
             }
             if ((sel & BYTE_MASK) != flip) {
@@ -267,12 +268,12 @@ MATCH static s32 Area_EncounterPartySlotClear(s32 entity_index) {
     u8  cand_half;
 
     count  = 0;
-    half   = D_801CD944[entity_index & BYTE_MASK].key;
+    half   = g_EncounterPartySlots[entity_index & BYTE_MASK].key;
     base_x = g_AreaEncounterPlacement.party[entity_index & BYTE_MASK].x.fixed;
     base_y = g_AreaEncounterPlacement.party[entity_index & BYTE_MASK].y.fixed;
 loop:
-    if (((count & BYTE_MASK) != (entity_index & BYTE_MASK)) && (D_801CD944[count & BYTE_MASK].active != 0)) {
-        cand_half = D_801CD944[count & BYTE_MASK].key;
+    if (((count & BYTE_MASK) != (entity_index & BYTE_MASK)) && (g_EncounterPartySlots[count & BYTE_MASK].active != 0)) {
+        cand_half = g_EncounterPartySlots[count & BYTE_MASK].key;
         cand_x    = g_AreaEncounterPlacement.party[count & BYTE_MASK].x.fixed;
         cand_y    = g_AreaEncounterPlacement.party[count & BYTE_MASK].y.fixed;
         if ((Area_IsWithinReach(base_x, base_y, cand_x, cand_y, half, cand_half) & BYTE_MASK) == 0) {
@@ -301,7 +302,7 @@ MATCH static s32 Area_EncounterPartySlotReachable(s32 record_index) {
 
     index                    = record_index & BYTE_MASK;
     slot                     = &g_AreaEncounterPlacement.party[index];
-    mode                     = D_801CD944[index].key;
+    mode                     = g_EncounterPartySlots[index].key;
     result                   = 0;
     SELF(Actor)->pos.z.fixed = TO_COORD(Area_HeightSample(slot->x.fixed, slot->y.fixed));
     if ((Area_CheckReach(slot->x.fixed, slot->y.fixed, mode) & BYTE_MASK) != 0) {
@@ -345,7 +346,7 @@ MATCH static s32 Area_EncounterRollEnemies(EncounterFormation* formation) {
     u8              id;
 
     kept  = 0;
-    entry = D_801463DC;
+    entry = g_EncounterEnemies;
     index = 0;
     do {
         slot      = index & BYTE_MASK;
@@ -378,13 +379,14 @@ MATCH static bool Area_EncounterPlaceEnemies(void) {
     s32             y;
     s32             temp;
 
-    entry      = D_801463DC;
-    index      = 0;
-    D_801CD8C4 = 0;
+    entry                       = g_EncounterEnemies;
+    index                       = 0;
+    g_EncounterPlacedEnemyCount = 0;
     do {
         if (entry->active) {
-            i    = D_801CD8C8;
-            slot = D_801CD8C4 + ((D_801CD8C0 * (D_801CD8C0 - 1)) >> 1);
+            i = g_EncounterScrollDir;
+            slot =
+                g_EncounterPlacedEnemyCount + ((g_EncounterRolledEnemyCount * (g_EncounterRolledEnemyCount - 1)) >> 1);
             y    = s_EncounterEnemyOffsets[slot].y;
             x    = s_EncounterEnemyOffsets[slot].x + TO_COORD(5);
             type = ENCOUNTER_ENEMIES + entry->id;
@@ -399,7 +401,7 @@ MATCH static bool Area_EncounterPlaceEnemies(void) {
                 entry->pos.y = g_EncounterOriginY + y + (s_EncounterSpawnOffsets[i].y << 15);
                 if ((Area_CheckReach(entry->pos.x, entry->pos.y, type->reach) & BYTE_MASK) &&
                     (Area_EncounterEnemySpotClear((u8)index, entry->pos.x, entry->pos.y, type->reach) & BYTE_MASK)) {
-                    D_801CD8C4++;
+                    g_EncounterPlacedEnemyCount++;
                     break;
                 }
             }
@@ -410,7 +412,7 @@ MATCH static bool Area_EncounterPlaceEnemies(void) {
         entry++;
         index++;
     } while (index < 8);
-    return D_801CD8C4 != 0;
+    return g_EncounterPlacedEnemyCount != 0;
 }
 
 /* func_801C6DCC */
@@ -421,10 +423,10 @@ MATCH static bool Area_EncounterFilterReachableEnemies(void) {
     EncounterEnemy* record;
     u8*             field;
 
-    record     = D_801463DC;
-    outer      = 0;
-    field      = (u8*)D_801463DC + 0xA;
-    D_801CD8C4 = 0;
+    record                      = g_EncounterEnemies;
+    outer                       = 0;
+    field                       = (u8*)g_EncounterEnemies + 0xA;
+    g_EncounterPlacedEnemyCount = 0;
     do {
         flag = 0;
         if (record->active != 0) {
@@ -438,7 +440,7 @@ MATCH static bool Area_EncounterFilterReachableEnemies(void) {
                                          *(s16*)field) &
                      BYTE_MASK) != 0) {
                     flag = 1;
-                    D_801CD8C4 += 1;
+                    g_EncounterPlacedEnemyCount += 1;
                     break;
                 }
                 inner += 1;
@@ -449,7 +451,7 @@ MATCH static bool Area_EncounterFilterReachableEnemies(void) {
         outer += 1;
         record++;
     } while (outer < 8);
-    return D_801CD8C4 != 0;
+    return g_EncounterPlacedEnemyCount != 0;
 }
 
 /* func_801C6EE0 */
@@ -460,12 +462,12 @@ MATCH static bool Area_EncounterEnemySpotClear(s32 entry_count, s32 pos_x, s32 p
     u8*             fields;
     EncounterEnemy* entry;
 
-    entry       = D_801463DC;
+    entry       = g_EncounterEnemies;
     index       = 0;
     count       = entry_count;
     probe_reach = reach;
     if (count & BYTE_MASK) {
-        fields = (u8*)D_801463DC + 8;
+        fields = (u8*)g_EncounterEnemies + 8;
     scan_loop:
         if (entry->active != 0) {
             u8 slot;

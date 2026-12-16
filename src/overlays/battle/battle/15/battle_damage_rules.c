@@ -22,11 +22,11 @@ MATCH s16 Battle_RollActionDamage(u8 unused, u8 battler_index, u16 base_value, u
     s32 rule_mask;
     s16 element_mod;
     u32 roll;
-    rate_scale = D_801EC312;
+    rate_scale = g_BattleCalcStats[1].intelligence;
     scale      = (rate_scale + 100) * 100;
     damage     = (base_value * scale) / 100u;
 
-    rate_variance = D_801EC2F2;
+    rate_variance = g_BattleCalcStats[0].intelligence;
     multiplier    = PERCENT_FULL - (rate_variance / 5);
     if (multiplier < 50) {
         multiplier = 50;
@@ -221,7 +221,7 @@ MATCH s32 Battle_CalcHeal(u8 unused, u8 battler_index) {
     s32 damage;
 
     HOOK_FUNC(HOOK_FUNC_BATTLE_CALC_HEAL, s32, battler_index);
-    rate   = D_801EC312 + 100;
+    rate   = g_BattleCalcStats[1].intelligence + 100;
     power  = g_Abilities[g_Battle.action_id].power;
     scale  = rate * 100;
     damage = (power * scale) / 100u;
@@ -271,8 +271,8 @@ MATCH void Battle_AddStatus(u8 battler_index, u16 status_mask) {
                 Battle_CureStatus(battler_index, 0x38);
                 acc = &g_Battle.pending_status;
                 *acc |= STATUS_SLEEPING;
-                func_801DDFEC(battler_index);
-                func_801DD14C(battler_index);
+                Battle_RestoreQueuedItem(battler_index);
+                Battle_CancelTurn(battler_index);
             }
         }
     }
@@ -280,7 +280,7 @@ MATCH void Battle_AddStatus(u8 battler_index, u16 status_mask) {
         !(status & (STATUS_EGG | STATUS_SLEEPING | STATUS_CONFUSED | STATUS_PARALYZED))) {
         acc = &g_Battle.pending_status;
         *acc |= STATUS_CONFUSED;
-        func_801DDFEC(battler_index);
+        Battle_RestoreQueuedItem(battler_index);
         g_BattleEffects[battler_index].arg.sway = 0;
         if (battler_index < 3) {
             g_Game.members[battler_index].u.turn.command.type = BATTLE_COMMAND_EXAMINE;
@@ -305,15 +305,15 @@ MATCH void Battle_AddStatus(u8 battler_index, u16 status_mask) {
         Battle_CureStatus(battler_index, 0x38);
         acc = &g_Battle.pending_status;
         *acc |= STATUS_PARALYZED;
-        func_801DDFEC(battler_index);
-        func_801DD14C(battler_index);
+        Battle_RestoreQueuedItem(battler_index);
+        Battle_CancelTurn(battler_index);
     }
     if ((status_mask & STATUS_EGG) && !(status & STATUS_EGG)) {
         Battle_CureStatus(battler_index, 0x7E);
         acc = &g_Battle.pending_status;
         *acc |= STATUS_EGG;
-        func_801DDFEC(battler_index);
-        func_801DD14C(battler_index);
+        Battle_RestoreQueuedItem(battler_index);
+        Battle_CancelTurn(battler_index);
     }
     slot = battler_index;
     if (BATTLER_IS_PLAYER(slot)) {
@@ -379,11 +379,11 @@ MATCH u16 Battle_CureStatus(u8 battler_index, u16 status_mask) {
     if (status_mask & STATUS_POISONED) {
         status &= ~STATUS_POISONED;
     }
-    if (status_mask & 0x1u) {
-        status &= 0xFFFEu;
+    if (status_mask & STATUS_UNK_0) {
+        status &= ~STATUS_UNK_0;
     }
-    if (status_mask & 0x2u) {
-        status &= 0xFFFDu;
+    if (status_mask & STATUS_UNK_1) {
+        status &= ~STATUS_UNK_1;
     }
     if (status_mask & STATUS_PARALYZED) {
         status &= ~STATUS_PARALYZED;
@@ -398,7 +398,7 @@ MATCH u16 Battle_CureStatus(u8 battler_index, u16 status_mask) {
         status &= ~STATUS_SILENCED;
     }
     if (status_mask & STATUS_EGG) {
-        status &= 0xF7FFu;
+        status &= ~STATUS_EGG;
     }
 
     if ((status_mask & STATUS_CONFUSED) && (status & STATUS_CONFUSED)) {
@@ -483,12 +483,12 @@ MATCH u8 Battle_RollElementHit(u8 battler_index, u8 selection_type, u16 input_ma
     s16 temp;
     u8  ret;
 
-    roll_seed = LOHU(D_801EC312);
+    roll_seed = LOHU(g_BattleCalcStats[1].intelligence);
     threshold = (roll_seed / 5) + BATTLE_HIT_THRESHOLD_BASE;
     if (threshold >= BATTLE_HIT_THRESHOLD_MAX + 1) {
         threshold = BATTLE_HIT_THRESHOLD_MAX;
     }
-    rate = LOHU(D_801EC2F2);
+    rate = LOHU(g_BattleCalcStats[0].intelligence);
     rate = BATTLE_HIT_RATE_BASE - (rate / 5);
     CLAMP_MIN(rate, BATTLE_HIT_RATE_MIN);
     temp = Battle_GetElementResistance((selection_type & BYTE_MASK), (input_mask & ELEM_ALL));
@@ -517,12 +517,12 @@ MATCH u8 Battle_RollStatusHit(u8 battler_index, u8 selection_type) {
     s16 temp;
     u8  ret;
 
-    roll_seed = LOHU(D_801EC312);
+    roll_seed = LOHU(g_BattleCalcStats[1].intelligence);
     threshold = (roll_seed / 5) + BATTLE_HIT_THRESHOLD_BASE;
     if (threshold >= BATTLE_HIT_THRESHOLD_MAX + 1) {
         threshold = BATTLE_HIT_THRESHOLD_MAX;
     }
-    rate = LOHU(D_801EC2F2);
+    rate = LOHU(g_BattleCalcStats[0].intelligence);
     rate = BATTLE_HIT_RATE_BASE - (rate / 5);
     CLAMP_MIN(rate, BATTLE_HIT_RATE_MIN);
     temp = Battle_GetElementResistance((selection_type & BYTE_MASK), ELEM_STATUS);

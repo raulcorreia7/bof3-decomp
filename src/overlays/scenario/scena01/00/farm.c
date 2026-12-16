@@ -119,7 +119,7 @@ MATCH void Scene_RunFarmRest(void) {
 #include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801FC890 */
-MATCH void Scene_ModeIdle_801FC890(void) {
+MATCH void Scene_ModeIdleSlot16(void) {
 }
 
 /* Shared code, placed here for link order. */
@@ -194,7 +194,7 @@ MATCH void Scene_RunHouseRest(void) {
                 D_80148698               = 1;
                 g_GameMode               = GAME_MODE_SHOP;
                 g_MenuStep.step          = 0;
-                D_80148699               = 0;
+                g_ShopStockParam         = 0;
                 g_ScenarioState.sub_step = 3;
             } else if (g_ScriptVars[0] == 0xC9) {
                 g_ScriptVars[0] = 0;
@@ -233,7 +233,7 @@ MATCH void Scene_RunHouseRest(void) {
                 D_80148698               = 1;
                 g_GameMode               = GAME_MODE_SHOP;
                 g_MenuStep.step          = 0;
-                D_80148699               = 0;
+                g_ShopStockParam         = 0;
                 g_ScenarioState.sub_step = 7;
             }
             break;
@@ -277,7 +277,7 @@ MATCH void Scene_RunCubsScene(void) {
 }
 
 /* func_801FCCF4 */
-MATCH void Scene_ModeIdle_801FCCF4(void) {
+MATCH void Scene_ModeIdleSlot19(void) {
 }
 
 /* func_801FCCFC */

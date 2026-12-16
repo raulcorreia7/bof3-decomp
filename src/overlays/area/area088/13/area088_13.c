@@ -71,17 +71,17 @@ MATCH static void Area_AdvanceMode(void) {
 }
 
 /* func_801F2EA8 */
-MATCH static void Area_AdvanceMode_801F2EA8(void) {
+MATCH static void Area_AdvanceMode5(void) {
     SELF(Actor)->header.mode += 1;
 }
 
 /* func_801F2EC8 */
-MATCH static void Area_AdvanceMode_801F2EC8(void) {
+MATCH static void Area_AdvanceMode6(void) {
     SELF(Actor)->header.mode += 1;
 }
 
 /* func_801F2EE8 */
-MATCH static void Area_AdvanceMode_801F2EE8(void) {
+MATCH static void Area_AdvanceMode7(void) {
     SELF(Actor)->header.mode += 1;
 }
 
@@ -101,7 +101,8 @@ MATCH static void Area_ClearActor(void) {
 
 /* func_801F3798 */
 MATCH void Fishing_ShowLocation(void) {
-    AREA_SHOW_WORLDMAP_SPOT_STRIDED(D_801F6090, 7, D_801F591C, D_801F6170, D_801F6171, 3, 12, 12, D_801F6194);
+    AREA_SHOW_WORLDMAP_SPOT_STRIDED(g_UrkanTapaMapRegionMessages, 7, D_801F591C, g_UrkanTapaMapFishingSpots, D_801F6171,
+                                    3, 12, 12, g_UrkanTapaMapManilloName);
 }
 
 /* Shared code, placed here for link order. */
@@ -109,7 +110,7 @@ MATCH void Fishing_ShowLocation(void) {
 
 /* func_801F3A50 */
 MATCH void Area_RunCellTypeStep(void) {
-    AREA_RUN_CELL_TYPE_STEP(D_801F61A0);
+    AREA_RUN_CELL_TYPE_STEP(g_UrkanTapaMapCellStepHandlers);
 }
 
 /* func_801F3BC4 */
@@ -139,7 +140,7 @@ MATCH void Area_WorldMapSelectKeyScript(void) {
     u8     next_step;
     s32    full_scale;
 
-    WORLD_MAP_SELECT_KEY_SCRIPT(D_801F5900);
+    WORLD_MAP_SELECT_KEY_SCRIPT(g_UrkanTapaMapKeys);
 }
 
 /* Shared code, placed here for link order. */
@@ -151,8 +152,8 @@ MATCH void Area_WorldMapSelectKeyScript(void) {
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F3F80 */
-MATCH static void Area_UpdateMode_801F3F80(void) {
-    SYS_DISPATCH_BYTE(D_801F61B4, SELF(Actor)->header.mode);
+MATCH static void Area_RunScreenMode(void) {
+    SYS_DISPATCH_BYTE(g_UrkanTapaMapScreenModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* Shared code, placed here for link order. */
@@ -188,19 +189,13 @@ MATCH static void Area_UpdateMode_801F3F80(void) {
 
 /* D_801F58DC */
 Callback g_AreaModeHandlers[9] = {
-    Area_TrailStart,
-    Area_TrailRise,
-    Area_TrailHold,
-    Area_TrailFade,
-    Area_AdvanceMode,
-    Area_AdvanceMode_801F2EA8,
-    Area_AdvanceMode_801F2EC8,
-    Area_AdvanceMode_801F2EE8,
-    Area_ClearActor,
+    Area_TrailStart,   Area_TrailRise,    Area_TrailHold,    Area_TrailFade,  Area_AdvanceMode,
+    Area_AdvanceMode5, Area_AdvanceMode6, Area_AdvanceMode7, Area_ClearActor,
 };
 
 /* The world-map entry keys: g_GameEntryAreaId and the script mode it selects. */
-WorldMapKey D_801F5900[7] = {
+/* D_801F5900 */
+WorldMapKey g_UrkanTapaMapKeys[7] = {
     {0x0067, 0x04, 0x00},
     {0x004A, 0x05, 0x00},
     {0x0052, 0x0A, 0x00},

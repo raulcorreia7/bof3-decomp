@@ -3,13 +3,11 @@
 
 /* The game overlay's data tables. */
 
+#include "game/game.h"
 #include "scenario/state.h"
 
-#define WORLD_MAP_REGION_COUNT       11
-
 /* Cells in the square-spiral search order around a formation: the centre, then rings one to three, and a closing centre. */
-/* Camera directions and the scroll step of one cell quarter. */
-#define CAMERA_DIR_COUNT             4
+/* The scroll step of one cell quarter. */
 #define CAMERA_SCROLL_STEP           4
 
 #define ENCOUNTER_SPAWN_OFFSET_COUNT 50
@@ -27,10 +25,10 @@ ASSERT_SIZE(WorldMapDestination, 0x8);
 
 /* One of five source slots; Game_GatherSelectMember reads the four bytes. */
 typedef struct SlotSource {
-    u8 unk_00;
-    u8 unk_01;
-    u8 unk_02;
-    u8 unk_03;
+    u8 mode;
+    u8 step;
+    u8 sub_step;
+    u8 vars;
 } SlotSource;
 
 ASSERT_SIZE(SlotSource, 0x4);
@@ -129,7 +127,8 @@ extern UvRect               g_UISpriteRects832[53];
 extern WorldMapBattlefields g_WorldMapBattlefields;
 #define WORLD_MAP_DESTINATION_COUNT 10
 extern WorldMapDestination D_801CD24C[WORLD_MAP_DESTINATION_COUNT];
-extern SlotSource          D_801CD4AC[5];
+/* D_801CD4AC */
+extern SlotSource          g_GameGatherMemberStates[5];
 extern Step2               s_CameraScrollDeltas[CAMERA_DIR_COUNT];
 extern Step2               s_EncounterSpawnOffsets[ENCOUNTER_SPAWN_OFFSET_COUNT];
 #if HOOK_TABLE_BASE_ENABLED
@@ -144,7 +143,8 @@ extern Offset2   s_EncounterEnemyOffsets[36];
 extern Offset2   s_EncounterOriginNudges[6];
 /* D_801CD778 */
 extern Pos2      g_CameraEncounterOffsets[5];
-extern PartySlot D_801CD944[3];
+/* D_801CD944 */
+extern PartySlot g_EncounterPartySlots[3];
 
 /* func_801A17A0 */
 /* func_801ACE9C */

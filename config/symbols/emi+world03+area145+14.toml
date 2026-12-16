@@ -6,7 +6,7 @@ Area_FenceArcInit = { addr = 0x801F2CD4, type = "func", source = "sets electric 
 Area_FenceArcUpdate = { addr = 0x801F2D44, type = "func", source = "draws all four electric fence spans via Area_FenceArcDrawSpan and dispatches step handler" }
 Area_FenceArcWaitIdle = { addr = 0x801F2E2C, type = "func", source = "advances electric fence step to 1 once g_GameRequest leaves GAME_REQUEST_AREA_CHANGE" }
 Area_PlaySEOnAreaChange = { addr = 0x801F2E58, type = "func", source = "SE when the area changes" }
-Area_UpdateMode_801F2E88 = { addr = 0x801F2E88, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_RunBeamBarrier = { addr = 0x801F2E88, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_BeamBarrierStart = { addr = 0x801F2ECC, type = "func", source = "sets the beam ends" }
 Area_ClearActor = { addr = 0x801F2F10, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Area_FenceArcDrawSpan = { addr = 0x801F2F30, type = "func", source = "projects 16 jittered LINE_F2 electric arc segments between two endpoints with glow strips" }
@@ -14,7 +14,7 @@ Area_FenceArcDrawGlow = { addr = 0x801F311C, type = "func", source = "emits two 
 Area_BeamBarrierDraw = { addr = 0x801F332C, type = "func", source = "projects both beam endpoints and renders end fans plus connecting barrier sides" }
 Area_BeamBarrierDrawEnd = { addr = 0x801F34C8, type = "func", source = "triangle fan at a beam end" }
 Area_BeamBarrierDrawSides = { addr = 0x801F3618, type = "func", source = "two quads along the beam" }
-Area_UpdateMode_801F389C = { addr = 0x801F389C, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_RunLightPillar = { addr = 0x801F389C, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_LightPillarInit = { addr = 0x801F38E0, type = "func", source = "positions the light pillar actor at cell (10, 99) on sampled terrain height and advances mode" }
 Area_DrawActorLightPillar = { addr = 0x801F3938, type = "func", source = "Area_DrawMatrixLightPillar at the actor position" }
 Area_DrawMatrixLightPillar = { addr = 0x801F3980, type = "func", source = "Draws a pillar of light at pos like Area_DrawLightPillar, with the camera matrix in a local of its own; one body shared by area100 and area145." }
@@ -44,6 +44,17 @@ Area_ColonySpawnTrail = { addr = 0x801F5190, type = "func", source = "Claims a s
 Area_DoNothing = { addr = 0x801F5324, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_ColonyDrawGradient = { addr = 0x801F532C, type = "func", source = "Draws a full-screen gradient quad once the scene mode is set; port routine as evidence" }
 g_AreaModeHandlers = { addr = 0x801F5434, type = "Callback", size = 0x8, source = "same reads as g_AreaModeHandlers in emi/world01/area042/13" }
+g_AreaColonyFenceArcSpans = { addr = 0x801F543C, type = "AreaCellSpan", size = 0x10, source = "Electric fence arc cell spans in Area_FenceArcUpdate." }
+g_AreaColonyFenceArcStepHandlers = { addr = 0x801F544C, type = "Callback", size = 0x8, source = "Fence arc step callbacks in Area_FenceArcUpdate." }
+g_AreaColonyBeamBarrierModeHandlers = { addr = 0x801F5454, type = "Callback", size = 0x8, source = "Beam barrier mode callbacks in Area_RunBeamBarrier." }
+g_AreaColonyLightPillarModeHandlers = { addr = 0x801F545C, type = "Callback", size = 0x8, source = "Light pillar mode callbacks in Area_RunLightPillar." }
+g_AreaColonyScripts = { addr = 0x801F5694, type = "void*", size = 0x1C, source = "AreaLoad.scripts table for Colony Outside." }
+g_AreaColonyScripts14 = { addr = 0x801F5AC4, type = "u8*", size = 0x84, source = "AreaLoad.scripts_14 and actor_indices for Colony Outside." }
+g_AreaColonyCameraScripts = { addr = 0x801F5B98, type = "u8*", size = 0xC, source = "AreaLoad.camera_scripts for Colony Outside." }
+g_AreaColonySetupLists = { addr = 0x801F5BF4, type = "u8*", size = 0xC, source = "AreaLoad.setup_lists for Colony Outside." }
+g_AreaColonyDefRows = { addr = 0x801F5C00, type = "SceneSampleSet", size = 0x18, source = "AreaLoad.def_rows for Colony Outside." }
+g_AreaColonyRoutePoints = { addr = 0x801F5C18, type = "u8", size = 0x8, source = "AreaLoad.route_points for Colony Outside." }
+g_AreaColonyStepHandlers = { addr = 0x801F5C20, type = "Callback", size = 0x30, source = "AreaLoad.steps and area_scripts for Colony Outside." }
 g_AreaLoad = { addr = 0x801F5C50, type = "AreaLoad", size = 0x44, source = "Area program header." }
 g_AreaSubStepHandlers = { addr = 0x801F5C94, type = "Callback", size = 0x8, source = "table of Area_RunSubStep" }
 g_PartyMemberMessages = { addr = 0x801F5C9C, type = "PartyMemberMessages", size = 0x24, source = "Tag and message id pairs of the party member talk: UI_MessageShowParty matches each tags[i] against byte 0 of a party member row and starts messages[i] with UI_MessageStartArea." }

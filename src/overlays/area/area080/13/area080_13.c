@@ -32,9 +32,9 @@ MATCH void Area_ContestRingStart(void) {
     D_801F44A0 = ring;
     setVector(&ring->base, work->pos.x.fixed, work->pos.y.fixed, work->pos.z.fixed + TO_COORD(2048));
     setVector(&ring->center, work->pos.x.fixed, work->pos.y.fixed, work->pos.z.fixed);
-    ring->unk_22 = 32;
-    ring->unk_23 = 0;
-    ring->radius = 0;
+    ring->cone_shade = 32;
+    ring->band_shade = 0;
+    ring->radius     = 0;
 
     Area_ClearSparks();
 
@@ -46,7 +46,7 @@ MATCH void Area_ContestRingStart(void) {
 MATCH static void Area_ContestRingFadeIn(void) {
     u8 remaining;
 
-    D_801F44A0->unk_23 += 3;
+    D_801F44A0->band_shade += 3;
     Area_ProjectRing(D_801F44A0);
     Area_ContestRingDraw(D_801F44A0);
     ACTOR_COUNT_DOWN(SELF(Actor), remaining, timer);
@@ -114,7 +114,7 @@ MATCH static void Area_ContestRingFollow(void) {
 MATCH static void Area_ContestRingFadeOut(void) {
     u8 remaining;
 
-    D_801F44A0->unk_23 -= 3;
+    D_801F44A0->band_shade -= 3;
     Area_ProjectRing(D_801F44A0);
     Area_ContestRingDraw(D_801F44A0);
     Area_ContestRingDrawCone(D_801F44A0);
@@ -167,7 +167,7 @@ MATCH static void Area_ContestRingDraw(AreaRing* ring) {
             poly->x3 = HOOK_VIEWPORT_LEFT();
             poly->x1 = HOOK_VIEWPORT_LEFT();
         }
-        shade    = ring->unk_23;
+        shade    = ring->band_shade;
         poly->b0 = shade;
         poly->g0 = shade;
         poly->r0 = shade;
@@ -180,7 +180,7 @@ MATCH static void Area_ContestRingDraw(AreaRing* ring) {
     PSX_SET_SEMI_TRANSPARENT(tile);
     setXY0(tile, HOOK_VIEWPORT_LEFT(), 0);
     setWH(tile, HOOK_VIEWPORT_WIDTH(), bottom);
-    shade    = ring->unk_23;
+    shade    = ring->band_shade;
     tile->b0 = shade;
     tile->g0 = shade;
     tile->r0 = shade;
@@ -191,7 +191,7 @@ MATCH static void Area_ContestRingDraw(AreaRing* ring) {
     PSX_SET_SEMI_TRANSPARENT(tile);
     setXY0(tile, HOOK_VIEWPORT_LEFT(), top);
     setWH(tile, HOOK_VIEWPORT_WIDTH(), 0xF0 - top);
-    shade    = ring->unk_23;
+    shade    = ring->band_shade;
     tile->b0 = shade;
     tile->g0 = shade;
     tile->r0 = shade;
@@ -216,7 +216,7 @@ MATCH static void Area_ContestRingDrawCone(AreaRing* ring) {
             PSX_SET_SEMI_TRANSPARENT(poly);
             setXY3(poly, ring->screen_base.vx, ring->screen_base.vy, ring->screen[i].vx, ring->screen[i].vy,
                    ring->screen[j].vx, ring->screen[j].vy);
-            shade    = ring->unk_22;
+            shade    = ring->cone_shade;
             poly->b0 = shade;
             poly->g0 = shade;
             poly->r0 = shade;
@@ -398,7 +398,7 @@ MATCH static void Area_AnswerPickMessageScript(void) {
 }
 
 /* func_801F3C44 */
-MATCH static void Area_AnswerPickMessageScript_801F3C44(void) {
+MATCH static void Area_AnswerPickScript2(void) {
     g_UIMessageState.request = D_801F4498[g_UIMessageChoice];
     switch (g_UIMessageChoice) {
         case 0:
@@ -411,7 +411,7 @@ MATCH static void Area_AnswerPickMessageScript_801F3C44(void) {
 }
 
 /* func_801F3C94 */
-MATCH static void Area_AnswerPickMessageScript_801F3C94(void) {
+MATCH static void Area_AnswerPickScript3(void) {
     g_UIMessageState.request = D_801F449C[g_UIMessageChoice];
     switch (g_UIMessageChoice) {
         case 0:
@@ -580,13 +580,9 @@ u8 g_AreaCameraScript0[48] = {232, 4,  45, 45, 45,  45, 160, 3,   161, 4,  79,  
 
 u8* g_AreaCameraScripts[1] = {g_AreaCameraScript0};
 
-Callback g_AreaSteps[7] = {Area_AnswerPickMessageScript,
-                           Area_AnswerPickMessageScript_801F3C44,
-                           Area_AnswerPickMessageScript_801F3C94,
-                           Area_SubCameraOffsetY20,
-                           Area_AddCameraOffsetY20,
-                           Area_ResetCameraOffsetY,
-                           Area_ActorSpawn};
+Callback g_AreaSteps[7] = {
+    Area_AnswerPickMessageScript, Area_AnswerPickScript2,  Area_AnswerPickScript3, Area_SubCameraOffsetY20,
+    Area_AddCameraOffsetY20,      Area_ResetCameraOffsetY, Area_ActorSpawn};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

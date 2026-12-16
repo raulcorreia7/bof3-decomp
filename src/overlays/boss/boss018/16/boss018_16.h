@@ -53,15 +53,7 @@ extern Callback g_BossDodaiScriptHandlers[];
 extern Cell2 g_BossDodaiTileOrigins[];
 /* D_800C2DC8 */
 extern u32   g_BossDodaiTilePatterns[];
-extern s32   D_801EB664;
-extern s32   D_801EB668;
-extern s16   D_801EB66E;
 extern s32   D_801EBF5C;
-extern u16   D_801FD6FC;
-extern u16   D_801FD6FE;
-/* Frame-state word owned by the main executable; the boss018 step reads bit 0. */
-extern u16   D_801FD700;
-extern u16   D_801FD702;
 
 /* Kept as a statement macro: the inline form picks a different address form for the first result store. */
 #define BOSS_RUN_BATTLE_EVENT_BODY(mode)                          \
@@ -97,12 +89,12 @@ extern u16   D_801FD702;
     return 0
 
 void Boss_DoNothing(void);
-void Boss_DoNothing_800C19E0(void);
+void Boss_ClawScriptIdle2(void);
 /* func_800C19B4 */
 void Boss_RedirectClawTarget(void);
-void Boss_DoNothing_800C1B74(void);
-void Boss_DoNothing_800C1CC8(void);
-void Boss_DoNothing_800C1CD0(void);
+void Boss_CawerScriptIdle1(void);
+void Boss_PatrioScriptIdle1(void);
+void Boss_PatrioScriptIdle2(void);
 
 void Battle_EnemyRunHPChange(void);
 

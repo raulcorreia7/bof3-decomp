@@ -61,22 +61,14 @@ enum MasterMessage {
 #define MASTER_MENU_TEXT_X              27
 #define MASTER_MENU_TEXT_Y              19
 
-/* Master skill record: one level and the ability it teaches. */
-typedef struct MasterSkill {
-    u8 level;
-    u8 ability;
-} MasterSkill;
-
 /* The empty slot: MASTER_SKILL_EMPTY as a pair. */
-#define MASTER_SKILL_NONE {99, 0xFF}
-
-ASSERT_OFFSET(MasterSkill, ability, 0x01);
-ASSERT_SIZE(MasterSkill, MASTER_SKILL_SIZE);
+#define MASTER_SKILL_NONE               {99, 0xFF}
 
 /* Retail addresses. */
 
 /* Data, in address order. */
-extern const u8           D_801D0C04[];
+/* D_801D0C04 */
+extern const u8           g_MenuStatFormat[];
 /* D_801D0C08 */
 extern const u8           g_MenuCurrentValueFormat[8];
 /* D_801D0C10 */

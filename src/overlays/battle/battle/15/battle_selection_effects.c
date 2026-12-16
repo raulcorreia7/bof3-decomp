@@ -50,7 +50,7 @@ MATCH void Battle_UpdateEffectMode(void) {
 
 /* Starts the battle screen fade. */
 /* func_800AE390 */
-MATCH static void Battle_StartScreenFade_800AE390(void) {
+MATCH static void Battle_EffectActorStartFade(void) {
     PartyMember* work;
 
     SELF(PartyMember)->arg.count = 0;
@@ -280,7 +280,7 @@ MATCH void Battle_DrawStatPopup(u8 texture_index) {
     /* The second quad reads the work record again, the way the retail code does. */
     BattlePanelGeometry* panel2;
 
-    mode = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 256);
+    mode = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, AREA_TPAGE_X, AREA_TPAGE_Y);
     GFX_AddDitheredDrawMode(GFX_LAYER_EFFECT_FRONT, mode);
     prim = (POLY_FT4*)g_GfxPrimCursor;
     SetPolyFT4(prim);
@@ -512,8 +512,8 @@ static u8 s_BattleItemSelectionRow3[40] = {
 /* D_800B6BF0 */
 u8       g_BattleStatChangeStats[4]         = {0x01, 0x02, 0x00, 0x03};
 /* D_800B6BF4 */
-Callback g_BattleEffectActorModeHandlers[4] = {Battle_StartScreenFade_800AE390, Battle_ScreenFadeOut,
-                                               Battle_ScreenFadeWait, Battle_ScreenFadeIn};
+Callback g_BattleEffectActorModeHandlers[4] = {Battle_EffectActorStartFade, Battle_ScreenFadeOut, Battle_ScreenFadeWait,
+                                               Battle_ScreenFadeIn};
 /* D_800B6C04 */
 u8       g_BattlePanelUV[36]                = {
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00, 0x10, 0x00, 0x00, 0x00, 0x18, 0x00, 0x40, 0x00,

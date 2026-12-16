@@ -18,12 +18,12 @@ MATCH static void Scene_BoatSwayUpdate(void) {
 MATCH static void Scene_BoatSwayInit(void) {
     s32 mode;
 
-    D_801481F8.x             = 0;
-    D_801481F8.y             = 0;
-    D_801481F8.z             = 0;
-    D_801481E8.x             = TO_COORD(g_AreaCameraAngle.vx);
-    D_801481E8.y             = TO_COORD(g_AreaCameraAngle.vy);
-    D_801481E8.z             = TO_COORD(g_AreaCameraAngle.vz);
+    g_CameraOrbitStep.x      = 0;
+    g_CameraOrbitStep.y      = 0;
+    g_CameraOrbitStep.z      = 0;
+    g_CameraOrbitOrigin.x    = TO_COORD(g_AreaCameraAngle.vx);
+    g_CameraOrbitOrigin.y    = TO_COORD(g_AreaCameraAngle.vy);
+    g_CameraOrbitOrigin.z    = TO_COORD(g_AreaCameraAngle.vz);
     g_AreaCameraRefreshCount = SELF(Actor)->timer;
     mode                     = 1;
     SELF(Actor)->header.mode = mode;
@@ -274,5 +274,5 @@ ScenarioHandlers g_Scenario11Handlers = {
 Callback g_SceneFrameHandlers[3]  = {Scene_ModeStart, Scene_ModeEnterArea, Scene_ModeRun};
 /* D_801FAEFC */
 Callback g_SceneStateHandlers[10] = {
-    Scene_ModeIdle, Scene_RunBoatVoyage, Scene_RunBoatArrival,    Scene_ShisuIngredientsRun, Scene_IngredientHuntRun,
-    Scene_CafeRun,  Scene_RunParchShisu, Scene_ModeIdle_801F917C, Scene_RunMarinerVoyage,    Scene_RunVoyageEnd};
+    Scene_ModeIdle, Scene_RunBoatVoyage, Scene_RunBoatArrival, Scene_ShisuIngredientsRun, Scene_IngredientHuntRun,
+    Scene_CafeRun,  Scene_RunParchShisu, Scene_ModeIdleSlot7,  Scene_RunMarinerVoyage,    Scene_RunVoyageEnd};

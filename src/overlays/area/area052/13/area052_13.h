@@ -22,13 +22,13 @@ extern AreaDefRow g_AreaDefRows[AREA052_DEF_ROW_COUNT];
 /* One of the sixteen effect rows at the area work window: a rising, fading
  * textured quad. */
 typedef struct AreaEffectRow {
-    WorldPos pos;    /* 0x00 */
-    s32      unk_0C; /* 0x0C */
-    u32      unk_10; /* 0x10 */
-    u8       unk_14; /* 0x14 */
-    u8       active; /* 0x15 nonzero while the row is in use */
-    u8       unk_16; /* 0x16 */
-    u8       unk_17; /* 0x17 */
+    WorldPos pos;     /* 0x00 */
+    s32      unk_0C;  /* 0x0C */
+    u32      z_depth; /* 0x10 */
+    u8       shade;   /* 0x14 */
+    u8       active;  /* 0x15 nonzero while the row is in use */
+    u8       life;    /* 0x16 */
+    u8       unk_17;  /* 0x17 */
 } AreaEffectRow;
 
 ASSERT_OFFSET(AreaEffectRow, pos, 0x00);
@@ -55,7 +55,7 @@ void                   Area_BlockShiftX(Coord x, Coord y);
 
 /* Step the party along the bridge route while the scene event runs: walk it at
  * the lane the event byte names and advance the script cursor once it stops at
- * `stop_x`. Every change must verify Area_StepPartyToBridge and Area_StepPartyToBridge_801F3894. A
+ * `stop_x`. Every change must verify Area_StepPartyToBridge and Area_StepBridge102. A
  * statement macro, not a static inline: the stop x is read after the first
  * branch, and an inline argument would keep it in a saved register. */
 #define AREA_STEP_PARTY_TO_BRIDGE(stop_x)                                    \

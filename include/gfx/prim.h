@@ -33,15 +33,18 @@ typedef struct SpriteRunPart {
 
 ASSERT_SIZE(SpriteRunPart, 0x3);
 
-#define SPRITE_RUN_END 0xFF
+#define SPRITE_RUN_END    0xFF
+
+#define QUAD_VERTEX_COUNT 4
+#define VEC3_AXIS_COUNT   3
 
 /* One 0x28-byte textured-quad record of a 3D panel/area model: clut index, four vertices,
  * the face normal and four packed uv pairs. */
 typedef struct PanelPiece {
-    s16 clut;           /* 0x00 */
-    s16 vertices[4][3]; /* 0x02 */
-    s16 normal[3];      /* 0x1A */
-    u16 uv[4];          /* 0x20 */
+    s16 clut;                                         /* 0x00 */
+    s16 vertices[QUAD_VERTEX_COUNT][VEC3_AXIS_COUNT]; /* 0x02 */
+    s16 normal[VEC3_AXIS_COUNT];                      /* 0x1A */
+    u16 uv[QUAD_VERTEX_COUNT];                        /* 0x20 */
 } PanelPiece;
 
 ASSERT_OFFSET(PanelPiece, clut, 0x00);
@@ -139,6 +142,7 @@ ASSERT_SIZE(RectU16, 0x08);
  * (in front). Proof: SYS_Main clears the table with ClearOTagR(work + 0x70, 8) and draws it from work + 0x8C, which is entry 7.
  * The layers named here are the ones whose content the callers show; the battle-magic family names 2, 3 and 5
  * relative to GFX_LAYER_BATTLE_SCENE (src/overlays/bmagic/bmagic.h). */
+#define GFX_BUFFER_COUNT            2
 #define GFX_LAYER_COUNT             8
 #define GFX_LAYER_TOP               0 /* the menu cursor and full-screen flashes */
 #define GFX_LAYER_UI                1 /* text, windows and menu sprites */

@@ -80,8 +80,8 @@ TRADE = r"""
 #include "overlays/area/area030/05/area030_05.c"
 
 int main(void) {
-    FISHING_SELECTED_TRADE.give[FISHING_TRADE_GIVE_CATEGORY] = ITEM_CATEGORY_WEAPON;
-    FISHING_SELECTED_TRADE.give[FISHING_TRADE_GIVE_ID] = 9;
+    FISHING_SELECTED_TRADE.item_type = ITEM_CATEGORY_WEAPON;
+    FISHING_SELECTED_TRADE.item_index = 9;
     s_ListItemId = 3;
     g_PadStates[0].pressed = 1;
     g_InputMasks[FISHING_INPUT_CAST] = 1;
@@ -110,7 +110,7 @@ STUBS = {
     ),
     DISH: (
         "Item_Remove UI_PanelResetTasks",
-        "D_801DA034 D_801DA038 D_801DA03C D_801DA040 g_SaveData g_ScenarioState g_ScriptVars g_ShisuDishScore "
+        "g_ShisuToppingRatioScore g_ShisuSeasoningRatioScore g_ShisuRoundScore g_ShisuBalanceScore g_SaveData g_ScenarioState g_ScriptVars g_ShisuDishScore "
         "g_ShisuIngredients g_SysThreads",
     ),
     CATCH: (

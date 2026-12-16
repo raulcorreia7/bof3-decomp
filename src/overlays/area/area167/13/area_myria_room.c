@@ -124,9 +124,9 @@ MATCH void Area_MyriaStationWorkersFallEffectDraw(void) {
     if (SELF(Actor)->header.step == 0) {
         SELF(Actor)->vel.y    = ((layer * 3) << 9) + 0xC00 + RANDOM_MASK(0xFF);
         side                  = COORD_FRAC(SELF(Actor)->pos.x) == 0;
-        SELF(Actor)->screen_x = D_801F4AC4[side][0];
+        SELF(Actor)->screen_x = D_801F4AC4[side].start;
         side                  = COORD_FRAC(SELF(Actor)->pos.x) == 0;
-        SELF(Actor)->screen_y = D_801F4AC4[side][1];
+        SELF(Actor)->screen_y = D_801F4AC4[side].end;
         COORD_INT(SELF(Actor)->pos.y) += RANDOM_MASK(7);
         SELF(Actor)->header.step++;
     }
@@ -232,7 +232,7 @@ MATCH static void Area_AnswerStartScript(void) {
 }
 
 /* func_801F3EB4 */
-MATCH static void Area_AnswerStartScript_801F3EB4(void) {
+MATCH static void Area_AnswerStartScript2(void) {
     AREA167_START_SCRIPT_ON_IDLE();
 }
 
@@ -566,7 +566,7 @@ Callback D_801F4AA0[4] = {Area_MyriaWorkersCueLiftStart, Area_MyriaWorkersCueLif
 Callback D_801F4AB0[5] = {Area_MyriaWorkersLiftStart, Area_MyriaWorkersCueFlagWaitCue, Area_SlideScreenX,
                           Area_MyriaWorkersCueFlagWaitAway, Area_SlideScreenDown16};
 
-u8 D_801F4AC4[2][2] = {
+RangeU8 D_801F4AC4[2] = {
     {0,  115},
     {50, 170}
 };
@@ -1311,7 +1311,7 @@ Callback g_AreaSteps[16] = {Area_MyriaWorkersSelectLowerLiftFloor,
                             Area_MyriaWorkersSelectMidLiftFloor,
                             Area_MyriaWorkersSelectUpperLiftFloor,
                             Area_AnswerStartScript,
-                            Area_AnswerStartScript_801F3EB4,
+                            Area_AnswerStartScript2,
                             Area_MyriaWorkersSetSceneMode2,
                             Area_EndCutscene,
                             Area_MyriaWorkersPlaceTwoFloorLift,
