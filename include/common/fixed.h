@@ -7,17 +7,9 @@
 typedef union Coord {
     s32 fixed;
 
-#if !TARGET_PSX && defined(__BYTE_ORDER__) && defined(__ORDER_BIG_ENDIAN__) && (__BYTE_ORDER__ == __ORDER_BIG_ENDIAN__)
     struct {
-        s16 integer;
-        u16 fraction;
+        FIXED_16_16_PART_FIELDS
     } part;
-#else
-    struct {
-        u16 fraction;
-        s16 integer;
-    } part;
-#endif
 } Coord;
 
 ASSERT_SIZE(Coord, 0x04);
@@ -43,11 +35,7 @@ ASSERT_SIZE(Coord, 0x04);
 #define COORD_SET_INT(c, n) ((c).fixed = TO_COORD(n))
 
 /* Copies all three 16.16 fixed-point axes between Coord3/WorldPos structs. */
-#define COORD3_COPY(dst, src)          \
-    do {                               \
-        (dst).x.fixed = (src).x.fixed; \
-        (dst).y.fixed = (src).y.fixed; \
-        (dst).z.fixed = (src).z.fixed; \
-    } while (0)
+#define COORD3_COPY(dst, src)                                                                     \
+    ((dst).x.fixed = (src).x.fixed, (dst).y.fixed = (src).y.fixed, (dst).z.fixed = (src).z.fixed)
 
 #endif
