@@ -135,7 +135,6 @@ FAKE_ALIAS_DECL(u8 D_80148602);
 /* D_80148628 and D_8014862A declared in menu/panel.h. */
 FAKE_ALIAS_DECL(u8* D_80148644);
 FAKE_ALIAS_DECL(u8 g_MenuSelectValue);
-extern u8 D_80148656;
 FAKE_ALIAS_DECL(s8 g_MenuStateSlot3);
 FAKE_ALIAS_DECL(s8 g_MenuStateSlot4);
 /* D_8018E990 */
@@ -172,7 +171,7 @@ extern char g_MenuLevelFormat[MENU_FORMAT_SHORT_SIZE];
 extern char g_PartySwapCurrentValueFormat[MENU_FORMAT_PAIR_SIZE];
 /* D_801D0E70 */
 extern char g_PartySwapMaxValueFormat[MENU_FORMAT_PAIR_SIZE];
-extern char D_801D0E78[MENU_FORMAT_SHORT_SIZE];
+extern char g_MenuPartySwapIconClut[MENU_FORMAT_SHORT_SIZE];
 /* D_801D0E7C */
 extern char g_MenuAbilityStockCountFormat[MENU_FORMAT_PAIR_SIZE];
 /* D_801D0E84 */
@@ -382,7 +381,7 @@ extern u32                g_ShopMasterClearedGlyph;
 /* D_801E5FC0 */
 extern u8*                g_ShopMasterSkillLists[MASTER_COUNT];
 extern MenuPortraitSprite g_ShopPortraitAtlas[SHOP_PORTRAIT_ATLAS_COUNT];
-extern u8                 D_801E603C;
+extern u8                 g_ShopOpenResetFlag;
 /* D_801E6040 */
 extern u8                 g_ShopCommandCursor;
 /* D_801E6044 */
@@ -405,7 +404,7 @@ extern s32                g_ShopItemPrice;
 extern u16                g_ShopPricePercent;
 /* D_801E606C */
 extern u8                 g_ShopSellOnlyMode;
-extern u8                 D_801E607C;
+extern u8                 g_SaveCardNewResetFlag;
 /* D_801E6080 */
 extern u8                 g_SaveSlotsExitFlag;
 /* D_801E6088 */

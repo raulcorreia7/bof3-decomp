@@ -9,7 +9,7 @@
 
 /* func_801F2C6C */
 MATCH void Area_ShowWorldMapSpot(void) {
-    AREA_SHOW_WORLDMAP_SPOT_RECORDS(g_AreaRhapalaWorldMapSpots, AREA087_SPOT_ROW_COUNT, D_801F4DD4,
+    AREA_SHOW_WORLDMAP_SPOT_RECORDS(g_AreaRhapalaWorldMapSpots, AREA087_SPOT_ROW_COUNT, g_AreaMapPoints,
                                     g_AreaRhapalaFishingLocations, AREA087_FISHING_SPOT_COUNT, 5,
                                     g_AreaRhapalaManilloName);
 }
@@ -24,12 +24,7 @@ MATCH void Area_RunCellTypeStep(void) {
 
 /* func_801F3094 */
 MATCH void Area_SceneInitActor(void) {
-    SELF(Actor)->active_flags = 0x80;
-    Area_SceneSelectRecord(0x156);
-    SELF(Actor)->draw_layer = 5;
-    SELF(Actor)->mirror     = 0;
-    ACTOR_CLEAR_TINT();
-    SELF(Actor)->header.mode = 1;
+    Area_SetupSceneSpriteActor(0x156);
 }
 
 /* Shared code, placed here for link order. */
