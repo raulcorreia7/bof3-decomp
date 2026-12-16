@@ -554,7 +554,6 @@ FAKE_ALIAS_DECL(u8 D_801454FD); /* plain: Battle_SelectItem stores it outside th
 FAKE_ALIAS_DECL(volatile u8 D_801454FE);
 FAKE_ALIAS_DECL(volatile u8 D_801454FF);
 /* D_80145500 */
-FAKE_ALIAS_DECL(u8 D_8014551B);
 /* D_80145FB4 and D_80145FB8 live in include/game/state.h. */
 /* FAKE: g_Battle.ui_step as a global of its own; the sites that use it match only with a separate symbol. */
 FAKE_ALIAS_DECL(volatile u8 g_BattleUIStep);
@@ -576,7 +575,6 @@ FAKE_ALIAS_DECL(s16 D_801485CA);
 FAKE_ALIAS_DECL(u8* D_801485D8);
 FAKE_ALIAS_DECL(volatile u16 D_801485EC);
 FAKE_ALIAS_DECL(s16 D_801485EE);
-FAKE_ALIAS_DECL(volatile u8 D_8014862F);
 FAKE_ALIAS_DECL(volatile u8 g_MenuSelectValue);
 extern u8   D_80148656;
 /* Proven game-RAM base for battle state (0x80140000). Battle_ResetPartyStats already

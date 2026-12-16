@@ -464,7 +464,6 @@
   #define D_80148628                     (g_UIPanelTasks[21].pos.vx)
   #define D_8014862A                     (*(u16_alias*)&g_UIPanelTasks[21].pos.vy)
   #define D_8014862E                     (g_UIPanelTasks[21].v.vars[2])
-  #define D_8014862F                     (g_UIPanelTasks[21].v.vars[3])
   #define D_80148644                     (g_UIPanelTasks[21].item_table)
 
     /* g_SaveData and remaining SLUS interior aliases */
@@ -519,7 +518,6 @@
   #define D_801454FF                     (g_SaveData.battle_item_cursor)
   #define g_BattleTargetRows             ((BattleSlot*)g_SaveData.battle_target_rows)
   #define D_80145518                     ((BattleSlot*)g_SaveData.gene_combos)
-  #define D_8014551B                     (g_SaveData.gene_combos[3])
   #define D_8014554C                     (g_SaveData.masters_met)
   #define D_8014554F                     (g_SaveData.masters_apprenticed)
   #define D_80145594                     (g_SaveData.input_masks)

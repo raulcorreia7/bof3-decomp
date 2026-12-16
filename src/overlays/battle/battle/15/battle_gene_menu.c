@@ -868,7 +868,7 @@ MATCH static void Battle_GeneEditPickRow(void) {
         return;
     }
     if (pad & g_InputMasks[BATTLE_INPUT_CONFIRM]) {
-        if ((&D_8014551B)[(LOH(D_801485EC) + D_801485EE) * 4] == GAME_NONE) {
+        if (D_80145518[LOH(D_801485EC) + D_801485EE].gate_03 == GAME_NONE) {
             state = 4;
         } else {
             D_801463B4 = 0;
