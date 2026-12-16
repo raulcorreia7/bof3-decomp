@@ -75,23 +75,21 @@ MATCH void Menu_DrawFilledPanel(s16 x, s16 y, s16 width, s32 height) {
 }
 
 /* Emits one 8x8-tiled DR_MODE + SPRT strip of a menu window frame. */
-#define MENU_DRAW_WINDOW_STRIP(window, sprite, win_x, win_y, sprite_x, sprite_y, sprite_w, sprite_h)                   \
-    do {                                                                                                               \
-        (window).x = (win_x);                                                                                          \
-        (window).y = (win_y);                                                                                          \
-        (window).h = 8;                                                                                                \
-        (window).w = 8;                                                                                                \
-        SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 832, 256), &(window)); \
-        GFX_AddPrim(GFX_LAYER_UI, sizeof(DR_MODE));                                                                    \
-        (sprite) = (SPRT*)g_GfxPrimCursor;                                                                             \
-        SetSprt(sprite);                                                                                               \
-        setXY0(sprite, (sprite_x), (sprite_y));                                                                        \
-        setUV0(sprite, 0, 0);                                                                                          \
-        setWH(sprite, (sprite_w), (sprite_h));                                                                         \
-        setClut(sprite, 176, STAGE_PALETTE_Y + 1);                                                                     \
-        PSX_SET_NEUTRAL_RGB(sprite);                                                                                   \
-        GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT));                                                                       \
-    } while (0)
+#define MENU_DRAW_WINDOW_STRIP(window, sprite, win_x, win_y, sprite_x, sprite_y, sprite_w, sprite_h)               \
+    (window).x = (win_x);                                                                                          \
+    (window).y = (win_y);                                                                                          \
+    (window).h = 8;                                                                                                \
+    (window).w = 8;                                                                                                \
+    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 832, 256), &(window)); \
+    GFX_AddPrim(GFX_LAYER_UI, sizeof(DR_MODE));                                                                    \
+    (sprite) = (SPRT*)g_GfxPrimCursor;                                                                             \
+    SetSprt(sprite);                                                                                               \
+    setXY0(sprite, (sprite_x), (sprite_y));                                                                        \
+    setUV0(sprite, 0, 0);                                                                                          \
+    setWH(sprite, (sprite_w), (sprite_h));                                                                         \
+    setClut(sprite, 176, STAGE_PALETTE_Y + 1);                                                                     \
+    PSX_SET_NEUTRAL_RGB(sprite);                                                                                   \
+    GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT))
 
 /* The 8-pixel window frame of the camp, battle-camp, master and shop menus. */
 /* func_801DF6EC (start), func_801D674C (bate), func_801D76F4 (shisu), func_801DC1F4 (shop) */
