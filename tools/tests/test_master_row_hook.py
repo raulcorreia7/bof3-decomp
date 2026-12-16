@@ -18,7 +18,7 @@ const void* Probe_Row(int id, const void* row, int index);
 PROBE = r"""
 #include "src/engine/party/character/char_apply_master.c"
 
-uptr D_80183A1C[17];
+uptr g_CharMasterModifiers[17];
 SaveData g_SaveData;
 u8 D_8014866C[CHAR_INDEX_COUNT * 5];
 
@@ -40,7 +40,7 @@ int main(void) {
     s_Override = 1;
     Char_ApplyMaster(&character);
     if (character.stats.resistances[RES_INDEX_FIRE] != 5) return 2;
-    if (D_80183A1C[5] != 0) return 3;
+    if (g_CharMasterModifiers[5] != 0) return 3;
     character.master_id = GAME_NONE;
     character.stats.resistances[RES_INDEX_FIRE] = 3;
     Char_ApplyMaster(&character);
