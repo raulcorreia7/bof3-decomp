@@ -55,7 +55,7 @@ enum {
 
 /* The facing routes the projection reads, one Offset2 per spawn index. */
 /* D_80181AC0 */
-extern Offset2  g_FacingOffsets[];
+extern Offset2  g_FacingOffsets[FACING_COUNT];
 /* The state handler tables the dispatchers index. */
 extern Callback g_CaerXhanLiftDoorStepHandlers[AREA148_DOOR_STEP_COUNT];
 /* D_801F4FD8 */
@@ -119,5 +119,7 @@ void Area_WorldMapAdvanceAreaWhenPartyNear(void);
 void Area_SlideScreenToEdge(void);
 void Area_ActorAdvanceOutsidePartyCell(void);
 void Area_AdvanceCountdown(void);
+
+extern Callback g_AreaStepHandlers[AREA148_STEP_HANDLER_COUNT];
 
 #endif

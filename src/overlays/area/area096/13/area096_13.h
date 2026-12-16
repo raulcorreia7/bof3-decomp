@@ -6,9 +6,11 @@
 
 #include "overlays/area/worlds/world02.h"
 
+#define AREA096_FLOOR_TILE_CELLS_COUNT 16
+
 /* The cell each of the payload's fifteen quads is drawn at. */
 /* D_801F3624 */
-extern AreaQuadCell g_AreaFloorTileCells[16];
+extern AreaQuadCell g_AreaFloorTileCells[AREA096_FLOOR_TILE_CELLS_COUNT];
 
 /* The payload's fifteen quad cells, three bytes each. */
 #define AREA_PAYLOAD_QUAD_COUNT 15
@@ -32,5 +34,8 @@ void Area_TurnAtCell(void);
 void Area_ToggleCellCode(void);
 void Area_FlipStoredActorFacingX(void);
 void Area_UpdateCameraHeight(void);
+
+#define AREA096_STEP_HANDLER_COUNT 4
+extern Callback g_AreaStepHandlers[AREA096_STEP_HANDLER_COUNT];
 
 #endif
