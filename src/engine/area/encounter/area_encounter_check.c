@@ -436,7 +436,7 @@ MATCH static u8 Area_CheckAdjacentCellCode(u8 mode, u8 code) {
                 SELF(Actor)->direction = mode;
                 return true;
             }
-            cells[0] = (s16)((u16)cells[0] + 1);
+            cells[0] = cells[0] + 1;
             do {
                 count += 1;
             } while (0);
@@ -454,7 +454,7 @@ MATCH static u8 Area_CheckAdjacentCellCode(u8 mode, u8 code) {
                 SELF(Actor)->direction = mode;
                 return true;
             }
-            cells[1] = (s16)((u16)cells[1] + 1);
+            cells[1] = cells[1] + 1;
             do {
                 count += 1;
             } while (0);

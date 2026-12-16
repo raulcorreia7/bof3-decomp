@@ -56,17 +56,23 @@ MATCH s32 Area_CellUpload(s32 column, s32 row, POLY_FT4* context, s32 slot) {
     entry++;
     id = context[1].pad2;
     if (id != 0) {
+        s32 next_word;
+
         tile_word = *entry;
         Area_ApplyTileToQuad(tile_word, &g_AreaCellPrims[id][slot], 1);
-        flags |= ((s32)*entry & 0x40000000) >> 18;
+        next_word = *entry;
+        flags |= (next_word & 0x40000000) >> 18;
         entry++;
     }
     size = context[1].pad1;
     if (size != 0) {
         tile_word = *entry;
         if (tile_word != 0) {
+            s32 next_word;
+
             Area_ApplyTileToQuad(tile_word, &g_AreaCellPrims[size][slot], 1);
-            flags |= ((s32)*entry & 0x40000000) >> 17;
+            next_word = *entry;
+            flags |= (next_word & 0x40000000) >> 17;
         } else {
             Area_CellFreePrimSlot(size);
             context[1].pad1 = 0;
