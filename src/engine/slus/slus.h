@@ -282,9 +282,9 @@ extern OT_TYPE  g_GfxLayerLinks[][GFX_LAYER_COUNT];
 /* D_801459D0 */
 extern OT_TYPE* g_GfxOTHeads[GFX_LAYER_COUNT];
 /* D_801459F8 */
-extern void*    g_SysSectorBuffer;
+FAKE_ALIAS_DECL(void* g_SysSectorBuffer);
 /* D_801459FC */
-extern u8*      g_GfxUploadCursor;
+FAKE_ALIAS_DECL(u8* g_GfxUploadCursor);
 /* D_80145E9B declared in game/state.h. */
 /* D_8014626C */
 FAKE_ALIAS_DECL(ActorBase D_8014626C);
