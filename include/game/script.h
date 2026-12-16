@@ -51,6 +51,7 @@ typedef u8* ScriptStream;
 #define AREA_SCRIPT_TEST_COUNT            17
 #define SCRIPT_FLOW_OPERAND_HANDLER_COUNT 4
 
+/* D_80146864 */
 extern u8 g_ScriptVars[SCRIPT_VAR_COUNT];
 /* The same four bytes as one word. */
 FAKE_ALIAS_DECL(u32 g_ScriptVarsWord);

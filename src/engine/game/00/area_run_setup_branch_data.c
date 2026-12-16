@@ -1,3 +1,5 @@
+#include "engine/game/00/game_00.h"
+
 /* D_80195858 */
 char g_ItemCapacityFormat[ITEM_CAPACITY_FORMAT_SIZE]          = "%3d/%3d";
 /* D_80195860 */

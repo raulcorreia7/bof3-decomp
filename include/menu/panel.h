@@ -78,17 +78,17 @@
  * The x and y are the panel's screen position: the draw calls take x + 7 and
  * y + 7, and the panel animation slides x (MENU_ADVANCE_PANEL). The battle choice panel is
  * slot 16; its setup steps the same pointer three records on to the cursor frame. */
-#define MENU_CHOICE_PAD_0E_BYTES     2
-#define MENU_CHOICE_PAD_16_BYTES     0x0E
-#define MENU_LIST_PAD_00_BYTES       4
-#define MENU_LIST_PAD_0E_BYTES       2
-#define MENU_LIST_PAD_12_BYTES       0xE
-#define MENU_PANEL_BATTLE_PAD_HALVES 2
-#define MENU_PANEL_CELL_PAD_BYTES    2
-#define MENU_PANEL_CELL_VAR_COUNT    5
-#define BATTLE_ABILITY_PAD_0E_BYTES  2
-#define MENU_PANEL_ABILITY_PAD_BYTES 0x0E
-#define MENU_PANEL_TAIL_SPAN_BYTES   0x2A8
+#define MENU_CHOICE_PAD_0E_BYTES         2
+#define MENU_CHOICE_PAD_16_BYTES         0x0E
+#define MENU_LIST_PAD_00_BYTES           4
+#define MENU_LIST_PAD_0E_BYTES           2
+#define MENU_LIST_PAD_12_BYTES           0xE
+#define MENU_PANEL_BATTLE_PAD_HALVES     2
+#define MENU_PANEL_CELL_PAD_BYTES        2
+#define MENU_PANEL_CELL_VAR_COUNT        5
+#define BATTLE_ABILITY_PAD_0E_BYTES      2
+#define BATTLE_ABILITY_PANEL_HEADER_SIZE 0x16
+#define MENU_PANEL_TAIL_SPAN_BYTES       0x2A8
 
 typedef struct MenuChoicePanel {
     u8   active;       /* 0x00: set while the panel is armed */
@@ -586,7 +586,7 @@ typedef struct BattleAbilityPanel {
     s16  first_row; /* 0x10: the first row shown */
     s16  scroll;    /* 0x12: 0xF0 or 0x10 while the list scrolls a row */
     u16  tab_switchable;
-    u8   pad_16[MENU_PANEL_ABILITY_PAD_BYTES];
+    u8   pad_16[sizeof(MenuPanelTask) - BATTLE_ABILITY_PANEL_HEADER_SIZE];
 } BattleAbilityPanel;
 
 ASSERT_OFFSET(BattleAbilityPanel, member, 0x0A);

@@ -179,6 +179,7 @@ extern u8* g_GfxPrimCursor;
 #define GFX_TRANSFER_PARAM_COUNT   40
 #define UI_TEXT_FORMAT_BUFFER_SIZE 0x100
 
+/* D_80145AD4 */
 extern u8 g_UITextFormatBuffer[UI_TEXT_FORMAT_BUFFER_SIZE];
 
 /* Queue a draw-mode primitive for the texture page at order-table slot 1: the default texture window. */
