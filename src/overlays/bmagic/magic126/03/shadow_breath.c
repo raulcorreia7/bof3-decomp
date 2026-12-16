@@ -360,7 +360,7 @@ MATCH static void BMagic_ShadowBreathOrbSeek(void) {
         SELF(PartyMember)->arg.count = brightness + 4;
     }
 
-    func_800AF2B4((BattleRange*)g_BattleEffectBattler, 0x60);
+    Battle_MoveRangeToward((BattleRange*)g_BattleEffectBattler, 0x60);
     SELF(PartyMember)->vars[1] = SELF(PartyMember)->vars[0];
     SELF(PartyMember)->vars[0] = ratan2(g_BattleEffectBattler->pos.x.fixed - SELF(PartyMember)->pos.x.fixed,
                                         g_BattleEffectBattler->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
@@ -400,7 +400,7 @@ MATCH static void BMagic_ShadowBreathOrbBurst(void) {
             slot                                        = BMagic_AllocEffect();
             g_BMagicShadowBreathMotes[slot].battler     = g_BattleEffectBattler;
             g_BMagicShadowBreathMotes[slot].header.mode = 0;
-            g_BMagicShadowBreathMotes[slot].unk_04      = i;
+            g_BMagicShadowBreathMotes[slot].spawn_index = i;
             g_BMagicShadowBreathMotes[slot].half_width  = ((i & 1) << 4) + RANDOM_MASK(0xF) + 24;
             g_BattleEffectBattler->param.timer += 1;
         }

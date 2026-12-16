@@ -21,8 +21,9 @@ extern AreaCellSpan D_801F4218[4];
 /* The gate shade bytes, eleven a flag row, one a span cell. */
 extern u8           D_801F4228[2][11];
 
+#define AREA_RELAY_DEPTH_COUNT 8
 /* The two cell depths of each depth row: [1] while the task step is 2, else [0]. */
-extern s8                  D_801F4240[][2];
+extern AreaCellDepthPair   D_801F4240[AREA_RELAY_DEPTH_COUNT];
 /* The first and end part of each part range Area_RelayDrawGate draws. */
 extern RangeU8             D_801F4250[4];
 /* The four corner offsets (x, y, z) of each quad shape, in 128-unit steps. */
@@ -48,11 +49,11 @@ ASSERT_SIZE(AnswerCell, 4);
 /* D_8010402A */
 FAKE_ALIAS_DECL(u16 g_AreaMapHeightOffset);
 /* The four answer cells of the area. */
-extern AnswerCell   D_801F4908[4];
+extern AnswerCell   g_AreaRelayPortalAnswerCells[4];
 /* The first four answer flags, cleared by the low four mask bits and set by the high four. */
-extern u8           D_801F4928[4];
+extern u8           g_AreaRelayPortalDirectionFlags[4];
 /* The four zones Area_IsMemberNearBoxes tests the party against: cell (x, y) and reach (w, h). */
-extern AreaCellRect D_801F492C[4];
+extern AreaCellRect g_AreaRelayPortalGateBoxes[4];
 
 /* func_801F2C5C */
 void Area_RelayGateInit(void);
@@ -63,9 +64,9 @@ void Area_RelayGateMove(void);
 void Area_ActorSnapToGround(void);
 void Area_DrawActorLightPillar(void);
 
-extern u8*      D_801F485C[];
-extern u8       D_801F488C[];
-extern Callback D_801F48A0[];
+extern u8*      g_AreaRelayPortalScripts14[];
+extern u8       g_AreaRelayPortalSetupChain0[];
+extern Callback g_AreaRelayPortalAreaScripts[];
 s32             Area_RelayStepTrigger(s32 entry_x, s32 entry_y);
 u8              Area_RelayCellHook(u8 x, u8 y);
 

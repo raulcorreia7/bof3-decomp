@@ -244,7 +244,6 @@ extern ShopCampSpawnPos g_CampPartySpawnPositions[3][3];
 extern const char*      g_SaveCardFullWidthDigits[];
 /* D_801E545C */
 extern Callback         g_InoculationSubStepHandlers[INOCULATION_STEP_COUNT];
-extern SpriteRunPart    g_MenuCharacterFrameSprites[47];
 extern SpriteRunPart    g_MenuCaptionRight[4];
 extern SpriteRunPart    g_MenuClockCaption[6];
 extern SpriteRunPart    g_MenuCommandFrame[8];
@@ -259,10 +258,6 @@ extern SpriteRunPart    g_MenuListTab1OffSprites[4];
 /* D_801E5674 */
 extern SpriteRunPart    g_MenuListTab1OnSprites[4];
 extern SpriteRunPart    g_MenuExperienceSprites[30];
-/* D_801E5814 */
-extern u8               g_MenuLabelPoison[];
-/* D_801E581C */
-extern u8               g_MenuLabelConfusion[];
 extern u8               g_MenuLabelAgility[];
 /* D_801E5834 */
 extern u8               g_MenuEquipRowIcons[];
@@ -430,7 +425,7 @@ extern u8                 g_SaveNextState;
 extern u8                 g_SavePromptMessage;
 /* D_801E60F0 */
 extern u8                 g_SaveSlotCursor;
-extern u8                 D_801E60F4;
+extern u8                 g_InnCancelled;
 /* D_801E60F8 */
 extern u8                 g_SaveCardPortMask;
 /* D_801E60FC */
@@ -443,15 +438,15 @@ extern u8                 g_SaveSlotDisplayNumber;
 extern u8                 g_SaveFileCount;
 /* D_801E6110 */
 extern u8                 g_SaveCompleted;
-extern u8                 D_801E6244[];
-extern u8                 D_801E6248[];
-extern u8                 D_801E6249[];
-extern u8                 D_801E6250;
-extern u8                 D_801E6254;
-extern u8                 D_801E6258;
-extern u8                 D_801E625C;
-extern volatile u8        D_801E6260;
-extern u8                 D_801E6264[];
+extern u8                 g_PartyStandby[];
+/* D_801E6248 */
+extern PartySwapSlotFlags g_PartySwapSlotFlags[4];
+extern u8                 g_PartySwapStandbyCount;
+extern u8                 g_PartySwapLockedCharacter;
+extern u8                 g_SkillInkMemberCount;
+extern u8                 g_SkillInkMemberIndex;
+extern volatile u8        g_SkillInkCommandCursor;
+extern u8                 g_SkillInkMemberIds[];
 
 void Menu_DrawFormationPreview(u16 x, u16 y, u8 index, u8 blink, s32 angle);
 /* func_801AF494 */
@@ -835,7 +830,8 @@ void Shop_SkillInkCountPanelSlideOut(void);
 void Shop_SkillInkCountPanelSlideLeft(void);
 /* Returns the save probe's signed byte result; its caller tests it against -1. */
 s8   SAVE_AccessFile(u8 port, char* name, s32 mode, s32 size, s32 offset);
-u32  func_801EF200(void);
+/* func_801EF200 */
+s32  SAVE_FormatCard(void);
 s32  func_801EF27C(s32 block_entry, s32 type, u8* title);
 
 /* func_80164EF8 */

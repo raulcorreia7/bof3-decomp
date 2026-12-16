@@ -64,6 +64,15 @@ typedef struct AreaQuadCell {
 
 ASSERT_SIZE(AreaQuadCell, 3);
 
+/* Two depth values selected by gate/elevator state (open vs closed). */
+#define AREA_CELL_DEPTH_STATE_COUNT 2
+
+typedef struct AreaCellDepthPair {
+    s8 depths[AREA_CELL_DEPTH_STATE_COUNT];
+} AreaCellDepthPair;
+
+ASSERT_SIZE(AreaCellDepthPair, 2);
+
 /* One quad of an area part table: the packed cell word (bytes: depth row, shape, cell y,
  * cell x) and the tile word Area_ApplyTileToQuad reads. */
 typedef struct AreaQuadPart {
@@ -166,45 +175,16 @@ ASSERT_OFFSET(TorchGaugeCells, rows, 0x00);
 
 /* D_80143F06 */
 FAKE_ALIAS_DECL(u8 g_GameLastCellType);
-void            func_801F2C18(void);
-void            func_801F2C30(void);
 /* func_801F2C38 */
 void            func_801F2C48(void);
-void            func_801F2C5C(void);
-void            func_801F2C88(void);
-void            func_801F2C8C(void);
-void            func_801F2D18(void);
 /* D_801D4285 */
 extern u8       g_MenuMasterStep;
-void            func_801F2E1C(void);
-void            func_801F2EEC(void);
-void            func_801F2F24(void);
-void            func_801F309C(void);
-void            func_801F3120(void);
-void            func_801F31EC(void);
-void            func_801F3244(void);
-void            func_801F3264(void);
 /* func_801F3360 */
 void            Area_ActorZoomOut(void);
 s32             Actor_StartMessage(ScriptState* entry_record);
-void            func_801F34E0(void);
-void            func_801F35FC(void);
-void            func_801F36A4(void);
-void            func_801F38DC(void);
-void            func_801F39BC(void);
 void            Area_DrawHUDSprite(s32 x, s32 y, u32 sprite_id);
-void            func_801F3A64(void);
-void            func_801F3A78(void);
-void            func_801F3D28(void);
 void            Area_DrawHUDBanner(s16 x, s16 y);
-void            func_801F4178(void);
-void            func_801F41D8(void);
-void            func_801F455C(void);
-void            func_801F45CC(void);
-void            func_801F4768(void);
 extern Callback D_801F4F64[];
-
-extern Callback D_801F5804[];
 
 /* Ask Actor_ClaimSlot what the party battler in `slot` finds at its position: aim the task at the battler, look the party slot's selection up in `table`, run the probe of `type`, and store a found result in the battler's unk_0B. */
 static inline void Area_ClaimPartyActor(s32 slot, const u8* table, s32 type) {

@@ -333,7 +333,6 @@ MATCH static u8 Battle_PickWeakestPartySlot(u8 slot_offset) {
 }
 
 /* The battler counts the two weight tables are sized for. */
-#define BATTLE_TWO_TARGET_COUNT   2
 #define BATTLE_THREE_TARGET_COUNT 3
 
 /* Picks a random live target slot weighted by the formation table. */
@@ -356,7 +355,7 @@ MATCH static u8 Battle_PickFormationTarget(void) {
         case BATTLE_TWO_TARGET_COUNT:
             for (index = 0; index < BATTLE_TWO_TARGET_COUNT; index++) {
                 if (!Battle_SlotIsBlocked(index)) {
-                    total += s_BattlePartialPartyTargetWeights[g_SaveData.party.formation][index];
+                    total += s_BattlePartialPartyTargetWeights[g_SaveData.party.formation].weights[index];
                 }
             }
             PORT(if (total == 0) { return GAME_NONE; })
@@ -365,7 +364,7 @@ MATCH static u8 Battle_PickFormationTarget(void) {
                 if (Battle_SlotIsBlocked(index)) {
                     continue;
                 }
-                running += s_BattlePartialPartyTargetWeights[g_SaveData.party.formation][index];
+                running += s_BattlePartialPartyTargetWeights[g_SaveData.party.formation].weights[index];
                 if (pick < running) {
                     return index;
                 }
@@ -1243,7 +1242,7 @@ MATCH void Battle_EnemyEndEscape(void) {
     Battle_ClearSlotPending(SELF(PartyMember)->slot);
     g_BattleMessageState = 2;
     Battle_ClearEventSlots();
-    func_800ACFF4();
+    Battle_ClearActor();
 }
 
 /* func_801E5288 */

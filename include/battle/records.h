@@ -307,10 +307,10 @@ typedef struct EnemyBattler {
     TaskHeader header; /* 0x00 */
     u8         sub_step;
     u8         pick;
-    u8         slot;   /* +0x05 battler slot; Battle_InitEnemy stores slot + 3 here */
-    u8         unk_06; /* +0x06 cleared when the slot is armed */
-    u8         unk_07; /* +0x07 cleared when the slot is armed */
-    u8         facing; /* +0x08 the battle index with its low bit flipped */
+    u8         slot;      /* +0x05 battler slot; Battle_InitEnemy stores slot + 3 here */
+    u8         unk_06;    /* +0x06 cleared when the slot is armed */
+    u8         fade_slot; /* +0x07 cleared when the slot is armed */
+    u8         facing;    /* +0x08 the battle index with its low bit flipped */
     u8         pad_09[0x3];
     s32        vx;                    /* +0x0C cleared when the slot is armed */
     s32        vy;                    /* +0x10 cleared when the slot is armed */
@@ -793,11 +793,11 @@ FAKE_ALIAS_DECL(BattleSlot D_80145518[]);
 FAKE_ALIAS_DECL(uptr D_801459E8);
 /* Pointer to the active animation-stream bank (area, battle or battle magic). */
 /* D_801459F0 */
-extern volatile u32 g_Scripts;
+FAKE_ALIAS_DECL(volatile u32 g_Scripts);
 /* Count of queued VRAM transfers. */
 /* D_80145A00 */
-extern u8           g_GfxTransferCount;
-extern PsxAddress   D_80145A04[20];
+extern u8         g_GfxTransferCount;
+extern PsxAddress D_80145A04[20];
 /* FAKE: g_Battle.selection as a global of its own; the sites that use it match only with a separate symbol. */
 FAKE_ALIAS_DECL(u8 g_BattleSelection);
 /* FAKE: g_Battle.boss_flags as a global of its own; the sites that set a bit in it match only with a separate symbol. */
