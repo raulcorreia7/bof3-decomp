@@ -72,11 +72,4 @@
   #endif
 #endif
 
-#if !MATCHING
-  #include "hooks/bof3_hook_abi.h"
-
-/* Populates a Bof3StateView with pointers to live retail engine state tables. */
-void Bof3Hook_GetLiveStateView(Bof3StateView* view);
-#endif
-
 #endif /* HOOKS_RUNTIME_H */

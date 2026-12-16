@@ -541,34 +541,31 @@ static u16 g_last_base_id = 0xFFFFu;
 static u16 g_last_count_id = 0xFFFFu;
 static u16 g_last_cap_id = 0xFFFFu;
 
-static void* fake_resolve_table(void* user, const Bof3TableQuery* query) {
+static void* fake_resolve_base(void* user, const Bof3HookBaseRequest* req) {
     (void)user;
-    if (query->row_index == BOF3_HOOK_WHOLE_TABLE) {
-        g_last_base_id = query->table_id;
+    if (req->out_count != NULL) {
+        g_last_count_id = req->id;
+        *req->out_count = req->default_count + 4u;
     } else {
-        g_last_count_id = query->table_id;
+        g_last_base_id = req->id;
     }
-    return query->default_base;
+    return req->default_base;
 }
 
-static u32 fake_resolve_count(void* user, const Bof3TableQuery* query) {
+static Bof3HookVerdict fake_intercept(void* user, Bof3HookInvocation* call) {
     (void)user;
-    g_last_count_id = query->table_id;
-    return query->default_count + 4u;
-}
-
-static Bof3HookAction fake_intercept(void* user, Bof3InterceptorContext* ctx) {
-    (void)user;
-    g_last_cap_id = ctx->hook_id;
-    ctx->value += 1;
-    return BOF3_HOOK_MODIFY;
+    if ((call->flags & HOOK_FLAG_CAP) != 0u) {
+        g_last_cap_id = call->id;
+        call->value += 1;
+        return HOOK_MODIFY;
+    }
+    return HOOK_CONTINUE;
 }
 
 static const Bof3HookProvider g_wave4_provider = {
     BOF3_HOOK_ABI_VERSION,
     NULL,
-    fake_resolve_table,
-    fake_resolve_count,
+    fake_resolve_base,
     NULL,
     fake_intercept,
 };

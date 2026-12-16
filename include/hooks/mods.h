@@ -280,6 +280,7 @@ enum HookCapId {
     HOOK_CAP_ENEMY_LEVEL = 8
 };
 
+/* clang-format off */
 #define BOF3_HOOK_BASE_ID_items                       HOOK_BASE_ITEMS
 #define BOF3_HOOK_BASE_ID_vital_items                 HOOK_BASE_VITAL_ITEMS
 #define BOF3_HOOK_BASE_ID_weapons                     HOOK_BASE_WEAPONS
@@ -325,16 +326,17 @@ enum HookCapId {
 #define BOF3_HOOK_BASE_ID_fishing_shop_stock          HOOK_BASE_FISHING_SHOP_STOCK
 #define BOF3_HOOK_BASE_ID_shared_messages             HOOK_BASE_SHARED_MESSAGES
 
-#define BOF3_HOOK_CAP_ID_hp                           HOOK_CAP_HP
-#define BOF3_HOOK_CAP_ID_ap                           HOOK_CAP_AP
-#define BOF3_HOOK_CAP_ID_stat                         HOOK_CAP_STAT
-#define BOF3_HOOK_CAP_ID_level                        HOOK_CAP_LEVEL
-#define BOF3_HOOK_CAP_ID_damage                       HOOK_CAP_DAMAGE
-#define BOF3_HOOK_CAP_ID_zenny                        HOOK_CAP_ZENNY
-#define BOF3_HOOK_CAP_ID_exp                          HOOK_CAP_EXP
-#define BOF3_HOOK_CAP_ID_stack                        HOOK_CAP_STACK
-#define BOF3_HOOK_CAP_ID_enemy_level                  HOOK_CAP_ENEMY_LEVEL
+#define BOF3_HOOK_CAP_ID_hp          HOOK_CAP_HP
+#define BOF3_HOOK_CAP_ID_ap          HOOK_CAP_AP
+#define BOF3_HOOK_CAP_ID_stat        HOOK_CAP_STAT
+#define BOF3_HOOK_CAP_ID_level       HOOK_CAP_LEVEL
+#define BOF3_HOOK_CAP_ID_damage      HOOK_CAP_DAMAGE
+#define BOF3_HOOK_CAP_ID_zenny       HOOK_CAP_ZENNY
+#define BOF3_HOOK_CAP_ID_exp         HOOK_CAP_EXP
+#define BOF3_HOOK_CAP_ID_stack       HOOK_CAP_STACK
+#define BOF3_HOOK_CAP_ID_enemy_level HOOK_CAP_ENEMY_LEVEL
 
+/* clang-format on */
 /* End of the generated hook ids. */
 
 enum HookTextFamily {

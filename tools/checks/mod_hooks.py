@@ -433,6 +433,7 @@ def c_enums(table: list[dict]) -> str:
             out.append(f"    {(prefix + h['name']).ljust(width)} = {h['id']}{comma}")
         out.append("};")
         out.append("")
+    out.append("/* clang-format off */")
     for kind, prefix, macro_prefix in (
         ("base", "HOOK_BASE_", "BOF3_HOOK_BASE_ID_"),
         ("cap", "HOOK_CAP_", "BOF3_HOOK_CAP_ID_"),
@@ -449,6 +450,7 @@ def c_enums(table: list[dict]) -> str:
                 f"#define {(macro_prefix + h['key']).ljust(width)} {prefix}{h['name']}"
             )
         out.append("")
+    out.append("/* clang-format on */")
     return "\n".join(out) + "\n"
 
 
