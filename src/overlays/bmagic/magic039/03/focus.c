@@ -303,8 +303,7 @@ MATCH static void BMagic_FocusAuraDrawRing(void) {
         g_ScratchPadVectors[0].vz    = g_ScratchPadVectors[1].vz;
         setVector(&g_ScratchPadVectors[1], FIXED_MUL(rcos(i << 6), g_ScratchPad.cells.halves[7]),
                   FIXED_MUL(rsin(i << 6), g_ScratchPad.cells.halves[7]), g_ScratchPad.cells.halves[3]);
-        g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx;
-        g_ScratchPadVectors[2].vy = g_ScratchPadVectors[3].vy;
+        copyVector2(&g_ScratchPadVectors[2], &g_ScratchPadVectors[3]);
         g_ScratchPadVectors[3].vx = FIXED_MUL(rcos(i << 6), g_ScratchPad.cells.halves[6]);
         g_ScratchPadVectors[3].vy = FIXED_MUL(rsin(i << 6), g_ScratchPad.cells.halves[6]);
         x                         = (g_ScratchPadVectors[3].vx << 9) + SELF(PartyMember)->pos.x.fixed;

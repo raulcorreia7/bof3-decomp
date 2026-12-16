@@ -36,11 +36,9 @@ MATCH static void BMagic_WardOfLightStart(void) {
     u8           i;
 
     BMAGIC_CLEAR_EFFECTS(i);
-    actor                          = g_BattleSelectedActor;
-    SELF(PartyMember)->facing      = actor->facing;
-    SELF(PartyMember)->pos.x.fixed = actor->pos.x.fixed;
-    SELF(PartyMember)->pos.y.fixed = actor->pos.y.fixed;
-    SELF(PartyMember)->pos.z.fixed = actor->pos.z.fixed;
+    actor                     = g_BattleSelectedActor;
+    SELF(PartyMember)->facing = actor->facing;
+    COORD3_COPY(SELF(PartyMember)->pos, actor->pos);
     SELF(PartyMember)->param.timer = 0;
     SELF(PartyMember)->arg.count   = 9;
     SELF(PartyMember)->header.mode += 1;
@@ -261,12 +259,10 @@ MATCH static void BMagic_WardOfLightMoteDraw(void) {
         prim = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
-        g_ScratchPadVectors[1].vx = g_ScratchPadVectors[0].vx;
-        g_ScratchPadVectors[1].vy = g_ScratchPadVectors[0].vy;
+        copyVector2(&g_ScratchPadVectors[1], &g_ScratchPadVectors[0]);
         g_ScratchPadVectors[0].vx = FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.halves[1]);
         g_ScratchPadVectors[0].vy = FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.halves[1]);
-        g_ScratchPadVectors[3].vx = g_ScratchPadVectors[2].vx;
-        g_ScratchPadVectors[3].vy = g_ScratchPadVectors[2].vy;
+        copyVector2(&g_ScratchPadVectors[3], &g_ScratchPadVectors[2]);
         g_ScratchPadVectors[2].vx = FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.halves[0]);
         g_ScratchPadVectors[2].vy = FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.halves[0]);
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],

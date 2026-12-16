@@ -297,12 +297,10 @@ MATCH static void BMagic_InfernoFlameColumnDrawBand(void) {
         prim = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
-        g_ScratchPadVectors[0].vx = g_ScratchPadVectors[1].vx;
-        g_ScratchPadVectors[0].vy = g_ScratchPadVectors[1].vy;
+        copyVector2(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1]);
         g_ScratchPadVectors[1].vx = FIXED_MUL(rsin(i << 8), g_ScratchPad.cells.halves[1]);
         g_ScratchPadVectors[1].vy = FIXED_MUL(rcos(i << 8), g_ScratchPad.cells.halves[1]);
-        g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx;
-        g_ScratchPadVectors[2].vy = g_ScratchPadVectors[3].vy;
+        copyVector2(&g_ScratchPadVectors[2], &g_ScratchPadVectors[3]);
         g_ScratchPadVectors[3].vx = FIXED_MUL(rsin(i << 8), g_ScratchPad.cells.halves[0]);
         g_ScratchPadVectors[3].vy = FIXED_MUL(rcos(i << 8), g_ScratchPad.cells.halves[0]);
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
@@ -332,13 +330,11 @@ MATCH static void BMagic_InfernoFlameSparkStart(void) {
     count                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = count;
     if (!(count & BYTE_MASK)) {
-        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
-        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
-        SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
-        radius                         = &g_ScratchPad.cells.halves[0];
-        *radius                        = 0x100;
-        phase                          = RANDOM_MASK(7);
-        g_ScratchPad.cells.halves[5]   = phase << 9;
+        COORD3_COPY(SELF(PartyMember)->pos, g_BattleEffectBattler->pos);
+        radius                       = &g_ScratchPad.cells.halves[0];
+        *radius                      = 0x100;
+        phase                        = RANDOM_MASK(7);
+        g_ScratchPad.cells.halves[5] = phase << 9;
         SELF(PartyMember)->pos.x.fixed += (rsin(phase << 9) * *radius) >> 3;
         SELF(PartyMember)->pos.y.fixed += (rcos(g_ScratchPad.cells.halves[5]) * *radius) >> 3;
         flags = SELF(PartyMember)->param.timer;

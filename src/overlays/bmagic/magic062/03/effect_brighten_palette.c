@@ -154,10 +154,8 @@ MATCH static void BMagic_CelerityAuraDrawRing(void) {
     g_ScratchPadVectors[3].vx = FIXED_MUL(rsin(0), 256U);
     g_ScratchPadVectors[3].vy = FIXED_MUL(rcos(0), 256U);
     for (i = 1; i <= 16; i++) {
-        g_ScratchPadVectors[0].vx = g_ScratchPadVectors[1].vx;
-        g_ScratchPadVectors[0].vy = g_ScratchPadVectors[1].vy;
-        g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx;
-        g_ScratchPadVectors[2].vy = g_ScratchPadVectors[3].vy;
+        copyVector2(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1]);
+        copyVector2(&g_ScratchPadVectors[2], &g_ScratchPadVectors[3]);
         g_ScratchPadVectors[1].vx = FIXED_MUL(rsin(i << 8), 128U);
         g_ScratchPadVectors[1].vy = FIXED_MUL(rcos(i << 8), 128U);
         g_ScratchPadVectors[3].vx = FIXED_MUL(rsin(i << 8), 256U);

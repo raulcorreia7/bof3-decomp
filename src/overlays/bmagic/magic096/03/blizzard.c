@@ -305,13 +305,11 @@ MATCH static void BMagic_DrawGlowRing(void) {
     g_ScratchPadVectors[1].vz = 0;
     g_ScratchPadVectors[0].vz = 0;
     for (i = 1; i <= 8; i++) {
-        prim                      = GFX_BeginPolyG4(1);
-        g_ScratchPadVectors[0].vx = g_ScratchPadVectors[1].vx;
-        g_ScratchPadVectors[0].vy = g_ScratchPadVectors[1].vy;
+        prim = GFX_BeginPolyG4(1);
+        copyVector2(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1]);
         g_ScratchPadVectors[1].vx = FIXED_MUL(rsin(i << 9), GLOW_RING_OUTER);
         g_ScratchPadVectors[1].vy = FIXED_MUL(rcos(i << 9), GLOW_RING_OUTER);
-        g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx;
-        g_ScratchPadVectors[2].vy = g_ScratchPadVectors[3].vy;
+        copyVector2(&g_ScratchPadVectors[2], &g_ScratchPadVectors[3]);
         g_ScratchPadVectors[3].vx = FIXED_MUL(rsin(i << 9), GLOW_RING_INNER);
         g_ScratchPadVectors[3].vy = FIXED_MUL(rcos(i << 9), GLOW_RING_INNER);
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],

@@ -493,17 +493,15 @@ MATCH static void BMagic_AccessionDrawDome(void) {
         g_ScratchPadVectors[3].vz    = g_ScratchPad.cells.halves[4];
         for (i = 1; i <= 16; i++) {
             g_ScratchPad.cells.halves[7] = (i & 15) * 256;
-            g_ScratchPadVectors[0].vx    = g_ScratchPadVectors[1].vx;
-            g_ScratchPadVectors[0].vy    = g_ScratchPadVectors[1].vy;
-            g_ScratchPadVectors[1].vx    = FIXED_MUL(rsin(g_ScratchPad.cells.halves[7]), g_ScratchPad.cells.halves[1]);
-            g_ScratchPadVectors[1].vy    = FIXED_MUL(rcos(g_ScratchPad.cells.halves[7]), g_ScratchPad.cells.halves[1]);
-            g_ScratchPadVectors[2].vx    = g_ScratchPadVectors[3].vx;
-            g_ScratchPadVectors[2].vy    = g_ScratchPadVectors[3].vy;
-            g_ScratchPadVectors[3].vx    = FIXED_MUL(rsin(g_ScratchPad.cells.halves[7]), g_ScratchPad.cells.halves[2]);
-            g_ScratchPadVectors[3].vy    = FIXED_MUL(rcos(g_ScratchPad.cells.halves[7]), g_ScratchPad.cells.halves[2]);
-            x                            = (g_ScratchPadVectors[3].vx << 9) + SELF(PartyMember)->pos.x.fixed;
-            y                            = (g_ScratchPadVectors[3].vy << 9) + SELF(PartyMember)->pos.y.fixed;
-            tpage                        = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 320, 256);
+            copyVector2(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1]);
+            g_ScratchPadVectors[1].vx = FIXED_MUL(rsin(g_ScratchPad.cells.halves[7]), g_ScratchPad.cells.halves[1]);
+            g_ScratchPadVectors[1].vy = FIXED_MUL(rcos(g_ScratchPad.cells.halves[7]), g_ScratchPad.cells.halves[1]);
+            copyVector2(&g_ScratchPadVectors[2], &g_ScratchPadVectors[3]);
+            g_ScratchPadVectors[3].vx = FIXED_MUL(rsin(g_ScratchPad.cells.halves[7]), g_ScratchPad.cells.halves[2]);
+            g_ScratchPadVectors[3].vy = FIXED_MUL(rcos(g_ScratchPad.cells.halves[7]), g_ScratchPad.cells.halves[2]);
+            x                         = (g_ScratchPadVectors[3].vx << 9) + SELF(PartyMember)->pos.x.fixed;
+            y                         = (g_ScratchPadVectors[3].vy << 9) + SELF(PartyMember)->pos.y.fixed;
+            tpage                     = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 320, 256);
             SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
             Area_CellAddPrim(x, y, 1, sizeof(DR_MODE));
             prim = GFX_CURSOR(POLY_F4);
@@ -547,17 +545,15 @@ MATCH static void BMagic_AccessionDrawFlare(void) {
     g_ScratchPadVectors[3].vz    = g_ScratchPad.cells.halves[4];
     for (i = 1; i <= 16; i++) {
         g_ScratchPad.cells.halves[7] = (i & 15) * 256;
-        g_ScratchPadVectors[0].vx    = g_ScratchPadVectors[1].vx;
-        g_ScratchPadVectors[0].vy    = g_ScratchPadVectors[1].vy;
-        g_ScratchPadVectors[1].vx    = FIXED_MUL(rsin(g_ScratchPad.cells.halves[7]), g_ScratchPad.cells.halves[1]);
-        g_ScratchPadVectors[1].vy    = FIXED_MUL(rcos(g_ScratchPad.cells.halves[7]), g_ScratchPad.cells.halves[1]);
-        g_ScratchPadVectors[2].vx    = g_ScratchPadVectors[3].vx;
-        g_ScratchPadVectors[2].vy    = g_ScratchPadVectors[3].vy;
-        g_ScratchPadVectors[3].vx    = FIXED_MUL(rsin(g_ScratchPad.cells.halves[7]), g_ScratchPad.cells.halves[2]);
-        g_ScratchPadVectors[3].vy    = FIXED_MUL(rcos(g_ScratchPad.cells.halves[7]), g_ScratchPad.cells.halves[2]);
-        x                            = (g_ScratchPadVectors[3].vx << 9) + SELF(PartyMember)->pos.x.fixed;
-        y                            = (g_ScratchPadVectors[3].vy << 9) + SELF(PartyMember)->pos.y.fixed;
-        tpage                        = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
+        copyVector2(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1]);
+        g_ScratchPadVectors[1].vx = FIXED_MUL(rsin(g_ScratchPad.cells.halves[7]), g_ScratchPad.cells.halves[1]);
+        g_ScratchPadVectors[1].vy = FIXED_MUL(rcos(g_ScratchPad.cells.halves[7]), g_ScratchPad.cells.halves[1]);
+        copyVector2(&g_ScratchPadVectors[2], &g_ScratchPadVectors[3]);
+        g_ScratchPadVectors[3].vx = FIXED_MUL(rsin(g_ScratchPad.cells.halves[7]), g_ScratchPad.cells.halves[2]);
+        g_ScratchPadVectors[3].vy = FIXED_MUL(rcos(g_ScratchPad.cells.halves[7]), g_ScratchPad.cells.halves[2]);
+        x                         = (g_ScratchPadVectors[3].vx << 9) + SELF(PartyMember)->pos.x.fixed;
+        y                         = (g_ScratchPadVectors[3].vy << 9) + SELF(PartyMember)->pos.y.fixed;
+        tpage                     = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
         SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
         Area_CellAddPrim(x, y, 1, sizeof(DR_MODE));
         prim = GFX_CURSOR(POLY_G4);
@@ -597,9 +593,7 @@ MATCH void BMagic_AccessionRayStart(void) {
     PartyMember* member;
     s32          value;
 
-    SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
-    SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
-    SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
+    COORD3_COPY(SELF(PartyMember)->pos, g_BattleEffectBattler->pos);
     value                          = RANDOM_MASK(0x1F);
     member                         = SELF(PartyMember);
     member->tint.rgb.r             = 0x10;
@@ -705,9 +699,7 @@ MATCH void BMagic_AccessionBandStart(void) {
     count                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = count;
     if (!(count & BYTE_MASK)) {
-        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
-        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
-        SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
+        COORD3_COPY(SELF(PartyMember)->pos, g_BattleEffectBattler->pos);
         SELF(PartyMember)->param.timer = RANDOM_MASK(0xF);
         SELF(PartyMember)->arg.count   = 0;
         SELF(PartyMember)->timer       = 0;

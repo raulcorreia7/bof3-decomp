@@ -147,8 +147,7 @@ MATCH static void BMagic_SteroidsRingDrawDisc(void) {
     for (i = 1; i <= 16; i++) {
         g_ScratchPadVectors[0].vx = 0;
         g_ScratchPadVectors[0].vy = 0;
-        g_ScratchPadVectors[1].vx = g_ScratchPadVectors[2].vx;
-        g_ScratchPadVectors[1].vy = g_ScratchPadVectors[2].vy;
+        copyVector2(&g_ScratchPadVectors[1], &g_ScratchPadVectors[2]);
         g_ScratchPadVectors[2].vx = (u32)rsin(i << 8) >> 5;
         g_ScratchPadVectors[2].vy = (u32)rcos(i << 8) >> 5;
         prim                      = GFX_CURSOR(POLY_G3);
@@ -190,10 +189,8 @@ MATCH static void BMagic_SteroidsRingDrawBand(void) {
     g_ScratchPadVectors[3].vx = (u32)rsin(0) >> 4;
     g_ScratchPadVectors[3].vy = (u32)rcos(0) >> 4;
     for (i = 1; i <= 16; i++) {
-        g_ScratchPadVectors[0].vx = g_ScratchPadVectors[1].vx;
-        g_ScratchPadVectors[0].vy = g_ScratchPadVectors[1].vy;
-        g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx;
-        g_ScratchPadVectors[2].vy = g_ScratchPadVectors[3].vy;
+        copyVector2(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1]);
+        copyVector2(&g_ScratchPadVectors[2], &g_ScratchPadVectors[3]);
         g_ScratchPadVectors[1].vx = (u32)rsin(i << 8) >> 5;
         g_ScratchPadVectors[1].vy = (u32)rcos(i << 8) >> 5;
         g_ScratchPadVectors[3].vx = (u32)rsin(i << 8) >> 4;

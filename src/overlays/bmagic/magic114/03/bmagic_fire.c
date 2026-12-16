@@ -497,11 +497,9 @@ MATCH static void BMagic_FireWhipDrawBeamGlow(void) {
         prim = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
-        g_ScratchPadVectors[0].vx = g_ScratchPadVectors[1].vx;
-        g_ScratchPadVectors[0].vy = g_ScratchPadVectors[1].vy;
-        g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx;
-        g_ScratchPadVectors[2].vy = g_ScratchPadVectors[3].vy;
-        left                      = SELF(PartyMember)->vars[2] - i;
+        copyVector2(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1]);
+        copyVector2(&g_ScratchPadVectors[2], &g_ScratchPadVectors[3]);
+        left = SELF(PartyMember)->vars[2] - i;
         if (left < 8) {
             SELF(PartyMember)->vars[0] = -((left * 3) << 13);
         } else {

@@ -17,10 +17,8 @@ MATCH void BMagic_BerserkStart(void) {
     u8           slot;
     u8           count;
 
-    battler                        = g_BattleEffectBattler;
-    SELF(PartyMember)->pos.x.fixed = battler->pos.x.fixed;
-    SELF(PartyMember)->pos.y.fixed = battler->pos.y.fixed;
-    SELF(PartyMember)->pos.z.fixed = battler->pos.z.fixed;
+    battler = g_BattleEffectBattler;
+    COORD3_COPY(SELF(PartyMember)->pos, battler->pos);
     SELF(PartyMember)->param.timer = 0;
     SELF(PartyMember)->arg.count   = 0xA;
     SELF(PartyMember)->timer       = 0;
@@ -217,8 +215,7 @@ MATCH static void BMagic_BerserkRingDraw(void) {
         g_ScratchPadVectors[0].vz = g_ScratchPadVectors[1].vz;
         setVector(&g_ScratchPadVectors[1], FIXED_MUL(rcos(i << 6), g_ScratchPad.cells.halves[1]),
                   FIXED_MUL(rsin(i << 6), g_ScratchPad.cells.halves[1]), -g_ScratchPad.cells.halves[4]);
-        g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx;
-        g_ScratchPadVectors[2].vy = g_ScratchPadVectors[3].vy;
+        copyVector2(&g_ScratchPadVectors[2], &g_ScratchPadVectors[3]);
         g_ScratchPadVectors[3].vx = FIXED_MUL(rcos(i << 6), g_ScratchPad.cells.halves[0]);
         g_ScratchPadVectors[3].vy = FIXED_MUL(rsin(i << 6), g_ScratchPad.cells.halves[0]);
         x                         = (g_ScratchPadVectors[3].vx << 9) + SELF(PartyMember)->pos.x.fixed;
