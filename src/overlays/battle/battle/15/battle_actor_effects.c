@@ -281,17 +281,20 @@ MATCH static void Battle_AfterimageStart(void) {
 }
 
 /* D_800B50B0 */
+PORT(const)
 Callback g_BattleJumpAttackModeHandlers[BATTLE_JUMP_ATTACK_MODE_COUNT] = {
     Battle_JumpAttackTakeOff,     Battle_JumpAttackWaitTakeOff, Battle_JumpAttackAscend, Battle_JumpAttackStrike,
     Battle_JumpAttackReturnStart, Battle_JumpAttackReturnArc,   Battle_JumpAttackEnd};
 /* D_800B50CC */
-Callback g_BattleOverlayActorModeHandlers[BATTLE_OVERLAY_ACTOR_MODE_COUNT]  = {Battle_OverlayActorStart,
-                                                                               Battle_OverlayActorWait};
+PORT(const)
+Callback g_BattleOverlayActorModeHandlers[BATTLE_OVERLAY_ACTOR_MODE_COUNT] = {Battle_OverlayActorStart,
+                                                                              Battle_OverlayActorWait};
 /* D_800B50D4 */
+PORT(const)
 Callback g_BattleUpdateAfterimageModeHandlers[BATTLE_AFTERIMAGE_MODE_COUNT] = {Battle_AfterimageStart,
                                                                                Effect_ShakeScreen};
 /* D_800B50DC */
-u8       g_BattleLearnOdds[BATTLE_LEARN_ODDS_COUNT]                         = {
+u8 g_BattleLearnOdds[BATTLE_LEARN_ODDS_COUNT]                               = {
     0x01, 0x02, 0x04, 0x08, 0x0C, 0x10, 0x18, 0x30, 0x01, 0x02, 0x03, 0x06, 0x08, 0x0C, 0x12, 0x24,
 };
 /* D_800B50EC */
