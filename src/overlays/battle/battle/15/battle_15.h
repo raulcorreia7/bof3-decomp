@@ -6,6 +6,94 @@
 #include "battle/bmagic.h"
 #include "hooks/mods.h"
 #include "overlays/battle/battle.h"
+
+/* Struct & fake-alias padding / unknown spans */
+#define BATTLE_STAT_DISPLAY_PAD_13_BYTES      5
+#define BATTLE_TARGET_SELECTION_UNK_01_BYTES  0x0B
+#define BATTLE_SELECTION_STATE_UNK_01_BYTES   0xA3
+#define BATTLE_PANEL_EQUIP_PAD_26_BYTES       2
+#define BATTLE_PANEL_GEOMETRY_PAD_00_BYTES    0x0A
+#define BATTLE_PANEL_GEOMETRY_PAD_0B_BYTES    0x23
+#define BATTLE_EQUIP_STACK_SCRATCH_BYTES      40
+#define BATTLE_EQUIP_FRAME_PAD_BYTES          0x28
+#define BATTLE_EQUIP_COMPARE_PAD_BYTES        32
+#define BATTLE_EQUIP_COMPARE_FLAG_COUNT       8
+#define BATTLE_RODATA_GAP_BYTES               4
+
+/* Format strings */
+#define BATTLE_FORMAT_SHORT_SIZE              4
+#define BATTLE_FORMAT_LONG_SIZE               8
+
+/* Command / step / mode callback handler counts */
+#define BATTLE_ATTACK_COMMAND_STEP_COUNT      7
+#define BATTLE_ABILITY_COMMAND_STEP_COUNT     17
+#define BATTLE_EXAMINE_STEP_COUNT             4
+#define BATTLE_ITEM_COMMAND_STEP_COUNT        12
+#define BATTLE_ITEM_TARGET_MODE_COUNT         5
+#define BATTLE_ITEM_TARGET_SIDE_MODE_COUNT    4
+#define BATTLE_EQUIP_CHOICE_MODE_COUNT        4
+#define BATTLE_EQUIP_ITEM_MODE_COUNT          5
+#define BATTLE_EQUIP_COMMAND_MODE_COUNT       4
+#define BATTLE_ESCAPE_COMMAND_STEP_COUNT      3
+#define BATTLE_ESCAPE_FAIL_MODE_COUNT         4
+#define BATTLE_ESCAPE_SCROLL_MODE_COUNT       3
+#define BATTLE_JUMP_ATTACK_MODE_COUNT         7
+#define BATTLE_OVERLAY_ACTOR_MODE_COUNT       2
+#define BATTLE_AFTERIMAGE_MODE_COUNT          2
+#define BATTLE_PANEL_MODE_COUNT               6
+#define BATTLE_INVENTORY_PANEL_STEP_COUNT     5
+#define BATTLE_ABILITY_LIST_PANEL_STEP_COUNT  3
+#define BATTLE_EQUIP_COMPARE_PANEL_STEP_COUNT 4
+#define BATTLE_EQUIP_CHOICE_PANEL_STEP_COUNT  4
+#define BATTLE_DAMAGE_DELAY_MODE_COUNT        2
+#define BATTLE_MEMBER_ACT_MODE_COUNT          2
+#define BATTLE_GENE_ICON_STEP_COUNT           2
+#define BATTLE_ACCESSION_ICON_STEP_COUNT      2
+
+/* Gameplay, damage, sound, learn-odds, item-effect, and step-rule counts */
+#define BATTLE_EQUIP_SLOT_CATEGORY_COUNT      8
+#define BATTLE_ESCAPE_THRESHOLD_COUNT         8
+#define BATTLE_ITEM_EFFECT_ID_COUNT           96
+#define BATTLE_WEAPON_EFFECT_ID_COUNT         92
+#define BATTLE_ARMOR_EFFECT_ID_COUNT          72
+#define BATTLE_ACCESSORY_EFFECT_ID_COUNT      40
+#define BATTLE_ITEM_EFFECT_COUNT              130
+#define BATTLE_SUPER_COMBO_WEIGHT_COUNT       8
+#define BATTLE_DAMAGE_RATE_COUNT              16
+#define BATTLE_RESISTANCE_RATE_COUNT          8
+#define BATTLE_DAMAGE_VARIANCE_COUNT          8
+#define BATTLE_LEARN_DIFFICULTY_COUNT         8
+#define BATTLE_LEARN_ODDS_COUNT               16
+#define BATTLE_ATTACK_SOUND_HIT_STATE_COUNT   2
+#define BATTLE_ATTACK_SOUND_ID_COUNT          7
+#define BATTLE_CELL_PALETTE_TYPE_COUNT        8
+#define BATTLE_PLAYER_STEP_RULE_COUNT         12
+#define BATTLE_DRAGON_STEP_RULE_COUNT         28
+#define BATTLE_DRAGON_BREATH_FORM_COUNT       28
+
+/* UI draw, labels, sprite runs, gene grid, and range math */
+#define BATTLE_AP_LABEL_WORD_COUNT            1
+#define BATTLE_CHOICE_MARKER_HALFWORD_COUNT   4
+#define BATTLE_CHOICE_LABEL_COUNT             3
+#define BATTLE_CHOICE_LABEL_SIZE              6
+#define BATTLE_FRAME_RUN_PART_COUNT           4
+#define BATTLE_FRAME_TITLE_COUNT              2
+#define BATTLE_FRAME_TITLE_SIZE               5
+#define BATTLE_ABILITY_ICON_COUNT             25
+#define BATTLE_ABILITY_LINE_RUN_PART_COUNT    4
+#define BATTLE_PANEL_MARKER_PART_COUNT        2
+#define BATTLE_PANEL_VALUE_RUN_PART_COUNT     14
+#define BATTLE_MENU_TITLE_SIZE                8
+#define BATTLE_ABILITY_TITLE_COUNT            4
+#define BATTLE_PANEL_USE_LABEL_SIZE           4
+#define BATTLE_PANEL_EQUIP_LABEL_SIZE         5
+#define BATTLE_GENE_GRID_ROW_COUNT            4
+#define BATTLE_GENE_GRID_COL_COUNT            6
+#define BATTLE_COMMAND_GRID_SCROLL_COUNT      12
+#define BATTLE_SVECTOR_HALFWORD_COUNT         4
+#define BATTLE_RANGE_VECTOR_WORDS             8
+#define BATTLE_AXIS_COUNT                     3
+#define BATTLE_GTE_FLAG_COUNT                 2
 #include "menu/save_data.h"
 #include "platform/platform.h"
 
@@ -114,13 +202,13 @@ typedef volatile struct BattleSelectionPlayer {
 ASSERT_PSX_SIZE(BattleSelectionPlayer, 0x140);
 
 typedef struct BattleStatDisplayTemplate {
-    s16 max_hp;         /* 0x00 */
-    s16 power;          /* 0x02 */
-    s16 defense;        /* 0x04 */
-    s16 agility;        /* 0x06 */
-    s16 intelligence;   /* 0x08 */
-    u8  resistances[9]; /* 0x0A */
-    u8  pad_13[5];      /* 0x13 */
+    s16 max_hp;                                   /* 0x00 */
+    s16 power;                                    /* 0x02 */
+    s16 defense;                                  /* 0x04 */
+    s16 agility;                                  /* 0x06 */
+    s16 intelligence;                             /* 0x08 */
+    u8  resistances[RES_INDEX_COUNT];             /* 0x0A */
+    u8  pad_13[BATTLE_STAT_DISPLAY_PAD_13_BYTES]; /* 0x13 */
 } BattleStatDisplayTemplate;
 
 ASSERT_SIZE(BattleStatDisplayTemplate, 0x18);
@@ -132,14 +220,7 @@ ASSERT_SIZE(BattleStatDisplayTemplate, 0x18);
  * (u32); 0x9F..0xA3 is the element-slot byte run Battle_SumElementDamage reads. */
 /* BattlePlayerDamageStatus lives in include/game/state.h. */
 
-/* Corners where enemy status panels anchor, indexed by g_Battle.scroll_dir. */
-typedef enum BattleScrollCorner {
-    BATTLE_SCROLL_TOP_RIGHT    = 0,
-    BATTLE_SCROLL_TOP_LEFT     = 1,
-    BATTLE_SCROLL_BOTTOM_LEFT  = 2,
-    BATTLE_SCROLL_BOTTOM_RIGHT = 3,
-    BATTLE_SCROLL_DIR_COUNT    = 4,
-} BattleScrollCorner;
+/* BattleScrollCorner lives in overlays/battle/battle.h. */
 
 /* Steps of the Dragon Gene menu state machine (g_BattleGeneStepHandlers). */
 typedef enum BattleGeneStep {
@@ -184,7 +265,7 @@ ASSERT_SIZE(BattleGeneSlotState, 0x02);
  * Evidence: tasks/types-all/decl-census.tsv, tasks/types-all/inventory.tsv. */
 typedef struct BattleTargetSelection {
     u8   sel;
-    u8   unk_01[0x0B];
+    u8   unk_01[BATTLE_TARGET_SELECTION_UNK_01_BYTES];
     s16* record;
 } BattleTargetSelection;
 
@@ -305,7 +386,7 @@ ASSERT_SIZE(BattleEnemyEvents, ENEMY_STRIDE);
 
 typedef struct BattleSelectionState {
     volatile u8 active_count; /* +0x00 */
-    volatile u8 unk_01[0xA3];
+    volatile u8 unk_01[BATTLE_SELECTION_STATE_UNK_01_BYTES];
     volatile u8 selection_index; /* +0xA4 */
 } BattleSelectionState;
 
@@ -334,73 +415,73 @@ extern BattleChoicePanelModeHandlers g_BattleChoicePanelModeHandlers;
 /* D_800969F8 */
 extern BattleChoicePanelStepHandlers g_BattleAPPanelStepHandlers;
 /* D_80096A04 */
-extern volatile u8                   g_BattleFormatAPCost[4];
+extern volatile u8                   g_BattleFormatAPCost[BATTLE_FORMAT_SHORT_SIZE];
 /* D_80096A08 */
 extern BattleChoicePanelStepHandlers g_BattleChoiceBoxesStepHandlers;
 /* D_80096A14 */
 extern BattleGeneListStepHandlers    g_BattleGeneListStepHandlers;
 /* Main-executable battle state consumed by target-local lifts. */
 /* D_80096A28 */
-extern char                          g_BattleFormatCount[];
+extern char                          g_BattleFormatCount[BATTLE_FORMAT_SHORT_SIZE];
 /* D_80096A2C */
-extern char                          g_BattleFormatAP[];
+extern char                          g_BattleFormatAP[BATTLE_FORMAT_LONG_SIZE];
 /* D_80096A34 */
 extern BattleChoicePanelStepHandlers g_BattleCommandListStepHandlers;
 /* D_80096A40 */
 extern BattleChoicePanelStepHandlers g_BattleCommandGridStepHandlers;
 /* D_80096A54 */
-extern char                          g_BattleFormatValue[];
+extern char                          g_BattleFormatValue[BATTLE_FORMAT_LONG_SIZE];
 /* D_800B43B8 */
-extern Callback                      g_BattleAttackCommandStepHandlers[7];
+extern Callback                      g_BattleAttackCommandStepHandlers[BATTLE_ATTACK_COMMAND_STEP_COUNT];
 /* D_800B43D4 */
-extern Callback                      g_BattleAbilityCommandStepHandlers[17];
-extern Callback                      g_BattleExamineStepHandlers[4];
+extern Callback                      g_BattleAbilityCommandStepHandlers[BATTLE_ABILITY_COMMAND_STEP_COUNT];
+extern Callback                      g_BattleExamineStepHandlers[BATTLE_EXAMINE_STEP_COUNT];
 /* D_800B4428 */
-extern Callback                      g_BattleItemCommandStepHandlers[12];
+extern Callback                      g_BattleItemCommandStepHandlers[BATTLE_ITEM_COMMAND_STEP_COUNT];
 /* D_800B4458 */
-extern Callback                      g_BattleItemTargetModeHandlers[5];
+extern Callback                      g_BattleItemTargetModeHandlers[BATTLE_ITEM_TARGET_MODE_COUNT];
 /* D_800B446C */
-extern Callback                      g_BattleItemTargetSideModeHandlers[4];
+extern Callback                      g_BattleItemTargetSideModeHandlers[BATTLE_ITEM_TARGET_SIDE_MODE_COUNT];
 /* D_800B447C */
-extern Callback                      g_BattleEquipChoiceModeHandlers[4];
+extern Callback                      g_BattleEquipChoiceModeHandlers[BATTLE_EQUIP_CHOICE_MODE_COUNT];
 /* D_800B448C */
-extern Callback                      g_BattleEquipItemModeHandlers[5];
+extern Callback                      g_BattleEquipItemModeHandlers[BATTLE_EQUIP_ITEM_MODE_COUNT];
 /* D_800B44A0 */
 void                                 Effect_ShakeScreen(void);
-extern Callback                      g_BattleEquipCommandModeHandlers[4];
+extern Callback                      g_BattleEquipCommandModeHandlers[BATTLE_EQUIP_COMMAND_MODE_COUNT];
 /* D_800B44B0 */
-extern u8                            g_BattleEquipSlotCategories[8];
+extern u8                            g_BattleEquipSlotCategories[BATTLE_EQUIP_SLOT_CATEGORY_COUNT];
 /* D_800B44B8 */
-extern u8                            g_BattleUnequipSlotCategories[8];
+extern u8                            g_BattleUnequipSlotCategories[BATTLE_EQUIP_SLOT_CATEGORY_COUNT];
 /* D_800B44C8 */
-extern Callback                      g_BattleEscapeCommandStepHandlers[3];
+extern Callback                      g_BattleEscapeCommandStepHandlers[BATTLE_ESCAPE_COMMAND_STEP_COUNT];
 /* D_800B44D4 */
-extern Callback                      g_BattleEscapeFailModeHandlers[4];
+extern Callback                      g_BattleEscapeFailModeHandlers[BATTLE_ESCAPE_FAIL_MODE_COUNT];
 /* D_800B44E4 */
-extern Callback                      g_BattleEscapeScrollModeHandlers[3];
+extern Callback                      g_BattleEscapeScrollModeHandlers[BATTLE_ESCAPE_SCROLL_MODE_COUNT];
 /* D_800B44F0 */
-extern u8                            g_BattleEscapeThresholds[];
+extern u8                            g_BattleEscapeThresholds[BATTLE_ESCAPE_THRESHOLD_COUNT];
 /* D_800B44F8 */
-extern u8                            g_BattleAbilityEffectIds[232];
+extern u8                            g_BattleAbilityEffectIds[BATTLE_ACTION_SELECTION_COUNT];
 /* D_800B46E4 */
 /* D_800B470C */
-extern u8*                           g_BattleCategoryEffectIds[4];
+extern u8*                           g_BattleCategoryEffectIds[ITEM_STANDARD_CATEGORY_COUNT];
 /* D_800B471C */
-extern Callback                      g_BattleItemEffects[130];
+extern Callback                      g_BattleItemEffects[BATTLE_ITEM_EFFECT_COUNT];
 /* D_800B4924 */
-extern s8                            g_BattleSuperComboWeights[];
+extern s8                            g_BattleSuperComboWeights[BATTLE_SUPER_COMBO_WEIGHT_COUNT];
 /* D_800B492C */
-extern u16                           g_BattleDamageRates[16];
+extern u16                           g_BattleDamageRates[BATTLE_DAMAGE_RATE_COUNT];
 /* Overlay data and routines the sources use; names are the retail addresses. */
 /* D_800B494C */
-extern s16                           g_BattleElementHitRates[8];
+extern s16                           g_BattleElementHitRates[BATTLE_RESISTANCE_RATE_COUNT];
 /* D_800B495C */
-extern s16                           g_BattleElementDamageRates[8];
+extern s16                           g_BattleElementDamageRates[BATTLE_RESISTANCE_RATE_COUNT];
 /* D_800B496C */
-extern s16                           g_BattleHolyHitRates[8];
+extern s16                           g_BattleHolyHitRates[BATTLE_RESISTANCE_RATE_COUNT];
 /* D_800B497C */
-extern s16                           g_BattleHealRates[8];
-extern s16                           g_BattleDamageVariance[8];
+extern s16                           g_BattleHealRates[BATTLE_RESISTANCE_RATE_COUNT];
+extern s16                           g_BattleDamageVariance[BATTLE_DAMAGE_VARIANCE_COUNT];
 extern u16*                          g_BattleDragonArchives[DRAGON_ARCHIVE_FORM_COUNT][DRAGON_ARCHIVE_FACING_COUNT];
 extern u16                           g_BattleDragonArchiveRowsA[DRAGON_ARCHIVE_GROUP_COUNT][DRAGON_ARCHIVE_SLOT_COUNT];
 extern u16                           g_BattleDragonArchiveSoloA[DRAGON_ARCHIVE_SOLO_COUNT];
@@ -448,108 +529,109 @@ extern ScreenOrigin g_BattleEnemyPanelOrigins[BATTLE_SCROLL_DIR_COUNT];
 extern u8          g_BattleGeneListScrollItems[BATTLE_GENE_LIST_SCROLL_COUNT];
 extern PartyMember s_BattleBattlerTemplates[BATTLE_PARTY_CHARACTERS_COUNT];
 /* D_800B50B0 */
-extern Callback    g_BattleJumpAttackModeHandlers[7];
+extern Callback    g_BattleJumpAttackModeHandlers[BATTLE_JUMP_ATTACK_MODE_COUNT];
 /* D_800B50CC */
-extern Callback    g_BattleOverlayActorModeHandlers[2];
+extern Callback    g_BattleOverlayActorModeHandlers[BATTLE_OVERLAY_ACTOR_MODE_COUNT];
 /* D_800B50D4 */
-extern Callback    g_BattleUpdateAfterimageModeHandlers[2];
+extern Callback    g_BattleUpdateAfterimageModeHandlers[BATTLE_AFTERIMAGE_MODE_COUNT];
 /* D_800B50DC */
-extern u8          g_BattleLearnOdds[16];
+extern u8          g_BattleLearnOdds[BATTLE_LEARN_ODDS_COUNT];
 #if HOOK_TABLE_BASE_ENABLED
   #define g_BattleLearnOdds HOOK_TABLE_PTR(u8, battle_learn_odds, g_BattleLearnOdds)
 #endif
 /* D_800B50E4 */
-extern u8       g_BattleLearnOddsPeco[];
+extern u8       g_BattleLearnOddsPeco[BATTLE_LEARN_DIFFICULTY_COUNT];
 /* D_800B50EC */
-extern u16      g_BattleAttackSounds[2][7];
+extern u16      g_BattleAttackSounds[BATTLE_ATTACK_SOUND_HIT_STATE_COUNT][BATTLE_ATTACK_SOUND_ID_COUNT];
 /* D_800B5108 */
-extern Callback g_BattleLoadScriptedEncounterHandlers[];
-/* D_800B65F8 */
-extern PORT(const) BattleSelection g_BattleSelections[];
+extern Callback g_BattleLoadScriptedEncounterHandlers[BATTLE_ENC_COUNT];
+#define BATTLE_STAT_CHANGE_COUNT       4
+#define BATTLE_EFFECT_ACTOR_MODE_COUNT 4
+#define BATTLE_PANEL_UV_BYTES          36
 /* D_800B6BF0 */
-extern u8                 g_BattleStatChangeStats[4];
+extern u8                 g_BattleStatChangeStats[BATTLE_STAT_CHANGE_COUNT];
 /* D_800B6BF4 */
-extern Callback           g_BattleEffectActorModeHandlers[4];
+extern Callback           g_BattleEffectActorModeHandlers[BATTLE_EFFECT_ACTOR_MODE_COUNT];
 /* D_800B6C04 */
-extern u8                 g_BattlePanelUV[];
+extern u8                 g_BattlePanelUV[BATTLE_PANEL_UV_BYTES];
 /* D_800B6C28 */
-extern u8                 s_BattleCellRowCount[8];
+extern u8                 s_BattleCellRowCount[BATTLE_CELL_PALETTE_TYPE_COUNT];
 /* D_800B6C30 */
-extern u8                 s_BattleCellRowDivisor[8];
+extern u8                 s_BattleCellRowDivisor[BATTLE_CELL_PALETTE_TYPE_COUNT];
 /* D_800B6C38 */
-extern u8                 s_BattleCellRowScale[8];
+extern u8                 s_BattleCellRowScale[BATTLE_CELL_PALETTE_TYPE_COUNT];
 /* D_800B6C40 */
-extern u8                 g_BattlePlayerStepRules[12];
+extern u8                 g_BattlePlayerStepRules[BATTLE_PLAYER_STEP_RULE_COUNT];
 /* D_800B6C4C */
-extern u8                 g_BattleDragonStepRules[28];
+extern u8                 g_BattleDragonStepRules[BATTLE_DRAGON_STEP_RULE_COUNT];
 /* D_800B6C68 */
-extern u8                 g_BattlePlayerAltStepRules[12];
+extern u8                 g_BattlePlayerAltStepRules[BATTLE_PLAYER_STEP_RULE_COUNT];
 /* D_800B6C74 */
-extern u8                 g_BattleDragonAltStepRules[28];
+extern u8                 g_BattleDragonAltStepRules[BATTLE_DRAGON_STEP_RULE_COUNT];
 /* D_800B6C90 */
 extern BattleLocalOffsets g_BattleDragonBreathOffsets[BATTLE_DRAGON_BREATH_GROUP_COUNT];
 /* D_800B6D00 */
-extern u8                 g_BattleDragonBreathGroups[28];
+extern u8                 g_BattleDragonBreathGroups[BATTLE_DRAGON_BREATH_FORM_COUNT];
 /* D_800B6D1C */
-extern volatile u32       g_BattleAPLabel[1];
-extern volatile u16       g_BattleChoiceBoxMarker[4];
-extern volatile u16       g_BattleChoiceFixedMarker[4];
-extern u8                 g_BattleChoiceLabels[3][6];
-extern SpriteRunPart      s_BattleFrameLeftRun[4];
-extern SpriteRunPart      s_BattleFrameRightRun[4];
+extern volatile u32       g_BattleAPLabel[BATTLE_AP_LABEL_WORD_COUNT];
+extern volatile u16       g_BattleChoiceBoxMarker[BATTLE_CHOICE_MARKER_HALFWORD_COUNT];
+extern volatile u16       g_BattleChoiceFixedMarker[BATTLE_CHOICE_MARKER_HALFWORD_COUNT];
+extern u8                 g_BattleChoiceLabels[BATTLE_CHOICE_LABEL_COUNT][BATTLE_CHOICE_LABEL_SIZE];
+extern SpriteRunPart      s_BattleFrameLeftRun[BATTLE_FRAME_RUN_PART_COUNT];
+extern SpriteRunPart      s_BattleFrameRightRun[BATTLE_FRAME_RUN_PART_COUNT];
 /* D_800B6D5C */
-extern u8                 s_BattleFrameTitles[2][5];
+extern u8                 s_BattleFrameTitles[BATTLE_FRAME_TITLE_COUNT][BATTLE_FRAME_TITLE_SIZE];
 /* D_800B6D68 */
-extern u8                 s_BattleAbilityIcon[25];
+extern u8                 s_BattleAbilityIcon[BATTLE_ABILITY_ICON_COUNT];
 /* D_800B6D84 */
-extern SpriteRunPart      s_BattleAbilityLine1Run[4];
+extern SpriteRunPart      s_BattleAbilityLine1Run[BATTLE_ABILITY_LINE_RUN_PART_COUNT];
 /* D_800B6D90 */
-extern SpriteRunPart      s_BattleAbilityLine2Run[4];
+extern SpriteRunPart      s_BattleAbilityLine2Run[BATTLE_ABILITY_LINE_RUN_PART_COUNT];
 /* D_800B6D9C */
-extern SpriteRunPart      s_BattleAbilityLine1FlagRun[4];
+extern SpriteRunPart      s_BattleAbilityLine1FlagRun[BATTLE_ABILITY_LINE_RUN_PART_COUNT];
 /* D_800B6DA8 */
-extern SpriteRunPart      s_BattleAbilityLine2FlagRun[4];
+extern SpriteRunPart      s_BattleAbilityLine2FlagRun[BATTLE_ABILITY_LINE_RUN_PART_COUNT];
 /* The panel slots' palette and sprite blocks; Battle_DrawUseEquipBoxes hands their
  * addresses to func_8014F800 and UI_SpriteDrawRun. */
 /* D_800B6DCC */
-extern SpriteRunPart      s_BattlePanelSelectedMarker[2];
+extern SpriteRunPart      s_BattlePanelSelectedMarker[BATTLE_PANEL_MARKER_PART_COUNT];
 /* D_800B6DD4 */
-extern SpriteRunPart      s_BattlePanelUnselectedMarker[2];
+extern SpriteRunPart      s_BattlePanelUnselectedMarker[BATTLE_PANEL_MARKER_PART_COUNT];
 /* D_800B6DDC */
-extern SpriteRunPart      s_BattlePanelValueRun[14];
+extern SpriteRunPart      s_BattlePanelValueRun[BATTLE_PANEL_VALUE_RUN_PART_COUNT];
 /* D_800B6E08 */
-extern Callback           g_BattlePanelModeHandlers[6];
+extern Callback           g_BattlePanelModeHandlers[BATTLE_PANEL_MODE_COUNT];
 /* D_800B6E20 */
-extern Callback           g_BattleInventoryPanelStepHandlers[5];
+extern Callback           g_BattleInventoryPanelStepHandlers[BATTLE_INVENTORY_PANEL_STEP_COUNT];
 /* D_800B6E34 */
-extern Callback           g_BattleAbilityListPanelStepHandlers[3];
+extern Callback           g_BattleAbilityListPanelStepHandlers[BATTLE_ABILITY_LIST_PANEL_STEP_COUNT];
 /* D_800B6E40 */
-extern Callback           g_BattleEquipComparePanelStepHandlers[4];
+extern Callback           g_BattleEquipComparePanelStepHandlers[BATTLE_EQUIP_COMPARE_PANEL_STEP_COUNT];
 /* D_800B6E50 */
-extern Callback           g_BattleEquipChoicePanelStepHandlers[4];
+extern Callback           g_BattleEquipChoicePanelStepHandlers[BATTLE_EQUIP_CHOICE_PANEL_STEP_COUNT];
 /* D_800B6EC4 */
-extern char*              g_BattleAbilityTitles[4];
+extern char*              g_BattleAbilityTitles[BATTLE_ABILITY_TITLE_COUNT];
 /* D_800B6ED4 */
 extern char*              g_BattleDragonTitle;
 
 /* The stat labels, slot icons and slot categories inside the panel data block, then the
  * second label block. */
 typedef struct BattlePanelEquipTables {
-    u8 stat_labels[4][6];
-    u8 slot_icons[8];
-    u8 slot_categories[6];
-    u8 pad_26[2];
+    u8 stat_labels[EQUIP_PREVIEW_STAT_COUNT][MENU_EQUIP_STAT_LABEL_SIZE];
+    u8 slot_icons[MENU_EQUIP_SLOT_ICON_BYTES];
+    u8 slot_categories[EQUIP_SLOT_COUNT];
+    u8 pad_26[BATTLE_PANEL_EQUIP_PAD_26_BYTES];
 } BattlePanelEquipTables;
 
 ASSERT_SIZE(BattlePanelEquipTables, 0x28);
 
 extern BattlePanelEquipTables s_BattlePanelEquipTables;
 /* D_800B6F3C */
-extern char                   s_BattlePanelUseLabel[4];
+extern char                   s_BattlePanelUseLabel[BATTLE_PANEL_USE_LABEL_SIZE];
 /* D_800B6F40 */
-extern char                   s_BattlePanelEquipLabel[5];
+extern char                   s_BattlePanelEquipLabel[BATTLE_PANEL_EQUIP_LABEL_SIZE];
 /* D_800B6F50 */
-extern u8                     s_BattleEquipment[6];
+extern u8                     s_BattleEquipment[EQUIP_SLOT_COUNT];
 /* D_800B6F58 */
 extern u8                     g_BattleDragonId;
 /* D_800B6F5C */
@@ -557,13 +639,14 @@ extern u8                     g_BattleSelectedDragonPalette;
 /* D_800B6F60 */
 extern s8                     g_BattleGeneAffinity[GENE_AFFINITY_COUNT];
 /* D_800B7070 */
-extern u8                     g_BattleGeneGrid[][6]; /* Flag bytes read back by the panel: one u8 per table entry. */
+extern u8 g_BattleGeneGrid[BATTLE_GENE_GRID_ROW_COUNT]
+                          [BATTLE_GENE_GRID_COL_COUNT]; /* Flag bytes read back by the panel: one u8 per table entry. */
 /* D_800B7088 */
-extern BattleGeneSlotState    g_BattleGeneSlotStates[GENE_ID_COUNT]; /* Flag bytes cleared at a two-byte stride. */
+extern BattleGeneSlotState g_BattleGeneSlotStates[GENE_ID_COUNT]; /* Flag bytes cleared at a two-byte stride. */
 /* D_800B70B8 */
-extern u8                     g_BattleCommandGridScrollItems[12];
+extern u8                  g_BattleCommandGridScrollItems[BATTLE_COMMAND_GRID_SCROLL_COUNT];
 /* Playable-character records are byte-addressed; each typed record is 0xA4 bytes. */
-FAKE_ALIAS_DECL(volatile u32 D_80144F60[]);
+FAKE_ALIAS_DECL(volatile u32 D_80144F60[BESTIARY_FLAG_WORDS]);
 FAKE_ALIAS_DECL(u8 D_801454FD); /* plain: Battle_SelectItem stores it outside the volatile order */
 FAKE_ALIAS_DECL(volatile u8 D_801454FE);
 FAKE_ALIAS_DECL(volatile u8 D_801454FF);
@@ -595,9 +678,7 @@ extern u8   D_80148656;
  * references it through a local extern of this exact type. */
 /* Handle ring slot array: one u32 per 8-byte record (Battle_GeneEditPickRow writes
  * g_BattleMessages[(g_BattleMessageWriteIndex - 1) & 0xF].text). */
-extern u8*  g_ItemCategoryIds[];
-extern u8*  g_ItemCategoryCounts[];
-extern char g_MenuInventoryCountFormat[];
+extern char g_MenuInventoryCountFormat[BATTLE_FORMAT_LONG_SIZE];
 /* D_801CAF13: g_Abilities[ABILITY_QUAKE].power as a direct symbol for Battle_UseAngler. */
 FAKE_ALIAS_DECL(u8 g_QuakeAbilityPower);
 /* D_801EBEF0 */
@@ -954,10 +1035,8 @@ void Battle_StatPopupHold(void);
 /* func_800AE82C */
 void Battle_SlotStatPopupStart(void);
 void func_800C18FC(void);
-void func_800C1908(void);
 void func_800C1930(void);
 void func_800C1984(void);
-void func_800C19A8(void);
 void func_800C19C4(void);
 void func_800C19C8(void);
 void func_800C19DC(void);
@@ -967,39 +1046,17 @@ void func_800C1A0C(void);
 void func_800C1A14(void);
 void func_800C1A34(void);
 void func_800C1A88(void);
-void func_800C1A94(void);
-void func_800C1AB0(void);
 void func_800C1AD0(void);
-void func_800C1B0C(void);
 void func_800C1B40(void);
 void func_800C1B4C(void);
-void func_800C1B68(void);
 void func_800C1B7C(void);
-void func_800C1C0C(void);
-void func_800C1C70(void);
 void func_800C1D50(void);
-void func_800C1D70(void);
 void func_800C1D78(void);
 void func_800C1E0C(void);
-void func_800C1E3C(void);
-void func_800C1E50(void);
 void func_800C1EA8(void);
-void func_800C1F08(void);
-void func_800C1F9C(void);
-void func_800C1FB0(void);
-void func_800C200C(void);
-void func_800C2088(void);
-void func_800C20D8(void);
 void func_800C2114(void);
 void func_800C2184(void);
-void func_800C2280(void);
 void func_800C2340(void);
-void func_800C234C(void);
-void func_800C23F8(void);
-void func_800C24A0(void);
-void func_800C26DC(void);
-void func_800C2710(void);
-void func_800C2B60(void);
 /* func_801DB5CC */
 u32  Battle_TargetNext(u32 start_slot);
 /* func_801DB6F4 */
@@ -1034,23 +1091,15 @@ void func_801EEC1C(void);
 void func_801EEC20(void);
 void func_801EEC24(void);
 void func_801EEC28(void);
-void func_801EEC2C(void);
-void func_801EEC30(void);
 void func_801EEC34(void);
 void func_801EEC38(void);
-void func_801EEC44(void);
-void func_801EEC48(void);
 void func_801EEC50(void);
-void func_801EEC64(void);
 void func_801EEC7C(void);
-void func_801EECA0(void);
-void func_801EECF0(void);
 void func_801EF058(void);
 void func_801EF248(void);
 void func_801EF384(void);
 void func_801EF644(void);
 void func_801EF72C(void);
-void func_801EFA74(void);
 void func_801EFD30(void);
 /* func_801AF494 */
 /* func_801AF930 */
@@ -1067,6 +1116,39 @@ static inline void Battle_ApplyHalfDamageAnim(s32 anim) {
     if (half != 0) {
         Battle_TryAddStatus(anim);
     }
+}
+
+/* Sets initial side targeting (enemy vs party) and latches the target-selection UI. */
+#define BATTLE_INIT_TARGET_SIDE(is_enemy)                             \
+    if (is_enemy) {                                                   \
+        g_BattleActorTurn->command.target = BATTLE_TARGET_ENEMY_SIDE; \
+    } else {                                                          \
+        g_BattleActorTurn->command.target = BATTLE_TARGET_PARTY_SIDE; \
+    }                                                                 \
+    g_Battle.ui_mode         = 1;                                     \
+    g_InputRepeatButtons     = 0;                                     \
+    g_Battle.selection_latch = 1
+
+/* Plays the cancel sound, dismisses target panels, and returns to the command menu. */
+static inline void Battle_CancelCommandTarget(void) {
+    SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
+    g_UIPanelTasks[3].state = 1u;
+    g_UIPanelTasks[2].state = 1u;
+    Battle_ShowMessage(g_BattleMessageSlot);
+    g_Battle.selection_latch = 0u;
+    g_Battle.phase.step      = 2u;
+    g_Battle.phase.sub_step  = 0u;
+    g_Battle.ui_step         = 0u;
+}
+
+/* Copies equipped item slots from a saved character record into a battle party member. */
+static inline void Battle_CopyEquipSlots(Character* dst, const Character* src) {
+    dst->equip.weapon         = src->equip.weapon;
+    dst->equip.shield         = src->equip.shield;
+    dst->equip.helmet         = src->equip.helmet;
+    dst->equip.armor          = src->equip.armor;
+    dst->equip.accessories[0] = src->equip.accessories[0];
+    dst->equip.accessories[1] = src->equip.accessories[1];
 }
 
 /* Fill the 3x3 slot grid from the queued-slot allocator, then raise the panel.

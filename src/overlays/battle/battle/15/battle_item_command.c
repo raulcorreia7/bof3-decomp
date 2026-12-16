@@ -332,16 +332,10 @@ MATCH static void Battle_UpdateItemTargetSideMode(void) {
 
 /* func_800991B4 */
 MATCH static void Battle_SetItemTargetSide(void) {
-    if (Item_GetFlags(g_UIPanelTasks[16].v.items.group,
+    BATTLE_INIT_TARGET_SIDE(
+        Item_GetFlags(g_UIPanelTasks[16].v.items.group,
                       g_ItemCategoryIds[g_UIPanelTasks[16].v.items.group][g_UIPanelTasks[16].v.items.cursor]) &
-        ITEM_SHOW_NAME) {
-        g_BattleActorTurn->command.target = BATTLE_TARGET_ENEMY_SIDE;
-    } else {
-        g_BattleActorTurn->command.target = BATTLE_TARGET_PARTY_SIDE;
-    }
-    g_Battle.ui_mode         = 1;
-    g_InputRepeatButtons     = 0;
-    g_Battle.selection_latch = 1;
+        ITEM_SHOW_NAME);
 }
 
 /* func_80099248 */
@@ -374,17 +368,18 @@ MATCH static void Battle_UpdateEquipChoiceMode(void) {
 }
 
 /* D_800B4428 */
-Callback g_BattleItemCommandStepHandlers[12] = {
+Callback g_BattleItemCommandStepHandlers[BATTLE_ITEM_COMMAND_STEP_COUNT] = {
     Battle_UpdateItemCommandMode,  Battle_SelectItem,           Battle_ResetItemSelection,
     Battle_RouteItemTarget,        Battle_UpdateItemTargetMode, Battle_UpdateItemTargetSideMode,
     Battle_UpdateEquipChoiceMode,  Battle_RouteEquipItem,       Battle_UpdateEquipItemMode,
     Battle_UpdateEquipCommandMode, Battle_ShowItemMessage,      Battle_StartItemCommand};
 /* D_800B4458 */
-Callback g_BattleItemTargetModeHandlers[5]     = {Battle_StartItemTarget, Battle_SelectItemEnemyTarget,
-                                                  Battle_SelectItemPartyTarget, Battle_ConfirmItem, Battle_CancelItem};
+Callback g_BattleItemTargetModeHandlers[BATTLE_ITEM_TARGET_MODE_COUNT] = {
+    Battle_StartItemTarget, Battle_SelectItemEnemyTarget, Battle_SelectItemPartyTarget, Battle_ConfirmItem,
+    Battle_CancelItem};
 /* D_800B446C */
-Callback g_BattleItemTargetSideModeHandlers[4] = {Battle_SetItemTargetSide, Battle_ToggleItemTargetSide,
-                                                  Battle_ConfirmItem, Battle_CancelItem};
+Callback g_BattleItemTargetSideModeHandlers[BATTLE_ITEM_TARGET_SIDE_MODE_COUNT] = {
+    Battle_SetItemTargetSide, Battle_ToggleItemTargetSide, Battle_ConfirmItem, Battle_CancelItem};
 /* D_800B447C */
-Callback g_BattleEquipChoiceModeHandlers[4]    = {Battle_ChooseEquipAction, Battle_SelectEquipSlot,
-                                                  Battle_SelectEquipChoice, Battle_SelectEquipItem};
+Callback g_BattleEquipChoiceModeHandlers[BATTLE_EQUIP_CHOICE_MODE_COUNT] = {
+    Battle_ChooseEquipAction, Battle_SelectEquipSlot, Battle_SelectEquipChoice, Battle_SelectEquipItem};
