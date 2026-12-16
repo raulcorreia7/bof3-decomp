@@ -3516,25 +3516,16 @@ u16 g_BossArchiveSlots[BOSS_ARCHIVE_SLOT_COUNT] = {
     0x01CE, 0x01CF, 0x01D0, 0x01D1, 0x01D5, 0x01D6, 0x01D7, 0x01D8, 0x01D9, 0x01DA, 0x01D2, 0x01D3, 0x01D4, 0xFFFF};
 
 /* D_801CD8C0 */
-u8        g_EncounterRolledEnemyCount = 0x00;
-static u8 s_gap_801CD8C1              = 0x00;
-static u8 s_gap_801CD8C2              = 0x00;
-static u8 s_gap_801CD8C3              = 0x00;
+u8 g_EncounterRolledEnemyCount ALIGNED(4) = 0x00;
 
 /* D_801CD8C4 */
-u8        g_EncounterPlacedEnemyCount = 0x00;
-static u8 s_gap_801CD8C5              = 0x00;
-static u8 s_gap_801CD8C6              = 0x00;
-static u8 s_gap_801CD8C7              = 0x00;
+u8 g_EncounterPlacedEnemyCount ALIGNED(4) = 0x00;
 
 /* D_801CD8C8 */
-u8        g_EncounterScrollDir = 0x00;
-static u8 s_gap_801CD8C9       = 0x00;
-static u8 s_gap_801CD8CA       = 0x00;
-static u8 s_gap_801CD8CB       = 0x00;
+u8 g_EncounterScrollDir ALIGNED(4) = 0x00;
 
 /* D_801CD8CC */
-PsxAddress g_EncounterFormation = 0;
+PsxAddress g_EncounterFormation ALIGNED(4) = 0;
 
 /* The ActorBase work block Area_EncounterBuild points g_Self at. */
 /* D_801CD8D0 */
