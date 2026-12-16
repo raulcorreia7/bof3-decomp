@@ -107,9 +107,10 @@ MATCH static void Menu_DrawIconSprite(s32 x, s32 y, s32 icon, s32 palette) {
     SetSprt(sprite);
     setRGB0(sprite, 32, 32, 32);
     setXY0(sprite, x, y);
-    setUV0(sprite, g_MenuBackdropSprites[(u8)icon].u, g_MenuBackdropSprites[(u8)icon].v);
-    setWH(sprite, g_MenuBackdropSprites[(u8)icon].w, g_MenuBackdropSprites[(u8)icon].h);
-    sprite->clut = getClut(0, g_MenuBackdropSprites[(u8)icon].clut);
+    icon &= BYTE_MASK;
+    setUV0(sprite, g_MenuBackdropSprites[icon].u, g_MenuBackdropSprites[icon].v);
+    setWH(sprite, g_MenuBackdropSprites[icon].w, g_MenuBackdropSprites[icon].h);
+    sprite->clut = getClut(0, g_MenuBackdropSprites[icon].clut);
     GFX_AddPrim((u8)palette, sizeof(SPRT));
 }
 
