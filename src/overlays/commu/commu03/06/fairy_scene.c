@@ -1,5 +1,7 @@
 #include "commu03_06.h"
 
+static void Fairy_DrawFontText(s16 x, s16 y, u32 clut, u8* text);
+
 /* D_801D0C00 */
 const OverlayHeader g_EmiOverlayHeader = {ETC_OVERLAY_COMMU03};
 

@@ -1360,10 +1360,7 @@ static inline void Battle_InitCommandGridSprite(void) {
     SELF(PartyMember)->clut_select  = 0x1B;
 }
 
-s16  Battle_GetElementResistance(u8 battler_index, u16 element_mask);
-s16  Battle_GetRuleResistance(u8 battler_index, u16 rule_mask);
 void Menu_DrawInventoryWindow(MenuPanelTask* task);
 void Menu_DrawEquipChoiceWindow(MenuPanelTask* task);
-void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 color);
 
 #endif

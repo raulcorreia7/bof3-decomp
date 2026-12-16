@@ -145,6 +145,4 @@ extern PORT(const) Callback g_Scenario15RunHandlers[SCENARIO_15_RUN_HANDLER_COUN
 /* D_801FE734 */
 extern PORT(const) Callback g_Scenario15DispatchHandlers[SCENARIO_15_DISPATCH_HANDLER_COUNT];
 
-void Scene_GlowFollow(void);
-
 #endif

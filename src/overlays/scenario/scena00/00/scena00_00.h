@@ -200,6 +200,4 @@ extern ScenarioHandlers g_Scenario00Handlers;
 /* D_801FCA88 */
 extern PORT(const) Callback g_Scenario00RunHandlers[SCENARIO_00_RUN_HANDLER_COUNT];
 
-void Scene_TraceGreyLineDraw(void);
-
 #endif

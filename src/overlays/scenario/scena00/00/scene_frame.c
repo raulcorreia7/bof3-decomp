@@ -1,5 +1,7 @@
 /* scena00: scene modes. */
 #include "scena00_00.h"
+
+static void Scene_TraceGreyLineDraw(void);
 #include "menu/save_data.h"
 
 static void Scene_TraceGreyLineDraw(void);

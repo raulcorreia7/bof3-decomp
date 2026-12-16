@@ -1,5 +1,7 @@
 #include "area032_13.h"
 
+static void Area_DiscGrow(void);
+
 static void Area_StartRecordFadePair(void);
 
 static void Area_DiscGrow(void);

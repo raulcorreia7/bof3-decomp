@@ -1,5 +1,7 @@
 /* scena15: scene modes. */
 #include "scena15_00.h"
+
+static void Scene_GlowFollow(void);
 #include "menu/save_data.h"
 #include "overlays/scenario/shared/Scene_AdvanceBandMotion.h"
 
