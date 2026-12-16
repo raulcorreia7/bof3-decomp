@@ -28,6 +28,7 @@
  * The format sections are in @source: wiki:formats/area.
  */
 
+#include "gfx/prim.h"
 #include "types.h"
 #include "match/match.h"
 #include "common/fixed.h"

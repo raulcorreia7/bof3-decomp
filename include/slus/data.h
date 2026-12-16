@@ -104,6 +104,7 @@ FAKE_ALIAS_DECL(volatile u8 D_80148627);
 /* D_80148654 */
 #define CONFIG_SELECT_BYTES     2
 #define INOCULATION_STATE_BYTES 8
+/* D_80148654 */
 extern u8 g_ConfigSelect[CONFIG_SELECT_BYTES];
 /* D_80148656 */
 extern u8 g_InoculationState[INOCULATION_STATE_BYTES];
