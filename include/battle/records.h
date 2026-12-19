@@ -104,7 +104,6 @@
 #define BATTLE_STATE_PAD_DB_BYTES       3
 #define BATTLE_TARGET_SLOT_COUNT        6
 #define GENE_COMBO_SLOT_COUNT           12
-#define BATTLE_ENEMIES_SPAN_BYTES       0xA20
 
 typedef struct BattleAction {
     u8  pad_00[BATTLE_ACTION_PAD_00_BYTES];
@@ -1035,9 +1034,6 @@ FAKE_ALIAS_DECL(u16 g_BattlePendingSlotFlags);
 extern u16         g_BattleTurnPriorityMultipliers[BATTLE_TURN_PRIORITY_TIER_COUNT];
 /* D_801EAF88 */
 extern volatile u8 g_BattleLevelThresholds[BATTLE_SIDE_COUNT * BATTLE_LEVEL_THRESHOLD_COUNT];
-/* Enemy battler record base for both battle overlays. */
-/* D_801EB2E8 */
-FAKE_ALIAS_DECL(u8 g_BattleEnemies[BATTLE_ENEMIES_SPAN_BYTES]);
 /* The battler the running effect acts on: the pointer battle/battle/03 and the bmagic
  * overlays advance through the effect steps. It is a non-volatile view on
  * purpose: some retail stores rely on the plain form, for example the counter
