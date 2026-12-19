@@ -371,7 +371,7 @@ u8 g_AreaMountBoumoreRoutePoints[AREA099_ROUTEPOINTS_SIZE] ALIGNED(4) = {
 /* D_801F492C */
 PORT(const)
 Callback g_AreaMountBoumoreAreaScripts[AREA099_AREASCRIPTS_SIZE] ALIGNED(4) = {
-    (Callback)g_AreaMountBoumoreHeaderEntryBytes,
+    (Callback)Area_RefreshCameraOffsetZ,
     (Callback)Area_ResetCameraOffsetZ,
     (Callback)Area_StartTurnScript,
     (Callback)Area_RiseUpdate,
