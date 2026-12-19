@@ -26913,7 +26913,9 @@
         [2149527760,124,"Area_SetCellCodeFromFlags"]
       ],
       "id":"emi/world02/area099/13",
-      "imports":[],
+      "imports":[
+        [2149526536,"func_801F2C08"]
+      ],
       "load":2149526528,
       "module_id":151,
       "ptr_aliases":[],
