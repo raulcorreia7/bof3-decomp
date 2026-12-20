@@ -2,6 +2,7 @@
 #include "scena03_00.h"
 #include "common/palette_fades.h"
 #include "engine/game/00/game_00.h"
+#include "platform/seams.h"
 
 static void Scene_ArmBuildQuad(Scena03Quad* quad);
 
@@ -134,14 +135,16 @@ MATCH void Scene_BurstStart(void) {
     work->header.mode += 1;
 }
 
-#if !MATCHING
+enum {
+    SCENE_BURST_COUNT = 5
+};
+
 /* Five retail pointers occupy three velocity words and two arguments. Wider hosts store slot IDs. */
 PORT_HELPER static inline s32* Scene_BurstSlot(Actor* actor, u8 index) {
-    s32* slots[] = {&actor->vel.x, &actor->vel.y, &actor->vel.z, &actor->args[0], &actor->args[1]};
+    s32* slots[SCENE_BURST_COUNT] = {&actor->vel.x, &actor->vel.y, &actor->vel.z, &actor->args[0], &actor->args[1]};
 
     return slots[index];
 }
-#endif
 
 /* func_801F7E6C */
 MATCH void Scene_BurstSpawn(void) {
@@ -153,7 +156,7 @@ MATCH void Scene_BurstSpawn(void) {
     u8             slot;
 
     effects = (SpawnedActor**)&SELF(Actor)->vel.x;
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < SCENE_BURST_COUNT; i++) {
         slot = Actor_FindFreeSpawned();
         PORT(if (sizeof(void*) != 4) * Scene_BurstSlot(SELF(Actor), i) = slot;)
         if (slot != GAME_NONE) {
@@ -184,7 +187,7 @@ MATCH void Scene_BurstWait(void) {
     u8             i;
 
     effects = (SpawnedActor**)&SELF(Actor)->vel.x;
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < SCENE_BURST_COUNT; i++) {
         SpawnedActor* eff;
 
         PORT(s32 slot = sizeof(void*) == 4 ? 0 : *Scene_BurstSlot(SELF(Actor), i);)
