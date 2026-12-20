@@ -48,12 +48,26 @@ def setup_tree(
     source_path = tmp_path / "src/a.c"
     source_path.parent.mkdir(parents=True)
     source_path.write_text(source, encoding="utf-8")
-    (tmp_path / "include").mkdir()
+    header = tmp_path / "include/hooks/mods.h"
+    header.parent.mkdir(parents=True)
+    header.write_text(mod_hooks.C_BEGIN + mod_hooks.C_END, encoding="utf-8")
+    table = tmp_path / "config/hooks.toml"
+    table.parent.mkdir()
+    table.write_text(
+        '[[hook]]\nid = 2\nname = "REWARD_ITEM_COUNT"\nkind = "value"\n'
+        'api = "reward.item_count"\ntier = "stable"\nsince = 1\nargs = []\n',
+        encoding="utf-8",
+    )
     doc_path = tmp_path / "docs/mod-hooks.md"
     doc_path.parent.mkdir(parents=True)
-    doc_path.write_text(doc, encoding="utf-8")
+    doc_path.write_text(mod_hooks.MD_BEGIN + mod_hooks.MD_END + doc, encoding="utf-8")
     monkeypatch.setattr(mod_hooks, "ROOT", tmp_path)
     monkeypatch.setattr(mod_hooks, "DOC", doc_path)
+    monkeypatch.setattr(mod_hooks, "HEADER", header)
+    monkeypatch.setattr(mod_hooks, "ABI_HEADER", header.with_name("bof3_hook_abi.h"))
+    monkeypatch.setattr(mod_hooks, "TABLE", table)
+    for path, text in mod_hooks.generated().items():
+        path.write_text(text, encoding="utf-8")
     monkeypatch.setattr(sys, "argv", ["mod_hooks.py"])
 
 
