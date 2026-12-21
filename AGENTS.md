@@ -61,3 +61,14 @@ Commit changes first (the gate compares commits), then run:
 - Matching: [docs/matching.md](docs/matching.md)
 - Portability and seams: [docs/portability.md](docs/portability.md), [docs/seams.md](docs/seams.md)
 - Tool and gate index: [tools/README.md](tools/README.md)
+
+## Workspace and engineering rules
+
+- Work in your own topic branch and worktree; never edit a shared `main` or `enhanced` checkout
+  as a workspace. Keep `third_party/bof3-decomp` checkouts embedded in ports read-only.
+- Mods target Enhanced: base hook, widescreen, and mod seams on `enhanced`; keep retail game
+  fixes on `main` first and forward-merge `main` into `enhanced` before ports sync.
+- Keep boundaries explicit, interfaces shallow, and modules small and cohesive; make
+  subsystems composable and replaceable at named seams. Model lifecycle with explicit state
+  machines/data tables, validate extension points, and use simple domain names without
+  unnecessary `Bof3`/`BOF3_` prefixes. Test observable matching and behavior deterministically.
