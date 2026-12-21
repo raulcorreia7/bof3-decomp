@@ -1053,6 +1053,23 @@ MATCH void Battle_PartyRunHPChange(void) {
     (*g_BattlePartyHPChangeStepHandlers[SELF(PartyMember)->sub.sub_step])();
 }
 
+FIX_HELPER static inline void Battle_PartyApplyApChange(PartyMember* work) {
+    s32 next;
+
+    if ((work->u.turn.target_flags & (BATTLE_HIT_AP | BATTLE_HIT_AP_LANDED)) !=
+        (BATTLE_HIT_AP | BATTLE_HIT_AP_LANDED)) {
+        return;
+    }
+    /* ap_change is signed: negative heals, positive drains. */
+    next = (s32)work->chr.ap - (s32)work->u.turn.ap_change;
+    if (next < 0) {
+        next = 0;
+    } else if (next > (s32)work->chr.stats.max_ap) {
+        next = work->chr.stats.max_ap;
+    }
+    work->chr.ap = (u16)next;
+}
+
 /* func_801E1494 */
 MATCH void Battle_PartyApplyHPChange(void) {
     s16          value;
@@ -1068,7 +1085,7 @@ MATCH void Battle_PartyApplyHPChange(void) {
         work->chr.hp     = 0;
         Battle_PlayEffectSE(1);
     } else {
-        if (value >= 0) {
+        if (value >= 0 PORT(&&(value != 0 || work->u.turn.ap_change >= 0))) {
             Battle_PlayEffectSE(0);
         } else {
             SND_SEQueueSelection(EMI_SE_ID(SND_BANK_AREA, 6));
@@ -1087,6 +1104,7 @@ MATCH void Battle_PartyApplyHPChange(void) {
         work = g_Game.current;
     }
     if (work->u.turn.target_flags & BATTLE_HIT_AP) {
+        PORT(Battle_PartyApplyApChange(work));
         Battle_QueueActionEffect(work->u.turn.ap_change, SELF(PartyMember)->slot);
     }
     Battle_StepActorAnim();
