@@ -41,7 +41,6 @@ all 428 code images compile to the retail bytes (`TARGET_PSX=1`) and build as po
   and verify 428/428 PS1 matching (`MATCHING=1`) plus native/parity tests (`!MATCHING`).
 
 ## Git and pull requests
-## Git and pull requests
 
 - Public repository: land all changes through pull requests. Never push directly to `main`, and
   never amend, force-push, rebase, or stash.
