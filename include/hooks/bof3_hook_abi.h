@@ -29,7 +29,7 @@ extern "C" {
   #define BOF3_HOOK_MAX_ARGS         8u
 
     /* Generated descriptor count by tools/checks/mod_hooks.py --write. */
-  #define BOF3_HOOK_DESCRIPTOR_COUNT 231u
+  #define BOF3_HOOK_DESCRIPTOR_COUNT 234u
 /* End of generated descriptor count. */
 
 /* The three minimal Inversion-of-Control hook primitives. */
@@ -342,6 +342,9 @@ MOD_HELPER static inline const Bof3HookDescriptor* Bof3Hook_GetDescriptors(size_
     {43u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 2u, HOOK_FLAG_VALUE, 0, 0, "MASTER_LEVELS", "party.master_levels", NULL},
     {47u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_VALUE, 0, 0, "DESERT_WATER", "field.desert_water", NULL},
     {48u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 1u, HOOK_FLAG_VALUE | HOOK_FLAG_HAS_RANGE, 0, 1, "FISHING_LURE_KEEP", "minigame.fishing_lure_keep", NULL},
+    {49u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 3u, HOOK_FLAG_VALUE, 0, 0, "ENEMY_LEVEL", "battle.enemy_level", NULL},
+    {50u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 6u, HOOK_FLAG_VALUE, 0, 0, "ENEMY_STAT", "battle.enemy_stat", NULL},
+    {51u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 4u, HOOK_FLAG_VALUE, 0, 0, "ENEMY_EXP", "battle.enemy_exp", NULL},
     {72u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 1u, HOOK_FLAG_VALUE | HOOK_FLAG_HAS_RANGE, 0, 1, "PREEMPTIVE_TURN", "battle.preemptive_turn", NULL},
     {73u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 1u, HOOK_FLAG_VALUE | HOOK_FLAG_HAS_RANGE, 0, 1, "STATUS_RECOVERY", "battle.status_recovery", NULL},
     {96u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 1u, HOOK_FLAG_VALUE | HOOK_FLAG_HAS_RANGE, 0, 3, "ENEMY_ACTION", "battle.enemy_action", NULL},
@@ -412,7 +415,7 @@ MOD_HELPER static inline const Bof3HookDescriptor* Bof3Hook_GetDescriptors(size_
     {7u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_CAP, 0, 0, "STACK", "cap.stack", "stack"},
     {8u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_CAP, 0, 0, "ENEMY_LEVEL", "cap.enemy_level", "enemy_level"},
     {0u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_FIX, 0, 0, "ITEM_ROLLBACK", "fixes.item_rollback", NULL},
-    /* Total: 231 descriptors. */
+    /* Total: 234 descriptors. */
     /* End of the generated hook descriptors. */
     };
     /* clang-format on */

@@ -74,8 +74,10 @@ MATCH void Battle_LoadEnemyBattler(u8 slot, u8 enemy_index) {
     g_BattleEnemyBattlers[slot].choice_ai            = ENCOUNTER_ENEMIES[enemy_index].choice_ai;
     g_BattleEnemyBattlers[slot].event_flags          = ENCOUNTER_ENEMIES[enemy_index].event_flags;
     g_BattleEnemyBattlers[slot].zenny                = ENCOUNTER_ENEMIES[enemy_index].zenny;
-    g_BattleEnemyBattlers[slot].exp                  = ENCOUNTER_ENEMIES[enemy_index].exp;
-    g_BattleEnemyBattlers[slot].level                = ENCOUNTER_ENEMIES[enemy_index].level;
+    g_BattleEnemyBattlers[slot].exp = HOOK_VALUE(HOOK_ENEMY_EXP, ENCOUNTER_ENEMIES[enemy_index].exp, slot, enemy_index,
+                                                 ENCOUNTER_ENEMIES[enemy_index].level, g_GameArea.area_id);
+    g_BattleEnemyBattlers[slot].level =
+        HOOK_VALUE(HOOK_ENEMY_LEVEL, ENCOUNTER_ENEMIES[enemy_index].level, slot, enemy_index, g_GameArea.area_id);
 
     for (i = 0; i < ENEMY_SKILL_COUNT; i++) {
         g_BattleEnemyBattlers[slot].skills[i] = ENCOUNTER_ENEMIES[enemy_index].initial_skills[i];
@@ -85,12 +87,24 @@ MATCH void Battle_LoadEnemyBattler(u8 slot, u8 enemy_index) {
     g_BattleEnemyBattlers[slot].drops[0] = ENCOUNTER_ENEMIES[enemy_index].drops[0];
     g_BattleEnemyBattlers[slot].drops[1] = ENCOUNTER_ENEMIES[enemy_index].drops[1];
 
-    g_BattleEnemyBattlers[slot].hp = g_BattleEnemyBattlers[slot].base.max_hp = ENCOUNTER_ENEMIES[enemy_index].hp;
-    g_BattleEnemyBattlers[slot].ap = g_BattleEnemyBattlers[slot].base.max_ap = ENCOUNTER_ENEMIES[enemy_index].ap;
-    g_BattleEnemyBattlers[slot].base.power                                   = ENCOUNTER_ENEMIES[enemy_index].power;
-    g_BattleEnemyBattlers[slot].base.defense                                 = ENCOUNTER_ENEMIES[enemy_index].defense;
-    g_BattleEnemyBattlers[slot].base.agility                                 = ENCOUNTER_ENEMIES[enemy_index].agility;
-    g_BattleEnemyBattlers[slot].base.intelligence = ENCOUNTER_ENEMIES[enemy_index].intelligence;
+    g_BattleEnemyBattlers[slot].hp = g_BattleEnemyBattlers[slot].base.max_hp =
+        HOOK_VALUE(HOOK_ENEMY_STAT, ENCOUNTER_ENEMIES[enemy_index].hp, slot, enemy_index, STAT_HP,
+                   g_BattleEnemyBattlers[slot].level, ENCOUNTER_ENEMIES[enemy_index].level, g_GameArea.area_id);
+    g_BattleEnemyBattlers[slot].ap = g_BattleEnemyBattlers[slot].base.max_ap =
+        HOOK_VALUE(HOOK_ENEMY_STAT, ENCOUNTER_ENEMIES[enemy_index].ap, slot, enemy_index, STAT_AP,
+                   g_BattleEnemyBattlers[slot].level, ENCOUNTER_ENEMIES[enemy_index].level, g_GameArea.area_id);
+    g_BattleEnemyBattlers[slot].base.power =
+        HOOK_VALUE(HOOK_ENEMY_STAT, ENCOUNTER_ENEMIES[enemy_index].power, slot, enemy_index, STAT_POWER,
+                   g_BattleEnemyBattlers[slot].level, ENCOUNTER_ENEMIES[enemy_index].level, g_GameArea.area_id);
+    g_BattleEnemyBattlers[slot].base.defense =
+        HOOK_VALUE(HOOK_ENEMY_STAT, ENCOUNTER_ENEMIES[enemy_index].defense, slot, enemy_index, STAT_DEFENSE,
+                   g_BattleEnemyBattlers[slot].level, ENCOUNTER_ENEMIES[enemy_index].level, g_GameArea.area_id);
+    g_BattleEnemyBattlers[slot].base.agility =
+        HOOK_VALUE(HOOK_ENEMY_STAT, ENCOUNTER_ENEMIES[enemy_index].agility, slot, enemy_index, STAT_AGILITY,
+                   g_BattleEnemyBattlers[slot].level, ENCOUNTER_ENEMIES[enemy_index].level, g_GameArea.area_id);
+    g_BattleEnemyBattlers[slot].base.intelligence =
+        HOOK_VALUE(HOOK_ENEMY_STAT, ENCOUNTER_ENEMIES[enemy_index].intelligence, slot, enemy_index, STAT_INTELLIGENCE,
+                   g_BattleEnemyBattlers[slot].level, ENCOUNTER_ENEMIES[enemy_index].level, g_GameArea.area_id);
     g_BattleEnemyBattlers[slot].base.resistances[RES_INDEX_FIRE] =
         ENCOUNTER_ENEMIES[enemy_index].resistances[RES_INDEX_FIRE];
     g_BattleEnemyBattlers[slot].base.resistances[RES_INDEX_FROST] =
