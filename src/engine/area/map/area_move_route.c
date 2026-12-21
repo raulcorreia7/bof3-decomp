@@ -1,5 +1,6 @@
 /* The actor route move and the walk steps around it. */
 #include "engine/game/00/game_00.h"
+#include "platform/seams.h"
 
 /* Per-area route-point counts; AreaLoad stores no count, so the native port bounds the selector. */
 PORT_HELPER static inline u8 Area_SafeRoutePointSelector(u16 area, u8 selector) {
@@ -282,8 +283,7 @@ MATCH bool Area_StepActorWalk(s32 ease_in, s32 distance) {
             ((pos_y = SELF(Actor)->pos.y.fixed, (((pos_y ^ (pos_y + delta)) & 0x8000)) != 0))) {
             Actor_StartSlopeTurnRamp(g_CurrentActor, SELF(Actor)->direction & 0x7);
         }
-        index = (s8)slot;
-        PORT(if (index < 0 || index >= ACTOR_TURN_RAMP_COUNT) { index = ACTOR_TURN_RAMP_COUNT - 1; })
+        index = Psx_TurnRampSlot((s8)slot, ACTOR_TURN_RAMP_COUNT);
         old_a = g_ActorTurnRamps[index].frames_xy;
         if (old_a != 0) {
             g_ActorTurnRamps[index].frames_xy = old_a - 1;

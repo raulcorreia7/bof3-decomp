@@ -1,5 +1,6 @@
 /* area111: one source file; the bytes show no boundary inside this image. */
 #include "area111_13.h"
+#include "platform/seams.h"
 
 static void Area_RingGrowDraw(void* position, s32 radius1, s32 radius2);
 
@@ -271,9 +272,8 @@ MATCH void Area_RelayPlatformSetMemberBit(void) {
 
 /* func_801F3790 */
 MATCH void Area_RelayPlatformWaitMemberBit(void) {
-    u32 slot = ((u32)((g_CurrentActor - g_PartyActors) * 8)) >> 3;
+    u32 slot = Psx_TurnRampSlotU32(((u32)((g_CurrentActor - g_PartyActors) * 8)) >> 3, PARTY_ACTOR_COUNT + 1);
 
-    PORT(if (slot >= PARTY_ACTOR_COUNT) { slot = PARTY_ACTOR_COUNT; })
     if (g_ScriptVars[3] != (16 << slot)) {
         g_ScriptState->cursor -= 2;
     }
@@ -318,14 +318,8 @@ MATCH void Area_RelayPlatformAttachAhead(void) {
     u8  party;
     u16 cursor;
 
-    y = (COORD_INT(g_PartyActors[PORT(LOBU(SELF(Actor)->args[0]) >= PARTY_ACTOR_COUNT ? 0 :) LOBU(SELF(Actor)->args[0])]
-                       .pos.y) -
-         177) /
-        2;
-    x = (COORD_INT(g_PartyActors[PORT(LOBU(SELF(Actor)->args[0]) >= PARTY_ACTOR_COUNT ? 0 :) LOBU(SELF(Actor)->args[0])]
-                       .pos.x) -
-         11) /
-        2;
+    y = (COORD_INT(g_PartyActors[Psx_PartyActorSlot(LOBU(SELF(Actor)->args[0]), PARTY_ACTOR_COUNT)].pos.y) - 177) / 2;
+    x = (COORD_INT(g_PartyActors[Psx_PartyActorSlot(LOBU(SELF(Actor)->args[0]), PARTY_ACTOR_COUNT)].pos.x) - 11) / 2;
     facing = SELF(Actor)->direction & 7;
     x += g_FacingCellSteps[facing].x;
     y += g_FacingCellSteps[facing].y;
@@ -407,11 +401,9 @@ MATCH void Area_RelayPlatformSlideToTarget(void) {
     s32   frames;
     u8    facing;
 
-    target_x.fixed =
-        g_PartyActors[PORT((u32)SELF(Actor)->args[0] >= PARTY_ACTOR_COUNT ? 0 :) SELF(Actor)->args[0]].pos.x.fixed;
-    target_y.fixed =
-        g_PartyActors[PORT((u32)SELF(Actor)->args[0] >= PARTY_ACTOR_COUNT ? 0 :) SELF(Actor)->args[0]].pos.y.fixed;
-    facing = SELF(Actor)->direction & 7;
+    target_x.fixed = g_PartyActors[Psx_PartyActorSlot(SELF(Actor)->args[0], PARTY_ACTOR_COUNT)].pos.x.fixed;
+    target_y.fixed = g_PartyActors[Psx_PartyActorSlot(SELF(Actor)->args[0], PARTY_ACTOR_COUNT)].pos.y.fixed;
+    facing         = SELF(Actor)->direction & 7;
     /* The facing step bytes count half cells. */
     COORD_INT(target_x) += g_FacingCellSteps[facing].x << 1;
     COORD_INT(target_y) += g_FacingCellSteps[facing].y << 1;
@@ -570,10 +562,10 @@ MATCH static void Area_RelayPlatformArmEvent(s32 direction) {
     }
 
     selection -= 1;
-    g_SaveData.scene_event.selection                                                  = selection;
-    g_SaveData.scene_event.mode                                                       = 0x11;
-    g_SaveData.scene_event.step                                                       = direction;
-    g_PartyActors[PORT((u8)selection >= PARTY_ACTOR_COUNT ? 0 :) selection].direction = direction;
+    g_SaveData.scene_event.selection                                          = selection;
+    g_SaveData.scene_event.mode                                               = 0x11;
+    g_SaveData.scene_event.step                                               = direction;
+    g_PartyActors[Psx_PartyActorSlot(selection, PARTY_ACTOR_COUNT)].direction = direction;
     Game_SetScriptActive();
 }
 
