@@ -12,7 +12,7 @@ MATCH void Char_ApplyMaster(Character* character) {
         return;
     }
     pc = HOOK_ROW(HOOK_ROW_MASTER_MODIFIERS,
-                  HOOK_TABLE_PTR(u8, master_modifiers, g_CharMasterModifiers)[character->master_id],
+                  ((u8**)HOOK_TABLE_BASE(master_modifiers, g_CharMasterModifiers))[character->master_id],
                   character->master_id);
     if (pc == NULL) {
         return;
