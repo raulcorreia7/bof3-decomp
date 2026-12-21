@@ -1012,7 +1012,7 @@ FIX_HELPER static inline bool Battle_EnemyTurnRegenHeals(void) {
     return g_BattleCurrentEnemy->turn.hp_change == 0 && g_BattleCurrentEnemy->turn.ap_change < 0;
 }
 
-FIX_HELPER static inline void Battle_EnemyApplyApChange(EnemyBattler* enemy) {
+FIX_HELPER static inline void Battle_EnemyApplyAPChange(EnemyBattler* enemy) {
     s32 next;
 
     if ((enemy->turn.target_flags & (BATTLE_HIT_AP | BATTLE_HIT_AP_LANDED)) != (BATTLE_HIT_AP | BATTLE_HIT_AP_LANDED)) {
@@ -1052,7 +1052,7 @@ MATCH void Battle_EnemyApplyHPChange(void) {
     if ((g_BattleCurrentEnemy->turn.target_flags & BATTLE_HIT_HP) != 0) {
         Battle_QueueAction(g_BattleCurrentEnemy->turn.hp_change, SELF(PartyMember)->slot);
     }
-    PORT(Battle_EnemyApplyApChange(g_BattleCurrentEnemy));
+    PORT(Battle_EnemyApplyAPChange(g_BattleCurrentEnemy));
     Battle_IsEnemyBlocked();
     SELF(PartyMember)->sub.sub_step = SELF(PartyMember)->sub.sub_step + 1;
 }

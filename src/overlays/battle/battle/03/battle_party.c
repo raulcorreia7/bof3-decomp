@@ -1053,7 +1053,7 @@ MATCH void Battle_PartyRunHPChange(void) {
     (*g_BattlePartyHPChangeStepHandlers[SELF(PartyMember)->sub.sub_step])();
 }
 
-FIX_HELPER static inline void Battle_PartyApplyApChange(PartyMember* work) {
+FIX_HELPER static inline void Battle_PartyApplyAPChange(PartyMember* work) {
     s32 next;
 
     if ((work->u.turn.target_flags & (BATTLE_HIT_AP | BATTLE_HIT_AP_LANDED)) !=
@@ -1104,7 +1104,7 @@ MATCH void Battle_PartyApplyHPChange(void) {
         work = g_Game.current;
     }
     if (work->u.turn.target_flags & BATTLE_HIT_AP) {
-        PORT(Battle_PartyApplyApChange(work));
+        PORT(Battle_PartyApplyAPChange(work));
         Battle_QueueActionEffect(work->u.turn.ap_change, SELF(PartyMember)->slot);
     }
     Battle_StepActorAnim();
