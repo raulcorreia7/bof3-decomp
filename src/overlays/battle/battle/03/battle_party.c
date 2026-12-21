@@ -1061,13 +1061,13 @@ FIX_HELPER static inline void Battle_PartyApplyAPChange(PartyMember* work) {
         return;
     }
     /* ap_change is signed: negative heals, positive drains. */
-    next = (s32)work->chr.ap - (s32)work->u.turn.ap_change;
+    next = work->chr.ap - work->u.turn.ap_change;
     if (next < 0) {
         next = 0;
-    } else if (next > (s32)work->chr.stats.max_ap) {
+    } else if (next > work->chr.stats.max_ap) {
         next = work->chr.stats.max_ap;
     }
-    work->chr.ap = (u16)next;
+    work->chr.ap = next;
 }
 
 /* func_801E1494 */

@@ -1019,13 +1019,13 @@ FIX_HELPER static inline void Battle_EnemyApplyAPChange(EnemyBattler* enemy) {
         return;
     }
     /* ap_change is signed: negative heals, positive drains. */
-    next = (s32)enemy->ap - (s32)enemy->turn.ap_change;
+    next = enemy->ap - enemy->turn.ap_change;
     if (next < 0) {
         next = 0;
-    } else if (next > (s32)enemy->stats.max_ap) {
+    } else if (next > enemy->stats.max_ap) {
         next = enemy->stats.max_ap;
     }
-    enemy->ap = (u16)next;
+    enemy->ap = next;
     Battle_QueueActionEffect(enemy->turn.ap_change, SELF(PartyMember)->slot);
 }
 

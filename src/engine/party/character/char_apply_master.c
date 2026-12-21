@@ -4,16 +4,16 @@
 
 /* func_801648A0 */
 MATCH void Char_ApplyMaster(Character* character) {
-    u8* pc;
-    u8* val;
-    u8  op;
+    const u8* pc;
+    const u8* val;
+    u8        op;
 
     if (character->master_id == GAME_NONE) {
         return;
     }
-    pc = (u8*)HOOK_ROW(HOOK_ROW_MASTER_MODIFIERS,
-                       ((u8**)HOOK_TABLE_BASE(master_modifiers, g_CharMasterModifiers))[character->master_id],
-                       character->master_id);
+    pc = HOOK_ROW(HOOK_ROW_MASTER_MODIFIERS,
+                  HOOK_TABLE_PTR(u8, master_modifiers, g_CharMasterModifiers)[character->master_id],
+                  character->master_id);
     if (pc == NULL) {
         return;
     }
