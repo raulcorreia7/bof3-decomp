@@ -34,6 +34,13 @@ all 428 code images compile to the retail bytes (`TARGET_PSX=1`) and build as po
   invariant means in game-domain terms (and **why** when non-obvious); never restate **how** the
   code executes line by line.
 
+## Bug fixes (Boy Scout Rule)
+
+- When fixing a bug or issue in decomp, search the game code and engine for the same pattern or
+  root cause and fix every affected occurrence systematically. Add or keep regression coverage,
+  and verify 428/428 PS1 matching (`MATCHING=1`) plus native/parity tests (`!MATCHING`).
+
+## Git and pull requests
 ## Git and pull requests
 
 - Public repository: land all changes through pull requests. Never push directly to `main`, and
