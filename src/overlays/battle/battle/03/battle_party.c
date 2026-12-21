@@ -1053,7 +1053,7 @@ MATCH void Battle_PartyRunHPChange(void) {
     (*g_BattlePartyHPChangeStepHandlers[SELF(PartyMember)->sub.sub_step])();
 }
 
-FIX_HELPER static inline void Battle_PartyApplyApChange(PartyMember* work) {
+FIX_HELPER static inline void Battle_PartyApplyAPChange(PartyMember* work) {
     s32 next;
 
     if ((work->u.turn.target_flags & (BATTLE_HIT_AP | BATTLE_HIT_AP_LANDED)) !=
@@ -1061,13 +1061,13 @@ FIX_HELPER static inline void Battle_PartyApplyApChange(PartyMember* work) {
         return;
     }
     /* ap_change is signed: negative heals, positive drains. */
-    next = (s32)work->chr.ap - (s32)work->u.turn.ap_change;
+    next = work->chr.ap - work->u.turn.ap_change;
     if (next < 0) {
         next = 0;
-    } else if (next > (s32)work->chr.stats.max_ap) {
+    } else if (next > work->chr.stats.max_ap) {
         next = work->chr.stats.max_ap;
     }
-    work->chr.ap = (u16)next;
+    work->chr.ap = next;
 }
 
 /* func_801E1494 */
@@ -1104,7 +1104,7 @@ MATCH void Battle_PartyApplyHPChange(void) {
         work = g_Game.current;
     }
     if (work->u.turn.target_flags & BATTLE_HIT_AP) {
-        PORT(Battle_PartyApplyApChange(work));
+        PORT(Battle_PartyApplyAPChange(work));
         Battle_QueueActionEffect(work->u.turn.ap_change, SELF(PartyMember)->slot);
     }
     Battle_StepActorAnim();
