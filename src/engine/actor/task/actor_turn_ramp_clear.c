@@ -6,7 +6,8 @@
 MATCH void Actor_TurnRampClear(s32 index) {
     s32 slot;
 
-    slot                             = index & BYTE_MASK;
+    slot = index & BYTE_MASK;
+    PORT(if (slot >= ACTOR_TURN_RAMP_COUNT) { slot = ACTOR_TURN_RAMP_COUNT - 1; })
     g_ActorTurnRamps[slot].frames_xy = 0;
     g_ActorTurnRamps[slot].frames_z  = 0;
     g_ActorTurnRamps[slot].unk_03    = 0;

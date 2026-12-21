@@ -35,13 +35,13 @@ MATCH void Actor_SpawnPartyFromDefRow(u8* record) {
 
     script = record;
     off    = script[9] * sizeof(AreaDefRow);
-    SELF_SET(&g_PartyActors[script[0xB]]);
-    g_CurrentActor         = &g_PartyActors[script[0xB]];
+    SELF_SET(&g_PartyActors[PORT(script[0xB] >= PARTY_ACTOR_COUNT ? 0 :) script[0xB]]);
+    g_CurrentActor         = &g_PartyActors[PORT(script[0xB] >= PARTY_ACTOR_COUNT ? 0 :) script[0xB]];
     src                    = (u8*)((AreaLoad*)g_AreaLoads[g_GameArea.area_id])->def_rows + off;
     SELF(Actor)->direction = script[0] & 0xF;
 
     Actor_ResetMotion();
-    Actor_TurnRampClear(script[0xB]);
+    Actor_TurnRampClear(PORT(script[0xB] >= PARTY_ACTOR_COUNT ? 0 :) script[0xB]);
     SYS_InitScratchpad(src);
 
     x    = TO_COORD(script[2]);
@@ -70,15 +70,16 @@ MATCH void Actor_SpawnPartyFromDefRow(u8* record) {
     tail->args[0]            = 0;
     tail->voice_flags.raw    = shared[2];
 
-    index                                   = data->index;
-    entry                                   = &g_PartyActors[index];
-    entry->best_dist_sq                     = 0;
-    entry->walk_dest_y                      = 0;
-    g_PartyActors[index].walk_dest_x        = 0;
-    g_PartyActors[data->index].script_index = data->script_index;
-    g_PartyActors[data->index].move_mode    = data->move_mode;
-    g_PartyActors[data->index].message_id   = (data->message_id_lo | (data->message_id_hi << 8));
-    g_PartyActors[data->index].action_index = 0x7F;
+    index               = data->index;
+    entry               = &g_PartyActors[PORT(index >= PARTY_ACTOR_COUNT ? 0 :) index];
+    entry->best_dist_sq = 0;
+    entry->walk_dest_y  = 0;
+    g_PartyActors[PORT(index >= PARTY_ACTOR_COUNT ? 0 :) index].walk_dest_x              = 0;
+    g_PartyActors[PORT(data->index >= PARTY_ACTOR_COUNT ? 0 :) data->index].script_index = data->script_index;
+    g_PartyActors[PORT(data->index >= PARTY_ACTOR_COUNT ? 0 :) data->index].move_mode    = data->move_mode;
+    g_PartyActors[PORT(data->index >= PARTY_ACTOR_COUNT ? 0 :) data->index].message_id =
+        (data->message_id_lo | (data->message_id_hi << 8));
+    g_PartyActors[PORT(data->index >= PARTY_ACTOR_COUNT ? 0 :) data->index].action_index = 0x7F;
 
     Actor_SetOptionFlags((u8*)data + 8);
     SELF(Actor)->tint.delta.r   = -0x80;

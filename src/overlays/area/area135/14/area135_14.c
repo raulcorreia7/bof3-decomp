@@ -35,9 +35,9 @@ MATCH void Area_BlackShipBeamStart(void) {
     Actor* actor;
     uptr   value;
 
-    actor                    = SELF(Actor);
-    value                    = g_PartyActors[actor->args[0]].range_54.raw;
-    actor->timer             = 0;
+    actor        = SELF(Actor);
+    value        = g_PartyActors[PORT((u32)actor->args[0] >= PARTY_ACTOR_COUNT ? 0 :) actor->args[0]].range_54.raw;
+    actor->timer = 0;
     actor->range_54.raw      = value;
     SELF(Actor)->header.mode = 1;
 }
@@ -57,7 +57,7 @@ MATCH void Area_BlackShipBeamDraw(void) {
     s16       shade;
 
     work    = SELF(Actor);
-    adopted = &g_PartyActors[work->args[0]];
+    adopted = &g_PartyActors[PORT((u32)work->args[0] >= PARTY_ACTOR_COUNT ? 0 :) work->args[0]];
 
     COORD3_COPY(work->pos, adopted->pos);
     SELF_SET(adopted);
