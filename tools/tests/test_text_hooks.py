@@ -84,7 +84,7 @@ static int test_HOOK_TEXT_DRAW(int x, int y, int glyph, int style, int palette, 
     return glyph != 'B' && glyph != STRING_SPACE;
 }
 
-#include "engine/ui/message/ui_message_get_text.c"
+#include "engine/ui/message/ui_message.c"
 #include "engine/ui/text/ui_text_draw.c"
 #include "engine/ui/text/ui_window_line.c"
 
@@ -118,6 +118,9 @@ def test_text_hooks_preserve_script_and_apply_layout_to_fallback(
             "cc",
             "-std=gnu90",
             "-O1",
+            "-ffunction-sections",
+            "-fdata-sections",
+            "-Wl,--gc-sections",
             "-D_LANGUAGE_C",
             "-DLANGUAGE_C",
             "-DTARGET_PSX=0",
