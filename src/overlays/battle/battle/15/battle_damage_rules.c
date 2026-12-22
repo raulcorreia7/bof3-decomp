@@ -1,6 +1,7 @@
 /* The damage rules: action damage, resistances, heals, and the status add and cure. */
 #include "battle_15.h"
 #include "hooks/mods.h"
+#include "platform/seams.h"
 
 static s16  Battle_GetElementDamage(u8 battler_index, u16 element_mask);
 static bool Battle_LacksAccessory(s32 battler_index, s32 compare_value);
@@ -341,7 +342,8 @@ MATCH static bool Battle_LacksAccessory(s32 battler_index, s32 compare_value) {
         entry = HOOK_SELECT((u8*)(g_Game.current), HOOK_FIX(HOOK_FIX_STATUS_IMMUNITY_OWNER)
                                                        ? (u8*)(&g_Game.members[battler_index & BYTE_MASK])
                                                        : (u8*)(g_Game.current));
-        if (*(entry + 0x86) == compare_byte || *(entry + 0x87) == compare_byte) {
+        if (SEAM_EXPR(*(entry + 0x86), ((PartyMember*)entry)->chr.equip.accessories[0]) == compare_byte ||
+            SEAM_EXPR(*(entry + 0x87), ((PartyMember*)entry)->chr.equip.accessories[1]) == compare_byte) {
             return false;
         }
     }
@@ -350,12 +352,14 @@ MATCH static bool Battle_LacksAccessory(s32 battler_index, s32 compare_value) {
 
 /* func_800A3688 */
 MATCH static s32 Battle_LacksArmor(s32 battler_index, s32 compare_value) {
-    return Battle_CompareStatusByte(battler_index, compare_value, 0x85);
+    return SEAM_EXPR(Battle_CompareStatusByte(battler_index, compare_value, 0x85),
+                     Seam_CompareEquipByte(battler_index, g_Game.current->chr.equip.armor, compare_value));
 }
 
 /* func_800A36BC */
 MATCH static u8 Battle_LacksHelmet(s32 battler_index, s32 compare_value) {
-    return Battle_CompareStatusByte(battler_index, compare_value, 0x84);
+    return SEAM_EXPR(Battle_CompareStatusByte(battler_index, compare_value, 0x84),
+                     Seam_CompareEquipByte(battler_index, g_Game.current->chr.equip.helmet, compare_value));
 }
 
 /* Non-volatile scratchpad work cell (0x1F800044), read/saved/restored around

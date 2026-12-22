@@ -290,7 +290,7 @@ MATCH void Shop_BuyChooseItem(void) {
         g_ShopItemPrice    = HOOK_VALUE(
             HOOK_PRICE_BUY, Shop_ApplyPercent(Item_GetPrice(g_ShopItemCategory, g_ShopItemId), g_ShopPricePercent),
             g_ShopItemCategory, g_ShopItemId);
-        g_ShopItemCountMax = Psx_SafeShopCountMax(g_SaveData.zenny, g_ShopItemPrice, HOOK_CAP(stack, ITEM_STACK_MAX));
+        g_ShopItemCountMax = Seam_SafeShopCountMax(g_SaveData.zenny, g_ShopItemPrice, HOOK_CAP(stack, ITEM_STACK_MAX));
         held = Item_Count(g_ShopItemCategory, g_ShopItemId, 0) + Item_Count(g_ShopItemCategory, g_ShopItemId, 1);
         HOOK_SHOP_CLAMP_BUY_COUNT(held, g_ShopItemCount, g_ShopItemCountMax);
         if (g_SaveData.zenny >= (u32)g_ShopItemPrice) {
