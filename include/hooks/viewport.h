@@ -68,13 +68,14 @@ SEAM_HELPER static inline s32 DecompWs_MaxMargin(s32 left, s32 right, s32 width)
   #define DECOMP_WS_MAX_MARGIN() DecompWs_MaxMargin(HOOK_VIEWPORT_LEFT(), HOOK_VIEWPORT_RIGHT(), SCREEN_WIDTH)
 
   #ifndef DECOMP_WS_RING_INSET
-/* The ring expands symmetrically by one cell per 20 pixels of extra margin. */
+/* Expand the ring symmetrically so rotated wide and ultrawide cameras cover
+ * visible corner cells. */
 SEAM_HELPER static inline s32 DecompWs_RingInset(s32 inset, s32 margin) {
     s32 cells;
     if (margin <= 0) {
         return inset;
     }
-    cells = (margin + 19) / 20;
+    cells = (margin + 127) / 20;
     return inset > cells ? inset - cells : 0;
 }
 
@@ -111,10 +112,11 @@ SEAM_HELPER static inline int DecompWs_OutsideX(s32 x, s32 pad_l, s32 pad_r, s32
     return x < left - pad_l || x > right + pad_r;
 }
 
-/* Allow a projected far corner to cross the edge before its cell anchor.
- * Keep the original inclusive 50-pixel padding at native width. */
+/* Allow a projected far corner to cross the edge before its cell anchor, scaling
+ * horizontal padding for wide and ultrawide cameras. Keep the original inclusive
+ * 50-pixel padding at native width. */
 SEAM_HELPER static inline int DecompWs_OutsideCell(s32 x, s32 left, s32 right, s32 width) {
-    s32 pad = (left < 0 || right > width) ? 97 : 50;
+    s32 pad = (left < 0 || right > width) ? (160 + DecompWs_MaxMargin(left, right, width) / 4) : 50;
     return DecompWs_OutsideX(x, pad, pad, left, right);
 }
 
@@ -125,8 +127,15 @@ SEAM_HELPER static inline int DecompWs_OutsideCell(s32 x, s32 left, s32 right, s
   #define DECOMP_WS_PART_VISIBLE_X(sx, pad, limit)                                               \
       (!DecompWs_OutsideX((s16)(sx), (pad), (pad), HOOK_VIEWPORT_LEFT(), HOOK_VIEWPORT_RIGHT()))
 
-  #define DECOMP_WS_SCENE_CULL_X(sx)                                                        \
-      DecompWs_OutsideX((s16)(sx), 0x3C, 0x3C, HOOK_VIEWPORT_LEFT(), HOOK_VIEWPORT_RIGHT())
+/* Expand horizontal scene-part cull padding when widescreen is active. Keep
+ * the original 0x3C padding at native width. */
+SEAM_HELPER static inline int DecompWs_OutsideScene(s32 x, s32 left, s32 right, s32 width) {
+    s32 pad = (left < 0 || right > width) ? 0xA0 : 0x3C;
+    return DecompWs_OutsideX(x, pad, pad, left, right);
+}
+
+  #define DECOMP_WS_SCENE_CULL_X(sx)                                                              \
+      DecompWs_OutsideScene((s16)(sx), HOOK_VIEWPORT_LEFT(), HOOK_VIEWPORT_RIGHT(), SCREEN_WIDTH)
 
     /* Keep the gameplay flag tied to retail bounds, even for actors drawn in the margins. */
   #define DECOMP_WS_CULL(actor, off_actor, sx, sy, pad_r, pad_l, pad_b, pad_t)                \
