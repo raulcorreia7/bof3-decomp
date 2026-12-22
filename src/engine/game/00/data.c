@@ -11,13 +11,11 @@
 #undef g_Abilities
 #undef g_GameShopStock
 #undef g_LevelGrowth
-#if HOOK_TABLE_BASE_ENABLED
-  #undef g_WorldMapRegions
-  #undef g_ScenarioHandlers
-  #undef g_WorldMapBattlefields
-  #undef g_WorldMapDestinations
-  #undef s_EncounterSpawnOffsets
-#endif
+#undef g_WorldMapRegions
+#undef g_ScenarioHandlers
+#undef g_WorldMapBattlefields
+#undef g_WorldMapDestinations
+#undef s_EncounterSpawnOffsets
 
 /* Game front-end data, 0x801C7AC0..0x801CD958, in retail order. */
 

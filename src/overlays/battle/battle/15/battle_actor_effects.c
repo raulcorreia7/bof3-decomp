@@ -293,9 +293,7 @@ Callback g_BattleOverlayActorModeHandlers[BATTLE_OVERLAY_ACTOR_MODE_COUNT] = {Ba
 PORT(const)
 Callback g_BattleUpdateAfterimageModeHandlers[BATTLE_AFTERIMAGE_MODE_COUNT] = {Battle_AfterimageStart,
                                                                                Effect_ShakeScreen};
-#if HOOK_TABLE_BASE_ENABLED
-  #undef g_BattleLearnOdds
-#endif
+#undef g_BattleLearnOdds
 /* D_800B50DC */
 u8 g_BattleLearnOdds[BATTLE_LEARN_ODDS_COUNT] = {
     0x01, 0x02, 0x04, 0x08, 0x0C, 0x10, 0x18, 0x30, 0x01, 0x02, 0x03, 0x06, 0x08, 0x0C, 0x12, 0x24,

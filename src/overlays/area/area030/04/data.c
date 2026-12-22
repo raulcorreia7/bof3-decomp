@@ -1,10 +1,8 @@
 #include "area030_04.h"
 
-#if HOOK_TABLE_BASE_ENABLED
-  #undef g_FishingRods
-  #undef g_FishingLures
-  #undef g_FishingSpecies
-#endif
+#undef g_FishingRods
+#undef g_FishingLures
+#undef g_FishingSpecies
 
 #define FISHING_CASTING_LABEL_BYTES         12
 #define FISHING_SET_ROD_LABEL_BYTES         20

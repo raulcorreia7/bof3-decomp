@@ -9,9 +9,7 @@
 #include "slus/data.h"
 #include "sys/loader_tail.h"
 
-#if HOOK_TABLE_BASE_ENABLED
-  #undef g_AreaMusicChoices
-#endif
+#undef g_AreaMusicChoices
 
 /* Route, step and lookup tables of the resident executable. */
 
