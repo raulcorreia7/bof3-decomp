@@ -16,7 +16,19 @@
  */
 #if MATCHING
 
-  #define PORT_EXPR(matching_expr, port_expr)                       (matching_expr)
+  #define PORT_EXPR(matching_expr, port_expr) (matching_expr)
+  #define PSX_TILE1_X0(tile)                  (*(s16*)&((u8*)(tile))[0x8])
+  #define PSX_TILE1_Y0(tile)                  (*(s16*)&((u8*)(tile))[0xA])
+  #define Psx_ClearHighLowGuesses(i, ptr, guesses, count, end) \
+      do {                                                     \
+          (i)   = (count) - 1;                                 \
+          (ptr) = (end);                                       \
+          do {                                                 \
+              *(ptr) = 0;                                      \
+              (i) -= 1;                                        \
+              (ptr) -= 1;                                      \
+          } while ((i) >= 0);                                  \
+      } while (0)
   #define Psx_PartyActorSlot(slot, count)                           slot
   #define Psx_TurnRampSlot(slot, count)                             slot
   #define Psx_TurnRampSlotU32(slot, count)                          slot
@@ -229,13 +241,16 @@ PORT_HELPER static inline void Psx_ZeroBytesAndEnd(u8* bytes, u32 count, s8* end
     *end = 0;
 }
 
-  #define PORT_EXPR(matching_expr, port_expr)           (port_expr)
-  #define Psx_ClampU8(value, max_value)                 Psx_ClampU8Value((value), (max_value))
-  #define Psx_PartyActorSlot(slot, count)               Psx_ClampPartyActorSlot((slot), (count))
-  #define Psx_TurnRampSlot(slot, count)                 Psx_ClampTurnRampSlot((slot), (count))
-  #define Psx_TurnRampSlotU32(slot, count)              Psx_ClampTurnRampSlotU32((slot), (count))
-  #define Psx_EnemyBattlerIndex(slot, party_count)      ((slot) - (party_count))
-  #define Psx_SafeShopCountMax(zenny, price, stack_max) Psx_SafeShopCountMaxValue((zenny), (price), (stack_max))
+  #define PORT_EXPR(matching_expr, port_expr)                  (port_expr)
+  #define PSX_TILE1_X0(tile)                                   ((tile)->x0)
+  #define PSX_TILE1_Y0(tile)                                   ((tile)->y0)
+  #define Psx_ClearHighLowGuesses(i, ptr, guesses, count, end) Psx_ZeroBytesAndEnd((guesses), (count), (end))
+  #define Psx_ClampU8(value, max_value)                        Psx_ClampU8Value((value), (max_value))
+  #define Psx_PartyActorSlot(slot, count)                      Psx_ClampPartyActorSlot((slot), (count))
+  #define Psx_TurnRampSlot(slot, count)                        Psx_ClampTurnRampSlot((slot), (count))
+  #define Psx_TurnRampSlotU32(slot, count)                     Psx_ClampTurnRampSlotU32((slot), (count))
+  #define Psx_EnemyBattlerIndex(slot, party_count)             ((slot) - (party_count))
+  #define Psx_SafeShopCountMax(zenny, price, stack_max)        Psx_SafeShopCountMaxValue((zenny), (price), (stack_max))
 
   #define Psx_ReturnZeroProjectionIfZeroDepth(vz, out_xy)     \
       do {                                                    \

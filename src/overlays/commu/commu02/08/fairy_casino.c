@@ -74,13 +74,7 @@ MATCH void FairyCasino_HighLowShuffleCards(void) {
     FairyCasino_DrawZennyWindow(38, 16);
     FairyCasino_DrawValueWindow(168, 16, 0);
     if (g_GameRequest != GAME_REQUEST_MESSAGE) {
-        FAKE(i = 9; ptr = &g_HighLowCardsEnd;)
-        FAKE(do {
-            *ptr = 0;
-            i -= 1;
-            ptr -= 1;
-        } while (i >= 0);)
-        PORT(Psx_ZeroBytesAndEnd(g_HighLowGuesses, HIGH_LOW_GUESS_COUNT, &g_HighLowCardsEnd);)
+        Psx_ClearHighLowGuesses(i, ptr, g_HighLowGuesses, HIGH_LOW_GUESS_COUNT, &g_HighLowCardsEnd);
         FairyCasino_ShuffleCards();
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x02));
         g_Commu02Tick      = 3;

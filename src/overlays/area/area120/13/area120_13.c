@@ -365,8 +365,7 @@ MATCH void Area_GaistPulsePlace(void) {
     index = COORD_INT(SELF(Actor)->pos.x);
     COORD_SET_INT(SELF(Actor)->pos.x, g_AreaCliffGaistPulseCells[index].x);
     COORD_SET_INT(SELF(Actor)->pos.y, g_AreaCliffGaistPulseCells[index].y);
-    FAKE(SELF(Actor)->vel.x = (sptr)(D_801EB748 + index * sizeof(EnemyBattler));)
-    PORT(SELF(Actor)->vel.x = index;)
+    SELF(Actor)->vel.x   = PORT_EXPR((sptr)(D_801EB748 + index * sizeof(EnemyBattler)), index);
     SELF(Actor)->timer   = 0;
     SELF(Actor)->counter = 0;
     SELF(Actor)->header.step += 1;
@@ -382,11 +381,10 @@ MATCH void Area_GaistPulseWaitBattle(void) {
 }
 
 PORT_HELPER static inline u32 Area_GaistStateWord(Actor* actor) {
-    return PORT_EXPR(*(u32*)(uptr)actor->vel.x,
-                     Psx_PackBytesLE32(g_BattleEnemyBattlers[actor->vel.x + 1].header.flags,
-                                       g_BattleEnemyBattlers[actor->vel.x + 1].header.mode,
-                                       g_BattleEnemyBattlers[actor->vel.x + 1].header.step,
-                                       g_BattleEnemyBattlers[actor->vel.x + 1].header.sub_step));
+    return PORT_EXPR(*(u32*)(uptr)actor->vel.x, Psx_PackBytesLE32(g_BattleEnemyBattlers[actor->vel.x + 1].header.flags,
+                                                                  g_BattleEnemyBattlers[actor->vel.x + 1].header.mode,
+                                                                  g_BattleEnemyBattlers[actor->vel.x + 1].header.step,
+                                                                  g_BattleEnemyBattlers[actor->vel.x + 1].sub_step));
 }
 
 /* func_801F3B84 */
