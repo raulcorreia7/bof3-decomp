@@ -64,8 +64,8 @@ SUFFIX = r"""static int draw(int kind,int x,int y){
  return packets;
 }
 int main(void){
- int kind,pad,x,expected;int pads[4]={99,59,80,60};
- int capacity=PSX_ABI?1024:2048;
+ int kind,pad,ws_pad,x,expected;int pads[4]={99,59,80,60};
+ int capacity=PSX_ABI?1024:4096;
  left=-120;
  assert(!DECOMP_WS_SCROLLED_PAST(0,-120));
  assert(DECOMP_WS_SCROLLED_PAST(1,-64)==!DECOMP_FEATURE_WIDESCREEN);
@@ -76,7 +76,7 @@ int main(void){
  assert(sizeof(g_AreaCellPrims)/sizeof(g_AreaCellPrims[0])==capacity);
  assert(sizeof(g_AreaCellPrimFreeSlots)/sizeof(g_AreaCellPrimFreeSlots[0])==capacity);
  for(kind=0;kind<4;kind++){
-  pad=pads[kind];left=0;right=320;
+  pad=pads[kind];ws_pad=(DECOMP_FEATURE_WIDESCREEN&&kind==3)?0xA0:pad;left=0;right=320;
   for(x=-32768;x<=32767;x++){
    expected=x>=-pad&&x<=320+pad;
    assert((draw(kind,x,120)!=0)==expected);
@@ -84,12 +84,12 @@ int main(void){
   left=-120;right=440;
   assert(draw(kind,-pad-1,120)==(DECOMP_FEATURE_WIDESCREEN?(kind==2?2:1):0));
   assert(draw(kind,321+pad,120)==(DECOMP_FEATURE_WIDESCREEN?(kind==2?2:1):0));
-  assert(draw(kind,left-pad-1,120)==0);assert(draw(kind,right+pad+1,120)==0);
+  assert(draw(kind,left-ws_pad-1,120)==0);assert(draw(kind,right+ws_pad+1,120)==0);
   assert(draw(kind,0,500)==0);
   left=-40;right=361;
-  assert(draw(kind,left-pad,120)==(DECOMP_FEATURE_WIDESCREEN?(kind==2?2:1):0));
-  assert(draw(kind,right+pad,120)==(DECOMP_FEATURE_WIDESCREEN?(kind==2?2:1):0));
-  assert(draw(kind,left-pad-1,120)==0);assert(draw(kind,right+pad+1,120)==0);
+  assert(draw(kind,left-ws_pad,120)==(DECOMP_FEATURE_WIDESCREEN?(kind==2?2:1):0));
+  assert(draw(kind,right+ws_pad,120)==(DECOMP_FEATURE_WIDESCREEN?(kind==2?2:1):0));
+  assert(draw(kind,left-ws_pad-1,120)==0);assert(draw(kind,right+ws_pad+1,120)==0);
   printf("kind=%d retail_margin=%d margin_packet_count=%d\n",kind,pad,draw(kind,321+pad,120));
  }
  return 0;

@@ -35,7 +35,9 @@
 #if PSX_ABI
   #define DECOMP_CELL_STORAGE 0x400
 #else
-  #define DECOMP_CELL_STORAGE 0x800
+  #ifndef DECOMP_CELL_STORAGE
+    #define DECOMP_CELL_STORAGE 0x1000
+  #endif
 #endif
 
 #if DECOMP_FEATURE_WIDESCREEN

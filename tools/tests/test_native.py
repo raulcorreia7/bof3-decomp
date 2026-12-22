@@ -1028,8 +1028,9 @@ int main(void) {
     left = -40;
     right = 361;
     left_calls = right_calls = 0;
-    assert(DECOMP_WS_RING_INSET(4) == 1);
+    assert(DECOMP_WS_RING_INSET(10) == 2);
     assert(left_calls == 1 && right_calls == 1);
+    assert(DECOMP_WS_RING_INSET(8) == 0);
     assert(DECOMP_WS_RING_INSET(1) == 0);
     /* Both extra flanks skip the gameplay RNG. The original columns still consume it. */
     for (x = 0; x < 26; ++x) {
@@ -1041,17 +1042,29 @@ int main(void) {
         assert(!DecompWs_MarginRecord(x, 0, 1, 1, 28));
     }
     left_calls = right_calls = 0;
-    assert(!DECOMP_WS_CELL_CULL_X(-137));
+    assert(!DECOMP_WS_CELL_CULL_X(-210));
     assert(left_calls == 1 && right_calls == 1);
-    assert(DECOMP_WS_CELL_CULL_X(-138));
-    assert(!DECOMP_WS_CELL_CULL_X(458));
-    assert(DECOMP_WS_CELL_CULL_X(459));
+    assert(DECOMP_WS_CELL_CULL_X(-211));
+    assert(!DECOMP_WS_CELL_CULL_X(531));
+    assert(DECOMP_WS_CELL_CULL_X(532));
+    left_calls = right_calls = 0;
+    assert(!DECOMP_WS_SCENE_CULL_X(-200));
+    assert(left_calls == 1 && right_calls == 1);
+    assert(DECOMP_WS_SCENE_CULL_X(-201));
+    assert(!DECOMP_WS_SCENE_CULL_X(521));
+    assert(DECOMP_WS_SCENE_CULL_X(522));
     draw(-104, 304);
     assert(drawn && sprite.header.flags);
     draw(-105, 304);
     assert(!drawn && sprite.header.flags);
     draw(0, 305);
     assert(!drawn && sprite.header.flags);
+    left = 0;
+    right = SCREEN_WIDTH;
+    assert(!DECOMP_WS_SCENE_CULL_X(-60));
+    assert(DECOMP_WS_SCENE_CULL_X(-61));
+    assert(!DECOMP_WS_SCENE_CULL_X(380));
+    assert(DECOMP_WS_SCENE_CULL_X(381));
     return 0;
 }
 """,
