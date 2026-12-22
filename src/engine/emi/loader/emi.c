@@ -128,107 +128,8 @@ MATCH static void EMI_ArchiveStart(void) {
     g_EmiStream.cd_state     = state == 1 ? CD_STATE_PAUSE : CD_STATE_SET_SPEED;
 }
 
-/* Latches the last CdSync callback result bytes and marks the async sync status. */
-/* func_801621E8 */
-MATCH void CD_OnSync(CDSyncStatus status, u8* result) {
-    s32 i;
-
-    result += (i = 7);
-
-    do {
-        /* The folded pair preserves the original GCC setup scheduling. */
-        FAKE(i++; i--);
-        g_EmiStream.sync_result[i] = *result--;
-    } while (i-- != 0);
-
-    if (status == CdlComplete) {
-        g_EmiStream.cd_sync_status = 1;
-    } else {
-        g_EmiStream.cd_sync_status = -1;
-    }
-}
-
-/* Services the active EMI CD-ready callback, validates the sector source, dispatches the current loader phase, and advances the streaming ring. */
-/* func_80162230 */
-MATCH void CD_OnReady(u8 status, u8* result) {
-    u8*           read_progress;
-    CdlLOC*       current_pos;
-    s32           callback_ready;
-    u32           transfer_size;
-    u32           pending;
-    u16           state;
-    s32           slot;
-    u8            next;
-    s8*           cursor;
-    volatile u32* counter;
-
-    read_progress  = &g_EmiStream.state;
-    callback_ready = *read_progress;
-    if (callback_ready != 1) {
-        return;
-    }
-
-    if (CdReady(1, NULL) == callback_ready) {
-        current_pos = &g_EmiSectorPosition.loc;
-        CdGetSector(current_pos, 3);
-        if (g_EmiSectorCursor != CdPosToInt(current_pos)) {
-            goto fail;
-        }
-    } else {
-        goto fail;
-    }
-
-    state = g_EmiEntryType;
-    if ((state == 0) || (state == 4) || (state == 6) || ((u16)(state - 8) < 2) || (state == 10)) {
-        g_EmiEntryTypes[g_EmiEntryType]();
-    } else {
-        slot = g_EmiRingSlot;
-        if ((g_EmiRingStates[slot] & 0x80) == 0) {
-        fail:
-            g_EmiReadStatus = 1;
-            *read_progress  = 0;
-            return;
-        }
-
-        transfer_size = g_EmiBytesLeft;
-        if (transfer_size > EMI_SECTOR_SIZE) {
-            pending                      = transfer_size - EMI_SECTOR_SIZE;
-            g_EmiBytesLeft               = pending;
-            g_EmiStream.ring_sizes[slot] = EMI_SECTOR_SIZE;
-        } else {
-            g_EmiStream.ring_sizes[slot] = transfer_size;
-            g_EmiBytesLeft               = 0;
-        }
-
-        CdGetSector(MEM_PTR(void, g_EmiRingBase + (g_EmiRingSlot << 11)), 0x200);
-        if ((g_EmiStream.step == 0) && ((g_EmiFirstWord != *MEM_PTR(u32, (g_EmiRingSlot << 11) + g_EmiRingBase)) ||
-                                        (g_EmiStartSector != g_EmiSectorCursor))) {
-            g_EmiReadStatus   = 1;
-            g_EmiStream.state = 0;
-            return;
-        }
-
-        g_EmiEntryTypes[g_EmiEntryType]();
-        cursor = &g_EmiRingSlot;
-        (*cursor)++;
-        if (*cursor == 0x18) {
-            *cursor = 1;
-        }
-    }
-
-    if (g_EmiReadStatus == 0) {
-        if (g_EmiBytesLeft == 0) {
-            next          = g_EmiNextSlot;
-            g_EmiNextSlot = next + 1;
-            if (EMI_NextEntry(next) == 0) {
-                EMI_ArchiveEnd();
-            }
-        }
-
-        counter = &g_EmiSectorCursor;
-        *counter += 1;
-    }
-}
+#include "engine/cd/drive/cd_on_sync.c"
+#include "engine/cd/drive/cd_on_ready.c"
 
 /* Validates the active EMI header tag and builds cumulative sector offsets for its entries; invalid tags disable the active load. */
 /* func_80162500 */
@@ -548,126 +449,15 @@ MATCH bool EMI_IsReady(void) {
     return g_EmiStream.state == 3u;
 }
 
-/* Snapshots the target-local EMI callback table and invokes the callback selected by the current loader mode. */
-/* func_80162D18 */
-MATCH void CD_Update(void) {
-    Callback callbacks[CD_STATE_COUNT];
-
-    memcpy(callbacks, g_CDStateHandlers, sizeof(callbacks));
-    callbacks[g_EmiStream.cd_state]();
-}
-
-/* Returns without observable side effects. */
-/* func_80162D9C */
-MATCH void CD_Idle(void) {
-}
-
-/* Syncs the CD reader, sets double-speed mode, and latches ready state 2 when both commands succeed. */
-/* func_80162DA4 */
-MATCH void CD_SetSpeed(void) {
-    u8  param[CD_SYNC_RESULT_SIZE];
-    u8* result;
-
-    result   = g_EmiStream.sync_result;
-    param[0] = CdlModeSpeed | CdlModeSize1;
-    if (CdSync(1, result) == CdlNoIntr) {
-        return;
-    }
-    if (CdControl(CdlSetmode, param, result) == 0) {
-        return;
-    }
-    g_EmiStream.seek_retries   = 2;
-    g_EmiStream.cd_sync_status = 0;
-    g_EmiStream.cd_state       = CD_STATE_SEEK;
-}
-
-/* Seeks the CD reader and flags completion. */
-/* func_80162E18 */
-MATCH void CD_Seek(void) {
-    u16* counter;
-
-    counter = &g_EmiStream.seek_retries;
-    if (*counter != 0) {
-        *counter -= 1;
-        return;
-    }
-    if (CdSeekP(&g_EmiStream.seek_target) != 0) {
-        g_EmiStream.cd_state = CD_STATE_SEEK_WAIT;
-    }
-}
-
-/* Latches the loader status, selecting the error status when the recorded state is negative. */
-/* func_80162E70 */
-MATCH void CD_OnSeek(void) {
-    s32 state;
-
-    state = g_EmiStream.cd_sync_status;
-    if (state < 0) {
-        state = CD_STATE_SET_SPEED;
-    } else {
-        state = CD_STATE_READ;
-    }
-    g_EmiStream.cd_state = state;
-}
-
-/* Syncs the CD reader, retries the pending read, and latches progress on success. */
-/* func_80162E98 */
-MATCH void CD_Read(void) {
-    u8* result;
-
-    result = g_EmiStream.sync_result;
-    if (CdSync(1, result) != CdlNoIntr) {
-        g_EmiStream.cd_sync_status = 0;
-        if (CdControl(CdlReadN, (u8*)&g_EmiStream.seek_target, NULL) != 0) {
-            g_EmiStream.cd_state = CD_STATE_READ_WAIT;
-            g_EmiStream.state    = 1;
-        }
-    }
-}
-
-/* Selects the CD-read completion mode from the latched sync status and clears the retry flag on failure. */
-/* func_80162F04 */
-MATCH void CD_OnRead(void) {
-    u8 mode;
-
-    if (g_EmiStream.cd_sync_status < 0) {
-        g_EmiStream.state = 0;
-        mode              = CD_STATE_READ;
-    } else {
-        mode = CD_STATE_IDLE_END;
-    }
-    g_EmiStream.cd_state = mode;
-}
-
-/* Pauses the CD reader and flags completion. */
-/* func_80162F34 */
-MATCH void CD_Pause(void) {
-    if (CdSync(1, g_EmiStream.sync_result) != CdlNoIntr) {
-        g_EmiStream.cd_sync_status = 0;
-        if (CdPause() != 0) {
-            g_EmiStream.cd_state = CD_STATE_PAUSE_WAIT;
-        }
-    }
-}
-
-/* Selects the CD-read dispatch mode from the latched sync status. */
-/* func_80162F88 */
-MATCH void CD_OnPause(void) {
-    if (g_EmiStream.cd_sync_status < 0) {
-        g_EmiStream.cd_state = CD_STATE_PAUSE;
-        return;
-    }
-    g_EmiStream.cd_state = CD_STATE_IDLE_END;
-    if (g_EmiStream.pause_flags & 0x1) {
-        g_EmiStream.cd_state = CD_STATE_SET_SPEED;
-        return;
-    }
-    if (g_EmiStream.pause_flags & 0x2) {
-        CdReadyCallback(NULL);
-        g_EmiStream.state = 2;
-    }
-}
-
+#include "engine/cd/drive/cd_update.c"
+#include "engine/cd/drive/cd_idle.c"
+#include "engine/cd/drive/cd_set_speed.c"
+#include "engine/cd/drive/cd_seek.c"
+#include "engine/cd/drive/cd_on_seek.c"
+#include "engine/cd/drive/cd_read.c"
+#include "engine/cd/drive/cd_on_read.c"
+#include "engine/cd/drive/cd_pause.c"
+#include "engine/cd/drive/cd_on_pause.c"
 /* Dispatches to the mode handler selected by the flag. */
 
 /* func_80163010 */

@@ -8,6 +8,7 @@
 "src/engine/actor/task" = ["Actor"]
 "src/engine/area" = ["Area", "AreaAction"]
 "src/engine/camera" = ["Camera"]
+"src/engine/cd/drive" = ["CD"]
 "src/engine/cd/lz77" = ["LZ77"]
 "src/engine/emi/loader" = ["EMI"]
 "src/engine/game/00" = []
