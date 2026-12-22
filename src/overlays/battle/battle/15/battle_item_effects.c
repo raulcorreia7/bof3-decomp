@@ -251,7 +251,8 @@ MATCH static void Battle_CastWhelpBreath(void) {
 
     if (g_Game.members[g_Battle.active_battler].chr.character_id == CHAR_ID_WHELP) {
         Battle_MarkDamageApplied();
-        ((BattlePanelTask*)g_Battle.target_record)->x.signed_value = 9999;
+        ((BattlePanelTask*)g_Battle.target_record)->x.signed_value =
+            HOOK_VALUE(HOOK_LIMIT_DAMAGE, HOOK_CAP(damage, 9999));
     } else {
         value = Battle_RollHPDamage(3) - ENEMY_COMBATANT(g_Battle.target).stats.defense;
         ((BattlePanelTask*)g_Battle.target_record)->x.signed_value = value;
