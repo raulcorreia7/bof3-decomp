@@ -15,9 +15,10 @@
  * item's category and id) and must not be written. Reward sources are tagged at the caller, never
  * inside Item_Add or Party_AddZenny. docs/mod-hooks.md lists every site and its context. */
 
-#if MATCHING && (defined(HOOK_VALUE) || defined(HOOK_EVENT) || defined(HOOK_FIX) || defined(HOOK_FEATURE) || \
-                 defined(HOOK_ROW) || defined(HOOK_FUNC_CALL) || defined(HOOK_TABLE_BASE) ||                 \
-                 defined(HOOK_TABLE_COUNT) || defined(HOOK_CAP) || defined(BOF3_HOOK_ABI_PROVIDER))
+#if MATCHING &&                                                                                                       \
+    (defined(HOOK_VALUE) || defined(HOOK_EVENT) || defined(HOOK_FIX) || defined(HOOK_FEATURE) || defined(HOOK_ROW) || \
+     defined(HOOK_FUNC_CALL) || defined(HOOK_TABLE_BASE) || defined(HOOK_TABLE_COUNT) || defined(HOOK_CAP) ||         \
+     defined(HOOK_BATTLE_POLL_SPAWN) || defined(BOF3_HOOK_ABI_PROVIDER))
   #error "Host mod hooks are invalid in a matching build"
 #endif
 
@@ -647,6 +648,12 @@ SEAM_HELPER static inline u32 Hook_MinU32(u32 a, u32 b) {
 
   #define HOOK_LEVEL_LIMIT(default_count)                                                                      \
       Hook_MinU32((u32)HOOK_TABLE_COUNT(level_growth, (default_count)), (u32)HOOK_CAP(level, (default_count)))
+#endif
+
+/* Optional host callback that binds/polls queued enemy spawns using Battle_InitEnemy.
+ * Stripped in MATCHING builds so retail PS1 codegen is byte-identical. */
+#if MATCHING || !defined(HOOK_BATTLE_POLL_SPAWN)
+  #define HOOK_BATTLE_POLL_SPAWN(spawn_enemy, enemy_count, living_count, max_slots) ((void)0)
 #endif
 
 /* Function-level interception: returns early with handler's result when active.

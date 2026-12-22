@@ -1,5 +1,6 @@
 /* The enemy setup of a battle: the scripted encounter and the enemy init. */
 #include "battle_15.h"
+#include "hooks/mods.h"
 
 /* func_800ABBE0 */
 MATCH void Battle_LoadScriptedEncounter(void) {
@@ -29,6 +30,7 @@ MATCH void Battle_InitEnemies(void) {
         loop_count += 1;
     } while ((loop_count & BYTE_MASK) < 8u);
     g_Battle.living_enemy_count = g_Battle.enemy_count;
+    HOOK_BATTLE_POLL_SPAWN(Battle_InitEnemy, &g_Battle.enemy_count, &g_Battle.living_enemy_count, 8u);
 }
 
 /* D_800B5108 */
