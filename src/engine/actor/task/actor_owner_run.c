@@ -2392,8 +2392,8 @@ static const u8 s_AreaMusicChoice12[AREA_MUSIC_LIST_LONG_BYTES]  = {0x64, 0x08, 
 static const u8 s_AreaMusicChoice13[AREA_MUSIC_LIST_SHORT_BYTES] = {0xFF, 0x14, 0x77, 0x4D, 0x00, 0x00, 0x00, 0x00};
 static const u8 s_AreaMusicChoice14[AREA_MUSIC_LIST_SHORT_BYTES] = {0xFF, 0x14, 0x77, 0x71, 0x00, 0x00, 0x00, 0x00};
 
-/* D_80181E40 */
 #undef g_AreaMusicChoices
+/* D_80181E40 */
 const ScriptList g_AreaMusicChoices[AREA_MUSIC_CHOICE_COUNT] = {
     {s_AreaMusicChoice0,  1},
     {s_AreaMusicChoice1,  1},
