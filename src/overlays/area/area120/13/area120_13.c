@@ -381,10 +381,7 @@ MATCH void Area_GaistPulseWaitBattle(void) {
 }
 
 PORT_HELPER static inline u32 Area_GaistStateWord(Actor* actor) {
-    return PORT_EXPR(*(u32*)(uptr)actor->vel.x, Psx_PackBytesLE32(g_BattleEnemyBattlers[actor->vel.x + 1].header.flags,
-                                                                  g_BattleEnemyBattlers[actor->vel.x + 1].header.mode,
-                                                                  g_BattleEnemyBattlers[actor->vel.x + 1].header.step,
-                                                                  g_BattleEnemyBattlers[actor->vel.x + 1].sub_step));
+    return Psx_ActorStateWordLE32(actor->vel.x, g_BattleEnemyBattlers);
 }
 
 /* func_801F3B84 */

@@ -14,7 +14,7 @@
 /* The bundle record's command tag: the high byte of its first word. The
  * palette records the grid probe tests carry tags 0x23 to 0x25. */
 #define BUNDLE_COMMAND_MASK                         (0xFFu << 24)
-#define BUNDLE_COMMAND(tag)                         ((u32)(tag) << 24)
+#define BUNDLE_COMMAND(tag)                         ((0u + (tag)) << 24)
 
 /* The game-overlay state bytes the cancel path resets. */
 

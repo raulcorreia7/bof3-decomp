@@ -16,9 +16,10 @@
  */
 #if MATCHING
 
-  #define PORT_EXPR(matching_expr, port_expr) (matching_expr)
-  #define PSX_TILE1_X0(tile)                  (*(s16*)&((u8*)(tile))[0x8])
-  #define PSX_TILE1_Y0(tile)                  (*(s16*)&((u8*)(tile))[0xA])
+  #define PORT_EXPR(matching_expr, port_expr)     (matching_expr)
+  #define PSX_TILE1_X0(tile)                      (*(s16*)&((u8*)(tile))[0x8])
+  #define PSX_TILE1_Y0(tile)                      (*(s16*)&((u8*)(tile))[0xA])
+  #define Psx_ActorStateWordLE32(vel_x, battlers) (*(u32*)(uptr)(vel_x))
   #define Psx_ClearHighLowGuesses(i, ptr, guesses, count, end) \
       do {                                                     \
           (i)   = (count) - 1;                                 \
@@ -241,9 +242,16 @@ PORT_HELPER static inline void Psx_ZeroBytesAndEnd(u8* bytes, u32 count, s8* end
     *end = 0;
 }
 
-  #define PORT_EXPR(matching_expr, port_expr)                  (port_expr)
-  #define PSX_TILE1_X0(tile)                                   ((tile)->x0)
-  #define PSX_TILE1_Y0(tile)                                   ((tile)->y0)
+  #define PORT_EXPR(matching_expr, port_expr) (port_expr)
+  #define PSX_TILE1_X0(tile)                  ((tile)->x0)
+  #define PSX_TILE1_Y0(tile)                  ((tile)->y0)
+  #if PSX_ABI
+    #define Psx_ActorStateWordLE32(vel_x, battlers) (*(u32*)(uptr)(vel_x))
+  #else
+    #define Psx_ActorStateWordLE32(vel_x, battlers)                                                  \
+        Psx_PackBytesLE32((battlers)[(vel_x) + 1].header.flags, (battlers)[(vel_x) + 1].header.mode, \
+                          (battlers)[(vel_x) + 1].header.step, (battlers)[(vel_x) + 1].sub_step)
+  #endif
   #define Psx_ClearHighLowGuesses(i, ptr, guesses, count, end) Psx_ZeroBytesAndEnd((guesses), (count), (end))
   #define Psx_ClampU8(value, max_value)                        Psx_ClampU8Value((value), (max_value))
   #define Psx_PartyActorSlot(slot, count)                      Psx_ClampPartyActorSlot((slot), (count))
