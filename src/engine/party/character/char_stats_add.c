@@ -9,6 +9,19 @@ MATCH s32 Char_AddCappedStat(u16* value, s32 delta) {
     u16 next;
 
     current = *value;
+#if !MATCHING
+    {
+        u32 stat_limit = (u32)HOOK_VALUE(HOOK_LIMIT_STAT, HOOK_CAP(stat, 0x3E7U));
+        if ((current & HALF_MASK) == stat_limit) {
+            return 0;
+        }
+        next   = (current + delta);
+        *value = next;
+        if ((next & HALF_MASK) >= stat_limit + 1) {
+            *value = stat_limit;
+        }
+    }
+#else
     if ((current & HALF_MASK) == HOOK_VALUE(HOOK_LIMIT_STAT, HOOK_CAP(stat, 0x3E7))) {
         return 0;
     }
@@ -17,6 +30,7 @@ MATCH s32 Char_AddCappedStat(u16* value, s32 delta) {
     if ((next & HALF_MASK) >= HOOK_VALUE(HOOK_LIMIT_STAT, HOOK_CAP(stat, 0x3E7U)) + 1) {
         *value = HOOK_VALUE(HOOK_LIMIT_STAT, HOOK_CAP(stat, 0x3E7));
     }
+#endif
     return 1;
 }
 
@@ -47,6 +61,19 @@ MATCH s16 Char_AddStat(u16* value, s32 change) {
 
     current = *value;
     if (delta > 0) {
+#if !MATCHING
+        {
+            u32 stat_limit = (u32)HOOK_VALUE(HOOK_LIMIT_STAT, HOOK_CAP(stat, 0x3E7U));
+            if (current != stat_limit) {
+                next   = (current + delta);
+                *value = next;
+                if (next >= stat_limit + 1) {
+                    *value = stat_limit;
+                    return stat_limit - current;
+                }
+            }
+        }
+#else
         if (current != HOOK_VALUE(HOOK_LIMIT_STAT, HOOK_CAP(stat, 0x3E7))) {
             next   = (current + delta);
             *value = next;
@@ -55,6 +82,7 @@ MATCH s16 Char_AddStat(u16* value, s32 change) {
                 return HOOK_VALUE(HOOK_LIMIT_STAT, HOOK_CAP(stat, 0x3E7)) - current;
             }
         }
+#endif
         return 0;
     }
     if (delta < 0) {

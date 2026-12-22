@@ -24,7 +24,7 @@
 #endif
 
 /* Only hosts with a provider need draw-local context across calls. */
-#if defined(HOOK_VALUE) || defined(HOOK_EVENT) || (!MATCHING && defined(BOF3_HOOK_ABI_PROVIDER))
+#if defined(HOOK_VALUE) || defined(HOOK_EVENT) || (!MATCHING && !PSX_ABI && defined(BOF3_HOOK_ABI_PROVIDER))
   #define HOOK_PROVIDER_ENABLED 1
 #else
   #define HOOK_PROVIDER_ENABLED 0
@@ -162,7 +162,14 @@ enum HookId {
 };
 
 enum HookFixId {
-    HOOK_FIX_ITEM_ROLLBACK = 0
+    HOOK_FIX_ITEM_ROLLBACK           = 0,
+    HOOK_FIX_RESCALE_RESIST_ZERO     = 1,
+    HOOK_FIX_ENEMY_FOCUS_STACK       = 2,
+    HOOK_FIX_ENEMY_CHIP_DAMAGE_BAND  = 3,
+    HOOK_FIX_STATUS_IMMUNITY_OWNER   = 4,
+    HOOK_FIX_STOP_TURNS_ITEM_RESTORE = 5,
+    HOOK_FIX_SCALE_ENEMY_LEVEL       = 6,
+    HOOK_FIX_EQUIP_TRIAL_ACCESSORY   = 7
 };
 
 enum HookRowId {
@@ -425,7 +432,7 @@ enum HookSortOrder {
  * routes all domain hook macros through one 3-primitive Bof3HookProvider while
  * preserving explicit per-macro overrides when defined by a host. */
 #if !MATCHING && !PSX_ABI && defined(BOF3_HOOK_ABI_PROVIDER)
-  #define BOF3_HOOK_ARG(x)                                                      ((s64)(uptr)(x))
+  #define BOF3_HOOK_ARG(x)                                                      ((s64)(sptr)(x))
   #define BOF3_HOOK_NARGS_IMPL(_1, _2, _3, _4, _5, _6, _7, _8, _9, _10, n, ...) n
   #define BOF3_HOOK_NARGS(...) BOF3_HOOK_NARGS_IMPL(__VA_ARGS__, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1)
   #define BOF3_HOOK_CAT2(a, b) a##b

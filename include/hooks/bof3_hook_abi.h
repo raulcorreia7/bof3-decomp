@@ -29,7 +29,7 @@ extern "C" {
   #define BOF3_HOOK_MAX_ARGS         8u
 
     /* Generated descriptor count by tools/checks/mod_hooks.py --write. */
-  #define BOF3_HOOK_DESCRIPTOR_COUNT 234u
+  #define BOF3_HOOK_DESCRIPTOR_COUNT 241u
 /* End of generated descriptor count. */
 
 /* The three minimal Inversion-of-Control hook primitives. */
@@ -415,7 +415,14 @@ MOD_HELPER static inline const Bof3HookDescriptor* Bof3Hook_GetDescriptors(size_
     {7u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_CAP, 0, 0, "STACK", "cap.stack", "stack"},
     {8u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_CAP, 0, 0, "ENEMY_LEVEL", "cap.enemy_level", "enemy_level"},
     {0u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_FIX, 0, 0, "ITEM_ROLLBACK", "fixes.item_rollback", NULL},
-    /* Total: 234 descriptors. */
+    {1u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_FIX, 0, 0, "RESCALE_RESIST_ZERO", "fixes.rescale_resist_zero", NULL},
+    {2u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_FIX, 0, 0, "ENEMY_FOCUS_STACK", "fixes.enemy_focus_stack", NULL},
+    {3u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_FIX, 0, 0, "ENEMY_CHIP_DAMAGE_BAND", "fixes.enemy_chip_damage_band", NULL},
+    {4u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_FIX, 0, 0, "STATUS_IMMUNITY_OWNER", "fixes.status_immunity_owner", NULL},
+    {5u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_FIX, 0, 0, "STOP_TURNS_ITEM_RESTORE", "fixes.stop_turns_item_restore", NULL},
+    {6u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_FIX, 0, 0, "SCALE_ENEMY_LEVEL", "fixes.scale_enemy_level", NULL},
+    {7u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_FIX, 0, 0, "EQUIP_TRIAL_ACCESSORY", "fixes.equip_trial_accessory", NULL},
+    /* Total: 241 descriptors. */
     /* End of the generated hook descriptors. */
     };
     /* clang-format on */

@@ -35,9 +35,19 @@ MATCH s32 Party_AddZenny(s32 amount, s32 skip_earned) {
     if ((skip_earned & BYTE_MASK) == 0) {
         g_TotalZennyEarned = g_TotalZennyEarned + amount;
     }
+#if !MATCHING
+    {
+        u32 zenny_limit = (u32)HOOK_VALUE(HOOK_LIMIT_ZENNY, HOOK_CAP(zenny, 0x98967FU));
+        if (zenny_limit < sum) {
+            zenny[0] = zenny_limit;
+            return 0;
+        }
+    }
+#else
     if (HOOK_VALUE(HOOK_LIMIT_ZENNY, HOOK_CAP(zenny, 0x98967FU)) < sum) {
         zenny[0] = HOOK_VALUE(HOOK_LIMIT_ZENNY, HOOK_CAP(zenny, 0x98967F));
         return 0;
     }
+#endif
     return 1;
 }
