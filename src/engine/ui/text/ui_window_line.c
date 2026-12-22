@@ -67,7 +67,7 @@ MATCH u8* UI_TextDrawAt(s32 x, s32 y, u8* text) {
                 p++;
                 saved = p;
                 count = TEXT_VARIABLE_LENGTH;
-                p     = Psx_TextVarCursor(&g_TextVariables[0][0], *p, TEXT_VARIABLE_SLOTS, TEXT_VARIABLE_SHIFT);
+                p     = Seam_TextVarCursor(&g_TextVariables[0][0], *p, TEXT_VARIABLE_SLOTS, TEXT_VARIABLE_SHIFT);
                 HOOK_TextObserve(p + 1, HOOK_TEXT_FIXED, HOOK_TEXT_VARIABLE, *saved);
                 break;
             case STRING_GOTO:

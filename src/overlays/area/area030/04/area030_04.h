@@ -757,7 +757,7 @@ extern FishingSpecies g_FishingSpecies;
 
 /* Retail indexes g_FishingPullPatterns by cue_index * sizeof(FishingSceneCue), walking into
  * g_FishingSpecies.rows[cue_index - 1].pull_odds for species 1..22. Resolve the row in bounds on hosts. */
-PORT_HELPER static inline u8* Fishing_GetPullOdds(u8 cue_index) {
+SEAM_HELPER static inline u8* Fishing_GetPullOdds(u8 cue_index) {
     return (cue_index == 0) ? g_FishingPullPatterns : g_FishingSpecies.rows[cue_index - 1].pull_odds;
 }
 
