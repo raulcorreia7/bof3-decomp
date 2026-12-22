@@ -43,18 +43,10 @@ MATCH s16 Battle_ScaleStat(s32 stat, s32 percent) {
     s32 scaled;
 
     scaled = (stat * percent) / PERCENT_FULL;
-#if !MATCHING
-    {
-        s32 stat_limit = (s32)HOOK_VALUE(HOOK_LIMIT_STAT, HOOK_CAP(stat, 999));
-        if (scaled >= stat_limit + 1) {
-            scaled = stat_limit;
-        }
-    }
-#else
+    HOOK_SCALE_STAT_CLAMP(scaled);
     if (scaled >= HOOK_VALUE(HOOK_LIMIT_STAT, HOOK_CAP(stat, 999)) + 1) {
         scaled = HOOK_VALUE(HOOK_LIMIT_STAT, HOOK_CAP(stat, 999));
     }
-#endif
     CLAMP_MIN(scaled, 0);
     return scaled;
 }

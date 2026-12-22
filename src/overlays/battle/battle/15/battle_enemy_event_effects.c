@@ -150,15 +150,10 @@ MATCH static void Battle_ScaleEnemyStat(EnemyBattler* battler, s32 rate_type, s3
             enemy->base.intelligence = HOOK_CAP(stat, 0x3E7U);
             return;
         case 6:
-#if !MATCHING
-            if (HOOK_FIX(HOOK_FIX_SCALE_ENEMY_LEVEL)) {
-                value = (enemy->level * percent) / 100;
-            } else {
-                value = enemy->level * percent * (scale = percent * 100) / 1000;
-            }
-#else
-            value = enemy->level * percent * (scale = percent * 100) / 1000;
-#endif
+            value = HOOK_SELECT(enemy->level * percent * (scale = percent * 100) / 1000,
+                                HOOK_FIX(HOOK_FIX_SCALE_ENEMY_LEVEL)
+                                    ? (enemy->level * percent) / 100
+                                    : enemy->level * percent * (scale = percent * 100) / 1000);
             if (value < HOOK_CAP(enemy_level, 0x3E7U) + 1) {
                 enemy->level = value;
                 return;

@@ -71,30 +71,10 @@ MATCH void Battle_RescaleStats(u8 slot) {
         }
         g_BattleEnemyBattlers[slot].stats.power   = Battle_ScaleStat(g_BattleEnemyBattlers[slot].stats.power, 100);
         g_BattleEnemyBattlers[slot].stats.defense = Battle_ScaleStat(g_BattleEnemyBattlers[slot].stats.defense, 100);
-#if !MATCHING
-        if (HOOK_FIX(HOOK_FIX_RESCALE_RESIST_ZERO)) {
-            if (g_BattleEnemyBattlers[slot].turn.action_flags.value & BATTLER_ACTION_HOLY_RESIST_ZERO) {
-                g_BattleEnemyBattlers[slot].stats.resistances[RES_INDEX_HOLY] = 0;
-            }
-            if (g_BattleEnemyBattlers[slot].turn.action_flags.value & BATTLER_ACTION_FIRE_RESIST_ZERO) {
-                g_BattleEnemyBattlers[slot].stats.resistances[RES_INDEX_FIRE] = 0;
-            }
-        }
-#endif
+        HOOK_RESCALE_ZERO_RESISTS_EARLY(g_BattleEnemyBattlers[slot]);
     }
 
-#if !MATCHING
-    if (!HOOK_FIX(HOOK_FIX_RESCALE_RESIST_ZERO)) {
-#endif
-        if (g_BattleEnemyBattlers[slot].turn.action_flags.value & BATTLER_ACTION_HOLY_RESIST_ZERO) {
-            g_BattleEnemyBattlers[slot].stats.resistances[RES_INDEX_HOLY] = 0;
-        }
-        if (g_BattleEnemyBattlers[slot].turn.action_flags.value & BATTLER_ACTION_FIRE_RESIST_ZERO) {
-            g_BattleEnemyBattlers[slot].stats.resistances[RES_INDEX_FIRE] = 0;
-        }
-#if !MATCHING
-    }
-#endif
+    HOOK_RESCALE_ZERO_RESISTS_LATE(g_BattleEnemyBattlers[slot]);
 }
 
 /* Rescales the active battler's panel values: blends the four stat
@@ -276,20 +256,8 @@ MATCH static bool Battle_RollLearn(s32 slot) {
     } else {
         slot = g_BattleLearnOddsPeco[g_Abilities[g_Battle.action->ability_id].type >> 4];
     }
-#if !MATCHING
-    {
-        s32 learn_odds = HOOK_VALUE(HOOK_LEARN_CHANCE, slot, g_Abilities[g_Battle.action->ability_id].type >> 4,
-                                    g_Battle.action->ability_id);
-        if (learn_odds <= 0) {
-            return 0;
-        }
-        return ((RANDOM_MOD(learn_odds)) & BYTE_MASK) == 0;
-    }
-#else
-    return ((RANDOM_MOD(HOOK_VALUE(HOOK_LEARN_CHANCE, slot, g_Abilities[g_Battle.action->ability_id].type >> 4,
-                                   g_Battle.action->ability_id))) &
-            BYTE_MASK) == 0;
-#endif
+    HOOK_LEARN_ROLL_CHECK(HOOK_VALUE(HOOK_LEARN_CHANCE, slot, g_Abilities[g_Battle.action->ability_id].type >> 4,
+                                     g_Battle.action->ability_id));
 }
 
 /* For an ability that cannot be learned: the slot must be free, examining the

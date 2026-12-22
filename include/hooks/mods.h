@@ -656,6 +656,224 @@ SEAM_HELPER static inline u32 Hook_MinU32(u32 a, u32 b) {
   #define HOOK_BATTLE_POLL_SPAWN(spawn_enemy, enemy_count, living_count, max_slots) ((void)0)
 #endif
 
+/* Seam helpers keeping game translation units free of #if !MATCHING blocks while preserving
+ * exact retail codegen under MATCHING and single-evaluation / opt-in HOOK_FIX behavior on hosts. */
+#if MATCHING
+  #define HOOK_SELECT(matching_expr, host_expr) (matching_expr)
+  #define HOOK_CAP_STAT_ADD(value, delta)       ((void)0)
+  #define HOOK_ADD_STAT_CAPPED(value, delta)    ((void)0)
+  #define HOOK_ZENNY_CAP_AND_RETURN(zenny, sum) ((void)0)
+  #define HOOK_SCALE_STAT_CLAMP(scaled)         ((void)0)
+  #define HOOK_ENEMY_CHIP_BAND(damage, band) \
+      if ((damage) < 0)                      \
+          (damage) = 0;                      \
+      (band) = (damage) / -5;                \
+      if ((damage) >= -4)                    \
+          (band) = 0;                        \
+      if ((damage) < -0x33)                  \
+      (band) = 8
+  #define HOOK_LEARN_ROLL_CHECK(odds_expr) return (((RANDOM_MOD(odds_expr)) & BYTE_MASK) == 0)
+  #define HOOK_SHOP_CLAMP_BUY_COUNT(held, count_out, max_out)           \
+      if ((u8)(held) >= 100) {                                          \
+          (count_out) = 0;                                              \
+          (max_out)   = 0;                                              \
+      } else if ((u8)(HOOK_CAP(stack, 99) - (held)) < (u32)(max_out)) { \
+          (max_out) = (u8)(HOOK_CAP(stack, 99) - (held));               \
+          if ((max_out) != 0) {                                         \
+              (count_out) = 1;                                          \
+          } else {                                                      \
+              (count_out) = 0;                                          \
+          }                                                             \
+      }
+  #define HOOK_RESCALE_ZERO_RESISTS_EARLY(enemy) ((void)0)
+  #define HOOK_RESCALE_ZERO_RESISTS_LATE(enemy)                                \
+      if ((enemy).turn.action_flags.value & BATTLER_ACTION_HOLY_RESIST_ZERO) { \
+          (enemy).stats.resistances[RES_INDEX_HOLY] = 0;                       \
+      }                                                                        \
+      if ((enemy).turn.action_flags.value & BATTLER_ACTION_FIRE_RESIST_ZERO) { \
+          (enemy).stats.resistances[RES_INDEX_FIRE] = 0;                       \
+      }
+  #define HOOK_STOP_TURNS_RESTORE(turn_order, turn_count, base, slot, restore_item)    ((void)0)
+  #define HOOK_STEP_DRAGON_AP(countdown, ap_cost_expr, member, set_pending, count_out) ((void)0)
+#else
+  #define HOOK_SELECT(matching_expr, host_expr) (host_expr)
+
+SEAM_HELPER static inline int Hook_AddCappedStatValue(u16* value, s32 delta, u32 stat_limit) {
+    u16 current = *value;
+    u16 next;
+
+    if ((current & 0xFFFFU) == stat_limit) {
+        return 0;
+    }
+    next   = (u16)(current + delta);
+    *value = next;
+    if ((next & 0xFFFFU) >= stat_limit + 1) {
+        *value = (u16)stat_limit;
+    }
+    return 1;
+}
+
+SEAM_HELPER static inline s16 Hook_AddStatValue(u16* value, s32 delta, u32 stat_limit) {
+    u16 current = *value;
+    u16 next;
+
+    if (current != stat_limit) {
+        next   = (u16)(current + delta);
+        *value = next;
+        if (next >= stat_limit + 1) {
+            *value = (u16)stat_limit;
+            return (s16)(stat_limit - current);
+        }
+    }
+    return 0;
+}
+
+SEAM_HELPER static inline int Hook_ClampZenny(u32* zenny, u32 sum, u32 zenny_limit) {
+    if (zenny_limit < sum) {
+        zenny[0] = zenny_limit;
+        return 1;
+    }
+    return 0;
+}
+
+SEAM_HELPER static inline s32 Hook_ClampScaledStat(s32 scaled, s32 stat_limit) {
+    return scaled >= stat_limit + 1 ? stat_limit : scaled;
+}
+
+SEAM_HELPER static inline s32 Hook_EnemyChipBand(s32* damage) {
+    s32 band;
+
+    if (HOOK_FIX(HOOK_FIX_ENEMY_CHIP_DAMAGE_BAND)) {
+        band = *damage / -5;
+        if (*damage >= -4) {
+            band = 0;
+        }
+        if (*damage < -0x33) {
+            band = 8;
+        }
+        if (*damage < 0) {
+            *damage = 0;
+        }
+    } else {
+        if (*damage < 0) {
+            *damage = 0;
+        }
+        band = *damage / -5;
+        if (*damage >= -4) {
+            band = 0;
+        }
+        if (*damage < -0x33) {
+            band = 8;
+        }
+    }
+    return band;
+}
+
+SEAM_HELPER static inline void Hook_ShopClampBuyCount(s32 held, s32 stack_cap, u8* count_out, s32* max_out) {
+    if (held >= stack_cap) {
+        *count_out = 0;
+        *max_out   = 0;
+    } else if ((stack_cap - held) < *max_out) {
+        *max_out   = stack_cap - held;
+        *count_out = (*max_out != 0) ? 1 : 0;
+    }
+}
+
+  #define HOOK_CAP_STAT_ADD(value, delta)                                                                             \
+      do {                                                                                                            \
+          return Hook_AddCappedStatValue((value), (delta), (u32)HOOK_VALUE(HOOK_LIMIT_STAT, HOOK_CAP(stat, 0x3E7U))); \
+      } while (0)
+  #define HOOK_ADD_STAT_CAPPED(value, delta)                                                                    \
+      do {                                                                                                      \
+          return Hook_AddStatValue((value), (delta), (u32)HOOK_VALUE(HOOK_LIMIT_STAT, HOOK_CAP(stat, 0x3E7U))); \
+      } while (0)
+  #define HOOK_ZENNY_CAP_AND_RETURN(zenny, sum)                                                                 \
+      do {                                                                                                      \
+          if (Hook_ClampZenny((zenny), (sum), (u32)HOOK_VALUE(HOOK_LIMIT_ZENNY, HOOK_CAP(zenny, 0x98967FU)))) { \
+              return 0;                                                                                         \
+          }                                                                                                     \
+          return 1;                                                                                             \
+      } while (0)
+  #define HOOK_SCALE_STAT_CLAMP(scaled)                                                                     \
+      do {                                                                                                  \
+          (scaled) = Hook_ClampScaledStat((scaled), (s32)HOOK_VALUE(HOOK_LIMIT_STAT, HOOK_CAP(stat, 999))); \
+      } while (0)
+  #define HOOK_ENEMY_CHIP_BAND(damage, band) ((band) = Hook_EnemyChipBand(&(damage)))
+  #define HOOK_LEARN_ROLL_CHECK(odds_expr)                      \
+      do {                                                      \
+          s32 hook_learn_odds_ = (s32)(odds_expr);              \
+          if (hook_learn_odds_ <= 0) {                          \
+              return 0;                                         \
+          }                                                     \
+          return ((RANDOM_MOD(hook_learn_odds_)) & 0xFFU) == 0; \
+      } while (0)
+  #define HOOK_SHOP_CLAMP_BUY_COUNT(held, count_out, max_out)                                                         \
+      Hook_ShopClampBuyCount((held), (s32)HOOK_VALUE(HOOK_LIMIT_ITEM, HOOK_CAP(stack, ITEM_STACK_MAX)), &(count_out), \
+                             &(max_out))
+  #define HOOK_RESCALE_ZERO_RESISTS_EARLY(enemy)                                       \
+      do {                                                                             \
+          if (HOOK_FIX(HOOK_FIX_RESCALE_RESIST_ZERO)) {                                \
+              if ((enemy).turn.action_flags.value & BATTLER_ACTION_HOLY_RESIST_ZERO) { \
+                  (enemy).stats.resistances[RES_INDEX_HOLY] = 0;                       \
+              }                                                                        \
+              if ((enemy).turn.action_flags.value & BATTLER_ACTION_FIRE_RESIST_ZERO) { \
+                  (enemy).stats.resistances[RES_INDEX_FIRE] = 0;                       \
+              }                                                                        \
+          }                                                                            \
+      } while (0)
+  #define HOOK_RESCALE_ZERO_RESISTS_LATE(enemy)                                        \
+      do {                                                                             \
+          if (!HOOK_FIX(HOOK_FIX_RESCALE_RESIST_ZERO)) {                               \
+              if ((enemy).turn.action_flags.value & BATTLER_ACTION_HOLY_RESIST_ZERO) { \
+                  (enemy).stats.resistances[RES_INDEX_HOLY] = 0;                       \
+              }                                                                        \
+              if ((enemy).turn.action_flags.value & BATTLER_ACTION_FIRE_RESIST_ZERO) { \
+                  (enemy).stats.resistances[RES_INDEX_FIRE] = 0;                       \
+              }                                                                        \
+          }                                                                            \
+      } while (0)
+  #define HOOK_STOP_TURNS_RESTORE(turn_order, turn_count, base, slot, restore_item) \
+      do {                                                                          \
+          if (HOOK_FIX(HOOK_FIX_STOP_TURNS_ITEM_RESTORE)) {                         \
+              while ((slot) < (turn_count)) {                                       \
+                  if ((turn_order)[slot] != GAME_NONE) {                            \
+                      (restore_item)((turn_order)[slot]);                           \
+                      (turn_order)[slot] = GAME_NONE;                               \
+                  }                                                                 \
+                  (base) += 1;                                                      \
+                  (slot) = (base) & BYTE_MASK;                                      \
+              }                                                                     \
+              return;                                                               \
+          }                                                                         \
+      } while (0)
+  #define HOOK_STEP_DRAGON_AP(countdown, ap_cost_expr, member, set_pending, count_out) \
+      do {                                                                             \
+          s32 hook_ap_cost_ = (s32)(ap_cost_expr);                                     \
+          if ((s32)(countdown) < hook_ap_cost_) {                                      \
+              (member).header.mode  = 6;                                               \
+              (member).header.step  = 4;                                               \
+              (member).sub.sub_step = 4;                                               \
+              (set_pending);                                                           \
+              (count_out) += 1;                                                        \
+          } else {                                                                     \
+              (member).u.turn.hp_change = 0;                                           \
+              (member).u.turn.ap_change = 0;                                           \
+              (member).chr.ap -= hook_ap_cost_;                                        \
+              (member).u.turn.ap_change = hook_ap_cost_;                               \
+              if (hook_ap_cost_ != 0) {                                                \
+                  (member).header.step         = 5;                                    \
+                  (member).header.mode         = 6;                                    \
+                  (member).pick.vars           = 0;                                    \
+                  (member).sub.sub_step        = 0;                                    \
+                  (member).u.turn.target_flags = BATTLE_HIT_AP;                        \
+                  (set_pending);                                                       \
+                  (count_out) += 1;                                                    \
+              }                                                                        \
+          }                                                                            \
+          break;                                                                       \
+      } while (0)
+#endif
+
 /* Function-level interception: returns early with handler's result when active.
  * Re-entrancy guarded by the host so a handler may call the original function to wrap it.
  * Stripped in MATCHING builds so GCC 2.7.2 emits zero instructions and zero stack slots. */

@@ -338,15 +338,9 @@ MATCH static bool Battle_LacksAccessory(s32 battler_index, s32 compare_value) {
 
     compare_byte = compare_value & BYTE_MASK;
     if ((battler_index & BYTE_MASK) < 3U) {
-#if !MATCHING
-        if (HOOK_FIX(HOOK_FIX_STATUS_IMMUNITY_OWNER)) {
-            entry = (u8*)(&g_Game.members[battler_index & BYTE_MASK]);
-        } else {
-            entry = (u8*)(g_Game.current);
-        }
-#else
-        entry = (u8*)(g_Game.current);
-#endif
+        entry = HOOK_SELECT((u8*)(g_Game.current), HOOK_FIX(HOOK_FIX_STATUS_IMMUNITY_OWNER)
+                                                       ? (u8*)(&g_Game.members[battler_index & BYTE_MASK])
+                                                       : (u8*)(g_Game.current));
         if (*(entry + 0x86) == compare_byte || *(entry + 0x87) == compare_byte) {
             return false;
         }
