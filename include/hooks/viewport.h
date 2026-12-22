@@ -45,10 +45,12 @@
           }                                                                                                           \
           (actor)->header.flags &= ~ACTOR_FLAG_OFFSCREEN;                                                             \
       } while (0)
-  #define DECOMP_WS_EXPAND_TILE(tile)   ((void)0)
-  #define DECOMP_WS_CLOUD_START()       (0)
-  #define DECOMP_WS_LEFT_IF(cond, val)  (val)
-  #define DECOMP_WS_RIGHT_IF(cond, val) (val)
+  #define DECOMP_WS_EXPAND_TILE(tile)            ((void)0)
+  #define DECOMP_WS_CLOUD_START()                (0)
+  #define DECOMP_WS_SCROLLED_PAST(retail, right) (retail)
+  #define HOOK_VIEWPORT_PANORAMA()               ((void)0)
+  #define DECOMP_WS_LEFT_IF(cond, val)           (val)
+  #define DECOMP_WS_RIGHT_IF(cond, val)          (val)
 
 #else /* native widescreen */
 
