@@ -216,6 +216,19 @@ PORT_HELPER static inline int Psx_IsPartyMemberMissing(s32 party_size, s32 slot_
     return 1;
 }
 
+PORT_HELPER static inline u32 Psx_PackBytesLE32(u8 b0, u8 b1, u8 b2, u8 b3) {
+    return (u32)b0 | ((u32)b1 << 8) | ((u32)b2 << 16) | ((u32)b3 << 24);
+}
+
+PORT_HELPER static inline void Psx_ZeroBytesAndEnd(u8* bytes, u32 count, s8* end) {
+    u32 i;
+
+    for (i = 0; i < count; i++) {
+        bytes[i] = 0;
+    }
+    *end = 0;
+}
+
   #define PORT_EXPR(matching_expr, port_expr)           (port_expr)
   #define Psx_ClampU8(value, max_value)                 Psx_ClampU8Value((value), (max_value))
   #define Psx_PartyActorSlot(slot, count)               Psx_ClampPartyActorSlot((slot), (count))
