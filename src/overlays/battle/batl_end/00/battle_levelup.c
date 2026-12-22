@@ -33,7 +33,7 @@ MATCH u16 Battle_GetLevelUpGain(s32 id, s32 flag) {
     i     = 1;
     level = g_SaveData.characters[(u8)id].level;
     exp   = g_SaveData.characters[(u8)id].exp;
-    while ((u8)i < HOOK_CAP(level, LEVEL_GROWTH_LEVEL_COUNT)) {
+    while ((u8)i < HOOK_LEVEL_LIMIT(LEVEL_GROWTH_LEVEL_COUNT)) {
         work += g_LevelGrowth[(u8)id][(u8)i].exp;
         if (exp < work) {
             break;
