@@ -1703,11 +1703,16 @@ MATCH static void Menu_PreviewLightestEquipment(u8 character) {
                 ((Item_GetEquipability(ITEM_CATEGORY_ARMOR, item) >> character) & 0x1) &&
                 (g_EquipPreview[i] == 0 || best_weight > weight ||
                  (best_weight == weight &&
-                  (best < power || (best == power && item < g_EquipPreview[EQUIP_SLOT_WEAPON]))))) {
+                  (best < power || (best == power && item < HOOK_SELECT(g_EquipPreview[EQUIP_SLOT_WEAPON],
+                                                                        HOOK_FIX(HOOK_FIX_LIGHTEST_ARMOR_BEST)
+                                                                            ? g_EquipPreview[i]
+                                                                            : g_EquipPreview[EQUIP_SLOT_WEAPON])))))) {
                 g_EquipPreview[i] = item;
                 /* Retail reloads the weight into the power value here. */
-                best              = g_Armors[item].weight;
-                best_weight       = g_Armors[item].weight;
+                best =
+                    HOOK_SELECT(g_Armors[item].weight,
+                                HOOK_FIX(HOOK_FIX_LIGHTEST_ARMOR_BEST) ? g_Armors[item].power : g_Armors[item].weight);
+                best_weight = g_Armors[item].weight;
             }
         }
     }

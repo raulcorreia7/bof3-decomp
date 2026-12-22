@@ -136,7 +136,10 @@ MATCH void Battle_ApplyQueuedHit(void) {
                     ENEMY_COMBATANT(g_Battle.target).ap = 0;
                 }
             } else if (ENEMY_COMBATANT(g_Battle.target).ap - g_Battle.target_record->ap_change <
-                       ENEMY_COMBATANT(g_Battle.target).stats.max_hp) {
+                       HOOK_SELECT(ENEMY_COMBATANT(g_Battle.target).stats.max_hp,
+                                   HOOK_FIX(HOOK_FIX_ENEMY_AP_HEAL_CAP)
+                                       ? ENEMY_COMBATANT(g_Battle.target).stats.max_ap
+                                       : ENEMY_COMBATANT(g_Battle.target).stats.max_hp)) {
                 /* Retail compares the AP overflow against max_hp, not max_ap. */
                 ENEMY_COMBATANT(g_Battle.target).ap -= g_Battle.target_record->ap_change;
             } else {

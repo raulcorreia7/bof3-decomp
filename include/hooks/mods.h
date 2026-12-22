@@ -172,7 +172,12 @@ enum HookFixId {
     HOOK_FIX_STATUS_IMMUNITY_OWNER   = 4,
     HOOK_FIX_STOP_TURNS_ITEM_RESTORE = 5,
     HOOK_FIX_SCALE_ENEMY_LEVEL       = 6,
-    HOOK_FIX_EQUIP_TRIAL_ACCESSORY   = 7
+    HOOK_FIX_EQUIP_TRIAL_ACCESSORY   = 7,
+    HOOK_FIX_ENCOUNTER_ORIGIN_X      = 8,
+    HOOK_FIX_ENEMY_AP_HEAL_CAP       = 9,
+    HOOK_FIX_NOTING_TARGET_SLOT      = 10,
+    HOOK_FIX_LIGHTEST_ARMOR_BEST     = 11,
+    HOOK_FIX_SKILL_INK_KEEP_ON_FULL  = 12
 };
 
 enum HookRowId {
@@ -695,6 +700,9 @@ SEAM_HELPER static inline u32 Hook_MinU32(u32 a, u32 b) {
       }
   #define HOOK_STOP_TURNS_RESTORE(turn_order, turn_count, base, slot, restore_item)    ((void)0)
   #define HOOK_STEP_DRAGON_AP(countdown, ap_cost_expr, member, set_pending, count_out) ((void)0)
+  #define HOOK_SKILL_INK_MOVE(add_call, slot_lvalue) \
+      add_call;                                      \
+      (slot_lvalue) = 0
 #else
   #define HOOK_SELECT(matching_expr, host_expr) (host_expr)
 
@@ -871,6 +879,13 @@ SEAM_HELPER static inline void Hook_ShopClampBuyCount(s32 held, s32 stack_cap, u
               }                                                                        \
           }                                                                            \
           break;                                                                       \
+      } while (0)
+  #define HOOK_SKILL_INK_MOVE(add_call, slot_lvalue)                       \
+      do {                                                                 \
+          s32 hook_added_ = (add_call);                                    \
+          if (hook_added_ || !HOOK_FIX(HOOK_FIX_SKILL_INK_KEEP_ON_FULL)) { \
+              (slot_lvalue) = 0;                                           \
+          }                                                                \
       } while (0)
 #endif
 

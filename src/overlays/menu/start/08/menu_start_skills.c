@@ -439,13 +439,14 @@ MATCH void Menu_SkillsConfirmAction(void) {
     if (*key & g_InputMasks[MENU_INPUT_CONFIRM]) {
         if (*toggle != 0) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
-            Char_AbilityAdd(*(Party_GetAbilities(g_UIPanelTasks[16].v.abilities.member,
-                                                 g_UIPanelTasks[16].v.abilities.ability_type, CHAR_INDEX_RYU) +
-                              g_UIPanelTasks[16].v.abilities.cursor),
-                            CHAR_INDEX_RYU, 1, 0);
-            *(Party_GetAbilities(g_UIPanelTasks[16].v.abilities.member, g_UIPanelTasks[16].v.abilities.ability_type,
-                                 0) +
-              g_UIPanelTasks[16].v.abilities.cursor) = 0;
+            HOOK_SKILL_INK_MOVE(
+                Char_AbilityAdd(*(Party_GetAbilities(g_UIPanelTasks[16].v.abilities.member,
+                                                     g_UIPanelTasks[16].v.abilities.ability_type, CHAR_INDEX_RYU) +
+                                  g_UIPanelTasks[16].v.abilities.cursor),
+                                CHAR_INDEX_RYU, 1, 0),
+                *(Party_GetAbilities(g_UIPanelTasks[16].v.abilities.member, g_UIPanelTasks[16].v.abilities.ability_type,
+                                     0) +
+                  g_UIPanelTasks[16].v.abilities.cursor));
         } else {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
         }
