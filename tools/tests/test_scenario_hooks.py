@@ -32,9 +32,8 @@ static int Choose(int row, int step, int last) {
     calls++;
     return step == 0x80 ? last - row : row;
 }
-#define HOOK_VALUE(id, row, step, last) Choose(row, step, last)
-#include "engine/ui/message/ui_message_dispatch_answer_step.c"
-#include "engine/ui/message/ui_message_run_step_close_choice.c"
+#define HOOK_VALUE(id, a, b, c, ...) Choose(a, b, c)
+#include "engine/ui/message/ui_message.c"
 
 MessageState g_UIMessageState;
 static int answered;
