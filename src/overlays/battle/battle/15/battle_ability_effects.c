@@ -1,6 +1,7 @@
 /* The ability effects: rewards, reprisal, always hits, damage immunity and death. */
 #include "battle_15.h"
 #include "hooks/mods.h"
+#include "platform/seams.h"
 
 /* func_800A0000 */
 MATCH void Battle_CastCharm(void) {

@@ -14,13 +14,11 @@
   #define TURN_REGEN_ACTIVE(hp, ap)                     ((s16)(hp) != 0)
   #define TURN_REGEN_FLAGS(hp, ap)                      (BATTLE_HIT_HP | BATTLE_HIT_HP_LANDED)
   #define TURN_REGEN_ENEMY(slot, retail_stmt)           retail_stmt
-  #define ENEMY_TRIGGER_CRITICAL(enemy)                                          \
-      do {                                                                       \
-          if (((enemy)->event_flags & ENEMY_EVENT_CRITICAL) && RANDOM_MASK(1)) { \
-              g_Battle.flags |= BATTLE_STATE_CRITICAL;                           \
-              Battle_AllocEffect(BATTLE_EFFECT_MODE_BATTLER, 2u);                \
-          }                                                                      \
-      } while (0)
+  #define ENEMY_TRIGGER_CRITICAL(enemy)                                      \
+      if (((enemy)->event_flags & ENEMY_EVENT_CRITICAL) && RANDOM_MASK(1)) { \
+          g_Battle.flags |= BATTLE_STATE_CRITICAL;                           \
+          Battle_AllocEffect(BATTLE_EFFECT_MODE_BATTLER, 2u);                \
+      }
   #define ENEMY_REPRISAL_THRESHOLD(enemy) (0x46)
 #else
   #define DECOMP_RESTORE_DISPLACED_ITEM(category, item) (Item_Add((category), (item), 1, 0) ? 0u : 1u)
