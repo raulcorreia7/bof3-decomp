@@ -11,7 +11,7 @@ def test_exempt_data_table_paths() -> None:
     for path in (
         "src/engine/game/00/data.c",
         "src/overlays/area/area030/04/data_801E31E0.c",
-        "src/overlays/commu/commu01/07/fairy_scene.c",
+        "src/overlays/commu/commu01/07/overlay_data_3.c",
         "src/overlays/battle/battle/03/battle_data.c",
         "src/overlays/area/area001/13/D_801F0000.c",
         "src/overlays/area/area001/13/foo_Data.c",
