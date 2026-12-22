@@ -1,5 +1,6 @@
 /* The enemy sounds, drops, defeat, critical hits and the desert defeat. */
 #include "battle_03.h"
+#include "hooks/gameplay.h"
 #include "hooks/mods.h"
 #include "platform/seams.h"
 
@@ -91,10 +92,7 @@ MATCH void Battle_ResetEnemyTurn(void) {
 
 /* func_801E5704 */
 MATCH void Battle_TriggerCritical(void) {
-    if ((g_BattleCurrentEnemy->event_flags & ENEMY_EVENT_CRITICAL) && RANDOM_MASK(1)) {
-        g_Battle.flags |= BATTLE_STATE_CRITICAL;
-        Battle_AllocEffect(BATTLE_EFFECT_MODE_BATTLER, 2u);
-    }
+    ENEMY_TRIGGER_CRITICAL(g_BattleCurrentEnemy);
 }
 
 /* func_801E5768 */
