@@ -112,8 +112,16 @@ MATCH s16 Battle_CalcDamage(u8 attacker_slot, u8 target_slot, u16 element_id) {
             g_Game.members[attacker_slot].u.turn.action_flags.value &= ~BATTLER_ACTION_POWER_BOOST;
         }
     } else if (ENEMY_COMBATANT(attacker_slot).turn.action_flags.value & BATTLER_ACTION_POWER_BOOST) {
-        power                                        = &g_BattleCalcStats[1].power;
-        *power                                       = (*power * ENEMY_COMBATANT(attacker_slot).focus_counter) >> 1;
+        power = &g_BattleCalcStats[1].power;
+#if !MATCHING
+        if (HOOK_FIX(HOOK_FIX_ENEMY_FOCUS_STACK)) {
+            *power += (*power * ENEMY_COMBATANT(attacker_slot).focus_counter) >> 1;
+        } else {
+            *power = (*power * ENEMY_COMBATANT(attacker_slot).focus_counter) >> 1;
+        }
+#else
+        *power = (*power * ENEMY_COMBATANT(attacker_slot).focus_counter) >> 1;
+#endif
         ENEMY_COMBATANT(attacker_slot).focus_counter = 0;
         ENEMY_COMBATANT(attacker_slot).turn.action_flags.value &= ~BATTLER_ACTION_POWER_BOOST;
     }
@@ -305,6 +313,25 @@ MATCH static u32 Battle_RollBaseDamage(u8 attacker_slot, u8 target_slot, u8 skip
             damage = base - (Battle_CalcPartyDefense() & HALF_MASK);
         else
             damage = base;
+#if !MATCHING
+        if (HOOK_FIX(HOOK_FIX_ENEMY_CHIP_DAMAGE_BAND)) {
+            band = damage / -5;
+            if (damage >= -4)
+                band = 0;
+            if (damage < -0x33)
+                band = 8;
+            if (damage < 0)
+                damage = 0;
+        } else {
+            if (damage < 0)
+                damage = 0;
+            band = damage / -5;
+            if (damage >= -4)
+                band = 0;
+            if (damage < -0x33)
+                band = 8;
+        }
+#else
         if (damage < 0)
             damage = 0;
         band = damage / -5;
@@ -312,6 +339,7 @@ MATCH static u32 Battle_RollBaseDamage(u8 attacker_slot, u8 target_slot, u8 skip
             band = 0;
         if (damage < -0x33)
             band = 8;
+#endif
         damage <<= 8;
         damage += (ENEMY_COMBATANT(attacker_slot).level << 8) * (((RANDOM_MOD(2)) + 2) << 8) /
                   (s_BattleDamageBandDivisors[band & BYTE_MASK] << 8);

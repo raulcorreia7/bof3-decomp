@@ -292,6 +292,18 @@ MATCH void Shop_BuyChooseItem(void) {
             g_ShopItemCategory, g_ShopItemId);
         g_ShopItemCountMax = Psx_SafeShopCountMax(g_SaveData.zenny, g_ShopItemPrice, HOOK_CAP(stack, ITEM_STACK_MAX));
         held = Item_Count(g_ShopItemCategory, g_ShopItemId, 0) + Item_Count(g_ShopItemCategory, g_ShopItemId, 1);
+#if !MATCHING
+        {
+            s32 stack_cap = HOOK_VALUE(HOOK_LIMIT_ITEM, HOOK_CAP(stack, ITEM_STACK_MAX));
+            if (held >= stack_cap) {
+                g_ShopItemCount    = 0;
+                g_ShopItemCountMax = 0;
+            } else if ((stack_cap - held) < g_ShopItemCountMax) {
+                g_ShopItemCountMax = stack_cap - held;
+                g_ShopItemCount    = (g_ShopItemCountMax != 0) ? 1 : 0;
+            }
+        }
+#else
         if ((u8)held >= 100) {
             g_ShopItemCount    = 0;
             g_ShopItemCountMax = 0;
@@ -303,6 +315,7 @@ MATCH void Shop_BuyChooseItem(void) {
                 g_ShopItemCount = 0;
             }
         }
+#endif
         if (g_SaveData.zenny >= (u32)g_ShopItemPrice) {
             g_MenuYesNoCursor = 1;
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));

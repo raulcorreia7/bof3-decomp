@@ -246,6 +246,19 @@ MATCH void Battle_StopTurns(void) {
     base                 = g_Battle.turn_cursor - 1;
     g_Battle.action_lock = 4;
     slot                 = base & BYTE_MASK;
+#if !MATCHING
+    if (HOOK_FIX(HOOK_FIX_STOP_TURNS_ITEM_RESTORE)) {
+        while (slot < g_Battle.turn_count) {
+            if (g_Battle.turn_order[slot] != GAME_NONE) {
+                Battle_RestoreQueuedItem(g_Battle.turn_order[slot]);
+                g_Battle.turn_order[slot] = GAME_NONE;
+            }
+            base += 1;
+            slot = base & BYTE_MASK;
+        }
+        return;
+    }
+#endif
     if (g_Battle.turn_count >= slot) {
         do {
             if (g_Battle.turn_order[slot] != GAME_NONE) {
