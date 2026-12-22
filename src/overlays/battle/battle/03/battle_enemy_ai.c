@@ -1,5 +1,6 @@
 /* The enemy actors: scripts, target choice and actions. */
 #include "battle_03.h"
+#include "hooks/gameplay.h"
 #include "hooks/mods.h"
 #include "platform/seams.h"
 
@@ -863,7 +864,7 @@ MATCH static u8 Battle_CanEnemyReprisal(void) {
         if ((g_BattleCurrentEnemy->turn.damage_flags.value & BATTLER_DAMAGE_REPRISAL) != 0u) {
             return 1u;
         }
-        if ((RANDOM_PERCENT()) < 0x46) {
+        if ((RANDOM_PERCENT()) < ENEMY_REPRISAL_THRESHOLD(g_BattleCurrentEnemy)) {
             return 1u;
         }
     }
