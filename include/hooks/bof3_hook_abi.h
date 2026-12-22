@@ -29,7 +29,7 @@ extern "C" {
   #define BOF3_HOOK_MAX_ARGS         8u
 
     /* Generated descriptor count by tools/checks/mod_hooks.py --write. */
-  #define BOF3_HOOK_DESCRIPTOR_COUNT 241u
+  #define BOF3_HOOK_DESCRIPTOR_COUNT 246u
 /* End of generated descriptor count. */
 
 /* The three minimal Inversion-of-Control hook primitives. */
@@ -422,7 +422,12 @@ MOD_HELPER static inline const Bof3HookDescriptor* Bof3Hook_GetDescriptors(size_
     {5u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_FIX, 0, 0, "STOP_TURNS_ITEM_RESTORE", "fixes.stop_turns_item_restore", NULL},
     {6u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_FIX, 0, 0, "SCALE_ENEMY_LEVEL", "fixes.scale_enemy_level", NULL},
     {7u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_FIX, 0, 0, "EQUIP_TRIAL_ACCESSORY", "fixes.equip_trial_accessory", NULL},
-    /* Total: 241 descriptors. */
+    {8u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_FIX, 0, 0, "ENCOUNTER_ORIGIN_X", "fixes.encounter_origin_x", NULL},
+    {9u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_FIX, 0, 0, "ENEMY_AP_HEAL_CAP", "fixes.enemy_ap_heal_cap", NULL},
+    {10u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_FIX, 0, 0, "NOTING_TARGET_SLOT", "fixes.noting_target_slot", NULL},
+    {11u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_FIX, 0, 0, "LIGHTEST_ARMOR_BEST", "fixes.lightest_armor_best", NULL},
+    {12u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_FIX, 0, 0, "SKILL_INK_KEEP_ON_FULL", "fixes.skill_ink_keep_on_full", NULL},
+    /* Total: 246 descriptors. */
     /* End of the generated hook descriptors. */
     };
     /* clang-format on */
