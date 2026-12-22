@@ -12,7 +12,7 @@ MATCH void Char_ApplyLevelUps(s32 char_id) {
     HOOK_FUNC_VOID(HOOK_FUNC_CHAR_APPLY_LEVEL_UPS, char_id);
     work      = 0;
     new_level = 1;
-    while (new_level < HOOK_CAP(level, LEVEL_GROWTH_LEVEL_COUNT)) {
+    while (new_level < HOOK_LEVEL_LIMIT(LEVEL_GROWTH_LEVEL_COUNT)) {
         work += g_LevelGrowth[(u8)char_id][new_level].exp;
         if ((s32)g_SaveData.characters[(u8)char_id].exp < work) {
             break;
@@ -21,7 +21,7 @@ MATCH void Char_ApplyLevelUps(s32 char_id) {
     }
 
     current_level = g_SaveData.characters[(u8)char_id].level;
-    if (current_level == HOOK_CAP(level, LEVEL_GROWTH_LEVEL_COUNT)) {
+    if (current_level == HOOK_LEVEL_LIMIT(LEVEL_GROWTH_LEVEL_COUNT)) {
         return;
     }
     if (new_level - current_level <= 0) {

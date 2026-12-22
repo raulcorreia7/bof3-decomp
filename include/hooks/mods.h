@@ -1,7 +1,9 @@
 #ifndef HOOKS_MODS_H
 #define HOOKS_MODS_H
 
+#include "platform/attributes.h"
 #include "platform/config.h"
+#include "platform/types.h"
 
 /* Mod hooks: a generic pair a host defines before this header.
  *
@@ -627,6 +629,17 @@ enum HookSortOrder {
 /* Overrides a core gameplay cap (hp, ap, damage, zenny, level, stack); default is retail. */
 #ifndef HOOK_CAP
   #define HOOK_CAP(name, default_val) (default_val)
+#endif
+
+#if MATCHING
+  #define HOOK_LEVEL_LIMIT(default_count) (default_count)
+#else
+SEAM_HELPER static inline u32 Hook_MinU32(u32 a, u32 b) {
+    return a < b ? a : b;
+}
+
+  #define HOOK_LEVEL_LIMIT(default_count)                                                                      \
+      Hook_MinU32((u32)HOOK_TABLE_COUNT(level_growth, (default_count)), (u32)HOOK_CAP(level, (default_count)))
 #endif
 
 /* Function-level interception: returns early with handler's result when active.
