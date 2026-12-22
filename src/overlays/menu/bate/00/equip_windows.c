@@ -350,15 +350,8 @@ MATCH static void Menu_BateSetEquipability(void) {
     g_BateEquipState.equipped_items[3] = g_SaveData.characters[7].equip.armor;
     g_BateEquipState.equipped_items[4] = g_SaveData.characters[7].equip.accessories[0];
     /* @bug The trial set stores both accessories to the first accessory slot, so the second keeps its old value. */
-#if !MATCHING
-    if (HOOK_FIX(HOOK_FIX_EQUIP_TRIAL_ACCESSORY)) {
-        g_BateEquipState.equipped_items[5] = g_SaveData.characters[7].equip.accessories[1];
-    } else {
-        g_BateEquipState.equipped_items[4] = g_SaveData.characters[7].equip.accessories[1];
-    }
-#else
-    g_BateEquipState.equipped_items[4] = g_SaveData.characters[7].equip.accessories[1];
-#endif
+    g_BateEquipState.equipped_items[HOOK_SELECT(4, HOOK_FIX(HOOK_FIX_EQUIP_TRIAL_ACCESSORY) ? 5 : 4)] =
+        g_SaveData.characters[7].equip.accessories[1];
     g_BateEquipState.equipped_items[g_UIPanelTasks[1].v.selection.cursor] = slot;
 }
 

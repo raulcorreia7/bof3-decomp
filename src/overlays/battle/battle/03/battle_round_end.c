@@ -898,34 +898,10 @@ MATCH static u8 Battle_StepBattlers(void) {
                     goto clear;
                 }
                 countdown = g_Game.members[index].chr.ap;
-#if !MATCHING
-                {
-                    s32 ap_cost = HOOK_VALUE(HOOK_DRAGON_AP_COST, (s32)(*g_BattleGeneAPCost + 1) >> 1, index,
-                                             g_Battle.dragon_form);
-                    if ((s32)countdown < ap_cost) {
-                        g_Game.members[index].header.mode  = 6;
-                        g_Game.members[index].header.step  = 4;
-                        g_Game.members[index].sub.sub_step = 4;
-                        Battle_SetSlotPending(index);
-                        count += 1;
-                    } else {
-                        g_Game.members[index].u.turn.hp_change = 0;
-                        g_Game.members[index].u.turn.ap_change = 0;
-                        g_Game.members[index].chr.ap -= ap_cost;
-                        step                                   = ap_cost;
-                        g_Game.members[index].u.turn.ap_change = step;
-                        if (step != 0) {
-                            g_Game.members[index].header.step         = 5;
-                            g_Game.members[index].header.mode         = 6;
-                            g_Game.members[index].pick.vars           = 0;
-                            g_Game.members[index].sub.sub_step        = 0;
-                            g_Game.members[index].u.turn.target_flags = BATTLE_HIT_AP;
-                            Battle_SetSlotPending(index);
-                            count += 1;
-                        }
-                    }
-                }
-#else
+                HOOK_STEP_DRAGON_AP(
+                    countdown,
+                    HOOK_VALUE(HOOK_DRAGON_AP_COST, (s32)(*g_BattleGeneAPCost + 1) >> 1, index, g_Battle.dragon_form),
+                    g_Game.members[index], Battle_SetSlotPending(index), count);
                 if ((s32)countdown <
                     HOOK_VALUE(HOOK_DRAGON_AP_COST, (s32)(*g_BattleGeneAPCost + 1) >> 1, index, g_Battle.dragon_form)) {
                     g_Game.members[index].header.mode  = 6;
@@ -950,7 +926,6 @@ MATCH static u8 Battle_StepBattlers(void) {
                         count += 1;
                     }
                 }
-#endif
             } else {
             clear:
                 g_Game.members[index].u.turn.action_flags.volatile_value &= ~BATTLER_ACTION_UNK_5;
