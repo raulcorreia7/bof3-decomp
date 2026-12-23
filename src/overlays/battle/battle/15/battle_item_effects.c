@@ -526,7 +526,7 @@ MATCH static void Battle_ReviveQuarterHP(void) {
     battler = LOBU(*slot);
     if (BATTLER_IS_PLAYER(battler)) {
         base = g_Game.members[battler].chr.status;
-        if ((RANDOM_MASK(3) != 0) && ((base & 0x4000) != 0)) {
+        HOOK_REVIVE_IF(base, g_Battle.active_battler, battler, {
             battler = LOBU(*slot);
             if (BATTLER_IS_PLAYER(battler)) {
                 g_Battle.target_record->hp_change = (-g_Game.members[battler].chr.stats.max_hp >> 2);
@@ -537,7 +537,7 @@ MATCH static void Battle_ReviveQuarterHP(void) {
             }
             Battle_CureStatus(g_Battle.target, STATUS_KO);
             return;
-        }
+        });
         g_Battle.target_record->target_flags = 1;
     }
 }
