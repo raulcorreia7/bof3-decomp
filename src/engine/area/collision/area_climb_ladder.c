@@ -1,5 +1,6 @@
 /* The climb mount and dismount steps of the ladder climb. */
 #include "engine/game/00/game_00.h"
+#include "shared/etc.h"
 
 /* func_801B32D0 */
 MATCH void Area_ClimbMount(void) {

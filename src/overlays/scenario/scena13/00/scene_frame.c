@@ -3,6 +3,7 @@
 #define FAKE_DECL_AREA_SCROLL_TARGET_VOLATILE
 #define FAKE_DECL_AREA_SCROLL_TARGET_Y_VOLATILE
 #include "scena13_00.h"
+#include "area/effects.h"
 #include "menu/save_data.h"
 
 #include "overlays/scenario/shared/Scene_DispatchEntity.inc.c"

@@ -28,7 +28,7 @@ if _TOOLS not in sys.path:
 from bof3.adapters.git import ls_files
 from bof3.core.paths import ROOT
 from build.native import emit_host_psyq_headers
-from harness.direct import DirectCache, compiler_deps, make_watch
+from harness.direct import DirectCache, compiler_deps, linemarker_deps, make_watch
 from harness.kept_toml import entries
 
 HOST_PSYQ_DIR = ROOT / "build" / "host-psyq"
@@ -194,19 +194,28 @@ def scan_unit(
         if hit is not None:
             return hit
 
+    pre_bytes: bytes | None = None
+
     def remember(payload: dict) -> None:
         if direct is None or direct_key is None:
             return
-        deps = compiler_deps(base, unit, cwd=ROOT)
+        deps = (
+            linemarker_deps(pre_bytes)
+            if pre_bytes is not None
+            else compiler_deps(base, unit, cwd=ROOT)
+        )
         if deps is None:
             return
         direct.store(direct_key, payload, make_watch(ROOT, unit, deps, base))
 
     key = None
     if cache is not None:
-        text = subprocess.run(
+        pre = subprocess.run(
             [*base, "-E", unit], capture_output=True, check=False, cwd=ROOT
-        ).stdout
+        )
+        text = pre.stdout
+        if pre.returncode == 0:
+            pre_bytes = text
         pre_hash = hashlib.sha1(text).hexdigest()
         key = (
             cache
@@ -273,19 +282,28 @@ def scan_unit_c64(
         if isinstance(payload, dict) and "ok" in payload:
             return (payload["cls"], payload["first"]) if not payload["ok"] else None
 
+    pre_bytes: bytes | None = None
+
     def remember(payload: dict) -> None:
         if direct is None or direct_key is None:
             return
-        deps = compiler_deps(pre_flags, unit, cwd=ROOT)
+        deps = (
+            linemarker_deps(pre_bytes)
+            if pre_bytes is not None
+            else compiler_deps(pre_flags, unit, cwd=ROOT)
+        )
         if deps is None:
             return
         direct.store(direct_key, payload, make_watch(ROOT, unit, deps, pre_flags))
 
     key = None
     if cache is not None:
-        text = subprocess.run(
+        pre = subprocess.run(
             [*pre_flags, "-E", unit], capture_output=True, check=False, cwd=ROOT
-        ).stdout
+        )
+        text = pre.stdout
+        if pre.returncode == 0:
+            pre_bytes = text
         pre_hash = hashlib.sha1(text).hexdigest()
         key = (
             cache

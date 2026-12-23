@@ -19,6 +19,7 @@ endif()
 
 if(PROJECT_IS_TOP_LEVEL)
   enable_testing()
+  set(CMAKE_OPTIMIZE_DEPENDENCIES ON)
 endif()
 
 set(ROOT "${CMAKE_CURRENT_SOURCE_DIR}")
@@ -31,11 +32,34 @@ if(BOF3_DECOMP_GENERATOR_PYTHON)
 elseif(EXISTS "${ROOT}/.venv/bin/python")
   set(DECOMP_PYTHON "${ROOT}/.venv/bin/python")
 else()
-  find_package(Python3 COMPONENTS Interpreter QUIET)
-  if(Python3_Interpreter_FOUND)
-    set(DECOMP_PYTHON "${Python3_EXECUTABLE}")
+  set(_decomp_sibling_python "")
+  find_program(_decomp_git git)
+  if(_decomp_git)
+    execute_process(
+      COMMAND "${_decomp_git}" rev-parse --git-common-dir
+      WORKING_DIRECTORY "${ROOT}"
+      OUTPUT_VARIABLE _decomp_git_common_dir
+      OUTPUT_STRIP_TRAILING_WHITESPACE
+      ERROR_QUIET
+      RESULT_VARIABLE _decomp_git_rc
+    )
+    if(_decomp_git_rc EQUAL 0 AND _decomp_git_common_dir)
+      cmake_path(ABSOLUTE_PATH _decomp_git_common_dir BASE_DIRECTORY "${ROOT}")
+      get_filename_component(_decomp_main_worktree "${_decomp_git_common_dir}" DIRECTORY)
+      if(EXISTS "${_decomp_main_worktree}/.venv/bin/python")
+        set(_decomp_sibling_python "${_decomp_main_worktree}/.venv/bin/python")
+      endif()
+    endif()
+  endif()
+  if(_decomp_sibling_python)
+    set(DECOMP_PYTHON "${_decomp_sibling_python}")
   else()
-    set(DECOMP_PYTHON "")
+    find_package(Python3 COMPONENTS Interpreter QUIET)
+    if(Python3_Interpreter_FOUND)
+      set(DECOMP_PYTHON "${Python3_EXECUTABLE}")
+    else()
+      set(DECOMP_PYTHON "")
+    endif()
   endif()
 endif()
 
@@ -143,14 +167,95 @@ include("${ROOT}/cmake/native.cmake")
 include(CheckLanguage)
 check_language(C)
 option(BOF3_DECOMP_CCACHE "Use ccache as the host C compiler launcher" ON)
-if(BOF3_DECOMP_CCACHE AND NOT CMAKE_C_COMPILER_LAUNCHER)
+option(BOF3_DECOMP_FAST_LINKER "Use wild, mold, or lld for standalone native builds on Linux" ON)
+option(BOF3_DECOMP_SPLIT_DWARF "Enable -gsplit-dwarf for standalone native Debug builds on Linux (OFF by default: native_pointers.py reads full DWARF from bof3-native)" OFF)
+option(BOF3_DECOMP_TIME_TRACE "Emit compile timing traces for standalone native builds" OFF)
+if(BOF3_DECOMP_CCACHE AND NOT BOF3_DECOMP_TIME_TRACE AND NOT CMAKE_C_COMPILER_LAUNCHER)
   find_program(BOF3_DECOMP_CCACHE_PROGRAM NAMES ccache)
   if(BOF3_DECOMP_CCACHE_PROGRAM)
-    set(CMAKE_C_COMPILER_LAUNCHER "${BOF3_DECOMP_CCACHE_PROGRAM}")
+    if((NOT DEFINED BOF3_DECOMP_NATIVE_PCH OR BOF3_DECOMP_NATIVE_PCH) AND NOT CMAKE_DISABLE_PRECOMPILE_HEADERS)
+      set(_decomp_slop "pch_defines,time_macros,include_file_ctime,include_file_mtime")
+      if(DEFINED ENV{CCACHE_SLOPPINESS} AND NOT "$ENV{CCACHE_SLOPPINESS}" STREQUAL "")
+        set(_decomp_slop "$ENV{CCACHE_SLOPPINESS}")
+        foreach(_item IN ITEMS pch_defines time_macros include_file_ctime include_file_mtime)
+          if(NOT _decomp_slop MATCHES "(^|,)${_item}(,|$)")
+            string(APPEND _decomp_slop ",${_item}")
+          endif()
+        endforeach()
+      endif()
+      set(CMAKE_C_COMPILER_LAUNCHER "${CMAKE_COMMAND};-E;env;CCACHE_SLOPPINESS=${_decomp_slop};${BOF3_DECOMP_CCACHE_PROGRAM}")
+    else()
+      set(CMAKE_C_COMPILER_LAUNCHER "${BOF3_DECOMP_CCACHE_PROGRAM}")
+    endif()
   endif()
 endif()
 if(CMAKE_C_COMPILER AND DECOMP_PYTHON)
   enable_language(C)
+endif()
+if(PROJECT_IS_TOP_LEVEL AND CMAKE_C_COMPILER AND NOT CMAKE_CROSSCOMPILING AND CMAKE_SYSTEM_NAME STREQUAL "Linux")
+  if(
+    BOF3_DECOMP_FAST_LINKER
+    AND NOT DEFINED CMAKE_LINKER_TYPE
+    AND NOT CMAKE_EXE_LINKER_FLAGS MATCHES "-fuse-ld=|--ld-path="
+    AND NOT CMAKE_SHARED_LINKER_FLAGS MATCHES "-fuse-ld=|--ld-path="
+  )
+    include(CheckLinkerFlag)
+    foreach(_decomp_ld IN ITEMS WILD:wild:wild MOLD:mold:mold LLD:lld:ld.lld)
+      string(REPLACE ":" ";" _decomp_ld_pair "${_decomp_ld}")
+      list(GET _decomp_ld_pair 0 _decomp_ld_type)
+      list(GET _decomp_ld_pair 1 _decomp_ld_name)
+      list(GET _decomp_ld_pair 2 _decomp_ld_bin)
+      find_program(_decomp_ld_${_decomp_ld_name} "${_decomp_ld_bin}")
+      if(NOT _decomp_ld_${_decomp_ld_name})
+        continue()
+      endif()
+      if(DEFINED CMAKE_C_USING_LINKER_${_decomp_ld_type})
+        check_linker_flag(C "${CMAKE_C_USING_LINKER_${_decomp_ld_type}}" _decomp_ld_${_decomp_ld_name}_ok)
+        if(_decomp_ld_${_decomp_ld_name}_ok)
+          set(CMAKE_LINKER_TYPE "${_decomp_ld_type}")
+          message(STATUS "Fast linker (native): ${_decomp_ld_name} (CMAKE_LINKER_TYPE=${_decomp_ld_type})")
+          break()
+        endif()
+      else()
+        check_linker_flag(C "-fuse-ld=${_decomp_ld_name}" _decomp_ld_${_decomp_ld_name}_ok)
+        if(_decomp_ld_${_decomp_ld_name}_ok)
+          add_link_options("-fuse-ld=${_decomp_ld_name}")
+          message(STATUS "Fast linker (native): ${_decomp_ld_name}")
+          break()
+        elseif(_decomp_ld_name STREQUAL "wild" AND CMAKE_C_COMPILER_ID MATCHES "Clang")
+          check_linker_flag(C "--ld-path=wild" _decomp_ld_wild_path_ok)
+          if(_decomp_ld_wild_path_ok)
+            add_link_options("--ld-path=wild")
+            message(STATUS "Fast linker (native): wild (--ld-path=wild)")
+            break()
+          endif()
+        endif()
+      endif()
+    endforeach()
+  endif()
+  if(BOF3_DECOMP_SPLIT_DWARF)
+    include(CheckCCompilerFlag)
+    check_c_compiler_flag("-gsplit-dwarf" _decomp_has_split_dwarf)
+    if(_decomp_has_split_dwarf)
+      add_compile_options($<$<OR:$<CONFIG:>,$<CONFIG:Debug>>:-gsplit-dwarf>)
+      message(STATUS "Split DWARF (native): -gsplit-dwarf")
+    endif()
+  endif()
+endif()
+if(PROJECT_IS_TOP_LEVEL AND CMAKE_C_COMPILER AND BOF3_DECOMP_TIME_TRACE)
+  set(BOF3_DECOMP_NATIVE_UNITY OFF CACHE BOOL "" FORCE)
+  include(CheckCCompilerFlag)
+  check_c_compiler_flag("-ftime-trace" _decomp_has_ftime_trace)
+  if(_decomp_has_ftime_trace)
+    add_compile_options(-ftime-trace)
+    message(STATUS "Time trace (native): -ftime-trace")
+  else()
+    check_c_compiler_flag("-ftime-report" _decomp_has_ftime_report)
+    if(_decomp_has_ftime_report)
+      add_compile_options(-ftime-report)
+      message(STATUS "Time trace (native): -ftime-report")
+    endif()
+  endif()
 endif()
 _decomp_native_targets()
 
@@ -389,9 +494,6 @@ if(HAVE_GAME)
     "${TOOLS}/bof3/link/inputs.py"
   )
 
-  set(SYMS_OUTPUTS "")
-  set(SYMS_DEPS "${SYMS_TOOL_DEPS}")
-  set(SYMS_TARGETS "")
   set(IMAGE_BINS "")
   set(ENGINE_BINS "")
   set(OVERLAY_BINS "")
@@ -409,11 +511,17 @@ if(HAVE_GAME)
       "${ROOT}/build/asm/${image}/undefined_syms_auto.txt"
       "${ROOT}/build/asm/${image}/undefined_funcs_auto.txt"
     )
-    list(APPEND SYMS_OUTPUTS "${BLD}/${flat}.syms.ld")
-    list(APPEND SYMS_TARGETS "${image}")
-    list(APPEND SYMS_DEPS ${objs} ${sym_maps} ${link_inputs}
-      "${ROOT}/build/ld/${flat}.maps"
-      "${ROOT}/config/${image}/splat.yaml")
+    add_custom_command(
+      OUTPUT "${BLD}/${flat}.syms.ld"
+      COMMAND "${VENV_PYTHON}" "${TOOLS}/build/link_symbols.py" --root "${ROOT}" --build-dir "${BLD}"
+              --target "${image}" --output "${BLD}/${flat}.syms.ld"
+      DEPENDS ${objs} ${sym_maps} ${link_inputs}
+              "${ROOT}/build/ld/${flat}.maps"
+              "${ROOT}/config/${image}/splat.yaml"
+              ${SYMS_TOOL_DEPS}
+      WORKING_DIRECTORY "${ROOT}"
+      VERBATIM
+    )
     set(ld_args "")
     foreach(inp IN LISTS link_inputs)
       list(APPEND ld_args -T "${inp}")
@@ -466,17 +574,6 @@ if(HAVE_GAME)
       VERBATIM
     )
   endforeach()
-
-  if(SYMS_OUTPUTS)
-    add_custom_command(
-      OUTPUT ${SYMS_OUTPUTS}
-      COMMAND "${VENV_PYTHON}" "${TOOLS}/build/link_symbols.py" --root "${ROOT}" --build-dir "${BLD}"
-              --all ${SYMS_TARGETS}
-      DEPENDS ${SYMS_DEPS}
-      WORKING_DIRECTORY "${ROOT}"
-      VERBATIM
-    )
-  endif()
 
   add_custom_target(images ALL DEPENDS ${IMAGE_BINS})
   add_custom_target(engine DEPENDS ${ENGINE_BINS})

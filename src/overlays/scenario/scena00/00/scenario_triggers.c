@@ -1,5 +1,6 @@
 /* scena00: scenario triggers. */
 #include "scena00_00.h"
+#include "scenario/effect.h"
 
 static void Scene_RockTrainCage(void);
 static void Scene_ClearParty(void);

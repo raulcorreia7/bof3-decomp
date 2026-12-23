@@ -1,5 +1,6 @@
 /* The scenario call and the scene update. */
 #include "engine/game/00/game_00.h"
+#include "shared/etc.h"
 
 /* The scenario handler `call` (+0x10): the optional handler this unit belongs to (offsets +0x08/+0x0C carry its siblings, declared in Area_IsStepBlocked.c and Area_TestStepHooks.c). */
 

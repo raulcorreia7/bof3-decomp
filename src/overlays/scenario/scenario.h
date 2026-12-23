@@ -2,8 +2,6 @@
 #define SCENARIO_FAMILY_H
 
 #include "game.h"
-#include "area/effects.h"
-#include "scenario/effect.h"
 #include "scenario/runtime.h"
 
 /* The callers pass x and y as u16; the callee compares their low bytes. */

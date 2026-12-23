@@ -1,5 +1,6 @@
 /* scena00: scene modes. */
 #include "scena00_00.h"
+#include "area/effects.h"
 #include "platform/seams.h"
 
 static void Scene_TraceGreyLineDraw(void);

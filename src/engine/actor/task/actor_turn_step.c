@@ -1,5 +1,6 @@
 /* The actor turn step and the area scripts that follow it. */
 #include "engine/game/00/game_00.h"
+#include "shared/etc.h"
 #include "platform/seams.h"
 
 #define GAME_SELECTION_PAD_SIZE 4
