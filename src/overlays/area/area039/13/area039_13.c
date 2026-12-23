@@ -1,5 +1,6 @@
 /* area039: one source file; the bytes show no boundary inside this image. */
 #include "area039_13.h"
+#include "hooks/mods.h"
 
 #define AREA039_EXITS_BYTES           204
 #define AREA039_UNK_2_C_BYTES         232
@@ -206,7 +207,7 @@ MATCH static void Area_FadeOutMusic(void) {
 
 /* func_801F2F94 */
 MATCH static void Area_CastleCheckLeaderRei(void) {
-    if (g_SaveData.party.order[PARTY_ORDER_FIELD][0] == CHAR_ID_REI) {
+    if (HOOK_SELECT(g_SaveData.party.order[PARTY_ORDER_FIELD][0], g_Game.members[0].chr.character_id) == CHAR_ID_REI) {
         g_ScriptVars[1] = 0;
         return;
     }

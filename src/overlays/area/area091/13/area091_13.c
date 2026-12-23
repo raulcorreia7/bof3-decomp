@@ -1,5 +1,6 @@
 /* area091: one source file; the bytes show no boundary inside this image. */
 #include "area091_13.h"
+#include "hooks/mods.h"
 
 /* D_801F2C00 */
 const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(91);
@@ -47,8 +48,8 @@ MATCH void Area_AnswerMeryleepFarewell(void) {
 
 /* func_801F2DB0 */
 MATCH void Area_ShrineCheckLeaderAndTiara(void) {
-    if (*g_SaveData.party.order[PARTY_ORDER_FIELD] != CHAR_ID_PECO &&
-        *g_SaveData.party.order[PARTY_ORDER_FIELD] != CHAR_ID_TEEPO) {
+    if (HOOK_SELECT(*g_SaveData.party.order[PARTY_ORDER_FIELD], g_Game.members[0].chr.character_id) != CHAR_ID_PECO &&
+        HOOK_SELECT(*g_SaveData.party.order[PARTY_ORDER_FIELD], g_Game.members[0].chr.character_id) != CHAR_ID_TEEPO) {
         g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
         return;
     }
