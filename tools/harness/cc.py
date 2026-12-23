@@ -48,9 +48,9 @@ import stat
 import subprocess
 import sys
 import tempfile
-from typing import Any
 import time
 from pathlib import Path
+from typing import Any
 
 _TOOLS = str(Path(__file__).resolve().parents[1])
 if _TOOLS not in sys.path:
