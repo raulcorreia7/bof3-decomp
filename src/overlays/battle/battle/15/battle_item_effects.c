@@ -155,40 +155,40 @@ MATCH void Battle_ApplyQueuedHit(void) {
         s16 gained      = 0;
 
         if (g_Battle.action->drain_flags == 1) {
-            if (BATTLER_IS_PLAYER(g_Battle.target) || ENEMY_COMBATANT(g_Battle.target).hp != 0xFFFF) {
+            if (BATTLER_IS_PLAYER(g_Battle.target) || ENEMY_COMBATANT(g_Battle.target).hp != HALF_MASK) {
                 drain_value = g_Battle.target_record->hp_change > 0 ? g_Battle.target_record->hp_change : 0;
             }
             if (g_Battle.active_battler < 3) {
                 if (g_Game.members[g_Battle.active_battler].chr.stats.max_hp <
                     g_Game.members[g_Battle.active_battler].chr.hp + drain_value) {
-                    g_Battle.action->drain_flags |= 4;
+                    g_Battle.action->drain_flags |= BATTLE_DRAIN_FLAG_HP_OVERFLOW;
                 }
                 gained = Char_AddPoints(&g_Game.members[g_Battle.active_battler].chr.hp,
                                         g_Game.members[g_Battle.active_battler].chr.stats.max_hp, drain_value);
             } else {
                 if (ENEMY_COMBATANT(g_Battle.active_battler).stats.max_hp <
                     ENEMY_COMBATANT(g_Battle.active_battler).hp + drain_value) {
-                    g_Battle.action->drain_flags |= 4;
+                    g_Battle.action->drain_flags |= BATTLE_DRAIN_FLAG_HP_OVERFLOW;
                 }
                 gained = Char_AddPoints(&ENEMY_COMBATANT(g_Battle.active_battler).hp,
                                         ENEMY_COMBATANT(g_Battle.active_battler).stats.max_hp, drain_value);
             }
             Battle_QueueAction(-gained, g_BattleActiveBattler_nv);
         } else {
-            if (BATTLER_IS_PLAYER(g_Battle.target) || ENEMY_COMBATANT(g_Battle.target).ap != 0xFFFF) {
+            if (BATTLER_IS_PLAYER(g_Battle.target) || ENEMY_COMBATANT(g_Battle.target).ap != HALF_MASK) {
                 drain_value = g_Battle.target_record->ap_change > 0 ? g_Battle.target_record->ap_change : 0;
             }
             if (g_Battle.active_battler < 3) {
                 if (g_Game.members[g_Battle.active_battler].chr.stats.max_ap <
                     g_Game.members[g_Battle.active_battler].chr.ap + drain_value) {
-                    g_Battle.action->drain_flags |= 8;
+                    g_Battle.action->drain_flags |= BATTLE_DRAIN_FLAG_AP_OVERFLOW;
                 }
                 gained = Char_AddPoints(&g_Game.members[g_Battle.active_battler].chr.ap,
                                         g_Game.members[g_Battle.active_battler].chr.stats.max_ap, drain_value);
             } else {
                 if (ENEMY_COMBATANT(g_Battle.active_battler).stats.max_ap <
                     ENEMY_COMBATANT(g_Battle.active_battler).ap + drain_value) {
-                    g_Battle.action->drain_flags |= 8;
+                    g_Battle.action->drain_flags |= BATTLE_DRAIN_FLAG_AP_OVERFLOW;
                 }
                 gained = Char_AddPoints(&ENEMY_COMBATANT(g_Battle.active_battler).ap,
                                         ENEMY_COMBATANT(g_Battle.active_battler).stats.max_ap, drain_value);
