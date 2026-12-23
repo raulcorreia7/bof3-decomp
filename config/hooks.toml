@@ -245,6 +245,7 @@ hook = [
   { name = "DECOMP_WS_TEEPO_SHADE_END", kind = "named", header = "hooks/viewport.h", tier = "internal", internal_reason = "host_only", context = "" },
   { name = "DECOMP_WS_CORNER_LEFT_X", kind = "named", header = "hooks/viewport.h", tier = "internal", internal_reason = "host_only", context = "" },
   { name = "DECOMP_WS_CORNER_RIGHT_X", kind = "named", header = "hooks/viewport.h", tier = "internal", internal_reason = "host_only", context = "" },
+  { name = "DECOMP_WS_PROPORTIONAL_X", kind = "named", header = "hooks/viewport.h", tier = "internal", internal_reason = "host_only", context = "" },
   { name = "DECOMP_WS_CLOUD_END", kind = "named", header = "hooks/viewport.h", tier = "internal", internal_reason = "host_only", context = "" },
   { name = "DECOMP_WS_PILLAR_OFFSCREEN_X", kind = "named", header = "hooks/viewport.h", tier = "internal", internal_reason = "host_only", context = "" },
   { name = "DECOMP_WS_SE_TRANSITION_PAN", kind = "named", header = "hooks/viewport.h", tier = "internal", internal_reason = "host_only", context = "" },

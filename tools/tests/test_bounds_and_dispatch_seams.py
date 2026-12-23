@@ -82,9 +82,9 @@ int main(void) {
     assert(Seam_PartyActorIndexValid(7, 8) == 1);
     assert(Seam_PartyActorIndexValid(8, 8) == 0);
     assert(Seam_PartyActorIndexValid(0xFF, 8) == 0);
-    assert(Seam_LookupPartyActorSelection(actor_sel, 8, 2, 0) == 50);
-    assert(Seam_LookupPartyActorSelection(actor_sel, 8, 8, 0) == 0);
-    assert(Seam_LookupPartyActorSelection(actor_sel, 8, 0xFF, 0) == 0);
+    assert(Seam_GetPartyActorSelection(actor_sel, 8, 2, 0) == 50);
+    assert(Seam_GetPartyActorSelection(actor_sel, 8, 8, 0) == 0);
+    assert(Seam_GetPartyActorSelection(actor_sel, 8, 0xFF, 0) == 0);
 
     /* Checked indirect dispatch tables. */
     const VoidFn vtable[4] = {handler_zero, NULL, handler_zero, NULL};
@@ -145,25 +145,64 @@ def test_bounds_dispatch_and_proportional_widescreen_seams(tmp_path: Path) -> No
 
 
 def test_area_sources_use_composable_seams() -> None:
-    area049 = (ROOT / "src/overlays/area/area049/14/area049_14.c").read_text(encoding="utf-8")
-    assert "HOOK_SELECT(g_SaveData.party.order[PARTY_ORDER_FIELD][1], g_Game.members[1].chr.character_id)" in area049
-    assert "HOOK_SELECT(g_SaveData.party.order[PARTY_ORDER_FIELD][2], g_Game.members[2].chr.character_id)" in area049
+    area049 = (ROOT / "src/overlays/area/area049/14/area049_14.c").read_text(
+        encoding="utf-8"
+    )
+    assert (
+        "HOOK_SELECT(g_SaveData.party.order[PARTY_ORDER_FIELD][1], g_Game.members[1].chr.character_id)"
+        in area049
+    )
+    assert (
+        "HOOK_SELECT(g_SaveData.party.order[PARTY_ORDER_FIELD][2], g_Game.members[2].chr.character_id)"
+        in area049
+    )
 
-    area067 = (ROOT / "src/overlays/area/area067/14/area067_14.c").read_text(encoding="utf-8")
-    assert "Seam_LookupPartyActorSelection(g_AreaMaekyssGorgeType3MemberSpawns" in area067
-    assert "HOOK_SELECT(g_SaveData.party.order[PARTY_ORDER_FIELD][0], g_Game.members[0].chr.character_id)" in area067
-    assert "HOOK_SELECT(g_SaveData.party.order[PARTY_ORDER_FIELD][1], g_Game.members[1].chr.character_id)" in area067
-    assert "HOOK_SELECT(g_SaveData.party.order[PARTY_ORDER_FIELD][2], g_Game.members[2].chr.character_id)" in area067
+    area067 = (ROOT / "src/overlays/area/area067/14/area067_14.c").read_text(
+        encoding="utf-8"
+    )
+    assert "Seam_GetPartyActorSelection(g_AreaMaekyssGorgeType3MemberSpawns" in area067
+    assert (
+        "HOOK_SELECT(g_SaveData.party.order[PARTY_ORDER_FIELD][0], g_Game.members[0].chr.character_id)"
+        in area067
+    )
+    assert (
+        "HOOK_SELECT(g_SaveData.party.order[PARTY_ORDER_FIELD][1], g_Game.members[1].chr.character_id)"
+        in area067
+    )
+    assert (
+        "HOOK_SELECT(g_SaveData.party.order[PARTY_ORDER_FIELD][2], g_Game.members[2].chr.character_id)"
+        in area067
+    )
 
-    area199 = (ROOT / "src/overlays/area/area199/13/area199_13.c").read_text(encoding="utf-8")
+    area199 = (ROOT / "src/overlays/area/area199/13/area199_13.c").read_text(
+        encoding="utf-8"
+    )
     assert "DECOMP_WS_PROPORTIONAL_X(0x100)" in area199
 
-    bundle = (ROOT / "src/engine/area/map/area_draw_parts.c").read_text(encoding="utf-8")
-    assert "SYS_DISPATCH_CHECKED_1(g_BundleOpcodes, BUNDLE_OPCODE_COUNT, opcode, record)" in bundle
-    assert "Seam_MapCellCoordInBounds(column, row, g_AreaMapBundle.width, g_AreaMapBundle.height)" in bundle
+    bundle = (ROOT / "src/engine/area/map/area_draw_parts.c").read_text(
+        encoding="utf-8"
+    )
+    assert (
+        "SYS_DISPATCH_CHECKED_1(g_BundleOpcodes, BUNDLE_OPCODE_COUNT, opcode, record)"
+        in bundle
+    )
+    assert (
+        "Seam_MapCellCoordInBounds(column, row, g_AreaMapBundle.width, g_AreaMapBundle.height)"
+        in bundle
+    )
 
-    scene = (ROOT / "src/engine/area/map/area_scene_dispatch.c").read_text(encoding="utf-8")
-    assert "SYS_DISPATCH_CHECKED(g_AreaSceneModeHandlers, AREA_SCENE_MODE_COUNT, g_GameIndicatorMode)" in scene
+    scene = (ROOT / "src/engine/area/map/area_scene_dispatch.c").read_text(
+        encoding="utf-8"
+    )
+    assert (
+        "SYS_DISPATCH_CHECKED(g_AreaSceneModeHandlers, AREA_SCENE_MODE_COUNT, g_GameIndicatorMode)"
+        in scene
+    )
 
-    battle_items = (ROOT / "src/overlays/battle/battle/15/battle_item_effects.c").read_text(encoding="utf-8")
-    assert "SYS_DISPATCH_CHECKED(g_BattleItemEffects, BATTLE_ITEM_EFFECT_COUNT, effect)" in battle_items
+    battle_items = (
+        ROOT / "src/overlays/battle/battle/15/battle_item_effects.c"
+    ).read_text(encoding="utf-8")
+    assert (
+        "SYS_DISPATCH_CHECKED(g_BattleItemEffects, BATTLE_ITEM_EFFECT_COUNT, effect)"
+        in battle_items
+    )

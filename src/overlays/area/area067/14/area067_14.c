@@ -527,8 +527,8 @@ MATCH void Area_SpawnPartySlot0Actor(void) {
     Seam_GuardPartyActorIndex(index, AREA067_MAEKYSS_GORGE_TYPE_3_MEMBER_SPAWNS_BYTES);
     y         = g_Game.members[0].pos.y.fixed;
     x         = g_Game.members[0].pos.x.fixed;
-    selection = Seam_LookupPartyActorSelection(g_AreaMaekyssGorgeType3MemberSpawns,
-                                               AREA067_MAEKYSS_GORGE_TYPE_3_MEMBER_SPAWNS_BYTES, index, 0);
+    selection = Seam_GetPartyActorSelection(g_AreaMaekyssGorgeType3MemberSpawns,
+                                            AREA067_MAEKYSS_GORGE_TYPE_3_MEMBER_SPAWNS_BYTES, index, 0);
     result    = Actor_SpawnAt(3, 0, selection, x, y, g_Game.members[0].pos.z.fixed);
     if ((u8)result != GAME_NONE) {
         SELF(Actor)->param.value = result;
@@ -548,8 +548,8 @@ MATCH void Area_SpawnPartySlot1Actor(void) {
     Seam_GuardPartyActorIndex(index, AREA067_MAEKYSS_GORGE_TYPE_3_MEMBER_SPAWNS_BYTES);
     y         = HOOK_SELECT(g_Game.members[1].screen_y.signed_value, g_Game.members[1].pos.y.fixed);
     x         = HOOK_SELECT(g_Game.members[1].screen_x.signed_value, g_Game.members[1].pos.x.fixed);
-    selection = Seam_LookupPartyActorSelection(g_AreaMaekyssGorgeType3MemberSpawns,
-                                               AREA067_MAEKYSS_GORGE_TYPE_3_MEMBER_SPAWNS_BYTES, index, 0);
+    selection = Seam_GetPartyActorSelection(g_AreaMaekyssGorgeType3MemberSpawns,
+                                            AREA067_MAEKYSS_GORGE_TYPE_3_MEMBER_SPAWNS_BYTES, index, 0);
     result    = Actor_SpawnAt(3, 0, selection, x, y, g_Game.members[1].pos.z.fixed);
     if ((u8)result != GAME_NONE) {
         SELF(Actor)->param.value = result;
@@ -569,8 +569,8 @@ MATCH void Area_SpawnPartySlot2Actor(void) {
     Seam_GuardPartyActorIndex(index, AREA067_MAEKYSS_GORGE_TYPE_3_MEMBER_SPAWNS_BYTES);
     y         = HOOK_SELECT(g_Game.members[2].screen_y.signed_value, g_Game.members[2].pos.y.fixed);
     x         = HOOK_SELECT(g_Game.members[2].screen_x.signed_value, g_Game.members[2].pos.x.fixed);
-    selection = Seam_LookupPartyActorSelection(g_AreaMaekyssGorgeType3MemberSpawns,
-                                               AREA067_MAEKYSS_GORGE_TYPE_3_MEMBER_SPAWNS_BYTES, index, 0);
+    selection = Seam_GetPartyActorSelection(g_AreaMaekyssGorgeType3MemberSpawns,
+                                            AREA067_MAEKYSS_GORGE_TYPE_3_MEMBER_SPAWNS_BYTES, index, 0);
     result    = Actor_SpawnAt(3, 0, selection, x, y, g_Game.members[2].pos.z.fixed);
     if ((u8)result != GAME_NONE) {
         SELF(Actor)->param.value = result;

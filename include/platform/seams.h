@@ -75,17 +75,17 @@
       do {                                                        \
           ((codes) + (y) * (width))[x] = (code);                  \
       } while (0)
-  #define Seam_CharSlotOrDefault(table, count, char_id)                 ((table)[(char_id)])
-  #define Seam_PartyActorIndexValid(index, limit)                       1
-  #define Seam_GuardPartyActorIndex(index, limit)                       ((void)0)
-  #define Seam_LookupPartyActorSelection(table, count, index, fallback) ((table)[(index)])
+  #define Seam_CharSlotOrDefault(table, count, char_id)              ((table)[(char_id)])
+  #define Seam_PartyActorIndexValid(index, limit)                    1
+  #define Seam_GuardPartyActorIndex(index, limit)                    ((void)0)
+  #define Seam_GetPartyActorSelection(table, count, index, fallback) ((table)[(index)])
 
   /* --------------------------------------------------------------------------
    * 3. Control-Flow Safety Guards
    * -------------------------------------------------------------------------- */
-  #define Seam_ReturnIfZeroDepth(vz, out_xy)                            ((void)0)
-  #define Seam_ReturnIfZeroMoveTimer(timer, vel_z)                      ((void)0)
-  #define Seam_ReturnIfNullExamine(record, direction, saved_dir)        ((void)0)
+  #define Seam_ReturnIfZeroDepth(vz, out_xy)                         ((void)0)
+  #define Seam_ReturnIfZeroMoveTimer(timer, vel_z)                   ((void)0)
+  #define Seam_ReturnIfNullExamine(record, direction, saved_dir)     ((void)0)
   #define Seam_GuardNullExamineAction(record, msg_id, request, req_val, step, set_step, request_message) ((void)0)
   #define Seam_GuardFadeStep(step, limit, fade_slot, fade_count, matches_owner, free_fade, flags, mask, mode, \
                              saved_mode, step_out, reset_step)                                                \
@@ -107,8 +107,8 @@
       strcpy((dst), (src));                                                             \
       (size_out) = (size_in);                                                           \
       (idx)++
-  #define SYS_DISPATCH_CHECKED(table, count, idx)         ((table)[(idx)]())
-  #define SYS_DISPATCH_CHECKED_1(table, count, idx, arg0) ((table)[(idx)]((arg0)))
+  #define SYS_DISPATCH_CHECKED(table, count, idx)           ((table)[(idx)]())
+  #define SYS_DISPATCH_CHECKED_1(table, count, idx, record) ((table)[(idx)]((record)))
 
 #else
 
@@ -169,7 +169,7 @@ SEAM_HELPER static inline void Seam_WriteMapCellCodeSafe(u8* codes, s32 x, s32 y
     codes[y * width + x] = (u8)code;
 }
 
-SEAM_HELPER static inline u8 Seam_CharSlotLookupSafe(const u8* table, u32 count, u32 char_id) {
+SEAM_HELPER static inline u8 Seam_GetCharSlotSafe(const u8* table, u32 count, u32 char_id) {
     return table != NULL && char_id < count ? table[char_id] : 0u;
 }
 
@@ -298,7 +298,7 @@ SEAM_HELPER static inline u32 Seam_ClampTurnRampSlotU32(u32 slot, u32 count) {
       Seam_ReadMapCellCodeSafe((codes), (s32)(x), (s32)(y), (s32)(width), (s32)(height))
   #define Seam_WriteMapCellCode(codes, x, y, width, height, code)                                      \
       Seam_WriteMapCellCodeSafe((codes), (s32)(x), (s32)(y), (s32)(width), (s32)(height), (s32)(code))
-  #define Seam_CharSlotOrDefault(table, count, char_id) Seam_CharSlotLookupSafe((table), (u32)(count), (u32)(char_id))
+  #define Seam_CharSlotOrDefault(table, count, char_id) Seam_GetCharSlotSafe((table), (u32)(count), (u32)(char_id))
   #define Seam_PartyActorIndexValid(index, limit)       ((u32)(index) < (u32)(limit))
   #define Seam_GuardPartyActorIndex(index, limit) \
       do {                                        \
@@ -306,7 +306,7 @@ SEAM_HELPER static inline u32 Seam_ClampTurnRampSlotU32(u32 slot, u32 count) {
               return;                             \
           }                                       \
       } while (0)
-  #define Seam_LookupPartyActorSelection(table, count, index, fallback)                 \
+  #define Seam_GetPartyActorSelection(table, count, index, fallback)                    \
       Seam_PartyActorSelectionSafe((table), (u32)(count), (u32)(index), (u8)(fallback))
 
 /* ============================================================================
@@ -591,19 +591,19 @@ SEAM_HELPER static inline void Seam_CopyCardDirEntry(char* dst, const char* src,
               (idx)++;                                                                  \
           }                                                                             \
       } while (0)
-  #define SYS_DISPATCH_CHECKED(table, count, idx)                               \
-      do {                                                                      \
-          u32 dispatch_idx_ = (u32)(idx);                                       \
-          if (dispatch_idx_ < (u32)(count) && (table)[dispatch_idx_] != NULL) { \
-              (table)[dispatch_idx_]();                                         \
-          }                                                                     \
+  #define SYS_DISPATCH_CHECKED(table, count, idx)                                   \
+      do {                                                                          \
+          u32 dispatch_index_ = (u32)(idx);                                         \
+          if (dispatch_index_ < (u32)(count) && (table)[dispatch_index_] != NULL) { \
+              (table)[dispatch_index_]();                                           \
+          }                                                                         \
       } while (0)
-  #define SYS_DISPATCH_CHECKED_1(table, count, idx, arg0)                       \
-      do {                                                                      \
-          u32 dispatch_idx_ = (u32)(idx);                                       \
-          if (dispatch_idx_ < (u32)(count) && (table)[dispatch_idx_] != NULL) { \
-              (table)[dispatch_idx_]((arg0));                                   \
-          }                                                                     \
+  #define SYS_DISPATCH_CHECKED_1(table, count, idx, record)                         \
+      do {                                                                          \
+          u32 dispatch_index_ = (u32)(idx);                                         \
+          if (dispatch_index_ < (u32)(count) && (table)[dispatch_index_] != NULL) { \
+              (table)[dispatch_index_]((record));                                   \
+          }                                                                         \
       } while (0)
 
 #endif
