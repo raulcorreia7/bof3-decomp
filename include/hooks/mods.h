@@ -718,6 +718,7 @@ SEAM_HELPER static inline u32 Hook_MinU32(u32 a, u32 b) {
   #define HOOK_NOCLIP_ALLOW_STEP(step_x, step_y)                         (0)
   #define HOOK_NOCLIP_ACTOR_STEP(step_x, step_y, result)                 ((void)0)
   #define HOOK_NOCLIP_PROBE_STEP(step_x, step_y)                         ((void)0)
+  #define HOOK_PROTO(params)                                             ()
   #define HOOK_ROCK_CELL_BLOCKED_EXTRA_PARAMS                            , s32 stale_a2, s32 stale_a3
   #define HOOK_ROCK_CELL_BLOCKED_Y(y, stale_a3)                                              \
       (((stale_a3) &= HALF_MASK), ((stale_a3) |= (u16)(y) << 16), ((stale_a3) & 0xFFFF0000))
@@ -993,6 +994,7 @@ SEAM_HELPER static inline int Hook_NoClipInBounds(s32 step_x, s32 step_y, s32 ma
               return 0;                                     \
           }                                                 \
       } while (0)
+  #define HOOK_PROTO(params) params
   #define HOOK_ROCK_CELL_BLOCKED_EXTRA_PARAMS
   #define HOOK_ROCK_CELL_BLOCKED_Y(y, stale_a3) ((s32)((u32)(u16)(y) << 16))
   #define HOOK_ROCK_CELL_EMPTY(ix, iy)                                                                    \

@@ -2,6 +2,7 @@
 #define OVERLAY_ACTOR_TASK_H
 
 #include "types.h"
+#include "hooks/mods.h"
 #include "platform/platform.h"
 #include "sys/actor.h"
 /* func_8014DC08 */
@@ -93,7 +94,7 @@ void                        Actor_RockRest(void);
 /* func_8019C244 */
 s32                         Actor_RockIsBlockedAtEdge(void);
 /* func_8019C4F0 */
-s32 Actor_RockIsCellBlocked FAKE_OMIT_PROTO((s32 raw_x, s32 raw_y));
+s32 Actor_RockIsCellBlocked HOOK_PROTO((s32 raw_x, s32 raw_y));
 /* func_801A4914 */
 void                        Actor_StartFacingScript(void);
 /* func_801A4B80 */

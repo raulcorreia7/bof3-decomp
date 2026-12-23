@@ -6,6 +6,7 @@
 
 #include "overlays/area/worlds/world03.h"
 #include "scenario/effect.h"
+#include "hooks/mods.h"
 #include "platform/platform.h"
 
 #define AREA135_DECIMAL_FORMAT_BYTES                   8
@@ -139,7 +140,7 @@ extern u8 g_BlackShipEarlySearchSpotSpawns[AREA135_SEARCH_SPOT_COUNT][AREA135_SE
 
 /* func_80159B9C */
 /* No prototype: the retail callers pass the words unnarrowed. */
-void UI_WindowDrawPanelBox   FAKE_OMIT_PROTO((s16 x, s16 y, u8 w, u8 h));
+void UI_WindowDrawPanelBox   HOOK_PROTO((s16 x, s16 y, u8 w, u8 h));
 /* func_80159FA0; no prototype when matching, as above. */
 void UI_WindowDrawBoxOutline FAKE_OMIT_PROTO((s32 x, s32 y, u8 width, u8 height));
 /* The engine places a work row from a spawn record. */

@@ -161,8 +161,8 @@ def test_rock_and_shrine_matching_identity() -> None:
 #include "platform/config.h"
 #include "match/match.h"
 #include "hooks/mods.h"
-s32 Actor_RockIsCellBlocked FAKE_OMIT_PROTO((s32 raw_x, s32 raw_y));
-void UI_WindowDrawPanelBox FAKE_OMIT_PROTO((s16 x, s16 y, u8 w, u8 h));
+s32 Actor_RockIsCellBlocked HOOK_PROTO((s32 raw_x, s32 raw_y));
+void UI_WindowDrawPanelBox HOOK_PROTO((s16 x, s16 y, u8 w, u8 h));
 s32 def(s32 raw_x, s32 raw_y HOOK_ROCK_CELL_BLOCKED_EXTRA_PARAMS) {
     if (HOOK_ROCK_CELL_EMPTY(raw_x, raw_y)) { return 1; }
     return HOOK_ROCK_CELL_BLOCKED_Y(raw_y, stale_a3) + HOOK_SELECT(stale_a2, raw_x);
