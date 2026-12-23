@@ -113,20 +113,20 @@ int main(void) {
     assert((s_ws_right - VIEWPORT_PROPORTIONAL_X(0x100)) == 86);
 
     /* s16 hp_change / sentinel clamping. */
-    assert(Seam_ClampHpChangeS16(0) == 0);
-    assert(Seam_ClampHpChangeS16(0xFFFFu) == 0);
-    assert(Seam_ClampHpChangeS16(40000u) == 32767);
-    assert(Seam_ClampHpChangeS16(18000u) == 18000);
-    assert(Seam_ClampHpMinusOneS16(0) == 0);
-    assert(Seam_ClampHpMinusOneS16(1) == 0);
-    assert(Seam_ClampHpMinusOneS16(0xFFFFu) == 0);
-    assert(Seam_ClampHpMinusOneS16(40000u) == 32767);
-    assert(Seam_ClampHpMinusOneS16(32768u) == 32767);
-    assert(Seam_ClampHpMinusOneS16(18001u) == 18000);
-    assert(Seam_ClampRollHpDamage(-5) == 0);
-    assert(Seam_ClampRollHpDamage(0) == 0);
-    assert(Seam_ClampRollHpDamage(50000) == 32767);
-    assert(Seam_ClampRollHpDamage(1234) == 1234);
+    assert(Seam_ClampHPChangeS16(0) == 0);
+    assert(Seam_ClampHPChangeS16(0xFFFFu) == 0);
+    assert(Seam_ClampHPChangeS16(40000u) == 32767);
+    assert(Seam_ClampHPChangeS16(18000u) == 18000);
+    assert(Seam_ClampHPMinusOneS16(0) == 0);
+    assert(Seam_ClampHPMinusOneS16(1) == 0);
+    assert(Seam_ClampHPMinusOneS16(0xFFFFu) == 0);
+    assert(Seam_ClampHPMinusOneS16(40000u) == 32767);
+    assert(Seam_ClampHPMinusOneS16(32768u) == 32767);
+    assert(Seam_ClampHPMinusOneS16(18001u) == 18000);
+    assert(Seam_ClampRollHPDamage(-5) == 0);
+    assert(Seam_ClampRollHPDamage(0) == 0);
+    assert(Seam_ClampRollHPDamage(50000) == 32767);
+    assert(Seam_ClampRollHPDamage(1234) == 1234);
 
     /* Party_MemberLoadSprite section slot clamp. */
     assert(Seam_ClampSpriteSlot(0, 2) == 0);
@@ -249,18 +249,18 @@ def test_area_sources_use_composable_seams() -> None:
     battle_dmg = (
         ROOT / "src/overlays/battle/battle/15/battle_damage_rules.c"
     ).read_text(encoding="utf-8")
-    assert "Seam_ClampRollHpDamage(mod)" in battle_dmg
+    assert "Seam_ClampRollHPDamage(mod)" in battle_dmg
 
     battle_ab = (
         ROOT / "src/overlays/battle/battle/15/battle_ability_effects.c"
     ).read_text(encoding="utf-8")
-    assert "Seam_ClampHpMinusOneS16(base)" in battle_ab
-    assert "Seam_ClampHpMinusOneS16(value)" in battle_ab
+    assert "Seam_ClampHPMinusOneS16(base)" in battle_ab
+    assert "Seam_ClampHPMinusOneS16(value)" in battle_ab
 
     battle_re = (ROOT / "src/overlays/battle/battle/03/battle_round_end.c").read_text(
         encoding="utf-8"
     )
-    assert "Seam_ClampHpChangeS16(ENEMY_COMBATANT(slot).hp)" in battle_re
+    assert "Seam_ClampHPChangeS16(ENEMY_COMBATANT(slot).hp)" in battle_re
 
     sprites = (ROOT / "src/engine/party/party/party_sprites.c").read_text(
         encoding="utf-8"
@@ -269,8 +269,8 @@ def test_area_sources_use_composable_seams() -> None:
     assert "Seam_CharSlotOrDefault(g_CharSlot, CHAR_ID_SLOT_COUNT," in sprites
 
     area_h = (ROOT / "src/overlays/area/area.h").read_text(encoding="utf-8")
-    assert "u32 table_count" in area_h
-    assert "Seam_GuardPartyActorIndex(index, table_count);" in area_h
+    assert "u32 entry_count" in area_h
+    assert "Seam_GuardPartyActorIndex(index, entry_count);" in area_h
 
     menu_start = (ROOT / "src/overlays/menu/start/08/menu_start.c").read_text(
         encoding="utf-8"

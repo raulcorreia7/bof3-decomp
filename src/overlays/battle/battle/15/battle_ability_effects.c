@@ -321,7 +321,7 @@ MATCH void Battle_CastSacrifice(void) {
         record                           = *(BattleTurn**)&g_Battle.target_record;
         /* FAKE: volatile-drop cell read keeps the decrement ahead of the pointer
          * load, as the shipped code orders them. */
-        ((BattleTurn*)record)->hp_change = Seam_ClampHpMinusOneS16(base);
+        ((BattleTurn*)record)->hp_change = Seam_ClampHPMinusOneS16(base);
     }
 }
 
@@ -474,7 +474,7 @@ MATCH void Battle_CastDisembowel(void) {
         } else {
             value = ENEMY_COMBATANT(g_Battle.target).hp;
         }
-        g_Battle.target_record->hp_change = Seam_ClampHpMinusOneS16(value);
+        g_Battle.target_record->hp_change = Seam_ClampHPMinusOneS16(value);
     }
 }
 

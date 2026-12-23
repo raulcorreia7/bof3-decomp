@@ -151,47 +151,47 @@ MATCH void Battle_ApplyQueuedHit(void) {
     }
 
     if (Seam_IsDrainDeferred() && (g_Battle.action->drain_flags == 1 || g_Battle.action->drain_flags == 2)) {
-        s16 drain_amount = 0;
-        s16 gained       = 0;
+        s16 drain_value = 0;
+        s16 gained      = 0;
 
         if (g_Battle.action->drain_flags == 1) {
             if (BATTLER_IS_PLAYER(g_Battle.target) || ENEMY_COMBATANT(g_Battle.target).hp != 0xFFFF) {
-                drain_amount = g_Battle.target_record->hp_change > 0 ? g_Battle.target_record->hp_change : 0;
+                drain_value = g_Battle.target_record->hp_change > 0 ? g_Battle.target_record->hp_change : 0;
             }
             if (g_Battle.active_battler < 3) {
                 if (g_Game.members[g_Battle.active_battler].chr.stats.max_hp <
-                    g_Game.members[g_Battle.active_battler].chr.hp + drain_amount) {
+                    g_Game.members[g_Battle.active_battler].chr.hp + drain_value) {
                     g_Battle.action->drain_flags |= 4;
                 }
                 gained = Char_AddPoints(&g_Game.members[g_Battle.active_battler].chr.hp,
-                                        g_Game.members[g_Battle.active_battler].chr.stats.max_hp, drain_amount);
+                                        g_Game.members[g_Battle.active_battler].chr.stats.max_hp, drain_value);
             } else {
                 if (ENEMY_COMBATANT(g_Battle.active_battler).stats.max_hp <
-                    ENEMY_COMBATANT(g_Battle.active_battler).hp + drain_amount) {
+                    ENEMY_COMBATANT(g_Battle.active_battler).hp + drain_value) {
                     g_Battle.action->drain_flags |= 4;
                 }
                 gained = Char_AddPoints(&ENEMY_COMBATANT(g_Battle.active_battler).hp,
-                                        ENEMY_COMBATANT(g_Battle.active_battler).stats.max_hp, drain_amount);
+                                        ENEMY_COMBATANT(g_Battle.active_battler).stats.max_hp, drain_value);
             }
             Battle_QueueAction(-gained, g_BattleActiveBattler_nv);
         } else {
             if (BATTLER_IS_PLAYER(g_Battle.target) || ENEMY_COMBATANT(g_Battle.target).ap != 0xFFFF) {
-                drain_amount = g_Battle.target_record->ap_change > 0 ? g_Battle.target_record->ap_change : 0;
+                drain_value = g_Battle.target_record->ap_change > 0 ? g_Battle.target_record->ap_change : 0;
             }
             if (g_Battle.active_battler < 3) {
                 if (g_Game.members[g_Battle.active_battler].chr.stats.max_ap <
-                    g_Game.members[g_Battle.active_battler].chr.ap + drain_amount) {
+                    g_Game.members[g_Battle.active_battler].chr.ap + drain_value) {
                     g_Battle.action->drain_flags |= 8;
                 }
                 gained = Char_AddPoints(&g_Game.members[g_Battle.active_battler].chr.ap,
-                                        g_Game.members[g_Battle.active_battler].chr.stats.max_ap, drain_amount);
+                                        g_Game.members[g_Battle.active_battler].chr.stats.max_ap, drain_value);
             } else {
                 if (ENEMY_COMBATANT(g_Battle.active_battler).stats.max_ap <
-                    ENEMY_COMBATANT(g_Battle.active_battler).ap + drain_amount) {
+                    ENEMY_COMBATANT(g_Battle.active_battler).ap + drain_value) {
                     g_Battle.action->drain_flags |= 8;
                 }
                 gained = Char_AddPoints(&ENEMY_COMBATANT(g_Battle.active_battler).ap,
-                                        ENEMY_COMBATANT(g_Battle.active_battler).stats.max_ap, drain_amount);
+                                        ENEMY_COMBATANT(g_Battle.active_battler).stats.max_ap, drain_value);
             }
             Battle_QueueActionEffect(-gained, g_BattleActiveBattler_nv);
         }

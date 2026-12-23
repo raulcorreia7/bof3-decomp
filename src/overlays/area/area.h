@@ -228,8 +228,8 @@ s32       Actor_StartMessage(ScriptState* entry_record);
 void      Area_DrawHUDSprite(s32 x, s32 y, u32 sprite_id);
 void      Area_DrawHUDBanner(s16 x, s16 y);
 
-/* Ask Actor_ClaimSlot what the party battler in `member_slot` finds at its position using `order_slot`'s field party index in `table` (bounded by `table_count`), run the probe of `type`, and store a found result in the battler's unk_0B. */
-static inline void Area_ClaimPartyActorForOrder(s32 member_slot, s32 order_slot, const u8* table, u32 table_count,
+/* Ask Actor_ClaimSlot what the party battler in `member_slot` finds at its position using `order_slot`'s field party index in `table` (bounded by `entry_count`), run the probe of `type`, and store a found result in the battler's unk_0B. */
+static inline void Area_ClaimPartyActorForOrder(s32 member_slot, s32 order_slot, const u8* table, u32 entry_count,
                                                 s32 type) {
     PartyMember* battler;
     u8           index;
@@ -241,7 +241,7 @@ static inline void Area_ClaimPartyActorForOrder(s32 member_slot, s32 order_slot,
     SELF_SET(&g_Game.members[member_slot]);
     index =
         HOOK_SELECT(g_SaveData.party.order[PARTY_ORDER_FIELD][order_slot], g_Game.members[order_slot].chr.character_id);
-    Seam_GuardPartyActorIndex(index, table_count);
+    Seam_GuardPartyActorIndex(index, entry_count);
     y         = g_Game.members[member_slot].screen_y.signed_value;
     x         = g_Game.members[member_slot].screen_x.signed_value;
     selection = table[index];
@@ -252,9 +252,9 @@ static inline void Area_ClaimPartyActorForOrder(s32 member_slot, s32 order_slot,
     }
 }
 
-/* Ask Actor_ClaimSlot what the party battler in `slot` finds at its position: aim the task at the battler, look the party slot's selection up in `table` (bounded by `table_count`), run the probe of `type`, and store a found result in the battler's unk_0B. */
-static inline void Area_ClaimPartyActor(s32 slot, const u8* table, u32 table_count, s32 type) {
-    Area_ClaimPartyActorForOrder(slot, slot, table, table_count, type);
+/* Ask Actor_ClaimSlot what the party battler in `slot` finds at its position: aim the task at the battler, look the party slot's selection up in `table` (bounded by `entry_count`), run the probe of `type`, and store a found result in the battler's unk_0B. */
+static inline void Area_ClaimPartyActor(s32 slot, const u8* table, u32 entry_count, s32 type) {
+    Area_ClaimPartyActorForOrder(slot, slot, table, entry_count, type);
 }
 
 /* Set two horizontally adjacent map cells in one row to the same code. */

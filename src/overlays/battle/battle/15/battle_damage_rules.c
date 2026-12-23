@@ -648,7 +648,7 @@ MATCH s16 Battle_RollHPDamage(s32 divisor) {
             return 0;
         }
     }
-    return Seam_ClampRollHpDamage(mod);
+    return Seam_ClampRollHPDamage(mod);
 }
 
 /* resets the stats of the first three battlers from the template at 0x801EBEF0: hit points
