@@ -943,10 +943,10 @@ SEAM_HELPER static inline void Hook_ShopClampBuyCount(s32 held, s32 stack_cap, u
               u8           hook_char_id_ = g_SaveData.party.order[PARTY_ORDER_FIELD][hook_slot_];               \
               PartyMember* hook_member_  = &g_Game.members[hook_slot_];                                         \
               if (hook_char_id_ != CHAR_ID_BLANK) {                                                             \
-                  u8 hook_char_idx_             = g_CharSlot[hook_char_id_];                                    \
+                  u8 hook_roster_slot_          = g_CharSlot[hook_char_id_];                                    \
                   hook_member_->header.flags    = PARTY_MEMBER_FLAG_OCCUPIED;                                   \
-                  hook_member_->character_index = hook_char_idx_;                                               \
-                  hook_member_->chr             = g_SaveData.characters[hook_char_idx_];                        \
+                  hook_member_->character_index = hook_roster_slot_;                                            \
+                  hook_member_->chr             = g_SaveData.characters[hook_roster_slot_];                     \
                   hook_member_->status.field.flags.unsigned_value &= 0xFE;                                      \
                   SELF_SET(hook_member_);                                                                       \
                   ((Actor*)hook_member_)->vars[2] = hook_slot_;                                                 \
