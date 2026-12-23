@@ -1048,17 +1048,73 @@ int main(void) {
     assert(!DECOMP_WS_CELL_CULL_X(531));
     assert(DECOMP_WS_CELL_CULL_X(532));
     left_calls = right_calls = 0;
-    assert(!DECOMP_WS_SCENE_CULL_X(-200));
+    assert(!DECOMP_WS_SCENE_CULL_X(-210));
     assert(left_calls == 1 && right_calls == 1);
-    assert(DECOMP_WS_SCENE_CULL_X(-201));
-    assert(!DECOMP_WS_SCENE_CULL_X(521));
-    assert(DECOMP_WS_SCENE_CULL_X(522));
-    draw(-104, 304);
+    assert(DECOMP_WS_SCENE_CULL_X(-211));
+    assert(!DECOMP_WS_SCENE_CULL_X(531));
+    assert(DECOMP_WS_SCENE_CULL_X(532));
+    /* Vertical cell, part, sprite-pair, and scene cull margins on widescreen. */
+    assert(!DECOMP_WS_CELL_CULL_Y(-320));
+    assert(DECOMP_WS_CELL_CULL_Y(-321));
+    assert(!DECOMP_WS_CELL_CULL_Y(480));
+    assert(DECOMP_WS_CELL_CULL_Y(481));
+    assert(DECOMP_WS_PART_VISIBLE_Y(-256, 0x95, 0x1C1U));
+    assert(!DECOMP_WS_PART_VISIBLE_Y(-257, 0x95, 0x1C1U));
+    assert(DECOMP_WS_PART_VISIBLE_Y(440, 0x95, 0x1C1U));
+    assert(!DECOMP_WS_PART_VISIBLE_Y(441, 0x95, 0x1C1U));
+    assert(DECOMP_WS_SPRITE_PAIR_VISIBLE_Y(-256, 440));
+    assert(!DECOMP_WS_SPRITE_PAIR_VISIBLE_Y(-257, 440));
+    assert(!DECOMP_WS_SPRITE_PAIR_VISIBLE_Y(-256, 441));
+    assert(!DECOMP_WS_SCENE_CULL_Y(-256));
+    assert(DECOMP_WS_SCENE_CULL_Y(-257));
+    assert(!DECOMP_WS_SCENE_CULL_Y(440));
+    assert(DECOMP_WS_SCENE_CULL_Y(441));
+    /* Sprite draw cull widens by +0x60 + margin/4 horizontally and +0x40 vertically
+     * while ACTOR_FLAG_OFFSCREEN stays tied to retail bounds. */
+    draw(-210, 368);
     assert(drawn && sprite.header.flags);
-    draw(-105, 304);
+    draw(-211, 368);
     assert(!drawn && sprite.header.flags);
-    draw(0, 305);
+    draw(531, -128);
+    assert(drawn && sprite.header.flags);
+    draw(532, -128);
     assert(!drawn && sprite.header.flags);
+    draw(0, 369);
+    assert(!drawn && sprite.header.flags);
+    draw(0, -129);
+    assert(!drawn && sprite.header.flags);
+    /* Floor-div outer-ring coordinate mapping and bijection inverse. */
+    {
+        int px, py, origin_x = 12, origin_y = 34;
+        for (px = -24; px <= 79; ++px) {
+            for (py = -14; py <= 41; ++py) {
+                int tx = DecompWs_ExtTileX(origin_x, px, py);
+                int ty = DecompWs_ExtTileY(origin_y, px, py);
+                int dx = tx - origin_x;
+                int dy = ty - origin_y;
+                assert(dx + dy == px);
+                assert(DecompWs_FloorDiv2(dx - dy) == py);
+                if (px >= 0) {
+                    assert(tx == origin_x + (px + 1) / 2 + py);
+                    assert(ty == origin_y + px / 2 - py);
+                }
+            }
+        }
+        assert(DecompWs_FloorDiv2(-1) == -1);
+        assert(DecompWs_FloorDiv2(-2) == -1);
+        assert(DecompWs_FloorDiv2(-3) == -2);
+        assert(DecompWs_ExtPadCols(0, 0) == 0 && DecompWs_ExtPadRows(0, 0) == 0);
+        assert(DecompWs_ExtPadCols(0, 1) == 14 && DecompWs_ExtPadRows(0, 1) == 24);
+        assert(DecompWs_ExtPadCols(500, 0) == 14 && DecompWs_ExtPadRows(500, 0) == 24);
+        assert(!DecompWs_InExtBand(0, 0, 24, 14));
+        assert(!DecompWs_InExtBand(55, 27, 24, 14));
+        assert(DecompWs_InExtBand(-1, 0, 24, 14));
+        assert(DecompWs_InExtBand(56, 0, 24, 14));
+        assert(DecompWs_InExtBand(0, -1, 24, 14));
+        assert(DecompWs_InExtBand(0, 28, 24, 14));
+        assert(!DecompWs_InExtBand(-25, 0, 24, 14));
+        assert(!DecompWs_InExtBand(0, 42, 24, 14));
+    }
     left = 0;
     right = SCREEN_WIDTH;
     assert(!DECOMP_WS_SCENE_CULL_X(-60));

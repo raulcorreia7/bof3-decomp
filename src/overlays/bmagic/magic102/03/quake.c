@@ -317,7 +317,7 @@ MATCH void BMagic_QuakeDrawTile(ScenePart* parts, s32 shift_x, s32 shift_y) {
         p    = &parts[n];
         prim = GFX_CURSOR(POLY_FT4);
         gte_stsxy2(&prim->x0);
-        if (DECOMP_WS_PART_VISIBLE_X(prim->x0, 0x63, 0x207U) && (u16)(prim->y0 + 0x95) < 0x1C1U) {
+        if (DECOMP_WS_PART_VISIBLE_X(prim->x0, 0x63, 0x207U) && DECOMP_WS_PART_VISIBLE_Y(prim->y0, 0x95, 0x1C1U)) {
             SetPolyFT4(prim);
             SetShadeTex(prim, 0);
             for (i = 1; i < 4; i++) {
@@ -531,7 +531,7 @@ MATCH void BMagic_QuakeDrawGroundSprite(u8* record, s32 origin_x, s32 origin_y) 
     if (DECOMP_WS_SCENE_CULL_X(SPAD_SCREEN_U16[0])) {
         return;
     }
-    if (((u32)(SPAD_SCREEN_U16[1] + 0x96) & HALF_MASK) >= 0x1C3) {
+    if (DECOMP_WS_SCENE_CULL_Y(SPAD_SCREEN_U16[1])) {
         return;
     }
     i = 0;

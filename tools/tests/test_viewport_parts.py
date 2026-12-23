@@ -64,23 +64,33 @@ SUFFIX = r"""static int draw(int kind,int x,int y){
  return packets;
 }
 int main(void){
- int kind,pad,ws_pad,x,expected;int pads[4]={99,59,80,60};
+ int kind,pad,native_pad,ws_pad,x,expected,margin;int pads[4]={99,59,80,60};
  int capacity=PSX_ABI?1024:4096;
  assert(DECOMP_WS_CELL_CAPACITY==(DECOMP_FEATURE_WIDESCREEN?capacity:1024));
  assert(sizeof(g_AreaCellPrims)/sizeof(g_AreaCellPrims[0])==capacity);
  assert(sizeof(g_AreaCellPrimFreeSlots)/sizeof(g_AreaCellPrimFreeSlots[0])==capacity);
  for(kind=0;kind<4;kind++){
-  pad=pads[kind];ws_pad=(DECOMP_FEATURE_WIDESCREEN&&kind==3)?0xA0:pad;left=0;right=320;
+  pad=pads[kind];
+  native_pad=(DECOMP_FEATURE_WIDESCREEN&&kind<3)?(pad>0x60?pad:0x60):pad;
+  left=0;right=320;
   for(x=-32768;x<=32767;x++){
-   expected=x>=-pad&&x<=320+pad;
+   expected=x>=-native_pad&&x<=320+native_pad;
    assert((draw(kind,x,120)!=0)==expected);
   }
-  left=-120;right=440;
+  assert(draw(kind,0,-256)==(DECOMP_FEATURE_WIDESCREEN?(kind==2?2:1):0));
+  assert(draw(kind,0,440)==(DECOMP_FEATURE_WIDESCREEN?(kind==2?2:1):0));
+  assert(draw(kind,0,-257)==0);
+  assert(draw(kind,0,441)==0);
+  left=-120;right=440;margin=120;
+  ws_pad=DECOMP_FEATURE_WIDESCREEN?((pad>0xA0?pad:0xA0)+margin/4):pad;
   assert(draw(kind,-pad-1,120)==(DECOMP_FEATURE_WIDESCREEN?(kind==2?2:1):0));
   assert(draw(kind,321+pad,120)==(DECOMP_FEATURE_WIDESCREEN?(kind==2?2:1):0));
+  assert(draw(kind,left-ws_pad,120)==(DECOMP_FEATURE_WIDESCREEN?(kind==2?2:1):0));
+  assert(draw(kind,right+ws_pad,120)==(DECOMP_FEATURE_WIDESCREEN?(kind==2?2:1):0));
   assert(draw(kind,left-ws_pad-1,120)==0);assert(draw(kind,right+ws_pad+1,120)==0);
   assert(draw(kind,0,500)==0);
-  left=-40;right=361;
+  left=-40;right=361;margin=41;
+  ws_pad=DECOMP_FEATURE_WIDESCREEN?((pad>0xA0?pad:0xA0)+margin/4):pad;
   assert(draw(kind,left-ws_pad,120)==(DECOMP_FEATURE_WIDESCREEN?(kind==2?2:1):0));
   assert(draw(kind,right+ws_pad,120)==(DECOMP_FEATURE_WIDESCREEN?(kind==2?2:1):0));
   assert(draw(kind,left-ws_pad-1,120)==0);assert(draw(kind,right+ws_pad+1,120)==0);
@@ -169,20 +179,28 @@ QUAKE_SUFFIX = r"""static int draw(int x,int y){
  return packets;
 }
 int main(void){
- int x,expected;
+ int x,expected,ws_pad;
  left=0;right=320;
  for(x=-32768;x<=32767;x++){
   expected=(u16)(x+0x63)<0x207U;
   assert((draw(x,120)!=0)==expected);
  }
+ assert(draw(120,-256)==DECOMP_FEATURE_WIDESCREEN);
+ assert(draw(120,440)==DECOMP_FEATURE_WIDESCREEN);
+ assert(draw(120,-257)==0);
+ assert(draw(120,441)==0);
  left=-53;right=373;
+ ws_pad=DECOMP_FEATURE_WIDESCREEN?(0xA0+53/4):99;
  assert(draw(-120,120)==DECOMP_FEATURE_WIDESCREEN);
  assert(draw(450,120)==DECOMP_FEATURE_WIDESCREEN);
- assert(draw(-53-99-1,120)==0);assert(draw(373+99+1,120)==0);
+ assert(draw(-53-ws_pad,120)==DECOMP_FEATURE_WIDESCREEN);assert(draw(373+ws_pad,120)==DECOMP_FEATURE_WIDESCREEN);
+ assert(draw(-53-ws_pad-1,120)==0);assert(draw(373+ws_pad+1,120)==0);
  left=-120;right=440;
+ ws_pad=DECOMP_FEATURE_WIDESCREEN?(0xA0+120/4):99;
  assert(draw(-200,120)==DECOMP_FEATURE_WIDESCREEN);
  assert(draw(500,120)==DECOMP_FEATURE_WIDESCREEN);
- assert(draw(-120-99-1,120)==0);assert(draw(440+99+1,120)==0);
+ assert(draw(-120-ws_pad,120)==DECOMP_FEATURE_WIDESCREEN);assert(draw(440+ws_pad,120)==DECOMP_FEATURE_WIDESCREEN);
+ assert(draw(-120-ws_pad-1,120)==0);assert(draw(440+ws_pad+1,120)==0);
  left=0;right=320;
  assert(draw(120,500)==0);
  return 0;
@@ -238,6 +256,62 @@ RAW_HORIZONTAL_CULL_ALLOWED = {
         "(u16)(g_ScratchPad.screen[1] + 0x14) >= 0x169) {",
     ),
 }
+
+
+@pytest.mark.skipif(not shutil.which("cc"), reason="requires a host C compiler")
+def test_ws_cell_packet_capacity_and_reset(tmp_path: Path) -> None:
+    src = tmp_path / "cell_packets.c"
+    src.write_text(
+        r"""
+#include <assert.h>
+#define DECOMP_FEATURE_WIDESCREEN 1
+#define TARGET_PSX 0
+#include "platform/config.h"
+#include "hooks/viewport.h"
+u32 g_AreaWsCellPackets[DECOMP_WS_CELL_CAPACITY];
+u16 g_AreaWsCellPacketCount;
+int main(void) {
+    u32 i, idx;
+    assert(DECOMP_WS_CELL_PACKET_CAPACITY == 4096U);
+    DECOMP_WS_RESET_CELL_PACKETS();
+    assert(DECOMP_WS_CELL_PACKET_COUNT == 0);
+    for (i = 0; i < 600U; ++i) {
+        DECOMP_WS_EMIT_CELL_PACKET(idx, 0x10000000U + i);
+        assert(idx == i);
+    }
+    assert(DECOMP_WS_CELL_PACKET_COUNT == 600U);
+    assert(DECOMP_WS_CELL_PACKETS[0] == 0x10000000U);
+    assert(DECOMP_WS_CELL_PACKETS[256] == 0x10000100U);
+    assert(DECOMP_WS_CELL_PACKETS[599] == 0x10000257U);
+    for (i = 600U; i < DECOMP_WS_CELL_PACKET_CAPACITY + 10U; ++i) {
+        DECOMP_WS_EMIT_CELL_PACKET(idx, 0x20000000U + i);
+    }
+    assert(DECOMP_WS_CELL_PACKET_COUNT == DECOMP_WS_CELL_PACKET_CAPACITY);
+    assert(DECOMP_WS_CELL_PACKETS[DECOMP_WS_CELL_PACKET_CAPACITY - 1] ==
+           0x20000000U + DECOMP_WS_CELL_PACKET_CAPACITY - 1);
+    DECOMP_WS_RESET_CELL_PACKETS();
+    assert(DECOMP_WS_CELL_PACKET_COUNT == 0);
+    return 0;
+}
+""",
+        encoding="utf-8",
+    )
+    exe = tmp_path / "cell_packets"
+    subprocess.run(
+        [
+            "cc",
+            "-std=gnu90",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            f"-I{ROOT / 'include'}",
+            str(src),
+            "-o",
+            str(exe),
+        ],
+        check=True,
+    )
+    subprocess.run([str(exe)], check=True)
 
 
 def test_no_fixed_horizontal_draw_culls() -> None:

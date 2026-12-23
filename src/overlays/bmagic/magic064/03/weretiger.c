@@ -1,4 +1,5 @@
 #include "magic064_03.h"
+#include "hooks/viewport.h"
 
 #define BMAGIC_MAGIC064_ITEM_COUNT 2
 
@@ -705,11 +706,11 @@ MATCH static void BMagic_WeretigerRebuildMap(void) {
             g_AreaCellPrims[row][col].pad2 = 0;
         }
     }
-    g_AreaCameraX         = 0x7FFF - (g_AreaScrollTargetX >> 8);
-    g_AreaCameraY         = 0x8000 - (g_AreaScrollTargetY >> 8);
-    g_AreaTileOriginX     = FIX_INT(g_AreaScrollTargetX) - 24;
-    g_AreaTileOriginY     = FIX_INT(g_AreaScrollTargetY) + 3;
-    g_AreaCellPacketCount = 0;
+    g_AreaCameraX     = 0x7FFF - (g_AreaScrollTargetX >> 8);
+    g_AreaCameraY     = 0x8000 - (g_AreaScrollTargetY >> 8);
+    g_AreaTileOriginX = FIX_INT(g_AreaScrollTargetX) - 24;
+    g_AreaTileOriginY = FIX_INT(g_AreaScrollTargetY) + 3;
+    DECOMP_WS_RESET_CELL_PACKETS();
     if (g_AreaMapBundle.scroll != 0) {
         g_AreaTileRemainderY = g_AreaMapBundle.scroll;
     } else {
