@@ -111,10 +111,11 @@ jobs:
           if [ "$GITHUB_EVENT_NAME" != push ]; then
             git update-ref refs/heads/main refs/remotes/origin/main
           fi
-      - if: steps.changes.outputs.docs_only != 'true'
+      - name: Run pre-push checks
+        if: steps.changes.outputs.docs_only != 'true'
         env:
           DPRINT: "true"
-          HEAVY_JOBS: ${{ runner.environment == 'self-hosted' && '2' || '4' }}
+          HEAVY_JOBS: ${{ runner.environment == 'self-hosted' && '8' || '4' }}
           GH_TOKEN: ${{ github.token }}
           PUSH_BASE: ${{ github.event.before }}
           PR_NUMBER: ${{ github.event.pull_request.number }}

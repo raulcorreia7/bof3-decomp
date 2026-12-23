@@ -35,10 +35,11 @@ for entry in "clang-format:$clang_format" "ruff:$ruff" "dprint:$dprint"; do
 	}
 done
 
-jobs=2
-for limit in "${JOBS:-2}" "${HEAVY_JOBS:-2}"; do
-	[ "$limit" -ge 2 ] 2>/dev/null || jobs=1
-done
+jobs=${JOBS:-2}
+if [ "${HEAVY_JOBS:-$jobs}" -lt "$jobs" ] 2>/dev/null; then
+	jobs=$HEAVY_JOBS
+fi
+[ "$jobs" -ge 1 ] 2>/dev/null || jobs=1
 
 # Data tables (D_*.c, data*.c, *_Data.c) keep the layout their generator writes.
 find src include -name '*.[ch]' ! -path 'include/platform/psx/psyq/*' ! -name 'D_*.c' ! -name 'data*.c' ! -name '*_Data.c' -print0 |
