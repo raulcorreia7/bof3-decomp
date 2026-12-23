@@ -12,19 +12,6 @@
       "description": "Configure the PSX matching and verification build into build/cmake",
       "generator": "Ninja",
       "binaryDir": "${sourceDir}/build/cmake"
-    },
-    {
-      "name": "native-fast",
-      "displayName": "Native Fast (Ninja, ccache, fast linker)",
-      "description": "Fast standalone native host build and smoke checks without PSX matching changes",
-      "generator": "Ninja",
-      "binaryDir": "${sourceDir}/build/native-fast",
-      "cacheVariables": {
-        "BOF3_DECOMP_BUILD_PSX": "OFF",
-        "BOF3_DECOMP_CCACHE": "ON",
-        "BOF3_DECOMP_FAST_LINKER": "ON",
-        "BOF3_DECOMP_SPLIT_DWARF": "OFF"
-      }
     }
   ],
   "buildPresets": [
@@ -51,12 +38,6 @@
       "displayName": "Format sources",
       "configurePreset": "default",
       "targets": ["format"]
-    },
-    {
-      "name": "native-fast",
-      "displayName": "Build and smoke-check native target",
-      "configurePreset": "native-fast",
-      "targets": ["native-smoke"]
     }
   ],
   "testPresets": [
