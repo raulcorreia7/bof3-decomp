@@ -698,8 +698,8 @@ SEAM_HELPER static inline u32 Hook_MinU32(u32 a, u32 b) {
       if ((enemy).turn.action_flags.value & BATTLER_ACTION_FIRE_RESIST_ZERO) { \
           (enemy).stats.resistances[RES_INDEX_FIRE] = 0;                       \
       }
-  #define HOOK_STOP_TURNS_RESTORE(turn_order, turn_count, base, slot, restore_item)    ((void)0)
-  #define HOOK_STEP_DRAGON_AP(countdown, ap_cost_expr, member, set_pending, count_out) ((void)0)
+  #define HOOK_STOP_TURNS_RESTORE(turn_order, turn_count, base, slot, restore_item)                 ((void)0)
+  #define HOOK_STEP_DRAGON_AP(countdown, ap_cost_expr, member, set_pending, count_out, retail_body) retail_body
   #define HOOK_SKILL_INK_MOVE(add_call, slot_lvalue) \
       add_call;                                      \
       (slot_lvalue) = 0
@@ -855,31 +855,33 @@ SEAM_HELPER static inline void Hook_ShopClampBuyCount(s32 held, s32 stack_cap, u
               return;                                                               \
           }                                                                         \
       } while (0)
-  #define HOOK_STEP_DRAGON_AP(countdown, ap_cost_expr, member, set_pending, count_out) \
-      do {                                                                             \
-          s32 hook_ap_cost_ = (s32)(ap_cost_expr);                                     \
-          if ((s32)(countdown) < hook_ap_cost_) {                                      \
-              (member).header.mode  = 6;                                               \
-              (member).header.step  = 4;                                               \
-              (member).sub.sub_step = 4;                                               \
-              (set_pending);                                                           \
-              (count_out) += 1;                                                        \
-          } else {                                                                     \
-              (member).u.turn.hp_change = 0;                                           \
-              (member).u.turn.ap_change = 0;                                           \
-              (member).chr.ap -= hook_ap_cost_;                                        \
-              (member).u.turn.ap_change = hook_ap_cost_;                               \
-              if (hook_ap_cost_ != 0) {                                                \
-                  (member).header.step         = 5;                                    \
-                  (member).header.mode         = 6;                                    \
-                  (member).pick.vars           = 0;                                    \
-                  (member).sub.sub_step        = 0;                                    \
-                  (member).u.turn.target_flags = BATTLE_HIT_AP;                        \
-                  (set_pending);                                                       \
-                  (count_out) += 1;                                                    \
-              }                                                                        \
-          }                                                                            \
-          break;                                                                       \
+  #define HOOK_STEP_DRAGON_AP(countdown, ap_cost_expr, member, set_pending, count_out, retail_body) \
+      do {                                                                                          \
+          s32 hook_ap_cost_ = (s32)(ap_cost_expr);                                                  \
+          if (hook_ap_cost_ < 0) {                                                                  \
+              hook_ap_cost_ = 0;                                                                    \
+          }                                                                                         \
+          if ((s32)(countdown) < hook_ap_cost_) {                                                   \
+              (member).header.mode  = 6;                                                            \
+              (member).header.step  = 4;                                                            \
+              (member).sub.sub_step = 4;                                                            \
+              (set_pending);                                                                        \
+              (count_out) += 1;                                                                     \
+          } else {                                                                                  \
+              (member).u.turn.hp_change = 0;                                                        \
+              (member).u.turn.ap_change = 0;                                                        \
+              (member).chr.ap -= (u16)hook_ap_cost_;                                                \
+              (member).u.turn.ap_change = (s16)hook_ap_cost_;                                       \
+              if (hook_ap_cost_ != 0) {                                                             \
+                  (member).header.step         = 5;                                                 \
+                  (member).header.mode         = 6;                                                 \
+                  (member).pick.vars           = 0;                                                 \
+                  (member).sub.sub_step        = 0;                                                 \
+                  (member).u.turn.target_flags = BATTLE_HIT_AP;                                     \
+                  (set_pending);                                                                    \
+                  (count_out) += 1;                                                                 \
+              }                                                                                     \
+          }                                                                                         \
       } while (0)
   #define HOOK_SKILL_INK_MOVE(add_call, slot_lvalue)                       \
       do {                                                                 \
