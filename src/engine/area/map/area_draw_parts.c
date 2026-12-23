@@ -266,7 +266,7 @@ MATCH void Area_SceneDrawSprite(u8* record, s32 origin_x, s32 origin_y) {
         return;
     }
     /* FAKE: retail reads D_1F800034 as u16[]. */
-    if (((u32)(((u16*)g_ScratchPad.screen)[1] + 0x96) & HALF_MASK) >= 0x1C3) {
+    if (DECOMP_WS_SCENE_CULL_Y(((u16*)g_ScratchPad.screen)[1])) {
         return;
     }
     i = 0;

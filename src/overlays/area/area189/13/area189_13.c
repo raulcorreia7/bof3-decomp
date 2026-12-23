@@ -93,11 +93,11 @@ MATCH void Area_DesertMapDrawCells(void) {
     s32       tiles;
     u32       link;
 
-    row                   = 0;
-    base                  = (u8*)g_AreaCellPacketLists;
-    level                 = g_GfxBufferIndex;
-    row_offset            = 0;
-    g_AreaCellPacketCount = 0;
+    row        = 0;
+    base       = (u8*)g_AreaCellPacketLists;
+    level      = g_GfxBufferIndex;
+    row_offset = 0;
+    DECOMP_WS_RESET_CELL_PACKETS();
     do {
         col           = 0;
         offset        = row_offset;
