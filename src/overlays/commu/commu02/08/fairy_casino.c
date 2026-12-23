@@ -1,5 +1,6 @@
 #include "commu02_08.h"
 #include "hooks/mods.h"
+#include "hooks/viewport.h"
 #include "platform/seams.h"
 
 /* The commu02 overlay entry: the shared commu step byte selects the handler. */
@@ -1644,12 +1645,12 @@ MATCH void Fairy_RevealWordPhrase(void) {
     g4 = GFX_CURSOR(POLY_G4);
     SetPolyG4(g4);
     PSX_SET_SEMI_TRANSPARENT(g4);
-    d      = 0x140;
+    d      = HOOK_VIEWPORT_WIDTH();
     c      = g_Commu02Tick;
-    g4->x0 = 0;
-    g4->x1 = d;
-    g4->x2 = 0;
-    g4->x3 = d;
+    g4->x0 = HOOK_VIEWPORT_LEFT();
+    g4->x1 = HOOK_VIEWPORT_RIGHT();
+    g4->x2 = HOOK_VIEWPORT_LEFT();
+    g4->x3 = HOOK_VIEWPORT_RIGHT();
     setRGB0(g4, 0, 0, 0);
     setRGB1(g4, 0, 0, 0);
     setRGB2(g4, 0xFF, 0xFF, 0xFF);
@@ -1663,7 +1664,7 @@ MATCH void Fairy_RevealWordPhrase(void) {
     tile = GFX_CURSOR(TILE);
     SetTile(tile);
     t = g_Commu02Tick;
-    setXY0(tile, 0, t + 0x10);
+    setXY0(tile, HOOK_VIEWPORT_LEFT(), t + 0x10);
     setWH(tile, d, 0xE0 - t);
     setRGB0(tile, 0, 0, 0);
     GFX_AddPrim(GFX_LAYER_TOP, sizeof(TILE));

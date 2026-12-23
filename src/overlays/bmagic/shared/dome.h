@@ -3,6 +3,7 @@
 
 /* Shared dome and shadow-disc effect helpers for magic056 (Sacrifice) and magic103 (Simoon). */
 
+#include "hooks/viewport.h"
 #include "overlays/bmagic/bmagic.h"
 
 /* Copies the first two 16-color rows of arena palette row 26 into the working copy with STP set and color 0 cleared.
@@ -129,35 +130,36 @@
     }
 
 /* Draws the 16-triangle subtractive shadow disc behind the battlers with post-grow `base_radius`. */
-#define BMAGIC_DRAW_SHADOW_DISC(base_radius)                                                                           \
-    POLY_G3* prim;                                                                                                     \
-    s32      depth;                                                                                                    \
-    s32      flag;                                                                                                     \
-    s32      i;                                                                                                        \
-    s32      scale;                                                                                                    \
-                                                                                                                       \
-    GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 320, 256));     \
-    if (SELF(PartyMember)->header.step >= 2) {                                                                         \
-        g_ScratchPad.cells.halves[0] = FIXED_MUL((SELF(PartyMember)->arg.count * 4 + (base_radius)), rcos(ANGLE_180)); \
-    } else {                                                                                                           \
-        scale                        = rcos(ANGLE_180) * 48;                                                           \
-        g_ScratchPad.cells.halves[0] = FIXED_MUL(scale, SELF(PartyMember)->arg.count);                                 \
-    }                                                                                                                  \
-    g_ScratchPad.cells.halves[3] = SELF(PartyMember)->timer * 8;                                                       \
-    g_ScratchPad.cells.halves[4] = SELF(PartyMember)->timer * 6;                                                       \
-    setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]),                               \
-              FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]), 0);                                                    \
-    g_ScratchPadVectors[1].vz = 0;                                                                                     \
-    g_ScratchPadVectors[0].vz = 0;                                                                                     \
-    for (i = 1; i <= 16; i++) {                                                                                        \
-        prim = GFX_BeginPolyG3(1);                                                                                     \
-        GFX_STEP_TRIANGLE_FAN(i << 8, g_ScratchPad.cells.halves[0]);                                                   \
-        setRGB0(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);       \
-        setRGB1(prim, 0, 0, 0);                                                                                        \
-        setRGB2(prim, 0, 0, 0);                                                                                        \
-        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (s32*)&prim->x0,      \
-                      (s32*)&prim->x1, (s32*)&prim->x2, &depth, &flag);                                                \
-        GFX_AddPrim(BMAGIC_LAYER_BEHIND_BATTLERS, sizeof(POLY_G3));                                                    \
+#define BMAGIC_DRAW_SHADOW_DISC(base_radius)                                                                       \
+    POLY_G3* prim;                                                                                                 \
+    s32      depth;                                                                                                \
+    s32      flag;                                                                                                 \
+    s32      i;                                                                                                    \
+    s32      scale;                                                                                                \
+                                                                                                                   \
+    GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 320, 256)); \
+    if (SELF(PartyMember)->header.step >= 2) {                                                                     \
+        g_ScratchPad.cells.halves[0] =                                                                             \
+            FIXED_MUL((SELF(PartyMember)->arg.count * 4 + DECOMP_WS_ARENA_RADIUS(base_radius)), rcos(ANGLE_180));  \
+    } else {                                                                                                       \
+        scale                        = rcos(ANGLE_180) * 48;                                                       \
+        g_ScratchPad.cells.halves[0] = FIXED_MUL(scale, SELF(PartyMember)->arg.count);                             \
+    }                                                                                                              \
+    g_ScratchPad.cells.halves[3] = SELF(PartyMember)->timer * 8;                                                   \
+    g_ScratchPad.cells.halves[4] = SELF(PartyMember)->timer * 6;                                                   \
+    setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]),                           \
+              FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]), 0);                                                \
+    g_ScratchPadVectors[1].vz = 0;                                                                                 \
+    g_ScratchPadVectors[0].vz = 0;                                                                                 \
+    for (i = 1; i <= 16; i++) {                                                                                    \
+        prim = GFX_BeginPolyG3(1);                                                                                 \
+        GFX_STEP_TRIANGLE_FAN(i << 8, g_ScratchPad.cells.halves[0]);                                               \
+        setRGB0(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);   \
+        setRGB1(prim, 0, 0, 0);                                                                                    \
+        setRGB2(prim, 0, 0, 0);                                                                                    \
+        RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (s32*)&prim->x0,  \
+                      (s32*)&prim->x1, (s32*)&prim->x2, &depth, &flag);                                            \
+        GFX_AddPrim(BMAGIC_LAYER_BEHIND_BATTLERS, sizeof(POLY_G3));                                                \
     }
 
 #endif

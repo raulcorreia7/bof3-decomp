@@ -70,12 +70,19 @@
           return;                                                                                                 \
       }                                                                                                           \
       (actor)->header.flags &= ~ACTOR_FLAG_OFFSCREEN
-  #define DECOMP_WS_EXPAND_TILE(tile)            ((void)0)
-  #define DECOMP_WS_CLOUD_START()                (0)
-  #define DECOMP_WS_SCROLLED_PAST(retail, right) (retail)
-  #define HOOK_VIEWPORT_PANORAMA()               ((void)0)
-  #define DECOMP_WS_LEFT_IF(cond, val)           (val)
-  #define DECOMP_WS_RIGHT_IF(cond, val)          (val)
+  #define DECOMP_WS_EXPAND_TILE(tile)                ((void)0)
+  #define DECOMP_WS_CLOUD_START()                    (0)
+  #define DECOMP_WS_SCROLLED_PAST(retail, right)     (retail)
+  #define HOOK_VIEWPORT_PANORAMA()                   ((void)0)
+  #define DECOMP_WS_LEFT_IF(cond, val)               (val)
+  #define DECOMP_WS_RIGHT_IF(cond, val)              (val)
+  #define DECOMP_WS_VIGNETTE_INIT_OUTER_X()          (400)
+  #define DECOMP_WS_VIGNETTE_OUTER_RX()              (240)
+  #define DECOMP_WS_VIGNETTE_FILL_MARGINS(layer)     ((void)0)
+  #define DECOMP_WS_RING_MAX_RADIUS(r)               (r)
+  #define DECOMP_WS_ARENA_RADIUS(r)                  (r)
+  #define DECOMP_WS_IRIS_OUTER_RADIUS(r)             (r)
+  #define DECOMP_WS_ENDING_SNAPSHOT_MARGINS(semi, c) ((void)0)
 
 #else /* native widescreen */
 
@@ -553,8 +560,73 @@ SEAM_HELPER static inline int DecompWs_OutsideSceneY(s32 y, s32 height) {
   #ifndef HOOK_VIEWPORT_PANORAMA
     #define HOOK_VIEWPORT_PANORAMA() ((void)0)
   #endif
-  #define DECOMP_WS_LEFT_IF(cond, val)  ((cond) ? HOOK_VIEWPORT_LEFT() : (val))
-  #define DECOMP_WS_RIGHT_IF(cond, val) ((cond) ? HOOK_VIEWPORT_RIGHT() : (val))
+  #define DECOMP_WS_LEFT_IF(cond, val)      ((cond) ? HOOK_VIEWPORT_LEFT() : (val))
+  #define DECOMP_WS_RIGHT_IF(cond, val)     ((cond) ? HOOK_VIEWPORT_RIGHT() : (val))
+
+SEAM_HELPER static inline s32 DecompWs_ScaleWidth(s32 value, s32 margin, s32 width) {
+    return margin > 0 ? (value * (width + margin * 2)) / width : value;
+}
+
+  #define DECOMP_WS_VIGNETTE_OUTER_RX()     (240 + DECOMP_WS_MAX_MARGIN() * 2)
+  #define DECOMP_WS_VIGNETTE_INIT_OUTER_X() (SCREEN_HALF_WIDTH + DECOMP_WS_VIGNETTE_OUTER_RX())
+  #define DECOMP_WS_VIGNETTE_FILL_MARGINS(layer)                                  \
+      do {                                                                        \
+          s32 ws_left_   = HOOK_VIEWPORT_LEFT();                                  \
+          s32 ws_right_  = HOOK_VIEWPORT_RIGHT();                                 \
+          s32 ws_margin_ = DecompWs_MaxMargin(ws_left_, ws_right_, SCREEN_WIDTH); \
+          if (ws_margin_ > 0) {                                                   \
+              s32   ws_edge_l_ = SCREEN_HALF_WIDTH - (240 + ws_margin_);          \
+              s32   ws_edge_r_ = SCREEN_HALF_WIDTH + (240 + ws_margin_);          \
+              TILE* ws_tile_;                                                     \
+              if (ws_left_ < ws_edge_l_) {                                        \
+                  ws_tile_ = GFX_CURSOR(TILE);                                    \
+                  SetTile(ws_tile_);                                              \
+                  PSX_SET_SEMI_TRANSPARENT(ws_tile_);                             \
+                  setXY0(ws_tile_, ws_left_, 0);                                  \
+                  setWH(ws_tile_, ws_edge_l_ - ws_left_, SCREEN_HEIGHT);          \
+                  setRGB0(ws_tile_, 255, 255, 255);                               \
+                  GFX_AddPrim((layer), sizeof(TILE));                             \
+              }                                                                   \
+              if (ws_right_ > ws_edge_r_) {                                       \
+                  ws_tile_ = GFX_CURSOR(TILE);                                    \
+                  SetTile(ws_tile_);                                              \
+                  PSX_SET_SEMI_TRANSPARENT(ws_tile_);                             \
+                  setXY0(ws_tile_, ws_edge_r_, 0);                                \
+                  setWH(ws_tile_, ws_right_ - ws_edge_r_, SCREEN_HEIGHT);         \
+                  setRGB0(ws_tile_, 255, 255, 255);                               \
+                  GFX_AddPrim((layer), sizeof(TILE));                             \
+              }                                                                   \
+          }                                                                       \
+      } while (0)
+  #define DECOMP_WS_RING_MAX_RADIUS(r)   ((r) + DECOMP_WS_MAX_MARGIN() * 2)
+  #define DECOMP_WS_ARENA_RADIUS(r)      DecompWs_ScaleWidth((r), DECOMP_WS_MAX_MARGIN(), SCREEN_WIDTH)
+  #define DECOMP_WS_IRIS_OUTER_RADIUS(r) DecompWs_ScaleWidth((r), DECOMP_WS_MAX_MARGIN(), SCREEN_WIDTH)
+  #define DECOMP_WS_ENDING_SNAPSHOT_MARGINS(semi, c)                        \
+      do {                                                                  \
+          if ((u8)(semi) == 0) {                                            \
+              s32   ws_left_  = HOOK_VIEWPORT_LEFT();                       \
+              s32   ws_right_ = HOOK_VIEWPORT_RIGHT();                      \
+              TILE* ws_tile_;                                               \
+              if (ws_left_ < 0) {                                           \
+                  ws_tile_ = GFX_CURSOR(TILE);                              \
+                  SetTile(ws_tile_);                                        \
+                  SetSemiTrans(ws_tile_, 0);                                \
+                  setXY0(ws_tile_, ws_left_, 0);                            \
+                  setWH(ws_tile_, -ws_left_, SCREEN_HEIGHT);                \
+                  setRGB0(ws_tile_, 0, 0, 0);                               \
+                  GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(TILE));        \
+              }                                                             \
+              if (ws_right_ > SCREEN_WIDTH) {                               \
+                  ws_tile_ = GFX_CURSOR(TILE);                              \
+                  SetTile(ws_tile_);                                        \
+                  SetSemiTrans(ws_tile_, 0);                                \
+                  setXY0(ws_tile_, SCREEN_WIDTH, 0);                        \
+                  setWH(ws_tile_, ws_right_ - SCREEN_WIDTH, SCREEN_HEIGHT); \
+                  setRGB0(ws_tile_, 0, 0, 0);                               \
+                  GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(TILE));        \
+              }                                                             \
+          }                                                                 \
+      } while (0)
 
 #endif /* native widescreen */
 

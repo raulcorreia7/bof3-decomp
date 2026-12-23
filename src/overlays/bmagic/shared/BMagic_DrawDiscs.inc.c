@@ -1,3 +1,5 @@
+#include "hooks/viewport.h"
+
 /* Draws a disc of 64 shaded triangles around the effect cell, its radius the effect param byte 0x0B and its shade the timer times 4. */
 /* func_801EF7E0 (magic053), func_801EF814 (magic226) */
 MATCH void Effect_DrawShadedDisc(void) {
@@ -9,7 +11,7 @@ MATCH void Effect_DrawShadedDisc(void) {
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
-    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->param.timer;
+    g_ScratchPad.cells.halves[0] = DECOMP_WS_ARENA_RADIUS(SELF(PartyMember)->param.timer);
     g_ScratchPad.cells.halves[5] = SELF(PartyMember)->timer << 2;
     setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]),
               FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]), 0);

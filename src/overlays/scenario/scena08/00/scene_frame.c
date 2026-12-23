@@ -2,6 +2,7 @@
 #define FAKE_DECL_AREA_SCROLL_TARGET_VOLATILE
 #define FAKE_DECL_AREA_SCROLL_TARGET_Y_VOLATILE
 #include "scena08_00.h"
+#include "hooks/viewport.h"
 #include "menu/save_data.h"
 
 #include "overlays/scenario/shared/Scene_DispatchEntity.inc.c"
@@ -783,7 +784,7 @@ MATCH static void Scene_DrawMineVignette(void) {
     GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_UI, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, FONT_TPAGE_X, 256) & HALF_MASK);
     inner.vx = 240;
     inner.vy = SCREEN_HALF_HEIGHT;
-    outer.vx = 400;
+    outer.vx = DECOMP_WS_VIGNETTE_INIT_OUTER_X();
     outer.vy = SCREEN_HALF_HEIGHT;
     angle    = 0;
     i        = 0;
@@ -795,7 +796,7 @@ MATCH static void Scene_DrawMineVignette(void) {
         angle += 0x100;
         inner.vx = SCREEN_HALF_WIDTH + FIXED_MUL(rcos((u16)angle), 80);
         inner.vy = SCREEN_HALF_HEIGHT + FIXED_MUL(rsin((u16)angle), 60);
-        outer.vx = SCREEN_HALF_WIDTH + FIXED_MUL(rcos((u16)angle), 240);
+        outer.vx = SCREEN_HALF_WIDTH + FIXED_MUL(rcos((u16)angle), DECOMP_WS_VIGNETTE_OUTER_RX());
         outer.vy = SCREEN_HALF_HEIGHT + FIXED_MUL(rsin((u16)angle), 180);
         prim->x2 = inner.vx;
         prim->y2 = inner.vy;
@@ -808,6 +809,7 @@ MATCH static void Scene_DrawMineVignette(void) {
         GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_G4));
         i++;
     } while (i < 16);
+    DECOMP_WS_VIGNETTE_FILL_MARGINS(GFX_LAYER_UI);
 }
 
 /* func_801F986C */
