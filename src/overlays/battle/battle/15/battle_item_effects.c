@@ -150,7 +150,7 @@ MATCH void Battle_ApplyQueuedHit(void) {
         }
     }
 
-    if (Seam_IsDrainDeferred() && (g_Battle.action->drain_flags == 1 || g_Battle.action->drain_flags == 2)) {
+    if (SEAM_EXPR(0, 1) && (g_Battle.action->drain_flags == 1 || g_Battle.action->drain_flags == 2)) {
         s16 drain_value = 0;
         s16 gained      = 0;
 
@@ -347,7 +347,8 @@ MATCH void Battle_HealFullHP(void) {
     ctx = (BattleTargetSelection*)&g_Battle.target;
     sel = ctx->sel;
     if (BATTLER_IS_PLAYER(sel)) {
-        g_Battle.target_record->hp_change = Seam_ClampNegHPChangeS16(g_Game.members[sel].chr.stats.max_hp);
+        g_Battle.target_record->hp_change = SEAM_EXPR(-(s16)g_Game.members[sel].chr.stats.max_hp,
+                                                      (s16)(-Seam_UnsignedToS16(g_Game.members[sel].chr.stats.max_hp)));
     } else {
         value = ENEMY_COMBATANT(sel).stats.max_hp;
         if (value == 0xFFFFu) {
@@ -358,7 +359,7 @@ MATCH void Battle_HealFullHP(void) {
         /* Negation materialized first, matching the original's evaluation order. */
         /* FAKE: scheduler rows j-target/negu/tail need s64 temp;
          * plain/s32/s16/order/hi-lo ladders miss. */
-        negated = (g_Battle.target_record->hp_change = Seam_ClampNegHPChangeS16(value));
+        negated = (g_Battle.target_record->hp_change = SEAM_EXPR(-(s16)value, (s16)(-Seam_UnsignedToS16(value))));
     }
 }
 
@@ -466,7 +467,7 @@ MATCH static void Battle_DrainHP(void) {
             g_Battle.target_record->hp_change = ENEMY_COMBATANT(g_Battle.target).hp / 5;
         }
         g_Battle.action->drain_flags = 1;
-        if (Seam_IsDrainDeferred()) {
+        if (SEAM_EXPR(0, 1)) {
             return;
         }
         if (g_Battle.active_battler < 3) {
@@ -512,7 +513,7 @@ MATCH void Battle_DrainAP(void) {
         }
         g_Battle.action->drain_flags         = 2;
         g_Battle.target_record->target_flags = 2;
-        if (Seam_IsDrainDeferred()) {
+        if (SEAM_EXPR(0, 1)) {
             return;
         }
         if (g_Battle.active_battler < 3) {

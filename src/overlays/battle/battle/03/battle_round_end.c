@@ -596,7 +596,7 @@ MATCH static u8 Battle_EndRound(void) {
                 ENEMY_COMBATANT(slot).pick              = 0;
                 ENEMY_COMBATANT(slot).sub_step          = 0;
                 ENEMY_COMBATANT(slot).turn.action_flags.value &= ~BATTLER_ACTION_CHARGING;
-                ENEMY_COMBATANT(slot).turn.hp_change = Seam_ClampHPChangeS16(ENEMY_COMBATANT(slot).hp);
+                ENEMY_COMBATANT(slot).turn.hp_change = Seam_UnsignedToS16(ENEMY_COMBATANT(slot).hp);
                 Battle_SetSlotPending(slot);
             }
         }

@@ -48,43 +48,45 @@ typedef void (*VoidFn)(void);
 typedef void (*ArgFn)(void*);
 
 int main(void) {
-    /* Map cell code read/write bounds checks. */
+    /* Grid bounds and u8 read/write checks. */
     u8 codes[4 * 3];
     memset(codes, 0x11, sizeof(codes));
-    assert(Seam_MapCellCoordInBounds(0, 0, 4, 3) == 1);
-    assert(Seam_MapCellCoordInBounds(3, 2, 4, 3) == 1);
-    assert(Seam_MapCellCoordInBounds(-1, 0, 4, 3) == 0);
-    assert(Seam_MapCellCoordInBounds(0, -1, 4, 3) == 0);
-    assert(Seam_MapCellCoordInBounds(4, 0, 4, 3) == 0);
-    assert(Seam_MapCellCoordInBounds(0, 3, 4, 3) == 0);
-    assert(Seam_MapCellCoordInBounds(0, 0, 0, 3) == 0);
-    assert(Seam_ReadMapCellCode(NULL, 0, 0, 4, 3) == 0);
-    assert(Seam_ReadMapCellCode(codes, -1, 0, 4, 3) == 0);
-    assert(Seam_ReadMapCellCode(codes, 4, 0, 4, 3) == 0);
-    assert(Seam_ReadMapCellCode(codes, 0, 3, 4, 3) == 0);
-    Seam_WriteMapCellCode(NULL, 0, 0, 4, 3, 0x22);
-    Seam_WriteMapCellCode(codes, -1, 0, 4, 3, 0x22);
-    Seam_WriteMapCellCode(codes, 4, 2, 4, 3, 0x22);
-    Seam_WriteMapCellCode(codes, 2, 3, 4, 3, 0x22);
-    Seam_WriteMapCellCode(codes, 2, 1, 4, 3, 0x5A);
-    assert(Seam_ReadMapCellCode(codes, 2, 1, 4, 3) == 0x5A);
-    assert(Seam_ReadMapCellCode(codes, 0, 0, 4, 3) == 0x11);
+    assert(Seam_GridInBounds(0, 0, 4, 3) == 1);
+    assert(Seam_GridInBounds(3, 2, 4, 3) == 1);
+    assert(Seam_GridInBounds(-1, 0, 4, 3) == 0);
+    assert(Seam_GridInBounds(0, -1, 4, 3) == 0);
+    assert(Seam_GridInBounds(4, 0, 4, 3) == 0);
+    assert(Seam_GridInBounds(0, 3, 4, 3) == 0);
+    assert(Seam_GridInBounds(0, 0, 0, 3) == 0);
+    assert(Seam_GridReadU8(NULL, 0, 0, 4, 3) == 0);
+    assert(Seam_GridReadU8(codes, -1, 0, 4, 3) == 0);
+    assert(Seam_GridReadU8(codes, 4, 0, 4, 3) == 0);
+    assert(Seam_GridReadU8(codes, 0, 3, 4, 3) == 0);
+    Seam_GridWriteU8(NULL, 0, 0, 4, 3, 0x22);
+    Seam_GridWriteU8(codes, -1, 0, 4, 3, 0x22);
+    Seam_GridWriteU8(codes, 4, 2, 4, 3, 0x22);
+    Seam_GridWriteU8(codes, 2, 3, 4, 3, 0x22);
+    Seam_GridWriteU8(codes, 2, 1, 4, 3, 0x5A);
+    assert(Seam_GridReadU8(codes, 2, 1, 4, 3) == 0x5A);
+    assert(Seam_GridReadU8(codes, 0, 0, 4, 3) == 0x11);
 
-    /* Char slot & party actor selection bounds checks. */
+    /* Generic bounds and u8 table read checks. */
     const u8 char_slots[CHAR_ID_SLOT_COUNT] = {0, 1, 2, 3, 4, 5, 6, 0, 1, 0, 7, 0};
-    assert(Seam_CharSlotOrDefault(char_slots, CHAR_ID_SLOT_COUNT, 5) == 5);
-    assert(Seam_CharSlotOrDefault(char_slots, CHAR_ID_SLOT_COUNT, 12) == 0);
-    assert(Seam_CharSlotOrDefault(char_slots, CHAR_ID_SLOT_COUNT, 0xFF) == 0);
-    assert(Seam_CharSlotOrDefault(NULL, CHAR_ID_SLOT_COUNT, 1) == 0);
+    assert(Seam_ReadU8(char_slots, CHAR_ID_SLOT_COUNT, 5, 0u) == 5);
+    assert(Seam_ReadU8(char_slots, CHAR_ID_SLOT_COUNT, 12, 0u) == 0);
+    assert(Seam_ReadU8(char_slots, CHAR_ID_SLOT_COUNT, 0xFF, 0u) == 0);
+    assert(Seam_ReadU8(NULL, CHAR_ID_SLOT_COUNT, 1, 0u) == 0);
 
     const u8 actor_sel[8] = {32, 32, 50, 30, 31, 33, 34, 35};
-    assert(Seam_PartyActorIndexValid(0, 8) == 1);
-    assert(Seam_PartyActorIndexValid(7, 8) == 1);
-    assert(Seam_PartyActorIndexValid(8, 8) == 0);
-    assert(Seam_PartyActorIndexValid(0xFF, 8) == 0);
-    assert(Seam_GetPartyActorSelection(actor_sel, 8, 2, 0) == 50);
-    assert(Seam_GetPartyActorSelection(actor_sel, 8, 8, 0) == 0);
-    assert(Seam_GetPartyActorSelection(actor_sel, 8, 0xFF, 0) == 0);
+    assert(Seam_InBounds(0, 8) == 1);
+    assert(Seam_InBounds(7, 8) == 1);
+    assert(Seam_InBounds(8, 8) == 0);
+    assert(Seam_InBounds(0xFF, 8) == 0);
+    assert(Seam_ActorSlotValid(7, 8) == 1);
+    assert(Seam_ActorSlotValid(8, 8) == 0);
+    assert(Seam_ReadU8(actor_sel, 8, 2, 0u) == 50);
+    assert(Seam_ReadU8(actor_sel, 8, 8, 9u) == 9);
+    assert(Seam_ReadU8(actor_sel, 8, 0xFF, 0u) == 0);
 
     /* Checked indirect dispatch tables. */
     const VoidFn vtable[4] = {handler_zero, NULL, handler_zero, NULL};
@@ -112,75 +114,81 @@ int main(void) {
     assert((VIEWPORT_PROPORTIONAL_X(0x100) - s_ws_left) == 342);
     assert((s_ws_right - VIEWPORT_PROPORTIONAL_X(0x100)) == 86);
 
-    /* s16 hp_change / sentinel clamping. */
-    assert(Seam_ClampHPChangeS16(0) == 0);
-    assert(Seam_ClampHPChangeS16(0xFFFFu) == 0);
-    assert(Seam_ClampHPChangeS16(40000u) == 32767);
-    assert(Seam_ClampHPChangeS16(18000u) == 18000);
-    assert(Seam_ClampHPMinusOneS16(0) == 0);
-    assert(Seam_ClampHPMinusOneS16(1) == 0);
-    assert(Seam_ClampHPMinusOneS16(0xFFFFu) == 0);
-    assert(Seam_ClampHPMinusOneS16(40000u) == 32767);
-    assert(Seam_ClampHPMinusOneS16(32768u) == 32767);
-    assert(Seam_ClampHPMinusOneS16(18001u) == 18000);
-    assert(Seam_ClampRollHPDamage(-5) == 0);
-    assert(Seam_ClampRollHPDamage(0) == 0);
-    assert(Seam_ClampRollHPDamage(50000) == 32767);
-    assert(Seam_ClampRollHPDamage(1234) == 1234);
+    /* Generic s16 clamping and unsigned-to-s16 sentinel conversion. */
+    assert(Seam_UnsignedToS16(0) == 0);
+    assert(Seam_UnsignedToS16(0xFFFFu) == 0);
+    assert(Seam_UnsignedToS16(40000u) == 32767);
+    assert(Seam_UnsignedToS16(18000u) == 18000);
+    assert(Seam_UnsignedToS16(0x80000000u) == 32767);
+    assert(Seam_UnsignedToS16(Seam_SubSatU16(0u, 1u)) == 0);
+    assert(Seam_UnsignedToS16(Seam_SubSatU16(1u, 1u)) == 0);
+    assert(Seam_UnsignedToS16(Seam_SubSatU16(0xFFFFu == 0xFFFFu ? 0u : 0xFFFFu, 1u)) == 0);
+    assert(Seam_UnsignedToS16(Seam_SubSatU16(40000u, 1u)) == 32767);
+    assert(Seam_UnsignedToS16(Seam_SubSatU16(32768u, 1u)) == 32767);
+    assert(Seam_UnsignedToS16(Seam_SubSatU16(18001u, 1u)) == 18000);
+    assert(Seam_ClampS16(-5, 0, 32767) == 0);
+    assert(Seam_ClampS16(0, 0, 32767) == 0);
+    assert(Seam_ClampS16(50000, 0, 32767) == 32767);
+    assert(Seam_ClampS16(1234, 0, 32767) == 1234);
 
-    /* Party_MemberLoadSprite section slot clamp. */
-    assert(Seam_ClampSpriteSlot(0, 2) == 0);
-    assert(Seam_ClampSpriteSlot(2, 0) == 2);
-    assert(Seam_ClampSpriteSlot(3, 1) == 1);
-    assert(Seam_ClampSpriteSlot(3, 9) == 0);
-    assert(Seam_ClampSpriteSlot(-1, 2) == 2);
+    /* Generic index fallback and delegated wrappers. */
+    assert(Seam_IndexOrFallback(0, 3, Seam_IndexOrFallback(2, 3, 0)) == 0);
+    assert(Seam_IndexOrFallback(2, 3, Seam_IndexOrFallback(0, 3, 0)) == 2);
+    assert(Seam_IndexOrFallback(3, 3, Seam_IndexOrFallback(1, 3, 0)) == 1);
+    assert(Seam_IndexOrFallback(3, 3, Seam_IndexOrFallback(9, 3, 0)) == 0);
+    assert(Seam_IndexOrFallback(-1, 3, Seam_IndexOrFallback(2, 3, 0)) == 2);
+    assert(Seam_WorldMapRegionIndex(2, 4) == 2u);
+    assert(Seam_WorldMapRegionIndex(9, 4) == 0u);
+    assert(Seam_PartyActorSlot(2, 3) == 2);
+    assert(Seam_PartyActorSlot(-1, 3) == 0);
+    assert(Seam_TurnRampSlot(2, 4) == 2);
+    assert(Seam_TurnRampSlot(9, 4) == 3);
+    assert(Seam_TurnRampSlotU32(9u, 4u) == 3u);
 
-    /* Deferred drain flag and ordered party-change detection. */
-    assert(Seam_IsDrainDeferred() == 1);
+    /* Byte slice diff helper. */
     {
         u8 prev[3] = {0, 1, 2};
         u8 same[3] = {0, 1, 2};
         u8 swapped[3] = {1, 0, 2};
-        u8 changed = 0;
-        Seam_GuardPartyChangedOrdered(changed, 0, prev, swapped, 3);
-        assert(changed == 0);
-        Seam_GuardPartyChangedOrdered(changed, 1, prev, same, 3);
-        assert(changed == 0);
-        Seam_GuardPartyChangedOrdered(changed, 1, prev, swapped, 3);
-        assert(changed == 1);
+        assert(Seam_BytesDiffer(NULL, swapped, 3) == 0);
+        assert(Seam_BytesDiffer(prev, NULL, 3) == 0);
+        assert(Seam_BytesDiffer(prev, same, 3) == 0);
+        assert(Seam_BytesDiffer(prev, swapped, 3) == 1);
     }
-    /* Underflow/overflow hardening seams. */
-    assert(Seam_SubClampU16(10, 4) == 6);
-    assert(Seam_SubClampU16(4, 10) == 0);
-    assert(Seam_SubClampU16(0, 1) == 0);
 
-    assert(Seam_ClampNegHPChangeS16(0) == 0);
-    assert(Seam_ClampNegHPChangeS16(0xFFFFu) == 0);
-    assert(Seam_ClampNegHPChangeS16(40000u) == -32767);
-    assert(Seam_ClampNegHPChangeS16(1200u) == -1200);
+    /* Saturating arithmetic and ratio scaling primitives. */
+    assert(Seam_SubSatU16(10, 4) == 6);
+    assert(Seam_SubSatU16(4, 10) == 0);
+    assert(Seam_SubSatU16(0, 1) == 0);
 
-    assert(Seam_ClampSignedS16(40000) == 32767);
-    assert(Seam_ClampSignedS16(-40000) == -32767);
-    assert(Seam_ClampSignedS16(-123) == -123);
+    assert(Seam_SubSatU32(1000u, 250u) == 750u);
+    assert(Seam_SubSatU32(250u, 1000u) == 0u);
+    assert(Seam_MulSatU32(250u, 3u) == 750u);
+    assert(Seam_MulSatU32(0x10000000u, 32u) == 0xFFFFFFFFu);
+    assert(Seam_SubSatU32(1000u, Seam_MulSatU32(250u, 3u)) == 250u);
+    assert(Seam_SubSatU32(1000u, Seam_MulSatU32(500u, 3u)) == 0u);
+    assert(Seam_SubSatU32(1000u, Seam_MulSatU32(0x10000000u, 32u)) == 0u);
+    assert(Seam_SubSatU32(0xFFFFFFFFu, Seam_MulSatU32(0x10000000u, 32u)) == 0u);
 
-    assert(Seam_SubMulClampU32(1000u, 250u, 3u) == 250u);
-    assert(Seam_SubMulClampU32(1000u, 500u, 3u) == 0u);
-    assert(Seam_SubMulClampU32(1000u, 0x10000000u, 32u) == 0u);
+    assert((s16)(-Seam_UnsignedToS16(0)) == 0);
+    assert((s16)(-Seam_UnsignedToS16(0xFFFFu)) == 0);
+    assert((s16)(-Seam_UnsignedToS16(40000u)) == -32767);
+    assert((s16)(-Seam_UnsignedToS16(1200u)) == -1200);
+
+    assert(Seam_ClampS16(40000, -32767, 32767) == 32767);
+    assert(Seam_ClampS16(-40000, -32767, 32767) == -32767);
+    assert(Seam_ClampS16(-123, -32767, 32767) == -123);
 
     assert(Seam_AddSatU32(100u, 50, 999u) == 150u);
     assert(Seam_AddSatU32(0xFFFFFF00u, 1000, 9999999u) == 9999999u);
     assert(Seam_AddSatU32(100u, -200, 999u) == 0u);
     assert(Seam_AddSatU32(0xFFFFFFFFu, 100, 0xFFFFFFFFu) == 0xFFFFFFFFu);
 
-    assert(Seam_ScaleExpBar(50u, 100u, 200u, 57u) == 0u);
-    assert(Seam_ScaleExpBar(250u, 100u, 200u, 57u) == 57u);
-    assert(Seam_ScaleExpBar(150u, 200u, 200u, 57u) == 0u);
-    assert(Seam_ScaleExpBar(150u, 100u, 200u, 57u) == 28u);
-    assert(Seam_ScaleExpBar(0x80000000u, 0x10000000u, 0xF0000000u, 57u) == 28u);
-
-    assert(Seam_LevelGrowthInRange(0, 98, 99) == 1);
-    assert(Seam_LevelGrowthInRange(98, 255, 99) == 1);
-    assert(Seam_LevelGrowthInRange(99, 255, 99) == 0);
+    assert(Seam_LerpRatioU32(50u, 100u, 200u, 57u) == 0u);
+    assert(Seam_LerpRatioU32(250u, 100u, 200u, 57u) == 57u);
+    assert(Seam_LerpRatioU32(150u, 200u, 200u, 57u) == 0u);
+    assert(Seam_LerpRatioU32(150u, 100u, 200u, 57u) == 28u);
+    assert(Seam_LerpRatioU32(0x80000000u, 0x10000000u, 0xF0000000u, 57u) == 28u);
     return 0;
 }
 """
@@ -230,7 +238,7 @@ def test_area_sources_use_composable_seams() -> None:
     area067 = (ROOT / "src/overlays/area/area067/14/area067_14.c").read_text(
         encoding="utf-8"
     )
-    assert "Seam_GetPartyActorSelection(g_AreaMaekyssGorgeType3MemberSpawns" in area067
+    assert "Seam_ReadU8(g_AreaMaekyssGorgeType3MemberSpawns" in area067
     assert (
         "HOOK_SELECT(g_SaveData.party.order[PARTY_ORDER_FIELD][0], g_Game.members[0].chr.character_id)"
         in area067
@@ -257,7 +265,7 @@ def test_area_sources_use_composable_seams() -> None:
         in bundle
     )
     assert (
-        "Seam_MapCellCoordInBounds(column, row, g_AreaMapBundle.width, g_AreaMapBundle.height)"
+        "Seam_GridInBounds(column, row, g_AreaMapBundle.width, g_AreaMapBundle.height)"
         in bundle
     )
 
@@ -276,57 +284,69 @@ def test_area_sources_use_composable_seams() -> None:
         "SYS_DISPATCH_CHECKED(g_BattleItemEffects, BATTLE_ITEM_EFFECT_COUNT, effect)"
         in battle_items
     )
-    assert "Seam_IsDrainDeferred()" in battle_items
+    assert "SEAM_EXPR(0, 1)" in battle_items
 
     battle_dmg = (
         ROOT / "src/overlays/battle/battle/15/battle_damage_rules.c"
     ).read_text(encoding="utf-8")
-    assert "Seam_ClampRollHPDamage(mod)" in battle_dmg
+    assert "Seam_ClampS16(mod, 0, 32767)" in battle_dmg
 
     battle_ab = (
         ROOT / "src/overlays/battle/battle/15/battle_ability_effects.c"
     ).read_text(encoding="utf-8")
-    assert "Seam_ClampHPMinusOneS16(base)" in battle_ab
-    assert "Seam_ClampHPMinusOneS16(value)" in battle_ab
+    assert (
+        "Seam_UnsignedToS16(Seam_SubSatU16(base == 0xFFFFu ? 0u : base, 1u))"
+        in battle_ab
+    )
+    assert (
+        "Seam_UnsignedToS16(Seam_SubSatU16(value == 0xFFFFu ? 0u : value, 1u))"
+        in battle_ab
+    )
 
     battle_re = (ROOT / "src/overlays/battle/battle/03/battle_round_end.c").read_text(
         encoding="utf-8"
     )
-    assert "Seam_ClampHPChangeS16(ENEMY_COMBATANT(slot).hp)" in battle_re
+    assert "Seam_UnsignedToS16(ENEMY_COMBATANT(slot).hp)" in battle_re
 
     sprites = (ROOT / "src/engine/party/party/party_sprites.c").read_text(
         encoding="utf-8"
     )
-    assert "Seam_ClampSpriteSlot(index & BYTE_MASK, party_slot)" in sprites
-    assert "Seam_CharSlotOrDefault(g_CharSlot, CHAR_ID_SLOT_COUNT," in sprites
+    assert (
+        "Seam_IndexOrFallback(index & BYTE_MASK, 3, Seam_IndexOrFallback(party_slot, 3, 0))"
+        in sprites
+    )
+    assert "Seam_ReadU8(g_CharSlot, CHAR_ID_SLOT_COUNT," in sprites
 
     area_h = (ROOT / "src/overlays/area/area.h").read_text(encoding="utf-8")
     assert "u32 entry_count" in area_h
-    assert "Seam_GuardPartyActorIndex(index, entry_count);" in area_h
+    assert "Seam_GuardIndexVoid(index, entry_count);" in area_h
 
     menu_start = (ROOT / "src/overlays/menu/start/08/menu_start.c").read_text(
         encoding="utf-8"
     )
-    assert "Seam_GuardPartyChangedOrdered(" in menu_start
+    assert "Seam_BytesDiffer(" in menu_start
 
     menu_party = (ROOT / "src/overlays/menu/start/08/menu_start_party.c").read_text(
         encoding="utf-8"
     )
-    assert "Seam_CharSlotOrDefault(g_CharSlot, CHAR_ID_SLOT_COUNT," in menu_party
+    assert "Seam_ReadU8(g_CharSlot, CHAR_ID_SLOT_COUNT," in menu_party
 
     battle_party = (ROOT / "src/overlays/battle/battle/03/battle_party.c").read_text(
         encoding="utf-8"
     )
-    assert "Seam_SubClampU16(work->chr.ap, g_Battle.ap_cost)" in battle_party
+    assert "Seam_SubSatU16(work->chr.ap, g_Battle.ap_cost)" in battle_party
 
     battle_dmg_c = (ROOT / "src/overlays/battle/battle/03/battle_damage.c").read_text(
         encoding="utf-8"
     )
-    assert "Seam_ClampSignedS16(damage)" in battle_dmg_c
-    assert "Seam_ClampSignedS16(-damage)" in battle_dmg
+    assert "Seam_ClampS16(damage, -32767, 32767)" in battle_dmg_c
+    assert "Seam_ClampS16(-damage, -32767, 32767)" in battle_dmg
 
     shop = (ROOT / "src/overlays/menu/shop/00/shop.c").read_text(encoding="utf-8")
-    assert "Seam_SubMulClampU32(*zenny, g_ShopItemPrice, g_ShopItemCount)" in shop
+    assert (
+        "Seam_SubSatU32(*zenny, Seam_MulSatU32(g_ShopItemPrice, g_ShopItemCount))"
+        in shop
+    )
 
     exp_give = (ROOT / "src/overlays/battle/battle/03/battle_party_stats.c").read_text(
         encoding="utf-8"
@@ -341,19 +361,19 @@ def test_area_sources_use_composable_seams() -> None:
     exp_line = (
         ROOT / "src/overlays/menu/shared/Menu_DrawCommandWindows.inc.c"
     ).read_text(encoding="utf-8")
-    assert "Seam_ScaleExpBar(exp, first, second, 57)" in exp_line
+    assert "Seam_LerpRatioU32(exp, first, second, 57)" in exp_line
 
     exp_prog = (ROOT / "src/overlays/menu/shared/Char_GetExpProgress.inc.c").read_text(
         encoding="utf-8"
     )
-    assert "Seam_ScaleExpBar(exp, first, second, 0x18)" in exp_prog
+    assert "Seam_LerpRatioU32(exp, first, second, 0x18)" in exp_prog
 
     master_w = (ROOT / "src/overlays/menu/sisyou/00/master_windows.c").read_text(
         encoding="utf-8"
     )
-    assert "Seam_ScaleExpBar(exp, level_exp, next_exp, 57)" in master_w
+    assert "Seam_LerpRatioU32(exp, level_exp, next_exp, 57)" in master_w
 
     levelup = (ROOT / "src/overlays/battle/batl_end/00/battle_levelup.c").read_text(
         encoding="utf-8"
     )
-    assert "Seam_LevelGrowthInRange(" in levelup
+    assert "Seam_InBounds(i, LEVEL_GROWTH_LEVEL_COUNT)" in levelup

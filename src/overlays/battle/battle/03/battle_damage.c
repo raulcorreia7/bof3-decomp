@@ -207,7 +207,7 @@ MATCH s16 Battle_CalcDamage(u8 attacker_slot, u8 target_slot, u16 element_id) {
         damage = HOOK_VALUE(HOOK_LIMIT_DAMAGE, HOOK_CAP(damage, 9999));
     }
     CLAMP_MIN(damage, -HOOK_VALUE(HOOK_LIMIT_DAMAGE, HOOK_CAP(damage, 9999)));
-    return Seam_ClampSignedS16(damage);
+    return Seam_ClampS16(damage, -32767, 32767);
 }
 
 /* func_801DC73C */

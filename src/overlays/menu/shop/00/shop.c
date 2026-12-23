@@ -408,7 +408,7 @@ MATCH void Shop_BuyConfirm(void) {
 
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
             zenny  = &g_SaveData.zenny;
-            *zenny = Seam_SubMulClampU32(*zenny, g_ShopItemPrice, g_ShopItemCount);
+            *zenny = Seam_SubSatU32(*zenny, Seam_MulSatU32(g_ShopItemPrice, g_ShopItemCount));
             Item_Add(g_ShopItemCategory, g_ShopItemId, g_ShopItemCount, 0);
             stock = Item_GetIcon(g_ShopItemCategory, g_ShopItemId);
             if (g_ShopHasEquipment != 0 && g_ShopItemCategory != 0 && ((u32)((stock - 0xA) & BYTE_MASK) >= 2)) {

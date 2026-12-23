@@ -35,7 +35,7 @@ found:
     GFX_PaletteFreeFadeTarget(SELF(void));
 
     first                       = SELF(Actor);
-    masked                      = Seam_ClampSpriteSlot(index & BYTE_MASK, party_slot);
+    masked                      = Seam_IndexOrFallback(index & BYTE_MASK, 3, Seam_IndexOrFallback(party_slot, 3, 0));
     first->script_section       = masked;
     value                       = (&MEM_PTR(CharacterSprites, CHARACTER_SPRITES_BASE)->section_offset[0])[masked];
     first->active_flags         = 1;
@@ -81,7 +81,7 @@ MATCH void Party_BattlersBuild(u32 order) {
         SELF(Actor)->scale_flag = 0;
         SELF(Actor)->scale.x    = 65536;
         SELF(Actor)->scale.y    = 65536;
-        type = Seam_CharSlotOrDefault(g_CharSlot, CHAR_ID_SLOT_COUNT, *((entry_table + ((order & BYTE_MASK) * 3)) + i));
+        type = Seam_ReadU8(g_CharSlot, CHAR_ID_SLOT_COUNT, *((entry_table + ((order & BYTE_MASK) * 3)) + i), 0u);
         g_Game.members[i].character_index = type;
         record_base                       = g_SaveData.characters;
         g_BattlePartyBattlers[i].chr      = record_base[type];

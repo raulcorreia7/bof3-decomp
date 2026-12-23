@@ -183,7 +183,7 @@ MATCH void Area_ApplyCellPatches(u8* record) {
                 i += 2;
                 break;
             case AREA_PART_PATCH_CELL:
-                if (Seam_MapCellCoordInBounds(column, row, g_AreaMapBundle.width, g_AreaMapBundle.height)) {
+                if (Seam_GridInBounds(column, row, g_AreaMapBundle.width, g_AreaMapBundle.height)) {
                     cells                    = (u32*)AREA_MAP_CELLS + row * g_AreaMapBundle.width;
                     slot                     = (u32*)(column * 4 + (uptr)cells);
                     *slot                    = entry[cond + 1].word;
@@ -192,8 +192,8 @@ MATCH void Area_ApplyCellPatches(u8* record) {
                 i += 3;
                 break;
             default:
-                Seam_WriteMapCellCode(g_AreaCellCodes, column, row, g_AreaMapBundle.width, g_AreaMapBundle.height,
-                                      entry[1].word >> (cond * 16));
+                Seam_GridWriteU8(g_AreaCellCodes, column, row, g_AreaMapBundle.width, g_AreaMapBundle.height,
+                                 entry[1].word >> (cond * 16));
                 i += 2;
                 break;
         }
