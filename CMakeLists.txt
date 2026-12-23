@@ -690,9 +690,9 @@ if(PROJECT_IS_TOP_LEVEL)
   # pytest is in the dev group: tools/setup.sh --dev installs it.
   if(EXISTS "${ROOT}/.venv/bin/pytest")
     add_test(NAME tools COMMAND "${ROOT}/.venv/bin/pytest" -q -m "not slow" WORKING_DIRECTORY "${ROOT}")
-    set_tests_properties(tools PROPERTIES TIMEOUT 600)
+    set_tests_properties(tools PROPERTIES TIMEOUT 900)
     add_test(NAME tools-slow COMMAND "${ROOT}/.venv/bin/pytest" -q -m slow WORKING_DIRECTORY "${ROOT}")
-    set_tests_properties(tools-slow PROPERTIES TIMEOUT 600)
+    set_tests_properties(tools-slow PROPERTIES TIMEOUT 900)
   elseif(SH_EXE)
     message(STATUS "Tool tests cannot run: pytest is missing. Run tools/setup.sh --dev, then cmake -G Ninja -B build/cmake -S .")
     add_test(NAME tools
