@@ -719,7 +719,7 @@ MATCH static void Scene_EndingDrawEmblem(s32 x, s32 y, s32 color, u8 semi_trans)
     sprite->clut = getClut(0, 493);
     setRGB0(sprite, color, color, color);
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(SPRT));
-    DECOMP_WS_ENDING_SNAPSHOT_MARGINS(semi, color);
+    DECOMP_WS_ENDING_SNAPSHOT_MARGINS(semi_trans, color);
 }
 
 /* func_801F90BC */
