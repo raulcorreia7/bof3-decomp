@@ -1,4 +1,5 @@
 #include "engine/game/00/game_00.h"
+#include "hooks/mods.h"
 
 /* D_80195F90 */
 char g_UIListCountFormat[UI_LIST_COUNT_FORMAT_SIZE]            = "*%2d";
@@ -39,6 +40,7 @@ MATCH u8 Actor_StepWalk(void) {
         g_ScratchPad.cells.words[3] =
             SELF(Actor)->pos.y.fixed + g_FacingOffsets[SELF(Actor)->direction].y * divisor * SELF(Actor)->timer * 2;
     }
+    HOOK_NOCLIP_ACTOR_STEP(g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[3], result);
     if (g_GameRequest != GAME_REQUEST_SCENE_CAMERA) {
         Coord step_x = {g_ScratchPad.cells.words[2]};
         Coord step_y = {g_ScratchPad.cells.words[3]};

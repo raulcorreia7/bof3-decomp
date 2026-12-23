@@ -1,3 +1,5 @@
+#include "hooks/viewport.h"
+
 /* Updates and draws the two-layer world map cloud pair (bright ground shadow + drifting cloud quad). */
 /* func_801F4238 (area104), func_801F477C (area121) */
 #define AREA_WORLDMAP_UPDATE_CLOUD_PAIR()                                                                       \
@@ -25,8 +27,10 @@
     if (g_AreaMapBundle.height + 8 < COORD_INT(SELF(Actor)->pos.y)) {                                           \
         COORD_INT(SELF(Actor)->pos.y) = -8;                                                                     \
     }                                                                                                           \
-    if (abs(COORD_INT(g_AreaCamera.scroll_x) - COORD_INT(SELF(Actor)->pos.x)) >= WORLDMAP_CLOUD_DRAW_RANGE &&   \
-        abs(COORD_INT(g_AreaCamera.scroll_y) - COORD_INT(SELF(Actor)->pos.y)) >= WORLDMAP_CLOUD_DRAW_RANGE) {   \
+    if (abs(COORD_INT(g_AreaCamera.scroll_x) - COORD_INT(SELF(Actor)->pos.x)) >=                                \
+            DECOMP_WS_WORLDMAP_CLOUD_RANGE(WORLDMAP_CLOUD_DRAW_RANGE) &&                                        \
+        abs(COORD_INT(g_AreaCamera.scroll_y) - COORD_INT(SELF(Actor)->pos.y)) >=                                \
+            DECOMP_WS_WORLDMAP_CLOUD_RANGE(WORLDMAP_CLOUD_DRAW_RANGE)) {                                        \
         return;                                                                                                 \
     }                                                                                                           \
     prim   = GFX_CURSOR(POLY_FT4);                                                                              \

@@ -38,7 +38,7 @@ MATCH void Actor_ProjectVisible(void) {
     }
     actor           = SELF(Actor);
     task->sort_key  = cell;
-    key             = (actor->sort_key + (s8)actor->range_54.table[1]) << 8;
+    key             = DECOMP_WS_ACTOR_SORT_ROW_KEY(actor, (s8)actor->range_54.table[1]);
     actor->sort_key = key;
     if (g_AreaDrawMode == GFX_LAYER_BATTLE_SCENE) {
         if (g_AreaBattleSortX != 0) {

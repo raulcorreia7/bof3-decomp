@@ -1,0 +1,455 @@
+"""Verify widescreen screen-effect, culling, panel, and audio macros."""
+
+from __future__ import annotations
+
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+from bof3.core.paths import ROOT
+
+VIEWPORT_HOOK = r"""
+#define DECOMP_FEATURE_WIDESCREEN 1
+extern int s_ws_left;
+extern int s_ws_right;
+#define HOOK_VIEWPORT_LEFT()  (s_ws_left)
+#define HOOK_VIEWPORT_RIGHT() (s_ws_right)
+"""
+
+HARNESS = r"""
+#include <assert.h>
+#include <math.h>
+#include <stdint.h>
+#include <string.h>
+
+#define SCREEN_WIDTH           320
+#define SCREEN_HEIGHT          240
+#define SCREEN_HALF_WIDTH      160
+#define SCREEN_HALF_HEIGHT     120
+#define AREA_CELL_GRID_ROWS    55
+#define ANGLE_45               512
+#define ACTOR_FLAG_OFFSCREEN   0x80
+#define MENU_PANEL_HIDDEN_X    (-150)
+#define SE_TRANSITION_X_MARGIN 40
+#define SE_PAN_DISTANCE        480
+#define PERCENT_FULL           100
+#define GFX_LAYER_UI           0
+#define GFX_LAYER_EFFECT_FRONT 1
+
+typedef struct {
+    int16_t x0, y0;
+    int16_t w, h;
+    uint8_t r0, g0, b0;
+    int     semi;
+} TILE;
+
+typedef struct {
+    int16_t vx;
+    int16_t vz;
+} TestAngle;
+
+typedef struct {
+    int16_t sort_key;
+    struct {
+        uint8_t flags;
+    } header;
+} TestActor;
+
+typedef struct {
+    uint8_t state;
+    struct {
+        int16_t vx;
+    } pos;
+} TestPanel;
+
+#define SetTile(p)                  memset((p), 0, sizeof(*(p)))
+#define SetSemiTrans(p, v)          ((p)->semi = (v))
+#define PSX_SET_SEMI_TRANSPARENT(p) ((p)->semi = 1)
+#define setXY0(p, x, y)             ((p)->x0 = (int16_t)(x), (p)->y0 = (int16_t)(y))
+#define setWH(p, ww, hh)            ((p)->w = (int16_t)(ww), (p)->h = (int16_t)(hh))
+#define setRGB0(p, r, g, b)         ((p)->r0 = (uint8_t)(r), (p)->g0 = (uint8_t)(g), (p)->b0 = (uint8_t)(b))
+
+static TILE      s_tiles[8];
+static int       s_tile_count;
+static int       s_tile_layers[8];
+static TestAngle g_AreaCameraAngle;
+static TestPanel s_panel;
+static TestPanel* g_UIPanelCurrent;
+static int16_t   s_seen_panel_x;
+int              s_ws_left;
+int              s_ws_right;
+
+#define GFX_CURSOR(type)       (&s_tiles[s_tile_count])
+#define GFX_AddPrim(layer, sz) ((void)(sz), s_tile_layers[s_tile_count++] = (layer))
+
+static void RecordPanelX(void) {
+    s_seen_panel_x = g_UIPanelCurrent->pos.vx;
+}
+
+#include "hooks/viewport.h"
+
+static void SetViewport(int left, int right) {
+    s_ws_left             = left;
+    s_ws_right            = right;
+    s_tile_count          = 0;
+    g_AreaCameraAngle.vx  = -682;
+    g_AreaCameraAngle.vz  = ANGLE_45;
+    memset(s_tiles, 0, sizeof(s_tiles));
+    memset(s_tile_layers, 0, sizeof(s_tile_layers));
+}
+
+static int InsideHexadecagonEllipse(double x, double y, double rx, double ry) {
+    double dx    = (x - (double)SCREEN_HALF_WIDTH) / rx;
+    double dy    = (y - (double)SCREEN_HALF_HEIGHT) / ry;
+    double chord = cos(3.14159265358979323846 / 16.0);
+    return (dx * dx + dy * dy) <= (chord * chord);
+}
+
+static void TestGridActorSort(int16_t sort_key, uint16_t* out_sort, uint8_t* out_flags, int* out_kept) {
+    TestActor task;
+    uint16_t  sort = 0xFFFF;
+    task.sort_key     = sort_key;
+    task.header.flags = 0;
+    *out_kept         = 0;
+    *out_sort         = sort;
+    *out_flags        = 0;
+    DECOMP_WS_GRID_ACTOR_SORT_OR_CULL(&task, sort);
+    *out_sort  = sort;
+    *out_flags = task.header.flags;
+    *out_kept  = 1;
+}
+
+int main(void) {
+    const int cases[][2] = {
+        {0, 320},
+        {-53, 373},
+        {-126, 446},
+        {-213, 533},
+    };
+    size_t i;
+
+    for (i = 0; i < sizeof(cases) / sizeof(cases[0]); i++) {
+        int       left   = cases[i][0];
+        int       right  = cases[i][1];
+        int       margin = -left > (right - SCREEN_WIDTH) ? -left : (right - SCREEN_WIDTH);
+        int       rx;
+        int       init_x;
+        int       iris_r;
+        int32_t   row;
+        TestActor actor;
+        uint16_t  sort;
+        uint8_t   flags;
+        int       kept;
+        int       teepo_x;
+        int       teepo_step;
+        int       teepo_end;
+        int       teepo_frames;
+        int       pan;
+
+        SetViewport(left, right);
+
+        /* 1. Mine vignette covers all 4 corners strictly inside the 16-gon ring. */
+        rx     = DECOMP_WS_VIGNETTE_OUTER_RX();
+        init_x = DECOMP_WS_VIGNETTE_INIT_OUTER_X();
+        assert(init_x == SCREEN_HALF_WIDTH + rx);
+        assert(InsideHexadecagonEllipse((double)left, 0.0, (double)rx, 180.0));
+        assert(InsideHexadecagonEllipse((double)right, 0.0, (double)rx, 180.0));
+        assert(InsideHexadecagonEllipse((double)left, (double)SCREEN_HEIGHT, (double)rx, 180.0));
+        assert(InsideHexadecagonEllipse((double)right, (double)SCREEN_HEIGHT, (double)rx, 180.0));
+        DECOMP_WS_VIGNETTE_FILL_MARGINS(GFX_LAYER_UI);
+        assert(s_tile_count == 0);
+
+        /* 2. Contest ring max radius expands by 2 * margin. */
+        assert(DECOMP_WS_RING_MAX_RADIUS(384) == 384 + margin * 2);
+
+        /* 3. Arena disc/ring scaling keeps 0 at 0 and scales large discs proportionally. */
+        assert(DECOMP_WS_ARENA_RADIUS(0) == 0);
+        assert(DECOMP_WS_ARENA_RADIUS(0x160) >= (0x160 * (right - left)) / SCREEN_WIDTH);
+        assert(DECOMP_WS_ARENA_RADIUS(0x120) >= (0x120 * (right - left)) / SCREEN_WIDTH);
+
+        /* 4. Ending iris outer skirt scales and stays inside s16 after >> 6. */
+        iris_r = DECOMP_WS_IRIS_OUTER_RADIUS(25);
+        assert(iris_r >= (25 * (right - left)) / SCREEN_WIDTH);
+        assert((4096 * iris_r) >> 6 <= 32767);
+
+        /* 5. Ending snapshot fills side margins only when opaque and widescreen. */
+        s_tile_count = 0;
+        DECOMP_WS_ENDING_SNAPSHOT_MARGINS(1, 0x80);
+        assert(s_tile_count == 0);
+        DECOMP_WS_ENDING_SNAPSHOT_MARGINS(0, 0x80);
+        if (margin == 0) {
+            assert(s_tile_count == 0);
+        } else {
+            assert(s_tile_count == 2);
+            assert(s_tile_layers[0] == GFX_LAYER_EFFECT_FRONT);
+            assert(s_tiles[0].semi == 0 && s_tiles[0].x0 == left && s_tiles[0].w == -left);
+            assert(s_tiles[1].semi == 0 && s_tiles[1].x0 == SCREEN_WIDTH && s_tiles[1].w == right - SCREEN_WIDTH);
+        }
+
+        /* 6. Extended-ring cell rows clamp in widescreen or rotated camera. */
+        row = -5;
+        if (margin == 0) {
+            assert(!DECOMP_WS_CELL_ROW_IN_RANGE(row));
+            g_AreaCameraAngle.vz = ANGLE_45 + 64;
+            assert(DECOMP_WS_CELL_ROW_IN_RANGE(row) && row == 0);
+            g_AreaCameraAngle.vz = ANGLE_45;
+        } else {
+            assert(DECOMP_WS_CELL_ROW_IN_RANGE(row) && row == 0);
+            row = 60;
+            assert(DECOMP_WS_CELL_ROW_IN_RANGE(row) && row == AREA_CELL_GRID_ROWS - 1);
+            row = -25;
+            assert(!DECOMP_WS_CELL_ROW_IN_RANGE(row));
+            row = AREA_CELL_GRID_ROWS + 24;
+            assert(!DECOMP_WS_CELL_ROW_IN_RANGE(row));
+        }
+
+        /* 7. Extended-ring actor sort row key clamps [-24..0x36+24] into [0..0x36]. */
+        actor.sort_key = -5;
+        assert(DECOMP_WS_ACTOR_SORT_ROW_KEY(&actor, 0) == 0);
+        actor.sort_key = 60;
+        assert(DECOMP_WS_ACTOR_SORT_ROW_KEY(&actor, 0) == (0x36 << 8));
+        actor.sort_key = 10;
+        assert(DECOMP_WS_ACTOR_SORT_ROW_KEY(&actor, -2) == (8 << 8));
+
+        /* 8. Grid actor sort/cull keeps offscreen flag tied strictly to retail bounds. */
+        TestGridActorSort(-4, &sort, &flags, &kept);
+        assert(kept == 1 && (flags & ACTOR_FLAG_OFFSCREEN) != 0 && sort == 0);
+        TestGridActorSort(60, &sort, &flags, &kept);
+        assert(kept == 1 && (flags & ACTOR_FLAG_OFFSCREEN) != 0 && sort == (0x36 << 8));
+        TestGridActorSort(20, &sort, &flags, &kept);
+        assert(kept == 1 && flags == 0 && sort == (20 << 8));
+        TestGridActorSort(-25, &sort, &flags, &kept);
+        assert(kept == 0);
+        TestGridActorSort(0x37 + 24, &sort, &flags, &kept);
+        assert(kept == 0);
+
+        /* 9. World-map cloud draw range expands monotonically. */
+        assert(DECOMP_WS_WORLDMAP_CLOUD_RANGE(26) == 26 + (margin + 15) / 16);
+
+        /* 10. Parked UI panel dispatch shifts margins and restores logical pos.vx. */
+        g_UIPanelCurrent = &s_panel;
+        s_panel.state    = 0;
+        s_panel.pos.vx   = SCREEN_WIDTH;
+        DECOMP_WS_DISPATCH_UI_PANEL(RecordPanelX);
+        assert(s_seen_panel_x == right && s_panel.pos.vx == SCREEN_WIDTH);
+        s_panel.pos.vx = -170;
+        DECOMP_WS_DISPATCH_UI_PANEL(RecordPanelX);
+        assert(s_seen_panel_x == (margin == 0 ? -170 : -170 + left - 64) && s_panel.pos.vx == -170);
+        s_panel.pos.vx = 80;
+        DECOMP_WS_DISPATCH_UI_PANEL(RecordPanelX);
+        assert(s_seen_panel_x == 80 && s_panel.pos.vx == 80);
+
+        /* 11. Panel offscreen anchors & step. */
+        assert(DECOMP_WS_PANEL_OFF_RIGHT() == right);
+        assert(DECOMP_WS_PANEL_OFF_LEFT(-170) == (left < 0 ? left - 170 - 32 : -170));
+        assert(DECOMP_WS_PANEL_STEP_X(32) == 32 + (margin + 4) / 5);
+
+        /* 12. Teepo shade wipe covers full viewport in ~39-42 frames. */
+        teepo_x      = DECOMP_WS_TEEPO_SHADE_START();
+        teepo_step   = DECOMP_WS_TEEPO_SHADE_STEP(0xA);
+        teepo_end    = DECOMP_WS_TEEPO_SHADE_END(0x191);
+        teepo_frames = 0;
+        while (teepo_x < teepo_end) {
+            teepo_x += teepo_step;
+            teepo_frames++;
+        }
+        assert(teepo_frames >= 38 && teepo_frames <= 43);
+
+        /* 13. Corner anchors & sky clouds. */
+        assert(DECOMP_WS_CORNER_LEFT_X(0x30) == left + 0x30);
+        assert(DECOMP_WS_CORNER_RIGHT_X(0x140) == right);
+        assert(DECOMP_WS_CLOUD_END(3) >= 3);
+
+        /* 14. Pillar culling widens symmetrically. */
+        assert(!DECOMP_WS_PILLAR_OFFSCREEN_X(left - 0x14));
+        assert(DECOMP_WS_PILLAR_OFFSCREEN_X(left - 0x15));
+        assert(!DECOMP_WS_PILLAR_OFFSCREEN_X(right + 0x14));
+        assert(DECOMP_WS_PILLAR_OFFSCREEN_X(right + 0x15));
+
+        /* 15. Stereo transition pan & pan distance. */
+        DECOMP_WS_SE_TRANSITION_PAN(left - SE_TRANSITION_X_MARGIN - 1, pan);
+        assert(pan == 0);
+        DECOMP_WS_SE_TRANSITION_PAN(right + SE_TRANSITION_X_MARGIN + 1, pan);
+        assert(pan == PERCENT_FULL);
+        DECOMP_WS_SE_TRANSITION_PAN(SCREEN_HALF_WIDTH, pan);
+        assert(pan == 50);
+        assert(DECOMP_WS_SE_PAN_DISTANCE(SE_PAN_DISTANCE) >= (SE_PAN_DISTANCE * (right - left)) / SCREEN_WIDTH);
+    }
+
+    /* Extreme 32:9+ sky clouds. */
+    SetViewport(-300, 620);
+    assert(DECOMP_WS_CLOUD_START() == -2);
+    assert(DECOMP_WS_CLOUD_END(3) == 4);
+
+    /* Extreme asymmetric mine vignette stays inside widened 16-gon ring. */
+    SetViewport(-500, 320);
+    assert(InsideHexadecagonEllipse(-500.0, 0.0, (double)DECOMP_WS_VIGNETTE_OUTER_RX(), 180.0));
+    assert(InsideHexadecagonEllipse(-500.0, (double)SCREEN_HEIGHT, (double)DECOMP_WS_VIGNETTE_OUTER_RX(), 180.0));
+    DECOMP_WS_VIGNETTE_FILL_MARGINS(GFX_LAYER_UI);
+    assert(s_tile_count == 0);
+
+    return 0;
+}
+"""
+
+
+@pytest.mark.skipif(not shutil.which("gcc"), reason="requires GCC")
+def test_widescreen_screen_effects_matching_identity() -> None:
+    snippet = """
+#define AREA_CELL_GRID_ROWS 55
+#define ACTOR_FLAG_OFFSCREEN 0x80
+#define SE_TRANSITION_X_MARGIN 40
+#define PERCENT_FULL 100
+typedef struct { int sort_key; struct { unsigned char flags; } header; } TActor;
+extern void dummy_fn(void);
+#include "hooks/viewport.h"
+int a = DECOMP_WS_VIGNETTE_INIT_OUTER_X();
+int b = DECOMP_WS_VIGNETTE_OUTER_RX();
+int c = DECOMP_WS_RING_MAX_RADIUS(384);
+int d = DECOMP_WS_ARENA_RADIUS(0x160);
+int e = DECOMP_WS_IRIS_OUTER_RADIUS(25);
+int g = DECOMP_WS_WORLDMAP_CLOUD_RANGE(26);
+int h = DECOMP_WS_PANEL_OFF_RIGHT();
+int j = DECOMP_WS_PANEL_OFF_LEFT(-170);
+int k = DECOMP_WS_PANEL_STEP_X(32);
+int l = DECOMP_WS_TEEPO_SHADE_START();
+int m = DECOMP_WS_TEEPO_SHADE_STEP(0xA);
+int n = DECOMP_WS_TEEPO_SHADE_END(0x191);
+int p = DECOMP_WS_CORNER_LEFT_X(0x30);
+int q = DECOMP_WS_CORNER_RIGHT_X(0x140);
+int r = DECOMP_WS_CLOUD_START();
+int s = DECOMP_WS_CLOUD_END(3);
+int t = DECOMP_WS_SE_PAN_DISTANCE(480);
+void f(TActor* act) {
+    int pan = 0;
+    unsigned short sort = 0;
+    DECOMP_WS_VIGNETTE_FILL_MARGINS(0);
+    DECOMP_WS_ENDING_SNAPSHOT_MARGINS(0, 0x80);
+    DECOMP_WS_DISPATCH_UI_PANEL(dummy_fn);
+    DECOMP_WS_SE_TRANSITION_PAN(160, pan);
+    DECOMP_WS_GRID_ACTOR_SORT_OR_CULL(act, sort);
+    (void)DECOMP_WS_CELL_ROW_IN_RANGE(pan);
+    (void)DECOMP_WS_ACTOR_SORT_ROW_KEY(act, 0);
+    (void)DECOMP_WS_PILLAR_OFFSCREEN_X(pan);
+}
+"""
+    proc = subprocess.run(
+        [
+            "gcc",
+            "-E",
+            "-P",
+            "-Iinclude",
+            "-DTARGET_PSX=1",
+            "-DMATCHING=1",
+            "-DPSX_ABI=1",
+            "-x",
+            "c",
+            "-",
+        ],
+        cwd=ROOT,
+        input=snippet,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    tail = "\n".join(line.strip() for line in proc.stdout.splitlines() if line.strip())
+    assert "int a = (400);" in tail
+    assert "int b = (240);" in tail
+    assert "int c = (384);" in tail
+    assert "int d = (0x160);" in tail
+    assert "int e = (25);" in tail
+    assert "int g = (26);" in tail
+    assert "int h = (SCREEN_WIDTH);" in tail
+    assert "int j = (-170);" in tail
+    assert "int k = (32);" in tail
+    assert "int l = (0);" in tail
+    assert "int m = (0xA);" in tail
+    assert "int n = (0x191);" in tail
+    assert "int p = (0x30);" in tail
+    assert "int q = (0x140);" in tail
+    assert "int r = (0);" in tail
+    assert "int s = (3);" in tail
+    assert "int t = (480);" in tail
+    assert "(dummy_fn)();" in tail
+    assert "DecompWs_" not in tail
+
+
+@pytest.mark.skipif(
+    sys.platform != "linux" or not shutil.which("gcc"),
+    reason="requires GCC",
+)
+@pytest.mark.parametrize(
+    "extra_flags",
+    [[], ["-fsanitize=undefined", "-fno-sanitize-recover=undefined"]],
+)
+def test_widescreen_screen_effects_coverage(
+    tmp_path: Path, extra_flags: list[str]
+) -> None:
+    hook = tmp_path / "ws_hook.h"
+    hook.write_text(VIEWPORT_HOOK)
+    harness = tmp_path / "harness.c"
+    harness.write_text(HARNESS)
+    binary = tmp_path / "ws_screen_effects"
+    cmd = [
+        "gcc",
+        "-std=gnu90",
+        "-O2",
+        "-DTARGET_PSX=0",
+        "-fwrapv",
+        *extra_flags,
+        "-include",
+        str(hook),
+        "-Iinclude",
+        str(harness),
+        "-lm",
+        "-o",
+        str(binary),
+    ]
+    build = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, check=False)
+    assert build.returncode == 0, build.stderr
+    run = subprocess.run([binary], capture_output=True, text=True, check=False)
+    assert run.returncode == 0, run.stderr
+
+
+def test_widescreen_screen_effect_sites_clean() -> None:
+    sites = [
+        "src/overlays/scenario/scena08/00/scene_frame.c",
+        "src/overlays/area/area080/13/area080_13.c",
+        "src/overlays/area/area085/13/area085_13.c",
+        "src/overlays/bmagic/shared/dome.h",
+        "src/overlays/bmagic/shared/BMagic_RingDraw.inc.c",
+        "src/overlays/bmagic/shared/BMagic_DrawDiscs.inc.c",
+        "src/overlays/bmagic/shared/BMagic_DarkRingQuads.inc.c",
+        "src/overlays/bmagic/shared/BMagic_DrawSubDisc.inc.c",
+        "src/overlays/commu/commu02/08/fairy_casino.c",
+        "src/overlays/scenario/scena17/00/scena17_00.c",
+        "src/engine/area/map/area_cell_tiles.c",
+        "src/engine/actor/task/actor_project_visible.c",
+        "src/engine/area/map/area_sprite_draw.c",
+        "src/overlays/area/shared/Area_WorldMapUpdateCloudsBody.inc.c",
+        "src/overlays/area/shared/Area_WorldMapUpdateCloudPair.inc.c",
+        "src/engine/ui/menu/menu_panel.c",
+        "src/engine/ui/menu/ui_panel_slide.c",
+        "src/engine/ui/menu/ui_panel_mode.c",
+        "src/overlays/battle/battle/15/battle_menu_draw.c",
+        "src/overlays/battle/battle/15/battle_ability_command.c",
+        "src/overlays/battle/battle/15/battle_equip_command.c",
+        "src/overlays/menu/shop/00/shop_panels.c",
+        "src/overlays/menu/start/08/menu_start_panels.c",
+        "src/overlays/menu/start/08/start_08.h",
+        "src/overlays/area/area172/13/area172_13.c",
+        "src/overlays/bmagic/magic225/03/temptation.c",
+        "src/overlays/area/area142/13/area142_13.c",
+        "src/overlays/scenario/sce15ef2/00/sce15ef2_00.c",
+        "src/overlays/area/area060/13/area060_13.c",
+        "src/overlays/area/area189/13/area189_13.c",
+        "src/overlays/area/area102/13/area102_13.c",
+        "src/engine/sound/sound.c",
+    ]
+    for rel in sites:
+        text = (ROOT / rel).read_text()
+        assert "hooks/viewport.h" in text, rel
+        assert "!MATCHING" not in text, rel

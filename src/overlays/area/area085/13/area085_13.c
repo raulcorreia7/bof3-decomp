@@ -1,4 +1,5 @@
 /* area085: one source file; the bytes show no boundary inside this image. */
+#include "hooks/viewport.h"
 #include "area085_13.h"
 
 #define AREA085_GARR_FIGHT_SCRIPT_PICK_PADDING_BYTES 4

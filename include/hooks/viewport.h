@@ -70,12 +70,52 @@
           return;                                                                                                 \
       }                                                                                                           \
       (actor)->header.flags &= ~ACTOR_FLAG_OFFSCREEN
-  #define DECOMP_WS_EXPAND_TILE(tile)            ((void)0)
-  #define DECOMP_WS_CLOUD_START()                (0)
-  #define DECOMP_WS_SCROLLED_PAST(retail, right) (retail)
-  #define HOOK_VIEWPORT_PANORAMA()               ((void)0)
-  #define DECOMP_WS_LEFT_IF(cond, val)           (val)
-  #define DECOMP_WS_RIGHT_IF(cond, val)          (val)
+  #define DECOMP_WS_EXPAND_TILE(tile)                 ((void)0)
+  #define DECOMP_WS_CLOUD_START()                     (0)
+  #define DECOMP_WS_CLOUD_END(end)                    (end)
+  #define DECOMP_WS_SCROLLED_PAST(retail, right)      (retail)
+  #define HOOK_VIEWPORT_PANORAMA()                    ((void)0)
+  #define DECOMP_WS_LEFT_IF(cond, val)                (val)
+  #define DECOMP_WS_RIGHT_IF(cond, val)               (val)
+  #define DECOMP_WS_VIGNETTE_INIT_OUTER_X()           (400)
+  #define DECOMP_WS_VIGNETTE_OUTER_RX()               (240)
+  #define DECOMP_WS_VIGNETTE_FILL_MARGINS(layer)      ((void)0)
+  #define DECOMP_WS_RING_MAX_RADIUS(r)                (r)
+  #define DECOMP_WS_ARENA_RADIUS(r)                   (r)
+  #define DECOMP_WS_IRIS_OUTER_RADIUS(r)              (r)
+  #define DECOMP_WS_ENDING_SNAPSHOT_MARGINS(semi, c)  ((void)0)
+  #define DECOMP_WS_CELL_ROW_IN_RANGE(count)          ((u32)(count) < AREA_CELL_GRID_ROWS)
+  #define DECOMP_WS_ACTOR_SORT_ROW_KEY(actor, offset) (((actor)->sort_key + (offset)) << 8)
+  #define DECOMP_WS_GRID_ACTOR_SORT_OR_CULL(task, sort)     \
+      do {                                                  \
+          if ((u16)(task)->sort_key >= 0x37) {              \
+              (task)->header.flags |= ACTOR_FLAG_OFFSCREEN; \
+              return;                                       \
+          }                                                 \
+          (sort) = (u16)(task)->sort_key << 8;              \
+      } while (0)
+  #define DECOMP_WS_WORLDMAP_CLOUD_RANGE(range) (range)
+  #define DECOMP_WS_DISPATCH_UI_PANEL(fn)       (fn)()
+  #define DECOMP_WS_PANEL_OFF_RIGHT()           (SCREEN_WIDTH)
+  #define DECOMP_WS_PANEL_OFF_LEFT(x)           (x)
+  #define DECOMP_WS_PANEL_STEP_X(step)          (step)
+  #define DECOMP_WS_TEEPO_SHADE_START()         (0)
+  #define DECOMP_WS_TEEPO_SHADE_STEP(step)      (step)
+  #define DECOMP_WS_TEEPO_SHADE_END(end)        (end)
+  #define DECOMP_WS_CORNER_LEFT_X(x)            (x)
+  #define DECOMP_WS_CORNER_RIGHT_X(x)           (x)
+  #define DECOMP_WS_PILLAR_OFFSCREEN_X(sx)      ((u16)((sx) + 0x14) >= 0x169)
+  #define DECOMP_WS_SE_TRANSITION_PAN(sx, pan)                \
+      do {                                                    \
+          (pan) = ((sx) + SE_TRANSITION_X_MARGIN) / 4;        \
+          if ((sx) < -SE_TRANSITION_X_MARGIN) {               \
+              (pan) = 0;                                      \
+          }                                                   \
+          if ((sx) > SCREEN_WIDTH + SE_TRANSITION_X_MARGIN) { \
+              (pan) = PERCENT_FULL;                           \
+          }                                                   \
+      } while (0)
+  #define DECOMP_WS_SE_PAN_DISTANCE(dist) (dist)
 
 #else /* native widescreen */
 
@@ -548,13 +588,176 @@ SEAM_HELPER static inline int DecompWs_OutsideSceneY(s32 y, s32 height) {
               (tile)->w    = (tile)->w + HOOK_VIEWPORT_RIGHT() - ws_left_ - SCREEN_WIDTH; \
           }                                                                               \
       } while (0)
-  #define DECOMP_WS_CLOUD_START()                (HOOK_VIEWPORT_LEFT() < 0 ? -1 : 0)
+  #define DECOMP_WS_CLOUD_START()  (HOOK_VIEWPORT_LEFT() < -256 ? -2 : (HOOK_VIEWPORT_LEFT() < 0 ? -1 : 0))
+  #define DECOMP_WS_CLOUD_END(end) (HOOK_VIEWPORT_RIGHT() > 512 ? ((end) + 1) : (end))
   #define DECOMP_WS_SCROLLED_PAST(retail, right) ((retail) && (right) <= HOOK_VIEWPORT_LEFT())
   #ifndef HOOK_VIEWPORT_PANORAMA
     #define HOOK_VIEWPORT_PANORAMA() ((void)0)
   #endif
-  #define DECOMP_WS_LEFT_IF(cond, val)  ((cond) ? HOOK_VIEWPORT_LEFT() : (val))
-  #define DECOMP_WS_RIGHT_IF(cond, val) ((cond) ? HOOK_VIEWPORT_RIGHT() : (val))
+  #define DECOMP_WS_LEFT_IF(cond, val)      ((cond) ? HOOK_VIEWPORT_LEFT() : (val))
+  #define DECOMP_WS_RIGHT_IF(cond, val)     ((cond) ? HOOK_VIEWPORT_RIGHT() : (val))
+
+SEAM_HELPER static inline s32 DecompWs_ScaleWidth(s32 value, s32 margin, s32 width) {
+    return margin > 0 ? (value * (width + margin * 2)) / width : value;
+}
+
+  #define DECOMP_WS_VIGNETTE_OUTER_RX()     (240 + DECOMP_WS_MAX_MARGIN() * 2)
+  #define DECOMP_WS_VIGNETTE_INIT_OUTER_X() (SCREEN_HALF_WIDTH + DECOMP_WS_VIGNETTE_OUTER_RX())
+  #define DECOMP_WS_VIGNETTE_FILL_MARGINS(layer)                                  \
+      do {                                                                        \
+          s32 ws_left_   = HOOK_VIEWPORT_LEFT();                                  \
+          s32 ws_right_  = HOOK_VIEWPORT_RIGHT();                                 \
+          s32 ws_margin_ = DecompWs_MaxMargin(ws_left_, ws_right_, SCREEN_WIDTH); \
+          if (ws_margin_ > 0) {                                                   \
+              s32   ws_edge_l_ = SCREEN_HALF_WIDTH - (240 + ws_margin_);          \
+              s32   ws_edge_r_ = SCREEN_HALF_WIDTH + (240 + ws_margin_);          \
+              TILE* ws_tile_;                                                     \
+              if (ws_left_ < ws_edge_l_) {                                        \
+                  ws_tile_ = GFX_CURSOR(TILE);                                    \
+                  SetTile(ws_tile_);                                              \
+                  PSX_SET_SEMI_TRANSPARENT(ws_tile_);                             \
+                  setXY0(ws_tile_, ws_left_, 0);                                  \
+                  setWH(ws_tile_, ws_edge_l_ - ws_left_, SCREEN_HEIGHT);          \
+                  setRGB0(ws_tile_, 255, 255, 255);                               \
+                  GFX_AddPrim((layer), sizeof(TILE));                             \
+              }                                                                   \
+              if (ws_right_ > ws_edge_r_) {                                       \
+                  ws_tile_ = GFX_CURSOR(TILE);                                    \
+                  SetTile(ws_tile_);                                              \
+                  PSX_SET_SEMI_TRANSPARENT(ws_tile_);                             \
+                  setXY0(ws_tile_, ws_edge_r_, 0);                                \
+                  setWH(ws_tile_, ws_right_ - ws_edge_r_, SCREEN_HEIGHT);         \
+                  setRGB0(ws_tile_, 255, 255, 255);                               \
+                  GFX_AddPrim((layer), sizeof(TILE));                             \
+              }                                                                   \
+          }                                                                       \
+      } while (0)
+  #define DECOMP_WS_RING_MAX_RADIUS(r)   ((r) + DECOMP_WS_MAX_MARGIN() * 2)
+  #define DECOMP_WS_ARENA_RADIUS(r)      DecompWs_ScaleWidth((r), DECOMP_WS_MAX_MARGIN(), SCREEN_WIDTH)
+  #define DECOMP_WS_IRIS_OUTER_RADIUS(r) DecompWs_ScaleWidth((r), DECOMP_WS_MAX_MARGIN(), SCREEN_WIDTH)
+  #define DECOMP_WS_ENDING_SNAPSHOT_MARGINS(semi, c)                        \
+      do {                                                                  \
+          if ((u8)(semi) == 0) {                                            \
+              s32   ws_left_  = HOOK_VIEWPORT_LEFT();                       \
+              s32   ws_right_ = HOOK_VIEWPORT_RIGHT();                      \
+              TILE* ws_tile_;                                               \
+              if (ws_left_ < 0) {                                           \
+                  ws_tile_ = GFX_CURSOR(TILE);                              \
+                  SetTile(ws_tile_);                                        \
+                  SetSemiTrans(ws_tile_, 0);                                \
+                  setXY0(ws_tile_, ws_left_, 0);                            \
+                  setWH(ws_tile_, -ws_left_, SCREEN_HEIGHT);                \
+                  setRGB0(ws_tile_, 0, 0, 0);                               \
+                  GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(TILE));        \
+              }                                                             \
+              if (ws_right_ > SCREEN_WIDTH) {                               \
+                  ws_tile_ = GFX_CURSOR(TILE);                              \
+                  SetTile(ws_tile_);                                        \
+                  SetSemiTrans(ws_tile_, 0);                                \
+                  setXY0(ws_tile_, SCREEN_WIDTH, 0);                        \
+                  setWH(ws_tile_, ws_right_ - SCREEN_WIDTH, SCREEN_HEIGHT); \
+                  setRGB0(ws_tile_, 0, 0, 0);                               \
+                  GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(TILE));        \
+              }                                                             \
+          }                                                                 \
+      } while (0)
+
+SEAM_HELPER static inline int DecompWs_ClampCellRow(s32* row, s32 limit, int wide_or_rot) {
+    if ((u32)(*row) < (u32)limit) {
+        return 1;
+    }
+    if (wide_or_rot && *row >= -24 && *row < limit + 24) {
+        *row = (*row < 0) ? 0 : (limit - 1);
+        return 1;
+    }
+    return 0;
+}
+
+  #define DECOMP_WS_CELL_ROW_IN_RANGE(count)                                                     \
+      DecompWs_ClampCellRow(&(count), AREA_CELL_GRID_ROWS,                                       \
+                            (HOOK_VIEWPORT_LEFT() < 0 || HOOK_VIEWPORT_RIGHT() > SCREEN_WIDTH || \
+                             g_AreaCameraAngle.vz != ANGLE_45 || g_AreaCameraAngle.vx != -682))
+
+SEAM_HELPER static inline u16 DecompWs_ActorSortRowKey(s32 row) {
+    if (row >= -24 && row <= 0x36 + 24) {
+        if (row < 0) {
+            row = 0;
+        } else if (row > 0x36) {
+            row = 0x36;
+        }
+    }
+    return (u16)(row << 8);
+}
+
+  #define DECOMP_WS_ACTOR_SORT_ROW_KEY(actor, offset)                       \
+      DecompWs_ActorSortRowKey((s32)(s16)(actor)->sort_key + (s32)(offset))
+
+  #define DECOMP_WS_GRID_ACTOR_SORT_OR_CULL(task, sort)     \
+      do {                                                  \
+          s32 ws_row_ = (s16)(task)->sort_key;              \
+          if ((u16)(task)->sort_key >= 0x37) {              \
+              (task)->header.flags |= ACTOR_FLAG_OFFSCREEN; \
+          }                                                 \
+          if (ws_row_ < -24 || ws_row_ >= 0x37 + 24) {      \
+              return;                                       \
+          }                                                 \
+          if (ws_row_ < 0) {                                \
+              ws_row_ = 0;                                  \
+          } else if (ws_row_ >= 0x37) {                     \
+              ws_row_ = 0x36;                               \
+          }                                                 \
+          (sort) = (u16)ws_row_ << 8;                       \
+      } while (0)
+
+  #define DECOMP_WS_WORLDMAP_CLOUD_RANGE(range) ((range) + (DECOMP_WS_MAX_MARGIN() + 15) / 16)
+
+  #define DECOMP_WS_DISPATCH_UI_PANEL(fn)                                                                          \
+      do {                                                                                                         \
+          s32 ws_left_  = HOOK_VIEWPORT_LEFT();                                                                    \
+          s32 ws_right_ = HOOK_VIEWPORT_RIGHT();                                                                   \
+          s16 ws_saved_ = g_UIPanelCurrent->pos.vx;                                                                \
+          int ws_shift_ = (ws_left_ < 0 || ws_right_ > SCREEN_WIDTH) && g_UIPanelCurrent->state == 0 &&            \
+                          (ws_saved_ >= SCREEN_WIDTH || ws_saved_ <= MENU_PANEL_HIDDEN_X);                         \
+          if (ws_shift_) {                                                                                         \
+              g_UIPanelCurrent->pos.vx =                                                                           \
+                  (s16)(ws_saved_ + ((ws_saved_ >= SCREEN_WIDTH) ? (ws_right_ - SCREEN_WIDTH) : (ws_left_ - 64))); \
+          }                                                                                                        \
+          (fn)();                                                                                                  \
+          if (ws_shift_) {                                                                                         \
+              g_UIPanelCurrent->pos.vx = ws_saved_;                                                                \
+          }                                                                                                        \
+      } while (0)
+
+  #define DECOMP_WS_PANEL_OFF_RIGHT()    (HOOK_VIEWPORT_RIGHT())
+  #define DECOMP_WS_PANEL_OFF_LEFT(x)    (HOOK_VIEWPORT_LEFT() < 0 ? (HOOK_VIEWPORT_LEFT() + (x) - 32) : (x))
+  #define DECOMP_WS_PANEL_STEP_X(step)   ((step) + (DECOMP_WS_MAX_MARGIN() + 4) / 5)
+  #define DECOMP_WS_TEEPO_SHADE_START()  (HOOK_VIEWPORT_LEFT())
+  #define DECOMP_WS_TEEPO_SHADE_END(end) (HOOK_VIEWPORT_RIGHT() + ((end) - SCREEN_WIDTH))
+  #define DECOMP_WS_TEEPO_SHADE_STEP(step)                                                                         \
+      (DECOMP_WS_MAX_MARGIN() > 0 ? ((DECOMP_WS_TEEPO_SHADE_END(0x191) - DECOMP_WS_TEEPO_SHADE_START() + 40) / 41) \
+                                  : (step))
+  #define DECOMP_WS_CORNER_LEFT_X(x)  (HOOK_VIEWPORT_LEFT() + (x))
+  #define DECOMP_WS_CORNER_RIGHT_X(x) (HOOK_VIEWPORT_RIGHT() - (SCREEN_WIDTH - (x)))
+  #define DECOMP_WS_PILLAR_OFFSCREEN_X(sx)                                                   \
+      ((s16)(sx) < HOOK_VIEWPORT_LEFT() - 0x14 || (s16)(sx) >= HOOK_VIEWPORT_RIGHT() + 0x15)
+
+SEAM_HELPER static inline s32 DecompWs_TransitionPan(s32 screen_x, s32 left, s32 right, s32 margin, s32 full) {
+    s32 min_x = left - margin;
+    s32 max_x = right + margin;
+    s32 span  = max_x - min_x;
+    if (screen_x < min_x) {
+        return 0;
+    }
+    if (screen_x > max_x) {
+        return full;
+    }
+    return span > 0 ? ((screen_x - min_x) * full) / span : (full / 2);
+}
+
+  #define DECOMP_WS_SE_TRANSITION_PAN(sx, pan)                                                                   \
+      ((pan) = DecompWs_TransitionPan((sx), HOOK_VIEWPORT_LEFT(), HOOK_VIEWPORT_RIGHT(), SE_TRANSITION_X_MARGIN, \
+                                      PERCENT_FULL))
+  #define DECOMP_WS_SE_PAN_DISTANCE(dist) DecompWs_ScaleWidth((dist), DECOMP_WS_MAX_MARGIN(), SCREEN_WIDTH)
 
 #endif /* native widescreen */
 

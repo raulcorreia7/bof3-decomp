@@ -2,6 +2,7 @@
 #define OVERLAY_ETC_START_08_H
 
 #include "shared/etc.h"
+#include "hooks/viewport.h"
 #include "platform/platform.h"
 #include "overlays/menu/shared/menu_formats.h"
 
@@ -905,9 +906,9 @@ static inline void Menu_SlidePanelIn(void) {
     MenuPanelTask* task;
 
     task = g_UIPanelCurrent;
-    task->pos.vx += MENU_PANEL_STEP_X;
-    if (task->pos.vx >= 321) {
-        task->pos.vx = 320;
+    task->pos.vx += DECOMP_WS_PANEL_STEP_X(MENU_PANEL_STEP_X);
+    if (task->pos.vx >= DECOMP_WS_PANEL_OFF_RIGHT() + 1) {
+        task->pos.vx = DECOMP_WS_PANEL_OFF_RIGHT();
         task->state  = 0;
     }
 }
@@ -917,9 +918,9 @@ static inline void Menu_RetreatPanelXToMinus200(void) {
     MenuPanelTask* task;
 
     task = g_UIPanelCurrent;
-    task->pos.vx -= MENU_PANEL_STEP_X;
-    if (task->pos.vx < -200) {
-        task->pos.vx = -200;
+    task->pos.vx -= DECOMP_WS_PANEL_STEP_X(MENU_PANEL_STEP_X);
+    if (task->pos.vx < DECOMP_WS_PANEL_OFF_LEFT(-200)) {
+        task->pos.vx = DECOMP_WS_PANEL_OFF_LEFT(-200);
         task->state  = 0;
     }
 }

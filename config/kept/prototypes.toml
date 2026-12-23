@@ -1,14 +1,2 @@
 # Declarations that stay as they are (unnamed or placeholder parameters, empty parentheses), and why. kind: unnamed, name-differs, placeholder, empty-parens.
 # A reason that starts with pending marks a family not processed yet. tools/checks/prototypes.py gates the list; it may only shrink.
-
-[[kept]]
-file = "src/engine/actor/task/task.h"
-name = "Actor_RockIsCellBlocked"
-kind = "empty-parens"
-reason = "a call passes fewer arguments than the body reads; a prototype is a compile error (too few arguments)"
-
-[[kept]]
-file = "src/overlays/area/area135/14/area135_14.h"
-name = "UI_WindowDrawPanelBox"
-kind = "empty-parens"
-reason = "a prototype moves bytes: area135/14 then links Area_BlackShipCameraLowerStep at another address (image check fails at link)"

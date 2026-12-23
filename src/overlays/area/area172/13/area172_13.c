@@ -839,7 +839,7 @@ MATCH static void Area_TeepoPanelStart(void) {
     Actor* work;
 
     work              = SELF(Actor);
-    work->screen_x    = 0;
+    work->screen_x    = DECOMP_WS_TEEPO_SHADE_START();
     work->vel.x       = 0;
     work->header.mode = 1;
 }
@@ -851,9 +851,9 @@ MATCH static void Area_TeepoPanelGrow(void) {
     u8*    counter;
 
     work           = SELF(Actor);
-    screen_x       = work->screen_x + 0xA;
+    screen_x       = work->screen_x + DECOMP_WS_TEEPO_SHADE_STEP(0xA);
     work->screen_x = screen_x;
-    if ((s16)screen_x >= 0x191) {
+    if ((s16)screen_x >= DECOMP_WS_TEEPO_SHADE_END(0x191)) {
         counter = &g_ScenarioState.sub_step;
         *counter += 1;
         work->header.mode = 2;

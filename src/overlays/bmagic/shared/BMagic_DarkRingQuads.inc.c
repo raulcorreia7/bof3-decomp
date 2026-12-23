@@ -1,3 +1,5 @@
+#include "hooks/viewport.h"
+
 /* The outer edge subtracts nothing; the inner edge subtracts params[shade_slot] from each channel, so the ring darkens toward its centre. */
 /* magic053 func_801EFA30 and magic226 func_801EFA64 (BMagic_DrawDarkRing.h), magic110 func_801EFC98, magic220 func_801EFC40 and magic222 func_801EFACC. */
 #define BMAGIC_DARK_RING_SEGMENTS 64 /* 64 steps of 64 make the full 4096 circle */
@@ -11,10 +13,10 @@
         s32      flag;                                                                                                 \
         s32      i;                                                                                                    \
                                                                                                                        \
-        g_ScratchPadVectors[1].vx = FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[1]);                                  \
-        g_ScratchPadVectors[1].vy = FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[1]);                                  \
-        g_ScratchPadVectors[3].vx = FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]);                                  \
-        g_ScratchPadVectors[3].vy = FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]);                                  \
+        g_ScratchPadVectors[1].vx = FIXED_MUL(rsin(0), DECOMP_WS_ARENA_RADIUS(g_ScratchPad.cells.halves[1]));          \
+        g_ScratchPadVectors[1].vy = FIXED_MUL(rcos(0), DECOMP_WS_ARENA_RADIUS(g_ScratchPad.cells.halves[1]));          \
+        g_ScratchPadVectors[3].vx = FIXED_MUL(rsin(0), DECOMP_WS_ARENA_RADIUS(g_ScratchPad.cells.halves[0]));          \
+        g_ScratchPadVectors[3].vy = FIXED_MUL(rcos(0), DECOMP_WS_ARENA_RADIUS(g_ScratchPad.cells.halves[0]));          \
         g_ScratchPadVectors[3].vz = 0;                                                                                 \
         g_ScratchPadVectors[2].vz = 0;                                                                                 \
         g_ScratchPadVectors[1].vz = 0;                                                                                 \
@@ -25,12 +27,12 @@
             PSX_SET_SEMI_TRANSPARENT(prim);                                                                            \
             g_ScratchPadVectors[0].vx = g_ScratchPadVectors[1].vx;                                                     \
             g_ScratchPadVectors[0].vy = g_ScratchPadVectors[1].vy;                                                     \
-            g_ScratchPadVectors[1].vx = FIXED_MUL(rsin(i << 6), g_ScratchPad.cells.halves[1]);                         \
-            g_ScratchPadVectors[1].vy = FIXED_MUL(rcos(i << 6), g_ScratchPad.cells.halves[1]);                         \
+            g_ScratchPadVectors[1].vx = FIXED_MUL(rsin(i << 6), DECOMP_WS_ARENA_RADIUS(g_ScratchPad.cells.halves[1])); \
+            g_ScratchPadVectors[1].vy = FIXED_MUL(rcos(i << 6), DECOMP_WS_ARENA_RADIUS(g_ScratchPad.cells.halves[1])); \
             g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx;                                                     \
             g_ScratchPadVectors[2].vy = g_ScratchPadVectors[3].vy;                                                     \
-            g_ScratchPadVectors[3].vx = FIXED_MUL(rsin(i << 6), g_ScratchPad.cells.halves[0]);                         \
-            g_ScratchPadVectors[3].vy = FIXED_MUL(rcos(i << 6), g_ScratchPad.cells.halves[0]);                         \
+            g_ScratchPadVectors[3].vx = FIXED_MUL(rsin(i << 6), DECOMP_WS_ARENA_RADIUS(g_ScratchPad.cells.halves[0])); \
+            g_ScratchPadVectors[3].vy = FIXED_MUL(rcos(i << 6), DECOMP_WS_ARENA_RADIUS(g_ScratchPad.cells.halves[0])); \
             RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],                   \
                           &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3, \
                           &depth, &flag);                                                                              \

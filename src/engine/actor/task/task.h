@@ -2,6 +2,7 @@
 #define OVERLAY_ACTOR_TASK_H
 
 #include "types.h"
+#include "hooks/mods.h"
 #include "platform/platform.h"
 #include "sys/actor.h"
 /* func_8014DC08 */
@@ -77,45 +78,45 @@ void Actor_TossFall(void);
 void Actor_ClearSelf(void);
 
 /* func_8019B284 */
-void Actor_ApplyLinkedOffset(void);
+void                        Actor_ApplyLinkedOffset(void);
 /* func_8019B364 */
-void Actor_RockUpdate(void);
+void                        Actor_RockUpdate(void);
 /* func_8019B3A8 */
-void Actor_RockStart(void);
+void                        Actor_RockStart(void);
 /* func_8019B4A0 */
-void Actor_RockWait(void);
+void                        Actor_RockWait(void);
 /* func_8019BBA4 */
-void Actor_RockSettle(void);
+void                        Actor_RockSettle(void);
 /* func_8019BE28 */
-void Actor_RockEnd(void);
+void                        Actor_RockEnd(void);
 /* func_8019BEFC */
-void Actor_RockRest(void);
+void                        Actor_RockRest(void);
 /* func_8019C244 */
-s32  Actor_RockIsBlockedAtEdge(void);
+s32                         Actor_RockIsBlockedAtEdge(void);
 /* func_8019C4F0 */
-s32  Actor_RockIsCellBlocked();
+s32 Actor_RockIsCellBlocked HOOK_PROTO((s32 raw_x, s32 raw_y));
 /* func_801A4914 */
-void Actor_StartFacingScript(void);
+void                        Actor_StartFacingScript(void);
 /* func_801A4B80 */
-void Actor_TurnRampClear(s32 index);
+void                        Actor_TurnRampClear(s32 index);
 /* func_801A50C0 */
-void Actor_SpawnNoRoute(u8* script);
+void                        Actor_SpawnNoRoute(u8* script);
 /* func_801A5400 */
-void Actor_SpawnBlocker(u8* script);
+void                        Actor_SpawnBlocker(u8* script);
 /* func_801A57F0 */
-void Actor_SpawnAttached(u8* script);
+void                        Actor_SpawnAttached(u8* script);
 /* func_801A5B78 */
-void Actor_SpawnVoiced(u8* script);
+void                        Actor_SpawnVoiced(u8* script);
 /* func_801A5EFC */
-void Actor_SpawnWithAction(u8* script);
+void                        Actor_SpawnWithAction(u8* script);
 /* func_801A623C */
-void Actor_SpawnBattleEntry(u8* script);
+void                        Actor_SpawnBattleEntry(u8* script);
 /* func_801A68C0 */
-void Actor_SpawnFromDefRow(u8* script);
+void                        Actor_SpawnFromDefRow(u8* script);
 /* func_801A6F58 */
-void Actor_SpawnAttachedFixedFlags(u8* script);
+void                        Actor_SpawnAttachedFixedFlags(u8* script);
 /* func_801ADCF4 */
-void Actor_SpawnToss(u8 source_slot);
+void                        Actor_SpawnToss(u8 source_slot);
 
 /* One of the 24 shards of a broken model, + n * 0x38. */
 typedef struct ShatterShard {

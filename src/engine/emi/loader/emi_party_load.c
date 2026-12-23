@@ -1,5 +1,6 @@
 /* The party archive, code and family loads. */
 #include "engine/slus/slus.h"
+#include "hooks/mods.h"
 
 static u8 EMI_PartyFindArchive(u8 member_a, u8 member_b, u8 member_c);
 
@@ -137,7 +138,7 @@ MATCH static u8 EMI_PartyFindArchive(u8 member_a, u8 member_b, u8 member_c) {
             goto done;
         }
     } while (i < 3);
-    SYS_ShowFileNotFound();
+    HOOK_PARTY_COMPOSE_FALLBACK(member_a, member_b, member_c, result, SYS_ShowFileNotFound());
 done:
     return result;
 }

@@ -1,5 +1,6 @@
 /* The pushed rock task: run, wait, settle, hit and the blocked tests. */
 #include "engine/game/00/game_00.h"
+#include "hooks/mods.h"
 
 static void Actor_RockSetTarget(s32 step_byte);
 
@@ -577,7 +578,7 @@ fail:
 /* func_8019C4F0 */
 /* Returns whether one map cell stops the rock: off the map, a cliff, a drop or a solid cell code. */
 /* func_8019C4F0 */
-MATCH s32 Actor_RockIsCellBlocked(s32 raw_x, s32 raw_y, s32 stale_a2, s32 stale_a3) {
+MATCH s32 Actor_RockIsCellBlocked(s32 raw_x, s32 raw_y HOOK_ROCK_CELL_BLOCKED_EXTRA_PARAMS) {
     s16   x = raw_x;
     s16   y = raw_y;
     Coord org;
@@ -589,14 +590,12 @@ MATCH s32 Actor_RockIsCellBlocked(s32 raw_x, s32 raw_y, s32 stale_a2, s32 stale_
 
     iy = y;
     ix = x;
-    if (AREA_MAP_GRID_ROW(iy)[ix] == 0) {
+    if (HOOK_ROCK_CELL_EMPTY(ix, iy)) {
         return 1;
     }
-    stale_a3 &= HALF_MASK;
-    stale_a3 |= (u16)y << 16;
     COORD_FRAC(org) = 0;
     COORD_INT(org)  = x;
-    dist            = Area_HeightSample(org.fixed, stale_a3 & 0xFFFF0000);
+    dist            = Area_HeightSample(org.fixed, HOOK_ROCK_CELL_BLOCKED_Y(y, stale_a3));
     tile            = Area_CellGetCode(ix, iy);
     counter         = COORD_INT(SELF(Actor)->pos.z);
     if (counter - dist < 257 && (tile & 0xF0) == 0xF0) {

@@ -1,4 +1,5 @@
 #include "engine/game/00/game_00.h"
+#include "hooks/mods.h"
 
 /* D_80195FBC */
 char g_GameRewardZennyFormat[GAME_REWARD_ZENNY_FORMAT_SIZE] = "%d";
@@ -30,6 +31,7 @@ MATCH s32 Party_CheckWalkStep(void) {
         g_ScratchPad.cells.words[3] =
             SELF(Actor)->pos.y.fixed + g_FacingOffsets[SELF(Actor)->direction].y * rate * SELF(Actor)->timer * 2;
     }
+    HOOK_NOCLIP_PROBE_STEP(g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[3]);
     switch (type & BYTE_MASK) {
         case 0:
         case 2:

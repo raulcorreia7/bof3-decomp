@@ -29,7 +29,7 @@ extern "C" {
   #define BOF3_HOOK_MAX_ARGS         8u
 
     /* Generated descriptor count by tools/checks/mod_hooks.py --write. */
-  #define BOF3_HOOK_DESCRIPTOR_COUNT 246u
+  #define BOF3_HOOK_DESCRIPTOR_COUNT 249u
 /* End of generated descriptor count. */
 
 /* The three minimal Inversion-of-Control hook primitives. */
@@ -371,6 +371,9 @@ MOD_HELPER static inline const Bof3HookDescriptor* Bof3Hook_GetDescriptors(size_
     {261u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 1u, HOOK_FLAG_VALUE | HOOK_FLAG_HAS_RANGE, -1, 6, "SORT_ORDER", "inventory.sort_order", NULL},
     {263u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 1u, HOOK_FLAG_VALUE | HOOK_FLAG_HAS_RANGE, 0, 1, "CAN_CAMP", "menu.can_camp", NULL},
     {267u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_VALUE | HOOK_FLAG_HAS_RANGE, 0, 1, "LOGO_SKIP", "game.logo_skip", NULL},
+    {268u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 1u, HOOK_FLAG_VALUE | HOOK_FLAG_HAS_RANGE, 0, 1, "CAN_CHANGE_PARTY", "menu.can_change_party", NULL},
+    {269u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 3u, HOOK_FLAG_VALUE | HOOK_FLAG_HAS_RANGE, -1, 254, "PARTY_COMPOSE_ARCHIVE", "party.compose_archive", NULL},
+    {270u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_VALUE | HOOK_FLAG_HAS_RANGE, 0, 1, "NO_CLIP", "debug.noclip", NULL},
     {290u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 1u, HOOK_FLAG_VALUE | HOOK_FLAG_HAS_RANGE, 0, 13, "FAIRY_ROOM_NEWS", "minigame.fairy_room_news", NULL},
     {293u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 1u, HOOK_FLAG_VALUE, 0, 0, "CASINO_PAYOUT", "minigame.casino_payout", NULL},
     {294u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 1u, HOOK_FLAG_VALUE, 0, 0, "FAIRY_BUILD_POWER", "minigame.fairy_build_power", NULL},
@@ -427,7 +430,7 @@ MOD_HELPER static inline const Bof3HookDescriptor* Bof3Hook_GetDescriptors(size_
     {10u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_FIX, 0, 0, "NOTING_TARGET_SLOT", "fixes.noting_target_slot", NULL},
     {11u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_FIX, 0, 0, "LIGHTEST_ARMOR_BEST", "fixes.lightest_armor_best", NULL},
     {12u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_FIX, 0, 0, "SKILL_INK_KEEP_ON_FULL", "fixes.skill_ink_keep_on_full", NULL},
-    /* Total: 246 descriptors. */
+    /* Total: 249 descriptors. */
     /* End of the generated hook descriptors. */
     };
     /* clang-format on */

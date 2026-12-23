@@ -1,6 +1,7 @@
 /* The shop panel modes: message, commands, zenny, equipment stat, items and cue panels. */
 #include "shop_00.h"
 #include "hooks/mods.h"
+#include "hooks/viewport.h"
 
 static void Shop_DrawItems(MenuListPanel* panel);
 static void Shop_DrawSortWindow(MenuPanelTask* panel);
@@ -113,7 +114,8 @@ MATCH void Menu_EquipStatPanel(void) {
 
 /* func_801E2C9C */
 MATCH void Shop_EquipStatPanelRetreatX(void) {
-    MENU_RETREAT_PANEL(pos.vx, MENU_PANEL_STEP_X, MENU_PANEL_HIDDEN_X);
+    MENU_RETREAT_PANEL(pos.vx, DECOMP_WS_PANEL_STEP_X(MENU_PANEL_STEP_X),
+                       DECOMP_WS_PANEL_OFF_LEFT(MENU_PANEL_HIDDEN_X));
 }
 
 /* func_801E2CDC */
@@ -160,7 +162,8 @@ MATCH void Menu_EquipmentPanel(void) {
 
 /* func_801E2E30 */
 MATCH void Menu_RetreatPanelX(void) {
-    MENU_RETREAT_PANEL(pos.vx, MENU_PANEL_STEP_X, MENU_PANEL_HIDDEN_X);
+    MENU_RETREAT_PANEL(pos.vx, DECOMP_WS_PANEL_STEP_X(MENU_PANEL_STEP_X),
+                       DECOMP_WS_PANEL_OFF_LEFT(MENU_PANEL_HIDDEN_X));
 }
 
 /* func_801E2E70 */
@@ -258,7 +261,7 @@ MATCH static void Shop_DrawItems(MenuListPanel* panel) {
 
 /* func_801E31C4 */
 MATCH void Shop_ItemsPanelSlideOut(void) {
-    MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, SCREEN_WIDTH);
+    MENU_ADVANCE_PANEL(pos.vx, DECOMP_WS_PANEL_STEP_X(MENU_PANEL_STEP_X), DECOMP_WS_PANEL_OFF_RIGHT());
 }
 
 /* func_801E3204 */
@@ -380,7 +383,7 @@ MATCH void Menu_InventoryPanel(void) {
 
 /* func_801E3774 */
 MATCH void Shop_InventoryPanelSlideOut(void) {
-    MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, SCREEN_WIDTH);
+    MENU_ADVANCE_PANEL(pos.vx, DECOMP_WS_PANEL_STEP_X(MENU_PANEL_STEP_X), DECOMP_WS_PANEL_OFF_RIGHT());
 }
 
 /* func_801E37B4 */
@@ -474,7 +477,7 @@ MATCH void Shop_AbilityStockPanel(void) {
 
 /* func_801E3BF8 */
 MATCH void Shop_AbilityStockPanelSlideOut(void) {
-    MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, SCREEN_WIDTH);
+    MENU_ADVANCE_PANEL(pos.vx, DECOMP_WS_PANEL_STEP_X(MENU_PANEL_STEP_X), DECOMP_WS_PANEL_OFF_RIGHT());
 }
 
 /* func_801E3C38 */
@@ -489,7 +492,7 @@ MATCH void Shop_AbilityStockPanelSlideRight(void) {
 
 /* func_801E3CB8 */
 MATCH void UI_PanelSlideLeft(void) {
-    MENU_RETREAT_PANEL(pos.vx, MENU_PANEL_STEP_X, MENU_PANEL_FLOOR_X);
+    MENU_RETREAT_PANEL(pos.vx, DECOMP_WS_PANEL_STEP_X(MENU_PANEL_STEP_X), DECOMP_WS_PANEL_OFF_LEFT(MENU_PANEL_FLOOR_X));
 }
 
 /* func_801E3CF8 */
@@ -500,7 +503,7 @@ MATCH void Shop_SkillListPanel(void) {
 
 /* func_801E3D4C */
 MATCH void Shop_SkillListPanelSlideOut(void) {
-    MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, SCREEN_WIDTH);
+    MENU_ADVANCE_PANEL(pos.vx, DECOMP_WS_PANEL_STEP_X(MENU_PANEL_STEP_X), DECOMP_WS_PANEL_OFF_RIGHT());
 }
 
 /* func_801E3D8C */
@@ -529,7 +532,8 @@ MATCH void Menu_CharacterPanel(void) {
 
 /* func_801E3EB4 */
 MATCH void Shop_CharacterPanelRetreatX(void) {
-    MENU_RETREAT_PANEL(pos.vx, MENU_PANEL_STEP_X, MENU_PANEL_HIDDEN_X);
+    MENU_RETREAT_PANEL(pos.vx, DECOMP_WS_PANEL_STEP_X(MENU_PANEL_STEP_X),
+                       DECOMP_WS_PANEL_OFF_LEFT(MENU_PANEL_HIDDEN_X));
 }
 
 /* func_801E3EF4 */
@@ -628,7 +632,7 @@ MATCH void Shop_CuePanel(void) {
 
 /* func_801E438C */
 MATCH void Shop_CuePanelSlideOut(void) {
-    MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, SCREEN_WIDTH);
+    MENU_ADVANCE_PANEL(pos.vx, DECOMP_WS_PANEL_STEP_X(MENU_PANEL_STEP_X), DECOMP_WS_PANEL_OFF_RIGHT());
 }
 
 /* func_801E43CC */
@@ -669,7 +673,7 @@ MATCH void Shop_SkillInkCountPanel(void) {
 
 /* func_801E4540 */
 MATCH void Shop_SkillInkCountPanelSlideOut(void) {
-    MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, SCREEN_WIDTH);
+    MENU_ADVANCE_PANEL(pos.vx, DECOMP_WS_PANEL_STEP_X(MENU_PANEL_STEP_X), DECOMP_WS_PANEL_OFF_RIGHT());
 }
 
 /* func_801E4580 */

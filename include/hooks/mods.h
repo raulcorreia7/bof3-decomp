@@ -152,6 +152,9 @@ enum HookId {
     HOOK_NEW_GAME              = 265,
     HOOK_FRAME_TICK            = 266,
     HOOK_LOGO_SKIP             = 267,
+    HOOK_CAN_CHANGE_PARTY      = 268,
+    HOOK_PARTY_COMPOSE_ARCHIVE = 269,
+    HOOK_NO_CLIP               = 270,
     HOOK_FISHING_CATCH         = 288,
     HOOK_FISHING_TRADE         = 289,
     HOOK_FAIRY_ROOM_NEWS       = 290,
@@ -707,8 +710,19 @@ SEAM_HELPER static inline u32 Hook_MinU32(u32 a, u32 b) {
   #define HOOK_REVIVE_IF(base, attacker, target, body)       \
       if ((RANDOM_MASK(3) != 0) && (((base) & 0x4000) != 0)) \
       body
-  #define HOOK_ADJUST_STAT_CHANGE_DELTA(delta, attacker, target)    ((void)0)
-  #define HOOK_STATUS_HIT_CHECK(ret_out, hit_pct, attacker, target) (ret_out) = (RANDOM_PERCENT()) >= (hit_pct)
+  #define HOOK_ADJUST_STAT_CHANGE_DELTA(delta, attacker, target)         ((void)0)
+  #define HOOK_STATUS_HIT_CHECK(ret_out, hit_pct, attacker, target)      (ret_out) = (RANDOM_PERCENT()) >= (hit_pct)
+  #define HOOK_CAN_CHANGE_PARTY_CHECK(retail_cond, area_id)              (retail_cond)
+  #define HOOK_PARTY_COMPOSE_FALLBACK(a, b, c, result_out, missing_call) missing_call
+  #define HOOK_PARTY_REBUILD_FIELD_ACTORS()                              ((void)0)
+  #define HOOK_NOCLIP_ALLOW_STEP(step_x, step_y)                         (0)
+  #define HOOK_NOCLIP_ACTOR_STEP(step_x, step_y, result)                 ((void)0)
+  #define HOOK_NOCLIP_PROBE_STEP(step_x, step_y)                         ((void)0)
+  #define HOOK_PROTO(params)                                             ()
+  #define HOOK_ROCK_CELL_BLOCKED_EXTRA_PARAMS                            , s32 stale_a2, s32 stale_a3
+  #define HOOK_ROCK_CELL_BLOCKED_Y(y, stale_a3)                                              \
+      (((stale_a3) &= HALF_MASK), ((stale_a3) |= (u16)(y) << 16), ((stale_a3) & 0xFFFF0000))
+  #define HOOK_ROCK_CELL_EMPTY(ix, iy) (AREA_MAP_GRID_ROW(iy)[ix] == 0)
 #else
   #define HOOK_SELECT(matching_expr, host_expr) (host_expr)
 
@@ -918,6 +932,73 @@ SEAM_HELPER static inline void Hook_ShopClampBuyCount(s32 held, s32 stack_cap, u
               (ret_out) = (RANDOM_PERCENT()) >= hook_pct_;                                      \
           }                                                                                     \
       } while (0)
+  #define HOOK_CAN_CHANGE_PARTY_CHECK(retail_cond, area_id)            \
+      HOOK_VALUE(HOOK_CAN_CHANGE_PARTY, (retail_cond) != 0, (area_id))
+  #define HOOK_PARTY_COMPOSE_FALLBACK(a, b, c, result_out, missing_call)                   \
+      do {                                                                                 \
+          s32 hook_slot_ = (s32)HOOK_VALUE(HOOK_PARTY_COMPOSE_ARCHIVE, -1, (a), (b), (c)); \
+          if (hook_slot_ >= 0 && hook_slot_ < 0xFF) {                                      \
+              (result_out) = (u8)hook_slot_;                                               \
+          } else {                                                                         \
+              missing_call;                                                                \
+          }                                                                                \
+      } while (0)
+  #define HOOK_PARTY_REBUILD_FIELD_ACTORS()                                                                     \
+      do {                                                                                                      \
+          void* hook_saved_self_ = SELF(void);                                                                  \
+          s32   hook_slot_;                                                                                     \
+          g_PartySize = Party_CountOrder(PARTY_ORDER_FIELD);                                                    \
+          for (hook_slot_ = 0; hook_slot_ < g_Game.party_size && hook_slot_ < PARTY_SLOT_COUNT; hook_slot_++) { \
+              u8           hook_char_id_ = g_SaveData.party.order[PARTY_ORDER_FIELD][hook_slot_];               \
+              PartyMember* hook_member_  = &g_Game.members[hook_slot_];                                         \
+              if (hook_char_id_ != CHAR_ID_BLANK) {                                                             \
+                  u8 hook_roster_slot_          = g_CharSlot[hook_char_id_];                                    \
+                  hook_member_->header.flags    = PARTY_MEMBER_FLAG_OCCUPIED;                                   \
+                  hook_member_->character_index = hook_roster_slot_;                                            \
+                  hook_member_->chr             = g_SaveData.characters[hook_roster_slot_];                     \
+                  hook_member_->status.field.flags.unsigned_value &= 0xFE;                                      \
+                  SELF_SET(hook_member_);                                                                       \
+                  ((Actor*)hook_member_)->vars[2] = hook_slot_;                                                 \
+                  Party_MemberLoadSprite(hook_char_id_, (u8)hook_slot_);                                        \
+                  Party_SetFieldFlagsByStatus();                                                                \
+                  Script_Select(((Actor*)hook_member_)->direction);                                             \
+              }                                                                                                 \
+          }                                                                                                     \
+          SELF_SET(hook_saved_self_);                                                                           \
+      } while (0)
+
+SEAM_HELPER static inline int Hook_NoClipInBounds(s32 step_x, s32 step_y, s32 map_w, s32 map_h) {
+    s32 cell_x = step_x >> 16;
+    s32 cell_y = step_y >> 16;
+
+    if (map_w < 3 || map_h < 3) {
+        return 0;
+    }
+    return cell_x >= 1 && cell_x <= (map_w - 2) && cell_y >= 1 && cell_y <= (map_h - 2);
+}
+
+  #define HOOK_NOCLIP_ALLOW_STEP(step_x, step_y)                                                                   \
+      (HOOK_VALUE(HOOK_NO_CLIP, 0) != 0 && g_Self == (void*)g_Game.members &&                                      \
+       Hook_NoClipInBounds((s32)(step_x), (s32)(step_y), (s32)g_AreaMapBundle.width, (s32)g_AreaMapBundle.height))
+  #define HOOK_NOCLIP_ACTOR_STEP(step_x, step_y, result)                                                             \
+      do {                                                                                                           \
+          u8 hook_res_ = (u8)((result) & BYTE_MASK);                                                                 \
+          if (hook_res_ != 2u && hook_res_ != 4u && hook_res_ != 5u && HOOK_NOCLIP_ALLOW_STEP((step_x), (step_y))) { \
+              Area_HeightRead((step_x), (step_y));                                                                   \
+              return 0;                                                                                              \
+          }                                                                                                          \
+      } while (0)
+  #define HOOK_NOCLIP_PROBE_STEP(step_x, step_y)            \
+      do {                                                  \
+          if (HOOK_NOCLIP_ALLOW_STEP((step_x), (step_y))) { \
+              return 0;                                     \
+          }                                                 \
+      } while (0)
+  #define HOOK_PROTO(params) params
+  #define HOOK_ROCK_CELL_BLOCKED_EXTRA_PARAMS
+  #define HOOK_ROCK_CELL_BLOCKED_Y(y, stale_a3) ((s32)((u32)(u16)(y) << 16))
+  #define HOOK_ROCK_CELL_EMPTY(ix, iy)                                                                    \
+      (Seam_MapGridCell(AREA_MAP_GRID, (ix), (iy), AREA_MAP_BUNDLE->width, AREA_MAP_BUNDLE->height) == 0)
 #endif
 
 /* Function-level interception: returns early with handler's result when active.

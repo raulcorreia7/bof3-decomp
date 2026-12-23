@@ -1,6 +1,7 @@
 /* The equip command: choosing the slot and the item, the preview and the menu panels. */
 #include "battle_15.h"
 #include "hooks/mods.h"
+#include "hooks/viewport.h"
 
 static void Battle_InitEquipUsePanel(void);
 static void Battle_InitEquipChangePanel(void);
@@ -693,7 +694,7 @@ MATCH static void Battle_InitEquipChangePanel(void) {
     panel->v.selection.selected = GAME_NONE;
     panel->v.selection.member   = member->slot;
     g_BattleEquipPanelItems     = &s_BattleEquipment[0];
-    panel->pos.vx               = -0xAA;
+    panel->pos.vx               = DECOMP_WS_PANEL_OFF_LEFT(-0xAA);
     panel->flags                = 1;
     panel->pos.vy               = 0x3F;
     panel--;
@@ -710,7 +711,7 @@ MATCH static void Battle_InitEquipChangePanel(void) {
     panel->flags                     = 0;
     panel->v.vars[1]                 = 0;
     g_BattleChoicePanel.items.active = 0;
-    g_BattleChoicePanel.items.pos.vx = SCREEN_WIDTH;
+    g_BattleChoicePanel.items.pos.vx = DECOMP_WS_PANEL_OFF_RIGHT();
     panel->pos.vx                    = saved_x;
     panel->pos.vy                    = saved_y;
     g_InoculationState[0]            = member->slot;

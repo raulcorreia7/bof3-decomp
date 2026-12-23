@@ -318,11 +318,7 @@ MATCH void Area_AddGridActor(void) {
     work->sort_key = sum;
     count          = 0;
     task           = SELF(Actor);
-    if ((u16)task->sort_key >= 0x37) {
-        task->header.flags |= ACTOR_FLAG_OFFSCREEN;
-        return;
-    }
-    sort           = (u16)task->sort_key << 8;
+    DECOMP_WS_GRID_ACTOR_SORT_OR_CULL(task, sort);
     task->sort_key = sort;
     if (g_AreaDrawMode == GFX_LAYER_BATTLE_SCENE) {
         if (g_AreaBattleSortX != 0) {

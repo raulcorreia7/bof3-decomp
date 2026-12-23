@@ -296,6 +296,7 @@ MATCH void Game_MenuReturn(void) {
         while (EMI_IsReady() == 0) {
             SYS_ThreadWait(1u);
         }
+        HOOK_PARTY_REBUILD_FIELD_ACTORS();
         g_MenuPartyChanged = 0u;
     }
     g_EmiStreamFlags = 0x20;
