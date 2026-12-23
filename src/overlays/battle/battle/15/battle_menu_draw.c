@@ -1,5 +1,6 @@
 /* The battle menu drawing: choice boxes, the gene list, the command list, the inventory and equip windows. */
 #include "battle_15.h"
+#include "hooks/viewport.h"
 
 static void Battle_DrawAPPanel(void);
 static void Battle_DrawPanelFrame(s16 x, s16 y, u8 width, u8 height);
@@ -714,7 +715,7 @@ MATCH static void Battle_InventoryPanelSlideSettle(void) {
 
 /* func_800B2218 */
 MATCH static void Battle_PanelSlideOutOption(void) {
-    MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, SCREEN_WIDTH);
+    MENU_ADVANCE_PANEL(pos.vx, DECOMP_WS_PANEL_STEP_X(MENU_PANEL_STEP_X), DECOMP_WS_PANEL_OFF_RIGHT());
 }
 
 /* func_800B2258 */
@@ -725,7 +726,7 @@ MATCH static void Battle_UpdateAbilityListPanel(void) {
 
 /* func_800B22AC */
 MATCH static void Battle_AbilityListPanelSlideOut(void) {
-    MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, SCREEN_WIDTH);
+    MENU_ADVANCE_PANEL(pos.vx, DECOMP_WS_PANEL_STEP_X(MENU_PANEL_STEP_X), DECOMP_WS_PANEL_OFF_RIGHT());
 }
 
 /* func_800B22EC */
@@ -733,7 +734,7 @@ MATCH static void Battle_AbilityListPanelSlideIn(void) {
     MenuPanelTask* panel;
 
     panel = g_UIPanelCurrent;
-    panel->pos.vx -= 32;
+    panel->pos.vx -= DECOMP_WS_PANEL_STEP_X(32);
     if (panel->pos.vx < 83) {
         panel->pos.vx = 83;
         panel->state  = 0;
@@ -756,7 +757,7 @@ MATCH static void Battle_UpdateEquipComparePanel(void) {
 
 /* func_800B23B8 */
 MATCH static void Battle_PanelSlideOutMenu(void) {
-    MENU_RETREAT_PANEL(pos.vx, MENU_PANEL_STEP_X, MENU_PANEL_FLOOR_X);
+    MENU_RETREAT_PANEL(pos.vx, DECOMP_WS_PANEL_STEP_X(MENU_PANEL_STEP_X), DECOMP_WS_PANEL_OFF_LEFT(MENU_PANEL_FLOOR_X));
 }
 
 /* Menu step that sets the cursor x position. */
@@ -799,7 +800,7 @@ MATCH static void Battle_EquipChoicePanelSlideIn(void) {
 
 /* func_800B250C */
 MATCH static void Battle_EquipChoicePanelSlideOut(void) {
-    MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, SCREEN_WIDTH);
+    MENU_ADVANCE_PANEL(pos.vx, DECOMP_WS_PANEL_STEP_X(MENU_PANEL_STEP_X), DECOMP_WS_PANEL_OFF_RIGHT());
 }
 
 /* Shared code, placed here for link order. */

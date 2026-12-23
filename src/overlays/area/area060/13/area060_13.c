@@ -75,7 +75,7 @@ MATCH void Area_BridgeDrawBackdrop(void) {
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256), rect);
     GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(DR_MODE));
 
-    for (i = DECOMP_WS_CLOUD_START(); i < 3; i++) {
+    for (i = DECOMP_WS_CLOUD_START(); i < DECOMP_WS_CLOUD_END(3); i++) {
         poly = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(poly);
         SetShadeTex(poly, 1);

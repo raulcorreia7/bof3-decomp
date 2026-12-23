@@ -1,5 +1,6 @@
 /* The ability command: choosing the ability and its target. */
 #include "battle_15.h"
+#include "hooks/viewport.h"
 
 static void Battle_InitAbilityPanel(void);
 static bool Battle_IsAbilityLocked(void);
@@ -396,7 +397,7 @@ MATCH static void Battle_InitAbilityPanel(void) {
     } else {
         panel->tab_switchable = flags & 2;
     }
-    panel->pos.vx             = 0x140;
+    panel->pos.vx             = DECOMP_WS_PANEL_OFF_RIGHT();
     panel->pos.vy             = 0x3F;
     tail                      = g_BattleMessageSlot->slot;
     g_UIPanelTasks[19].active = 0;
@@ -430,7 +431,7 @@ MATCH void Battle_OpenChoicePanel(void) {
     panel->tabs           = 0;
     panel->member         = entry_index;
     flags                 = actor_turn->action_flags.value;
-    panel->pos.vx         = 0x140;
+    panel->pos.vx         = DECOMP_WS_PANEL_OFF_RIGHT();
     panel->pos.vy         = 0x3F;
     panel->tab_switchable = flags & 2;
     g_InoculationState[0] = message_slot->slot;

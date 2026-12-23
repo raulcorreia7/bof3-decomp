@@ -376,7 +376,7 @@ MATCH static void Area_DesertMapSkyDraw(void) {
     }
 
     for (j = 0; j < 2; j++) {
-        for (i = DECOMP_WS_CLOUD_START(); i < 3; i++) {
+        for (i = DECOMP_WS_CLOUD_START(); i < DECOMP_WS_CLOUD_END(3); i++) {
             prim = GFX_CURSOR(POLY_FT4);
             SetPolyFT4(prim);
             SetShadeTex(prim, 0);

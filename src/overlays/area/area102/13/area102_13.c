@@ -1,5 +1,6 @@
 /* area102: one source file; the bytes show no boundary inside this image. */
 #include "area102_13.h"
+#include "hooks/viewport.h"
 
 #define AREA102_MOUNT_ZUBLO_EXIT_LIST_STREAM_BYTES 24
 #define AREA102_MOUNT_ZUBLO_EXIT_LISTS_COUNT       1
@@ -127,7 +128,7 @@ MATCH s32 Area_IsPillarOnScreen(void) {
     vz = -(COORD_INT(SELF(Actor)->pos.z) / 2);
     setVector(&g_ScratchPadVectors[0], vx, vy, vz);
     RotTransPers(g_ScratchPadVectors, (s32*)g_ScratchPad.screen, &depth, &flag);
-    if ((u16)(g_ScratchPad.screen[0] + 0x14) >= 0x169 || (u16)(g_ScratchPad.screen[1] + 0x14) >= 0x169) {
+    if (DECOMP_WS_PILLAR_OFFSCREEN_X(g_ScratchPad.screen[0]) || (u16)(g_ScratchPad.screen[1] + 0x14) >= 0x169) {
         return 0;
     }
     return 1;

@@ -1,5 +1,6 @@
 /* The menu panel. */
 #include "engine/slus/slus.h"
+#include "hooks/viewport.h"
 
 /* Copies the nine menu-panel handlers to the stack, then dispatches active panel tasks whose mode is at or above the current menu mode. */
 /* func_80158C80 */
@@ -24,7 +25,7 @@ MATCH void UI_PanelUpdateTasks(void) {
             do {
                 if ((((u8*)g_UIPanelTasks)[offset] != 0) && (*((u8*)&g_UIPanelTasks[0].layer + offset) == mode)) {
                     g_UIPanelCurrent = (MenuPanelTask*)task;
-                    funcs[task[1]]();
+                    DECOMP_WS_DISPATCH_UI_PANEL(funcs[task[1]]);
                 }
                 task += sizeof(MenuPanelTask);
                 i++;

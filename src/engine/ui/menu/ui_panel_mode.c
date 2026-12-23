@@ -1,5 +1,6 @@
 /* The panel modes: run, idle, menu slide and cursor. */
 #include "engine/game/00/game_00.h"
+#include "hooks/viewport.h"
 
 /* func_80199558 */
 /* Runs the panel handler of the current task's mode. */
@@ -29,7 +30,7 @@ MATCH void UI_PanelUpdateMenu(void) {
 /* Moves the menu panel left by 32 pixels to x -170, then returns it to state 0. */
 /* func_801995F8 */
 MATCH void UI_PanelSlideOutMenu(void) {
-    MENU_RETREAT_PANEL(pos.vx, MENU_PANEL_STEP_X, MENU_PANEL_FLOOR_X);
+    MENU_RETREAT_PANEL(pos.vx, DECOMP_WS_PANEL_STEP_X(MENU_PANEL_STEP_X), DECOMP_WS_PANEL_OFF_LEFT(MENU_PANEL_FLOOR_X));
 }
 
 /* func_80199638 */

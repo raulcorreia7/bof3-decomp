@@ -1,5 +1,6 @@
 /* area142: one source file; the bytes show no boundary inside this image. */
 #include "area142_13.h"
+#include "hooks/viewport.h"
 
 #define AREA142_EXITS_BYTES                720
 #define AREA142_SETUP_STREAM_BYTES         136
@@ -80,24 +81,27 @@ MATCH static void Area_DreamDrawSpiral(s32 timer) {
 
         /* Each rim point is shared: the wedge's corner is the band's, the band's is the outer's. */
         setXY0(&slice->wedge, SCREEN_HALF_WIDTH, SCREEN_HALF_HEIGHT);
-        slice->wedge.x1 = slice->inner_band.x0 = SCREEN_HALF_WIDTH + (rcos(i << 8) >> 4) / 3;
+        slice->wedge.x1 = slice->inner_band.x0 = SCREEN_HALF_WIDTH + DECOMP_WS_ARENA_RADIUS((rcos(i << 8) >> 4) / 3);
         slice->wedge.y1 = slice->inner_band.y0 = SCREEN_HALF_HEIGHT + (rsin(i << 8) >> 5) / 3;
         next_angle                             = (i + 1) << 8;
-        slice->wedge.x2 = slice->inner_band.x1 = SCREEN_HALF_WIDTH + (rcos(next_angle) >> 4) / 3;
+        slice->wedge.x2                        = slice->inner_band.x1 =
+            SCREEN_HALF_WIDTH + DECOMP_WS_ARENA_RADIUS((rcos(next_angle) >> 4) / 3);
         slice->wedge.y2 = slice->inner_band.y1 = SCREEN_HALF_HEIGHT + (rsin(next_angle) >> 5) / 3;
-        slice->inner_band.x2 = slice->outer_band.x0 = SCREEN_HALF_WIDTH + (rcos(next_angle) >> 3) / 3;
+        slice->inner_band.x2                   = slice->outer_band.x0 =
+            SCREEN_HALF_WIDTH + DECOMP_WS_ARENA_RADIUS((rcos(next_angle) >> 3) / 3);
         slice->inner_band.y2 = slice->outer_band.y0 = SCREEN_HALF_HEIGHT + (rsin(next_angle) >> 4) / 3;
         angle                                       = i << 8;
         outer_angle                                 = i + 2;
         outer_angle <<= 8;
-        slice->inner_band.x3 = slice->outer_band.x1 = SCREEN_HALF_WIDTH + (rcos(outer_angle) >> 3) / 3;
+        slice->inner_band.x3 = slice->outer_band.x1 =
+            SCREEN_HALF_WIDTH + DECOMP_WS_ARENA_RADIUS((rcos(outer_angle) >> 3) / 3);
         slice->inner_band.y3 = slice->outer_band.y1 = SCREEN_HALF_HEIGHT + (rsin(outer_angle) >> 4) / 3;
-        slice->outer_band.x2                        = SCREEN_HALF_WIDTH + (rcos(outer_angle) >> 2) / 3;
-        slice->outer_band.y2                        = SCREEN_HALF_HEIGHT + (rsin(outer_angle) >> 3) / 3;
-        outer_angle                                 = i + 3;
+        slice->outer_band.x2 = SCREEN_HALF_WIDTH + DECOMP_WS_ARENA_RADIUS((rcos(outer_angle) >> 2) / 3);
+        slice->outer_band.y2 = SCREEN_HALF_HEIGHT + (rsin(outer_angle) >> 3) / 3;
+        outer_angle          = i + 3;
         outer_angle <<= 8;
         i++;
-        slice->outer_band.x3 = SCREEN_HALF_WIDTH + (rcos(outer_angle) >> 2) / 3;
+        slice->outer_band.x3 = SCREEN_HALF_WIDTH + DECOMP_WS_ARENA_RADIUS((rcos(outer_angle) >> 2) / 3);
         rim_y                = rsin(outer_angle);
 
         /* A blue wave turns with the timer, a red one half a turn against it; the rim colours go blue first. */

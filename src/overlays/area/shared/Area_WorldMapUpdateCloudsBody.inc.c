@@ -1,3 +1,5 @@
+#include "hooks/viewport.h"
+
 /* Shared body for world map cloud layer drift and cell-overlay draw. */
 #define AREA_WORLDMAP_UPDATE_CLOUDS_BODY(cloud_u, cloud_v, cloud_steps)                                         \
     POLY_FT4* prim;                                                                                             \
@@ -26,8 +28,10 @@
     if (g_AreaMapBundle.height + 8 < COORD_INT(SELF(Actor)->pos.y)) {                                           \
         COORD_INT(SELF(Actor)->pos.y) = -8;                                                                     \
     }                                                                                                           \
-    if (abs(COORD_INT(g_AreaCamera.scroll_x) - COORD_INT(SELF(Actor)->pos.x)) >= WORLDMAP_CLOUD_DRAW_RANGE &&   \
-        abs(COORD_INT(g_AreaCamera.scroll_y) - COORD_INT(SELF(Actor)->pos.y)) >= WORLDMAP_CLOUD_DRAW_RANGE) {   \
+    if (abs(COORD_INT(g_AreaCamera.scroll_x) - COORD_INT(SELF(Actor)->pos.x)) >=                                \
+            DECOMP_WS_WORLDMAP_CLOUD_RANGE(WORLDMAP_CLOUD_DRAW_RANGE) &&                                        \
+        abs(COORD_INT(g_AreaCamera.scroll_y) - COORD_INT(SELF(Actor)->pos.y)) >=                                \
+            DECOMP_WS_WORLDMAP_CLOUD_RANGE(WORLDMAP_CLOUD_DRAW_RANGE)) {                                        \
         return;                                                                                                 \
     }                                                                                                           \
     prim = (POLY_FT4*)g_GfxPrimCursor;                                                                          \
