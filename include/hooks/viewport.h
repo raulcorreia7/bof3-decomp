@@ -25,8 +25,35 @@
   #define DECOMP_WS_DRAW_RECORD(data, x, y, index, offset) g_AreaCellDrawHandlers[(data)[3]]((data), (x), (y))
   #define DECOMP_WS_PLUME_JITTER(data, x, y, layer)        RANDOM_MASK(3)
   #define DECOMP_WS_CELL_CULL_X(sx)                        ((u16)((sx) + 0x32) >= 0x1A5U)
+  #define DECOMP_WS_CELL_CULL_Y(sy)                        ((u16)((sy) + 0xC8) >= 0x1EBU)
   #define DECOMP_WS_PART_VISIBLE_X(sx, pad, limit)         ((u16)((sx) + (pad)) < (limit))
+  #define DECOMP_WS_PART_VISIBLE_Y(sy, pad_t, limit)       ((u16)((sy) + (pad_t)) < (limit))
+  #define DECOMP_WS_SPRITE_PAIR_VISIBLE_Y(y_bot, y_top)    (((y_bot) >= -0x14) && ((y_top) < 0x105))
   #define DECOMP_WS_SCENE_CULL_X(sx)                       (((u32)((sx) + 0x3C) & HALF_MASK) >= 0x1B9)
+  #define DECOMP_WS_SCENE_CULL_Y(sy)                       (((u32)((sy) + 0x96) & HALF_MASK) >= 0x1C3)
+  #define DECOMP_WS_CELL_PACKETS                           g_AreaCellPackets
+  #define DECOMP_WS_CELL_PACKET_COUNT                      g_AreaCellPacketCount
+  #define DECOMP_WS_CELL_PACKET_CAPACITY                   256U
+  #define DECOMP_WS_PACKET_INDEX_TYPE                      u8
+  #define DECOMP_WS_RESET_CELL_PACKETS()                   (g_AreaCellPacketCount = 0)
+  #define DECOMP_WS_EMIT_CELL_PACKET(idx, value) \
+      do {                                       \
+          (idx) = g_AreaCellPacketCount;         \
+          g_AreaCellPacketCount += 1;            \
+          g_AreaCellPackets[idx] = (value);      \
+      } while (0)
+  #define DECOMP_WS_DRAW_EXTENDED_CELLS()   ((void)0)
+  #define DECOMP_WS_DRAW_EXTENDED_RECORDS() ((void)0)
+  #define DECOMP_WS_CELL_STORAGE_DEFINE()   typedef int DecompWs_CellStorageGuard_t
+  #define DECOMP_WS_CELL_UPLOAD(cell, prim, value)                                                        \
+      do {                                                                                                \
+          (cell)->prim_slot |= Area_CellUpload((cell)->tile_x, (cell)->tile_y, (prim), g_GfxBufferIndex); \
+          (value) = 1;                                                                                    \
+          if (g_GfxBufferIndex == 0) {                                                                    \
+              (value) = 2;                                                                                \
+          }                                                                                               \
+          (prim)[0].pad1 = (value);                                                                       \
+      } while (0)
   #define DECOMP_WS_SPRITE_CULL(actor, sx, sy)                            \
       do {                                                                \
           if ((u16)((sx) + 0x40) > 0x1C0 || (u16)((sy) + 0x40) > 0x170) { \
@@ -105,6 +132,325 @@ SEAM_HELPER static inline int DecompWs_MarginRecord(s32 index, s32 offset, s32 r
   #define DECOMP_WS_PLUME_JITTER(data, x, y, layer)                                                             \
       ((data) ? RANDOM_MASK(3) : (s32)((g_FrameCount / 2 + (layer) * 3 + (u32)(x) / 128 + (u32)(y) / 128) & 3))
 
+  #define DECOMP_WS_EXT_CELL_CAPACITY    4096
+
+extern u32  g_AreaWsCellPackets[DECOMP_WS_CELL_CAPACITY];
+extern u16  g_AreaWsCellPacketCount;
+extern void Area_CellDrawExtendedRing(void);
+extern void Area_DrawExtendedRecords(void);
+
+  #define DECOMP_WS_CELL_PACKETS         g_AreaWsCellPackets
+  #define DECOMP_WS_CELL_PACKET_COUNT    g_AreaWsCellPacketCount
+  #define DECOMP_WS_CELL_PACKET_CAPACITY DECOMP_WS_CELL_CAPACITY
+  #define DECOMP_WS_PACKET_INDEX_TYPE    u16
+  #define DECOMP_WS_RESET_CELL_PACKETS() (g_AreaWsCellPacketCount = 0)
+  #define DECOMP_WS_EMIT_CELL_PACKET(idx, value)        \
+      do {                                              \
+          (idx) = g_AreaWsCellPacketCount;              \
+          if ((idx) < DECOMP_WS_CELL_PACKET_CAPACITY) { \
+              g_AreaWsCellPacketCount += 1;             \
+              g_AreaWsCellPackets[idx] = (value);       \
+          }                                             \
+      } while (0)
+  #define DECOMP_WS_DRAW_EXTENDED_CELLS()   Area_CellDrawExtendedRing()
+  #define DECOMP_WS_DRAW_EXTENDED_RECORDS() Area_DrawExtendedRecords()
+
+  #define DECOMP_WS_LINK_PACKET_(row, list, pkt)                                                                   \
+      (setaddr(g_AreaCellPacketLists[row][list].tail, pkt), g_AreaCellPacketLists[row][list].tail = (P_TAG*)(pkt))
+
+  #if !MATCHING
+    #define DECOMP_WS_CELL_UPLOAD(cell, prim, value)                                                        \
+        do {                                                                                                \
+            (cell)->prim_slot |= Area_CellUpload((cell)->tile_x, (cell)->tile_y, (prim), g_GfxBufferIndex); \
+            Area_CellUpload((cell)->tile_x, (cell)->tile_y, (prim), g_GfxBufferIndex ^ 1);                  \
+            (prim)[0].pad1 = 0;                                                                             \
+        } while (0)
+  #else
+    #define DECOMP_WS_CELL_UPLOAD(cell, prim, value)                                                        \
+        do {                                                                                                \
+            (cell)->prim_slot |= Area_CellUpload((cell)->tile_x, (cell)->tile_y, (prim), g_GfxBufferIndex); \
+            (value) = 1;                                                                                    \
+            if (g_GfxBufferIndex == 0) {                                                                    \
+                (value) = 2;                                                                                \
+            }                                                                                               \
+            (prim)[0].pad1 = (value);                                                                       \
+        } while (0)
+  #endif
+
+  /* Defines native-only cell packet storage, extended outer-ring primitive pool,
+   * and extended outer-band terrain/record draw helpers. Invoke once in area_cell.c. */
+  #define DECOMP_WS_CELL_STORAGE_DEFINE()                                                                      \
+      u32             g_AreaWsCellPackets[DECOMP_WS_CELL_CAPACITY];                                            \
+      u16             g_AreaWsCellPacketCount;                                                                 \
+      static POLY_FT4 s_AreaWsExtPrims[DECOMP_WS_EXT_CELL_CAPACITY][GFX_BUFFER_COUNT];                         \
+                                                                                                               \
+      SEAM_HELPER void Area_CellDrawExtendedRing(void) {                                                       \
+          s32            margin;                                                                               \
+          int            rotated;                                                                              \
+          s32            pad_c;                                                                                \
+          s32            pad_r;                                                                                \
+          s32            origin_x;                                                                             \
+          s32            origin_y;                                                                             \
+          s32            bank;                                                                                 \
+          s32            width;                                                                                \
+          s32            height;                                                                               \
+          s32            ext_count;                                                                            \
+          s32            px;                                                                                   \
+          s32            py;                                                                                   \
+          AreaMapBundle* bundle;                                                                               \
+          s16*           screen_xy;                                                                            \
+                                                                                                               \
+          margin  = DECOMP_WS_MAX_MARGIN();                                                                    \
+          rotated = (g_AreaCameraAngle.vz != ANGLE_45) || (g_AreaCameraAngle.vx != -682);                      \
+          if (margin <= 0 && !rotated) {                                                                       \
+              return;                                                                                          \
+          }                                                                                                    \
+          bundle = AREA_MAP_BUNDLE;                                                                            \
+          if (bundle == NULL || bundle->width <= 2 || bundle->height <= 2 ||                                   \
+              g_GameArea.area_id == AREA_ID_DESERT_OF_DEATH_MAP) {                                             \
+              return;                                                                                          \
+          }                                                                                                    \
+          width     = bundle->width;                                                                           \
+          height    = bundle->height;                                                                          \
+          pad_c     = DecompWs_ExtPadCols(margin, rotated);                                                    \
+          pad_r     = DecompWs_ExtPadRows(margin, rotated);                                                    \
+          origin_x  = g_AreaMap.tile_origin_x;                                                                 \
+          origin_y  = g_AreaMap.tile_origin_y;                                                                 \
+          bank      = g_GfxBufferIndex;                                                                        \
+          screen_xy = g_ScratchPad.screen;                                                                     \
+          ext_count = 0;                                                                                       \
+                                                                                                               \
+          for (px = -pad_r; px <= 55 + pad_r; px++) {                                                          \
+              s32 clamped_row = (px < 0) ? 0 : ((px >= AREA_CELL_GRID_ROWS) ? (AREA_CELL_GRID_ROWS - 1) : px); \
+              for (py = -pad_c; py < AREA_CELL_GRID_COLS + pad_c; py++) {                                      \
+                  s32       tile_x;                                                                            \
+                  s32       tile_y;                                                                            \
+                  u16       tile;                                                                              \
+                  s8*       heights;                                                                           \
+                  s8*       next_row_heights;                                                                  \
+                  u32*      entry;                                                                             \
+                  u32       tile_word;                                                                         \
+                  u32       east_word;                                                                         \
+                  u32       south_word;                                                                        \
+                  s32       flags;                                                                             \
+                  s32       has_east;                                                                          \
+                  s32       has_south;                                                                         \
+                  s32       corner_x;                                                                          \
+                  s32       corner_y;                                                                          \
+                  POLY_FT4* top_prim;                                                                          \
+                  POLY_FT4* wall_prim;                                                                         \
+                                                                                                               \
+                  if (px >= 0 && px < 0x37 && py >= 0 && py < AREA_CELL_GRID_COLS) {                           \
+                      continue;                                                                                \
+                  }                                                                                            \
+                  tile_x = DecompWs_ExtTileX(origin_x, px, py);                                                \
+                  tile_y = DecompWs_ExtTileY(origin_y, px, py);                                                \
+                  if (tile_x <= 0 || tile_x >= width - 1 || tile_y <= 0 || tile_y >= height - 1) {             \
+                      continue;                                                                                \
+                  }                                                                                            \
+                  tile = AREA_MAP_GRID[tile_x + tile_y * width];                                               \
+                  if (tile == 0) {                                                                             \
+                      continue;                                                                                \
+                  }                                                                                            \
+                  if (ext_count + 3 > DECOMP_WS_EXT_CELL_CAPACITY) {                                           \
+                      return;                                                                                  \
+                  }                                                                                            \
+                  heights                   = (s8*)AREA_MAP_CELLS + tile_y * width * 4 + tile_x * 4;           \
+                  g_ScratchPadVectors[0].vx = (tile_x << 7) - (AREA_CELL_ORIGIN + AREA_CELL_HALF);             \
+                  g_ScratchPadVectors[0].vy = (tile_y << 7) - (AREA_CELL_ORIGIN + AREA_CELL_HALF);             \
+                  g_ScratchPadVectors[0].vz = -(heights[0] * 0x10);                                            \
+                  gte_ldv0(&g_ScratchPadVectors[0]);                                                           \
+                  gte_rtps();                                                                                  \
+                  gte_stsxy(screen_xy);                                                                        \
+                  if (DECOMP_WS_CELL_CULL_X(screen_xy[0]) || DECOMP_WS_CELL_CULL_Y(screen_xy[1])) {            \
+                      continue;                                                                                \
+                  }                                                                                            \
+                                                                                                               \
+                  top_prim = &s_AreaWsExtPrims[ext_count++][bank];                                             \
+                  SetPolyFT4(top_prim);                                                                        \
+                  SetShadeTex(top_prim, 0);                                                                    \
+                  entry     = &AREA_MAP_TILES[tile];                                                           \
+                  tile_word = *entry++;                                                                        \
+                  flags     = ((tile_word & 0x40000000) >> 15) | (tile_word & 0x4000);                         \
+                  Area_ApplyTileToQuad(tile_word, top_prim, 1);                                                \
+                                                                                                               \
+                  next_row_heights = heights + width * 4;                                                      \
+                  south_word       = 0;                                                                        \
+                  has_south        = (next_row_heights[0] < heights[2]) | (next_row_heights[1] < heights[3]);  \
+                  if (has_south) {                                                                             \
+                      south_word = *entry++;                                                                   \
+                      flags |= (south_word & 0x40000000) >> 18;                                                \
+                  }                                                                                            \
+                  east_word = 0;                                                                               \
+                  has_east  = (heights[4] < heights[1]) | (heights[6] < heights[3]);                           \
+                  if (has_east) {                                                                              \
+                      east_word = *entry;                                                                      \
+                      if (east_word != 0) {                                                                    \
+                          flags |= (east_word & 0x40000000) >> 17;                                             \
+                      } else {                                                                                 \
+                          has_east = 0;                                                                        \
+                      }                                                                                        \
+                  }                                                                                            \
+                                                                                                               \
+                  LOWU(top_prim->x0) = LOWU(*screen_xy);                                                       \
+                  corner_x           = g_ScratchPadVectors[0].vx;                                              \
+                  corner_y           = g_ScratchPadVectors[0].vy;                                              \
+                  setVector(&g_ScratchPadVectors[1], corner_x + 0x80, corner_y, -(heights[1] * 0x10));         \
+                  setVector(&g_ScratchPadVectors[2], corner_x, corner_y + 0x80, -(heights[2] * 0x10));         \
+                  setVector(&g_ScratchPadVectors[3], corner_x + 0x80, corner_y + 0x80, -(heights[3] * 0x10));  \
+                  gte_ldv3c(&g_ScratchPadVectors[1]);                                                          \
+                  gte_rtpt();                                                                                  \
+                  gte_stsxy3((s32*)&top_prim->x1, (s32*)&top_prim->x2, (s32*)&top_prim->x3);                   \
+                                                                                                               \
+                  if (flags & 0x8000) {                                                                        \
+                      if (flags & 0x4000) {                                                                    \
+                          DECOMP_WS_LINK_PACKET_((clamped_row != 0) ? clamped_row - 1 : 0, bank, top_prim);    \
+                      } else {                                                                                 \
+                          DECOMP_WS_LINK_PACKET_(clamped_row, bank + 2, top_prim);                             \
+                      }                                                                                        \
+                  } else {                                                                                     \
+                      DECOMP_WS_LINK_PACKET_(clamped_row, bank, top_prim);                                     \
+                  }                                                                                            \
+                                                                                                               \
+                  if (has_east) {                                                                              \
+                      s32 east_x = (tile_x << 7) - (AREA_CELL_ORIGIN - AREA_CELL_HALF);                        \
+                      s32 wall_y = (tile_y - 0x80) << 7;                                                       \
+                      s8* eh     = heights + 4;                                                                \
+                      wall_prim  = &s_AreaWsExtPrims[ext_count++][bank];                                       \
+                      SetPolyFT4(wall_prim);                                                                   \
+                      SetShadeTex(wall_prim, 0);                                                               \
+                      Area_ApplyTileToQuad(east_word, wall_prim, 1);                                           \
+                      LOWU(wall_prim->x0)       = LOWU(top_prim->x3);                                          \
+                      LOWU(wall_prim->x1)       = LOWU(top_prim->x1);                                          \
+                      g_ScratchPadVectors[0].vx = east_x;                                                      \
+                      g_ScratchPadVectors[0].vy = wall_y - AREA_CELL_HALF;                                     \
+                      g_ScratchPadVectors[0].vz = -(eh[0] * 0x10);                                             \
+                      setVector(&g_ScratchPadVectors[1], east_x, wall_y + AREA_CELL_HALF, -(eh[2] * 0x10));    \
+                      gte_ldv3c(&g_ScratchPadVectors[0]);                                                      \
+                      DECOMP_WS_LINK_PACKET_(clamped_row, bank + (((flags >> 0xC) & 2) ^ 2), wall_prim);       \
+                      gte_rtpt();                                                                              \
+                      gte_stsxy3((s32*)&wall_prim->x3, (s32*)&wall_prim->x2, (s32*)screen_xy);                 \
+                  }                                                                                            \
+                                                                                                               \
+                  if (has_south) {                                                                             \
+                      s32 south_y = (tile_y << 7) - (AREA_CELL_ORIGIN - AREA_CELL_HALF);                       \
+                      s32 wall_x  = (tile_x - 0x80) << 7;                                                      \
+                      s8* sh      = next_row_heights;                                                          \
+                      wall_prim   = &s_AreaWsExtPrims[ext_count++][bank];                                      \
+                      SetPolyFT4(wall_prim);                                                                   \
+                      SetShadeTex(wall_prim, 0);                                                               \
+                      Area_ApplyTileToQuad(south_word, wall_prim, 1);                                          \
+                      LOWU(wall_prim->x0)       = LOWU(top_prim->x2);                                          \
+                      LOWU(wall_prim->x1)       = LOWU(top_prim->x3);                                          \
+                      g_ScratchPadVectors[0].vx = wall_x - AREA_CELL_HALF;                                     \
+                      g_ScratchPadVectors[0].vy = south_y;                                                     \
+                      g_ScratchPadVectors[0].vz = -(sh[0] * 0x10);                                             \
+                      setVector(&g_ScratchPadVectors[1], wall_x + AREA_CELL_HALF, south_y, -(sh[1] * 0x10));   \
+                      gte_ldv3c(&g_ScratchPadVectors[0]);                                                      \
+                      DECOMP_WS_LINK_PACKET_(clamped_row, bank + (((flags >> 0xB) & 2) ^ 2), wall_prim);       \
+                      gte_rtpt();                                                                              \
+                      gte_stsxy3((s32*)&wall_prim->x2, (s32*)&wall_prim->x3, (s32*)screen_xy);                 \
+                  }                                                                                            \
+              }                                                                                                \
+          }                                                                                                    \
+      }                                                                                                        \
+                                                                                                               \
+      SEAM_HELPER void Area_DrawExtendedRecords(void) {                                                        \
+          s32            margin;                                                                               \
+          int            rotated;                                                                              \
+          s32            pad_c;                                                                                \
+          s32            pad_r;                                                                                \
+          s32            origin_x;                                                                             \
+          s32            origin_y;                                                                             \
+          AreaMapBundle* bundle;                                                                               \
+          u8*            record;                                                                               \
+                                                                                                               \
+          margin  = DECOMP_WS_MAX_MARGIN();                                                                    \
+          rotated = (g_AreaCameraAngle.vz != ANGLE_45) || (g_AreaCameraAngle.vx != -682);                      \
+          if (margin <= 0 && !rotated) {                                                                       \
+              return;                                                                                          \
+          }                                                                                                    \
+          bundle = AREA_MAP_BUNDLE;                                                                            \
+          if (bundle == NULL || bundle->width <= 2 || bundle->height <= 2 ||                                   \
+              g_GameArea.area_id == AREA_ID_DESERT_OF_DEATH_MAP) {                                             \
+              return;                                                                                          \
+          }                                                                                                    \
+          pad_c    = DecompWs_ExtPadCols(margin, rotated);                                                     \
+          pad_r    = DecompWs_ExtPadRows(margin, rotated);                                                     \
+          origin_x = g_AreaMap.tile_origin_x;                                                                  \
+          origin_y = g_AreaMap.tile_origin_y;                                                                  \
+          record   = AREA_MAP_BYTES + g_AreaMapBundle.cell_record_offset * 4;                                  \
+          while (*(u32*)record != 0) {                                                                         \
+              s32 cell_words = ((AreaMapCellHeader*)record)->words_02;                                         \
+              s32 cell_x     = ((AreaMapCellHeader*)record)->x_01;                                             \
+              s32 cell_y     = ((AreaMapCellHeader*)record)->y_00;                                             \
+              s32 dx         = cell_x - origin_x;                                                              \
+              s32 dy         = cell_y - origin_y;                                                              \
+              s32 raw_row    = dx + dy;                                                                        \
+              s32 col        = DecompWs_FloorDiv2(dx - dy);                                                    \
+              u8* end        = record + cell_words * 4;                                                        \
+                                                                                                               \
+              if (cell_words <= 0) {                                                                           \
+                  break;                                                                                       \
+              }                                                                                                \
+              if (DecompWs_InExtBand(raw_row, col, pad_r, pad_c)) {                                            \
+                  u8* cmd = record + 4;                                                                        \
+                  while (cmd < end) {                                                                          \
+                      CellDrawCallback draw;                                                                   \
+                                                                                                               \
+                      if (cmd[2] == 0) {                                                                       \
+                          break;                                                                               \
+                      }                                                                                        \
+                      if (cmd[3] < AREA_CELL_DRAW_HANDLER_COUNT) {                                             \
+                          draw = g_AreaCellDrawHandlers[cmd[3]];                                               \
+                          HOOK_BEGIN_FIELD_MODEL(cmd);                                                         \
+                          draw((draw == Area_DrawCellPlume) ? NULL : cmd, cell_x, cell_y);                     \
+                          HOOK_END_FIELD_DRAW();                                                               \
+                      }                                                                                        \
+                      cmd += cmd[2] * 4;                                                                       \
+                  }                                                                                            \
+              }                                                                                                \
+              record = end;                                                                                    \
+          }                                                                                                    \
+      }                                                                                                        \
+      typedef int DecompWs_CellStorageGuard_t
+
+/* Exact mathematical floor division by 2 for signed tile-ring offsets. */
+SEAM_HELPER static inline s32 DecompWs_FloorDiv2(s32 n) {
+    return (n < 0) ? ((n - 1) / 2) : (n / 2);
+}
+
+SEAM_HELPER static inline s32 DecompWs_ExtTileX(s32 origin_x, s32 px, s32 py) {
+    return origin_x + DecompWs_FloorDiv2(px + 1) + py;
+}
+
+SEAM_HELPER static inline s32 DecompWs_ExtTileY(s32 origin_y, s32 px, s32 py) {
+    return origin_y + DecompWs_FloorDiv2(px) - py;
+}
+
+SEAM_HELPER static inline s32 DecompWs_ExtPadCols(s32 margin, int rotated) {
+    s32 pad = margin > 0 ? ((margin + 19) / 20) + 2 : 0;
+    if (rotated && pad < 14) {
+        pad = 14;
+    }
+    return pad > 14 ? 14 : pad;
+}
+
+SEAM_HELPER static inline s32 DecompWs_ExtPadRows(s32 margin, int rotated) {
+    s32 pad = margin > 0 ? ((margin + 15) / 16) + 2 : 0;
+    if (rotated && pad < 24) {
+        pad = 24;
+    }
+    return pad > 24 ? 24 : pad;
+}
+
+SEAM_HELPER static inline int DecompWs_InExtBand(s32 raw_row, s32 col, s32 pad_r, s32 pad_c) {
+    if (raw_row >= 0 && raw_row <= 55 && col >= 0 && col <= 27) {
+        return 0;
+    }
+    return raw_row >= -pad_r && raw_row <= 55 + pad_r && col >= -pad_c && col <= 27 + pad_c;
+}
+
 SEAM_HELPER static inline int DecompWs_OutsideX(s32 x, s32 pad_l, s32 pad_r, s32 left, s32 right) {
     return x < left - pad_l || x > right + pad_r;
 }
@@ -117,39 +463,75 @@ SEAM_HELPER static inline int DecompWs_OutsideCell(s32 x, s32 left, s32 right, s
     return DecompWs_OutsideX(x, pad, pad, left, right);
 }
 
+/* Widen vertical cell culling on native widescreen so rotated/elevated cells
+ * entering from above or below are kept. */
+SEAM_HELPER static inline int DecompWs_OutsideCellY(s32 y, s32 height) {
+    return y < -320 || y > height + 240;
+}
+
   #define DECOMP_WS_CELL_CULL_X(sx)                                                         \
       DecompWs_OutsideCell((sx), HOOK_VIEWPORT_LEFT(), HOOK_VIEWPORT_RIGHT(), SCREEN_WIDTH)
+  #define DECOMP_WS_CELL_CULL_Y(sy) DecompWs_OutsideCellY((s16)(sy), SCREEN_HEIGHT)
 
-    /* Part anchors retain their retail padding; limit is the retail unsigned-test bound. */
-  #define DECOMP_WS_PART_VISIBLE_X(sx, pad, limit)                                               \
-      (!DecompWs_OutsideX((s16)(sx), (pad), (pad), HOOK_VIEWPORT_LEFT(), HOOK_VIEWPORT_RIGHT()))
+/* Widen horizontal part anchor visibility on native widescreen and ultrawide
+ * cameras while preserving larger retail pads. */
+SEAM_HELPER static inline int DecompWs_PartVisibleX(s32 x, s32 pad, s32 left, s32 right, s32 width) {
+    s32 pad_eff;
+    if (left < 0 || right > width) {
+        s32 base = pad > 0xA0 ? pad : 0xA0;
+        pad_eff  = base + DecompWs_MaxMargin(left, right, width) / 4;
+    } else {
+        pad_eff = pad > 0x60 ? pad : 0x60;
+    }
+    return !DecompWs_OutsideX(x, pad_eff, pad_eff, left, right);
+}
 
-/* Expand horizontal scene-part cull padding when widescreen is active. Keep
- * the original 0x3C padding at native width. */
+SEAM_HELPER static inline int DecompWs_PartVisibleY(s32 y, s32 height) {
+    return y >= -256 && y <= height + 200;
+}
+
+  #define DECOMP_WS_PART_VISIBLE_X(sx, pad, limit)                                                       \
+      DecompWs_PartVisibleX((s16)(sx), (pad), HOOK_VIEWPORT_LEFT(), HOOK_VIEWPORT_RIGHT(), SCREEN_WIDTH)
+  #define DECOMP_WS_PART_VISIBLE_Y(sy, pad_t, limit) DecompWs_PartVisibleY((s16)(sy), SCREEN_HEIGHT)
+  #define DECOMP_WS_SPRITE_PAIR_VISIBLE_Y(y_bot, y_top)                 \
+      (((s16)(y_bot) >= -256) && ((s16)(y_top) <= SCREEN_HEIGHT + 200))
+
+/* Expand horizontal scene-part cull padding when widescreen is active, scaling
+ * with ultrawide margin. Keep the original 0x3C padding at native width. */
 SEAM_HELPER static inline int DecompWs_OutsideScene(s32 x, s32 left, s32 right, s32 width) {
-    s32 pad = (left < 0 || right > width) ? 0xA0 : 0x3C;
+    s32 pad = (left < 0 || right > width) ? (0xA0 + DecompWs_MaxMargin(left, right, width) / 4) : 0x3C;
     return DecompWs_OutsideX(x, pad, pad, left, right);
+}
+
+SEAM_HELPER static inline int DecompWs_OutsideSceneY(s32 y, s32 height) {
+    return y < -256 || y > height + 200;
 }
 
   #define DECOMP_WS_SCENE_CULL_X(sx)                                                              \
       DecompWs_OutsideScene((s16)(sx), HOOK_VIEWPORT_LEFT(), HOOK_VIEWPORT_RIGHT(), SCREEN_WIDTH)
+  #define DECOMP_WS_SCENE_CULL_Y(sy) DecompWs_OutsideSceneY((s16)(sy), SCREEN_HEIGHT)
 
     /* Keep the gameplay flag tied to retail bounds, even for actors drawn in the margins. */
-  #define DECOMP_WS_CULL(actor, off_actor, sx, sy, pad_r, pad_l, pad_b, pad_t)                \
-      do {                                                                                    \
-          s32 ws_x_     = (sx);                                                               \
-          s32 ws_y_     = (s16)(sy);                                                          \
-          s32 ws_left_  = HOOK_VIEWPORT_LEFT();                                               \
-          s32 ws_right_ = HOOK_VIEWPORT_RIGHT();                                              \
-          int ws_out_y_ = ws_y_ < -(s32)(pad_t) || ws_y_ > SCREEN_HEIGHT + (pad_b);           \
-          if (ws_out_y_ || DecompWs_OutsideX(ws_x_, (pad_l), (pad_r), 0, SCREEN_WIDTH)) {     \
-              (off_actor)->header.flags |= ACTOR_FLAG_OFFSCREEN;                              \
-          } else {                                                                            \
-              (actor)->header.flags &= ~ACTOR_FLAG_OFFSCREEN;                                 \
-          }                                                                                   \
-          if (ws_out_y_ || DecompWs_OutsideX(ws_x_, (pad_l), (pad_r), ws_left_, ws_right_)) { \
-              return;                                                                         \
-          }                                                                                   \
+  #define DECOMP_WS_CULL(actor, off_actor, sx, sy, pad_r, pad_l, pad_b, pad_t)                                   \
+      do {                                                                                                       \
+          s32 ws_x_      = (sx);                                                                                 \
+          s32 ws_y_      = (s16)(sy);                                                                            \
+          s32 ws_left_   = HOOK_VIEWPORT_LEFT();                                                                 \
+          s32 ws_right_  = HOOK_VIEWPORT_RIGHT();                                                                \
+          s32 ws_margin_ = DecompWs_MaxMargin(ws_left_, ws_right_, SCREEN_WIDTH);                                \
+          s32 ws_wide_   = (ws_left_ < 0 || ws_right_ > SCREEN_WIDTH);                                           \
+          s32 ws_ex_     = ws_wide_ ? (0x60 + ws_margin_ / 4) : 0;                                               \
+          s32 ws_ey_     = ws_wide_ ? 0x40 : 0;                                                                  \
+          int ws_out_y_  = ws_y_ < -(s32)(pad_t) || ws_y_ > SCREEN_HEIGHT + (pad_b);                             \
+          int ws_draw_y_ = ws_y_ < -(s32)(pad_t) - ws_ey_ || ws_y_ > SCREEN_HEIGHT + (pad_b) + ws_ey_;           \
+          if (ws_out_y_ || DecompWs_OutsideX(ws_x_, (pad_l), (pad_r), 0, SCREEN_WIDTH)) {                        \
+              (off_actor)->header.flags |= ACTOR_FLAG_OFFSCREEN;                                                 \
+          } else {                                                                                               \
+              (actor)->header.flags &= ~ACTOR_FLAG_OFFSCREEN;                                                    \
+          }                                                                                                      \
+          if (ws_draw_y_ || DecompWs_OutsideX(ws_x_, (pad_l) + ws_ex_, (pad_r) + ws_ex_, ws_left_, ws_right_)) { \
+              return;                                                                                            \
+          }                                                                                                      \
       } while (0)
   #define DECOMP_WS_SPRITE_CULL(actor, sx, sy) DECOMP_WS_CULL(actor, actor, (s16)(sx), sy, 0x40, 0x40, 0x40, 0x40)
   #define DECOMP_WS_ACTOR_CULL(actor, x, sy, pad_r, pad_l, pad_b, pad_t)    \
