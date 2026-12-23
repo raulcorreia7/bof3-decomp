@@ -703,6 +703,7 @@ SEAM_HELPER static inline u32 Hook_MinU32(u32 a, u32 b) {
   #define HOOK_SKILL_INK_MOVE(add_call, slot_lvalue) \
       add_call;                                      \
       (slot_lvalue) = 0
+  #define HOOK_IMMUNITY_OWNER_PTR(current, member) ((u8*)(current))
 #else
   #define HOOK_SELECT(matching_expr, host_expr) (host_expr)
 
@@ -887,6 +888,8 @@ SEAM_HELPER static inline void Hook_ShopClampBuyCount(s32 held, s32 stack_cap, u
               (slot_lvalue) = 0;                                           \
           }                                                                \
       } while (0)
+  #define HOOK_IMMUNITY_OWNER_PTR(current, member)                                 \
+      (HOOK_FIX(HOOK_FIX_STATUS_IMMUNITY_OWNER) ? (u8*)&(member) : (u8*)(current))
 #endif
 
 /* Function-level interception: returns early with handler's result when active.
