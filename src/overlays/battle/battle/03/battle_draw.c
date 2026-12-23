@@ -108,7 +108,7 @@ MATCH void Battle_DrawFadeTile(s16 x, s16 y, u8 size_index) {
     SetTile(tile);
     setXY0(tile, x, y);
     tile->w = g_BattleWindowSizes[size_index * 2];
-    DECOMP_WS_EXPAND_TILE(tile);
+    VIEWPORT_EXPAND_TILE(tile);
     tile->h = g_BattleWindowHeights[size_index * 2];
     setRGB0(tile, g_ScratchPad.cells.bytes[0], g_ScratchPad.cells.bytes[1], g_ScratchPad.cells.bytes[2]);
     PSX_SET_SEMI_TRANSPARENT(tile);
@@ -165,7 +165,7 @@ MATCH void Battle_DrawTile(s16 x, s16 y, u8 template_index, u16 packed_color, u8
     SetTile(tile);
     setXY0(tile, x, y);
     tile->w = g_BattleWindowSizes[template_index * 2];
-    DECOMP_WS_EXPAND_TILE(tile);
+    VIEWPORT_EXPAND_TILE(tile);
     color  = packed_color;
     height = g_BattleWindowHeights[template_index * 2];
     setRGB0(tile, (color >> 7) & 0xF8, (color >> 2) & 0xF8, PSX_COLOR_R(packed_color) * 8);

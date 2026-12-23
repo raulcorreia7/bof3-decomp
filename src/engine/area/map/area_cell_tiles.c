@@ -374,7 +374,7 @@ MATCH void Area_CellDrawLayer(s32 layer) {
     row  = g_AreaMap.grid_row + next;
     row  = (row >= AREA_CELL_GRID_ROWS) ? (row - AREA_CELL_GRID_ROWS) : row;
 
-    col_offset = DECOMP_WS_RING_INSET(g_AreaRingInset);
+    col_offset = VIEWPORT_RING_INSET(g_AreaRingInset);
     if (g_GameArea.request_flags & AREA_LOAD_FLAG_WORLD_MAP) {
         col_offset = (col_offset < 2) ? 0 : col_offset - 2;
     }
@@ -399,7 +399,7 @@ MATCH void Area_CellDrawLayer(s32 layer) {
                 cell_y = header & BYTE_MASK;
                 while (record != end) {
                     HOOK_BEGIN_FIELD_MODEL(record);
-                    DECOMP_WS_DRAW_RECORD(record, cell_x, cell_y, index, col_offset);
+                    VIEWPORT_DRAW_RECORD(record, cell_x, cell_y, index, col_offset);
                     HOOK_END_FIELD_DRAW();
                     record += record[2] * 4;
                 }
@@ -489,7 +489,7 @@ MATCH void Area_DrawPartQuads(ScenePart* parts, s32 shift_x, s32 shift_y) {
         p    = &parts[n];
         prim = GFX_CURSOR(POLY_FT4);
         gte_stsxy2(&prim->x0);
-        if (DECOMP_WS_PART_VISIBLE_X(prim->x0, 0x63, 0x207U) && DECOMP_WS_PART_VISIBLE_Y(prim->y0, 0x95, 0x1C1U)) {
+        if (VIEWPORT_PART_VISIBLE_X(prim->x0, 0x63, 0x207U) && VIEWPORT_PART_VISIBLE_Y(prim->y0, 0x95, 0x1C1U)) {
             SetPolyFT4(prim);
             SetShadeTex(prim, 0);
             for (i = 1; i < 4; i++) {
@@ -537,7 +537,7 @@ MATCH void Area_DrawQuad(ScenePart* parts, s32 origin_x, s32 origin_y) {
             gte_rtps();
             prim = GFX_CURSOR(POLY_FT4);
             gte_stsxy(&prim->x0);
-            if (DECOMP_WS_PART_VISIBLE_X(prim->x0, 0x3B, 0x1B7) && DECOMP_WS_PART_VISIBLE_Y(prim->y0, 0x95, 0x1C1)) {
+            if (VIEWPORT_PART_VISIBLE_X(prim->x0, 0x3B, 0x1B7) && VIEWPORT_PART_VISIBLE_Y(prim->y0, 0x95, 0x1C1)) {
                 SetPolyFT4(prim);
                 SetShadeTex(prim, 0);
                 for (i = 1; i < 4; i++) {
@@ -627,8 +627,8 @@ MATCH void Area_DrawCellSpritePairs(u8* obj, s32 x, s32 y) {
     RotTransPers3(vector_2, vector_3, vector_0, (s32*)screen, (s32*)(screen + 2), (s32*)(screen + 4), &depth, &flag);
     /* FAKE: keeps the cell index in s4 and the primitive base in s5. */
     FAKE_USE(index);
-    if (DECOMP_WS_PART_VISIBLE_X(screen[0], 0x50, 0x1E1U) &&
-        DECOMP_WS_SPRITE_PAIR_VISIBLE_Y(g_ScratchPadScreen[3], g_ScratchPadScreen[1])) {
+    if (VIEWPORT_PART_VISIBLE_X(screen[0], 0x50, 0x1E1U) &&
+        VIEWPORT_SPRITE_PAIR_VISIBLE_Y(g_ScratchPadScreen[3], g_ScratchPadScreen[1])) {
         part = 0;
         if (part < g_SpriteCellPartCounts[index]) {
             scr = g_ScratchPadScreen;
@@ -771,7 +771,7 @@ MATCH void Area_DrawCellPlume(u8* record, s32 cell_x, s32 cell_y) {
         prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
-        jitter = DECOMP_WS_PLUME_JITTER(record, cell_x, cell_y, i);
+        jitter = VIEWPORT_PLUME_JITTER(record, cell_x, cell_y, i);
         swing  = abs(16 - (s32)((g_FrameCount & 0x1FFF) >> 8));
         step   = i * 32;
         step += 32;
