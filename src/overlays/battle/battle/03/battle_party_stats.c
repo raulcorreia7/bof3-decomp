@@ -15,14 +15,10 @@ MATCH s32 Battle_GivePartyExp(s32 exp_gain) {
         do {
             index = i & BYTE_MASK;
             if (HOOK_VALUE(HOOK_EXP_RECIPIENT, (bool)Battle_IsExpRecipient(index), index)) {
-                if ((g_SaveData.characters[Battle_GetCharacterSlot(g_Game.members[index].chr.character_id)].exp +
-                     exp_gain) <= HOOK_VALUE(HOOK_LIMIT_EXP, HOOK_CAP(exp, 9999999U)) - 1) {
-                    g_SaveData.characters[Battle_GetCharacterSlot(g_Game.members[index].chr.character_id)].exp +=
-                        exp_gain;
-                } else {
-                    g_SaveData.characters[Battle_GetCharacterSlot(g_Game.members[index].chr.character_id)].exp =
-                        HOOK_VALUE(HOOK_LIMIT_EXP, HOOK_CAP(exp, 9999999));
-                }
+                u32 limit = HOOK_VALUE(HOOK_LIMIT_EXP, HOOK_CAP(exp, 9999999U));
+                u8  slot  = Battle_GetCharacterSlot(g_Game.members[index].chr.character_id);
+
+                g_SaveData.characters[slot].exp = Seam_AddSatU32(g_SaveData.characters[slot].exp, exp_gain, limit);
             }
             i += 1u;
         } while ((i & BYTE_MASK) < g_Battle.party_count);

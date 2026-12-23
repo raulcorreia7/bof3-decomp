@@ -75,23 +75,30 @@
       do {                                                        \
           ((codes) + (y) * (width))[x] = (code);                  \
       } while (0)
-  #define Seam_CharSlotOrDefault(table, count, char_id)                 ((table)[(char_id)])
-  #define Seam_PartyActorIndexValid(index, limit)                       1
-  #define Seam_GuardPartyActorIndex(index, limit)                       ((void)0)
-  #define Seam_GetPartyActorSelection(table, count, index, fallback)    ((table)[(index)])
-  #define Seam_ClampHPChangeS16(raw_hp)                                 (raw_hp)
-  #define Seam_ClampHPMinusOneS16(raw_hp)                               ((raw_hp) - 1)
-  #define Seam_ClampRollHPDamage(raw_damage)                            (raw_damage)
-  #define Seam_ClampSpriteSlot(masked, party_slot)                      (masked)
-  #define Seam_IsDrainDeferred()                                        0
-  #define Seam_GuardPartyChangedOrdered(changed, allow, prev, cur, cnt) ((void)0)
+  #define Seam_CharSlotOrDefault(table, count, char_id)                           ((table)[(char_id)])
+  #define Seam_PartyActorIndexValid(index, limit)                                 1
+  #define Seam_GuardPartyActorIndex(index, limit)                                 ((void)0)
+  #define Seam_GetPartyActorSelection(table, count, index, fallback)              ((table)[(index)])
+  #define Seam_ClampHPChangeS16(raw_hp)                                           (raw_hp)
+  #define Seam_ClampHPMinusOneS16(raw_hp)                                         ((raw_hp) - 1)
+  #define Seam_ClampRollHPDamage(raw_damage)                                      (raw_damage)
+  #define Seam_ClampSpriteSlot(masked, party_slot)                                (masked)
+  #define Seam_IsDrainDeferred()                                                  0
+  #define Seam_GuardPartyChangedOrdered(changed, allow, previous, current, count) ((void)0)
+  #define Seam_SubClampU16(current, cost)                                         ((current) - (cost))
+  #define Seam_ClampNegHPChangeS16(max_hp)                                        (-(s16)(max_hp))
+  #define Seam_ClampSignedS16(value)                                              (value)
+  #define Seam_SubMulClampU32(zenny, price, count)                                ((zenny) - (price) * (count))
+  #define Seam_AddSatU32(current, delta, limit)                                   ((current) + (delta))
+  #define Seam_ScaleExpBar(exp, first, second, scale)            (((exp) - (first)) * (scale) / ((second) - (first)))
+  #define Seam_LevelGrowthInRange(step, level, count)            ((step) <= (level))
 
   /* --------------------------------------------------------------------------
    * 3. Control-Flow Safety Guards
    * -------------------------------------------------------------------------- */
-  #define Seam_ReturnIfZeroDepth(vz, out_xy)                            ((void)0)
-  #define Seam_ReturnIfZeroMoveTimer(timer, vel_z)                      ((void)0)
-  #define Seam_ReturnIfNullExamine(record, direction, saved_dir)        ((void)0)
+  #define Seam_ReturnIfZeroDepth(vz, out_xy)                     ((void)0)
+  #define Seam_ReturnIfZeroMoveTimer(timer, vel_z)               ((void)0)
+  #define Seam_ReturnIfNullExamine(record, direction, saved_dir) ((void)0)
   #define Seam_GuardNullExamineAction(record, msg_id, request, req_val, step, set_step, request_message) ((void)0)
   #define Seam_GuardFadeStep(step, limit, fade_slot, fade_count, matches_owner, free_fade, flags, mask, mode, \
                              saved_mode, step_out, reset_step)                                                \
@@ -224,6 +231,63 @@ SEAM_HELPER static inline int Seam_HasOrderedPartyDiff(s32 allow, const u8* prev
         }
     }
     return 0;
+}
+
+SEAM_HELPER static inline u16 Seam_SubClampU16Safe(u32 current, u32 cost) {
+    return cost >= current ? 0u : (u16)(current - cost);
+}
+
+SEAM_HELPER static inline s16 Seam_ClampNegHPChangeS16Safe(u32 max_hp) {
+    if (max_hp == 0u || max_hp == 0xFFFFu) {
+        return 0;
+    }
+    return max_hp > 32767u ? -32767 : -(s16)max_hp;
+}
+
+SEAM_HELPER static inline s16 Seam_ClampSignedS16Safe(s32 value) {
+    if (value > 32767) {
+        return 32767;
+    }
+    if (value < -32767) {
+        return -32767;
+    }
+    return (s16)value;
+}
+
+SEAM_HELPER static inline u32 Seam_SubMulClampU32Safe(u32 zenny, u32 price, u32 count) {
+    u64 cost = (u64)price * (u64)count;
+
+    if (cost >= (u64)zenny) {
+        return 0u;
+    }
+    return (u32)((u64)zenny - cost);
+}
+
+SEAM_HELPER static inline u32 Seam_AddSatU32Safe(u32 current, s32 delta, u32 limit) {
+    s64 total = (s64)current + (s64)delta;
+
+    if (total <= 0) {
+        return 0u;
+    }
+    if ((u64)total > (u64)limit) {
+        return limit;
+    }
+    return (u32)total;
+}
+
+SEAM_HELPER static inline u32 Seam_ScaleExpBarSafe(u32 exp, u32 first, u32 second, u32 scale) {
+    u64 span;
+    u64 progress;
+
+    if (second <= first || exp <= first) {
+        return 0u;
+    }
+    if (exp >= second) {
+        return scale;
+    }
+    span     = (u64)second - (u64)first;
+    progress = (u64)exp - (u64)first;
+    return (u32)((progress * (u64)scale) / span);
 }
 
 SEAM_HELPER static inline int Seam_IsHeightHalfCellOob(s32 x, s32 y, s32 whole_x, s32 whole_y, s32 width, s32 height) {
@@ -368,6 +432,14 @@ SEAM_HELPER static inline u32 Seam_ClampTurnRampSlotU32(u32 slot, u32 count) {
               (changed) = 1;                                                       \
           }                                                                        \
       } while (0)
+  #define Seam_SubClampU16(current, cost)          Seam_SubClampU16Safe((u32)(current), (u32)(cost))
+  #define Seam_ClampNegHPChangeS16(max_hp)         Seam_ClampNegHPChangeS16Safe((u32)(max_hp))
+  #define Seam_ClampSignedS16(value)               Seam_ClampSignedS16Safe((s32)(value))
+  #define Seam_SubMulClampU32(zenny, price, count) Seam_SubMulClampU32Safe((u32)(zenny), (u32)(price), (u32)(count))
+  #define Seam_AddSatU32(current, delta, limit)    Seam_AddSatU32Safe((u32)(current), (s32)(delta), (u32)(limit))
+  #define Seam_ScaleExpBar(exp, first, second, scale)                             \
+      Seam_ScaleExpBarSafe((u32)(exp), (u32)(first), (u32)(second), (u32)(scale))
+  #define Seam_LevelGrowthInRange(step, level, count) ((u32)(step) <= (u32)(level) && (u32)(step) < (u32)(count))
 
 /* ============================================================================
  * 3. Control-Flow Safety Guards

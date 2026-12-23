@@ -347,7 +347,7 @@ MATCH void Battle_HealFullHP(void) {
     ctx = (BattleTargetSelection*)&g_Battle.target;
     sel = ctx->sel;
     if (BATTLER_IS_PLAYER(sel)) {
-        g_Battle.target_record->hp_change = -g_Game.members[sel].chr.stats.max_hp;
+        g_Battle.target_record->hp_change = Seam_ClampNegHPChangeS16(g_Game.members[sel].chr.stats.max_hp);
     } else {
         value = ENEMY_COMBATANT(sel).stats.max_hp;
         if (value == 0xFFFFu) {
@@ -358,7 +358,7 @@ MATCH void Battle_HealFullHP(void) {
         /* Negation materialized first, matching the original's evaluation order. */
         /* FAKE: scheduler rows j-target/negu/tail need s64 temp;
          * plain/s32/s16/order/hi-lo ladders miss. */
-        negated = (g_Battle.target_record->hp_change = -value);
+        negated = (g_Battle.target_record->hp_change = Seam_ClampNegHPChangeS16(value));
     }
 }
 

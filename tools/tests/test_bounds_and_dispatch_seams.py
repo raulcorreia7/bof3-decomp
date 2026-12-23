@@ -149,6 +149,38 @@ int main(void) {
         Seam_GuardPartyChangedOrdered(changed, 1, prev, swapped, 3);
         assert(changed == 1);
     }
+    /* Underflow/overflow hardening seams. */
+    assert(Seam_SubClampU16(10, 4) == 6);
+    assert(Seam_SubClampU16(4, 10) == 0);
+    assert(Seam_SubClampU16(0, 1) == 0);
+
+    assert(Seam_ClampNegHPChangeS16(0) == 0);
+    assert(Seam_ClampNegHPChangeS16(0xFFFFu) == 0);
+    assert(Seam_ClampNegHPChangeS16(40000u) == -32767);
+    assert(Seam_ClampNegHPChangeS16(1200u) == -1200);
+
+    assert(Seam_ClampSignedS16(40000) == 32767);
+    assert(Seam_ClampSignedS16(-40000) == -32767);
+    assert(Seam_ClampSignedS16(-123) == -123);
+
+    assert(Seam_SubMulClampU32(1000u, 250u, 3u) == 250u);
+    assert(Seam_SubMulClampU32(1000u, 500u, 3u) == 0u);
+    assert(Seam_SubMulClampU32(1000u, 0x10000000u, 32u) == 0u);
+
+    assert(Seam_AddSatU32(100u, 50, 999u) == 150u);
+    assert(Seam_AddSatU32(0xFFFFFF00u, 1000, 9999999u) == 9999999u);
+    assert(Seam_AddSatU32(100u, -200, 999u) == 0u);
+    assert(Seam_AddSatU32(0xFFFFFFFFu, 100, 0xFFFFFFFFu) == 0xFFFFFFFFu);
+
+    assert(Seam_ScaleExpBar(50u, 100u, 200u, 57u) == 0u);
+    assert(Seam_ScaleExpBar(250u, 100u, 200u, 57u) == 57u);
+    assert(Seam_ScaleExpBar(150u, 200u, 200u, 57u) == 0u);
+    assert(Seam_ScaleExpBar(150u, 100u, 200u, 57u) == 28u);
+    assert(Seam_ScaleExpBar(0x80000000u, 0x10000000u, 0xF0000000u, 57u) == 28u);
+
+    assert(Seam_LevelGrowthInRange(0, 98, 99) == 1);
+    assert(Seam_LevelGrowthInRange(98, 255, 99) == 1);
+    assert(Seam_LevelGrowthInRange(99, 255, 99) == 0);
     return 0;
 }
 """
@@ -281,3 +313,47 @@ def test_area_sources_use_composable_seams() -> None:
         encoding="utf-8"
     )
     assert "Seam_CharSlotOrDefault(g_CharSlot, CHAR_ID_SLOT_COUNT," in menu_party
+
+    battle_party = (ROOT / "src/overlays/battle/battle/03/battle_party.c").read_text(
+        encoding="utf-8"
+    )
+    assert "Seam_SubClampU16(work->chr.ap, g_Battle.ap_cost)" in battle_party
+
+    battle_dmg_c = (ROOT / "src/overlays/battle/battle/03/battle_damage.c").read_text(
+        encoding="utf-8"
+    )
+    assert "Seam_ClampSignedS16(damage)" in battle_dmg_c
+    assert "Seam_ClampSignedS16(-damage)" in battle_dmg
+
+    shop = (ROOT / "src/overlays/menu/shop/00/shop.c").read_text(encoding="utf-8")
+    assert "Seam_SubMulClampU32(*zenny, g_ShopItemPrice, g_ShopItemCount)" in shop
+
+    exp_give = (ROOT / "src/overlays/battle/battle/03/battle_party_stats.c").read_text(
+        encoding="utf-8"
+    )
+    assert "Seam_AddSatU32(" in exp_give
+
+    zenny_add = (ROOT / "src/engine/party/party/party_zenny.c").read_text(
+        encoding="utf-8"
+    )
+    assert "Seam_AddSatU32(" in zenny_add
+
+    exp_line = (
+        ROOT / "src/overlays/menu/shared/Menu_DrawCommandWindows.inc.c"
+    ).read_text(encoding="utf-8")
+    assert "Seam_ScaleExpBar(exp, first, second, 57)" in exp_line
+
+    exp_prog = (ROOT / "src/overlays/menu/shared/Char_GetExpProgress.inc.c").read_text(
+        encoding="utf-8"
+    )
+    assert "Seam_ScaleExpBar(exp, first, second, 0x18)" in exp_prog
+
+    master_w = (ROOT / "src/overlays/menu/sisyou/00/master_windows.c").read_text(
+        encoding="utf-8"
+    )
+    assert "Seam_ScaleExpBar(exp, level_exp, next_exp, 57)" in master_w
+
+    levelup = (ROOT / "src/overlays/battle/batl_end/00/battle_levelup.c").read_text(
+        encoding="utf-8"
+    )
+    assert "Seam_LevelGrowthInRange(" in levelup

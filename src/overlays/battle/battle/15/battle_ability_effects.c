@@ -657,7 +657,7 @@ MATCH void Battle_CastKyrie(void) {
         if (BATTLER_IS_PLAYER(battler)) {
             g_Battle.target_record->hp_change = g_Game.members[battler].chr.hp;
         } else {
-            g_Battle.target_record->hp_change = ENEMY_COMBATANT(battler).hp;
+            g_Battle.target_record->hp_change = Seam_ClampHPChangeS16(ENEMY_COMBATANT(battler).hp);
         }
     }
 }
@@ -731,7 +731,7 @@ MATCH void Battle_UseMandrake(void) {
             Battle_RescaleStats(i);
         }
         member_chr                        = &g_Game.members[g_Battle.target].chr;
-        g_Battle.target_record->hp_change = -(s16)member_chr->stats.max_hp;
+        g_Battle.target_record->hp_change = Seam_ClampNegHPChangeS16(member_chr->stats.max_hp);
     }
 }
 

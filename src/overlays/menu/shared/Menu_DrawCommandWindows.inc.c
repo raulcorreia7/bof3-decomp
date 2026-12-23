@@ -14,7 +14,7 @@ MATCH void Menu_DrawExperienceLine(u16 x, u16 y, u8 type, u8 level, u32 exp) {
     first  = Char_GetExpForLevel(type, level);
     second = Char_GetExpForLevel(type, (u8)(level + 1));
     if (second != first) {
-        line->x1 = x + (exp - first) * 57 / (second - first);
+        line->x1 = x + Seam_ScaleExpBar(exp, first, second, 57);
     } else {
         line->x1 = x0;
     }

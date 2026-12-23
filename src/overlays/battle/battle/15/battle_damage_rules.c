@@ -65,7 +65,7 @@ MATCH s16 Battle_RollActionDamage(u8 unused, u8 battler_index, u16 base_value, u
         }
     }
 
-    return damage;
+    return Seam_ClampSignedS16(damage);
 }
 
 /* func_800A2AE0 */
@@ -234,7 +234,7 @@ MATCH s32 Battle_CalcHeal(u8 unused, u8 battler_index) {
 
     damage = (damage * g_BattleHealRates[resistance]) / 10000;
     damage = HOOK_VALUE(HOOK_HEAL_AMOUNT, damage, battler_index, g_Battle.action_id);
-    return (s16)-damage;
+    return Seam_ClampSignedS16(-damage);
 }
 
 /* Applies the status bits named by status_mask to one battler (players below 3,
