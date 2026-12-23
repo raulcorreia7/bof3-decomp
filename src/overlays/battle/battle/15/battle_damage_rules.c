@@ -451,7 +451,8 @@ MATCH void Battle_AddStatClamped(s16 delta, u8 stat_index) {
     /* FAKE: volatile-drop cell read. */
     record = (s8*)g_Battle.target_record + stat_index;
     stat   = record[0x14];
-    total  = stat + delta;
+    HOOK_ADJUST_STAT_CHANGE_DELTA(delta, g_Battle.active_battler, g_Battle.target);
+    total = stat + delta;
     if (total >= 51) {
         clamped = 0x32;
     } else if (total < -25) {
@@ -490,7 +491,7 @@ MATCH u8 Battle_RollElementHit(u8 battler_index, u8 selection_type, u16 input_ma
     if (temp == -1) {
         ret = 0;
     } else {
-        ret = (RANDOM_PERCENT()) >= ((threshold * rate * temp) / 10000);
+        HOOK_STATUS_HIT_CHECK(ret, (threshold * rate * temp) / 10000, battler_index, selection_type);
     }
     return ret;
 }
@@ -520,7 +521,7 @@ MATCH u8 Battle_RollStatusHit(u8 battler_index, u8 selection_type) {
     if (temp == -1) {
         ret = 0;
     } else {
-        ret = (RANDOM_PERCENT()) >= ((threshold * rate * temp) / 10000);
+        HOOK_STATUS_HIT_CHECK(ret, (threshold * rate * temp) / 10000, battler_index, selection_type);
     }
     return HOOK_VALUE(HOOK_STATUS_HIT, ret, battler_index, selection_type);
 }

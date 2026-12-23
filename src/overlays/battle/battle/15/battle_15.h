@@ -1256,7 +1256,7 @@ static inline u8 Battle_RollHitForSelection(u8 selection_type, s16 (*hit_rate)(u
     if (temp == -1) {
         ret = 0;
     } else {
-        ret = (RANDOM_PERCENT()) >= ((threshold * rate * temp) / 10000);
+        HOOK_STATUS_HIT_CHECK(ret, (threshold * rate * temp) / 10000, g_Battle.active_battler, selection_type);
     }
     return ret;
 }

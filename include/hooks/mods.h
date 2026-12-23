@@ -704,6 +704,11 @@ SEAM_HELPER static inline u32 Hook_MinU32(u32 a, u32 b) {
       add_call;                                      \
       (slot_lvalue) = 0
   #define HOOK_IMMUNITY_OWNER_PTR(current, member) ((u8*)(current))
+  #define HOOK_REVIVE_IF(base, attacker, target, body)       \
+      if ((RANDOM_MASK(3) != 0) && (((base) & 0x4000) != 0)) \
+      body
+  #define HOOK_ADJUST_STAT_CHANGE_DELTA(delta, attacker, target)    ((void)0)
+  #define HOOK_STATUS_HIT_CHECK(ret_out, hit_pct, attacker, target) (ret_out) = (RANDOM_PERCENT()) >= (hit_pct)
 #else
   #define HOOK_SELECT(matching_expr, host_expr) (host_expr)
 
@@ -892,6 +897,27 @@ SEAM_HELPER static inline void Hook_ShopClampBuyCount(s32 held, s32 stack_cap, u
       } while (0)
   #define HOOK_IMMUNITY_OWNER_PTR(current, member)                                 \
       (HOOK_FIX(HOOK_FIX_STATUS_IMMUNITY_OWNER) ? (u8*)&(member) : (u8*)(current))
+
+  #define HOOK_REVIVE_IF(base, attacker, target, body)                                                        \
+      do {                                                                                                    \
+          s32 hook_pct_ = (s32)HOOK_VALUE(HOOK_HIT_CHANCE, 75, (attacker), (target), 2);                      \
+          s32 hook_hit_ = (hook_pct_ >= 100) ? 1 : ((hook_pct_ <= 0) ? 0 : ((RANDOM_PERCENT()) < hook_pct_)); \
+          if (hook_hit_ && (((base) & 0x4000) != 0))                                                          \
+              body                                                                                            \
+      } while (0)
+  #define HOOK_ADJUST_STAT_CHANGE_DELTA(delta, attacker, target)                     \
+      ((delta) = (s16)HOOK_VALUE(HOOK_HIT_CHANCE, (delta), (attacker), (target), 4))
+  #define HOOK_STATUS_HIT_CHECK(ret_out, hit_pct, attacker, target)                             \
+      do {                                                                                      \
+          s32 hook_pct_ = (s32)HOOK_VALUE(HOOK_HIT_CHANCE, (hit_pct), (attacker), (target), 3); \
+          if (hook_pct_ >= 100) {                                                               \
+              (ret_out) = 0;                                                                    \
+          } else if (hook_pct_ <= 0) {                                                          \
+              (ret_out) = 1;                                                                    \
+          } else {                                                                              \
+              (ret_out) = (RANDOM_PERCENT()) >= hook_pct_;                                      \
+          }                                                                                     \
+      } while (0)
 #endif
 
 /* Function-level interception: returns early with handler's result when active.
