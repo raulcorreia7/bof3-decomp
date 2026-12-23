@@ -472,9 +472,8 @@ MATCH static void Menu_StartSyncPartyChange(void) {
     }
     if (count != 0)
         g_MenuPartyChanged = 1;
-    if (SEAM_EXPR(0, HOOK_CAN_CHANGE_PARTY_CHECK(0, g_GameArea.area_id) &&
-                         Seam_BytesDiffer(s_PartyCharacterIds[0], g_SaveData.party.order[PARTY_ORDER_FIELD],
-                                          PARTY_SLOT_COUNT))) {
+    if (Seam_OrderChanged(HOOK_CAN_CHANGE_PARTY_CHECK(0, g_GameArea.area_id), s_PartyCharacterIds[0],
+                          g_SaveData.party.order[PARTY_ORDER_FIELD], PARTY_SLOT_COUNT)) {
         g_MenuPartyChanged = 1;
     }
     for (i = 0; i < PARTY_SLOT_COUNT; i++) {

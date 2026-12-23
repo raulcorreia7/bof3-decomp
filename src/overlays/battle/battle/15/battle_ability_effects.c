@@ -734,7 +734,7 @@ MATCH void Battle_UseMandrake(void) {
         }
         member_chr = &g_Game.members[g_Battle.target].chr;
         g_Battle.target_record->hp_change =
-            SEAM_EXPR(-(s16)member_chr->stats.max_hp, -Seam_UnsignedToS16(member_chr->stats.max_hp));
+            SEAM_EXPR(-(s16)member_chr->stats.max_hp, Seam_NegUnsignedToS16(member_chr->stats.max_hp));
     }
 }
 

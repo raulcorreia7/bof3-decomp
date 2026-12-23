@@ -131,12 +131,12 @@ int main(void) {
     assert(Seam_ClampS16(50000, 0, 32767) == 32767);
     assert(Seam_ClampS16(1234, 0, 32767) == 1234);
 
-    /* Generic index fallback and delegated wrappers. */
-    assert(Seam_IndexOrFallback(0, 3, Seam_IndexOrFallback(2, 3, 0)) == 0);
-    assert(Seam_IndexOrFallback(2, 3, Seam_IndexOrFallback(0, 3, 0)) == 2);
-    assert(Seam_IndexOrFallback(3, 3, Seam_IndexOrFallback(1, 3, 0)) == 1);
-    assert(Seam_IndexOrFallback(3, 3, Seam_IndexOrFallback(9, 3, 0)) == 0);
-    assert(Seam_IndexOrFallback(-1, 3, Seam_IndexOrFallback(2, 3, 0)) == 2);
+    /* Generic index fallback, sprite slot facade, and delegated wrappers. */
+    assert(Seam_PartySpriteSlot(0, 2) == 0);
+    assert(Seam_PartySpriteSlot(2, 0) == 2);
+    assert(Seam_PartySpriteSlot(3, 1) == 1);
+    assert(Seam_PartySpriteSlot(3, 9) == 0);
+    assert(Seam_PartySpriteSlot(-1, 2) == 2);
     assert(Seam_WorldMapRegionIndex(2, 4) == 2u);
     assert(Seam_WorldMapRegionIndex(9, 4) == 0u);
     assert(Seam_PartyActorSlot(2, 3) == 2);
@@ -145,7 +145,8 @@ int main(void) {
     assert(Seam_TurnRampSlot(9, 4) == 3);
     assert(Seam_TurnRampSlotU32(9u, 4u) == 3u);
 
-    /* Byte slice diff helper. */
+    /* Deferred drain and order-changed facades. */
+    assert(Seam_DeferDrainApply() == 1);
     {
         u8 prev[3] = {0, 1, 2};
         u8 same[3] = {0, 1, 2};
@@ -154,6 +155,9 @@ int main(void) {
         assert(Seam_BytesDiffer(prev, NULL, 3) == 0);
         assert(Seam_BytesDiffer(prev, same, 3) == 0);
         assert(Seam_BytesDiffer(prev, swapped, 3) == 1);
+        assert(Seam_OrderChanged(0, prev, swapped, 3) == 0);
+        assert(Seam_OrderChanged(1, prev, same, 3) == 0);
+        assert(Seam_OrderChanged(1, prev, swapped, 3) == 1);
     }
 
     /* Saturating arithmetic and ratio scaling primitives. */
@@ -170,10 +174,14 @@ int main(void) {
     assert(Seam_SubSatU32(1000u, Seam_MulSatU32(0x10000000u, 32u)) == 0u);
     assert(Seam_SubSatU32(0xFFFFFFFFu, Seam_MulSatU32(0x10000000u, 32u)) == 0u);
 
-    assert((s16)(-Seam_UnsignedToS16(0)) == 0);
-    assert((s16)(-Seam_UnsignedToS16(0xFFFFu)) == 0);
-    assert((s16)(-Seam_UnsignedToS16(40000u)) == -32767);
-    assert((s16)(-Seam_UnsignedToS16(1200u)) == -1200);
+    assert(Seam_NegUnsignedToS16(0) == 0);
+    assert(Seam_NegUnsignedToS16(0xFFFFu) == 0);
+    assert(Seam_NegUnsignedToS16(40000u) == -32767);
+    assert(Seam_NegUnsignedToS16(1200u) == -1200);
+
+    assert(Seam_LoopInBounds(0, 98, 99) == 1);
+    assert(Seam_LoopInBounds(98, 255, 99) == 1);
+    assert(Seam_LoopInBounds(99, 255, 99) == 0);
 
     assert(Seam_ClampS16(40000, -32767, 32767) == 32767);
     assert(Seam_ClampS16(-40000, -32767, 32767) == -32767);
@@ -284,7 +292,8 @@ def test_area_sources_use_composable_seams() -> None:
         "SYS_DISPATCH_CHECKED(g_BattleItemEffects, BATTLE_ITEM_EFFECT_COUNT, effect)"
         in battle_items
     )
-    assert "SEAM_EXPR(0, 1)" in battle_items
+    assert "Seam_DeferDrainApply()" in battle_items
+    assert "Seam_NegUnsignedToS16(" in battle_items
 
     battle_dmg = (
         ROOT / "src/overlays/battle/battle/15/battle_damage_rules.c"
@@ -311,10 +320,7 @@ def test_area_sources_use_composable_seams() -> None:
     sprites = (ROOT / "src/engine/party/party/party_sprites.c").read_text(
         encoding="utf-8"
     )
-    assert (
-        "Seam_IndexOrFallback(index & BYTE_MASK, 3, Seam_IndexOrFallback(party_slot, 3, 0))"
-        in sprites
-    )
+    assert "Seam_PartySpriteSlot(index & BYTE_MASK, party_slot)" in sprites
     assert "Seam_ReadU8(g_CharSlot, CHAR_ID_SLOT_COUNT," in sprites
 
     area_h = (ROOT / "src/overlays/area/area.h").read_text(encoding="utf-8")
@@ -324,7 +330,7 @@ def test_area_sources_use_composable_seams() -> None:
     menu_start = (ROOT / "src/overlays/menu/start/08/menu_start.c").read_text(
         encoding="utf-8"
     )
-    assert "Seam_BytesDiffer(" in menu_start
+    assert "Seam_OrderChanged(" in menu_start
 
     menu_party = (ROOT / "src/overlays/menu/start/08/menu_start_party.c").read_text(
         encoding="utf-8"
@@ -376,4 +382,7 @@ def test_area_sources_use_composable_seams() -> None:
     levelup = (ROOT / "src/overlays/battle/batl_end/00/battle_levelup.c").read_text(
         encoding="utf-8"
     )
-    assert "Seam_InBounds(i, LEVEL_GROWTH_LEVEL_COUNT)" in levelup
+    assert (
+        "Seam_LoopInBounds(i, g_SaveData.characters[index].level, LEVEL_GROWTH_LEVEL_COUNT)"
+        in levelup
+    )

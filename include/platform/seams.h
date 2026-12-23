@@ -80,6 +80,11 @@
   #define Seam_AddSatU32(current, delta, limit)                  ((current) + (delta))
   #define Seam_LerpRatioU32(value, start, end, scale)            (((value) - (start)) * (scale) / ((end) - (start)))
   #define Seam_BytesDiffer(left, right, count)                   0
+  #define Seam_DeferDrainApply()                                 0
+  #define Seam_NegUnsignedToS16(value)                           (-(value))
+  #define Seam_LoopInBounds(step, upper, count)                  ((step) <= (upper))
+  #define Seam_PartySpriteSlot(index, slot)                      (index)
+  #define Seam_OrderChanged(allow, previous, current, count)     0
   #define Seam_PartyActorSlot(slot, count)                       slot
   #define Seam_TurnRampSlot(slot, count)                         slot
   #define Seam_TurnRampSlotU32(slot, count)                      slot
@@ -151,42 +156,44 @@ SEAM_HELPER static inline s32 Seam_ShlI32Value(s32 value, u32 shift) {
     return (s32)((u32)value << shift);
 }
 
-  #define Seam_InBounds(index, count)         ((u32)(index) < (u32)(count))
+SEAM_HELPER static inline int Seam_InBounds(u32 index, u32 count) {
+    return index < count;
+}
 
-SEAM_HELPER static inline u32 Seam_IndexOrFallbackValue(u32 index, u32 count, u32 fallback) {
+SEAM_HELPER static inline u32 Seam_IndexOrFallback(u32 index, u32 count, u32 fallback) {
     return Seam_InBounds(index, count) ? index : fallback;
 }
 
-SEAM_HELPER static inline u8 Seam_ReadU8Safe(const u8* table, u32 count, u32 index, u8 fallback) {
+SEAM_HELPER static inline u8 Seam_ReadU8(const u8* table, u32 count, u32 index, u8 fallback) {
     return table != NULL && Seam_InBounds(index, count) ? table[index] : fallback;
 }
 
-SEAM_HELPER static inline int Seam_CheckGridBounds(s32 x, s32 y, s32 width, s32 height) {
+SEAM_HELPER static inline int Seam_GridInBounds(s32 x, s32 y, s32 width, s32 height) {
     return width > 0 && height > 0 && x >= 0 && y >= 0 && x < width && y < height;
 }
 
 SEAM_HELPER static inline u16 Seam_ReadMapGridCell(const u16* grid, s32 x, s32 y, s32 width, s32 height) {
-    if (!Seam_CheckGridBounds(x, y, width, height)) {
+    if (!Seam_GridInBounds(x, y, width, height)) {
         return 0;
     }
     return grid[y * width + x];
 }
 
-SEAM_HELPER static inline u8 Seam_GridReadU8Safe(const u8* grid, s32 x, s32 y, s32 width, s32 height) {
-    if (grid == NULL || !Seam_CheckGridBounds(x, y, width, height)) {
+SEAM_HELPER static inline u8 Seam_GridReadU8(const u8* grid, s32 x, s32 y, s32 width, s32 height) {
+    if (grid == NULL || !Seam_GridInBounds(x, y, width, height)) {
         return 0u;
     }
     return grid[y * width + x];
 }
 
-SEAM_HELPER static inline void Seam_GridWriteU8Safe(u8* grid, s32 x, s32 y, s32 width, s32 height, u8 value) {
-    if (grid == NULL || !Seam_CheckGridBounds(x, y, width, height)) {
+SEAM_HELPER static inline void Seam_GridWriteU8(u8* grid, s32 x, s32 y, s32 width, s32 height, u8 value) {
+    if (grid == NULL || !Seam_GridInBounds(x, y, width, height)) {
         return;
     }
     grid[y * width + x] = value;
 }
 
-SEAM_HELPER static inline s16 Seam_ClampS16Safe(s32 value, s32 min_value, s32 max_value) {
+SEAM_HELPER static inline s16 Seam_ClampS16(s32 value, s32 min_value, s32 max_value) {
     if (value < min_value) {
         return (s16)min_value;
     }
@@ -196,28 +203,28 @@ SEAM_HELPER static inline s16 Seam_ClampS16Safe(s32 value, s32 min_value, s32 ma
     return (s16)value;
 }
 
-SEAM_HELPER static inline s16 Seam_UnsignedToS16Safe(u32 value) {
+SEAM_HELPER static inline s16 Seam_UnsignedToS16(u32 value) {
     if (value == 0xFFFFu || value == 0u) {
         return 0;
     }
     return value > 32767u ? 32767 : (s16)value;
 }
 
-SEAM_HELPER static inline u16 Seam_SubSatU16Safe(u32 left, u32 right) {
+SEAM_HELPER static inline u16 Seam_SubSatU16(u32 left, u32 right) {
     return right >= left ? 0u : (u16)(left - right);
 }
 
-SEAM_HELPER static inline u32 Seam_SubSatU32Safe(u32 left, u32 right) {
+SEAM_HELPER static inline u32 Seam_SubSatU32(u32 left, u32 right) {
     return right >= left ? 0u : (left - right);
 }
 
-SEAM_HELPER static inline u32 Seam_MulSatU32Safe(u32 left, u32 right) {
+SEAM_HELPER static inline u32 Seam_MulSatU32(u32 left, u32 right) {
     u64 product = (u64)left * (u64)right;
 
     return product > 0xFFFFFFFFu ? 0xFFFFFFFFu : (u32)product;
 }
 
-SEAM_HELPER static inline u32 Seam_AddSatU32Safe(u32 current, s32 delta, u32 limit) {
+SEAM_HELPER static inline u32 Seam_AddSatU32(u32 current, s32 delta, u32 limit) {
     s64 total = (s64)current + (s64)delta;
 
     if (total <= 0) {
@@ -229,7 +236,7 @@ SEAM_HELPER static inline u32 Seam_AddSatU32Safe(u32 current, s32 delta, u32 lim
     return (u32)total;
 }
 
-SEAM_HELPER static inline u32 Seam_LerpRatioU32Safe(u32 value, u32 start, u32 end, u32 scale) {
+SEAM_HELPER static inline u32 Seam_LerpRatioU32(u32 value, u32 start, u32 end, u32 scale) {
     u64 span;
     u64 progress;
 
@@ -244,7 +251,7 @@ SEAM_HELPER static inline u32 Seam_LerpRatioU32Safe(u32 value, u32 start, u32 en
     return (u32)((progress * (u64)scale) / span);
 }
 
-SEAM_HELPER static inline int Seam_BytesDifferSafe(const u8* left, const u8* right, u32 count) {
+SEAM_HELPER static inline int Seam_BytesDiffer(const u8* left, const u8* right, u32 count) {
     u32 i;
 
     if (left == NULL || right == NULL) {
@@ -256,6 +263,29 @@ SEAM_HELPER static inline int Seam_BytesDifferSafe(const u8* left, const u8* rig
         }
     }
     return 0;
+}
+
+/* --------------------------------------------------------------------------
+ * Named Facades (typed inline aliases over generic primitives)
+ * -------------------------------------------------------------------------- */
+SEAM_HELPER static inline int Seam_DeferDrainApply(void) {
+    return 1;
+}
+
+SEAM_HELPER static inline s16 Seam_NegUnsignedToS16(u32 value) {
+    return (s16)(-Seam_UnsignedToS16(value));
+}
+
+SEAM_HELPER static inline int Seam_LoopInBounds(u32 step, u32 upper, u32 count) {
+    return step <= upper && Seam_InBounds(step, count);
+}
+
+SEAM_HELPER static inline u32 Seam_PartySpriteSlot(u32 index, u32 slot) {
+    return Seam_IndexOrFallback(index, 3u, Seam_IndexOrFallback(slot, 3u, 0u));
+}
+
+SEAM_HELPER static inline int Seam_OrderChanged(s32 allow, const u8* previous, const u8* current, u32 count) {
+    return allow != 0 && Seam_BytesDiffer(previous, current, count);
 }
 
 SEAM_HELPER static inline int Seam_IsHeightHalfCellOob(s32 x, s32 y, s32 whole_x, s32 whole_y, s32 width, s32 height) {
@@ -354,35 +384,17 @@ SEAM_HELPER static inline void Seam_ClampU8Value(u8* value, u8 max_value) {
 }
 
 SEAM_HELPER static inline s32 Seam_ClampPartyActorSlot(s32 slot, s32 count) {
-    return (s32)Seam_IndexOrFallbackValue((u32)slot, (u32)count, 0u);
+    return (s32)Seam_IndexOrFallback((u32)slot, (u32)count, 0u);
 }
 
 SEAM_HELPER static inline s32 Seam_ClampTurnRampSlot(s32 slot, s32 count) {
-    return (s32)Seam_IndexOrFallbackValue((u32)slot, (u32)count, (u32)(count - 1));
+    return (s32)Seam_IndexOrFallback((u32)slot, (u32)count, (u32)(count - 1));
 }
 
 SEAM_HELPER static inline u32 Seam_ClampTurnRampSlotU32(u32 slot, u32 count) {
-    return Seam_IndexOrFallbackValue(slot, count, count - 1u);
+    return Seam_IndexOrFallback(slot, count, count - 1u);
 }
 
-  #define Seam_IndexOrFallback(index, count, fallback)                       \
-      Seam_IndexOrFallbackValue((u32)(index), (u32)(count), (u32)(fallback))
-  #define Seam_ReadU8(table, count, index, fallback)                       \
-      Seam_ReadU8Safe((table), (u32)(count), (u32)(index), (u8)(fallback))
-  #define Seam_GridInBounds(x, y, width, height) Seam_CheckGridBounds((s32)(x), (s32)(y), (s32)(width), (s32)(height))
-  #define Seam_GridReadU8(grid, x, y, width, height)                               \
-      Seam_GridReadU8Safe((grid), (s32)(x), (s32)(y), (s32)(width), (s32)(height))
-  #define Seam_GridWriteU8(grid, x, y, width, height, value)                                     \
-      Seam_GridWriteU8Safe((grid), (s32)(x), (s32)(y), (s32)(width), (s32)(height), (u8)(value))
-  #define Seam_ClampS16(value, min_value, max_value) Seam_ClampS16Safe((s32)(value), (s32)(min_value), (s32)(max_value))
-  #define Seam_UnsignedToS16(value)                  Seam_UnsignedToS16Safe((u32)(value))
-  #define Seam_SubSatU16(left, right)                Seam_SubSatU16Safe((u32)(left), (u32)(right))
-  #define Seam_SubSatU32(left, right)                Seam_SubSatU32Safe((u32)(left), (u32)(right))
-  #define Seam_MulSatU32(left, right)                Seam_MulSatU32Safe((u32)(left), (u32)(right))
-  #define Seam_AddSatU32(current, delta, limit)      Seam_AddSatU32Safe((u32)(current), (s32)(delta), (u32)(limit))
-  #define Seam_LerpRatioU32(value, start, end, scale)                             \
-      Seam_LerpRatioU32Safe((u32)(value), (u32)(start), (u32)(end), (u32)(scale))
-  #define Seam_BytesDiffer(left, right, count)                  Seam_BytesDifferSafe((left), (right), (u32)(count))
   #define Seam_ClearHighLowGuesses(i, ptr, guesses, count, end) Seam_ZeroBytesAndEnd((guesses), (count), (end))
   #define Seam_ClampU8(value, max_value)                        Seam_ClampU8Value((value), (max_value))
   #define Seam_PartyActorSlot(slot, count)                      Seam_ClampPartyActorSlot((slot), (count))

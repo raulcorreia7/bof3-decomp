@@ -35,7 +35,7 @@ found:
     GFX_PaletteFreeFadeTarget(SELF(void));
 
     first                       = SELF(Actor);
-    masked                      = Seam_IndexOrFallback(index & BYTE_MASK, 3, Seam_IndexOrFallback(party_slot, 3, 0));
+    masked                      = Seam_PartySpriteSlot(index & BYTE_MASK, party_slot);
     first->script_section       = masked;
     value                       = (&MEM_PTR(CharacterSprites, CHARACTER_SPRITES_BASE)->section_offset[0])[masked];
     first->active_flags         = 1;
