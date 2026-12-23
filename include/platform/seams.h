@@ -75,17 +75,23 @@
       do {                                                        \
           ((codes) + (y) * (width))[x] = (code);                  \
       } while (0)
-  #define Seam_CharSlotOrDefault(table, count, char_id)              ((table)[(char_id)])
-  #define Seam_PartyActorIndexValid(index, limit)                    1
-  #define Seam_GuardPartyActorIndex(index, limit)                    ((void)0)
-  #define Seam_GetPartyActorSelection(table, count, index, fallback) ((table)[(index)])
+  #define Seam_CharSlotOrDefault(table, count, char_id)                 ((table)[(char_id)])
+  #define Seam_PartyActorIndexValid(index, limit)                       1
+  #define Seam_GuardPartyActorIndex(index, limit)                       ((void)0)
+  #define Seam_GetPartyActorSelection(table, count, index, fallback)    ((table)[(index)])
+  #define Seam_ClampHpChangeS16(raw_hp)                                 (raw_hp)
+  #define Seam_ClampHpMinusOneS16(raw_hp)                               ((raw_hp) - 1)
+  #define Seam_ClampRollHpDamage(raw_damage)                            (raw_damage)
+  #define Seam_ClampSpriteSlot(masked, party_slot)                      (masked)
+  #define Seam_IsDrainDeferred()                                        0
+  #define Seam_GuardPartyChangedOrdered(changed, allow, prev, cur, cnt) ((void)0)
 
   /* --------------------------------------------------------------------------
    * 3. Control-Flow Safety Guards
    * -------------------------------------------------------------------------- */
-  #define Seam_ReturnIfZeroDepth(vz, out_xy)                         ((void)0)
-  #define Seam_ReturnIfZeroMoveTimer(timer, vel_z)                   ((void)0)
-  #define Seam_ReturnIfNullExamine(record, direction, saved_dir)     ((void)0)
+  #define Seam_ReturnIfZeroDepth(vz, out_xy)                            ((void)0)
+  #define Seam_ReturnIfZeroMoveTimer(timer, vel_z)                      ((void)0)
+  #define Seam_ReturnIfNullExamine(record, direction, saved_dir)        ((void)0)
   #define Seam_GuardNullExamineAction(record, msg_id, request, req_val, step, set_step, request_message) ((void)0)
   #define Seam_GuardFadeStep(step, limit, fade_slot, fade_count, matches_owner, free_fade, flags, mask, mode, \
                              saved_mode, step_out, reset_step)                                                \
@@ -175,6 +181,49 @@ SEAM_HELPER static inline u8 Seam_GetCharSlotSafe(const u8* table, u32 count, u3
 
 SEAM_HELPER static inline u8 Seam_PartyActorSelectionSafe(const u8* table, u32 count, u32 index, u8 fallback) {
     return table != NULL && index < count ? table[index] : fallback;
+}
+
+SEAM_HELPER static inline s16 Seam_ClampHpChangeS16Safe(u32 raw_hp) {
+    if (raw_hp == 0xFFFFu || raw_hp == 0u) {
+        return 0;
+    }
+    return raw_hp > 32767u ? 32767 : (s16)raw_hp;
+}
+
+SEAM_HELPER static inline s16 Seam_ClampHpMinusOneS16Safe(u32 raw_hp) {
+    if (raw_hp == 0xFFFFu || raw_hp <= 1u) {
+        return 0;
+    }
+    return raw_hp > 32768u ? 32767 : (s16)(raw_hp - 1u);
+}
+
+SEAM_HELPER static inline s16 Seam_ClampRollHpDamageSafe(s32 raw_damage) {
+    if (raw_damage <= 0) {
+        return 0;
+    }
+    return raw_damage > 32767 ? 32767 : (s16)raw_damage;
+}
+
+SEAM_HELPER static inline s32 Seam_ClampSpriteSlotSafe(s32 masked, s32 party_slot) {
+    if (masked >= 0 && masked < 3) {
+        return masked;
+    }
+    return party_slot >= 0 && party_slot < 3 ? party_slot : 0;
+}
+
+SEAM_HELPER static inline int Seam_HasOrderedPartyDiff(s32 allow, const u8* prev_order, const u8* cur_order,
+                                                       u32 count) {
+    u32 i;
+
+    if (allow == 0 || prev_order == NULL || cur_order == NULL) {
+        return 0;
+    }
+    for (i = 0u; i < count; i++) {
+        if (prev_order[i] != cur_order[i]) {
+            return 1;
+        }
+    }
+    return 0;
 }
 
 SEAM_HELPER static inline int Seam_IsHeightHalfCellOob(s32 x, s32 y, s32 whole_x, s32 whole_y, s32 width, s32 height) {
@@ -308,6 +357,17 @@ SEAM_HELPER static inline u32 Seam_ClampTurnRampSlotU32(u32 slot, u32 count) {
       } while (0)
   #define Seam_GetPartyActorSelection(table, count, index, fallback)                    \
       Seam_PartyActorSelectionSafe((table), (u32)(count), (u32)(index), (u8)(fallback))
+  #define Seam_ClampHpChangeS16(raw_hp)            Seam_ClampHpChangeS16Safe((u32)(raw_hp))
+  #define Seam_ClampHpMinusOneS16(raw_hp)          Seam_ClampHpMinusOneS16Safe((u32)(raw_hp))
+  #define Seam_ClampRollHpDamage(raw_damage)       Seam_ClampRollHpDamageSafe((s32)(raw_damage))
+  #define Seam_ClampSpriteSlot(masked, party_slot) Seam_ClampSpriteSlotSafe((s32)(masked), (s32)(party_slot))
+  #define Seam_IsDrainDeferred()                   1
+  #define Seam_GuardPartyChangedOrdered(changed, allow, prev, cur, cnt)            \
+      do {                                                                         \
+          if (Seam_HasOrderedPartyDiff((allow), (prev), (cur), (u32)(cnt)) != 0) { \
+              (changed) = 1;                                                       \
+          }                                                                        \
+      } while (0)
 
 /* ============================================================================
  * 3. Control-Flow Safety Guards

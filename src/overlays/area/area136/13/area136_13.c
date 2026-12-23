@@ -39,17 +39,17 @@ MATCH void Area_BoostCounterSetCellCode51(void) {
 
 /* func_801F2E50 */
 MATCH void Area_SpawnMember1Effect2(void) {
-    Area_ClaimPartyActor(1, g_AreaBoostCounterActorSelections, 2);
+    Area_ClaimPartyActor(1, g_AreaBoostCounterActorSelections, 12U, 2);
 }
 
 /* func_801F2ED0 */
 MATCH void Area_SpawnMember2Effect2(void) {
-    Area_ClaimPartyActor(2, g_AreaBoostCounterActorSelections, 2);
+    Area_ClaimPartyActor(2, g_AreaBoostCounterActorSelections, 12U, 2);
 }
 
 /* func_801F2F50 */
 MATCH void Area_SpawnMember1Effect1(void) {
-    Area_ClaimPartyActor(1, g_AreaBoostCounterActorSelections + 0xCu, 1);
+    Area_ClaimPartyActor(1, g_AreaBoostCounterActorSelections + 0xCu, 12U, 1);
 }
 
 /* func_801F2FD0 */
@@ -71,12 +71,12 @@ MATCH void Area_BoostCounterCheckRange(void) {
 
 /* func_801F3048 */
 MATCH void Area_SpawnMember1Effect3(void) {
-    Area_ClaimPartyActor(1, g_AreaBoostCounterActorSelections + 0xCu, 3);
+    Area_ClaimPartyActor(1, g_AreaBoostCounterActorSelections + 0xCu, 12U, 3);
 }
 
 /* func_801F30C8 */
 MATCH void Area_SpawnLeaderEffect1(void) {
-    Area_ClaimPartyActorForOrder(0, 1, g_AreaBoostCounterActorSelections + 0xCu, 1);
+    Area_ClaimPartyActorForOrder(0, 1, g_AreaBoostCounterActorSelections + 0xCu, 12U, 1);
 }
 
 /* Shared code, placed here for link order. */

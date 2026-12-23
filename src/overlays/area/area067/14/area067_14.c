@@ -581,42 +581,42 @@ MATCH void Area_SpawnPartySlot2Actor(void) {
 /* Area_ClaimPartySlot0Type3 */
 /* func_801F4124 */
 MATCH void Area_ClaimPartySlot0Type3(void) {
-    Area_ClaimPartyActor(0, g_AreaMaekyssGorgeType3MemberSpawns, 3);
+    Area_ClaimPartyActor(0, g_AreaMaekyssGorgeType3MemberSpawns, 8U, 3);
 }
 
 /* Area_ClaimPartySlot1Type3 */
 /* Area_ClaimPartySlot1Type3 */
 /* func_801F41A4 */
 MATCH void Area_ClaimPartySlot1Type3(void) {
-    Area_ClaimPartyActor(1, g_AreaMaekyssGorgeType3MemberSpawns, 3);
+    Area_ClaimPartyActor(1, g_AreaMaekyssGorgeType3MemberSpawns, 8U, 3);
 }
 
 /* Area_ClaimPartySlot2Type3 */
 /* Area_ClaimPartySlot2Type3 */
 /* func_801F4224 */
 MATCH void Area_ClaimPartySlot2Type3(void) {
-    Area_ClaimPartyActor(2, g_AreaMaekyssGorgeType3MemberSpawns, 3);
+    Area_ClaimPartyActor(2, g_AreaMaekyssGorgeType3MemberSpawns, 8U, 3);
 }
 
 /* Area_ClaimPartySlot0Type1 */
 /* Area_ClaimPartySlot0Type1 */
 /* func_801F42A4 */
 MATCH void Area_ClaimPartySlot0Type1(void) {
-    Area_ClaimPartyActor(0, g_AreaMaekyssGorgeType1MemberClaims, 1);
+    Area_ClaimPartyActor(0, g_AreaMaekyssGorgeType1MemberClaims, 8U, 1);
 }
 
 /* Area_ClaimPartySlot1Type1 */
 /* Area_ClaimPartySlot1Type1 */
 /* func_801F4324 */
 MATCH void Area_ClaimPartySlot1Type1(void) {
-    Area_ClaimPartyActor(1, g_AreaMaekyssGorgeType1MemberClaims, 1);
+    Area_ClaimPartyActor(1, g_AreaMaekyssGorgeType1MemberClaims, 8U, 1);
 }
 
 /* Area_ClaimPartySlot2Type1 */
 /* Area_ClaimPartySlot2Type1 */
 /* func_801F43A4 */
 MATCH void Area_ClaimPartySlot2Type1(void) {
-    Area_ClaimPartyActor(2, g_AreaMaekyssGorgeType1MemberClaims, 1);
+    Area_ClaimPartyActor(2, g_AreaMaekyssGorgeType1MemberClaims, 8U, 1);
 }
 
 /* func_801F4424 */
@@ -649,7 +649,7 @@ MATCH void Area_StopSequence(void) {
 /* Area_ClaimPartySlot0Type4 */
 /* func_801F449C */
 MATCH void Area_ClaimPartySlot0Type4(void) {
-    Area_ClaimPartyActor(0, g_AreaMaekyssGorgeType4MemberClaims, 4);
+    Area_ClaimPartyActor(0, g_AreaMaekyssGorgeType4MemberClaims, 12U, 4);
 }
 
 /* func_801F451C */

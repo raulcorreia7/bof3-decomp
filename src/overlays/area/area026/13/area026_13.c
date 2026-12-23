@@ -177,7 +177,7 @@ MATCH void Area_ResetCameraBGM(void) {
 
 /* func_801F32B8 */
 MATCH void Area_SpawnEmotionIcon(void) {
-    Area_ClaimPartyActor(0, s_AreaEmotionHeights, 1);
+    Area_ClaimPartyActor(0, s_AreaEmotionHeights, 4U, 1);
 }
 
 /* func_801F3338 */

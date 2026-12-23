@@ -315,21 +315,21 @@ MATCH static void Area_PlantCheckSlot2Rei(void) {
 /* Area_ClaimPartySlot0Type4 */
 /* func_801F3454 */
 MATCH static void Area_ClaimPartySlot0Type4(void) {
-    Area_ClaimPartyActor(0, g_AreaPlantActorSelections, 4);
+    Area_ClaimPartyActor(0, g_AreaPlantActorSelections, 12U, 4);
 }
 
 /* Area_ClaimPartySlot1Type4 */
 /* Area_ClaimPartySlot1Type4 */
 /* func_801F34D4 */
 MATCH static void Area_ClaimPartySlot1Type4(void) {
-    Area_ClaimPartyActor(1, g_AreaPlantActorSelections, 4);
+    Area_ClaimPartyActor(1, g_AreaPlantActorSelections, 12U, 4);
 }
 
 /* Area_ClaimPartySlot2Type4 */
 /* Area_ClaimPartySlot2Type4 */
 /* func_801F3554 */
 MATCH static void Area_ClaimPartySlot2Type4(void) {
-    Area_ClaimPartyActor(2, g_AreaPlantActorSelections, 4);
+    Area_ClaimPartyActor(2, g_AreaPlantActorSelections, 12U, 4);
 }
 
 /* func_801F35D4 */
@@ -381,7 +381,7 @@ MATCH static void Area_ResetCameraAlt(void) {
 /* Area_ClaimPartySlot2Type3 */
 /* func_801F376C */
 MATCH static void Area_ClaimPartySlot2Type3(void) {
-    Area_ClaimPartyActor(2, g_AreaPlantActorSelections, 3);
+    Area_ClaimPartyActor(2, g_AreaPlantActorSelections, 12U, 3);
 }
 
 /* func_801F37EC */

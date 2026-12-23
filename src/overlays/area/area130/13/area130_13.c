@@ -216,12 +216,12 @@ MATCH static void Area_AnswerParchConfirm(void) {
 
 /* func_801F363C */
 MATCH static void Area_ParchSpawnType4AtMember0(void) {
-    Area_ClaimPartyActor(0, g_AreaParchActorSelections, 4);
+    Area_ClaimPartyActor(0, g_AreaParchActorSelections, 12U, 4);
 }
 
 /* func_801F36BC */
 MATCH static void Area_ParchSpawnType3AtMember0(void) {
-    Area_ClaimPartyActor(0, (g_AreaParchActorSelections + 0xCu), 3);
+    Area_ClaimPartyActor(0, (g_AreaParchActorSelections + 0xCu), 12U, 3);
 }
 
 /* func_801F373C */
@@ -247,12 +247,12 @@ MATCH static void Area_PlayBGM(void) {
 
 /* func_801F37F0 */
 MATCH static void Area_ParchSpawnType3AtMember1(void) {
-    Area_ClaimPartyActor(1, (g_AreaParchActorSelections + 0xCu), 3);
+    Area_ClaimPartyActor(1, (g_AreaParchActorSelections + 0xCu), 12U, 3);
 }
 
 /* func_801F3870 */
 MATCH static void Area_ParchSpawnType3AtMember2(void) {
-    Area_ClaimPartyActor(2, g_AreaParchActorSelections + 0xCu, 3);
+    Area_ClaimPartyActor(2, g_AreaParchActorSelections + 0xCu, 12U, 3);
 }
 
 /* func_801F38F0 */
@@ -273,32 +273,32 @@ MATCH static void Area_ParchSpawnEffect78(void) {
 
 /* func_801F397C */
 MATCH static void Area_ParchSpawnType1AtMember1(void) {
-    Area_ClaimPartyActor(1, g_AreaParchActorSelections + 0xCu, 1);
+    Area_ClaimPartyActor(1, g_AreaParchActorSelections + 0xCu, 12U, 1);
 }
 
 /* func_801F39FC */
 MATCH static void Area_ParchSpawnType1AtMember2(void) {
-    Area_ClaimPartyActor(2, g_AreaParchActorSelections + 0xCu, 1);
+    Area_ClaimPartyActor(2, g_AreaParchActorSelections + 0xCu, 12U, 1);
 }
 
 /* func_801F3A7C */
 MATCH static void Area_ParchSpawnType4AtMember1(void) {
-    Area_ClaimPartyActor(1, g_AreaParchActorSelections + 0x18u, 4);
+    Area_ClaimPartyActor(1, g_AreaParchActorSelections + 0x18u, 12U, 4);
 }
 
 /* func_801F3AFC */
 MATCH static void Area_ParchSpawnType4AtMember2(void) {
-    Area_ClaimPartyActor(2, g_AreaParchActorSelections + 0x18u, 4);
+    Area_ClaimPartyActor(2, g_AreaParchActorSelections + 0x18u, 12U, 4);
 }
 
 /* func_801F3B7C */
 MATCH static void Area_ParchSpawnType5AtMember1(void) {
-    Area_ClaimPartyActor(1, g_AreaParchActorSelections + 0x18u, 5);
+    Area_ClaimPartyActor(1, g_AreaParchActorSelections + 0x18u, 12U, 5);
 }
 
 /* func_801F3BFC */
 MATCH static void Area_ParchSpawnType5AtMember2(void) {
-    Area_ClaimPartyActor(2, g_AreaParchActorSelections + 0x18u, 5);
+    Area_ClaimPartyActor(2, g_AreaParchActorSelections + 0x18u, 12U, 5);
 }
 
 /* func_801F3C7C */

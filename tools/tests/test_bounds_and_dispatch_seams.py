@@ -111,6 +111,44 @@ int main(void) {
     assert(DECOMP_WS_PROPORTIONAL_X(0x100) == 288);
     assert((DECOMP_WS_PROPORTIONAL_X(0x100) - s_ws_left) == 342);
     assert((s_ws_right - DECOMP_WS_PROPORTIONAL_X(0x100)) == 86);
+
+    /* s16 hp_change / sentinel clamping. */
+    assert(Seam_ClampHpChangeS16(0) == 0);
+    assert(Seam_ClampHpChangeS16(0xFFFFu) == 0);
+    assert(Seam_ClampHpChangeS16(40000u) == 32767);
+    assert(Seam_ClampHpChangeS16(18000u) == 18000);
+    assert(Seam_ClampHpMinusOneS16(0) == 0);
+    assert(Seam_ClampHpMinusOneS16(1) == 0);
+    assert(Seam_ClampHpMinusOneS16(0xFFFFu) == 0);
+    assert(Seam_ClampHpMinusOneS16(40000u) == 32767);
+    assert(Seam_ClampHpMinusOneS16(32768u) == 32767);
+    assert(Seam_ClampHpMinusOneS16(18001u) == 18000);
+    assert(Seam_ClampRollHpDamage(-5) == 0);
+    assert(Seam_ClampRollHpDamage(0) == 0);
+    assert(Seam_ClampRollHpDamage(50000) == 32767);
+    assert(Seam_ClampRollHpDamage(1234) == 1234);
+
+    /* Party_MemberLoadSprite section slot clamp. */
+    assert(Seam_ClampSpriteSlot(0, 2) == 0);
+    assert(Seam_ClampSpriteSlot(2, 0) == 2);
+    assert(Seam_ClampSpriteSlot(3, 1) == 1);
+    assert(Seam_ClampSpriteSlot(3, 9) == 0);
+    assert(Seam_ClampSpriteSlot(-1, 2) == 2);
+
+    /* Deferred drain flag and ordered party-change detection. */
+    assert(Seam_IsDrainDeferred() == 1);
+    {
+        u8 prev[3] = {0, 1, 2};
+        u8 same[3] = {0, 1, 2};
+        u8 swapped[3] = {1, 0, 2};
+        u8 changed = 0;
+        Seam_GuardPartyChangedOrdered(changed, 0, prev, swapped, 3);
+        assert(changed == 0);
+        Seam_GuardPartyChangedOrdered(changed, 1, prev, same, 3);
+        assert(changed == 0);
+        Seam_GuardPartyChangedOrdered(changed, 1, prev, swapped, 3);
+        assert(changed == 1);
+    }
     return 0;
 }
 """
@@ -206,3 +244,40 @@ def test_area_sources_use_composable_seams() -> None:
         "SYS_DISPATCH_CHECKED(g_BattleItemEffects, BATTLE_ITEM_EFFECT_COUNT, effect)"
         in battle_items
     )
+    assert "Seam_IsDrainDeferred()" in battle_items
+
+    battle_dmg = (
+        ROOT / "src/overlays/battle/battle/15/battle_damage_rules.c"
+    ).read_text(encoding="utf-8")
+    assert "Seam_ClampRollHpDamage(mod)" in battle_dmg
+
+    battle_ab = (
+        ROOT / "src/overlays/battle/battle/15/battle_ability_effects.c"
+    ).read_text(encoding="utf-8")
+    assert "Seam_ClampHpMinusOneS16(base)" in battle_ab
+    assert "Seam_ClampHpMinusOneS16(value)" in battle_ab
+
+    battle_re = (ROOT / "src/overlays/battle/battle/03/battle_round_end.c").read_text(
+        encoding="utf-8"
+    )
+    assert "Seam_ClampHpChangeS16(ENEMY_COMBATANT(slot).hp)" in battle_re
+
+    sprites = (ROOT / "src/engine/party/party/party_sprites.c").read_text(
+        encoding="utf-8"
+    )
+    assert "Seam_ClampSpriteSlot(index & BYTE_MASK, party_slot)" in sprites
+    assert "Seam_CharSlotOrDefault(g_CharSlot, CHAR_ID_SLOT_COUNT," in sprites
+
+    area_h = (ROOT / "src/overlays/area/area.h").read_text(encoding="utf-8")
+    assert "u32 table_count" in area_h
+    assert "Seam_GuardPartyActorIndex(index, table_count);" in area_h
+
+    menu_start = (ROOT / "src/overlays/menu/start/08/menu_start.c").read_text(
+        encoding="utf-8"
+    )
+    assert "Seam_GuardPartyChangedOrdered(" in menu_start
+
+    menu_party = (ROOT / "src/overlays/menu/start/08/menu_start_party.c").read_text(
+        encoding="utf-8"
+    )
+    assert "Seam_CharSlotOrDefault(g_CharSlot, CHAR_ID_SLOT_COUNT," in menu_party

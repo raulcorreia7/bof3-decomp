@@ -926,7 +926,7 @@ MATCH void Area_BlackShipShatterStep(void) {
 
 /* func_801F50B0 */
 MATCH void Area_BlackShipSpawnAtLeader(void) {
-    Area_ClaimPartyActorForOrder(0, 1, g_BlackShipEarlySpawnExits, 1);
+    Area_ClaimPartyActorForOrder(0, 1, g_BlackShipEarlySpawnExits, sizeof(g_BlackShipEarlySpawnExits), 1);
 }
 
 /* func_801F5130 */
