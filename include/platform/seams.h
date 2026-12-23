@@ -219,36 +219,79 @@ SEAM_HELPER static inline u32 Seam_SubSatU32(u32 left, u32 right) {
 }
 
 SEAM_HELPER static inline u32 Seam_MulSatU32(u32 left, u32 right) {
-    u64 product = (u64)left * (u64)right;
-
-    return product > 0xFFFFFFFFu ? 0xFFFFFFFFu : (u32)product;
+    if (left != 0u && right > 0xFFFFFFFFu / left) {
+        return 0xFFFFFFFFu;
+    }
+    return left * right;
 }
 
 SEAM_HELPER static inline u32 Seam_AddSatU32(u32 current, s32 delta, u32 limit) {
-    s64 total = (s64)current + (s64)delta;
+    u32 magnitude;
 
-    if (total <= 0) {
-        return 0u;
+    if (delta < 0) {
+        magnitude = (u32)(-(delta + 1)) + 1u;
+        if (magnitude >= current) {
+            return 0u;
+        }
+        current -= magnitude;
+        return current > limit ? limit : current;
     }
-    if ((u64)total > (u64)limit) {
+    magnitude = (u32)delta;
+    if (magnitude > limit || current >= limit - magnitude) {
         return limit;
     }
-    return (u32)total;
+    return current + magnitude;
 }
 
 SEAM_HELPER static inline u32 Seam_LerpRatioU32(u32 value, u32 start, u32 end, u32 scale) {
-    u64 span;
-    u64 progress;
+    u32 span;
+    u32 progress;
+    u32 acc_q;
+    u32 acc_r;
+    u32 cur_q;
+    u32 cur_r;
+    u32 remaining;
 
-    if (end <= start || value <= start) {
+    if (end <= start || value <= start || scale == 0u) {
         return 0u;
     }
     if (value >= end) {
         return scale;
     }
-    span     = (u64)end - (u64)start;
-    progress = (u64)value - (u64)start;
-    return (u32)((progress * (u64)scale) / span);
+    span     = end - start;
+    progress = value - start;
+    if (progress <= 0xFFFFFFFFu / scale) {
+        return (progress * scale) / span;
+    }
+    /* Exact overflow-free floor((progress * scale) / span) in pure 32-bit math
+     * so 32-bit PS1 targets never pull in libgcc __udivdi3. */
+    acc_q     = 0u;
+    acc_r     = 0u;
+    cur_q     = 0u;
+    cur_r     = progress;
+    remaining = scale;
+    while (remaining != 0u) {
+        if ((remaining & 1u) != 0u) {
+            acc_q += cur_q;
+            if (acc_r >= span - cur_r) {
+                acc_r -= span - cur_r;
+                acc_q += 1u;
+            } else {
+                acc_r += cur_r;
+            }
+        }
+        remaining >>= 1;
+        if (remaining != 0u) {
+            cur_q <<= 1;
+            if (cur_r >= span - cur_r) {
+                cur_r -= span - cur_r;
+                cur_q += 1u;
+            } else {
+                cur_r += cur_r;
+            }
+        }
+    }
+    return acc_q;
 }
 
 SEAM_HELPER static inline int Seam_BytesDiffer(const u8* left, const u8* right, u32 count) {
