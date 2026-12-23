@@ -154,6 +154,7 @@ enum HookId {
     HOOK_LOGO_SKIP             = 267,
     HOOK_CAN_CHANGE_PARTY      = 268,
     HOOK_PARTY_COMPOSE_ARCHIVE = 269,
+    HOOK_NO_CLIP               = 270,
     HOOK_FISHING_CATCH         = 288,
     HOOK_FISHING_TRADE         = 289,
     HOOK_FAIRY_ROOM_NEWS       = 290,
@@ -714,6 +715,9 @@ SEAM_HELPER static inline u32 Hook_MinU32(u32 a, u32 b) {
   #define HOOK_CAN_CHANGE_PARTY_CHECK(retail_cond, area_id)              (retail_cond)
   #define HOOK_PARTY_COMPOSE_FALLBACK(a, b, c, result_out, missing_call) missing_call
   #define HOOK_PARTY_REBUILD_FIELD_ACTORS()                              ((void)0)
+  #define HOOK_NOCLIP_ALLOW_STEP(step_x, step_y)                         (0)
+  #define HOOK_NOCLIP_ACTOR_STEP(step_x, step_y, result)                 ((void)0)
+  #define HOOK_NOCLIP_PROBE_STEP(step_x, step_y)                         ((void)0)
 #else
   #define HOOK_SELECT(matching_expr, host_expr) (host_expr)
 
@@ -956,6 +960,34 @@ SEAM_HELPER static inline void Hook_ShopClampBuyCount(s32 held, s32 stack_cap, u
               }                                                                                                 \
           }                                                                                                     \
           SELF_SET(hook_saved_self_);                                                                           \
+      } while (0)
+
+SEAM_HELPER static inline int Hook_NoClipInBounds(s32 step_x, s32 step_y, s32 map_w, s32 map_h) {
+    s32 cell_x = step_x >> 16;
+    s32 cell_y = step_y >> 16;
+
+    if (map_w < 3 || map_h < 3) {
+        return 0;
+    }
+    return cell_x >= 1 && cell_x <= (map_w - 2) && cell_y >= 1 && cell_y <= (map_h - 2);
+}
+
+  #define HOOK_NOCLIP_ALLOW_STEP(step_x, step_y)                                                                   \
+      (HOOK_VALUE(HOOK_NO_CLIP, 0) != 0 && g_Self == (void*)g_Game.members &&                                      \
+       Hook_NoClipInBounds((s32)(step_x), (s32)(step_y), (s32)g_AreaMapBundle.width, (s32)g_AreaMapBundle.height))
+  #define HOOK_NOCLIP_ACTOR_STEP(step_x, step_y, result)                                                             \
+      do {                                                                                                           \
+          u8 hook_res_ = (u8)((result) & BYTE_MASK);                                                                 \
+          if (hook_res_ != 2u && hook_res_ != 4u && hook_res_ != 5u && HOOK_NOCLIP_ALLOW_STEP((step_x), (step_y))) { \
+              Area_HeightRead((step_x), (step_y));                                                                   \
+              return 0;                                                                                              \
+          }                                                                                                          \
+      } while (0)
+  #define HOOK_NOCLIP_PROBE_STEP(step_x, step_y)            \
+      do {                                                  \
+          if (HOOK_NOCLIP_ALLOW_STEP((step_x), (step_y))) { \
+              return 0;                                     \
+          }                                                 \
       } while (0)
 #endif
 
