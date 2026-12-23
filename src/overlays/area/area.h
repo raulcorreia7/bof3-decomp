@@ -7,6 +7,7 @@
 #include "area/effects.h"
 #include "scenario/runtime.h"
 #include "menu/save_data.h"
+#include "hooks/mods.h"
 
 /* func_801576FC */
 void Area_ApplyCellPatches(u8* record);
@@ -237,7 +238,9 @@ static inline void Area_ClaimPartyActorForOrder(s32 member_slot, s32 order_slot,
     s32          result;
 
     SELF_SET(&g_Game.members[member_slot]);
-    index     = g_SaveData.party.order[PARTY_ORDER_FIELD][order_slot];
+    index =
+        HOOK_SELECT(g_SaveData.party.order[PARTY_ORDER_FIELD][order_slot], g_Game.members[order_slot].chr.character_id);
+    Seam_GuardPartyActorIndex(index, CHAR_ID_SLOT_COUNT);
     y         = g_Game.members[member_slot].screen_y.signed_value;
     x         = g_Game.members[member_slot].screen_x.signed_value;
     selection = table[index];

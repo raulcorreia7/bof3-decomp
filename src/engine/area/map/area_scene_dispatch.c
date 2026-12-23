@@ -7,7 +7,7 @@ MATCH void Area_SceneDispatch(void) {
     SELF_SET(&g_GameIndicator);
     g_GameState = g_Game.members;
     g_GameInput = g_PadStates[0].held;
-    g_AreaSceneModeHandlers[g_GameIndicatorMode]();
+    SYS_DISPATCH_CHECKED(g_AreaSceneModeHandlers, AREA_SCENE_MODE_COUNT, g_GameIndicatorMode);
 }
 
 /* Seeds the scratch work area for the incoming scene: clears work byte 0x5, copies D_80145FBC to byte 0xB, sets byte 0x11C of the local-work block, stores g_Game.members[0].pos.x.fixed/8/C at +0x34/+0x38/+0x3C and advances the work byte at 0x1. */

@@ -46,7 +46,7 @@ MATCH void Battle_ApplyQueuedHit(void) {
                          action_word & BYTE_MASK);
     }
     if (!HOOK_EVENT(HOOK_ABILITY_EFFECT, effect, g_Battle.action_type, g_Battle.action_id)) {
-        g_BattleItemEffects[effect]();
+        SYS_DISPATCH_CHECKED(g_BattleItemEffects, BATTLE_ITEM_EFFECT_COUNT, effect);
     }
 
     if (BATTLER_IS_PLAYER(g_Battle.target)) {

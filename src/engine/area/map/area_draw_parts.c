@@ -183,14 +183,17 @@ MATCH void Area_ApplyCellPatches(u8* record) {
                 i += 2;
                 break;
             case AREA_PART_PATCH_CELL:
-                cells                    = (u32*)AREA_MAP_CELLS + row * g_AreaMapBundle.width;
-                slot                     = (u32*)(column * 4 + (uptr)cells);
-                *slot                    = entry[cond + 1].word;
-                g_AreaCameraRefreshCount = 2;
+                if (Seam_MapCellCoordInBounds(column, row, g_AreaMapBundle.width, g_AreaMapBundle.height)) {
+                    cells                    = (u32*)AREA_MAP_CELLS + row * g_AreaMapBundle.width;
+                    slot                     = (u32*)(column * 4 + (uptr)cells);
+                    *slot                    = entry[cond + 1].word;
+                    g_AreaCameraRefreshCount = 2;
+                }
                 i += 3;
                 break;
             default:
-                *(g_AreaCellCodes + column + row * g_AreaMapBundle.width) = entry[1].word >> (cond * 16);
+                Seam_WriteMapCellCode(g_AreaCellCodes, column, row, g_AreaMapBundle.width, g_AreaMapBundle.height,
+                                      entry[1].word >> (cond * 16));
                 i += 2;
                 break;
         }
@@ -392,7 +395,7 @@ MATCH void Area_BundleRunOpcodes(void) {
     while (*(u32*)record != 0) {
         opcode = record[3] & 0x3F;
         if (!HOOK_EVENT(HOOK_MAP_OPCODE, opcode)) {
-            g_BundleOpcodes[opcode](record);
+            SYS_DISPATCH_CHECKED_1(g_BundleOpcodes, BUNDLE_OPCODE_COUNT, opcode, record);
         }
         record += record[2] * 4;
     }

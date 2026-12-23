@@ -104,6 +104,7 @@
   #define DECOMP_WS_TEEPO_SHADE_END(end)        (end)
   #define DECOMP_WS_CORNER_LEFT_X(x)            (x)
   #define DECOMP_WS_CORNER_RIGHT_X(x)           (x)
+  #define DECOMP_WS_PROPORTIONAL_X(x)           (x)
   #define DECOMP_WS_PILLAR_OFFSCREEN_X(sx)      ((u16)((sx) + 0x14) >= 0x169)
   #define DECOMP_WS_SE_TRANSITION_PAN(sx, pan)                \
       do {                                                    \
@@ -738,6 +739,7 @@ SEAM_HELPER static inline u16 DecompWs_ActorSortRowKey(s32 row) {
                                   : (step))
   #define DECOMP_WS_CORNER_LEFT_X(x)  (HOOK_VIEWPORT_LEFT() + (x))
   #define DECOMP_WS_CORNER_RIGHT_X(x) (HOOK_VIEWPORT_RIGHT() - (SCREEN_WIDTH - (x)))
+  #define DECOMP_WS_PROPORTIONAL_X(x) (HOOK_VIEWPORT_LEFT() + ((HOOK_VIEWPORT_WIDTH() * (s32)(x)) / SCREEN_WIDTH))
   #define DECOMP_WS_PILLAR_OFFSCREEN_X(sx)                                                   \
       ((s16)(sx) < HOOK_VIEWPORT_LEFT() - 0x14 || (s16)(sx) >= HOOK_VIEWPORT_RIGHT() + 0x15)
 

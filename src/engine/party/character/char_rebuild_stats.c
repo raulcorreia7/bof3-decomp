@@ -39,8 +39,8 @@ MATCH void Char_RebuildPartyStats(void) {
         dest_off  = 0;
         do {
             /* Destination offset-first addition keeps retail's addu operand order. */
-            *(Character*)(dest_off + (uptr)dest_base) =
-                src_base[g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][count]]];
+            *(Character*)(dest_off + (uptr)dest_base) = src_base[Seam_CharSlotOrDefault(
+                g_CharSlot, CHAR_ID_SLOT_COUNT, g_SaveData.party.order[PARTY_ORDER_FIELD][count])];
             dest_off += sizeof(PartyMember);
             count += 1;
         } while (count < g_PartySize);

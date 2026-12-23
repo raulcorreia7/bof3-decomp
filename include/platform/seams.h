@@ -62,20 +62,30 @@
               (ptr) -= 1;                                       \
           } while ((i) >= 0);                                   \
       } while (0)
-  #define Seam_ClampU8(value, max_value)                         ((void)0)
-  #define Seam_PartyActorSlot(slot, count)                       slot
-  #define Seam_TurnRampSlot(slot, count)                         slot
-  #define Seam_TurnRampSlotU32(slot, count)                      slot
-  #define Seam_ActorSlotValid(slot, count)                       1
-  #define Seam_WorldMapRegionIndex(idx, count)                   (idx)
-  #define Seam_MapGridCell(grid, x, y, width, height)            ((grid) + (y) * (width))[x]
+  #define Seam_ClampU8(value, max_value)                   ((void)0)
+  #define Seam_PartyActorSlot(slot, count)                 slot
+  #define Seam_TurnRampSlot(slot, count)                   slot
+  #define Seam_TurnRampSlotU32(slot, count)                slot
+  #define Seam_ActorSlotValid(slot, count)                 1
+  #define Seam_WorldMapRegionIndex(idx, count)             (idx)
+  #define Seam_MapGridCell(grid, x, y, width, height)      ((grid) + (y) * (width))[x]
+  #define Seam_MapCellCoordInBounds(x, y, width, height)   1
+  #define Seam_ReadMapCellCode(codes, x, y, width, height) (((codes) + (y) * (width))[x])
+  #define Seam_WriteMapCellCode(codes, x, y, width, height, code) \
+      do {                                                        \
+          ((codes) + (y) * (width))[x] = (code);                  \
+      } while (0)
+  #define Seam_CharSlotOrDefault(table, count, char_id)                 ((table)[(char_id)])
+  #define Seam_PartyActorIndexValid(index, limit)                       1
+  #define Seam_GuardPartyActorIndex(index, limit)                       ((void)0)
+  #define Seam_LookupPartyActorSelection(table, count, index, fallback) ((table)[(index)])
 
   /* --------------------------------------------------------------------------
    * 3. Control-Flow Safety Guards
    * -------------------------------------------------------------------------- */
-  #define Seam_ReturnIfZeroDepth(vz, out_xy)                     ((void)0)
-  #define Seam_ReturnIfZeroMoveTimer(timer, vel_z)               ((void)0)
-  #define Seam_ReturnIfNullExamine(record, direction, saved_dir) ((void)0)
+  #define Seam_ReturnIfZeroDepth(vz, out_xy)                            ((void)0)
+  #define Seam_ReturnIfZeroMoveTimer(timer, vel_z)                      ((void)0)
+  #define Seam_ReturnIfNullExamine(record, direction, saved_dir)        ((void)0)
   #define Seam_GuardNullExamineAction(record, msg_id, request, req_val, step, set_step, request_message) ((void)0)
   #define Seam_GuardFadeStep(step, limit, fade_slot, fade_count, matches_owner, free_fade, flags, mask, mode, \
                              saved_mode, step_out, reset_step)                                                \
@@ -97,6 +107,8 @@
       strcpy((dst), (src));                                                             \
       (size_out) = (size_in);                                                           \
       (idx)++
+  #define SYS_DISPATCH_CHECKED(table, count, idx)         ((table)[(idx)]())
+  #define SYS_DISPATCH_CHECKED_1(table, count, idx, arg0) ((table)[(idx)]((arg0)))
 
 #else
 
@@ -137,6 +149,32 @@ SEAM_HELPER static inline u16 Seam_ReadMapGridCell(const u16* grid, s32 x, s32 y
         return 0;
     }
     return grid[y * width + x];
+}
+
+SEAM_HELPER static inline int Seam_CheckMapCellBounds(s32 x, s32 y, s32 width, s32 height) {
+    return width > 0 && height > 0 && x >= 0 && y >= 0 && x < width && y < height;
+}
+
+SEAM_HELPER static inline s32 Seam_ReadMapCellCodeSafe(const u8* codes, s32 x, s32 y, s32 width, s32 height) {
+    if (codes == NULL || !Seam_CheckMapCellBounds(x, y, width, height)) {
+        return 0;
+    }
+    return codes[y * width + x];
+}
+
+SEAM_HELPER static inline void Seam_WriteMapCellCodeSafe(u8* codes, s32 x, s32 y, s32 width, s32 height, s32 code) {
+    if (codes == NULL || !Seam_CheckMapCellBounds(x, y, width, height)) {
+        return;
+    }
+    codes[y * width + x] = (u8)code;
+}
+
+SEAM_HELPER static inline u8 Seam_CharSlotLookupSafe(const u8* table, u32 count, u32 char_id) {
+    return table != NULL && char_id < count ? table[char_id] : 0u;
+}
+
+SEAM_HELPER static inline u8 Seam_PartyActorSelectionSafe(const u8* table, u32 count, u32 index, u8 fallback) {
+    return table != NULL && index < count ? table[index] : fallback;
 }
 
 SEAM_HELPER static inline int Seam_IsHeightHalfCellOob(s32 x, s32 y, s32 whole_x, s32 whole_y, s32 width, s32 height) {
@@ -254,6 +292,22 @@ SEAM_HELPER static inline u32 Seam_ClampTurnRampSlotU32(u32 slot, u32 count) {
   #define Seam_ActorSlotValid(slot, count)                      ((u32)(slot) < (u32)(count))
   #define Seam_WorldMapRegionIndex(idx, count)                  ((u32)(idx) < (u32)(count) ? (u32)(idx) : 0u)
   #define Seam_MapGridCell(grid, x, y, width, height) Seam_ReadMapGridCell((grid), (x), (y), (width), (height))
+  #define Seam_MapCellCoordInBounds(x, y, width, height)                       \
+      Seam_CheckMapCellBounds((s32)(x), (s32)(y), (s32)(width), (s32)(height))
+  #define Seam_ReadMapCellCode(codes, x, y, width, height)                               \
+      Seam_ReadMapCellCodeSafe((codes), (s32)(x), (s32)(y), (s32)(width), (s32)(height))
+  #define Seam_WriteMapCellCode(codes, x, y, width, height, code)                                      \
+      Seam_WriteMapCellCodeSafe((codes), (s32)(x), (s32)(y), (s32)(width), (s32)(height), (s32)(code))
+  #define Seam_CharSlotOrDefault(table, count, char_id) Seam_CharSlotLookupSafe((table), (u32)(count), (u32)(char_id))
+  #define Seam_PartyActorIndexValid(index, limit)       ((u32)(index) < (u32)(limit))
+  #define Seam_GuardPartyActorIndex(index, limit) \
+      do {                                        \
+          if ((u32)(index) >= (u32)(limit)) {     \
+              return;                             \
+          }                                       \
+      } while (0)
+  #define Seam_LookupPartyActorSelection(table, count, index, fallback)                 \
+      Seam_PartyActorSelectionSafe((table), (u32)(count), (u32)(index), (u8)(fallback))
 
 /* ============================================================================
  * 3. Control-Flow Safety Guards
@@ -536,6 +590,20 @@ SEAM_HELPER static inline void Seam_CopyCardDirEntry(char* dst, const char* src,
               (size_out) = (size_in);                                                   \
               (idx)++;                                                                  \
           }                                                                             \
+      } while (0)
+  #define SYS_DISPATCH_CHECKED(table, count, idx)                               \
+      do {                                                                      \
+          u32 dispatch_idx_ = (u32)(idx);                                       \
+          if (dispatch_idx_ < (u32)(count) && (table)[dispatch_idx_] != NULL) { \
+              (table)[dispatch_idx_]();                                         \
+          }                                                                     \
+      } while (0)
+  #define SYS_DISPATCH_CHECKED_1(table, count, idx, arg0)                       \
+      do {                                                                      \
+          u32 dispatch_idx_ = (u32)(idx);                                       \
+          if (dispatch_idx_ < (u32)(count) && (table)[dispatch_idx_] != NULL) { \
+              (table)[dispatch_idx_]((arg0));                                   \
+          }                                                                     \
       } while (0)
 
 #endif
