@@ -1,4 +1,5 @@
 #include "engine/game/00/game_00.h"
+#include "shared/etc.h"
 #include "battle/functions.h"
 #include "hooks/overlay.h"
 #include "match/scene.h"

@@ -37,23 +37,19 @@
   #define VIEWPORT_PACKET_INDEX_TYPE                      u8
   #define VIEWPORT_RESET_CELL_PACKETS()                   (g_AreaCellPacketCount = 0)
   #define VIEWPORT_EMIT_CELL_PACKET(idx, value) \
-      do {                                      \
-          (idx) = g_AreaCellPacketCount;        \
-          g_AreaCellPacketCount += 1;           \
-          g_AreaCellPackets[idx] = (value);     \
-      } while (0)
+      (idx) = g_AreaCellPacketCount;            \
+      g_AreaCellPacketCount += 1;               \
+      g_AreaCellPackets[idx] = (value)
   #define VIEWPORT_DRAW_EXTENDED_CELLS()   ((void)0)
   #define VIEWPORT_DRAW_EXTENDED_RECORDS() ((void)0)
   #define VIEWPORT_CELL_STORAGE_DEFINE()   typedef int DecompWs_CellStorageGuard_t
-  #define VIEWPORT_CELL_UPLOAD(cell, prim, value)                                                         \
-      do {                                                                                                \
-          (cell)->prim_slot |= Area_CellUpload((cell)->tile_x, (cell)->tile_y, (prim), g_GfxBufferIndex); \
-          (value) = 1;                                                                                    \
-          if (g_GfxBufferIndex == 0) {                                                                    \
-              (value) = 2;                                                                                \
-          }                                                                                               \
-          (prim)[0].pad1 = (value);                                                                       \
-      } while (0)
+  #define VIEWPORT_CELL_UPLOAD(cell, prim, value)                                                     \
+      (cell)->prim_slot |= Area_CellUpload((cell)->tile_x, (cell)->tile_y, (prim), g_GfxBufferIndex); \
+      (value) = 1;                                                                                    \
+      if (g_GfxBufferIndex == 0) {                                                                    \
+          (value) = 2;                                                                                \
+      }                                                                                               \
+      (prim)[0].pad1 = (value)
   #define VIEWPORT_SPRITE_CULL(actor, sx, sy)                             \
       do {                                                                \
           if ((u16)((sx) + 0x40) > 0x1C0 || (u16)((sy) + 0x40) > 0x170) { \

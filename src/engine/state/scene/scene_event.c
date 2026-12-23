@@ -1,5 +1,6 @@
 /* The scene event state: reset, update and idle step. */
 #include "engine/game/00/game_00.h"
+#include "shared/etc.h"
 
 /* func_801A7C2C */
 MATCH void Scene_ResetEventState(void) {

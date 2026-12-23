@@ -1,5 +1,6 @@
 /* The scenario dispatch. */
 #include "engine/game/00/game_00.h"
+#include "shared/etc.h"
 
 #define FAIRY_ACTIVE_THRESHOLD_COUNT 10
 

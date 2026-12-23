@@ -56,6 +56,7 @@ if _TOOLS not in sys.path:
     sys.path.insert(0, _TOOLS)
 
 from bof3.resolve.ids import asm_dir
+from harness.direct import linemarker_deps
 
 ROOT = str(Path(__file__).resolve().parents[2])
 GCC = os.environ.get("PSX_GCC") or f"{ROOT}/toolchains/gcc-2.7.2-psx/gcc"
@@ -177,16 +178,25 @@ def run(argv, **kw):
     return subprocess.run(argv, check=False, **kw)
 
 
+_MASPSX_MOD: tuple[str, object] | None = None
+
+
 def maspsx(args, text):
     """Run maspsx's command line in this process; return its output, or None when it fails."""
     import importlib.util
     import io
 
-    sys.path.insert(0, os.path.dirname(MASPSX))
-    spec = importlib.util.spec_from_file_location("maspsx_cli", MASPSX)
-    assert spec is not None and spec.loader is not None
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
+    global _MASPSX_MOD
+    maspsx_path = os.path.realpath(MASPSX)
+    if _MASPSX_MOD is None or _MASPSX_MOD[0] != maspsx_path:
+        sys.path.insert(0, os.path.dirname(MASPSX))
+        spec = importlib.util.spec_from_file_location("maspsx_cli", MASPSX)
+        assert spec is not None and spec.loader is not None
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        _MASPSX_MOD = (maspsx_path, module)
+    else:
+        module = _MASPSX_MOD[1]
     saved = sys.argv, sys.stdin, sys.stdout
     sys.argv = [MASPSX, *args]
     sys.stdin = io.StringIO(text)
@@ -247,12 +257,25 @@ def _dependencies(plan: dict, gcc_args: list, env: dict, asm: str) -> list[str] 
     return deps
 
 
-def compile_one(plan, gcc_args, env, tmp):
+def compile_one(plan, gcc_args, env, tmp, preprocessed=None):
     """Run the four stages; return the exit status and the dependency paths."""
     source, output = plan["source"], plan["output"]
     os.makedirs(os.path.dirname(output) or ".", exist_ok=True)
     asm = f"{tmp}/cc1.s"
-    if run([GCC, *gcc_args, "-S", "-o", asm, source], env=env).returncode:
+    if preprocessed is None and plan["depfile"]:
+        pre = run([GCC, *gcc_args, "-E", source], env=env, stdout=subprocess.PIPE)
+        if pre.returncode:
+            return 1, None
+        preprocessed = pre.stdout
+    if preprocessed is not None:
+        pre_path = f"{tmp}/pre.i"
+        with open(pre_path, "wb") as out:
+            out.write(preprocessed)
+        if run(
+            [GCC, *gcc_args, "-x", "cpp-output", "-S", "-o", asm, pre_path], env=env
+        ).returncode:
+            return 1, None
+    elif run([GCC, *gcc_args, "-S", "-o", asm, source], env=env).returncode:
         return 1, None
     text = _translate(plan, asm)
     if text is None:
@@ -264,9 +287,20 @@ def compile_one(plan, gcc_args, env, tmp):
         return 1, None
     if not plan["depfile"]:
         return 0, None
-    deps = _dependencies(plan, gcc_args, env, asm)
-    if deps is None:
-        return 1, None
+    if preprocessed is None:
+        deps = _dependencies(plan, gcc_args, env, asm)
+        if deps is None:
+            return 1, None
+        return 0, deps
+    deps = linemarker_deps(preprocessed)
+    with open(asm, encoding="utf-8", errors="replace") as handle:
+        asm_deps = ASM_INCLUDE.findall(handle.read())
+    if asm_deps:
+        seen = set(deps)
+        for dep in asm_deps:
+            if dep not in seen:
+                seen.add(dep)
+                deps.append(dep)
     return 0, deps
 
 
@@ -305,6 +339,7 @@ def tool_hashes():
         # cc.py imports ids at startup and dmpsx during translation; both only import the
         # standard library, so this is the full local import closure.
         f"{_TOOLS}/harness/__init__.py",
+        f"{_TOOLS}/harness/direct.py",
         f"{_TOOLS}/harness/dmpsx.py",
         f"{_TOOLS}/bof3/__init__.py",
         f"{_TOOLS}/bof3/resolve/__init__.py",
@@ -378,12 +413,17 @@ def _key_parts(plan, gcc_args):
     ]
 
 
-def cache_key(plan, gcc_args, env, tools=None, watch=None):
+def cache_key(plan, gcc_args, env, tools=None, watch=None, pre_out=None):
     """Return the cache key of a compile, or None when the cache cannot vouch for it."""
-    pre = run([GCC, *gcc_args, "-E", plan["source"]], env=env, stdout=subprocess.PIPE)
-    if pre.returncode:
-        return None
-    text = pre.stdout
+    if pre_out is None:
+        pre = run(
+            [GCC, *gcc_args, "-E", plan["source"]], env=env, stdout=subprocess.PIPE
+        )
+        if pre.returncode:
+            return None
+        text = pre.stdout
+    else:
+        text = pre_out
     search = [ROOT] + [item[2:] for item in plan["as"] if item.startswith("-I")]
     parts = _key_parts(plan, gcc_args)
     key = hashlib.sha1(text)
@@ -399,6 +439,9 @@ def cache_key(plan, gcc_args, env, tools=None, watch=None):
     for part in [*parts, *(tool_hashes() if tools is None else tools)]:
         key.update(part.replace(ROOT, "<root>").encode() + b"\0")
     return key.hexdigest()
+
+
+_ORIG_CACHE_KEY = cache_key
 
 
 def _watch_rel(path):
@@ -593,9 +636,23 @@ def cached_compile(plan, gcc_args, env, tmp, build_dir):
     if take_direct(plan, direct, build_dir):
         return 0
     inline = []
-    key = cache_key(plan, gcc_args, env, tools, inline)
+    pre_out = None
+    if cache_key is _ORIG_CACHE_KEY:
+        pre = run(
+            [GCC, *gcc_args, "-E", plan["source"]], env=env, stdout=subprocess.PIPE
+        )
+        if pre.returncode:
+            key = None
+        else:
+            pre_out = pre.stdout
+            key = cache_key(plan, gcc_args, env, tools, inline, pre_out=pre_out)
+    else:
+        key = cache_key(plan, gcc_args, env, tools, inline)
     if key is None:
-        status, deps = compile_one(plan, gcc_args, env, tmp)
+        if pre_out is not None:
+            status, deps = compile_one(plan, gcc_args, env, tmp, preprocessed=pre_out)
+        else:
+            status, deps = compile_one(plan, gcc_args, env, tmp)
         if status == 0 and plan["depfile"]:
             write_depfile(plan, deps, build_dir)
         return status
@@ -614,7 +671,10 @@ def cached_compile(plan, gcc_args, env, tmp, build_dir):
             if cached or plan["depfile"] is not None:
                 store_direct(direct, key, plan, gcc_args, cached, inline)
             return 0
-        status, deps = compile_one(plan, gcc_args, env, tmp)
+        if pre_out is not None:
+            status, deps = compile_one(plan, gcc_args, env, tmp, preprocessed=pre_out)
+        else:
+            status, deps = compile_one(plan, gcc_args, env, tmp)
         if status == 0:
             store_cached(stored, plan, deps)
             if deps is not None and (deps or plan["depfile"] is not None):

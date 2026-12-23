@@ -1,4 +1,5 @@
 #include "engine/game/00/game_00.h"
+#include "shared/etc.h"
 
 /* func_801B6674 */
 MATCH bool Game_WorldMapRequest(void) {

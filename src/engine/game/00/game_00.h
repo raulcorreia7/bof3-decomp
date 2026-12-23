@@ -6,10 +6,9 @@
 
 #define FAKE_DECL_GRAPHICS_PALETTE_PENDING_VOLATILE
 #define FAKE_DECL_GAME_REQUEST_FLAGS_VOLATILE
-#include "shared/etc.h"
+#include "game.h"
 #include "sys/loader_tail.h"
 
-#include "platform/platform.h"
 #include "engine/actor/ops/ops.h"
 #include "engine/actor/task/task.h"
 #include "engine/area/action/action.h"

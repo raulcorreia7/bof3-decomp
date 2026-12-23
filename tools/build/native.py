@@ -1403,7 +1403,7 @@ def native_unit_rows(
     return [row for row in units if row[1] != SDK_UNIT_PREFIX + "SpuGetKeyStatus.c"]
 
 
-_EMIT_DIGEST_VERSION = "v1"
+_EMIT_DIGEST_VERSION = "v2"
 
 
 def _emit_inputs_digest(root: Path, images_dir: Path | None, *, host_sdk: bool) -> str:
@@ -1457,15 +1457,193 @@ def _emit_outputs_present(root: Path, out: Path, *, host_sdk: bool) -> bool:
     if not manifest.is_file():
         return False
     rows = manifest.read_text(encoding="utf-8").splitlines()
-    required = {out / "slots.c", out / "native_slots.h"}
+    required = {
+        out / "slots.c",
+        out / "native_slots.h",
+        out / "pch_skip.txt",
+        out / "widescreen.txt",
+        out / "bundles.tsv",
+        out / "native_pch_hooks.h",
+    }
     for row in rows:
         wrapper = out / row.partition("\t")[0]
         required.update((wrapper, wrapper.parent / "prefix.h"))
+    if (out / "bundles.tsv").is_file():
+        for row in (out / "bundles.tsv").read_text(encoding="utf-8").splitlines():
+            if row:
+                required.add(out / row.partition("\t")[0])
     if host_sdk:
         sdk = root / "include/platform/psx/psyq"
         required.add(out / "stub_platform.c")
         required.update(out / "psyq" / p.relative_to(sdk) for p in _sdk_headers(sdk))
     return bool(rows) and all(path.is_file() for path in required)
+
+
+_FAKE_DECL_DEF = re.compile(r"^[ \t]*#[ \t]*define[ \t]+FAKE_DECL_\w+\b", re.M)
+_ENGINE_LOCAL_DEF = re.compile(r"^[ \t]*#[ \t]*define[ \t]+ENGINE_LOCAL_DECLS\b", re.M)
+_DEFINE_NAME = re.compile(r"^[ \t]*#[ \t]*define[ \t]+([A-Za-z_]\w*)", re.M)
+_UNDEF_NAME = re.compile(r"^[ \t]*#[ \t]*undef[ \t]+([A-Za-z_]\w*)", re.M)
+_WIDESCREEN_MACRO = re.compile(
+    r"\b(?:"
+    r"DECOMP_FEATURE_WIDESCREEN"
+    r"|VIEWPORT_CELL_CAPACITY"
+    r"|HOOK_VIEWPORT_\w+"
+    r"|VIEWPORT_(?!CELL_STORAGE\b)\w+"
+    r"|HOOK_FIELD_CAMERA\w*"
+    r"|HOOK_BEGIN_FIELD_\w+"
+    r"|HOOK_END_FIELD_DRAW"
+    r"|DECOMP_WS_\w+"
+    r")\b"
+)
+_WIDESCREEN_SKIP_HEADERS = frozenset(
+    {
+        "include/hooks/viewport.h",
+        "include/hooks/runtime.h",
+        "include/platform/config.h",
+    }
+)
+_RESIDENT_BUNDLE_LIMIT = 16
+
+
+def _strip_comments_text(raw: str) -> str:
+    return COMMENT.sub(lambda m: "\n" * m.group(0).count("\n") or " ", raw)
+
+
+@functools.cache
+def _dir_header_basenames(unit_dir: str) -> frozenset[str]:
+    """Return the basenames of ``*.h`` files directly inside ``unit_dir``."""
+    folder = Path(unit_dir)
+    if not folder.is_dir():
+        return frozenset()
+    return frozenset(p.name for p in folder.glob("*.h") if p.is_file())
+
+
+def _first_local_header(root: Path, src_path: Path) -> Path | None:
+    """Return the first local ``#include "..."`` header of ``src_path``, or None."""
+    txt = _strip_comments_text(_raw_text(src_path))
+    match = INCLUDE.search(txt)
+    if not match:
+        return None
+    name = match.group(1)
+    if not name.endswith(".h"):
+        return None
+    return _resolve_include(root, src_path.parent, name)
+
+
+def _file_has_pch_conflict(root: Path, src_path: Path) -> tuple[bool, Path | None]:
+    """Return ``(skip_pch, first_header)`` for one C unit."""
+    files = (src_path, *_depth0_inc_c_paths(root, src_path))
+    for p in files:
+        txt = _strip_comments_text(_raw_text(p))
+        if _FAKE_DECL_DEF.search(txt):
+            return True, _first_local_header(root, src_path)
+    first_hdr = _first_local_header(root, src_path)
+    if first_hdr is not None and _is_file(first_hdr):
+        htxt = _strip_comments_text(_raw_text(first_hdr))
+        if _FAKE_DECL_DEF.search(htxt):
+            return True, first_hdr
+    return False, first_hdr
+
+
+def _unit_bundle_hazards(
+    root: Path, src_path: Path, first_hdr: Path | None
+) -> tuple[bool, str, frozenset[str], frozenset[str], frozenset[str]]:
+    """Return ``(can_bundle, header_key, static_syms, macros, typedefs)`` for one C unit."""
+    files = (src_path, *_depth0_inc_c_paths(root, src_path))
+    has_c_decl_flag = False
+    static_syms: set[str] = set()
+    macros: set[str] = set()
+    undefs: set[str] = set()
+    typedefs: set[str] = set()
+    for p in files:
+        raw = _strip_comments_text(_raw_text(p))
+        if _FAKE_DECL_DEF.search(raw) or _ENGINE_LOCAL_DEF.search(raw):
+            has_c_decl_flag = True
+        macros.update(_DEFINE_NAME.findall(raw))
+        undefs.update(_UNDEF_NAME.findall(raw))
+        flat_txt = _strip_preprocessor(_strip_blocks_at_depth0(raw))
+        for stmt in re.split(r";|\{\}", flat_txt):
+            s = " ".join(stmt.split()).strip()
+            if not s:
+                continue
+            if s.startswith("static "):
+                head = s.split("=", 1)[0].strip()
+                # Function definition/declaration: static ... name(...)
+                paren = head.find("(")
+                if paren >= 0 and "(*" not in head:
+                    m = re.search(r"\b([A-Za-z_]\w*)\s*\($", head[: paren + 1])
+                    if m:
+                        static_syms.add(m.group(1))
+                    continue
+                # Static variable(s), possibly comma-separated.
+                for part in _split_top_level_commas(head):
+                    part = part.strip()
+                    if not part:
+                        continue
+                    part = re.sub(r"\[[^\]]*\]", "", part)
+                    part = re.sub(r"ALIGNED\([^)]*\)", "", part).strip()
+                    m = re.search(r"\(\s*\*\s*([A-Za-z_]\w*)\s*\)", part)
+                    if m:
+                        static_syms.add(m.group(1))
+                    else:
+                        m = re.search(r"\b([A-Za-z_]\w*)\s*$", part)
+                        if m and m.group(1) not in _STATE_SKIP_KW:
+                            static_syms.add(m.group(1))
+            elif s.startswith("typedef "):
+                tail = s[len("typedef ") :].strip()
+                for part in _split_top_level_commas(tail):
+                    part = re.sub(r"\[[^\]]*\]", "", part).strip()
+                    m = re.search(r"\(\s*\*\s*([A-Za-z_]\w*)\s*\)", part)
+                    if m:
+                        typedefs.add(m.group(1))
+                    else:
+                        m = re.search(r"\b([A-Za-z_]\w*)\s*$", part)
+                        if m:
+                            typedefs.add(m.group(1))
+    header_key = ""
+    if first_hdr is not None and _is_file(first_hdr):
+        htxt = _strip_comments_text(_raw_text(first_hdr))
+        if _FAKE_DECL_DEF.search(htxt) or _ENGINE_LOCAL_DEF.search(htxt):
+            header_key = first_hdr.as_posix()
+    leaked_macros = macros - undefs
+    return (
+        not has_c_decl_flag,
+        header_key,
+        frozenset(static_syms),
+        frozenset(leaked_macros),
+        frozenset(typedefs),
+    )
+
+
+def _uses_widescreen_macro(root: Path, src_path: Path) -> bool:
+    """Return True if ``src_path`` or a transitively included local file expands a widescreen macro."""
+    seen: set[Path] = set()
+    stack: list[Path] = [src_path]
+    while stack:
+        cur = stack.pop()
+        try:
+            resolved = _resolve_path(cur)
+        except OSError:
+            continue
+        if resolved in seen:
+            continue
+        seen.add(resolved)
+        try:
+            rel = resolved.relative_to(root).as_posix()
+        except ValueError:
+            rel = ""
+        if rel in _WIDESCREEN_SKIP_HEADERS:
+            continue
+        txt = _strip_comments_text(_raw_text(resolved))
+        if _WIDESCREEN_MACRO.search(txt):
+            return True
+        for name in INCLUDE.findall(txt):
+            if not (name.endswith(".h") or name.endswith(".inc.c")):
+                continue
+            cand = _resolve_include(root, resolved.parent, name)
+            if cand is not None:
+                stack.append(cand)
+    return False
 
 
 def emit(
@@ -1561,11 +1739,17 @@ def emit(
                     source,
                     _scene_arity(root, source, n) if addr in scene_addresses else None,
                 )
+    resident_images = {r["target"] for r in read_link(root).get("resident", ())}
     type_info = _load_type_info(root)
     state_chunks: dict[str, list[tuple[str, int]]] = defaultdict(list)
     ptr_chunks: dict[str, list[tuple[str, int]]] = defaultdict(list)
     unit_idx_by_image: dict[str, int] = defaultdict(int)
     listing = []
+    pch_skip: set[str] = set()
+    widescreen_units: set[str] = set()
+    bundle_candidates: dict[tuple[str, str, str, bool], list[dict[str, object]]] = (
+        defaultdict(list)
+    )
     for image, source, _ in units:
         if image not in spelled:
             continue
@@ -1631,20 +1815,120 @@ def emit(
         wrapper = folder / source.replace("\\", "/").removeprefix("src/").replace(
             "/", "+"
         )
+        wrapper_rel = wrapper.relative_to(out).as_posix()
+        body = (
+            pre_headers
+            + f'#include "{(root / source).as_posix()}"\n'
+            + undefs
+            + ("\n".join(ex_block) + "\n" if ex_block else "")
+            + ("\n".join(state_block) + "\n" if state_block else "")
+        )
         write_if_changed(
             wrapper,
             f"/* Generated by tools/build/native.py: one unit of {image}. */\n"
             f'#include "prefix.h"\n'
             + ('#include "native_slots.h"\n' if need_slots_hdr else "")
-            + pre_headers
-            + f'#include "{(root / source).as_posix()}"\n'
-            + undefs
-            + ("\n".join(ex_block) + "\n" if ex_block else "")
-            + ("\n".join(state_block) + "\n" if state_block else ""),
+            + body,
         )
-        listing.append(
-            f"{wrapper.relative_to(out).as_posix()}\t{(root / source).parent.as_posix()}\t{image}\n"
-        )
+        unit_dir = (root / source).parent.as_posix()
+        listing.append(f"{wrapper_rel}\t{unit_dir}\t{image}\n")
+        src_path = root / source
+        skip_pch, first_hdr = _file_has_pch_conflict(root, src_path)
+        if skip_pch:
+            pch_skip.add(wrapper_rel)
+        if _uses_widescreen_macro(root, src_path):
+            widescreen_units.add(wrapper_rel)
+        if not dlines and not extra_hdr:
+            can_bundle, hdr_key, statics, c_macros, typedefs = _unit_bundle_hazards(
+                root, src_path, first_hdr
+            )
+            if can_bundle:
+                # Resident images batch collision-free units across subdirs.
+                dir_key = "" if image in resident_images else unit_dir
+                bundle_candidates[(image, dir_key, hdr_key, skip_pch)].append(
+                    {
+                        "rel": wrapper_rel,
+                        "source": source,
+                        "unit_dir": unit_dir,
+                        "body": body,
+                        "need_slots": need_slots_hdr,
+                        "skip_pch": skip_pch,
+                        "statics": statics,
+                        "macros": c_macros,
+                        "typedefs": typedefs,
+                    }
+                )
+    bundles_rows: list[str] = []
+    bundle_idx_by_image: dict[str, int] = defaultdict(int)
+    for (image, _dir_key, _hdr_key, group_skip_pch), members in sorted(
+        bundle_candidates.items()
+    ):
+        if len(members) < 2:
+            continue
+        limit = _RESIDENT_BUNDLE_LIMIT if image in resident_images else len(members)
+        batches: list[list[dict[str, object]]] = []
+        batch_states: list[tuple[set[str], set[str], set[str], set[str], set[str]]] = []
+        for mem in members:
+            st = mem["statics"]
+            mc = mem["macros"]
+            td = mem["typedefs"]
+            m_dir = str(mem["unit_dir"])
+            m_hdrs = _dir_header_basenames(m_dir)
+            placed = False
+            for idx, batch in enumerate(batches):
+                b_statics, b_macros, b_typedefs, b_dirs, b_hdrs = batch_states[idx]
+                if (
+                    len(batch) >= limit
+                    or (b_statics & st)
+                    or (b_macros & mc)
+                    or (b_typedefs & td)
+                    or (m_dir not in b_dirs and (b_hdrs & m_hdrs))
+                ):
+                    continue
+                batch.append(mem)
+                b_statics.update(st)
+                b_macros.update(mc)
+                b_typedefs.update(td)
+                if m_dir not in b_dirs:
+                    b_dirs.add(m_dir)
+                    b_hdrs.update(m_hdrs)
+                placed = True
+                break
+            if not placed:
+                batches.append([mem])
+                batch_states.append((set(st), set(mc), set(td), {m_dir}, set(m_hdrs)))
+        existing_names = {Path(str(m["rel"])).name for m in members}
+        for batch in batches:
+            if len(batch) < 2:
+                continue
+            seq = bundle_idx_by_image[image]
+            b_name = (
+                "bundle.c"
+                if (seq == 0 and image not in resident_images and len(batches) == 1)
+                else f"bundle_{seq}.c"
+            )
+            while b_name in existing_names:
+                seq += 1
+                b_name = f"bundle_{seq}.c"
+            bundle_idx_by_image[image] = seq + 1
+            existing_names.add(b_name)
+            b_path = out / flat(image) / b_name
+            b_rel = b_path.relative_to(out).as_posix()
+            need_slots = any(m["need_slots"] for m in batch)
+            if group_skip_pch:
+                pch_skip.add(b_rel)
+            parts = [
+                f"/* Generated by tools/build/native.py: bundle of {len(batch)} units of {image}. */\n",
+                '#include "prefix.h"\n',
+                '#include "native_slots.h"\n' if need_slots else "",
+            ]
+            for m in batch:
+                parts.append(f"\n/* --- {m['source']} --- */\n")
+                parts.append(str(m["body"]))
+            write_if_changed(b_path, "".join(parts))
+            b_unit_dirs = ";".join(dict.fromkeys(str(m["unit_dir"]) for m in batch))
+            member_rels = ",".join(str(m["rel"]) for m in batch)
+            bundles_rows.append(f"{b_rel}\t{b_unit_dirs}\t{image}\t{member_rels}\n")
     slot_table = {
         image: [ex for _, ex in sorted(all_exports.get(image, {}).items())]
         for image in images
@@ -1709,6 +1993,27 @@ def emit(
         ),
     )
     write_if_changed(out / "sources.tsv", "".join(listing))
+    write_if_changed(out / "pch_skip.txt", "".join(f"{p}\n" for p in sorted(pch_skip)))
+    write_if_changed(
+        out / "widescreen.txt", "".join(f"{p}\n" for p in sorted(widescreen_units))
+    )
+    write_if_changed(
+        out / "native_pch_hooks.h",
+        "/* Generated by tools/build/native.py: native hooks required before common.h in PCH. */\n"
+        "void* native_psx_addr(unsigned int addr);\n"
+        "void  native_on_frame_boundary(void);\n"
+        "int   native_play_logo_movie(void);\n"
+        "#ifndef PSX_ADDR\n"
+        "#define PSX_ADDR(addr) native_psx_addr((unsigned int)(addr))\n"
+        "#endif\n"
+        "#ifndef HOOK_FRAME_BOUNDARY\n"
+        "#define HOOK_FRAME_BOUNDARY() native_on_frame_boundary()\n"
+        "#endif\n"
+        "#ifndef HOOK_LOGO_MOVIE\n"
+        "#define HOOK_LOGO_MOVIE() native_play_logo_movie()\n"
+        "#endif\n",
+    )
+    write_if_changed(out / "bundles.tsv", "".join(bundles_rows))
     write_if_changed(stamp, digest + "\n")
     return 0
 

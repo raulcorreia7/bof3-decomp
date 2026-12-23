@@ -10,6 +10,7 @@
 #define SCENE_FRAME_HANDLER_COUNT      3
 #define SCENE_STATE_HANDLER_COUNT      9
 #include "overlays/scenario/scenario.h"
+#include "area/effects.h"
 #include "platform/platform.h"
 
 enum {

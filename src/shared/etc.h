@@ -2,7 +2,6 @@
 #define ETC_FAMILY_H
 
 #include "game.h"
-#include "match/match.h"
 #include "sys/cd.h"
 #include "sys/exe.h"
 #include "sys/scene.h"
@@ -17,8 +16,6 @@
 #include "menu/shop.h"
 #include "scenario/effect.h"
 #include "scenario/runtime.h"
-#include "common/facing.h"
-#include "platform/platform.h"
 
 typedef struct PartySwapSlotFlags {
     u8 active;

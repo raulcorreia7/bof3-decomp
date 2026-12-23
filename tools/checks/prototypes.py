@@ -68,9 +68,30 @@ def _body(tree: decls.Tree, d: decls.Decl, name: str) -> str:
     return text[i : end + 1] if end >= 0 else ""
 
 
-def _locate(text: str, d: decls.Decl, name: str) -> tuple[int, int] | None:
+def _line_starts(text: str) -> list[int]:
+    starts = [0]
+    pos = text.find("\n")
+    while pos >= 0:
+        starts.append(pos + 1)
+        pos = text.find("\n", pos + 1)
+    return starts
+
+
+def _locate(
+    text: str,
+    d: decls.Decl,
+    name: str,
+    starts_cache: dict[str, list[int]] | None = None,
+) -> tuple[int, int] | None:
     """Return the span of a declaration's parameter text (inside the parentheses) in the masked text."""
-    offset = sum(len(x) + 1 for x in text.split("\n")[: d.line - 1])
+    if starts_cache is not None:
+        starts = starts_cache.get(d.file)
+        if starts is None:
+            starts = _line_starts(text)
+            starts_cache[d.file] = starts
+        offset = starts[d.line - 1] if 0 < d.line <= len(starts) else 0
+    else:
+        offset = sum(len(x) + 1 for x in text.split("\n")[: d.line - 1])
     m = re.compile(r"\b" + re.escape(name) + r"\s*\(").search(text, offset)
     if not m:
         return None
@@ -116,10 +137,17 @@ def find(texts: dict[str, str]) -> tuple[dict[Site, str], decls.Tree]:
                 if PLACEHOLDER.match(n):
                     add(d.file, name, "placeholder", f"line {d.line}: {n}")
             if d.kind == "def":
-                body = _body(tree, d, name)
-                for _, n in params:
-                    if UNUSED.match(n) and re.search(r"\b" + n + r"\b", body):
-                        add(d.file, name, "placeholder", f"line {d.line}: {n} is read")
+                unused_params = [n for _, n in params if UNUSED.match(n)]
+                if unused_params:
+                    body = _body(tree, d, name)
+                    for n in unused_params:
+                        if re.search(r"\b" + n + r"\b", body):
+                            add(
+                                d.file,
+                                name,
+                                "placeholder",
+                                f"line {d.line}: {n} is read",
+                            )
             elif defs:
                 owner = _owner(d, defs, views)
                 if owner and not owner.unspecified and _same_types(owner, d):

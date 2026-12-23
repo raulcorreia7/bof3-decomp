@@ -1,5 +1,6 @@
 /* scena16: one source file; the bytes show no boundary inside this image. */
 #include "scena16_00.h"
+#include "scenario/effect.h"
 #include "menu/save_data.h"
 
 static void Scene_RestorePalette(void);
