@@ -301,7 +301,7 @@ MATCH static void BMagic_KyrieMoteDraw(void) {
     if (SELF(PartyMember)->header.flags & 0x40) {
         return;
     }
-    if (!DECOMP_WS_PART_VISIBLE_X(SELF(PartyMember)->screen_x.value, 0x40, 0x1C1)) {
+    if (!VIEWPORT_PART_VISIBLE_X(SELF(PartyMember)->screen_x.value, 0x40, 0x1C1)) {
         return;
     }
     if ((u16)(SELF(PartyMember)->screen_y.value + 0x40) >= 0x171) {

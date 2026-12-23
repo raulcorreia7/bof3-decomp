@@ -9,14 +9,16 @@ MATCH void Party_MemberSwap(u32 slot_a, u32 slot_b, u32 skip_state) {
     g_GameState = &g_Game.members[slot_a & BYTE_MASK];
     SELF_SET(g_GameState);
     Party_MemberLoadSprite(g_GameState->chr.character_id, slot_a & BYTE_MASK);
-    g_GameState->chr             = g_SaveData.characters[g_CharSlot[g_GameState->chr.character_id]];
-    g_GameState->character_index = g_CharSlot[g_GameState->chr.character_id];
+    g_GameState->chr =
+        g_SaveData.characters[Seam_ReadU8(g_CharSlot, CHAR_ID_SLOT_COUNT, g_GameState->chr.character_id, 0u)];
+    g_GameState->character_index = Seam_ReadU8(g_CharSlot, CHAR_ID_SLOT_COUNT, g_GameState->chr.character_id, 0u);
 
     g_GameState = &g_Game.members[slot_b & BYTE_MASK];
     SELF_SET(g_GameState);
     Party_MemberLoadSprite(g_GameState->chr.character_id, slot_b & BYTE_MASK);
-    g_GameState->chr             = g_SaveData.characters[g_CharSlot[g_GameState->chr.character_id]];
-    g_GameState->character_index = g_CharSlot[g_GameState->chr.character_id];
+    g_GameState->chr =
+        g_SaveData.characters[Seam_ReadU8(g_CharSlot, CHAR_ID_SLOT_COUNT, g_GameState->chr.character_id, 0u)];
+    g_GameState->character_index = Seam_ReadU8(g_CharSlot, CHAR_ID_SLOT_COUNT, g_GameState->chr.character_id, 0u);
 }
 
 /* func_801BE920 */
@@ -94,7 +96,9 @@ MATCH void Party_RollPreemptiveBattle(void) {
         while ((random = RANDOM_MASK(0x7F)) >= 101) {
         }
         if (slot < g_Game.party_size) {
-            if (g_SaveData.characters[g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][slot]]]
+            if (g_SaveData
+                    .characters[Seam_ReadU8(g_CharSlot, CHAR_ID_SLOT_COUNT,
+                                            g_SaveData.party.order[PARTY_ORDER_FIELD][slot], 0u)]
                     .stats.surprise_chance >= random) {
                 id = Actor_FindFreeSpawned();
                 if (id != GAME_NONE) {

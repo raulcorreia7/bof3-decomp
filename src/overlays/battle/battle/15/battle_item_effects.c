@@ -46,7 +46,7 @@ MATCH void Battle_ApplyQueuedHit(void) {
                          action_word & BYTE_MASK);
     }
     if (!HOOK_EVENT(HOOK_ABILITY_EFFECT, effect, g_Battle.action_type, g_Battle.action_id)) {
-        g_BattleItemEffects[effect]();
+        SYS_DISPATCH_CHECKED(g_BattleItemEffects, BATTLE_ITEM_EFFECT_COUNT, effect);
     }
 
     if (BATTLER_IS_PLAYER(g_Battle.target)) {
@@ -148,6 +148,54 @@ MATCH void Battle_ApplyQueuedHit(void) {
                 ENEMY_COMBATANT(g_Battle.target).turn.target_flags &= ~BATTLE_HIT_AP_LANDED;
             }
         }
+    }
+
+    if (Seam_DeferDrainApply() && (g_Battle.action->drain_flags == 1 || g_Battle.action->drain_flags == 2)) {
+        s16 drain_value = 0;
+        s16 gained      = 0;
+
+        if (g_Battle.action->drain_flags == 1) {
+            if (BATTLER_IS_PLAYER(g_Battle.target) || ENEMY_COMBATANT(g_Battle.target).hp != HALF_MASK) {
+                drain_value = g_Battle.target_record->hp_change > 0 ? g_Battle.target_record->hp_change : 0;
+            }
+            if (g_Battle.active_battler < 3) {
+                if (g_Game.members[g_Battle.active_battler].chr.stats.max_hp <
+                    g_Game.members[g_Battle.active_battler].chr.hp + drain_value) {
+                    g_Battle.action->drain_flags |= BATTLE_DRAIN_FLAG_HP_OVERFLOW;
+                }
+                gained = Char_AddPoints(&g_Game.members[g_Battle.active_battler].chr.hp,
+                                        g_Game.members[g_Battle.active_battler].chr.stats.max_hp, drain_value);
+            } else {
+                if (ENEMY_COMBATANT(g_Battle.active_battler).stats.max_hp <
+                    ENEMY_COMBATANT(g_Battle.active_battler).hp + drain_value) {
+                    g_Battle.action->drain_flags |= BATTLE_DRAIN_FLAG_HP_OVERFLOW;
+                }
+                gained = Char_AddPoints(&ENEMY_COMBATANT(g_Battle.active_battler).hp,
+                                        ENEMY_COMBATANT(g_Battle.active_battler).stats.max_hp, drain_value);
+            }
+            Battle_QueueAction(-gained, g_BattleActiveBattler_nv);
+        } else {
+            if (BATTLER_IS_PLAYER(g_Battle.target) || ENEMY_COMBATANT(g_Battle.target).ap != HALF_MASK) {
+                drain_value = g_Battle.target_record->ap_change > 0 ? g_Battle.target_record->ap_change : 0;
+            }
+            if (g_Battle.active_battler < 3) {
+                if (g_Game.members[g_Battle.active_battler].chr.stats.max_ap <
+                    g_Game.members[g_Battle.active_battler].chr.ap + drain_value) {
+                    g_Battle.action->drain_flags |= BATTLE_DRAIN_FLAG_AP_OVERFLOW;
+                }
+                gained = Char_AddPoints(&g_Game.members[g_Battle.active_battler].chr.ap,
+                                        g_Game.members[g_Battle.active_battler].chr.stats.max_ap, drain_value);
+            } else {
+                if (ENEMY_COMBATANT(g_Battle.active_battler).stats.max_ap <
+                    ENEMY_COMBATANT(g_Battle.active_battler).ap + drain_value) {
+                    g_Battle.action->drain_flags |= BATTLE_DRAIN_FLAG_AP_OVERFLOW;
+                }
+                gained = Char_AddPoints(&ENEMY_COMBATANT(g_Battle.active_battler).ap,
+                                        ENEMY_COMBATANT(g_Battle.active_battler).stats.max_ap, drain_value);
+            }
+            Battle_QueueActionEffect(-gained, g_BattleActiveBattler_nv);
+        }
+        g_Battle.action->drain_flags = 0;
     }
 }
 
@@ -299,7 +347,7 @@ MATCH void Battle_HealFullHP(void) {
     ctx = (BattleTargetSelection*)&g_Battle.target;
     sel = ctx->sel;
     if (BATTLER_IS_PLAYER(sel)) {
-        g_Battle.target_record->hp_change = -g_Game.members[sel].chr.stats.max_hp;
+        g_Battle.target_record->hp_change = Seam_NegUnsignedToS16(g_Game.members[sel].chr.stats.max_hp);
     } else {
         value = ENEMY_COMBATANT(sel).stats.max_hp;
         if (value == 0xFFFFu) {
@@ -310,7 +358,7 @@ MATCH void Battle_HealFullHP(void) {
         /* Negation materialized first, matching the original's evaluation order. */
         /* FAKE: scheduler rows j-target/negu/tail need s64 temp;
          * plain/s32/s16/order/hi-lo ladders miss. */
-        negated = (g_Battle.target_record->hp_change = -value);
+        negated = (g_Battle.target_record->hp_change = Seam_NegUnsignedToS16(value));
     }
 }
 
@@ -418,6 +466,9 @@ MATCH static void Battle_DrainHP(void) {
             g_Battle.target_record->hp_change = ENEMY_COMBATANT(g_Battle.target).hp / 5;
         }
         g_Battle.action->drain_flags = 1;
+        if (Seam_DeferDrainApply()) {
+            return;
+        }
         if (g_Battle.active_battler < 3) {
             if (g_Game.members[g_Battle.active_battler].chr.stats.max_hp <
                 g_Game.members[g_Battle.active_battler].chr.hp + g_Battle.target_record->hp_change) {
@@ -461,6 +512,9 @@ MATCH void Battle_DrainAP(void) {
         }
         g_Battle.action->drain_flags         = 2;
         g_Battle.target_record->target_flags = 2;
+        if (Seam_DeferDrainApply()) {
+            return;
+        }
         if (g_Battle.active_battler < 3) {
             if (g_Game.members[g_Battle.active_battler].chr.stats.max_ap <
                 g_Game.members[g_Battle.active_battler].chr.ap + g_Battle.target_record->ap_change) {

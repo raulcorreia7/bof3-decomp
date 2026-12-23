@@ -1,5 +1,6 @@
 /* area049: one source file; the bytes show no boundary inside this image. */
 #include "area049_14.h"
+#include "hooks/mods.h"
 #include "overlays/area/shared/Area_FindTriggerBox.h"
 
 #define AREA049_EXITS_BYTES           96
@@ -291,14 +292,14 @@ MATCH static void Area_SetCellCodes(void) {
 
 /* func_801F33A0 */
 MATCH static void Area_PlantCheckSlot1Rei(void) {
-    if (g_SaveData.party.order[PARTY_ORDER_FIELD][1] == CHAR_ID_REI) {
+    if (HOOK_SELECT(g_SaveData.party.order[PARTY_ORDER_FIELD][1], g_Game.members[1].chr.character_id) == CHAR_ID_REI) {
         g_ScriptVars[1] = 1;
     }
 }
 
 /* func_801F33C4 */
 MATCH static void Area_PlantCheckSlot2Rei(void) {
-    if (g_SaveData.party.order[PARTY_ORDER_FIELD][2] == CHAR_ID_REI) {
+    if (HOOK_SELECT(g_SaveData.party.order[PARTY_ORDER_FIELD][2], g_Game.members[2].chr.character_id) == CHAR_ID_REI) {
         g_ScriptVars[2] = 1;
     }
 }
@@ -314,21 +315,21 @@ MATCH static void Area_PlantCheckSlot2Rei(void) {
 /* Area_ClaimPartySlot0Type4 */
 /* func_801F3454 */
 MATCH static void Area_ClaimPartySlot0Type4(void) {
-    Area_ClaimPartyActor(0, g_AreaPlantActorSelections, 4);
+    Area_ClaimPartyActor(0, g_AreaPlantActorSelections, 12U, 4);
 }
 
 /* Area_ClaimPartySlot1Type4 */
 /* Area_ClaimPartySlot1Type4 */
 /* func_801F34D4 */
 MATCH static void Area_ClaimPartySlot1Type4(void) {
-    Area_ClaimPartyActor(1, g_AreaPlantActorSelections, 4);
+    Area_ClaimPartyActor(1, g_AreaPlantActorSelections, 12U, 4);
 }
 
 /* Area_ClaimPartySlot2Type4 */
 /* Area_ClaimPartySlot2Type4 */
 /* func_801F3554 */
 MATCH static void Area_ClaimPartySlot2Type4(void) {
-    Area_ClaimPartyActor(2, g_AreaPlantActorSelections, 4);
+    Area_ClaimPartyActor(2, g_AreaPlantActorSelections, 12U, 4);
 }
 
 /* func_801F35D4 */
@@ -380,7 +381,7 @@ MATCH static void Area_ResetCameraAlt(void) {
 /* Area_ClaimPartySlot2Type3 */
 /* func_801F376C */
 MATCH static void Area_ClaimPartySlot2Type3(void) {
-    Area_ClaimPartyActor(2, g_AreaPlantActorSelections, 3);
+    Area_ClaimPartyActor(2, g_AreaPlantActorSelections, 12U, 3);
 }
 
 /* func_801F37EC */

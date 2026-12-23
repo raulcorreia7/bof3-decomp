@@ -75,7 +75,7 @@ MATCH void Area_BridgeDrawBackdrop(void) {
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256), rect);
     GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(DR_MODE));
 
-    for (i = DECOMP_WS_CLOUD_START(); i < DECOMP_WS_CLOUD_END(3); i++) {
+    for (i = VIEWPORT_CLOUD_START(); i < VIEWPORT_CLOUD_END(3); i++) {
         poly = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(poly);
         SetShadeTex(poly, 1);
@@ -107,9 +107,9 @@ MATCH void Area_BridgeDrawBackdrop(void) {
         quad = &quads[i];
         SetPolyG4(quad);
         PSX_SET_SEMI_TRANSPARENT(quad);
-        setXY4(quad, DECOMP_WS_LEFT_IF(i == 0, x_stops[i]), 0x40, DECOMP_WS_RIGHT_IF(i == 3, x_next[i]), 0x40,
-               DECOMP_WS_LEFT_IF(i == 0, x_stops[i]), g_AreaBridgeBackdropStopsY[i] + band_offset,
-               DECOMP_WS_RIGHT_IF(i == 3, x_next[i]), g_AreaBridgeBackdropStopsY[1 + i] + band_offset);
+        setXY4(quad, VIEWPORT_LEFT_IF(i == 0, x_stops[i]), 0x40, VIEWPORT_RIGHT_IF(i == 3, x_next[i]), 0x40,
+               VIEWPORT_LEFT_IF(i == 0, x_stops[i]), g_AreaBridgeBackdropStopsY[i] + band_offset,
+               VIEWPORT_RIGHT_IF(i == 3, x_next[i]), g_AreaBridgeBackdropStopsY[1 + i] + band_offset);
         setRGB0(quad, 0xFF, 0xFF, 0xFF);
         setRGB1(quad, 0xFF, 0xFF, 0xFF);
         setRGB2(quad, 0, 0, 0);

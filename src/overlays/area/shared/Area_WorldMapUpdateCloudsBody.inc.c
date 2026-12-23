@@ -29,9 +29,9 @@
         COORD_INT(SELF(Actor)->pos.y) = -8;                                                                     \
     }                                                                                                           \
     if (abs(COORD_INT(g_AreaCamera.scroll_x) - COORD_INT(SELF(Actor)->pos.x)) >=                                \
-            DECOMP_WS_WORLDMAP_CLOUD_RANGE(WORLDMAP_CLOUD_DRAW_RANGE) &&                                        \
+            VIEWPORT_WORLDMAP_CLOUD_RANGE(WORLDMAP_CLOUD_DRAW_RANGE) &&                                         \
         abs(COORD_INT(g_AreaCamera.scroll_y) - COORD_INT(SELF(Actor)->pos.y)) >=                                \
-            DECOMP_WS_WORLDMAP_CLOUD_RANGE(WORLDMAP_CLOUD_DRAW_RANGE)) {                                        \
+            VIEWPORT_WORLDMAP_CLOUD_RANGE(WORLDMAP_CLOUD_DRAW_RANGE)) {                                         \
         return;                                                                                                 \
     }                                                                                                           \
     prim = (POLY_FT4*)g_GfxPrimCursor;                                                                          \

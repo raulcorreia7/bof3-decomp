@@ -906,9 +906,9 @@ static inline void Menu_SlidePanelIn(void) {
     MenuPanelTask* task;
 
     task = g_UIPanelCurrent;
-    task->pos.vx += DECOMP_WS_PANEL_STEP_X(MENU_PANEL_STEP_X);
-    if (task->pos.vx >= DECOMP_WS_PANEL_OFF_RIGHT() + 1) {
-        task->pos.vx = DECOMP_WS_PANEL_OFF_RIGHT();
+    task->pos.vx += VIEWPORT_PANEL_STEP_X(MENU_PANEL_STEP_X);
+    if (task->pos.vx >= VIEWPORT_PANEL_OFF_RIGHT() + 1) {
+        task->pos.vx = VIEWPORT_PANEL_OFF_RIGHT();
         task->state  = 0;
     }
 }
@@ -918,9 +918,9 @@ static inline void Menu_RetreatPanelXToMinus200(void) {
     MenuPanelTask* task;
 
     task = g_UIPanelCurrent;
-    task->pos.vx -= DECOMP_WS_PANEL_STEP_X(MENU_PANEL_STEP_X);
-    if (task->pos.vx < DECOMP_WS_PANEL_OFF_LEFT(-200)) {
-        task->pos.vx = DECOMP_WS_PANEL_OFF_LEFT(-200);
+    task->pos.vx -= VIEWPORT_PANEL_STEP_X(MENU_PANEL_STEP_X);
+    if (task->pos.vx < VIEWPORT_PANEL_OFF_LEFT(-200)) {
+        task->pos.vx = VIEWPORT_PANEL_OFF_LEFT(-200);
         task->state  = 0;
     }
 }

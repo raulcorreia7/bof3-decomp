@@ -361,7 +361,7 @@ MATCH static u32 Char_GetExpToNextLevel(s32 slot) {
     total = 0;
     index = Battle_GetCharacterSlot(g_Game.members[slot & BYTE_MASK].chr.character_id);
     i     = 0;
-    while (i <= g_SaveData.characters[index].level) {
+    while (Seam_LoopInBounds(i, g_SaveData.characters[index].level, LEVEL_GROWTH_LEVEL_COUNT)) {
         total += g_LevelGrowth[index][i].exp;
         i++;
     }

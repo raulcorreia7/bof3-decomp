@@ -71,7 +71,7 @@ object or `#include`d.
     `lz77_decode`).
   - Second-`.text`-segment functions (`Camera_SetEncounter` and its four `func_801C7...` neighbours).
   - `Item_GetRecord`, `Item_GetEquipability`, `Item_GetFlags`, `Item_GetDescription`, `Item_CanEquip`
-    (4-byte zero fills between `.rodata` tables `D_80149F3C`–`D_80149F84` prove separate objects;
+    (4-byte zero fills between `.rodata` tables `D_80149F3C` through `D_80149F84` prove separate objects;
     folding removes the fills and breaks the match).
   - `Battle_CommandGridIconStart` in `battle/15` (defines `FAKE_DECL_SELF_VOLATILE`).
   - `sound` and `emi`: already single units that include cross-module bodies

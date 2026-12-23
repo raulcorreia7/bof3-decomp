@@ -11,7 +11,7 @@ MATCH static u32 Char_GetExpProgress(u32 character, u32 level, u32 exp) {
     if (second == first) {
         result = 0;
     } else {
-        result = (((exp - first) * 0x18) / (second - first)) & BYTE_MASK;
+        result = Seam_LerpRatioU32(exp, first, second, 0x18) & BYTE_MASK;
     }
     return result;
 }

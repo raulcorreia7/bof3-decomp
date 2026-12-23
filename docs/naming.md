@@ -32,7 +32,7 @@ the tag, never an argument's type.
   takes the screen tag (`Shop_`, `Master_`, `Fairy_`, `SAVE_`, `Title_`).
 - Cross-image copies: an identical copy in another overlay keeps its name. When the same link sees
   both copies (an overlay copy of an exe function), name the overlay copy `<Name>_<ADDR>` with an
-  alias row citing the original—never `_<image>`.
+  alias row citing the original, never `_<image>`.
 
 ## Functions: verb-first vs object-first
 
@@ -43,7 +43,7 @@ the tag, never an argument's type.
    named, rename the first two in the same change.
 
 Qualifiers go last (`Battle_TargetNext`, `Battle_TargetPrev`). A function called through a table or
-hook takes a plain action name—never a `Cb`/`Callback`/`Handler`/`Routine` suffix (in PsyQ,
+hook takes a plain action name, never a `Cb`/`Callback`/`Handler`/`Routine` suffix (in PsyQ,
 `Callback` names the registration function). One function pointer called at an event is
 `g_<Tag><Event>Hook`.
 
@@ -87,26 +87,26 @@ Name test: max three words after the tag, no `And` or step list, no storage word
 - Battle participants: `Battler`, `PartyMember`, `EnemyBattler`
 - Enemy definition: `Enemy` (from `BENEMY`)
 - Item category 3: `Accessory` (`g_Accessories`, `AccessoryId`, `ACCESSORY_*`,
-  `ITEM_CATEGORY_ACCESSORY`) — covers worn accessories, fishing lures, and rods in one table
+  `ITEM_CATEGORY_ACCESSORY`), covering worn accessories, fishing lures, and rods in one table
 - Leading `B` in a disc label marks the battle copy (`BPLCHAR`, `BENEMY`, `BMAGIC`).
 
 ### Disc words
 
-| Disc label            | Meaning                                                              |
-| --------------------- | -------------------------------------------------------------------- |
-| `SLUS_004.22`         | Main executable (`src/engine/slus`)                                  |
-| `LOGO/LOGO.EXE`       | Logo player (`src/logo`, separate address space)                     |
-| `GAME` (slot 0 / 1)   | Engine `game/00`; `title` screen                                     |
-| `BATTLE`              | Battle program                                                       |
-| `BENEMY`              | `Enemy` definitions                                                  |
-| `BMAGIC`, `MAGIC#`    | Battle magic (`BMagic_`)                                             |
-| `PLCHAR`, `BPLCHAR`   | Player character archives (field / battle)                           |
-| `PLP###`              | Party code; digits name its characters (`PLP012`: Ryu, Nina, Garr)   |
-| `COMMU00`–`COMMU05`   | Fairy Village (`COMMU00` program, `COMMU01`–`COMMU05` event scripts) |
-| `BATE`                | Ability menu (`Game_AbilityMenuLoad`)                                |
-| `SHISU`               | `scena11` shisu mixing screen (`Game_ShisuLoad`)                     |
-| `SISYOU` (師匠)       | `Master` menu                                                        |
-| `SHOP` / `START`      | Shop program / start menu                                            |
-| `BGM###`, `COMN_SE`   | Music (`BGM`), sound effects (`SE`)                                  |
-| `SCENA##`, `SCE##EF*` | Scene controller, scene effect                                       |
-| `WORLD##/AREA###`     | Area code                                                            |
+| Disc label             | Meaning                                                                 |
+| ---------------------- | ----------------------------------------------------------------------- |
+| `SLUS_004.22`          | Main executable (`src/engine/slus`)                                     |
+| `LOGO/LOGO.EXE`        | Logo player (`src/logo`, separate address space)                        |
+| `GAME` (slot 0 / 1)    | Engine `game/00`; `title` screen                                        |
+| `BATTLE`               | Battle program                                                          |
+| `BENEMY`               | `Enemy` definitions                                                     |
+| `BMAGIC`, `MAGIC#`     | Battle magic (`BMagic_`)                                                |
+| `PLCHAR`, `BPLCHAR`    | Player character archives (field / battle)                              |
+| `PLP###`               | Party code; digits name its characters (`PLP012`: Ryu, Nina, Garr)      |
+| `COMMU00` to `COMMU05` | Fairy Village (`COMMU00` program, `COMMU01` to `COMMU05` event scripts) |
+| `BATE`                 | Ability menu (`Game_AbilityMenuLoad`)                                   |
+| `SHISU`                | `scena11` shisu mixing screen (`Game_ShisuLoad`)                        |
+| `SISYOU` (師匠)        | `Master` menu                                                           |
+| `SHOP` / `START`       | Shop program / start menu                                               |
+| `BGM###`, `COMN_SE`    | Music (`BGM`), sound effects (`SE`)                                     |
+| `SCENA##`, `SCE##EF*`  | Scene controller, scene effect                                          |
+| `WORLD##/AREA###`      | Area code                                                               |

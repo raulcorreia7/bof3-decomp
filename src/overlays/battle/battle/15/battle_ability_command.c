@@ -397,7 +397,7 @@ MATCH static void Battle_InitAbilityPanel(void) {
     } else {
         panel->tab_switchable = flags & 2;
     }
-    panel->pos.vx             = DECOMP_WS_PANEL_OFF_RIGHT();
+    panel->pos.vx             = VIEWPORT_PANEL_OFF_RIGHT();
     panel->pos.vy             = 0x3F;
     tail                      = g_BattleMessageSlot->slot;
     g_UIPanelTasks[19].active = 0;
@@ -431,7 +431,7 @@ MATCH void Battle_OpenChoicePanel(void) {
     panel->tabs           = 0;
     panel->member         = entry_index;
     flags                 = actor_turn->action_flags.value;
-    panel->pos.vx         = DECOMP_WS_PANEL_OFF_RIGHT();
+    panel->pos.vx         = VIEWPORT_PANEL_OFF_RIGHT();
     panel->pos.vy         = 0x3F;
     panel->tab_switchable = flags & 2;
     g_InoculationState[0] = message_slot->slot;

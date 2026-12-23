@@ -700,7 +700,7 @@ MATCH static void BMagic_WeretigerRebuildMap(void) {
     s32       row;
     s32       col;
 
-    for (row = 0; row < DECOMP_WS_CELL_CAPACITY; row++) {
+    for (row = 0; row < VIEWPORT_CELL_CAPACITY; row++) {
         for (col = 0; col < 2; col++) {
             g_AreaCellPrims[row][col].pad1 = 0;
             g_AreaCellPrims[row][col].pad2 = 0;
@@ -710,7 +710,7 @@ MATCH static void BMagic_WeretigerRebuildMap(void) {
     g_AreaCameraY     = 0x8000 - (g_AreaScrollTargetY >> 8);
     g_AreaTileOriginX = FIX_INT(g_AreaScrollTargetX) - 24;
     g_AreaTileOriginY = FIX_INT(g_AreaScrollTargetY) + 3;
-    DECOMP_WS_RESET_CELL_PACKETS();
+    VIEWPORT_RESET_CELL_PACKETS();
     if (g_AreaMapBundle.scroll != 0) {
         g_AreaTileRemainderY = g_AreaMapBundle.scroll;
     } else {
@@ -736,8 +736,8 @@ MATCH static void BMagic_WeretigerRebuildMap(void) {
             BMagic_ProjectCell(row, col, cell);
         }
     }
-    row   = DECOMP_WS_CELL_CAPACITY - 1;
-    order = &g_AreaCellPrimFreeSlots[DECOMP_WS_CELL_CAPACITY - 1];
+    row   = VIEWPORT_CELL_CAPACITY - 1;
+    order = &g_AreaCellPrimFreeSlots[VIEWPORT_CELL_CAPACITY - 1];
     for (; row >= 0; row--) {
         *order = row;
         order--;

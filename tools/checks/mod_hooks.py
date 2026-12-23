@@ -155,7 +155,7 @@ def rows() -> list[tuple[str, str, int, str, str]]:
 
 
 NAMED = re.compile(
-    r"^[ \t]*#\s*(?:ifndef|define)\s+((?:HOOK|DECOMP)_[A-Z0-9_]+)\b", re.M
+    r"^[ \t]*#\s*(?:ifndef|define)\s+((?:HOOK|DECOMP|VIEWPORT)_[A-Z0-9_]+)\b", re.M
 )
 KEYS = {
     "id",

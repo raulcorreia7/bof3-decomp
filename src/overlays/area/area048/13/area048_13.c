@@ -372,7 +372,7 @@ MATCH static void Area_LightColumnDrawGlow(s32 mode) {
     cell_x                    = g_AreaMomoTowerLightGlowCellsX[mode] << 16;
     cell_y                    = g_AreaMomoTowerLightGlowCellsY[mode] << 16;
     depth                     = RotTransPers(g_ScratchPadVectors, (s32*)g_ScratchPad.screen, &p, &flag);
-    if (DECOMP_WS_SCENE_CULL_X((u16)g_ScratchPad.screen[0])) {
+    if (VIEWPORT_SCENE_CULL_X((u16)g_ScratchPad.screen[0])) {
         return;
     }
     if (((u32)((u16)g_ScratchPad.screen[1] + 0x96) & HALF_MASK) >= 0x1C3) {

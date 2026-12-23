@@ -473,7 +473,7 @@ MATCH void Title_UpdateBannerFade(void) { /* func_801D18F8 */
     marker                = 320;
 
     for (; i < 4; x += TITLE_BANNER_WIDTH - 1, i++, marker += 128) {
-        if (DECOMP_WS_SCROLLED_PAST(i < (s16)state->scroll / 640, x + TITLE_BANNER_WIDTH)) {
+        if (VIEWPORT_SCROLLED_PAST(i < (s16)state->scroll / 640, x + TITLE_BANNER_WIDTH)) {
             continue;
         }
 

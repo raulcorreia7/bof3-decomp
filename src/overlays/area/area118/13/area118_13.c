@@ -586,7 +586,7 @@ MATCH static void Area_FactoryDrawWallLine(void) {
 /* Area_ClaimPartySlot0Type1 */
 /* func_801F4B88 */
 MATCH static void Area_ClaimPartySlot0Type1(void) {
-    Area_ClaimPartyActor(0, g_AreaFactoryPartyClaimScripts, 1);
+    Area_ClaimPartyActor(0, g_AreaFactoryPartyClaimScripts, 12U, 1);
 }
 
 /* D_801F511C */

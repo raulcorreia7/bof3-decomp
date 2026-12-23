@@ -1,5 +1,6 @@
 /* area067: one source file; the bytes show no boundary inside this image. */
 #include "area067_14.h"
+#include "hooks/mods.h"
 #include "platform/seams.h"
 
 #define AREA067_POS_COUNT     3
@@ -522,11 +523,13 @@ MATCH void Area_SpawnPartySlot0Actor(void) {
     s32 result;
 
     SELF_SET(&g_Game.members[0]);
-    index     = g_SaveData.party.order[PARTY_ORDER_FIELD][0];
-    y         = g_Game.members[0].pos.y.fixed;
-    x         = g_Game.members[0].pos.x.fixed;
-    selection = g_AreaMaekyssGorgeType3MemberSpawns[index];
-    result    = Actor_SpawnAt(3, 0, selection, x, y, g_Game.members[0].pos.z.fixed);
+    index = HOOK_SELECT(g_SaveData.party.order[PARTY_ORDER_FIELD][0], g_Game.members[0].chr.character_id);
+    Seam_GuardIndexVoid(index, AREA067_MAEKYSS_GORGE_TYPE_3_MEMBER_SPAWNS_BYTES);
+    y = g_Game.members[0].pos.y.fixed;
+    x = g_Game.members[0].pos.x.fixed;
+    selection =
+        Seam_ReadU8(g_AreaMaekyssGorgeType3MemberSpawns, AREA067_MAEKYSS_GORGE_TYPE_3_MEMBER_SPAWNS_BYTES, index, 0u);
+    result = Actor_SpawnAt(3, 0, selection, x, y, g_Game.members[0].pos.z.fixed);
     if ((u8)result != GAME_NONE) {
         SELF(Actor)->param.value = result;
     }
@@ -535,17 +538,19 @@ MATCH void Area_SpawnPartySlot0Actor(void) {
 /* func_801F400C */
 MATCH void Area_SpawnPartySlot1Actor(void) {
     u8  index;
-    s16 y;
-    s16 x;
+    s32 y;
+    s32 x;
     u8  selection;
     s32 result;
 
     SELF_SET(&g_Game.members[1]);
-    index     = g_SaveData.party.order[PARTY_ORDER_FIELD][1];
-    y         = g_Game.members[1].screen_y.signed_value;
-    x         = g_Game.members[1].screen_x.signed_value;
-    selection = g_AreaMaekyssGorgeType3MemberSpawns[index];
-    result    = Actor_SpawnAt(3, 0, selection, x, y, g_Game.members[1].pos.z.fixed);
+    index = HOOK_SELECT(g_SaveData.party.order[PARTY_ORDER_FIELD][1], g_Game.members[1].chr.character_id);
+    Seam_GuardIndexVoid(index, AREA067_MAEKYSS_GORGE_TYPE_3_MEMBER_SPAWNS_BYTES);
+    y = HOOK_SELECT(g_Game.members[1].screen_y.signed_value, g_Game.members[1].pos.y.fixed);
+    x = HOOK_SELECT(g_Game.members[1].screen_x.signed_value, g_Game.members[1].pos.x.fixed);
+    selection =
+        Seam_ReadU8(g_AreaMaekyssGorgeType3MemberSpawns, AREA067_MAEKYSS_GORGE_TYPE_3_MEMBER_SPAWNS_BYTES, index, 0u);
+    result = Actor_SpawnAt(3, 0, selection, x, y, g_Game.members[1].pos.z.fixed);
     if ((u8)result != GAME_NONE) {
         SELF(Actor)->param.value = result;
     }
@@ -554,17 +559,19 @@ MATCH void Area_SpawnPartySlot1Actor(void) {
 /* func_801F4098 */
 MATCH void Area_SpawnPartySlot2Actor(void) {
     u8  index;
-    s16 y;
-    s16 x;
+    s32 y;
+    s32 x;
     u8  selection;
     s32 result;
 
     SELF_SET(&g_Game.members[2]);
-    index     = g_SaveData.party.order[PARTY_ORDER_FIELD][2];
-    y         = g_Game.members[2].screen_y.signed_value;
-    x         = g_Game.members[2].screen_x.signed_value;
-    selection = g_AreaMaekyssGorgeType3MemberSpawns[index];
-    result    = Actor_SpawnAt(3, 0, selection, x, y, g_Game.members[2].pos.z.fixed);
+    index = HOOK_SELECT(g_SaveData.party.order[PARTY_ORDER_FIELD][2], g_Game.members[2].chr.character_id);
+    Seam_GuardIndexVoid(index, AREA067_MAEKYSS_GORGE_TYPE_3_MEMBER_SPAWNS_BYTES);
+    y = HOOK_SELECT(g_Game.members[2].screen_y.signed_value, g_Game.members[2].pos.y.fixed);
+    x = HOOK_SELECT(g_Game.members[2].screen_x.signed_value, g_Game.members[2].pos.x.fixed);
+    selection =
+        Seam_ReadU8(g_AreaMaekyssGorgeType3MemberSpawns, AREA067_MAEKYSS_GORGE_TYPE_3_MEMBER_SPAWNS_BYTES, index, 0u);
+    result = Actor_SpawnAt(3, 0, selection, x, y, g_Game.members[2].pos.z.fixed);
     if ((u8)result != GAME_NONE) {
         SELF(Actor)->param.value = result;
     }
@@ -574,42 +581,42 @@ MATCH void Area_SpawnPartySlot2Actor(void) {
 /* Area_ClaimPartySlot0Type3 */
 /* func_801F4124 */
 MATCH void Area_ClaimPartySlot0Type3(void) {
-    Area_ClaimPartyActor(0, g_AreaMaekyssGorgeType3MemberSpawns, 3);
+    Area_ClaimPartyActor(0, g_AreaMaekyssGorgeType3MemberSpawns, 8U, 3);
 }
 
 /* Area_ClaimPartySlot1Type3 */
 /* Area_ClaimPartySlot1Type3 */
 /* func_801F41A4 */
 MATCH void Area_ClaimPartySlot1Type3(void) {
-    Area_ClaimPartyActor(1, g_AreaMaekyssGorgeType3MemberSpawns, 3);
+    Area_ClaimPartyActor(1, g_AreaMaekyssGorgeType3MemberSpawns, 8U, 3);
 }
 
 /* Area_ClaimPartySlot2Type3 */
 /* Area_ClaimPartySlot2Type3 */
 /* func_801F4224 */
 MATCH void Area_ClaimPartySlot2Type3(void) {
-    Area_ClaimPartyActor(2, g_AreaMaekyssGorgeType3MemberSpawns, 3);
+    Area_ClaimPartyActor(2, g_AreaMaekyssGorgeType3MemberSpawns, 8U, 3);
 }
 
 /* Area_ClaimPartySlot0Type1 */
 /* Area_ClaimPartySlot0Type1 */
 /* func_801F42A4 */
 MATCH void Area_ClaimPartySlot0Type1(void) {
-    Area_ClaimPartyActor(0, g_AreaMaekyssGorgeType1MemberClaims, 1);
+    Area_ClaimPartyActor(0, g_AreaMaekyssGorgeType1MemberClaims, 8U, 1);
 }
 
 /* Area_ClaimPartySlot1Type1 */
 /* Area_ClaimPartySlot1Type1 */
 /* func_801F4324 */
 MATCH void Area_ClaimPartySlot1Type1(void) {
-    Area_ClaimPartyActor(1, g_AreaMaekyssGorgeType1MemberClaims, 1);
+    Area_ClaimPartyActor(1, g_AreaMaekyssGorgeType1MemberClaims, 8U, 1);
 }
 
 /* Area_ClaimPartySlot2Type1 */
 /* Area_ClaimPartySlot2Type1 */
 /* func_801F43A4 */
 MATCH void Area_ClaimPartySlot2Type1(void) {
-    Area_ClaimPartyActor(2, g_AreaMaekyssGorgeType1MemberClaims, 1);
+    Area_ClaimPartyActor(2, g_AreaMaekyssGorgeType1MemberClaims, 8U, 1);
 }
 
 /* func_801F4424 */
@@ -642,7 +649,7 @@ MATCH void Area_StopSequence(void) {
 /* Area_ClaimPartySlot0Type4 */
 /* func_801F449C */
 MATCH void Area_ClaimPartySlot0Type4(void) {
-    Area_ClaimPartyActor(0, g_AreaMaekyssGorgeType4MemberClaims, 4);
+    Area_ClaimPartyActor(0, g_AreaMaekyssGorgeType4MemberClaims, 12U, 4);
 }
 
 /* func_801F451C */

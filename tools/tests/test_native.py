@@ -997,41 +997,41 @@ static struct { struct { int flags; } header; } sprite;
 
 static void draw(u16 x, u16 y) {
     drawn = 0;
-    DECOMP_WS_SPRITE_CULL(&sprite, x, y);
+    VIEWPORT_SPRITE_CULL(&sprite, x, y);
     drawn = 1;
 }
 
 int main(void) {
     int x;
     for (x = -32768; x <= 32767; ++x) {
-        assert(DECOMP_WS_CELL_CULL_X(x) == ((u16)(x + 0x32) >= 0x1A5U));
+        assert(VIEWPORT_CELL_CULL_X(x) == ((u16)(x + 0x32) >= 0x1A5U));
         draw(x, 0);
         assert(drawn == ((u16)(x + 0x40) <= 0x1C0));
         assert(sprite.header.flags == !drawn);
     }
-    assert(DECOMP_WS_RING_INSET(4) == 4);
+    assert(VIEWPORT_RING_INSET(4) == 4);
     /* Bridge clouds and both desert sky layers scroll in 256-pixel tiles. */
-    assert(DECOMP_WS_CLOUD_START() == 0);
+    assert(VIEWPORT_CLOUD_START() == 0);
     for (x = 0; x <= 120; ++x) {
         int phase;
         left = -x;
         right = SCREEN_WIDTH + x;
         for (phase = 0; phase < 256; ++phase) {
-            assert(phase + (DECOMP_WS_CLOUD_START() - 1) * 256 <= left);
+            assert(phase + (VIEWPORT_CLOUD_START() - 1) * 256 <= left);
             assert(phase + 2 * 256 >= right);
         }
-        assert(DECOMP_WS_LEFT_IF(1, 0) == left);
-        assert(DECOMP_WS_RIGHT_IF(1, 320) == right);
-        assert(DECOMP_WS_LEFT_IF(0, 60) == 60);
-        assert(DECOMP_WS_RIGHT_IF(0, 260) == 260);
+        assert(VIEWPORT_LEFT_IF(1, 0) == left);
+        assert(VIEWPORT_RIGHT_IF(1, 320) == right);
+        assert(VIEWPORT_LEFT_IF(0, 60) == 60);
+        assert(VIEWPORT_RIGHT_IF(0, 260) == 260);
     }
     left = -40;
     right = 361;
     left_calls = right_calls = 0;
-    assert(DECOMP_WS_RING_INSET(10) == 2);
+    assert(VIEWPORT_RING_INSET(10) == 2);
     assert(left_calls == 1 && right_calls == 1);
-    assert(DECOMP_WS_RING_INSET(8) == 0);
-    assert(DECOMP_WS_RING_INSET(1) == 0);
+    assert(VIEWPORT_RING_INSET(8) == 0);
+    assert(VIEWPORT_RING_INSET(1) == 0);
     /* Both extra flanks skip the gameplay RNG. The original columns still consume it. */
     for (x = 0; x < 26; ++x) {
         assert(DecompWs_MarginRecord(x, 1, 4, 0, 28) == (x < 3 || x >= 23));
@@ -1042,33 +1042,33 @@ int main(void) {
         assert(!DecompWs_MarginRecord(x, 0, 1, 1, 28));
     }
     left_calls = right_calls = 0;
-    assert(!DECOMP_WS_CELL_CULL_X(-210));
+    assert(!VIEWPORT_CELL_CULL_X(-210));
     assert(left_calls == 1 && right_calls == 1);
-    assert(DECOMP_WS_CELL_CULL_X(-211));
-    assert(!DECOMP_WS_CELL_CULL_X(531));
-    assert(DECOMP_WS_CELL_CULL_X(532));
+    assert(VIEWPORT_CELL_CULL_X(-211));
+    assert(!VIEWPORT_CELL_CULL_X(531));
+    assert(VIEWPORT_CELL_CULL_X(532));
     left_calls = right_calls = 0;
-    assert(!DECOMP_WS_SCENE_CULL_X(-210));
+    assert(!VIEWPORT_SCENE_CULL_X(-210));
     assert(left_calls == 1 && right_calls == 1);
-    assert(DECOMP_WS_SCENE_CULL_X(-211));
-    assert(!DECOMP_WS_SCENE_CULL_X(531));
-    assert(DECOMP_WS_SCENE_CULL_X(532));
+    assert(VIEWPORT_SCENE_CULL_X(-211));
+    assert(!VIEWPORT_SCENE_CULL_X(531));
+    assert(VIEWPORT_SCENE_CULL_X(532));
     /* Vertical cell, part, sprite-pair, and scene cull margins on widescreen. */
-    assert(!DECOMP_WS_CELL_CULL_Y(-320));
-    assert(DECOMP_WS_CELL_CULL_Y(-321));
-    assert(!DECOMP_WS_CELL_CULL_Y(480));
-    assert(DECOMP_WS_CELL_CULL_Y(481));
-    assert(DECOMP_WS_PART_VISIBLE_Y(-256, 0x95, 0x1C1U));
-    assert(!DECOMP_WS_PART_VISIBLE_Y(-257, 0x95, 0x1C1U));
-    assert(DECOMP_WS_PART_VISIBLE_Y(440, 0x95, 0x1C1U));
-    assert(!DECOMP_WS_PART_VISIBLE_Y(441, 0x95, 0x1C1U));
-    assert(DECOMP_WS_SPRITE_PAIR_VISIBLE_Y(-256, 440));
-    assert(!DECOMP_WS_SPRITE_PAIR_VISIBLE_Y(-257, 440));
-    assert(!DECOMP_WS_SPRITE_PAIR_VISIBLE_Y(-256, 441));
-    assert(!DECOMP_WS_SCENE_CULL_Y(-256));
-    assert(DECOMP_WS_SCENE_CULL_Y(-257));
-    assert(!DECOMP_WS_SCENE_CULL_Y(440));
-    assert(DECOMP_WS_SCENE_CULL_Y(441));
+    assert(!VIEWPORT_CELL_CULL_Y(-320));
+    assert(VIEWPORT_CELL_CULL_Y(-321));
+    assert(!VIEWPORT_CELL_CULL_Y(480));
+    assert(VIEWPORT_CELL_CULL_Y(481));
+    assert(VIEWPORT_PART_VISIBLE_Y(-256, 0x95, 0x1C1U));
+    assert(!VIEWPORT_PART_VISIBLE_Y(-257, 0x95, 0x1C1U));
+    assert(VIEWPORT_PART_VISIBLE_Y(440, 0x95, 0x1C1U));
+    assert(!VIEWPORT_PART_VISIBLE_Y(441, 0x95, 0x1C1U));
+    assert(VIEWPORT_SPRITE_PAIR_VISIBLE_Y(-256, 440));
+    assert(!VIEWPORT_SPRITE_PAIR_VISIBLE_Y(-257, 440));
+    assert(!VIEWPORT_SPRITE_PAIR_VISIBLE_Y(-256, 441));
+    assert(!VIEWPORT_SCENE_CULL_Y(-256));
+    assert(VIEWPORT_SCENE_CULL_Y(-257));
+    assert(!VIEWPORT_SCENE_CULL_Y(440));
+    assert(VIEWPORT_SCENE_CULL_Y(441));
     /* Sprite draw cull widens by +0x60 + margin/4 horizontally and +0x40 vertically
      * while ACTOR_FLAG_OFFSCREEN stays tied to retail bounds. */
     draw(-210, 368);
@@ -1117,10 +1117,10 @@ int main(void) {
     }
     left = 0;
     right = SCREEN_WIDTH;
-    assert(!DECOMP_WS_SCENE_CULL_X(-60));
-    assert(DECOMP_WS_SCENE_CULL_X(-61));
-    assert(!DECOMP_WS_SCENE_CULL_X(380));
-    assert(DECOMP_WS_SCENE_CULL_X(381));
+    assert(!VIEWPORT_SCENE_CULL_X(-60));
+    assert(VIEWPORT_SCENE_CULL_X(-61));
+    assert(!VIEWPORT_SCENE_CULL_X(380));
+    assert(VIEWPORT_SCENE_CULL_X(381));
     return 0;
 }
 """,

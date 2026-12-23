@@ -183,14 +183,17 @@ MATCH void Area_ApplyCellPatches(u8* record) {
                 i += 2;
                 break;
             case AREA_PART_PATCH_CELL:
-                cells                    = (u32*)AREA_MAP_CELLS + row * g_AreaMapBundle.width;
-                slot                     = (u32*)(column * 4 + (uptr)cells);
-                *slot                    = entry[cond + 1].word;
-                g_AreaCameraRefreshCount = 2;
+                if (Seam_GridInBounds(column, row, g_AreaMapBundle.width, g_AreaMapBundle.height)) {
+                    cells                    = (u32*)AREA_MAP_CELLS + row * g_AreaMapBundle.width;
+                    slot                     = (u32*)(column * 4 + (uptr)cells);
+                    *slot                    = entry[cond + 1].word;
+                    g_AreaCameraRefreshCount = 2;
+                }
                 i += 3;
                 break;
             default:
-                *(g_AreaCellCodes + column + row * g_AreaMapBundle.width) = entry[1].word >> (cond * 16);
+                Seam_GridWriteU8(g_AreaCellCodes, column, row, g_AreaMapBundle.width, g_AreaMapBundle.height,
+                                 entry[1].word >> (cond * 16));
                 i += 2;
                 break;
         }
@@ -262,11 +265,11 @@ MATCH void Area_SceneDrawSprite(u8* record, s32 origin_x, s32 origin_y) {
               ((AreaSceneSpriteRecord*)record)->origin.raw);
     /* FAKE: retail reads D_1F800034 as u16[]. */
     z = RotTransPers(g_ScratchPadVectors, (s32*)((u16*)g_ScratchPad.screen), &depth, &flag);
-    if (DECOMP_WS_SCENE_CULL_X(((u16*)g_ScratchPad.screen)[0])) {
+    if (VIEWPORT_SCENE_CULL_X(((u16*)g_ScratchPad.screen)[0])) {
         return;
     }
     /* FAKE: retail reads D_1F800034 as u16[]. */
-    if (DECOMP_WS_SCENE_CULL_Y(((u16*)g_ScratchPad.screen)[1])) {
+    if (VIEWPORT_SCENE_CULL_Y(((u16*)g_ScratchPad.screen)[1])) {
         return;
     }
     i = 0;
@@ -392,7 +395,7 @@ MATCH void Area_BundleRunOpcodes(void) {
     while (*(u32*)record != 0) {
         opcode = record[3] & 0x3F;
         if (!HOOK_EVENT(HOOK_MAP_OPCODE, opcode)) {
-            g_BundleOpcodes[opcode](record);
+            SYS_DISPATCH_CHECKED_1(g_BundleOpcodes, BUNDLE_OPCODE_COUNT, opcode, record);
         }
         record += record[2] * 4;
     }

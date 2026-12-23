@@ -1227,7 +1227,7 @@ MATCH void Battle_PartyPayCommandAP(void) {
 
     work = g_Game.current;
     if (work->u.turn.command.type == BATTLE_COMMAND_ABILITY) {
-        work->chr.ap = work->chr.ap - g_Battle.ap_cost;
+        work->chr.ap = Seam_SubSatU16(work->chr.ap, g_Battle.ap_cost);
     }
     g_Battle.flags |= BATTLE_STATE_AP_PAID;
     g_Game.current->u.turn.command.type = BATTLE_COMMAND_EXAMINE;

@@ -171,10 +171,10 @@ MATCH void BMagic_TemptationFlashUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicTemptationFlashStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         BMagic_TemptationDrawFlash();
-        BMagic_TemptationDrawGlow(DECOMP_WS_CORNER_LEFT_X(0x30), 0x10, DECOMP_WS_ARENA_RADIUS(0x52), 0);
-        BMagic_TemptationDrawGlow(DECOMP_WS_CORNER_RIGHT_X(0x12C), 0, DECOMP_WS_ARENA_RADIUS(0x80), 1);
-        BMagic_TemptationDrawGlow(DECOMP_WS_CORNER_LEFT_X(0x40), 0xF0, DECOMP_WS_ARENA_RADIUS(0x6C), 2);
-        BMagic_TemptationDrawGlow(DECOMP_WS_CORNER_RIGHT_X(0x140), 0xF0, DECOMP_WS_ARENA_RADIUS(0x5C), 3);
+        BMagic_TemptationDrawGlow(VIEWPORT_CORNER_LEFT_X(0x30), 0x10, VIEWPORT_ARENA_RADIUS(0x52), 0);
+        BMagic_TemptationDrawGlow(VIEWPORT_CORNER_RIGHT_X(0x12C), 0, VIEWPORT_ARENA_RADIUS(0x80), 1);
+        BMagic_TemptationDrawGlow(VIEWPORT_CORNER_LEFT_X(0x40), 0xF0, VIEWPORT_ARENA_RADIUS(0x6C), 2);
+        BMagic_TemptationDrawGlow(VIEWPORT_CORNER_RIGHT_X(0x140), 0xF0, VIEWPORT_ARENA_RADIUS(0x5C), 3);
     }
     g_Scripts = AREA_SCRIPT_TABLE;
 }

@@ -11,7 +11,7 @@ MATCH s32 Party_MemberAdd(u8 character_id) {
     u8  i;
     u8  j;
 
-    char_rec                                    = g_CharSlot[character_id & BYTE_MASK];
+    char_rec = Seam_ReadU8(g_CharSlot, CHAR_ID_SLOT_COUNT, character_id & BYTE_MASK, 0u);
     g_SaveData.characters[char_rec].party_flags = g_SaveData.characters[char_rec].party_flags | 0x3;
     i                                           = 0;
     if (g_PartySize < PARTY_SLOT_COUNT) {
@@ -23,7 +23,7 @@ MATCH s32 Party_MemberAdd(u8 character_id) {
     do {
         field_slot = i & BYTE_MASK;
         field_id   = g_SaveData.party.order[PARTY_ORDER_FIELD][field_slot];
-        field_rec  = g_CharSlot[field_id];
+        field_rec  = Seam_ReadU8(g_CharSlot, CHAR_ID_SLOT_COUNT, field_id, 0u);
         if (!(g_SaveData.characters[field_rec].party_flags & 0x2)) {
             j            = 0;
             /* Copy kept live across the battle-order search. */

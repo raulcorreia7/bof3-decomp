@@ -1090,12 +1090,12 @@ MATCH static void Area_LighthouseDisableSceneMode(void) {
 
 /* func_801F5AAC */
 MATCH static void Area_LighthouseSpawnType3AtMember0(void) {
-    Area_ClaimPartyActor(0, g_LighthouseInsideMemberSpawns, 3);
+    Area_ClaimPartyActor(0, g_LighthouseInsideMemberSpawns, 8U, 3);
 }
 
 /* func_801F5B2C */
 MATCH static void Area_LighthouseSpawnType4AtMember0(void) {
-    Area_ClaimPartyActor(0, g_LighthouseInsideMember4Slot0Spawns, 4);
+    Area_ClaimPartyActor(0, g_LighthouseInsideMember4Slot0Spawns, 8U, 4);
 }
 
 /* func_801F5BAC */
@@ -1110,17 +1110,17 @@ MATCH static void Area_LighthouseSetSceneEventFlag4(void) {
 
 /* func_801F5C00 */
 MATCH static void Area_LighthouseSpawnType2AtMember0(void) {
-    Area_ClaimPartyActor(0, g_LighthouseInsideMember2Spawns, 2);
+    Area_ClaimPartyActor(0, g_LighthouseInsideMember2Spawns, 8U, 2);
 }
 
 /* func_801F5C80 */
 MATCH static void Area_LighthouseSpawnType3AtMember1(void) {
-    Area_ClaimPartyActor(1, g_LighthouseInsideMember3Slot1Spawns, 3);
+    Area_ClaimPartyActor(1, g_LighthouseInsideMember3Slot1Spawns, 8U, 3);
 }
 
 /* func_801F5D00 */
 MATCH static void Area_LighthouseSpawnType3AtMember2(void) {
-    Area_ClaimPartyActor(2, g_LighthouseInsideMember3Slot2Spawns, 3);
+    Area_ClaimPartyActor(2, g_LighthouseInsideMember3Slot2Spawns, 8U, 3);
 }
 
 /* func_801F5D80 */
@@ -1137,27 +1137,27 @@ MATCH static void Area_LighthouseLowerCameraWithSound(void) {
 
 /* func_801F5E04 */
 MATCH static void Area_LighthouseSpawnType4AtMember1(void) {
-    Area_ClaimPartyActor(1, g_LighthouseInsideMember4Spawn, 4);
+    Area_ClaimPartyActor(1, g_LighthouseInsideMember4Spawn, 8U, 4);
 }
 
 /* func_801F5E84 */
 MATCH static void Area_LighthouseSpawnType4AtMember2(void) {
-    Area_ClaimPartyActor(2, g_LighthouseInsideMember4Spawn, 4);
+    Area_ClaimPartyActor(2, g_LighthouseInsideMember4Spawn, 8U, 4);
 }
 
 /* func_801F5F04 */
 MATCH static void Area_LighthouseSpawnType4AtMember0Alt(void) {
-    Area_ClaimPartyActor(0, g_LighthouseInsideMember4Spawn, 4);
+    Area_ClaimPartyActor(0, g_LighthouseInsideMember4Spawn, 8U, 4);
 }
 
 /* func_801F5F84 */
 MATCH static void Area_LighthouseSpawnType1AtMember0(void) {
-    Area_ClaimPartyActor(0, g_LighthouseInsideMember1Spawns, 1);
+    Area_ClaimPartyActor(0, g_LighthouseInsideMember1Spawns, 8U, 1);
 }
 
 /* func_801F6004 */
 MATCH static void Area_LighthouseSpawnType3AtMember0Alt(void) {
-    Area_ClaimPartyActor(0, g_LighthouseInsideMember3AltSpawns, 3);
+    Area_ClaimPartyActor(0, g_LighthouseInsideMember3AltSpawns, 8U, 3);
 }
 
 /* func_801F6084 */

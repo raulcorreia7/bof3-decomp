@@ -33,7 +33,7 @@ MATCH void Area_DrawObjectSprite(void) {
         SELF(Actor)->scale.x = (0x4650000 / SELF(Actor)->screen_depth) & ~0xFF;
         SELF(Actor)->scale.y = (0x4650000 / SELF(Actor)->screen_depth) & ~0xFF;
     }
-    DECOMP_WS_SPRITE_CULL(SELF(Actor), SELF(Actor)->screen_x, SELF(Actor)->screen_y);
+    VIEWPORT_SPRITE_CULL(SELF(Actor), SELF(Actor)->screen_x, SELF(Actor)->screen_y);
     if (SELF(Actor)->active_flags & 0x8) {
         RECT* rect = GFX_CURSOR(RECT);
         g_GfxPrimCursor += sizeof(RECT);
@@ -318,7 +318,7 @@ MATCH void Area_AddGridActor(void) {
     work->sort_key = sum;
     count          = 0;
     task           = SELF(Actor);
-    DECOMP_WS_GRID_ACTOR_SORT_OR_CULL(task, sort);
+    VIEWPORT_GRID_ACTOR_SORT_OR_CULL(task, sort);
     task->sort_key = sort;
     if (g_AreaDrawMode == GFX_LAYER_BATTLE_SCENE) {
         if (g_AreaBattleSortX != 0) {

@@ -606,7 +606,7 @@ MATCH static void Scene_EndingDrawSnapshot(s32 semi, s32 color) {
     setUV0(sprite, 0, 0);
     setRGB0(sprite, color, color, color);
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(SPRT));
-    DECOMP_WS_ENDING_SNAPSHOT_MARGINS(semi, color);
+    VIEWPORT_ENDING_SNAPSHOT_MARGINS(semi, color);
 }
 
 /* func_801F8B10 */
@@ -658,10 +658,10 @@ MATCH static void Scene_EndingDrawIris(s32 scale, s32 shade) {
         setRGB2(tri, col, col, col);
         GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(POLY_G3));
         setVector(&g_ScratchPadVectors[0], 0, 0, 0);
-        setVector(&g_ScratchPadVectors[1], (s16)((u32)(rcos(a) * DECOMP_WS_IRIS_OUTER_RADIUS(25)) >> 6),
-                  (s16)((u32)(rsin(a) * DECOMP_WS_IRIS_OUTER_RADIUS(25)) >> 6), 0);
-        setVector(&g_ScratchPadVectors[2], (s16)((u32)(rcos(b) * DECOMP_WS_IRIS_OUTER_RADIUS(25)) >> 6),
-                  (s16)((u32)(rsin(b) * DECOMP_WS_IRIS_OUTER_RADIUS(25)) >> 6), 0);
+        setVector(&g_ScratchPadVectors[1], (s16)((u32)(rcos(a) * VIEWPORT_IRIS_OUTER_RADIUS(25)) >> 6),
+                  (s16)((u32)(rsin(a) * VIEWPORT_IRIS_OUTER_RADIUS(25)) >> 6), 0);
+        setVector(&g_ScratchPadVectors[2], (s16)((u32)(rcos(b) * VIEWPORT_IRIS_OUTER_RADIUS(25)) >> 6),
+                  (s16)((u32)(rsin(b) * VIEWPORT_IRIS_OUTER_RADIUS(25)) >> 6), 0);
         quad = GFX_CURSOR(POLY_F4);
         setPolyF4(quad);
         PSX_SET_SEMI_TRANSPARENT(quad);
@@ -719,7 +719,7 @@ MATCH static void Scene_EndingDrawEmblem(s32 x, s32 y, s32 color, u8 semi_trans)
     sprite->clut = getClut(0, 493);
     setRGB0(sprite, color, color, color);
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(SPRT));
-    DECOMP_WS_ENDING_SNAPSHOT_MARGINS(semi, color);
+    VIEWPORT_ENDING_SNAPSHOT_MARGINS(semi_trans, color);
 }
 
 /* func_801F90BC */

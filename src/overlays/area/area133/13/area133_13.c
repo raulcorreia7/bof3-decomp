@@ -82,7 +82,7 @@ MATCH void Area_AnswerBoatRoute(void) {
 
 /* func_801F2CEC */
 MATCH static void Area_BoatSpawnLeaderEffect(void) {
-    Area_ClaimPartyActor(0, g_AreaBoatActorSelections, 3);
+    Area_ClaimPartyActor(0, g_AreaBoatActorSelections, 12U, 3);
 }
 
 #include "overlays/area/shared/Area_SubCameraOffsetY4.inc.c"

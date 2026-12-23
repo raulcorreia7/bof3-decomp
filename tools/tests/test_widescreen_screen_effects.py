@@ -116,7 +116,7 @@ static void TestGridActorSort(int16_t sort_key, uint16_t* out_sort, uint8_t* out
     *out_kept         = 0;
     *out_sort         = sort;
     *out_flags        = 0;
-    DECOMP_WS_GRID_ACTOR_SORT_OR_CULL(&task, sort);
+    VIEWPORT_GRID_ACTOR_SORT_OR_CULL(&task, sort);
     *out_sort  = sort;
     *out_flags = task.header.flags;
     *out_kept  = 1;
@@ -152,34 +152,34 @@ int main(void) {
         SetViewport(left, right);
 
         /* 1. Mine vignette covers all 4 corners strictly inside the 16-gon ring. */
-        rx     = DECOMP_WS_VIGNETTE_OUTER_RX();
-        init_x = DECOMP_WS_VIGNETTE_INIT_OUTER_X();
+        rx     = VIEWPORT_VIGNETTE_OUTER_RX();
+        init_x = VIEWPORT_VIGNETTE_INIT_OUTER_X();
         assert(init_x == SCREEN_HALF_WIDTH + rx);
         assert(InsideHexadecagonEllipse((double)left, 0.0, (double)rx, 180.0));
         assert(InsideHexadecagonEllipse((double)right, 0.0, (double)rx, 180.0));
         assert(InsideHexadecagonEllipse((double)left, (double)SCREEN_HEIGHT, (double)rx, 180.0));
         assert(InsideHexadecagonEllipse((double)right, (double)SCREEN_HEIGHT, (double)rx, 180.0));
-        DECOMP_WS_VIGNETTE_FILL_MARGINS(GFX_LAYER_UI);
+        VIEWPORT_VIGNETTE_FILL_MARGINS(GFX_LAYER_UI);
         assert(s_tile_count == 0);
 
         /* 2. Contest ring max radius expands by 2 * margin. */
-        assert(DECOMP_WS_RING_MAX_RADIUS(384) == 384 + margin * 2);
+        assert(VIEWPORT_RING_MAX_RADIUS(384) == 384 + margin * 2);
 
         /* 3. Arena disc/ring scaling keeps 0 at 0 and scales large discs proportionally. */
-        assert(DECOMP_WS_ARENA_RADIUS(0) == 0);
-        assert(DECOMP_WS_ARENA_RADIUS(0x160) >= (0x160 * (right - left)) / SCREEN_WIDTH);
-        assert(DECOMP_WS_ARENA_RADIUS(0x120) >= (0x120 * (right - left)) / SCREEN_WIDTH);
+        assert(VIEWPORT_ARENA_RADIUS(0) == 0);
+        assert(VIEWPORT_ARENA_RADIUS(0x160) >= (0x160 * (right - left)) / SCREEN_WIDTH);
+        assert(VIEWPORT_ARENA_RADIUS(0x120) >= (0x120 * (right - left)) / SCREEN_WIDTH);
 
         /* 4. Ending iris outer skirt scales and stays inside s16 after >> 6. */
-        iris_r = DECOMP_WS_IRIS_OUTER_RADIUS(25);
+        iris_r = VIEWPORT_IRIS_OUTER_RADIUS(25);
         assert(iris_r >= (25 * (right - left)) / SCREEN_WIDTH);
         assert((4096 * iris_r) >> 6 <= 32767);
 
         /* 5. Ending snapshot fills side margins only when opaque and widescreen. */
         s_tile_count = 0;
-        DECOMP_WS_ENDING_SNAPSHOT_MARGINS(1, 0x80);
+        VIEWPORT_ENDING_SNAPSHOT_MARGINS(1, 0x80);
         assert(s_tile_count == 0);
-        DECOMP_WS_ENDING_SNAPSHOT_MARGINS(0, 0x80);
+        VIEWPORT_ENDING_SNAPSHOT_MARGINS(0, 0x80);
         if (margin == 0) {
             assert(s_tile_count == 0);
         } else {
@@ -192,27 +192,27 @@ int main(void) {
         /* 6. Extended-ring cell rows clamp in widescreen or rotated camera. */
         row = -5;
         if (margin == 0) {
-            assert(!DECOMP_WS_CELL_ROW_IN_RANGE(row));
+            assert(!VIEWPORT_CELL_ROW_IN_RANGE(row));
             g_AreaCameraAngle.vz = ANGLE_45 + 64;
-            assert(DECOMP_WS_CELL_ROW_IN_RANGE(row) && row == 0);
+            assert(VIEWPORT_CELL_ROW_IN_RANGE(row) && row == 0);
             g_AreaCameraAngle.vz = ANGLE_45;
         } else {
-            assert(DECOMP_WS_CELL_ROW_IN_RANGE(row) && row == 0);
+            assert(VIEWPORT_CELL_ROW_IN_RANGE(row) && row == 0);
             row = 60;
-            assert(DECOMP_WS_CELL_ROW_IN_RANGE(row) && row == AREA_CELL_GRID_ROWS - 1);
+            assert(VIEWPORT_CELL_ROW_IN_RANGE(row) && row == AREA_CELL_GRID_ROWS - 1);
             row = -25;
-            assert(!DECOMP_WS_CELL_ROW_IN_RANGE(row));
+            assert(!VIEWPORT_CELL_ROW_IN_RANGE(row));
             row = AREA_CELL_GRID_ROWS + 24;
-            assert(!DECOMP_WS_CELL_ROW_IN_RANGE(row));
+            assert(!VIEWPORT_CELL_ROW_IN_RANGE(row));
         }
 
         /* 7. Extended-ring actor sort row key clamps [-24..0x36+24] into [0..0x36]. */
         actor.sort_key = -5;
-        assert(DECOMP_WS_ACTOR_SORT_ROW_KEY(&actor, 0) == 0);
+        assert(VIEWPORT_ACTOR_SORT_ROW_KEY(&actor, 0) == 0);
         actor.sort_key = 60;
-        assert(DECOMP_WS_ACTOR_SORT_ROW_KEY(&actor, 0) == (0x36 << 8));
+        assert(VIEWPORT_ACTOR_SORT_ROW_KEY(&actor, 0) == (0x36 << 8));
         actor.sort_key = 10;
-        assert(DECOMP_WS_ACTOR_SORT_ROW_KEY(&actor, -2) == (8 << 8));
+        assert(VIEWPORT_ACTOR_SORT_ROW_KEY(&actor, -2) == (8 << 8));
 
         /* 8. Grid actor sort/cull keeps offscreen flag tied strictly to retail bounds. */
         TestGridActorSort(-4, &sort, &flags, &kept);
@@ -227,30 +227,30 @@ int main(void) {
         assert(kept == 0);
 
         /* 9. World-map cloud draw range expands monotonically. */
-        assert(DECOMP_WS_WORLDMAP_CLOUD_RANGE(26) == 26 + (margin + 15) / 16);
+        assert(VIEWPORT_WORLDMAP_CLOUD_RANGE(26) == 26 + (margin + 15) / 16);
 
         /* 10. Parked UI panel dispatch shifts margins and restores logical pos.vx. */
         g_UIPanelCurrent = &s_panel;
         s_panel.state    = 0;
         s_panel.pos.vx   = SCREEN_WIDTH;
-        DECOMP_WS_DISPATCH_UI_PANEL(RecordPanelX);
+        VIEWPORT_DISPATCH_UI_PANEL(RecordPanelX);
         assert(s_seen_panel_x == right && s_panel.pos.vx == SCREEN_WIDTH);
         s_panel.pos.vx = -170;
-        DECOMP_WS_DISPATCH_UI_PANEL(RecordPanelX);
+        VIEWPORT_DISPATCH_UI_PANEL(RecordPanelX);
         assert(s_seen_panel_x == (margin == 0 ? -170 : -170 + left - 64) && s_panel.pos.vx == -170);
         s_panel.pos.vx = 80;
-        DECOMP_WS_DISPATCH_UI_PANEL(RecordPanelX);
+        VIEWPORT_DISPATCH_UI_PANEL(RecordPanelX);
         assert(s_seen_panel_x == 80 && s_panel.pos.vx == 80);
 
         /* 11. Panel offscreen anchors & step. */
-        assert(DECOMP_WS_PANEL_OFF_RIGHT() == right);
-        assert(DECOMP_WS_PANEL_OFF_LEFT(-170) == (left < 0 ? left - 170 - 32 : -170));
-        assert(DECOMP_WS_PANEL_STEP_X(32) == 32 + (margin + 4) / 5);
+        assert(VIEWPORT_PANEL_OFF_RIGHT() == right);
+        assert(VIEWPORT_PANEL_OFF_LEFT(-170) == (left < 0 ? left - 170 - 32 : -170));
+        assert(VIEWPORT_PANEL_STEP_X(32) == 32 + (margin + 4) / 5);
 
         /* 12. Teepo shade wipe covers full viewport in ~39-42 frames. */
-        teepo_x      = DECOMP_WS_TEEPO_SHADE_START();
-        teepo_step   = DECOMP_WS_TEEPO_SHADE_STEP(0xA);
-        teepo_end    = DECOMP_WS_TEEPO_SHADE_END(0x191);
+        teepo_x      = VIEWPORT_TEEPO_SHADE_START();
+        teepo_step   = VIEWPORT_TEEPO_SHADE_STEP(0xA);
+        teepo_end    = VIEWPORT_TEEPO_SHADE_END(0x191);
         teepo_frames = 0;
         while (teepo_x < teepo_end) {
             teepo_x += teepo_step;
@@ -259,36 +259,36 @@ int main(void) {
         assert(teepo_frames >= 38 && teepo_frames <= 43);
 
         /* 13. Corner anchors & sky clouds. */
-        assert(DECOMP_WS_CORNER_LEFT_X(0x30) == left + 0x30);
-        assert(DECOMP_WS_CORNER_RIGHT_X(0x140) == right);
-        assert(DECOMP_WS_CLOUD_END(3) >= 3);
+        assert(VIEWPORT_CORNER_LEFT_X(0x30) == left + 0x30);
+        assert(VIEWPORT_CORNER_RIGHT_X(0x140) == right);
+        assert(VIEWPORT_CLOUD_END(3) >= 3);
 
         /* 14. Pillar culling widens symmetrically. */
-        assert(!DECOMP_WS_PILLAR_OFFSCREEN_X(left - 0x14));
-        assert(DECOMP_WS_PILLAR_OFFSCREEN_X(left - 0x15));
-        assert(!DECOMP_WS_PILLAR_OFFSCREEN_X(right + 0x14));
-        assert(DECOMP_WS_PILLAR_OFFSCREEN_X(right + 0x15));
+        assert(!VIEWPORT_PILLAR_OFFSCREEN_X(left - 0x14));
+        assert(VIEWPORT_PILLAR_OFFSCREEN_X(left - 0x15));
+        assert(!VIEWPORT_PILLAR_OFFSCREEN_X(right + 0x14));
+        assert(VIEWPORT_PILLAR_OFFSCREEN_X(right + 0x15));
 
         /* 15. Stereo transition pan & pan distance. */
-        DECOMP_WS_SE_TRANSITION_PAN(left - SE_TRANSITION_X_MARGIN - 1, pan);
+        VIEWPORT_SE_TRANSITION_PAN(left - SE_TRANSITION_X_MARGIN - 1, pan);
         assert(pan == 0);
-        DECOMP_WS_SE_TRANSITION_PAN(right + SE_TRANSITION_X_MARGIN + 1, pan);
+        VIEWPORT_SE_TRANSITION_PAN(right + SE_TRANSITION_X_MARGIN + 1, pan);
         assert(pan == PERCENT_FULL);
-        DECOMP_WS_SE_TRANSITION_PAN(SCREEN_HALF_WIDTH, pan);
+        VIEWPORT_SE_TRANSITION_PAN(SCREEN_HALF_WIDTH, pan);
         assert(pan == 50);
-        assert(DECOMP_WS_SE_PAN_DISTANCE(SE_PAN_DISTANCE) >= (SE_PAN_DISTANCE * (right - left)) / SCREEN_WIDTH);
+        assert(VIEWPORT_SE_PAN_DISTANCE(SE_PAN_DISTANCE) >= (SE_PAN_DISTANCE * (right - left)) / SCREEN_WIDTH);
     }
 
     /* Extreme 32:9+ sky clouds. */
     SetViewport(-300, 620);
-    assert(DECOMP_WS_CLOUD_START() == -2);
-    assert(DECOMP_WS_CLOUD_END(3) == 4);
+    assert(VIEWPORT_CLOUD_START() == -2);
+    assert(VIEWPORT_CLOUD_END(3) == 4);
 
     /* Extreme asymmetric mine vignette stays inside widened 16-gon ring. */
     SetViewport(-500, 320);
-    assert(InsideHexadecagonEllipse(-500.0, 0.0, (double)DECOMP_WS_VIGNETTE_OUTER_RX(), 180.0));
-    assert(InsideHexadecagonEllipse(-500.0, (double)SCREEN_HEIGHT, (double)DECOMP_WS_VIGNETTE_OUTER_RX(), 180.0));
-    DECOMP_WS_VIGNETTE_FILL_MARGINS(GFX_LAYER_UI);
+    assert(InsideHexadecagonEllipse(-500.0, 0.0, (double)VIEWPORT_VIGNETTE_OUTER_RX(), 180.0));
+    assert(InsideHexadecagonEllipse(-500.0, (double)SCREEN_HEIGHT, (double)VIEWPORT_VIGNETTE_OUTER_RX(), 180.0));
+    VIEWPORT_VIGNETTE_FILL_MARGINS(GFX_LAYER_UI);
     assert(s_tile_count == 0);
 
     return 0;
@@ -306,34 +306,34 @@ def test_widescreen_screen_effects_matching_identity() -> None:
 typedef struct { int sort_key; struct { unsigned char flags; } header; } TActor;
 extern void dummy_fn(void);
 #include "hooks/viewport.h"
-int a = DECOMP_WS_VIGNETTE_INIT_OUTER_X();
-int b = DECOMP_WS_VIGNETTE_OUTER_RX();
-int c = DECOMP_WS_RING_MAX_RADIUS(384);
-int d = DECOMP_WS_ARENA_RADIUS(0x160);
-int e = DECOMP_WS_IRIS_OUTER_RADIUS(25);
-int g = DECOMP_WS_WORLDMAP_CLOUD_RANGE(26);
-int h = DECOMP_WS_PANEL_OFF_RIGHT();
-int j = DECOMP_WS_PANEL_OFF_LEFT(-170);
-int k = DECOMP_WS_PANEL_STEP_X(32);
-int l = DECOMP_WS_TEEPO_SHADE_START();
-int m = DECOMP_WS_TEEPO_SHADE_STEP(0xA);
-int n = DECOMP_WS_TEEPO_SHADE_END(0x191);
-int p = DECOMP_WS_CORNER_LEFT_X(0x30);
-int q = DECOMP_WS_CORNER_RIGHT_X(0x140);
-int r = DECOMP_WS_CLOUD_START();
-int s = DECOMP_WS_CLOUD_END(3);
-int t = DECOMP_WS_SE_PAN_DISTANCE(480);
+int a = VIEWPORT_VIGNETTE_INIT_OUTER_X();
+int b = VIEWPORT_VIGNETTE_OUTER_RX();
+int c = VIEWPORT_RING_MAX_RADIUS(384);
+int d = VIEWPORT_ARENA_RADIUS(0x160);
+int e = VIEWPORT_IRIS_OUTER_RADIUS(25);
+int g = VIEWPORT_WORLDMAP_CLOUD_RANGE(26);
+int h = VIEWPORT_PANEL_OFF_RIGHT();
+int j = VIEWPORT_PANEL_OFF_LEFT(-170);
+int k = VIEWPORT_PANEL_STEP_X(32);
+int l = VIEWPORT_TEEPO_SHADE_START();
+int m = VIEWPORT_TEEPO_SHADE_STEP(0xA);
+int n = VIEWPORT_TEEPO_SHADE_END(0x191);
+int p = VIEWPORT_CORNER_LEFT_X(0x30);
+int q = VIEWPORT_CORNER_RIGHT_X(0x140);
+int r = VIEWPORT_CLOUD_START();
+int s = VIEWPORT_CLOUD_END(3);
+int t = VIEWPORT_SE_PAN_DISTANCE(480);
 void f(TActor* act) {
     int pan = 0;
     unsigned short sort = 0;
-    DECOMP_WS_VIGNETTE_FILL_MARGINS(0);
-    DECOMP_WS_ENDING_SNAPSHOT_MARGINS(0, 0x80);
-    DECOMP_WS_DISPATCH_UI_PANEL(dummy_fn);
-    DECOMP_WS_SE_TRANSITION_PAN(160, pan);
-    DECOMP_WS_GRID_ACTOR_SORT_OR_CULL(act, sort);
-    (void)DECOMP_WS_CELL_ROW_IN_RANGE(pan);
-    (void)DECOMP_WS_ACTOR_SORT_ROW_KEY(act, 0);
-    (void)DECOMP_WS_PILLAR_OFFSCREEN_X(pan);
+    VIEWPORT_VIGNETTE_FILL_MARGINS(0);
+    VIEWPORT_ENDING_SNAPSHOT_MARGINS(0, 0x80);
+    VIEWPORT_DISPATCH_UI_PANEL(dummy_fn);
+    VIEWPORT_SE_TRANSITION_PAN(160, pan);
+    VIEWPORT_GRID_ACTOR_SORT_OR_CULL(act, sort);
+    (void)VIEWPORT_CELL_ROW_IN_RANGE(pan);
+    (void)VIEWPORT_ACTOR_SORT_ROW_KEY(act, 0);
+    (void)VIEWPORT_PILLAR_OFFSCREEN_X(pan);
 }
 """
     proc = subprocess.run(

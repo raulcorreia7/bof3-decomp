@@ -3,7 +3,5 @@
 
 /* func_801A4BC0 */
 MATCH void Area_CellSetCode(s32 column, s32 row, s32 code) {
-    u8* codes = g_AreaMap.cell_codes + (s16)row * g_AreaMapBundle.width;
-
-    codes[(s16)column] = code;
+    Seam_GridWriteU8(g_AreaMap.cell_codes, (s16)column, (s16)row, g_AreaMapBundle.width, g_AreaMapBundle.height, code);
 }

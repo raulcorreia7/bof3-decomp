@@ -472,6 +472,10 @@ MATCH static void Menu_StartSyncPartyChange(void) {
     }
     if (count != 0)
         g_MenuPartyChanged = 1;
+    if (Seam_OrderChanged(HOOK_CAN_CHANGE_PARTY_CHECK(0, g_GameArea.area_id), s_PartyCharacterIds[0],
+                          g_SaveData.party.order[PARTY_ORDER_FIELD], PARTY_SLOT_COUNT)) {
+        g_MenuPartyChanged = 1;
+    }
     for (i = 0; i < PARTY_SLOT_COUNT; i++) {
         for (j = 0; j < 3; j++)
             saved[i][j] = g_SaveData.battle_ability_cursors[i][j];

@@ -428,14 +428,14 @@ MATCH static void Area_AnswerFarewell(void) {
 /* Area_ClaimPartySlot1Type4 */
 /* func_801F3A18 */
 MATCH static void Area_ClaimPartySlot1Type4(void) {
-    Area_ClaimPartyActor(1, g_AreaCafeType4ActorSelections, 4);
+    Area_ClaimPartyActor(1, g_AreaCafeType4ActorSelections, 12U, 4);
 }
 
 /* Area_ClaimPartySlot2Type4 */
 /* Area_ClaimPartySlot2Type4 */
 /* func_801F3A98 */
 MATCH static void Area_ClaimPartySlot2Type4(void) {
-    Area_ClaimPartyActor(2, g_AreaCafeType4ActorSelections, 4);
+    Area_ClaimPartyActor(2, g_AreaCafeType4ActorSelections, 12U, 4);
 }
 
 /* func_801F3B18 */
@@ -482,14 +482,14 @@ MATCH void Area_SlideStepWide(void) {
 /* Area_ClaimPartySlot1Type1 */
 /* func_801F3D40 */
 MATCH static void Area_ClaimPartySlot1Type1(void) {
-    Area_ClaimPartyActor(1, g_AreaCafeType13ActorSelections, 1);
+    Area_ClaimPartyActor(1, g_AreaCafeType13ActorSelections, 12U, 1);
 }
 
 /* Area_ClaimPartySlot2Type1 */
 /* Area_ClaimPartySlot2Type1 */
 /* func_801F3DC0 */
 MATCH static void Area_ClaimPartySlot2Type1(void) {
-    Area_ClaimPartyActor(2, g_AreaCafeType13ActorSelections, 1);
+    Area_ClaimPartyActor(2, g_AreaCafeType13ActorSelections, 12U, 1);
 }
 
 /* func_801F3E40 */
@@ -500,14 +500,14 @@ MATCH static void Area_DoNothing2(void) {
 /* Area_ClaimPartySlot1Type3 */
 /* func_801F3E48 */
 MATCH static void Area_ClaimPartySlot1Type3(void) {
-    Area_ClaimPartyActor(1, g_AreaCafeType13ActorSelections, 3);
+    Area_ClaimPartyActor(1, g_AreaCafeType13ActorSelections, 12U, 3);
 }
 
 /* Area_ClaimPartySlot2Type3 */
 /* Area_ClaimPartySlot2Type3 */
 /* func_801F3EC8 */
 MATCH static void Area_ClaimPartySlot2Type3(void) {
-    Area_ClaimPartyActor(2, g_AreaCafeType13ActorSelections, 3);
+    Area_ClaimPartyActor(2, g_AreaCafeType13ActorSelections, 12U, 3);
 }
 
 /* func_801F3F48 */
