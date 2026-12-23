@@ -242,7 +242,7 @@ MATCH static void Scene_Scenario15EllipseDraw(s16 half_width, s16 half_height, u
     GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_BACKDROP, tpage);
     parity  = (g_FrameCount & 1) << 2;
     phase   = 0x800;
-    next[0] = FIXED_MUL(DECOMP_WS_ARENA_RADIUS(half_width), rcos(phase)) + 0xA0 + parity;
+    next[0] = FIXED_MUL(VIEWPORT_ARENA_RADIUS(half_width), rcos(phase)) + 0xA0 + parity;
     next[1] = FIXED_MUL(half_height, rsin(phase)) + 0xF0 + parity;
     i       = 0;
     do {
@@ -254,7 +254,7 @@ MATCH static void Scene_Scenario15EllipseDraw(s16 half_width, s16 half_height, u
         prim->x1 = next[0];
         prim->y1 = next[1];
         angle    = phase;
-        next[0]  = FIXED_MUL(DECOMP_WS_ARENA_RADIUS(half_width), rcos(angle)) + 0xA0 + parity;
+        next[0]  = FIXED_MUL(VIEWPORT_ARENA_RADIUS(half_width), rcos(angle)) + 0xA0 + parity;
         next[1]  = FIXED_MUL(half_height, rsin(angle)) + 0xF0 + parity;
         prim->x2 = next[0];
         prim->y2 = next[1];

@@ -108,33 +108,33 @@ MATCH void Area_DrawActors(void) {
 /* FAKE: retail reserves four stack words no local explains; the pad restores its 0x58 frame. */
 /* func_8014BC70 */
 MATCH void Area_DrawGridActors(void) {
-    s32                         layer;
-    u8                          scene;
-    u8                          actor;
-    DECOMP_WS_PACKET_INDEX_TYPE packet_index;
-    s32                         scan;
-    s32                         count;
-    s32                         sum_a;
-    s32                         sum_b;
-    P_TAG*                      merged;
-    s32                         before;
-    s32                         limit;
-    s32                         panel;
-    s16                         key;
-    Actor*                      a2;
-    Actor*                      a3;
-    Actor*                      obj;
-    u32                         word;
-    s32                         first;
-    u32                         packet;
-    u32                         cell;
-    s8                          rows;
-    s8                          row;
-    s8                          other;
-    s32                         lowest;
-    s32                         tpage;
-    u32*                        packet_slot;
-    u32                         actor_key;
+    s32                        layer;
+    u8                         scene;
+    u8                         actor;
+    VIEWPORT_PACKET_INDEX_TYPE packet_index;
+    s32                        scan;
+    s32                        count;
+    s32                        sum_a;
+    s32                        sum_b;
+    P_TAG*                     merged;
+    s32                        before;
+    s32                        limit;
+    s32                        panel;
+    s16                        key;
+    Actor*                     a2;
+    Actor*                     a3;
+    Actor*                     obj;
+    u32                        word;
+    s32                        first;
+    u32                        packet;
+    u32                        cell;
+    s8                         rows;
+    s8                         row;
+    s8                         other;
+    s32                        lowest;
+    s32                        tpage;
+    u32*                       packet_slot;
+    u32                        actor_key;
     FAKE_STACK_PADS(u8, 16);
 
     count = g_AreaGridActorCount;
@@ -187,22 +187,22 @@ MATCH void Area_DrawGridActors(void) {
         /* Retail reads OBJ_KEY(actor) and g_AreaCellPackets[packet_index] before checking their counts. */
         while (
             ((actor < g_AreaGridActorCount) && ((OBJ_KEY(actor) >> 8) == layer)) ||
-            ((packet_index < DECOMP_WS_CELL_PACKET_COUNT) && ((DECOMP_WS_CELL_PACKETS[packet_index] >> 0x18) == layer)))
+            ((packet_index < VIEWPORT_CELL_PACKET_COUNT) && ((VIEWPORT_CELL_PACKETS[packet_index] >> 0x18) == layer)))
 #else
         while (
             (((OBJ_KEY(actor) >> 8) == layer) && (actor < g_AreaGridActorCount)) ||
-            (((DECOMP_WS_CELL_PACKETS[packet_index] >> 0x18) == layer) && (packet_index < DECOMP_WS_CELL_PACKET_COUNT)))
+            (((VIEWPORT_CELL_PACKETS[packet_index] >> 0x18) == layer) && (packet_index < VIEWPORT_CELL_PACKET_COUNT)))
 #endif
         {
 #ifdef AVOID_UB
             /* Retail reads g_AreaCellPackets[packet_index] and OBJ_KEY(actor) unconditionally even at their counts. */
-            if ((packet_index < DECOMP_WS_CELL_PACKET_COUNT) &&
+            if ((packet_index < VIEWPORT_CELL_PACKET_COUNT) &&
                 ((actor == g_AreaGridActorCount) ||
-                 (((DECOMP_WS_CELL_PACKETS[packet_index] >> 0x18) == layer) &&
-                  (OBJ_KEY(actor) >= (DECOMP_WS_CELL_PACKETS[packet_index] >> 0x10)))))
+                 (((VIEWPORT_CELL_PACKETS[packet_index] >> 0x18) == layer) &&
+                  (OBJ_KEY(actor) >= (VIEWPORT_CELL_PACKETS[packet_index] >> 0x10)))))
 #else
-            word = DECOMP_WS_CELL_PACKETS[packet_index];
-            if ((((word >> 0x18) == layer) && (packet_index < DECOMP_WS_CELL_PACKET_COUNT) &&
+            word = VIEWPORT_CELL_PACKETS[packet_index];
+            if ((((word >> 0x18) == layer) && (packet_index < VIEWPORT_CELL_PACKET_COUNT) &&
                  (OBJ_KEY(actor) >= (word >> 0x10))) ||
                 (actor == g_AreaGridActorCount))
 #endif
@@ -210,9 +210,9 @@ MATCH void Area_DrawGridActors(void) {
                 if (g_AreaDrawFlags & AREA_DRAW_CELL_LAYERS) {
                     cell = packet_index;
                     CatPrim(g_GfxOTHeads[g_AreaDrawMode],
-                            &g_AreaCellPrims[DECOMP_WS_CELL_PACKETS[cell] & 0xFFF][g_GfxBufferIndex]);
+                            &g_AreaCellPrims[VIEWPORT_CELL_PACKETS[cell] & 0xFFF][g_GfxBufferIndex]);
                     g_GfxOTHeads[g_AreaDrawMode] =
-                        (OT_TYPE*)&g_AreaCellPrims[DECOMP_WS_CELL_PACKETS[cell] & 0xFFF][g_GfxBufferIndex];
+                        (OT_TYPE*)&g_AreaCellPrims[VIEWPORT_CELL_PACKETS[cell] & 0xFFF][g_GfxBufferIndex];
                 }
                 packet_index += 1;
             }
@@ -221,15 +221,15 @@ MATCH void Area_DrawGridActors(void) {
             packet    = packet_index;
             rows      = 0;
             actor_key = (actor < g_AreaGridActorCount) ? OBJ_KEY(actor) : 0;
-            while ((actor < g_AreaGridActorCount) && ((packet == DECOMP_WS_CELL_PACKET_COUNT) ||
-                                                      (OBJ_KEY(actor) < (u16)(DECOMP_WS_CELL_PACKETS[packet] >> 16))))
+            while ((actor < g_AreaGridActorCount) && ((packet == VIEWPORT_CELL_PACKET_COUNT) ||
+                                                      (OBJ_KEY(actor) < (u16)(VIEWPORT_CELL_PACKETS[packet] >> 16))))
 #else
             actor_key   = OBJ_KEY(actor);
             packet      = packet_index;
-            packet_slot = &DECOMP_WS_CELL_PACKETS[packet];
+            packet_slot = &VIEWPORT_CELL_PACKETS[packet];
             rows        = 0;
             before      = actor_key < HIHU(*packet_slot);
-            while (before || (packet == DECOMP_WS_CELL_PACKET_COUNT))
+            while (before || (packet == VIEWPORT_CELL_PACKET_COUNT))
 #endif
             {
                 obj = OBJ(actor);
@@ -300,6 +300,6 @@ MATCH void Area_DrawGridActors(void) {
         scene += 1;
     } while (scene < 0x37U);
     if (g_AreaDrawFlags & AREA_DRAW_CELL_LAYERS) {
-        DECOMP_WS_DRAW_EXTENDED_RECORDS();
+        VIEWPORT_DRAW_EXTENDED_RECORDS();
     }
 }

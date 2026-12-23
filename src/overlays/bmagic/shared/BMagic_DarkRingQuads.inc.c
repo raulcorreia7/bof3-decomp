@@ -13,10 +13,10 @@
         s32      flag;                                                                                                 \
         s32      i;                                                                                                    \
                                                                                                                        \
-        g_ScratchPadVectors[1].vx = FIXED_MUL(rsin(0), DECOMP_WS_ARENA_RADIUS(g_ScratchPad.cells.halves[1]));          \
-        g_ScratchPadVectors[1].vy = FIXED_MUL(rcos(0), DECOMP_WS_ARENA_RADIUS(g_ScratchPad.cells.halves[1]));          \
-        g_ScratchPadVectors[3].vx = FIXED_MUL(rsin(0), DECOMP_WS_ARENA_RADIUS(g_ScratchPad.cells.halves[0]));          \
-        g_ScratchPadVectors[3].vy = FIXED_MUL(rcos(0), DECOMP_WS_ARENA_RADIUS(g_ScratchPad.cells.halves[0]));          \
+        g_ScratchPadVectors[1].vx = FIXED_MUL(rsin(0), VIEWPORT_ARENA_RADIUS(g_ScratchPad.cells.halves[1]));           \
+        g_ScratchPadVectors[1].vy = FIXED_MUL(rcos(0), VIEWPORT_ARENA_RADIUS(g_ScratchPad.cells.halves[1]));           \
+        g_ScratchPadVectors[3].vx = FIXED_MUL(rsin(0), VIEWPORT_ARENA_RADIUS(g_ScratchPad.cells.halves[0]));           \
+        g_ScratchPadVectors[3].vy = FIXED_MUL(rcos(0), VIEWPORT_ARENA_RADIUS(g_ScratchPad.cells.halves[0]));           \
         g_ScratchPadVectors[3].vz = 0;                                                                                 \
         g_ScratchPadVectors[2].vz = 0;                                                                                 \
         g_ScratchPadVectors[1].vz = 0;                                                                                 \
@@ -27,12 +27,12 @@
             PSX_SET_SEMI_TRANSPARENT(prim);                                                                            \
             g_ScratchPadVectors[0].vx = g_ScratchPadVectors[1].vx;                                                     \
             g_ScratchPadVectors[0].vy = g_ScratchPadVectors[1].vy;                                                     \
-            g_ScratchPadVectors[1].vx = FIXED_MUL(rsin(i << 6), DECOMP_WS_ARENA_RADIUS(g_ScratchPad.cells.halves[1])); \
-            g_ScratchPadVectors[1].vy = FIXED_MUL(rcos(i << 6), DECOMP_WS_ARENA_RADIUS(g_ScratchPad.cells.halves[1])); \
+            g_ScratchPadVectors[1].vx = FIXED_MUL(rsin(i << 6), VIEWPORT_ARENA_RADIUS(g_ScratchPad.cells.halves[1]));  \
+            g_ScratchPadVectors[1].vy = FIXED_MUL(rcos(i << 6), VIEWPORT_ARENA_RADIUS(g_ScratchPad.cells.halves[1]));  \
             g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx;                                                     \
             g_ScratchPadVectors[2].vy = g_ScratchPadVectors[3].vy;                                                     \
-            g_ScratchPadVectors[3].vx = FIXED_MUL(rsin(i << 6), DECOMP_WS_ARENA_RADIUS(g_ScratchPad.cells.halves[0])); \
-            g_ScratchPadVectors[3].vy = FIXED_MUL(rcos(i << 6), DECOMP_WS_ARENA_RADIUS(g_ScratchPad.cells.halves[0])); \
+            g_ScratchPadVectors[3].vx = FIXED_MUL(rsin(i << 6), VIEWPORT_ARENA_RADIUS(g_ScratchPad.cells.halves[0]));  \
+            g_ScratchPadVectors[3].vy = FIXED_MUL(rcos(i << 6), VIEWPORT_ARENA_RADIUS(g_ScratchPad.cells.halves[0]));  \
             RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],                   \
                           &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3, \
                           &depth, &flag);                                                                              \

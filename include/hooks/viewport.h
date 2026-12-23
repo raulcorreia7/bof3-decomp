@@ -6,7 +6,7 @@
 #include "platform/types.h"
 
 #if MATCHING && (DECOMP_FEATURE_WIDESCREEN || defined(HOOK_VIEWPORT_LEFT) || defined(HOOK_VIEWPORT_RIGHT) || \
-                 defined(HOOK_VIEWPORT_PANORAMA) || defined(DECOMP_WS_RING_INSET))
+                 defined(HOOK_VIEWPORT_PANORAMA) || defined(VIEWPORT_RING_INSET))
   #error "Host viewport hooks are invalid in a matching build"
 #endif
 
@@ -18,35 +18,35 @@
   #undef HOOK_VIEWPORT_LEFT
   #undef HOOK_VIEWPORT_RIGHT
   #undef HOOK_VIEWPORT_PANORAMA
-  #define HOOK_VIEWPORT_LEFT()                             (0)
-  #define HOOK_VIEWPORT_RIGHT()                            (SCREEN_WIDTH)
-  #define HOOK_VIEWPORT_WIDTH()                            (SCREEN_WIDTH)
-  #define DECOMP_WS_RING_INSET(inset)                      (inset)
-  #define DECOMP_WS_EXPAND_RING(inset)                     ((void)0)
-  #define DECOMP_WS_DRAW_RECORD(data, x, y, index, offset) g_AreaCellDrawHandlers[(data)[3]]((data), (x), (y))
-  #define DECOMP_WS_PLUME_JITTER(data, x, y, layer)        RANDOM_MASK(3)
-  #define DECOMP_WS_CELL_CULL_X(sx)                        ((u16)((sx) + 0x32) >= 0x1A5U)
-  #define DECOMP_WS_CELL_CULL_Y(sy)                        ((u16)((sy) + 0xC8) >= 0x1EBU)
-  #define DECOMP_WS_PART_VISIBLE_X(sx, pad, limit)         ((u16)((sx) + (pad)) < (limit))
-  #define DECOMP_WS_PART_VISIBLE_Y(sy, pad_t, limit)       ((u16)((sy) + (pad_t)) < (limit))
-  #define DECOMP_WS_SPRITE_PAIR_VISIBLE_Y(y_bot, y_top)    (((y_bot) >= -0x14) && ((y_top) < 0x105))
-  #define DECOMP_WS_SCENE_CULL_X(sx)                       (((u32)((sx) + 0x3C) & HALF_MASK) >= 0x1B9)
-  #define DECOMP_WS_SCENE_CULL_Y(sy)                       (((u32)((sy) + 0x96) & HALF_MASK) >= 0x1C3)
-  #define DECOMP_WS_CELL_PACKETS                           g_AreaCellPackets
-  #define DECOMP_WS_CELL_PACKET_COUNT                      g_AreaCellPacketCount
-  #define DECOMP_WS_CELL_PACKET_CAPACITY                   256U
-  #define DECOMP_WS_PACKET_INDEX_TYPE                      u8
-  #define DECOMP_WS_RESET_CELL_PACKETS()                   (g_AreaCellPacketCount = 0)
-  #define DECOMP_WS_EMIT_CELL_PACKET(idx, value) \
-      do {                                       \
-          (idx) = g_AreaCellPacketCount;         \
-          g_AreaCellPacketCount += 1;            \
-          g_AreaCellPackets[idx] = (value);      \
+  #define HOOK_VIEWPORT_LEFT()                            (0)
+  #define HOOK_VIEWPORT_RIGHT()                           (SCREEN_WIDTH)
+  #define HOOK_VIEWPORT_WIDTH()                           (SCREEN_WIDTH)
+  #define VIEWPORT_RING_INSET(inset)                      (inset)
+  #define VIEWPORT_EXPAND_RING(inset)                     ((void)0)
+  #define VIEWPORT_DRAW_RECORD(data, x, y, index, offset) g_AreaCellDrawHandlers[(data)[3]]((data), (x), (y))
+  #define VIEWPORT_PLUME_JITTER(data, x, y, layer)        RANDOM_MASK(3)
+  #define VIEWPORT_CELL_CULL_X(sx)                        ((u16)((sx) + 0x32) >= 0x1A5U)
+  #define VIEWPORT_CELL_CULL_Y(sy)                        ((u16)((sy) + 0xC8) >= 0x1EBU)
+  #define VIEWPORT_PART_VISIBLE_X(sx, pad, limit)         ((u16)((sx) + (pad)) < (limit))
+  #define VIEWPORT_PART_VISIBLE_Y(sy, pad_t, limit)       ((u16)((sy) + (pad_t)) < (limit))
+  #define VIEWPORT_SPRITE_PAIR_VISIBLE_Y(y_bot, y_top)    (((y_bot) >= -0x14) && ((y_top) < 0x105))
+  #define VIEWPORT_SCENE_CULL_X(sx)                       (((u32)((sx) + 0x3C) & HALF_MASK) >= 0x1B9)
+  #define VIEWPORT_SCENE_CULL_Y(sy)                       (((u32)((sy) + 0x96) & HALF_MASK) >= 0x1C3)
+  #define VIEWPORT_CELL_PACKETS                           g_AreaCellPackets
+  #define VIEWPORT_CELL_PACKET_COUNT                      g_AreaCellPacketCount
+  #define VIEWPORT_CELL_PACKET_CAPACITY                   256U
+  #define VIEWPORT_PACKET_INDEX_TYPE                      u8
+  #define VIEWPORT_RESET_CELL_PACKETS()                   (g_AreaCellPacketCount = 0)
+  #define VIEWPORT_EMIT_CELL_PACKET(idx, value) \
+      do {                                      \
+          (idx) = g_AreaCellPacketCount;        \
+          g_AreaCellPacketCount += 1;           \
+          g_AreaCellPackets[idx] = (value);     \
       } while (0)
-  #define DECOMP_WS_DRAW_EXTENDED_CELLS()   ((void)0)
-  #define DECOMP_WS_DRAW_EXTENDED_RECORDS() ((void)0)
-  #define DECOMP_WS_CELL_STORAGE_DEFINE()   typedef int DecompWs_CellStorageGuard_t
-  #define DECOMP_WS_CELL_UPLOAD(cell, prim, value)                                                        \
+  #define VIEWPORT_DRAW_EXTENDED_CELLS()   ((void)0)
+  #define VIEWPORT_DRAW_EXTENDED_RECORDS() ((void)0)
+  #define VIEWPORT_CELL_STORAGE_DEFINE()   typedef int DecompWs_CellStorageGuard_t
+  #define VIEWPORT_CELL_UPLOAD(cell, prim, value)                                                         \
       do {                                                                                                \
           (cell)->prim_slot |= Area_CellUpload((cell)->tile_x, (cell)->tile_y, (prim), g_GfxBufferIndex); \
           (value) = 1;                                                                                    \
@@ -55,7 +55,7 @@
           }                                                                                               \
           (prim)[0].pad1 = (value);                                                                       \
       } while (0)
-  #define DECOMP_WS_SPRITE_CULL(actor, sx, sy)                            \
+  #define VIEWPORT_SPRITE_CULL(actor, sx, sy)                             \
       do {                                                                \
           if ((u16)((sx) + 0x40) > 0x1C0 || (u16)((sy) + 0x40) > 0x170) { \
               (actor)->header.flags |= ACTOR_FLAG_OFFSCREEN;              \
@@ -63,30 +63,30 @@
           }                                                               \
           (actor)->header.flags &= ~ACTOR_FLAG_OFFSCREEN;                 \
       } while (0)
-  #define DECOMP_WS_ACTOR_CULL(actor, x, sy, pad_r, pad_l, pad_b, pad_t)                                          \
+  #define VIEWPORT_ACTOR_CULL(actor, x, sy, pad_r, pad_l, pad_b, pad_t)                                           \
       if ((((pad_r) + SCREEN_WIDTH) < (x)) || ((x) < -(s32)(pad_l)) || (((pad_b) + SCREEN_HEIGHT) < (s16)(sy)) || \
           ((s16)(sy) < -(s32)(pad_t))) {                                                                          \
           SELF(Actor)->header.flags |= ACTOR_FLAG_OFFSCREEN;                                                      \
           return;                                                                                                 \
       }                                                                                                           \
       (actor)->header.flags &= ~ACTOR_FLAG_OFFSCREEN
-  #define DECOMP_WS_EXPAND_TILE(tile)                 ((void)0)
-  #define DECOMP_WS_CLOUD_START()                     (0)
-  #define DECOMP_WS_CLOUD_END(end)                    (end)
-  #define DECOMP_WS_SCROLLED_PAST(retail, right)      (retail)
-  #define HOOK_VIEWPORT_PANORAMA()                    ((void)0)
-  #define DECOMP_WS_LEFT_IF(cond, val)                (val)
-  #define DECOMP_WS_RIGHT_IF(cond, val)               (val)
-  #define DECOMP_WS_VIGNETTE_INIT_OUTER_X()           (400)
-  #define DECOMP_WS_VIGNETTE_OUTER_RX()               (240)
-  #define DECOMP_WS_VIGNETTE_FILL_MARGINS(layer)      ((void)0)
-  #define DECOMP_WS_RING_MAX_RADIUS(r)                (r)
-  #define DECOMP_WS_ARENA_RADIUS(r)                   (r)
-  #define DECOMP_WS_IRIS_OUTER_RADIUS(r)              (r)
-  #define DECOMP_WS_ENDING_SNAPSHOT_MARGINS(semi, c)  ((void)0)
-  #define DECOMP_WS_CELL_ROW_IN_RANGE(count)          ((u32)(count) < AREA_CELL_GRID_ROWS)
-  #define DECOMP_WS_ACTOR_SORT_ROW_KEY(actor, offset) (((actor)->sort_key + (offset)) << 8)
-  #define DECOMP_WS_GRID_ACTOR_SORT_OR_CULL(task, sort)     \
+  #define VIEWPORT_EXPAND_TILE(tile)                 ((void)0)
+  #define VIEWPORT_CLOUD_START()                     (0)
+  #define VIEWPORT_CLOUD_END(end)                    (end)
+  #define VIEWPORT_SCROLLED_PAST(retail, right)      (retail)
+  #define HOOK_VIEWPORT_PANORAMA()                   ((void)0)
+  #define VIEWPORT_LEFT_IF(cond, val)                (val)
+  #define VIEWPORT_RIGHT_IF(cond, val)               (val)
+  #define VIEWPORT_VIGNETTE_INIT_OUTER_X()           (400)
+  #define VIEWPORT_VIGNETTE_OUTER_RX()               (240)
+  #define VIEWPORT_VIGNETTE_FILL_MARGINS(layer)      ((void)0)
+  #define VIEWPORT_RING_MAX_RADIUS(r)                (r)
+  #define VIEWPORT_ARENA_RADIUS(r)                   (r)
+  #define VIEWPORT_IRIS_OUTER_RADIUS(r)              (r)
+  #define VIEWPORT_ENDING_SNAPSHOT_MARGINS(semi, c)  ((void)0)
+  #define VIEWPORT_CELL_ROW_IN_RANGE(count)          ((u32)(count) < AREA_CELL_GRID_ROWS)
+  #define VIEWPORT_ACTOR_SORT_ROW_KEY(actor, offset) (((actor)->sort_key + (offset)) << 8)
+  #define VIEWPORT_GRID_ACTOR_SORT_OR_CULL(task, sort)      \
       do {                                                  \
           if ((u16)(task)->sort_key >= 0x37) {              \
               (task)->header.flags |= ACTOR_FLAG_OFFSCREEN; \
@@ -94,19 +94,19 @@
           }                                                 \
           (sort) = (u16)(task)->sort_key << 8;              \
       } while (0)
-  #define DECOMP_WS_WORLDMAP_CLOUD_RANGE(range) (range)
-  #define DECOMP_WS_DISPATCH_UI_PANEL(fn)       (fn)()
-  #define DECOMP_WS_PANEL_OFF_RIGHT()           (SCREEN_WIDTH)
-  #define DECOMP_WS_PANEL_OFF_LEFT(x)           (x)
-  #define DECOMP_WS_PANEL_STEP_X(step)          (step)
-  #define DECOMP_WS_TEEPO_SHADE_START()         (0)
-  #define DECOMP_WS_TEEPO_SHADE_STEP(step)      (step)
-  #define DECOMP_WS_TEEPO_SHADE_END(end)        (end)
-  #define DECOMP_WS_CORNER_LEFT_X(x)            (x)
-  #define DECOMP_WS_CORNER_RIGHT_X(x)           (x)
-  #define DECOMP_WS_PROPORTIONAL_X(x)           (x)
-  #define DECOMP_WS_PILLAR_OFFSCREEN_X(sx)      ((u16)((sx) + 0x14) >= 0x169)
-  #define DECOMP_WS_SE_TRANSITION_PAN(sx, pan)                \
+  #define VIEWPORT_WORLDMAP_CLOUD_RANGE(range) (range)
+  #define VIEWPORT_DISPATCH_UI_PANEL(fn)       (fn)()
+  #define VIEWPORT_PANEL_OFF_RIGHT()           (SCREEN_WIDTH)
+  #define VIEWPORT_PANEL_OFF_LEFT(x)           (x)
+  #define VIEWPORT_PANEL_STEP_X(step)          (step)
+  #define VIEWPORT_TEEPO_SHADE_START()         (0)
+  #define VIEWPORT_TEEPO_SHADE_STEP(step)      (step)
+  #define VIEWPORT_TEEPO_SHADE_END(end)        (end)
+  #define VIEWPORT_CORNER_LEFT_X(x)            (x)
+  #define VIEWPORT_CORNER_RIGHT_X(x)           (x)
+  #define VIEWPORT_PROPORTIONAL_X(x)           (x)
+  #define VIEWPORT_PILLAR_OFFSCREEN_X(sx)      ((u16)((sx) + 0x14) >= 0x169)
+  #define VIEWPORT_SE_TRANSITION_PAN(sx, pan)                 \
       do {                                                    \
           (pan) = ((sx) + SE_TRANSITION_X_MARGIN) / 4;        \
           if ((sx) < -SE_TRANSITION_X_MARGIN) {               \
@@ -116,7 +116,7 @@
               (pan) = PERCENT_FULL;                           \
           }                                                   \
       } while (0)
-  #define DECOMP_WS_SE_PAN_DISTANCE(dist) (dist)
+  #define VIEWPORT_SE_PAN_DISTANCE(dist) (dist)
 
 #else /* native widescreen */
 
@@ -126,16 +126,16 @@
   #ifndef HOOK_VIEWPORT_RIGHT
     #define HOOK_VIEWPORT_RIGHT() (SCREEN_WIDTH)
   #endif
-  #define HOOK_VIEWPORT_WIDTH()  ((s32)HOOK_VIEWPORT_RIGHT() - (s32)HOOK_VIEWPORT_LEFT())
+  #define HOOK_VIEWPORT_WIDTH() ((s32)HOOK_VIEWPORT_RIGHT() - (s32)HOOK_VIEWPORT_LEFT())
 
 /* Screen dimensions and host hooks may only be declared after this header. */
 SEAM_HELPER static inline s32 DecompWs_MaxMargin(s32 left, s32 right, s32 width) {
     return -left > right - width ? -left : right - width;
 }
 
-  #define DECOMP_WS_MAX_MARGIN() DecompWs_MaxMargin(HOOK_VIEWPORT_LEFT(), HOOK_VIEWPORT_RIGHT(), SCREEN_WIDTH)
+  #define VIEWPORT_MAX_MARGIN() DecompWs_MaxMargin(HOOK_VIEWPORT_LEFT(), HOOK_VIEWPORT_RIGHT(), SCREEN_WIDTH)
 
-  #ifndef DECOMP_WS_RING_INSET
+  #ifndef VIEWPORT_RING_INSET
 /* Expand the ring symmetrically so rotated wide and ultrawide cameras cover
  * visible corner cells. */
 SEAM_HELPER static inline s32 DecompWs_RingInset(s32 inset, s32 margin) {
@@ -147,7 +147,7 @@ SEAM_HELPER static inline s32 DecompWs_RingInset(s32 inset, s32 margin) {
     return inset > cells ? inset - cells : 0;
 }
 
-    #define DECOMP_WS_RING_INSET(inset) DecompWs_RingInset((inset), DECOMP_WS_MAX_MARGIN())
+    #define VIEWPORT_RING_INSET(inset) DecompWs_RingInset((inset), VIEWPORT_MAX_MARGIN())
   #endif
 
 /* The world map skips two fewer record columns on either side of the terrain ring. */
@@ -159,11 +159,11 @@ SEAM_HELPER static inline int DecompWs_MarginRecord(s32 index, s32 offset, s32 r
     return column < retail || column >= columns - retail;
 }
 
-  #define DECOMP_WS_EXPAND_RING(inset) ((inset) = DECOMP_WS_RING_INSET(inset))
+  #define VIEWPORT_EXPAND_RING(inset) ((inset) = VIEWPORT_RING_INSET(inset))
 
     /* Plumes use no record payload. Pass a null payload only to that handler in the extra columns,
  * so drawing them never consumes the eight rolls used by a retail plume. */
-  #define DECOMP_WS_DRAW_RECORD(data, x, y, index, offset)                                                     \
+  #define VIEWPORT_DRAW_RECORD(data, x, y, index, offset)                                                      \
       do {                                                                                                     \
           CellDrawCallback draw_ = g_AreaCellDrawHandlers[(data)[3]];                                          \
           int              margin_ =                                                                           \
@@ -173,44 +173,44 @@ SEAM_HELPER static inline int DecompWs_MarginRecord(s32 index, s32 offset, s32 r
           draw_(margin_ ? NULL : (data), (x), (y));                                                            \
       } while (0)
 
-  #define DECOMP_WS_PLUME_JITTER(data, x, y, layer)                                                             \
+  #define VIEWPORT_PLUME_JITTER(data, x, y, layer)                                                              \
       ((data) ? RANDOM_MASK(3) : (s32)((g_FrameCount / 2 + (layer) * 3 + (u32)(x) / 128 + (u32)(y) / 128) & 3))
 
-  #define DECOMP_WS_EXT_CELL_CAPACITY    4096
+  #define VIEWPORT_EXT_CELL_CAPACITY    4096
 
-extern u32  g_AreaWsCellPackets[DECOMP_WS_CELL_CAPACITY];
+extern u32  g_AreaWsCellPackets[VIEWPORT_CELL_CAPACITY];
 extern u16  g_AreaWsCellPacketCount;
 extern void Area_CellDrawExtendedRing(void);
 extern void Area_DrawExtendedRecords(void);
 
-  #define DECOMP_WS_CELL_PACKETS         g_AreaWsCellPackets
-  #define DECOMP_WS_CELL_PACKET_COUNT    g_AreaWsCellPacketCount
-  #define DECOMP_WS_CELL_PACKET_CAPACITY DECOMP_WS_CELL_CAPACITY
-  #define DECOMP_WS_PACKET_INDEX_TYPE    u16
-  #define DECOMP_WS_RESET_CELL_PACKETS() (g_AreaWsCellPacketCount = 0)
-  #define DECOMP_WS_EMIT_CELL_PACKET(idx, value)        \
-      do {                                              \
-          (idx) = g_AreaWsCellPacketCount;              \
-          if ((idx) < DECOMP_WS_CELL_PACKET_CAPACITY) { \
-              g_AreaWsCellPacketCount += 1;             \
-              g_AreaWsCellPackets[idx] = (value);       \
-          }                                             \
+  #define VIEWPORT_CELL_PACKETS         g_AreaWsCellPackets
+  #define VIEWPORT_CELL_PACKET_COUNT    g_AreaWsCellPacketCount
+  #define VIEWPORT_CELL_PACKET_CAPACITY VIEWPORT_CELL_CAPACITY
+  #define VIEWPORT_PACKET_INDEX_TYPE    u16
+  #define VIEWPORT_RESET_CELL_PACKETS() (g_AreaWsCellPacketCount = 0)
+  #define VIEWPORT_EMIT_CELL_PACKET(idx, value)        \
+      do {                                             \
+          (idx) = g_AreaWsCellPacketCount;             \
+          if ((idx) < VIEWPORT_CELL_PACKET_CAPACITY) { \
+              g_AreaWsCellPacketCount += 1;            \
+              g_AreaWsCellPackets[idx] = (value);      \
+          }                                            \
       } while (0)
-  #define DECOMP_WS_DRAW_EXTENDED_CELLS()   Area_CellDrawExtendedRing()
-  #define DECOMP_WS_DRAW_EXTENDED_RECORDS() Area_DrawExtendedRecords()
+  #define VIEWPORT_DRAW_EXTENDED_CELLS()   Area_CellDrawExtendedRing()
+  #define VIEWPORT_DRAW_EXTENDED_RECORDS() Area_DrawExtendedRecords()
 
-  #define DECOMP_WS_LINK_PACKET_(row, list, pkt)                                                                   \
+  #define VIEWPORT_LINK_PACKET_(row, list, pkt)                                                                    \
       (setaddr(g_AreaCellPacketLists[row][list].tail, pkt), g_AreaCellPacketLists[row][list].tail = (P_TAG*)(pkt))
 
   #if !MATCHING
-    #define DECOMP_WS_CELL_UPLOAD(cell, prim, value)                                                        \
+    #define VIEWPORT_CELL_UPLOAD(cell, prim, value)                                                         \
         do {                                                                                                \
             (cell)->prim_slot |= Area_CellUpload((cell)->tile_x, (cell)->tile_y, (prim), g_GfxBufferIndex); \
             Area_CellUpload((cell)->tile_x, (cell)->tile_y, (prim), g_GfxBufferIndex ^ 1);                  \
             (prim)[0].pad1 = 0;                                                                             \
         } while (0)
   #else
-    #define DECOMP_WS_CELL_UPLOAD(cell, prim, value)                                                        \
+    #define VIEWPORT_CELL_UPLOAD(cell, prim, value)                                                         \
         do {                                                                                                \
             (cell)->prim_slot |= Area_CellUpload((cell)->tile_x, (cell)->tile_y, (prim), g_GfxBufferIndex); \
             (value) = 1;                                                                                    \
@@ -223,10 +223,10 @@ extern void Area_DrawExtendedRecords(void);
 
   /* Defines native-only cell packet storage, extended outer-ring primitive pool,
    * and extended outer-band terrain/record draw helpers. Invoke once in area_cell.c. */
-  #define DECOMP_WS_CELL_STORAGE_DEFINE()                                                                      \
-      u32             g_AreaWsCellPackets[DECOMP_WS_CELL_CAPACITY];                                            \
+  #define VIEWPORT_CELL_STORAGE_DEFINE()                                                                       \
+      u32             g_AreaWsCellPackets[VIEWPORT_CELL_CAPACITY];                                             \
       u16             g_AreaWsCellPacketCount;                                                                 \
-      static POLY_FT4 s_AreaWsExtPrims[DECOMP_WS_EXT_CELL_CAPACITY][GFX_BUFFER_COUNT];                         \
+      static POLY_FT4 s_AreaWsExtPrims[VIEWPORT_EXT_CELL_CAPACITY][GFX_BUFFER_COUNT];                          \
                                                                                                                \
       SEAM_HELPER void Area_CellDrawExtendedRing(void) {                                                       \
           s32            margin;                                                                               \
@@ -244,7 +244,7 @@ extern void Area_DrawExtendedRecords(void);
           AreaMapBundle* bundle;                                                                               \
           s16*           screen_xy;                                                                            \
                                                                                                                \
-          margin  = DECOMP_WS_MAX_MARGIN();                                                                    \
+          margin  = VIEWPORT_MAX_MARGIN();                                                                     \
           rotated = (g_AreaCameraAngle.vz != ANGLE_45) || (g_AreaCameraAngle.vx != -682);                      \
           if (margin <= 0 && !rotated) {                                                                       \
               return;                                                                                          \
@@ -296,7 +296,7 @@ extern void Area_DrawExtendedRecords(void);
                   if (tile == 0) {                                                                             \
                       continue;                                                                                \
                   }                                                                                            \
-                  if (ext_count + 3 > DECOMP_WS_EXT_CELL_CAPACITY) {                                           \
+                  if (ext_count + 3 > VIEWPORT_EXT_CELL_CAPACITY) {                                            \
                       return;                                                                                  \
                   }                                                                                            \
                   heights                   = (s8*)AREA_MAP_CELLS + tile_y * width * 4 + tile_x * 4;           \
@@ -306,7 +306,7 @@ extern void Area_DrawExtendedRecords(void);
                   gte_ldv0(&g_ScratchPadVectors[0]);                                                           \
                   gte_rtps();                                                                                  \
                   gte_stsxy(screen_xy);                                                                        \
-                  if (DECOMP_WS_CELL_CULL_X(screen_xy[0]) || DECOMP_WS_CELL_CULL_Y(screen_xy[1])) {            \
+                  if (VIEWPORT_CELL_CULL_X(screen_xy[0]) || VIEWPORT_CELL_CULL_Y(screen_xy[1])) {              \
                       continue;                                                                                \
                   }                                                                                            \
                                                                                                                \
@@ -348,12 +348,12 @@ extern void Area_DrawExtendedRecords(void);
                                                                                                                \
                   if (flags & 0x8000) {                                                                        \
                       if (flags & 0x4000) {                                                                    \
-                          DECOMP_WS_LINK_PACKET_((clamped_row != 0) ? clamped_row - 1 : 0, bank, top_prim);    \
+                          VIEWPORT_LINK_PACKET_((clamped_row != 0) ? clamped_row - 1 : 0, bank, top_prim);     \
                       } else {                                                                                 \
-                          DECOMP_WS_LINK_PACKET_(clamped_row, bank + 2, top_prim);                             \
+                          VIEWPORT_LINK_PACKET_(clamped_row, bank + 2, top_prim);                              \
                       }                                                                                        \
                   } else {                                                                                     \
-                      DECOMP_WS_LINK_PACKET_(clamped_row, bank, top_prim);                                     \
+                      VIEWPORT_LINK_PACKET_(clamped_row, bank, top_prim);                                      \
                   }                                                                                            \
                                                                                                                \
                   if (has_east) {                                                                              \
@@ -371,7 +371,7 @@ extern void Area_DrawExtendedRecords(void);
                       g_ScratchPadVectors[0].vz = -(eh[0] * 0x10);                                             \
                       setVector(&g_ScratchPadVectors[1], east_x, wall_y + AREA_CELL_HALF, -(eh[2] * 0x10));    \
                       gte_ldv3c(&g_ScratchPadVectors[0]);                                                      \
-                      DECOMP_WS_LINK_PACKET_(clamped_row, bank + (((flags >> 0xC) & 2) ^ 2), wall_prim);       \
+                      VIEWPORT_LINK_PACKET_(clamped_row, bank + (((flags >> 0xC) & 2) ^ 2), wall_prim);        \
                       gte_rtpt();                                                                              \
                       gte_stsxy3((s32*)&wall_prim->x3, (s32*)&wall_prim->x2, (s32*)screen_xy);                 \
                   }                                                                                            \
@@ -391,7 +391,7 @@ extern void Area_DrawExtendedRecords(void);
                       g_ScratchPadVectors[0].vz = -(sh[0] * 0x10);                                             \
                       setVector(&g_ScratchPadVectors[1], wall_x + AREA_CELL_HALF, south_y, -(sh[1] * 0x10));   \
                       gte_ldv3c(&g_ScratchPadVectors[0]);                                                      \
-                      DECOMP_WS_LINK_PACKET_(clamped_row, bank + (((flags >> 0xB) & 2) ^ 2), wall_prim);       \
+                      VIEWPORT_LINK_PACKET_(clamped_row, bank + (((flags >> 0xB) & 2) ^ 2), wall_prim);        \
                       gte_rtpt();                                                                              \
                       gte_stsxy3((s32*)&wall_prim->x2, (s32*)&wall_prim->x3, (s32*)screen_xy);                 \
                   }                                                                                            \
@@ -409,7 +409,7 @@ extern void Area_DrawExtendedRecords(void);
           AreaMapBundle* bundle;                                                                               \
           u8*            record;                                                                               \
                                                                                                                \
-          margin  = DECOMP_WS_MAX_MARGIN();                                                                    \
+          margin  = VIEWPORT_MAX_MARGIN();                                                                     \
           rotated = (g_AreaCameraAngle.vz != ANGLE_45) || (g_AreaCameraAngle.vx != -682);                      \
           if (margin <= 0 && !rotated) {                                                                       \
               return;                                                                                          \
@@ -513,9 +513,8 @@ SEAM_HELPER static inline int DecompWs_OutsideCellY(s32 y, s32 height) {
     return y < -320 || y > height + 240;
 }
 
-  #define DECOMP_WS_CELL_CULL_X(sx)                                                         \
-      DecompWs_OutsideCell((sx), HOOK_VIEWPORT_LEFT(), HOOK_VIEWPORT_RIGHT(), SCREEN_WIDTH)
-  #define DECOMP_WS_CELL_CULL_Y(sy) DecompWs_OutsideCellY((s16)(sy), SCREEN_HEIGHT)
+  #define VIEWPORT_CELL_CULL_X(sx) DecompWs_OutsideCell((sx), HOOK_VIEWPORT_LEFT(), HOOK_VIEWPORT_RIGHT(), SCREEN_WIDTH)
+  #define VIEWPORT_CELL_CULL_Y(sy) DecompWs_OutsideCellY((s16)(sy), SCREEN_HEIGHT)
 
 /* Widen horizontal part anchor visibility on native widescreen and ultrawide
  * cameras while preserving larger retail pads. */
@@ -534,11 +533,10 @@ SEAM_HELPER static inline int DecompWs_PartVisibleY(s32 y, s32 height) {
     return y >= -256 && y <= height + 200;
 }
 
-  #define DECOMP_WS_PART_VISIBLE_X(sx, pad, limit)                                                       \
+  #define VIEWPORT_PART_VISIBLE_X(sx, pad, limit)                                                        \
       DecompWs_PartVisibleX((s16)(sx), (pad), HOOK_VIEWPORT_LEFT(), HOOK_VIEWPORT_RIGHT(), SCREEN_WIDTH)
-  #define DECOMP_WS_PART_VISIBLE_Y(sy, pad_t, limit) DecompWs_PartVisibleY((s16)(sy), SCREEN_HEIGHT)
-  #define DECOMP_WS_SPRITE_PAIR_VISIBLE_Y(y_bot, y_top)                 \
-      (((s16)(y_bot) >= -256) && ((s16)(y_top) <= SCREEN_HEIGHT + 200))
+  #define VIEWPORT_PART_VISIBLE_Y(sy, pad_t, limit)    DecompWs_PartVisibleY((s16)(sy), SCREEN_HEIGHT)
+  #define VIEWPORT_SPRITE_PAIR_VISIBLE_Y(y_bot, y_top) (((s16)(y_bot) >= -256) && ((s16)(y_top) <= SCREEN_HEIGHT + 200))
 
 /* Expand horizontal scene-part cull padding when widescreen is active, scaling
  * with ultrawide margin. Keep the original 0x3C padding at native width. */
@@ -551,12 +549,12 @@ SEAM_HELPER static inline int DecompWs_OutsideSceneY(s32 y, s32 height) {
     return y < -256 || y > height + 200;
 }
 
-  #define DECOMP_WS_SCENE_CULL_X(sx)                                                              \
+  #define VIEWPORT_SCENE_CULL_X(sx)                                                               \
       DecompWs_OutsideScene((s16)(sx), HOOK_VIEWPORT_LEFT(), HOOK_VIEWPORT_RIGHT(), SCREEN_WIDTH)
-  #define DECOMP_WS_SCENE_CULL_Y(sy) DecompWs_OutsideSceneY((s16)(sy), SCREEN_HEIGHT)
+  #define VIEWPORT_SCENE_CULL_Y(sy) DecompWs_OutsideSceneY((s16)(sy), SCREEN_HEIGHT)
 
     /* Keep the gameplay flag tied to retail bounds, even for actors drawn in the margins. */
-  #define DECOMP_WS_CULL(actor, off_actor, sx, sy, pad_r, pad_l, pad_b, pad_t)                                   \
+  #define VIEWPORT_CULL(actor, off_actor, sx, sy, pad_r, pad_l, pad_b, pad_t)                                    \
       do {                                                                                                       \
           s32 ws_x_      = (sx);                                                                                 \
           s32 ws_y_      = (s16)(sy);                                                                            \
@@ -577,11 +575,11 @@ SEAM_HELPER static inline int DecompWs_OutsideSceneY(s32 y, s32 height) {
               return;                                                                                            \
           }                                                                                                      \
       } while (0)
-  #define DECOMP_WS_SPRITE_CULL(actor, sx, sy) DECOMP_WS_CULL(actor, actor, (s16)(sx), sy, 0x40, 0x40, 0x40, 0x40)
-  #define DECOMP_WS_ACTOR_CULL(actor, x, sy, pad_r, pad_l, pad_b, pad_t)    \
-      DECOMP_WS_CULL(actor, SELF(Actor), x, sy, pad_r, pad_l, pad_b, pad_t)
+  #define VIEWPORT_SPRITE_CULL(actor, sx, sy) VIEWPORT_CULL(actor, actor, (s16)(sx), sy, 0x40, 0x40, 0x40, 0x40)
+  #define VIEWPORT_ACTOR_CULL(actor, x, sy, pad_r, pad_l, pad_b, pad_t)    \
+      VIEWPORT_CULL(actor, SELF(Actor), x, sy, pad_r, pad_l, pad_b, pad_t)
 
-  #define DECOMP_WS_EXPAND_TILE(tile)                                                     \
+  #define VIEWPORT_EXPAND_TILE(tile)                                                      \
       do {                                                                                \
           if ((tile)->x0 == 0 && (tile)->w >= SCREEN_WIDTH) {                             \
               s32 ws_left_ = HOOK_VIEWPORT_LEFT();                                        \
@@ -589,22 +587,22 @@ SEAM_HELPER static inline int DecompWs_OutsideSceneY(s32 y, s32 height) {
               (tile)->w    = (tile)->w + HOOK_VIEWPORT_RIGHT() - ws_left_ - SCREEN_WIDTH; \
           }                                                                               \
       } while (0)
-  #define DECOMP_WS_CLOUD_START()  (HOOK_VIEWPORT_LEFT() < -256 ? -2 : (HOOK_VIEWPORT_LEFT() < 0 ? -1 : 0))
-  #define DECOMP_WS_CLOUD_END(end) (HOOK_VIEWPORT_RIGHT() > 512 ? ((end) + 1) : (end))
-  #define DECOMP_WS_SCROLLED_PAST(retail, right) ((retail) && (right) <= HOOK_VIEWPORT_LEFT())
+  #define VIEWPORT_CLOUD_START()                (HOOK_VIEWPORT_LEFT() < -256 ? -2 : (HOOK_VIEWPORT_LEFT() < 0 ? -1 : 0))
+  #define VIEWPORT_CLOUD_END(end)               (HOOK_VIEWPORT_RIGHT() > 512 ? ((end) + 1) : (end))
+  #define VIEWPORT_SCROLLED_PAST(retail, right) ((retail) && (right) <= HOOK_VIEWPORT_LEFT())
   #ifndef HOOK_VIEWPORT_PANORAMA
     #define HOOK_VIEWPORT_PANORAMA() ((void)0)
   #endif
-  #define DECOMP_WS_LEFT_IF(cond, val)      ((cond) ? HOOK_VIEWPORT_LEFT() : (val))
-  #define DECOMP_WS_RIGHT_IF(cond, val)     ((cond) ? HOOK_VIEWPORT_RIGHT() : (val))
+  #define VIEWPORT_LEFT_IF(cond, val)      ((cond) ? HOOK_VIEWPORT_LEFT() : (val))
+  #define VIEWPORT_RIGHT_IF(cond, val)     ((cond) ? HOOK_VIEWPORT_RIGHT() : (val))
 
 SEAM_HELPER static inline s32 DecompWs_ScaleWidth(s32 value, s32 margin, s32 width) {
     return margin > 0 ? (value * (width + margin * 2)) / width : value;
 }
 
-  #define DECOMP_WS_VIGNETTE_OUTER_RX()     (240 + DECOMP_WS_MAX_MARGIN() * 2)
-  #define DECOMP_WS_VIGNETTE_INIT_OUTER_X() (SCREEN_HALF_WIDTH + DECOMP_WS_VIGNETTE_OUTER_RX())
-  #define DECOMP_WS_VIGNETTE_FILL_MARGINS(layer)                                  \
+  #define VIEWPORT_VIGNETTE_OUTER_RX()     (240 + VIEWPORT_MAX_MARGIN() * 2)
+  #define VIEWPORT_VIGNETTE_INIT_OUTER_X() (SCREEN_HALF_WIDTH + VIEWPORT_VIGNETTE_OUTER_RX())
+  #define VIEWPORT_VIGNETTE_FILL_MARGINS(layer)                                   \
       do {                                                                        \
           s32 ws_left_   = HOOK_VIEWPORT_LEFT();                                  \
           s32 ws_right_  = HOOK_VIEWPORT_RIGHT();                                 \
@@ -633,10 +631,10 @@ SEAM_HELPER static inline s32 DecompWs_ScaleWidth(s32 value, s32 margin, s32 wid
               }                                                                   \
           }                                                                       \
       } while (0)
-  #define DECOMP_WS_RING_MAX_RADIUS(r)   ((r) + DECOMP_WS_MAX_MARGIN() * 2)
-  #define DECOMP_WS_ARENA_RADIUS(r)      DecompWs_ScaleWidth((r), DECOMP_WS_MAX_MARGIN(), SCREEN_WIDTH)
-  #define DECOMP_WS_IRIS_OUTER_RADIUS(r) DecompWs_ScaleWidth((r), DECOMP_WS_MAX_MARGIN(), SCREEN_WIDTH)
-  #define DECOMP_WS_ENDING_SNAPSHOT_MARGINS(semi, c)                        \
+  #define VIEWPORT_RING_MAX_RADIUS(r)   ((r) + VIEWPORT_MAX_MARGIN() * 2)
+  #define VIEWPORT_ARENA_RADIUS(r)      DecompWs_ScaleWidth((r), VIEWPORT_MAX_MARGIN(), SCREEN_WIDTH)
+  #define VIEWPORT_IRIS_OUTER_RADIUS(r) DecompWs_ScaleWidth((r), VIEWPORT_MAX_MARGIN(), SCREEN_WIDTH)
+  #define VIEWPORT_ENDING_SNAPSHOT_MARGINS(semi, c)                         \
       do {                                                                  \
           if ((u8)(semi) == 0) {                                            \
               s32   ws_left_  = HOOK_VIEWPORT_LEFT();                       \
@@ -674,7 +672,7 @@ SEAM_HELPER static inline int DecompWs_ClampCellRow(s32* row, s32 limit, int wid
     return 0;
 }
 
-  #define DECOMP_WS_CELL_ROW_IN_RANGE(count)                                                     \
+  #define VIEWPORT_CELL_ROW_IN_RANGE(count)                                                      \
       DecompWs_ClampCellRow(&(count), AREA_CELL_GRID_ROWS,                                       \
                             (HOOK_VIEWPORT_LEFT() < 0 || HOOK_VIEWPORT_RIGHT() > SCREEN_WIDTH || \
                              g_AreaCameraAngle.vz != ANGLE_45 || g_AreaCameraAngle.vx != -682))
@@ -690,10 +688,10 @@ SEAM_HELPER static inline u16 DecompWs_ActorSortRowKey(s32 row) {
     return (u16)(row << 8);
 }
 
-  #define DECOMP_WS_ACTOR_SORT_ROW_KEY(actor, offset)                       \
+  #define VIEWPORT_ACTOR_SORT_ROW_KEY(actor, offset)                        \
       DecompWs_ActorSortRowKey((s32)(s16)(actor)->sort_key + (s32)(offset))
 
-  #define DECOMP_WS_GRID_ACTOR_SORT_OR_CULL(task, sort)     \
+  #define VIEWPORT_GRID_ACTOR_SORT_OR_CULL(task, sort)      \
       do {                                                  \
           s32 ws_row_ = (s16)(task)->sort_key;              \
           if ((u16)(task)->sort_key >= 0x37) {              \
@@ -710,9 +708,9 @@ SEAM_HELPER static inline u16 DecompWs_ActorSortRowKey(s32 row) {
           (sort) = (u16)ws_row_ << 8;                       \
       } while (0)
 
-  #define DECOMP_WS_WORLDMAP_CLOUD_RANGE(range) ((range) + (DECOMP_WS_MAX_MARGIN() + 15) / 16)
+  #define VIEWPORT_WORLDMAP_CLOUD_RANGE(range) ((range) + (VIEWPORT_MAX_MARGIN() + 15) / 16)
 
-  #define DECOMP_WS_DISPATCH_UI_PANEL(fn)                                                                          \
+  #define VIEWPORT_DISPATCH_UI_PANEL(fn)                                                                           \
       do {                                                                                                         \
           s32 ws_left_  = HOOK_VIEWPORT_LEFT();                                                                    \
           s32 ws_right_ = HOOK_VIEWPORT_RIGHT();                                                                   \
@@ -729,18 +727,18 @@ SEAM_HELPER static inline u16 DecompWs_ActorSortRowKey(s32 row) {
           }                                                                                                        \
       } while (0)
 
-  #define DECOMP_WS_PANEL_OFF_RIGHT()    (HOOK_VIEWPORT_RIGHT())
-  #define DECOMP_WS_PANEL_OFF_LEFT(x)    (HOOK_VIEWPORT_LEFT() < 0 ? (HOOK_VIEWPORT_LEFT() + (x) - 32) : (x))
-  #define DECOMP_WS_PANEL_STEP_X(step)   ((step) + (DECOMP_WS_MAX_MARGIN() + 4) / 5)
-  #define DECOMP_WS_TEEPO_SHADE_START()  (HOOK_VIEWPORT_LEFT())
-  #define DECOMP_WS_TEEPO_SHADE_END(end) (HOOK_VIEWPORT_RIGHT() + ((end) - SCREEN_WIDTH))
-  #define DECOMP_WS_TEEPO_SHADE_STEP(step)                                                                         \
-      (DECOMP_WS_MAX_MARGIN() > 0 ? ((DECOMP_WS_TEEPO_SHADE_END(0x191) - DECOMP_WS_TEEPO_SHADE_START() + 40) / 41) \
-                                  : (step))
-  #define DECOMP_WS_CORNER_LEFT_X(x)  (HOOK_VIEWPORT_LEFT() + (x))
-  #define DECOMP_WS_CORNER_RIGHT_X(x) (HOOK_VIEWPORT_RIGHT() - (SCREEN_WIDTH - (x)))
-  #define DECOMP_WS_PROPORTIONAL_X(x) (HOOK_VIEWPORT_LEFT() + ((HOOK_VIEWPORT_WIDTH() * (s32)(x)) / SCREEN_WIDTH))
-  #define DECOMP_WS_PILLAR_OFFSCREEN_X(sx)                                                   \
+  #define VIEWPORT_PANEL_OFF_RIGHT()    (HOOK_VIEWPORT_RIGHT())
+  #define VIEWPORT_PANEL_OFF_LEFT(x)    (HOOK_VIEWPORT_LEFT() < 0 ? (HOOK_VIEWPORT_LEFT() + (x) - 32) : (x))
+  #define VIEWPORT_PANEL_STEP_X(step)   ((step) + (VIEWPORT_MAX_MARGIN() + 4) / 5)
+  #define VIEWPORT_TEEPO_SHADE_START()  (HOOK_VIEWPORT_LEFT())
+  #define VIEWPORT_TEEPO_SHADE_END(end) (HOOK_VIEWPORT_RIGHT() + ((end) - SCREEN_WIDTH))
+  #define VIEWPORT_TEEPO_SHADE_STEP(step)                                                                       \
+      (VIEWPORT_MAX_MARGIN() > 0 ? ((VIEWPORT_TEEPO_SHADE_END(0x191) - VIEWPORT_TEEPO_SHADE_START() + 40) / 41) \
+                                 : (step))
+  #define VIEWPORT_CORNER_LEFT_X(x)  (HOOK_VIEWPORT_LEFT() + (x))
+  #define VIEWPORT_CORNER_RIGHT_X(x) (HOOK_VIEWPORT_RIGHT() - (SCREEN_WIDTH - (x)))
+  #define VIEWPORT_PROPORTIONAL_X(x) (HOOK_VIEWPORT_LEFT() + ((HOOK_VIEWPORT_WIDTH() * (s32)(x)) / SCREEN_WIDTH))
+  #define VIEWPORT_PILLAR_OFFSCREEN_X(sx)                                                    \
       ((s16)(sx) < HOOK_VIEWPORT_LEFT() - 0x14 || (s16)(sx) >= HOOK_VIEWPORT_RIGHT() + 0x15)
 
 SEAM_HELPER static inline s32 DecompWs_TransitionPan(s32 screen_x, s32 left, s32 right, s32 margin, s32 full) {
@@ -756,10 +754,10 @@ SEAM_HELPER static inline s32 DecompWs_TransitionPan(s32 screen_x, s32 left, s32
     return span > 0 ? ((screen_x - min_x) * full) / span : (full / 2);
 }
 
-  #define DECOMP_WS_SE_TRANSITION_PAN(sx, pan)                                                                   \
+  #define VIEWPORT_SE_TRANSITION_PAN(sx, pan)                                                                    \
       ((pan) = DecompWs_TransitionPan((sx), HOOK_VIEWPORT_LEFT(), HOOK_VIEWPORT_RIGHT(), SE_TRANSITION_X_MARGIN, \
                                       PERCENT_FULL))
-  #define DECOMP_WS_SE_PAN_DISTANCE(dist) DecompWs_ScaleWidth((dist), DECOMP_WS_MAX_MARGIN(), SCREEN_WIDTH)
+  #define VIEWPORT_SE_PAN_DISTANCE(dist) DecompWs_ScaleWidth((dist), VIEWPORT_MAX_MARGIN(), SCREEN_WIDTH)
 
 #endif /* native widescreen */
 

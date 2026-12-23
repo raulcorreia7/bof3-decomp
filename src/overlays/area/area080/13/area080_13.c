@@ -84,8 +84,8 @@ MATCH static void Area_ContestRingWiden(void) {
 
     radius                    = s_AreaContestRing->radius + 0x30;
     s_AreaContestRing->radius = radius;
-    if (radius > DECOMP_WS_RING_MAX_RADIUS(384)) {
-        s_AreaContestRing->radius = DECOMP_WS_RING_MAX_RADIUS(384);
+    if (radius > VIEWPORT_RING_MAX_RADIUS(384)) {
+        s_AreaContestRing->radius = VIEWPORT_RING_MAX_RADIUS(384);
     }
     Area_ProjectRing(s_AreaContestRing);
     Area_ContestRingDraw(s_AreaContestRing);

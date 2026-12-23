@@ -5,7 +5,7 @@
 #include "hooks/viewport.h"
 #include "platform/platform.h"
 
-DECOMP_WS_CELL_STORAGE_DEFINE();
+VIEWPORT_CELL_STORAGE_DEFINE();
 
 /* Walks one rotated column of the 56 x 28 cell grid (row cursor from g_AreaGridRowCursor wrapping at the last row, column fixed at g_AreaGridColCursor), passing every cell to func_801545B4 and func_801541C0. */
 /* func_80152C9C */
@@ -156,7 +156,7 @@ MATCH void Area_CellDrawRing(void) {
     /* Reuse the origin load locals for the upload slot and wrapped column to keep the load order. */
     value       = g_AreaTileOriginX;
     wrapped_col = g_AreaTileOriginY;
-    DECOMP_WS_RESET_CELL_PACKETS();
+    VIEWPORT_RESET_CELL_PACKETS();
     g_AreaBackdropFlags &= 0xFE;
     angle_inset     = (0x160 - tilt) / 50;
     RING_INSET      = angle_inset;
@@ -187,7 +187,7 @@ MATCH void Area_CellDrawRing(void) {
     grid_row        = g_AreaGridRowCursor;
     /* The record pass needs the original bounds to preserve the gameplay RNG sequence. */
     g_AreaRingInset = RING_INSET;
-    DECOMP_WS_EXPAND_RING(RING_INSET);
+    VIEWPORT_EXPAND_RING(RING_INSET);
     min_corner_height = g_ScratchPad.cells.bytes;
     do {
         next_row = 0;
@@ -227,7 +227,7 @@ MATCH void Area_CellDrawRing(void) {
                 gte_ldv0(&g_ScratchPadVectors[0]);
                 gte_rtps();
                 gte_stsxy(screen_xy);
-                if (DECOMP_WS_CELL_CULL_X(screen_xy[0]) || DECOMP_WS_CELL_CULL_Y(screen_xy[1])) {
+                if (VIEWPORT_CELL_CULL_X(screen_xy[0]) || VIEWPORT_CELL_CULL_Y(screen_xy[1])) {
                     Area_CellReleasePrims(cell);
                 } else {
                     prim_slot = cell->prim_slot & AREA_CELL_PRIM_MASK;
@@ -255,7 +255,7 @@ MATCH void Area_CellDrawRing(void) {
                              (Seam_PackedS8(next_row_heights, 1) < (*(s32*)south_edge_heights >> 0x18))) != 0) {
                             prim[1].pad2 = Area_CellAllocPrimSlot();
                         }
-                        DECOMP_WS_CELL_UPLOAD(cell, prim, value);
+                        VIEWPORT_CELL_UPLOAD(cell, prim, value);
                     draw_cell:
                         cell_packet           = (POLY_FT4*)(g_GfxBufferIndex * sizeof(POLY_FT4) + (uptr)prim);
                         LOWU(cell_packet->x0) = LOWU(*screen_xy);
@@ -298,9 +298,9 @@ MATCH void Area_CellDrawRing(void) {
                             if (((height_sample & BYTE_MASK) ^ 0x80) < *min_corner_height) {
                                 *min_corner_height = height_sample ^ 0x80;
                             }
-                            DECOMP_WS_EMIT_CELL_PACKET(packet_index, (draw_row << 0x18) |
-                                                                         (cell->prim_slot & AREA_CELL_PRIM_MASK) |
-                                                                         (*min_corner_height << 0x10));
+                            VIEWPORT_EMIT_CELL_PACKET(packet_index, (draw_row << 0x18) |
+                                                                        (cell->prim_slot & AREA_CELL_PRIM_MASK) |
+                                                                        (*min_corner_height << 0x10));
                         } else {
                             LINK_PACKET(draw_row, g_GfxBufferIndex, &prim[g_GfxBufferIndex]);
                         }
@@ -387,7 +387,7 @@ MATCH void Area_CellDrawRing(void) {
         }
         draw_row += 1;
     } while (draw_row < 0x37);
-    DECOMP_WS_DRAW_EXTENDED_CELLS();
+    VIEWPORT_DRAW_EXTENDED_CELLS();
     Area_CellSortPackets();
 }
 
@@ -431,13 +431,13 @@ MATCH void Area_CellSortPackets(void) {
     s32 j;
     u32 current;
 
-    for (i = 0; i < DECOMP_WS_CELL_PACKET_COUNT; i++) {
-        for (j = i + 1; j < DECOMP_WS_CELL_PACKET_COUNT; j++) {
-            current = DECOMP_WS_CELL_PACKETS[i];
-            if ((DECOMP_WS_CELL_PACKETS[j] >> 16) < (current >> 16)) {
+    for (i = 0; i < VIEWPORT_CELL_PACKET_COUNT; i++) {
+        for (j = i + 1; j < VIEWPORT_CELL_PACKET_COUNT; j++) {
+            current = VIEWPORT_CELL_PACKETS[i];
+            if ((VIEWPORT_CELL_PACKETS[j] >> 16) < (current >> 16)) {
                 g_ScratchPad.cells.words[3] = current;
-                DECOMP_WS_CELL_PACKETS[i]   = DECOMP_WS_CELL_PACKETS[j];
-                DECOMP_WS_CELL_PACKETS[j]   = g_ScratchPad.cells.words[3];
+                VIEWPORT_CELL_PACKETS[i]    = VIEWPORT_CELL_PACKETS[j];
+                VIEWPORT_CELL_PACKETS[j]    = g_ScratchPad.cells.words[3];
             }
         }
     }
@@ -456,7 +456,7 @@ MATCH void Area_InitMapRenderer(void) {
     SetGeomScreen(1000);
     SetGeomOffset(SCREEN_HALF_WIDTH, SCREEN_HALF_HEIGHT);
     SetBackColor(120, 120, 120);
-    for (row = 0; row < DECOMP_WS_CELL_CAPACITY; row++) {
+    for (row = 0; row < VIEWPORT_CELL_CAPACITY; row++) {
         for (i = 0; i < 2; i++) {
             SetPolyFT4(&g_AreaCellPrims[row][i]);
             SetShadeTex(&g_AreaCellPrims[row][i], 0);
@@ -487,7 +487,7 @@ MATCH void Area_InitMapRenderer(void) {
     } else {
         g_AreaBackdropFlags = 0;
     }
-    DECOMP_WS_RESET_CELL_PACKETS();
+    VIEWPORT_RESET_CELL_PACKETS();
     if (g_AreaMapBundle.scroll != 0) {
         g_AreaTileRemainderY = g_AreaMapBundle.scroll;
     } else {
@@ -507,7 +507,7 @@ MATCH void Area_InitMapRenderer(void) {
             Area_CellGet(row, i, cell);
         }
     }
-    for (row = DECOMP_WS_CELL_CAPACITY - 1; row >= 0; row--) {
+    for (row = VIEWPORT_CELL_CAPACITY - 1; row >= 0; row--) {
         g_AreaCellPrimFreeSlots[row] = row;
     }
     g_AreaCellPrimFreeIndex = 1;
@@ -701,7 +701,7 @@ MATCH s32 Area_CellAllocPrimSlot(void) {
         return 0;
     }
     prim_slot               = g_AreaCellPrimFreeSlots[index];
-    g_AreaCellPrimFreeIndex = (index + 1) & (DECOMP_WS_CELL_CAPACITY - 1);
+    g_AreaCellPrimFreeIndex = (index + 1) & (VIEWPORT_CELL_CAPACITY - 1);
     return prim_slot;
 }
 
@@ -733,7 +733,7 @@ MATCH void Area_CellReleasePrims(AreaCell* entry) {
 MATCH void Area_CellFreePrimSlot(u16 prim_slot) {
     u16 index;
 
-    index                          = (g_AreaCellPrimFreeIndex - 1) & (DECOMP_WS_CELL_CAPACITY - 1);
+    index                          = (g_AreaCellPrimFreeIndex - 1) & (VIEWPORT_CELL_CAPACITY - 1);
     g_AreaCellPrimFreeIndex        = index;
     g_AreaCellPrimFreeSlots[index] = prim_slot;
 }

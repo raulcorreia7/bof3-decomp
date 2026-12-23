@@ -265,11 +265,11 @@ MATCH void Area_SceneDrawSprite(u8* record, s32 origin_x, s32 origin_y) {
               ((AreaSceneSpriteRecord*)record)->origin.raw);
     /* FAKE: retail reads D_1F800034 as u16[]. */
     z = RotTransPers(g_ScratchPadVectors, (s32*)((u16*)g_ScratchPad.screen), &depth, &flag);
-    if (DECOMP_WS_SCENE_CULL_X(((u16*)g_ScratchPad.screen)[0])) {
+    if (VIEWPORT_SCENE_CULL_X(((u16*)g_ScratchPad.screen)[0])) {
         return;
     }
     /* FAKE: retail reads D_1F800034 as u16[]. */
-    if (DECOMP_WS_SCENE_CULL_Y(((u16*)g_ScratchPad.screen)[1])) {
+    if (VIEWPORT_SCENE_CULL_Y(((u16*)g_ScratchPad.screen)[1])) {
         return;
     }
     i = 0;

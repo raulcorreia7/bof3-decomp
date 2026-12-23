@@ -25,7 +25,7 @@ MATCH void UI_PanelUpdateTasks(void) {
             do {
                 if ((((u8*)g_UIPanelTasks)[offset] != 0) && (*((u8*)&g_UIPanelTasks[0].layer + offset) == mode)) {
                     g_UIPanelCurrent = (MenuPanelTask*)task;
-                    DECOMP_WS_DISPATCH_UI_PANEL(funcs[task[1]]);
+                    VIEWPORT_DISPATCH_UI_PANEL(funcs[task[1]]);
                 }
                 task += sizeof(MenuPanelTask);
                 i++;

@@ -38,7 +38,7 @@ widescreen culling/layout seams, and QoL hooks). Every seam on `enhanced` must r
 
 ## Dogfooding `main` into `enhanced`
 
-Whenever changes land on `main`, integrate them forward into `enhanced` with a merge commit—never
+Whenever changes land on `main`, integrate them forward into `enhanced` with a merge commit; never
 rebase `enhanced` onto `main`, and never cherry-pick around the merge history:
 
 ```sh

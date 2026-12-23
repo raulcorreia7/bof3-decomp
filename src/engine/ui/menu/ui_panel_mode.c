@@ -30,7 +30,7 @@ MATCH void UI_PanelUpdateMenu(void) {
 /* Moves the menu panel left by 32 pixels to x -170, then returns it to state 0. */
 /* func_801995F8 */
 MATCH void UI_PanelSlideOutMenu(void) {
-    MENU_RETREAT_PANEL(pos.vx, DECOMP_WS_PANEL_STEP_X(MENU_PANEL_STEP_X), DECOMP_WS_PANEL_OFF_LEFT(MENU_PANEL_FLOOR_X));
+    MENU_RETREAT_PANEL(pos.vx, VIEWPORT_PANEL_STEP_X(MENU_PANEL_STEP_X), VIEWPORT_PANEL_OFF_LEFT(MENU_PANEL_FLOOR_X));
 }
 
 /* func_80199638 */

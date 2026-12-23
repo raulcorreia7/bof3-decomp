@@ -105,12 +105,12 @@ int main(void) {
     /* Proportional split keeps 256/320 = 4/5 ratio across widescreen widths. */
     s_ws_left = 0;
     s_ws_right = 320;
-    assert(DECOMP_WS_PROPORTIONAL_X(0x100) == 256);
+    assert(VIEWPORT_PROPORTIONAL_X(0x100) == 256);
     s_ws_left = -54;
     s_ws_right = 374; /* width = 428, 428 * 256 / 320 = 342 -> -54 + 342 = 288 */
-    assert(DECOMP_WS_PROPORTIONAL_X(0x100) == 288);
-    assert((DECOMP_WS_PROPORTIONAL_X(0x100) - s_ws_left) == 342);
-    assert((s_ws_right - DECOMP_WS_PROPORTIONAL_X(0x100)) == 86);
+    assert(VIEWPORT_PROPORTIONAL_X(0x100) == 288);
+    assert((VIEWPORT_PROPORTIONAL_X(0x100) - s_ws_left) == 342);
+    assert((s_ws_right - VIEWPORT_PROPORTIONAL_X(0x100)) == 86);
 
     /* s16 hp_change / sentinel clamping. */
     assert(Seam_ClampHpChangeS16(0) == 0);
@@ -215,7 +215,7 @@ def test_area_sources_use_composable_seams() -> None:
     area199 = (ROOT / "src/overlays/area/area199/13/area199_13.c").read_text(
         encoding="utf-8"
     )
-    assert "DECOMP_WS_PROPORTIONAL_X(0x100)" in area199
+    assert "VIEWPORT_PROPORTIONAL_X(0x100)" in area199
 
     bundle = (ROOT / "src/engine/area/map/area_draw_parts.c").read_text(
         encoding="utf-8"

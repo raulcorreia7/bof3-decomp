@@ -97,7 +97,7 @@ MATCH void Area_DesertMapDrawCells(void) {
     base       = (u8*)g_AreaCellPacketLists;
     level      = g_GfxBufferIndex;
     row_offset = 0;
-    DECOMP_WS_RESET_CELL_PACKETS();
+    VIEWPORT_RESET_CELL_PACKETS();
     do {
         col           = 0;
         offset        = row_offset;
@@ -131,7 +131,7 @@ MATCH void Area_DesertMapDrawCells(void) {
 
     for (row = 0; row < g_ScratchPad.cells.words[1]; row++) {
         for (col = 0; col < g_ScratchPad.cells.words[2]; col++) {
-            if (g_AreaCellPrimFreeIndex >= DECOMP_WS_CELL_CAPACITY) {
+            if (g_AreaCellPrimFreeIndex >= VIEWPORT_CELL_CAPACITY) {
                 continue;
             }
             index = orientation * 6;
@@ -151,11 +151,11 @@ MATCH void Area_DesertMapDrawCells(void) {
             gte_rtps();
             gte_stsxy(&g_ScratchPadScreen[0]);
             if (g_ScratchPadScreen[1] >= 0x79) {
-                if (DECOMP_WS_PART_VISIBLE_X(g_ScratchPadScreen[0], 0xC7, 0x2CF)) {
+                if (VIEWPORT_PART_VISIBLE_X(g_ScratchPadScreen[0], 0xC7, 0x2CF)) {
                     goto draw;
                 }
                 continue;
-            } else if (!DECOMP_WS_PART_VISIBLE_X(g_ScratchPadScreen[0], 0x31, 0x1A3)) {
+            } else if (!VIEWPORT_PART_VISIBLE_X(g_ScratchPadScreen[0], 0x31, 0x1A3)) {
                 continue;
             }
         draw:
@@ -376,7 +376,7 @@ MATCH static void Area_DesertMapSkyDraw(void) {
     }
 
     for (j = 0; j < 2; j++) {
-        for (i = DECOMP_WS_CLOUD_START(); i < DECOMP_WS_CLOUD_END(3); i++) {
+        for (i = VIEWPORT_CLOUD_START(); i < VIEWPORT_CLOUD_END(3); i++) {
             prim = GFX_CURSOR(POLY_FT4);
             SetPolyFT4(prim);
             SetShadeTex(prim, 0);
@@ -403,10 +403,10 @@ MATCH static void Area_DesertMapSkyDraw(void) {
             quad = &first[i];
             SetPolyG4(quad);
             PSX_SET_SEMI_TRANSPARENT(quad);
-            setXY4(quad, DECOMP_WS_LEFT_IF(i == 0, g_AreaDesertMapSkyEdgesX[i]), 0x5A,
-                   DECOMP_WS_RIGHT_IF(i == 3, g_AreaDesertMapSkyEdgesX[i + 1]), 0x5A,
-                   DECOMP_WS_LEFT_IF(i == 0, g_AreaDesertMapSkyEdgesX[i]), g_AreaDesertMapSkyEdgesY[i],
-                   DECOMP_WS_RIGHT_IF(i == 3, g_AreaDesertMapSkyEdgesX[i + 1]), g_AreaDesertMapSkyEdgesY[i + 1]);
+            setXY4(quad, VIEWPORT_LEFT_IF(i == 0, g_AreaDesertMapSkyEdgesX[i]), 0x5A,
+                   VIEWPORT_RIGHT_IF(i == 3, g_AreaDesertMapSkyEdgesX[i + 1]), 0x5A,
+                   VIEWPORT_LEFT_IF(i == 0, g_AreaDesertMapSkyEdgesX[i]), g_AreaDesertMapSkyEdgesY[i],
+                   VIEWPORT_RIGHT_IF(i == 3, g_AreaDesertMapSkyEdgesX[i + 1]), g_AreaDesertMapSkyEdgesY[i + 1]);
             setRGB0(quad, g_ScratchPadVectors[j].vx, g_ScratchPadVectors[j].vy, g_ScratchPadVectors[j].vz);
             setRGB1(quad, g_ScratchPadVectors[j].vx, g_ScratchPadVectors[j].vy, g_ScratchPadVectors[j].vz);
             setRGB2(quad, 0, 0, 0);

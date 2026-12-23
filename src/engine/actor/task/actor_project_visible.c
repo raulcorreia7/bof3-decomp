@@ -38,7 +38,7 @@ MATCH void Actor_ProjectVisible(void) {
     }
     actor           = SELF(Actor);
     task->sort_key  = cell;
-    key             = DECOMP_WS_ACTOR_SORT_ROW_KEY(actor, (s8)actor->range_54.table[1]);
+    key             = VIEWPORT_ACTOR_SORT_ROW_KEY(actor, (s8)actor->range_54.table[1]);
     actor->sort_key = key;
     if (g_AreaDrawMode == GFX_LAYER_BATTLE_SCENE) {
         if (g_AreaBattleSortX != 0) {
@@ -64,8 +64,8 @@ MATCH void Actor_ProjectVisible(void) {
     actor->screen_y = sy;
     pad             = (actor->range_54.table[3] >> 3) & 1;
     x               = (s16)actor->screen_x;
-    DECOMP_WS_ACTOR_CULL(actor, x, sy, g_ActorCullMargins[pad].right, g_ActorCullMargins[pad].left,
-                         g_ActorCullMargins[pad].bottom, g_ActorCullMargins[pad].top);
+    VIEWPORT_ACTOR_CULL(actor, x, sy, g_ActorCullMargins[pad].right, g_ActorCullMargins[pad].left,
+                        g_ActorCullMargins[pad].bottom, g_ActorCullMargins[pad].top);
     sum = g_AreaGridActorCount;
     if ((sum & BYTE_MASK) < AREA_GRID_ACTOR_CAPACITY) {
         g_AreaGridActorCount              = sum + 1;

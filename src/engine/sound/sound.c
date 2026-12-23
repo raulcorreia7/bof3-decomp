@@ -680,7 +680,7 @@ MATCH void SND_UpdateSelectionVolume(uptr unused) {
         right = left;
         if (g_SndMono == 0) {
             screen_x = (s16)work->screen_x;
-            DECOMP_WS_SE_TRANSITION_PAN(screen_x, pan);
+            VIEWPORT_SE_TRANSITION_PAN(screen_x, pan);
             right = (right * pan) / PERCENT_FULL;
             left  = (left * (PERCENT_FULL - pan)) / PERCENT_FULL;
         }
@@ -698,15 +698,15 @@ MATCH void SND_UpdateSelectionVolume(uptr unused) {
         if (g_SndMono == 0) {
             pan_offset = (s16)SELF(Actor)->screen_x - SCREEN_HALF_WIDTH;
             if (pan_offset < 0) {
-                q = (pan_offset * (s16)right) / DECOMP_WS_SE_PAN_DISTANCE(SE_PAN_DISTANCE);
+                q = (pan_offset * (s16)right) / VIEWPORT_SE_PAN_DISTANCE(SE_PAN_DISTANCE);
                 q = ABS(q);
                 if (q < (s16)right) {
-                    right = right - (ABS(pan_offset) * (s16)right) / DECOMP_WS_SE_PAN_DISTANCE(SE_PAN_DISTANCE);
+                    right = right - (ABS(pan_offset) * (s16)right) / VIEWPORT_SE_PAN_DISTANCE(SE_PAN_DISTANCE);
                 } else {
                     right = 0;
                 }
             } else {
-                q = (pan_offset * (s16)left) / DECOMP_WS_SE_PAN_DISTANCE(SE_PAN_DISTANCE);
+                q = (pan_offset * (s16)left) / VIEWPORT_SE_PAN_DISTANCE(SE_PAN_DISTANCE);
                 if (q < (s16)left) {
                     left = left - q;
                 } else {

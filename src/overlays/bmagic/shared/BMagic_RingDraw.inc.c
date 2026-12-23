@@ -38,7 +38,7 @@ MATCH void BMagic_RingDrawShade(void) {
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
-    g_ScratchPad.cells.halves[0] = DECOMP_WS_ARENA_RADIUS(0x120);
+    g_ScratchPad.cells.halves[0] = VIEWPORT_ARENA_RADIUS(0x120);
     g_ScratchPad.cells.halves[5] = SELF(PartyMember)->timer * 12;
     setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]),
               FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]), 0);

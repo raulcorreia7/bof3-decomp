@@ -9,7 +9,7 @@
     s32      tpage;                                                                                               \
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 320, 256);                                                  \
     GFX_ADD_DITHERED_DRAW_MODE((layer), tpage);                                                                   \
-    g_ScratchPad.cells.halves[0]            = DECOMP_WS_ARENA_RADIUS(SELF(PartyMember)->vars[2]);                 \
+    g_ScratchPad.cells.halves[0]            = VIEWPORT_ARENA_RADIUS(SELF(PartyMember)->vars[2]);                  \
     g_ScratchPad.cells.halves[(shade_slot)] = SELF(PartyMember)->arg.count << 2;                                  \
     setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(0), g_ScratchPad.cells.halves[0]),                          \
               FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]), 0);                                               \
