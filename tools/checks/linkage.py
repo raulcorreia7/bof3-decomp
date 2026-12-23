@@ -24,6 +24,9 @@ IDENT = re.compile(r"[A-Za-z_]\w*")
 ROW = re.compile(r"^(\w+)\s*=\s*\{([^\n]*)", re.M)
 ADDRESS = re.compile(r"(?:func|D|jtbl|jpt)_[0-9A-F]{8}")
 INCLUDE_ASM = re.compile(r"\bINCLUDE_ASM\s*\(\s*(\w+)\s*\)")
+MACRO_SEAM_DEF = re.compile(
+    r"\b(?:SEAM_HELPER|PORT_HELPER|FIX_HELPER|MOD_HELPER)\b[^{;\n]*?\b([A-Za-z_]\w*)\s*\([^)]*\)\s*\{"
+)
 BODIES: set[str] = set()
 
 RULES = (
@@ -288,6 +291,12 @@ def analyze(
     texts, tree, units, closure, units_including = _prepare(texts, tree)
     named_in_rows = set().union(*rows.values()) if rows else set()
     asm_names = {m for n in units for m in INCLUDE_ASM.findall(texts[n])}
+    macro_seam_defs = {
+        m
+        for path, text in texts.items()
+        if path.startswith("include/hooks/")
+        for m in MACRO_SEAM_DEF.findall(text)
+    }
     found: dict[str, list[str]] = {rule: [] for rule in RULES}
     where = lambda d: f"{d.file}:{d.line}"  # noqa: E731
     info = {}
@@ -367,6 +376,7 @@ def analyze(
             and not defs
             and name not in asm_names
             and name not in named_in_rows
+            and name not in macro_seam_defs
         ):
             for p, m in header_protos:
                 if (

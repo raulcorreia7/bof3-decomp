@@ -1173,9 +1173,7 @@ static inline s32 Battle_CompareStatusByte(s32 battler_index, s32 compare_value,
 
     result = 1;
     if ((u32)(battler_index & BYTE_MASK) < 3U) {
-        entry  = HOOK_SELECT((u8*)(g_Game.current), HOOK_FIX(HOOK_FIX_STATUS_IMMUNITY_OWNER)
-                                                        ? (u8*)(&g_Game.members[battler_index & BYTE_MASK])
-                                                        : (u8*)(g_Game.current));
+        entry  = HOOK_IMMUNITY_OWNER_PTR(g_Game.current, g_Game.members[battler_index & BYTE_MASK]);
         result = (*(entry + offset)) != (compare_value & BYTE_MASK);
     }
     return result;
