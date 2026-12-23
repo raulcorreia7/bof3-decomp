@@ -66,7 +66,7 @@ SUFFIX = r"""static int draw(int kind,int x,int y){
 int main(void){
  int kind,pad,native_pad,ws_pad,x,expected,margin;int pads[4]={99,59,80,60};
  int capacity=PSX_ABI?1024:4096;
- assert(DECOMP_WS_CELL_CAPACITY==(DECOMP_FEATURE_WIDESCREEN?capacity:1024));
+ assert(VIEWPORT_CELL_CAPACITY==(DECOMP_FEATURE_WIDESCREEN?capacity:1024));
  assert(sizeof(g_AreaCellPrims)/sizeof(g_AreaCellPrims[0])==capacity);
  assert(sizeof(g_AreaCellPrimFreeSlots)/sizeof(g_AreaCellPrimFreeSlots[0])==capacity);
  for(kind=0;kind<4;kind++){
@@ -268,29 +268,29 @@ def test_ws_cell_packet_capacity_and_reset(tmp_path: Path) -> None:
 #define TARGET_PSX 0
 #include "platform/config.h"
 #include "hooks/viewport.h"
-u32 g_AreaWsCellPackets[DECOMP_WS_CELL_CAPACITY];
+u32 g_AreaWsCellPackets[VIEWPORT_CELL_CAPACITY];
 u16 g_AreaWsCellPacketCount;
 int main(void) {
     u32 i, idx;
-    assert(DECOMP_WS_CELL_PACKET_CAPACITY == 4096U);
-    DECOMP_WS_RESET_CELL_PACKETS();
-    assert(DECOMP_WS_CELL_PACKET_COUNT == 0);
+    assert(VIEWPORT_CELL_PACKET_CAPACITY == 4096U);
+    VIEWPORT_RESET_CELL_PACKETS();
+    assert(VIEWPORT_CELL_PACKET_COUNT == 0);
     for (i = 0; i < 600U; ++i) {
-        DECOMP_WS_EMIT_CELL_PACKET(idx, 0x10000000U + i);
+        VIEWPORT_EMIT_CELL_PACKET(idx, 0x10000000U + i);
         assert(idx == i);
     }
-    assert(DECOMP_WS_CELL_PACKET_COUNT == 600U);
-    assert(DECOMP_WS_CELL_PACKETS[0] == 0x10000000U);
-    assert(DECOMP_WS_CELL_PACKETS[256] == 0x10000100U);
-    assert(DECOMP_WS_CELL_PACKETS[599] == 0x10000257U);
-    for (i = 600U; i < DECOMP_WS_CELL_PACKET_CAPACITY + 10U; ++i) {
-        DECOMP_WS_EMIT_CELL_PACKET(idx, 0x20000000U + i);
+    assert(VIEWPORT_CELL_PACKET_COUNT == 600U);
+    assert(VIEWPORT_CELL_PACKETS[0] == 0x10000000U);
+    assert(VIEWPORT_CELL_PACKETS[256] == 0x10000100U);
+    assert(VIEWPORT_CELL_PACKETS[599] == 0x10000257U);
+    for (i = 600U; i < VIEWPORT_CELL_PACKET_CAPACITY + 10U; ++i) {
+        VIEWPORT_EMIT_CELL_PACKET(idx, 0x20000000U + i);
     }
-    assert(DECOMP_WS_CELL_PACKET_COUNT == DECOMP_WS_CELL_PACKET_CAPACITY);
-    assert(DECOMP_WS_CELL_PACKETS[DECOMP_WS_CELL_PACKET_CAPACITY - 1] ==
-           0x20000000U + DECOMP_WS_CELL_PACKET_CAPACITY - 1);
-    DECOMP_WS_RESET_CELL_PACKETS();
-    assert(DECOMP_WS_CELL_PACKET_COUNT == 0);
+    assert(VIEWPORT_CELL_PACKET_COUNT == VIEWPORT_CELL_PACKET_CAPACITY);
+    assert(VIEWPORT_CELL_PACKETS[VIEWPORT_CELL_PACKET_CAPACITY - 1] ==
+           0x20000000U + VIEWPORT_CELL_PACKET_CAPACITY - 1);
+    VIEWPORT_RESET_CELL_PACKETS();
+    assert(VIEWPORT_CELL_PACKET_COUNT == 0);
     return 0;
 }
 """,
@@ -332,6 +332,6 @@ def test_no_fixed_horizontal_draw_culls() -> None:
                 continue
             if RAW_HORIZONTAL_CULL.search(stripped):
                 found.append(f"{relative}:{lineno}: {stripped}")
-    assert not found, (
-        "fixed horizontal screen bounds bypass DECOMP_WS_*:\n" + "\n".join(found)
+    assert not found, "fixed horizontal screen bounds bypass VIEWPORT_*:\n" + "\n".join(
+        found
     )
