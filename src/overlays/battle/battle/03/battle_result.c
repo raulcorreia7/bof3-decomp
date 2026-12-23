@@ -1,5 +1,6 @@
 /* The battle result: the end overlay load and the reload of party sprites, audio and text. */
 #include "battle_03.h"
+#include "hooks/mods.h"
 
 /* func_801D6774 */
 MATCH void Battle_UpdateResult(void) {
@@ -348,6 +349,7 @@ MATCH void Battle_WriteBackParty(void) {
     BATTLE_SET_PHASE_UI(BATTLE_MODE_ENTRANCE, 0);
     g_Battle.ui_mode = 0;
     *counter         = count + 1;
+    (void)HOOK_EVENT(HOOK_BATTLE_END, 4);
 }
 
 /* func_801D74D4 */

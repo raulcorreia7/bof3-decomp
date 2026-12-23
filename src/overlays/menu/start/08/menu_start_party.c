@@ -1,4 +1,5 @@
 /* The party and formation screens of the start menu. */
+#include "hooks/mods.h"
 #include "start_08.h"
 
 static void Menu_OpenFormation(void);
@@ -76,7 +77,8 @@ MATCH void Menu_ChoosePartyCommand(void) {
     if (*pad & g_InputMasks[MENU_INPUT_CONFIRM]) {
         if (g_MenuPartyCommand == 0) {
             Menu_OpenFormation();
-        } else if (g_GameArea.request_flags & AREA_LOAD_FLAG_WORLD_MAP) {
+        } else if (HOOK_CAN_CHANGE_PARTY_CHECK((g_GameArea.request_flags & AREA_LOAD_FLAG_WORLD_MAP),
+                                               g_GameArea.area_id)) {
             Menu_OpenPartyChange(*pad);
         } else {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));

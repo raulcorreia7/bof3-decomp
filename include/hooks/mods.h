@@ -152,6 +152,8 @@ enum HookId {
     HOOK_NEW_GAME              = 265,
     HOOK_FRAME_TICK            = 266,
     HOOK_LOGO_SKIP             = 267,
+    HOOK_CAN_CHANGE_PARTY      = 268,
+    HOOK_PARTY_COMPOSE_ARCHIVE = 269,
     HOOK_FISHING_CATCH         = 288,
     HOOK_FISHING_TRADE         = 289,
     HOOK_FAIRY_ROOM_NEWS       = 290,
@@ -707,8 +709,11 @@ SEAM_HELPER static inline u32 Hook_MinU32(u32 a, u32 b) {
   #define HOOK_REVIVE_IF(base, attacker, target, body)       \
       if ((RANDOM_MASK(3) != 0) && (((base) & 0x4000) != 0)) \
       body
-  #define HOOK_ADJUST_STAT_CHANGE_DELTA(delta, attacker, target)    ((void)0)
-  #define HOOK_STATUS_HIT_CHECK(ret_out, hit_pct, attacker, target) (ret_out) = (RANDOM_PERCENT()) >= (hit_pct)
+  #define HOOK_ADJUST_STAT_CHANGE_DELTA(delta, attacker, target)         ((void)0)
+  #define HOOK_STATUS_HIT_CHECK(ret_out, hit_pct, attacker, target)      (ret_out) = (RANDOM_PERCENT()) >= (hit_pct)
+  #define HOOK_CAN_CHANGE_PARTY_CHECK(retail_cond, area_id)              (retail_cond)
+  #define HOOK_PARTY_COMPOSE_FALLBACK(a, b, c, result_out, missing_call) missing_call
+  #define HOOK_PARTY_REBUILD_FIELD_ACTORS()                              ((void)0)
 #else
   #define HOOK_SELECT(matching_expr, host_expr) (host_expr)
 
@@ -917,6 +922,40 @@ SEAM_HELPER static inline void Hook_ShopClampBuyCount(s32 held, s32 stack_cap, u
           } else {                                                                              \
               (ret_out) = (RANDOM_PERCENT()) >= hook_pct_;                                      \
           }                                                                                     \
+      } while (0)
+  #define HOOK_CAN_CHANGE_PARTY_CHECK(retail_cond, area_id)            \
+      HOOK_VALUE(HOOK_CAN_CHANGE_PARTY, (retail_cond) != 0, (area_id))
+  #define HOOK_PARTY_COMPOSE_FALLBACK(a, b, c, result_out, missing_call)                   \
+      do {                                                                                 \
+          s32 hook_slot_ = (s32)HOOK_VALUE(HOOK_PARTY_COMPOSE_ARCHIVE, -1, (a), (b), (c)); \
+          if (hook_slot_ >= 0 && hook_slot_ < 0xFF) {                                      \
+              (result_out) = (u8)hook_slot_;                                               \
+          } else {                                                                         \
+              missing_call;                                                                \
+          }                                                                                \
+      } while (0)
+  #define HOOK_PARTY_REBUILD_FIELD_ACTORS()                                                                     \
+      do {                                                                                                      \
+          void* hook_saved_self_ = SELF(void);                                                                  \
+          s32   hook_slot_;                                                                                     \
+          g_PartySize = Party_CountOrder(PARTY_ORDER_FIELD);                                                    \
+          for (hook_slot_ = 0; hook_slot_ < g_Game.party_size && hook_slot_ < PARTY_SLOT_COUNT; hook_slot_++) { \
+              u8           hook_char_id_ = g_SaveData.party.order[PARTY_ORDER_FIELD][hook_slot_];               \
+              PartyMember* hook_member_  = &g_Game.members[hook_slot_];                                         \
+              if (hook_char_id_ != CHAR_ID_BLANK) {                                                             \
+                  u8 hook_char_idx_             = g_CharSlot[hook_char_id_];                                    \
+                  hook_member_->header.flags    = PARTY_MEMBER_FLAG_OCCUPIED;                                   \
+                  hook_member_->character_index = hook_char_idx_;                                               \
+                  hook_member_->chr             = g_SaveData.characters[hook_char_idx_];                        \
+                  hook_member_->status.field.flags.unsigned_value &= 0xFE;                                      \
+                  SELF_SET(hook_member_);                                                                       \
+                  ((Actor*)hook_member_)->vars[2] = hook_slot_;                                                 \
+                  Party_MemberLoadSprite(hook_char_id_, (u8)hook_slot_);                                        \
+                  Party_SetFieldFlagsByStatus();                                                                \
+                  Script_Select(((Actor*)hook_member_)->direction);                                             \
+              }                                                                                                 \
+          }                                                                                                     \
+          SELF_SET(hook_saved_self_);                                                                           \
       } while (0)
 #endif
 
