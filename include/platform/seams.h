@@ -246,10 +246,10 @@ SEAM_HELPER static inline u32 Seam_AddSatU32(u32 current, s32 delta, u32 limit) 
 SEAM_HELPER static inline u32 Seam_LerpRatioU32(u32 value, u32 start, u32 end, u32 scale) {
     u32 span;
     u32 progress;
-    u32 acc_q;
-    u32 acc_r;
-    u32 cur_q;
-    u32 cur_r;
+    u32 quotient;
+    u32 remainder;
+    u32 step_quotient;
+    u32 step_remainder;
     u32 remaining;
 
     if (end <= start || value <= start || scale == 0u) {
@@ -265,33 +265,33 @@ SEAM_HELPER static inline u32 Seam_LerpRatioU32(u32 value, u32 start, u32 end, u
     }
     /* Exact overflow-free floor((progress * scale) / span) in pure 32-bit math
      * so 32-bit PS1 targets never pull in libgcc __udivdi3. */
-    acc_q     = 0u;
-    acc_r     = 0u;
-    cur_q     = 0u;
-    cur_r     = progress;
-    remaining = scale;
+    quotient       = 0u;
+    remainder      = 0u;
+    step_quotient  = 0u;
+    step_remainder = progress;
+    remaining      = scale;
     while (remaining != 0u) {
         if ((remaining & 1u) != 0u) {
-            acc_q += cur_q;
-            if (acc_r >= span - cur_r) {
-                acc_r -= span - cur_r;
-                acc_q += 1u;
+            quotient += step_quotient;
+            if (remainder >= span - step_remainder) {
+                remainder -= span - step_remainder;
+                quotient += 1u;
             } else {
-                acc_r += cur_r;
+                remainder += step_remainder;
             }
         }
         remaining >>= 1;
         if (remaining != 0u) {
-            cur_q <<= 1;
-            if (cur_r >= span - cur_r) {
-                cur_r -= span - cur_r;
-                cur_q += 1u;
+            step_quotient <<= 1;
+            if (step_remainder >= span - step_remainder) {
+                step_remainder -= span - step_remainder;
+                step_quotient += 1u;
             } else {
-                cur_r += cur_r;
+                step_remainder += step_remainder;
             }
         }
     }
-    return acc_q;
+    return quotient;
 }
 
 SEAM_HELPER static inline int Seam_BytesDiffer(const u8* left, const u8* right, u32 count) {
