@@ -48,6 +48,7 @@ import stat
 import subprocess
 import sys
 import tempfile
+from typing import Any
 import time
 from pathlib import Path
 
@@ -178,7 +179,7 @@ def run(argv, **kw):
     return subprocess.run(argv, check=False, **kw)
 
 
-_MASPSX_MOD: tuple[str, object] | None = None
+_MASPSX_MOD: tuple[str, Any] | None = None
 
 
 def maspsx(args, text):
