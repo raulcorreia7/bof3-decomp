@@ -567,9 +567,10 @@ MATCH void Area_ClearScriptVar1Pair3(void) {
 /* func_801F4414 */
 MATCH void Area_ZombieDragonPlaceScene(void) {
     enum {
-        PARTY_LEADER_FACING_DISTANCE =
-            DECOMP_OFFSETOF(PartyMember, chr.character_id) - DECOMP_OFFSETOF(PartyMember, facing),
+        PARTY_LEADER_FACING_DISTANCE = DECOMP_OFFSETOF(PartyMember, chr.character_id) -
+            DECOMP_OFFSETOF(PartyMember, facing),
     };
+
     u8  facing;
     u8  index;
     u8  i;
