@@ -1746,6 +1746,8 @@ def test_extract_module_id_prefers_base_symbol_over_earlier_data(
 ) -> None:
     from pathlib import Path
 
+    import pytest
+
     from bof3.resolve.module_id import extract_module_id
 
     root = Path(str(tmp_path))
@@ -1758,5 +1760,15 @@ def test_extract_module_id_prefers_base_symbol_over_earlier_data(
     )
     rows = [(0x801F2C00, "c", "overlays/area/area016/13/area016_13")]
     assert extract_module_id(root, "src", rows, base_symbol="g_AreaModuleId") == 0x44
-    # Fallback still works when the base symbol name differs in C (e.g. static s_BMagicModuleId).
-    assert extract_module_id(root, "src", rows, base_symbol="g_BMagicModule") == 0x17
+    with pytest.raises(ValueError, match="g_BMagicModule"):
+        extract_module_id(root, "src", rows, base_symbol="g_BMagicModule")
+
+    bdir = root / "src/overlays/bmagic/magic001/00"
+    bdir.mkdir(parents=True)
+    (bdir / "magic001_00.c").write_text(
+        "static const u8 s_Helper[] = {0x99, 0x00, 0x00, 0x00};\n"
+        "static const u32 s_BMagicModuleId = 0x144;\n",
+        encoding="utf-8",
+    )
+    brows = [(0x801C0000, "c", "overlays/bmagic/magic001/00/magic001_00")]
+    assert extract_module_id(root, "src", brows, base_symbol="g_BMagicModule") == 0x144

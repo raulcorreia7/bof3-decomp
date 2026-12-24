@@ -62,7 +62,29 @@
               (ptr) -= 1;                                       \
           } while ((i) >= 0);                                   \
       } while (0)
-  #define Seam_ClampU8(value, max_value)                         ((void)0)
+  #define Seam_ClampU8(value, max_value)               ((void)0)
+  #define Seam_InBounds(index, count)                  1
+  #define Seam_IndexOrFallback(index, count, fallback) (index)
+  #define Seam_ReadU8(table, count, index, fallback)   ((table)[(index)])
+  #define Seam_GridInBounds(x, y, width, height)       1
+  #define Seam_GridReadU8(grid, x, y, width, height)   (((grid) + (y) * (width))[x])
+  #define Seam_GridWriteU8(grid, x, y, width, height, value) \
+      do {                                                   \
+          ((grid) + (y) * (width))[x] = (value);             \
+      } while (0)
+  #define Seam_ClampS16(value, min_value, max_value)             (value)
+  #define Seam_UnsignedToS16(value)                              (value)
+  #define Seam_SubSatU16(left, right)                            ((left) - (right))
+  #define Seam_SubSatU32(left, right)                            ((left) - (right))
+  #define Seam_MulSatU32(left, right)                            ((left) * (right))
+  #define Seam_AddSatU32(current, delta, limit)                  ((current) + (delta))
+  #define Seam_LerpRatioU32(value, start, end, scale)            (((value) - (start)) * (scale) / ((end) - (start)))
+  #define Seam_BytesDiffer(left, right, count)                   0
+  #define Seam_DeferDrainApply()                                 0
+  #define Seam_NegUnsignedToS16(value)                           (-(value))
+  #define Seam_LoopInBounds(step, upper, count)                  ((step) <= (upper))
+  #define Seam_PartySpriteSlot(index, slot)                      (index)
+  #define Seam_OrderChanged(allow, previous, current, count)     0
   #define Seam_PartyActorSlot(slot, count)                       slot
   #define Seam_TurnRampSlot(slot, count)                         slot
   #define Seam_TurnRampSlotU32(slot, count)                      slot
@@ -96,6 +118,14 @@
   #define Seam_OnOutOfBounds(idx, limit, action)                                      ((void)0)
   #define Seam_OnZeroSpeedScale(scales, idx, limit, on_invalid)                       ((void)0)
   #define Seam_OnZeroScrollSpeed(entry, scales, limit, on_invalid)                    ((void)0)
+  #define Seam_OnZeroEntry(values, index, limit, on_invalid)                          ((void)0)
+  #define Seam_ReturnIfZeroDivisor(divisor)                                           ((void)0)
+  #define Seam_OnZeroDivisor(divisor, on_zero)                                        ((void)0)
+  #define Seam_SafeShiftCount(shift)                                                  (shift)
+  #define Seam_ZeroInit(array)                                                        ((void)0)
+  #define Seam_CloseSelectionEffectVoice(entry_bank, retail_bank) \
+      SsSepClose(g_SelectionEffectVoices[(retail_bank)])
+  #define Seam_DeclareOverflowSlot(type, name) extern int seam_overflow_slot_unused_decl_
   #define Seam_ReclaimBattleEffectSlot(effects, count, skip_mode, mode, effect_type)  ((void)0)
   #define Seam_GuardHeightSampleEdge(x, y, whole_x, whole_y, width, height)           ((void)0)
   #define Seam_GuardHeightGetEdge(x, y, whole_x, whole_y, width, height, flags_bytes) ((void)0)
@@ -103,6 +133,8 @@
       strcpy((dst), (src));                                                             \
       (size_out) = (size_in);                                                           \
       (idx)++
+  #define SYS_DISPATCH_CHECKED(table, count, idx)           ((table)[(idx)]())
+  #define SYS_DISPATCH_CHECKED_1(table, count, idx, record) ((table)[(idx)]((record)))
 
 #else
 
@@ -138,11 +170,179 @@ SEAM_HELPER static inline s32 Seam_ShlI32Value(s32 value, u32 shift) {
     return (s32)((u32)value << shift);
 }
 
+SEAM_HELPER static inline int Seam_InBounds(u32 index, u32 count) {
+    return index < count;
+}
+
+SEAM_HELPER static inline u32 Seam_IndexOrFallback(u32 index, u32 count, u32 fallback) {
+    return Seam_InBounds(index, count) ? index : fallback;
+}
+
+SEAM_HELPER static inline u8 Seam_ReadU8(const u8* table, u32 count, u32 index, u8 fallback) {
+    return table != NULL && Seam_InBounds(index, count) ? table[index] : fallback;
+}
+
+SEAM_HELPER static inline int Seam_GridInBounds(s32 x, s32 y, s32 width, s32 height) {
+    return width > 0 && height > 0 && x >= 0 && y >= 0 && x < width && y < height;
+}
+
 SEAM_HELPER static inline u16 Seam_ReadMapGridCell(const u16* grid, s32 x, s32 y, s32 width, s32 height) {
-    if (x < 0 || x >= width || y < 0 || y >= height) {
+    if (!Seam_GridInBounds(x, y, width, height)) {
         return 0;
     }
     return grid[y * width + x];
+}
+
+SEAM_HELPER static inline u8 Seam_GridReadU8(const u8* grid, s32 x, s32 y, s32 width, s32 height) {
+    if (grid == NULL || !Seam_GridInBounds(x, y, width, height)) {
+        return 0u;
+    }
+    return grid[y * width + x];
+}
+
+SEAM_HELPER static inline void Seam_GridWriteU8(u8* grid, s32 x, s32 y, s32 width, s32 height, u8 value) {
+    if (grid == NULL || !Seam_GridInBounds(x, y, width, height)) {
+        return;
+    }
+    grid[y * width + x] = value;
+}
+
+SEAM_HELPER static inline s16 Seam_ClampS16(s32 value, s32 min_value, s32 max_value) {
+    if (value < min_value) {
+        return (s16)min_value;
+    }
+    if (value > max_value) {
+        return (s16)max_value;
+    }
+    return (s16)value;
+}
+
+SEAM_HELPER static inline s16 Seam_UnsignedToS16(u32 value) {
+    if (value == 0xFFFFu || value == 0u) {
+        return 0;
+    }
+    return value > 32767u ? 32767 : (s16)value;
+}
+
+SEAM_HELPER static inline u16 Seam_SubSatU16(u32 left, u32 right) {
+    return right >= left ? 0u : (u16)(left - right);
+}
+
+SEAM_HELPER static inline u32 Seam_SubSatU32(u32 left, u32 right) {
+    return right >= left ? 0u : (left - right);
+}
+
+SEAM_HELPER static inline u32 Seam_MulSatU32(u32 left, u32 right) {
+    if (left != 0u && right > 0xFFFFFFFFu / left) {
+        return 0xFFFFFFFFu;
+    }
+    return left * right;
+}
+
+SEAM_HELPER static inline u32 Seam_AddSatU32(u32 current, s32 delta, u32 limit) {
+    u32 magnitude;
+
+    if (delta < 0) {
+        magnitude = (u32)(-(delta + 1)) + 1u;
+        if (magnitude >= current) {
+            return 0u;
+        }
+        current -= magnitude;
+        return current > limit ? limit : current;
+    }
+    magnitude = (u32)delta;
+    if (magnitude > limit || current >= limit - magnitude) {
+        return limit;
+    }
+    return current + magnitude;
+}
+
+SEAM_HELPER static inline u32 Seam_LerpRatioU32(u32 value, u32 start, u32 end, u32 scale) {
+    u32 span;
+    u32 progress;
+    u32 quotient;
+    u32 remainder;
+    u32 step_quotient;
+    u32 step_remainder;
+    u32 remaining;
+
+    if (end <= start || value <= start || scale == 0u) {
+        return 0u;
+    }
+    if (value >= end) {
+        return scale;
+    }
+    span     = end - start;
+    progress = value - start;
+    if (progress <= 0xFFFFFFFFu / scale) {
+        return (progress * scale) / span;
+    }
+    /* Exact overflow-free floor((progress * scale) / span) in pure 32-bit math
+     * so 32-bit PS1 targets never pull in libgcc __udivdi3. */
+    quotient       = 0u;
+    remainder      = 0u;
+    step_quotient  = 0u;
+    step_remainder = progress;
+    remaining      = scale;
+    while (remaining != 0u) {
+        if ((remaining & 1u) != 0u) {
+            quotient += step_quotient;
+            if (remainder >= span - step_remainder) {
+                remainder -= span - step_remainder;
+                quotient += 1u;
+            } else {
+                remainder += step_remainder;
+            }
+        }
+        remaining >>= 1;
+        if (remaining != 0u) {
+            step_quotient <<= 1;
+            if (step_remainder >= span - step_remainder) {
+                step_remainder -= span - step_remainder;
+                step_quotient += 1u;
+            } else {
+                step_remainder += step_remainder;
+            }
+        }
+    }
+    return quotient;
+}
+
+SEAM_HELPER static inline int Seam_BytesDiffer(const u8* left, const u8* right, u32 count) {
+    u32 i;
+
+    if (left == NULL || right == NULL) {
+        return 0;
+    }
+    for (i = 0u; i < count; i++) {
+        if (left[i] != right[i]) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+/* --------------------------------------------------------------------------
+ * Named Facades (typed inline aliases over generic primitives)
+ * -------------------------------------------------------------------------- */
+SEAM_HELPER static inline int Seam_DeferDrainApply(void) {
+    return 1;
+}
+
+SEAM_HELPER static inline s16 Seam_NegUnsignedToS16(u32 value) {
+    return (s16)(-Seam_UnsignedToS16(value));
+}
+
+SEAM_HELPER static inline int Seam_LoopInBounds(u32 step, u32 upper, u32 count) {
+    return step <= upper && Seam_InBounds(step, count);
+}
+
+SEAM_HELPER static inline u32 Seam_PartySpriteSlot(u32 index, u32 slot) {
+    return Seam_IndexOrFallback(index, 3u, Seam_IndexOrFallback(slot, 3u, 0u));
+}
+
+SEAM_HELPER static inline int Seam_OrderChanged(s32 allow, const u8* previous, const u8* current, u32 count) {
+    return allow != 0 && Seam_BytesDiffer(previous, current, count);
 }
 
 SEAM_HELPER static inline int Seam_IsHeightHalfCellOob(s32 x, s32 y, s32 whole_x, s32 whole_y, s32 width, s32 height) {
@@ -241,15 +441,15 @@ SEAM_HELPER static inline void Seam_ClampU8Value(u8* value, u8 max_value) {
 }
 
 SEAM_HELPER static inline s32 Seam_ClampPartyActorSlot(s32 slot, s32 count) {
-    return slot >= 0 && slot < count ? slot : 0;
+    return (s32)Seam_IndexOrFallback((u32)slot, (u32)count, 0u);
 }
 
 SEAM_HELPER static inline s32 Seam_ClampTurnRampSlot(s32 slot, s32 count) {
-    return slot >= 0 && slot < count ? slot : count - 1;
+    return (s32)Seam_IndexOrFallback((u32)slot, (u32)count, (u32)(count - 1));
 }
 
 SEAM_HELPER static inline u32 Seam_ClampTurnRampSlotU32(u32 slot, u32 count) {
-    return slot < count ? slot : count - 1;
+    return Seam_IndexOrFallback(slot, count, count - 1u);
 }
 
   #define Seam_ClearHighLowGuesses(i, ptr, guesses, count, end) Seam_ZeroBytesAndEnd((guesses), (count), (end))
@@ -257,8 +457,8 @@ SEAM_HELPER static inline u32 Seam_ClampTurnRampSlotU32(u32 slot, u32 count) {
   #define Seam_PartyActorSlot(slot, count)                      Seam_ClampPartyActorSlot((slot), (count))
   #define Seam_TurnRampSlot(slot, count)                        Seam_ClampTurnRampSlot((slot), (count))
   #define Seam_TurnRampSlotU32(slot, count)                     Seam_ClampTurnRampSlotU32((slot), (count))
-  #define Seam_ActorSlotValid(slot, count)                      ((u32)(slot) < (u32)(count))
-  #define Seam_WorldMapRegionIndex(idx, count)                  ((u32)(idx) < (u32)(count) ? (u32)(idx) : 0u)
+  #define Seam_ActorSlotValid(slot, count)                      Seam_InBounds((slot), (count))
+  #define Seam_WorldMapRegionIndex(idx, count)                  Seam_IndexOrFallback((idx), (count), 0u)
   #define Seam_MapGridCell(grid, x, y, width, height) Seam_ReadMapGridCell((grid), (x), (y), (width), (height))
 
 /* ============================================================================
@@ -520,41 +720,77 @@ SEAM_HELPER static inline void Seam_CopyCardDirEntry(char* dst, const char* src,
           }                        \
       } while (0)
 
-  #define Seam_ReturnIfOutOfBounds(idx, limit) \
-      do {                                     \
-          if ((u32)(idx) >= (u32)(limit)) {    \
-              return;                          \
-          }                                    \
+  #define Seam_ReturnIfOutOfBounds(idx, limit)  \
+      do {                                      \
+          if (!Seam_InBounds((idx), (limit))) { \
+              return;                           \
+          }                                     \
       } while (0)
 
   #define Seam_ReturnValueIfOutOfBounds(idx, limit, ret) \
       do {                                               \
-          if ((u32)(idx) >= (u32)(limit)) {              \
+          if (!Seam_InBounds((idx), (limit))) {          \
               return (ret);                              \
           }                                              \
       } while (0)
 
   #define Seam_OnOutOfBounds(idx, limit, action) \
       do {                                       \
-          if ((u32)(idx) >= (u32)(limit)) {      \
+          if (!Seam_InBounds((idx), (limit))) {  \
               action;                            \
           }                                      \
       } while (0)
 
-  #define Seam_OnZeroSpeedScale(scales, idx, limit, on_invalid)     \
-      do {                                                          \
-          if ((u32)(idx) >= (u32)(limit) || (scales)[(idx)] == 0) { \
-              on_invalid;                                           \
-          }                                                         \
+  #define Seam_OnZeroSpeedScale(scales, idx, limit, on_invalid)         \
+      do {                                                              \
+          if (!Seam_InBounds((idx), (limit)) || (scales)[(idx)] == 0) { \
+              on_invalid;                                               \
+          }                                                             \
       } while (0)
 
-  #define Seam_OnZeroScrollSpeed(entry, scales, limit, on_invalid)              \
-      do {                                                                      \
-          u8 scroll_mode = ((const u8*)(entry))[4];                             \
-          if ((u32)scroll_mode >= (u32)(limit) || (scales)[scroll_mode] == 0) { \
-              on_invalid;                                                       \
-          }                                                                     \
+  #define Seam_OnZeroScrollSpeed(entry, scales, limit, on_invalid)                  \
+      do {                                                                          \
+          u8 scroll_mode = ((const u8*)(entry))[4];                                 \
+          if (!Seam_InBounds(scroll_mode, (limit)) || (scales)[scroll_mode] == 0) { \
+              on_invalid;                                                           \
+          }                                                                         \
       } while (0)
+
+  #define Seam_OnZeroEntry(values, index, limit, on_invalid)                \
+      do {                                                                  \
+          if (!Seam_InBounds((index), (limit)) || (values)[(index)] == 0) { \
+              on_invalid;                                                   \
+          }                                                                 \
+      } while (0)
+
+  #define Seam_ReturnIfZeroDivisor(divisor) \
+      do {                                  \
+          if ((divisor) == 0) {             \
+              return;                       \
+          }                                 \
+      } while (0)
+
+  #define Seam_OnZeroDivisor(divisor, on_zero) \
+      do {                                     \
+          if ((divisor) == 0) {                \
+              on_zero;                         \
+          }                                    \
+      } while (0)
+
+  #define Seam_SafeShiftCount(shift) ((shift) & 31)
+
+  #define Seam_ZeroInit(array)                                                   \
+      do {                                                                       \
+          u32 zero_index;                                                        \
+          for (zero_index = 0u; zero_index < (u32)sizeof(array); zero_index++) { \
+              ((u8*)(array))[zero_index] = 0u;                                   \
+          }                                                                      \
+      } while (0)
+
+  #define Seam_CloseSelectionEffectVoice(entry_bank, retail_bank) \
+      SsSepClose(g_SelectionEffectVoices[(entry_bank)])
+
+  #define Seam_DeclareOverflowSlot(type, name) static type name
 
   #define Seam_ReclaimBattleEffectSlot(effects, count, skip_mode, mode, effect_type) \
       do {                                                                           \
@@ -591,6 +827,20 @@ SEAM_HELPER static inline void Seam_CopyCardDirEntry(char* dst, const char* src,
               (size_out) = (size_in);                                                   \
               (idx)++;                                                                  \
           }                                                                             \
+      } while (0)
+  #define SYS_DISPATCH_CHECKED(table, count, idx)                                            \
+      do {                                                                                   \
+          u32 dispatch_index_ = (u32)(idx);                                                  \
+          if (Seam_InBounds(dispatch_index_, (count)) && (table)[dispatch_index_] != NULL) { \
+              (table)[dispatch_index_]();                                                    \
+          }                                                                                  \
+      } while (0)
+  #define SYS_DISPATCH_CHECKED_1(table, count, idx, record)                                  \
+      do {                                                                                   \
+          u32 dispatch_index_ = (u32)(idx);                                                  \
+          if (Seam_InBounds(dispatch_index_, (count)) && (table)[dispatch_index_] != NULL) { \
+              (table)[dispatch_index_]((record));                                            \
+          }                                                                                  \
       } while (0)
 
 #endif

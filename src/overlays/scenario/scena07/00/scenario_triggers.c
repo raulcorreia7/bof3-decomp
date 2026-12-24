@@ -476,12 +476,15 @@ MATCH void Scene_BeginLoanArmor(void) {
     g_ScenarioState.step = 7;
 }
 
+Seam_DeclareOverflowSlot(SpawnedActor, s_TowerEffectOverflowSlot);
+
 /* func_801FD610 */
 MATCH static SpawnedActor* Scene_SpawnTowerEffect(u8 mode) {
     SpawnedActor* slot;
     s32           index;
 
     index = Actor_FindFreeSpawned() & BYTE_MASK;
+    Seam_ReturnValueIfOutOfBounds(index, ACTOR_SLOT_COUNT, &s_TowerEffectOverflowSlot);
     slot  = &g_SpawnedActors[index];
     if (index != GAME_NONE) {
         slot->header.flags = ACTOR_FLAG_IN_USE;
