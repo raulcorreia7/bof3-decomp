@@ -1,5 +1,6 @@
 /* The battle start from the field: encounter turns, party scripts, placement and walk in. */
 #include "engine/game/00/game_00.h"
+#include "sys/exe.h"
 #include "hooks/mods.h"
 
 static void Game_PlaceParty(s32 x, s32 y, u8 type);

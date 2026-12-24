@@ -1,6 +1,7 @@
 /* area171: one source file; the bytes show no boundary inside this image. */
 #include "area171_13.h"
 #include "overlays/area/shared/Area_FindTriggerBox.h"
+#include "common.h"
 
 static void Area_DrawEntryCellQuads(s32 sample_ground);
 
@@ -364,3 +365,7 @@ MATCH void Area_PlantRoomActivateConsole(void) {
     Area_CellSetPalette(28, 74);
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 9));
 }
+
+/* Loader-verified payload id: 52 + area. */
+/* D_801F2C00 */
+u32 g_AreaModuleId = 223;

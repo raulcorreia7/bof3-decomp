@@ -39,6 +39,7 @@ import argparse
 import functools
 import hashlib
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -1404,15 +1405,27 @@ def native_unit_rows(
     return [row for row in units if row[1] != SDK_UNIT_PREFIX + "SpuGetKeyStatus.c"]
 
 
-_EMIT_DIGEST_VERSION = "v1"
+_EMIT_DIGEST_VERSION = "v2"
 
 
-def _emit_inputs_digest(root: Path, images_dir: Path | None, *, host_sdk: bool) -> str:
+def _emit_inputs_digest(
+    root: Path,
+    images_dir: Path | None,
+    *,
+    host_sdk: bool,
+    bundle_mode: str = "off",
+    bundle_exclude_widescreen: bool = False,
+    bundle_exclude: frozenset[str] = frozenset(),
+) -> str:
     """Return a content SHA-256 over every input ``emit()`` reads."""
     h = hashlib.sha256()
+    excl_blob = "\n".join(sorted(bundle_exclude))
     h.update(
         f"{_EMIT_DIGEST_VERSION}\0{root.resolve().as_posix()}\0"
         f"host_sdk={int(host_sdk)}\0"
+        f"bundle_mode={bundle_mode}\0"
+        f"bundle_exclude_ws={int(bundle_exclude_widescreen)}\0"
+        f"bundle_exclude={excl_blob}\0"
         f"clang={int(bool(host_sdk and shutil.which('clang')))}\0".encode()
     )
     roots: list[tuple[Path, str]] = [
@@ -1452,35 +1465,659 @@ def _sdk_headers(sdk: Path) -> list[Path]:
     return sorted(p for p in sdk.rglob("*.h") if p.name != "stddef.h")
 
 
-def _emit_outputs_present(root: Path, out: Path, *, host_sdk: bool) -> bool:
-    """A matching input digest cannot detect a partially cleaned output tree."""
+def _emit_output_files(root: Path, out: Path, *, host_sdk: bool) -> list[Path] | None:
+    """Return every output file expected in ``out``, or ``None`` if the manifest is missing."""
     manifest = out / "sources.tsv"
     if not manifest.is_file():
-        return False
+        return None
     rows = manifest.read_text(encoding="utf-8").splitlines()
-    required = {out / "slots.c", out / "native_slots.h"}
+    if not rows:
+        return None
+    required = {
+        manifest,
+        out / "slots.c",
+        out / "native_slots.h",
+        out / "pch_skip.txt",
+        out / "widescreen.txt",
+        out / "bundles.tsv",
+        out / "native_pch_hooks.h",
+    }
     for row in rows:
         wrapper = out / row.partition("\t")[0]
         required.update((wrapper, wrapper.parent / "prefix.h"))
+    bundles = out / "bundles.tsv"
+    if bundles.is_file():
+        for row in bundles.read_text(encoding="utf-8").splitlines():
+            if row:
+                required.add(out / row.partition("\t")[0])
     if host_sdk:
         sdk = root / "include/platform/psx/psyq"
         required.add(out / "stub_platform.c")
         required.update(out / "psyq" / p.relative_to(sdk) for p in _sdk_headers(sdk))
-    return bool(rows) and all(path.is_file() for path in required)
+    return sorted(required)
+
+
+def _emit_outputs_present(root: Path, out: Path, *, host_sdk: bool) -> bool:
+    """A matching input digest cannot detect a partially cleaned output tree."""
+    files = _emit_output_files(root, out, host_sdk=host_sdk)
+    return files is not None and all(path.is_file() for path in files)
+
+
+def _stamp_matches(out: Path, digest: str) -> bool:
+    stamp = out / ".inputs"
+    return stamp.is_file() and stamp.read_text(encoding="utf-8").strip() == digest
+
+
+def _copy_if_changed(src: Path, dst: Path) -> None:
+    data = src.read_bytes()
+    if dst.is_file() and dst.read_bytes() == data:
+        return
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    dst.write_bytes(data)
+
+
+def _sync_cache_to_out(
+    root: Path, entry: Path, out: Path, *, host_sdk: bool, digest: str
+) -> bool:
+    files = _emit_output_files(root, entry, host_sdk=host_sdk)
+    if files is None or not all(p.is_file() for p in files):
+        return False
+    out.mkdir(parents=True, exist_ok=True)
+    for src in files:
+        _copy_if_changed(src, out / src.relative_to(entry))
+    write_if_changed(out / ".inputs", digest + "\n")
+    return True
+
+
+def _store_cache_from_out(
+    root: Path, out: Path, entry: Path, *, host_sdk: bool, digest: str
+) -> None:
+    files = _emit_output_files(root, out, host_sdk=host_sdk)
+    if files is None or not all(p.is_file() for p in files):
+        return
+    entry.parent.mkdir(parents=True, exist_ok=True)
+    tmp = entry.parent / f".tmp-{os.getpid()}-{digest[:12]}"
+    if tmp.exists():
+        shutil.rmtree(tmp, ignore_errors=True)
+    try:
+        for src in files:
+            dst = tmp / src.relative_to(out)
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(src, dst)
+        (tmp / ".inputs").write_text(digest + "\n", encoding="utf-8")
+        try:
+            os.replace(tmp, entry)
+        except OSError:
+            if not (
+                _stamp_matches(entry, digest)
+                and _emit_outputs_present(root, entry, host_sdk=host_sdk)
+            ):
+                raise
+    finally:
+        if tmp.exists():
+            shutil.rmtree(tmp, ignore_errors=True)
+
+
+_NATIVE_HOOK_PREAMBLE = (
+    "void* native_psx_addr(unsigned int addr);\n"
+    "void  native_on_frame_boundary(void);\n"
+    "int   native_play_logo_movie(void);\n"
+    "#ifndef PSX_ADDR\n"
+    "#define PSX_ADDR(addr) native_psx_addr((unsigned int)(addr))\n"
+    "#endif\n"
+    "#ifndef HOOK_FRAME_BOUNDARY\n"
+    "#define HOOK_FRAME_BOUNDARY() native_on_frame_boundary()\n"
+    "#endif\n"
+    "#ifndef HOOK_LOGO_MOVIE\n"
+    "#define HOOK_LOGO_MOVIE() native_play_logo_movie()\n"
+    "#endif\n"
+)
+
+
+def _next_bundle_name(
+    existing_names: set[str], seq: int, *, prefer_plain: bool
+) -> tuple[str, int]:
+    b_name = "bundle.c" if (seq == 0 and prefer_plain) else f"bundle_{seq}.c"
+    while b_name in existing_names:
+        seq += 1
+        b_name = f"bundle_{seq}.c"
+    existing_names.add(b_name)
+    return b_name, seq + 1
+
+
+_FAKE_DECL_DEF = re.compile(r"^[ \t]*#[ \t]*define[ \t]+FAKE_DECL_\w+\b", re.M)
+_ENGINE_LOCAL_DEF = re.compile(r"^[ \t]*#[ \t]*define[ \t]+ENGINE_LOCAL_DECLS\b", re.M)
+_DEFINE_NAME = re.compile(r"^[ \t]*#[ \t]*define[ \t]+([A-Za-z_]\w*)", re.M)
+_UNDEF_NAME = re.compile(r"^[ \t]*#[ \t]*undef[ \t]+([A-Za-z_]\w*)", re.M)
+_WIDESCREEN_MACRO = re.compile(
+    r"\b(?:"
+    r"DECOMP_FEATURE_WIDESCREEN"
+    r"|VIEWPORT_CELL_CAPACITY"
+    r"|HOOK_VIEWPORT_\w+"
+    r"|VIEWPORT_(?!CELL_STORAGE\b)\w+"
+    r"|HOOK_FIELD_CAMERA\w*"
+    r"|HOOK_BEGIN_FIELD_\w+"
+    r"|HOOK_END_FIELD_DRAW"
+    r"|DECOMP_WS_\w+"
+    r")\b"
+)
+_WIDESCREEN_SKIP_HEADERS = frozenset(
+    {
+        "include/hooks/viewport.h",
+        "include/hooks/runtime.h",
+        "include/platform/config.h",
+    }
+)
+_RESIDENT_BUNDLE_LIMIT = 16
+_ARCHIVE_BUNDLE_MAX_UNITS = 24
+_ARCHIVE_BUNDLE_MAX_LINES = 5500
+_TAG_DEF = re.compile(r"^\s*(?:struct|union|enum)\s+([A-Za-z_]\w*)\s*\{", re.M)
+_ASSERT_SIZE_DEF = re.compile(r"\bASSERT_(?:PSX_)?SIZE\s*\(\s*([A-Za-z_]\w*)\s*,")
+_COMMON_PREFIX_MACROS = ("PSX_ADDR", "HOOK_FRAME_BOUNDARY", "HOOK_LOGO_MOVIE")
+
+
+def _strip_comments_text(raw: str) -> str:
+    return COMMENT.sub(lambda m: "\n" * m.group(0).count("\n") or " ", raw)
+
+
+@functools.cache
+def _dir_header_basenames(unit_dir: str) -> frozenset[str]:
+    """Return the basenames of ``*.h`` files directly inside ``unit_dir``."""
+    folder = Path(unit_dir)
+    if not folder.is_dir():
+        return frozenset()
+    return frozenset(p.name for p in folder.glob("*.h") if p.is_file())
+
+
+def _first_local_header(root: Path, src_path: Path) -> Path | None:
+    """Return the first local ``#include "..."`` header of ``src_path``, or None."""
+    txt = _strip_comments_text(_raw_text(src_path))
+    match = INCLUDE.search(txt)
+    if not match:
+        return None
+    name = match.group(1)
+    if not name.endswith(".h"):
+        return None
+    return _resolve_include(root, src_path.parent, name)
+
+
+def _file_has_pch_conflict(root: Path, src_path: Path) -> tuple[bool, Path | None]:
+    """Return ``(skip_pch, first_header)`` for one C unit."""
+    files = (src_path, *_depth0_inc_c_paths(root, src_path))
+    for p in files:
+        txt = _strip_comments_text(_raw_text(p))
+        if _FAKE_DECL_DEF.search(txt):
+            return True, _first_local_header(root, src_path)
+    first_hdr = _first_local_header(root, src_path)
+    if first_hdr is not None and _is_file(first_hdr):
+        htxt = _strip_comments_text(_raw_text(first_hdr))
+        if _FAKE_DECL_DEF.search(htxt):
+            return True, first_hdr
+    return False, first_hdr
+
+
+def _unit_bundle_hazards(
+    root: Path, src_path: Path, first_hdr: Path | None
+) -> tuple[bool, str, frozenset[str], frozenset[str], frozenset[str]]:
+    """Return ``(can_bundle, header_key, static_syms, macros, typedefs)`` for one C unit."""
+    files = (src_path, *_depth0_inc_c_paths(root, src_path))
+    has_c_decl_flag = False
+    static_syms: set[str] = set()
+    macros: set[str] = set()
+    undefs: set[str] = set()
+    typedefs: set[str] = set()
+    for p in files:
+        raw = _strip_comments_text(_raw_text(p))
+        if _FAKE_DECL_DEF.search(raw) or _ENGINE_LOCAL_DEF.search(raw):
+            has_c_decl_flag = True
+        macros.update(_DEFINE_NAME.findall(raw))
+        undefs.update(_UNDEF_NAME.findall(raw))
+        flat_txt = _strip_preprocessor(_strip_blocks_at_depth0(raw))
+        for stmt in re.split(r";|\{\}", flat_txt):
+            s = " ".join(stmt.split()).strip()
+            if not s:
+                continue
+            if s.startswith("static "):
+                head = s.split("=", 1)[0].strip()
+                # Function definition/declaration: static ... name(...)
+                paren = head.find("(")
+                if paren >= 0 and "(*" not in head:
+                    m = re.search(r"\b([A-Za-z_]\w*)\s*\($", head[: paren + 1])
+                    if m:
+                        static_syms.add(m.group(1))
+                    continue
+                # Static variable(s), possibly comma-separated.
+                for part in _split_top_level_commas(head):
+                    part = part.strip()
+                    if not part:
+                        continue
+                    part = re.sub(r"\[[^\]]*\]", "", part)
+                    part = re.sub(r"ALIGNED\([^)]*\)", "", part).strip()
+                    m = re.search(r"\(\s*\*\s*([A-Za-z_]\w*)\s*\)", part)
+                    if m:
+                        static_syms.add(m.group(1))
+                    else:
+                        m = re.search(r"\b([A-Za-z_]\w*)\s*$", part)
+                        if m and m.group(1) not in _STATE_SKIP_KW:
+                            static_syms.add(m.group(1))
+            elif s.startswith("typedef "):
+                tail = s[len("typedef ") :].strip()
+                for part in _split_top_level_commas(tail):
+                    part = re.sub(r"\[[^\]]*\]", "", part).strip()
+                    m = re.search(r"\(\s*\*\s*([A-Za-z_]\w*)\s*\)", part)
+                    if m:
+                        typedefs.add(m.group(1))
+                    else:
+                        m = re.search(r"\b([A-Za-z_]\w*)\s*$", part)
+                        if m:
+                            typedefs.add(m.group(1))
+    header_key = ""
+    if first_hdr is not None and _is_file(first_hdr):
+        htxt = _strip_comments_text(_raw_text(first_hdr))
+        if _FAKE_DECL_DEF.search(htxt) or _ENGINE_LOCAL_DEF.search(htxt):
+            header_key = first_hdr.as_posix()
+    leaked_macros = macros - undefs
+    return (
+        not has_c_decl_flag,
+        header_key,
+        frozenset(static_syms),
+        frozenset(leaked_macros),
+        frozenset(typedefs),
+    )
+
+
+def _uses_widescreen_macro(root: Path, src_path: Path) -> bool:
+    """Return True if ``src_path`` or a transitively included local file expands a widescreen macro."""
+    seen: set[Path] = set()
+    stack: list[Path] = [src_path]
+    while stack:
+        cur = stack.pop()
+        try:
+            resolved = _resolve_path(cur)
+        except OSError:
+            continue
+        if resolved in seen:
+            continue
+        seen.add(resolved)
+        try:
+            rel = resolved.relative_to(root).as_posix()
+        except ValueError:
+            rel = ""
+        if rel in _WIDESCREEN_SKIP_HEADERS:
+            continue
+        txt = _strip_comments_text(_raw_text(resolved))
+        if _WIDESCREEN_MACRO.search(txt):
+            return True
+        for name in INCLUDE.findall(txt):
+            if not (name.endswith(".h") or name.endswith(".inc.c")):
+                continue
+            cand = _resolve_include(root, resolved.parent, name)
+            if cand is not None:
+                stack.append(cand)
+    return False
+
+
+def _split_generated_data_unit(
+    text: str, *, exclude_widescreen: bool
+) -> tuple[bool, bool, str]:
+    """Return ``(can_fold, need_slots_hdr, body)`` for a generated ``data.c``."""
+    lines = text.splitlines(keepends=True)
+    idx = 0
+    need_slots = False
+    while idx < len(lines):
+        s = lines[idx].strip()
+        if not s or s.startswith("/*"):
+            idx += 1
+            continue
+        if s == '#include "prefix.h"':
+            idx += 1
+            continue
+        if s == '#include "native_slots.h"':
+            need_slots = True
+            idx += 1
+            continue
+        break
+    body = "".join(lines[idx:])
+    stripped = _strip_comments_text(body)
+    if _DEFINE_NAME.search(stripped):
+        return False, need_slots, body
+    if exclude_widescreen and _WIDESCREEN_MACRO.search(stripped):
+        return False, need_slots, body
+    for raw_line in stripped.splitlines():
+        s = raw_line.strip()
+        if s.startswith("static "):
+            return False, need_slots, body
+    for inc_name in INCLUDE.findall(stripped):
+        inc_p = Path(inc_name)
+        if not inc_p.is_file():
+            continue
+        inc_txt = _strip_comments_text(_raw_text(inc_p))
+        has_guard = bool(
+            re.search(r"^\s*#\s*(?:pragma\s+once|ifndef\b)", inc_txt, re.M)
+        )
+        if not has_guard and re.search(r"\bstatic\s+", inc_txt):
+            return False, need_slots, body
+    return True, need_slots, body
+
+
+def _emit_bundle_file(
+    b_path: Path,
+    image: str,
+    batch: list[dict[str, object]],
+    *,
+    extra_parts: tuple[str, ...] = (),
+    extra_need_slots: bool = False,
+) -> tuple[str, str]:
+    """Write one bundle wrapper and return ``(bundle_unit_dirs, member_rels)``."""
+    need_slots = extra_need_slots or any(bool(m["need_slots"]) for m in batch)
+    parts = [
+        f"/* Generated by tools/build/native.py: bundle of {len(batch)} units of {image}. */\n",
+        '#include "prefix.h"\n',
+        '#include "native_slots.h"\n' if need_slots else "",
+    ]
+    for m in batch:
+        parts.append(f"\n/* --- {m['source']} --- */\n")
+        parts.append(str(m["body"]))
+    parts.extend(extra_parts)
+    write_if_changed(b_path, "".join(parts))
+    b_unit_dirs = ";".join(dict.fromkeys(str(m["unit_dir"]) for m in batch))
+    member_rels = ",".join(str(m["rel"]) for m in batch)
+    return b_unit_dirs, member_rels
+
+
+def _archive_group_key(image: str) -> str:
+    """Map an image id to a balanced archive/world bundling group."""
+    parts = image.split("/")
+    if parts[0] == "exe":
+        return "exe"
+    if len(parts) >= 3 and parts[1] == "etc":
+        return f"etc_{parts[2]}" if parts[2] == "game" else "etc"
+    if len(parts) >= 2:
+        return parts[1]
+    return parts[0]
+
+
+def _unit_tag_defs(root: Path, src_path: Path) -> frozenset[str]:
+    tags: set[str] = set()
+    for p in (src_path, *_depth0_inc_c_paths(root, src_path)):
+        raw = _strip_comments_text(_raw_text(p))
+        tags.update(_TAG_DEF.findall(raw))
+        tags.update(f"psx_sizeof_{t}" for t in _ASSERT_SIZE_DEF.findall(raw))
+    return frozenset(tags)
+
+
+def _undef_epilogue(prefix_names: list[str], local_macros: set[str]) -> str:
+    """Return explicit ``#undef`` lines clearing an image's prefix and unit macros."""
+    to_undef: list[str] = list(_COMMON_PREFIX_MACROS)
+    to_undef.extend(prefix_names)
+    for m in sorted(local_macros):
+        if m.endswith(("_H", "_H_", "_INCLUDED")):
+            continue
+        to_undef.append(m)
+    seen: set[str] = set()
+    lines: list[str] = []
+    for name in to_undef:
+        if name and name not in seen:
+            seen.add(name)
+            lines.append(f"#undef {name}\n")
+    return "".join(lines)
+
+
+@functools.cache
+def _unit_guarded_header_files(root: Path, src_path: Path) -> frozenset[Path]:
+    """Return local guarded headers transitively included by ``src_path``."""
+    seen: set[Path] = set()
+    stack: list[Path] = [src_path]
+    out: set[Path] = set()
+    while stack:
+        cur = stack.pop()
+        try:
+            res = _resolve_path(cur)
+        except OSError:
+            continue
+        if res in seen:
+            continue
+        seen.add(res)
+        txt = _strip_comments_text(_raw_text(res))
+        if cur != src_path and res.suffix == ".h":
+            out.add(res)
+        for name in INCLUDE.findall(txt):
+            if not (name.endswith(".h") or name.endswith(".inc.c")):
+                continue
+            cand = _resolve_include(root, res.parent, name)
+            if cand is not None:
+                stack.append(cand)
+    return frozenset(out)
+
+
+@functools.cache
+def _header_idents(path: Path) -> frozenset[str]:
+    return frozenset(
+        re.findall(r"\b[A-Za-z_]\w*\b", _strip_comments_text(_raw_text(path)))
+    )
+
+
+def _build_archive_bundles(
+    root: Path,
+    out: Path,
+    bundle_records: list[dict[str, object]],
+    spelled: dict[str, dict[str, str]],
+    resident_images: set[str],
+) -> list[dict[str, object]]:
+    """Combine compatible non-resident image bundles into balanced multi-image TUs."""
+    kept: list[dict[str, object]] = []
+    by_group: dict[str, list[dict[str, object]]] = defaultdict(list)
+    for rec in bundle_records:
+        image = str(rec["image"])
+        if rec["skip_pch"] or image in resident_images:
+            kept.append(rec)
+            continue
+        by_group[_archive_group_key(image)].append(rec)
+
+    archive_dir = out / "_archive"
+    for group, recs in sorted(by_group.items()):
+        batches: list[list[dict[str, object]]] = []
+        states: list[
+            tuple[
+                int,
+                int,
+                set[str],
+                set[str],
+                set[str],
+                set[str],
+                set[str],
+                set[str],
+                list[tuple[frozenset[Path], dict[str, str]]],
+            ]
+        ] = []
+        for rec in recs:
+            img = str(rec["image"])
+            pfx_map = spelled[img]
+            members: list[dict[str, object]] = list(rec["batch"])
+            has_data = bool(rec.get("extra_parts"))
+            u_cnt = len(members) + (1 if has_data else 0)
+            l_cnt = sum(str(m["body"]).count("\n") for m in members) + int(
+                rec.get("extra_lines", 0)
+            )
+            st: set[str] = set()
+            mc: set[str] = set()
+            td: set[str] = set()
+            tg: set[str] = set()
+            dirs: set[str] = set()
+            hdrs: set[str] = set()
+            inc_hdrs: set[Path] = set()
+            for m in members:
+                st.update(m["statics"])
+                mc.update(m["macros"])
+                td.update(m["typedefs"])
+                tg.update(m.get("tags", ()))
+                inc_hdrs.update(
+                    _unit_guarded_header_files(root, root / str(m["source"]))
+                )
+                d = str(m["unit_dir"])
+                if d not in dirs:
+                    dirs.add(d)
+                    hdrs.update(_dir_header_basenames(d))
+            for part in rec.get("extra_parts", ()):
+                for inc_name in INCLUDE.findall(str(part)):
+                    p = Path(inc_name)
+                    if p.is_file():
+                        inc_hdrs.add(p.resolve())
+            placed = False
+            for idx, batch in enumerate(batches):
+                (
+                    b_units,
+                    b_lines,
+                    b_st,
+                    b_mc,
+                    b_td,
+                    b_tg,
+                    b_dirs,
+                    b_hdrs,
+                    b_hdr_pfx,
+                ) = states[idx]
+                new_dirs = dirs - b_dirs
+                new_hdr_clash = any(
+                    bool(b_hdrs & _dir_header_basenames(d)) for d in new_dirs
+                )
+                if (
+                    b_units + u_cnt > _ARCHIVE_BUNDLE_MAX_UNITS
+                    or b_lines + l_cnt > _ARCHIVE_BUNDLE_MAX_LINES
+                    or (b_st & st)
+                    or (b_mc & mc)
+                    or (b_td & td)
+                    or (b_tg & tg)
+                    or new_hdr_clash
+                ):
+                    continue
+                hdr_clash = False
+                for prev_hdrs, prev_pfx in b_hdr_pfx:
+                    shared_hdrs = prev_hdrs & inc_hdrs
+                    if not shared_hdrs:
+                        continue
+                    diff_keys = {
+                        k
+                        for k in (prev_pfx.keys() | pfx_map.keys())
+                        if prev_pfx.get(k) != pfx_map.get(k)
+                    }
+                    if diff_keys and any(
+                        bool(diff_keys & _header_idents(hp)) for hp in shared_hdrs
+                    ):
+                        hdr_clash = True
+                        break
+                if hdr_clash:
+                    continue
+                b_hdr_pfx.append((frozenset(inc_hdrs), pfx_map))
+                batch.append(rec)
+                states[idx] = (
+                    b_units + u_cnt,
+                    b_lines + l_cnt,
+                    b_st | st,
+                    b_mc | mc,
+                    b_td | td,
+                    b_tg | tg,
+                    b_dirs | dirs,
+                    b_hdrs | hdrs,
+                    b_hdr_pfx,
+                )
+                placed = True
+                break
+            if not placed:
+                batches.append([rec])
+                states.append(
+                    (
+                        u_cnt,
+                        l_cnt,
+                        st,
+                        mc,
+                        td,
+                        tg,
+                        dirs,
+                        hdrs,
+                        [(frozenset(inc_hdrs), pfx_map)],
+                    )
+                )
+
+        seq = 0
+        for batch in batches:
+            if len(batch) < 2:
+                kept.append(batch[0])
+                continue
+            b_path = archive_dir / f"{group}_{seq}.c"
+            seq += 1
+            b_rel = b_path.relative_to(out).as_posix()
+            need_slots = any(
+                bool(r.get("extra_need_slots"))
+                or any(bool(m["need_slots"]) for m in r["batch"])
+                for r in batch
+            )
+            parts = [
+                f"/* Generated by tools/build/native.py: archive bundle '{group}' ({len(batch)} images). */\n",
+                '#include "native_slots.h"\n' if need_slots else "",
+            ]
+            unit_dirs: list[str] = []
+            member_rels: list[str] = []
+            for r in batch:
+                img = str(r["image"])
+                pfx = f"{flat(img)}/prefix.h"
+                parts.append(f"\n/* === image: {img} === */\n")
+                parts.append(f'#include "{pfx}"\n')
+                local_mc: set[str] = set()
+                for m in r["batch"]:
+                    parts.append(f"\n/* --- {m['source']} --- */\n")
+                    parts.append(str(m["body"]))
+                    local_mc.update(m["macros"])
+                parts.extend(r.get("extra_parts", ()))
+                parts.append(f"/* --- undef epilogue: {img} --- */\n")
+                parts.append(_undef_epilogue(sorted(spelled[img].keys()), local_mc))
+                unit_dirs.extend(str(r["unit_dirs"]).split(";"))
+                member_rels.extend(str(r["member_rels"]).split(","))
+            write_if_changed(b_path, "".join(parts))
+            kept.append(
+                {
+                    "image": group,
+                    "path": b_path,
+                    "rel": b_rel,
+                    "batch": [],
+                    "unit_dirs": ";".join(dict.fromkeys(unit_dirs)),
+                    "member_rels": ",".join(member_rels),
+                    "skip_pch": False,
+                }
+            )
+    return kept
 
 
 def emit(
-    root: Path, out: Path, images_dir: Path | None, *, host_sdk: bool = True
+    root: Path,
+    out: Path,
+    images_dir: Path | None,
+    *,
+    host_sdk: bool = True,
+    bundle_mode: str = "off",
+    bundle_exclude_widescreen: bool = False,
+    bundle_exclude: frozenset[str] = frozenset(),
+    cache_dir: Path | None = None,
 ) -> int:
     """Write each image's prefix header, one wrapper per unit and ``sources.tsv``."""
-    digest = _emit_inputs_digest(root, images_dir, host_sdk=host_sdk)
+    bundle_mode = bundle_mode.lower()
+    bundle_data = bundle_mode in ("image", "archive")
+    digest = _emit_inputs_digest(
+        root,
+        images_dir,
+        host_sdk=host_sdk,
+        bundle_mode=bundle_mode,
+        bundle_exclude_widescreen=bundle_exclude_widescreen,
+        bundle_exclude=bundle_exclude,
+    )
     stamp = out / ".inputs"
-    if (
-        stamp.is_file()
-        and stamp.read_text(encoding="utf-8").strip() == digest
-        and _emit_outputs_present(root, out, host_sdk=host_sdk)
+    if _stamp_matches(out, digest) and _emit_outputs_present(
+        root, out, host_sdk=host_sdk
     ):
         return 0
+    cache_entry = cache_dir.resolve() / digest if cache_dir is not None else None
+    if cache_entry is not None and _stamp_matches(cache_entry, digest):
+        if _sync_cache_to_out(root, cache_entry, out, host_sdk=host_sdk, digest=digest):
+            return 0
     units = native_unit_rows(root, host_sdk=host_sdk)
     images = native_images(root, sorted({image for image, _, _ in units}))
     by_image: dict[str, list[str]] = defaultdict(list)
@@ -1562,11 +2199,17 @@ def emit(
                     source,
                     _scene_arity(root, source, n) if addr in scene_addresses else None,
                 )
+    resident_images = {r["target"] for r in read_link(root).get("resident", ())}
     type_info = _load_type_info(root)
     state_chunks: dict[str, list[tuple[str, int]]] = defaultdict(list)
     ptr_chunks: dict[str, list[tuple[str, int]]] = defaultdict(list)
     unit_idx_by_image: dict[str, int] = defaultdict(int)
     listing = []
+    pch_skip: set[str] = set()
+    widescreen_units: set[str] = set()
+    bundle_candidates: dict[tuple[str, str, str, bool], list[dict[str, object]]] = (
+        defaultdict(list)
+    )
     for image, source, _ in units:
         if image not in spelled:
             continue
@@ -1632,20 +2275,133 @@ def emit(
         wrapper = folder / source.replace("\\", "/").removeprefix("src/").replace(
             "/", "+"
         )
+        wrapper_rel = wrapper.relative_to(out).as_posix()
+        body = (
+            pre_headers
+            + f'#include "{(root / source).as_posix()}"\n'
+            + undefs
+            + ("\n".join(ex_block) + "\n" if ex_block else "")
+            + ("\n".join(state_block) + "\n" if state_block else "")
+        )
         write_if_changed(
             wrapper,
             f"/* Generated by tools/build/native.py: one unit of {image}. */\n"
             f'#include "prefix.h"\n'
             + ('#include "native_slots.h"\n' if need_slots_hdr else "")
-            + pre_headers
-            + f'#include "{(root / source).as_posix()}"\n'
-            + undefs
-            + ("\n".join(ex_block) + "\n" if ex_block else "")
-            + ("\n".join(state_block) + "\n" if state_block else ""),
+            + body,
         )
-        listing.append(
-            f"{wrapper.relative_to(out).as_posix()}\t{(root / source).parent.as_posix()}\t{image}\n"
+        unit_dir = (root / source).parent.as_posix()
+        listing.append(f"{wrapper_rel}\t{unit_dir}\t{image}\n")
+        src_path = root / source
+        skip_pch, first_hdr = _file_has_pch_conflict(root, src_path)
+        if skip_pch:
+            pch_skip.add(wrapper_rel)
+        is_ws = _uses_widescreen_macro(root, src_path)
+        if is_ws:
+            widescreen_units.add(wrapper_rel)
+        excluded_from_bundle = wrapper_rel in bundle_exclude or (
+            bundle_exclude_widescreen and is_ws
         )
+        if not dlines and not extra_hdr and not excluded_from_bundle:
+            can_bundle, hdr_key, statics, c_macros, typedefs = _unit_bundle_hazards(
+                root, src_path, first_hdr
+            )
+            if can_bundle:
+                # Resident images batch collision-free units across subdirs.
+                dir_key = "" if image in resident_images else unit_dir
+                bundle_candidates[(image, dir_key, hdr_key, skip_pch)].append(
+                    {
+                        "rel": wrapper_rel,
+                        "source": source,
+                        "unit_dir": unit_dir,
+                        "body": body,
+                        "need_slots": need_slots_hdr,
+                        "skip_pch": skip_pch,
+                        "statics": statics,
+                        "macros": c_macros,
+                        "typedefs": typedefs,
+                        "tags": _unit_tag_defs(root, src_path)
+                        if bundle_mode == "archive"
+                        else frozenset(),
+                    }
+                )
+    bundles_rows: list[str] = []
+    bundle_records: list[dict[str, object]] = []
+    bundle_idx_by_image: dict[str, int] = defaultdict(int)
+    singleton_by_image: dict[str, list[dict[str, object]]] = defaultdict(list)
+    existing_names_by_image: dict[str, set[str]] = defaultdict(set)
+    for (image, _dir_key, _hdr_key, group_skip_pch), members in sorted(
+        bundle_candidates.items()
+    ):
+        existing_names = existing_names_by_image[image]
+        existing_names.update(Path(str(m["rel"])).name for m in members)
+        if len(members) < 2:
+            if bundle_data and not group_skip_pch:
+                singleton_by_image[image].extend(members)
+            continue
+        limit = _RESIDENT_BUNDLE_LIMIT if image in resident_images else len(members)
+        batches: list[list[dict[str, object]]] = []
+        batch_states: list[tuple[set[str], set[str], set[str], set[str], set[str]]] = []
+        for mem in members:
+            st = mem["statics"]
+            mc = mem["macros"]
+            td = mem["typedefs"]
+            m_dir = str(mem["unit_dir"])
+            m_hdrs = _dir_header_basenames(m_dir)
+            placed = False
+            for idx, batch in enumerate(batches):
+                b_statics, b_macros, b_typedefs, b_dirs, b_hdrs = batch_states[idx]
+                if (
+                    len(batch) >= limit
+                    or (b_statics & st)
+                    or (b_macros & mc)
+                    or (b_typedefs & td)
+                    or (m_dir not in b_dirs and (b_hdrs & m_hdrs))
+                ):
+                    continue
+                batch.append(mem)
+                b_statics.update(st)
+                b_macros.update(mc)
+                b_typedefs.update(td)
+                if m_dir not in b_dirs:
+                    b_dirs.add(m_dir)
+                    b_hdrs.update(m_hdrs)
+                placed = True
+                break
+            if not placed:
+                batches.append([mem])
+                batch_states.append((set(st), set(mc), set(td), {m_dir}, set(m_hdrs)))
+        for batch in batches:
+            if len(batch) < 2:
+                if bundle_data and not group_skip_pch:
+                    singleton_by_image[image].extend(batch)
+                continue
+            b_name, bundle_idx_by_image[image] = _next_bundle_name(
+                existing_names,
+                bundle_idx_by_image[image],
+                prefer_plain=image not in resident_images and len(batches) == 1,
+            )
+            b_path = out / flat(image) / b_name
+            b_rel = b_path.relative_to(out).as_posix()
+            if group_skip_pch:
+                pch_skip.add(b_rel)
+            b_unit_dirs, member_rels = _emit_bundle_file(b_path, image, batch)
+            bundle_records.append(
+                {
+                    "image": image,
+                    "path": b_path,
+                    "rel": b_rel,
+                    "batch": batch,
+                    "unit_dirs": b_unit_dirs,
+                    "member_rels": member_rels,
+                    "skip_pch": group_skip_pch,
+                }
+            )
+    first_bundle_by_image: dict[str, dict[str, object]] = {}
+    for rec in bundle_records:
+        img = str(rec["image"])
+        if not rec["skip_pch"] and img not in first_bundle_by_image:
+            first_bundle_by_image[img] = rec
     slot_table = {
         image: [ex for _, ex in sorted(all_exports.get(image, {}).items())]
         for image in images
@@ -1675,25 +2431,68 @@ def emit(
             )
         unit = out / flat(image) / "data.c"
         write_if_changed(unit, text)
+        data_rel = unit.relative_to(out).as_posix()
         listing.append(
-            f"{unit.relative_to(out).as_posix()}\t{(root / by_image[image][0]).parent.as_posix()}\t{image}\n"
+            f"{data_rel}\t{(root / by_image[image][0]).parent.as_posix()}\t{image}\n"
         )
+        if bundle_data and data_rel not in bundle_exclude:
+            can_fold, data_need_slots, data_body = _split_generated_data_unit(
+                text, exclude_widescreen=bundle_exclude_widescreen
+            )
+            if can_fold:
+                extra = (f"\n/* --- {data_rel} --- */\n", data_body)
+                if image in first_bundle_by_image:
+                    rec = first_bundle_by_image[image]
+                    b_unit_dirs, member_rels = _emit_bundle_file(
+                        Path(rec["path"]),
+                        image,
+                        list(rec["batch"]),
+                        extra_parts=extra,
+                        extra_need_slots=data_need_slots,
+                    )
+                    rec["unit_dirs"] = b_unit_dirs
+                    rec["member_rels"] = f"{member_rels},{data_rel}"
+                    rec["extra_parts"] = extra
+                    rec["extra_lines"] = data_body.count("\n")
+                    rec["extra_need_slots"] = data_need_slots
+                elif singleton_by_image.get(image):
+                    mem = singleton_by_image[image][0]
+                    existing_names = existing_names_by_image[image]
+                    existing_names.add("data.c")
+                    b_name, bundle_idx_by_image[image] = _next_bundle_name(
+                        existing_names,
+                        bundle_idx_by_image[image],
+                        prefer_plain=True,
+                    )
+                    b_path = out / flat(image) / b_name
+                    b_rel = b_path.relative_to(out).as_posix()
+                    b_unit_dirs, member_rels = _emit_bundle_file(
+                        b_path,
+                        image,
+                        [mem],
+                        extra_parts=extra,
+                        extra_need_slots=data_need_slots,
+                    )
+                    bundle_records.append(
+                        {
+                            "image": image,
+                            "path": b_path,
+                            "rel": b_rel,
+                            "batch": [mem],
+                            "unit_dirs": b_unit_dirs,
+                            "member_rels": f"{member_rels},{data_rel}",
+                            "skip_pch": False,
+                            "extra_parts": extra,
+                            "extra_lines": data_body.count("\n"),
+                            "extra_need_slots": data_need_slots,
+                        }
+                    )
         lines = [f"#define {n} {s}\n" for n, s in sorted(spelled[image].items())]
         write_if_changed(
             out / flat(image) / "prefix.h",
             f"/* Generated by tools/build/native.py: the native names of {image}. */\n"
-            "void* native_psx_addr(unsigned int addr);\n"
-            "void  native_on_frame_boundary(void);\n"
-            "int   native_play_logo_movie(void);\n"
-            "#ifndef PSX_ADDR\n"
-            "#define PSX_ADDR(addr) native_psx_addr((unsigned int)(addr))\n"
-            "#endif\n"
-            "#ifndef HOOK_FRAME_BOUNDARY\n"
-            "#define HOOK_FRAME_BOUNDARY() native_on_frame_boundary()\n"
-            "#endif\n"
-            "#ifndef HOOK_LOGO_MOVIE\n"
-            "#define HOOK_LOGO_MOVIE() native_play_logo_movie()\n"
-            "#endif\n" + "".join(lines),
+            + _NATIVE_HOOK_PREAMBLE
+            + "".join(lines),
         )
     if host_sdk:
         emit_host_sdk(root, out / "psyq", shutil.which("clang"))
@@ -1710,7 +2509,27 @@ def emit(
         ),
     )
     write_if_changed(out / "sources.tsv", "".join(listing))
+    write_if_changed(out / "pch_skip.txt", "".join(f"{p}\n" for p in sorted(pch_skip)))
+    write_if_changed(
+        out / "widescreen.txt", "".join(f"{p}\n" for p in sorted(widescreen_units))
+    )
+    write_if_changed(
+        out / "native_pch_hooks.h",
+        "/* Generated by tools/build/native.py: native hooks required before common.h in PCH. */\n"
+        + _NATIVE_HOOK_PREAMBLE,
+    )
+    if bundle_mode == "archive":
+        bundle_records = _build_archive_bundles(
+            root, out, bundle_records, spelled, resident_images
+        )
+    bundles_rows = [
+        f"{rec['rel']}\t{rec['unit_dirs']}\t{rec['image']}\t{rec['member_rels']}\n"
+        for rec in bundle_records
+    ]
+    write_if_changed(out / "bundles.tsv", "".join(bundles_rows))
     write_if_changed(stamp, digest + "\n")
+    if cache_entry is not None:
+        _store_cache_from_out(root, out, cache_entry, host_sdk=host_sdk, digest=digest)
     return 0
 
 
@@ -3932,6 +4751,37 @@ def main() -> int:
         action="store_true",
         help="skip emitting build/native/psyq and src/engine/sdk/* units (consumer supplies its own PsyQ)",
     )
+    sub.add_argument(
+        "--bundle-mode",
+        choices=("off", "image", "archive"),
+        default="off",
+        help="Tier 2/3 bundling mode: off (default unity), image (fold data.c per image), archive (multi-image bundles with #undef epilogues)",
+    )
+    sub.add_argument(
+        "--bundle-data",
+        action="store_true",
+        help="alias for --bundle-mode image",
+    )
+    sub.add_argument(
+        "--bundle-exclude-widescreen",
+        action="store_true",
+        help="exclude widescreen-macro units from bundles before batching",
+    )
+    sub.add_argument(
+        "--bundle-exclude-file",
+        type=Path,
+        help="file listing wrapper paths (one per line) excluded from bundling before batching",
+    )
+    sub.add_argument(
+        "--cache",
+        type=Path,
+        default=(
+            Path(os.environ["BOF3_DECOMP_NATIVE_CACHE"])
+            if os.environ.get("BOF3_DECOMP_NATIVE_CACHE")
+            else None
+        ),
+        help="content-addressed cache directory for emitted native outputs (env: BOF3_DECOMP_NATIVE_CACHE)",
+    )
     sub = verbs.add_parser("report")
     sub.add_argument("--build-dir", type=Path, required=True)
     sub.add_argument("--nm", default="nm")
@@ -3940,11 +4790,27 @@ def main() -> int:
     args = parser.parse_args()
     root = repo_layout().root
     if args.verb == "emit":
+        bundle_exclude: frozenset[str] = frozenset()
+        if args.bundle_exclude_file is not None and args.bundle_exclude_file.is_file():
+            bundle_exclude = frozenset(
+                line.strip()
+                for line in args.bundle_exclude_file.read_text(
+                    encoding="utf-8"
+                ).splitlines()
+                if line.strip()
+            )
+        bmode = args.bundle_mode
+        if args.bundle_data and bmode == "off":
+            bmode = "image"
         return emit(
             root,
             args.output_dir.resolve(),
             args.images_dir,
             host_sdk=not args.no_host_sdk,
+            bundle_mode=bmode,
+            bundle_exclude_widescreen=args.bundle_exclude_widescreen,
+            bundle_exclude=bundle_exclude,
+            cache_dir=args.cache,
         )
     build = args.build_dir.resolve()
     return report(

@@ -71,7 +71,7 @@ def test_master_row_replaces_one_master(tmp_path: Path) -> None:
             hook,
             "-isystem",
             sdk,
-            "src/engine/party/character/char_stats_add.c",
+            "src/engine/party/character/char_ability_add.c",
             "-o",
             binary,
             "-xc",

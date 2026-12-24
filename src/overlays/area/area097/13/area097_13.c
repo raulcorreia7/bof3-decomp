@@ -1,5 +1,6 @@
 /* area097: one source file; the bytes show no boundary inside this image. */
-#include "area097_13.h"
+#include "overlays/area/worlds/world02.h"
+#include "overlays/area/area.h"
 
 /* area097's code in link order: one translation unit for the whole .text run. */
 
@@ -48,3 +49,6 @@ MATCH static s32 Area_TestGuildLetter(void) {
     }
     return 0;
 }
+
+/* D_801F2C00 */
+EMIModuleId g_AreaModuleId = AREA_MODULE_ID(97);

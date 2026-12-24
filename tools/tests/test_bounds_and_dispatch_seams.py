@@ -265,7 +265,7 @@ def test_area_sources_use_composable_seams() -> None:
     )
     assert "VIEWPORT_PROPORTIONAL_X(0x100)" in area199
 
-    bundle = (ROOT / "src/engine/area/map/area_draw_parts.c").read_text(
+    bundle = (ROOT / "src/engine/area/map/area_cell_tiles.c").read_text(
         encoding="utf-8"
     )
     assert (
@@ -296,12 +296,12 @@ def test_area_sources_use_composable_seams() -> None:
     assert "Seam_NegUnsignedToS16(" in battle_items
 
     battle_dmg = (
-        ROOT / "src/overlays/battle/battle/15/battle_damage_rules.c"
+        ROOT / "src/overlays/battle/battle/15/battle_item_effects.c"
     ).read_text(encoding="utf-8")
     assert "Seam_ClampS16(mod, 0, 32767)" in battle_dmg
 
     battle_ab = (
-        ROOT / "src/overlays/battle/battle/15/battle_ability_effects.c"
+        ROOT / "src/overlays/battle/battle/15/battle_item_effects.c"
     ).read_text(encoding="utf-8")
     assert (
         "Seam_UnsignedToS16(Seam_SubSatU16(base == 0xFFFFu ? 0u : base, 1u))"
@@ -342,7 +342,7 @@ def test_area_sources_use_composable_seams() -> None:
     )
     assert "Seam_SubSatU16(work->chr.ap, g_Battle.ap_cost)" in battle_party
 
-    battle_dmg_c = (ROOT / "src/overlays/battle/battle/03/battle_damage.c").read_text(
+    battle_dmg_c = (ROOT / "src/overlays/battle/battle/03/battle_result.c").read_text(
         encoding="utf-8"
     )
     assert "Seam_ClampS16(damage, -32767, 32767)" in battle_dmg_c
@@ -354,7 +354,7 @@ def test_area_sources_use_composable_seams() -> None:
         in shop
     )
 
-    exp_give = (ROOT / "src/overlays/battle/battle/03/battle_party_stats.c").read_text(
+    exp_give = (ROOT / "src/overlays/battle/battle/03/battle_result.c").read_text(
         encoding="utf-8"
     )
     assert "Seam_AddSatU32(" in exp_give

@@ -67,7 +67,6 @@ int Probe_Hook(int id, int value, ...) {
 }
 
 /* Pull in the three real functions directly. */
-#include "overlays/battle/battle/15/battle_damage_rules.c"
 #include "overlays/battle/battle/15/battle_item_effects.c"
 
 static void Reset(void) {

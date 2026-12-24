@@ -1,5 +1,6 @@
 /* The scene party setup. */
 #include "engine/game/00/game_00.h"
+#include "sys/exe.h"
 
 static void Scene_PlacePartyMembers(s32 count, u8* ids);
 

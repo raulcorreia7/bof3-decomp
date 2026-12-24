@@ -50,9 +50,14 @@ portable-C work. Functions are addressed as `TARGET@0xADDRESS`, for example
 `exe/slus_004_22@0x8014AA04`.
 
 - [Build and verify](docs/build.md): requirements, every `make` target, and the two build modes.
+- [Layout](docs/layout.md) and [units](docs/units.md): one `.c` file is one retail object, and where
+  each folder's code lives.
 - [Contributing](CONTRIBUTING.md): workflow and pull requests.
 - [Matching](docs/matching.md): how to match and polish a function.
 - [CI runners](docs/ci.md): self-hosted runners, fork fallback and check coverage.
+
+Building the native PC port from this tree? `make native` and
+[native build options](docs/build.md#native-build-options) cover bundling and the emit cache.
 
 ## Branches
 

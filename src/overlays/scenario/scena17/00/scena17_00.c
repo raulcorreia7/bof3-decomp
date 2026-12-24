@@ -892,3 +892,6 @@ MATCH s8 Scene_Scenario17TestStepTrigger(s32 x, s32 y) {
 /* func_801F9720 */
 MATCH void Scene_DispatchIdle(void) {
 }
+
+/* D_801F6C00 */
+u32 g_SceneOverlayHeader = 0X0116;

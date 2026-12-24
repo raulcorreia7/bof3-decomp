@@ -1,5 +1,5 @@
 /* area012: one source file; the bytes show no boundary inside this image. */
-#include "area012_13.h"
+#include "overlays/area/worlds/world00.h"
 
 #define AREA012_EXITS_BYTES           48
 #define AREA012_UNK_2_C_BYTES         24

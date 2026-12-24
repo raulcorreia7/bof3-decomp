@@ -11,6 +11,7 @@
 #define SCENE_FRAME_HANDLER_COUNT      3
 #define SCENE_STATE_HANDLER_COUNT      12
 #include "overlays/scenario/scenario.h"
+#include "area/effects.h"
 #include "shared/AreaSprite.h"
 
 enum {

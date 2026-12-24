@@ -1,6 +1,7 @@
 /* area135: one source file; the bytes show no boundary inside this image. */
 #include "area135_14.h"
 #include "platform/seams.h"
+#include "common.h"
 
 #define AREA135_ORIGIN_COUNT 3
 #define AREA135_POS_COUNT    3
@@ -1311,3 +1312,13 @@ MATCH static void Area_BlackShipOpenMessage(s32 message) {
     g_UIPanelTasks[0].pos.vx = 0x3C0;
     g_UIPanelTasks[0].pos.vy = 0xAA0;
 }
+
+/* Loader-verified payload id: 52 + area. */
+/* D_801F2C00 */
+u32 g_AreaModuleId = 187;
+
+/* Header strings and their alignment bytes. */
+/* D_801F2C04 */
+char g_AreaDecimalFormat[AREA135_DECIMAL_FORMAT_BYTES] = {
+    0x25, 0x64, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+};

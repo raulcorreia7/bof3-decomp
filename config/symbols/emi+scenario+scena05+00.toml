@@ -62,7 +62,7 @@ Scene_ShowGorgeWarning = { addr = 0x801F92EC, type = "func", source = "shows the
 Scene_ModeIdleSlot12 = { addr = 0x801F937C, type = "func", source = "scene mode 12 of the state_04 table, in the contest_outer unit" }
 Scene_SwapArenaPartner = { addr = 0x801F9384, type = "func", source = "runs the Contest waiting room prompt to swap between Momo and Peco" }
 Scene_PromptArenaEntry = { addr = 0x801F96E0, type = "func", source = "runs the Contest registration partner check and entry confirmation" }
-Scene_ModeIdleSlot15 = { addr = 0x801F989C, type = "func", source = "scene mode 15 of the state_04 table, in the 2AE0 unit" }
+Scene_ModeIdleSlot15 = { addr = 0x801F989C, type = "func", source = "scene mode 15 of the state_04 table, in the arena_entry unit" }
 Scene_ContestFirstFightRun = { addr = 0x801F98A4, type = "func", source = "scene mode 16 of the state_04 table, in the contest_first_fight unit" }
 Scene_EmitaiFightRun = { addr = 0x801FB66C, type = "func", source = "scene mode 17 of the state_04 table, in the emitai_fight unit" }
 Scene_RunGarrMatch = { addr = 0x801FBDBC, type = "func", source = "runs the Contest championship match against Garr and post-fight scene" }

@@ -77,7 +77,13 @@ printf '%s' "$chain" | while IFS='|' read -r name cmd; do
 done
 
 if [ -s "$par_file" ]; then
-	xargs -0 -P "$jobs" -I{} sh -c '
+	par_jobs=$jobs
+	inner_jobs=1
+	if [ "$jobs" -ge 4 ]; then
+		par_jobs=$((jobs / 2))
+		inner_jobs=2
+	fi
+	HEAVY_JOBS="$inner_jobs" xargs -0 -P "$par_jobs" -I{} sh -c '
 		name=${1%%|*}
 		cmd=${1#*|}
 		sh -c "$cmd" </dev/null >"$logs/$name.log" 2>&1

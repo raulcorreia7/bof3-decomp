@@ -1,4 +1,5 @@
 #include "engine/game/00/game_00.h"
+#include "shared/etc.h"
 
 typedef enum SceneMasterStep {
     SCENE_MASTER_LOAD         = 0,

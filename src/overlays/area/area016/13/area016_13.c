@@ -1,5 +1,6 @@
 #include "area016_13.h"
 #include "overlays/area/shared/world_cloud.h"
+#include "overlays/area/area.h"
 
 #define AREA016_EXITS_BYTES        276
 #define AREA016_TILE_RUNS_BYTES    16
@@ -307,3 +308,6 @@ WorldCloudTexture g_WorldMapCloudTexture = {
     {160, 192, 0, 0},
     {10, 12},
 };
+
+/* D_801F2C00 */
+const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(16);

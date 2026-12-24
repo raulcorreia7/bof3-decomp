@@ -1,4 +1,5 @@
 #include "area158_13.h"
+#include "overlays/area/area.h"
 
 /* area158: the overlay's own code, ahead of the first recurring or proven edge. */
 
@@ -34,3 +35,6 @@ MATCH void Area_SampleDoorStart(void) {
 MATCH void Area_Update(void) {
     AREA_DRAW_FLOOR_QUAD((SELF(Actor)->direction * 0x21 << 16) | 0x150010F);
 }
+
+/* D_801F2C00 */
+const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(158);

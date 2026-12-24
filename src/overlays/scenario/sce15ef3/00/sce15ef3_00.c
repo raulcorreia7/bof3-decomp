@@ -1,4 +1,5 @@
 #include "sce15ef3_00.h"
+#include "area/effects.h"
 #include "hooks/viewport.h"
 
 /* sce15ef3: one source file; the bytes show no boundary inside this image. */

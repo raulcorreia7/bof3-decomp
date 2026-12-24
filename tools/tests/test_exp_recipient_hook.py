@@ -25,7 +25,7 @@ SaveData g_SaveData;
 BattleState g_Battle;
 const u8 g_CharSlot[12] = {0, 1, 2};
 
-u8 Battle_SlotIsBlocked(u32 slot) { return 0; }
+u8 Battle_SlotIsBlocked(u32 slot) { (void)slot; return 0; }
 
 int Probe_Hook(int id, int value, ...) {
     __builtin_va_list args;
@@ -63,7 +63,8 @@ def test_exp_recipient_filter(tmp_path: Path) -> None:
     binary = tmp_path / "exp_recipient"
     flags = (
         "-std=gnu90 -funsigned-char -DTARGET_PSX=0 -DLANGUAGE_C -D_LANGUAGE_C "
-        "-ffunction-sections -fdata-sections -Wl,--gc-sections -Isrc -Iinclude -I."
+        "-ffunction-sections -fdata-sections -Wl,--gc-sections -Wl,--allow-multiple-definition "
+        "-Isrc -Iinclude -I."
     )
     subprocess.run(
         [
@@ -73,11 +74,13 @@ def test_exp_recipient_filter(tmp_path: Path) -> None:
             hook,
             "-isystem",
             sdk,
-            "src/overlays/battle/battle/03/battle_party_stats.c",
             "-o",
             binary,
             "-xc",
             "-",
+            "-x",
+            "c",
+            "src/overlays/battle/battle/03/battle_result.c",
         ],
         input=PROBE,
         cwd=ROOT,

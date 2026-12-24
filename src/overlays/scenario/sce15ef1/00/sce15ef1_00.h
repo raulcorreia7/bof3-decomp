@@ -5,6 +5,7 @@
 
 #define SCENE_ENTITY_DISPATCH_COUNT 9
 #include "overlays/scenario/scenario.h"
+#include "area/effects.h"
 
 enum {
     SCE15EF1_SCENARIO15_RING_MODES_COUNT     = 4,

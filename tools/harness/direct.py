@@ -11,6 +11,7 @@ import contextlib
 import hashlib
 import json
 import os
+import re
 import stat
 import subprocess
 import threading
@@ -21,6 +22,28 @@ CACHE_DIR = os.environ.get("BOF3_CC_CACHE_DIR") or os.path.expanduser(
 )
 DIRECT_DIR = ".direct"
 VERSION = 1
+
+_LINEMARKER = re.compile(rb'^#\s+\d+\s+"([^"]+)"(?:\s+([0-9 ]+))?\s*$', re.M)
+
+
+def linemarker_deps(pre_bytes: bytes) -> list[str]:
+    """Return non-system include paths from GNU cpp linemarkers in first-seen order."""
+    seen: set[str] = set()
+    deps: list[str] = []
+    for match in _LINEMARKER.finditer(pre_bytes):
+        raw_flags = match.group(2)
+        if raw_flags and b"3" in raw_flags.split():
+            continue
+        raw_path = match.group(1)
+        if raw_path.startswith(b"<") and raw_path.endswith(b">"):
+            continue
+        path = raw_path.decode("utf-8", "replace")
+        if "\\" in path:
+            path = path.replace('\\"', '"').replace("\\\\", "\\")
+        if path not in seen:
+            seen.add(path)
+            deps.append(path)
+    return deps
 
 
 def _watch_rel(root: Path, path: str | Path) -> str:

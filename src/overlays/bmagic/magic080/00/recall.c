@@ -1,5 +1,6 @@
 /* magic080: one source file; the bytes show no boundary inside this image. */
 #include "magic080_00.h"
+#include "sys/emi.h"
 
 static void BMagic_RecallDrawGlyphs(void);
 /* func_801EED94 */
@@ -68,3 +69,6 @@ MATCH static void BMagic_RecallDrawGlyphs(void) {
 
     MAGIC080_DRAW_CELLS(7, g_BMagicRecallGlyphUVs, 0);
 }
+
+/* D_801EEC00 */
+OverlayHeader g_BMagicModule = {0x1BF};

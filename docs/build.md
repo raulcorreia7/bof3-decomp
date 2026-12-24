@@ -79,6 +79,22 @@ the seam header folders (`include/platform/`, `include/hooks/`, `include/match/`
 See [portability](portability.md) for the memory, type, and `AVOID_UB` rules, and
 [seams](seams.md) for the PS1 default and native-consumer form of each interface.
 
+### Native build options
+
+These CMake cache variables tune the native build only. They never change the PS1 images.
+
+| Variable                              | Values                              | Effect                                                                                                                                                    |
+| ------------------------------------- | ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `BOF3_DECOMP_NATIVE_BUNDLE`           | `OFF` (default), `IMAGE`, `ARCHIVE` | Compile fewer, larger translation units: `IMAGE` folds each image's data into one bundle, `ARCHIVE` also merges compatible images of one archive or world |
+| `BOF3_DECOMP_NATIVE_CACHE`            | directory (or env var)              | Reuse emitted native sources across fresh build directories (a warm configure takes a few seconds)                                                        |
+| `BOF3_DECOMP_NATIVE_WIDESCREEN_SPLIT` | `ON`, `OFF` (default)               | Compile only widescreen-sensitive units twice; every other unit is shared                                                                                 |
+
+```sh
+cmake -G Ninja -B build/native -S . -DBOF3_DECOMP_NATIVE_BUNDLE=ARCHIVE \
+  -DBOF3_DECOMP_NATIVE_CACHE=$HOME/.cache/bof3-decomp-native
+cmake --build build/native --target native-smoke
+```
+
 ## What stays local
 
 The repository contains no disc image, game executable, media, or SDK objects. Everything generated

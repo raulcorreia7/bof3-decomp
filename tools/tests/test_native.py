@@ -717,6 +717,23 @@ def test_native_emit_restores_missing_slot_header(tmp_path) -> None:
     assert header.read_bytes() == expected
 
 
+@pytest.mark.slow
+def test_native_emit_reuses_content_cache(tmp_path) -> None:
+    from build.native import emit
+
+    root = repo_layout().root
+    cache = tmp_path / "cache"
+    first = tmp_path / "out1"
+    second = tmp_path / "out2"
+    assert emit(root, first, None, host_sdk=False, cache_dir=cache) == 0
+    assert emit(root, second, None, host_sdk=False, cache_dir=cache) == 0
+    assert (second / "sources.tsv").read_bytes() == (first / "sources.tsv").read_bytes()
+    assert (second / "native_slots.h").read_bytes() == (
+        first / "native_slots.h"
+    ).read_bytes()
+    assert (second / ".inputs").read_bytes() == (first / ".inputs").read_bytes()
+
+
 def test_no_host_sdk_excludes_engine_sdk_units() -> None:
     from build.native import SDK_UNIT_PREFIX, native_unit_rows, stub_text, unit_rows
 
@@ -1364,3 +1381,98 @@ def test_area_trigger_hooks_forward_coordinates() -> None:
     for name, args in re.findall(r"return (func_[0-9A-F]{8})\(([^)]*)\);", scene):
         expected = 0 if not args.strip() else len(args.split(","))
         assert len(found[name][1]) == expected, name
+
+
+def test_bundle_helpers_isolate_assert_size_and_guarded_headers(tmp_path) -> None:
+    """Archive bundling separates ASSERT_SIZE enums and guarded header prefix diffs."""
+    from pathlib import Path
+
+    from build.native import (
+        _archive_group_key,
+        _build_archive_bundles,
+        _split_generated_data_unit,
+        _undef_epilogue,
+        _unit_tag_defs,
+    )
+
+    assert _archive_group_key("exe/slus_004_22") == "exe"
+    assert _archive_group_key("emi/etc/game/00") == "etc_game"
+    assert _archive_group_key("emi/etc/start/08") == "etc"
+    assert _archive_group_key("emi/world01/area020/13") == "world01"
+
+    epilogue = _undef_epilogue(["g_Foo", "g_Bar"], {"LOCAL_M", "GUARD_H"})
+    assert "#undef PSX_ADDR\n" in epilogue
+    assert "#undef g_Foo\n" in epilogue
+    assert "#undef LOCAL_M\n" in epilogue
+    assert "GUARD_H" not in epilogue
+
+    # Unguarded static header included by data.c must block folding.
+    bad_hdr = tmp_path / "static_helper.h"
+    bad_hdr.write_text("static int helper(void) { return 1; }\n", encoding="utf-8")
+    can_fold, need_slots, _ = _split_generated_data_unit(
+        f'#include "prefix.h"\n#include "native_slots.h"\n#include "{bad_hdr.as_posix()}"\n',
+        exclude_widescreen=False,
+    )
+    assert not can_fold
+    assert need_slots
+
+    # ASSERT_SIZE in an .inc.c creates a synthetic psx_sizeof_<T> collision token.
+    unit_dir = tmp_path / "u"
+    unit_dir.mkdir()
+    src_a = unit_dir / "a.c"
+    src_a.write_text("ASSERT_SIZE(Cell2, 2);\n", encoding="utf-8")
+    assert "psx_sizeof_Cell2" in _unit_tag_defs(tmp_path, src_a)
+
+    # Guarded shared header whose identifier has differing prefix.h mappings blocks merge.
+    out = tmp_path / "out"
+    out.mkdir()
+    shared_h = tmp_path / "shared.h"
+    shared_h.write_text(
+        "#ifndef SHARED_H\n#define SHARED_H\nextern int g_Shared;\n#endif\n",
+        encoding="utf-8",
+    )
+    u1 = tmp_path / "u1.c"
+    u2 = tmp_path / "u2.c"
+    u3 = tmp_path / "u3.c"
+    for p in (u1, u2, u3):
+        p.write_text(
+            f'#include "{shared_h.name}"\nint f(void) {{ return 0; }}\n',
+            encoding="utf-8",
+        )
+
+    def _rec(img: str, src: Path) -> dict[str, object]:
+        return {
+            "image": img,
+            "path": out / f"{img.replace('/', '+')}.c",
+            "rel": f"{img.replace('/', '+')}.c",
+            "batch": [
+                {
+                    "source": src.relative_to(tmp_path).as_posix(),
+                    "body": "int f(void) { return 0; }\n",
+                    "need_slots": False,
+                    "statics": frozenset(),
+                    "macros": frozenset(),
+                    "typedefs": frozenset(),
+                    "tags": frozenset(),
+                    "unit_dir": tmp_path.as_posix(),
+                }
+            ],
+            "unit_dirs": tmp_path.as_posix(),
+            "member_rels": src.name,
+            "skip_pch": False,
+        }
+
+    records = [
+        _rec("emi/world01/area001/13", u1),
+        _rec("emi/world01/area002/13", u2),
+        _rec("emi/world01/area003/13", u3),
+    ]
+    spelled = {
+        "emi/world01/area001/13": {"g_Shared": "g_Shared__a1"},
+        "emi/world01/area002/13": {"g_Shared": "g_Shared__a1"},
+        "emi/world01/area003/13": {"g_Shared": "g_Shared__a3"},
+    }
+    res = _build_archive_bundles(tmp_path, out, records, spelled, set())
+    # a1 and a2 share identical prefix mapping and merge; a3 differs and stays separate.
+    assert len(res) == 2
+    assert any(str(r["rel"]).startswith("_archive/") for r in res)

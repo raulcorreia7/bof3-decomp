@@ -1,5 +1,6 @@
 /* scena16: one source file; the bytes show no boundary inside this image. */
 #include "scena16_00.h"
+#include "scenario/effect.h"
 #include "menu/save_data.h"
 
 static void Scene_RestorePalette(void);
@@ -493,7 +494,7 @@ MATCH static void Scene_RunTitleIntro(void) {
         s32* other;
         s32* plane;
         /* FAKE: the mode constant ties with the pointer at v0/v1. */
-        FAKE_REG(u32, mode, "v1");
+        u32  mode;
         mode              = 0x6200u;
         g_AreaCameraY     = mode;
         pos               = &g_AreaScrollTargetY;

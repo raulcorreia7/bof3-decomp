@@ -91,3 +91,10 @@ MATCH static void BMagic_RestTintPlayOnce(void) {
 static const BMagicRestFadeStepHandlers g_BMagicRestTintStepHandlers = {
     {Effect_StartPaletteFade, BMagic_RestDarken, BMagic_RestLighten, BMagic_RestTintPlayOnce}
 };
+
+static EMIModuleId                                 s_BMagicModuleId = 0x196;
+/* D_801EEC04 */
+BMagicRingStepHandlers g_BMagicOverlayModeHandlers ALIGNED(4)       = {
+    {(Callback)BMagic_RestTintSet, (Callback)Effect_BrightenPalette, (Callback)BMagic_RestDim,
+     (Callback)Effect_PlayOnce}
+};

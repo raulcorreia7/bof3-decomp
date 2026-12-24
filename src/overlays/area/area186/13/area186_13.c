@@ -1,5 +1,5 @@
 /* area186: one source file; the bytes show no boundary inside this image. */
-#include "area186_13.h"
+#include "overlays/area/worlds/world04.h"
 
 #define AREA186_EXITS_BYTES           12
 #define AREA186_SETUP_STREAM_BYTES    16

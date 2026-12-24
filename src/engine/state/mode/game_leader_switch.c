@@ -1,5 +1,6 @@
 /* The leader switch: run, gather, spin and end, and the menu request. */
 #include "engine/game/00/game_00.h"
+#include "sys/exe.h"
 #include "platform/seams.h"
 
 /* func_801B1AE8 */
