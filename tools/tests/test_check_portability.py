@@ -70,6 +70,8 @@ SRC = "src/a.c"
         (SRC, "#define CALL(args...) f(args)", "dialect", 1),
         (SRC, "#define CALL(...) f(__VA_ARGS__)", "dialect", 0),
         (SRC, "x = __builtin_ctz(v);", "dialect", 1),
+        (SRC, "f = p[-0x71] & 7;\n", "neg-hex-offset", 1),
+        (SRC, "f = p[-DIST] & 7;\n", "neg-hex-offset", 0),
         (SRC, "p = (u8*)0x800E4000u;\n", "address", 1),
         (SRC, "f = (Callback)0x80151C00u;\n", "address", 1),
         (SRC, "n = 0x800E4000u + k;\n", "address", 1),

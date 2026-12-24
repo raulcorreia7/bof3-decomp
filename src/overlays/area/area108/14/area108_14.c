@@ -576,13 +576,14 @@ MATCH void Area_ZombieDragonPlaceScene(void) {
 
     g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
     leader = &g_Game.members[0].chr.character_id;
-    /* FAKE: the leader id's address must stay in a0 for the facing read at -0x71(a0); a plain
-     * member load folds to an absolute lui/lbu and grows the body by 4 bytes (0x508 against 0x504). */
+    /* FAKE: the leader id's address must stay in a0 for the facing read at -0x71(a0) on PS1;
+     * SIBLING_REF / FIELD_DELTA keeps the exact ABI delta on 64-bit native builds (a plain member
+     * load folds to an absolute lui/lbu and grows the PS1 body by 4 bytes, 0x508 against 0x504). */
     FAKE_OPAQUE(leader);
     if (*leader != CHAR_ID_GARR) {
         return;
     }
-    facing = leader[-0x71] & 7;
+    facing = SIBLING_REF(leader, PartyMember, chr.character_id, facing, u8) & 7;
     for (index = 0; index < 5; index++) {
         if (facing == g_AreaZombieDragonFacingCells[index].facing &&
             g_PartyActor1CellX[0] == g_AreaZombieDragonFacingCells[index].x &&
