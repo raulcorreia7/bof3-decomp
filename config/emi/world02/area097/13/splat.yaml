@@ -6,7 +6,7 @@ segments:
     vram: 0x801F2C00
     align: 4
     subsegments:
-      - [0x0, .data, overlay_header]
+      - [0x0, .data, area097_13]
   - name: main
     type: code
     start: 0x4

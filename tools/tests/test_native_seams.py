@@ -445,7 +445,7 @@ int main(void) {
 
 _RANDOM_TARGET_OV03 = """\
 #include <assert.h>
-#include "overlays/battle/battle/03/battle_ability_select.c"
+#include "overlays/battle/battle/03/battle_commands.c"
 
 static unsigned int s_blocked_mask;
 static int s_rng_value;
@@ -625,7 +625,7 @@ def test_battle_item_rollback(
         "rollback",
         _ROLLBACK_PROBE,
         host_psyq_headers,
-        sources=["src/overlays/battle/battle/03/battle_end.c"],
+        sources=["src/overlays/battle/battle/03/battle_result.c"],
         extra_flags=["-Werror", *hook, f"-DEXPECT_FIX={int(enabled)}"],
         std="gnu90",
         stdin=True,
@@ -636,20 +636,21 @@ _SELECTION_PROBE = """\
 #include "game.h"
 #undef g_ScratchPad
 static ScratchPad g_ScratchPad;
-#include "overlays/battle/battle/15/battle_selection_effects.c"
+#include "overlays/battle/battle/15/battle_action_effect.c"
 
 GameState g_Game;
 EnemyBattler g_BattleEnemyBattlers[BATTLE_ENEMY_SLOT_COUNT];
 PartyMember* g_BattleEffectBattler;
-u8* g_GfxPrimCursor;
-void Battle_ProjectRange(void) {}
+static u8 s_prim_buf[4096];
+u8* g_GfxPrimCursor = s_prim_buf;
 void Effect_Reset(void) {}
 void SetDrawMode(DR_MODE* p, int a, int b, int c, RECT* r) {}
 void SetPolyFT4(POLY_FT4* p) {}
+void SetTile1(TILE_1* p) {}
+int32_t RotTransPers(SVECTOR* v0, int32_t* sxy, int32_t* p, int32_t* flag) { return 0; }
 int GetGraphType(void) { return 0; }
 u16 GetClut(int x, int y) { return 0; }
 void Battle_CommandGridIconStart(void) {}
-void Battle_CommandGridIconUpdate(void) {}
 void Battle_EndEffect_800ADF9C(void) {}
 u16 GetTPage(int a, int b, int c, int d) { return 0; }
 void GFX_AddPrim(u32 layer, u32 size) {}
@@ -771,9 +772,9 @@ def test_native_stat_calls(tmp_path: Path, host_psyq_headers: Path) -> None:
         _STAT_PROBE,
         host_psyq_headers,
         sources=[
-            _BATTLE15 / "battle_party_rescale.c",
-            _BATTLE15 / "battle_spell_effects.c",
-            "src/engine/party/character/char_stats_add.c",
+            _BATTLE15 / "battle_hit_results.c",
+            _BATTLE15 / "battle_item_effects.c",
+            "src/engine/party/character/char_ability_add.c",
         ],
         extra_flags=["-Werror"],
         std="gnu90",
@@ -1001,7 +1002,7 @@ def test_native_call_types(host_psyq_headers: Path) -> None:
         "src/engine/actor/task/actor_turn_random.c",
         "src/engine/area/map/area_scroll_route.c",
         "src/engine/state/mode/game_action_requests.c",
-        "src/engine/state/mode/game_world_map_request.c",
+        "src/engine/state/mode/game_action_requests.c",
         "src/engine/ui/message/ui_message_rows.c",
         "src/overlays/area/area052/13/area052_13.c",
         "src/overlays/area/area067/14/area067_14.c",
@@ -1012,7 +1013,7 @@ def test_native_call_types(host_psyq_headers: Path) -> None:
         "src/overlays/area/area170/13/area170_13.c",
         "src/overlays/area/area172/13/area172_13.c",
         "src/overlays/area/area193/13/area193_13.c",
-        "src/overlays/battle/battle/15/battle_range.c",
+        "src/overlays/battle/battle/15/battle_action_effect.c",
         "src/overlays/boss/boss028/16/boss028_16.c",
         "src/overlays/menu/start/08/menu_start.c",
         "src/overlays/scenario/scena08/00/scene_frame.c",

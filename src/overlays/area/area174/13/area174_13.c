@@ -1,5 +1,6 @@
 #include "area174_13.h"
 #include "overlays/area/area174/13/Actor_RunScriptRowStep.h"
+#include "overlays/area/area.h"
 
 #define AREA174_ENTRIES_COUNT                  2
 #define AREA174_EXITS_BYTES                    36
@@ -1320,3 +1321,6 @@ u8* g_AreaMyriaRoomPoseScripts[AREA174_MYRIA_ROOM_POSE_SCRIPTS_COUNT] = {
 /* D_801F6754 */
 s8 g_AreaMyriaRoomShakeOffsets[AREA174_MYRIA_ROOM_SHAKE_OFFSETS_BYTES] = {-1, 0, 1, 0, -1, 0, 1, 0,
                                                                           -1, 0, 1, 0, -1, 0, 1, 0};
+
+/* D_801F2C00 */
+const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(174);

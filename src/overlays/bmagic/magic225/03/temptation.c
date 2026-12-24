@@ -393,3 +393,12 @@ MATCH void BMagic_TemptationActorEnd(void) {
 
 /* func_801F0338 */
 #include "overlays/bmagic/shared/Actor_Clear.inc.c"
+
+/* D_801EEC00 */
+OverlayHeader g_BMagicModule = {0x1BD};
+
+/* D_801EEC04 */
+BMagicTemptationModeHandlers g_BMagicTemptationModeHandlers ALIGNED(4) = {
+    {(Callback)BMagic_TemptationInit, (Callback)BMagic_TemptationSpawnActors,
+     (Callback)BMagic_TemptationSpawnTargetEffects, (Callback)Effect_MarkDamagedOnZeroTick}
+};

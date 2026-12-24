@@ -1,4 +1,4 @@
-/* scena05: one object of the overlay link; its role is not known yet. */
+/* scena05: arena entry prompt and idle mode slot. */
 #include "scena05_00.h"
 #include "menu/save_data.h"
 

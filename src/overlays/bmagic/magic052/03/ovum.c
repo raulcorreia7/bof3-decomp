@@ -130,3 +130,7 @@ MATCH static void Effect_End(void) {
 static const BMagicOvumChildStepHandlers s_BMagicOvumChildStepHandlers = {
     {BMagic_OvumChildStart, BMagic_OvumChildPlay, Effect_End}
 };
+
+/* D_801EEC00 */
+MagicModule g_BMagicModule = {0x15D,
+                              {{(Callback)BMagic_OvumStart, (Callback)BMagic_OvumSpawn, (Callback)BMagic_OvumEnd}}};

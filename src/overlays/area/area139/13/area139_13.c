@@ -1,4 +1,5 @@
 #include "area139_13.h"
+#include "overlays/area/area.h"
 
 /* area139: the overlay's own code, ahead of the first recurring or proven edge. */
 
@@ -476,3 +477,6 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
 
 /* D_801F45E4 */
 u8 g_AreaFactoryOutsideCellTriggers[AREA139_CELL_TRIGGER_BYTES] = {90, 10, 1, 92, 62, 66, 7, 93};
+
+/* D_801F2C00 */
+const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(139);

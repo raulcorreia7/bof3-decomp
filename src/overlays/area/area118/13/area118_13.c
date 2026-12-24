@@ -1,6 +1,7 @@
 #include "area118_13.h"
 #include "hooks/viewport.h"
 #include "overlays/area/shared/Area_FindTriggerBox.h"
+#include "overlays/area/area.h"
 
 /* area118: the overlay's own code, ahead of the first recurring or proven edge. */
 
@@ -898,3 +899,6 @@ MATCH s32 Area_FactorySwitchHook(s32 x, s32 y) {
     AREA_TOGGLE_TRIGGER_SWITCH(x, y, g_AreaFactorySwitchTriggers, (g_AreaFactorySwitchTriggers + 1),
                                (g_AreaFactorySwitchTriggers + 2), (g_AreaFactorySwitchTriggers + 3));
 }
+
+/* D_801F2C00 */
+const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(118);

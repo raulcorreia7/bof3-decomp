@@ -2,6 +2,8 @@
 #include "hooks/viewport.h"
 #include "batl_ovr_00.h"
 
+const OverlayHeader g_EmiOverlayHeader = {0x143};
+
 static void Battle_DrawGameOverWipe(s32 x);
 
 static void Battle_DrawGameOverArt(s32 shade);

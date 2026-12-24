@@ -1,5 +1,6 @@
 /* area021: one source file; the bytes show no boundary inside this image. */
 #include "area021_13.h"
+#include "common.h"
 
 /* func_801F2C08 */
 MATCH void Area_DoNothing(void) {
@@ -57,3 +58,11 @@ MATCH void Area_AnswerSellHerb(void) {
     }
     g_UIMessageState.request = value;
 }
+
+/* Loader-verified payload id: 52 + area. */
+/* D_801F2C00 */
+u32 g_AreaModuleId = 73;
+
+/* Header strings and their alignment bytes. */
+/* D_801F2C04 */
+char g_AreaPriceFormat[AREA021_PRICE_FORMAT_BYTES] = "%d\0";
