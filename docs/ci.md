@@ -16,8 +16,8 @@ runners are only a fallback for untrusted fork pull requests.
 The self-hosted image already provides CMake, Ninja, ccache, `uv`/`uvx`, Python 3.12+, and
 dprint, with persistent caches. Workflows skip `astral-sh/setup-uv`,
 `dprint/check`, and ccache cache actions on `runner.environment == 'self-hosted'`, and use the
-preinstalled tools and persistent ccache instead. `HEAVY_JOBS=8` matches the runner's CPU and memory
-limits.
+preinstalled tools and persistent ccache instead. `HEAVY_JOBS=4` matches the current three-CPU
+quota on the Athena ephemeral runner.
 
 Toolchain downloads and the `~/.cache/bof3-cc` caches still use `actions/cache` so they survive
 on the ephemeral self-hosted workspace.
