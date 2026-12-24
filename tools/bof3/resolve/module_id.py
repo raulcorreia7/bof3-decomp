@@ -93,7 +93,13 @@ def extract_module_id(
         return None
     consts = _emi_constants(root)
     if base_symbol is not None:
+        accepted = (
+            (base_symbol, "s_BMagicModuleId")
+            if base_symbol == "g_BMagicModule"
+            else (base_symbol,)
+        )
         seen: set[Path] = set()
+        saw_c_file = False
         for _, kind, name in rows:
             if kind == "bin":
                 continue
@@ -101,13 +107,18 @@ def extract_module_id(
             if cpath in seen or not cpath.is_file():
                 continue
             seen.add(cpath)
+            saw_c_file = True
             for m in _FIRST_DATA_DEF.finditer(_read_stripped_c(cpath)):
                 typ, sym, init = m.group(1), m.group(2), m.group(3)
-                if typ in _NON_DATA_KEYWORDS or sym != base_symbol:
+                if typ in _NON_DATA_KEYWORDS or sym not in accepted:
                     continue
                 val = _parse_init_value(typ, init, consts)
                 if val is not None:
                     return val
+        if saw_c_file:
+            raise ValueError(
+                f"module_id: base_symbol {base_symbol!r} not found in {src_dir}"
+            )
     _, kind0, name0 = rows[0]
     if kind0 == "bin":
         return None
