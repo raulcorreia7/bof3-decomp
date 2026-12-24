@@ -605,10 +605,9 @@ MATCH void Area_ContestPhaseReached(void) {
     SYS_ClearFlag(g_SaveData.scene_event_flags, 0x41);
     if (g_ScenarioState.scenario_id == SCENARIO_JUNK_TOWN) {
         SYS_SetFlag(g_SaveData.scene_event_flags - 0x50, 0);
-        actor_id                          = &g_Area075Contest.f.foreman_actor;
-        g_Actors[*actor_id].script_index  = 4;
-        g_Actors[*actor_id].script_cursor = 0;
-        FAKE_BARRIER(); /* FAKE: keeps the second actor's id load below the first actor's halfword store. */
+        actor_id                                                 = &g_Area075Contest.f.foreman_actor;
+        g_Actors[*actor_id].script_index                         = 4;
+        g_Actors[*actor_id].script_cursor                        = 0;
         g_Actors[g_Area075Contest.f.partner_actor].script_index  = 5;
         g_Actors[g_Area075Contest.f.partner_actor].script_cursor = 0;
         g_SaveData.scene_event.mode                              = 0;

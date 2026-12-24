@@ -7,7 +7,7 @@ segments:
     align: 4
     section_order: [.rodata, .text, .data, .bss]
     subsegments:
-      - [0x0, .rodata, overlay_header]
+      - [0x0, .rodata, area165_13]
       - [0x4, c, area165_13]
       - [0x994, .data, payload]
   - [0xAB4]

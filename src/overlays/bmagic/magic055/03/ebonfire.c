@@ -68,3 +68,11 @@ MATCH static void BMagic_RingBandDraw(void) {
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
 #include "overlays/bmagic/shared/BMagic_RingDraw.inc.c"
+
+/* D_801EEC00 */
+OverlayHeader g_BMagicModule = {0x160};
+
+/* D_801EEC04 */
+BMagicRingModeHandlers g_BMagicRingModeHandlers ALIGNED(4) = {
+    {(Callback)BMagic_RingStart, (Callback)BMagic_RingExpand, (Callback)BMagic_RingEnd}
+};

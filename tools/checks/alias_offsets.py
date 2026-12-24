@@ -82,8 +82,9 @@ class AliasSpec(NamedTuple):
     expr: str
 
 
-def _symbol_addresses(root: Path) -> dict[str, int]:
-    tables = load(root)
+def _symbol_addresses(root: Path, *, tables: dict | None = None) -> dict[str, int]:
+    if tables is None:
+        tables = load(root)
     addr_of: dict[str, int] = {}
     for img in ("exe/slus_004_22", "emi/etc/game/00"):
         for e in tables.get(img, ()):
@@ -197,12 +198,32 @@ def _parse_mips_imm(body: str) -> int | None:
     return None
 
 
-def check_aliases(
+def _load_source_files(root: Path) -> list[tuple[str, str]]:
+    """Read every non-psyq .c/.h file under include/ and src/ once, sorted by path."""
+    files: list[tuple[str, str]] = []
+    for base in (root / "include", root / "src"):
+        if not base.is_dir():
+            continue
+        for path in sorted(base.rglob("*")):
+            if path.suffix not in (".c", ".h") or not path.is_file():
+                continue
+            if "psyq" in path.parts:
+                continue
+            files.append(
+                (
+                    path.relative_to(root).as_posix(),
+                    path.read_text(encoding="utf-8", errors="replace"),
+                )
+            )
+    return files
+
+
+def _build_alias_probe_source(
     root: Path,
     aliases: list[AliasSpec],
     extra_defines: list[str] = (),  # type: ignore[assignment]
-) -> list[str]:
-    """Compile the 32-bit offset probe and return one error string per mismatch."""
+    tables: dict | None = None,
+) -> str:
     lines = [
         '#include "engine/slus/slus.h"',
         '#include "engine/game/00/data.h"',
@@ -212,7 +233,8 @@ def check_aliases(
     ]
     # Some save fields have no host alias macro. Check the actual member extent
     # even when the symbol row already supplied both a type and a size.
-    tables = load(root)
+    if tables is None:
+        tables = load(root)
     save = next(e for e in tables["exe/slus_004_22"] if e.name == "g_SaveData")
     for rows in tables.values():
         for entry in rows:
@@ -236,39 +258,56 @@ def check_aliases(
         lines.append(
             f"long alias_off_{i}(void) {{ return {rhs} - (const char*)&({spec.owner}); }}"
         )
+    return "\n".join(lines) + "\n"
+
+
+def _spawn_alias_probe(
+    root: Path,
+    aliases: list[AliasSpec],
+    extra_defines: list[str] = (),  # type: ignore[assignment]
+    tables: dict | None = None,
+) -> tuple[subprocess.Popen[str], Path]:
+    src = _build_alias_probe_source(root, aliases, extra_defines, tables=tables)
     with tempfile.NamedTemporaryFile(
         "w", suffix=".c", encoding="utf-8", delete=False
     ) as tf:
-        tf.write("\n".join(lines) + "\n")
+        tf.write(src)
         cpath = Path(tf.name)
+    proc = subprocess.Popen(
+        [
+            CLANG,
+            "--target=mipsel-unknown-elf",
+            "-DPSX_ABI=1",
+            "-DLANGUAGE_C",
+            "-DTARGET_PSX=0",
+            "-Wno-everything",
+            "-O2",
+            "-S",
+            "-o",
+            "-",
+            f"-I{root / 'include'}",
+            f"-I{root / 'src'}",
+            "-isystem",
+            str(root / "include/platform/psx/psyq"),
+            str(cpath),
+        ],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+    )
+    return proc, cpath
+
+
+def _finish_alias_probe(
+    proc: subprocess.Popen[str], cpath: Path, aliases: list[AliasSpec]
+) -> list[str]:
     try:
-        run = subprocess.run(
-            [
-                CLANG,
-                "--target=mipsel-unknown-elf",
-                "-DPSX_ABI=1",
-                "-DLANGUAGE_C",
-                "-DTARGET_PSX=0",
-                "-Wno-everything",
-                "-O2",
-                "-S",
-                "-o",
-                "-",
-                f"-I{root / 'include'}",
-                f"-I{root / 'src'}",
-                "-isystem",
-                str(root / "include/platform/psx/psyq"),
-                str(cpath),
-            ],
-            capture_output=True,
-            text=True,
-            check=False,
-        )
+        stdout, stderr = proc.communicate()
     finally:
         cpath.unlink(missing_ok=True)
-    if run.returncode != 0:
-        return [f"alias-offsets: probe compile failed:\n{run.stderr.strip()}"]
-    asm = run.stdout
+    if proc.returncode != 0:
+        return [f"alias-offsets: probe compile failed:\n{stderr.strip()}"]
+    asm = stdout
     errors: list[str] = []
     for i, spec in enumerate(aliases):
         m = re.search(rf"alias_off_{i}:[^\n]*\n(.*?)\.end\s+alias_off_{i}", asm, re.S)
@@ -289,9 +328,24 @@ def check_aliases(
     return errors
 
 
-def check_no_standalone_arena_globals(root: Path) -> list[str]:
+def check_aliases(
+    root: Path,
+    aliases: list[AliasSpec],
+    extra_defines: list[str] = (),  # type: ignore[assignment]
+    *,
+    tables: dict | None = None,
+) -> list[str]:
+    """Compile the 32-bit offset probe and return one error string per mismatch."""
+    proc, cpath = _spawn_alias_probe(root, aliases, extra_defines, tables=tables)
+    return _finish_alias_probe(proc, cpath, aliases)
+
+
+def check_no_standalone_arena_globals(
+    root: Path, *, tables: dict | None = None
+) -> list[str]:
     """Fail if any native image has a non-alias data row inside a fixed PS1 scratchpad/DMA arena."""
-    tables = load(root)
+    if tables is None:
+        tables = load(root)
     images = native_images(root, sorted({img for img, _, _ in unit_rows(root)}))
     errors: list[str] = []
     for image in images:
@@ -306,21 +360,35 @@ def check_no_standalone_arena_globals(root: Path) -> list[str]:
     return errors
 
 
-def check_no_pad_alias_macros(root: Path) -> list[str]:
+def check_no_pad_alias_macros(
+    root: Path, *, source_files: list[tuple[str, str]] | None = None
+) -> list[str]:
     """Fail if any #define in include/ aliases a struct pad_* member (e.g. &obj.pad_2F)."""
     errors: list[str] = []
-    inc = root / "include"
-    if not inc.is_dir():
-        return errors
-    for path in sorted(inc.rglob("*.h")):
-        text = path.read_text(encoding="utf-8", errors="replace")
+    if source_files is None:
+        inc = root / "include"
+        if not inc.is_dir():
+            return errors
+        source_files = [
+            (
+                path.relative_to(root).as_posix(),
+                path.read_text(encoding="utf-8", errors="replace"),
+            )
+            for path in sorted(inc.rglob("*.h"))
+        ]
+    for rel, text in source_files:
+        if not rel.startswith("include/") or not rel.endswith(".h"):
+            continue
+        if "pad_" not in text or "define" not in text:
+            continue
         for lineno, line in enumerate(text.splitlines(), 1):
+            if "pad_" not in line or "define" not in line:
+                continue
             m = MACRO_RE.match(line)
             if not m:
                 continue
             name, body = m[1], re.sub(r"/\*.*?\*/", "", m[3])
             if pm := PAD_MEMBER_RE.search(body):
-                rel = path.relative_to(root).as_posix()
                 errors.append(
                     f"{rel}:{lineno}: macro {name} references padding field '{pm[0]}' "
                     "(recover a properly sized typed field instead of aliasing pad_*)"
@@ -332,25 +400,25 @@ def _is_legal_psx_mem_addr(addr: int) -> bool:
     return any(lo <= addr < hi for lo, hi in LEGAL_PSX_MEM_RANGES)
 
 
-def _collect_psx_addr_constants(root: Path) -> dict[str, set[int]]:
+def _collect_psx_addr_constants(
+    root: Path, *, source_files: list[tuple[str, str]] | None = None
+) -> dict[str, set[int]]:
     """Collect constant macro definitions resolving to PS1 0x80xxxxxx / scratchpad addresses."""
     consts: dict[str, set[int]] = {}
     aliases: list[tuple[str, str]] = []
-    for base in (root / "include", root / "src"):
-        if not base.is_dir():
+    files = source_files if source_files is not None else _load_source_files(root)
+    for _, text in files:
+        if "define" not in text:
             continue
-        for path in sorted(base.rglob("*")):
-            if path.suffix not in (".c", ".h") or not path.is_file():
+        for line in text.splitlines():
+            if "define" not in line:
                 continue
-            if "psyq" in path.parts:
-                continue
-            for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
-                if m := CONST_DEF_RE.match(line):
-                    val = int(re.sub(r"[uUlL]+$", "", m[2]), 0)
-                    if val >= 0x80000000 or (0x1F800000 <= val < 0x1F800400):
-                        consts.setdefault(m[1], set()).add(val)
-                elif am := ALIAS_DEF_RE.match(line):
-                    aliases.append((am[1], am[2]))
+            if m := CONST_DEF_RE.match(line):
+                val = int(re.sub(r"[uUlL]+$", "", m[2]), 0)
+                if val >= 0x80000000 or (0x1F800000 <= val < 0x1F800400):
+                    consts.setdefault(m[1], set()).add(val)
+            elif am := ALIAS_DEF_RE.match(line):
+                aliases.append((am[1], am[2]))
     for _ in range(4):
         changed = False
         for dst, src in aliases:
@@ -364,50 +432,61 @@ def _collect_psx_addr_constants(root: Path) -> dict[str, set[int]]:
     return consts
 
 
-def _host_lines(root: Path):
+def _host_lines(
+    root: Path,
+    *,
+    source_files: list[tuple[str, str]] | None = None,
+    need_any: tuple[str, ...] = (),
+):
     """Yield (rel, lineno, raw_line, line) for every game source line active under TARGET_PSX==0.
 
     ``line`` has its one-line comments removed; preprocessor directives are not yielded.
     """
-    for base in (root / "include", root / "src"):
-        if not base.is_dir():
+    files = source_files if source_files is not None else _load_source_files(root)
+    for rel, text in files:
+        if need_any and not any(tok in text for tok in need_any):
             continue
-        for path in sorted(base.rglob("*")):
-            if path.suffix not in (".c", ".h") or not path.is_file():
+        # Track nested #if blocks; stack entries are True while inside a TARGET_PSX==1-only branch.
+        psx_stack: list[bool] = []
+        has_block_comment = "/*" in text
+        for lineno, raw_line in enumerate(text.splitlines(), 1):
+            line = (
+                re.sub(r"/\*.*?\*/", "", raw_line)
+                if has_block_comment and "/*" in raw_line
+                else raw_line
+            )
+            if "#" in line and (dm := PP_DIR_RE.match(line)):
+                kw, rest = dm[1], dm[2]
+                if kw == "if":
+                    psx_stack.append(bool(PSX_ONLY_COND_RE.match(rest)))
+                elif kw in ("ifdef", "ifndef"):
+                    psx_stack.append(False)
+                elif kw == "else":
+                    if psx_stack:
+                        psx_stack[-1] = False
+                elif kw == "elif":
+                    if psx_stack:
+                        psx_stack[-1] = bool(PSX_ONLY_COND_RE.match(rest))
+                elif kw == "endif":
+                    if psx_stack:
+                        psx_stack.pop()
                 continue
-            if "psyq" in path.parts:
+            if any(psx_stack):
                 continue
-            text = path.read_text(encoding="utf-8", errors="replace")
-            # Track nested #if blocks; stack entries are True while inside a TARGET_PSX==1-only branch.
-            psx_stack: list[bool] = []
-            for lineno, raw_line in enumerate(text.splitlines(), 1):
-                line = re.sub(r"/\*.*?\*/", "", raw_line)
-                if dm := PP_DIR_RE.match(line):
-                    kw, rest = dm[1], dm[2]
-                    if kw == "if":
-                        psx_stack.append(bool(PSX_ONLY_COND_RE.match(rest)))
-                    elif kw in ("ifdef", "ifndef"):
-                        psx_stack.append(False)
-                    elif kw == "else":
-                        if psx_stack:
-                            psx_stack[-1] = False
-                    elif kw == "elif":
-                        if psx_stack:
-                            psx_stack[-1] = bool(PSX_ONLY_COND_RE.match(rest))
-                    elif kw == "endif":
-                        if psx_stack:
-                            psx_stack.pop()
-                    continue
-                if any(psx_stack):
-                    continue
-                yield path.relative_to(root).as_posix(), lineno, raw_line, line
+            yield rel, lineno, raw_line, line
 
 
-def check_no_resident_mem_addr(root: Path) -> list[str]:
+def check_no_resident_mem_addr(
+    root: Path, *, source_files: list[tuple[str, str]] | None = None
+) -> list[str]:
     """Fail if any MEM/MEM_PTR/PSX_ADDR active under TARGET_PSX==0 targets resident data/BSS."""
-    consts = _collect_psx_addr_constants(root)
+    consts = _collect_psx_addr_constants(root, source_files=source_files)
     errors: list[str] = []
-    for rel, lineno, _, line in _host_lines(root):
+    for rel, lineno, _, line in _host_lines(
+        root, source_files=source_files, need_any=("MEM(", "MEM_PTR(", "PSX_ADDR(")
+    ):
+        if "MEM" not in line and "PSX_ADDR" not in line:
+            continue
         stripped = line.lstrip()
         if stripped.startswith(
             ("#define MEM(", "#define MEM_PTR(", "#define PSX_ADDR(")
@@ -435,7 +514,12 @@ def check_no_resident_mem_addr(root: Path) -> list[str]:
     return errors
 
 
-def check_no_arena_externs(root: Path) -> list[str]:
+def check_no_arena_externs(
+    root: Path,
+    *,
+    tables: dict | None = None,
+    source_files: list[tuple[str, str]] | None = None,
+) -> list[str]:
     """Fail if an extern active under TARGET_PSX==0 names an address in a fixed arena or the save image.
 
     No image defines such an object, so the host link has nothing to bind it to; the code must reach the
@@ -444,25 +528,35 @@ def check_no_arena_externs(root: Path) -> list[str]:
     image defines (a non-alias data row covering the address, or a file-scope definition in a .c unit) is that
     image's own object, so it passes.
     """
+    if tables is None:
+        tables = load(root)
+    files = source_files if source_files is not None else _load_source_files(root)
     owned: set[str] = set()
     spans: list[tuple[int, int]] = []
     row_addr: dict[str, int] = {}
-    for rows in load(root).values():
+    for rows in tables.values():
         for e in rows:
             row_addr.setdefault(e.name, e.addr)
             if not e.alias and not e.field:
                 owned.add(e.name)
                 if e.type != "func":
                     spans.append((e.addr, e.addr + max(e.size, 1)))
-    for path in sorted((root / "src").rglob("*.c")):
-        for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+    for rel, text in files:
+        if not rel.startswith("src/") or not rel.endswith(".c"):
+            continue
+        for line in text.splitlines():
             if dm := DEFINITION_RE.match(line):
                 owned.add(dm[1])
     errors: list[str] = []
     crumb: int | None = None
-    for rel, lineno, raw_line, line in _host_lines(root):
-        if cm := CRUMB_RE.match(raw_line):
+    for rel, lineno, raw_line, line in _host_lines(
+        root, source_files=files, need_any=("extern",)
+    ):
+        if "D_" in raw_line and (cm := CRUMB_RE.match(raw_line)):
             crumb = int(cm[1], 16)
+            continue
+        if "extern" not in line:
+            crumb = None
             continue
         em = EXTERN_RE.match(line)
         here, crumb = crumb, None
@@ -501,15 +595,21 @@ def main() -> int:
     if not alias_headers:
         print("alias-offsets: no include/match/bss_aliases.h or include/match/match.h")
         return 0
-    addr_of = _symbol_addresses(ROOT)
+    tables = load(ROOT)
+    addr_of = _symbol_addresses(ROOT, tables=tables)
     aliases: list[AliasSpec] = []
     for path in alias_headers:
         aliases.extend(parse_aliases(path.read_text(encoding="utf-8"), addr_of))
-    errors = check_aliases(ROOT, aliases) if aliases else []
-    errors.extend(check_no_standalone_arena_globals(ROOT))
-    errors.extend(check_no_pad_alias_macros(ROOT))
-    errors.extend(check_no_resident_mem_addr(ROOT))
-    errors.extend(check_no_arena_externs(ROOT))
+    probe = _spawn_alias_probe(ROOT, aliases, tables=tables) if aliases else None
+    source_files = _load_source_files(ROOT)
+    errors = check_no_standalone_arena_globals(ROOT, tables=tables)
+    errors.extend(check_no_pad_alias_macros(ROOT, source_files=source_files))
+    errors.extend(check_no_resident_mem_addr(ROOT, source_files=source_files))
+    errors.extend(
+        check_no_arena_externs(ROOT, tables=tables, source_files=source_files)
+    )
+    if probe is not None:
+        errors = _finish_alias_probe(probe[0], probe[1], aliases) + errors
     if errors:
         for err in errors:
             print(f"alias-offsets: {err}", file=sys.stderr)

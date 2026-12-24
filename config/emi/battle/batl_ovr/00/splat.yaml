@@ -6,7 +6,7 @@ segments:
     vram: 0x801EEC00
     align: 4
     subsegments:
-      - [0x0, .rodata, overlay_header]
+      - [0x0, .rodata, battle_game_over]
   - name: main
     type: code
     start: 0x4

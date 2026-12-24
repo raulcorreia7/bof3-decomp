@@ -180,3 +180,10 @@ MATCH static void BMagic_UtmostAttackSpawnStreaks(void) {
         }
     }
 }
+
+static EMIModuleId                                 s_BMagicModuleId = 0x195;
+/* D_801EEC04 */
+BMagicCastStepHandlers g_BMagicOverlayModeHandlers ALIGNED(4)       = {
+    {(Callback)BMagic_UtmostAttackStart, (Callback)BMagic_UtmostAttackWaitCaster, (Callback)BMagic_UtmostAttackStream,
+     (Callback)BMagic_UtmostAttackEnd}
+};

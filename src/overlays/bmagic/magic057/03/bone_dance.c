@@ -393,3 +393,7 @@ static const BMagicBoneDanceStepHandlers s_BMagicBoneDanceShakeStepHandlers = {
 static const BMagicBoneDanceStepHandlers s_BMagicBoneDanceGroundStepHandlers = {
     {BMagic_BoneDanceGroundStart, BMagic_BoneDanceGroundFollow, Effect_End}
 };
+
+/* D_801EEC00 */
+MagicModule g_BMagicModule = {
+    0x162, {{(Callback)BMagic_BoneDanceInit, (Callback)BMagic_BoneDanceTaskUpdate, (Callback)BMagic_BoneDanceEnd}}};

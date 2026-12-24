@@ -600,3 +600,10 @@ MATCH static s32 BMagic_QuakeSampleWave(s32 x, s32 y) {
         return -(g_BMagicQuakePrevWaveHeight[(row >> 1) + 1][(col >> 1) + 1] << 20) >> 16;
     }
 }
+
+static EMIModuleId                                 s_BMagicModuleId = 0x188;
+/* D_801EEC04 */
+BMagicCastStepHandlers g_BMagicOverlayModeHandlers ALIGNED(4)       = {
+    {(Callback)BMagic_QuakeStart, (Callback)BMagic_QuakeRumble, (Callback)BMagic_QuakeHeave,
+     (Callback)BMagic_QuakeEnd}
+};

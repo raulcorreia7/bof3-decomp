@@ -1,5 +1,6 @@
 /* area136: one source file; the bytes show no boundary inside this image. */
 #include "area136_13.h"
+#include "common.h"
 
 /* func_801F2C3C */
 MATCH void Area_BoostAnswerEvent0(void) {
@@ -162,3 +163,7 @@ MATCH void Area_BoostCounterUpdateCellScript(void) {
         g_PartyActors[0].script_index = 4;
     }
 }
+
+/* Loader-verified payload id: 52 + area. */
+/* D_801F2C00 */
+u32 g_AreaModuleId = 188;

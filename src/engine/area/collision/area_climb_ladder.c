@@ -1,5 +1,6 @@
 /* The climb mount and dismount steps of the ladder climb. */
 #include "engine/game/00/game_00.h"
+#include "shared/etc.h"
 #include "hooks/mods.h"
 
 /* func_801B32D0 */

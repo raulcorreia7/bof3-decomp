@@ -7,6 +7,7 @@
 #include "overlays/area/shared/Fishing_ShowLocation.inc.c"
 
 #include "overlays/area/shared/Area_ShowWorldMapSpot.inc.c"
+#include "overlays/area/area.h"
 
 /* func_801F2C6C */
 MATCH void Area_ShowWorldMapSpot(void) {
@@ -118,3 +119,6 @@ MATCH void Area_StartCellActor(void) {
 #include "overlays/area/shared/Area_StepStreamSetDrawMode.inc.c"
 
 #include "overlays/area/shared/Area_WorldMapUpdateClouds.inc.c"
+
+/* D_801F2C00 */
+const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(87);

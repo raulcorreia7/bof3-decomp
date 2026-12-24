@@ -1,5 +1,6 @@
 /* area092: one source file; the bytes show no boundary inside this image. */
 #include "area092_13.h"
+#include "common.h"
 
 /* func_801F2C1C */
 MATCH void Area_AnswerSetScenarioStep(void) {
@@ -150,3 +151,7 @@ MATCH void Area_BeydSpawnType1AtMember2(void){ACTOR_SEED_PARTY_SLOT(2, g_AreaBey
 MATCH void Area_BeydPlayBGM3D(void) {
     SND_BGMPlay(0x3D, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
 }
+
+/* Loader-verified payload id: 52 + area. */
+/* D_801F2C00 */
+u32 g_AreaModuleId = 144;

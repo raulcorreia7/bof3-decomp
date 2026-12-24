@@ -1,5 +1,6 @@
 /* scena15: scene modes. */
 #include "scena15_00.h"
+#include "area/effects.h"
 
 static void Scene_GlowFollow(void);
 #include "menu/save_data.h"

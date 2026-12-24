@@ -5,6 +5,7 @@
 #include "overlays/area/shared/Area_UpdateEvent.inc.c"
 
 #include "overlays/area/shared/Area_StartEntryCell.inc.c"
+#include "overlays/area/area.h"
 
 /* func_801F2C48 */
 MATCH void Area_SampleDoorStart(void) {
@@ -28,3 +29,6 @@ MATCH void Area_SampleDoorStart(void) {
 
 /* func_801F30D4 */
 #include "overlays/area/shared/Area_UpdateFloorQuad.inc.c"
+
+/* D_801F2C00 */
+const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(162);

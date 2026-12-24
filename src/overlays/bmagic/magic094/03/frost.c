@@ -1,5 +1,5 @@
 /* magic094: one source file; the bytes show no boundary inside this image. */
-#include "magic094_03.h"
+#include "overlays/bmagic/bmagic.h"
 
 #define BMAGIC_FROST_RING_TASK_MODE_COUNT 4
 
