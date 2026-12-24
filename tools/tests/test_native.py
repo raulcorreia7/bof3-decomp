@@ -1400,11 +1400,16 @@ def test_bundle_helpers_isolate_assert_size_and_guarded_headers(tmp_path) -> Non
     assert _archive_group_key("emi/etc/start/08") == "etc"
     assert _archive_group_key("emi/world01/area020/13") == "world01"
 
-    epilogue = _undef_epilogue(["g_Foo", "g_Bar"], {"LOCAL_M", "GUARD_H"})
-    assert "#undef PSX_ADDR\n" in epilogue
+    epilogue = _undef_epilogue(
+        ["g_Foo", "g_Bar"],
+        {"LOCAL_M", "GUARD_H"},
+    )
     assert "#undef g_Foo\n" in epilogue
+    assert "#undef g_Bar\n" in epilogue
     assert "#undef LOCAL_M\n" in epilogue
     assert "GUARD_H" not in epilogue
+    for protected in ("PSX_ADDR", "HOOK_FRAME_BOUNDARY", "HOOK_LOGO_MOVIE"):
+        assert f"#undef {protected}" not in epilogue
 
     # Unguarded static header included by data.c must block folding.
     bad_hdr = tmp_path / "static_helper.h"
@@ -1476,3 +1481,162 @@ def test_bundle_helpers_isolate_assert_size_and_guarded_headers(tmp_path) -> Non
     # a1 and a2 share identical prefix mapping and merge; a3 differs and stays separate.
     assert len(res) == 2
     assert any(str(r["rel"]).startswith("_archive/") for r in res)
+
+
+def test_archive_bundle_preserves_host_prelude_macros(tmp_path) -> None:
+    """Bundled multi-image TUs include native_preamble.h once and preserve arbitrary prelude macros."""
+    import subprocess
+    from pathlib import Path
+
+    from build.native import (
+        _NATIVE_HOOK_PREAMBLE,
+        _build_archive_bundles,
+        _unit_bundle_hazards,
+        flat,
+    )
+
+    out = tmp_path / "out"
+    out.mkdir()
+    (out / "native_preamble.h").write_text(
+        "/* TU-scoped host hook fallbacks. */\n" + _NATIVE_HOOK_PREAMBLE,
+        encoding="utf-8",
+    )
+    for img in ("emi/world01/area001/13", "emi/world01/area002/13"):
+        d = out / flat(img)
+        d.mkdir(parents=True)
+        (d / "prefix.h").write_text(
+            f"#define g_Local g_Local__{flat(img)}\n",
+            encoding="utf-8",
+        )
+    d1 = tmp_path / "d1"
+    d2 = tmp_path / "d2"
+    d1.mkdir()
+    d2.mkdir()
+    u1 = d1 / "u1.c"
+    u2 = d2 / "u2.c"
+    u1.write_text(
+        "#ifndef CUSTOM_PORT_HOOK\n"
+        "#define CUSTOM_PORT_HOOK() 0\n"
+        "#endif\n"
+        "#define LOCAL_UNIT_A 1\n",
+        encoding="utf-8",
+    )
+    u2.write_text(
+        "#ifndef CUSTOM_PORT_HOOK\n"
+        "#define CUSTOM_PORT_HOOK() 0\n"
+        "#endif\n"
+        "#define LOCAL_UNIT_B 2\n",
+        encoding="utf-8",
+    )
+    _, _, _, m1, _ = _unit_bundle_hazards(tmp_path, u1, None)
+    _, _, _, m2, _ = _unit_bundle_hazards(tmp_path, u2, None)
+    assert "CUSTOM_PORT_HOOK" not in m1
+    assert "CUSTOM_PORT_HOOK" not in m2
+    assert "LOCAL_UNIT_A" in m1
+    assert "LOCAL_UNIT_B" in m2
+
+    def _rec(
+        img: str,
+        src: Path,
+        unit_dir: Path,
+        fn: str,
+        addr: str,
+        macros: frozenset[str],
+    ) -> dict[str, object]:
+        return {
+            "image": img,
+            "path": out / f"{flat(img)}.c",
+            "rel": f"{flat(img)}.c",
+            "batch": [
+                {
+                    "source": src.relative_to(tmp_path).as_posix(),
+                    "body": (
+                        f"void* {fn}(void) {{\n"
+                        "    HOOK_FRAME_BOUNDARY();\n"
+                        "    (void)HOOK_LOGO_MOVIE();\n"
+                        "    (void)CUSTOM_PORT_HOOK();\n"
+                        f"    return PSX_ADDR({addr});\n"
+                        "}\n"
+                    ),
+                    "need_slots": False,
+                    "statics": frozenset(),
+                    "macros": macros,
+                    "typedefs": frozenset(),
+                    "tags": frozenset(),
+                    "unit_dir": unit_dir.as_posix(),
+                }
+            ],
+            "unit_dirs": unit_dir.as_posix(),
+            "member_rels": src.name,
+            "skip_pch": False,
+        }
+
+    records = [
+        _rec("emi/world01/area001/13", u1, d1, "img_one_call", "0x80010000u", m1),
+        _rec("emi/world01/area002/13", u2, d2, "img_two_call", "0x80020000u", m2),
+    ]
+    spelled = {
+        "emi/world01/area001/13": {"g_Local": "g_Local__1"},
+        "emi/world01/area002/13": {"g_Local": "g_Local__2"},
+    }
+    bundled = _build_archive_bundles(tmp_path, out, records, spelled, set())
+    assert len(bundled) == 1
+    bundle_c = Path(str(bundled[0]["path"]))
+    text = bundle_c.read_text(encoding="utf-8")
+    assert text.count('#include "native_preamble.h"') == 1
+    assert "#undef PSX_ADDR" not in text
+    assert "#undef HOOK_FRAME_BOUNDARY" not in text
+    assert "#undef HOOK_LOGO_MOVIE" not in text
+    assert "#undef CUSTOM_PORT_HOOK" not in text
+    assert "#undef LOCAL_UNIT_A" in text
+    assert "#undef LOCAL_UNIT_B" in text
+
+    prelude = tmp_path / "port_prelude.h"
+    prelude.write_text(
+        "extern void* custom_host_ptr(unsigned int addr);\n"
+        "extern void custom_frame_boundary(void);\n"
+        "extern int custom_logo_movie(void);\n"
+        "extern int custom_port_hook(void);\n"
+        "#define PSX_ADDR(addr) custom_host_ptr((unsigned int)(addr))\n"
+        "#define HOOK_FRAME_BOUNDARY() custom_frame_boundary()\n"
+        "#define HOOK_LOGO_MOVIE() custom_logo_movie()\n"
+        "#define CUSTOM_PORT_HOOK() custom_port_hook()\n",
+        encoding="utf-8",
+    )
+    obj = tmp_path / "bundle.o"
+    subprocess.run(
+        [
+            "cc",
+            "-std=gnu90",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            f"-I{out}",
+            "-include",
+            str(prelude),
+            "-c",
+            str(bundle_c),
+            "-o",
+            str(obj),
+        ],
+        check=True,
+    )
+    nm = subprocess.run(
+        ["nm", "-u", str(obj)], capture_output=True, text=True, check=True
+    )
+    undefs = {
+        line.strip().split()[-1] for line in nm.stdout.splitlines() if line.strip()
+    }
+    for forbidden in (
+        "native_psx_addr",
+        "native_on_frame_boundary",
+        "native_play_logo_movie",
+    ):
+        assert forbidden not in undefs
+    for required in (
+        "custom_host_ptr",
+        "custom_frame_boundary",
+        "custom_logo_movie",
+        "custom_port_hook",
+    ):
+        assert required in undefs
