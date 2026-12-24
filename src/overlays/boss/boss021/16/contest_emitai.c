@@ -109,6 +109,11 @@ MATCH static void Boss_EndBattle(void) {
 
     Battle_ShowActorEntry(0);
     work = (u8*)Battle_FindActorEntry(0);
+    Seam_OnNull(work, {
+        Battle_ClearActorEntry(1);
+        Battle_ClearActorEntry(2);
+        return;
+    });
     SELF_SET(work);
     work[0x2A] = 0;
     Script_Select(4);

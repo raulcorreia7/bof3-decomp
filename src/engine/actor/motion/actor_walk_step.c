@@ -26,7 +26,9 @@ MATCH u8 Actor_StepWalk(void) {
     } else {
         SELF(Actor)->timer = 16;
     }
-    divisor            = g_RouteSpeedScale[g_Game.current->u.field.counter.unsigned_value];
+    Seam_ReturnValueIfOutOfBounds(g_Game.current->u.field.counter.unsigned_value, ROUTE_SPEED_SCALE_COUNT, 0);
+    divisor = g_RouteSpeedScale[g_Game.current->u.field.counter.unsigned_value];
+    PORT(if (divisor == 0) { divisor = 1; })
     SELF(Actor)->timer = (u8)(SELF(Actor)->timer / (u32)(divisor & BYTE_MASK));
     if (SELF(Actor)->voice_flags.scene_flag == 0) {
         g_ScratchPad.cells.words[2] =

@@ -25,10 +25,12 @@ MATCH static void Boss_SpawnDiveEffect(void) {
     Battler* dest;
     Battler* src;
 
-    slot  = Battle_AllocEffect(BATTLE_EFFECT_MODE_BOSS, 6);
+    slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_BOSS, 6);
+    Seam_ReturnIfOutOfBounds(slot & BYTE_MASK, BATTLE_EFFECT_COUNT);
     dest  = (Battler*)&g_BattleEffects[slot & BYTE_MASK];
     enemy = g_Battle.active_battler;
     enemy -= 3;
+    Seam_ReturnIfOutOfBounds(enemy, BATTLE_ENEMY_SLOT_COUNT);
     src                                            = (Battler*)&g_BattleEnemyBattlers[enemy];
     *dest                                          = *src;
     g_BattleEffects[slot & BYTE_MASK].slot_mode    = 3;
@@ -91,7 +93,14 @@ MATCH static void Boss_EndFleeAnim(void) {
     s32 index;
 
     Script_AnimStepOnce();
-    index  = (u8)Battle_FindActorByEntry(0);
+    index = (u8)Battle_FindActorByEntry(0);
+    Seam_OnOutOfBounds(index, ACTOR_COUNT + PARTY_ACTOR_COUNT, {
+        Battle_ClearSlotPending(SELF(Actor)->vars[2]);
+        g_Battle.outcome.result |= BATTLE_RESULT_VICTORY;
+        g_Battle.outcome.reward_exp += g_BattleCurrentEnemy->exp;
+        Battle_ClearActor();
+        return;
+    });
     record = &g_Actors[index].interaction_flags;
     if (!Actor_DispatchMovement(record, 0, -0xE, 0x40, -0x400, 0xFF, 0)) {
         Battle_ClearSlotPending(SELF(Actor)->vars[2]);

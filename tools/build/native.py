@@ -1086,7 +1086,17 @@ def world(
         rows = layout_rows(doc)
         ranges[image] = (rows[0][0], rows[-1][0])
         disc_ids[image] = manifests[image].disc_id or ""
-        module_ids[image] = extract_module_id(root, doc["options"]["src_path"], rows)
+        base_sym = next(
+            (
+                e.name
+                for e in tables.get(image, ())
+                if not e.alias and e.addr == rows[0][0] and e.type != "func"
+            ),
+            None,
+        )
+        module_ids[image] = extract_module_id(
+            root, doc["options"]["src_path"], rows, base_symbol=base_sym
+        )
         emi_slots[image] = _parse_emi_disc_id(disc_ids[image], slot_by_path)
         for copy in manifests[image].copies:
             pair = _parse_emi_disc_id(copy.disc_id, slot_by_path)
@@ -1920,6 +1930,12 @@ def _unit_guarded_header_files(root: Path, src_path: Path) -> frozenset[Path]:
 
 
 @functools.cache
+def _header_local_macros(path: Path) -> frozenset[str]:
+    """Return unconditional macros defined inside an image-local header."""
+    return frozenset(_unconditional_defines(_strip_comments_text(_raw_text(path))))
+
+
+@functools.cache
 def _header_idents(path: Path) -> frozenset[str]:
     return frozenset(
         re.findall(r"\b[A-Za-z_]\w*\b", _strip_comments_text(_raw_text(path)))
@@ -2093,10 +2109,15 @@ def _build_archive_bundles(
                 parts.append(f"\n/* === image: {img} === */\n")
                 parts.append(f'#include "{pfx}"\n')
                 local_mc: set[str] = set()
+                r_dirs = set(str(r["unit_dirs"]).split(";"))
                 for m in r["batch"]:
                     parts.append(f"\n/* --- {m['source']} --- */\n")
                     parts.append(str(m["body"]))
                     local_mc.update(m["macros"])
+                    src_file = root / str(m["source"])
+                    for hp in _unit_guarded_header_files(root, src_file):
+                        if hp.parent.as_posix() in r_dirs:
+                            local_mc.update(_header_local_macros(hp))
                 parts.extend(r.get("extra_parts", ()))
                 parts.append(f"/* --- undef epilogue: {img} --- */\n")
                 parts.append(_undef_epilogue(sorted(spelled[img].keys()), local_mc))

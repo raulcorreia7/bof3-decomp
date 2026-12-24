@@ -91,6 +91,7 @@ def make_repo(tmp_path: Path, base: str) -> Path:
 def env(tmp_path: Path) -> dict[str, str]:
     return {
         **os.environ,
+        "GITHUB_ACTIONS": "",
         "PATH": f"{tmp_path / 'stubs'}:{os.environ['PATH']}",
         "CLANG_FORMAT": "true",
         "RUFF": "true",
