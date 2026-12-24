@@ -1920,6 +1920,12 @@ def _unit_guarded_header_files(root: Path, src_path: Path) -> frozenset[Path]:
 
 
 @functools.cache
+def _header_local_macros(path: Path) -> frozenset[str]:
+    """Return unconditional macros defined inside an image-local header."""
+    return frozenset(_unconditional_defines(_strip_comments_text(_raw_text(path))))
+
+
+@functools.cache
 def _header_idents(path: Path) -> frozenset[str]:
     return frozenset(
         re.findall(r"\b[A-Za-z_]\w*\b", _strip_comments_text(_raw_text(path)))
@@ -2093,10 +2099,15 @@ def _build_archive_bundles(
                 parts.append(f"\n/* === image: {img} === */\n")
                 parts.append(f'#include "{pfx}"\n')
                 local_mc: set[str] = set()
+                r_dirs = set(str(r["unit_dirs"]).split(";"))
                 for m in r["batch"]:
                     parts.append(f"\n/* --- {m['source']} --- */\n")
                     parts.append(str(m["body"]))
                     local_mc.update(m["macros"])
+                    src_file = root / str(m["source"])
+                    for hp in _unit_guarded_header_files(root, src_file):
+                        if hp.parent.as_posix() in r_dirs:
+                            local_mc.update(_header_local_macros(hp))
                 parts.extend(r.get("extra_parts", ()))
                 parts.append(f"/* --- undef epilogue: {img} --- */\n")
                 parts.append(_undef_epilogue(sorted(spelled[img].keys()), local_mc))

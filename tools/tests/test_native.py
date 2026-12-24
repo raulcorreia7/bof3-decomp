@@ -1640,3 +1640,102 @@ def test_archive_bundle_preserves_host_prelude_macros(tmp_path) -> None:
         "custom_port_hook",
     ):
         assert required in undefs
+
+
+def test_archive_bundle_undefs_image_local_header_macros(tmp_path) -> None:
+    import subprocess
+    from pathlib import Path
+
+    from build.native import _build_archive_bundles, flat
+
+    out = tmp_path / "out"
+    d1 = tmp_path / "src/overlays/bmagic/magic001/00"
+    d2 = tmp_path / "src/overlays/bmagic/magic002/00"
+    shared = tmp_path / "src/overlays/bmagic"
+    for folder in (
+        d1,
+        d2,
+        shared,
+        out / flat("emi/bmagic/magic001/00"),
+        out / flat("emi/bmagic/magic002/00"),
+    ):
+        folder.mkdir(parents=True, exist_ok=True)
+    (shared / "bmagic.h").write_text(
+        "#ifndef BMAGIC_H\n#define BMAGIC_H\n#define BMAGIC_SHARED 1\n#endif\n",
+        encoding="utf-8",
+    )
+    (d1 / "magic001_00.h").write_text(
+        "#ifndef MAGIC001_00_H\n#define MAGIC001_00_H\n"
+        "#define BMAGIC_EFFECT_MODE_COUNT 2\n"
+        '#include "overlays/bmagic/bmagic.h"\n#endif\n',
+        encoding="utf-8",
+    )
+    (d2 / "magic002_00.h").write_text(
+        "#ifndef MAGIC002_00_H\n#define MAGIC002_00_H\n"
+        "#define BMAGIC_EFFECT_MODE_COUNT 5\n"
+        '#include "overlays/bmagic/bmagic.h"\n#endif\n',
+        encoding="utf-8",
+    )
+    u1 = d1 / "spell_a.c"
+    u2 = d2 / "spell_b.c"
+    u1.write_text(
+        '#include "magic001_00.h"\nint spell_a(void) { return BMAGIC_EFFECT_MODE_COUNT + BMAGIC_SHARED; }\n',
+        encoding="utf-8",
+    )
+    u2.write_text(
+        '#include "magic002_00.h"\nint spell_b(void) { return BMAGIC_EFFECT_MODE_COUNT + BMAGIC_SHARED; }\n',
+        encoding="utf-8",
+    )
+    for img, _ in (("emi/bmagic/magic001/00", d1), ("emi/bmagic/magic002/00", d2)):
+        (out / flat(img) / "prefix.h").write_text("", encoding="utf-8")
+    (out / "native_preamble.h").write_text("", encoding="utf-8")
+
+    def _rec(img: str, src: Path, unit_dir: Path) -> dict[str, object]:
+        return {
+            "image": img,
+            "path": out / f"{flat(img)}.c",
+            "rel": f"{flat(img)}.c",
+            "batch": [
+                {
+                    "source": src.relative_to(tmp_path).as_posix(),
+                    "body": f'#include "{src.as_posix()}"\n',
+                    "need_slots": False,
+                    "statics": frozenset(),
+                    "macros": frozenset(),
+                    "typedefs": frozenset(),
+                    "tags": frozenset(),
+                    "unit_dir": unit_dir.as_posix(),
+                }
+            ],
+            "unit_dirs": unit_dir.as_posix(),
+            "member_rels": src.name,
+            "skip_pch": False,
+        }
+
+    records = [
+        _rec("emi/bmagic/magic001/00", u1, d1),
+        _rec("emi/bmagic/magic002/00", u2, d2),
+    ]
+    spelled = {"emi/bmagic/magic001/00": {}, "emi/bmagic/magic002/00": {}}
+    bundled = _build_archive_bundles(tmp_path, out, records, spelled, set())
+    assert len(bundled) == 1
+    bundle_c = Path(str(bundled[0]["path"]))
+    text = bundle_c.read_text(encoding="utf-8")
+    assert "#undef BMAGIC_EFFECT_MODE_COUNT" in text
+    assert "#undef BMAGIC_SHARED" not in text
+    subprocess.run(
+        [
+            "cc",
+            "-std=gnu90",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            f"-I{tmp_path / 'src'}",
+            f"-I{out}",
+            "-c",
+            str(bundle_c),
+            "-o",
+            str(tmp_path / "b.o"),
+        ],
+        check=True,
+    )

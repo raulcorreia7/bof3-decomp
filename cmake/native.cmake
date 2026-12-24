@@ -290,7 +290,8 @@ function(_decomp_native_targets)
   set(_game_defines TARGET_PSX=0 LANGUAGE_C _LANGUAGE_C)
   set(_c_warn_flags -Werror=int-conversion -Werror=incompatible-pointer-types
     -Werror=return-type -Werror=implicit-function-declaration)
-  set(_clang_flags -Werror=incompatible-pointer-types-discards-qualifiers -Werror=return-mismatch)
+  set(_clang_flags -Werror=incompatible-pointer-types-discards-qualifiers -Werror=return-mismatch
+    -Wno-pointer-sign -Wno-array-bounds -Wno-absolute-value -Wno-non-literal-null-conversion)
   set(_clang_defs ${_game_defines})
   list(TRANSFORM _clang_defs PREPEND "-D")
   string(JOIN " " _clang_args -std=gnu90 ${_clang_defs} -funsigned-char -fwrapv -fno-strict-aliasing ${_c_warn_flags} ${_clang_flags})
