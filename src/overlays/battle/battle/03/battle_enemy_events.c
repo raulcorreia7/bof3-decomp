@@ -158,6 +158,14 @@ MATCH u32 Battle_AllocEffect(BattleEffectMode mode, u32 effect_type) {
             return index;
         }
     }
+    PORT(for (index = 0u; index < BATTLE_EFFECT_COUNT; index++) {
+        if (g_BattleEffects[index].slot_mode != BATTLE_EFFECT_MODE_BATTLER) {
+            g_BattleEffects[index].header.flags = 1u;
+            g_BattleEffects[index].slot_mode    = mode;
+            g_BattleEffects[index].effect_type  = effect_type;
+            return index;
+        }
+    })
     return 0xFFu;
 }
 

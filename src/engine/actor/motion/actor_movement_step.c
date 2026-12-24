@@ -81,6 +81,12 @@ MATCH s8 Actor_MovementStep(void* entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 v
     }
     if (SELF(Actor)->counter == 0) {
         if (SELF(Actor)->param.value != 0) {
+            PORT(if (g_RouteSpeedScale[((ScriptState*)entry)->move_mode] == 0) {
+                Actor_ApplyVelocity();
+                SELF(Actor)->vars[1] = 3;
+                Actor_TurnRampStep((void*)entry);
+                return 1;
+            })
             SELF(Actor)->counter = 0x10 / g_RouteSpeedScale[((ScriptState*)entry)->move_mode];
             SELF(Actor)->param.value -= 1;
         } else {
