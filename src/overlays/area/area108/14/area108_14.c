@@ -566,11 +566,6 @@ MATCH void Area_ClearScriptVar1Pair3(void) {
  * cell select chooses the branch, the party cells build the scene run and the actor step follows. */
 /* func_801F4414 */
 MATCH void Area_ZombieDragonPlaceScene(void) {
-    enum {
-        PARTY_LEADER_FACING_DISTANCE = DECOMP_OFFSETOF(PartyMember, chr.character_id) -
-            DECOMP_OFFSETOF(PartyMember, facing),
-    };
-
     u8  facing;
     u8  index;
     u8  i;
@@ -582,13 +577,13 @@ MATCH void Area_ZombieDragonPlaceScene(void) {
     g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
     leader = &g_Game.members[0].chr.character_id;
     /* FAKE: the leader id's address must stay in a0 for the facing read at -0x71(a0) on PS1;
-     * DECOMP_OFFSETOF keeps the exact ABI delta on 64-bit native builds (a plain member load
-     * folds to an absolute lui/lbu and grows the PS1 body by 4 bytes, 0x508 against 0x504). */
+     * SIBLING_REF / FIELD_DELTA keeps the exact ABI delta on 64-bit native builds (a plain member
+     * load folds to an absolute lui/lbu and grows the PS1 body by 4 bytes, 0x508 against 0x504). */
     FAKE_OPAQUE(leader);
     if (*leader != CHAR_ID_GARR) {
         return;
     }
-    facing = leader[-PARTY_LEADER_FACING_DISTANCE] & 7;
+    facing = SIBLING_REF(leader, PartyMember, chr.character_id, facing, u8) & 7;
     for (index = 0; index < 5; index++) {
         if (facing == g_AreaZombieDragonFacingCells[index].facing &&
             g_PartyActor1CellX[0] == g_AreaZombieDragonFacingCells[index].x &&

@@ -88,7 +88,7 @@ MATCH void Party_RollPreemptiveBattle(void) {
     slot   = 0;
     /* FAKE: a local holding 1 places li s4,1 after the slot init; pure-C best 96.32%. */
     one    = 1;
-    cell   = base + (DECOMP_OFFSETOF(PartyMember, chr.character_id) - DECOMP_OFFSETOF(PartyMember, param));
+    cell   = SIBLING_PTR(base, PartyMember, param, chr.character_id, u8);
     offset = 0;
     do {
         while ((random = RANDOM_MASK(0x7F)) >= 101) {

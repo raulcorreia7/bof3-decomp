@@ -134,11 +134,6 @@ MATCH static void EMI_ArchiveStart(void) {
 /* Validates the active EMI header tag and builds cumulative sector offsets for its entries; invalid tags disable the active load. */
 /* func_80162500 */
 MATCH void EMI_ReadToc(void) {
-    enum {
-        EMI_STATE_READ_STATUS_DISTANCE = DECOMP_OFFSETOF(EMIStream, state) - DECOMP_OFFSETOF(EMIStream, read_status),
-        EMI_RING_TO_STATE_DISTANCE     = DECOMP_OFFSETOF(EMIStream, state) - DECOMP_OFFSETOF(EMIStream, ring_base),
-    };
-
     u8*           header;
     u8*           tag;
     s32           tag_count;
@@ -155,7 +150,7 @@ MATCH void EMI_ReadToc(void) {
 
     tag_index             = 7;
     loader_word           = &g_EmiRingBase;
-    loader_state          = (u8*)loader_word + EMI_RING_TO_STATE_DISTANCE;
+    loader_state          = SIBLING_PTR(loader_word, EMIStream, ring_base, state, u8);
     header_address        = *loader_word;
     tag_count             = 7;
     header                = MEM_PTR(u8, header_address);
@@ -165,8 +160,8 @@ MATCH void EMI_ReadToc(void) {
     do {
         tag = header + tag_index;
         if (tag[8] != g_EmiHeaderTag[tag_count]) {
-            loader_state[0]                               = 0;
-            loader_state[-EMI_STATE_READ_STATUS_DISTANCE] = 1;
+            loader_state[0]                                              = 0;
+            SIBLING_REF(loader_state, EMIStream, state, read_status, u8) = 1;
             return;
         }
         next_count = tag_count--;

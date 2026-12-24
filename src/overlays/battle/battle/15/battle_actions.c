@@ -205,8 +205,7 @@ after_retarget:
                             g_Battle.target_selector = Battle_PickRandomPartySlot((u8)battler);
                         } while (0);
                     } else {
-                        battle_flags +=
-                            DECOMP_OFFSETOF(BattleState, target_selector) - DECOMP_OFFSETOF(BattleState, flags);
+                        battle_flags += FIELD_DELTA(BattleState, flags, target_selector);
                         *battle_flags = battler;
                     }
                 } else if (g_Battle.living_enemy_count != 1) {
