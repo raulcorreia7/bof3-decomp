@@ -103,8 +103,9 @@ MATCH void Boss_SpawnCastOverlay(void) {
 
     record = SELF(u32);
     if ((record[0] & 0xFFFF00) == 0x10700) {
-        effect_slot   = Battle_AllocEffect(BATTLE_EFFECT_MODE_BOSS, 3);
-        effect_index  = effect_slot & BYTE_MASK;
+        effect_slot  = Battle_AllocEffect(BATTLE_EFFECT_MODE_BOSS, 3);
+        effect_index = effect_slot & BYTE_MASK;
+        Seam_ReturnIfOutOfBounds(effect_index, BATTLE_EFFECT_COUNT);
         effect_offset = effect_index * sizeof(BattleEffect);
         /* FAKE: retail reads the active enemy after computing the effect offset. */
         FAKE_BARRIER();

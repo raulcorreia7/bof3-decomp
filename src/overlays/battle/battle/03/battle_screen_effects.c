@@ -371,7 +371,7 @@ MATCH void Battle_UpdateBattlerGhost(void) {
     Callback handlers[BATTLE_GHOST_MODE_COUNT];
 
     handlers[0] = Battle_CopyBattlerGhost;
-    Seam_GuardIndexVoid(SELF(PartyMember)->header.mode, 1);
+    Seam_ReturnIfOutOfBounds(SELF(PartyMember)->header.mode, 1);
     handlers[SELF(PartyMember)->header.mode]();
 }
 

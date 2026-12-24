@@ -42,6 +42,7 @@ extern PORT(const) Callback g_BossDoksenScriptHandlers[BOSS_SCRIPT_MODE_COUNT];
 #define BOSS008_END_BATTLE_BEGIN(slot)                   \
     Battle_ShowActorEntry(slot);                         \
     SELF_SET((PartyMember*)Battle_FindActorEntry(slot)); \
+    Seam_ReturnIfNull(g_Self);                           \
     Area_SceneSelectRecord(0x83)
 
 #define BOSS008_END_BATTLE_END()                                          \

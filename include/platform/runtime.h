@@ -11,10 +11,11 @@
  * standard variadic macros. Calls without arguments use TEXT_FormatLiteral. */
 #if PSX_ABI
   #define TEXT_Format(dest, fmt, args...) sprintf((char*)(dest), (char*)(fmt), args)
+  #define TEXT_FormatLiteral(dest, fmt)   sprintf((char*)(dest), (char*)(fmt))
 #else
-  #define TEXT_Format(dest, fmt, ...) sprintf((char*)(dest), (char*)(fmt), __VA_ARGS__)
+  #define TEXT_Format(dest, fmt, ...)   sprintf((char*)(dest), (char*)(fmt), __VA_ARGS__)
+  #define TEXT_FormatLiteral(dest, fmt) strcpy((char*)(dest), (const char*)(fmt))
 #endif
-#define TEXT_FormatLiteral(dest, fmt)     sprintf((char*)(dest), (char*)(fmt))
 
 /* PsyQ declares both read-only arguments as char pointers. */
 #define TEXT_CompareN(left, right, count) strncmp((char*)(left), (char*)(right), (count))

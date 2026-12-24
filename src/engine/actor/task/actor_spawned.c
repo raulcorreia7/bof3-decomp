@@ -25,6 +25,7 @@ MATCH void Actor_Clear(void) {
 
 /* func_801960C0 */
 MATCH void Actor_Free(u8 record_index) {
+    Seam_ReturnIfOutOfBounds(record_index, ACTOR_SLOT_COUNT);
     (void)HOOK_EVENT(HOOK_ACTOR_DESPAWN, record_index, g_SpawnedActors[record_index].area_slot);
     g_SpawnedActors[record_index].header.flags = 0;
     g_SpawnedActors[record_index].header.mode  = 0;

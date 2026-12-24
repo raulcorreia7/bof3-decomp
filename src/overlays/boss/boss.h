@@ -96,6 +96,10 @@ static inline void Boss_StartEnemyScriptAction(u8* script, EnemyScriptCallback h
         SELF(Actor)->vars[0]     = 0;                                     \
     } while (0)
 
+#define BOSS_WITH_ACTOR_ENTRY(slot)        \
+    SELF_SET(Battle_FindActorEntry(slot)); \
+    PORT_WHEN(g_Self != NULL)
+
 void Battle_EnemyRunHPChange(void);
 
 #ifndef BOSS_STEP_COUNT

@@ -37,6 +37,10 @@ MATCH void Actor_SetOptionFlags(u8* script) {
     }
     mode = g_CurrentActor->move_mode;
     if (mode != 0) {
+        Seam_OnZeroSpeedScale(g_RouteSpeedScale, mode, ROUTE_SPEED_SCALE_COUNT, {
+            SELF(Actor)->counter = 1;
+            return;
+        });
         SELF(Actor)->counter = (0x10 / g_RouteSpeedScale[mode]);
     }
 }

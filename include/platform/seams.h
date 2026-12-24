@@ -111,8 +111,14 @@
                                     is_blocked, next_random, none_val)                                         \
       ((void)0)
   #define Seam_GuardPartyRemove(party_size, slot_count, field_order, char_id)         ((void)0)
-  #define Seam_GuardNullVoid(ptr)                                                     ((void)0)
-  #define Seam_GuardIndexVoid(idx, limit)                                             ((void)0)
+  #define Seam_ReturnIfNull(ptr)                                                      ((void)0)
+  #define Seam_OnNull(ptr, action)                                                    ((void)0)
+  #define Seam_ReturnIfOutOfBounds(idx, limit)                                        ((void)0)
+  #define Seam_ReturnValueIfOutOfBounds(idx, limit, ret)                              ((void)0)
+  #define Seam_OnOutOfBounds(idx, limit, action)                                      ((void)0)
+  #define Seam_OnZeroSpeedScale(scales, idx, limit, on_invalid)                       ((void)0)
+  #define Seam_OnZeroScrollSpeed(entry, scales, limit, on_invalid)                    ((void)0)
+  #define Seam_ReclaimBattleEffectSlot(effects, count, skip_mode, mode, effect_type)  ((void)0)
   #define Seam_GuardHeightSampleEdge(x, y, whole_x, whole_y, width, height)           ((void)0)
   #define Seam_GuardHeightGetEdge(x, y, whole_x, whole_y, width, height, flags_bytes) ((void)0)
   #define Seam_GuardDirCopyAndNext(dst, src, idx, limit, max_length, size_out, size_in) \
@@ -692,18 +698,67 @@ SEAM_HELPER static inline void Seam_CopyCardDirEntry(char* dst, const char* src,
           }                                                                                      \
       } while (0)
 
-  #define Seam_GuardNullVoid(ptr) \
-      do {                        \
-          if ((ptr) == NULL) {    \
-              return;             \
-          }                       \
+  #define Seam_ReturnIfNull(ptr) \
+      do {                       \
+          if ((ptr) == NULL) {   \
+              return;            \
+          }                      \
       } while (0)
 
-  #define Seam_GuardIndexVoid(idx, limit)       \
+  #define Seam_OnNull(ptr, action) \
+      do {                         \
+          if ((ptr) == NULL) {     \
+              action;              \
+          }                        \
+      } while (0)
+
+  #define Seam_ReturnIfOutOfBounds(idx, limit)  \
       do {                                      \
           if (!Seam_InBounds((idx), (limit))) { \
               return;                           \
           }                                     \
+      } while (0)
+
+  #define Seam_ReturnValueIfOutOfBounds(idx, limit, ret) \
+      do {                                               \
+          if (!Seam_InBounds((idx), (limit))) {          \
+              return (ret);                              \
+          }                                              \
+      } while (0)
+
+  #define Seam_OnOutOfBounds(idx, limit, action) \
+      do {                                       \
+          if (!Seam_InBounds((idx), (limit))) {  \
+              action;                            \
+          }                                      \
+      } while (0)
+
+  #define Seam_OnZeroSpeedScale(scales, idx, limit, on_invalid)         \
+      do {                                                              \
+          if (!Seam_InBounds((idx), (limit)) || (scales)[(idx)] == 0) { \
+              on_invalid;                                               \
+          }                                                             \
+      } while (0)
+
+  #define Seam_OnZeroScrollSpeed(entry, scales, limit, on_invalid)                  \
+      do {                                                                          \
+          u8 scroll_mode = ((const u8*)(entry))[4];                                 \
+          if (!Seam_InBounds(scroll_mode, (limit)) || (scales)[scroll_mode] == 0) { \
+              on_invalid;                                                           \
+          }                                                                         \
+      } while (0)
+
+  #define Seam_ReclaimBattleEffectSlot(effects, count, skip_mode, mode, effect_type) \
+      do {                                                                           \
+          u8 reclaim_slot;                                                           \
+          for (reclaim_slot = 0u; reclaim_slot < (count); reclaim_slot++) {          \
+              if ((effects)[reclaim_slot].slot_mode != (skip_mode)) {                \
+                  (effects)[reclaim_slot].header.flags = 1u;                         \
+                  (effects)[reclaim_slot].slot_mode    = (mode);                     \
+                  (effects)[reclaim_slot].effect_type  = (effect_type);              \
+                  return reclaim_slot;                                               \
+              }                                                                      \
+          }                                                                          \
       } while (0)
 
   #define Seam_GuardHeightSampleEdge(x, y, whole_x, whole_y, width, height)                  \

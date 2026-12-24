@@ -23,6 +23,11 @@ MATCH s8 Actor_StepScroll(void* entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_
     }
     if (SELF(Actor)->counter == 0) {
         if (SELF(Actor)->param.value != 0) {
+            Seam_OnZeroScrollSpeed(entry, g_RouteSpeedScale, ROUTE_SPEED_SCALE_COUNT, {
+                SELF(Actor)->counter     = 1;
+                SELF(Actor)->param.value = 0;
+                return 1;
+            });
             SELF(Actor)->counter     = 0x10 / (s32)g_RouteSpeedScale[((u8*)entry)[4]];
             SELF(Actor)->param.value = SELF(Actor)->param.value - 1;
         } else {
