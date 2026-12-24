@@ -39,6 +39,7 @@ import argparse
 import functools
 import hashlib
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -1463,13 +1464,16 @@ def _sdk_headers(sdk: Path) -> list[Path]:
     return sorted(p for p in sdk.rglob("*.h") if p.name != "stddef.h")
 
 
-def _emit_outputs_present(root: Path, out: Path, *, host_sdk: bool) -> bool:
-    """A matching input digest cannot detect a partially cleaned output tree."""
+def _emit_output_files(root: Path, out: Path, *, host_sdk: bool) -> list[Path] | None:
+    """Return every output file expected in ``out``, or ``None`` if the manifest is missing."""
     manifest = out / "sources.tsv"
     if not manifest.is_file():
-        return False
+        return None
     rows = manifest.read_text(encoding="utf-8").splitlines()
+    if not rows:
+        return None
     required = {
+        manifest,
         out / "slots.c",
         out / "native_slots.h",
         out / "pch_skip.txt",
@@ -1480,15 +1484,104 @@ def _emit_outputs_present(root: Path, out: Path, *, host_sdk: bool) -> bool:
     for row in rows:
         wrapper = out / row.partition("\t")[0]
         required.update((wrapper, wrapper.parent / "prefix.h"))
-    if (out / "bundles.tsv").is_file():
-        for row in (out / "bundles.tsv").read_text(encoding="utf-8").splitlines():
+    bundles = out / "bundles.tsv"
+    if bundles.is_file():
+        for row in bundles.read_text(encoding="utf-8").splitlines():
             if row:
                 required.add(out / row.partition("\t")[0])
     if host_sdk:
         sdk = root / "include/platform/psx/psyq"
         required.add(out / "stub_platform.c")
         required.update(out / "psyq" / p.relative_to(sdk) for p in _sdk_headers(sdk))
-    return bool(rows) and all(path.is_file() for path in required)
+    return sorted(required)
+
+
+def _emit_outputs_present(root: Path, out: Path, *, host_sdk: bool) -> bool:
+    """A matching input digest cannot detect a partially cleaned output tree."""
+    files = _emit_output_files(root, out, host_sdk=host_sdk)
+    return files is not None and all(path.is_file() for path in files)
+
+
+def _stamp_matches(out: Path, digest: str) -> bool:
+    stamp = out / ".inputs"
+    return stamp.is_file() and stamp.read_text(encoding="utf-8").strip() == digest
+
+
+def _copy_if_changed(src: Path, dst: Path) -> None:
+    data = src.read_bytes()
+    if dst.is_file() and dst.read_bytes() == data:
+        return
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    dst.write_bytes(data)
+
+
+def _sync_cache_to_out(
+    root: Path, entry: Path, out: Path, *, host_sdk: bool, digest: str
+) -> bool:
+    files = _emit_output_files(root, entry, host_sdk=host_sdk)
+    if files is None or not all(p.is_file() for p in files):
+        return False
+    out.mkdir(parents=True, exist_ok=True)
+    for src in files:
+        _copy_if_changed(src, out / src.relative_to(entry))
+    write_if_changed(out / ".inputs", digest + "\n")
+    return True
+
+
+def _store_cache_from_out(
+    root: Path, out: Path, entry: Path, *, host_sdk: bool, digest: str
+) -> None:
+    files = _emit_output_files(root, out, host_sdk=host_sdk)
+    if files is None or not all(p.is_file() for p in files):
+        return
+    entry.parent.mkdir(parents=True, exist_ok=True)
+    tmp = entry.parent / f".tmp-{os.getpid()}-{digest[:12]}"
+    if tmp.exists():
+        shutil.rmtree(tmp, ignore_errors=True)
+    try:
+        for src in files:
+            dst = tmp / src.relative_to(out)
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(src, dst)
+        (tmp / ".inputs").write_text(digest + "\n", encoding="utf-8")
+        try:
+            os.replace(tmp, entry)
+        except OSError:
+            if not (
+                _stamp_matches(entry, digest)
+                and _emit_outputs_present(root, entry, host_sdk=host_sdk)
+            ):
+                raise
+    finally:
+        if tmp.exists():
+            shutil.rmtree(tmp, ignore_errors=True)
+
+
+_NATIVE_HOOK_PREAMBLE = (
+    "void* native_psx_addr(unsigned int addr);\n"
+    "void  native_on_frame_boundary(void);\n"
+    "int   native_play_logo_movie(void);\n"
+    "#ifndef PSX_ADDR\n"
+    "#define PSX_ADDR(addr) native_psx_addr((unsigned int)(addr))\n"
+    "#endif\n"
+    "#ifndef HOOK_FRAME_BOUNDARY\n"
+    "#define HOOK_FRAME_BOUNDARY() native_on_frame_boundary()\n"
+    "#endif\n"
+    "#ifndef HOOK_LOGO_MOVIE\n"
+    "#define HOOK_LOGO_MOVIE() native_play_logo_movie()\n"
+    "#endif\n"
+)
+
+
+def _next_bundle_name(
+    existing_names: set[str], seq: int, *, prefer_plain: bool
+) -> tuple[str, int]:
+    b_name = "bundle.c" if (seq == 0 and prefer_plain) else f"bundle_{seq}.c"
+    while b_name in existing_names:
+        seq += 1
+        b_name = f"bundle_{seq}.c"
+    existing_names.add(b_name)
+    return b_name, seq + 1
 
 
 _FAKE_DECL_DEF = re.compile(r"^[ \t]*#[ \t]*define[ \t]+FAKE_DECL_\w+\b", re.M)
@@ -2002,6 +2095,7 @@ def emit(
     bundle_mode: str = "off",
     bundle_exclude_widescreen: bool = False,
     bundle_exclude: frozenset[str] = frozenset(),
+    cache_dir: Path | None = None,
 ) -> int:
     """Write each image's prefix header, one wrapper per unit and ``sources.tsv``."""
     bundle_mode = bundle_mode.lower()
@@ -2015,12 +2109,14 @@ def emit(
         bundle_exclude=bundle_exclude,
     )
     stamp = out / ".inputs"
-    if (
-        stamp.is_file()
-        and stamp.read_text(encoding="utf-8").strip() == digest
-        and _emit_outputs_present(root, out, host_sdk=host_sdk)
+    if _stamp_matches(out, digest) and _emit_outputs_present(
+        root, out, host_sdk=host_sdk
     ):
         return 0
+    cache_entry = cache_dir.resolve() / digest if cache_dir is not None else None
+    if cache_entry is not None and _stamp_matches(cache_entry, digest):
+        if _sync_cache_to_out(root, cache_entry, out, host_sdk=host_sdk, digest=digest):
+            return 0
     units = native_unit_rows(root, host_sdk=host_sdk)
     images = native_images(root, sorted({image for image, _, _ in units}))
     by_image: dict[str, list[str]] = defaultdict(list)
@@ -2279,17 +2375,11 @@ def emit(
                 if bundle_data and not group_skip_pch:
                     singleton_by_image[image].extend(batch)
                 continue
-            seq = bundle_idx_by_image[image]
-            b_name = (
-                "bundle.c"
-                if (seq == 0 and image not in resident_images and len(batches) == 1)
-                else f"bundle_{seq}.c"
+            b_name, bundle_idx_by_image[image] = _next_bundle_name(
+                existing_names,
+                bundle_idx_by_image[image],
+                prefer_plain=image not in resident_images and len(batches) == 1,
             )
-            while b_name in existing_names:
-                seq += 1
-                b_name = f"bundle_{seq}.c"
-            bundle_idx_by_image[image] = seq + 1
-            existing_names.add(b_name)
             b_path = out / flat(image) / b_name
             b_rel = b_path.relative_to(out).as_posix()
             if group_skip_pch:
@@ -2368,13 +2458,11 @@ def emit(
                     mem = singleton_by_image[image][0]
                     existing_names = existing_names_by_image[image]
                     existing_names.add("data.c")
-                    seq = bundle_idx_by_image[image]
-                    b_name = "bundle.c" if seq == 0 else f"bundle_{seq}.c"
-                    while b_name in existing_names:
-                        seq += 1
-                        b_name = f"bundle_{seq}.c"
-                    bundle_idx_by_image[image] = seq + 1
-                    existing_names.add(b_name)
+                    b_name, bundle_idx_by_image[image] = _next_bundle_name(
+                        existing_names,
+                        bundle_idx_by_image[image],
+                        prefer_plain=True,
+                    )
                     b_path = out / flat(image) / b_name
                     b_rel = b_path.relative_to(out).as_posix()
                     b_unit_dirs, member_rels = _emit_bundle_file(
@@ -2402,18 +2490,8 @@ def emit(
         write_if_changed(
             out / flat(image) / "prefix.h",
             f"/* Generated by tools/build/native.py: the native names of {image}. */\n"
-            "void* native_psx_addr(unsigned int addr);\n"
-            "void  native_on_frame_boundary(void);\n"
-            "int   native_play_logo_movie(void);\n"
-            "#ifndef PSX_ADDR\n"
-            "#define PSX_ADDR(addr) native_psx_addr((unsigned int)(addr))\n"
-            "#endif\n"
-            "#ifndef HOOK_FRAME_BOUNDARY\n"
-            "#define HOOK_FRAME_BOUNDARY() native_on_frame_boundary()\n"
-            "#endif\n"
-            "#ifndef HOOK_LOGO_MOVIE\n"
-            "#define HOOK_LOGO_MOVIE() native_play_logo_movie()\n"
-            "#endif\n" + "".join(lines),
+            + _NATIVE_HOOK_PREAMBLE
+            + "".join(lines),
         )
     if host_sdk:
         emit_host_sdk(root, out / "psyq", shutil.which("clang"))
@@ -2437,18 +2515,7 @@ def emit(
     write_if_changed(
         out / "native_pch_hooks.h",
         "/* Generated by tools/build/native.py: native hooks required before common.h in PCH. */\n"
-        "void* native_psx_addr(unsigned int addr);\n"
-        "void  native_on_frame_boundary(void);\n"
-        "int   native_play_logo_movie(void);\n"
-        "#ifndef PSX_ADDR\n"
-        "#define PSX_ADDR(addr) native_psx_addr((unsigned int)(addr))\n"
-        "#endif\n"
-        "#ifndef HOOK_FRAME_BOUNDARY\n"
-        "#define HOOK_FRAME_BOUNDARY() native_on_frame_boundary()\n"
-        "#endif\n"
-        "#ifndef HOOK_LOGO_MOVIE\n"
-        "#define HOOK_LOGO_MOVIE() native_play_logo_movie()\n"
-        "#endif\n",
+        + _NATIVE_HOOK_PREAMBLE,
     )
     if bundle_mode == "archive":
         bundle_records = _build_archive_bundles(
@@ -2460,6 +2527,8 @@ def emit(
     ]
     write_if_changed(out / "bundles.tsv", "".join(bundles_rows))
     write_if_changed(stamp, digest + "\n")
+    if cache_entry is not None:
+        _store_cache_from_out(root, out, cache_entry, host_sdk=host_sdk, digest=digest)
     return 0
 
 
@@ -4679,6 +4748,16 @@ def main() -> int:
         type=Path,
         help="file listing wrapper paths (one per line) excluded from bundling before batching",
     )
+    sub.add_argument(
+        "--cache",
+        type=Path,
+        default=(
+            Path(os.environ["BOF3_DECOMP_NATIVE_CACHE"])
+            if os.environ.get("BOF3_DECOMP_NATIVE_CACHE")
+            else None
+        ),
+        help="content-addressed cache directory for emitted native outputs (env: BOF3_DECOMP_NATIVE_CACHE)",
+    )
     sub = verbs.add_parser("report")
     sub.add_argument("--build-dir", type=Path, required=True)
     sub.add_argument("--nm", default="nm")
@@ -4707,6 +4786,7 @@ def main() -> int:
             bundle_mode=bmode,
             bundle_exclude_widescreen=args.bundle_exclude_widescreen,
             bundle_exclude=bundle_exclude,
+            cache_dir=args.cache,
         )
     build = args.build_dir.resolve()
     return report(
