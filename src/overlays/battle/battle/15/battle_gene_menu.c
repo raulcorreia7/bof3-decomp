@@ -1598,6 +1598,7 @@ MATCH static u8 Battle_PickFormation(void) {
     u8 slot;
     u8 tries;
 
+    Seam_ZeroInit(slots);
     count = 0;
     slot  = 0;
     do {

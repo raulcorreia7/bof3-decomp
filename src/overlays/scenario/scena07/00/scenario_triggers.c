@@ -482,7 +482,8 @@ MATCH static SpawnedActor* Scene_SpawnTowerEffect(u8 mode) {
     s32           index;
 
     index = Actor_FindFreeSpawned() & BYTE_MASK;
-    slot  = &g_SpawnedActors[index];
+    Seam_ReturnOverflowSlotIfOutOfBounds(index, ACTOR_SLOT_COUNT, SpawnedActor);
+    slot = &g_SpawnedActors[index];
     if (index != GAME_NONE) {
         slot->header.flags = ACTOR_FLAG_IN_USE;
         slot->type         = 0x49;

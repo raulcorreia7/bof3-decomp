@@ -244,8 +244,9 @@ MATCH bool Area_StepActorWalk(s32 ease_in, s32 distance) {
     s32    reached_x;
     s32    reached_y;
 
-    work                          = SELF(Actor);
-    route_index                   = work->direction & 0x7;
+    work        = SELF(Actor);
+    route_index = work->direction & 0x7;
+    Seam_ReturnValueIfOutOfBounds(g_CurrentActor->move_mode, ROUTE_SPEED_SCALE_COUNT, 0);
     step_x                        = g_FacingOffsets[route_index].x * g_RouteSpeedScale[g_CurrentActor->move_mode];
     step_y                        = g_FacingOffsets[route_index].y * g_RouteSpeedScale[g_CurrentActor->move_mode];
     reached_y                     = 0;
@@ -259,13 +260,13 @@ MATCH bool Area_StepActorWalk(s32 ease_in, s32 distance) {
             SELF(Actor)->pos.y.fixed +
             (g_FacingStepOffsets[SELF(Actor)->direction & 0x7].y << 1) * (distance & BYTE_MASK);
         if ((ease_in & BYTE_MASK) != 0) {
-            SELF(Actor)->args[0] = step_x >> (distance & BYTE_MASK);
-            SELF(Actor)->args[1] = step_y >> (distance & BYTE_MASK);
+            SELF(Actor)->args[0] = step_x >> Seam_SafeShiftCount(distance & BYTE_MASK);
+            SELF(Actor)->args[1] = step_y >> Seam_SafeShiftCount(distance & BYTE_MASK);
             SELF(Actor)->vel.x   = 0;
             SELF(Actor)->vel.y   = 0;
         } else {
-            SELF(Actor)->args[0] = -(step_x >> (distance & BYTE_MASK));
-            SELF(Actor)->args[1] = -(step_y >> (distance & BYTE_MASK));
+            SELF(Actor)->args[0] = -(step_x >> Seam_SafeShiftCount(distance & BYTE_MASK));
+            SELF(Actor)->args[1] = -(step_y >> Seam_SafeShiftCount(distance & BYTE_MASK));
             SELF(Actor)->vel.x   = step_x;
             SELF(Actor)->vel.y   = step_y;
         }

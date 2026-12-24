@@ -1039,8 +1039,9 @@ MATCH void Battle_SetCellPaletteStp(PartyMember* member) {
     u32           i;
     u8*           clut;
 
-    index     = record->palette_type;
-    dividend  = record->saved_byte;
+    index    = record->palette_type;
+    dividend = record->saved_byte;
+    Seam_OnZeroEntry(s_BattleCellRowDivisor, index, BATTLE_CELL_PALETTE_TYPE_COUNT, return);
     divisor   = s_BattleCellRowDivisor[index];
     quotient  = dividend / divisor;
     remainder = dividend % divisor;
@@ -1068,8 +1069,9 @@ MATCH static void Battle_ClearCellPaletteStp(PaletteOwner* record) {
     u32 i;
     u8* clut;
 
-    index     = record->palette_type;
-    dividend  = record->saved_byte;
+    index    = record->palette_type;
+    dividend = record->saved_byte;
+    Seam_OnZeroEntry(s_BattleCellRowDivisor, index, BATTLE_CELL_PALETTE_TYPE_COUNT, return);
     divisor   = s_BattleCellRowDivisor[index];
     quotient  = dividend / divisor;
     remainder = dividend % divisor;
@@ -1102,8 +1104,9 @@ MATCH void Battle_ClearCellPaletteEntry(void* owner) {
     s32           product;
     volatile u16* clut;
 
-    slot      = record->palette_type;
-    index     = record->saved_byte;
+    slot  = record->palette_type;
+    index = record->saved_byte;
+    Seam_OnZeroEntry(s_BattleCellRowDivisor, slot, BATTLE_CELL_PALETTE_TYPE_COUNT, return);
     divisor   = s_BattleCellRowDivisor[slot];
     quotient  = index / divisor;
     remainder = index % divisor;
@@ -1131,8 +1134,9 @@ MATCH u32 Battle_CopyCellPalette(PartyMember* battler) {
     u32 i;
     u8* clut;
 
-    index     = battler->palette_8bit;
-    dividend  = battler->clut_select;
+    index    = battler->palette_8bit;
+    dividend = battler->clut_select;
+    Seam_OnZeroEntry(s_BattleCellRowDivisor, index, BATTLE_CELL_PALETTE_TYPE_COUNT, return 0);
     divisor   = s_BattleCellRowDivisor[index];
     quotient  = dividend / divisor;
     remainder = dividend % divisor;
