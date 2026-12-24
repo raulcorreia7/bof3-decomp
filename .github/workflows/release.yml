@@ -1,5 +1,5 @@
 name: release
-# Builds and verifies a disc-free bof3-decomp source + native export archive.
+# Builds a disc-free bof3-decomp source archive after CI passes.
 # Manual workflow_dispatch only: bof3-decomp is source-only and never tags or publishes releases.
 on:
   workflow_dispatch:
@@ -12,62 +12,31 @@ permissions:
   contents: read
 
 jobs:
-  verify-and-package:
-    runs-on: >-
-      ${{
-        (github.event_name != 'pull_request_target'
-          && github.actor == github.repository_owner
-          && (github.event_name != 'pull_request'
-            || github.event.pull_request.head.repo.full_name == github.repository)
-          && vars.USE_GITHUB_HOSTED_RUNNERS != 'true'
-          && vars.SELF_HOSTED_LINUX_RUNNER != '')
-        && vars.SELF_HOSTED_LINUX_RUNNER
-        || 'ubuntu-24.04'
-      }}
-    timeout-minutes: 25
-    outputs:
-      version: ${{ steps.meta.outputs.version }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-      - if: runner.environment != 'self-hosted'
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          enable-cache: true
-      - if: runner.environment != 'self-hosted'
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: .venv
-          key: venv-${{ runner.os }}-${{ hashFiles('uv.lock', 'pyproject.toml') }}
-      - name: Resolve package version
-        id: meta
-        run: |
-          version="0.0.0-dev.${GITHUB_SHA::7}"
-          echo "version=$version" | tee -a "$GITHUB_OUTPUT"
-      - name: Setup disc-free environment and verify native-smoke + tool tests
-        run: |
-          tools/setup.sh --dev --no-payloads --no-sdk
-          cmake --build build/cmake --target native-smoke
-          ctest --test-dir build/cmake --output-on-failure
-      - name: Package disc-free source and native export archive
-        env:
-          VERSION: ${{ steps.meta.outputs.version }}
-        run: |
-          mkdir -p dist
-          prefix="bof3-decomp-${VERSION}"
-          git archive --format=tar.gz --prefix="${prefix}/" -o "dist/${prefix}-source.tar.gz" HEAD
-          (cd dist && sha256sum "${prefix}-source.tar.gz" > SHA256SUMS.txt)
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: bof3-decomp-${{ steps.meta.outputs.version }}
-          path: dist/*
-          if-no-files-found: error
-          retention-days: 7
-
   ci:
     permissions:
       contents: read
       pull-requests: read
     uses: ./.github/workflows/ci.yml
+
+  package:
+    needs: [ci]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Package disc-free source archive
+        run: |
+          version="0.0.0-dev.${GITHUB_SHA::7}"
+          mkdir -p dist
+          prefix="bof3-decomp-${version}"
+          git archive --format=tar.gz --prefix="${prefix}/" -o "dist/${prefix}-source.tar.gz" HEAD
+          (cd dist && sha256sum "${prefix}-source.tar.gz" > SHA256SUMS.txt)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: bof3-decomp-0.0.0-dev.${{ github.sha }}
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 7
