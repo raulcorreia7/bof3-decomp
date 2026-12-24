@@ -122,8 +122,10 @@ if(CMAKE_C_COMPILER AND DECOMP_PYTHON)
 endif()
 
 # Compile options for first-party native objects live here, never at directory scope, so
-# add_subdirectory() consumers do not inherit them.
-add_library(bof3_native_options INTERFACE)
+# add_subdirectory() consumers do not inherit them or see an extra link-library entry.
+if(PROJECT_IS_TOP_LEVEL)
+  add_library(bof3_native_options INTERFACE)
+endif()
 
 if(PROJECT_IS_TOP_LEVEL AND CMAKE_C_COMPILER AND NOT CMAKE_CROSSCOMPILING AND CMAKE_SYSTEM_NAME STREQUAL "Linux")
   if(BOF3_DECOMP_FAST_LINKER AND NOT DEFINED CMAKE_LINKER_TYPE

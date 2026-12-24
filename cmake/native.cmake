@@ -299,7 +299,7 @@ function(_decomp_native_targets)
 
   function(bof3_decomp_native_object target)
     add_library(${target} OBJECT EXCLUDE_FROM_ALL ${ARGN})
-    if(TARGET bof3_native_options)
+    if(PROJECT_IS_TOP_LEVEL AND TARGET bof3_native_options)
       target_link_libraries(${target} PRIVATE bof3_native_options)
     endif()
     _decomp_c_semantics(${target})
