@@ -13,23 +13,7 @@
   #define TEXT_Format(dest, fmt, args...) sprintf((char*)(dest), (char*)(fmt), args)
   #define TEXT_FormatLiteral(dest, fmt)   sprintf((char*)(dest), (char*)(fmt))
 #else
-  #include "platform/attributes.h"
-  #include <stdarg.h>
-  #if defined(_MSC_VER)
-    #define BOF3_RUNTIME_INLINE static __inline
-  #else
-    #define BOF3_RUNTIME_INLINE static __inline__
-  #endif
-PORT_HELPER BOF3_RUNTIME_INLINE int bof3_text_format(void* dest, const void* fmt, ...) {
-    va_list args;
-    int     rc;
-    va_start(args, fmt);
-    rc = vsprintf((char*)dest, (const char*)fmt, args);
-    va_end(args);
-    return rc;
-}
-
-  #define TEXT_Format(dest, fmt, ...)   bof3_text_format((dest), (fmt), __VA_ARGS__)
+  #define TEXT_Format(dest, fmt, ...)   sprintf((char*)(dest), (char*)(fmt), __VA_ARGS__)
   #define TEXT_FormatLiteral(dest, fmt) strcpy((char*)(dest), (const char*)(fmt))
 #endif
 
