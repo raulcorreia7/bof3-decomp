@@ -325,7 +325,7 @@ def test_area_sources_use_composable_seams() -> None:
 
     area_h = (ROOT / "src/overlays/area/area.h").read_text(encoding="utf-8")
     assert "u32 entry_count" in area_h
-    assert "Seam_GuardIndexVoid(index, entry_count);" in area_h
+    assert "Seam_ReturnIfOutOfBounds(index, entry_count);" in area_h
 
     menu_start = (ROOT / "src/overlays/menu/start/08/menu_start.c").read_text(
         encoding="utf-8"

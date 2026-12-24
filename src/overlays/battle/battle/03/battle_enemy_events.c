@@ -160,6 +160,7 @@ MATCH u32 Battle_AllocEffect(BattleEffectMode mode, u32 effect_type) {
             return index;
         }
     }
+    Seam_ReclaimBattleEffectSlot(g_BattleEffects, BATTLE_EFFECT_COUNT, BATTLE_EFFECT_MODE_BATTLER, mode, effect_type);
     return 0xFFu;
 }
 

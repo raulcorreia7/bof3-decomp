@@ -58,38 +58,67 @@ def _emi_constants(root: Path) -> dict[str, int]:
     return consts
 
 
+def _parse_init_value(typ: str, init: str, consts: dict[str, int]) -> int | None:
+    am = _AREA_MODULE_ID.match(init)
+    if am:
+        return 52 + int(am.group(1), 0)
+    if typ in ("u8", "s8", "char"):
+        bm = _LEADING_4_BYTES.match(init)
+        if bm:
+            b = [int(bm.group(i), 0) & 0xFF for i in range(1, 5)]
+            return b[0] | (b[1] << 8) | (b[2] << 16) | (b[3] << 24)
+    vm = _LEADING_INT_OR_CONST.match(init)
+    if vm:
+        tok = vm.group(1)
+        if tok in consts:
+            return consts[tok]
+        if tok[0].isdigit():
+            return int(tok, 0)
+    return None
+
+
+def _read_stripped_c(cpath: Path) -> str:
+    text = re.sub(r"/\*.*?\*/", "", cpath.read_text(errors="replace"), flags=re.S)
+    return re.sub(r"//[^\n]*", "", text)
+
+
 def extract_module_id(
-    root: Path, src_dir: str, rows: list[tuple[int, str, str]]
+    root: Path,
+    src_dir: str,
+    rows: list[tuple[int, str, str]],
+    base_symbol: str | None = None,
 ) -> int | None:
-    """Extract the leading u32 module id from the first subsegment's C prologue."""
+    """Extract the leading u32 module id from the image's base symbol (or first C data def)."""
     if not rows:
         return None
+    consts = _emi_constants(root)
+    if base_symbol is not None:
+        seen: set[Path] = set()
+        for _, kind, name in rows:
+            if kind == "bin":
+                continue
+            cpath = root / f"{source_stem(src_dir, name)}.c"
+            if cpath in seen or not cpath.is_file():
+                continue
+            seen.add(cpath)
+            for m in _FIRST_DATA_DEF.finditer(_read_stripped_c(cpath)):
+                typ, sym, init = m.group(1), m.group(2), m.group(3)
+                if typ in _NON_DATA_KEYWORDS or sym != base_symbol:
+                    continue
+                val = _parse_init_value(typ, init, consts)
+                if val is not None:
+                    return val
     _, kind0, name0 = rows[0]
     if kind0 == "bin":
         return None
     cpath = root / f"{source_stem(src_dir, name0)}.c"
     if not cpath.is_file():
         return None
-    text = re.sub(r"/\*.*?\*/", "", cpath.read_text(errors="replace"), flags=re.S)
-    text = re.sub(r"//[^\n]*", "", text)
-    consts = _emi_constants(root)
-    for m in _FIRST_DATA_DEF.finditer(text):
+    for m in _FIRST_DATA_DEF.finditer(_read_stripped_c(cpath)):
         typ, _, init = m.group(1), m.group(2), m.group(3)
         if typ in _NON_DATA_KEYWORDS:
             continue
-        am = _AREA_MODULE_ID.match(init)
-        if am:
-            return 52 + int(am.group(1), 0)
-        if typ in ("u8", "s8", "char"):
-            bm = _LEADING_4_BYTES.match(init)
-            if bm:
-                b = [int(bm.group(i), 0) & 0xFF for i in range(1, 5)]
-                return b[0] | (b[1] << 8) | (b[2] << 16) | (b[3] << 24)
-        vm = _LEADING_INT_OR_CONST.match(init)
-        if vm:
-            tok = vm.group(1)
-            if tok in consts:
-                return consts[tok]
-            if tok[0].isdigit():
-                return int(tok, 0)
+        val = _parse_init_value(typ, init, consts)
+        if val is not None:
+            return val
     return None

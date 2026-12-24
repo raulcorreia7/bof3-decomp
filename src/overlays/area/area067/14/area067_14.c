@@ -524,7 +524,7 @@ MATCH void Area_SpawnPartySlot0Actor(void) {
 
     SELF_SET(&g_Game.members[0]);
     index = HOOK_SELECT(g_SaveData.party.order[PARTY_ORDER_FIELD][0], g_Game.members[0].chr.character_id);
-    Seam_GuardIndexVoid(index, AREA067_MAEKYSS_GORGE_TYPE_3_MEMBER_SPAWNS_BYTES);
+    Seam_ReturnIfOutOfBounds(index, AREA067_MAEKYSS_GORGE_TYPE_3_MEMBER_SPAWNS_BYTES);
     y = g_Game.members[0].pos.y.fixed;
     x = g_Game.members[0].pos.x.fixed;
     selection =
@@ -545,7 +545,7 @@ MATCH void Area_SpawnPartySlot1Actor(void) {
 
     SELF_SET(&g_Game.members[1]);
     index = HOOK_SELECT(g_SaveData.party.order[PARTY_ORDER_FIELD][1], g_Game.members[1].chr.character_id);
-    Seam_GuardIndexVoid(index, AREA067_MAEKYSS_GORGE_TYPE_3_MEMBER_SPAWNS_BYTES);
+    Seam_ReturnIfOutOfBounds(index, AREA067_MAEKYSS_GORGE_TYPE_3_MEMBER_SPAWNS_BYTES);
     y = HOOK_SELECT(g_Game.members[1].screen_y.signed_value, g_Game.members[1].pos.y.fixed);
     x = HOOK_SELECT(g_Game.members[1].screen_x.signed_value, g_Game.members[1].pos.x.fixed);
     selection =
@@ -566,7 +566,7 @@ MATCH void Area_SpawnPartySlot2Actor(void) {
 
     SELF_SET(&g_Game.members[2]);
     index = HOOK_SELECT(g_SaveData.party.order[PARTY_ORDER_FIELD][2], g_Game.members[2].chr.character_id);
-    Seam_GuardIndexVoid(index, AREA067_MAEKYSS_GORGE_TYPE_3_MEMBER_SPAWNS_BYTES);
+    Seam_ReturnIfOutOfBounds(index, AREA067_MAEKYSS_GORGE_TYPE_3_MEMBER_SPAWNS_BYTES);
     y = HOOK_SELECT(g_Game.members[2].screen_y.signed_value, g_Game.members[2].pos.y.fixed);
     x = HOOK_SELECT(g_Game.members[2].screen_x.signed_value, g_Game.members[2].pos.x.fixed);
     selection =
