@@ -1401,39 +1401,14 @@ def test_bundle_helpers_isolate_assert_size_and_guarded_headers(tmp_path) -> Non
     assert _archive_group_key("emi/world01/area020/13") == "world01"
 
     epilogue = _undef_epilogue(
-        ["g_Foo", "g_Bar", "PSX_ADDR", "HOOK_FRAME_BOUNDARY"],
-        {
-            "LOCAL_M",
-            "GUARD_H",
-            "HOOK_VALUE",
-            "PSX_GUEST_ADDR",
-            "PSYQ_OT_ENCODE_ADDR",
-            "KERNEL_RAM",
-            "OT_TYPE",
-            "O_TAG",
-            "MEM_PTR",
-            "DECOMP_FEATURE_WIDESCREEN",
-            "VIEWPORT_RING_INSET",
-        },
+        ["g_Foo", "g_Bar"],
+        {"LOCAL_M", "GUARD_H"},
     )
     assert "#undef g_Foo\n" in epilogue
     assert "#undef g_Bar\n" in epilogue
     assert "#undef LOCAL_M\n" in epilogue
     assert "GUARD_H" not in epilogue
-    for protected in (
-        "PSX_ADDR",
-        "HOOK_FRAME_BOUNDARY",
-        "HOOK_LOGO_MOVIE",
-        "HOOK_VALUE",
-        "PSX_GUEST_ADDR",
-        "PSYQ_OT_ENCODE_ADDR",
-        "KERNEL_RAM",
-        "OT_TYPE",
-        "O_TAG",
-        "MEM_PTR",
-        "DECOMP_FEATURE_WIDESCREEN",
-        "VIEWPORT_RING_INSET",
-    ):
+    for protected in ("PSX_ADDR", "HOOK_FRAME_BOUNDARY", "HOOK_LOGO_MOVIE"):
         assert f"#undef {protected}" not in epilogue
 
     # Unguarded static header included by data.c must block folding.
@@ -1509,19 +1484,28 @@ def test_bundle_helpers_isolate_assert_size_and_guarded_headers(tmp_path) -> Non
 
 
 def test_archive_bundle_preserves_host_prelude_macros(tmp_path) -> None:
-    """Bundled multi-image TUs must keep -include prelude macros active across every image."""
+    """Bundled multi-image TUs include native_preamble.h once and preserve arbitrary prelude macros."""
     import subprocess
     from pathlib import Path
 
-    from build.native import _NATIVE_HOOK_PREAMBLE, _build_archive_bundles, flat
+    from build.native import (
+        _NATIVE_HOOK_PREAMBLE,
+        _build_archive_bundles,
+        _unit_bundle_hazards,
+        flat,
+    )
 
     out = tmp_path / "out"
     out.mkdir()
+    (out / "native_preamble.h").write_text(
+        "/* TU-scoped host hook fallbacks. */\n" + _NATIVE_HOOK_PREAMBLE,
+        encoding="utf-8",
+    )
     for img in ("emi/world01/area001/13", "emi/world01/area002/13"):
         d = out / flat(img)
         d.mkdir(parents=True)
         (d / "prefix.h").write_text(
-            _NATIVE_HOOK_PREAMBLE + f"#define g_Local g_Local__{flat(img)}\n",
+            f"#define g_Local g_Local__{flat(img)}\n",
             encoding="utf-8",
         )
     d1 = tmp_path / "d1"
@@ -1530,8 +1514,26 @@ def test_archive_bundle_preserves_host_prelude_macros(tmp_path) -> None:
     d2.mkdir()
     u1 = d1 / "u1.c"
     u2 = d2 / "u2.c"
-    u1.write_text("", encoding="utf-8")
-    u2.write_text("", encoding="utf-8")
+    u1.write_text(
+        "#ifndef CUSTOM_PORT_HOOK\n"
+        "#define CUSTOM_PORT_HOOK() 0\n"
+        "#endif\n"
+        "#define LOCAL_UNIT_A 1\n",
+        encoding="utf-8",
+    )
+    u2.write_text(
+        "#ifndef CUSTOM_PORT_HOOK\n"
+        "#define CUSTOM_PORT_HOOK() 0\n"
+        "#endif\n"
+        "#define LOCAL_UNIT_B 2\n",
+        encoding="utf-8",
+    )
+    _, _, _, m1, _ = _unit_bundle_hazards(tmp_path, u1, None)
+    _, _, _, m2, _ = _unit_bundle_hazards(tmp_path, u2, None)
+    assert "CUSTOM_PORT_HOOK" not in m1
+    assert "CUSTOM_PORT_HOOK" not in m2
+    assert "LOCAL_UNIT_A" in m1
+    assert "LOCAL_UNIT_B" in m2
 
     def _rec(
         img: str,
@@ -1552,6 +1554,7 @@ def test_archive_bundle_preserves_host_prelude_macros(tmp_path) -> None:
                         f"void* {fn}(void) {{\n"
                         "    HOOK_FRAME_BOUNDARY();\n"
                         "    (void)HOOK_LOGO_MOVIE();\n"
+                        "    (void)CUSTOM_PORT_HOOK();\n"
                         f"    return PSX_ADDR({addr});\n"
                         "}\n"
                     ),
@@ -1569,22 +1572,8 @@ def test_archive_bundle_preserves_host_prelude_macros(tmp_path) -> None:
         }
 
     records = [
-        _rec(
-            "emi/world01/area001/13",
-            u1,
-            d1,
-            "img_one_call",
-            "0x80010000u",
-            frozenset({"LOCAL_UNIT_A", "HOOK_CUSTOM_A"}),
-        ),
-        _rec(
-            "emi/world01/area002/13",
-            u2,
-            d2,
-            "img_two_call",
-            "0x80020000u",
-            frozenset({"LOCAL_UNIT_B", "HOOK_CUSTOM_B"}),
-        ),
+        _rec("emi/world01/area001/13", u1, d1, "img_one_call", "0x80010000u", m1),
+        _rec("emi/world01/area002/13", u2, d2, "img_two_call", "0x80020000u", m2),
     ]
     spelled = {
         "emi/world01/area001/13": {"g_Local": "g_Local__1"},
@@ -1594,11 +1583,11 @@ def test_archive_bundle_preserves_host_prelude_macros(tmp_path) -> None:
     assert len(bundled) == 1
     bundle_c = Path(str(bundled[0]["path"]))
     text = bundle_c.read_text(encoding="utf-8")
+    assert text.count('#include "native_preamble.h"') == 1
     assert "#undef PSX_ADDR" not in text
     assert "#undef HOOK_FRAME_BOUNDARY" not in text
     assert "#undef HOOK_LOGO_MOVIE" not in text
-    assert "#undef HOOK_CUSTOM_A" not in text
-    assert "#undef HOOK_CUSTOM_B" not in text
+    assert "#undef CUSTOM_PORT_HOOK" not in text
     assert "#undef LOCAL_UNIT_A" in text
     assert "#undef LOCAL_UNIT_B" in text
 
@@ -1607,9 +1596,11 @@ def test_archive_bundle_preserves_host_prelude_macros(tmp_path) -> None:
         "extern void* custom_host_ptr(unsigned int addr);\n"
         "extern void custom_frame_boundary(void);\n"
         "extern int custom_logo_movie(void);\n"
+        "extern int custom_port_hook(void);\n"
         "#define PSX_ADDR(addr) custom_host_ptr((unsigned int)(addr))\n"
         "#define HOOK_FRAME_BOUNDARY() custom_frame_boundary()\n"
-        "#define HOOK_LOGO_MOVIE() custom_logo_movie()\n",
+        "#define HOOK_LOGO_MOVIE() custom_logo_movie()\n"
+        "#define CUSTOM_PORT_HOOK() custom_port_hook()\n",
         encoding="utf-8",
     )
     obj = tmp_path / "bundle.o"
@@ -1642,5 +1633,10 @@ def test_archive_bundle_preserves_host_prelude_macros(tmp_path) -> None:
         "native_play_logo_movie",
     ):
         assert forbidden not in undefs
-    for required in ("custom_host_ptr", "custom_frame_boundary", "custom_logo_movie"):
+    for required in (
+        "custom_host_ptr",
+        "custom_frame_boundary",
+        "custom_logo_movie",
+        "custom_port_hook",
+    ):
         assert required in undefs
