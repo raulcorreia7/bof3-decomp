@@ -24,6 +24,7 @@ MATCH void Actor_Clear(void) {
 
 /* func_801960C0 */
 MATCH void Actor_Free(u8 record_index) {
+    PORT(if (record_index >= ACTOR_SLOT_COUNT) { return; })
     g_SpawnedActors[record_index].header.flags = 0;
     g_SpawnedActors[record_index].header.mode  = 0;
     g_SpawnedActors[record_index].header.step  = 0;
