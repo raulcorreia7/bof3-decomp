@@ -157,11 +157,15 @@ MATCH void EMI_ReadToc(void) {
     g_EmiHeaderEntryCount = (u32*)header;
     g_EmiTocCursor.bytes  = header;
 
+    enum {
+        EMI_STATE_READ_STATUS_DISTANCE =
+            DECOMP_OFFSETOF(EMIStream, state) - DECOMP_OFFSETOF(EMIStream, read_status),
+    };
     do {
         tag = header + tag_index;
         if (tag[8] != g_EmiHeaderTag[tag_count]) {
-            loader_state[0]     = 0;
-            loader_state[-0x14] = 1;
+            loader_state[0]                              = 0;
+            loader_state[-EMI_STATE_READ_STATUS_DISTANCE] = 1;
             return;
         }
         next_count = tag_count--;
