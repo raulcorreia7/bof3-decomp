@@ -81,7 +81,7 @@ MATCH s8 Actor_MovementStep(void* entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 v
     }
     if (SELF(Actor)->counter == 0) {
         if (SELF(Actor)->param.value != 0) {
-            Seam_GuardTableDivisor(g_RouteSpeedScale, ((ScriptState*)entry)->move_mode, ROUTE_SPEED_SCALE_COUNT, {
+            Seam_GuardScaleDivisor(g_RouteSpeedScale, ((ScriptState*)entry)->move_mode, ROUTE_SPEED_SCALE_COUNT, {
                 Actor_ApplyVelocity();
                 SELF(Actor)->vars[1] = 3;
                 Actor_TurnRampStep((void*)entry);

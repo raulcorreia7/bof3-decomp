@@ -1741,7 +1741,9 @@ def test_archive_bundle_undefs_image_local_header_macros(tmp_path) -> None:
     )
 
 
-def test_extract_module_id_prefers_base_symbol_over_earlier_data(tmp_path: object) -> None:
+def test_extract_module_id_prefers_base_symbol_over_earlier_data(
+    tmp_path: object,
+) -> None:
     from pathlib import Path
 
     from bof3.resolve.module_id import extract_module_id
@@ -1755,10 +1757,6 @@ def test_extract_module_id_prefers_base_symbol_over_earlier_data(tmp_path: objec
         encoding="utf-8",
     )
     rows = [(0x801F2C00, "c", "overlays/area/area016/13/area016_13")]
-    assert (
-        extract_module_id(root, "src", rows, base_symbol="g_AreaModuleId") == 0x44
-    )
+    assert extract_module_id(root, "src", rows, base_symbol="g_AreaModuleId") == 0x44
     # Fallback still works when the base symbol name differs in C (e.g. static s_BMagicModuleId).
-    assert (
-        extract_module_id(root, "src", rows, base_symbol="g_BMagicModule") == 0x17
-    )
+    assert extract_module_id(root, "src", rows, base_symbol="g_BMagicModule") == 0x17
