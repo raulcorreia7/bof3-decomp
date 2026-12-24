@@ -89,3 +89,9 @@ file = "src/engine/sdk/SpuGetKeyStatus.c"
 kind = "direct-sdk"
 count = 1
 reason = "The SDK reimplementation keeps the verbatim PsyQ long/unsigned long prototype; the generated host SDK declares int32_t/uint32_t, which conflicts with the definition on 64-bit hosts."
+
+[[kept]]
+file = "src/overlays/area/area049/13/area049_13.c"
+kind = "neg-hex-offset"
+count = 1
+reason = "Area_DimPalette steps -0x2000 u16 entries backward from g_AreaPaletteCopy[3][160] into g_GraphicsPaletteDest in the fixed PS1 palette buffer layout (no pointer fields)."

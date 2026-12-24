@@ -150,7 +150,7 @@ MATCH void EMI_ReadToc(void) {
 
     tag_index             = 7;
     loader_word           = &g_EmiRingBase;
-    loader_state          = (u8*)loader_word + 0x30;
+    loader_state          = SIBLING_ADDR(loader_word, EMIStream, ring_base, state, u8);
     header_address        = *loader_word;
     tag_count             = 7;
     header                = MEM_PTR(u8, header_address);
@@ -160,8 +160,8 @@ MATCH void EMI_ReadToc(void) {
     do {
         tag = header + tag_index;
         if (tag[8] != g_EmiHeaderTag[tag_count]) {
-            loader_state[0]     = 0;
-            loader_state[-0x14] = 1;
+            loader_state[0]                                              = 0;
+            SIBLING_REF(loader_state, EMIStream, state, read_status, u8) = 1;
             return;
         }
         next_count = tag_count--;
