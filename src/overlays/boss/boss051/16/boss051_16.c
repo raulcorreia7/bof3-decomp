@@ -21,7 +21,7 @@ MATCH static void Boss_SpawnStrikeEffect(void) {
 
     SELF(PartyMember)->arg.vars = ENCOUNTER_ENEMIES[g_BattleCurrentEnemy->type].script_args[2];
     slot                        = Battle_AllocEffect(BATTLE_EFFECT_MODE_BOSS, 7);
-    Seam_GuardIndexVoid(slot, BATTLE_EFFECT_COUNT);
+    Seam_ReturnIfOutOfBounds(slot, BATTLE_EFFECT_COUNT);
     work                               = SELF(PartyMember);
     g_BattleEffects[slot].target.party = work;
     work->header.step++;

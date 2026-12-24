@@ -232,7 +232,7 @@ MATCH static void Boss_EndBattle(void) {
     Battle_ShowActorEntry(7);
     Battle_CopyActorEntry(7, (PartyMember*)&g_BattleEnemyBattlers[1], 1);
     SELF_SET(Battle_FindActorEntry(7));
-    Seam_GuardNullVoid(g_Self);
+    Seam_ReturnIfNull(g_Self);
     Area_SceneSelectRecord(0x5F);
     SELF(PartyMember)->mirror     = 0;
     SELF(PartyMember)->scale_flag = 0;

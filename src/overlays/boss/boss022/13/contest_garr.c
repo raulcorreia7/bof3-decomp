@@ -72,7 +72,7 @@ MATCH static void Boss_ChooseBattleEnding(void) {
 MATCH static void Boss_EndBattle(void) {
     Battle_ShowActorEntry(0);
     SELF_SET(Battle_FindActorEntry(0));
-    Seam_GuardNullVoid(g_Self);
+    Seam_ReturnIfNull(g_Self);
     Area_SceneSelectRecord(0xAA);
     SELF(Actor)->mirror     = 0;
     SELF(Actor)->scale_flag = 0;

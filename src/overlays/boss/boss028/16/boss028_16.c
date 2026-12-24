@@ -34,7 +34,7 @@ MATCH void Boss_SpawnDropEffect(void) {
     }
     if (Battle_IsEnemyBlocked() != 0) {
         index = Battle_AllocEffect(BATTLE_EFFECT_MODE_BOSS, 2) & BYTE_MASK;
-        Seam_GuardIndexVoid(index, BATTLE_EFFECT_COUNT);
+        Seam_ReturnIfOutOfBounds(index, BATTLE_EFFECT_COUNT);
         g_BattleEffects[index].header.mode  = 0;
         g_BattleEffects[index].target.party = SELF(PartyMember);
         SELF(Actor)->header.step += 1;
@@ -129,7 +129,7 @@ MATCH static void Boss_InitDropEffect(void) {
     party->vars[2]          = 0;
     party->arg.count        = 6;
     slot                    = Battle_AllocEffect(BATTLE_EFFECT_MODE_BOSS, 2) & BYTE_MASK;
-    Seam_GuardIndexVoid(slot, BATTLE_EFFECT_COUNT);
+    Seam_ReturnIfOutOfBounds(slot, BATTLE_EFFECT_COUNT);
     g_BattleEffects[slot].header.mode  = 1;
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     SELF(PartyMember)->header.step += 1;

@@ -109,7 +109,7 @@ MATCH static void Boss_EndBattle(void) {
 
     Battle_ShowActorEntry(0);
     work = (u8*)Battle_FindActorEntry(0);
-    Seam_GuardNullAction(work, {
+    Seam_OnNull(work, {
         Battle_ClearActorEntry(1);
         Battle_ClearActorEntry(2);
         return;

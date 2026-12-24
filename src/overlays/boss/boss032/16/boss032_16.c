@@ -73,7 +73,7 @@ MATCH static void Boss_EndBattle(void) {
 
     Battle_ShowActorEntry(0);
     entry = Battle_FindActorEntry(0);
-    Seam_GuardNullVoid(entry);
+    Seam_ReturnIfNull(entry);
     g_CurrentActor = entry;
     SELF_SET(entry);
     Script_Select(0);

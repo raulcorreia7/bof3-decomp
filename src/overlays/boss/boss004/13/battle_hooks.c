@@ -171,7 +171,7 @@ MATCH static void Boss_EndMinerForemanBattle(void) {
     Battle_ShowActorEntry(5);
     Battle_CopyActorEntry(5, (PartyMember*)&g_BattleEnemyBattlers[1], 1);
     SELF_SET(Battle_FindActorEntry(5));
-    Seam_GuardNullVoid(g_Self);
+    Seam_ReturnIfNull(g_Self);
     Area_SceneSelectRecord(0x5F);
     SELF(PartyMember)->scale_flag = 0;
     SELF(PartyMember)->mirror     = 1;
