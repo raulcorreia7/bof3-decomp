@@ -61,13 +61,18 @@ def is_header(path: str) -> bool:
     return path.endswith(".h") and path not in BODIES
 
 
-def marks(texts: dict[str, str], d: cparse.Decl) -> set[str]:
+def _marks_lines(lines_of: dict[str, list[str]], d: cparse.Decl) -> set[str]:
     """Return the storage words written on the declaration's line (or the line above it)."""
-    lines = texts[d.file].split("\n")
+    lines = lines_of[d.file]
     text = lines[d.line - 1]
     if re.match(r"\s*\w+\s*\(", text) and d.line > 1:
         text = lines[d.line - 2] + " " + text
     return set(re.findall(r"\b(static|extern|inline|INLINE)\b", text.split("(")[0]))
+
+
+def marks(texts: dict[str, str], d: cparse.Decl) -> set[str]:
+    """Return the storage words written on the declaration's line (or the line above it)."""
+    return _marks_lines({d.file: texts[d.file].split("\n")}, d)
 
 
 def image_of(root: Path) -> dict[str, str]:
@@ -148,24 +153,30 @@ def classify(
 ) -> list[dict[str, str]]:
     """Return one audit row per function."""
     texts, tree, units, closure, units_including = _prepare(texts, tree)
+    lines_of = {f: t.split("\n") for f, t in texts.items()}
     body = {u: sorted(f for f in closure[u] if not is_header(f)) for u in units}
     count = {}
+    units_with_ident: dict[str, list[str]] = collections.defaultdict(list)
     for u in units:
         c: collections.Counter[str] = collections.Counter()
         for f in body[u]:
             c.update(IDENT.findall(tree.stripped[f]))
         count[u] = c
-    macro_names = {
-        f: set(
+        for ident in c:
+            units_with_ident[ident].append(u)
+    headers_with_macro_ident: dict[str, list[str]] = collections.defaultdict(list)
+    for f, t in texts.items():
+        if not is_header(f):
+            continue
+        idents = set(
             IDENT.findall(
                 " ".join(
                     re.findall(r"^[ \t]*#[ \t]*define[^\n]*(?:\\\n[^\n]*)*", t, re.M)
                 )
             )
         )
-        for f, t in texts.items()
-        if is_header(f)
-    }
+        for ident in idents:
+            headers_with_macro_ident[ident].append(f)
     defined_in: dict[str, set[str]] = collections.defaultdict(set)
     for name, found in tree.decls.items():
         for d in found:
@@ -182,6 +193,9 @@ def classify(
         if asm_root
         else {}
     )
+    bodies_by_image: dict[str, set[str]] = collections.defaultdict(set)
+    for u in units:
+        bodies_by_image[images.get(u, "")].update(body[u])
     out = []
     for name, found in sorted(tree.decls.items()):
         if name in tree.macros:
@@ -192,43 +206,46 @@ def classify(
         d = defs[0]
         if d.file in BODIES:
             continue
-        owners = sorted(u for u in units if d.file in closure[u])
+        owners = units_including.get(d.file, [])
         if not owners:
             continue
-        home = images.get(owners[0], "")
-        found_marks = marks(texts, d)
+        owner0 = owners[0]
+        owner_set = set(owners)
+        home = images.get(owner0, "")
+        found_marks = _marks_lines(lines_of, d)
         seen = set().union(*(closure[u] for u in owners))
-        same = {u for u in units if images.get(u) == home}
+        same_bodies = bodies_by_image.get(home, set())
         protos = [
             p
             for p in found
-            if p.kind == "proto"
-            and (p.file in seen or p.file in {b for u in same for b in body[u]})
+            if p.kind == "proto" and (p.file in seen or p.file in same_bodies)
         ]
         header_protos = sorted({p.file for p in protos if is_header(p.file)})
+        def_files = {x.file for x in defs}
         c_protos = sorted({p.file for p in protos if not is_header(p.file)})
-        decl_in_body = sum(1 for x in found if x.file in body[owners[0]])
-        in_file = max(0, count[owners[0]][name] - decl_in_body)
-        users = sorted(
-            u
-            for u in units
-            if u in same
-            and u not in owners
-            and count[u][name]
-            and u not in defined_in[name]
-        )
-        macro_use = any(
-            name in macro_names.get(h, ())
-            for u in same
-            if u not in owners
-            for h in closure[u]
-        )
-        abroad = sorted(
-            u
-            for u in units
-            if u not in same and count[u][name] and u not in defined_in[name]
-        )
-        own_images = {images.get(u) for u in defined_in[name]}
+        owner0_body = set(body[owner0])
+        decl_in_body = sum(1 for x in found if x.file in owner0_body)
+        in_file = max(0, count[owner0][name] - decl_in_body)
+        def_units = defined_in[name]
+        users = []
+        abroad = []
+        for u in units_with_ident.get(name, ()):
+            if u in def_units:
+                continue
+            if images.get(u, "") == home:
+                if u not in owner_set:
+                    users.append(u)
+            else:
+                abroad.append(u)
+        macro_use = False
+        for h in headers_with_macro_ident.get(name, ()):
+            if any(
+                images.get(u, "") == home and u not in owner_set
+                for u in units_including.get(h, ())
+            ):
+                macro_use = True
+                break
+        own_images = {images.get(u) for u in def_units}
         rows_using = sorted(k for k in table_users.get(name, ()) if k not in own_images)
         by_alias = [k for k in rows_using if name in borrowed.get(k, ())]
         c_elsewhere = len(users) + macro_use + len(by_alias)
@@ -237,7 +254,7 @@ def classify(
         )
         now = "static" if "static" in found_marks else "extern"
         wanted = "extern" if c_elsewhere else ("static" if in_file else "extern")
-        stray = [f for f in c_protos if f not in {x.file for x in defs}]
+        stray = [f for f in c_protos if f not in def_files]
         if stray:
             action = "local-extern"
         elif now == "extern" and not c_elsewhere and in_file and not asm_reached:
@@ -289,6 +306,7 @@ def analyze(
 ) -> dict[str, list[str]]:
     """Return hits for each linkage rule."""
     texts, tree, units, closure, units_including = _prepare(texts, tree)
+    lines_of = {f: t.split("\n") for f, t in texts.items()}
     named_in_rows = set().union(*rows.values()) if rows else set()
     asm_names = {m for n in units for m in INCLUDE_ASM.findall(texts[n])}
     macro_seam_defs = {
@@ -302,19 +320,27 @@ def analyze(
     info = {}
     defs_by_file: dict[str, set[str]] = collections.defaultdict(set)
     for name, found_decls in tree.decls.items():
-        info[name] = [(d, marks(texts, d)) for d in found_decls]
+        info[name] = [(d, _marks_lines(lines_of, d)) for d in found_decls]
         for d in found_decls:
             if d.kind == "def":
                 defs_by_file[d.file].add(name)
     body_files = {u: {f for f in closure[u] if not is_header(f)} for u in units}
-    refs = {
-        u: {n for f in body_files[u] for n in IDENT.findall(tree.stripped[f])}
-        for u in units
-    }
+    units_with_ref: dict[str, list[str]] = collections.defaultdict(list)
+    for u in units:
+        seen_idents: set[str] = set()
+        for f in body_files[u]:
+            seen_idents.update(IDENT.findall(tree.stripped[f]))
+        for ident in seen_idents:
+            units_with_ref[ident].append(u)
     unit_defs = {
         u: {n for f in closure[u] if f in defs_by_file for n in defs_by_file[f]}
         for u in units
     }
+    def_images_by_name: dict[str, set[str]] = collections.defaultdict(set)
+    for u in units:
+        img = images.get(u, "")
+        for n in unit_defs[u]:
+            def_images_by_name[n].add(img)
     public: dict[str, set[str]] = collections.defaultdict(set)
     for name, L in info.items():
         for d, m in L:
@@ -330,36 +356,33 @@ def analyze(
                     f"{where(p)}: {name}: static prototype in a header"
                 )
             elif "static" not in m:
-                for u in units_including.get(p.file, ()):
-                    hit = next(
-                        (
-                            d
-                            for d, dm in defs
-                            if "static" in dm
-                            and d.file in closure[u]
-                            and not is_header(d.file)
-                        ),
-                        None,
-                    )
-                    if hit is not None:
-                        found[RULES[0]].append(
-                            f"{where(hit)}: {name}: static, declared extern in {p.file}"
+                static_defs = [
+                    d for d, dm in defs if "static" in dm and not is_header(d.file)
+                ]
+                if static_defs:
+                    for u in units_including.get(p.file, ()):
+                        hit = next(
+                            (d for d in static_defs if d.file in closure[u]),
+                            None,
                         )
-                        break
+                        if hit is not None:
+                            found[RULES[0]].append(
+                                f"{where(hit)}: {name}: static, declared extern in {p.file}"
+                            )
+                            break
         for d, m in defs:
             if "static" not in m or is_header(d.file):
                 continue
             owners = set(units_including.get(d.file, ()))
-            elsewhere = sorted(
+            elsewhere = [
                 u
-                for u in units
+                for u in units_with_ref.get(name, ())
                 if u not in owners
-                and name in refs[u]
                 and name not in unit_defs[u]
                 and name not in public[images.get(u, "")]
-            )
+            ]
             homes = {images.get(o, "") for o in owners}
-            defined_in = {images.get(u, "") for u in units if name in unit_defs[u]}
+            defined_in = def_images_by_name.get(name, set())
             tables = sorted(
                 k
                 for k, v in borrowed.items()
@@ -391,9 +414,8 @@ def analyze(
             if p.unspecified:
                 continue
             if shapes and not any(
-                p.file in closure[u]
-                and any(q.file in closure[u] for q in shapes.values())
-                for u in units
+                any(q.file in closure[u] for q in shapes.values())
+                for u in units_including.get(p.file, ())
             ):
                 continue
             shapes.setdefault((p.ret, tuple(t for t, _ in p.params if t != "void")), p)

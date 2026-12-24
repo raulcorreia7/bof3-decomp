@@ -3,7 +3,6 @@
 
 #include "game.h"
 #include "battle/functions.h"
-#include "scenario/effect.h"
 
 #define BATTLE_PANEL_BYTE_CELLS_SIZE         0x1E
 #define BATTLE_PANEL_BYTE_CELLS_PAD_00_BYTES 0x12

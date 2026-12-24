@@ -1,5 +1,5 @@
 /* area062: one source file; the bytes show no boundary inside this image. */
-#include "area062_13.h"
+#include "overlays/area/worlds/world01.h"
 #include "hooks/mods.h"
 
 #define AREA062_EXITS_BYTES        36

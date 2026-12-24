@@ -260,13 +260,10 @@ MATCH void Area_LiftAreaEvent(void) {
                     g_SpawnedActors[slot].header.flags                               = ACTOR_FLAG_IN_USE;
                     g_SpawnedActors[g_SaveData.scene_event.selection].type           = 19;
                     g_SpawnedActors[g_SaveData.scene_event.selection].camera_angle.x = -682;
-                    FAKE_BARRIER();
                     g_SpawnedActors[g_SaveData.scene_event.selection].camera_angle.y = g_AreaCameraAngle.vy;
-                    FAKE_BARRIER();
                     g_SpawnedActors[g_SaveData.scene_event.selection].camera_angle.z = 512;
-                    FAKE_BARRIER();
-                    g_SpawnedActors[g_SaveData.scene_event.selection].layer = 32;
-                    g_SaveData.scene_event.step                             = 14;
+                    g_SpawnedActors[g_SaveData.scene_event.selection].layer          = 32;
+                    g_SaveData.scene_event.step                                      = 14;
                 }
             }
             break;

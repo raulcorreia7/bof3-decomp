@@ -8,6 +8,7 @@
 #define SCENE_FRAME_HANDLER_COUNT   3
 #define SCENE_STATE_HANDLER_COUNT   17
 #include "overlays/scenario/scenario.h"
+#include "area/effects.h"
 
 enum {
     SCENA09_SPARK_OFFSETS_COUNT    = 8,

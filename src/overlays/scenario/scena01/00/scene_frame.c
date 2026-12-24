@@ -1,6 +1,7 @@
 /* scena01: scene modes. */
 #include "hooks/viewport.h"
 #include "scena01_00.h"
+#include "area/effects.h"
 
 #include "shared/Area_DrawDimQuad.inc.c"
 

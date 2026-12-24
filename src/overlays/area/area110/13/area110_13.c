@@ -1,5 +1,5 @@
 /* area110: one source file; the bytes show no boundary inside this image. */
-#include "area110_13.h"
+#include "overlays/area/worlds/world02.h"
 
 #define AREA110_SETUP_STREAM_BYTES 108
 #define AREA110_SCRIPTS_COUNT      1

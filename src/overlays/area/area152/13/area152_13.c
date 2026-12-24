@@ -3,6 +3,7 @@
 /* area152: the overlay's own code, ahead of the first recurring or proven edge. */
 
 #include "overlays/area/shared/UI_MessageClearOnCancel.inc.c"
+#include "overlays/area/area.h"
 
 /* func_801F2C38 */
 MATCH void Area_Init(void) {
@@ -150,3 +151,6 @@ MATCH void Area_WorldMapStartCellActor(void) {
 #include "overlays/area/shared/Area_StepStreamSetDrawMode.inc.c"
 
 #include "overlays/area/shared/Area_WorldMapUpdateClouds.inc.c"
+
+/* D_801F2C00 */
+const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(152);

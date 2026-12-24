@@ -1,5 +1,6 @@
 /* area150: one source file; the bytes show no boundary inside this image. */
 #include "area150_13.h"
+#include "common.h"
 
 /* func_801F2C38 */
 MATCH void Area_RefillWaterJugs(void) {
@@ -97,3 +98,7 @@ MATCH static u8 Area_TestEventTrigger(s32 x, s32 y) {
     }
     return 0;
 }
+
+/* Loader-verified payload id: 52 + area. */
+/* D_801F2C00 */
+u32 g_AreaModuleId = 202;

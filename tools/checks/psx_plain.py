@@ -31,7 +31,7 @@ from bof3.core.io import repo_layout
 from bof3.link import symbols
 from bof3.resolve.layout import read_splat
 from checks import sources as check_sources
-from harness.direct import DirectCache, compiler_deps, make_watch
+from harness.direct import DirectCache, compiler_deps, linemarker_deps, make_watch
 
 COMPILER = Path("toolchains/gcc-2.7.2-psx")
 BASE_INCLUDES = ("-Isrc", "-Iinclude", "-isystem", "include/platform/psx/psyq")
@@ -75,6 +75,15 @@ def parse_assembly(text: str) -> tuple[set[str], set[str]]:
     return needed - defined, defined
 
 
+def _available_cpus() -> int:
+    """Return the CPUs this process may run on."""
+    count = os.cpu_count() or 1
+    try:
+        return max(1, min(count, len(os.sched_getaffinity(0))))
+    except (AttributeError, OSError):
+        return count
+
+
 def compile_and_scan(
     root: Path,
     tool: str,
@@ -95,10 +104,14 @@ def compile_and_scan(
         if isinstance(payload, dict):
             return set(payload["needed"]), set(payload["defined"]), ""
 
-    def remember(payload: dict) -> None:
+    def remember(payload: dict, pre_bytes: bytes | None = None) -> None:
         if direct is None or direct_key is None:
             return
-        deps = compiler_deps([*cc, *flags, *includes], source, cwd=root)
+        deps = (
+            linemarker_deps(pre_bytes)
+            if pre_bytes is not None
+            else compiler_deps([*cc, *flags, *includes], source, cwd=root)
+        )
         if deps is None:
             return
         direct.store(
@@ -108,41 +121,71 @@ def compile_and_scan(
         )
 
     key = None
+    pre_bytes: bytes | None = None
     if cache is not None:
         pre = subprocess.run(
             [*cc, "-E", *args], check=False, capture_output=True, cwd=root
         )
-        pre_sha = hashlib.sha1(pre.stdout).hexdigest()
-        key = hashlib.sha1(
-            f"psx_plain1\0{tool}\0{' '.join(flags)}\0{pre_sha}".encode()
-        ).hexdigest()
-        hit = cache / key
-        if hit.is_file() and hit.stat().st_size:
-            stored = json.loads(hit.read_text(encoding="utf-8"))
-            hit.touch()
-            remember(stored)
-            return set(stored["needed"]), set(stored["defined"]), ""
-    made = subprocess.run(
-        [*cc, "-S", "-o", "-", *args],
-        check=False,
-        capture_output=True,
-        text=True,
-        cwd=root,
-    )
-    if made.returncode != 0:
-        lines = [
-            ln for ln in (made.stdout + made.stderr).splitlines() if "warning" not in ln
-        ]
+        if pre.returncode == 0:
+            pre_bytes = pre.stdout
+            pre_sha = hashlib.sha1(pre_bytes).hexdigest()
+            key = hashlib.sha1(
+                f"psx_plain1\0{tool}\0{' '.join(flags)}\0{pre_sha}".encode()
+            ).hexdigest()
+            hit = cache / key
+            if hit.is_file() and hit.stat().st_size:
+                stored = json.loads(hit.read_text(encoding="utf-8"))
+                hit.touch()
+                remember(stored, pre_bytes)
+                return set(stored["needed"]), set(stored["defined"]), ""
+        else:
+            lines = [
+                ln
+                for ln in (
+                    pre.stdout.decode("utf-8", "replace")
+                    + pre.stderr.decode("utf-8", "replace")
+                ).splitlines()
+                if "warning" not in ln
+            ]
+            return (
+                set(),
+                set(),
+                f"psx-plain: {source} does not compile\n" + "\n".join(lines),
+            )
+    if pre_bytes is not None:
+        made_raw = subprocess.run(
+            [*cc, *flags, *includes, "-x", "cpp-output", "-S", "-o", "-", "-"],
+            input=pre_bytes,
+            check=False,
+            capture_output=True,
+            cwd=root,
+        )
+        made_rc = made_raw.returncode
+        made_out = made_raw.stdout.decode("utf-8", "replace")
+        made_err = made_raw.stderr.decode("utf-8", "replace")
+    else:
+        made = subprocess.run(
+            [*cc, "-S", "-o", "-", *args],
+            check=False,
+            capture_output=True,
+            text=True,
+            cwd=root,
+        )
+        made_rc = made.returncode
+        made_out = made.stdout
+        made_err = made.stderr
+    if made_rc != 0:
+        lines = [ln for ln in (made_out + made_err).splitlines() if "warning" not in ln]
         return (
             set(),
             set(),
             f"psx-plain: {source} does not compile\n" + "\n".join(lines),
         )
-    needed, defined = parse_assembly(made.stdout)
+    needed, defined = parse_assembly(made_out)
     payload = {"needed": sorted(needed), "defined": sorted(defined)}
     if key is not None and cache is not None:
         (cache / key).write_text(json.dumps(payload), encoding="utf-8")
-        remember(payload)
+        remember(payload, pre_bytes)
     return needed, defined, ""
 
 
@@ -227,9 +270,7 @@ def main(argv: list[str]) -> int:
     jobs = (
         max(1, int(argv[1]))
         if len(argv) > 1
-        else (
-            int(os.environ.get("HEAVY_JOBS", 0)) or max(1, (os.cpu_count() or 4) // 4)
-        )
+        else (int(os.environ.get("HEAVY_JOBS", 0)) or _available_cpus())
     )
     if not (root / COMPILER / "gcc").is_file():
         print(f"psx-plain: {COMPILER} is missing; run tools/setup.sh", file=sys.stderr)

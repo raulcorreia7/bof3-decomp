@@ -1,5 +1,5 @@
 /* area113: one source file; the bytes show no boundary inside this image. */
-#include "area113_13.h"
+#include "overlays/area/worlds/world02.h"
 
 #define AREA113_EXITS_BYTES           12
 #define AREA113_SETUP_STREAM_BYTES    20

@@ -1,5 +1,6 @@
 /* area156: one source file; the bytes show no boundary inside this image. */
-#include "area156_13.h"
+#include "overlays/area/worlds/world04.h"
+#include "overlays/area/area.h"
 
 #define AREA_CELL_CORNERS ((u8*)(AREA_MAP_BUNDLE + 1))
 
@@ -50,3 +51,6 @@ MATCH static void Area_WaveCells(void) {
     g_PartyActors[0].vel.z   = 0;
     g_AreaCameraRefreshCount = 2;
 }
+
+/* D_801F2C00 */
+EMIModuleId g_AreaModuleId = AREA_MODULE_ID(156);

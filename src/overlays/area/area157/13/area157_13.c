@@ -1,4 +1,5 @@
 #include "area157_13.h"
+#include "overlays/area/area.h"
 
 /* area157: the overlay's own code, ahead of the first recurring or proven edge. */
 
@@ -197,3 +198,6 @@ MATCH void Area_LockTriggerSlideClose(void) {
         SELF(Actor)->header.step = 1;
     }
 }
+
+/* D_801F2C00 */
+const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(157);

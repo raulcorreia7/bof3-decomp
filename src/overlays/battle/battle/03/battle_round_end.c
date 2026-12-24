@@ -806,7 +806,6 @@ MATCH static u8 Battle_ApplyTurnDamage(void) {
             g_Game.members[slot].u.turn.hp_change = 0;
             g_Game.members[slot].u.turn.ap_change = 0;
             /* FAKE: keeps the mode byte load after the two stores (the scheduler hoists it above them). */
-            FAKE_BARRIER();
             if (g_SaveData.party.formation == 5) {
                 g_Game.members[slot].u.turn.hp_change -= 1;
             }
