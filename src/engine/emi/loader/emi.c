@@ -150,7 +150,7 @@ MATCH void EMI_ReadToc(void) {
 
     tag_index             = 7;
     loader_word           = &g_EmiRingBase;
-    loader_state          = SIBLING_PTR(loader_word, EMIStream, ring_base, state, u8);
+    loader_state          = SIBLING_ADDR(loader_word, EMIStream, ring_base, state, u8);
     header_address        = *loader_word;
     tag_count             = 7;
     header                = MEM_PTR(u8, header_address);

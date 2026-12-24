@@ -106,9 +106,9 @@ typedef u8* PsxAddress;
 
 /* Typed pointer or lvalue for `to_member` reached from a pointer `ptr` to
  * `from_member` in the same `type` record. */
-#define SIBLING_PTR(ptr, type, from_member, to_member, to_type)          \
+#define SIBLING_ADDR(ptr, type, from_member, to_member, to_type)         \
     ((to_type*)((u8*)(ptr) + FIELD_DELTA(type, from_member, to_member)))
 #define SIBLING_REF(ptr, type, from_member, to_member, to_type) \
-    (*SIBLING_PTR(ptr, type, from_member, to_member, to_type))
+    (*SIBLING_ADDR(ptr, type, from_member, to_member, to_type))
 
 #endif
