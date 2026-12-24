@@ -1404,7 +1404,7 @@ def native_unit_rows(
     return [row for row in units if row[1] != SDK_UNIT_PREFIX + "SpuGetKeyStatus.c"]
 
 
-_EMIT_DIGEST_VERSION = "v2"
+_EMIT_DIGEST_VERSION = "v3"
 
 
 def _emit_inputs_digest(
@@ -1558,6 +1558,8 @@ def _store_cache_from_out(
 
 
 _NATIVE_HOOK_PREAMBLE = (
+    "#ifndef _BOF3_NATIVE_HOOK_PREAMBLE_DEFINED\n"
+    "#define _BOF3_NATIVE_HOOK_PREAMBLE_DEFINED 1\n"
     "void* native_psx_addr(unsigned int addr);\n"
     "void  native_on_frame_boundary(void);\n"
     "int   native_play_logo_movie(void);\n"
@@ -1569,6 +1571,7 @@ _NATIVE_HOOK_PREAMBLE = (
     "#endif\n"
     "#ifndef HOOK_LOGO_MOVIE\n"
     "#define HOOK_LOGO_MOVIE() native_play_logo_movie()\n"
+    "#endif\n"
     "#endif\n"
 )
 
@@ -1612,7 +1615,24 @@ _ARCHIVE_BUNDLE_MAX_UNITS = 24
 _ARCHIVE_BUNDLE_MAX_LINES = 5500
 _TAG_DEF = re.compile(r"^\s*(?:struct|union|enum)\s+([A-Za-z_]\w*)\s*\{", re.M)
 _ASSERT_SIZE_DEF = re.compile(r"\bASSERT_(?:PSX_)?SIZE\s*\(\s*([A-Za-z_]\w*)\s*,")
-_COMMON_PREFIX_MACROS = ("PSX_ADDR", "HOOK_FRAME_BOUNDARY", "HOOK_LOGO_MOVIE")
+_PORT_CONTRACT_MACRO_PREFIXES = (
+    "PSX_",
+    "PSYQ_",
+    "HOOK_",
+    "DECOMP_",
+    "VIEWPORT_",
+)
+_PORT_CONTRACT_MACROS = frozenset(
+    {
+        "PSX_ADDR",
+        "HOOK_FRAME_BOUNDARY",
+        "HOOK_LOGO_MOVIE",
+        "KERNEL_RAM",
+        "OT_TYPE",
+        "O_TAG",
+        "MEM_PTR",
+    }
+)
 
 
 def _strip_comments_text(raw: str) -> str:
@@ -1845,10 +1865,19 @@ def _unit_tag_defs(root: Path, src_path: Path) -> frozenset[str]:
     return frozenset(tags)
 
 
+def _is_port_contract_macro(name: str) -> bool:
+    return name in _PORT_CONTRACT_MACROS or name.startswith(
+        _PORT_CONTRACT_MACRO_PREFIXES
+    )
+
+
 def _undef_epilogue(prefix_names: list[str], local_macros: set[str]) -> str:
-    """Return explicit ``#undef`` lines clearing an image's prefix and unit macros."""
-    to_undef: list[str] = list(_COMMON_PREFIX_MACROS)
-    to_undef.extend(prefix_names)
+    """Return explicit ``#undef`` lines clearing an image's prefix and unit macros.
+
+    Host/port contract macros (``PSX_*``, ``PSYQ_*``, ``HOOK_*``, etc.) are never
+    undefined so a ``-include port.h`` prelude stays intact across bundled images.
+    """
+    to_undef: list[str] = list(prefix_names)
     for m in sorted(local_macros):
         if m.endswith(("_H", "_H_", "_INCLUDED")):
             continue
@@ -1856,7 +1885,7 @@ def _undef_epilogue(prefix_names: list[str], local_macros: set[str]) -> str:
     seen: set[str] = set()
     lines: list[str] = []
     for name in to_undef:
-        if name and name not in seen:
+        if name and name not in seen and not _is_port_contract_macro(name):
             seen.add(name)
             lines.append(f"#undef {name}\n")
     return "".join(lines)
