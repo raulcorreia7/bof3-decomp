@@ -5,6 +5,7 @@
  * payload prologue and the area data symbols. Only this image includes the
  * file. */
 
+#include "game/item.h"
 #include "overlays/area/worlds/world00.h"
 #include "platform/platform.h"
 
@@ -48,15 +49,10 @@ ASSERT_SIZE(FishingShopOverlayHeader, 0xc);
 /* D_800F5000 */
 extern const FishingShopOverlayHeader g_FishingShopHeader;
 #if HOOK_TABLE_BASE_ENABLED
-  #define FISHING_TRADES HOOK_TABLE_PTR(ManilloTrade, fishing_trades, g_FishingTrades)
+  #define FISHING_TRADES     HOOK_TABLE_PTR(ManilloTrade, fishing_trades, g_FishingTrades)
+  #define FISHING_SHOP_STOCK HOOK_TABLE_PTR(ManilloStock, fishing_shop_stock, g_FishingShopStock)
 #else
-  #define FISHING_TRADES g_FishingTrades
-#endif
-/* The trade ids each pond offers, by g_GameEntryFacing, GAME_NONE after the last; the area image owns them. */
-extern u8 g_FishingShopStock[MANILLO_SHOP_COUNT][MANILLO_TRADE_COUNT];
-#if HOOK_TABLE_BASE_ENABLED
-  #define FISHING_SHOP_STOCK ((u8(*)[MANILLO_TRADE_COUNT])HOOK_TABLE_BASE(fishing_shop_stock, g_FishingShopStock))
-#else
+  #define FISHING_TRADES     g_FishingTrades
   #define FISHING_SHOP_STOCK g_FishingShopStock
 #endif
 
@@ -65,6 +61,6 @@ void Fishing_ShopDrawItemIcon(s32 x, s32 y, s32 item_id, s32 category, u8 select
 /* func_801D799C */
 void Fishing_DrawWindowFill(s16 x, s16 y, u8 height, u8 style);
 /* func_801D9534 */
-s32  Fishing_DrawWindowFrame(s16 frame_x, u16 frame_y, s16 frame_width, s16 frame_height, u8 frame_mode);
+void Fishing_DrawWindowFrame(s16 frame_x, u16 frame_y, s16 frame_width, s16 frame_height, u8 frame_mode);
 
 #endif

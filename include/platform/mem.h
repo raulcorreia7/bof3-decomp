@@ -97,4 +97,18 @@ typedef u8* PsxAddress;
 /* Point the cell at a record of any type: the cell holds the record as an untyped pointer. */
 #define SELF_SET(record)          (g_Self = (void*)(record))
 
+/* Signed byte distance from `from_member` to `to_member` within `type`.
+ * Evaluates to a compile-time constant on both 32-bit PS1 and 64-bit hosts so
+ * PS1 GCC 2.7.2 emits the exact retail immediate displacement while 64-bit
+ * builds automatically account for wider pointer fields in between. */
+#define FIELD_DELTA(type, from_member, to_member)                                       \
+    ((sptr)DECOMP_OFFSETOF(type, to_member) - (sptr)DECOMP_OFFSETOF(type, from_member))
+
+/* Typed pointer or lvalue for `to_member` reached from a pointer `ptr` to
+ * `from_member` in the same `type` record. */
+#define SIBLING_ADDR(ptr, type, from_member, to_member, to_type)         \
+    ((to_type*)((u8*)(ptr) + FIELD_DELTA(type, from_member, to_member)))
+#define SIBLING_REF(ptr, type, from_member, to_member, to_type) \
+    (*SIBLING_ADDR(ptr, type, from_member, to_member, to_type))
+
 #endif

@@ -2211,10 +2211,6 @@ MATCH void Battle_QueueAttackCommands(void) {
     /* Direct member_index adds a second base and moves the branch target at +0x14. */
     s8* cursor = (s8*)&g_Battle + DECOMP_OFFSETOF(BattleState, command_count);
 
-    enum {
-        MEMBER_DISTANCE = DECOMP_OFFSETOF(BattleState, command_count) - DECOMP_OFFSETOF(BattleState, member_index)
-    };
-
     if (*cursor < BATTLE_PARTY_CHARACTERS_COUNT) {
         s8* count = cursor;
 
@@ -2223,9 +2219,9 @@ MATCH void Battle_QueueAttackCommands(void) {
             if (member == GAME_NONE) {
                 break;
             }
-            count[-MEMBER_DISTANCE]                      = member;
-            g_Game.members[member].u.turn.command.type   = BATTLE_COMMAND_ATTACK;
-            member                                       = count[-MEMBER_DISTANCE];
+            SIBLING_REF(count, BattleState, command_count, member_index, s8) = member;
+            g_Game.members[member].u.turn.command.type                       = BATTLE_COMMAND_ATTACK;
+            member = SIBLING_REF(count, BattleState, command_count, member_index, s8);
             g_Game.members[member].u.turn.command.target = BATTLE_PARTY_CHARACTERS_COUNT;
             (*count)++;
         }

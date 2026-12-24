@@ -1040,11 +1040,6 @@ MATCH void Battle_DrawEventPanelMessage(void) {
 
 /* func_801E960C */
 MATCH void Battle_UpdateEnemyPanel(void) {
-    enum {
-        ENEMY_HP     = DECOMP_OFFSETOF(EnemyBattler, hp) - DECOMP_OFFSETOF(EnemyBattler, name),
-        ENEMY_MAX_HP = DECOMP_OFFSETOF(EnemyBattler, stats.max_hp) - DECOMP_OFFSETOF(EnemyBattler, name)
-    };
-
     MenuPanelTask* panel;
     u32            slot;
     u8*            record;
@@ -1058,9 +1053,10 @@ MATCH void Battle_UpdateEnemyPanel(void) {
     /* The enemy record starts at name. Direct hp and max_hp addresses change
      * the base adjustment at +0x8C from -724 to -840. */
     record = (u8*)&ENEMY_COMBATANT(panel->v.gauge.slot) + DECOMP_OFFSETOF(EnemyBattler, name);
-    Battle_DispatchPanelTaskStep(&panel->v.gauge.hp_bar, record + ENEMY_MAX_HP, &panel->u.battle.max_hp,
-                                 &panel->u.battle.hp, record + ENEMY_HP, &panel->flags, &panel->u.battle.pad_08[0],
-                                 &panel->v.gauge.w);
+    Battle_DispatchPanelTaskStep(&panel->v.gauge.hp_bar, record + FIELD_DELTA(EnemyBattler, name, stats.max_hp),
+                                 &panel->u.battle.max_hp, &panel->u.battle.hp,
+                                 record + FIELD_DELTA(EnemyBattler, name, hp), &panel->flags,
+                                 &panel->u.battle.pad_08[0], &panel->v.gauge.w);
 
     if (Battle_SlotIsBlocked(g_UIPanelCurrent->v.gauge.slot) != 0 && g_UIPanelCurrent->flags == 0) {
         g_UIPanelCurrent->state = 3;

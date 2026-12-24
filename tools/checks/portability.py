@@ -76,6 +76,7 @@ PTR_OFFSET_CAST = re.compile(
     r"(?:\*\s*)?\(\s*(?:(?:const|volatile|struct)\s+)*"
     r"(?:[A-Za-z_]\w*\s*\*{2,}|[A-Za-z_]*Callback\s*\*)\s*\)\s*\(\s*&[^;\n]*\+"
 )
+NEG_HEX_OFFSET = re.compile(r"\b\w+\s*\[\s*-0[xX][0-9a-fA-F]+\s*\]")
 MACROS = re.compile(
     r"\b(?:MEM_PTR|MEM|HW_REF|SP_PTR|SP_REF|AREA_WORK_AS|KERNEL_RAM|FIELD_PTR|FIELD)[ \t]*\("
 )
@@ -130,6 +131,8 @@ def scan(path: str, text: str) -> Counter[str]:
             found["dialect"] += 1
         if PTR_OFFSET_CAST.search(line):
             found["ptr-offset-cast"] += 1
+        if NEG_HEX_OFFSET.search(line):
+            found["neg-hex-offset"] += 1
         if STRIDE_MAGIC.search(line) and not re.match(
             r"\s*(?:#\s*define\b|ASSERT_(?:PSX_)?SIZE\b)", line
         ):
