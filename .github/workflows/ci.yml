@@ -117,7 +117,7 @@ jobs:
           DPRINT: "true"
           HEAVY_JOBS: ${{ runner.environment == 'self-hosted' && '8' || '4' }}
           GH_TOKEN: ${{ github.token }}
-          PUSH_BASE: ${{ github.event.before }}
+          PUSH_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
           if [ -n "$PR_NUMBER" ]; then

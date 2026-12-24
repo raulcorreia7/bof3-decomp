@@ -238,3 +238,15 @@ def test_party_change_and_post_writeback(
     assert build.returncode == 0, build.stderr
     run = subprocess.run([binary], capture_output=True, text=True, check=False)
     assert run.returncode == 0, run.stderr
+
+
+def test_ally_button_color_uses_can_change_party_hook() -> None:
+    inc = (ROOT / "src/overlays/menu/shared/Menu_DrawCommandWindows.inc.c").read_text(
+        encoding="utf-8"
+    )
+    assert "g_MenuCommandRows[row][1 + i] == 0x12" in inc
+    assert "HOOK_CAN_CHANGE_PARTY_CHECK(" in inc
+    assert (
+        "(g_GameArea.request_flags & AREA_LOAD_FLAG_WORLD_MAP), g_GameArea.area_id)"
+        in inc
+    )
