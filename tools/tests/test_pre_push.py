@@ -132,6 +132,8 @@ def test_a_branch_that_drops_a_named_type_fails(tmp_path: Path) -> None:
     result = pre_push(repo, tmp_path)
     assert "FAIL  kept" in result.stdout
     assert (repo / "build/pre-push/kept.rc").read_text().strip() == "1"
+    assert "--- FAIL kept (last 80 lines) ---" in result.stdout
+    assert "--- FAIL names" not in result.stdout
 
 
 def test_uncommitted_work_fails_instead_of_passing_unchecked(tmp_path: Path) -> None:
