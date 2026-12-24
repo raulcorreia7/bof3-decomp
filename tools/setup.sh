@@ -138,9 +138,10 @@ if [ -n "$payloads" ]; then .venv/bin/python tools/build/setup.py || failed=1; e
 # The build graph; re-running configure also picks up a disc added since the last run.
 if command -v cmake >/dev/null 2>&1 && { [ -x .venv/bin/ninja ] || command -v ninja >/dev/null 2>&1; }; then
 	bld=${BUILD_DIR:-build/cmake}
-	step "cmake -G Ninja -B $bld -S ."
+	step "cmake -G Ninja -B $bld -S . ${CMAKE_ARGS:-}"
 	mkdir -p build
-	PATH="$PWD/.venv/bin:$PATH" cmake -G Ninja -B "$bld" -S . >build/setup.log 2>&1 ||
+	# shellcheck disable=SC2086
+	PATH="$PWD/.venv/bin:$PATH" cmake -G Ninja -B "$bld" -S . ${CMAKE_ARGS:-} >build/setup.log 2>&1 ||
 		{ echo "setup: cmake configure failed; see build/setup.log" >&2; exit 1; }
 fi
 [ -z "$failed" ] || exit 1

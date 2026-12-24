@@ -35,7 +35,7 @@ for entry in "clang-format:$clang_format" "ruff:$ruff" "dprint:$dprint"; do
 	}
 done
 
-jobs=${JOBS:-2}
+jobs=${JOBS:-${HEAVY_JOBS:-4}}
 if [ "${HEAVY_JOBS:-$jobs}" -lt "$jobs" ] 2>/dev/null; then
 	jobs=$HEAVY_JOBS
 fi
