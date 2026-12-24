@@ -548,23 +548,23 @@ SEAM_HELPER static inline void Seam_CopyCardDirEntry(char* dst, const char* src,
           }                                                         \
       } while (0)
 
-  #define Seam_OnZeroScrollSpeed(entry, scales, limit, on_invalid)                \
-      do {                                                                        \
-          u8 _scroll_mode = ((const u8*)(entry))[4];                              \
-          if ((u32)_scroll_mode >= (u32)(limit) || (scales)[_scroll_mode] == 0) { \
-              on_invalid;                                                         \
-          }                                                                       \
+  #define Seam_OnZeroScrollSpeed(entry, scales, limit, on_invalid)              \
+      do {                                                                      \
+          u8 scroll_mode = ((const u8*)(entry))[4];                             \
+          if ((u32)scroll_mode >= (u32)(limit) || (scales)[scroll_mode] == 0) { \
+              on_invalid;                                                       \
+          }                                                                     \
       } while (0)
 
   #define Seam_ReclaimBattleEffectSlot(effects, count, skip_mode, mode, effect_type) \
       do {                                                                           \
-          u8 _reclaim_idx;                                                           \
-          for (_reclaim_idx = 0u; _reclaim_idx < (count); _reclaim_idx++) {          \
-              if ((effects)[_reclaim_idx].slot_mode != (skip_mode)) {                \
-                  (effects)[_reclaim_idx].header.flags = 1u;                         \
-                  (effects)[_reclaim_idx].slot_mode    = (mode);                     \
-                  (effects)[_reclaim_idx].effect_type  = (effect_type);              \
-                  return _reclaim_idx;                                               \
+          u8 reclaim_slot;                                                           \
+          for (reclaim_slot = 0u; reclaim_slot < (count); reclaim_slot++) {          \
+              if ((effects)[reclaim_slot].slot_mode != (skip_mode)) {                \
+                  (effects)[reclaim_slot].header.flags = 1u;                         \
+                  (effects)[reclaim_slot].slot_mode    = (mode);                     \
+                  (effects)[reclaim_slot].effect_type  = (effect_type);              \
+                  return reclaim_slot;                                               \
               }                                                                      \
           }                                                                          \
       } while (0)
