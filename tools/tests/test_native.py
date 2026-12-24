@@ -1739,3 +1739,26 @@ def test_archive_bundle_undefs_image_local_header_macros(tmp_path) -> None:
         ],
         check=True,
     )
+
+
+def test_extract_module_id_prefers_base_symbol_over_earlier_data(tmp_path: object) -> None:
+    from pathlib import Path
+
+    from bof3.resolve.module_id import extract_module_id
+
+    root = Path(str(tmp_path))
+    cdir = root / "src/overlays/area/area016/13"
+    cdir.mkdir(parents=True)
+    (cdir / "area016_13.c").write_text(
+        "static const u8 s_Helper[] = {0x17, 0x00, 0x00, 0x00};\n"
+        "const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(16);\n",
+        encoding="utf-8",
+    )
+    rows = [(0x801F2C00, "c", "overlays/area/area016/13/area016_13")]
+    assert (
+        extract_module_id(root, "src", rows, base_symbol="g_AreaModuleId") == 0x44
+    )
+    # Fallback still works when the base symbol name differs in C (e.g. static s_BMagicModuleId).
+    assert (
+        extract_module_id(root, "src", rows, base_symbol="g_BMagicModule") == 0x17
+    )

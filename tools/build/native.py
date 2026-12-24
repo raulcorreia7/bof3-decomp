@@ -1086,7 +1086,17 @@ def world(
         rows = layout_rows(doc)
         ranges[image] = (rows[0][0], rows[-1][0])
         disc_ids[image] = manifests[image].disc_id or ""
-        module_ids[image] = extract_module_id(root, doc["options"]["src_path"], rows)
+        base_sym = next(
+            (
+                e.name
+                for e in tables.get(image, ())
+                if not e.alias and e.addr == rows[0][0] and e.type != "func"
+            ),
+            None,
+        )
+        module_ids[image] = extract_module_id(
+            root, doc["options"]["src_path"], rows, base_symbol=base_sym
+        )
         emi_slots[image] = _parse_emi_disc_id(disc_ids[image], slot_by_path)
         for copy in manifests[image].copies:
             pair = _parse_emi_disc_id(copy.disc_id, slot_by_path)

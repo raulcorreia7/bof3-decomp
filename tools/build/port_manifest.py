@@ -1279,6 +1279,14 @@ def _describe_image(
         for name, addr in sorted(imported.items(), key=lambda kv: (kv[1], kv[0]))
     ]
     units = _image_units(root, document)
+    base_sym = next(
+        (
+            e.name
+            for e in own
+            if not e.alias and e.addr == rows[0][0] and e.type != "func"
+        ),
+        None,
+    )
     return {
         "code": [rows[0][0], rows[-1][0]],
         "data": data,
@@ -1287,7 +1295,7 @@ def _describe_image(
         "id": target,
         "imports": imports,
         "load": rows[0][0],
-        "module_id": extract_module_id(root, src_dir, rows),
+        "module_id": extract_module_id(root, src_dir, rows, base_symbol=base_sym),
         "ptr_aliases": _image_ptr_aliases(root, units, data, imports),
         "subsegments": _subsegments(document),
         "units": units,
