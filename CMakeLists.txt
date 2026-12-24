@@ -111,7 +111,8 @@ if(BOF3_DECOMP_CCACHE AND NOT BOF3_DECOMP_TIME_TRACE AND NOT CMAKE_C_COMPILER_LA
           endif()
         endif()
       endforeach()
-      set(CMAKE_C_COMPILER_LAUNCHER "${CMAKE_COMMAND};-E;env;CCACHE_SLOPPINESS=${_decomp_slop};${BOF3_DECOMP_CCACHE_PROGRAM}")
+      # depend_mode hashes raw headers via -MD so macro-only edits in PCH headers never hit a stale .gch via -E fallback.
+      set(CMAKE_C_COMPILER_LAUNCHER "${CMAKE_COMMAND};-E;env;CCACHE_DEPEND=1;CCACHE_SLOPPINESS=${_decomp_slop};${BOF3_DECOMP_CCACHE_PROGRAM}")
     else()
       set(CMAKE_C_COMPILER_LAUNCHER "${BOF3_DECOMP_CCACHE_PROGRAM}")
     endif()
