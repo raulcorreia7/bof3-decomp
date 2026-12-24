@@ -290,7 +290,7 @@ MATCH void EMI_VABLoadHeader(void) {
 
         if (g_SelectionEffectVoices[g_EmiEntryBank] != -1) {
             SsUtAllKeyOff(0);
-            SsSepClose(g_SelectionEffectVoices[g_EmiStream.upload_bank]);
+            Seam_CloseSelectionEffectVoice(g_EmiEntryBank, g_EmiStream.upload_bank);
             g_SelectionEffectVoices[g_EmiEntryBank] = -1;
         }
     }
