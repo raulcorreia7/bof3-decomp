@@ -1,4 +1,5 @@
 #include "area165_13.h"
+#include "overlays/area/area.h"
 
 /* area165: the overlay's own code, ahead of the first recurring or proven edge. */
 
@@ -78,3 +79,6 @@ MATCH void Area_SampleGateClose(void) {
     }
     Area_Update();
 }
+
+/* D_801F2C00 */
+const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(165);

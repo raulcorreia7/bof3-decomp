@@ -1,5 +1,6 @@
 #include "area169_13.h"
 #include "overlays/area/shared/Area_FindTriggerBox.h"
+#include "overlays/area/area.h"
 
 /* area169: the overlay's own code, ahead of the first recurring or proven edge. */
 
@@ -179,3 +180,6 @@ MATCH static s32 Area_TestCellEventTrigger(void) {
     }
     return 0;
 }
+
+/* D_801F2C00 */
+const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(169);

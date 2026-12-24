@@ -1,5 +1,5 @@
 /* area064: one source file; the bytes show no boundary inside this image. */
-#include "area064_13.h"
+#include "overlays/area/worlds/world01.h"
 
 #define AREA064_SETUP_STREAM_BYTES 108
 #define AREA064_SCRIPTS_COUNT      1

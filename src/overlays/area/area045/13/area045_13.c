@@ -3,6 +3,7 @@
 #include "overlays/area/shared/UI_MessageClearOnCancel.inc.c"
 
 #include "overlays/area/shared/Area_ShowWorldMapSpot.inc.c"
+#include "overlays/area/area.h"
 
 /* func_801F2C38 */
 MATCH void Fishing_ShowLocation(void) {
@@ -89,3 +90,6 @@ MATCH void Area_StartCellActor(void) {
 #include "overlays/area/shared/Area_StepStreamSetDrawMode.inc.c"
 
 #include "overlays/area/shared/Area_WorldMapUpdateClouds.inc.c"
+
+/* D_801F2C00 */
+const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(45);

@@ -76,8 +76,6 @@ segments:
       - [0xBAFC, c, menu_inventory_windows]
       - [0xD3B0, c, menu_party_swap]
       - [0xED78, c, menu_skill_ink]
-      - [0x1052C, c, menu_ability_stock]
-      - [0x1140C, c, shop_step9]
       - [0x11C00, c, shop_panels]
       - [0x14544, .data, shop_panels]
       - [0x14C14, .data, menu_windows]

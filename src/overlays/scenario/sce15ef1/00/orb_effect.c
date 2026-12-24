@@ -920,3 +920,6 @@ u8 g_Scenario15CaptureRectIndex      ALIGNED(4)                                 
 u16* g_Scenario15CapturePixel        ALIGNED(4)                                          = NULL;
 /* D_801D40B4 */
 TrailDot* g_Scenario15TrailDotCursor ALIGNED(4)                                          = NULL;
+
+/* D_801D0C00 */
+const u32 g_SceneOverlayHeader = 0X011B;

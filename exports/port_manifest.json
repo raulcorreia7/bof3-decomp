@@ -1507,13 +1507,12 @@
       "module_id":323,
       "ptr_aliases":[],
       "subsegments":[
-        [2149510144,2149510148,".rodata","overlay_header"],
+        [2149510144,2149510148,".rodata","battle_game_over"],
         [2149510148,2149512696,"c","battle_game_over"],
         [2149512696,2149512788,".data","battle_game_over"]
       ],
       "units":[
-        {"file":"src/overlays/battle/batl_ovr/00/battle_game_over.c","includes":["src","include","src/overlays/battle/batl_ovr/00"],"key":"src/overlays/battle/batl_ovr/00/battle_game_over.c"},
-        {"file":"src/overlays/battle/batl_ovr/00/overlay_header.c","includes":["src","include","src/overlays/battle/batl_ovr/00"],"key":"src/overlays/battle/batl_ovr/00/overlay_header.c"}
+        {"file":"src/overlays/battle/batl_ovr/00/battle_game_over.c","includes":["src","include","src/overlays/battle/batl_ovr/00"],"key":"src/overlays/battle/batl_ovr/00/battle_game_over.c"}
       ]
     },
     {
@@ -2290,59 +2289,27 @@
         [2149388044,2149388064,".rodata","battle_damage_numbers"],
         [2149388064,2149388308,".data","battle_flow"],
         [2149388308,2149391444,"c","battle_flow"],
-        [2149391444,2149394240,"c","battle_commands"],
-        [2149394240,2149397252,"c","battle_turns"],
-        [2149397252,2149400428,"c","battle_ability_select"],
+        [2149391444,2149400428,"c","battle_commands"],
         [2149400428,2149410676,"c","battle_round_end"],
-        [2149410676,2149414156,"c","battle_result"],
-        [2149414156,2149422292,"c","battle_panels"],
-        [2149422292,2149427940,"c","battle_draw"],
-        [2149427940,2149432184,"c","battle_turn_order"],
-        [2149432184,2149437772,"c","battle_damage"],
-        [2149437772,2149438876,"c","battle_turn_queue"],
-        [2149438876,2149440180,"c","battle_party_stats"],
-        [2149440180,2149441148,"c","battle_status_fade"],
-        [2149441148,2149441516,"c","battle_end"],
-        [2149441516,2149442620,"c","battle_slot_state"],
-        [2149442620,2149444832,"c","battle_events"],
+        [2149410676,2149444832,"c","battle_result"],
         [2149444832,2149458288,"c","battle_party"],
         [2149458288,2149470960,"c","battle_enemy_ai"],
-        [2149470960,2149472292,"c","battle_enemy_events"],
-        [2149472292,2149473444,"c","battle_effects"],
+        [2149470960,2149473444,"c","battle_enemy_events"],
         [2149473444,2149475264,"c","battle_damage_numbers"],
-        [2149475264,2149477508,"c","battle_screen_effects"],
-        [2149477508,2149480472,"c","battle_ailments"],
-        [2149480472,2149486708,"c","battle_form_change"],
-        [2149486708,2149493688,"c","battle_panel_update"],
+        [2149475264,2149493688,"c","battle_screen_effects"],
         [2149493688,2149505488,".data","battle_data"]
       ],
       "units":[
-        {"file":"src/overlays/battle/battle/03/battle_ability_select.c","includes":["src","include","src/overlays/battle/battle/03"],"key":"src/overlays/battle/battle/03/battle_ability_select.c"},
-        {"file":"src/overlays/battle/battle/03/battle_ailments.c","includes":["src","include","src/overlays/battle/battle/03"],"key":"src/overlays/battle/battle/03/battle_ailments.c"},
         {"file":"src/overlays/battle/battle/03/battle_commands.c","includes":["src","include","src/overlays/battle/battle/03"],"key":"src/overlays/battle/battle/03/battle_commands.c"},
-        {"file":"src/overlays/battle/battle/03/battle_damage.c","includes":["src","include","src/overlays/battle/battle/03"],"key":"src/overlays/battle/battle/03/battle_damage.c"},
         {"file":"src/overlays/battle/battle/03/battle_damage_numbers.c","includes":["src","include","src/overlays/battle/battle/03"],"key":"src/overlays/battle/battle/03/battle_damage_numbers.c"},
         {"file":"src/overlays/battle/battle/03/battle_data.c","includes":["src","include","src/overlays/battle/battle/03"],"key":"src/overlays/battle/battle/03/battle_data.c"},
-        {"file":"src/overlays/battle/battle/03/battle_draw.c","includes":["src","include","src/overlays/battle/battle/03"],"key":"src/overlays/battle/battle/03/battle_draw.c"},
-        {"file":"src/overlays/battle/battle/03/battle_effects.c","includes":["src","include","src/overlays/battle/battle/03"],"key":"src/overlays/battle/battle/03/battle_effects.c"},
-        {"file":"src/overlays/battle/battle/03/battle_end.c","includes":["src","include","src/overlays/battle/battle/03"],"key":"src/overlays/battle/battle/03/battle_end.c"},
         {"file":"src/overlays/battle/battle/03/battle_enemy_ai.c","includes":["src","include","src/overlays/battle/battle/03"],"key":"src/overlays/battle/battle/03/battle_enemy_ai.c"},
         {"file":"src/overlays/battle/battle/03/battle_enemy_events.c","includes":["src","include","src/overlays/battle/battle/03"],"key":"src/overlays/battle/battle/03/battle_enemy_events.c"},
-        {"file":"src/overlays/battle/battle/03/battle_events.c","includes":["src","include","src/overlays/battle/battle/03"],"key":"src/overlays/battle/battle/03/battle_events.c"},
         {"file":"src/overlays/battle/battle/03/battle_flow.c","includes":["src","include","src/overlays/battle/battle/03"],"key":"src/overlays/battle/battle/03/battle_flow.c"},
-        {"file":"src/overlays/battle/battle/03/battle_form_change.c","includes":["src","include","src/overlays/battle/battle/03"],"key":"src/overlays/battle/battle/03/battle_form_change.c"},
-        {"file":"src/overlays/battle/battle/03/battle_panel_update.c","includes":["src","include","src/overlays/battle/battle/03"],"key":"src/overlays/battle/battle/03/battle_panel_update.c"},
-        {"file":"src/overlays/battle/battle/03/battle_panels.c","includes":["src","include","src/overlays/battle/battle/03"],"key":"src/overlays/battle/battle/03/battle_panels.c"},
         {"file":"src/overlays/battle/battle/03/battle_party.c","includes":["src","include","src/overlays/battle/battle/03"],"key":"src/overlays/battle/battle/03/battle_party.c"},
-        {"file":"src/overlays/battle/battle/03/battle_party_stats.c","includes":["src","include","src/overlays/battle/battle/03"],"key":"src/overlays/battle/battle/03/battle_party_stats.c"},
         {"file":"src/overlays/battle/battle/03/battle_result.c","includes":["src","include","src/overlays/battle/battle/03"],"key":"src/overlays/battle/battle/03/battle_result.c"},
         {"file":"src/overlays/battle/battle/03/battle_round_end.c","includes":["src","include","src/overlays/battle/battle/03"],"key":"src/overlays/battle/battle/03/battle_round_end.c"},
-        {"file":"src/overlays/battle/battle/03/battle_screen_effects.c","includes":["src","include","src/overlays/battle/battle/03"],"key":"src/overlays/battle/battle/03/battle_screen_effects.c"},
-        {"file":"src/overlays/battle/battle/03/battle_slot_state.c","includes":["src","include","src/overlays/battle/battle/03"],"key":"src/overlays/battle/battle/03/battle_slot_state.c"},
-        {"file":"src/overlays/battle/battle/03/battle_status_fade.c","includes":["src","include","src/overlays/battle/battle/03"],"key":"src/overlays/battle/battle/03/battle_status_fade.c"},
-        {"file":"src/overlays/battle/battle/03/battle_turn_order.c","includes":["src","include","src/overlays/battle/battle/03"],"key":"src/overlays/battle/battle/03/battle_turn_order.c"},
-        {"file":"src/overlays/battle/battle/03/battle_turn_queue.c","includes":["src","include","src/overlays/battle/battle/03"],"key":"src/overlays/battle/battle/03/battle_turn_queue.c"},
-        {"file":"src/overlays/battle/battle/03/battle_turns.c","includes":["src","include","src/overlays/battle/battle/03"],"key":"src/overlays/battle/battle/03/battle_turns.c"}
+        {"file":"src/overlays/battle/battle/03/battle_screen_effects.c","includes":["src","include","src/overlays/battle/battle/03"],"key":"src/overlays/battle/battle/03/battle_screen_effects.c"}
       ]
     },
     {
@@ -3076,62 +3043,36 @@
         [2148100468,2148100500,".rodata","battle_gene_menu"],
         [2148100500,2148100700,".data","battle_effect_dispatch"],
         [2148100700,2148100724,".rodata","battle_menu_draw"],
-        [2148100724,2148101888,"c","battle_attack_command"],
-        [2148101888,2148106408,"c","battle_ability_command"],
-        [2148106408,2148107084,"c","battle_examine_command"],
-        [2148107084,2148111204,"c","battle_item_command"],
-        [2148111204,2148119156,"c","battle_equip_command"],
-        [2148119156,2148121576,"c","battle_escape"],
+        [2148100724,2148121576,"c","battle_attack_command"],
         [2148121576,2148125076,"c","battle_enemy_events"],
         [2148125076,2148126592,"c","battle_enemy_event_effects"],
         [2148126592,2148127128,"c","battle_enemy_records"],
-        [2148127128,2148133424,"c","battle_item_effects"],
-        [2148133424,2148139008,"c","battle_spell_effects"],
-        [2148139008,2148149376,"c","battle_ability_effects"],
-        [2148149376,2148157064,"c","battle_damage_rules"],
+        [2148127128,2148157064,"c","battle_item_effects"],
         [2148157064,2148172640,"c","battle_gene_menu"],
         [2148172640,2148175544,"c","battle_actor_effects"],
-        [2148175544,2148178904,"c","battle_hit_results"],
-        [2148178904,2148183176,"c","battle_party_rescale"],
+        [2148175544,2148183176,"c","battle_hit_results"],
         [2148183176,2148187104,"c","battle_actions"],
-        [2148187104,2148187360,"c","battle_enemy_setup"],
-        [2148187360,2148187996,"c","battle_init_enemy"],
-        [2148187996,2148192876,"c","battle_enemy_roster"],
+        [2148187104,2148192876,"c","battle_enemy_setup"],
         [2148192876,2148195652,"c","battle_effect_dispatch"],
         [2148195652,2148195948,"c","Battle_CommandGridIconStart"],
-        [2148195948,2148196856,"c","battle_action_effect"],
-        [2148196856,2148199772,"c","battle_selection_effects"],
-        [2148199772,2148204632,"c","battle_range"],
+        [2148195948,2148204632,"c","battle_action_effect"],
         [2148204632,2148233412,"c","battle_menu_draw"]
       ],
       "units":[
         {"file":"src/overlays/battle/battle/15/Battle_CommandGridIconStart.c","includes":["src","include","src/overlays/battle/battle/15"],"key":"src/overlays/battle/battle/15/Battle_CommandGridIconStart.c"},
-        {"file":"src/overlays/battle/battle/15/battle_ability_command.c","includes":["src","include","src/overlays/battle/battle/15"],"key":"src/overlays/battle/battle/15/battle_ability_command.c"},
-        {"file":"src/overlays/battle/battle/15/battle_ability_effects.c","includes":["src","include","src/overlays/battle/battle/15"],"key":"src/overlays/battle/battle/15/battle_ability_effects.c"},
         {"file":"src/overlays/battle/battle/15/battle_action_effect.c","includes":["src","include","src/overlays/battle/battle/15"],"key":"src/overlays/battle/battle/15/battle_action_effect.c"},
         {"file":"src/overlays/battle/battle/15/battle_actions.c","includes":["src","include","src/overlays/battle/battle/15"],"key":"src/overlays/battle/battle/15/battle_actions.c"},
         {"file":"src/overlays/battle/battle/15/battle_actor_effects.c","includes":["src","include","src/overlays/battle/battle/15"],"key":"src/overlays/battle/battle/15/battle_actor_effects.c"},
         {"file":"src/overlays/battle/battle/15/battle_attack_command.c","includes":["src","include","src/overlays/battle/battle/15"],"key":"src/overlays/battle/battle/15/battle_attack_command.c"},
-        {"file":"src/overlays/battle/battle/15/battle_damage_rules.c","includes":["src","include","src/overlays/battle/battle/15"],"key":"src/overlays/battle/battle/15/battle_damage_rules.c"},
         {"file":"src/overlays/battle/battle/15/battle_effect_dispatch.c","includes":["src","include","src/overlays/battle/battle/15"],"key":"src/overlays/battle/battle/15/battle_effect_dispatch.c"},
         {"file":"src/overlays/battle/battle/15/battle_enemy_event_effects.c","includes":["src","include","src/overlays/battle/battle/15"],"key":"src/overlays/battle/battle/15/battle_enemy_event_effects.c"},
         {"file":"src/overlays/battle/battle/15/battle_enemy_events.c","includes":["src","include","src/overlays/battle/battle/15"],"key":"src/overlays/battle/battle/15/battle_enemy_events.c"},
         {"file":"src/overlays/battle/battle/15/battle_enemy_records.c","includes":["src","include","src/overlays/battle/battle/15"],"key":"src/overlays/battle/battle/15/battle_enemy_records.c"},
-        {"file":"src/overlays/battle/battle/15/battle_enemy_roster.c","includes":["src","include","src/overlays/battle/battle/15"],"key":"src/overlays/battle/battle/15/battle_enemy_roster.c"},
         {"file":"src/overlays/battle/battle/15/battle_enemy_setup.c","includes":["src","include","src/overlays/battle/battle/15"],"key":"src/overlays/battle/battle/15/battle_enemy_setup.c"},
-        {"file":"src/overlays/battle/battle/15/battle_equip_command.c","includes":["src","include","src/overlays/battle/battle/15"],"key":"src/overlays/battle/battle/15/battle_equip_command.c"},
-        {"file":"src/overlays/battle/battle/15/battle_escape.c","includes":["src","include","src/overlays/battle/battle/15"],"key":"src/overlays/battle/battle/15/battle_escape.c"},
-        {"file":"src/overlays/battle/battle/15/battle_examine_command.c","includes":["src","include","src/overlays/battle/battle/15"],"key":"src/overlays/battle/battle/15/battle_examine_command.c"},
         {"file":"src/overlays/battle/battle/15/battle_gene_menu.c","includes":["src","include","src/overlays/battle/battle/15"],"key":"src/overlays/battle/battle/15/battle_gene_menu.c"},
         {"file":"src/overlays/battle/battle/15/battle_hit_results.c","includes":["src","include","src/overlays/battle/battle/15"],"key":"src/overlays/battle/battle/15/battle_hit_results.c"},
-        {"file":"src/overlays/battle/battle/15/battle_init_enemy.c","includes":["src","include","src/overlays/battle/battle/15"],"key":"src/overlays/battle/battle/15/battle_init_enemy.c"},
-        {"file":"src/overlays/battle/battle/15/battle_item_command.c","includes":["src","include","src/overlays/battle/battle/15"],"key":"src/overlays/battle/battle/15/battle_item_command.c"},
         {"file":"src/overlays/battle/battle/15/battle_item_effects.c","includes":["src","include","src/overlays/battle/battle/15"],"key":"src/overlays/battle/battle/15/battle_item_effects.c"},
-        {"file":"src/overlays/battle/battle/15/battle_menu_draw.c","includes":["src","include","src/overlays/battle/battle/15"],"key":"src/overlays/battle/battle/15/battle_menu_draw.c"},
-        {"file":"src/overlays/battle/battle/15/battle_party_rescale.c","includes":["src","include","src/overlays/battle/battle/15"],"key":"src/overlays/battle/battle/15/battle_party_rescale.c"},
-        {"file":"src/overlays/battle/battle/15/battle_range.c","includes":["src","include","src/overlays/battle/battle/15"],"key":"src/overlays/battle/battle/15/battle_range.c"},
-        {"file":"src/overlays/battle/battle/15/battle_selection_effects.c","includes":["src","include","src/overlays/battle/battle/15"],"key":"src/overlays/battle/battle/15/battle_selection_effects.c"},
-        {"file":"src/overlays/battle/battle/15/battle_spell_effects.c","includes":["src","include","src/overlays/battle/battle/15"],"key":"src/overlays/battle/battle/15/battle_spell_effects.c"}
+        {"file":"src/overlays/battle/battle/15/battle_menu_draw.c","includes":["src","include","src/overlays/battle/battle/15"],"key":"src/overlays/battle/battle/15/battle_menu_draw.c"}
       ]
     },
     {
@@ -3520,13 +3461,12 @@
       "module_id":335,
       "ptr_aliases":[],
       "subsegments":[
-        [2149510144,2149510384,".data","overlay_header"],
+        [2149510144,2149510384,".data","skill_strike"],
         [2149510384,2149522412,"c","skill_strike"],
         [2149522412,2149522460,".data","overlay_data"]
       ],
       "units":[
         {"file":"src/overlays/bmagic/magic008/00/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic008/00"],"key":"src/overlays/bmagic/magic008/00/overlay_data.c"},
-        {"file":"src/overlays/bmagic/magic008/00/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic008/00"],"key":"src/overlays/bmagic/magic008/00/overlay_header.c"},
         {"file":"src/overlays/bmagic/magic008/00/skill_strike.c","includes":["src","include","src/overlays/bmagic/magic008/00"],"key":"src/overlays/bmagic/magic008/00/skill_strike.c"}
       ]
     },
@@ -3600,11 +3540,10 @@
       "module_id":330,
       "ptr_aliases":[],
       "subsegments":[
-        [2149510144,2149510164,".data","overlay_header"],
+        [2149510144,2149510164,".data","unmotivate"],
         [2149510164,2149511072,"c","unmotivate"]
       ],
       "units":[
-        {"file":"src/overlays/bmagic/magic010/00/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic010/00"],"key":"src/overlays/bmagic/magic010/00/overlay_header.c"},
         {"file":"src/overlays/bmagic/magic010/00/unmotivate.c","includes":["src","include","src/overlays/bmagic/magic010/00"],"key":"src/overlays/bmagic/magic010/00/unmotivate.c"}
       ]
     },
@@ -3776,14 +3715,13 @@
       "module_id":333,
       "ptr_aliases":[],
       "subsegments":[
-        [2149510144,2149510304,".data","overlay_header"],
+        [2149510144,2149510304,".data","flying_kick"],
         [2149510304,2149520944,"c","flying_kick"],
         [2149520944,2149520964,".data","overlay_data"]
       ],
       "units":[
         {"file":"src/overlays/bmagic/magic015/00/flying_kick.c","includes":["src","include","src/overlays/bmagic/magic015/00"],"key":"src/overlays/bmagic/magic015/00/flying_kick.c"},
-        {"file":"src/overlays/bmagic/magic015/00/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic015/00"],"key":"src/overlays/bmagic/magic015/00/overlay_data.c"},
-        {"file":"src/overlays/bmagic/magic015/00/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic015/00"],"key":"src/overlays/bmagic/magic015/00/overlay_header.c"}
+        {"file":"src/overlays/bmagic/magic015/00/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic015/00"],"key":"src/overlays/bmagic/magic015/00/overlay_data.c"}
       ]
     },
     {
@@ -3935,14 +3873,13 @@
       "module_id":337,
       "ptr_aliases":[],
       "subsegments":[
-        [2149510144,2149510184,".data","overlay_header"],
+        [2149510144,2149510184,".data","bonebreak"],
         [2149510184,2149514752,"c","bonebreak"],
         [2149514752,2149522452,".data","overlay_data"]
       ],
       "units":[
         {"file":"src/overlays/bmagic/magic021/03/bonebreak.c","includes":["src","include","src/overlays/bmagic/magic021/03"],"key":"src/overlays/bmagic/magic021/03/bonebreak.c"},
-        {"file":"src/overlays/bmagic/magic021/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic021/03"],"key":"src/overlays/bmagic/magic021/03/overlay_data.c"},
-        {"file":"src/overlays/bmagic/magic021/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic021/03"],"key":"src/overlays/bmagic/magic021/03/overlay_header.c"}
+        {"file":"src/overlays/bmagic/magic021/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic021/03"],"key":"src/overlays/bmagic/magic021/03/overlay_data.c"}
       ]
     },
     {
@@ -4493,12 +4430,11 @@
       "module_id":349,
       "ptr_aliases":[],
       "subsegments":[
-        [2149510144,2149510160,".data","overlay_header"],
+        [2149510144,2149510160,".data","ovum"],
         [2149510160,2149510172,".rodata","ovum"],
         [2149510172,2149511396,"c","ovum"]
       ],
       "units":[
-        {"file":"src/overlays/bmagic/magic052/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic052/03"],"key":"src/overlays/bmagic/magic052/03/overlay_header.c"},
         {"file":"src/overlays/bmagic/magic052/03/ovum.c","includes":["src","include","src/overlays/bmagic/magic052/03"],"key":"src/overlays/bmagic/magic052/03/ovum.c"}
       ]
     },
@@ -4591,14 +4527,13 @@
       "module_id":351,
       "ptr_aliases":[],
       "subsegments":[
-        [2149510144,2149510188,".data","overlay_header"],
+        [2149510144,2149510188,".data","howling"],
         [2149510188,2149512792,"c","howling"],
         [2149512792,2149512796,".data","overlay_data"]
       ],
       "units":[
         {"file":"src/overlays/bmagic/magic054/03/howling.c","includes":["src","include","src/overlays/bmagic/magic054/03"],"key":"src/overlays/bmagic/magic054/03/howling.c"},
-        {"file":"src/overlays/bmagic/magic054/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic054/03"],"key":"src/overlays/bmagic/magic054/03/overlay_data.c"},
-        {"file":"src/overlays/bmagic/magic054/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic054/03"],"key":"src/overlays/bmagic/magic054/03/overlay_header.c"}
+        {"file":"src/overlays/bmagic/magic054/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic054/03"],"key":"src/overlays/bmagic/magic054/03/overlay_data.c"}
       ]
     },
     {
@@ -4632,14 +4567,13 @@
       "module_id":352,
       "ptr_aliases":[],
       "subsegments":[
-        [2149510144,2149510160,".data","overlay_header"],
+        [2149510144,2149510160,".data","ebonfire"],
         [2149510160,2149514340,"c","ebonfire"],
         [2149514340,2149514356,".data","overlay_data"]
       ],
       "units":[
         {"file":"src/overlays/bmagic/magic055/03/ebonfire.c","includes":["src","include","src/overlays/bmagic/magic055/03"],"key":"src/overlays/bmagic/magic055/03/ebonfire.c"},
-        {"file":"src/overlays/bmagic/magic055/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic055/03"],"key":"src/overlays/bmagic/magic055/03/overlay_data.c"},
-        {"file":"src/overlays/bmagic/magic055/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic055/03"],"key":"src/overlays/bmagic/magic055/03/overlay_header.c"}
+        {"file":"src/overlays/bmagic/magic055/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic055/03"],"key":"src/overlays/bmagic/magic055/03/overlay_data.c"}
       ]
     },
     {
@@ -4749,15 +4683,14 @@
       "module_id":354,
       "ptr_aliases":[],
       "subsegments":[
-        [2149510144,2149510160,".data","overlay_header"],
+        [2149510144,2149510160,".data","bone_dance"],
         [2149510160,2149510224,".rodata","bone_dance"],
         [2149510224,2149513948,"c","bone_dance"],
         [2149513948,2149513951,".data","overlay_data"]
       ],
       "units":[
         {"file":"src/overlays/bmagic/magic057/03/bone_dance.c","includes":["src","include","src/overlays/bmagic/magic057/03"],"key":"src/overlays/bmagic/magic057/03/bone_dance.c"},
-        {"file":"src/overlays/bmagic/magic057/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic057/03"],"key":"src/overlays/bmagic/magic057/03/overlay_data.c"},
-        {"file":"src/overlays/bmagic/magic057/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic057/03"],"key":"src/overlays/bmagic/magic057/03/overlay_header.c"}
+        {"file":"src/overlays/bmagic/magic057/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic057/03"],"key":"src/overlays/bmagic/magic057/03/overlay_data.c"}
       ]
     },
     {
@@ -5346,14 +5279,13 @@
       "module_id":364,
       "ptr_aliases":[],
       "subsegments":[
-        [2149510144,2149510168,".data","overlay_header"],
+        [2149510144,2149510168,".data","foretell"],
         [2149510168,2149514392,"c","foretell"],
         [2149514392,2149514460,".data","overlay_data"]
       ],
       "units":[
         {"file":"src/overlays/bmagic/magic068/03/foretell.c","includes":["src","include","src/overlays/bmagic/magic068/03"],"key":"src/overlays/bmagic/magic068/03/foretell.c"},
-        {"file":"src/overlays/bmagic/magic068/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic068/03"],"key":"src/overlays/bmagic/magic068/03/overlay_data.c"},
-        {"file":"src/overlays/bmagic/magic068/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic068/03"],"key":"src/overlays/bmagic/magic068/03/overlay_header.c"}
+        {"file":"src/overlays/bmagic/magic068/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic068/03"],"key":"src/overlays/bmagic/magic068/03/overlay_data.c"}
       ]
     },
     {
@@ -5456,14 +5388,13 @@
       "module_id":366,
       "ptr_aliases":[],
       "subsegments":[
-        [2149510144,2149510184,".data","overlay_header"],
+        [2149510144,2149510184,".data","heal"],
         [2149510184,2149515452,"c","heal"],
         [2149515452,2149521336,".data","overlay_data"]
       ],
       "units":[
         {"file":"src/overlays/bmagic/magic070/03/heal.c","includes":["src","include","src/overlays/bmagic/magic070/03"],"key":"src/overlays/bmagic/magic070/03/heal.c"},
-        {"file":"src/overlays/bmagic/magic070/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic070/03"],"key":"src/overlays/bmagic/magic070/03/overlay_data.c"},
-        {"file":"src/overlays/bmagic/magic070/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic070/03"],"key":"src/overlays/bmagic/magic070/03/overlay_header.c"}
+        {"file":"src/overlays/bmagic/magic070/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic070/03"],"key":"src/overlays/bmagic/magic070/03/overlay_data.c"}
       ]
     },
     {
@@ -5508,13 +5439,12 @@
       "module_id":367,
       "ptr_aliases":[],
       "subsegments":[
-        [2149510144,2149510184,".data","overlay_header"],
+        [2149510144,2149510184,".data","rejuvenate"],
         [2149510184,2149515452,"c","rejuvenate"],
         [2149515452,2149521336,".data","overlay_data"]
       ],
       "units":[
         {"file":"src/overlays/bmagic/magic071/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic071/03"],"key":"src/overlays/bmagic/magic071/03/overlay_data.c"},
-        {"file":"src/overlays/bmagic/magic071/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic071/03"],"key":"src/overlays/bmagic/magic071/03/overlay_header.c"},
         {"file":"src/overlays/bmagic/magic071/03/rejuvenate.c","includes":["src","include","src/overlays/bmagic/magic071/03"],"key":"src/overlays/bmagic/magic071/03/rejuvenate.c"}
       ]
     },
@@ -5560,13 +5490,12 @@
       "module_id":368,
       "ptr_aliases":[],
       "subsegments":[
-        [2149510144,2149510184,".data","overlay_header"],
+        [2149510144,2149510184,".data","restore"],
         [2149510184,2149515452,"c","restore"],
         [2149515452,2149521336,".data","overlay_data"]
       ],
       "units":[
         {"file":"src/overlays/bmagic/magic072/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic072/03"],"key":"src/overlays/bmagic/magic072/03/overlay_data.c"},
-        {"file":"src/overlays/bmagic/magic072/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic072/03"],"key":"src/overlays/bmagic/magic072/03/overlay_header.c"},
         {"file":"src/overlays/bmagic/magic072/03/restore.c","includes":["src","include","src/overlays/bmagic/magic072/03"],"key":"src/overlays/bmagic/magic072/03/restore.c"}
       ]
     },
@@ -5918,13 +5847,12 @@
       "module_id":447,
       "ptr_aliases":[],
       "subsegments":[
-        [2149510144,2149510148,".data","overlay_header"],
+        [2149510144,2149510148,".data","recall"],
         [2149510148,2149511460,"c","recall"],
         [2149511460,2149511512,".data","overlay_data"]
       ],
       "units":[
         {"file":"src/overlays/bmagic/magic080/00/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic080/00"],"key":"src/overlays/bmagic/magic080/00/overlay_data.c"},
-        {"file":"src/overlays/bmagic/magic080/00/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic080/00"],"key":"src/overlays/bmagic/magic080/00/overlay_header.c"},
         {"file":"src/overlays/bmagic/magic080/00/recall.c","includes":["src","include","src/overlays/bmagic/magic080/00"],"key":"src/overlays/bmagic/magic080/00/recall.c"}
       ]
     },
@@ -6262,14 +6190,13 @@
       "module_id":380,
       "ptr_aliases":[],
       "subsegments":[
-        [2149510144,2149510176,".data","overlay_header"],
+        [2149510144,2149510176,".data","molasses"],
         [2149510176,2149515232,"c","molasses"],
         [2149515232,2149515372,".data","bmagic_molasses_fan_step_handlers"]
       ],
       "units":[
         {"file":"src/overlays/bmagic/magic088/03/bmagic_molasses_fan_step_handlers.c","includes":["src","include","src/overlays/bmagic/magic088/03"],"key":"src/overlays/bmagic/magic088/03/bmagic_molasses_fan_step_handlers.c"},
-        {"file":"src/overlays/bmagic/magic088/03/molasses.c","includes":["src","include","src/overlays/bmagic/magic088/03"],"key":"src/overlays/bmagic/magic088/03/molasses.c"},
-        {"file":"src/overlays/bmagic/magic088/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic088/03"],"key":"src/overlays/bmagic/magic088/03/overlay_header.c"}
+        {"file":"src/overlays/bmagic/magic088/03/molasses.c","includes":["src","include","src/overlays/bmagic/magic088/03"],"key":"src/overlays/bmagic/magic088/03/molasses.c"}
       ]
     },
     {
@@ -6304,14 +6231,13 @@
       "module_id":381,
       "ptr_aliases":[],
       "subsegments":[
-        [2149510144,2149510160,".data","overlay_header"],
+        [2149510144,2149510160,".data","flare"],
         [2149510160,2149514340,"c","flare"],
         [2149514340,2149514356,".data","overlay_data"]
       ],
       "units":[
         {"file":"src/overlays/bmagic/magic091/03/flare.c","includes":["src","include","src/overlays/bmagic/magic091/03"],"key":"src/overlays/bmagic/magic091/03/flare.c"},
-        {"file":"src/overlays/bmagic/magic091/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic091/03"],"key":"src/overlays/bmagic/magic091/03/overlay_data.c"},
-        {"file":"src/overlays/bmagic/magic091/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic091/03"],"key":"src/overlays/bmagic/magic091/03/overlay_header.c"}
+        {"file":"src/overlays/bmagic/magic091/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic091/03"],"key":"src/overlays/bmagic/magic091/03/overlay_data.c"}
       ]
     },
     {
@@ -6836,13 +6762,12 @@
       "module_id":392,
       "ptr_aliases":[],
       "subsegments":[
-        [2149510144,2149510164,".data","overlay_header"],
+        [2149510144,2149510164,".data","quake"],
         [2149510164,2149518484,"c","quake"],
         [2149518484,2149519200,".data","overlay_data"]
       ],
       "units":[
         {"file":"src/overlays/bmagic/magic102/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic102/03"],"key":"src/overlays/bmagic/magic102/03/overlay_data.c"},
-        {"file":"src/overlays/bmagic/magic102/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic102/03"],"key":"src/overlays/bmagic/magic102/03/overlay_header.c"},
         {"file":"src/overlays/bmagic/magic102/03/quake.c","includes":["src","include","src/overlays/bmagic/magic102/03"],"key":"src/overlays/bmagic/magic102/03/quake.c"}
       ]
     },
@@ -7155,14 +7080,13 @@
       "module_id":399,
       "ptr_aliases":[],
       "subsegments":[
-        [2149510144,2149510164,".data","overlay_header"],
+        [2149510144,2149510164,".data","depress"],
         [2149510164,2149513688,"c","depress"],
         [2149513688,2149515128,".data","overlay_data"]
       ],
       "units":[
         {"file":"src/overlays/bmagic/magic109/03/depress.c","includes":["src","include","src/overlays/bmagic/magic109/03"],"key":"src/overlays/bmagic/magic109/03/depress.c"},
-        {"file":"src/overlays/bmagic/magic109/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic109/03"],"key":"src/overlays/bmagic/magic109/03/overlay_data.c"},
-        {"file":"src/overlays/bmagic/magic109/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic109/03"],"key":"src/overlays/bmagic/magic109/03/overlay_header.c"}
+        {"file":"src/overlays/bmagic/magic109/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic109/03"],"key":"src/overlays/bmagic/magic109/03/overlay_data.c"}
       ]
     },
     {
@@ -7482,13 +7406,12 @@
       "module_id":405,
       "ptr_aliases":[],
       "subsegments":[
-        [2149510144,2149510164,".data","overlay_header"],
+        [2149510144,2149510164,".data","utmost_attack"],
         [2149510164,2149511848,"c","utmost_attack"],
         [2149511848,2149519528,".data","overlay_data"]
       ],
       "units":[
         {"file":"src/overlays/bmagic/magic116/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic116/03"],"key":"src/overlays/bmagic/magic116/03/overlay_data.c"},
-        {"file":"src/overlays/bmagic/magic116/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic116/03"],"key":"src/overlays/bmagic/magic116/03/overlay_header.c"},
         {"file":"src/overlays/bmagic/magic116/03/utmost_attack.c","includes":["src","include","src/overlays/bmagic/magic116/03"],"key":"src/overlays/bmagic/magic116/03/utmost_attack.c"}
       ]
     },
@@ -7518,12 +7441,11 @@
       "module_id":406,
       "ptr_aliases":[],
       "subsegments":[
-        [2149510144,2149510164,".data","overlay_header"],
+        [2149510144,2149510164,".data","rest"],
         [2149510164,2149510180,".rodata","rest"],
         [2149510180,2149512076,"c","rest"]
       ],
       "units":[
-        {"file":"src/overlays/bmagic/magic117/00/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic117/00"],"key":"src/overlays/bmagic/magic117/00/overlay_header.c"},
         {"file":"src/overlays/bmagic/magic117/00/rest.c","includes":["src","include","src/overlays/bmagic/magic117/00"],"key":"src/overlays/bmagic/magic117/00/rest.c"}
       ]
     },
@@ -8479,14 +8401,13 @@
       "module_id":425,
       "ptr_aliases":[],
       "subsegments":[
-        [2149510144,2149510176,".data","overlay_header"],
+        [2149510144,2149510176,".data","eye_beam"],
         [2149510176,2149513884,"c","eye_beam"],
         [2149513884,2149514032,".data","overlay_data"]
       ],
       "units":[
         {"file":"src/overlays/bmagic/magic150/03/eye_beam.c","includes":["src","include","src/overlays/bmagic/magic150/03"],"key":"src/overlays/bmagic/magic150/03/eye_beam.c"},
-        {"file":"src/overlays/bmagic/magic150/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic150/03"],"key":"src/overlays/bmagic/magic150/03/overlay_data.c"},
-        {"file":"src/overlays/bmagic/magic150/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic150/03"],"key":"src/overlays/bmagic/magic150/03/overlay_header.c"}
+        {"file":"src/overlays/bmagic/magic150/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic150/03"],"key":"src/overlays/bmagic/magic150/03/overlay_data.c"}
       ]
     },
     {
@@ -8783,13 +8704,12 @@
       "module_id":431,
       "ptr_aliases":[],
       "subsegments":[
-        [2149510144,2149510184,".data","overlay_header"],
+        [2149510144,2149510184,".data","transfer"],
         [2149510184,2149515448,"c","transfer"],
         [2149515448,2149521332,".data","overlay_data"]
       ],
       "units":[
         {"file":"src/overlays/bmagic/magic162/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic162/03"],"key":"src/overlays/bmagic/magic162/03/overlay_data.c"},
-        {"file":"src/overlays/bmagic/magic162/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic162/03"],"key":"src/overlays/bmagic/magic162/03/overlay_header.c"},
         {"file":"src/overlays/bmagic/magic162/03/transfer.c","includes":["src","include","src/overlays/bmagic/magic162/03"],"key":"src/overlays/bmagic/magic162/03/transfer.c"}
       ]
     },
@@ -8924,14 +8844,13 @@
       "module_id":434,
       "ptr_aliases":[],
       "subsegments":[
-        [2149510144,2149510184,".data","overlay_header"],
+        [2149510144,2149510184,".data","cure"],
         [2149510184,2149515448,"c","cure"],
         [2149515448,2149521332,".data","overlay_data"]
       ],
       "units":[
         {"file":"src/overlays/bmagic/magic168/03/cure.c","includes":["src","include","src/overlays/bmagic/magic168/03"],"key":"src/overlays/bmagic/magic168/03/cure.c"},
-        {"file":"src/overlays/bmagic/magic168/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic168/03"],"key":"src/overlays/bmagic/magic168/03/overlay_data.c"},
-        {"file":"src/overlays/bmagic/magic168/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic168/03"],"key":"src/overlays/bmagic/magic168/03/overlay_header.c"}
+        {"file":"src/overlays/bmagic/magic168/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic168/03"],"key":"src/overlays/bmagic/magic168/03/overlay_data.c"}
       ]
     },
     {
@@ -8979,14 +8898,13 @@
       "module_id":435,
       "ptr_aliases":[],
       "subsegments":[
-        [2149510144,2149510200,".data","overlay_header"],
+        [2149510144,2149510200,".data","benediction"],
         [2149510200,2149516316,"c","benediction"],
         [2149516316,2149525924,".data","overlay_data"]
       ],
       "units":[
         {"file":"src/overlays/bmagic/magic169/03/benediction.c","includes":["src","include","src/overlays/bmagic/magic169/03"],"key":"src/overlays/bmagic/magic169/03/benediction.c"},
-        {"file":"src/overlays/bmagic/magic169/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic169/03"],"key":"src/overlays/bmagic/magic169/03/overlay_data.c"},
-        {"file":"src/overlays/bmagic/magic169/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic169/03"],"key":"src/overlays/bmagic/magic169/03/overlay_header.c"}
+        {"file":"src/overlays/bmagic/magic169/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic169/03"],"key":"src/overlays/bmagic/magic169/03/overlay_data.c"}
       ]
     },
     {
@@ -9469,13 +9387,12 @@
       "module_id":445,
       "ptr_aliases":[],
       "subsegments":[
-        [2149510144,2149510164,".data","overlay_header"],
+        [2149510144,2149510164,".data","temptation"],
         [2149510164,2149516168,"c","temptation"],
         [2149516168,2149520060,".data","overlay_data"]
       ],
       "units":[
         {"file":"src/overlays/bmagic/magic225/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic225/03"],"key":"src/overlays/bmagic/magic225/03/overlay_data.c"},
-        {"file":"src/overlays/bmagic/magic225/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic225/03"],"key":"src/overlays/bmagic/magic225/03/overlay_header.c"},
         {"file":"src/overlays/bmagic/magic225/03/temptation.c","includes":["src","include","src/overlays/bmagic/magic225/03"],"key":"src/overlays/bmagic/magic225/03/temptation.c"}
       ]
     },
@@ -15169,29 +15086,21 @@
         [2149148860,2149150584,"c","engine/gfx/palette/gfx_palette_cells"],
         [2149150584,2149153376,"c","engine/state/mode/game_update"],
         [2149153376,2149154556,"c","engine/state/battle/game_battle_entry"],
-        [2149154556,2149155380,"c","engine/state/mode/game_camera_look"],
-        [2149155380,2149157572,"c","engine/state/mode/game_menus"],
-        [2149157572,2149157828,"c","engine/state/mode/game_scene_camera"],
+        [2149154556,2149157828,"c","engine/state/mode/game_camera_look"],
         [2149157828,2149157944,"c","engine/area/map/area_wait_window_effect"],
         [2149157944,2149158060,"c","engine/ui/menu/ui_window_wait_effect"],
         [2149158060,2149159352,"c","engine/state/mode/game_clock"],
         [2149159352,2149159688,"c","engine/area/map/area_frame"],
         [2149159688,2149160000,"c","engine/state/mode/game_frame"],
         [2149160000,2149160280,"c","engine/party/party/party_run_frame"],
-        [2149160280,2149160616,"c","engine/ui/menu/ui_panel_mode"],
-        [2149160616,2149163236,"c","engine/ui/menu/ui_panel_slide"],
+        [2149160280,2149163236,"c","engine/ui/menu/ui_panel_mode"],
         [2149163236,2149163412,"c","engine/actor/task/actor_dispatch_all"],
         [2149163412,2149163960,"c","engine/worldmap/worldmap"],
         [2149163960,2149165236,"c","engine/actor/task/actor_screen_sprite"],
         [2149165236,2149165916,"c","engine/camera/camera_pan_angle"],
         [2149165916,2149166132,"c","engine/state/scene/scene_toggle_lock"],
         [2149166132,2149166500,"c","engine/camera/camera_pan_zoom"],
-        [2149166500,2149167972,"c","engine/actor/task/actor_toss"],
-        [2149167972,2149174164,"c","engine/actor/task/actor_rock"],
-        [2149174164,2149176904,"c","engine/actor/task/actor_block"],
-        [2149176904,2149182196,"c","engine/actor/task/actor_shatter"],
-        [2149182196,2149184204,"c","engine/actor/task/actor_facing_probe"],
-        [2149184204,2149186088,"c","engine/actor/task/actor_value_popup"],
+        [2149166500,2149186088,"c","engine/actor/task/actor_toss"],
         [2149186088,2149187656,"c","engine/state/mode/game_area_change"],
         [2149187656,2149188752,"c","engine/area/map/area_link_request"],
         [2149188752,2149189336,"c","engine/area/encounter/area_encounter_zone"],
@@ -15252,8 +15161,7 @@
         [2149234864,2149235236,"c","engine/actor/ops/script_ops_spawn"],
         [2149235236,2149235624,"c","engine/actor/ops/script_ops_face"],
         [2149235624,2149239024,"c","engine/area/map/area_move_route"],
-        [2149239024,2149239248,"c","engine/actor/script/script_labels"],
-        [2149239248,2149240336,"c","engine/actor/script/script_tint"],
+        [2149239024,2149240336,"c","engine/actor/script/script_labels"],
         [2149240336,2149240620,"c","engine/area/action/area_action_run"],
         [2149240620,2149241068,"c","engine/area/action/area_action_roll_step"],
         [2149241068,2149242076,"c","engine/area/action/area_action_react"],
@@ -15288,14 +15196,8 @@
         [2149275072,2149275268,"c","engine/party/party/party_can_switch_leader"],
         [2149275268,2149276636,"c","engine/state/mode/game_requests"],
         [2149276636,2149277272,"c","engine/actor/motion/actor_route_request"],
-        [2149277272,2149279348,"c","engine/state/mode/game_action_requests"],
-        [2149279348,2149280012,"c","engine/state/mode/game_world_map_request"],
-        [2149280012,2149280192,"c","engine/state/mode/game_personal_requests"],
-        [2149280192,2149282736,"c","engine/party/party/party_script_walk"],
-        [2149282736,2149284020,"c","engine/party/party/party_jump"],
-        [2149284020,2149286452,"c","engine/party/party/party_ladder"],
-        [2149286452,2149287692,"c","engine/party/party/party_walk_transit"],
-        [2149287692,2149290444,"c","engine/party/party/party_cell_walk"],
+        [2149277272,2149280192,"c","engine/state/mode/game_action_requests"],
+        [2149280192,2149290444,"c","engine/party/party/party_script_walk"],
         [2149290444,2149300332,"c","engine/party/party/party_field_walk"],
         [2149300332,2149300456,"c","engine/area/map/area_is_step_too_high"],
         [2149300456,2149300660,"c","engine/actor/motion/actor_snap_facing"],
@@ -15359,16 +15261,11 @@
         {"file":"src/engine/actor/ops/script_ops_wait.c","includes":["src","include","src/engine/actor/ops"],"key":"src/engine/actor/ops/script_ops_wait.c"},
         {"file":"src/engine/actor/script/script_labels.c","includes":["src","include","src/engine/actor/script"],"key":"src/engine/actor/script/script_labels.c"},
         {"file":"src/engine/actor/script/script_run.c","includes":["src","include","src/engine/actor/script"],"key":"src/engine/actor/script/script_run.c"},
-        {"file":"src/engine/actor/script/script_tint.c","includes":["src","include","src/engine/actor/script"],"key":"src/engine/actor/script/script_tint.c"},
-        {"file":"src/engine/actor/task/actor_block.c","includes":["src","include","src/engine/actor/task"],"key":"src/engine/actor/task/actor_block.c"},
         {"file":"src/engine/actor/task/actor_dispatch_all.c","includes":["src","include","src/engine/actor/task"],"key":"src/engine/actor/task/actor_dispatch_all.c"},
-        {"file":"src/engine/actor/task/actor_facing_probe.c","includes":["src","include","src/engine/actor/task"],"key":"src/engine/actor/task/actor_facing_probe.c"},
         {"file":"src/engine/actor/task/actor_facing_script.c","includes":["src","include","src/engine/actor/task"],"key":"src/engine/actor/task/actor_facing_script.c"},
-        {"file":"src/engine/actor/task/actor_rock.c","includes":["src","include","src/engine/actor/task"],"key":"src/engine/actor/task/actor_rock.c"},
         {"file":"src/engine/actor/task/actor_run_interactions.c","includes":["src","include","src/engine/actor/task"],"key":"src/engine/actor/task/actor_run_interactions.c"},
         {"file":"src/engine/actor/task/actor_screen_sprite.c","includes":["src","include","src/engine/actor/task"],"key":"src/engine/actor/task/actor_screen_sprite.c"},
         {"file":"src/engine/actor/task/actor_set_semi_transparent.c","includes":["src","include","src/engine/actor/task"],"key":"src/engine/actor/task/actor_set_semi_transparent.c"},
-        {"file":"src/engine/actor/task/actor_shatter.c","includes":["src","include","src/engine/actor/task"],"key":"src/engine/actor/task/actor_shatter.c"},
         {"file":"src/engine/actor/task/actor_spawn_from_def_row.c","includes":["src","include","src/engine/actor/task"],"key":"src/engine/actor/task/actor_spawn_from_def_row.c"},
         {"file":"src/engine/actor/task/actor_spawn_party.c","includes":["src","include","src/engine/actor/task"],"key":"src/engine/actor/task/actor_spawn_party.c"},
         {"file":"src/engine/actor/task/actor_spawn_record.c","includes":["src","include","src/engine/actor/task"],"key":"src/engine/actor/task/actor_spawn_record.c"},
@@ -15380,7 +15277,6 @@
         {"file":"src/engine/actor/task/actor_turn_ramp_step.c","includes":["src","include","src/engine/actor/task"],"key":"src/engine/actor/task/actor_turn_ramp_step.c"},
         {"file":"src/engine/actor/task/actor_turn_random.c","includes":["src","include","src/engine/actor/task"],"key":"src/engine/actor/task/actor_turn_random.c"},
         {"file":"src/engine/actor/task/actor_turn_step.c","includes":["src","include","src/engine/actor/task"],"key":"src/engine/actor/task/actor_turn_step.c"},
-        {"file":"src/engine/actor/task/actor_value_popup.c","includes":["src","include","src/engine/actor/task"],"key":"src/engine/actor/task/actor_value_popup.c"},
         {"file":"src/engine/area/action/area_action_fade.c","includes":["src","include","src/engine/area/action"],"key":"src/engine/area/action/area_action_fade.c"},
         {"file":"src/engine/area/action/area_action_react.c","includes":["src","include","src/engine/area/action"],"key":"src/engine/area/action/area_action_react.c"},
         {"file":"src/engine/area/action/area_action_roll_alt_step.c","includes":["src","include","src/engine/area/action"],"key":"src/engine/area/action/area_action_roll_alt_step.c"},
@@ -15441,12 +15337,9 @@
         {"file":"src/engine/party/character/char_rebuild_stats.c","includes":["src","include","src/engine/party/character"],"key":"src/engine/party/character/char_rebuild_stats.c"},
         {"file":"src/engine/party/item/item_passes_test.c","includes":["src","include","src/engine/party/item"],"key":"src/engine/party/item/item_passes_test.c"},
         {"file":"src/engine/party/party/party_can_switch_leader.c","includes":["src","include","src/engine/party/party"],"key":"src/engine/party/party/party_can_switch_leader.c"},
-        {"file":"src/engine/party/party/party_cell_walk.c","includes":["src","include","src/engine/party/party"],"key":"src/engine/party/party/party_cell_walk.c"},
         {"file":"src/engine/party/party/party_field_walk.c","includes":["src","include","src/engine/party/party"],"key":"src/engine/party/party/party_field_walk.c"},
         {"file":"src/engine/party/party/party_follower.c","includes":["src","include","src/engine/party/party"],"key":"src/engine/party/party/party_follower.c"},
         {"file":"src/engine/party/party/party_join.c","includes":["src","include","src/engine/party/party"],"key":"src/engine/party/party/party_join.c"},
-        {"file":"src/engine/party/party/party_jump.c","includes":["src","include","src/engine/party/party"],"key":"src/engine/party/party/party_jump.c"},
-        {"file":"src/engine/party/party/party_ladder.c","includes":["src","include","src/engine/party/party"],"key":"src/engine/party/party/party_ladder.c"},
         {"file":"src/engine/party/party/party_leader.c","includes":["src","include","src/engine/party/party"],"key":"src/engine/party/party/party_leader.c"},
         {"file":"src/engine/party/party/party_order.c","includes":["src","include","src/engine/party/party"],"key":"src/engine/party/party/party_order.c"},
         {"file":"src/engine/party/party/party_run_frame.c","includes":["src","include","src/engine/party/party"],"key":"src/engine/party/party/party_run_frame.c"},
@@ -15455,7 +15348,6 @@
         {"file":"src/engine/party/party/party_swap.c","includes":["src","include","src/engine/party/party"],"key":"src/engine/party/party/party_swap.c"},
         {"file":"src/engine/party/party/party_walk_probe.c","includes":["src","include","src/engine/party/party"],"key":"src/engine/party/party/party_walk_probe.c"},
         {"file":"src/engine/party/party/party_walk_start.c","includes":["src","include","src/engine/party/party"],"key":"src/engine/party/party/party_walk_start.c"},
-        {"file":"src/engine/party/party/party_walk_transit.c","includes":["src","include","src/engine/party/party"],"key":"src/engine/party/party/party_walk_transit.c"},
         {"file":"src/engine/state/battle/game_battle_entry.c","includes":["src","include","src/engine/state/battle"],"key":"src/engine/state/battle/game_battle_entry.c"},
         {"file":"src/engine/state/battle/game_battle_start.c","includes":["src","include","src/engine/state/battle"],"key":"src/engine/state/battle/game_battle_start.c"},
         {"file":"src/engine/state/battle/game_battle_start_scripted.c","includes":["src","include","src/engine/state/battle"],"key":"src/engine/state/battle/game_battle_start_scripted.c"},
@@ -15467,18 +15359,14 @@
         {"file":"src/engine/state/mode/game_fade.c","includes":["src","include","src/engine/state/mode"],"key":"src/engine/state/mode/game_fade.c"},
         {"file":"src/engine/state/mode/game_frame.c","includes":["src","include","src/engine/state/mode"],"key":"src/engine/state/mode/game_frame.c"},
         {"file":"src/engine/state/mode/game_leader_switch.c","includes":["src","include","src/engine/state/mode"],"key":"src/engine/state/mode/game_leader_switch.c"},
-        {"file":"src/engine/state/mode/game_menus.c","includes":["src","include","src/engine/state/mode"],"key":"src/engine/state/mode/game_menus.c"},
         {"file":"src/engine/state/mode/game_party_size.c","includes":["src","include","src/engine/state/mode"],"key":"src/engine/state/mode/game_party_size.c"},
-        {"file":"src/engine/state/mode/game_personal_requests.c","includes":["src","include","src/engine/state/mode"],"key":"src/engine/state/mode/game_personal_requests.c"},
         {"file":"src/engine/state/mode/game_project_world_point.c","includes":["src","include","src/engine/state/mode"],"key":"src/engine/state/mode/game_project_world_point.c"},
         {"file":"src/engine/state/mode/game_read_command.c","includes":["src","include","src/engine/state/mode"],"key":"src/engine/state/mode/game_read_command.c"},
         {"file":"src/engine/state/mode/game_requests.c","includes":["src","include","src/engine/state/mode"],"key":"src/engine/state/mode/game_requests.c"},
         {"file":"src/engine/state/mode/game_scenario_call.c","includes":["src","include","src/engine/state/mode"],"key":"src/engine/state/mode/game_scenario_call.c"},
         {"file":"src/engine/state/mode/game_scenario_dispatch.c","includes":["src","include","src/engine/state/mode"],"key":"src/engine/state/mode/game_scenario_dispatch.c"},
         {"file":"src/engine/state/mode/game_scenario_update.c","includes":["src","include","src/engine/state/mode"],"key":"src/engine/state/mode/game_scenario_update.c"},
-        {"file":"src/engine/state/mode/game_scene_camera.c","includes":["src","include","src/engine/state/mode"],"key":"src/engine/state/mode/game_scene_camera.c"},
         {"file":"src/engine/state/mode/game_update.c","includes":["src","include","src/engine/state/mode"],"key":"src/engine/state/mode/game_update.c"},
-        {"file":"src/engine/state/mode/game_world_map_request.c","includes":["src","include","src/engine/state/mode"],"key":"src/engine/state/mode/game_world_map_request.c"},
         {"file":"src/engine/state/progress/game_placement_test.c","includes":["src","include","src/engine/state/progress"],"key":"src/engine/state/progress/game_placement_test.c"},
         {"file":"src/engine/state/scene/scene_event.c","includes":["src","include","src/engine/state/scene"],"key":"src/engine/state/scene/scene_event.c"},
         {"file":"src/engine/state/scene/scene_object.c","includes":["src","include","src/engine/state/scene"],"key":"src/engine/state/scene/scene_object.c"},
@@ -15495,7 +15383,6 @@
         {"file":"src/engine/ui/menu/ui_cursor_name.c","includes":["src","include","src/engine/ui/menu"],"key":"src/engine/ui/menu/ui_cursor_name.c"},
         {"file":"src/engine/ui/menu/ui_panel_mode.c","includes":["src","include","src/engine/ui/menu"],"key":"src/engine/ui/menu/ui_panel_mode.c"},
         {"file":"src/engine/ui/menu/ui_panel_open_master.c","includes":["src","include","src/engine/ui/menu"],"key":"src/engine/ui/menu/ui_panel_open_master.c"},
-        {"file":"src/engine/ui/menu/ui_panel_slide.c","includes":["src","include","src/engine/ui/menu"],"key":"src/engine/ui/menu/ui_panel_slide.c"},
         {"file":"src/engine/ui/menu/ui_scroll_list.c","includes":["src","include","src/engine/ui/menu"],"key":"src/engine/ui/menu/ui_scroll_list.c"},
         {"file":"src/engine/ui/menu/ui_window_wait_effect.c","includes":["src","include","src/engine/ui/menu"],"key":"src/engine/ui/menu/ui_window_wait_effect.c"},
         {"file":"src/engine/ui/message/ui_message_run_area.c","includes":["src","include","src/engine/ui/message"],"key":"src/engine/ui/message/ui_message_run_area.c"},
@@ -16288,16 +16175,13 @@
         [2149431792,2149435132,"c","menu_equip_windows"],
         [2149435132,2149441456,"c","menu_inventory_windows"],
         [2149441456,2149448056,"c","menu_party_swap"],
-        [2149448056,2149454124,"c","menu_skill_ink"],
-        [2149454124,2149457932,"c","menu_ability_stock"],
-        [2149457932,2149459968,"c","shop_step9"],
+        [2149448056,2149459968,"c","menu_skill_ink"],
         [2149459968,2149470532,"c","shop_panels"],
         [2149470532,2149472276,".data","shop_panels"],
         [2149472276,2149473224,".data","menu_windows"],
         [2149473224,2149474924,".data","menu_party_swap"]
       ],
       "units":[
-        {"file":"src/overlays/menu/shop/00/menu_ability_stock.c","includes":["src","include","src/overlays/menu/shop/00"],"key":"src/overlays/menu/shop/00/menu_ability_stock.c"},
         {"file":"src/overlays/menu/shop/00/menu_equip_windows.c","includes":["src","include","src/overlays/menu/shop/00"],"key":"src/overlays/menu/shop/00/menu_equip_windows.c"},
         {"file":"src/overlays/menu/shop/00/menu_inn_rest.c","includes":["src","include","src/overlays/menu/shop/00"],"key":"src/overlays/menu/shop/00/menu_inn_rest.c"},
         {"file":"src/overlays/menu/shop/00/menu_inn_save.c","includes":["src","include","src/overlays/menu/shop/00"],"key":"src/overlays/menu/shop/00/menu_inn_save.c"},
@@ -16310,8 +16194,7 @@
         {"file":"src/overlays/menu/shop/00/menu_windows.c","includes":["src","include","src/overlays/menu/shop/00"],"key":"src/overlays/menu/shop/00/menu_windows.c"},
         {"file":"src/overlays/menu/shop/00/save_slot_level_format.c","includes":["src","include","src/overlays/menu/shop/00"],"key":"src/overlays/menu/shop/00/save_slot_level_format.c"},
         {"file":"src/overlays/menu/shop/00/shop.c","includes":["src","include","src/overlays/menu/shop/00"],"key":"src/overlays/menu/shop/00/shop.c"},
-        {"file":"src/overlays/menu/shop/00/shop_panels.c","includes":["src","include","src/overlays/menu/shop/00"],"key":"src/overlays/menu/shop/00/shop_panels.c"},
-        {"file":"src/overlays/menu/shop/00/shop_step9.c","includes":["src","include","src/overlays/menu/shop/00"],"key":"src/overlays/menu/shop/00/shop_step9.c"}
+        {"file":"src/overlays/menu/shop/00/shop_panels.c","includes":["src","include","src/overlays/menu/shop/00"],"key":"src/overlays/menu/shop/00/shop_panels.c"}
       ]
     },
     {
@@ -17041,20 +16924,15 @@
         [2149448692,2149455488,"c","menu_inventory_windows"],
         [2149455488,2149459560,"c","menu_config"],
         [2149459560,2149463016,"c","menu_config_window"],
-        [2149463016,2149465736,"c","menu_glyphs"],
-        [2149465736,2149467760,"c","menu_camp"],
-        [2149467760,2149469908,"c","menu_name_entry"],
+        [2149463016,2149469908,"c","menu_glyphs"],
         [2149469908,2149475208,"c","menu_load_game"],
         [2149475208,2149478748,"c","menu_name_entry_screen"],
-        [2149478748,2149480756,"c","menu_camp_screen"],
-        [2149480756,2149482224,"c","menu_ability_use"],
+        [2149478748,2149482224,"c","menu_camp_screen"],
         [2149482224,2149485844,"c","menu_item_use"],
         [2149485844,2149496084,"c","menu_start_panels"],
         [2149496084,2149505250,".data","new_game_characters"]
       ],
       "units":[
-        {"file":"src/overlays/menu/start/08/menu_ability_use.c","includes":["src","include","src/overlays/menu/start/08"],"key":"src/overlays/menu/start/08/menu_ability_use.c"},
-        {"file":"src/overlays/menu/start/08/menu_camp.c","includes":["src","include","src/overlays/menu/start/08"],"key":"src/overlays/menu/start/08/menu_camp.c"},
         {"file":"src/overlays/menu/start/08/menu_camp_screen.c","includes":["src","include","src/overlays/menu/start/08"],"key":"src/overlays/menu/start/08/menu_camp_screen.c"},
         {"file":"src/overlays/menu/start/08/menu_config.c","includes":["src","include","src/overlays/menu/start/08"],"key":"src/overlays/menu/start/08/menu_config.c"},
         {"file":"src/overlays/menu/start/08/menu_config_window.c","includes":["src","include","src/overlays/menu/start/08"],"key":"src/overlays/menu/start/08/menu_config_window.c"},
@@ -17064,7 +16942,6 @@
         {"file":"src/overlays/menu/start/08/menu_inventory_windows.c","includes":["src","include","src/overlays/menu/start/08"],"key":"src/overlays/menu/start/08/menu_inventory_windows.c"},
         {"file":"src/overlays/menu/start/08/menu_item_use.c","includes":["src","include","src/overlays/menu/start/08"],"key":"src/overlays/menu/start/08/menu_item_use.c"},
         {"file":"src/overlays/menu/start/08/menu_load_game.c","includes":["src","include","src/overlays/menu/start/08"],"key":"src/overlays/menu/start/08/menu_load_game.c"},
-        {"file":"src/overlays/menu/start/08/menu_name_entry.c","includes":["src","include","src/overlays/menu/start/08"],"key":"src/overlays/menu/start/08/menu_name_entry.c"},
         {"file":"src/overlays/menu/start/08/menu_name_entry_screen.c","includes":["src","include","src/overlays/menu/start/08"],"key":"src/overlays/menu/start/08/menu_name_entry_screen.c"},
         {"file":"src/overlays/menu/start/08/menu_start.c","includes":["src","include","src/overlays/menu/start/08"],"key":"src/overlays/menu/start/08/menu_start.c"},
         {"file":"src/overlays/menu/start/08/menu_start_cursor_reset.c","includes":["src","include","src/overlays/menu/start/08"],"key":"src/overlays/menu/start/08/menu_start_cursor_reset.c"},
@@ -18453,16 +18330,15 @@
       "id":"emi/scenario/sce15ef1/00",
       "imports":[],
       "load":2149387264,
-      "module_id":283,
+      "module_id":16,
       "ptr_aliases":[],
       "subsegments":[
-        [2149387264,2149387268,".rodata","overlay_header"],
+        [2149387264,2149387268,".rodata","orb_effect"],
         [2149387268,2149398808,"c","orb_effect"],
         [2149398808,2149400760,".data","orb_effect"]
       ],
       "units":[
-        {"file":"src/overlays/scenario/sce15ef1/00/orb_effect.c","includes":["src","include","src/overlays/scenario/sce15ef1/00"],"key":"src/overlays/scenario/sce15ef1/00/orb_effect.c"},
-        {"file":"src/overlays/scenario/sce15ef1/00/overlay_header.c","includes":["src","include","src/overlays/scenario/sce15ef1/00"],"key":"src/overlays/scenario/sce15ef1/00/overlay_header.c"}
+        {"file":"src/overlays/scenario/sce15ef1/00/orb_effect.c","includes":["src","include","src/overlays/scenario/sce15ef1/00"],"key":"src/overlays/scenario/sce15ef1/00/orb_effect.c"}
       ]
     },
     {
@@ -19409,8 +19285,8 @@
         [2149542912,2149542916,".data","overlay_header"],
         [2149542916,2149542972,".rodata","scene_frame"],
         [2149542972,2149543292,".rodata","contest_outer"],
-        [2149543292,2149543372,".rodata","2784"],
-        [2149543372,2149543392,".rodata","2AE0"],
+        [2149543292,2149543372,".rodata","arena_partner"],
+        [2149543372,2149543392,".rodata","arena_entry"],
         [2149543392,2149543396,".rodata","scena05_00_fill_2"],
         [2149543396,2149544724,".rodata","contest_first_fight"],
         [2149544724,2149544852,".rodata","emitai_fight"],
@@ -19418,8 +19294,8 @@
         [2149544924,2149544952,".rodata","scenario_triggers"],
         [2149544952,2149549412,"c","scene_frame"],
         [2149549412,2149553028,"c","contest_outer"],
-        [2149553028,2149553888,"c","2784"],
-        [2149553888,2149554340,"c","2AE0"],
+        [2149553028,2149553888,"c","arena_partner"],
+        [2149553888,2149554340,"c","arena_entry"],
         [2149554340,2149561964,"c","contest_first_fight"],
         [2149561964,2149563836,"c","emitai_fight"],
         [2149563836,2149565312,"c","garr_fight"],
@@ -19429,8 +19305,8 @@
         [2149570116,2149570308,".data","overlay_data_2"]
       ],
       "units":[
-        {"file":"src/overlays/scenario/scena05/00/2784.c","includes":["src","include","src/overlays/scenario/scena05/00"],"key":"src/overlays/scenario/scena05/00/2784.c"},
-        {"file":"src/overlays/scenario/scena05/00/2AE0.c","includes":["src","include","src/overlays/scenario/scena05/00"],"key":"src/overlays/scenario/scena05/00/2AE0.c"},
+        {"file":"src/overlays/scenario/scena05/00/arena_entry.c","includes":["src","include","src/overlays/scenario/scena05/00"],"key":"src/overlays/scenario/scena05/00/arena_entry.c"},
+        {"file":"src/overlays/scenario/scena05/00/arena_partner.c","includes":["src","include","src/overlays/scenario/scena05/00"],"key":"src/overlays/scenario/scena05/00/arena_partner.c"},
         {"file":"src/overlays/scenario/scena05/00/contest_first_fight.c","includes":["src","include","src/overlays/scenario/scena05/00"],"key":"src/overlays/scenario/scena05/00/contest_first_fight.c"},
         {"file":"src/overlays/scenario/scena05/00/contest_outer.c","includes":["src","include","src/overlays/scenario/scena05/00"],"key":"src/overlays/scenario/scena05/00/contest_outer.c"},
         {"file":"src/overlays/scenario/scena05/00/emitai_fight.c","includes":["src","include","src/overlays/scenario/scena05/00"],"key":"src/overlays/scenario/scena05/00/emitai_fight.c"},
@@ -20992,7 +20868,7 @@
       "module_id":278,
       "ptr_aliases":[],
       "subsegments":[
-        [2149542912,2149542916,".data","overlay_header"],
+        [2149542912,2149542916,".data","scena17_00"],
         [2149542916,2149545748,".data","overlay_data_1"],
         [2149545748,2149553960,"c","scena17_00"],
         [2149553960,2149555676,".data","overlay_data_2"]
@@ -21000,7 +20876,6 @@
       "units":[
         {"file":"src/overlays/scenario/scena17/00/overlay_data_1.c","includes":["src","include","src/overlays/scenario/scena17/00"],"key":"src/overlays/scenario/scena17/00/overlay_data_1.c"},
         {"file":"src/overlays/scenario/scena17/00/overlay_data_2.c","includes":["src","include","src/overlays/scenario/scena17/00"],"key":"src/overlays/scenario/scena17/00/overlay_data_2.c"},
-        {"file":"src/overlays/scenario/scena17/00/overlay_header.c","includes":["src","include","src/overlays/scenario/scena17/00"],"key":"src/overlays/scenario/scena17/00/overlay_header.c"},
         {"file":"src/overlays/scenario/scena17/00/scena17_00.c","includes":["src","include","src/overlays/scenario/scena17/00"],"key":"src/overlays/scenario/scena17/00/scena17_00.c"}
       ]
     },
@@ -21686,16 +21561,15 @@
       "id":"emi/world00/area016/13",
       "imports":[],
       "load":2149526528,
-      "module_id":68,
+      "module_id":23,
       "ptr_aliases":[],
       "subsegments":[
-        [2149526528,2149526532,".rodata","overlay_header"],
+        [2149526528,2149526532,".rodata","area016_13"],
         [2149526532,2149535100,"c","area016_13"],
         [2149535100,2149536226,".data","area016_13"]
       ],
       "units":[
-        {"file":"src/overlays/area/area016/13/area016_13.c","includes":["src","include","src/overlays/area/area016/13"],"key":"src/overlays/area/area016/13/area016_13.c"},
-        {"file":"src/overlays/area/area016/13/overlay_header.c","includes":["src","include","src/overlays/area/area016/13"],"key":"src/overlays/area/area016/13/overlay_header.c"}
+        {"file":"src/overlays/area/area016/13/area016_13.c","includes":["src","include","src/overlays/area/area016/13"],"key":"src/overlays/area/area016/13/area016_13.c"}
       ]
     },
     {
@@ -21838,13 +21712,12 @@
       "module_id":73,
       "ptr_aliases":[],
       "subsegments":[
-        [2149526528,2149526536,".data","overlay_header"],
+        [2149526528,2149526536,".data","area021_13"],
         [2149526536,2149526940,"c","area021_13"],
         [2149526940,2149528510,".data","payload"]
       ],
       "units":[
         {"file":"src/overlays/area/area021/13/area021_13.c","includes":["src","include","src/overlays/area/area021/13"],"key":"src/overlays/area/area021/13/area021_13.c"},
-        {"file":"src/overlays/area/area021/13/overlay_header.c","includes":["src","include","src/overlays/area/area021/13"],"key":"src/overlays/area/area021/13/overlay_header.c"},
         {"file":"src/overlays/area/area021/13/payload.c","includes":["src","include","src/overlays/area/area021/13"],"key":"src/overlays/area/area021/13/payload.c"}
       ]
     },
@@ -22899,7 +22772,7 @@
       "module_id":85,
       "ptr_aliases":[],
       "subsegments":[
-        [2149526528,2149526532,".rodata","overlay_header"],
+        [2149526528,2149526532,".rodata","area033_13"],
         [2149526532,2149534896,"c","area033_13"],
         [2149534896,2149534920,".data","payload"],
         [2149534920,2149535804,".data","overlay_data_1"],
@@ -22909,7 +22782,6 @@
         {"file":"src/overlays/area/area033/13/area033_13.c","includes":["src","include","src/overlays/area/area033/13"],"key":"src/overlays/area/area033/13/area033_13.c"},
         {"file":"src/overlays/area/area033/13/overlay_data_1.c","includes":["src","include","src/overlays/area/area033/13"],"key":"src/overlays/area/area033/13/overlay_data_1.c"},
         {"file":"src/overlays/area/area033/13/overlay_data_tail.c","includes":["src","include","src/overlays/area/area033/13"],"key":"src/overlays/area/area033/13/overlay_data_tail.c"},
-        {"file":"src/overlays/area/area033/13/overlay_header.c","includes":["src","include","src/overlays/area/area033/13"],"key":"src/overlays/area/area033/13/overlay_header.c"},
         {"file":"src/overlays/area/area033/13/payload.c","includes":["src","include","src/overlays/area/area033/13"],"key":"src/overlays/area/area033/13/payload.c"}
       ]
     },
@@ -23463,13 +23335,12 @@
       "module_id":97,
       "ptr_aliases":[],
       "subsegments":[
-        [2149526528,2149526532,".rodata","overlay_header"],
+        [2149526528,2149526532,".rodata","area045_13"],
         [2149526532,2149535100,"c","area045_13"],
         [2149535100,2149536794,".data","payload"]
       ],
       "units":[
         {"file":"src/overlays/area/area045/13/area045_13.c","includes":["src","include","src/overlays/area/area045/13"],"key":"src/overlays/area/area045/13/area045_13.c"},
-        {"file":"src/overlays/area/area045/13/overlay_header.c","includes":["src","include","src/overlays/area/area045/13"],"key":"src/overlays/area/area045/13/overlay_header.c"},
         {"file":"src/overlays/area/area045/13/payload.c","includes":["src","include","src/overlays/area/area045/13"],"key":"src/overlays/area/area045/13/payload.c"}
       ]
     },
@@ -23895,13 +23766,12 @@
       "module_id":106,
       "ptr_aliases":[],
       "subsegments":[
-        [2149526528,2149526532,".data","overlay_header"],
+        [2149526528,2149526532,".data","area054_13"],
         [2149526532,2149526596,"c","area054_13"],
         [2149526596,2149529352,".data","payload"]
       ],
       "units":[
         {"file":"src/overlays/area/area054/13/area054_13.c","includes":["src","include","src/overlays/area/area054/13"],"key":"src/overlays/area/area054/13/area054_13.c"},
-        {"file":"src/overlays/area/area054/13/overlay_header.c","includes":["src","include","src/overlays/area/area054/13"],"key":"src/overlays/area/area054/13/overlay_header.c"},
         {"file":"src/overlays/area/area054/13/payload.c","includes":["src","include","src/overlays/area/area054/13"],"key":"src/overlays/area/area054/13/payload.c"}
       ]
     },
@@ -24027,13 +23897,12 @@
       "module_id":110,
       "ptr_aliases":[],
       "subsegments":[
-        [2149526528,2149526532,".data","overlay_header"],
+        [2149526528,2149526532,".data","area058_13"],
         [2149526532,2149526644,"c","area058_13"],
         [2149526644,2149530444,".data","payload"]
       ],
       "units":[
         {"file":"src/overlays/area/area058/13/area058_13.c","includes":["src","include","src/overlays/area/area058/13"],"key":"src/overlays/area/area058/13/area058_13.c"},
-        {"file":"src/overlays/area/area058/13/overlay_header.c","includes":["src","include","src/overlays/area/area058/13"],"key":"src/overlays/area/area058/13/overlay_header.c"},
         {"file":"src/overlays/area/area058/13/payload.c","includes":["src","include","src/overlays/area/area058/13"],"key":"src/overlays/area/area058/13/payload.c"}
       ]
     },
@@ -25381,7 +25250,7 @@
       "module_id":139,
       "ptr_aliases":[],
       "subsegments":[
-        [2149526528,2149526532,".rodata","overlay_header"],
+        [2149526528,2149526532,".rodata","area087_13"],
         [2149526532,2149535148,"c","area087_13"],
         [2149535148,2149535188,".data","payload"],
         [2149535188,2149537804,".data","overlay_data_1"],
@@ -25391,7 +25260,6 @@
         {"file":"src/overlays/area/area087/13/area087_13.c","includes":["src","include","src/overlays/area/area087/13"],"key":"src/overlays/area/area087/13/area087_13.c"},
         {"file":"src/overlays/area/area087/13/overlay_data_1.c","includes":["src","include","src/overlays/area/area087/13"],"key":"src/overlays/area/area087/13/overlay_data_1.c"},
         {"file":"src/overlays/area/area087/13/overlay_data_tail.c","includes":["src","include","src/overlays/area/area087/13"],"key":"src/overlays/area/area087/13/overlay_data_tail.c"},
-        {"file":"src/overlays/area/area087/13/overlay_header.c","includes":["src","include","src/overlays/area/area087/13"],"key":"src/overlays/area/area087/13/overlay_header.c"},
         {"file":"src/overlays/area/area087/13/payload.c","includes":["src","include","src/overlays/area/area087/13"],"key":"src/overlays/area/area087/13/payload.c"}
       ]
     },
@@ -25634,14 +25502,13 @@
       "module_id":144,
       "ptr_aliases":[],
       "subsegments":[
-        [2149526528,2149526532,".data","overlay_header"],
+        [2149526528,2149526532,".data","area092_13"],
         [2149526532,2149526556,".rodata","area092_13"],
         [2149526556,2149530248,"c","area092_13"],
         [2149530248,2149532111,".data","payload"]
       ],
       "units":[
         {"file":"src/overlays/area/area092/13/area092_13.c","includes":["src","include","src/overlays/area/area092/13"],"key":"src/overlays/area/area092/13/area092_13.c"},
-        {"file":"src/overlays/area/area092/13/overlay_header.c","includes":["src","include","src/overlays/area/area092/13"],"key":"src/overlays/area/area092/13/overlay_header.c"},
         {"file":"src/overlays/area/area092/13/payload.c","includes":["src","include","src/overlays/area/area092/13"],"key":"src/overlays/area/area092/13/payload.c"}
       ]
     },
@@ -25830,13 +25697,12 @@
       "module_id":149,
       "ptr_aliases":[],
       "subsegments":[
-        [2149526528,2149526532,".data","overlay_header"],
+        [2149526528,2149526532,".data","area097_13"],
         [2149526532,2149526880,"c","area097_13"],
         [2149526880,2149527144,".data","payload"]
       ],
       "units":[
         {"file":"src/overlays/area/area097/13/area097_13.c","includes":["src","include","src/overlays/area/area097/13"],"key":"src/overlays/area/area097/13/area097_13.c"},
-        {"file":"src/overlays/area/area097/13/overlay_header.c","includes":["src","include","src/overlays/area/area097/13"],"key":"src/overlays/area/area097/13/overlay_header.c"},
         {"file":"src/overlays/area/area097/13/payload.c","includes":["src","include","src/overlays/area/area097/13"],"key":"src/overlays/area/area097/13/payload.c"}
       ]
     },
@@ -26327,7 +26193,7 @@
       "module_id":156,
       "ptr_aliases":[],
       "subsegments":[
-        [2149526528,2149526548,".data","overlay_header"],
+        [2149526528,2149526548,".data","area104_14"],
         [2149526548,2149542272,"c","area104_14"],
         [2149542272,2149542276,".data","payload"],
         [2149542276,2149542748,".data","area_load"]
@@ -26335,7 +26201,6 @@
       "units":[
         {"file":"src/overlays/area/area104/14/area104_14.c","includes":["src","include","src/overlays/area/area104/14"],"key":"src/overlays/area/area104/14/area104_14.c"},
         {"file":"src/overlays/area/area104/14/area_load.c","includes":["src","include","src/overlays/area/area104/14"],"key":"src/overlays/area/area104/14/area_load.c"},
-        {"file":"src/overlays/area/area104/14/overlay_header.c","includes":["src","include","src/overlays/area/area104/14"],"key":"src/overlays/area/area104/14/overlay_header.c"},
         {"file":"src/overlays/area/area104/14/payload.c","includes":["src","include","src/overlays/area/area104/14"],"key":"src/overlays/area/area104/14/payload.c"}
       ]
     },
@@ -27081,16 +26946,15 @@
       "id":"emi/world03/area118/13",
       "imports":[],
       "load":2149526528,
-      "module_id":170,
+      "module_id":1599029039,
       "ptr_aliases":[],
       "subsegments":[
-        [2149526528,2149526532,".rodata","overlay_header"],
+        [2149526528,2149526532,".rodata","area118_13"],
         [2149526532,2149536028,"c","area118_13"],
         [2149536028,2149538288,".data","area118_13"]
       ],
       "units":[
-        {"file":"src/overlays/area/area118/13/area118_13.c","includes":["src","include","src/overlays/area/area118/13"],"key":"src/overlays/area/area118/13/area118_13.c"},
-        {"file":"src/overlays/area/area118/13/overlay_header.c","includes":["src","include","src/overlays/area/area118/13"],"key":"src/overlays/area/area118/13/overlay_header.c"}
+        {"file":"src/overlays/area/area118/13/area118_13.c","includes":["src","include","src/overlays/area/area118/13"],"key":"src/overlays/area/area118/13/area118_13.c"}
       ]
     },
     {
@@ -27335,7 +27199,7 @@
       "module_id":173,
       "ptr_aliases":[],
       "subsegments":[
-        [2149526528,2149526536,".data","overlay_header"],
+        [2149526528,2149526536,".data","area121_14"],
         [2149526536,2149541080,"c","area121_14"],
         [2149541080,2149541096,".data","payload"],
         [2149541096,2149542075,".data","area_load"]
@@ -27343,7 +27207,6 @@
       "units":[
         {"file":"src/overlays/area/area121/14/area121_14.c","includes":["src","include","src/overlays/area/area121/14"],"key":"src/overlays/area/area121/14/area121_14.c"},
         {"file":"src/overlays/area/area121/14/area_load.c","includes":["src","include","src/overlays/area/area121/14"],"key":"src/overlays/area/area121/14/area_load.c"},
-        {"file":"src/overlays/area/area121/14/overlay_header.c","includes":["src","include","src/overlays/area/area121/14"],"key":"src/overlays/area/area121/14/overlay_header.c"},
         {"file":"src/overlays/area/area121/14/payload.c","includes":["src","include","src/overlays/area/area121/14"],"key":"src/overlays/area/area121/14/payload.c"}
       ]
     },
@@ -27389,13 +27252,12 @@
       "module_id":175,
       "ptr_aliases":[],
       "subsegments":[
-        [2149526528,2149526532,".data","overlay_header"],
+        [2149526528,2149526532,".data","area123_13"],
         [2149526532,2149526596,"c","area123_13"],
         [2149526596,2149530464,".data","payload"]
       ],
       "units":[
         {"file":"src/overlays/area/area123/13/area123_13.c","includes":["src","include","src/overlays/area/area123/13"],"key":"src/overlays/area/area123/13/area123_13.c"},
-        {"file":"src/overlays/area/area123/13/overlay_header.c","includes":["src","include","src/overlays/area/area123/13"],"key":"src/overlays/area/area123/13/overlay_header.c"},
         {"file":"src/overlays/area/area123/13/payload.c","includes":["src","include","src/overlays/area/area123/13"],"key":"src/overlays/area/area123/13/payload.c"}
       ]
     },
@@ -28070,15 +27932,14 @@
       "module_id":187,
       "ptr_aliases":[],
       "subsegments":[
-        [2149526528,2149526540,".data","overlay_header"],
+        [2149526528,2149526540,".data","area135_14"],
         [2149526540,2149526668,".rodata","area135_14"],
         [2149526668,2149540344,"c","area135_14"],
         [2149540344,2149542852,".data","area135_14_handlers"]
       ],
       "units":[
         {"file":"src/overlays/area/area135/14/area135_14.c","includes":["src","include","src/overlays/area/area135/14"],"key":"src/overlays/area/area135/14/area135_14.c"},
-        {"file":"src/overlays/area/area135/14/area135_14_handlers.c","includes":["src","include","src/overlays/area/area135/14"],"key":"src/overlays/area/area135/14/area135_14_handlers.c"},
-        {"file":"src/overlays/area/area135/14/overlay_header.c","includes":["src","include","src/overlays/area/area135/14"],"key":"src/overlays/area/area135/14/overlay_header.c"}
+        {"file":"src/overlays/area/area135/14/area135_14_handlers.c","includes":["src","include","src/overlays/area/area135/14"],"key":"src/overlays/area/area135/14/area135_14_handlers.c"}
       ]
     },
     {
@@ -28117,14 +27978,13 @@
       "module_id":188,
       "ptr_aliases":[],
       "subsegments":[
-        [2149526528,2149526532,".data","overlay_header"],
+        [2149526528,2149526532,".data","area136_13"],
         [2149526532,2149526588,".rodata","area136_13"],
         [2149526588,2149528612,"c","area136_13"],
         [2149528612,2149532674,".data","payload"]
       ],
       "units":[
         {"file":"src/overlays/area/area136/13/area136_13.c","includes":["src","include","src/overlays/area/area136/13"],"key":"src/overlays/area/area136/13/area136_13.c"},
-        {"file":"src/overlays/area/area136/13/overlay_header.c","includes":["src","include","src/overlays/area/area136/13"],"key":"src/overlays/area/area136/13/overlay_header.c"},
         {"file":"src/overlays/area/area136/13/payload.c","includes":["src","include","src/overlays/area/area136/13"],"key":"src/overlays/area/area136/13/payload.c"}
       ]
     },
@@ -28213,16 +28073,15 @@
       "id":"emi/world03/area139/13",
       "imports":[],
       "load":2149526528,
-      "module_id":191,
+      "module_id":128,
       "ptr_aliases":[],
       "subsegments":[
-        [2149526528,2149526532,".rodata","overlay_header"],
+        [2149526528,2149526532,".rodata","area139_13"],
         [2149526532,2149532716,"c","area139_13"],
         [2149532716,2149533164,".data","area139_13"]
       ],
       "units":[
-        {"file":"src/overlays/area/area139/13/area139_13.c","includes":["src","include","src/overlays/area/area139/13"],"key":"src/overlays/area/area139/13/area139_13.c"},
-        {"file":"src/overlays/area/area139/13/overlay_header.c","includes":["src","include","src/overlays/area/area139/13"],"key":"src/overlays/area/area139/13/overlay_header.c"}
+        {"file":"src/overlays/area/area139/13/area139_13.c","includes":["src","include","src/overlays/area/area139/13"],"key":"src/overlays/area/area139/13/area139_13.c"}
       ]
     },
     {
@@ -28899,14 +28758,13 @@
       "module_id":202,
       "ptr_aliases":[],
       "subsegments":[
-        [2149526528,2149526532,".data","overlay_header"],
+        [2149526528,2149526532,".data","area150_13"],
         [2149526532,2149526584,".rodata","area150_13"],
         [2149526584,2149527488,"c","area150_13"],
         [2149527488,2149529614,".data","payload"]
       ],
       "units":[
         {"file":"src/overlays/area/area150/13/area150_13.c","includes":["src","include","src/overlays/area/area150/13"],"key":"src/overlays/area/area150/13/area150_13.c"},
-        {"file":"src/overlays/area/area150/13/overlay_header.c","includes":["src","include","src/overlays/area/area150/13"],"key":"src/overlays/area/area150/13/overlay_header.c"},
         {"file":"src/overlays/area/area150/13/payload.c","includes":["src","include","src/overlays/area/area150/13"],"key":"src/overlays/area/area150/13/payload.c"}
       ]
     },
@@ -28977,7 +28835,7 @@
       "module_id":203,
       "ptr_aliases":[],
       "subsegments":[
-        [2149526528,2149526532,".rodata","overlay_header"],
+        [2149526528,2149526532,".rodata","area151_13"],
         [2149526532,2149534952,"c","area151_13"],
         [2149534952,2149534980,".data","payload"],
         [2149534980,2149537028,".data","overlay_data_1"],
@@ -28987,7 +28845,6 @@
         {"file":"src/overlays/area/area151/13/area151_13.c","includes":["src","include","src/overlays/area/area151/13"],"key":"src/overlays/area/area151/13/area151_13.c"},
         {"file":"src/overlays/area/area151/13/overlay_data_1.c","includes":["src","include","src/overlays/area/area151/13"],"key":"src/overlays/area/area151/13/overlay_data_1.c"},
         {"file":"src/overlays/area/area151/13/overlay_data_tail.c","includes":["src","include","src/overlays/area/area151/13"],"key":"src/overlays/area/area151/13/overlay_data_tail.c"},
-        {"file":"src/overlays/area/area151/13/overlay_header.c","includes":["src","include","src/overlays/area/area151/13"],"key":"src/overlays/area/area151/13/overlay_header.c"},
         {"file":"src/overlays/area/area151/13/payload.c","includes":["src","include","src/overlays/area/area151/13"],"key":"src/overlays/area/area151/13/payload.c"}
       ]
     },
@@ -29058,7 +28915,7 @@
       "module_id":204,
       "ptr_aliases":[],
       "subsegments":[
-        [2149526528,2149526532,".rodata","overlay_header"],
+        [2149526528,2149526532,".rodata","area152_13"],
         [2149526532,2149534780,"c","area152_13"],
         [2149534780,2149534792,".data","payload"],
         [2149534792,2149535280,".data","overlay_data"],
@@ -29068,7 +28925,6 @@
         {"file":"src/overlays/area/area152/13/area152_13.c","includes":["src","include","src/overlays/area/area152/13"],"key":"src/overlays/area/area152/13/area152_13.c"},
         {"file":"src/overlays/area/area152/13/overlay_data.c","includes":["src","include","src/overlays/area/area152/13"],"key":"src/overlays/area/area152/13/overlay_data.c"},
         {"file":"src/overlays/area/area152/13/overlay_data_tail.c","includes":["src","include","src/overlays/area/area152/13"],"key":"src/overlays/area/area152/13/overlay_data_tail.c"},
-        {"file":"src/overlays/area/area152/13/overlay_header.c","includes":["src","include","src/overlays/area/area152/13"],"key":"src/overlays/area/area152/13/overlay_header.c"},
         {"file":"src/overlays/area/area152/13/payload.c","includes":["src","include","src/overlays/area/area152/13"],"key":"src/overlays/area/area152/13/payload.c"}
       ]
     },
@@ -29165,13 +29021,12 @@
       "module_id":208,
       "ptr_aliases":[],
       "subsegments":[
-        [2149526528,2149526532,".data","overlay_header"],
+        [2149526528,2149526532,".data","area156_13"],
         [2149526532,2149527188,"c","area156_13"],
         [2149527188,2149530612,".data","payload"]
       ],
       "units":[
         {"file":"src/overlays/area/area156/13/area156_13.c","includes":["src","include","src/overlays/area/area156/13"],"key":"src/overlays/area/area156/13/area156_13.c"},
-        {"file":"src/overlays/area/area156/13/overlay_header.c","includes":["src","include","src/overlays/area/area156/13"],"key":"src/overlays/area/area156/13/overlay_header.c"},
         {"file":"src/overlays/area/area156/13/payload.c","includes":["src","include","src/overlays/area/area156/13"],"key":"src/overlays/area/area156/13/payload.c"}
       ]
     },
@@ -29206,13 +29061,12 @@
       "module_id":209,
       "ptr_aliases":[],
       "subsegments":[
-        [2149526528,2149526532,".rodata","overlay_header"],
+        [2149526528,2149526532,".rodata","area157_13"],
         [2149526532,2149529804,"c","area157_13"],
         [2149529804,2149530740,".data","payload"]
       ],
       "units":[
         {"file":"src/overlays/area/area157/13/area157_13.c","includes":["src","include","src/overlays/area/area157/13"],"key":"src/overlays/area/area157/13/area157_13.c"},
-        {"file":"src/overlays/area/area157/13/overlay_header.c","includes":["src","include","src/overlays/area/area157/13"],"key":"src/overlays/area/area157/13/overlay_header.c"},
         {"file":"src/overlays/area/area157/13/payload.c","includes":["src","include","src/overlays/area/area157/13"],"key":"src/overlays/area/area157/13/payload.c"}
       ]
     },
@@ -29239,13 +29093,12 @@
       "module_id":210,
       "ptr_aliases":[],
       "subsegments":[
-        [2149526528,2149526532,".rodata","overlay_header"],
+        [2149526528,2149526532,".rodata","area158_13"],
         [2149526532,2149528608,"c","area158_13"],
         [2149528608,2149528940,".data","payload"]
       ],
       "units":[
         {"file":"src/overlays/area/area158/13/area158_13.c","includes":["src","include","src/overlays/area/area158/13"],"key":"src/overlays/area/area158/13/area158_13.c"},
-        {"file":"src/overlays/area/area158/13/overlay_header.c","includes":["src","include","src/overlays/area/area158/13"],"key":"src/overlays/area/area158/13/overlay_header.c"},
         {"file":"src/overlays/area/area158/13/payload.c","includes":["src","include","src/overlays/area/area158/13"],"key":"src/overlays/area/area158/13/payload.c"}
       ]
     },
@@ -29302,13 +29155,12 @@
       "module_id":212,
       "ptr_aliases":[],
       "subsegments":[
-        [2149526528,2149526532,".rodata","overlay_header"],
+        [2149526528,2149526532,".rodata","area160_13"],
         [2149526532,2149528600,"c","area160_13"],
         [2149528600,2149528864,".data","payload"]
       ],
       "units":[
         {"file":"src/overlays/area/area160/13/area160_13.c","includes":["src","include","src/overlays/area/area160/13"],"key":"src/overlays/area/area160/13/area160_13.c"},
-        {"file":"src/overlays/area/area160/13/overlay_header.c","includes":["src","include","src/overlays/area/area160/13"],"key":"src/overlays/area/area160/13/overlay_header.c"},
         {"file":"src/overlays/area/area160/13/payload.c","includes":["src","include","src/overlays/area/area160/13"],"key":"src/overlays/area/area160/13/payload.c"}
       ]
     },
@@ -29335,13 +29187,12 @@
       "module_id":213,
       "ptr_aliases":[],
       "subsegments":[
-        [2149526528,2149526532,".rodata","overlay_header"],
+        [2149526528,2149526532,".rodata","area161_13"],
         [2149526532,2149528612,"c","area161_13"],
         [2149528612,2149528884,".data","payload"]
       ],
       "units":[
         {"file":"src/overlays/area/area161/13/area161_13.c","includes":["src","include","src/overlays/area/area161/13"],"key":"src/overlays/area/area161/13/area161_13.c"},
-        {"file":"src/overlays/area/area161/13/overlay_header.c","includes":["src","include","src/overlays/area/area161/13"],"key":"src/overlays/area/area161/13/overlay_header.c"},
         {"file":"src/overlays/area/area161/13/payload.c","includes":["src","include","src/overlays/area/area161/13"],"key":"src/overlays/area/area161/13/payload.c"}
       ]
     },
@@ -29368,13 +29219,12 @@
       "module_id":214,
       "ptr_aliases":[],
       "subsegments":[
-        [2149526528,2149526532,".rodata","overlay_header"],
+        [2149526528,2149526532,".rodata","area162_13"],
         [2149526532,2149528600,"c","area162_13"],
         [2149528600,2149528908,".data","payload"]
       ],
       "units":[
         {"file":"src/overlays/area/area162/13/area162_13.c","includes":["src","include","src/overlays/area/area162/13"],"key":"src/overlays/area/area162/13/area162_13.c"},
-        {"file":"src/overlays/area/area162/13/overlay_header.c","includes":["src","include","src/overlays/area/area162/13"],"key":"src/overlays/area/area162/13/overlay_header.c"},
         {"file":"src/overlays/area/area162/13/payload.c","includes":["src","include","src/overlays/area/area162/13"],"key":"src/overlays/area/area162/13/payload.c"}
       ]
     },
@@ -29401,13 +29251,12 @@
       "module_id":215,
       "ptr_aliases":[],
       "subsegments":[
-        [2149526528,2149526532,".rodata","overlay_header"],
+        [2149526528,2149526532,".rodata","area163_13"],
         [2149526532,2149528600,"c","area163_13"],
         [2149528600,2149528860,".data","payload"]
       ],
       "units":[
         {"file":"src/overlays/area/area163/13/area163_13.c","includes":["src","include","src/overlays/area/area163/13"],"key":"src/overlays/area/area163/13/area163_13.c"},
-        {"file":"src/overlays/area/area163/13/overlay_header.c","includes":["src","include","src/overlays/area/area163/13"],"key":"src/overlays/area/area163/13/overlay_header.c"},
         {"file":"src/overlays/area/area163/13/payload.c","includes":["src","include","src/overlays/area/area163/13"],"key":"src/overlays/area/area163/13/payload.c"}
       ]
     },
@@ -29434,13 +29283,12 @@
       "module_id":216,
       "ptr_aliases":[],
       "subsegments":[
-        [2149526528,2149526532,".rodata","overlay_header"],
+        [2149526528,2149526532,".rodata","area164_13"],
         [2149526532,2149528600,"c","area164_13"],
         [2149528600,2149528936,".data","payload"]
       ],
       "units":[
         {"file":"src/overlays/area/area164/13/area164_13.c","includes":["src","include","src/overlays/area/area164/13"],"key":"src/overlays/area/area164/13/area164_13.c"},
-        {"file":"src/overlays/area/area164/13/overlay_header.c","includes":["src","include","src/overlays/area/area164/13"],"key":"src/overlays/area/area164/13/overlay_header.c"},
         {"file":"src/overlays/area/area164/13/payload.c","includes":["src","include","src/overlays/area/area164/13"],"key":"src/overlays/area/area164/13/payload.c"}
       ]
     },
@@ -29473,13 +29321,12 @@
       "module_id":217,
       "ptr_aliases":[],
       "subsegments":[
-        [2149526528,2149526532,".rodata","overlay_header"],
+        [2149526528,2149526532,".rodata","area165_13"],
         [2149526532,2149528980,"c","area165_13"],
         [2149528980,2149529268,".data","payload"]
       ],
       "units":[
         {"file":"src/overlays/area/area165/13/area165_13.c","includes":["src","include","src/overlays/area/area165/13"],"key":"src/overlays/area/area165/13/area165_13.c"},
-        {"file":"src/overlays/area/area165/13/overlay_header.c","includes":["src","include","src/overlays/area/area165/13"],"key":"src/overlays/area/area165/13/overlay_header.c"},
         {"file":"src/overlays/area/area165/13/payload.c","includes":["src","include","src/overlays/area/area165/13"],"key":"src/overlays/area/area165/13/payload.c"}
       ]
     },
@@ -29515,13 +29362,12 @@
       "module_id":218,
       "ptr_aliases":[],
       "subsegments":[
-        [2149526528,2149526532,".rodata","overlay_header"],
+        [2149526528,2149526532,".rodata","area166_13"],
         [2149526532,2149529368,"c","area166_13"],
         [2149529368,2149529930,".data","payload"]
       ],
       "units":[
         {"file":"src/overlays/area/area166/13/area166_13.c","includes":["src","include","src/overlays/area/area166/13"],"key":"src/overlays/area/area166/13/area166_13.c"},
-        {"file":"src/overlays/area/area166/13/overlay_header.c","includes":["src","include","src/overlays/area/area166/13"],"key":"src/overlays/area/area166/13/overlay_header.c"},
         {"file":"src/overlays/area/area166/13/payload.c","includes":["src","include","src/overlays/area/area166/13"],"key":"src/overlays/area/area166/13/payload.c"}
       ]
     },
@@ -29703,13 +29549,12 @@
       "module_id":221,
       "ptr_aliases":[],
       "subsegments":[
-        [2149526528,2149526532,".rodata","overlay_header"],
+        [2149526528,2149526532,".rodata","area169_13"],
         [2149526532,2149530256,"c","area169_13"],
         [2149530256,2149530534,".data","payload"]
       ],
       "units":[
         {"file":"src/overlays/area/area169/13/area169_13.c","includes":["src","include","src/overlays/area/area169/13"],"key":"src/overlays/area/area169/13/area169_13.c"},
-        {"file":"src/overlays/area/area169/13/overlay_header.c","includes":["src","include","src/overlays/area/area169/13"],"key":"src/overlays/area/area169/13/overlay_header.c"},
         {"file":"src/overlays/area/area169/13/payload.c","includes":["src","include","src/overlays/area/area169/13"],"key":"src/overlays/area/area169/13/payload.c"}
       ]
     },
@@ -29824,14 +29669,13 @@
       "module_id":223,
       "ptr_aliases":[],
       "subsegments":[
-        [2149526528,2149526532,".data","overlay_header"],
+        [2149526528,2149526532,".data","area171_13"],
         [2149526532,2149526620,".rodata","area171_13"],
         [2149526620,2149531484,"c","area171_13"],
         [2149531484,2149532050,".data","payload"]
       ],
       "units":[
         {"file":"src/overlays/area/area171/13/area171_13.c","includes":["src","include","src/overlays/area/area171/13"],"key":"src/overlays/area/area171/13/area171_13.c"},
-        {"file":"src/overlays/area/area171/13/overlay_header.c","includes":["src","include","src/overlays/area/area171/13"],"key":"src/overlays/area/area171/13/overlay_header.c"},
         {"file":"src/overlays/area/area171/13/payload.c","includes":["src","include","src/overlays/area/area171/13"],"key":"src/overlays/area/area171/13/payload.c"}
       ]
     },
@@ -29999,14 +29843,13 @@
       "module_id":225,
       "ptr_aliases":[],
       "subsegments":[
-        [2149526528,2149526548,".data","overlay_header"],
+        [2149526528,2149526548,".data","area173_14"],
         [2149526548,2149526600,".rodata","area173_14"],
         [2149526600,2149535444,"c","area173_14"],
         [2149535444,2149538092,".data","payload"]
       ],
       "units":[
         {"file":"src/overlays/area/area173/14/area173_14.c","includes":["src","include","src/overlays/area/area173/14"],"key":"src/overlays/area/area173/14/area173_14.c"},
-        {"file":"src/overlays/area/area173/14/overlay_header.c","includes":["src","include","src/overlays/area/area173/14"],"key":"src/overlays/area/area173/14/overlay_header.c"},
         {"file":"src/overlays/area/area173/14/payload.c","includes":["src","include","src/overlays/area/area173/14"],"key":"src/overlays/area/area173/14/payload.c"}
       ]
     },
@@ -30075,16 +29918,15 @@
       "id":"emi/world04/area174/13",
       "imports":[],
       "load":2149526528,
-      "module_id":226,
+      "module_id":4236311936,
       "ptr_aliases":[],
       "subsegments":[
-        [2149526528,2149526532,".rodata","overlay_header"],
+        [2149526528,2149526532,".rodata","area174_13"],
         [2149526532,2149535660,"c","area174_13"],
         [2149535660,2149541732,".data","area174_13"]
       ],
       "units":[
-        {"file":"src/overlays/area/area174/13/area174_13.c","includes":["src","include","src/overlays/area/area174/13"],"key":"src/overlays/area/area174/13/area174_13.c"},
-        {"file":"src/overlays/area/area174/13/overlay_header.c","includes":["src","include","src/overlays/area/area174/13"],"key":"src/overlays/area/area174/13/overlay_header.c"}
+        {"file":"src/overlays/area/area174/13/area174_13.c","includes":["src","include","src/overlays/area/area174/13"],"key":"src/overlays/area/area174/13/area174_13.c"}
       ]
     },
     {
@@ -33709,8 +33551,7 @@
         [2148878204,2148880344,"c","engine/area/collision/area_height_sample"],
         [2148880344,2148880440,"c","engine/area/map/area_scroll_advance"],
         [2148880440,2148880508,"c","engine/area/collision/area_height_set"],
-        [2148880508,2148889432,"c","engine/area/map/area_cell_tiles"],
-        [2148889432,2148895872,"c","engine/area/map/area_draw_parts"],
+        [2148880508,2148895872,"c","engine/area/map/area_cell_tiles"],
         [2148895872,2148899740,"c","engine/ui/menu/menu_panel"],
         [2148899740,2148901016,"c","engine/ui/text/ui_window_box"],
         [2148901016,2148901552,"c","engine/ui/message/ui_message_rows"],
@@ -33752,10 +33593,7 @@
         [2148944032,2148945656,"c","engine/party/character/char_apply_master"],
         [2148945656,2148946100,"c","engine/party/character/char_preview_equip_stats"],
         [2148946100,2148946396,"c","engine/party/item/item_add"],
-        [2148946396,2148946560,"c","engine/party/character/char_ability_add"],
-        [2148946560,2148947052,"c","engine/party/character/char_restore"],
-        [2148947052,2148947692,"c","engine/party/character/char_stats_add"],
-        [2148947692,2148947808,"c","engine/party/character/char_clear_status"],
+        [2148946396,2148947808,"c","engine/party/character/char_ability_add"],
         [2148947808,2148948188,"c","engine/party/character/char_apply_weapon"],
         [2148948188,2148948796,"c","engine/party/character/char_apply_armor"],
         [2148948796,2148949320,"c","engine/party/character/char_apply_accessories"],
@@ -34209,7 +34047,6 @@
         {"file":"src/engine/area/map/area_cell.c","includes":["src","include","src/engine/area/map"],"key":"src/engine/area/map/area_cell.c"},
         {"file":"src/engine/area/map/area_cell_get_code.c","includes":["src","include","src/engine/area/map"],"key":"src/engine/area/map/area_cell_get_code.c"},
         {"file":"src/engine/area/map/area_cell_tiles.c","includes":["src","include","src/engine/area/map"],"key":"src/engine/area/map/area_cell_tiles.c"},
-        {"file":"src/engine/area/map/area_draw_parts.c","includes":["src","include","src/engine/area/map"],"key":"src/engine/area/map/area_draw_parts.c"},
         {"file":"src/engine/area/map/area_party_update.c","includes":["src","include","src/engine/area/map"],"key":"src/engine/area/map/area_party_update.c"},
         {"file":"src/engine/area/map/area_scene_dispatch.c","includes":["src","include","src/engine/area/map"],"key":"src/engine/area/map/area_scene_dispatch.c"},
         {"file":"src/engine/area/map/area_scene_draw.c","includes":["src","include","src/engine/area/map"],"key":"src/engine/area/map/area_scene_draw.c"},
@@ -34239,11 +34076,8 @@
         {"file":"src/engine/party/character/char_apply_armor.c","includes":["src","include","src/engine/party/character"],"key":"src/engine/party/character/char_apply_armor.c"},
         {"file":"src/engine/party/character/char_apply_master.c","includes":["src","include","src/engine/party/character"],"key":"src/engine/party/character/char_apply_master.c"},
         {"file":"src/engine/party/character/char_apply_weapon.c","includes":["src","include","src/engine/party/character"],"key":"src/engine/party/character/char_apply_weapon.c"},
-        {"file":"src/engine/party/character/char_clear_status.c","includes":["src","include","src/engine/party/character"],"key":"src/engine/party/character/char_clear_status.c"},
         {"file":"src/engine/party/character/char_hp_ap.c","includes":["src","include","src/engine/party/character"],"key":"src/engine/party/character/char_hp_ap.c"},
         {"file":"src/engine/party/character/char_preview_equip_stats.c","includes":["src","include","src/engine/party/character"],"key":"src/engine/party/character/char_preview_equip_stats.c"},
-        {"file":"src/engine/party/character/char_restore.c","includes":["src","include","src/engine/party/character"],"key":"src/engine/party/character/char_restore.c"},
-        {"file":"src/engine/party/character/char_stats_add.c","includes":["src","include","src/engine/party/character"],"key":"src/engine/party/character/char_stats_add.c"},
         {"file":"src/engine/party/item/item_add.c","includes":["src","include","src/engine/party/item"],"key":"src/engine/party/item/item_add.c"},
         {"file":"src/engine/party/item/item_can_equip.c","includes":["src","include","src/engine/party/item"],"key":"src/engine/party/item/item_can_equip.c"},
         {"file":"src/engine/party/item/item_count.c","includes":["src","include","src/engine/party/item"],"key":"src/engine/party/item/item_count.c"},
@@ -34317,9 +34151,9 @@
     "0x800F5000":[{"data_only":false,"disc_id":"BIN/WORLD00/AREA030.EMI#5","id":"emi/world00/area030/05","module_id":23,"size":8784}],
     "0x80117000":[{"data_only":false,"disc_id":"BIN/WORLD01/AREA049.EMI#13","id":"emi/world01/area049/13","module_id":260,"size":4576}],
     "0x801CE400":[{"data_only":false,"disc_id":"BIN/PLCHAR/PLP012.EMI#0","id":"emi/plchar/plp012/00","module_id":33,"size":6616},{"data_only":false,"disc_id":"BIN/PLCHAR/PLP015.EMI#0","id":"emi/plchar/plp015/00","module_id":34,"size":6112},{"data_only":false,"disc_id":"BIN/PLCHAR/PLP016.EMI#0","id":"emi/plchar/plp016/00","module_id":35,"size":8872},{"data_only":false,"disc_id":"BIN/PLCHAR/PLP025.EMI#0","id":"emi/plchar/plp025/00","module_id":36,"size":7172},{"data_only":false,"disc_id":"BIN/PLCHAR/PLP026.EMI#0","id":"emi/plchar/plp026/00","module_id":37,"size":9932},{"data_only":false,"disc_id":"BIN/PLCHAR/PLP034.EMI#0","id":"emi/plchar/plp034/00","module_id":38,"size":8036},{"data_only":false,"disc_id":"BIN/PLCHAR/PLP056.EMI#0","id":"emi/plchar/plp056/00","module_id":39,"size":9428},{"data_only":false,"disc_id":"BIN/PLCHAR/PLP247.EMI#0","id":"emi/plchar/plp247/00","module_id":40,"size":5964},{"data_only":false,"disc_id":"BIN/PLCHAR/PLP257.EMI#0","id":"emi/plchar/plp257/00","module_id":41,"size":6968},{"data_only":false,"disc_id":"BIN/PLCHAR/PLP267.EMI#0","id":"emi/plchar/plp267/00","module_id":42,"size":9728},{"data_only":false,"disc_id":"BIN/PLCHAR/PLP278.EMI#0","id":"emi/plchar/plp278/00","module_id":43,"size":6412},{"data_only":false,"disc_id":"BIN/PLCHAR/PLP27A.EMI#0","id":"emi/plchar/plp27a/00","module_id":44,"size":5444},{"data_only":false,"disc_id":"BIN/PLCHAR/PLP349.EMI#0","id":"emi/plchar/plp349/00","module_id":45,"size":4676},{"data_only":false,"disc_id":"BIN/PLCHAR/PLP457.EMI#0","id":"emi/plchar/plp457/00","module_id":46,"size":5460},{"data_only":false,"disc_id":"BIN/PLCHAR/PLP467.EMI#0","id":"emi/plchar/plp467/00","module_id":47,"size":8220},{"data_only":false,"disc_id":"BIN/PLCHAR/PLP478.EMI#0","id":"emi/plchar/plp478/00","module_id":48,"size":4904},{"data_only":false,"disc_id":"BIN/PLCHAR/PLP567.EMI#0","id":"emi/plchar/plp567/00","module_id":49,"size":9224},{"data_only":false,"disc_id":"BIN/PLCHAR/PLP578.EMI#0","id":"emi/plchar/plp578/00","module_id":50,"size":5908},{"data_only":false,"disc_id":"BIN/PLCHAR/PLP678.EMI#0","id":"emi/plchar/plp678/00","module_id":51,"size":8668}],
-    "0x801D0C00":[{"data_only":false,"disc_id":"BIN/BATTLE/BATTLE.EMI#3","id":"emi/battle/battle/03","module_id":16,"size":118224},{"data_only":false,"disc_id":"BIN/ETC/START.EMI#8","id":"emi/etc/start/08","module_id":18,"size":117986},{"data_only":false,"disc_id":"BIN/ETC/SHOP.EMI#0","id":"emi/etc/shop/00","module_id":19,"size":87660},{"data_only":false,"disc_id":"BIN/ETC/BATE.EMI#0","id":"emi/etc/bate/00","module_id":20,"size":33864},{"data_only":false,"disc_id":"BIN/ETC/SHISU.EMI#0","id":"emi/etc/shisu/00","module_id":21,"size":38196},{"data_only":false,"disc_id":"BIN/WORLD00/AREA030.EMI#4","id":"emi/world00/area030/04","module_id":22,"size":75285},{"data_only":false,"disc_id":"BIN/ETC/COMMU01.EMI#7","id":"emi/etc/commu01/07","module_id":25,"size":16948},{"data_only":false,"disc_id":"BIN/ETC/COMMU02.EMI#8","id":"emi/etc/commu02/08","module_id":26,"size":42208},{"data_only":false,"disc_id":"BIN/ETC/COMMU03.EMI#6","id":"emi/etc/commu03/06","module_id":27,"size":3404},{"data_only":false,"disc_id":"BIN/ETC/COMMU04.EMI#6","id":"emi/etc/commu04/06","module_id":28,"size":2936},{"data_only":false,"disc_id":"BIN/ETC/COMMU05.EMI#7","id":"emi/etc/commu05/07","module_id":29,"size":3576},{"data_only":false,"disc_id":"BIN/ETC/SISYOU.EMI#0","id":"emi/etc/sisyou/00","module_id":31,"size":13963},{"data_only":false,"disc_id":"BIN/ETC/GAME.EMI#1","id":"emi/etc/game/01","module_id":32,"size":4404},{"data_only":false,"disc_id":"BIN/SCENARIO/SCE10EFF.EMI#0","id":"emi/scenario/sce10eff/00","module_id":281,"size":6984},{"data_only":false,"disc_id":"BIN/SCENARIO/SCE15EF0.EMI#0","id":"emi/scenario/sce15ef0/00","module_id":282,"size":5048},{"data_only":false,"disc_id":"BIN/SCENARIO/SCE15EF1.EMI#0","id":"emi/scenario/sce15ef1/00","module_id":283,"size":13496},{"data_only":false,"disc_id":"BIN/SCENARIO/SCE15EF2.EMI#0","id":"emi/scenario/sce15ef2/00","module_id":284,"size":3924},{"data_only":false,"disc_id":"BIN/SCENARIO/SCE15EF3.EMI#0","id":"emi/scenario/sce15ef3/00","module_id":285,"size":7192}],
+    "0x801D0C00":[{"data_only":false,"disc_id":"BIN/BATTLE/BATTLE.EMI#3","id":"emi/battle/battle/03","module_id":16,"size":118224},{"data_only":false,"disc_id":"BIN/SCENARIO/SCE15EF1.EMI#0","id":"emi/scenario/sce15ef1/00","module_id":16,"size":13496},{"data_only":false,"disc_id":"BIN/ETC/START.EMI#8","id":"emi/etc/start/08","module_id":18,"size":117986},{"data_only":false,"disc_id":"BIN/ETC/SHOP.EMI#0","id":"emi/etc/shop/00","module_id":19,"size":87660},{"data_only":false,"disc_id":"BIN/ETC/BATE.EMI#0","id":"emi/etc/bate/00","module_id":20,"size":33864},{"data_only":false,"disc_id":"BIN/ETC/SHISU.EMI#0","id":"emi/etc/shisu/00","module_id":21,"size":38196},{"data_only":false,"disc_id":"BIN/WORLD00/AREA030.EMI#4","id":"emi/world00/area030/04","module_id":22,"size":75285},{"data_only":false,"disc_id":"BIN/ETC/COMMU01.EMI#7","id":"emi/etc/commu01/07","module_id":25,"size":16948},{"data_only":false,"disc_id":"BIN/ETC/COMMU02.EMI#8","id":"emi/etc/commu02/08","module_id":26,"size":42208},{"data_only":false,"disc_id":"BIN/ETC/COMMU03.EMI#6","id":"emi/etc/commu03/06","module_id":27,"size":3404},{"data_only":false,"disc_id":"BIN/ETC/COMMU04.EMI#6","id":"emi/etc/commu04/06","module_id":28,"size":2936},{"data_only":false,"disc_id":"BIN/ETC/COMMU05.EMI#7","id":"emi/etc/commu05/07","module_id":29,"size":3576},{"data_only":false,"disc_id":"BIN/ETC/SISYOU.EMI#0","id":"emi/etc/sisyou/00","module_id":31,"size":13963},{"data_only":false,"disc_id":"BIN/ETC/GAME.EMI#1","id":"emi/etc/game/01","module_id":32,"size":4404},{"data_only":false,"disc_id":"BIN/SCENARIO/SCE10EFF.EMI#0","id":"emi/scenario/sce10eff/00","module_id":281,"size":6984},{"data_only":false,"disc_id":"BIN/SCENARIO/SCE15EF0.EMI#0","id":"emi/scenario/sce15ef0/00","module_id":282,"size":5048},{"data_only":false,"disc_id":"BIN/SCENARIO/SCE15EF2.EMI#0","id":"emi/scenario/sce15ef2/00","module_id":284,"size":3924},{"data_only":false,"disc_id":"BIN/SCENARIO/SCE15EF3.EMI#0","id":"emi/scenario/sce15ef3/00","module_id":285,"size":7192}],
     "0x801EEC00":[{"data_only":false,"disc_id":"BIN/ETC/COMMU00.EMI#0","id":"emi/etc/commu00/00","module_id":24,"size":15696},{"data_only":false,"disc_id":"BIN/ETC/START.EMI#9","id":"emi/etc/start/09","module_id":321,"size":5268},{"data_only":false,"disc_id":"BIN/BATTLE/BATL_END.EMI#0","id":"emi/battle/batl_end/00","module_id":322,"size":8417},{"data_only":false,"disc_id":"BIN/BATTLE/BATL_OVR.EMI#0","id":"emi/battle/batl_ovr/00","module_id":323,"size":2644},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC001.EMI#0","id":"emi/bmagic/magic001/00","module_id":324,"size":6332},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC002.EMI#0","id":"emi/bmagic/magic002/00","module_id":325,"size":4236},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC003.EMI#3","id":"emi/bmagic/magic003/03","module_id":326,"size":11832},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC004.EMI#3","id":"emi/bmagic/magic004/03","module_id":327,"size":4716},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC006.EMI#3","id":"emi/bmagic/magic006/03","module_id":328,"size":7736},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC009.EMI#3","id":"emi/bmagic/magic009/03","module_id":329,"size":3284},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC010.EMI#0","id":"emi/bmagic/magic010/00","module_id":330,"size":928},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC012.EMI#0","id":"emi/bmagic/magic012/00","module_id":331,"size":4068},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC013.EMI#3","id":"emi/bmagic/magic013/03","module_id":332,"size":13796},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC015.EMI#0","id":"emi/bmagic/magic015/00","module_id":333,"size":10820},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC017.EMI#3","id":"emi/bmagic/magic017/03","module_id":334,"size":3476},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC008.EMI#0","id":"emi/bmagic/magic008/00","module_id":335,"size":12316},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC020.EMI#3","id":"emi/bmagic/magic020/03","module_id":336,"size":4813},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC021.EMI#3","id":"emi/bmagic/magic021/03","module_id":337,"size":12308},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC038.EMI#3","id":"emi/bmagic/magic038/03","module_id":338,"size":3544},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC039.EMI#3","id":"emi/bmagic/magic039/03","module_id":339,"size":6188},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC040.EMI#3","id":"emi/bmagic/magic040/03","module_id":340,"size":4413},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC041.EMI#3","id":"emi/bmagic/magic041/03","module_id":341,"size":4500},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC042.EMI#3","id":"emi/bmagic/magic042/03","module_id":342,"size":4157},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC043.EMI#3","id":"emi/bmagic/magic043/03","module_id":343,"size":11940},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC044.EMI#3","id":"emi/bmagic/magic044/03","module_id":344,"size":7992},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC045.EMI#0","id":"emi/bmagic/magic045/00","module_id":345,"size":3328},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC046.EMI#3","id":"emi/bmagic/magic046/03","module_id":346,"size":10684},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC048.EMI#3","id":"emi/bmagic/magic048/03","module_id":347,"size":3112},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC050.EMI#3","id":"emi/bmagic/magic050/03","module_id":348,"size":3836},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC052.EMI#3","id":"emi/bmagic/magic052/03","module_id":349,"size":1252},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC053.EMI#3","id":"emi/bmagic/magic053/03","module_id":350,"size":10360},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC054.EMI#3","id":"emi/bmagic/magic054/03","module_id":351,"size":2652},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC055.EMI#3","id":"emi/bmagic/magic055/03","module_id":352,"size":4212},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC056.EMI#3","id":"emi/bmagic/magic056/03","module_id":353,"size":7024},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC057.EMI#3","id":"emi/bmagic/magic057/03","module_id":354,"size":3807},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC058.EMI#3","id":"emi/bmagic/magic058/03","module_id":355,"size":9184},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC059.EMI#3","id":"emi/bmagic/magic059/03","module_id":356,"size":9684},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC060.EMI#0","id":"emi/bmagic/magic060/00","module_id":357,"size":8168},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC062.EMI#3","id":"emi/bmagic/magic062/03","module_id":358,"size":8252},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC063.EMI#3","id":"emi/bmagic/magic063/03","module_id":359,"size":9304},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC064.EMI#3","id":"emi/bmagic/magic064/03","module_id":360,"size":15544},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC065.EMI#0","id":"emi/bmagic/magic065/00","module_id":361,"size":2324},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC066.EMI#3","id":"emi/bmagic/magic066/03","module_id":362,"size":5300},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC067.EMI#3","id":"emi/bmagic/magic067/03","module_id":363,"size":6384},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC068.EMI#3","id":"emi/bmagic/magic068/03","module_id":364,"size":4316},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC069.EMI#3","id":"emi/bmagic/magic069/03","module_id":365,"size":6456},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC070.EMI#3","id":"emi/bmagic/magic070/03","module_id":366,"size":11192},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC071.EMI#3","id":"emi/bmagic/magic071/03","module_id":367,"size":11192},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC072.EMI#3","id":"emi/bmagic/magic072/03","module_id":368,"size":11192},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC073.EMI#3","id":"emi/bmagic/magic073/03","module_id":369,"size":13812},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC074.EMI#3","id":"emi/bmagic/magic074/03","module_id":370,"size":13536},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC075.EMI#3","id":"emi/bmagic/magic075/03","module_id":371,"size":2988},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC076.EMI#3","id":"emi/bmagic/magic076/03","module_id":372,"size":13988},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC078.EMI#3","id":"emi/bmagic/magic078/03","module_id":373,"size":7388},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC079.EMI#3","id":"emi/bmagic/magic079/03","module_id":374,"size":6076},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC081.EMI#3","id":"emi/bmagic/magic081/03","module_id":375,"size":9484},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC082.EMI#3","id":"emi/bmagic/magic082/03","module_id":376,"size":8512},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC083.EMI#3","id":"emi/bmagic/magic083/03","module_id":377,"size":11868},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC086.EMI#3","id":"emi/bmagic/magic086/03","module_id":378,"size":6032},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC087.EMI#3","id":"emi/bmagic/magic087/03","module_id":379,"size":16076},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC088.EMI#3","id":"emi/bmagic/magic088/03","module_id":380,"size":5228},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC091.EMI#3","id":"emi/bmagic/magic091/03","module_id":381,"size":4212},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC092.EMI#3","id":"emi/bmagic/magic092/03","module_id":382,"size":12920},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC093.EMI#3","id":"emi/bmagic/magic093/03","module_id":383,"size":11220},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC094.EMI#3","id":"emi/bmagic/magic094/03","module_id":384,"size":3480},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC095.EMI#3","id":"emi/bmagic/magic095/03","module_id":385,"size":6808},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC096.EMI#3","id":"emi/bmagic/magic096/03","module_id":386,"size":6316},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC097.EMI#3","id":"emi/bmagic/magic097/03","module_id":387,"size":7892},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC098.EMI#3","id":"emi/bmagic/magic098/03","module_id":388,"size":5972},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC099.EMI#3","id":"emi/bmagic/magic099/03","module_id":389,"size":7632},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC100.EMI#3","id":"emi/bmagic/magic100/03","module_id":390,"size":4576},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC101.EMI#3","id":"emi/bmagic/magic101/03","module_id":391,"size":4348},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC102.EMI#3","id":"emi/bmagic/magic102/03","module_id":392,"size":9056},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC103.EMI#3","id":"emi/bmagic/magic103/03","module_id":393,"size":7140},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC104.EMI#3","id":"emi/bmagic/magic104/03","module_id":394,"size":7432},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC105.EMI#3","id":"emi/bmagic/magic105/03","module_id":395,"size":12960},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC106.EMI#3","id":"emi/bmagic/magic106/03","module_id":396,"size":6652},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC107.EMI#3","id":"emi/bmagic/magic107/03","module_id":397,"size":6300},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC108.EMI#3","id":"emi/bmagic/magic108/03","module_id":398,"size":4276},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC109.EMI#3","id":"emi/bmagic/magic109/03","module_id":399,"size":4984},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC110.EMI#3","id":"emi/bmagic/magic110/03","module_id":400,"size":6356},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC111.EMI#3","id":"emi/bmagic/magic111/03","module_id":401,"size":3780},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC113.EMI#3","id":"emi/bmagic/magic113/03","module_id":402,"size":8164},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC114.EMI#3","id":"emi/bmagic/magic114/03","module_id":403,"size":9796},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC115.EMI#3","id":"emi/bmagic/magic115/03","module_id":404,"size":3300},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC116.EMI#3","id":"emi/bmagic/magic116/03","module_id":405,"size":9384},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC117.EMI#0","id":"emi/bmagic/magic117/00","module_id":406,"size":1932},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC118.EMI#3","id":"emi/bmagic/magic118/03","module_id":407,"size":4320},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC120.EMI#3","id":"emi/bmagic/magic120/03","module_id":408,"size":8468},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC121.EMI#3","id":"emi/bmagic/magic121/03","module_id":409,"size":8280},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC122.EMI#3","id":"emi/bmagic/magic122/03","module_id":410,"size":5860},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC123.EMI#3","id":"emi/bmagic/magic123/03","module_id":411,"size":15268},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC124.EMI#3","id":"emi/bmagic/magic124/03","module_id":412,"size":15104},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC125.EMI#3","id":"emi/bmagic/magic125/03","module_id":413,"size":14340},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC126.EMI#3","id":"emi/bmagic/magic126/03","module_id":414,"size":14016},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC129.EMI#3","id":"emi/bmagic/magic129/03","module_id":415,"size":14296},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC130.EMI#3","id":"emi/bmagic/magic130/03","module_id":416,"size":3704},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC131.EMI#3","id":"emi/bmagic/magic131/03","module_id":417,"size":14564},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC132.EMI#3","id":"emi/bmagic/magic132/03","module_id":418,"size":4464},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC137.EMI#3","id":"emi/bmagic/magic137/03","module_id":419,"size":5412},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC138.EMI#3","id":"emi/bmagic/magic138/03","module_id":420,"size":2868},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC143.EMI#3","id":"emi/bmagic/magic143/03","module_id":421,"size":4860},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC144.EMI#3","id":"emi/bmagic/magic144/03","module_id":422,"size":12172},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC145.EMI#3","id":"emi/bmagic/magic145/03","module_id":423,"size":2120},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC146.EMI#3","id":"emi/bmagic/magic146/03","module_id":424,"size":11252},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC150.EMI#3","id":"emi/bmagic/magic150/03","module_id":425,"size":3888},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC151.EMI#3","id":"emi/bmagic/magic151/03","module_id":426,"size":14616},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC154.EMI#3","id":"emi/bmagic/magic154/03","module_id":427,"size":2788},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC158.EMI#3","id":"emi/bmagic/magic158/03","module_id":428,"size":10644},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC159.EMI#3","id":"emi/bmagic/magic159/03","module_id":429,"size":2100},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC161.EMI#3","id":"emi/bmagic/magic161/03","module_id":430,"size":2028},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC162.EMI#3","id":"emi/bmagic/magic162/03","module_id":431,"size":11188},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC166.EMI#3","id":"emi/bmagic/magic166/03","module_id":432,"size":10532},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC167.EMI#3","id":"emi/bmagic/magic167/03","module_id":433,"size":7380},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC168.EMI#3","id":"emi/bmagic/magic168/03","module_id":434,"size":11188},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC169.EMI#3","id":"emi/bmagic/magic169/03","module_id":435,"size":15780},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC172.EMI#3","id":"emi/bmagic/magic172/03","module_id":436,"size":8108},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC173.EMI#3","id":"emi/bmagic/magic173/03","module_id":437,"size":7856},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC213.EMI#3","id":"emi/bmagic/magic213/03","module_id":438,"size":10944},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC216.EMI#0","id":"emi/bmagic/magic216/00","module_id":439,"size":1152},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC218.EMI#3","id":"emi/bmagic/magic218/03","module_id":440,"size":2968},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC219.EMI#3","id":"emi/bmagic/magic219/03","module_id":441,"size":7444},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC220.EMI#3","id":"emi/bmagic/magic220/03","module_id":442,"size":14608},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC222.EMI#3","id":"emi/bmagic/magic222/03","module_id":443,"size":8620},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC223.EMI#3","id":"emi/bmagic/magic223/03","module_id":444,"size":11872},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC225.EMI#3","id":"emi/bmagic/magic225/03","module_id":445,"size":9916},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC226.EMI#3","id":"emi/bmagic/magic226/03","module_id":446,"size":14096},{"data_only":false,"disc_id":"BIN/BMAGIC/MAGIC080.EMI#0","id":"emi/bmagic/magic080/00","module_id":447,"size":1368}],
-    "0x801F2C00":[{"data_only":false,"disc_id":"BIN/WORLD00/AREA000.EMI#13","id":"emi/world00/area000/13","module_id":52,"size":5180},{"data_only":false,"disc_id":"BIN/WORLD00/AREA001.EMI#13","id":"emi/world00/area001/13","module_id":53,"size":5652},{"data_only":false,"disc_id":"BIN/WORLD00/AREA002.EMI#9","id":"emi/world00/area002/09","module_id":54,"size":3784},{"data_only":false,"disc_id":"BIN/WORLD00/AREA003.EMI#13","id":"emi/world00/area003/13","module_id":55,"size":1924},{"data_only":false,"disc_id":"BIN/WORLD00/AREA004.EMI#9","id":"emi/world00/area004/09","module_id":56,"size":3532},{"data_only":false,"disc_id":"BIN/WORLD00/AREA005.EMI#13","id":"emi/world00/area005/13","module_id":57,"size":3812},{"data_only":true,"disc_id":"BIN/WORLD00/AREA006.EMI#13","id":"emi/world00/area006/13","module_id":58,"size":1620},{"data_only":false,"disc_id":"BIN/WORLD00/AREA007.EMI#13","id":"emi/world00/area007/13","module_id":59,"size":2548},{"data_only":false,"disc_id":"BIN/WORLD00/AREA008.EMI#13","id":"emi/world00/area008/13","module_id":60,"size":10232},{"data_only":true,"disc_id":"BIN/WORLD00/AREA009.EMI#13","id":"emi/world00/area009/13","module_id":61,"size":2636},{"data_only":false,"disc_id":"BIN/WORLD00/AREA010.EMI#13","id":"emi/world00/area010/13","module_id":62,"size":2620},{"data_only":false,"disc_id":"BIN/WORLD00/AREA011.EMI#13","id":"emi/world00/area011/13","module_id":63,"size":1268},{"data_only":false,"disc_id":"BIN/WORLD00/AREA012.EMI#13","id":"emi/world00/area012/13","module_id":64,"size":956},{"data_only":false,"disc_id":"BIN/WORLD00/AREA013.EMI#13","id":"emi/world00/area013/13","module_id":65,"size":5960},{"data_only":false,"disc_id":"BIN/WORLD00/AREA014.EMI#13","id":"emi/world00/area014/13","module_id":66,"size":2752},{"data_only":false,"disc_id":"BIN/WORLD00/AREA015.EMI#13","id":"emi/world00/area015/13","module_id":67,"size":5384},{"data_only":false,"disc_id":"BIN/WORLD00/AREA016.EMI#13","id":"emi/world00/area016/13","module_id":68,"size":9698},{"data_only":true,"disc_id":"BIN/WORLD00/AREA017.EMI#13","id":"emi/world00/area017/13","module_id":69,"size":664},{"data_only":false,"disc_id":"BIN/WORLD00/AREA018.EMI#13","id":"emi/world00/area018/13","module_id":70,"size":1324},{"data_only":false,"disc_id":"BIN/WORLD00/AREA019.EMI#13","id":"emi/world00/area019/13","module_id":71,"size":1664},{"data_only":false,"disc_id":"BIN/WORLD00/AREA020.EMI#13","id":"emi/world00/area020/13","module_id":72,"size":540},{"data_only":false,"disc_id":"BIN/WORLD00/AREA021.EMI#13","id":"emi/world00/area021/13","module_id":73,"size":1982},{"data_only":false,"disc_id":"BIN/WORLD00/AREA022.EMI#13","id":"emi/world00/area022/13","module_id":74,"size":3188},{"data_only":false,"disc_id":"BIN/WORLD00/AREA023.EMI#13","id":"emi/world00/area023/13","module_id":75,"size":2840},{"data_only":false,"disc_id":"BIN/WORLD00/AREA024.EMI#14","id":"emi/world00/area024/14","module_id":76,"size":12036},{"data_only":false,"disc_id":"BIN/WORLD00/AREA025.EMI#13","id":"emi/world00/area025/13","module_id":77,"size":3536},{"data_only":false,"disc_id":"BIN/WORLD00/AREA026.EMI#13","id":"emi/world00/area026/13","module_id":78,"size":8421},{"data_only":false,"disc_id":"BIN/WORLD00/AREA027.EMI#13","id":"emi/world00/area027/13","module_id":79,"size":8548},{"data_only":false,"disc_id":"BIN/WORLD00/AREA028.EMI#13","id":"emi/world00/area028/13","module_id":80,"size":4612},{"data_only":false,"disc_id":"BIN/WORLD00/AREA029.EMI#13","id":"emi/world00/area029/13","module_id":81,"size":536},{"data_only":true,"disc_id":"BIN/WORLD00/AREA030.EMI#3","id":"emi/world00/area030/03","module_id":82,"size":128},{"data_only":true,"disc_id":"BIN/WORLD00/AREA031.EMI#13","id":"emi/world00/area031/13","module_id":83,"size":1640},{"data_only":false,"disc_id":"BIN/WORLD00/AREA032.EMI#13","id":"emi/world00/area032/13","module_id":84,"size":7440},{"data_only":false,"disc_id":"BIN/WORLD00/AREA033.EMI#13","id":"emi/world00/area033/13","module_id":85,"size":9286},{"data_only":false,"disc_id":"BIN/WORLD00/AREA034.EMI#13","id":"emi/world00/area034/13","module_id":86,"size":3412},{"data_only":false,"disc_id":"BIN/WORLD00/AREA035.EMI#13","id":"emi/world00/area035/13","module_id":87,"size":780},{"data_only":false,"disc_id":"BIN/WORLD00/AREA036.EMI#13","id":"emi/world00/area036/13","module_id":88,"size":1804},{"data_only":false,"disc_id":"BIN/WORLD00/AREA037.EMI#13","id":"emi/world00/area037/13","module_id":89,"size":7852},{"data_only":false,"disc_id":"BIN/WORLD01/AREA038.EMI#13","id":"emi/world01/area038/13","module_id":90,"size":4492},{"data_only":false,"disc_id":"BIN/WORLD01/AREA039.EMI#13","id":"emi/world01/area039/13","module_id":91,"size":8232},{"data_only":false,"disc_id":"BIN/WORLD01/AREA040.EMI#13","id":"emi/world01/area040/13","module_id":92,"size":7572},{"data_only":false,"disc_id":"BIN/WORLD01/AREA041.EMI#13","id":"emi/world01/area041/13","module_id":93,"size":10894},{"data_only":false,"disc_id":"BIN/WORLD01/AREA042.EMI#13","id":"emi/world01/area042/13","module_id":94,"size":11004},{"data_only":false,"disc_id":"BIN/WORLD01/AREA043.EMI#13","id":"emi/world01/area043/13","module_id":95,"size":3072},{"data_only":false,"disc_id":"BIN/WORLD01/AREA044.EMI#13","id":"emi/world01/area044/13","module_id":96,"size":5080},{"data_only":false,"disc_id":"BIN/WORLD01/AREA045.EMI#13","id":"emi/world01/area045/13","module_id":97,"size":10266},{"data_only":false,"disc_id":"BIN/WORLD01/AREA046.EMI#13","id":"emi/world01/area046/13","module_id":98,"size":2428},{"data_only":false,"disc_id":"BIN/WORLD01/AREA047.EMI#13","id":"emi/world01/area047/13","module_id":99,"size":4776},{"data_only":false,"disc_id":"BIN/WORLD01/AREA048.EMI#13","id":"emi/world01/area048/13","module_id":100,"size":14328},{"data_only":false,"disc_id":"BIN/WORLD01/AREA049.EMI#14","id":"emi/world01/area049/14","module_id":101,"size":12544},{"data_only":false,"disc_id":"BIN/WORLD01/AREA050.EMI#13","id":"emi/world01/area050/13","module_id":102,"size":4848},{"data_only":false,"disc_id":"BIN/WORLD01/AREA051.EMI#13","id":"emi/world01/area051/13","module_id":103,"size":2232},{"data_only":false,"disc_id":"BIN/WORLD01/AREA052.EMI#13","id":"emi/world01/area052/13","module_id":104,"size":9512},{"data_only":false,"disc_id":"BIN/WORLD01/AREA053.EMI#13","id":"emi/world01/area053/13","module_id":105,"size":2632},{"data_only":false,"disc_id":"BIN/WORLD01/AREA054.EMI#13","id":"emi/world01/area054/13","module_id":106,"size":2824},{"data_only":false,"disc_id":"BIN/WORLD01/AREA055.EMI#13","id":"emi/world01/area055/13","module_id":107,"size":5132},{"data_only":false,"disc_id":"BIN/WORLD01/AREA056.EMI#13","id":"emi/world01/area056/13","module_id":108,"size":3236},{"data_only":false,"disc_id":"BIN/WORLD01/AREA057.EMI#13","id":"emi/world01/area057/13","module_id":109,"size":7959},{"data_only":false,"disc_id":"BIN/WORLD01/AREA058.EMI#13","id":"emi/world01/area058/13","module_id":110,"size":3916},{"data_only":false,"disc_id":"BIN/WORLD01/AREA059.EMI#13","id":"emi/world01/area059/13","module_id":111,"size":3116},{"data_only":false,"disc_id":"BIN/WORLD01/AREA060.EMI#13","id":"emi/world01/area060/13","module_id":112,"size":2184},{"data_only":false,"disc_id":"BIN/WORLD01/AREA061.EMI#13","id":"emi/world01/area061/13","module_id":113,"size":1088},{"data_only":false,"disc_id":"BIN/WORLD01/AREA062.EMI#13","id":"emi/world01/area062/13","module_id":114,"size":780},{"data_only":false,"disc_id":"BIN/WORLD01/AREA063.EMI#13","id":"emi/world01/area063/13","module_id":115,"size":536},{"data_only":false,"disc_id":"BIN/WORLD01/AREA064.EMI#13","id":"emi/world01/area064/13","module_id":116,"size":536},{"data_only":false,"disc_id":"BIN/WORLD01/AREA065.EMI#13","id":"emi/world01/area065/13","module_id":117,"size":10070},{"data_only":true,"disc_id":"BIN/WORLD01/AREA066.EMI#13","id":"emi/world01/area066/13","module_id":118,"size":592},{"data_only":false,"disc_id":"BIN/WORLD01/AREA067.EMI#14","id":"emi/world01/area067/14","module_id":119,"size":10152},{"data_only":false,"disc_id":"BIN/WORLD01/AREA068.EMI#13","id":"emi/world01/area068/13","module_id":120,"size":8728},{"data_only":false,"disc_id":"BIN/WORLD01/AREA069.EMI#13","id":"emi/world01/area069/13","module_id":121,"size":4616},{"data_only":true,"disc_id":"BIN/WORLD01/AREA070.EMI#13","id":"emi/world01/area070/13","module_id":122,"size":224},{"data_only":false,"disc_id":"BIN/WORLD01/AREA071.EMI#13","id":"emi/world01/area071/13","module_id":123,"size":1344},{"data_only":false,"disc_id":"BIN/WORLD01/AREA072.EMI#13","id":"emi/world01/area072/13","module_id":124,"size":536},{"data_only":false,"disc_id":"BIN/WORLD01/AREA073.EMI#13","id":"emi/world01/area073/13","module_id":125,"size":536},{"data_only":false,"disc_id":"BIN/WORLD01/AREA074.EMI#13","id":"emi/world01/area074/13","module_id":126,"size":4236},{"data_only":false,"disc_id":"BIN/WORLD01/AREA075.EMI#13","id":"emi/world01/area075/13","module_id":127,"size":11476},{"data_only":false,"disc_id":"BIN/WORLD02/AREA076.EMI#13","id":"emi/world02/area076/13","module_id":128,"size":244},{"data_only":false,"disc_id":"BIN/WORLD02/AREA077.EMI#14","id":"emi/world02/area077/14","module_id":129,"size":16248},{"data_only":false,"disc_id":"BIN/WORLD02/AREA078.EMI#13","id":"emi/world02/area078/13","module_id":130,"size":5512},{"data_only":false,"disc_id":"BIN/WORLD02/AREA079.EMI#13","id":"emi/world02/area079/13","module_id":131,"size":8340},{"data_only":false,"disc_id":"BIN/WORLD02/AREA080.EMI#13","id":"emi/world02/area080/13","module_id":132,"size":6316},{"data_only":false,"disc_id":"BIN/WORLD02/AREA081.EMI#13","id":"emi/world02/area081/13","module_id":133,"size":3072},{"data_only":false,"disc_id":"BIN/WORLD02/AREA082.EMI#13","id":"emi/world02/area082/13","module_id":134,"size":14060},{"data_only":true,"disc_id":"BIN/WORLD02/AREA083.EMI#13","id":"emi/world02/area083/13","module_id":135,"size":1180},{"data_only":false,"disc_id":"BIN/WORLD02/AREA084.EMI#13","id":"emi/world02/area084/13","module_id":136,"size":1396},{"data_only":false,"disc_id":"BIN/WORLD02/AREA085.EMI#13","id":"emi/world02/area085/13","module_id":137,"size":5948},{"data_only":false,"disc_id":"BIN/WORLD02/AREA086.EMI#13","id":"emi/world02/area086/13","module_id":138,"size":4356},{"data_only":false,"disc_id":"BIN/WORLD02/AREA087.EMI#13","id":"emi/world02/area087/13","module_id":139,"size":11286},{"data_only":false,"disc_id":"BIN/WORLD02/AREA088.EMI#13","id":"emi/world02/area088/13","module_id":140,"size":13954},{"data_only":true,"disc_id":"BIN/WORLD02/AREA089.EMI#3","id":"emi/world02/area089/03","module_id":141,"size":128},{"data_only":false,"disc_id":"BIN/WORLD02/AREA090.EMI#13","id":"emi/world02/area090/13","module_id":142,"size":5436},{"data_only":false,"disc_id":"BIN/WORLD02/AREA091.EMI#13","id":"emi/world02/area091/13","module_id":143,"size":4007},{"data_only":false,"disc_id":"BIN/WORLD02/AREA092.EMI#13","id":"emi/world02/area092/13","module_id":144,"size":5583},{"data_only":false,"disc_id":"BIN/WORLD02/AREA093.EMI#13","id":"emi/world02/area093/13","module_id":145,"size":216},{"data_only":false,"disc_id":"BIN/WORLD02/AREA094.EMI#13","id":"emi/world02/area094/13","module_id":146,"size":10101},{"data_only":false,"disc_id":"BIN/WORLD02/AREA095.EMI#13","id":"emi/world02/area095/13","module_id":147,"size":4764},{"data_only":false,"disc_id":"BIN/WORLD02/AREA096.EMI#13","id":"emi/world02/area096/13","module_id":148,"size":4624},{"data_only":false,"disc_id":"BIN/WORLD02/AREA097.EMI#13","id":"emi/world02/area097/13","module_id":149,"size":616},{"data_only":false,"disc_id":"BIN/WORLD02/AREA098.EMI#13","id":"emi/world02/area098/13","module_id":150,"size":14628},{"data_only":false,"disc_id":"BIN/WORLD02/AREA099.EMI#13","id":"emi/world02/area099/13","module_id":151,"size":7592},{"data_only":false,"disc_id":"BIN/WORLD02/AREA100.EMI#13","id":"emi/world02/area100/13","module_id":152,"size":9072},{"data_only":true,"disc_id":"BIN/WORLD02/AREA101.EMI#13","id":"emi/world02/area101/13","module_id":153,"size":1264},{"data_only":false,"disc_id":"BIN/WORLD02/AREA102.EMI#13","id":"emi/world02/area102/13","module_id":154,"size":3792},{"data_only":false,"disc_id":"BIN/WORLD02/AREA103.EMI#13","id":"emi/world02/area103/13","module_id":155,"size":12656},{"data_only":false,"disc_id":"BIN/WORLD02/AREA104.EMI#14","id":"emi/world02/area104/14","module_id":156,"size":16220},{"data_only":false,"disc_id":"BIN/WORLD02/AREA105.EMI#13","id":"emi/world02/area105/13","module_id":157,"size":2160},{"data_only":false,"disc_id":"BIN/WORLD02/AREA106.EMI#13","id":"emi/world02/area106/13","module_id":158,"size":7256},{"data_only":false,"disc_id":"BIN/WORLD02/AREA107.EMI#13","id":"emi/world02/area107/13","module_id":159,"size":776},{"data_only":false,"disc_id":"BIN/WORLD02/AREA108.EMI#14","id":"emi/world02/area108/14","module_id":160,"size":14320},{"data_only":false,"disc_id":"BIN/WORLD02/AREA109.EMI#13","id":"emi/world02/area109/13","module_id":161,"size":960},{"data_only":false,"disc_id":"BIN/WORLD02/AREA110.EMI#13","id":"emi/world02/area110/13","module_id":162,"size":536},{"data_only":false,"disc_id":"BIN/WORLD02/AREA111.EMI#13","id":"emi/world02/area111/13","module_id":163,"size":12340},{"data_only":false,"disc_id":"BIN/WORLD02/AREA112.EMI#13","id":"emi/world02/area112/13","module_id":164,"size":7492},{"data_only":false,"disc_id":"BIN/WORLD02/AREA113.EMI#13","id":"emi/world02/area113/13","module_id":165,"size":528},{"data_only":false,"disc_id":"BIN/WORLD03/AREA114.EMI#13","id":"emi/world03/area114/13","module_id":166,"size":1284},{"data_only":false,"disc_id":"BIN/WORLD03/AREA115.EMI#13","id":"emi/world03/area115/13","module_id":167,"size":9258},{"data_only":false,"disc_id":"BIN/WORLD03/AREA116.EMI#13","id":"emi/world03/area116/13","module_id":168,"size":2288},{"data_only":false,"disc_id":"BIN/WORLD03/AREA117.EMI#13","id":"emi/world03/area117/13","module_id":169,"size":10740},{"data_only":false,"disc_id":"BIN/WORLD03/AREA118.EMI#13","id":"emi/world03/area118/13","module_id":170,"size":11760},{"data_only":false,"disc_id":"BIN/WORLD03/AREA119.EMI#13","id":"emi/world03/area119/13","module_id":171,"size":10080},{"data_only":false,"disc_id":"BIN/WORLD03/AREA120.EMI#13","id":"emi/world03/area120/13","module_id":172,"size":9180},{"data_only":false,"disc_id":"BIN/WORLD03/AREA121.EMI#14","id":"emi/world03/area121/14","module_id":173,"size":15547},{"data_only":true,"disc_id":"BIN/WORLD03/AREA122.EMI#13","id":"emi/world03/area122/13","module_id":174,"size":3812},{"data_only":false,"disc_id":"BIN/WORLD03/AREA123.EMI#13","id":"emi/world03/area123/13","module_id":175,"size":3936},{"data_only":false,"disc_id":"BIN/WORLD03/AREA124.EMI#13","id":"emi/world03/area124/13","module_id":176,"size":548},{"data_only":false,"disc_id":"BIN/WORLD03/AREA125.EMI#13","id":"emi/world03/area125/13","module_id":177,"size":3128},{"data_only":true,"disc_id":"BIN/WORLD03/AREA126.EMI#13","id":"emi/world03/area126/13","module_id":178,"size":2044},{"data_only":false,"disc_id":"BIN/WORLD03/AREA127.EMI#13","id":"emi/world03/area127/13","module_id":179,"size":340},{"data_only":false,"disc_id":"BIN/WORLD03/AREA128.EMI#13","id":"emi/world03/area128/13","module_id":180,"size":4588},{"data_only":true,"disc_id":"BIN/WORLD03/AREA129.EMI#3","id":"emi/world03/area129/03","module_id":181,"size":128},{"data_only":false,"disc_id":"BIN/WORLD03/AREA130.EMI#13","id":"emi/world03/area130/13","module_id":182,"size":9308},{"data_only":false,"disc_id":"BIN/WORLD03/AREA131.EMI#13","id":"emi/world03/area131/13","module_id":183,"size":4348},{"data_only":false,"disc_id":"BIN/WORLD03/AREA132.EMI#13","id":"emi/world03/area132/13","module_id":184,"size":7824},{"data_only":false,"disc_id":"BIN/WORLD03/AREA133.EMI#13","id":"emi/world03/area133/13","module_id":185,"size":4604},{"data_only":false,"disc_id":"BIN/WORLD03/AREA134.EMI#13","id":"emi/world03/area134/13","module_id":186,"size":14264},{"data_only":false,"disc_id":"BIN/WORLD03/AREA135.EMI#14","id":"emi/world03/area135/14","module_id":187,"size":16324},{"data_only":false,"disc_id":"BIN/WORLD03/AREA136.EMI#13","id":"emi/world03/area136/13","module_id":188,"size":6146},{"data_only":true,"disc_id":"BIN/WORLD03/AREA137.EMI#13","id":"emi/world03/area137/13","module_id":189,"size":276},{"data_only":true,"disc_id":"BIN/WORLD03/AREA138.EMI#13","id":"emi/world03/area138/13","module_id":190,"size":168},{"data_only":false,"disc_id":"BIN/WORLD03/AREA139.EMI#13","id":"emi/world03/area139/13","module_id":191,"size":6636},{"data_only":false,"disc_id":"BIN/WORLD03/AREA140.EMI#13","id":"emi/world03/area140/13","module_id":192,"size":7888},{"data_only":false,"disc_id":"BIN/WORLD03/AREA141.EMI#13","id":"emi/world03/area141/13","module_id":193,"size":8801},{"data_only":false,"disc_id":"BIN/WORLD03/AREA142.EMI#13","id":"emi/world03/area142/13","module_id":194,"size":3972},{"data_only":false,"disc_id":"BIN/WORLD03/AREA143.EMI#13","id":"emi/world03/area143/13","module_id":195,"size":10004},{"data_only":false,"disc_id":"BIN/WORLD03/AREA144.EMI#13","id":"emi/world03/area144/13","module_id":196,"size":7524},{"data_only":false,"disc_id":"BIN/WORLD03/AREA145.EMI#14","id":"emi/world03/area145/14","module_id":197,"size":12588},{"data_only":false,"disc_id":"BIN/WORLD03/AREA146.EMI#13","id":"emi/world03/area146/13","module_id":198,"size":3848},{"data_only":false,"disc_id":"BIN/WORLD03/AREA147.EMI#13","id":"emi/world03/area147/13","module_id":199,"size":3056},{"data_only":false,"disc_id":"BIN/WORLD03/AREA148.EMI#13","id":"emi/world03/area148/13","module_id":200,"size":13760},{"data_only":false,"disc_id":"BIN/WORLD03/AREA149.EMI#13","id":"emi/world03/area149/13","module_id":201,"size":6544},{"data_only":false,"disc_id":"BIN/WORLD03/AREA150.EMI#13","id":"emi/world03/area150/13","module_id":202,"size":3086},{"data_only":false,"disc_id":"BIN/WORLD03/AREA151.EMI#13","id":"emi/world03/area151/13","module_id":203,"size":10510},{"data_only":false,"disc_id":"BIN/WORLD04/AREA152.EMI#13","id":"emi/world04/area152/13","module_id":204,"size":8762},{"data_only":false,"disc_id":"BIN/WORLD04/AREA153.EMI#13","id":"emi/world04/area153/13","module_id":205,"size":4100},{"data_only":false,"disc_id":"BIN/WORLD04/AREA154.EMI#13","id":"emi/world04/area154/13","module_id":206,"size":1500},{"data_only":false,"disc_id":"BIN/WORLD04/AREA155.EMI#13","id":"emi/world04/area155/13","module_id":207,"size":996},{"data_only":false,"disc_id":"BIN/WORLD04/AREA156.EMI#13","id":"emi/world04/area156/13","module_id":208,"size":4084},{"data_only":false,"disc_id":"BIN/WORLD04/AREA157.EMI#13","id":"emi/world04/area157/13","module_id":209,"size":4212},{"data_only":false,"disc_id":"BIN/WORLD04/AREA158.EMI#13","id":"emi/world04/area158/13","module_id":210,"size":2412},{"data_only":true,"disc_id":"BIN/WORLD04/AREA159.EMI#13","id":"emi/world04/area159/13","module_id":211,"size":232},{"data_only":false,"disc_id":"BIN/WORLD04/AREA160.EMI#13","id":"emi/world04/area160/13","module_id":212,"size":2336},{"data_only":false,"disc_id":"BIN/WORLD04/AREA161.EMI#13","id":"emi/world04/area161/13","module_id":213,"size":2356},{"data_only":false,"disc_id":"BIN/WORLD04/AREA162.EMI#13","id":"emi/world04/area162/13","module_id":214,"size":2380},{"data_only":false,"disc_id":"BIN/WORLD04/AREA163.EMI#13","id":"emi/world04/area163/13","module_id":215,"size":2332},{"data_only":false,"disc_id":"BIN/WORLD04/AREA164.EMI#13","id":"emi/world04/area164/13","module_id":216,"size":2408},{"data_only":false,"disc_id":"BIN/WORLD04/AREA165.EMI#13","id":"emi/world04/area165/13","module_id":217,"size":2740},{"data_only":false,"disc_id":"BIN/WORLD04/AREA166.EMI#13","id":"emi/world04/area166/13","module_id":218,"size":3402},{"data_only":false,"disc_id":"BIN/WORLD04/AREA167.EMI#13","id":"emi/world04/area167/13","module_id":219,"size":15544},{"data_only":false,"disc_id":"BIN/WORLD04/AREA168.EMI#13","id":"emi/world04/area168/13","module_id":220,"size":9118},{"data_only":false,"disc_id":"BIN/WORLD04/AREA169.EMI#13","id":"emi/world04/area169/13","module_id":221,"size":4006},{"data_only":false,"disc_id":"BIN/WORLD04/AREA170.EMI#13","id":"emi/world04/area170/13","module_id":222,"size":14536},{"data_only":false,"disc_id":"BIN/WORLD04/AREA171.EMI#13","id":"emi/world04/area171/13","module_id":223,"size":5522},{"data_only":false,"disc_id":"BIN/WORLD04/AREA172.EMI#13","id":"emi/world04/area172/13","module_id":224,"size":15260},{"data_only":false,"disc_id":"BIN/WORLD04/AREA173.EMI#14","id":"emi/world04/area173/14","module_id":225,"size":11564},{"data_only":false,"disc_id":"BIN/WORLD04/AREA174.EMI#13","id":"emi/world04/area174/13","module_id":226,"size":15204},{"data_only":false,"disc_id":"BIN/WORLD04/AREA175.EMI#13","id":"emi/world04/area175/13","module_id":227,"size":10128},{"data_only":false,"disc_id":"BIN/WORLD04/AREA176.EMI#13","id":"emi/world04/area176/13","module_id":228,"size":2992},{"data_only":false,"disc_id":"BIN/WORLD04/AREA177.EMI#13","id":"emi/world04/area177/13","module_id":229,"size":3016},{"data_only":false,"disc_id":"BIN/WORLD04/AREA178.EMI#13","id":"emi/world04/area178/13","module_id":230,"size":3016},{"data_only":false,"disc_id":"BIN/WORLD04/AREA179.EMI#13","id":"emi/world04/area179/13","module_id":231,"size":3016},{"data_only":false,"disc_id":"BIN/WORLD04/AREA180.EMI#13","id":"emi/world04/area180/13","module_id":232,"size":3016},{"data_only":false,"disc_id":"BIN/WORLD04/AREA181.EMI#13","id":"emi/world04/area181/13","module_id":233,"size":3016},{"data_only":false,"disc_id":"BIN/WORLD04/AREA182.EMI#13","id":"emi/world04/area182/13","module_id":234,"size":3016},{"data_only":false,"disc_id":"BIN/WORLD04/AREA183.EMI#13","id":"emi/world04/area183/13","module_id":235,"size":3040},{"data_only":false,"disc_id":"BIN/WORLD04/AREA184.EMI#13","id":"emi/world04/area184/13","module_id":236,"size":3040},{"data_only":false,"disc_id":"BIN/WORLD04/AREA185.EMI#13","id":"emi/world04/area185/13","module_id":237,"size":3720},{"data_only":false,"disc_id":"BIN/WORLD04/AREA186.EMI#13","id":"emi/world04/area186/13","module_id":238,"size":3960},{"data_only":false,"disc_id":"BIN/WORLD04/AREA187.EMI#13","id":"emi/world04/area187/13","module_id":239,"size":2596},{"data_only":false,"disc_id":"BIN/WORLD04/AREA188.EMI#13","id":"emi/world04/area188/13","module_id":240,"size":15524},{"data_only":false,"disc_id":"BIN/WORLD04/AREA189.EMI#13","id":"emi/world04/area189/13","module_id":241,"size":14222},{"data_only":true,"disc_id":"BIN/WORLD04/AREA190.EMI#13","id":"emi/world04/area190/13","module_id":242,"size":92},{"data_only":false,"disc_id":"BIN/WORLD04/AREA191.EMI#13","id":"emi/world04/area191/13","module_id":243,"size":6116},{"data_only":false,"disc_id":"BIN/WORLD04/AREA192.EMI#13","id":"emi/world04/area192/13","module_id":244,"size":3604},{"data_only":false,"disc_id":"BIN/WORLD04/AREA193.EMI#13","id":"emi/world04/area193/13","module_id":245,"size":3620},{"data_only":true,"disc_id":"BIN/WORLD04/AREA194.EMI#13","id":"emi/world04/area194/13","module_id":246,"size":1164},{"data_only":true,"disc_id":"BIN/WORLD04/AREA195.EMI#13","id":"emi/world04/area195/13","module_id":247,"size":356},{"data_only":false,"disc_id":"BIN/WORLD04/AREA196.EMI#13","id":"emi/world04/area196/13","module_id":248,"size":5900},{"data_only":false,"disc_id":"BIN/WORLD04/AREA197.EMI#13","id":"emi/world04/area197/13","module_id":249,"size":7832},{"data_only":false,"disc_id":"BIN/WORLD04/AREA198.EMI#13","id":"emi/world04/area198/13","module_id":250,"size":6132},{"data_only":false,"disc_id":"BIN/WORLD04/AREA199.EMI#13","id":"emi/world04/area199/13","module_id":251,"size":10640}],
+    "0x801F2C00":[{"data_only":false,"disc_id":"BIN/WORLD00/AREA016.EMI#13","id":"emi/world00/area016/13","module_id":23,"size":9698},{"data_only":false,"disc_id":"BIN/WORLD00/AREA000.EMI#13","id":"emi/world00/area000/13","module_id":52,"size":5180},{"data_only":false,"disc_id":"BIN/WORLD00/AREA001.EMI#13","id":"emi/world00/area001/13","module_id":53,"size":5652},{"data_only":false,"disc_id":"BIN/WORLD00/AREA002.EMI#9","id":"emi/world00/area002/09","module_id":54,"size":3784},{"data_only":false,"disc_id":"BIN/WORLD00/AREA003.EMI#13","id":"emi/world00/area003/13","module_id":55,"size":1924},{"data_only":false,"disc_id":"BIN/WORLD00/AREA004.EMI#9","id":"emi/world00/area004/09","module_id":56,"size":3532},{"data_only":false,"disc_id":"BIN/WORLD00/AREA005.EMI#13","id":"emi/world00/area005/13","module_id":57,"size":3812},{"data_only":true,"disc_id":"BIN/WORLD00/AREA006.EMI#13","id":"emi/world00/area006/13","module_id":58,"size":1620},{"data_only":false,"disc_id":"BIN/WORLD00/AREA007.EMI#13","id":"emi/world00/area007/13","module_id":59,"size":2548},{"data_only":false,"disc_id":"BIN/WORLD00/AREA008.EMI#13","id":"emi/world00/area008/13","module_id":60,"size":10232},{"data_only":true,"disc_id":"BIN/WORLD00/AREA009.EMI#13","id":"emi/world00/area009/13","module_id":61,"size":2636},{"data_only":false,"disc_id":"BIN/WORLD00/AREA010.EMI#13","id":"emi/world00/area010/13","module_id":62,"size":2620},{"data_only":false,"disc_id":"BIN/WORLD00/AREA011.EMI#13","id":"emi/world00/area011/13","module_id":63,"size":1268},{"data_only":false,"disc_id":"BIN/WORLD00/AREA012.EMI#13","id":"emi/world00/area012/13","module_id":64,"size":956},{"data_only":false,"disc_id":"BIN/WORLD00/AREA013.EMI#13","id":"emi/world00/area013/13","module_id":65,"size":5960},{"data_only":false,"disc_id":"BIN/WORLD00/AREA014.EMI#13","id":"emi/world00/area014/13","module_id":66,"size":2752},{"data_only":false,"disc_id":"BIN/WORLD00/AREA015.EMI#13","id":"emi/world00/area015/13","module_id":67,"size":5384},{"data_only":true,"disc_id":"BIN/WORLD00/AREA017.EMI#13","id":"emi/world00/area017/13","module_id":69,"size":664},{"data_only":false,"disc_id":"BIN/WORLD00/AREA018.EMI#13","id":"emi/world00/area018/13","module_id":70,"size":1324},{"data_only":false,"disc_id":"BIN/WORLD00/AREA019.EMI#13","id":"emi/world00/area019/13","module_id":71,"size":1664},{"data_only":false,"disc_id":"BIN/WORLD00/AREA020.EMI#13","id":"emi/world00/area020/13","module_id":72,"size":540},{"data_only":false,"disc_id":"BIN/WORLD00/AREA021.EMI#13","id":"emi/world00/area021/13","module_id":73,"size":1982},{"data_only":false,"disc_id":"BIN/WORLD00/AREA022.EMI#13","id":"emi/world00/area022/13","module_id":74,"size":3188},{"data_only":false,"disc_id":"BIN/WORLD00/AREA023.EMI#13","id":"emi/world00/area023/13","module_id":75,"size":2840},{"data_only":false,"disc_id":"BIN/WORLD00/AREA024.EMI#14","id":"emi/world00/area024/14","module_id":76,"size":12036},{"data_only":false,"disc_id":"BIN/WORLD00/AREA025.EMI#13","id":"emi/world00/area025/13","module_id":77,"size":3536},{"data_only":false,"disc_id":"BIN/WORLD00/AREA026.EMI#13","id":"emi/world00/area026/13","module_id":78,"size":8421},{"data_only":false,"disc_id":"BIN/WORLD00/AREA027.EMI#13","id":"emi/world00/area027/13","module_id":79,"size":8548},{"data_only":false,"disc_id":"BIN/WORLD00/AREA028.EMI#13","id":"emi/world00/area028/13","module_id":80,"size":4612},{"data_only":false,"disc_id":"BIN/WORLD00/AREA029.EMI#13","id":"emi/world00/area029/13","module_id":81,"size":536},{"data_only":true,"disc_id":"BIN/WORLD00/AREA030.EMI#3","id":"emi/world00/area030/03","module_id":82,"size":128},{"data_only":true,"disc_id":"BIN/WORLD00/AREA031.EMI#13","id":"emi/world00/area031/13","module_id":83,"size":1640},{"data_only":false,"disc_id":"BIN/WORLD00/AREA032.EMI#13","id":"emi/world00/area032/13","module_id":84,"size":7440},{"data_only":false,"disc_id":"BIN/WORLD00/AREA033.EMI#13","id":"emi/world00/area033/13","module_id":85,"size":9286},{"data_only":false,"disc_id":"BIN/WORLD00/AREA034.EMI#13","id":"emi/world00/area034/13","module_id":86,"size":3412},{"data_only":false,"disc_id":"BIN/WORLD00/AREA035.EMI#13","id":"emi/world00/area035/13","module_id":87,"size":780},{"data_only":false,"disc_id":"BIN/WORLD00/AREA036.EMI#13","id":"emi/world00/area036/13","module_id":88,"size":1804},{"data_only":false,"disc_id":"BIN/WORLD00/AREA037.EMI#13","id":"emi/world00/area037/13","module_id":89,"size":7852},{"data_only":false,"disc_id":"BIN/WORLD01/AREA038.EMI#13","id":"emi/world01/area038/13","module_id":90,"size":4492},{"data_only":false,"disc_id":"BIN/WORLD01/AREA039.EMI#13","id":"emi/world01/area039/13","module_id":91,"size":8232},{"data_only":false,"disc_id":"BIN/WORLD01/AREA040.EMI#13","id":"emi/world01/area040/13","module_id":92,"size":7572},{"data_only":false,"disc_id":"BIN/WORLD01/AREA041.EMI#13","id":"emi/world01/area041/13","module_id":93,"size":10894},{"data_only":false,"disc_id":"BIN/WORLD01/AREA042.EMI#13","id":"emi/world01/area042/13","module_id":94,"size":11004},{"data_only":false,"disc_id":"BIN/WORLD01/AREA043.EMI#13","id":"emi/world01/area043/13","module_id":95,"size":3072},{"data_only":false,"disc_id":"BIN/WORLD01/AREA044.EMI#13","id":"emi/world01/area044/13","module_id":96,"size":5080},{"data_only":false,"disc_id":"BIN/WORLD01/AREA045.EMI#13","id":"emi/world01/area045/13","module_id":97,"size":10266},{"data_only":false,"disc_id":"BIN/WORLD01/AREA046.EMI#13","id":"emi/world01/area046/13","module_id":98,"size":2428},{"data_only":false,"disc_id":"BIN/WORLD01/AREA047.EMI#13","id":"emi/world01/area047/13","module_id":99,"size":4776},{"data_only":false,"disc_id":"BIN/WORLD01/AREA048.EMI#13","id":"emi/world01/area048/13","module_id":100,"size":14328},{"data_only":false,"disc_id":"BIN/WORLD01/AREA049.EMI#14","id":"emi/world01/area049/14","module_id":101,"size":12544},{"data_only":false,"disc_id":"BIN/WORLD01/AREA050.EMI#13","id":"emi/world01/area050/13","module_id":102,"size":4848},{"data_only":false,"disc_id":"BIN/WORLD01/AREA051.EMI#13","id":"emi/world01/area051/13","module_id":103,"size":2232},{"data_only":false,"disc_id":"BIN/WORLD01/AREA052.EMI#13","id":"emi/world01/area052/13","module_id":104,"size":9512},{"data_only":false,"disc_id":"BIN/WORLD01/AREA053.EMI#13","id":"emi/world01/area053/13","module_id":105,"size":2632},{"data_only":false,"disc_id":"BIN/WORLD01/AREA054.EMI#13","id":"emi/world01/area054/13","module_id":106,"size":2824},{"data_only":false,"disc_id":"BIN/WORLD01/AREA055.EMI#13","id":"emi/world01/area055/13","module_id":107,"size":5132},{"data_only":false,"disc_id":"BIN/WORLD01/AREA056.EMI#13","id":"emi/world01/area056/13","module_id":108,"size":3236},{"data_only":false,"disc_id":"BIN/WORLD01/AREA057.EMI#13","id":"emi/world01/area057/13","module_id":109,"size":7959},{"data_only":false,"disc_id":"BIN/WORLD01/AREA058.EMI#13","id":"emi/world01/area058/13","module_id":110,"size":3916},{"data_only":false,"disc_id":"BIN/WORLD01/AREA059.EMI#13","id":"emi/world01/area059/13","module_id":111,"size":3116},{"data_only":false,"disc_id":"BIN/WORLD01/AREA060.EMI#13","id":"emi/world01/area060/13","module_id":112,"size":2184},{"data_only":false,"disc_id":"BIN/WORLD01/AREA061.EMI#13","id":"emi/world01/area061/13","module_id":113,"size":1088},{"data_only":false,"disc_id":"BIN/WORLD01/AREA062.EMI#13","id":"emi/world01/area062/13","module_id":114,"size":780},{"data_only":false,"disc_id":"BIN/WORLD01/AREA063.EMI#13","id":"emi/world01/area063/13","module_id":115,"size":536},{"data_only":false,"disc_id":"BIN/WORLD01/AREA064.EMI#13","id":"emi/world01/area064/13","module_id":116,"size":536},{"data_only":false,"disc_id":"BIN/WORLD01/AREA065.EMI#13","id":"emi/world01/area065/13","module_id":117,"size":10070},{"data_only":true,"disc_id":"BIN/WORLD01/AREA066.EMI#13","id":"emi/world01/area066/13","module_id":118,"size":592},{"data_only":false,"disc_id":"BIN/WORLD01/AREA067.EMI#14","id":"emi/world01/area067/14","module_id":119,"size":10152},{"data_only":false,"disc_id":"BIN/WORLD01/AREA068.EMI#13","id":"emi/world01/area068/13","module_id":120,"size":8728},{"data_only":false,"disc_id":"BIN/WORLD01/AREA069.EMI#13","id":"emi/world01/area069/13","module_id":121,"size":4616},{"data_only":true,"disc_id":"BIN/WORLD01/AREA070.EMI#13","id":"emi/world01/area070/13","module_id":122,"size":224},{"data_only":false,"disc_id":"BIN/WORLD01/AREA071.EMI#13","id":"emi/world01/area071/13","module_id":123,"size":1344},{"data_only":false,"disc_id":"BIN/WORLD01/AREA072.EMI#13","id":"emi/world01/area072/13","module_id":124,"size":536},{"data_only":false,"disc_id":"BIN/WORLD01/AREA073.EMI#13","id":"emi/world01/area073/13","module_id":125,"size":536},{"data_only":false,"disc_id":"BIN/WORLD01/AREA074.EMI#13","id":"emi/world01/area074/13","module_id":126,"size":4236},{"data_only":false,"disc_id":"BIN/WORLD01/AREA075.EMI#13","id":"emi/world01/area075/13","module_id":127,"size":11476},{"data_only":false,"disc_id":"BIN/WORLD02/AREA076.EMI#13","id":"emi/world02/area076/13","module_id":128,"size":244},{"data_only":false,"disc_id":"BIN/WORLD03/AREA139.EMI#13","id":"emi/world03/area139/13","module_id":128,"size":6636},{"data_only":false,"disc_id":"BIN/WORLD02/AREA077.EMI#14","id":"emi/world02/area077/14","module_id":129,"size":16248},{"data_only":false,"disc_id":"BIN/WORLD02/AREA078.EMI#13","id":"emi/world02/area078/13","module_id":130,"size":5512},{"data_only":false,"disc_id":"BIN/WORLD02/AREA079.EMI#13","id":"emi/world02/area079/13","module_id":131,"size":8340},{"data_only":false,"disc_id":"BIN/WORLD02/AREA080.EMI#13","id":"emi/world02/area080/13","module_id":132,"size":6316},{"data_only":false,"disc_id":"BIN/WORLD02/AREA081.EMI#13","id":"emi/world02/area081/13","module_id":133,"size":3072},{"data_only":false,"disc_id":"BIN/WORLD02/AREA082.EMI#13","id":"emi/world02/area082/13","module_id":134,"size":14060},{"data_only":true,"disc_id":"BIN/WORLD02/AREA083.EMI#13","id":"emi/world02/area083/13","module_id":135,"size":1180},{"data_only":false,"disc_id":"BIN/WORLD02/AREA084.EMI#13","id":"emi/world02/area084/13","module_id":136,"size":1396},{"data_only":false,"disc_id":"BIN/WORLD02/AREA085.EMI#13","id":"emi/world02/area085/13","module_id":137,"size":5948},{"data_only":false,"disc_id":"BIN/WORLD02/AREA086.EMI#13","id":"emi/world02/area086/13","module_id":138,"size":4356},{"data_only":false,"disc_id":"BIN/WORLD02/AREA087.EMI#13","id":"emi/world02/area087/13","module_id":139,"size":11286},{"data_only":false,"disc_id":"BIN/WORLD02/AREA088.EMI#13","id":"emi/world02/area088/13","module_id":140,"size":13954},{"data_only":true,"disc_id":"BIN/WORLD02/AREA089.EMI#3","id":"emi/world02/area089/03","module_id":141,"size":128},{"data_only":false,"disc_id":"BIN/WORLD02/AREA090.EMI#13","id":"emi/world02/area090/13","module_id":142,"size":5436},{"data_only":false,"disc_id":"BIN/WORLD02/AREA091.EMI#13","id":"emi/world02/area091/13","module_id":143,"size":4007},{"data_only":false,"disc_id":"BIN/WORLD02/AREA092.EMI#13","id":"emi/world02/area092/13","module_id":144,"size":5583},{"data_only":false,"disc_id":"BIN/WORLD02/AREA093.EMI#13","id":"emi/world02/area093/13","module_id":145,"size":216},{"data_only":false,"disc_id":"BIN/WORLD02/AREA094.EMI#13","id":"emi/world02/area094/13","module_id":146,"size":10101},{"data_only":false,"disc_id":"BIN/WORLD02/AREA095.EMI#13","id":"emi/world02/area095/13","module_id":147,"size":4764},{"data_only":false,"disc_id":"BIN/WORLD02/AREA096.EMI#13","id":"emi/world02/area096/13","module_id":148,"size":4624},{"data_only":false,"disc_id":"BIN/WORLD02/AREA097.EMI#13","id":"emi/world02/area097/13","module_id":149,"size":616},{"data_only":false,"disc_id":"BIN/WORLD02/AREA098.EMI#13","id":"emi/world02/area098/13","module_id":150,"size":14628},{"data_only":false,"disc_id":"BIN/WORLD02/AREA099.EMI#13","id":"emi/world02/area099/13","module_id":151,"size":7592},{"data_only":false,"disc_id":"BIN/WORLD02/AREA100.EMI#13","id":"emi/world02/area100/13","module_id":152,"size":9072},{"data_only":true,"disc_id":"BIN/WORLD02/AREA101.EMI#13","id":"emi/world02/area101/13","module_id":153,"size":1264},{"data_only":false,"disc_id":"BIN/WORLD02/AREA102.EMI#13","id":"emi/world02/area102/13","module_id":154,"size":3792},{"data_only":false,"disc_id":"BIN/WORLD02/AREA103.EMI#13","id":"emi/world02/area103/13","module_id":155,"size":12656},{"data_only":false,"disc_id":"BIN/WORLD02/AREA104.EMI#14","id":"emi/world02/area104/14","module_id":156,"size":16220},{"data_only":false,"disc_id":"BIN/WORLD02/AREA105.EMI#13","id":"emi/world02/area105/13","module_id":157,"size":2160},{"data_only":false,"disc_id":"BIN/WORLD02/AREA106.EMI#13","id":"emi/world02/area106/13","module_id":158,"size":7256},{"data_only":false,"disc_id":"BIN/WORLD02/AREA107.EMI#13","id":"emi/world02/area107/13","module_id":159,"size":776},{"data_only":false,"disc_id":"BIN/WORLD02/AREA108.EMI#14","id":"emi/world02/area108/14","module_id":160,"size":14320},{"data_only":false,"disc_id":"BIN/WORLD02/AREA109.EMI#13","id":"emi/world02/area109/13","module_id":161,"size":960},{"data_only":false,"disc_id":"BIN/WORLD02/AREA110.EMI#13","id":"emi/world02/area110/13","module_id":162,"size":536},{"data_only":false,"disc_id":"BIN/WORLD02/AREA111.EMI#13","id":"emi/world02/area111/13","module_id":163,"size":12340},{"data_only":false,"disc_id":"BIN/WORLD02/AREA112.EMI#13","id":"emi/world02/area112/13","module_id":164,"size":7492},{"data_only":false,"disc_id":"BIN/WORLD02/AREA113.EMI#13","id":"emi/world02/area113/13","module_id":165,"size":528},{"data_only":false,"disc_id":"BIN/WORLD03/AREA114.EMI#13","id":"emi/world03/area114/13","module_id":166,"size":1284},{"data_only":false,"disc_id":"BIN/WORLD03/AREA115.EMI#13","id":"emi/world03/area115/13","module_id":167,"size":9258},{"data_only":false,"disc_id":"BIN/WORLD03/AREA116.EMI#13","id":"emi/world03/area116/13","module_id":168,"size":2288},{"data_only":false,"disc_id":"BIN/WORLD03/AREA117.EMI#13","id":"emi/world03/area117/13","module_id":169,"size":10740},{"data_only":false,"disc_id":"BIN/WORLD03/AREA119.EMI#13","id":"emi/world03/area119/13","module_id":171,"size":10080},{"data_only":false,"disc_id":"BIN/WORLD03/AREA120.EMI#13","id":"emi/world03/area120/13","module_id":172,"size":9180},{"data_only":false,"disc_id":"BIN/WORLD03/AREA121.EMI#14","id":"emi/world03/area121/14","module_id":173,"size":15547},{"data_only":true,"disc_id":"BIN/WORLD03/AREA122.EMI#13","id":"emi/world03/area122/13","module_id":174,"size":3812},{"data_only":false,"disc_id":"BIN/WORLD03/AREA123.EMI#13","id":"emi/world03/area123/13","module_id":175,"size":3936},{"data_only":false,"disc_id":"BIN/WORLD03/AREA124.EMI#13","id":"emi/world03/area124/13","module_id":176,"size":548},{"data_only":false,"disc_id":"BIN/WORLD03/AREA125.EMI#13","id":"emi/world03/area125/13","module_id":177,"size":3128},{"data_only":true,"disc_id":"BIN/WORLD03/AREA126.EMI#13","id":"emi/world03/area126/13","module_id":178,"size":2044},{"data_only":false,"disc_id":"BIN/WORLD03/AREA127.EMI#13","id":"emi/world03/area127/13","module_id":179,"size":340},{"data_only":false,"disc_id":"BIN/WORLD03/AREA128.EMI#13","id":"emi/world03/area128/13","module_id":180,"size":4588},{"data_only":true,"disc_id":"BIN/WORLD03/AREA129.EMI#3","id":"emi/world03/area129/03","module_id":181,"size":128},{"data_only":false,"disc_id":"BIN/WORLD03/AREA130.EMI#13","id":"emi/world03/area130/13","module_id":182,"size":9308},{"data_only":false,"disc_id":"BIN/WORLD03/AREA131.EMI#13","id":"emi/world03/area131/13","module_id":183,"size":4348},{"data_only":false,"disc_id":"BIN/WORLD03/AREA132.EMI#13","id":"emi/world03/area132/13","module_id":184,"size":7824},{"data_only":false,"disc_id":"BIN/WORLD03/AREA133.EMI#13","id":"emi/world03/area133/13","module_id":185,"size":4604},{"data_only":false,"disc_id":"BIN/WORLD03/AREA134.EMI#13","id":"emi/world03/area134/13","module_id":186,"size":14264},{"data_only":false,"disc_id":"BIN/WORLD03/AREA135.EMI#14","id":"emi/world03/area135/14","module_id":187,"size":16324},{"data_only":false,"disc_id":"BIN/WORLD03/AREA136.EMI#13","id":"emi/world03/area136/13","module_id":188,"size":6146},{"data_only":true,"disc_id":"BIN/WORLD03/AREA137.EMI#13","id":"emi/world03/area137/13","module_id":189,"size":276},{"data_only":true,"disc_id":"BIN/WORLD03/AREA138.EMI#13","id":"emi/world03/area138/13","module_id":190,"size":168},{"data_only":false,"disc_id":"BIN/WORLD03/AREA140.EMI#13","id":"emi/world03/area140/13","module_id":192,"size":7888},{"data_only":false,"disc_id":"BIN/WORLD03/AREA141.EMI#13","id":"emi/world03/area141/13","module_id":193,"size":8801},{"data_only":false,"disc_id":"BIN/WORLD03/AREA142.EMI#13","id":"emi/world03/area142/13","module_id":194,"size":3972},{"data_only":false,"disc_id":"BIN/WORLD03/AREA143.EMI#13","id":"emi/world03/area143/13","module_id":195,"size":10004},{"data_only":false,"disc_id":"BIN/WORLD03/AREA144.EMI#13","id":"emi/world03/area144/13","module_id":196,"size":7524},{"data_only":false,"disc_id":"BIN/WORLD03/AREA145.EMI#14","id":"emi/world03/area145/14","module_id":197,"size":12588},{"data_only":false,"disc_id":"BIN/WORLD03/AREA146.EMI#13","id":"emi/world03/area146/13","module_id":198,"size":3848},{"data_only":false,"disc_id":"BIN/WORLD03/AREA147.EMI#13","id":"emi/world03/area147/13","module_id":199,"size":3056},{"data_only":false,"disc_id":"BIN/WORLD03/AREA148.EMI#13","id":"emi/world03/area148/13","module_id":200,"size":13760},{"data_only":false,"disc_id":"BIN/WORLD03/AREA149.EMI#13","id":"emi/world03/area149/13","module_id":201,"size":6544},{"data_only":false,"disc_id":"BIN/WORLD03/AREA150.EMI#13","id":"emi/world03/area150/13","module_id":202,"size":3086},{"data_only":false,"disc_id":"BIN/WORLD03/AREA151.EMI#13","id":"emi/world03/area151/13","module_id":203,"size":10510},{"data_only":false,"disc_id":"BIN/WORLD04/AREA152.EMI#13","id":"emi/world04/area152/13","module_id":204,"size":8762},{"data_only":false,"disc_id":"BIN/WORLD04/AREA153.EMI#13","id":"emi/world04/area153/13","module_id":205,"size":4100},{"data_only":false,"disc_id":"BIN/WORLD04/AREA154.EMI#13","id":"emi/world04/area154/13","module_id":206,"size":1500},{"data_only":false,"disc_id":"BIN/WORLD04/AREA155.EMI#13","id":"emi/world04/area155/13","module_id":207,"size":996},{"data_only":false,"disc_id":"BIN/WORLD04/AREA156.EMI#13","id":"emi/world04/area156/13","module_id":208,"size":4084},{"data_only":false,"disc_id":"BIN/WORLD04/AREA157.EMI#13","id":"emi/world04/area157/13","module_id":209,"size":4212},{"data_only":false,"disc_id":"BIN/WORLD04/AREA158.EMI#13","id":"emi/world04/area158/13","module_id":210,"size":2412},{"data_only":true,"disc_id":"BIN/WORLD04/AREA159.EMI#13","id":"emi/world04/area159/13","module_id":211,"size":232},{"data_only":false,"disc_id":"BIN/WORLD04/AREA160.EMI#13","id":"emi/world04/area160/13","module_id":212,"size":2336},{"data_only":false,"disc_id":"BIN/WORLD04/AREA161.EMI#13","id":"emi/world04/area161/13","module_id":213,"size":2356},{"data_only":false,"disc_id":"BIN/WORLD04/AREA162.EMI#13","id":"emi/world04/area162/13","module_id":214,"size":2380},{"data_only":false,"disc_id":"BIN/WORLD04/AREA163.EMI#13","id":"emi/world04/area163/13","module_id":215,"size":2332},{"data_only":false,"disc_id":"BIN/WORLD04/AREA164.EMI#13","id":"emi/world04/area164/13","module_id":216,"size":2408},{"data_only":false,"disc_id":"BIN/WORLD04/AREA165.EMI#13","id":"emi/world04/area165/13","module_id":217,"size":2740},{"data_only":false,"disc_id":"BIN/WORLD04/AREA166.EMI#13","id":"emi/world04/area166/13","module_id":218,"size":3402},{"data_only":false,"disc_id":"BIN/WORLD04/AREA167.EMI#13","id":"emi/world04/area167/13","module_id":219,"size":15544},{"data_only":false,"disc_id":"BIN/WORLD04/AREA168.EMI#13","id":"emi/world04/area168/13","module_id":220,"size":9118},{"data_only":false,"disc_id":"BIN/WORLD04/AREA169.EMI#13","id":"emi/world04/area169/13","module_id":221,"size":4006},{"data_only":false,"disc_id":"BIN/WORLD04/AREA170.EMI#13","id":"emi/world04/area170/13","module_id":222,"size":14536},{"data_only":false,"disc_id":"BIN/WORLD04/AREA171.EMI#13","id":"emi/world04/area171/13","module_id":223,"size":5522},{"data_only":false,"disc_id":"BIN/WORLD04/AREA172.EMI#13","id":"emi/world04/area172/13","module_id":224,"size":15260},{"data_only":false,"disc_id":"BIN/WORLD04/AREA173.EMI#14","id":"emi/world04/area173/14","module_id":225,"size":11564},{"data_only":false,"disc_id":"BIN/WORLD04/AREA175.EMI#13","id":"emi/world04/area175/13","module_id":227,"size":10128},{"data_only":false,"disc_id":"BIN/WORLD04/AREA176.EMI#13","id":"emi/world04/area176/13","module_id":228,"size":2992},{"data_only":false,"disc_id":"BIN/WORLD04/AREA177.EMI#13","id":"emi/world04/area177/13","module_id":229,"size":3016},{"data_only":false,"disc_id":"BIN/WORLD04/AREA178.EMI#13","id":"emi/world04/area178/13","module_id":230,"size":3016},{"data_only":false,"disc_id":"BIN/WORLD04/AREA179.EMI#13","id":"emi/world04/area179/13","module_id":231,"size":3016},{"data_only":false,"disc_id":"BIN/WORLD04/AREA180.EMI#13","id":"emi/world04/area180/13","module_id":232,"size":3016},{"data_only":false,"disc_id":"BIN/WORLD04/AREA181.EMI#13","id":"emi/world04/area181/13","module_id":233,"size":3016},{"data_only":false,"disc_id":"BIN/WORLD04/AREA182.EMI#13","id":"emi/world04/area182/13","module_id":234,"size":3016},{"data_only":false,"disc_id":"BIN/WORLD04/AREA183.EMI#13","id":"emi/world04/area183/13","module_id":235,"size":3040},{"data_only":false,"disc_id":"BIN/WORLD04/AREA184.EMI#13","id":"emi/world04/area184/13","module_id":236,"size":3040},{"data_only":false,"disc_id":"BIN/WORLD04/AREA185.EMI#13","id":"emi/world04/area185/13","module_id":237,"size":3720},{"data_only":false,"disc_id":"BIN/WORLD04/AREA186.EMI#13","id":"emi/world04/area186/13","module_id":238,"size":3960},{"data_only":false,"disc_id":"BIN/WORLD04/AREA187.EMI#13","id":"emi/world04/area187/13","module_id":239,"size":2596},{"data_only":false,"disc_id":"BIN/WORLD04/AREA188.EMI#13","id":"emi/world04/area188/13","module_id":240,"size":15524},{"data_only":false,"disc_id":"BIN/WORLD04/AREA189.EMI#13","id":"emi/world04/area189/13","module_id":241,"size":14222},{"data_only":true,"disc_id":"BIN/WORLD04/AREA190.EMI#13","id":"emi/world04/area190/13","module_id":242,"size":92},{"data_only":false,"disc_id":"BIN/WORLD04/AREA191.EMI#13","id":"emi/world04/area191/13","module_id":243,"size":6116},{"data_only":false,"disc_id":"BIN/WORLD04/AREA192.EMI#13","id":"emi/world04/area192/13","module_id":244,"size":3604},{"data_only":false,"disc_id":"BIN/WORLD04/AREA193.EMI#13","id":"emi/world04/area193/13","module_id":245,"size":3620},{"data_only":true,"disc_id":"BIN/WORLD04/AREA194.EMI#13","id":"emi/world04/area194/13","module_id":246,"size":1164},{"data_only":true,"disc_id":"BIN/WORLD04/AREA195.EMI#13","id":"emi/world04/area195/13","module_id":247,"size":356},{"data_only":false,"disc_id":"BIN/WORLD04/AREA196.EMI#13","id":"emi/world04/area196/13","module_id":248,"size":5900},{"data_only":false,"disc_id":"BIN/WORLD04/AREA197.EMI#13","id":"emi/world04/area197/13","module_id":249,"size":7832},{"data_only":false,"disc_id":"BIN/WORLD04/AREA198.EMI#13","id":"emi/world04/area198/13","module_id":250,"size":6132},{"data_only":false,"disc_id":"BIN/WORLD04/AREA199.EMI#13","id":"emi/world04/area199/13","module_id":251,"size":10640},{"data_only":false,"disc_id":"BIN/WORLD03/AREA118.EMI#13","id":"emi/world03/area118/13","module_id":1599029039,"size":11760},{"data_only":false,"disc_id":"BIN/WORLD04/AREA174.EMI#13","id":"emi/world04/area174/13","module_id":4236311936,"size":15204}],
     "0x801F6C00":[{"data_only":false,"disc_id":"BIN/SCENARIO/SCENA00.EMI#0","id":"emi/scenario/scena00/00","module_id":261,"size":28528},{"data_only":false,"disc_id":"BIN/SCENARIO/SCENA01.EMI#0","id":"emi/scenario/scena01/00","module_id":262,"size":30580},{"data_only":false,"disc_id":"BIN/SCENARIO/SCENA02.EMI#0","id":"emi/scenario/scena02/00","module_id":263,"size":30588},{"data_only":false,"disc_id":"BIN/SCENARIO/SCENA03.EMI#0","id":"emi/scenario/scena03/00","module_id":264,"size":25672},{"data_only":false,"disc_id":"BIN/SCENARIO/SCENA04.EMI#0","id":"emi/scenario/scena04/00","module_id":265,"size":14176},{"data_only":false,"disc_id":"BIN/SCENARIO/SCENA05.EMI#0","id":"emi/scenario/scena05/00","module_id":266,"size":27396},{"data_only":false,"disc_id":"BIN/SCENARIO/SCENA06.EMI#0","id":"emi/scenario/scena06/00","module_id":267,"size":30964},{"data_only":false,"disc_id":"BIN/SCENARIO/SCENA07.EMI#0","id":"emi/scenario/scena07/00","module_id":268,"size":29644},{"data_only":false,"disc_id":"BIN/SCENARIO/SCENA08.EMI#0","id":"emi/scenario/scena08/00","module_id":269,"size":32384},{"data_only":false,"disc_id":"BIN/SCENARIO/SCENA09.EMI#0","id":"emi/scenario/scena09/00","module_id":270,"size":31064},{"data_only":false,"disc_id":"BIN/SCENARIO/SCENA10.EMI#0","id":"emi/scenario/scena10/00","module_id":271,"size":32224},{"data_only":false,"disc_id":"BIN/SCENARIO/SCENA11.EMI#0","id":"emi/scenario/scena11/00","module_id":272,"size":17304},{"data_only":false,"disc_id":"BIN/SCENARIO/SCENA12.EMI#0","id":"emi/scenario/scena12/00","module_id":273,"size":26250},{"data_only":false,"disc_id":"BIN/SCENARIO/SCENA13.EMI#0","id":"emi/scenario/scena13/00","module_id":274,"size":21488},{"data_only":false,"disc_id":"BIN/SCENARIO/SCENA14.EMI#0","id":"emi/scenario/scena14/00","module_id":275,"size":22724},{"data_only":false,"disc_id":"BIN/SCENARIO/SCENA15.EMI#0","id":"emi/scenario/scena15/00","module_id":276,"size":31576},{"data_only":false,"disc_id":"BIN/SCENARIO/SCENA16.EMI#0","id":"emi/scenario/scena16/00","module_id":277,"size":6520},{"data_only":false,"disc_id":"BIN/SCENARIO/SCENA17.EMI#0","id":"emi/scenario/scena17/00","module_id":278,"size":12764},{"data_only":false,"disc_id":"BIN/SCENARIO/SCENA18.EMI#0","id":"emi/scenario/scena18/00","module_id":279,"size":392},{"data_only":false,"disc_id":"BIN/SCENARIO/SCENA19.EMI#0","id":"emi/scenario/scena19/00","module_id":280,"size":492}]
   },
   "schema":"bof3.port-manifest/v1",

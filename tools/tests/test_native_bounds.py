@@ -885,7 +885,7 @@ def test_area_part_packets(
     tmp_path: Path, host_psyq_headers: Path, widescreen: int
 ) -> None:
     cells = (ROOT / "src/engine/area/map/area_cell_tiles.c").read_text()
-    sprites = (ROOT / "src/engine/area/map/area_draw_parts.c").read_text()
+    sprites = (ROOT / "src/engine/area/map/area_cell_tiles.c").read_text()
     records = sprites[
         sprites.index("typedef struct AreaSceneSpriteRecord {") : sprites.index(
             "/* Draws one sprite of a scene record"
