@@ -110,22 +110,21 @@
   #define Seam_GuardFormationTarget(party_count, two_count, three_count, formation, partial_limit, full_limit, \
                                     is_blocked, next_random, none_val)                                         \
       ((void)0)
-  #define Seam_GuardPartyRemove(party_size, slot_count, field_order, char_id)         ((void)0)
-  #define Seam_ReturnIfNull(ptr)                                                      ((void)0)
-  #define Seam_OnNull(ptr, action)                                                    ((void)0)
-  #define Seam_ReturnIfOutOfBounds(idx, limit)                                        ((void)0)
-  #define Seam_ReturnValueIfOutOfBounds(idx, limit, ret)                              ((void)0)
-  #define Seam_OnOutOfBounds(idx, limit, action)                                      ((void)0)
-  #define Seam_OnZeroSpeedScale(scales, idx, limit, on_invalid)                       ((void)0)
-  #define Seam_OnZeroScrollSpeed(entry, scales, limit, on_invalid)                    ((void)0)
-  #define Seam_OnZeroEntry(values, index, limit, on_invalid)                          ((void)0)
-  #define Seam_ReturnIfZeroDivisor(divisor)                                           ((void)0)
-  #define Seam_OnZeroDivisor(divisor, on_zero)                                        ((void)0)
-  #define Seam_SafeShiftCount(shift)                                                  (shift)
-  #define Seam_ZeroInit(array)                                                        ((void)0)
-  #define Seam_CloseSelectionEffectVoice(entry_bank, retail_bank) \
-      SsSepClose(g_SelectionEffectVoices[(retail_bank)])
-  #define Seam_DeclareOverflowSlot(type, name) extern int seam_overflow_slot_unused_decl_
+  #define Seam_GuardPartyRemove(party_size, slot_count, field_order, char_id) ((void)0)
+  #define Seam_ReturnIfNull(ptr)                                              ((void)0)
+  #define Seam_OnNull(ptr, action)                                            ((void)0)
+  #define Seam_ReturnIfOutOfBounds(idx, limit)                                ((void)0)
+  #define Seam_ReturnValueIfOutOfBounds(idx, limit, ret)                      ((void)0)
+  #define Seam_OnOutOfBounds(idx, limit, action)                              ((void)0)
+  #define Seam_OnZeroSpeedScale(scales, idx, limit, on_invalid)               ((void)0)
+  #define Seam_OnZeroScrollSpeed(entry, scales, limit, on_invalid)            ((void)0)
+  #define Seam_OnZeroEntry(values, index, limit, on_invalid)                  ((void)0)
+  #define Seam_ReturnIfZeroDivisor(divisor)                                   ((void)0)
+  #define Seam_OnZeroDivisor(divisor, on_zero)                                ((void)0)
+  #define Seam_SafeShiftCount(shift)                                          (shift)
+  #define Seam_ZeroInit(array)                                                ((void)0)
+  #define Seam_CloseSelectionEffectVoice(entry_bank, retail_bank)  SsSepClose(g_SelectionEffectVoices[(retail_bank)])
+  #define Seam_ReturnOverflowSlotIfOutOfBounds(index, limit, type) ((void)0)
   #define Seam_ReclaimBattleEffectSlot(effects, count, skip_mode, mode, effect_type)  ((void)0)
   #define Seam_GuardHeightSampleEdge(x, y, whole_x, whole_y, width, height)           ((void)0)
   #define Seam_GuardHeightGetEdge(x, y, whole_x, whole_y, width, height, flags_bytes) ((void)0)
@@ -787,10 +786,15 @@ SEAM_HELPER static inline void Seam_CopyCardDirEntry(char* dst, const char* src,
           }                                                                      \
       } while (0)
 
-  #define Seam_CloseSelectionEffectVoice(entry_bank, retail_bank) \
-      SsSepClose(g_SelectionEffectVoices[(entry_bank)])
+  #define Seam_CloseSelectionEffectVoice(entry_bank, retail_bank) SsSepClose(g_SelectionEffectVoices[(entry_bank)])
 
-  #define Seam_DeclareOverflowSlot(type, name) static type name
+  #define Seam_ReturnOverflowSlotIfOutOfBounds(index, limit, type) \
+      do {                                                         \
+          static type overflow_slot;                               \
+          if (!Seam_InBounds((index), (limit))) {                  \
+              return &overflow_slot;                               \
+          }                                                        \
+      } while (0)
 
   #define Seam_ReclaimBattleEffectSlot(effects, count, skip_mode, mode, effect_type) \
       do {                                                                           \

@@ -55,6 +55,21 @@ FLAGS = [
     "-Wint-conversion",
     "-Wimplicit-function-declaration",
 ]
+
+
+def _gcc_supports(flag: str) -> bool:
+    return (
+        subprocess.run(
+            ["gcc", "-fsyntax-only", flag, "-x", "c", "-"],
+            input="",
+            text=True,
+            capture_output=True,
+            check=False,
+        ).returncode
+        == 0
+    )
+
+
 FLAGS_C64 = [
     "gcc",
     "-std=gnu89",
@@ -70,7 +85,11 @@ FLAGS_C64 = [
     "-Werror=pointer-to-int-cast",
     "-Werror=int-to-pointer-cast",
     "-Werror=pointer-compare",
-    "-Werror=compare-distinct-pointer-types",
+    *(
+        ("-Werror=compare-distinct-pointer-types",)
+        if _gcc_supports("-Wcompare-distinct-pointer-types")
+        else ()
+    ),
     "-Werror=int-conversion",
 ]
 ERROR_CLASSES = (
