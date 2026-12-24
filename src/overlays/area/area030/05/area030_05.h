@@ -5,6 +5,7 @@
  * payload prologue and the area data symbols. Only this image includes the
  * file. */
 
+#include "game/item.h"
 #include "overlays/area/worlds/world00.h"
 #include "platform/platform.h"
 
@@ -48,13 +49,13 @@ ASSERT_SIZE(FishingShopOverlayHeader, 0xc);
 /* D_800F5000 */
 extern const FishingShopOverlayHeader g_FishingShopHeader;
 /* The trade ids each pond offers, by g_GameEntryFacing, GAME_NONE after the last; the area image owns them. */
-extern u8                             g_FishingShopStock[MANILLO_SHOP_COUNT][MANILLO_TRADE_COUNT];
+extern ManilloStock                   g_FishingShopStock[MANILLO_SHOP_COUNT];
 
 /* func_800F7094 */
 void Fishing_ShopDrawItemIcon(s32 x, s32 y, s32 item_id, s32 category, u8 selected);
 /* func_801D799C */
 void Fishing_DrawWindowFill(s16 x, s16 y, u8 height, u8 style);
 /* func_801D9534 */
-s32  Fishing_DrawWindowFrame(s16 frame_x, u16 frame_y, s16 frame_width, s16 frame_height, u8 frame_mode);
+void Fishing_DrawWindowFrame(s16 frame_x, u16 frame_y, s16 frame_width, s16 frame_height, u8 frame_mode);
 
 #endif
