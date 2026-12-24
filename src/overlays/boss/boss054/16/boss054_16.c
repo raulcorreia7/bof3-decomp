@@ -101,6 +101,7 @@ MATCH void Boss_SpawnBarrageDrop(void) {
     u32 slot;
 
     slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 93) & BYTE_MASK;
+    PORT(if (slot == GAME_NONE) return;)
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     SELF(PartyMember)->timer += 1;
     SELF(PartyMember)->header.mode += 1;

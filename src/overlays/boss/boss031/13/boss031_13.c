@@ -66,6 +66,7 @@ MATCH static void Boss_EndBattle(void) {
 
     Battle_ShowActorEntry(0);
     entry          = Battle_FindActorEntry(0);
+    PORT(if (entry == NULL) return;)
     g_CurrentActor = entry;
     SELF_SET(entry);
     Script_Select(1);

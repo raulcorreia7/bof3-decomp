@@ -52,8 +52,10 @@ MATCH static void Boss_SpawnCastOverlay(void) {
     }
 
     effect_slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_BOSS, 4);
+    PORT(if ((effect_slot & BYTE_MASK) == GAME_NONE) return;)
     offset      = (effect_slot & BYTE_MASK) * sizeof(BattleEffect);
     enemy       = g_Battle.active_battler;
+    PORT(if (enemy < BATTLE_PARTY_CHARACTERS_COUNT || enemy >= BATTLE_PARTY_CHARACTERS_COUNT + BATTLE_ENEMY_SLOT_COUNT) return;)
     slot        = (Battler*)((u8*)g_BattleEffects + offset);
     row   = (Battler*)((u8*)g_BattleEnemyBattlers + (enemy - BATTLE_PARTY_CHARACTERS_COUNT) * sizeof(EnemyBattler));
     *slot = *row;
@@ -95,6 +97,7 @@ MATCH static void Boss_EndBattle(void) {
 
     Battle_ShowActorEntry(0);
     entry          = Battle_FindActorEntry(0);
+    PORT(if (entry == NULL) return;)
     g_CurrentActor = entry;
     SELF_SET(entry);
     Script_Select(5);
