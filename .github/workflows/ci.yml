@@ -115,7 +115,7 @@ jobs:
         if: steps.changes.outputs.docs_only != 'true'
         env:
           DPRINT: "true"
-          HEAVY_JOBS: ${{ runner.environment == 'self-hosted' && '8' || '4' }}
+          HEAVY_JOBS: "4"
           GH_TOKEN: ${{ github.token }}
           PUSH_BASE: ${{ github.event.before }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
