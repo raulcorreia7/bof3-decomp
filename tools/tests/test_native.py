@@ -717,6 +717,23 @@ def test_native_emit_restores_missing_slot_header(tmp_path) -> None:
     assert header.read_bytes() == expected
 
 
+@pytest.mark.slow
+def test_native_emit_reuses_content_cache(tmp_path) -> None:
+    from build.native import emit
+
+    root = repo_layout().root
+    cache = tmp_path / "cache"
+    first = tmp_path / "out1"
+    second = tmp_path / "out2"
+    assert emit(root, first, None, host_sdk=False, cache_dir=cache) == 0
+    assert emit(root, second, None, host_sdk=False, cache_dir=cache) == 0
+    assert (second / "sources.tsv").read_bytes() == (first / "sources.tsv").read_bytes()
+    assert (second / "native_slots.h").read_bytes() == (
+        first / "native_slots.h"
+    ).read_bytes()
+    assert (second / ".inputs").read_bytes() == (first / ".inputs").read_bytes()
+
+
 def test_no_host_sdk_excludes_engine_sdk_units() -> None:
     from build.native import SDK_UNIT_PREFIX, native_unit_rows, stub_text, unit_rows
 

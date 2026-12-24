@@ -1,0 +1,1019 @@
+"""Consolidated native bounds tests for field, party, render, and viewport emitters."""
+
+from __future__ import annotations
+
+import re
+import shutil
+import subprocess
+from pathlib import Path
+
+import pytest
+
+from bof3.core.paths import ROOT
+
+_SCRATCH_PRELUDE = (
+    "extern __UINTPTR_TYPE__ TestAddress(unsigned long);\n"
+    "#define PSX_ADDR(address) TestAddress(address)\n"
+)
+
+
+def _build_and_run_bounds(
+    tmp_path: Path,
+    name: str,
+    harness_text: str,
+    sources: list[str],
+    sdk: Path,
+    *,
+    extra_flags: list[str] = (),
+    run_args: list[str] = (),
+) -> subprocess.CompletedProcess[str]:
+    prelude = tmp_path / "scratch.h"
+    prelude.write_text(_SCRATCH_PRELUDE, encoding="utf-8")
+    harness = tmp_path / f"{name}.c"
+    harness.write_text(harness_text, encoding="utf-8")
+    exe = tmp_path / name
+    cmd = [
+        "gcc",
+        "-std=gnu89",
+        "-DTARGET_PSX=0",
+        "-D_LANGUAGE_C",
+        "-DLANGUAGE_C",
+        "-funsigned-char",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-Wl,--gc-sections",
+        *extra_flags,
+        "-Isrc",
+        "-Iinclude",
+        "-isystem",
+        str(sdk),
+        "-include",
+        str(prelude),
+        *sources,
+        str(harness),
+        "-o",
+        str(exe),
+    ]
+    build = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, check=False)
+    assert build.returncode == 0, build.stderr
+    return subprocess.run(
+        [str(exe), *run_args], capture_output=True, text=True, check=False
+    )
+
+
+_EXAMINE_HARNESS = """\
+#include <assert.h>
+#include <stddef.h>
+#include "engine/game/00/game_00.h"
+
+static ScratchPad scratch;
+uptr TestAddress(unsigned long address) {
+    assert(address == SCRATCH_PAD);
+    return (uptr)&scratch;
+}
+
+static Actor actor;
+static AreaLoad empty_area;
+static AreaLoad valid_area;
+static PartyMember current_member;
+GameState g_Game;
+GameAreaState g_GameArea;
+SaveData g_SaveData;
+Thread g_SysThreads[SYS_THREAD_COUNT];
+Actor* g_CurrentActor = &actor;
+PadState g_PadStates[2];
+u16 g_InputMasks[INPUT_SLOT_COUNT];
+u8 s_RouteStepScratch[32];
+const Step2 g_FacingCellSteps[FACING_COUNT] = {{0, -1}, {1, -1}, {1, 0}, {1, 1}, {0, 1}, {-1, 1}, {-1, 0}, {-1, -1}};
+u8 g_TextVariables[16][0x20];
+Actor g_Actors[ACTOR_COUNT + PARTY_ACTOR_COUNT];
+u8 s_RouteSlotAlternates[12];
+char g_GameRewardZennyFormat[] = "%d";
+#undef g_AreaLoads
+AreaLoad* const g_AreaLoads[AREA_COUNT] = {&empty_area, &valid_area};
+
+static s32 last_message;
+static int message_calls;
+
+u32 Script_Request(u8 index) { (void)index; return 0; }
+s32 Area_FindInteractTarget(void) { return -1; }
+s32 Game_ScenarioCall(u16 a, u16 b) { (void)a; (void)b; return 0; }
+void Area_RunSetupRecords(u8* entry) { (void)entry; }
+void UI_MessageRequest(s32 id) { last_message = id; message_calls++; }
+void UI_MessageStartArea(s32 id) { last_message = id; message_calls++; }
+s32 SYS_TestFlag(void* bits, s32 idx) { (void)bits; (void)idx; return 0; }
+void SYS_SetFlag(void* bits, u32 idx) { (void)bits; (void)idx; }
+void SND_SEPlay(u16 id) { (void)id; }
+s32 Party_AddZenny(s32 amount, s32 skip_earned) { (void)amount; (void)skip_earned; return 0; }
+u8* Item_GetRecord(s32 cat, s32 id) { (void)cat; (void)id; return g_SaveData.chest_flags; }
+bool Item_Add(s32 cat, u8 id, s32 amount, s32 unused) {
+    (void)cat; (void)id; (void)amount; (void)unused; return 1;
+}
+
+void Area_PickEntryRequestType(void) {}
+void Area_SelectEntryMusic(s16 x, s16 y, u16 area_id) { (void)x; (void)y; assert(area_id < AREA_COUNT); }
+
+s32 Area_TestCellCodeAhead(u8 code) {
+    if (code == 0x50) {
+        actor.direction = 0;
+        return 1;
+    }
+    return 0;
+}
+
+int main(void) {
+    TileRun run;
+
+    SELF_SET(&actor);
+    g_Game.current = &current_member;
+    g_Game.action_cooldown = 0;
+    g_InputMasks[FIELD_INPUT_INTERACT] = 1;
+    g_PadStates[0].pressed = 1;
+    COORD_INT(actor.pos.x) = 10;
+    COORD_FRAC(actor.pos.x) = 0;
+    COORD_INT(actor.pos.y) = 10;
+    COORD_FRAC(actor.pos.y) = 0;
+    actor.voice_flags.scene_flag = 0;
+
+    empty_area.tile_runs = NULL;
+    empty_area.last_run = 0;
+    g_GameArea.area_id = 0;
+    actor.direction = 3;
+    actor.header.mode = 2;
+    actor.header.step = 5;
+    assert(Actor_FindExamineRecord() == NULL);
+    assert(Game_RequestInteract() == 0);
+    assert(actor.direction == 3);
+    assert(actor.header.mode == 2 && actor.header.step == 5);
+
+    run.x = 10;
+    run.y = 9;
+    run.length = 1;
+    run.flags = 2;
+    valid_area.tile_runs = (u8*)&run;
+    valid_area.last_run = 0;
+    g_GameArea.area_id = 1;
+    actor.direction = 3;
+    actor.header.mode = 2;
+    actor.header.step = 5;
+    assert(Game_RequestInteract() == 0);
+    assert(actor.direction == 3);
+    assert(actor.header.mode == 2 && actor.header.step == 5);
+
+    run.flags = 0;
+    actor.direction = 3;
+    actor.header.mode = 2;
+    actor.header.step = 5;
+    assert(Game_RequestInteract() == 1);
+    assert(actor.direction == 0);
+    assert(actor.header.mode == 7 && actor.header.step == 0);
+
+    g_GameArea.area_id = 0;
+    g_GameRequest = GAME_REQUEST_IDLE;
+    actor.header.step = 0;
+    message_calls = 0;
+    Actor_LeaderExamineStart();
+    assert(message_calls == 1 && last_message == MSG_SYSTEM_000);
+    assert(g_GameRequest == GAME_REQUEST_MESSAGE && actor.header.step == 1);
+
+    g_GameRequest = GAME_REQUEST_IDLE;
+    actor.header.step = 0;
+    message_calls = 0;
+    Actor_LeaderExamineChest();
+    assert(message_calls == 1 && last_message == 1);
+    assert(g_GameRequest == GAME_REQUEST_MESSAGE && actor.header.step == 2);
+
+    g_GameRequest = GAME_REQUEST_IDLE;
+    Game_RequestAreaChange(0xFFFF, 0, 0, FACING_DOWN_RIGHT);
+    assert(g_GameRequest == GAME_REQUEST_IDLE);
+    Game_RequestAreaChange(1, 0, 0, FACING_DOWN_RIGHT);
+    assert(g_GameRequest == GAME_REQUEST_AREA_CHANGE && g_GameEntryAreaId == 1);
+    return 0;
+}
+"""
+
+_BLACK_SHIP_HARNESS = """\
+#include <assert.h>
+#include "overlays/area/area135/14/area135_14.h"
+
+static ScratchPad scratch;
+uptr TestAddress(unsigned long address) {
+    assert(address == SCRATCH_PAD);
+    return (uptr)&scratch;
+}
+
+Actor g_Actors[ACTOR_COUNT + PARTY_ACTOR_COUNT];
+GameAreaState g_GameArea;
+SaveData g_SaveData;
+ActorTurnRamp g_ActorTurnRamps[ACTOR_TURN_RAMP_COUNT];
+SpawnedActor g_SpawnedActors[ACTOR_SLOT_COUNT];
+u8 g_ScriptVars[4];
+u8 g_AreaDrawMode;
+u16 g_ActorFacingAngles[8];
+Actor* g_CurrentActor;
+u8 g_AreaBlackShipMarkerSpawn[16] = {[0x0B] = 3};
+static AreaDefRow marker_row = {{0, 0, 0, 0x20}};
+static AreaLoad black_ship = {.def_rows = &marker_row};
+#undef g_AreaLoads
+AreaLoad* const g_AreaLoads[AREA_COUNT] = {&black_ship};
+
+void Actor_ProjectVisible(void) {}
+void Actor_ResetMotion(void) {}
+void Actor_TurnRampClear(u8 index) { (void)index; }
+s16 Area_HeightSample(s32 x, s32 y) { (void)x; (void)y; return 0; }
+void Actor_SetOptionFlags(u8* flags) { (void)flags; }
+void SYS_ClearFlag(void* bits, u32 bit_index) { (void)bits; (void)bit_index; }
+u8 Actor_FindFreeSpawned(void) { return GAME_NONE; }
+
+int main(void) {
+    g_GameCellType = 6;
+    g_GameLastCellType = 0;
+    Area_BlackShipInit();
+    assert(g_PartyActors[3].range_54.table == (s8*)&marker_row);
+    Area_UpdateParty();
+    assert(g_PartyActors[3].draw_layer == 6);
+    return 0;
+}
+"""
+
+
+@pytest.mark.skipif(shutil.which("gcc") is None, reason="no host GCC")
+def test_actor_find_examine_record_and_callers(
+    tmp_path: Path, host_psyq_headers: Path
+) -> None:
+    run = _build_and_run_bounds(
+        tmp_path,
+        "examine-bounds",
+        _EXAMINE_HARNESS,
+        [
+            "src/engine/actor/motion/actor_route_request.c",
+            "src/engine/state/mode/game_action_requests.c",
+            "src/engine/actor/task/actor_turn_step.c",
+            "src/engine/state/mode/game_area_change.c",
+        ],
+        host_psyq_headers,
+    )
+    assert run.returncode == 0, run.stderr
+
+
+@pytest.mark.skipif(shutil.which("gcc") is None, reason="no host GCC")
+def test_black_ship_marker_placed_before_draw(
+    tmp_path: Path, host_psyq_headers: Path
+) -> None:
+    run = _build_and_run_bounds(
+        tmp_path,
+        "black-ship-bounds",
+        _BLACK_SHIP_HARNESS,
+        [
+            "src/overlays/area/area135/14/area135_14.c",
+            "src/engine/area/map/area_party_update.c",
+            "src/engine/actor/task/actor_project_for_draw.c",
+            "src/engine/actor/task/actor_spawn_party.c",
+            "src/engine/sys/boot/sys_scratchpad.c",
+        ],
+        host_psyq_headers,
+    )
+    assert run.returncode == 0, run.stderr
+
+
+_PARTY_HARNESS = r"""
+#include <assert.h>
+#include <string.h>
+#include "engine/game/00/game_00.h"
+
+GameState g_Game;
+SaveData g_SaveData;
+Actor* g_CurrentActor;
+const u8 g_CharSlot[12] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11};
+static unsigned char s_scratchpad[1024];
+__UINTPTR_TYPE__ TestAddress(unsigned long address) {
+    return (__UINTPTR_TYPE__)(s_scratchpad + (address & 0x3FFUL));
+}
+
+static s32 s_clear_calls;
+static u8 s_last_clear_slot;
+
+void Char_ClearBattleAbilityCursors(void) {}
+void Party_BattlersClearState(s32 slot) {
+    s_clear_calls++;
+    s_last_clear_slot = (u8)slot;
+}
+void Party_MemberLoadSprite(s32 id, s32 slot) {
+    (void)id;
+    (void)slot;
+}
+
+static void setup_three_member_party(void) {
+    s32 i;
+    memset((u8*)&g_Game, 0, sizeof(g_Game));
+    memset((u8*)&g_SaveData, 0, sizeof(g_SaveData));
+    s_clear_calls = 0;
+    s_last_clear_slot = 0xFF;
+
+    g_PartySize = 3;
+    g_SaveData.party.order[PARTY_ORDER_BATTLE][0] = CHAR_ID_RYU_ADULT;
+    g_SaveData.party.order[PARTY_ORDER_BATTLE][1] = CHAR_ID_NINA_ADULT;
+    g_SaveData.party.order[PARTY_ORDER_BATTLE][2] = CHAR_ID_GARR;
+
+    g_SaveData.party.order[PARTY_ORDER_FIELD][0] = CHAR_ID_GARR;
+    g_SaveData.party.order[PARTY_ORDER_FIELD][1] = CHAR_ID_RYU_ADULT;
+    g_SaveData.party.order[PARTY_ORDER_FIELD][2] = CHAR_ID_NINA_ADULT;
+
+    for (i = 0; i < 3; i++) {
+        g_Game.members[i].header.flags = PARTY_MEMBER_FLAG_OCCUPIED;
+        g_Game.members[i].chr.character_id = g_SaveData.party.order[PARTY_ORDER_FIELD][i];
+        g_Game.members[i].character_index = g_CharSlot[g_Game.members[i].chr.character_id];
+        g_Game.members[i].slot = (u8)i;
+        g_Game.members[i].sheet_row = (u16)(i * 0x50);
+        g_Game.members[i].clut_select = (u16)(i + 0x78);
+        g_Game.members[i].script_record = 42;
+    }
+    g_SaveData.party.formation = 4;
+}
+
+int main(void) {
+    memset((u8*)&g_Game, 0, sizeof(g_Game));
+    memset((u8*)&g_SaveData, 0, sizeof(g_SaveData));
+    g_PartySize = 0;
+    Party_MemberRemove(CHAR_ID_RYU_ADULT);
+    assert(g_PartySize == 0);
+    assert(s_clear_calls == 0);
+
+    setup_three_member_party();
+    g_PartySize = 4;
+    Party_MemberRemove(CHAR_ID_RYU_ADULT);
+    assert(g_PartySize == 4);
+    assert(s_clear_calls == 0);
+
+    g_PartySize = 255;
+    Party_MemberRemove(CHAR_ID_RYU_ADULT);
+    assert(g_PartySize == 255);
+    assert(s_clear_calls == 0);
+
+    setup_three_member_party();
+    Party_MemberRemove(CHAR_ID_MOMO);
+    assert(g_PartySize == 3);
+    assert(g_SaveData.party.order[PARTY_ORDER_BATTLE][0] == CHAR_ID_RYU_ADULT);
+    assert(g_SaveData.party.order[PARTY_ORDER_FIELD][0] == CHAR_ID_GARR);
+    assert(s_clear_calls == 0);
+
+    setup_three_member_party();
+    g_SaveData.party.order[PARTY_ORDER_FIELD][1] = CHAR_ID_MOMO;
+    Party_MemberRemove(CHAR_ID_RYU_ADULT);
+    assert(g_PartySize == 3);
+    assert(g_SaveData.party.order[PARTY_ORDER_BATTLE][0] == CHAR_ID_RYU_ADULT);
+    assert(g_SaveData.party.order[PARTY_ORDER_FIELD][1] == CHAR_ID_MOMO);
+    assert(s_clear_calls == 0);
+
+    Party_MemberRemove(CHAR_ID_MOMO);
+    assert(g_PartySize == 3);
+    assert(g_SaveData.party.order[PARTY_ORDER_FIELD][1] == CHAR_ID_MOMO);
+    assert(s_clear_calls == 0);
+
+    setup_three_member_party();
+    Party_MemberRemove(CHAR_ID_GARR);
+    assert(g_PartySize == 2);
+    assert(g_SaveData.party.order[PARTY_ORDER_BATTLE][0] == CHAR_ID_RYU_ADULT);
+    assert(g_SaveData.party.order[PARTY_ORDER_BATTLE][1] == CHAR_ID_NINA_ADULT);
+    assert(g_SaveData.party.order[PARTY_ORDER_BATTLE][2] == GAME_NONE);
+    assert(g_SaveData.party.order[PARTY_ORDER_FIELD][0] == CHAR_ID_RYU_ADULT);
+    assert(g_SaveData.party.order[PARTY_ORDER_FIELD][1] == CHAR_ID_NINA_ADULT);
+    assert(g_SaveData.party.order[PARTY_ORDER_FIELD][2] == GAME_NONE);
+    assert(g_Game.members[0].chr.character_id == CHAR_ID_RYU_ADULT);
+    assert(g_Game.members[0].slot == 0);
+    assert(g_Game.members[0].sheet_row == 0);
+    assert(g_Game.members[0].clut_select == 0x78);
+    assert(g_Game.members[0].script_record == GAME_NONE);
+    assert(g_Game.members[0].character_index == g_CharSlot[CHAR_ID_RYU_ADULT]);
+    assert(g_Game.members[1].chr.character_id == CHAR_ID_NINA_ADULT);
+    assert(g_Game.members[1].slot == 1);
+    assert(g_Game.members[1].sheet_row == 0x50);
+    assert(g_Game.members[1].clut_select == 0x79);
+    assert(g_Game.members[1].script_record == GAME_NONE);
+    assert(g_Game.members[2].header.flags == 0);
+    assert(s_clear_calls == 1 && s_last_clear_slot == 2);
+    assert(g_SaveData.party.formation == 0);
+
+    g_SaveData.party.formation = 2;
+    Party_MemberRemove(CHAR_ID_NINA_ADULT);
+    assert(g_PartySize == 1);
+    assert(g_SaveData.party.order[PARTY_ORDER_BATTLE][0] == CHAR_ID_RYU_ADULT);
+    assert(g_SaveData.party.order[PARTY_ORDER_FIELD][0] == CHAR_ID_RYU_ADULT);
+    assert(g_Game.members[1].header.flags == 0);
+    assert(s_clear_calls == 2 && s_last_clear_slot == 1);
+    assert(g_SaveData.party.formation == 0);
+
+    Party_MemberRemove(g_Game.members[2].chr.character_id);
+    assert(g_PartySize == 1);
+    assert(g_SaveData.party.order[PARTY_ORDER_BATTLE][0] == CHAR_ID_RYU_ADULT);
+
+    Party_MemberRemove(CHAR_ID_RYU_ADULT);
+    assert(g_PartySize == 0);
+    assert(g_SaveData.party.order[PARTY_ORDER_BATTLE][0] == GAME_NONE);
+    assert(g_SaveData.party.order[PARTY_ORDER_FIELD][0] == GAME_NONE);
+    assert(g_Game.members[0].header.flags == 0);
+    assert(s_clear_calls == 3 && s_last_clear_slot == 0);
+
+    setup_three_member_party();
+    g_SaveData.party.formation = 2;
+    Party_MemberRemove(CHAR_ID_NINA_ADULT);
+    assert(g_PartySize == 2);
+    assert(g_SaveData.party.formation == 2);
+    return 0;
+}
+"""
+
+_GATHER_HARNESS = r"""
+#include <assert.h>
+#include <stdlib.h>
+#include <string.h>
+#include "engine/game/00/game_00.h"
+
+GameState g_Game;
+SaveData g_SaveData;
+Actor* g_CurrentActor;
+static unsigned char s_scratchpad[1024];
+__UINTPTR_TYPE__ TestAddress(unsigned long address) {
+    return (__UINTPTR_TYPE__)(s_scratchpad + (address & 0x3FFUL));
+}
+
+static s32 s_battler_clear_calls;
+static s32 s_palette_clear_calls;
+static s32 s_last_pal_x;
+static s32 s_last_pal_y;
+
+void Party_BattlersClearState(s32 slot) {
+    (void)slot;
+    s_battler_clear_calls++;
+}
+u8 Area_CellClearPalette(s32 x, s32 y) {
+    s_palette_clear_calls++;
+    s_last_pal_x = x;
+    s_last_pal_y = y;
+    return 0;
+}
+
+static void reset_gather(s32 party_size) {
+    s32 i;
+    memset((u8*)&g_Game, 0, sizeof(g_Game));
+    memset((u8*)&g_SaveData, 0, sizeof(g_SaveData));
+    s_battler_clear_calls = 0;
+    s_palette_clear_calls = 0;
+    s_last_pal_x = -1;
+    s_last_pal_y = -1;
+
+    g_Game.party_size = party_size;
+    g_PartyGatherActive = 1;
+    g_PartyGatherMemberIndex = 0;
+    g_PartyGatherOriginX = 0;
+    g_PartyGatherOriginCellX = 7;
+    g_PartyGatherOriginY = 0;
+    g_PartyGatherOriginCellY = 9;
+    g_Game.walk_flags = AREA_WALK_ACCEPT_LOCK | BIT(1) | BIT(2);
+    for (i = 0; i < PARTY_SLOT_COUNT; i++) {
+        g_Game.members[i].header.flags = 0xFF;
+        g_Game.members[i].status.field.flags.unsigned_value = 0xFF;
+        g_Game.members[i].sub.sub_step = 5;
+        g_Game.members[i].pick.vars = 99;
+    }
+}
+
+int main(void) {
+    reset_gather(1);
+    Game_GatherStepFollow();
+    assert((g_Game.members[0].header.flags & 0x40) == 0);
+    assert((g_Game.members[0].status.field.flags.unsigned_value & 0x02) == 0);
+    assert(s_battler_clear_calls == 1);
+    assert(g_PartyGatherMemberIndex == 1);
+    assert(s_palette_clear_calls == 1 && s_last_pal_x == 7 && s_last_pal_y == 9);
+    assert(g_PartyGatherActive == 0);
+    assert((g_Game.walk_flags & AREA_WALK_ACCEPT_LOCK) == 0);
+
+    reset_gather(2);
+    Game_GatherStepFollow();
+    assert(g_PartyGatherMemberIndex == 1);
+    assert(s_palette_clear_calls == 0);
+    assert(g_PartyGatherActive == 1);
+
+    g_Game.members[0].pos.x.fixed = 0x20000;
+    Game_GatherStepFollow();
+    assert((g_Game.members[1].header.flags & 0x40) == 0);
+    assert(g_Game.members[1].header.mode == 2 && g_Game.members[1].header.step == 2);
+    assert(g_Game.members[1].sub.sub_step == 0 && g_Game.members[1].pick.vars == 0);
+    assert((g_Game.walk_flags & BIT(1)) == 0);
+    assert((g_Game.walk_flags & BIT(2)) != 0);
+    assert(g_PartyGatherMemberIndex == 2);
+    assert(s_palette_clear_calls == 1);
+    assert(g_PartyGatherActive == 0);
+    assert((g_Game.walk_flags & AREA_WALK_ACCEPT_LOCK) == 0);
+
+    reset_gather(3);
+    g_GameFlags = BIT(1);
+    Game_GatherStepFollow();
+    assert(g_PartyGatherMemberIndex == 1 && s_palette_clear_calls == 0);
+
+    g_Game.members[0].pos.y.fixed = 0x20000;
+    Game_GatherStepFollow();
+    assert((g_Game.members[1].header.flags & 0x40) != 0);
+    assert((g_Game.walk_flags & BIT(1)) != 0);
+    assert((g_Game.members[2].header.flags & 0x40) == 0);
+    assert(g_Game.members[2].header.mode == 2 && g_Game.members[2].header.step == 2);
+    assert((g_Game.walk_flags & BIT(2)) == 0);
+    assert(g_PartyGatherMemberIndex == 3);
+    assert(s_palette_clear_calls == 1);
+    assert(g_PartyGatherActive == 0);
+
+    reset_gather(4);
+    g_PartyGatherMemberIndex = 1;
+    g_Game.members[0].pos.x.fixed = 0x20000;
+    Game_GatherStepFollow();
+    assert((g_Game.members[1].header.flags & 0x40) == 0);
+    assert((g_Game.members[2].header.flags & 0x40) == 0);
+    assert(g_PartyGatherMemberIndex == 3);
+    assert(s_palette_clear_calls == 0);
+
+    reset_gather(3);
+    g_PartyGatherMemberIndex = 16;
+    g_Game.members[0].pos.x.fixed = 0x20000;
+    Game_GatherStepFollow();
+    assert(g_PartyGatherMemberIndex == 16);
+    assert((g_Game.members[1].header.flags & 0x40) != 0);
+
+    reset_gather(3);
+    g_PartyGatherMemberIndex = 255;
+    g_Game.members[0].pos.x.fixed = 0x20000;
+    Game_GatherStepFollow();
+    assert(g_PartyGatherMemberIndex == 255);
+    return 0;
+}
+"""
+
+
+@pytest.mark.skipif(shutil.which("gcc") is None, reason="no host GCC")
+@pytest.mark.parametrize(
+    "extra_flags",
+    [[], ["-fsanitize=undefined", "-fno-sanitize-recover=bounds,shift"]],
+)
+def test_party_and_gather_bounds_o3(
+    tmp_path: Path, host_psyq_headers: Path, extra_flags: list[str]
+) -> None:
+    o3_flags = [
+        "-O3",
+        "-fno-strict-aliasing",
+        "-Werror=stringop-overflow",
+        *extra_flags,
+    ]
+    run_party = _build_and_run_bounds(
+        tmp_path,
+        "party",
+        _PARTY_HARNESS,
+        ["src/engine/party/party/party_join.c"],
+        host_psyq_headers,
+        extra_flags=o3_flags,
+    )
+    assert run_party.returncode == 0, run_party.stdout + run_party.stderr
+    run_gather = _build_and_run_bounds(
+        tmp_path,
+        "gather",
+        _GATHER_HARNESS,
+        ["src/engine/state/battle/game_battle_start.c"],
+        host_psyq_headers,
+        extra_flags=o3_flags,
+    )
+    assert run_gather.returncode == 0, run_gather.stdout + run_gather.stderr
+
+
+_RENDER_HARNESS = """\
+#include <assert.h>
+#include "engine/game/00/game_00.h"
+
+static ScratchPad scratch;
+uptr TestAddress(unsigned long address) {
+    assert(address == SCRATCH_PAD);
+    return (uptr)&scratch;
+}
+
+static Actor actor, other;
+Actor* g_CurrentActor = &actor;
+PaletteFade g_PaletteFades[PALETTE_FADE_COUNT];
+static int calls;
+static void Start(void) { calls += 1; }
+static void Update(void) { calls += 2; }
+PORT(const) Callback g_GameFadeWhiteStepHandlers[2] = {Start, Update};
+PORT(const) Callback g_GameFadeBlackStepHandlers[2] = {Start, Update};
+
+void GFX_PaletteFreeFade(u8 slot) {
+    assert(g_PaletteFades[slot].target == PALETTE_OWNER(&actor));
+    g_PaletteFades[slot].flags = 0;
+}
+
+static void CheckFade(Callback dispatch, u8 flag) {
+    static const u8 invalid_steps[] = {2, 255};
+    unsigned int i;
+
+    SELF_SET(&actor);
+    for (i = 0; i < ARRAY_COUNT(invalid_steps); ++i) {
+        actor.header.mode = ACTOR_MODE_FADE_WHITE;
+        actor.vars[0] = ACTOR_MODE_WANDER;
+        actor.interaction_flags = flag | ACTOR_INTERACTION_PENDING;
+        actor.fade_slot = 0;
+        g_PaletteFades[0].target = PALETTE_OWNER(i == 0 ? &actor : &other);
+        g_PaletteFades[0].flags = PALETTE_FADE_ACTIVE;
+
+        calls = 0;
+        actor.vars[1] = 0;
+        dispatch();
+        actor.vars[1] = 1;
+        dispatch();
+        assert(calls == 3);
+
+        actor.vars[1] = invalid_steps[i];
+        dispatch();
+        assert(calls == 3);
+        assert(actor.header.mode == ACTOR_MODE_WANDER && actor.vars[1] == 0);
+        assert(actor.interaction_flags == ACTOR_INTERACTION_PENDING);
+        assert(g_PaletteFades[0].flags == (i == 0 ? 0 : PALETTE_FADE_ACTIVE));
+    }
+}
+
+UvRect g_MenuClutStripCells[43] = {{0, 0, 32, 240}};
+u8 g_MenuClutStripEntries[0x4C];
+u8 g_MenuClutStripPalettes[4] = {0, 1, 2, 3};
+static union { DR_MODE mode; SPRT sprite; } packet;
+u8* g_GfxPrimCursor = (u8*)&packet;
+static int modes, sprites;
+static u16 last_clut;
+
+u16 GetTPage(int tp, int abr, int x, int y) { return 0; }
+u16 GetClut(int x, int y) { return x; }
+void SetDrawMode(DR_MODE* p, int dfe, int dtd, int tpage, RECT* tw) {}
+void SetSprt(SPRT* p) {}
+void SetSemiTrans(void* p, int abe) {}
+void GFX_AddPrim(u32 layer, u32 size) {
+    assert(layer == GFX_LAYER_UI);
+    if (size == sizeof(DR_MODE)) {
+        ++modes;
+    } else {
+        assert(size == sizeof(SPRT));
+        ++sprites;
+        last_clut = packet.sprite.clut;
+    }
+}
+
+int main(int argc, char** argv) {
+    assert(argc == 2);
+    if (argv[1][0] == 'w') {
+        CheckFade(Game_FadeDispatchWhite, ACTOR_INTERACTION_FADE_WHITE);
+    } else if (argv[1][0] == 'b') {
+        CheckFade(Game_FadeDispatchBlack, ACTOR_INTERACTION_FADE_BLACK);
+    } else {
+        Menu_DrawClutStrip(0);
+        assert(modes == 1 && sprites == 10 && last_clut == 48);
+        Menu_DrawClutStrip(3);
+        assert(modes == 2 && sprites == 20 && last_clut == 96);
+        Menu_DrawClutStrip(4);
+        Menu_DrawClutStrip(255);
+        assert(modes == 4 && sprites == 20);
+    }
+    return 0;
+}
+"""
+
+
+@pytest.mark.skipif(shutil.which("gcc") is None, reason="no host GCC")
+def test_native_render_bounds(tmp_path: Path, host_psyq_headers: Path) -> None:
+    failures = []
+    for case in ("white", "black", "menu"):
+        run = _build_and_run_bounds(
+            tmp_path,
+            f"render-bounds-{case}",
+            _RENDER_HARNESS,
+            [
+                "src/engine/state/mode/game_fade.c",
+                "src/overlays/menu/start/08/menu_equip_windows.c",
+            ],
+            host_psyq_headers,
+            extra_flags=["-fsanitize=bounds", "-fno-sanitize-recover=bounds"],
+            run_args=[case],
+        )
+        if run.returncode != 0:
+            failures.append(f"{case}: {run.stderr}")
+    assert not failures, "\n".join(failures)
+
+
+_VP_PREFIX = r"""
+#include <assert.h>
+#include <stdio.h>
+#include <string.h>
+static int left, right=320, sx, sy=120, packets;
+static unsigned char scratch[2048];
+#define PSX_ADDR(addr) ((uptr)(scratch + ((addr)-0x1f800000u)))
+#define HOOK_VIEWPORT_LEFT() (left)
+#define HOOK_VIEWPORT_RIGHT() (right)
+#include "engine/slus/slus.h"
+#include "hooks/viewport.h"
+#include <inline_c.h>
+#undef gte_stsxy
+#undef gte_stsxy2
+#undef gte_stsxy3
+static void projected(void *out) {s16 xy[2];xy[0]=sx;xy[1]=sy;memcpy(out,xy,sizeof(xy));}
+#define gte_stsxy(p) projected(p)
+#define gte_stsxy2(p) projected(p)
+#define gte_stsxy3(a,b,c) (projected(a),projected(b),projected(c))
+u8 *g_GfxPrimCursor;
+u8 g_AreaDrawMode;
+u32 g_FrameCount;
+const u16 g_SpriteCellHeights[10]={0};
+const s16 g_SpriteCellCornerX[54]={0};
+const s16 g_SpriteCellCornerY[54]={0};
+const u8 g_SpriteCellPartCounts[12]={1};
+const u8 g_SpriteCellTopV[20]={0},g_SpriteCellBottomV[20]={0};
+const u8 g_SpriteCellLeftU[12]={0},g_SpriteCellRightU[12]={0},g_SpriteCellCluts[12]={0};
+void SetPolyFT4(POLY_FT4*p){p->code=0x2c;}
+void SetShadeTex(void*p,int tge){(void)p;(void)tge;}
+int GetGraphType(void){return 0;}
+s8 Area_TestCondition(s32 request){(void)request;return 1;}
+void Area_ApplyTileToQuad(u32 word,POLY_FT4 *prim,s32 mode){(void)word;(void)prim;(void)mode;}
+void GFX_AddPrim(u32 order,u32 bytes){(void)order;g_GfxPrimCursor+=bytes;++packets;}
+s16 Area_HeightSample(s32 x,s32 y){(void)x;(void)y;return 0;}
+s32 RotTransPers(SVECTOR *v,s32 *xy,s32 *depth,s32 *flag){(void)v;projected(xy);*depth=0;*flag=0;return 1125;}
+s32 RotTransPers3(SVECTOR*a,SVECTOR*b,SVECTOR*c,s32*x,s32*y,s32*z,s32*p,s32*f){(void)a;(void)b;(void)c;projected(x);projected(y);projected(z);*p=0;*f=0;return 1125;}
+s32 RotTransPers4(SVECTOR*a,SVECTOR*b,SVECTOR*c,SVECTOR*d,s32*x,s32*y,s32*z,s32*w,s32*p,s32*f){(void)d;projected(w);return RotTransPers3(a,b,c,x,y,z,p,f);}
+"""
+
+_VP_SUFFIX = r"""static int draw(int kind,int x,int y){
+ POLY_FT4 buffer[8];ScenePart parts[6];u8 object[4]={0};u8 sprite[32]={0};
+ memset((u8*)buffer,0,sizeof(buffer));memset((u8*)parts,0,sizeof(parts));parts[0].head.count=6;
+ g_GfxPrimCursor=(u8*)buffer;packets=0;sx=x;sy=y;object[3]=1;
+ sprite[8]=1;sprite[9]=1;sprite[10]=1;sprite[13]=16;sprite[15]=16;
+ if(kind==0)Area_DrawPartQuads(parts,128,128);
+ else if(kind==1)Area_DrawQuad(parts,128,128);
+ else if(kind==2)Area_DrawCellSpritePairs(object,129,128);
+ else Area_SceneDrawSprite(sprite,128,128);
+ assert(g_GfxPrimCursor == (u8*)buffer + packets * sizeof(POLY_FT4));
+ if(packets) assert(buffer[0].code == 0x2c);
+ return packets;
+}
+int main(void){
+ int kind,pad,native_pad,ws_pad,x,expected,margin;int pads[4]={99,59,80,60};
+ int capacity=PSX_ABI?1024:4096;
+ assert(VIEWPORT_CELL_CAPACITY==(DECOMP_FEATURE_WIDESCREEN?capacity:1024));
+ assert(sizeof(g_AreaCellPrims)/sizeof(g_AreaCellPrims[0])==capacity);
+ assert(sizeof(g_AreaCellPrimFreeSlots)/sizeof(g_AreaCellPrimFreeSlots[0])==capacity);
+ for(kind=0;kind<4;kind++){
+  pad=pads[kind];
+  native_pad=(DECOMP_FEATURE_WIDESCREEN&&kind<3)?(pad>0x60?pad:0x60):pad;
+  left=0;right=320;
+  for(x=-32768;x<=32767;x++){
+   expected=x>=-native_pad&&x<=320+native_pad;
+   assert((draw(kind,x,120)!=0)==expected);
+  }
+  assert(draw(kind,0,-256)==(DECOMP_FEATURE_WIDESCREEN?(kind==2?2:1):0));
+  assert(draw(kind,0,440)==(DECOMP_FEATURE_WIDESCREEN?(kind==2?2:1):0));
+  assert(draw(kind,0,-257)==0);
+  assert(draw(kind,0,441)==0);
+  left=-120;right=440;margin=120;
+  ws_pad=DECOMP_FEATURE_WIDESCREEN?((pad>0xA0?pad:0xA0)+margin/4):pad;
+  assert(draw(kind,-pad-1,120)==(DECOMP_FEATURE_WIDESCREEN?(kind==2?2:1):0));
+  assert(draw(kind,321+pad,120)==(DECOMP_FEATURE_WIDESCREEN?(kind==2?2:1):0));
+  assert(draw(kind,left-ws_pad,120)==(DECOMP_FEATURE_WIDESCREEN?(kind==2?2:1):0));
+  assert(draw(kind,right+ws_pad,120)==(DECOMP_FEATURE_WIDESCREEN?(kind==2?2:1):0));
+  assert(draw(kind,left-ws_pad-1,120)==0);assert(draw(kind,right+ws_pad+1,120)==0);
+  assert(draw(kind,0,500)==0);
+  left=-40;right=361;margin=41;
+  ws_pad=DECOMP_FEATURE_WIDESCREEN?((pad>0xA0?pad:0xA0)+margin/4):pad;
+  assert(draw(kind,left-ws_pad,120)==(DECOMP_FEATURE_WIDESCREEN?(kind==2?2:1):0));
+  assert(draw(kind,right+ws_pad,120)==(DECOMP_FEATURE_WIDESCREEN?(kind==2?2:1):0));
+  assert(draw(kind,left-ws_pad-1,120)==0);assert(draw(kind,right+ws_pad+1,120)==0);
+  printf("kind=%d retail_margin=%d margin_packet_count=%d\n",kind,pad,draw(kind,321+pad,120));
+ }
+ return 0;
+}
+"""
+
+_QUAKE_HELPERS = r"""
+#undef gte_ldv0
+#undef gte_ldv3c
+#undef gte_rtps
+#undef gte_rtpt
+#define gte_ldv0(p) ((void)(p))
+#define gte_ldv3c(p) ((void)(p))
+#define gte_rtps() ((void)0)
+#define gte_rtpt() ((void)0)
+static s32 BMagic_QuakeSampleWave(s32 x, s32 y){(void)x;(void)y;return 0;}
+"""
+
+_QUAKE_SUFFIX = r"""static int draw(int x,int y){
+ POLY_FT4 buffer[8];ScenePart parts[6];
+ memset((u8*)buffer,0,sizeof(buffer));memset((u8*)parts,0,sizeof(parts));parts[0].head.count=6;
+ g_GfxPrimCursor=(u8*)buffer;packets=0;sx=x;sy=y;
+ BMagic_QuakeDrawTile(parts,128,128);
+ assert(g_GfxPrimCursor == (u8*)buffer + packets * sizeof(POLY_FT4));
+ if(packets) assert(buffer[0].code == 0x2c);
+ return packets;
+}
+int main(void){
+ int x,expected,ws_pad;
+ left=0;right=320;
+ for(x=-32768;x<=32767;x++){
+  expected=(u16)(x+0x63)<0x207U;
+  assert((draw(x,120)!=0)==expected);
+ }
+ assert(draw(120,-256)==DECOMP_FEATURE_WIDESCREEN);
+ assert(draw(120,440)==DECOMP_FEATURE_WIDESCREEN);
+ assert(draw(120,-257)==0);
+ assert(draw(120,441)==0);
+ left=-53;right=373;
+ ws_pad=DECOMP_FEATURE_WIDESCREEN?(0xA0+53/4):99;
+ assert(draw(-120,120)==DECOMP_FEATURE_WIDESCREEN);
+ assert(draw(450,120)==DECOMP_FEATURE_WIDESCREEN);
+ assert(draw(-53-ws_pad,120)==DECOMP_FEATURE_WIDESCREEN);assert(draw(373+ws_pad,120)==DECOMP_FEATURE_WIDESCREEN);
+ assert(draw(-53-ws_pad-1,120)==0);assert(draw(373+ws_pad+1,120)==0);
+ left=-120;right=440;
+ ws_pad=DECOMP_FEATURE_WIDESCREEN?(0xA0+120/4):99;
+ assert(draw(-200,120)==DECOMP_FEATURE_WIDESCREEN);
+ assert(draw(500,120)==DECOMP_FEATURE_WIDESCREEN);
+ assert(draw(-120-ws_pad,120)==DECOMP_FEATURE_WIDESCREEN);assert(draw(440+ws_pad,120)==DECOMP_FEATURE_WIDESCREEN);
+ assert(draw(-120-ws_pad-1,120)==0);assert(draw(440+ws_pad+1,120)==0);
+ left=0;right=320;
+ assert(draw(120,500)==0);
+ return 0;
+}
+"""
+
+
+def _extract_fn(source: str, name: str) -> str:
+    start = source.index("MATCH void " + name + "(")
+    return source[start : source.index("\n}", start) + 2]
+
+
+def _run_vp_probe(
+    tmp_path: Path, name: str, text: str, sdk: Path, widescreen: int
+) -> None:
+    source = tmp_path / f"{name}.c"
+    source.write_text(text, encoding="utf-8")
+    exe = tmp_path / name
+    subprocess.run(
+        [
+            "cc",
+            "-std=gnu90",
+            "-O1",
+            "-D_LANGUAGE_C",
+            "-DLANGUAGE_C",
+            "-DTARGET_PSX=0",
+            f"-DDECOMP_FEATURE_WIDESCREEN={widescreen}",
+            "-I",
+            str(ROOT / "include"),
+            "-I",
+            str(ROOT / "src"),
+            "-isystem",
+            str(sdk),
+            str(source),
+            "-o",
+            str(exe),
+        ],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    subprocess.run([str(exe)], check=True, capture_output=True, text=True)
+
+
+@pytest.mark.parametrize("widescreen", [0, 1])
+@pytest.mark.skipif(not shutil.which("cc"), reason="requires a host C compiler")
+def test_area_part_packets(
+    tmp_path: Path, host_psyq_headers: Path, widescreen: int
+) -> None:
+    cells = (ROOT / "src/engine/area/map/area_cell_tiles.c").read_text()
+    sprites = (ROOT / "src/engine/area/map/area_draw_parts.c").read_text()
+    records = sprites[
+        sprites.index("typedef struct AreaSceneSpriteRecord {") : sprites.index(
+            "/* Draws one sprite of a scene record"
+        )
+    ]
+    functions = "\n".join(
+        _extract_fn(cells, name)
+        for name in ("Area_DrawPartQuads", "Area_DrawQuad", "Area_DrawCellSpritePairs")
+    )
+    _run_vp_probe(
+        tmp_path,
+        "parts",
+        _VP_PREFIX
+        + records
+        + functions
+        + "\n"
+        + _extract_fn(sprites, "Area_SceneDrawSprite")
+        + _VP_SUFFIX,
+        host_psyq_headers,
+        widescreen,
+    )
+
+
+@pytest.mark.parametrize("widescreen", [0, 1])
+@pytest.mark.skipif(not shutil.which("cc"), reason="requires a host C compiler")
+def test_quake_tile_packets(
+    tmp_path: Path, host_psyq_headers: Path, widescreen: int
+) -> None:
+    quake = (ROOT / "src/overlays/bmagic/magic102/03/quake.c").read_text()
+    _run_vp_probe(
+        tmp_path,
+        "quake",
+        _VP_PREFIX
+        + _QUAKE_HELPERS
+        + _extract_fn(quake, "BMagic_QuakeDrawTile")
+        + _QUAKE_SUFFIX,
+        host_psyq_headers,
+        widescreen,
+    )
+
+
+_RAW_HORIZONTAL_CULL = re.compile(
+    r"\bif\b.*(?:prim->x0|screen\[0\]|screen_x(?:\.signed_value)?|"
+    r"SPAD_SCREEN_U16\[0\]|D_1F800034\[0\])\s*\+"
+)
+_RAW_HORIZONTAL_CULL_ALLOWED = {
+    (
+        "src/overlays/area/area102/13/area102_13.c",
+        "if ((u16)(g_ScratchPad.screen[0] + 0x14) >= 0x169 || "
+        "(u16)(g_ScratchPad.screen[1] + 0x14) >= 0x169) {",
+    ),
+}
+
+
+@pytest.mark.skipif(not shutil.which("cc"), reason="requires a host C compiler")
+def test_ws_cell_packet_capacity_and_reset(tmp_path: Path) -> None:
+    src = tmp_path / "cell_packets.c"
+    src.write_text(
+        r"""
+#include <assert.h>
+#define DECOMP_FEATURE_WIDESCREEN 1
+#define TARGET_PSX 0
+#include "platform/config.h"
+#include "hooks/viewport.h"
+u32 g_AreaWsCellPackets[VIEWPORT_CELL_CAPACITY];
+u16 g_AreaWsCellPacketCount;
+int main(void) {
+    u32 i, idx;
+    assert(VIEWPORT_CELL_PACKET_CAPACITY == 4096U);
+    VIEWPORT_RESET_CELL_PACKETS();
+    assert(VIEWPORT_CELL_PACKET_COUNT == 0);
+    for (i = 0; i < 600U; ++i) {
+        VIEWPORT_EMIT_CELL_PACKET(idx, 0x10000000U + i);
+        assert(idx == i);
+    }
+    assert(VIEWPORT_CELL_PACKET_COUNT == 600U);
+    assert(VIEWPORT_CELL_PACKETS[0] == 0x10000000U);
+    assert(VIEWPORT_CELL_PACKETS[256] == 0x10000100U);
+    assert(VIEWPORT_CELL_PACKETS[599] == 0x10000257U);
+    for (i = 600U; i < VIEWPORT_CELL_CAPACITY + 10U; ++i) {
+        VIEWPORT_EMIT_CELL_PACKET(idx, 0x20000000U + i);
+    }
+    assert(VIEWPORT_CELL_PACKET_COUNT == VIEWPORT_CELL_PACKET_CAPACITY);
+    assert(VIEWPORT_CELL_PACKETS[VIEWPORT_CELL_PACKET_CAPACITY - 1] ==
+           0x20000000U + VIEWPORT_CELL_PACKET_CAPACITY - 1);
+    VIEWPORT_RESET_CELL_PACKETS();
+    assert(VIEWPORT_CELL_PACKET_COUNT == 0);
+    return 0;
+}
+""",
+        encoding="utf-8",
+    )
+    exe = tmp_path / "cell_packets"
+    subprocess.run(
+        [
+            "cc",
+            "-std=gnu90",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            f"-I{ROOT / 'include'}",
+            str(src),
+            "-o",
+            str(exe),
+        ],
+        check=True,
+    )
+    subprocess.run([str(exe)], check=True)
+
+
+def test_no_fixed_horizontal_draw_culls() -> None:
+    found = []
+    for source in sorted((ROOT / "src").rglob("*.c")):
+        relative = source.relative_to(ROOT).as_posix()
+        if (
+            "overlay_data" in source.name
+            or source.name == "data.c"
+            or "_data" in source.name
+        ):
+            continue
+        for lineno, line in enumerate(source.read_text().splitlines(), 1):
+            stripped = line.strip()
+            if stripped.startswith(("/*", "*")):
+                continue
+            if (relative, stripped) in _RAW_HORIZONTAL_CULL_ALLOWED:
+                continue
+            if _RAW_HORIZONTAL_CULL.search(stripped):
+                found.append(f"{relative}:{lineno}: {stripped}")
+    assert not found, "fixed horizontal screen bounds bypass VIEWPORT_*:\n" + "\n".join(
+        found
+    )
