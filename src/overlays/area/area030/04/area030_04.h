@@ -768,7 +768,6 @@ extern u8                  g_FishingSpeciesCatchLimits[FISHING_SPECIES_LIMIT_SPA
 extern FishingSpeciesScore g_FishingSpeciesCatchScores[FISHING_SPECIES_TOTAL_COUNT];
 /* D_801E2DF4 */
 extern s8                  g_FishingSpawnCounts[FISHING_SPAWN_COUNT_ENTRIES];
-extern ManilloStock        g_FishingShopStock[MANILLO_SHOP_COUNT];
 /* D_801E31E0 */
 extern u8                  g_FishingTechSteps[FISHING_TECH_STEP_COUNT];
 /* D_801E31E4 */
@@ -796,7 +795,7 @@ extern FishingTarget*      g_FishingLureRow;
 extern u8                  g_FishingNewRecord;
 
 /* func_800F7094 */
-s32  Fishing_ShopDrawItemIcon(s32 x, s32 y, s32 item_id, s32 category, u8 selected);
+void Fishing_ShopDrawItemIcon(s32 x, s32 y, s32 item_id, s32 category, u8 selected);
 /* func_801D0C90 */
 void Area_DoNothing(void);
 /* func_801D0CDC */
