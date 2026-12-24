@@ -72,8 +72,8 @@ SHISU overlays.
 | Fairy Village    |               274 |      0 |       0 |       4 |         3 |       0 |        0 |
 | Menu             |               725 |      0 |      38 |      26 |        24 |       0 |        0 |
 | Player character |               251 |      0 |       0 |       0 |         1 |       0 |        0 |
-| Scenario         |              1277 |      0 |      17 |       3 |         2 |       0 |        0 |
+| Scenario         |              1277 |      0 |      17 |       3 |         1 |       0 |        0 |
 | Title            |                20 |      0 |       0 |       0 |         0 |       0 |        0 |
-| Total            |             10124 |      0 |     131 |     210 |       192 |       0 |        0 |
+| Total            |             10124 |      0 |     131 |     210 |       191 |       0 |        0 |
 
 <!-- quality:end -->

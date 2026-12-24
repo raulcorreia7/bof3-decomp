@@ -141,7 +141,7 @@ MATCH static void Boss_FallDropEffect(void) {
     if (COORD_INT(SELF(PartyMember)->pos.z) <
         FAKE_CALL_WORD2(Area_HeightSample)(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed) + 0x200) {
         COORD_INT(SELF(PartyMember)->pos.z) =
-            FAKE_CALL_WORD2(Area_HeightSample)(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed) + 0x200;
+            Area_HeightSample(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed) + 0x200;
         SELF(PartyMember)->vars[2] = 0;
         SELF(PartyMember)->vars[5] = 0x40;
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_ENEMY, 0));
@@ -162,7 +162,7 @@ MATCH static void Boss_BounceDropEffect(void) {
     if (COORD_INT(SELF(PartyMember)->pos.z) >
         FAKE_CALL_WORD2(Area_HeightSample)(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed) + 0x400) {
         COORD_INT(SELF(PartyMember)->pos.z) =
-            FAKE_CALL_WORD2(Area_HeightSample)(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed) + 0x400;
+            Area_HeightSample(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed) + 0x400;
         SELF(PartyMember)->vars[2] = 0;
         SELF(PartyMember)->vars[5] = -0x40;
         SELF(PartyMember)->header.step--;
