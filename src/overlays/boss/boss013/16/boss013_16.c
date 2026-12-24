@@ -340,34 +340,31 @@ MATCH static void Boss_EndRescueBattle(void) {
     if (!(g_Battle.outcome.result & BATTLE_RESULT_VICTORY)) {
         if (!(g_Battle.boss_flags & 0x1)) {
             Battle_ShowActorEntry(2);
-            SELF_SET(Battle_FindActorEntry(2));
-            PORT(if (g_Self != NULL) {)
-            Area_SceneSelectRecord(0xF9);
-            SELF(PartyMember)->active_flags &= 0xFE;
-            if (g_Battle.boss_flags & 0x40) {
-                Script_Select(1);
-            } else {
-                Script_Begin(5, 4);
+            BOSS_WITH_ACTOR_ENTRY(2) {
+                Area_SceneSelectRecord(0xF9);
+                SELF(PartyMember)->active_flags &= 0xFE;
+                if (g_Battle.boss_flags & 0x40) {
+                    Script_Select(1);
+                } else {
+                    Script_Begin(5, 4);
+                }
+                SELF(PartyMember)->mirror = 1;
             }
-            SELF(PartyMember)->mirror = 1;
-            PORT(})
         }
         Battle_ShowActorEntry(1);
-        SELF_SET(Battle_FindActorEntry(1));
-        PORT(if (g_Self != NULL) {)
-        Area_SceneSelectRecord(0xEF);
-        Script_Select(0);
-        SELF(PartyMember)->script_pc   = g_BattleEnemyBattlers[1].script_pc;
-        SELF(PartyMember)->frame_cells = g_BattleEnemyBattlers[1].frame_cells;
-        PORT(})
+        BOSS_WITH_ACTOR_ENTRY(1) {
+            Area_SceneSelectRecord(0xEF);
+            Script_Select(0);
+            SELF(PartyMember)->script_pc   = g_BattleEnemyBattlers[1].script_pc;
+            SELF(PartyMember)->frame_cells = g_BattleEnemyBattlers[1].frame_cells;
+        }
         Battle_ShowActorEntry(0);
-        SELF_SET(Battle_FindActorEntry(0));
-        PORT(if (g_Self != NULL) {)
-        Area_SceneSelectRecord(0xEE);
-        Script_Select(0);
-        SELF(PartyMember)->script_pc   = g_BattleEnemyBattlers[0].script_pc;
-        SELF(PartyMember)->frame_cells = g_BattleEnemyBattlers[0].frame_cells;
-        PORT(})
+        BOSS_WITH_ACTOR_ENTRY(0) {
+            Area_SceneSelectRecord(0xEE);
+            Script_Select(0);
+            SELF(PartyMember)->script_pc   = g_BattleEnemyBattlers[0].script_pc;
+            SELF(PartyMember)->frame_cells = g_BattleEnemyBattlers[0].frame_cells;
+        }
     }
     Scene_RunScenario(1);
     g_Game.members[1].header.flags |= 0x40;

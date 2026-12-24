@@ -41,12 +41,12 @@ MATCH static void Boss_EndFleeAnim(void) {
 
     Script_AnimStepOnce();
     index = (u8)Battle_FindActorByEntry(0);
-    PORT(if (index >= ACTOR_COUNT + PARTY_ACTOR_COUNT) {
+    Seam_GuardIndexAction(index, ACTOR_COUNT + PARTY_ACTOR_COUNT, {
         Battle_ClearSlotPending(SELF(Actor)->vars[2]);
         g_Battle.outcome.result |= BATTLE_RESULT_VICTORY;
         Battle_ClearActor();
         return;
-    })
+    });
     record = &g_Actors[index].interaction_flags;
     if (!Actor_DispatchMovement(record, 0, -0xE, 0x40, -0x400, 0xFF, 0)) {
         Battle_ClearSlotPending(SELF(Actor)->vars[2]);

@@ -160,19 +160,18 @@ MATCH static void Boss_EndMinerForemanBattle(void) {
     }
     Battle_ShowActorEntry(4);
     Battle_CopyActorEntry(4, (PartyMember*)g_BattleEnemyBattlers, 1);
-    SELF_SET(Battle_FindActorEntry(4));
-    PORT(if (g_Self != NULL) {)
-    Area_SceneSelectRecord(0x5F);
-    SELF(PartyMember)->scale_flag = 0;
-    SELF(PartyMember)->mirror     = 1;
-    Script_Select(1);
-    SELF(PartyMember)->script_pc   = g_BattleEnemyBattlers[0].script_pc;
-    SELF(PartyMember)->frame_cells = g_BattleEnemyBattlers[0].frame_cells;
-    PORT(})
+    BOSS_WITH_ACTOR_ENTRY(4) {
+        Area_SceneSelectRecord(0x5F);
+        SELF(PartyMember)->scale_flag = 0;
+        SELF(PartyMember)->mirror     = 1;
+        Script_Select(1);
+        SELF(PartyMember)->script_pc   = g_BattleEnemyBattlers[0].script_pc;
+        SELF(PartyMember)->frame_cells = g_BattleEnemyBattlers[0].frame_cells;
+    }
     Battle_ShowActorEntry(5);
     Battle_CopyActorEntry(5, (PartyMember*)&g_BattleEnemyBattlers[1], 1);
     SELF_SET(Battle_FindActorEntry(5));
-    PORT(if (g_Self == NULL) return;)
+    Seam_GuardNullVoid(g_Self);
     Area_SceneSelectRecord(0x5F);
     SELF(PartyMember)->scale_flag = 0;
     SELF(PartyMember)->mirror     = 1;

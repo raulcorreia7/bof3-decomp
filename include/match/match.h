@@ -60,6 +60,7 @@
   /* Code-path seams: FAKE(x) expands only when MATCHING=1; PORT(x) expands only when MATCHING=0. */
   #define FAKE(x) x
   #define PORT(x)
+  #define PORT_WHEN(cond)
 
   /* Parameter list omitted in matching builds so GCC 2.7.2 passes narrow arguments unnarrowed. */
   #define FAKE_OMIT_PROTO(params)                     ()
@@ -83,6 +84,7 @@
   #define FAKE_ORDER_FENCE() ((void)0)
   #define FAKE(x)
   #define PORT(x)                                     x
+  #define PORT_WHEN(cond)                             if (cond)
 
   #define FAKE_OMIT_PROTO(params)                     params
 

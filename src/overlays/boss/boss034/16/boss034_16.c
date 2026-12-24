@@ -242,7 +242,7 @@ MATCH static void Boss_ChooseMikbaEnding(void) {
 MATCH static void Boss_EndMikbaBattle(void) {
     Battle_ShowActorEntry(0);
     SELF_SET(Battle_FindActorEntry(0));
-    PORT(if (g_Self == NULL) return;)
+    Seam_GuardNullVoid(g_Self);
     Area_SceneSelectRecord(0x1C1);
     Script_Select(8);
     SELF(PartyMember)->mirror      = 1;

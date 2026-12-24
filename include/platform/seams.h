@@ -90,7 +90,11 @@
       ((void)0)
   #define Seam_GuardPartyRemove(party_size, slot_count, field_order, char_id)         ((void)0)
   #define Seam_GuardNullVoid(ptr)                                                     ((void)0)
+  #define Seam_GuardNullAction(ptr, action)                                           ((void)0)
   #define Seam_GuardIndexVoid(idx, limit)                                             ((void)0)
+  #define Seam_GuardIndexRet(idx, limit, ret)                                         ((void)0)
+  #define Seam_GuardIndexAction(idx, limit, action)                                   ((void)0)
+  #define Seam_GuardTableDivisor(table, idx, limit, on_invalid)                       ((void)0)
   #define Seam_GuardHeightSampleEdge(x, y, whole_x, whole_y, width, height)           ((void)0)
   #define Seam_GuardHeightGetEdge(x, y, whole_x, whole_y, width, height, flags_bytes) ((void)0)
   #define Seam_GuardDirCopyAndNext(dst, src, idx, limit, max_length, size_out, size_in) \
@@ -507,11 +511,39 @@ SEAM_HELPER static inline void Seam_CopyCardDirEntry(char* dst, const char* src,
           }                       \
       } while (0)
 
+  #define Seam_GuardNullAction(ptr, action) \
+      do {                                  \
+          if ((ptr) == NULL) {              \
+              action;                       \
+          }                                 \
+      } while (0)
+
   #define Seam_GuardIndexVoid(idx, limit)   \
       do {                                  \
           if ((u32)(idx) >= (u32)(limit)) { \
               return;                       \
           }                                 \
+      } while (0)
+
+  #define Seam_GuardIndexRet(idx, limit, ret) \
+      do {                                    \
+          if ((u32)(idx) >= (u32)(limit)) {   \
+              return (ret);                   \
+          }                                   \
+      } while (0)
+
+  #define Seam_GuardIndexAction(idx, limit, action) \
+      do {                                          \
+          if ((u32)(idx) >= (u32)(limit)) {         \
+              action;                               \
+          }                                         \
+      } while (0)
+
+  #define Seam_GuardTableDivisor(table, idx, limit, on_invalid)    \
+      do {                                                         \
+          if ((u32)(idx) >= (u32)(limit) || (table)[(idx)] == 0) { \
+              on_invalid;                                          \
+          }                                                        \
       } while (0)
 
   #define Seam_GuardHeightSampleEdge(x, y, whole_x, whole_y, width, height)                  \

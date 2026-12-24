@@ -33,8 +33,8 @@ MATCH void Boss_SpawnDropEffect(void) {
         Battle_PlayEnemySE(*g_BattleCurrentEnemy->sound_ids);
     }
     if (Battle_IsEnemyBlocked() != 0) {
-        index                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_BOSS, 2) & BYTE_MASK;
-        PORT(if (index == GAME_NONE) return;)
+        index = Battle_AllocEffect(BATTLE_EFFECT_MODE_BOSS, 2) & BYTE_MASK;
+        Seam_GuardIndexVoid(index, BATTLE_EFFECT_COUNT);
         g_BattleEffects[index].header.mode  = 0;
         g_BattleEffects[index].target.party = SELF(PartyMember);
         SELF(Actor)->header.step += 1;
@@ -120,16 +120,16 @@ MATCH static void Boss_InitDropEffect(void) {
     SELF(PartyMember)->draw_layer   = 2;
     Area_SceneSelectRecord(0x15C);
     Script_Select(4);
-    party                              = SELF(PartyMember);
-    battler                            = g_BattleEffectBattler;
-    COORD_INT(party->pos.x)            = COORD_INT(battler->pos.x) + 7;
-    party->pos.y.fixed                 = battler->pos.y.fixed;
-    COORD_INT(party->pos.z)            = COORD_INT(battler->pos.z) + 0x1000;
-    party->vars[5]                     = -0x20;
-    party->vars[2]                     = 0;
-    party->arg.count                   = 6;
-    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_BOSS, 2) & BYTE_MASK;
-    PORT(if (slot == GAME_NONE) return;)
+    party                   = SELF(PartyMember);
+    battler                 = g_BattleEffectBattler;
+    COORD_INT(party->pos.x) = COORD_INT(battler->pos.x) + 7;
+    party->pos.y.fixed      = battler->pos.y.fixed;
+    COORD_INT(party->pos.z) = COORD_INT(battler->pos.z) + 0x1000;
+    party->vars[5]          = -0x20;
+    party->vars[2]          = 0;
+    party->arg.count        = 6;
+    slot                    = Battle_AllocEffect(BATTLE_EFFECT_MODE_BOSS, 2) & BYTE_MASK;
+    Seam_GuardIndexVoid(slot, BATTLE_EFFECT_COUNT);
     g_BattleEffects[slot].header.mode  = 1;
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     SELF(PartyMember)->header.step += 1;
