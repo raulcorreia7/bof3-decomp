@@ -244,8 +244,8 @@ MATCH bool Area_StepActorWalk(s32 ease_in, s32 distance) {
     s32    reached_x;
     s32    reached_y;
 
-    work                          = SELF(Actor);
-    route_index                   = work->direction & 0x7;
+    work        = SELF(Actor);
+    route_index = work->direction & 0x7;
     Seam_ReturnValueIfOutOfBounds(g_CurrentActor->move_mode, ROUTE_SPEED_SCALE_COUNT, 0);
     step_x                        = g_FacingOffsets[route_index].x * g_RouteSpeedScale[g_CurrentActor->move_mode];
     step_y                        = g_FacingOffsets[route_index].y * g_RouteSpeedScale[g_CurrentActor->move_mode];

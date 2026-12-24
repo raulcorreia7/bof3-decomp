@@ -110,7 +110,7 @@ MATCH bool Camera_StepAngle(s16 degrees, s8 duration) {
     remaining = &g_CameraAngleStepFrames;
     Seam_ReturnValueIfOutOfBounds(g_ScrollActor.script_state.move_mode, ROUTE_SPEED_SCALE_COUNT,
                                   g_CameraAngleStepFrames != 0);
-    speed     = g_RouteSpeedScale[g_ScrollActor.script_state.move_mode];
+    speed = g_RouteSpeedScale[g_ScrollActor.script_state.move_mode];
     if (*remaining == 0) {
         if (speed != 0) {
             if ((g_ScrollActor.base.direction != 2) && (g_ScrollActor.base.direction != 6)) {
@@ -121,7 +121,7 @@ MATCH bool Camera_StepAngle(s16 degrees, s8 duration) {
                 g_AreaCamera.angle.vz = DEG(degrees);
                 return g_CameraAngleStepFrames != 0;
             });
-            frames                  = duration * (128 / scale);
+            frames = duration * (128 / scale);
             Seam_OnZeroDivisor(frames, {
                 g_AreaCamera.angle.vz = DEG(degrees);
                 return g_CameraAngleStepFrames != 0;
