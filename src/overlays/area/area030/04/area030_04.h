@@ -768,7 +768,6 @@ extern u8                  g_FishingSpeciesCatchLimits[FISHING_SPECIES_LIMIT_SPA
 extern FishingSpeciesScore g_FishingSpeciesCatchScores[FISHING_SPECIES_TOTAL_COUNT];
 /* D_801E2DF4 */
 extern s8                  g_FishingSpawnCounts[FISHING_SPAWN_COUNT_ENTRIES];
-extern ManilloStock        g_FishingShopStock[MANILLO_SHOP_COUNT];
 /* D_801E31E0 */
 extern u8                  g_FishingTechSteps[FISHING_TECH_STEP_COUNT];
 /* D_801E31E4 */

@@ -48,8 +48,6 @@ ASSERT_SIZE(FishingShopOverlayHeader, 0xc);
 /* Data, in address order. */
 /* D_800F5000 */
 extern const FishingShopOverlayHeader g_FishingShopHeader;
-/* The trade ids each pond offers, by g_GameEntryFacing, GAME_NONE after the last; the area image owns them. */
-extern ManilloStock                   g_FishingShopStock[MANILLO_SHOP_COUNT];
 
 /* func_800F7094 */
 void Fishing_ShopDrawItemIcon(s32 x, s32 y, s32 item_id, s32 category, u8 selected);
