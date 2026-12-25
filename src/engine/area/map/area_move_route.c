@@ -62,13 +62,13 @@ MATCH void Area_MoveActorRoute(ScriptState* sub, s32 route) {
 
     masked = route & BYTE_MASK;
     slot   = route & BYTE_MASK;
-    rate   = g_RouteSpeedScale[sub->move_mode];
+    rate   = Seam_ReadU8(g_RouteSpeedScale, ROUTE_SPEED_SCALE_COUNT, sub->move_mode, 0);
     if ((masked == 2) || (masked == 6)) {
         SELF(Actor)->timer = 32;
     } else {
         SELF(Actor)->timer = 16;
     }
-    SELF(Actor)->timer = (SELF(Actor)->timer / (rate & BYTE_MASK));
+    SELF(Actor)->timer = Seam_SafeDiv(SELF(Actor)->timer, rate & BYTE_MASK);
     SELF(Actor)->vel.x = g_FacingOffsets[slot].x * rate;
     high               = g_FacingOffsets[slot].y * rate;
     SELF(Actor)->vel.y = high;
@@ -79,7 +79,7 @@ MATCH void Area_MoveActorRoute(ScriptState* sub, s32 route) {
         if (g_ScratchPad.cells.bytes[0] != 0) {
             result = Area_HeightSample(pos_x, pos_y);
         }
-        SELF(Actor)->vel.z = (result - COORD_INT(SELF(Actor)->pos.z)) / SELF(Actor)->timer;
+        SELF(Actor)->vel.z = Seam_SafeDiv(result - COORD_INT(SELF(Actor)->pos.z), SELF(Actor)->timer);
     }
     SELF(Actor)->header.flags |= ACTOR_FLAG_STEP_MOVE;
 }

@@ -88,6 +88,7 @@ MATCH void Actor_PaletteFadesApply(void) {
     for (i = 0; i < PALETTE_FADE_COUNT; i++) {
         fade = &g_PaletteFades[i];
         if (fade->flags & PALETTE_FADE_ACTIVE) {
+            Seam_OnZeroEntry(s_PaletteFadeDivisors, fade->table_index, ARRAY_COUNT(s_PaletteFadeDivisors), continue);
             divisor   = s_PaletteFadeDivisors[fade->table_index];
             src_bank  = fade->saved_byte / divisor;
             src_cell  = fade->saved_byte % divisor;

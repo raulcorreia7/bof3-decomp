@@ -1342,7 +1342,7 @@ MATCH u8 Battle_FlagPreemptiveTurns(void) {
     }
 
     if (total != 0u) {
-        total = total / count;
+        total = Seam_SafeDivU32(total, count);
     }
 
     count = 0u;
@@ -1377,7 +1377,7 @@ MATCH u8 Battle_FlagPreemptiveTurns(void) {
     }
 
     if (total != 0u) {
-        total = total / count;
+        total = Seam_SafeDivU32(total, count);
     }
 
     index = 3u;
@@ -2203,6 +2203,7 @@ MATCH void Battle_CancelTurn(u8 battler_index) {
 
 /* func_801DD26C */
 MATCH void Battle_InsertTurnFirst(s8 battler) {
+    Seam_ReturnIfOutOfBounds(g_Battle.turn_cursor - 1u, BATTLE_TURN_SLOT_COUNT);
     g_Battle.turn_order[--g_Battle.turn_cursor] = battler;
 }
 
@@ -2641,6 +2642,7 @@ MATCH void Battle_RestoreQueuedItem(u32 battler_index) {
     body:
         battler = g_Battle.turn_order[index & BYTE_MASK];
         if (battler == (battler_index & BYTE_MASK)) {
+            Seam_ReturnIfOutOfBounds(battler, BATTLE_PARTY_CHARACTERS_COUNT);
             if (g_Game.members[battler].u.turn.command.type != BATTLE_COMMAND_ITEM) {
                 return;
             }
@@ -2702,14 +2704,14 @@ MATCH s16 Battle_ScaleRate(s32 base, s32 percent) {
 MATCH void Battle_SetSlotPending(u32 slot) {
     u16* pending_bits = &g_Battle.pending_slot_flags;
 
-    *pending_bits |= BIT(slot);
+    *pending_bits |= BIT(Seam_SafeShiftCount(slot));
 }
 
 /* func_801DE1B0 */
 MATCH void Battle_ClearSlotPending(u32 slot) {
     u16* pending_bits = &g_Battle.pending_slot_flags;
 
-    *pending_bits &= ~(1u << slot);
+    *pending_bits &= ~(1u << Seam_SafeShiftCount(slot));
 }
 
 /* Arms a queued action for every live battler: copies the battler's work

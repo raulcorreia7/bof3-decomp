@@ -5,7 +5,7 @@ name: ci
 
 on:
   pull_request:
-    types: [labeled]
+    types: [labeled, synchronize, reopened]
   workflow_dispatch:
   workflow_call:
 

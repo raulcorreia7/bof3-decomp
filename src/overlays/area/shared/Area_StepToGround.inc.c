@@ -11,6 +11,6 @@
     ground                        = Area_HeightSample(x, y);                               \
     work                          = SELF(Actor);                                           \
     floor_height                  = COORD_INT(work->pos.z) - 224;                          \
-    work->vel.z                   = (ground - floor_height) / work->timer;                 \
+    work->vel.z                   = Seam_SafeDiv(ground - floor_height, work->timer);      \
     g_ActorTurnRamps[0].frames_xy = work->timer;                                           \
     g_ActorTurnRamps[0].delta.x   = 64;

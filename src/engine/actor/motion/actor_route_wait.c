@@ -44,7 +44,7 @@ MATCH void Actor_TryStepAside(Actor* entity) {
     entity->roll_90 = 0;
     if (mode != 0 && SELF(Actor)->header.mode != ACTOR_MODE_REQUEST_SCRIPT &&
         SELF(Actor)->header.mode != ACTOR_MODE_ROUTE && SELF(Actor)->vars[0] != ACTOR_MODE_ROUTE) {
-        Actor_PaceFree(entity, g_RouteSpeedScale[mode], 2);
+        Actor_PaceFree(entity, Seam_ReadU8(g_RouteSpeedScale, ROUTE_SPEED_SCALE_COUNT, mode, 0), 2);
         saved = SELF(Actor)->direction;
         for (i = 0; i < 4; i++) {
             SELF(Actor)->direction = s_EntityRouteIndices[g_Game.members[0].facing & 0x7][i];

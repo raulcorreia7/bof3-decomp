@@ -221,12 +221,8 @@ MATCH void Script_AnimStageStep(void) {
     u8     selected;
 
     first_work = SELF(Actor);
-#ifdef AVOID_UB
-    /* Retail runs Script_AnimStepLoop on g_Game.indicator (D_8014626C), which has no sprite script; on PS1 reading address 0 is harmless. */
-    if (first_work->script == NULL || first_work->range_54.table == NULL) {
-        return;
-    }
-#endif
+    Seam_ReturnIfNull(first_work->script);
+    Seam_ReturnIfNull(first_work->range_54.table);
     first_work->anim_delay    = *(u8*)(first_work->script + first_work->script_pc);
     current_work              = SELF(Actor);
     index                     = current_work->script_pc;

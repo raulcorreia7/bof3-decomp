@@ -236,14 +236,14 @@ MATCH static u8 Battle_OtherEventsTriggered(s32 skip_index, s32 enemy_slot) {
 
 /* func_8009C868 */
 MATCH static u8 Battle_EnemyEventTriggered(volatile EnemyBattler* enemy, s32 bit_index) {
-    return ((enemy->triggered_events >> bit_index) & 0x1U);
+    return ((enemy->triggered_events >> Seam_SafeShiftCount(bit_index)) & 0x1U);
 }
 
 /* func_8009C87C */
 MATCH static void Battle_SetEnemyEventTriggered(EnemyBattler* enemy, s32 bit, u8 set) {
     u8 mask;
 
-    mask = BIT(bit);
+    mask = BIT(Seam_SafeShiftCount(bit));
     if (set != 0) {
         enemy->triggered_events |= mask;
     } else {

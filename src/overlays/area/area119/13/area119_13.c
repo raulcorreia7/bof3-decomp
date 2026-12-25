@@ -543,7 +543,7 @@ MATCH static void Area_HugeSlugDrawColumn(s32 steps) {
         spread   = step / 16 + 4 + ((i < 4) ? i * steps / 2 : steps * 2);
         band     = ((7 - i) * 8 + (7 - phase)) << 17;
         shade    = 8 - steps;
-        shade    = band / shade;
+        shade    = Seam_SafeDiv(band, shade);
         prim->x0 = prim->x2 = (u16)g_ScratchPad.screen[0] - spread;
         prim->x1 = prim->x3 = (u16)g_ScratchPad.screen[0] + spread;
         prim->y0 = prim->y1 = (u16)g_ScratchPad.screen[1] - spread;

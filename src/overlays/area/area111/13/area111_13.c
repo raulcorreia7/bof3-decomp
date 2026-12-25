@@ -279,7 +279,7 @@ MATCH void Area_RelayPlatformSetMemberBit(void) {
     Actor* state;
 
     state           = SELF(Actor);
-    g_ScriptVars[3] = 0x10 << (u32)state->args[0];
+    g_ScriptVars[3] = 0x10 << Seam_SafeShiftCount(state->args[0]);
 }
 
 /* func_801F3790 */

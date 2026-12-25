@@ -1,4 +1,5 @@
 #include "engine/game/00/game_00.h"
+#include "platform/seams.h"
 
 /* Sums the heights of the live candidate cells and the queued entries, then centres and installs the battle camera matrix. */
 /* func_801C7244 */
@@ -41,7 +42,7 @@ MATCH void Camera_SetEncounter(s32 mode) {
         index += 1;
     }
     rot                      = &g_AreaCamera.angle;
-    g_EncounterAverageHeight = ((g_EncounterAverageHeight / count) >> 5) << 5;
+    g_EncounterAverageHeight = (Seam_SafeDiv(g_EncounterAverageHeight, count) >> 5) << 5;
     RotMatrix(rot, &matrix);
     offset_x = g_CameraEncounterOffsets[mode_index & BYTE_MASK].vx;
     offset_y = g_CameraEncounterOffsets[mode_index & BYTE_MASK].vy;
