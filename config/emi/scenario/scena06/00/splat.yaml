@@ -34,5 +34,4 @@ segments:
       - [0x6138, c, scenario_triggers]
       - [0x77BC, .data, overlay_data_1]
       - [0x77E4, .data, rhapala_dock]
-      - [0x782C, .data, overlay_data_2]
   - [0x78F4]
