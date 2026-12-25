@@ -117,6 +117,7 @@
   #define Seam_ReturnIfOutOfBounds(idx, limit)                                ((void)0)
   #define Seam_ReturnValueIfOutOfBounds(idx, limit, ret)                      ((void)0)
   #define Seam_OnOutOfBounds(idx, limit, action)                              ((void)0)
+  #define Seam_BreakIfOutOfBounds(idx, limit)                                 ((void)0)
   #define Seam_OnZeroSpeedScale(scales, idx, limit, on_invalid)               ((void)0)
   #define Seam_OnZeroScrollSpeed(entry, scales, limit, on_invalid)            ((void)0)
   #define Seam_OnZeroEntry(values, index, limit, on_invalid)                  ((void)0)
@@ -747,6 +748,12 @@ SEAM_HELPER static inline void Seam_CopyCardDirEntry(char* dst, const char* src,
               action;                            \
           }                                      \
       } while (0)
+
+  #define Seam_BreakIfOutOfBounds(idx, limit) \
+      if (!Seam_InBounds((idx), (limit))) {   \
+          break;                              \
+      } else                                  \
+          (void)0
 
   #define Seam_OnZeroSpeedScale(scales, idx, limit, on_invalid)         \
       do {                                                              \

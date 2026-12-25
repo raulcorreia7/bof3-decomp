@@ -717,11 +717,11 @@ SEAM_HELPER static inline u16 DecompWs_ActorSortRowKey(s32 row) {
       } while (0)
 
   #define VIEWPORT_WORLDMAP_CLOUD_RANGE(range) ((range) + (VIEWPORT_MAX_MARGIN() + 15) / 16)
-  #define VIEWPORT_WORLDMAP_CLOUD_SUBMIT(depth, flag, layer, size) \
-      do {                                                         \
+  #define VIEWPORT_WORLDMAP_CLOUD_SUBMIT(depth, flag, layer, size)  \
+      do {                                                          \
           if ((depth) > 0 && (((u32)(flag) & 0x80020000u) == 0u)) { \
-              GFX_AddPrim((layer), (size));                        \
-          }                                                        \
+              GFX_AddPrim((layer), (size));                         \
+          }                                                         \
       } while (0)
 
   #define VIEWPORT_DISPATCH_UI_PANEL(fn)                                                                           \
