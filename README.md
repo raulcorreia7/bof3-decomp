@@ -81,6 +81,20 @@ The [documentation index](docs/README.md) lists every page. The ones most reader
 - [Mod hooks](docs/mod-hooks.md): host value and lifecycle hook seams.
 - [Layout](docs/layout.md): where do source, headers, and symbols live?
 
+## Provenance
+
+This decompilation started over from a clean slate and contains no code from `loopyd`. Earlier work
+by `loopyd` prior to that restart was limited in scope, consisting mainly of an EMI extractor
+(`emi-ex`) alongside early code that required continuous cleanup and removal rather than being
+carried forward.
+
+Separately, [loopyd/bof3-decompilation](https://github.com/loopyd/bof3-decompilation) is an
+unauthorized external project published from a snapshot of private `rebof3-simple` work (its
+earliest 324 commits from April to July 2026 are authored by `raulcorreia7`) without permission. A
+pull request to remove that private infrastructure
+([loopyd/bof3-decompilation#2](https://github.com/loopyd/bof3-decompilation/pull/2)) was closed
+without being merged. That repository is unaffiliated with this project.
+
 ## License
 
 [CC0 1.0](LICENSE) for contributor-written code, to the extent contributors own the rights. *Breath
