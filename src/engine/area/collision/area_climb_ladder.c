@@ -1,5 +1,18 @@
 /* The climb mount and dismount steps of the ladder climb. */
 #include "engine/game/00/game_00.h"
+
+/* func_801B3260 */
+MATCH void Area_Climb(void) {
+    Callback handler = g_AreaClimbStepHandlers[SELF(Actor)->header.step];
+    handler();
+}
+
+/* func_801B32A4 */
+MATCH void Area_GrabLadder(void) {
+    Area_ClimbStartGrab();
+    SELF(Actor)->header.step = 2;
+}
+
 #include "shared/etc.h"
 
 /* func_801B32D0 */

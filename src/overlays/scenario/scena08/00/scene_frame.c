@@ -4,6 +4,51 @@
 #include "scena08_00.h"
 #include "menu/save_data.h"
 
+/* D_801FE894 */
+PORT(const)
+Callback g_SceneEntityDispatch[SCENE_ENTITY_DISPATCH_COUNT] ALIGNED(4) = {
+    (Callback)Scene_BillboardEmitterInit, (Callback)Scene_BillboardEmitterRun, (Callback)Scene_BillboardEmitterEnd};
+/* D_801FE8A0 */
+PORT(const)
+Callback g_SceneActorModeHandlers[SCENE_ACTOR_MODE_HANDLER_COUNT] ALIGNED(4) = {
+    (Callback)Scene_SparkleStart,       (Callback)Scene_SparkleGrow,
+    (Callback)Scene_SparkleWait,        (Callback)Scene_SparkleShrink,
+    (Callback)Scene_SparkleRingTighten, (Callback)Scene_SparkleRingGrow,
+    (Callback)Scene_SmallSparkleStart,  (Callback)Scene_SmallSparkleGrow,
+    (Callback)Scene_SmallSparkleWait,   (Callback)Scene_SmallSparkleRingTighten,
+    (Callback)Scene_StartRippleDisc,    (Callback)Scene_SparkleRingShrink};
+/* D_801FE8D0 */
+Callback g_SceneBillboardModes[SCENA08_BILLBOARD_MODES_COUNT] ALIGNED(4) = {(Callback)Scene_RunActorStep,
+                                                                            (Callback)Scene_StepSweepTrail};
+/* D_801FE8D8 */
+PORT(const)
+Callback g_SceneActorStepHandlers[SCENE_ACTOR_STEP_HANDLER_COUNT] ALIGNED(4) = {
+    (Callback)Scene_SparkEmitterInit, (Callback)Scene_SparkEmitterRun, (Callback)Scene_SparkEmitterEnd};
+/* D_801FE8E4 */
+Callback g_SceneSweepTrailSteps[SCENA08_SWEEP_TRAIL_STEPS_COUNT] ALIGNED(4) = {
+    (Callback)Scene_StartTrailSweep,   (Callback)Scene_AdvanceTrailSweep, (Callback)Scene_ResetTrailSweep,
+    (Callback)Scene_RetractTrailSweep, (Callback)Scene_HoldTrailSweep,    (Callback)Scene_FadeTrailSweep};
+void (*g_SceneAdultSparkSteps[SCENA08_ADULT_SPARK_STEPS_COUNT])(FallingSpark* spark)
+    ALIGNED(4) = {(void (*)(FallingSpark* spark))Scene_SparkStepGlow, (void (*)(FallingSpark* spark))Actor_Wait,
+                  (void (*)(FallingSpark* spark))Scene_SparkStepFly};
+/* D_801FE908 */
+Callback g_SceneVignetteModes[SCENA08_VIGNETTE_MODES_COUNT] ALIGNED(4)      = {(Callback)Scene_HoldMineVignette,
+                                                                               (Callback)Scene_ClearActor};
+/* D_801FE910 */
+Callback g_SceneShadowLeapModes[SCENA08_SHADOW_LEAP_MODES_COUNT] ALIGNED(4) = {
+    (Callback)Scene_WaitShadowLeap,  (Callback)Scene_StartShadowArc,  (Callback)Scene_StepShadowWest,
+    (Callback)Scene_StepShadowSouth, (Callback)Scene_StartShadowExit, (Callback)Scene_StepShadowExit,
+    (Callback)Scene_StartFarmShadow, (Callback)Scene_StepFarmShadow,  (Callback)Scene_StartMikbaShadow,
+    (Callback)Scene_StepMikbaShadow};
+/* D_801FE938 */
+Callback g_SceneSlashLineModes[SCENA08_SLASH_LINE_MODES_COUNT] ALIGNED(4) = {
+    (Callback)Scene_InitSlashLine,        (Callback)Scene_SweepSlashLine, (Callback)Scene_CloseSlashLine,
+    (Callback)Scene_StepAdvanceActorMode, (Callback)Scene_EndSlashLine,   (Callback)Scene_ClearSlashLine};
+/* D_801FE950 */
+ScenarioHandlers g_Scenario08Handlers ALIGNED(4) = {
+    Scene_RunFrame, Scene_DispatchActor, Scene_CheckAdultStep, Scene_CheckAdultArrive, NULL,
+};
+
 #include "overlays/scenario/shared/Scene_DispatchEntity.inc.c"
 
 static void Scene_BillboardSpawn(void);
@@ -1415,3 +1460,55 @@ const u8 D_801F6C38[SCENE_RODATA_FILL_BYTES] = {0x00, 0x00, 0x00, 0x00};
 /* D_801FE964 */
 PORT(const)
 Callback g_SceneFrameHandlers[SCENE_FRAME_HANDLER_COUNT] = {Scene_ModeStart, Scene_ModeEnterArea, Scene_ModeRun};
+
+/* D_801FE970 */
+PORT(const)
+Callback g_SceneStateHandlers[SCENE_STATE_HANDLER_COUNT] ALIGNED(4) = {
+    (Callback)Scene_ModeIdle,      (Callback)Scene_RunAdultAwakening, (Callback)Scene_EnterDaunaMine,
+    (Callback)Scene_RunMineDragon, (Callback)Scene_RunMineWages,      (Callback)Scene_RunMineDeparture,
+    (Callback)Scene_OgreRoadRun,   (Callback)Scene_RunMcNeilRest,     (Callback)Scene_RunHouseMemory,
+    (Callback)Scene_RunManorVisit, (Callback)Scene_RunSynCity,        (Callback)Scene_RunMikbaFight};
+/* D_801FE9A0 */
+u8 g_SceneReunionRecords[SCENA08_REUNION_RECORDS_COUNT] ALIGNED(4) = {
+    0x61, 0x02, 0x03, 0x03, 0x00, 0x2F, 0x05, 0x20, 0x04, 0x02, 0x00, 0x48, 0x00, 0x03, 0x02, 0x01,
+    0x65, 0x04, 0x03, 0x03, 0x00, 0x07, 0x00, 0x0B, 0x04, 0x02, 0x00, 0x40, 0x00, 0x00, 0x01, 0x02};
+/* D_801FE9C0 */
+SceneActorCallback g_SceneActorDispatch[SCENE_ACTOR_DISPATCH_COUNT] ALIGNED(4) = {
+    (SceneActorCallback)Scene_BeginMcNeilTalk,
+    (SceneActorCallback)Scene_BeginMcNeilRest,
+    (SceneActorCallback)Scene_BeginSynCity,
+};
+
+/* D_801FE9CC */
+PORT(const)
+Callback g_Scenario08RunHandlers[SCENARIO_08_RUN_HANDLER_COUNT] = {
+    Scene_SetPartyWhelp,
+    Scene_SetPartyRyuAdult,
+    Party_JoinGarr,
+    Party_LoadRyuGarr,
+    Scene_SetPartyRyuAdultGarrNinaAdult,
+    Party_JoinRyuNinaReiAdult,
+    Party_LoadRyuNinaRei,
+};
+
+/* D_801FE9E8 */
+PORT(const)
+Callback g_Scenario08DispatchHandlers[SCENARIO_08_DISPATCH_HANDLER_COUNT] = {
+    Party_RemoveGarr,
+};
+/* D_801FE9EC */
+u16 g_SceneRippleWaves[SCENA08_RIPPLE_WAVES_COUNT] ALIGNED(4) = {
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000};
+u8                    scena08_00_data[SCENE_RODATA_FILL_BYTES] ALIGNED(4)         = {0x00, 0x00, 0x00, 0x00};
+/* D_801FEA70 */
+u8 g_SceneSavedFacing ALIGNED(4)                                                  = 0x00;
+/* D_801FEA74 */
+s32 g_SceneSavedPosX  ALIGNED(4)                                                  = 0;
+/* D_801FEA78 */
+s32 g_SceneSavedPosY  ALIGNED(4)                                                  = 0;
+/* D_801FEA7C */
+u8                    g_SceneReunionOrder[SCENA08_REUNION_ORDER_COUNT] ALIGNED(4) = {0x00, 0x00};

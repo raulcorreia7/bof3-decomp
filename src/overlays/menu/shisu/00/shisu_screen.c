@@ -704,7 +704,7 @@ MATCH static void Shisu_InitModels(void) {
     s32*  scroll_y;
     s32** record_cell;
 
-    record_cell                     = &D_801F501C;
+    record_cell                     = &g_ShisuModels;
     scroll_x                        = &g_AreaScrollTargetX;
     scroll_y                        = &g_AreaScrollTargetY;
     g_ShisuBaseActor.range_54.words = *record_cell;

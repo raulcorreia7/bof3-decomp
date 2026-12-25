@@ -13,7 +13,7 @@ sections can sit in any order and a split of the tail must keep every byte in pl
 
 - 0x00 → `setup_stream`; section: setup stream; reader: `Area_RunSetupStream`; tails: 179
 - 0x04 → `setup_lists`; section: `u32[]` of setup chains, indexed by `message_id & 0xFFF`; reader: `actor_turn_step.c`, `actor_wander.c`; tails: 103
-- 0x08 → `def_rows`; section: actor definition rows, 8 bytes each; reader: `actor_spawn_from_def_row.c`, `actor_spawn_party.c`; tails: 179
+- 0x08 → `def_rows`; section: actor definition rows, 8 bytes each; reader: `actor_spawn_from_def_row.c`; tails: 179
 - 0x0C → `route_points`; section: route points, three `u16` (x, y, z) each; reader: `area_move_route.c`; tails: 28
 - 0x10 → `scripts`; section: `u32[]` of actor scripts, by `ScriptState.script_index`; reader: `actor_wander.c`; tails: 179
 - 0x14 → `scripts_14`; section: `u32[]` of actor scripts; the 0x18 list is a later slice of it; reader: none found; tails: 127

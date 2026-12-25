@@ -93,3 +93,44 @@ MATCH u8 Game_IsLeaderEqual(u8** cursor) {
 MATCH u8 Game_TestEventFlag(u8** cursor) {
     return SYS_TestFlag(g_SaveData.scene_event_flags, **cursor) & BYTE_MASK;
 }
+
+/* Forwards the byte at **cursor to Item_VitalHas and returns its low 8 bits. */
+/* func_8015B798 */
+MATCH u8 Game_HasVitalItem(u8** cursor) {
+    return Item_VitalHas(**cursor) & BYTE_MASK;
+}
+
+/* Returns 1 when g_SceneRecord.ubyte is at most the first byte of the record at cursor. */
+/* func_8015B7C4 */
+MATCH u8 Game_IsScenarioAtMost(u8** cursor) {
+    u32 result;
+
+    result = **cursor;
+    if (g_SceneRecord.ubyte > result) {
+        /* the global is at or below the record byte */
+        return 0;
+    }
+    result = 1;
+    return result;
+}
+
+/* Reports bit 0 of the +0x6F flag of the 0xA4-stride record selected by the byte at *cursor. */
+/* func_8015B7F0 */
+/* Script condition: the named character has the party flag set. */
+/* func_8015B7F0 */
+MATCH u8 Game_HasPartyFlag(u8** cursor) {
+    s16 flags;
+
+    flags = g_SaveData.characters[**cursor].party_flags;
+    if (0x1 & flags) {
+        return 1;
+    }
+    flags = 0;
+    return flags;
+}
+
+/* Reports bit **cursor of the found-genes mask. */
+/* func_8015B83C */
+MATCH u8 Game_IsGeneFound(u8** cursor) {
+    return SYS_TestFlag((u8*)&g_SaveData.found_genes, **cursor) & BYTE_MASK;
+}

@@ -1061,6 +1061,9 @@ FAKE_ALIAS_DECL(volatile u8 g_BattleGeneColumn);
 extern EnemyBattler* g_BattleCurrentEnemy;
 /* Enemy battler work record (stride 0x118, indexed by slot - 3). */
 extern EnemyBattler  g_BattleEnemyBattlers[BATTLE_ENEMY_SLOT_COUNT];
+/* Battle message active flag tested by battle magic overlays (owned by battle/battle/03). */
+/* D_801EC2E4 */
+extern u8            g_BattleMessageActive;
 /* The last battle's stat gains, which the bate stat screen adds to its character. */
 extern u32           D_801FE4E8;
 extern u8            D_801FE4EF;

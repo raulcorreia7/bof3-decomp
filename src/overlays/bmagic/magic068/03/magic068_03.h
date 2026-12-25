@@ -9,7 +9,6 @@
 
 #define BMAGIC_FORETELL_ELEMENT_COLOR_COUNT 6
 
-extern u8                       D_801EC2E4;
 /* D_801EEC04 */
 extern BMagicEffectStepHandlers g_BMagicOverlayModeHandlers;
 
