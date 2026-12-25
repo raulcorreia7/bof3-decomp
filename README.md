@@ -80,6 +80,13 @@ The [documentation index](docs/README.md) lists every page. The ones most reader
 - [Portability](docs/portability.md) and [seams](docs/seams.md): how does the same C build for PS1 and 64-bit hosts?
 - [Layout](docs/layout.md): where do source, headers, and symbols live?
 
+## Provenance
+
+This decompilation diverged early and was restarted from a clean slate, and it contains no code
+from `loopyd`. Earlier community work by `loopyd` was limited in scope (primarily an EMI
+extractor and early experiments that were not carried forward), so all decompilation and tooling
+here were written independently from scratch.
+
 ## License
 
 [CC0 1.0](LICENSE) for contributor-written code, to the extent contributors own the rights. *Breath
