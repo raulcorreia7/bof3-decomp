@@ -986,8 +986,10 @@ def test_native_widescreen_bounds_and_hook_calls(tmp_path) -> None:
 #include "hooks/hooks.h"
 #define SCREEN_WIDTH 320
 #define SCREEN_HEIGHT 240
+#define ANGLE_45 512
 #define ACTOR_FLAG_OFFSCREEN 1
 static int left, right = SCREEN_WIDTH, left_calls, right_calls, drawn;
+static struct { int vx, vz; } g_AreaCameraAngle = { -682, ANGLE_45 };
 static struct { struct { int flags; } header; } sprite;
 
 static void draw(u16 x, u16 y) {
@@ -1099,19 +1101,34 @@ int main(void) {
         assert(DecompWs_FloorDiv2(-2) == -1);
         assert(DecompWs_FloorDiv2(-3) == -2);
         assert(DecompWs_ExtPadCols(0, 0) == 0 && DecompWs_ExtPadRows(0, 0) == 0);
-        assert(DecompWs_ExtPadCols(0, 1) == 14 && DecompWs_ExtPadRows(0, 1) == 24);
-        assert(DecompWs_ExtPadCols(500, 0) == 14 && DecompWs_ExtPadRows(500, 0) == 24);
-        assert(!DecompWs_InExtBand(0, 0, 24, 14));
-        assert(!DecompWs_InExtBand(55, 27, 24, 14));
-        assert(DecompWs_InExtBand(-1, 0, 24, 14));
-        assert(DecompWs_InExtBand(56, 0, 24, 14));
-        assert(DecompWs_InExtBand(0, -1, 24, 14));
-        assert(DecompWs_InExtBand(0, 28, 24, 14));
-        assert(!DecompWs_InExtBand(-25, 0, 24, 14));
-        assert(!DecompWs_InExtBand(0, 42, 24, 14));
+        assert(DecompWs_ExtPadCols(0, 1) == 16 && DecompWs_ExtPadRows(0, 1) == 28);
+        assert(DecompWs_ExtPadCols(500, 0) == 28 && DecompWs_ExtPadRows(500, 0) == 48);
+        assert(!DecompWs_InExtBand(0, 0, 48, 28));
+        assert(!DecompWs_InExtBand(54, 27, 48, 28));
+        assert(DecompWs_InExtBand(55, 27, 48, 28));
+        assert(DecompWs_InExtBand(-1, 0, 48, 28));
+        assert(DecompWs_InExtBand(56, 0, 48, 28));
+        assert(DecompWs_InExtBand(0, -1, 48, 28));
+        assert(DecompWs_InExtBand(0, 28, 48, 28));
+        assert(!DecompWs_InExtBand(-49, 0, 48, 28));
+        assert(!DecompWs_InExtBand(0, 56, 48, 28));
+        /* Inner-ring flank columns skipped by inset are included in the extended band. */
+        assert(DecompWs_InExtBandInset(0, 0, 48, 28, 3));
+        assert(DecompWs_InExtBandInset(0, 2, 48, 28, 3));
+        assert(!DecompWs_InExtBandInset(0, 3, 48, 28, 3));
+        assert(!DecompWs_InExtBandInset(0, 24, 48, 28, 3));
+        assert(DecompWs_InExtBandInset(0, 25, 48, 28, 3));
+        assert(DecompWs_InExtBandInset(55, 14, 48, 28, 3));
     }
     left = 0;
     right = SCREEN_WIDTH;
+    /* Rotated 4:3 widens cell X cull pad to 160 so rotated tiles do not notch at edges. */
+    g_AreaCameraAngle.vz = ANGLE_45 + 64;
+    assert(!VIEWPORT_CELL_CULL_X(-160));
+    assert(VIEWPORT_CELL_CULL_X(-161));
+    assert(!VIEWPORT_CELL_CULL_X(480));
+    assert(VIEWPORT_CELL_CULL_X(481));
+    g_AreaCameraAngle.vz = ANGLE_45;
     assert(!VIEWPORT_SCENE_CULL_X(-60));
     assert(VIEWPORT_SCENE_CULL_X(-61));
     assert(!VIEWPORT_SCENE_CULL_X(380));

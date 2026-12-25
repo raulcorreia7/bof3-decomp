@@ -107,16 +107,22 @@ SEAM_HELPER static inline int DecompWs_OutsideX(s32 x, s32 pad_l, s32 pad_r, s32
     return x < left - pad_l || x > right + pad_r;
 }
 
-SEAM_HELPER static inline int DecompWs_OutsideCell(s32 x, s32 left, s32 right, s32 width) {
-    s32 pad = (left < 0 || right > width) ? (160 + DecompWs_MaxMargin(left, right, width) / 4) : 50;
+SEAM_HELPER static inline int DecompWs_OutsideCellEx(s32 x, s32 left, s32 right, s32 width, int rotated) {
+    s32 pad = (left < 0 || right > width || rotated) ? (160 + DecompWs_MaxMargin(left, right, width) / 4) : 50;
     return DecompWs_OutsideX(x, pad, pad, left, right);
+}
+
+SEAM_HELPER static inline int DecompWs_OutsideCell(s32 x, s32 left, s32 right, s32 width) {
+    return DecompWs_OutsideCellEx(x, left, right, width, 0);
 }
 
 SEAM_HELPER static inline int DecompWs_OutsideCellY(s32 y, s32 height) {
     return y < -320 || y > height + 240;
 }
 
-  #define VIEWPORT_CELL_CULL_X(sx) DecompWs_OutsideCell((sx), HOOK_VIEWPORT_LEFT(), HOOK_VIEWPORT_RIGHT(), SCREEN_WIDTH)
+  #define VIEWPORT_CELL_CULL_X(sx)                                                               \
+      DecompWs_OutsideCellEx((sx), HOOK_VIEWPORT_LEFT(), HOOK_VIEWPORT_RIGHT(), SCREEN_WIDTH,    \
+                             (g_AreaCameraAngle.vz != ANGLE_45 || g_AreaCameraAngle.vx != -682))
   #define VIEWPORT_CELL_CULL_Y(sy) DecompWs_OutsideCellY((s16)(sy), SCREEN_HEIGHT)
 
 SEAM_HELPER static inline int DecompWs_PartVisibleX(s32 x, s32 pad, s32 left, s32 right, s32 width) {
@@ -183,14 +189,18 @@ SEAM_HELPER static inline int DecompWs_OutsideSceneY(s32 y, s32 height) {
       VIEWPORT_CULL(actor, SELF(Actor), x, sy, pad_r, pad_l, pad_b, pad_t)
 
 SEAM_HELPER static inline int DecompWs_ClampCellRow(s32* row, s32 limit, int wide_or_rot) {
-    if ((u32)(*row) < (u32)limit) {
-        return 1;
+    if (wide_or_rot) {
+        if (*row >= -48 && *row < limit + 48) {
+            if (*row < 0) {
+                *row = 0;
+            } else if (*row >= limit - 1) {
+                *row = limit - 2;
+            }
+            return 1;
+        }
+        return 0;
     }
-    if (wide_or_rot && *row >= -24 && *row < limit + 24) {
-        *row = (*row < 0) ? 0 : (limit - 1);
-        return 1;
-    }
-    return 0;
+    return (u32)(*row) < (u32)limit;
 }
 
   #define VIEWPORT_CELL_ROW_IN_RANGE(count)                                                      \
@@ -199,7 +209,7 @@ SEAM_HELPER static inline int DecompWs_ClampCellRow(s32* row, s32 limit, int wid
                              g_AreaCameraAngle.vz != ANGLE_45 || g_AreaCameraAngle.vx != -682))
 
 SEAM_HELPER static inline u16 DecompWs_ActorSortRowKey(s32 row) {
-    if (row >= -24 && row <= 0x36 + 24) {
+    if (row >= -48 && row <= 0x36 + 48) {
         if (row < 0) {
             row = 0;
         } else if (row > 0x36) {
@@ -218,7 +228,7 @@ SEAM_HELPER static inline u16 DecompWs_ActorSortRowKey(s32 row) {
           if ((u16)ws_row__ >= 0x37) {                      \
               (task)->header.flags |= ACTOR_FLAG_OFFSCREEN; \
           }                                                 \
-          if (ws_row__ < -24 || ws_row__ >= 0x37 + 24) {    \
+          if (ws_row__ < -48 || ws_row__ >= 0x37 + 48) {    \
               return;                                       \
           }                                                 \
           if (ws_row__ < 0) {                               \
