@@ -9,14 +9,7 @@ segments:
     subsegments:
       - [0x0, .rodata, area041_13]
       - [0x4, c, area041_13]
-  - name: data
-    type: code
-    start: 0x16C8
-    vram: 0x801F42C8
-    align: 1
-    subalign: 1
-    subsegments:
-      - [0x16C8, .data, overlay_data_1]
+      - [0x16C8, .data, area041_13]
   - name: tail
     type: code
     start: 0x2A8C

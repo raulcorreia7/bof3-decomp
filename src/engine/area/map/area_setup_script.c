@@ -1,5 +1,6 @@
 /* The area setup stream: records, branches and block steps. */
 #include "engine/game/00/game_00.h"
+#include "hooks/overlay.h"
 
 static u8* Area_SkipSetupBlockStep(u8* cursor, s8* in_else, u8* ends_left);
 
@@ -17,7 +18,7 @@ MATCH void Area_RunSetupStream(u8* cursor) {
         index                                                         = (s16)g_ScratchPad.cells.halves[1] + 1;
         g_ScratchPad.cells.halves[1]                                  = index;
     } while (index < 4);
-    Area_RunSetupRecords(cursor);
+    HOOK_AREA_SETUP_RECORDS(cursor);
     if (g_ScratchPad.cells.halves[0] < ENTITY_MAX) {
         do {
             g_Actors[g_ScratchPad.cells.halves[0]].header.flags = 0;

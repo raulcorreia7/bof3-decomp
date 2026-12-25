@@ -17,5 +17,4 @@ segments:
       - [0x4604, c, dauna_mine_adult]
       - [0x4D24, c, scenario_triggers]
       - [0x5D80, .data, scene_frame]
-      - [0x5E8C, .data, overlay_data]
   - [0x6F70]

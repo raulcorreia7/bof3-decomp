@@ -338,6 +338,9 @@ PORT(const)
 Callback g_Scenario00RunHandlers[SCENARIO_00_RUN_HANDLER_COUNT] = {
     Scene_ClearParty,
 };
+u8                              world_data_blob_b[SCENE_RODATA_FILL_BYTES] ALIGNED(4) = {0x00, 0x00, 0x00, 0x00};
+/* D_801FCA90 */
+SceneSampleEffect g_SceneEffect ALIGNED(4)                                            = {0};
 
 /* func_801FC7D0. Not Scene_DispatchActor.h: that body reads the global g_SceneActorDispatch, and this table is file-local. */
 MATCH void Scene_DispatchActor(Actor* entity) {
