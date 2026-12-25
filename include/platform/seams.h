@@ -407,13 +407,13 @@ SEAM_HELPER static inline s32 Seam_CompareEquipByteValue(s32 battler_index, u8 g
               (lhs) = Seam_SafeDiv((lhs), (den)); \
           }                                       \
       } while (0)
-  #define Seam_SafeDivU32(num, den)                      Seam_SafeDivU32Value((u32)(num), (u32)(den))
-  #define Seam_SafeMod(val, den)                         Seam_SafeModI32((s32)(val), (s32)(den))
-  #define Seam_SafeRem(val, den)                         Seam_SafeRemI32((s32)(val), (s32)(den))
-  #define Seam_SafeModU32(val, den)                      Seam_SafeModU32Value((u32)(val), (u32)(den))
-  #define Seam_ShlI32(value, shift)                      Seam_ShlI32Value((s32)(value), (u32)(shift))
-  #define Seam_PackedS8(bytes, byte_index)               ((s32)(s8)(bytes)[byte_index])
-  #define Seam_CompareEquipByte(idx, gear, expected)     Seam_CompareEquipByteValue((idx), (gear), (expected))
+  #define Seam_SafeDivU32(num, den)                  Seam_SafeDivU32Value((u32)(num), (u32)(den))
+  #define Seam_SafeMod(val, den)                     Seam_SafeModI32((s32)(val), (s32)(den))
+  #define Seam_SafeRem(val, den)                     Seam_SafeRemI32((s32)(val), (s32)(den))
+  #define Seam_SafeModU32(val, den)                  Seam_SafeModU32Value((u32)(val), (u32)(den))
+  #define Seam_ShlI32(value, shift)                  Seam_ShlI32Value((s32)(value), (u32)(shift))
+  #define Seam_PackedS8(bytes, byte_index)           ((s32)(s8)(bytes)[byte_index])
+  #define Seam_CompareEquipByte(idx, gear, expected) Seam_CompareEquipByteValue((idx), (gear), (expected))
   #define Seam_AddPaletteFadeOffset(fade, slot, count, red, green, blue) \
       do {                                                               \
           if ((u32)(slot) < (u32)(count)) {                              \

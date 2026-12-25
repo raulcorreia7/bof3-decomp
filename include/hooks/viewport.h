@@ -94,19 +94,19 @@
           }                                                 \
           (sort) = (u16)(task)->sort_key << 8;              \
       } while (0)
-  #define VIEWPORT_WORLDMAP_CLOUD_RANGE(range) (range)
+  #define VIEWPORT_WORLDMAP_CLOUD_RANGE(range)                     (range)
   #define VIEWPORT_WORLDMAP_CLOUD_SUBMIT(depth, flag, layer, size) GFX_AddPrim((layer), (size))
-  #define VIEWPORT_DISPATCH_UI_PANEL(fn)       (fn)()
-  #define VIEWPORT_PANEL_OFF_RIGHT()           (SCREEN_WIDTH)
-  #define VIEWPORT_PANEL_OFF_LEFT(x)           (x)
-  #define VIEWPORT_PANEL_STEP_X(step)          (step)
-  #define VIEWPORT_TEEPO_SHADE_START()         (0)
-  #define VIEWPORT_TEEPO_SHADE_STEP(step)      (step)
-  #define VIEWPORT_TEEPO_SHADE_END(end)        (end)
-  #define VIEWPORT_CORNER_LEFT_X(x)            (x)
-  #define VIEWPORT_CORNER_RIGHT_X(x)           (x)
-  #define VIEWPORT_PROPORTIONAL_X(x)           (x)
-  #define VIEWPORT_PILLAR_OFFSCREEN_X(sx)      ((u16)((sx) + 0x14) >= 0x169)
+  #define VIEWPORT_DISPATCH_UI_PANEL(fn)                           (fn)()
+  #define VIEWPORT_PANEL_OFF_RIGHT()                               (SCREEN_WIDTH)
+  #define VIEWPORT_PANEL_OFF_LEFT(x)                               (x)
+  #define VIEWPORT_PANEL_STEP_X(step)                              (step)
+  #define VIEWPORT_TEEPO_SHADE_START()                             (0)
+  #define VIEWPORT_TEEPO_SHADE_STEP(step)                          (step)
+  #define VIEWPORT_TEEPO_SHADE_END(end)                            (end)
+  #define VIEWPORT_CORNER_LEFT_X(x)                                (x)
+  #define VIEWPORT_CORNER_RIGHT_X(x)                               (x)
+  #define VIEWPORT_PROPORTIONAL_X(x)                               (x)
+  #define VIEWPORT_PILLAR_OFFSCREEN_X(sx)                          ((u16)((sx) + 0x14) >= 0x169)
   #define VIEWPORT_SE_TRANSITION_PAN(sx, pan)                 \
       do {                                                    \
           (pan) = ((sx) + SE_TRANSITION_X_MARGIN) / 4;        \
@@ -717,11 +717,11 @@ SEAM_HELPER static inline u16 DecompWs_ActorSortRowKey(s32 row) {
       } while (0)
 
   #define VIEWPORT_WORLDMAP_CLOUD_RANGE(range) ((range) + (VIEWPORT_MAX_MARGIN() + 15) / 16)
-  #define VIEWPORT_WORLDMAP_CLOUD_SUBMIT(depth, flag, layer, size)  \
-      do {                                                          \
-          if ((depth) > 0 && (((u32)(flag) & 0x80020000u) == 0u)) { \
-              GFX_AddPrim((layer), (size));                         \
-          }                                                         \
+  #define VIEWPORT_WORLDMAP_CLOUD_SUBMIT(depth, flag, layer, size)                \
+      do {                                                                        \
+          if ((depth) > 0 && (((u32)(flag) & ((1u << 31) | (1u << 17))) == 0u)) { \
+              GFX_AddPrim((layer), (size));                                       \
+          }                                                                       \
       } while (0)
 
   #define VIEWPORT_DISPATCH_UI_PANEL(fn)                                                                           \

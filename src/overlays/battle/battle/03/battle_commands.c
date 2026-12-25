@@ -440,13 +440,13 @@ MATCH void Battle_TurnNextPick(void) {
             g_Battle.active_actor = &g_Game.members[id];
             /* FAKE: prevents sched1 from hoisting the aliased g_BattleActiveActor load above the g_Battle.active_actor store. */
             FAKE_BARRIER();
-            actor                        = g_BattleActiveActor;
-            g_Battle.action              = (BattleAction*)&g_Game.members[id].u.turn.command.target;
+            actor           = g_BattleActiveActor;
+            g_Battle.action = (BattleAction*)&g_Game.members[id].u.turn.command.target;
             dx = g_BattlePanelOffsets[Seam_IndexOrFallback(g_Game.members[id].chr.character_id, COMBATANT_COUNT, 0)]
                                      [Seam_IndexOrFallback(actor->facing, BATTLE_SCROLL_DIR_COUNT, 0)]
                                          .x;
-            g_Battle.active_screen_x     = actor->screen_x.value + dx;
-            index                        = actor->facing * 2 + g_Game.members[id].chr.character_id * 8;
+            g_Battle.active_screen_x = actor->screen_x.value + dx;
+            index                    = actor->facing * 2 + g_Game.members[id].chr.character_id * 8;
             dy = g_BattlePanelOffsetsY[Seam_IndexOrFallback((u16)index, ARRAY_COUNT(g_BattlePanelOffsetsY), 0)];
             g_Battle.active_screen_y     = actor->screen_y.value + dy;
             g_Battle.active_screen_depth = actor->depth;
@@ -468,15 +468,15 @@ MATCH void Battle_TurnNextPick(void) {
             g_Battle.selected_actor = &g_Game.members[target];
             /* FAKE: prevents sched1 from hoisting the aliased g_BattleSelectedActor load above the g_Battle.selected_actor store. */
             FAKE_BARRIER();
-            actor                    = g_BattleSelectedActor;
-            g_Battle.active_turn     = (BattleTurn*)&g_Game.members[target].u.turn.command.target;
+            actor                = g_BattleSelectedActor;
+            g_Battle.active_turn = (BattleTurn*)&g_Game.members[target].u.turn.command.target;
             dx = g_BattlePanelOffsets[Seam_IndexOrFallback(g_Game.members[target].chr.character_id, COMBATANT_COUNT, 0)]
                                      [Seam_IndexOrFallback(actor->facing, BATTLE_SCROLL_DIR_COUNT, 0)]
                                          .x;
             g_Battle.target_screen_x = actor->screen_x.value + dx;
             index                    = actor->facing * 2 + g_Game.members[target].chr.character_id * 8;
             dy = g_BattlePanelOffsetsY[Seam_IndexOrFallback((u16)index, ARRAY_COUNT(g_BattlePanelOffsetsY), 0)];
-            g_Battle.target_screen_y = actor->screen_y.value + dy;
+            g_Battle.target_screen_y     = actor->screen_y.value + dy;
             g_Battle.target_screen_depth = actor->depth;
         } else
 #ifdef AVOID_UB

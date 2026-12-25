@@ -44,8 +44,8 @@ MATCH u8 Script_OpsRunMotion(ScriptState* state, ScriptStream table, u8 value) {
                     s32    den;
 
                     Area_MoveActorRoute(state, value);
-                    work        = SELF(Actor);
-                    den         = work->timer * state->steps;
+                    work = SELF(Actor);
+                    den  = work->timer * state->steps;
                     work->vel.z =
                         Seam_SafeDiv((s16)((*(table + state->cursor + 3) << 8) | *(table + state->cursor + 4)) -
                                          (s16)COORD_INT(work->pos.z),
