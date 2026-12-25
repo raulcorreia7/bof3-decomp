@@ -21,7 +21,7 @@ MATCH void Menu_DrawClutStrip(u8 clut_index) {
     cluts[2] = GetClut(64, STAGE_PALETTE_Y + 2);
     cluts[3] = GetClut(96, STAGE_PALETTE_Y + 2);
     index    = clut_index & BYTE_MASK;
-    Seam_ReturnIfOutOfBounds(clut_index, ARRAY_COUNT(cluts));
+    ReturnIfOob(clut_index, ARRAY_COUNT(cluts));
     clut = (u16*)((index << 1) + (uptr)cluts);
     x    = 0;
     for (row = 0; row < 5; row++) {

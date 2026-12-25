@@ -1235,50 +1235,6 @@ def c_spans(root: Path, image: str) -> list[tuple[int, int]]:
     ]
 
 
-def definition(e: Entry, decl: tuple[str, str] | None = None) -> str | None:
-    """Return the native definition of a row from its type, size and (optional) header shape."""
-    width = 4 if e.type.endswith("*") else SCALAR_SIZES.get(e.type)
-    if not e.type:
-        return f"u8 {e.name}[0x{e.size:X}];" if e.size else None
-    qual = ""
-    if decl is not None:
-        quals = []
-        for word in decl[0].split():
-            if word in ("const", "volatile", "struct", "union", "enum"):
-                quals.append(word)
-            else:
-                break
-        if quals and not e.type.startswith(tuple(f"{q} " for q in quals)):
-            qual = " ".join(quals) + " "
-        dims = decl[1]
-        if not dims:
-            return f"{qual}{e.type} {e.name};"
-        if dims.startswith("[]"):
-            if width is None:
-                count = f"0x{e.size:X} / PSX_SIZEOF({e.type})" if e.size else "1"
-            elif not e.size:
-                count = "1"
-            elif e.size % width:
-                return None
-            else:
-                count = f"0x{e.size // width:X}"
-            rest = dims[2:]
-            if rest:
-                stride = " * ".join(re.findall(r"\[([^\]]+)\]", rest))
-                return f"{qual}{e.type} {e.name}[({count}) / ({stride})]{rest};"
-            return f"{qual}{e.type} {e.name}[{count}];"
-        return f"{qual}{e.type} {e.name}{dims};"
-    if width is None:
-        if not e.size:
-            return f"{e.type} {e.name};"
-        return f"{e.type} {e.name}[0x{e.size:X} / PSX_SIZEOF({e.type})];"
-    if not e.size or e.size == width:
-        return f"{e.type} {e.name};"
-    if e.size % width:
-        return None
-    return f"{e.type} {e.name}[0x{e.size // width:X}];"
-
-
 def data_text(
     root: Path,
     w: World,
@@ -1291,117 +1247,29 @@ def data_text(
     structs: TypeInfo | dict[str, tuple[str, str]] | None = None,
     state_out: dict[str, int] | None = None,
 ) -> tuple[str, list[str]]:
-    """Return an image's generated data unit and the rows it cannot define."""
-    spans = c_spans(root, image)
-    mine = owners(root, w, image)
-    decls = _headers_extern_data_decls(root, tuple(sources))
-    lines, left = [], []
-    for e in sorted(w.tables.get(image, ()), key=lambda e: e.addr):
-        if (
-            e.alias
-            or e.field
-            or e.type == "func"
-            or e.name in routed_data
-            or mine.get(e.name) != image
-        ):
-            continue
-        if spelled.get(e.name, e.name).split(SEPARATOR)[0] != e.name:
-            continue
-        if _is_sdk_data(image, e.addr):
-            continue
-        if is_fixed_arena_addr(e.addr):
-            left.append(
-                f"{image} {e.name}: fixed arena 0x{e.addr:08X} must be an alias"
-            )
-            continue
-        if any(start <= e.addr < end for start, end in spans):
-            continue
-        text = definition(e, decls.get(e.name))
-        if text is None:
-            left.append(f"{image} {e.name}: no type and no size")
-        else:
-            lines.append(text)
-    if image == "exe/slus_004_22":
-        row_spans = [
-            (e.addr, e.addr + (e.size or 4))
-            for e in w.tables.get(image, ())
-            if not e.alias and not e.field and e.type != "func"
-        ]
-        match_macros = set(
-            re.findall(
-                r"^\s*#\s*define\s+(D_[0-9A-F]{8})\b",
-                _text(root / "include/match/match.h"),
-                re.M,
-            )
-        )
-        slus_hdr_text = "\n".join(
-            _text(p) for p in included(root, sources) if p.suffix == ".h"
-        )
-        emitted = {e.name for e in w.tables.get(image, ()) if not e.alias} | set(
-            routed_data
-        )
-        fp_decls: dict[str, str] = {}
-        for m in re.finditer(
-            r"^[ \t]*extern[ \t]+([^;{}]+?\(\s*\*\s*(D_[0-9A-F]{8})\s*\)\s*\([^;{}]*\))[ \t]*;",
-            slus_hdr_text,
-            re.M,
-        ):
-            fp_decls.setdefault(m[2], " ".join(m[1].split()))
-        extra_unrowed: list[tuple[int, str]] = []
-        for name, (ty, dims) in decls.items():
-            if not DATA_REF.fullmatch(name) or name in emitted or name in match_macros:
-                continue
-            addr = int(name[2:], 16)
-            if not (0x80140000 <= addr < 0x80149800 or 0x8018B300 <= addr < 0x80198000):
-                continue
-            if any(start <= addr < end for start, end in spans) or any(
-                start <= addr < end for start, end in row_spans
-            ):
-                continue
-            if dims.startswith("[]"):
-                continue
-            extra_unrowed.append((addr, f"{ty} {name}{dims};"))
-            emitted.add(name)
-        for name, fp_decl in fp_decls.items():
-            if name in emitted or name in match_macros:
-                continue
-            addr = int(name[2:], 16)
-            if not (0x80140000 <= addr < 0x80149800 or 0x8018B300 <= addr < 0x80198000):
-                continue
-            if any(start <= addr < end for start, end in spans) or any(
-                start <= addr < end for start, end in row_spans
-            ):
-                continue
-            extra_unrowed.append((addr, f"{fp_decl};"))
-            emitted.add(name)
-        for _, decl_line in sorted(extra_unrowed):
-            lines.append(decl_line)
+    """Return an image's generated trampoline/export unit (resident .bss lives in native/slus_bss.c)."""
+    del w, spelled, routed_data, structs, state_out
     included_list = list(
         dict.fromkeys(h for s in sources for h in included_headers(root / s, root))
     )
-    dc_vars = parse_mutable_globals("\n".join(lines))
-    state_block: list[str] = []
-    if dc_vars and structs is not None:
-        state_block, sc, pc = state_and_pointer_lines(image, "data", dc_vars, structs)
-        if state_out is not None:
-            state_out["state"] = sc
-            state_out["ptrs"] = pc
-    need_slots_hdr = bool(calls or slot_exports or state_block)
+    need_slots_hdr = bool(calls or slot_exports)
     head = [
-        f"/* Generated by tools/build/native.py: the data of {image} that no C defines. */",
+        f"/* Generated by tools/build/native.py: cross-overlay trampolines for {image}. */",
         '#include "prefix.h"',
         *(('#include "native_slots.h"',) if need_slots_hdr else ()),
         *(('#include "hooks/overlay.h"',) if calls else ()),
         *(f'#include "{h.as_posix()}"' for h in included_list),
     ]
     exports = export_lines(image, slot_exports, emit_typedef=False)
-    return (
-        "\n".join([*head, "", *lines, "", *calls, *exports, *state_block]) + "\n",
-        left,
-    )
+    return ("\n".join([*head, "", *calls, *exports]) + "\n", [])
 
 
 SDK_UNIT_PREFIX = "src/engine/sdk/"
+NATIVE_BSS_UNIT = (
+    "exe/slus_004_22",
+    "native/slus_bss.c",
+    "build/asm/exe/slus_004_22",
+)
 
 
 def native_unit_rows(
@@ -1409,13 +1277,16 @@ def native_unit_rows(
 ) -> list[tuple[str, str, str]]:
     """Return the C unit rows compiled into ``native_game`` (omitting PsyQ SDK units when ``host_sdk`` is False)."""
     units = unit_rows(root)
+    extra = [NATIVE_BSS_UNIT] if (root / NATIVE_BSS_UNIT[1]).is_file() else []
     if not host_sdk:
-        return [row for row in units if not row[1].startswith(SDK_UNIT_PREFIX)]
+        return [row for row in units if not row[1].startswith(SDK_UNIT_PREFIX)] + extra
     # The host provides key status. Only the PS1 implementation reads SPU registers.
-    return [row for row in units if row[1] != SDK_UNIT_PREFIX + "SpuGetKeyStatus.c"]
+    return [
+        row for row in units if row[1] != SDK_UNIT_PREFIX + "SpuGetKeyStatus.c"
+    ] + extra
 
 
-_EMIT_DIGEST_VERSION = "v4"
+_EMIT_DIGEST_VERSION = "v5"
 
 
 def _emit_inputs_digest(

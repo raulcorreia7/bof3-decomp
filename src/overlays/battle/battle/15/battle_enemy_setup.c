@@ -348,7 +348,7 @@ MATCH s32 Battle_FindActorByEntry(s32 entry_id) {
 /* func_800AC844 */
 MATCH void Battle_ShowActorEntry(u8 entry_id) {
     u8* entry = (u8*)Battle_FindActorEntry(entry_id);
-    Seam_ReturnIfNull(entry);
+    ReturnIfNull(entry);
     *entry &= ~ACTOR_FLAG_HIDDEN;
 }
 
@@ -357,7 +357,7 @@ MATCH void Battle_CopyActorEntry(s32 entry_id, PartyMember* source_record, s32 m
     PartyMember* dest;
 
     dest = (PartyMember*)Battle_FindActorEntry(entry_id & BYTE_MASK);
-    Seam_ReturnIfNull(dest);
+    ReturnIfNull(dest);
     switch (mode & BYTE_MASK) {
         case 0:
             dest->script_record = source_record->script_record;
@@ -376,7 +376,7 @@ MATCH void Battle_CopyActorEntry(s32 entry_id, PartyMember* source_record, s32 m
 /* func_800AC934 */
 MATCH void Battle_ClearActorEntry(u8 entry_id) {
     u8* entry = (u8*)Battle_FindActorEntry(entry_id);
-    Seam_ReturnIfNull(entry);
+    ReturnIfNull(entry);
     entry[0] = 0;
     entry[1] = 0;
     entry[2] = 0;

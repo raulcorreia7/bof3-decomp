@@ -1,0 +1,110 @@
+#ifndef HOOKS_VIEWPORT_CELLS_H
+#define HOOKS_VIEWPORT_CELLS_H
+
+#include "hooks/viewport/cull.h"
+#include "platform/attributes.h"
+#include "platform/config.h"
+#include "platform/types.h"
+
+#if TARGET_PSX || !DECOMP_FEATURE_WIDESCREEN
+
+  #define VIEWPORT_CELL_PACKETS         g_AreaCellPackets
+  #define VIEWPORT_CELL_PACKET_COUNT    g_AreaCellPacketCount
+  #define VIEWPORT_CELL_PACKET_CAPACITY 256U
+  #define VIEWPORT_PACKET_INDEX_TYPE    u8
+  #define VIEWPORT_RESET_CELL_PACKETS() (g_AreaCellPacketCount = 0)
+  #define VIEWPORT_EMIT_CELL_PACKET(idx, value) \
+      do {                                      \
+          (idx) = g_AreaCellPacketCount;        \
+          g_AreaCellPacketCount += 1;           \
+          g_AreaCellPackets[idx] = (value);     \
+      } while (0)
+  #define VIEWPORT_DRAW_EXTENDED_CELLS()   ((void)0)
+  #define VIEWPORT_DRAW_EXTENDED_RECORDS() ((void)0)
+  #define VIEWPORT_CELL_STORAGE_DEFINE()   typedef int DecompWs_CellStorageGuard_t
+  #define VIEWPORT_CELL_UPLOAD(cell, prim, value)                                                         \
+      do {                                                                                                \
+          (cell)->prim_slot |= Area_CellUpload((cell)->tile_x, (cell)->tile_y, (prim), g_GfxBufferIndex); \
+          (value) = 1;                                                                                    \
+          if (g_GfxBufferIndex == 0) {                                                                    \
+              (value) = 2;                                                                                \
+          }                                                                                               \
+          (prim)[0].pad1 = (value);                                                                       \
+      } while (0)
+
+#else /* native widescreen */
+
+  #define VIEWPORT_EXT_CELL_CAPACITY    4096
+
+/* Defined in native/viewport_cells.c under !TARGET_PSX && DECOMP_FEATURE_WIDESCREEN. */
+extern u32  g_AreaWsCellPackets[VIEWPORT_CELL_CAPACITY];
+extern u16  g_AreaWsCellPacketCount;
+extern void Area_CellDrawExtendedRing(void);
+extern void Area_DrawExtendedRecords(void);
+
+  #define VIEWPORT_CELL_PACKETS         g_AreaWsCellPackets
+  #define VIEWPORT_CELL_PACKET_COUNT    g_AreaWsCellPacketCount
+  #define VIEWPORT_CELL_PACKET_CAPACITY VIEWPORT_CELL_CAPACITY
+  #define VIEWPORT_PACKET_INDEX_TYPE    u16
+  #define VIEWPORT_RESET_CELL_PACKETS() (g_AreaWsCellPacketCount = 0)
+  #define VIEWPORT_EMIT_CELL_PACKET(idx, value)                  \
+      do {                                                       \
+          u16 ws_index__ = g_AreaWsCellPacketCount;              \
+          (idx)          = ws_index__;                           \
+          if (ws_index__ < VIEWPORT_CELL_PACKET_CAPACITY) {      \
+              g_AreaWsCellPacketCount         = ws_index__ + 1u; \
+              g_AreaWsCellPackets[ws_index__] = (value);         \
+          }                                                      \
+      } while (0)
+  #define VIEWPORT_DRAW_EXTENDED_CELLS()   Area_CellDrawExtendedRing()
+  #define VIEWPORT_DRAW_EXTENDED_RECORDS() Area_DrawExtendedRecords()
+  #define VIEWPORT_CELL_STORAGE_DEFINE()   typedef int DecompWs_CellStorageGuard_t
+
+  #define VIEWPORT_CELL_UPLOAD(cell, prim, value)                                                                     \
+      do {                                                                                                            \
+          AreaCell* ws_cell__ = (cell);                                                                               \
+          POLY_FT4* ws_prim__ = (prim);                                                                               \
+          ws_cell__->prim_slot |= Area_CellUpload(ws_cell__->tile_x, ws_cell__->tile_y, ws_prim__, g_GfxBufferIndex); \
+          Area_CellUpload(ws_cell__->tile_x, ws_cell__->tile_y, ws_prim__, g_GfxBufferIndex ^ 1);                     \
+          ws_prim__[0].pad1 = 0;                                                                                      \
+      } while (0)
+
+/* Exact mathematical floor division by 2 for signed tile-ring offsets. */
+SEAM_HELPER static inline s32 DecompWs_FloorDiv2(s32 n) {
+    return (n < 0) ? ((n - 1) / 2) : (n / 2);
+}
+
+SEAM_HELPER static inline s32 DecompWs_ExtTileX(s32 origin_x, s32 px, s32 py) {
+    return origin_x + DecompWs_FloorDiv2(px + 1) + py;
+}
+
+SEAM_HELPER static inline s32 DecompWs_ExtTileY(s32 origin_y, s32 px, s32 py) {
+    return origin_y + DecompWs_FloorDiv2(px) - py;
+}
+
+SEAM_HELPER static inline s32 DecompWs_ExtPadCols(s32 margin, int rotated) {
+    s32 pad = margin > 0 ? ((margin + 19) / 20) + 2 : 0;
+    if (rotated && pad < 14) {
+        pad = 14;
+    }
+    return pad > 14 ? 14 : pad;
+}
+
+SEAM_HELPER static inline s32 DecompWs_ExtPadRows(s32 margin, int rotated) {
+    s32 pad = margin > 0 ? ((margin + 15) / 16) + 2 : 0;
+    if (rotated && pad < 24) {
+        pad = 24;
+    }
+    return pad > 24 ? 24 : pad;
+}
+
+SEAM_HELPER static inline int DecompWs_InExtBand(s32 raw_row, s32 col, s32 pad_r, s32 pad_c) {
+    if (raw_row >= 0 && raw_row <= 55 && col >= 0 && col <= 27) {
+        return 0;
+    }
+    return raw_row >= -pad_r && raw_row <= 55 + pad_r && col >= -pad_c && col <= 27 + pad_c;
+}
+
+#endif /* native widescreen */
+
+#endif /* HOOKS_VIEWPORT_CELLS_H */

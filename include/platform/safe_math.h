@@ -1,0 +1,166 @@
+#ifndef PLATFORM_SAFE_MATH_H
+#define PLATFORM_SAFE_MATH_H
+
+#include "platform/attributes.h"
+#include "platform/config.h"
+#include "platform/types.h"
+
+/*
+ * Organic checked arithmetic helpers.
+ *
+ * Under MATCHING=1 every helper expands to the exact retail C expression so
+ * GCC 2.7.2 emits byte-identical PS1 machine code. Under !MATCHING each helper
+ * is a typed static inline function with single-evaluation semantics and
+ * defined behavior on division by zero, INT32_MIN/-1, shift overflow, and
+ * integer wraparound.
+ */
+#if MATCHING
+
+  #define DivSafe(num, den)                      ((num) / (den))
+  #define DivSafeU32(num, den)                   ((num) / (den))
+  #define RemSafe(val, den)                      ((val) % (den))
+  #define ModSafe(val, den)                      ((val) % (den))
+  #define Shl32(value, shift)                    ((value) << (shift))
+  #define ShiftMask(shift)                       (shift)
+  #define ClampS16(value, min_value, max_value)  (value)
+  #define SubSatU16(left, right)                 ((left) - (right))
+  #define SubSatU32(left, right)                 ((left) - (right))
+  #define MulSatU32(left, right)                 ((left) * (right))
+  #define AddSatU32(current, delta, limit)       ((current) + (delta))
+  #define LerpRatioU32(value, start, end, scale) (((value) - (start)) * (scale) / ((end) - (start)))
+
+#else
+
+SEAM_HELPER static inline s32 DivSafe(s32 num, s32 den) {
+    if (den == 0) {
+        return 0;
+    }
+    if (num == (-2147483647 - 1) && den == -1) {
+        return (-2147483647 - 1);
+    }
+    return num / den;
+}
+
+SEAM_HELPER static inline u32 DivSafeU32(u32 num, u32 den) {
+    return den != 0u ? num / den : 0u;
+}
+
+SEAM_HELPER static inline s32 RemSafe(s32 val, s32 den) {
+    if (den == 0 || (val == (-2147483647 - 1) && den == -1)) {
+        return 0;
+    }
+    return val % den;
+}
+
+SEAM_HELPER static inline s32 ModSafe(s32 val, s32 den) {
+    if (den <= 0) {
+        return 0;
+    }
+    return val % den;
+}
+
+SEAM_HELPER static inline s32 Shl32(s32 value, u32 shift) {
+    return (s32)((u32)value << (shift & 31u));
+}
+
+SEAM_HELPER static inline u32 ShiftMask(u32 shift) {
+    return shift & 31u;
+}
+
+SEAM_HELPER static inline s16 ClampS16(s32 value, s32 min_value, s32 max_value) {
+    if (value < min_value) {
+        return (s16)min_value;
+    }
+    if (value > max_value) {
+        return (s16)max_value;
+    }
+    return (s16)value;
+}
+
+SEAM_HELPER static inline u16 SubSatU16(u32 left, u32 right) {
+    return right >= left ? 0u : (u16)(left - right);
+}
+
+SEAM_HELPER static inline u32 SubSatU32(u32 left, u32 right) {
+    return right >= left ? 0u : (left - right);
+}
+
+SEAM_HELPER static inline u32 MulSatU32(u32 left, u32 right) {
+    if (left != 0u && right > 0xFFFFFFFFu / left) {
+        return 0xFFFFFFFFu;
+    }
+    return left * right;
+}
+
+SEAM_HELPER static inline u32 AddSatU32(u32 current, s32 delta, u32 limit) {
+    u32 magnitude;
+
+    if (delta < 0) {
+        magnitude = (u32)(-(delta + 1)) + 1u;
+        if (magnitude >= current) {
+            return 0u;
+        }
+        current -= magnitude;
+        return current > limit ? limit : current;
+    }
+    magnitude = (u32)delta;
+    if (magnitude > limit || current >= limit - magnitude) {
+        return limit;
+    }
+    return current + magnitude;
+}
+
+SEAM_HELPER static inline u32 LerpRatioU32(u32 value, u32 start, u32 end, u32 scale) {
+    u32 span;
+    u32 progress;
+    u32 quotient;
+    u32 remainder;
+    u32 step_quotient;
+    u32 step_remainder;
+    u32 remaining;
+
+    if (end <= start || value <= start || scale == 0u) {
+        return 0u;
+    }
+    if (value >= end) {
+        return scale;
+    }
+    span     = end - start;
+    progress = value - start;
+    if (progress <= 0xFFFFFFFFu / scale) {
+        return (progress * scale) / span;
+    }
+    /* Exact overflow-free floor((progress * scale) / span) in pure 32-bit math
+     * so 32-bit PS1 targets never pull in libgcc __udivdi3. */
+    quotient       = 0u;
+    remainder      = 0u;
+    step_quotient  = 0u;
+    step_remainder = progress;
+    remaining      = scale;
+    while (remaining != 0u) {
+        if ((remaining & 1u) != 0u) {
+            quotient += step_quotient;
+            if (remainder >= span - step_remainder) {
+                remainder -= span - step_remainder;
+                quotient += 1u;
+            } else {
+                remainder += step_remainder;
+            }
+        }
+        remaining >>= 1;
+        if (remaining != 0u) {
+            step_quotient <<= 1;
+            if (step_remainder >= span - step_remainder) {
+                step_remainder -= span - step_remainder;
+                step_quotient += 1u;
+            } else {
+                step_remainder += step_remainder;
+            }
+        }
+    }
+    return quotient;
+}
+
+#endif
+
+#endif /* PLATFORM_SAFE_MATH_H */

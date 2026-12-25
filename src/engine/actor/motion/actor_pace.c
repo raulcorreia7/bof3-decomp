@@ -23,7 +23,7 @@ static inline u8 Actor_PaceAddStep(s32 step, Actor* actor, u8 value_b, u8 flag_b
     if (flags != 0) {
         if (actor->move_timer != 0u) {
             work      = SELF(u8);
-            work[9]   = (u8)Seam_SafeDiv(0x20, (s32)(value_b & BYTE_MASK));
+            work[9]   = (u8)DivSafe(0x20, (s32)(value_b & BYTE_MASK));
             work      = SELF(u8);
             work[0xA] = (u8)(work[9] >> 1);
         }
@@ -39,7 +39,7 @@ MATCH u8 Actor_PaceFree(Actor* unused, u8 divisor, s32 flag_bits) {
 
     if (flag_bits & 0x2) {
         work          = SELF(Actor);
-        work->timer   = Seam_SafeDiv(0x20, divisor & BYTE_MASK);
+        work->timer   = DivSafe(0x20, divisor & BYTE_MASK);
         work          = SELF(Actor);
         work->counter = (work->timer >> 1);
     }
@@ -86,7 +86,7 @@ MATCH u8 Actor_PaceByPartyStepBit1(Actor* value_a, u8 value_b, s32 flag_bits) {
     if (flags != 0) {
         if (value_a->move_timer != 0u) {
             work      = SELF(u8);
-            work[9]   = Seam_SafeDiv(0x20, value_b & BYTE_MASK);
+            work[9]   = DivSafe(0x20, value_b & BYTE_MASK);
             work      = SELF(u8);
             work[0xA] = (work[9] >> 1);
         }

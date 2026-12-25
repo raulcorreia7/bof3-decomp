@@ -28,30 +28,34 @@
        ((ap) != 0 ? (BATTLE_HIT_AP | BATTLE_HIT_AP_LANDED) : 0))
   #define TURN_REGEN_ENEMY(slot, retail_stmt)                                                                   \
       do {                                                                                                      \
-          ENEMY_COMBATANT(slot).turn.hp_change =                                                                \
-              (ENEMY_COMBATANT(slot).status & STATUS_UNK_0) ? -(ENEMY_COMBATANT(slot).stats.max_hp >> 1) : 0;   \
-          ENEMY_COMBATANT(slot).turn.ap_change = 0;                                                             \
-          HOOK_UPDATE(HOOK_TURN_REGEN_HP, ENEMY_COMBATANT(slot).turn.hp_change, (slot));                        \
-          HOOK_UPDATE(HOOK_TURN_REGEN_AP, ENEMY_COMBATANT(slot).turn.ap_change, (slot));                        \
-          if (TURN_REGEN_ACTIVE(ENEMY_COMBATANT(slot).turn.hp_change, ENEMY_COMBATANT(slot).turn.ap_change)) {  \
-              ENEMY_COMBATANT(slot).header.mode = 6;                                                            \
-              ENEMY_COMBATANT(slot).header.step = 5;                                                            \
-              ENEMY_COMBATANT(slot).pick        = 0;                                                            \
-              ENEMY_COMBATANT(slot).sub_step    = 0;                                                            \
-              ENEMY_COMBATANT(slot).turn.target_flags =                                                         \
-                  TURN_REGEN_FLAGS(ENEMY_COMBATANT(slot).turn.hp_change, ENEMY_COMBATANT(slot).turn.ap_change); \
-              Battle_SetSlotPending(slot);                                                                      \
+          s32 hook_slot__                             = (s32)(slot);                                            \
+          ENEMY_COMBATANT(hook_slot__).turn.hp_change = (ENEMY_COMBATANT(hook_slot__).status & STATUS_UNK_0)    \
+                                                            ? -(ENEMY_COMBATANT(hook_slot__).stats.max_hp >> 1) \
+                                                            : 0;                                                \
+          ENEMY_COMBATANT(hook_slot__).turn.ap_change = 0;                                                      \
+          HOOK_UPDATE(HOOK_TURN_REGEN_HP, ENEMY_COMBATANT(hook_slot__).turn.hp_change, hook_slot__);            \
+          HOOK_UPDATE(HOOK_TURN_REGEN_AP, ENEMY_COMBATANT(hook_slot__).turn.ap_change, hook_slot__);            \
+          if (TURN_REGEN_ACTIVE(ENEMY_COMBATANT(hook_slot__).turn.hp_change,                                    \
+                                ENEMY_COMBATANT(hook_slot__).turn.ap_change)) {                                 \
+              ENEMY_COMBATANT(hook_slot__).header.mode       = 6;                                               \
+              ENEMY_COMBATANT(hook_slot__).header.step       = 5;                                               \
+              ENEMY_COMBATANT(hook_slot__).pick              = 0;                                               \
+              ENEMY_COMBATANT(hook_slot__).sub_step          = 0;                                               \
+              ENEMY_COMBATANT(hook_slot__).turn.target_flags = TURN_REGEN_FLAGS(                                \
+                  ENEMY_COMBATANT(hook_slot__).turn.hp_change, ENEMY_COMBATANT(hook_slot__).turn.ap_change);    \
+              Battle_SetSlotPending(hook_slot__);                                                               \
           }                                                                                                     \
       } while (0)
-  #define ENEMY_TRIGGER_CRITICAL(enemy)                                                     \
-      do {                                                                                  \
-          u8 _base_crit = (((enemy)->event_flags & ENEMY_EVENT_CRITICAL) != 0u) ? 50u : 0u; \
-          u8 _crit      = (u8)HOOK_VALUE(HOOK_CRIT_CHANCE, _base_crit, (enemy)->slot, 0);   \
-          if ((_crit == _base_crit) ? (_base_crit != 0u && RANDOM_MASK(1))                  \
-                                    : (_crit != 0u && (RANDOM_PERCENT()) < _crit)) {        \
-              g_Battle.flags |= BATTLE_STATE_CRITICAL;                                      \
-              Battle_AllocEffect(BATTLE_EFFECT_MODE_BATTLER, 2u);                           \
-          }                                                                                 \
+  #define ENEMY_TRIGGER_CRITICAL(enemy)                                                                       \
+      do {                                                                                                    \
+          EnemyBattler* hook_enemy__ = (enemy);                                                               \
+          u8            hook_base__  = ((hook_enemy__->event_flags & ENEMY_EVENT_CRITICAL) != 0u) ? 50u : 0u; \
+          u8            hook_crit__  = (u8)HOOK_VALUE(HOOK_CRIT_CHANCE, hook_base__, hook_enemy__->slot, 0);  \
+          if ((hook_crit__ == hook_base__) ? (hook_base__ != 0u && RANDOM_MASK(1))                            \
+                                           : (hook_crit__ != 0u && (RANDOM_PERCENT()) < hook_crit__)) {       \
+              g_Battle.flags |= BATTLE_STATE_CRITICAL;                                                        \
+              Battle_AllocEffect(BATTLE_EFFECT_MODE_BATTLER, 2u);                                             \
+          }                                                                                                   \
       } while (0)
   #define ENEMY_REPRISAL_THRESHOLD(enemy) HOOK_VALUE(HOOK_CRIT_CHANCE, 0x46, (enemy)->slot, 1)
 #endif

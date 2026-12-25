@@ -4,11 +4,23 @@
 #include "hooks/mods.h"
 #include "platform/attributes.h"
 
+#if MATCHING && (defined(HOOK_ITEM_RECORD) || defined(HOOK_TEXT_DRAW_BEGIN))
+  #error "Host text hooks are invalid in a matching build"
+#endif
+
+#ifndef HOOK_ITEM_RECORD
+  #define HOOK_ITEM_RECORD(category, item_id, expr) (expr)
+#endif
+
+#ifndef HOOK_TEXT_DRAW_BEGIN
+  #define HOOK_TEXT_DRAW_BEGIN(x, y, text) ((void)0)
+#endif
+
 /* A layout lives for one draw, including nested inserts. Keep the retail cursor
  * for byte consumption and timing, and apply advances only to output coordinates. */
 #if !HOOK_PROVIDER_ENABLED
-  #define HOOK_TextObserve(source, family, group, slot) ((void)0)
-  #define HOOK_TEXT_PEN(left, height)
+  #define HOOK_TextObserve(source, family, group, slot)            ((void)0)
+  #define HOOK_TEXT_PEN(left, height)                              ((void)0)
   #define HOOK_TextPlace(pen, x, y, glyph, style, palette, source) 0
   #define HOOK_TextNewline(pen)                                    ((void)0)
   #define HOOK_TEXT_X(pen, x)                                      (x)

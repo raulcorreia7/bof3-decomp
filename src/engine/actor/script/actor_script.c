@@ -221,8 +221,8 @@ MATCH void Script_AnimStageStep(void) {
     u8     selected;
 
     first_work = SELF(Actor);
-    Seam_ReturnIfNull(first_work->script);
-    Seam_ReturnIfNull(first_work->range_54.table);
+    ReturnIfNull(first_work->script);
+    ReturnIfNull(first_work->range_54.table);
     first_work->anim_delay    = *(u8*)(first_work->script + first_work->script_pc);
     current_work              = SELF(Actor);
     index                     = current_work->script_pc;

@@ -35,8 +35,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 DOC = ROOT / "docs" / "mod-hooks.md"
-HEADER = ROOT / "include" / "hooks" / "mods.h"
+HEADER = ROOT / "include" / "hooks" / "mods" / "ids.h"
 ABI_HEADER = ROOT / "include" / "hooks" / "bof3_hook_abi.h"
+ABI_DESCRIPTORS = ROOT / "native" / "hook_descriptors.c"
 TABLE = ROOT / "config" / "hooks.toml"
 ENUMS = (
     ("HookId", ("value", "event"), "HOOK_"),
@@ -398,10 +399,17 @@ def hooks() -> list[dict]:
         )
     ]
     named = {h["name"]: h["header"] for h in table if h["kind"] == "named"}
-    defined = {
-        m.group(1): f"hooks/{path.name}"
+    hook_headers = [
+        (path, f"hooks/{path.name}")
         for path in (ROOT / "include" / "hooks").glob("*.h")
         if path.name not in ("mods.h", "hooks.h", "bof3_hook_abi.h")
+    ] + [
+        (path, "hooks/viewport.h")
+        for path in (ROOT / "include" / "hooks" / "viewport").glob("*.h")
+    ]
+    defined = {
+        m.group(1): hdr
+        for path, hdr in hook_headers
         for m in NAMED.finditer(path.read_text())
         if not m.group(1).endswith("_H")
     }
@@ -594,7 +602,13 @@ def generated() -> dict[Path, str]:
             ABI_COUNT_END,
             c_descriptor_count(table),
         )
-        out[ABI_HEADER] = splice(abi_text, ABI_BEGIN, ABI_END, c_descriptors(table))
+        if ABI_BEGIN in abi_text:
+            abi_text = splice(abi_text, ABI_BEGIN, ABI_END, c_descriptors(table))
+        out[ABI_HEADER] = abi_text
+    if ABI_DESCRIPTORS.exists():
+        out[ABI_DESCRIPTORS] = splice(
+            ABI_DESCRIPTORS.read_text(), ABI_BEGIN, ABI_END, c_descriptors(table)
+        )
     return out
 
 

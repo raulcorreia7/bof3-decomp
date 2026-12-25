@@ -24,8 +24,8 @@ MATCH bool Item_CanEquip(s32 bit, s32 role, ItemCategory category, s32 item_id) 
         default:
             return 0;
     }
-    if ((((Item_GetEquipability(category & BYTE_MASK, item_id & BYTE_MASK) & BYTE_MASK) >> Seam_SafeShiftCount(bit)) &
-         0x1) != 0) {
+    if ((((Item_GetEquipability(category & BYTE_MASK, item_id & BYTE_MASK) & BYTE_MASK) >> ShiftMask(bit)) & 0x1) !=
+        0) {
         if ((equip_slot & BYTE_MASK) < 4u && (equip_slot & BYTE_MASK) == (role & BYTE_MASK)) {
             return 1;
         }

@@ -67,11 +67,10 @@ MATCH void Actor_ScrollScriptStep(void) {
             } else {
                 range *= 2;
                 g_AreaCameraSpeed =
-                    (Seam_ReadU8(g_RouteSpeedScale, ROUTE_SPEED_SCALE_COUNT, g_ScrollActor.script_state.move_mode, 0) *
-                     8);
-                step = Seam_SafeDiv(g_ScrollActor.base.pos.z.fixed -
-                                        TO_COORD(Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY)),
-                                    Seam_SafeDiv(0x80, g_AreaCameraSpeed) * (range >> 16));
+                    (ReadU8(g_RouteSpeedScale, ROUTE_SPEED_SCALE_COUNT, g_ScrollActor.script_state.move_mode, 0) * 8);
+                step = DivSafe(g_ScrollActor.base.pos.z.fixed -
+                                   TO_COORD(Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY)),
+                               DivSafe(0x80, g_AreaCameraSpeed) * (range >> 16));
                 g_AreaCameraHeightDelta  = 0;
                 g_AreaScrollStep         = 3;
                 g_ScrollHeight           = g_AreaCameraHeight;

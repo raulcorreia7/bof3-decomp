@@ -13,6 +13,7 @@ MATCH void UI_PanelUpdateTasks(void) {
     s32               i;
     s32               offset;
 
+    HOOK_UI_PANEL_UPDATE_BEGIN();
     handlers = g_UIPanels;
     mode     = g_UIPanelMode;
     if (mode < 3) {
@@ -35,6 +36,7 @@ MATCH void UI_PanelUpdateTasks(void) {
             i = 0;
         } while (mode < 3);
     }
+    HOOK_UI_PANEL_UPDATE_END();
 }
 
 /* Arms the panel task selected by the panel index and reports 0xFF when it is already armed, otherwise the panel index. */

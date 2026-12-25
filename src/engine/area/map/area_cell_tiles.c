@@ -1124,7 +1124,7 @@ MATCH void Area_ApplyCellPatches(u8* record) {
                 i += 2;
                 break;
             case AREA_PART_PATCH_CELL:
-                if (Seam_GridInBounds(column, row, g_AreaMapBundle.width, g_AreaMapBundle.height)) {
+                if (GridInBounds(column, row, g_AreaMapBundle.width, g_AreaMapBundle.height)) {
                     cells                    = (u32*)AREA_MAP_CELLS + row * g_AreaMapBundle.width;
                     slot                     = (u32*)(column * 4 + (uptr)cells);
                     *slot                    = entry[cond + 1].word;
@@ -1133,8 +1133,8 @@ MATCH void Area_ApplyCellPatches(u8* record) {
                 i += 3;
                 break;
             default:
-                Seam_GridWriteU8(g_AreaCellCodes, column, row, g_AreaMapBundle.width, g_AreaMapBundle.height,
-                                 entry[1].word >> (cond * 16));
+                GridWriteU8(g_AreaCellCodes, column, row, g_AreaMapBundle.width, g_AreaMapBundle.height,
+                            entry[1].word >> (cond * 16));
                 i += 2;
                 break;
         }
@@ -1246,7 +1246,7 @@ MATCH void Area_SceneDrawSprite(u8* record, s32 origin_x, s32 origin_y) {
 }
 
 /* The signed height of corner 0 to 3 of a map cell word: one byte each, corner 0 lowest. */
-#define MAP_CELL_CORNER_HEIGHT(word, corner) (Seam_ShlI32((word), (3 - (corner)) * BYTE_WIDTH) >> 3 * BYTE_WIDTH)
+#define MAP_CELL_CORNER_HEIGHT(word, corner) (Shl32((word), (3 - (corner)) * BYTE_WIDTH) >> 3 * BYTE_WIDTH)
 
 /* Draws the wall quads between a map cell and its left or upper neighbour; the record's byte 3 picks one side or both. */
 /* func_80157CE4 */

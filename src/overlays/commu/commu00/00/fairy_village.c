@@ -590,7 +590,7 @@ MATCH static s32 Fairy_ProgressType11Rooms(void) {
                 }
                 record_count_low_byte = active_record_count & BYTE_MASK;
                 if (record_count_low_byte != 0) {
-                    battle_delta = Seam_SafeDivU32(save_window->battle_count - *timer_ptr, 6 - record_count_low_byte);
+                    battle_delta = DivSafeU32(save_window->battle_count - *timer_ptr, 6 - record_count_low_byte);
                     if (battle_delta != 0) {
                         updated_progress                     = battle_delta + g_FairyRoomLevels[group_byte_offset];
                         g_FairyRoomLevels[group_byte_offset] = updated_progress;

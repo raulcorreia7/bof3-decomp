@@ -65,6 +65,9 @@ def setup_tree(
     monkeypatch.setattr(mod_hooks, "DOC", doc_path)
     monkeypatch.setattr(mod_hooks, "HEADER", header)
     monkeypatch.setattr(mod_hooks, "ABI_HEADER", header.with_name("bof3_hook_abi.h"))
+    monkeypatch.setattr(
+        mod_hooks, "ABI_DESCRIPTORS", tmp_path / "native/hook_descriptors.c"
+    )
     monkeypatch.setattr(mod_hooks, "TABLE", table)
     for path, text in mod_hooks.generated().items():
         path.write_text(text, encoding="utf-8")

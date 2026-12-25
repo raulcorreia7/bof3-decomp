@@ -329,8 +329,8 @@ MATCH void Menu_PartyChangeOpen(void) {
         while (index < Party_CountOrder(PARTY_ORDER_FIELD)) {
             panel = (MenuPanelTask*)&g_UIPanelTasks[4].active + index;
             if (g_SaveData
-                    .characters[Seam_ReadU8(g_CharSlot, CHAR_ID_SLOT_COUNT,
-                                            *(panel_data + (panel->v.member.row * 3) + panel->v.member.order), 0u)]
+                    .characters[ReadU8(g_CharSlot, CHAR_ID_SLOT_COUNT,
+                                       *(panel_data + (panel->v.member.row * 3) + panel->v.member.order), 0u)]
                     .party_flags &
                 0x2) {
                 panel->v.member.shaded = 1;
@@ -386,7 +386,7 @@ MATCH void Menu_UpdatePartyChange(void) {
         s32 offset;
         u8* name;
 
-        offset = Seam_ReadU8(g_CharSlot, CHAR_ID_SLOT_COUNT, g_PartyChangeSelectedChar, 0u) * PARTY_RECORD_STRIDE;
+        offset = ReadU8(g_CharSlot, CHAR_ID_SLOT_COUNT, g_PartyChangeSelectedChar, 0u) * PARTY_RECORD_STRIDE;
         name   = clut + 0x15;
         UI_MessageSetVariable(0, 5, name + offset);
         g_StartDescriptionMessageId = 0x61;
@@ -732,10 +732,10 @@ MATCH static u8 Menu_SwapPartyMembers(void) {
         member  = g_SaveData.party.order[PARTY_ORDER_FIELD][(&g_MenuStateSlot2)[5]];
         reserve = g_PartyChangeReserveIds[(&g_MenuStateSlot2)[1]];
     }
-    if (g_SaveData.characters[Seam_ReadU8(g_CharSlot, CHAR_ID_SLOT_COUNT, member, 0u)].party_flags & 0x2) {
+    if (g_SaveData.characters[ReadU8(g_CharSlot, CHAR_ID_SLOT_COUNT, member, 0u)].party_flags & 0x2) {
         return member;
     }
-    if (g_SaveData.characters[Seam_ReadU8(g_CharSlot, CHAR_ID_SLOT_COUNT, reserve, 0u)].party_flags & 0x2) {
+    if (g_SaveData.characters[ReadU8(g_CharSlot, CHAR_ID_SLOT_COUNT, reserve, 0u)].party_flags & 0x2) {
         return reserve;
     }
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));

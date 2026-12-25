@@ -416,7 +416,7 @@ MATCH void Battle_TurnNextPick(void) {
     s8            dy;
 
     while (g_Battle.turn_cursor < g_Battle.turn_count) {
-        Seam_BreakIfOutOfBounds(g_Battle.turn_cursor, BATTLE_TURN_SLOT_COUNT);
+        BreakIfOob(g_Battle.turn_cursor, BATTLE_TURN_SLOT_COUNT);
         if (g_Battle.turn_order[g_Battle.turn_cursor] == 0xFF) {
             g_Battle.turn_cursor++;
             continue;
@@ -442,12 +442,12 @@ MATCH void Battle_TurnNextPick(void) {
             FAKE_BARRIER();
             actor           = g_BattleActiveActor;
             g_Battle.action = (BattleAction*)&g_Game.members[id].u.turn.command.target;
-            dx = g_BattlePanelOffsets[Seam_IndexOrFallback(g_Game.members[id].chr.character_id, COMBATANT_COUNT, 0)]
-                                     [Seam_IndexOrFallback(actor->facing, BATTLE_SCROLL_DIR_COUNT, 0)]
-                                         .x;
+            dx              = g_BattlePanelOffsets[SafeIndex(g_Game.members[id].chr.character_id, COMBATANT_COUNT, 0)]
+                                                  [SafeIndex(actor->facing, BATTLE_SCROLL_DIR_COUNT, 0)]
+                                                      .x;
             g_Battle.active_screen_x = actor->screen_x.value + dx;
             index                    = actor->facing * 2 + g_Game.members[id].chr.character_id * 8;
-            dy = g_BattlePanelOffsetsY[Seam_IndexOrFallback((u16)index, ARRAY_COUNT(g_BattlePanelOffsetsY), 0)];
+            dy = g_BattlePanelOffsetsY[SafeIndex((u16)index, ARRAY_COUNT(g_BattlePanelOffsetsY), 0)];
             g_Battle.active_screen_y     = actor->screen_y.value + dy;
             g_Battle.active_screen_depth = actor->depth;
             g_BattleCalcStats[1]         = g_Game.members[id].chr.stats;
@@ -470,12 +470,12 @@ MATCH void Battle_TurnNextPick(void) {
             FAKE_BARRIER();
             actor                = g_BattleSelectedActor;
             g_Battle.active_turn = (BattleTurn*)&g_Game.members[target].u.turn.command.target;
-            dx = g_BattlePanelOffsets[Seam_IndexOrFallback(g_Game.members[target].chr.character_id, COMBATANT_COUNT, 0)]
-                                     [Seam_IndexOrFallback(actor->facing, BATTLE_SCROLL_DIR_COUNT, 0)]
+            dx = g_BattlePanelOffsets[SafeIndex(g_Game.members[target].chr.character_id, COMBATANT_COUNT, 0)]
+                                     [SafeIndex(actor->facing, BATTLE_SCROLL_DIR_COUNT, 0)]
                                          .x;
             g_Battle.target_screen_x = actor->screen_x.value + dx;
             index                    = actor->facing * 2 + g_Game.members[target].chr.character_id * 8;
-            dy = g_BattlePanelOffsetsY[Seam_IndexOrFallback((u16)index, ARRAY_COUNT(g_BattlePanelOffsetsY), 0)];
+            dy = g_BattlePanelOffsetsY[SafeIndex((u16)index, ARRAY_COUNT(g_BattlePanelOffsetsY), 0)];
             g_Battle.target_screen_y     = actor->screen_y.value + dy;
             g_Battle.target_screen_depth = actor->depth;
         } else
@@ -532,7 +532,7 @@ MATCH void Battle_TurnActionPass(void) {
             s32 enemy_slot;
 
             enemy_slot = *battler - 3;
-            Seam_BreakIfOutOfBounds(enemy_slot, BATTLE_ENEMY_SLOT_COUNT);
+            BreakIfOob(enemy_slot, BATTLE_ENEMY_SLOT_COUNT);
             g_TextVariables[0][i] = g_BattleEnemyBattlers[enemy_slot].name[i];
             i++;
         } while (i < 8);
@@ -544,7 +544,7 @@ MATCH void Battle_TurnActionPass(void) {
 
 /* func_801D3168 */
 MATCH void Battle_TurnActionAttack(void) {
-    Seam_ReturnIfNull(g_BattleActiveActor);
+    ReturnIfNull(g_BattleActiveActor);
     Battle_SetSlotPending(g_Battle.active_battler);
     g_BattleActiveActor->header.mode = 4;
     BATTLE_SET_PHASE(BATTLE_MODE_TURNS, 2);
@@ -560,7 +560,7 @@ MATCH void Battle_TurnEscapeStart(void) {
     Battle_ResetFocusCounter();
     Battle_QueueEvent(1, 0, 0, 30, s_BattleActionNames[10]);
     g_BattleMessageState = 1;
-    Seam_ReturnIfNull(g_BattleActiveActor);
+    ReturnIfNull(g_BattleActiveActor);
     Battle_SetSlotPending(g_Battle.active_battler);
     g_BattleActiveActor->header.mode = 9;
     g_Battle.ui_step += 1;
@@ -681,7 +681,7 @@ MATCH void Battle_TurnAbilityLoad(void) {
     }
 
     *setup_flags &= ~BATTLE_STATE_UNK_5;
-    Seam_ReturnIfNull(g_BattleActiveActor);
+    ReturnIfNull(g_BattleActiveActor);
     g_BattleActiveActor->header.mode = 7;
     g_BattleActiveActor->header.step = 0;
     Battle_SetSlotPending(g_Battle.active_battler);
@@ -706,15 +706,13 @@ MATCH void Battle_TurnAbilityLoad(void) {
             g_Battle.active_turn    = &g_Game.members[type_index].u.turn;
             g_Battle.target_screen_x =
                 work->screen_x.value +
-                g_BattlePanelOffsets[Seam_IndexOrFallback(g_Game.members[type_index].chr.character_id, COMBATANT_COUNT,
-                                                          0)]
-                                    [Seam_IndexOrFallback(work->facing, BATTLE_SCROLL_DIR_COUNT, 0)]
+                g_BattlePanelOffsets[SafeIndex(g_Game.members[type_index].chr.character_id, COMBATANT_COUNT, 0)]
+                                    [SafeIndex(work->facing, BATTLE_SCROLL_DIR_COUNT, 0)]
                                         .x;
             g_Battle.target_screen_y =
                 work->screen_y.value +
-                g_BattlePanelOffsets[Seam_IndexOrFallback(g_Game.members[type_index].chr.character_id, COMBATANT_COUNT,
-                                                          0)]
-                                    [Seam_IndexOrFallback(work->facing, BATTLE_SCROLL_DIR_COUNT, 0)]
+                g_BattlePanelOffsets[SafeIndex(g_Game.members[type_index].chr.character_id, COMBATANT_COUNT, 0)]
+                                    [SafeIndex(work->facing, BATTLE_SCROLL_DIR_COUNT, 0)]
                                         .y;
         } else {
             work                     = (PartyMember*)&ENEMY_COMBATANT(type_index);
@@ -832,8 +830,8 @@ MATCH void Battle_TurnItemName(void) {
 
 /* func_801D3BB4 */
 MATCH void Battle_TurnItemLoad(void) {
-    Seam_ReturnIfNull(g_BattleActiveActor);
-    Seam_ReturnIfNull(g_Battle.action);
+    ReturnIfNull(g_BattleActiveActor);
+    ReturnIfNull(g_Battle.action);
     g_BattleActiveActor->header.mode = 0xC;
     Battle_SetSlotPending(g_Battle.active_battler);
     Battle_LoadItemSelectionEffect(g_Battle.action->ability_id);

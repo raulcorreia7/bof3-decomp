@@ -6,6 +6,7 @@
 #if HOOK_PROVIDER_ENABLED
 /* func_8014F800 */
 MATCH void UI_TextDraw(s16 x, s16 y, s32 palette, u32 byte_count, u8* text) {
+    HOOK_TEXT_DRAW_BEGIN(x, y, text);
     HOOK_TEXT_PEN(x, TEXT_LINE_HEIGHT);
     HOOK_TextDrawCell(pen, x, y, palette, byte_count, text);
 }

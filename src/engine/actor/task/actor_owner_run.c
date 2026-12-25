@@ -2645,7 +2645,7 @@ ActorMovementCallback const g_ActorMovementHandlers[ACTOR_MOVEMENT_HANDLER_COUNT
 /* func_8015C264 */
 MATCH s32 Actor_DispatchMovement(void* entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script,
                                  u8 landing_flags) {
-    Seam_ReturnValueIfOutOfBounds(SELF(Actor)->vars[1], ACTOR_MOVEMENT_HANDLER_COUNT, 0);
+    ReturnValueIfOob(SELF(Actor)->vars[1], ACTOR_MOVEMENT_HANDLER_COUNT, 0);
     return ((ActorMovementCallback*)(void*)&g_ActorMovementHandlers)[SELF(Actor)->vars[1]](
         entry, dir_x, dir_y, vz_start, vz_delta, landing_script, landing_flags);
 }

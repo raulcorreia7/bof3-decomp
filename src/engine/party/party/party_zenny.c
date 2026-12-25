@@ -33,11 +33,11 @@ MATCH s32 Party_AddZenny(s32 amount, s32 skip_earned) {
     zenny = &g_SaveData.zenny;
 
     limit     = HOOK_VALUE(HOOK_LIMIT_ZENNY, HOOK_CAP(zenny, 0x98967FU));
-    sum       = Seam_AddSatU32(zenny[0], amount, 0xFFFFFFFFU);
+    sum       = AddSatU32(zenny[0], amount, 0xFFFFFFFFU);
     saturated = sum > limit ? limit : sum;
     zenny[0]  = saturated;
     if ((skip_earned & BYTE_MASK) == 0) {
-        g_TotalZennyEarned = Seam_AddSatU32(g_TotalZennyEarned, amount, 0xFFFFFFFFU);
+        g_TotalZennyEarned = AddSatU32(g_TotalZennyEarned, amount, 0xFFFFFFFFU);
     }
     HOOK_ZENNY_CAP_AND_RETURN(zenny, sum);
     if (limit < sum) {

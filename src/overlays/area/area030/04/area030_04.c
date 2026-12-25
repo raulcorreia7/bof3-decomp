@@ -1867,7 +1867,7 @@ MATCH void Fishing_CatchPageSlideIn(void) {
     Fishing_DrawWindowFrame(MENU_HEADER_X, MENU_HEADER_Y, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, 0);
     mask = 0;
     if (g_PartyLeaderSubStep[0] >= 3u) {
-        mask = BIT(Seam_SafeShiftCount(SELF(FishingState)->cue_index)) & BYTE_MASK;
+        mask = BIT(ShiftMask(SELF(FishingState)->cue_index)) & BYTE_MASK;
     }
     Fishing_DrawTabs(FISHING_SHOP_COLUMNS_X, FISHING_SHOP_COLUMNS_Y, mask);
     if (SELF(FishingState)->timer == 0) {
@@ -1903,7 +1903,7 @@ MATCH void Fishing_CatchPageShow(void) {
     Fishing_DrawWindowFrame(MENU_HEADER_X, MENU_HEADER_Y, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, 0);
     mask = 0;
     if (g_PartyLeaderSubStep[0] >= 3u) {
-        mask = BIT(Seam_SafeShiftCount(SELF(FishingState)->cue_index)) & BYTE_MASK;
+        mask = BIT(ShiftMask(SELF(FishingState)->cue_index)) & BYTE_MASK;
     }
     Fishing_DrawTabs(FISHING_SHOP_COLUMNS_X, FISHING_SHOP_COLUMNS_Y, mask);
 }
@@ -2135,7 +2135,7 @@ MATCH void Fishing_RecordShow(void) {
     mask = 0;
     if (g_PartyLeaderSubStep[0] >= 3u) {
         record = SELF(FishingState);
-        mask   = BIT(Seam_SafeShiftCount(record->cue_index)) & BYTE_MASK;
+        mask   = BIT(ShiftMask(record->cue_index)) & BYTE_MASK;
     }
     Fishing_DrawTabs(FISHING_SHOP_COLUMNS_X, FISHING_SHOP_COLUMNS_Y, mask);
     Fishing_DrawRecordWindow(39, 64);
@@ -4471,7 +4471,7 @@ MATCH static void Fishing_ReelSetSpeed(void) {
  * mask bit is set in the world state word, and fills it otherwise. */
 /* func_801DB0AC */
 MATCH static void Fishing_FlashHookedFish(void) {
-    if ((g_FrameCount & (3 >> Seam_SafeShiftCount(g_FishingRodRow->reel_cursor_size))) == 0) {
+    if ((g_FrameCount & (3 >> ShiftMask(g_FishingRodRow->reel_cursor_size))) == 0) {
         g_Actors[g_FishingHookedFish].args[1] = -1;
     } else {
         g_Actors[g_FishingHookedFish].args[1] = 0;
@@ -6981,8 +6981,8 @@ MATCH static void Fishing_ActorDrawScaled(void) {
     work              = SELF(Actor);
     work->pos.z.fixed = save;
     if (work->screen_depth < 0) {
-        work->scale.x = Seam_SafeDiv(0x4650000, work->screen_depth - COORD_INT(work->pos.z) * 2) & ~0xFF;
-        work->scale.y = Seam_SafeDiv(0x4650000, work->screen_depth - COORD_INT(work->pos.z) * 2) & ~0xFF;
+        work->scale.x = DivSafe(0x4650000, work->screen_depth - COORD_INT(work->pos.z) * 2) & ~0xFF;
+        work->scale.y = DivSafe(0x4650000, work->screen_depth - COORD_INT(work->pos.z) * 2) & ~0xFF;
         return;
     }
     if (work->screen_depth > 0) {

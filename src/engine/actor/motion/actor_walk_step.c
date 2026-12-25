@@ -27,7 +27,7 @@ MATCH u8 Actor_StepWalk(void) {
     } else {
         SELF(Actor)->timer = 16;
     }
-    Seam_ReturnValueIfOutOfBounds(g_Game.current->u.field.counter.unsigned_value, ROUTE_SPEED_SCALE_COUNT, 0);
+    ReturnValueIfOob(g_Game.current->u.field.counter.unsigned_value, ROUTE_SPEED_SCALE_COUNT, 0);
     divisor = g_RouteSpeedScale[g_Game.current->u.field.counter.unsigned_value];
     Seam_OnZeroDivisor(divisor, divisor = 1);
     SELF(Actor)->timer = (u8)(SELF(Actor)->timer / (u32)(divisor & BYTE_MASK));

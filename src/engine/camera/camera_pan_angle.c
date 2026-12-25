@@ -24,9 +24,9 @@ MATCH void Camera_PanAngleStart(void) {
     g_CameraOrbitOrigin.x    = start_x << 0x10;
     g_CameraOrbitOrigin.y    = start_y << 0x10;
     g_CameraOrbitOrigin.z    = start_z << 0x10;
-    g_CameraOrbitStep.x      = Seam_SafeDiv((work->angle.x - start_x) << 0x10, work->timer);
-    g_CameraOrbitStep.y      = Seam_SafeDiv((work->angle.y - start_y) << 0x10, work->timer);
-    g_CameraOrbitStep.z      = Seam_SafeDiv((work->angle.z - start_z) << 0x10, work->timer);
+    g_CameraOrbitStep.x      = DivSafe((work->angle.x - start_x) << 0x10, work->timer);
+    g_CameraOrbitStep.y      = DivSafe((work->angle.y - start_y) << 0x10, work->timer);
+    g_CameraOrbitStep.z      = DivSafe((work->angle.z - start_z) << 0x10, work->timer);
     g_AreaCameraRefreshCount = work->timer;
     g_ScenarioState.flags_01 |= SCENARIO_STATE_CAMERA_MOVING;
     work->header.mode = CAMERA_ANGLE_PAN_MODE_STEP;

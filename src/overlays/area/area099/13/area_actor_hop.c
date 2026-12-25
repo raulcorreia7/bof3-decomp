@@ -9,10 +9,10 @@ MATCH void Area_HopStart(void) {
 
     SELF(Actor)->timer       = 0;
     SELF(Actor)->param.value = 3;
-    SELF(Actor)->counter     = Seam_SafeDiv(16, g_RouteSpeedScale[3]);
+    SELF(Actor)->counter     = DivSafe(16, g_RouteSpeedScale[3]);
     work                     = SELF(Actor);
-    work->vel.x              = Seam_SafeDiv(0x20000, work->counter * 4);
-    work->vel.y              = Seam_SafeDiv(-0x18000, work->counter * 4);
+    work->vel.x              = DivSafe(0x20000, work->counter * 4);
+    work->vel.y              = DivSafe(-0x18000, work->counter * 4);
     work->vel.z              = 0x4200;
     SELF(Actor)->counter     = 0xE;
     SELF(Actor)->vars[1]     = 1;
