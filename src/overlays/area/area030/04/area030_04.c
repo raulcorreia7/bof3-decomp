@@ -5664,8 +5664,8 @@ MATCH void Fishing_ExitToEntry(void) {
         spad                = SELF(FishingState);
         s_ShopMode          = 0;
         g_FishingShopStep   = 0;
-        D_800F724E          = 0;
-        D_800F724F          = 0;
+        g_ShopExitSubStep   = 0;
+        g_ShopExitFlags     = 0;
         g_AreaDrawFlags     = 0;
         g_GameEntrySubstate = 3;
         spad->sub_index     = (spad->sub_index + 1u);

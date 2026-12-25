@@ -1,6 +1,14 @@
 #include "engine/game/00/game_00.h"
 
 /* The high nibble of a setup stream record selects its handler; 0xF0 and above are control records. */
+
+/* The cell code write and the setup record run. */
+
+/* func_801A4BC0 */
+MATCH void Area_CellSetCode(s32 column, s32 row, s32 code) {
+    GridWriteU8(g_AreaMap.cell_codes, (s16)column, (s16)row, g_AreaMapBundle.width, g_AreaMapBundle.height, code);
+}
+
 typedef enum AreaSetupType {
     AREA_SETUP_TYPE_ENTITY =
         0x0, /* map entity: scene record id, position, mode, move mode, step, options, label, route row */

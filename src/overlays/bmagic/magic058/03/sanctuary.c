@@ -59,7 +59,7 @@ MATCH void BMagic_SanctuaryMessage(void) {
 
 /* func_801EEEDC */
 MATCH void BMagic_SanctuaryEnd(void) {
-    if (D_801EC2E4 == 0) {
+    if (g_BattleMessageActive == 0) {
         Battle_MarkDamaged(g_Battle.target_selector);
         g_Battle.flags |= BATTLE_STATE_EFFECT_PLAYING;
         Effect_Reset();

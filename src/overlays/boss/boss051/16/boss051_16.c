@@ -9,7 +9,11 @@ static void Boss_EndBattle(void);
 /* func_800C1814 */
 #include "overlays/boss/shared/Boss_RunMode.inc.c"
 
-#include "overlays/boss/shared/Boss_SetEnemyScript.inc.c"
+/* Sets the current boss enemy script, mode handler and action table and starts task mode 2. */
+/* func_800C1858 */
+MATCH static void Boss_SetEnemyScript(void) {
+    Boss_StartEnemyScriptAction(g_BossEnemyScript, Boss_EnemyScriptMode, g_BossEnemyActions);
+}
 
 /* func_800C18BC */
 #include "overlays/boss/shared/Boss_RunStep.inc.c"
